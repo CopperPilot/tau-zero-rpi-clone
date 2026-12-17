@@ -1,10 +1,24 @@
 # Top-side radio and LPDDR4 routing experiment · 17 December 2026
 
-**Fabrication hold.** The [KiCad probe](probe/) has 56 unconnected items. The experimental schematic and board agree on connectivity. Electrical validation, part qualification and routing remain incomplete. Do not generate a BOM or assembly files from it. The published hardware and fabrication files are unchanged.
+**Fabrication hold.** The [KiCad probe](probe/) has 52 unconnected items. The experimental schematic and board agree on connectivity. Electrical validation, part qualification and routing remain incomplete. Do not generate a BOM or assembly files from it. The published hardware and fabrication files are unchanged.
 
 The working design keeps the 65 × 30 mm outline, existing external ports, ten copper layers and first-order HDI process. It trades 5 GHz for a top-side 2.4 GHz radio with Bluetooth and an onboard antenna. All 195 prospective component placements are on top. TP1 is bare underneath. A smaller radio removes the need to mate a cable beside J1. See the [original Zero W comparison](../assembly-stock/README.md) for the different antenna technology.
 
 The [USB-C host controller](USB-HOST.md) connects both CC lines and retains the 0.83 A switch. The current-setting resistor is connected. The protected input reaches U4. The switched output reaches both TYPEC2 contacts. The [spacing report](spacing.json) flags 30 pairs and does not classify U7.
+
+## Radio power, card protection and SPI chip select
+
+Starting at [the PWM checkpoint](https://github.com/CopperPilot/tau-zero-rpi-clone/pull/40), widening the search margin from 4 to 9 mm admitted a route from U1.B14 to DP40.24. SPI1_CS0_N uses 32.63 mm and five vias with 4.03 mm of projected reference gaps. SPI1_CS1_N still needs the same corridor. Neither order closed both.
+
+The three remaining 3.3 V opens were U60.F7, CS15 and ED10. A centred F7 drill conflicts with 1.8 V. An offset through via reaches In7 with an adjusted Wi-Fi enable trace on In2. WL_REG_ON changes by under 0.001 mm with 0.11 mm more projected reference gap. CS15 connects on top. Validate supply droop and via filling under U60 before release.
+
+![F7 escape and enable trace](radpic.png)
+
+ED10 protects the supply near the card signals. A 20.63 mm detour ran past the DDR field. A shorter In1 trial cut reference coverage under PWM4 and PH4. A two-layer alternative put a via 0.145 mm from the header hole, below the 0.20 mm requirement. Connecting directly to that same plated 3.3 V pad instead needs 3.53 mm of 0.12 mm top copper. GPIO_PH4 takes one additional transition and gains 0.003 mm. Transient performance is untested.
+
+![ED10 route alternatives](edpic.png)
+
+KiCad saved and refilled checks have 52 opens and 97 warnings each, zero errors, clean parity and clean ERC. Tracks increase from 2,971 to 3,009 and vias from 926 to 933. No new drill spans or changes to component placement or pricing. Critical pairs retain geometry and projected coverage. DDR screening still has 36 findings. Fabrication remains on hold.
 
 ## PWM routes and PC6
 
