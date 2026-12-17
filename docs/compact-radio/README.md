@@ -1,10 +1,20 @@
 # Top-side radio and LPDDR4 routing experiment · 17 December 2026
 
-**Fabrication hold.** The [KiCad probe](probe/) has 60 unconnected items. The experimental schematic and board agree on connectivity. Electrical validation, part qualification and routing remain incomplete. Do not generate a BOM or assembly files from it. The published hardware and fabrication files are unchanged.
+**Fabrication hold.** The [KiCad probe](probe/) has 56 unconnected items. The experimental schematic and board agree on connectivity. Electrical validation, part qualification and routing remain incomplete. Do not generate a BOM or assembly files from it. The published hardware and fabrication files are unchanged.
 
 The working design keeps the 65 × 30 mm outline, existing external ports, ten copper layers and first-order HDI process. It trades 5 GHz for a top-side 2.4 GHz radio with Bluetooth and an onboard antenna. All 195 prospective component placements are on top. TP1 is bare underneath. A smaller radio removes the need to mate a cable beside J1. See the [original Zero W comparison](../assembly-stock/README.md) for the different antenna technology.
 
 The [USB-C host controller](USB-HOST.md) connects both CC lines and retains the 0.83 A switch. The current-setting resistor is connected. The protected input reaches U4. The switched output reaches both TYPEC2 contacts. The [spacing report](spacing.json) flags 30 pairs and does not classify U7.
+
+## PWM routes and PC6
+
+The [power button checkpoint](https://github.com/CopperPilot/tau-zero-rpi-clone/pull/39) had 60 opens. The first search found legal layer transitions and then joined the transitions on each layer. Its PWM3 route wandered across the top side. Including trace length and bend costs during transition selection shortened PWM3 from 40.71 to 32.21 mm with five vias. PWM4 changed from 17.32 to 17.31 mm with two vias. Both connect to DP40. Independently routing GPIO_PI16 crossed both routes and conflicted at a via. That trial was discarded.
+
+![Two solutions for the expansion header and local R20](pwpic.png)
+
+R20 at the north edge would need a 51.17 mm PC6 route in one search. Moving it beside C43 instead let PC6 reach the pull-up with 3.00 mm on top and no new via. Its supply reaches the existing C43 via. Initial positions failed clearance to SPI0_MISO or C43. The selected placement retains 30 spacing flags and adds none at R20. No change to parts, placement side, interfaces or drilling process.
+
+Tracks rise from 2,919 to 2,971 and vias from 919 to 926. Projected uncovered lengths total 3.54 mm for PWM3 and 2.16 mm for PWM4. The new 3.3 V branch adds 0.28 mm of projected gap. Existing pair geometry and projected coverage hold. DDR screening still has 36 findings. Both saved and refilled probes have 56 opens, zero errors, clean parity and 98 warnings. ERC is clean. Fabrication remains on hold.
 
 ## PMIC power button
 
