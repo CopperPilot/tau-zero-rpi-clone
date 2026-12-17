@@ -40,11 +40,11 @@
   "pairs": [
     {
       "refs": [
-        "RP3",
-        "U7"
+        "CP11",
+        "U6"
       ],
       "side": "top",
-      "gap_mm": 0.1275,
+      "gap_mm": 0.127924,
       "recommended_mm": 1.0
     },
     {
@@ -103,6 +103,15 @@
     },
     {
       "refs": [
+        "RP3",
+        "U7"
+      ],
+      "side": "top",
+      "gap_mm": 0.245499,
+      "recommended_mm": 1.0
+    },
+    {
+      "refs": [
         "CP6",
         "U2"
       ],
@@ -117,15 +126,6 @@
       ],
       "side": "top",
       "gap_mm": 0.26909,
-      "recommended_mm": 1.0
-    },
-    {
-      "refs": [
-        "CP11",
-        "U6"
-      ],
-      "side": "top",
-      "gap_mm": 0.274924,
       "recommended_mm": 1.0
     },
     {
@@ -270,6 +270,24 @@
       ],
       "side": "top",
       "gap_mm": 0.67909,
+      "recommended_mm": 1.0
+    },
+    {
+      "refs": [
+        "RE1",
+        "U6"
+      ],
+      "side": "top",
+      "gap_mm": 0.712923,
+      "recommended_mm": 1.0
+    },
+    {
+      "refs": [
+        "RE2",
+        "U6"
+      ],
+      "side": "top",
+      "gap_mm": 0.712923,
       "recommended_mm": 1.0
     },
     {
