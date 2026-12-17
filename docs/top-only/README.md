@@ -8,7 +8,7 @@
 
 ## Placement evidence
 
-Both tests start without traces, vias or pours. A direct flip produced 132 courtyard collisions, 192 short reports, 192 mask bridges and 52 clearance errors. In the repacked experiment the saved and refill runs both reported zero such errors, **499 unconnected items and 197 warnings**. There were no zones to refill. These counts describe an incomplete geometry test, not an improvement in connectivity. Silkscreen and library warnings remain. No schematic parity, functional or production claim applies to this test.
+Both tests start without traces, vias or pours. A direct flip produced 132 courtyard collisions, 192 short reports, 192 mask bridges and 52 clearance errors. In the repacked experiment the saved and refill runs both reported zero such errors, **771 unconnected items and 197 warnings**. There were no zones to refill. These counts describe an incomplete geometry test, not an improvement in connectivity. Silkscreen and library warnings remain. No schematic parity, functional or production claim applies to this test.
 
 The [trial coordinates](placement.csv) are in KiCad millimetres and exclude fixed ports. They are unsuitable for assembly. The trial uses 64 resistor and 27 capacitor 0201 footprints with 1.30 × 0.60 mm experimental courtyards and unchanged KiCad 0201 copper and paste. TP1, a bare test point, moves to the back. Check capacitor bias derating, ratings, resistor dissipation, stencil and courtyards before choosing actual parts.
 
@@ -25,3 +25,5 @@ With extra clearance reserved around the BGAs and PMIC and 1 µF and 4.7 µF par
 The [Murata Type 1MW](https://www.murata.com/products/productdata/8813652017182/type1mw.pdf) is a compact dual-band SDIO and Bluetooth candidate. Changing from AP6256 requires a new footprint, rail and pin checks, firmware and RF validation. On 17 December both JLCPCB and direct LCSC returned **two** [C2151969 modules](https://www.lcsc.com/product-detail/C2151969.html), short of five before attrition. The observed $19.4618 versus $8.229 AP6256 adds $56.16 for five at those rates. [C190862 flash](https://www.lcsc.com/product-detail/C190862.html) showed 19,843 units and $3.1046 versus $2.0768, another $5.14. These are component deltas, not a supplier quote. The previous two-sided total does not price top-only assembly, 0201 loading, antennas or procurement. No board process premium was assumed.
 
 An outside supply route would require approval to relax the direct LCSC availability requirement for the radio and [JLCPCB consignment review](https://jlcpcb.com/help/article/consignment-part-terms-conditions). No order or submission has been made.
+
+**Count correction.** The KiCad CLI listed only 499 entries. The full board connectivity count is 771. See [the follow-up](../compact-radio/README.md).

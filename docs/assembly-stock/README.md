@@ -25,10 +25,12 @@ With WSON flash, 105 experimental 0201 footprints and the same 6 × 5 mm antenna
 
 Reassigning compatible footprints reduced the largest RAM capacitor body gap from 30.47 to 2.59 mm. F1 and CP26 had 0.065 mm pad clearance against 0.090 mm required. Moving F1 0.040 mm right cleared it. Small shifts of U1, UD1, U3–U5 and Q2 cleared 12 spacing flags among 141 modeled bodies. The final RAM gap is 2.60 mm. This is a proximity measure only. The partial [spacing screen](https://jlcpcb.com/help/article/minimum-spacing-for-smd-components) excludes inductors. LP2 and LP3 are only 0.11 mm from U1. U61 is 0.33 mm from U1. Resolve package spacing before routing.
 
-KiCad reported 499 opens, 133 warnings and zero other errors saved and after refill. There were no zones or routed copper. The 28-open two-sided checkpoints remain separate. ERC, net parity, DFM, timing and production files have no sign-off for this experiment.
+KiCad connectivity counted 771 opens, 133 warnings and zero other errors saved and after refill. There were no zones or routed copper. The 28-open two-sided checkpoints remain separate. ERC, net parity, DFM, timing and production files have no sign-off for this experiment.
 
 ## Wireless decision
 
 The AP6256 preserves 5 GHz and Bluetooth and showed 4,149 JLCPCB and 4,110 LCSC units. The smaller Murata C2151969 showed only two in each catalog. [CYW43438KUBGT](https://www.infineon.com/assets/row/public/documents/30/49/infineon-yw43438-single-chip-ieee-802-11-b-g-n-mac-baseband-radio-with-integrated-bluetooth-5-datasheet-en.pdf) C2951523 showed 32 in each. It supports 2.4 GHz Wi-Fi, SDIO and Bluetooth. The [original Zero W](https://magazine.raspberrypi.com/articles/pi-zero-w) uses 2.4 GHz and a multilayer antenna cavity. Its geometry cannot be assumed to transfer to this stack.
 
 The bare IC at $2.2606 versus $8.229 for the module saves $29.84 for five before clock, power, RF components, loading and assembly. The compact trial does not establish their fit. Confirm package escape, firmware, RF matching, antenna clearance, assembly process and regulatory requirements before selection. No process change or supplier quote.
+
+**Count correction.** The KiCad CLI listed only 499 entries. The full board connectivity count is 771. See [the follow-up](../compact-radio/README.md).
