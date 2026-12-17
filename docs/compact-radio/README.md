@@ -1,10 +1,24 @@
 # Top-side radio and LPDDR4 routing experiment · 17 December 2026
 
-**Fabrication hold.** The [KiCad probe](probe/) has 9 unconnected items. The experimental schematic and board agree on connectivity. Electrical validation, part qualification and routing remain incomplete. Do not generate a BOM or assembly files from it. The published hardware and fabrication files are unchanged.
+**Fabrication hold.** The [KiCad probe](probe/) has 7 unconnected items. The experimental schematic and board agree on connectivity. Electrical validation, part qualification and routing remain incomplete. Do not generate a BOM or assembly files from it. The published hardware and fabrication files are unchanged.
 
 The working design keeps the 65 × 30 mm outline, existing external ports, ten copper layers and first-order HDI process. It trades 5 GHz for a top-side 2.4 GHz radio with Bluetooth and an onboard antenna. All 195 prospective component placements are on top. TP1 is bare underneath. A smaller radio removes the need to mate a cable beside J1. See the [original Zero W comparison](../assembly-stock/README.md) for the different antenna technology.
 
-The [USB-C host controller](USB-HOST.md) connects both CC lines and retains the 0.83 A switch. The current-setting resistor is connected. The protected input reaches U4. The switched output reaches both TYPEC2 contacts. The [spacing report](spacing.json) flags 37 pairs including three around U7.
+The [USB-C host controller](USB-HOST.md) connects both CC lines and retains the 0.83 A switch. The current-setting resistor is connected. The protected input reaches U4. The switched output reaches both TYPEC2 contacts. The [spacing report](spacing.json) flags 38 pairs including three around U7.
+
+## Two supply capacitors
+
+The [audio board](https://github.com/CopperPilot/tau-zero-rpi-clone/pull/60) still needed CS4 and CS8. An earlier 17.64 mm CPU connection on In5 disrupted DDR and HDMI coverage. CS4 now takes the former CS8 area beside CP7. Card detect separates the capacitors, so it moves around CP7 and grows by 0.254 mm. A 0.18 mm supply trace required 10.29 mm of local card detect routing. Using 0.12 mm on the 2.51 mm top branch brings that detour down to 6.69 mm. Card clock and data stay fixed.
+
+![CPU branch and card detect](c4pic.png)
+
+Moving CS4 farther south to meet the 1 mm spacing recommendation overlapped the header courtyard. Its 0.679 mm gap to U1 adds one flag. CS8 moves next to CW4. Its ground drill is offset by 0.075 mm to clear the SYS rail. Shifting BT enable by the radio adds 0.203 mm and frees the second DXLDO drill.
+
+![CS8 alongside the PMIC and radio](dxpic.png)
+
+The 0.16 mm In8 experiment gave 13.21 mm total for DXLDO and 4.15 mm of projected UART0 RX gaps. The 0.12 mm internal route gives 11.66 mm including the 0.09 mm top link, 1.13 mm of UART0 RX gaps and 1.12 mm of SPI clock gaps, up from 0.63 mm. Assess bypass inductance and the reference cuts before release. No DDR or HDMI projection loss.
+
+Only the CPU rail and DXLDO change pad grouping. Saved and refilled KiCad agree on 9 → 7 opens, zero other errors and 99 warnings. Clean ERC and parity. 3,672 segments, 1,043 vias, 36 DDR findings and 38 assembly flags. Same parts and process. No quote.
 
 ## G20 and G21 escape
 
