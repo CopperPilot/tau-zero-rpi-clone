@@ -1,18 +1,28 @@
 # Top-side radio and LPDDR4 routing experiment · 17 December 2026
 
-**Fabrication hold.** The [KiCad probe](probe/) has 178 unconnected items. The experimental schematic and board agree on connectivity. Electrical validation, part qualification and routing remain incomplete. Do not generate a BOM or assembly files from it. The published hardware and fabrication files are unchanged.
+**Fabrication hold.** The [KiCad probe](probe/) has 168 unconnected items. The experimental schematic and board agree on connectivity. Electrical validation, part qualification and routing remain incomplete. Do not generate a BOM or assembly files from it. The published hardware and fabrication files are unchanged.
 
 The working design keeps the 65 × 30 mm outline, existing external ports, ten copper layers and first-order HDI process. It trades 5 GHz for a top-side 2.4 GHz radio with Bluetooth and an onboard antenna. All 194 prospective component placements are on top. TP1 is bare underneath. A smaller radio removes the need to mate a cable beside J1. See the [original Zero W comparison](../assembly-stock/README.md) for the different antenna technology.
 
+## 1.8 V memory supply
+
+[PR 26](https://github.com/CopperPilot/tau-zero-rpi-clone/pull/26) left eleven separate pads on VDD18_LPDDR. The first two layer sets failed at CD11. A 5 µm escape search joined ten pads, leaving UD1 T4 trapped between PMU_IRQ_N and DDR_CKE1. A local In6 detour on CKE1 cleared the last through via. It adds 0.328 mm and 2.27 ps to each modeled load. The clock and DQS skew results are unchanged. The upstream +1V8 side of RD6 still needs routing.
+
+![Supply routing from RD6 to CD11, CD12 and all eight DRAM balls](mw32mem.png)
+
+The first complete layout ran 14.277 mm around the south side. Searching for a via accessible from both ends on different layers reduced that bridge to 4.172 mm across In2 and In3. Widening the In6 feed in place to 0.24 mm caused five SPI and I²C clearance errors. Rerouting at 0.32 mm gives 11.336 mm from RD6’s via to CD12’s via, or 35.4 copper squares compared with 92.5 at 0.12 mm. The short 0.10 mm escape at RD6 and shared 0.12 mm branches still require voltage drop and transient checks.
+
+The board has 2,216 segments and 819 vias. All eleven added drills use the existing 0.25/0.15 mm through geometry. Only VDD18_LPDDR changed pad groups. No other net lost projected reference coverage above 0.0001 mm on its adjacent plane. This projection ignores return path detours. The TI benchmark still fails with 36 findings in total. Assembly spacing still flags 30 pairs. No BOM, outline, stack or published fabrication changes.
+
 ## 1.1 V memory supply
 
-[The preceding layout](https://github.com/CopperPilot/tau-zero-rpi-clone/pull/25) left 22 gaps on +1V1_VCC_DRAM. Straight and single-bend connections closed two. A 5 µm search for a local route to a connected pad or a legal through via in the In5 pour closed 21 from the same checkpoint. The final escape connects all 67 pads, including LP3 and U2 pin 4. The separate VDD18_LPDDR rail still has ten gaps.
+[The preceding layout](https://github.com/CopperPilot/tau-zero-rpi-clone/pull/25) left 22 gaps on +1V1_VCC_DRAM. Straight and single-bend connections closed two. A 5 µm search for a local route to a connected pad or a legal through via in the In5 pour closed 21 from the same checkpoint. The final escape connects all 67 pads, including LP3 and U2 pin 4. At that checkpoint VDD18_LPDDR still had ten gaps.
 
 ![Top copper at W1 and CD5 before and after moving the DQ5 trace](wpic.png)
 
 A laser bridge to CD5 cost 0.361 mm of ground coverage on each of DQ5 and DQ10. Reassigning the upper DQ5 via to W1 and relocating the DQ5 via increased modeled delay by 6.13 ps. The accepted route moves CD5 left 0.07 mm and keeps both DQ5 transitions in place. DQ5 length grows 0.223 mm and delay rises 1.27 ps. Its uncovered top length drops from 1.123 to 1.102 mm, and DQ10 retains its ground coverage. Only the 1.1 V rail changed pad connectivity in the KiCad comparison. The TI DDR screen still reports 33 errors and one warning.
 
-The candidate has 2,149 segments and 808 vias. The 14 added through vias use 0.25 mm pads and 0.15 mm drills. The board uses two spans, F.Cu to In1 and F.Cu to B.Cu. Verify shared 0.12 mm supply branches including U3 and AA3 on UD1 for voltage drop and decoupling. Assembly flags remain at 30. No part or process change.
+The 1.1 V checkpoint had 2,149 segments and 808 vias. The 14 added through vias use 0.25 mm pads and 0.15 mm drills. The board uses two spans, F.Cu to In1 and F.Cu to B.Cu. Verify shared 0.12 mm supply branches including U3 and AA3 on UD1 for voltage drop and decoupling. Assembly flags remain at 30. No part or process change.
 
 ## Centered routes and DDR strobes
 
@@ -171,7 +181,7 @@ Verify from this directory with KiCad 10.0.4 and its Python bindings.
     kicad-cli pcb drc --schematic-parity --format json --refill-zones -o /tmp/refill.json probe/tau-zero-rpi-clone.kicad_pcb
     /usr/bin/python3 -c "import pcbnew as k; b=k.LoadBoard('probe/tau-zero-rpi-clone.kicad_pcb'); print(b.GetConnectivity().GetUnconnectedCount(False))"
 
-Both reports now have 178 opens, 98 warnings and zero other errors. For earlier dense probes the CLI stopped at 499 listed opens. [REA v199](https://github.com/CopperPilot/rea-hardware/pull/64) uses KiCad connectivity to recover the full count.
+Both reports now have 168 opens, 98 warnings and zero other errors. For earlier dense probes the CLI stopped at 499 listed opens. [REA v199](https://github.com/CopperPilot/rea-hardware/pull/64) uses KiCad connectivity to recover the full count.
 
 ## Supply and electrical limits
 
