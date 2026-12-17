@@ -1,10 +1,20 @@
 # Top-side radio and LPDDR4 routing experiment · 17 December 2026
 
-**Fabrication hold.** The [KiCad probe](probe/) has 64 unconnected items. The experimental schematic and board agree on connectivity. Electrical validation, part qualification and routing remain incomplete. Do not generate a BOM or assembly files from it. The published hardware and fabrication files are unchanged.
+**Fabrication hold.** The [KiCad probe](probe/) has 60 unconnected items. The experimental schematic and board agree on connectivity. Electrical validation, part qualification and routing remain incomplete. Do not generate a BOM or assembly files from it. The published hardware and fabrication files are unchanged.
 
 The working design keeps the 65 × 30 mm outline, existing external ports, ten copper layers and first-order HDI process. It trades 5 GHz for a top-side 2.4 GHz radio with Bluetooth and an onboard antenna. All 195 prospective component placements are on top. TP1 is bare underneath. A smaller radio removes the need to mate a cable beside J1. See the [original Zero W comparison](../assembly-stock/README.md) for the different antenna technology.
 
 The [USB-C host controller](USB-HOST.md) connects both CC lines and retains the 0.83 A switch. The current-setting resistor is connected. The protected input reaches U4. The switched output reaches both TYPEC2 contacts. The [spacing report](spacing.json) flags 30 pairs and does not classify U7.
+
+## PMIC power button
+
+From [the capacitor checkpoint](https://github.com/CopperPilot/tau-zero-rpi-clone/pull/38), U2.14 was trapped between RF copper and adjacent pads, above the Ethernet TX pair. The first via had only 0.166 mm hole clearance to pin 15. Moving it and bending both bottom traces together freed the In7 path to ED17. CP13 and CP14 join on top. All five PWRON pads including J1.18 now connect.
+
+![Projected geometry at pin 14 across the top, In7 and bottom](poweron.png)
+
+TX gained about 0.27 mm per leg. Median gap stays 0.155 mm at 0.095 mm width. Modeled differential impedance holds at 99.9 Ω and coupled share stays 100%. Projected coverage rises from 95.6 to 95.7%. Estimated skew at J1 goes from 0.27 to 0.28 ps. The approximately 53.8 ps ED16 branch asymmetry remains unresolved. These are geometric screens. The switch signal adds about 2.25 mm of projected gaps across four layers. Tracks rise from 2,894 to 2,919 and vias from 915 to 919 on existing spans. No placement or BOM change.
+
+KiCad saved and refilled reports have 60 opens, zero errors and 98 warnings each. ERC and schematic parity are clean. Fabrication remains on hold.
 
 ## CPU and system supply capacitors
 
