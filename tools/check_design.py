@@ -1,4 +1,4 @@
-"""Local release gate. Run with REA Hardware v217 or newer and KiCad 10."""
+"""Local release gate. Run with REA Hardware v218 or newer and KiCad 10."""
 from pathlib import Path
 
 import check_kicad
