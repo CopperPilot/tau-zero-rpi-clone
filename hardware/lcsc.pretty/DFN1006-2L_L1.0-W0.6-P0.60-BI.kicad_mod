@@ -6,10 +6,11 @@
 	(property "Reference" "REF**"
 		(at 0 -4 0)
 		(layer "F.SilkS")
-		(uuid "2c5453cb-c794-45a3-9c2d-ef6ec0a53827")
+		(hide yes)
+		(uuid "d0f81f70-ebf9-4c3a-bca7-a6c411111e02")
 		(effects
 			(font
-				(size 1 1)
+				(size 0.8 0.8)
 				(thickness 0.15)
 			)
 		)
@@ -17,7 +18,8 @@
 	(property "Value" "DFN1006-2L_L1.0-W0.6-P0.60-BI"
 		(at 0 4 0)
 		(layer "F.Fab")
-		(uuid "a902ab8f-7c34-4302-bc4f-1b48231ea43f")
+		(hide yes)
+		(uuid "d9ce6083-e709-44a4-999e-c920dc00d8ae")
 		(effects
 			(font
 				(size 1 1)
@@ -25,11 +27,11 @@
 			)
 		)
 	)
-	(property "Datasheet" ""
+	(property "Datasheet" "https://www.lcsc.com/datasheet/C2443373.pdf"
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "1ef0175c-7023-4b9d-a585-256dcf27a5f1")
+		(uuid "c14555cc-1860-4667-9a4d-4dd6a2753082")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -40,7 +42,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "211d296b-e363-4fed-a65d-4ab5112ebbcd")
+		(uuid "383078fc-1260-4891-b152-104b688f0a63")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -51,13 +53,40 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "5dccabd1-6e5f-4ba1-bc15-c88d35fe6c08")
+		(uuid "3e130620-e0fa-473d-867e-c7b35d83ef89")
 		(effects
 			(font
 				(size 1.27 1.27)
+				(thickness 0.15)
 			)
 		)
 	)
+	(property "LCSC" "C2443373"
+		(at 0 0 0)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "6f0bc2d2-230a-479f-a985-f8af6585d254")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "MPN" "PESD24VF1BLYL"
+		(at 0 0 0)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "538471a0-e43d-4b7e-80c9-69458e50cb26")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(sheetname "/Dual USB-C Power/Data, Status LEDs & AP6256 Wi-Fi/BT/")
+	(sheetfile "usbc_leds_wifi.kicad_sch")
 	(attr smd)
 	(duplicate_pad_numbers_are_jumpers no)
 	(fp_line
@@ -68,7 +97,7 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "2a42c33b-a624-4f7e-8f3a-92f8fd694bf7")
+		(uuid "a83da9b7-7772-4cb2-9dd8-e6ddf01de037")
 	)
 	(fp_line
 		(start -0.5 0.3)
@@ -78,7 +107,7 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "632c5546-4020-46c2-85ab-ab22e2f3b7cb")
+		(uuid "66b53d16-97fe-44a8-b828-9a68fb1f6649")
 	)
 	(fp_line
 		(start 0.5 -0.3)
@@ -88,7 +117,7 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "9a64690d-ac98-4e38-bba7-dc675146d51f")
+		(uuid "0b887b85-d8bc-43ff-8882-214b38d14f14")
 	)
 	(fp_line
 		(start 0.5 0.3)
@@ -98,12 +127,12 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "7f866f0f-2afe-4b2b-847d-542173c8c870")
+		(uuid "547178ea-87b7-4eef-a444-7a5f5d5e96a8")
 	)
 	(fp_text user "${REFERENCE}"
 		(at 0 0 0)
 		(layer "F.Fab")
-		(uuid "8b7b6ea9-74b7-4ac1-9279-a9549361a75e")
+		(uuid "c96176e6-8e12-45e9-ac5f-59d0ee4cb338")
 		(effects
 			(font
 				(size 1 1)
@@ -115,13 +144,13 @@
 		(at -0.3 0)
 		(size 0.4 0.6)
 		(layers "F.Cu" "F.Mask" "F.Paste")
-		(uuid "af881a6b-b47c-40d4-9c53-ad6b73aae002")
+		(uuid "56a6ea33-af74-44b0-842f-b999714bd2b7")
 	)
 	(pad "2" smd rect
 		(at 0.3 0)
 		(size 0.4 0.6)
 		(layers "F.Cu" "F.Mask" "F.Paste")
-		(uuid "960d2d52-cbdb-428b-b804-6f264509d59e")
+		(uuid "fa0408ab-55d8-4e4e-b71d-ac76d316acb4")
 	)
 	(embedded_fonts no)
 	(model "${KIPRJMOD}/lcsc.3dshapes/DFN1006-2L_L1.0-W0.6-H0.5.step"

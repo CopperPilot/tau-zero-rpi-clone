@@ -1,16 +1,12 @@
 {
     "$schema": "https://schemas.kicad.org/drc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-12-18T00:13:05",
-    "ignored_checks": [
-        {
-            "description": "Footprint doesn't match symbol's footprint filters",
-            "key": "footprint_filters_mismatch"
-        }
-    ],
+    "date": "2026-12-18T01:04:22",
+    "ignored_checks": [],
     "included_severities": [
         "error",
-        "warning"
+        "warning",
+        "exclusion"
     ],
     "kicad_version": "10.0.4",
     "schematic_parity": [],

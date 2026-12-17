@@ -1,5 +1,15 @@
 # Tau Zero: a 65 × 30 mm quad-core SBC with 32-bit LPDDR4, routed by CopperPilot
 
+**Engineering hold.** Open the [current KiCad 10 project](hardware/tau-zero-rpi-clone.kicad_pro) with its [local libraries](hardware/). The files under `fab/` belong to the [historical design](https://github.com/CopperPilot/tau-zero-rpi-clone/tree/a1e55ef4dfc4a1b7d664b38bb2c01ec2f909c97d/hardware). Do not order them against this revision.
+
+The [18 December verification](docs/compact-radio/README.md) reports zero ERC findings, zero unconnected items and zero DRC warnings or errors on both saved and refilled copper. No checks are ignored. Reproduce the checks from the repository root with `python3 tools/check_kicad.py` and KiCad 10.0.4. Keep the project file alongside the board so KiCad loads its HDI constraints.
+
+The 65 × 30 mm, ten-layer design uses 195 top-side placements, a 2.4 GHz CYW43438 radio with Bluetooth, an onboard antenna, a 2.5 A input eFuse and a default-current USB-C host with a nominal 0.83 A limit. Assembly spacing, high-speed routing, H616 timing, RF and power validation remain open. No fabrication, assembly or bring-up has taken place.
+
+## Historical design and routing study
+
+The following images, BOM, measurements and cost estimate describe the earlier two-sided design. The [current routing log](docs/compact-radio/README.md) tracks the first-order HDI revision.
+
 ![Tau Zero, 3D view](docs/images/render_iso.png)
 
 Tau Zero is a Raspberry Pi Zero-sized single-board computer: an Allwinner H616 quad-core Cortex-A53 SoC with 1 GB of
@@ -7,12 +17,6 @@ Tau Zero is a Raspberry Pi Zero-sized single-board computer: an Allwinner H616 q
 10, from the schematic to the last routed net. The routing of the LPDDR4 interface is the point of this repository; the
 story is in the blog post
 [How CopperPilot routes LPDDR4, and how it knows good routing from bad](https://copperpilot.ai/blog/lpddr4-routing-pi-zero-sized-board-ai-agent).
-
-**Fabrication hold.** Do not order the files in `fab/`. The published board and the
-experimental reroute are different revisions. The [top-only experiment](docs/compact-radio/README.md)
-uses a compact 2.4 GHz Wi-Fi and Bluetooth IC and a ceramic antenna. The latest
-routed checkpoint has 178 opens. The [review](REVIEW.md) describes earlier revisions.
-No board has been fabricated or powered on.
 
 ## What is on the board
 
@@ -78,7 +82,7 @@ routed at all): some lanes have less than 70% of their copper on their main laye
 byte 2 between In3 and In6), a few nets take more vias than their ends need, and 15 nets are longer than 1.6× their
 shortest path (2 of them above 2.5×). They are listed by `rea-hw route-quality`.
 
-## What is not done
+## Historical limitations
 
 See [REVIEW.md](REVIEW.md) for the review findings and the re-route's progress.
 
@@ -92,20 +96,20 @@ See [REVIEW.md](REVIEW.md) for the review findings and the re-route's progress.
   capacitors are too far from their balls; both are fixed in the re-route (see [REVIEW.md](REVIEW.md)).
 - **Silkscreen.** Reference designators are hidden on this dense board; use the BOM and placement file for assembly.
 - **Software.** No device tree or bring-up has been done. The H616/H618 is supported by mainline U-Boot and Linux.
-- **DRC warnings** (not errors) remain: tracks not centred on vias, library footprint mismatches, 17 dangling vias,
+- **Historical DRC** recorded 342 warnings including tracks not centred on vias, library footprint mismatches, 17 dangling vias,
   13 same-net vias closer than the hole-to-hole rule, 4 co-located holes (stacked blind/buried vias), 16 silk-over-copper.
 
-## Files
+## Files and revisions
 
 | Path | What |
 |---|---|
-| `hardware/` | KiCad 10 project: schematic (6 sheets), PCB, symbol/footprint libraries and 3D models |
-| `fab/tau-zero-rpi-clone-gerbers.zip` | Gerbers and drill files for all 10 layers, one drill file per blind/buried span |
-| `fab/tau-zero-rpi-clone-bom.csv`, `-cpl.csv` | BOM with LCSC part numbers and pick-and-place (JLCPCB format) |
-| `fab/tau-zero-rpi-clone.step` | 3D model of the assembled board |
-| `fab/QUOTE.md` | cost estimate for 5 assembled boards at JLCPCB, line by line |
+| `hardware/` | Current top-side KiCad project with all six sheets, libraries and 3D models |
+| Historical `fab/tau-zero-rpi-clone-gerbers.zip` | Gerbers and drill files for all 10 layers, one drill file per blind/buried span |
+| Historical `fab/tau-zero-rpi-clone-bom.csv`, `-cpl.csv` | BOM with LCSC part numbers and pick-and-place (JLCPCB format) |
+| Historical `fab/tau-zero-rpi-clone.step` | 3D model of the assembled board |
+| Historical `fab/QUOTE.md` | cost estimate for 5 assembled boards at JLCPCB, line by line |
 | `REVIEW.md` | first external review: findings, fixes, measurements |
-| `fab/tau-zero-rpi-clone-schematic.pdf` | schematic as PDF |
+| Historical `fab/tau-zero-rpi-clone-schematic.pdf` | schematic as PDF |
 | `docs/images/` | renders, routing pictures, charts |
 
 ## License

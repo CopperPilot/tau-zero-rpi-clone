@@ -1,5 +1,7 @@
 # Response to the first external review (December 2026)
 
+**Historical review.** See the [current project](hardware/) and [new verification report](docs/compact-radio/README.md) for the top-only revision. Warning and open counts below refer to earlier boards.
+
 A hardware engineer reviewed this board shortly after it was published and raised four points. Thank you: each one was
 checked against the files, and three of the four are real design problems. This page records what we found, what this
 update fixes, what is still open, and the checks we added to CopperPilot's pipeline so these are caught before a board

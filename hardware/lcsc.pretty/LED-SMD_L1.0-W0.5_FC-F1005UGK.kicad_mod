@@ -6,10 +6,11 @@
 	(property "Reference" "REF**"
 		(at 0 -4 0)
 		(layer "F.SilkS")
-		(uuid "2249fc90-8f62-4c8d-92f1-0185799d67fa")
+		(hide yes)
+		(uuid "98ab6b25-ce6c-48db-8674-223655f83fd0")
 		(effects
 			(font
-				(size 1 1)
+				(size 0.8 0.8)
 				(thickness 0.15)
 			)
 		)
@@ -17,7 +18,8 @@
 	(property "Value" "LED-SMD_L1.0-W0.5_FC-F1005UGK"
 		(at 0 4 0)
 		(layer "F.Fab")
-		(uuid "3662a0e0-2c65-440e-a045-ca865d15d8ba")
+		(hide yes)
+		(uuid "193d00f0-3331-4e59-bb05-0872624d6f88")
 		(effects
 			(font
 				(size 1 1)
@@ -25,11 +27,11 @@
 			)
 		)
 	)
-	(property "Datasheet" ""
+	(property "Datasheet" "https://lcsc.com/product-detail/Light-Emitting-Diodes-LED_FC-F1005UGK-520M5-green_C130723.html"
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "7998bcf3-ed2b-4a1c-acf3-7b17b37b1fa7")
+		(uuid "83dc5ecd-33f9-41a5-8545-6b986a86e0d6")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -40,7 +42,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "f4394d0e-d4de-447d-a1b4-1dca7927bdb2")
+		(uuid "05dcf8d1-d304-47e0-9602-921cf0df1887")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -51,13 +53,40 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "326558bd-c6d3-4f66-a31a-e4367a1f052a")
+		(uuid "04a787b6-dbbb-4d5b-8f20-0be57fff575c")
 		(effects
 			(font
 				(size 1.27 1.27)
+				(thickness 0.15)
 			)
 		)
 	)
+	(property "MPN" "NCD0402G1"
+		(at 0 0 0)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "aea03260-74f2-4f4c-8c28-a5de15e90e51")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "LCSC" "C130723"
+		(at 0 0 0)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "4e08d511-3244-4ded-883f-ba90fbf71ebd")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(sheetname "/Dual USB-C Power/Data, Status LEDs & AP6256 Wi-Fi/BT/")
+	(sheetfile "usbc_leds_wifi.kicad_sch")
 	(attr smd)
 	(duplicate_pad_numbers_are_jumpers no)
 	(fp_line
@@ -68,7 +97,7 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "e5f70edd-954d-4488-b09e-8ade701903c2")
+		(uuid "38cff083-9630-4d15-9371-03c3f87b9394")
 	)
 	(fp_line
 		(start -0.5 0.25)
@@ -78,7 +107,7 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "25ae3567-646f-4f67-95a1-a79c287f85a9")
+		(uuid "866e02c3-afc5-4549-ace2-de1427064985")
 	)
 	(fp_line
 		(start 0.5 -0.25)
@@ -88,7 +117,7 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "38bc62bd-b3d1-4846-abec-d5777339eca4")
+		(uuid "fd400639-db91-447a-b5ff-1f2f8306be43")
 	)
 	(fp_line
 		(start 0.5 0.25)
@@ -98,12 +127,12 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "16d94695-ec2d-4c7a-8ac3-693818ec29bd")
+		(uuid "3a3f4432-8d1d-4070-9e52-0a84ea0c1345")
 	)
 	(fp_text user "${REFERENCE}"
 		(at 0 0 0)
 		(layer "F.Fab")
-		(uuid "6eedee04-05ec-4d8e-b794-900b15bcf198")
+		(uuid "9b1041be-00ee-41f8-8b6f-d1ea45763eac")
 		(effects
 			(font
 				(size 1 1)
@@ -115,13 +144,13 @@
 		(at -0.37 0)
 		(size 0.35 0.5)
 		(layers "F.Cu" "F.Mask" "F.Paste")
-		(uuid "5b37ad12-a97a-4cf4-965b-132ed46c0c50")
+		(uuid "e9abdfa1-feb4-4d88-8b3d-6fb4752cd185")
 	)
 	(pad "2" smd rect
 		(at 0.37 0)
 		(size 0.35 0.5)
 		(layers "F.Cu" "F.Mask" "F.Paste")
-		(uuid "49606d1e-4ed9-47e2-9f81-fea7f660ab29")
+		(uuid "2a5a0d8d-4b15-40d9-ad4f-0cd36107f746")
 	)
 	(embedded_fonts no)
 	(model "${KIPRJMOD}/lcsc.3dshapes/LED-SMD_L1.0-W0.5_FC-F1005UGK.step"

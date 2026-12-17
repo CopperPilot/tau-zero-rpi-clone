@@ -6,10 +6,11 @@
 	(property "Reference" "REF**"
 		(at 0 -5.154 0)
 		(layer "F.SilkS")
-		(uuid "54788b0c-83e6-4702-9a2e-bcb5393e51c5")
+		(hide yes)
+		(uuid "c6b14870-47b1-47a2-b70f-ddb45243efba")
 		(effects
 			(font
-				(size 1 1)
+				(size 0.8 0.8)
 				(thickness 0.15)
 			)
 		)
@@ -17,7 +18,8 @@
 	(property "Value" "SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BL"
 		(at 0 5.154 0)
 		(layer "F.Fab")
-		(uuid "affa3d78-7dbc-4fd5-a1af-1f6c4cd84260")
+		(hide yes)
+		(uuid "37489ef9-38be-4d8e-9f65-6b29cd34b79a")
 		(effects
 			(font
 				(size 1 1)
@@ -25,11 +27,11 @@
 			)
 		)
 	)
-	(property "Datasheet" ""
+	(property "Datasheet" "https://lcsc.com/product-detail/PMIC-Power-Distribution-Switches_Silergy_SY6280AAC_SY6280AAC_C55136.html"
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "1985a3ce-8c71-4742-ab4d-7180a7aeef4e")
+		(uuid "17db8811-f50e-4d31-a3c6-0d5a286c6056")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -40,7 +42,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "d64d58e7-39b0-4299-9bc8-327e22035fce")
+		(uuid "f31c1d87-0543-4aa1-a0ae-cf9f08844adb")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -51,13 +53,42 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "072a8ca1-17e9-4041-afc9-61874ab6afc0")
+		(uuid "f49bc6ad-715b-4e15-960a-f06563298a20")
 		(effects
 			(font
 				(size 1.27 1.27)
+				(thickness 0.15)
 			)
 		)
 	)
+	(property "LCSC" "C55136"
+		(at 0 0 0)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "f694e052-cc4e-4c6a-baec-aabef3098b0f")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(property "MPN" "SY6280AAC"
+		(at 0 0 0)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "08fa6199-7f67-4be5-b875-dc0ff1319222")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(sheetname "/Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/")
+	(sheetfile "hdmi_sd_gpio_fpc.kicad_sch")
 	(attr smd)
 	(duplicate_pad_numbers_are_jumpers no)
 	(fp_line
@@ -67,8 +98,8 @@
 			(width 0.15)
 			(type solid)
 		)
-		(layer "F.SilkS")
-		(uuid "5764f0db-7fdc-439f-8431-963f4801da78")
+		(layer "F.Fab")
+		(uuid "85c17bd4-0fcc-4374-b500-6225a71197ae")
 	)
 	(fp_line
 		(start 0.48 -0.85)
@@ -78,7 +109,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "06d728a9-6610-4786-b166-fdbcb523833e")
+		(uuid "b7b2608b-57d4-482d-aeeb-44b8d589683f")
 	)
 	(fp_line
 		(start 1.53 0.85)
@@ -88,7 +119,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "7f8b81c1-3a32-4052-855e-d3b04264e167")
+		(uuid "9cf2fa72-d244-473f-b61f-b5dbabb08d3b")
 	)
 	(fp_circle
 		(center -1.65 1.14)
@@ -98,8 +129,8 @@
 			(type solid)
 		)
 		(fill no)
-		(layer "F.SilkS")
-		(uuid "151d10db-cd16-49b4-aff8-f9738da6b88d")
+		(layer "F.Fab")
+		(uuid "900a6d9e-a11a-48fc-a8cc-b27655aa3ec4")
 	)
 	(fp_circle
 		(center -1.42 1.37)
@@ -110,7 +141,7 @@
 		)
 		(fill no)
 		(layer "F.SilkS")
-		(uuid "a6a6fe22-a7e7-4dbf-aa77-a36d73e4762f")
+		(uuid "e809bea0-610b-41fd-be1e-79bbf1b302ed")
 	)
 	(fp_circle
 		(center -0.95 1.76)
@@ -121,7 +152,7 @@
 		)
 		(fill no)
 		(layer "Cmts.User")
-		(uuid "3ed3ea4f-52b7-4ab0-b526-73e32450066a")
+		(uuid "fad7a72a-ed3d-4fe5-a655-df6c1af81ffd")
 	)
 	(fp_line
 		(start -1.45 -0.78)
@@ -131,7 +162,7 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "92110275-dae4-4753-8a7b-0aa8c7bd68c8")
+		(uuid "be726f31-d214-48a0-baa0-5816aa142db0")
 	)
 	(fp_line
 		(start -1.45 0.78)
@@ -141,7 +172,7 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "6acb6d5c-9600-41bf-85dc-a7eaceba2763")
+		(uuid "7004a333-d660-4918-bf91-08bb7adf3233")
 	)
 	(fp_line
 		(start 1.45 -0.78)
@@ -151,7 +182,7 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "01a0b9cb-3290-4068-ba8a-c53931bc247d")
+		(uuid "da9c1c97-6507-4492-a22e-a797f4e30aad")
 	)
 	(fp_line
 		(start 1.45 0.78)
@@ -161,12 +192,12 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "44655dc8-55b0-49dc-b433-d60939e613e9")
+		(uuid "6d52cfdf-feae-49d8-bbd4-f2bebd83ce01")
 	)
 	(fp_text user "${REFERENCE}"
 		(at 0 0 0)
 		(layer "F.Fab")
-		(uuid "7fd37545-dc3b-4809-b445-6ff714b0e610")
+		(uuid "c055fde8-b4a9-412d-91f5-f5dff4340d0a")
 		(effects
 			(font
 				(size 1 1)
@@ -178,31 +209,31 @@
 		(at -0.95 1.15)
 		(size 0.49 1.157)
 		(layers "F.Cu" "F.Mask" "F.Paste")
-		(uuid "2e682303-6e7e-4978-b8db-beb98fd96132")
+		(uuid "173facdd-36b1-4f80-8398-ed0af9077fea")
 	)
 	(pad "2" smd rect
 		(at 0 1.15)
 		(size 0.49 1.157)
 		(layers "F.Cu" "F.Mask" "F.Paste")
-		(uuid "619bca7b-c105-4938-9014-f4030df50f80")
+		(uuid "bc0ab5ea-c3a8-4d51-aeb3-8bf9d1bc12d4")
 	)
 	(pad "3" smd rect
 		(at 0.95 1.15)
 		(size 0.49 1.157)
 		(layers "F.Cu" "F.Mask" "F.Paste")
-		(uuid "10433a01-bfbe-434e-880d-012232726f25")
+		(uuid "cce83cc9-6daf-4c62-9f58-8f42cd648fa2")
 	)
 	(pad "4" smd rect
 		(at 0.95 -1.15)
 		(size 0.49 1.175)
 		(layers "F.Cu" "F.Mask" "F.Paste")
-		(uuid "ad2a222c-ae78-4d42-9a26-40c642ae2e7f")
+		(uuid "ada491a1-0ee3-4420-9189-f99e427bed7c")
 	)
 	(pad "5" smd rect
 		(at -0.95 -1.15)
 		(size 0.49 1.175)
 		(layers "F.Cu" "F.Mask" "F.Paste")
-		(uuid "fec80e62-3202-4a25-978d-3ca67ab1ed3e")
+		(uuid "b32987c3-f6c8-474a-9331-283e396e506b")
 	)
 	(embedded_fonts no)
 	(model "${KIPRJMOD}/lcsc.3dshapes/SOT-23-5_L2.9-W1.6-H1.1-LS2.8-P0.95.step"
