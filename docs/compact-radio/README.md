@@ -1,10 +1,18 @@
 # Top-side radio and LPDDR4 routing experiment · 17 December 2026
 
-**Fabrication hold.** The [KiCad probe](probe/) has 34 unconnected items. The experimental schematic and board agree on connectivity. Electrical validation, part qualification and routing remain incomplete. Do not generate a BOM or assembly files from it. The published hardware and fabrication files are unchanged.
+**Fabrication hold.** The [KiCad probe](probe/) has 33 unconnected items. The experimental schematic and board agree on connectivity. Electrical validation, part qualification and routing remain incomplete. Do not generate a BOM or assembly files from it. The published hardware and fabrication files are unchanged.
 
 The working design keeps the 65 × 30 mm outline, existing external ports, ten copper layers and first-order HDI process. It trades 5 GHz for a top-side 2.4 GHz radio with Bluetooth and an onboard antenna. All 195 prospective component placements are on top. TP1 is bare underneath. A smaller radio removes the need to mate a cable beside J1. See the [original Zero W comparison](../assembly-stock/README.md) for the different antenna technology.
 
 The [USB-C host controller](USB-HOST.md) connects both CC lines and retains the 0.83 A switch. The current-setting resistor is connected. The protected input reaches U4. The switched output reaches both TYPEC2 contacts. The [spacing report](spacing.json) flags 33 pairs and does not classify U7.
+
+## PC5 pull-down and expansion routing
+
+The [indicator checkpoint](https://github.com/CopperPilot/tau-zero-rpi-clone/pull/45) left U1.D3 isolated. Moving PC16 out of the escape connects R19 in 19.06 mm. PC16 grows from 26.26 to 29.54 mm. An independent PH10 reroute cuts 41.58 to 24.02 mm. Letting PC15 yield instead took 19.63 mm for PC5 and added 3.99 mm to PC15. Yielding only PH10 or BT_ENABLE took 34.31 or 36.55 mm for PC5.
+
+![Before and after with highlighted PC5, PC16 and PH10 copper](vpic.png)
+
+KiCad reports 34 → 33 opens, zero other errors and 97 warnings saved and refilled. ERC and parity are clean. Tracks rise from 3,189 to 3,208 and vias from 963 to 970. The projected length outside adjacent pours rises from 0.62 to 1.90 mm for PC16 and 0.67 to 1.74 mm for PH10. PC5 adds 1.42 mm. This geometric screen cannot establish return continuity. DDR, USB and HDMI pairs retain their geometry. All 36 DDR findings remain. Placement, parts and HDI process are unchanged. No supplier quote.
 
 ## Indicator placement and status signal
 
