@@ -348,21 +348,9 @@
     },
     {
       "severity": "error",
-      "message": "[ddr] DDR_DQ17 has 4 vias (limit 2; TI SPRAD06C Tables 3-6/3-7: <= 2 per data trace, 3 per CA/CK trace)",
-      "where": "DDR_DQ17",
-      "fix": "reroute DDR_DQ17 on one layer between its end vias, removing 2 of the vias at (147.93, 103.67), (153.68, 100.35), (154.23, 99.40), (156.98, 102.96)"
-    },
-    {
-      "severity": "error",
       "message": "[ddr] DDR_DQ18 has 4 vias (limit 2; TI SPRAD06C Tables 3-6/3-7: <= 2 per data trace, 3 per CA/CK trace)",
       "where": "DDR_DQ18",
       "fix": "reroute DDR_DQ18 on one layer between its end vias, removing 2 of the vias at (158.21, 102.42), (149.86, 99.62), (149.86, 100.42), (147.28, 103.67)"
-    },
-    {
-      "severity": "error",
-      "message": "[ddr] DDR_DQ19 has 4 vias (limit 2; TI SPRAD06C Tables 3-6/3-7: <= 2 per data trace, 3 per CA/CK trace)",
-      "where": "DDR_DQ19",
-      "fix": "reroute DDR_DQ19 on one layer between its end vias, removing 2 of the vias at (147.93, 105.62), (153.26, 99.47), (156.98, 100.37), (153.26, 100.77)"
     },
     {
       "severity": "error",
@@ -420,8 +408,8 @@
     },
     {
       "severity": "error",
-      "message": "[ddr] via counts in byte - byte 2 differ by 2 (DDR_DQ17 4, DDR_DM2 2; allowed 0, TI SPRAD06C Tables 3-6/3-7)",
-      "where": "DDR_DQ17",
+      "message": "[ddr] via counts in byte - byte 2 differ by 2 (DDR_DQ18 4, DDR_DM2 2; allowed 0, TI SPRAD06C Tables 3-6/3-7)",
+      "where": "DDR_DQ18",
       "fix": "route the group's nets with the same layer changes"
     },
     {
@@ -495,12 +483,6 @@
       "message": "[ddr] DDR_DQS0_N: 13.0 mm of track closer than 3w (own group) / 5w (others) centre to centre; TI SPRAD06C Tables 3-6/3-7 allows 2w for at most 12.7 mm near the ends",
       "where": "DDR_DQS0_N",
       "fix": "spread the lane outside the ball fields (3w within the byte or CA group, 5w to other nets)"
-    },
-    {
-      "severity": "error",
-      "message": "[high_speed] DDR_CTRL: lengths spread 20.08 mm (longest DDR_ODT0 43.72, shortest DDR_RST_N 23.64); allowed 15.0 mm",
-      "where": "DDR_CTRL",
-      "fix": ""
     },
     {
       "severity": "error",
@@ -624,7 +606,7 @@
     }
   ],
   "metrics": {
-    "inputs_sha256": "e904e9dcaab9dd39527fc8d0598f0757c08b196e1ec84e7a7db3c5e877525c26",
+    "inputs_sha256": "a1a514267d6bc50db77966403622e2c0e345791bdc5737b43be275204a33ca25",
     "spacing": {
       "smd_spacing": {
         "checked": 160,
@@ -1041,7 +1023,7 @@
       },
       "DDR_CTRL": {
         "nets": 3,
-        "spread_mm": 20.08
+        "spread_mm": 10.4
       },
       "DDR_BYTE0": {
         "nets": 9,
@@ -1055,12 +1037,12 @@
       },
       "DDR_BYTE2": {
         "nets": 9,
-        "spread_mm": 8.21,
+        "spread_mm": 10.52,
         "plane_misses": 0
       },
       "DDR_BYTE3": {
         "nets": 9,
-        "spread_mm": 17.24,
+        "spread_mm": 16.62,
         "plane_misses": 0
       },
       "HDMI_TMDS": {

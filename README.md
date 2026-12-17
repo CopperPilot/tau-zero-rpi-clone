@@ -2,7 +2,7 @@
 
 **Engineering hold.** Open the [current KiCad 10 project](hardware/tau-zero-rpi-clone.kicad_pro) with its [local libraries](hardware/). The files under `fab/` belong to the [historical design](https://github.com/CopperPilot/tau-zero-rpi-clone/tree/a1e55ef4dfc4a1b7d664b38bb2c01ec2f909c97d/hardware). Do not order them against this revision.
 
-**The [critical design gate](docs/compact-radio/CRITICAL.md) fails.** Run `python3 tools/check_design.py` with REA Hardware v217 for the complete local screen.
+**The [critical design gate](docs/compact-radio/CRITICAL.md) fails.** Run `python3 tools/check_design.py` with REA Hardware v218 for the complete local screen.
 
 The [18 December verification](docs/compact-radio/README.md) reports zero ERC findings, zero unconnected items and zero DRC warnings or errors on both saved and refilled copper. No checks are ignored. Reproduce the checks from the repository root with `python3 tools/check_kicad.py` and KiCad 10.0.4. Keep the project file alongside the board so KiCad loads its HDI constraints.
 

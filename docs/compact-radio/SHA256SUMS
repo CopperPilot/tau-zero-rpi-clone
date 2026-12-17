@@ -92,7 +92,7 @@ da38d376f0efafddcb61f1c12013625a13321a4c1574a61a1ff6ad3908de9b9a  ../../hardware
 ee7080777765554ad0c68b5d11d7bb02341db333ddd8fbcb4e9ef8a4dcf03051  ../../hardware/power_pmic.kicad_sch
 44e7f798728ea77d1d14218706abb98fbd001918f0010db867a2d8a51634936f  ../../hardware/soc_core_clock_flash.kicad_sch
 f97ec64de966f166e0e4000a2651c6386869ac7a5a3f4aa8b401558e536a41e3  ../../hardware/sym-lib-table
-561ccf8c74a4348a515d8b5026b2542fc036081b9c324f88fcae4e588e0429fe  ../../hardware/tau-zero-rpi-clone.kicad_pcb
+9c556940dd7928a039b3cd6ee469b30fac814e119fd3d7f15865b809867f32a5  ../../hardware/tau-zero-rpi-clone.kicad_pcb
 7e244c3efbdec81d59ade957282688d353ccf88e298f3bd42559d55b8c80359b  ../../hardware/tau-zero-rpi-clone.kicad_pro
 aa148b2a3cd5a0e6a3b50ab15e069548ca59b697788b36d026a933c141531042  ../../hardware/tau-zero-rpi-clone.kicad_sch
 415cd709d1d80c35320eea691210357ecdbac4146957ae6f82efb40dbf78376e  ../../hardware/usbc_leds_wifi.kicad_sch

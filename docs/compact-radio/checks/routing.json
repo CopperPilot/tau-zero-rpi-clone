@@ -715,14 +715,14 @@
      },
      "DDR_ODT1": {
       "net": "DDR_ODT1",
-      "length": 35.909,
+      "length": 37.962,
       "vias": 4,
       "layers": {
-       "In7.Cu": 30.311,
+       "In7.Cu": 32.364,
        "In6.Cu": 5.598
       },
-      "out_length": 19.099,
-      "width_out": 0.1,
+      "out_length": 21.152,
+      "width_out": 0.0963,
       "width_in": 0.09,
       "off45_mm": 0.0,
       "off45": 0,
@@ -734,10 +734,10 @@
       "meander_groups": 0,
       "meander_bumps": 0,
       "meander_in_field_mm": 0.0,
-      "width_jumps": 2,
-      "detour": 1.301,
+      "width_jumps": 1,
+      "detour": 1.375,
       "min_route": 27.608,
-      "bends_per_10mm": 5.24,
+      "bends_per_10mm": 6.15,
       "pad_points": 3
      },
      "DDR_RST_N": {
@@ -771,7 +771,7 @@
     "is_pairs": false,
     "via_spread": 2,
     "main_layer": "In6.Cu",
-    "main_layer_share": 0.408,
+    "main_layer_share": 0.4,
     "routed": 3
    },
    "DDR_BYTE0": {
@@ -1328,13 +1328,12 @@
      },
      "DDR_DQ17": {
       "net": "DDR_DQ17",
-      "length": 14.703,
-      "vias": 4,
+      "length": 12.48,
+      "vias": 2,
       "layers": {
-       "In6.Cu": 13.525,
-       "F.Cu": 1.178
+       "In6.Cu": 12.48
       },
-      "out_length": 7.127,
+      "out_length": 4.711,
       "width_out": 0.09,
       "width_in": 0.09,
       "off45_mm": 0.0,
@@ -1348,9 +1347,9 @@
       "meander_bumps": 0,
       "meander_in_field_mm": 0.0,
       "width_jumps": 0,
-      "detour": 1.573,
+      "detour": 1.335,
       "min_route": 9.345,
-      "bends_per_10mm": 1.4,
+      "bends_per_10mm": 2.12,
       "pad_points": 2
      },
      "DDR_DQ18": {
@@ -1382,13 +1381,12 @@
      },
      "DDR_DQ19": {
       "net": "DDR_DQ19",
-      "length": 12.728,
-      "vias": 4,
+      "length": 11.247,
+      "vias": 2,
       "layers": {
-       "In6.Cu": 11.428,
-       "F.Cu": 1.3
+       "In2.Cu": 11.247
       },
-      "out_length": 8.582,
+      "out_length": 7.468,
       "width_out": 0.09,
       "width_in": 0.09,
       "off45_mm": 0.0,
@@ -1402,9 +1400,9 @@
       "meander_bumps": 0,
       "meander_in_field_mm": 0.0,
       "width_jumps": 0,
-      "detour": 1.134,
+      "detour": 1.002,
       "min_route": 11.226,
-      "bends_per_10mm": 1.17,
+      "bends_per_10mm": 1.34,
       "pad_points": 2
      },
      "DDR_DQ20": {
@@ -1520,7 +1518,7 @@
     "is_pairs": false,
     "via_spread": 2,
     "main_layer": "In6.Cu",
-    "main_layer_share": 0.889,
+    "main_layer_share": 0.815,
     "routed": 9
    },
    "DDR_BYTE3": {
@@ -2340,7 +2338,7 @@
   },
   "board": {
    "segments": 2170,
-   "length": 3987.24,
+   "length": 3985.77,
    "off45": 6,
    "off45_mm": 3.47
   }
@@ -2480,7 +2478,7 @@
   ],
   [
    "error",
-   "only 41% of the group's copper is on its main layer In6.Cu (a byte lane or bus runs on one layer, apart from its breakout) (picture: build/rea/routing/DDR_CTRL.png)",
+   "only 40% of the group's copper is on its main layer In6.Cu (a byte lane or bus runs on one layer, apart from its breakout) (picture: build/rea/routing/DDR_CTRL.png)",
    "DDR_CTRL",
    "rip up the nets that left the layer and route them on it"
   ],
@@ -2515,12 +2513,6 @@
    ""
   ],
   [
-   "error",
-   "DDR_DQ17: 4 vias (the group allows 2 for its 2 ends) (picture: build/rea/routing/DDR_BYTE2.png)",
-   "DDR_BYTE2",
-   "route it on its planned layer from fan-out via to fan-out via, without extra layer changes"
-  ],
-  [
    "warning",
    "DDR_DQ18: routed length is 1.715x the shortest octilinear path (meanders excluded)",
    "DDR_BYTE2",
@@ -2529,12 +2521,6 @@
   [
    "error",
    "DDR_DQ18: 4 vias (the group allows 2 for its 2 ends) (picture: build/rea/routing/DDR_BYTE2.png)",
-   "DDR_BYTE2",
-   "route it on its planned layer from fan-out via to fan-out via, without extra layer changes"
-  ],
-  [
-   "error",
-   "DDR_DQ19: 4 vias (the group allows 2 for its 2 ends) (picture: build/rea/routing/DDR_BYTE2.png)",
    "DDR_BYTE2",
    "route it on its planned layer from fan-out via to fan-out via, without extra layer changes"
   ],
