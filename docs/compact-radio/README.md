@@ -1,10 +1,20 @@
 # Top-side radio and LPDDR4 routing experiment · 17 December 2026
 
-**Fabrication hold.** The [KiCad probe](probe/) has 19 unconnected items. The experimental schematic and board agree on connectivity. Electrical validation, part qualification and routing remain incomplete. Do not generate a BOM or assembly files from it. The published hardware and fabrication files are unchanged.
+**Fabrication hold.** The [KiCad probe](probe/) has 16 unconnected items. The experimental schematic and board agree on connectivity. Electrical validation, part qualification and routing remain incomplete. Do not generate a BOM or assembly files from it. The published hardware and fabrication files are unchanged.
 
 The working design keeps the 65 × 30 mm outline, existing external ports, ten copper layers and first-order HDI process. It trades 5 GHz for a top-side 2.4 GHz radio with Bluetooth and an onboard antenna. All 195 prospective component placements are on top. TP1 is bare underneath. A smaller radio removes the need to mate a cable beside J1. See the [original Zero W comparison](../assembly-stock/README.md) for the different antenna technology.
 
 The [USB-C host controller](USB-HOST.md) connects both CC lines and retains the 0.83 A switch. The current-setting resistor is connected. The protected input reaches U4. The switched output reaches both TYPEC2 contacts. The [spacing report](spacing.json) flags 37 pairs including three around U7.
+
+## Reset and I2C1
+
+[Previous probe](https://github.com/CopperPilot/tau-zero-rpi-clone/pull/53) → this board. Early searches sent both I2C1 signals through (140.53, 109.76) mm on In2. Routing SDA to its existing via at (159.03, 116.30) first and taking SCL to RC4 from the north separates the exits. A16 now reaches reset. The resulting copper lengths including branches are 37.54 mm for reset, 48.05 mm for SDA and 80.74 mm for SCL. Each uses one new laser escape. Verify loading, edge rates and coupling near the antenna.
+
+![Reset and I2C1 copper before and after](rppic.png)
+
+The initial In6 clock path projected 27.40 mm outside adjacent pours. Ground tied to the TYPEC2 and HDMI1 shield contacts on In5, on either side of the antenna reserve, reduces that to 0.98 mm. The alternate 46.15 mm clock branch cut 13.83 mm across In4 and increased the projected gap on TYPEC1_CC1 to 9.30 mm. The retained 52.87 mm branch preserves CC1 coverage. Pin 8 coverage still degrades from 0.62 to 5.35 mm of gaps and GPIO PI0 from 1.43 to 5.04 mm. The clock changes references. These projections do not verify continuity. No change to projected DDR, USB data or HDMI pair coverage.
+
+KiCad confirms 19 → 16 opens, zero other errors and 97 warnings on disk and after refill. ERC and parity are clean. The probe has 3,485 segments and 1,017 vias. The same 36 DDR findings and 37 assembly flags remain. No change to placement, BOM or process. No quote.
 
 ## PMIC pull-ups, DRAM feed and I2C2
 
