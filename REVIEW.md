@@ -331,3 +331,13 @@ decoupling seven and the routing plan 51. No H616 package timing or SI sign-off.
 
 Local board SHA-256 `8cf8ea29da4a0bcc13bc3b39308f9d276ee835eb7ebd2e39a3790c78b9d893e2`.
 Held ZIP SHA-256 `8062ae6e3733cd0c47296f8ad3b9944496bad704c2cadc122a1fe411f0cec397`.
+
+## 17 December 2026 · 28 opens and a top-side antenna experiment
+
+[Board views, Raspberry Pi Zero W and Zero 2 W comparisons, replay plans, procurement data and limitations](docs/routing-v196/README.md)
+
+The Ethernet protection branch and PMIC feed reduce 30 opens to 28. Both local variants have
+zero KiCad errors saved and after refill, zero ERC findings and zero parity differences.
+The original U.FL conflicts with J1. A top-side X.FL clears the lands and passes package
+comparison but requires a different cable, fails the locked position and reduces USB coupling.
+The manufacturing hold remains in effect. Published hardware and fabrication files are unchanged.
