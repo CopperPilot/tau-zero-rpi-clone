@@ -1,10 +1,20 @@
 # Top-side radio and LPDDR4 routing experiment · 17 December 2026
 
-**Fabrication hold.** The [KiCad probe](probe/) has 16 unconnected items. The experimental schematic and board agree on connectivity. Electrical validation, part qualification and routing remain incomplete. Do not generate a BOM or assembly files from it. The published hardware and fabrication files are unchanged.
+**Fabrication hold.** The [KiCad probe](probe/) has 15 unconnected items. The experimental schematic and board agree on connectivity. Electrical validation, part qualification and routing remain incomplete. Do not generate a BOM or assembly files from it. The published hardware and fabrication files are unchanged.
 
 The working design keeps the 65 × 30 mm outline, existing external ports, ten copper layers and first-order HDI process. It trades 5 GHz for a top-side 2.4 GHz radio with Bluetooth and an onboard antenna. All 195 prospective component placements are on top. TP1 is bare underneath. A smaller radio removes the need to mate a cable beside J1. See the [original Zero W comparison](../assembly-stock/README.md) for the different antenna technology.
 
 The [USB-C host controller](USB-HOST.md) connects both CC lines and retains the 0.83 A switch. The current-setting resistor is connected. The protected input reaches U4. The switched output reaches both TYPEC2 contacts. The [spacing report](spacing.json) flags 37 pairs including three around U7.
+
+## Recovery input
+
+The [reset board](https://github.com/CopperPilot/tau-zero-rpi-clone/pull/54) left U1.B17 trapped between the I/O rail and GPIO PH4. Centering a laser drill on B17 broke the hole clearance to the rail. Shifting PH4 by 0.092 mm then conflicted with a ground drill. Moving that drill by 0.041 mm and placing the B17 laser 0.084 mm off center connects FEL to TP1 and RS9. PH4 remains 34.40 mm. Verify via-in-pad registration with the fabricator. The green and yellow routes cross on different layers.
+
+![B17, PH4 and the two fixed USB pairs](felview.png)
+
+An early trial moved USB2 by 0.10 mm. The retained board keeps both pairs fixed. The entire projected 0.09 mm width of both USB pairs stays over ground in the local 137.6–139.6 by 99–101 mm window. The minimum USB2 D+ centerline distance from the ground boundary remains 0.0536 mm. This small margin requires review.
+
+FEL grows from 9.47 to 40.26 mm including the test branch. Its new route cuts ground on In1, In4 and In8. Projected gaps increase for PI3 from 1.33 to 3.34 mm and PC5 on In3 from 0.57 to 2.22 mm. Critical pair and DDR projections hold. KiCad reports 16 → 15 opens, 97 warnings and zero other errors saved and refilled. ERC and parity are clean. There are 3,510 segments, 1,022 vias, 36 DDR findings and 37 assembly flags. No placement, parts or process change. No quote.
 
 ## Reset and I2C1
 
