@@ -1,0 +1,45 @@
+[
+  {
+    "id": "sourcing.bom",
+    "stage": "sourcing",
+    "title": "Every placed part has a live, in-stock part at the fab's parts source",
+    "status": "PASS",
+    "findings": [
+      {
+        "severity": "info",
+        "message": "67 extended parts (each adds a JLCPCB feeder fee); prefer basic parts where equivalent",
+        "where": "",
+        "fix": ""
+      }
+    ],
+    "metrics": {
+      "placed_symbols": 201,
+      "unique_parts": 71,
+      "extended_parts": 67
+    },
+    "evidence": [
+      "build/rea/parts.json"
+    ],
+    "seconds": 9.42
+  },
+  {
+    "id": "board.pd_autonomous",
+    "stage": "electrical",
+    "title": "A USB-PD charging input negotiates with no processor running",
+    "status": "PASS",
+    "findings": [
+      {
+        "severity": "info",
+        "message": "not applicable: no USB-PD controller on the boards",
+        "where": "",
+        "fix": ""
+      }
+    ],
+    "metrics": {
+      "host_driven": [],
+      "autonomous": []
+    },
+    "evidence": [],
+    "seconds": 0.49
+  }
+]
