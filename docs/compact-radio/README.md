@@ -1,10 +1,18 @@
 # Top-side radio and LPDDR4 routing experiment · 17 December 2026
 
-**Fabrication hold.** The [KiCad probe](probe/) has 38 unconnected items. The experimental schematic and board agree on connectivity. Electrical validation, part qualification and routing remain incomplete. Do not generate a BOM or assembly files from it. The published hardware and fabrication files are unchanged.
+**Fabrication hold.** The [KiCad probe](probe/) has 36 unconnected items. The experimental schematic and board agree on connectivity. Electrical validation, part qualification and routing remain incomplete. Do not generate a BOM or assembly files from it. The published hardware and fabrication files are unchanged.
 
 The working design keeps the 65 × 30 mm outline, existing external ports, ten copper layers and first-order HDI process. It trades 5 GHz for a top-side 2.4 GHz radio with Bluetooth and an onboard antenna. All 195 prospective component placements are on top. TP1 is bare underneath. A smaller radio removes the need to mate a cable beside J1. See the [original Zero W comparison](../assembly-stock/README.md) for the different antenna technology.
 
-The [USB-C host controller](USB-HOST.md) connects both CC lines and retains the 0.83 A switch. The current-setting resistor is connected. The protected input reaches U4. The switched output reaches both TYPEC2 contacts. The [spacing report](spacing.json) flags 30 pairs and does not classify U7.
+The [USB-C host controller](USB-HOST.md) connects both CC lines and retains the 0.83 A switch. The current-setting resistor is connected. The protected input reaches U4. The switched output reaches both TYPEC2 contacts. The [spacing report](spacing.json) flags 33 pairs and does not classify U7.
+
+## Buck feedback and USB enable
+
+From [the card checkpoint](https://github.com/CopperPilot/tau-zero-rpi-clone/pull/43), the R40 and R41 feedback divider sat past the header. Placing it to the east of U3 violated courtyards. Using In1 on the west side cut the reference under DDR including DQS3. Moving R44 to Q2 instead freed a top path for the 3.3 V sense trace from L2 and 5.60 mm of feedback copper. USB enable falls from 15.32 to 6.71 mm. The old 3.3 V via at R40 became redundant and was removed while preserving its bottom connection. Check regulator stability, noise near L2 and load response on hardware.
+
+![R40, R41 and R44 before and after](fbpic2.png)
+
+The three added assembly flags bring the total to 33. R40 and R41 have 0.296 mm land spacing to U1 and R44 has 0.411 mm against a 1 mm screening recommendation. U7 remains unclassified. These need JLCPCB review. No process or BOM change. No new projected gaps under critical routes. Tracks rise from 3,161 to 3,164 and vias fall from 959 to 958. Both checks have 36 opens and 97 warnings, zero errors, clean parity and ERC. DDR screening retains 36 findings. Fabrication remains on hold.
 
 ## Card command
 
