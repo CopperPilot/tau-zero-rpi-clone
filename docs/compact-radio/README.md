@@ -1,10 +1,18 @@
 # Top-side radio and LPDDR4 routing experiment · 17 December 2026
 
-**Fabrication hold.** The [KiCad probe](probe/) has 203 unconnected items. The experimental schematic and board agree on connectivity. Electrical validation, part qualification and routing remain incomplete. Do not generate a BOM or assembly files from it. The published hardware and fabrication files are unchanged.
+**Fabrication hold.** The [KiCad probe](probe/) has 201 unconnected items. The experimental schematic and board agree on connectivity. Electrical validation, part qualification and routing remain incomplete. Do not generate a BOM or assembly files from it. The published hardware and fabrication files are unchanged.
 
 The working design keeps the 65 × 30 mm outline, existing external ports, ten copper layers and first-order HDI process. It trades 5 GHz for a top-side 2.4 GHz radio with Bluetooth and an onboard antenna. All 194 prospective component placements are on top. TP1 is bare underneath. A smaller radio removes the need to mate a cable beside J1. See the [original Zero W comparison](../assembly-stock/README.md) for the different antenna technology.
 
-## CPU and system power distribution
+## Regulator feedback
+
+![PMIC feedback before and after offset escapes beside USB2](feedback.png)
+
+At [203 opens](https://github.com/CopperPilot/tau-zero-rpi-clone/pull/21), USB2 passed under U2 pin 16. Moving CP1 by 0.15 mm shorted it to BT_PCM_SYNC. A 0.022 mm move cleared DRC but cost 0.0105 mm² of projected USB2_DP reference copper. The accepted trial shifts CP1 by 0.075 mm and the Bluetooth via by 0.065 mm on each axis. The projected USB2 copper coverage and centerline coverage are unchanged from the starting board.
+
+Two offset laser vias lead to 6.90 mm SYS and 7.50 mm CPU feedback paths including top escapes. U2 pins 16 and 1 join their corresponding inductor output and all U1 loads, leaving eight capacitor connections open on these rails. Total vias rise from 824 to 826. The In1 routes reduce projected ground beneath other traces. The uncovered portions of BT_PCM_CLK and BT_UART_CTS_N grow by 0.80 and 0.88 mm, and LX2 loses 0.41 mm. Check feedback noise and return paths before release. The DDR benchmark remains at 50 findings. The parts and fabrication process are unchanged.
+
+## Earlier CPU and system power distribution
 
 [The radio checkpoint](https://github.com/CopperPilot/tau-zero-rpi-clone/pull/20) had 221 opens. In3 fragmented the pours and left 207. The first In5 version reached 205 but LP2 was isolated and DDR_CS1 projected over 4.6 mm of CPU copper. Trimming the east edge, shifting PH10_IR_RX 0.10 mm locally and adding a via in LP2 cleared the source path. A 1.56 mm top route connected L8 to J8. KiCad now groups LP1 with all 11 system balls and LP2 with all seven CPU balls. U2 pins 16 and 1 and eight capacitor pads remain disconnected on these rails. Do not power this board.
 
@@ -119,7 +127,7 @@ Verify from this directory with KiCad 10.0.4 and its Python bindings.
     kicad-cli pcb drc --schematic-parity --format json --refill-zones -o /tmp/refill.json probe/tau-zero-rpi-clone.kicad_pcb
     /usr/bin/python3 -c "import pcbnew as k; b=k.LoadBoard('probe/tau-zero-rpi-clone.kicad_pcb'); print(b.GetConnectivity().GetUnconnectedCount(False))"
 
-Both reports now have 203 opens, 378 warnings and zero other errors. For earlier dense probes the CLI stopped at 499 listed opens. [REA v199](https://github.com/CopperPilot/rea-hardware/pull/64) uses KiCad connectivity to recover the full count.
+Both reports now have 201 opens, 378 warnings and zero other errors. For earlier dense probes the CLI stopped at 499 listed opens. [REA v199](https://github.com/CopperPilot/rea-hardware/pull/64) uses KiCad connectivity to recover the full count.
 
 ## Supply and electrical limits
 
