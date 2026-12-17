@@ -1,10 +1,22 @@
 # Top-side radio and LPDDR4 routing experiment · 17 December 2026
 
-**Fabrication hold.** The [KiCad probe](probe/) has 52 unconnected items. The experimental schematic and board agree on connectivity. Electrical validation, part qualification and routing remain incomplete. Do not generate a BOM or assembly files from it. The published hardware and fabrication files are unchanged.
+**Fabrication hold.** The [KiCad probe](probe/) has 41 unconnected items. The experimental schematic and board agree on connectivity. Electrical validation, part qualification and routing remain incomplete. Do not generate a BOM or assembly files from it. The published hardware and fabrication files are unchanged.
 
 The working design keeps the 65 × 30 mm outline, existing external ports, ten copper layers and first-order HDI process. It trades 5 GHz for a top-side 2.4 GHz radio with Bluetooth and an onboard antenna. All 195 prospective component placements are on top. TP1 is bare underneath. A smaller radio removes the need to mate a cable beside J1. See the [original Zero W comparison](../assembly-stock/README.md) for the different antenna technology.
 
 The [USB-C host controller](USB-HOST.md) connects both CC lines and retains the 0.83 A switch. The current-setting resistor is connected. The protected input reaches U4. The switched output reaches both TYPEC2 contacts. The [spacing report](spacing.json) flags 30 pairs and does not classify U7.
+
+## HDMI control and peripheral branches
+
+The [SPI checkpoint](https://github.com/CopperPilot/tau-zero-rpi-clone/pull/41) had 52 opens. HSCL initially crossed a TYPEC2 locating hole. Adding hole clearance to the route search and moving a 14.64 mm In6 segment to In2 cut its projected gap from 14.64 to 0.55 mm for 0.09 mm extra copper. The entire 47.40 mm HSCL net now connects. HSDA, HHPD, I2C1_SCL_PI7 and LINEOUTR each gained one branch but all four still need U1. Reset now joins RS1, CS3 and RS7. A separate attempt to reach U1.A16 crossed LINEOUTR and opened 0.40 mm under RF_LINE and gaps under USB0 and USB2. Discarded.
+
+![Clock and partial branches](s3pic.png)
+
+An intermediate checkpoint had 44 opens. Joining HDMI1.14, ED7.4, D17.1 and RH6.2 closed three more. HDMI_CEC uses four through vias and 54.69 mm with about 1.67 mm of projected gaps. HCEC on the other side of RH6 is still open. The long paths need electrical review including bus loading and ESD performance.
+
+![CEC connection on the connector side of RH6](cecpic.png)
+
+Both KiCad checks report 41 opens, no errors and 97 warnings. Schematic ERC and parity are clean. Tracks rise from 3,009 to 3,110 and vias from 933 to 952, using the existing process. Existing differential geometry is unchanged, with no new projected gaps under those pairs. DDR screening retains 36 findings. No placement or BOM changes. Fabrication remains on hold.
 
 ## Radio power, card protection and SPI chip select
 
