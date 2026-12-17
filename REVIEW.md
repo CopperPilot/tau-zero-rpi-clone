@@ -72,6 +72,21 @@ The five fewer DDR findings come from removing unused copper. Byte lane 2 still 
 The SoC and connector escapes still need work. A trial that stripped HDMI lane 2 to make way for the Ethernet
 RX pair left the Ethernet pair open and also lost HDMI connectivity.
 
+### HDMI ground return
+
+A routing channel separated a small F.Cu ground pour by HDMI1 from the rest of the ground network. The original
+through-via stitcher found no clear drill path through the whole stack. The v187 repair added one laser microvia
+to the adjacent In1.Cu ground plane. It uses an existing drill span.
+
+![HDMI ground before stitching. The marked position is on the isolated F.Cu fill.](docs/images/hdmi-ground-before-stitch.png)
+
+![HDMI ground after stitching. A laser microvia at the marked position connects the fill to In1.Cu.](docs/images/hdmi-ground-after-stitch.png)
+
+Fresh and saved KiCad DRC agree at **0 design-rule errors and 33 unconnected items**, down from 34. The prototype
+still has three drill spans, 17 DDR findings, four high-speed findings and 40 route geometry findings. The remaining
+opens include the Ethernet, PMIC and SoC escape clusters. This is a routing experiment. The published fabrication
+package is still the refilled board documented above.
+
 ## Bill of materials and cost at JLCPCB
 
 - Every BOM line has an LCSC part that is in stock today (`sourcing.bom` gate, live catalogue).
