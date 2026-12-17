@@ -1,10 +1,10 @@
 # Top-side radio and LPDDR4 routing experiment · 17 December 2026
 
-**Fabrication hold.** The [KiCad probe](probe/) has 146 unconnected items. The experimental schematic and board agree on connectivity. Electrical validation, part qualification and routing remain incomplete. Do not generate a BOM or assembly files from it. The published hardware and fabrication files are unchanged.
+**Fabrication hold.** The [KiCad probe](probe/) has 137 unconnected items. The experimental schematic and board agree on connectivity. Electrical validation, part qualification and routing remain incomplete. Do not generate a BOM or assembly files from it. The published hardware and fabrication files are unchanged.
 
-The working design keeps the 65 × 30 mm outline, existing external ports, ten copper layers and first-order HDI process. It trades 5 GHz for a top-side 2.4 GHz radio with Bluetooth and an onboard antenna. All 194 prospective component placements are on top. TP1 is bare underneath. A smaller radio removes the need to mate a cable beside J1. See the [original Zero W comparison](../assembly-stock/README.md) for the different antenna technology.
+The working design keeps the 65 × 30 mm outline, existing external ports, ten copper layers and first-order HDI process. It trades 5 GHz for a top-side 2.4 GHz radio with Bluetooth and an onboard antenna. All 195 prospective component placements are on top. TP1 is bare underneath. A smaller radio removes the need to mate a cable beside J1. See the [original Zero W comparison](../assembly-stock/README.md) for the different antenna technology.
 
-See the [USB-C host attachment review](USB-HOST.md) before reworking TYPEC2. The existing circuit can energize VBUS with a marked cable alone.
+The [USB-C host controller](USB-HOST.md) connects both CC lines and retains the 0.83 A switch. The current-setting resistor and supply paths still need routing. The [spacing report](spacing.json) flags 29 pairs and does not classify U7.
 
 ## Complete ALDO1 connectivity
 
@@ -68,7 +68,7 @@ Removing 28 dangling signal vias and cleaning residual stubs leaves 794 vias and
 
 On [the previous board](https://github.com/CopperPilot/tau-zero-rpi-clone/pull/23), U4 separated U3 from L2. The first swap shorted U4 to DDR_CA5. Shifting L2 up 0.285 mm shorted it to USB1_DM. L2 stays fixed. The accepted swap and rotation connect U3 pin 3 to L2 on top using a 1.555 mm × 0.55 mm trace. Moving R39 and R46 reduces enable copper from 27.31 to 2.50 mm and removes four vias. USB1_VBUS_EN grew from 62.53 to 62.71 mm. U3 input, output distribution and feedback remain open. The DDR benchmark still fails with 50 findings.
 
-The [spacing report](spacing.json) now flags 30 pairs, down from 34. U3 to U4 and Q2 to U4 measure 0.133 and 0.174 mm against 0.4 mm. Both SOT-23-5 switches are nominally 3.0 mm wide in a 4.929 mm gap between the SoC and memory. Meeting the 1 mm recommendation on both sides will require a placement or part change.
+At this stage the spacing screen flagged 30 pairs, down from 34. U3 to U4 and Q2 to U4 measure 0.133 and 0.174 mm against 0.4 mm. Both SOT-23-5 switches are nominally 3.0 mm wide in a 4.929 mm gap between the SoC and memory. Meeting the 1 mm recommendation on both sides will require a placement or part change.
 
 ![Silkscreen around the switcher before and after moving conflicting marks](silk.png)
 
@@ -207,11 +207,11 @@ Verify from this directory with KiCad 10.0.4 and its Python bindings.
     kicad-cli pcb drc --schematic-parity --format json --refill-zones -o /tmp/refill.json probe/tau-zero-rpi-clone.kicad_pcb
     /usr/bin/python3 -c "import pcbnew as k; b=k.LoadBoard('probe/tau-zero-rpi-clone.kicad_pcb'); print(b.GetConnectivity().GetUnconnectedCount(False))"
 
-Both reports now have 146 opens, 98 warnings and zero other errors. For earlier dense probes the CLI stopped at 499 listed opens. [REA v199](https://github.com/CopperPilot/rea-hardware/pull/64) uses KiCad connectivity to recover the full count.
+Both reports now have 137 opens, 98 warnings and zero other errors. For earlier dense probes the CLI stopped at 499 listed opens. [REA v199](https://github.com/CopperPilot/rea-hardware/pull/64) uses KiCad connectivity to recover the full count.
 
 ## Supply and electrical limits
 
-The [provisional crosswalk](provisional.csv) records a stock snapshot for 970 placements across five boards. All 69 exact codes met nominal demand separately at JLCPCB and LCSC. The radio showed 32 at each and ANT1 showed 88 and 13 respectively. First-tier component prices total about $242.09 before attrition, board fabrication, setup, assembly, freight and tax. No inventory is reserved. The previous $704 estimate covered a different configuration. Neither figure is a quote.
+The [provisional crosswalk](provisional.csv) records a stock snapshot for 975 placements across five boards. All 71 exact codes met nominal demand separately at JLCPCB and LCSC. The radio showed 32 at each and ANT1 showed 88 and 13 respectively. First-tier component prices total about $248.49 before attrition, board fabrication, setup, assembly, freight and tax. No inventory is reserved. The previous $704 estimate covered a different configuration. Neither figure is a quote.
 
 Validate reduced passive ratings and effective capacitance, particularly C3 on 5 V and C4 on 3.3 V with 6.3 V parts. Review CP11 on RTCLDO, U61 exposed pad, radio straps, regulators, crystal drive, firmware and RF tuning. Reconcile the schematic and footprints before ERC, parity, placement verification, DFM and supplier review. No fabrication or bring-up has occurred.
 
