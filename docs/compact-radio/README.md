@@ -1,10 +1,18 @@
 # Top-side radio and LPDDR4 routing experiment · 17 December 2026
 
-**Fabrication hold.** The [KiCad probe](probe/) has 4 unconnected items. The experimental schematic and board agree on connectivity. Electrical validation, part qualification and routing remain incomplete. Do not generate a BOM or assembly files from it. The published hardware and fabrication files are unchanged.
+**Fabrication hold.** The [KiCad probe](probe/) has 3 unconnected items. The experimental schematic and board agree on connectivity. Electrical validation, part qualification and routing remain incomplete. Do not generate a BOM or assembly files from it. The published hardware and fabrication files are unchanged.
 
 The working design keeps the 65 × 30 mm outline, existing external ports, ten copper layers and first-order HDI process. It trades 5 GHz for a top-side 2.4 GHz radio with Bluetooth and an onboard antenna. All 195 prospective component placements are on top. TP1 is bare underneath. A smaller radio removes the need to mate a cable beside J1. See the [original Zero W comparison](../assembly-stock/README.md) for the different antenna technology.
 
 The [USB-C host controller](USB-HOST.md) connects both CC lines and retains the 0.83 A switch. The current-setting resistor is connected. The protected input reaches U4. The switched output reaches both TYPEC2 contacts. The [spacing report](spacing.json) flags 39 pairs including three around U7.
+
+## DDR calibration at L15
+
+From the [clock checkpoint](https://github.com/CopperPilot/tau-zero-rpi-clone/pull/64), moving RD5 from (124.98,119.39) to (152.04,96.15) and shifting UART5 TX and the 3.3 V I/O rail allows 12.125 mm of SZQ copper and two through vias. TX grows by 0.342 mm and the rail by 0.319 mm. The In5 path has a 0.030 mm jog to clear the REXT and rail holes. Straightening it failed clearance.
+
+![SZQ copper](szview.png)
+
+The 13.81 and 17.98 mm trials each added 0.331 mm of ground gaps under CS1, DQ16 and DQ22. The shorter of those also added two assembly flags. The selected route leaves the 39 spacing flags and DDR projections unchanged. Gaps under the In6 rail increase from 2.83 to 7.40 mm and VRA2 from 0.64 to 2.01 mm. Check analog sensitivity, power integrity and calibration against H616 requirements. The DDR benchmark still has 36 findings. Only SZQ newly connects. ERC and parity pass. Saved and refilled DRC each report three opens, zero other errors and 99 warnings. Same HDI and parts, no quote.
 
 ## PMIC clock at C18
 
