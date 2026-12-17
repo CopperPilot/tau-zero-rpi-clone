@@ -9,10 +9,10 @@ story is in the blog post
 [How CopperPilot routes LPDDR4, and how it knows good routing from bad](https://copperpilot.ai/blog/lpddr4-routing-pi-zero-sized-board-ai-agent).
 
 **Fabrication hold.** Do not order the files in `fab/`. The published board and the
-experimental reroute are different revisions. The latest experimental board still
-has 30 unconnected items and an antenna connector that intersects the expansion
-connector. See [the measured review](REVIEW.md) for the assembly and routing
-checks. No board has been fabricated or powered on.
+experimental reroute are different revisions. The [top-only experiment](docs/compact-radio/README.md)
+uses a compact 2.4 GHz Wi-Fi and Bluetooth IC and a ceramic antenna. The first
+routed checkpoint has 425 opens. The [review](REVIEW.md) describes earlier revisions.
+No board has been fabricated or powered on.
 
 ## What is on the board
 
