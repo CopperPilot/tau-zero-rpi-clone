@@ -1,10 +1,18 @@
 # Top-side radio and LPDDR4 routing experiment · 17 December 2026
 
-**Fabrication hold.** The [KiCad probe](probe/) has 30 unconnected items. The experimental schematic and board agree on connectivity. Electrical validation, part qualification and routing remain incomplete. Do not generate a BOM or assembly files from it. The published hardware and fabrication files are unchanged.
+**Fabrication hold.** The [KiCad probe](probe/) has 29 unconnected items. The experimental schematic and board agree on connectivity. Electrical validation, part qualification and routing remain incomplete. Do not generate a BOM or assembly files from it. The published hardware and fabrication files are unchanged.
 
 The working design keeps the 65 × 30 mm outline, existing external ports, ten copper layers and first-order HDI process. It trades 5 GHz for a top-side 2.4 GHz radio with Bluetooth and an onboard antenna. All 195 prospective component placements are on top. TP1 is bare underneath. A smaller radio removes the need to mate a cable beside J1. See the [original Zero W comparison](../assembly-stock/README.md) for the different antenna technology.
 
 The [USB-C host controller](USB-HOST.md) connects both CC lines and retains the 0.83 A switch. The current-setting resistor is connected. The protected input reaches U4. The switched output reaches both TYPEC2 contacts. The [spacing report](spacing.json) flags 33 pairs and does not classify U7.
+
+## Power controller GPO
+
+The [previous location](https://github.com/CopperPilot/tau-zero-rpi-clone/pull/47) put CP12 above the Ethernet transmit pair. A through via there would hit both traces. The first move overlapped C5's courtyard. Moving too far west overlapped ED11. Centering CP12 at (128.54, 98.12) mm with pad 1 north clears KiCad's courtyards and connects U2.8 with 5.08 mm of 0.09 mm copper. Two added through vias take the total to 975. The ground microvia follows pad 2.
+
+![Top view of CP12 and Ethernet before and after](mpview.png)
+
+Both saved and refilled results give 30 → 29 opens, zero other errors and 97 warnings. ERC and schematic parity are clean. Projected adjacent pour gaps change only for GPO, adding 0.28 mm on top and 1.21 mm on In6. No critical pair moved. There are still 36 DDR findings and 33 flagged assembly pairs. CP12 is absent from that list. Recheck the tight fit during supplier review. No BOM or HDI change. No quote.
 
 ## System supply capacitors
 
