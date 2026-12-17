@@ -73,3 +73,13 @@ The X.FL trial still has 28 open items, 16 DDR errors, three USB high-speed erro
 | U.FL plot archive | `eb2c1bad3f2dfb59869ea60827a2a2b43f00608db5751493e91bdf5a6e254128` |
 | X.FL board | `6446916f7f0bd39ad41c361e90e8e9d235f6ad09b55977b4bc2090a50b1f7d79` |
 | X.FL plot archive | `443469acf14a675d6f6cf32f646348ed7b526f3bb38b3bfa83c43e5d9476e4dc` |
+
+## Retain the U.FL cable and move the receptacle
+
+A 0.05 mm placement grid with four rotations screened the original U.FL envelope against fixed front-side components, mounting clearances and the board edge. At the nearest screened location to R10.1, the coaxial axis is at (146.25, 93.50) mm and the rotated signal pad is 26.55 mm from R10.1. The screen approximates bodies and omits the plug. This is a candidate site, not proof of a global optimum.
+
+![U.FL edge placement crossing USB1 and HDMI](edge-ufl.png)
+
+KiCad found 29 opens and 41 errors after the placement-only refill. The errors comprise 15 shorts, 15 solder mask bridges, seven hole clearance violations and four other clearance violations. USB1, HDMI lane 2, TYPEC2_CC1 and DXIN would need attention before routing the RF feed. This trial is rejected. It does not establish that a redesigned edge region is infeasible.
+
+Three 32-second-budget searches from the same 28-open control locked unrelated copper. The router estimated Ethernet joins 3 → 6, PMIC 4 → 5 and Bluetooth 4 → 4. None qualified for acceptance. All three boards retained the exact input hash. The Bluetooth search reported one routed net internally but all four remained open on the preserved board. Target U1.A20 and the ED16.4 branch as fixed endpoints in the next joint TX escape, preserving the new via and measuring both legs.
