@@ -1,5 +1,5 @@
 {
-  "checked": 159,
+  "checked": 160,
   "unclassified": [
     "ANT1",
     "CP26",
@@ -34,11 +34,19 @@
     "TYPEC1",
     "TYPEC2",
     "U61",
-    "U7",
     "XS1",
     "Y2"
   ],
   "pairs": [
+    {
+      "refs": [
+        "RP3",
+        "U7"
+      ],
+      "side": "top",
+      "gap_mm": 0.1275,
+      "recommended_mm": 1.0
+    },
     {
       "refs": [
         "U3",
@@ -47,6 +55,24 @@
       "side": "top",
       "gap_mm": 0.1325,
       "recommended_mm": 0.4
+    },
+    {
+      "refs": [
+        "CU7",
+        "U7"
+      ],
+      "side": "top",
+      "gap_mm": 0.15,
+      "recommended_mm": 1.0
+    },
+    {
+      "refs": [
+        "RP4",
+        "U7"
+      ],
+      "side": "top",
+      "gap_mm": 0.159,
+      "recommended_mm": 1.0
     },
     {
       "refs": [

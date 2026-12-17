@@ -1,10 +1,24 @@
 # Top-side radio and LPDDR4 routing experiment · 17 December 2026
 
-**Fabrication hold.** The [KiCad probe](probe/) has 28 unconnected items. The experimental schematic and board agree on connectivity. Electrical validation, part qualification and routing remain incomplete. Do not generate a BOM or assembly files from it. The published hardware and fabrication files are unchanged.
+**Fabrication hold.** The [KiCad probe](probe/) has 26 unconnected items. The experimental schematic and board agree on connectivity. Electrical validation, part qualification and routing remain incomplete. Do not generate a BOM or assembly files from it. The published hardware and fabrication files are unchanged.
 
 The working design keeps the 65 × 30 mm outline, existing external ports, ten copper layers and first-order HDI process. It trades 5 GHz for a top-side 2.4 GHz radio with Bluetooth and an onboard antenna. All 195 prospective component placements are on top. TP1 is bare underneath. A smaller radio removes the need to mate a cable beside J1. See the [original Zero W comparison](../assembly-stock/README.md) for the different antenna technology.
 
-The [USB-C host controller](USB-HOST.md) connects both CC lines and retains the 0.83 A switch. The current-setting resistor is connected. The protected input reaches U4. The switched output reaches both TYPEC2 contacts. The [spacing report](spacing.json) flags 33 pairs and does not classify U7.
+The [USB-C host controller](USB-HOST.md) connects both CC lines and retains the 0.83 A switch. The current-setting resistor is connected. The protected input reaches U4. The switched output reaches both TYPEC2 contacts. The [spacing report](spacing.json) flags 36 pairs including three around U7.
+
+## Header pull-up and TV protection
+
+From the [SPI checkpoint](https://github.com/CopperPilot/tau-zero-rpi-clone/pull/49), two branches close. Both nets still need processor escapes. Moving the 0.12 mm bottom 5 V trace locally by 0.13 mm permits a drill at RC5. The pull-up to pin 3 uses 15.30 mm and three vias. Shifting the middle via 0.045 mm restored the original SD command projection after the first trial added a 0.063 mm gap.
+
+![RC5 and header pin 3](i2pic.png)
+
+ED18 was beside the far mounting hole. Positions south of J1 conflicted with H3. Moving the diode below RP2 and shifting the local TYPEC1_CC2 branch by 0.10 mm clears the lands. ED18 reaches J1.20 in 4.30 mm through two vias. Verify ESD performance and ground return. U1.J21 and U1.E6 remain open.
+
+![TV diode and CC2 before and after](eview.png)
+
+KiCad saved and refilled results give 28 → 26 opens, 97 warnings, zero other errors and clean parity. ERC is clean. The probe has 3,295 track segments and 985 vias. Added projected gaps are 0.83 mm for TV and 2.66 mm for SDA. Other projections are unchanged. All 36 DDR findings remain. Parts and HDI are unchanged. No supplier quote.
+
+[REA v212](https://github.com/CopperPilot/rea-hardware/pull/77) now recognizes U7's X2QFN package. Both boards have 160 classified parts and 36 flagged pairs. The previous screen missed the 0.1275, 0.150 and 0.159 mm gaps to RP3, CU7 and RP4. [JLCPCB recommends 1 mm](https://jlcpcb.com/help/article/minimum-spacing-for-smd-components) for these pairs. ED18 is still unclassified. The spacing report is a partial screen.
 
 ## Two SPI1 chip selects
 
