@@ -1,10 +1,20 @@
 # Top-side radio and LPDDR4 routing experiment · 17 December 2026
 
-**Fabrication hold.** The [KiCad probe](probe/) has 29 unconnected items. The experimental schematic and board agree on connectivity. Electrical validation, part qualification and routing remain incomplete. Do not generate a BOM or assembly files from it. The published hardware and fabrication files are unchanged.
+**Fabrication hold.** The [KiCad probe](probe/) has 28 unconnected items. The experimental schematic and board agree on connectivity. Electrical validation, part qualification and routing remain incomplete. Do not generate a BOM or assembly files from it. The published hardware and fabrication files are unchanged.
 
 The working design keeps the 65 × 30 mm outline, existing external ports, ten copper layers and first-order HDI process. It trades 5 GHz for a top-side 2.4 GHz radio with Bluetooth and an onboard antenna. All 195 prospective component placements are on top. TP1 is bare underneath. A smaller radio removes the need to mate a cable beside J1. See the [original Zero W comparison](../assembly-stock/README.md) for the different antenna technology.
 
 The [USB-C host controller](USB-HOST.md) connects both CC lines and retains the 0.83 A switch. The current-setting resistor is connected. The protected input reaches U4. The switched output reaches both TYPEC2 contacts. The [spacing report](spacing.json) flags 33 pairs and does not classify U7.
+
+## Two SPI1 chip selects
+
+[CP12 checkpoint](https://github.com/CopperPilot/tau-zero-rpi-clone/pull/48) → this probe. The escape to header pin 26 was blocked. For each 0.01 mm grid trial, release one net, search for CS1 and try restoring the displaced connection. The initial 9 mm margin failed to restore CS0, clock or MISO. A wider 15 mm search proposed paths of 52.92, 54.73 and 56.94 mm respectively. Those alternatives were discarded before board verification.
+
+![Before and after the coordinated GPIO PI2 and CS1 reroute](hrpic.png)
+
+Releasing GPIO PI2 connects both signals within the smaller window. U1.A12 to DP40.26 takes 34.89 mm and three vias. PI2 grows from 17.35 to 38.75 mm and two to four vias. The projected length outside adjacent pours is 6.60 mm for CS1 and grows from 1.33 to 3.01 mm for PI2. Review these detours before signoff. Clock, data, CS0 and differential routes are unchanged.
+
+KiCad reports 29 → 28 opens, 97 warnings and zero other errors both saved and refilled. ERC and parity are clean. The probe has 3,278 track segments and 980 vias. The 36 DDR findings remain. No placement, parts or fabrication process change. No quote.
 
 ## Power controller GPO
 
