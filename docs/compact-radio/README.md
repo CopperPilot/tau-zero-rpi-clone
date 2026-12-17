@@ -1,10 +1,18 @@
 # Top-side radio and LPDDR4 routing experiment · 17 December 2026
 
-**Fabrication hold.** The [KiCad probe](probe/) has 137 unconnected items. The experimental schematic and board agree on connectivity. Electrical validation, part qualification and routing remain incomplete. Do not generate a BOM or assembly files from it. The published hardware and fabrication files are unchanged.
+**Fabrication hold.** The [KiCad probe](probe/) has 135 unconnected items. The experimental schematic and board agree on connectivity. Electrical validation, part qualification and routing remain incomplete. Do not generate a BOM or assembly files from it. The published hardware and fabrication files are unchanged.
 
 The working design keeps the 65 × 30 mm outline, existing external ports, ten copper layers and first-order HDI process. It trades 5 GHz for a top-side 2.4 GHz radio with Bluetooth and an onboard antenna. All 195 prospective component placements are on top. TP1 is bare underneath. A smaller radio removes the need to mate a cable beside J1. See the [original Zero W comparison](../assembly-stock/README.md) for the different antenna technology.
 
-The [USB-C host controller](USB-HOST.md) connects both CC lines and retains the 0.83 A switch. The current-setting resistor and supply paths still need routing. The [spacing report](spacing.json) flags 29 pairs and does not classify U7.
+The [USB-C host controller](USB-HOST.md) connects both CC lines and retains the 0.83 A switch. The current-setting resistor is connected. Input and output distribution remain open. The [spacing report](spacing.json) flags 29 pairs and does not classify U7.
+
+## USB host switch
+
+![Enable and current-setting routes before and after](switchpic.png)
+
+[The controller checkpoint](https://github.com/CopperPilot/tau-zero-rpi-clone/pull/31) left R44 and R45 on the opposite end of the board. Two local attempts overlapped Q2 or UD1. Two further trials each completed only one of the two resistor nets. Moving CS8 toward U1 freed its site for R45. CS8 is still open at U1.D13. R44 now sits above L2.
+
+Flipping R45 avoids two layer changes. Its 5.58 mm current-setting trace stays on top. Enable copper drops from 55.15 mm and four vias to 15.32 mm with none. The projected gap beneath enable drops from 0.338 mm to zero. U3 and U4 share a 0.52 mm wide 5 V link, still isolated from the main feed. The board drops from 137 to 135 opens and from 850 to 846 vias. The same 98 warnings, 29 spacing flags and 36 DDR findings remain. Check noise coupling near the regulator, actual overload behavior and input voltage drop. No component or process change.
 
 ## Complete ALDO1 connectivity
 
@@ -207,7 +215,7 @@ Verify from this directory with KiCad 10.0.4 and its Python bindings.
     kicad-cli pcb drc --schematic-parity --format json --refill-zones -o /tmp/refill.json probe/tau-zero-rpi-clone.kicad_pcb
     /usr/bin/python3 -c "import pcbnew as k; b=k.LoadBoard('probe/tau-zero-rpi-clone.kicad_pcb'); print(b.GetConnectivity().GetUnconnectedCount(False))"
 
-Both reports now have 137 opens, 98 warnings and zero other errors. For earlier dense probes the CLI stopped at 499 listed opens. [REA v199](https://github.com/CopperPilot/rea-hardware/pull/64) uses KiCad connectivity to recover the full count.
+Both reports now have 135 opens, 98 warnings and zero other errors. For earlier dense probes the CLI stopped at 499 listed opens. [REA v199](https://github.com/CopperPilot/rea-hardware/pull/64) uses KiCad connectivity to recover the full count.
 
 ## Supply and electrical limits
 
