@@ -19,7 +19,7 @@ ED14 at x 146.75, y 113.08 blocked the second CC branch. Moving it near U7 freed
 
 ERC and parity were clean. The two circuits have different pad counts. Modeled USB, HDMI and DDR clock and strobe skew stayed unchanged. Projected gaps under PMU_IRQ_N increased 0.0017 mm. DDR still fails with 36 benchmark findings. The 195 unique top placements match all 71 provisional part codes by reference. Five-board parts rose from $242.09 to $248.49 at the refreshed prices. No board process change or supplier quote.
 
-[TI sections 7.2 and 7.3](https://www.ti.com/lit/ds/symlink/tusb320lai.pdf) describe mode selection and attach signaling. Check the active-low ID to Q2 path, 3.3 V sequencing, bypass and switch behavior on hardware. Legacy Type-C 1.0 dual-role devices have an interoperability limitation. CP26 moved electrically to the switch input and remains remote. At this checkpoint CP27, R45 and power distribution needed routing. The [switch revision](README.md#usb-host-switch) connects R45. Verify capacitance, inrush and discharge before release.
+[TI sections 7.2 and 7.3](https://www.ti.com/lit/ds/symlink/tusb320lai.pdf) describe mode selection and attach signaling. Check the active-low ID to Q2 path, 3.3 V sequencing, bypass and switch behavior on hardware. Legacy Type-C 1.0 dual-role devices have an interoperability limitation. CP26 moved electrically to the switch input and remains remote. At this checkpoint CP27, R45 and power distribution needed routing. The [switch revision](README.md#usb-host-switch) connects R45 and the [output revision](README.md#usb-host-power-and-microsd) connects CP27 and the host supply. Verify capacitance, inrush and discharge before release.
 
 ## Earlier comparison
 
