@@ -94,15 +94,6 @@
     },
     {
       "refs": [
-        "CD5",
-        "UD1"
-      ],
-      "side": "top",
-      "gap_mm": 0.28326,
-      "recommended_mm": 1.0
-    },
-    {
-      "refs": [
         "CD6",
         "UD1"
       ],
@@ -117,6 +108,15 @@
       ],
       "side": "top",
       "gap_mm": 0.3175,
+      "recommended_mm": 1.0
+    },
+    {
+      "refs": [
+        "CD5",
+        "UD1"
+      ],
+      "side": "top",
+      "gap_mm": 0.35326,
       "recommended_mm": 1.0
     },
     {
