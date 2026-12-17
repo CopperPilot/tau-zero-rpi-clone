@@ -1,6 +1,14 @@
 # Critical design gate • fabrication hold
 
-Run `python3 tools/check_design.py` with KiCad 10 and [REA v218](https://github.com/CopperPilot/rea-hardware/pull/83) installed. The command first checks every sheet, saved and refilled copper, parity and project exclusions. It then requires `board.critical` to pass. For a fast electrical trial use `rea-hw gates . --only board.critical --offline --json`. The [profile](../../rea/critical.json) records each endpoint and limit. Only one main PCB is supported.
+Run `python3 tools/check_design.py` with KiCad 10 and [REA v219](https://github.com/CopperPilot/rea-hardware/pull/84) installed. The command first checks every sheet, saved and refilled copper, parity and project exclusions. It then requires `board.critical` to pass. For a fast electrical trial use `rea-hw gates . --only board.critical --offline --json`. The [profile](../../rea/critical.json) records each endpoint and limit. Only one main PCB is supported.
+
+## Current release decision
+
+[The critical check fails](checks/critical.json). On unchanged 65e69ef copper, reviewing the actual refill raises decoupling findings from 45 to 50. Of 38 capacitors, 30 exceed the distance screen. Fourteen pads miss the local via screen and six rails lack local coverage. There are still 34 spacing pairs, 35 footprints awaiting classification, 31 DDR findings, 18 USB findings, one unresolved group impedance and eleven missing electrical cases.
+
+![CP4 and CP8 via positions relative to the In5 fill](fill-contact.png)
+
+The previous check credited any via spanning a plane layer. CP4, CP5, CP7, CP8 and CS6 have nearby vias outside their rail fills. The nearest qualifying vias to CP4 and CP8 are 10.72 and 1.60 mm from the pads. The image measures a different distance, from the nearby via center to the nearest fill edge. These components may feed a regulator or a remote load through traces. Check their function and loop before relocating them. A separate 0.01 mm grid search inside 0.69 mm of CS4, CD1, CD3, CD8 and CD9 found no clear direct through-via placement into the existing fill with other copper fixed.
 
 ## Baseline and first intervention
 
@@ -26,7 +34,7 @@ KiCad ERC, schematic parity, saved and refilled DRC have no findings. Local rehe
 
 ## DDR routing trial • current hardware
 
-[REA v218](https://github.com/CopperPilot/rea-hardware/pull/83) separates the path to memory from the resistor branch and counts via travel consistently. This corrected the original 20.08 mm control spread to 15.45 mm on unchanged copper. Compare [2bef391 remeasured](checks/ddr-before.json) to the [current board](checks/critical.json) with identical limits.
+[REA v218](https://github.com/CopperPilot/rea-hardware/pull/83) separates the path to memory from the resistor branch and counts via travel consistently. This corrected the original 20.08 mm control spread to 15.45 mm on unchanged copper. Compare [2bef391 remeasured](checks/ddr-before.json) to the [same-version result](checks/ddr-after.json) with identical limits.
 
 ![Top projection of the two data paths and ODT1](ddr-paths.png)
 
