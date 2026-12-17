@@ -1,10 +1,20 @@
 # Top-side radio and LPDDR4 routing experiment · 17 December 2026
 
-**Fabrication hold.** The [KiCad probe](probe/) has 26 unconnected items. The experimental schematic and board agree on connectivity. Electrical validation, part qualification and routing remain incomplete. Do not generate a BOM or assembly files from it. The published hardware and fabrication files are unchanged.
+**Fabrication hold.** The [KiCad probe](probe/) has 25 unconnected items. The experimental schematic and board agree on connectivity. Electrical validation, part qualification and routing remain incomplete. Do not generate a BOM or assembly files from it. The published hardware and fabrication files are unchanged.
 
 The working design keeps the 65 × 30 mm outline, existing external ports, ten copper layers and first-order HDI process. It trades 5 GHz for a top-side 2.4 GHz radio with Bluetooth and an onboard antenna. All 195 prospective component placements are on top. TP1 is bare underneath. A smaller radio removes the need to mate a cable beside J1. See the [original Zero W comparison](../assembly-stock/README.md) for the different antenna technology.
 
 The [USB-C host controller](USB-HOST.md) connects both CC lines and retains the 0.83 A switch. The current-setting resistor is connected. The protected input reaches U4. The switched output reaches both TYPEC2 contacts. The [spacing report](spacing.json) flags 36 pairs including three around U7.
+
+## PC9 escape and UART detour
+
+The [header checkpoint](https://github.com/CopperPilot/tau-zero-rpi-clone/pull/50) has UART5 RX in the PC9 escape. Moving UART5 RX gives U1.F1 an 18.80 mm connection to R42 with two through vias. Keeping the first UART via blocked restoration. Releasing GPIO PI1 as well proposed 29.33 mm for UART but failed to restore PI1, so that trial was discarded. Lowering the transition penalty saved about 1.2 mm at the cost of another via.
+
+![PC9 and the longer UART path](pc9draw.png)
+
+The retained probe has a significant detour. UART5 RX grows from 30.79 to 65.91 mm and three to five vias. Review crosstalk, return paths and edge rates before release. The projected gaps grow from 1.95 to 3.82 mm. PC9 adds 0.83 mm. Other net projections stay unchanged. The board has 3,329 segments and 989 vias. The minimum different-net hole gaps are 0.250 mm between mechanical vias and 0.275 mm for pairs including laser vias. These checks do not certify DFM.
+
+Both KiCad runs give 26 → 25 opens, 97 warnings and zero other errors. ERC and parity are clean. DDR screening retains 36 findings. No change to components, placement, drill sizes or stack. No supplier quote.
 
 ## Header pull-up and TV protection
 
