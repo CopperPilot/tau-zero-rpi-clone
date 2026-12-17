@@ -1,10 +1,20 @@
 # Top-side radio and LPDDR4 routing experiment · 17 December 2026
 
-**Fabrication hold.** The [KiCad probe](probe/) has 13 unconnected items. The experimental schematic and board agree on connectivity. Electrical validation, part qualification and routing remain incomplete. Do not generate a BOM or assembly files from it. The published hardware and fabrication files are unchanged.
+**Fabrication hold.** The [KiCad probe](probe/) has 12 unconnected items. The experimental schematic and board agree on connectivity. Electrical validation, part qualification and routing remain incomplete. Do not generate a BOM or assembly files from it. The published hardware and fabrication files are unchanged.
 
 The working design keeps the 65 × 30 mm outline, existing external ports, ten copper layers and first-order HDI process. It trades 5 GHz for a top-side 2.4 GHz radio with Bluetooth and an onboard antenna. All 195 prospective component placements are on top. TP1 is bare underneath. A smaller radio removes the need to mate a cable beside J1. See the [original Zero W comparison](../assembly-stock/README.md) for the different antenna technology.
 
 The [USB-C host controller](USB-HOST.md) connects both CC lines and retains the 0.83 A switch. The current-setting resistor is connected. The protected input reaches U4. The switched output reaches both TYPEC2 contacts. The [spacing report](spacing.json) flags 37 pairs including three around U7.
+
+## GPIO PI16 to header pin 37
+
+On the [C17 probe](https://github.com/CopperPilot/tau-zero-rpi-clone/pull/57), SD D0 on In3 and I²C2 SDA on In1 occupied the same potential drill site. Sliding both bends together hit DQ15 or the card command and D3. Routing the two bends independently around (144.36, 107.90) freed the site without moving DDR. SDA grows from 12.685 to 12.954 mm. D0 remains 59.133 mm total and 46.465 mm on the measured card path, with 295.90 ps modeled delay. All six card path estimates and critical projected coverage hold.
+
+![PI16, SD D0 and I²C2 SDA on separate layers](pi16view.png)
+
+The first 35.26 mm PI16 path increased the projected gap under card D0 by 0.47 mm. A 39.86 mm path restored D0 coverage but left 5.21 mm uncovered on the 32 kHz clock. Protecting both costs another 0.22 mm and holds the clock gap at 0.55 mm. The 40.086 mm trial uses two through vias and cuts 27.75 mm into In4. Projected gaps on PI0 rise from 5.04 to 7.15 mm and on 3V3 from 2.12 to 4.11 mm. Return paths and tight drill clearances still require review.
+
+Only PI16 changes pad grouping. KiCad reports 13 → 12 opens, zero other errors and 99 warnings saved and refilled. ERC and parity clean. 3,580 segments, 1,032 vias, 36 DDR findings and 37 spacing flags. Same parts and process. No quote.
 
 ## Audio reference connectivity trial
 
