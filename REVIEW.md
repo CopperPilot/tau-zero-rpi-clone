@@ -341,3 +341,9 @@ zero KiCad errors saved and after refill, zero ERC findings and zero parity diff
 The original U.FL conflicts with J1. A top-side X.FL clears the lands and passes package
 comparison but requires a different cable, fails the locked position and reduces USB coupling.
 The manufacturing hold remains in effect. Published hardware and fabrication files are unchanged.
+
+## Top-only assembly · 17 December 2026
+
+[Placement tests, KiCad counts, spacing failures and supply limits](docs/top-only/README.md).
+Both 28-open boards fail the new single-sided requirement. The compact placement is an
+unrouted experiment with radio space reserved. The fabrication hold remains in force.
