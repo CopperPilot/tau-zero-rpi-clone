@@ -4,6 +4,18 @@
 
 The working design keeps the 65 × 30 mm outline, existing external ports, ten copper layers and first-order HDI process. It trades 5 GHz for a top-side 2.4 GHz radio with Bluetooth and an onboard antenna. All 194 prospective component placements are on top. TP1 is bare underneath. A smaller radio removes the need to mate a cable beside J1. See the [original Zero W comparison](../assembly-stock/README.md) for the different antenna technology.
 
+## Centered routes and DDR strobes
+
+![DQS0 and DQS1 before and after local tuning](dstune.png)
+
+Starting at [PR 24](https://github.com/CopperPilot/tau-zero-rpi-clone/pull/24), the first endpoint snap increased segments more than 0.1° from multiples of 45° from 43 to 115. [REA v208](https://github.com/CopperPilot/rea-hardware/pull/73) moves shared bends with each via endpoint. The final centering trial took 12.07 s of 45 s with the [selected nets](centered-nets.txt), F.Cu, In2, In3, In6, In7 and B.Cu and the antenna reservation. DQS3 stayed fixed because its load and total copper delay estimates disagreed. DQS2 also stayed fixed.
+
+The first DQS0 correction raised gap standard deviation from 0.129 to 0.198 mm. A narrower chamfered detour near the DRAM end holds it to 0.178 mm. Projected coverage remains 97.0% and estimated impedance goes from 98.1 to 97.9 Ω. DQS1 coverage remains 93.7%, gap deviation rises from 0.075 to 0.087 mm and impedance from 107.1 to 107.2 Ω. Both retain four vias per pair. The coupling screen still reports 100% sampled share, which misses the local separation visible here.
+
+Modeled source-to-load skew falls from 6.901 ps on DQS0 and 0.205 ps on DQS1 to below 0.001 ps on each. The earlier whole-copper DQS1 estimate was 0.004 ps. Off-center endpoints explain why the two metrics need separate checks. Neither captures package delays or production tolerances. HDMI clock mismatch falls from 0.576 to 0.445 ps. The largest HDMI mismatch remains 0.716 ps.
+
+Removing 28 dangling signal vias and cleaning residual stubs leaves 794 vias and 2,091 segments. All 320 named pad nets retained their KiCad pad groupings. The angular count is now 27 and the reported off-center count fell from 199 (possibly capped) to 84. Fourteen local library mismatches remain. The TI benchmark fell from 47 errors to 46 after tuning and to 33 after removing unused vias, with one warning. Cost basis and HDI process are unchanged.
+
 ## Regulator placement and silkscreen
 
 ![U3 enable and switch routing before and after swapping U3 and U4](sw.png)
@@ -14,7 +26,7 @@ The [spacing report](spacing.json) now flags 30 pairs, down from 34. U3 to U4 an
 
 ![Silkscreen around the switcher before and after moving conflicting marks](silk.png)
 
-The placement added four warnings overall. Moving conflicting outline graphics to F.Fab in the probe and local libraries, moving three references to F.Fab and adding seven board-level orientation dots cleared all 136 silk warnings. Recheck orientation marks if parts move. Use the assembly drawing for dense locations such as ED5. No DRC setting changed. The remaining 243 warnings cover 199 off-center track connections, 28 dangling vias, 14 footprint mismatches and two dangling tracks. The board has 2,095 segments and 822 vias. BOM and process are unchanged.
+The placement added four warnings overall. Moving conflicting outline graphics to F.Fab in the probe and local libraries, moving three references to F.Fab and adding seven board-level orientation dots cleared all 136 silk warnings. Recheck orientation marks if parts move. Use the assembly drawing for dense locations such as ED5. No DRC setting changed. The earlier 243 warnings cover 199 off-center track connections, 28 dangling vias, 14 footprint mismatches and two dangling tracks. The board has 2,095 segments and 822 vias. BOM and process are unchanged.
 
 ## Assembly clearance at U6
 
@@ -149,7 +161,7 @@ Verify from this directory with KiCad 10.0.4 and its Python bindings.
     kicad-cli pcb drc --schematic-parity --format json --refill-zones -o /tmp/refill.json probe/tau-zero-rpi-clone.kicad_pcb
     /usr/bin/python3 -c "import pcbnew as k; b=k.LoadBoard('probe/tau-zero-rpi-clone.kicad_pcb'); print(b.GetConnectivity().GetUnconnectedCount(False))"
 
-Both reports now have 200 opens, 243 warnings and zero other errors. For earlier dense probes the CLI stopped at 499 listed opens. [REA v199](https://github.com/CopperPilot/rea-hardware/pull/64) uses KiCad connectivity to recover the full count.
+Both reports now have 200 opens, 98 warnings and zero other errors. For earlier dense probes the CLI stopped at 499 listed opens. [REA v199](https://github.com/CopperPilot/rea-hardware/pull/64) uses KiCad connectivity to recover the full count.
 
 ## Supply and electrical limits
 
