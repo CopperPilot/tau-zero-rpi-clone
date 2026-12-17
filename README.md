@@ -11,7 +11,7 @@ story is in the blog post
 **Fabrication hold.** Do not order the files in `fab/`. The published board and the
 experimental reroute are different revisions. The [top-only experiment](docs/compact-radio/README.md)
 uses a compact 2.4 GHz Wi-Fi and Bluetooth IC and a ceramic antenna. The latest
-routed checkpoint has 227 opens. The [review](REVIEW.md) describes earlier revisions.
+routed checkpoint has 221 opens. The [review](REVIEW.md) describes earlier revisions.
 No board has been fabricated or powered on.
 
 ## What is on the board
