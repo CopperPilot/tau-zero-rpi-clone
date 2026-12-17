@@ -1,10 +1,20 @@
 # Top-side radio and LPDDR4 routing experiment · 17 December 2026
 
-**Fabrication hold.** The [KiCad probe](probe/) has 12 unconnected items. The experimental schematic and board agree on connectivity. Electrical validation, part qualification and routing remain incomplete. Do not generate a BOM or assembly files from it. The published hardware and fabrication files are unchanged.
+**Fabrication hold.** The [KiCad probe](probe/) has 11 unconnected items. The experimental schematic and board agree on connectivity. Electrical validation, part qualification and routing remain incomplete. Do not generate a BOM or assembly files from it. The published hardware and fabrication files are unchanged.
 
 The working design keeps the 65 × 30 mm outline, existing external ports, ten copper layers and first-order HDI process. It trades 5 GHz for a top-side 2.4 GHz radio with Bluetooth and an onboard antenna. All 195 prospective component placements are on top. TP1 is bare underneath. A smaller radio removes the need to mate a cable beside J1. See the [original Zero W comparison](../assembly-stock/README.md) for the different antenna technology.
 
 The [USB-C host controller](USB-HOST.md) connects both CC lines and retains the 0.83 A switch. The current-setting resistor is connected. The protected input reaches U4. The switched output reaches both TYPEC2 contacts. The [spacing report](spacing.json) flags 37 pairs including three around U7.
+
+## Composite video to J1
+
+The [PI16 board](https://github.com/CopperPilot/tau-zero-rpi-clone/pull/58) had J1.20 connected to ED18 but U1.J21 was isolated. The 1.8 V bend crossed a possible drill site between USB vias. Moving that bend on In2 preserves its 0.12 mm width and 3.27 mm length while freeing a through via. The projected 1.8 V gap drops from 2.238 to 2.216 mm. USB traces stay fixed.
+
+![1.8 V rail and composite video exit](tvview.png)
+
+The 43.39 mm trial joined the connector directly, leaving ED18 on a branch. The 46.637 mm route goes through ED18 on the way to J1. Removing two short jogs failed ground clearance. TV_OUT has five vias and 5.06 mm of cumulative adjacent pour gaps across four layers. Analog performance and video impedance are open questions. Other signal projections hold.
+
+Only TV_OUT changes pad grouping. KiCad reports 12 → 11 opens, zero other errors and 99 warnings saved and refilled. ERC and parity clean. 3,605 segments, 1,035 vias, 36 DDR findings and 37 spacing flags. No placement, cost basis or process change. No supplier quote.
 
 ## GPIO PI16 to header pin 37
 
