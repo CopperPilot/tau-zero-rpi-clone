@@ -1,8 +1,18 @@
 # Top-side radio and LPDDR4 routing experiment · 17 December 2026
 
-**Fabrication hold.** The [KiCad probe](probe/) has 221 unconnected items. The experimental schematic and board agree on connectivity. Electrical validation, part qualification and routing remain incomplete. Do not generate a BOM or assembly files from it. The published hardware and fabrication files are unchanged.
+**Fabrication hold.** The [KiCad probe](probe/) has 203 unconnected items. The experimental schematic and board agree on connectivity. Electrical validation, part qualification and routing remain incomplete. Do not generate a BOM or assembly files from it. The published hardware and fabrication files are unchanged.
 
 The working design keeps the 65 × 30 mm outline, existing external ports, ten copper layers and first-order HDI process. It trades 5 GHz for a top-side 2.4 GHz radio with Bluetooth and an onboard antenna. All 194 prospective component placements are on top. TP1 is bare underneath. A smaller radio removes the need to mate a cable beside J1. See the [original Zero W comparison](../assembly-stock/README.md) for the different antenna technology.
+
+## CPU and system power distribution
+
+[The radio checkpoint](https://github.com/CopperPilot/tau-zero-rpi-clone/pull/20) had 221 opens. In3 fragmented the pours and left 207. The first In5 version reached 205 but LP2 was isolated and DDR_CS1 projected over 4.6 mm of CPU copper. Trimming the east edge, shifting PH10_IR_RX 0.10 mm locally and adding a via in LP2 cleared the source path. A 1.56 mm top route connected L8 to J8. KiCad now groups LP1 with all 11 system balls and LP2 with all seven CPU balls. U2 pins 16 and 1 and eight capacitor pads remain disconnected on these rails. Do not power this board.
+
+![First and revised In5 pours with chip select superimposed](supplies.png)
+
+The final design has 203 opens, 2,092 segments and 824 vias, up 14 through vias. DDR_CS1 again projects onto the original DRAM copper for 20.572 of 21.679 mm. The In6 HDMI clock and USB3 pair retain their measured coverage. WL_SDIO_D3 moved from In6 to In3. Its trunk shortened from 7.088 to 6.790 mm while projected coverage changed from 91.6% over DRAM to 91.0% over ground. Nine other In6 signals overlap the new pours, including SPI1_MISO and EPHY_RTX. Review their return paths. The TI-based DDR screen still fails with 50 findings including informational messages.
+
+Extending CPU copper south from y = 109.45 to 111.85 mm reduced the modeled resistance of the pour by 23%. A four-neighbor resistor grid on the filled polygon used equipotential via contacts with the inductor at 1 V and all load vias at 0 V. At 25 and 12.5 µm grid spacing, the original path measured 6.95 and 6.77 squares and the wider one measured 5.35 and 5.22. SYS stayed at 5.51 and 5.47 squares. These are comparative sheet estimates. Check single source vias, via fill, narrow surface links, voltage drop, regulator stability and heating separately. No change to component cost or stack-up.
 
 ## Radio supplies
 
@@ -109,7 +119,7 @@ Verify from this directory with KiCad 10.0.4 and its Python bindings.
     kicad-cli pcb drc --schematic-parity --format json --refill-zones -o /tmp/refill.json probe/tau-zero-rpi-clone.kicad_pcb
     /usr/bin/python3 -c "import pcbnew as k; b=k.LoadBoard('probe/tau-zero-rpi-clone.kicad_pcb'); print(b.GetConnectivity().GetUnconnectedCount(False))"
 
-Both reports now have 221 opens, 378 warnings and zero other errors. For earlier dense probes the CLI stopped at 499 listed opens. [REA v199](https://github.com/CopperPilot/rea-hardware/pull/64) uses KiCad connectivity to recover the full count.
+Both reports now have 203 opens, 378 warnings and zero other errors. For earlier dense probes the CLI stopped at 499 listed opens. [REA v199](https://github.com/CopperPilot/rea-hardware/pull/64) uses KiCad connectivity to recover the full count.
 
 ## Supply and electrical limits
 
