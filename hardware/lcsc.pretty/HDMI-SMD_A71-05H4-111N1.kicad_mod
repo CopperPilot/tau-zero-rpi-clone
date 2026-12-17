@@ -3,23 +3,23 @@
 	(generator "pcbnew")
 	(generator_version "10.0")
 	(layer "F.Cu")
-	(property "Reference" "HDMI1"
-		(at 0 -6.825 180)
+	(property "Reference" "REF**"
+		(at 0 -6.825 0)
 		(layer "F.SilkS")
 		(hide yes)
-		(uuid "a8746b38-2ad9-48ee-9d4c-dab712596a52")
+		(uuid "ff5306b3-a324-424e-bc30-9184e57e923b")
 		(effects
 			(font
-				(size 1 1)
+				(size 0.8 0.8)
 				(thickness 0.15)
 			)
 		)
 	)
-	(property "Value" "A71-05H4-111N1"
-		(at 0 6.825 180)
+	(property "Value" "HDMI-SMD_A71-05H4-111N1"
+		(at 0 6.825 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "e08eaa2c-d9f4-4e12-a6b2-3d17c660cc11")
+		(uuid "1907e61f-f3de-4be6-ba1c-ec6c1cf44269")
 		(effects
 			(font
 				(size 1 1)
@@ -28,10 +28,10 @@
 		)
 	)
 	(property "Datasheet" "https://www.lcsc.com/datasheet/C2682170.pdf"
-		(at 0 0 180)
+		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "abff7232-9246-48c7-9ee7-cf71b68709b2")
+		(uuid "401af529-fcc5-4c85-9fd9-bc3dbcff0e2f")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -39,10 +39,10 @@
 		)
 	)
 	(property "Description" ""
-		(at 0 0 180)
+		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "b03ca2c4-d308-4c65-a615-3823102ff311")
+		(uuid "46123578-e502-4ad4-91cc-f3b4ec71ab13")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -50,7 +50,7 @@
 		)
 	)
 	(property "LCSC Part" "C2682170"
-		(at 0 0 180)
+		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
 		(uuid "fd619899-9c6b-4bf1-a442-7d1739437ddd")
@@ -62,7 +62,7 @@
 		)
 	)
 	(property "MPN" "A71-05H4-111N1"
-		(at 0 0 180)
+		(at 0 0 0)
 		(layer "F.SilkS")
 		(hide yes)
 		(uuid "821bec02-7cb5-45aa-b5c2-6b98cc41d680")
@@ -74,7 +74,7 @@
 		)
 	)
 	(property "LCSC" "C2682170"
-		(at 0 0 180)
+		(at 0 0 0)
 		(layer "F.SilkS")
 		(hide yes)
 		(uuid "c1040079-cb92-431d-aa81-dd63cc451a89")
@@ -85,6 +85,8 @@
 			)
 		)
 	)
+	(sheetname "/Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/")
+	(sheetfile "hdmi_sd_gpio_fpc.kicad_sch")
 	(attr through_hole)
 	(duplicate_pad_numbers_are_jumpers no)
 	(fp_line
@@ -128,7 +130,7 @@
 		(uuid "bfa555f8-7cbf-415a-b05a-a5a6c8f9635d")
 	)
 	(fp_text user "${REFERENCE}"
-		(at 0 0 180)
+		(at 0 0 0)
 		(layer "F.Fab")
 		(uuid "a22b6af3-aafd-470d-9800-cdd9f859a8f9")
 		(effects
@@ -139,135 +141,135 @@
 		)
 	)
 	(pad "" np_thru_hole circle
-		(at -3.75 -0.87 180)
+		(at -3.75 -0.87)
 		(size 1 1)
 		(drill 1)
 		(layers "*.Cu" "*.Mask")
 		(uuid "1bbf3049-7e31-45c2-91cf-12b67341392c")
 	)
 	(pad "" np_thru_hole circle
-		(at 3.75 -0.87 180)
+		(at 3.75 -0.87)
 		(size 1 1)
 		(drill 1)
 		(layers "*.Cu" "*.Mask")
 		(uuid "a73dab0f-65dc-404d-9ae0-16d416076912")
 	)
 	(pad "1" smd rect
-		(at 3.6 -2.82 180)
+		(at 3.6 -2.82)
 		(size 0.2 1.2)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(uuid "908ccfa2-2c5b-4d86-8aa2-4571ff6819e8")
 	)
 	(pad "2" smd rect
-		(at 3.2 -2.82 180)
+		(at 3.2 -2.82)
 		(size 0.2 1.2)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(uuid "b6f87ac9-e2f4-4268-a292-19cefee98960")
 	)
 	(pad "3" smd rect
-		(at 2.8 -2.82 180)
+		(at 2.8 -2.82)
 		(size 0.2 1.2)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(uuid "5db6debd-9bf0-4b97-aabd-cc5b794eb619")
 	)
 	(pad "4" smd rect
-		(at 2.4 -2.82 180)
+		(at 2.4 -2.82)
 		(size 0.2 1.2)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(uuid "5f01bd54-fdf8-4687-ba4c-38153cc0c0b1")
 	)
 	(pad "5" smd rect
-		(at 2 -2.82 180)
+		(at 2 -2.82)
 		(size 0.2 1.2)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(uuid "44c193a7-d2fd-4ed5-acc9-85a593ee9780")
 	)
 	(pad "6" smd rect
-		(at 1.6 -2.82 180)
+		(at 1.6 -2.82)
 		(size 0.2 1.2)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(uuid "fe8b0ec3-46f0-45fd-9bf0-47f3398be2f7")
 	)
 	(pad "7" smd rect
-		(at 1.2 -2.82 180)
+		(at 1.2 -2.82)
 		(size 0.2 1.2)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(uuid "b42cc6e3-fa53-4672-9436-696c634fa6a3")
 	)
 	(pad "8" smd rect
-		(at 0.8 -2.82 180)
+		(at 0.8 -2.82)
 		(size 0.2 1.2)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(uuid "dc028c66-a369-4805-b3b0-bb69a47d9bfd")
 	)
 	(pad "9" smd rect
-		(at 0.4 -2.82 180)
+		(at 0.4 -2.82)
 		(size 0.2 1.2)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(uuid "0ae11185-7187-424b-ba77-5645da0be568")
 	)
 	(pad "10" smd rect
-		(at 0 -2.82 180)
+		(at 0 -2.82)
 		(size 0.2 1.2)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(uuid "abf3a5c2-2712-4af1-8879-44e92f817cb1")
 	)
 	(pad "11" smd rect
-		(at -0.4 -2.82 180)
+		(at -0.4 -2.82)
 		(size 0.2 1.2)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(uuid "d3d38cc1-3627-4e37-915d-5e9c3a29a8b6")
 	)
 	(pad "12" smd rect
-		(at -0.8 -2.82 180)
+		(at -0.8 -2.82)
 		(size 0.2 1.2)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(uuid "2134b5f0-67b9-48c9-9401-1bacbfc0b439")
 	)
 	(pad "13" smd rect
-		(at -1.2 -2.82 180)
+		(at -1.2 -2.82)
 		(size 0.2 1.2)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(uuid "186e48f5-4356-4c04-b8c2-90b09e067a2e")
 	)
 	(pad "14" smd rect
-		(at -1.6 -2.82 180)
+		(at -1.6 -2.82)
 		(size 0.2 1.2)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(uuid "61f481b8-8c7a-4180-938a-bd0d98c6c699")
 	)
 	(pad "15" smd rect
-		(at -2 -2.82 180)
+		(at -2 -2.82)
 		(size 0.2 1.2)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(uuid "86728d2e-0997-4186-ba05-bb60dbc128d3")
 	)
 	(pad "16" smd rect
-		(at -2.4 -2.82 180)
+		(at -2.4 -2.82)
 		(size 0.2 1.2)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(uuid "619896c4-4df2-4f77-84e7-a01e78618663")
 	)
 	(pad "17" smd rect
-		(at -2.8 -2.82 180)
+		(at -2.8 -2.82)
 		(size 0.2 1.2)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(uuid "a3fdbfdc-9a07-4e73-a90e-46af264fa25f")
 	)
 	(pad "18" smd rect
-		(at -3.2 -2.82 180)
+		(at -3.2 -2.82)
 		(size 0.2 1.2)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(uuid "39710fab-9c93-4928-8e1e-d15d61ff1c70")
 	)
 	(pad "19" smd rect
-		(at -3.6 -2.82 180)
+		(at -3.6 -2.82)
 		(size 0.2 1.2)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(uuid "b86b49cf-62c5-4352-b978-f152226d01d8")
 	)
 	(pad "20" thru_hole oval
-		(at -5.42 -1.67 180)
+		(at -5.42 -1.67)
 		(size 1.1 2)
 		(drill oval 0.700024 1.499997)
 		(layers "*.Cu" "*.Mask")
@@ -275,7 +277,7 @@
 		(uuid "0f9d5a45-5017-486d-bdf2-b3d1c82c8fbc")
 	)
 	(pad "21" thru_hole oval
-		(at 5.42 -1.67 180)
+		(at 5.42 -1.67)
 		(size 1.1 2)
 		(drill oval 0.700024 1.499997)
 		(layers "*.Cu" "*.Mask")
@@ -283,7 +285,7 @@
 		(uuid "6d051dd9-c636-4e19-82b0-d62c6c3b321f")
 	)
 	(pad "22" thru_hole oval
-		(at -5.42 2.82 180)
+		(at -5.42 2.82)
 		(size 1.1 1.8)
 		(drill oval 0.700024 1.299997)
 		(layers "*.Cu" "*.Mask")
@@ -291,7 +293,7 @@
 		(uuid "50db986c-b3f5-44f5-bbc8-8d8280ab83ec")
 	)
 	(pad "23" thru_hole oval
-		(at 5.42 2.82 180)
+		(at 5.42 2.82)
 		(size 1.1 1.8)
 		(drill oval 0.700024 1.299997)
 		(layers "*.Cu" "*.Mask")

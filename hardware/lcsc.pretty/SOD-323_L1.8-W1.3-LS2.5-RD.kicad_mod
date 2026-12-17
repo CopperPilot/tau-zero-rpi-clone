@@ -7,10 +7,11 @@
 	(property "Reference" "REF**"
 		(at 0 -4 0)
 		(layer "F.SilkS")
-		(uuid "91931d3d-7fc0-4844-8d82-09cc089e2fd0")
+		(hide yes)
+		(uuid "c66d57ab-98ea-4d5d-9866-5494b68af9a4")
 		(effects
 			(font
-				(size 1 1)
+				(size 0.8 0.8)
 				(thickness 0.15)
 			)
 		)
@@ -18,7 +19,8 @@
 	(property "Value" "SOD-323_L1.8-W1.3-LS2.5-RD"
 		(at 0 4 0)
 		(layer "F.Fab")
-		(uuid "6a34e2ef-6226-4c3c-b74b-4d92cbbd824c")
+		(hide yes)
+		(uuid "d09fc6f2-7118-4eec-ba7d-bdf0154c71dd")
 		(effects
 			(font
 				(size 1 1)
@@ -26,11 +28,11 @@
 			)
 		)
 	)
-	(property "Datasheet" ""
+	(property "Datasheet" "https://lcsc.com/product-detail/Schottky-Barrier-Diodes-SBD_B5819WS-SL_C22624.html"
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "1d301af7-8753-4573-8607-fd6105cccf77")
+		(uuid "638ae146-3101-41a4-aaea-1013486d90df")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -41,7 +43,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "0a55bcb7-e707-4e63-bb12-d25b1df1c44d")
+		(uuid "74737376-2440-4031-b6e5-7826677bc637")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -52,13 +54,40 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "cbf77049-c211-4d29-898b-ea37a005ba23")
+		(uuid "e4f7b9b3-203c-4ed9-a9ee-ef6aa15c3e2f")
 		(effects
 			(font
 				(size 1.27 1.27)
+				(thickness 0.15)
 			)
 		)
 	)
+	(property "MPN" "B5819WS"
+		(at 0 0 0)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "22876b45-e7da-4c3c-b8fa-3cae31d8e943")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "LCSC" "C22624"
+		(at 0 0 0)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "8e482660-cdb2-498d-9063-6c528ab98372")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(sheetname "/Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/")
+	(sheetfile "hdmi_sd_gpio_fpc.kicad_sch")
 	(attr smd)
 	(duplicate_pad_numbers_are_jumpers no)
 	(fp_line
@@ -69,7 +98,7 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "de1339d2-26a5-4f34-9720-4e6242606639")
+		(uuid "bf9ce93c-fbdc-47ea-995b-c82538fa6138")
 	)
 	(fp_line
 		(start -0.82 0.65)
@@ -79,7 +108,7 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "54b6fb46-c309-45d2-a416-6b88eb7e0c50")
+		(uuid "bae812ae-310f-4ff5-90a8-6b0d1d4e9526")
 	)
 	(fp_line
 		(start 0.88 -0.65)
@@ -89,7 +118,7 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "b2cbc028-6c8e-4e45-8485-70ddf157b2f1")
+		(uuid "5cf5c2a2-2105-4951-ac4c-73e7b1d95c53")
 	)
 	(fp_line
 		(start 0.88 0.65)
@@ -99,12 +128,12 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "c8fde491-31b6-4e4b-83ec-6b7c054d562e")
+		(uuid "dd8cddfb-06b1-4ee2-842f-20864b1b3149")
 	)
 	(fp_text user "${REFERENCE}"
 		(at 0 0 0)
 		(layer "F.Fab")
-		(uuid "b9d229da-4425-46c4-b869-22f0a3f65adc")
+		(uuid "1bcdf6b6-d9ba-4677-8af7-ec943e08d9fe")
 		(effects
 			(font
 				(size 1 1)
@@ -116,13 +145,13 @@
 		(at -1.17 0)
 		(size 1 0.7)
 		(layers "F.Cu" "F.Mask" "F.Paste")
-		(uuid "394eb550-5349-4b01-ae44-d24c413e0890")
+		(uuid "b8e8b590-2ce6-4706-806a-7d20c8c890db")
 	)
 	(pad "2" smd rect
 		(at 1.17 0)
 		(size 1 0.7)
 		(layers "F.Cu" "F.Mask" "F.Paste")
-		(uuid "73fba4d4-b0e2-4a44-ba20-74ac45d0da2c")
+		(uuid "39c1716c-a0bc-4cf4-a6af-287d89015602")
 	)
 	(embedded_fonts no)
 	(model "${KIPRJMOD}/lcsc.3dshapes/SOD-323_L1.8-W1.3-LS2.5-RD.step"

@@ -62,8 +62,8 @@
 	(attr smd)
 	(duplicate_pad_numbers_are_jumpers no)
 	(fp_line
-		(start -2.48 -1.48)
-		(end 2.48 -1.48)
+		(start -2.48 -1.44)
+		(end 2.48 -1.44)
 		(stroke
 			(width 0.15)
 			(type solid)
@@ -73,7 +73,7 @@
 	)
 	(fp_line
 		(start -2.48 1.48)
-		(end -2.48 -1.48)
+		(end -2.48 -1.44)
 		(stroke
 			(width 0.15)
 			(type solid)
@@ -82,7 +82,7 @@
 		(uuid "3654ee5e-f4a4-4c58-b436-78e7cc15e210")
 	)
 	(fp_line
-		(start 2.48 -1.48)
+		(start 2.48 -1.44)
 		(end 2.48 1.48)
 		(stroke
 			(width 0.15)

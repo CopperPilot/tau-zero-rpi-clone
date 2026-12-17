@@ -1,10 +1,22 @@
 # Top-side radio and LPDDR4 routing experiment · 18 December 2026
 
-**Fabrication hold.** The [KiCad probe](probe/) has zero unconnected items on both the saved board and a fresh zone refill. The experimental schematic and board agree on connectivity. Electrical validation, part qualification and routing remain incomplete. Do not generate a BOM or assembly files from it. The published hardware and fabrication files are unchanged.
+**Fabrication hold.** The [KiCad probe](../../hardware/) has zero unconnected items on both the saved board and a fresh zone refill. The experimental schematic and board agree on connectivity. Electrical validation, part qualification and routing remain incomplete. Do not generate a BOM or assembly files from it. The current design is in `hardware/`. The archived `fab/` outputs belong to a different revision.
 
 The working design keeps the 65 × 30 mm outline, existing external ports, ten copper layers and first-order HDI process. It trades 5 GHz for a top-side 2.4 GHz radio with Bluetooth and an onboard antenna. All 195 prospective component placements are on top. TP1 is bare underneath. A smaller radio removes the need to mate a cable beside J1. See the [original Zero W comparison](../assembly-stock/README.md) for the different antenna technology.
 
 The [USB-C host controller](USB-HOST.md) connects both CC lines and retains the 0.83 A switch. The current-setting resistor is connected. The protected input reaches U4. The switched output reaches both TYPEC2 contacts. The [spacing report](spacing.json) flags 41 pairs across 160 screened packages. Another 35 need manual classification.
+
+## Full KiCad warning audit · 18 December
+
+Open [the complete KiCad project](../../hardware/). The [earlier hardware directory](https://github.com/CopperPilot/tau-zero-rpi-clone/tree/a1e55ef4dfc4a1b7d664b38bb2c01ec2f909c97d/hardware) reproduced 342 warnings on both passes. The 155 off-center tracks, 137 footprint library differences, 17 dangling vias, 16 silk-to-copper conflicts, 13 close hole pairs and four coincident holes all belong to that two-sided layout. Its files in `fab/` are unchanged. The current source supersedes that layout with the verified top-only checkpoint. These designs have different placements and circuits.
+
+The previous top-only configuration ignored footprint-filter mismatches and set silk clearance to zero. A 0.10 mm project minimum and explicit warning levels revealed four silkscreen issues, nine footprint mismatches and seven four-way junctions. The 0.10 mm minimum is a local review criterion. Every ERC and DRC category is now active. [ERC](checks/tauerc.json), [saved DRC](checks/tausaved.json) and [refilled DRC](checks/taurefill.json) show zero findings, zero exclusions and empty ignored-check lists. Schematic parity passes. Run `python3 tools/check_kicad.py` from the repository root.
+
+![Top silk viewed at matching scale](silk18.png)
+
+The U60 edge moved inward 0.04 mm, clearing two conflicts with CW5. Its nearest gap is now 0.1302 mm. Moving the L4 corner stroke 0.14 mm leaves 0.127 mm between the drawn ink edges at FL1. The board dot beside C5 moved nearer ED11 pin 1, leaving at least 0.22 mm to the nearest land. Matching footprint artwork was updated in the project library.
+
+Seven local symbol variants declare the exact selected footprints for CP26, FB1, L2–L4, LP1–LP3 and DP40. Six wire crossings became staggered T junctions and a zero-length wire at #PWR208 was removed. Exported schematic netlists match by name and pin membership across 327 nets. Compared with the preceding top-only checkpoint, only the front silk changed across 17 Gerbers and three drill files after timestamp normalization. The [regenerated local package](checks/package.json) matches independent saved-board plots. All 195 placements remain on top. No supplier submission or release.
 
 ## USB host routing review · 18 December
 
@@ -12,9 +24,9 @@ The [two copper trials](USB-ROUTES.md) remain outside the probe. The second impr
 
 The retained probe passed the [package check](checks/package.json) and [live BOM check](checks/live.json). REA [v214](https://github.com/CopperPilot/rea-hardware/pull/79) now directs top-only assembly from the CPL. [v215](https://github.com/CopperPilot/rea-hardware/pull/80) recognizes the TUSB320 as a CC controller. The autonomous PD check is inapplicable here. Supplier approval, functional checks and the routing issues below remain open.
 
-## Clean KiCad checkpoint · 18 December
+## Historical clean KiCad checkpoint · 18 December
 
-Against the [zero-open checkpoint](https://github.com/CopperPilot/tau-zero-rpi-clone/pull/67), warnings fall from 99 to zero. [ERC](checks/tauerc.json), [saved DRC](checks/tausaved.json), [refill DRC](checks/taurefill.json) and schematic parity pass in KiCad 10.0.4. No DRC exclusions were added. The project already ignores footprint filter mismatch. The 327 pad-net groupings are unchanged.
+Against the [zero-open checkpoint](https://github.com/CopperPilot/tau-zero-rpi-clone/pull/67), warnings fall from 99 to zero. [ERC](checks/tauerc.json), [saved DRC](checks/tausaved.json), [refill DRC](checks/taurefill.json) and schematic parity pass in KiCad 10.0.4. No DRC exclusions were added. That checkpoint ignored footprint filter mismatch. The current one checks it. The 327 pad-net groupings are unchanged.
 
 ![Mating areas](matview.png)
 
@@ -26,7 +38,7 @@ Snapping every endpoint directly caused four clearance errors. Moving selected b
 
 ### Manufacturing rehearsal only
 
-The local rehearsal used the probe on this commit. All 17 Gerbers, three Excellon files and job metadata matched an independent saved-board export after stripping generation times. Direct hole checks matched 302 front-to-In1 microvias, 802 plated through holes, 12 plated slots and 10 nonplated holes. The 72 BOM lines contain 71 codes because C106224 spans two patterns. Every placement matches the KiCad position export including side, coordinates and rotation modulo 360°. JLCPCB library orientation and assembly acceptance still require review.
+The initial rehearsal used the earlier top-only checkpoint. All 17 Gerbers, three Excellon files and job metadata matched an independent saved-board export after stripping generation times. Direct hole checks matched 302 front-to-In1 microvias, 802 plated through holes, 12 plated slots and 10 nonplated holes. The 72 BOM lines contain 71 codes because C106224 spans two patterns. Every placement matches the KiCad position export including side, coordinates and rotation modulo 360°. JLCPCB library orientation and assembly acceptance still require review.
 
 The [18 December stock snapshot](provisional.csv) covers 975 components before attrition. Both sites met nominal quantities. ANT1 has 88 at JLCPCB and nine at LCSC. U60 has 32 at each. First-tier parts total $248.49 across five boards. This excludes setup, boards, assembly, attrition, shipping, tax and any HDI premium. No quote or order. The old $704 estimate used another design.
 
@@ -605,15 +617,7 @@ Tuning added 2.685 mm across three pairs without changing the 525 vias or 449 op
 
 Adding through vias to all 67 DRAM supply pads after routing created 78 errors, including shorts to CS1 and ODT1. Keeping 25 legal sites and the In5 supply pour closed 24 gaps. The initial probe has 789 segments, 550 vias and 1,502.352 mm of planar traces. We used 0.25/0.15 mm through vias and 0.25/0.10 mm F to In1 microvias. Via filling and capping require process confirmation.
 
-Verify from this directory with KiCad 10.0.4 and its Python bindings.
-
-    sha256sum -c SHA256SUMS
-    kicad-cli sch erc --severity-all probe/tau-zero-rpi-clone.kicad_sch
-    kicad-cli pcb drc --schematic-parity --format json -o /tmp/saved.json probe/tau-zero-rpi-clone.kicad_pcb
-    kicad-cli pcb drc --schematic-parity --format json --refill-zones -o /tmp/refill.json probe/tau-zero-rpi-clone.kicad_pcb
-    /usr/bin/python3 -c "import pcbnew as k; b=k.LoadBoard('probe/tau-zero-rpi-clone.kicad_pcb'); print(b.GetConnectivity().GetUnconnectedCount(False))"
-
-Both reports now have 68 opens, 98 warnings and zero other errors. For earlier dense probes the CLI stopped at 499 listed opens. [REA v199](https://github.com/CopperPilot/rea-hardware/pull/64) uses KiCad connectivity to recover the full count.
+Verify current files from this directory with `sha256sum -c SHA256SUMS`. The historical run below recorded 68 opens, 98 warnings and zero other errors. For earlier dense probes the CLI stopped at 499 listed opens. [REA v199](https://github.com/CopperPilot/rea-hardware/pull/64) uses KiCad connectivity to recover the full count.
 
 ## Supply and electrical limits
 

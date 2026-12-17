@@ -3,23 +3,23 @@
 	(generator "pcbnew")
 	(generator_version "10.0")
 	(layer "F.Cu")
-	(property "Reference" "TF1"
-		(at 0 -11.55 90)
+	(property "Reference" "REF**"
+		(at 0 -11.55 0)
 		(layer "F.SilkS")
 		(hide yes)
-		(uuid "fdf6b9a8-999d-4f5d-aeee-5ebca9e71a99")
+		(uuid "60f06665-26d7-4718-895c-f054761bc3bc")
 		(effects
 			(font
-				(size 1 1)
+				(size 0.8 0.8)
 				(thickness 0.15)
 			)
 		)
 	)
-	(property "Value" "DM3AT-SF-PEJM5"
-		(at 0 11.55 90)
+	(property "Value" "SD-SMD_DM3AT-SF-PEJM5"
+		(at 0 11.55 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "0e85bbfc-aa97-4387-a562-6ab50de0aa72")
+		(uuid "70baa228-8962-4ed8-8f6e-cc9a0f93e1a5")
 		(effects
 			(font
 				(size 1 1)
@@ -28,10 +28,10 @@
 		)
 	)
 	(property "Datasheet" "https://lcsc.com/product-detail/Connector-Card-Sockets_Hirose_DM3AT-SF-PEJM5_Hirose-HRS-DM3AT-SF-PEJM5_C114218.html"
-		(at 0 0 90)
+		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "5e2e01a3-a540-4060-bc09-cc16079cf1f2")
+		(uuid "b8818f60-5650-4220-a09e-64480972ce11")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -39,10 +39,10 @@
 		)
 	)
 	(property "Description" ""
-		(at 0 0 90)
+		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "e5d5ec6a-2cfc-4c81-bea9-1a155ef13ab1")
+		(uuid "a46eef94-2de4-4654-a85e-b2c11d380057")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -50,7 +50,7 @@
 		)
 	)
 	(property "LCSC Part" "C114218"
-		(at 0 0 90)
+		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
 		(uuid "a766ea43-225b-483f-931a-b80108f349fd")
@@ -62,7 +62,7 @@
 		)
 	)
 	(property "MPN" "DM3AT-SF-PEJM5"
-		(at 0 0 90)
+		(at 0 0 0)
 		(layer "F.SilkS")
 		(hide yes)
 		(uuid "375da917-4273-407d-a6a6-0721b2263915")
@@ -74,7 +74,7 @@
 		)
 	)
 	(property "LCSC" "C114218"
-		(at 0 0 90)
+		(at 0 0 0)
 		(layer "F.SilkS")
 		(hide yes)
 		(uuid "9302aeb2-ee9e-4408-a685-d90b6de7fdf2")
@@ -85,6 +85,8 @@
 			)
 		)
 	)
+	(sheetname "/Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/")
+	(sheetfile "hdmi_sd_gpio_fpc.kicad_sch")
 	(attr smd)
 	(duplicate_pad_numbers_are_jumpers no)
 	(fp_line
@@ -128,7 +130,7 @@
 		(uuid "90234221-2f13-43f0-aba6-5c6786ba4fe7")
 	)
 	(fp_text user "${REFERENCE}"
-		(at 0 0 90)
+		(at 0 0 0)
 		(layer "F.Fab")
 		(uuid "e0918bd0-60d5-4515-9b9a-e838784953cb")
 		(effects
@@ -139,85 +141,85 @@
 		)
 	)
 	(pad "1" smd rect
-		(at 2.85 -7.55 90)
+		(at 2.85 -7.55)
 		(size 0.7 1.2)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(uuid "e8ee1bf3-17ad-4c7d-a4fa-7d2098b9dae2")
 	)
 	(pad "2" smd rect
-		(at 1.75 -7.55 90)
+		(at 1.75 -7.55)
 		(size 0.7 1.2)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(uuid "2e5a266a-b2ff-4a0d-a83a-f732939be692")
 	)
 	(pad "3" smd rect
-		(at 0.65 -7.55 90)
+		(at 0.65 -7.55)
 		(size 0.7 1.2)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(uuid "60dc1744-6eb5-4614-9bc8-c0c8bc77f09c")
 	)
 	(pad "4" smd rect
-		(at -0.45 -7.55 90)
+		(at -0.45 -7.55)
 		(size 0.7 1.2)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(uuid "bde35345-f7ca-4090-9b5a-9628c79fdb70")
 	)
 	(pad "5" smd rect
-		(at -1.55 -7.55 90)
+		(at -1.55 -7.55)
 		(size 0.7 1.2)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(uuid "a2afb401-ee0e-4a86-9deb-a43970cc3c51")
 	)
 	(pad "6" smd rect
-		(at -2.65 -7.55 90)
+		(at -2.65 -7.55)
 		(size 0.7 1.2)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(uuid "23f5a495-218c-42df-ab0f-3f3ad94bdac7")
 	)
 	(pad "7" smd rect
-		(at -3.75 -7.55 90)
+		(at -3.75 -7.55)
 		(size 0.7 1.2)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(uuid "8353656c-cda0-4f62-b0ce-7e3f793496d9")
 	)
 	(pad "8" smd rect
-		(at -4.85 -7.55 90)
+		(at -4.85 -7.55)
 		(size 0.7 1.2)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(uuid "4cb0ab67-f3ec-49d7-94ac-25bf40d284e4")
 	)
 	(pad "9" smd rect
-		(at -5.8 -7.55 90)
+		(at -5.8 -7.55)
 		(size 0.7 1.2)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(uuid "2e160884-b30e-48d0-9e15-161903b9e654")
 	)
 	(pad "10" smd rect
-		(at -6.75 -3.25 90)
+		(at -6.75 -3.25)
 		(size 1 1.2)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(uuid "6ccfc69c-697d-4320-937a-646d83d70d84")
 	)
 	(pad "11" smd rect
-		(at -6.75 2.95 90)
+		(at -6.75 2.95)
 		(size 1 0.8)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(uuid "ab183db7-af0a-4a74-b2d7-e757060da6b4")
 	)
 	(pad "12" smd rect
-		(at -6.75 7.1 90)
+		(at -6.75 7.1)
 		(size 1 2.8)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(uuid "3912e611-ab78-4405-939d-44aa924f78d9")
 	)
 	(pad "13" smd rect
-		(at 6.75 7.55 90)
+		(at 6.75 7.55)
 		(size 1.3 1.9)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(uuid "4005be37-8933-435f-b8f0-2afed9951ca1")
 	)
 	(pad "14" smd rect
-		(at 4.4 -7.55 90)
+		(at 4.4 -7.55)
 		(size 1 1.2)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(uuid "921c279b-8014-469f-9a51-cf7ddf077315")
