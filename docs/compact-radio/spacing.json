@@ -112,6 +112,15 @@
     },
     {
       "refs": [
+        "CP11",
+        "U6"
+      ],
+      "side": "top",
+      "gap_mm": 0.274924,
+      "recommended_mm": 1.0
+    },
+    {
+      "refs": [
         "CD4",
         "UD1"
       ],

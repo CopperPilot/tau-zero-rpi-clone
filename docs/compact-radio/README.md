@@ -1,10 +1,22 @@
 # Top-side radio and LPDDR4 routing experiment · 17 December 2026
 
-**Fabrication hold.** The [KiCad probe](probe/) has 25 unconnected items. The experimental schematic and board agree on connectivity. Electrical validation, part qualification and routing remain incomplete. Do not generate a BOM or assembly files from it. The published hardware and fabrication files are unchanged.
+**Fabrication hold.** The [KiCad probe](probe/) has 22 unconnected items. The experimental schematic and board agree on connectivity. Electrical validation, part qualification and routing remain incomplete. Do not generate a BOM or assembly files from it. The published hardware and fabrication files are unchanged.
 
 The working design keeps the 65 × 30 mm outline, existing external ports, ten copper layers and first-order HDI process. It trades 5 GHz for a top-side 2.4 GHz radio with Bluetooth and an onboard antenna. All 195 prospective component placements are on top. TP1 is bare underneath. A smaller radio removes the need to mate a cable beside J1. See the [original Zero W comparison](../assembly-stock/README.md) for the different antenna technology.
 
-The [USB-C host controller](USB-HOST.md) connects both CC lines and retains the 0.83 A switch. The current-setting resistor is connected. The protected input reaches U4. The switched output reaches both TYPEC2 contacts. The [spacing report](spacing.json) flags 36 pairs including three around U7.
+The [USB-C host controller](USB-HOST.md) connects both CC lines and retains the 0.83 A switch. The current-setting resistor is connected. The protected input reaches U4. The switched output reaches both TYPEC2 contacts. The [spacing report](spacing.json) flags 37 pairs including three around U7.
+
+## RTC supply and recovery probe
+
+The [PC9 board](https://github.com/CopperPilot/tau-zero-rpi-clone/pull/51) put 5 V below U2.7. A 2.62 mm detour at the original 0.60 mm width admits an RTC via. CP11 now connects in 6.47 mm on In2 and top. RP6 at the header was blocked by the I/O supply. A placement by the radio added a spacing flag. The selected site near J1 connects through 25.16 mm on In6 and top without that extra flag. Review the long branch, regulator stability and capacitor DC bias. CP11 to U6 measures 0.275 mm against a 1 mm recommendation, bringing the total to 37 flagged pairs.
+
+TP1 moved from (134.88,112.50) to (142.28,112.60) mm on the underside, outside the two header rows. It remains bare copper. RS9 reaches it in 9.47 mm. Check access after header installation. FEL still needs U1.B17. Other trial sites between header pins shortened this path to 3.39 mm but compromised probe access.
+
+![RTC rail and recovery test pad before and after](pmview.png)
+
+Saved and freshly filled checks give 25 → 22 opens, zero other errors, 97 warnings, clean parity and clean ERC. There are 3,362 segments, 994 vias and two drill spans. Adjacent pour gaps increase from 2.52 to 4.11 mm on the I/O supply. RTC adds 3.71 mm and FEL adds 1.05 mm. No change to projected DDR or pair coverage. DDR screening still reports 36 findings. No BOM or process change. No quote.
+
+Two rejected In1 trials illustrate the return path constraint. A laser escape on I2C1 SCL added coverage gaps to DDR DQ26, DQ27 and ODT0. I2C2 SDA reached pin 27 in 8.83 mm but increased the uncovered length on ODT0 from 1.10 to 1.43 mm and on SDC0_CLK from 0.65 to 1.12 mm. Both are excluded.
 
 ## PC9 escape and UART detour
 
