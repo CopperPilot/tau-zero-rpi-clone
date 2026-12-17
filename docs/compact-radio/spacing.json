@@ -76,6 +76,15 @@
     },
     {
       "refs": [
+        "RS8",
+        "U1"
+      ],
+      "side": "top",
+      "gap_mm": 0.17091,
+      "recommended_mm": 1.0
+    },
+    {
+      "refs": [
         "Q2",
         "U4"
       ],
