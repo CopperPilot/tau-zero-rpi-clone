@@ -1,6 +1,14 @@
 # Critical design gate • fabrication hold
 
-Run `python3 tools/check_design.py` with KiCad 10 and [REA v218](https://github.com/CopperPilot/rea-hardware/pull/83) installed. The command first checks every sheet, saved and refilled copper, parity and project exclusions. It then requires `board.critical` to pass. For a fast electrical trial use `rea-hw gates . --only board.critical --offline --json`. The [profile](../../rea/critical.json) records each endpoint and limit. Only one main PCB is supported.
+Run `python3 tools/check_design.py` with KiCad 10 and [REA v219](https://github.com/CopperPilot/rea-hardware/pull/84) installed. The command first checks every sheet, saved and refilled copper, parity and project exclusions. It then requires `board.critical` to pass. For a fast electrical trial use `rea-hw gates . --only board.critical --offline --json`. The [profile](../../rea/critical.json) records each endpoint and limit. Only one main PCB is supported.
+
+## Current release decision
+
+[The critical check fails](checks/critical.json). On unchanged 65e69ef copper, reviewing the actual refill raises decoupling findings from 45 to 50. Of 38 capacitors, 30 exceed the distance screen. Fourteen pads miss the local via screen and six rails lack local coverage. There are still 34 spacing pairs, 35 footprints awaiting classification, 31 DDR findings, 18 USB findings, one unresolved group impedance and eleven missing electrical cases.
+
+![CP4 and CP8 via positions relative to the In5 fill](fill-contact.png)
+
+The previous check credited any via spanning a plane layer. CP4, CP5, CP7, CP8 and CS6 have nearby vias outside their rail fills. The nearest qualifying vias to CP4 and CP8 are 10.72 and 1.60 mm from the pads. The image measures a different distance, from the nearby via center to the nearest fill edge. These components may feed a regulator or a remote load through traces. Check their function and loop before relocating them. A separate 0.01 mm grid search inside 0.69 mm of CS4, CD1, CD3, CD8 and CD9 found no clear direct through-via placement into the existing fill with other copper fixed.
 
 ## Baseline and first intervention
 
@@ -26,7 +34,7 @@ KiCad ERC, schematic parity, saved and refilled DRC have no findings. Local rehe
 
 ## DDR routing trial • current hardware
 
-[REA v218](https://github.com/CopperPilot/rea-hardware/pull/83) separates the path to memory from the resistor branch and counts via travel consistently. This corrected the original 20.08 mm control spread to 15.45 mm on unchanged copper. Compare [2bef391 remeasured](checks/ddr-before.json) to the [current board](checks/critical.json) with identical limits.
+[REA v218](https://github.com/CopperPilot/rea-hardware/pull/83) separates the path to memory from the resistor branch and counts via travel consistently. This corrected the original 20.08 mm control spread to 15.45 mm on unchanged copper. Compare [2bef391 remeasured](checks/ddr-before.json) to the [same-version result](checks/ddr-after.json) with identical limits.
 
 ![Top projection of the two data paths and ODT1](ddr-paths.png)
 
@@ -49,7 +57,7 @@ All 327 net memberships match. ERC, parity, saved and refilled DRC have zero err
 ## Acceptance criteria and evidence limits
 
 - Screen land and body edges against [JLCPCB spacing guidance](https://jlcpcb.com/help/article/minimum-spacing-for-smd-components). Unclassified parts remain visible. Some, including the bare test point, require assembly applicability checks.
-- [REA v216](https://github.com/CopperPilot/rea-hardware/pull/81) recognizes 38 audited capacitors instead of 18 after separating stencil apertures from terminals. Thirty exceed 3 mm, nine pads lack a rail via within 0.7 mm, and six array rails fall short of the 5 mm coverage target. Distance alone cannot establish loop inductance or PDN impedance. Review rail ownership before moving shared-rail bulk capacitors.
+- [REA v216](https://github.com/CopperPilot/rea-hardware/pull/81) recognizes 38 audited capacitors instead of 18 after separating stencil apertures from terminals. The first placement trial had 30 distances over 3 mm, nine misses by layer span and six array rails short of the 5 mm coverage target. The refill check above supersedes that via count. Distance alone cannot establish loop inductance or PDN impedance. Review rail ownership before moving shared-rail bulk capacitors.
 - Use the TI AM62x benchmark as a layout screen. The remaining DDR flags cover via count, lane transitions and spacing. The current control spread passes the 15 mm screen. H616 package delays, operating rate, training, process corners and LPDDR4 read, write and command margins still need validation.
 - Local USB review limits are 0.25 mm and 2 ps within each orientation, 50% minimum weaker-leg coupling outside the ball field, 90 Ω nominal and 2 mm maximum estimated branch. These are project screening criteria. The graph measures all protector pads, including the far one. USB1 has 6.1% coupling, 16.35 ps worst skew, a 14.16 mm maximum branch and unresolved impedance. The earlier study reported only the nearest protection pad. Measure eye margins using the actual termination, package, protection, connector and channel.
 - The profile lists eleven simulation cases. REA checks the input digest, declared margins, units, model identifiers and report hashes. This validates supplied evidence metadata only. It does not run a solver or review the report. No results were supplied. Require model-backed analysis and independent review before release. No physical build or bring-up has occurred.

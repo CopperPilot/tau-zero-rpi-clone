@@ -198,57 +198,87 @@
     },
     {
       "severity": "error",
-      "message": "[decoupling] CD3: its +1V1_VCC_DRAM pad has no via to a +1V1_VCC_DRAM plane within 0.7 mm (nearest 2.28 mm): the cap's loop runs through a long trace or pour, which defeats it",
+      "message": "[decoupling] CP8 +0V9_VDD_CPU pad has no via contacting refilled copper within 0.7 mm (nearest 1.60 mm)",
+      "where": "CP8",
+      "fix": "inspect the local feed and return path and verify loop impedance"
+    },
+    {
+      "severity": "error",
+      "message": "[decoupling] CP4 +0V9_VDD_SYS pad has no via contacting refilled copper within 0.7 mm (nearest 10.72 mm)",
+      "where": "CP4",
+      "fix": "inspect the local feed and return path and verify loop impedance"
+    },
+    {
+      "severity": "error",
+      "message": "[decoupling] CD3 +1V1_VCC_DRAM pad has no via contacting refilled copper within 0.7 mm (nearest 2.28 mm)",
       "where": "CD3",
-      "fix": "put a via of that net right at the pad (or in it, filled and capped) to the plane"
+      "fix": "inspect the local feed and return path and verify loop impedance"
     },
     {
       "severity": "error",
-      "message": "[decoupling] CS4: its +0V9_VDD_CPU pad has no via to a +0V9_VDD_CPU plane within 0.7 mm (nearest 2.07 mm): the cap's loop runs through a long trace or pour, which defeats it",
+      "message": "[decoupling] CS4 +0V9_VDD_CPU pad has no via contacting refilled copper within 0.7 mm (nearest 7.12 mm)",
       "where": "CS4",
-      "fix": "put a via of that net right at the pad (or in it, filled and capped) to the plane"
+      "fix": "inspect the local feed and return path and verify loop impedance"
     },
     {
       "severity": "error",
-      "message": "[decoupling] C12: its +1V8 pad has no via to a +1V8 plane within 0.7 mm (nearest 1.22 mm): the cap's loop runs through a long trace or pour, which defeats it",
+      "message": "[decoupling] C12 +1V8 pad has no same-net via within 0.7 mm (nearest 1.22 mm)",
       "where": "C12",
-      "fix": "put a via of that net right at the pad (or in it, filled and capped) to the plane"
+      "fix": "inspect the local feed and return path and verify loop impedance"
     },
     {
       "severity": "error",
-      "message": "[decoupling] CD12: its VDD18_LPDDR pad has no via to a VDD18_LPDDR plane within 0.7 mm (nearest 0.89 mm): the cap's loop runs through a long trace or pour, which defeats it",
+      "message": "[decoupling] CD12 VDD18_LPDDR pad has no same-net via within 0.7 mm (nearest 0.89 mm)",
       "where": "CD12",
-      "fix": "put a via of that net right at the pad (or in it, filled and capped) to the plane"
+      "fix": "inspect the local feed and return path and verify loop impedance"
     },
     {
       "severity": "error",
-      "message": "[decoupling] CD8: its +1V1_VCC_DRAM pad has no via to a +1V1_VCC_DRAM plane within 0.7 mm (nearest 0.95 mm): the cap's loop runs through a long trace or pour, which defeats it",
+      "message": "[decoupling] CD8 +1V1_VCC_DRAM pad has no via contacting refilled copper within 0.7 mm (nearest 0.95 mm)",
       "where": "CD8",
-      "fix": "put a via of that net right at the pad (or in it, filled and capped) to the plane"
+      "fix": "inspect the local feed and return path and verify loop impedance"
     },
     {
       "severity": "error",
-      "message": "[decoupling] CD1: its +1V1_VCC_DRAM pad has no via to a +1V1_VCC_DRAM plane within 0.7 mm (nearest 0.97 mm): the cap's loop runs through a long trace or pour, which defeats it",
+      "message": "[decoupling] CD1 +1V1_VCC_DRAM pad has no via contacting refilled copper within 0.7 mm (nearest 0.97 mm)",
       "where": "CD1",
-      "fix": "put a via of that net right at the pad (or in it, filled and capped) to the plane"
+      "fix": "inspect the local feed and return path and verify loop impedance"
     },
     {
       "severity": "error",
-      "message": "[decoupling] CD11: its VDD18_LPDDR pad has no via to a VDD18_LPDDR plane within 0.7 mm (nearest 1.90 mm): the cap's loop runs through a long trace or pour, which defeats it",
+      "message": "[decoupling] CD11 VDD18_LPDDR pad has no same-net via within 0.7 mm (nearest 1.90 mm)",
       "where": "CD11",
-      "fix": "put a via of that net right at the pad (or in it, filled and capped) to the plane"
+      "fix": "inspect the local feed and return path and verify loop impedance"
     },
     {
       "severity": "error",
-      "message": "[decoupling] CD9: its +1V1_VCC_DRAM pad has no via to a +1V1_VCC_DRAM plane within 0.7 mm (nearest 1.55 mm): the cap's loop runs through a long trace or pour, which defeats it",
+      "message": "[decoupling] CS6 +0V9_VDD_SYS pad has no via contacting refilled copper within 0.7 mm (nearest 7.88 mm)",
+      "where": "CS6",
+      "fix": "inspect the local feed and return path and verify loop impedance"
+    },
+    {
+      "severity": "error",
+      "message": "[decoupling] CP7 +0V9_VDD_CPU pad has no via contacting refilled copper within 0.7 mm (nearest 6.07 mm)",
+      "where": "CP7",
+      "fix": "inspect the local feed and return path and verify loop impedance"
+    },
+    {
+      "severity": "error",
+      "message": "[decoupling] CP5 +0V9_VDD_SYS pad has no via contacting refilled copper within 0.7 mm (nearest 8.12 mm)",
+      "where": "CP5",
+      "fix": "inspect the local feed and return path and verify loop impedance"
+    },
+    {
+      "severity": "error",
+      "message": "[decoupling] CD9 +1V1_VCC_DRAM pad has no via contacting refilled copper within 0.7 mm (nearest 1.55 mm)",
       "where": "CD9",
-      "fix": "put a via of that net right at the pad (or in it, filled and capped) to the plane"
+      "fix": "inspect the local feed and return path and verify loop impedance"
     },
     {
       "severity": "error",
-      "message": "[decoupling] CS14: its +3V3_VCC_IO pad has no via to a +3V3_VCC_IO plane within 0.7 mm (nearest 0.98 mm): the cap's loop runs through a long trace or pour, which defeats it",
+      "message": "[decoupling] CS14 +3V3_VCC_IO pad has no same-net via within 0.7 mm (nearest 0.98 mm)",
       "where": "CS14",
-      "fix": "put a via of that net right at the pad (or in it, filled and capped) to the plane"
+      "fix": "inspect the local feed and return path and verify loop impedance"
     },
     {
       "severity": "error",
@@ -962,7 +992,7 @@
         "caps": 38,
         "far": 30,
         "worst_mm": 46.9,
-        "pads_without_via": 9,
+        "pads_without_via": 14,
         "rails_short_of_caps": 6
       }
     },
