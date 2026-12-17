@@ -1,10 +1,24 @@
 # Top-side radio and LPDDR4 routing experiment · 17 December 2026
 
-**Fabrication hold.** The [KiCad probe](probe/) has 33 unconnected items. The experimental schematic and board agree on connectivity. Electrical validation, part qualification and routing remain incomplete. Do not generate a BOM or assembly files from it. The published hardware and fabrication files are unchanged.
+**Fabrication hold.** The [KiCad probe](probe/) has 30 unconnected items. The experimental schematic and board agree on connectivity. Electrical validation, part qualification and routing remain incomplete. Do not generate a BOM or assembly files from it. The published hardware and fabrication files are unchanged.
 
 The working design keeps the 65 × 30 mm outline, existing external ports, ten copper layers and first-order HDI process. It trades 5 GHz for a top-side 2.4 GHz radio with Bluetooth and an onboard antenna. All 195 prospective component placements are on top. TP1 is bare underneath. A smaller radio removes the need to mate a cable beside J1. See the [original Zero W comparison](../assembly-stock/README.md) for the different antenna technology.
 
 The [USB-C host controller](USB-HOST.md) connects both CC lines and retains the 0.83 A switch. The current-setting resistor is connected. The protected input reaches U4. The switched output reaches both TYPEC2 contacts. The [spacing report](spacing.json) flags 33 pairs and does not classify U7.
+
+## System supply capacitors
+
+[PC5 checkpoint](https://github.com/CopperPilot/tau-zero-rpi-clone/pull/46) → this probe. CP4's via collided with LINEOUTR. A local audio detour on In6 clears it. The processor audio endpoint remains open. Three new through vias and 0.22 mm branches on In5 reach CP4, CS6 and CP5. CP5 goes around the CPU pour because the short approach split that pour. Tracks rise from 3,208 to 3,234 and vias from 970 to 973. The long connections need power integrity review.
+
+![Before and after system rail routing](syview.png)
+
+KiCad saved and refilled checks give 33 → 30 opens, 97 warnings and zero other errors. ERC and schematic parity are clean. Projected adjacent pour gaps for AP_WAKE_BT grow from 1.63 to 5.69 mm and GPIO_PI2 from 0.80 to 4.08 mm. DDR and HDMI projected gaps stay unchanged. The DDR benchmark still reports 36 findings. This screen does not verify impedance or return current. No placement, BOM or process change. No quote.
+
+### Rejected CPU branch
+
+A 17.64 mm In5 branch to CS4 reduced opens to 29 but increased projected gaps for DDR_CA3 from 0.83 to 6.88 mm, DQ22 from 0.55 to 4.46 mm and each HDMI clock leg by 0.52 mm. Four alternative destinations on signal layers at 0.15 mm were blocked. CS4 stays open in the probe.
+
+![Rejected CPU trace in yellow](cpureject.png)
 
 ## PC5 pull-down and expansion routing
 
