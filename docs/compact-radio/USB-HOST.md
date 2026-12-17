@@ -1,6 +1,29 @@
 # USB-C host attachment and overload protection
 
-The 146-open [probe](README.md) still has the original TYPEC2 circuit. Both alternatives below are isolated board trials. The host connector, 65 × 30 mm outline, stack and 2.5 A input eFuse are fixed. Neither alternative has passed schematic or manufacturing review.
+## Selected design
+
+The [probe](README.md) uses the TUSB320LAI in source-only GPIO mode. Both CC lines fit on the existing stack with both protection diodes and the connector fixed in its original position. The SY6280AAC keeps the nominal 0.83 A fault limit. That leaves about 1.67 A at the nominal 2.5 A input limit compared with 0.78 A for the integrated alternative at its typical limit. These are arithmetic margins before tolerances and transients. The port advertises default USB current. Neither fault limit is a promised peripheral load.
+
+![CC routing and controller before and after](usbhostpic.png)
+
+ED14 at x 146.75, y 113.08 blocked the second CC branch. Moving it near U7 freed the branch but the first placement overlapped ED12. Shifting U7 0.42 mm and placing ED14 at x 154.34, y 92.48 cleared the interference. HOST_ID needed access to all six permitted signal layers in the successful search. The three restricted searches using only one inner layer each failed to reach Q2.
+
+| KiCad result | Original | Controller |
+| --- | ---: | ---: |
+| Opens saved / refilled | 146 / 146 | 137 / 137 |
+| Other errors / warnings per pass | 0 / 98 | 0 / 98 |
+| CC1 / CC2 | Both open | 18.923 / 19.562 mm, two vias each |
+| HOST_ID | Absent | 32.949 mm, five vias |
+| USB1_VBUS_EN | 62.708 mm, five vias | 55.148 mm, four vias |
+| Total tracks / vias | 2387 / 837 | 2444 / 850 |
+
+ERC and parity were clean. The two circuits have different pad counts. Modeled USB, HDMI and DDR clock and strobe skew stayed unchanged. Projected gaps under PMU_IRQ_N increased 0.0017 mm. DDR still fails with 36 benchmark findings. The 195 unique top placements match all 71 provisional part codes by reference. Five-board parts rose from $242.09 to $248.49 at the refreshed prices. No board process change or supplier quote.
+
+[TI sections 7.2 and 7.3](https://www.ti.com/lit/ds/symlink/tusb320lai.pdf) describe mode selection and attach signaling. Check the active-low ID to Q2 path, 3.3 V sequencing, bypass and switch behavior on hardware. Legacy Type-C 1.0 dual-role devices have an interoperability limitation. CP26 moved electrically to the switch input and remains remote. CP27, R45 and power distribution need routing. Verify capacitance, inrush and discharge before release.
+
+## Earlier comparison
+
+The following results describe the 146-open baseline and initial trials before moving ED14.
 
 ## Cable detection
 
@@ -8,7 +31,7 @@ RP3 and RP4 pull the two CC pins up to 3.3 V through 36 kΩ. Each drives the gat
 
 A source has to distinguish a cable alone from a sink. See the [USB Type-C specification, source connection states](https://www.usb.org/sites/default/files/USB%20Type-C%20Spec%20R2.0%20-%20August%202019.pdf#page=152) and [TI attachment response table 2](https://www.ti.com/lit/ds/symlink/tps25820.pdf). Validate both plug orientations, an empty marked cable, detach discharge, inrush, faults and simultaneous system load on real hardware. Neither option includes a dedicated VCONN supply. Verify cable compatibility before making any compliance claim.
 
-## Trial results
+## Initial trial results
 
 ![Actual copper for both source-controller trials against the current probe](hostcompare.png)
 
@@ -22,7 +45,7 @@ The same six signal layers and antenna reserve were used with the existing data 
 
 These boards have different endpoints. The separate controller joins three CC1 pads including ED13. The integrated switch joins two. Neither changed projected reference coverage under existing USB data lines. Both trials leave unresolved supply and control connections and omit the new local input bypass part from the placement. CP26 was reassigned to the switch input in the trials and still needs placement and inrush review. Neither trial includes the final pad, mask and paste checks against the manufacturer package drawings.
 
-## Recommendation and cost basis
+## Selection rationale and initial cost basis
 
 Prefer the separate controller to retain host fault isolation. The [SY6280A current equation](https://atta.szlcsc.com/upload/public/pdf/source/20180731/C207620_213C4AA0F820DFC4FB18E0BAA3E79F47.pdf#page=2) gives 6800 / 8200 ≈ 0.83 A. Configure the [TUSB320LAI](https://www.ti.com/lit/ds/symlink/tusb320lai.pdf) for source-only operation in GPIO mode. ID drives Q2, with a 200 kΩ pull-up. PORT uses 4.7 kΩ to VDD. Check the startup ramp and ID timing, EN_N, unused pins, discharge and accessory behavior.
 

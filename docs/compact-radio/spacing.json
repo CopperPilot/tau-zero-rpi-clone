@@ -34,6 +34,7 @@
     "TYPEC1",
     "TYPEC2",
     "U61",
+    "U7",
     "XS1",
     "Y2"
   ],
@@ -45,15 +46,6 @@
       ],
       "side": "top",
       "gap_mm": 0.1325,
-      "recommended_mm": 0.4
-    },
-    {
-      "refs": [
-        "ED12",
-        "Q3"
-      ],
-      "side": "top",
-      "gap_mm": 0.170001,
       "recommended_mm": 0.4
     },
     {
