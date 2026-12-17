@@ -1,10 +1,18 @@
 # Top-side radio and LPDDR4 routing experiment · 17 December 2026
 
-**Fabrication hold.** The [KiCad probe](probe/) has 68 unconnected items. The experimental schematic and board agree on connectivity. Electrical validation, part qualification and routing remain incomplete. Do not generate a BOM or assembly files from it. The published hardware and fabrication files are unchanged.
+**Fabrication hold.** The [KiCad probe](probe/) has 64 unconnected items. The experimental schematic and board agree on connectivity. Electrical validation, part qualification and routing remain incomplete. Do not generate a BOM or assembly files from it. The published hardware and fabrication files are unchanged.
 
 The working design keeps the 65 × 30 mm outline, existing external ports, ten copper layers and first-order HDI process. It trades 5 GHz for a top-side 2.4 GHz radio with Bluetooth and an onboard antenna. All 195 prospective component placements are on top. TP1 is bare underneath. A smaller radio removes the need to mate a cable beside J1. See the [original Zero W comparison](../assembly-stock/README.md) for the different antenna technology.
 
-The [USB-C host controller](USB-HOST.md) connects both CC lines and retains the 0.83 A switch. The current-setting resistor is connected. The protected input reaches U4. The switched output reaches both TYPEC2 contacts. The [spacing report](spacing.json) flags 29 pairs and does not classify U7.
+The [USB-C host controller](USB-HOST.md) connects both CC lines and retains the 0.83 A switch. The current-setting resistor is connected. The protected input reaches U4. The switched output reaches both TYPEC2 contacts. The [spacing report](spacing.json) flags 30 pairs and does not classify U7.
+
+## CPU and system supply capacitors
+
+The [host power checkpoint](https://github.com/CopperPilot/tau-zero-rpi-clone/pull/37) left four opens on each 0.9 V supply. CP7 reversed in place with a small shift, CP8 and CS5 moved south of U1, and CS7 moved beside LP1. Earlier positions for CP8, CS4 and CP5 overlapped the header or neighbouring courtyards. Moving GPIO_PI2 on In6 and GPIO_PC12 on In3 freed drill sites without adding signal transitions. The three new CPU vias use the existing 0.25/0.15 mm through geometry. CS7 uses a 1.15 mm top connection.
+
+![CPU vias and GPIO detours](corepic.png)
+
+Both saved and freshly filled KiCad checks give 64 opens, zero errors, 98 warnings and clean schematic parity. ERC is clean. CS4 on CPU and CP4, CP5 and CS6 on SYS remain disconnected. Tracks rose from 2,886 to 2,894 and vias from 912 to 915. DDR screening still has 36 findings. Critical pair geometry is unchanged. Projected uncovered SPI1_MISO length on In6 rose from 1.77 to 2.94 mm. The CPU bottom branch has 0.57 mm uncovered and the system top gap grew by 0.85 mm. These geometry checks do not establish return current or decoupling performance. CS5 adds a spacing flag by U1. The board needs assembly review and power integrity validation. Parts and fabrication process are unchanged.
 
 ## USB host power and microSD
 

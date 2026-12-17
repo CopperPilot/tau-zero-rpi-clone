@@ -77,6 +77,15 @@
     },
     {
       "refs": [
+        "CS5",
+        "U1"
+      ],
+      "side": "top",
+      "gap_mm": 0.26909,
+      "recommended_mm": 1.0
+    },
+    {
+      "refs": [
         "CD4",
         "UD1"
       ],
@@ -167,20 +176,20 @@
     },
     {
       "refs": [
-        "CP7",
-        "U1"
-      ],
-      "side": "top",
-      "gap_mm": 0.55909,
-      "recommended_mm": 1.0
-    },
-    {
-      "refs": [
         "CP9",
         "U1"
       ],
       "side": "top",
       "gap_mm": 0.60943,
+      "recommended_mm": 1.0
+    },
+    {
+      "refs": [
+        "CP7",
+        "U1"
+      ],
+      "side": "top",
+      "gap_mm": 0.61909,
       "recommended_mm": 1.0
     },
     {
