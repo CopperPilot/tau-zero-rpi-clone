@@ -11,29 +11,44 @@ is published.
 |---|---|---|---|
 | Too many via types; keep the stack-up simple | **True.** The board used 8 drill spans: through, F.Cu to In1/In2/In3, In6/In7/In8 to B.Cu, buried In3-In6. Three are mechanical blind holes through two or three dielectrics. | Documented. | A re-route that uses only through vias plus one laser microvia (F.Cu-In1, In8-B.Cu) is in progress. It is at 3 spans (see below). |
 | Several unrouted nets | **True as published, but not a routing gap.** The routing was complete; the saved board carried zone fills from before a clean-up pass. Opened in KiCad it showed 15 unconnected items and 718 clearance errors, and the Gerbers had been plotted from those stale fills. | **Fixed.** Zones refilled and saved, Gerbers, drill files, BOM, placement, STEP and PDF regenerated from the refilled board. As saved: 0 unconnected, 0 DRC errors, and every copper layer of the Gerber zip matches a fresh plot of the board. | none |
-| No proper DDR clock pair or impedance control | **True.** The pairs were routed coupled, but at the 0.09 mm default width (98 to 109 ohm differential), and lengths were not matched. | Documented. | The re-route sets 50 ohm single-ended / 100 ohm differential widths for the stack-up and length-matches against TI's LPDDR4 rules (SPRAD06C). |
-| Decoupling not to standard practice | **True.** 44 of 65 capacitor GND pads had no via within 1 mm; the DRAM's 1.8 V capacitors sat 5.9 and 31 mm from their balls. | Documented. | The re-route places every high-frequency capacitor within 3 mm of its balls, with a via in each pad. |
+| No proper DDR clock pair or impedance control | **True.** The pairs were routed coupled, but at the 0.09 mm default width (98 to 109 ohm differential), and lengths were not matched. | Documented. | The prototype uses 50 ohm single-ended / 100 ohm differential targets and has passed three of the four previously failing CK and DQS pair-skew checks. The remaining DQS0 skew and other DDR checks are below. |
+| Decoupling not to standard practice | **True.** 44 of 65 capacitor GND pads had no via within 1 mm; the DRAM's 1.8 V capacitors sat 5.9 and 31 mm from their balls. | Documented. | The prototype reduces decoupling findings from 45 to 17. Pad access, placement and rail coverage still need work. |
 
-## Measured: published board vs. work in progress
+## Routing benchmark
 
-Both columns are measured with the same checks (CopperPilot's `rea-hw gates`, electrical and package stages, with
-DRC run on the board as saved and with zones refilled).
+The original board had 718 DRC errors and 15 unconnected items as saved, caused by stale zone fills. The board in
+this repository has fresh fills and regenerated manufacturing files. The separate HDI prototype is evaluated below.
+Both boards were refilled and saved before measurement. Both use rea-hardware v185's TI AM62x-based LPDDR4 profile
+for this comparison. The earlier review mixed results from the Rockchip default and TI profiles.
 
-| | As published | This update (published routing, refilled) | Re-route in progress |
+| Check | Published board after refill | HDI prototype before tuning | HDI prototype after tuning |
 |---|---:|---:|---:|
-| DRC errors as saved | 718 | **0** | 0 (after a refill) |
-| Unconnected items as saved | 15 | **0** | 34 |
-| Gerbers match the board | no | **yes** | - |
-| Drill spans (via types) | 8 | 8 | **3** |
-| DDR rule violations (TI SPRAD06C) | 62 | 64 | **28** |
-| High-speed (HDMI/USB/DDR pair) violations | 19 | 19 | **6** |
-| Decoupling violations | 45 | 45 | **17** |
-| Failing pipeline gates | 11 | 9 | 6 |
+| KiCad DRC errors as saved | 0 | 0 | 0 |
+| KiCad unconnected items as saved | 0 | 34 | 34 |
+| Drill spans | 8 | 3 | 3 |
+| DDR findings | 19 | 25 | 22 |
+| High-speed findings | 19 | 6 | 4 |
+| Decoupling findings | 45 | 17 | 17 |
+| Route geometry findings | 24 | 45 | 44 |
 
-The work-in-progress board does not yet route completely: 34 connections around the left side of the SoC stay open
-(Wi-Fi SDIO, PMIC lines, the Ethernet PHY pairs to the expansion FPC, SPI/UART to the GPIO header). The 65 x 30 mm
-outline, the 12 mm Wi-Fi module and the FPC connector leave no escape room there. It will be published when it routes
-completely and passes its gates, not before.
+The first-order HDI prototype uses through vias and ground-only laser microvias. The Wi-Fi module and expansion
+connector constrain SoC escape on the left, where PMIC, Ethernet, Wi-Fi and header connections remain open. DDR lane
+layer changes, uneven via counts and long runs at reduced spacing still need work. The release checks hold the
+prototype while those issues remain.
+
+### DQS1 on In2.Cu
+
+![DQS1 before tuning. The cyan P leg and orange N leg turn together here, but the N path is shorter overall.](docs/images/dqs1-before-tuning.png)
+
+![DQS1 after tuning. A local length correction on the orange N leg.](docs/images/dqs1-after-tuning.png)
+
+The v185 tuner added 0.55 mm to the shorter N leg and reduced its skew from 3.80 ps to under 0.01 ps in the
+board model. On the identical input v184 added 0.60 mm and reached 0.35 ps. The two tuned copies had the same
+gate counts and zero KiCad DRC errors. DQS0 remains at 7.95 ps because adjacent copper blocks the tuning area.
+
+TI's AM62x layout guide provides the screening thresholds used here. Tau Zero uses an Allwinner H616, so its
+package delays, DDR signal integrity and board bring-up remain unverified.
+[TI SPRAD06C, Tables 3-6 and 3-7](https://www.ti.com/lit/an/sprad06c/sprad06c.pdf).
 
 ## Bill of materials and cost at JLCPCB
 
