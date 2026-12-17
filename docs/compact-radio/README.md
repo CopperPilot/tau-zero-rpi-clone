@@ -1,8 +1,26 @@
 # Top-side radio and LPDDR4 routing experiment · 17 December 2026
 
-**Fabrication hold.** The [KiCad probe](probe/) has 404 unconnected items. It has no synchronized schematic. Its provisional values, library fields and net names include placeholders and inherited data. Do not generate a BOM or assembly files from it. The published hardware and fabrication files are unchanged.
+**Fabrication hold.** The [KiCad probe](probe/) has 378 unconnected items. It has no synchronized schematic. Its provisional values, library fields and net names include placeholders and inherited data. Do not generate a BOM or assembly files from it. The published hardware and fabrication files are unchanged.
 
 The working design keeps the 65 × 30 mm outline, existing external ports, ten copper layers and first-order HDI process. It trades 5 GHz for a top-side 2.4 GHz radio with Bluetooth and an onboard antenna. All 193 prospective component placements are on top. TP1 is bare underneath. A smaller radio removes the need to mate a cable beside J1. See the [original Zero W comparison](../assembly-stock/README.md) for the different antenna technology.
+
+## Power, USB and clock checkpoint
+
+The preceding 404-open board is preserved in [PR 15](https://github.com/CopperPilot/tau-zero-rpi-clone/pull/15). This revision closes 26 gaps and adds 70 warnings. It has 1,069 segments, 621 vias and 2,059.201 mm of planar traces. The new RF feed measures 35.504 mm with continuous projected In1 ground. The routing results below the checkpoint describe earlier trials.
+
+![Relocating three inductors](pmic.png)
+
+The original inductor placements left switch connections up to 39.73 mm away. The first local layout shortened LX1–3 to 1.31, 3.11 and 1.97 mm but the nearest input capacitors were 9.53–11.00 mm from VIN.
+
+![Repacking the input capacitors](vin.png)
+
+The revised VIN distances are 1.03, 1.20 and 2.04 mm to the closest capacitor. VIN3 is 2.67 mm from CP9. LX1–3 now run 3.95, 5.66 and 1.97 mm on top. Check the unfinished return loops, regulator feedback, copper width and thermal performance against the [AXP313A layout guidance](https://widora.cn/_media/axp313a_datasheet_v0.1-20201105.pdf#page=28). CW3 uses C335103 in 0201. Check DC bias. ED11 uses [USBLC6-2P6](https://www.st.com/resource/en/datasheet/usblc6-2.pdf) C15999.
+
+![Crystal feedback relocation](xo.png)
+
+RS3 moved between the load capacitors. The SPI flash stays at 16 MB. An In7-only SPI clock trial failed after [REA v204](https://github.com/CopperPilot/rea-hardware/pull/69) corrected layer enforcement. Explicit In2 routing connected U61.6 to U1.B1 in 14.063 mm with no additional vias.
+
+Both expansion USB pairs reach J1 and ED15. Moving USB3 from In3 to In6 separates it from USB2 on In2. The main-layer estimates are 90.65 and 90.49 Ω with 0.11 mm median edge gaps. Projected plane coverage is 96.6% and 94.8%. In6 faces a split power layer. Both pairs miss the 0.25 mm matching target with 1.135 mm mismatch to J1 and have long unequal protection branches. Ethernet TX and RX mismatch to J1 measures 0.048 and 0.103 mm respectively with 95.6% projected plane coverage. These geometric checks leave signal integrity unresolved.
 
 ## Radio escape
 
@@ -10,7 +28,7 @@ We checked the [CYW43438](https://www.lcsc.com/product-detail/C2951523.html) bal
 
 ![SDIO branch comparison](branches.png)
 
-The [Johanson mounting drawing](https://www.johansontechnology.com/docs/4417/Antenna-2450AT07A0100001T.pdf#page=3) guided the SMD lands and 5 × 3 mm window. [REA v201](https://github.com/CopperPilot/rea-hardware/pull/66) enforced the reserved area on the 25-second F.Cu trial. RF_LINE overlap fell from 0.09402 mm² to zero. Moving R10 another 0.12 mm left a 36.205 mm feed with 0.108 mm width. The In1 ground fill covers its projected copper. This check excludes the intentional antenna connection beyond R10. A simple microstrip estimate gives approximately 50 Ω. Confirm with the fabricator and evaluate insertion loss, matching and enclosure effects. The long feed and absence of optional matching pads remain risks.
+The [Johanson mounting drawing](https://www.johansontechnology.com/docs/4417/Antenna-2450AT07A0100001T.pdf#page=3) guided the SMD lands and 5 × 3 mm window. [REA v201](https://github.com/CopperPilot/rea-hardware/pull/66) enforced the reserved area on the 25-second F.Cu trial. RF_LINE overlap fell from 0.09402 mm² to zero. Moving R10 another 0.12 mm initially left a 36.205 mm feed with 0.108 mm width. The In1 ground fill covers its projected copper. This check excludes the intentional antenna connection beyond R10. A simple microstrip estimate gives approximately 50 Ω. Confirm with the fabricator and evaluate insertion loss, matching and enclosure effects. The long feed and absence of optional matching pads remain risks.
 
 ![RF feed at the antenna](antenna.png)
 
@@ -31,11 +49,11 @@ Verify from this directory with KiCad 10.0.4 and its Python bindings.
     kicad-cli pcb drc --format json --refill-zones -o /tmp/refill.json probe/tau.kicad_pcb
     /usr/bin/python3 -c "import pcbnew as k; b=k.LoadBoard('probe/tau.kicad_pcb'); print(b.GetConnectivity().GetUnconnectedCount(False))"
 
-Both reports now have 404 opens, 388 warnings and zero other errors. For earlier dense probes the CLI stopped at 499 listed opens. [REA v199](https://github.com/CopperPilot/rea-hardware/pull/64) uses KiCad connectivity to recover the full count.
+Both reports now have 378 opens, 458 warnings and zero other errors. For earlier dense probes the CLI stopped at 499 listed opens. [REA v199](https://github.com/CopperPilot/rea-hardware/pull/64) uses KiCad connectivity to recover the full count.
 
 ## Supply and electrical limits
 
-The [provisional crosswalk](provisional.csv) records a stock snapshot for 965 placements across five boards. All 68 exact codes met nominal demand separately at JLCPCB and LCSC. The radio showed 32 at each and ANT1 showed 88 and 13 respectively. First-tier component prices total about $235.16 before attrition, board fabrication, setup, assembly, freight and tax. No inventory is reserved. The previous $704 estimate covered a different configuration. Neither figure is a quote.
+The [provisional crosswalk](provisional.csv) records a stock snapshot for 965 placements across five boards. All 69 exact codes met nominal demand separately at JLCPCB and LCSC. The radio showed 32 at each and ANT1 showed 88 and 13 respectively. First-tier component prices total about $236.55 before attrition, board fabrication, setup, assembly, freight and tax. No inventory is reserved. The previous $704 estimate covered a different configuration. Neither figure is a quote.
 
 Validate reduced passive ratings and effective capacitance, particularly C3 on 5 V and C4 on 3.3 V with 6.3 V parts. Review CP11 on RTCLDO, U61 exposed pad, radio straps, regulators, crystal drive, firmware and RF tuning. Reconcile the schematic and footprints before ERC, parity, placement verification, DFM and supplier review. No fabrication or bring-up has occurred.
 
