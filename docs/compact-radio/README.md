@@ -1,10 +1,22 @@
 # Top-side radio and LPDDR4 routing experiment · 17 December 2026
 
-**Fabrication hold.** The [KiCad probe](probe/) has 153 unconnected items. The experimental schematic and board agree on connectivity. Electrical validation, part qualification and routing remain incomplete. Do not generate a BOM or assembly files from it. The published hardware and fabrication files are unchanged.
+**Fabrication hold.** The [KiCad probe](probe/) has 146 unconnected items. The experimental schematic and board agree on connectivity. Electrical validation, part qualification and routing remain incomplete. Do not generate a BOM or assembly files from it. The published hardware and fabrication files are unchanged.
 
 The working design keeps the 65 × 30 mm outline, existing external ports, ten copper layers and first-order HDI process. It trades 5 GHz for a top-side 2.4 GHz radio with Bluetooth and an onboard antenna. All 194 prospective component placements are on top. TP1 is bare underneath. A smaller radio removes the need to mate a cable beside J1. See the [original Zero W comparison](../assembly-stock/README.md) for the different antenna technology.
 
-## ALDO1 escape and partial 1.8 V distribution
+## Complete ALDO1 connectivity
+
+[PR 28](https://github.com/CopperPilot/tau-zero-rpi-clone/pull/28) left seven isolated +1V8 pads. KiCad now groups all 23 pads with U2 pin 15. No other net changed pad groups. This is a connectivity result. Verify transient response, current budget and voltage drop on the 130.15 mm total network. The 0.10 mm bottom branch to the two pull-ups joins the existing supply at x 140.515, y 102.785.
+
+![Radio supply, pull-ups and clock before and after](pfp.png)
+
+A 6.04 mm In3 supply route to U60 F6 trapped the clock at F5. Routing the clock first and feeding F6 from In6 reduced AP_CK32KO from 13.195 to 12.703 mm. A through via on RW1 replaces a duplicated section on In2. The first R5 and R6 placement gave only 0.55 mm to U60. Moving both up 0.454 mm cleared the 1 mm screen. RTS shortens by 3.37 mm and CTS grows by 0.43 mm. Their top escapes lose 0.31 and 0.28 mm of projected ground. The RF feed geometry is unchanged.
+
+At H17 the LINEOUTL and VRA1 vias move south 0.120 and 0.112 mm, keeping their diameters. TYPEC1_CC1 grows 0.045 mm. The first CS12 via missed USB1 clearance by 5 µm. Offsetting DP and DM locally by 42 and 32 µm clears both and reduces modeled USB1 connector mismatches from 11.13 and 1.44 ps to 11.03 and 1.33 ps. USB1 still runs on separate layers with poor coupling. No USB, HDMI or Ethernet conductor lost projected plane coverage. DDR clock and strobe skew remain unchanged.
+
+There are 2,387 segments and 837 vias. Four net new through vias use the existing process. No change to parts or published manufacturing files. The spacing screen flags 30 pairs and the DDR benchmark still fails with 36 findings.
+
+## Earlier ALDO1 escape and partial 1.8 V distribution
 
 The [previous board](https://github.com/CopperPilot/tau-zero-rpi-clone/pull/27) had 23 isolated +1V8 pads. An In5 pour split the 1.1 V supply and added 1.10 and 1.23 mm of uncovered USB3 DM and DP. An In1 laser escape from U2 pin 15 cost 0.567 mm of USB2 reference on each conductor. Both trials were discarded.
 
@@ -193,7 +205,7 @@ Verify from this directory with KiCad 10.0.4 and its Python bindings.
     kicad-cli pcb drc --schematic-parity --format json --refill-zones -o /tmp/refill.json probe/tau-zero-rpi-clone.kicad_pcb
     /usr/bin/python3 -c "import pcbnew as k; b=k.LoadBoard('probe/tau-zero-rpi-clone.kicad_pcb'); print(b.GetConnectivity().GetUnconnectedCount(False))"
 
-Both reports now have 153 opens, 98 warnings and zero other errors. For earlier dense probes the CLI stopped at 499 listed opens. [REA v199](https://github.com/CopperPilot/rea-hardware/pull/64) uses KiCad connectivity to recover the full count.
+Both reports now have 146 opens, 98 warnings and zero other errors. For earlier dense probes the CLI stopped at 499 listed opens. [REA v199](https://github.com/CopperPilot/rea-hardware/pull/64) uses KiCad connectivity to recover the full count.
 
 ## Supply and electrical limits
 
