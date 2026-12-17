@@ -11,7 +11,7 @@ d1e91f32cbe9a96d8440e26f700403bce7741fde34306dda1c9e3af5c9eff76a  ../../hardware
 283674dee0fbbe317801e5848508846573a3f590d20d349c754dce26c3457be1  ../../hardware/lcsc.3dshapes/DFN-10_L2.5-W1.0-H0.5-P0.50.step
 604694e4644beca8d5ccc4242482880175d083f33f9636b978f2fa2eb9d7cc56  ../../hardware/lcsc.3dshapes/DFN-2L_L1.0-W0.6-0.5-P0.65-BI.step
 2be678f7c091391c414b2d7a9d770ecd58d37115269a7cbb957c4b9c09beef7c  ../../hardware/lcsc.3dshapes/DFN1006-2L_L1.0-W0.6-H0.5.step
-4350ea10d88600a2d863160aa17261d1b78aa1dd6b75d6740c08b6f44da3cf9a  ../../hardware/lcsc.3dshapes/FBGA-200_L14.5-W10.0_RS512M32LM4D2BDS-53BT.step
+9aea8332795f9416e7081fc253c37986d775285334362341c638ec2ae0676f64  ../../hardware/lcsc.3dshapes/FBGA-200_L15.0-W10.0_H9HCNNN8KUMLHR-NME.step
 bef10c70b22e2e663f9d4e8815744207e4fa19487cda64de771ed48503695b96  ../../hardware/lcsc.3dshapes/FILTER-SMD_0603-4P-L1.6-W0.8-H0.6-L.step
 d882c461a200ce282ebd3d39b151212c8188bc48b46f27df855bb538ea7da0c3  ../../hardware/lcsc.3dshapes/FPC-SMD_24P-P0.50_05A20L24P.step
 9acc4aef5e4cd8d2dbc000314276d8c1ed83a57968e5944a34d9ea7649ed7790  ../../hardware/lcsc.3dshapes/HDMI-SMD_A71-05H4-111N1.step
@@ -50,7 +50,7 @@ f40b00c6d696c699067b71e50c55830d4d0a948dc4efea861af0d76e496775a8  ../../hardware
 070e08d61610834a9d709c02f23a7a2bf7c96633fbea6ead74dc2698b3470232  ../../hardware/lcsc.pretty/DFN1006-2L_L1.0-W0.6-P0.60-BI.kicad_mod
 2cc3e59a9d0fa12b4af68ae93156b262f043f7d90fdd3764e52f1ac6a0bdee11  ../../hardware/lcsc.pretty/DFN2510-10_L2.5-W1.0-P0.50-BL.kicad_mod
 49fa46a6d1b7db5e6d6db8a34faa217a94269bf79d573bc1a69dbffe82f9e77c  ../../hardware/lcsc.pretty/F1206.kicad_mod
-ca2e5a8d98e78db9a3ba8b6fbbfebf050470bf814a38dc443570bff684962d44  ../../hardware/lcsc.pretty/FBGA-200_L14.5-W10.0_RS512M32LM4D2BDS-53BT.kicad_mod
+30401cf4b9928889dc8fa25a2a2b00933af294f1b86fc384aa40e41792193781  ../../hardware/lcsc.pretty/FBGA-200_L14.5-W10.0_RS512M32LM4D2BDS-53BT.kicad_mod
 2ad9d731483db84fbb3fdf818e6020795174de8ef8cd32f11e83c7ebc0bf5652  ../../hardware/lcsc.pretty/FILTER-SMD_0603-4P-L1.8-W0.8-L.kicad_mod
 a5b257faf302e6c960caddeb22a9e94b87f77fa3fdb15799321d935725c0fe79  ../../hardware/lcsc.pretty/FPC-SMD_24P-P0.50_05A20L24P.kicad_mod
 30b70f941dbf1c82ef28c4a87a8bf9d3785d5cc2439b5480056e9d1b007de9fd  ../../hardware/lcsc.pretty/HDMI-SMD_A71-05H4-111N1.kicad_mod
@@ -58,8 +58,8 @@ a5b257faf302e6c960caddeb22a9e94b87f77fa3fdb15799321d935725c0fe79  ../../hardware
 22ec09b993b99e01e995f1bd25ee9c426ea7be000f16787c021caef18c00290b  ../../hardware/lcsc.pretty/IND-SMD_L1.0-W0.6.kicad_mod
 e84f802f66645089d8a486e3ad9037664b645ab2edba962b75a16401188f8b0d  ../../hardware/lcsc.pretty/IND-SMD_L2.5-W2.0_WPN252012H.kicad_mod
 59fc0c00e9561dbae79ef87f707e65d0b05e45a6af825138ad8006df7d41322c  ../../hardware/lcsc.pretty/L0603.kicad_mod
-40ab77dc68da468e9f06cf1f5c4aaaabce185df8a4a41179c1cfaace59aeb6f8  ../../hardware/lcsc.pretty/L1008.kicad_mod
-3c6714d7f471fd3e5ce9ac1ffc490bba887031bd9ab49b9fdcf7b297e5323f93  ../../hardware/lcsc.pretty/LED-SMD_L1.0-W0.5_FC-F1005UGK.kicad_mod
+c6b5ad37c9cf270b9190c3285c6fab0ca8eac4161e09e16b68ab795568aef826  ../../hardware/lcsc.pretty/L1008.kicad_mod
+dbef608b5becf72b3225a52b9a3925514c2fff6e45291c820906b6971e3a9d69  ../../hardware/lcsc.pretty/LED-SMD_L1.0-W0.5_FC-F1005UGK.kicad_mod
 7f5a32b4048b11a5d64b75390c403771548cb10aadcb41a0cb0134adf77199ee  ../../hardware/lcsc.pretty/QFN-20_L3.0-W3.0-P0.40-BL-EP1.7.kicad_mod
 97b67abbe9470369b0e24688df8877cf2cec8e06180285976d729ac176751392  ../../hardware/lcsc.pretty/R_0201_0603Metric.kicad_mod
 5da809d293f24b93cfa46d8522a72f64977f6e2754d3da383ea1c7875c2d5b27  ../../hardware/lcsc.pretty/R_0201_EasyEDA.kicad_mod
@@ -77,7 +77,7 @@ e358706ab17e3fc5d4c574c32114c6d66f2af99a8c63846fd91d438828f4e9c9  ../../hardware
 9d13417885813da547622651c2a127cd22c05c26043ea04222a57a3ec394af90  ../../hardware/lcsc.pretty/WLBGA-63_L4.8-W2.8-P0.40-BL_CYW43438KUBGT.kicad_mod
 7ab12b35770a3240b288bc04aa88ff31d1aeb205e05add6c054f942075b3b3b7  ../../hardware/lcsc.pretty/WSON-8_L6.0-W5.0-P1.27-BL-EP.kicad_mod
 fc1f76ca202e5f05e8b54896e0931d3f2d555cd8f0845a9f3d3c3725ed69547a  ../../hardware/lcsc.pretty/X2QFN-12_L1.6-W1.6-P0.40-TL.kicad_mod
-b379bc4a7adcf66b607fb1a68e7e7c06b0cf651fc72e72e671656cfbd6e65a65  ../../hardware/libs/tau_zero.kicad_sym
+18bc201df4a552ca577f4f1c9d5a0da303a11f1ac41cac5a8db10999f6e26ee9  ../../hardware/libs/tau_zero.kicad_sym
 b233f1e6e074d0eeb281024d561e9b3b8d30071e3226f287e19f9e70640eda06  ../../hardware/libs/tau_zero.pretty/AP6256_LGA44_12x12mm.kicad_mod
 5c66e0bb9b61439d7255e10d3431ea8ee0407228dd584e0e00a27c5b5dbe86d4  ../../hardware/libs/tau_zero.pretty/BGA-200_10.0x14.5mm_Layout12x22_P0.80x0.65mm.kicad_mod
 db3513717c55912244f88a3ae9942923100a1fec3e473c571ed1b2e140dc5dbc  ../../hardware/libs/tau_zero.pretty/D_DFN1006-2_1.0x0.6mm.kicad_mod
@@ -88,11 +88,11 @@ db3513717c55912244f88a3ae9942923100a1fec3e473c571ed1b2e140dc5dbc  ../../hardware
 07d873649647e8caf23d6065c051620dba10be9c5e251c17945d0ba4b95d67a6  ../../hardware/libs/tau_zero.pretty/QFN-20-1EP_3x3mm_P0.4mm_EP1.65x1.65mm.kicad_mod
 c7523f61a3056639701c3ba8aaf3bbfc947f901a226262cc02d4a9a6c3ddc17e  ../../hardware/libs/tau_zero.pretty/SOIC-8_5.23x5.23mm_P1.27mm.kicad_mod
 da38d376f0efafddcb61f1c12013625a13321a4c1574a61a1ff6ad3908de9b9a  ../../hardware/libs/tau_zero.pretty/USB_C_Receptacle_HRO_TYPE-C-31-M-12.kicad_mod
-0d325018a546d13001adffc5d1971880abfd689e02e212e5e7806e50cc440924  ../../hardware/lpddr4_memory.kicad_sch
+4c2b0eee00bef54edcfbccee77f5f3cbcc740c8f51ce6859db8c63972df36c7b  ../../hardware/lpddr4_memory.kicad_sch
 ee7080777765554ad0c68b5d11d7bb02341db333ddd8fbcb4e9ef8a4dcf03051  ../../hardware/power_pmic.kicad_sch
 44e7f798728ea77d1d14218706abb98fbd001918f0010db867a2d8a51634936f  ../../hardware/soc_core_clock_flash.kicad_sch
 f97ec64de966f166e0e4000a2651c6386869ac7a5a3f4aa8b401558e536a41e3  ../../hardware/sym-lib-table
-9c556940dd7928a039b3cd6ee469b30fac814e119fd3d7f15865b809867f32a5  ../../hardware/tau-zero-rpi-clone.kicad_pcb
+a4ea5ea28420fa5ef8de42197654bfcdd33b44e5eaed18372368c9c3a7313455  ../../hardware/tau-zero-rpi-clone.kicad_pcb
 7e244c3efbdec81d59ade957282688d353ccf88e298f3bd42559d55b8c80359b  ../../hardware/tau-zero-rpi-clone.kicad_pro
 aa148b2a3cd5a0e6a3b50ab15e069548ca59b697788b36d026a933c141531042  ../../hardware/tau-zero-rpi-clone.kicad_sch
 415cd709d1d80c35320eea691210357ecdbac4146957ae6f82efb40dbf78376e  ../../hardware/usbc_leds_wifi.kicad_sch

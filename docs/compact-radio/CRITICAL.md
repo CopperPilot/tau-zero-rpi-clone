@@ -1,10 +1,12 @@
+**Superseded by the [H616 review](H616.md). The 15 mm memory package collides with DP40. Keep fabrication on hold.**
+
 # Critical design gate • fabrication hold
 
 Run `python3 tools/check_design.py` with KiCad 10 and [REA v219](https://github.com/CopperPilot/rea-hardware/pull/84) installed. The command first checks every sheet, saved and refilled copper, parity and project exclusions. It then requires `board.critical` to pass. For a fast electrical trial use `rea-hw gates . --only board.critical --offline --json`. The [profile](../../rea/critical.json) records each endpoint and limit. Only one main PCB is supported.
 
-## Current release decision
+## Historical v219 decision
 
-[The critical check fails](checks/critical.json). On unchanged 65e69ef copper, reviewing the actual refill raises decoupling findings from 45 to 50. Of 38 capacitors, 30 exceed the distance screen. Fourteen pads miss the local via screen and six rails lack local coverage. There are still 34 spacing pairs, 35 footprints awaiting classification, 31 DDR findings, 18 USB findings, one unresolved group impedance and eleven missing electrical cases.
+[The critical check failed](checks/v219.json). On unchanged 65e69ef copper, reviewing the actual refill raises decoupling findings from 45 to 50. Of 38 capacitors, 30 exceed the distance screen. Fourteen pads miss the local via screen and six rails lack local coverage. There are still 34 spacing pairs, 35 footprints awaiting classification, 31 DDR findings, 18 USB findings, one unresolved group impedance and eleven missing electrical cases.
 
 ![CP4 and CP8 via positions relative to the In5 fill](fill-contact.png)
 
