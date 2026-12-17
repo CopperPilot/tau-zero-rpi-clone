@@ -87,6 +87,21 @@ still has three drill spans, 17 DDR findings, four high-speed findings and 40 ro
 opens include the Ethernet, PMIC and SoC escape clusters. This is a routing experiment. The published fabrication
 package is still the refilled board documented above.
 
+### Early Ethernet routing trial
+
+On a checkpoint before low-speed completion, routing Ethernet TX earlier while preserving HDMI closed three of
+its four opens. The checkpoint went from 349 to 346 unconnected items with zero DRC errors. The remaining TXN
+branch is at ED16 pad 4, on the opposite side from the connector. The previous router report had counted both TX
+nets as routed. v188 reports one complete net, one partial net and the remaining open connection from KiCad.
+
+![Ethernet TX contacts at the expansion connector before the early routing trial.](docs/images/ethernet-tx-before.png)
+
+![Ethernet TX copper at the connector after the trial. The circle marks ED16 pad 4 on the opposite side.](docs/images/ethernet-tx-after.png)
+
+Moving HDMI lane 2 aside at this earlier checkpoint left four Ethernet opens and seven new HDMI opens after
+attempted restoration. The routed sections do not yet make a viable replacement for the 33-open whole-board
+candidate. The Ethernet and HDMI escape paths need to be planned together before the remaining signals use them.
+
 ## Bill of materials and cost at JLCPCB
 
 - Every BOM line has an LCSC part that is in stock today (`sourcing.bom` gate, live catalogue).
