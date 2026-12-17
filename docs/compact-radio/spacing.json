@@ -104,6 +104,24 @@
     },
     {
       "refs": [
+        "R40",
+        "U1"
+      ],
+      "side": "top",
+      "gap_mm": 0.29557,
+      "recommended_mm": 1.0
+    },
+    {
+      "refs": [
+        "R41",
+        "U1"
+      ],
+      "side": "top",
+      "gap_mm": 0.29557,
+      "recommended_mm": 1.0
+    },
+    {
+      "refs": [
         "CP1",
         "U2"
       ],
@@ -127,6 +145,15 @@
       ],
       "side": "top",
       "gap_mm": 0.35521,
+      "recommended_mm": 1.0
+    },
+    {
+      "refs": [
+        "R44",
+        "U1"
+      ],
+      "side": "top",
+      "gap_mm": 0.41057,
       "recommended_mm": 1.0
     },
     {
