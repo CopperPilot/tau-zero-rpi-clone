@@ -4,6 +4,8 @@
 
 The working design keeps the 65 × 30 mm outline, existing external ports, ten copper layers and first-order HDI process. It trades 5 GHz for a top-side 2.4 GHz radio with Bluetooth and an onboard antenna. All 194 prospective component placements are on top. TP1 is bare underneath. A smaller radio removes the need to mate a cable beside J1. See the [original Zero W comparison](../assembly-stock/README.md) for the different antenna technology.
 
+See the [USB-C host attachment review](USB-HOST.md) before reworking TYPEC2. The existing circuit can energize VBUS with a marked cable alone.
+
 ## Complete ALDO1 connectivity
 
 [PR 28](https://github.com/CopperPilot/tau-zero-rpi-clone/pull/28) left seven isolated +1V8 pads. KiCad now groups all 23 pads with U2 pin 15. No other net changed pad groups. This is a connectivity result. Verify transient response, current budget and voltage drop on the 130.15 mm total network. The 0.10 mm bottom branch to the two pull-ups joins the existing supply at x 140.515, y 102.785.
