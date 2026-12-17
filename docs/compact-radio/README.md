@@ -1,10 +1,24 @@
 # Top-side radio and LPDDR4 routing experiment · 17 December 2026
 
-**Fabrication hold.** The [KiCad probe](probe/) has 22 unconnected items. The experimental schematic and board agree on connectivity. Electrical validation, part qualification and routing remain incomplete. Do not generate a BOM or assembly files from it. The published hardware and fabrication files are unchanged.
+**Fabrication hold.** The [KiCad probe](probe/) has 19 unconnected items. The experimental schematic and board agree on connectivity. Electrical validation, part qualification and routing remain incomplete. Do not generate a BOM or assembly files from it. The published hardware and fabrication files are unchanged.
 
 The working design keeps the 65 × 30 mm outline, existing external ports, ten copper layers and first-order HDI process. It trades 5 GHz for a top-side 2.4 GHz radio with Bluetooth and an onboard antenna. All 195 prospective component placements are on top. TP1 is bare underneath. A smaller radio removes the need to mate a cable beside J1. See the [original Zero W comparison](../assembly-stock/README.md) for the different antenna technology.
 
 The [USB-C host controller](USB-HOST.md) connects both CC lines and retains the 0.83 A switch. The current-setting resistor is connected. The protected input reaches U4. The switched output reaches both TYPEC2 contacts. The [spacing report](spacing.json) flags 37 pairs including three around U7.
+
+## PMIC pull-ups, DRAM feed and I2C2
+
+From [the RTC probe](https://github.com/CopperPilot/tau-zero-rpi-clone/pull/52), adding the PMIC bus vias isolated both LP3 drills on a 0.98 mm² DRAM island. Moving both within the same pad permits a 2.34 mm shorter 5 V feed at the existing 0.60 mm width. The In5 DRAM pour is again one polygon at 1,231.26 mm². Its current distribution still needs checking.
+
+![In5 supply copper before and after fixing LP3](lppic.png)
+
+A local PMU_IRQ_N adjustment makes room for SDA. RP7 reaches U2.5 in 47.03 mm on In7. RP5 reaches U2.6 in 37.09 mm including 9.20 mm on In4. The first SCK route used over 27 mm on In4. Penalizing distance on reference layers reduced the cut at the expense of three extra through vias. U1.B18 and U1.C18 stay open. Check rise time and capacitive loading.
+
+![PMIC bus and pin 27 before and after](pview.png)
+
+I2C2 SDA reaches pin 27 in 12.69 mm. A signal microvia uses the existing F to In1 span. The first 1.96 mm on In1 reaches a through via and the remaining 10.73 mm runs on In4. These cuts in ground require review. In4 remains a single filled polygon, shrinking from 1,548.33 to 1,540.45 mm². GPIO PI4's projected gap grows from 1.33 to 5.24 mm, TYPEC1_CC1 from 1.24 to 2.11 mm, SPI1 MOSI from 1.89 to 2.35 mm and PWM4 from 0.28 to 0.69 mm. Projected DDR, USB data, SD and HDMI pair coverage stays unchanged. This check cannot validate return currents.
+
+KiCad reports 22 → 19 opens, 97 warnings and zero other errors saved and refilled. ERC and parity are clean. There are 3,416 track segments and 1,003 vias on two drill spans. DDR screening retains 36 findings. No placement, parts or process change. No quote.
 
 ## RTC supply and recovery probe
 
