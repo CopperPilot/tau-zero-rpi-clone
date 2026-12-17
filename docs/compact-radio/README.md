@@ -1,10 +1,20 @@
 # Top-side radio and LPDDR4 routing experiment · 17 December 2026
 
-**Fabrication hold.** The [KiCad probe](probe/) has 6 unconnected items. The experimental schematic and board agree on connectivity. Electrical validation, part qualification and routing remain incomplete. Do not generate a BOM or assembly files from it. The published hardware and fabrication files are unchanged.
+**Fabrication hold.** The [KiCad probe](probe/) has 5 unconnected items. The experimental schematic and board agree on connectivity. Electrical validation, part qualification and routing remain incomplete. Do not generate a BOM or assembly files from it. The published hardware and fabrication files are unchanged.
 
 The working design keeps the 65 × 30 mm outline, existing external ports, ten copper layers and first-order HDI process. It trades 5 GHz for a top-side 2.4 GHz radio with Bluetooth and an onboard antenna. All 195 prospective component placements are on top. TP1 is bare underneath. A smaller radio removes the need to mate a cable beside J1. See the [original Zero W comparison](../assembly-stock/README.md) for the different antenna technology.
 
 The [USB-C host controller](USB-HOST.md) connects both CC lines and retains the 0.83 A switch. The current-setting resistor is connected. The protected input reaches U4. The switched output reaches both TYPEC2 contacts. The [spacing report](spacing.json) flags 39 pairs including three around U7.
+
+## PMIC data at B18
+
+On the [K18 board](https://github.com/CopperPilot/tau-zero-rpi-clone/pull/62), USB0 D− crossed the B18 drill. Moving both USB legs, the 1.8 V and Ethernet RX+ vias and PMU IRQ frees a through via to a 4.92 mm bottom connection. The first via placement violated drill clearance. A later DRC pass still had 0.00012 mm² of the USB0 D− projection outside ground. Shifting the bend by 0.020 mm restores full local width coverage with a 0.0554 mm centerline margin. USB2 D− falls to 0.0504 mm locally. These margins are small.
+
+![USB0 and PMU SDA at the H616](pspic.png)
+
+USB0 D− grows 0.153 mm. Modeled differential impedance holds at 89.3 Ω, coupled share at 100% and projected coverage at 94.5%. Gap standard deviation falls from 0.268 to 0.262 mm. Modeled A6/A7 skew improves from 0.81 to 0.25 ps while B6/B7 increases from 13.94 to 15.00 ps. Ethernet RX at J1 shifts from 1.20 to 1.27 ps, 94.3 to 94.4 Ω, with 98% coupling and 95.6% projection. The second USB orientation and local reference margins need review.
+
+Only PMU_SDA changes pad grouping. Clock C18 is still open. Saved and refilled KiCad results agree on 6 → 5 opens, zero other errors and 99 warnings. Clean parity and ERC. 3,703 segments, 1,046 vias, 36 DDR findings and 39 spacing flags. Parts and process unchanged. No quote.
 
 ## K18 and HDMI lane 1
 
