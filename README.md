@@ -8,11 +8,11 @@ Tau Zero is a Raspberry Pi Zero-sized single-board computer: an Allwinner H616 q
 story is in the blog post
 [How CopperPilot routes LPDDR4, and how it knows good routing from bad](https://copperpilot.ai/blog/lpddr4-routing-pi-zero-sized-board-ai-agent).
 
-**Status: designed, not built; under revision after review.** KiCad DRC reports 0 unconnected items and 0 errors on the
-board as saved, and ERC reports 0 errors. A first external review found real problems (too many via types, DDR pairs
-without impedance control or length matching, decoupling); they are answered, with measurements, in
-[REVIEW.md](REVIEW.md), and a re-route is in progress. The board has not been fabricated, assembled or powered on (see
-[What is not done](#what-is-not-done)).
+**Fabrication hold.** Do not order the files in `fab/`. The published board and the
+experimental reroute are different revisions. The latest experimental board still
+has 30 unconnected items and an antenna connector that intersects the expansion
+connector. See [the measured review](REVIEW.md) for the assembly and routing
+checks. No board has been fabricated or powered on.
 
 ## What is on the board
 
@@ -25,7 +25,7 @@ without impedance control or length matching, decoupling); they are answered, wi
 | Wireless | AP6256 Wi-Fi 5 + Bluetooth 5.0 module, U.FL antenna connector |
 | I/O | mini-HDMI, two USB-C, 40-pin GPIO header, 24-pin expansion FPC |
 | Board | 65 × 30 mm, 10 copper layers, 1.6 mm, parts on both sides |
-| Parts | 181 footprints, 176 placements (31 top, 145 bottom), 59 BOM lines, every one an in-stock LCSC part |
+| Parts | 181 footprints, 176 placements (31 top, 145 bottom), 59 BOM lines, three direct LCSC availability exceptions |
 
 ![Top](docs/images/render_top.png)
 ![Bottom](docs/images/render_bottom.png)

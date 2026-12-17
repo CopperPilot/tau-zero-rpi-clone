@@ -104,7 +104,7 @@ candidate. The Ethernet and HDMI escape paths need to be planned together before
 
 ## Bill of materials and cost at JLCPCB
 
-- Every BOM line has an LCSC part that is in stock today (`sourcing.bom` gate, live catalogue).
+- All lines carried LCSC codes in the original review. See the later direct stock comparison for exceptions.
 - The DRAM's value said Micron MT53E256M32D2DS-053 while its part number and LCSC code are SK hynix
   H9HCNNN8KUMLHR-NME (C2912103). Both are JEDEC LPDDR4 x32, 200-ball, same ball map; the value now matches the part
   that is ordered.
@@ -258,3 +258,76 @@ Published manufacturing files are unchanged.
 
 Board SHA-256 `7b9320256dabc32ad2d1debee2c7f192ae1ac803f45a04964b2763a19df0021c`.
 Local ZIP SHA-256 `d7ede145ebd789872f5c8bb5e653b88e529ea4bd57c02e6034cc9f6f8775590d`.
+
+## 17 December 2026 · Assembly hold at 30 opens
+
+**Do not order this board.** The held 65 × 30 mm, ten-layer reroute has 30 opens,
+zero DRC errors and 385 warnings both as saved and freshly filled. KiCad reports zero
+schematic parity differences. XS1 uses a local symbol for its stacked ground pins
+because the installed Device library separates those pins. ERC now reports zero
+errors and warnings. The XML netlist exporter emitted an annotation warning on
+both versions, but all 312 net names and their pin memberships are identical,
+including XS1.2 and XS1.4 on GND. The published manufacturing package is unchanged.
+
+### ED11 and R49
+
+R49 overlapped two same-net lands on U4, undetected by electrical DRC.
+Moving R49 by (−0.55, −0.13) mm separated them and made room for an ED11
++5 V connection to the In3 track. The first trial isolated ground. A new
+In8-to-back stitch at ED2 fixed it. Moving ED2 by (−0.060, +0.035) mm kept
+the original 0.20 mm TYPEC1_VBUS branch width. USB data copper was untouched.
+The board went from 31 to 30 opens, with the same three drill spans.
+
+![ED11 and R49 change](docs/routing-v189/ed11.png)
+
+[REA v193](https://github.com/CopperPilot/rea-hardware/pull/58) caught three overlapping
+land pairs before this edit and one afterward. All 17 Gerbers and four Excellon
+files in the held ZIP match a fresh export. The 59 BOM lines and 176 placement
+records match the design, including position, side and rotation. Component feeder
+orientations and the actual assembly still need supplier review. The gate rejects
+the package because ANT1.3 overlaps J1.26 by 1.4175 mm².
+
+### Connector interference
+
+Two earlier placement probes were rejected. The underside option shortened ANT1 to
+R10 from 5.156 to 0.980 mm and displaced LW1. It left 32 opens and 31 DRC errors.
+The top option moved TYPEC1 2.2 mm and left 39 opens and 160 errors. These are
+placement probes before rerouting. All connector locations remain fixed.
+
+![Placement probes](docs/routing-v189/antenna.png)
+
+The supplied STEP model locates the U.FL mating axis at (120.250, 98.212) mm.
+We aligned two compact receptacle models to this same axis and checked their
+solid intersections with the existing J1 model. All four cardinal orientations
+collided for both alternatives. The values below are nominal CAD intersections,
+before adding a plug, cable, tolerances or service access.
+
+| Receptacle model | Smallest intersection tested | Orientation |
+| --- | ---: | ---: |
+| Existing U.FL | 0.6811 mm³ | as placed |
+| Hirose X.FL-R-SMT-1 (C434819 model) | 0.0984 mm³ | 270° |
+| I-PEX 20449-001E-03 (C2856301 model) | 0.0798 mm³ | 90° |
+
+![Fixed-axis model intersections](docs/routing-v189/rf-fit.png)
+
+The [X.FL](https://www.hirose.com/en/product/document?clcode=&documentid=en_X.FL_CAT&documenttype=Catalog&lang=en&productname=&series=X.FL)
+and [MHF 4](https://www.i-pex.com/sites/default/files/downloads/pdf/CATALOG_MHF_4L_K.pdf)
+families require compatible cables. No substitution was made. The available X.FL
+variant C3173110 showed 333 units at LCSC and a JLCPCB single-unit price of $1.6296.
+Its exact model was unavailable. Compared with $0.0999 per original ANT1 this would
+add about $7.65 for five before cables and assembly, with no change to PCB process
+assumed. This is an estimate only. It is not evidence that the part fits.
+
+### Remaining checks
+
+Routing Ethernet TX ahead of completion and then prioritizing the Wi-Fi and header
+signals cut the early count from 345 to 338 in either group order. Pasting those
+six completed routes into the 31-open layout yielded 25 opens and 136 DRC errors.
+[Matched completion runs](https://github.com/CopperPilot/rea-hardware/pull/59) without FreeRouting finished at 66 opens and zero
+errors for the control, versus 75 opens and a hole clearance error between
+a DRAM supply trace and ground via for the joint escape. Neither replaced the
+30-open checkpoint. DDR still has 16 errors, high-speed three, geometry 40,
+decoupling seven and the routing plan 51. No H616 package timing or SI sign-off.
+
+Local board SHA-256 `8cf8ea29da4a0bcc13bc3b39308f9d276ee835eb7ebd2e39a3790c78b9d893e2`.
+Held ZIP SHA-256 `8062ae6e3733cd0c47296f8ad3b9944496bad704c2cadc122a1fe411f0cec397`.
