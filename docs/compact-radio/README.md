@@ -1,10 +1,20 @@
 # Top-side radio and LPDDR4 routing experiment · 17 December 2026
 
-**Fabrication hold.** The [KiCad probe](probe/) has 11 unconnected items. The experimental schematic and board agree on connectivity. Electrical validation, part qualification and routing remain incomplete. Do not generate a BOM or assembly files from it. The published hardware and fabrication files are unchanged.
+**Fabrication hold.** The [KiCad probe](probe/) has 9 unconnected items. The experimental schematic and board agree on connectivity. Electrical validation, part qualification and routing remain incomplete. Do not generate a BOM or assembly files from it. The published hardware and fabrication files are unchanged.
 
 The working design keeps the 65 × 30 mm outline, existing external ports, ten copper layers and first-order HDI process. It trades 5 GHz for a top-side 2.4 GHz radio with Bluetooth and an onboard antenna. All 195 prospective component placements are on top. TP1 is bare underneath. A smaller radio removes the need to mate a cable beside J1. See the [original Zero W comparison](../assembly-stock/README.md) for the different antenna technology.
 
 The [USB-C host controller](USB-HOST.md) connects both CC lines and retains the 0.83 A switch. The current-setting resistor is connected. The protected input reaches U4. The switched output reaches both TYPEC2 contacts. The [spacing report](spacing.json) flags 37 pairs including three around U7.
+
+## G20 and G21 escape
+
+The [video board](https://github.com/CopperPilot/tau-zero-rpi-clone/pull/59) left right audio and HDMI control data competing for one drill site. Even with PMU IRQ and VRA1 lifted, the sampled sites spanned just 0.347 mm. A 0.17 mm shift of AC_VRA1 on In4 and local edits on In3 and In7 separate the new drills by 0.430 mm. PMU IRQ gains 0.219 mm, VRA1 loses 0.033 mm and AC_VRA1 length holds.
+
+![Separate audio and control escapes](iqview.png)
+
+Routing audio first took 37.38 mm for that branch and raised the projected CC1 gap to 8.00 mm. HSDA first took 24.25 mm for audio. Adding 0.50 mm to the northern antenna exclusion cost HSDA 0.47 mm and brought the CC1 gap to 2.87 mm from 2.40 mm initially. Straightening the audio trace between CC2 and VBUS broke clearance. Two small bends remain. Total HSDA is 49.755 mm and LINEOUTR is 36.69 mm. The two analog reference traces now overlap in projection and VRA1 projected gaps rise from 1.58 to 3.60 mm. Check coupling and audio noise before release.
+
+Only HSDA and LINEOUTR change pad grouping. The high-speed pairs stay fixed. Saved and refilled KiCad results agree at 11 → 9 opens with zero other errors and 99 warnings. Clean ERC and parity. 3,658 segments, 1,041 vias, 36 DDR findings and 37 assembly flags. Same process and parts. No supplier quote.
 
 ## Composite video to J1
 
