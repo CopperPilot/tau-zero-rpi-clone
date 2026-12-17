@@ -1,10 +1,20 @@
 # Top-side radio and LPDDR4 routing experiment · 17 December 2026
 
-**Fabrication hold.** The [KiCad probe](probe/) has 232 unconnected items. The experimental schematic and board agree on connectivity. Electrical validation, part qualification and routing remain incomplete. Do not generate a BOM or assembly files from it. The published hardware and fabrication files are unchanged.
+**Fabrication hold.** The [KiCad probe](probe/) has 227 unconnected items. The experimental schematic and board agree on connectivity. Electrical validation, part qualification and routing remain incomplete. Do not generate a BOM or assembly files from it. The published hardware and fabrication files are unchanged.
 
-The working design keeps the 65 × 30 mm outline, existing external ports, ten copper layers and first-order HDI process. It trades 5 GHz for a top-side 2.4 GHz radio with Bluetooth and an onboard antenna. All 193 prospective component placements are on top. TP1 is bare underneath. A smaller radio removes the need to mate a cable beside J1. See the [original Zero W comparison](../assembly-stock/README.md) for the different antenna technology.
+The working design keeps the 65 × 30 mm outline, existing external ports, ten copper layers and first-order HDI process. It trades 5 GHz for a top-side 2.4 GHz radio with Bluetooth and an onboard antenna. All 194 prospective component placements are on top. TP1 is bare underneath. A smaller radio removes the need to mate a cable beside J1. See the [original Zero W comparison](../assembly-stock/README.md) for the different antenna technology.
 
-## DDR escape and clock revision
+## USB input protection and HDMI ground
+
+[The 232-open board](https://github.com/CopperPilot/tau-zero-rpi-clone/pull/18) used a 23.27 mm × 0.09 mm link between U6 and F1. A single [TPS259470ARPWR](https://www.ti.com/lit/ds/symlink/tps25947.pdf) replaces both parts. RE2 sets a nominal 3334 / 1330 = 2.51 A active limit. The 374 kΩ and 100 kΩ divider sets a nominal 5.69 V overvoltage threshold. The input absolute maximum falls from 36 to 28 V. Check transients, automatic retry, startup with dVdt and ITIMER open, C5 effective capacitance, USB source capability and thermal margins before release.
+
+![USB input and downstream copper before and after integrating the fuse](efuse.png)
+
+Both VBUS pads reach U6 pin 5. The new output trunk runs 7.03 mm at 0.60 mm on In5 to the PMIC cluster. The endpoints changed, so the old link and new trunk are different electrical paths. The divider route measures 4.50 mm. Check the narrower 0.35 mm sections and via current capacity under load. Eleven +5V gaps remain. The relocated HDMI level shifters retain HDMI_SDA and HDMI_SCL. HSCL, HSDA and TYPEC2_CC1 still need routing.
+
+The power revision reached 229 opens. Two 0.25/0.10 mm laser vias from HDMI1 pins 1 and 7 to In1 closed the last two ground gaps, reaching 227. The board has 802 vias and 2,042 track segments. The revised five-board parts estimate rose by $5.54. Assembly and process costs remain unquoted.
+
+## Earlier DDR escape and clock revision
 
 [The prior design](https://github.com/CopperPilot/tau-zero-rpi-clone/pull/17) had 240 opens. The U3 enable and U6 feedback trials closed four gaps. Their provisional routes are 27.31 and 54.42 mm long. The U6 output to F1 is a 23.3 mm, 0.09 mm wide route across three layers. These lengths and the supply cross section require a placement and power redesign before fabrication.
 
@@ -91,11 +101,11 @@ Verify from this directory with KiCad 10.0.4 and its Python bindings.
     kicad-cli pcb drc --schematic-parity --format json --refill-zones -o /tmp/refill.json probe/tau-zero-rpi-clone.kicad_pcb
     /usr/bin/python3 -c "import pcbnew as k; b=k.LoadBoard('probe/tau-zero-rpi-clone.kicad_pcb'); print(b.GetConnectivity().GetUnconnectedCount(False))"
 
-Both reports now have 232 opens, 381 warnings and zero other errors. For earlier dense probes the CLI stopped at 499 listed opens. [REA v199](https://github.com/CopperPilot/rea-hardware/pull/64) uses KiCad connectivity to recover the full count.
+Both reports now have 227 opens, 378 warnings and zero other errors. For earlier dense probes the CLI stopped at 499 listed opens. [REA v199](https://github.com/CopperPilot/rea-hardware/pull/64) uses KiCad connectivity to recover the full count.
 
 ## Supply and electrical limits
 
-The [provisional crosswalk](provisional.csv) records a stock snapshot for 965 placements across five boards. All 69 exact codes met nominal demand separately at JLCPCB and LCSC. The radio showed 32 at each and ANT1 showed 88 and 13 respectively. First-tier component prices total about $236.55 before attrition, board fabrication, setup, assembly, freight and tax. No inventory is reserved. The previous $704 estimate covered a different configuration. Neither figure is a quote.
+The [provisional crosswalk](provisional.csv) records a stock snapshot for 970 placements across five boards. All 69 exact codes met nominal demand separately at JLCPCB and LCSC. The radio showed 32 at each and ANT1 showed 88 and 13 respectively. First-tier component prices total about $242.09 before attrition, board fabrication, setup, assembly, freight and tax. No inventory is reserved. The previous $704 estimate covered a different configuration. Neither figure is a quote.
 
 Validate reduced passive ratings and effective capacitance, particularly C3 on 5 V and C4 on 3.3 V with 6.3 V parts. Review CP11 on RTCLDO, U61 exposed pad, radio straps, regulators, crystal drive, firmware and RF tuning. Reconcile the schematic and footprints before ERC, parity, placement verification, DFM and supplier review. No fabrication or bring-up has occurred.
 
