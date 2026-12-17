@@ -256,6 +256,15 @@
     },
     {
       "refs": [
+        "CS4",
+        "U1"
+      ],
+      "side": "top",
+      "gap_mm": 0.67909,
+      "recommended_mm": 1.0
+    },
+    {
+      "refs": [
         "RW2",
         "U1"
       ],
