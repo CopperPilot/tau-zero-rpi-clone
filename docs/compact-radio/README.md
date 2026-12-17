@@ -1,8 +1,16 @@
 # Top-side radio and LPDDR4 routing experiment · 17 December 2026
 
-**Fabrication hold.** The [KiCad probe](probe/) has 227 unconnected items. The experimental schematic and board agree on connectivity. Electrical validation, part qualification and routing remain incomplete. Do not generate a BOM or assembly files from it. The published hardware and fabrication files are unchanged.
+**Fabrication hold.** The [KiCad probe](probe/) has 221 unconnected items. The experimental schematic and board agree on connectivity. Electrical validation, part qualification and routing remain incomplete. Do not generate a BOM or assembly files from it. The published hardware and fabrication files are unchanged.
 
 The working design keeps the 65 × 30 mm outline, existing external ports, ten copper layers and first-order HDI process. It trades 5 GHz for a top-side 2.4 GHz radio with Bluetooth and an onboard antenna. All 194 prospective component placements are on top. TP1 is bare underneath. A smaller radio removes the need to mate a cable beside J1. See the [original Zero W comparison](../assembly-stock/README.md) for the different antenna technology.
+
+## Radio supplies
+
+![Radio supply escape and restored ground on the actual board](rails.png)
+
+[The eFuse checkpoint](https://github.com/CopperPilot/tau-zero-rpi-clone/pull/19) left four separate pad groups on each rail. Eight F.Cu to In1 laser vias and 6.68 mm of RF_CORE and 14.72 mm of RF_LN copper joined both supplies. Moving the M3 via by 26 µm right and 20 µm up and adjusting RF_XOP cleared a nearby drill and the crystal trace. Review the offset land and via fill with the fabricator.
+
+The first refill isolated D4 and E3, leaving 222 opens. A 0.966 mm top bridge to G2 restored ground and reached 221. In1 ground area fell from 1,589.19 to 1,580.62 mm². The full 35.50 mm RF_LINE centerline still projects onto ground. The uncovered area within a 54 µm radius of that centerline stayed at 0.00164 mm². HDMI and USB0/1 main-layer reference coverage, pair measurements and modeled path delays were unchanged. Local return currents, rail noise and RF matching remain unverified. The parts list and process are unchanged.
 
 ## USB input protection and HDMI ground
 
@@ -101,7 +109,7 @@ Verify from this directory with KiCad 10.0.4 and its Python bindings.
     kicad-cli pcb drc --schematic-parity --format json --refill-zones -o /tmp/refill.json probe/tau-zero-rpi-clone.kicad_pcb
     /usr/bin/python3 -c "import pcbnew as k; b=k.LoadBoard('probe/tau-zero-rpi-clone.kicad_pcb'); print(b.GetConnectivity().GetUnconnectedCount(False))"
 
-Both reports now have 227 opens, 378 warnings and zero other errors. For earlier dense probes the CLI stopped at 499 listed opens. [REA v199](https://github.com/CopperPilot/rea-hardware/pull/64) uses KiCad connectivity to recover the full count.
+Both reports now have 221 opens, 378 warnings and zero other errors. For earlier dense probes the CLI stopped at 499 listed opens. [REA v199](https://github.com/CopperPilot/rea-hardware/pull/64) uses KiCad connectivity to recover the full count.
 
 ## Supply and electrical limits
 
