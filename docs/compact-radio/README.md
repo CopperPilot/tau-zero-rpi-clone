@@ -1,10 +1,18 @@
 # Top-side radio and LPDDR4 routing experiment · 17 December 2026
 
-**Fabrication hold.** The [KiCad probe](probe/) has 5 unconnected items. The experimental schematic and board agree on connectivity. Electrical validation, part qualification and routing remain incomplete. Do not generate a BOM or assembly files from it. The published hardware and fabrication files are unchanged.
+**Fabrication hold.** The [KiCad probe](probe/) has 4 unconnected items. The experimental schematic and board agree on connectivity. Electrical validation, part qualification and routing remain incomplete. Do not generate a BOM or assembly files from it. The published hardware and fabrication files are unchanged.
 
 The working design keeps the 65 × 30 mm outline, existing external ports, ten copper layers and first-order HDI process. It trades 5 GHz for a top-side 2.4 GHz radio with Bluetooth and an onboard antenna. All 195 prospective component placements are on top. TP1 is bare underneath. A smaller radio removes the need to mate a cable beside J1. See the [original Zero W comparison](../assembly-stock/README.md) for the different antenna technology.
 
 The [USB-C host controller](USB-HOST.md) connects both CC lines and retains the 0.83 A switch. The current-setting resistor is connected. The protected input reaches U4. The switched output reaches both TYPEC2 contacts. The [spacing report](spacing.json) flags 39 pairs including three around U7.
+
+## PMIC clock at C18
+
+The [data checkpoint](https://github.com/CopperPilot/tau-zero-rpi-clone/pull/63) left C18 behind the 1.8 V feed. Branching the rail on In1 and shifting CEC and LRADC frees a clock escape to In5 and In2. The transition moved 0.08 mm away from the TYPEC2 hole after a clearance failure. Clock copper grows by 13.38 mm and two through vias. Rail copper grows by 1.66 mm, CEC by 0.079 mm and LRADC by 0.046 mm. Recheck rail impedance and bypass loops before release.
+
+![C18 copper](pkview.png)
+
+A direct In4 route raised the LINEOUTL reference gap from 1.48 to 7.25 mm. The selected path keeps the USB and DDR projections stable but adds projected gaps under TV_OUT (0.47 mm), the In6 rail (0.81 mm), top CEC (0.72 mm), PH4 (0.55 mm), LRADC (0.06 mm), LINEOUTL (0.22 mm) and clock (0.85 mm across F and In2). This geometric screen does not establish return quality. The DDR benchmark still has 36 findings. Only PMU_SCK newly connects. Saved and refilled DRC each show four opens, zero other errors and 99 warnings. ERC and parity pass. Process and parts unchanged, no quote.
 
 ## PMIC data at B18
 
