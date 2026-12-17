@@ -2806,7 +2806,7 @@
 
 (property "Reference" "UD1" (at 81.28 72.42 0) (effects (font (size 1.05 1.05)) (justify left))) 
 
-(property "Value" "MT53E256M32D2DS-053" (at 93.98 72.42 0) (effects (font (size 1.05 1.05)) (justify left))) 
+(property "Value" "H9HCNNN8KUMLHR-NME" (at 93.98 72.42 0) (effects (font (size 1.05 1.05)) (justify left))) 
 
 (property "Footprint" "lcsc:FBGA-200_L14.5-W10.0_RS512M32LM4D2BDS-53BT" (at 96.52 121.92 0) (effects (font (size 1.05 1.05)) hide)) 
 
@@ -2878,7 +2878,7 @@
 
 (property "Reference" "UD1" (at 228.6 72.42 0) (effects (font (size 1.05 1.05)) (justify left))) 
 
-(property "Value" "MT53E256M32D2DS-053" (at 241.3 72.42 0) (effects (font (size 1.05 1.05)) (justify left))) 
+(property "Value" "H9HCNNN8KUMLHR-NME" (at 241.3 72.42 0) (effects (font (size 1.05 1.05)) (justify left))) 
 
 (property "Footprint" "lcsc:FBGA-200_L14.5-W10.0_RS512M32LM4D2BDS-53BT" (at 243.84 121.92 0) (effects (font (size 1.05 1.05)) hide)) 
 
@@ -2950,7 +2950,7 @@
 
 (property "Reference" "UD1" (at 435.61 75.92 0) (effects (font (size 1.05 1.05)) (justify left))) 
 
-(property "Value" "MT53E256M32D2DS-053" (at 448.31 75.92 0) (effects (font (size 1.05 1.05)) (justify left))) 
+(property "Value" "H9HCNNN8KUMLHR-NME" (at 448.31 75.92 0) (effects (font (size 1.05 1.05)) (justify left))) 
 
 (property "Footprint" "lcsc:FBGA-200_L14.5-W10.0_RS512M32LM4D2BDS-53BT" (at 449.58 121.92 0) (effects (font (size 1.05 1.05)) hide)) 
 
@@ -3354,7 +3354,7 @@
 
 (property "Reference" "UD1" (at 99.06 254.38 0) (effects (font (size 1.05 1.05)) (justify left))) 
 
-(property "Value" "MT53E256M32D2DS-053" (at 113.03 254.38 0) (effects (font (size 1.05 1.05)) (justify left))) 
+(property "Value" "H9HCNNN8KUMLHR-NME" (at 113.03 254.38 0) (effects (font (size 1.05 1.05)) (justify left))) 
 
 (property "Footprint" "lcsc:FBGA-200_L14.5-W10.0_RS512M32LM4D2BDS-53BT" (at 111.76 309.88 0) (effects (font (size 1.05 1.05)) hide)) 
 
