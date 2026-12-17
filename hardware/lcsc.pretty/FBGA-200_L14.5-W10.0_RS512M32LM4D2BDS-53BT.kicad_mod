@@ -49,7 +49,7 @@
 			)
 		)
 	)
-	(property "LCSC Part" "C2838451"
+	(property "LCSC Part" "C2912103"
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
@@ -3636,7 +3636,7 @@
 		(uuid "a3e2647f-3749-428c-86f1-d642920cdf0d")
 	)
 	(embedded_fonts no)
-	(model "${KIPRJMOD}/lcsc.3dshapes/FBGA-200_L14.5-W10.0_RS512M32LM4D2BDS-53BT.step"
+	(model "${KIPRJMOD}/lcsc.3dshapes/FBGA-200_L15.0-W10.0_H9HCNNN8KUMLHR-NME.step"
 		(offset
 			(xyz 0 0 0)
 		)
@@ -3644,7 +3644,7 @@
 			(xyz 1 1 1)
 		)
 		(rotate
-			(xyz 0 0 270)
+			(xyz 0 0 0)
 		)
 	)
 )

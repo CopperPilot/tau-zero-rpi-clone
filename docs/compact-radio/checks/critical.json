@@ -6,8 +6,8 @@
   "findings": [
     {
       "severity": "error",
-      "message": "[spacing] 34 pairs below JLCPCB recommended spacing among 160 packages",
-      "where": "CP11/U6, U3/U4, CU7/U7, RP4/U7, RS8/U1, Q2/U4, L3/U2, RP3/U7, CP6/U2, CS5/U1",
+      "message": "[spacing] 38 pairs below JLCPCB recommended spacing among 160 packages",
+      "where": "CP11/U6, U3/U4, CU7/U7, RP4/U7, RS8/U1, Q2/U4, L3/U2, CD7/UD1, RP3/U7, CP6/U2",
       "fix": "Check body and land envelopes. Move components or obtain assembly review before release."
     },
     {
@@ -234,12 +234,6 @@
     },
     {
       "severity": "error",
-      "message": "[decoupling] CD8 +1V1_VCC_DRAM pad has no via contacting refilled copper within 0.7 mm (nearest 0.95 mm)",
-      "where": "CD8",
-      "fix": "inspect the local feed and return path and verify loop impedance"
-    },
-    {
-      "severity": "error",
       "message": "[decoupling] CD1 +1V1_VCC_DRAM pad has no via contacting refilled copper within 0.7 mm (nearest 0.97 mm)",
       "where": "CD1",
       "fix": "inspect the local feed and return path and verify loop impedance"
@@ -270,7 +264,7 @@
     },
     {
       "severity": "error",
-      "message": "[decoupling] CD9 +1V1_VCC_DRAM pad has no via contacting refilled copper within 0.7 mm (nearest 1.55 mm)",
+      "message": "[decoupling] CD9 +1V1_VCC_DRAM pad has no via contacting refilled copper within 0.7 mm (nearest 1.41 mm)",
       "where": "CD9",
       "fix": "inspect the local feed and return path and verify loop impedance"
     },
@@ -594,32 +588,8 @@
     },
     {
       "severity": "error",
-      "message": "[usb] skew mm 1.1353 exceeds 0.25",
-      "where": "J1.6/5",
-      "fix": ""
-    },
-    {
-      "severity": "error",
-      "message": "[usb] skew ps 8.4281 exceeds 2.0",
-      "where": "J1.6/5",
-      "fix": ""
-    },
-    {
-      "severity": "error",
       "message": "[usb] protection branch mm 7.1799 exceeds 2.0",
       "where": "J1.6/5",
-      "fix": ""
-    },
-    {
-      "severity": "error",
-      "message": "[usb] skew mm 1.1352 exceeds 0.25",
-      "where": "J1.4/3",
-      "fix": ""
-    },
-    {
-      "severity": "error",
-      "message": "[usb] skew ps 8.4276 exceeds 2.0",
-      "where": "J1.4/3",
       "fix": ""
     },
     {
@@ -630,13 +600,325 @@
     },
     {
       "severity": "error",
+      "message": "[defect] Nominal package envelopes overlap by 0.456010 mm\u00b2",
+      "where": "DP40/UD1",
+      "fix": ""
+    },
+    {
+      "severity": "error",
+      "message": "[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 1 neighbors",
+      "where": "DDR_CA1",
+      "fix": ""
+    },
+    {
+      "severity": "error",
+      "message": "[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 2 neighbors",
+      "where": "DDR_CA2",
+      "fix": ""
+    },
+    {
+      "severity": "error",
+      "message": "[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 1 neighbors",
+      "where": "DDR_CA3",
+      "fix": ""
+    },
+    {
+      "severity": "error",
+      "message": "[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 1 neighbors",
+      "where": "DDR_CA4",
+      "fix": ""
+    },
+    {
+      "severity": "error",
+      "message": "[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 2 neighbors",
+      "where": "DDR_CKE0",
+      "fix": ""
+    },
+    {
+      "severity": "error",
+      "message": "[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 1 neighbors",
+      "where": "DDR_CKE1",
+      "fix": ""
+    },
+    {
+      "severity": "error",
+      "message": "[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 3 neighbors",
+      "where": "DDR_CK_N",
+      "fix": ""
+    },
+    {
+      "severity": "error",
+      "message": "[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 3 neighbors",
+      "where": "DDR_CK_P",
+      "fix": ""
+    },
+    {
+      "severity": "error",
+      "message": "[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 2 neighbors",
+      "where": "DDR_CS0",
+      "fix": ""
+    },
+    {
+      "severity": "error",
+      "message": "[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 1 neighbors",
+      "where": "DDR_DM0",
+      "fix": ""
+    },
+    {
+      "severity": "error",
+      "message": "[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 2 neighbors",
+      "where": "DDR_DM2",
+      "fix": ""
+    },
+    {
+      "severity": "error",
+      "message": "[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 3 neighbors",
+      "where": "DDR_DM3",
+      "fix": ""
+    },
+    {
+      "severity": "error",
+      "message": "[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 2 neighbors",
+      "where": "DDR_DQ0",
+      "fix": ""
+    },
+    {
+      "severity": "error",
+      "message": "[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 2 neighbors",
+      "where": "DDR_DQ10",
+      "fix": ""
+    },
+    {
+      "severity": "error",
+      "message": "[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 2 neighbors",
+      "where": "DDR_DQ12",
+      "fix": ""
+    },
+    {
+      "severity": "error",
+      "message": "[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 2 neighbors",
+      "where": "DDR_DQ13",
+      "fix": ""
+    },
+    {
+      "severity": "error",
+      "message": "[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 1 neighbors",
+      "where": "DDR_DQ15",
+      "fix": ""
+    },
+    {
+      "severity": "error",
+      "message": "[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 1 neighbors",
+      "where": "DDR_DQ16",
+      "fix": ""
+    },
+    {
+      "severity": "error",
+      "message": "[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 2 neighbors",
+      "where": "DDR_DQ17",
+      "fix": ""
+    },
+    {
+      "severity": "error",
+      "message": "[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 3 neighbors",
+      "where": "DDR_DQ2",
+      "fix": ""
+    },
+    {
+      "severity": "error",
+      "message": "[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 1 neighbors",
+      "where": "DDR_DQ24",
+      "fix": ""
+    },
+    {
+      "severity": "error",
+      "message": "[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 2 neighbors",
+      "where": "DDR_DQ26",
+      "fix": ""
+    },
+    {
+      "severity": "error",
+      "message": "[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 2 neighbors",
+      "where": "DDR_DQ27",
+      "fix": ""
+    },
+    {
+      "severity": "error",
+      "message": "[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 4 neighbors",
+      "where": "DDR_DQ28",
+      "fix": ""
+    },
+    {
+      "severity": "error",
+      "message": "[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 1 neighbors",
+      "where": "DDR_DQ29",
+      "fix": ""
+    },
+    {
+      "severity": "error",
+      "message": "[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 3 neighbors",
+      "where": "DDR_DQ3",
+      "fix": ""
+    },
+    {
+      "severity": "error",
+      "message": "[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 1 neighbors",
+      "where": "DDR_DQ30",
+      "fix": ""
+    },
+    {
+      "severity": "error",
+      "message": "[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 1 neighbors",
+      "where": "DDR_DQ4",
+      "fix": ""
+    },
+    {
+      "severity": "error",
+      "message": "[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 1 neighbors",
+      "where": "DDR_DQ5",
+      "fix": ""
+    },
+    {
+      "severity": "error",
+      "message": "[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 1 neighbors",
+      "where": "DDR_DQ6",
+      "fix": ""
+    },
+    {
+      "severity": "error",
+      "message": "[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 2 neighbors",
+      "where": "DDR_DQ7",
+      "fix": ""
+    },
+    {
+      "severity": "error",
+      "message": "[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 1 neighbors",
+      "where": "DDR_DQ8",
+      "fix": ""
+    },
+    {
+      "severity": "error",
+      "message": "[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 2 neighbors",
+      "where": "DDR_DQS0_N",
+      "fix": ""
+    },
+    {
+      "severity": "error",
+      "message": "[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 2 neighbors",
+      "where": "DDR_DQS0_P",
+      "fix": ""
+    },
+    {
+      "severity": "error",
+      "message": "[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 2 neighbors",
+      "where": "DDR_DQS1_N",
+      "fix": ""
+    },
+    {
+      "severity": "error",
+      "message": "[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 1 neighbors",
+      "where": "DDR_DQS1_P",
+      "fix": ""
+    },
+    {
+      "severity": "error",
+      "message": "[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 3 neighbors",
+      "where": "DDR_DQS2_N",
+      "fix": ""
+    },
+    {
+      "severity": "error",
+      "message": "[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 1 neighbors",
+      "where": "DDR_DQS2_P",
+      "fix": ""
+    },
+    {
+      "severity": "error",
+      "message": "[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 4 neighbors",
+      "where": "DDR_DQS3_N",
+      "fix": ""
+    },
+    {
+      "severity": "error",
+      "message": "[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 4 neighbors",
+      "where": "DDR_DQS3_P",
+      "fix": ""
+    },
+    {
+      "severity": "error",
+      "message": "[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 2 neighbors",
+      "where": "DDR_ODT0",
+      "fix": ""
+    },
+    {
+      "severity": "error",
+      "message": "[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 2 neighbors",
+      "where": "DDR_ODT1",
+      "fix": ""
+    },
+    {
+      "severity": "error",
+      "message": "[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 2 neighbors",
+      "where": "DDR_RST_N",
+      "fix": ""
+    },
+    {
+      "severity": "error",
+      "message": "[vendor] H616 USB two-via guidance needs path review (3 including branches)",
+      "where": "USB0_DP",
+      "fix": ""
+    },
+    {
+      "severity": "error",
+      "message": "[vendor] H616 USB two-via guidance needs path review (4 including branches)",
+      "where": "USB0_DM",
+      "fix": ""
+    },
+    {
+      "severity": "error",
+      "message": "[vendor] H616 USB two-via guidance needs path review (4 including branches)",
+      "where": "USB1_DP",
+      "fix": ""
+    },
+    {
+      "severity": "error",
+      "message": "[vendor] H616 USB two-via guidance needs path review (4 including branches)",
+      "where": "USB1_DM",
+      "fix": ""
+    },
+    {
+      "severity": "error",
+      "message": "[vendor] H616 USB two-via guidance needs path review (3 including branches)",
+      "where": "USB2_DP",
+      "fix": ""
+    },
+    {
+      "severity": "error",
+      "message": "[vendor] H616 USB two-via guidance needs path review (3 including branches)",
+      "where": "USB2_DM",
+      "fix": ""
+    },
+    {
+      "severity": "error",
+      "message": "[vendor] H616 USB two-via guidance needs path review (3 including branches)",
+      "where": "USB3_DP",
+      "fix": ""
+    },
+    {
+      "severity": "error",
+      "message": "[vendor] H616 USB two-via guidance needs path review (3 including branches)",
+      "where": "USB3_DM",
+      "fix": ""
+    },
+    {
+      "severity": "error",
       "message": "Missing or stale channel evidence for lpddr4-read-setup, lpddr4-read-hold, lpddr4-write-setup, lpddr4-write-hold, lpddr4-ca-setup, lpddr4-ca-hold, usb0-eye, usb1-eye, usb2-eye, usb3-eye, pdn-impedance",
       "where": "rea/margins.json",
       "fix": ""
     }
   ],
   "metrics": {
-    "inputs_sha256": "a1a514267d6bc50db77966403622e2c0e345791bdc5737b43be275204a33ca25",
+    "inputs_sha256": "0960d7fac493a98f111604be771c7ce07d53b1ed37ed97f72cd314ea170a8db0",
     "spacing": {
       "smd_spacing": {
         "checked": 160,
@@ -739,6 +1021,15 @@
             ],
             "side": "top",
             "gap_mm": 0.188001,
+            "recommended_mm": 1.0
+          },
+          {
+            "refs": [
+              "CD7",
+              "UD1"
+            ],
+            "side": "top",
+            "gap_mm": 0.195601,
             "recommended_mm": 1.0
           },
           {
@@ -869,15 +1160,6 @@
           },
           {
             "refs": [
-              "CD7",
-              "UD1"
-            ],
-            "side": "top",
-            "gap_mm": 0.445601,
-            "recommended_mm": 1.0
-          },
-          {
-            "refs": [
               "CP5",
               "U1"
             ],
@@ -941,11 +1223,47 @@
           },
           {
             "refs": [
+              "CD9",
+              "UD1"
+            ],
+            "side": "top",
+            "gap_mm": 0.758941,
+            "recommended_mm": 1.0
+          },
+          {
+            "refs": [
+              "CD1",
+              "UD1"
+            ],
+            "side": "top",
+            "gap_mm": 0.803942,
+            "recommended_mm": 1.0
+          },
+          {
+            "refs": [
               "C43",
               "U1"
             ],
             "side": "top",
             "gap_mm": 0.84409,
+            "recommended_mm": 1.0
+          },
+          {
+            "refs": [
+              "Q4",
+              "UD1"
+            ],
+            "side": "top",
+            "gap_mm": 0.865601,
+            "recommended_mm": 1.0
+          },
+          {
+            "refs": [
+              "CD11",
+              "UD1"
+            ],
+            "side": "top",
+            "gap_mm": 0.958101,
             "recommended_mm": 1.0
           },
           {
@@ -992,7 +1310,7 @@
         "caps": 38,
         "far": 30,
         "worst_mm": 46.9,
-        "pads_without_via": 14,
+        "pads_without_via": 13,
         "rails_short_of_caps": 6
       }
     },
@@ -1067,7 +1385,7 @@
       },
       "DDR_BYTE2": {
         "nets": 9,
-        "spread_mm": 10.52,
+        "spread_mm": 10.48,
         "plane_misses": 0
       },
       "DDR_BYTE3": {
@@ -1231,17 +1549,17 @@
       },
       "USB2_DP/USB2_DM": {
         "quality": {
-          "coupled": 0.879,
+          "coupled": 0.783,
           "spacing": {
             "USB2_DP": {
               "gap_p5": 0.095,
-              "share_mate_3w": 0.879,
-              "mate_cv": 0.42
+              "share_mate_3w": 0.783,
+              "mate_cv": 0.425
             },
             "USB2_DM": {
               "gap_p5": 0.095,
-              "share_mate_3w": 0.978,
-              "mate_cv": 0.457
+              "share_mate_3w": 0.802,
+              "mate_cv": 0.487
             }
           }
         },
@@ -1257,8 +1575,8 @@
           },
           {
             "5": {
-              "mm": 24.534052407752103,
-              "ps": 169.0239638380676,
+              "mm": 25.668997568654383,
+              "ps": 176.8759551247119,
               "branches_mm": {
                 "4": 1.6177883606068502
               }
@@ -1269,25 +1587,25 @@
           {
             "p": "6",
             "n": "5",
-            "skew_mm": 1.1353252542687144,
-            "skew_ps": 8.428122833414761,
+            "skew_mm": 0.0003800933664344086,
+            "skew_ps": 0.5761315467704549,
             "longest_branch_mm": 7.17994712890294
           }
         ]
       },
       "USB3_DP/USB3_DM": {
         "quality": {
-          "coupled": 0.992,
+          "coupled": 0.829,
           "spacing": {
             "USB3_DP": {
               "gap_p5": 0.095,
-              "share_mate_3w": 0.992,
-              "mate_cv": 0.349
+              "share_mate_3w": 0.9,
+              "mate_cv": 0.357
             },
             "USB3_DM": {
               "gap_p5": 0.095,
-              "share_mate_3w": 0.995,
-              "mate_cv": 0.346
+              "share_mate_3w": 0.829,
+              "mate_cv": 0.401
             }
           }
         },
@@ -1303,10 +1621,10 @@
           },
           {
             "3": {
-              "mm": 26.653962983167514,
-              "ps": 183.51003927842726,
+              "mm": 27.788908144069794,
+              "ps": 191.36203056507156,
               "branches_mm": {
-                "1": 4.398645823757613
+                "1": 4.398645823757615
               }
             }
           }
@@ -1315,11 +1633,210 @@
           {
             "p": "4",
             "n": "3",
-            "skew_mm": 1.1352462835334336,
-            "skew_ps": 8.427576483206195,
+            "skew_mm": 0.00030112263115356086,
+            "skew_ps": 0.5755851965618888,
             "longest_branch_mm": 9.26962414492092
           }
         ]
+      }
+    },
+    "packages": {
+      "declared": [
+        "DP40",
+        "ED5",
+        "ED6",
+        "UD1"
+      ],
+      "overlaps": [
+        {
+          "refs": [
+            "DP40",
+            "UD1"
+          ],
+          "area_mm2": 0.45601
+        }
+      ]
+    },
+    "h616": {
+      "track_neighbors": {
+        "DDR_CA1": [
+          "DDR_CKE0"
+        ],
+        "DDR_CA2": [
+          "DDR_CK_N",
+          "DDR_DM3"
+        ],
+        "DDR_CA3": [
+          "DDR_ODT0"
+        ],
+        "DDR_CA4": [
+          "PMU_IRQ_N"
+        ],
+        "DDR_CKE0": [
+          "DDR_CA1",
+          "DDR_DQ3"
+        ],
+        "DDR_CKE1": [
+          "DDR_DQ3"
+        ],
+        "DDR_CK_N": [
+          "DDR_CA0",
+          "DDR_CA2",
+          "DDR_CA5"
+        ],
+        "DDR_CK_P": [
+          "/1GB 32-Bit LPDDR4 SDRAM Subsystem/VDD18_LPDDR",
+          "DDR_CA5",
+          "DDR_CKE0"
+        ],
+        "DDR_CS0": [
+          "+5V",
+          "DDR_ODT1"
+        ],
+        "DDR_DM0": [
+          "DDR_DQ4"
+        ],
+        "DDR_DM2": [
+          "DDR_DQ17",
+          "DDR_DQS2_N"
+        ],
+        "DDR_DM3": [
+          "DDR_CA2",
+          "DDR_DQ26",
+          "DDR_DQ28"
+        ],
+        "DDR_DQ0": [
+          "DDR_DQ2",
+          "DDR_DQ7"
+        ],
+        "DDR_DQ10": [
+          "+5V",
+          "PWM3_PI13"
+        ],
+        "DDR_DQ12": [
+          "DDR_DQ13",
+          "DDR_DQ8"
+        ],
+        "DDR_DQ13": [
+          "DDR_DQ12",
+          "DDR_DQ15"
+        ],
+        "DDR_DQ15": [
+          "DDR_DQ13"
+        ],
+        "DDR_DQ16": [
+          "DDR_DQ17"
+        ],
+        "DDR_DQ17": [
+          "DDR_DM2",
+          "DDR_DQ16"
+        ],
+        "DDR_DQ2": [
+          "DDR_DQ0",
+          "DDR_DQ5",
+          "I2C0_SCL_PI5"
+        ],
+        "DDR_DQ24": [
+          "DDR_DQ29"
+        ],
+        "DDR_DQ26": [
+          "+5V",
+          "DDR_DM3"
+        ],
+        "DDR_DQ27": [
+          "+5V",
+          "DDR_DQ28"
+        ],
+        "DDR_DQ28": [
+          "+1V1_VCC_DRAM",
+          "DDR_DM3",
+          "DDR_DQ27",
+          "DDR_DQ30"
+        ],
+        "DDR_DQ29": [
+          "DDR_DQ24"
+        ],
+        "DDR_DQ3": [
+          "DDR_CKE0",
+          "DDR_CKE1",
+          "PWM3_PI13"
+        ],
+        "DDR_DQ30": [
+          "DDR_DQ28"
+        ],
+        "DDR_DQ4": [
+          "DDR_DM0"
+        ],
+        "DDR_DQ5": [
+          "DDR_DQ2"
+        ],
+        "DDR_DQ6": [
+          "Net-(U5-ISET)"
+        ],
+        "DDR_DQ7": [
+          "DDR_DQ0",
+          "DDR_DQS0_N"
+        ],
+        "DDR_DQ8": [
+          "DDR_DQ12"
+        ],
+        "DDR_DQS0_N": [
+          "DDR_DQ0",
+          "DDR_DQ7"
+        ],
+        "DDR_DQS0_P": [
+          "DDR_DQ4",
+          "DDR_DQ7"
+        ],
+        "DDR_DQS1_N": [
+          "DDR_DQ12",
+          "DDR_DQ9"
+        ],
+        "DDR_DQS1_P": [
+          "DDR_DM1"
+        ],
+        "DDR_DQS2_N": [
+          "DDR_DM2",
+          "DDR_DQ20",
+          "DDR_DQ23"
+        ],
+        "DDR_DQS2_P": [
+          "DDR_DM2"
+        ],
+        "DDR_DQS3_N": [
+          "+5V",
+          "DDR_DQ25",
+          "DDR_DQ26",
+          "SDC0_D0"
+        ],
+        "DDR_DQS3_P": [
+          "+5V",
+          "DDR_DQ19",
+          "DDR_DQ26",
+          "DDR_ODT0"
+        ],
+        "DDR_ODT0": [
+          "DDR_CA3",
+          "DDR_RST_N"
+        ],
+        "DDR_ODT1": [
+          "DDR_CS0",
+          "SDC0_CMD"
+        ],
+        "DDR_RST_N": [
+          "+3V3_VCC_IO",
+          "DDR_ODT0"
+        ]
+      },
+      "usb_net_vias": {
+        "USB0_DP": 3,
+        "USB0_DM": 4,
+        "USB1_DP": 4,
+        "USB1_DM": 4,
+        "USB2_DP": 3,
+        "USB2_DM": 3,
+        "USB3_DP": 3,
+        "USB3_DM": 3
       }
     }
   },

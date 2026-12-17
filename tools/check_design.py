@@ -1,4 +1,5 @@
-"""Local release gate. Run with REA Hardware v219 or newer and KiCad 10."""
+"""Local release gate. Run with REA Hardware v222 or newer and KiCad 10."""
+import argparse
 from pathlib import Path
 
 import check_kicad
@@ -7,16 +8,19 @@ from rea_hardware.gates import format_report, run_gates
 
 def main():
     root = Path(__file__).resolve().parents[1]
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--prototype", action="store_true", help="Run independent prototype review")
+    gate = "board.prototype" if parser.parse_args().prototype else "board.critical"
     check_kicad.main()
     if not (root / "rea/critical.json").is_file():
         raise SystemExit("Required critical.json is missing")
-    report = run_gates(root, only=["board.critical"], offline=True)
+    report = run_gates(root, only=[gate], offline=True)
     print(format_report(report))
     if report["verdict"] != "PASS" or len(report["results"]) != 1:
         raise SystemExit(1)
     result = report["results"][0]
-    if result["status"] != "PASS" or not all(result["metrics"].get(k) for k in (
-            "inputs_sha256", "spacing", "ddr", "decoupling", "usb", "high_speed")):
+    if result["id"] != gate or result["status"] != "PASS" or not all(result["metrics"].get(k) for k in (
+            "inputs_sha256", "spacing", "ddr", "decoupling", "usb", "high_speed", "h616", "packages")):
         raise SystemExit("Missing required board measurements")
 
 

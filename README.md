@@ -2,9 +2,7 @@
 
 **Engineering hold.** Open the [current KiCad 10 project](hardware/tau-zero-rpi-clone.kicad_pro) with its [local libraries](hardware/). The files under `fab/` belong to the [historical design](https://github.com/CopperPilot/tau-zero-rpi-clone/tree/a1e55ef4dfc4a1b7d664b38bb2c01ec2f909c97d/hardware). Do not order them against this revision.
 
-**The [critical design gate](docs/compact-radio/CRITICAL.md) fails.** Run `python3 tools/check_design.py` with REA Hardware v219 for the complete local screen.
-
-The [18 December verification](docs/compact-radio/README.md) reports zero ERC findings, zero unconnected items and zero DRC warnings or errors on both saved and refilled copper. No checks are ignored. Reproduce the checks from the repository root with `python3 tools/check_kicad.py` and KiCad 10.0.4. Keep the project file alongside the board so KiCad loads its HDI constraints.
+**Prototype and production blocked.** The [H616 review](docs/compact-radio/H616.md) documents the actual memory package collision with DP40. The original KiCad courtyard is 0.5 mm shorter than the selected part. Run `python3 tools/check_memory_body.py` and both REA v222 reviews before considering release. The published fabrication directory predates this candidate.
 
 The 65 × 30 mm, ten-layer design uses 195 top-side placements, a 2.4 GHz CYW43438 radio with Bluetooth, an onboard antenna, a 2.5 A input eFuse and a default-current USB-C host with a nominal 0.83 A limit. Assembly spacing, high-speed routing, H616 timing, RF and power validation remain open. No fabrication, assembly or bring-up has taken place.
 

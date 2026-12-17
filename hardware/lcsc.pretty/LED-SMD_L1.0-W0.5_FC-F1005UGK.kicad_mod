@@ -49,7 +49,7 @@
 			)
 		)
 	)
-	(property "LCSC Part" "C130719"
+	(property "LCSC Part" "C130723"
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
