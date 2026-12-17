@@ -1,0 +1,2632 @@
+{
+ "metrics": {
+  "groups": {
+   "DDR_CK": {
+    "kind": "diff_pairs",
+    "nets": {
+     "DDR_CK_N": {
+      "net": "DDR_CK_N",
+      "length": 21.789,
+      "vias": 3,
+      "layers": {
+       "In7.Cu": 18.28,
+       "B.Cu": 3.509
+      },
+      "out_length": 6.93,
+      "width_out": 0.09,
+      "width_in": 0.09,
+      "off45_mm": 0.0,
+      "off45": 0,
+      "acute": 0,
+      "staircases": 0,
+      "hairpins": 0,
+      "teeth": 0,
+      "meander_mm": 0.0,
+      "meander_groups": 0,
+      "meander_bumps": 0,
+      "meander_in_field_mm": 0.0,
+      "width_jumps": 0,
+      "detour": 1.255,
+      "min_route": 17.359,
+      "bends_per_10mm": 1.44,
+      "pad_points": 3
+     },
+     "DDR_CK_P": {
+      "net": "DDR_CK_P",
+      "length": 21.789,
+      "vias": 3,
+      "layers": {
+       "In7.Cu": 18.281,
+       "B.Cu": 3.509
+      },
+      "out_length": 7.672,
+      "width_out": 0.09,
+      "width_in": 0.09,
+      "off45_mm": 0.0,
+      "off45": 0,
+      "acute": 0,
+      "staircases": 0,
+      "hairpins": 0,
+      "teeth": 0,
+      "meander_mm": 0.0,
+      "meander_groups": 0,
+      "meander_bumps": 0,
+      "meander_in_field_mm": 0.0,
+      "width_jumps": 0,
+      "detour": 1.266,
+      "min_route": 17.209,
+      "bends_per_10mm": 1.3,
+      "pad_points": 3
+     }
+    },
+    "pairs": [
+     {
+      "p": "DDR_CK_P",
+      "n": "DDR_CK_N",
+      "skew_mm": 0.0,
+      "layers_p": [
+       "B.Cu",
+       "In7.Cu"
+      ],
+      "layers_n": [
+       "B.Cu",
+       "In7.Cu"
+      ],
+      "coupled": 0.935
+     }
+    ],
+    "is_pairs": true,
+    "via_spread": 0,
+    "main_layer": "In7.Cu",
+    "main_layer_share": 0.839,
+    "routed": 2
+   },
+   "DDR_DQS0": {
+    "kind": "diff_pairs",
+    "nets": {
+     "DDR_DQS0_N": {
+      "net": "DDR_DQS0_N",
+      "length": 18.749,
+      "vias": 2,
+      "layers": {
+       "In3.Cu": 18.749
+      },
+      "out_length": 3.429,
+      "width_out": 0.09,
+      "width_in": 0.09,
+      "off45_mm": 0.0,
+      "off45": 0,
+      "acute": 0,
+      "staircases": 0,
+      "hairpins": 0,
+      "teeth": 0,
+      "meander_mm": 0.0,
+      "meander_groups": 0,
+      "meander_bumps": 0,
+      "meander_in_field_mm": 0.0,
+      "width_jumps": 0,
+      "detour": 1.236,
+      "min_route": 15.172,
+      "bends_per_10mm": 2.92,
+      "pad_points": 2
+     },
+     "DDR_DQS0_P": {
+      "net": "DDR_DQS0_P",
+      "length": 18.749,
+      "vias": 2,
+      "layers": {
+       "In3.Cu": 18.749
+      },
+      "out_length": 0,
+      "width_out": null,
+      "width_in": 0.09,
+      "off45_mm": 0.0,
+      "off45": 0,
+      "acute": 0,
+      "staircases": 0,
+      "hairpins": 0,
+      "teeth": 0,
+      "meander_mm": 4.277,
+      "meander_groups": 1,
+      "meander_bumps": 2,
+      "meander_in_field_mm": 4.277,
+      "width_jumps": 0,
+      "detour": 0.924,
+      "min_route": 15.665,
+      "bends_per_10mm": 10.0,
+      "pad_points": 2
+     }
+    },
+    "pairs": [
+     {
+      "p": "DDR_DQS0_P",
+      "n": "DDR_DQS0_N",
+      "skew_mm": 0.0,
+      "layers_p": [
+       "In3.Cu"
+      ],
+      "layers_n": [
+       "In3.Cu"
+      ],
+      "coupled": 0.0
+     }
+    ],
+    "is_pairs": true,
+    "via_spread": 0,
+    "main_layer": "In3.Cu",
+    "main_layer_share": 1.0,
+    "routed": 2
+   },
+   "DDR_DQS1": {
+    "kind": "diff_pairs",
+    "nets": {
+     "DDR_DQS1_N": {
+      "net": "DDR_DQS1_N",
+      "length": 8.764,
+      "vias": 2,
+      "layers": {
+       "B.Cu": 8.764
+      },
+      "out_length": 4.315,
+      "width_out": 0.09,
+      "width_in": 0.09,
+      "off45_mm": 0.0,
+      "off45": 0,
+      "acute": 0,
+      "staircases": 0,
+      "hairpins": 0,
+      "teeth": 0,
+      "meander_mm": 0.0,
+      "meander_groups": 0,
+      "meander_bumps": 0,
+      "meander_in_field_mm": 0.0,
+      "width_jumps": 0,
+      "detour": 1.117,
+      "min_route": 7.845,
+      "bends_per_10mm": 20.86,
+      "pad_points": 2
+     },
+     "DDR_DQS1_P": {
+      "net": "DDR_DQS1_P",
+      "length": 8.764,
+      "vias": 2,
+      "layers": {
+       "B.Cu": 8.764
+      },
+      "out_length": 6.665,
+      "width_out": 0.09,
+      "width_in": 0.09,
+      "off45_mm": 0.0,
+      "off45": 0,
+      "acute": 0,
+      "staircases": 0,
+      "hairpins": 0,
+      "teeth": 0,
+      "meander_mm": 0.0,
+      "meander_groups": 0,
+      "meander_bumps": 0,
+      "meander_in_field_mm": 0.0,
+      "width_jumps": 0,
+      "detour": 1.0,
+      "min_route": 8.765,
+      "bends_per_10mm": 0.0,
+      "pad_points": 2
+     }
+    },
+    "pairs": [
+     {
+      "p": "DDR_DQS1_P",
+      "n": "DDR_DQS1_N",
+      "skew_mm": 0.0,
+      "layers_p": [
+       "B.Cu"
+      ],
+      "layers_n": [
+       "B.Cu"
+      ],
+      "coupled": 0.76
+     }
+    ],
+    "is_pairs": true,
+    "via_spread": 0,
+    "main_layer": "B.Cu",
+    "main_layer_share": 1.0,
+    "routed": 2
+   },
+   "DDR_DQS2": {
+    "kind": "diff_pairs",
+    "nets": {
+     "DDR_DQS2_N": {
+      "net": "DDR_DQS2_N",
+      "length": 10.547,
+      "vias": 2,
+      "layers": {
+       "In6.Cu": 10.547
+      },
+      "out_length": 6.223,
+      "width_out": 0.09,
+      "width_in": 0.09,
+      "off45_mm": 0.0,
+      "off45": 0,
+      "acute": 0,
+      "staircases": 0,
+      "hairpins": 0,
+      "teeth": 0,
+      "meander_mm": 0.0,
+      "meander_groups": 0,
+      "meander_bumps": 0,
+      "meander_in_field_mm": 0.0,
+      "width_jumps": 0,
+      "detour": 1.066,
+      "min_route": 9.891,
+      "bends_per_10mm": 1.61,
+      "pad_points": 2
+     },
+     "DDR_DQS2_P": {
+      "net": "DDR_DQS2_P",
+      "length": 10.538,
+      "vias": 2,
+      "layers": {
+       "In6.Cu": 10.538
+      },
+      "out_length": 4.852,
+      "width_out": 0.09,
+      "width_in": 0.09,
+      "off45_mm": 0.0,
+      "off45": 0,
+      "acute": 0,
+      "staircases": 0,
+      "hairpins": 0,
+      "teeth": 0,
+      "meander_mm": 2.141,
+      "meander_groups": 1,
+      "meander_bumps": 3,
+      "meander_in_field_mm": 0.0,
+      "width_jumps": 0,
+      "detour": 0.883,
+      "min_route": 9.511,
+      "bends_per_10mm": 18.55,
+      "pad_points": 2
+     }
+    },
+    "pairs": [
+     {
+      "p": "DDR_DQS2_P",
+      "n": "DDR_DQS2_N",
+      "skew_mm": 0.009,
+      "layers_p": [
+       "In6.Cu"
+      ],
+      "layers_n": [
+       "In6.Cu"
+      ],
+      "coupled": 0.692
+     }
+    ],
+    "is_pairs": true,
+    "via_spread": 0,
+    "main_layer": "In6.Cu",
+    "main_layer_share": 1.0,
+    "routed": 2
+   },
+   "DDR_DQS3": {
+    "kind": "diff_pairs",
+    "nets": {
+     "DDR_DQS3_N": {
+      "net": "DDR_DQS3_N",
+      "length": 17.18,
+      "vias": 4,
+      "layers": {
+       "In2.Cu": 16.155,
+       "F.Cu": 1.025
+      },
+      "out_length": 6.824,
+      "width_out": 0.09,
+      "width_in": 0.09,
+      "off45_mm": 0.0,
+      "off45": 0,
+      "acute": 0,
+      "staircases": 0,
+      "hairpins": 0,
+      "teeth": 0,
+      "meander_mm": 0.0,
+      "meander_groups": 0,
+      "meander_bumps": 0,
+      "meander_in_field_mm": 0.0,
+      "width_jumps": 0,
+      "detour": 1.149,
+      "min_route": 14.953,
+      "bends_per_10mm": 1.47,
+      "pad_points": 2
+     },
+     "DDR_DQS3_P": {
+      "net": "DDR_DQS3_P",
+      "length": 17.369,
+      "vias": 2,
+      "layers": {
+       "In2.Cu": 17.369
+      },
+      "out_length": 8.059,
+      "width_out": 0.09,
+      "width_in": 0.09,
+      "off45_mm": 0.0,
+      "off45": 0,
+      "acute": 0,
+      "staircases": 0,
+      "hairpins": 0,
+      "teeth": 0,
+      "meander_mm": 0.0,
+      "meander_groups": 0,
+      "meander_bumps": 0,
+      "meander_in_field_mm": 0.0,
+      "width_jumps": 0,
+      "detour": 1.192,
+      "min_route": 14.572,
+      "bends_per_10mm": 6.2,
+      "pad_points": 2
+     }
+    },
+    "pairs": [
+     {
+      "p": "DDR_DQS3_P",
+      "n": "DDR_DQS3_N",
+      "skew_mm": 0.189,
+      "layers_p": [
+       "In2.Cu"
+      ],
+      "layers_n": [
+       "F.Cu",
+       "In2.Cu"
+      ],
+      "coupled": 0.845
+     }
+    ],
+    "is_pairs": true,
+    "via_spread": 2,
+    "main_layer": "In2.Cu",
+    "main_layer_share": 0.97,
+    "routed": 2
+   },
+   "DDR_CA": {
+    "kind": "length_match",
+    "nets": {
+     "DDR_CA0": {
+      "net": "DDR_CA0",
+      "length": 16.823,
+      "vias": 4,
+      "layers": {
+       "In7.Cu": 14.711,
+       "In6.Cu": 2.112
+      },
+      "out_length": 7.99,
+      "width_out": 0.09,
+      "width_in": 0.09,
+      "off45_mm": 0.0,
+      "off45": 0,
+      "acute": 0,
+      "staircases": 0,
+      "hairpins": 0,
+      "teeth": 0,
+      "meander_mm": 0.0,
+      "meander_groups": 0,
+      "meander_bumps": 0,
+      "meander_in_field_mm": 0.0,
+      "width_jumps": 0,
+      "detour": 1.098,
+      "min_route": 15.324,
+      "bends_per_10mm": 0.0,
+      "pad_points": 3
+     },
+     "DDR_CA1": {
+      "net": "DDR_CA1",
+      "length": 13.317,
+      "vias": 3,
+      "layers": {
+       "In7.Cu": 8.092,
+       "F.Cu": 2.823,
+       "In2.Cu": 2.403
+      },
+      "out_length": 6.187,
+      "width_out": 0.09,
+      "width_in": 0.09,
+      "off45_mm": 0.0,
+      "off45": 0,
+      "acute": 0,
+      "staircases": 0,
+      "hairpins": 0,
+      "teeth": 0,
+      "meander_mm": 0.0,
+      "meander_groups": 0,
+      "meander_bumps": 0,
+      "meander_in_field_mm": 0.0,
+      "width_jumps": 0,
+      "detour": 1.117,
+      "min_route": 11.917,
+      "bends_per_10mm": 0.0,
+      "pad_points": 3
+     },
+     "DDR_CA2": {
+      "net": "DDR_CA2",
+      "length": 22.273,
+      "vias": 5,
+      "layers": {
+       "In7.Cu": 16.391,
+       "In6.Cu": 3.151,
+       "In2.Cu": 2.732
+      },
+      "out_length": 4.201,
+      "width_out": 0.09,
+      "width_in": 0.09,
+      "off45_mm": 0.0,
+      "off45": 0,
+      "acute": 0,
+      "staircases": 0,
+      "hairpins": 0,
+      "teeth": 0,
+      "meander_mm": 0.0,
+      "meander_groups": 0,
+      "meander_bumps": 0,
+      "meander_in_field_mm": 0.0,
+      "width_jumps": 0,
+      "detour": 1.16,
+      "min_route": 19.198,
+      "bends_per_10mm": 4.76,
+      "pad_points": 3
+     },
+     "DDR_CA3": {
+      "net": "DDR_CA3",
+      "length": 25.191,
+      "vias": 3,
+      "layers": {
+       "In6.Cu": 25.191
+      },
+      "out_length": 7.475,
+      "width_out": 0.09,
+      "width_in": 0.09,
+      "off45_mm": 0.0,
+      "off45": 0,
+      "acute": 0,
+      "staircases": 0,
+      "hairpins": 0,
+      "teeth": 0,
+      "meander_mm": 0.0,
+      "meander_groups": 0,
+      "meander_bumps": 0,
+      "meander_in_field_mm": 0.0,
+      "width_jumps": 0,
+      "detour": 1.14,
+      "min_route": 22.105,
+      "bends_per_10mm": 1.34,
+      "pad_points": 3
+     },
+     "DDR_CA4": {
+      "net": "DDR_CA4",
+      "length": 27.679,
+      "vias": 4,
+      "layers": {
+       "In7.Cu": 18.725,
+       "In2.Cu": 8.954
+      },
+      "out_length": 3.571,
+      "width_out": 0.09,
+      "width_in": 0.09,
+      "off45_mm": 0.0,
+      "off45": 0,
+      "acute": 0,
+      "staircases": 0,
+      "hairpins": 0,
+      "teeth": 0,
+      "meander_mm": 0.0,
+      "meander_groups": 0,
+      "meander_bumps": 0,
+      "meander_in_field_mm": 0.0,
+      "width_jumps": 0,
+      "detour": 1.237,
+      "min_route": 22.367,
+      "bends_per_10mm": 5.6,
+      "pad_points": 3
+     },
+     "DDR_CA5": {
+      "net": "DDR_CA5",
+      "length": 25.61,
+      "vias": 7,
+      "layers": {
+       "In7.Cu": 16.203,
+       "In2.Cu": 8.025,
+       "In6.Cu": 1.383
+      },
+      "out_length": 12.542,
+      "width_out": 0.09,
+      "width_in": 0.09,
+      "off45_mm": 0.0,
+      "off45": 0,
+      "acute": 0,
+      "staircases": 0,
+      "hairpins": 0,
+      "teeth": 0,
+      "meander_mm": 0.0,
+      "meander_groups": 0,
+      "meander_bumps": 0,
+      "meander_in_field_mm": 0.0,
+      "width_jumps": 0,
+      "detour": 1.271,
+      "min_route": 20.148,
+      "bends_per_10mm": 2.39,
+      "pad_points": 3
+     },
+     "DDR_CS0": {
+      "net": "DDR_CS0",
+      "length": 31.985,
+      "vias": 4,
+      "layers": {
+       "In7.Cu": 17.805,
+       "In2.Cu": 9.333,
+       "In6.Cu": 4.847
+      },
+      "out_length": 6.417,
+      "width_out": 0.09,
+      "width_in": 0.09,
+      "off45_mm": 0.0,
+      "off45": 0,
+      "acute": 0,
+      "staircases": 0,
+      "hairpins": 0,
+      "teeth": 0,
+      "meander_mm": 0.0,
+      "meander_groups": 0,
+      "meander_bumps": 0,
+      "meander_in_field_mm": 0.0,
+      "width_jumps": 0,
+      "detour": 1.985,
+      "min_route": 16.117,
+      "bends_per_10mm": 1.56,
+      "pad_points": 3
+     },
+     "DDR_CS1": {
+      "net": "DDR_CS1",
+      "length": 30.461,
+      "vias": 4,
+      "layers": {
+       "In6.Cu": 21.674,
+       "In2.Cu": 4.628,
+       "F.Cu": 4.159
+      },
+      "out_length": 5.764,
+      "width_out": 0.09,
+      "width_in": 0.09,
+      "off45_mm": 0.0,
+      "off45": 0,
+      "acute": 0,
+      "staircases": 0,
+      "hairpins": 0,
+      "teeth": 0,
+      "meander_mm": 0.0,
+      "meander_groups": 0,
+      "meander_bumps": 0,
+      "meander_in_field_mm": 0.0,
+      "width_jumps": 0,
+      "detour": 1.927,
+      "min_route": 15.809,
+      "bends_per_10mm": 3.47,
+      "pad_points": 3
+     }
+    },
+    "pairs": [],
+    "is_pairs": false,
+    "via_spread": 4,
+    "main_layer": "In7.Cu",
+    "main_layer_share": 0.475,
+    "routed": 8
+   },
+   "DDR_CKE": {
+    "kind": "length_match",
+    "nets": {
+     "DDR_CKE0": {
+      "net": "DDR_CKE0",
+      "length": 20.718,
+      "vias": 5,
+      "layers": {
+       "In7.Cu": 15.832,
+       "In6.Cu": 4.886
+      },
+      "out_length": 7.12,
+      "width_out": 0.09,
+      "width_in": 0.09,
+      "off45_mm": 0.0,
+      "off45": 0,
+      "acute": 0,
+      "staircases": 0,
+      "hairpins": 0,
+      "teeth": 0,
+      "meander_mm": 0.0,
+      "meander_groups": 0,
+      "meander_bumps": 0,
+      "meander_in_field_mm": 0.0,
+      "width_jumps": 0,
+      "detour": 1.596,
+      "min_route": 12.978,
+      "bends_per_10mm": 4.21,
+      "pad_points": 3
+     },
+     "DDR_CKE1": {
+      "net": "DDR_CKE1",
+      "length": 23.269,
+      "vias": 4,
+      "layers": {
+       "In7.Cu": 13.548,
+       "In6.Cu": 9.721
+      },
+      "out_length": 7.958,
+      "width_out": 0.09,
+      "width_in": 0.09,
+      "off45_mm": 0.0,
+      "off45": 0,
+      "acute": 0,
+      "staircases": 0,
+      "hairpins": 0,
+      "teeth": 0,
+      "meander_mm": 0.0,
+      "meander_groups": 0,
+      "meander_bumps": 0,
+      "meander_in_field_mm": 0.0,
+      "width_jumps": 0,
+      "detour": 1.469,
+      "min_route": 15.84,
+      "bends_per_10mm": 1.26,
+      "pad_points": 3
+     }
+    },
+    "pairs": [],
+    "is_pairs": false,
+    "via_spread": 1,
+    "main_layer": "In7.Cu",
+    "main_layer_share": 0.668,
+    "routed": 2
+   },
+   "DDR_CTRL": {
+    "kind": "length_match",
+    "nets": {
+     "DDR_ODT0": {
+      "net": "DDR_ODT0",
+      "length": 43.716,
+      "vias": 4,
+      "layers": {
+       "In2.Cu": 30.815,
+       "In6.Cu": 12.901
+      },
+      "out_length": 16.064,
+      "width_out": 0.1,
+      "width_in": 0.09,
+      "off45_mm": 0.0,
+      "off45": 0,
+      "acute": 0,
+      "staircases": 0,
+      "hairpins": 0,
+      "teeth": 0,
+      "meander_mm": 0.0,
+      "meander_groups": 0,
+      "meander_bumps": 0,
+      "meander_in_field_mm": 0.0,
+      "width_jumps": 3,
+      "detour": 1.506,
+      "min_route": 29.031,
+      "bends_per_10mm": 3.11,
+      "pad_points": 3
+     },
+     "DDR_ODT1": {
+      "net": "DDR_ODT1",
+      "length": 35.909,
+      "vias": 4,
+      "layers": {
+       "In7.Cu": 30.311,
+       "In6.Cu": 5.598
+      },
+      "out_length": 19.099,
+      "width_out": 0.1,
+      "width_in": 0.09,
+      "off45_mm": 0.0,
+      "off45": 0,
+      "acute": 0,
+      "staircases": 0,
+      "hairpins": 0,
+      "teeth": 0,
+      "meander_mm": 0.0,
+      "meander_groups": 0,
+      "meander_bumps": 0,
+      "meander_in_field_mm": 0.0,
+      "width_jumps": 2,
+      "detour": 1.301,
+      "min_route": 27.608,
+      "bends_per_10mm": 5.24,
+      "pad_points": 3
+     },
+     "DDR_RST_N": {
+      "net": "DDR_RST_N",
+      "length": 23.638,
+      "vias": 2,
+      "layers": {
+       "In6.Cu": 23.638
+      },
+      "out_length": 8.608,
+      "width_out": 0.1,
+      "width_in": 0.09,
+      "off45_mm": 0.0,
+      "off45": 0,
+      "acute": 0,
+      "staircases": 0,
+      "hairpins": 0,
+      "teeth": 0,
+      "meander_mm": 0.0,
+      "meander_groups": 0,
+      "meander_bumps": 0,
+      "meander_in_field_mm": 0.0,
+      "width_jumps": 2,
+      "detour": 1.214,
+      "min_route": 19.473,
+      "bends_per_10mm": 1.16,
+      "pad_points": 2
+     }
+    },
+    "pairs": [],
+    "is_pairs": false,
+    "via_spread": 2,
+    "main_layer": "In6.Cu",
+    "main_layer_share": 0.408,
+    "routed": 3
+   },
+   "DDR_BYTE0": {
+    "kind": "length_match",
+    "nets": {
+     "DDR_DM0": {
+      "net": "DDR_DM0",
+      "length": 16.683,
+      "vias": 2,
+      "layers": {
+       "In3.Cu": 15.613,
+       "F.Cu": 1.07
+      },
+      "out_length": 5.375,
+      "width_out": 0.09,
+      "width_in": 0.09,
+      "off45_mm": 0.0,
+      "off45": 0,
+      "acute": 0,
+      "staircases": 0,
+      "hairpins": 0,
+      "teeth": 0,
+      "meander_mm": 0.0,
+      "meander_groups": 0,
+      "meander_bumps": 0,
+      "meander_in_field_mm": 0.0,
+      "width_jumps": 0,
+      "detour": 1.161,
+      "min_route": 14.365,
+      "bends_per_10mm": 1.86,
+      "pad_points": 2
+     },
+     "DDR_DQ0": {
+      "net": "DDR_DQ0",
+      "length": 24.034,
+      "vias": 2,
+      "layers": {
+       "In3.Cu": 24.034
+      },
+      "out_length": 4.278,
+      "width_out": 0.09,
+      "width_in": 0.09,
+      "off45_mm": 0.0,
+      "off45": 0,
+      "acute": 0,
+      "staircases": 0,
+      "hairpins": 0,
+      "teeth": 0,
+      "meander_mm": 0.0,
+      "meander_groups": 0,
+      "meander_bumps": 0,
+      "meander_in_field_mm": 0.0,
+      "width_jumps": 0,
+      "detour": 1.374,
+      "min_route": 17.495,
+      "bends_per_10mm": 2.34,
+      "pad_points": 2
+     },
+     "DDR_DQ1": {
+      "net": "DDR_DQ1",
+      "length": 14.456,
+      "vias": 2,
+      "layers": {
+       "In3.Cu": 14.456
+      },
+      "out_length": 0,
+      "width_out": null,
+      "width_in": 0.09,
+      "off45_mm": 0.0,
+      "off45": 0,
+      "acute": 0,
+      "staircases": 0,
+      "hairpins": 0,
+      "teeth": 0,
+      "meander_mm": 0.0,
+      "meander_groups": 0,
+      "meander_bumps": 0,
+      "meander_in_field_mm": 0.0,
+      "width_jumps": 0,
+      "detour": 1.066,
+      "min_route": 13.565,
+      "bends_per_10mm": 0.0,
+      "pad_points": 2
+     },
+     "DDR_DQ2": {
+      "net": "DDR_DQ2",
+      "length": 23.096,
+      "vias": 2,
+      "layers": {
+       "In3.Cu": 18.843,
+       "F.Cu": 4.253
+      },
+      "out_length": 3.5,
+      "width_out": 0.09,
+      "width_in": 0.09,
+      "off45_mm": 0.0,
+      "off45": 0,
+      "acute": 0,
+      "staircases": 0,
+      "hairpins": 0,
+      "teeth": 0,
+      "meander_mm": 0.0,
+      "meander_groups": 0,
+      "meander_bumps": 0,
+      "meander_in_field_mm": 0.0,
+      "width_jumps": 0,
+      "detour": 1.32,
+      "min_route": 17.495,
+      "bends_per_10mm": 2.86,
+      "pad_points": 2
+     },
+     "DDR_DQ3": {
+      "net": "DDR_DQ3",
+      "length": 14.931,
+      "vias": 2,
+      "layers": {
+       "In7.Cu": 14.931
+      },
+      "out_length": 2.984,
+      "width_out": 0.09,
+      "width_in": 0.09,
+      "off45_mm": 0.0,
+      "off45": 0,
+      "acute": 0,
+      "staircases": 0,
+      "hairpins": 0,
+      "teeth": 0,
+      "meander_mm": 0.0,
+      "meander_groups": 0,
+      "meander_bumps": 0,
+      "meander_in_field_mm": 0.0,
+      "width_jumps": 0,
+      "detour": 1.031,
+      "min_route": 14.484,
+      "bends_per_10mm": 6.7,
+      "pad_points": 2
+     },
+     "DDR_DQ4": {
+      "net": "DDR_DQ4",
+      "length": 17.563,
+      "vias": 4,
+      "layers": {
+       "In3.Cu": 15.788,
+       "F.Cu": 1.775
+      },
+      "out_length": 6.275,
+      "width_out": 0.09,
+      "width_in": 0.09,
+      "off45_mm": 0.0,
+      "off45": 0,
+      "acute": 0,
+      "staircases": 0,
+      "hairpins": 0,
+      "teeth": 0,
+      "meander_mm": 2.831,
+      "meander_groups": 1,
+      "meander_bumps": 2,
+      "meander_in_field_mm": 2.831,
+      "width_jumps": 0,
+      "detour": 1.045,
+      "min_route": 14.103,
+      "bends_per_10mm": 0.0,
+      "pad_points": 2
+     },
+     "DDR_DQ5": {
+      "net": "DDR_DQ5",
+      "length": 21.731,
+      "vias": 4,
+      "layers": {
+       "In3.Cu": 13.236,
+       "F.Cu": 8.495
+      },
+      "out_length": 4.85,
+      "width_out": 0.09,
+      "width_in": 0.09,
+      "off45_mm": 0.0,
+      "off45": 0,
+      "acute": 0,
+      "staircases": 0,
+      "hairpins": 0,
+      "teeth": 0,
+      "meander_mm": 0.0,
+      "meander_groups": 0,
+      "meander_bumps": 0,
+      "meander_in_field_mm": 0.0,
+      "width_jumps": 0,
+      "detour": 1.25,
+      "min_route": 17.38,
+      "bends_per_10mm": 0.0,
+      "pad_points": 2
+     },
+     "DDR_DQ6": {
+      "net": "DDR_DQ6",
+      "length": 15.326,
+      "vias": 2,
+      "layers": {
+       "In2.Cu": 15.326
+      },
+      "out_length": 3.36,
+      "width_out": 0.09,
+      "width_in": 0.09,
+      "off45_mm": 0.0,
+      "off45": 0,
+      "acute": 0,
+      "staircases": 0,
+      "hairpins": 0,
+      "teeth": 0,
+      "meander_mm": 0.0,
+      "meander_groups": 0,
+      "meander_bumps": 0,
+      "meander_in_field_mm": 0.0,
+      "width_jumps": 0,
+      "detour": 1.039,
+      "min_route": 14.749,
+      "bends_per_10mm": 2.98,
+      "pad_points": 2
+     },
+     "DDR_DQ7": {
+      "net": "DDR_DQ7",
+      "length": 20.467,
+      "vias": 2,
+      "layers": {
+       "In3.Cu": 20.467
+      },
+      "out_length": 3.536,
+      "width_out": 0.09,
+      "width_in": 0.09,
+      "off45_mm": 0.0,
+      "off45": 0,
+      "acute": 0,
+      "staircases": 0,
+      "hairpins": 0,
+      "teeth": 0,
+      "meander_mm": 0.0,
+      "meander_groups": 0,
+      "meander_bumps": 0,
+      "meander_in_field_mm": 0.0,
+      "width_jumps": 0,
+      "detour": 1.177,
+      "min_route": 17.384,
+      "bends_per_10mm": 2.83,
+      "pad_points": 2
+     }
+    },
+    "pairs": [],
+    "is_pairs": false,
+    "via_spread": 2,
+    "main_layer": "In3.Cu",
+    "main_layer_share": 0.728,
+    "routed": 9
+   },
+   "DDR_BYTE1": {
+    "kind": "length_match",
+    "nets": {
+     "DDR_DM1": {
+      "net": "DDR_DM1",
+      "length": 11.23,
+      "vias": 2,
+      "layers": {
+       "B.Cu": 11.23
+      },
+      "out_length": 7.459,
+      "width_out": 0.09,
+      "width_in": 0.09,
+      "off45_mm": 0.0,
+      "off45": 0,
+      "acute": 0,
+      "staircases": 0,
+      "hairpins": 0,
+      "teeth": 0,
+      "meander_mm": 0.0,
+      "meander_groups": 0,
+      "meander_bumps": 0,
+      "meander_in_field_mm": 0.0,
+      "width_jumps": 0,
+      "detour": 1.059,
+      "min_route": 10.603,
+      "bends_per_10mm": 0.0,
+      "pad_points": 2
+     },
+     "DDR_DQ10": {
+      "net": "DDR_DQ10",
+      "length": 11.337,
+      "vias": 2,
+      "layers": {
+       "In2.Cu": 11.337
+      },
+      "out_length": 6.808,
+      "width_out": 0.09,
+      "width_in": 0.09,
+      "off45_mm": 0.0,
+      "off45": 0,
+      "acute": 0,
+      "staircases": 0,
+      "hairpins": 0,
+      "teeth": 0,
+      "meander_mm": 0.0,
+      "meander_groups": 0,
+      "meander_bumps": 0,
+      "meander_in_field_mm": 0.0,
+      "width_jumps": 0,
+      "detour": 1.057,
+      "min_route": 10.722,
+      "bends_per_10mm": 1.47,
+      "pad_points": 2
+     },
+     "DDR_DQ11": {
+      "net": "DDR_DQ11",
+      "length": 11.27,
+      "vias": 2,
+      "layers": {
+       "B.Cu": 11.27
+      },
+      "out_length": 8.245,
+      "width_out": 0.09,
+      "width_in": 0.09,
+      "off45_mm": 0.0,
+      "off45": 0,
+      "acute": 0,
+      "staircases": 0,
+      "hairpins": 0,
+      "teeth": 0,
+      "meander_mm": 0.0,
+      "meander_groups": 0,
+      "meander_bumps": 0,
+      "meander_in_field_mm": 0.0,
+      "width_jumps": 0,
+      "detour": 1.012,
+      "min_route": 11.134,
+      "bends_per_10mm": 0.0,
+      "pad_points": 2
+     },
+     "DDR_DQ12": {
+      "net": "DDR_DQ12",
+      "length": 24.142,
+      "vias": 2,
+      "layers": {
+       "B.Cu": 23.128,
+       "F.Cu": 1.014
+      },
+      "out_length": 9.35,
+      "width_out": 0.09,
+      "width_in": 0.09,
+      "off45_mm": 0.0,
+      "off45": 0,
+      "acute": 0,
+      "staircases": 0,
+      "hairpins": 0,
+      "teeth": 0,
+      "meander_mm": 0.0,
+      "meander_groups": 0,
+      "meander_bumps": 0,
+      "meander_in_field_mm": 0.0,
+      "width_jumps": 0,
+      "detour": 2.463,
+      "min_route": 9.803,
+      "bends_per_10mm": 1.07,
+      "pad_points": 2
+     },
+     "DDR_DQ13": {
+      "net": "DDR_DQ13",
+      "length": 17.543,
+      "vias": 2,
+      "layers": {
+       "B.Cu": 14.598,
+       "F.Cu": 2.945
+      },
+      "out_length": 11.429,
+      "width_out": 0.09,
+      "width_in": 0.09,
+      "off45_mm": 0.0,
+      "off45": 0,
+      "acute": 0,
+      "staircases": 0,
+      "hairpins": 0,
+      "teeth": 0,
+      "meander_mm": 0.0,
+      "meander_groups": 0,
+      "meander_bumps": 0,
+      "meander_in_field_mm": 0.0,
+      "width_jumps": 0,
+      "detour": 1.507,
+      "min_route": 11.638,
+      "bends_per_10mm": 0.87,
+      "pad_points": 2
+     },
+     "DDR_DQ14": {
+      "net": "DDR_DQ14",
+      "length": 13.486,
+      "vias": 2,
+      "layers": {
+       "B.Cu": 13.486
+      },
+      "out_length": 6.676,
+      "width_out": 0.09,
+      "width_in": 0.09,
+      "off45_mm": 0.0,
+      "off45": 0,
+      "acute": 0,
+      "staircases": 0,
+      "hairpins": 0,
+      "teeth": 0,
+      "meander_mm": 0.0,
+      "meander_groups": 0,
+      "meander_bumps": 0,
+      "meander_in_field_mm": 0.0,
+      "width_jumps": 0,
+      "detour": 1.119,
+      "min_route": 12.053,
+      "bends_per_10mm": 0.0,
+      "pad_points": 2
+     },
+     "DDR_DQ15": {
+      "net": "DDR_DQ15",
+      "length": 21.756,
+      "vias": 2,
+      "layers": {
+       "B.Cu": 18.697,
+       "F.Cu": 3.058
+      },
+      "out_length": 16.038,
+      "width_out": 0.09,
+      "width_in": 0.09,
+      "off45_mm": 0.0,
+      "off45": 0,
+      "acute": 0,
+      "staircases": 0,
+      "hairpins": 0,
+      "teeth": 0,
+      "meander_mm": 0.0,
+      "meander_groups": 0,
+      "meander_bumps": 0,
+      "meander_in_field_mm": 0.0,
+      "width_jumps": 0,
+      "detour": 1.611,
+      "min_route": 13.507,
+      "bends_per_10mm": 4.36,
+      "pad_points": 2
+     },
+     "DDR_DQ8": {
+      "net": "DDR_DQ8",
+      "length": 17.065,
+      "vias": 2,
+      "layers": {
+       "B.Cu": 17.065
+      },
+      "out_length": 8.296,
+      "width_out": 0.09,
+      "width_in": 0.09,
+      "off45_mm": 0.0,
+      "off45": 0,
+      "acute": 0,
+      "staircases": 0,
+      "hairpins": 0,
+      "teeth": 0,
+      "meander_mm": 0.0,
+      "meander_groups": 0,
+      "meander_bumps": 0,
+      "meander_in_field_mm": 0.0,
+      "width_jumps": 0,
+      "detour": 1.355,
+      "min_route": 12.592,
+      "bends_per_10mm": 1.21,
+      "pad_points": 2
+     },
+     "DDR_DQ9": {
+      "net": "DDR_DQ9",
+      "length": 7.4,
+      "vias": 2,
+      "layers": {
+       "B.Cu": 7.4
+      },
+      "out_length": 4.876,
+      "width_out": 0.09,
+      "width_in": 0.09,
+      "off45_mm": 0.0,
+      "off45": 0,
+      "acute": 0,
+      "staircases": 0,
+      "hairpins": 0,
+      "teeth": 0,
+      "meander_mm": 0.0,
+      "meander_groups": 0,
+      "meander_bumps": 0,
+      "meander_in_field_mm": 0.0,
+      "width_jumps": 0,
+      "detour": 1.012,
+      "min_route": 7.315,
+      "bends_per_10mm": 2.05,
+      "pad_points": 2
+     }
+    },
+    "pairs": [],
+    "is_pairs": false,
+    "via_spread": 0,
+    "main_layer": "B.Cu",
+    "main_layer_share": 0.864,
+    "routed": 9
+   },
+   "DDR_BYTE2": {
+    "kind": "length_match",
+    "nets": {
+     "DDR_DM2": {
+      "net": "DDR_DM2",
+      "length": 14.649,
+      "vias": 2,
+      "layers": {
+       "In6.Cu": 14.649
+      },
+      "out_length": 6.249,
+      "width_out": 0.09,
+      "width_in": 0.09,
+      "off45_mm": 0.0,
+      "off45": 0,
+      "acute": 0,
+      "staircases": 0,
+      "hairpins": 0,
+      "teeth": 0,
+      "meander_mm": 0.0,
+      "meander_groups": 0,
+      "meander_bumps": 0,
+      "meander_in_field_mm": 0.0,
+      "width_jumps": 0,
+      "detour": 1.355,
+      "min_route": 10.811,
+      "bends_per_10mm": 0.0,
+      "pad_points": 2
+     },
+     "DDR_DQ16": {
+      "net": "DDR_DQ16",
+      "length": 15.798,
+      "vias": 2,
+      "layers": {
+       "In6.Cu": 15.798
+      },
+      "out_length": 6.169,
+      "width_out": 0.09,
+      "width_in": 0.09,
+      "off45_mm": 0.0,
+      "off45": 0,
+      "acute": 0,
+      "staircases": 0,
+      "hairpins": 0,
+      "teeth": 0,
+      "meander_mm": 0.0,
+      "meander_groups": 0,
+      "meander_bumps": 0,
+      "meander_in_field_mm": 0.0,
+      "width_jumps": 0,
+      "detour": 1.427,
+      "min_route": 11.072,
+      "bends_per_10mm": 1.62,
+      "pad_points": 2
+     },
+     "DDR_DQ17": {
+      "net": "DDR_DQ17",
+      "length": 14.703,
+      "vias": 4,
+      "layers": {
+       "In6.Cu": 13.525,
+       "F.Cu": 1.178
+      },
+      "out_length": 7.127,
+      "width_out": 0.09,
+      "width_in": 0.09,
+      "off45_mm": 0.0,
+      "off45": 0,
+      "acute": 0,
+      "staircases": 0,
+      "hairpins": 0,
+      "teeth": 0,
+      "meander_mm": 0.0,
+      "meander_groups": 0,
+      "meander_bumps": 0,
+      "meander_in_field_mm": 0.0,
+      "width_jumps": 0,
+      "detour": 1.573,
+      "min_route": 9.345,
+      "bends_per_10mm": 1.4,
+      "pad_points": 2
+     },
+     "DDR_DQ18": {
+      "net": "DDR_DQ18",
+      "length": 17.605,
+      "vias": 4,
+      "layers": {
+       "In6.Cu": 15.363,
+       "F.Cu": 2.242
+      },
+      "out_length": 8.449,
+      "width_out": 0.09,
+      "width_in": 0.09,
+      "off45_mm": 0.0,
+      "off45": 0,
+      "acute": 0,
+      "staircases": 0,
+      "hairpins": 0,
+      "teeth": 0,
+      "meander_mm": 0.0,
+      "meander_groups": 0,
+      "meander_bumps": 0,
+      "meander_in_field_mm": 0.0,
+      "width_jumps": 0,
+      "detour": 1.715,
+      "min_route": 10.264,
+      "bends_per_10mm": 2.37,
+      "pad_points": 2
+     },
+     "DDR_DQ19": {
+      "net": "DDR_DQ19",
+      "length": 12.728,
+      "vias": 4,
+      "layers": {
+       "In6.Cu": 11.428,
+       "F.Cu": 1.3
+      },
+      "out_length": 8.582,
+      "width_out": 0.09,
+      "width_in": 0.09,
+      "off45_mm": 0.0,
+      "off45": 0,
+      "acute": 0,
+      "staircases": 0,
+      "hairpins": 0,
+      "teeth": 0,
+      "meander_mm": 0.0,
+      "meander_groups": 0,
+      "meander_bumps": 0,
+      "meander_in_field_mm": 0.0,
+      "width_jumps": 0,
+      "detour": 1.134,
+      "min_route": 11.226,
+      "bends_per_10mm": 1.17,
+      "pad_points": 2
+     },
+     "DDR_DQ20": {
+      "net": "DDR_DQ20",
+      "length": 10.818,
+      "vias": 2,
+      "layers": {
+       "In6.Cu": 5.904,
+       "F.Cu": 4.914
+      },
+      "out_length": 5.904,
+      "width_out": 0.09,
+      "width_in": 0.09,
+      "off45_mm": 0.0,
+      "off45": 0,
+      "acute": 0,
+      "staircases": 0,
+      "hairpins": 0,
+      "teeth": 0,
+      "meander_mm": 0.0,
+      "meander_groups": 0,
+      "meander_bumps": 0,
+      "meander_in_field_mm": 0.0,
+      "width_jumps": 0,
+      "detour": 1.0,
+      "min_route": 10.818,
+      "bends_per_10mm": 0.0,
+      "pad_points": 2
+     },
+     "DDR_DQ21": {
+      "net": "DDR_DQ21",
+      "length": 11.499,
+      "vias": 4,
+      "layers": {
+       "In6.Cu": 10.499,
+       "F.Cu": 1.0
+      },
+      "out_length": 5.375,
+      "width_out": 0.09,
+      "width_in": 0.09,
+      "off45_mm": 0.0,
+      "off45": 0,
+      "acute": 0,
+      "staircases": 0,
+      "hairpins": 0,
+      "teeth": 0,
+      "meander_mm": 0.0,
+      "meander_groups": 0,
+      "meander_bumps": 0,
+      "meander_in_field_mm": 0.0,
+      "width_jumps": 0,
+      "detour": 1.194,
+      "min_route": 9.63,
+      "bends_per_10mm": 1.86,
+      "pad_points": 2
+     },
+     "DDR_DQ22": {
+      "net": "DDR_DQ22",
+      "length": 18.763,
+      "vias": 2,
+      "layers": {
+       "In6.Cu": 16.464,
+       "F.Cu": 2.299
+      },
+      "out_length": 4.802,
+      "width_out": 0.09,
+      "width_in": 0.09,
+      "off45_mm": 0.0,
+      "off45": 0,
+      "acute": 0,
+      "staircases": 0,
+      "hairpins": 0,
+      "teeth": 0,
+      "meander_mm": 0.0,
+      "meander_groups": 0,
+      "meander_bumps": 0,
+      "meander_in_field_mm": 0.0,
+      "width_jumps": 0,
+      "detour": 1.735,
+      "min_route": 10.814,
+      "bends_per_10mm": 0.0,
+      "pad_points": 2
+     },
+     "DDR_DQ23": {
+      "net": "DDR_DQ23",
+      "length": 10.549,
+      "vias": 4,
+      "layers": {
+       "In6.Cu": 9.374,
+       "F.Cu": 1.175
+      },
+      "out_length": 5.855,
+      "width_out": 0.09,
+      "width_in": 0.09,
+      "off45_mm": 0.0,
+      "off45": 0,
+      "acute": 0,
+      "staircases": 0,
+      "hairpins": 0,
+      "teeth": 0,
+      "meander_mm": 0.0,
+      "meander_groups": 0,
+      "meander_bumps": 0,
+      "meander_in_field_mm": 0.0,
+      "width_jumps": 0,
+      "detour": 1.0,
+      "min_route": 10.549,
+      "bends_per_10mm": 0.0,
+      "pad_points": 2
+     }
+    },
+    "pairs": [],
+    "is_pairs": false,
+    "via_spread": 2,
+    "main_layer": "In6.Cu",
+    "main_layer_share": 0.889,
+    "routed": 9
+   },
+   "DDR_BYTE3": {
+    "kind": "length_match",
+    "nets": {
+     "DDR_DM3": {
+      "net": "DDR_DM3",
+      "length": 23.47,
+      "vias": 2,
+      "layers": {
+       "In2.Cu": 21.333,
+       "F.Cu": 2.137
+      },
+      "out_length": 10.629,
+      "width_out": 0.09,
+      "width_in": 0.09,
+      "off45_mm": 0.0,
+      "off45": 0,
+      "acute": 0,
+      "staircases": 0,
+      "hairpins": 0,
+      "teeth": 0,
+      "meander_mm": 0.0,
+      "meander_groups": 0,
+      "meander_bumps": 0,
+      "meander_in_field_mm": 0.0,
+      "width_jumps": 0,
+      "detour": 1.297,
+      "min_route": 18.091,
+      "bends_per_10mm": 2.82,
+      "pad_points": 2
+     },
+     "DDR_DQ24": {
+      "net": "DDR_DQ24",
+      "length": 18.554,
+      "vias": 3,
+      "layers": {
+       "In3.Cu": 15.153,
+       "In7.Cu": 3.402
+      },
+      "out_length": 6.4,
+      "width_out": 0.09,
+      "width_in": 0.09,
+      "off45_mm": 0.0,
+      "off45": 0,
+      "acute": 0,
+      "staircases": 0,
+      "hairpins": 0,
+      "teeth": 0,
+      "meander_mm": 0.0,
+      "meander_groups": 0,
+      "meander_bumps": 0,
+      "meander_in_field_mm": 0.0,
+      "width_jumps": 0,
+      "detour": 1.141,
+      "min_route": 16.261,
+      "bends_per_10mm": 0.0,
+      "pad_points": 2
+     },
+     "DDR_DQ25": {
+      "net": "DDR_DQ25",
+      "length": 18.003,
+      "vias": 2,
+      "layers": {
+       "In2.Cu": 18.003
+      },
+      "out_length": 6.25,
+      "width_out": 0.09,
+      "width_in": 0.09,
+      "off45_mm": 0.0,
+      "off45": 0,
+      "acute": 0,
+      "staircases": 0,
+      "hairpins": 0,
+      "teeth": 0,
+      "meander_mm": 0.0,
+      "meander_groups": 0,
+      "meander_bumps": 0,
+      "meander_in_field_mm": 0.0,
+      "width_jumps": 0,
+      "detour": 1.065,
+      "min_route": 16.911,
+      "bends_per_10mm": 0.0,
+      "pad_points": 2
+     },
+     "DDR_DQ26": {
+      "net": "DDR_DQ26",
+      "length": 26.862,
+      "vias": 2,
+      "layers": {
+       "In2.Cu": 26.862
+      },
+      "out_length": 5.559,
+      "width_out": 0.09,
+      "width_in": 0.09,
+      "off45_mm": 0.0,
+      "off45": 0,
+      "acute": 0,
+      "staircases": 0,
+      "hairpins": 0,
+      "teeth": 0,
+      "meander_mm": 0.0,
+      "meander_groups": 0,
+      "meander_bumps": 0,
+      "meander_in_field_mm": 0.0,
+      "width_jumps": 0,
+      "detour": 1.554,
+      "min_route": 17.291,
+      "bends_per_10mm": 1.8,
+      "pad_points": 2
+     },
+     "DDR_DQ27": {
+      "net": "DDR_DQ27",
+      "length": 27.131,
+      "vias": 2,
+      "layers": {
+       "In2.Cu": 25.338,
+       "F.Cu": 1.794
+      },
+      "out_length": 13.617,
+      "width_out": 0.09,
+      "width_in": 0.09,
+      "off45_mm": 0.0,
+      "off45": 0,
+      "acute": 0,
+      "staircases": 0,
+      "hairpins": 0,
+      "teeth": 0,
+      "meander_mm": 0.0,
+      "meander_groups": 0,
+      "meander_bumps": 0,
+      "meander_in_field_mm": 0.0,
+      "width_jumps": 0,
+      "detour": 1.445,
+      "min_route": 18.776,
+      "bends_per_10mm": 1.47,
+      "pad_points": 2
+     },
+     "DDR_DQ28": {
+      "net": "DDR_DQ28",
+      "length": 28.201,
+      "vias": 2,
+      "layers": {
+       "In2.Cu": 25.154,
+       "F.Cu": 3.046
+      },
+      "out_length": 14.625,
+      "width_out": 0.09,
+      "width_in": 0.09,
+      "off45_mm": 0.0,
+      "off45": 0,
+      "acute": 0,
+      "staircases": 0,
+      "hairpins": 0,
+      "teeth": 0,
+      "meander_mm": 0.0,
+      "meander_groups": 0,
+      "meander_bumps": 0,
+      "meander_in_field_mm": 0.0,
+      "width_jumps": 0,
+      "detour": 1.546,
+      "min_route": 18.241,
+      "bends_per_10mm": 0.68,
+      "pad_points": 2
+     },
+     "DDR_DQ29": {
+      "net": "DDR_DQ29",
+      "length": 16.76,
+      "vias": 2,
+      "layers": {
+       "In3.Cu": 16.76
+      },
+      "out_length": 4.975,
+      "width_out": 0.09,
+      "width_in": 0.09,
+      "off45_mm": 0.0,
+      "off45": 0,
+      "acute": 0,
+      "staircases": 0,
+      "hairpins": 0,
+      "teeth": 0,
+      "meander_mm": 0.0,
+      "meander_groups": 0,
+      "meander_bumps": 0,
+      "meander_in_field_mm": 0.0,
+      "width_jumps": 0,
+      "detour": 1.102,
+      "min_route": 15.214,
+      "bends_per_10mm": 0.0,
+      "pad_points": 2
+     },
+     "DDR_DQ30": {
+      "net": "DDR_DQ30",
+      "length": 34.004,
+      "vias": 2,
+      "layers": {
+       "In2.Cu": 26.769,
+       "F.Cu": 7.235
+      },
+      "out_length": 14.988,
+      "width_out": 0.09,
+      "width_in": 0.09,
+      "off45_mm": 0.0,
+      "off45": 0,
+      "acute": 0,
+      "staircases": 0,
+      "hairpins": 0,
+      "teeth": 0,
+      "meander_mm": 0.0,
+      "meander_groups": 0,
+      "meander_bumps": 0,
+      "meander_in_field_mm": 0.0,
+      "width_jumps": 0,
+      "detour": 2.077,
+      "min_route": 16.368,
+      "bends_per_10mm": 0.67,
+      "pad_points": 2
+     },
+     "DDR_DQ31": {
+      "net": "DDR_DQ31",
+      "length": 19.039,
+      "vias": 2,
+      "layers": {
+       "In3.Cu": 19.039
+      },
+      "out_length": 3.888,
+      "width_out": 0.09,
+      "width_in": 0.09,
+      "off45_mm": 0.0,
+      "off45": 0,
+      "acute": 0,
+      "staircases": 0,
+      "hairpins": 0,
+      "teeth": 0,
+      "meander_mm": 0.0,
+      "meander_groups": 0,
+      "meander_bumps": 0,
+      "meander_in_field_mm": 0.0,
+      "width_jumps": 0,
+      "detour": 1.153,
+      "min_route": 16.514,
+      "bends_per_10mm": 2.57,
+      "pad_points": 2
+     }
+    },
+    "pairs": [],
+    "is_pairs": false,
+    "via_spread": 1,
+    "main_layer": "In2.Cu",
+    "main_layer_share": 0.677,
+    "routed": 9
+   },
+   "HDMI_TMDS": {
+    "kind": "diff_pairs",
+    "nets": {
+     "HTX0_N": {
+      "net": "HTX0_N",
+      "length": 29.363,
+      "vias": 2,
+      "layers": {
+       "In2.Cu": 28.204,
+       "F.Cu": 1.158
+      },
+      "out_length": 27.828,
+      "width_out": 0.0902,
+      "width_in": 0.09,
+      "off45_mm": 0.0,
+      "off45": 0,
+      "acute": 0,
+      "staircases": 0,
+      "hairpins": 0,
+      "teeth": 0,
+      "meander_mm": 0.0,
+      "meander_groups": 0,
+      "meander_bumps": 0,
+      "meander_in_field_mm": 0.0,
+      "width_jumps": 0,
+      "detour": 1.209,
+      "min_route": 24.28,
+      "bends_per_10mm": 3.59,
+      "pad_points": 3
+     },
+     "HTX0_P": {
+      "net": "HTX0_P",
+      "length": 29.269,
+      "vias": 2,
+      "layers": {
+       "In2.Cu": 28.069,
+       "F.Cu": 1.2
+      },
+      "out_length": 24.502,
+      "width_out": 0.0902,
+      "width_in": 0.09,
+      "off45_mm": 0.0,
+      "off45": 0,
+      "acute": 0,
+      "staircases": 0,
+      "hairpins": 0,
+      "teeth": 0,
+      "meander_mm": 0.0,
+      "meander_groups": 0,
+      "meander_bumps": 0,
+      "meander_in_field_mm": 0.0,
+      "width_jumps": 0,
+      "detour": 1.215,
+      "min_route": 24.091,
+      "bends_per_10mm": 2.45,
+      "pad_points": 3
+     },
+     "HTX1_N": {
+      "net": "HTX1_N",
+      "length": 25.811,
+      "vias": 2,
+      "layers": {
+       "In7.Cu": 24.636,
+       "F.Cu": 1.175
+      },
+      "out_length": 13.077,
+      "width_out": 0.0904,
+      "width_in": 0.09,
+      "off45_mm": 0.0,
+      "off45": 0,
+      "acute": 0,
+      "staircases": 0,
+      "hairpins": 0,
+      "teeth": 0,
+      "meander_mm": 0.0,
+      "meander_groups": 0,
+      "meander_bumps": 0,
+      "meander_in_field_mm": 0.0,
+      "width_jumps": 0,
+      "detour": 1.086,
+      "min_route": 23.764,
+      "bends_per_10mm": 4.59,
+      "pad_points": 3
+     },
+     "HTX1_P": {
+      "net": "HTX1_P",
+      "length": 25.668,
+      "vias": 2,
+      "layers": {
+       "In7.Cu": 24.501,
+       "F.Cu": 1.167
+      },
+      "out_length": 23.369,
+      "width_out": 0.0902,
+      "width_in": 0.09,
+      "off45_mm": 0.0,
+      "off45": 0,
+      "acute": 0,
+      "staircases": 0,
+      "hairpins": 0,
+      "teeth": 0,
+      "meander_mm": 0.0,
+      "meander_groups": 0,
+      "meander_bumps": 0,
+      "meander_in_field_mm": 0.0,
+      "width_jumps": 0,
+      "detour": 1.101,
+      "min_route": 23.319,
+      "bends_per_10mm": 2.57,
+      "pad_points": 3
+     },
+     "HTX2_N": {
+      "net": "HTX2_N",
+      "length": 26.591,
+      "vias": 2,
+      "layers": {
+       "B.Cu": 25.341,
+       "F.Cu": 1.249
+      },
+      "out_length": 16.175,
+      "width_out": 0.0904,
+      "width_in": 0.09,
+      "off45_mm": 0.0,
+      "off45": 0,
+      "acute": 0,
+      "staircases": 0,
+      "hairpins": 0,
+      "teeth": 0,
+      "meander_mm": 0.0,
+      "meander_groups": 0,
+      "meander_bumps": 0,
+      "meander_in_field_mm": 0.0,
+      "width_jumps": 0,
+      "detour": 1.154,
+      "min_route": 23.052,
+      "bends_per_10mm": 5.56,
+      "pad_points": 3
+     },
+     "HTX2_P": {
+      "net": "HTX2_P",
+      "length": 26.599,
+      "vias": 2,
+      "layers": {
+       "B.Cu": 25.308,
+       "F.Cu": 1.291
+      },
+      "out_length": 16.367,
+      "width_out": 0.0904,
+      "width_in": 0.09,
+      "off45_mm": 0.455,
+      "off45": 1,
+      "acute": 0,
+      "staircases": 0,
+      "hairpins": 0,
+      "teeth": 0,
+      "meander_mm": 0.0,
+      "meander_groups": 0,
+      "meander_bumps": 0,
+      "meander_in_field_mm": 0.0,
+      "width_jumps": 0,
+      "detour": 1.163,
+      "min_route": 22.862,
+      "bends_per_10mm": 5.5,
+      "pad_points": 3
+     },
+     "HTXC_N": {
+      "net": "HTXC_N",
+      "length": 27.906,
+      "vias": 2,
+      "layers": {
+       "In6.Cu": 26.64,
+       "F.Cu": 1.266
+      },
+      "out_length": 22.595,
+      "width_out": 0.0903,
+      "width_in": 0.09,
+      "off45_mm": 0.0,
+      "off45": 0,
+      "acute": 0,
+      "staircases": 0,
+      "hairpins": 0,
+      "teeth": 0,
+      "meander_mm": 0.0,
+      "meander_groups": 0,
+      "meander_bumps": 0,
+      "meander_in_field_mm": 0.0,
+      "width_jumps": 0,
+      "detour": 1.109,
+      "min_route": 25.165,
+      "bends_per_10mm": 5.31,
+      "pad_points": 3
+     },
+     "HTXC_P": {
+      "net": "HTXC_P",
+      "length": 27.843,
+      "vias": 2,
+      "layers": {
+       "In6.Cu": 26.619,
+       "F.Cu": 1.225
+      },
+      "out_length": 22.012,
+      "width_out": 0.0903,
+      "width_in": 0.09,
+      "off45_mm": 0.0,
+      "off45": 0,
+      "acute": 0,
+      "staircases": 0,
+      "hairpins": 0,
+      "teeth": 0,
+      "meander_mm": 0.0,
+      "meander_groups": 0,
+      "meander_bumps": 0,
+      "meander_in_field_mm": 0.0,
+      "width_jumps": 0,
+      "detour": 1.127,
+      "min_route": 24.697,
+      "bends_per_10mm": 3.63,
+      "pad_points": 3
+     }
+    },
+    "pairs": [
+     {
+      "p": "HTX0_P",
+      "n": "HTX0_N",
+      "skew_mm": 0.094,
+      "layers_p": [
+       "F.Cu",
+       "In2.Cu"
+      ],
+      "layers_n": [
+       "F.Cu",
+       "In2.Cu"
+      ],
+      "coupled": 0.965
+     },
+     {
+      "p": "HTX1_P",
+      "n": "HTX1_N",
+      "skew_mm": 0.143,
+      "layers_p": [
+       "F.Cu",
+       "In7.Cu"
+      ],
+      "layers_n": [
+       "F.Cu",
+       "In7.Cu"
+      ],
+      "coupled": 0.874
+     },
+     {
+      "p": "HTX2_P",
+      "n": "HTX2_N",
+      "skew_mm": 0.008,
+      "layers_p": [
+       "B.Cu",
+       "F.Cu"
+      ],
+      "layers_n": [
+       "B.Cu",
+       "F.Cu"
+      ],
+      "coupled": 0.893
+     },
+     {
+      "p": "HTXC_P",
+      "n": "HTXC_N",
+      "skew_mm": 0.063,
+      "layers_p": [
+       "F.Cu",
+       "In6.Cu"
+      ],
+      "layers_n": [
+       "F.Cu",
+       "In6.Cu"
+      ],
+      "coupled": 0.94
+     }
+    ],
+    "is_pairs": true,
+    "via_spread": 0,
+    "main_layer": "In2.Cu",
+    "main_layer_share": 0.257,
+    "routed": 8
+   },
+   "USB_DIFF": {
+    "kind": "diff_pairs",
+    "nets": {
+     "USB0_DM": {
+      "net": "USB0_DM",
+      "length": 21.866,
+      "vias": 4,
+      "layers": {
+       "In2.Cu": 18.369,
+       "F.Cu": 3.496
+      },
+      "out_length": 14.57,
+      "width_out": 0.105,
+      "width_in": 0.09,
+      "off45_mm": 0.0,
+      "off45": 0,
+      "acute": 0,
+      "staircases": 0,
+      "hairpins": 0,
+      "teeth": 0,
+      "meander_mm": 0.0,
+      "meander_groups": 0,
+      "meander_bumps": 0,
+      "meander_in_field_mm": 0.0,
+      "width_jumps": 1,
+      "detour": 1.106,
+      "min_route": 19.765,
+      "bends_per_10mm": 8.24,
+      "pad_points": 5
+     },
+     "USB0_DP": {
+      "net": "USB0_DP",
+      "length": 21.742,
+      "vias": 3,
+      "layers": {
+       "In2.Cu": 18.81,
+       "F.Cu": 2.933
+      },
+      "out_length": 14.397,
+      "width_out": 0.105,
+      "width_in": 0.09,
+      "off45_mm": 0.0,
+      "off45": 0,
+      "acute": 0,
+      "staircases": 0,
+      "hairpins": 0,
+      "teeth": 0,
+      "meander_mm": 0.0,
+      "meander_groups": 0,
+      "meander_bumps": 0,
+      "meander_in_field_mm": 0.0,
+      "width_jumps": 1,
+      "detour": 1.144,
+      "min_route": 19.006,
+      "bends_per_10mm": 4.86,
+      "pad_points": 5
+     },
+     "USB1_DM": {
+      "net": "USB1_DM",
+      "length": 21.972,
+      "vias": 4,
+      "layers": {
+       "In3.Cu": 16.222,
+       "F.Cu": 5.75
+      },
+      "out_length": 16.357,
+      "width_out": 0.105,
+      "width_in": 0.09,
+      "off45_mm": 0.0,
+      "off45": 0,
+      "acute": 0,
+      "staircases": 0,
+      "hairpins": 0,
+      "teeth": 0,
+      "meander_mm": 0.0,
+      "meander_groups": 0,
+      "meander_bumps": 0,
+      "meander_in_field_mm": 0.0,
+      "width_jumps": 1,
+      "detour": 1.267,
+      "min_route": 17.34,
+      "bends_per_10mm": 5.5,
+      "pad_points": 5
+     },
+     "USB1_DP": {
+      "net": "USB1_DP",
+      "length": 20.94,
+      "vias": 4,
+      "layers": {
+       "B.Cu": 18.64,
+       "F.Cu": 2.3
+      },
+      "out_length": 19.019,
+      "width_out": 0.105,
+      "width_in": 0.09,
+      "off45_mm": 0.0,
+      "off45": 0,
+      "acute": 0,
+      "staircases": 0,
+      "hairpins": 0,
+      "teeth": 0,
+      "meander_mm": 0.0,
+      "meander_groups": 0,
+      "meander_bumps": 0,
+      "meander_in_field_mm": 0.0,
+      "width_jumps": 1,
+      "detour": 1.091,
+      "min_route": 19.201,
+      "bends_per_10mm": 3.15,
+      "pad_points": 5
+     },
+     "USB2_DM": {
+      "net": "USB2_DM",
+      "length": 25.577,
+      "vias": 3,
+      "layers": {
+       "In2.Cu": 25.117,
+       "F.Cu": 0.46
+      },
+      "out_length": 18.054,
+      "width_out": 0.105,
+      "width_in": 0.09,
+      "off45_mm": 0.0,
+      "off45": 0,
+      "acute": 0,
+      "staircases": 0,
+      "hairpins": 0,
+      "teeth": 0,
+      "meander_mm": 0.0,
+      "meander_groups": 0,
+      "meander_bumps": 0,
+      "meander_in_field_mm": 0.0,
+      "width_jumps": 1,
+      "detour": 1.046,
+      "min_route": 24.451,
+      "bends_per_10mm": 1.66,
+      "pad_points": 3
+     },
+     "USB2_DP": {
+      "net": "USB2_DP",
+      "length": 32.274,
+      "vias": 3,
+      "layers": {
+       "In2.Cu": 32.274
+      },
+      "out_length": 23.74,
+      "width_out": 0.105,
+      "width_in": 0.09,
+      "off45_mm": 0.0,
+      "off45": 0,
+      "acute": 0,
+      "staircases": 0,
+      "hairpins": 0,
+      "teeth": 1,
+      "meander_mm": 0.0,
+      "meander_groups": 0,
+      "meander_bumps": 0,
+      "meander_in_field_mm": 0.0,
+      "width_jumps": 1,
+      "detour": 1.311,
+      "min_route": 24.622,
+      "bends_per_10mm": 2.53,
+      "pad_points": 3
+     },
+     "USB3_DM": {
+      "net": "USB3_DM",
+      "length": 27.652,
+      "vias": 3,
+      "layers": {
+       "In6.Cu": 27.192,
+       "F.Cu": 0.46
+      },
+      "out_length": 19.479,
+      "width_out": 0.105,
+      "width_in": 0.09,
+      "off45_mm": 0.0,
+      "off45": 0,
+      "acute": 0,
+      "staircases": 0,
+      "hairpins": 0,
+      "teeth": 0,
+      "meander_mm": 0.0,
+      "meander_groups": 0,
+      "meander_bumps": 0,
+      "meander_in_field_mm": 0.0,
+      "width_jumps": 1,
+      "detour": 1.066,
+      "min_route": 25.929,
+      "bends_per_10mm": 1.54,
+      "pad_points": 3
+     },
+     "USB3_DP": {
+      "net": "USB3_DP",
+      "length": 33.658,
+      "vias": 3,
+      "layers": {
+       "In6.Cu": 33.658
+      },
+      "out_length": 24.474,
+      "width_out": 0.105,
+      "width_in": 0.09,
+      "off45_mm": 0.0,
+      "off45": 0,
+      "acute": 0,
+      "staircases": 0,
+      "hairpins": 0,
+      "teeth": 0,
+      "meander_mm": 0.0,
+      "meander_groups": 0,
+      "meander_bumps": 0,
+      "meander_in_field_mm": 0.0,
+      "width_jumps": 1,
+      "detour": 1.322,
+      "min_route": 25.453,
+      "bends_per_10mm": 3.27,
+      "pad_points": 3
+     }
+    },
+    "pairs": [
+     {
+      "p": "USB0_DP",
+      "n": "USB0_DM",
+      "skew_mm": 0.124,
+      "layers_p": [
+       "F.Cu",
+       "In2.Cu"
+      ],
+      "layers_n": [
+       "F.Cu",
+       "In2.Cu"
+      ],
+      "coupled": 0.725
+     },
+     {
+      "p": "USB1_DP",
+      "n": "USB1_DM",
+      "skew_mm": 1.032,
+      "layers_p": [
+       "B.Cu",
+       "F.Cu"
+      ],
+      "layers_n": [
+       "F.Cu",
+       "In3.Cu"
+      ],
+      "coupled": 0.061
+     },
+     {
+      "p": "USB2_DP",
+      "n": "USB2_DM",
+      "skew_mm": 6.697,
+      "layers_p": [
+       "In2.Cu"
+      ],
+      "layers_n": [
+       "F.Cu",
+       "In2.Cu"
+      ],
+      "coupled": 0.879
+     },
+     {
+      "p": "USB3_DP",
+      "n": "USB3_DM",
+      "skew_mm": 6.006,
+      "layers_p": [
+       "In6.Cu"
+      ],
+      "layers_n": [
+       "F.Cu",
+       "In6.Cu"
+      ],
+      "coupled": 0.992
+     }
+    ],
+    "is_pairs": true,
+    "via_spread": 1,
+    "main_layer": "In2.Cu",
+    "main_layer_share": 0.46,
+    "routed": 8
+   }
+  },
+  "board": {
+   "segments": 2170,
+   "length": 3987.18,
+   "off45": 6,
+   "off45_mm": 3.47
+  }
+ },
+ "findings": [
+  [
+   "error",
+   "DDR_DQS0_P/DDR_DQS0_N: the halves run side by side for only 0% of their length outside the ball field (at least 50%) (picture: build/rea/routing/DDR_DQS0.png)",
+   "DDR_DQS0",
+   "route the pair together with `rea-hw hs-route`"
+  ],
+  [
+   "warning",
+   "DDR_DQS2_P/DDR_DQS2_N: the halves run side by side for 69% of their length",
+   "DDR_DQS2",
+   ""
+  ],
+  [
+   "error",
+   "DDR_DQS3_N: 4 vias (the group allows 2 for its 2 ends) (picture: build/rea/routing/DDR_DQS3.png)",
+   "DDR_DQS3",
+   "route it on its planned layer from fan-out via to fan-out via, without extra layer changes"
+  ],
+  [
+   "error",
+   "via counts differ by 2 inside the group: every net of a lane takes the same layer changes (picture: build/rea/routing/DDR_DQS3.png)",
+   "DDR_DQS3",
+   "route the lane's nets the same way (same layers, same via count)"
+  ],
+  [
+   "error",
+   "DDR_DQS3_P/DDR_DQS3_N: the halves run on different layers (In2.Cu vs F.Cu,In2.Cu) (picture: build/rea/routing/DDR_DQS3.png)",
+   "DDR_DQS3",
+   "route the pair together: `rea-hw hs-route --nets <P>,<N>` routes both as one pair"
+  ],
+  [
+   "error",
+   "DDR_CA0: 4 vias (the group allows 3 for its 3 ends) (picture: build/rea/routing/DDR_CA.png)",
+   "DDR_CA",
+   "route it on its planned layer from fan-out via to fan-out via, without extra layer changes"
+  ],
+  [
+   "error",
+   "DDR_CA2: 5 vias (the group allows 3 for its 3 ends) (picture: build/rea/routing/DDR_CA.png)",
+   "DDR_CA",
+   "route it on its planned layer from fan-out via to fan-out via, without extra layer changes"
+  ],
+  [
+   "error",
+   "DDR_CA4: 4 vias (the group allows 3 for its 3 ends) (picture: build/rea/routing/DDR_CA.png)",
+   "DDR_CA",
+   "route it on its planned layer from fan-out via to fan-out via, without extra layer changes"
+  ],
+  [
+   "error",
+   "DDR_CA5: 7 vias (the group allows 3 for its 3 ends) (picture: build/rea/routing/DDR_CA.png)",
+   "DDR_CA",
+   "route it on its planned layer from fan-out via to fan-out via, without extra layer changes"
+  ],
+  [
+   "warning",
+   "DDR_CS0: routed length is 1.985x the shortest octilinear path (meanders excluded)",
+   "DDR_CA",
+   ""
+  ],
+  [
+   "error",
+   "DDR_CS0: 4 vias (the group allows 3 for its 3 ends) (picture: build/rea/routing/DDR_CA.png)",
+   "DDR_CA",
+   "route it on its planned layer from fan-out via to fan-out via, without extra layer changes"
+  ],
+  [
+   "warning",
+   "DDR_CS1: routed length is 1.927x the shortest octilinear path (meanders excluded)",
+   "DDR_CA",
+   ""
+  ],
+  [
+   "error",
+   "DDR_CS1: 4 vias (the group allows 3 for its 3 ends) (picture: build/rea/routing/DDR_CA.png)",
+   "DDR_CA",
+   "route it on its planned layer from fan-out via to fan-out via, without extra layer changes"
+  ],
+  [
+   "error",
+   "via counts differ by 4 inside the group: every net of a lane takes the same layer changes (picture: build/rea/routing/DDR_CA.png)",
+   "DDR_CA",
+   "route the lane's nets the same way (same layers, same via count)"
+  ],
+  [
+   "error",
+   "only 48% of the group's copper is on its main layer In7.Cu (a byte lane or bus runs on one layer, apart from its breakout) (picture: build/rea/routing/DDR_CA.png)",
+   "DDR_CA",
+   "rip up the nets that left the layer and route them on it"
+  ],
+  [
+   "error",
+   "DDR_CKE0: 5 vias (the group allows 3 for its 3 ends) (picture: build/rea/routing/DDR_CKE.png)",
+   "DDR_CKE",
+   "route it on its planned layer from fan-out via to fan-out via, without extra layer changes"
+  ],
+  [
+   "error",
+   "DDR_CKE1: 4 vias (the group allows 3 for its 3 ends) (picture: build/rea/routing/DDR_CKE.png)",
+   "DDR_CKE",
+   "route it on its planned layer from fan-out via to fan-out via, without extra layer changes"
+  ],
+  [
+   "warning",
+   "via counts differ by 1 inside the group",
+   "DDR_CKE",
+   ""
+  ],
+  [
+   "error",
+   "DDR_ODT0: the width changes 3 times outside the ball field (neck down once inside it, widen once at its edge) (picture: build/rea/routing/DDR_CTRL.png)",
+   "DDR_CTRL",
+   "re-route it in one width outside the ball field"
+  ],
+  [
+   "error",
+   "DDR_ODT0: 4 vias (the group allows 3 for its 3 ends) (picture: build/rea/routing/DDR_CTRL.png)",
+   "DDR_CTRL",
+   "route it on its planned layer from fan-out via to fan-out via, without extra layer changes"
+  ],
+  [
+   "error",
+   "DDR_ODT1: 4 vias (the group allows 3 for its 3 ends) (picture: build/rea/routing/DDR_CTRL.png)",
+   "DDR_CTRL",
+   "route it on its planned layer from fan-out via to fan-out via, without extra layer changes"
+  ],
+  [
+   "error",
+   "via counts differ by 2 inside the group: every net of a lane takes the same layer changes (picture: build/rea/routing/DDR_CTRL.png)",
+   "DDR_CTRL",
+   "route the lane's nets the same way (same layers, same via count)"
+  ],
+  [
+   "error",
+   "only 41% of the group's copper is on its main layer In6.Cu (a byte lane or bus runs on one layer, apart from its breakout) (picture: build/rea/routing/DDR_CTRL.png)",
+   "DDR_CTRL",
+   "rip up the nets that left the layer and route them on it"
+  ],
+  [
+   "error",
+   "DDR_DQ4: 4 vias (the group allows 2 for its 2 ends) (picture: build/rea/routing/DDR_BYTE0.png)",
+   "DDR_BYTE0",
+   "route it on its planned layer from fan-out via to fan-out via, without extra layer changes"
+  ],
+  [
+   "error",
+   "DDR_DQ5: 4 vias (the group allows 2 for its 2 ends) (picture: build/rea/routing/DDR_BYTE0.png)",
+   "DDR_BYTE0",
+   "route it on its planned layer from fan-out via to fan-out via, without extra layer changes"
+  ],
+  [
+   "error",
+   "via counts differ by 2 inside the group: every net of a lane takes the same layer changes (picture: build/rea/routing/DDR_BYTE0.png)",
+   "DDR_BYTE0",
+   "route the lane's nets the same way (same layers, same via count)"
+  ],
+  [
+   "warning",
+   "DDR_DQ12: routed length is 2.463x the shortest octilinear path (meanders excluded)",
+   "DDR_BYTE1",
+   ""
+  ],
+  [
+   "warning",
+   "DDR_DQ15: routed length is 1.611x the shortest octilinear path (meanders excluded)",
+   "DDR_BYTE1",
+   ""
+  ],
+  [
+   "error",
+   "DDR_DQ17: 4 vias (the group allows 2 for its 2 ends) (picture: build/rea/routing/DDR_BYTE2.png)",
+   "DDR_BYTE2",
+   "route it on its planned layer from fan-out via to fan-out via, without extra layer changes"
+  ],
+  [
+   "warning",
+   "DDR_DQ18: routed length is 1.715x the shortest octilinear path (meanders excluded)",
+   "DDR_BYTE2",
+   ""
+  ],
+  [
+   "error",
+   "DDR_DQ18: 4 vias (the group allows 2 for its 2 ends) (picture: build/rea/routing/DDR_BYTE2.png)",
+   "DDR_BYTE2",
+   "route it on its planned layer from fan-out via to fan-out via, without extra layer changes"
+  ],
+  [
+   "error",
+   "DDR_DQ19: 4 vias (the group allows 2 for its 2 ends) (picture: build/rea/routing/DDR_BYTE2.png)",
+   "DDR_BYTE2",
+   "route it on its planned layer from fan-out via to fan-out via, without extra layer changes"
+  ],
+  [
+   "error",
+   "DDR_DQ21: 4 vias (the group allows 2 for its 2 ends) (picture: build/rea/routing/DDR_BYTE2.png)",
+   "DDR_BYTE2",
+   "route it on its planned layer from fan-out via to fan-out via, without extra layer changes"
+  ],
+  [
+   "warning",
+   "DDR_DQ22: routed length is 1.735x the shortest octilinear path (meanders excluded)",
+   "DDR_BYTE2",
+   ""
+  ],
+  [
+   "error",
+   "DDR_DQ23: 4 vias (the group allows 2 for its 2 ends) (picture: build/rea/routing/DDR_BYTE2.png)",
+   "DDR_BYTE2",
+   "route it on its planned layer from fan-out via to fan-out via, without extra layer changes"
+  ],
+  [
+   "error",
+   "via counts differ by 2 inside the group: every net of a lane takes the same layer changes (picture: build/rea/routing/DDR_BYTE2.png)",
+   "DDR_BYTE2",
+   "route the lane's nets the same way (same layers, same via count)"
+  ],
+  [
+   "error",
+   "DDR_DQ24: 3 vias (the group allows 2 for its 2 ends) (picture: build/rea/routing/DDR_BYTE3.png)",
+   "DDR_BYTE3",
+   "route it on its planned layer from fan-out via to fan-out via, without extra layer changes"
+  ],
+  [
+   "warning",
+   "DDR_DQ30: routed length is 2.077x the shortest octilinear path (meanders excluded)",
+   "DDR_BYTE3",
+   ""
+  ],
+  [
+   "warning",
+   "via counts differ by 1 inside the group",
+   "DDR_BYTE3",
+   ""
+  ],
+  [
+   "error",
+   "only 68% of the group's copper is on its main layer In2.Cu (a byte lane or bus runs on one layer, apart from its breakout) (picture: build/rea/routing/DDR_BYTE3.png)",
+   "DDR_BYTE3",
+   "rip up the nets that left the layer and route them on it"
+  ],
+  [
+   "error",
+   "HTX2_P: 0.5 mm in 1 segments at angles other than 0/45/90 degrees (picture: build/rea/routing/HDMI_TMDS.png)",
+   "HDMI_TMDS",
+   "re-route it with `rea-hw hs-route` (octilinear; arcs are fine) or straighten the run"
+  ],
+  [
+   "error",
+   "USB2_DP: 1 isolated tall bumps (a single U-turn taller than 15 W acts as a stub) (picture: build/rea/routing/USB_DIFF.png)",
+   "USB_DIFF",
+   "tune with a serpentine of several small bumps in the lane's tuning zone (`length-tune` skill), not one tall tooth"
+  ],
+  [
+   "warning",
+   "via counts differ by 1 inside the group",
+   "USB_DIFF",
+   ""
+  ],
+  [
+   "error",
+   "USB1_DP/USB1_DM: the halves run on different layers (B.Cu,F.Cu vs F.Cu,In3.Cu) (picture: build/rea/routing/USB_DIFF.png)",
+   "USB_DIFF",
+   "route the pair together: `rea-hw hs-route --nets <P>,<N>` routes both as one pair"
+  ],
+  [
+   "error",
+   "USB1_DP/USB1_DM: the halves run side by side for only 6% of their length outside the ball field (at least 50%) (picture: build/rea/routing/USB_DIFF.png)",
+   "USB_DIFF",
+   "route the pair together with `rea-hw hs-route`"
+  ],
+  [
+   "error",
+   "USB2_DP/USB2_DM: the halves run on different layers (In2.Cu vs F.Cu,In2.Cu) (picture: build/rea/routing/USB_DIFF.png)",
+   "USB_DIFF",
+   "route the pair together: `rea-hw hs-route --nets <P>,<N>` routes both as one pair"
+  ],
+  [
+   "error",
+   "USB3_DP/USB3_DM: the halves run on different layers (In6.Cu vs F.Cu,In6.Cu) (picture: build/rea/routing/USB_DIFF.png)",
+   "USB_DIFF",
+   "route the pair together: `rea-hw hs-route --nets <P>,<N>` routes both as one pair"
+  ]
+ ]
+}

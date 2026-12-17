@@ -448,7 +448,7 @@
 (symbol (lib_id "Device:R") (at 53.34 285.75 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (fields_autoplaced no) (uuid "477769ae-f4c1-529b-ad02-acf9adbeb63b")
 (property "Reference" "RP3" (at 55.88 284.48 0) (effects (font (size 1.05 1.05)) (justify left)))
 (property "Value" "200k" (at 55.88 287.02 0) (effects (font (size 1.05 1.05)) (justify left)))
-(property "Footprint" "lcsc:R_0201_0603Metric" (at 53.34 285.75 0) (effects (font (size 1.05 1.05)) hide))
+(property "Footprint" "lcsc:R_0201_EasyEDA" (at 53.34 285.75 0) (effects (font (size 1.05 1.05)) hide))
 (property "Datasheet" "https://www.lcsc.com/product-detail/C138163.html" (at 53.34 285.75 0) (effects (font (size 1.05 1.05)) hide))
 (property "Description" "" (at 53.34 285.75 0) (effects (font (size 1.05 1.05)) hide))
 (property "MPN" "RC0201FR-07200KL" (at 53.34 285.75 0) (effects (font (size 1.05 1.05)) hide))

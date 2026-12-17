@@ -4,11 +4,31 @@
 
 The working design keeps the 65 × 30 mm outline, existing external ports, ten copper layers and first-order HDI process. It trades 5 GHz for a top-side 2.4 GHz radio with Bluetooth and an onboard antenna. All 195 prospective component placements are on top. TP1 is bare underneath. A smaller radio removes the need to mate a cable beside J1. See the [original Zero W comparison](../assembly-stock/README.md) for the different antenna technology.
 
-The [USB-C host controller](USB-HOST.md) connects both CC lines and retains the 0.83 A switch. The current-setting resistor is connected. The protected input reaches U4. The switched output reaches both TYPEC2 contacts. The [spacing report](spacing.json) flags 39 pairs including three around U7.
+The [USB-C host controller](USB-HOST.md) connects both CC lines and retains the 0.83 A switch. The current-setting resistor is connected. The protected input reaches U4. The switched output reaches both TYPEC2 contacts. The [spacing report](spacing.json) flags 41 pairs across 160 screened packages. Another 35 need manual classification.
+
+## Clean KiCad checkpoint · 18 December
+
+Against the [zero-open checkpoint](https://github.com/CopperPilot/tau-zero-rpi-clone/pull/67), warnings fall from 99 to zero. [ERC](checks/tauerc.json), [saved DRC](checks/tausaved.json), [refill DRC](checks/taurefill.json) and schematic parity pass in KiCad 10.0.4. No DRC exclusions were added. The project already ignores footprint filter mismatch. The 327 pad-net groupings are unchanged.
+
+![Mating areas](matview.png)
+
+[REA v213](https://github.com/CopperPilot/rea-hardware/pull/78) puts the five connector exclusion polygons at their installed positions. Correcting the library coordinates alone left the board polygons at the drawing origin. The actual keepouts exposed RE1, RE2 and RP3. Moving those parts and CP11 clears all three. The 200 kΩ RP3 now uses the existing EasyEDA 0201 pattern. C138163 data gives 0.303 × 0.324 mm lands on 0.48 mm centers, within 0.004 mm of this pattern. Restored library pad orientations on C41 and eight protection devices. RP3 to U7 spacing improves from 0.128 to 0.245 mm, CP11 to U6 drops from 0.275 to 0.128 mm, and RE1 and RE2 each sit 0.713 mm from U6. All four are below the 1 mm recommendation. The process is unchanged.
+
+![HDMI launch](tnview.png)
+
+Snapping every endpoint directly caused four clearance errors. Moving selected bends, centering endpoints and removing redundant USB stubs clears 85 warnings. Retuning the existing HDMI features reduces lane 0 and 1 modeled skew from 0.716 and 0.396 ps to below 0.001 ps each. Modeled impedance is 98.1 and 99.0 Ω. DQS2 rises from 0.010 to 0.062 ps, DQS3 falls from 0.297 to 0.244 ps. [Reference changes](centering-gaps.txt) are in mm. The [routing screen](checks/routing.json) still reports 36 errors and 11 warnings. The AM62x screen has 36 findings. Neither establishes H616 timing.
+
+### Manufacturing rehearsal only
+
+The local rehearsal used the probe on this commit. All 17 Gerbers, three Excellon files and job metadata matched an independent saved-board export after stripping generation times. Direct hole checks matched 302 front-to-In1 microvias, 802 plated through holes, 12 plated slots and 10 nonplated holes. The 72 BOM lines contain 71 codes because C106224 spans two patterns. Every placement matches the KiCad position export including side, coordinates and rotation modulo 360°. JLCPCB library orientation and assembly acceptance still require review.
+
+The [18 December stock snapshot](provisional.csv) covers 975 components before attrition. Both sites met nominal quantities. ANT1 has 88 at JLCPCB and nine at LCSC. U60 has 32 at each. First-tier parts total $248.49 across five boards. This excludes setup, boards, assembly, attrition, shipping, tax and any HDI premium. No quote or order. The old $704 estimate used another design.
+
+The restored STEP set includes U7 and U61. Both USB-C models retain the [documented peg alignment correction](../top-only/README.md). REA flags their difference from the download. Recheck mechanical fit, header and plug access, DDR control length spread (20.08 mm against a 15 mm screen), USB1 pair geometry, decoupling and RF before release. The historical routing plan and locked project contract include obsolete radio assumptions. Measurements below are prior experiments.
 
 ## HDMI hot-plug at G18
 
-On the [one-open board](https://github.com/CopperPilot/tau-zero-rpi-clone/pull/66), audio L occupied the only practical exit. Moving audio to a laser and a through via between the SoC and PMIC interrupts frees its previous site. Matched bends add 0.133 mm on each HDMI clock leg, retaining 0.445 ps modeled skew, 98.3 Ω, 97.9% coupling and full projected coverage. PMIC IRQ grows by 0.132 mm. HHPD rises from 27.932 to 65.564 mm and six vias.
+On the [one-open board](https://github.com/CopperPilot/tau-zero-rpi-clone/pull/66), audio L occupied the only practical exit. Moving audio to a laser and a through via between the SoC and PMIC interrupts frees its previous site. Matched bends add 0.133 mm on each HDMI clock leg, retaining 0.445 ps modeled skew, 98.3 Ω, 97.9% projected coverage and 100% coupling by the pair proximity screen. PMIC IRQ grows by 0.132 mm. HHPD rises from 27.932 to 65.564 mm and six vias.
 
 ![HDMI detect escape](hzview.png)
 
