@@ -1,10 +1,20 @@
 # Top-side radio and LPDDR4 routing experiment · 17 December 2026
 
-**Fabrication hold.** The [KiCad probe](probe/) has 14 unconnected items. The experimental schematic and board agree on connectivity. Electrical validation, part qualification and routing remain incomplete. Do not generate a BOM or assembly files from it. The published hardware and fabrication files are unchanged.
+**Fabrication hold.** The [KiCad probe](probe/) has 13 unconnected items. The experimental schematic and board agree on connectivity. Electrical validation, part qualification and routing remain incomplete. Do not generate a BOM or assembly files from it. The published hardware and fabrication files are unchanged.
 
 The working design keeps the 65 × 30 mm outline, existing external ports, ten copper layers and first-order HDI process. It trades 5 GHz for a top-side 2.4 GHz radio with Bluetooth and an onboard antenna. All 195 prospective component placements are on top. TP1 is bare underneath. A smaller radio removes the need to mate a cable beside J1. See the [original Zero W comparison](../assembly-stock/README.md) for the different antenna technology.
 
 The [USB-C host controller](USB-HOST.md) connects both CC lines and retains the 0.83 A switch. The current-setting resistor is connected. The protected input reaches U4. The switched output reaches both TYPEC2 contacts. The [spacing report](spacing.json) flags 37 pairs including three around U7.
+
+## Audio reference connectivity trial
+
+The [CEC board](https://github.com/CopperPilot/tau-zero-rpi-clone/pull/56) left U1.C17 behind USB2, GPIO PH4 and the I/O rail. Two CS11 orientations near the PMIC at (131.49, 104.42) failed to route. The first northern trial missed drill clearance by 0.003 mm. Bringing the laser 0.005 mm closer to C17 leaves just 0.002 mm above the 0.20 mm rule. This needs fabrication review.
+
+![C17 route and USB2 pair](acview.png)
+
+CS11 is at (145.26, 94.23). Only AC_VRA1 changes pad grouping. **Connectivity trial only.** Four through vias and a laser connect this 1 µF capacitor over 23.69 mm. The shorter 23.42 mm variant used In2 near the USB corridor. The chosen trial keeps that segment on In3. Rework the long bypass path before release. Neither capacitance at bias nor analog noise is verified.
+
+The local projected USB0 and USB2 trace widths remain over ground. USB2 D+ still has 0.0536 mm centerline margin. Projected gaps increase from 1.12 to 3.27 mm on I2C1 SCL In2 and 2.43 to 3.87 mm on UART5 RX top. ERC and parity are clean. Saved and refilled KiCad checks report 14 → 13 opens, zero other errors and 99 warnings. There are 3,551 tracks, 1,030 vias, 36 DDR findings and 37 spacing flags. No parts or process change. No quote.
 
 ## HDMI CEC
 
