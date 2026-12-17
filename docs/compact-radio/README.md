@@ -1,10 +1,24 @@
 # Top-side radio and LPDDR4 routing experiment · 17 December 2026
 
-**Fabrication hold.** The [KiCad probe](probe/) has 135 unconnected items. The experimental schematic and board agree on connectivity. Electrical validation, part qualification and routing remain incomplete. Do not generate a BOM or assembly files from it. The published hardware and fabrication files are unchanged.
+**Fabrication hold.** The [KiCad probe](probe/) has 109 unconnected items. The experimental schematic and board agree on connectivity. Electrical validation, part qualification and routing remain incomplete. Do not generate a BOM or assembly files from it. The published hardware and fabrication files are unchanged.
 
 The working design keeps the 65 × 30 mm outline, existing external ports, ten copper layers and first-order HDI process. It trades 5 GHz for a top-side 2.4 GHz radio with Bluetooth and an onboard antenna. All 195 prospective component placements are on top. TP1 is bare underneath. A smaller radio removes the need to mate a cable beside J1. See the [original Zero W comparison](../assembly-stock/README.md) for the different antenna technology.
 
 The [USB-C host controller](USB-HOST.md) connects both CC lines and retains the 0.83 A switch. The current-setting resistor is connected. Input and output distribution remain open. The [spacing report](spacing.json) flags 29 pairs and does not classify U7.
+
+## Main 3.3 V distribution
+
+![3.3 V before and after distribution](rail3pic.png)
+
+From [the switch checkpoint](https://github.com/CopperPilot/tau-zero-rpi-clone/pull/32), only +3V3 changed pad groups. Opens fell from 30 to four on this rail and from 135 to 109 overall. U60.F7, CS15.1, ED10.5 and R20.1 remain isolated. U3 feedback is still open. The separate +3V3_VCC_IO net remains unfinished.
+
+The first 0.18 mm pass reached 112 opens but added 46 warnings. Re-centering removed 41. Two redundant drills in plated DP40 holes accounted for four warnings and an unused via at Q2 for one. Reusing the header holes and connecting Q2 directly on top removed all five. Two 0.12 mm resistor branches reached 109. The new feed starts at L2 rather than at the CC pull-up. The wider sections use 0.21 to 0.45 mm copper.
+
+![Northern radio supply compared with the southern path](north3.png)
+
+The southern path alone takes 117.22 mm between the L2 and U60.B7 escape vias. A 0.45 mm northern trial found no single transition in the search window. A 0.35 mm path on In2 and In3 via x 146.27, y 94.97 makes that connection in 33.36 mm. The south path remains in parallel. Using 0.01724 Ω mm²/m and 15.2 µm inner or 35 µm outer copper, summing length divided by section gives roughly 0.535 Ω south and 0.108 Ω north individually. This excludes via barrels, temperature, plane effects and simultaneous loads. Verify distribution, regulator stability and voltage drop before release.
+
+The resulting 236.14 mm network brings the board to 2,577 tracks and 867 vias, up 21 through vias of the existing size. No foreign-net laser hole gap below 0.24 mm was found in the via screen. Projected reference gaps did not increase on other nets. USB, HDMI and DDR clock and strobe model skews stayed unchanged. Both KiCad checks retain 98 warnings, with zero other errors. ERC and parity pass. The DDR benchmark still fails with 36 findings. No part, stack, assembly or quoted price change.
 
 ## USB host switch
 
@@ -215,7 +229,7 @@ Verify from this directory with KiCad 10.0.4 and its Python bindings.
     kicad-cli pcb drc --schematic-parity --format json --refill-zones -o /tmp/refill.json probe/tau-zero-rpi-clone.kicad_pcb
     /usr/bin/python3 -c "import pcbnew as k; b=k.LoadBoard('probe/tau-zero-rpi-clone.kicad_pcb'); print(b.GetConnectivity().GetUnconnectedCount(False))"
 
-Both reports now have 135 opens, 98 warnings and zero other errors. For earlier dense probes the CLI stopped at 499 listed opens. [REA v199](https://github.com/CopperPilot/rea-hardware/pull/64) uses KiCad connectivity to recover the full count.
+Both reports now have 109 opens, 98 warnings and zero other errors. For earlier dense probes the CLI stopped at 499 listed opens. [REA v199](https://github.com/CopperPilot/rea-hardware/pull/64) uses KiCad connectivity to recover the full count.
 
 ## Supply and electrical limits
 
