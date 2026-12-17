@@ -131,3 +131,64 @@ These checks now run on every board CopperPilot designs (rea-hardware v184 and v
   beside each pad, and capacitor coverage for every BGA power rail.
 - **Courtyards:** footprints whose pads extend outside their courtyard are reported (36 LCSC footprints on this board).
 - **Cost:** boards with blind, buried or micro vias are quoted as HDI.
+
+## 17 December 2026 · Ethernet branches and overlapping drills
+
+**Do not fabricate.** The experimental whole board has 32 unconnected items. The published files
+in `fab/` correspond to a separate, earlier layout. The [placement comparison](docs/routing-v189/moves.csv)
+shows 42 changed positions, including eight rotations. All 176 published BOM references match the
+published placement list, with no side changes in the experiment. Feeder orientation still needs review.
+
+### Whole board
+
+[REA v189](https://github.com/CopperPilot/rea-hardware/pull/54) joins the back-side ED16.2 land
+to front-side J1.9 with a 0.38/0.15 mm filled and capped through via and 0.89 mm of straight
+0.10 mm copper. RX+ still needs U1.B20. Existing tracks stay fixed. Trying the same geometry at
+ED16.4 shorts TX+, LINEOUTL and AP_WAKE_BT and misses WL_REG_ON clearance. That edit was discarded.
+
+![RX branch before and after](docs/routing-v189/rx-final.png)
+
+| KiCad 10.0.4, saved and refilled | Opens | Errors | Warnings | Hole spacing warnings |
+| --- | ---: | ---: | ---: | ---: |
+| v187 | 33 | 0 | 393 | 5 |
+| RX branch | 32 | 0 | 393 | 5 |
+| Consolidate four redundant power vias | 32 | 0 | 386 | 0 |
+
+The retained holes are at (128.675, 99.4), (141.4, 100.715) and (145.205, 105.9) mm.
+The other choice of sites left two extra dangling traces. Check rail current capacity before
+accepting the reduced via count. No new drill spans. The 65 × 30 mm ten-layer board retains
+the first-order HDI process. The change in supplier price is unknown.
+
+![Drill clusters before and after](docs/routing-v189/drills.png)
+
+Three negotiated trials kept HDMI, USB, Ethernet and DDR fixed. None improved the verified board.
+Both PCM signals need room at TYPEC1_VBUS and WL_SDIO_D1. The UART and wake trial and the four
+expansion signals also failed to converge. The 95 second search target was exceeded inside rounds.
+The electrical checks still report 17 DDR, four high-speed, 40 geometry and 17 decoupling errors.
+The routing plan has 51 errors. ERC has one XS1 library mismatch warning and zero errors.
+The TI timing benchmark does not validate H616 package timing or signal integrity.
+
+### Separate early routing experiment
+
+The prior 346-open checkpoint had two TX+ drills only 0.071 mm apart. Removing the duplicate
+at (119.22, 104.70) leaves the existing via at (119.27, 104.75). A 0.25/0.15 mm through via
+at (119.23, 104.20) now joins ED16.4 to existing TX− copper. Both TX nets connect. KiCad
+reports 345 opens and zero errors saved and refilled. This result cannot be added to the whole-board gain.
+
+![TX branches before and after](docs/routing-v189/tx-early.png)
+
+TX+ and TX− track totals remain 25.016 and 28.334 mm, a 3.318 mm difference including branches.
+Via counts change from 3/2 to 2/3. The prototype sampled 95% of TX+ points within a 1 mm gap
+of TX− on shared layers, with median gap 0.185 mm and standard deviation 0.114 mm.
+That loose proximity test does not prove coupling. At 0.09 mm width and that median gap,
+the stack model estimates 104.4 Ω on F.Cu and 97.9 Ω on In2.Cu. Actual skew and continuity
+over filled references remain unverified.
+
+### Sourcing snapshot for five boards
+
+The [17 December inventory comparison](docs/routing-v189/inventory.csv) records separate JLCPCB and
+LCSC responses. JLCPCB had sufficient catalog quantities on 59/59 lines, before attrition.
+Direct LCSC confirmed quantity on 56/59. C25077 showed zero for ten needed. C98348 and C98350
+returned no product detail. Stock is not reserved. JLCPCB quantity breaks yield $248.14 in parts
+before attrition. The [original $704.07 estimate](fab/QUOTE.md) includes $248.59 for parts,
+$228.78 assumed PCB cost, $204.20 assembly and $22.50 shipping. No supplier quote has been received.
