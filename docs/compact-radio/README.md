@@ -4,6 +4,16 @@
 
 The working design keeps the 65 × 30 mm outline, existing external ports, ten copper layers and first-order HDI process. It trades 5 GHz for a top-side 2.4 GHz radio with Bluetooth and an onboard antenna. All 194 prospective component placements are on top. TP1 is bare underneath. A smaller radio removes the need to mate a cable beside J1. See the [original Zero W comparison](../assembly-stock/README.md) for the different antenna technology.
 
+## Assembly clearance at U6
+
+![USB connector mounting pads and eFuse lands before and after the spacing revision](slot.png)
+
+[The previous board](https://github.com/CopperPilot/tau-zero-rpi-clone/pull/22) had 0.150 to 0.210 mm clearance from U6 to the four resistors. The nominal 0201 lands were too long to place two horizontal rows in the 2.33 mm slot. The EasyEDA R0201 entries for [C327390](https://easyeda.com/api/products/C327390/components?version=6.4.19.5), [C166360](https://easyeda.com/api/products/C166360/components?version=6.4.19.5) and [C106224](https://easyeda.com/api/products/C106224/components?version=6.4.19.5) share 0.303 × 0.324 mm pads on 0.483 mm centers. The local footprint uses these lands and matching paste apertures. Moving U6 up 0.275 mm and turning the resistors gives 1.018 to 1.023 mm clearance with both USB connectors fixed.
+
+OVLO shrank from 4.50 to 4.05 mm. ILIM grew from 1.87 to 2.33 mm and EN from 0.97 to 1.59 mm. All three nets remain complete. The board has 2,106 segments and 826 vias. Check the narrow spacing margin, 0.378 mm land to board edge, via filling and stencil with JLCPCB. No BOM, layer or process change.
+
+[REA v207](https://github.com/CopperPilot/rea-hardware/pull/72) flags 34 pairs, down from 38, against [JLCPCB's recommendations](https://jlcpcb.com/help/article/minimum-spacing-for-smd-components). The [full report](spacing.json) covers 159 classified footprints and lists 35 unclassified including TP1. U3 to Q2 and U3 to U4 each measure 0.115 mm against 0.4 mm. This is an incomplete assembly screen. The USB shells and other unclassified parts still need separate mechanical review.
+
 ## Regulator feedback
 
 ![PMIC feedback before and after offset escapes beside USB2](feedback.png)
@@ -127,7 +137,7 @@ Verify from this directory with KiCad 10.0.4 and its Python bindings.
     kicad-cli pcb drc --schematic-parity --format json --refill-zones -o /tmp/refill.json probe/tau-zero-rpi-clone.kicad_pcb
     /usr/bin/python3 -c "import pcbnew as k; b=k.LoadBoard('probe/tau-zero-rpi-clone.kicad_pcb'); print(b.GetConnectivity().GetUnconnectedCount(False))"
 
-Both reports now have 201 opens, 378 warnings and zero other errors. For earlier dense probes the CLI stopped at 499 listed opens. [REA v199](https://github.com/CopperPilot/rea-hardware/pull/64) uses KiCad connectivity to recover the full count.
+Both reports now have 201 opens, 375 warnings and zero other errors. For earlier dense probes the CLI stopped at 499 listed opens. [REA v199](https://github.com/CopperPilot/rea-hardware/pull/64) uses KiCad connectivity to recover the full count.
 
 ## Supply and electrical limits
 
