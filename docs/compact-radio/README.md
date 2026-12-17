@@ -1,10 +1,31 @@
 # Top-side radio and LPDDR4 routing experiment · 17 December 2026
 
-**Fabrication hold.** The [KiCad probe](probe/) has 240 unconnected items. The experimental schematic and board agree on connectivity. Electrical validation, part qualification and routing remain incomplete. Do not generate a BOM or assembly files from it. The published hardware and fabrication files are unchanged.
+**Fabrication hold.** The [KiCad probe](probe/) has 232 unconnected items. The experimental schematic and board agree on connectivity. Electrical validation, part qualification and routing remain incomplete. Do not generate a BOM or assembly files from it. The published hardware and fabrication files are unchanged.
 
 The working design keeps the 65 × 30 mm outline, existing external ports, ten copper layers and first-order HDI process. It trades 5 GHz for a top-side 2.4 GHz radio with Bluetooth and an onboard antenna. All 193 prospective component placements are on top. TP1 is bare underneath. A smaller radio removes the need to mate a cable beside J1. See the [original Zero W comparison](../assembly-stock/README.md) for the different antenna technology.
 
-## Synchronized compact design
+## DDR escape and clock revision
+
+[The prior design](https://github.com/CopperPilot/tau-zero-rpi-clone/pull/17) had 240 opens. The U3 enable and U6 feedback trials closed four gaps. Their provisional routes are 27.31 and 54.42 mm long. The U6 output to F1 is a 23.3 mm, 0.09 mm wide route across three layers. These lengths and the supply cross section require a placement and power redesign before fabrication.
+
+![Four open DDR nets before and after local routing](links.png)
+
+The general grid closed none of four signals. A 0.65 mm via pitch leaves just 10 µm of trace-center freedom with 0.15 mm drills, 0.20 mm hole clearance and a 0.09 mm line. [REA v205](https://github.com/CopperPilot/rea-hardware/pull/70) closed all four with no new vias. In the first solution DQ10 lagged DQS1 by 23.54 ps. Putting DQ10 first on In2 and DM1 on the bottom reduced the worst absolute offset of the four to 14.19 ps. All placements remain on top.
+
+| Net | Layer | Offset to mean DQS (ps) | Projected ground |
+| --- | --- | ---: | ---: |
+| DQ3 | In7 | −9.64 | 96.3% |
+| DQ10 | In2 | +9.64 | 94.9% |
+| DQ11 | Bottom | +14.19 | 94.9% |
+| DM1 | Bottom | +13.97 | 95.1% |
+
+![Clock topology at the two loads](loads.png)
+
+[REA v206](https://github.com/CopperPilot/rea-hardware/pull/71) recognizes the [actual Hynix MPN](https://www.lcsc.com/product-detail/C2912103.html). The previous total copper estimate of 22.35 ps hid opposite branch order at UD1. Each conductor now visits the J row first. Both use the same In8 ground reference from In7 to the bottom. One 45° detour adds 0.464 mm on CK_P. The isolated 0.09 mm wide bottom pair section has a 0.11 mm edge gap and an estimated 96.3 Ω. Projected ground coverage is 96.9% for the In7 trunk but only 84.3% on the bottom arm including via clearances. The whole-pair gap standard deviation rose from 0.068 to 0.146 mm. The In3 alternative matched the delay equally well but changed ground reference.
+
+Both load mismatches are below 0.005 ps in the board model. This does not establish real timing accuracy. The AM62x benchmark dropped from 49 errors to 47 with one warning. H616 package delays, via discontinuities, return paths and crosstalk remain unverified. The saved project has 2,087 segments and 805 vias using the original via sizes, with no supplier quote or process change.
+
+## Previous schematic synchronization trial
 
 ![Routing comparison](compact.png)
 
@@ -70,7 +91,7 @@ Verify from this directory with KiCad 10.0.4 and its Python bindings.
     kicad-cli pcb drc --schematic-parity --format json --refill-zones -o /tmp/refill.json probe/tau-zero-rpi-clone.kicad_pcb
     /usr/bin/python3 -c "import pcbnew as k; b=k.LoadBoard('probe/tau-zero-rpi-clone.kicad_pcb'); print(b.GetConnectivity().GetUnconnectedCount(False))"
 
-Both reports now have 240 opens, 389 warnings and zero other errors. For earlier dense probes the CLI stopped at 499 listed opens. [REA v199](https://github.com/CopperPilot/rea-hardware/pull/64) uses KiCad connectivity to recover the full count.
+Both reports now have 232 opens, 381 warnings and zero other errors. For earlier dense probes the CLI stopped at 499 listed opens. [REA v199](https://github.com/CopperPilot/rea-hardware/pull/64) uses KiCad connectivity to recover the full count.
 
 ## Supply and electrical limits
 
