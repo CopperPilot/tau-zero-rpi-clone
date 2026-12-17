@@ -1,8 +1,20 @@
 # Top-side radio and LPDDR4 routing experiment · 17 December 2026
 
-**Fabrication hold.** The [KiCad probe](probe/) has 201 unconnected items. The experimental schematic and board agree on connectivity. Electrical validation, part qualification and routing remain incomplete. Do not generate a BOM or assembly files from it. The published hardware and fabrication files are unchanged.
+**Fabrication hold.** The [KiCad probe](probe/) has 200 unconnected items. The experimental schematic and board agree on connectivity. Electrical validation, part qualification and routing remain incomplete. Do not generate a BOM or assembly files from it. The published hardware and fabrication files are unchanged.
 
 The working design keeps the 65 × 30 mm outline, existing external ports, ten copper layers and first-order HDI process. It trades 5 GHz for a top-side 2.4 GHz radio with Bluetooth and an onboard antenna. All 194 prospective component placements are on top. TP1 is bare underneath. A smaller radio removes the need to mate a cable beside J1. See the [original Zero W comparison](../assembly-stock/README.md) for the different antenna technology.
+
+## Regulator placement and silkscreen
+
+![U3 enable and switch routing before and after swapping U3 and U4](sw.png)
+
+On [the previous board](https://github.com/CopperPilot/tau-zero-rpi-clone/pull/23), U4 separated U3 from L2. The first swap shorted U4 to DDR_CA5. Shifting L2 up 0.285 mm shorted it to USB1_DM. L2 stays fixed. The accepted swap and rotation connect U3 pin 3 to L2 on top using a 1.555 mm × 0.55 mm trace. Moving R39 and R46 reduces enable copper from 27.31 to 2.50 mm and removes four vias. USB1_VBUS_EN grew from 62.53 to 62.71 mm. U3 input, output distribution and feedback remain open. The DDR benchmark still fails with 50 findings.
+
+The [spacing report](spacing.json) now flags 30 pairs, down from 34. U3 to U4 and Q2 to U4 measure 0.133 and 0.174 mm against 0.4 mm. Both SOT-23-5 switches are nominally 3.0 mm wide in a 4.929 mm gap between the SoC and memory. Meeting the 1 mm recommendation on both sides will require a placement or part change.
+
+![Silkscreen around the switcher before and after moving conflicting marks](silk.png)
+
+The placement added four warnings overall. Moving conflicting outline graphics to F.Fab in the probe and local libraries, moving three references to F.Fab and adding seven board-level orientation dots cleared all 136 silk warnings. Recheck orientation marks if parts move. Use the assembly drawing for dense locations such as ED5. No DRC setting changed. The remaining 243 warnings cover 199 off-center track connections, 28 dangling vias, 14 footprint mismatches and two dangling tracks. The board has 2,095 segments and 822 vias. BOM and process are unchanged.
 
 ## Assembly clearance at U6
 
@@ -12,7 +24,7 @@ The working design keeps the 65 × 30 mm outline, existing external ports, ten c
 
 OVLO shrank from 4.50 to 4.05 mm. ILIM grew from 1.87 to 2.33 mm and EN from 0.97 to 1.59 mm. All three nets remain complete. The board has 2,106 segments and 826 vias. Check the narrow spacing margin, 0.378 mm land to board edge, via filling and stencil with JLCPCB. No BOM, layer or process change.
 
-[REA v207](https://github.com/CopperPilot/rea-hardware/pull/72) flags 34 pairs, down from 38, against [JLCPCB's recommendations](https://jlcpcb.com/help/article/minimum-spacing-for-smd-components). The [full report](spacing.json) covers 159 classified footprints and lists 35 unclassified including TP1. U3 to Q2 and U3 to U4 each measure 0.115 mm against 0.4 mm. This is an incomplete assembly screen. The USB shells and other unclassified parts still need separate mechanical review.
+[REA v207](https://github.com/CopperPilot/rea-hardware/pull/72) flagged 34 pairs, down from 38, against [JLCPCB's recommendations](https://jlcpcb.com/help/article/minimum-spacing-for-smd-components). The updated [full report](spacing.json) covers 159 classified footprints and lists 35 unclassified including TP1. U3 to Q2 and U3 to U4 each measured 0.115 mm against 0.4 mm. This is an incomplete assembly screen. The USB shells and other unclassified parts still need separate mechanical review.
 
 ## Regulator feedback
 
@@ -137,7 +149,7 @@ Verify from this directory with KiCad 10.0.4 and its Python bindings.
     kicad-cli pcb drc --schematic-parity --format json --refill-zones -o /tmp/refill.json probe/tau-zero-rpi-clone.kicad_pcb
     /usr/bin/python3 -c "import pcbnew as k; b=k.LoadBoard('probe/tau-zero-rpi-clone.kicad_pcb'); print(b.GetConnectivity().GetUnconnectedCount(False))"
 
-Both reports now have 201 opens, 375 warnings and zero other errors. For earlier dense probes the CLI stopped at 499 listed opens. [REA v199](https://github.com/CopperPilot/rea-hardware/pull/64) uses KiCad connectivity to recover the full count.
+Both reports now have 200 opens, 243 warnings and zero other errors. For earlier dense probes the CLI stopped at 499 listed opens. [REA v199](https://github.com/CopperPilot/rea-hardware/pull/64) uses KiCad connectivity to recover the full count.
 
 ## Supply and electrical limits
 

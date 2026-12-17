@@ -70,7 +70,7 @@
 			(width 0.15)
 			(type solid)
 		)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 		(uuid "ff532fd5-575f-4f1b-82ae-36401865a2f1")
 	)
 	(fp_line
@@ -80,7 +80,7 @@
 			(width 0.15)
 			(type solid)
 		)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 		(uuid "0e1a446f-5506-4af0-b46a-1432ad131a7c")
 	)
 	(fp_circle

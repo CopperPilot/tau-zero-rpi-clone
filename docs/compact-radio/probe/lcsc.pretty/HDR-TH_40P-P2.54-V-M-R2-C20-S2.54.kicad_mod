@@ -107,7 +107,7 @@
 			(width 0.2)
 			(type solid)
 		)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 		(uuid "bd53017a-05c1-4f78-8fea-095b08dffc69")
 	)
 	(fp_line
