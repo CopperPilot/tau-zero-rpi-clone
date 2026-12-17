@@ -1,12 +1,24 @@
 # Top-side radio and LPDDR4 routing experiment · 17 December 2026
 
-**Fabrication hold.** The [KiCad probe](probe/) has 168 unconnected items. The experimental schematic and board agree on connectivity. Electrical validation, part qualification and routing remain incomplete. Do not generate a BOM or assembly files from it. The published hardware and fabrication files are unchanged.
+**Fabrication hold.** The [KiCad probe](probe/) has 153 unconnected items. The experimental schematic and board agree on connectivity. Electrical validation, part qualification and routing remain incomplete. Do not generate a BOM or assembly files from it. The published hardware and fabrication files are unchanged.
 
 The working design keeps the 65 × 30 mm outline, existing external ports, ten copper layers and first-order HDI process. It trades 5 GHz for a top-side 2.4 GHz radio with Bluetooth and an onboard antenna. All 194 prospective component placements are on top. TP1 is bare underneath. A smaller radio removes the need to mate a cable beside J1. See the [original Zero W comparison](../assembly-stock/README.md) for the different antenna technology.
 
+## ALDO1 escape and partial 1.8 V distribution
+
+The [previous board](https://github.com/CopperPilot/tau-zero-rpi-clone/pull/27) had 23 isolated +1V8 pads. An In5 pour split the 1.1 V supply and added 1.10 and 1.23 mm of uncovered USB3 DM and DP. An In1 laser escape from U2 pin 15 cost 0.567 mm of USB2 reference on each conductor. Both trials were discarded.
+
+![PMIC via and symmetric Ethernet pair bends](ethpic.png)
+
+Matched bends on B.Cu TX and In7 RX clear a through via in U2 pin 15. Bluetooth UART TX shifts locally, and the CTS via moves 0.006 mm. TX adds 0.087 mm per leg and RX adds 0.108 mm. Modeled skew at J1 stays within 0.01 ps of the preceding values. The estimated differential impedances change from 103.1 to 99.9 Ω and 94.7 to 94.3 Ω. The projected reference stays at 95.6% and coupled fractions stay at 100% and 98%. Both gap standard deviations are unchanged to 0.001 mm. The asymmetric branches to ED16 remain a risk. Other projected coverage loss measures 0.0025 mm on Bluetooth CTS and 0.0039 mm on I²C2 SCL.
+
+![Two boards with equal connectivity and different power routing](powercompare.png)
+
+A shared transition at x 139.13, y 109.15 replaces a 29.315 mm bottom detour. Total +1V8 copper falls from 114.36 to 101.69 mm at 0.12 mm width. This checkpoint has 2,348 segments and 833 vias. All 14 new vias are existing 0.25/0.15 mm through geometry. No process or BOM change. KiCad connects U2 pin 15 to RD6, seven SoC balls and seven other pads. U60 F6, U1 H17, RW1, CS12, CS13, R5 and R6 remain open. Check voltage drop, local decoupling, regulator load and timing before release. Only +1V8 changed pad groups.
+
 ## 1.8 V memory supply
 
-[PR 26](https://github.com/CopperPilot/tau-zero-rpi-clone/pull/26) left eleven separate pads on VDD18_LPDDR. The first two layer sets failed at CD11. A 5 µm escape search joined ten pads, leaving UD1 T4 trapped between PMU_IRQ_N and DDR_CKE1. A local In6 detour on CKE1 cleared the last through via. It adds 0.328 mm and 2.27 ps to each modeled load. The clock and DQS skew results are unchanged. The upstream +1V8 side of RD6 still needs routing.
+[PR 26](https://github.com/CopperPilot/tau-zero-rpi-clone/pull/26) left eleven separate pads on VDD18_LPDDR. The first two layer sets failed at CD11. A 5 µm escape search joined ten pads, leaving UD1 T4 trapped between PMU_IRQ_N and DDR_CKE1. A local In6 detour on CKE1 cleared the last through via. It adds 0.328 mm and 2.27 ps to each modeled load. The clock and DQS skew results are unchanged. The upstream +1V8 side of RD6 was open at this checkpoint.
 
 ![Supply routing from RD6 to CD11, CD12 and all eight DRAM balls](mw32mem.png)
 
@@ -181,7 +193,7 @@ Verify from this directory with KiCad 10.0.4 and its Python bindings.
     kicad-cli pcb drc --schematic-parity --format json --refill-zones -o /tmp/refill.json probe/tau-zero-rpi-clone.kicad_pcb
     /usr/bin/python3 -c "import pcbnew as k; b=k.LoadBoard('probe/tau-zero-rpi-clone.kicad_pcb'); print(b.GetConnectivity().GetUnconnectedCount(False))"
 
-Both reports now have 168 opens, 98 warnings and zero other errors. For earlier dense probes the CLI stopped at 499 listed opens. [REA v199](https://github.com/CopperPilot/rea-hardware/pull/64) uses KiCad connectivity to recover the full count.
+Both reports now have 153 opens, 98 warnings and zero other errors. For earlier dense probes the CLI stopped at 499 listed opens. [REA v199](https://github.com/CopperPilot/rea-hardware/pull/64) uses KiCad connectivity to recover the full count.
 
 ## Supply and electrical limits
 
