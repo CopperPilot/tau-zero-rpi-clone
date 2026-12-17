@@ -1,10 +1,20 @@
 # Top-side radio and LPDDR4 routing experiment · 17 December 2026
 
-**Fabrication hold.** The [KiCad probe](probe/) has 41 unconnected items. The experimental schematic and board agree on connectivity. Electrical validation, part qualification and routing remain incomplete. Do not generate a BOM or assembly files from it. The published hardware and fabrication files are unchanged.
+**Fabrication hold.** The [KiCad probe](probe/) has 38 unconnected items. The experimental schematic and board agree on connectivity. Electrical validation, part qualification and routing remain incomplete. Do not generate a BOM or assembly files from it. The published hardware and fabrication files are unchanged.
 
 The working design keeps the 65 × 30 mm outline, existing external ports, ten copper layers and first-order HDI process. It trades 5 GHz for a top-side 2.4 GHz radio with Bluetooth and an onboard antenna. All 195 prospective component placements are on top. TP1 is bare underneath. A smaller radio removes the need to mate a cable beside J1. See the [original Zero W comparison](../assembly-stock/README.md) for the different antenna technology.
 
 The [USB-C host controller](USB-HOST.md) connects both CC lines and retains the 0.83 A switch. The current-setting resistor is connected. The protected input reaches U4. The switched output reaches both TYPEC2 contacts. The [spacing report](spacing.json) flags 30 pairs and does not classify U7.
+
+## Card command
+
+The [HDMI checkpoint](https://github.com/CopperPilot/tau-zero-rpi-clone/pull/42) left U1.K3, ED10.2, RC1.2 and TF1.3 disconnected. A 39.41 mm solution cut the In1 reference below DDR_ODT0 and DDR_DQ2 and added 4.74 mm of projected gap below SPI1_MOSI. A signal-layer detour took 77.34 mm. Reordering the I²C clocks on In6 and In7, moving the existing D3 via by 0.08 mm and using an F to In1 laser at ED10 reduced the command copper to 48.54 mm. The selected route preserves projected coverage under DDR and adds 0.55 mm of gap under SPI1_MOSI and 0.81 mm under card detect.
+
+![Short and selected command routes](sdcpic.png)
+
+Estimated arrival at TF1 is 334.74 ps versus 304.83 ps for the clock. D3 shifts from 294.26 to 292.41 ps. Data spread holds at 91.81 ps. The board model excludes package timing. Validate command loading, branch reflections, setup and hold before release. DDR screening still has 36 findings.
+
+Saved and refilled KiCad checks have 38 opens, zero errors and 97 warnings. ERC and parity are clean. Tracks rise from 3,110 to 3,161 and vias from 952 to 959 with unchanged spans and diameters. No placement or BOM change. Fabrication remains on hold.
 
 ## HDMI control and peripheral branches
 
