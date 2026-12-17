@@ -1,10 +1,20 @@
 # Top-side radio and LPDDR4 routing experiment · 17 December 2026
 
-**Fabrication hold.** The [KiCad probe](probe/) has 3 unconnected items. The experimental schematic and board agree on connectivity. Electrical validation, part qualification and routing remain incomplete. Do not generate a BOM or assembly files from it. The published hardware and fabrication files are unchanged.
+**Fabrication hold.** The [KiCad probe](probe/) has 1 unconnected item. The experimental schematic and board agree on connectivity. Electrical validation, part qualification and routing remain incomplete. Do not generate a BOM or assembly files from it. The published hardware and fabrication files are unchanged.
 
 The working design keeps the 65 × 30 mm outline, existing external ports, ten copper layers and first-order HDI process. It trades 5 GHz for a top-side 2.4 GHz radio with Bluetooth and an onboard antenna. All 195 prospective component placements are on top. TP1 is bare underneath. A smaller radio removes the need to mate a cable beside J1. See the [original Zero W comparison](../assembly-stock/README.md) for the different antenna technology.
 
 The [USB-C host controller](USB-HOST.md) connects both CC lines and retains the 0.83 A switch. The current-setting resistor is connected. The protected input reaches U4. The switched output reaches both TYPEC2 contacts. The [spacing report](spacing.json) flags 39 pairs including three around U7.
+
+## Header pins 31 and 32
+
+The [L15 checkpoint](https://github.com/CopperPilot/tau-zero-rpi-clone/pull/65) trapped K4 above ODT0 and L4 between card and DDR routes. Shifting the ODT0 bend keeps 43.716 mm. PWM4 grows by 0.96 mm. Two top lasers feed PWM1 and PI15, each with three additional through transitions. A 0.86 mm top ground connection between ED10 pads 3 and 8 restores continuity to a 1.3 mm² island. Removed a redundant PI15 drill.
+
+![Header escape](qpview.png)
+
+The 13.67 mm PWM1 trial added 4.94 mm of ground gap beneath SPI0 MISO. The 17.93 mm alternative avoids that. The short In8 PI15 trial cut reference under six DDR signals. The selected 41.60 mm detour preserves their projections but needs shortening. [All projected gap changes](header-gaps.txt) are in mm, before and after. SPI1 MOSI loses 3.61 mm of coverage, card clock loses 0.90 mm across two layers and command loses 0.57 mm. Card clock arrival stays at 304.83 ps in the length model. The 36 DDR findings and return risks remain unresolved.
+
+Only GPIO_PI15 and PWM1_PI11 newly connect. Both KiCad passes show one HHPD open, 99 warnings and zero other errors. ERC and parity pass. Same parts and process, no quote.
 
 ## DDR calibration at L15
 
