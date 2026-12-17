@@ -229,3 +229,32 @@ This confirms plot fidelity only. No order, quote, fabrication or bring-up has o
 
 Experimental board SHA-256 `eaaaee27faafe4a976b1e9c956709027db28f3071df75a77fb1e9d5b13fef48b`.
 Local ZIP SHA-256 `e42ad45798aefe87ea407d40beb768af004529c643fdca9d26bef67a5c342825`.
+
+## 17 December 2026 · CD8 and nine placement refinements
+
+The original DDR_ODT1 track blocked the last connection from CD8 to the DRAM supply.
+Moving its bend through the gap between two drill rows and rotating CD8 on B.Cu
+at (155.21, 97.85) mm puts the rail pad 0.688 mm from the through via, down from
+0.977 mm. The ground microvia moved with pad 2 to (155.21, 97.37) mm. The first
+rotation overlapped RD2's courtyard and was discarded. ODT1 gains 0.315 mm of
+track (24.971 to 25.286 mm) and three segments, with the same two vias. Its
+0.09 mm track passes between 0.15 mm drills on 0.64 mm pitch, right at the
+0.20 mm hole-to-track rule. This needs fabrication review.
+
+![CD8, CP4 and CS12 before and after](docs/routing-v189/caps.png)
+
+The rotation and new supply trace took the board from 32 to 31 opens and reduced
+decoupling findings from 17 to 16. [REA v192](https://github.com/CopperPilot/rea-hardware/pull/57)
+then replayed [nine small shifts](docs/routing-v189/offsets.json) on that checkpoint,
+reducing the count to seven. A direct move of CS12 failed hole clearance. Moving it
+0.12 mm left and 0.08 mm up worked. CD2, CD5, CS14, CS6, CP7, CP3 and CS13
+still lack a nearby rail via. No change to the 16 DDR, three high-speed or 40
+geometry errors. The 51 routing-plan errors also remain open.
+
+**Still on hold.** The new private checkpoint has 31 opens, zero DRC errors and
+386 warnings saved and refilled. All 17 Gerbers and four drill files matched a
+fresh plot of this version. Its 176 placement entries supersede the previous trial.
+Published manufacturing files are unchanged.
+
+Board SHA-256 `7b9320256dabc32ad2d1debee2c7f192ae1ac803f45a04964b2763a19df0021c`.
+Local ZIP SHA-256 `d7ede145ebd789872f5c8bb5e653b88e529ea4bd57c02e6034cc9f6f8775590d`.
