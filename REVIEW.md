@@ -50,6 +50,28 @@ TI's AM62x layout guide provides the screening thresholds used here. Tau Zero us
 package delays, DDR signal integrity and board bring-up remain unverified.
 [TI SPRAD06C, Tables 3-6 and 3-7](https://www.ti.com/lit/an/sprad06c/sprad06c.pdf).
 
+### Unused via cleanup
+
+The v186 cleanup removed 13 unused signal vias from the HDI prototype. DQ20 had a through via at a junction
+where the signal stayed on F.Cu. The via punched through the stack and required clearance on other layers.
+Removing it left DQ20 with its two functional vias.
+
+![DQ20 on F.Cu before cleanup, with a redundant through via on the cyan route.](docs/images/dq20-before-via-cleanup.png)
+
+![DQ20 on F.Cu after cleanup. The cyan path stays connected at the marked location.](docs/images/dq20-after-via-cleanup.png)
+
+| Check on the same tuned prototype | v185 cleanup | v186 cleanup |
+|---|---:|---:|
+| KiCad DRC errors as saved | 0 | 0 |
+| KiCad unconnected items as saved | 34 | 34 |
+| KiCad DRC warnings | 409 | 393 |
+| DDR findings | 22 | 17 |
+| Route geometry findings | 44 | 40 |
+
+The five fewer DDR findings come from removing unused copper. Byte lane 2 still changes layers unevenly.
+The SoC and connector escapes still need work. A trial that stripped HDMI lane 2 to make way for the Ethernet
+RX pair left the Ethernet pair open and also lost HDMI connectivity.
+
 ## Bill of materials and cost at JLCPCB
 
 - Every BOM line has an LCSC part that is in stock today (`sourcing.bom` gate, live catalogue).
