@@ -2391,7 +2391,7 @@
 
 (property "Reference" "R7" (at 292.1 316.724 90) (effects (font (size 1.05 1.05)))) 
 
-(property "Value" "1.8k" (at 292.1 323.356 90) (effects (font (size 1.05 1.05)))) 
+(property "Value" "2k" (at 292.1 323.356 90) (effects (font (size 1.05 1.05)))) 
 
 (property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 292.1 320.04 90) (effects (font (size 1.05 1.05)) hide)) 
 
@@ -2399,9 +2399,9 @@
 
 (property "Description" "" (at 292.1 320.04 90) (effects (font (size 1.05 1.05)) hide)) 
 
-(property "MPN" "0402WGF1801TCE" (at 292.1 320.04 90) (effects (font (size 1.05 1.05)) hide)) 
+(property "MPN" "0402WGF2001TCE" (at 292.1 320.04 90) (effects (font (size 1.05 1.05)) hide)) 
 
-(property "LCSC" "C25871" (at 292.1 320.04 90) (effects (font (size 1.05 1.05)) hide)) (pin "1" (uuid "f9d1bac3-8fe4-54ef-b036-3265bcce4e58")) (pin "2" (uuid "3bbc42b0-a8c5-5883-b708-0ed038a46706")) (instances (project "tau-zero-rpi-clone" (path "/b51f3e47-8da8-4bdc-8a25-33dc6673dfe6/b4a26677-b9dc-482c-a943-5b1fd0a71d65" (reference "R7") (unit 1))))) 
+(property "LCSC" "C4109" (at 292.1 320.04 90) (effects (font (size 1.05 1.05)) hide)) (pin "1" (uuid "f9d1bac3-8fe4-54ef-b036-3265bcce4e58")) (pin "2" (uuid "3bbc42b0-a8c5-5883-b708-0ed038a46706")) (instances (project "tau-zero-rpi-clone" (path "/b51f3e47-8da8-4bdc-8a25-33dc6673dfe6/b4a26677-b9dc-482c-a943-5b1fd0a71d65" (reference "R7") (unit 1))))) 
 
 (symbol (lib_id "lcsc:FC-F1005UGK-520M5") (at 312.42 321.31 180) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (fields_autoplaced no) (uuid "58126a4a-6855-557e-bd86-84afe65bcf5c") 
 
@@ -2451,7 +2451,7 @@
 
 (property "Reference" "RW1" (at 349.25 50.8 0) (effects (font (size 1.05 1.05)))) 
 
-(property "Value" "27k" (at 349.25 53.34 0) (effects (font (size 1.05 1.05)))) 
+(property "Value" "10k" (at 349.25 53.34 0) (effects (font (size 1.05 1.05)))) 
 
 (property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 345.44 52.07 0) (effects (font (size 1.05 1.05)) hide)) 
 
@@ -2459,15 +2459,15 @@
 
 (property "Description" "" (at 345.44 52.07 0) (effects (font (size 1.05 1.05)) hide)) 
 
-(property "MPN" "0402WGF2702TCE" (at 345.44 52.07 0) (effects (font (size 1.05 1.05)) hide)) 
+(property "MPN" "0402WGF1002TCE" (at 345.44 52.07 0) (effects (font (size 1.05 1.05)) hide)) 
 
-(property "LCSC" "C25771" (at 345.44 52.07 0) (effects (font (size 1.05 1.05)) hide)) (pin "1" (uuid "353ca463-b18a-5521-a22d-b508b7accb6a")) (pin "2" (uuid "720272f3-0392-58d8-9718-182741e201f0")) (instances (project "tau-zero-rpi-clone" (path "/b51f3e47-8da8-4bdc-8a25-33dc6673dfe6/b4a26677-b9dc-482c-a943-5b1fd0a71d65" (reference "RW1") (unit 1))))) 
+(property "LCSC" "C25744" (at 345.44 52.07 0) (effects (font (size 1.05 1.05)) hide)) (pin "1" (uuid "353ca463-b18a-5521-a22d-b508b7accb6a")) (pin "2" (uuid "720272f3-0392-58d8-9718-182741e201f0")) (instances (project "tau-zero-rpi-clone" (path "/b51f3e47-8da8-4bdc-8a25-33dc6673dfe6/b4a26677-b9dc-482c-a943-5b1fd0a71d65" (reference "RW1") (unit 1))))) 
 
 (symbol (lib_id "Device:R") (at 363.22 64.77 180) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (fields_autoplaced no) (uuid "a3dffcbb-a4f6-5c5a-be6f-1fcb32fbc194") 
 
 (property "Reference" "RW2" (at 367.03 63.5 0) (effects (font (size 1.05 1.05)))) 
 
-(property "Value" "27k" (at 367.03 66.04 0) (effects (font (size 1.05 1.05)))) 
+(property "Value" "10k" (at 367.03 66.04 0) (effects (font (size 1.05 1.05)))) 
 
 (property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 363.22 64.77 0) (effects (font (size 1.05 1.05)) hide)) 
 
@@ -2475,15 +2475,15 @@
 
 (property "Description" "" (at 363.22 64.77 0) (effects (font (size 1.05 1.05)) hide)) 
 
-(property "MPN" "0402WGF2702TCE" (at 363.22 64.77 0) (effects (font (size 1.05 1.05)) hide)) 
+(property "MPN" "0402WGF1002TCE" (at 363.22 64.77 0) (effects (font (size 1.05 1.05)) hide)) 
 
-(property "LCSC" "C25771" (at 363.22 64.77 0) (effects (font (size 1.05 1.05)) hide)) (pin "1" (uuid "0e8dfe81-353a-50a6-b1a3-5e20895c4ab4")) (pin "2" (uuid "edd2954d-f33f-5055-a7b7-0059f24cc56f")) (instances (project "tau-zero-rpi-clone" (path "/b51f3e47-8da8-4bdc-8a25-33dc6673dfe6/b4a26677-b9dc-482c-a943-5b1fd0a71d65" (reference "RW2") (unit 1))))) 
+(property "LCSC" "C25744" (at 363.22 64.77 0) (effects (font (size 1.05 1.05)) hide)) (pin "1" (uuid "0e8dfe81-353a-50a6-b1a3-5e20895c4ab4")) (pin "2" (uuid "edd2954d-f33f-5055-a7b7-0059f24cc56f")) (instances (project "tau-zero-rpi-clone" (path "/b51f3e47-8da8-4bdc-8a25-33dc6673dfe6/b4a26677-b9dc-482c-a943-5b1fd0a71d65" (reference "RW2") (unit 1))))) 
 
 (symbol (lib_id "Device:R") (at 345.44 77.47 180) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (fields_autoplaced no) (uuid "6c3d13fe-d2af-568a-8797-782a8afdb8ae") 
 
 (property "Reference" "RW3" (at 349.25 76.2 0) (effects (font (size 1.05 1.05)))) 
 
-(property "Value" "27k" (at 349.25 78.74 0) (effects (font (size 1.05 1.05)))) 
+(property "Value" "10k" (at 349.25 78.74 0) (effects (font (size 1.05 1.05)))) 
 
 (property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 345.44 77.47 0) (effects (font (size 1.05 1.05)) hide)) 
 
@@ -2491,15 +2491,15 @@
 
 (property "Description" "" (at 345.44 77.47 0) (effects (font (size 1.05 1.05)) hide)) 
 
-(property "MPN" "0402WGF2702TCE" (at 345.44 77.47 0) (effects (font (size 1.05 1.05)) hide)) 
+(property "MPN" "0402WGF1002TCE" (at 345.44 77.47 0) (effects (font (size 1.05 1.05)) hide)) 
 
-(property "LCSC" "C25771" (at 345.44 77.47 0) (effects (font (size 1.05 1.05)) hide)) (pin "1" (uuid "c69f6e93-8c5c-53b4-a3d8-cfe1832256ed")) (pin "2" (uuid "23162b11-cc9d-53a8-924c-bc99bfcffc1c")) (instances (project "tau-zero-rpi-clone" (path "/b51f3e47-8da8-4bdc-8a25-33dc6673dfe6/b4a26677-b9dc-482c-a943-5b1fd0a71d65" (reference "RW3") (unit 1))))) 
+(property "LCSC" "C25744" (at 345.44 77.47 0) (effects (font (size 1.05 1.05)) hide)) (pin "1" (uuid "c69f6e93-8c5c-53b4-a3d8-cfe1832256ed")) (pin "2" (uuid "23162b11-cc9d-53a8-924c-bc99bfcffc1c")) (instances (project "tau-zero-rpi-clone" (path "/b51f3e47-8da8-4bdc-8a25-33dc6673dfe6/b4a26677-b9dc-482c-a943-5b1fd0a71d65" (reference "RW3") (unit 1))))) 
 
 (symbol (lib_id "Device:R") (at 363.22 90.17 180) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (fields_autoplaced no) (uuid "3bc38e5b-03d6-5b91-9dd3-5b2f480d510f") 
 
 (property "Reference" "RW4" (at 367.03 88.9 0) (effects (font (size 1.05 1.05)))) 
 
-(property "Value" "27k" (at 367.03 91.44 0) (effects (font (size 1.05 1.05)))) 
+(property "Value" "10k" (at 367.03 91.44 0) (effects (font (size 1.05 1.05)))) 
 
 (property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 363.22 90.17 0) (effects (font (size 1.05 1.05)) hide)) 
 
@@ -2507,15 +2507,15 @@
 
 (property "Description" "" (at 363.22 90.17 0) (effects (font (size 1.05 1.05)) hide)) 
 
-(property "MPN" "0402WGF2702TCE" (at 363.22 90.17 0) (effects (font (size 1.05 1.05)) hide)) 
+(property "MPN" "0402WGF1002TCE" (at 363.22 90.17 0) (effects (font (size 1.05 1.05)) hide)) 
 
-(property "LCSC" "C25771" (at 363.22 90.17 0) (effects (font (size 1.05 1.05)) hide)) (pin "1" (uuid "0f8979d6-3fb5-5f66-8251-7c8141a3e0f1")) (pin "2" (uuid "a6fe87de-ca36-5e29-b235-dac37ea3be48")) (instances (project "tau-zero-rpi-clone" (path "/b51f3e47-8da8-4bdc-8a25-33dc6673dfe6/b4a26677-b9dc-482c-a943-5b1fd0a71d65" (reference "RW4") (unit 1))))) 
+(property "LCSC" "C25744" (at 363.22 90.17 0) (effects (font (size 1.05 1.05)) hide)) (pin "1" (uuid "0f8979d6-3fb5-5f66-8251-7c8141a3e0f1")) (pin "2" (uuid "a6fe87de-ca36-5e29-b235-dac37ea3be48")) (instances (project "tau-zero-rpi-clone" (path "/b51f3e47-8da8-4bdc-8a25-33dc6673dfe6/b4a26677-b9dc-482c-a943-5b1fd0a71d65" (reference "RW4") (unit 1))))) 
 
 (symbol (lib_id "Device:R") (at 345.44 102.87 180) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (fields_autoplaced no) (uuid "747ee386-fbab-5500-810d-5bea1369c6fd") 
 
 (property "Reference" "RW5" (at 349.25 101.6 0) (effects (font (size 1.05 1.05)))) 
 
-(property "Value" "27k" (at 349.25 104.14 0) (effects (font (size 1.05 1.05)))) 
+(property "Value" "10k" (at 349.25 104.14 0) (effects (font (size 1.05 1.05)))) 
 
 (property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 345.44 102.87 0) (effects (font (size 1.05 1.05)) hide)) 
 
@@ -2523,9 +2523,9 @@
 
 (property "Description" "" (at 345.44 102.87 0) (effects (font (size 1.05 1.05)) hide)) 
 
-(property "MPN" "0402WGF2702TCE" (at 345.44 102.87 0) (effects (font (size 1.05 1.05)) hide)) 
+(property "MPN" "0402WGF1002TCE" (at 345.44 102.87 0) (effects (font (size 1.05 1.05)) hide)) 
 
-(property "LCSC" "C25771" (at 345.44 102.87 0) (effects (font (size 1.05 1.05)) hide)) (pin "1" (uuid "88174e15-426a-575b-9a56-68b96cab3ce1")) (pin "2" (uuid "6d6bd77f-2e7a-5a16-85ad-b412a55effa2")) (instances (project "tau-zero-rpi-clone" (path "/b51f3e47-8da8-4bdc-8a25-33dc6673dfe6/b4a26677-b9dc-482c-a943-5b1fd0a71d65" (reference "RW5") (unit 1))))) 
+(property "LCSC" "C25744" (at 345.44 102.87 0) (effects (font (size 1.05 1.05)) hide)) (pin "1" (uuid "88174e15-426a-575b-9a56-68b96cab3ce1")) (pin "2" (uuid "6d6bd77f-2e7a-5a16-85ad-b412a55effa2")) (instances (project "tau-zero-rpi-clone" (path "/b51f3e47-8da8-4bdc-8a25-33dc6673dfe6/b4a26677-b9dc-482c-a943-5b1fd0a71d65" (reference "RW5") (unit 1))))) 
 
 (symbol (lib_id "Device:R") (at 370.84 124.46 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (fields_autoplaced no) (uuid "2b68e79f-f756-5c98-86db-d99ade3c30c2") 
 

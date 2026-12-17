@@ -8,22 +8,24 @@ Tau Zero is a Raspberry Pi Zero-sized single-board computer: an Allwinner H616 q
 story is in the blog post
 [How CopperPilot routes LPDDR4, and how it knows good routing from bad](https://copperpilot.ai/blog/lpddr4-routing-pi-zero-sized-board-ai-agent).
 
-**Status: designed, not built.** KiCad DRC (zones refilled) reports 0 unconnected items and 0 errors, and ERC reports 0
-errors. The board has not been fabricated, assembled or powered on, and the DDR interface is routed but not yet
-length-tuned (see [What is not done](#what-is-not-done)).
+**Status: designed, not built; under revision after review.** KiCad DRC reports 0 unconnected items and 0 errors on the
+board as saved, and ERC reports 0 errors. A first external review found real problems (too many via types, DDR pairs
+without impedance control or length matching, decoupling); they are answered, with measurements, in
+[REVIEW.md](REVIEW.md), and a re-route is in progress. The board has not been fabricated, assembled or powered on (see
+[What is not done](#what-is-not-done)).
 
 ## What is on the board
 
 | | |
 |---|---|
 | SoC | Allwinner H616, quad-core Cortex-A53 (TFBGA-284, 0.65 mm pitch; pin-compatible with H618) |
-| Memory | 1 GB LPDDR4, 32-bit (Micron MT53E256M32D2DS-053, FBGA-200) |
+| Memory | 1 GB LPDDR4, 32-bit (SK hynix H9HCNNN8KUMLHR-NME, FBGA-200, LCSC C2912103) |
 | Power | X-Powers AXP313A PMIC, SY8089 3.3 V buck |
 | Boot | 16 MB SPI NOR (Winbond W25Q128JV) and microSD |
 | Wireless | AP6256 Wi-Fi 5 + Bluetooth 5.0 module, U.FL antenna connector |
 | I/O | mini-HDMI, two USB-C, 40-pin GPIO header, 24-pin expansion FPC |
 | Board | 65 × 30 mm, 10 copper layers, 1.6 mm, parts on both sides |
-| Parts | 181 footprints, 176 placements (31 top, 145 bottom), 60 BOM lines with LCSC part numbers |
+| Parts | 181 footprints, 176 placements (31 top, 145 bottom), 59 BOM lines, every one an in-stock LCSC part |
 
 ![Top](docs/images/render_top.png)
 ![Bottom](docs/images/render_bottom.png)
@@ -78,11 +80,16 @@ shortest path (2 of them above 2.5×). They are listed by `rea-hw route-quality`
 
 ## What is not done
 
+See [REVIEW.md](REVIEW.md) for the review findings and the re-route's progress.
+
 - **Not built.** No board has been fabricated, assembled or powered on.
 - **No length tuning yet.** The DDR nets are routed but not length-matched: DQ-to-DQS and CA-to-CK mismatches are
   several millimetres, far outside the LPDDR4 delay limits. Tuning is the next step.
 - **HDI fab.** The board needs stacked blind and buried vias (3+N+3-style HDI) and filled, capped via-in-pad. Not every
-  low-cost fab offers this; it costs noticeably more than a through-via 10-layer board.
+  low-cost fab offers this; it costs noticeably more than a through-via 10-layer board. Estimated cost at JLCPCB:
+  [fab/QUOTE.md](fab/QUOTE.md).
+- **Impedance and decoupling.** DDR pairs are at the default width (98 to 109 ohm differential) and several decoupling
+  capacitors are too far from their balls; both are fixed in the re-route (see [REVIEW.md](REVIEW.md)).
 - **Silkscreen.** Reference designators are hidden on this dense board; use the BOM and placement file for assembly.
 - **Software.** No device tree or bring-up has been done. The H616/H618 is supported by mainline U-Boot and Linux.
 - **DRC warnings** (not errors) remain: tracks not centred on vias, library footprint mismatches, 17 dangling vias,
@@ -96,6 +103,8 @@ shortest path (2 of them above 2.5×). They are listed by `rea-hw route-quality`
 | `fab/tau-zero-rpi-clone-gerbers.zip` | Gerbers and drill files for all 10 layers, one drill file per blind/buried span |
 | `fab/tau-zero-rpi-clone-bom.csv`, `-cpl.csv` | BOM with LCSC part numbers and pick-and-place (JLCPCB format) |
 | `fab/tau-zero-rpi-clone.step` | 3D model of the assembled board |
+| `fab/QUOTE.md` | cost estimate for 5 assembled boards at JLCPCB, line by line |
+| `REVIEW.md` | first external review: findings, fixes, measurements |
 | `fab/tau-zero-rpi-clone-schematic.pdf` | schematic as PDF |
 | `docs/images/` | renders, routing pictures, charts |
 
