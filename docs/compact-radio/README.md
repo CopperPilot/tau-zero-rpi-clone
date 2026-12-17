@@ -1,10 +1,22 @@
 # Top-side radio and LPDDR4 routing experiment · 17 December 2026
 
-**Fabrication hold.** The [KiCad probe](probe/) has 7 unconnected items. The experimental schematic and board agree on connectivity. Electrical validation, part qualification and routing remain incomplete. Do not generate a BOM or assembly files from it. The published hardware and fabrication files are unchanged.
+**Fabrication hold.** The [KiCad probe](probe/) has 6 unconnected items. The experimental schematic and board agree on connectivity. Electrical validation, part qualification and routing remain incomplete. Do not generate a BOM or assembly files from it. The published hardware and fabrication files are unchanged.
 
 The working design keeps the 65 × 30 mm outline, existing external ports, ten copper layers and first-order HDI process. It trades 5 GHz for a top-side 2.4 GHz radio with Bluetooth and an onboard antenna. All 195 prospective component placements are on top. TP1 is bare underneath. A smaller radio removes the need to mate a cable beside J1. See the [original Zero W comparison](../assembly-stock/README.md) for the different antenna technology.
 
-The [USB-C host controller](USB-HOST.md) connects both CC lines and retains the 0.83 A switch. The current-setting resistor is connected. The protected input reaches U4. The switched output reaches both TYPEC2 contacts. The [spacing report](spacing.json) flags 38 pairs including three around U7.
+The [USB-C host controller](USB-HOST.md) connects both CC lines and retains the 0.83 A switch. The current-setting resistor is connected. The protected input reaches U4. The switched output reaches both TYPEC2 contacts. The [spacing report](spacing.json) flags 39 pairs including three around U7.
+
+## K18 and HDMI lane 1
+
+The [supply board](https://github.com/CopperPilot/tau-zero-rpi-clone/pull/61) left K18 trapped between USB, the analog reference and card data. Forcing a via at (143.645, 100.11) displaced USB3 D+ and blocked VRA2. A site at (143.68, 100.415) keeps USB and card routes intact. It required local changes to LRADC, VRA2, CC1 and ODT0. ODT0 shortens by 0.034 mm with 36 DDR screening findings still open. Projected gaps increase on CC1 from 2.87 to 5.67 mm and on VRA2 from 0.621 to 0.639 mm.
+
+![K18 escape and HDMI tuning before and after](rtpic.png)
+
+A search toward the original RS8 site needed 30.97 mm before completing the land connection. The new route uses 5.192 mm and two through vias. The first northern placement hit the U1 courtyard. Moving the resistor 0.11 mm while retaining the drill position clears KiCad. Widening the In7 tuning bend with angled corners holds HTX1_N at 25.694 mm. The lane 1 model holds at 98.8 Ω, 0.396 ps skew, 100% coupled share and 97.7% projected coverage, with four vias across the pair. These aggregate values do not qualify the local discontinuity.
+
+**Review before release.** RS8 to U1 measures only 0.171 mm against the 1 mm assembly recommendation. Its land is 0.276 mm from the antenna feed. Review placement tolerance, drill registration, coupling and RF performance. Assembly flags rise from 38 to 39. No process or component changes. No quote.
+
+Only REXT changes pad grouping. KiCad reports 7 → 6 opens, zero other errors and 99 warnings saved and refilled. Clean ERC and parity. 3,692 segments and 1,045 vias.
 
 ## Two supply capacitors
 
