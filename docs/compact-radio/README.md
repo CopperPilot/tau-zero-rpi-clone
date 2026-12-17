@@ -4,7 +4,11 @@
 
 The working design keeps the 65 × 30 mm outline, existing external ports, ten copper layers and first-order HDI process. It trades 5 GHz for a top-side 2.4 GHz radio with Bluetooth and an onboard antenna. All 195 prospective component placements are on top. TP1 is bare underneath. A smaller radio removes the need to mate a cable beside J1. See the [original Zero W comparison](../assembly-stock/README.md) for the different antenna technology.
 
-The [USB-C host controller](USB-HOST.md) connects both CC lines and retains the 0.83 A switch. The current-setting resistor is connected. The protected input reaches U4. The switched output reaches both TYPEC2 contacts. The [spacing report](spacing.json) flags 41 pairs across 160 screened packages. Another 35 need manual classification.
+The [USB-C host controller](USB-HOST.md) connects both CC lines and retains the 0.83 A switch. The current-setting resistor is connected. The protected input reaches U4. The switched output reaches both TYPEC2 contacts. The [spacing report](spacing.json) flags 34 pairs across 160 screened packages. Another 35 need manual classification.
+
+## Critical design gate
+
+[The first placement and power trial](CRITICAL.md) removed seven spacing flags and one missing pad via. The strict gate remains blocked. The preceding KiCad audit below records the earlier revision.
 
 ## Full KiCad warning audit · 18 December
 

@@ -1,0 +1,309 @@
+{
+  "ddr_rules": "ti-am62x",
+  "groups": [
+    {
+      "name": "DDR_CK",
+      "nets": [
+        "DDR_CK_P",
+        "DDR_CK_N"
+      ],
+      "kind": "diff_pairs",
+      "tolerance_mm": 0.1,
+      "diff_impedance_ohm": 100.0,
+      "source": "Microchip PolarFire Family Memory Controller User Guide, 7.4.2.3 LPDDR4 routing recommendation (trace impedance 40/80 or 50/100 ohm); 50 ohm single-ended / 100 ohm differential chosen (0.09 mm on the inner layers). Matching per TI SPRAD06C (AM62x LPDDR4, per-bit trained controller, up to 3200 MT/s) Tables 3-6/3-7, as checked by board.ddr (electrical.ddr_rules = ti-am62x); Allwinner publishes no H616 layout guide and its stock LPDDR4 timing is 2133 (P/N skew CK <= 0.75 ps, DQS <= 1.5 ps)",
+      "max_vias": 2
+    },
+    {
+      "name": "DDR_DQS0",
+      "nets": [
+        "DDR_DQS0_P",
+        "DDR_DQS0_N"
+      ],
+      "kind": "diff_pairs",
+      "tolerance_mm": 0.2,
+      "diff_impedance_ohm": 100.0,
+      "source": "Microchip PolarFire Family Memory Controller User Guide, 7.4.2.3 LPDDR4 routing recommendation (trace impedance 40/80 or 50/100 ohm); 50 ohm single-ended / 100 ohm differential chosen (0.09 mm on the inner layers). Matching per TI SPRAD06C (AM62x LPDDR4, per-bit trained controller, up to 3200 MT/s) Tables 3-6/3-7, as checked by board.ddr (electrical.ddr_rules = ti-am62x); Allwinner publishes no H616 layout guide and its stock LPDDR4 timing is 2133 (P/N skew CK <= 0.75 ps, DQS <= 1.5 ps)",
+      "max_vias": 2
+    },
+    {
+      "name": "DDR_DQS1",
+      "nets": [
+        "DDR_DQS1_P",
+        "DDR_DQS1_N"
+      ],
+      "kind": "diff_pairs",
+      "tolerance_mm": 0.2,
+      "diff_impedance_ohm": 100.0,
+      "source": "Microchip PolarFire Family Memory Controller User Guide, 7.4.2.3 LPDDR4 routing recommendation (trace impedance 40/80 or 50/100 ohm); 50 ohm single-ended / 100 ohm differential chosen (0.09 mm on the inner layers). Matching per TI SPRAD06C (AM62x LPDDR4, per-bit trained controller, up to 3200 MT/s) Tables 3-6/3-7, as checked by board.ddr (electrical.ddr_rules = ti-am62x); Allwinner publishes no H616 layout guide and its stock LPDDR4 timing is 2133 (P/N skew CK <= 0.75 ps, DQS <= 1.5 ps)",
+      "max_vias": 2
+    },
+    {
+      "name": "DDR_DQS2",
+      "nets": [
+        "DDR_DQS2_P",
+        "DDR_DQS2_N"
+      ],
+      "kind": "diff_pairs",
+      "tolerance_mm": 0.2,
+      "diff_impedance_ohm": 100.0,
+      "source": "Microchip PolarFire Family Memory Controller User Guide, 7.4.2.3 LPDDR4 routing recommendation (trace impedance 40/80 or 50/100 ohm); 50 ohm single-ended / 100 ohm differential chosen (0.09 mm on the inner layers). Matching per TI SPRAD06C (AM62x LPDDR4, per-bit trained controller, up to 3200 MT/s) Tables 3-6/3-7, as checked by board.ddr (electrical.ddr_rules = ti-am62x); Allwinner publishes no H616 layout guide and its stock LPDDR4 timing is 2133 (P/N skew CK <= 0.75 ps, DQS <= 1.5 ps)",
+      "max_vias": 2
+    },
+    {
+      "name": "DDR_DQS3",
+      "nets": [
+        "DDR_DQS3_P",
+        "DDR_DQS3_N"
+      ],
+      "kind": "diff_pairs",
+      "tolerance_mm": 0.2,
+      "diff_impedance_ohm": 100.0,
+      "source": "Microchip PolarFire Family Memory Controller User Guide, 7.4.2.3 LPDDR4 routing recommendation (trace impedance 40/80 or 50/100 ohm); 50 ohm single-ended / 100 ohm differential chosen (0.09 mm on the inner layers). Matching per TI SPRAD06C (AM62x LPDDR4, per-bit trained controller, up to 3200 MT/s) Tables 3-6/3-7, as checked by board.ddr (electrical.ddr_rules = ti-am62x); Allwinner publishes no H616 layout guide and its stock LPDDR4 timing is 2133 (P/N skew CK <= 0.75 ps, DQS <= 1.5 ps)",
+      "max_vias": 2
+    },
+    {
+      "name": "DDR_CA",
+      "nets": [
+        "DDR_CA0",
+        "DDR_CA1",
+        "DDR_CA2",
+        "DDR_CA3",
+        "DDR_CA4",
+        "DDR_CA5",
+        "DDR_CS0",
+        "DDR_CS1"
+      ],
+      "tolerance_mm": 44.0,
+      "impedance_ohm": 50.0,
+      "source": "Microchip PolarFire Family Memory Controller User Guide, 7.4.2.3 LPDDR4 routing recommendation (trace impedance 40/80 or 50/100 ohm); 50 ohm single-ended / 100 ohm differential chosen (0.09 mm on the inner layers). Matching per TI SPRAD06C (AM62x LPDDR4, per-bit trained controller, up to 3200 MT/s) Tables 3-6/3-7, as checked by board.ddr (electrical.ddr_rules = ti-am62x); Allwinner publishes no H616 layout guide and its stock LPDDR4 timing is 2133 (ADDR_CTRL vs CK within +-312.5 ps)",
+      "max_vias": 2
+    },
+    {
+      "name": "DDR_CKE",
+      "nets": [
+        "DDR_CKE0",
+        "DDR_CKE1"
+      ],
+      "tolerance_mm": 44.0,
+      "impedance_ohm": 50.0,
+      "source": "Microchip PolarFire Family Memory Controller User Guide, 7.4.2.3 LPDDR4 routing recommendation (trace impedance 40/80 or 50/100 ohm); 50 ohm single-ended / 100 ohm differential chosen (0.09 mm on the inner layers). Matching per TI SPRAD06C (AM62x LPDDR4, per-bit trained controller, up to 3200 MT/s) Tables 3-6/3-7, as checked by board.ddr (electrical.ddr_rules = ti-am62x); Allwinner publishes no H616 layout guide and its stock LPDDR4 timing is 2133 (ADDR_CTRL vs CK within +-312.5 ps)",
+      "max_vias": 2
+    },
+    {
+      "name": "DDR_CTRL",
+      "nets": [
+        "DDR_ODT0",
+        "DDR_ODT1",
+        "DDR_RST_N"
+      ],
+      "tolerance_mm": 15.0,
+      "source": "JEDEC JESD209-4 LPDDR4 (ODT_CA and RESET_N are static/slow control signals; kept short, no matching)",
+      "max_vias": 2
+    },
+    {
+      "name": "DDR_BYTE0",
+      "nets": [
+        "DDR_DQ0",
+        "DDR_DQ1",
+        "DDR_DQ2",
+        "DDR_DQ3",
+        "DDR_DQ4",
+        "DDR_DQ5",
+        "DDR_DQ6",
+        "DDR_DQ7",
+        "DDR_DM0"
+      ],
+      "tolerance_mm": 21.0,
+      "impedance_ohm": 50.0,
+      "source": "Microchip PolarFire Family Memory Controller User Guide, 7.4.2.3 LPDDR4 routing recommendation (trace impedance 40/80 or 50/100 ohm); 50 ohm single-ended / 100 ohm differential chosen (0.09 mm on the inner layers). Matching per TI SPRAD06C (AM62x LPDDR4, per-bit trained controller, up to 3200 MT/s) Tables 3-6/3-7, as checked by board.ddr (electrical.ddr_rules = ti-am62x); Allwinner publishes no H616 layout guide and its stock LPDDR4 timing is 2133 (byte with DQS within 150 ps, shortest DQ >= DQS - 49 ps)",
+      "max_vias": 2
+    },
+    {
+      "name": "DDR_BYTE1",
+      "nets": [
+        "DDR_DQ8",
+        "DDR_DQ9",
+        "DDR_DQ10",
+        "DDR_DQ11",
+        "DDR_DQ12",
+        "DDR_DQ13",
+        "DDR_DQ14",
+        "DDR_DQ15",
+        "DDR_DM1"
+      ],
+      "tolerance_mm": 21.0,
+      "impedance_ohm": 50.0,
+      "source": "Microchip PolarFire Family Memory Controller User Guide, 7.4.2.3 LPDDR4 routing recommendation (trace impedance 40/80 or 50/100 ohm); 50 ohm single-ended / 100 ohm differential chosen (0.09 mm on the inner layers). Matching per TI SPRAD06C (AM62x LPDDR4, per-bit trained controller, up to 3200 MT/s) Tables 3-6/3-7, as checked by board.ddr (electrical.ddr_rules = ti-am62x); Allwinner publishes no H616 layout guide and its stock LPDDR4 timing is 2133 (byte with DQS within 150 ps, shortest DQ >= DQS - 49 ps)",
+      "max_vias": 2
+    },
+    {
+      "name": "DDR_BYTE2",
+      "nets": [
+        "DDR_DQ16",
+        "DDR_DQ17",
+        "DDR_DQ18",
+        "DDR_DQ19",
+        "DDR_DQ20",
+        "DDR_DQ21",
+        "DDR_DQ22",
+        "DDR_DQ23",
+        "DDR_DM2"
+      ],
+      "tolerance_mm": 21.0,
+      "impedance_ohm": 50.0,
+      "source": "Microchip PolarFire Family Memory Controller User Guide, 7.4.2.3 LPDDR4 routing recommendation (trace impedance 40/80 or 50/100 ohm); 50 ohm single-ended / 100 ohm differential chosen (0.09 mm on the inner layers). Matching per TI SPRAD06C (AM62x LPDDR4, per-bit trained controller, up to 3200 MT/s) Tables 3-6/3-7, as checked by board.ddr (electrical.ddr_rules = ti-am62x); Allwinner publishes no H616 layout guide and its stock LPDDR4 timing is 2133 (byte with DQS within 150 ps, shortest DQ >= DQS - 49 ps)",
+      "max_vias": 2
+    },
+    {
+      "name": "DDR_BYTE3",
+      "nets": [
+        "DDR_DQ24",
+        "DDR_DQ25",
+        "DDR_DQ26",
+        "DDR_DQ27",
+        "DDR_DQ28",
+        "DDR_DQ29",
+        "DDR_DQ30",
+        "DDR_DQ31",
+        "DDR_DM3"
+      ],
+      "tolerance_mm": 21.0,
+      "impedance_ohm": 50.0,
+      "source": "Microchip PolarFire Family Memory Controller User Guide, 7.4.2.3 LPDDR4 routing recommendation (trace impedance 40/80 or 50/100 ohm); 50 ohm single-ended / 100 ohm differential chosen (0.09 mm on the inner layers). Matching per TI SPRAD06C (AM62x LPDDR4, per-bit trained controller, up to 3200 MT/s) Tables 3-6/3-7, as checked by board.ddr (electrical.ddr_rules = ti-am62x); Allwinner publishes no H616 layout guide and its stock LPDDR4 timing is 2133 (byte with DQS within 150 ps, shortest DQ >= DQS - 49 ps)",
+      "max_vias": 2
+    },
+    {
+      "name": "HDMI_TMDS",
+      "nets": [
+        "HTX0_P",
+        "HTX0_N",
+        "HTX1_P",
+        "HTX1_N",
+        "HTX2_P",
+        "HTX2_N",
+        "HTXC_P",
+        "HTXC_N"
+      ],
+      "kind": "diff_pairs",
+      "tolerance_mm": 0.15,
+      "diff_impedance_ohm": 100.0,
+      "source": "HDMI 1.4b Specification (100 ohm +-10% diff, intra-pair skew <= 0.15 mm)"
+    },
+    {
+      "name": "USB_DIFF",
+      "nets": [
+        "USB0_DP",
+        "USB0_DM",
+        "USB1_DP",
+        "USB1_DM",
+        "USB2_DP",
+        "USB2_DM",
+        "USB3_DP",
+        "USB3_DM"
+      ],
+      "kind": "diff_pairs",
+      "tolerance_mm": 0.25,
+      "diff_impedance_ohm": 90.0,
+      "source": "USB 2.0 High-Speed Specification (90 ohm +-10% diff, intra-pair skew <= 0.25 mm)"
+    }
+  ],
+  "usb": [
+    {
+      "controller": "U1",
+      "connector": "TYPEC1",
+      "protector": "ED11",
+      "nets": [
+        "USB0_DP",
+        "USB0_DM"
+      ],
+      "contacts": [
+        [
+          "A6",
+          "A7"
+        ],
+        [
+          "B6",
+          "B7"
+        ]
+      ],
+      "skew_mm": 0.25,
+      "skew_ps": 2.0,
+      "branch_mm": 2.0,
+      "min_coupling": 0.5
+    },
+    {
+      "controller": "U1",
+      "connector": "TYPEC2",
+      "protector": "ED12",
+      "nets": [
+        "USB1_DP",
+        "USB1_DM"
+      ],
+      "contacts": [
+        [
+          "A6",
+          "A7"
+        ],
+        [
+          "B6",
+          "B7"
+        ]
+      ],
+      "skew_mm": 0.25,
+      "skew_ps": 2.0,
+      "branch_mm": 2.0,
+      "min_coupling": 0.5
+    },
+    {
+      "controller": "U1",
+      "connector": "J1",
+      "protector": "ED15",
+      "nets": [
+        "USB2_DP",
+        "USB2_DM"
+      ],
+      "contacts": [
+        [
+          "6",
+          "5"
+        ]
+      ],
+      "skew_mm": 0.25,
+      "skew_ps": 2.0,
+      "branch_mm": 2.0,
+      "min_coupling": 0.5
+    },
+    {
+      "controller": "U1",
+      "connector": "J1",
+      "protector": "ED15",
+      "nets": [
+        "USB3_DP",
+        "USB3_DM"
+      ],
+      "contacts": [
+        [
+          "4",
+          "3"
+        ]
+      ],
+      "skew_mm": 0.25,
+      "skew_ps": 2.0,
+      "branch_mm": 2.0,
+      "min_coupling": 0.5
+    }
+  ],
+  "evidence": [
+    "lpddr4-read-setup",
+    "lpddr4-read-hold",
+    "lpddr4-write-setup",
+    "lpddr4-write-hold",
+    "lpddr4-ca-setup",
+    "lpddr4-ca-hold",
+    "usb0-eye",
+    "usb1-eye",
+    "usb2-eye",
+    "usb3-eye",
+    "pdn-impedance"
+  ]
+}
