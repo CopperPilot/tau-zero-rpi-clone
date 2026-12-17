@@ -310,51 +310,6 @@
     },
     {
       "refs": [
-        "CD9",
-        "UD1"
-      ],
-      "side": "top",
-      "gap_mm": 0.958941,
-      "recommended_mm": 1.0
-    },
-    {
-      "refs": [
-        "CS10",
-        "U1"
-      ],
-      "side": "top",
-      "gap_mm": 0.96,
-      "recommended_mm": 1.0
-    },
-    {
-      "refs": [
-        "CS12",
-        "U1"
-      ],
-      "side": "top",
-      "gap_mm": 0.96,
-      "recommended_mm": 1.0
-    },
-    {
-      "refs": [
-        "CS13",
-        "U1"
-      ],
-      "side": "top",
-      "gap_mm": 0.96,
-      "recommended_mm": 1.0
-    },
-    {
-      "refs": [
-        "CS15",
-        "U1"
-      ],
-      "side": "top",
-      "gap_mm": 0.96,
-      "recommended_mm": 1.0
-    },
-    {
-      "refs": [
         "U1",
         "U4"
       ],
@@ -387,24 +342,6 @@
       ],
       "side": "top",
       "gap_mm": 0.96683,
-      "recommended_mm": 1.0
-    },
-    {
-      "refs": [
-        "R18",
-        "U1"
-      ],
-      "side": "top",
-      "gap_mm": 0.977829,
-      "recommended_mm": 1.0
-    },
-    {
-      "refs": [
-        "R33",
-        "U1"
-      ],
-      "side": "top",
-      "gap_mm": 0.97909,
       "recommended_mm": 1.0
     }
   ]

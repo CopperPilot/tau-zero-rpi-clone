@@ -1,0 +1,1315 @@
+{
+  "id": "board.critical",
+  "stage": "electrical",
+  "title": "Critical assembly, timing, USB and power checks have no unresolved findings",
+  "status": "FAIL",
+  "findings": [
+    {
+      "severity": "error",
+      "message": "[spacing] 34 pairs below JLCPCB recommended spacing among 160 packages",
+      "where": "CP11/U6, U3/U4, CU7/U7, RP4/U7, RS8/U1, Q2/U4, L3/U2, RP3/U7, CP6/U2, CS5/U1",
+      "fix": "Check body and land envelopes. Move components or obtain assembly review before release."
+    },
+    {
+      "severity": "error",
+      "message": "[spacing] Spacing unverified for 35 unclassified SMD footprints",
+      "where": "ANT1, CP26, D1, D17, D2, ED10, ED13, ED14, ED15, ED16",
+      "fix": ""
+    },
+    {
+      "severity": "error",
+      "message": "[decoupling] C11 (10uF, +1V8) is 10.1 mm from U60.F6, the nearest ball of its rail (bulk cap)",
+      "where": "C11",
+      "fix": "`rea-hw place-decaps` moves them to the nearest free spot round their balls (before routing), or move them by hand: bottom side under or beside the ball field, rail pad next to a rail via"
+    },
+    {
+      "severity": "error",
+      "message": "[decoupling] C12 (100nF, +1V8) is 13.5 mm from U1.D7, the nearest ball of its rail",
+      "where": "C12",
+      "fix": "`rea-hw place-decaps` moves them to the nearest free spot round their balls (before routing), or move them by hand: bottom side under or beside the ball field, rail pad next to a rail via"
+    },
+    {
+      "severity": "error",
+      "message": "[decoupling] C16 (10uF, +3V3) is 10.0 mm from U60.F7, the nearest ball of its rail (bulk cap)",
+      "where": "C16",
+      "fix": "`rea-hw place-decaps` moves them to the nearest free spot round their balls (before routing), or move them by hand: bottom side under or beside the ball field, rail pad next to a rail via"
+    },
+    {
+      "severity": "error",
+      "message": "[decoupling] C17 (10uF, +3V3) is 10.9 mm from U60.F7, the nearest ball of its rail (bulk cap)",
+      "where": "C17",
+      "fix": "`rea-hw place-decaps` moves them to the nearest free spot round their balls (before routing), or move them by hand: bottom side under or beside the ball field, rail pad next to a rail via"
+    },
+    {
+      "severity": "error",
+      "message": "[decoupling] C4 (4.7uF, +3V3) is 46.9 mm from U60.F7, the nearest ball of its rail (bulk cap)",
+      "where": "C4",
+      "fix": "`rea-hw place-decaps` moves them to the nearest free spot round their balls (before routing), or move them by hand: bottom side under or beside the ball field, rail pad next to a rail via"
+    },
+    {
+      "severity": "error",
+      "message": "[decoupling] C41 (22uF, +3V3) is 43.7 mm from U60.B7, the nearest ball of its rail (bulk cap)",
+      "where": "C41",
+      "fix": "`rea-hw place-decaps` moves them to the nearest free spot round their balls (before routing), or move them by hand: bottom side under or beside the ball field, rail pad next to a rail via"
+    },
+    {
+      "severity": "error",
+      "message": "[decoupling] C42 (100nF, +3V3) is 7.2 mm from U60.F7, the nearest ball of its rail",
+      "where": "C42",
+      "fix": "`rea-hw place-decaps` moves them to the nearest free spot round their balls (before routing), or move them by hand: bottom side under or beside the ball field, rail pad next to a rail via"
+    },
+    {
+      "severity": "error",
+      "message": "[decoupling] C43 (22uF, +3V3) is 14.8 mm from U60.F7, the nearest ball of its rail (bulk cap)",
+      "where": "C43",
+      "fix": "`rea-hw place-decaps` moves them to the nearest free spot round their balls (before routing), or move them by hand: bottom side under or beside the ball field, rail pad next to a rail via"
+    },
+    {
+      "severity": "error",
+      "message": "[decoupling] CC1 (10uF, +3V3) is 40.3 mm from U60.B7, the nearest ball of its rail (bulk cap)",
+      "where": "CC1",
+      "fix": "`rea-hw place-decaps` moves them to the nearest free spot round their balls (before routing), or move them by hand: bottom side under or beside the ball field, rail pad next to a rail via"
+    },
+    {
+      "severity": "error",
+      "message": "[decoupling] CC5 (100nF, +3V3) is 43.2 mm from U60.F7, the nearest ball of its rail",
+      "where": "CC5",
+      "fix": "`rea-hw place-decaps` moves them to the nearest free spot round their balls (before routing), or move them by hand: bottom side under or beside the ball field, rail pad next to a rail via"
+    },
+    {
+      "severity": "error",
+      "message": "[decoupling] CC6 (100nF, +3V3) is 45.6 mm from U60.F7, the nearest ball of its rail",
+      "where": "CC6",
+      "fix": "`rea-hw place-decaps` moves them to the nearest free spot round their balls (before routing), or move them by hand: bottom side under or beside the ball field, rail pad next to a rail via"
+    },
+    {
+      "severity": "error",
+      "message": "[decoupling] CD10 (100nF, +1V1_VCC_DRAM) is 3.5 mm from UD1.A4, the nearest ball of its rail",
+      "where": "CD10",
+      "fix": "`rea-hw place-decaps` moves them to the nearest free spot round their balls (before routing), or move them by hand: bottom side under or beside the ball field, rail pad next to a rail via"
+    },
+    {
+      "severity": "error",
+      "message": "[decoupling] CD11 (1uF, VDD18_LPDDR) is 5.8 mm from UD1.G4, the nearest ball of its rail",
+      "where": "CD11",
+      "fix": "`rea-hw place-decaps` moves them to the nearest free spot round their balls (before routing), or move them by hand: bottom side under or beside the ball field, rail pad next to a rail via"
+    },
+    {
+      "severity": "error",
+      "message": "[decoupling] CD2 (10uF, +1V1_VCC_DRAM) is 4.7 mm from UD1.D12, the nearest ball of its rail (bulk cap)",
+      "where": "CD2",
+      "fix": "`rea-hw place-decaps` moves them to the nearest free spot round their balls (before routing), or move them by hand: bottom side under or beside the ball field, rail pad next to a rail via"
+    },
+    {
+      "severity": "error",
+      "message": "[decoupling] CD3 (1uF, +1V1_VCC_DRAM) is 4.1 mm from UD1.D1, the nearest ball of its rail",
+      "where": "CD3",
+      "fix": "`rea-hw place-decaps` moves them to the nearest free spot round their balls (before routing), or move them by hand: bottom side under or beside the ball field, rail pad next to a rail via"
+    },
+    {
+      "severity": "error",
+      "message": "[decoupling] CP10 (10uF, +1V1_VCC_DRAM) is 20.3 mm from U1.L9, the nearest ball of its rail (bulk cap)",
+      "where": "CP10",
+      "fix": "`rea-hw place-decaps` moves them to the nearest free spot round their balls (before routing), or move them by hand: bottom side under or beside the ball field, rail pad next to a rail via"
+    },
+    {
+      "severity": "error",
+      "message": "[decoupling] CP15 (1uF, +1V1_VCC_DRAM) is 22.8 mm from U1.L13, the nearest ball of its rail",
+      "where": "CP15",
+      "fix": "`rea-hw place-decaps` moves them to the nearest free spot round their balls (before routing), or move them by hand: bottom side under or beside the ball field, rail pad next to a rail via"
+    },
+    {
+      "severity": "error",
+      "message": "[decoupling] CP2 (10uF, +1V8) is 6.7 mm from U60.F6, the nearest ball of its rail (bulk cap)",
+      "where": "CP2",
+      "fix": "`rea-hw place-decaps` moves them to the nearest free spot round their balls (before routing), or move them by hand: bottom side under or beside the ball field, rail pad next to a rail via"
+    },
+    {
+      "severity": "error",
+      "message": "[decoupling] CP3 (10uF, +3V3_VCC_IO) is 18.1 mm from U1.D10, the nearest ball of its rail (bulk cap)",
+      "where": "CP3",
+      "fix": "`rea-hw place-decaps` moves them to the nearest free spot round their balls (before routing), or move them by hand: bottom side under or beside the ball field, rail pad next to a rail via"
+    },
+    {
+      "severity": "error",
+      "message": "[decoupling] CP4 (10uF, +0V9_VDD_SYS) is 19.1 mm from U1.F8, the nearest ball of its rail (bulk cap)",
+      "where": "CP4",
+      "fix": "`rea-hw place-decaps` moves them to the nearest free spot round their balls (before routing), or move them by hand: bottom side under or beside the ball field, rail pad next to a rail via"
+    },
+    {
+      "severity": "error",
+      "message": "[decoupling] CP5 (10uF, +0V9_VDD_SYS) is 8.1 mm from U1.G8, the nearest ball of its rail (bulk cap)",
+      "where": "CP5",
+      "fix": "`rea-hw place-decaps` moves them to the nearest free spot round their balls (before routing), or move them by hand: bottom side under or beside the ball field, rail pad next to a rail via"
+    },
+    {
+      "severity": "error",
+      "message": "[decoupling] CP7 (10uF, +0V9_VDD_CPU) is 6.0 mm from U1.L8, the nearest ball of its rail (bulk cap)",
+      "where": "CP7",
+      "fix": "`rea-hw place-decaps` moves them to the nearest free spot round their balls (before routing), or move them by hand: bottom side under or beside the ball field, rail pad next to a rail via"
+    },
+    {
+      "severity": "error",
+      "message": "[decoupling] CP8 (10uF, +0V9_VDD_CPU) is 8.2 mm from U1.H8, the nearest ball of its rail (bulk cap)",
+      "where": "CP8",
+      "fix": "`rea-hw place-decaps` moves them to the nearest free spot round their balls (before routing), or move them by hand: bottom side under or beside the ball field, rail pad next to a rail via"
+    },
+    {
+      "severity": "error",
+      "message": "[decoupling] CS12 (1uF, +1V8) is 4.2 mm from U1.H20, the nearest ball of its rail",
+      "where": "CS12",
+      "fix": "`rea-hw place-decaps` moves them to the nearest free spot round their balls (before routing), or move them by hand: bottom side under or beside the ball field, rail pad next to a rail via"
+    },
+    {
+      "severity": "error",
+      "message": "[decoupling] CS13 (100nF, +1V8) is 4.7 mm from U1.H20, the nearest ball of its rail",
+      "where": "CS13",
+      "fix": "`rea-hw place-decaps` moves them to the nearest free spot round their balls (before routing), or move them by hand: bottom side under or beside the ball field, rail pad next to a rail via"
+    },
+    {
+      "severity": "error",
+      "message": "[decoupling] CS14 (1uF, +3V3_VCC_IO) is 18.9 mm from U1.D10, the nearest ball of its rail",
+      "where": "CS14",
+      "fix": "`rea-hw place-decaps` moves them to the nearest free spot round their balls (before routing), or move them by hand: bottom side under or beside the ball field, rail pad next to a rail via"
+    },
+    {
+      "severity": "error",
+      "message": "[decoupling] CS4 (10uF, +0V9_VDD_CPU) is 6.6 mm from U1.L8, the nearest ball of its rail (bulk cap)",
+      "where": "CS4",
+      "fix": "`rea-hw place-decaps` moves them to the nearest free spot round their balls (before routing), or move them by hand: bottom side under or beside the ball field, rail pad next to a rail via"
+    },
+    {
+      "severity": "error",
+      "message": "[decoupling] CS5 (100nF, +0V9_VDD_CPU) is 6.5 mm from U1.H8, the nearest ball of its rail",
+      "where": "CS5",
+      "fix": "`rea-hw place-decaps` moves them to the nearest free spot round their balls (before routing), or move them by hand: bottom side under or beside the ball field, rail pad next to a rail via"
+    },
+    {
+      "severity": "error",
+      "message": "[decoupling] CS6 (10uF, +0V9_VDD_SYS) is 14.4 mm from U1.F8, the nearest ball of its rail (bulk cap)",
+      "where": "CS6",
+      "fix": "`rea-hw place-decaps` moves them to the nearest free spot round their balls (before routing), or move them by hand: bottom side under or beside the ball field, rail pad next to a rail via"
+    },
+    {
+      "severity": "error",
+      "message": "[decoupling] CW2 (4.7uF, +3V3) is 6.1 mm from U60.B7, the nearest ball of its rail (bulk cap)",
+      "where": "CW2",
+      "fix": "`rea-hw place-decaps` moves them to the nearest free spot round their balls (before routing), or move them by hand: bottom side under or beside the ball field, rail pad next to a rail via"
+    },
+    {
+      "severity": "error",
+      "message": "[decoupling] CD3: its +1V1_VCC_DRAM pad has no via to a +1V1_VCC_DRAM plane within 0.7 mm (nearest 2.28 mm): the cap's loop runs through a long trace or pour, which defeats it",
+      "where": "CD3",
+      "fix": "put a via of that net right at the pad (or in it, filled and capped) to the plane"
+    },
+    {
+      "severity": "error",
+      "message": "[decoupling] CS4: its +0V9_VDD_CPU pad has no via to a +0V9_VDD_CPU plane within 0.7 mm (nearest 2.07 mm): the cap's loop runs through a long trace or pour, which defeats it",
+      "where": "CS4",
+      "fix": "put a via of that net right at the pad (or in it, filled and capped) to the plane"
+    },
+    {
+      "severity": "error",
+      "message": "[decoupling] C12: its +1V8 pad has no via to a +1V8 plane within 0.7 mm (nearest 1.22 mm): the cap's loop runs through a long trace or pour, which defeats it",
+      "where": "C12",
+      "fix": "put a via of that net right at the pad (or in it, filled and capped) to the plane"
+    },
+    {
+      "severity": "error",
+      "message": "[decoupling] CD12: its VDD18_LPDDR pad has no via to a VDD18_LPDDR plane within 0.7 mm (nearest 0.89 mm): the cap's loop runs through a long trace or pour, which defeats it",
+      "where": "CD12",
+      "fix": "put a via of that net right at the pad (or in it, filled and capped) to the plane"
+    },
+    {
+      "severity": "error",
+      "message": "[decoupling] CD8: its +1V1_VCC_DRAM pad has no via to a +1V1_VCC_DRAM plane within 0.7 mm (nearest 0.95 mm): the cap's loop runs through a long trace or pour, which defeats it",
+      "where": "CD8",
+      "fix": "put a via of that net right at the pad (or in it, filled and capped) to the plane"
+    },
+    {
+      "severity": "error",
+      "message": "[decoupling] CD1: its +1V1_VCC_DRAM pad has no via to a +1V1_VCC_DRAM plane within 0.7 mm (nearest 0.97 mm): the cap's loop runs through a long trace or pour, which defeats it",
+      "where": "CD1",
+      "fix": "put a via of that net right at the pad (or in it, filled and capped) to the plane"
+    },
+    {
+      "severity": "error",
+      "message": "[decoupling] CD11: its VDD18_LPDDR pad has no via to a VDD18_LPDDR plane within 0.7 mm (nearest 1.90 mm): the cap's loop runs through a long trace or pour, which defeats it",
+      "where": "CD11",
+      "fix": "put a via of that net right at the pad (or in it, filled and capped) to the plane"
+    },
+    {
+      "severity": "error",
+      "message": "[decoupling] CD9: its +1V1_VCC_DRAM pad has no via to a +1V1_VCC_DRAM plane within 0.7 mm (nearest 1.55 mm): the cap's loop runs through a long trace or pour, which defeats it",
+      "where": "CD9",
+      "fix": "put a via of that net right at the pad (or in it, filled and capped) to the plane"
+    },
+    {
+      "severity": "error",
+      "message": "[decoupling] CS14: its +3V3_VCC_IO pad has no via to a +3V3_VCC_IO plane within 0.7 mm (nearest 0.98 mm): the cap's loop runs through a long trace or pour, which defeats it",
+      "where": "CS14",
+      "fix": "put a via of that net right at the pad (or in it, filled and capped) to the plane"
+    },
+    {
+      "severity": "error",
+      "message": "[decoupling] U60 +3V3: 2 balls but 0 decoupling caps within 5 mm of them (wants 1: one per 8 balls)",
+      "where": "U60",
+      "fix": "add caps on that rail under or beside its balls (bottom side), each with its own vias"
+    },
+    {
+      "severity": "error",
+      "message": "[decoupling] U60 +1V8: 1 balls but 0 decoupling caps within 5 mm of them (wants 1: one per 8 balls)",
+      "where": "U60",
+      "fix": "add caps on that rail under or beside its balls (bottom side), each with its own vias"
+    },
+    {
+      "severity": "error",
+      "message": "[decoupling] U1 +3V3_VCC_IO: 5 balls but 0 decoupling caps within 5 mm of them (wants 1: one per 8 balls)",
+      "where": "U1",
+      "fix": "add caps on that rail under or beside its balls (bottom side), each with its own vias"
+    },
+    {
+      "severity": "error",
+      "message": "[decoupling] U1 +0V9_VDD_SYS: 11 balls but 0 decoupling caps within 5 mm of them (wants 2: one per 8 balls)",
+      "where": "U1",
+      "fix": "add caps on that rail under or beside its balls (bottom side), each with its own vias"
+    },
+    {
+      "severity": "error",
+      "message": "[decoupling] U1 +0V9_VDD_CPU: 7 balls but 0 decoupling caps within 5 mm of them (wants 1: one per 8 balls)",
+      "where": "U1",
+      "fix": "add caps on that rail under or beside its balls (bottom side), each with its own vias"
+    },
+    {
+      "severity": "error",
+      "message": "[decoupling] U1 +1V1_VCC_DRAM: 5 balls but 0 decoupling caps within 5 mm of them (wants 1: one per 8 balls)",
+      "where": "U1",
+      "fix": "add caps on that rail under or beside its balls (bottom side), each with its own vias"
+    },
+    {
+      "severity": "info",
+      "message": "DDR rules from the spec (electrical.ddr_rules: ti-am62x): LPDDR4, TI AM62x guide (per-bit trained controller, <= 3200 MT/s), TI SPRAD06C Tables 3-6/3-7",
+      "where": "",
+      "fix": ""
+    },
+    {
+      "severity": "info",
+      "message": "delay = length x sqrt(eps_eff) / c (c = 0.299792458 mm/ps) per layer from the board stackup, plus each via's span between the layers it joins; package pin delays are not included (RK3588 Hardware Design Guide V1.0 \u00a73.4.3.2.1 asks for them; add them from Rockchip's pin-delay table if you have it)",
+      "where": "",
+      "fix": ""
+    },
+    {
+      "severity": "error",
+      "message": "[ddr] DDR_CA0 has 4 vias (limit 3; TI SPRAD06C Tables 3-6/3-7: <= 2 per data trace, 3 per CA/CK trace)",
+      "where": "DDR_CA0",
+      "fix": "reroute DDR_CA0 on one layer between its end vias, removing 1 of the vias at (155.38, 104.26), (155.38, 108.82), (155.13, 107.10), (147.28, 97.82)"
+    },
+    {
+      "severity": "error",
+      "message": "[ddr] DDR_CA2 has 5 vias (limit 3; TI SPRAD06C Tables 3-6/3-7: <= 2 per data trace, 3 per CA/CK trace)",
+      "where": "DDR_CA2",
+      "fix": "reroute DDR_CA2 on one layer between its end vias, removing 2 of the vias at (158.53, 107.12), (160.98, 104.26), (147.93, 100.42), (150.46, 100.62), (160.98, 108.82)"
+    },
+    {
+      "severity": "error",
+      "message": "[ddr] DDR_CA4 has 4 vias (limit 3; TI SPRAD06C Tables 3-6/3-7: <= 2 per data trace, 3 per CA/CK trace)",
+      "where": "DDR_CA4",
+      "fix": "reroute DDR_CA4 on one layer between its end vias, removing 1 of the vias at (162.58, 104.26), (162.58, 108.82), (158.58, 105.07), (146.63, 99.77)"
+    },
+    {
+      "severity": "error",
+      "message": "[ddr] DDR_CA5 has 7 vias (limit 3; TI SPRAD06C Tables 3-6/3-7: <= 2 per data trace, 3 per CA/CK trace)",
+      "where": "DDR_CA5",
+      "fix": "reroute DDR_CA5 on one layer between its end vias, removing 4 of the vias at (154.11, 108.17), (147.28, 101.07), (161.41, 109.17), (152.13, 106.22), (162.58, 104.91), (150.83, 106.42), (162.58, 108.17)"
+    },
+    {
+      "severity": "error",
+      "message": "[ddr] DDR_CKE0 has 5 vias (limit 3; TI SPRAD06C Tables 3-6/3-7: <= 2 per data trace, 3 per CA/CK trace)",
+      "where": "DDR_CKE0",
+      "fix": "reroute DDR_CKE0 on one layer between its end vias, removing 2 of the vias at (156.98, 108.17), (149.71, 103.00), (156.98, 104.91), (148.58, 101.72), (148.56, 104.15)"
+    },
+    {
+      "severity": "error",
+      "message": "[ddr] DDR_CKE1 has 4 vias (limit 3; TI SPRAD06C Tables 3-6/3-7: <= 2 per data trace, 3 per CA/CK trace)",
+      "where": "DDR_CKE1",
+      "fix": "reroute DDR_CKE1 on one layer between its end vias, removing 1 of the vias at (145.98, 103.02), (157.78, 108.17), (153.58, 110.72), (157.78, 104.91)"
+    },
+    {
+      "severity": "error",
+      "message": "[ddr] DDR_CS0 has 4 vias (limit 3; TI SPRAD06C Tables 3-6/3-7: <= 2 per data trace, 3 per CA/CK trace)",
+      "where": "DDR_CS0",
+      "fix": "reroute DDR_CS0 on one layer between its end vias, removing 1 of the vias at (149.61, 109.87), (147.28, 99.77), (156.98, 104.26), (156.98, 108.82)"
+    },
+    {
+      "severity": "error",
+      "message": "[ddr] DDR_CS1 has 4 vias (limit 3; TI SPRAD06C Tables 3-6/3-7: <= 2 per data trace, 3 per CA/CK trace)",
+      "where": "DDR_CS1",
+      "fix": "reroute DDR_CS1 on one layer between its end vias, removing 1 of the vias at (156.18, 108.82), (153.36, 109.95), (155.91, 107.12), (145.63, 100.75)"
+    },
+    {
+      "severity": "error",
+      "message": "[ddr] DDR_DQ17 has 4 vias (limit 2; TI SPRAD06C Tables 3-6/3-7: <= 2 per data trace, 3 per CA/CK trace)",
+      "where": "DDR_DQ17",
+      "fix": "reroute DDR_DQ17 on one layer between its end vias, removing 2 of the vias at (147.93, 103.67), (153.68, 100.35), (154.23, 99.40), (156.98, 102.96)"
+    },
+    {
+      "severity": "error",
+      "message": "[ddr] DDR_DQ18 has 4 vias (limit 2; TI SPRAD06C Tables 3-6/3-7: <= 2 per data trace, 3 per CA/CK trace)",
+      "where": "DDR_DQ18",
+      "fix": "reroute DDR_DQ18 on one layer between its end vias, removing 2 of the vias at (158.21, 102.42), (149.86, 99.62), (149.86, 100.42), (147.28, 103.67)"
+    },
+    {
+      "severity": "error",
+      "message": "[ddr] DDR_DQ19 has 4 vias (limit 2; TI SPRAD06C Tables 3-6/3-7: <= 2 per data trace, 3 per CA/CK trace)",
+      "where": "DDR_DQ19",
+      "fix": "reroute DDR_DQ19 on one layer between its end vias, removing 2 of the vias at (147.93, 105.62), (153.26, 99.47), (156.98, 100.37), (153.26, 100.77)"
+    },
+    {
+      "severity": "error",
+      "message": "[ddr] DDR_DQ21 has 4 vias (limit 2; TI SPRAD06C Tables 3-6/3-7: <= 2 per data trace, 3 per CA/CK trace)",
+      "where": "DDR_DQ21",
+      "fix": "reroute DDR_DQ21 on one layer between its end vias, removing 2 of the vias at (154.53, 107.00), (155.38, 102.96), (147.93, 108.22), (154.53, 106.00)"
+    },
+    {
+      "severity": "error",
+      "message": "[ddr] DDR_DQ23 has 4 vias (limit 2; TI SPRAD06C Tables 3-6/3-7: <= 2 per data trace, 3 per CA/CK trace)",
+      "where": "DDR_DQ23",
+      "fix": "reroute DDR_DQ23 on one layer between its end vias, removing 2 of the vias at (147.28, 108.22), (149.76, 106.45), (148.88, 107.17), (155.38, 102.31)"
+    },
+    {
+      "severity": "error",
+      "message": "[ddr] DDR_DQ24 has 3 vias (limit 2; TI SPRAD06C Tables 3-6/3-7: <= 2 per data trace, 3 per CA/CK trace)",
+      "where": "DDR_DQ24",
+      "fix": "reroute DDR_DQ24 on one layer between its end vias, removing 1 of the vias at (159.81, 103.92), (160.98, 101.01), (146.63, 105.62)"
+    },
+    {
+      "severity": "error",
+      "message": "[ddr] DDR_DQ4 has 4 vias (limit 2; TI SPRAD06C Tables 3-6/3-7: <= 2 per data trace, 3 per CA/CK trace)",
+      "where": "DDR_DQ4",
+      "fix": "reroute DDR_DQ4 on one layer between its end vias, removing 2 of the vias at (160.98, 112.07), (154.96, 112.30), (154.96, 110.52), (147.93, 109.52)"
+    },
+    {
+      "severity": "error",
+      "message": "[ddr] DDR_DQ5 has 4 vias (limit 2; TI SPRAD06C Tables 3-6/3-7: <= 2 per data trace, 3 per CA/CK trace)",
+      "where": "DDR_DQ5",
+      "fix": "reroute DDR_DQ5 on one layer between its end vias, removing 2 of the vias at (148.81, 111.20), (154.11, 110.75), (154.16, 114.20), (161.78, 114.20)"
+    },
+    {
+      "severity": "error",
+      "message": "[ddr] DDR_DQS3_N has 4 vias (limit 2; TI SPRAD06C Tables 3-6/3-7: <= 2 per data trace, 3 per CA/CK trace)",
+      "where": "DDR_DQS3_N",
+      "fix": "reroute DDR_DQS3_N on one layer between its end vias, removing 2 of the vias at (147.93, 104.97), (161.78, 102.31), (159.51, 100.35), (158.78, 99.62)"
+    },
+    {
+      "severity": "error",
+      "message": "[ddr] DDR_ODT0 has 4 vias (limit 3; TI SPRAD06C Tables 3-6/3-7: <= 2 per data trace, 3 per CA/CK trace)",
+      "where": "DDR_ODT0",
+      "fix": "reroute DDR_ODT0 on one layer between its end vias, removing 1 of the vias at (147.28, 98.47), (148.09, 119.39), (155.38, 103.61), (158.75, 100.34)"
+    },
+    {
+      "severity": "error",
+      "message": "[ddr] DDR_ODT1 has 4 vias (limit 3; TI SPRAD06C Tables 3-6/3-7: <= 2 per data trace, 3 per CA/CK trace)",
+      "where": "DDR_ODT1",
+      "fix": "reroute DDR_ODT1 on one layer between its end vias, removing 1 of the vias at (149.41, 119.45), (155.38, 109.47), (151.01, 112.42), (145.33, 98.47)"
+    },
+    {
+      "severity": "error",
+      "message": "[ddr] via counts in byte - byte 0 differ by 2 (DDR_DQ4 4, DDR_DM0 2; allowed 0, TI SPRAD06C Tables 3-6/3-7)",
+      "where": "DDR_DQ4",
+      "fix": "route the group's nets with the same layer changes"
+    },
+    {
+      "severity": "error",
+      "message": "[ddr] via counts in byte - byte 2 differ by 2 (DDR_DQ17 4, DDR_DM2 2; allowed 0, TI SPRAD06C Tables 3-6/3-7)",
+      "where": "DDR_DQ17",
+      "fix": "route the group's nets with the same layer changes"
+    },
+    {
+      "severity": "error",
+      "message": "[ddr] via counts in byte - byte 3 differ by 2 (DDR_DQS3_N 4, DDR_DM3 2; allowed 0, TI SPRAD06C Tables 3-6/3-7)",
+      "where": "DDR_DQS3_N",
+      "fix": "route the group's nets with the same layer changes"
+    },
+    {
+      "severity": "error",
+      "message": "[ddr] via counts in the CA group differ by 4 (DDR_CA5 7, DDR_CA1 3; allowed 1, TI SPRAD06C Tables 3-6/3-7)",
+      "where": "DDR_CA5",
+      "fix": "route the group's nets with the same layer changes"
+    },
+    {
+      "severity": "error",
+      "message": "[ddr] DDR_DQ28: 26.6 mm of track closer than 3w (own group) / 5w (others) centre to centre; TI SPRAD06C Tables 3-6/3-7 allows 2w for at most 12.7 mm near the ends",
+      "where": "DDR_DQ28",
+      "fix": "spread the lane outside the ball fields (3w within the byte or CA group, 5w to other nets)"
+    },
+    {
+      "severity": "error",
+      "message": "[ddr] DDR_DQ30: 23.3 mm of track closer than 3w (own group) / 5w (others) centre to centre; TI SPRAD06C Tables 3-6/3-7 allows 2w for at most 12.7 mm near the ends",
+      "where": "DDR_DQ30",
+      "fix": "spread the lane outside the ball fields (3w within the byte or CA group, 5w to other nets)"
+    },
+    {
+      "severity": "error",
+      "message": "[ddr] DDR_DQ27: 21.5 mm of track closer than 3w (own group) / 5w (others) centre to centre; TI SPRAD06C Tables 3-6/3-7 allows 2w for at most 12.7 mm near the ends",
+      "where": "DDR_DQ27",
+      "fix": "spread the lane outside the ball fields (3w within the byte or CA group, 5w to other nets)"
+    },
+    {
+      "severity": "error",
+      "message": "[ddr] DDR_DQ0: 19.8 mm of track closer than 3w (own group) / 5w (others) centre to centre; TI SPRAD06C Tables 3-6/3-7 allows 2w for at most 12.7 mm near the ends",
+      "where": "DDR_DQ0",
+      "fix": "spread the lane outside the ball fields (3w within the byte or CA group, 5w to other nets)"
+    },
+    {
+      "severity": "error",
+      "message": "[ddr] DDR_DQ7: 19.2 mm of track closer than 3w (own group) / 5w (others) centre to centre; TI SPRAD06C Tables 3-6/3-7 allows 2w for at most 12.7 mm near the ends",
+      "where": "DDR_DQ7",
+      "fix": "spread the lane outside the ball fields (3w within the byte or CA group, 5w to other nets)"
+    },
+    {
+      "severity": "error",
+      "message": "[ddr] DDR_DQ12: 17.0 mm of track closer than 3w (own group) / 5w (others) centre to centre; TI SPRAD06C Tables 3-6/3-7 allows 2w for at most 12.7 mm near the ends",
+      "where": "DDR_DQ12",
+      "fix": "spread the lane outside the ball fields (3w within the byte or CA group, 5w to other nets)"
+    },
+    {
+      "severity": "error",
+      "message": "[ddr] DDR_DQ2: 15.5 mm of track closer than 3w (own group) / 5w (others) centre to centre; TI SPRAD06C Tables 3-6/3-7 allows 2w for at most 12.7 mm near the ends",
+      "where": "DDR_DQ2",
+      "fix": "spread the lane outside the ball fields (3w within the byte or CA group, 5w to other nets)"
+    },
+    {
+      "severity": "error",
+      "message": "[ddr] DDR_DQ8: 14.5 mm of track closer than 3w (own group) / 5w (others) centre to centre; TI SPRAD06C Tables 3-6/3-7 allows 2w for at most 12.7 mm near the ends",
+      "where": "DDR_DQ8",
+      "fix": "spread the lane outside the ball fields (3w within the byte or CA group, 5w to other nets)"
+    },
+    {
+      "severity": "error",
+      "message": "[ddr] DDR_DQ15: 13.0 mm of track closer than 3w (own group) / 5w (others) centre to centre; TI SPRAD06C Tables 3-6/3-7 allows 2w for at most 12.7 mm near the ends",
+      "where": "DDR_DQ15",
+      "fix": "spread the lane outside the ball fields (3w within the byte or CA group, 5w to other nets)"
+    },
+    {
+      "severity": "error",
+      "message": "[ddr] DDR_DQS0_N: 13.0 mm of track closer than 3w (own group) / 5w (others) centre to centre; TI SPRAD06C Tables 3-6/3-7 allows 2w for at most 12.7 mm near the ends",
+      "where": "DDR_DQS0_N",
+      "fix": "spread the lane outside the ball fields (3w within the byte or CA group, 5w to other nets)"
+    },
+    {
+      "severity": "error",
+      "message": "[high_speed] DDR_CTRL: lengths spread 20.08 mm (longest DDR_ODT0 43.72, shortest DDR_RST_N 23.64); allowed 15.0 mm",
+      "where": "DDR_CTRL",
+      "fix": ""
+    },
+    {
+      "severity": "error",
+      "message": "[high_speed] USB_DIFF: USB1_DP/USB1_DM impedance cannot be computed (no stackup, or the pair is not routed side by side)",
+      "where": "USB_DIFF",
+      "fix": ""
+    },
+    {
+      "severity": "error",
+      "message": "[usb] skew mm 0.2578 exceeds 0.25",
+      "where": "TYPEC1.A6/A7",
+      "fix": ""
+    },
+    {
+      "severity": "error",
+      "message": "[usb] protection branch mm 2.9329 exceeds 2.0",
+      "where": "TYPEC1.A6/A7",
+      "fix": ""
+    },
+    {
+      "severity": "error",
+      "message": "[usb] skew mm 2.5011 exceeds 0.25",
+      "where": "TYPEC1.B6/B7",
+      "fix": ""
+    },
+    {
+      "severity": "error",
+      "message": "[usb] skew ps 14.9114 exceeds 2.0",
+      "where": "TYPEC1.B6/B7",
+      "fix": ""
+    },
+    {
+      "severity": "error",
+      "message": "[usb] protection branch mm 3.8424 exceeds 2.0",
+      "where": "TYPEC1.B6/B7",
+      "fix": ""
+    },
+    {
+      "severity": "error",
+      "message": "[usb] Coupled share 0.061 below 0.5 or unknown",
+      "where": "USB1_DP/USB1_DM",
+      "fix": ""
+    },
+    {
+      "severity": "error",
+      "message": "[usb] skew mm 1.1118 exceeds 0.25",
+      "where": "TYPEC2.A6/A7",
+      "fix": ""
+    },
+    {
+      "severity": "error",
+      "message": "[usb] skew ps 16.3544 exceeds 2.0",
+      "where": "TYPEC2.A6/A7",
+      "fix": ""
+    },
+    {
+      "severity": "error",
+      "message": "[usb] protection branch mm 14.1596 exceeds 2.0",
+      "where": "TYPEC2.A6/A7",
+      "fix": ""
+    },
+    {
+      "severity": "error",
+      "message": "[usb] skew mm 0.3969 exceeds 0.25",
+      "where": "TYPEC2.B6/B7",
+      "fix": ""
+    },
+    {
+      "severity": "error",
+      "message": "[usb] skew ps 6.8348 exceeds 2.0",
+      "where": "TYPEC2.B6/B7",
+      "fix": ""
+    },
+    {
+      "severity": "error",
+      "message": "[usb] protection branch mm 14.1596 exceeds 2.0",
+      "where": "TYPEC2.B6/B7",
+      "fix": ""
+    },
+    {
+      "severity": "error",
+      "message": "[usb] skew mm 1.1353 exceeds 0.25",
+      "where": "J1.6/5",
+      "fix": ""
+    },
+    {
+      "severity": "error",
+      "message": "[usb] skew ps 8.4281 exceeds 2.0",
+      "where": "J1.6/5",
+      "fix": ""
+    },
+    {
+      "severity": "error",
+      "message": "[usb] protection branch mm 7.1799 exceeds 2.0",
+      "where": "J1.6/5",
+      "fix": ""
+    },
+    {
+      "severity": "error",
+      "message": "[usb] skew mm 1.1352 exceeds 0.25",
+      "where": "J1.4/3",
+      "fix": ""
+    },
+    {
+      "severity": "error",
+      "message": "[usb] skew ps 8.4276 exceeds 2.0",
+      "where": "J1.4/3",
+      "fix": ""
+    },
+    {
+      "severity": "error",
+      "message": "[usb] protection branch mm 9.2696 exceeds 2.0",
+      "where": "J1.4/3",
+      "fix": ""
+    },
+    {
+      "severity": "error",
+      "message": "Missing or stale channel evidence for lpddr4-read-setup, lpddr4-read-hold, lpddr4-write-setup, lpddr4-write-hold, lpddr4-ca-setup, lpddr4-ca-hold, usb0-eye, usb1-eye, usb2-eye, usb3-eye, pdn-impedance",
+      "where": "rea/margins.json",
+      "fix": ""
+    }
+  ],
+  "metrics": {
+    "inputs_sha256": "e904e9dcaab9dd39527fc8d0598f0757c08b196e1ec84e7a7db3c5e877525c26",
+    "spacing": {
+      "smd_spacing": {
+        "checked": 160,
+        "unclassified": [
+          "ANT1",
+          "CP26",
+          "D1",
+          "D17",
+          "D2",
+          "ED10",
+          "ED13",
+          "ED14",
+          "ED15",
+          "ED16",
+          "ED17",
+          "ED18",
+          "ED2",
+          "ED3",
+          "ED4",
+          "ED5",
+          "ED6",
+          "ED7",
+          "ED8",
+          "ED9",
+          "FL1",
+          "HDMI1",
+          "J1",
+          "L2",
+          "L4",
+          "LP1",
+          "LP2",
+          "LP3",
+          "TF1",
+          "TP1",
+          "TYPEC1",
+          "TYPEC2",
+          "U61",
+          "XS1",
+          "Y2"
+        ],
+        "pairs": [
+          {
+            "refs": [
+              "CP11",
+              "U6"
+            ],
+            "side": "top",
+            "gap_mm": 0.127924,
+            "recommended_mm": 1.0
+          },
+          {
+            "refs": [
+              "U3",
+              "U4"
+            ],
+            "side": "top",
+            "gap_mm": 0.1325,
+            "recommended_mm": 0.4
+          },
+          {
+            "refs": [
+              "CU7",
+              "U7"
+            ],
+            "side": "top",
+            "gap_mm": 0.15,
+            "recommended_mm": 1.0
+          },
+          {
+            "refs": [
+              "RP4",
+              "U7"
+            ],
+            "side": "top",
+            "gap_mm": 0.159,
+            "recommended_mm": 1.0
+          },
+          {
+            "refs": [
+              "RS8",
+              "U1"
+            ],
+            "side": "top",
+            "gap_mm": 0.17091,
+            "recommended_mm": 1.0
+          },
+          {
+            "refs": [
+              "Q2",
+              "U4"
+            ],
+            "side": "top",
+            "gap_mm": 0.1735,
+            "recommended_mm": 0.4
+          },
+          {
+            "refs": [
+              "L3",
+              "U2"
+            ],
+            "side": "top",
+            "gap_mm": 0.188001,
+            "recommended_mm": 1.0
+          },
+          {
+            "refs": [
+              "RP3",
+              "U7"
+            ],
+            "side": "top",
+            "gap_mm": 0.245499,
+            "recommended_mm": 1.0
+          },
+          {
+            "refs": [
+              "CP6",
+              "U2"
+            ],
+            "side": "top",
+            "gap_mm": 0.248659,
+            "recommended_mm": 1.0
+          },
+          {
+            "refs": [
+              "CS5",
+              "U1"
+            ],
+            "side": "top",
+            "gap_mm": 0.26909,
+            "recommended_mm": 1.0
+          },
+          {
+            "refs": [
+              "CD4",
+              "UD1"
+            ],
+            "side": "top",
+            "gap_mm": 0.28326,
+            "recommended_mm": 1.0
+          },
+          {
+            "refs": [
+              "CD6",
+              "UD1"
+            ],
+            "side": "top",
+            "gap_mm": 0.28326,
+            "recommended_mm": 1.0
+          },
+          {
+            "refs": [
+              "R40",
+              "U1"
+            ],
+            "side": "top",
+            "gap_mm": 0.29557,
+            "recommended_mm": 1.0
+          },
+          {
+            "refs": [
+              "R41",
+              "U1"
+            ],
+            "side": "top",
+            "gap_mm": 0.29557,
+            "recommended_mm": 1.0
+          },
+          {
+            "refs": [
+              "CP1",
+              "U2"
+            ],
+            "side": "top",
+            "gap_mm": 0.3175,
+            "recommended_mm": 1.0
+          },
+          {
+            "refs": [
+              "CD5",
+              "UD1"
+            ],
+            "side": "top",
+            "gap_mm": 0.35326,
+            "recommended_mm": 1.0
+          },
+          {
+            "refs": [
+              "CW5",
+              "U60"
+            ],
+            "side": "top",
+            "gap_mm": 0.35521,
+            "recommended_mm": 1.0
+          },
+          {
+            "refs": [
+              "R44",
+              "U1"
+            ],
+            "side": "top",
+            "gap_mm": 0.41057,
+            "recommended_mm": 1.0
+          },
+          {
+            "refs": [
+              "CS1",
+              "U1"
+            ],
+            "side": "top",
+            "gap_mm": 0.42443,
+            "recommended_mm": 1.0
+          },
+          {
+            "refs": [
+              "CS2",
+              "U1"
+            ],
+            "side": "top",
+            "gap_mm": 0.42443,
+            "recommended_mm": 1.0
+          },
+          {
+            "refs": [
+              "RS3",
+              "U1"
+            ],
+            "side": "top",
+            "gap_mm": 0.42443,
+            "recommended_mm": 1.0
+          },
+          {
+            "refs": [
+              "CD7",
+              "UD1"
+            ],
+            "side": "top",
+            "gap_mm": 0.445601,
+            "recommended_mm": 1.0
+          },
+          {
+            "refs": [
+              "CP5",
+              "U1"
+            ],
+            "side": "top",
+            "gap_mm": 0.55909,
+            "recommended_mm": 1.0
+          },
+          {
+            "refs": [
+              "CP9",
+              "U1"
+            ],
+            "side": "top",
+            "gap_mm": 0.60943,
+            "recommended_mm": 1.0
+          },
+          {
+            "refs": [
+              "CP7",
+              "U1"
+            ],
+            "side": "top",
+            "gap_mm": 0.61909,
+            "recommended_mm": 1.0
+          },
+          {
+            "refs": [
+              "CS4",
+              "U1"
+            ],
+            "side": "top",
+            "gap_mm": 0.67909,
+            "recommended_mm": 1.0
+          },
+          {
+            "refs": [
+              "RE1",
+              "U6"
+            ],
+            "side": "top",
+            "gap_mm": 0.712923,
+            "recommended_mm": 1.0
+          },
+          {
+            "refs": [
+              "RE2",
+              "U6"
+            ],
+            "side": "top",
+            "gap_mm": 0.712923,
+            "recommended_mm": 1.0
+          },
+          {
+            "refs": [
+              "RW2",
+              "U1"
+            ],
+            "side": "top",
+            "gap_mm": 0.73909,
+            "recommended_mm": 1.0
+          },
+          {
+            "refs": [
+              "C43",
+              "U1"
+            ],
+            "side": "top",
+            "gap_mm": 0.84409,
+            "recommended_mm": 1.0
+          },
+          {
+            "refs": [
+              "U1",
+              "U4"
+            ],
+            "side": "top",
+            "gap_mm": 0.962,
+            "recommended_mm": 1.0
+          },
+          {
+            "refs": [
+              "U5",
+              "UD1"
+            ],
+            "side": "top",
+            "gap_mm": 0.962001,
+            "recommended_mm": 1.0
+          },
+          {
+            "refs": [
+              "U1",
+              "U5"
+            ],
+            "side": "top",
+            "gap_mm": 0.966829,
+            "recommended_mm": 1.0
+          },
+          {
+            "refs": [
+              "U4",
+              "UD1"
+            ],
+            "side": "top",
+            "gap_mm": 0.96683,
+            "recommended_mm": 1.0
+          }
+        ]
+      }
+    },
+    "decoupling": {
+      "decoupling:main": {
+        "caps": 38,
+        "far": 30,
+        "worst_mm": 46.9,
+        "pads_without_via": 9,
+        "rails_short_of_caps": 6
+      }
+    },
+    "ddr": {
+      "ddr_rules": "LPDDR4, TI AM62x guide (per-bit trained controller, <= 3200 MT/s): TI SPRAD06C Tables 3-6/3-7",
+      "ddr_nets": 59,
+      "ps_per_mm": {
+        "F.Cu": 5.691,
+        "In1.Cu": 5.61,
+        "In2.Cu": 6.918,
+        "In3.Cu": 6.918,
+        "In4.Cu": 6.929,
+        "In5.Cu": 6.929,
+        "In6.Cu": 6.918,
+        "In7.Cu": 6.918,
+        "In8.Cu": 5.61,
+        "B.Cu": 5.691
+      },
+      "ddr_plane_misses": 0,
+      "ddr_spacing_over_relax": 10,
+      "ddr_spacing_below_2w": 0
+    },
+    "high_speed": {
+      "DDR_CK": {
+        "nets": 2,
+        "pairs": 1,
+        "plane_misses": 0
+      },
+      "DDR_DQS0": {
+        "nets": 2,
+        "pairs": 1,
+        "plane_misses": 0
+      },
+      "DDR_DQS1": {
+        "nets": 2,
+        "pairs": 1,
+        "plane_misses": 0
+      },
+      "DDR_DQS2": {
+        "nets": 2,
+        "pairs": 1,
+        "plane_misses": 0
+      },
+      "DDR_DQS3": {
+        "nets": 2,
+        "pairs": 1,
+        "plane_misses": 0
+      },
+      "DDR_CA": {
+        "nets": 8,
+        "spread_mm": 22.95,
+        "plane_misses": 0
+      },
+      "DDR_CKE": {
+        "nets": 2,
+        "spread_mm": 1.97,
+        "plane_misses": 0
+      },
+      "DDR_CTRL": {
+        "nets": 3,
+        "spread_mm": 20.08
+      },
+      "DDR_BYTE0": {
+        "nets": 9,
+        "spread_mm": 9.58,
+        "plane_misses": 0
+      },
+      "DDR_BYTE1": {
+        "nets": 9,
+        "spread_mm": 16.74,
+        "plane_misses": 0
+      },
+      "DDR_BYTE2": {
+        "nets": 9,
+        "spread_mm": 8.21,
+        "plane_misses": 0
+      },
+      "DDR_BYTE3": {
+        "nets": 9,
+        "spread_mm": 17.24,
+        "plane_misses": 0
+      },
+      "HDMI_TMDS": {
+        "nets": 8,
+        "pairs": 4,
+        "plane_misses": 0
+      },
+      "USB_DIFF": {
+        "nets": 8,
+        "pairs": 4,
+        "plane_misses": 0
+      }
+    },
+    "usb": {
+      "USB0_DP/USB0_DM": {
+        "quality": {
+          "coupled": 0.725,
+          "spacing": {
+            "USB0_DP": {
+              "gap_p5": 0.1071,
+              "share_mate_3w": 0.725,
+              "mate_cv": 0.3
+            },
+            "USB0_DM": {
+              "gap_p5": 0.1071,
+              "share_mate_3w": 0.752,
+              "mate_cv": 0.285
+            }
+          }
+        },
+        "legs": [
+          {
+            "A6": {
+              "mm": 18.496405744147594,
+              "ps": 127.82668190416419,
+              "branches_mm": {
+                "1": 1.182898266315597,
+                "6": 2.932898266315597
+              }
+            },
+            "B6": {
+              "mm": 18.47519492733152,
+              "ps": 127.67993723793728,
+              "branches_mm": {
+                "1": 2.0923900188455367,
+                "6": 3.8423900188455367
+              }
+            }
+          },
+          {
+            "A7": {
+              "mm": 18.754171365040047,
+              "ps": 127.99551518290212,
+              "branches_mm": {
+                "3": 0.0,
+                "4": 1.4500000000000028
+              }
+            },
+            "B7": {
+              "mm": 20.976303473770614,
+              "ps": 142.59138124380166,
+              "branches_mm": {
+                "3": 0.0,
+                "4": 1.4500000000000028
+              }
+            }
+          }
+        ],
+        "orientations": [
+          {
+            "p": "A6",
+            "n": "A7",
+            "skew_mm": 0.25776562089245303,
+            "skew_ps": 0.1688332787379352,
+            "longest_branch_mm": 2.932898266315597
+          },
+          {
+            "p": "B6",
+            "n": "B7",
+            "skew_mm": 2.501108546439095,
+            "skew_ps": 14.911444005864382,
+            "longest_branch_mm": 3.8423900188455367
+          }
+        ]
+      },
+      "USB1_DP/USB1_DM": {
+        "quality": {
+          "coupled": 0.061,
+          "spacing": {
+            "USB1_DP": {
+              "gap_p5": 0.1848,
+              "share_mate_3w": 0.114,
+              "mate_cv": 0.13
+            },
+            "USB1_DM": {
+              "gap_p5": 0.1754,
+              "share_mate_3w": 0.061,
+              "mate_cv": 0.121
+            }
+          }
+        },
+        "legs": [
+          {
+            "A6": {
+              "mm": 10.296396800711692,
+              "ps": 61.79327960468212,
+              "branches_mm": {
+                "1": 11.859644291799608,
+                "6": 14.15964429179962
+              }
+            },
+            "B6": {
+              "mm": 11.050738198928762,
+              "ps": 66.09402805288458,
+              "branches_mm": {
+                "1": 11.859644291799608,
+                "6": 14.15964429179962
+              }
+            }
+          },
+          {
+            "A7": {
+              "mm": 11.408174908950858,
+              "ps": 78.1476602356933,
+              "branches_mm": {
+                "3": 9.351293814521405,
+                "4": 9.951293814521403
+              }
+            },
+            "B7": {
+              "mm": 10.653833510733786,
+              "ps": 72.92883355577983,
+              "branches_mm": {
+                "3": 9.351293814521405,
+                "4": 9.951293814521403
+              }
+            }
+          }
+        ],
+        "orientations": [
+          {
+            "p": "A6",
+            "n": "A7",
+            "skew_mm": 1.1117781082391662,
+            "skew_ps": 16.354380631011175,
+            "longest_branch_mm": 14.15964429179962
+          },
+          {
+            "p": "B6",
+            "n": "B7",
+            "skew_mm": 0.3969046881949758,
+            "skew_ps": 6.83480550289525,
+            "longest_branch_mm": 14.15964429179962
+          }
+        ]
+      },
+      "USB2_DP/USB2_DM": {
+        "quality": {
+          "coupled": 0.879,
+          "spacing": {
+            "USB2_DP": {
+              "gap_p5": 0.095,
+              "share_mate_3w": 0.879,
+              "mate_cv": 0.42
+            },
+            "USB2_DM": {
+              "gap_p5": 0.095,
+              "share_mate_3w": 0.978,
+              "mate_cv": 0.457
+            }
+          }
+        },
+        "legs": [
+          {
+            "6": {
+              "mm": 25.669377662020818,
+              "ps": 177.45208667148236,
+              "branches_mm": {
+                "5": 7.17994712890294
+              }
+            }
+          },
+          {
+            "5": {
+              "mm": 24.534052407752103,
+              "ps": 169.0239638380676,
+              "branches_mm": {
+                "4": 1.6177883606068502
+              }
+            }
+          }
+        ],
+        "orientations": [
+          {
+            "p": "6",
+            "n": "5",
+            "skew_mm": 1.1353252542687144,
+            "skew_ps": 8.428122833414761,
+            "longest_branch_mm": 7.17994712890294
+          }
+        ]
+      },
+      "USB3_DP/USB3_DM": {
+        "quality": {
+          "coupled": 0.992,
+          "spacing": {
+            "USB3_DP": {
+              "gap_p5": 0.095,
+              "share_mate_3w": 0.992,
+              "mate_cv": 0.349
+            },
+            "USB3_DM": {
+              "gap_p5": 0.095,
+              "share_mate_3w": 0.995,
+              "mate_cv": 0.346
+            }
+          }
+        },
+        "legs": [
+          {
+            "4": {
+              "mm": 27.789209266700947,
+              "ps": 191.93761576163345,
+              "branches_mm": {
+                "2": 9.26962414492092
+              }
+            }
+          },
+          {
+            "3": {
+              "mm": 26.653962983167514,
+              "ps": 183.51003927842726,
+              "branches_mm": {
+                "1": 4.398645823757613
+              }
+            }
+          }
+        ],
+        "orientations": [
+          {
+            "p": "4",
+            "n": "3",
+            "skew_mm": 1.1352462835334336,
+            "skew_ps": 8.427576483206195,
+            "longest_branch_mm": 9.26962414492092
+          }
+        ]
+      }
+    }
+  },
+  "evidence": []
+}
