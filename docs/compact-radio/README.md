@@ -1,10 +1,24 @@
 # Top-side radio and LPDDR4 routing experiment · 17 December 2026
 
-**Fabrication hold.** The [KiCad probe](probe/) has 90 unconnected items. The experimental schematic and board agree on connectivity. Electrical validation, part qualification and routing remain incomplete. Do not generate a BOM or assembly files from it. The published hardware and fabrication files are unchanged.
+**Fabrication hold.** The [KiCad probe](probe/) has 79 unconnected items. The experimental schematic and board agree on connectivity. Electrical validation, part qualification and routing remain incomplete. Do not generate a BOM or assembly files from it. The published hardware and fabrication files are unchanged.
 
 The working design keeps the 65 × 30 mm outline, existing external ports, ten copper layers and first-order HDI process. It trades 5 GHz for a top-side 2.4 GHz radio with Bluetooth and an onboard antenna. All 195 prospective component placements are on top. TP1 is bare underneath. A smaller radio removes the need to mate a cable beside J1. See the [original Zero W comparison](../assembly-stock/README.md) for the different antenna technology.
 
-The [USB-C host controller](USB-HOST.md) connects both CC lines and retains the 0.83 A switch. The current-setting resistor is connected. Input and output distribution remain open. The [spacing report](spacing.json) flags 29 pairs and does not classify U7.
+The [USB-C host controller](USB-HOST.md) connects both CC lines and retains the 0.83 A switch. The current-setting resistor is connected. The protected input reaches U4. Switched output distribution remains open. The [spacing report](spacing.json) flags 29 pairs and does not classify U7.
+
+## Protected 5 V supply
+
+![Protected main supply before and after](fivepic.png)
+
+All 19 +5V pads now share a KiCad group. No other pad grouping changed from [PR 34](https://github.com/CopperPilot/tau-zero-rpi-clone/pull/34). This closes eleven opens, leaving 79 on the board. HDMI_5V and USB1_VBUS are separate switch outputs and still open. ERC and parity pass. Both DRC runs have 98 warnings and zero other errors. The DDR benchmark still fails with 36 findings.
+
+![Rejected split in the In5 reference and replacement path](kpic.png)
+
+A 0.45 mm route on In5 connected the switch inputs and U3 in two vias. It also increased the projected gaps under USB3 DM from 1.44 to 8.32 mm and under DDR_DQ16 from 0.55 to 3.39 mm. A search limited to one additional transition could not avoid the split. Linking reachable regions across multiple layers allowed a 0.32 mm feed through In6, In3, In2 and the bottom. The switch branch to U5 uses 0.20 mm copper. This first replacement also gave 88 opens with seven added vias. No other net lost projected reference coverage. USB, HDMI and memory strobe and clock skew estimates stayed unchanged.
+
+The U6 to U3 escape path measures 30.91 mm, about 0.10 Ω of trace at 15.2 µm inner and 35 µm outer copper before adding the parallel In7 connection. The header branch widens to 0.60 mm at the east edge. A 0.10 mm local offset of LRADC makes room for the ED11 feed, adding 0.083 mm to LRADC. CC4 and CC7 stay at the lower edge after alternative locations overlapped DP40 and H4. Check effective decoupling at the loads, barrel resistance, simultaneous load, voltage drop and thermal margin before release. The total 5 V network measures 190.12 mm.
+
+There are 2,793 tracks and 898 vias, up 13 through vias from PR 34. The existing bore and pad sizes are unchanged. No component, stack or assembly change.
 
 ## I/O supply escape
 
@@ -241,7 +255,7 @@ Verify from this directory with KiCad 10.0.4 and its Python bindings.
     kicad-cli pcb drc --schematic-parity --format json --refill-zones -o /tmp/refill.json probe/tau-zero-rpi-clone.kicad_pcb
     /usr/bin/python3 -c "import pcbnew as k; b=k.LoadBoard('probe/tau-zero-rpi-clone.kicad_pcb'); print(b.GetConnectivity().GetUnconnectedCount(False))"
 
-Both reports now have 90 opens, 98 warnings and zero other errors. For earlier dense probes the CLI stopped at 499 listed opens. [REA v199](https://github.com/CopperPilot/rea-hardware/pull/64) uses KiCad connectivity to recover the full count.
+Both reports now have 79 opens, 98 warnings and zero other errors. For earlier dense probes the CLI stopped at 499 listed opens. [REA v199](https://github.com/CopperPilot/rea-hardware/pull/64) uses KiCad connectivity to recover the full count.
 
 ## Supply and electrical limits
 
