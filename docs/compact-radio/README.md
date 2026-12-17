@@ -1,16 +1,28 @@
 # Top-side radio and LPDDR4 routing experiment · 17 December 2026
 
-**Fabrication hold.** The [KiCad probe](probe/) has 109 unconnected items. The experimental schematic and board agree on connectivity. Electrical validation, part qualification and routing remain incomplete. Do not generate a BOM or assembly files from it. The published hardware and fabrication files are unchanged.
+**Fabrication hold.** The [KiCad probe](probe/) has 90 unconnected items. The experimental schematic and board agree on connectivity. Electrical validation, part qualification and routing remain incomplete. Do not generate a BOM or assembly files from it. The published hardware and fabrication files are unchanged.
 
 The working design keeps the 65 × 30 mm outline, existing external ports, ten copper layers and first-order HDI process. It trades 5 GHz for a top-side 2.4 GHz radio with Bluetooth and an onboard antenna. All 195 prospective component placements are on top. TP1 is bare underneath. A smaller radio removes the need to mate a cable beside J1. See the [original Zero W comparison](../assembly-stock/README.md) for the different antenna technology.
 
 The [USB-C host controller](USB-HOST.md) connects both CC lines and retains the 0.83 A switch. The current-setting resistor is connected. Input and output distribution remain open. The [spacing report](spacing.json) flags 29 pairs and does not classify U7.
 
+## I/O supply escape
+
+All 20 pads of +3V3_VCC_IO now share one KiCad group. This is the only change to pad groups since [PR 33](https://github.com/CopperPilot/tau-zero-rpi-clone/pull/33). Both checks fall from 109 to 90 opens, with the same 98 warnings, zero other errors, clean ERC and clean parity. The 188 mm I/O network needs load and drop analysis. No stack, BOM or assembly change.
+
+![PMIC escape under USB0](iopic.png)
+
+A first pass left the source at U2 pin 12 isolated. The In2 pair occupied the only practical via site. The first offset reduced modeled differential impedance to 88.4 Ω. A 0.21 mm shift with 0.17 mm median edge gap restores the 89.3 Ω estimate at the original width and layer. Projected reference coverage rises from 94.4% to 94.5%. Sampled coupled share holds at 1.0. Worst modeled branch skew drops from 14.435 to 14.149 ps, while another branch rises from 13.651 to 13.937 ps. The new In6 and In3 link feeds the adjacent SoC group directly through a via at x 136.79, y 97.76.
+
+![SD, PWM and SPI at the final I/O ball](jpic.png)
+
+A direct via at J6 conflicted with SDC0_D2. Moving D2 further east shorted DDR_ODT0 and SDC0_D1. A smaller via pad worked in isolation. The selected design retains the original 0.38 mm D2 pad and 0.15 mm drill. Moving its center 0.038 mm and adjusting PWM2 and SPI1_MISO frees the site. D2 grows by 0.058 mm and loses 0.012 mm of projected reference coverage across both outer layers. PWM length stays constant and MISO adds 0.041 mm. Verify the tight J6 escape against supplier tolerances. The board now has 2,703 tracks and 885 vias. The 18 added through vias use the existing 0.25/0.15 mm geometry. No unlike-net laser via gap below 0.24 mm was found. DDR still fails with 36 findings.
+
 ## Main 3.3 V distribution
 
 ![3.3 V before and after distribution](rail3pic.png)
 
-From [the switch checkpoint](https://github.com/CopperPilot/tau-zero-rpi-clone/pull/32), only +3V3 changed pad groups. Opens fell from 30 to four on this rail and from 135 to 109 overall. U60.F7, CS15.1, ED10.5 and R20.1 remain isolated. U3 feedback is still open. The separate +3V3_VCC_IO net remains unfinished.
+From [the switch checkpoint](https://github.com/CopperPilot/tau-zero-rpi-clone/pull/32), only +3V3 changed pad groups. Opens fell from 30 to four on this rail and from 135 to 109 overall. U60.F7, CS15.1, ED10.5 and R20.1 remain isolated. U3 feedback is still open. The separate +3V3_VCC_IO net was unfinished here.
 
 The first 0.18 mm pass reached 112 opens but added 46 warnings. Re-centering removed 41. Two redundant drills in plated DP40 holes accounted for four warnings and an unused via at Q2 for one. Reusing the header holes and connecting Q2 directly on top removed all five. Two 0.12 mm resistor branches reached 109. The new feed starts at L2 rather than at the CC pull-up. The wider sections use 0.21 to 0.45 mm copper.
 
@@ -229,7 +241,7 @@ Verify from this directory with KiCad 10.0.4 and its Python bindings.
     kicad-cli pcb drc --schematic-parity --format json --refill-zones -o /tmp/refill.json probe/tau-zero-rpi-clone.kicad_pcb
     /usr/bin/python3 -c "import pcbnew as k; b=k.LoadBoard('probe/tau-zero-rpi-clone.kicad_pcb'); print(b.GetConnectivity().GetUnconnectedCount(False))"
 
-Both reports now have 109 opens, 98 warnings and zero other errors. For earlier dense probes the CLI stopped at 499 listed opens. [REA v199](https://github.com/CopperPilot/rea-hardware/pull/64) uses KiCad connectivity to recover the full count.
+Both reports now have 90 opens, 98 warnings and zero other errors. For earlier dense probes the CLI stopped at 499 listed opens. [REA v199](https://github.com/CopperPilot/rea-hardware/pull/64) uses KiCad connectivity to recover the full count.
 
 ## Supply and electrical limits
 
