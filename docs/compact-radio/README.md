@@ -1,10 +1,20 @@
 # Top-side radio and LPDDR4 routing experiment · 17 December 2026
 
-**Fabrication hold.** The [KiCad probe](probe/) has 36 unconnected items. The experimental schematic and board agree on connectivity. Electrical validation, part qualification and routing remain incomplete. Do not generate a BOM or assembly files from it. The published hardware and fabrication files are unchanged.
+**Fabrication hold.** The [KiCad probe](probe/) has 34 unconnected items. The experimental schematic and board agree on connectivity. Electrical validation, part qualification and routing remain incomplete. Do not generate a BOM or assembly files from it. The published hardware and fabrication files are unchanged.
 
 The working design keeps the 65 × 30 mm outline, existing external ports, ten copper layers and first-order HDI process. It trades 5 GHz for a top-side 2.4 GHz radio with Bluetooth and an onboard antenna. All 195 prospective component placements are on top. TP1 is bare underneath. A smaller radio removes the need to mate a cable beside J1. See the [original Zero W comparison](../assembly-stock/README.md) for the different antenna technology.
 
 The [USB-C host controller](USB-HOST.md) connects both CC lines and retains the 0.83 A switch. The current-setting resistor is connected. The protected input reaches U4. The switched output reaches both TYPEC2 contacts. The [spacing report](spacing.json) flags 33 pairs and does not classify U7.
+
+## Indicator placement and status signal
+
+At [the regulator checkpoint](https://github.com/CopperPilot/tau-zero-rpi-clone/pull/44), R4 was more than 30 mm from D1 and the status input at U1.G3 was blocked by GPIO_PI2. Using the two positions vacated by the feedback divider moved the power indicator from the USB edge to the expansion header edge. D1 and R4 now join with 0.575 mm on top. D2 stays beside the card slot. Confirm sight lines with the intended case and an installed header.
+
+![Power and status LEDs](ledpair.png)
+
+Moving GPIO_PI2 and HDMI_SCL locally on In6 allowed a 25.03 mm status connection to R7. GPIO_PI2 holds length. HDMI_SCL grows by 0.41 mm with 0.02 mm more projected reference gap. The status trace has about 1.97 mm of projected gaps. No differential geometry or placement of ports changed. Tracks rise from 3,164 to 3,189 and vias from 958 to 963. Existing spans and parts are unchanged.
+
+KiCad saved and refilled checks have 34 opens, no errors, 97 warnings and clean parity. ERC is clean. The assembly screen still flags 33 pairs and DDR screening still has 36 findings. Fabrication remains on hold.
 
 ## Buck feedback and USB enable
 
