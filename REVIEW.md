@@ -192,3 +192,40 @@ Direct LCSC confirmed quantity on 56/59. C25077 showed zero for ten needed. C983
 returned no product detail. Stock is not reserved. JLCPCB quantity breaks yield $248.14 in parts
 before attrition. The [original $704.07 estimate](fab/QUOTE.md) includes $248.59 for parts,
 $228.78 assumed PCB cost, $204.20 assembly and $22.50 shipping. No supplier quote has been received.
+
+## 17 December 2026 · DQS0 tuning and a local fabrication check
+
+The ordinary tuner could not extend DQS0+ along the 12.25 mm parallel run because
+DM0 and DQS0− occupy its sides. [REA v190](https://github.com/CopperPilot/rea-hardware/pull/55)
+can replace a named chain on each leg. Run `rea-hw pair-trial board.kicad_pcb docs/routing-v189/plan.json --max-seconds 45`
+on the 32-open experimental checkpoint before tuning. The [plan](docs/routing-v189/plan.json)
+requires the old tracks to match. The published layout has different copper.
+
+![DQS0 tuning at the two ends](docs/routing-v189/dqs0.png)
+
+| Board measurement | Before | After |
+| --- | ---: | ---: |
+| DQS0− path | 23.772 mm | 22.819 mm |
+| DQS0+ path | 22.163 mm | 22.809 mm |
+| Absolute delay difference | 11.131 ps | 0.067 ps |
+| In6 length within 0.36 mm of mate, + / − | 95.6% / 91.0% | 92.3% / 95.8% |
+| In6 centreline over filled In8 ground, + / − | 97.08% / 97.35% | 97.15% / 97.22% |
+| DDR / high-speed errors | 17 / 4 | 16 / 3 |
+
+The N detour disappeared and P gained a 0.47 mm high correction near the DRAM via.
+The new location crowds the escape. The 0.09 mm width, 0.11 mm main gap and two vias
+per leg are unchanged. The model estimates 94.3 Ω on the parallel run. The adjacent
+In5 fill under the pair changes between +3.3 V and DRAM power. Ground coverage on In8
+does not rule out a return path discontinuity there. Proximity is a geometry proxy.
+H616 package delays and SI still need validation. A timeout and a skew regression
+both left the original file hash intact.
+
+**Experimental package on hold.** KiCad 10.0.4 found zero DRC errors, 386 warnings and
+32 unconnected items saved and refilled. ERC still warns on XS1. [REA v191](https://github.com/CopperPilot/rea-hardware/pull/56)
+replotted a refilled copy and matched all 17 Gerbers and four Excellon files against
+the local ZIP. A negative control changed only the front-to-In1 drill from 0.10 to
+0.15 mm and was rejected. The local BOM has 59 lines and the new CPL has 176 positions.
+This confirms plot fidelity only. No order, quote, fabrication or bring-up has occurred.
+
+Experimental board SHA-256 `eaaaee27faafe4a976b1e9c956709027db28f3071df75a77fb1e9d5b13fef48b`.
+Local ZIP SHA-256 `e42ad45798aefe87ea407d40beb768af004529c643fdca9d26bef67a5c342825`.
