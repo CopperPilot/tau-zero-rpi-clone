@@ -1,0 +1,115 @@
+(footprint "R_0201_EasyEDA"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "R0201 lands from the EasyEDA packages for C327390, C166360 and C106224")
+	(tags "resistor")
+	(property "Reference" "REF**"
+		(at 0 -1.05 0)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "3239773f-906b-48f4-babc-614b4a375123")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "R_0201_EasyEDA"
+		(at 0 1.05 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "b9886da6-cc70-47a3-b29f-5c94a3a3e2c8")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "0c125ef1-19b6-40f5-a7e3-9d5899d5bdcb")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "fa80ad06-dd05-4fbc-9d03-9f6b8ff19773")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "LCSC" ""
+		(at 0 0 270)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "cd442b04-b8f7-463a-bc6d-54b8cf267bd6")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "MPN" ""
+		(at 0 0 270)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "52715e55-1b89-4eae-ae45-5548a5bb7183")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_rect
+		(start -0.45 -0.22)
+		(end 0.45 0.22)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "7b64ea9b-7206-4aea-9952-ce7e02611b90")
+	)
+	(pad "1" smd rect
+		(at -0.241554 0)
+		(size 0.303124 0.324002)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "36ded85b-00f8-4ea2-a5f1-e6bf89f000b8")
+	)
+	(pad "2" smd rect
+		(at 0.241554 0)
+		(size 0.303124 0.324002)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "0f884adf-8c52-4ff9-b110-edbf2c726e31")
+	)
+	(embedded_fonts no)
+	(model "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0201_0603Metric.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)
