@@ -1,0 +1,151 @@
+(footprint "ANT-SMD_4P-L1.0-W0.5_2450AT07A0100001T"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(property "Reference" "REF**"
+		(at 0 -4.2 0)
+		(layer "F.SilkS")
+		(uuid "2ae2d731-f848-49d8-b1da-448731d082d2")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "ANT-SMD_4P-L1.0-W0.5_2450AT07A0100001T"
+		(at 0 4.2 0)
+		(layer "F.Fab")
+		(uuid "4c2b5075-fd29-4bf3-8c29-cf4be85ef78e")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "7d6dd4be-0958-4349-b218-6508ed524c80")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "a4f36e82-4519-4398-b4c6-9a8a7b67836a")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "LCSC Part" "C17531353"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "e06e995b-ecb5-4e1c-8bde-9d6920f17f29")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -0.5 -0.25)
+		(end 0.5 -0.25)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "345cf5b4-10e5-4317-9cdd-31f70952ad0c")
+	)
+	(fp_line
+		(start -0.5 0.25)
+		(end -0.5 -0.25)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "535c2db9-73fd-434d-8cbf-5bfcf6c253d0")
+	)
+	(fp_line
+		(start 0.5 -0.25)
+		(end 0.5 0.25)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "42b06fc3-bd72-4c3b-8501-1b6b42873968")
+	)
+	(fp_line
+		(start 0.5 0.25)
+		(end -0.5 0.25)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "36e8338c-6062-409a-ab7c-6c7cd8d1d04c")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "eac46713-c832-4090-9a6c-db0bd8769afe")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" smd rect
+		(at 0.3 -0.175)
+		(size 0.3 0.25)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "98580ae0-e012-464e-a306-ac7fd693b0a9")
+	)
+	(pad "2" smd rect
+		(at -0.3 -0.175)
+		(size 0.3 0.25)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "66e20624-fb0a-4a10-8806-77cdcbd85a22")
+	)
+	(pad "3" smd rect
+		(at -0.3 0.175)
+		(size 0.3 0.25)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "d7bb7653-0ed3-49bc-bdce-9c9cf62f732a")
+	)
+	(pad "4" smd rect
+		(at 0.3 0.175)
+		(size 0.3 0.25)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "d94ca5c4-90a2-4fef-bf89-39887bcaa786")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/lcsc.3dshapes/ANT-SMD_4P-L1.0-W0.5_2450AT07A0100001T.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

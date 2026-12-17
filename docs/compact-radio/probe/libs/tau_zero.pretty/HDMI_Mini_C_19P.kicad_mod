@@ -1,0 +1,237 @@
+(footprint "HDMI_Mini_C_19P"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Mini-HDMI Type-C 19-Pin SMD Receptacle CAX-MINI-HDMI19P-CJ4.5-AUZ")
+	(tags "HDMI Mini-HDMI Type-C 19P")
+	(property "Reference" "REF**"
+		(at 0 -4.5 0)
+		(layer "F.SilkS")
+		(uuid "9c2cd930-3079-4a2b-929b-3f0d292c7e4c")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "HDMI_Mini_C_19P"
+		(at 0 4.5 0)
+		(layer "F.Fab")
+		(uuid "5e8a9faf-83e9-420c-9869-4652ce16444a")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "291c4049-d1f3-42b7-9135-7f85f8fc2042")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "0c5274d2-7178-471c-8baf-6d1d58610d2e")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers yes)
+	(fp_rect
+		(start -5.6 -3.5)
+		(end 5.6 3.5)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "969e00c5-da6c-4eac-a74e-354a0ba7bd48")
+	)
+	(fp_rect
+		(start -6.1 -3.8)
+		(end 6.1 3.8)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "c503a13c-9db7-4535-98b8-b6abaab657a8")
+	)
+	(fp_rect
+		(start -5.6 -3.5)
+		(end 5.6 3.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "9712e15c-a7ea-4615-b5b4-55b0acabe4e3")
+	)
+	(pad "1" smd rect
+		(at 3.6 -2.65)
+		(size 0.22 1.8)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "47154345-36d7-40cd-942d-3b81c5fc534f")
+	)
+	(pad "2" smd rect
+		(at 3.2 -2.65)
+		(size 0.22 1.8)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "78ff0d0f-9b7a-4621-b9a2-cad012d32654")
+	)
+	(pad "3" smd rect
+		(at 2.8 -2.65)
+		(size 0.22 1.8)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "63e9f7ef-dcee-45ef-85c1-d6380557ddbf")
+	)
+	(pad "4" smd rect
+		(at 2.4 -2.65)
+		(size 0.22 1.8)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "9664392e-ca39-4d5f-bb68-8c364f259466")
+	)
+	(pad "5" smd rect
+		(at 2 -2.65)
+		(size 0.22 1.8)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "f123c724-2917-406b-8bca-a1da2fa7d6f6")
+	)
+	(pad "6" smd rect
+		(at 1.6 -2.65)
+		(size 0.22 1.8)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "f3394610-1e85-4535-87a0-484844d2acce")
+	)
+	(pad "7" smd rect
+		(at 1.2 -2.65)
+		(size 0.22 1.8)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "2286f17b-5d74-4c26-8c5c-b62457cf1961")
+	)
+	(pad "8" smd rect
+		(at 0.8 -2.65)
+		(size 0.22 1.8)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "2446fca2-4f41-401f-af2c-8cb79debdafa")
+	)
+	(pad "9" smd rect
+		(at 0.4 -2.65)
+		(size 0.22 1.8)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "1cb34acc-b8b2-4029-8616-bbd9cc40cd87")
+	)
+	(pad "10" smd rect
+		(at 0 -2.65)
+		(size 0.22 1.8)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "83cf997a-2323-4b45-86c9-8ece750ef392")
+	)
+	(pad "11" smd rect
+		(at -0.4 -2.65)
+		(size 0.22 1.8)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "f927e076-d57f-4926-8b01-ab446ba7c885")
+	)
+	(pad "12" smd rect
+		(at -0.8 -2.65)
+		(size 0.22 1.8)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "4b91bf69-c614-4591-bb1d-dcd3cb8aef6d")
+	)
+	(pad "13" smd rect
+		(at -1.2 -2.65)
+		(size 0.22 1.8)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "9737e3fa-d332-4911-bf81-bef4e92f38fb")
+	)
+	(pad "14" smd rect
+		(at -1.6 -2.65)
+		(size 0.22 1.8)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "bd2eece4-8134-4311-b72b-146ddb57dd90")
+	)
+	(pad "15" smd rect
+		(at -2 -2.65)
+		(size 0.22 1.8)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "06bd522b-7da0-4b01-8b1d-5767ca0e8f0b")
+	)
+	(pad "16" smd rect
+		(at -2.4 -2.65)
+		(size 0.22 1.8)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "98918587-8fd3-4ea1-941a-ab428e45c4aa")
+	)
+	(pad "17" smd rect
+		(at -2.8 -2.65)
+		(size 0.22 1.8)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "83130601-670c-4a8a-b68e-e2f135629692")
+	)
+	(pad "18" smd rect
+		(at -3.2 -2.65)
+		(size 0.22 1.8)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "b51141f5-ad8a-4cbb-838b-3802777e4552")
+	)
+	(pad "19" smd rect
+		(at -3.6 -2.65)
+		(size 0.22 1.8)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "8020e121-ec84-4721-ac58-5c3bc3df4f6f")
+	)
+	(pad "SH" smd rect
+		(at -5.4 -2)
+		(size 1.2 1.8)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "224a862c-4813-411d-89f8-d88b92f597a8")
+	)
+	(pad "SH" smd rect
+		(at -5.4 2.2)
+		(size 1.2 1.8)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "92db8113-3e57-4704-82ac-99965ee76349")
+	)
+	(pad "SH" smd rect
+		(at 5.4 -2)
+		(size 1.2 1.8)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "7cafa380-8111-43bf-8982-e2d01963704a")
+	)
+	(pad "SH" smd rect
+		(at 5.4 2.2)
+		(size 1.2 1.8)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "a1824348-e8e4-475a-90e6-fc1a9c8a76fe")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/libs/tau_zero.3dshapes/HDMI_Mini_C_19P.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

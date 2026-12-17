@@ -1,10 +1,30 @@
 # Top-side radio and LPDDR4 routing experiment · 17 December 2026
 
-**Fabrication hold.** The [KiCad probe](probe/) has 378 unconnected items. It has no synchronized schematic. Its provisional values, library fields and net names include placeholders and inherited data. Do not generate a BOM or assembly files from it. The published hardware and fabrication files are unchanged.
+**Fabrication hold.** The [KiCad probe](probe/) has 240 unconnected items. The experimental schematic and board agree on connectivity. Electrical validation, part qualification and routing remain incomplete. Do not generate a BOM or assembly files from it. The published hardware and fabrication files are unchanged.
 
 The working design keeps the 65 × 30 mm outline, existing external ports, ten copper layers and first-order HDI process. It trades 5 GHz for a top-side 2.4 GHz radio with Bluetooth and an onboard antenna. All 193 prospective component placements are on top. TP1 is bare underneath. A smaller radio removes the need to mate a cable beside J1. See the [original Zero W comparison](../assembly-stock/README.md) for the different antenna technology.
 
-## Power, USB and clock checkpoint
+## Synchronized compact design
+
+![Routing comparison](compact.png)
+
+[PR 16](https://github.com/CopperPilot/tau-zero-rpi-clone/pull/16) had 378 opens. MicroSD closed 15 gaps, header signals 20, radio rails 14, control lines 14, DRAM supply 25, ground 9, USB-C data 16, and two mixed control and status passes another 25. Correcting the antenna ground via geometry preserved the connectivity of the automatic ground trial. The final design has 2,015 segments and 798 vias. The 3,885 mm planar total includes experimental branches.
+
+![DRAM plane connections on the isolated branch](rail.png)
+
+On the isolated branch, 17 through vias and 13.95 mm of short top traces closed 27 gaps. On the combined branch, earlier control traces limited the same strategy to 25. Check current density, regulator sensing and decoupling before accepting these supply paths.
+
+![Antenna pad and ground correction](lands.png)
+
+The old laser via ended in the In1 plane cutout. The new via lands left of the clearance window. The four lands measure 0.25 × 0.30 mm with 0.10 mm separation across the columns. The feed and ground connections are intentional. The [Johanson mounting diagram](https://www.johansontechnology.com/docs/4417/Antenna-2450AT07A0100001T.pdf#page=3) also shows copper shaping and matching that need RF review.
+
+The USB-C trial reaches both connector orientations and both protection devices. USB0 on In2 estimates 89.3 Ω and 94.4% projected reference coverage. USB1 has no coupled samples on the main layer. Constraining USB1 to In3 alone closed four of eight gaps. In6 and In7 each closed none. ED12 is over 12 mm from TYPEC2 in X. Revisit the placement before tuning. SDC0_CMD is open at four endpoints. The centered ED10 via hit DDR_DQ12 and DDR_DQ0. Moving it 0.30 mm along the pad hit DDR_DQ13 and DDR_DQ0. Both attempts were discarded.
+
+KiCad 10.0.4 ERC reports zero violations. Three power flags mark supplies after L3, FB1 and RW7. The upstream sources are U60.A6, D6 and E7 respectively. Verify values, voltage drops and startup in hardware. The exported XML netlist and board match on all 229 multi-pad nets. Correcting stale power instance references removed the netlist annotation warning. The experimental symbols and land patterns include provisional adaptations of the component libraries. The symbol variant for ED5 and ED6 reverses the four channel assignments. The schematic uses 1.8 V I/O. Verify the H616 bank settings and the radio reference circuit before release.
+
+The project still reports 199 off-center tracks, 106 silkscreen over copper, 36 dangling vias, 32 silk overlaps, 14 footprint mismatches, one silk edge violation and one dangling track. The 240 opens include DDR_DQ3, DDR_DQ10, DDR_DQ11 and DDR_DM1. KiCad parity checks design consistency only. No supplier acceptance, timing signoff or fabrication export follows from this result.
+
+## Previous power, USB and clock checkpoint
 
 The preceding 404-open board is preserved in [PR 15](https://github.com/CopperPilot/tau-zero-rpi-clone/pull/15). This revision closes 26 gaps and adds 70 warnings. It has 1,069 segments, 621 vias and 2,059.201 mm of planar traces. The new RF feed measures 35.504 mm with continuous projected In1 ground. The routing results below the checkpoint describe earlier trials.
 
@@ -45,11 +65,12 @@ Adding through vias to all 67 DRAM supply pads after routing created 78 errors, 
 Verify from this directory with KiCad 10.0.4 and its Python bindings.
 
     sha256sum -c SHA256SUMS
-    kicad-cli pcb drc --format json -o /tmp/saved.json probe/tau.kicad_pcb
-    kicad-cli pcb drc --format json --refill-zones -o /tmp/refill.json probe/tau.kicad_pcb
-    /usr/bin/python3 -c "import pcbnew as k; b=k.LoadBoard('probe/tau.kicad_pcb'); print(b.GetConnectivity().GetUnconnectedCount(False))"
+    kicad-cli sch erc --severity-all probe/tau-zero-rpi-clone.kicad_sch
+    kicad-cli pcb drc --schematic-parity --format json -o /tmp/saved.json probe/tau-zero-rpi-clone.kicad_pcb
+    kicad-cli pcb drc --schematic-parity --format json --refill-zones -o /tmp/refill.json probe/tau-zero-rpi-clone.kicad_pcb
+    /usr/bin/python3 -c "import pcbnew as k; b=k.LoadBoard('probe/tau-zero-rpi-clone.kicad_pcb'); print(b.GetConnectivity().GetUnconnectedCount(False))"
 
-Both reports now have 378 opens, 458 warnings and zero other errors. For earlier dense probes the CLI stopped at 499 listed opens. [REA v199](https://github.com/CopperPilot/rea-hardware/pull/64) uses KiCad connectivity to recover the full count.
+Both reports now have 240 opens, 389 warnings and zero other errors. For earlier dense probes the CLI stopped at 499 listed opens. [REA v199](https://github.com/CopperPilot/rea-hardware/pull/64) uses KiCad connectivity to recover the full count.
 
 ## Supply and electrical limits
 
