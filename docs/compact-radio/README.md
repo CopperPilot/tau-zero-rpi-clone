@@ -1,10 +1,20 @@
-# Top-side radio and LPDDR4 routing experiment · 17 December 2026
+# Top-side radio and LPDDR4 routing experiment · 18 December 2026
 
-**Fabrication hold.** The [KiCad probe](probe/) has 1 unconnected item. The experimental schematic and board agree on connectivity. Electrical validation, part qualification and routing remain incomplete. Do not generate a BOM or assembly files from it. The published hardware and fabrication files are unchanged.
+**Fabrication hold.** The [KiCad probe](probe/) has zero unconnected items on both the saved board and a fresh zone refill. The experimental schematic and board agree on connectivity. Electrical validation, part qualification and routing remain incomplete. Do not generate a BOM or assembly files from it. The published hardware and fabrication files are unchanged.
 
 The working design keeps the 65 × 30 mm outline, existing external ports, ten copper layers and first-order HDI process. It trades 5 GHz for a top-side 2.4 GHz radio with Bluetooth and an onboard antenna. All 195 prospective component placements are on top. TP1 is bare underneath. A smaller radio removes the need to mate a cable beside J1. See the [original Zero W comparison](../assembly-stock/README.md) for the different antenna technology.
 
 The [USB-C host controller](USB-HOST.md) connects both CC lines and retains the 0.83 A switch. The current-setting resistor is connected. The protected input reaches U4. The switched output reaches both TYPEC2 contacts. The [spacing report](spacing.json) flags 39 pairs including three around U7.
+
+## HDMI hot-plug at G18
+
+On the [one-open board](https://github.com/CopperPilot/tau-zero-rpi-clone/pull/66), audio L occupied the only practical exit. Moving audio to a laser and a through via between the SoC and PMIC interrupts frees its previous site. Matched bends add 0.133 mm on each HDMI clock leg, retaining 0.445 ps modeled skew, 98.3 Ω, 97.9% coupling and full projected coverage. PMIC IRQ grows by 0.132 mm. HHPD rises from 27.932 to 65.564 mm and six vias.
+
+![HDMI detect escape](hzview.png)
+
+An In5 route split the DRAM supply. Another trial connected everything but added 2.21 mm of missing reference beneath USB1 D−. The chosen audio path restores that projection at a cost of 57.138 mm total versus 40.839 mm originally, seven vias versus five. Its In3 run at y=93.72 is near the antenna. Check RF and noise performance. [Projected gap changes](hpd-gaps.txt) include 0.47 mm extra on SD D0, 0.49 on CC1, 0.005 on CS1 and 1.48 on IRQ.
+
+Only HHPD newly connects. ERC and parity pass. Both DRC runs have zero opens, zero errors and 99 warnings, including 85 off-center tracks and 14 footprint mismatches. The 1,064 vias use the same four sizes and two spans. The 36 DDR findings, assembly spacing, source validation and fabrication review remain open. Same process and parts, no quote. All evidence below describes historical experiments.
 
 ## Header pins 31 and 32
 
