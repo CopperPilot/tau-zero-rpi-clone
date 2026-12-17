@@ -6,6 +6,12 @@ The working design keeps the 65 × 30 mm outline, existing external ports, ten c
 
 The [USB-C host controller](USB-HOST.md) connects both CC lines and retains the 0.83 A switch. The current-setting resistor is connected. The protected input reaches U4. The switched output reaches both TYPEC2 contacts. The [spacing report](spacing.json) flags 41 pairs across 160 screened packages. Another 35 need manual classification.
 
+## USB host routing review · 18 December
+
+The [two copper trials](USB-ROUTES.md) remain outside the probe. The second improved skew in both plug orientations and reached 53.1% coupled length, but the longest estimated branch to ED12 rose from 11.86 to 19.07 mm.
+
+The retained probe passed the [package check](checks/package.json) and [live BOM check](checks/live.json). REA [v214](https://github.com/CopperPilot/rea-hardware/pull/79) now directs top-only assembly from the CPL. [v215](https://github.com/CopperPilot/rea-hardware/pull/80) recognizes the TUSB320 as a CC controller. The autonomous PD check is inapplicable here. Supplier approval, functional checks and the routing issues below remain open.
+
 ## Clean KiCad checkpoint · 18 December
 
 Against the [zero-open checkpoint](https://github.com/CopperPilot/tau-zero-rpi-clone/pull/67), warnings fall from 99 to zero. [ERC](checks/tauerc.json), [saved DRC](checks/tausaved.json), [refill DRC](checks/taurefill.json) and schematic parity pass in KiCad 10.0.4. No DRC exclusions were added. The project already ignores footprint filter mismatch. The 327 pad-net groupings are unchanged.
