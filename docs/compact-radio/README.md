@@ -1,10 +1,20 @@
 # Top-side radio and LPDDR4 routing experiment · 17 December 2026
 
-**Fabrication hold.** The [KiCad probe](probe/) has 15 unconnected items. The experimental schematic and board agree on connectivity. Electrical validation, part qualification and routing remain incomplete. Do not generate a BOM or assembly files from it. The published hardware and fabrication files are unchanged.
+**Fabrication hold.** The [KiCad probe](probe/) has 14 unconnected items. The experimental schematic and board agree on connectivity. Electrical validation, part qualification and routing remain incomplete. Do not generate a BOM or assembly files from it. The published hardware and fabrication files are unchanged.
 
 The working design keeps the 65 × 30 mm outline, existing external ports, ten copper layers and first-order HDI process. It trades 5 GHz for a top-side 2.4 GHz radio with Bluetooth and an onboard antenna. All 195 prospective component placements are on top. TP1 is bare underneath. A smaller radio removes the need to mate a cable beside J1. See the [original Zero W comparison](../assembly-stock/README.md) for the different antenna technology.
 
 The [USB-C host controller](USB-HOST.md) connects both CC lines and retains the 0.83 A switch. The current-setting resistor is connected. The protected input reaches U4. The switched output reaches both TYPEC2 contacts. The [spacing report](spacing.json) flags 37 pairs including three around U7.
+
+## HDMI CEC
+
+On the [recovery board](https://github.com/CopperPilot/tau-zero-rpi-clone/pull/55) a connection to RH6 in place took 66.09 mm of HCEC. Moving RH6 near ED12 brought this to 19.56 mm but increased the projected gap under CC1 from 2.11 to 13.75 mm. Protecting CC1 and routing through In3 adds 1.50 mm to HCEC and preserves CC1 coverage. The connector branch shrinks from 54.69 to 31.55 mm. A second site near the antenna required another via and cut the reference along the antenna boundary.
+
+![CEC route and resistor move](hcecview.png)
+
+RH6 sits at the 0.30 mm board edge clearance limit. ED12 moves 0.040 mm, L2 moves 0.025 mm and the nearby 3V3 bend shifts 0.050 mm to clear both lands. RH6 to ED12 improves from 0.1705 to 0.2105 mm. Review the tight L2 to ED12 gap of 0.10 mm separately as L2 is outside the assembly screen. Signal tracks on USB and DDR hold. In3 projected gaps on +5V rise from 1.89 to 7.58 mm. This requires power and return review.
+
+KiCad reports 15 → 14 opens with zero other errors saved and refilled. ERC and parity are clean. Warnings rise from 97 to 99 with two more off-center tracks. There are 3,515 segments, 1,025 vias, 36 DDR findings and 37 assembly flags. Parts and process unchanged. No supplier quote.
 
 ## Recovery input
 
