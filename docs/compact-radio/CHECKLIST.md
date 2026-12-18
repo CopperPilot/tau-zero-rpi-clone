@@ -172,3 +172,5 @@ for five before extra pieces, PCB, assembly and logistics. No confirmed quote.
 - [ ] **09.04 Validate interfaces and power** — Measure interface compliance and simultaneous peripheral loading on the bench.
 - [ ] **09.05 Correlate thermal and RF** — Correlate temperatures, antenna tuning, coexistence and throughput with installed hardware.
 - [ ] **09.06 Authorize production separately** — Require independent production approval after evidence review and yield assessment.
+
+[Smaller D1 placement experiment and KiCad results](checks/v228/led/README.md) · Review only.
