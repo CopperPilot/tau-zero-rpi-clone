@@ -1,0 +1,1060 @@
+{
+  "declared": [
+    "CD1",
+    "CD11",
+    "CD4",
+    "CD5",
+    "CD6",
+    "CD7",
+    "CD8",
+    "CD9",
+    "DP40",
+    "ED20",
+    "ED21",
+    "ED22",
+    "ED23",
+    "ED24",
+    "ED25",
+    "ED26",
+    "ED27",
+    "U1",
+    "U61",
+    "UD1",
+    "XS1"
+  ],
+  "overlaps": [],
+  "gaps": [
+    {
+      "refs": [
+        "CD1",
+        "U1"
+      ],
+      "gap_mm": 7.63807,
+      "minimum_mm": 0.2,
+      "max_size_refs": [
+        "U1"
+      ],
+      "screened_gap_mm": 7.58807,
+      "screened_overlap_mm2": 0
+    },
+    {
+      "refs": [
+        "CD1",
+        "U61"
+      ],
+      "gap_mm": 23.735832,
+      "minimum_mm": 0.2,
+      "max_size_refs": [
+        "U61"
+      ],
+      "screened_gap_mm": 23.670016,
+      "screened_overlap_mm2": 0
+    },
+    {
+      "refs": [
+        "CD1",
+        "UD1"
+      ],
+      "gap_mm": 0.813942,
+      "minimum_mm": 0.2,
+      "max_size_refs": [
+        "UD1"
+      ],
+      "screened_gap_mm": 0.763942,
+      "screened_overlap_mm2": 0
+    },
+    {
+      "refs": [
+        "CD1",
+        "XS1"
+      ],
+      "gap_mm": 21.94341,
+      "minimum_mm": 0.2,
+      "max_size_refs": [
+        "XS1"
+      ],
+      "screened_gap_mm": 21.876886,
+      "screened_overlap_mm2": 0
+    },
+    {
+      "refs": [
+        "CD11",
+        "U1"
+      ],
+      "gap_mm": 8.75807,
+      "minimum_mm": 0.2,
+      "max_size_refs": [
+        "CD11",
+        "U1"
+      ],
+      "screened_gap_mm": 8.68307,
+      "screened_overlap_mm2": 0
+    },
+    {
+      "refs": [
+        "CD11",
+        "U61"
+      ],
+      "gap_mm": 24.790979,
+      "minimum_mm": 0.2,
+      "max_size_refs": [
+        "CD11",
+        "U61"
+      ],
+      "screened_gap_mm": 24.692887,
+      "screened_overlap_mm2": 0
+    },
+    {
+      "refs": [
+        "CD11",
+        "UD1"
+      ],
+      "gap_mm": 0.878101,
+      "minimum_mm": 0.2,
+      "max_size_refs": [
+        "CD11",
+        "UD1"
+      ],
+      "screened_gap_mm": 0.803101,
+      "screened_overlap_mm2": 0
+    },
+    {
+      "refs": [
+        "CD11",
+        "XS1"
+      ],
+      "gap_mm": 22.987843,
+      "minimum_mm": 0.2,
+      "max_size_refs": [
+        "CD11",
+        "XS1"
+      ],
+      "screened_gap_mm": 22.88874,
+      "screened_overlap_mm2": 0
+    },
+    {
+      "refs": [
+        "CD4",
+        "U1"
+      ],
+      "gap_mm": 4.29557,
+      "minimum_mm": 0.2,
+      "max_size_refs": [
+        "CD4",
+        "U1"
+      ],
+      "screened_gap_mm": 4.22057,
+      "screened_overlap_mm2": 0
+    },
+    {
+      "refs": [
+        "CD4",
+        "U61"
+      ],
+      "gap_mm": 18.41,
+      "minimum_mm": 0.2,
+      "max_size_refs": [
+        "CD4",
+        "U61"
+      ],
+      "screened_gap_mm": 18.335,
+      "screened_overlap_mm2": 0
+    },
+    {
+      "refs": [
+        "CD4",
+        "UD1"
+      ],
+      "gap_mm": 0.33326,
+      "minimum_mm": 0.2,
+      "max_size_refs": [
+        "CD4",
+        "UD1"
+      ],
+      "screened_gap_mm": 0.25826,
+      "screened_overlap_mm2": 0
+    },
+    {
+      "refs": [
+        "CD4",
+        "XS1"
+      ],
+      "gap_mm": 16.51,
+      "minimum_mm": 0.2,
+      "max_size_refs": [
+        "CD4",
+        "XS1"
+      ],
+      "screened_gap_mm": 16.435,
+      "screened_overlap_mm2": 0
+    },
+    {
+      "refs": [
+        "CD5",
+        "U1"
+      ],
+      "gap_mm": 4.265066,
+      "minimum_mm": 0.2,
+      "max_size_refs": [
+        "CD5",
+        "U1"
+      ],
+      "screened_gap_mm": 4.181069,
+      "screened_overlap_mm2": 0
+    },
+    {
+      "refs": [
+        "CD5",
+        "U61"
+      ],
+      "gap_mm": 18.34,
+      "minimum_mm": 0.2,
+      "max_size_refs": [
+        "CD5",
+        "U61"
+      ],
+      "screened_gap_mm": 18.265,
+      "screened_overlap_mm2": 0
+    },
+    {
+      "refs": [
+        "CD5",
+        "UD1"
+      ],
+      "gap_mm": 0.40326,
+      "minimum_mm": 0.2,
+      "max_size_refs": [
+        "CD5",
+        "UD1"
+      ],
+      "screened_gap_mm": 0.32826,
+      "screened_overlap_mm2": 0
+    },
+    {
+      "refs": [
+        "CD5",
+        "XS1"
+      ],
+      "gap_mm": 16.641214,
+      "minimum_mm": 0.2,
+      "max_size_refs": [
+        "CD5",
+        "XS1"
+      ],
+      "screened_gap_mm": 16.555611,
+      "screened_overlap_mm2": 0
+    },
+    {
+      "refs": [
+        "CD6",
+        "U1"
+      ],
+      "gap_mm": 4.29557,
+      "minimum_mm": 0.2,
+      "max_size_refs": [
+        "CD6",
+        "U1"
+      ],
+      "screened_gap_mm": 4.22057,
+      "screened_overlap_mm2": 0
+    },
+    {
+      "refs": [
+        "CD6",
+        "U61"
+      ],
+      "gap_mm": 18.648029,
+      "minimum_mm": 0.2,
+      "max_size_refs": [
+        "CD6",
+        "U61"
+      ],
+      "screened_gap_mm": 18.562146,
+      "screened_overlap_mm2": 0
+    },
+    {
+      "refs": [
+        "CD6",
+        "UD1"
+      ],
+      "gap_mm": 0.33326,
+      "minimum_mm": 0.2,
+      "max_size_refs": [
+        "CD6",
+        "UD1"
+      ],
+      "screened_gap_mm": 0.25826,
+      "screened_overlap_mm2": 0
+    },
+    {
+      "refs": [
+        "CD6",
+        "XS1"
+      ],
+      "gap_mm": 16.749104,
+      "minimum_mm": 0.2,
+      "max_size_refs": [
+        "CD6",
+        "XS1"
+      ],
+      "screened_gap_mm": 16.66266,
+      "screened_overlap_mm2": 0
+    },
+    {
+      "refs": [
+        "CD7",
+        "U1"
+      ],
+      "gap_mm": 9.02557,
+      "minimum_mm": 0.2,
+      "max_size_refs": [
+        "CD7",
+        "U1"
+      ],
+      "screened_gap_mm": 8.96057,
+      "screened_overlap_mm2": 0
+    },
+    {
+      "refs": [
+        "CD7",
+        "U61"
+      ],
+      "gap_mm": 24.806918,
+      "minimum_mm": 0.2,
+      "max_size_refs": [
+        "CD7",
+        "U61"
+      ],
+      "screened_gap_mm": 24.722889,
+      "screened_overlap_mm2": 0
+    },
+    {
+      "refs": [
+        "CD7",
+        "UD1"
+      ],
+      "gap_mm": 0.255601,
+      "minimum_mm": 0.2,
+      "max_size_refs": [
+        "CD7",
+        "UD1"
+      ],
+      "screened_gap_mm": 0.190601,
+      "screened_overlap_mm2": 0
+    },
+    {
+      "refs": [
+        "CD7",
+        "XS1"
+      ],
+      "gap_mm": 22.98699,
+      "minimum_mm": 0.2,
+      "max_size_refs": [
+        "CD7",
+        "XS1"
+      ],
+      "screened_gap_mm": 22.902101,
+      "screened_overlap_mm2": 0
+    },
+    {
+      "refs": [
+        "CD8",
+        "U1"
+      ],
+      "gap_mm": 6.205,
+      "minimum_mm": 0.2,
+      "max_size_refs": [
+        "CD8",
+        "U1"
+      ],
+      "screened_gap_mm": 6.14,
+      "screened_overlap_mm2": 0
+    },
+    {
+      "refs": [
+        "CD8",
+        "U61"
+      ],
+      "gap_mm": 22.630233,
+      "minimum_mm": 0.2,
+      "max_size_refs": [
+        "CD8",
+        "U61"
+      ],
+      "screened_gap_mm": 22.543276,
+      "screened_overlap_mm2": 0
+    },
+    {
+      "refs": [
+        "CD8",
+        "UD1"
+      ],
+      "gap_mm": 1.277941,
+      "minimum_mm": 0.2,
+      "max_size_refs": [
+        "CD8",
+        "UD1"
+      ],
+      "screened_gap_mm": 1.212941,
+      "screened_overlap_mm2": 0
+    },
+    {
+      "refs": [
+        "CD8",
+        "XS1"
+      ],
+      "gap_mm": 20.870012,
+      "minimum_mm": 0.2,
+      "max_size_refs": [
+        "CD8",
+        "XS1"
+      ],
+      "screened_gap_mm": 20.782101,
+      "screened_overlap_mm2": 0
+    },
+    {
+      "refs": [
+        "CD9",
+        "U1"
+      ],
+      "gap_mm": 6.205,
+      "minimum_mm": 0.2,
+      "max_size_refs": [
+        "CD9",
+        "U1"
+      ],
+      "screened_gap_mm": 6.14,
+      "screened_overlap_mm2": 0
+    },
+    {
+      "refs": [
+        "CD9",
+        "U61"
+      ],
+      "gap_mm": 22.32305,
+      "minimum_mm": 0.2,
+      "max_size_refs": [
+        "CD9",
+        "U61"
+      ],
+      "screened_gap_mm": 22.236993,
+      "screened_overlap_mm2": 0
+    },
+    {
+      "refs": [
+        "CD9",
+        "UD1"
+      ],
+      "gap_mm": 0.558941,
+      "minimum_mm": 0.2,
+      "max_size_refs": [
+        "CD9",
+        "UD1"
+      ],
+      "screened_gap_mm": 0.493941,
+      "screened_overlap_mm2": 0
+    },
+    {
+      "refs": [
+        "CD9",
+        "XS1"
+      ],
+      "gap_mm": 20.541768,
+      "minimum_mm": 0.2,
+      "max_size_refs": [
+        "CD9",
+        "XS1"
+      ],
+      "screened_gap_mm": 20.454731,
+      "screened_overlap_mm2": 0
+    },
+    {
+      "refs": [
+        "DP40",
+        "U1"
+      ],
+      "gap_mm": 2.66909,
+      "minimum_mm": 0.2,
+      "max_size_refs": [
+        "DP40",
+        "U1"
+      ],
+      "screened_gap_mm": 2.56909,
+      "screened_overlap_mm2": 0
+    },
+    {
+      "refs": [
+        "DP40",
+        "U61"
+      ],
+      "gap_mm": 0.52,
+      "minimum_mm": 0.2,
+      "max_size_refs": [
+        "DP40",
+        "U61"
+      ],
+      "screened_gap_mm": 0.42,
+      "screened_overlap_mm2": 0
+    },
+    {
+      "refs": [
+        "DP40",
+        "UD1"
+      ],
+      "gap_mm": 0.204399,
+      "minimum_mm": 0.2,
+      "max_size_refs": [
+        "DP40",
+        "UD1"
+      ],
+      "screened_gap_mm": 0.104399,
+      "screened_overlap_mm2": 0
+    },
+    {
+      "refs": [
+        "DP40",
+        "XS1"
+      ],
+      "gap_mm": 4.67,
+      "minimum_mm": 0.2,
+      "max_size_refs": [
+        "DP40",
+        "XS1"
+      ],
+      "screened_gap_mm": 4.57,
+      "screened_overlap_mm2": 0
+    },
+    {
+      "refs": [
+        "ED20",
+        "U1"
+      ],
+      "gap_mm": 12.79557,
+      "minimum_mm": 0.2,
+      "max_size_refs": [
+        "ED20",
+        "U1"
+      ],
+      "screened_gap_mm": 12.72057,
+      "screened_overlap_mm2": 0
+    },
+    {
+      "refs": [
+        "ED20",
+        "U61"
+      ],
+      "gap_mm": 28.343572,
+      "minimum_mm": 0.2,
+      "max_size_refs": [
+        "ED20",
+        "U61"
+      ],
+      "screened_gap_mm": 28.248856,
+      "screened_overlap_mm2": 0
+    },
+    {
+      "refs": [
+        "ED20",
+        "UD1"
+      ],
+      "gap_mm": 0.215601,
+      "minimum_mm": 0.2,
+      "max_size_refs": [
+        "ED20",
+        "UD1"
+      ],
+      "screened_gap_mm": 0.140601,
+      "screened_overlap_mm2": 0
+    },
+    {
+      "refs": [
+        "ED20",
+        "XS1"
+      ],
+      "gap_mm": 26.496464,
+      "minimum_mm": 0.2,
+      "max_size_refs": [
+        "ED20",
+        "XS1"
+      ],
+      "screened_gap_mm": 26.400944,
+      "screened_overlap_mm2": 0
+    },
+    {
+      "refs": [
+        "ED21",
+        "U1"
+      ],
+      "gap_mm": 12.17557,
+      "minimum_mm": 0.2,
+      "max_size_refs": [
+        "ED21",
+        "U1"
+      ],
+      "screened_gap_mm": 12.10057,
+      "screened_overlap_mm2": 0
+    },
+    {
+      "refs": [
+        "ED21",
+        "U61"
+      ],
+      "gap_mm": 27.755614,
+      "minimum_mm": 0.2,
+      "max_size_refs": [
+        "ED21",
+        "U61"
+      ],
+      "screened_gap_mm": 27.660565,
+      "screened_overlap_mm2": 0
+    },
+    {
+      "refs": [
+        "ED21",
+        "UD1"
+      ],
+      "gap_mm": 0.215601,
+      "minimum_mm": 0.2,
+      "max_size_refs": [
+        "ED21",
+        "UD1"
+      ],
+      "screened_gap_mm": 0.140601,
+      "screened_overlap_mm2": 0
+    },
+    {
+      "refs": [
+        "ED21",
+        "XS1"
+      ],
+      "gap_mm": 25.912055,
+      "minimum_mm": 0.2,
+      "max_size_refs": [
+        "ED21",
+        "XS1"
+      ],
+      "screened_gap_mm": 25.816174,
+      "screened_overlap_mm2": 0
+    },
+    {
+      "refs": [
+        "ED22",
+        "U1"
+      ],
+      "gap_mm": 11.31557,
+      "minimum_mm": 0.2,
+      "max_size_refs": [
+        "ED22",
+        "U1"
+      ],
+      "screened_gap_mm": 11.24057,
+      "screened_overlap_mm2": 0
+    },
+    {
+      "refs": [
+        "ED22",
+        "U61"
+      ],
+      "gap_mm": 26.942437,
+      "minimum_mm": 0.2,
+      "max_size_refs": [
+        "ED22",
+        "U61"
+      ],
+      "screened_gap_mm": 26.846911,
+      "screened_overlap_mm2": 0
+    },
+    {
+      "refs": [
+        "ED22",
+        "UD1"
+      ],
+      "gap_mm": 0.215601,
+      "minimum_mm": 0.2,
+      "max_size_refs": [
+        "ED22",
+        "UD1"
+      ],
+      "screened_gap_mm": 0.140601,
+      "screened_overlap_mm2": 0
+    },
+    {
+      "refs": [
+        "ED22",
+        "XS1"
+      ],
+      "gap_mm": 25.104251,
+      "minimum_mm": 0.2,
+      "max_size_refs": [
+        "ED22",
+        "XS1"
+      ],
+      "screened_gap_mm": 25.007852,
+      "screened_overlap_mm2": 0
+    },
+    {
+      "refs": [
+        "ED23",
+        "U1"
+      ],
+      "gap_mm": 10.69557,
+      "minimum_mm": 0.2,
+      "max_size_refs": [
+        "ED23",
+        "U1"
+      ],
+      "screened_gap_mm": 10.62057,
+      "screened_overlap_mm2": 0
+    },
+    {
+      "refs": [
+        "ED23",
+        "U61"
+      ],
+      "gap_mm": 26.358037,
+      "minimum_mm": 0.2,
+      "max_size_refs": [
+        "ED23",
+        "U61"
+      ],
+      "screened_gap_mm": 26.262156,
+      "screened_overlap_mm2": 0
+    },
+    {
+      "refs": [
+        "ED23",
+        "UD1"
+      ],
+      "gap_mm": 0.215601,
+      "minimum_mm": 0.2,
+      "max_size_refs": [
+        "ED23",
+        "UD1"
+      ],
+      "screened_gap_mm": 0.140601,
+      "screened_overlap_mm2": 0
+    },
+    {
+      "refs": [
+        "ED23",
+        "XS1"
+      ],
+      "gap_mm": 24.524082,
+      "minimum_mm": 0.2,
+      "max_size_refs": [
+        "ED23",
+        "XS1"
+      ],
+      "screened_gap_mm": 24.427297,
+      "screened_overlap_mm2": 0
+    },
+    {
+      "refs": [
+        "ED24",
+        "U1"
+      ],
+      "gap_mm": 15.45557,
+      "minimum_mm": 0.2,
+      "max_size_refs": [
+        "ED24",
+        "U1"
+      ],
+      "screened_gap_mm": 15.38057,
+      "screened_overlap_mm2": 0
+    },
+    {
+      "refs": [
+        "ED24",
+        "U61"
+      ],
+      "gap_mm": 30.880332,
+      "minimum_mm": 0.2,
+      "max_size_refs": [
+        "ED24",
+        "U61"
+      ],
+      "screened_gap_mm": 30.78694,
+      "screened_overlap_mm2": 0
+    },
+    {
+      "refs": [
+        "ED24",
+        "UD1"
+      ],
+      "gap_mm": 0.569156,
+      "minimum_mm": 0.2,
+      "max_size_refs": [
+        "ED24",
+        "UD1"
+      ],
+      "screened_gap_mm": 0.473115,
+      "screened_overlap_mm2": 0
+    },
+    {
+      "refs": [
+        "ED24",
+        "XS1"
+      ],
+      "gap_mm": 29.020534,
+      "minimum_mm": 0.2,
+      "max_size_refs": [
+        "ED24",
+        "XS1"
+      ],
+      "screened_gap_mm": 28.926452,
+      "screened_overlap_mm2": 0
+    },
+    {
+      "refs": [
+        "ED25",
+        "U1"
+      ],
+      "gap_mm": 14.83557,
+      "minimum_mm": 0.2,
+      "max_size_refs": [
+        "ED25",
+        "U1"
+      ],
+      "screened_gap_mm": 14.76057,
+      "screened_overlap_mm2": 0
+    },
+    {
+      "refs": [
+        "ED25",
+        "U61"
+      ],
+      "gap_mm": 30.287167,
+      "minimum_mm": 0.2,
+      "max_size_refs": [
+        "ED25",
+        "U61"
+      ],
+      "screened_gap_mm": 30.19348,
+      "screened_overlap_mm2": 0
+    },
+    {
+      "refs": [
+        "ED25",
+        "UD1"
+      ],
+      "gap_mm": 0.215601,
+      "minimum_mm": 0.2,
+      "max_size_refs": [
+        "ED25",
+        "UD1"
+      ],
+      "screened_gap_mm": 0.140601,
+      "screened_overlap_mm2": 0
+    },
+    {
+      "refs": [
+        "ED25",
+        "XS1"
+      ],
+      "gap_mm": 28.430002,
+      "minimum_mm": 0.2,
+      "max_size_refs": [
+        "ED25",
+        "XS1"
+      ],
+      "screened_gap_mm": 28.3356,
+      "screened_overlap_mm2": 0
+    },
+    {
+      "refs": [
+        "ED26",
+        "U1"
+      ],
+      "gap_mm": 13.95557,
+      "minimum_mm": 0.2,
+      "max_size_refs": [
+        "ED26",
+        "U1"
+      ],
+      "screened_gap_mm": 13.88057,
+      "screened_overlap_mm2": 0
+    },
+    {
+      "refs": [
+        "ED26",
+        "U61"
+      ],
+      "gap_mm": 29.447154,
+      "minimum_mm": 0.2,
+      "max_size_refs": [
+        "ED26",
+        "U61"
+      ],
+      "screened_gap_mm": 29.353035,
+      "screened_overlap_mm2": 0
+    },
+    {
+      "refs": [
+        "ED26",
+        "UD1"
+      ],
+      "gap_mm": 0.215601,
+      "minimum_mm": 0.2,
+      "max_size_refs": [
+        "ED26",
+        "UD1"
+      ],
+      "screened_gap_mm": 0.140601,
+      "screened_overlap_mm2": 0
+    },
+    {
+      "refs": [
+        "ED26",
+        "XS1"
+      ],
+      "gap_mm": 27.594046,
+      "minimum_mm": 0.2,
+      "max_size_refs": [
+        "ED26",
+        "XS1"
+      ],
+      "screened_gap_mm": 27.499175,
+      "screened_overlap_mm2": 0
+    },
+    {
+      "refs": [
+        "ED27",
+        "U1"
+      ],
+      "gap_mm": 13.33557,
+      "minimum_mm": 0.2,
+      "max_size_refs": [
+        "ED27",
+        "U1"
+      ],
+      "screened_gap_mm": 13.26057,
+      "screened_overlap_mm2": 0
+    },
+    {
+      "refs": [
+        "ED27",
+        "U61"
+      ],
+      "gap_mm": 28.856758,
+      "minimum_mm": 0.2,
+      "max_size_refs": [
+        "ED27",
+        "U61"
+      ],
+      "screened_gap_mm": 28.762323,
+      "screened_overlap_mm2": 0
+    },
+    {
+      "refs": [
+        "ED27",
+        "UD1"
+      ],
+      "gap_mm": 0.215601,
+      "minimum_mm": 0.2,
+      "max_size_refs": [
+        "ED27",
+        "UD1"
+      ],
+      "screened_gap_mm": 0.140601,
+      "screened_overlap_mm2": 0
+    },
+    {
+      "refs": [
+        "ED27",
+        "XS1"
+      ],
+      "gap_mm": 27.006758,
+      "minimum_mm": 0.2,
+      "max_size_refs": [
+        "ED27",
+        "XS1"
+      ],
+      "screened_gap_mm": 26.911545,
+      "screened_overlap_mm2": 0
+    },
+    {
+      "refs": [
+        "U1",
+        "U61"
+      ],
+      "gap_mm": 2.11443,
+      "minimum_mm": 0.2,
+      "max_size_refs": [
+        "U1",
+        "U61"
+      ],
+      "screened_gap_mm": 2.01443,
+      "screened_overlap_mm2": 0
+    },
+    {
+      "refs": [
+        "U1",
+        "UD1"
+      ],
+      "gap_mm": 4.92883,
+      "minimum_mm": 0.2,
+      "max_size_refs": [
+        "U1",
+        "UD1"
+      ],
+      "screened_gap_mm": 4.82883,
+      "screened_overlap_mm2": 0
+    },
+    {
+      "refs": [
+        "U1",
+        "XS1"
+      ],
+      "gap_mm": 0.21443,
+      "minimum_mm": 0.2,
+      "max_size_refs": [
+        "U1",
+        "XS1"
+      ],
+      "screened_gap_mm": 0.11443,
+      "screened_overlap_mm2": 0
+    },
+    {
+      "refs": [
+        "U61",
+        "UD1"
+      ],
+      "gap_mm": 19.04326,
+      "minimum_mm": 0.2,
+      "max_size_refs": [
+        "U61",
+        "UD1"
+      ],
+      "screened_gap_mm": 18.94326,
+      "screened_overlap_mm2": 0
+    },
+    {
+      "refs": [
+        "U61",
+        "XS1"
+      ],
+      "gap_mm": 0.3,
+      "minimum_mm": 0.2,
+      "max_size_refs": [
+        "U61",
+        "XS1"
+      ],
+      "screened_gap_mm": 0.2,
+      "screened_overlap_mm2": 0
+    },
+    {
+      "refs": [
+        "UD1",
+        "XS1"
+      ],
+      "gap_mm": 17.14326,
+      "minimum_mm": 0.2,
+      "max_size_refs": [
+        "UD1",
+        "XS1"
+      ],
+      "screened_gap_mm": 17.04326,
+      "screened_overlap_mm2": 0
+    }
+  ]
+}

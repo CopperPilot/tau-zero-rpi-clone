@@ -1,6 +1,6 @@
-# Tau Zero release review · 18 December 2026
+# Tau Zero release review · 19 December 2026
 
-[Current v230 review and factory results](checks/v230/REVIEW.md) supersede the v229 measurements below. Fabrication remains on hold.
+[Current drawing checks and trial results](checks/v233/README.md) supersede the older counts below. [Power and pin review](checks/v230/REVIEW.md) remains applicable to the selected D hardware. Fabrication stays on hold.
 
 **Hold fabrication and assembly.** REA v229 and KiCad 10.0.4. Selected PCB SHA-256
 `d2293abbcde3662206bbf97965f527c221ae9fc7215cab671fadbb912805fe60`.
