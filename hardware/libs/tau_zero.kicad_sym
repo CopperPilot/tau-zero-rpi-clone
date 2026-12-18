@@ -122,7 +122,7 @@
       (pin passive line
 (at -16.51 -15.24 0)
 (length 5.08)
-        (name "SCK"
+        (name "SCL"
           (effects
 (font (size 1.0 1.0))
           )
@@ -192,7 +192,7 @@
       (pin passive line
 (at -16.51 -35.56 0)
 (length 5.08)
-        (name "GPO"
+        (name "VREF"
           (effects
 (font (size 1.0 1.0))
           )

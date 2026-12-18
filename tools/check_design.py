@@ -1,4 +1,4 @@
-"""Local release gate. Run with REA Hardware v229 or newer and KiCad 10."""
+"""Local release gate. Run with REA Hardware v230 or newer and KiCad 10."""
 import argparse
 import sys
 import subprocess
@@ -14,7 +14,7 @@ def main():
     parser.add_argument("--prototype", action="store_true", help="Run independent prototype review")
     gate = "board.prototype" if parser.parse_args().prototype else "board.critical"
     check_kicad.main()
-    for audit in ("power_screen.py", "check_ud1.py"):
+    for audit in ("power_screen.py", "check_ud1.py", "check_pinmaps.py", "envelope.py"):
         subprocess.run([sys.executable, str(root / "tools" / audit)], cwd=root,
                        stdout=subprocess.DEVNULL, check=True)
     if not (root / "rea/checklist.json").is_file():

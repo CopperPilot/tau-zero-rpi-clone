@@ -6,7 +6,7 @@ from decimal import Decimal
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
-evidence = root / "docs/compact-radio/checks/hdiprofile"
+evidence = root / "docs/compact-radio/checks/v230"
 manifest = json.loads((evidence / "match.json").read_text())
 board, = (root / "hardware").glob("*.kicad_pcb")
 if hashlib.sha256(board.read_bytes()).hexdigest() != manifest["sha256"][board.name]:
@@ -34,7 +34,7 @@ with (evidence / "stock.csv").open() as stream:
         if not price.is_finite() or price <= 0:
             raise SystemExit(f"Missing price for {code}")
         cost += qty * price
-package, = json.loads((evidence / "package.json").read_text())["results"]
+package = json.loads((evidence / "package.json").read_text())
 if package["status"] != "PASS" or seen != matched or len(seen) != package["metrics"]["placements"]:
     raise SystemExit("Stock, placement and supplier match disagree")
 print(f"{len(codes)} codes, {len(seen)} placements per board, five-board parts estimate USD {cost:.2f}")

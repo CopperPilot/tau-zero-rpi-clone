@@ -64,6 +64,7 @@ for j, row in enumerate(labels):
         error = dist((p.x,p.y),(x0+(i-6.5)*.8,y0+(row_index-10.5)*.65))
         if error > 1e-6:
             notes.append("off nominal grid")
+            errors.append(name + " grid drift")
         supply = {"VSS":"GND", "VDD1":"VDD18_LPDDR", "VDDQ":"+1V1_VCC_DRAM", "VDD2":"+1V1_VCC_DRAM"}
         if target in supply and supply[target] != net:
             errors.append(name)
