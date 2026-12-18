@@ -1,0 +1,30 @@
+{
+  "review_zip_sha256": "89cb295a57bc4131653cfb8de8cf33e730cf91f2de4179a19a2f068907ad6740",
+  "replot_zip_sha256": "94c92ea10eacf5044e0d96e8943f4fc279c3734eca8dcf71712ded62473564a9",
+  "matched_payloads": [
+    "tau-zero-rpi-clone-B_Cu.gbl",
+    "tau-zero-rpi-clone-B_Mask.gbs",
+    "tau-zero-rpi-clone-B_Paste.gbp",
+    "tau-zero-rpi-clone-B_Silkscreen.gbo",
+    "tau-zero-rpi-clone-Edge_Cuts.gm1",
+    "tau-zero-rpi-clone-F_Cu.gtl",
+    "tau-zero-rpi-clone-F_Mask.gts",
+    "tau-zero-rpi-clone-F_Paste.gtp",
+    "tau-zero-rpi-clone-F_Silkscreen.gto",
+    "tau-zero-rpi-clone-In1_Cu.g1",
+    "tau-zero-rpi-clone-In2_Cu.g2",
+    "tau-zero-rpi-clone-In3_Cu.g3",
+    "tau-zero-rpi-clone-In4_Cu.g4",
+    "tau-zero-rpi-clone-In5_Cu.g5",
+    "tau-zero-rpi-clone-In6_Cu.g6",
+    "tau-zero-rpi-clone-In7_Cu.g7",
+    "tau-zero-rpi-clone-In8_Cu.g8",
+    "tau-zero-rpi-clone-NPTH.drl",
+    "tau-zero-rpi-clone-PTH.drl",
+    "tau-zero-rpi-clone-front-in1.drl"
+  ],
+  "mismatches": [],
+  "source_board_sha256": "31d8c521a89932acd8ee9408cd7cce2f188a64614a103508d2d086635670e306",
+  "tau-zero-rpi-clone-bom.csv": "b1f1d260b5af933caa5a65186e952b9fbe6d96d4676f4de2a9293e71a7177f19",
+  "tau-zero-rpi-clone-cpl.csv": "32f97773a8e8a94ac1475bb1b3e118dea6b7723ca4d8fd0ad1d34aec3eb14b21"
+}

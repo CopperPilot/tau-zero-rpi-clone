@@ -1,5 +1,7 @@
 # Tau Zero: a 65 × 30 mm quad-core SBC with 32-bit LPDDR4, routed by CopperPilot
 
+**[Selected T0 hardware and verification](docs/compact-radio/checks/v235/README.md)** · Fabrication and assembly hold
+
 **[Memory escape and parts estimate for five boards](docs/compact-radio/checks/v234/README.md)** · [Maximum package dimensions and clock clearance](docs/compact-radio/checks/v233/README.md) · Engineering trials
 
 **[REA v232 · drill, HDMI protection and factory trials](docs/compact-radio/checks/v232/README.md)** · Engineering hold
@@ -14,7 +16,7 @@
 
 **Preliminary factory-tool review.** See the [JLCDFM results](docs/compact-radio/JLCDFM.md) for the corrected CPL origin, rotation trial and remaining CAM questions. The earlier outline-relative CPL is superseded.
 
-**Prototype and production blocked.** The [memory escape review](docs/compact-radio/ESCAPE.md) shows how the Hynix package now clears the fixed GPIO header. KiCad and the local package comparison pass. Assembly spacing, signal integrity and power checks remain open. Run `python3 tools/check_memory_body.py` and both REA v229 reviews before considering release.
+**Prototype and production blocked.** The [memory escape review](docs/compact-radio/ESCAPE.md) shows how the Hynix package now clears the fixed GPIO header. KiCad and the local package comparison pass. Assembly spacing, signal integrity and power checks remain open. Run `python tools/check_memory_body.py` and both REA v235 reviews before considering release.
 
 The 65 × 30 mm, ten-layer design uses 201 top-side placements, a 2.4 GHz CYW43438 radio with Bluetooth, an onboard antenna, a 2.5 A input eFuse and a default-current USB-C host with a nominal 0.83 A limit. Assembly spacing, high-speed routing, H616 timing, RF and power validation remain open. No fabrication, assembly or bring-up has taken place.
 

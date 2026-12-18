@@ -1,0 +1,182 @@
+{
+  "board_sha256": "31d8c521a89932acd8ee9408cd7cce2f188a64614a103508d2d086635670e306",
+  "saved": {
+    "opens": 0,
+    "orphaned": [],
+    "track_via_count": 4919,
+    "components": 231,
+    "connected_sha256": "07984c19ec40619e74a54f1e64d7671b3afba028cc15e7d186f5c02f487fe381",
+    "polygons": [
+      {
+        "uid": "0faf4471-526e-45b6-8273-16f7f62dfc66",
+        "net": "GND",
+        "layer": "In1.Cu",
+        "contours": 3,
+        "islands": 0,
+        "hash": "c85ce67b3810632eb7b82f41410ead2d496777e9ccaece0322f92df2dfd863fb",
+        "removal": 0,
+        "connected": 3
+      },
+      {
+        "uid": "e0dfaecb-12a5-4e58-87fc-437889acae4c",
+        "net": "GND",
+        "layer": "In4.Cu",
+        "contours": 1,
+        "islands": 0,
+        "hash": "0d18f39175227e01b2779460f8671654ecad59c2792cd980c756d366d2f1e2d3",
+        "removal": 0,
+        "connected": 1
+      },
+      {
+        "uid": "360d92e8-9ae7-4958-bc50-89728d456c16",
+        "net": "+0V9_VDD_CPU",
+        "layer": "In5.Cu",
+        "contours": 1,
+        "islands": 0,
+        "hash": "04e157937a0d1d33e7ab57c65147c2c0c16555b13f65da0c3a02958f72b2336e",
+        "removal": 0,
+        "connected": 1
+      },
+      {
+        "uid": "6d4b60a3-99b7-425d-a7a0-4b2582826616",
+        "net": "+1V1_VCC_DRAM",
+        "layer": "In5.Cu",
+        "contours": 1,
+        "islands": 0,
+        "hash": "ae56c4ae6b3cc8766bff0885b156d8ee03e152b971c857ace21844fa148d7839",
+        "removal": 0,
+        "connected": 1
+      },
+      {
+        "uid": "b42349a7-8d7e-4903-a2ec-b2da5c407d14",
+        "net": "+0V9_VDD_SYS",
+        "layer": "In5.Cu",
+        "contours": 1,
+        "islands": 0,
+        "hash": "7bca497cab15ba8031b922fc198d7a7f346bf5aa4863a4a884c7f3e84c49abca",
+        "removal": 0,
+        "connected": 1
+      },
+      {
+        "uid": "ca8d14cb-8210-4f1b-b393-98f12e1ac38f",
+        "net": "GND",
+        "layer": "In5.Cu",
+        "contours": 1,
+        "islands": 0,
+        "hash": "9f9f4b4eac2a73b41d6818bf3f2903fedb67192bf825a522bc0ba5748915694c",
+        "removal": 0,
+        "connected": 1
+      },
+      {
+        "uid": "da872229-3bf9-4428-94ab-f9ed2fc3e18e",
+        "net": "GND",
+        "layer": "In5.Cu",
+        "contours": 1,
+        "islands": 0,
+        "hash": "debe25b4ffa14d7e4f474e956be49a6e8c46abdbda89be103f8b9b0637f9fb14",
+        "removal": 0,
+        "connected": 1
+      },
+      {
+        "uid": "b0ed6ed7-6abf-4a8e-8d43-153bb47aa40f",
+        "net": "GND",
+        "layer": "In8.Cu",
+        "contours": 1,
+        "islands": 0,
+        "hash": "0e588041f269ed303f229463d93944705ab37e994751d800db389a6b1560946d",
+        "removal": 0,
+        "connected": 1
+      }
+    ]
+  },
+  "refill": {
+    "opens": 0,
+    "orphaned": [],
+    "track_via_count": 4919,
+    "components": 231,
+    "connected_sha256": "07984c19ec40619e74a54f1e64d7671b3afba028cc15e7d186f5c02f487fe381",
+    "polygons": [
+      {
+        "uid": "0faf4471-526e-45b6-8273-16f7f62dfc66",
+        "net": "GND",
+        "layer": "In1.Cu",
+        "contours": 3,
+        "islands": 0,
+        "hash": "c85ce67b3810632eb7b82f41410ead2d496777e9ccaece0322f92df2dfd863fb",
+        "removal": 0,
+        "connected": 3
+      },
+      {
+        "uid": "e0dfaecb-12a5-4e58-87fc-437889acae4c",
+        "net": "GND",
+        "layer": "In4.Cu",
+        "contours": 1,
+        "islands": 0,
+        "hash": "0d18f39175227e01b2779460f8671654ecad59c2792cd980c756d366d2f1e2d3",
+        "removal": 0,
+        "connected": 1
+      },
+      {
+        "uid": "360d92e8-9ae7-4958-bc50-89728d456c16",
+        "net": "+0V9_VDD_CPU",
+        "layer": "In5.Cu",
+        "contours": 1,
+        "islands": 0,
+        "hash": "04e157937a0d1d33e7ab57c65147c2c0c16555b13f65da0c3a02958f72b2336e",
+        "removal": 0,
+        "connected": 1
+      },
+      {
+        "uid": "6d4b60a3-99b7-425d-a7a0-4b2582826616",
+        "net": "+1V1_VCC_DRAM",
+        "layer": "In5.Cu",
+        "contours": 1,
+        "islands": 0,
+        "hash": "ae56c4ae6b3cc8766bff0885b156d8ee03e152b971c857ace21844fa148d7839",
+        "removal": 0,
+        "connected": 1
+      },
+      {
+        "uid": "b42349a7-8d7e-4903-a2ec-b2da5c407d14",
+        "net": "+0V9_VDD_SYS",
+        "layer": "In5.Cu",
+        "contours": 1,
+        "islands": 0,
+        "hash": "7bca497cab15ba8031b922fc198d7a7f346bf5aa4863a4a884c7f3e84c49abca",
+        "removal": 0,
+        "connected": 1
+      },
+      {
+        "uid": "ca8d14cb-8210-4f1b-b393-98f12e1ac38f",
+        "net": "GND",
+        "layer": "In5.Cu",
+        "contours": 1,
+        "islands": 0,
+        "hash": "9f9f4b4eac2a73b41d6818bf3f2903fedb67192bf825a522bc0ba5748915694c",
+        "removal": 0,
+        "connected": 1
+      },
+      {
+        "uid": "da872229-3bf9-4428-94ab-f9ed2fc3e18e",
+        "net": "GND",
+        "layer": "In5.Cu",
+        "contours": 1,
+        "islands": 0,
+        "hash": "debe25b4ffa14d7e4f474e956be49a6e8c46abdbda89be103f8b9b0637f9fb14",
+        "removal": 0,
+        "connected": 1
+      },
+      {
+        "uid": "b0ed6ed7-6abf-4a8e-8d43-153bb47aa40f",
+        "net": "GND",
+        "layer": "In8.Cu",
+        "contours": 1,
+        "islands": 0,
+        "hash": "0e588041f269ed303f229463d93944705ab37e994751d800db389a6b1560946d",
+        "removal": 0,
+        "connected": 1
+      }
+    ]
+  },
+  "identical": true
+}
