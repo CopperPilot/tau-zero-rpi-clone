@@ -1,0 +1,214 @@
+"""Build and replay the illustrative 5 W board current allocation on the saved copper."""
+
+import argparse
+import json
+from pathlib import Path
+
+from rea_hardware import routing as rt
+from rea_hardware.gates import GateResult, dc_drop
+
+
+def profile(board, *, scale=1.0):
+    pins = {f"{p.ref}.{p.num}": p.net for p in board.pads if p.net}
+
+    def share(ref, net, total, skip=()):
+        names = sorted(
+            k
+            for k, v in pins.items()
+            if v == net and k.split(".")[0] == ref and k not in skip
+        )
+        if not names:
+            raise ValueError(f"no {ref} pins on {net}")
+        return dict.fromkeys(names, total / len(names))
+
+    # A prescribed current vector, not a measurement or a PMIC model.
+    host_in, host_out, hdmi = [pins[p] for p in ("U6.5", "U4.1", "U5.1")]
+    sys, core, dram, mem18 = [pins[p] for p in ("LP1.2", "LP2.2", "LP3.2", "RD6.1")]
+    pg = pins["U1.D7"]
+    if pg != pins["U60.F6"] or pg not in ("+1V8", "+3V3"):
+        raise ValueError("radio I/O and PG must share the selected supply")
+    shared = pg == "+3V3"
+    pg_load = {"U1.D7": 0.01, "U60.F6": 0.01}
+    loads = {
+        host_in: {"TYPEC1.A4B9": -1.86, "U6.5": 1.86},
+        "+5V": {
+            "U6.6": -1.86,
+            "U2.2": 0.22,
+            "U2.17": 0.37,
+            "U2.20": 0.36,
+            "U3.4": 0.36,
+            "U4.5": 0.5,
+            "U5.5": 0.05,
+        },
+        host_out: {"U4.1": -0.5, "TYPEC2.A4B9": 0.5},
+        hdmi: {"U5.1": -0.05, "HDMI1.18": 0.05},
+        "+3V3": {
+            "L2.2": -0.45 if shared else -0.43,
+            "U60.B7": 0.2,
+            "U60.F7": 0.12,
+            "TF1.4": 0.1,
+            "U61.8": 0.01,
+        },
+        sys: {"LP1.2": -1.1, **share("U1", sys, 1.1)},
+        core: {"LP2.2": -1.65, **share("U1", core, 1.65)},
+        dram: {"LP3.2": -0.7, **share("U1", dram, 0.2), **share("UD1", dram, 0.5)},
+        mem18: {"RD6.1": -0.03, **share("UD1", mem18, 0.03)},
+        "+1V8": {
+            "U2.15": -0.06 if shared else -0.08,
+            "RD6.2": 0.03,
+            **share("U1", "+1V8", 0.03, ["U1.D7"]),
+        },
+        "+3V3_VCC_IO": {"U2.12": -0.06, **share("U1", "+3V3_VCC_IO", 0.06)},
+        "GND": {
+            "TYPEC1.A1B12": 1.86,
+            "TYPEC2.A1B12": -0.50,
+            "HDMI1.7": -0.05,
+            "U2.21": 2.62 if shared else 2.64,
+            "U3.2": 0.09 if shared else 0.07,
+            **share("U1", "GND", -3.05),
+            **share("UD1", "GND", -0.53),
+            **share("U60", "GND", -0.33),
+            "TF1.6": -0.1,
+            "U61.4": -0.01,
+        },
+    }
+    loads[pg].update(pg_load)
+    # Tie only explicitly paired supply contacts at the mating boundary.
+    common = {
+        host_in: [["TYPEC1.A4B9", "TYPEC1.B4A9"]],
+        host_out: [["TYPEC2.A4B9", "TYPEC2.B4A9"]],
+        "GND": [["TYPEC1.A1B12", "TYPEC1.B1A12"], ["TYPEC2.A1B12", "TYPEC2.B1A12"]],
+    }
+    rails = {
+        net: {
+            "pitch_mm": round(
+                (0.5 if net == "GND" else 0.35 if net == dram else 0.15) * scale, 5
+            ),
+            "equipotential": common.get(net, []),
+        }
+        for net in loads
+    }
+    for net, values in loads.items():
+        if abs(sum(values.values())) > 1e-8 or any(pins.get(p) != net for p in values):
+            raise ValueError(f"unbalanced or wrong rail {net}, {sum(values.values())}")
+    budget = []
+
+    def add(name, available, fixed, *pairs):
+        path = {pins[a]: (a, b) for a, b in pairs}
+        if any(pins[a] != pins[b] for a, b in pairs) or len(path) != len(pairs):
+            raise ValueError(name)
+        budget.append(
+            {"name": name, "available_mV": available, "fixed_mV": fixed, "path": path}
+        )
+
+    # 5.000 V at the input mating contact. The optimistic screen omits cable loss.
+    bus = ("TYPEC1.A4B9", "U6.5")
+    add(
+        "USB host 500 mA",
+        250,
+        1.86 * 45 + 0.5 * 80,
+        bus,
+        ("U6.6", "U4.5"),
+        ("U4.1", "TYPEC2.A4B9"),
+        ("TYPEC2.A1B12", "TYPEC1.A1B12"),
+    )
+    add(
+        "HDMI 50 mA",
+        200,
+        1.86 * 45 + 0.05 * 80,
+        bus,
+        ("U6.6", "U5.5"),
+        ("U5.1", "HDMI1.18"),
+        ("HDMI1.7", "TYPEC1.A1B12"),
+    )
+    low = 0.588 * (1 + 100 * 0.99 / (22 * 1.01))
+    for supply, ground in (("B7", "B6"), ("F7", "G2")):
+        add(
+            "CYW RF " + supply,
+            1000 * (low - 3.2),
+            0,
+            ("R40.1", "U60." + supply),
+            ("U60." + ground, "R41.2"),
+        )
+    # Provisional DC trace allocations. PMIC accuracy, transients, package
+    # drop and RD6 resistance are additional terms.
+    for name, src, ref, allow in [
+        ("CPU", "U2.1", "U1", 27),
+        ("SYS", "U2.16", "U1", 27),
+        ("DRAM", "U2.4", "UD1", 33),
+        ("IO", "U2.12", "U1", 99),
+        ("ALDO", "U2.15", "U1", 54),
+    ]:
+        for dst in share(ref, pins[src], 1):
+            add(
+                name + " " + dst,
+                allow,
+                0,
+                (src, dst),
+                ("UD1.G1" if ref == "UD1" else "U1.J12", "U2.9"),
+            )
+    for dst in share("UD1", mem18, 1):
+        add(
+            "VDD1 " + dst, 54, 0, ("U2.15", "RD6.2"), ("RD6.1", dst), ("UD1.G1", "U2.9")
+        )
+    cases = [
+        {
+            "name": "Simultaneous load",
+            "role": "required",
+            "copper_C": 85,
+            "wall_um": 20,
+            "currents_A": loads,
+            "budgets": budget,
+        }
+    ]
+    return dc_drop.Profile(rails=rails, cases=cases)
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("root", type=Path, nargs="?", default=Path.cwd())
+    parser.add_argument("--scale", type=float, default=1.0)
+    parser.add_argument("--replay", action="store_true")
+    parser.add_argument(
+        "--sweep", action="store_true", help="Include sensitivity cases"
+    )
+    parser.add_argument(
+        "--verify",
+        action="store_true",
+        help="Check that the configured profile matches the live board",
+    )
+    args = parser.parse_args()
+    (pcb,) = (args.root / "hardware").glob("*.kicad_pcb")
+    board = rt.load(pcb)
+    cfg = profile(board, scale=args.scale)
+    if args.verify:
+        stored = json.loads((args.root / "rea/critical.json").read_text())["dc_drop"]
+        if cfg.model_dump(mode="json") != stored:
+            raise SystemExit(
+                "Reconcile the DC drop model with the current pins and load budget"
+            )
+        return
+    if args.sweep:
+        for temp, wall in ((20, 25), (45, 20), (105, 15)):
+            cfg.cases.append(
+                cfg.cases[0].model_copy(
+                    update={
+                        "role": "sensitivity",
+                        "copper_C": temp,
+                        "wall_um": wall,
+                        "name": str(temp) + "C",
+                    }
+                )
+            )
+    if args.replay:
+        r = GateResult("dc", "electrical", "Copper")
+        dc_drop.check(board, cfg, r)
+        print(
+            json.dumps(r.metrics | {"issues": [vars(x) for x in r.findings]}, indent=2)
+        )
+    else:
+        print(cfg.model_dump_json(indent=2))
+
+
+if __name__ == "__main__":
+    main()
