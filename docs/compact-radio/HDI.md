@@ -83,3 +83,35 @@ Stepping back only conflicting segments by 0.005 mm down to the original
 width reached zero refill violations and zero opens. High-speed findings
 fell from 11 to 6 and DDR findings from 69 to 47. However the below-2W
 counter rose from 0 to 14 and vendor findings from 51 to 57. Rejected.
+
+## Five-board sourcing snapshot · 18 December 2026
+
+The [JLCDFM match](checks/hdiprofile/match.json) agreed with the generated
+BOM by reference for all 201 placements. Its 73 rows use 72 distinct codes
+because C106224 occurs under two footprints. The [live inventory observations](checks/hdiprofile/stock.csv)
+aggregate demand by code. JLCPCB assembly inventory and LCSC stock both
+covered all 1,005 pieces before attrition. ANT1 has the least headroom at
+LCSC with eight available for five needed. No reservations were made.
+
+Run python3 tools/check_hdiprofile.py to verify the saved snapshot. Refresh
+both sources before ordering. The sum of first-tier unit prices times
+nominal quantities is USD 252.17 for five boards. This excludes overage,
+fabrication, assembly, setup, inspection, freight and tax. The earlier
+USD 406.79 bare-board calculation used unresolved options. Neither figure
+is a supplier quote.
+
+The [BGA example](https://jlcpcb.com/help/article/bga-design-guidelines---pcb-layout-recommendations-for-bga-packages)
+illustrates a 0.15/0.25 mm filled via, then recommends a 0.35 mm solder
+land. The separate filled-via guide gives 0.30 mm minimum. The example
+cannot establish which land is accepted on a particular ten-layer HDI job.
+
+## Eight-layer feasibility screen
+
+On the selected board, REA counted 482, 459, 506 and 501 segments on
+In2, In3, In6 and In7 respectively. Keeping both surfaces and all four
+reference or power layers, the two shortest inner signal layers by
+summed endpoint distance are In3 and In6. Removing those would displace
+965 segments spanning about 1,797 mm on 114 nets including 33 DDR nets.
+This quantifies rerouting scope only. An eight-layer design could use
+different placements, via strategies or references. It has no measured
+cost or routing advantage yet.
