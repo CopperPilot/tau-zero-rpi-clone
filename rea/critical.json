@@ -1,4 +1,5 @@
 {
+  "jlc_hdi": {"stack": "JLCH10161HN1-1078", "front_bgas": {"U1": 284, "UD1": 200, "U60": 63}},
   "ddr_rules": "ti-am62x",
   "groups": [
     {

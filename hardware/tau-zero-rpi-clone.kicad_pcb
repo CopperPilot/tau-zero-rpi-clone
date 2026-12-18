@@ -1761,7 +1761,7 @@
 	(footprint "lcsc:LED-SMD_L1.0-W0.5_FC-F1005UGK"
 		(layer "F.Cu")
 		(uuid "0b1323fb-c578-4dc6-aa37-5b586bb912a5")
-		(at 174.3475 114.1475 90)
+		(at 174.3975 114.1475 90)
 		(property "Reference" "D2"
 			(at 0 -4 90)
 			(layer "F.SilkS")
@@ -11273,7 +11273,7 @@
 	(footprint "tau_zero:D_DFN0603-2_TPESD0P2RF"
 		(layer "F.Cu")
 		(uuid "3c140c61-0382-44f5-ae67-76629689f4d9")
-		(at 161.96 98.27)
+		(at 162 98.27)
 		(property "Reference" "ED20"
 			(at 0 0 0)
 			(layer "F.SilkS")
@@ -19496,7 +19496,7 @@
 	(footprint "lcsc:DFN1006-2L_L1.0-W0.6-P0.60-BI"
 		(layer "F.Cu")
 		(uuid "63684cd3-fa0c-41b1-aacf-1e6ffb8fcbbb")
-		(at 122.6025 119.1475 -90)
+		(at 122.5525 119.1475 -90)
 		(property "Reference" "ED4"
 			(at 0 -4 90)
 			(layer "F.SilkS")
@@ -20141,7 +20141,7 @@
 	(footprint "tau_zero:D_DFN0603-2_TPESD0P2RF"
 		(layer "F.Cu")
 		(uuid "67c3d974-cebe-428b-bd01-75a6efca5d5e")
-		(at 159.96 98.27)
+		(at 159.9 98.27)
 		(property "Reference" "ED23"
 			(at 0 0 0)
 			(layer "F.SilkS")
@@ -22264,7 +22264,7 @@
 	(footprint "tau_zero:D_DFN0603-2_TPESD0P2RF"
 		(layer "F.Cu")
 		(uuid "74ac183b-b71c-4a87-905c-56deebc4cdcb")
-		(at 162.58 98.27)
+		(at 162.54 98.27)
 		(property "Reference" "ED27"
 			(at 0 0 0)
 			(layer "F.SilkS")
@@ -23372,7 +23372,7 @@
 	(footprint "tau_zero:D_DFN0603-2_TPESD0P2RF"
 		(layer "F.Cu")
 		(uuid "77a3f9fe-fde3-43dc-af4d-3ba9c6f8b286")
-		(at 164.08 98.27)
+		(at 164.04 98.27)
 		(property "Reference" "ED25"
 			(at 0 0 0)
 			(layer "F.SilkS")
@@ -27130,7 +27130,7 @@
 	(footprint "tau_zero:D_DFN0603-2_TPESD0P2RF"
 		(layer "F.Cu")
 		(uuid "930d8559-23fe-4ab0-84ad-697cbf28274e")
-		(at 164.58 98.27)
+		(at 164.66 98.27)
 		(property "Reference" "ED24"
 			(at 0 0 0)
 			(layer "F.SilkS")
@@ -28345,7 +28345,7 @@
 	(footprint "tau_zero:D_DFN0603-2_TPESD0P2RF"
 		(layer "F.Cu")
 		(uuid "993d8e76-8509-42dc-9ef5-a72e763276df")
-		(at 161.46 98.27)
+		(at 161.38 98.27)
 		(property "Reference" "ED21"
 			(at 0 0 0)
 			(layer "F.SilkS")
@@ -32175,7 +32175,7 @@
 	(footprint "tau_zero:D_DFN0603-2_TPESD0P2RF"
 		(layer "F.Cu")
 		(uuid "b6c90bae-265a-4028-bf91-4dc0e3f96e07")
-		(at 160.46 98.27)
+		(at 160.52 98.27)
 		(property "Reference" "ED22"
 			(at 0 0 0)
 			(layer "F.SilkS")
@@ -33110,7 +33110,7 @@
 	(footprint "lcsc:SOD-323_L1.8-W1.3-LS2.5-RD"
 		(layer "F.Cu")
 		(uuid "ba9d6dd5-84d9-466e-91f6-3301b8e8f9a2")
-		(at 172.5 95.042499 180)
+		(at 172.5 94.988499 180)
 		(descr "B5819WS SL")
 		(property "Reference" "D17"
 			(at 0 -4 180)
@@ -44272,7 +44272,7 @@
 	(footprint "lcsc:SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL"
 		(layer "F.Cu")
 		(uuid "dffa806f-8b38-4d31-909e-0f2e69c899bc")
-		(at 152.162499 93.2965 180)
+		(at 152.137499 93.2965 180)
 		(property "Reference" "ED12"
 			(at 0 -5.149 180)
 			(layer "F.SilkS")
@@ -52470,7 +52470,7 @@
 	(footprint "tau_zero:D_DFN0603-2_TPESD0P2RF"
 		(layer "F.Cu")
 		(uuid "f4f021ad-f09e-466e-a9ae-00b0fd8f778e")
-		(at 163.08 98.27)
+		(at 163.16 98.27)
 		(property "Reference" "ED26"
 			(at 0 0 0)
 			(layer "F.SilkS")
@@ -52585,7 +52585,7 @@
 	(footprint "lcsc:CASE-B_3528"
 		(layer "F.Cu")
 		(uuid "f5431af6-0ce8-4576-ae96-467a989b2831")
-		(at 172.1405 97.2475 180)
+		(at 172.1405 97.2535 180)
 		(property "Reference" "CP26"
 			(at 0 -4 180)
 			(layer "F.SilkS")
@@ -54627,7 +54627,7 @@
 		(uuid "0a1459dc-6784-47cb-96d9-3cb8b710a50a")
 	)
 	(via micro
-		(at 160.46 98.47)
+		(at 160.52 98.47)
 		(size 0.25)
 		(drill 0.1)
 		(layers "F.Cu" "In1.Cu")
@@ -54867,7 +54867,7 @@
 		(uuid "1ca8a67b-6c92-4a17-bbcf-982c3cafb6b4")
 	)
 	(via micro
-		(at 159.96 98.47)
+		(at 159.9 98.47)
 		(size 0.25)
 		(drill 0.1)
 		(layers "F.Cu" "In1.Cu")
@@ -55179,7 +55179,7 @@
 		(uuid "435aa474-194a-4da1-af29-17a8caf46d7d")
 	)
 	(via micro
-		(at 161.46 98.47)
+		(at 161.38 98.47)
 		(size 0.25)
 		(drill 0.1)
 		(layers "F.Cu" "In1.Cu")
@@ -55667,7 +55667,7 @@
 		(uuid "84a64d3e-5f23-4dad-b4d4-9ad79a9f03a2")
 	)
 	(via micro
-		(at 162.58 98.47)
+		(at 162.54 98.47)
 		(size 0.25)
 		(drill 0.1)
 		(layers "F.Cu" "In1.Cu")
@@ -55835,7 +55835,7 @@
 		(uuid "9487abd3-de58-46c3-87d8-90e232b1c2ff")
 	)
 	(via micro
-		(at 161.96 98.47)
+		(at 162 98.47)
 		(size 0.25)
 		(drill 0.1)
 		(layers "F.Cu" "In1.Cu")
@@ -55923,7 +55923,7 @@
 		(uuid "a2b550be-7bd6-4381-b6a0-f07a2b58f3c5")
 	)
 	(via micro
-		(at 164.58 98.47)
+		(at 164.66 98.47)
 		(size 0.25)
 		(drill 0.1)
 		(layers "F.Cu" "In1.Cu")
@@ -56547,7 +56547,7 @@
 		(uuid "dd86403b-6f99-4417-8cd9-bc19d55b40ad")
 	)
 	(via micro
-		(at 163.08 98.47)
+		(at 163.16 98.47)
 		(size 0.25)
 		(drill 0.1)
 		(layers "F.Cu" "In1.Cu")
@@ -56651,7 +56651,7 @@
 		(uuid "e9dd9d9a-589a-4d02-a062-0114cb11bd2f")
 	)
 	(via micro
-		(at 164.08 98.47)
+		(at 164.04 98.47)
 		(size 0.25)
 		(drill 0.1)
 		(layers "F.Cu" "In1.Cu")

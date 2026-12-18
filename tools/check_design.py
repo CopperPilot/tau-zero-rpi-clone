@@ -1,4 +1,4 @@
-"""Local release gate. Run with REA Hardware v223 or newer and KiCad 10."""
+"""Local release gate. Run with REA Hardware v226 or newer and KiCad 10."""
 import argparse
 from pathlib import Path
 
@@ -20,7 +20,7 @@ def main():
         raise SystemExit(1)
     result = report["results"][0]
     if result["id"] != gate or result["status"] != "PASS" or not all(result["metrics"].get(k) for k in (
-            "inputs_sha256", "spacing", "ddr", "decoupling", "usb", "high_speed", "h616", "packages")):
+            "inputs_sha256", "spacing", "ddr", "decoupling", "usb", "high_speed", "h616", "packages", "hdi", "manufacturing_cases")):
         raise SystemExit("Missing required board measurements")
 
 
