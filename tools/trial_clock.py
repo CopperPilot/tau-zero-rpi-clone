@@ -70,6 +70,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path)
     parser.add_argument("output", type=Path)
-    parser.add_argument("trial", choices=("V", "Z"))
+    parser.add_argument("trial", choices=("V", "Z", "ZA"))
     options = parser.parse_args()
     replay(options.source, options.output, options.trial)
