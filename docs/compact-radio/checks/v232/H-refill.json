@@ -1,0 +1,154 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-19T00:34:50",
+    "ignored_checks": [],
+    "included_severities": [
+        "error",
+        "warning"
+    ],
+    "kicad_version": "10.0.4",
+    "schematic_parity": [],
+    "source": "tau-zero-rpi-clone.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Courtyards overlap",
+            "items": [
+                {
+                    "description": "Footprint RS9",
+                    "pos": {
+                        "x": 141.885,
+                        "y": 119.3375
+                    },
+                    "uuid": "290869b2-aeeb-46ec-a046-4294d34d99ae"
+                },
+                {
+                    "description": "Footprint R4",
+                    "pos": {
+                        "x": 143.155,
+                        "y": 119.3925
+                    },
+                    "uuid": "eb0fe8a3-f99b-4366-b881-e5bfe2237687"
+                }
+            ],
+            "severity": "error",
+            "type": "courtyards_overlap"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.0900 mm; actual 0.0892 mm)",
+            "items": [
+                {
+                    "description": "Pad 2 [+0V9_VDD_SYS] of LP1 on F.Cu",
+                    "pos": {
+                        "x": 132.85,
+                        "y": 106.175
+                    },
+                    "uuid": "62146cdb-bcef-4e9b-b5dc-86ba28cae478"
+                },
+                {
+                    "description": "Via [WL_SDIO_CMD] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 133.6848,
+                        "y": 107.0042
+                    },
+                    "uuid": "f7b120e7-ed8c-4c79-90f6-2a899a2ef44d"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.0900 mm; actual 0.0710 mm)",
+            "items": [
+                {
+                    "description": "Pad 1 [+3V3] of CW2 on F.Cu",
+                    "pos": {
+                        "x": 123.035,
+                        "y": 100.53
+                    },
+                    "uuid": "03d95003-5860-4546-866c-7f33881949f5"
+                },
+                {
+                    "description": "Track [RF_LINE] on F.Cu, length 1.0076 mm",
+                    "pos": {
+                        "x": 124.3225,
+                        "y": 99.63
+                    },
+                    "uuid": "f01b14d3-9789-4796-a959-4645cb6d26af"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.0900 mm; actual 0.0710 mm)",
+            "items": [
+                {
+                    "description": "Pad 1 [+3V3] of CW2 on F.Cu",
+                    "pos": {
+                        "x": 123.035,
+                        "y": 100.53
+                    },
+                    "uuid": "03d95003-5860-4546-866c-7f33881949f5"
+                },
+                {
+                    "description": "Track [RF_LINE] on F.Cu, length 0.8000 mm",
+                    "pos": {
+                        "x": 123.61,
+                        "y": 100.3425
+                    },
+                    "uuid": "31a94596-0431-429a-8723-5e7387fd56fa"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of DP40 on F.Silkscreen",
+                    "pos": {
+                        "x": 123.1,
+                        "y": 119.03
+                    },
+                    "uuid": "a7420182-0640-4c32-8af4-3fac691d3e79"
+                },
+                {
+                    "description": "Pad 1 [+3V3] of RC5 on F.Cu",
+                    "pos": {
+                        "x": 157.295,
+                        "y": 119.3175
+                    },
+                    "uuid": "9f80e36c-13f9-49ed-9b87-63f2c1c6bf17"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of DP40 on F.Silkscreen",
+                    "pos": {
+                        "x": 123.1,
+                        "y": 119.03
+                    },
+                    "uuid": "a7420182-0640-4c32-8af4-3fac691d3e79"
+                },
+                {
+                    "description": "Pad 2 [I2C1_SDA_PI8] of RC5 on F.Cu",
+                    "pos": {
+                        "x": 157.935,
+                        "y": 119.3175
+                    },
+                    "uuid": "df7e5b2e-322b-4e6c-880f-570fa5c1aeb5"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        }
+    ]
+}

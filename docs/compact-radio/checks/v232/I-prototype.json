@@ -1,0 +1,5206 @@
+{
+  "schema": "rea-hardware/gates/v1",
+  "workspace": ".",
+  "verdict": "FAIL",
+  "generated_at": "2026-12-18T19:06:26Z",
+  "counts": {
+    "PASS": 0,
+    "WARN": 0,
+    "FAIL": 1,
+    "ERROR": 0,
+    "SKIP": 0
+  },
+  "results": [
+    {
+      "id": "board.prototype",
+      "stage": "electrical",
+      "title": "Prototype design review with bounded risks and local evidence",
+      "status": "FAIL",
+      "findings": [
+        {
+          "severity": "error",
+          "message": "[checklist] missing review for Freeze one candidate",
+          "where": "01.01",
+          "fix": "Signed manifest and change history"
+        },
+        {
+          "severity": "error",
+          "message": "[checklist] missing review for Define operating envelope",
+          "where": "01.02",
+          "fix": "Requirements with source and test method"
+        },
+        {
+          "severity": "error",
+          "message": "[checklist] missing review for Resolve specification conflicts",
+          "where": "01.03",
+          "fix": "Controlled spec and exception list"
+        },
+        {
+          "severity": "error",
+          "message": "[checklist] missing review for Classify findings",
+          "where": "01.04",
+          "fix": "No unresolved safety, function, reliability or manufacturing issue"
+        },
+        {
+          "severity": "error",
+          "message": "[checklist] stale review for Run KiCad independently",
+          "where": "01.05",
+          "fix": "Four reports and settings diff"
+        },
+        {
+          "severity": "error",
+          "message": "[checklist] missing review for Run both REA paths",
+          "where": "01.06",
+          "fix": "Fingerprint-bound reports and risk register"
+        },
+        {
+          "severity": "error",
+          "message": "[checklist] missing review for Lock primary sources",
+          "where": "02.01",
+          "fix": "Parts tab with page and revision per line"
+        },
+        {
+          "severity": "error",
+          "message": "[checklist] missing review for Audit every symbol",
+          "where": "02.02",
+          "fix": "Independent pin table and signed comparison"
+        },
+        {
+          "severity": "error",
+          "message": "[checklist] missing review for Audit every land pattern",
+          "where": "02.03",
+          "fix": "Dimensioned overlay and tolerance stack per footprint variant"
+        },
+        {
+          "severity": "error",
+          "message": "[checklist] missing review for Check actual connectivity",
+          "where": "02.04",
+          "fix": "Pin audit plus schematic-to-board netlist diff"
+        },
+        {
+          "severity": "error",
+          "message": "[checklist] missing review for Verify loaded components",
+          "where": "02.05",
+          "fix": "Worst-case derating table and BOM reconciliation"
+        },
+        {
+          "severity": "error",
+          "message": "[checklist] missing review for Prove polarity and orientation",
+          "where": "02.06",
+          "fix": "201 signed placement checks with supplier screenshots"
+        },
+        {
+          "severity": "error",
+          "message": "[checklist] missing review for Inspect directional exceptions",
+          "where": "02.07",
+          "fix": "Annotated assembly drawing and independent review"
+        },
+        {
+          "severity": "error",
+          "message": "[checklist] missing review for Verify special items",
+          "where": "02.08",
+          "fix": "Explicit non-placement list"
+        },
+        {
+          "severity": "error",
+          "message": "[checklist] missing review for Trace every supply and return",
+          "where": "03.01",
+          "fix": "Per-pin rail ledger and power tree"
+        },
+        {
+          "severity": "error",
+          "message": "[checklist] missing review for Check input and protection",
+          "where": "03.02",
+          "fix": "Source-current budget and fault waveforms"
+        },
+        {
+          "severity": "error",
+          "message": "[checklist] missing review for Check conversion paths",
+          "where": "03.03",
+          "fix": "Min/nominal/max regulator analysis and pin limits"
+        },
+        {
+          "severity": "error",
+          "message": "[checklist] missing review for Budget simultaneous loads",
+          "where": "03.04",
+          "fix": "Source and branch current margins per scenario"
+        },
+        {
+          "severity": "error",
+          "message": "[checklist] missing review for Simulate startup and faults",
+          "where": "03.05",
+          "fix": "Reproducible decks, corner waveforms and per-pin absolute-limit checks"
+        },
+        {
+          "severity": "error",
+          "message": "[checklist] missing review for Extract DC losses",
+          "where": "03.06",
+          "fix": "Voltage and current-density maps with worst paths"
+        },
+        {
+          "severity": "error",
+          "message": "[checklist] missing review for Validate PDN and decoupling",
+          "where": "03.07",
+          "fix": "Per-rail impedance plots, antiresonances and worst-pin droop"
+        },
+        {
+          "severity": "error",
+          "message": "[checklist] missing review for Check protection coordination",
+          "where": "03.08",
+          "fix": "Protection map and fault matrix"
+        },
+        {
+          "severity": "error",
+          "message": "[checklist] missing review for Prove cold-start dependency chain",
+          "where": "04.01",
+          "fix": "Timing table with min/max requirements and positive slack"
+        },
+        {
+          "severity": "error",
+          "message": "[checklist] missing review for Audit reset and straps",
+          "where": "04.02",
+          "fix": "Truth table for default boot, recovery, warm reset and brownout"
+        },
+        {
+          "severity": "error",
+          "message": "[checklist] missing review for Validate clock startup",
+          "where": "04.03",
+          "fix": "Clock budget and startup timing"
+        },
+        {
+          "severity": "error",
+          "message": "[checklist] missing review for Validate boot media",
+          "where": "04.04",
+          "fix": "Boot selection matrix and reproducible image hashes"
+        },
+        {
+          "severity": "error",
+          "message": "[checklist] missing review for Verify memory organization",
+          "where": "04.05",
+          "fix": "Ball-level map and exact controller configuration"
+        },
+        {
+          "severity": "error",
+          "message": "[checklist] missing review for Sequence LPDDR4",
+          "where": "04.06",
+          "fix": "Part-specific timing ledger and bootloader register trace plan"
+        },
+        {
+          "severity": "error",
+          "message": "[checklist] missing review for Prove a recovery path",
+          "where": "04.07",
+          "fix": "Build manifest, accessible pads and recovery procedure"
+        },
+        {
+          "severity": "error",
+          "message": "[checklist] missing review for Lock an orderable stack",
+          "where": "05.01",
+          "fix": "Supplier stack drawing and matching KiCad/REA configuration"
+        },
+        {
+          "severity": "error",
+          "message": "[checklist] missing review for Check reference continuity",
+          "where": "05.02",
+          "fix": "Layer overlays and per-net before/after metrics"
+        },
+        {
+          "severity": "error",
+          "message": "[checklist] missing review for Analyze DDR channel",
+          "where": "05.03",
+          "fix": "Six read/write/CA setup and hold budgets across corners"
+        },
+        {
+          "severity": "error",
+          "message": "[checklist] missing review for Validate USB0 through USB3",
+          "where": "05.04",
+          "fix": "Four channel reports and worst-case eye or bounded sensitivity"
+        },
+        {
+          "severity": "error",
+          "message": "[checklist] missing review for Verify Type-C behavior",
+          "where": "05.05",
+          "fix": "Attach-state truth table and timing waveforms"
+        },
+        {
+          "severity": "error",
+          "message": "[checklist] missing review for Verify HDMI",
+          "where": "05.06",
+          "fix": "Connector pin map, channel and logic-level analysis"
+        },
+        {
+          "severity": "error",
+          "message": "[checklist] missing review for Verify Ethernet and expansion",
+          "where": "05.07",
+          "fix": "End-to-end companion pinout and channel models"
+        },
+        {
+          "severity": "error",
+          "message": "[checklist] missing review for Verify lower-speed buses",
+          "where": "05.08",
+          "fix": "Pin-by-pin compatibility and timing matrix"
+        },
+        {
+          "severity": "error",
+          "message": "[checklist] missing review for Control model uncertainty",
+          "where": "05.09",
+          "fix": "Worst-case slack, uncertainty ranges and residual-risk decision"
+        },
+        {
+          "severity": "error",
+          "message": "[checklist] missing review for Build a heat-source model",
+          "where": "06.01",
+          "fix": "Energy balance by device for idle, typical and peak loads"
+        },
+        {
+          "severity": "error",
+          "message": "[checklist] missing review for Simulate thermal corners",
+          "where": "06.02",
+          "fix": "Temperature maps, junction estimates and time to throttle"
+        },
+        {
+          "severity": "error",
+          "message": "[checklist] missing review for Check thermal margins",
+          "where": "06.03",
+          "fix": "Worst-case margin per component and thermocouple plan"
+        },
+        {
+          "severity": "error",
+          "message": "[checklist] missing review for Check radio reference circuit",
+          "where": "06.04",
+          "fix": "Reference-circuit comparison and radio startup timeline"
+        },
+        {
+          "severity": "error",
+          "message": "[checklist] missing review for Model the antenna installation",
+          "where": "06.05",
+          "fix": "Dimensioned RF overlay and 3D model"
+        },
+        {
+          "severity": "error",
+          "message": "[checklist] missing review for Simulate RF performance",
+          "where": "06.06",
+          "fix": "Predefined link budget, channel margins, S-parameters and radiation plots"
+        },
+        {
+          "severity": "error",
+          "message": "[checklist] missing review for Check interference and test access",
+          "where": "06.07",
+          "fix": "Desense risk matrix, test fixture and regulatory plan"
+        },
+        {
+          "severity": "error",
+          "message": "[checklist] missing review for Reconcile factory reports",
+          "where": "07.01",
+          "fix": "DFM tab, screenshots, rules, project revision and dispositions"
+        },
+        {
+          "severity": "error",
+          "message": "[checklist] missing review for Resolve drill classification",
+          "where": "07.02",
+          "fix": "Reviewed drill map, span counts and CAM confirmation"
+        },
+        {
+          "severity": "error",
+          "message": "[checklist] missing review for Verify via-in-pad construction",
+          "where": "07.03",
+          "fix": "Per-location land analysis and supplier process evidence"
+        },
+        {
+          "severity": "error",
+          "message": "[checklist] missing review for Verify etched copper",
+          "where": "07.04",
+          "fix": "Minimum-distance report on production plots and CAM review"
+        },
+        {
+          "severity": "error",
+          "message": "[checklist] missing review for Check solderability",
+          "where": "07.05",
+          "fix": "Mask/paste overlays, assembly process and inspection limits"
+        },
+        {
+          "severity": "error",
+          "message": "[checklist] missing review for Close assembly spacing",
+          "where": "07.06",
+          "fix": "Pair-by-pair clearance and assembly access report"
+        },
+        {
+          "severity": "error",
+          "message": "[checklist] missing review for Check mechanics",
+          "where": "07.07",
+          "fix": "STEP interference and dimensioned fit review"
+        },
+        {
+          "severity": "error",
+          "message": "[checklist] missing review for Plan panel and assembly process",
+          "where": "07.08",
+          "fix": "Factory panel drawing, process sequence and no manual-fit surprises"
+        },
+        {
+          "severity": "error",
+          "message": "[checklist] missing review for Plan inspection and test",
+          "where": "07.09",
+          "fix": "Factory inspection list, probe map and test limits"
+        },
+        {
+          "severity": "error",
+          "message": "[checklist] missing review for Reconcile BOM and sourcing",
+          "where": "08.01",
+          "fix": "Dated stock and price evidence, no unapproved substitutions"
+        },
+        {
+          "severity": "error",
+          "message": "[checklist] missing review for Verify CPL and factory preview",
+          "where": "08.02",
+          "fix": "Supplier preview and signed reference-by-reference CPL diff"
+        },
+        {
+          "severity": "error",
+          "message": "[checklist] missing review for Verify fabrication archive",
+          "where": "08.03",
+          "fix": "Independent CAM viewer review, normalized plot comparison and hashes"
+        },
+        {
+          "severity": "error",
+          "message": "[checklist] missing review for Package only the verified revision",
+          "where": "08.04",
+          "fix": "Immutable release archive and human-readable manifest"
+        },
+        {
+          "severity": "error",
+          "message": "[checklist] missing review for Confirm cost and order settings",
+          "where": "08.05",
+          "fix": "Itemized supplier quote for the exact package and budget approval"
+        },
+        {
+          "severity": "error",
+          "message": "[checklist] missing review for Prepare prototype bring-up",
+          "where": "08.06",
+          "fix": "Bench procedure, equipment, log template and recovery image"
+        },
+        {
+          "severity": "info",
+          "message": "[load] No positive DC current and voltage headroom",
+          "where": "3 W at 250 mOhm",
+          "fix": ""
+        },
+        {
+          "severity": "error",
+          "message": "[load] No positive DC current and voltage headroom",
+          "where": "5 W at 150 mOhm",
+          "fix": ""
+        },
+        {
+          "severity": "info",
+          "message": "[load] No positive DC current and voltage headroom",
+          "where": "5 W at 250 mOhm",
+          "fix": ""
+        },
+        {
+          "severity": "info",
+          "message": "[load] No positive DC current and voltage headroom",
+          "where": "7 W at 100 mOhm",
+          "fix": ""
+        },
+        {
+          "severity": "info",
+          "message": "[load] No positive DC current and voltage headroom",
+          "where": "7 W at 150 mOhm",
+          "fix": ""
+        },
+        {
+          "severity": "info",
+          "message": "[load] No positive DC current and voltage headroom",
+          "where": "7 W at 250 mOhm",
+          "fix": ""
+        },
+        {
+          "severity": "error",
+          "message": "[hdi] Stack dimensions differ from calculator",
+          "where": "JLCH10161HN1-1078",
+          "fix": ""
+        },
+        {
+          "severity": "error",
+          "message": "[hdi] [heuristic] 37 drill circles cross individual top SMD land edges",
+          "where": "F.Cu",
+          "fix": "Review fill, merged copper and mask before accepting these locations"
+        },
+        {
+          "severity": "error",
+          "message": "[hdi] 301 in-pad via diameters below drill + 0.15 mm. Review merged copper and mask",
+          "where": "",
+          "fix": ""
+        },
+        {
+          "severity": "error",
+          "message": "[hdi] [heuristic] 21 BGA lands below project trace gap 0.10 mm",
+          "where": "",
+          "fix": ""
+        },
+        {
+          "severity": "error",
+          "message": "[evidence] Missing or stale manufacturing review",
+          "where": "rea/manufacturing.json",
+          "fix": ""
+        },
+        {
+          "severity": "error",
+          "message": "[spacing] 42 pairs below JLCPCB recommended spacing among 160 packages",
+          "where": "CP11/U6, U3/U4, CU7/U7, ED12/RH6, RP4/U7, RS8/U1, Q2/U4, L3/U2, CD7/UD1, RP3/U7",
+          "fix": "Check body and land envelopes. Move components or obtain assembly review before release."
+        },
+        {
+          "severity": "error",
+          "message": "[spacing] Spacing unverified for 41 unclassified SMD footprints",
+          "where": "ANT1, CP26, D1, D17, D2, ED10, ED13, ED14, ED15, ED16",
+          "fix": ""
+        },
+        {
+          "severity": "error",
+          "message": "[decoupling] C11 (10uF, +1V8) is 10.1 mm from U60.F6, the nearest ball of its rail (bulk cap)",
+          "where": "C11",
+          "fix": "`rea-hw place-decaps` moves them to the nearest free spot round their balls (before routing), or move them by hand: bottom side under or beside the ball field, rail pad next to a rail via"
+        },
+        {
+          "severity": "error",
+          "message": "[decoupling] C12 (100nF, +1V8) is 13.5 mm from U1.D7, the nearest ball of its rail",
+          "where": "C12",
+          "fix": "`rea-hw place-decaps` moves them to the nearest free spot round their balls (before routing), or move them by hand: bottom side under or beside the ball field, rail pad next to a rail via"
+        },
+        {
+          "severity": "error",
+          "message": "[decoupling] C16 (10uF, +3V3) is 10.0 mm from U60.F7, the nearest ball of its rail (bulk cap)",
+          "where": "C16",
+          "fix": "`rea-hw place-decaps` moves them to the nearest free spot round their balls (before routing), or move them by hand: bottom side under or beside the ball field, rail pad next to a rail via"
+        },
+        {
+          "severity": "error",
+          "message": "[decoupling] C17 (10uF, +3V3) is 10.9 mm from U60.F7, the nearest ball of its rail (bulk cap)",
+          "where": "C17",
+          "fix": "`rea-hw place-decaps` moves them to the nearest free spot round their balls (before routing), or move them by hand: bottom side under or beside the ball field, rail pad next to a rail via"
+        },
+        {
+          "severity": "error",
+          "message": "[decoupling] C4 (4.7uF, +3V3) is 46.9 mm from U60.F7, the nearest ball of its rail (bulk cap)",
+          "where": "C4",
+          "fix": "`rea-hw place-decaps` moves them to the nearest free spot round their balls (before routing), or move them by hand: bottom side under or beside the ball field, rail pad next to a rail via"
+        },
+        {
+          "severity": "error",
+          "message": "[decoupling] C41 (22uF, +3V3) is 43.7 mm from U60.B7, the nearest ball of its rail (bulk cap)",
+          "where": "C41",
+          "fix": "`rea-hw place-decaps` moves them to the nearest free spot round their balls (before routing), or move them by hand: bottom side under or beside the ball field, rail pad next to a rail via"
+        },
+        {
+          "severity": "error",
+          "message": "[decoupling] C42 (100nF, +3V3) is 7.2 mm from U60.F7, the nearest ball of its rail",
+          "where": "C42",
+          "fix": "`rea-hw place-decaps` moves them to the nearest free spot round their balls (before routing), or move them by hand: bottom side under or beside the ball field, rail pad next to a rail via"
+        },
+        {
+          "severity": "error",
+          "message": "[decoupling] C43 (22uF, +3V3) is 14.8 mm from U60.F7, the nearest ball of its rail (bulk cap)",
+          "where": "C43",
+          "fix": "`rea-hw place-decaps` moves them to the nearest free spot round their balls (before routing), or move them by hand: bottom side under or beside the ball field, rail pad next to a rail via"
+        },
+        {
+          "severity": "error",
+          "message": "[decoupling] CC1 (10uF, +3V3) is 40.3 mm from U60.B7, the nearest ball of its rail (bulk cap)",
+          "where": "CC1",
+          "fix": "`rea-hw place-decaps` moves them to the nearest free spot round their balls (before routing), or move them by hand: bottom side under or beside the ball field, rail pad next to a rail via"
+        },
+        {
+          "severity": "error",
+          "message": "[decoupling] CC5 (100nF, +3V3) is 43.2 mm from U60.F7, the nearest ball of its rail",
+          "where": "CC5",
+          "fix": "`rea-hw place-decaps` moves them to the nearest free spot round their balls (before routing), or move them by hand: bottom side under or beside the ball field, rail pad next to a rail via"
+        },
+        {
+          "severity": "error",
+          "message": "[decoupling] CC6 (100nF, +3V3) is 45.6 mm from U60.F7, the nearest ball of its rail",
+          "where": "CC6",
+          "fix": "`rea-hw place-decaps` moves them to the nearest free spot round their balls (before routing), or move them by hand: bottom side under or beside the ball field, rail pad next to a rail via"
+        },
+        {
+          "severity": "error",
+          "message": "[decoupling] CD10 (100nF, +1V1_VCC_DRAM) is 3.3 mm from UD1.A4, the nearest ball of its rail",
+          "where": "CD10",
+          "fix": "`rea-hw place-decaps` moves them to the nearest free spot round their balls (before routing), or move them by hand: bottom side under or beside the ball field, rail pad next to a rail via"
+        },
+        {
+          "severity": "error",
+          "message": "[decoupling] CD11 (1uF, VDD18_LPDDR) is 5.7 mm from UD1.G4, the nearest ball of its rail",
+          "where": "CD11",
+          "fix": "`rea-hw place-decaps` moves them to the nearest free spot round their balls (before routing), or move them by hand: bottom side under or beside the ball field, rail pad next to a rail via"
+        },
+        {
+          "severity": "error",
+          "message": "[decoupling] CD2 (10uF, +1V1_VCC_DRAM) is 4.5 mm from UD1.D12, the nearest ball of its rail (bulk cap)",
+          "where": "CD2",
+          "fix": "`rea-hw place-decaps` moves them to the nearest free spot round their balls (before routing), or move them by hand: bottom side under or beside the ball field, rail pad next to a rail via"
+        },
+        {
+          "severity": "error",
+          "message": "[decoupling] CD3 (1uF, +1V1_VCC_DRAM) is 3.9 mm from UD1.D1, the nearest ball of its rail",
+          "where": "CD3",
+          "fix": "`rea-hw place-decaps` moves them to the nearest free spot round their balls (before routing), or move them by hand: bottom side under or beside the ball field, rail pad next to a rail via"
+        },
+        {
+          "severity": "error",
+          "message": "[decoupling] CP10 (10uF, +1V1_VCC_DRAM) is 20.3 mm from U1.L9, the nearest ball of its rail (bulk cap)",
+          "where": "CP10",
+          "fix": "`rea-hw place-decaps` moves them to the nearest free spot round their balls (before routing), or move them by hand: bottom side under or beside the ball field, rail pad next to a rail via"
+        },
+        {
+          "severity": "error",
+          "message": "[decoupling] CP15 (1uF, +1V1_VCC_DRAM) is 22.7 mm from U1.L13, the nearest ball of its rail",
+          "where": "CP15",
+          "fix": "`rea-hw place-decaps` moves them to the nearest free spot round their balls (before routing), or move them by hand: bottom side under or beside the ball field, rail pad next to a rail via"
+        },
+        {
+          "severity": "error",
+          "message": "[decoupling] CP2 (10uF, +1V8) is 6.7 mm from U60.F6, the nearest ball of its rail (bulk cap)",
+          "where": "CP2",
+          "fix": "`rea-hw place-decaps` moves them to the nearest free spot round their balls (before routing), or move them by hand: bottom side under or beside the ball field, rail pad next to a rail via"
+        },
+        {
+          "severity": "error",
+          "message": "[decoupling] CP3 (10uF, +3V3_VCC_IO) is 18.1 mm from U1.D10, the nearest ball of its rail (bulk cap)",
+          "where": "CP3",
+          "fix": "`rea-hw place-decaps` moves them to the nearest free spot round their balls (before routing), or move them by hand: bottom side under or beside the ball field, rail pad next to a rail via"
+        },
+        {
+          "severity": "error",
+          "message": "[decoupling] CP4 (10uF, +0V9_VDD_SYS) is 19.2 mm from U1.F8, the nearest ball of its rail (bulk cap)",
+          "where": "CP4",
+          "fix": "`rea-hw place-decaps` moves them to the nearest free spot round their balls (before routing), or move them by hand: bottom side under or beside the ball field, rail pad next to a rail via"
+        },
+        {
+          "severity": "error",
+          "message": "[decoupling] CP5 (10uF, +0V9_VDD_SYS) is 8.1 mm from U1.G8, the nearest ball of its rail (bulk cap)",
+          "where": "CP5",
+          "fix": "`rea-hw place-decaps` moves them to the nearest free spot round their balls (before routing), or move them by hand: bottom side under or beside the ball field, rail pad next to a rail via"
+        },
+        {
+          "severity": "error",
+          "message": "[decoupling] CP7 (10uF, +0V9_VDD_CPU) is 6.0 mm from U1.L8, the nearest ball of its rail (bulk cap)",
+          "where": "CP7",
+          "fix": "`rea-hw place-decaps` moves them to the nearest free spot round their balls (before routing), or move them by hand: bottom side under or beside the ball field, rail pad next to a rail via"
+        },
+        {
+          "severity": "error",
+          "message": "[decoupling] CP8 (10uF, +0V9_VDD_CPU) is 8.2 mm from U1.H8, the nearest ball of its rail (bulk cap)",
+          "where": "CP8",
+          "fix": "`rea-hw place-decaps` moves them to the nearest free spot round their balls (before routing), or move them by hand: bottom side under or beside the ball field, rail pad next to a rail via"
+        },
+        {
+          "severity": "error",
+          "message": "[decoupling] CS12 (1uF, +1V8) is 4.2 mm from U1.H20, the nearest ball of its rail",
+          "where": "CS12",
+          "fix": "`rea-hw place-decaps` moves them to the nearest free spot round their balls (before routing), or move them by hand: bottom side under or beside the ball field, rail pad next to a rail via"
+        },
+        {
+          "severity": "error",
+          "message": "[decoupling] CS13 (100nF, +1V8) is 4.7 mm from U1.H20, the nearest ball of its rail",
+          "where": "CS13",
+          "fix": "`rea-hw place-decaps` moves them to the nearest free spot round their balls (before routing), or move them by hand: bottom side under or beside the ball field, rail pad next to a rail via"
+        },
+        {
+          "severity": "error",
+          "message": "[decoupling] CS14 (1uF, +3V3_VCC_IO) is 18.9 mm from U1.D10, the nearest ball of its rail",
+          "where": "CS14",
+          "fix": "`rea-hw place-decaps` moves them to the nearest free spot round their balls (before routing), or move them by hand: bottom side under or beside the ball field, rail pad next to a rail via"
+        },
+        {
+          "severity": "error",
+          "message": "[decoupling] CS4 (10uF, +0V9_VDD_CPU) is 6.6 mm from U1.L8, the nearest ball of its rail (bulk cap)",
+          "where": "CS4",
+          "fix": "`rea-hw place-decaps` moves them to the nearest free spot round their balls (before routing), or move them by hand: bottom side under or beside the ball field, rail pad next to a rail via"
+        },
+        {
+          "severity": "error",
+          "message": "[decoupling] CS5 (100nF, +0V9_VDD_CPU) is 6.5 mm from U1.H8, the nearest ball of its rail",
+          "where": "CS5",
+          "fix": "`rea-hw place-decaps` moves them to the nearest free spot round their balls (before routing), or move them by hand: bottom side under or beside the ball field, rail pad next to a rail via"
+        },
+        {
+          "severity": "error",
+          "message": "[decoupling] CS6 (10uF, +0V9_VDD_SYS) is 14.4 mm from U1.F8, the nearest ball of its rail (bulk cap)",
+          "where": "CS6",
+          "fix": "`rea-hw place-decaps` moves them to the nearest free spot round their balls (before routing), or move them by hand: bottom side under or beside the ball field, rail pad next to a rail via"
+        },
+        {
+          "severity": "error",
+          "message": "[decoupling] CW2 (4.7uF, +3V3) is 6.1 mm from U60.B7, the nearest ball of its rail (bulk cap)",
+          "where": "CW2",
+          "fix": "`rea-hw place-decaps` moves them to the nearest free spot round their balls (before routing), or move them by hand: bottom side under or beside the ball field, rail pad next to a rail via"
+        },
+        {
+          "severity": "error",
+          "message": "[decoupling] CP8 +0V9_VDD_CPU pad has no via contacting refilled copper within 0.7 mm (nearest 1.60 mm)",
+          "where": "CP8",
+          "fix": "inspect the local feed and return path and verify loop impedance"
+        },
+        {
+          "severity": "error",
+          "message": "[decoupling] CP4 +0V9_VDD_SYS pad has no via contacting refilled copper within 0.7 mm (nearest 10.75 mm)",
+          "where": "CP4",
+          "fix": "inspect the local feed and return path and verify loop impedance"
+        },
+        {
+          "severity": "error",
+          "message": "[decoupling] CD3 +1V1_VCC_DRAM pad has no via contacting refilled copper within 0.7 mm (nearest 2.25 mm)",
+          "where": "CD3",
+          "fix": "inspect the local feed and return path and verify loop impedance"
+        },
+        {
+          "severity": "error",
+          "message": "[decoupling] CS4 +0V9_VDD_CPU pad has no via contacting refilled copper within 0.7 mm (nearest 7.12 mm)",
+          "where": "CS4",
+          "fix": "inspect the local feed and return path and verify loop impedance"
+        },
+        {
+          "severity": "error",
+          "message": "[decoupling] C12 +1V8 pad has no same-net via within 0.7 mm (nearest 1.22 mm)",
+          "where": "C12",
+          "fix": "inspect the local feed and return path and verify loop impedance"
+        },
+        {
+          "severity": "error",
+          "message": "[decoupling] CD12 VDD18_LPDDR pad has no same-net via within 0.7 mm (nearest 0.88 mm)",
+          "where": "CD12",
+          "fix": "inspect the local feed and return path and verify loop impedance"
+        },
+        {
+          "severity": "error",
+          "message": "[decoupling] CD8 +1V1_VCC_DRAM pad has no via contacting refilled copper within 0.7 mm (nearest 0.71 mm)",
+          "where": "CD8",
+          "fix": "inspect the local feed and return path and verify loop impedance"
+        },
+        {
+          "severity": "error",
+          "message": "[decoupling] CD1 +1V1_VCC_DRAM pad has no via contacting refilled copper within 0.7 mm (nearest 0.89 mm)",
+          "where": "CD1",
+          "fix": "inspect the local feed and return path and verify loop impedance"
+        },
+        {
+          "severity": "error",
+          "message": "[decoupling] CD11 VDD18_LPDDR pad has no same-net via within 0.7 mm (nearest 1.84 mm)",
+          "where": "CD11",
+          "fix": "inspect the local feed and return path and verify loop impedance"
+        },
+        {
+          "severity": "error",
+          "message": "[decoupling] CS6 +0V9_VDD_SYS pad has no via contacting refilled copper within 0.7 mm (nearest 7.88 mm)",
+          "where": "CS6",
+          "fix": "inspect the local feed and return path and verify loop impedance"
+        },
+        {
+          "severity": "error",
+          "message": "[decoupling] CP7 +0V9_VDD_CPU pad has no via contacting refilled copper within 0.7 mm (nearest 6.07 mm)",
+          "where": "CP7",
+          "fix": "inspect the local feed and return path and verify loop impedance"
+        },
+        {
+          "severity": "error",
+          "message": "[decoupling] CP5 +0V9_VDD_SYS pad has no via contacting refilled copper within 0.7 mm (nearest 8.12 mm)",
+          "where": "CP5",
+          "fix": "inspect the local feed and return path and verify loop impedance"
+        },
+        {
+          "severity": "error",
+          "message": "[decoupling] CD9 +1V1_VCC_DRAM pad has no via contacting refilled copper within 0.7 mm (nearest 1.41 mm)",
+          "where": "CD9",
+          "fix": "inspect the local feed and return path and verify loop impedance"
+        },
+        {
+          "severity": "error",
+          "message": "[decoupling] CS14 +3V3_VCC_IO pad has no same-net via within 0.7 mm (nearest 0.98 mm)",
+          "where": "CS14",
+          "fix": "inspect the local feed and return path and verify loop impedance"
+        },
+        {
+          "severity": "error",
+          "message": "[decoupling] U60 +3V3: 2 balls but 0 decoupling caps within 5 mm of them (wants 1: one per 8 balls)",
+          "where": "U60",
+          "fix": "add caps on that rail under or beside its balls (bottom side), each with its own vias"
+        },
+        {
+          "severity": "error",
+          "message": "[decoupling] U60 +1V8: 1 balls but 0 decoupling caps within 5 mm of them (wants 1: one per 8 balls)",
+          "where": "U60",
+          "fix": "add caps on that rail under or beside its balls (bottom side), each with its own vias"
+        },
+        {
+          "severity": "error",
+          "message": "[decoupling] U1 +3V3_VCC_IO: 5 balls but 0 decoupling caps within 5 mm of them (wants 1: one per 8 balls)",
+          "where": "U1",
+          "fix": "add caps on that rail under or beside its balls (bottom side), each with its own vias"
+        },
+        {
+          "severity": "error",
+          "message": "[decoupling] U1 +0V9_VDD_SYS: 11 balls but 0 decoupling caps within 5 mm of them (wants 2: one per 8 balls)",
+          "where": "U1",
+          "fix": "add caps on that rail under or beside its balls (bottom side), each with its own vias"
+        },
+        {
+          "severity": "error",
+          "message": "[decoupling] U1 +0V9_VDD_CPU: 7 balls but 0 decoupling caps within 5 mm of them (wants 1: one per 8 balls)",
+          "where": "U1",
+          "fix": "add caps on that rail under or beside its balls (bottom side), each with its own vias"
+        },
+        {
+          "severity": "error",
+          "message": "[decoupling] U1 +1V1_VCC_DRAM: 5 balls but 0 decoupling caps within 5 mm of them (wants 1: one per 8 balls)",
+          "where": "U1",
+          "fix": "add caps on that rail under or beside its balls (bottom side), each with its own vias"
+        },
+        {
+          "severity": "info",
+          "message": "DDR rules from the spec (electrical.ddr_rules: ti-am62x): LPDDR4, TI AM62x guide (per-bit trained controller, <= 3200 MT/s), TI SPRAD06C Tables 3-6/3-7",
+          "where": "",
+          "fix": ""
+        },
+        {
+          "severity": "info",
+          "message": "delay = length x sqrt(eps_eff) / c (c = 0.299792458 mm/ps) per layer from the board stackup, plus each via's span between the layers it joins; package pin delays are not included (RK3588 Hardware Design Guide V1.0 \u00a73.4.3.2.1 asks for them; add them from Rockchip's pin-delay table if you have it)",
+          "where": "",
+          "fix": ""
+        },
+        {
+          "severity": "info",
+          "message": "[heuristic] DDR_CA0 has 4 vias (limit 3; TI SPRAD06C Tables 3-6/3-7: <= 2 per data trace, 3 per CA/CK trace)",
+          "where": "DDR_CA0",
+          "fix": ""
+        },
+        {
+          "severity": "info",
+          "message": "[heuristic] DDR_CA2 has 5 vias (limit 3; TI SPRAD06C Tables 3-6/3-7: <= 2 per data trace, 3 per CA/CK trace)",
+          "where": "DDR_CA2",
+          "fix": ""
+        },
+        {
+          "severity": "info",
+          "message": "[heuristic] DDR_CA4 has 4 vias (limit 3; TI SPRAD06C Tables 3-6/3-7: <= 2 per data trace, 3 per CA/CK trace)",
+          "where": "DDR_CA4",
+          "fix": ""
+        },
+        {
+          "severity": "info",
+          "message": "[heuristic] DDR_CA5 has 7 vias (limit 3; TI SPRAD06C Tables 3-6/3-7: <= 2 per data trace, 3 per CA/CK trace)",
+          "where": "DDR_CA5",
+          "fix": ""
+        },
+        {
+          "severity": "info",
+          "message": "[heuristic] DDR_CKE0 has 5 vias (limit 3; TI SPRAD06C Tables 3-6/3-7: <= 2 per data trace, 3 per CA/CK trace)",
+          "where": "DDR_CKE0",
+          "fix": ""
+        },
+        {
+          "severity": "info",
+          "message": "[heuristic] DDR_CKE1 has 4 vias (limit 3; TI SPRAD06C Tables 3-6/3-7: <= 2 per data trace, 3 per CA/CK trace)",
+          "where": "DDR_CKE1",
+          "fix": ""
+        },
+        {
+          "severity": "info",
+          "message": "[heuristic] DDR_CS0 has 4 vias (limit 3; TI SPRAD06C Tables 3-6/3-7: <= 2 per data trace, 3 per CA/CK trace)",
+          "where": "DDR_CS0",
+          "fix": ""
+        },
+        {
+          "severity": "info",
+          "message": "[heuristic] DDR_CS1 has 4 vias (limit 3; TI SPRAD06C Tables 3-6/3-7: <= 2 per data trace, 3 per CA/CK trace)",
+          "where": "DDR_CS1",
+          "fix": ""
+        },
+        {
+          "severity": "info",
+          "message": "[heuristic] DDR_DQ18 has 4 vias (limit 2; TI SPRAD06C Tables 3-6/3-7: <= 2 per data trace, 3 per CA/CK trace)",
+          "where": "DDR_DQ18",
+          "fix": ""
+        },
+        {
+          "severity": "info",
+          "message": "[heuristic] DDR_DQ21 has 4 vias (limit 2; TI SPRAD06C Tables 3-6/3-7: <= 2 per data trace, 3 per CA/CK trace)",
+          "where": "DDR_DQ21",
+          "fix": ""
+        },
+        {
+          "severity": "info",
+          "message": "[heuristic] DDR_DQ23 has 4 vias (limit 2; TI SPRAD06C Tables 3-6/3-7: <= 2 per data trace, 3 per CA/CK trace)",
+          "where": "DDR_DQ23",
+          "fix": ""
+        },
+        {
+          "severity": "info",
+          "message": "[heuristic] DDR_DQ24 has 3 vias (limit 2; TI SPRAD06C Tables 3-6/3-7: <= 2 per data trace, 3 per CA/CK trace)",
+          "where": "DDR_DQ24",
+          "fix": ""
+        },
+        {
+          "severity": "info",
+          "message": "[heuristic] DDR_DQ4 has 4 vias (limit 2; TI SPRAD06C Tables 3-6/3-7: <= 2 per data trace, 3 per CA/CK trace)",
+          "where": "DDR_DQ4",
+          "fix": ""
+        },
+        {
+          "severity": "info",
+          "message": "[heuristic] DDR_DQ5 has 4 vias (limit 2; TI SPRAD06C Tables 3-6/3-7: <= 2 per data trace, 3 per CA/CK trace)",
+          "where": "DDR_DQ5",
+          "fix": ""
+        },
+        {
+          "severity": "info",
+          "message": "[heuristic] DDR_DQS3_N has 4 vias (limit 2; TI SPRAD06C Tables 3-6/3-7: <= 2 per data trace, 3 per CA/CK trace)",
+          "where": "DDR_DQS3_N",
+          "fix": ""
+        },
+        {
+          "severity": "info",
+          "message": "[heuristic] DDR_ODT0 has 4 vias (limit 3; TI SPRAD06C Tables 3-6/3-7: <= 2 per data trace, 3 per CA/CK trace)",
+          "where": "DDR_ODT0",
+          "fix": ""
+        },
+        {
+          "severity": "info",
+          "message": "[heuristic] DDR_ODT1 has 4 vias (limit 3; TI SPRAD06C Tables 3-6/3-7: <= 2 per data trace, 3 per CA/CK trace)",
+          "where": "DDR_ODT1",
+          "fix": ""
+        },
+        {
+          "severity": "info",
+          "message": "[heuristic] via counts in byte - byte 0 differ by 2 (DDR_DQ4 4, DDR_DM0 2; allowed 0, TI SPRAD06C Tables 3-6/3-7)",
+          "where": "DDR_DQ4",
+          "fix": ""
+        },
+        {
+          "severity": "info",
+          "message": "[heuristic] via counts in byte - byte 2 differ by 2 (DDR_DQ18 4, DDR_DM2 2; allowed 0, TI SPRAD06C Tables 3-6/3-7)",
+          "where": "DDR_DQ18",
+          "fix": ""
+        },
+        {
+          "severity": "info",
+          "message": "[heuristic] via counts in byte - byte 3 differ by 2 (DDR_DQS3_N 4, DDR_DM3 2; allowed 0, TI SPRAD06C Tables 3-6/3-7)",
+          "where": "DDR_DQS3_N",
+          "fix": ""
+        },
+        {
+          "severity": "info",
+          "message": "[heuristic] via counts in the CA group differ by 4 (DDR_CA5 7, DDR_CA1 3; allowed 1, TI SPRAD06C Tables 3-6/3-7)",
+          "where": "DDR_CA5",
+          "fix": ""
+        },
+        {
+          "severity": "info",
+          "message": "[heuristic] DDR_DQ28: 26.4 mm of track closer than 3w (own group) / 5w (others) centre to centre; TI SPRAD06C Tables 3-6/3-7 allows 2w for at most 12.7 mm near the ends",
+          "where": "DDR_DQ28",
+          "fix": ""
+        },
+        {
+          "severity": "info",
+          "message": "[heuristic] DDR_DQ30: 22.9 mm of track closer than 3w (own group) / 5w (others) centre to centre; TI SPRAD06C Tables 3-6/3-7 allows 2w for at most 12.7 mm near the ends",
+          "where": "DDR_DQ30",
+          "fix": ""
+        },
+        {
+          "severity": "info",
+          "message": "[heuristic] DDR_DQ27: 21.5 mm of track closer than 3w (own group) / 5w (others) centre to centre; TI SPRAD06C Tables 3-6/3-7 allows 2w for at most 12.7 mm near the ends",
+          "where": "DDR_DQ27",
+          "fix": ""
+        },
+        {
+          "severity": "info",
+          "message": "[heuristic] DDR_DQ0: 20.1 mm of track closer than 3w (own group) / 5w (others) centre to centre; TI SPRAD06C Tables 3-6/3-7 allows 2w for at most 12.7 mm near the ends",
+          "where": "DDR_DQ0",
+          "fix": ""
+        },
+        {
+          "severity": "info",
+          "message": "[heuristic] DDR_DQ7: 19.4 mm of track closer than 3w (own group) / 5w (others) centre to centre; TI SPRAD06C Tables 3-6/3-7 allows 2w for at most 12.7 mm near the ends",
+          "where": "DDR_DQ7",
+          "fix": ""
+        },
+        {
+          "severity": "info",
+          "message": "[heuristic] DDR_DQ12: 16.1 mm of track closer than 3w (own group) / 5w (others) centre to centre; TI SPRAD06C Tables 3-6/3-7 allows 2w for at most 12.7 mm near the ends",
+          "where": "DDR_DQ12",
+          "fix": ""
+        },
+        {
+          "severity": "info",
+          "message": "[heuristic] DDR_DQ2: 15.5 mm of track closer than 3w (own group) / 5w (others) centre to centre; TI SPRAD06C Tables 3-6/3-7 allows 2w for at most 12.7 mm near the ends",
+          "where": "DDR_DQ2",
+          "fix": ""
+        },
+        {
+          "severity": "info",
+          "message": "[heuristic] DDR_DQ8: 14.1 mm of track closer than 3w (own group) / 5w (others) centre to centre; TI SPRAD06C Tables 3-6/3-7 allows 2w for at most 12.7 mm near the ends",
+          "where": "DDR_DQ8",
+          "fix": ""
+        },
+        {
+          "severity": "info",
+          "message": "[heuristic] DDR_DQ15: 13.5 mm of track closer than 3w (own group) / 5w (others) centre to centre; TI SPRAD06C Tables 3-6/3-7 allows 2w for at most 12.7 mm near the ends",
+          "where": "DDR_DQ15",
+          "fix": ""
+        },
+        {
+          "severity": "info",
+          "message": "[heuristic] DDR_DQS0_N: 12.9 mm of track closer than 3w (own group) / 5w (others) centre to centre; TI SPRAD06C Tables 3-6/3-7 allows 2w for at most 12.7 mm near the ends",
+          "where": "DDR_DQS0_N",
+          "fix": ""
+        },
+        {
+          "severity": "error",
+          "message": "[high_speed] USB_DIFF: USB1_DP/USB1_DM impedance cannot be computed (no stackup, or the pair is not routed side by side)",
+          "where": "USB_DIFF",
+          "fix": ""
+        },
+        {
+          "severity": "error",
+          "message": "[usb] skew mm 0.2578 exceeds 0.25",
+          "where": "TYPEC1.A6/A7",
+          "fix": ""
+        },
+        {
+          "severity": "error",
+          "message": "[usb] protection branch mm 2.9329 exceeds 2.0",
+          "where": "TYPEC1.A6/A7",
+          "fix": ""
+        },
+        {
+          "severity": "error",
+          "message": "[usb] skew mm 2.5011 exceeds 0.25",
+          "where": "TYPEC1.B6/B7",
+          "fix": ""
+        },
+        {
+          "severity": "error",
+          "message": "[usb] skew ps 14.9114 exceeds 2.0",
+          "where": "TYPEC1.B6/B7",
+          "fix": ""
+        },
+        {
+          "severity": "error",
+          "message": "[usb] protection branch mm 3.8424 exceeds 2.0",
+          "where": "TYPEC1.B6/B7",
+          "fix": ""
+        },
+        {
+          "severity": "error",
+          "message": "[usb] Coupled share 0.061 below 0.5 or unknown",
+          "where": "USB1_DP/USB1_DM",
+          "fix": ""
+        },
+        {
+          "severity": "error",
+          "message": "[usb] skew mm 1.1118 exceeds 0.25",
+          "where": "TYPEC2.A6/A7",
+          "fix": ""
+        },
+        {
+          "severity": "error",
+          "message": "[usb] skew ps 16.3544 exceeds 2.0",
+          "where": "TYPEC2.A6/A7",
+          "fix": ""
+        },
+        {
+          "severity": "error",
+          "message": "[usb] protection branch mm 14.1596 exceeds 2.0",
+          "where": "TYPEC2.A6/A7",
+          "fix": ""
+        },
+        {
+          "severity": "error",
+          "message": "[usb] skew mm 0.3969 exceeds 0.25",
+          "where": "TYPEC2.B6/B7",
+          "fix": ""
+        },
+        {
+          "severity": "error",
+          "message": "[usb] skew ps 6.8348 exceeds 2.0",
+          "where": "TYPEC2.B6/B7",
+          "fix": ""
+        },
+        {
+          "severity": "error",
+          "message": "[usb] protection branch mm 14.1596 exceeds 2.0",
+          "where": "TYPEC2.B6/B7",
+          "fix": ""
+        },
+        {
+          "severity": "error",
+          "message": "[usb] protection branch mm 7.1799 exceeds 2.0",
+          "where": "J1.6/5",
+          "fix": ""
+        },
+        {
+          "severity": "error",
+          "message": "[usb] protection branch mm 9.2696 exceeds 2.0",
+          "where": "J1.4/3",
+          "fix": ""
+        },
+        {
+          "severity": "error",
+          "message": "[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 1 neighbors",
+          "where": "DDR_CA1",
+          "fix": ""
+        },
+        {
+          "severity": "error",
+          "message": "[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 2 neighbors",
+          "where": "DDR_CA2",
+          "fix": ""
+        },
+        {
+          "severity": "error",
+          "message": "[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 1 neighbors",
+          "where": "DDR_CA3",
+          "fix": ""
+        },
+        {
+          "severity": "error",
+          "message": "[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 1 neighbors",
+          "where": "DDR_CA4",
+          "fix": ""
+        },
+        {
+          "severity": "error",
+          "message": "[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 2 neighbors",
+          "where": "DDR_CKE0",
+          "fix": ""
+        },
+        {
+          "severity": "error",
+          "message": "[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 1 neighbors",
+          "where": "DDR_CKE1",
+          "fix": ""
+        },
+        {
+          "severity": "error",
+          "message": "[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 3 neighbors",
+          "where": "DDR_CK_N",
+          "fix": ""
+        },
+        {
+          "severity": "error",
+          "message": "[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 3 neighbors",
+          "where": "DDR_CK_P",
+          "fix": ""
+        },
+        {
+          "severity": "error",
+          "message": "[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 2 neighbors",
+          "where": "DDR_CS0",
+          "fix": ""
+        },
+        {
+          "severity": "error",
+          "message": "[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 1 neighbors",
+          "where": "DDR_DM0",
+          "fix": ""
+        },
+        {
+          "severity": "error",
+          "message": "[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 2 neighbors",
+          "where": "DDR_DM2",
+          "fix": ""
+        },
+        {
+          "severity": "error",
+          "message": "[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 3 neighbors",
+          "where": "DDR_DM3",
+          "fix": ""
+        },
+        {
+          "severity": "error",
+          "message": "[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 2 neighbors",
+          "where": "DDR_DQ0",
+          "fix": ""
+        },
+        {
+          "severity": "error",
+          "message": "[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 1 neighbors",
+          "where": "DDR_DQ10",
+          "fix": ""
+        },
+        {
+          "severity": "error",
+          "message": "[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 1 neighbors",
+          "where": "DDR_DQ12",
+          "fix": ""
+        },
+        {
+          "severity": "error",
+          "message": "[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 1 neighbors",
+          "where": "DDR_DQ13",
+          "fix": ""
+        },
+        {
+          "severity": "error",
+          "message": "[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 1 neighbors",
+          "where": "DDR_DQ15",
+          "fix": ""
+        },
+        {
+          "severity": "error",
+          "message": "[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 1 neighbors",
+          "where": "DDR_DQ16",
+          "fix": ""
+        },
+        {
+          "severity": "error",
+          "message": "[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 2 neighbors",
+          "where": "DDR_DQ17",
+          "fix": ""
+        },
+        {
+          "severity": "error",
+          "message": "[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 3 neighbors",
+          "where": "DDR_DQ2",
+          "fix": ""
+        },
+        {
+          "severity": "error",
+          "message": "[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 1 neighbors",
+          "where": "DDR_DQ24",
+          "fix": ""
+        },
+        {
+          "severity": "error",
+          "message": "[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 2 neighbors",
+          "where": "DDR_DQ26",
+          "fix": ""
+        },
+        {
+          "severity": "error",
+          "message": "[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 2 neighbors",
+          "where": "DDR_DQ27",
+          "fix": ""
+        },
+        {
+          "severity": "error",
+          "message": "[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 4 neighbors",
+          "where": "DDR_DQ28",
+          "fix": ""
+        },
+        {
+          "severity": "error",
+          "message": "[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 1 neighbors",
+          "where": "DDR_DQ29",
+          "fix": ""
+        },
+        {
+          "severity": "error",
+          "message": "[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 3 neighbors",
+          "where": "DDR_DQ3",
+          "fix": ""
+        },
+        {
+          "severity": "error",
+          "message": "[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 1 neighbors",
+          "where": "DDR_DQ30",
+          "fix": ""
+        },
+        {
+          "severity": "error",
+          "message": "[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 1 neighbors",
+          "where": "DDR_DQ4",
+          "fix": ""
+        },
+        {
+          "severity": "error",
+          "message": "[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 1 neighbors",
+          "where": "DDR_DQ5",
+          "fix": ""
+        },
+        {
+          "severity": "error",
+          "message": "[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 1 neighbors",
+          "where": "DDR_DQ6",
+          "fix": ""
+        },
+        {
+          "severity": "error",
+          "message": "[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 2 neighbors",
+          "where": "DDR_DQ7",
+          "fix": ""
+        },
+        {
+          "severity": "error",
+          "message": "[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 1 neighbors",
+          "where": "DDR_DQ8",
+          "fix": ""
+        },
+        {
+          "severity": "error",
+          "message": "[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 2 neighbors",
+          "where": "DDR_DQS0_N",
+          "fix": ""
+        },
+        {
+          "severity": "error",
+          "message": "[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 2 neighbors",
+          "where": "DDR_DQS0_P",
+          "fix": ""
+        },
+        {
+          "severity": "error",
+          "message": "[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 2 neighbors",
+          "where": "DDR_DQS1_N",
+          "fix": ""
+        },
+        {
+          "severity": "error",
+          "message": "[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 1 neighbors",
+          "where": "DDR_DQS1_P",
+          "fix": ""
+        },
+        {
+          "severity": "error",
+          "message": "[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 3 neighbors",
+          "where": "DDR_DQS2_N",
+          "fix": ""
+        },
+        {
+          "severity": "error",
+          "message": "[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 1 neighbors",
+          "where": "DDR_DQS2_P",
+          "fix": ""
+        },
+        {
+          "severity": "error",
+          "message": "[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 4 neighbors",
+          "where": "DDR_DQS3_N",
+          "fix": ""
+        },
+        {
+          "severity": "error",
+          "message": "[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 3 neighbors",
+          "where": "DDR_DQS3_P",
+          "fix": ""
+        },
+        {
+          "severity": "error",
+          "message": "[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 2 neighbors",
+          "where": "DDR_ODT0",
+          "fix": ""
+        },
+        {
+          "severity": "error",
+          "message": "[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 2 neighbors",
+          "where": "DDR_ODT1",
+          "fix": ""
+        },
+        {
+          "severity": "error",
+          "message": "[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 2 neighbors",
+          "where": "DDR_RST_N",
+          "fix": ""
+        },
+        {
+          "severity": "error",
+          "message": "[vendor] H616 USB two-via guidance needs path review (3 including branches)",
+          "where": "USB0_DP",
+          "fix": ""
+        },
+        {
+          "severity": "error",
+          "message": "[vendor] H616 USB two-via guidance needs path review (4 including branches)",
+          "where": "USB0_DM",
+          "fix": ""
+        },
+        {
+          "severity": "error",
+          "message": "[vendor] H616 USB two-via guidance needs path review (4 including branches)",
+          "where": "USB1_DP",
+          "fix": ""
+        },
+        {
+          "severity": "error",
+          "message": "[vendor] H616 USB two-via guidance needs path review (4 including branches)",
+          "where": "USB1_DM",
+          "fix": ""
+        },
+        {
+          "severity": "error",
+          "message": "[vendor] H616 USB two-via guidance needs path review (3 including branches)",
+          "where": "USB2_DP",
+          "fix": ""
+        },
+        {
+          "severity": "error",
+          "message": "[vendor] H616 USB two-via guidance needs path review (3 including branches)",
+          "where": "USB2_DM",
+          "fix": ""
+        },
+        {
+          "severity": "error",
+          "message": "[vendor] H616 USB two-via guidance needs path review (3 including branches)",
+          "where": "USB3_DP",
+          "fix": ""
+        },
+        {
+          "severity": "error",
+          "message": "[vendor] H616 USB two-via guidance needs path review (3 including branches)",
+          "where": "USB3_DM",
+          "fix": ""
+        },
+        {
+          "severity": "error",
+          "message": "[evidence] Missing or stale prototype review",
+          "where": "rea/prototype.json",
+          "fix": ""
+        }
+      ],
+      "metrics": {
+        "checklist": {
+          "inputs_sha256": "d59434a973b6f4ecee41e17cd4139311672d7b86f9bc399843f84d0c6bbbd604",
+          "items": {
+            "01.01": "missing",
+            "01.02": "missing",
+            "01.03": "missing",
+            "01.04": "missing",
+            "01.05": "stale",
+            "01.06": "missing",
+            "02.01": "missing",
+            "02.02": "missing",
+            "02.03": "missing",
+            "02.04": "missing",
+            "02.05": "missing",
+            "02.06": "missing",
+            "02.07": "missing",
+            "02.08": "missing",
+            "03.01": "missing",
+            "03.02": "missing",
+            "03.03": "missing",
+            "03.04": "missing",
+            "03.05": "missing",
+            "03.06": "missing",
+            "03.07": "missing",
+            "03.08": "missing",
+            "04.01": "missing",
+            "04.02": "missing",
+            "04.03": "missing",
+            "04.04": "missing",
+            "04.05": "missing",
+            "04.06": "missing",
+            "04.07": "missing",
+            "05.01": "missing",
+            "05.02": "missing",
+            "05.03": "missing",
+            "05.04": "missing",
+            "05.05": "missing",
+            "05.06": "missing",
+            "05.07": "missing",
+            "05.08": "missing",
+            "05.09": "missing",
+            "06.01": "missing",
+            "06.02": "missing",
+            "06.03": "missing",
+            "06.04": "missing",
+            "06.05": "missing",
+            "06.06": "missing",
+            "06.07": "missing",
+            "07.01": "missing",
+            "07.02": "missing",
+            "07.03": "missing",
+            "07.04": "missing",
+            "07.05": "missing",
+            "07.06": "missing",
+            "07.07": "missing",
+            "07.08": "missing",
+            "07.09": "missing",
+            "08.01": "missing",
+            "08.02": "missing",
+            "08.03": "missing",
+            "08.04": "missing",
+            "08.05": "missing",
+            "08.06": "missing",
+            "08.07": "deferred",
+            "09.01": "deferred",
+            "09.02": "deferred",
+            "09.03": "deferred",
+            "09.04": "deferred",
+            "09.05": "deferred",
+            "09.06": "deferred"
+          }
+        },
+        "load_line": [
+          {
+            "name": "3 W at 100 mOhm",
+            "role": "required",
+            "useful_W": 3.0,
+            "efficiency": 0.8,
+            "path_ohm": 0.1,
+            "local_input_W": 3.75,
+            "conservative_limit_A": 2.227722772277228,
+            "bus_V": 4.867965768905914,
+            "input_A": 1.3203423109408639,
+            "current_margin_A": 0.9073804613363641,
+            "voltage_margin_V": 0.11796576890591393,
+            "passed": true
+          },
+          {
+            "name": "3 W at 150 mOhm",
+            "role": "required",
+            "useful_W": 3.0,
+            "efficiency": 0.8,
+            "path_ohm": 0.15,
+            "local_input_W": 3.75,
+            "conservative_limit_A": 2.227722772277228,
+            "bus_V": 4.800320319785422,
+            "input_A": 1.3311978680971914,
+            "current_margin_A": 0.8965249041800365,
+            "voltage_margin_V": 0.050320319785422285,
+            "passed": true
+          },
+          {
+            "name": "3 W at 250 mOhm",
+            "role": "sensitivity",
+            "useful_W": 3.0,
+            "efficiency": 0.8,
+            "path_ohm": 0.25,
+            "local_input_W": 3.75,
+            "conservative_limit_A": 2.227722772277228,
+            "bus_V": 4.661379270356317,
+            "input_A": 1.354482918574731,
+            "current_margin_A": 0.873239853702497,
+            "voltage_margin_V": -0.08862072964368295,
+            "passed": false
+          },
+          {
+            "name": "5 W at 100 mOhm",
+            "role": "required",
+            "useful_W": 5.0,
+            "efficiency": 0.8,
+            "path_ohm": 0.1,
+            "local_input_W": 6.25,
+            "conservative_limit_A": 2.227722772277228,
+            "bus_V": 4.815202766037553,
+            "input_A": 1.8479723396244738,
+            "current_margin_A": 0.3797504326527541,
+            "voltage_margin_V": 0.0652027660375527,
+            "passed": true
+          },
+          {
+            "name": "5 W at 150 mOhm",
+            "role": "required",
+            "useful_W": 5.0,
+            "efficiency": 0.8,
+            "path_ohm": 0.15,
+            "local_input_W": 6.25,
+            "conservative_limit_A": 2.227722772277228,
+            "bus_V": 4.718827777975794,
+            "input_A": 1.8744814801613767,
+            "current_margin_A": 0.3532412921158512,
+            "voltage_margin_V": -0.031172222024205887,
+            "passed": false
+          },
+          {
+            "name": "5 W at 250 mOhm",
+            "role": "sensitivity",
+            "useful_W": 5.0,
+            "efficiency": 0.8,
+            "path_ohm": 0.25,
+            "local_input_W": 6.25,
+            "conservative_limit_A": 2.227722772277228,
+            "bus_V": 4.516550113293048,
+            "input_A": 1.9337995468278069,
+            "current_margin_A": 0.29392322544942107,
+            "voltage_margin_V": -0.23344988670695166,
+            "passed": false
+          },
+          {
+            "name": "7 W at 100 mOhm",
+            "role": "sensitivity",
+            "useful_W": 7.0,
+            "efficiency": 0.8,
+            "path_ohm": 0.1,
+            "local_input_W": 8.75,
+            "conservative_limit_A": 2.227722772277228,
+            "bus_V": 4.761223716397416,
+            "input_A": 2.387762836025839,
+            "current_margin_A": -0.16004006374861124,
+            "voltage_margin_V": 0.011223716397416261,
+            "passed": false
+          },
+          {
+            "name": "7 W at 150 mOhm",
+            "role": "sensitivity",
+            "useful_W": 7.0,
+            "efficiency": 0.8,
+            "path_ohm": 0.15,
+            "local_input_W": 8.75,
+            "conservative_limit_A": 2.227722772277228,
+            "bus_V": 4.634284776210208,
+            "input_A": 2.4381014919319464,
+            "current_margin_A": -0.21037871965471844,
+            "voltage_margin_V": -0.11571522378979182,
+            "passed": false
+          },
+          {
+            "name": "7 W at 250 mOhm",
+            "role": "sensitivity",
+            "useful_W": 7.0,
+            "efficiency": 0.8,
+            "path_ohm": 0.25,
+            "local_input_W": 8.75,
+            "conservative_limit_A": 2.227722772277228,
+            "bus_V": 4.3608811985713745,
+            "input_A": 2.5564752057145013,
+            "current_margin_A": -0.32875243343727334,
+            "voltage_margin_V": -0.38911880142862554,
+            "passed": false
+          }
+        ],
+        "inputs_sha256": "ccf1f779dea781cfbd359f87785e7685552e48cc344ddd70ded339eac41164c4",
+        "hdi": {
+          "blind_clearance_mm": {
+            "edge": 0.497498,
+            "different_net": 0.275,
+            "same_net": 0.3
+          },
+          "plated_slots": [
+            {
+              "pad": "TYPEC1.1",
+              "width_mm": 0.65,
+              "length_mm": 1.7
+            },
+            {
+              "pad": "TYPEC1.2",
+              "width_mm": 0.65,
+              "length_mm": 1.4
+            },
+            {
+              "pad": "TYPEC1.3",
+              "width_mm": 0.65,
+              "length_mm": 1.4
+            },
+            {
+              "pad": "TYPEC1.4",
+              "width_mm": 0.65,
+              "length_mm": 1.7
+            },
+            {
+              "pad": "HDMI1.20",
+              "width_mm": 0.65,
+              "length_mm": 1.4
+            },
+            {
+              "pad": "HDMI1.21",
+              "width_mm": 0.65,
+              "length_mm": 1.4
+            },
+            {
+              "pad": "HDMI1.22",
+              "width_mm": 0.65,
+              "length_mm": 1.3
+            },
+            {
+              "pad": "HDMI1.23",
+              "width_mm": 0.65,
+              "length_mm": 1.3
+            },
+            {
+              "pad": "TYPEC2.1",
+              "width_mm": 0.65,
+              "length_mm": 1.7
+            },
+            {
+              "pad": "TYPEC2.2",
+              "width_mm": 0.65,
+              "length_mm": 1.4
+            },
+            {
+              "pad": "TYPEC2.3",
+              "width_mm": 0.65,
+              "length_mm": 1.4
+            },
+            {
+              "pad": "TYPEC2.4",
+              "width_mm": 0.65,
+              "length_mm": 1.7
+            }
+          ],
+          "stack": "JLCH10161HN1-1078",
+          "gaps_mm": [
+            0.0764,
+            0.075,
+            0.2104,
+            0.075,
+            0.5208,
+            0.075,
+            0.2104,
+            0.075,
+            0.0764
+          ],
+          "expected_mm": [
+            0.0784,
+            0.25,
+            0.0708,
+            0.25,
+            0.0708,
+            0.25,
+            0.0708,
+            0.25,
+            0.0784
+          ],
+          "copper_mm": [
+            0.035,
+            0.0152,
+            0.0152,
+            0.0152,
+            0.0152,
+            0.0152,
+            0.0152,
+            0.0152,
+            0.0152,
+            0.035
+          ],
+          "drill_edge_crossings": [
+            {
+              "pad": "CW2.1",
+              "via": "cd861d2c-1681-4f06-96f7-c10048437b27",
+              "x": 122.575,
+              "y": 100.99,
+              "center_inside": false,
+              "crossing_mm": 0.0413013,
+              "same_net": true,
+              "shape": "roundrect"
+            },
+            {
+              "pad": "ED11.3",
+              "via": "402e14bc-a80b-46f4-ba20-f47d6cb02675",
+              "x": 126.785,
+              "y": 97.375,
+              "center_inside": true,
+              "crossing_mm": 0.09,
+              "same_net": true,
+              "shape": "rect"
+            },
+            {
+              "pad": "ED16.2",
+              "via": "75c79ce7-be04-4130-a088-2642e3e42112",
+              "x": 120.9494,
+              "y": 97.8209,
+              "center_inside": false,
+              "crossing_mm": 0.021901,
+              "same_net": true,
+              "shape": "rect"
+            },
+            {
+              "pad": "ED17.2",
+              "via": "5729ac59-c293-440c-be8b-a01803163c23",
+              "x": 122.95,
+              "y": 97.8192,
+              "center_inside": true,
+              "crossing_mm": 4.9e-05,
+              "same_net": true,
+              "shape": "rect"
+            },
+            {
+              "pad": "ED17.5",
+              "via": "b9a5f89e-67ee-4917-8a90-4f93240e36fb",
+              "x": 123.13,
+              "y": 99.3,
+              "center_inside": true,
+              "crossing_mm": 0.019249,
+              "same_net": true,
+              "shape": "rect"
+            },
+            {
+              "pad": "ED7.2",
+              "via": "a6c1575b-db34-4f91-a393-5f336ac6e481",
+              "x": 154.5485,
+              "y": 94.8725,
+              "center_inside": true,
+              "crossing_mm": 0.005,
+              "same_net": true,
+              "shape": "rect"
+            },
+            {
+              "pad": "ED9.2",
+              "via": "bf7b724a-d044-4917-bc64-5da11e8adf74",
+              "x": 170.48,
+              "y": 92.02,
+              "center_inside": false,
+              "crossing_mm": 0.075,
+              "same_net": true,
+              "shape": "rect"
+            },
+            {
+              "pad": "J1.14",
+              "via": "d2327f08-2eae-4e28-b3d7-ca3c86dda6ea",
+              "x": 119.55,
+              "y": 105.7192,
+              "center_inside": true,
+              "crossing_mm": 0.02,
+              "same_net": true,
+              "shape": "rect"
+            },
+            {
+              "pad": "J1.16",
+              "via": "9ec81d82-b7bd-4b80-bce9-6fb23f0bd551",
+              "x": 120.6994,
+              "y": 106.7209,
+              "center_inside": true,
+              "crossing_mm": 0.0294,
+              "same_net": true,
+              "shape": "rect"
+            },
+            {
+              "pad": "LP1.2",
+              "via": "54eb17a5-89f0-414c-9354-46b217ffe339",
+              "x": 132.35,
+              "y": 106.635,
+              "center_inside": true,
+              "crossing_mm": 0.025,
+              "same_net": true,
+              "shape": "rect"
+            },
+            {
+              "pad": "RC5.2",
+              "via": "5f2147f1-5314-4b88-83d6-ff8b89615b10",
+              "x": 158.05,
+              "y": 119.205,
+              "center_inside": true,
+              "crossing_mm": 0.0625,
+              "same_net": true,
+              "shape": "roundrect"
+            },
+            {
+              "pad": "RP3.1",
+              "via": "f6191dc5-64f1-49da-a845-723032fd958b",
+              "x": 157.15,
+              "y": 90.755,
+              "center_inside": false,
+              "crossing_mm": 0.068116,
+              "same_net": true,
+              "shape": "rect"
+            },
+            {
+              "pad": "RS9.2",
+              "via": "51c09fe8-995d-4434-93bc-e83ecd2d47ec",
+              "x": 142.32,
+              "y": 119.23,
+              "center_inside": true,
+              "crossing_mm": 0.0443271,
+              "same_net": true,
+              "shape": "roundrect"
+            },
+            {
+              "pad": "TF1.8",
+              "via": "e0dbf27e-2f4c-40a7-9e22-571b09f4ec40",
+              "x": 164.98,
+              "y": 110.645,
+              "center_inside": false,
+              "crossing_mm": 0.07,
+              "same_net": true,
+              "shape": "rect"
+            },
+            {
+              "pad": "U1.A19",
+              "via": "01310f64-4da8-41ca-9b11-4711fe1b5f53",
+              "x": 137.4744,
+              "y": 99.1709,
+              "center_inside": true,
+              "crossing_mm": 0.0213458,
+              "same_net": true,
+              "shape": "circle"
+            },
+            {
+              "pad": "U1.B17",
+              "via": "a0b6a15e-f2c8-40a1-9a74-12860e0b52de",
+              "x": 138.17443,
+              "y": 100.505,
+              "center_inside": true,
+              "crossing_mm": 0.0062385,
+              "same_net": true,
+              "shape": "circle"
+            },
+            {
+              "pad": "U1.B18",
+              "via": "c3f75c3f-99ee-4a94-b82c-a02f2798dccf",
+              "x": 138.18,
+              "y": 99.67,
+              "center_inside": true,
+              "crossing_mm": 0.0479116,
+              "same_net": true,
+              "shape": "circle"
+            },
+            {
+              "pad": "U1.C14",
+              "via": "b8c00947-55e3-48a3-bc0e-a60dcc336a6b",
+              "x": 138.89,
+              "y": 102.32,
+              "center_inside": true,
+              "crossing_mm": 0.0261237,
+              "same_net": true,
+              "shape": "circle"
+            },
+            {
+              "pad": "U1.C17",
+              "via": "13d91153-f988-44b1-98fc-64311712150b",
+              "x": 138.82443,
+              "y": 100.505,
+              "center_inside": true,
+              "crossing_mm": 0.0062385,
+              "same_net": true,
+              "shape": "circle"
+            },
+            {
+              "pad": "U1.D13",
+              "via": "ae991a5e-96de-4d83-b7c7-0a2251b71ce1",
+              "x": 139.36443,
+              "y": 103.02091,
+              "center_inside": true,
+              "crossing_mm": 0.062,
+              "same_net": true,
+              "shape": "circle"
+            },
+            {
+              "pad": "U1.E4",
+              "via": "4f7586b5-d754-42d0-96f3-221629fc9264",
+              "x": 140.195,
+              "y": 108.785,
+              "center_inside": true,
+              "crossing_mm": 0.0550738,
+              "same_net": true,
+              "shape": "circle"
+            },
+            {
+              "pad": "U1.F11",
+              "via": "d27079b9-1a79-401b-8c50-e42f654b4874",
+              "x": 140.87443,
+              "y": 104.32091,
+              "center_inside": true,
+              "crossing_mm": 0.042,
+              "same_net": true,
+              "shape": "circle"
+            },
+            {
+              "pad": "U1.F12",
+              "via": "e55dad7c-121b-4701-aa31-cd86348e1969",
+              "x": 140.87443,
+              "y": 103.67091,
+              "center_inside": true,
+              "crossing_mm": 0.042,
+              "same_net": true,
+              "shape": "circle"
+            },
+            {
+              "pad": "U1.F8",
+              "via": "49d7f2e8-263a-4494-9f96-9ab3f3171536",
+              "x": 140.87443,
+              "y": 106.27091,
+              "center_inside": true,
+              "crossing_mm": 0.042,
+              "same_net": true,
+              "shape": "circle"
+            },
+            {
+              "pad": "U1.F9",
+              "via": "e2772e35-5b92-4485-a272-e725fadea18b",
+              "x": 140.87443,
+              "y": 105.62091,
+              "center_inside": true,
+              "crossing_mm": 0.042,
+              "same_net": true,
+              "shape": "circle"
+            },
+            {
+              "pad": "U1.G20",
+              "via": "4bd3a416-3ed0-4951-a432-3859f4540720",
+              "x": 141.48,
+              "y": 98.425,
+              "center_inside": true,
+              "crossing_mm": 0.0153012,
+              "same_net": true,
+              "shape": "circle"
+            },
+            {
+              "pad": "U1.H17",
+              "via": "be101428-aa61-4983-89e7-ba788219c589",
+              "x": 142.064,
+              "y": 100.518,
+              "center_inside": true,
+              "crossing_mm": 0.0453085,
+              "same_net": true,
+              "shape": "circle"
+            },
+            {
+              "pad": "U1.J11",
+              "via": "63b05afb-935d-4ff4-b52d-2d36e5fe3268",
+              "x": 142.87443,
+              "y": 104.32091,
+              "center_inside": false,
+              "crossing_mm": 0.058,
+              "same_net": true,
+              "shape": "circle"
+            },
+            {
+              "pad": "U1.J6",
+              "via": "cb7fae72-4b01-40c5-bdaf-54d8825b13ef",
+              "x": 142.903,
+              "y": 107.5065,
+              "center_inside": false,
+              "crossing_mm": 0.0178644,
+              "same_net": true,
+              "shape": "circle"
+            },
+            {
+              "pad": "U1.J8",
+              "via": "5fe6878b-f41f-4fa7-8bf7-b924489c2cb0",
+              "x": 142.92443,
+              "y": 106.27091,
+              "center_inside": false,
+              "crossing_mm": 0.008,
+              "same_net": true,
+              "shape": "circle"
+            },
+            {
+              "pad": "U2.11",
+              "via": "c5a4f870-f676-449f-a250-3a6fc965e962",
+              "x": 131.375,
+              "y": 97.8675,
+              "center_inside": true,
+              "crossing_mm": 0.0075,
+              "same_net": true,
+              "shape": "rect"
+            },
+            {
+              "pad": "U2.12",
+              "via": "53ad99f3-26ab-4776-a5d2-1bfe2755ded7",
+              "x": 131.729,
+              "y": 98.28,
+              "center_inside": true,
+              "crossing_mm": 0.0515,
+              "same_net": true,
+              "shape": "rect"
+            },
+            {
+              "pad": "U60.F7",
+              "via": "2d02faec-a38d-467b-b919-6968cb66d774",
+              "x": 128.96,
+              "y": 103.655,
+              "center_inside": false,
+              "crossing_mm": 0.0221566,
+              "same_net": true,
+              "shape": "circle"
+            },
+            {
+              "pad": "UD1.A8",
+              "via": "5e6ac59a-5604-42ae-a2ec-add22fa33211",
+              "x": 160.253132,
+              "y": 99.476868,
+              "center_inside": true,
+              "crossing_mm": 0.0017406,
+              "same_net": true,
+              "shape": "circle"
+            },
+            {
+              "pad": "UD1.F12",
+              "via": "9ee2cca6-c8a7-4cb9-b446-22893c348768",
+              "x": 163.465,
+              "y": 102.804,
+              "center_inside": true,
+              "crossing_mm": 0.0541161,
+              "same_net": true,
+              "shape": "circle"
+            },
+            {
+              "pad": "UD1.R5",
+              "via": "19ccbd72-78c1-4b48-aa62-c30223d775d4",
+              "x": 157.88326,
+              "y": 108.684601,
+              "center_inside": false,
+              "crossing_mm": 0.0607015,
+              "same_net": true,
+              "shape": "circle"
+            },
+            {
+              "pad": "UD1.W12",
+              "via": "7e9c36a9-75f8-4814-acf5-06b4a66227be",
+              "x": 163.48326,
+              "y": 111.184601,
+              "center_inside": true,
+              "crossing_mm": 0.0328397,
+              "same_net": true,
+              "shape": "circle"
+            }
+          ],
+          "filled_land_review": [
+            [
+              "1ca8a67b-6c92-4a17-bbcf-982c3cafb6b4",
+              [
+                "HDMI1.13"
+              ]
+            ],
+            [
+              "54e430b6-5fb9-4457-ae4f-eab05e94239a",
+              [
+                "TYPEC2.B1A12"
+              ]
+            ],
+            [
+              "7964f2b3-539c-4430-a1b7-a8272fe3eb49",
+              [
+                "U2.9"
+              ]
+            ],
+            [
+              "84a64d3e-5f23-4dad-b4d4-9ad79a9f03a2",
+              [
+                "HDMI1.10"
+              ]
+            ],
+            [
+              "904b322f-38e7-4412-a5cb-aab6bcd3f07f",
+              [
+                "TYPEC2.A1B12"
+              ]
+            ],
+            [
+              "9b1a6155-79a3-4f86-a481-ac307f68dd52",
+              [
+                "TYPEC1.B1A12"
+              ]
+            ],
+            [
+              "9fe5867d-125c-4f2c-a7e1-ae0fc20aaff3",
+              [
+                "TYPEC1.A1B12"
+              ]
+            ],
+            [
+              "16af48ae-02c7-46a4-a2cd-82accefc9d0d",
+              [
+                "RP4.1"
+              ]
+            ],
+            [
+              "1c4f4399-4e44-40b7-9f7a-bdf8820b122c",
+              [
+                "J1.13"
+              ]
+            ],
+            [
+              "4ec68810-3e6f-4259-908e-9a692a2bf937",
+              [
+                "C16.1"
+              ]
+            ],
+            [
+              "862c32d3-02f3-4402-9932-88307b610a9b",
+              [
+                "CC1.1"
+              ]
+            ],
+            [
+              "8c71dd89-12e6-49d5-9809-f7c0a0bd2588",
+              [
+                "C41.1"
+              ]
+            ],
+            [
+              "9b92c4bb-f4d3-42c9-947d-5429fa417d67",
+              [
+                "U61.3"
+              ]
+            ],
+            [
+              "a3086799-8f69-418d-88a9-1a2b8acdfb22",
+              [
+                "C17.1"
+              ]
+            ],
+            [
+              "cd861d2c-1681-4f06-96f7-c10048437b27",
+              [
+                "CW2.1"
+              ]
+            ],
+            [
+              "67e73852-735b-485d-9f65-e112f2efe47f",
+              [
+                "ED18.1"
+              ]
+            ],
+            [
+              "00e4f7e9-d589-4e6f-8f23-d7adae106378",
+              [
+                "U1.H9"
+              ]
+            ],
+            [
+              "059e6c89-8f07-41dd-8fb5-35b66d7623c4",
+              [
+                "CS5.1"
+              ]
+            ],
+            [
+              "24bf1a68-d865-4abe-8b9a-f53f8422fa0e",
+              [
+                "CP7.1"
+              ]
+            ],
+            [
+              "36464b17-fd4b-4d4c-a421-a2864aaf73f2",
+              [
+                "CP8.1"
+              ]
+            ],
+            [
+              "36fd0a60-2122-4ff1-8526-051374dd437d",
+              [
+                "TYPEC1.B4A9"
+              ]
+            ],
+            [
+              "6025d244-1b8d-45a0-b880-f0f8953b6138",
+              [
+                "TYPEC1.B4A9"
+              ]
+            ],
+            [
+              "acc7d850-cf9a-4319-962f-6f8a77929fbc",
+              [
+                "TYPEC1.A4B9"
+              ]
+            ],
+            [
+              "e46fa883-ee40-4c75-b73e-ad609783b8f4",
+              [
+                "C5.1"
+              ]
+            ],
+            [
+              "f566daa8-664f-4165-8c57-df9caf5e73b5",
+              [
+                "TYPEC1.A4B9"
+              ]
+            ],
+            [
+              "0fe4c0dc-61ad-4454-95bd-96f1f01422da",
+              [
+                "U2.2"
+              ]
+            ],
+            [
+              "15e86882-f22e-4563-805f-b0e48733bbc5",
+              [
+                "CP6.1"
+              ]
+            ],
+            [
+              "75fca841-d9a3-43b1-9964-716e0a20b79a",
+              [
+                "CP1.1"
+              ]
+            ],
+            [
+              "8736f2d6-5631-41c2-b03b-5bc7866470ae",
+              [
+                "ED11.5"
+              ]
+            ],
+            [
+              "b4a46f7d-4639-4427-9495-a896fb41a508",
+              [
+                "CP9.1"
+              ]
+            ],
+            [
+              "dc24a09b-98ab-4c84-afa6-7f0f7ceebf59",
+              [
+                "CC4.1"
+              ]
+            ],
+            [
+              "f45afa5f-3d57-4c25-8ba3-de53e5824a62",
+              [
+                "CC7.1"
+              ]
+            ],
+            [
+              "f618a809-e1d9-47a0-bbc2-7a74a0476dcc",
+              [
+                "C40.1"
+              ]
+            ],
+            [
+              "dad2d139-d999-448f-b5f7-39ade12c7835",
+              [
+                "U6.9"
+              ]
+            ],
+            [
+              "4ce14c88-c563-485c-81e4-2e3bcfa7f1a9",
+              [
+                "U2.7"
+              ]
+            ],
+            [
+              "7c4e1381-6d52-4972-93b9-e946725fdba4",
+              [
+                "CP11.1"
+              ]
+            ],
+            [
+              "7822e5c3-6a5a-4f8a-9348-70df2871f6b0",
+              [
+                "C11.1"
+              ]
+            ],
+            [
+              "ab4d9a4d-999d-4037-acc1-682ac46cb641",
+              [
+                "U1.D11"
+              ]
+            ],
+            [
+              "ad81b797-ca2e-4a27-9a3f-f7fae1c0432f",
+              [
+                "U1.D7"
+              ]
+            ],
+            [
+              "b2d2816b-106c-4269-896c-47306f9f0cc9",
+              [
+                "U2.15"
+              ]
+            ],
+            [
+              "b828933b-3ca2-4f93-8de1-9a73148534f1",
+              [
+                "U60.F6"
+              ]
+            ],
+            [
+              "be101428-aa61-4983-89e7-ba788219c589",
+              [
+                "U1.H17"
+              ]
+            ],
+            [
+              "d6f3b3d1-bcc0-462c-85f4-19494c00e3a6",
+              [
+                "CS12.1"
+              ]
+            ],
+            [
+              "f33af8db-b055-45cd-9fd2-76840b56ad96",
+              [
+                "CP2.1"
+              ]
+            ],
+            [
+              "f95dd743-7fce-4252-8cbf-fdd9744c1979",
+              [
+                "RW1.2"
+              ]
+            ],
+            [
+              "2f5597b3-0296-4638-b962-5f5d9eac1bd4",
+              [
+                "U1.F13"
+              ]
+            ],
+            [
+              "34363a4d-6e5e-4e37-bc7e-48e3d5e4bfb6",
+              [
+                "CS6.1"
+              ]
+            ],
+            [
+              "3f19998b-da99-4a0a-878d-6ca08fdfd51e",
+              [
+                "U1.G11"
+              ]
+            ],
+            [
+              "49d7f2e8-263a-4494-9f96-9ab3f3171536",
+              [
+                "U1.F8"
+              ]
+            ],
+            [
+              "54eb17a5-89f0-414c-9354-46b217ffe339",
+              [
+                "LP1.2"
+              ]
+            ],
+            [
+              "68a0de9d-faf0-470f-9d25-7d2cc37e63a0",
+              [
+                "CP5.1"
+              ]
+            ],
+            [
+              "ae8ebe80-eac0-4807-b564-e05ae9e76613",
+              [
+                "U1.G10"
+              ]
+            ],
+            [
+              "af4ed14e-a67c-4e10-b202-92b5e0f9106d",
+              [
+                "U1.G12"
+              ]
+            ],
+            [
+              "ce6cf154-f19a-455c-9e99-0db9cd38b978",
+              [
+                "CP4.1"
+              ]
+            ],
+            [
+              "d27079b9-1a79-401b-8c50-e42f654b4874",
+              [
+                "U1.F11"
+              ]
+            ],
+            [
+              "dc67588a-0471-47e8-8880-585edd5c825e",
+              [
+                "U1.G8"
+              ]
+            ],
+            [
+              "e2772e35-5b92-4485-a272-e725fadea18b",
+              [
+                "U1.F9"
+              ]
+            ],
+            [
+              "e55dad7c-121b-4701-aa31-cd86348e1969",
+              [
+                "U1.F12"
+              ]
+            ],
+            [
+              "c9c92fc7-4e48-45c7-b1cf-ba399e2d01ea",
+              [
+                "U60.A1"
+              ]
+            ],
+            [
+              "19e46901-3a91-41a8-b780-8565334777bc",
+              [
+                "U60.A2"
+              ]
+            ],
+            [
+              "5b1b93e2-da02-4906-a0b9-5b333a6ff037",
+              [
+                "U1.B4"
+              ]
+            ],
+            [
+              "1b4e102e-fb4e-4617-a97b-04e4b6238b7f",
+              [
+                "U60.A5"
+              ]
+            ],
+            [
+              "574c150d-f46d-481a-8220-89ba84151d1a",
+              [
+                "U1.B10"
+              ]
+            ],
+            [
+              "00c65fb0-a9dc-4d19-b330-a41869693b06",
+              [
+                "U60.B1"
+              ]
+            ],
+            [
+              "682a586a-2595-4b8c-b863-add8b830fafb",
+              [
+                "U1.C4"
+              ]
+            ],
+            [
+              "aaf0b85c-e62b-4ece-8297-2292e06a218a",
+              [
+                "U60.B2"
+              ]
+            ],
+            [
+              "1bbd8842-e6b4-4ca5-abc2-37ccf677890a",
+              [
+                "U60.B4"
+              ]
+            ],
+            [
+              "33a9f9e5-a14d-4da3-95c6-fae5847c2b8c",
+              [
+                "U60.B5"
+              ]
+            ],
+            [
+              "8d290799-84b5-433a-8319-e3870227b061",
+              [
+                "U1.C9"
+              ]
+            ],
+            [
+              "326aaca7-e032-47de-b1af-531bea6849ad",
+              [
+                "U60.C1"
+              ]
+            ],
+            [
+              "837b0328-9458-460d-9653-291991c888e7",
+              [
+                "U1.B8"
+              ]
+            ],
+            [
+              "47361115-a1c4-4103-9725-f74a33788784",
+              [
+                "U1.B3"
+              ]
+            ],
+            [
+              "8f7985fb-1e5e-4e39-9267-f156eea1d84b",
+              [
+                "U60.C3"
+              ]
+            ],
+            [
+              "a9413397-00a0-4d59-8b4a-328583fc3750",
+              [
+                "U60.C4"
+              ]
+            ],
+            [
+              "ff1c6969-ec8b-418e-b89f-920053e56ee5",
+              [
+                "U1.C10"
+              ]
+            ],
+            [
+              "e2cf13f9-f574-409e-b111-ddeaa85ecd92",
+              [
+                "U60.E6"
+              ]
+            ],
+            [
+              "8abfefdf-519b-4aa0-b7c7-71d12a986bed",
+              [
+                "U1.C8"
+              ]
+            ],
+            [
+              "ef4a56f4-e200-4d02-981e-628ede288d0f",
+              [
+                "U60.F5"
+              ]
+            ],
+            [
+              "1481ebd4-4147-4e8f-bc4e-cf2ac694f9b3",
+              [
+                "U60.G6"
+              ]
+            ],
+            [
+              "60d12b58-c76a-41f4-b044-7e40809532cd",
+              [
+                "U1.A2"
+              ]
+            ],
+            [
+              "263efb15-ca24-4f40-bf6a-c28bcfd00cb8",
+              [
+                "U1.B5"
+              ]
+            ],
+            [
+              "beed449f-8ca2-4bd6-a713-4f35be110e12",
+              [
+                "U60.H7"
+              ]
+            ],
+            [
+              "504bf9c5-13c0-4dd7-b135-744f45d18fdf",
+              [
+                "U60.J6"
+              ]
+            ],
+            [
+              "ba460bc1-f5cc-4f58-bc72-db7c0ba24283",
+              [
+                "U1.A8"
+              ]
+            ],
+            [
+              "e9a5cf70-6f85-4413-9f64-66160debae37",
+              [
+                "U1.B7"
+              ]
+            ],
+            [
+              "5afb131d-bd20-43e3-ae25-aba2f0a0b90a",
+              [
+                "U60.K6"
+              ]
+            ],
+            [
+              "7189229f-cbbf-4268-8f7d-2717d454c3c6",
+              [
+                "U1.C6"
+              ]
+            ],
+            [
+              "d5b86da6-cdf8-4119-89b0-f9b0c98c3f63",
+              [
+                "U60.L5"
+              ]
+            ],
+            [
+              "02300983-f8f4-4459-8765-cbcfff3389d6",
+              [
+                "U1.C7"
+              ]
+            ],
+            [
+              "94178efb-c502-4eb5-ac80-95e630e26238",
+              [
+                "U60.L6"
+              ]
+            ],
+            [
+              "53452d76-f4a5-49e0-912e-db5560bf4bcd",
+              [
+                "U1.C5"
+              ]
+            ],
+            [
+              "9f7d3c15-f383-4791-b01d-618d71b214f5",
+              [
+                "U60.M7"
+              ]
+            ],
+            [
+              "45842f20-6f48-4e09-a23f-3b979f45c210",
+              [
+                "U1.B2"
+              ]
+            ],
+            [
+              "a999ee6d-559b-42b8-a55c-22f61d4f0f95",
+              [
+                "RC4.2"
+              ]
+            ],
+            [
+              "05de01fd-93fc-4406-9a02-99691f6f181b",
+              [
+                "UD1.N10"
+              ]
+            ],
+            [
+              "1df57662-0155-469c-a418-0e717ed2de8c",
+              [
+                "UD1.AA8"
+              ]
+            ],
+            [
+              "2c0ece64-abad-4ad1-a749-6a6a74fff707",
+              [
+                "UD1.U5"
+              ]
+            ],
+            [
+              "2f55e7fb-cf59-4ab2-8ed4-980ef326ad75",
+              [
+                "RD1.2"
+              ]
+            ],
+            [
+              "31309e36-4172-4174-b04d-96b68c8a523c",
+              [
+                "UD1.D5"
+              ]
+            ],
+            [
+              "52a03ca0-d459-4464-a3db-66c7c7268530",
+              [
+                "CD10.1"
+              ]
+            ],
+            [
+              "56f54131-687f-41b3-90aa-24cdd621402d",
+              [
+                "UD1.N12"
+              ]
+            ],
+            [
+              "5ad0a45a-c1f0-4d22-aba1-078930be83d1",
+              [
+                "RD2.2"
+              ]
+            ],
+            [
+              "626a57d1-e322-42f7-8286-b93b8e071778",
+              [
+                "RD3.2"
+              ]
+            ],
+            [
+              "68f3efd7-8c4b-4c48-9aa7-78c004d5241b",
+              [
+                "CD2.1"
+              ]
+            ],
+            [
+              "7d033f41-5272-4824-bead-814e6d70e7c3",
+              [
+                "UD1.R1"
+              ]
+            ],
+            [
+              "7e9c36a9-75f8-4814-acf5-06b4a66227be",
+              [
+                "UD1.W12"
+              ]
+            ],
+            [
+              "8c97cce8-66c8-46b4-97a8-9aa40f7ad8b7",
+              [
+                "CP10.1"
+              ]
+            ],
+            [
+              "8efecac8-a60d-4f9b-a426-f3a50d01e44c",
+              [
+                "UD1.D8"
+              ]
+            ],
+            [
+              "97f3af66-deb5-4207-81cb-3b64877e6fc5",
+              [
+                "UD1.AA5"
+              ]
+            ],
+            [
+              "a6707674-a053-4c20-97cf-84c6cf0c0b55",
+              [
+                "UD1.U10"
+              ]
+            ],
+            [
+              "a9a3f013-b2a5-4282-8a6d-58ff4662c74b",
+              [
+                "UD1.K12"
+              ]
+            ],
+            [
+              "b42ce65c-610d-4c34-9b47-e4c0b5720d20",
+              [
+                "UD1.R12"
+              ]
+            ],
+            [
+              "bccb05e3-907f-4143-99d4-5f2908343172",
+              [
+                "UD1.H12"
+              ]
+            ],
+            [
+              "bd688f0a-b4b4-4741-b7c3-f67200a1410d",
+              [
+                "UD1.U8"
+              ]
+            ],
+            [
+              "cc020d3e-b4b7-416d-8bfd-473b6d53eb0a",
+              [
+                "UD1.W8"
+              ]
+            ],
+            [
+              "ce3043df-ff5a-417f-a98d-44f74016c564",
+              [
+                "UD1.K3"
+              ]
+            ],
+            [
+              "d658bd1e-93c7-425a-8b2d-413a2eac01c4",
+              [
+                "CP15.1"
+              ]
+            ],
+            [
+              "e7131f7a-4f18-4fd6-9ddb-8c0b94374d72",
+              [
+                "UD1.W5"
+              ]
+            ],
+            [
+              "ed3c9cb6-fab6-44de-9f56-406d43ee636c",
+              [
+                "UD1.K10"
+              ]
+            ],
+            [
+              "6a71c56c-af76-4860-b27c-09b5390d94bb",
+              [
+                "TYPEC2.B4A9"
+              ]
+            ],
+            [
+              "c4096c1f-0cc6-49ff-add2-ed93e88c3c8b",
+              [
+                "TYPEC2.A4B9"
+              ]
+            ],
+            [
+              "0471de6b-3651-4d6d-97d2-e545e186e17c",
+              [
+                "RC3.1"
+              ]
+            ],
+            [
+              "244bb291-4274-47a6-ae02-c9502bdc689e",
+              [
+                "R42.2"
+              ]
+            ],
+            [
+              "53ad99f3-26ab-4776-a5d2-1bfe2755ded7",
+              [
+                "U2.12"
+              ]
+            ],
+            [
+              "86e967f3-9688-4cc6-9d7a-ae20128c2607",
+              [
+                "CP3.1"
+              ]
+            ],
+            [
+              "ae991a5e-96de-4d83-b7c7-0a2251b71ce1",
+              [
+                "U1.D13"
+              ]
+            ],
+            [
+              "51c09fe8-995d-4434-93bc-e83ecd2d47ec",
+              [
+                "RS9.2"
+              ]
+            ],
+            [
+              "46777dc2-0b52-469c-84af-3347f0ec1e17",
+              [
+                "U2.8"
+              ]
+            ],
+            [
+              "9c38e61d-2fa0-40cf-a8e4-9711ffe42836",
+              [
+                "U2.6"
+              ]
+            ],
+            [
+              "699fceca-1bdd-404f-a945-8db81adda24b",
+              [
+                "RH13.2"
+              ]
+            ],
+            [
+              "d7f93389-82d4-4381-8108-12cde16746df",
+              [
+                "Q4.2"
+              ]
+            ],
+            [
+              "b9f5f518-b7b8-4096-949e-ba1d62ec4bb0",
+              [
+                "U1.A6"
+              ]
+            ],
+            [
+              "7823aa1f-ffb2-4685-bfea-5ecbbd84f461",
+              [
+                "RC1.2"
+              ]
+            ],
+            [
+              "4f46a575-fab2-4173-bc59-1be19b882b93",
+              [
+                "HDMI1.6"
+              ]
+            ],
+            [
+              "fc01112a-b91a-4ca0-8e97-ad05d05cfec0",
+              [
+                "U1.D21"
+              ]
+            ],
+            [
+              "b109c99d-e076-4005-bcea-48b672364b99",
+              [
+                "U1.C1"
+              ]
+            ],
+            [
+              "380053b0-96e1-4ebb-bf78-f3d513469c61",
+              [
+                "U1.B1"
+              ]
+            ],
+            [
+              "c631878a-390f-430e-a321-0487d0bf4cf4",
+              [
+                "U61.6"
+              ]
+            ],
+            [
+              "037b29e2-cea3-4f92-b299-74acea099455",
+              [
+                "UD1.U12"
+              ]
+            ],
+            [
+              "151c9f58-1649-4d09-8b94-583510eb0390",
+              [
+                "UD1.F1"
+              ]
+            ],
+            [
+              "32502898-0212-4e04-8f09-7139e8d1460e",
+              [
+                "UD1.T4"
+              ]
+            ],
+            [
+              "9ee2cca6-c8a7-4cb9-b446-22893c348768",
+              [
+                "UD1.F12"
+              ]
+            ],
+            [
+              "a81f0a8e-6802-494d-a3cb-de811a6d993d",
+              [
+                "UD1.T9"
+              ]
+            ],
+            [
+              "fe508a14-d8bd-4a3a-b1ec-e71f4fbcf086",
+              [
+                "UD1.U1"
+              ]
+            ],
+            [
+              "5f2147f1-5314-4b88-83d6-ff8b89615b10",
+              [
+                "RC5.2"
+              ]
+            ],
+            [
+              "b6bdf264-5140-4c6c-8d20-14100d18bd1a",
+              [
+                "U1.E5"
+              ]
+            ],
+            [
+              "23bb87f4-ca30-45ac-a308-930fee77791e",
+              [
+                "U1.B14"
+              ]
+            ],
+            [
+              "b7b2d7a1-5697-4ba6-a7c0-8863993293ec",
+              [
+                "U1.G6"
+              ]
+            ],
+            [
+              "0db4b0f0-c346-492a-a682-8a59416b2675",
+              [
+                "ED17.1"
+              ]
+            ],
+            [
+              "17df96a7-ecef-444a-82d0-d038933dcc16",
+              [
+                "RH2.1"
+              ]
+            ],
+            [
+              "6d40ee82-efc7-4eca-8d80-f9937c89f54d",
+              [
+                "ED8.1"
+              ]
+            ],
+            [
+              "ee3c26ed-5946-4339-ad14-90be134ff80f",
+              [
+                "CC8.1"
+              ]
+            ],
+            [
+              "991dfee6-f254-45b0-896c-e12b9bb44b05",
+              [
+                "U1.J20"
+              ]
+            ],
+            [
+              "34339afd-ca8d-4772-830b-529f8421ecbf",
+              [
+                "RS7.2"
+              ]
+            ],
+            [
+              "95e2550b-65ed-4fcd-985c-eece59b36d5b",
+              [
+                "HDMI1.2"
+              ]
+            ],
+            [
+              "ae529599-e42c-4508-b298-a326568ec3df",
+              [
+                "U1.C19"
+              ]
+            ],
+            [
+              "3fd68139-374b-492c-8ea4-8f818a8b13ad",
+              [
+                "HDMI1.3"
+              ]
+            ],
+            [
+              "46ebc12d-20e7-4212-a9d7-eed271ee55f0",
+              [
+                "U1.C20"
+              ]
+            ],
+            [
+              "429ee5a1-4293-4704-94da-a6847d7df27f",
+              [
+                "U1.D20"
+              ]
+            ],
+            [
+              "6c142e62-77d8-4e31-aaee-56a068737420",
+              [
+                "HDMI1.5"
+              ]
+            ],
+            [
+              "5a0b510b-cec3-41e2-af87-bd8cce386ddf",
+              [
+                "U1.E19"
+              ]
+            ],
+            [
+              "aae28af9-1b0f-4f35-a2cb-012851c75187",
+              [
+                "HDMI1.8"
+              ]
+            ],
+            [
+              "5bff0f02-e61e-4d5a-9b94-f5dbe3990bd5",
+              [
+                "U1.E20"
+              ]
+            ],
+            [
+              "bd6693b5-13e7-4462-86e0-45c59e4b4498",
+              [
+                "HDMI1.9"
+              ]
+            ],
+            [
+              "4ce89142-e2e4-4d73-8d1f-7b0d405307b9",
+              [
+                "U1.F20"
+              ]
+            ],
+            [
+              "8efcb5bf-5125-4a72-b068-f4184e1c7d6d",
+              [
+                "HDMI1.11"
+              ]
+            ],
+            [
+              "26148d2c-5d79-4cfe-ae88-fe799f543e2b",
+              [
+                "U1.F21"
+              ]
+            ],
+            [
+              "80ae6b1f-f834-499b-9ac2-751c4aab8141",
+              [
+                "HDMI1.12"
+              ]
+            ],
+            [
+              "40fe25ae-519c-405d-99bd-dd6a24cbd780",
+              [
+                "ED7.4"
+              ]
+            ],
+            [
+              "d4b28f74-a343-465e-a1e4-4c37f3e2bf2c",
+              [
+                "RH6.2"
+              ]
+            ],
+            [
+              "924ec1f9-b18c-4db6-b6c1-3d7fd48be8aa",
+              [
+                "CS1.1"
+              ]
+            ],
+            [
+              "ee6141df-a115-4be0-adf6-a2d4b0e7a2c8",
+              [
+                "U1.C12"
+              ]
+            ],
+            [
+              "1711dd4a-c815-4cb6-ae70-3e59eb881ff2",
+              [
+                "U1.T20"
+              ]
+            ],
+            [
+              "27f821e6-6c39-4cd4-977e-709d43e02d69",
+              [
+                "RD1.1"
+              ]
+            ],
+            [
+              "739fab9f-56ab-4579-b8a0-b318546229b2",
+              [
+                "UD1.G2"
+              ]
+            ],
+            [
+              "b5d96cf7-56a0-484a-b3b1-6462a3c5c602",
+              [
+                "R19.2"
+              ]
+            ],
+            [
+              "700c9005-1b1c-462d-9240-43fce377fdef",
+              [
+                "RH6.1"
+              ]
+            ],
+            [
+              "13310406-12c3-4dea-b335-1fee017a05ee",
+              [
+                "RS3.1"
+              ]
+            ],
+            [
+              "2a2e7d14-0286-491d-b1ff-6e4b60eef949",
+              [
+                "U1.B11"
+              ]
+            ],
+            [
+              "42ce564e-e132-47e7-8863-f06fd0205db3",
+              [
+                "U2.5"
+              ]
+            ],
+            [
+              "7e4c4e50-b7a3-4931-8c8c-5fa2446d7e10",
+              [
+                "RP7.2"
+              ]
+            ],
+            [
+              "c3f75c3f-99ee-4a94-b82c-a02f2798dccf",
+              [
+                "U1.B18"
+              ]
+            ],
+            [
+              "4bd3a416-3ed0-4951-a432-3859f4540720",
+              [
+                "U1.G20"
+              ]
+            ],
+            [
+              "b9a5f89e-67ee-4917-8a90-4f93240e36fb",
+              [
+                "ED17.5"
+              ]
+            ],
+            [
+              "d9ff4068-8cf5-4b07-80de-848231ca8656",
+              [
+                "J1.23"
+              ]
+            ],
+            [
+              "33e2ea78-8b80-40f0-94fa-79ef09f0bf6e",
+              [
+                "U1.M20"
+              ]
+            ],
+            [
+              "fdea6c26-871c-4752-b657-02fb212362bf",
+              [
+                "U1.G3"
+              ]
+            ],
+            [
+              "6bae7521-6ef1-4495-abe3-53423a9f7548",
+              [
+                "RH3.1"
+              ]
+            ],
+            [
+              "58675777-b759-4fc5-adcd-05a65fc0fbc8",
+              [
+                "RS8.1"
+              ]
+            ],
+            [
+              "57fda0f3-4f48-4052-af33-1649413f470c",
+              [
+                "ED15.4"
+              ]
+            ],
+            [
+              "ea8febe0-8340-47a9-b87b-57f76ec05815",
+              [
+                "ED15.5"
+              ]
+            ],
+            [
+              "eb622b4e-08dd-42ef-81b9-cfef0c1913a3",
+              [
+                "U1.K20"
+              ]
+            ],
+            [
+              "d895cdf1-0dde-4d1a-abac-33de6bbc201d",
+              [
+                "ED15.1"
+              ]
+            ],
+            [
+              "519fa9bd-1cb0-4b98-9ac6-f339665387df",
+              [
+                "ED15.2"
+              ]
+            ],
+            [
+              "5c3cdb94-e453-43e9-9070-7993e7ad1772",
+              [
+                "U1.L20"
+              ]
+            ],
+            [
+              "2041d853-55ef-45ab-b6a8-3dcd6896b174",
+              [
+                "U1.N3"
+              ]
+            ],
+            [
+              "cd6960f5-3507-4819-b4b8-4bced5ade566",
+              [
+                "UD1.U11"
+              ]
+            ],
+            [
+              "22abd91c-30d7-4da4-a35e-712911f891a3",
+              [
+                "UD1.F9"
+              ]
+            ],
+            [
+              "a675cf9f-1354-42c3-8fd4-7dc2fc29a4ff",
+              [
+                "U1.N7"
+              ]
+            ],
+            [
+              "0caf7f01-89e2-4a34-8617-b8bd739dd220",
+              [
+                "RD2.1"
+              ]
+            ],
+            [
+              "4118e4e6-76f6-4efc-aff9-232da0188111",
+              [
+                "UD1.T2"
+              ]
+            ],
+            [
+              "c207d16e-3828-45c0-87a3-2ede3a956fc9",
+              [
+                "U1.N20"
+              ]
+            ],
+            [
+              "ec008dbf-ba6e-4802-806d-82b01c3754f6",
+              [
+                "UD1.Y11"
+              ]
+            ],
+            [
+              "f1f79124-09b7-4c36-a611-d4cac36b412c",
+              [
+                "U1.P2"
+              ]
+            ],
+            [
+              "43f4979c-5284-46cf-a4b6-e46dea93230e",
+              [
+                "U1.P4"
+              ]
+            ],
+            [
+              "8372c455-42fd-4403-9d31-93e86e369214",
+              [
+                "UD1.Y2"
+              ]
+            ],
+            [
+              "4ac1a075-a940-4580-a4ae-5de5838c9fe7",
+              [
+                "U1.P5"
+              ]
+            ],
+            [
+              "bc96e6f5-91fc-44f8-bbf5-7dc0f10aa177",
+              [
+                "UD1.Y4"
+              ]
+            ],
+            [
+              "6dac2d8c-c09b-41a5-bf7c-252154f96630",
+              [
+                "U1.P6"
+              ]
+            ],
+            [
+              "f44d9203-49e5-4d56-99c1-896b6a15aebb",
+              [
+                "UD1.U4"
+              ]
+            ],
+            [
+              "47a0bd28-7a83-44e1-bcb6-348ecfd52155",
+              [
+                "UD1.E9"
+              ]
+            ],
+            [
+              "500248b7-ddb6-4725-92ec-3d03a66acf54",
+              [
+                "U1.P7"
+              ]
+            ],
+            [
+              "9a908c05-5d5c-4407-aae6-103828bef34d",
+              [
+                "UD1.B11"
+              ]
+            ],
+            [
+              "c983d2f9-98f1-40ce-9753-b742375fc9c9",
+              [
+                "UD1.C11"
+              ]
+            ],
+            [
+              "30de3adc-4e2e-49ad-8921-04556627760b",
+              [
+                "U1.P13"
+              ]
+            ],
+            [
+              "68d9f800-7acd-4a34-a4db-c8bd96da917e",
+              [
+                "UD1.P5"
+              ]
+            ],
+            [
+              "99e12e04-e011-4ed0-a987-14f707b72449",
+              [
+                "UD1.J5"
+              ]
+            ],
+            [
+              "2f31f4d1-18e9-486a-8305-35b68007d767",
+              [
+                "UD1.R3"
+              ]
+            ],
+            [
+              "03eaf23b-331c-4a97-a7d4-bd406cb1e579",
+              [
+                "UD1.V10"
+              ]
+            ],
+            [
+              "d33c11f6-4a59-4aa8-9cf2-b004c703f596",
+              [
+                "U1.R1"
+              ]
+            ],
+            [
+              "5873359e-638a-4a3d-8540-cdddbbe5e3f2",
+              [
+                "U1.R2"
+              ]
+            ],
+            [
+              "c330dced-4777-4ecc-baca-4622fd2d1acc",
+              [
+                "UD1.W10"
+              ]
+            ],
+            [
+              "47389caa-890b-4b4f-86e9-e19abab68470",
+              [
+                "UD1.Y3"
+              ]
+            ],
+            [
+              "da349841-f2a0-4775-b19f-5f92252a0e3e",
+              [
+                "U1.R3"
+              ]
+            ],
+            [
+              "a110f306-d459-446e-adae-e794ef74be2a",
+              [
+                "UD1.V4"
+              ]
+            ],
+            [
+              "fcf9a0ef-88db-4a63-880a-8c88a16b21f7",
+              [
+                "U1.R4"
+              ]
+            ],
+            [
+              "4ad2262f-7ebb-4907-a468-2c6ca91ef43a",
+              [
+                "UD1.U2"
+              ]
+            ],
+            [
+              "bdc21c2c-6732-4163-927c-a68cfa8de1c3",
+              [
+                "UD1.C9"
+              ]
+            ],
+            [
+              "dc294a7e-881c-44c8-b9dc-769556d3d895",
+              [
+                "U1.R9"
+              ]
+            ],
+            [
+              "16f943ff-2bc9-4429-8363-58602074bc6d",
+              [
+                "U1.R12"
+              ]
+            ],
+            [
+              "cc7b9b7a-9a8e-4752-b26b-1d65274356e8",
+              [
+                "UD1.E11"
+              ]
+            ],
+            [
+              "25c4734f-6a78-4b61-b6f7-9061a0d2dda1",
+              [
+                "UD1.H11"
+              ]
+            ],
+            [
+              "7b69ff15-0d3b-437f-9c45-87ec411542bd",
+              [
+                "UD1.R11"
+              ]
+            ],
+            [
+              "e0333e5a-c45b-46a2-ade8-688a9d86c702",
+              [
+                "U1.R18"
+              ]
+            ],
+            [
+              "20e56baf-3a41-4936-865d-667abf4d2ab3",
+              [
+                "UD1.R10"
+              ]
+            ],
+            [
+              "a3d70211-3f61-47a9-889b-5ccde0456613",
+              [
+                "U1.R20"
+              ]
+            ],
+            [
+              "fb9bf7bc-0a8e-4f29-a076-62d3e2d29699",
+              [
+                "UD1.H10"
+              ]
+            ],
+            [
+              "7b412ee0-da29-41c5-b327-a47e613d4a8d",
+              [
+                "UD1.AA9"
+              ]
+            ],
+            [
+              "de4da3f8-98ec-45f1-8b57-0279676a2648",
+              [
+                "U1.T2"
+              ]
+            ],
+            [
+              "5b4c94d2-4cc9-4df9-a8f7-af7a2fe41f61",
+              [
+                "UD1.V9"
+              ]
+            ],
+            [
+              "d8981add-9d04-44d2-8fc2-807304950d1e",
+              [
+                "U1.T4"
+              ]
+            ],
+            [
+              "17540b50-ff79-4198-bf5c-8b0068e7f52e",
+              [
+                "U1.T5"
+              ]
+            ],
+            [
+              "fbf10d49-6a84-4979-8d91-7dbc68c83210",
+              [
+                "UD1.E2"
+              ]
+            ],
+            [
+              "4f986095-df20-4cac-9437-c993237a35a0",
+              [
+                "U1.T7"
+              ]
+            ],
+            [
+              "d933a94d-65b1-452f-a5ea-d1d84737e753",
+              [
+                "U1.T9"
+              ]
+            ],
+            [
+              "e11e50a8-b2af-4f95-9330-6f5dd67095c9",
+              [
+                "UD1.C3"
+              ]
+            ],
+            [
+              "6760a1a8-3193-4e1c-8ffb-94ffab0fe946",
+              [
+                "UD1.C4"
+              ]
+            ],
+            [
+              "c9c18644-9fc1-40b2-ad74-17aaff7331fe",
+              [
+                "U1.T11"
+              ]
+            ],
+            [
+              "c7093751-436a-4edc-a960-dc08ef5e7883",
+              [
+                "U1.T12"
+              ]
+            ],
+            [
+              "05bed3ee-1c05-4ab5-8596-8eb6f4778b3d",
+              [
+                "U1.T14"
+              ]
+            ],
+            [
+              "3d3692fc-b4c3-49fa-8294-82f125360467",
+              [
+                "UD1.P8"
+              ]
+            ],
+            [
+              "cbc190c7-981d-4320-b7d0-1ed254127008",
+              [
+                "UD1.J8"
+              ]
+            ],
+            [
+              "16efea89-0d89-4c89-bf00-311c7405c588",
+              [
+                "U1.T16"
+              ]
+            ],
+            [
+              "a89f35ad-9c52-4ea0-b758-d5fd15f82518",
+              [
+                "UD1.J11"
+              ]
+            ],
+            [
+              "ca5dea3f-3989-449a-9e33-48f92b5d106a",
+              [
+                "UD1.P11"
+              ]
+            ],
+            [
+              "56c46078-6afa-4f60-89d0-c8e13fb39d9d",
+              [
+                "U1.T18"
+              ]
+            ],
+            [
+              "759b296a-454e-45db-bf85-eeeefa7a4957",
+              [
+                "UD1.H4"
+              ]
+            ],
+            [
+              "802a631a-482d-43ad-9d70-bfef0a41cf16",
+              [
+                "UD1.R4"
+              ]
+            ],
+            [
+              "353bf777-f68c-460d-b227-84b53c1738b4",
+              [
+                "UD1.H2"
+              ]
+            ],
+            [
+              "4097d1ee-2b46-45c6-a25e-188cbad5af63",
+              [
+                "UD1.R2"
+              ]
+            ],
+            [
+              "fb8ed602-894c-4197-a8c2-098605ad810f",
+              [
+                "U1.T21"
+              ]
+            ],
+            [
+              "16cc8184-360b-4c62-9c28-7af6998c9720",
+              [
+                "U1.U1"
+              ]
+            ],
+            [
+              "8280d595-dc14-46a8-87f3-d79222eafb57",
+              [
+                "U1.U2"
+              ]
+            ],
+            [
+              "b8658a45-a8f0-4e47-aad1-b556ad7e3097",
+              [
+                "UD1.W3"
+              ]
+            ],
+            [
+              "20effe75-ea7e-4fb8-aa72-c99b4fa6cb77",
+              [
+                "UD1.Y9"
+              ]
+            ],
+            [
+              "ab1d2a11-fb3e-4612-bfb9-5f8cce49b586",
+              [
+                "U1.U3"
+              ]
+            ],
+            [
+              "49b5a9be-090d-4a90-8254-fda718170125",
+              [
+                "U1.U4"
+              ]
+            ],
+            [
+              "9fa75992-1716-4d44-8cc9-446ddad79223",
+              [
+                "UD1.U9"
+              ]
+            ],
+            [
+              "3101d074-fabc-4610-a24a-59fab4aa9301",
+              [
+                "UD1.F2"
+              ]
+            ],
+            [
+              "921819bd-8ec4-4291-94f4-535e0da04c26",
+              [
+                "U1.U5"
+              ]
+            ],
+            [
+              "41654ccb-b8b9-4fdd-9237-8819c0cfa971",
+              [
+                "UD1.E3"
+              ]
+            ],
+            [
+              "ae3d73a5-671b-4c7f-bded-008a63a3947d",
+              [
+                "U1.U8"
+              ]
+            ],
+            [
+              "2089f1b0-b66a-4373-a565-b9a211b71771",
+              [
+                "U1.U9"
+              ]
+            ],
+            [
+              "7cb3b24a-b19a-4e0f-82fd-b2250b51d640",
+              [
+                "UD1.B4"
+              ]
+            ],
+            [
+              "4a3f2cc1-525f-402a-afcc-8a56e5890afb",
+              [
+                "U1.U10"
+              ]
+            ],
+            [
+              "68df9f7a-9e4d-432c-8a2e-30746a95167a",
+              [
+                "UD1.E10"
+              ]
+            ],
+            [
+              "b71b97a1-4829-427f-99dc-de8ecb982a32",
+              [
+                "UD1.F11"
+              ]
+            ],
+            [
+              "f888d25b-6578-486d-9b77-35824efe0346",
+              [
+                "U1.U11"
+              ]
+            ],
+            [
+              "096a399c-4c93-4a16-a215-f2ca97abc4e1",
+              [
+                "U1.U12"
+              ]
+            ],
+            [
+              "81b0161d-6e9e-4169-9499-bda39f9fa2e0",
+              [
+                "UD1.F4"
+              ]
+            ],
+            [
+              "6e6261ad-49bf-458d-a05d-4cc8ee4b3227",
+              [
+                "UD1.J9"
+              ]
+            ],
+            [
+              "b9e6ae8d-21f2-401b-85f3-00c2cae54ff6",
+              [
+                "UD1.P9"
+              ]
+            ],
+            [
+              "fd73f4c5-b3da-4990-bef6-84b750a4871a",
+              [
+                "U1.U14"
+              ]
+            ],
+            [
+              "899e03d3-68f2-42ae-b0e4-6b5195c0fc04",
+              [
+                "UD1.H9"
+              ]
+            ],
+            [
+              "a5070172-b68f-4cbe-9847-bc9902f9f727",
+              [
+                "U1.U17"
+              ]
+            ],
+            [
+              "f70d3019-5da2-4e5e-b1f9-21dad0110f0f",
+              [
+                "UD1.R9"
+              ]
+            ],
+            [
+              "06b9af7f-6cd5-4b39-8070-9cc25cf33e06",
+              [
+                "U1.U21"
+              ]
+            ],
+            [
+              "a0540e92-11d7-4f12-9667-cec06595a84b",
+              [
+                "UD1.T11"
+              ]
+            ],
+            [
+              "45323a3c-d98d-4ce2-af55-646267e046cf",
+              [
+                "UD1.V3"
+              ]
+            ],
+            [
+              "6e0bd3e0-6a72-461a-808b-504238a1ffcd",
+              [
+                "U1.V2"
+              ]
+            ],
+            [
+              "dc43c255-c76e-4632-ba2f-342283c03c39",
+              [
+                "UD1.V2"
+              ]
+            ],
+            [
+              "e51ac455-596c-4f90-b3bd-04a5965077ea",
+              [
+                "U1.V3"
+              ]
+            ],
+            [
+              "16a249e9-a03c-4082-bd37-25156b4ee4e1",
+              [
+                "UD1.D3"
+              ]
+            ],
+            [
+              "7504683c-bf1c-49c2-b19d-ed2cd97ed440",
+              [
+                "U1.V8"
+              ]
+            ],
+            [
+              "539b54e8-7b61-4192-aac2-80b92c2e50d8",
+              [
+                "U1.V10"
+              ]
+            ],
+            [
+              "d3792829-c8d7-45ba-a8c0-ede03c108b29",
+              [
+                "UD1.D10"
+              ]
+            ],
+            [
+              "51e5d9ec-0d04-4b8c-9980-c0ea348f5aac",
+              [
+                "UD1.P4"
+              ]
+            ],
+            [
+              "b4f8facc-c914-4a40-ac7b-ee47a6626a12",
+              [
+                "UD1.J4"
+              ]
+            ],
+            [
+              "f5afa245-f601-4da7-b358-337a3dea920b",
+              [
+                "U1.V15"
+              ]
+            ],
+            [
+              "109a7520-7972-4912-bb64-a6b53c80c1c8",
+              [
+                "UD1.J2"
+              ]
+            ],
+            [
+              "8080ed1a-a91e-40b8-8195-da38b81c1ded",
+              [
+                "U1.V17"
+              ]
+            ]
+          ],
+          "host_land_support": [
+            [
+              "47cad2cb-ef76-43c3-b798-130870ff0208",
+              [
+                "L2.2"
+              ]
+            ],
+            [
+              "e32de3aa-4ce2-4ef0-8561-b728d65d7407",
+              [
+                "TF1.4"
+              ]
+            ],
+            [
+              "d48fede4-bd95-4a5f-8ff1-bc93039806f2",
+              [
+                "LP2.2"
+              ]
+            ],
+            [
+              "4db138f2-4a1c-417b-96f1-ceff41cc94d2",
+              [
+                "R47.2"
+              ]
+            ],
+            [
+              "26170869-4f27-4a07-8fdc-7f609e5894d7",
+              [
+                "RE1.2"
+              ]
+            ],
+            [
+              "343bfbe2-8c82-4d57-aea3-1b4ade21bf78",
+              [
+                "U6.5"
+              ]
+            ],
+            [
+              "39112765-6840-4567-87fc-addf4559e54d",
+              [
+                "U6.5"
+              ]
+            ],
+            [
+              "b7586bd4-cd39-4719-87bf-a8652b35ef89",
+              [
+                "U6.5"
+              ]
+            ],
+            [
+              "373ba5c6-c028-4f9c-a209-ca8e7780a4bd",
+              [
+                "U6.6"
+              ]
+            ],
+            [
+              "3e1fdeed-bbf7-4c4c-8dc3-06698ac19f3d",
+              [
+                "U6.6"
+              ]
+            ],
+            [
+              "62d8ffe4-568e-4e9d-8a4c-d6099dad4a85",
+              [
+                "CP26.1"
+              ]
+            ],
+            [
+              "751ad25b-f073-4235-bc84-a2058c4b3557",
+              [
+                "U6.6"
+              ]
+            ],
+            [
+              "b5cc2009-e0af-4616-bf80-e781d836031e",
+              [
+                "U3.4"
+              ]
+            ],
+            [
+              "fa17d8b2-0b22-4051-a0ca-35e5c26b7569",
+              [
+                "RE2.1"
+              ]
+            ],
+            [
+              "49b2ecda-344e-4fff-ad3c-908218c72383",
+              [
+                "LP3.2"
+              ]
+            ],
+            [
+              "a44ce637-5388-4878-bb1c-5aec4dadd233",
+              [
+                "LP3.2"
+              ]
+            ],
+            [
+              "87fe3224-c575-4ba3-8f17-b617d7e0c184",
+              [
+                "ED12.5"
+              ]
+            ],
+            [
+              "011352eb-37b1-4511-97a2-c6d62111e5c6",
+              [
+                "Q4.1"
+              ]
+            ],
+            [
+              "c9a07f39-3af6-4165-ac48-2467b383ae25",
+              [
+                "Q5.1"
+              ]
+            ],
+            [
+              "20b29c19-f267-4e79-b480-6eea8e72748e",
+              [
+                "Q5.2"
+              ]
+            ],
+            [
+              "8ab6d341-28a0-4c3e-986b-f13075192372",
+              [
+                "J1.18"
+              ]
+            ],
+            [
+              "85611470-da87-4b5f-ae6e-19dd8ea12489",
+              [
+                "TYPEC1.A6"
+              ]
+            ],
+            [
+              "fdbf76e6-2813-49a0-b5d7-bc88b0c3899e",
+              [
+                "TYPEC1.B6"
+              ]
+            ],
+            [
+              "ab2d0dbc-cba5-46ac-bef9-8861b6959086",
+              [
+                "TYPEC1.A7"
+              ]
+            ],
+            [
+              "c698c766-c099-44ac-a4ff-984027773bcb",
+              [
+                "TYPEC1.B7"
+              ]
+            ],
+            [
+              "9e46f034-b744-4de2-9272-ef390dc67822",
+              [
+                "XS1.3"
+              ]
+            ],
+            [
+              "8e2cdaf2-ce09-4b5f-a06b-5d8abb85ff15",
+              [
+                "XS1.1"
+              ]
+            ],
+            [
+              "a1bcf119-10b9-4c58-a3df-6e525cf31feb",
+              [
+                "TYPEC2.A6"
+              ]
+            ],
+            [
+              "f5013757-78bd-42cd-ac69-b71a0c311cce",
+              [
+                "TYPEC2.B6"
+              ]
+            ],
+            [
+              "4f626e2c-d86f-419b-8d65-ac00d2d88b31",
+              [
+                "TYPEC2.A7"
+              ]
+            ],
+            [
+              "cad707cd-abdf-43aa-ae5f-3dfd483c0fff",
+              [
+                "TYPEC2.B7"
+              ]
+            ],
+            [
+              "9618eece-88a9-4edf-9ab1-73c8c5a49c56",
+              [
+                "J1.5"
+              ]
+            ],
+            [
+              "63dccfc9-e829-457c-9290-65214ba9192c",
+              [
+                "J1.6"
+              ]
+            ],
+            [
+              "f105d8e1-3bce-42a7-bf32-79e1ecec2043",
+              [
+                "J1.3"
+              ]
+            ],
+            [
+              "d6325ae1-74c8-40ff-94c7-b5e2ca421a3e",
+              [
+                "J1.4"
+              ]
+            ]
+          ],
+          "bga_trace_gap_mm": {
+            "U1.B16": 0.09591,
+            "U1.B17": 0.09791,
+            "U1.C16": 0.09591,
+            "U1.C17": 0.09791,
+            "U1.D14": 0.09791,
+            "U1.D16": 0.09591,
+            "U1.D18": 0.0946023,
+            "U1.E6": 0.09257,
+            "U1.E18": 0.09257,
+            "U1.K4": 0.0960683,
+            "U1.L6": 0.0946541,
+            "U1.N5": 0.09791,
+            "UD1.A1": 0.0917071,
+            "UD1.A3": 0.0917071,
+            "UD1.D1": 0.0945355,
+            "UD1.F5": 0.096,
+            "UD1.G10": 0.096,
+            "UD1.G11": 0.096,
+            "UD1.H5": 0.096,
+            "UD1.N4": 0.0930294,
+            "UD1.P1": 0.093
+          }
+        },
+        "manufacturing_cases": [
+          "panel-fiducials",
+          "mask-paste-overlap",
+          "cam-drill-stack",
+          "bom-cpl",
+          "factory-dfm"
+        ],
+        "spacing": {
+          "smd_spacing": {
+            "checked": 160,
+            "unclassified": [
+              "ANT1",
+              "CP26",
+              "D1",
+              "D17",
+              "D2",
+              "ED10",
+              "ED13",
+              "ED14",
+              "ED15",
+              "ED16",
+              "ED17",
+              "ED18",
+              "ED2",
+              "ED20",
+              "ED21",
+              "ED22",
+              "ED23",
+              "ED24",
+              "ED25",
+              "ED26",
+              "ED27",
+              "ED3",
+              "ED4",
+              "ED7",
+              "ED8",
+              "ED9",
+              "FL1",
+              "HDMI1",
+              "J1",
+              "L2",
+              "L4",
+              "LP1",
+              "LP2",
+              "LP3",
+              "TF1",
+              "TP1",
+              "TYPEC1",
+              "TYPEC2",
+              "U61",
+              "XS1",
+              "Y2"
+            ],
+            "pairs": [
+              {
+                "refs": [
+                  "CP11",
+                  "U6"
+                ],
+                "side": "top",
+                "gap_mm": 0.128324,
+                "recommended_mm": 1.0
+              },
+              {
+                "refs": [
+                  "U3",
+                  "U4"
+                ],
+                "side": "top",
+                "gap_mm": 0.1325,
+                "recommended_mm": 0.4
+              },
+              {
+                "refs": [
+                  "CU7",
+                  "U7"
+                ],
+                "side": "top",
+                "gap_mm": 0.15,
+                "recommended_mm": 1.0
+              },
+              {
+                "refs": [
+                  "ED12",
+                  "RH6"
+                ],
+                "side": "top",
+                "gap_mm": 0.1555,
+                "recommended_mm": 0.2
+              },
+              {
+                "refs": [
+                  "RP4",
+                  "U7"
+                ],
+                "side": "top",
+                "gap_mm": 0.159,
+                "recommended_mm": 1.0
+              },
+              {
+                "refs": [
+                  "RS8",
+                  "U1"
+                ],
+                "side": "top",
+                "gap_mm": 0.17091,
+                "recommended_mm": 1.0
+              },
+              {
+                "refs": [
+                  "Q2",
+                  "U4"
+                ],
+                "side": "top",
+                "gap_mm": 0.1735,
+                "recommended_mm": 0.4
+              },
+              {
+                "refs": [
+                  "L3",
+                  "U2"
+                ],
+                "side": "top",
+                "gap_mm": 0.188001,
+                "recommended_mm": 1.0
+              },
+              {
+                "refs": [
+                  "CD7",
+                  "UD1"
+                ],
+                "side": "top",
+                "gap_mm": 0.205601,
+                "recommended_mm": 1.0
+              },
+              {
+                "refs": [
+                  "RP3",
+                  "U7"
+                ],
+                "side": "top",
+                "gap_mm": 0.245499,
+                "recommended_mm": 1.0
+              },
+              {
+                "refs": [
+                  "CS5",
+                  "U1"
+                ],
+                "side": "top",
+                "gap_mm": 0.26909,
+                "recommended_mm": 1.0
+              },
+              {
+                "refs": [
+                  "CD4",
+                  "UD1"
+                ],
+                "side": "top",
+                "gap_mm": 0.28326,
+                "recommended_mm": 1.0
+              },
+              {
+                "refs": [
+                  "CD6",
+                  "UD1"
+                ],
+                "side": "top",
+                "gap_mm": 0.28326,
+                "recommended_mm": 1.0
+              },
+              {
+                "refs": [
+                  "CP6",
+                  "U2"
+                ],
+                "side": "top",
+                "gap_mm": 0.285351,
+                "recommended_mm": 1.0
+              },
+              {
+                "refs": [
+                  "R40",
+                  "U1"
+                ],
+                "side": "top",
+                "gap_mm": 0.29557,
+                "recommended_mm": 1.0
+              },
+              {
+                "refs": [
+                  "R41",
+                  "U1"
+                ],
+                "side": "top",
+                "gap_mm": 0.29557,
+                "recommended_mm": 1.0
+              },
+              {
+                "refs": [
+                  "CD5",
+                  "UD1"
+                ],
+                "side": "top",
+                "gap_mm": 0.35326,
+                "recommended_mm": 1.0
+              },
+              {
+                "refs": [
+                  "CP1",
+                  "U2"
+                ],
+                "side": "top",
+                "gap_mm": 0.355,
+                "recommended_mm": 1.0
+              },
+              {
+                "refs": [
+                  "CW5",
+                  "U60"
+                ],
+                "side": "top",
+                "gap_mm": 0.35521,
+                "recommended_mm": 1.0
+              },
+              {
+                "refs": [
+                  "R44",
+                  "U1"
+                ],
+                "side": "top",
+                "gap_mm": 0.41057,
+                "recommended_mm": 1.0
+              },
+              {
+                "refs": [
+                  "CS1",
+                  "U1"
+                ],
+                "side": "top",
+                "gap_mm": 0.42443,
+                "recommended_mm": 1.0
+              },
+              {
+                "refs": [
+                  "CS2",
+                  "U1"
+                ],
+                "side": "top",
+                "gap_mm": 0.42443,
+                "recommended_mm": 1.0
+              },
+              {
+                "refs": [
+                  "RS3",
+                  "U1"
+                ],
+                "side": "top",
+                "gap_mm": 0.42443,
+                "recommended_mm": 1.0
+              },
+              {
+                "refs": [
+                  "CD9",
+                  "UD1"
+                ],
+                "side": "top",
+                "gap_mm": 0.508941,
+                "recommended_mm": 1.0
+              },
+              {
+                "refs": [
+                  "CD1",
+                  "UD1"
+                ],
+                "side": "top",
+                "gap_mm": 0.566442,
+                "recommended_mm": 1.0
+              },
+              {
+                "refs": [
+                  "CP5",
+                  "U1"
+                ],
+                "side": "top",
+                "gap_mm": 0.57159,
+                "recommended_mm": 1.0
+              },
+              {
+                "refs": [
+                  "CP9",
+                  "U1"
+                ],
+                "side": "top",
+                "gap_mm": 0.60943,
+                "recommended_mm": 1.0
+              },
+              {
+                "refs": [
+                  "Q4",
+                  "UD1"
+                ],
+                "side": "top",
+                "gap_mm": 0.615601,
+                "recommended_mm": 1.0
+              },
+              {
+                "refs": [
+                  "CP7",
+                  "U1"
+                ],
+                "side": "top",
+                "gap_mm": 0.63159,
+                "recommended_mm": 1.0
+              },
+              {
+                "refs": [
+                  "CS4",
+                  "U1"
+                ],
+                "side": "top",
+                "gap_mm": 0.69159,
+                "recommended_mm": 1.0
+              },
+              {
+                "refs": [
+                  "RE1",
+                  "U6"
+                ],
+                "side": "top",
+                "gap_mm": 0.712923,
+                "recommended_mm": 1.0
+              },
+              {
+                "refs": [
+                  "RE2",
+                  "U6"
+                ],
+                "side": "top",
+                "gap_mm": 0.712923,
+                "recommended_mm": 1.0
+              },
+              {
+                "refs": [
+                  "RW2",
+                  "U1"
+                ],
+                "side": "top",
+                "gap_mm": 0.73909,
+                "recommended_mm": 1.0
+              },
+              {
+                "refs": [
+                  "CD11",
+                  "UD1"
+                ],
+                "side": "top",
+                "gap_mm": 0.828101,
+                "recommended_mm": 1.0
+              },
+              {
+                "refs": [
+                  "C43",
+                  "U1"
+                ],
+                "side": "top",
+                "gap_mm": 0.84409,
+                "recommended_mm": 1.0
+              },
+              {
+                "refs": [
+                  "CS10",
+                  "U1"
+                ],
+                "side": "top",
+                "gap_mm": 0.955,
+                "recommended_mm": 1.0
+              },
+              {
+                "refs": [
+                  "U1",
+                  "U4"
+                ],
+                "side": "top",
+                "gap_mm": 0.962,
+                "recommended_mm": 1.0
+              },
+              {
+                "refs": [
+                  "U5",
+                  "UD1"
+                ],
+                "side": "top",
+                "gap_mm": 0.962001,
+                "recommended_mm": 1.0
+              },
+              {
+                "refs": [
+                  "U1",
+                  "U5"
+                ],
+                "side": "top",
+                "gap_mm": 0.966829,
+                "recommended_mm": 1.0
+              },
+              {
+                "refs": [
+                  "U4",
+                  "UD1"
+                ],
+                "side": "top",
+                "gap_mm": 0.96683,
+                "recommended_mm": 1.0
+              },
+              {
+                "refs": [
+                  "R33",
+                  "U1"
+                ],
+                "side": "top",
+                "gap_mm": 0.98909,
+                "recommended_mm": 1.0
+              },
+              {
+                "refs": [
+                  "CS12",
+                  "U1"
+                ],
+                "side": "top",
+                "gap_mm": 0.996,
+                "recommended_mm": 1.0
+              }
+            ]
+          }
+        },
+        "decoupling": {
+          "decoupling:main": {
+            "caps": 38,
+            "far": 30,
+            "worst_mm": 46.9,
+            "pads_without_via": 14,
+            "rails_short_of_caps": 6
+          }
+        },
+        "ddr": {
+          "ddr_rules": "LPDDR4, TI AM62x guide (per-bit trained controller, <= 3200 MT/s): TI SPRAD06C Tables 3-6/3-7",
+          "ddr_nets": 59,
+          "ps_per_mm": {
+            "F.Cu": 5.691,
+            "In1.Cu": 5.61,
+            "In2.Cu": 6.918,
+            "In3.Cu": 6.918,
+            "In4.Cu": 6.929,
+            "In5.Cu": 6.929,
+            "In6.Cu": 6.918,
+            "In7.Cu": 6.918,
+            "In8.Cu": 5.61,
+            "B.Cu": 5.691
+          },
+          "ddr_plane_misses": 0,
+          "ddr_spacing_over_relax": 10,
+          "ddr_spacing_below_2w": 0
+        },
+        "high_speed": {
+          "DDR_CK": {
+            "nets": 2,
+            "pairs": 1,
+            "plane_misses": 0
+          },
+          "DDR_DQS0": {
+            "nets": 2,
+            "pairs": 1,
+            "plane_misses": 0
+          },
+          "DDR_DQS1": {
+            "nets": 2,
+            "pairs": 1,
+            "plane_misses": 0
+          },
+          "DDR_DQS2": {
+            "nets": 2,
+            "pairs": 1,
+            "plane_misses": 0
+          },
+          "DDR_DQS3": {
+            "nets": 2,
+            "pairs": 1,
+            "plane_misses": 0
+          },
+          "DDR_CA": {
+            "nets": 8,
+            "spread_mm": 23.38,
+            "plane_misses": 0
+          },
+          "DDR_CKE": {
+            "nets": 2,
+            "spread_mm": 2.11,
+            "plane_misses": 0
+          },
+          "DDR_CTRL": {
+            "nets": 3,
+            "spread_mm": 10.61
+          },
+          "DDR_BYTE0": {
+            "nets": 9,
+            "spread_mm": 9.75,
+            "plane_misses": 0
+          },
+          "DDR_BYTE1": {
+            "nets": 9,
+            "spread_mm": 16.03,
+            "plane_misses": 0
+          },
+          "DDR_BYTE2": {
+            "nets": 9,
+            "spread_mm": 10.31,
+            "plane_misses": 0
+          },
+          "DDR_BYTE3": {
+            "nets": 9,
+            "spread_mm": 16.2,
+            "plane_misses": 0
+          },
+          "HDMI_TMDS": {
+            "nets": 8,
+            "pairs": 4,
+            "plane_misses": 0
+          },
+          "USB_DIFF": {
+            "nets": 8,
+            "pairs": 4,
+            "plane_misses": 0
+          }
+        },
+        "usb": {
+          "USB0_DP/USB0_DM": {
+            "quality": {
+              "coupled": 0.725,
+              "spacing": {
+                "USB0_DP": {
+                  "gap_p5": 0.1071,
+                  "share_mate_3w": 0.725,
+                  "mate_cv": 0.3
+                },
+                "USB0_DM": {
+                  "gap_p5": 0.1071,
+                  "share_mate_3w": 0.752,
+                  "mate_cv": 0.285
+                }
+              }
+            },
+            "legs": [
+              {
+                "A6": {
+                  "mm": 18.496405744147594,
+                  "ps": 127.82668190416419,
+                  "branches_mm": {
+                    "1": 1.182898266315597,
+                    "6": 2.932898266315597
+                  }
+                },
+                "B6": {
+                  "mm": 18.47519492733152,
+                  "ps": 127.67993723793728,
+                  "branches_mm": {
+                    "1": 2.0923900188455367,
+                    "6": 3.8423900188455367
+                  }
+                }
+              },
+              {
+                "A7": {
+                  "mm": 18.754171365040047,
+                  "ps": 127.99551518290212,
+                  "branches_mm": {
+                    "3": 0.0,
+                    "4": 1.4500000000000028
+                  }
+                },
+                "B7": {
+                  "mm": 20.976303473770614,
+                  "ps": 142.59138124380166,
+                  "branches_mm": {
+                    "3": 0.0,
+                    "4": 1.4500000000000028
+                  }
+                }
+              }
+            ],
+            "orientations": [
+              {
+                "p": "A6",
+                "n": "A7",
+                "skew_mm": 0.25776562089245303,
+                "skew_ps": 0.1688332787379352,
+                "longest_branch_mm": 2.932898266315597
+              },
+              {
+                "p": "B6",
+                "n": "B7",
+                "skew_mm": 2.501108546439095,
+                "skew_ps": 14.911444005864382,
+                "longest_branch_mm": 3.8423900188455367
+              }
+            ]
+          },
+          "USB1_DP/USB1_DM": {
+            "quality": {
+              "coupled": 0.061,
+              "spacing": {
+                "USB1_DP": {
+                  "gap_p5": 0.1848,
+                  "share_mate_3w": 0.114,
+                  "mate_cv": 0.13
+                },
+                "USB1_DM": {
+                  "gap_p5": 0.1754,
+                  "share_mate_3w": 0.061,
+                  "mate_cv": 0.121
+                }
+              }
+            },
+            "legs": [
+              {
+                "A6": {
+                  "mm": 10.296396800711692,
+                  "ps": 61.79327960468212,
+                  "branches_mm": {
+                    "1": 11.859644291799608,
+                    "6": 14.15964429179962
+                  }
+                },
+                "B6": {
+                  "mm": 11.050738198928762,
+                  "ps": 66.09402805288458,
+                  "branches_mm": {
+                    "1": 11.859644291799608,
+                    "6": 14.15964429179962
+                  }
+                }
+              },
+              {
+                "A7": {
+                  "mm": 11.408174908950858,
+                  "ps": 78.1476602356933,
+                  "branches_mm": {
+                    "3": 9.351293814521405,
+                    "4": 9.951293814521403
+                  }
+                },
+                "B7": {
+                  "mm": 10.653833510733786,
+                  "ps": 72.92883355577983,
+                  "branches_mm": {
+                    "3": 9.351293814521405,
+                    "4": 9.951293814521403
+                  }
+                }
+              }
+            ],
+            "orientations": [
+              {
+                "p": "A6",
+                "n": "A7",
+                "skew_mm": 1.1117781082391662,
+                "skew_ps": 16.354380631011175,
+                "longest_branch_mm": 14.15964429179962
+              },
+              {
+                "p": "B6",
+                "n": "B7",
+                "skew_mm": 0.3969046881949758,
+                "skew_ps": 6.83480550289525,
+                "longest_branch_mm": 14.15964429179962
+              }
+            ]
+          },
+          "USB2_DP/USB2_DM": {
+            "quality": {
+              "coupled": 0.783,
+              "spacing": {
+                "USB2_DP": {
+                  "gap_p5": 0.095,
+                  "share_mate_3w": 0.783,
+                  "mate_cv": 0.425
+                },
+                "USB2_DM": {
+                  "gap_p5": 0.095,
+                  "share_mate_3w": 0.802,
+                  "mate_cv": 0.487
+                }
+              }
+            },
+            "legs": [
+              {
+                "6": {
+                  "mm": 25.669377662020818,
+                  "ps": 177.45208667148236,
+                  "branches_mm": {
+                    "5": 7.17994712890294
+                  }
+                }
+              },
+              {
+                "5": {
+                  "mm": 25.668997568654383,
+                  "ps": 176.8759551247119,
+                  "branches_mm": {
+                    "4": 1.6177883606068502
+                  }
+                }
+              }
+            ],
+            "orientations": [
+              {
+                "p": "6",
+                "n": "5",
+                "skew_mm": 0.0003800933664344086,
+                "skew_ps": 0.5761315467704549,
+                "longest_branch_mm": 7.17994712890294
+              }
+            ]
+          },
+          "USB3_DP/USB3_DM": {
+            "quality": {
+              "coupled": 0.829,
+              "spacing": {
+                "USB3_DP": {
+                  "gap_p5": 0.095,
+                  "share_mate_3w": 0.9,
+                  "mate_cv": 0.357
+                },
+                "USB3_DM": {
+                  "gap_p5": 0.095,
+                  "share_mate_3w": 0.829,
+                  "mate_cv": 0.401
+                }
+              }
+            },
+            "legs": [
+              {
+                "4": {
+                  "mm": 27.789209266700947,
+                  "ps": 191.93761576163345,
+                  "branches_mm": {
+                    "2": 9.26962414492092
+                  }
+                }
+              },
+              {
+                "3": {
+                  "mm": 27.788908144069794,
+                  "ps": 191.36203056507156,
+                  "branches_mm": {
+                    "1": 4.398645823757615
+                  }
+                }
+              }
+            ],
+            "orientations": [
+              {
+                "p": "4",
+                "n": "3",
+                "skew_mm": 0.00030112263115356086,
+                "skew_ps": 0.5755851965618888,
+                "longest_branch_mm": 9.26962414492092
+              }
+            ]
+          }
+        },
+        "packages": {
+          "declared": [
+            "CD1",
+            "CD11",
+            "CD4",
+            "CD5",
+            "CD6",
+            "CD7",
+            "CD8",
+            "CD9",
+            "DP40",
+            "ED20",
+            "ED21",
+            "ED22",
+            "ED23",
+            "ED24",
+            "ED25",
+            "ED26",
+            "ED27",
+            "UD1"
+          ],
+          "overlaps": [],
+          "gaps": [
+            {
+              "refs": [
+                "CD1",
+                "UD1"
+              ],
+              "gap_mm": 0.813942,
+              "minimum_mm": 0.2
+            },
+            {
+              "refs": [
+                "CD11",
+                "UD1"
+              ],
+              "gap_mm": 0.878101,
+              "minimum_mm": 0.2
+            },
+            {
+              "refs": [
+                "CD4",
+                "UD1"
+              ],
+              "gap_mm": 0.33326,
+              "minimum_mm": 0.2
+            },
+            {
+              "refs": [
+                "CD5",
+                "UD1"
+              ],
+              "gap_mm": 0.40326,
+              "minimum_mm": 0.2
+            },
+            {
+              "refs": [
+                "CD6",
+                "UD1"
+              ],
+              "gap_mm": 0.33326,
+              "minimum_mm": 0.2
+            },
+            {
+              "refs": [
+                "CD7",
+                "UD1"
+              ],
+              "gap_mm": 0.255601,
+              "minimum_mm": 0.2
+            },
+            {
+              "refs": [
+                "CD8",
+                "UD1"
+              ],
+              "gap_mm": 1.262941,
+              "minimum_mm": 0.2
+            },
+            {
+              "refs": [
+                "CD9",
+                "UD1"
+              ],
+              "gap_mm": 0.558941,
+              "minimum_mm": 0.2
+            },
+            {
+              "refs": [
+                "DP40",
+                "UD1"
+              ],
+              "gap_mm": 0.204399,
+              "minimum_mm": 0.2
+            },
+            {
+              "refs": [
+                "ED20",
+                "UD1"
+              ],
+              "gap_mm": 0.215601,
+              "minimum_mm": 0.2
+            },
+            {
+              "refs": [
+                "ED21",
+                "UD1"
+              ],
+              "gap_mm": 0.215601,
+              "minimum_mm": 0.2
+            },
+            {
+              "refs": [
+                "ED22",
+                "UD1"
+              ],
+              "gap_mm": 0.215601,
+              "minimum_mm": 0.2
+            },
+            {
+              "refs": [
+                "ED23",
+                "UD1"
+              ],
+              "gap_mm": 0.215601,
+              "minimum_mm": 0.2
+            },
+            {
+              "refs": [
+                "ED24",
+                "UD1"
+              ],
+              "gap_mm": 0.569156,
+              "minimum_mm": 0.2
+            },
+            {
+              "refs": [
+                "ED25",
+                "UD1"
+              ],
+              "gap_mm": 0.215601,
+              "minimum_mm": 0.2
+            },
+            {
+              "refs": [
+                "ED26",
+                "UD1"
+              ],
+              "gap_mm": 0.215601,
+              "minimum_mm": 0.2
+            },
+            {
+              "refs": [
+                "ED27",
+                "UD1"
+              ],
+              "gap_mm": 0.215601,
+              "minimum_mm": 0.2
+            }
+          ]
+        },
+        "h616": {
+          "track_neighbors": {
+            "DDR_CA1": [
+              "DDR_CKE0"
+            ],
+            "DDR_CA2": [
+              "DDR_CK_N",
+              "DDR_DM3"
+            ],
+            "DDR_CA3": [
+              "DDR_ODT0"
+            ],
+            "DDR_CA4": [
+              "PMU_IRQ_N"
+            ],
+            "DDR_CKE0": [
+              "DDR_CA1",
+              "DDR_DQ3"
+            ],
+            "DDR_CKE1": [
+              "DDR_DQ3"
+            ],
+            "DDR_CK_N": [
+              "DDR_CA0",
+              "DDR_CA2",
+              "DDR_CA5"
+            ],
+            "DDR_CK_P": [
+              "/1GB 32-Bit LPDDR4 SDRAM Subsystem/VDD18_LPDDR",
+              "DDR_CA5",
+              "DDR_CKE0"
+            ],
+            "DDR_CS0": [
+              "+5V",
+              "DDR_ODT1"
+            ],
+            "DDR_DM0": [
+              "DDR_DQ4"
+            ],
+            "DDR_DM2": [
+              "DDR_DQ17",
+              "DDR_DQS2_N"
+            ],
+            "DDR_DM3": [
+              "DDR_CA2",
+              "DDR_DQ26",
+              "DDR_DQ28"
+            ],
+            "DDR_DQ0": [
+              "DDR_DQ2",
+              "DDR_DQ7"
+            ],
+            "DDR_DQ10": [
+              "PWM3_PI13"
+            ],
+            "DDR_DQ12": [
+              "DDR_DQ8"
+            ],
+            "DDR_DQ13": [
+              "DDR_DQ15"
+            ],
+            "DDR_DQ15": [
+              "DDR_DQ13"
+            ],
+            "DDR_DQ16": [
+              "DDR_DQ17"
+            ],
+            "DDR_DQ17": [
+              "DDR_DM2",
+              "DDR_DQ16"
+            ],
+            "DDR_DQ2": [
+              "DDR_DQ0",
+              "DDR_DQ5",
+              "I2C0_SCL_PI5"
+            ],
+            "DDR_DQ24": [
+              "DDR_DQ29"
+            ],
+            "DDR_DQ26": [
+              "+5V",
+              "DDR_DM3"
+            ],
+            "DDR_DQ27": [
+              "+5V",
+              "DDR_DQ28"
+            ],
+            "DDR_DQ28": [
+              "+1V1_VCC_DRAM",
+              "DDR_DM3",
+              "DDR_DQ27",
+              "DDR_DQ30"
+            ],
+            "DDR_DQ29": [
+              "DDR_DQ24"
+            ],
+            "DDR_DQ3": [
+              "DDR_CKE0",
+              "DDR_CKE1",
+              "PWM3_PI13"
+            ],
+            "DDR_DQ30": [
+              "DDR_DQ28"
+            ],
+            "DDR_DQ4": [
+              "DDR_DM0"
+            ],
+            "DDR_DQ5": [
+              "DDR_DQ2"
+            ],
+            "DDR_DQ6": [
+              "Net-(U5-ISET)"
+            ],
+            "DDR_DQ7": [
+              "DDR_DQ0",
+              "DDR_DQS0_N"
+            ],
+            "DDR_DQ8": [
+              "DDR_DQ12"
+            ],
+            "DDR_DQS0_N": [
+              "DDR_DQ0",
+              "DDR_DQ7"
+            ],
+            "DDR_DQS0_P": [
+              "DDR_DQ4",
+              "DDR_DQ7"
+            ],
+            "DDR_DQS1_N": [
+              "DDR_DQ12",
+              "DDR_DQ9"
+            ],
+            "DDR_DQS1_P": [
+              "DDR_DM1"
+            ],
+            "DDR_DQS2_N": [
+              "DDR_DM2",
+              "DDR_DQ20",
+              "DDR_DQ23"
+            ],
+            "DDR_DQS2_P": [
+              "DDR_DM2"
+            ],
+            "DDR_DQS3_N": [
+              "+5V",
+              "DDR_DQ25",
+              "DDR_DQ26",
+              "SDC0_D0"
+            ],
+            "DDR_DQS3_P": [
+              "+5V",
+              "DDR_DQ19",
+              "DDR_DQ26"
+            ],
+            "DDR_ODT0": [
+              "DDR_CA3",
+              "DDR_RST_N"
+            ],
+            "DDR_ODT1": [
+              "DDR_CS0",
+              "SDC0_CMD"
+            ],
+            "DDR_RST_N": [
+              "+3V3_VCC_IO",
+              "DDR_ODT0"
+            ]
+          },
+          "usb_net_vias": {
+            "USB0_DP": 3,
+            "USB0_DM": 4,
+            "USB1_DP": 4,
+            "USB1_DM": 4,
+            "USB2_DP": 3,
+            "USB2_DM": 3,
+            "USB3_DP": 3,
+            "USB3_DM": 3
+          }
+        },
+        "prototype_cases": [
+          "kicad",
+          "fabrication",
+          "assembly",
+          "sourcing",
+          "pinout",
+          "power-sequence",
+          "ddr-bringup",
+          "usb-channel",
+          "sensitivity",
+          "risk-register"
+        ]
+      },
+      "evidence": [],
+      "seconds": 12.83
+    }
+  ]
+}

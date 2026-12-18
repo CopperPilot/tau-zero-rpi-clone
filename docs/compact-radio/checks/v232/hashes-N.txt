@@ -1,0 +1,4 @@
+b5b0ff634719e2f3ed2545d9d370b64de35df1d544918be1ce4dce19ec41d8bb  hardware/tau-zero-rpi-clone.kicad_pcb
+b1f1d260b5af933caa5a65186e952b9fbe6d96d4676f4de2a9293e71a7177f19  fab/tau-zero-rpi-clone-bom.csv
+4f2842d83595a0ada0d2c4a6ec2df40596fd3a2948308ce9a960581f2829b0e6  fab/tau-zero-rpi-clone-cpl.csv
+824c151b4a9f2a954979bdc622710a21f78c4eb628d9f0d61909fc7d7bff6a7e  Tau232N-review-only.zip

@@ -1,0 +1,21 @@
+a,b,min_step_mm,status
+ED23,UD1,,missing
+ED22,UD1,,missing
+ED20,UD1,,missing
+ED21,UD1,,missing
+RP3,HDMI1,0.52,nominal gap
+ED25,UD1,,missing
+ED26,UD1,,missing
+ED27,UD1,,missing
+CD7,UD1,0.255601,nominal gap
+U1,XS1,0.18943,nominal gap
+U1,CS5,0.31909,nominal gap
+U1,R41,0.346118,nominal gap
+U1,R40,0.346118,nominal gap
+U1,RS8,0.221766,nominal gap
+U1,L2,0.212999,nominal gap
+DP40,ED4,0.420574,nominal gap
+DP40,D2,0.292085,nominal gap
+DP40,UD1,0.204399,nominal gap
+UD1,TF1,0.559094,nominal gap
+Q5,TF1,0.376442,nominal gap

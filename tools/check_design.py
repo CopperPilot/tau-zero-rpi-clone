@@ -1,4 +1,4 @@
-"""Local release gate. Run with REA Hardware v231 or newer and KiCad 10."""
+"""Local release gate. Run with REA Hardware v232 or newer and KiCad 10."""
 import argparse
 import sys
 import subprocess
@@ -17,6 +17,8 @@ def main():
     for audit in ("power_screen.py", "check_ud1.py", "check_pinmaps.py", "corners.py"):
         subprocess.run([sys.executable, str(root / "tools" / audit)], cwd=root,
                        stdout=subprocess.DEVNULL, check=True)
+    subprocess.run([sys.executable, str(root / "tools/check_hdmi_lands.py"), str(root / "hardware")],
+                   cwd=root, stdout=subprocess.DEVNULL, check=True)
     if not (root / "rea/checklist.json").is_file():
         raise SystemExit("Required engineering checklist missing")
     if not (root / "rea/critical.json").is_file():
@@ -26,6 +28,8 @@ def main():
     if report["verdict"] != "PASS" or len(report["results"]) != 1:
         raise SystemExit(1)
     result = report["results"][0]
+    if "drill_edge_crossings" not in result["metrics"].get("hdi", {}):
+        raise SystemExit("Missing HDI drill-edge review")
     if result["id"] != gate or result["status"] != "PASS" or not all(result["metrics"].get(k) for k in (
             "inputs_sha256", "load_line", "spacing", "ddr", "decoupling", "usb", "high_speed", "h616", "packages", "hdi", "manufacturing_cases", "checklist")):
         raise SystemExit("Missing required board measurements")

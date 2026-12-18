@@ -1,5 +1,6 @@
 """Create an isolated KiCad 10 trial. Run with system Python and a new output path."""
 import csv
+import json
 from pathlib import Path
 import re
 import shutil
@@ -8,8 +9,12 @@ import sys
 import pcbnew as k
 
 variant = sys.argv[2] if len(sys.argv) > 2 else "E"
-if variant not in {"E", "led", "F", "G"}:
-    raise ValueError("Expected E, led, F or G")
+extra = {"M": .035, "N": .025}.get(variant, 0)
+recenter = variant in ("L", "M", "N")
+if recenter:
+    variant = "K"
+if variant not in {"E", "led", "F", "G", "H", "I", "J", "K"}:
+    raise ValueError("Expected E, led or F through N")
 root = Path(__file__).resolve().parents[1]
 out = Path(sys.argv[1]) / 'hardware'
 shutil.copytree(root/'hardware', out)
@@ -23,10 +28,15 @@ moves = {'CD2': (0,-.01), 'CC1': (0,-.01), 'CP2': (0,-.01),
 if variant == "led":
     moves = {"D1": moves["D1"]}
     sizes = {}
-elif variant in {"F","G"}:
+elif variant in {"F","G","H","I","J","K"}:
     moves["C5"] = (0, -.04)
-if variant == "G":
+if variant in {"G","H","I","J","K"}:
     moves["CP4"] = (-.035, 0)
+if variant in {"H", "I", "J", "K"}:
+    delta = json.loads((root / f"docs/compact-radio/checks/v232/{variant}-moves.json").read_text())
+    if moves.keys() & delta.keys():
+        raise ValueError("Trial offsets must be relative to G")
+    moves.update(delta)
 board, = out.glob('*.kicad_pcb')
 b = k.LoadBoard(str(board))
 lib = out/'lcsc.pretty'
@@ -69,4 +79,17 @@ for path in out.glob('*.kicad_sch'):
             lines[i] = line.replace(*updated[ref])
             ref = None
     path.write_text(''.join(lines))
+if recenter:
+    for i in (20,21,22,23,25,26,27):
+        pad = b.FindFootprintByReference(f"ED{i}").FindPadByNumber("2")
+        via, = [v for v in b.GetTracks() if isinstance(v, k.PCB_VIA)
+                and (v.GetPosition()-pad.GetPosition()).EuclideanNorm() < k.FromMM(.08)]
+        if via.GetNetname() != "GND" or via.GetDrillValue() != k.FromMM(.1):
+            raise ValueError(f"Unexpected stitch for ED{i}")
+        via.SetPosition(pad.GetPosition())
+        if extra:
+            move = k.VECTOR2I(0, -k.FromMM(extra))
+            b.FindFootprintByReference(f"ED{i}").Move(move)
+            if extra == .035:
+                via.Move(move)
 k.SaveBoard(str(board), b)
