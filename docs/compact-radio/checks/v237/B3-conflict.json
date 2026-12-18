@@ -1,0 +1,23 @@
+{
+  "status": "blocked",
+  "reason": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+  "next": "Reduce the displacement or free a neighboring bend",
+  "conflicts": [
+    {
+      "constraint": "DDR_DQ20 / DDR_DQS2_N",
+      "residual": 0.0039991085082858886
+    },
+    {
+      "constraint": "UD1.D1 / DDR_DQ20 14972197-f0c0-4be0-a046-f2a7d91a0ec1",
+      "residual": 0.0018957125127133413
+    },
+    {
+      "constraint": "DDR_DQ20",
+      "residual": 0.0018957125127054691
+    },
+    {
+      "constraint": "DDR_DQ20 / DDR_DQS2_N",
+      "residual": 6.315470812684812e-05
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "T0": {
+    "layers": [
+      [
+        "tau-zero-rpi-clone-F_Cu.gtl",
+        "tau-zero-rpi-clone-F_Cu.gtl (4, 6, 17)"
+      ],
+      [
+        "tau-zero-rpi-clone-In7_Cu.g7",
+        "tau-zero-rpi-clone-In7_Cu.g7 (6, 16, 23)"
+      ],
+      [
+        "tau-zero-rpi-clone-B_Cu.gbl",
+        "tau-zero-rpi-clone-B_Cu.gbl (7, 22, 21)"
+      ],
+      [
+        "tau-zero-rpi-clone-In4_Cu.g4",
+        "tau-zero-rpi-clone-In4_Cu.g4 (0, 2, 1)"
+      ],
+      [
+        "tau-zero-rpi-clone-In2_Cu.g2",
+        "tau-zero-rpi-clone-In2_Cu.g2 (3, 37, 10)"
+      ],
+      [
+        "tau-zero-rpi-clone-In3_Cu.g3",
+        "tau-zero-rpi-clone-In3_Cu.g3 (4, 18, 13)"
+      ],
+      [
+        "tau-zero-rpi-clone-In6_Cu.g6",
+        "tau-zero-rpi-clone-In6_Cu.g6 (6, 18, 26)"
+      ]
+    ],
+    "limits": "：\nDanger\nWarning\nGood\n0.1mm\n0.15mm",
+    "type": true
+  },
+  "B9": {
+    "layers": [
+      [
+        "tau-zero-rpi-clone-In3_Cu.g3",
+        "Inner layers (4, 18, 13)"
+      ],
+      [
+        "tau-zero-rpi-clone-In4_Cu.g4",
+        "Inner layers (0, 2, 1)"
+      ],
+      [
+        "tau-zero-rpi-clone-B_Cu.gbl",
+        "Bottom copper (7, 22, 21)"
+      ],
+      [
+        "tau-zero-rpi-clone-In2_Cu.g2",
+        "Inner layers (3, 37, 10)"
+      ],
+      [
+        "tau-zero-rpi-clone-In7_Cu.g7",
+        "Inner layers (6, 16, 23)"
+      ],
+      [
+        "tau-zero-rpi-clone-F_Cu.gtl",
+        "Top copper (4, 6, 17)"
+      ],
+      [
+        "tau-zero-rpi-clone-In6_Cu.g6",
+        "Inner layers (7, 17, 26)"
+      ]
+    ],
+    "limits": "：\nDanger\nWarning\nGood\n0.1mm\n0.15mm",
+    "type": true
+  },
+  "P8": {
+    "layers": [
+      [
+        "tau-zero-rpi-clone-In4_Cu.g4",
+        "tau-zero-rpi-clone-In4_Cu.g4 (0, 2, 1)"
+      ],
+      [
+        "tau-zero-rpi-clone-In7_Cu.g7",
+        "tau-zero-rpi-clone-In7_Cu.g7 (6, 16, 23)"
+      ],
+      [
+        "tau-zero-rpi-clone-In3_Cu.g3",
+        "tau-zero-rpi-clone-In3_Cu.g3 (4, 18, 13)"
+      ],
+      [
+        "tau-zero-rpi-clone-F_Cu.gtl",
+        "tau-zero-rpi-clone-F_Cu.gtl (4, 6, 18)"
+      ],
+      [
+        "tau-zero-rpi-clone-In2_Cu.g2",
+        "tau-zero-rpi-clone-In2_Cu.g2 (3, 37, 10)"
+      ],
+      [
+        "tau-zero-rpi-clone-In6_Cu.g6",
+        "tau-zero-rpi-clone-In6_Cu.g6 (6, 18, 26)"
+      ],
+      [
+        "tau-zero-rpi-clone-B_Cu.gbl",
+        "tau-zero-rpi-clone-B_Cu.gbl (7, 22, 21)"
+      ]
+    ],
+    "limits": "：\nDanger\nWarning\nGood\n0.1mm\n0.15mm",
+    "type": true
+  }
+}
