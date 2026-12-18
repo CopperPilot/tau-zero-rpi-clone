@@ -1,5 +1,7 @@
 # Tau Zero: a 65 × 30 mm quad-core SBC with 32-bit LPDDR4, routed by CopperPilot
 
+**Current HDI review.** [Placement and stack experiments](docs/compact-radio/HDI.md) supersede the earlier spacing counts.
+
 **Engineering hold.** Open the [current KiCad 10 project](hardware/tau-zero-rpi-clone.kicad_pro) with its [local libraries](hardware/). The files under `fab/` belong to the [historical design](https://github.com/CopperPilot/tau-zero-rpi-clone/tree/a1e55ef4dfc4a1b7d664b38bb2c01ec2f909c97d/hardware). Do not order them against this revision.
 
 **Preliminary factory-tool review.** See the [JLCDFM results](docs/compact-radio/JLCDFM.md) for the corrected CPL origin, rotation trial and remaining CAM questions. The earlier outline-relative CPL is superseded.
