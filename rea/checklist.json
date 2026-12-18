@@ -1,0 +1,471 @@
+[
+  {
+    "id": "01.01",
+    "title": "Freeze one candidate",
+    "criteria": "Record Git revisions, KiCad and REA versions, library hashes, rules, stack, firmware target and supplier process. Hash every input and output. Invalidate affected reviews after any change.",
+    "evidence": "Signed manifest and change history",
+    "stage": "design"
+  },
+  {
+    "id": "01.02",
+    "title": "Define operating envelope",
+    "criteria": "Set numeric limits for input and cable drop, peripherals, CPU/GPU load, memory speed, ambient, enclosure, airflow, radio channels, firmware and lifetime. Define minimum boot and sustained performance before simulating.",
+    "evidence": "Requirements with source and test method",
+    "stage": "design"
+  },
+  {
+    "id": "01.03",
+    "title": "Resolve specification conflicts",
+    "criteria": "Reconcile historical six-layer text with ten-layer copper, H616 with H618 references, external 1 GB LPDDR4, 2.4 GHz radio, top-only assembly and 65 × 30 mm outline. Verify connector functions and advertised compatibility.",
+    "evidence": "Controlled spec and exception list",
+    "stage": "design"
+  },
+  {
+    "id": "01.04",
+    "title": "Classify findings",
+    "criteria": "Give each issue a location, owner, root cause, source and disposition. Separate confirmed defects, binding requirements, heuristics and missing evidence. Fix actual violations. Document why an inapplicable check cannot affect this build.",
+    "evidence": "No unresolved safety, function, reliability or manufacturing issue",
+    "stage": "design"
+  },
+  {
+    "id": "01.05",
+    "title": "Run KiCad independently",
+    "criteria": "Repeat all-sheet ERC, schematic parity, saved-board and fresh-refill DRC at all severities. Require zero errors, warnings, opens and stale exclusions. Audit disabled checks, custom rules and orphan copper. Compare filled connectivity.",
+    "evidence": "Four reports and settings diff",
+    "stage": "design"
+  },
+  {
+    "id": "01.06",
+    "title": "Run both REA paths",
+    "criteria": "Run board.prototype, board.critical and fab.package on identical inputs. Review all errors, warnings, skipped checks and missing outputs. Keep production criteria independent. A package pass alone cannot release a board.",
+    "evidence": "Fingerprint-bound reports and risk register",
+    "stage": "design"
+  },
+  {
+    "id": "02.01",
+    "title": "Lock primary sources",
+    "criteria": "For every MPN and suffix attach the manufacturer's datasheet revision, package drawing, land pattern, errata and relevant application notes. Check conflicting distributor metadata against the manufacturer. Require a documented resolution for each discrepancy.",
+    "evidence": "Parts tab with page and revision per line",
+    "stage": "design"
+  },
+  {
+    "id": "02.02",
+    "title": "Audit every symbol",
+    "criteria": "Compare every unit and pin number, BGA coordinate, pin name, electrical type, active polarity and voltage domain with the primary pin table. Include hidden supplies, duplicates, exposed pads, reserved, NC and DNU pins. Resolve every difference explicitly.",
+    "evidence": "Independent pin table and signed comparison",
+    "stage": "design"
+  },
+  {
+    "id": "02.03",
+    "title": "Audit every land pattern",
+    "criteria": "Verify pitch, pad centers, sizes, shape, thermal pad, pin numbering, absent balls, drills, plating, slots and tolerances. Check top versus bottom view, local origin, fab, courtyard, mask and paste against the exact package.",
+    "evidence": "Dimensioned overlay and tolerance stack per footprint variant",
+    "stage": "design"
+  },
+  {
+    "id": "02.04",
+    "title": "Check actual connectivity",
+    "criteria": "Trace each schematic pin to its board pad and intended peer. Validate bus order, connector pin tables, net ties, repeated grounds, allowed swaps, reference supplies, mandatory pulls, test pins and no-connect instructions. Inspect all one-node nets.",
+    "evidence": "Pin audit plus schematic-to-board netlist diff",
+    "stage": "design"
+  },
+  {
+    "id": "02.05",
+    "title": "Verify loaded components",
+    "criteria": "Check every installed value, voltage, power, tolerance, temperature coefficient and package. Include MLCC bias and aging, tantalum surge, inductor saturation and DCR, resistor pulse ratings and protection capacitance. Recheck both footprint variants of C106224.",
+    "evidence": "Worst-case derating table and BOM reconciliation",
+    "stage": "design"
+  },
+  {
+    "id": "02.06",
+    "title": "Prove polarity and orientation",
+    "criteria": "Map datasheet pin 1 to symbol, physical pad, top-view mark, reel orientation, CPL angle and supplier preview. Check every placement. Record symmetric exceptions with evidence. Compare all allowed rotations by numbered pads.",
+    "evidence": "201 signed placement checks with supplier screenshots",
+    "stage": "design"
+  },
+  {
+    "id": "02.07",
+    "title": "Inspect directional exceptions",
+    "criteria": "Verify D1 and D2 cathodes and current paths, D17 CEC polarity, CP26 positive end, Q2/Q4/Q5 body diodes, each ED clamp channel and return, FL1 ports, ANT1 feed, crystal cases and IC thermal pads. Treat bidirectionality separately from pad numbering.",
+    "evidence": "Annotated assembly drawing and independent review",
+    "stage": "design"
+  },
+  {
+    "id": "02.08",
+    "title": "Verify special items",
+    "criteria": "Confirm TP1 is accessible and intentionally unassembled. Verify H1–H4 hole diameter, plating, screw-head clearance, ground isolation and keepouts. Reconcile all non-BOM footprints, fiducials and tooling holes.",
+    "evidence": "Explicit non-placement list",
+    "stage": "design"
+  },
+  {
+    "id": "03.01",
+    "title": "Trace every supply and return",
+    "criteria": "Enumerate every source, regulator, enable, feedback network, switch, link, load pin, local capacitor and ground path. Trace actual copper through filled planes and vias. Require a valid source and return in every intended state.",
+    "evidence": "Per-pin rail ledger and power tree",
+    "stage": "design"
+  },
+  {
+    "id": "03.02",
+    "title": "Check input and protection",
+    "criteria": "Trace TYPEC1 VBUS through U6 to +5V and CP26. Calculate fuse setpoint tolerance around 2.5 A, UV/OV thresholds, current ramp, inrush, SOA, retry, reverse current and short response. Check legal draw for each source advertisement and cable.",
+    "evidence": "Source-current budget and fault waveforms",
+    "stage": "design"
+  },
+  {
+    "id": "03.03",
+    "title": "Check conversion paths",
+    "criteria": "Verify U2 defaults, LP1 system, LP2 CPU, LP3 DRAM, U2 LDOs, U3/L2 +3V3, and RD6 to VDD18_LPDDR. Distinguish +3V3 from +3V3_VCC_IO. Check feedback values, ripple, stability and start into biased loads.",
+    "evidence": "Min/nominal/max regulator analysis and pin limits",
+    "stage": "design"
+  },
+  {
+    "id": "03.04",
+    "title": "Budget simultaneous loads",
+    "criteria": "Model CPU, GPU, DDR, WLAN transmit, Bluetooth, TF1 writes, HDMI, host USB, GPIO and FPC draw together. Include efficiencies, peaks and tolerances. Validate declared external power limits and ensure no normal case trips protection.",
+    "evidence": "Source and branch current margins per scenario",
+    "stage": "design"
+  },
+  {
+    "id": "03.05",
+    "title": "Simulate startup and faults",
+    "criteria": "Use LTspice, ngspice or equivalent with model provenance. Sweep cable impedance, input ramp, source current limit, load steps, brownout, unplug, rapid restart, output shorts and recovery. Include GPIO, USB, HDMI and FPC backfeed while unpowered.",
+    "evidence": "Reproducible decks, corner waveforms and per-pin absolute-limit checks",
+    "stage": "design"
+  },
+  {
+    "id": "03.06",
+    "title": "Extract DC losses",
+    "criteria": "Solve current density, IR drop and ground rise from input to the farthest actual load pins. Include connector contacts, vias, necks, thermal reliefs, copper thickness and temperature. Check fault energy before shutdown.",
+    "evidence": "Voltage and current-density maps with worst paths",
+    "stage": "design"
+  },
+  {
+    "id": "03.07",
+    "title": "Validate PDN and decoupling",
+    "criteria": "Resolve all 49 screens individually. Check loop area, power and ground vias, plane spreading, effective C, ESR and ESL. Allocate rail ripple budget, derive target impedance from allowed transient voltage and load step, sweep frequency and correlate with time-domain droop.",
+    "evidence": "Per-rail impedance plots, antiresonances and worst-pin droop",
+    "stage": "design"
+  },
+  {
+    "id": "03.08",
+    "title": "Check protection coordination",
+    "criteria": "Verify exposed ports have correctly rated ESD paths, appropriate standoff and clamp levels, short ground returns and safe discharge paths that avoid U1 and the antenna. Review latch-up, connector hot-plug and unpowered injection.",
+    "evidence": "Protection map and fault matrix",
+    "stage": "design"
+  },
+  {
+    "id": "04.01",
+    "title": "Prove cold-start dependency chain",
+    "criteria": "Build a timed diagram from input, U6 and +5V through U2 PWRON, default rails and power-good to AP_RESET_N, clocks, strap sample and BootROM. Check earliest and latest events, ramp and discharge limits without relying on software before boot.",
+    "evidence": "Timing table with min/max requirements and positive slack",
+    "stage": "design"
+  },
+  {
+    "id": "04.02",
+    "title": "Audit reset and straps",
+    "criteria": "Check U2.13 through RS1 to U1.A16 including RS7 and CS3. Verify U1.B17 FEL, RS9 and TP1. Enumerate all other strap pins from the H616 guide. Compute thresholds and setup/hold with pull tolerances, leakage, attached peripherals and unfinished rails.",
+    "evidence": "Truth table for default boot, recovery, warm reset and brownout",
+    "stage": "design"
+  },
+  {
+    "id": "04.03",
+    "title": "Validate clock startup",
+    "criteria": "Check XS1 24 MHz, Y2 37.4 MHz and AP_CK32KO functions, supply dependencies, enabled state, load including parasitics, ESR, startup margin, drive, accuracy and settling before use. Verify RTC and sleep-clock behavior.",
+    "evidence": "Clock budget and startup timing",
+    "stage": "design"
+  },
+  {
+    "id": "04.04",
+    "title": "Validate boot media",
+    "criteria": "Check H616 boot order and pin mux, TF1 card detect, pull-ups and IO voltage, U61 SPI0 voltage, CS, WP/HOLD, flash mode and image offsets. Plan blank, corrupt, missing and populated media cases.",
+    "evidence": "Boot selection matrix and reproducible image hashes",
+    "stage": "design"
+  },
+  {
+    "id": "04.05",
+    "title": "Verify memory organization",
+    "criteria": "Independently map U1 to every UD1 H9HCNNN8KUMLHR-NME ball. Verify two x16 channels, capacity, rank, DQ/DQS byte association, DM, CA, CK, CKE, CS, reset, ZQ, ODT, reference rails and restricted ball treatment.",
+    "evidence": "Ball-level map and exact controller configuration",
+    "stage": "design"
+  },
+  {
+    "id": "04.06",
+    "title": "Sequence LPDDR4",
+    "criteria": "Verify VDD1, VDD2 and VDDQ assignments, ramp ordering, reset/CKE timing, initial clock and waits, mode register writes, ZQ calibration, command training, write leveling, read/write training and transition to operating rate.",
+    "evidence": "Part-specific timing ledger and bootloader register trace plan",
+    "stage": "design"
+  },
+  {
+    "id": "04.07",
+    "title": "Prove a recovery path",
+    "criteria": "Build board-specific SPL, bootloader and device tree. Establish a controller-supported conservative starting rate and documented fallback. Confirm UART, FEL over USB0, probe access and the ability to repair flash without working DRAM.",
+    "evidence": "Build manifest, accessible pads and recovery procedure",
+    "stage": "design"
+  },
+  {
+    "id": "05.01",
+    "title": "Lock an orderable stack",
+    "criteria": "Obtain exact JLCPCB stack ID, finished thickness, foil and plated copper, dielectric gaps, Dk/Df, tolerances and impedance service. Reconcile all nine gaps. Compare JLCH101611N1-1078D to the saved model. Recalculate electrical targets after any change.",
+    "evidence": "Supplier stack drawing and matching KiCad/REA configuration",
+    "stage": "design"
+  },
+  {
+    "id": "05.02",
+    "title": "Check reference continuity",
+    "criteria": "Inspect each signal against actual adjacent filled copper. Identify voids, plane splits, power-reference transitions and return stitching. Check BGA exits, 22 tight trace-to-ball locations, layer changes, coupled pitch, neckdowns and local tuning.",
+    "evidence": "Layer overlays and per-net before/after metrics",
+    "stage": "design"
+  },
+  {
+    "id": "05.03",
+    "title": "Analyze DDR channel",
+    "criteria": "Extract every controller-to-ball path including vias and package uncertainty. Check impedance, group skew, stubs, coupling, crosstalk, return paths, termination and eye margin. Reconcile H616 2W/4W guidance and 50/100 ohm goals. Label AM62x comparisons as heuristics.",
+    "evidence": "Six read/write/CA setup and hold budgets across corners",
+    "stage": "design"
+  },
+  {
+    "id": "05.04",
+    "title": "Validate USB0 through USB3",
+    "criteria": "Evaluate 90 ohm routing, differential and common-mode loss, stubs, skew, coupling, via transitions and references through protection and connectors. Test both Type-C orientations. Resolve USB1 impedance uncertainty and USB2/3 FPC branches.",
+    "evidence": "Four channel reports and worst-case eye or bounded sensitivity",
+    "stage": "design"
+  },
+  {
+    "id": "05.05",
+    "title": "Verify Type-C behavior",
+    "criteria": "Check TYPEC1 sink CC resistors, USB0 recovery and ESD. Trace TYPEC2 CC1/CC2 through U7, HOST_ID, Q2 and U4. Verify current advertisement, nominal 0.83 A limit, orientation, detach, discharge, empty marked cable and reverse-power cases.",
+    "evidence": "Attach-state truth table and timing waveforms",
+    "stage": "design"
+  },
+  {
+    "id": "05.06",
+    "title": "Verify HDMI",
+    "criteria": "Check TMDS ordering and polarity through ED20–27, skew and return loss at intended modes. Verify U5 HDMI_5V, HPD, DDC translation Q4/Q5, CEC D17 and power-off isolation.",
+    "evidence": "Connector pin map, channel and logic-level analysis",
+    "stage": "design"
+  },
+  {
+    "id": "05.07",
+    "title": "Verify Ethernet and expansion",
+    "criteria": "Trace both EPHY pairs including ED16 TXN branch through J1 to the intended external magnetics. Verify polarity, terminations and return. Check LINEOUT, TV_OUT, LRADC, IR, PWRON and FPC cable orientation and downstream loading.",
+    "evidence": "End-to-end companion pinout and channel models",
+    "stage": "design"
+  },
+  {
+    "id": "05.08",
+    "title": "Verify lower-speed buses",
+    "criteria": "Check TF1 and WLAN SDIO timing and pull networks, boot SPI, UART, PCM, I²C rise times, PMIC interrupts and GPIO default states. Verify every DP40 pin, voltage tolerance, pin mux and simultaneous peripheral conflicts.",
+    "evidence": "Pin-by-pin compatibility and timing matrix",
+    "stage": "design"
+  },
+  {
+    "id": "05.09",
+    "title": "Control model uncertainty",
+    "criteria": "Record vendor, measured or assumed parameters. Sweep driver strength, ODT, package delay, via parasitics, stack tolerances, loads, voltage and temperature. Identify which unknown flips the result. Escalate any credible damaging or non-booting corner.",
+    "evidence": "Worst-case slack, uncertainty ranges and residual-risk decision",
+    "stage": "design"
+  },
+  {
+    "id": "06.01",
+    "title": "Build a heat-source model",
+    "criteria": "Use the electrical load cases to assign dissipation to U1, UD1, U2–U6, U60, inductors, switches, ports and copper. Include switching, conduction and conversion losses. Reconcile input power against heat and exported power.",
+    "evidence": "Energy balance by device for idle, typical and peak loads",
+    "stage": "design"
+  },
+  {
+    "id": "06.02",
+    "title": "Simulate thermal corners",
+    "criteria": "Solve steady and transient board temperatures in free air and intended enclosure with realistic copper, via conduction, package thermal paths, airflow, orientation, ambient extremes and optional heatsink. Include CPU/GPU plus RAM, RF transmit and USB load.",
+    "evidence": "Temperature maps, junction estimates and time to throttle",
+    "stage": "design"
+  },
+  {
+    "id": "06.03",
+    "title": "Check thermal margins",
+    "criteria": "Compare junction, capacitor, inductor, connector, laminate and accessible surface temperatures to applicable limits with uncertainty. Repeat DC losses at hot resistance. Require declared performance without unsafe temperatures or unexplained throttling.",
+    "evidence": "Worst-case margin per component and thermocouple plan",
+    "stage": "design"
+  },
+  {
+    "id": "06.04",
+    "title": "Check radio reference circuit",
+    "criteria": "Verify U60 CYW43438 package, power filtering, regulator configuration, WL_REG_ON, BT_ENABLE, wake lines, SDIO, UART, clock and firmware calibration data. Compare FL1, L3/L4, FB1 and matching components to the exact radio design.",
+    "evidence": "Reference-circuit comparison and radio startup timeline",
+    "stage": "design"
+  },
+  {
+    "id": "06.05",
+    "title": "Model the antenna installation",
+    "criteria": "Compare ANT1 2450AT07A0100001T placement, feed orientation, ground, keepout on every layer and board-edge geometry to the manufacturer's layout. Include connector shells, screws, enclosure, header, cables and nearby metal.",
+    "evidence": "Dimensioned RF overlay and 3D model",
+    "stage": "design"
+  },
+  {
+    "id": "06.06",
+    "title": "Simulate RF performance",
+    "criteria": "Extract the U60 RF network through FL1, R10 and ANT_FEED. Model matching losses, impedance, return loss, bandwidth, radiation efficiency, gain and patterns across supported 2.4 GHz channels. Sweep component and enclosure tolerances.",
+    "evidence": "Predefined link budget, channel margins, S-parameters and radiation plots",
+    "stage": "design"
+  },
+  {
+    "id": "06.07",
+    "title": "Check interference and test access",
+    "criteria": "Assess Wi-Fi/Bluetooth coexistence, clocks, DDR, switcher harmonics, USB and HDMI interference. Verify an accessible VNA calibration and matching plan that avoids permanent RF stubs. Reserve tuning options.",
+    "evidence": "Desense risk matrix, test fixture and regulatory plan",
+    "stage": "design"
+  },
+  {
+    "id": "07.01",
+    "title": "Reconcile factory reports",
+    "criteria": "Run JLCDFM PCB and SMT on the exact release archive and placements in a fresh project. Inspect all categories including blank labels and truncated lists. Obtain full findings or equivalent CAM review. Recheck every revised file.",
+    "evidence": "DFM tab, screenshots, rules, project revision and dispositions",
+    "stage": "design"
+  },
+  {
+    "id": "07.02",
+    "title": "Resolve drill classification",
+    "criteria": "Match Excellon file functions and coordinates to tooling, plated through and L1–L2 blind holes. Confirm NPTH remains unplated and all 307 laser holes stop on L2. Check slots, annuli, finished holes and aspect ratios.",
+    "evidence": "Reviewed drill map, span counts and CAM confirmation",
+    "stage": "design"
+  },
+  {
+    "id": "07.03",
+    "title": "Verify via-in-pad construction",
+    "criteria": "Resolve the 0.15 drill with 0.25 via copper against filled-via guidance. Review 301 flagged locations and 35 host-supported cases, partial overlaps, all layers, drill registration, mask, fill, cap, planarity and solder wicking. Check laser fill separately.",
+    "evidence": "Per-location land analysis and supplier process evidence",
+    "stage": "design"
+  },
+  {
+    "id": "07.04",
+    "title": "Verify etched copper",
+    "criteria": "Audit actual widths and gaps, annular rings, hole-to-track and hole-to-hole distances, acid traps, slivers, edge distance and copper balance against selected HDI limits. Explain discrepancies with generic DFM presets.",
+    "evidence": "Minimum-distance report on production plots and CAM review",
+    "stage": "design"
+  },
+  {
+    "id": "07.05",
+    "title": "Check solderability",
+    "criteria": "Inspect U1 lead overlap reported at 0.64, UD1 and U60 ball lands, edge pins, thermal pads, exposed copper, mask webs and registration. Validate paste aperture release, area ratios, stencil thickness, paste reduction and thermal pad voiding.",
+    "evidence": "Mask/paste overlays, assembly process and inspection limits",
+    "stage": "design"
+  },
+  {
+    "id": "07.06",
+    "title": "Close assembly spacing",
+    "criteria": "Resolve D1 to DP40 at 0.15 mm without moving copper too close to the edge. Recheck CD7 near UD1, all 38 local recommendations, 41 unclassified footprints, inflated-body collisions and component-edge flags using package tolerances.",
+    "evidence": "Pair-by-pair clearance and assembly access report",
+    "stage": "design"
+  },
+  {
+    "id": "07.07",
+    "title": "Check mechanics",
+    "criteria": "Verify 65 × 30 mm, mounting holes, radii, top-only fit, height, connector mating, cable bend, microSD removal, FPC latch, shell overhang, screw and enclosure tolerances. Recheck underside solder joints and header tails.",
+    "evidence": "STEP interference and dimensioned fit review",
+    "stage": "design"
+  },
+  {
+    "id": "07.08",
+    "title": "Plan panel and assembly process",
+    "criteria": "Agree rails, tooling, fiducials, panel dimensions, routed tabs, stress and depanelization clearance with JLCPCB. Verify SMT, through-hole DP40 insertion and solder process, reflow compatibility, moisture controls and factory assembly of every part.",
+    "evidence": "Factory panel drawing, process sequence and no manual-fit surprises",
+    "stage": "design"
+  },
+  {
+    "id": "07.09",
+    "title": "Plan inspection and test",
+    "criteria": "Define SPI, AOI, BGA X-ray, solder coverage and void acceptance, electrical net test, suspect-joint review and rework access. Verify safe fixture contact with rails, reset, serial, FEL, GND and critical signals.",
+    "evidence": "Factory inspection list, probe map and test limits",
+    "stage": "design"
+  },
+  {
+    "id": "08.01",
+    "title": "Reconcile BOM and sourcing",
+    "criteria": "Compare all fitted and omitted references, quantities, suffixes, package, ratings and lifecycle. Recheck 73 BOM rows aggregated to 72 codes including C106224. Refresh JLCPCB and LCSC availability including attrition. Revalidate any alternate.",
+    "evidence": "Dated stock and price evidence, no unapproved substitutions",
+    "stage": "design"
+  },
+  {
+    "id": "08.02",
+    "title": "Verify CPL and factory preview",
+    "criteria": "Re-export from the candidate. Compare every XY, side and rotation against absolute Gerber origin, not an older offset. Check 201 unique placements and correct BOM assignment. Inspect numbered-pin overlays for all directional parts.",
+    "evidence": "Supplier preview and signed reference-by-reference CPL diff",
+    "stage": "design"
+  },
+  {
+    "id": "08.03",
+    "title": "Verify fabrication archive",
+    "criteria": "Regenerate plots from a clean checkout, compare saved and refilled results, inspect all 17 plots and three drill files including units, polarity, paste, mask, board profile and plated slots. Compare extracted connectivity with source netlist.",
+    "evidence": "Independent CAM viewer review, normalized plot comparison and hashes",
+    "stage": "design"
+  },
+  {
+    "id": "08.04",
+    "title": "Package only the verified revision",
+    "criteria": "Bundle correct Gerbers, drills, stack and impedance notes, fabrication drawing, assembly drawings, BOM, CPL and test instructions. Exclude historical fab files and unapproved experiments. Re-open the exact ZIP and compare checksums.",
+    "evidence": "Immutable release archive and human-readable manifest",
+    "stage": "design"
+  },
+  {
+    "id": "08.05",
+    "title": "Confirm cost and order settings",
+    "criteria": "Reconcile board quantity, panel yield, layers, HDI cycles, via construction, finish, impedance, components, attrition, tooling, stencil, setup, inspection, freight, tax and lead time. Keep estimates and supplier quote separate.",
+    "evidence": "Itemized supplier quote for the exact package and budget approval",
+    "stage": "design"
+  },
+  {
+    "id": "08.06",
+    "title": "Prepare prototype bring-up",
+    "criteria": "Plan inspections before power, resistance checks, current-limited ramp, shutdown thresholds, rail probes, clock/reset capture, serial and FEL, memory tests, interface fixtures, thermal and RF measurements. Assign stop conditions and owners.",
+    "evidence": "Bench procedure, equipment, log template and recovery image",
+    "stage": "design"
+  },
+  {
+    "id": "08.07",
+    "title": "Authorize the prototype",
+    "criteria": "Require all pre-fabrication items closed, complete manufacturing evidence, a passing prototype gate and explicit approval of any residual prototype-only uncertainty. No unresolved functional, safety or fabrication defect. Recheck any supplier CAM change.",
+    "evidence": "Named reviewer and user approval against archive hash",
+    "stage": "approval"
+  },
+  {
+    "id": "09.01",
+    "title": "Inspect first articles",
+    "criteria": "Compare delivered stack, drill construction, dimensions, panel damage, polarity, component identity, AOI and BGA X-ray with the approved package. Check isolation and resistance before power.",
+    "evidence": "Incoming inspection and serialized sample records",
+    "stage": "physical"
+  },
+  {
+    "id": "09.02",
+    "title": "Measure startup and faults",
+    "criteria": "Capture actual inrush, rails, sequencer, reset, straps, clocks and brownout recovery over temperature and source corners. Exercise current limits, backfeed and recovery under controlled conditions.",
+    "evidence": "Scope captures compared to simulations",
+    "stage": "physical"
+  },
+  {
+    "id": "09.03",
+    "title": "Exercise boot and DRAM",
+    "criteria": "Run repeated cold, warm and failed boots, verify flash, TF1, FEL and training logs, then full-address and sustained memory stress at approved rates, temperatures and supply corners.",
+    "evidence": "Boot statistics, error logs and timing margin",
+    "stage": "physical"
+  },
+  {
+    "id": "09.04",
+    "title": "Validate interfaces and power",
+    "criteria": "Check all Type-C orientations and roles, USB eyes, HDMI display modes, Ethernet, FPC, GPIO, storage, audio and sleep/wake. Compare measured PDN noise, droop and peripheral power against budgets.",
+    "evidence": "Functional matrix and SI/PI evidence",
+    "stage": "physical"
+  },
+  {
+    "id": "09.05",
+    "title": "Correlate thermal and RF",
+    "criteria": "Measure hot spots, sustained throughput and throttling in the enclosure. Tune and measure antenna match, radiated efficiency, sensitivity, range and coexistence. Complete required EMC, ESD and radio qualification for target markets.",
+    "evidence": "Bench correlation, field tests and compliance records",
+    "stage": "physical"
+  },
+  {
+    "id": "09.06",
+    "title": "Authorize production separately",
+    "criteria": "Require complete production REA evidence, positive worst-case electrical margins, repeatable yield, closure of prototype failures, manufacturing control plan and approval of the final revision.",
+    "evidence": "Production signoff linked to test records",
+    "stage": "physical"
+  }
+]

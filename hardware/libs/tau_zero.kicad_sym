@@ -4914,7 +4914,7 @@
       (pin passive line
 (at -20.32 17.78 0)
 (length 5.08)
-        (name "~{CS0_A}"
+        (name "CS0_A"
           (effects
 (font (size 1.0 1.0))
           )
@@ -5442,7 +5442,7 @@
       (pin passive line
 (at -20.32 17.78 0)
 (length 5.08)
-        (name "~{CS0_B}"
+        (name "CS0_B"
           (effects
 (font (size 1.0 1.0))
           )

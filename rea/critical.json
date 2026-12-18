@@ -1,4 +1,5 @@
 {
+  "checklist_sha256": "50c42f58b5c2cb447d96949132a8412bb22a43a35f76f6ff6bdd93e9a8761e61",
   "jlc_hdi": {"stack": "JLCH10161HN1-1078", "front_bgas": {"U1": 284, "UD1": 200, "U60": 63}},
   "ddr_rules": "ti-am62x",
   "groups": [

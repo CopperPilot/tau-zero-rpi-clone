@@ -27,6 +27,9 @@ def main():
             report = project / f"{key}.json"
             subprocess.run(["kicad-cli", *args, "--severity-all", "--format", "json",
                             "-o", report, project / f"{NAME}.kicad_{ext}"], check=True)
+            out = ROOT / "build/rea/kicad"
+            out.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(report, out / report.name)
             data = json.loads(report.read_text())
             findings = list(data["ignored_checks"])
             if key == "erc":

@@ -1,0 +1,106 @@
+	Statistics	Operation
+Routing layer analysis
+Sharp trace corner	0,  2,  0
+Details
+
+BGA pad	0,  50,  0
+Details
+
+Via placed within a pad	0,  50,  0
+Details
+
+Trace to board edge	0,  0,  0
+Details
+
+Trace spacing	30,  120,  110
+Details
+
+Trace spacing	0,  0,  0
+Details
+
+	0,  158,  1
+Details
+
+Unconnected trace end	0,  0,  0
+Details
+
+Trace width	430,  3,  21
+Details
+
+Fiducial	0,  0,  0
+Details
+
+Pad to board edge	0,  0,  88
+Details
+
+	348,  81,  38
+Details
+
+Pad spacing	43,  391,  66
+Details
+
+	0,  200,  0
+Details
+
+Plated through-hole to trace clearance	0,  453,  10
+Details
+
+Annular ring	0,  0,  10
+Details
+
+tht to smd	51,  2,  7
+Details
+
+Via to pad	2,  0,  48
+Details
+Soldermask layer analysis
+Soldermask bridge	8,  19,  23
+Details
+
+Solder mask opening exposing trace	1,  53,  6
+Details
+
+Soldermask opening with multiple segments	0,  0,  0
+Details
+
+Negative soldermask expansion	0,  46,  0
+Details
+Silkscreen layer analysis
+Silkscreen to pad	50,  2,  0
+Details
+
+Silkscreen to hole	53,  0,  2
+Details
+
+Silkscreen line width	0,  50,  0
+Details
+Drill layer analysis
+Unconnected via	0,  0,  0
+Details
+
+Missing plated through-hole	0,  0,  0
+Details
+
+Unconnected via	0,  0,  0
+Details
+
+Plated through-hole spacing	0,  0,  23
+Details
+
+Pth without pad	0,  20,  0
+Details
+
+Short slot detection	0,  10,  0
+Details
+
+Slot width check	0,  12,  0
+Details
+
+Via to PTH spacing	0,  0,  0
+Details
+
+Via without pad	0,  0,  0
+Details
+
+Unconnected via	0,  0,  0
+Details
