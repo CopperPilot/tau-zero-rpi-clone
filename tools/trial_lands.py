@@ -1,5 +1,6 @@
 """Create an isolated KiCad 10 trial. Run with system Python and a new output path."""
 import csv
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -17,7 +18,11 @@ if variant not in {"E", "led", "F", "G", "H", "I", "J", "K"}:
     raise ValueError("Expected E, led or F through N")
 root = Path(__file__).resolve().parents[1]
 out = Path(sys.argv[1]) / 'hardware'
-shutil.copytree(root/'hardware', out)
+source = Path(sys.argv[3]) if len(sys.argv)>3 else root
+pcb, = (source/"hardware").glob("*.kicad_pcb")
+if hashlib.sha256(pcb.read_bytes()).hexdigest() != "ba6390f2de145ff3a421e2e5116a2fa52cd299a67dbeaa59396c703e905f2182":
+    raise ValueError("Trial requires D. Extract git archive 48ea282 hardware and provide its parent as argument 3.")
+shutil.copytree(source/'hardware', out,ignore=shutil.ignore_patterns("*.lck","*.kicad_prl"))
 with (root/'docs/compact-radio/checks/v230/pads.csv').open() as stream:
     codes = {row['ref']: row['code'] for row in csv.DictReader(stream)}
 
