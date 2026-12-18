@@ -1,0 +1,4 @@
+db3aef7a4a286b0a4697e7a42e8c182bf53fcb5709e5f7ea153c961704e389eb  hardware/tau-zero-rpi-clone.kicad_pcb
+b1f1d260b5af933caa5a65186e952b9fbe6d96d4676f4de2a9293e71a7177f19  fab/tau-zero-rpi-clone-bom.csv
+0c64e5f2a71b384adb299ff45e19897de7040f27df37103fdd57dcccaa573a9b  fab/tau-zero-rpi-clone-cpl.csv
+d089c0c912d4acb53fda90e9fcc901d53df9a3ebef8d5e25bc986a4be827c540  Tau231G-review-only.zip
