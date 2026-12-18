@@ -924,5 +924,23 @@
         "min_ns": 2000
       }
     ]
+  },
+  "filled_reference": {
+    "layers": {
+      "F.Cu": "In1.Cu",
+      "In2.Cu": "In1.Cu",
+      "In3.Cu": "In4.Cu",
+      "In6.Cu": "In8.Cu",
+      "In7.Cu": "In8.Cu",
+      "B.Cu": "In8.Cu"
+    },
+    "net": "GND",
+    "extra_nets": [
+      "RF_LINE",
+      "WL_SDIO_CLK",
+      "AP_CK32KO"
+    ],
+    "via_exit_mm": 0.3,
+    "max_gap_mm": 0.5
   }
 }
