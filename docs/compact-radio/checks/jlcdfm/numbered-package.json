@@ -1,0 +1,42 @@
+{
+  "id": "fab.package",
+  "stage": "package",
+  "title": "Gerbers, drill, BOM and CPL exist and agree with the PCB",
+  "status": "PASS",
+  "findings": [],
+  "metrics": {
+    "assembled_by_side": {
+      "top": 201
+    },
+    "disallowed_placements": [],
+    "supplier_angles": {
+      "UD1": 0,
+      "ED20": 270,
+      "ED21": 270,
+      "ED22": 270,
+      "ED23": 270,
+      "ED24": 270,
+      "ED25": 270,
+      "ED26": 270,
+      "ED27": 270
+    },
+    "placement_errors": 0,
+    "overlapping_pad_pairs": 0,
+    "bom_lines": 73,
+    "placements": 201,
+    "gerber_files": 24,
+    "gerber_copper_layers_checked": 10,
+    "gerber_copper_layers_differ": 0,
+    "gerber_layers_checked": 17,
+    "drill_files_checked": 3,
+    "plot_mismatches": []
+  },
+  "evidence": [],
+  "seconds": 7.54,
+  "review_only": true,
+  "uploaded_sha256": {
+    "tau-pinmap.zip": "824eeef7c969e4a0fb35d1006d63b769afba0780996ac1bf7fd8625148980ba1",
+    "numbered-pads-review.csv": "a5c5d70423c2d017ef6d509cb39477506211e9365fce6c6f84c019be82f9da52",
+    "tau-zero-rpi-clone-bom.csv": "c49e712f4221528ab4c5ce7f1cdc4e091ce5d52a17fb98806b9ba7c32dcdf3e6"
+  }
+}
