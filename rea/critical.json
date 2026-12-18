@@ -948,7 +948,11 @@
       "AP_CK32KO"
     ],
     "via_exit_mm": 0.3,
-    "max_gap_mm": 0.5
+    "max_gap_mm": 0.5,
+    "local_pours": {
+      "coplanar_widths": 3,
+      "adjacent_mm": 0.1
+    }
   },
   "dc_drop": {
     "rails": {

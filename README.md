@@ -1,8 +1,10 @@
 # Tau Zero: a 65 × 30 mm quad-core SBC with 32-bit LPDDR4, routed by CopperPilot
 
+**[Selected D16 power copper, electrical margins and factory checks](docs/compact-radio/checks/v242/README.md)** · REA v242 · Fabrication and assembly hold
+
 **[Voltage at the load, copper losses and cable allowance](docs/compact-radio/checks/v240/README.md)** · REA v240 · Fabrication and assembly hold
 
-**[Selected E1 HDMI clock, reference coverage and factory checks](docs/compact-radio/checks/v239/README.md)** · REA v239 · Fabrication and assembly hold
+**[Previous E1 HDMI clock, reference coverage and factory checks](docs/compact-radio/checks/v239/README.md)** · REA v239 · Fabrication and assembly hold
 
 **[Power sequencing and the Wi-Fi startup conflict](docs/compact-radio/checks/v238/README.md)** · REA v238
 
