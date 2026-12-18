@@ -73,6 +73,12 @@ def profile(board, *, scale=1.0):
         },
     }
     loads[pg].update(pg_load)
+    if "Y3.4" in pins:
+        # Allocate 250 uA including output drive, inside the fixed U3 input scenario.
+        loads["+3V3"]["L2.2"] -= 0.00025
+        loads["+3V3"]["Y3.4"] = 0.00025
+        loads["GND"]["Y3.2"] = -0.00025
+        loads["GND"]["U3.2"] += 0.00025
     # Tie only explicitly paired supply contacts at the mating boundary.
     common = {
         host_in: [["TYPEC1.A4B9", "TYPEC1.B4A9"]],
@@ -130,6 +136,13 @@ def profile(board, *, scale=1.0):
             ("R40.1", "U60." + supply),
             ("U60." + ground, "R41.2"),
         )
+    if shared:
+        for name, dst, gnd, vmin in [
+            ("H616 PG", "U1.D7", "U1.J12", 2.97),
+            ("CYW IO", "U60.F6", "U60.G2", 1.71),
+            ("LPO", "Y3.4", "Y3.2", 1.62),
+        ]:
+            add(name, 1000 * (low - vmin), 0, ("R40.1", dst), (gnd, "R41.2"))
     # Provisional DC trace allocations. PMIC accuracy, transients, package
     # drop and RD6 resistance are additional terms.
     for name, src, ref, allow in [

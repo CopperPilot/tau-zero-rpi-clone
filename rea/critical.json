@@ -642,6 +642,71 @@
       ],
       "minimum_gap_mm": 0.2,
       "source": "Winbond W25Q128JV p69 \u00a710.3 WSON-P, E along local X"
+    },
+    "Y3": {
+      "lcsc": "C2901615",
+      "size_mm": [
+        2.05,
+        1.65
+      ],
+      "max_size_mm": [
+        2.15,
+        1.75
+      ],
+      "minimum_gap_mm": 0.2,
+      "source": "SCTF 1CKM dimensional table p3"
+    },
+    "RW9": {
+      "lcsc": "C106225",
+      "size_mm": [
+        0.6,
+        0.3
+      ],
+      "max_size_mm": [
+        0.63,
+        0.33
+      ],
+      "minimum_gap_mm": 0.2,
+      "source": "Yageo RC0201 component drawing"
+    },
+    "RW10": {
+      "lcsc": "C273283",
+      "size_mm": [
+        0.6,
+        0.3
+      ],
+      "max_size_mm": [
+        0.63,
+        0.33
+      ],
+      "minimum_gap_mm": 0.2,
+      "source": "Yageo RC0201 component drawing"
+    },
+    "RW6": {
+      "lcsc": "C106225",
+      "size_mm": [
+        0.6,
+        0.3
+      ],
+      "max_size_mm": [
+        0.63,
+        0.33
+      ],
+      "minimum_gap_mm": 0.2,
+      "source": "Yageo RC0201 component drawing"
+    },
+    "RS7": {
+      "lcsc": "C106225",
+      "size_mm": [
+        0.6,
+        0.3
+      ],
+      "max_size_mm": [
+        0.63,
+        0.33
+      ],
+      "minimum_gap_mm": 0.2,
+      "source": "Yageo RC0201 component drawing"
     }
   },
   "startup": {
@@ -665,17 +730,17 @@
       "U60.B7": "+3V3",
       "U2.15": "+1V8",
       "U1.D12": "+1V8",
-      "U1.D7": "+1V8",
+      "U1.D7": "+3V3",
       "U1.L14": "+1V8",
-      "U60.F6": "+1V8",
+      "U60.F6": "+3V3",
       "RD6.2": "+1V8",
-      "R5.1": "+1V8",
-      "R6.1": "+1V8",
-      "RW1.2": "+1V8",
-      "RW2.2": "+1V8",
-      "RW3.2": "+1V8",
-      "RW4.2": "+1V8",
-      "RW5.2": "+1V8",
+      "R5.1": "+3V3",
+      "R6.1": "+3V3",
+      "RW1.2": "+3V3",
+      "RW2.2": "+3V3",
+      "RW3.2": "+3V3",
+      "RW4.2": "+3V3",
+      "RW5.2": "+3V3",
       "U60.C6": "RF_CORE",
       "U60.D3": "RF_CORE",
       "U60.G4": "RF_CORE",
@@ -685,8 +750,7 @@
       "U1.A2": "WL_REG_ON",
       "U60.E6": "BT_ENABLE",
       "R18.1": "BT_ENABLE",
-      "U60.F5": "AP_CK32KO",
-      "U1.C8": "AP_CK32KO",
+      "U60.F5": "WL_LPO",
       "U1.L10": "+1V1_VCC_DRAM",
       "U2.4": "+1V1_VCC_DRAM",
       "UD1.A4": "+1V1_VCC_DRAM",
@@ -716,7 +780,17 @@
       "RS7.2": "Net-(U1C-~{RESET})",
       "CS3.1": "Net-(U1C-~{RESET})",
       "U1.B11": "/Allwinner H616 SoC Core, 24MHz Clock & SPI0 NOR Boot Flash/DXIN",
-      "XS1.1": "/Allwinner H616 SoC Core, 24MHz Clock & SPI0 NOR Boot Flash/DXIN"
+      "XS1.1": "/Allwinner H616 SoC Core, 24MHz Clock & SPI0 NOR Boot Flash/DXIN",
+      "C11.1": "+3V3",
+      "C12.1": "+3V3",
+      "Y3.4": "+3V3",
+      "Y3.1": "+3V3",
+      "Y3.2": "GND",
+      "RW9.2": "WL_LPO",
+      "RW10.1": "WL_LPO",
+      "RW10.2": "GND",
+      "U1.B2": "BT_REG_ON",
+      "R18.2": "BT_REG_ON"
     },
     "relations": [
       {
@@ -929,6 +1003,22 @@
         "after": "UD1.H2@first_mr",
         "source": "H9HCNNN8KUMLHR Rev 1.1 section 3.2.1.1",
         "min_ns": 2000
+      },
+      {
+        "id": "lpo-before-wl",
+        "role": "requirement",
+        "before": "Y3.4@full",
+        "after": "U60.G6@high",
+        "min_ns": 5000000,
+        "source": "Board policy. Allow SCTF p1 start-up interval after 3V3 reaches regulation, then verify clock at F5 before enabling the radio."
+      },
+      {
+        "id": "lpo-before-bt",
+        "role": "requirement",
+        "before": "Y3.4@full",
+        "after": "U60.E6@high",
+        "min_ns": 5000000,
+        "source": "Board policy. Allow SCTF p1 start-up interval after 3V3 reaches regulation, then verify clock at F5 before enabling the radio."
       }
     ]
   },
@@ -945,7 +1035,7 @@
     "extra_nets": [
       "RF_LINE",
       "WL_SDIO_CLK",
-      "AP_CK32KO"
+      "WL_LPO"
     ],
     "via_exit_mm": 0.3,
     "max_gap_mm": 0.5,
@@ -1053,11 +1143,14 @@
             "HDMI1.18": 0.05
           },
           "+3V3": {
-            "L2.2": -0.43,
+            "L2.2": -0.45025,
             "U60.B7": 0.2,
             "U60.F7": 0.12,
             "TF1.4": 0.1,
-            "U61.8": 0.01
+            "U61.8": 0.01,
+            "U1.D7": 0.01,
+            "U60.F6": 0.01,
+            "Y3.4": 0.00025
           },
           "+0V9_VDD_SYS": {
             "LP1.2": -1.1,
@@ -1147,7 +1240,7 @@
             "UD1.U12": 0.00375
           },
           "+1V8": {
-            "U2.15": -0.08,
+            "U2.15": -0.06,
             "RD6.2": 0.03,
             "U1.D11": 0.004285714285714286,
             "U1.D12": 0.004285714285714286,
@@ -1155,9 +1248,7 @@
             "U1.F18": 0.004285714285714286,
             "U1.H17": 0.004285714285714286,
             "U1.H20": 0.004285714285714286,
-            "U1.L14": 0.004285714285714286,
-            "U1.D7": 0.01,
-            "U60.F6": 0.01
+            "U1.L14": 0.004285714285714286
           },
           "+3V3_VCC_IO": {
             "U2.12": -0.06,
@@ -1171,8 +1262,8 @@
             "TYPEC1.A1B12": 1.86,
             "TYPEC2.A1B12": -0.5,
             "HDMI1.7": -0.05,
-            "U2.21": 2.64,
-            "U3.2": 0.07,
+            "U2.21": 2.62,
+            "U3.2": 0.09025,
             "U1.A1": -0.05350877192982456,
             "U1.A10": -0.05350877192982456,
             "U1.A18": -0.05350877192982456,
@@ -1303,7 +1394,8 @@
             "U60.L3": -0.023571428571428573,
             "U60.L4": -0.023571428571428573,
             "TF1.6": -0.1,
-            "U61.4": -0.01
+            "U61.4": -0.01,
+            "Y3.2": -0.00025
           }
         },
         "budgets": [
@@ -1379,6 +1471,51 @@
               ],
               "GND": [
                 "U60.G2",
+                "R41.2"
+              ]
+            }
+          },
+          {
+            "name": "H616 PG",
+            "available_mV": 237.8019801980198,
+            "fixed_mV": 0.0,
+            "path": {
+              "+3V3": [
+                "R40.1",
+                "U1.D7"
+              ],
+              "GND": [
+                "U1.J12",
+                "R41.2"
+              ]
+            }
+          },
+          {
+            "name": "CYW IO",
+            "available_mV": 1497.80198019802,
+            "fixed_mV": 0.0,
+            "path": {
+              "+3V3": [
+                "R40.1",
+                "U60.F6"
+              ],
+              "GND": [
+                "U60.G2",
+                "R41.2"
+              ]
+            }
+          },
+          {
+            "name": "LPO",
+            "available_mV": 1587.80198019802,
+            "fixed_mV": 0.0,
+            "path": {
+              "+3V3": [
+                "R40.1",
+                "Y3.4"
+              ],
+              "GND": [
+                "Y3.2",
                 "R41.2"
               ]
             }
@@ -2434,21 +2571,6 @@
             }
           },
           {
-            "name": "ALDO U1.D7",
-            "available_mV": 54.0,
-            "fixed_mV": 0.0,
-            "path": {
-              "+1V8": [
-                "U2.15",
-                "U1.D7"
-              ],
-              "GND": [
-                "U1.J12",
-                "U2.9"
-              ]
-            }
-          },
-          {
             "name": "ALDO U1.F18",
             "available_mV": 54.0,
             "fixed_mV": 0.0,
@@ -2663,5 +2785,74 @@
         ]
       }
     ]
+  },
+  "clock_paths": {
+    "WL_LPO": {
+      "source": "SCTF SX1M32.768KM10F30TNN 1CKM pp 1,3,5 and CYW43438 002-14796 Rev M Table 4",
+      "assumptions": "First year, monotone source, no overshoot, full load at receiver, 0.18 pF/mm plus 0.45 pF/via and 1 pF pads. Source drive under divider load and jitter need verification.",
+      "output": "Y3.3",
+      "receiver": "U60.F5",
+      "supplies": {
+        "Y3.1": "+3V3",
+        "Y3.4": "+3V3",
+        "Y3.2": "GND",
+        "U60.F6": "+3V3",
+        "U60.F7": "+3V3",
+        "U60.B7": "+3V3"
+      },
+      "ground": "GND",
+      "parts": {
+        "Y3": "C2901615",
+        "U60": "C2951523",
+        "RW9": "C106225",
+        "RW10": "C273283"
+      },
+      "divider": {
+        "series": "RW9",
+        "shunt": "RW10",
+        "series_ohm": 10000,
+        "shunt_ohm": 27000,
+        "tolerance": 0.01
+      },
+      "oscillator_Hz": 32768,
+      "target_Hz": 32768,
+      "error_ppm": {
+        "initial": 10,
+        "thermal": 30,
+        "age": 3
+      },
+      "max_error_ppm": 200,
+      "supply_V": [
+        3,
+        3.63
+      ],
+      "source_supply_V": [
+        1.62,
+        3.63
+      ],
+      "high_fraction": 0.9,
+      "low_fraction": 0.1,
+      "source_duty": [
+        0.45,
+        0.55
+      ],
+      "source_edge_ns": 25,
+      "source_load_pF": 15,
+      "receiver_min_ohm": 100000,
+      "receiver_max_pF": 5,
+      "parasitic_pF_per_mm": 0.18,
+      "parasitic_pF_per_via": 0.45,
+      "other_pF": 1,
+      "receiver_Vpp": [
+        0.2,
+        3.3
+      ],
+      "receiver_duty": [
+        0.3,
+        0.7
+      ],
+      "max_jitter_ppm": 10000,
+      "bounded_jitter_ppm": null
+    }
   }
 }

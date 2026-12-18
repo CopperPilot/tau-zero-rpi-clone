@@ -1,0 +1,52 @@
+{
+  "schema": "rea-hardware/gates/v1",
+  "workspace": "/tmp/tau-review-233-yWDkP6/A11actual",
+  "verdict": "PASS",
+  "generated_at": "2026-12-18T23:26:10Z",
+  "counts": {
+    "PASS": 1,
+    "WARN": 0,
+    "FAIL": 0,
+    "ERROR": 0,
+    "SKIP": 0
+  },
+  "results": [
+    {
+      "id": "fab.package",
+      "stage": "package",
+      "title": "Gerbers, drill, BOM and CPL exist and agree with the PCB",
+      "status": "PASS",
+      "findings": [],
+      "metrics": {
+        "assembled_by_side": {
+          "top": 204
+        },
+        "disallowed_placements": [],
+        "supplier_angles": {
+          "UD1": 0,
+          "ED20": 270,
+          "ED21": 270,
+          "ED22": 270,
+          "ED23": 270,
+          "ED24": 270,
+          "ED25": 270,
+          "ED26": 270,
+          "ED27": 270
+        },
+        "placement_errors": 0,
+        "overlapping_pad_pairs": 0,
+        "bom_lines": 76,
+        "placements": 204,
+        "gerber_files": 24,
+        "gerber_copper_layers_checked": 10,
+        "gerber_copper_layers_differ": 0,
+        "gerber_layers_checked": 17,
+        "drill_files_checked": 3,
+        "plot_mismatches": []
+      },
+      "evidence": [],
+      "seconds": 9.82
+    }
+  ],
+  "report_path": "/tmp/tau-review-233-yWDkP6/A11actual/build/rea/gates-fab.package.json"
+}

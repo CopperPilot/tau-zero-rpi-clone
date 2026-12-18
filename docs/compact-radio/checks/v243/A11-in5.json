@@ -1,0 +1,162 @@
+{
+  "DDR_CA0 In6.Cu": {
+    "rail_absent_mm": 0.551,
+    "both_absent_mm": 0.551
+  },
+  "DDR_CA0 In7.Cu": {
+    "rail_absent_mm": 0.826501,
+    "both_absent_mm": 0.826501
+  },
+  "DDR_CA1 In7.Cu": {
+    "rail_absent_mm": 0.551001,
+    "both_absent_mm": 0.551
+  },
+  "DDR_CA2 In6.Cu": {
+    "rail_absent_mm": 0.551,
+    "both_absent_mm": 0.551
+  },
+  "DDR_CA2 In7.Cu": {
+    "rail_absent_mm": 0.826501,
+    "both_absent_mm": 0.8265
+  },
+  "DDR_CA3 In6.Cu": {
+    "rail_absent_mm": 0.826501,
+    "both_absent_mm": 0.8265
+  },
+  "DDR_CA4 In7.Cu": {
+    "rail_absent_mm": 2.144787,
+    "both_absent_mm": 0.551
+  },
+  "DDR_CA5 In6.Cu": {
+    "rail_absent_mm": 0.551,
+    "both_absent_mm": 0.551
+  },
+  "DDR_CA5 In7.Cu": {
+    "rail_absent_mm": 2.204,
+    "both_absent_mm": 2.204
+  },
+  "DDR_CKE0 In6.Cu": {
+    "rail_absent_mm": 1.102,
+    "both_absent_mm": 1.102
+  },
+  "DDR_CKE0 In7.Cu": {
+    "rail_absent_mm": 1.1247,
+    "both_absent_mm": 1.1247
+  },
+  "DDR_CKE1 In6.Cu": {
+    "rail_absent_mm": 1.103837,
+    "both_absent_mm": 1.101998
+  },
+  "DDR_CKE1 In7.Cu": {
+    "rail_absent_mm": 0.573699,
+    "both_absent_mm": 0.573699
+  },
+  "DDR_CK_N In7.Cu": {
+    "rail_absent_mm": 0.56976,
+    "both_absent_mm": 0.56976
+  },
+  "DDR_CK_P In7.Cu": {
+    "rail_absent_mm": 0.551,
+    "both_absent_mm": 0.551
+  },
+  "DDR_CS0 In6.Cu": {
+    "rail_absent_mm": 0.551,
+    "both_absent_mm": 0.551
+  },
+  "DDR_CS0 In7.Cu": {
+    "rail_absent_mm": 0.551,
+    "both_absent_mm": 0.551
+  },
+  "DDR_CS1 In6.Cu": {
+    "rail_absent_mm": 1.102,
+    "both_absent_mm": 1.102
+  },
+  "DDR_DM2 In6.Cu": {
+    "rail_absent_mm": 0.551,
+    "both_absent_mm": 0.551
+  },
+  "DDR_DQ16 In6.Cu": {
+    "rail_absent_mm": 0.551001,
+    "both_absent_mm": 0.551
+  },
+  "DDR_DQ17 In6.Cu": {
+    "rail_absent_mm": 0.551,
+    "both_absent_mm": 0.551
+  },
+  "DDR_DQ18 In6.Cu": {
+    "rail_absent_mm": 1.102,
+    "both_absent_mm": 1.102
+  },
+  "DDR_DQ20 In6.Cu": {
+    "rail_absent_mm": 0.551,
+    "both_absent_mm": 0.551
+  },
+  "DDR_DQ21 In6.Cu": {
+    "rail_absent_mm": 1.102,
+    "both_absent_mm": 1.102
+  },
+  "DDR_DQ22 In6.Cu": {
+    "rail_absent_mm": 0.551001,
+    "both_absent_mm": 0.551
+  },
+  "DDR_DQ23 In6.Cu": {
+    "rail_absent_mm": 1.102,
+    "both_absent_mm": 1.102
+  },
+  "DDR_DQ24 In7.Cu": {
+    "rail_absent_mm": 0.551,
+    "both_absent_mm": 0.551
+  },
+  "DDR_DQ3 In7.Cu": {
+    "rail_absent_mm": 0.551,
+    "both_absent_mm": 0.551
+  },
+  "DDR_DQS2_N In6.Cu": {
+    "rail_absent_mm": 0.551001,
+    "both_absent_mm": 0.551
+  },
+  "DDR_DQS2_P In6.Cu": {
+    "rail_absent_mm": 0.551,
+    "both_absent_mm": 0.551
+  },
+  "DDR_ODT0 In6.Cu": {
+    "rail_absent_mm": 0.551002,
+    "both_absent_mm": 0.551
+  },
+  "DDR_ODT1 In6.Cu": {
+    "rail_absent_mm": 0.551,
+    "both_absent_mm": 0.551
+  },
+  "DDR_ODT1 In7.Cu": {
+    "rail_absent_mm": 6.175236,
+    "both_absent_mm": 0.8265
+  },
+  "DDR_RST_N In6.Cu": {
+    "rail_absent_mm": 0.551002,
+    "both_absent_mm": 0.551
+  },
+  "HTX1_N In7.Cu": {
+    "rail_absent_mm": 1.041805,
+    "both_absent_mm": 0.573699
+  },
+  "HTX1_P In7.Cu": {
+    "rail_absent_mm": 4.073259,
+    "both_absent_mm": 0.551002
+  },
+  "HTXC_N In6.Cu": {
+    "rail_absent_mm": 0.573698,
+    "both_absent_mm": 0.573698
+  },
+  "HTXC_P In6.Cu": {
+    "rail_absent_mm": 0.551001,
+    "both_absent_mm": 0.551
+  },
+  "USB3_DM In6.Cu": {
+    "rail_absent_mm": 1.417675,
+    "both_absent_mm": 0.826675
+  },
+  "USB3_DP In6.Cu": {
+    "rail_absent_mm": 1.693026,
+    "both_absent_mm": 1.102026
+  }
+}
