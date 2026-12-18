@@ -40,3 +40,19 @@ The first project continued to report the old geometry after a replacement CPL. 
 The [hole check](checks/jlcdfm/hole.json) shows zero distance from UD1 leads to 0.10 mm holes. This is consistent with intentional laser via-in-pad construction. The [lead overlap check](checks/jlcdfm/lead.json) shows 0.64 for U1 against a 0.75 danger threshold. Ask CAM to verify BGA land and solder-mask geometry before resizing pads. The [inner edge](checks/jlcdfm/inner.json) and [board edge](checks/jlcdfm/edge.json) results remain open. The displayed tables are capped and cannot establish the total number of defects.
 
 **Do not apply these angles globally.** Zero pin misses cannot distinguish a 180° reversal of a symmetric ball grid. Verify the supplier model against UD1 A1 at (154.583260, −99.465601) mm in the front copper Gerber and obtain CAM confirmation. The trial CPL stays outside the published package. No supplier acceptance of the spacing, HDI or electrical design is implied.
+
+## Numbered pad check and fresh browser run
+
+**Use the [REA v225](https://github.com/CopperPilot/rea-hardware/pull/90) angle calculation for engineering review.** The 90° trial above reversed the two clamp pad numbers. Bidirectional protection made this invisible to the missing-pad check. The [project pin maps](../../rea/tau-zero-rpi-clone.jlc-pads.json) bind the supplier part and footprint to specific references. Compare all numbered centers in KiCad coordinates against the corresponding EasyEDA library geometry. Only one quarter-turn orientation may match within the 0.025 mm engineering tolerance. This tolerance compares library geometry only.
+
+| Part | Angle used in review | Maximum center error | Error after 180° reversal |
+|---|---:|---:|---:|
+| C2912103 UD1, 200 balls | 0° | 0.020 mm | 16.241 mm |
+| C970028 ED20–27, two terminals each | 270° | 0 mm | 0.400 mm |
+
+UD1 A1 is upper left, at X154.583260 Y−99.465601 in the copper plot. The supplier library places A1 at (−4.40, −6.83) mm relative to its center in Y-down coordinates. The browser did not show a usable UD1 body marker. The library result still needs production orientation confirmation. The pink clamp markers in these JLCDFM captures move from the RAM side to the HDMI signal side.
+
+![90 degree trial with lower pin markers](checks/jlcdfm/angle-90.png)
+![270 degree trial with upper pin markers](checks/jlcdfm/angle-270.png)
+
+A new JLCDFM project named tau-pinmap used the original Gerber ZIP under a new filename, unchanged BOM and the v225 CPL. The [local package check and upload hashes](checks/jlcdfm/numbered-package.json) cover 201 top-side placements, 17 plots including ten copper layers and three drills. All 73 BOM rows matched the previous supplier codes. The [browser report](checks/jlcdfm/numbered-summary.json) still shows zero pin-without-pad dangers, [nine spacing dangers](checks/jlcdfm/numbered-spacing.json) and [21 inflation dangers](checks/jlcdfm/numbered-collision.json). See also [lead overlap](checks/jlcdfm/numbered-lead.json) and [lead to hole](checks/jlcdfm/numbered-hole.json). This is an assembly rerun on identical copper. No clearance improvement is claimed. Only the nine explicitly mapped placements have the new pin-map gate. Keep fabrication on hold.

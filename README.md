@@ -4,7 +4,7 @@
 
 **Preliminary factory-tool review.** See the [JLCDFM results](docs/compact-radio/JLCDFM.md) for the corrected CPL origin, rotation trial and remaining CAM questions. The earlier outline-relative CPL is superseded.
 
-**Prototype and production blocked.** The [memory escape review](docs/compact-radio/ESCAPE.md) shows how the Hynix package now clears the fixed GPIO header. KiCad and the local package comparison pass. Assembly spacing, signal integrity and power checks remain open. Run `python3 tools/check_memory_body.py` and both REA v223 reviews before considering release.
+**Prototype and production blocked.** The [memory escape review](docs/compact-radio/ESCAPE.md) shows how the Hynix package now clears the fixed GPIO header. KiCad and the local package comparison pass. Assembly spacing, signal integrity and power checks remain open. Run `python3 tools/check_memory_body.py` and both REA v225 reviews before considering release.
 
 The 65 × 30 mm, ten-layer design uses 201 top-side placements, a 2.4 GHz CYW43438 radio with Bluetooth, an onboard antenna, a 2.5 A input eFuse and a default-current USB-C host with a nominal 0.83 A limit. Assembly spacing, high-speed routing, H616 timing, RF and power validation remain open. No fabrication, assembly or bring-up has taken place.
 
