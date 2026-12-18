@@ -1,68 +1,27 @@
-"""Run KiCad against the selected Hynix body in an isolated project copy.
+"""Check the actual 15 mm Hynix library and saved PCB, then run both KiCad passes."""
 
-The historical pad library has a 14.5 mm body. Use nominal 15.0 mm for
-the selected part. Do not modify a pad, silk, track, drill or rule.
-"""
-
-import json
 from pathlib import Path
 import re
-import shutil
-import subprocess
-import tempfile
 
-root = Path(__file__).resolve().parents[1]
-with tempfile.TemporaryDirectory() as tmp:
-    project = Path(tmp) / "hardware"
-    shutil.copytree(
-        root / "hardware",
-        project,
-        ignore=shutil.ignore_patterns("*.lck", "*.kicad_prl"),
-    )
-    (pcb,) = project.glob("*.kicad_pcb")
-    (lib,) = (project / "lcsc.pretty").glob("FBGA-200_L14.5-W10.0_*.kicad_mod")
-    for target in [pcb, lib]:
-        text = target.read_text()
-        start = text.index("FBGA-200_L14.5-W10.0_")
-        end = text.index('(pad "A1"', start)
-        part = text[start:end]
-        for original, selected in [("7.25", "7.5"), ("7.33", "7.58")]:
-            part, count = re.subn(
-                r"((?:start|end|center) -?)" + re.escape(original) + " ",
-                r"\g<1>" + selected + " ",
-                part,
-            )
-            if count < 4:
-                raise ValueError("Body definition changed. Recheck the drawing.")
-        target.write_text(text[:start] + part + text[end:])
-    failed = False
-    for label, flags in [("saved", []), ("refill", ["--refill-zones"])]:
-        path = Path(tmp) / "report.json"
-        subprocess.run(
-            [
-                "kicad-cli",
-                "pcb",
-                "drc",
-                "--severity-all",
-                "--schematic-parity",
-                "--format",
-                "json",
-                *flags,
-                "-o",
-                path,
-                pcb,
-            ],
-            check=True,
-        )
-        report = json.loads(path.read_text())
-        print(label, json.dumps(report, indent=2))
-        failed |= any(
-            report[k]
-            for k in (
-                "violations",
-                "unconnected_items",
-                "schematic_parity",
-                "ignored_checks",
-            )
-        )
-    raise SystemExit(int(failed))
+import check_kicad
+
+root = Path(__file__).resolve().parents[1] / "hardware"
+name = "FBGA-200_L15.0-W10.0_H9HCNNN8KUMLHR-NME"
+pcb, = root.glob("*.kicad_pcb")
+for path in [pcb, root / "lcsc.pretty" / (name + ".kicad_mod")]:
+    text = path.read_text()
+    start = text.index('(footprint "' + ("lcsc:" if path == pcb else "") + name + '"')
+    part = text[start:text.index('(pad "A1"', start)]
+    if path == pcb and '(property "Reference" "UD1"' not in part:
+        raise SystemExit("UD1 footprint assignment changed")
+    for layer, x, y in [("F.CrtYd", 7.58, 5.08), ("F.Fab", 7.5, 5.0)]:
+        vertices = set()
+        for line in re.split(r"\(fp_(?:line|rect|circle|arc)\b", part)[1:]:
+            if f'(layer "{layer}")' in line:
+                vertices.update((float(a), float(b)) for a, b in re.findall(
+                    r"\((?:start|end) (-?[\d.]+) (-?[\d.]+)\)", line
+                ))
+        required = {(i*x, j*y) for i in (-1, 1) for j in (-1, 1)}
+        if not required <= vertices:
+            raise SystemExit(f"Recheck {layer} corners in {path.name}")
+check_kicad.main()

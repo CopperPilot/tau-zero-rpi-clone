@@ -2,9 +2,9 @@
 
 **Engineering hold.** Open the [current KiCad 10 project](hardware/tau-zero-rpi-clone.kicad_pro) with its [local libraries](hardware/). The files under `fab/` belong to the [historical design](https://github.com/CopperPilot/tau-zero-rpi-clone/tree/a1e55ef4dfc4a1b7d664b38bb2c01ec2f909c97d/hardware). Do not order them against this revision.
 
-**Prototype and production blocked.** The [H616 review](docs/compact-radio/H616.md) documents the actual memory package collision with DP40. The original KiCad courtyard is 0.5 mm shorter than the selected part. Run `python3 tools/check_memory_body.py` and both REA v222 reviews before considering release. The published fabrication directory predates this candidate.
+**Prototype and production blocked.** The [memory escape review](docs/compact-radio/ESCAPE.md) shows how the Hynix package now clears the fixed GPIO header. KiCad and the local package comparison pass. Assembly spacing, signal integrity and power checks remain open. Run `python3 tools/check_memory_body.py` and both REA v223 reviews before considering release.
 
-The 65 × 30 mm, ten-layer design uses 195 top-side placements, a 2.4 GHz CYW43438 radio with Bluetooth, an onboard antenna, a 2.5 A input eFuse and a default-current USB-C host with a nominal 0.83 A limit. Assembly spacing, high-speed routing, H616 timing, RF and power validation remain open. No fabrication, assembly or bring-up has taken place.
+The 65 × 30 mm, ten-layer design uses 201 top-side placements, a 2.4 GHz CYW43438 radio with Bluetooth, an onboard antenna, a 2.5 A input eFuse and a default-current USB-C host with a nominal 0.83 A limit. Assembly spacing, high-speed routing, H616 timing, RF and power validation remain open. No fabrication, assembly or bring-up has taken place.
 
 ## Historical design and routing study
 

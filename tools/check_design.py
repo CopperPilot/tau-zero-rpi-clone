@@ -1,4 +1,4 @@
-"""Local release gate. Run with REA Hardware v222 or newer and KiCad 10."""
+"""Local release gate. Run with REA Hardware v223 or newer and KiCad 10."""
 import argparse
 from pathlib import Path
 

@@ -4721,7 +4721,7 @@
 (font (size 1.27 1.27))
       )
     )
-    (property "Footprint" "lcsc:FBGA-200_L14.5-W10.0_RS512M32LM4D2BDS-53BT"
+    (property "Footprint" "lcsc:FBGA-200_L15.0-W10.0_H9HCNNN8KUMLHR-NME"
 (at 0 0 0)
 (show_name no)
 (do_not_autoplace no)

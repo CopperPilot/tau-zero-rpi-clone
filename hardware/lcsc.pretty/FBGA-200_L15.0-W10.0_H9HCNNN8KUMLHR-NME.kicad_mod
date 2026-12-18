@@ -1,4 +1,4 @@
-(footprint "FBGA-200_L14.5-W10.0_RS512M32LM4D2BDS-53BT"
+(footprint "FBGA-200_L15.0-W10.0_H9HCNNN8KUMLHR-NME"
 	(version 20260206)
 	(generator "pcbnew")
 	(generator_version "10.0")
@@ -15,7 +15,7 @@
 			)
 		)
 	)
-	(property "Value" "FBGA-200_L14.5-W10.0_RS512M32LM4D2BDS-53BT"
+	(property "Value" "FBGA-200_L15.0-W10.0_H9HCNNN8KUMLHR-NME"
 		(at 0 8.4 0)
 		(layer "F.Fab")
 		(hide yes)
@@ -110,8 +110,8 @@
 		(uuid "b84aab20-8625-42e7-848c-39f20f811541")
 	)
 	(fp_line
-		(start -7.33 -5.08)
-		(end 7.33 -5.08)
+		(start -7.5 -5)
+		(end 7.5 -5)
 		(stroke
 			(width 0.15)
 			(type solid)
@@ -120,8 +120,8 @@
 		(uuid "bf8ebe8e-c6a6-48c9-a741-1439012f000a")
 	)
 	(fp_line
-		(start -7.33 5.08)
-		(end -7.33 -5.08)
+		(start -7.5 5)
+		(end -7.5 -5)
 		(stroke
 			(width 0.15)
 			(type solid)
@@ -130,8 +130,8 @@
 		(uuid "c020db72-6dc8-4088-b679-2fe53f03f81d")
 	)
 	(fp_line
-		(start 7.33 -5.08)
-		(end 7.33 5.08)
+		(start 7.5 -5)
+		(end 7.5 5)
 		(stroke
 			(width 0.15)
 			(type solid)
@@ -140,8 +140,8 @@
 		(uuid "8be62444-3050-4a2a-9913-1f2aec197f73")
 	)
 	(fp_line
-		(start 7.33 5.08)
-		(end -7.33 5.08)
+		(start 7.5 5)
+		(end -7.5 5)
 		(stroke
 			(width 0.15)
 			(type solid)
@@ -150,7 +150,7 @@
 		(uuid "8ab14edd-8146-47c9-bf86-0be249474d3f")
 	)
 	(fp_circle
-		(center -7.25 5)
+		(center -7.5 5)
 		(end -7.22 5)
 		(stroke
 			(width 0.06)
@@ -195,8 +195,8 @@
 		(uuid "9f9cb6e3-f223-4536-8698-46a1f2559534")
 	)
 	(fp_line
-		(start -7.25 5)
-		(end 7.25 5)
+		(start -7.58 5.08)
+		(end 7.58 5.08)
 		(stroke
 			(width 0.05)
 			(type solid)
@@ -205,8 +205,8 @@
 		(uuid "f32a1e32-d78d-4f57-9117-feb4f94e7996")
 	)
 	(fp_line
-		(start 7.25 -5)
-		(end -7.25 5)
+		(start 7.58 -5.08)
+		(end -7.58 -5.08)
 		(stroke
 			(width 0.05)
 			(type solid)
@@ -215,8 +215,18 @@
 		(uuid "16b6485e-08f2-4de3-88c0-22d9bccdb0c0")
 	)
 	(fp_line
-		(start 7.25 5)
-		(end 7.25 -5)
+		(start -7.58 -5.08)
+		(end -7.58 5.08)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "dee0f279-2b3a-4253-965b-b483f579d998")
+	)
+	(fp_line
+		(start 7.58 5.08)
+		(end 7.58 -5.08)
 		(stroke
 			(width 0.05)
 			(type solid)

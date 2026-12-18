@@ -7,39 +7,20 @@
     "findings": [
       {
         "severity": "info",
-        "message": "67 extended parts (each adds a JLCPCB feeder fee); prefer basic parts where equivalent",
+        "message": "68 extended parts (each adds a JLCPCB feeder fee); prefer basic parts where equivalent",
         "where": "",
         "fix": ""
       }
     ],
     "metrics": {
-      "placed_symbols": 201,
-      "unique_parts": 71,
-      "extended_parts": 67
+      "stock_boards": 5,
+      "placed_symbols": 207,
+      "unique_parts": 72,
+      "extended_parts": 68
     },
     "evidence": [
       "build/rea/parts.json"
     ],
-    "seconds": 0.85
-  },
-  {
-    "id": "board.pd_autonomous",
-    "stage": "electrical",
-    "title": "A USB-PD charging input negotiates with no processor running",
-    "status": "PASS",
-    "findings": [
-      {
-        "severity": "info",
-        "message": "not applicable: no USB-PD controller on the boards",
-        "where": "",
-        "fix": ""
-      }
-    ],
-    "metrics": {
-      "host_driven": [],
-      "autonomous": []
-    },
-    "evidence": [],
-    "seconds": 0.49
+    "seconds": 11.66
   }
 ]

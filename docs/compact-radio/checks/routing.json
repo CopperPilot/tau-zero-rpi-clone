@@ -6,13 +6,13 @@
     "nets": {
      "DDR_CK_N": {
       "net": "DDR_CK_N",
-      "length": 21.789,
+      "length": 21.733,
       "vias": 3,
       "layers": {
-       "In7.Cu": 18.28,
+       "In7.Cu": 18.225,
        "B.Cu": 3.509
       },
-      "out_length": 6.93,
+      "out_length": 6.603,
       "width_out": 0.09,
       "width_in": 0.09,
       "off45_mm": 0.0,
@@ -26,20 +26,20 @@
       "meander_bumps": 0,
       "meander_in_field_mm": 0.0,
       "width_jumps": 0,
-      "detour": 1.255,
-      "min_route": 17.359,
-      "bends_per_10mm": 1.44,
+      "detour": 1.26,
+      "min_route": 17.255,
+      "bends_per_10mm": 1.51,
       "pad_points": 3
      },
      "DDR_CK_P": {
       "net": "DDR_CK_P",
-      "length": 21.789,
+      "length": 21.733,
       "vias": 3,
       "layers": {
-       "In7.Cu": 18.281,
-       "B.Cu": 3.509
+       "In7.Cu": 18.225,
+       "B.Cu": 3.508
       },
-      "out_length": 7.672,
+      "out_length": 7.345,
       "width_out": 0.09,
       "width_in": 0.09,
       "off45_mm": 0.0,
@@ -53,9 +53,9 @@
       "meander_bumps": 0,
       "meander_in_field_mm": 0.0,
       "width_jumps": 0,
-      "detour": 1.266,
-      "min_route": 17.209,
-      "bends_per_10mm": 1.3,
+      "detour": 1.271,
+      "min_route": 17.105,
+      "bends_per_10mm": 1.36,
       "pad_points": 3
      }
     },
@@ -72,7 +72,7 @@
        "B.Cu",
        "In7.Cu"
       ],
-      "coupled": 0.935
+      "coupled": 0.932
      }
     ],
     "is_pairs": true,
@@ -86,10 +86,10 @@
     "nets": {
      "DDR_DQS0_N": {
       "net": "DDR_DQS0_N",
-      "length": 18.749,
+      "length": 18.98,
       "vias": 2,
       "layers": {
-       "In3.Cu": 18.749
+       "In3.Cu": 18.98
       },
       "out_length": 3.429,
       "width_out": 0.09,
@@ -105,17 +105,17 @@
       "meander_bumps": 0,
       "meander_in_field_mm": 0.0,
       "width_jumps": 0,
-      "detour": 1.236,
-      "min_route": 15.172,
+      "detour": 1.243,
+      "min_route": 15.275,
       "bends_per_10mm": 2.92,
       "pad_points": 2
      },
      "DDR_DQS0_P": {
       "net": "DDR_DQS0_P",
-      "length": 18.749,
+      "length": 18.98,
       "vias": 2,
       "layers": {
-       "In3.Cu": 18.749
+       "In3.Cu": 18.98
       },
       "out_length": 0,
       "width_out": null,
@@ -126,13 +126,13 @@
       "staircases": 0,
       "hairpins": 0,
       "teeth": 0,
-      "meander_mm": 4.277,
+      "meander_mm": 4.508,
       "meander_groups": 1,
       "meander_bumps": 2,
-      "meander_in_field_mm": 4.277,
+      "meander_in_field_mm": 4.508,
       "width_jumps": 0,
-      "detour": 0.924,
-      "min_route": 15.665,
+      "detour": 0.93,
+      "min_route": 15.561,
       "bends_per_10mm": 10.0,
       "pad_points": 2
      }
@@ -162,12 +162,12 @@
     "nets": {
      "DDR_DQS1_N": {
       "net": "DDR_DQS1_N",
-      "length": 8.764,
+      "length": 8.669,
       "vias": 2,
       "layers": {
-       "B.Cu": 8.764
+       "B.Cu": 8.669
       },
-      "out_length": 4.315,
+      "out_length": 4.543,
       "width_out": 0.09,
       "width_in": 0.09,
       "off45_mm": 0.0,
@@ -181,19 +181,19 @@
       "meander_bumps": 0,
       "meander_in_field_mm": 0.0,
       "width_jumps": 0,
-      "detour": 1.117,
-      "min_route": 7.845,
-      "bends_per_10mm": 20.86,
+      "detour": 1.12,
+      "min_route": 7.742,
+      "bends_per_10mm": 17.61,
       "pad_points": 2
      },
      "DDR_DQS1_P": {
       "net": "DDR_DQS1_P",
-      "length": 8.764,
+      "length": 8.669,
       "vias": 2,
       "layers": {
-       "B.Cu": 8.764
+       "B.Cu": 8.669
       },
-      "out_length": 6.665,
+      "out_length": 6.896,
       "width_out": 0.09,
       "width_in": 0.09,
       "off45_mm": 0.0,
@@ -207,8 +207,8 @@
       "meander_bumps": 0,
       "meander_in_field_mm": 0.0,
       "width_jumps": 0,
-      "detour": 1.0,
-      "min_route": 8.765,
+      "detour": 1.001,
+      "min_route": 8.661,
       "bends_per_10mm": 0.0,
       "pad_points": 2
      }
@@ -224,7 +224,7 @@
       "layers_n": [
        "B.Cu"
       ],
-      "coupled": 0.76
+      "coupled": 0.8
      }
     ],
     "is_pairs": true,
@@ -238,12 +238,12 @@
     "nets": {
      "DDR_DQS2_N": {
       "net": "DDR_DQS2_N",
-      "length": 10.547,
+      "length": 10.674,
       "vias": 2,
       "layers": {
-       "In6.Cu": 10.547
+       "In6.Cu": 10.674
       },
-      "out_length": 6.223,
+      "out_length": 6.429,
       "width_out": 0.09,
       "width_in": 0.09,
       "off45_mm": 0.0,
@@ -257,19 +257,19 @@
       "meander_bumps": 0,
       "meander_in_field_mm": 0.0,
       "width_jumps": 0,
-      "detour": 1.066,
-      "min_route": 9.891,
-      "bends_per_10mm": 1.61,
+      "detour": 1.068,
+      "min_route": 9.995,
+      "bends_per_10mm": 1.56,
       "pad_points": 2
      },
      "DDR_DQS2_P": {
       "net": "DDR_DQS2_P",
-      "length": 10.538,
+      "length": 10.674,
       "vias": 2,
       "layers": {
-       "In6.Cu": 10.538
+       "In6.Cu": 10.674
       },
-      "out_length": 4.852,
+      "out_length": 5.066,
       "width_out": 0.09,
       "width_in": 0.09,
       "off45_mm": 0.0,
@@ -278,14 +278,14 @@
       "staircases": 0,
       "hairpins": 0,
       "teeth": 0,
-      "meander_mm": 2.141,
+      "meander_mm": 2.031,
       "meander_groups": 1,
       "meander_bumps": 3,
       "meander_in_field_mm": 0.0,
       "width_jumps": 0,
-      "detour": 0.883,
-      "min_route": 9.511,
-      "bends_per_10mm": 18.55,
+      "detour": 0.899,
+      "min_route": 9.614,
+      "bends_per_10mm": 15.79,
       "pad_points": 2
      }
     },
@@ -293,14 +293,14 @@
      {
       "p": "DDR_DQS2_P",
       "n": "DDR_DQS2_N",
-      "skew_mm": 0.009,
+      "skew_mm": 0.0,
       "layers_p": [
        "In6.Cu"
       ],
       "layers_n": [
        "In6.Cu"
       ],
-      "coupled": 0.692
+      "coupled": 0.691
      }
     ],
     "is_pairs": true,
@@ -314,13 +314,13 @@
     "nets": {
      "DDR_DQS3_N": {
       "net": "DDR_DQS3_N",
-      "length": 17.18,
+      "length": 17.255,
       "vias": 4,
       "layers": {
-       "In2.Cu": 16.155,
+       "In2.Cu": 16.23,
        "F.Cu": 1.025
       },
-      "out_length": 6.824,
+      "out_length": 7.128,
       "width_out": 0.09,
       "width_in": 0.09,
       "off45_mm": 0.0,
@@ -334,19 +334,19 @@
       "meander_bumps": 0,
       "meander_in_field_mm": 0.0,
       "width_jumps": 0,
-      "detour": 1.149,
-      "min_route": 14.953,
-      "bends_per_10mm": 1.47,
+      "detour": 1.146,
+      "min_route": 15.056,
+      "bends_per_10mm": 0.0,
       "pad_points": 2
      },
      "DDR_DQS3_P": {
       "net": "DDR_DQS3_P",
-      "length": 17.369,
+      "length": 17.42,
       "vias": 2,
       "layers": {
-       "In2.Cu": 17.369
+       "In2.Cu": 17.42
       },
-      "out_length": 8.059,
+      "out_length": 8.332,
       "width_out": 0.09,
       "width_in": 0.09,
       "off45_mm": 0.0,
@@ -360,9 +360,9 @@
       "meander_bumps": 0,
       "meander_in_field_mm": 0.0,
       "width_jumps": 0,
-      "detour": 1.192,
-      "min_route": 14.572,
-      "bends_per_10mm": 6.2,
+      "detour": 1.187,
+      "min_route": 14.676,
+      "bends_per_10mm": 4.8,
       "pad_points": 2
      }
     },
@@ -370,7 +370,7 @@
      {
       "p": "DDR_DQS3_P",
       "n": "DDR_DQS3_N",
-      "skew_mm": 0.189,
+      "skew_mm": 0.165,
       "layers_p": [
        "In2.Cu"
       ],
@@ -378,7 +378,7 @@
        "F.Cu",
        "In2.Cu"
       ],
-      "coupled": 0.845
+      "coupled": 0.871
      }
     ],
     "is_pairs": true,
@@ -392,13 +392,13 @@
     "nets": {
      "DDR_CA0": {
       "net": "DDR_CA0",
-      "length": 16.823,
+      "length": 16.676,
       "vias": 4,
       "layers": {
-       "In7.Cu": 14.711,
-       "In6.Cu": 2.112
+       "In7.Cu": 14.537,
+       "In6.Cu": 2.14
       },
-      "out_length": 7.92,
+      "out_length": 7.773,
       "width_out": 0.09,
       "width_in": 0.09,
       "off45_mm": 0.0,
@@ -412,21 +412,21 @@
       "meander_bumps": 0,
       "meander_in_field_mm": 0.0,
       "width_jumps": 0,
-      "detour": 1.098,
-      "min_route": 15.324,
+      "detour": 1.096,
+      "min_route": 15.221,
       "bends_per_10mm": 0.0,
       "pad_points": 3
      },
      "DDR_CA1": {
       "net": "DDR_CA1",
-      "length": 13.317,
+      "length": 13.334,
       "vias": 3,
       "layers": {
-       "In7.Cu": 8.092,
-       "F.Cu": 2.823,
-       "In2.Cu": 2.403
+       "In7.Cu": 8.09,
+       "In2.Cu": 2.633,
+       "F.Cu": 2.611
       },
-      "out_length": 6.187,
+      "out_length": 6.185,
       "width_out": 0.09,
       "width_in": 0.09,
       "off45_mm": 0.0,
@@ -440,21 +440,21 @@
       "meander_bumps": 0,
       "meander_in_field_mm": 0.0,
       "width_jumps": 0,
-      "detour": 1.117,
-      "min_route": 11.917,
+      "detour": 1.129,
+      "min_route": 11.813,
       "bends_per_10mm": 0.0,
       "pad_points": 3
      },
      "DDR_CA2": {
       "net": "DDR_CA2",
-      "length": 22.273,
+      "length": 22.213,
       "vias": 5,
       "layers": {
-       "In7.Cu": 16.391,
-       "In6.Cu": 3.151,
-       "In2.Cu": 2.732
+       "In7.Cu": 16.279,
+       "In6.Cu": 3.191,
+       "In2.Cu": 2.743
       },
-      "out_length": 4.201,
+      "out_length": 4.031,
       "width_out": 0.09,
       "width_in": 0.09,
       "off45_mm": 0.0,
@@ -468,19 +468,19 @@
       "meander_bumps": 0,
       "meander_in_field_mm": 0.0,
       "width_jumps": 0,
-      "detour": 1.16,
-      "min_route": 19.198,
-      "bends_per_10mm": 4.76,
+      "detour": 1.163,
+      "min_route": 19.094,
+      "bends_per_10mm": 4.96,
       "pad_points": 3
      },
      "DDR_CA3": {
       "net": "DDR_CA3",
-      "length": 25.191,
+      "length": 25.118,
       "vias": 3,
       "layers": {
-       "In6.Cu": 25.191
+       "In6.Cu": 25.118
       },
-      "out_length": 7.475,
+      "out_length": 7.559,
       "width_out": 0.09,
       "width_in": 0.09,
       "off45_mm": 0.0,
@@ -494,18 +494,18 @@
       "meander_bumps": 0,
       "meander_in_field_mm": 0.0,
       "width_jumps": 0,
-      "detour": 1.14,
-      "min_route": 22.105,
-      "bends_per_10mm": 1.34,
+      "detour": 1.142,
+      "min_route": 22.002,
+      "bends_per_10mm": 1.32,
       "pad_points": 3
      },
      "DDR_CA4": {
       "net": "DDR_CA4",
-      "length": 27.679,
+      "length": 27.674,
       "vias": 4,
       "layers": {
-       "In7.Cu": 18.725,
-       "In2.Cu": 8.954
+       "In7.Cu": 18.686,
+       "In2.Cu": 8.988
       },
       "out_length": 3.571,
       "width_out": 0.09,
@@ -521,18 +521,18 @@
       "meander_bumps": 0,
       "meander_in_field_mm": 0.0,
       "width_jumps": 0,
-      "detour": 1.237,
-      "min_route": 22.367,
+      "detour": 1.243,
+      "min_route": 22.263,
       "bends_per_10mm": 5.6,
       "pad_points": 3
      },
      "DDR_CA5": {
       "net": "DDR_CA5",
-      "length": 25.61,
+      "length": 25.675,
       "vias": 7,
       "layers": {
-       "In7.Cu": 16.203,
-       "In2.Cu": 8.025,
+       "In7.Cu": 16.207,
+       "In2.Cu": 8.085,
        "In6.Cu": 1.383
       },
       "out_length": 12.542,
@@ -549,21 +549,21 @@
       "meander_bumps": 0,
       "meander_in_field_mm": 0.0,
       "width_jumps": 0,
-      "detour": 1.271,
-      "min_route": 20.148,
+      "detour": 1.281,
+      "min_route": 20.044,
       "bends_per_10mm": 2.39,
       "pad_points": 3
      },
      "DDR_CS0": {
       "net": "DDR_CS0",
-      "length": 31.985,
+      "length": 32.217,
       "vias": 4,
       "layers": {
-       "In7.Cu": 17.805,
-       "In2.Cu": 9.333,
+       "In7.Cu": 17.916,
+       "In2.Cu": 9.453,
        "In6.Cu": 4.847
       },
-      "out_length": 6.417,
+      "out_length": 6.322,
       "width_out": 0.09,
       "width_in": 0.09,
       "off45_mm": 0.0,
@@ -577,21 +577,21 @@
       "meander_bumps": 0,
       "meander_in_field_mm": 0.0,
       "width_jumps": 0,
-      "detour": 1.985,
-      "min_route": 16.117,
-      "bends_per_10mm": 1.56,
+      "detour": 2.012,
+      "min_route": 16.013,
+      "bends_per_10mm": 1.58,
       "pad_points": 3
      },
      "DDR_CS1": {
       "net": "DDR_CS1",
-      "length": 30.461,
+      "length": 30.572,
       "vias": 4,
       "layers": {
-       "In6.Cu": 21.674,
-       "In2.Cu": 4.628,
-       "F.Cu": 4.159
+       "In6.Cu": 21.625,
+       "In2.Cu": 4.765,
+       "F.Cu": 4.182
       },
-      "out_length": 5.764,
+      "out_length": 5.726,
       "width_out": 0.09,
       "width_in": 0.09,
       "off45_mm": 0.0,
@@ -605,9 +605,9 @@
       "meander_bumps": 0,
       "meander_in_field_mm": 0.0,
       "width_jumps": 0,
-      "detour": 1.927,
-      "min_route": 15.809,
-      "bends_per_10mm": 3.47,
+      "detour": 1.947,
+      "min_route": 15.705,
+      "bends_per_10mm": 3.49,
       "pad_points": 3
      }
     },
@@ -615,7 +615,7 @@
     "is_pairs": false,
     "via_spread": 4,
     "main_layer": "In7.Cu",
-    "main_layer_share": 0.475,
+    "main_layer_share": 0.474,
     "routed": 8
    },
    "DDR_CKE": {
@@ -623,13 +623,13 @@
     "nets": {
      "DDR_CKE0": {
       "net": "DDR_CKE0",
-      "length": 20.718,
+      "length": 20.814,
       "vias": 5,
       "layers": {
-       "In7.Cu": 15.832,
+       "In7.Cu": 15.928,
        "In6.Cu": 4.886
       },
-      "out_length": 7.12,
+      "out_length": 7.011,
       "width_out": 0.09,
       "width_in": 0.09,
       "off45_mm": 0.0,
@@ -643,20 +643,20 @@
       "meander_bumps": 0,
       "meander_in_field_mm": 0.0,
       "width_jumps": 0,
-      "detour": 1.596,
-      "min_route": 12.978,
-      "bends_per_10mm": 4.21,
+      "detour": 1.617,
+      "min_route": 12.875,
+      "bends_per_10mm": 4.28,
       "pad_points": 3
      },
      "DDR_CKE1": {
       "net": "DDR_CKE1",
-      "length": 23.269,
+      "length": 23.5,
       "vias": 4,
       "layers": {
-       "In7.Cu": 13.548,
-       "In6.Cu": 9.721
+       "In7.Cu": 13.552,
+       "In6.Cu": 9.948
       },
-      "out_length": 7.958,
+      "out_length": 7.95,
       "width_out": 0.09,
       "width_in": 0.09,
       "off45_mm": 0.0,
@@ -670,8 +670,8 @@
       "meander_bumps": 0,
       "meander_in_field_mm": 0.0,
       "width_jumps": 0,
-      "detour": 1.469,
-      "min_route": 15.84,
+      "detour": 1.493,
+      "min_route": 15.736,
       "bends_per_10mm": 1.26,
       "pad_points": 3
      }
@@ -680,7 +680,7 @@
     "is_pairs": false,
     "via_spread": 1,
     "main_layer": "In7.Cu",
-    "main_layer_share": 0.668,
+    "main_layer_share": 0.665,
     "routed": 2
    },
    "DDR_CTRL": {
@@ -688,13 +688,13 @@
     "nets": {
      "DDR_ODT0": {
       "net": "DDR_ODT0",
-      "length": 43.716,
+      "length": 43.606,
       "vias": 4,
       "layers": {
-       "In2.Cu": 30.815,
-       "In6.Cu": 12.901
+       "In2.Cu": 30.678,
+       "In6.Cu": 12.928
       },
-      "out_length": 16.064,
+      "out_length": 16.025,
       "width_out": 0.1,
       "width_in": 0.09,
       "off45_mm": 0.0,
@@ -708,18 +708,18 @@
       "meander_bumps": 0,
       "meander_in_field_mm": 0.0,
       "width_jumps": 3,
-      "detour": 1.506,
-      "min_route": 29.031,
-      "bends_per_10mm": 3.11,
+      "detour": 1.495,
+      "min_route": 29.177,
+      "bends_per_10mm": 3.12,
       "pad_points": 3
      },
      "DDR_ODT1": {
       "net": "DDR_ODT1",
-      "length": 37.962,
+      "length": 38.057,
       "vias": 4,
       "layers": {
        "In7.Cu": 32.364,
-       "In6.Cu": 5.598
+       "In6.Cu": 5.694
       },
       "out_length": 21.152,
       "width_out": 0.0963,
@@ -735,19 +735,19 @@
       "meander_bumps": 0,
       "meander_in_field_mm": 0.0,
       "width_jumps": 1,
-      "detour": 1.375,
+      "detour": 1.378,
       "min_route": 27.608,
       "bends_per_10mm": 6.15,
       "pad_points": 3
      },
      "DDR_RST_N": {
       "net": "DDR_RST_N",
-      "length": 23.638,
+      "length": 23.51,
       "vias": 2,
       "layers": {
-       "In6.Cu": 23.638
+       "In6.Cu": 23.51
       },
-      "out_length": 8.608,
+      "out_length": 8.535,
       "width_out": 0.1,
       "width_in": 0.09,
       "off45_mm": 0.0,
@@ -762,8 +762,8 @@
       "meander_in_field_mm": 0.0,
       "width_jumps": 2,
       "detour": 1.214,
-      "min_route": 19.473,
-      "bends_per_10mm": 1.16,
+      "min_route": 19.369,
+      "bends_per_10mm": 1.17,
       "pad_points": 2
      }
     },
@@ -771,7 +771,7 @@
     "is_pairs": false,
     "via_spread": 2,
     "main_layer": "In6.Cu",
-    "main_layer_share": 0.4,
+    "main_layer_share": 0.401,
     "routed": 3
    },
    "DDR_BYTE0": {
@@ -779,13 +779,13 @@
     "nets": {
      "DDR_DM0": {
       "net": "DDR_DM0",
-      "length": 16.683,
+      "length": 16.725,
       "vias": 2,
       "layers": {
-       "In3.Cu": 15.613,
-       "F.Cu": 1.07
+       "In3.Cu": 15.657,
+       "F.Cu": 1.068
       },
-      "out_length": 5.375,
+      "out_length": 5.306,
       "width_out": 0.09,
       "width_in": 0.09,
       "off45_mm": 0.0,
@@ -799,17 +799,17 @@
       "meander_bumps": 0,
       "meander_in_field_mm": 0.0,
       "width_jumps": 0,
-      "detour": 1.161,
-      "min_route": 14.365,
-      "bends_per_10mm": 1.86,
+      "detour": 1.173,
+      "min_route": 14.261,
+      "bends_per_10mm": 1.88,
       "pad_points": 2
      },
      "DDR_DQ0": {
       "net": "DDR_DQ0",
-      "length": 24.034,
+      "length": 24.266,
       "vias": 2,
       "layers": {
-       "In3.Cu": 24.034
+       "In3.Cu": 24.266
       },
       "out_length": 4.278,
       "width_out": 0.09,
@@ -825,17 +825,17 @@
       "meander_bumps": 0,
       "meander_in_field_mm": 0.0,
       "width_jumps": 0,
-      "detour": 1.374,
-      "min_route": 17.495,
+      "detour": 1.395,
+      "min_route": 17.392,
       "bends_per_10mm": 2.34,
       "pad_points": 2
      },
      "DDR_DQ1": {
       "net": "DDR_DQ1",
-      "length": 14.456,
+      "length": 14.513,
       "vias": 2,
       "layers": {
-       "In3.Cu": 14.456
+       "In3.Cu": 14.513
       },
       "out_length": 0,
       "width_out": null,
@@ -851,18 +851,18 @@
       "meander_bumps": 0,
       "meander_in_field_mm": 0.0,
       "width_jumps": 0,
-      "detour": 1.066,
-      "min_route": 13.565,
+      "detour": 1.078,
+      "min_route": 13.461,
       "bends_per_10mm": 0.0,
       "pad_points": 2
      },
      "DDR_DQ2": {
       "net": "DDR_DQ2",
-      "length": 23.096,
+      "length": 23.301,
       "vias": 2,
       "layers": {
        "In3.Cu": 18.843,
-       "F.Cu": 4.253
+       "F.Cu": 4.458
       },
       "out_length": 3.5,
       "width_out": 0.09,
@@ -878,19 +878,19 @@
       "meander_bumps": 0,
       "meander_in_field_mm": 0.0,
       "width_jumps": 0,
-      "detour": 1.32,
-      "min_route": 17.495,
+      "detour": 1.34,
+      "min_route": 17.392,
       "bends_per_10mm": 2.86,
       "pad_points": 2
      },
      "DDR_DQ3": {
       "net": "DDR_DQ3",
-      "length": 14.931,
+      "length": 14.963,
       "vias": 2,
       "layers": {
-       "In7.Cu": 14.931
+       "In7.Cu": 14.963
       },
-      "out_length": 2.984,
+      "out_length": 2.876,
       "width_out": 0.09,
       "width_in": 0.09,
       "off45_mm": 0.0,
@@ -904,18 +904,18 @@
       "meander_bumps": 0,
       "meander_in_field_mm": 0.0,
       "width_jumps": 0,
-      "detour": 1.031,
-      "min_route": 14.484,
-      "bends_per_10mm": 6.7,
+      "detour": 1.041,
+      "min_route": 14.38,
+      "bends_per_10mm": 6.96,
       "pad_points": 2
      },
      "DDR_DQ4": {
       "net": "DDR_DQ4",
-      "length": 17.563,
+      "length": 17.96,
       "vias": 4,
       "layers": {
-       "In3.Cu": 15.788,
-       "F.Cu": 1.775
+       "In3.Cu": 16.05,
+       "F.Cu": 1.91
       },
       "out_length": 6.275,
       "width_out": 0.09,
@@ -926,25 +926,25 @@
       "staircases": 0,
       "hairpins": 0,
       "teeth": 0,
-      "meander_mm": 2.831,
+      "meander_mm": 3.318,
       "meander_groups": 1,
       "meander_bumps": 2,
-      "meander_in_field_mm": 2.831,
+      "meander_in_field_mm": 3.318,
       "width_jumps": 0,
-      "detour": 1.045,
-      "min_route": 14.103,
+      "detour": 1.046,
+      "min_route": 14.0,
       "bends_per_10mm": 0.0,
       "pad_points": 2
      },
      "DDR_DQ5": {
       "net": "DDR_DQ5",
-      "length": 21.731,
+      "length": 22.115,
       "vias": 4,
       "layers": {
-       "In3.Cu": 13.236,
-       "F.Cu": 8.495
+       "In3.Cu": 13.253,
+       "F.Cu": 8.862
       },
-      "out_length": 4.85,
+      "out_length": 5.17,
       "width_out": 0.09,
       "width_in": 0.09,
       "off45_mm": 0.0,
@@ -958,17 +958,17 @@
       "meander_bumps": 0,
       "meander_in_field_mm": 0.0,
       "width_jumps": 0,
-      "detour": 1.25,
-      "min_route": 17.38,
-      "bends_per_10mm": 0.0,
+      "detour": 1.28,
+      "min_route": 17.276,
+      "bends_per_10mm": 1.93,
       "pad_points": 2
      },
      "DDR_DQ6": {
       "net": "DDR_DQ6",
-      "length": 15.326,
+      "length": 15.422,
       "vias": 2,
       "layers": {
-       "In2.Cu": 15.326
+       "In2.Cu": 15.422
       },
       "out_length": 3.36,
       "width_out": 0.09,
@@ -984,17 +984,17 @@
       "meander_bumps": 0,
       "meander_in_field_mm": 0.0,
       "width_jumps": 0,
-      "detour": 1.039,
-      "min_route": 14.749,
+      "detour": 1.053,
+      "min_route": 14.645,
       "bends_per_10mm": 2.98,
       "pad_points": 2
      },
      "DDR_DQ7": {
       "net": "DDR_DQ7",
-      "length": 20.467,
+      "length": 20.698,
       "vias": 2,
       "layers": {
-       "In3.Cu": 20.467
+       "In3.Cu": 20.698
       },
       "out_length": 3.536,
       "width_out": 0.09,
@@ -1010,8 +1010,8 @@
       "meander_bumps": 0,
       "meander_in_field_mm": 0.0,
       "width_jumps": 0,
-      "detour": 1.177,
-      "min_route": 17.384,
+      "detour": 1.198,
+      "min_route": 17.28,
       "bends_per_10mm": 2.83,
       "pad_points": 2
      }
@@ -1020,7 +1020,7 @@
     "is_pairs": false,
     "via_spread": 2,
     "main_layer": "In3.Cu",
-    "main_layer_share": 0.728,
+    "main_layer_share": 0.725,
     "routed": 9
    },
    "DDR_BYTE1": {
@@ -1028,12 +1028,12 @@
     "nets": {
      "DDR_DM1": {
       "net": "DDR_DM1",
-      "length": 11.23,
+      "length": 11.134,
       "vias": 2,
       "layers": {
-       "B.Cu": 11.23
+       "B.Cu": 11.134
       },
-      "out_length": 7.459,
+      "out_length": 7.69,
       "width_out": 0.09,
       "width_in": 0.09,
       "off45_mm": 0.0,
@@ -1047,19 +1047,19 @@
       "meander_bumps": 0,
       "meander_in_field_mm": 0.0,
       "width_jumps": 0,
-      "detour": 1.059,
-      "min_route": 10.603,
+      "detour": 1.06,
+      "min_route": 10.5,
       "bends_per_10mm": 0.0,
       "pad_points": 2
      },
      "DDR_DQ10": {
       "net": "DDR_DQ10",
-      "length": 11.337,
+      "length": 11.157,
       "vias": 2,
       "layers": {
-       "In2.Cu": 11.337
+       "In2.Cu": 11.157
       },
-      "out_length": 6.808,
+      "out_length": 6.893,
       "width_out": 0.09,
       "width_in": 0.09,
       "off45_mm": 0.0,
@@ -1073,19 +1073,19 @@
       "meander_bumps": 0,
       "meander_in_field_mm": 0.0,
       "width_jumps": 0,
-      "detour": 1.057,
-      "min_route": 10.722,
-      "bends_per_10mm": 1.47,
+      "detour": 1.051,
+      "min_route": 10.619,
+      "bends_per_10mm": 1.45,
       "pad_points": 2
      },
      "DDR_DQ11": {
       "net": "DDR_DQ11",
-      "length": 11.27,
+      "length": 11.365,
       "vias": 2,
       "layers": {
-       "B.Cu": 11.27
+       "B.Cu": 11.365
       },
-      "out_length": 8.245,
+      "out_length": 7.9,
       "width_out": 0.09,
       "width_in": 0.09,
       "off45_mm": 0.0,
@@ -1099,20 +1099,20 @@
       "meander_bumps": 0,
       "meander_in_field_mm": 0.0,
       "width_jumps": 0,
-      "detour": 1.012,
-      "min_route": 11.134,
+      "detour": 1.03,
+      "min_route": 11.03,
       "bends_per_10mm": 0.0,
       "pad_points": 2
      },
      "DDR_DQ12": {
       "net": "DDR_DQ12",
-      "length": 24.142,
+      "length": 23.334,
       "vias": 2,
       "layers": {
-       "B.Cu": 23.128,
-       "F.Cu": 1.014
+       "B.Cu": 22.452,
+       "F.Cu": 0.882
       },
-      "out_length": 9.35,
+      "out_length": 8.834,
       "width_out": 0.09,
       "width_in": 0.09,
       "off45_mm": 0.0,
@@ -1126,18 +1126,18 @@
       "meander_bumps": 0,
       "meander_in_field_mm": 0.0,
       "width_jumps": 0,
-      "detour": 2.463,
-      "min_route": 9.803,
-      "bends_per_10mm": 1.07,
+      "detour": 2.406,
+      "min_route": 9.7,
+      "bends_per_10mm": 1.13,
       "pad_points": 2
      },
      "DDR_DQ13": {
       "net": "DDR_DQ13",
-      "length": 17.543,
+      "length": 17.767,
       "vias": 2,
       "layers": {
        "B.Cu": 14.598,
-       "F.Cu": 2.945
+       "F.Cu": 3.169
       },
       "out_length": 11.429,
       "width_out": 0.09,
@@ -1153,19 +1153,19 @@
       "meander_bumps": 0,
       "meander_in_field_mm": 0.0,
       "width_jumps": 0,
-      "detour": 1.507,
-      "min_route": 11.638,
+      "detour": 1.54,
+      "min_route": 11.534,
       "bends_per_10mm": 0.87,
       "pad_points": 2
      },
      "DDR_DQ14": {
       "net": "DDR_DQ14",
-      "length": 13.486,
+      "length": 13.368,
       "vias": 2,
       "layers": {
-       "B.Cu": 13.486
+       "B.Cu": 13.368
       },
-      "out_length": 6.676,
+      "out_length": 6.87,
       "width_out": 0.09,
       "width_in": 0.09,
       "off45_mm": 0.0,
@@ -1180,19 +1180,19 @@
       "meander_in_field_mm": 0.0,
       "width_jumps": 0,
       "detour": 1.119,
-      "min_route": 12.053,
+      "min_route": 11.95,
       "bends_per_10mm": 0.0,
       "pad_points": 2
      },
      "DDR_DQ15": {
       "net": "DDR_DQ15",
-      "length": 21.756,
+      "length": 21.961,
       "vias": 2,
       "layers": {
        "B.Cu": 18.697,
-       "F.Cu": 3.058
+       "F.Cu": 3.263
       },
-      "out_length": 16.038,
+      "out_length": 16.536,
       "width_out": 0.09,
       "width_in": 0.09,
       "off45_mm": 0.0,
@@ -1206,19 +1206,19 @@
       "meander_bumps": 0,
       "meander_in_field_mm": 0.0,
       "width_jumps": 0,
-      "detour": 1.611,
-      "min_route": 13.507,
-      "bends_per_10mm": 4.36,
+      "detour": 1.639,
+      "min_route": 13.403,
+      "bends_per_10mm": 4.23,
       "pad_points": 2
      },
      "DDR_DQ8": {
       "net": "DDR_DQ8",
-      "length": 17.065,
+      "length": 16.645,
       "vias": 2,
       "layers": {
-       "B.Cu": 17.065
+       "B.Cu": 16.645
       },
-      "out_length": 8.296,
+      "out_length": 7.976,
       "width_out": 0.09,
       "width_in": 0.09,
       "off45_mm": 0.0,
@@ -1232,17 +1232,17 @@
       "meander_bumps": 0,
       "meander_in_field_mm": 0.0,
       "width_jumps": 0,
-      "detour": 1.355,
-      "min_route": 12.592,
-      "bends_per_10mm": 1.21,
+      "detour": 1.333,
+      "min_route": 12.488,
+      "bends_per_10mm": 1.25,
       "pad_points": 2
      },
      "DDR_DQ9": {
       "net": "DDR_DQ9",
-      "length": 7.4,
+      "length": 7.305,
       "vias": 2,
       "layers": {
-       "B.Cu": 7.4
+       "B.Cu": 7.305
       },
       "out_length": 4.876,
       "width_out": 0.09,
@@ -1258,8 +1258,8 @@
       "meander_bumps": 0,
       "meander_in_field_mm": 0.0,
       "width_jumps": 0,
-      "detour": 1.012,
-      "min_route": 7.315,
+      "detour": 1.013,
+      "min_route": 7.211,
       "bends_per_10mm": 2.05,
       "pad_points": 2
      }
@@ -1268,7 +1268,7 @@
     "is_pairs": false,
     "via_spread": 0,
     "main_layer": "B.Cu",
-    "main_layer_share": 0.864,
+    "main_layer_share": 0.862,
     "routed": 9
    },
    "DDR_BYTE2": {
@@ -1276,12 +1276,12 @@
     "nets": {
      "DDR_DM2": {
       "net": "DDR_DM2",
-      "length": 14.649,
+      "length": 14.807,
       "vias": 2,
       "layers": {
-       "In6.Cu": 14.649
+       "In6.Cu": 14.807
       },
-      "out_length": 6.249,
+      "out_length": 6.124,
       "width_out": 0.09,
       "width_in": 0.09,
       "off45_mm": 0.0,
@@ -1295,19 +1295,19 @@
       "meander_bumps": 0,
       "meander_in_field_mm": 0.0,
       "width_jumps": 0,
-      "detour": 1.355,
-      "min_route": 10.811,
+      "detour": 1.357,
+      "min_route": 10.914,
       "bends_per_10mm": 0.0,
       "pad_points": 2
      },
      "DDR_DQ16": {
       "net": "DDR_DQ16",
-      "length": 15.798,
+      "length": 15.739,
       "vias": 2,
       "layers": {
-       "In6.Cu": 15.798
+       "In6.Cu": 15.739
       },
-      "out_length": 6.169,
+      "out_length": 6.355,
       "width_out": 0.09,
       "width_in": 0.09,
       "off45_mm": 0.0,
@@ -1321,19 +1321,19 @@
       "meander_bumps": 0,
       "meander_in_field_mm": 0.0,
       "width_jumps": 0,
-      "detour": 1.427,
-      "min_route": 11.072,
-      "bends_per_10mm": 1.62,
+      "detour": 1.408,
+      "min_route": 11.176,
+      "bends_per_10mm": 1.57,
       "pad_points": 2
      },
      "DDR_DQ17": {
       "net": "DDR_DQ17",
-      "length": 12.48,
+      "length": 12.445,
       "vias": 2,
       "layers": {
-       "In6.Cu": 12.48
+       "In6.Cu": 12.445
       },
-      "out_length": 4.711,
+      "out_length": 4.857,
       "width_out": 0.09,
       "width_in": 0.09,
       "off45_mm": 0.0,
@@ -1347,18 +1347,18 @@
       "meander_bumps": 0,
       "meander_in_field_mm": 0.0,
       "width_jumps": 0,
-      "detour": 1.335,
-      "min_route": 9.345,
-      "bends_per_10mm": 2.12,
+      "detour": 1.317,
+      "min_route": 9.449,
+      "bends_per_10mm": 2.06,
       "pad_points": 2
      },
      "DDR_DQ18": {
       "net": "DDR_DQ18",
-      "length": 17.57,
+      "length": 17.492,
       "vias": 4,
       "layers": {
-       "In6.Cu": 15.328,
-       "F.Cu": 2.242
+       "In6.Cu": 15.322,
+       "F.Cu": 2.17
       },
       "out_length": 8.389,
       "width_out": 0.09,
@@ -1374,19 +1374,19 @@
       "meander_bumps": 0,
       "meander_in_field_mm": 0.0,
       "width_jumps": 0,
-      "detour": 1.712,
-      "min_route": 10.264,
+      "detour": 1.687,
+      "min_route": 10.368,
       "bends_per_10mm": 2.38,
       "pad_points": 2
      },
      "DDR_DQ19": {
       "net": "DDR_DQ19",
-      "length": 11.247,
+      "length": 11.33,
       "vias": 2,
       "layers": {
-       "In2.Cu": 11.247
+       "In2.Cu": 11.33
       },
-      "out_length": 7.468,
+      "out_length": 7.773,
       "width_out": 0.09,
       "width_in": 0.09,
       "off45_mm": 0.0,
@@ -1400,18 +1400,18 @@
       "meander_bumps": 0,
       "meander_in_field_mm": 0.0,
       "width_jumps": 0,
-      "detour": 1.002,
-      "min_route": 11.226,
-      "bends_per_10mm": 1.34,
+      "detour": 1.0,
+      "min_route": 11.329,
+      "bends_per_10mm": 0.0,
       "pad_points": 2
      },
      "DDR_DQ20": {
       "net": "DDR_DQ20",
-      "length": 10.818,
+      "length": 10.903,
       "vias": 2,
       "layers": {
        "In6.Cu": 5.904,
-       "F.Cu": 4.914
+       "F.Cu": 4.999
       },
       "out_length": 5.904,
       "width_out": 0.09,
@@ -1427,20 +1427,20 @@
       "meander_bumps": 0,
       "meander_in_field_mm": 0.0,
       "width_jumps": 0,
-      "detour": 1.0,
-      "min_route": 10.818,
+      "detour": 0.998,
+      "min_route": 10.922,
       "bends_per_10mm": 0.0,
       "pad_points": 2
      },
      "DDR_DQ21": {
       "net": "DDR_DQ21",
-      "length": 11.499,
+      "length": 11.643,
       "vias": 4,
       "layers": {
-       "In6.Cu": 10.499,
-       "F.Cu": 1.0
+       "In6.Cu": 10.716,
+       "F.Cu": 0.928
       },
-      "out_length": 5.375,
+      "out_length": 5.226,
       "width_out": 0.09,
       "width_in": 0.09,
       "off45_mm": 0.0,
@@ -1454,20 +1454,20 @@
       "meander_bumps": 0,
       "meander_in_field_mm": 0.0,
       "width_jumps": 0,
-      "detour": 1.194,
-      "min_route": 9.63,
-      "bends_per_10mm": 1.86,
+      "detour": 1.196,
+      "min_route": 9.733,
+      "bends_per_10mm": 1.91,
       "pad_points": 2
      },
      "DDR_DQ22": {
       "net": "DDR_DQ22",
-      "length": 18.763,
+      "length": 18.711,
       "vias": 2,
       "layers": {
-       "In6.Cu": 16.464,
-       "F.Cu": 2.299
+       "In6.Cu": 16.592,
+       "F.Cu": 2.119
       },
-      "out_length": 4.802,
+      "out_length": 4.896,
       "width_out": 0.09,
       "width_in": 0.09,
       "off45_mm": 0.0,
@@ -1481,20 +1481,20 @@
       "meander_bumps": 0,
       "meander_in_field_mm": 0.0,
       "width_jumps": 0,
-      "detour": 1.735,
-      "min_route": 10.814,
+      "detour": 1.714,
+      "min_route": 10.918,
       "bends_per_10mm": 0.0,
       "pad_points": 2
      },
      "DDR_DQ23": {
       "net": "DDR_DQ23",
-      "length": 10.549,
+      "length": 10.645,
       "vias": 4,
       "layers": {
-       "In6.Cu": 9.374,
+       "In6.Cu": 9.469,
        "F.Cu": 1.175
       },
-      "out_length": 5.855,
+      "out_length": 6.182,
       "width_out": 0.09,
       "width_in": 0.09,
       "off45_mm": 0.0,
@@ -1508,8 +1508,8 @@
       "meander_bumps": 0,
       "meander_in_field_mm": 0.0,
       "width_jumps": 0,
-      "detour": 1.0,
-      "min_route": 10.549,
+      "detour": 0.999,
+      "min_route": 10.653,
       "bends_per_10mm": 0.0,
       "pad_points": 2
      }
@@ -1518,7 +1518,7 @@
     "is_pairs": false,
     "via_spread": 2,
     "main_layer": "In6.Cu",
-    "main_layer_share": 0.815,
+    "main_layer_share": 0.816,
     "routed": 9
    },
    "DDR_BYTE3": {
@@ -1526,13 +1526,13 @@
     "nets": {
      "DDR_DM3": {
       "net": "DDR_DM3",
-      "length": 23.47,
+      "length": 23.376,
       "vias": 2,
       "layers": {
-       "In2.Cu": 21.333,
-       "F.Cu": 2.137
+       "In2.Cu": 21.298,
+       "F.Cu": 2.079
       },
-      "out_length": 10.629,
+      "out_length": 10.788,
       "width_out": 0.09,
       "width_in": 0.09,
       "off45_mm": 0.0,
@@ -1546,20 +1546,20 @@
       "meander_bumps": 0,
       "meander_in_field_mm": 0.0,
       "width_jumps": 0,
-      "detour": 1.297,
-      "min_route": 18.091,
-      "bends_per_10mm": 2.82,
+      "detour": 1.285,
+      "min_route": 18.195,
+      "bends_per_10mm": 2.78,
       "pad_points": 2
      },
      "DDR_DQ24": {
       "net": "DDR_DQ24",
-      "length": 18.554,
+      "length": 18.632,
       "vias": 3,
       "layers": {
-       "In3.Cu": 15.153,
-       "In7.Cu": 3.402
+       "In3.Cu": 15.123,
+       "In7.Cu": 3.509
       },
-      "out_length": 6.4,
+      "out_length": 6.317,
       "width_out": 0.09,
       "width_in": 0.09,
       "off45_mm": 0.0,
@@ -1573,19 +1573,19 @@
       "meander_bumps": 0,
       "meander_in_field_mm": 0.0,
       "width_jumps": 0,
-      "detour": 1.141,
-      "min_route": 16.261,
+      "detour": 1.139,
+      "min_route": 16.364,
       "bends_per_10mm": 0.0,
       "pad_points": 2
      },
      "DDR_DQ25": {
       "net": "DDR_DQ25",
-      "length": 18.003,
+      "length": 18.154,
       "vias": 2,
       "layers": {
-       "In2.Cu": 18.003
+       "In2.Cu": 18.154
       },
-      "out_length": 6.25,
+      "out_length": 6.167,
       "width_out": 0.09,
       "width_in": 0.09,
       "off45_mm": 0.0,
@@ -1599,19 +1599,19 @@
       "meander_bumps": 0,
       "meander_in_field_mm": 0.0,
       "width_jumps": 0,
-      "detour": 1.065,
-      "min_route": 16.911,
+      "detour": 1.067,
+      "min_route": 17.014,
       "bends_per_10mm": 0.0,
       "pad_points": 2
      },
      "DDR_DQ26": {
       "net": "DDR_DQ26",
-      "length": 26.862,
+      "length": 26.748,
       "vias": 2,
       "layers": {
-       "In2.Cu": 26.862
+       "In2.Cu": 26.748
       },
-      "out_length": 5.559,
+      "out_length": 5.726,
       "width_out": 0.09,
       "width_in": 0.09,
       "off45_mm": 0.0,
@@ -1625,20 +1625,20 @@
       "meander_bumps": 0,
       "meander_in_field_mm": 0.0,
       "width_jumps": 0,
-      "detour": 1.554,
-      "min_route": 17.291,
-      "bends_per_10mm": 1.8,
+      "detour": 1.538,
+      "min_route": 17.395,
+      "bends_per_10mm": 1.75,
       "pad_points": 2
      },
      "DDR_DQ27": {
       "net": "DDR_DQ27",
-      "length": 27.131,
+      "length": 26.892,
       "vias": 2,
       "layers": {
-       "In2.Cu": 25.338,
+       "In2.Cu": 25.099,
        "F.Cu": 1.794
       },
-      "out_length": 13.617,
+      "out_length": 11.25,
       "width_out": 0.09,
       "width_in": 0.09,
       "off45_mm": 0.0,
@@ -1652,20 +1652,20 @@
       "meander_bumps": 0,
       "meander_in_field_mm": 0.0,
       "width_jumps": 0,
-      "detour": 1.445,
-      "min_route": 18.776,
-      "bends_per_10mm": 1.47,
+      "detour": 1.424,
+      "min_route": 18.879,
+      "bends_per_10mm": 1.78,
       "pad_points": 2
      },
      "DDR_DQ28": {
       "net": "DDR_DQ28",
-      "length": 28.201,
+      "length": 27.97,
       "vias": 2,
       "layers": {
-       "In2.Cu": 25.154,
+       "In2.Cu": 24.923,
        "F.Cu": 3.046
       },
-      "out_length": 14.625,
+      "out_length": 11.476,
       "width_out": 0.09,
       "width_in": 0.09,
       "off45_mm": 0.0,
@@ -1679,19 +1679,19 @@
       "meander_bumps": 0,
       "meander_in_field_mm": 0.0,
       "width_jumps": 0,
-      "detour": 1.546,
-      "min_route": 18.241,
-      "bends_per_10mm": 0.68,
+      "detour": 1.525,
+      "min_route": 18.345,
+      "bends_per_10mm": 0.87,
       "pad_points": 2
      },
      "DDR_DQ29": {
       "net": "DDR_DQ29",
-      "length": 16.76,
+      "length": 16.991,
       "vias": 2,
       "layers": {
-       "In3.Cu": 16.76
+       "In3.Cu": 16.991
       },
-      "out_length": 4.975,
+      "out_length": 4.569,
       "width_out": 0.09,
       "width_in": 0.09,
       "off45_mm": 0.0,
@@ -1705,20 +1705,20 @@
       "meander_bumps": 0,
       "meander_in_field_mm": 0.0,
       "width_jumps": 0,
-      "detour": 1.102,
-      "min_route": 15.214,
-      "bends_per_10mm": 0.0,
+      "detour": 1.109,
+      "min_route": 15.318,
+      "bends_per_10mm": 2.19,
       "pad_points": 2
      },
      "DDR_DQ30": {
       "net": "DDR_DQ30",
-      "length": 34.004,
+      "length": 33.89,
       "vias": 2,
       "layers": {
-       "In2.Cu": 26.769,
-       "F.Cu": 7.235
+       "In2.Cu": 26.584,
+       "F.Cu": 7.306
       },
-      "out_length": 14.988,
+      "out_length": 11.7,
       "width_out": 0.09,
       "width_in": 0.09,
       "off45_mm": 0.0,
@@ -1732,19 +1732,19 @@
       "meander_bumps": 0,
       "meander_in_field_mm": 0.0,
       "width_jumps": 0,
-      "detour": 2.077,
-      "min_route": 16.368,
-      "bends_per_10mm": 0.67,
+      "detour": 2.057,
+      "min_route": 16.472,
+      "bends_per_10mm": 0.85,
       "pad_points": 2
      },
      "DDR_DQ31": {
       "net": "DDR_DQ31",
-      "length": 19.039,
+      "length": 19.043,
       "vias": 2,
       "layers": {
-       "In3.Cu": 19.039
+       "In3.Cu": 19.043
       },
-      "out_length": 3.888,
+      "out_length": 4.123,
       "width_out": 0.09,
       "width_in": 0.09,
       "off45_mm": 0.0,
@@ -1758,9 +1758,9 @@
       "meander_bumps": 0,
       "meander_in_field_mm": 0.0,
       "width_jumps": 0,
-      "detour": 1.153,
-      "min_route": 16.514,
-      "bends_per_10mm": 2.57,
+      "detour": 1.146,
+      "min_route": 16.618,
+      "bends_per_10mm": 2.43,
       "pad_points": 2
      }
     },
@@ -1768,7 +1768,7 @@
     "is_pairs": false,
     "via_spread": 1,
     "main_layer": "In2.Cu",
-    "main_layer_share": 0.677,
+    "main_layer_share": 0.675,
     "routed": 9
    },
    "HDMI_TMDS": {
@@ -1884,13 +1884,13 @@
      },
      "HTX2_N": {
       "net": "HTX2_N",
-      "length": 26.591,
+      "length": 26.617,
       "vias": 2,
       "layers": {
-       "B.Cu": 25.341,
+       "B.Cu": 25.367,
        "F.Cu": 1.249
       },
-      "out_length": 16.175,
+      "out_length": 16.201,
       "width_out": 0.0904,
       "width_in": 0.09,
       "off45_mm": 0.0,
@@ -1904,20 +1904,20 @@
       "meander_bumps": 0,
       "meander_in_field_mm": 0.0,
       "width_jumps": 0,
-      "detour": 1.154,
+      "detour": 1.155,
       "min_route": 23.052,
-      "bends_per_10mm": 5.56,
+      "bends_per_10mm": 4.94,
       "pad_points": 3
      },
      "HTX2_P": {
       "net": "HTX2_P",
-      "length": 26.599,
+      "length": 26.625,
       "vias": 2,
       "layers": {
-       "B.Cu": 25.308,
+       "B.Cu": 25.334,
        "F.Cu": 1.291
       },
-      "out_length": 16.367,
+      "out_length": 15.942,
       "width_out": 0.0904,
       "width_in": 0.09,
       "off45_mm": 0.455,
@@ -1931,9 +1931,9 @@
       "meander_bumps": 0,
       "meander_in_field_mm": 0.0,
       "width_jumps": 0,
-      "detour": 1.163,
+      "detour": 1.165,
       "min_route": 22.862,
-      "bends_per_10mm": 5.5,
+      "bends_per_10mm": 4.39,
       "pad_points": 3
      },
      "HTXC_N": {
@@ -2046,7 +2046,7 @@
        "F.Cu",
        "In6.Cu"
       ],
-      "coupled": 0.94
+      "coupled": 0.936
      }
     ],
     "is_pairs": true,
@@ -2337,8 +2337,8 @@
    }
   },
   "board": {
-   "segments": 2177,
-   "length": 3987.69,
+   "segments": 2174,
+   "length": 3983.36,
    "off45": 6,
    "off45_mm": 3.47
   }
@@ -2400,7 +2400,7 @@
   ],
   [
    "warning",
-   "DDR_CS0: routed length is 1.985x the shortest octilinear path (meanders excluded)",
+   "DDR_CS0: routed length is 2.012x the shortest octilinear path (meanders excluded)",
    "DDR_CA",
    ""
   ],
@@ -2412,7 +2412,7 @@
   ],
   [
    "warning",
-   "DDR_CS1: routed length is 1.927x the shortest octilinear path (meanders excluded)",
+   "DDR_CS1: routed length is 1.947x the shortest octilinear path (meanders excluded)",
    "DDR_CA",
    ""
   ],
@@ -2430,9 +2430,15 @@
   ],
   [
    "error",
-   "only 48% of the group's copper is on its main layer In7.Cu (a byte lane or bus runs on one layer, apart from its breakout) (picture: build/rea/routing/DDR_CA.png)",
+   "only 47% of the group's copper is on its main layer In7.Cu (a byte lane or bus runs on one layer, apart from its breakout) (picture: build/rea/routing/DDR_CA.png)",
    "DDR_CA",
    "rip up the nets that left the layer and route them on it"
+  ],
+  [
+   "warning",
+   "DDR_CKE0: routed length is 1.617x the shortest octilinear path (meanders excluded)",
+   "DDR_CKE",
+   ""
   ],
   [
    "error",
@@ -2502,19 +2508,19 @@
   ],
   [
    "warning",
-   "DDR_DQ12: routed length is 2.463x the shortest octilinear path (meanders excluded)",
+   "DDR_DQ12: routed length is 2.406x the shortest octilinear path (meanders excluded)",
    "DDR_BYTE1",
    ""
   ],
   [
    "warning",
-   "DDR_DQ15: routed length is 1.611x the shortest octilinear path (meanders excluded)",
+   "DDR_DQ15: routed length is 1.639x the shortest octilinear path (meanders excluded)",
    "DDR_BYTE1",
    ""
   ],
   [
    "warning",
-   "DDR_DQ18: routed length is 1.712x the shortest octilinear path (meanders excluded)",
+   "DDR_DQ18: routed length is 1.687x the shortest octilinear path (meanders excluded)",
    "DDR_BYTE2",
    ""
   ],
@@ -2532,7 +2538,7 @@
   ],
   [
    "warning",
-   "DDR_DQ22: routed length is 1.735x the shortest octilinear path (meanders excluded)",
+   "DDR_DQ22: routed length is 1.714x the shortest octilinear path (meanders excluded)",
    "DDR_BYTE2",
    ""
   ],
@@ -2556,7 +2562,7 @@
   ],
   [
    "warning",
-   "DDR_DQ30: routed length is 2.077x the shortest octilinear path (meanders excluded)",
+   "DDR_DQ30: routed length is 2.057x the shortest octilinear path (meanders excluded)",
    "DDR_BYTE3",
    ""
   ],

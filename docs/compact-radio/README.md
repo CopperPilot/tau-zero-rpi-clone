@@ -1,4 +1,4 @@
-**Superseded by the [H616 review](H616.md). The 15 mm memory package collides with DP40. Keep fabrication on hold.**
+**Historical checkpoint.** See the [current memory escape review](ESCAPE.md). Fabrication remains on hold.
 
 # Top-side radio and LPDDR4 routing experiment · 18 December 2026
 

@@ -1,0 +1,33 @@
+{
+  "release": false,
+  "sha256": {
+    "tau-zero-rpi-clone.kicad_pcb": "fbc15b6621b6b231e401ab661f99e18405cdc5d96717db28d95f7b4cc5f427e8",
+    "tau-zero-rpi-clone-bom.csv": "c49e712f4221528ab4c5ce7f1cdc4e091ce5d52a17fb98806b9ba7c32dcdf3e6",
+    "tau-zero-rpi-clone-gerbers.zip": "824eeef7c969e4a0fb35d1006d63b769afba0780996ac1bf7fd8625148980ba1",
+    "tau-zero-rpi-clone-cpl.csv": "af9b1e4bce5ac0f1df6552c8f604d834062b5899c0727ca150d4bfcdb2809bc0",
+    "tau-zero-rpi-clone.step": "a7b6c07dde2a8f5530e3e37202ddbdf575ffefc2f288a35015e6251edb81aa29",
+    "tau-zero-rpi-clone-schematic.pdf": "f22f2ab5610f49e308d12da0b0373cbfb9cf2aa9f16e55ddf742998dd2d0bba0",
+    "ASSEMBLY.md": "d7f8c2bb9aacad4dec98eada94418e88eafa8bd172c80c60603be6243dd0fd89"
+  },
+  "after_refill_sha256": "fbc15b6621b6b231e401ab661f99e18405cdc5d96717db28d95f7b4cc5f427e8",
+  "protected_lines": {
+    "ED23": "HTX2_P",
+    "ED22": "HTX2_N",
+    "ED21": "HTX1_P",
+    "ED20": "HTX1_N",
+    "ED27": "HTX0_P",
+    "ED26": "HTX0_N",
+    "ED25": "HTXC_P",
+    "ED24": "HTXC_N"
+  },
+  "clamp_land_to_memory_mm": {
+    "ED20": 0.190601,
+    "ED21": 0.190601,
+    "ED22": 0.190601,
+    "ED23": 0.190601,
+    "ED24": 0.485701,
+    "ED25": 0.190601,
+    "ED26": 0.190601,
+    "ED27": 0.190601
+  }
+}

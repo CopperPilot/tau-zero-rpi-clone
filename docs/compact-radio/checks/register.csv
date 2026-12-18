@@ -6,7 +6,7 @@ both,critical.findings[0],requirement,RP4/U7,0.159 mm vs 1.0 mm supplier recomme
 both,critical.findings[0],requirement,RS8/U1,0.17091 mm vs 1.0 mm supplier recommendation,Reposition or obtain documented process disposition
 both,critical.findings[0],requirement,Q2/U4,0.1735 mm vs 0.4 mm supplier recommendation,Reposition or obtain documented process disposition
 both,critical.findings[0],requirement,L3/U2,0.188001 mm vs 1.0 mm supplier recommendation,Reposition or obtain documented process disposition
-both,critical.findings[0],requirement,CD7/UD1,0.195601 mm vs 1.0 mm supplier recommendation,Reposition or obtain documented process disposition
+both,critical.findings[0],requirement,CD7/UD1,0.205601 mm vs 1.0 mm supplier recommendation,Reposition or obtain documented process disposition
 both,critical.findings[0],requirement,RP3/U7,0.245499 mm vs 1.0 mm supplier recommendation,Reposition or obtain documented process disposition
 both,critical.findings[0],requirement,CP6/U2,0.248659 mm vs 1.0 mm supplier recommendation,Reposition or obtain documented process disposition
 both,critical.findings[0],requirement,CS5/U1,0.26909 mm vs 1.0 mm supplier recommendation,Reposition or obtain documented process disposition
@@ -21,18 +21,18 @@ both,critical.findings[0],requirement,R44/U1,0.41057 mm vs 1.0 mm supplier recom
 both,critical.findings[0],requirement,CS1/U1,0.42443 mm vs 1.0 mm supplier recommendation,Reposition or obtain documented process disposition
 both,critical.findings[0],requirement,CS2/U1,0.42443 mm vs 1.0 mm supplier recommendation,Reposition or obtain documented process disposition
 both,critical.findings[0],requirement,RS3/U1,0.42443 mm vs 1.0 mm supplier recommendation,Reposition or obtain documented process disposition
+both,critical.findings[0],requirement,CD9/UD1,0.508941 mm vs 1.0 mm supplier recommendation,Reposition or obtain documented process disposition
+both,critical.findings[0],requirement,CD1/UD1,0.553942 mm vs 1.0 mm supplier recommendation,Reposition or obtain documented process disposition
 both,critical.findings[0],requirement,CP5/U1,0.55909 mm vs 1.0 mm supplier recommendation,Reposition or obtain documented process disposition
 both,critical.findings[0],requirement,CP9/U1,0.60943 mm vs 1.0 mm supplier recommendation,Reposition or obtain documented process disposition
+both,critical.findings[0],requirement,Q4/UD1,0.615601 mm vs 1.0 mm supplier recommendation,Reposition or obtain documented process disposition
 both,critical.findings[0],requirement,CP7/U1,0.61909 mm vs 1.0 mm supplier recommendation,Reposition or obtain documented process disposition
 both,critical.findings[0],requirement,CS4/U1,0.67909 mm vs 1.0 mm supplier recommendation,Reposition or obtain documented process disposition
 both,critical.findings[0],requirement,RE1/U6,0.712923 mm vs 1.0 mm supplier recommendation,Reposition or obtain documented process disposition
 both,critical.findings[0],requirement,RE2/U6,0.712923 mm vs 1.0 mm supplier recommendation,Reposition or obtain documented process disposition
 both,critical.findings[0],requirement,RW2/U1,0.73909 mm vs 1.0 mm supplier recommendation,Reposition or obtain documented process disposition
-both,critical.findings[0],requirement,CD9/UD1,0.758941 mm vs 1.0 mm supplier recommendation,Reposition or obtain documented process disposition
-both,critical.findings[0],requirement,CD1/UD1,0.803942 mm vs 1.0 mm supplier recommendation,Reposition or obtain documented process disposition
+both,critical.findings[0],requirement,CD11/UD1,0.828101 mm vs 1.0 mm supplier recommendation,Reposition or obtain documented process disposition
 both,critical.findings[0],requirement,C43/U1,0.84409 mm vs 1.0 mm supplier recommendation,Reposition or obtain documented process disposition
-both,critical.findings[0],requirement,Q4/UD1,0.865601 mm vs 1.0 mm supplier recommendation,Reposition or obtain documented process disposition
-both,critical.findings[0],requirement,CD11/UD1,0.958101 mm vs 1.0 mm supplier recommendation,Reposition or obtain documented process disposition
 both,critical.findings[0],requirement,U1/U4,0.962 mm vs 1.0 mm supplier recommendation,Reposition or obtain documented process disposition
 both,critical.findings[0],requirement,U5/UD1,0.962001 mm vs 1.0 mm supplier recommendation,Reposition or obtain documented process disposition
 both,critical.findings[0],requirement,U1/U5,0.966829 mm vs 1.0 mm supplier recommendation,Reposition or obtain documented process disposition
@@ -50,10 +50,16 @@ both,critical.findings[1],evidence,ED16,Spacing class unknown,Check assembly app
 both,critical.findings[1],evidence,ED17,Spacing class unknown,Check assembly applicability and body/land class
 both,critical.findings[1],evidence,ED18,Spacing class unknown,Check assembly applicability and body/land class
 both,critical.findings[1],evidence,ED2,Spacing class unknown,Check assembly applicability and body/land class
+both,critical.findings[1],evidence,ED20,Spacing class unknown,Check assembly applicability and body/land class
+both,critical.findings[1],evidence,ED21,Spacing class unknown,Check assembly applicability and body/land class
+both,critical.findings[1],evidence,ED22,Spacing class unknown,Check assembly applicability and body/land class
+both,critical.findings[1],evidence,ED23,Spacing class unknown,Check assembly applicability and body/land class
+both,critical.findings[1],evidence,ED24,Spacing class unknown,Check assembly applicability and body/land class
+both,critical.findings[1],evidence,ED25,Spacing class unknown,Check assembly applicability and body/land class
+both,critical.findings[1],evidence,ED26,Spacing class unknown,Check assembly applicability and body/land class
+both,critical.findings[1],evidence,ED27,Spacing class unknown,Check assembly applicability and body/land class
 both,critical.findings[1],evidence,ED3,Spacing class unknown,Check assembly applicability and body/land class
 both,critical.findings[1],evidence,ED4,Spacing class unknown,Check assembly applicability and body/land class
-both,critical.findings[1],evidence,ED5,Spacing class unknown,Check assembly applicability and body/land class
-both,critical.findings[1],evidence,ED6,Spacing class unknown,Check assembly applicability and body/land class
 both,critical.findings[1],evidence,ED7,Spacing class unknown,Check assembly applicability and body/land class
 both,critical.findings[1],evidence,ED8,Spacing class unknown,Check assembly applicability and body/land class
 both,critical.findings[1],evidence,ED9,Spacing class unknown,Check assembly applicability and body/land class
@@ -83,10 +89,10 @@ both,critical.findings[9],heuristic,C43,"[decoupling] C43 (22uF, +3V3) is 14.8 m
 both,critical.findings[10],heuristic,CC1,"[decoupling] CC1 (10uF, +3V3) is 40.3 mm from U60.B7, the nearest ball of its rail (bulk cap)","Resolve load ownership, loop and bias before placement changes"
 both,critical.findings[11],heuristic,CC5,"[decoupling] CC5 (100nF, +3V3) is 43.2 mm from U60.F7, the nearest ball of its rail","Resolve load ownership, loop and bias before placement changes"
 both,critical.findings[12],heuristic,CC6,"[decoupling] CC6 (100nF, +3V3) is 45.6 mm from U60.F7, the nearest ball of its rail","Resolve load ownership, loop and bias before placement changes"
-both,critical.findings[13],heuristic,CD10,"[decoupling] CD10 (100nF, +1V1_VCC_DRAM) is 3.5 mm from UD1.A4, the nearest ball of its rail","Resolve load ownership, loop and bias before placement changes"
-both,critical.findings[14],heuristic,CD11,"[decoupling] CD11 (1uF, VDD18_LPDDR) is 5.8 mm from UD1.G4, the nearest ball of its rail","Resolve load ownership, loop and bias before placement changes"
-both,critical.findings[15],heuristic,CD2,"[decoupling] CD2 (10uF, +1V1_VCC_DRAM) is 4.7 mm from UD1.D12, the nearest ball of its rail (bulk cap)","Resolve load ownership, loop and bias before placement changes"
-both,critical.findings[16],heuristic,CD3,"[decoupling] CD3 (1uF, +1V1_VCC_DRAM) is 4.1 mm from UD1.D1, the nearest ball of its rail","Resolve load ownership, loop and bias before placement changes"
+both,critical.findings[13],heuristic,CD10,"[decoupling] CD10 (100nF, +1V1_VCC_DRAM) is 3.3 mm from UD1.A4, the nearest ball of its rail","Resolve load ownership, loop and bias before placement changes"
+both,critical.findings[14],heuristic,CD11,"[decoupling] CD11 (1uF, VDD18_LPDDR) is 5.7 mm from UD1.G4, the nearest ball of its rail","Resolve load ownership, loop and bias before placement changes"
+both,critical.findings[15],heuristic,CD2,"[decoupling] CD2 (10uF, +1V1_VCC_DRAM) is 4.5 mm from UD1.D12, the nearest ball of its rail (bulk cap)","Resolve load ownership, loop and bias before placement changes"
+both,critical.findings[16],heuristic,CD3,"[decoupling] CD3 (1uF, +1V1_VCC_DRAM) is 3.9 mm from UD1.D1, the nearest ball of its rail","Resolve load ownership, loop and bias before placement changes"
 both,critical.findings[17],heuristic,CP10,"[decoupling] CP10 (10uF, +1V1_VCC_DRAM) is 20.3 mm from U1.L9, the nearest ball of its rail (bulk cap)","Resolve load ownership, loop and bias before placement changes"
 both,critical.findings[18],heuristic,CP15,"[decoupling] CP15 (1uF, +1V1_VCC_DRAM) is 22.8 mm from U1.L13, the nearest ball of its rail","Resolve load ownership, loop and bias before placement changes"
 both,critical.findings[19],heuristic,CP2,"[decoupling] CP2 (10uF, +1V8) is 6.7 mm from U60.F6, the nearest ball of its rail (bulk cap)","Resolve load ownership, loop and bias before placement changes"
@@ -104,12 +110,12 @@ both,critical.findings[30],heuristic,CS6,"[decoupling] CS6 (10uF, +0V9_VDD_SYS) 
 both,critical.findings[31],heuristic,CW2,"[decoupling] CW2 (4.7uF, +3V3) is 6.1 mm from U60.B7, the nearest ball of its rail (bulk cap)","Resolve load ownership, loop and bias before placement changes"
 both,critical.findings[32],heuristic,CP8,[decoupling] CP8 +0V9_VDD_CPU pad has no via contacting refilled copper within 0.7 mm (nearest 1.60 mm),"Resolve load ownership, loop and bias before placement changes"
 both,critical.findings[33],heuristic,CP4,[decoupling] CP4 +0V9_VDD_SYS pad has no via contacting refilled copper within 0.7 mm (nearest 10.72 mm),"Resolve load ownership, loop and bias before placement changes"
-both,critical.findings[34],heuristic,CD3,[decoupling] CD3 +1V1_VCC_DRAM pad has no via contacting refilled copper within 0.7 mm (nearest 2.28 mm),"Resolve load ownership, loop and bias before placement changes"
+both,critical.findings[34],heuristic,CD3,[decoupling] CD3 +1V1_VCC_DRAM pad has no via contacting refilled copper within 0.7 mm (nearest 2.25 mm),"Resolve load ownership, loop and bias before placement changes"
 both,critical.findings[35],heuristic,CS4,[decoupling] CS4 +0V9_VDD_CPU pad has no via contacting refilled copper within 0.7 mm (nearest 7.12 mm),"Resolve load ownership, loop and bias before placement changes"
 both,critical.findings[36],heuristic,C12,[decoupling] C12 +1V8 pad has no same-net via within 0.7 mm (nearest 1.22 mm),"Resolve load ownership, loop and bias before placement changes"
-both,critical.findings[37],heuristic,CD12,[decoupling] CD12 VDD18_LPDDR pad has no same-net via within 0.7 mm (nearest 0.89 mm),"Resolve load ownership, loop and bias before placement changes"
-both,critical.findings[38],heuristic,CD1,[decoupling] CD1 +1V1_VCC_DRAM pad has no via contacting refilled copper within 0.7 mm (nearest 0.97 mm),"Resolve load ownership, loop and bias before placement changes"
-both,critical.findings[39],heuristic,CD11,[decoupling] CD11 VDD18_LPDDR pad has no same-net via within 0.7 mm (nearest 1.90 mm),"Resolve load ownership, loop and bias before placement changes"
+both,critical.findings[37],heuristic,CD12,[decoupling] CD12 VDD18_LPDDR pad has no same-net via within 0.7 mm (nearest 0.88 mm),"Resolve load ownership, loop and bias before placement changes"
+both,critical.findings[38],heuristic,CD1,[decoupling] CD1 +1V1_VCC_DRAM pad has no via contacting refilled copper within 0.7 mm (nearest 0.89 mm),"Resolve load ownership, loop and bias before placement changes"
+both,critical.findings[39],heuristic,CD11,[decoupling] CD11 VDD18_LPDDR pad has no same-net via within 0.7 mm (nearest 1.84 mm),"Resolve load ownership, loop and bias before placement changes"
 both,critical.findings[40],heuristic,CS6,[decoupling] CS6 +0V9_VDD_SYS pad has no via contacting refilled copper within 0.7 mm (nearest 7.88 mm),"Resolve load ownership, loop and bias before placement changes"
 both,critical.findings[41],heuristic,CP7,[decoupling] CP7 +0V9_VDD_CPU pad has no via contacting refilled copper within 0.7 mm (nearest 6.07 mm),"Resolve load ownership, loop and bias before placement changes"
 both,critical.findings[42],heuristic,CP5,[decoupling] CP5 +0V9_VDD_SYS pad has no via contacting refilled copper within 0.7 mm (nearest 8.12 mm),"Resolve load ownership, loop and bias before placement changes"
@@ -142,16 +148,16 @@ production,critical.findings[70],heuristic,DDR_DQ4,"[ddr] via counts in byte - b
 production,critical.findings[71],heuristic,DDR_DQ18,"[ddr] via counts in byte - byte 2 differ by 2 (DDR_DQ18 4, DDR_DM2 2; allowed 0, TI SPRAD06C Tables 3-6/3-7)",TI comparison only. Include in prototype risk review
 production,critical.findings[72],heuristic,DDR_DQS3_N,"[ddr] via counts in byte - byte 3 differ by 2 (DDR_DQS3_N 4, DDR_DM3 2; allowed 0, TI SPRAD06C Tables 3-6/3-7)",TI comparison only. Include in prototype risk review
 production,critical.findings[73],heuristic,DDR_CA5,"[ddr] via counts in the CA group differ by 4 (DDR_CA5 7, DDR_CA1 3; allowed 1, TI SPRAD06C Tables 3-6/3-7)",TI comparison only. Include in prototype risk review
-production,critical.findings[74],heuristic,DDR_DQ28,[ddr] DDR_DQ28: 26.6 mm of track closer than 3w (own group) / 5w (others) centre to centre; TI SPRAD06C Tables 3-6/3-7 allows 2w for at most 12.7 mm near the ends,TI comparison only. Include in prototype risk review
-production,critical.findings[75],heuristic,DDR_DQ30,[ddr] DDR_DQ30: 23.3 mm of track closer than 3w (own group) / 5w (others) centre to centre; TI SPRAD06C Tables 3-6/3-7 allows 2w for at most 12.7 mm near the ends,TI comparison only. Include in prototype risk review
+production,critical.findings[74],heuristic,DDR_DQ28,[ddr] DDR_DQ28: 26.4 mm of track closer than 3w (own group) / 5w (others) centre to centre; TI SPRAD06C Tables 3-6/3-7 allows 2w for at most 12.7 mm near the ends,TI comparison only. Include in prototype risk review
+production,critical.findings[75],heuristic,DDR_DQ30,[ddr] DDR_DQ30: 22.9 mm of track closer than 3w (own group) / 5w (others) centre to centre; TI SPRAD06C Tables 3-6/3-7 allows 2w for at most 12.7 mm near the ends,TI comparison only. Include in prototype risk review
 production,critical.findings[76],heuristic,DDR_DQ27,[ddr] DDR_DQ27: 21.5 mm of track closer than 3w (own group) / 5w (others) centre to centre; TI SPRAD06C Tables 3-6/3-7 allows 2w for at most 12.7 mm near the ends,TI comparison only. Include in prototype risk review
-production,critical.findings[77],heuristic,DDR_DQ0,[ddr] DDR_DQ0: 19.8 mm of track closer than 3w (own group) / 5w (others) centre to centre; TI SPRAD06C Tables 3-6/3-7 allows 2w for at most 12.7 mm near the ends,TI comparison only. Include in prototype risk review
-production,critical.findings[78],heuristic,DDR_DQ7,[ddr] DDR_DQ7: 19.2 mm of track closer than 3w (own group) / 5w (others) centre to centre; TI SPRAD06C Tables 3-6/3-7 allows 2w for at most 12.7 mm near the ends,TI comparison only. Include in prototype risk review
-production,critical.findings[79],heuristic,DDR_DQ12,[ddr] DDR_DQ12: 17.0 mm of track closer than 3w (own group) / 5w (others) centre to centre; TI SPRAD06C Tables 3-6/3-7 allows 2w for at most 12.7 mm near the ends,TI comparison only. Include in prototype risk review
+production,critical.findings[77],heuristic,DDR_DQ0,[ddr] DDR_DQ0: 20.1 mm of track closer than 3w (own group) / 5w (others) centre to centre; TI SPRAD06C Tables 3-6/3-7 allows 2w for at most 12.7 mm near the ends,TI comparison only. Include in prototype risk review
+production,critical.findings[78],heuristic,DDR_DQ7,[ddr] DDR_DQ7: 19.4 mm of track closer than 3w (own group) / 5w (others) centre to centre; TI SPRAD06C Tables 3-6/3-7 allows 2w for at most 12.7 mm near the ends,TI comparison only. Include in prototype risk review
+production,critical.findings[79],heuristic,DDR_DQ12,[ddr] DDR_DQ12: 16.1 mm of track closer than 3w (own group) / 5w (others) centre to centre; TI SPRAD06C Tables 3-6/3-7 allows 2w for at most 12.7 mm near the ends,TI comparison only. Include in prototype risk review
 production,critical.findings[80],heuristic,DDR_DQ2,[ddr] DDR_DQ2: 15.5 mm of track closer than 3w (own group) / 5w (others) centre to centre; TI SPRAD06C Tables 3-6/3-7 allows 2w for at most 12.7 mm near the ends,TI comparison only. Include in prototype risk review
-production,critical.findings[81],heuristic,DDR_DQ8,[ddr] DDR_DQ8: 14.5 mm of track closer than 3w (own group) / 5w (others) centre to centre; TI SPRAD06C Tables 3-6/3-7 allows 2w for at most 12.7 mm near the ends,TI comparison only. Include in prototype risk review
-production,critical.findings[82],heuristic,DDR_DQ15,[ddr] DDR_DQ15: 13.0 mm of track closer than 3w (own group) / 5w (others) centre to centre; TI SPRAD06C Tables 3-6/3-7 allows 2w for at most 12.7 mm near the ends,TI comparison only. Include in prototype risk review
-production,critical.findings[83],heuristic,DDR_DQS0_N,[ddr] DDR_DQS0_N: 13.0 mm of track closer than 3w (own group) / 5w (others) centre to centre; TI SPRAD06C Tables 3-6/3-7 allows 2w for at most 12.7 mm near the ends,TI comparison only. Include in prototype risk review
+production,critical.findings[81],heuristic,DDR_DQ8,[ddr] DDR_DQ8: 14.1 mm of track closer than 3w (own group) / 5w (others) centre to centre; TI SPRAD06C Tables 3-6/3-7 allows 2w for at most 12.7 mm near the ends,TI comparison only. Include in prototype risk review
+production,critical.findings[82],heuristic,DDR_DQ15,[ddr] DDR_DQ15: 13.5 mm of track closer than 3w (own group) / 5w (others) centre to centre; TI SPRAD06C Tables 3-6/3-7 allows 2w for at most 12.7 mm near the ends,TI comparison only. Include in prototype risk review
+production,critical.findings[83],heuristic,DDR_DQS0_N,[ddr] DDR_DQS0_N: 12.9 mm of track closer than 3w (own group) / 5w (others) centre to centre; TI SPRAD06C Tables 3-6/3-7 allows 2w for at most 12.7 mm near the ends,TI comparison only. Include in prototype risk review
 both,critical.findings[84],evidence,USB_DIFF,"[high_speed] USB_DIFF: USB1_DP/USB1_DM impedance cannot be computed (no stackup, or the pair is not routed side by side)",Extract routed impedance and reference transitions
 both,critical.findings[85],heuristic,TYPEC1.A6/A7,[usb] skew mm 0.2578 exceeds 0.25,"Check path, protection branch and termination against channel budget"
 both,critical.findings[86],heuristic,TYPEC1.A6/A7,[usb] protection branch mm 2.9329 exceeds 2.0,"Check path, protection branch and termination against channel budget"
@@ -167,79 +173,78 @@ both,critical.findings[95],heuristic,TYPEC2.B6/B7,[usb] skew ps 6.8348 exceeds 2
 both,critical.findings[96],heuristic,TYPEC2.B6/B7,[usb] protection branch mm 14.1596 exceeds 2.0,"Check path, protection branch and termination against channel budget"
 both,critical.findings[97],heuristic,J1.6/5,[usb] protection branch mm 7.1799 exceeds 2.0,"Check path, protection branch and termination against channel budget"
 both,critical.findings[98],heuristic,J1.4/3,[usb] protection branch mm 9.2696 exceeds 2.0,"Check path, protection branch and termination against channel budget"
-both,critical.findings[99],defect,DP40/UD1,[defect] Nominal package envelopes overlap by 0.456010 mm²,Resolve package fit and repeat nominal and tolerance checks
-both,critical.findings[100],requirement,DDR_CA1,[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 1 neighbors,Check 2W/4W neighbors in critical.metrics.h616
-both,critical.findings[101],requirement,DDR_CA2,[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 2 neighbors,Check 2W/4W neighbors in critical.metrics.h616
-both,critical.findings[102],requirement,DDR_CA3,[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 1 neighbors,Check 2W/4W neighbors in critical.metrics.h616
-both,critical.findings[103],requirement,DDR_CA4,[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 1 neighbors,Check 2W/4W neighbors in critical.metrics.h616
-both,critical.findings[104],requirement,DDR_CKE0,[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 2 neighbors,Check 2W/4W neighbors in critical.metrics.h616
-both,critical.findings[105],requirement,DDR_CKE1,[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 1 neighbors,Check 2W/4W neighbors in critical.metrics.h616
-both,critical.findings[106],requirement,DDR_CK_N,[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 3 neighbors,Check 2W/4W neighbors in critical.metrics.h616
-both,critical.findings[107],requirement,DDR_CK_P,[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 3 neighbors,Check 2W/4W neighbors in critical.metrics.h616
-both,critical.findings[108],requirement,DDR_CS0,[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 2 neighbors,Check 2W/4W neighbors in critical.metrics.h616
-both,critical.findings[109],requirement,DDR_DM0,[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 1 neighbors,Check 2W/4W neighbors in critical.metrics.h616
-both,critical.findings[110],requirement,DDR_DM2,[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 2 neighbors,Check 2W/4W neighbors in critical.metrics.h616
-both,critical.findings[111],requirement,DDR_DM3,[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 3 neighbors,Check 2W/4W neighbors in critical.metrics.h616
-both,critical.findings[112],requirement,DDR_DQ0,[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 2 neighbors,Check 2W/4W neighbors in critical.metrics.h616
-both,critical.findings[113],requirement,DDR_DQ10,[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 2 neighbors,Check 2W/4W neighbors in critical.metrics.h616
-both,critical.findings[114],requirement,DDR_DQ12,[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 2 neighbors,Check 2W/4W neighbors in critical.metrics.h616
-both,critical.findings[115],requirement,DDR_DQ13,[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 2 neighbors,Check 2W/4W neighbors in critical.metrics.h616
-both,critical.findings[116],requirement,DDR_DQ15,[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 1 neighbors,Check 2W/4W neighbors in critical.metrics.h616
-both,critical.findings[117],requirement,DDR_DQ16,[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 1 neighbors,Check 2W/4W neighbors in critical.metrics.h616
-both,critical.findings[118],requirement,DDR_DQ17,[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 2 neighbors,Check 2W/4W neighbors in critical.metrics.h616
-both,critical.findings[119],requirement,DDR_DQ2,[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 3 neighbors,Check 2W/4W neighbors in critical.metrics.h616
-both,critical.findings[120],requirement,DDR_DQ24,[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 1 neighbors,Check 2W/4W neighbors in critical.metrics.h616
-both,critical.findings[121],requirement,DDR_DQ26,[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 2 neighbors,Check 2W/4W neighbors in critical.metrics.h616
-both,critical.findings[122],requirement,DDR_DQ27,[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 2 neighbors,Check 2W/4W neighbors in critical.metrics.h616
-both,critical.findings[123],requirement,DDR_DQ28,[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 4 neighbors,Check 2W/4W neighbors in critical.metrics.h616
-both,critical.findings[124],requirement,DDR_DQ29,[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 1 neighbors,Check 2W/4W neighbors in critical.metrics.h616
-both,critical.findings[125],requirement,DDR_DQ3,[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 3 neighbors,Check 2W/4W neighbors in critical.metrics.h616
-both,critical.findings[126],requirement,DDR_DQ30,[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 1 neighbors,Check 2W/4W neighbors in critical.metrics.h616
-both,critical.findings[127],requirement,DDR_DQ4,[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 1 neighbors,Check 2W/4W neighbors in critical.metrics.h616
-both,critical.findings[128],requirement,DDR_DQ5,[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 1 neighbors,Check 2W/4W neighbors in critical.metrics.h616
-both,critical.findings[129],requirement,DDR_DQ6,[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 1 neighbors,Check 2W/4W neighbors in critical.metrics.h616
-both,critical.findings[130],requirement,DDR_DQ7,[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 2 neighbors,Check 2W/4W neighbors in critical.metrics.h616
-both,critical.findings[131],requirement,DDR_DQ8,[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 1 neighbors,Check 2W/4W neighbors in critical.metrics.h616
-both,critical.findings[132],requirement,DDR_DQS0_N,[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 2 neighbors,Check 2W/4W neighbors in critical.metrics.h616
-both,critical.findings[133],requirement,DDR_DQS0_P,[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 2 neighbors,Check 2W/4W neighbors in critical.metrics.h616
-both,critical.findings[134],requirement,DDR_DQS1_N,[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 2 neighbors,Check 2W/4W neighbors in critical.metrics.h616
-both,critical.findings[135],requirement,DDR_DQS1_P,[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 1 neighbors,Check 2W/4W neighbors in critical.metrics.h616
-both,critical.findings[136],requirement,DDR_DQS2_N,[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 3 neighbors,Check 2W/4W neighbors in critical.metrics.h616
-both,critical.findings[137],requirement,DDR_DQS2_P,[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 1 neighbors,Check 2W/4W neighbors in critical.metrics.h616
-both,critical.findings[138],requirement,DDR_DQS3_N,[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 4 neighbors,Check 2W/4W neighbors in critical.metrics.h616
-both,critical.findings[139],requirement,DDR_DQS3_P,[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 4 neighbors,Check 2W/4W neighbors in critical.metrics.h616
-both,critical.findings[140],requirement,DDR_ODT0,[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 2 neighbors,Check 2W/4W neighbors in critical.metrics.h616
-both,critical.findings[141],requirement,DDR_ODT1,[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 2 neighbors,Check 2W/4W neighbors in critical.metrics.h616
-both,critical.findings[142],requirement,DDR_RST_N,[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 2 neighbors,Check 2W/4W neighbors in critical.metrics.h616
-both,critical.findings[143],requirement,USB0_DP,[vendor] H616 USB two-via guidance needs path review (3 including branches),Review trunk versus branch vias
-both,critical.findings[144],requirement,USB0_DM,[vendor] H616 USB two-via guidance needs path review (4 including branches),Review trunk versus branch vias
-both,critical.findings[145],requirement,USB1_DP,[vendor] H616 USB two-via guidance needs path review (4 including branches),Review trunk versus branch vias
-both,critical.findings[146],requirement,USB1_DM,[vendor] H616 USB two-via guidance needs path review (4 including branches),Review trunk versus branch vias
-both,critical.findings[147],requirement,USB2_DP,[vendor] H616 USB two-via guidance needs path review (3 including branches),Review trunk versus branch vias
-both,critical.findings[148],requirement,USB2_DM,[vendor] H616 USB two-via guidance needs path review (3 including branches),Review trunk versus branch vias
-both,critical.findings[149],requirement,USB3_DP,[vendor] H616 USB two-via guidance needs path review (3 including branches),Review trunk versus branch vias
-both,critical.findings[150],requirement,USB3_DM,[vendor] H616 USB two-via guidance needs path review (3 including branches),Review trunk versus branch vias
-production,critical.findings[151],evidence,lpddr4-read-setup,Missing channel or power margin,"Validate model, corner and positive margin"
-production,critical.findings[151],evidence,lpddr4-read-hold,Missing channel or power margin,"Validate model, corner and positive margin"
-production,critical.findings[151],evidence,lpddr4-write-setup,Missing channel or power margin,"Validate model, corner and positive margin"
-production,critical.findings[151],evidence,lpddr4-write-hold,Missing channel or power margin,"Validate model, corner and positive margin"
-production,critical.findings[151],evidence,lpddr4-ca-setup,Missing channel or power margin,"Validate model, corner and positive margin"
-production,critical.findings[151],evidence,lpddr4-ca-hold,Missing channel or power margin,"Validate model, corner and positive margin"
-production,critical.findings[151],evidence,usb0-eye,Missing channel or power margin,"Validate model, corner and positive margin"
-production,critical.findings[151],evidence,usb1-eye,Missing channel or power margin,"Validate model, corner and positive margin"
-production,critical.findings[151],evidence,usb2-eye,Missing channel or power margin,"Validate model, corner and positive margin"
-production,critical.findings[151],evidence,usb3-eye,Missing channel or power margin,"Validate model, corner and positive margin"
-production,critical.findings[151],evidence,pdn-impedance,Missing channel or power margin,"Validate model, corner and positive margin"
-prototype,prototype.findings[151],evidence,kicad,Missing review record,Require board-bound review before release
-prototype,prototype.findings[151],evidence,fabrication,Missing review record,Require board-bound review before release
-prototype,prototype.findings[151],evidence,assembly,Missing review record,Require board-bound review before release
-prototype,prototype.findings[151],evidence,sourcing,Missing review record,Require board-bound review before release
-prototype,prototype.findings[151],evidence,pinout,Missing review record,Require board-bound review before release
-prototype,prototype.findings[151],evidence,power-sequence,Missing review record,Require board-bound review before release
-prototype,prototype.findings[151],evidence,ddr-bringup,Missing review record,Require board-bound review before release
-prototype,prototype.findings[151],evidence,usb-channel,Missing review record,Require board-bound review before release
-prototype,prototype.findings[151],evidence,sensitivity,Missing review record,Require board-bound review before release
-prototype,prototype.findings[151],evidence,risk-register,Missing review record,Require board-bound review before release
+both,critical.findings[99],requirement,DDR_CA1,[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 1 neighbors,Check 2W/4W neighbors in critical.metrics.h616
+both,critical.findings[100],requirement,DDR_CA2,[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 2 neighbors,Check 2W/4W neighbors in critical.metrics.h616
+both,critical.findings[101],requirement,DDR_CA3,[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 1 neighbors,Check 2W/4W neighbors in critical.metrics.h616
+both,critical.findings[102],requirement,DDR_CA4,[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 1 neighbors,Check 2W/4W neighbors in critical.metrics.h616
+both,critical.findings[103],requirement,DDR_CKE0,[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 2 neighbors,Check 2W/4W neighbors in critical.metrics.h616
+both,critical.findings[104],requirement,DDR_CKE1,[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 1 neighbors,Check 2W/4W neighbors in critical.metrics.h616
+both,critical.findings[105],requirement,DDR_CK_N,[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 3 neighbors,Check 2W/4W neighbors in critical.metrics.h616
+both,critical.findings[106],requirement,DDR_CK_P,[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 3 neighbors,Check 2W/4W neighbors in critical.metrics.h616
+both,critical.findings[107],requirement,DDR_CS0,[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 2 neighbors,Check 2W/4W neighbors in critical.metrics.h616
+both,critical.findings[108],requirement,DDR_DM0,[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 1 neighbors,Check 2W/4W neighbors in critical.metrics.h616
+both,critical.findings[109],requirement,DDR_DM2,[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 2 neighbors,Check 2W/4W neighbors in critical.metrics.h616
+both,critical.findings[110],requirement,DDR_DM3,[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 3 neighbors,Check 2W/4W neighbors in critical.metrics.h616
+both,critical.findings[111],requirement,DDR_DQ0,[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 2 neighbors,Check 2W/4W neighbors in critical.metrics.h616
+both,critical.findings[112],requirement,DDR_DQ10,[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 1 neighbors,Check 2W/4W neighbors in critical.metrics.h616
+both,critical.findings[113],requirement,DDR_DQ12,[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 1 neighbors,Check 2W/4W neighbors in critical.metrics.h616
+both,critical.findings[114],requirement,DDR_DQ13,[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 1 neighbors,Check 2W/4W neighbors in critical.metrics.h616
+both,critical.findings[115],requirement,DDR_DQ15,[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 1 neighbors,Check 2W/4W neighbors in critical.metrics.h616
+both,critical.findings[116],requirement,DDR_DQ16,[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 1 neighbors,Check 2W/4W neighbors in critical.metrics.h616
+both,critical.findings[117],requirement,DDR_DQ17,[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 2 neighbors,Check 2W/4W neighbors in critical.metrics.h616
+both,critical.findings[118],requirement,DDR_DQ2,[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 3 neighbors,Check 2W/4W neighbors in critical.metrics.h616
+both,critical.findings[119],requirement,DDR_DQ24,[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 1 neighbors,Check 2W/4W neighbors in critical.metrics.h616
+both,critical.findings[120],requirement,DDR_DQ26,[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 2 neighbors,Check 2W/4W neighbors in critical.metrics.h616
+both,critical.findings[121],requirement,DDR_DQ27,[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 2 neighbors,Check 2W/4W neighbors in critical.metrics.h616
+both,critical.findings[122],requirement,DDR_DQ28,[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 4 neighbors,Check 2W/4W neighbors in critical.metrics.h616
+both,critical.findings[123],requirement,DDR_DQ29,[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 1 neighbors,Check 2W/4W neighbors in critical.metrics.h616
+both,critical.findings[124],requirement,DDR_DQ3,[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 3 neighbors,Check 2W/4W neighbors in critical.metrics.h616
+both,critical.findings[125],requirement,DDR_DQ30,[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 1 neighbors,Check 2W/4W neighbors in critical.metrics.h616
+both,critical.findings[126],requirement,DDR_DQ4,[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 1 neighbors,Check 2W/4W neighbors in critical.metrics.h616
+both,critical.findings[127],requirement,DDR_DQ5,[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 1 neighbors,Check 2W/4W neighbors in critical.metrics.h616
+both,critical.findings[128],requirement,DDR_DQ6,[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 1 neighbors,Check 2W/4W neighbors in critical.metrics.h616
+both,critical.findings[129],requirement,DDR_DQ7,[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 2 neighbors,Check 2W/4W neighbors in critical.metrics.h616
+both,critical.findings[130],requirement,DDR_DQ8,[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 1 neighbors,Check 2W/4W neighbors in critical.metrics.h616
+both,critical.findings[131],requirement,DDR_DQS0_N,[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 2 neighbors,Check 2W/4W neighbors in critical.metrics.h616
+both,critical.findings[132],requirement,DDR_DQS0_P,[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 2 neighbors,Check 2W/4W neighbors in critical.metrics.h616
+both,critical.findings[133],requirement,DDR_DQS1_N,[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 2 neighbors,Check 2W/4W neighbors in critical.metrics.h616
+both,critical.findings[134],requirement,DDR_DQS1_P,[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 1 neighbors,Check 2W/4W neighbors in critical.metrics.h616
+both,critical.findings[135],requirement,DDR_DQS2_N,[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 3 neighbors,Check 2W/4W neighbors in critical.metrics.h616
+both,critical.findings[136],requirement,DDR_DQS2_P,[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 1 neighbors,Check 2W/4W neighbors in critical.metrics.h616
+both,critical.findings[137],requirement,DDR_DQS3_N,[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 4 neighbors,Check 2W/4W neighbors in critical.metrics.h616
+both,critical.findings[138],requirement,DDR_DQS3_P,[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 3 neighbors,Check 2W/4W neighbors in critical.metrics.h616
+both,critical.findings[139],requirement,DDR_ODT0,[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 2 neighbors,Check 2W/4W neighbors in critical.metrics.h616
+both,critical.findings[140],requirement,DDR_ODT1,[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 2 neighbors,Check 2W/4W neighbors in critical.metrics.h616
+both,critical.findings[141],requirement,DDR_RST_N,[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 2 neighbors,Check 2W/4W neighbors in critical.metrics.h616
+both,critical.findings[142],requirement,USB0_DP,[vendor] H616 USB two-via guidance needs path review (3 including branches),Review trunk versus branch vias
+both,critical.findings[143],requirement,USB0_DM,[vendor] H616 USB two-via guidance needs path review (4 including branches),Review trunk versus branch vias
+both,critical.findings[144],requirement,USB1_DP,[vendor] H616 USB two-via guidance needs path review (4 including branches),Review trunk versus branch vias
+both,critical.findings[145],requirement,USB1_DM,[vendor] H616 USB two-via guidance needs path review (4 including branches),Review trunk versus branch vias
+both,critical.findings[146],requirement,USB2_DP,[vendor] H616 USB two-via guidance needs path review (3 including branches),Review trunk versus branch vias
+both,critical.findings[147],requirement,USB2_DM,[vendor] H616 USB two-via guidance needs path review (3 including branches),Review trunk versus branch vias
+both,critical.findings[148],requirement,USB3_DP,[vendor] H616 USB two-via guidance needs path review (3 including branches),Review trunk versus branch vias
+both,critical.findings[149],requirement,USB3_DM,[vendor] H616 USB two-via guidance needs path review (3 including branches),Review trunk versus branch vias
+production,critical.findings[150],evidence,lpddr4-read-setup,Missing channel or power margin,"Validate model, corner and positive margin"
+production,critical.findings[150],evidence,lpddr4-read-hold,Missing channel or power margin,"Validate model, corner and positive margin"
+production,critical.findings[150],evidence,lpddr4-write-setup,Missing channel or power margin,"Validate model, corner and positive margin"
+production,critical.findings[150],evidence,lpddr4-write-hold,Missing channel or power margin,"Validate model, corner and positive margin"
+production,critical.findings[150],evidence,lpddr4-ca-setup,Missing channel or power margin,"Validate model, corner and positive margin"
+production,critical.findings[150],evidence,lpddr4-ca-hold,Missing channel or power margin,"Validate model, corner and positive margin"
+production,critical.findings[150],evidence,usb0-eye,Missing channel or power margin,"Validate model, corner and positive margin"
+production,critical.findings[150],evidence,usb1-eye,Missing channel or power margin,"Validate model, corner and positive margin"
+production,critical.findings[150],evidence,usb2-eye,Missing channel or power margin,"Validate model, corner and positive margin"
+production,critical.findings[150],evidence,usb3-eye,Missing channel or power margin,"Validate model, corner and positive margin"
+production,critical.findings[150],evidence,pdn-impedance,Missing channel or power margin,"Validate model, corner and positive margin"
+prototype,prototype.findings[150],evidence,kicad,Missing review record,Require board-bound review before release
+prototype,prototype.findings[150],evidence,fabrication,Missing review record,Require board-bound review before release
+prototype,prototype.findings[150],evidence,assembly,Missing review record,Require board-bound review before release
+prototype,prototype.findings[150],evidence,sourcing,Missing review record,Require board-bound review before release
+prototype,prototype.findings[150],evidence,pinout,Missing review record,Require board-bound review before release
+prototype,prototype.findings[150],evidence,power-sequence,Missing review record,Require board-bound review before release
+prototype,prototype.findings[150],evidence,ddr-bringup,Missing review record,Require board-bound review before release
+prototype,prototype.findings[150],evidence,usb-channel,Missing review record,Require board-bound review before release
+prototype,prototype.findings[150],evidence,sensitivity,Missing review record,Require board-bound review before release
+prototype,prototype.findings[150],evidence,risk-register,Missing review record,Require board-bound review before release
 geometry,routing.findings[0],heuristic,DDR_DQS0,DDR_DQS0_P/DDR_DQS0_N: the halves run side by side for only 0% of their length outside the ball field (at least 50%),Compare actual fanout and trunk before replacing copper
 geometry,routing.findings[1],heuristic,DDR_DQS2,DDR_DQS2_P/DDR_DQS2_N: the halves run side by side for 69% of their length,Compare actual fanout and trunk before replacing copper
 geometry,routing.findings[2],heuristic,DDR_DQS3,DDR_DQS3_N: 4 vias (the group allows 2 for its 2 ends),Compare actual fanout and trunk before replacing copper
@@ -249,42 +254,43 @@ geometry,routing.findings[5],heuristic,DDR_CA,DDR_CA0: 4 vias (the group allows 
 geometry,routing.findings[6],heuristic,DDR_CA,DDR_CA2: 5 vias (the group allows 3 for its 3 ends),Compare actual fanout and trunk before replacing copper
 geometry,routing.findings[7],heuristic,DDR_CA,DDR_CA4: 4 vias (the group allows 3 for its 3 ends),Compare actual fanout and trunk before replacing copper
 geometry,routing.findings[8],heuristic,DDR_CA,DDR_CA5: 7 vias (the group allows 3 for its 3 ends),Compare actual fanout and trunk before replacing copper
-geometry,routing.findings[9],heuristic,DDR_CA,DDR_CS0: routed length is 1.985x the shortest octilinear path (meanders excluded),Compare actual fanout and trunk before replacing copper
+geometry,routing.findings[9],heuristic,DDR_CA,DDR_CS0: routed length is 2.012x the shortest octilinear path (meanders excluded),Compare actual fanout and trunk before replacing copper
 geometry,routing.findings[10],heuristic,DDR_CA,DDR_CS0: 4 vias (the group allows 3 for its 3 ends),Compare actual fanout and trunk before replacing copper
-geometry,routing.findings[11],heuristic,DDR_CA,DDR_CS1: routed length is 1.927x the shortest octilinear path (meanders excluded),Compare actual fanout and trunk before replacing copper
+geometry,routing.findings[11],heuristic,DDR_CA,DDR_CS1: routed length is 1.947x the shortest octilinear path (meanders excluded),Compare actual fanout and trunk before replacing copper
 geometry,routing.findings[12],heuristic,DDR_CA,DDR_CS1: 4 vias (the group allows 3 for its 3 ends),Compare actual fanout and trunk before replacing copper
 geometry,routing.findings[13],heuristic,DDR_CA,via counts differ by 4 inside the group: every net of a lane takes the same layer changes,Compare actual fanout and trunk before replacing copper
-geometry,routing.findings[14],heuristic,DDR_CA,"only 48% of the group's copper is on its main layer In7.Cu (a byte lane or bus runs on one layer, apart from its breakout)",Compare actual fanout and trunk before replacing copper
-geometry,routing.findings[15],heuristic,DDR_CKE,DDR_CKE0: 5 vias (the group allows 3 for its 3 ends),Compare actual fanout and trunk before replacing copper
-geometry,routing.findings[16],heuristic,DDR_CKE,DDR_CKE1: 4 vias (the group allows 3 for its 3 ends),Compare actual fanout and trunk before replacing copper
-geometry,routing.findings[17],heuristic,DDR_CKE,via counts differ by 1 inside the group,Compare actual fanout and trunk before replacing copper
-geometry,routing.findings[18],heuristic,DDR_CTRL,"DDR_ODT0: the width changes 3 times outside the ball field (neck down once inside it, widen once at its edge)",Compare actual fanout and trunk before replacing copper
-geometry,routing.findings[19],heuristic,DDR_CTRL,DDR_ODT0: 4 vias (the group allows 3 for its 3 ends),Compare actual fanout and trunk before replacing copper
-geometry,routing.findings[20],heuristic,DDR_CTRL,DDR_ODT1: 4 vias (the group allows 3 for its 3 ends),Compare actual fanout and trunk before replacing copper
-geometry,routing.findings[21],heuristic,DDR_CTRL,via counts differ by 2 inside the group: every net of a lane takes the same layer changes,Compare actual fanout and trunk before replacing copper
-geometry,routing.findings[22],heuristic,DDR_CTRL,"only 40% of the group's copper is on its main layer In6.Cu (a byte lane or bus runs on one layer, apart from its breakout)",Compare actual fanout and trunk before replacing copper
-geometry,routing.findings[23],heuristic,DDR_BYTE0,DDR_DQ4: 4 vias (the group allows 2 for its 2 ends),Compare actual fanout and trunk before replacing copper
-geometry,routing.findings[24],heuristic,DDR_BYTE0,DDR_DQ5: 4 vias (the group allows 2 for its 2 ends),Compare actual fanout and trunk before replacing copper
-geometry,routing.findings[25],heuristic,DDR_BYTE0,via counts differ by 2 inside the group: every net of a lane takes the same layer changes,Compare actual fanout and trunk before replacing copper
-geometry,routing.findings[26],heuristic,DDR_BYTE1,DDR_DQ12: routed length is 2.463x the shortest octilinear path (meanders excluded),Compare actual fanout and trunk before replacing copper
-geometry,routing.findings[27],heuristic,DDR_BYTE1,DDR_DQ15: routed length is 1.611x the shortest octilinear path (meanders excluded),Compare actual fanout and trunk before replacing copper
-geometry,routing.findings[28],heuristic,DDR_BYTE2,DDR_DQ18: routed length is 1.712x the shortest octilinear path (meanders excluded),Compare actual fanout and trunk before replacing copper
-geometry,routing.findings[29],heuristic,DDR_BYTE2,DDR_DQ18: 4 vias (the group allows 2 for its 2 ends),Compare actual fanout and trunk before replacing copper
-geometry,routing.findings[30],heuristic,DDR_BYTE2,DDR_DQ21: 4 vias (the group allows 2 for its 2 ends),Compare actual fanout and trunk before replacing copper
-geometry,routing.findings[31],heuristic,DDR_BYTE2,DDR_DQ22: routed length is 1.735x the shortest octilinear path (meanders excluded),Compare actual fanout and trunk before replacing copper
-geometry,routing.findings[32],heuristic,DDR_BYTE2,DDR_DQ23: 4 vias (the group allows 2 for its 2 ends),Compare actual fanout and trunk before replacing copper
-geometry,routing.findings[33],heuristic,DDR_BYTE2,via counts differ by 2 inside the group: every net of a lane takes the same layer changes,Compare actual fanout and trunk before replacing copper
-geometry,routing.findings[34],heuristic,DDR_BYTE3,DDR_DQ24: 3 vias (the group allows 2 for its 2 ends),Compare actual fanout and trunk before replacing copper
-geometry,routing.findings[35],heuristic,DDR_BYTE3,DDR_DQ30: routed length is 2.077x the shortest octilinear path (meanders excluded),Compare actual fanout and trunk before replacing copper
-geometry,routing.findings[36],heuristic,DDR_BYTE3,via counts differ by 1 inside the group,Compare actual fanout and trunk before replacing copper
-geometry,routing.findings[37],heuristic,DDR_BYTE3,"only 68% of the group's copper is on its main layer In2.Cu (a byte lane or bus runs on one layer, apart from its breakout)",Compare actual fanout and trunk before replacing copper
-geometry,routing.findings[38],heuristic,HDMI_TMDS,HTX2_P: 0.5 mm in 1 segments at angles other than 0/45/90 degrees,Compare actual fanout and trunk before replacing copper
-geometry,routing.findings[39],heuristic,USB_DIFF,USB2_DP: 1 isolated tall bumps (a single U-turn taller than 15 W acts as a stub),Compare actual fanout and trunk before replacing copper
-geometry,routing.findings[40],heuristic,USB_DIFF,via counts differ by 1 inside the group,Compare actual fanout and trunk before replacing copper
-geometry,routing.findings[41],heuristic,USB_DIFF,"USB1_DP/USB1_DM: the halves run on different layers (B.Cu,F.Cu vs F.Cu,In3.Cu)",Compare actual fanout and trunk before replacing copper
-geometry,routing.findings[42],heuristic,USB_DIFF,USB1_DP/USB1_DM: the halves run side by side for only 6% of their length outside the ball field (at least 50%),Compare actual fanout and trunk before replacing copper
-geometry,routing.findings[43],heuristic,USB_DIFF,"USB2_DP/USB2_DM: the halves run on different layers (In2.Cu vs F.Cu,In2.Cu)",Compare actual fanout and trunk before replacing copper
-geometry,routing.findings[44],heuristic,USB_DIFF,"USB3_DP/USB3_DM: the halves run on different layers (In6.Cu vs F.Cu,In6.Cu)",Compare actual fanout and trunk before replacing copper
+geometry,routing.findings[14],heuristic,DDR_CA,"only 47% of the group's copper is on its main layer In7.Cu (a byte lane or bus runs on one layer, apart from its breakout)",Compare actual fanout and trunk before replacing copper
+geometry,routing.findings[15],heuristic,DDR_CKE,DDR_CKE0: routed length is 1.617x the shortest octilinear path (meanders excluded),Compare actual fanout and trunk before replacing copper
+geometry,routing.findings[16],heuristic,DDR_CKE,DDR_CKE0: 5 vias (the group allows 3 for its 3 ends),Compare actual fanout and trunk before replacing copper
+geometry,routing.findings[17],heuristic,DDR_CKE,DDR_CKE1: 4 vias (the group allows 3 for its 3 ends),Compare actual fanout and trunk before replacing copper
+geometry,routing.findings[18],heuristic,DDR_CKE,via counts differ by 1 inside the group,Compare actual fanout and trunk before replacing copper
+geometry,routing.findings[19],heuristic,DDR_CTRL,"DDR_ODT0: the width changes 3 times outside the ball field (neck down once inside it, widen once at its edge)",Compare actual fanout and trunk before replacing copper
+geometry,routing.findings[20],heuristic,DDR_CTRL,DDR_ODT0: 4 vias (the group allows 3 for its 3 ends),Compare actual fanout and trunk before replacing copper
+geometry,routing.findings[21],heuristic,DDR_CTRL,DDR_ODT1: 4 vias (the group allows 3 for its 3 ends),Compare actual fanout and trunk before replacing copper
+geometry,routing.findings[22],heuristic,DDR_CTRL,via counts differ by 2 inside the group: every net of a lane takes the same layer changes,Compare actual fanout and trunk before replacing copper
+geometry,routing.findings[23],heuristic,DDR_CTRL,"only 40% of the group's copper is on its main layer In6.Cu (a byte lane or bus runs on one layer, apart from its breakout)",Compare actual fanout and trunk before replacing copper
+geometry,routing.findings[24],heuristic,DDR_BYTE0,DDR_DQ4: 4 vias (the group allows 2 for its 2 ends),Compare actual fanout and trunk before replacing copper
+geometry,routing.findings[25],heuristic,DDR_BYTE0,DDR_DQ5: 4 vias (the group allows 2 for its 2 ends),Compare actual fanout and trunk before replacing copper
+geometry,routing.findings[26],heuristic,DDR_BYTE0,via counts differ by 2 inside the group: every net of a lane takes the same layer changes,Compare actual fanout and trunk before replacing copper
+geometry,routing.findings[27],heuristic,DDR_BYTE1,DDR_DQ12: routed length is 2.406x the shortest octilinear path (meanders excluded),Compare actual fanout and trunk before replacing copper
+geometry,routing.findings[28],heuristic,DDR_BYTE1,DDR_DQ15: routed length is 1.639x the shortest octilinear path (meanders excluded),Compare actual fanout and trunk before replacing copper
+geometry,routing.findings[29],heuristic,DDR_BYTE2,DDR_DQ18: routed length is 1.687x the shortest octilinear path (meanders excluded),Compare actual fanout and trunk before replacing copper
+geometry,routing.findings[30],heuristic,DDR_BYTE2,DDR_DQ18: 4 vias (the group allows 2 for its 2 ends),Compare actual fanout and trunk before replacing copper
+geometry,routing.findings[31],heuristic,DDR_BYTE2,DDR_DQ21: 4 vias (the group allows 2 for its 2 ends),Compare actual fanout and trunk before replacing copper
+geometry,routing.findings[32],heuristic,DDR_BYTE2,DDR_DQ22: routed length is 1.714x the shortest octilinear path (meanders excluded),Compare actual fanout and trunk before replacing copper
+geometry,routing.findings[33],heuristic,DDR_BYTE2,DDR_DQ23: 4 vias (the group allows 2 for its 2 ends),Compare actual fanout and trunk before replacing copper
+geometry,routing.findings[34],heuristic,DDR_BYTE2,via counts differ by 2 inside the group: every net of a lane takes the same layer changes,Compare actual fanout and trunk before replacing copper
+geometry,routing.findings[35],heuristic,DDR_BYTE3,DDR_DQ24: 3 vias (the group allows 2 for its 2 ends),Compare actual fanout and trunk before replacing copper
+geometry,routing.findings[36],heuristic,DDR_BYTE3,DDR_DQ30: routed length is 2.057x the shortest octilinear path (meanders excluded),Compare actual fanout and trunk before replacing copper
+geometry,routing.findings[37],heuristic,DDR_BYTE3,via counts differ by 1 inside the group,Compare actual fanout and trunk before replacing copper
+geometry,routing.findings[38],heuristic,DDR_BYTE3,"only 68% of the group's copper is on its main layer In2.Cu (a byte lane or bus runs on one layer, apart from its breakout)",Compare actual fanout and trunk before replacing copper
+geometry,routing.findings[39],heuristic,HDMI_TMDS,HTX2_P: 0.5 mm in 1 segments at angles other than 0/45/90 degrees,Compare actual fanout and trunk before replacing copper
+geometry,routing.findings[40],heuristic,USB_DIFF,USB2_DP: 1 isolated tall bumps (a single U-turn taller than 15 W acts as a stub),Compare actual fanout and trunk before replacing copper
+geometry,routing.findings[41],heuristic,USB_DIFF,via counts differ by 1 inside the group,Compare actual fanout and trunk before replacing copper
+geometry,routing.findings[42],heuristic,USB_DIFF,"USB1_DP/USB1_DM: the halves run on different layers (B.Cu,F.Cu vs F.Cu,In3.Cu)",Compare actual fanout and trunk before replacing copper
+geometry,routing.findings[43],heuristic,USB_DIFF,USB1_DP/USB1_DM: the halves run side by side for only 6% of their length outside the ball field (at least 50%),Compare actual fanout and trunk before replacing copper
+geometry,routing.findings[44],heuristic,USB_DIFF,"USB2_DP/USB2_DM: the halves run on different layers (In2.Cu vs F.Cu,In2.Cu)",Compare actual fanout and trunk before replacing copper
+geometry,routing.findings[45],heuristic,USB_DIFF,"USB3_DP/USB3_DM: the halves run on different layers (In6.Cu vs F.Cu,In6.Cu)",Compare actual fanout and trunk before replacing copper
 both,SK hynix rev 1.1 p6,evidence,UD1.A8,Board route for ZQ1 to NC,Review optional copper or remove it. NC is not a second rank.
 both,SK hynix rev 1.1 p6,evidence,UD1.H3,Board route for CS1 to NC,Review optional copper or remove it. NC is not a second rank.
 both,SK hynix rev 1.1 p6,evidence,UD1.R3,Board route for CS1 to NC,Review optional copper or remove it. NC is not a second rank.

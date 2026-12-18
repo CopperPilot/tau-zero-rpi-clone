@@ -1,0 +1,111 @@
+(footprint "D_DFN0603-2_TPESD0P2RF"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(property "Reference" "ED23"
+		(at 0 0 0)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "79740590-c5e5-4344-8982-34303c4eedfa")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Value" "TPESD0P2RF-02LS"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "ea4a9351-e3bb-4b5e-a994-5ba5af2c1567")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Datasheet" "https://xonstorage.z8.web.core.windows.net/pdf/techpublic_tpesd0p2rf02ls_apr22_xonlink.pdf"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "43bd57b3-05a6-4e17-bdce-6145be85e84d")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "8816610a-b374-4fd0-b241-3e488b498199")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "LCSC Part" "C970028"
+		(at 0 0 0)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "e4747245-bfb1-4da8-afe8-052ce19be105")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "MPN" "TPESD0P2RF-02LS"
+		(at 0 0 0)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "56425575-b11e-49c6-b107-6cc44bd44dfb")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_rect
+		(start -0.2 -0.375)
+		(end 0.2 0.375)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "f2fa474c-9262-4911-8b68-6b538906f3af")
+	)
+	(fp_rect
+		(start -0.15 -0.3)
+		(end 0.15 0.3)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "ff3a48d9-d7fb-47cf-a9b3-176a7cf5971b")
+	)
+	(pad "1" smd rect
+		(at 0 -0.2)
+		(size 0.3 0.25)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(thermal_bridge_angle 45)
+		(uuid "dd180505-1f41-429d-becb-1815c9940db6")
+	)
+	(pad "2" smd rect
+		(at 0 0.2)
+		(size 0.3 0.25)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(thermal_bridge_angle 45)
+		(uuid "c02f5a92-fb6e-4a8a-8bb4-73dd66a6f1ad")
+	)
+	(embedded_fonts no)
+)
