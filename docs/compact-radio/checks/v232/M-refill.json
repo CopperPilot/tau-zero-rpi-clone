@@ -1,0 +1,131 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-19T00:44:33",
+    "ignored_checks": [],
+    "included_severities": [
+        "error",
+        "warning"
+    ],
+    "kicad_version": "10.0.4",
+    "schematic_parity": [],
+    "source": "tau-zero-rpi-clone.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2000 mm; actual 0.1986 mm)",
+            "items": [
+                {
+                    "description": "Track [HTX2_N] on F.Cu, length 0.3000 mm",
+                    "pos": {
+                        "x": 160.46,
+                        "y": 97.77
+                    },
+                    "uuid": "3a0b5223-0fe8-4381-8060-d3f8824879c2"
+                },
+                {
+                    "description": "Micro via [GND] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 160.52,
+                        "y": 98.36
+                    },
+                    "uuid": "0aff09af-b30c-4d4e-8d00-09cfed49704e"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2000 mm; actual 0.1986 mm)",
+            "items": [
+                {
+                    "description": "Track [HTX2_P] on F.Cu, length 0.2500 mm",
+                    "pos": {
+                        "x": 159.96,
+                        "y": 97.82
+                    },
+                    "uuid": "255b803e-46cc-4cf9-b875-dcf4de033d88"
+                },
+                {
+                    "description": "Micro via [GND] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 159.9,
+                        "y": 98.36
+                    },
+                    "uuid": "1cf1b6c7-6cf0-4f85-b9fe-7e71481a4563"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2000 mm; actual 0.1952 mm)",
+            "items": [
+                {
+                    "description": "Track [HTXC_P] on F.Cu, length 0.3300 mm",
+                    "pos": {
+                        "x": 164.08,
+                        "y": 97.74
+                    },
+                    "uuid": "a34349e2-0358-4ccc-9c13-390b6cd33978"
+                },
+                {
+                    "description": "Micro via [GND] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 164.04,
+                        "y": 98.36
+                    },
+                    "uuid": "ea6d24c1-cee2-4355-ae22-96c1d5f59931"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2000 mm; actual 0.1952 mm)",
+            "items": [
+                {
+                    "description": "Track [HTX1_N] on F.Cu, length 0.3900 mm",
+                    "pos": {
+                        "x": 161.96,
+                        "y": 97.68
+                    },
+                    "uuid": "69ede109-2b79-47b6-9e25-82157430a319"
+                },
+                {
+                    "description": "Micro via [GND] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 162.0,
+                        "y": 98.36
+                    },
+                    "uuid": "98d1098d-9cc2-42b5-8c0d-d295b0275cf5"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2000 mm; actual 0.1952 mm)",
+            "items": [
+                {
+                    "description": "Track [HTX0_P] on F.Cu, length 0.3600 mm",
+                    "pos": {
+                        "x": 162.58,
+                        "y": 97.71
+                    },
+                    "uuid": "28e152ff-0ba3-422c-ad89-de1ed7dd48c7"
+                },
+                {
+                    "description": "Micro via [GND] on F.Cu - In1.Cu",
+                    "pos": {
+                        "x": 162.54,
+                        "y": 98.36
+                    },
+                    "uuid": "84fed3e6-8f3e-4004-8ded-4c889807a4ad"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        }
+    ]
+}
