@@ -70,4 +70,5 @@ for sign, shift, z0, er in product([-1,1], [-80,-40,0,40,80], [45,50,55], [2.8,3
     worst, at = min((loss(i),i) for i in range(2400,2501))
     rf.append(dict(resonance_shift_MHz=shift, R_ohm=resistance, Q=q, Z0=z0, effective_er=er,
                    minimum_return_loss_dB=worst, at_MHz=at, center_dB=loss(2450)))
-print(json.dumps(dict(feed_mm=length, power=power, thermal=thermal, rf=rf),indent=2))
+if __name__ == "__main__":
+    print(json.dumps(dict(feed_mm=length, power=power, thermal=thermal, rf=rf),indent=2))

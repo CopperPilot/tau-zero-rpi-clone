@@ -22,9 +22,11 @@ expected = {
     "Net-(U2-LX3)": "U2.3 LP3.1", "Net-(U3-LX)": "U3.3 L2.1",
     "+0V9_VDD_CPU": "LP2.2 U2.1", "+0V9_VDD_SYS": "LP1.2 U2.16",
     "+1V1_VCC_DRAM": "LP3.2 U2.4", "+1V8": "U2.15 U60.F6 RD6.2",
-    "VDD18_LPDDR": "RD6.1", "+3V3_VCC_IO": "U2.12 R42.2 RP5.1 RP7.1 RS7.1 RS9.1 U5.4",
+    "VDD18_LPDDR": "RD6.1", "+3V3_VCC_IO": "U2.12 R39.1 R42.2 RP5.1 RP7.1 RS7.1 RS9.1 U5.4",
     "+3V3": "L2.2 U60.F7 U60.B7", "USB1_VBUS": "U4.1", "HDMI_5V": "U5.1",
-    "GND": "CP12.2 U6.8 U4.2 U5.2 U2.21 U2.9 U3.2",
+    "ILIM": "U6.9 RE2.1",
+    "Net-(U3-EN)": "R39.2 R46.1 U3.1",
+    "GND": "RE2.2 R46.2 CP12.2 U6.8 U4.2 U5.2 U2.21 U2.9 U3.2",
     "PMU_IRQ_N": "U2.11 U1.F1 R42.1", "PMU_SDA": "U2.5 RP7.2 U1.B18",
     "PMU_SCK": "U2.6 RP5.2 U1.C18", "Net-(U2-VREF)": "U2.8 CP12.1",
     "AP_RESET_N": "U2.13 RS1.2", "Net-(U1C-~{RESET})": "U1.A16 CS3.1 RS1.1 RS7.2",
@@ -35,7 +37,7 @@ for name, required in expected.items():
     if missing := set(required.split()) - set(pins):
         raise SystemExit(f"{name} missing {missing}")
 values = {p.get("ref"):p.findtext("value") for p in xml.findall(".//comp")}
-for ref, value in {"R42":"4.7k","CP12":"1uF","RP5":"2.2k","RP7":"2.2k",
+for ref, value in {"R39":"10k","R46":"100k","RE2":"1.33k","R42":"4.7k","CP12":"1uF","RP5":"2.2k","RP7":"2.2k",
                    "R40":"100k","R41":"22k","R45":"8.2k","RH12":"15k",
                    "R10":"0R","CW12":"10pF","CW13":"10pF","L4":"4.7nH"}.items():
     if values.get(ref) != value:
