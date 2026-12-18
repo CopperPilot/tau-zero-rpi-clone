@@ -1,0 +1,45 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-18T21:34:50",
+    "ignored_checks": [],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.4",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/b51f3e47-8da8-4bdc-8a25-33dc6673dfe6",
+            "violations": []
+        },
+        {
+            "path": "/Dual USB-C Power/Data, Status LEDs & CYW43438 Wi-Fi/BT/",
+            "uuid_path": "/b51f3e47-8da8-4bdc-8a25-33dc6673dfe6/b4a26677-b9dc-482c-a943-5b1fd0a71d65",
+            "violations": []
+        },
+        {
+            "path": "/5V Power Distribution, AXP313A PMIC & SY8089AAC 3.3V Buck/",
+            "uuid_path": "/b51f3e47-8da8-4bdc-8a25-33dc6673dfe6/b175714d-d2fb-44eb-8dfd-52937ad4e9b3",
+            "violations": []
+        },
+        {
+            "path": "/Allwinner H616 SoC Core, 24MHz Clock & SPI0 NOR Boot Flash/",
+            "uuid_path": "/b51f3e47-8da8-4bdc-8a25-33dc6673dfe6/a2553aa8-62eb-40f4-9e36-66beeb18a5a1",
+            "violations": []
+        },
+        {
+            "path": "/1GB 32-Bit LPDDR4 SDRAM Subsystem/",
+            "uuid_path": "/b51f3e47-8da8-4bdc-8a25-33dc6673dfe6/f2a8d6e4-3db5-49b3-a57a-919493e9f47c",
+            "violations": []
+        },
+        {
+            "path": "/Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/",
+            "uuid_path": "/b51f3e47-8da8-4bdc-8a25-33dc6673dfe6/f75049cd-df7f-4642-a713-bcdb5d7193ab",
+            "violations": []
+        }
+    ],
+    "source": "tau-zero-rpi-clone.kicad_sch"
+}
