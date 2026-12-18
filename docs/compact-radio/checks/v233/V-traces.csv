@@ -1,0 +1,7 @@
+net,changed_before_mm,changed_after_mm,rows_before,rows_after,vias_before,vias_after
++1V8,10.647752,10.545975,7,6,1,1
++3V3,4.755523,3.732828,7,4,1,1
+Net-(U1C-~{RESET}),1.567401,1.592254,4,4,0,0
+SPI0_MOSI,5.21188,5.23259,3,2,1,1
+UART0_RX_PH1,14.6916,14.724382,8,8,2,2
+WL_SDIO_D2,12.629342,12.629342,4,4,1,1
