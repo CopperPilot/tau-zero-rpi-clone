@@ -1,0 +1,11 @@
+{
+  "files": {
+    "final-hold/hardware/tau-zero-rpi-clone.kicad_pcb": "fbc15b6621b6b231e401ab661f99e18405cdc5d96717db28d95f7b4cc5f427e8",
+    "final-hold/fab/tau-zero-rpi-clone-gerbers.zip": "824eeef7c969e4a0fb35d1006d63b769afba0780996ac1bf7fd8625148980ba1",
+    "final-hold/fab/tau-zero-rpi-clone-bom.csv": "c49e712f4221528ab4c5ce7f1cdc4e091ce5d52a17fb98806b9ba7c32dcdf3e6",
+    "final-hold/fab/tau-zero-rpi-clone-cpl.csv": "af9b1e4bce5ac0f1df6552c8f604d834062b5899c0727ca150d4bfcdb2809bc0",
+    "dfm224/fab/tau-zero-rpi-clone-cpl.csv": "ba17b36d90b659c6cbeba3f3c9ee640304491a7813c31ebbf885900354f2b387",
+    "dfm-review/rotation-review-only.csv": "a8d9947e56e56c67e55f65a0e7e2e2671a094caaae13ebdeba58311fd63db5e1"
+  },
+  "release": false
+}
