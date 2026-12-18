@@ -7,13 +7,13 @@
     "findings": [],
     "metrics": {
       "assembled_by_side": {
-        "top": 195
+        "top": 201
       },
       "disallowed_placements": [],
       "placement_errors": 0,
       "overlapping_pad_pairs": 0,
-      "bom_lines": 72,
-      "placements": 195,
+      "bom_lines": 73,
+      "placements": 201,
       "gerber_files": 24,
       "gerber_copper_layers_checked": 10,
       "gerber_copper_layers_differ": 0,
@@ -22,6 +22,6 @@
       "plot_mismatches": []
     },
     "evidence": [],
-    "seconds": 8.2
+    "seconds": 7.56
   }
 ]

@@ -10,7 +10,7 @@
       "kind": "diff_pairs",
       "tolerance_mm": 0.1,
       "diff_impedance_ohm": 100.0,
-      "source": "Allwinner H616 hardware guide v1.0 §2.4 for 50/100 ohm nominal targets. TI AM62x limits are comparative engineering heuristics only.",
+      "source": "Allwinner H616 hardware guide v1.0 \u00a72.4 for 50/100 ohm nominal targets. TI AM62x limits are comparative engineering heuristics only.",
       "max_vias": 2
     },
     {
@@ -22,7 +22,7 @@
       "kind": "diff_pairs",
       "tolerance_mm": 0.2,
       "diff_impedance_ohm": 100.0,
-      "source": "Allwinner H616 hardware guide v1.0 §2.4 for 50/100 ohm nominal targets. TI AM62x limits are comparative engineering heuristics only.",
+      "source": "Allwinner H616 hardware guide v1.0 \u00a72.4 for 50/100 ohm nominal targets. TI AM62x limits are comparative engineering heuristics only.",
       "max_vias": 2
     },
     {
@@ -34,7 +34,7 @@
       "kind": "diff_pairs",
       "tolerance_mm": 0.2,
       "diff_impedance_ohm": 100.0,
-      "source": "Allwinner H616 hardware guide v1.0 §2.4 for 50/100 ohm nominal targets. TI AM62x limits are comparative engineering heuristics only.",
+      "source": "Allwinner H616 hardware guide v1.0 \u00a72.4 for 50/100 ohm nominal targets. TI AM62x limits are comparative engineering heuristics only.",
       "max_vias": 2
     },
     {
@@ -46,7 +46,7 @@
       "kind": "diff_pairs",
       "tolerance_mm": 0.2,
       "diff_impedance_ohm": 100.0,
-      "source": "Allwinner H616 hardware guide v1.0 §2.4 for 50/100 ohm nominal targets. TI AM62x limits are comparative engineering heuristics only.",
+      "source": "Allwinner H616 hardware guide v1.0 \u00a72.4 for 50/100 ohm nominal targets. TI AM62x limits are comparative engineering heuristics only.",
       "max_vias": 2
     },
     {
@@ -58,7 +58,7 @@
       "kind": "diff_pairs",
       "tolerance_mm": 0.2,
       "diff_impedance_ohm": 100.0,
-      "source": "Allwinner H616 hardware guide v1.0 §2.4 for 50/100 ohm nominal targets. TI AM62x limits are comparative engineering heuristics only.",
+      "source": "Allwinner H616 hardware guide v1.0 \u00a72.4 for 50/100 ohm nominal targets. TI AM62x limits are comparative engineering heuristics only.",
       "max_vias": 2
     },
     {
@@ -75,7 +75,7 @@
       ],
       "tolerance_mm": 44.0,
       "impedance_ohm": 50.0,
-      "source": "Allwinner H616 hardware guide v1.0 §2.4 for 50/100 ohm nominal targets. TI AM62x limits are comparative engineering heuristics only.",
+      "source": "Allwinner H616 hardware guide v1.0 \u00a72.4 for 50/100 ohm nominal targets. TI AM62x limits are comparative engineering heuristics only.",
       "max_vias": 2
     },
     {
@@ -86,7 +86,7 @@
       ],
       "tolerance_mm": 44.0,
       "impedance_ohm": 50.0,
-      "source": "Allwinner H616 hardware guide v1.0 §2.4 for 50/100 ohm nominal targets. TI AM62x limits are comparative engineering heuristics only.",
+      "source": "Allwinner H616 hardware guide v1.0 \u00a72.4 for 50/100 ohm nominal targets. TI AM62x limits are comparative engineering heuristics only.",
       "max_vias": 2
     },
     {
@@ -115,7 +115,7 @@
       ],
       "tolerance_mm": 21.0,
       "impedance_ohm": 50.0,
-      "source": "Allwinner H616 hardware guide v1.0 §2.4 for 50/100 ohm nominal targets. TI AM62x limits are comparative engineering heuristics only.",
+      "source": "Allwinner H616 hardware guide v1.0 \u00a72.4 for 50/100 ohm nominal targets. TI AM62x limits are comparative engineering heuristics only.",
       "max_vias": 2
     },
     {
@@ -133,7 +133,7 @@
       ],
       "tolerance_mm": 21.0,
       "impedance_ohm": 50.0,
-      "source": "Allwinner H616 hardware guide v1.0 §2.4 for 50/100 ohm nominal targets. TI AM62x limits are comparative engineering heuristics only.",
+      "source": "Allwinner H616 hardware guide v1.0 \u00a72.4 for 50/100 ohm nominal targets. TI AM62x limits are comparative engineering heuristics only.",
       "max_vias": 2
     },
     {
@@ -151,7 +151,7 @@
       ],
       "tolerance_mm": 21.0,
       "impedance_ohm": 50.0,
-      "source": "Allwinner H616 hardware guide v1.0 §2.4 for 50/100 ohm nominal targets. TI AM62x limits are comparative engineering heuristics only.",
+      "source": "Allwinner H616 hardware guide v1.0 \u00a72.4 for 50/100 ohm nominal targets. TI AM62x limits are comparative engineering heuristics only.",
       "max_vias": 2
     },
     {
@@ -169,7 +169,7 @@
       ],
       "tolerance_mm": 21.0,
       "impedance_ohm": 50.0,
-      "source": "Allwinner H616 hardware guide v1.0 §2.4 for 50/100 ohm nominal targets. TI AM62x limits are comparative engineering heuristics only.",
+      "source": "Allwinner H616 hardware guide v1.0 \u00a72.4 for 50/100 ohm nominal targets. TI AM62x limits are comparative engineering heuristics only.",
       "max_vias": 2
     },
     {
@@ -204,7 +204,7 @@
       "kind": "diff_pairs",
       "tolerance_mm": 0.25,
       "diff_impedance_ohm": 90.0,
-      "source": "H616 hardware guide v1.0 §2.6 specifies 90 ohms. Impedance tolerance and 0.25 mm matching are engineering screens."
+      "source": "H616 hardware guide v1.0 \u00a72.6 specifies 90 ohms. Impedance tolerance and 0.25 mm matching are engineering screens."
     }
   ],
   "usb": [
@@ -309,6 +309,7 @@
   "controller_family": "h616",
   "bodies": {
     "UD1": {
+      "minimum_gap_mm": 0.2,
       "lcsc": "C2912103",
       "size_mm": [
         15,
@@ -324,21 +325,133 @@
       ],
       "source": "Local HDR-TH STEP bounding box"
     },
-    "ED5": {
-      "lcsc": "C907837",
+    "ED20": {
+      "lcsc": "C970028",
       "size_mm": [
-        2.5,
-        1
+        0.3,
+        0.6
       ],
-      "source": "DFN2510-10 nominal"
+      "source": "Tech Public TPESD0P2RF-02LS p4, long axis vertical"
     },
-    "ED6": {
-      "lcsc": "C907837",
+    "ED21": {
+      "lcsc": "C970028",
       "size_mm": [
-        2.5,
-        1
+        0.3,
+        0.6
       ],
-      "source": "DFN2510-10 nominal"
+      "source": "Tech Public TPESD0P2RF-02LS p4, long axis vertical"
+    },
+    "ED22": {
+      "lcsc": "C970028",
+      "size_mm": [
+        0.3,
+        0.6
+      ],
+      "source": "Tech Public TPESD0P2RF-02LS p4, long axis vertical"
+    },
+    "ED23": {
+      "lcsc": "C970028",
+      "size_mm": [
+        0.3,
+        0.6
+      ],
+      "source": "Tech Public TPESD0P2RF-02LS p4, long axis vertical"
+    },
+    "ED24": {
+      "lcsc": "C970028",
+      "size_mm": [
+        0.3,
+        0.6
+      ],
+      "source": "Tech Public TPESD0P2RF-02LS p4, long axis vertical"
+    },
+    "ED25": {
+      "lcsc": "C970028",
+      "size_mm": [
+        0.3,
+        0.6
+      ],
+      "source": "Tech Public TPESD0P2RF-02LS p4, long axis vertical"
+    },
+    "ED26": {
+      "lcsc": "C970028",
+      "size_mm": [
+        0.3,
+        0.6
+      ],
+      "source": "Tech Public TPESD0P2RF-02LS p4, long axis vertical"
+    },
+    "ED27": {
+      "lcsc": "C970028",
+      "size_mm": [
+        0.3,
+        0.6
+      ],
+      "source": "Tech Public TPESD0P2RF-02LS p4, long axis vertical"
+    },
+    "CD1": {
+      "lcsc": "C15525",
+      "size_mm": [
+        1,
+        0.5
+      ],
+      "source": "0402 nominal chip body, CL05A106MQ5NUNC"
+    },
+    "CD4": {
+      "lcsc": "C170153",
+      "size_mm": [
+        0.6,
+        0.3
+      ],
+      "source": "0201 nominal chip body, CL03A105MP3NSNC"
+    },
+    "CD5": {
+      "lcsc": "C170153",
+      "size_mm": [
+        0.6,
+        0.3
+      ],
+      "source": "0201 nominal chip body, CL03A105MP3NSNC"
+    },
+    "CD6": {
+      "lcsc": "C170153",
+      "size_mm": [
+        0.6,
+        0.3
+      ],
+      "source": "0201 nominal chip body, CL03A105MP3NSNC"
+    },
+    "CD7": {
+      "lcsc": "C85923",
+      "size_mm": [
+        0.6,
+        0.3
+      ],
+      "source": "0201 nominal chip body, GRM033C71C104KE14D"
+    },
+    "CD8": {
+      "lcsc": "C85923",
+      "size_mm": [
+        0.6,
+        0.3
+      ],
+      "source": "0201 nominal chip body, GRM033C71C104KE14D"
+    },
+    "CD9": {
+      "lcsc": "C85923",
+      "size_mm": [
+        0.6,
+        0.3
+      ],
+      "source": "0201 nominal chip body, GRM033C71C104KE14D"
+    },
+    "CD11": {
+      "lcsc": "C170153",
+      "size_mm": [
+        0.6,
+        0.3
+      ],
+      "source": "0201 nominal chip body, CL03A105MP3NSNC"
     }
   }
 }

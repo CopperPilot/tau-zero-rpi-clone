@@ -12,7 +12,7 @@
     },
     {
       "severity": "error",
-      "message": "[spacing] Spacing unverified for 35 unclassified SMD footprints",
+      "message": "[spacing] Spacing unverified for 41 unclassified SMD footprints",
       "where": "ANT1, CP26, D1, D17, D2, ED10, ED13, ED14, ED15, ED16",
       "fix": ""
     },
@@ -84,25 +84,25 @@
     },
     {
       "severity": "error",
-      "message": "[decoupling] CD10 (100nF, +1V1_VCC_DRAM) is 3.5 mm from UD1.A4, the nearest ball of its rail",
+      "message": "[decoupling] CD10 (100nF, +1V1_VCC_DRAM) is 3.3 mm from UD1.A4, the nearest ball of its rail",
       "where": "CD10",
       "fix": "`rea-hw place-decaps` moves them to the nearest free spot round their balls (before routing), or move them by hand: bottom side under or beside the ball field, rail pad next to a rail via"
     },
     {
       "severity": "error",
-      "message": "[decoupling] CD11 (1uF, VDD18_LPDDR) is 5.8 mm from UD1.G4, the nearest ball of its rail",
+      "message": "[decoupling] CD11 (1uF, VDD18_LPDDR) is 5.7 mm from UD1.G4, the nearest ball of its rail",
       "where": "CD11",
       "fix": "`rea-hw place-decaps` moves them to the nearest free spot round their balls (before routing), or move them by hand: bottom side under or beside the ball field, rail pad next to a rail via"
     },
     {
       "severity": "error",
-      "message": "[decoupling] CD2 (10uF, +1V1_VCC_DRAM) is 4.7 mm from UD1.D12, the nearest ball of its rail (bulk cap)",
+      "message": "[decoupling] CD2 (10uF, +1V1_VCC_DRAM) is 4.5 mm from UD1.D12, the nearest ball of its rail (bulk cap)",
       "where": "CD2",
       "fix": "`rea-hw place-decaps` moves them to the nearest free spot round their balls (before routing), or move them by hand: bottom side under or beside the ball field, rail pad next to a rail via"
     },
     {
       "severity": "error",
-      "message": "[decoupling] CD3 (1uF, +1V1_VCC_DRAM) is 4.1 mm from UD1.D1, the nearest ball of its rail",
+      "message": "[decoupling] CD3 (1uF, +1V1_VCC_DRAM) is 3.9 mm from UD1.D1, the nearest ball of its rail",
       "where": "CD3",
       "fix": "`rea-hw place-decaps` moves them to the nearest free spot round their balls (before routing), or move them by hand: bottom side under or beside the ball field, rail pad next to a rail via"
     },
@@ -210,7 +210,7 @@
     },
     {
       "severity": "error",
-      "message": "[decoupling] CD3 +1V1_VCC_DRAM pad has no via contacting refilled copper within 0.7 mm (nearest 2.28 mm)",
+      "message": "[decoupling] CD3 +1V1_VCC_DRAM pad has no via contacting refilled copper within 0.7 mm (nearest 2.25 mm)",
       "where": "CD3",
       "fix": "inspect the local feed and return path and verify loop impedance"
     },
@@ -228,19 +228,19 @@
     },
     {
       "severity": "error",
-      "message": "[decoupling] CD12 VDD18_LPDDR pad has no same-net via within 0.7 mm (nearest 0.89 mm)",
+      "message": "[decoupling] CD12 VDD18_LPDDR pad has no same-net via within 0.7 mm (nearest 0.88 mm)",
       "where": "CD12",
       "fix": "inspect the local feed and return path and verify loop impedance"
     },
     {
       "severity": "error",
-      "message": "[decoupling] CD1 +1V1_VCC_DRAM pad has no via contacting refilled copper within 0.7 mm (nearest 0.97 mm)",
+      "message": "[decoupling] CD1 +1V1_VCC_DRAM pad has no via contacting refilled copper within 0.7 mm (nearest 0.89 mm)",
       "where": "CD1",
       "fix": "inspect the local feed and return path and verify loop impedance"
     },
     {
       "severity": "error",
-      "message": "[decoupling] CD11 VDD18_LPDDR pad has no same-net via within 0.7 mm (nearest 1.90 mm)",
+      "message": "[decoupling] CD11 VDD18_LPDDR pad has no same-net via within 0.7 mm (nearest 1.84 mm)",
       "where": "CD11",
       "fix": "inspect the local feed and return path and verify loop impedance"
     },
@@ -450,13 +450,13 @@
     },
     {
       "severity": "info",
-      "message": "[heuristic] DDR_DQ28: 26.6 mm of track closer than 3w (own group) / 5w (others) centre to centre; TI SPRAD06C Tables 3-6/3-7 allows 2w for at most 12.7 mm near the ends",
+      "message": "[heuristic] DDR_DQ28: 26.4 mm of track closer than 3w (own group) / 5w (others) centre to centre; TI SPRAD06C Tables 3-6/3-7 allows 2w for at most 12.7 mm near the ends",
       "where": "DDR_DQ28",
       "fix": ""
     },
     {
       "severity": "info",
-      "message": "[heuristic] DDR_DQ30: 23.3 mm of track closer than 3w (own group) / 5w (others) centre to centre; TI SPRAD06C Tables 3-6/3-7 allows 2w for at most 12.7 mm near the ends",
+      "message": "[heuristic] DDR_DQ30: 22.9 mm of track closer than 3w (own group) / 5w (others) centre to centre; TI SPRAD06C Tables 3-6/3-7 allows 2w for at most 12.7 mm near the ends",
       "where": "DDR_DQ30",
       "fix": ""
     },
@@ -468,19 +468,19 @@
     },
     {
       "severity": "info",
-      "message": "[heuristic] DDR_DQ0: 19.8 mm of track closer than 3w (own group) / 5w (others) centre to centre; TI SPRAD06C Tables 3-6/3-7 allows 2w for at most 12.7 mm near the ends",
+      "message": "[heuristic] DDR_DQ0: 20.1 mm of track closer than 3w (own group) / 5w (others) centre to centre; TI SPRAD06C Tables 3-6/3-7 allows 2w for at most 12.7 mm near the ends",
       "where": "DDR_DQ0",
       "fix": ""
     },
     {
       "severity": "info",
-      "message": "[heuristic] DDR_DQ7: 19.2 mm of track closer than 3w (own group) / 5w (others) centre to centre; TI SPRAD06C Tables 3-6/3-7 allows 2w for at most 12.7 mm near the ends",
+      "message": "[heuristic] DDR_DQ7: 19.4 mm of track closer than 3w (own group) / 5w (others) centre to centre; TI SPRAD06C Tables 3-6/3-7 allows 2w for at most 12.7 mm near the ends",
       "where": "DDR_DQ7",
       "fix": ""
     },
     {
       "severity": "info",
-      "message": "[heuristic] DDR_DQ12: 17.0 mm of track closer than 3w (own group) / 5w (others) centre to centre; TI SPRAD06C Tables 3-6/3-7 allows 2w for at most 12.7 mm near the ends",
+      "message": "[heuristic] DDR_DQ12: 16.1 mm of track closer than 3w (own group) / 5w (others) centre to centre; TI SPRAD06C Tables 3-6/3-7 allows 2w for at most 12.7 mm near the ends",
       "where": "DDR_DQ12",
       "fix": ""
     },
@@ -492,19 +492,19 @@
     },
     {
       "severity": "info",
-      "message": "[heuristic] DDR_DQ8: 14.5 mm of track closer than 3w (own group) / 5w (others) centre to centre; TI SPRAD06C Tables 3-6/3-7 allows 2w for at most 12.7 mm near the ends",
+      "message": "[heuristic] DDR_DQ8: 14.1 mm of track closer than 3w (own group) / 5w (others) centre to centre; TI SPRAD06C Tables 3-6/3-7 allows 2w for at most 12.7 mm near the ends",
       "where": "DDR_DQ8",
       "fix": ""
     },
     {
       "severity": "info",
-      "message": "[heuristic] DDR_DQ15: 13.0 mm of track closer than 3w (own group) / 5w (others) centre to centre; TI SPRAD06C Tables 3-6/3-7 allows 2w for at most 12.7 mm near the ends",
+      "message": "[heuristic] DDR_DQ15: 13.5 mm of track closer than 3w (own group) / 5w (others) centre to centre; TI SPRAD06C Tables 3-6/3-7 allows 2w for at most 12.7 mm near the ends",
       "where": "DDR_DQ15",
       "fix": ""
     },
     {
       "severity": "info",
-      "message": "[heuristic] DDR_DQS0_N: 13.0 mm of track closer than 3w (own group) / 5w (others) centre to centre; TI SPRAD06C Tables 3-6/3-7 allows 2w for at most 12.7 mm near the ends",
+      "message": "[heuristic] DDR_DQS0_N: 12.9 mm of track closer than 3w (own group) / 5w (others) centre to centre; TI SPRAD06C Tables 3-6/3-7 allows 2w for at most 12.7 mm near the ends",
       "where": "DDR_DQS0_N",
       "fix": ""
     },
@@ -600,12 +600,6 @@
     },
     {
       "severity": "error",
-      "message": "[defect] Nominal package envelopes overlap by 0.456010 mm\u00b2",
-      "where": "DP40/UD1",
-      "fix": ""
-    },
-    {
-      "severity": "error",
       "message": "[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 1 neighbors",
       "where": "DDR_CA1",
       "fix": ""
@@ -684,19 +678,19 @@
     },
     {
       "severity": "error",
-      "message": "[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 2 neighbors",
+      "message": "[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 1 neighbors",
       "where": "DDR_DQ10",
       "fix": ""
     },
     {
       "severity": "error",
-      "message": "[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 2 neighbors",
+      "message": "[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 1 neighbors",
       "where": "DDR_DQ12",
       "fix": ""
     },
     {
       "severity": "error",
-      "message": "[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 2 neighbors",
+      "message": "[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 1 neighbors",
       "where": "DDR_DQ13",
       "fix": ""
     },
@@ -840,7 +834,7 @@
     },
     {
       "severity": "error",
-      "message": "[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 4 neighbors",
+      "message": "[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 3 neighbors",
       "where": "DDR_DQS3_P",
       "fix": ""
     },
@@ -918,7 +912,7 @@
     }
   ],
   "metrics": {
-    "inputs_sha256": "0960d7fac493a98f111604be771c7ce07d53b1ed37ed97f72cd314ea170a8db0",
+    "inputs_sha256": "a7683ce170607efd1c0f7cab289262b41625a13c75de96d0053bfb6c946feeee",
     "spacing": {
       "smd_spacing": {
         "checked": 160,
@@ -936,10 +930,16 @@
           "ED17",
           "ED18",
           "ED2",
+          "ED20",
+          "ED21",
+          "ED22",
+          "ED23",
+          "ED24",
+          "ED25",
+          "ED26",
+          "ED27",
           "ED3",
           "ED4",
-          "ED5",
-          "ED6",
           "ED7",
           "ED8",
           "ED9",
@@ -1029,7 +1029,7 @@
               "UD1"
             ],
             "side": "top",
-            "gap_mm": 0.195601,
+            "gap_mm": 0.205601,
             "recommended_mm": 1.0
           },
           {
@@ -1160,6 +1160,24 @@
           },
           {
             "refs": [
+              "CD9",
+              "UD1"
+            ],
+            "side": "top",
+            "gap_mm": 0.508941,
+            "recommended_mm": 1.0
+          },
+          {
+            "refs": [
+              "CD1",
+              "UD1"
+            ],
+            "side": "top",
+            "gap_mm": 0.553942,
+            "recommended_mm": 1.0
+          },
+          {
+            "refs": [
               "CP5",
               "U1"
             ],
@@ -1174,6 +1192,15 @@
             ],
             "side": "top",
             "gap_mm": 0.60943,
+            "recommended_mm": 1.0
+          },
+          {
+            "refs": [
+              "Q4",
+              "UD1"
+            ],
+            "side": "top",
+            "gap_mm": 0.615601,
             "recommended_mm": 1.0
           },
           {
@@ -1223,20 +1250,11 @@
           },
           {
             "refs": [
-              "CD9",
+              "CD11",
               "UD1"
             ],
             "side": "top",
-            "gap_mm": 0.758941,
-            "recommended_mm": 1.0
-          },
-          {
-            "refs": [
-              "CD1",
-              "UD1"
-            ],
-            "side": "top",
-            "gap_mm": 0.803942,
+            "gap_mm": 0.828101,
             "recommended_mm": 1.0
           },
           {
@@ -1246,24 +1264,6 @@
             ],
             "side": "top",
             "gap_mm": 0.84409,
-            "recommended_mm": 1.0
-          },
-          {
-            "refs": [
-              "Q4",
-              "UD1"
-            ],
-            "side": "top",
-            "gap_mm": 0.865601,
-            "recommended_mm": 1.0
-          },
-          {
-            "refs": [
-              "CD11",
-              "UD1"
-            ],
-            "side": "top",
-            "gap_mm": 0.958101,
             "recommended_mm": 1.0
           },
           {
@@ -1361,36 +1361,36 @@
       },
       "DDR_CA": {
         "nets": 8,
-        "spread_mm": 22.95,
+        "spread_mm": 23.38,
         "plane_misses": 0
       },
       "DDR_CKE": {
         "nets": 2,
-        "spread_mm": 1.97,
+        "spread_mm": 2.11,
         "plane_misses": 0
       },
       "DDR_CTRL": {
         "nets": 3,
-        "spread_mm": 10.4
+        "spread_mm": 10.61
       },
       "DDR_BYTE0": {
         "nets": 9,
-        "spread_mm": 9.58,
+        "spread_mm": 9.75,
         "plane_misses": 0
       },
       "DDR_BYTE1": {
         "nets": 9,
-        "spread_mm": 16.74,
+        "spread_mm": 16.03,
         "plane_misses": 0
       },
       "DDR_BYTE2": {
         "nets": 9,
-        "spread_mm": 10.48,
+        "spread_mm": 10.31,
         "plane_misses": 0
       },
       "DDR_BYTE3": {
         "nets": 9,
-        "spread_mm": 16.62,
+        "spread_mm": 16.2,
         "plane_misses": 0
       },
       "HDMI_TMDS": {
@@ -1642,18 +1642,162 @@
     },
     "packages": {
       "declared": [
+        "CD1",
+        "CD11",
+        "CD4",
+        "CD5",
+        "CD6",
+        "CD7",
+        "CD8",
+        "CD9",
         "DP40",
-        "ED5",
-        "ED6",
+        "ED20",
+        "ED21",
+        "ED22",
+        "ED23",
+        "ED24",
+        "ED25",
+        "ED26",
+        "ED27",
         "UD1"
       ],
-      "overlaps": [
+      "overlaps": [],
+      "gaps": [
+        {
+          "refs": [
+            "CD1",
+            "UD1"
+          ],
+          "gap_mm": 0.813942,
+          "minimum_mm": 0.2
+        },
+        {
+          "refs": [
+            "CD11",
+            "UD1"
+          ],
+          "gap_mm": 0.878101,
+          "minimum_mm": 0.2
+        },
+        {
+          "refs": [
+            "CD4",
+            "UD1"
+          ],
+          "gap_mm": 0.33326,
+          "minimum_mm": 0.2
+        },
+        {
+          "refs": [
+            "CD5",
+            "UD1"
+          ],
+          "gap_mm": 0.40326,
+          "minimum_mm": 0.2
+        },
+        {
+          "refs": [
+            "CD6",
+            "UD1"
+          ],
+          "gap_mm": 0.33326,
+          "minimum_mm": 0.2
+        },
+        {
+          "refs": [
+            "CD7",
+            "UD1"
+          ],
+          "gap_mm": 0.255601,
+          "minimum_mm": 0.2
+        },
+        {
+          "refs": [
+            "CD8",
+            "UD1"
+          ],
+          "gap_mm": 1.277941,
+          "minimum_mm": 0.2
+        },
+        {
+          "refs": [
+            "CD9",
+            "UD1"
+          ],
+          "gap_mm": 0.558941,
+          "minimum_mm": 0.2
+        },
         {
           "refs": [
             "DP40",
             "UD1"
           ],
-          "area_mm2": 0.45601
+          "gap_mm": 0.204399,
+          "minimum_mm": 0.2
+        },
+        {
+          "refs": [
+            "ED20",
+            "UD1"
+          ],
+          "gap_mm": 0.215601,
+          "minimum_mm": 0.2
+        },
+        {
+          "refs": [
+            "ED21",
+            "UD1"
+          ],
+          "gap_mm": 0.215601,
+          "minimum_mm": 0.2
+        },
+        {
+          "refs": [
+            "ED22",
+            "UD1"
+          ],
+          "gap_mm": 0.215601,
+          "minimum_mm": 0.2
+        },
+        {
+          "refs": [
+            "ED23",
+            "UD1"
+          ],
+          "gap_mm": 0.215601,
+          "minimum_mm": 0.2
+        },
+        {
+          "refs": [
+            "ED24",
+            "UD1"
+          ],
+          "gap_mm": 0.496045,
+          "minimum_mm": 0.2
+        },
+        {
+          "refs": [
+            "ED25",
+            "UD1"
+          ],
+          "gap_mm": 0.215601,
+          "minimum_mm": 0.2
+        },
+        {
+          "refs": [
+            "ED26",
+            "UD1"
+          ],
+          "gap_mm": 0.215601,
+          "minimum_mm": 0.2
+        },
+        {
+          "refs": [
+            "ED27",
+            "UD1"
+          ],
+          "gap_mm": 0.215601,
+          "minimum_mm": 0.2
         }
       ]
     },
@@ -1710,15 +1854,12 @@
           "DDR_DQ7"
         ],
         "DDR_DQ10": [
-          "+5V",
           "PWM3_PI13"
         ],
         "DDR_DQ12": [
-          "DDR_DQ13",
           "DDR_DQ8"
         ],
         "DDR_DQ13": [
-          "DDR_DQ12",
           "DDR_DQ15"
         ],
         "DDR_DQ15": [
@@ -1812,8 +1953,7 @@
         "DDR_DQS3_P": [
           "+5V",
           "DDR_DQ19",
-          "DDR_DQ26",
-          "DDR_ODT0"
+          "DDR_DQ26"
         ],
         "DDR_ODT0": [
           "DDR_CA3",
@@ -1852,5 +1992,6 @@
       "risk-register"
     ]
   },
-  "evidence": []
+  "evidence": [],
+  "seconds": 9.89
 }
