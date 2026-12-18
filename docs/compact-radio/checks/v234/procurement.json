@@ -1,0 +1,31 @@
+{
+  "boards": 5,
+  "bom_sha256": "b1f1d260b5af933caa5a65186e952b9fbe6d96d4676f4de2a9293e71a7177f19",
+  "supplier_codes": 72,
+  "matched_rows": 73,
+  "placement_count": 201,
+  "fitted": 1005,
+  "with_allowances": 1607,
+  "extra": 602,
+  "minimum_remaining": {
+    "LCSC": {
+      "code": "C17531353",
+      "quantity": 3
+    },
+    "JLC": {
+      "code": "C2951523",
+      "quantity": 27
+    },
+    "JLC lookup": {
+      "code": "C2951523",
+      "quantity": 27
+    }
+  },
+  "name_differences": [
+    "C50980"
+  ],
+  "shortages": [],
+  "fitted_USD": "252.1605",
+  "recommended_USD": "261.3449",
+  "estimate_only": true
+}
