@@ -7,6 +7,9 @@ import sys
 
 import pcbnew as k
 
+variant = sys.argv[2] if len(sys.argv) > 2 else "E"
+if variant not in {"E", "led", "F", "G"}:
+    raise ValueError("Expected E, led, F or G")
 root = Path(__file__).resolve().parents[1]
 out = Path(sys.argv[1]) / 'hardware'
 shutil.copytree(root/'hardware', out)
@@ -17,6 +20,13 @@ with (root/'docs/compact-radio/checks/v230/pads.csv').open() as stream:
 sizes = {'C15525': (.535, .66), 'C96446': (.825, .95), 'C335103': (.35, .4)}
 moves = {'CD2': (0,-.01), 'CC1': (0,-.01), 'CP2': (0,-.01),
          'C16': (0,.015), 'CP5': (.015,0), 'D1': (0,.055)}
+if variant == "led":
+    moves = {"D1": moves["D1"]}
+    sizes = {}
+elif variant in {"F","G"}:
+    moves["C5"] = (0, -.04)
+if variant == "G":
+    moves["CP4"] = (-.035, 0)
 board, = out.glob('*.kicad_pcb')
 b = k.LoadBoard(str(board))
 lib = out/'lcsc.pretty'
@@ -47,7 +57,7 @@ for fp in b.GetFootprints():
                   rf'\g<1>(size {w} {h})', data)
     data = data.replace('(layers "F.Cu" "F.Mask")','(layers "F.Cu" "F.Mask" "F.Paste")')
     (lib/(name+'.kicad_mod')).write_text(data)
-assert len(updated) == 25
+assert len(updated) == (0 if variant == "led" else 25)
 for path in out.glob('*.kicad_sch'):
     lines = path.read_text().splitlines(keepends=True)
     ref = None

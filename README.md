@@ -1,6 +1,8 @@
 # Tau Zero: a 65 × 30 mm quad-core SBC with 32-bit LPDDR4, routed by CopperPilot
 
-**[Release checklist and measured findings](docs/compact-radio/CHECKLIST.md)** · Engineering hold · REA v230 · [Latest evidence and open risks](docs/compact-radio/checks/v230/REVIEW.md)
+**[Current engineering queue and power analysis](docs/compact-radio/checks/v231/README.md)** · REA v231 · Fabrication hold
+
+**[Release checklist and measured findings](docs/compact-radio/CHECKLIST.md)** · Engineering hold · REA v230 · [Previous evidence and open risks](docs/compact-radio/checks/v230/REVIEW.md)
 
 **Current HDI review.** [Placement and stack experiments](docs/compact-radio/HDI.md) supersede the earlier spacing counts.
 

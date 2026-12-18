@@ -1,4 +1,4 @@
-"""Local release gate. Run with REA Hardware v230 or newer and KiCad 10."""
+"""Local release gate. Run with REA Hardware v231 or newer and KiCad 10."""
 import argparse
 import sys
 import subprocess
@@ -14,7 +14,7 @@ def main():
     parser.add_argument("--prototype", action="store_true", help="Run independent prototype review")
     gate = "board.prototype" if parser.parse_args().prototype else "board.critical"
     check_kicad.main()
-    for audit in ("power_screen.py", "check_ud1.py", "check_pinmaps.py", "envelope.py"):
+    for audit in ("power_screen.py", "check_ud1.py", "check_pinmaps.py", "corners.py"):
         subprocess.run([sys.executable, str(root / "tools" / audit)], cwd=root,
                        stdout=subprocess.DEVNULL, check=True)
     if not (root / "rea/checklist.json").is_file():
@@ -27,7 +27,7 @@ def main():
         raise SystemExit(1)
     result = report["results"][0]
     if result["id"] != gate or result["status"] != "PASS" or not all(result["metrics"].get(k) for k in (
-            "inputs_sha256", "spacing", "ddr", "decoupling", "usb", "high_speed", "h616", "packages", "hdi", "manufacturing_cases", "checklist")):
+            "inputs_sha256", "load_line", "spacing", "ddr", "decoupling", "usb", "high_speed", "h616", "packages", "hdi", "manufacturing_cases", "checklist")):
         raise SystemExit("Missing required board measurements")
 
 

@@ -1,4 +1,78 @@
 {
+  "supply": {
+    "source_V": 5,
+    "source_A": 3,
+    "limit_A": 2.5,
+    "limit_tolerance": 0.1,
+    "resistor_tolerance": 0.01,
+    "external_A": 0.55,
+    "bus_floor_V": 4.75,
+    "cases": [
+      {
+        "name": "3 W at 100 mOhm",
+        "role": "required",
+        "useful_W": 3,
+        "efficiency": 0.8,
+        "path_ohm": 0.1
+      },
+      {
+        "name": "3 W at 150 mOhm",
+        "role": "required",
+        "useful_W": 3,
+        "efficiency": 0.8,
+        "path_ohm": 0.15
+      },
+      {
+        "name": "3 W at 250 mOhm",
+        "role": "sensitivity",
+        "useful_W": 3,
+        "efficiency": 0.8,
+        "path_ohm": 0.25
+      },
+      {
+        "name": "5 W at 100 mOhm",
+        "role": "required",
+        "useful_W": 5,
+        "efficiency": 0.8,
+        "path_ohm": 0.1
+      },
+      {
+        "name": "5 W at 150 mOhm",
+        "role": "required",
+        "useful_W": 5,
+        "efficiency": 0.8,
+        "path_ohm": 0.15
+      },
+      {
+        "name": "5 W at 250 mOhm",
+        "role": "sensitivity",
+        "useful_W": 5,
+        "efficiency": 0.8,
+        "path_ohm": 0.25
+      },
+      {
+        "name": "7 W at 100 mOhm",
+        "role": "sensitivity",
+        "useful_W": 7,
+        "efficiency": 0.8,
+        "path_ohm": 0.1
+      },
+      {
+        "name": "7 W at 150 mOhm",
+        "role": "sensitivity",
+        "useful_W": 7,
+        "efficiency": 0.8,
+        "path_ohm": 0.15
+      },
+      {
+        "name": "7 W at 250 mOhm",
+        "role": "sensitivity",
+        "useful_W": 7,
+        "efficiency": 0.8,
+        "path_ohm": 0.25
+      }
+    ]
+  },
   "checklist_sha256": "50c42f58b5c2cb447d96949132a8412bb22a43a35f76f6ff6bdd93e9a8761e61",
   "jlc_hdi": {"stack": "JLCH10161HN1-1078", "front_bgas": {"U1": 284, "UD1": 200, "U60": 63}},
   "ddr_rules": "ti-am62x",
