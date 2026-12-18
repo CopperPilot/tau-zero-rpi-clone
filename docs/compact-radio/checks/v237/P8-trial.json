@@ -1,0 +1,1830 @@
+{
+  "discarded": false,
+  "status": "verified_trial",
+  "checks": {
+    "baseline": {
+      "counts": {
+        "violations": 0,
+        "schematic_parity": 0,
+        "unconnected_items": 0,
+        "ignored_checks": 0
+      },
+      "clean": true,
+      "remaining": {}
+    },
+    "fill": {
+      "counts": {
+        "violations": 0,
+        "schematic_parity": 0,
+        "unconnected_items": 0,
+        "ignored_checks": 0
+      },
+      "clean": true,
+      "remaining": {}
+    },
+    "saved": {
+      "counts": {
+        "violations": 0,
+        "schematic_parity": 0,
+        "unconnected_items": 0,
+        "ignored_checks": 0
+      },
+      "clean": true,
+      "remaining": {}
+    },
+    "refill": {
+      "counts": {
+        "violations": 0,
+        "schematic_parity": 0,
+        "unconnected_items": 0,
+        "ignored_checks": 0
+      },
+      "clean": true,
+      "remaining": {}
+    }
+  },
+  "source_sha256": "31d8c521a89932acd8ee9408cd7cce2f188a64614a103508d2d086635670e306",
+  "stage": "complete",
+  "next": "Review changed geometry, coupling, return coverage and manufacturing gates before adoption",
+  "before": {
+    "vias": 1066,
+    "tracks": 3853,
+    "length_mm": 5971.679564,
+    "pins_ps": {
+      "DDR_CK_P/DDR_CK_N UD1.J8/UD1.J9": {
+        "positive": 144.74351263490604,
+        "negative": 144.74350702148456,
+        "skew": 5.613421478756209e-06,
+        "path_mm": [
+          20.97820719842986,
+          20.978206387052808
+        ],
+        "skew_mm": 8.113770526563258e-07
+      },
+      "DDR_CK_P/DDR_CK_N UD1.P8/UD1.P9": {
+        "positive": 167.05155701734628,
+        "negative": 167.05155012356795,
+        "skew": 6.893778333960654e-06,
+        "path_mm": [
+          24.860701237404626,
+          24.860700200239478
+        ],
+        "skew_mm": 1.0371651484319955e-06
+      },
+      "DDR_DQS0_P/DDR_DQS0_N UD1.W10/UD1.V10": {
+        "positive": 137.58140695949194,
+        "negative": 137.58140496534912,
+        "skew": 1.9941428206493583e-06,
+        "path_mm": [
+          19.91597217699493,
+          19.915971888756864
+        ],
+        "skew_mm": 2.882380663038475e-07
+      },
+      "DDR_DQS1_P/DDR_DQS1_N UD1.W3/UD1.V3": {
+        "positive": 69.86493153286568,
+        "negative": 69.8649239692815,
+        "skew": 7.563584176750737e-06,
+        "path_mm": [
+          11.748379988784343,
+          11.74837865496299
+        ],
+        "skew_mm": 1.3338213538105492e-06
+      },
+      "DDR_DQS2_P/DDR_DQS2_N UD1.D3/UD1.E3": {
+        "positive": 89.65038699531395,
+        "negative": 89.65039431629847,
+        "skew": -7.320984522607432e-06,
+        "path_mm": [
+          13.004374302874531,
+          13.004375361066735
+        ],
+        "skew_mm": -1.0581922040842073e-06
+      },
+      "DDR_DQS3_P/DDR_DQS3_N UD1.D10/UD1.E10": {
+        "positive": 123.18753814462146,
+        "negative": 123.18753811745773,
+        "skew": 2.716372193845018e-08,
+        "path_mm": [
+          17.8258530692384,
+          18.01583300666058
+        ],
+        "skew_mm": -0.18997993742218
+      }
+    },
+    "pairs": {
+      "DDR_CK_P": {
+        "negative": "DDR_CK_N",
+        "length_mm": [
+          24.860701237404626,
+          24.860700200239478
+        ],
+        "vias": [
+          3,
+          3
+        ],
+        "route_skew_ps": 6.893778333960654e-06,
+        "dominant_traces": [
+          [
+            "In7.Cu",
+            0.09
+          ],
+          [
+            "In7.Cu",
+            0.09
+          ]
+        ],
+        "sample_gap_mm": 0.2240459205148335,
+        "approx_diff_ohm": 98.59994937733221,
+        "outside_field": {
+          "DDR_CK_P": {
+            "gap_p5": 0.1975,
+            "share_mate_3w": 0.932,
+            "mate_cv": 0.016
+          },
+          "DDR_CK_N": {
+            "gap_p5": 0.1975,
+            "share_mate_3w": 1.0,
+            "mate_cv": 0.059
+          }
+        },
+        "return_fill": {
+          "DDR_CK_P B.Cu": {
+            "In8.Cu": {
+              "share": 0.8425306,
+              "uncovered_mm": 0.5510002
+            }
+          },
+          "DDR_CK_P In7.Cu": {
+            "In5.Cu": {
+              "share": 0.0,
+              "uncovered_mm": 18.2596072
+            },
+            "In8.Cu": {
+              "share": 0.9698241,
+              "uncovered_mm": 0.5510001
+            }
+          },
+          "DDR_CK_N B.Cu": {
+            "In8.Cu": {
+              "share": 0.8425306,
+              "uncovered_mm": 0.5510002
+            }
+          },
+          "DDR_CK_N In7.Cu": {
+            "In5.Cu": {
+              "share": 0.0,
+              "uncovered_mm": 18.2596064
+            },
+            "In8.Cu": {
+              "share": 0.9687967,
+              "uncovered_mm": 0.5697597
+            }
+          }
+        }
+      },
+      "DDR_DQS0_P": {
+        "negative": "DDR_DQS0_N",
+        "length_mm": [
+          19.915972176994927,
+          19.915971888756864
+        ],
+        "vias": [
+          2,
+          2
+        ],
+        "route_skew_ps": 1.9941428206493583e-06,
+        "dominant_traces": [
+          [
+            "In3.Cu",
+            0.09
+          ],
+          [
+            "In3.Cu",
+            0.09
+          ]
+        ],
+        "sample_gap_mm": 0.18939349999999763,
+        "approx_diff_ohm": 98.03504864519971,
+        "outside_field": {
+          "DDR_DQS0_N": {
+            "gap_p5": 0.103,
+            "share_mate_3w": 1.0,
+            "mate_cv": 0.0
+          }
+        },
+        "return_fill": {
+          "DDR_DQS0_P In3.Cu": {
+            "In1.Cu": {
+              "share": 0.9711237,
+              "uncovered_mm": 0.5510002
+            },
+            "In4.Cu": {
+              "share": 0.9711237,
+              "uncovered_mm": 0.5510002
+            }
+          },
+          "DDR_DQS0_N In3.Cu": {
+            "In1.Cu": {
+              "share": 0.9384854,
+              "uncovered_mm": 1.1737832
+            },
+            "In4.Cu": {
+              "share": 0.9704767,
+              "uncovered_mm": 0.5633453
+            }
+          }
+        }
+      },
+      "DDR_DQS1_P": {
+        "negative": "DDR_DQS1_N",
+        "length_mm": [
+          11.748379988784341,
+          11.748378654962991
+        ],
+        "vias": [
+          2,
+          2
+        ],
+        "route_skew_ps": 7.5635841625398825e-06,
+        "dominant_traces": [
+          [
+            "B.Cu",
+            0.09
+          ],
+          [
+            "B.Cu",
+            0.09
+          ]
+        ],
+        "sample_gap_mm": 0.24204155717766598,
+        "approx_diff_ohm": 106.99380261077492,
+        "outside_field": {
+          "DDR_DQS1_P": {
+            "gap_p5": 0.105,
+            "share_mate_3w": 0.971,
+            "mate_cv": 0.191
+          },
+          "DDR_DQS1_N": {
+            "gap_p5": 0.105,
+            "share_mate_3w": 0.824,
+            "mate_cv": 0.188
+          }
+        },
+        "return_fill": {
+          "DDR_DQS1_P B.Cu": {
+            "In8.Cu": {
+              "share": 0.9362739,
+              "uncovered_mm": 0.5510001
+            }
+          },
+          "DDR_DQS1_N B.Cu": {
+            "In8.Cu": {
+              "share": 0.9362739,
+              "uncovered_mm": 0.5509996
+            }
+          }
+        }
+      },
+      "DDR_DQS2_P": {
+        "negative": "DDR_DQS2_N",
+        "length_mm": [
+          13.004374302874535,
+          13.004375361066733
+        ],
+        "vias": [
+          2,
+          2
+        ],
+        "route_skew_ps": -7.320984536818287e-06,
+        "dominant_traces": [
+          [
+            "In6.Cu",
+            0.09
+          ],
+          [
+            "In6.Cu",
+            0.09
+          ]
+        ],
+        "sample_gap_mm": 0.28830812223221813,
+        "approx_diff_ohm": 99.05625327456583,
+        "outside_field": {
+          "DDR_DQS2_P": {
+            "gap_p5": 0.161,
+            "share_mate_3w": 0.709,
+            "mate_cv": 0.121
+          },
+          "DDR_DQS2_N": {
+            "gap_p5": 0.105,
+            "share_mate_3w": 1.0,
+            "mate_cv": 0.315
+          }
+        },
+        "return_fill": {
+          "DDR_DQS2_P In6.Cu": {
+            "In5.Cu": {
+              "share": 0.0,
+              "uncovered_mm": 10.7369743
+            },
+            "In8.Cu": {
+              "share": 0.948682,
+              "uncovered_mm": 0.5510001
+            }
+          },
+          "DDR_DQS2_N In6.Cu": {
+            "In5.Cu": {
+              "share": 0.0,
+              "uncovered_mm": 10.7369754
+            },
+            "In8.Cu": {
+              "share": 0.948682,
+              "uncovered_mm": 0.5510002
+            }
+          }
+        }
+      },
+      "DDR_DQS3_P": {
+        "negative": "DDR_DQS3_N",
+        "length_mm": [
+          17.8258530692384,
+          18.02930000666057
+        ],
+        "vias": [
+          2,
+          4
+        ],
+        "route_skew_ps": -0.21634417473126177,
+        "dominant_traces": [
+          [
+            "In2.Cu",
+            0.09
+          ],
+          [
+            "In2.Cu",
+            0.09
+          ]
+        ],
+        "sample_gap_mm": 0.16566040272693902,
+        "approx_diff_ohm": 97.39440865539669,
+        "outside_field": {
+          "DDR_DQS3_P": {
+            "gap_p5": 0.105,
+            "share_mate_3w": 0.872,
+            "mate_cv": 0.203
+          },
+          "DDR_DQS3_N": {
+            "gap_p5": 0.105,
+            "share_mate_3w": 1.0,
+            "mate_cv": 0.104
+          }
+        },
+        "return_fill": {
+          "DDR_DQS3_P In2.Cu": {
+            "In1.Cu": {
+              "share": 0.9684104,
+              "uncovered_mm": 0.5510001
+            },
+            "In4.Cu": {
+              "share": 0.9684104,
+              "uncovered_mm": 0.5510001
+            }
+          },
+          "DDR_DQS3_N F.Cu": {
+            "In1.Cu": {
+              "share": 0.4152308,
+              "uncovered_mm": 0.5510006
+            }
+          },
+          "DDR_DQS3_N In2.Cu": {
+            "In1.Cu": {
+              "share": 0.9310857,
+              "uncovered_mm": 1.1246991
+            },
+            "In4.Cu": {
+              "share": 0.9310857,
+              "uncovered_mm": 1.1246991
+            }
+          }
+        }
+      },
+      "HTX0_P": {
+        "negative": "HTX0_N",
+        "length_mm": [
+          29.605363671261472,
+          29.575965210259064
+        ],
+        "vias": [
+          2,
+          2
+        ],
+        "route_skew_ps": -1.1094809622136381e-06,
+        "dominant_traces": [
+          [
+            "In2.Cu",
+            0.09
+          ],
+          [
+            "In2.Cu",
+            0.09
+          ]
+        ],
+        "sample_gap_mm": 0.1935158725715235,
+        "approx_diff_ohm": 98.1215818473046,
+        "outside_field": {
+          "HTX0_P": {
+            "gap_p5": 0.135,
+            "share_mate_3w": 0.984,
+            "mate_cv": 0.156
+          },
+          "HTX0_N": {
+            "gap_p5": 0.135,
+            "share_mate_3w": 0.972,
+            "mate_cv": 0.214
+          }
+        },
+        "return_fill": {
+          "HTX0_P F.Cu": {
+            "In1.Cu": {
+              "share": 0.9475138,
+              "uncovered_mm": 0.0605
+            }
+          },
+          "HTX0_P In2.Cu": {
+            "In1.Cu": {
+              "share": 0.9794852,
+              "uncovered_mm": 0.5758347
+            },
+            "In4.Cu": {
+              "share": 0.8102269,
+              "uncovered_mm": 5.3267931
+            }
+          },
+          "HTX0_N F.Cu": {
+            "In1.Cu": {
+              "share": 1.0,
+              "uncovered_mm": 0.0
+            }
+          },
+          "HTX0_N In2.Cu": {
+            "In1.Cu": {
+              "share": 0.9796592,
+              "uncovered_mm": 0.5736987
+            },
+            "In4.Cu": {
+              "share": 0.8938779,
+              "uncovered_mm": 2.9930968
+            }
+          }
+        }
+      },
+      "HTX1_P": {
+        "negative": "HTX1_N",
+        "length_mm": [
+          28.336651842750072,
+          28.31667473316196
+        ],
+        "vias": [
+          2,
+          2
+        ],
+        "route_skew_ps": -2.548071137198349e-06,
+        "dominant_traces": [
+          [
+            "In7.Cu",
+            0.09
+          ],
+          [
+            "In7.Cu",
+            0.09
+          ]
+        ],
+        "sample_gap_mm": 0.2813717494015898,
+        "approx_diff_ohm": 99.0279791129608,
+        "outside_field": {
+          "HTX1_P": {
+            "gap_p5": 0.1227,
+            "share_mate_3w": 0.924,
+            "mate_cv": 0.2
+          },
+          "HTX1_N": {
+            "gap_p5": 0.1225,
+            "share_mate_3w": 0.88,
+            "mate_cv": 0.252
+          }
+        },
+        "return_fill": {
+          "HTX1_P F.Cu": {
+            "In1.Cu": {
+              "share": 0.9458161,
+              "uncovered_mm": 0.0605
+            }
+          },
+          "HTX1_P In7.Cu": {
+            "In5.Cu": {
+              "share": 0.0,
+              "uncovered_mm": 24.5014833
+            },
+            "In8.Cu": {
+              "share": 0.9775115,
+              "uncovered_mm": 0.5510017
+            }
+          },
+          "HTX1_N F.Cu": {
+            "In1.Cu": {
+              "share": 1.0,
+              "uncovered_mm": 0.0
+            }
+          },
+          "HTX1_N In7.Cu": {
+            "In5.Cu": {
+              "share": 0.0,
+              "uncovered_mm": 24.5932219
+            },
+            "In8.Cu": {
+              "share": 0.9766725,
+              "uncovered_mm": 0.5736987
+            }
+          }
+        }
+      },
+      "HTX2_P": {
+        "negative": "HTX2_N",
+        "length_mm": [
+          29.56468479517725,
+          29.564660773908535
+        ],
+        "vias": [
+          2,
+          2
+        ],
+        "route_skew_ps": -2.3161276772043493e-06,
+        "dominant_traces": [
+          [
+            "B.Cu",
+            0.09
+          ],
+          [
+            "B.Cu",
+            0.09
+          ]
+        ],
+        "sample_gap_mm": 0.19394862748036998,
+        "approx_diff_ohm": 104.90979333382082,
+        "outside_field": {
+          "HTX2_P": {
+            "gap_p5": 0.105,
+            "share_mate_3w": 0.981,
+            "mate_cv": 0.362
+          },
+          "HTX2_N": {
+            "gap_p5": 0.105,
+            "share_mate_3w": 0.898,
+            "mate_cv": 0.357
+          }
+        },
+        "return_fill": {
+          "HTX2_P B.Cu": {
+            "In8.Cu": {
+              "share": 0.9780507,
+              "uncovered_mm": 0.5560056
+            }
+          },
+          "HTX2_P F.Cu": {
+            "In1.Cu": {
+              "share": 1.0,
+              "uncovered_mm": 0.0
+            }
+          },
+          "HTX2_N B.Cu": {
+            "In8.Cu": {
+              "share": 0.9776876,
+              "uncovered_mm": 0.5649112
+            }
+          },
+          "HTX2_N F.Cu": {
+            "In1.Cu": {
+              "share": 0.995194,
+              "uncovered_mm": 0.0055
+            }
+          }
+        }
+      },
+      "HTXC_P": {
+        "negative": "HTXC_N",
+        "length_mm": [
+          30.00589497945942,
+          30.03207945073165
+        ],
+        "vias": [
+          2,
+          2
+        ],
+        "route_skew_ps": -5.442462395421899e-06,
+        "dominant_traces": [
+          [
+            "In6.Cu",
+            0.09
+          ],
+          [
+            "In6.Cu",
+            0.09
+          ]
+        ],
+        "sample_gap_mm": 0.20089399999999444,
+        "approx_diff_ohm": 98.26165393713354,
+        "outside_field": {
+          "HTXC_P": {
+            "gap_p5": 0.1203,
+            "share_mate_3w": 0.991,
+            "mate_cv": 0.243
+          },
+          "HTXC_N": {
+            "gap_p5": 0.1203,
+            "share_mate_3w": 0.948,
+            "mate_cv": 0.254
+          }
+        },
+        "return_fill": {
+          "HTXC_P F.Cu": {
+            "In1.Cu": {
+              "share": 0.9950873,
+              "uncovered_mm": 0.0055
+            }
+          },
+          "HTXC_P In6.Cu": {
+            "In5.Cu": {
+              "share": 0.0,
+              "uncovered_mm": 26.6189365
+            },
+            "In8.Cu": {
+              "share": 0.9793004,
+              "uncovered_mm": 0.5510002
+            }
+          },
+          "HTXC_N F.Cu": {
+            "In1.Cu": {
+              "share": 0.9956555,
+              "uncovered_mm": 0.0055
+            }
+          },
+          "HTXC_N In6.Cu": {
+            "In5.Cu": {
+              "share": 0.0,
+              "uncovered_mm": 26.4986997
+            },
+            "In8.Cu": {
+              "share": 0.9522116,
+              "uncovered_mm": 1.2663309
+            }
+          }
+        }
+      }
+    },
+    "land_margin_mm": {
+      "ED20.1": 0.08,
+      "ED20.2": 0.07,
+      "ED23.1": 0.08,
+      "ED23.2": 0.07,
+      "ED27.1": 0.07,
+      "ED27.2": 0.07,
+      "ED25.1": 0.07,
+      "ED25.2": 0.07,
+      "ED24.1": 0.07,
+      "ED24.2": 0.075,
+      "ED21.1": 0.07,
+      "ED21.2": 0.07,
+      "ED22.1": 0.07,
+      "ED22.2": 0.07,
+      "ED26.1": 0.07,
+      "ED26.2": 0.07
+    },
+    "ball_gaps": {
+      "U1.B16": {
+        "gap_mm": 0.09590999999999106,
+        "net": "GPIO_PH4",
+        "uuid": "05751bad-eb5e-4584-bca2-1a07b99e3bde"
+      },
+      "U1.B17": {
+        "gap_mm": 0.09790999999998701,
+        "net": "+3V3_VCC_IO",
+        "uuid": "922c3c12-b562-4806-86e4-390a21bcb7d9"
+      },
+      "U1.C16": {
+        "gap_mm": 0.09590999999999106,
+        "net": "GPIO_PH4",
+        "uuid": "05751bad-eb5e-4584-bca2-1a07b99e3bde"
+      },
+      "U1.C17": {
+        "gap_mm": 0.09790999999998701,
+        "net": "+3V3_VCC_IO",
+        "uuid": "922c3c12-b562-4806-86e4-390a21bcb7d9"
+      },
+      "U1.D14": {
+        "gap_mm": 0.09791000000000066,
+        "net": "UART5_RX_PH3",
+        "uuid": "07cca91b-72ef-405b-ba9a-f70edbde59a5"
+      },
+      "U1.D16": {
+        "gap_mm": 0.09590999999999106,
+        "net": "GPIO_PH4",
+        "uuid": "05751bad-eb5e-4584-bca2-1a07b99e3bde"
+      },
+      "U1.D18": {
+        "gap_mm": 0.09460229616900362,
+        "net": "+3V3_VCC_IO",
+        "uuid": "05389fba-ed87-4aad-89c9-af2ea8d1e08b"
+      },
+      "U1.E6": {
+        "gap_mm": 0.09257000000001153,
+        "net": "+3V3_VCC_IO",
+        "uuid": "6b6c405a-6bf5-4dce-8a3f-76202be45499"
+      },
+      "U1.E18": {
+        "gap_mm": 0.09257000000001153,
+        "net": "+1V8",
+        "uuid": "932fde9f-e0f0-40ec-be29-8848545f29b3"
+      },
+      "U1.K4": {
+        "gap_mm": 0.09606827237708787,
+        "net": "SDC0_D3",
+        "uuid": "53448fac-f78e-43f7-8db3-92ec8252bb3b"
+      },
+      "U1.L6": {
+        "gap_mm": 0.09465405881472971,
+        "net": "GPIO_PI16",
+        "uuid": "7b37950f-7e32-4b3a-bb08-bb96bab60e57"
+      },
+      "U1.N5": {
+        "gap_mm": 0.09791000000000072,
+        "net": "PWM4_PI14",
+        "uuid": "568b3064-ca0e-47d2-af2a-385710908819"
+      },
+      "UD1.A1": {
+        "gap_mm": 0.091707098984038,
+        "net": "DDR_DQ22",
+        "uuid": "a63b32aa-030c-415e-8056-d4ba66434abe"
+      },
+      "UD1.A3": {
+        "gap_mm": 0.09170709898404222,
+        "net": "PMU_IRQ_N",
+        "uuid": "255f6b14-8b72-4224-8aa1-afee517eb571"
+      },
+      "UD1.D1": {
+        "gap_mm": 0.09401773018547555,
+        "net": "DDR_DQ20",
+        "uuid": "14972197-f0c0-4be0-a046-f2a7d91a0ec1"
+      },
+      "UD1.F5": {
+        "gap_mm": 0.09600000000000136,
+        "net": "DDR_DQ18",
+        "uuid": "f9052090-820b-42cb-95bc-a310eb03ea53"
+      },
+      "UD1.G10": {
+        "gap_mm": 0.09600000000001102,
+        "net": "/1GB 32-Bit LPDDR4 SDRAM Subsystem/VDD18_LPDDR",
+        "uuid": "f346d6da-a89b-49be-a1ee-2123f05c9629"
+      },
+      "UD1.G11": {
+        "gap_mm": 0.09600000000001102,
+        "net": "/1GB 32-Bit LPDDR4 SDRAM Subsystem/VDD18_LPDDR",
+        "uuid": "f346d6da-a89b-49be-a1ee-2123f05c9629"
+      },
+      "UD1.H5": {
+        "gap_mm": 0.09599999999999687,
+        "net": "/1GB 32-Bit LPDDR4 SDRAM Subsystem/VDD18_LPDDR",
+        "uuid": "27416b7a-af28-4c39-8850-e460eeadc81a"
+      },
+      "UD1.N4": {
+        "gap_mm": 0.0930293886648495,
+        "net": "PMU_IRQ_N",
+        "uuid": "8dcf0f3b-c1a0-4f8e-8ff8-eafd3da7568d"
+      },
+      "UD1.P1": {
+        "gap_mm": 0.09300000000000125,
+        "net": "DDR_CA1",
+        "uuid": "2e532178-314a-4e4a-9dd9-4c8a3d114967"
+      }
+    }
+  },
+  "solve": {
+    "status": "proposed",
+    "binding": [
+      "UD1.D1 / DDR_DQ20 14972197-f0c0-4be0-a046-f2a7d91a0ec1",
+      "DDR_DQ20",
+      "/1GB 32-Bit LPDDR4 SDRAM Subsystem/VDD18_LPDDR / PMU_IRQ_N",
+      "UD1.A1 / DDR_DQ22 a63b32aa-030c-415e-8056-d4ba66434abe",
+      "UD1.A3 / PMU_IRQ_N 255f6b14-8b72-4224-8aa1-afee517eb571",
+      "/1GB 32-Bit LPDDR4 SDRAM Subsystem/VDD18_LPDDR / DDR_CA3",
+      "/Dual USB-C Power{slash}Data, Status LEDs & CYW43438 Wi-Fi{slash}BT/HOST_ID / DDR_DQ22",
+      "/Dual USB-C Power{slash}Data, Status LEDs & CYW43438 Wi-Fi{slash}BT/HOST_ID / HTX2_P",
+      "U1.B16 / GPIO_PH4 05751bad-eb5e-4584-bca2-1a07b99e3bde",
+      "DDR_CA3",
+      "DDR_ODT0 / DDR_CA3",
+      "GPIO_PH4"
+    ],
+    "constraints": 39174,
+    "variables": 18774
+  },
+  "placements_nm": {},
+  "copper_points": 77,
+  "after": {
+    "vias": 1066,
+    "tracks": 3853,
+    "length_mm": 5971.693485,
+    "pins_ps": {
+      "DDR_CK_P/DDR_CK_N UD1.J8/UD1.J9": {
+        "positive": 144.74351263490604,
+        "negative": 144.74350702148456,
+        "skew": 5.613421478756209e-06,
+        "path_mm": [
+          20.97820719842986,
+          20.978206387052808
+        ],
+        "skew_mm": 8.113770526563258e-07
+      },
+      "DDR_CK_P/DDR_CK_N UD1.P8/UD1.P9": {
+        "positive": 167.05155701734628,
+        "negative": 167.05155012356795,
+        "skew": 6.893778333960654e-06,
+        "path_mm": [
+          24.860701237404626,
+          24.860700200239478
+        ],
+        "skew_mm": 1.0371651484319955e-06
+      },
+      "DDR_DQS0_P/DDR_DQS0_N UD1.W10/UD1.V10": {
+        "positive": 137.58140695949194,
+        "negative": 137.58140496534912,
+        "skew": 1.9941428206493583e-06,
+        "path_mm": [
+          19.91597217699493,
+          19.915971888756864
+        ],
+        "skew_mm": 2.882380663038475e-07
+      },
+      "DDR_DQS1_P/DDR_DQS1_N UD1.W3/UD1.V3": {
+        "positive": 69.86493153286568,
+        "negative": 69.8649239692815,
+        "skew": 7.563584176750737e-06,
+        "path_mm": [
+          11.748379988784343,
+          11.74837865496299
+        ],
+        "skew_mm": 1.3338213538105492e-06
+      },
+      "DDR_DQS2_P/DDR_DQS2_N UD1.D3/UD1.E3": {
+        "positive": 89.65038699531395,
+        "negative": 89.65039431629847,
+        "skew": -7.320984522607432e-06,
+        "path_mm": [
+          13.004374302874531,
+          13.004375361066735
+        ],
+        "skew_mm": -1.0581922040842073e-06
+      },
+      "DDR_DQS3_P/DDR_DQS3_N UD1.D10/UD1.E10": {
+        "positive": 123.18753814462146,
+        "negative": 123.18753811745773,
+        "skew": 2.716372193845018e-08,
+        "path_mm": [
+          17.8258530692384,
+          18.01583300666058
+        ],
+        "skew_mm": -0.18997993742218
+      }
+    },
+    "pairs": {
+      "DDR_CK_P": {
+        "negative": "DDR_CK_N",
+        "length_mm": [
+          24.860701237404626,
+          24.860700200239478
+        ],
+        "vias": [
+          3,
+          3
+        ],
+        "route_skew_ps": 6.893778333960654e-06,
+        "dominant_traces": [
+          [
+            "In7.Cu",
+            0.09
+          ],
+          [
+            "In7.Cu",
+            0.09
+          ]
+        ],
+        "sample_gap_mm": 0.2240459205148335,
+        "approx_diff_ohm": 98.59994937733221,
+        "outside_field": {
+          "DDR_CK_P": {
+            "gap_p5": 0.1975,
+            "share_mate_3w": 0.932,
+            "mate_cv": 0.016
+          },
+          "DDR_CK_N": {
+            "gap_p5": 0.1975,
+            "share_mate_3w": 1.0,
+            "mate_cv": 0.059
+          }
+        },
+        "return_fill": {
+          "DDR_CK_P B.Cu": {
+            "In8.Cu": {
+              "share": 0.8425306,
+              "uncovered_mm": 0.5510002
+            }
+          },
+          "DDR_CK_P In7.Cu": {
+            "In5.Cu": {
+              "share": 0.0,
+              "uncovered_mm": 18.2596072
+            },
+            "In8.Cu": {
+              "share": 0.9698241,
+              "uncovered_mm": 0.5510001
+            }
+          },
+          "DDR_CK_N B.Cu": {
+            "In8.Cu": {
+              "share": 0.8425306,
+              "uncovered_mm": 0.5510002
+            }
+          },
+          "DDR_CK_N In7.Cu": {
+            "In5.Cu": {
+              "share": 0.0,
+              "uncovered_mm": 18.2596064
+            },
+            "In8.Cu": {
+              "share": 0.9687967,
+              "uncovered_mm": 0.5697597
+            }
+          }
+        }
+      },
+      "DDR_DQS0_P": {
+        "negative": "DDR_DQS0_N",
+        "length_mm": [
+          19.915972176994927,
+          19.915971888756864
+        ],
+        "vias": [
+          2,
+          2
+        ],
+        "route_skew_ps": 1.9941428206493583e-06,
+        "dominant_traces": [
+          [
+            "In3.Cu",
+            0.09
+          ],
+          [
+            "In3.Cu",
+            0.09
+          ]
+        ],
+        "sample_gap_mm": 0.18939349999999763,
+        "approx_diff_ohm": 98.03504864519971,
+        "outside_field": {
+          "DDR_DQS0_N": {
+            "gap_p5": 0.103,
+            "share_mate_3w": 1.0,
+            "mate_cv": 0.0
+          }
+        },
+        "return_fill": {
+          "DDR_DQS0_P In3.Cu": {
+            "In1.Cu": {
+              "share": 0.9711237,
+              "uncovered_mm": 0.5510002
+            },
+            "In4.Cu": {
+              "share": 0.9711237,
+              "uncovered_mm": 0.5510002
+            }
+          },
+          "DDR_DQS0_N In3.Cu": {
+            "In1.Cu": {
+              "share": 0.9384854,
+              "uncovered_mm": 1.1737832
+            },
+            "In4.Cu": {
+              "share": 0.9704767,
+              "uncovered_mm": 0.5633453
+            }
+          }
+        }
+      },
+      "DDR_DQS1_P": {
+        "negative": "DDR_DQS1_N",
+        "length_mm": [
+          11.748379988784341,
+          11.748378654962991
+        ],
+        "vias": [
+          2,
+          2
+        ],
+        "route_skew_ps": 7.5635841625398825e-06,
+        "dominant_traces": [
+          [
+            "B.Cu",
+            0.09
+          ],
+          [
+            "B.Cu",
+            0.09
+          ]
+        ],
+        "sample_gap_mm": 0.24204155717766598,
+        "approx_diff_ohm": 106.99380261077492,
+        "outside_field": {
+          "DDR_DQS1_P": {
+            "gap_p5": 0.105,
+            "share_mate_3w": 0.971,
+            "mate_cv": 0.191
+          },
+          "DDR_DQS1_N": {
+            "gap_p5": 0.105,
+            "share_mate_3w": 0.824,
+            "mate_cv": 0.188
+          }
+        },
+        "return_fill": {
+          "DDR_DQS1_P B.Cu": {
+            "In8.Cu": {
+              "share": 0.9362739,
+              "uncovered_mm": 0.5510001
+            }
+          },
+          "DDR_DQS1_N B.Cu": {
+            "In8.Cu": {
+              "share": 0.9362739,
+              "uncovered_mm": 0.5509996
+            }
+          }
+        }
+      },
+      "DDR_DQS2_P": {
+        "negative": "DDR_DQS2_N",
+        "length_mm": [
+          13.004374302874535,
+          13.004375361066733
+        ],
+        "vias": [
+          2,
+          2
+        ],
+        "route_skew_ps": -7.320984536818287e-06,
+        "dominant_traces": [
+          [
+            "In6.Cu",
+            0.09
+          ],
+          [
+            "In6.Cu",
+            0.09
+          ]
+        ],
+        "sample_gap_mm": 0.28830812223221813,
+        "approx_diff_ohm": 99.05625327456583,
+        "outside_field": {
+          "DDR_DQS2_P": {
+            "gap_p5": 0.161,
+            "share_mate_3w": 0.709,
+            "mate_cv": 0.121
+          },
+          "DDR_DQS2_N": {
+            "gap_p5": 0.105,
+            "share_mate_3w": 1.0,
+            "mate_cv": 0.315
+          }
+        },
+        "return_fill": {
+          "DDR_DQS2_P In6.Cu": {
+            "In5.Cu": {
+              "share": 0.0,
+              "uncovered_mm": 10.7369743
+            },
+            "In8.Cu": {
+              "share": 0.948682,
+              "uncovered_mm": 0.5510001
+            }
+          },
+          "DDR_DQS2_N In6.Cu": {
+            "In5.Cu": {
+              "share": 0.0,
+              "uncovered_mm": 10.7369754
+            },
+            "In8.Cu": {
+              "share": 0.948682,
+              "uncovered_mm": 0.5510002
+            }
+          }
+        }
+      },
+      "DDR_DQS3_P": {
+        "negative": "DDR_DQS3_N",
+        "length_mm": [
+          17.8258530692384,
+          18.02930000666057
+        ],
+        "vias": [
+          2,
+          4
+        ],
+        "route_skew_ps": -0.21634417473126177,
+        "dominant_traces": [
+          [
+            "In2.Cu",
+            0.09
+          ],
+          [
+            "In2.Cu",
+            0.09
+          ]
+        ],
+        "sample_gap_mm": 0.16566040272693902,
+        "approx_diff_ohm": 97.39440865539669,
+        "outside_field": {
+          "DDR_DQS3_P": {
+            "gap_p5": 0.105,
+            "share_mate_3w": 0.872,
+            "mate_cv": 0.203
+          },
+          "DDR_DQS3_N": {
+            "gap_p5": 0.105,
+            "share_mate_3w": 1.0,
+            "mate_cv": 0.104
+          }
+        },
+        "return_fill": {
+          "DDR_DQS3_P In2.Cu": {
+            "In1.Cu": {
+              "share": 0.9684104,
+              "uncovered_mm": 0.5510001
+            },
+            "In4.Cu": {
+              "share": 0.9684104,
+              "uncovered_mm": 0.5510001
+            }
+          },
+          "DDR_DQS3_N F.Cu": {
+            "In1.Cu": {
+              "share": 0.4152308,
+              "uncovered_mm": 0.5510006
+            }
+          },
+          "DDR_DQS3_N In2.Cu": {
+            "In1.Cu": {
+              "share": 0.9310857,
+              "uncovered_mm": 1.1246991
+            },
+            "In4.Cu": {
+              "share": 0.9310857,
+              "uncovered_mm": 1.1246991
+            }
+          }
+        }
+      },
+      "HTX0_P": {
+        "negative": "HTX0_N",
+        "length_mm": [
+          29.605363671261472,
+          29.575965210259064
+        ],
+        "vias": [
+          2,
+          2
+        ],
+        "route_skew_ps": -1.1094809622136381e-06,
+        "dominant_traces": [
+          [
+            "In2.Cu",
+            0.09
+          ],
+          [
+            "In2.Cu",
+            0.09
+          ]
+        ],
+        "sample_gap_mm": 0.1935158725715235,
+        "approx_diff_ohm": 98.1215818473046,
+        "outside_field": {
+          "HTX0_P": {
+            "gap_p5": 0.135,
+            "share_mate_3w": 0.984,
+            "mate_cv": 0.156
+          },
+          "HTX0_N": {
+            "gap_p5": 0.135,
+            "share_mate_3w": 0.972,
+            "mate_cv": 0.214
+          }
+        },
+        "return_fill": {
+          "HTX0_P F.Cu": {
+            "In1.Cu": {
+              "share": 0.9475138,
+              "uncovered_mm": 0.0605
+            }
+          },
+          "HTX0_P In2.Cu": {
+            "In1.Cu": {
+              "share": 0.9794852,
+              "uncovered_mm": 0.5758347
+            },
+            "In4.Cu": {
+              "share": 0.8102269,
+              "uncovered_mm": 5.3267931
+            }
+          },
+          "HTX0_N F.Cu": {
+            "In1.Cu": {
+              "share": 1.0,
+              "uncovered_mm": 0.0
+            }
+          },
+          "HTX0_N In2.Cu": {
+            "In1.Cu": {
+              "share": 0.9796592,
+              "uncovered_mm": 0.5736987
+            },
+            "In4.Cu": {
+              "share": 0.8938779,
+              "uncovered_mm": 2.9930968
+            }
+          }
+        }
+      },
+      "HTX1_P": {
+        "negative": "HTX1_N",
+        "length_mm": [
+          28.336651842750072,
+          28.31667473316196
+        ],
+        "vias": [
+          2,
+          2
+        ],
+        "route_skew_ps": -2.548071137198349e-06,
+        "dominant_traces": [
+          [
+            "In7.Cu",
+            0.09
+          ],
+          [
+            "In7.Cu",
+            0.09
+          ]
+        ],
+        "sample_gap_mm": 0.2813717494015898,
+        "approx_diff_ohm": 99.0279791129608,
+        "outside_field": {
+          "HTX1_P": {
+            "gap_p5": 0.1227,
+            "share_mate_3w": 0.924,
+            "mate_cv": 0.2
+          },
+          "HTX1_N": {
+            "gap_p5": 0.1225,
+            "share_mate_3w": 0.88,
+            "mate_cv": 0.252
+          }
+        },
+        "return_fill": {
+          "HTX1_P F.Cu": {
+            "In1.Cu": {
+              "share": 0.9458161,
+              "uncovered_mm": 0.0605
+            }
+          },
+          "HTX1_P In7.Cu": {
+            "In5.Cu": {
+              "share": 0.0,
+              "uncovered_mm": 24.5014833
+            },
+            "In8.Cu": {
+              "share": 0.9775115,
+              "uncovered_mm": 0.5510017
+            }
+          },
+          "HTX1_N F.Cu": {
+            "In1.Cu": {
+              "share": 1.0,
+              "uncovered_mm": 0.0
+            }
+          },
+          "HTX1_N In7.Cu": {
+            "In5.Cu": {
+              "share": 0.0,
+              "uncovered_mm": 24.5932219
+            },
+            "In8.Cu": {
+              "share": 0.9766725,
+              "uncovered_mm": 0.5736987
+            }
+          }
+        }
+      },
+      "HTX2_P": {
+        "negative": "HTX2_N",
+        "length_mm": [
+          29.56468479517725,
+          29.564660773908535
+        ],
+        "vias": [
+          2,
+          2
+        ],
+        "route_skew_ps": -2.3161276772043493e-06,
+        "dominant_traces": [
+          [
+            "B.Cu",
+            0.09
+          ],
+          [
+            "B.Cu",
+            0.09
+          ]
+        ],
+        "sample_gap_mm": 0.19394862748036998,
+        "approx_diff_ohm": 104.90979333382082,
+        "outside_field": {
+          "HTX2_P": {
+            "gap_p5": 0.105,
+            "share_mate_3w": 0.981,
+            "mate_cv": 0.362
+          },
+          "HTX2_N": {
+            "gap_p5": 0.105,
+            "share_mate_3w": 0.898,
+            "mate_cv": 0.357
+          }
+        },
+        "return_fill": {
+          "HTX2_P B.Cu": {
+            "In8.Cu": {
+              "share": 0.9780507,
+              "uncovered_mm": 0.5560056
+            }
+          },
+          "HTX2_P F.Cu": {
+            "In1.Cu": {
+              "share": 1.0,
+              "uncovered_mm": 0.0
+            }
+          },
+          "HTX2_N B.Cu": {
+            "In8.Cu": {
+              "share": 0.9776876,
+              "uncovered_mm": 0.5649112
+            }
+          },
+          "HTX2_N F.Cu": {
+            "In1.Cu": {
+              "share": 0.995194,
+              "uncovered_mm": 0.0055
+            }
+          }
+        }
+      },
+      "HTXC_P": {
+        "negative": "HTXC_N",
+        "length_mm": [
+          30.00589497945942,
+          30.03207945073165
+        ],
+        "vias": [
+          2,
+          2
+        ],
+        "route_skew_ps": -5.442462395421899e-06,
+        "dominant_traces": [
+          [
+            "In6.Cu",
+            0.09
+          ],
+          [
+            "In6.Cu",
+            0.09
+          ]
+        ],
+        "sample_gap_mm": 0.20089399999999444,
+        "approx_diff_ohm": 98.26165393713354,
+        "outside_field": {
+          "HTXC_P": {
+            "gap_p5": 0.1203,
+            "share_mate_3w": 0.991,
+            "mate_cv": 0.243
+          },
+          "HTXC_N": {
+            "gap_p5": 0.1203,
+            "share_mate_3w": 0.948,
+            "mate_cv": 0.254
+          }
+        },
+        "return_fill": {
+          "HTXC_P F.Cu": {
+            "In1.Cu": {
+              "share": 0.9950873,
+              "uncovered_mm": 0.0055
+            }
+          },
+          "HTXC_P In6.Cu": {
+            "In5.Cu": {
+              "share": 0.0,
+              "uncovered_mm": 26.6189365
+            },
+            "In8.Cu": {
+              "share": 0.9793004,
+              "uncovered_mm": 0.5510002
+            }
+          },
+          "HTXC_N F.Cu": {
+            "In1.Cu": {
+              "share": 0.9956555,
+              "uncovered_mm": 0.0055
+            }
+          },
+          "HTXC_N In6.Cu": {
+            "In5.Cu": {
+              "share": 0.0,
+              "uncovered_mm": 26.4986997
+            },
+            "In8.Cu": {
+              "share": 0.9522116,
+              "uncovered_mm": 1.2663309
+            }
+          }
+        }
+      }
+    },
+    "ball_gaps": {
+      "U1.B16": {
+        "gap_mm": 0.10200200000000065,
+        "net": "GPIO_PH4",
+        "uuid": "05751bad-eb5e-4584-bca2-1a07b99e3bde"
+      },
+      "U1.B17": {
+        "gap_mm": 0.10200199999998699,
+        "net": "+3V3_VCC_IO",
+        "uuid": "922c3c12-b562-4806-86e4-390a21bcb7d9"
+      },
+      "U1.C16": {
+        "gap_mm": 0.10200200000000065,
+        "net": "GPIO_PH4",
+        "uuid": "05751bad-eb5e-4584-bca2-1a07b99e3bde"
+      },
+      "U1.C17": {
+        "gap_mm": 0.10200199999998699,
+        "net": "+3V3_VCC_IO",
+        "uuid": "922c3c12-b562-4806-86e4-390a21bcb7d9"
+      },
+      "U1.D14": {
+        "gap_mm": 0.10200200000000065,
+        "net": "UART5_RX_PH3",
+        "uuid": "07cca91b-72ef-405b-ba9a-f70edbde59a5"
+      },
+      "U1.D16": {
+        "gap_mm": 0.10200200000000065,
+        "net": "GPIO_PH4",
+        "uuid": "05751bad-eb5e-4584-bca2-1a07b99e3bde"
+      },
+      "U1.D18": {
+        "gap_mm": 0.10200216863413403,
+        "net": "+3V3_VCC_IO",
+        "uuid": "05389fba-ed87-4aad-89c9-af2ea8d1e08b"
+      },
+      "U1.E6": {
+        "gap_mm": 0.10200200000001541,
+        "net": "+3V3_VCC_IO",
+        "uuid": "6b6c405a-6bf5-4dce-8a3f-76202be45499"
+      },
+      "U1.E18": {
+        "gap_mm": 0.10200200000001547,
+        "net": "+1V8",
+        "uuid": "932fde9f-e0f0-40ec-be29-8848545f29b3"
+      },
+      "U1.K4": {
+        "gap_mm": 0.10200231248481234,
+        "net": "SDC0_D3",
+        "uuid": "53448fac-f78e-43f7-8db3-92ec8252bb3b"
+      },
+      "U1.L6": {
+        "gap_mm": 0.102002312484826,
+        "net": "GPIO_PI16",
+        "uuid": "7b37950f-7e32-4b3a-bb08-bb96bab60e57"
+      },
+      "U1.N5": {
+        "gap_mm": 0.10200200000000065,
+        "net": "PWM4_PI14",
+        "uuid": "568b3064-ca0e-47d2-af2a-385710908819"
+      },
+      "UD1.A1": {
+        "gap_mm": 0.10200186661133226,
+        "net": "DDR_DQ22",
+        "uuid": "a63b32aa-030c-415e-8056-d4ba66434abe"
+      },
+      "UD1.A3": {
+        "gap_mm": 0.10200186661133964,
+        "net": "PMU_IRQ_N",
+        "uuid": "255f6b14-8b72-4224-8aa1-afee517eb571"
+      },
+      "UD1.D1": {
+        "gap_mm": 0.10200205585246908,
+        "net": "DDR_DQ20",
+        "uuid": "14972197-f0c0-4be0-a046-f2a7d91a0ec1"
+      },
+      "UD1.F5": {
+        "gap_mm": 0.10200199999999654,
+        "net": "DDR_DQ18",
+        "uuid": "f9052090-820b-42cb-95bc-a310eb03ea53"
+      },
+      "UD1.G10": {
+        "gap_mm": 0.1020020000000062,
+        "net": "/1GB 32-Bit LPDDR4 SDRAM Subsystem/VDD18_LPDDR",
+        "uuid": "f346d6da-a89b-49be-a1ee-2123f05c9629"
+      },
+      "UD1.G11": {
+        "gap_mm": 0.1020020000000062,
+        "net": "/1GB 32-Bit LPDDR4 SDRAM Subsystem/VDD18_LPDDR",
+        "uuid": "f346d6da-a89b-49be-a1ee-2123f05c9629"
+      },
+      "UD1.H5": {
+        "gap_mm": 0.10200200000000614,
+        "net": "/1GB 32-Bit LPDDR4 SDRAM Subsystem/VDD18_LPDDR",
+        "uuid": "27416b7a-af28-4c39-8850-e460eeadc81a"
+      },
+      "UD1.N4": {
+        "gap_mm": 0.10200186661132171,
+        "net": "PMU_IRQ_N",
+        "uuid": "8dcf0f3b-c1a0-4f8e-8ff8-eafd3da7568d"
+      },
+      "UD1.P1": {
+        "gap_mm": 0.10200200000001075,
+        "net": "DDR_CA1",
+        "uuid": "2e532178-314a-4e4a-9dd9-4c8a3d114967"
+      }
+    },
+    "land_margin_mm": {
+      "ED20.1": 0.08,
+      "ED20.2": 0.07,
+      "ED21.1": 0.07,
+      "ED21.2": 0.07,
+      "ED22.1": 0.07,
+      "ED22.2": 0.07,
+      "ED23.1": 0.08,
+      "ED23.2": 0.07,
+      "ED24.1": 0.07,
+      "ED24.2": 0.075,
+      "ED25.1": 0.07,
+      "ED25.2": 0.07,
+      "ED26.1": 0.07,
+      "ED26.2": 0.07,
+      "ED27.1": 0.07,
+      "ED27.2": 0.07
+    }
+  },
+  "skew_regressions": [],
+  "result_sha256": "cc10de284900d34c7db309dd639e2fe0747322814cde5b9f880cf4269502a799",
+  "complete_nets": [
+    "+0V9_VDD_CPU",
+    "+0V9_VDD_SYS",
+    "+1V1_VCC_DRAM",
+    "+1V8",
+    "+3V3",
+    "+3V3_VCC_IO",
+    "+5V",
+    "/1GB 32-Bit LPDDR4 SDRAM Subsystem/DDR_ZQ0",
+    "/1GB 32-Bit LPDDR4 SDRAM Subsystem/DDR_ZQ1",
+    "/1GB 32-Bit LPDDR4 SDRAM Subsystem/VDD18_LPDDR",
+    "/Allwinner H616 SoC Core, 24MHz Clock & SPI0 NOR Boot Flash/DXIN",
+    "/Allwinner H616 SoC Core, 24MHz Clock & SPI0 NOR Boot Flash/DXOUT",
+    "/Allwinner H616 SoC Core, 24MHz Clock & SPI0 NOR Boot Flash/SPI0_CLK",
+    "/Allwinner H616 SoC Core, 24MHz Clock & SPI0 NOR Boot Flash/SPI0_CS0_N",
+    "/Allwinner H616 SoC Core, 24MHz Clock & SPI0 NOR Boot Flash/SPI0_MISO",
+    "/Allwinner H616 SoC Core, 24MHz Clock & SPI0 NOR Boot Flash/SPI0_MOSI",
+    "/Dual USB-C Power{slash}Data, Status LEDs & CYW43438 Wi-Fi{slash}BT/HOST_ID",
+    "/Dual USB-C Power{slash}Data, Status LEDs & CYW43438 Wi-Fi{slash}BT/PORT_DFP",
+    "/Dual USB-C Power{slash}Data, Status LEDs & CYW43438 Wi-Fi{slash}BT/TYPEC1_CC1",
+    "/Dual USB-C Power{slash}Data, Status LEDs & CYW43438 Wi-Fi{slash}BT/TYPEC1_CC2",
+    "/Dual USB-C Power{slash}Data, Status LEDs & CYW43438 Wi-Fi{slash}BT/TYPEC1_VBUS",
+    "/Dual USB-C Power{slash}Data, Status LEDs & CYW43438 Wi-Fi{slash}BT/TYPEC2_CC1",
+    "/Dual USB-C Power{slash}Data, Status LEDs & CYW43438 Wi-Fi{slash}BT/TYPEC2_CC2",
+    "/Dual USB-C Power{slash}Data, Status LEDs & CYW43438 Wi-Fi{slash}BT/USB1_VBUS",
+    "/Dual USB-C Power{slash}Data, Status LEDs & CYW43438 Wi-Fi{slash}BT/USB1_VBUS_EN",
+    "/Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/HDMI_5V",
+    "/Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/HDMI_CEC",
+    "/Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/HDMI_HPD",
+    "/Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/HDMI_SCL",
+    "/Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/HDMI_SDA",
+    "ANT_FEED",
+    "AP_CK32KO",
+    "AP_RESET_N",
+    "AP_WAKE_BT",
+    "BT_ENABLE",
+    "BT_PA",
+    "BT_PCM_CLK",
+    "BT_PCM_DIN",
+    "BT_PCM_DOUT",
+    "BT_PCM_SYNC",
+    "BT_REG_ON",
+    "BT_UART_CTS_N",
+    "BT_UART_RTS_N",
+    "BT_UART_RX",
+    "BT_UART_TX",
+    "BT_WAKE_AP",
+    "DDR_CA0",
+    "DDR_CA1",
+    "DDR_CA2",
+    "DDR_CA3",
+    "DDR_CA4",
+    "DDR_CA5",
+    "DDR_CKE0",
+    "DDR_CKE1",
+    "DDR_CK_N",
+    "DDR_CK_P",
+    "DDR_CS0",
+    "DDR_CS1",
+    "DDR_DM0",
+    "DDR_DM1",
+    "DDR_DM2",
+    "DDR_DM3",
+    "DDR_DQ0",
+    "DDR_DQ1",
+    "DDR_DQ10",
+    "DDR_DQ11",
+    "DDR_DQ12",
+    "DDR_DQ13",
+    "DDR_DQ14",
+    "DDR_DQ15",
+    "DDR_DQ16",
+    "DDR_DQ17",
+    "DDR_DQ18",
+    "DDR_DQ19",
+    "DDR_DQ2",
+    "DDR_DQ20",
+    "DDR_DQ21",
+    "DDR_DQ22",
+    "DDR_DQ23",
+    "DDR_DQ24",
+    "DDR_DQ25",
+    "DDR_DQ26",
+    "DDR_DQ27",
+    "DDR_DQ28",
+    "DDR_DQ29",
+    "DDR_DQ3",
+    "DDR_DQ30",
+    "DDR_DQ31",
+    "DDR_DQ4",
+    "DDR_DQ5",
+    "DDR_DQ6",
+    "DDR_DQ7",
+    "DDR_DQ8",
+    "DDR_DQ9",
+    "DDR_DQS0_N",
+    "DDR_DQS0_P",
+    "DDR_DQS1_N",
+    "DDR_DQS1_P",
+    "DDR_DQS2_N",
+    "DDR_DQS2_P",
+    "DDR_DQS3_N",
+    "DDR_DQS3_P",
+    "DDR_ODT0",
+    "DDR_ODT1",
+    "DDR_RST_N",
+    "EF_EN",
+    "EF_OVLO",
+    "EPHY_RXN",
+    "EPHY_RXP",
+    "EPHY_TXN",
+    "EPHY_TXP",
+    "FPC_GPIO_PC15",
+    "FPC_GPIO_PC16",
+    "GND",
+    "GPIO_PC12",
+    "GPIO_PH4",
+    "GPIO_PI0",
+    "GPIO_PI1",
+    "GPIO_PI15",
+    "GPIO_PI16",
+    "GPIO_PI2",
+    "GPIO_PI3",
+    "GPIO_PI4",
+    "HCEC",
+    "HHPD",
+    "HSCL",
+    "HSDA",
+    "HTX0_N",
+    "HTX0_P",
+    "HTX1_N",
+    "HTX1_P",
+    "HTX2_N",
+    "HTX2_P",
+    "HTXC_N",
+    "HTXC_P",
+    "I2C0_SCL_PI5",
+    "I2C0_SDA_PI6",
+    "I2C1_SCL_PI7",
+    "I2C1_SDA_PI8",
+    "I2C2_SCL_PI9",
+    "I2C2_SDA_PI10",
+    "ILIM",
+    "LINEOUTL",
+    "LINEOUTR",
+    "LRADC",
+    "Net-(D1-A)",
+    "Net-(D17-A)",
+    "Net-(D2-A)",
+    "Net-(DP40-Pin_10)",
+    "Net-(DP40-Pin_8)",
+    "Net-(U1A-SZQ)",
+    "Net-(U1B-PC5)",
+    "Net-(U1B-PC6)",
+    "Net-(U1B-PF2)",
+    "Net-(U1B-PG0)",
+    "Net-(U1C-AC_VRA1)",
+    "Net-(U1C-DXLDO_OUT)",
+    "Net-(U1C-EPHY_RTX)",
+    "Net-(U1C-FEL)",
+    "Net-(U1C-REXT)",
+    "Net-(U1C-VRA1)",
+    "Net-(U1C-VRA2)",
+    "Net-(U1C-~{RESET})",
+    "Net-(U2-LX1)",
+    "Net-(U2-LX2)",
+    "Net-(U2-LX3)",
+    "Net-(U2-RTCLDO)",
+    "Net-(U2-VREF)",
+    "Net-(U3-EN)",
+    "Net-(U3-FB)",
+    "Net-(U3-LX)",
+    "Net-(U4-ISET)",
+    "Net-(U5-ISET)",
+    "PH10_IR_RX",
+    "PMU_IRQ_N",
+    "PMU_SCK",
+    "PMU_SDA",
+    "PWM1_PI11",
+    "PWM2_PI12",
+    "PWM3_PI13",
+    "PWM4_PI14",
+    "PWRON",
+    "RF_135",
+    "RF_BT",
+    "RF_CORE",
+    "RF_LINE",
+    "RF_LN",
+    "RF_MID",
+    "RF_PA",
+    "RF_PORT",
+    "RF_RX",
+    "RF_SW",
+    "RF_TX",
+    "RF_XON",
+    "RF_XOP",
+    "RF_XTAL",
+    "SDC0_CLK",
+    "SDC0_CMD",
+    "SDC0_D0",
+    "SDC0_D1",
+    "SDC0_D2",
+    "SDC0_D3",
+    "SDC0_DET_N",
+    "SPI1_CLK",
+    "SPI1_CS0_N",
+    "SPI1_CS1_N",
+    "SPI1_MISO",
+    "SPI1_MOSI",
+    "STATUS_LED",
+    "TV_OUT",
+    "UART0_RX_PH1",
+    "UART0_TX_PH0",
+    "UART5_RX_PH3",
+    "UART5_TX_PH2",
+    "USB0_DM",
+    "USB0_DP",
+    "USB1_DM",
+    "USB1_DP",
+    "USB2_DM",
+    "USB2_DP",
+    "USB3_DM",
+    "USB3_DP",
+    "WL_GPIO2",
+    "WL_REG_ON",
+    "WL_SDIO_CLK",
+    "WL_SDIO_CMD",
+    "WL_SDIO_D0",
+    "WL_SDIO_D1",
+    "WL_SDIO_D2",
+    "WL_SDIO_D3",
+    "WL_WAKE_AP"
+  ],
+  "single_pad_nets": 87,
+  "partial_nets": [],
+  "elapsed_s": 48.13290481700096
+}
