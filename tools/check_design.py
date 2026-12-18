@@ -1,4 +1,4 @@
-"""Local release gate. Run with REA Hardware v240 or newer and KiCad 10."""
+"""Local release gate. Run with REA Hardware v242 or newer and KiCad 10."""
 import argparse
 import sys
 import subprocess
@@ -31,6 +31,10 @@ def main():
     result = report["results"][0]
     if "drill_edge_crossings" not in result["metrics"].get("hdi", {}):
         raise SystemExit("Missing HDI drill-edge review")
+    if not result["metrics"].get("decoupling", {}).get("decoupling:main", {}).get("verified_feeds"):
+        raise SystemExit("Missing physical capacitor feed evidence")
+    if not result["metrics"].get("filled_reference", {}).get("local_pours"):
+        raise SystemExit("Missing signal-layer fill measurements")
     if result["id"] != gate or result["status"] != "PASS" or not all(result["metrics"].get(k) for k in (
             "inputs_sha256", "filled_reference", "dc_drop", "startup", "load_line", "spacing", "ddr", "decoupling", "usb", "high_speed", "h616", "packages", "hdi", "manufacturing_cases", "checklist")):
         raise SystemExit("Missing required board measurements")

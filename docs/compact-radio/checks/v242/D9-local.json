@@ -1,0 +1,191 @@
+[
+  {
+    "net": "+5V",
+    "layer": "B.Cu",
+    "area_mm2": 4.526483,
+    "violations": []
+  },
+  {
+    "net": "+5V",
+    "layer": "In3.Cu",
+    "area_mm2": 6.491722,
+    "violations": [
+      {
+        "signal": "DDR_DQ27",
+        "layer": "In2.Cu",
+        "segments": 2,
+        "min_margin_mm": -0.145,
+        "nearest_mm": [
+          145.702672,
+          100.177647
+        ]
+      },
+      {
+        "signal": "DDR_DQ28",
+        "layer": "In2.Cu",
+        "segments": 2,
+        "min_margin_mm": -0.145,
+        "nearest_mm": [
+          145.65,
+          99.880264
+        ]
+      },
+      {
+        "signal": "DDR_DQ30",
+        "layer": "In2.Cu",
+        "segments": 2,
+        "min_margin_mm": -0.145,
+        "nearest_mm": [
+          145.65,
+          99.3553
+        ]
+      },
+      {
+        "signal": "DDR_ODT0",
+        "layer": "In2.Cu",
+        "segments": 1,
+        "min_margin_mm": -0.08608,
+        "nearest_mm": [
+          146.124235,
+          98.400765
+        ]
+      }
+    ]
+  },
+  {
+    "net": "+5V",
+    "layer": "In7.Cu",
+    "area_mm2": 36.745521,
+    "violations": []
+  },
+  {
+    "net": "/Dual USB-C Power{slash}Data, Status LEDs & CYW43438 Wi-Fi{slash}BT/TYPEC1_VBUS",
+    "layer": "B.Cu",
+    "area_mm2": 32.697512,
+    "violations": []
+  },
+  {
+    "net": "/Dual USB-C Power{slash}Data, Status LEDs & CYW43438 Wi-Fi{slash}BT/USB1_VBUS",
+    "layer": "In2.Cu",
+    "area_mm2": 11.671793,
+    "violations": [
+      {
+        "signal": "HTX0_P",
+        "layer": "In2.Cu",
+        "segments": 1,
+        "min_margin_mm": -0.0695,
+        "nearest_mm": [
+          151.442578,
+          93.905
+        ]
+      },
+      {
+        "signal": "USB1_DM",
+        "layer": "In3.Cu",
+        "segments": 6,
+        "min_margin_mm": -0.1525,
+        "nearest_mm": [
+          144.232844,
+          96.55
+        ]
+      }
+    ]
+  },
+  {
+    "net": "/Dual USB-C Power{slash}Data, Status LEDs & CYW43438 Wi-Fi{slash}BT/USB1_VBUS",
+    "layer": "In3.Cu",
+    "area_mm2": 15.537086,
+    "violations": [
+      {
+        "signal": "DDR_DM3",
+        "layer": "In2.Cu",
+        "segments": 2,
+        "min_margin_mm": -0.145,
+        "nearest_mm": [
+          145.1905,
+          102.7398
+        ]
+      },
+      {
+        "signal": "DDR_DQ1",
+        "layer": "In3.Cu",
+        "segments": 2,
+        "min_margin_mm": -0.0895,
+        "nearest_mm": [
+          149.339378,
+          107.509814
+        ]
+      },
+      {
+        "signal": "DDR_DQ24",
+        "layer": "In3.Cu",
+        "segments": 2,
+        "min_margin_mm": -0.0895,
+        "nearest_mm": [
+          146.807106,
+          105.793585
+        ]
+      },
+      {
+        "signal": "DDR_DQ25",
+        "layer": "In2.Cu",
+        "segments": 3,
+        "min_margin_mm": -0.145,
+        "nearest_mm": [
+          145.98443,
+          106.520893
+        ]
+      },
+      {
+        "signal": "DDR_DQ26",
+        "layer": "In2.Cu",
+        "segments": 2,
+        "min_margin_mm": -0.145,
+        "nearest_mm": [
+          145.1905,
+          103.090468
+        ]
+      },
+      {
+        "signal": "DDR_DQ27",
+        "layer": "In2.Cu",
+        "segments": 3,
+        "min_margin_mm": -0.145,
+        "nearest_mm": [
+          147.737973,
+          99.395933
+        ]
+      },
+      {
+        "signal": "DDR_DQ28",
+        "layer": "In2.Cu",
+        "segments": 3,
+        "min_margin_mm": -0.145,
+        "nearest_mm": [
+          149.538434,
+          97.59547
+        ]
+      },
+      {
+        "signal": "DDR_DQ30",
+        "layer": "In2.Cu",
+        "segments": 1,
+        "min_margin_mm": -0.145,
+        "nearest_mm": [
+          149.763004,
+          97.3709
+        ]
+      },
+      {
+        "signal": "DDR_DQ31",
+        "layer": "In3.Cu",
+        "segments": 1,
+        "min_margin_mm": -0.0095,
+        "nearest_mm": [
+          146.634405,
+          103.68292
+        ]
+      }
+    ]
+  }
+]
