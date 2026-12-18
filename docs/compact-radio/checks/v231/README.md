@@ -36,3 +36,9 @@ Run /usr/bin/python3 tools/trial_lands.py NEW_DIRECTORY VARIANT. With REA instal
 * G adds a −35 µm X displacement to CP4. Pad 1 now contains the drill by 30 µm. Pad 2 retains 217.5 µm. Both KiCad checks remain clean. Next compare G with D and E on JLCDFM before choosing a candidate.
 
 ![Top copper comparison of trial E with G](pads231.png)
+
+### Live G results
+
+[Browser rows](factory-G.json) · [Export comparison](package-G.json) · [Hashes](hashes-G.txt)
+
+The supplier matched all 73 BOM groups against the same 201 reference-to-code assignments. G restored D's PCB counts including 43 pad-spacing and two via-to-pad dangers, recovering both E regressions. It retained E's 20 collision dangers and zero component spacing dangers. D1 to DP40 displays 0.21 mm. Both capacitor changes were made together so individual CAM attribution remains uncertain. There are still 50 spacing warnings displayed. U1 and UD1 have multiple collision flags. Compare all 20 pairs against dimensioned bodies and factory placement tolerances. Inspect edge, hole and lead overlap examples recorded in the browser rows. Reconcile the generic rule deck with the actual HDI profile before acceptance. Keep G as a review candidate until these checks and a full electrical rerun permit promotion. The disposable export uses the same historical benchmark metadata as D.
