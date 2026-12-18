@@ -1,0 +1,43 @@
+{
+  "crystal_matches": true,
+  "antenna": {
+    "1": "ANT_FEED",
+    "2": "GND",
+    "3": "GND",
+    "4": "ANT_FEED"
+  },
+  "aperture_intersections_mm2": [
+    [
+      "F.Cu",
+      "GND",
+      "trace",
+      0.3727862
+    ],
+    [
+      "F.Cu",
+      "ANT_FEED",
+      "trace",
+      0.1656391
+    ],
+    [
+      "ANT1",
+      "ANT_FEED",
+      "pad",
+      0.15
+    ],
+    [
+      "ANT1",
+      "GND",
+      "pad",
+      0.15
+    ]
+  ],
+  "feed_mm": 35.50375962407479,
+  "widths_mm": [
+    0.108
+  ],
+  "layers": [
+    "F.Cu"
+  ],
+  "uncovered_by_in1_ground_mm2": 0.0016428202316875126
+}

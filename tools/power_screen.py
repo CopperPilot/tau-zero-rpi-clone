@@ -1,0 +1,48 @@
+"""Check source nodes against exported nets and bound power and thermal assumptions."""
+from pathlib import Path
+import itertools
+import json
+import subprocess
+import tempfile
+import xml.etree.ElementTree as ET
+
+root = Path(__file__).resolve().parents[1]
+with tempfile.TemporaryDirectory() as tmp:
+    path = Path(tmp) / "nets.xml"
+    subprocess.run(["kicad-cli", "sch", "export", "netlist", "--format", "kicadxml",
+                    "-o", str(path), str(root / "hardware/tau-zero-rpi-clone.kicad_sch")], check=True)
+    xml = ET.parse(path)
+nodes = {}
+for net in xml.findall(".//net"):
+    name = net.get("name").split("/")[-1]
+    nodes.setdefault(name, []).append(sorted(c.get("ref")+"."+c.get("pin") for c in net))
+expected = {
+    "TYPEC1_VBUS": "TYPEC1.A4B9 TYPEC1.B4A9 U6.5", "+5V": "DP40.2 DP40.4 J1.1 U6.6 U4.5 U5.5 U2.17 U2.2 U2.20 U3.4",
+    "Net-(U2-LX1)": "U2.18 LP1.1", "Net-(U2-LX2)": "U2.19 LP2.1",
+    "Net-(U2-LX3)": "U2.3 LP3.1", "Net-(U3-LX)": "U3.3 L2.1",
+    "+0V9_VDD_CPU": "LP2.2 U2.1", "+0V9_VDD_SYS": "LP1.2 U2.16",
+    "+1V1_VCC_DRAM": "LP3.2 U2.4", "+1V8": "U2.15 RD6.2",
+    "VDD18_LPDDR": "RD6.1", "+3V3_VCC_IO": "U2.12 RS7.1 RS9.1 U5.4",
+    "+3V3": "L2.2", "USB1_VBUS": "U4.1", "HDMI_5V": "U5.1",
+    "GND": "U6.8 U4.2 U5.2 U2.21 U2.9 U3.2",
+    "AP_RESET_N": "U2.13 RS1.2", "Net-(U1C-~{RESET})": "U1.A16 CS3.1 RS1.1 RS7.2",
+    "Net-(U1C-FEL)": "RS9.2 TP1.1 U1.B17",
+}
+for name, required in expected.items():
+    pins, = nodes[name]
+    if missing := set(required.split()) - set(pins):
+        raise SystemExit(f"{name} missing {missing}")
+cases = []
+# Hypothetical lumped scenarios only. V is at the protected bus. External
+# loads leave the board. All regulator input power becomes local heat.
+for v, host, local, eta, ambient, theta in itertools.product(
+        [4.75, 5], [.5, .83], [3, 7], [.8, .92], [25, 45], [8, 18]):
+    external = host + .05  # illustrative HDMI load, no GPIO or FPC draw
+    heat = local / eta
+    current = external + heat / v
+    cases.append(dict(bus_V=v, host_A=host, hdmi_A=.05, rail_load_W=local, efficiency=eta,
+                      ambient_C=ambient, assumed_board_K_W=theta, bus_A=current,
+                      headroom_to_nominal_2p5_A=2.5-current, local_W=heat,
+                      lumped_C=ambient+theta*heat))
+print(json.dumps({"scope": "Assumed corners only, excludes wiring, switch losses and local hotspots",
+                  "pins": {n:nodes[n][0] for n in expected}, "cases": cases}, indent=2))
