@@ -1,0 +1,27 @@
+[
+  {
+    "id": "fab.package",
+    "stage": "package",
+    "title": "Gerbers, drill, BOM and CPL exist and agree with the PCB",
+    "status": "PASS",
+    "findings": [],
+    "metrics": {
+      "assembled_by_side": {
+        "top": 201
+      },
+      "disallowed_placements": [],
+      "placement_errors": 0,
+      "overlapping_pad_pairs": 0,
+      "bom_lines": 73,
+      "placements": 201,
+      "gerber_files": 24,
+      "gerber_copper_layers_checked": 10,
+      "gerber_copper_layers_differ": 0,
+      "gerber_layers_checked": 17,
+      "drill_files_checked": 3,
+      "plot_mismatches": []
+    },
+    "evidence": [],
+    "seconds": 11.76
+  }
+]

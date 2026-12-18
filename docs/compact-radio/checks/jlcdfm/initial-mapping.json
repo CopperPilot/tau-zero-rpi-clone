@@ -1,0 +1,78 @@
+[
+  [
+    "tau-zero-rpi-clone-F_Silkscreen.gto",
+    "Top silkscreen"
+  ],
+  [
+    "tau-zero-rpi-clone-F_Paste.gtp",
+    "Top paste"
+  ],
+  [
+    "tau-zero-rpi-clone-F_Mask.gts",
+    "Top soldermask"
+  ],
+  [
+    "tau-zero-rpi-clone-F_Cu.gtl",
+    "Top copper"
+  ],
+  [
+    "tau-zero-rpi-clone-In1_Cu.g1",
+    "Inner layers"
+  ],
+  [
+    "tau-zero-rpi-clone-In2_Cu.g2",
+    "Inner layers"
+  ],
+  [
+    "tau-zero-rpi-clone-In3_Cu.g3",
+    "Inner layers"
+  ],
+  [
+    "tau-zero-rpi-clone-In4_Cu.g4",
+    "Inner layers"
+  ],
+  [
+    "tau-zero-rpi-clone-In5_Cu.g5",
+    "Inner layers"
+  ],
+  [
+    "tau-zero-rpi-clone-In6_Cu.g6",
+    "Inner layers"
+  ],
+  [
+    "tau-zero-rpi-clone-In7_Cu.g7",
+    "Inner layers"
+  ],
+  [
+    "tau-zero-rpi-clone-In8_Cu.g8",
+    "Inner layers"
+  ],
+  [
+    "tau-zero-rpi-clone-B_Cu.gbl",
+    "Bottom copper"
+  ],
+  [
+    "tau-zero-rpi-clone-B_Mask.gbs",
+    "Bottom soldermask"
+  ],
+  [
+    "tau-zero-rpi-clone-B_Silkscreen.gbo",
+    "Bottom silkscreen"
+  ],
+  [
+    "tau-zero-rpi-clone-front-in1.drl",
+    "Plated drill layers"
+  ],
+  [
+    "tau-zero-rpi-clone-NPTH.drl",
+    "Plated drill layers"
+  ],
+  [
+    "tau-zero-rpi-clone-PTH.drl",
+    "Plated drill layers"
+  ],
+  [
+    "tau-zero-rpi-clone-Edge_Cuts.gm1",
+    "Board outline layer"
+  ]
+]
