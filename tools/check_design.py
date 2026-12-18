@@ -1,4 +1,4 @@
-"""Local release gate. Run with REA Hardware v239 or newer and KiCad 10."""
+"""Local release gate. Run with REA Hardware v240 or newer and KiCad 10."""
 import argparse
 import sys
 import subprocess
@@ -14,6 +14,7 @@ def main():
     parser.add_argument("--prototype", action="store_true", help="Run independent prototype review")
     gate = "board.prototype" if parser.parse_args().prototype else "board.critical"
     check_kicad.main()
+    subprocess.run([sys.executable, str(root / "tools/board_current.py"), "--verify"], cwd=root, check=True)
     for audit in ("power_screen.py", "check_ud1.py", "check_pinmaps.py", "corners.py"):
         subprocess.run([sys.executable, str(root / "tools" / audit)], cwd=root,
                        stdout=subprocess.DEVNULL, check=True)
@@ -31,7 +32,7 @@ def main():
     if "drill_edge_crossings" not in result["metrics"].get("hdi", {}):
         raise SystemExit("Missing HDI drill-edge review")
     if result["id"] != gate or result["status"] != "PASS" or not all(result["metrics"].get(k) for k in (
-            "inputs_sha256", "filled_reference", "startup", "load_line", "spacing", "ddr", "decoupling", "usb", "high_speed", "h616", "packages", "hdi", "manufacturing_cases", "checklist")):
+            "inputs_sha256", "filled_reference", "dc_drop", "startup", "load_line", "spacing", "ddr", "decoupling", "usb", "high_speed", "h616", "packages", "hdi", "manufacturing_cases", "checklist")):
         raise SystemExit("Missing required board measurements")
 
 
