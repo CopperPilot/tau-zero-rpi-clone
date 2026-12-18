@@ -1,0 +1,62 @@
+"""Create an isolated KiCad 10 trial. Run with system Python and a new output path."""
+import csv
+from pathlib import Path
+import re
+import shutil
+import sys
+
+import pcbnew as k
+
+root = Path(__file__).resolve().parents[1]
+out = Path(sys.argv[1]) / 'hardware'
+shutil.copytree(root/'hardware', out)
+with (root/'docs/compact-radio/checks/v230/pads.csv').open() as stream:
+    codes = {row['ref']: row['code'] for row in csv.DictReader(stream)}
+
+# Samsung section 5-4 and Murata reflow table 2. Gap is pitch minus length.
+sizes = {'C15525': (.535, .66), 'C96446': (.825, .95), 'C335103': (.35, .4)}
+moves = {'CD2': (0,-.01), 'CC1': (0,-.01), 'CP2': (0,-.01),
+         'C16': (0,.015), 'CP5': (.015,0), 'D1': (0,.055)}
+board, = out.glob('*.kicad_pcb')
+b = k.LoadBoard(str(board))
+lib = out/'lcsc.pretty'
+updated = {}
+for fp in b.GetFootprints():
+    ref = fp.GetReference()
+    code = codes.get(ref)
+    if ref in moves:
+        fp.Move(k.VECTOR2I(*[k.FromMM(x) for x in moves[ref]]))
+    if code not in sizes:
+        continue
+    old = str(fp.GetFPID().GetLibItemName())
+    name = old + '_' + code
+    updated[ref] = (old, name)
+    fp.SetFPID(k.LIB_ID('lcsc', name))
+    w,h = sizes[code]
+    for p in list(fp.Pads()):
+        if not p.GetNumber():
+            fp.Remove(p)
+            continue
+        p.SetSize(k.VECTOR2I(k.FromMM(w), k.FromMM(h)))
+        layers = p.GetLayerSet()
+        layers.AddLayer(k.F_Paste)
+        p.SetLayerSet(layers)
+    data = (lib/(old+'.kicad_mod')).read_text().replace('"' + old + '"', '"' + name + '"', 1)
+    data = re.sub(r'\n\t\(pad "" .*?\n\t\)', '', data, flags=re.S)
+    data = re.sub(r'(\(pad "[12]" smd roundrect\s+\(at [^)]+\)\s+)\(size [^)]+\)',
+                  rf'\g<1>(size {w} {h})', data)
+    data = data.replace('(layers "F.Cu" "F.Mask")','(layers "F.Cu" "F.Mask" "F.Paste")')
+    (lib/(name+'.kicad_mod')).write_text(data)
+assert len(updated) == 25
+for path in out.glob('*.kicad_sch'):
+    lines = path.read_text().splitlines(keepends=True)
+    ref = None
+    for i,line in enumerate(lines):
+        match = re.search(r'\(property "Reference" "([^"]+)"', line)
+        if match:
+            ref = match[1]
+        if ref in updated and '(property "Footprint"' in line:
+            lines[i] = line.replace(*updated[ref])
+            ref = None
+    path.write_text(''.join(lines))
+k.SaveBoard(str(board), b)

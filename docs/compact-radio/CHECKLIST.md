@@ -1,5 +1,7 @@
 # Tau Zero release review · 18 December 2026
 
+[Current v230 review and factory results](checks/v230/REVIEW.md) supersede the v229 measurements below. Fabrication remains on hold.
+
 **Hold fabrication and assembly.** REA v229 and KiCad 10.0.4. Selected PCB SHA-256
 `d2293abbcde3662206bbf97965f527c221ae9fc7215cab671fadbb912805fe60`.
 Based on f5f17a0 with corrected UD1 CS labels. No copper or order file change.

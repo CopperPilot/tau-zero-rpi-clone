@@ -1,0 +1,21 @@
+{
+  "scope": "Prototype operating target approved by user. No production qualification.",
+  "regulated_input_V": 5.0,
+  "source_capability_A": 3.0,
+  "input_efuse_nominal_A": 2.5,
+  "cooling": "passive",
+  "maximum_ambient_C": 45,
+  "usb_peripheral_A": 0.5,
+  "gpio_guaranteed_A": 0,
+  "assumptions": {
+    "hdmi_A": 0.05,
+    "fpc_external_A": 0,
+    "local_useful_load_W": [3, 5, 7],
+    "efficiency": [0.8, 0.92],
+    "source_and_cable_ohm": [0.05, 0.1, 0.2],
+    "efuse_ohm": [0.0283, 0.05],
+    "convection_W_m2K": [4, 8, 12],
+    "emissivity": [0.7, 0.9],
+    "surface_screen_C": 85
+  }
+}
