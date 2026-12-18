@@ -22,13 +22,13 @@ for c in s.cases:
     limits.append(dict(name=c.name, max_path_for_voltage_ohm=(s.source_V-s.bus_floor_V)/at_floor,
                        current_at_floor_A=at_floor, limit_A=row["conservative_limit_A"]))
 
-# Linear DLDO ramp. EN threshold 1.5 V, R39 10k/R46 100k.
-# Require a full VBAT before VDDIO begins as a conservative design screen.
-boot = []
-for delay, ramp, soft in product([-2,0,2,4,16,32], [.04,.5,2], [.6,1.2,2.4]):
-    enable = ramp*1.5*1.1/3.3
-    boot.append(dict(aldo_after_dldo_ms=delay, dldo_rise_ms=ramp, soft_start_ms=soft,
-                     vbat_ready_ms=enable+soft, margin_ms=delay-enable-soft))
+# A common supply enforces the net-level VBAT/VDDIO order. This alone
+# does not measure the local pin ramps. See tools/startup_screen.py.
+pins = json.loads(Path("rea/critical.json").read_text())["startup"]["pins"]
+required = ("U60.F7", "U60.B7", "U60.F6", "U1.D7", "L2.2", "Y3.4")
+if {pins[k] for k in required} != {"+3V3"}:
+    raise ValueError("Revisit radio startup and clocking for changed supply pins")
+boot = dict(common_supply=list(required), local_ramps="unverified")
 
 # A matched 50 ohm source driving FL1. With unknown output reflection phase,
 # bound the gain to the mismatched load by the triangle inequality.

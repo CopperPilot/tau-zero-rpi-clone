@@ -48,3 +48,18 @@ class EngineeringExportTests(TestCase):
     def test_no_writes_under_repo(self):
         with self.assertRaises(ValueError):
             build(ROOT / "fab")
+
+
+def test_plot_timestamp_comparison_keeps_copper_and_version():
+    from compare_review import STAMP
+
+    data = (b"%TF.CreationDate,2026-12-18T12:58:55+05:30*%\n"
+            b"G04 Created by KiCad (PCBNEW 10.0) date 2026-12-18 12:58:55*\n"
+            b"X1232026Y442020D01*\n")
+
+    def norm(v):
+        return STAMP.sub(rb"\g<1><date>", v)
+
+    assert norm(data) == norm(data.replace(b"12:58:55", b"12:09:42"))
+    for changed in [data.replace(b"10.0", b"10.1"), data.replace(b"D01", b"D02"), data[:-1]]:
+        assert norm(data) != norm(changed)
