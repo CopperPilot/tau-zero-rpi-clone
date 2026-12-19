@@ -1,0 +1,136 @@
+board: main
+stackup:
+  F.Cu:
+    role: signal
+    reference:
+    - In1.Cu
+  In1.Cu:
+    role: plane
+    reference: []
+  In2.Cu:
+    role: signal
+    reference:
+    - In3.Cu
+    - In1.Cu
+  In3.Cu:
+    role: plane
+    reference:
+    - In4.Cu
+  In4.Cu:
+    role: plane
+    reference:
+    - In3.Cu
+  B.Cu:
+    role: signal
+    reference:
+    - In4.Cu
+escape:
+- ref: UD1
+  pitch: 0.8
+  style: dogbone
+  surface_rings: 2
+  via:
+  - 0.3
+  - 0.15
+- ref: U1
+  pitch: 0.65
+  style: dogbone
+  surface_rings: 2
+  via:
+  - 0.3
+  - 0.15
+problems: []
+order:
+- group: DDR_CK
+  layers:
+  - F.Cu
+  - In2.Cu
+  - B.Cu
+  escape_layers:
+  - F.Cu
+  why: 'clock and command between U1 and UD1: F.Cu over In1 GND, inner rows on In2.Cu over In3 GND'
+- group: DDR_CA
+  layers:
+  - F.Cu
+  - In2.Cu
+  - B.Cu
+  escape_layers:
+  - F.Cu
+  why: 'clock and command between U1 and UD1: F.Cu over In1 GND, inner rows on In2.Cu over In3 GND'
+- group: DDR_DQS0
+  layers:
+  - F.Cu
+  - In2.Cu
+  - B.Cu
+  escape_layers:
+  - F.Cu
+  why: 'byte lane with its DQS: F.Cu over In1 GND in the U1-UD1 channel, inner rows on In2.Cu over In3 GND; B.Cu holds the
+    decoupling'
+- group: DDR_BYTE0
+  layers:
+  - F.Cu
+  - In2.Cu
+  - B.Cu
+  escape_layers:
+  - F.Cu
+  why: 'byte lane with its DQS: F.Cu over In1 GND in the U1-UD1 channel, inner rows on In2.Cu over In3 GND; B.Cu holds the
+    decoupling'
+- group: DDR_DQS1
+  layers:
+  - F.Cu
+  - In2.Cu
+  - B.Cu
+  escape_layers:
+  - F.Cu
+  why: 'byte lane with its DQS: F.Cu over In1 GND in the U1-UD1 channel, inner rows on In2.Cu over In3 GND; B.Cu holds the
+    decoupling'
+- group: DDR_BYTE1
+  layers:
+  - F.Cu
+  - In2.Cu
+  - B.Cu
+  escape_layers:
+  - F.Cu
+  why: 'byte lane with its DQS: F.Cu over In1 GND in the U1-UD1 channel, inner rows on In2.Cu over In3 GND; B.Cu holds the
+    decoupling'
+- group: HDMI_TMDS
+  layers:
+  - F.Cu
+  - In2.Cu
+  escape_layers: []
+  why: pairs on F.Cu over In1 GND, In2.Cu where the top is blocked; B.Cu holds bottom parts
+- group: USB_DIFF
+  layers:
+  - F.Cu
+  - In2.Cu
+  escape_layers: []
+  why: pairs on F.Cu over In1 GND, In2.Cu where the top is blocked; B.Cu holds bottom parts
+steps:
+  plan:
+    done: true
+    note: rules and escape checked (`rea-hw escape`), layer of every high-speed group chosen
+  planes:
+    done: false
+    note: reference planes and power pours in (a zone on every plane layer of the stackup)
+  fanout:
+    done: true
+    note: every BGA fanned out in a regular pattern (`rea-hw fanout`)
+  critical:
+    done: false
+    note: high-speed groups routed in the plan's order with `rea-hw hs-route` (no tuning yet)
+  tune:
+    done: false
+    note: length/delay tuning on the finished topology (`.copperpilot/skills/length-tune/`)
+  rest:
+    done: false
+    note: the remaining nets routed (`rea-hw route`, high-speed nets locked)
+  pours:
+    done: false
+    note: zones refilled, ground stitching beside every high-speed layer change
+  review:
+    done: false
+    note: '`board.route_quality`, `board.high_speed`, `board.ddr` and DRC pass'
+orientation: {}
+notes:
+- 'Edit this plan before routing: it is the contract the gates check (each group stays on its layers; steps are done in order).
+  Keep In2/In3 orthogonal when both carry signals.'

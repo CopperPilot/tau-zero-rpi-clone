@@ -149,13 +149,13 @@
         "min_microvia_diameter": 0.25,
         "min_microvia_drill": 0.1,
         "min_resolved_spokes": 2,
-        "min_silk_clearance": 0.1,
-        "min_text_height": 1.0,
+        "min_silk_clearance": 0.05,
+        "min_text_height": 0.8,
         "min_text_thickness": 0.15,
         "min_through_hole_diameter": 0.15,
         "min_track_width": 0.09,
-        "min_via_annular_width": 0.05,
-        "min_via_diameter": 0.25,
+        "min_via_annular_width": 0.075,
+        "min_via_diameter": 0.3,
         "solder_mask_to_copper_clearance": 0.0,
         "use_height_for_length_calcs": true
       },
@@ -205,14 +205,14 @@
       ],
       "track_widths": [
         0.0,
-        0.095,
+        0.09,
         0.1,
         0.12,
-        0.15,
-        0.19,
+        0.155,
+        0.2,
         0.25,
-        0.35,
-        0.5
+        0.4,
+        0.6
       ],
       "tuning_pattern_settings": {
         "diff_pair_defaults": {
@@ -246,12 +246,12 @@
           "drill": 0.0
         },
         {
-          "diameter": 0.27,
+          "diameter": 0.3,
           "drill": 0.15
         },
         {
-          "diameter": 0.3,
-          "drill": 0.15
+          "diameter": 0.4,
+          "drill": 0.2
         },
         {
           "diameter": 0.45,
@@ -302,10 +302,10 @@
     "classes": [
       {
         "bus_width": 12,
-        "clearance": 0.09,
-        "diff_pair_gap": 0.1,
+        "clearance": 0.1,
+        "diff_pair_gap": 0.15,
         "diff_pair_via_gap": 0.25,
-        "diff_pair_width": 0.095,
+        "diff_pair_width": 0.1,
         "line_style": 0,
         "microvia_diameter": 0.25,
         "microvia_drill": 0.1,
@@ -313,265 +313,189 @@
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": 2147483647,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.09,
+        "track_width": 0.1,
         "tuning_profile": "",
-        "via_diameter": 0.38,
-        "via_drill": 0.15,
+        "via_diameter": 0.4,
+        "via_drill": 0.2,
         "wire_width": 6
       },
       {
         "bus_width": 12,
-        "clearance": 0.09,
-        "diff_pair_gap": 0.09,
-        "diff_pair_via_gap": 0.25,
-        "diff_pair_width": 0.09,
-        "line_style": 0,
-        "microvia_diameter": 0.25,
-        "microvia_drill": 0.1,
-        "name": "HS_DDR_BYTE0",
-        "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 10,
-        "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.09,
-        "tuning_profile": "",
-        "via_diameter": 0.25,
-        "via_drill": 0.15,
-        "wire_width": 6
-      },
-      {
-        "bus_width": 12,
-        "clearance": 0.09,
-        "diff_pair_gap": 0.09,
-        "diff_pair_via_gap": 0.25,
-        "diff_pair_width": 0.09,
-        "line_style": 0,
-        "microvia_diameter": 0.25,
-        "microvia_drill": 0.1,
-        "name": "HS_DDR_BYTE1",
-        "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 10,
-        "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.09,
-        "tuning_profile": "",
-        "via_diameter": 0.25,
-        "via_drill": 0.15,
-        "wire_width": 6
-      },
-      {
-        "bus_width": 12,
-        "clearance": 0.09,
-        "diff_pair_gap": 0.09,
-        "diff_pair_via_gap": 0.25,
-        "diff_pair_width": 0.09,
-        "line_style": 0,
-        "microvia_diameter": 0.25,
-        "microvia_drill": 0.1,
-        "name": "HS_DDR_BYTE2",
-        "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 10,
-        "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.09,
-        "tuning_profile": "",
-        "via_diameter": 0.25,
-        "via_drill": 0.15,
-        "wire_width": 6
-      },
-      {
-        "bus_width": 12,
-        "clearance": 0.09,
-        "diff_pair_gap": 0.09,
-        "diff_pair_via_gap": 0.25,
-        "diff_pair_width": 0.09,
-        "line_style": 0,
-        "microvia_diameter": 0.25,
-        "microvia_drill": 0.1,
-        "name": "HS_DDR_BYTE3",
-        "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 10,
-        "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.09,
-        "tuning_profile": "",
-        "via_diameter": 0.25,
-        "via_drill": 0.15,
-        "wire_width": 6
-      },
-      {
-        "bus_width": 12,
-        "clearance": 0.09,
-        "diff_pair_gap": 0.09,
-        "diff_pair_via_gap": 0.25,
-        "diff_pair_width": 0.09,
-        "line_style": 0,
-        "microvia_diameter": 0.25,
-        "microvia_drill": 0.1,
-        "name": "HS_DDR_CA",
-        "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 10,
-        "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.09,
-        "tuning_profile": "",
-        "via_diameter": 0.25,
-        "via_drill": 0.15,
-        "wire_width": 6
-      },
-      {
-        "bus_width": 12,
-        "clearance": 0.09,
-        "diff_pair_gap": 0.12,
-        "diff_pair_via_gap": 0.25,
-        "diff_pair_width": 0.09,
-        "line_style": 0,
-        "microvia_diameter": 0.25,
-        "microvia_drill": 0.1,
-        "name": "HS_DDR_CK",
-        "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 10,
-        "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.09,
-        "tuning_profile": "",
-        "via_diameter": 0.25,
-        "via_drill": 0.15,
-        "wire_width": 6
-      },
-      {
-        "bus_width": 12,
-        "clearance": 0.09,
-        "diff_pair_gap": 0.09,
-        "diff_pair_via_gap": 0.25,
-        "diff_pair_width": 0.09,
-        "line_style": 0,
-        "microvia_diameter": 0.25,
-        "microvia_drill": 0.1,
-        "name": "HS_DDR_CKE",
-        "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 10,
-        "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.09,
-        "tuning_profile": "",
-        "via_diameter": 0.25,
-        "via_drill": 0.15,
-        "wire_width": 6
-      },
-      {
-        "bus_width": 12,
-        "clearance": 0.09,
-        "diff_pair_gap": 0.09,
+        "clearance": 0.1,
+        "diff_pair_gap": 0.15,
         "diff_pair_via_gap": 0.25,
         "diff_pair_width": 0.1,
         "line_style": 0,
         "microvia_diameter": 0.25,
         "microvia_drill": 0.1,
-        "name": "HS_DDR_CTRL",
+        "name": "Power",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 10,
+        "priority": 1,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.1,
+        "track_width": 0.25,
         "tuning_profile": "",
-        "via_diameter": 0.25,
+        "via_diameter": 0.45,
+        "via_drill": 0.25,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.15,
+        "diff_pair_gap": 0.15,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.1,
+        "line_style": 0,
+        "microvia_diameter": 0.25,
+        "microvia_drill": 0.1,
+        "name": "RF50",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 2,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.155,
+        "tuning_profile": "",
+        "via_diameter": 0.4,
+        "via_drill": 0.2,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.1,
+        "diff_pair_gap": 0.15,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.1,
+        "line_style": 0,
+        "microvia_diameter": 0.25,
+        "microvia_drill": 0.1,
+        "name": "HS_DDR_CA",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 3,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.12,
+        "tuning_profile": "",
+        "via_diameter": 0.3,
         "via_drill": 0.15,
         "wire_width": 6
       },
       {
         "bus_width": 12,
-        "clearance": 0.09,
-        "diff_pair_gap": 0.12,
+        "clearance": 0.1,
+        "diff_pair_gap": 0.15,
         "diff_pair_via_gap": 0.25,
-        "diff_pair_width": 0.09,
+        "diff_pair_width": 0.1,
+        "line_style": 0,
+        "microvia_diameter": 0.25,
+        "microvia_drill": 0.1,
+        "name": "HS_DDR_CK",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 4,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.1,
+        "tuning_profile": "",
+        "via_diameter": 0.3,
+        "via_drill": 0.15,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.1,
+        "diff_pair_gap": 0.15,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.1,
+        "line_style": 0,
+        "microvia_diameter": 0.25,
+        "microvia_drill": 0.1,
+        "name": "HS_DDR_BYTE0",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 5,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.12,
+        "tuning_profile": "",
+        "via_diameter": 0.3,
+        "via_drill": 0.15,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.1,
+        "diff_pair_gap": 0.15,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.1,
+        "line_style": 0,
+        "microvia_diameter": 0.25,
+        "microvia_drill": 0.1,
+        "name": "HS_DDR_BYTE1",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 6,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.12,
+        "tuning_profile": "",
+        "via_diameter": 0.3,
+        "via_drill": 0.15,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.1,
+        "diff_pair_gap": 0.15,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.1,
         "line_style": 0,
         "microvia_diameter": 0.25,
         "microvia_drill": 0.1,
         "name": "HS_DDR_DQS0",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 10,
+        "priority": 7,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.09,
+        "track_width": 0.1,
         "tuning_profile": "",
-        "via_diameter": 0.25,
+        "via_diameter": 0.3,
         "via_drill": 0.15,
         "wire_width": 6
       },
       {
         "bus_width": 12,
-        "clearance": 0.09,
-        "diff_pair_gap": 0.12,
+        "clearance": 0.1,
+        "diff_pair_gap": 0.15,
         "diff_pair_via_gap": 0.25,
-        "diff_pair_width": 0.09,
+        "diff_pair_width": 0.1,
         "line_style": 0,
         "microvia_diameter": 0.25,
         "microvia_drill": 0.1,
         "name": "HS_DDR_DQS1",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 10,
+        "priority": 8,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.09,
+        "track_width": 0.1,
         "tuning_profile": "",
-        "via_diameter": 0.25,
+        "via_diameter": 0.3,
         "via_drill": 0.15,
         "wire_width": 6
       },
       {
         "bus_width": 12,
-        "clearance": 0.09,
-        "diff_pair_gap": 0.12,
+        "clearance": 0.1,
+        "diff_pair_gap": 0.15,
         "diff_pair_via_gap": 0.25,
-        "diff_pair_width": 0.09,
-        "line_style": 0,
-        "microvia_diameter": 0.25,
-        "microvia_drill": 0.1,
-        "name": "HS_DDR_DQS2",
-        "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 10,
-        "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.09,
-        "tuning_profile": "",
-        "via_diameter": 0.25,
-        "via_drill": 0.15,
-        "wire_width": 6
-      },
-      {
-        "bus_width": 12,
-        "clearance": 0.09,
-        "diff_pair_gap": 0.12,
-        "diff_pair_via_gap": 0.25,
-        "diff_pair_width": 0.09,
-        "line_style": 0,
-        "microvia_diameter": 0.25,
-        "microvia_drill": 0.1,
-        "name": "HS_DDR_DQS3",
-        "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 10,
-        "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.09,
-        "tuning_profile": "",
-        "via_diameter": 0.25,
-        "via_drill": 0.15,
-        "wire_width": 6
-      },
-      {
-        "bus_width": 12,
-        "clearance": 0.09,
-        "diff_pair_gap": 0.12,
-        "diff_pair_via_gap": 0.25,
-        "diff_pair_width": 0.09,
+        "diff_pair_width": 0.1,
         "line_style": 0,
         "microvia_diameter": 0.25,
         "microvia_drill": 0.1,
         "name": "HS_HDMI_TMDS",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 10,
+        "priority": 9,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.09,
+        "track_width": 0.1,
         "tuning_profile": "",
-        "via_diameter": 0.48,
-        "via_drill": 0.33,
+        "via_diameter": 0.3,
+        "via_drill": 0.15,
         "wire_width": 6
       },
       {
         "bus_width": 12,
-        "clearance": 0.09,
-        "diff_pair_gap": 0.11,
+        "clearance": 0.1,
+        "diff_pair_gap": 0.1,
         "diff_pair_via_gap": 0.25,
-        "diff_pair_width": 0.105,
+        "diff_pair_width": 0.1,
         "line_style": 0,
         "microvia_diameter": 0.25,
         "microvia_drill": 0.1,
@@ -579,47 +503,9 @@
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": 10,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.105,
+        "track_width": 0.1,
         "tuning_profile": "",
-        "via_diameter": 0.48,
-        "via_drill": 0.33,
-        "wire_width": 6
-      },
-      {
-        "bus_width": 12,
-        "clearance": 0.09,
-        "diff_pair_gap": 0.095,
-        "diff_pair_via_gap": 0.25,
-        "diff_pair_width": 0.095,
-        "line_style": 0,
-        "microvia_diameter": 0.25,
-        "microvia_drill": 0.1,
-        "name": "Power",
-        "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 0,
-        "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.2,
-        "tuning_profile": "",
-        "via_diameter": 0.38,
-        "via_drill": 0.15,
-        "wire_width": 6
-      },
-      {
-        "bus_width": 12,
-        "clearance": 0.09,
-        "diff_pair_gap": 0.1,
-        "diff_pair_via_gap": 0.25,
-        "diff_pair_width": 0.095,
-        "line_style": 0,
-        "microvia_diameter": 0.25,
-        "microvia_drill": 0.1,
-        "name": "RF50",
-        "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 0,
-        "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.108,
-        "tuning_profile": "",
-        "via_diameter": 0.38,
+        "via_diameter": 0.3,
         "via_drill": 0.15,
         "wire_width": 6
       }
@@ -632,7 +518,11 @@
     "netclass_patterns": [
       {
         "netclass": "RF50",
-        "pattern": "RF_LINE"
+        "pattern": "*RF_LINE"
+      },
+      {
+        "netclass": "RF50",
+        "pattern": "*ANT_FEED"
       },
       {
         "netclass": "Power",
@@ -704,99 +594,27 @@
       },
       {
         "netclass": "HS_DDR_CK",
-        "pattern": "DDR_CK_N"
-      },
-      {
-        "netclass": "HS_DDR_CK",
         "pattern": "DDR_CK_P"
       },
       {
-        "netclass": "HS_DDR_DQS0",
-        "pattern": "DDR_DQS0_N"
+        "netclass": "HS_DDR_CK",
+        "pattern": "DDR_CK_N"
       },
       {
         "netclass": "HS_DDR_DQS0",
         "pattern": "DDR_DQS0_P"
       },
       {
-        "netclass": "HS_DDR_DQS1",
-        "pattern": "DDR_DQS1_N"
+        "netclass": "HS_DDR_DQS0",
+        "pattern": "DDR_DQS0_N"
       },
       {
         "netclass": "HS_DDR_DQS1",
         "pattern": "DDR_DQS1_P"
       },
       {
-        "netclass": "HS_DDR_DQS2",
-        "pattern": "DDR_DQS2_N"
-      },
-      {
-        "netclass": "HS_DDR_DQS2",
-        "pattern": "DDR_DQS2_P"
-      },
-      {
-        "netclass": "HS_DDR_DQS3",
-        "pattern": "DDR_DQS3_N"
-      },
-      {
-        "netclass": "HS_DDR_DQS3",
-        "pattern": "DDR_DQS3_P"
-      },
-      {
-        "netclass": "HS_DDR_CA",
-        "pattern": "DDR_CA0"
-      },
-      {
-        "netclass": "HS_DDR_CA",
-        "pattern": "DDR_CA1"
-      },
-      {
-        "netclass": "HS_DDR_CA",
-        "pattern": "DDR_CA2"
-      },
-      {
-        "netclass": "HS_DDR_CA",
-        "pattern": "DDR_CA3"
-      },
-      {
-        "netclass": "HS_DDR_CA",
-        "pattern": "DDR_CA4"
-      },
-      {
-        "netclass": "HS_DDR_CA",
-        "pattern": "DDR_CA5"
-      },
-      {
-        "netclass": "HS_DDR_CA",
-        "pattern": "DDR_CS0"
-      },
-      {
-        "netclass": "HS_DDR_CA",
-        "pattern": "DDR_CS1"
-      },
-      {
-        "netclass": "HS_DDR_CKE",
-        "pattern": "DDR_CKE0"
-      },
-      {
-        "netclass": "HS_DDR_CKE",
-        "pattern": "DDR_CKE1"
-      },
-      {
-        "netclass": "HS_DDR_CTRL",
-        "pattern": "DDR_ODT0"
-      },
-      {
-        "netclass": "HS_DDR_CTRL",
-        "pattern": "DDR_ODT1"
-      },
-      {
-        "netclass": "HS_DDR_CTRL",
-        "pattern": "DDR_RST_N"
-      },
-      {
-        "netclass": "HS_DDR_BYTE0",
-        "pattern": "DDR_DM0"
+        "netclass": "HS_DDR_DQS1",
+        "pattern": "DDR_DQS1_N"
       },
       {
         "netclass": "HS_DDR_BYTE0",
@@ -831,8 +649,16 @@
         "pattern": "DDR_DQ7"
       },
       {
+        "netclass": "HS_DDR_BYTE0",
+        "pattern": "DDR_DM0"
+      },
+      {
         "netclass": "HS_DDR_BYTE1",
-        "pattern": "DDR_DM1"
+        "pattern": "DDR_DQ8"
+      },
+      {
+        "netclass": "HS_DDR_BYTE1",
+        "pattern": "DDR_DQ9"
       },
       {
         "netclass": "HS_DDR_BYTE1",
@@ -860,87 +686,107 @@
       },
       {
         "netclass": "HS_DDR_BYTE1",
-        "pattern": "DDR_DQ8"
+        "pattern": "DDR_DM1"
       },
       {
-        "netclass": "HS_DDR_BYTE1",
-        "pattern": "DDR_DQ9"
+        "netclass": "HS_DDR_CA",
+        "pattern": "DDR_A0"
       },
       {
-        "netclass": "HS_DDR_BYTE2",
-        "pattern": "DDR_DM2"
+        "netclass": "HS_DDR_CA",
+        "pattern": "DDR_A1"
       },
       {
-        "netclass": "HS_DDR_BYTE2",
-        "pattern": "DDR_DQ16"
+        "netclass": "HS_DDR_CA",
+        "pattern": "DDR_A2"
       },
       {
-        "netclass": "HS_DDR_BYTE2",
-        "pattern": "DDR_DQ17"
+        "netclass": "HS_DDR_CA",
+        "pattern": "DDR_A3"
       },
       {
-        "netclass": "HS_DDR_BYTE2",
-        "pattern": "DDR_DQ18"
+        "netclass": "HS_DDR_CA",
+        "pattern": "DDR_A4"
       },
       {
-        "netclass": "HS_DDR_BYTE2",
-        "pattern": "DDR_DQ19"
+        "netclass": "HS_DDR_CA",
+        "pattern": "DDR_A5"
       },
       {
-        "netclass": "HS_DDR_BYTE2",
-        "pattern": "DDR_DQ20"
+        "netclass": "HS_DDR_CA",
+        "pattern": "DDR_A6"
       },
       {
-        "netclass": "HS_DDR_BYTE2",
-        "pattern": "DDR_DQ21"
+        "netclass": "HS_DDR_CA",
+        "pattern": "DDR_A7"
       },
       {
-        "netclass": "HS_DDR_BYTE2",
-        "pattern": "DDR_DQ22"
+        "netclass": "HS_DDR_CA",
+        "pattern": "DDR_A8"
       },
       {
-        "netclass": "HS_DDR_BYTE2",
-        "pattern": "DDR_DQ23"
+        "netclass": "HS_DDR_CA",
+        "pattern": "DDR_A9"
       },
       {
-        "netclass": "HS_DDR_BYTE3",
-        "pattern": "DDR_DM3"
+        "netclass": "HS_DDR_CA",
+        "pattern": "DDR_A10"
       },
       {
-        "netclass": "HS_DDR_BYTE3",
-        "pattern": "DDR_DQ24"
+        "netclass": "HS_DDR_CA",
+        "pattern": "DDR_A11"
       },
       {
-        "netclass": "HS_DDR_BYTE3",
-        "pattern": "DDR_DQ25"
+        "netclass": "HS_DDR_CA",
+        "pattern": "DDR_A12"
       },
       {
-        "netclass": "HS_DDR_BYTE3",
-        "pattern": "DDR_DQ26"
+        "netclass": "HS_DDR_CA",
+        "pattern": "DDR_A13"
       },
       {
-        "netclass": "HS_DDR_BYTE3",
-        "pattern": "DDR_DQ27"
+        "netclass": "HS_DDR_CA",
+        "pattern": "DDR_A14"
       },
       {
-        "netclass": "HS_DDR_BYTE3",
-        "pattern": "DDR_DQ28"
+        "netclass": "HS_DDR_CA",
+        "pattern": "DDR_A15"
       },
       {
-        "netclass": "HS_DDR_BYTE3",
-        "pattern": "DDR_DQ29"
+        "netclass": "HS_DDR_CA",
+        "pattern": "DDR_BA0"
       },
       {
-        "netclass": "HS_DDR_BYTE3",
-        "pattern": "DDR_DQ30"
+        "netclass": "HS_DDR_CA",
+        "pattern": "DDR_BA1"
       },
       {
-        "netclass": "HS_DDR_BYTE3",
-        "pattern": "DDR_DQ31"
+        "netclass": "HS_DDR_CA",
+        "pattern": "DDR_BA2"
       },
       {
-        "netclass": "HS_HDMI_TMDS",
-        "pattern": "HTX0_N"
+        "netclass": "HS_DDR_CA",
+        "pattern": "DDR_RAS_N"
+      },
+      {
+        "netclass": "HS_DDR_CA",
+        "pattern": "DDR_CAS_N"
+      },
+      {
+        "netclass": "HS_DDR_CA",
+        "pattern": "DDR_WE_N"
+      },
+      {
+        "netclass": "HS_DDR_CA",
+        "pattern": "DDR_CS_N"
+      },
+      {
+        "netclass": "HS_DDR_CA",
+        "pattern": "DDR_ODT"
+      },
+      {
+        "netclass": "HS_DDR_CA",
+        "pattern": "DDR_CKE"
       },
       {
         "netclass": "HS_HDMI_TMDS",
@@ -948,7 +794,7 @@
       },
       {
         "netclass": "HS_HDMI_TMDS",
-        "pattern": "HTX1_N"
+        "pattern": "HTX0_N"
       },
       {
         "netclass": "HS_HDMI_TMDS",
@@ -956,7 +802,7 @@
       },
       {
         "netclass": "HS_HDMI_TMDS",
-        "pattern": "HTX2_N"
+        "pattern": "HTX1_N"
       },
       {
         "netclass": "HS_HDMI_TMDS",
@@ -964,15 +810,15 @@
       },
       {
         "netclass": "HS_HDMI_TMDS",
-        "pattern": "HTXC_N"
+        "pattern": "HTX2_N"
       },
       {
         "netclass": "HS_HDMI_TMDS",
         "pattern": "HTXC_P"
       },
       {
-        "netclass": "HS_USB_DIFF",
-        "pattern": "USB0_DM"
+        "netclass": "HS_HDMI_TMDS",
+        "pattern": "HTXC_N"
       },
       {
         "netclass": "HS_USB_DIFF",
@@ -980,7 +826,7 @@
       },
       {
         "netclass": "HS_USB_DIFF",
-        "pattern": "USB1_DM"
+        "pattern": "USB0_DM"
       },
       {
         "netclass": "HS_USB_DIFF",
@@ -988,7 +834,7 @@
       },
       {
         "netclass": "HS_USB_DIFF",
-        "pattern": "USB2_DM"
+        "pattern": "USB1_DM"
       },
       {
         "netclass": "HS_USB_DIFF",
@@ -996,11 +842,15 @@
       },
       {
         "netclass": "HS_USB_DIFF",
-        "pattern": "USB3_DM"
+        "pattern": "USB2_DM"
       },
       {
         "netclass": "HS_USB_DIFF",
         "pattern": "USB3_DP"
+      },
+      {
+        "netclass": "HS_USB_DIFF",
+        "pattern": "USB3_DM"
       }
     ]
   },
