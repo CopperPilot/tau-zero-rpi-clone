@@ -31,4 +31,42 @@ def test_physical_current_path():
     host = m["budgets"]["USB host 500 mA"]
     assert host["available_mV"] == 250 and "GND" in host["path_mV"]
     assert 0 < sum(host["path_mV"].values()) < 210
-    assert m["budgets"]["CYW RF F7"]["margin_mV"] > -37
+    assert m["budgets"]["CYW RF F7"]["margin_mV"] > 0
+    from rea_hardware import kicad
+    from rea_hardware.gates import critical, feedback
+
+    cfg = critical.Design.model_validate_json((root / "rea/critical.json").read_bytes())
+    assert set(cfg.feedback) == {"U3"}
+    f = GateResult("feedback", "electrical", "Regulated supplies")
+    f.metrics["dc_drop"] = r.metrics["dc_drop"]
+    feedback.check(board, kicad.load_board(board.path).footprints, cfg.feedback, f)
+    assert not f.findings
+    loads = f.metrics["feedback"]["U3"]["cases"][c.name]
+    assert set(loads) == {
+        "CYW SR",
+        "CYW LDO",
+        "CYW digital",
+        "PG",
+        "flash",
+        "enable",
+        "SD",
+        "LPO",
+    }
+    assert (
+        min(
+            min(v["worst_high_margin_mV"], v["worst_low_margin_mV"])
+            for v in loads.values()
+        )
+        > 0
+    )
+    assert loads["CYW LDO"]["min_V"] > 3.28
+    assert loads["flash"]["flat_max_V"] < 3.57
+
+
+def test_shared_supply_timing_uses_fitted_divider():
+    import pytest
+    from startup_screen import divider
+
+    assert divider(True)[1] == pytest.approx(3.42)
+    assert divider(False)[1] == pytest.approx(0.6 * (1 + 100 / 22))
+    assert divider(True)[0] > 3.33 and divider(True)[2] < 3.51

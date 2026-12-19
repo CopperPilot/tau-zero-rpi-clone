@@ -39,7 +39,7 @@ for name, required in expected.items():
         raise SystemExit(f"{name} missing {missing}")
 values = {p.get("ref"):p.findtext("value") for p in xml.findall(".//comp")}
 for ref, value in {"R39":"10k","R46":"100k","RE2":"1.33k","R42":"4.7k","CP12":"1uF","RP5":"2.2k","RP7":"2.2k",
-                   "R40":"100k","R41":"22k","R45":"8.2k","RH12":"15k",
+                   "R40":"47k","R41":"10k","R45":"8.2k","RH12":"15k",
                    "R10":"0R","CW12":"10pF","CW13":"10pF","L4":"4.7nH"}.items():
     if values.get(ref) != value:
         raise SystemExit(f"Check {ref}, expected {value}")
