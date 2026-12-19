@@ -64,3 +64,33 @@ vias, 63 dangling tracks and 19 off-centre tracks. REA DDR messages
 identical across the edit for 51 nets. Matching geometry cannot establish
 boot timing or waive impedance. Next protect differential escapes, rebuild
 plane support and connect the 64 remaining GND items. Hold fabrication.
+
+## 20 December · Ground returns · REA v261
+
+Board SHA-256 `8f6dd92ff0a9095cddfdcc0a1b0a1b61d9c3d01a16593984494a646c330464a3`.
+Engineering only. From 876d400, one GND pass, radius 1.2 mm, stub width
+0.2 mm and 140 s timeout. Each trial starts with 408 opens, 64 on GND.
+
+| Trial | Opens | GND | Added vias | New drill disks touching pads | Warnings |
+|---|---:|---:|---:|---:|---:|
+| Existing placement algorithm | 374 | 30 | 36 | 27 | 675 |
+| REA v261 with 0.10 mm drill-to-land margin | 377 | 33 | 32 | 0 | 671 |
+| Drop CP7 tap | 378 | 34 | 31 | 0 | 670 |
+| Reuse nearby ground via for CP7 | 377 | 33 | 31 | 0 | 670 |
+
+![In4 CPU pour and CP7 ground connection](cp7-v261.png)
+
+Both raw trials split the CPU pour. Moving CP7's via south or east caused
+shorts. Two other legal offsets retained the split. Kept the B.Cu connection
+from (144.48,112.22) through (144.3544,112.0944) to the existing via
+at (144.3544,111.1459) mm. In the plotted window the CPU copper went
+from one 4.241 mm² region through two totaling 3.742 to one of 4.082.
+The remaining reduction requires PDN review. The margin is an engineering
+screen. Existing via-in-pad construction still needs separate review.
+
+KiCad 10.0.4 ERC 0, schematic parity 0, saved and refilled DRC errors 0.
+Both checks have identical per-net open counts and the same warning
+breakdown as v260. Only GND improved. REA DDR findings unchanged on
+51 nets. No impedance waiver or electrical signoff inferred.
+Next inspect the 19 remaining GND pad identities and loose track ends,
+protect HDMI and USB escapes, and rebuild the In4 distribution.
