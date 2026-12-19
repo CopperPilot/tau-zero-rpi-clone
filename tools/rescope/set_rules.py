@@ -21,7 +21,7 @@ def cls(name, track, clearance=0.1, via=(0.4, 0.2), dp=(0.1, 0.15), prio=0):
 
 
 CLASSES = [
-    cls("Default", 0.1, prio=2147483647),
+    cls("Default", 0.1, clearance=0.09, prio=2147483647),
     cls("Power", 0.25, via=(0.45, 0.25), prio=1),
     cls("RF50", 0.155, clearance=0.15, prio=2),
     cls("HS_DDR_CA", 0.12, clearance=0.09, via=(0.3, 0.15), prio=3),
