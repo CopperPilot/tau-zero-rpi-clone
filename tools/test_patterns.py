@@ -14,7 +14,7 @@ def test_pattern_coverage():
         k: lands.Drawing.model_validate(v) for k, v in cfg["land_patterns"].items()
     }
     refs = {ref for drawing in drawings.values() for ref in drawing.parts}
-    assert len(refs) >= 71 and {"U3", "Y3", "L2", "RC5", "R33", "R47", "R48"} <= refs
+    assert len(refs) >= 81 and {"ANT1", "CW2", "CW3", "CW6", "L3", "U3", "Y3", "L2", "RC5", "R33", "R47", "R48"} <= refs
     assert drawings["Chilisin HEI252012A"].lands["1"].size == (0.8, 2.3)
     assert drawings["Silergy SY8089AAC"].lands["1"].at == (-0.95, 1.2)
     pcb = next((root / "hardware").glob("*.kicad_pcb"))
@@ -33,7 +33,7 @@ def test_pattern_coverage():
     r = GateResult("hdi", "electrical", "Via review")
     hdi.screen(rt.load(pcb), hdi.Profile.model_validate(cfg["jlc_hdi"]), r)
     crosses = r.metrics["drill_edge_crossings"]
-    assert len(crosses) <= 35
+    assert len(crosses) <= 31
     assert not {x["pad"].split(".")[0] for x in crosses} & refs
 
 
@@ -75,3 +75,22 @@ def test_typec_retention_slots_and_mask_spacing():
             assert pad.slot_length == (1.7 if i in (1, 4) else 1.4)
     for shell, divider in [("TYPEC1.4", "R47.1"), ("TYPEC2.1", "R48.2")]:
         assert by_ref[shell].geom().distance(by_ref[divider].geom()) > 0.15
+
+
+def test_rf_window_and_full_feed():
+    from rea_hardware.gates import rf_path
+
+    root = Path(__file__).resolve().parents[1]
+    cfg = json.loads((root / "rea/critical.json").read_text())
+    spec = rf_path.Profile.model_validate(cfg["rf_path"])
+    assert spec.window_mm == (145.5, 90, 150.5, 93)
+    assert spec.width_mm == 0.108
+    assert spec.endpoints == ("R10.2", "FL1.3")
+    assert cfg["land_patterns"]["Johanson 2450AT07"]["sha256"] == spec.sha256
+    board = rt.load(next((root / "hardware").glob("*.kicad_pcb")))
+    r = GateResult("rf", "electrical", "RF copper")
+    rf_path.check(board, sx.load(board.path), spec, r)
+    assert r.status == "PASS", r.findings
+    row = r.metrics["rf_path"]
+    assert len(row["aperture"]) == 10 and row["edge_margin_mm"] >= 0.01049
+    assert row["uncovered_mm2"] == 0 and row["max_bend_deg"] <= 45.001

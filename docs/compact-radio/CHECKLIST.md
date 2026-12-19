@@ -1,6 +1,10 @@
 # Tau Zero release review · 19 December 2026
 
-[Current drawing checks and trial results](checks/v233/README.md) supersede the older counts below. [Power and pin review](checks/v230/REVIEW.md) remains applicable to the selected D hardware. Fabrication stays on hold.
+**[H19 electrical and manufacturing checkpoint](checks/v249/README.md)** · REA v249 · Fabrication hold. Run both modes of `tools/check_design.py`. The [prototype](checks/v249/prototype.json) and [production](checks/v249/critical.json) reports preserve all 67 criteria. Next measure transmission lines and correct 3.3 V regulation and bypass. The supplier process reply is independent of those checks.
+
+## Earlier checkpoints
+
+[Drawing checks and trial results](checks/v233/README.md) and [power and pin review](checks/v230/REVIEW.md) record the prior design.
 
 **Hold fabrication and assembly.** REA v229 and KiCad 10.0.4. Selected PCB SHA-256
 `d2293abbcde3662206bbf97965f527c221ae9fc7215cab671fadbb912805fe60`.
