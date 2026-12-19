@@ -1,6 +1,6 @@
 # Tau Zero release review · 19 December 2026
 
-**[X10 divider and load-case review](checks/v252/README.md)** · REA v252 · Fabrication hold. [Prototype](checks/v252/prototype.json) and [production](checks/v252/critical.json) still fail. Check U3 local input and output bypass and both port switches next. The [factory review](checks/v252/factory-X10.json) still shows 17 collision dangers. Keep the [stack investigation](checks/v251/README.md) open.
+**[Y16 switches, bypass and USB losses](checks/v253/README.md)** · REA v253 · Fabrication hold. [Prototype](checks/v253/prototype.json) and [production](checks/v253/critical.json) fail. Check source and protection limits, U3 output and U5 input bypass and the six hot CPU contacts. [Factory review](checks/v253/factory-Y16.json) still shows 17 collision dangers. Keep the [stack investigation](checks/v251/README.md) open.
 
 ## Earlier checkpoints
 

@@ -35,7 +35,7 @@ if len(expect["U1"]) != 284 or len(expect["U60"]) != 63:
     raise ValueError("Incomplete ball map")
 for refs, names in [
     ("U2","DCDC2 VIN3 LX3 DCDC3 SDA SCL RTCLDO VREF GND NC IRQ DLDO1 PWROK PWRON ALDO1 DCDC1 VIN1 LX1 LX2 VIN2 EPAD"),
-    ("U3","EN GND LX IN FB"), ("U4 U5","OUT GND ISET EN IN"),
+    ("U3","EN GND LX IN FB"),
     ("U6","EN/UVLO OVLO AUXOFF FLT IN OUT DVDT GND ILM ITIMER"),
     ("U7","CC1 CC2 PORT VBUS_DET ADDR INT_N/OUT3 SDA/OUT1 SCL/OUT2 ID GND EN_N VDD"),
     ("U61","CS DO/IO1 WP/IO2 GND DI/IO0 CLK HOLD/IO3 VCC"),
@@ -53,6 +53,15 @@ for refs, names in [
 ]:
     for ref in refs.split():
         expect[ref] = {str(i): name for i, name in enumerate(names.split(), 1)}
+# TI SLVSFJ2B p4 top view. Local A1 is bottom left, matching the
+# supplier placement reference rotated +90 degrees from the drawing.
+for ref, angle in (("U4", 90), ("U5", 180)):
+    expect[ref] = dict(A1="ON", A2="FLT", B1="VIN", B2="VOUT", C1="GND", C2="ILIM")
+    if abs((board.footprints[ref][2] - angle + 180) % 360 - 180) > .001:
+        raise SystemExit(f"{ref} fitted orientation changed")
+    for row, x in zip("ABC", (-.4, 0, .4)):
+        for col, y in enumerate((.2, -.2), 1):
+            grid[ref, row + str(col)] = (y, -x) if angle == 90 else (-x, -y)
 for ref in ("TYPEC1","TYPEC2"):
     expect[ref] = dict(A1B12="GND", A4B9="VBUS", B8="SBU2", A5="CC1",
                        B7="DN2", A6="DP1", A7="DN1", B6="DP2", A8="SBU1",
