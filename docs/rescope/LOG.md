@@ -38,3 +38,29 @@ REA: v255 (`engineering/ddr3-255`, e79e520): board.ddr now checks DDR3 (Micron T
 | DDR | CK, DQS0/1, byte 0 done; byte 1 7/9; CA 18/25 |
 
 Open: 8 DDR nets (A3, A7, A6, A10, BA1, RAS_N, DQ14, DM1) plus VREF/ZQ/RST local nets; about 200 signal connections; 100 power pads with no plane spot; length tuning; DFM; package. FreeRouting still loads with fixed violations from class-clearance mismatch (now aligned at 0.09 mm, to re-run).
+
+## 20 December · Drill gaps and saved fill · REA v260
+
+KiCad 10.0.4 on 2266a48 had 499 opens and 675 warnings saved,
+408 opens and 692 warnings with fresh fill. The old saved zones obscured
+the routing baseline. Use 408 for comparisons. No connectivity gain claimed.
+
+![Actual via and hole diameters at ANT1 and DQ4](drills-v260.png)
+
+Nine redundant via instances accounted for 11 coincident pairs. After
+collapsing them, ten distinct drill gaps still failed. Shared nearby taps
+where possible and moved ANT1 pad 2's via 0.105 mm right. Merging those
+two antenna ground vias added a GND open. Keeping the other GND via at
+DQ4 increased its nearest return distance from 0.553 to 0.638 mm and
+the REA advisory count from 56 to 57. Both trials rejected. Removed
+zero-length track records and one orphan +3V3 via they masked. Check
+filled and capped pad construction, current sharing and RF before release.
+
+Board SHA-256 a47fc50295539a8bd5ef6340e62f619583f84f8530b70b9cff31781a99d8fa2a.
+ERC 0. KiCad parity 0, DRC errors 0, 408 opens and 670 warnings in both
+saved and refilled runs. Both drill warning categories now zero.
+Remaining warnings include 372 silk, 113 isolated copper, 103 dangling
+vias, 63 dangling tracks and 19 off-centre tracks. REA DDR messages
+identical across the edit for 51 nets. Matching geometry cannot establish
+boot timing or waive impedance. Next protect differential escapes, rebuild
+plane support and connect the 64 remaining GND items. Hold fabrication.

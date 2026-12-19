@@ -1,4 +1,6 @@
 # Tau Zero pre-fab checklist: standard 6L re-scope · 19 December 2026
+[Latest measured routing checkpoint](LOG.md#20-december--drill-gaps-and-saved-fill--rea-v260) · 408 opens and 670 warnings in both KiCad runs. Fabrication hold.
+
 
 Replaces the HDI-specific items of [the v253 register](../compact-radio/CHECKLIST.md).
 "Carry" means the earlier evidence is reusable but must be re-run on the new board.
