@@ -1,4 +1,4 @@
-"""Local release gate. Run with REA Hardware v248 or newer and KiCad 10."""
+"""Local release gate. Run with REA Hardware v249 or newer and KiCad 10."""
 import argparse
 import sys
 import subprocess
@@ -38,7 +38,7 @@ def main():
     if not result["metrics"].get("filled_reference", {}).get("local_pours"):
         raise SystemExit("Missing signal-layer fill measurements")
     if result["id"] != gate or result["status"] != "PASS" or not all(result["metrics"].get(k) for k in (
-            "inputs_sha256", "filled_reference", "dc_drop", "land_patterns", "package_keepouts", "mlcc", "clock_paths", "startup", "load_line", "spacing", "ddr", "decoupling", "usb", "high_speed", "h616", "packages", "hdi", "manufacturing_cases", "checklist")):
+            "inputs_sha256", "filled_reference", "dc_drop", "land_patterns", "package_keepouts", "mlcc", "rf_path", "clock_paths", "startup", "load_line", "spacing", "ddr", "decoupling", "usb", "high_speed", "h616", "packages", "hdi", "manufacturing_cases", "checklist")):
         raise SystemExit("Missing required board measurements")
 
 

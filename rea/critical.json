@@ -93,7 +93,7 @@
       "kind": "diff_pairs",
       "tolerance_mm": 0.1,
       "diff_impedance_ohm": 100.0,
-      "source": "Allwinner H616 hardware guide v1.0 \u00a72.4 for 50/100 ohm nominal targets. TI AM62x limits are comparative engineering heuristics only.",
+      "source": "Allwinner H616 hardware guide v1.0 §2.4 for 50/100 ohm nominal targets. TI AM62x limits are comparative engineering heuristics only.",
       "max_vias": 2
     },
     {
@@ -105,7 +105,7 @@
       "kind": "diff_pairs",
       "tolerance_mm": 0.2,
       "diff_impedance_ohm": 100.0,
-      "source": "Allwinner H616 hardware guide v1.0 \u00a72.4 for 50/100 ohm nominal targets. TI AM62x limits are comparative engineering heuristics only.",
+      "source": "Allwinner H616 hardware guide v1.0 §2.4 for 50/100 ohm nominal targets. TI AM62x limits are comparative engineering heuristics only.",
       "max_vias": 2
     },
     {
@@ -117,7 +117,7 @@
       "kind": "diff_pairs",
       "tolerance_mm": 0.2,
       "diff_impedance_ohm": 100.0,
-      "source": "Allwinner H616 hardware guide v1.0 \u00a72.4 for 50/100 ohm nominal targets. TI AM62x limits are comparative engineering heuristics only.",
+      "source": "Allwinner H616 hardware guide v1.0 §2.4 for 50/100 ohm nominal targets. TI AM62x limits are comparative engineering heuristics only.",
       "max_vias": 2
     },
     {
@@ -129,7 +129,7 @@
       "kind": "diff_pairs",
       "tolerance_mm": 0.2,
       "diff_impedance_ohm": 100.0,
-      "source": "Allwinner H616 hardware guide v1.0 \u00a72.4 for 50/100 ohm nominal targets. TI AM62x limits are comparative engineering heuristics only.",
+      "source": "Allwinner H616 hardware guide v1.0 §2.4 for 50/100 ohm nominal targets. TI AM62x limits are comparative engineering heuristics only.",
       "max_vias": 2
     },
     {
@@ -141,7 +141,7 @@
       "kind": "diff_pairs",
       "tolerance_mm": 0.2,
       "diff_impedance_ohm": 100.0,
-      "source": "Allwinner H616 hardware guide v1.0 \u00a72.4 for 50/100 ohm nominal targets. TI AM62x limits are comparative engineering heuristics only.",
+      "source": "Allwinner H616 hardware guide v1.0 §2.4 for 50/100 ohm nominal targets. TI AM62x limits are comparative engineering heuristics only.",
       "max_vias": 2
     },
     {
@@ -158,7 +158,7 @@
       ],
       "tolerance_mm": 44.0,
       "impedance_ohm": 50.0,
-      "source": "Allwinner H616 hardware guide v1.0 \u00a72.4 for 50/100 ohm nominal targets. TI AM62x limits are comparative engineering heuristics only.",
+      "source": "Allwinner H616 hardware guide v1.0 §2.4 for 50/100 ohm nominal targets. TI AM62x limits are comparative engineering heuristics only.",
       "max_vias": 2
     },
     {
@@ -169,7 +169,7 @@
       ],
       "tolerance_mm": 44.0,
       "impedance_ohm": 50.0,
-      "source": "Allwinner H616 hardware guide v1.0 \u00a72.4 for 50/100 ohm nominal targets. TI AM62x limits are comparative engineering heuristics only.",
+      "source": "Allwinner H616 hardware guide v1.0 §2.4 for 50/100 ohm nominal targets. TI AM62x limits are comparative engineering heuristics only.",
       "max_vias": 2
     },
     {
@@ -198,7 +198,7 @@
       ],
       "tolerance_mm": 21.0,
       "impedance_ohm": 50.0,
-      "source": "Allwinner H616 hardware guide v1.0 \u00a72.4 for 50/100 ohm nominal targets. TI AM62x limits are comparative engineering heuristics only.",
+      "source": "Allwinner H616 hardware guide v1.0 §2.4 for 50/100 ohm nominal targets. TI AM62x limits are comparative engineering heuristics only.",
       "max_vias": 2
     },
     {
@@ -216,7 +216,7 @@
       ],
       "tolerance_mm": 21.0,
       "impedance_ohm": 50.0,
-      "source": "Allwinner H616 hardware guide v1.0 \u00a72.4 for 50/100 ohm nominal targets. TI AM62x limits are comparative engineering heuristics only.",
+      "source": "Allwinner H616 hardware guide v1.0 §2.4 for 50/100 ohm nominal targets. TI AM62x limits are comparative engineering heuristics only.",
       "max_vias": 2
     },
     {
@@ -234,7 +234,7 @@
       ],
       "tolerance_mm": 21.0,
       "impedance_ohm": 50.0,
-      "source": "Allwinner H616 hardware guide v1.0 \u00a72.4 for 50/100 ohm nominal targets. TI AM62x limits are comparative engineering heuristics only.",
+      "source": "Allwinner H616 hardware guide v1.0 §2.4 for 50/100 ohm nominal targets. TI AM62x limits are comparative engineering heuristics only.",
       "max_vias": 2
     },
     {
@@ -252,7 +252,7 @@
       ],
       "tolerance_mm": 21.0,
       "impedance_ohm": 50.0,
-      "source": "Allwinner H616 hardware guide v1.0 \u00a72.4 for 50/100 ohm nominal targets. TI AM62x limits are comparative engineering heuristics only.",
+      "source": "Allwinner H616 hardware guide v1.0 §2.4 for 50/100 ohm nominal targets. TI AM62x limits are comparative engineering heuristics only.",
       "max_vias": 2
     },
     {
@@ -287,7 +287,7 @@
       "kind": "diff_pairs",
       "tolerance_mm": 0.25,
       "diff_impedance_ohm": 90.0,
-      "source": "H616 hardware guide v1.0 \u00a72.6 specifies 90 ohms. Impedance tolerance and 0.25 mm matching are engineering screens."
+      "source": "H616 hardware guide v1.0 §2.6 specifies 90 ohms. Impedance tolerance and 0.25 mm matching are engineering screens."
     }
   ],
   "usb": [
@@ -410,7 +410,7 @@
         50.8,
         5
       ],
-      "source": "C50980 2.54-2*NP drawing 2026-01-16 p1, n=20 columns, 5.0 \u00b10.1 width",
+      "source": "C50980 2.54-2*NP drawing 2026-01-16 p1, n=20 columns, 5.0 ±0.1 width",
       "max_size_mm": [
         51.3,
         5.1
@@ -526,7 +526,7 @@
         0.6,
         0.3
       ],
-      "source": "Samsung CL03A105MP3NSNC reference sheet A, 0.60 and 0.30 \u00b10.05 mm",
+      "source": "Samsung CL03A105MP3NSNC reference sheet A, 0.60 and 0.30 ±0.05 mm",
       "max_size_mm": [
         0.65,
         0.35
@@ -538,7 +538,7 @@
         0.6,
         0.3
       ],
-      "source": "Samsung CL03A105MP3NSNC reference sheet A, 0.60 and 0.30 \u00b10.05 mm",
+      "source": "Samsung CL03A105MP3NSNC reference sheet A, 0.60 and 0.30 ±0.05 mm",
       "max_size_mm": [
         0.65,
         0.35
@@ -550,7 +550,7 @@
         0.6,
         0.3
       ],
-      "source": "Samsung CL03A105MP3NSNC reference sheet A, 0.60 and 0.30 \u00b10.05 mm",
+      "source": "Samsung CL03A105MP3NSNC reference sheet A, 0.60 and 0.30 ±0.05 mm",
       "max_size_mm": [
         0.65,
         0.35
@@ -562,7 +562,7 @@
         0.6,
         0.3
       ],
-      "source": "Murata GRM033C71C104KE14_ reference sheet \u00a73, 0.60 and 0.30 \u00b10.03 mm",
+      "source": "Murata GRM033C71C104KE14_ reference sheet §3, 0.60 and 0.30 ±0.03 mm",
       "max_size_mm": [
         0.63,
         0.33
@@ -574,7 +574,7 @@
         0.6,
         0.3
       ],
-      "source": "Murata GRM033C71C104KE14_ reference sheet \u00a73, 0.60 and 0.30 \u00b10.03 mm",
+      "source": "Murata GRM033C71C104KE14_ reference sheet §3, 0.60 and 0.30 ±0.03 mm",
       "max_size_mm": [
         0.63,
         0.33
@@ -586,7 +586,7 @@
         0.6,
         0.3
       ],
-      "source": "Murata GRM033C71C104KE14_ reference sheet \u00a73, 0.60 and 0.30 \u00b10.03 mm",
+      "source": "Murata GRM033C71C104KE14_ reference sheet §3, 0.60 and 0.30 ±0.03 mm",
       "max_size_mm": [
         0.63,
         0.33
@@ -598,7 +598,7 @@
         0.6,
         0.3
       ],
-      "source": "Samsung CL03A105MP3NSNC reference sheet A, 0.60 and 0.30 \u00b10.05 mm",
+      "source": "Samsung CL03A105MP3NSNC reference sheet A, 0.60 and 0.30 ±0.05 mm",
       "max_size_mm": [
         0.65,
         0.35
@@ -628,7 +628,7 @@
         1.7
       ],
       "minimum_gap_mm": 0.2,
-      "source": "YXC YSX211SL 2.0 x 1.6 \u00b10.1 mm package drawing"
+      "source": "YXC YSX211SL 2.0 x 1.6 ±0.1 mm package drawing"
     },
     "U61": {
       "lcsc": "C190862",
@@ -641,7 +641,7 @@
         6.1
       ],
       "minimum_gap_mm": 0.2,
-      "source": "Winbond W25Q128JV p69 \u00a710.3 WSON-P, E along local X"
+      "source": "Winbond W25Q128JV p69 §10.3 WSON-P, E along local X"
     },
     "Y3": {
       "lcsc": "C2901615",
@@ -1774,6 +1774,20 @@
       "minimum_gap_mm": 0.2,
       "source": "Samsung CL10A106MA8NRN section B",
       "spacing_class": "0603"
+    },
+    "ANT1": {
+      "lcsc": "C17531353",
+      "size_mm": [
+        1,
+        0.5
+      ],
+      "max_size_mm": [
+        1.1,
+        0.6
+      ],
+      "minimum_gap_mm": 0.2,
+      "source": "Johanson 2450AT07A0100001T Rev 4.1 p2, 0.37 mm maximum height",
+      "spacing_class": "0402"
     }
   },
   "startup": {
@@ -4162,7 +4176,7 @@
     },
     "Samsung CL05 015": {
       "basis": "recommendation",
-      "source": "Samsung CL05A475KP5NRN p34 reflow table 1005 \u00b10.15, nominal 1.00 \u00d7 0.50 mm",
+      "source": "Samsung CL05A475KP5NRN p34 reflow table 1005 ±0.15, nominal 1.00 × 0.50 mm",
       "sha256": "ab19449e422226eace0c86ec4a84325030bd9d33c31c2d56801149ea636ee351",
       "parts": {
         "CW3": "C368809",
@@ -4193,7 +4207,7 @@
     },
     "Samsung CL10 010": {
       "basis": "recommendation",
-      "source": "Samsung CL10A475KP8NNN p33 reflow table 1608 \u00b10.10, nominal 1.60 \u00d7 0.80 mm",
+      "source": "Samsung CL10A475KP8NNN p33 reflow table 1608 ±0.10, nominal 1.60 × 0.80 mm",
       "sha256": "c58a47e601bced4e1ef5a926c578a3da490021e6909705e871fc9430139778a7",
       "parts": {
         "CW2": "C1705"
@@ -4253,7 +4267,7 @@
     },
     "Samsung CL10 020 10u": {
       "basis": "recommendation",
-      "source": "Samsung CL10A106MA8NRN p33 reflow table 1608 \u00b10.20, board selected 25% corner radius",
+      "source": "Samsung CL10A106MA8NRN p33 reflow table 1608 ±0.20, board selected 25% corner radius",
       "sha256": "58c0dd5bc062977f460dbbee0e849b67df385ba0a81127b1c2858c4885fba105",
       "parts": {
         "C40": "C96446",
@@ -4288,12 +4302,62 @@
           "corner_ratio": 0.25
         }
       }
+    },
+    "Johanson 2450AT07": {
+      "basis": "recommendation",
+      "source": "Johanson 2450AT07A0100001T Rev 4.1 p3, numbered lands 0.25 by 0.30 mm with 0.10 and 0.30 gaps. Local frame at zero rotation.",
+      "sha256": "a674145a8f7ff6bb5fa144655aa2afd716e1a80f1dd172ce9a3c344b40e906ab",
+      "parts": {
+        "ANT1": "C17531353"
+      },
+      "lands": {
+        "1": {
+          "at": [
+            0.3,
+            -0.175
+          ],
+          "size": [
+            0.3,
+            0.25
+          ]
+        },
+        "2": {
+          "at": [
+            -0.3,
+            -0.175
+          ],
+          "size": [
+            0.3,
+            0.25
+          ]
+        },
+        "3": {
+          "at": [
+            -0.3,
+            0.175
+          ],
+          "size": [
+            0.3,
+            0.25
+          ]
+        },
+        "4": {
+          "at": [
+            0.3,
+            0.175
+          ],
+          "size": [
+            0.3,
+            0.25
+          ]
+        }
+      }
     }
   },
   "package_keepouts": {
     "U60": {
       "lcsc": "C2951523",
-      "source": "Cypress CYW43438 002-14796 Rev *M pp 87\u201388 Fig 38, Fig 39. Graphic engineering screen, bumps down.",
+      "source": "Cypress CYW43438 002-14796 Rev *M pp 87–88 Fig 38, Fig 39. Graphic engineering screen, bumps down.",
       "sha256": "d3c3a90fe12ac31b6ded813805c2a4be861a283148c97159575604e27d8e14ae",
       "margin_mm": 0.01,
       "grid": {
@@ -5310,5 +5374,69 @@
         }
       }
     }
+  },
+  "rf_path": {
+    "source": "Johanson 2450AT07A0100001T Rev 4.1 p3. Nominal board window and assigned launch envelopes. 45 degree bend screen and full width projection are engineering choices.",
+    "sha256": "a674145a8f7ff6bb5fa144655aa2afd716e1a80f1dd172ce9a3c344b40e906ab",
+    "antenna": "ANT1",
+    "window_mm": [
+      145.5,
+      90,
+      150.5,
+      93
+    ],
+    "terminals": {
+      "1": [
+        "ANT_FEED",
+        [
+          146.625,
+          91.15
+        ]
+      ],
+      "2": [
+        "GND",
+        [
+          146.625,
+          90.55
+        ]
+      ],
+      "3": [
+        "GND",
+        [
+          146.275,
+          90.55
+        ]
+      ],
+      "4": [
+        "ANT_FEED",
+        [
+          146.275,
+          91.15
+        ]
+      ]
+    },
+    "launch_mm": {
+      "GND": [
+        145.5,
+        90.39,
+        146.8,
+        90.71
+      ],
+      "ANT_FEED": [
+        145.5,
+        90.988,
+        146.8,
+        91.93
+      ]
+    },
+    "line": "RF_LINE",
+    "endpoints": [
+      "R10.2",
+      "FL1.3"
+    ],
+    "width_mm": 0.108,
+    "reference": "In1.Cu",
+    "ground": "GND",
+    "max_bend_deg": 45.0
   }
 }
