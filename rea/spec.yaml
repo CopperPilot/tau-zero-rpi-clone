@@ -176,6 +176,7 @@ fab:
   min_hole_clearance_mm: 0.2
   min_copper_to_edge_mm: 0.3
 electrical:
+  ddr_rules: micron-tn4113-ddr3
   mcu: Allwinner H616 (TFBGA-284 14x12 mm 0.65 mm pitch, LCSC C5365289; H618 pin-compatible)
   power: 'USB-C 5V power input on TYPEC1 (USB0 OTG/FEL, dual 5.1k Rd pull-downs) -> AXP313A PMIC (U2, QFN-20, LCSC C5365290:
     DCDC1 0.9V VDD-GPU/SYS, DCDC2 0.9-1.1V VDD-CPU, DCDC3 1.1V LPDDR4 power rail +1V1_VCC_DRAM [strictly a power net, never
@@ -385,6 +386,15 @@ electrical:
     max_vias: 2
     source: 'Allwinner H616 hardware design guide v1.0 s2.4: 50 ohm SE / 100 ohm diff, 2W/4W spacing, <= 2 vias, <= 4000 mil;
       DDR3 x16 point-to-point (K4B4G1646E), H616 DDR3 remap per two working boards (tools/rescope/ddr3_map.py)'
+  - name: DDR_CTRL
+    board: main
+    nets:
+    - DDR_RST_N
+    - DDR_VREF
+    kind: length_match
+    tolerance_mm: 50.0
+    max_vias: 2
+    source: 'RESET is static and VREF is a DC reference (H616 guide: VREF 4W from other nets)'
   - name: HDMI_TMDS
     board: main
     nets:

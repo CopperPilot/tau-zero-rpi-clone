@@ -19,11 +19,18 @@ def rea(*args, timeout=900):
 
 
 def route(net, layers):
-    out = rea("hs-route", B, "--workspace", ".", "--nets", net, "--layers", layers, "--max-seconds", "300")
-    ok = '"routed": 1' in out
+    nets = net.replace("+", ",")
+    out = rea("hs-route", B, "--workspace", ".", "--nets", nets, "--layers", layers, "--max-seconds", "300")
+    want = nets.count(",") + 1
+    ok = f'"routed": {want}' in out
     m = re.search(r"route it before ([A-Za-z0-9_+, ]+?) \(", out)
     seal = [s.strip() for s in m.group(1).split(",")] if m else []
-    return ok, [s for s in seal if s.startswith("DDR_")]
+    pairs = []
+    for x in seal:
+        x = re.sub(r"_[PN]$", "", x) if x.startswith("HTX") else x
+        if x.startswith(("DDR_", "HTX")) and x not in pairs:
+            pairs.append(x)
+    return ok, [f"{x}_P+{x}_N" if x.startswith("HTX") else x for x in pairs if x + "_P+" + x + "_N" != net and x != net]
 
 
 def refan(nets):
@@ -45,8 +52,8 @@ def main():
             todo.append(todo.pop(0)); print(f"round {r}: {net} sealed by fixed copper"); continue
         snap = B + ".negotiate"
         shutil.copy(B, snap)
-        rea("unroute", B, "--nets", ",".join(seal))
-        refan([net] + seal)
+        rea("unroute", B, "--nets", ",".join(seal).replace("+", ","))
+        refan([n for x in [net] + seal for n in x.split("+")])
         ok, _ = route(net, layers)
         lost = []
         for s in seal:

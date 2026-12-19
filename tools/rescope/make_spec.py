@@ -16,7 +16,7 @@ f.update(layers=6, thickness_mm=1.6, assembly_sides=["top", "bottom"], via_proce
                   "In3 GND / core 0.55 / In4 power / 3313 0.0994 / B.Cu (sig). Saved exactly in Board Setup."))
 f.pop("hdi", None)
 e = d["electrical"]
-e.pop("ddr_rules", None)
+e["ddr_rules"] = "micron-tn4113-ddr3"
 e["mcu"] = "Allwinner H616 (TFBGA-284 14x12 mm 0.65 mm pitch, LCSC C5365289; H618 pin-compatible)"
 src_ddr = ("Allwinner H616 hardware design guide v1.0 s2.4: 50 ohm SE / 100 ohm diff, 2W/4W spacing, <= 2 vias, <= 4000 mil; "
            "DDR3 x16 point-to-point (K4B4G1646E), H616 DDR3 remap per two working boards (tools/rescope/ddr3_map.py)")
@@ -36,6 +36,8 @@ hs = [
     dict(name="DDR_BYTE1", board="main", nets=[f"DDR_DQ{i}" for i in range(8, 16)] + ["DDR_DM1"],
          kind="length_match", tolerance_mm=1.25, impedance_ohm=50.0, max_vias=2, source=src_ddr),
 ]
+hs.append(dict(name="DDR_CTRL", board="main", nets=["DDR_RST_N", "DDR_VREF"], kind="length_match", tolerance_mm=50.0,
+               max_vias=2, source="RESET is static and VREF is a DC reference (H616 guide: VREF 4W from other nets)"))
 keep = [g for g in e["high_speed"] if g["name"] in ("HDMI_TMDS", "USB_DIFF")]
 e["high_speed"] = hs + keep
 b = d["board"]
