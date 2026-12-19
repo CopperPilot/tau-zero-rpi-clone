@@ -24,3 +24,17 @@ Open engineering problems:
 3. **Length tuning.** Bytes span 7.5–22 mm, against REA v255's ±22 ps (≈ ±3.3 mm) DQ–DQS budget.
 
 REA: v255 (`engineering/ddr3-255`, e79e520): board.ddr now checks DDR3 (Micron TN-41-13 budget, H616 guide geometry). On this board: 0 → 74 findings.
+
+## 19 Dec 2026, later
+
+| Step | Result |
+|---|---|
+| REA v255 (#120, merged) | board.ddr checks DDR3: 0 → 74 findings on this board |
+| REA v256 (#121, merged) | FreeRouting export drops DRC-only rule areas: 2444 → 172 violations on load, 220 → 470 pins escaped |
+| REA v257 (#122, merged) | `plane-taps`: 251 pad-to-plane vias, unconnected 499 → 342, GND opens 174 → 17, DRC errors 0 |
+| Placement v3 | power-switch column (3.3 V buck, USB/HDMI switches) moved to the bottom under TYPEC2/HDMI1; UD1 2 mm right, 0.4 mm down; U1–UD1 channel 3.45 → 5.2 mm |
+| In4 power split | `powerplane.split`: +3V3 1342 mm², VCC_DRAM 198, VDD_CPU 51, VDD_SYS 39 |
+| HDMI | 4/4 pairs, USB 4/4 pairs |
+| DDR | CK, DQS0/1, byte 0 done; byte 1 7/9; CA 18/25 |
+
+Open: 8 DDR nets (A3, A7, A6, A10, BA1, RAS_N, DQ14, DM1) plus VREF/ZQ/RST local nets; about 200 signal connections; 100 power pads with no plane spot; length tuning; DFM; package. FreeRouting still loads with fixed violations from class-clearance mismatch (now aligned at 0.09 mm, to re-run).
