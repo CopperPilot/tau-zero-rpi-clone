@@ -1,0 +1,2605 @@
+{
+  "A11": {
+    "checked": 162,
+    "unclassified": [
+      "ANT1",
+      "CP26",
+      "D1",
+      "D17",
+      "D2",
+      "ED10",
+      "ED13",
+      "ED14",
+      "ED15",
+      "ED16",
+      "ED17",
+      "ED18",
+      "ED2",
+      "ED20",
+      "ED21",
+      "ED22",
+      "ED23",
+      "ED24",
+      "ED25",
+      "ED26",
+      "ED27",
+      "ED3",
+      "ED4",
+      "ED7",
+      "ED8",
+      "ED9",
+      "FL1",
+      "HDMI1",
+      "J1",
+      "L2",
+      "L4",
+      "LP1",
+      "LP2",
+      "LP3",
+      "TF1",
+      "TP1",
+      "TYPEC1",
+      "TYPEC2",
+      "U61",
+      "XS1",
+      "Y2",
+      "Y3"
+    ],
+    "pairs": [
+      {
+        "refs": [
+          "CP11",
+          "U6"
+        ],
+        "side": "top",
+        "gap_mm": 0.128324,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "U3",
+          "U4"
+        ],
+        "side": "top",
+        "gap_mm": 0.1325,
+        "recommended_mm": 0.4
+      },
+      {
+        "refs": [
+          "CU7",
+          "U7"
+        ],
+        "side": "top",
+        "gap_mm": 0.15,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "RP4",
+          "U7"
+        ],
+        "side": "top",
+        "gap_mm": 0.159,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "RS8",
+          "U1"
+        ],
+        "side": "top",
+        "gap_mm": 0.17091,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "Q2",
+          "U4"
+        ],
+        "side": "top",
+        "gap_mm": 0.1735,
+        "recommended_mm": 0.4
+      },
+      {
+        "refs": [
+          "L3",
+          "U2"
+        ],
+        "side": "top",
+        "gap_mm": 0.188001,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "CD7",
+          "UD1"
+        ],
+        "side": "top",
+        "gap_mm": 0.217601,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "RP3",
+          "U7"
+        ],
+        "side": "top",
+        "gap_mm": 0.245499,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "CS5",
+          "U1"
+        ],
+        "side": "top",
+        "gap_mm": 0.26909,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "CP6",
+          "U2"
+        ],
+        "side": "top",
+        "gap_mm": 0.285351,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "R40",
+          "U1"
+        ],
+        "side": "top",
+        "gap_mm": 0.29557,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "R41",
+          "U1"
+        ],
+        "side": "top",
+        "gap_mm": 0.29557,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "CD4",
+          "UD1"
+        ],
+        "side": "top",
+        "gap_mm": 0.31326,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "CD6",
+          "UD1"
+        ],
+        "side": "top",
+        "gap_mm": 0.31326,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "CW5",
+          "U60"
+        ],
+        "side": "top",
+        "gap_mm": 0.34421,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "CP1",
+          "U2"
+        ],
+        "side": "top",
+        "gap_mm": 0.355,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "CD5",
+          "UD1"
+        ],
+        "side": "top",
+        "gap_mm": 0.38326,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "R44",
+          "U1"
+        ],
+        "side": "top",
+        "gap_mm": 0.41057,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "CS1",
+          "U1"
+        ],
+        "side": "top",
+        "gap_mm": 0.42443,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "CS2",
+          "U1"
+        ],
+        "side": "top",
+        "gap_mm": 0.42443,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "RS3",
+          "U1"
+        ],
+        "side": "top",
+        "gap_mm": 0.42443,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "CD9",
+          "UD1"
+        ],
+        "side": "top",
+        "gap_mm": 0.468171,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "CD1",
+          "UD1"
+        ],
+        "side": "top",
+        "gap_mm": 0.469442,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "Q4",
+          "UD1"
+        ],
+        "side": "top",
+        "gap_mm": 0.518601,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "CP5",
+          "U1"
+        ],
+        "side": "top",
+        "gap_mm": 0.57159,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "CP9",
+          "U1"
+        ],
+        "side": "top",
+        "gap_mm": 0.60943,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "CP7",
+          "U1"
+        ],
+        "side": "top",
+        "gap_mm": 0.63159,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "CS4",
+          "U1"
+        ],
+        "side": "top",
+        "gap_mm": 0.69159,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "RE1",
+          "U6"
+        ],
+        "side": "top",
+        "gap_mm": 0.712923,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "RE2",
+          "U6"
+        ],
+        "side": "top",
+        "gap_mm": 0.712923,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "RW2",
+          "U1"
+        ],
+        "side": "top",
+        "gap_mm": 0.73909,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "CD11",
+          "UD1"
+        ],
+        "side": "top",
+        "gap_mm": 0.840101,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "C43",
+          "U1"
+        ],
+        "side": "top",
+        "gap_mm": 0.84409,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "U1",
+          "U4"
+        ],
+        "side": "top",
+        "gap_mm": 0.962,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "U1",
+          "U5"
+        ],
+        "side": "top",
+        "gap_mm": 0.966829,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "U1",
+          "U3"
+        ],
+        "side": "top",
+        "gap_mm": 0.987,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "U5",
+          "UD1"
+        ],
+        "side": "top",
+        "gap_mm": 0.992001,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "U4",
+          "UD1"
+        ],
+        "side": "top",
+        "gap_mm": 0.99683,
+        "recommended_mm": 1.0
+      }
+    ],
+    "declared_classes": {
+      "R10": "0201",
+      "R15": "0201",
+      "R18": "0201",
+      "R19": "0201",
+      "R20": "0201",
+      "R23": "0201",
+      "R32": "0201",
+      "R33": "0201",
+      "R38": "0201",
+      "R39": "0201",
+      "R4": "0201",
+      "R40": "0201",
+      "R41": "0201",
+      "R42": "0201",
+      "R44": "0201",
+      "R45": "0201",
+      "R46": "0201",
+      "R47": "0201",
+      "R48": "0201",
+      "R49": "0201",
+      "R5": "0201",
+      "R6": "0201",
+      "R7": "0201",
+      "R8": "0201",
+      "R9": "0201",
+      "RC1": "0201",
+      "RC3": "0201",
+      "RC4": "0201",
+      "RC5": "0201",
+      "RD1": "0201",
+      "RD2": "0201",
+      "RD3": "0201",
+      "RD4": "0201",
+      "RD5": "0201",
+      "RD6": "0201",
+      "RE1": "0201",
+      "RH12": "0201",
+      "RH13": "0201",
+      "RH14": "0201",
+      "RH15": "0201",
+      "RH2": "0201",
+      "RH3": "0201",
+      "RH4": "0201",
+      "RH6": "0201",
+      "RH7": "0201",
+      "RP1": "0201",
+      "RP2": "0201",
+      "RP3": "0201",
+      "RP4": "0201",
+      "RP5": "0201",
+      "RP6": "0201",
+      "RP7": "0201",
+      "RS1": "0201",
+      "RS2": "0201",
+      "RS3": "0201",
+      "RS4": "0201",
+      "RS7": "0201",
+      "RS8": "0201",
+      "RS9": "0201",
+      "RW1": "0201",
+      "RW10": "0201",
+      "RW2": "0201",
+      "RW3": "0201",
+      "RW4": "0201",
+      "RW5": "0201",
+      "RW6": "0201",
+      "RW8": "0201",
+      "RW9": "0201",
+      "U3": "SOT"
+    },
+    "evaluated_refs": [
+      "C11",
+      "C12",
+      "C16",
+      "C17",
+      "C3",
+      "C4",
+      "C40",
+      "C41",
+      "C42",
+      "C43",
+      "C5",
+      "CC1",
+      "CC2",
+      "CC4",
+      "CC5",
+      "CC6",
+      "CC7",
+      "CC8",
+      "CD1",
+      "CD10",
+      "CD11",
+      "CD12",
+      "CD2",
+      "CD3",
+      "CD4",
+      "CD5",
+      "CD6",
+      "CD7",
+      "CD8",
+      "CD9",
+      "CH1",
+      "CH2",
+      "CP1",
+      "CP10",
+      "CP11",
+      "CP12",
+      "CP13",
+      "CP14",
+      "CP15",
+      "CP2",
+      "CP27",
+      "CP3",
+      "CP4",
+      "CP5",
+      "CP6",
+      "CP7",
+      "CP8",
+      "CP9",
+      "CS1",
+      "CS10",
+      "CS11",
+      "CS12",
+      "CS13",
+      "CS14",
+      "CS15",
+      "CS2",
+      "CS3",
+      "CS4",
+      "CS5",
+      "CS6",
+      "CS7",
+      "CS8",
+      "CS9",
+      "CU7",
+      "CW10",
+      "CW11",
+      "CW12",
+      "CW13",
+      "CW2",
+      "CW3",
+      "CW4",
+      "CW5",
+      "CW6",
+      "CW7",
+      "CW8",
+      "CW9",
+      "ED11",
+      "ED12",
+      "FB1",
+      "L3",
+      "Q2",
+      "Q4",
+      "Q5",
+      "R10",
+      "R15",
+      "R18",
+      "R19",
+      "R20",
+      "R23",
+      "R32",
+      "R33",
+      "R38",
+      "R39",
+      "R4",
+      "R40",
+      "R41",
+      "R42",
+      "R44",
+      "R45",
+      "R46",
+      "R47",
+      "R48",
+      "R49",
+      "R5",
+      "R6",
+      "R7",
+      "R8",
+      "R9",
+      "RC1",
+      "RC3",
+      "RC4",
+      "RC5",
+      "RD1",
+      "RD2",
+      "RD3",
+      "RD4",
+      "RD5",
+      "RD6",
+      "RE1",
+      "RE2",
+      "RH12",
+      "RH13",
+      "RH14",
+      "RH15",
+      "RH2",
+      "RH3",
+      "RH4",
+      "RH6",
+      "RH7",
+      "RP1",
+      "RP2",
+      "RP3",
+      "RP4",
+      "RP5",
+      "RP6",
+      "RP7",
+      "RS1",
+      "RS2",
+      "RS3",
+      "RS4",
+      "RS7",
+      "RS8",
+      "RS9",
+      "RW1",
+      "RW10",
+      "RW2",
+      "RW3",
+      "RW4",
+      "RW5",
+      "RW6",
+      "RW7",
+      "RW8",
+      "RW9",
+      "U1",
+      "U2",
+      "U3",
+      "U4",
+      "U5",
+      "U6",
+      "U60",
+      "U7",
+      "UD1"
+    ]
+  },
+  "M7": {
+    "checked": 162,
+    "unclassified": [
+      "ANT1",
+      "CP26",
+      "D1",
+      "D17",
+      "D2",
+      "ED10",
+      "ED13",
+      "ED14",
+      "ED15",
+      "ED16",
+      "ED17",
+      "ED18",
+      "ED2",
+      "ED20",
+      "ED21",
+      "ED22",
+      "ED23",
+      "ED24",
+      "ED25",
+      "ED26",
+      "ED27",
+      "ED3",
+      "ED4",
+      "ED7",
+      "ED8",
+      "ED9",
+      "FL1",
+      "HDMI1",
+      "J1",
+      "L2",
+      "L4",
+      "LP1",
+      "LP2",
+      "LP3",
+      "TF1",
+      "TP1",
+      "TYPEC1",
+      "TYPEC2",
+      "U61",
+      "XS1",
+      "Y2",
+      "Y3"
+    ],
+    "pairs": [
+      {
+        "refs": [
+          "CP11",
+          "U6"
+        ],
+        "side": "top",
+        "gap_mm": 0.075605,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "R47",
+          "R48"
+        ],
+        "side": "top",
+        "gap_mm": 0.091,
+        "recommended_mm": 0.15
+      },
+      {
+        "refs": [
+          "RP3",
+          "U7"
+        ],
+        "side": "top",
+        "gap_mm": 0.1075,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "U3",
+          "U4"
+        ],
+        "side": "top",
+        "gap_mm": 0.1325,
+        "recommended_mm": 0.4
+      },
+      {
+        "refs": [
+          "CU7",
+          "U7"
+        ],
+        "side": "top",
+        "gap_mm": 0.15,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "ED12",
+          "RH6"
+        ],
+        "side": "top",
+        "gap_mm": 0.1505,
+        "recommended_mm": 0.2
+      },
+      {
+        "refs": [
+          "RP4",
+          "U7"
+        ],
+        "side": "top",
+        "gap_mm": 0.159,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "Q2",
+          "U4"
+        ],
+        "side": "top",
+        "gap_mm": 0.1735,
+        "recommended_mm": 0.4
+      },
+      {
+        "refs": [
+          "L3",
+          "U2"
+        ],
+        "side": "top",
+        "gap_mm": 0.188001,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "CD7",
+          "UD1"
+        ],
+        "side": "top",
+        "gap_mm": 0.217601,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "CS5",
+          "U1"
+        ],
+        "side": "top",
+        "gap_mm": 0.26909,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "CP6",
+          "U2"
+        ],
+        "side": "top",
+        "gap_mm": 0.285351,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "R40",
+          "U1"
+        ],
+        "side": "top",
+        "gap_mm": 0.29557,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "R41",
+          "U1"
+        ],
+        "side": "top",
+        "gap_mm": 0.29557,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "CD4",
+          "UD1"
+        ],
+        "side": "top",
+        "gap_mm": 0.31326,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "CD6",
+          "UD1"
+        ],
+        "side": "top",
+        "gap_mm": 0.31326,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "CW5",
+          "U60"
+        ],
+        "side": "top",
+        "gap_mm": 0.34421,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "CP1",
+          "U2"
+        ],
+        "side": "top",
+        "gap_mm": 0.355,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "CD5",
+          "UD1"
+        ],
+        "side": "top",
+        "gap_mm": 0.38326,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "RS8",
+          "U1"
+        ],
+        "side": "top",
+        "gap_mm": 0.40591,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "R44",
+          "U1"
+        ],
+        "side": "top",
+        "gap_mm": 0.41057,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "CS1",
+          "U1"
+        ],
+        "side": "top",
+        "gap_mm": 0.42443,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "CS2",
+          "U1"
+        ],
+        "side": "top",
+        "gap_mm": 0.42443,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "CD9",
+          "UD1"
+        ],
+        "side": "top",
+        "gap_mm": 0.468171,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "CD1",
+          "UD1"
+        ],
+        "side": "top",
+        "gap_mm": 0.469442,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "RS3",
+          "U1"
+        ],
+        "side": "top",
+        "gap_mm": 0.47443,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "Q4",
+          "UD1"
+        ],
+        "side": "top",
+        "gap_mm": 0.518601,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "CP5",
+          "U1"
+        ],
+        "side": "top",
+        "gap_mm": 0.57159,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "CP9",
+          "U1"
+        ],
+        "side": "top",
+        "gap_mm": 0.60943,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "CP7",
+          "U1"
+        ],
+        "side": "top",
+        "gap_mm": 0.63159,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "RE1",
+          "U6"
+        ],
+        "side": "top",
+        "gap_mm": 0.644924,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "CS4",
+          "U1"
+        ],
+        "side": "top",
+        "gap_mm": 0.69159,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "RE2",
+          "U6"
+        ],
+        "side": "top",
+        "gap_mm": 0.712923,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "RW2",
+          "U1"
+        ],
+        "side": "top",
+        "gap_mm": 0.78909,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "CD11",
+          "UD1"
+        ],
+        "side": "top",
+        "gap_mm": 0.840101,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "C43",
+          "U1"
+        ],
+        "side": "top",
+        "gap_mm": 0.84409,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "R47",
+          "U6"
+        ],
+        "side": "top",
+        "gap_mm": 0.954924,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "R48",
+          "U6"
+        ],
+        "side": "top",
+        "gap_mm": 0.95495,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "U1",
+          "U4"
+        ],
+        "side": "top",
+        "gap_mm": 0.962,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "U1",
+          "U5"
+        ],
+        "side": "top",
+        "gap_mm": 0.966829,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "R33",
+          "U1"
+        ],
+        "side": "top",
+        "gap_mm": 0.96909,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "U1",
+          "U3"
+        ],
+        "side": "top",
+        "gap_mm": 0.987,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "U5",
+          "UD1"
+        ],
+        "side": "top",
+        "gap_mm": 0.992001,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "U4",
+          "UD1"
+        ],
+        "side": "top",
+        "gap_mm": 0.99683,
+        "recommended_mm": 1.0
+      }
+    ],
+    "declared_classes": {
+      "R10": "0201",
+      "R15": "0201",
+      "R18": "0201",
+      "R19": "0201",
+      "R20": "0201",
+      "R23": "0201",
+      "R32": "0201",
+      "R33": "0201",
+      "R38": "0201",
+      "R39": "0201",
+      "R4": "0201",
+      "R40": "0201",
+      "R41": "0201",
+      "R42": "0201",
+      "R44": "0201",
+      "R45": "0201",
+      "R46": "0201",
+      "R47": "0201",
+      "R48": "0201",
+      "R49": "0201",
+      "R5": "0201",
+      "R6": "0201",
+      "R7": "0201",
+      "R8": "0201",
+      "R9": "0201",
+      "RC1": "0201",
+      "RC3": "0201",
+      "RC4": "0201",
+      "RC5": "0201",
+      "RD1": "0201",
+      "RD2": "0201",
+      "RD3": "0201",
+      "RD4": "0201",
+      "RD5": "0201",
+      "RD6": "0201",
+      "RE1": "0201",
+      "RH12": "0201",
+      "RH13": "0201",
+      "RH14": "0201",
+      "RH15": "0201",
+      "RH2": "0201",
+      "RH3": "0201",
+      "RH4": "0201",
+      "RH6": "0201",
+      "RH7": "0201",
+      "RP1": "0201",
+      "RP2": "0201",
+      "RP3": "0201",
+      "RP4": "0201",
+      "RP5": "0201",
+      "RP6": "0201",
+      "RP7": "0201",
+      "RS1": "0201",
+      "RS2": "0201",
+      "RS3": "0201",
+      "RS4": "0201",
+      "RS7": "0201",
+      "RS8": "0201",
+      "RS9": "0201",
+      "RW1": "0201",
+      "RW10": "0201",
+      "RW2": "0201",
+      "RW3": "0201",
+      "RW4": "0201",
+      "RW5": "0201",
+      "RW6": "0201",
+      "RW8": "0201",
+      "RW9": "0201",
+      "U3": "SOT"
+    },
+    "evaluated_refs": [
+      "C11",
+      "C12",
+      "C16",
+      "C17",
+      "C3",
+      "C4",
+      "C40",
+      "C41",
+      "C42",
+      "C43",
+      "C5",
+      "CC1",
+      "CC2",
+      "CC4",
+      "CC5",
+      "CC6",
+      "CC7",
+      "CC8",
+      "CD1",
+      "CD10",
+      "CD11",
+      "CD12",
+      "CD2",
+      "CD3",
+      "CD4",
+      "CD5",
+      "CD6",
+      "CD7",
+      "CD8",
+      "CD9",
+      "CH1",
+      "CH2",
+      "CP1",
+      "CP10",
+      "CP11",
+      "CP12",
+      "CP13",
+      "CP14",
+      "CP15",
+      "CP2",
+      "CP27",
+      "CP3",
+      "CP4",
+      "CP5",
+      "CP6",
+      "CP7",
+      "CP8",
+      "CP9",
+      "CS1",
+      "CS10",
+      "CS11",
+      "CS12",
+      "CS13",
+      "CS14",
+      "CS15",
+      "CS2",
+      "CS3",
+      "CS4",
+      "CS5",
+      "CS6",
+      "CS7",
+      "CS8",
+      "CS9",
+      "CU7",
+      "CW10",
+      "CW11",
+      "CW12",
+      "CW13",
+      "CW2",
+      "CW3",
+      "CW4",
+      "CW5",
+      "CW6",
+      "CW7",
+      "CW8",
+      "CW9",
+      "ED11",
+      "ED12",
+      "FB1",
+      "L3",
+      "Q2",
+      "Q4",
+      "Q5",
+      "R10",
+      "R15",
+      "R18",
+      "R19",
+      "R20",
+      "R23",
+      "R32",
+      "R33",
+      "R38",
+      "R39",
+      "R4",
+      "R40",
+      "R41",
+      "R42",
+      "R44",
+      "R45",
+      "R46",
+      "R47",
+      "R48",
+      "R49",
+      "R5",
+      "R6",
+      "R7",
+      "R8",
+      "R9",
+      "RC1",
+      "RC3",
+      "RC4",
+      "RC5",
+      "RD1",
+      "RD2",
+      "RD3",
+      "RD4",
+      "RD5",
+      "RD6",
+      "RE1",
+      "RE2",
+      "RH12",
+      "RH13",
+      "RH14",
+      "RH15",
+      "RH2",
+      "RH3",
+      "RH4",
+      "RH6",
+      "RH7",
+      "RP1",
+      "RP2",
+      "RP3",
+      "RP4",
+      "RP5",
+      "RP6",
+      "RP7",
+      "RS1",
+      "RS2",
+      "RS3",
+      "RS4",
+      "RS7",
+      "RS8",
+      "RS9",
+      "RW1",
+      "RW10",
+      "RW2",
+      "RW3",
+      "RW4",
+      "RW5",
+      "RW6",
+      "RW7",
+      "RW8",
+      "RW9",
+      "U1",
+      "U2",
+      "U3",
+      "U4",
+      "U5",
+      "U6",
+      "U60",
+      "U7",
+      "UD1"
+    ]
+  },
+  "M14": {
+    "checked": 162,
+    "unclassified": [
+      "ANT1",
+      "CP26",
+      "D1",
+      "D17",
+      "D2",
+      "ED10",
+      "ED13",
+      "ED14",
+      "ED15",
+      "ED16",
+      "ED17",
+      "ED18",
+      "ED2",
+      "ED20",
+      "ED21",
+      "ED22",
+      "ED23",
+      "ED24",
+      "ED25",
+      "ED26",
+      "ED27",
+      "ED3",
+      "ED4",
+      "ED7",
+      "ED8",
+      "ED9",
+      "FL1",
+      "HDMI1",
+      "J1",
+      "L2",
+      "L4",
+      "LP1",
+      "LP2",
+      "LP3",
+      "TF1",
+      "TP1",
+      "TYPEC1",
+      "TYPEC2",
+      "U61",
+      "XS1",
+      "Y2",
+      "Y3"
+    ],
+    "pairs": [
+      {
+        "refs": [
+          "CP11",
+          "U6"
+        ],
+        "side": "top",
+        "gap_mm": 0.075605,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "RP3",
+          "U7"
+        ],
+        "side": "top",
+        "gap_mm": 0.1075,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "U3",
+          "U4"
+        ],
+        "side": "top",
+        "gap_mm": 0.1325,
+        "recommended_mm": 0.4
+      },
+      {
+        "refs": [
+          "CU7",
+          "U7"
+        ],
+        "side": "top",
+        "gap_mm": 0.15,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "RP4",
+          "U7"
+        ],
+        "side": "top",
+        "gap_mm": 0.159,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "Q2",
+          "U4"
+        ],
+        "side": "top",
+        "gap_mm": 0.1735,
+        "recommended_mm": 0.4
+      },
+      {
+        "refs": [
+          "L3",
+          "U2"
+        ],
+        "side": "top",
+        "gap_mm": 0.188001,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "CD7",
+          "UD1"
+        ],
+        "side": "top",
+        "gap_mm": 0.217601,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "CS5",
+          "U1"
+        ],
+        "side": "top",
+        "gap_mm": 0.26909,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "CP6",
+          "U2"
+        ],
+        "side": "top",
+        "gap_mm": 0.285351,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "R40",
+          "U1"
+        ],
+        "side": "top",
+        "gap_mm": 0.29557,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "R41",
+          "U1"
+        ],
+        "side": "top",
+        "gap_mm": 0.29557,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "CD4",
+          "UD1"
+        ],
+        "side": "top",
+        "gap_mm": 0.31326,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "CD6",
+          "UD1"
+        ],
+        "side": "top",
+        "gap_mm": 0.31326,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "CW5",
+          "U60"
+        ],
+        "side": "top",
+        "gap_mm": 0.34421,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "CP1",
+          "U2"
+        ],
+        "side": "top",
+        "gap_mm": 0.355,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "CD5",
+          "UD1"
+        ],
+        "side": "top",
+        "gap_mm": 0.38326,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "RS8",
+          "U1"
+        ],
+        "side": "top",
+        "gap_mm": 0.40591,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "R44",
+          "U1"
+        ],
+        "side": "top",
+        "gap_mm": 0.41057,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "CS1",
+          "U1"
+        ],
+        "side": "top",
+        "gap_mm": 0.42443,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "CS2",
+          "U1"
+        ],
+        "side": "top",
+        "gap_mm": 0.42443,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "CD9",
+          "UD1"
+        ],
+        "side": "top",
+        "gap_mm": 0.468171,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "CD1",
+          "UD1"
+        ],
+        "side": "top",
+        "gap_mm": 0.469442,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "RS3",
+          "U1"
+        ],
+        "side": "top",
+        "gap_mm": 0.47443,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "Q4",
+          "UD1"
+        ],
+        "side": "top",
+        "gap_mm": 0.518601,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "CP5",
+          "U1"
+        ],
+        "side": "top",
+        "gap_mm": 0.57159,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "CP9",
+          "U1"
+        ],
+        "side": "top",
+        "gap_mm": 0.60943,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "CP7",
+          "U1"
+        ],
+        "side": "top",
+        "gap_mm": 0.63159,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "RE1",
+          "U6"
+        ],
+        "side": "top",
+        "gap_mm": 0.644924,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "CS4",
+          "U1"
+        ],
+        "side": "top",
+        "gap_mm": 0.69159,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "RE2",
+          "U6"
+        ],
+        "side": "top",
+        "gap_mm": 0.712923,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "RW2",
+          "U1"
+        ],
+        "side": "top",
+        "gap_mm": 0.78909,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "CD11",
+          "UD1"
+        ],
+        "side": "top",
+        "gap_mm": 0.840101,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "C43",
+          "U1"
+        ],
+        "side": "top",
+        "gap_mm": 0.84409,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "CS10",
+          "U1"
+        ],
+        "side": "top",
+        "gap_mm": 0.94,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "U1",
+          "U4"
+        ],
+        "side": "top",
+        "gap_mm": 0.962,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "CS12",
+          "U1"
+        ],
+        "side": "top",
+        "gap_mm": 0.966,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "U1",
+          "U5"
+        ],
+        "side": "top",
+        "gap_mm": 0.966829,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "U1",
+          "U3"
+        ],
+        "side": "top",
+        "gap_mm": 0.987,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "U5",
+          "UD1"
+        ],
+        "side": "top",
+        "gap_mm": 0.992001,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "U4",
+          "UD1"
+        ],
+        "side": "top",
+        "gap_mm": 0.99683,
+        "recommended_mm": 1.0
+      }
+    ],
+    "declared_classes": {
+      "R10": "0201",
+      "R15": "0201",
+      "R18": "0201",
+      "R19": "0201",
+      "R20": "0201",
+      "R23": "0201",
+      "R32": "0201",
+      "R33": "0201",
+      "R38": "0201",
+      "R39": "0201",
+      "R4": "0201",
+      "R40": "0201",
+      "R41": "0201",
+      "R42": "0201",
+      "R44": "0201",
+      "R45": "0201",
+      "R46": "0201",
+      "R47": "0201",
+      "R48": "0201",
+      "R49": "0201",
+      "R5": "0201",
+      "R6": "0201",
+      "R7": "0201",
+      "R8": "0201",
+      "R9": "0201",
+      "RC1": "0201",
+      "RC3": "0201",
+      "RC4": "0201",
+      "RC5": "0201",
+      "RD1": "0201",
+      "RD2": "0201",
+      "RD3": "0201",
+      "RD4": "0201",
+      "RD5": "0201",
+      "RD6": "0201",
+      "RE1": "0201",
+      "RH12": "0201",
+      "RH13": "0201",
+      "RH14": "0201",
+      "RH15": "0201",
+      "RH2": "0201",
+      "RH3": "0201",
+      "RH4": "0201",
+      "RH6": "0201",
+      "RH7": "0201",
+      "RP1": "0201",
+      "RP2": "0201",
+      "RP3": "0201",
+      "RP4": "0201",
+      "RP5": "0201",
+      "RP6": "0201",
+      "RP7": "0201",
+      "RS1": "0201",
+      "RS2": "0201",
+      "RS3": "0201",
+      "RS4": "0201",
+      "RS7": "0201",
+      "RS8": "0201",
+      "RS9": "0201",
+      "RW1": "0201",
+      "RW10": "0201",
+      "RW2": "0201",
+      "RW3": "0201",
+      "RW4": "0201",
+      "RW5": "0201",
+      "RW6": "0201",
+      "RW8": "0201",
+      "RW9": "0201",
+      "U3": "SOT"
+    },
+    "evaluated_refs": [
+      "C11",
+      "C12",
+      "C16",
+      "C17",
+      "C3",
+      "C4",
+      "C40",
+      "C41",
+      "C42",
+      "C43",
+      "C5",
+      "CC1",
+      "CC2",
+      "CC4",
+      "CC5",
+      "CC6",
+      "CC7",
+      "CC8",
+      "CD1",
+      "CD10",
+      "CD11",
+      "CD12",
+      "CD2",
+      "CD3",
+      "CD4",
+      "CD5",
+      "CD6",
+      "CD7",
+      "CD8",
+      "CD9",
+      "CH1",
+      "CH2",
+      "CP1",
+      "CP10",
+      "CP11",
+      "CP12",
+      "CP13",
+      "CP14",
+      "CP15",
+      "CP2",
+      "CP27",
+      "CP3",
+      "CP4",
+      "CP5",
+      "CP6",
+      "CP7",
+      "CP8",
+      "CP9",
+      "CS1",
+      "CS10",
+      "CS11",
+      "CS12",
+      "CS13",
+      "CS14",
+      "CS15",
+      "CS2",
+      "CS3",
+      "CS4",
+      "CS5",
+      "CS6",
+      "CS7",
+      "CS8",
+      "CS9",
+      "CU7",
+      "CW10",
+      "CW11",
+      "CW12",
+      "CW13",
+      "CW2",
+      "CW3",
+      "CW4",
+      "CW5",
+      "CW6",
+      "CW7",
+      "CW8",
+      "CW9",
+      "ED11",
+      "ED12",
+      "FB1",
+      "L3",
+      "Q2",
+      "Q4",
+      "Q5",
+      "R10",
+      "R15",
+      "R18",
+      "R19",
+      "R20",
+      "R23",
+      "R32",
+      "R33",
+      "R38",
+      "R39",
+      "R4",
+      "R40",
+      "R41",
+      "R42",
+      "R44",
+      "R45",
+      "R46",
+      "R47",
+      "R48",
+      "R49",
+      "R5",
+      "R6",
+      "R7",
+      "R8",
+      "R9",
+      "RC1",
+      "RC3",
+      "RC4",
+      "RC5",
+      "RD1",
+      "RD2",
+      "RD3",
+      "RD4",
+      "RD5",
+      "RD6",
+      "RE1",
+      "RE2",
+      "RH12",
+      "RH13",
+      "RH14",
+      "RH15",
+      "RH2",
+      "RH3",
+      "RH4",
+      "RH6",
+      "RH7",
+      "RP1",
+      "RP2",
+      "RP3",
+      "RP4",
+      "RP5",
+      "RP6",
+      "RP7",
+      "RS1",
+      "RS2",
+      "RS3",
+      "RS4",
+      "RS7",
+      "RS8",
+      "RS9",
+      "RW1",
+      "RW10",
+      "RW2",
+      "RW3",
+      "RW4",
+      "RW5",
+      "RW6",
+      "RW7",
+      "RW8",
+      "RW9",
+      "U1",
+      "U2",
+      "U3",
+      "U4",
+      "U5",
+      "U6",
+      "U60",
+      "U7",
+      "UD1"
+    ]
+  },
+  "M19": {
+    "checked": 162,
+    "unclassified": [
+      "ANT1",
+      "CP26",
+      "D1",
+      "D17",
+      "D2",
+      "ED10",
+      "ED13",
+      "ED14",
+      "ED15",
+      "ED16",
+      "ED17",
+      "ED18",
+      "ED2",
+      "ED20",
+      "ED21",
+      "ED22",
+      "ED23",
+      "ED24",
+      "ED25",
+      "ED26",
+      "ED27",
+      "ED3",
+      "ED4",
+      "ED7",
+      "ED8",
+      "ED9",
+      "FL1",
+      "HDMI1",
+      "J1",
+      "L2",
+      "L4",
+      "LP1",
+      "LP2",
+      "LP3",
+      "TF1",
+      "TP1",
+      "TYPEC1",
+      "TYPEC2",
+      "U61",
+      "XS1",
+      "Y2",
+      "Y3"
+    ],
+    "pairs": [
+      {
+        "refs": [
+          "CP11",
+          "U6"
+        ],
+        "side": "top",
+        "gap_mm": 0.075605,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "RP3",
+          "U7"
+        ],
+        "side": "top",
+        "gap_mm": 0.1075,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "U3",
+          "U4"
+        ],
+        "side": "top",
+        "gap_mm": 0.1325,
+        "recommended_mm": 0.4
+      },
+      {
+        "refs": [
+          "CU7",
+          "U7"
+        ],
+        "side": "top",
+        "gap_mm": 0.15,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "RP4",
+          "U7"
+        ],
+        "side": "top",
+        "gap_mm": 0.159,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "Q2",
+          "U4"
+        ],
+        "side": "top",
+        "gap_mm": 0.1735,
+        "recommended_mm": 0.4
+      },
+      {
+        "refs": [
+          "L3",
+          "U2"
+        ],
+        "side": "top",
+        "gap_mm": 0.188001,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "CD7",
+          "UD1"
+        ],
+        "side": "top",
+        "gap_mm": 0.217601,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "CS5",
+          "U1"
+        ],
+        "side": "top",
+        "gap_mm": 0.26909,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "CP6",
+          "U2"
+        ],
+        "side": "top",
+        "gap_mm": 0.285351,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "R40",
+          "U1"
+        ],
+        "side": "top",
+        "gap_mm": 0.29557,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "R41",
+          "U1"
+        ],
+        "side": "top",
+        "gap_mm": 0.29557,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "CD4",
+          "UD1"
+        ],
+        "side": "top",
+        "gap_mm": 0.31326,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "CD6",
+          "UD1"
+        ],
+        "side": "top",
+        "gap_mm": 0.31326,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "CW5",
+          "U60"
+        ],
+        "side": "top",
+        "gap_mm": 0.34421,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "CP1",
+          "U2"
+        ],
+        "side": "top",
+        "gap_mm": 0.355,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "CD5",
+          "UD1"
+        ],
+        "side": "top",
+        "gap_mm": 0.38326,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "RS8",
+          "U1"
+        ],
+        "side": "top",
+        "gap_mm": 0.40591,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "R44",
+          "U1"
+        ],
+        "side": "top",
+        "gap_mm": 0.41057,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "CS1",
+          "U1"
+        ],
+        "side": "top",
+        "gap_mm": 0.42443,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "CS2",
+          "U1"
+        ],
+        "side": "top",
+        "gap_mm": 0.42443,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "CD9",
+          "UD1"
+        ],
+        "side": "top",
+        "gap_mm": 0.468171,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "CD1",
+          "UD1"
+        ],
+        "side": "top",
+        "gap_mm": 0.469442,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "RS3",
+          "U1"
+        ],
+        "side": "top",
+        "gap_mm": 0.47443,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "Q4",
+          "UD1"
+        ],
+        "side": "top",
+        "gap_mm": 0.518601,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "CP5",
+          "U1"
+        ],
+        "side": "top",
+        "gap_mm": 0.57159,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "CP9",
+          "U1"
+        ],
+        "side": "top",
+        "gap_mm": 0.60943,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "CP7",
+          "U1"
+        ],
+        "side": "top",
+        "gap_mm": 0.63159,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "RE1",
+          "U6"
+        ],
+        "side": "top",
+        "gap_mm": 0.644924,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "CS4",
+          "U1"
+        ],
+        "side": "top",
+        "gap_mm": 0.69159,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "RE2",
+          "U6"
+        ],
+        "side": "top",
+        "gap_mm": 0.712923,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "RW2",
+          "U1"
+        ],
+        "side": "top",
+        "gap_mm": 0.78909,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "CD11",
+          "UD1"
+        ],
+        "side": "top",
+        "gap_mm": 0.840101,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "C43",
+          "U1"
+        ],
+        "side": "top",
+        "gap_mm": 0.84409,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "U1",
+          "U4"
+        ],
+        "side": "top",
+        "gap_mm": 0.962,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "U1",
+          "U5"
+        ],
+        "side": "top",
+        "gap_mm": 0.966829,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "U1",
+          "U3"
+        ],
+        "side": "top",
+        "gap_mm": 0.987,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "U5",
+          "UD1"
+        ],
+        "side": "top",
+        "gap_mm": 0.992001,
+        "recommended_mm": 1.0
+      },
+      {
+        "refs": [
+          "U4",
+          "UD1"
+        ],
+        "side": "top",
+        "gap_mm": 0.99683,
+        "recommended_mm": 1.0
+      }
+    ],
+    "declared_classes": {
+      "R10": "0201",
+      "R15": "0201",
+      "R18": "0201",
+      "R19": "0201",
+      "R20": "0201",
+      "R23": "0201",
+      "R32": "0201",
+      "R33": "0201",
+      "R38": "0201",
+      "R39": "0201",
+      "R4": "0201",
+      "R40": "0201",
+      "R41": "0201",
+      "R42": "0201",
+      "R44": "0201",
+      "R45": "0201",
+      "R46": "0201",
+      "R47": "0201",
+      "R48": "0201",
+      "R49": "0201",
+      "R5": "0201",
+      "R6": "0201",
+      "R7": "0201",
+      "R8": "0201",
+      "R9": "0201",
+      "RC1": "0201",
+      "RC3": "0201",
+      "RC4": "0201",
+      "RC5": "0201",
+      "RD1": "0201",
+      "RD2": "0201",
+      "RD3": "0201",
+      "RD4": "0201",
+      "RD5": "0201",
+      "RD6": "0201",
+      "RE1": "0201",
+      "RH12": "0201",
+      "RH13": "0201",
+      "RH14": "0201",
+      "RH15": "0201",
+      "RH2": "0201",
+      "RH3": "0201",
+      "RH4": "0201",
+      "RH6": "0201",
+      "RH7": "0201",
+      "RP1": "0201",
+      "RP2": "0201",
+      "RP3": "0201",
+      "RP4": "0201",
+      "RP5": "0201",
+      "RP6": "0201",
+      "RP7": "0201",
+      "RS1": "0201",
+      "RS2": "0201",
+      "RS3": "0201",
+      "RS4": "0201",
+      "RS7": "0201",
+      "RS8": "0201",
+      "RS9": "0201",
+      "RW1": "0201",
+      "RW10": "0201",
+      "RW2": "0201",
+      "RW3": "0201",
+      "RW4": "0201",
+      "RW5": "0201",
+      "RW6": "0201",
+      "RW8": "0201",
+      "RW9": "0201",
+      "U3": "SOT"
+    },
+    "evaluated_refs": [
+      "C11",
+      "C12",
+      "C16",
+      "C17",
+      "C3",
+      "C4",
+      "C40",
+      "C41",
+      "C42",
+      "C43",
+      "C5",
+      "CC1",
+      "CC2",
+      "CC4",
+      "CC5",
+      "CC6",
+      "CC7",
+      "CC8",
+      "CD1",
+      "CD10",
+      "CD11",
+      "CD12",
+      "CD2",
+      "CD3",
+      "CD4",
+      "CD5",
+      "CD6",
+      "CD7",
+      "CD8",
+      "CD9",
+      "CH1",
+      "CH2",
+      "CP1",
+      "CP10",
+      "CP11",
+      "CP12",
+      "CP13",
+      "CP14",
+      "CP15",
+      "CP2",
+      "CP27",
+      "CP3",
+      "CP4",
+      "CP5",
+      "CP6",
+      "CP7",
+      "CP8",
+      "CP9",
+      "CS1",
+      "CS10",
+      "CS11",
+      "CS12",
+      "CS13",
+      "CS14",
+      "CS15",
+      "CS2",
+      "CS3",
+      "CS4",
+      "CS5",
+      "CS6",
+      "CS7",
+      "CS8",
+      "CS9",
+      "CU7",
+      "CW10",
+      "CW11",
+      "CW12",
+      "CW13",
+      "CW2",
+      "CW3",
+      "CW4",
+      "CW5",
+      "CW6",
+      "CW7",
+      "CW8",
+      "CW9",
+      "ED11",
+      "ED12",
+      "FB1",
+      "L3",
+      "Q2",
+      "Q4",
+      "Q5",
+      "R10",
+      "R15",
+      "R18",
+      "R19",
+      "R20",
+      "R23",
+      "R32",
+      "R33",
+      "R38",
+      "R39",
+      "R4",
+      "R40",
+      "R41",
+      "R42",
+      "R44",
+      "R45",
+      "R46",
+      "R47",
+      "R48",
+      "R49",
+      "R5",
+      "R6",
+      "R7",
+      "R8",
+      "R9",
+      "RC1",
+      "RC3",
+      "RC4",
+      "RC5",
+      "RD1",
+      "RD2",
+      "RD3",
+      "RD4",
+      "RD5",
+      "RD6",
+      "RE1",
+      "RE2",
+      "RH12",
+      "RH13",
+      "RH14",
+      "RH15",
+      "RH2",
+      "RH3",
+      "RH4",
+      "RH6",
+      "RH7",
+      "RP1",
+      "RP2",
+      "RP3",
+      "RP4",
+      "RP5",
+      "RP6",
+      "RP7",
+      "RS1",
+      "RS2",
+      "RS3",
+      "RS4",
+      "RS7",
+      "RS8",
+      "RS9",
+      "RW1",
+      "RW10",
+      "RW2",
+      "RW3",
+      "RW4",
+      "RW5",
+      "RW6",
+      "RW7",
+      "RW8",
+      "RW9",
+      "U1",
+      "U2",
+      "U3",
+      "U4",
+      "U5",
+      "U6",
+      "U60",
+      "U7",
+      "UD1"
+    ]
+  }
+}

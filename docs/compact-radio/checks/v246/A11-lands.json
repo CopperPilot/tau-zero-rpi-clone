@@ -1,0 +1,3418 @@
+{
+  "land_patterns": {
+    "Yageo RC0201": {
+      "source": "Yageo surface mount resistor mounting guide V10, p4 Table 1, 0201 reflow",
+      "sha256": "591634ace247f61e9c6a263ca1ac98d7672fc163f5e87334c3460956f5c68b7b",
+      "basis": "recommendation",
+      "parts": {
+        "R15": {
+          "issues": [
+            "1 needs top copper, mask and paste",
+            "2 needs top copper, mask and paste",
+            "extra, duplicated or drilled pad ''",
+            "pad geometry differs at 1, 2"
+          ],
+          "deltas": {
+            "1": {
+              "actual": {
+                "at": [
+                  -0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            },
+            "2": {
+              "actual": {
+                "at": [
+                  0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            }
+          },
+          "numbered_pads": 2
+        },
+        "R32": {
+          "issues": [
+            "1 needs top copper, mask and paste",
+            "2 needs top copper, mask and paste",
+            "extra, duplicated or drilled pad ''",
+            "pad geometry differs at 1, 2"
+          ],
+          "deltas": {
+            "1": {
+              "actual": {
+                "at": [
+                  -0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            },
+            "2": {
+              "actual": {
+                "at": [
+                  0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            }
+          },
+          "numbered_pads": 2
+        },
+        "R40": {
+          "issues": [
+            "1 needs top copper, mask and paste",
+            "2 needs top copper, mask and paste",
+            "extra, duplicated or drilled pad ''",
+            "pad geometry differs at 1, 2"
+          ],
+          "deltas": {
+            "1": {
+              "actual": {
+                "at": [
+                  -0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            },
+            "2": {
+              "actual": {
+                "at": [
+                  0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            }
+          },
+          "numbered_pads": 2
+        },
+        "R44": {
+          "issues": [
+            "1 needs top copper, mask and paste",
+            "2 needs top copper, mask and paste",
+            "extra, duplicated or drilled pad ''",
+            "pad geometry differs at 1, 2"
+          ],
+          "deltas": {
+            "1": {
+              "actual": {
+                "at": [
+                  -0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            },
+            "2": {
+              "actual": {
+                "at": [
+                  0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            }
+          },
+          "numbered_pads": 2
+        },
+        "R46": {
+          "issues": [
+            "1 needs top copper, mask and paste",
+            "2 needs top copper, mask and paste",
+            "extra, duplicated or drilled pad ''",
+            "pad geometry differs at 1, 2"
+          ],
+          "deltas": {
+            "1": {
+              "actual": {
+                "at": [
+                  -0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            },
+            "2": {
+              "actual": {
+                "at": [
+                  0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            }
+          },
+          "numbered_pads": 2
+        },
+        "R48": {
+          "issues": [
+            "pad geometry differs at 1, 2"
+          ],
+          "deltas": {
+            "1": {
+              "actual": {
+                "at": [
+                  -0.241554,
+                  0.0
+                ],
+                "size": [
+                  0.303124,
+                  0.324002
+                ],
+                "shape": "rect",
+                "corner_ratio": 0.0
+              },
+              "center_offset_mm": 0.083446,
+              "size_error_mm": [
+                -0.046876,
+                -0.075998
+              ]
+            },
+            "2": {
+              "actual": {
+                "at": [
+                  0.241554,
+                  0.0
+                ],
+                "size": [
+                  0.303124,
+                  0.324002
+                ],
+                "shape": "rect",
+                "corner_ratio": 0.0
+              },
+              "center_offset_mm": 0.083446,
+              "size_error_mm": [
+                -0.046876,
+                -0.075998
+              ]
+            }
+          },
+          "numbered_pads": 2
+        },
+        "RC1": {
+          "issues": [
+            "1 needs top copper, mask and paste",
+            "2 needs top copper, mask and paste",
+            "extra, duplicated or drilled pad ''",
+            "pad geometry differs at 1, 2"
+          ],
+          "deltas": {
+            "1": {
+              "actual": {
+                "at": [
+                  -0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            },
+            "2": {
+              "actual": {
+                "at": [
+                  0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            }
+          },
+          "numbered_pads": 2
+        },
+        "RC3": {
+          "issues": [
+            "1 needs top copper, mask and paste",
+            "2 needs top copper, mask and paste",
+            "extra, duplicated or drilled pad ''",
+            "pad geometry differs at 1, 2"
+          ],
+          "deltas": {
+            "1": {
+              "actual": {
+                "at": [
+                  -0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            },
+            "2": {
+              "actual": {
+                "at": [
+                  0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            }
+          },
+          "numbered_pads": 2
+        },
+        "RD1": {
+          "issues": [
+            "1 needs top copper, mask and paste",
+            "2 needs top copper, mask and paste",
+            "extra, duplicated or drilled pad ''",
+            "pad geometry differs at 1, 2"
+          ],
+          "deltas": {
+            "1": {
+              "actual": {
+                "at": [
+                  -0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            },
+            "2": {
+              "actual": {
+                "at": [
+                  0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            }
+          },
+          "numbered_pads": 2
+        },
+        "RD2": {
+          "issues": [
+            "1 needs top copper, mask and paste",
+            "2 needs top copper, mask and paste",
+            "extra, duplicated or drilled pad ''",
+            "pad geometry differs at 1, 2"
+          ],
+          "deltas": {
+            "1": {
+              "actual": {
+                "at": [
+                  -0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            },
+            "2": {
+              "actual": {
+                "at": [
+                  0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            }
+          },
+          "numbered_pads": 2
+        },
+        "R19": {
+          "issues": [
+            "1 needs top copper, mask and paste",
+            "2 needs top copper, mask and paste",
+            "extra, duplicated or drilled pad ''",
+            "pad geometry differs at 1, 2"
+          ],
+          "deltas": {
+            "1": {
+              "actual": {
+                "at": [
+                  -0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            },
+            "2": {
+              "actual": {
+                "at": [
+                  0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            }
+          },
+          "numbered_pads": 2
+        },
+        "R20": {
+          "issues": [
+            "1 needs top copper, mask and paste",
+            "2 needs top copper, mask and paste",
+            "extra, duplicated or drilled pad ''",
+            "pad geometry differs at 1, 2"
+          ],
+          "deltas": {
+            "1": {
+              "actual": {
+                "at": [
+                  -0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            },
+            "2": {
+              "actual": {
+                "at": [
+                  0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            }
+          },
+          "numbered_pads": 2
+        },
+        "R23": {
+          "issues": [
+            "1 needs top copper, mask and paste",
+            "2 needs top copper, mask and paste",
+            "extra, duplicated or drilled pad ''",
+            "pad geometry differs at 1, 2"
+          ],
+          "deltas": {
+            "1": {
+              "actual": {
+                "at": [
+                  -0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            },
+            "2": {
+              "actual": {
+                "at": [
+                  0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            }
+          },
+          "numbered_pads": 2
+        },
+        "R38": {
+          "issues": [
+            "1 needs top copper, mask and paste",
+            "2 needs top copper, mask and paste",
+            "extra, duplicated or drilled pad ''",
+            "pad geometry differs at 1, 2"
+          ],
+          "deltas": {
+            "1": {
+              "actual": {
+                "at": [
+                  -0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            },
+            "2": {
+              "actual": {
+                "at": [
+                  0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            }
+          },
+          "numbered_pads": 2
+        },
+        "R39": {
+          "issues": [
+            "1 needs top copper, mask and paste",
+            "2 needs top copper, mask and paste",
+            "extra, duplicated or drilled pad ''",
+            "pad geometry differs at 1, 2"
+          ],
+          "deltas": {
+            "1": {
+              "actual": {
+                "at": [
+                  -0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            },
+            "2": {
+              "actual": {
+                "at": [
+                  0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            }
+          },
+          "numbered_pads": 2
+        },
+        "R5": {
+          "issues": [
+            "1 needs top copper, mask and paste",
+            "2 needs top copper, mask and paste",
+            "extra, duplicated or drilled pad ''",
+            "pad geometry differs at 1, 2"
+          ],
+          "deltas": {
+            "1": {
+              "actual": {
+                "at": [
+                  -0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            },
+            "2": {
+              "actual": {
+                "at": [
+                  0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            }
+          },
+          "numbered_pads": 2
+        },
+        "R6": {
+          "issues": [
+            "1 needs top copper, mask and paste",
+            "2 needs top copper, mask and paste",
+            "extra, duplicated or drilled pad ''",
+            "pad geometry differs at 1, 2"
+          ],
+          "deltas": {
+            "1": {
+              "actual": {
+                "at": [
+                  -0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            },
+            "2": {
+              "actual": {
+                "at": [
+                  0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            }
+          },
+          "numbered_pads": 2
+        },
+        "RC4": {
+          "issues": [
+            "1 needs top copper, mask and paste",
+            "2 needs top copper, mask and paste",
+            "extra, duplicated or drilled pad ''",
+            "pad geometry differs at 1, 2"
+          ],
+          "deltas": {
+            "1": {
+              "actual": {
+                "at": [
+                  -0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            },
+            "2": {
+              "actual": {
+                "at": [
+                  0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            }
+          },
+          "numbered_pads": 2
+        },
+        "RC5": {
+          "issues": [
+            "1 needs top copper, mask and paste",
+            "2 needs top copper, mask and paste",
+            "extra, duplicated or drilled pad ''",
+            "pad geometry differs at 1, 2"
+          ],
+          "deltas": {
+            "1": {
+              "actual": {
+                "at": [
+                  -0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            },
+            "2": {
+              "actual": {
+                "at": [
+                  0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            }
+          },
+          "numbered_pads": 2
+        },
+        "RH3": {
+          "issues": [
+            "1 needs top copper, mask and paste",
+            "2 needs top copper, mask and paste",
+            "extra, duplicated or drilled pad ''",
+            "pad geometry differs at 1, 2"
+          ],
+          "deltas": {
+            "1": {
+              "actual": {
+                "at": [
+                  -0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            },
+            "2": {
+              "actual": {
+                "at": [
+                  0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            }
+          },
+          "numbered_pads": 2
+        },
+        "RS7": {
+          "issues": [
+            "1 needs top copper, mask and paste",
+            "2 needs top copper, mask and paste",
+            "extra, duplicated or drilled pad ''",
+            "pad geometry differs at 1, 2"
+          ],
+          "deltas": {
+            "1": {
+              "actual": {
+                "at": [
+                  -0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            },
+            "2": {
+              "actual": {
+                "at": [
+                  0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            }
+          },
+          "numbered_pads": 2
+        },
+        "RS9": {
+          "issues": [
+            "1 needs top copper, mask and paste",
+            "2 needs top copper, mask and paste",
+            "extra, duplicated or drilled pad ''",
+            "pad geometry differs at 1, 2"
+          ],
+          "deltas": {
+            "1": {
+              "actual": {
+                "at": [
+                  -0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            },
+            "2": {
+              "actual": {
+                "at": [
+                  0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            }
+          },
+          "numbered_pads": 2
+        },
+        "RW1": {
+          "issues": [
+            "1 needs top copper, mask and paste",
+            "2 needs top copper, mask and paste",
+            "extra, duplicated or drilled pad ''",
+            "pad geometry differs at 1, 2"
+          ],
+          "deltas": {
+            "1": {
+              "actual": {
+                "at": [
+                  -0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            },
+            "2": {
+              "actual": {
+                "at": [
+                  0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            }
+          },
+          "numbered_pads": 2
+        },
+        "RW2": {
+          "issues": [
+            "1 needs top copper, mask and paste",
+            "2 needs top copper, mask and paste",
+            "extra, duplicated or drilled pad ''",
+            "pad geometry differs at 1, 2"
+          ],
+          "deltas": {
+            "1": {
+              "actual": {
+                "at": [
+                  -0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            },
+            "2": {
+              "actual": {
+                "at": [
+                  0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            }
+          },
+          "numbered_pads": 2
+        },
+        "RW3": {
+          "issues": [
+            "1 needs top copper, mask and paste",
+            "2 needs top copper, mask and paste",
+            "extra, duplicated or drilled pad ''",
+            "pad geometry differs at 1, 2"
+          ],
+          "deltas": {
+            "1": {
+              "actual": {
+                "at": [
+                  -0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            },
+            "2": {
+              "actual": {
+                "at": [
+                  0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            }
+          },
+          "numbered_pads": 2
+        },
+        "RW4": {
+          "issues": [
+            "1 needs top copper, mask and paste",
+            "2 needs top copper, mask and paste",
+            "extra, duplicated or drilled pad ''",
+            "pad geometry differs at 1, 2"
+          ],
+          "deltas": {
+            "1": {
+              "actual": {
+                "at": [
+                  -0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            },
+            "2": {
+              "actual": {
+                "at": [
+                  0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            }
+          },
+          "numbered_pads": 2
+        },
+        "RW5": {
+          "issues": [
+            "1 needs top copper, mask and paste",
+            "2 needs top copper, mask and paste",
+            "extra, duplicated or drilled pad ''",
+            "pad geometry differs at 1, 2"
+          ],
+          "deltas": {
+            "1": {
+              "actual": {
+                "at": [
+                  -0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            },
+            "2": {
+              "actual": {
+                "at": [
+                  0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            }
+          },
+          "numbered_pads": 2
+        },
+        "RW6": {
+          "issues": [
+            "1 needs top copper, mask and paste",
+            "2 needs top copper, mask and paste",
+            "extra, duplicated or drilled pad ''",
+            "pad geometry differs at 1, 2"
+          ],
+          "deltas": {
+            "1": {
+              "actual": {
+                "at": [
+                  -0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            },
+            "2": {
+              "actual": {
+                "at": [
+                  0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            }
+          },
+          "numbered_pads": 2
+        },
+        "RW9": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "R33": {
+          "issues": [
+            "1 needs top copper, mask and paste",
+            "2 needs top copper, mask and paste",
+            "extra, duplicated or drilled pad ''",
+            "pad geometry differs at 1, 2"
+          ],
+          "deltas": {
+            "1": {
+              "actual": {
+                "at": [
+                  -0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            },
+            "2": {
+              "actual": {
+                "at": [
+                  0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            }
+          },
+          "numbered_pads": 2
+        },
+        "RS4": {
+          "issues": [
+            "1 needs top copper, mask and paste",
+            "2 needs top copper, mask and paste",
+            "extra, duplicated or drilled pad ''",
+            "pad geometry differs at 1, 2"
+          ],
+          "deltas": {
+            "1": {
+              "actual": {
+                "at": [
+                  -0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            },
+            "2": {
+              "actual": {
+                "at": [
+                  0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            }
+          },
+          "numbered_pads": 2
+        },
+        "R10": {
+          "issues": [
+            "1 needs top copper, mask and paste",
+            "2 needs top copper, mask and paste",
+            "extra, duplicated or drilled pad ''",
+            "pad geometry differs at 1, 2"
+          ],
+          "deltas": {
+            "1": {
+              "actual": {
+                "at": [
+                  -0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            },
+            "2": {
+              "actual": {
+                "at": [
+                  0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            }
+          },
+          "numbered_pads": 2
+        },
+        "R18": {
+          "issues": [
+            "1 needs top copper, mask and paste",
+            "2 needs top copper, mask and paste",
+            "extra, duplicated or drilled pad ''",
+            "pad geometry differs at 1, 2"
+          ],
+          "deltas": {
+            "1": {
+              "actual": {
+                "at": [
+                  -0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            },
+            "2": {
+              "actual": {
+                "at": [
+                  0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            }
+          },
+          "numbered_pads": 2
+        },
+        "RD6": {
+          "issues": [
+            "1 needs top copper, mask and paste",
+            "2 needs top copper, mask and paste",
+            "extra, duplicated or drilled pad ''",
+            "pad geometry differs at 1, 2"
+          ],
+          "deltas": {
+            "1": {
+              "actual": {
+                "at": [
+                  -0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            },
+            "2": {
+              "actual": {
+                "at": [
+                  0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            }
+          },
+          "numbered_pads": 2
+        },
+        "RW8": {
+          "issues": [
+            "1 needs top copper, mask and paste",
+            "2 needs top copper, mask and paste",
+            "extra, duplicated or drilled pad ''",
+            "pad geometry differs at 1, 2"
+          ],
+          "deltas": {
+            "1": {
+              "actual": {
+                "at": [
+                  -0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            },
+            "2": {
+              "actual": {
+                "at": [
+                  0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            }
+          },
+          "numbered_pads": 2
+        },
+        "R42": {
+          "issues": [
+            "1 needs top copper, mask and paste",
+            "2 needs top copper, mask and paste",
+            "extra, duplicated or drilled pad ''",
+            "pad geometry differs at 1, 2"
+          ],
+          "deltas": {
+            "1": {
+              "actual": {
+                "at": [
+                  -0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            },
+            "2": {
+              "actual": {
+                "at": [
+                  0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            }
+          },
+          "numbered_pads": 2
+        },
+        "RP4": {
+          "issues": [
+            "1 needs top copper, mask and paste",
+            "2 needs top copper, mask and paste",
+            "extra, duplicated or drilled pad ''",
+            "pad geometry differs at 1, 2"
+          ],
+          "deltas": {
+            "1": {
+              "actual": {
+                "at": [
+                  -0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            },
+            "2": {
+              "actual": {
+                "at": [
+                  0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            }
+          },
+          "numbered_pads": 2
+        },
+        "RP3": {
+          "issues": [
+            "pad geometry differs at 1, 2"
+          ],
+          "deltas": {
+            "1": {
+              "actual": {
+                "at": [
+                  -0.241554,
+                  0.0
+                ],
+                "size": [
+                  0.303124,
+                  0.324002
+                ],
+                "shape": "rect",
+                "corner_ratio": 0.0
+              },
+              "center_offset_mm": 0.083446,
+              "size_error_mm": [
+                -0.046876,
+                -0.075998
+              ]
+            },
+            "2": {
+              "actual": {
+                "at": [
+                  0.241554,
+                  0.0
+                ],
+                "size": [
+                  0.303124,
+                  0.324002
+                ],
+                "shape": "rect",
+                "corner_ratio": 0.0
+              },
+              "center_offset_mm": 0.083446,
+              "size_error_mm": [
+                -0.046876,
+                -0.075998
+              ]
+            }
+          },
+          "numbered_pads": 2
+        },
+        "R49": {
+          "issues": [
+            "1 needs top copper, mask and paste",
+            "2 needs top copper, mask and paste",
+            "extra, duplicated or drilled pad ''",
+            "pad geometry differs at 1, 2"
+          ],
+          "deltas": {
+            "1": {
+              "actual": {
+                "at": [
+                  -0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            },
+            "2": {
+              "actual": {
+                "at": [
+                  0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            }
+          },
+          "numbered_pads": 2
+        },
+        "RP5": {
+          "issues": [
+            "1 needs top copper, mask and paste",
+            "2 needs top copper, mask and paste",
+            "extra, duplicated or drilled pad ''",
+            "pad geometry differs at 1, 2"
+          ],
+          "deltas": {
+            "1": {
+              "actual": {
+                "at": [
+                  -0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            },
+            "2": {
+              "actual": {
+                "at": [
+                  0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            }
+          },
+          "numbered_pads": 2
+        },
+        "RP7": {
+          "issues": [
+            "1 needs top copper, mask and paste",
+            "2 needs top copper, mask and paste",
+            "extra, duplicated or drilled pad ''",
+            "pad geometry differs at 1, 2"
+          ],
+          "deltas": {
+            "1": {
+              "actual": {
+                "at": [
+                  -0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            },
+            "2": {
+              "actual": {
+                "at": [
+                  0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            }
+          },
+          "numbered_pads": 2
+        },
+        "RD3": {
+          "issues": [
+            "1 needs top copper, mask and paste",
+            "2 needs top copper, mask and paste",
+            "extra, duplicated or drilled pad ''",
+            "pad geometry differs at 1, 2"
+          ],
+          "deltas": {
+            "1": {
+              "actual": {
+                "at": [
+                  -0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            },
+            "2": {
+              "actual": {
+                "at": [
+                  0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            }
+          },
+          "numbered_pads": 2
+        },
+        "RD4": {
+          "issues": [
+            "1 needs top copper, mask and paste",
+            "2 needs top copper, mask and paste",
+            "extra, duplicated or drilled pad ''",
+            "pad geometry differs at 1, 2"
+          ],
+          "deltas": {
+            "1": {
+              "actual": {
+                "at": [
+                  -0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            },
+            "2": {
+              "actual": {
+                "at": [
+                  0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            }
+          },
+          "numbered_pads": 2
+        },
+        "RD5": {
+          "issues": [
+            "1 needs top copper, mask and paste",
+            "2 needs top copper, mask and paste",
+            "extra, duplicated or drilled pad ''",
+            "pad geometry differs at 1, 2"
+          ],
+          "deltas": {
+            "1": {
+              "actual": {
+                "at": [
+                  -0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            },
+            "2": {
+              "actual": {
+                "at": [
+                  0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            }
+          },
+          "numbered_pads": 2
+        },
+        "RH7": {
+          "issues": [
+            "1 needs top copper, mask and paste",
+            "2 needs top copper, mask and paste",
+            "extra, duplicated or drilled pad ''",
+            "pad geometry differs at 1, 2"
+          ],
+          "deltas": {
+            "1": {
+              "actual": {
+                "at": [
+                  -0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            },
+            "2": {
+              "actual": {
+                "at": [
+                  0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            }
+          },
+          "numbered_pads": 2
+        },
+        "RW10": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "R4": {
+          "issues": [
+            "1 needs top copper, mask and paste",
+            "2 needs top copper, mask and paste",
+            "extra, duplicated or drilled pad ''",
+            "pad geometry differs at 1, 2"
+          ],
+          "deltas": {
+            "1": {
+              "actual": {
+                "at": [
+                  -0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            },
+            "2": {
+              "actual": {
+                "at": [
+                  0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            }
+          },
+          "numbered_pads": 2
+        },
+        "RP1": {
+          "issues": [
+            "1 needs top copper, mask and paste",
+            "2 needs top copper, mask and paste",
+            "extra, duplicated or drilled pad ''",
+            "pad geometry differs at 1, 2"
+          ],
+          "deltas": {
+            "1": {
+              "actual": {
+                "at": [
+                  -0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            },
+            "2": {
+              "actual": {
+                "at": [
+                  0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            }
+          },
+          "numbered_pads": 2
+        },
+        "RP2": {
+          "issues": [
+            "1 needs top copper, mask and paste",
+            "2 needs top copper, mask and paste",
+            "extra, duplicated or drilled pad ''",
+            "pad geometry differs at 1, 2"
+          ],
+          "deltas": {
+            "1": {
+              "actual": {
+                "at": [
+                  -0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            },
+            "2": {
+              "actual": {
+                "at": [
+                  0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            }
+          },
+          "numbered_pads": 2
+        },
+        "RS8": {
+          "issues": [
+            "1 needs top copper, mask and paste",
+            "2 needs top copper, mask and paste",
+            "extra, duplicated or drilled pad ''",
+            "pad geometry differs at 1, 2"
+          ],
+          "deltas": {
+            "1": {
+              "actual": {
+                "at": [
+                  -0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            },
+            "2": {
+              "actual": {
+                "at": [
+                  0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            }
+          },
+          "numbered_pads": 2
+        },
+        "R45": {
+          "issues": [
+            "1 needs top copper, mask and paste",
+            "2 needs top copper, mask and paste",
+            "extra, duplicated or drilled pad ''",
+            "pad geometry differs at 1, 2"
+          ],
+          "deltas": {
+            "1": {
+              "actual": {
+                "at": [
+                  -0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            },
+            "2": {
+              "actual": {
+                "at": [
+                  0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            }
+          },
+          "numbered_pads": 2
+        },
+        "RH12": {
+          "issues": [
+            "1 needs top copper, mask and paste",
+            "2 needs top copper, mask and paste",
+            "extra, duplicated or drilled pad ''",
+            "pad geometry differs at 1, 2"
+          ],
+          "deltas": {
+            "1": {
+              "actual": {
+                "at": [
+                  -0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            },
+            "2": {
+              "actual": {
+                "at": [
+                  0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            }
+          },
+          "numbered_pads": 2
+        },
+        "RH15": {
+          "issues": [
+            "1 needs top copper, mask and paste",
+            "2 needs top copper, mask and paste",
+            "extra, duplicated or drilled pad ''",
+            "pad geometry differs at 1, 2"
+          ],
+          "deltas": {
+            "1": {
+              "actual": {
+                "at": [
+                  -0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            },
+            "2": {
+              "actual": {
+                "at": [
+                  0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            }
+          },
+          "numbered_pads": 2
+        },
+        "RS3": {
+          "issues": [
+            "1 needs top copper, mask and paste",
+            "2 needs top copper, mask and paste",
+            "extra, duplicated or drilled pad ''",
+            "pad geometry differs at 1, 2"
+          ],
+          "deltas": {
+            "1": {
+              "actual": {
+                "at": [
+                  -0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            },
+            "2": {
+              "actual": {
+                "at": [
+                  0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            }
+          },
+          "numbered_pads": 2
+        },
+        "R8": {
+          "issues": [
+            "1 needs top copper, mask and paste",
+            "2 needs top copper, mask and paste",
+            "extra, duplicated or drilled pad ''",
+            "pad geometry differs at 1, 2"
+          ],
+          "deltas": {
+            "1": {
+              "actual": {
+                "at": [
+                  -0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            },
+            "2": {
+              "actual": {
+                "at": [
+                  0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            }
+          },
+          "numbered_pads": 2
+        },
+        "R9": {
+          "issues": [
+            "1 needs top copper, mask and paste",
+            "2 needs top copper, mask and paste",
+            "extra, duplicated or drilled pad ''",
+            "pad geometry differs at 1, 2"
+          ],
+          "deltas": {
+            "1": {
+              "actual": {
+                "at": [
+                  -0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            },
+            "2": {
+              "actual": {
+                "at": [
+                  0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            }
+          },
+          "numbered_pads": 2
+        },
+        "R47": {
+          "issues": [
+            "pad geometry differs at 1, 2"
+          ],
+          "deltas": {
+            "1": {
+              "actual": {
+                "at": [
+                  -0.241554,
+                  0.0
+                ],
+                "size": [
+                  0.303124,
+                  0.324002
+                ],
+                "shape": "rect",
+                "corner_ratio": 0.0
+              },
+              "center_offset_mm": 0.083446,
+              "size_error_mm": [
+                -0.046876,
+                -0.075998
+              ]
+            },
+            "2": {
+              "actual": {
+                "at": [
+                  0.241554,
+                  0.0
+                ],
+                "size": [
+                  0.303124,
+                  0.324002
+                ],
+                "shape": "rect",
+                "corner_ratio": 0.0
+              },
+              "center_offset_mm": 0.083446,
+              "size_error_mm": [
+                -0.046876,
+                -0.075998
+              ]
+            }
+          },
+          "numbered_pads": 2
+        },
+        "RE1": {
+          "issues": [
+            "pad geometry differs at 1, 2"
+          ],
+          "deltas": {
+            "1": {
+              "actual": {
+                "at": [
+                  -0.241554,
+                  0.0
+                ],
+                "size": [
+                  0.303124,
+                  0.324002
+                ],
+                "shape": "rect",
+                "corner_ratio": 0.0
+              },
+              "center_offset_mm": 0.083446,
+              "size_error_mm": [
+                -0.046876,
+                -0.075998
+              ]
+            },
+            "2": {
+              "actual": {
+                "at": [
+                  0.241554,
+                  0.0
+                ],
+                "size": [
+                  0.303124,
+                  0.324002
+                ],
+                "shape": "rect",
+                "corner_ratio": 0.0
+              },
+              "center_offset_mm": 0.083446,
+              "size_error_mm": [
+                -0.046876,
+                -0.075998
+              ]
+            }
+          },
+          "numbered_pads": 2
+        },
+        "R7": {
+          "issues": [
+            "1 needs top copper, mask and paste",
+            "2 needs top copper, mask and paste",
+            "extra, duplicated or drilled pad ''",
+            "pad geometry differs at 1, 2"
+          ],
+          "deltas": {
+            "1": {
+              "actual": {
+                "at": [
+                  -0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            },
+            "2": {
+              "actual": {
+                "at": [
+                  0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            }
+          },
+          "numbered_pads": 2
+        },
+        "RH13": {
+          "issues": [
+            "1 needs top copper, mask and paste",
+            "2 needs top copper, mask and paste",
+            "extra, duplicated or drilled pad ''",
+            "pad geometry differs at 1, 2"
+          ],
+          "deltas": {
+            "1": {
+              "actual": {
+                "at": [
+                  -0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            },
+            "2": {
+              "actual": {
+                "at": [
+                  0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            }
+          },
+          "numbered_pads": 2
+        },
+        "RH14": {
+          "issues": [
+            "1 needs top copper, mask and paste",
+            "2 needs top copper, mask and paste",
+            "extra, duplicated or drilled pad ''",
+            "pad geometry differs at 1, 2"
+          ],
+          "deltas": {
+            "1": {
+              "actual": {
+                "at": [
+                  -0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            },
+            "2": {
+              "actual": {
+                "at": [
+                  0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            }
+          },
+          "numbered_pads": 2
+        },
+        "RH2": {
+          "issues": [
+            "1 needs top copper, mask and paste",
+            "2 needs top copper, mask and paste",
+            "extra, duplicated or drilled pad ''",
+            "pad geometry differs at 1, 2"
+          ],
+          "deltas": {
+            "1": {
+              "actual": {
+                "at": [
+                  -0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            },
+            "2": {
+              "actual": {
+                "at": [
+                  0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            }
+          },
+          "numbered_pads": 2
+        },
+        "RH4": {
+          "issues": [
+            "1 needs top copper, mask and paste",
+            "2 needs top copper, mask and paste",
+            "extra, duplicated or drilled pad ''",
+            "pad geometry differs at 1, 2"
+          ],
+          "deltas": {
+            "1": {
+              "actual": {
+                "at": [
+                  -0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            },
+            "2": {
+              "actual": {
+                "at": [
+                  0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            }
+          },
+          "numbered_pads": 2
+        },
+        "RS2": {
+          "issues": [
+            "1 needs top copper, mask and paste",
+            "2 needs top copper, mask and paste",
+            "extra, duplicated or drilled pad ''",
+            "pad geometry differs at 1, 2"
+          ],
+          "deltas": {
+            "1": {
+              "actual": {
+                "at": [
+                  -0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            },
+            "2": {
+              "actual": {
+                "at": [
+                  0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            }
+          },
+          "numbered_pads": 2
+        },
+        "R41": {
+          "issues": [
+            "1 needs top copper, mask and paste",
+            "2 needs top copper, mask and paste",
+            "extra, duplicated or drilled pad ''",
+            "pad geometry differs at 1, 2"
+          ],
+          "deltas": {
+            "1": {
+              "actual": {
+                "at": [
+                  -0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            },
+            "2": {
+              "actual": {
+                "at": [
+                  0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            }
+          },
+          "numbered_pads": 2
+        },
+        "RP6": {
+          "issues": [
+            "1 needs top copper, mask and paste",
+            "2 needs top copper, mask and paste",
+            "extra, duplicated or drilled pad ''",
+            "pad geometry differs at 1, 2"
+          ],
+          "deltas": {
+            "1": {
+              "actual": {
+                "at": [
+                  -0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            },
+            "2": {
+              "actual": {
+                "at": [
+                  0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            }
+          },
+          "numbered_pads": 2
+        },
+        "RH6": {
+          "issues": [
+            "1 needs top copper, mask and paste",
+            "2 needs top copper, mask and paste",
+            "extra, duplicated or drilled pad ''",
+            "pad geometry differs at 1, 2"
+          ],
+          "deltas": {
+            "1": {
+              "actual": {
+                "at": [
+                  -0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            },
+            "2": {
+              "actual": {
+                "at": [
+                  0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            }
+          },
+          "numbered_pads": 2
+        },
+        "RS1": {
+          "issues": [
+            "1 needs top copper, mask and paste",
+            "2 needs top copper, mask and paste",
+            "extra, duplicated or drilled pad ''",
+            "pad geometry differs at 1, 2"
+          ],
+          "deltas": {
+            "1": {
+              "actual": {
+                "at": [
+                  -0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            },
+            "2": {
+              "actual": {
+                "at": [
+                  0.32,
+                  0.0
+                ],
+                "size": [
+                  0.46,
+                  0.4
+                ],
+                "shape": "roundrect",
+                "corner_ratio": 0.25
+              },
+              "center_offset_mm": 0.005,
+              "size_error_mm": [
+                0.11,
+                0.0
+              ]
+            }
+          },
+          "numbered_pads": 2
+        }
+      }
+    },
+    "Chilisin HEI252012A": {
+      "source": "Chilisin HEI p27, recommended land gap 1.2, span 2.8, width 2.3 mm",
+      "sha256": "28af44397025b2bcd05e878c23eab0933c32f6ac932d79d5d4289196395717ae",
+      "basis": "recommendation",
+      "parts": {
+        "L2": {
+          "issues": [
+            "pad geometry differs at 1, 2"
+          ],
+          "deltas": {
+            "1": {
+              "actual": {
+                "at": [
+                  -1.17,
+                  0.0
+                ],
+                "size": [
+                  1.635,
+                  2.16
+                ],
+                "shape": "rect",
+                "corner_ratio": 0.0
+              },
+              "center_offset_mm": 0.17,
+              "size_error_mm": [
+                0.835,
+                -0.14
+              ]
+            },
+            "2": {
+              "actual": {
+                "at": [
+                  1.17,
+                  0.0
+                ],
+                "size": [
+                  1.635,
+                  2.16
+                ],
+                "shape": "rect",
+                "corner_ratio": 0.0
+              },
+              "center_offset_mm": 0.17,
+              "size_error_mm": [
+                0.835,
+                -0.14
+              ]
+            }
+          },
+          "numbered_pads": 2
+        }
+      }
+    },
+    "Silergy SY8089AAC": {
+      "source": "Silergy SY8089/A Rev 0.9A p9, SOT23-5",
+      "sha256": "9865cb2aa2ee42cf0a78a64047c6a998f528b217e4fbf830b0a2aba523a49ccc",
+      "basis": "recommendation",
+      "parts": {
+        "U3": {
+          "issues": [
+            "pad geometry differs at 1, 2, 3, 4, 5"
+          ],
+          "deltas": {
+            "1": {
+              "actual": {
+                "at": [
+                  -0.95,
+                  1.1
+                ],
+                "size": [
+                  0.6,
+                  1.0
+                ],
+                "shape": "rect",
+                "corner_ratio": 0.0
+              },
+              "center_offset_mm": 0.1,
+              "size_error_mm": [
+                0.05,
+                0.2
+              ]
+            },
+            "2": {
+              "actual": {
+                "at": [
+                  0.0,
+                  1.1
+                ],
+                "size": [
+                  0.6,
+                  1.0
+                ],
+                "shape": "rect",
+                "corner_ratio": 0.0
+              },
+              "center_offset_mm": 0.1,
+              "size_error_mm": [
+                0.05,
+                0.2
+              ]
+            },
+            "3": {
+              "actual": {
+                "at": [
+                  0.95,
+                  1.1
+                ],
+                "size": [
+                  0.6,
+                  1.0
+                ],
+                "shape": "rect",
+                "corner_ratio": 0.0
+              },
+              "center_offset_mm": 0.1,
+              "size_error_mm": [
+                0.05,
+                0.2
+              ]
+            },
+            "4": {
+              "actual": {
+                "at": [
+                  0.95,
+                  -1.1
+                ],
+                "size": [
+                  0.6,
+                  1.0
+                ],
+                "shape": "rect",
+                "corner_ratio": 0.0
+              },
+              "center_offset_mm": 0.1,
+              "size_error_mm": [
+                0.05,
+                0.2
+              ]
+            },
+            "5": {
+              "actual": {
+                "at": [
+                  -0.95,
+                  -1.1
+                ],
+                "size": [
+                  0.6,
+                  1.0
+                ],
+                "shape": "rect",
+                "corner_ratio": 0.0
+              },
+              "center_offset_mm": 0.1,
+              "size_error_mm": [
+                0.05,
+                0.2
+              ]
+            }
+          },
+          "numbered_pads": 5
+        }
+      }
+    },
+    "SCTF 1CKM": {
+      "source": "SCTF 1CKM drawing p3, pin 1 bottom left in top view",
+      "sha256": "8e3d4e019e49cb8fd3e63a121de8b00b285e6afdd9afe4bdca14661bc60e44f8",
+      "basis": "recommendation",
+      "parts": {
+        "Y3": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 4
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,562 @@
+{
+  "board_sha256": "afb8a4f15834c612a4e6e0f523aade4efa85f24e3ac0ddd1a6bee442430d4d52",
+  "saved": {
+    "opens": 0,
+    "orphaned": [],
+    "track_via_count": 4913,
+    "components": 232,
+    "connected_sha256": "13fc71f43cce3ffaf9a2236f1a530a933fa83e093548a7342e295a107acc93f3",
+    "polygons": [
+      {
+        "uid": "9aff111f-8145-4b44-87ac-ec4a5539e595",
+        "net": "/Dual USB-C Power{slash}Data, Status LEDs & CYW43438 Wi-Fi{slash}BT/TYPEC1_VBUS",
+        "layer": "B.Cu",
+        "contours": 1,
+        "islands": 0,
+        "hash": "aa707f405ecb005afec62be912cb08ffe0fed24957524c3a53b60b610030e8b4",
+        "removal": 0,
+        "connected": 1
+      },
+      {
+        "uid": "b831e5b8-79d5-4c1d-8616-d9df7d6ed002",
+        "net": "+5V",
+        "layer": "B.Cu",
+        "contours": 2,
+        "islands": 0,
+        "hash": "e09af270ef553b550d0d0e0fd23f98f3400a15744e2a0f94d809f916ec9d050b",
+        "removal": 0,
+        "connected": 2
+      },
+      {
+        "uid": "0faf4471-526e-45b6-8273-16f7f62dfc66",
+        "net": "GND",
+        "layer": "In1.Cu",
+        "contours": 3,
+        "islands": 0,
+        "hash": "f1f1e01d10e796175fe86bd7b8c49b7e784567231c2697ee2ca2499fd4a049b6",
+        "removal": 0,
+        "connected": 3
+      },
+      {
+        "uid": "07e0102d-22ea-4479-91f1-697e6b70276e",
+        "net": "/Dual USB-C Power{slash}Data, Status LEDs & CYW43438 Wi-Fi{slash}BT/USB1_VBUS",
+        "layer": "In2.Cu",
+        "contours": 2,
+        "islands": 0,
+        "hash": "73147d7185511a086df1df4bdf7534b70d44f0592a5dddedb79d9297ec5e7159",
+        "removal": 0,
+        "connected": 2
+      },
+      {
+        "uid": "2768a007-3f30-49eb-9f89-3cb9de043c07",
+        "net": "/Dual USB-C Power{slash}Data, Status LEDs & CYW43438 Wi-Fi{slash}BT/USB1_VBUS",
+        "layer": "In2.Cu",
+        "contours": 1,
+        "islands": 0,
+        "hash": "51fd927097afc73d89f9835d2dc1f86dffa09afbf330ad9fa65597d4121e7370",
+        "removal": 0,
+        "connected": 1
+      },
+      {
+        "uid": "bc4b5c98-8424-445e-be37-e724441c4a1c",
+        "net": "/Dual USB-C Power{slash}Data, Status LEDs & CYW43438 Wi-Fi{slash}BT/USB1_VBUS",
+        "layer": "In2.Cu",
+        "contours": 1,
+        "islands": 0,
+        "hash": "9298110fe514bb7d25913ee622872e87f47cdf03efdfadf69fd3f43ad1101baf",
+        "removal": 0,
+        "connected": 1
+      },
+      {
+        "uid": "e5aa5b4a-9076-4d8e-bb9b-d375bf76e3ee",
+        "net": "/Dual USB-C Power{slash}Data, Status LEDs & CYW43438 Wi-Fi{slash}BT/USB1_VBUS",
+        "layer": "In2.Cu",
+        "contours": 2,
+        "islands": 0,
+        "hash": "969fe091e64863557b3981186a669a140fe7266bc1c4fb30dab7ba01c6ee9d84",
+        "removal": 0,
+        "connected": 2
+      },
+      {
+        "uid": "0a1a7178-8747-4689-b006-f9220186860b",
+        "net": "+5V",
+        "layer": "In3.Cu",
+        "contours": 1,
+        "islands": 0,
+        "hash": "0f56f0274e19faf7b700fc80f59c86b65804a95eed6bb342bfaf24f938ac527a",
+        "removal": 0,
+        "connected": 1
+      },
+      {
+        "uid": "408c90a9-d5c6-4426-a254-5c8d785fcb35",
+        "net": "/Dual USB-C Power{slash}Data, Status LEDs & CYW43438 Wi-Fi{slash}BT/USB1_VBUS",
+        "layer": "In3.Cu",
+        "contours": 1,
+        "islands": 0,
+        "hash": "20a75cff3ceb0b0ee205df4032630aa0950411ccf28ff3d02222bb02fad2db60",
+        "removal": 0,
+        "connected": 1
+      },
+      {
+        "uid": "5ebb0cf1-4c1d-4ff9-8041-076023738285",
+        "net": "+3V3",
+        "layer": "In3.Cu",
+        "contours": 1,
+        "islands": 0,
+        "hash": "d693da35ac2a3a38a7d363559c5849baec6e5a608410d2dd32fe3d7276892771",
+        "removal": 0,
+        "connected": 1
+      },
+      {
+        "uid": "64b25403-1f22-4a35-811d-f9efcf33978c",
+        "net": "+3V3",
+        "layer": "In3.Cu",
+        "contours": 1,
+        "islands": 0,
+        "hash": "53e6ca270940dbcbac2d7e8113407752192f22d980468abfdaa39be4159c8a0b",
+        "removal": 0,
+        "connected": 1
+      },
+      {
+        "uid": "6d6417cc-5a13-44ec-8a7f-924e8e410204",
+        "net": "+3V3",
+        "layer": "In3.Cu",
+        "contours": 3,
+        "islands": 0,
+        "hash": "a520fa609370ada89f5db7f613e097cb71716199cde26de75f139d1517ded86c",
+        "removal": 0,
+        "connected": 3
+      },
+      {
+        "uid": "7041b3d0-0044-481d-981d-ca723034fce9",
+        "net": "+5V",
+        "layer": "In3.Cu",
+        "contours": 1,
+        "islands": 0,
+        "hash": "57cc54bc1b249f4e3c71239ab47bca57620ff110580403d4320da0238b45c531",
+        "removal": 0,
+        "connected": 1
+      },
+      {
+        "uid": "78261ea9-09c6-4491-a665-af39f6207b00",
+        "net": "/Dual USB-C Power{slash}Data, Status LEDs & CYW43438 Wi-Fi{slash}BT/USB1_VBUS",
+        "layer": "In3.Cu",
+        "contours": 1,
+        "islands": 0,
+        "hash": "b9c24a63eee754ab9313e0cdb8b00ac3f7c6e08771fcd5428dff4fd8b1b0fc26",
+        "removal": 0,
+        "connected": 1
+      },
+      {
+        "uid": "8d3b4e1b-7b36-4db6-969e-e454abd4712a",
+        "net": "/Dual USB-C Power{slash}Data, Status LEDs & CYW43438 Wi-Fi{slash}BT/USB1_VBUS",
+        "layer": "In3.Cu",
+        "contours": 1,
+        "islands": 0,
+        "hash": "e8d8cb3443ff400d283524cad2442af963be9b240a918049ef12e15be4454358",
+        "removal": 0,
+        "connected": 1
+      },
+      {
+        "uid": "b3fac4cd-f7cc-45d7-b1fe-474390dd57b4",
+        "net": "+3V3",
+        "layer": "In3.Cu",
+        "contours": 1,
+        "islands": 0,
+        "hash": "bc3bd2737d3c4141d41b4fa2b7842758f39bdb3d8ac2ea55dc759c6bdfb837a9",
+        "removal": 0,
+        "connected": 1
+      },
+      {
+        "uid": "d82a1cc4-040d-4bcf-bcb3-59fdfb677b98",
+        "net": "+3V3",
+        "layer": "In3.Cu",
+        "contours": 1,
+        "islands": 0,
+        "hash": "06a52ef7c23a856f289c6d8a9a55e819ed134f6ce5aa1d4841d532f7addc38a1",
+        "removal": 0,
+        "connected": 1
+      },
+      {
+        "uid": "e90faf46-3ef2-493a-82eb-9fef34ee3e4d",
+        "net": "/Dual USB-C Power{slash}Data, Status LEDs & CYW43438 Wi-Fi{slash}BT/USB1_VBUS",
+        "layer": "In3.Cu",
+        "contours": 1,
+        "islands": 0,
+        "hash": "44cf2ba33baf46ef71f6d55198f8e82800b76706b640ee7de2ca011740e3bfd4",
+        "removal": 0,
+        "connected": 1
+      },
+      {
+        "uid": "e0dfaecb-12a5-4e58-87fc-437889acae4c",
+        "net": "GND",
+        "layer": "In4.Cu",
+        "contours": 1,
+        "islands": 0,
+        "hash": "5a53fa856b3accc0a5c67d24b2ccf51d9e181b29d29be922c7fbc9d9d229c6c6",
+        "removal": 0,
+        "connected": 1
+      },
+      {
+        "uid": "34d196f2-7d20-4ae6-96ea-73a8cd887015",
+        "net": "/Dual USB-C Power{slash}Data, Status LEDs & CYW43438 Wi-Fi{slash}BT/TYPEC1_VBUS",
+        "layer": "In5.Cu",
+        "contours": 1,
+        "islands": 0,
+        "hash": "f21489eec263f673f9b212f2d7003dbb0aebd1d3ae004c19e276bc93809be61a",
+        "removal": 0,
+        "connected": 1
+      },
+      {
+        "uid": "360d92e8-9ae7-4958-bc50-89728d456c16",
+        "net": "+0V9_VDD_CPU",
+        "layer": "In5.Cu",
+        "contours": 1,
+        "islands": 0,
+        "hash": "423319912dd1c0fa44722c7cdd6fc5e11c47b2c10038c478a5fd0c5d2dc385af",
+        "removal": 0,
+        "connected": 1
+      },
+      {
+        "uid": "6d4b60a3-99b7-425d-a7a0-4b2582826616",
+        "net": "+1V1_VCC_DRAM",
+        "layer": "In5.Cu",
+        "contours": 1,
+        "islands": 0,
+        "hash": "2759afce6565b63c782ba96c740fb003fde2ad8cf71a42e0cab745c4843e1405",
+        "removal": 0,
+        "connected": 1
+      },
+      {
+        "uid": "b42349a7-8d7e-4903-a2ec-b2da5c407d14",
+        "net": "+0V9_VDD_SYS",
+        "layer": "In5.Cu",
+        "contours": 1,
+        "islands": 0,
+        "hash": "83d931c11a3aa5c5270ccbda174fec233422a9c3ed019e0343dc8b0c7e37693b",
+        "removal": 0,
+        "connected": 1
+      },
+      {
+        "uid": "ca8d14cb-8210-4f1b-b393-98f12e1ac38f",
+        "net": "GND",
+        "layer": "In5.Cu",
+        "contours": 1,
+        "islands": 0,
+        "hash": "9f9f4b4eac2a73b41d6818bf3f2903fedb67192bf825a522bc0ba5748915694c",
+        "removal": 0,
+        "connected": 1
+      },
+      {
+        "uid": "da872229-3bf9-4428-94ab-f9ed2fc3e18e",
+        "net": "GND",
+        "layer": "In5.Cu",
+        "contours": 1,
+        "islands": 0,
+        "hash": "5c0a5e39c877b34a1862e1e1c9f46452f975b47e5769e912a22f8e5c9fe6a0b0",
+        "removal": 0,
+        "connected": 1
+      },
+      {
+        "uid": "2bdfeb4c-a98f-4de3-80e6-cf1310988b18",
+        "net": "+5V",
+        "layer": "In7.Cu",
+        "contours": 1,
+        "islands": 0,
+        "hash": "453a5b4954bf41142100eca0fad44c761c74c99a2277f745ec94548fc656ac03",
+        "removal": 0,
+        "connected": 1
+      },
+      {
+        "uid": "b0ed6ed7-6abf-4a8e-8d43-153bb47aa40f",
+        "net": "GND",
+        "layer": "In8.Cu",
+        "contours": 1,
+        "islands": 0,
+        "hash": "1f7db80e9d03b03744c5445d83ff0a47e056b3f4f4a16c1ea31dd443767fc19a",
+        "removal": 0,
+        "connected": 1
+      }
+    ]
+  },
+  "refill": {
+    "opens": 0,
+    "orphaned": [],
+    "track_via_count": 4913,
+    "components": 232,
+    "connected_sha256": "13fc71f43cce3ffaf9a2236f1a530a933fa83e093548a7342e295a107acc93f3",
+    "polygons": [
+      {
+        "uid": "9aff111f-8145-4b44-87ac-ec4a5539e595",
+        "net": "/Dual USB-C Power{slash}Data, Status LEDs & CYW43438 Wi-Fi{slash}BT/TYPEC1_VBUS",
+        "layer": "B.Cu",
+        "contours": 1,
+        "islands": 0,
+        "hash": "aa707f405ecb005afec62be912cb08ffe0fed24957524c3a53b60b610030e8b4",
+        "removal": 0,
+        "connected": 1
+      },
+      {
+        "uid": "b831e5b8-79d5-4c1d-8616-d9df7d6ed002",
+        "net": "+5V",
+        "layer": "B.Cu",
+        "contours": 2,
+        "islands": 0,
+        "hash": "e09af270ef553b550d0d0e0fd23f98f3400a15744e2a0f94d809f916ec9d050b",
+        "removal": 0,
+        "connected": 2
+      },
+      {
+        "uid": "0faf4471-526e-45b6-8273-16f7f62dfc66",
+        "net": "GND",
+        "layer": "In1.Cu",
+        "contours": 3,
+        "islands": 0,
+        "hash": "f1f1e01d10e796175fe86bd7b8c49b7e784567231c2697ee2ca2499fd4a049b6",
+        "removal": 0,
+        "connected": 3
+      },
+      {
+        "uid": "07e0102d-22ea-4479-91f1-697e6b70276e",
+        "net": "/Dual USB-C Power{slash}Data, Status LEDs & CYW43438 Wi-Fi{slash}BT/USB1_VBUS",
+        "layer": "In2.Cu",
+        "contours": 2,
+        "islands": 0,
+        "hash": "73147d7185511a086df1df4bdf7534b70d44f0592a5dddedb79d9297ec5e7159",
+        "removal": 0,
+        "connected": 2
+      },
+      {
+        "uid": "2768a007-3f30-49eb-9f89-3cb9de043c07",
+        "net": "/Dual USB-C Power{slash}Data, Status LEDs & CYW43438 Wi-Fi{slash}BT/USB1_VBUS",
+        "layer": "In2.Cu",
+        "contours": 1,
+        "islands": 0,
+        "hash": "51fd927097afc73d89f9835d2dc1f86dffa09afbf330ad9fa65597d4121e7370",
+        "removal": 0,
+        "connected": 1
+      },
+      {
+        "uid": "bc4b5c98-8424-445e-be37-e724441c4a1c",
+        "net": "/Dual USB-C Power{slash}Data, Status LEDs & CYW43438 Wi-Fi{slash}BT/USB1_VBUS",
+        "layer": "In2.Cu",
+        "contours": 1,
+        "islands": 0,
+        "hash": "9298110fe514bb7d25913ee622872e87f47cdf03efdfadf69fd3f43ad1101baf",
+        "removal": 0,
+        "connected": 1
+      },
+      {
+        "uid": "e5aa5b4a-9076-4d8e-bb9b-d375bf76e3ee",
+        "net": "/Dual USB-C Power{slash}Data, Status LEDs & CYW43438 Wi-Fi{slash}BT/USB1_VBUS",
+        "layer": "In2.Cu",
+        "contours": 2,
+        "islands": 0,
+        "hash": "969fe091e64863557b3981186a669a140fe7266bc1c4fb30dab7ba01c6ee9d84",
+        "removal": 0,
+        "connected": 2
+      },
+      {
+        "uid": "0a1a7178-8747-4689-b006-f9220186860b",
+        "net": "+5V",
+        "layer": "In3.Cu",
+        "contours": 1,
+        "islands": 0,
+        "hash": "0f56f0274e19faf7b700fc80f59c86b65804a95eed6bb342bfaf24f938ac527a",
+        "removal": 0,
+        "connected": 1
+      },
+      {
+        "uid": "408c90a9-d5c6-4426-a254-5c8d785fcb35",
+        "net": "/Dual USB-C Power{slash}Data, Status LEDs & CYW43438 Wi-Fi{slash}BT/USB1_VBUS",
+        "layer": "In3.Cu",
+        "contours": 1,
+        "islands": 0,
+        "hash": "20a75cff3ceb0b0ee205df4032630aa0950411ccf28ff3d02222bb02fad2db60",
+        "removal": 0,
+        "connected": 1
+      },
+      {
+        "uid": "5ebb0cf1-4c1d-4ff9-8041-076023738285",
+        "net": "+3V3",
+        "layer": "In3.Cu",
+        "contours": 1,
+        "islands": 0,
+        "hash": "d693da35ac2a3a38a7d363559c5849baec6e5a608410d2dd32fe3d7276892771",
+        "removal": 0,
+        "connected": 1
+      },
+      {
+        "uid": "64b25403-1f22-4a35-811d-f9efcf33978c",
+        "net": "+3V3",
+        "layer": "In3.Cu",
+        "contours": 1,
+        "islands": 0,
+        "hash": "53e6ca270940dbcbac2d7e8113407752192f22d980468abfdaa39be4159c8a0b",
+        "removal": 0,
+        "connected": 1
+      },
+      {
+        "uid": "6d6417cc-5a13-44ec-8a7f-924e8e410204",
+        "net": "+3V3",
+        "layer": "In3.Cu",
+        "contours": 3,
+        "islands": 0,
+        "hash": "a520fa609370ada89f5db7f613e097cb71716199cde26de75f139d1517ded86c",
+        "removal": 0,
+        "connected": 3
+      },
+      {
+        "uid": "7041b3d0-0044-481d-981d-ca723034fce9",
+        "net": "+5V",
+        "layer": "In3.Cu",
+        "contours": 1,
+        "islands": 0,
+        "hash": "57cc54bc1b249f4e3c71239ab47bca57620ff110580403d4320da0238b45c531",
+        "removal": 0,
+        "connected": 1
+      },
+      {
+        "uid": "78261ea9-09c6-4491-a665-af39f6207b00",
+        "net": "/Dual USB-C Power{slash}Data, Status LEDs & CYW43438 Wi-Fi{slash}BT/USB1_VBUS",
+        "layer": "In3.Cu",
+        "contours": 1,
+        "islands": 0,
+        "hash": "b9c24a63eee754ab9313e0cdb8b00ac3f7c6e08771fcd5428dff4fd8b1b0fc26",
+        "removal": 0,
+        "connected": 1
+      },
+      {
+        "uid": "8d3b4e1b-7b36-4db6-969e-e454abd4712a",
+        "net": "/Dual USB-C Power{slash}Data, Status LEDs & CYW43438 Wi-Fi{slash}BT/USB1_VBUS",
+        "layer": "In3.Cu",
+        "contours": 1,
+        "islands": 0,
+        "hash": "e8d8cb3443ff400d283524cad2442af963be9b240a918049ef12e15be4454358",
+        "removal": 0,
+        "connected": 1
+      },
+      {
+        "uid": "b3fac4cd-f7cc-45d7-b1fe-474390dd57b4",
+        "net": "+3V3",
+        "layer": "In3.Cu",
+        "contours": 1,
+        "islands": 0,
+        "hash": "bc3bd2737d3c4141d41b4fa2b7842758f39bdb3d8ac2ea55dc759c6bdfb837a9",
+        "removal": 0,
+        "connected": 1
+      },
+      {
+        "uid": "d82a1cc4-040d-4bcf-bcb3-59fdfb677b98",
+        "net": "+3V3",
+        "layer": "In3.Cu",
+        "contours": 1,
+        "islands": 0,
+        "hash": "06a52ef7c23a856f289c6d8a9a55e819ed134f6ce5aa1d4841d532f7addc38a1",
+        "removal": 0,
+        "connected": 1
+      },
+      {
+        "uid": "e90faf46-3ef2-493a-82eb-9fef34ee3e4d",
+        "net": "/Dual USB-C Power{slash}Data, Status LEDs & CYW43438 Wi-Fi{slash}BT/USB1_VBUS",
+        "layer": "In3.Cu",
+        "contours": 1,
+        "islands": 0,
+        "hash": "44cf2ba33baf46ef71f6d55198f8e82800b76706b640ee7de2ca011740e3bfd4",
+        "removal": 0,
+        "connected": 1
+      },
+      {
+        "uid": "e0dfaecb-12a5-4e58-87fc-437889acae4c",
+        "net": "GND",
+        "layer": "In4.Cu",
+        "contours": 1,
+        "islands": 0,
+        "hash": "5a53fa856b3accc0a5c67d24b2ccf51d9e181b29d29be922c7fbc9d9d229c6c6",
+        "removal": 0,
+        "connected": 1
+      },
+      {
+        "uid": "34d196f2-7d20-4ae6-96ea-73a8cd887015",
+        "net": "/Dual USB-C Power{slash}Data, Status LEDs & CYW43438 Wi-Fi{slash}BT/TYPEC1_VBUS",
+        "layer": "In5.Cu",
+        "contours": 1,
+        "islands": 0,
+        "hash": "f21489eec263f673f9b212f2d7003dbb0aebd1d3ae004c19e276bc93809be61a",
+        "removal": 0,
+        "connected": 1
+      },
+      {
+        "uid": "360d92e8-9ae7-4958-bc50-89728d456c16",
+        "net": "+0V9_VDD_CPU",
+        "layer": "In5.Cu",
+        "contours": 1,
+        "islands": 0,
+        "hash": "423319912dd1c0fa44722c7cdd6fc5e11c47b2c10038c478a5fd0c5d2dc385af",
+        "removal": 0,
+        "connected": 1
+      },
+      {
+        "uid": "6d4b60a3-99b7-425d-a7a0-4b2582826616",
+        "net": "+1V1_VCC_DRAM",
+        "layer": "In5.Cu",
+        "contours": 1,
+        "islands": 0,
+        "hash": "2759afce6565b63c782ba96c740fb003fde2ad8cf71a42e0cab745c4843e1405",
+        "removal": 0,
+        "connected": 1
+      },
+      {
+        "uid": "b42349a7-8d7e-4903-a2ec-b2da5c407d14",
+        "net": "+0V9_VDD_SYS",
+        "layer": "In5.Cu",
+        "contours": 1,
+        "islands": 0,
+        "hash": "83d931c11a3aa5c5270ccbda174fec233422a9c3ed019e0343dc8b0c7e37693b",
+        "removal": 0,
+        "connected": 1
+      },
+      {
+        "uid": "ca8d14cb-8210-4f1b-b393-98f12e1ac38f",
+        "net": "GND",
+        "layer": "In5.Cu",
+        "contours": 1,
+        "islands": 0,
+        "hash": "9f9f4b4eac2a73b41d6818bf3f2903fedb67192bf825a522bc0ba5748915694c",
+        "removal": 0,
+        "connected": 1
+      },
+      {
+        "uid": "da872229-3bf9-4428-94ab-f9ed2fc3e18e",
+        "net": "GND",
+        "layer": "In5.Cu",
+        "contours": 1,
+        "islands": 0,
+        "hash": "5c0a5e39c877b34a1862e1e1c9f46452f975b47e5769e912a22f8e5c9fe6a0b0",
+        "removal": 0,
+        "connected": 1
+      },
+      {
+        "uid": "2bdfeb4c-a98f-4de3-80e6-cf1310988b18",
+        "net": "+5V",
+        "layer": "In7.Cu",
+        "contours": 1,
+        "islands": 0,
+        "hash": "453a5b4954bf41142100eca0fad44c761c74c99a2277f745ec94548fc656ac03",
+        "removal": 0,
+        "connected": 1
+      },
+      {
+        "uid": "b0ed6ed7-6abf-4a8e-8d43-153bb47aa40f",
+        "net": "GND",
+        "layer": "In8.Cu",
+        "contours": 1,
+        "islands": 0,
+        "hash": "1f7db80e9d03b03744c5445d83ff0a47e056b3f4f4a16c1ea31dd443767fc19a",
+        "removal": 0,
+        "connected": 1
+      }
+    ]
+  },
+  "identical": true
+}
