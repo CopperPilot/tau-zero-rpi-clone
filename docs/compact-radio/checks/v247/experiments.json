@@ -1,0 +1,68 @@
+{
+  "M19": {
+    "violations": [],
+    "opens": [],
+    "contact_areas": 5,
+    "nearest_mm": 0.0,
+    "flagged_areas_by_margin_um": {
+      "10": 7,
+      "20": 8,
+      "25": 10,
+      "50": 16
+    }
+  },
+  "F0": {
+    "violations": [],
+    "opens": [
+      "Missing connection between items"
+    ]
+  },
+  "F1": {
+    "violations": [
+      "Track endpoint not centered on via"
+    ],
+    "opens": []
+  },
+  "F2": {
+    "violations": [],
+    "opens": [],
+    "contact_areas": 0,
+    "nearest_mm": 0.01437,
+    "flagged_areas_by_margin_um": {
+      "10": 0,
+      "20": 5,
+      "25": 8,
+      "50": 15
+    }
+  },
+  "F3": {
+    "violations": [
+      "Clearance violation ( clearance 0.0900 mm; actual 0.0652 mm)"
+    ],
+    "opens": []
+  },
+  "F4": {
+    "violations": [],
+    "opens": [],
+    "contact_areas": 0,
+    "nearest_mm": 0.0159985,
+    "flagged_areas_by_margin_um": {
+      "10": 0,
+      "20": 4,
+      "25": 7,
+      "50": 14
+    }
+  },
+  "F5": {
+    "violations": [],
+    "opens": [],
+    "contact_areas": 0,
+    "nearest_mm": 0.0215259,
+    "flagged_areas_by_margin_um": {
+      "10": 0,
+      "20": 0,
+      "25": 5,
+      "50": 14
+    }
+  }
+}
