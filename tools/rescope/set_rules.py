@@ -24,14 +24,14 @@ CLASSES = [
     cls("Default", 0.1, prio=2147483647),
     cls("Power", 0.25, via=(0.45, 0.25), prio=1),
     cls("RF50", 0.155, clearance=0.15, prio=2),
-    cls("HS_DDR_CA", 0.12, via=(0.3, 0.15), prio=3),
-    cls("HS_DDR_CK", 0.1, via=(0.3, 0.15), dp=(0.1, 0.15), prio=4),
-    cls("HS_DDR_BYTE0", 0.12, via=(0.3, 0.15), prio=5),
-    cls("HS_DDR_BYTE1", 0.12, via=(0.3, 0.15), prio=6),
-    cls("HS_DDR_DQS0", 0.1, via=(0.3, 0.15), dp=(0.1, 0.15), prio=7),
-    cls("HS_DDR_DQS1", 0.1, via=(0.3, 0.15), dp=(0.1, 0.15), prio=8),
-    cls("HS_HDMI_TMDS", 0.1, via=(0.3, 0.15), dp=(0.1, 0.15), prio=9),
-    cls("HS_USB_DIFF", 0.1, via=(0.3, 0.15), dp=(0.1, 0.1), prio=10),
+    cls("HS_DDR_CA", 0.12, clearance=0.09, via=(0.3, 0.15), prio=3),
+    cls("HS_DDR_CK", 0.1, clearance=0.09, via=(0.3, 0.15), dp=(0.1, 0.15), prio=4),
+    cls("HS_DDR_BYTE0", 0.12, clearance=0.09, via=(0.3, 0.15), prio=5),
+    cls("HS_DDR_BYTE1", 0.12, clearance=0.09, via=(0.3, 0.15), prio=6),
+    cls("HS_DDR_DQS0", 0.1, clearance=0.09, via=(0.3, 0.15), dp=(0.1, 0.15), prio=7),
+    cls("HS_DDR_DQS1", 0.1, clearance=0.09, via=(0.3, 0.15), dp=(0.1, 0.15), prio=8),
+    cls("HS_HDMI_TMDS", 0.1, clearance=0.09, via=(0.3, 0.15), dp=(0.1, 0.15), prio=9),
+    cls("HS_USB_DIFF", 0.1, clearance=0.09, via=(0.3, 0.15), dp=(0.1, 0.1), prio=10),
 ]
 
 PATTERNS = [("RF50", "*RF_LINE"), ("RF50", "*ANT_FEED")]
