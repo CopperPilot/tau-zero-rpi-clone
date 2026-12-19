@@ -1,0 +1,636 @@
+{
+  "vias": 1067,
+  "tracks": 3835,
+  "length_mm": 5905.91437,
+  "pins_ps": {
+    "DDR_CK_P/DDR_CK_N UD1.J8/UD1.J9": {
+      "positive": 144.74351263490604,
+      "negative": 144.74350702148456,
+      "skew": 5.613421478756209e-06,
+      "path_mm": [
+        20.97820719842986,
+        20.978206387052808
+      ],
+      "skew_mm": 8.113770526563258e-07
+    },
+    "DDR_CK_P/DDR_CK_N UD1.P8/UD1.P9": {
+      "positive": 167.05155701734628,
+      "negative": 167.05155012356795,
+      "skew": 6.893778333960654e-06,
+      "path_mm": [
+        24.860701237404626,
+        24.860700200239478
+      ],
+      "skew_mm": 1.0371651484319955e-06
+    },
+    "DDR_DQS0_P/DDR_DQS0_N UD1.W10/UD1.V10": {
+      "positive": 137.58140695949194,
+      "negative": 137.58140496534912,
+      "skew": 1.9941428206493583e-06,
+      "path_mm": [
+        19.91597217699493,
+        19.915971888756864
+      ],
+      "skew_mm": 2.882380663038475e-07
+    },
+    "DDR_DQS1_P/DDR_DQS1_N UD1.W3/UD1.V3": {
+      "positive": 69.86493153286568,
+      "negative": 69.8649239692815,
+      "skew": 7.563584176750737e-06,
+      "path_mm": [
+        11.748379988784343,
+        11.74837865496299
+      ],
+      "skew_mm": 1.3338213538105492e-06
+    },
+    "DDR_DQS2_P/DDR_DQS2_N UD1.D3/UD1.E3": {
+      "positive": 89.65038699531395,
+      "negative": 89.65039431629847,
+      "skew": -7.320984522607432e-06,
+      "path_mm": [
+        13.004374302874531,
+        13.004375361066735
+      ],
+      "skew_mm": -1.0581922040842073e-06
+    },
+    "DDR_DQS3_P/DDR_DQS3_N UD1.D10/UD1.E10": {
+      "positive": 123.18753814462146,
+      "negative": 123.18753811745773,
+      "skew": 2.716372193845018e-08,
+      "path_mm": [
+        17.8258530692384,
+        18.01583300666058
+      ],
+      "skew_mm": -0.18997993742218
+    }
+  },
+  "pairs": {
+    "DDR_CK_P": {
+      "negative": "DDR_CK_N",
+      "length_mm": [
+        24.860701237404626,
+        24.860700200239478
+      ],
+      "vias": [
+        3,
+        3
+      ],
+      "route_skew_ps": 6.893778333960654e-06,
+      "dominant_traces": [
+        [
+          "In7.Cu",
+          0.09
+        ],
+        [
+          "In7.Cu",
+          0.09
+        ]
+      ],
+      "sample_gap_mm": 0.2240459205148335,
+      "approx_diff_ohm": 98.59994937733221,
+      "outside_field": {
+        "DDR_CK_P": {
+          "gap_p5": 0.1975,
+          "share_mate_3w": 0.932,
+          "mate_cv": 0.016
+        },
+        "DDR_CK_N": {
+          "gap_p5": 0.1975,
+          "share_mate_3w": 1.0,
+          "mate_cv": 0.059
+        }
+      },
+      "return_fill": {
+        "DDR_CK_P B.Cu": {
+          "In8.Cu": {
+            "share": 0.8425306,
+            "uncovered_mm": 0.5510002
+          }
+        },
+        "DDR_CK_P In7.Cu": {
+          "In5.Cu": {
+            "share": 0.0,
+            "uncovered_mm": 18.2596072
+          },
+          "In8.Cu": {
+            "share": 0.9698241,
+            "uncovered_mm": 0.5510001
+          }
+        },
+        "DDR_CK_N B.Cu": {
+          "In8.Cu": {
+            "share": 0.8425306,
+            "uncovered_mm": 0.5510002
+          }
+        },
+        "DDR_CK_N In7.Cu": {
+          "In5.Cu": {
+            "share": 0.0,
+            "uncovered_mm": 18.2596064
+          },
+          "In8.Cu": {
+            "share": 0.9687967,
+            "uncovered_mm": 0.5697597
+          }
+        }
+      }
+    },
+    "DDR_DQS0_P": {
+      "negative": "DDR_DQS0_N",
+      "length_mm": [
+        19.915972176994927,
+        19.915971888756864
+      ],
+      "vias": [
+        2,
+        2
+      ],
+      "route_skew_ps": 1.9941428206493583e-06,
+      "dominant_traces": [
+        [
+          "In3.Cu",
+          0.09
+        ],
+        [
+          "In3.Cu",
+          0.09
+        ]
+      ],
+      "sample_gap_mm": 0.18939349999999763,
+      "approx_diff_ohm": 98.03504864519971,
+      "outside_field": {
+        "DDR_DQS0_N": {
+          "gap_p5": 0.103,
+          "share_mate_3w": 1.0,
+          "mate_cv": 0.0
+        }
+      },
+      "return_fill": {
+        "DDR_DQS0_P In3.Cu": {
+          "In1.Cu": {
+            "share": 0.9711237,
+            "uncovered_mm": 0.5510002
+          },
+          "In4.Cu": {
+            "share": 0.9711237,
+            "uncovered_mm": 0.5510002
+          }
+        },
+        "DDR_DQS0_N In3.Cu": {
+          "In1.Cu": {
+            "share": 0.9384854,
+            "uncovered_mm": 1.1737832
+          },
+          "In4.Cu": {
+            "share": 0.9704767,
+            "uncovered_mm": 0.5633453
+          }
+        }
+      }
+    },
+    "DDR_DQS1_P": {
+      "negative": "DDR_DQS1_N",
+      "length_mm": [
+        11.748379988784341,
+        11.748378654962991
+      ],
+      "vias": [
+        2,
+        2
+      ],
+      "route_skew_ps": 7.5635841625398825e-06,
+      "dominant_traces": [
+        [
+          "B.Cu",
+          0.09
+        ],
+        [
+          "B.Cu",
+          0.09
+        ]
+      ],
+      "sample_gap_mm": 0.24204155717766598,
+      "approx_diff_ohm": 106.99380261077492,
+      "outside_field": {
+        "DDR_DQS1_P": {
+          "gap_p5": 0.105,
+          "share_mate_3w": 0.971,
+          "mate_cv": 0.191
+        },
+        "DDR_DQS1_N": {
+          "gap_p5": 0.105,
+          "share_mate_3w": 0.824,
+          "mate_cv": 0.188
+        }
+      },
+      "return_fill": {
+        "DDR_DQS1_P B.Cu": {
+          "In8.Cu": {
+            "share": 0.9362739,
+            "uncovered_mm": 0.5510001
+          }
+        },
+        "DDR_DQS1_N B.Cu": {
+          "In8.Cu": {
+            "share": 0.9362739,
+            "uncovered_mm": 0.5509996
+          }
+        }
+      }
+    },
+    "DDR_DQS2_P": {
+      "negative": "DDR_DQS2_N",
+      "length_mm": [
+        13.004374302874535,
+        13.004375361066733
+      ],
+      "vias": [
+        2,
+        2
+      ],
+      "route_skew_ps": -7.320984536818287e-06,
+      "dominant_traces": [
+        [
+          "In6.Cu",
+          0.09
+        ],
+        [
+          "In6.Cu",
+          0.09
+        ]
+      ],
+      "sample_gap_mm": 0.28830812223221813,
+      "approx_diff_ohm": 99.05625327456583,
+      "outside_field": {
+        "DDR_DQS2_P": {
+          "gap_p5": 0.161,
+          "share_mate_3w": 0.709,
+          "mate_cv": 0.121
+        },
+        "DDR_DQS2_N": {
+          "gap_p5": 0.105,
+          "share_mate_3w": 1.0,
+          "mate_cv": 0.315
+        }
+      },
+      "return_fill": {
+        "DDR_DQS2_P In6.Cu": {
+          "In5.Cu": {
+            "share": 0.0,
+            "uncovered_mm": 10.7369743
+          },
+          "In8.Cu": {
+            "share": 0.948682,
+            "uncovered_mm": 0.5510001
+          }
+        },
+        "DDR_DQS2_N In6.Cu": {
+          "In5.Cu": {
+            "share": 0.0,
+            "uncovered_mm": 10.7369754
+          },
+          "In8.Cu": {
+            "share": 0.948682,
+            "uncovered_mm": 0.5510002
+          }
+        }
+      }
+    },
+    "DDR_DQS3_P": {
+      "negative": "DDR_DQS3_N",
+      "length_mm": [
+        17.8258530692384,
+        18.02930000666057
+      ],
+      "vias": [
+        2,
+        4
+      ],
+      "route_skew_ps": -0.21634417473126177,
+      "dominant_traces": [
+        [
+          "In2.Cu",
+          0.09
+        ],
+        [
+          "In2.Cu",
+          0.09
+        ]
+      ],
+      "sample_gap_mm": 0.16566040272693902,
+      "approx_diff_ohm": 97.39440865539669,
+      "outside_field": {
+        "DDR_DQS3_P": {
+          "gap_p5": 0.105,
+          "share_mate_3w": 0.872,
+          "mate_cv": 0.203
+        },
+        "DDR_DQS3_N": {
+          "gap_p5": 0.105,
+          "share_mate_3w": 1.0,
+          "mate_cv": 0.104
+        }
+      },
+      "return_fill": {
+        "DDR_DQS3_P In2.Cu": {
+          "In1.Cu": {
+            "share": 0.9684104,
+            "uncovered_mm": 0.5510001
+          },
+          "In4.Cu": {
+            "share": 0.9684104,
+            "uncovered_mm": 0.5510001
+          }
+        },
+        "DDR_DQS3_N F.Cu": {
+          "In1.Cu": {
+            "share": 0.4152308,
+            "uncovered_mm": 0.5510006
+          }
+        },
+        "DDR_DQS3_N In2.Cu": {
+          "In1.Cu": {
+            "share": 0.9310857,
+            "uncovered_mm": 1.1246991
+          },
+          "In4.Cu": {
+            "share": 0.9310857,
+            "uncovered_mm": 1.1246991
+          }
+        }
+      }
+    },
+    "HTX0_P": {
+      "negative": "HTX0_N",
+      "length_mm": [
+        29.605363671261472,
+        29.575965210259064
+      ],
+      "vias": [
+        2,
+        2
+      ],
+      "route_skew_ps": -1.1094809622136381e-06,
+      "dominant_traces": [
+        [
+          "In2.Cu",
+          0.09
+        ],
+        [
+          "In2.Cu",
+          0.09
+        ]
+      ],
+      "sample_gap_mm": 0.1935158725715235,
+      "approx_diff_ohm": 98.1215818473046,
+      "outside_field": {
+        "HTX0_P": {
+          "gap_p5": 0.135,
+          "share_mate_3w": 0.984,
+          "mate_cv": 0.156
+        },
+        "HTX0_N": {
+          "gap_p5": 0.135,
+          "share_mate_3w": 0.972,
+          "mate_cv": 0.214
+        }
+      },
+      "return_fill": {
+        "HTX0_P F.Cu": {
+          "In1.Cu": {
+            "share": 0.9475138,
+            "uncovered_mm": 0.0605
+          }
+        },
+        "HTX0_P In2.Cu": {
+          "In1.Cu": {
+            "share": 0.9794852,
+            "uncovered_mm": 0.5758347
+          },
+          "In4.Cu": {
+            "share": 0.8102269,
+            "uncovered_mm": 5.3267931
+          }
+        },
+        "HTX0_N F.Cu": {
+          "In1.Cu": {
+            "share": 1.0,
+            "uncovered_mm": 0.0
+          }
+        },
+        "HTX0_N In2.Cu": {
+          "In1.Cu": {
+            "share": 0.9796592,
+            "uncovered_mm": 0.5736987
+          },
+          "In4.Cu": {
+            "share": 0.8938779,
+            "uncovered_mm": 2.9930968
+          }
+        }
+      }
+    },
+    "HTX1_P": {
+      "negative": "HTX1_N",
+      "length_mm": [
+        28.336651842750072,
+        28.31667473316196
+      ],
+      "vias": [
+        2,
+        2
+      ],
+      "route_skew_ps": -2.548071137198349e-06,
+      "dominant_traces": [
+        [
+          "In7.Cu",
+          0.09
+        ],
+        [
+          "In7.Cu",
+          0.09
+        ]
+      ],
+      "sample_gap_mm": 0.2813717494015898,
+      "approx_diff_ohm": 99.0279791129608,
+      "outside_field": {
+        "HTX1_P": {
+          "gap_p5": 0.1227,
+          "share_mate_3w": 0.924,
+          "mate_cv": 0.2
+        },
+        "HTX1_N": {
+          "gap_p5": 0.1225,
+          "share_mate_3w": 0.88,
+          "mate_cv": 0.252
+        }
+      },
+      "return_fill": {
+        "HTX1_P F.Cu": {
+          "In1.Cu": {
+            "share": 0.9458161,
+            "uncovered_mm": 0.0605
+          }
+        },
+        "HTX1_P In7.Cu": {
+          "In5.Cu": {
+            "share": 0.0,
+            "uncovered_mm": 24.5014833
+          },
+          "In8.Cu": {
+            "share": 0.9775115,
+            "uncovered_mm": 0.5510017
+          }
+        },
+        "HTX1_N F.Cu": {
+          "In1.Cu": {
+            "share": 1.0,
+            "uncovered_mm": 0.0
+          }
+        },
+        "HTX1_N In7.Cu": {
+          "In5.Cu": {
+            "share": 0.0,
+            "uncovered_mm": 24.5932219
+          },
+          "In8.Cu": {
+            "share": 0.9766725,
+            "uncovered_mm": 0.5736987
+          }
+        }
+      }
+    },
+    "HTX2_P": {
+      "negative": "HTX2_N",
+      "length_mm": [
+        29.56468479517725,
+        29.564660773908535
+      ],
+      "vias": [
+        2,
+        2
+      ],
+      "route_skew_ps": -2.3161276772043493e-06,
+      "dominant_traces": [
+        [
+          "B.Cu",
+          0.09
+        ],
+        [
+          "B.Cu",
+          0.09
+        ]
+      ],
+      "sample_gap_mm": 0.19394862748036998,
+      "approx_diff_ohm": 104.90979333382082,
+      "outside_field": {
+        "HTX2_P": {
+          "gap_p5": 0.105,
+          "share_mate_3w": 0.981,
+          "mate_cv": 0.362
+        },
+        "HTX2_N": {
+          "gap_p5": 0.105,
+          "share_mate_3w": 0.898,
+          "mate_cv": 0.357
+        }
+      },
+      "return_fill": {
+        "HTX2_P B.Cu": {
+          "In8.Cu": {
+            "share": 0.9780507,
+            "uncovered_mm": 0.5560056
+          }
+        },
+        "HTX2_P F.Cu": {
+          "In1.Cu": {
+            "share": 1.0,
+            "uncovered_mm": 0.0
+          }
+        },
+        "HTX2_N B.Cu": {
+          "In8.Cu": {
+            "share": 0.9776876,
+            "uncovered_mm": 0.5649112
+          }
+        },
+        "HTX2_N F.Cu": {
+          "In1.Cu": {
+            "share": 0.995194,
+            "uncovered_mm": 0.0055
+          }
+        }
+      }
+    },
+    "HTXC_P": {
+      "negative": "HTXC_N",
+      "length_mm": [
+        29.873346639500042,
+        29.899531110772266
+      ],
+      "vias": [
+        2,
+        2
+      ],
+      "route_skew_ps": -5.44246233857848e-06,
+      "dominant_traces": [
+        [
+          "In6.Cu",
+          0.09
+        ],
+        [
+          "In6.Cu",
+          0.09
+        ]
+      ],
+      "sample_gap_mm": 0.20263808868293845,
+      "approx_diff_ohm": 98.29219712968867,
+      "outside_field": {
+        "HTXC_P": {
+          "gap_p5": 0.1203,
+          "share_mate_3w": 0.991,
+          "mate_cv": 0.243
+        },
+        "HTXC_N": {
+          "gap_p5": 0.1203,
+          "share_mate_3w": 0.953,
+          "mate_cv": 0.243
+        }
+      },
+      "return_fill": {
+        "HTXC_P F.Cu": {
+          "In1.Cu": {
+            "share": 0.9950873,
+            "uncovered_mm": 0.0055
+          }
+        },
+        "HTXC_P In6.Cu": {
+          "In5.Cu": {
+            "share": 0.0,
+            "uncovered_mm": 26.4863882
+          },
+          "In8.Cu": {
+            "share": 0.9791969,
+            "uncovered_mm": 0.5510002
+          }
+        },
+        "HTXC_N F.Cu": {
+          "In1.Cu": {
+            "share": 0.9956555,
+            "uncovered_mm": 0.0055
+          }
+        },
+        "HTXC_N In6.Cu": {
+          "In5.Cu": {
+            "share": 0.0,
+            "uncovered_mm": 26.3661513
+          },
+          "In8.Cu": {
+            "share": 0.9782411,
+            "uncovered_mm": 0.5736983
+          }
+        }
+      }
+    }
+  }
+}

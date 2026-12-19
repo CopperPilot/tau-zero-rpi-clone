@@ -6,7 +6,7 @@ from pathlib import Path
 
 from rea_hardware import kicad
 from rea_hardware import routing as rt
-from rea_hardware.gates import GateResult, critical, dc_drop, feedback
+from rea_hardware.gates import GateResult, critical, dc_drop, feedback, protection
 
 
 def profile(board, *, scale=1.0):
@@ -271,7 +271,9 @@ def main():
         design = critical.Design.model_validate_json(
             (args.root / "rea/critical.json").read_bytes()
         )
-        feedback.check(board, kicad.load_board(pcb).footprints, design.feedback, r)
+        parts = kicad.load_board(pcb).footprints
+        feedback.check(board, parts, design.feedback, r)
+        protection.check(board, parts, design.protection, cfg, r, design.supply)
         print(
             json.dumps(r.metrics | {"issues": [vars(x) for x in r.findings]}, indent=2)
         )

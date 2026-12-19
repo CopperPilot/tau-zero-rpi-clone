@@ -4,12 +4,15 @@ import json
 from math import log10, pi, sqrt, tan
 from pathlib import Path
 from rea_hardware import routing as rt
+from rea_hardware.gates.protection import Profile
 
 e = json.loads(Path("rea/operating-envelope.json").read_text())
 a = e["assumptions"]
 source = e["regulated_input_V"]
 limit = min(e["source_capability_A"], e["input_efuse_nominal_A"])
-external = e["usb_peripheral_A"] + e["gpio_guaranteed_A"] + a["fpc_external_A"] + a["hdmi_A"]
+external = e["usb_peripheral_A"] + e["gpio_guaranteed_A"] + a["fpc_external_A"] + a["hdmi_A"] + a["usb_bleed_and_ddc_A"]
+protection = Profile.model_validate(json.loads(Path("rea/critical.json").read_text())["protection"])
+fitted_low_A = protection.switches["U6"].limits()["min_A"]
 ambient = e["maximum_ambient_C"]
 power = []
 for load, eta, cable, switch in product(a["local_useful_load_W"], a["efficiency"],
@@ -21,6 +24,7 @@ for load, eta, cable, switch in product(a["local_useful_load_W"], a["efficiency"
     current = external + load/eta/v
     power.append(dict(load_W=load, eta=eta, cable_ohm=cable, switch_ohm=switch,
                       bus_V=v, input_A=current, headroom_A=limit-current,
+                      headroom_to_fitted_low_A=fitted_low_A-current,
                       bus_margin_to_assumed_4p75_V=v-4.75,
                       heat_W=load/eta + switch*current**2))
 # Steady isothermal board in free air with two large radiating faces.

@@ -64,3 +64,8 @@ Thumbs.db
 # ------------------------------------------------------------------------------
 .copperpilot/
 .copperpilot
+
+# rea-hw tool backups and scratch output
+hardware/*.pre-*.kicad_pcb
+hardware/*.pre-*.kicad_pro
+build/
