@@ -57,7 +57,7 @@ def main():
     bom, = fab.glob("*bom.csv")
     angles = {r["Designator"]: float(r["Rotation"]) for r in csv.DictReader(cpl.open())}
     writer = csv.writer(sys.stdout, lineterminator="\n")
-    writer.writerow(["ref", "code", "pads", "net_or_identity_differences", "cpl_deg",
+    writer.writerow(["ref", "code", "numbered_pads", "net_or_identity_differences", "cpl_deg",
                      "library_screen", "best_deg", "max_error_mm"])
     seen = set()
     failures = []
@@ -81,7 +81,7 @@ def main():
             result = compare(centers(fp), lib, angles[ref]) if lib else ("missing", "", "")
             if mismatches or (lib and result[1] != angles[ref] % 360):
                 failures.append(ref)
-            writer.writerow([ref, code, len(list(fp.Pads())), " ".join(mismatches), angles[ref], *result])
+            writer.writerow([ref, code, sum(bool(p.GetNumber()) for p in fp.Pads()), " ".join(mismatches), angles[ref], *result])
     if failures:
         raise SystemExit(f"Identity, net or rotation discrepancies {failures}")
     if seen != set(angles) or seen != set(parts) - {"TP1"}:

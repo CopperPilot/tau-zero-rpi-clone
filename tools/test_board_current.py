@@ -15,8 +15,11 @@ def test_physical_current_path():
     ] == model.model_dump(mode="json")
     c = model.cases[0]
     assert (
-        c.role == "required" and c.copper_C == 85 and c.currents_A["+5V"]["U4.5"] == 0.5
+        c.role == "required" and c.copper_C == 85 and c.currents_A["+5V"]["U4.B1"] == 0.5055
     )
+    assert c.currents_A["+5V"]["U5.B1"] == 0.0605
+    assert abs(c.currents_A["+5V"]["U6.6"] + 1.896) < 1e-9
+    assert c.currents_A["GND"]["R49.2"] == -0.0055
     assert len(model.rails) == 12 and len(c.budgets) >= 86
     assert all(abs(sum(a.values())) < 1e-9 for a in c.currents_A.values())
     r = GateResult("dc", "electrical", "Power")
@@ -30,6 +33,9 @@ def test_physical_current_path():
     )
     host = m["budgets"]["USB host 500 mA"]
     assert host["available_mV"] == 250 and "GND" in host["path_mV"]
+    assert abs(host["fixed_mV"] - (1.896 * 45 + 0.5055 * 54)) < 1e-9
+    assert host["margin_mV"] > 0
+    assert m["budgets"]["HDMI 55 mA"]["margin_mV"] > 0
     assert 0 < sum(host["path_mV"].values()) < 210
     assert m["budgets"]["CYW RF F7"]["margin_mV"] > 0
     from rea_hardware import kicad

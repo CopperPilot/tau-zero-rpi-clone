@@ -8,7 +8,8 @@
   "usb_peripheral_A": 0.5,
   "gpio_guaranteed_A": 0,
   "assumptions": {
-    "hdmi_A": 0.05,
+    "hdmi_A": 0.055,
+    "usb_bleed_and_ddc_A": 0.011,
     "fpc_external_A": 0,
     "local_useful_load_W": [3, 5, 7],
     "efficiency": [0.8, 0.92],

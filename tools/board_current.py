@@ -23,7 +23,7 @@ def profile(board, *, scale=1.0):
         return dict.fromkeys(names, total / len(names))
 
     # A prescribed current vector, not a measurement or a PMIC model.
-    host_in, host_out, hdmi = [pins[p] for p in ("U6.5", "U4.1", "U5.1")]
+    host_in, host_out, hdmi = [pins[p] for p in ("U6.5", "U4.B2", "U5.B2")]
     sys, core, dram, mem18 = [pins[p] for p in ("LP1.2", "LP2.2", "LP3.2", "RD6.1")]
     pg = pins["U1.D7"]
     if pg != pins["U60.F6"] or pg not in ("+1V8", "+3V3"):
@@ -34,7 +34,16 @@ def profile(board, *, scale=1.0):
     # power than the earlier 3.327 V nominal. At 4.75 V local and 86%
     # assumed efficiency, 0.380 A provides 1.552 W (3.42 V x 0.451 A).
     u3_input = 0.380
-    total = 1.50 + u3_input
+    # Reserve for the existing 1k USB bleeder and both 2k DDC pull-ups
+    # held low. At 5.3 V and -2.2% resistor error the total is below
+    # 11 mA. Charge the DDC return to the HDMI ground contact.
+    bleed, ddc = 0.0055, 0.00275
+    usb_current = 0.5 + bleed
+    hdmi_current = 0.055 + 2 * ddc
+    total = 0.95 + usb_current + hdmi_current + u3_input
+    # TPS22950, TI SLVSFJ2B 7.5, 54 mOhm at 5 V and 200 mA to
+    # 125 C. Its application at the actual voltage/load is a scenario.
+    switch_mohm = 54
     loads = {
         host_in: {"TYPEC1.A4B9": -total, "U6.5": total},
         "+5V": {
@@ -43,11 +52,11 @@ def profile(board, *, scale=1.0):
             "U2.17": 0.37,
             "U2.20": 0.36,
             "U3.4": u3_input,
-            "U4.5": 0.5,
-            "U5.5": 0.05,
+            "U4.B1": usb_current,
+            "U5.B1": hdmi_current,
         },
-        host_out: {"U4.1": -0.5, "TYPEC2.A4B9": 0.5},
-        hdmi: {"U5.1": -0.05, "HDMI1.18": 0.05},
+        host_out: {"U4.B2": -usb_current, "TYPEC2.A4B9": 0.5, "R49.1": bleed},
+        hdmi: {"U5.B2": -hdmi_current, "HDMI1.18": 0.055, "RH2.1": ddc, "RH4.1": ddc},
         "+3V3": {
             "L2.2": -0.45 if shared else -0.43,
             "U60.B7": 0.2,
@@ -68,7 +77,8 @@ def profile(board, *, scale=1.0):
         "GND": {
             "TYPEC1.A1B12": total,
             "TYPEC2.A1B12": -0.50,
-            "HDMI1.7": -0.05,
+            "HDMI1.7": -hdmi_current,
+            "R49.2": -bleed,
             "U2.21": 2.62 if shared else 2.64,
             "U3.2": (0.45 if shared else 0.43) - u3_input,
             **share("U1", "GND", -3.05),
@@ -129,19 +139,19 @@ def profile(board, *, scale=1.0):
     add(
         "USB host 500 mA",
         250,
-        total * 45 + 0.5 * 80,
+        total * 45 + usb_current * switch_mohm,
         bus,
-        ("U6.6", "U4.5"),
-        ("U4.1", "TYPEC2.A4B9"),
+        ("U6.6", "U4.B1"),
+        ("U4.B2", "TYPEC2.A4B9"),
         ("TYPEC2.A1B12", "TYPEC1.A1B12"),
     )
     add(
-        "HDMI 50 mA",
+        "HDMI 55 mA",
         200,
-        total * 45 + 0.05 * 80,
+        total * 45 + hdmi_current * switch_mohm,
         bus,
-        ("U6.6", "U5.5"),
-        ("U5.1", "HDMI1.18"),
+        ("U6.6", "U5.B1"),
+        ("U5.B2", "HDMI1.18"),
         ("HDMI1.7", "TYPEC1.A1B12"),
     )
     # Simple sense-to-load allocation. The feedback gate additionally
@@ -252,7 +262,7 @@ def main():
                 if pin in nodes:
                     nodes[pin] += change
         for item in stressed.budgets:
-            if item.name in ("USB host 500 mA", "HDMI 50 mA"):
+            if item.name in ("USB host 500 mA", "HDMI 55 mA"):
                 item.fixed_mV += 0.04 * 45
         cfg.cases.append(stressed)
     if args.replay:

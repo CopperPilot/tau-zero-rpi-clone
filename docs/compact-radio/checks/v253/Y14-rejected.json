@@ -1,0 +1,133 @@
+{
+  "rf_path": {
+    "profile": {
+      "source": "Johanson 2450AT07A0100001T Rev 4.1 p3. Nominal board window and assigned launch envelopes. 45 degree bend screen and full width projection are engineering choices.",
+      "sha256": "a674145a8f7ff6bb5fa144655aa2afd716e1a80f1dd172ce9a3c344b40e906ab",
+      "antenna": "ANT1",
+      "window_mm": [
+        145.5,
+        90.0,
+        150.5,
+        93.0
+      ],
+      "terminals": {
+        "1": [
+          "ANT_FEED",
+          [
+            146.625,
+            91.15
+          ]
+        ],
+        "2": [
+          "GND",
+          [
+            146.625,
+            90.55
+          ]
+        ],
+        "3": [
+          "GND",
+          [
+            146.275,
+            90.55
+          ]
+        ],
+        "4": [
+          "ANT_FEED",
+          [
+            146.275,
+            91.15
+          ]
+        ]
+      },
+      "launch_mm": {
+        "GND": [
+          145.5,
+          90.39,
+          146.8,
+          90.71
+        ],
+        "ANT_FEED": [
+          145.5,
+          90.988,
+          146.8,
+          91.93
+        ]
+      },
+      "line": "RF_LINE",
+      "endpoints": [
+        "R10.2",
+        "FL1.3"
+      ],
+      "width_mm": 0.108,
+      "reference": "In1.Cu",
+      "ground": "GND",
+      "max_bend_deg": 45.0
+    },
+    "aperture": {
+      "F.Cu": {
+        "unexpected_mm2": 0.0,
+        "conflicts": []
+      },
+      "In1.Cu": {
+        "unexpected_mm2": 0.0,
+        "conflicts": []
+      },
+      "In2.Cu": {
+        "unexpected_mm2": 0.0,
+        "conflicts": []
+      },
+      "In3.Cu": {
+        "unexpected_mm2": 0.0,
+        "conflicts": []
+      },
+      "In4.Cu": {
+        "unexpected_mm2": 0.0,
+        "conflicts": []
+      },
+      "In5.Cu": {
+        "unexpected_mm2": 0.0,
+        "conflicts": []
+      },
+      "In6.Cu": {
+        "unexpected_mm2": 0.0,
+        "conflicts": []
+      },
+      "In7.Cu": {
+        "unexpected_mm2": 0.0,
+        "conflicts": []
+      },
+      "In8.Cu": {
+        "unexpected_mm2": 0.0,
+        "conflicts": []
+      },
+      "B.Cu": {
+        "unexpected_mm2": 0.260691945,
+        "conflicts": [
+          {
+            "kind": "track",
+            "net": "/Dual USB-C Power{slash}Data, Status LEDs & CYW43438 Wi-Fi{slash}BT/USB1_VBUS",
+            "object": "2f1865ef-a5a5-4885-991b-1dbac31702ce",
+            "area_mm2": 0.097796239
+          },
+          {
+            "kind": "track",
+            "net": "/Dual USB-C Power{slash}Data, Status LEDs & CYW43438 Wi-Fi{slash}BT/USB1_VBUS",
+            "object": "3c3e420c-01cf-4efd-b6dc-a555d053f43b",
+            "area_mm2": 0.243842992
+          }
+        ]
+      }
+    },
+    "length_mm": 35.14748700172336,
+    "max_bend_deg": 45.00000000000092,
+    "worst_bend_mm": [
+      137.2225,
+      97.48
+    ],
+    "uncovered_mm2": 0.0,
+    "uncovered_bounds_mm": null,
+    "centerline_gap_mm": 0.0,
+    "edge_margin_mm": 0.01049999999999534
+  }
+}

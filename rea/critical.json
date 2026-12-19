@@ -5,7 +5,7 @@
     "limit_A": 2.5,
     "limit_tolerance": 0.1,
     "resistor_tolerance": 0.01,
-    "external_A": 0.55,
+    "external_A": 0.566,
     "bus_floor_V": 4.75,
     "cases": [
       {
@@ -93,7 +93,7 @@
       "kind": "diff_pairs",
       "tolerance_mm": 0.1,
       "diff_impedance_ohm": 100.0,
-      "source": "Allwinner H616 hardware guide v1.0 \u00a72.4 for 50/100 ohm nominal targets. TI AM62x limits are comparative engineering heuristics only.",
+      "source": "Allwinner H616 hardware guide v1.0 §2.4 for 50/100 ohm nominal targets. TI AM62x limits are comparative engineering heuristics only.",
       "max_vias": 2
     },
     {
@@ -105,7 +105,7 @@
       "kind": "diff_pairs",
       "tolerance_mm": 0.2,
       "diff_impedance_ohm": 100.0,
-      "source": "Allwinner H616 hardware guide v1.0 \u00a72.4 for 50/100 ohm nominal targets. TI AM62x limits are comparative engineering heuristics only.",
+      "source": "Allwinner H616 hardware guide v1.0 §2.4 for 50/100 ohm nominal targets. TI AM62x limits are comparative engineering heuristics only.",
       "max_vias": 2
     },
     {
@@ -117,7 +117,7 @@
       "kind": "diff_pairs",
       "tolerance_mm": 0.2,
       "diff_impedance_ohm": 100.0,
-      "source": "Allwinner H616 hardware guide v1.0 \u00a72.4 for 50/100 ohm nominal targets. TI AM62x limits are comparative engineering heuristics only.",
+      "source": "Allwinner H616 hardware guide v1.0 §2.4 for 50/100 ohm nominal targets. TI AM62x limits are comparative engineering heuristics only.",
       "max_vias": 2
     },
     {
@@ -129,7 +129,7 @@
       "kind": "diff_pairs",
       "tolerance_mm": 0.2,
       "diff_impedance_ohm": 100.0,
-      "source": "Allwinner H616 hardware guide v1.0 \u00a72.4 for 50/100 ohm nominal targets. TI AM62x limits are comparative engineering heuristics only.",
+      "source": "Allwinner H616 hardware guide v1.0 §2.4 for 50/100 ohm nominal targets. TI AM62x limits are comparative engineering heuristics only.",
       "max_vias": 2
     },
     {
@@ -141,7 +141,7 @@
       "kind": "diff_pairs",
       "tolerance_mm": 0.2,
       "diff_impedance_ohm": 100.0,
-      "source": "Allwinner H616 hardware guide v1.0 \u00a72.4 for 50/100 ohm nominal targets. TI AM62x limits are comparative engineering heuristics only.",
+      "source": "Allwinner H616 hardware guide v1.0 §2.4 for 50/100 ohm nominal targets. TI AM62x limits are comparative engineering heuristics only.",
       "max_vias": 2
     },
     {
@@ -158,7 +158,7 @@
       ],
       "tolerance_mm": 44.0,
       "impedance_ohm": 50.0,
-      "source": "Allwinner H616 hardware guide v1.0 \u00a72.4 for 50/100 ohm nominal targets. TI AM62x limits are comparative engineering heuristics only.",
+      "source": "Allwinner H616 hardware guide v1.0 §2.4 for 50/100 ohm nominal targets. TI AM62x limits are comparative engineering heuristics only.",
       "max_vias": 2
     },
     {
@@ -169,7 +169,7 @@
       ],
       "tolerance_mm": 44.0,
       "impedance_ohm": 50.0,
-      "source": "Allwinner H616 hardware guide v1.0 \u00a72.4 for 50/100 ohm nominal targets. TI AM62x limits are comparative engineering heuristics only.",
+      "source": "Allwinner H616 hardware guide v1.0 §2.4 for 50/100 ohm nominal targets. TI AM62x limits are comparative engineering heuristics only.",
       "max_vias": 2
     },
     {
@@ -198,7 +198,7 @@
       ],
       "tolerance_mm": 21.0,
       "impedance_ohm": 50.0,
-      "source": "Allwinner H616 hardware guide v1.0 \u00a72.4 for 50/100 ohm nominal targets. TI AM62x limits are comparative engineering heuristics only.",
+      "source": "Allwinner H616 hardware guide v1.0 §2.4 for 50/100 ohm nominal targets. TI AM62x limits are comparative engineering heuristics only.",
       "max_vias": 2
     },
     {
@@ -216,7 +216,7 @@
       ],
       "tolerance_mm": 21.0,
       "impedance_ohm": 50.0,
-      "source": "Allwinner H616 hardware guide v1.0 \u00a72.4 for 50/100 ohm nominal targets. TI AM62x limits are comparative engineering heuristics only.",
+      "source": "Allwinner H616 hardware guide v1.0 §2.4 for 50/100 ohm nominal targets. TI AM62x limits are comparative engineering heuristics only.",
       "max_vias": 2
     },
     {
@@ -234,7 +234,7 @@
       ],
       "tolerance_mm": 21.0,
       "impedance_ohm": 50.0,
-      "source": "Allwinner H616 hardware guide v1.0 \u00a72.4 for 50/100 ohm nominal targets. TI AM62x limits are comparative engineering heuristics only.",
+      "source": "Allwinner H616 hardware guide v1.0 §2.4 for 50/100 ohm nominal targets. TI AM62x limits are comparative engineering heuristics only.",
       "max_vias": 2
     },
     {
@@ -252,7 +252,7 @@
       ],
       "tolerance_mm": 21.0,
       "impedance_ohm": 50.0,
-      "source": "Allwinner H616 hardware guide v1.0 \u00a72.4 for 50/100 ohm nominal targets. TI AM62x limits are comparative engineering heuristics only.",
+      "source": "Allwinner H616 hardware guide v1.0 §2.4 for 50/100 ohm nominal targets. TI AM62x limits are comparative engineering heuristics only.",
       "max_vias": 2
     },
     {
@@ -287,7 +287,7 @@
       "kind": "diff_pairs",
       "tolerance_mm": 0.25,
       "diff_impedance_ohm": 90.0,
-      "source": "H616 hardware guide v1.0 \u00a72.6 specifies 90 ohms. Impedance tolerance and 0.25 mm matching are engineering screens."
+      "source": "H616 hardware guide v1.0 §2.6 specifies 90 ohms. Impedance tolerance and 0.25 mm matching are engineering screens."
     }
   ],
   "usb": [
@@ -410,7 +410,7 @@
         50.8,
         5
       ],
-      "source": "C50980 2.54-2*NP drawing 2026-01-16 p1, n=20 columns, 5.0 \u00b10.1 width",
+      "source": "C50980 2.54-2*NP drawing 2026-01-16 p1, n=20 columns, 5.0 ±0.1 width",
       "max_size_mm": [
         51.3,
         5.1
@@ -526,7 +526,7 @@
         0.6,
         0.3
       ],
-      "source": "Samsung CL03A105MP3NSNC reference sheet A, 0.60 and 0.30 \u00b10.05 mm",
+      "source": "Samsung CL03A105MP3NSNC reference sheet A, 0.60 and 0.30 ±0.05 mm",
       "max_size_mm": [
         0.65,
         0.35
@@ -538,7 +538,7 @@
         0.6,
         0.3
       ],
-      "source": "Samsung CL03A105MP3NSNC reference sheet A, 0.60 and 0.30 \u00b10.05 mm",
+      "source": "Samsung CL03A105MP3NSNC reference sheet A, 0.60 and 0.30 ±0.05 mm",
       "max_size_mm": [
         0.65,
         0.35
@@ -550,7 +550,7 @@
         0.6,
         0.3
       ],
-      "source": "Samsung CL03A105MP3NSNC reference sheet A, 0.60 and 0.30 \u00b10.05 mm",
+      "source": "Samsung CL03A105MP3NSNC reference sheet A, 0.60 and 0.30 ±0.05 mm",
       "max_size_mm": [
         0.65,
         0.35
@@ -562,7 +562,7 @@
         0.6,
         0.3
       ],
-      "source": "Murata GRM033C71C104KE14_ reference sheet \u00a73, 0.60 and 0.30 \u00b10.03 mm",
+      "source": "Murata GRM033C71C104KE14_ reference sheet §3, 0.60 and 0.30 ±0.03 mm",
       "max_size_mm": [
         0.63,
         0.33
@@ -574,7 +574,7 @@
         0.6,
         0.3
       ],
-      "source": "Murata GRM033C71C104KE14_ reference sheet \u00a73, 0.60 and 0.30 \u00b10.03 mm",
+      "source": "Murata GRM033C71C104KE14_ reference sheet §3, 0.60 and 0.30 ±0.03 mm",
       "max_size_mm": [
         0.63,
         0.33
@@ -586,7 +586,7 @@
         0.6,
         0.3
       ],
-      "source": "Murata GRM033C71C104KE14_ reference sheet \u00a73, 0.60 and 0.30 \u00b10.03 mm",
+      "source": "Murata GRM033C71C104KE14_ reference sheet §3, 0.60 and 0.30 ±0.03 mm",
       "max_size_mm": [
         0.63,
         0.33
@@ -598,7 +598,7 @@
         0.6,
         0.3
       ],
-      "source": "Samsung CL03A105MP3NSNC reference sheet A, 0.60 and 0.30 \u00b10.05 mm",
+      "source": "Samsung CL03A105MP3NSNC reference sheet A, 0.60 and 0.30 ±0.05 mm",
       "max_size_mm": [
         0.65,
         0.35
@@ -628,7 +628,7 @@
         1.7
       ],
       "minimum_gap_mm": 0.2,
-      "source": "YXC YSX211SL 2.0 x 1.6 \u00b10.1 mm package drawing"
+      "source": "YXC YSX211SL 2.0 x 1.6 ±0.1 mm package drawing"
     },
     "U61": {
       "lcsc": "C190862",
@@ -641,7 +641,7 @@
         6.1
       ],
       "minimum_gap_mm": 0.2,
-      "source": "Winbond W25Q128JV p69 \u00a710.3 WSON-P, E along local X"
+      "source": "Winbond W25Q128JV p69 §10.3 WSON-P, E along local X"
     },
     "Y3": {
       "lcsc": "C2901615",
@@ -1357,7 +1357,7 @@
       "spacing_class": "0201"
     },
     "R45": {
-      "lcsc": "C274879",
+      "lcsc": "C155737",
       "size_mm": [
         0.6,
         0.3
@@ -1371,7 +1371,7 @@
       "spacing_class": "0201"
     },
     "RH12": {
-      "lcsc": "C295774",
+      "lcsc": "C138135",
       "size_mm": [
         0.6,
         0.3
@@ -1706,18 +1706,18 @@
       "spacing_class": "0603"
     },
     "C40": {
-      "lcsc": "C96446",
       "size_mm": [
-        1.6,
-        0.8
+        1.0,
+        0.5
       ],
       "max_size_mm": [
-        1.8,
-        1
+        1.2,
+        0.7
       ],
       "minimum_gap_mm": 0.2,
-      "source": "Samsung CL10A106MA8NRN section B",
-      "spacing_class": "0603"
+      "spacing_class": "0402",
+      "source": "Samsung CL05A226MQ5QUNC section B and reflow p33, +/-0.20 mm",
+      "lcsc": "C105226"
     },
     "C5": {
       "lcsc": "C96446",
@@ -1788,6 +1788,34 @@
       "minimum_gap_mm": 0.2,
       "source": "Johanson 2450AT07A0100001T Rev 4.1 p2, 0.37 mm maximum height",
       "spacing_class": "0402"
+    },
+    "U4": {
+      "size_mm": [
+        1.106,
+        0.706
+      ],
+      "max_size_mm": [
+        1.126,
+        0.726
+      ],
+      "minimum_gap_mm": 0.2,
+      "spacing_class": "BGA",
+      "source": "TI TPS22950 SLVSFJ2B pp 4, 21-23. YBH0006-C02 A1 bottom left, NSMD and 75 um stencil",
+      "lcsc": "C3230039"
+    },
+    "U5": {
+      "size_mm": [
+        1.106,
+        0.706
+      ],
+      "max_size_mm": [
+        1.126,
+        0.726
+      ],
+      "minimum_gap_mm": 0.2,
+      "spacing_class": "BGA",
+      "source": "TI TPS22950 SLVSFJ2B pp 4, 21-23. YBH0006-C02 A1 bottom left, NSMD and 75 um stencil",
+      "lcsc": "C3230039"
     }
   },
   "startup": {
@@ -2203,25 +2231,28 @@
         "wall_um": 20.0,
         "currents_A": {
           "/Dual USB-C Power{slash}Data, Status LEDs & CYW43438 Wi-Fi{slash}BT/TYPEC1_VBUS": {
-            "TYPEC1.A4B9": -1.88,
-            "U6.5": 1.88
+            "TYPEC1.A4B9": -1.896,
+            "U6.5": 1.896
           },
           "+5V": {
-            "U6.6": -1.88,
+            "U6.6": -1.896,
             "U2.2": 0.22,
             "U2.17": 0.37,
             "U2.20": 0.36,
             "U3.4": 0.38,
-            "U4.5": 0.5,
-            "U5.5": 0.05
+            "U4.B1": 0.5055,
+            "U5.B1": 0.0605
           },
           "/Dual USB-C Power{slash}Data, Status LEDs & CYW43438 Wi-Fi{slash}BT/USB1_VBUS": {
-            "U4.1": -0.5,
-            "TYPEC2.A4B9": 0.5
+            "U4.B2": -0.5055,
+            "TYPEC2.A4B9": 0.5,
+            "R49.1": 0.0055
           },
           "/Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/HDMI_5V": {
-            "U5.1": -0.05,
-            "HDMI1.18": 0.05
+            "U5.B2": -0.0605,
+            "HDMI1.18": 0.055,
+            "RH2.1": 0.00275,
+            "RH4.1": 0.00275
           },
           "+3V3": {
             "L2.2": -0.45055999999999996,
@@ -2342,9 +2373,10 @@
             "U1.M18": 0.012
           },
           "GND": {
-            "TYPEC1.A1B12": 1.88,
+            "TYPEC1.A1B12": 1.896,
             "TYPEC2.A1B12": -0.5,
-            "HDMI1.7": -0.05,
+            "HDMI1.7": -0.0605,
+            "R49.2": -0.0055,
             "U2.21": 2.62,
             "U3.2": 0.07056000000000001,
             "U1.A1": -0.05350877192982456,
@@ -2487,7 +2519,7 @@
           {
             "name": "USB host 500 mA",
             "available_mV": 250.0,
-            "fixed_mV": 124.6,
+            "fixed_mV": 112.61699999999999,
             "path": {
               "/Dual USB-C Power{slash}Data, Status LEDs & CYW43438 Wi-Fi{slash}BT/TYPEC1_VBUS": [
                 "TYPEC1.A4B9",
@@ -2495,10 +2527,10 @@
               ],
               "+5V": [
                 "U6.6",
-                "U4.5"
+                "U4.B1"
               ],
               "/Dual USB-C Power{slash}Data, Status LEDs & CYW43438 Wi-Fi{slash}BT/USB1_VBUS": [
-                "U4.1",
+                "U4.B2",
                 "TYPEC2.A4B9"
               ],
               "GND": [
@@ -2508,9 +2540,9 @@
             }
           },
           {
-            "name": "HDMI 50 mA",
+            "name": "HDMI 55 mA",
             "available_mV": 200.0,
-            "fixed_mV": 88.6,
+            "fixed_mV": 88.58699999999999,
             "path": {
               "/Dual USB-C Power{slash}Data, Status LEDs & CYW43438 Wi-Fi{slash}BT/TYPEC1_VBUS": [
                 "TYPEC1.A4B9",
@@ -2518,10 +2550,10 @@
               ],
               "+5V": [
                 "U6.6",
-                "U5.5"
+                "U5.B1"
               ],
               "/Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/HDMI_5V": [
-                "U5.1",
+                "U5.B2",
                 "HDMI1.18"
               ],
               "GND": [
@@ -3995,8 +4027,8 @@
         "RP1": "C274341",
         "RP2": "C274341",
         "RS8": "C274346",
-        "R45": "C274879",
-        "RH12": "C295774",
+        "R45": "C155737",
+        "RH12": "C138135",
         "RH15": "C295780",
         "RS3": "C295786",
         "R8": "C295802",
@@ -4178,7 +4210,7 @@
     },
     "Samsung CL05 015": {
       "basis": "recommendation",
-      "source": "Samsung CL05A475KP5NRN p34 reflow table 1005 \u00b10.15, nominal 1.00 \u00d7 0.50 mm",
+      "source": "Samsung CL05A475KP5NRN p34 reflow table 1005 ±0.15, nominal 1.00 × 0.50 mm",
       "sha256": "ab19449e422226eace0c86ec4a84325030bd9d33c31c2d56801149ea636ee351",
       "parts": {
         "CW3": "C368809",
@@ -4209,7 +4241,7 @@
     },
     "Samsung CL10 010": {
       "basis": "recommendation",
-      "source": "Samsung CL10A475KP8NNN p33 reflow table 1608 \u00b10.10, nominal 1.60 \u00d7 0.80 mm",
+      "source": "Samsung CL10A475KP8NNN p33 reflow table 1608 ±0.10, nominal 1.60 × 0.80 mm",
       "sha256": "c58a47e601bced4e1ef5a926c578a3da490021e6909705e871fc9430139778a7",
       "parts": {
         "CW2": "C1705"
@@ -4269,10 +4301,9 @@
     },
     "Samsung CL10 020 10u": {
       "basis": "recommendation",
-      "source": "Samsung CL10A106MA8NRN p33 reflow table 1608 \u00b10.20, board selected 25% corner radius",
+      "source": "Samsung CL10A106MA8NRN p33 reflow table 1608 ±0.20, board selected 25% corner radius",
       "sha256": "58c0dd5bc062977f460dbbee0e849b67df385ba0a81127b1c2858c4885fba105",
       "parts": {
-        "C40": "C96446",
         "C5": "C96446",
         "CP1": "C96446",
         "CP6": "C96446",
@@ -4414,12 +4445,201 @@
           ]
         }
       }
+    },
+    "Samsung CL05 020 22u": {
+      "source": "Samsung CL05A226MQ5QUNC section B and reflow p33, +/-0.20 mm",
+      "sha256": "0c3e0538d16ed66351e9f618d6681de2455ea810c927024b933d148ba5dc49c9",
+      "basis": "recommendation",
+      "parts": {
+        "C40": "C105226"
+      },
+      "lands": {
+        "1": {
+          "at": [
+            -0.49,
+            0
+          ],
+          "size": [
+            0.54,
+            0.68
+          ]
+        },
+        "2": {
+          "at": [
+            0.49,
+            0
+          ],
+          "size": [
+            0.54,
+            0.68
+          ]
+        }
+      }
+    },
+    "TI YBH0006-C02": {
+      "source": "TI TPS22950 SLVSFJ2B pp 4, 21-23. YBH0006-C02 A1 bottom left, NSMD and 75 um stencil",
+      "sha256": "e0f4f5766ba30309af96287e20345b34b38986da59bb0e644bf5401e009c0c66",
+      "basis": "recommendation",
+      "parts": {
+        "U4": "C3230039",
+        "U5": "C3230039"
+      },
+      "lands": {
+        "A1": {
+          "at": [
+            -0.4,
+            0.2
+          ],
+          "size": [
+            0.2,
+            0.2
+          ],
+          "shape": "circle"
+        },
+        "A2": {
+          "at": [
+            -0.4,
+            -0.2
+          ],
+          "size": [
+            0.2,
+            0.2
+          ],
+          "shape": "circle"
+        },
+        "B1": {
+          "at": [
+            0,
+            0.2
+          ],
+          "size": [
+            0.2,
+            0.2
+          ],
+          "shape": "circle"
+        },
+        "B2": {
+          "at": [
+            0,
+            -0.2
+          ],
+          "size": [
+            0.2,
+            0.2
+          ],
+          "shape": "circle"
+        },
+        "C1": {
+          "at": [
+            0.4,
+            0.2
+          ],
+          "size": [
+            0.2,
+            0.2
+          ],
+          "shape": "circle"
+        },
+        "C2": {
+          "at": [
+            0.4,
+            -0.2
+          ],
+          "size": [
+            0.2,
+            0.2
+          ],
+          "shape": "circle"
+        }
+      },
+      "separate_paste": {
+        "A1": {
+          "at": [
+            -0.4,
+            0.2
+          ],
+          "size": [
+            0.21,
+            0.21
+          ],
+          "shape": "roundrect",
+          "corner_ratio": 0.2380952381
+        },
+        "A2": {
+          "at": [
+            -0.4,
+            -0.2
+          ],
+          "size": [
+            0.21,
+            0.21
+          ],
+          "shape": "roundrect",
+          "corner_ratio": 0.2380952381
+        },
+        "B1": {
+          "at": [
+            0,
+            0.2
+          ],
+          "size": [
+            0.21,
+            0.21
+          ],
+          "shape": "roundrect",
+          "corner_ratio": 0.2380952381
+        },
+        "B2": {
+          "at": [
+            0,
+            -0.2
+          ],
+          "size": [
+            0.21,
+            0.21
+          ],
+          "shape": "roundrect",
+          "corner_ratio": 0.2380952381
+        },
+        "C1": {
+          "at": [
+            0.4,
+            0.2
+          ],
+          "size": [
+            0.21,
+            0.21
+          ],
+          "shape": "roundrect",
+          "corner_ratio": 0.2380952381
+        },
+        "C2": {
+          "at": [
+            0.4,
+            -0.2
+          ],
+          "size": [
+            0.21,
+            0.21
+          ],
+          "shape": "roundrect",
+          "corner_ratio": 0.2380952381
+        }
+      },
+      "mask_margin_mm": {
+        "A1": 0.025,
+        "A2": 0.025,
+        "B1": 0.025,
+        "B2": 0.025,
+        "C1": 0.025,
+        "C2": 0.025
+      }
     }
   },
   "package_keepouts": {
     "U60": {
       "lcsc": "C2951523",
-      "source": "Cypress CYW43438 002-14796 Rev *M pp 87\u201388 Fig 38, Fig 39. Graphic engineering screen, bumps down.",
+      "source": "Cypress CYW43438 002-14796 Rev *M pp 87–88 Fig 38, Fig 39. Graphic engineering screen, bumps down.",
       "sha256": "d3c3a90fe12ac31b6ded813805c2a4be861a283148c97159575604e27d8e14ae",
       "margin_mm": 0.01,
       "grid": {
