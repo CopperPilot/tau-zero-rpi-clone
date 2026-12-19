@@ -1,4 +1,4 @@
-"""Local release gate. Run with REA Hardware v243 or newer and KiCad 10."""
+"""Local release gate. Run with REA Hardware v246 or newer and KiCad 10."""
 import argparse
 import sys
 import subprocess
@@ -29,14 +29,16 @@ def main():
     if report["verdict"] != "PASS" or len(report["results"]) != 1:
         raise SystemExit(1)
     result = report["results"][0]
-    if "drill_edge_crossings" not in result["metrics"].get("hdi", {}):
-        raise SystemExit("Missing HDI drill-edge review")
+    if not result["metrics"].get("spacing", {}).get("smd_spacing", {}).get("evaluated_refs"):
+        raise SystemExit("Missing reference-level assembly spacing evidence")
+    if not {"drill_edge_crossings", "plated_slot_rings"} <= result["metrics"].get("hdi", {}).keys():
+        raise SystemExit("Missing HDI drill and plated-slot review")
     if not result["metrics"].get("decoupling", {}).get("decoupling:main", {}).get("verified_feeds"):
         raise SystemExit("Missing physical capacitor feed evidence")
     if not result["metrics"].get("filled_reference", {}).get("local_pours"):
         raise SystemExit("Missing signal-layer fill measurements")
     if result["id"] != gate or result["status"] != "PASS" or not all(result["metrics"].get(k) for k in (
-            "inputs_sha256", "filled_reference", "dc_drop", "clock_paths", "startup", "load_line", "spacing", "ddr", "decoupling", "usb", "high_speed", "h616", "packages", "hdi", "manufacturing_cases", "checklist")):
+            "inputs_sha256", "filled_reference", "dc_drop", "land_patterns", "clock_paths", "startup", "load_line", "spacing", "ddr", "decoupling", "usb", "high_speed", "h616", "packages", "hdi", "manufacturing_cases", "checklist")):
         raise SystemExit("Missing required board measurements")
 
 

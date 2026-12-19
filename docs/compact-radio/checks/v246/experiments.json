@@ -1,0 +1,940 @@
+{
+  "A11": {
+    "board_sha256": "7d624ffc47e1ddac5af55e575d4f52fdf912506fe311f63723de105702e892c3",
+    "top_drill_crossings": 41,
+    "filled_land_review": 301,
+    "slot_rings": [
+      {
+        "pad": "TYPEC1.1",
+        "drill_axis": "y",
+        "end_mm": 0.15,
+        "side_mm": 0.275,
+        "minimum_mm": 0.15
+      },
+      {
+        "pad": "TYPEC1.2",
+        "drill_axis": "y",
+        "end_mm": 0.2,
+        "side_mm": 0.275,
+        "minimum_mm": 0.2
+      },
+      {
+        "pad": "TYPEC1.3",
+        "drill_axis": "y",
+        "end_mm": 0.2,
+        "side_mm": 0.275,
+        "minimum_mm": 0.2
+      },
+      {
+        "pad": "TYPEC1.4",
+        "drill_axis": "y",
+        "end_mm": 0.15,
+        "side_mm": 0.275,
+        "minimum_mm": 0.15
+      },
+      {
+        "pad": "HDMI1.20",
+        "drill_axis": "y",
+        "end_mm": 0.3,
+        "side_mm": 0.225,
+        "minimum_mm": 0.225
+      },
+      {
+        "pad": "HDMI1.21",
+        "drill_axis": "y",
+        "end_mm": 0.3,
+        "side_mm": 0.225,
+        "minimum_mm": 0.225
+      },
+      {
+        "pad": "HDMI1.22",
+        "drill_axis": "y",
+        "end_mm": 0.25,
+        "side_mm": 0.225,
+        "minimum_mm": 0.225
+      },
+      {
+        "pad": "HDMI1.23",
+        "drill_axis": "y",
+        "end_mm": 0.25,
+        "side_mm": 0.225,
+        "minimum_mm": 0.225
+      },
+      {
+        "pad": "TYPEC2.1",
+        "drill_axis": "y",
+        "end_mm": 0.15,
+        "side_mm": 0.275,
+        "minimum_mm": 0.15
+      },
+      {
+        "pad": "TYPEC2.2",
+        "drill_axis": "y",
+        "end_mm": 0.2,
+        "side_mm": 0.275,
+        "minimum_mm": 0.2
+      },
+      {
+        "pad": "TYPEC2.3",
+        "drill_axis": "y",
+        "end_mm": 0.2,
+        "side_mm": 0.275,
+        "minimum_mm": 0.2
+      },
+      {
+        "pad": "TYPEC2.4",
+        "drill_axis": "y",
+        "end_mm": 0.15,
+        "side_mm": 0.275,
+        "minimum_mm": 0.15
+      }
+    ],
+    "checked_bodies": 92,
+    "body_gap_reviews": 15,
+    "mask_nominal_mm": {
+      "TYPEC1.4/R47.1": 0.141884,
+      "TYPEC2.1/R48.2": 0.431884
+    },
+    "bypass_mm": {
+      "U60.B7": 19.302099,
+      "U1.D7": 13.388609,
+      "L2.2": 2.94549,
+      "via": 1.60713
+    },
+    "tracks": 3846,
+    "vias": 1073,
+    "USB": {
+      "tracks": 126,
+      "vias": 27,
+      "same_as_A11": true
+    },
+    "HDMI": {
+      "tracks": 118,
+      "vias": 16,
+      "same_as_A11": true
+    },
+    "LPDDR": {
+      "tracks": 621,
+      "vias": 164,
+      "same_as_A11": true
+    },
+    "RF": {
+      "tracks": 19,
+      "vias": 0,
+      "same_as_A11": true
+    }
+  },
+  "M7": {
+    "board_sha256": "6117410f07cbcceb385c979b82b1d1671105a57c67526c96916655cb03a2cb07",
+    "top_drill_crossings": 35,
+    "filled_land_review": 289,
+    "slot_rings": [
+      {
+        "pad": "TYPEC1.1",
+        "drill_axis": "y",
+        "end_mm": 0.15,
+        "side_mm": 0.275,
+        "minimum_mm": 0.15
+      },
+      {
+        "pad": "TYPEC1.2",
+        "drill_axis": "y",
+        "end_mm": 0.2,
+        "side_mm": 0.275,
+        "minimum_mm": 0.2
+      },
+      {
+        "pad": "TYPEC1.3",
+        "drill_axis": "y",
+        "end_mm": 0.2,
+        "side_mm": 0.275,
+        "minimum_mm": 0.2
+      },
+      {
+        "pad": "TYPEC1.4",
+        "drill_axis": "y",
+        "end_mm": 0.15,
+        "side_mm": 0.275,
+        "minimum_mm": 0.15
+      },
+      {
+        "pad": "HDMI1.20",
+        "drill_axis": "y",
+        "end_mm": 0.3,
+        "side_mm": 0.225,
+        "minimum_mm": 0.225
+      },
+      {
+        "pad": "HDMI1.21",
+        "drill_axis": "y",
+        "end_mm": 0.3,
+        "side_mm": 0.225,
+        "minimum_mm": 0.225
+      },
+      {
+        "pad": "HDMI1.22",
+        "drill_axis": "y",
+        "end_mm": 0.25,
+        "side_mm": 0.225,
+        "minimum_mm": 0.225
+      },
+      {
+        "pad": "HDMI1.23",
+        "drill_axis": "y",
+        "end_mm": 0.25,
+        "side_mm": 0.225,
+        "minimum_mm": 0.225
+      },
+      {
+        "pad": "TYPEC2.1",
+        "drill_axis": "y",
+        "end_mm": 0.15,
+        "side_mm": 0.275,
+        "minimum_mm": 0.15
+      },
+      {
+        "pad": "TYPEC2.2",
+        "drill_axis": "y",
+        "end_mm": 0.2,
+        "side_mm": 0.275,
+        "minimum_mm": 0.2
+      },
+      {
+        "pad": "TYPEC2.3",
+        "drill_axis": "y",
+        "end_mm": 0.2,
+        "side_mm": 0.275,
+        "minimum_mm": 0.2
+      },
+      {
+        "pad": "TYPEC2.4",
+        "drill_axis": "y",
+        "end_mm": 0.15,
+        "side_mm": 0.275,
+        "minimum_mm": 0.15
+      }
+    ],
+    "checked_bodies": 92,
+    "body_gap_reviews": 0,
+    "mask_nominal_mm": {
+      "TYPEC1.4/R47.1": 0.115,
+      "TYPEC2.1/R48.2": 0.124
+    },
+    "bypass_mm": {
+      "U60.B7": 19.302099,
+      "U1.D7": 13.388609,
+      "L2.2": 3.155608,
+      "via": 1.60713
+    },
+    "tracks": 3844,
+    "vias": 1073,
+    "saved": {
+      "violations": 0,
+      "unconnected_items": 0,
+      "schematic_parity": 0
+    },
+    "USB": {
+      "tracks": 126,
+      "vias": 27,
+      "same_as_A11": true
+    },
+    "HDMI": {
+      "tracks": 118,
+      "vias": 16,
+      "same_as_A11": true
+    },
+    "LPDDR": {
+      "tracks": 621,
+      "vias": 164,
+      "same_as_A11": true
+    },
+    "RF": {
+      "tracks": 19,
+      "vias": 0,
+      "same_as_A11": true
+    }
+  },
+  "M15": {
+    "board_sha256": "36920f954d649d4a80ce9b507d5fc369956018281a64a915151a98b316d9622c",
+    "top_drill_crossings": 33,
+    "filled_land_review": 289,
+    "slot_rings": [
+      {
+        "pad": "TYPEC1.1",
+        "drill_axis": "y",
+        "end_mm": 0.15,
+        "side_mm": 0.275,
+        "minimum_mm": 0.15
+      },
+      {
+        "pad": "TYPEC1.2",
+        "drill_axis": "y",
+        "end_mm": 0.2,
+        "side_mm": 0.275,
+        "minimum_mm": 0.2
+      },
+      {
+        "pad": "TYPEC1.3",
+        "drill_axis": "y",
+        "end_mm": 0.2,
+        "side_mm": 0.275,
+        "minimum_mm": 0.2
+      },
+      {
+        "pad": "TYPEC1.4",
+        "drill_axis": "y",
+        "end_mm": 0.15,
+        "side_mm": 0.275,
+        "minimum_mm": 0.15
+      },
+      {
+        "pad": "HDMI1.20",
+        "drill_axis": "y",
+        "end_mm": 0.3,
+        "side_mm": 0.225,
+        "minimum_mm": 0.225
+      },
+      {
+        "pad": "HDMI1.21",
+        "drill_axis": "y",
+        "end_mm": 0.3,
+        "side_mm": 0.225,
+        "minimum_mm": 0.225
+      },
+      {
+        "pad": "HDMI1.22",
+        "drill_axis": "y",
+        "end_mm": 0.25,
+        "side_mm": 0.225,
+        "minimum_mm": 0.225
+      },
+      {
+        "pad": "HDMI1.23",
+        "drill_axis": "y",
+        "end_mm": 0.25,
+        "side_mm": 0.225,
+        "minimum_mm": 0.225
+      },
+      {
+        "pad": "TYPEC2.1",
+        "drill_axis": "y",
+        "end_mm": 0.15,
+        "side_mm": 0.275,
+        "minimum_mm": 0.15
+      },
+      {
+        "pad": "TYPEC2.2",
+        "drill_axis": "y",
+        "end_mm": 0.2,
+        "side_mm": 0.275,
+        "minimum_mm": 0.2
+      },
+      {
+        "pad": "TYPEC2.3",
+        "drill_axis": "y",
+        "end_mm": 0.2,
+        "side_mm": 0.275,
+        "minimum_mm": 0.2
+      },
+      {
+        "pad": "TYPEC2.4",
+        "drill_axis": "y",
+        "end_mm": 0.15,
+        "side_mm": 0.275,
+        "minimum_mm": 0.15
+      }
+    ],
+    "checked_bodies": 92,
+    "body_gap_reviews": 0,
+    "mask_nominal_mm": {
+      "TYPEC1.4/R47.1": 0.089999,
+      "TYPEC2.1/R48.2": 0.09
+    },
+    "bypass_mm": {
+      "U60.B7": 1.959898,
+      "U1.D7": 13.122083,
+      "L2.2": 22.597483,
+      "via": 0.675809
+    },
+    "tracks": 3840,
+    "vias": 1073,
+    "saved": {
+      "violations": 0,
+      "unconnected_items": 0,
+      "schematic_parity": 0
+    },
+    "USB": {
+      "tracks": 126,
+      "vias": 27,
+      "same_as_A11": true
+    },
+    "HDMI": {
+      "tracks": 118,
+      "vias": 16,
+      "same_as_A11": true
+    },
+    "LPDDR": {
+      "tracks": 621,
+      "vias": 164,
+      "same_as_A11": true
+    },
+    "RF": {
+      "tracks": 19,
+      "vias": 0,
+      "same_as_A11": true
+    }
+  },
+  "M17": {
+    "board_sha256": "bb0494ff77006ca4b26d7d590c9e00822656fd0ce103e824278cda1357377ad3",
+    "top_drill_crossings": 33,
+    "filled_land_review": 288,
+    "slot_rings": [
+      {
+        "pad": "TYPEC1.1",
+        "drill_axis": "y",
+        "end_mm": 0.15,
+        "side_mm": 0.275,
+        "minimum_mm": 0.15
+      },
+      {
+        "pad": "TYPEC1.2",
+        "drill_axis": "y",
+        "end_mm": 0.2,
+        "side_mm": 0.275,
+        "minimum_mm": 0.2
+      },
+      {
+        "pad": "TYPEC1.3",
+        "drill_axis": "y",
+        "end_mm": 0.2,
+        "side_mm": 0.275,
+        "minimum_mm": 0.2
+      },
+      {
+        "pad": "TYPEC1.4",
+        "drill_axis": "y",
+        "end_mm": 0.15,
+        "side_mm": 0.275,
+        "minimum_mm": 0.15
+      },
+      {
+        "pad": "HDMI1.20",
+        "drill_axis": "y",
+        "end_mm": 0.3,
+        "side_mm": 0.225,
+        "minimum_mm": 0.225
+      },
+      {
+        "pad": "HDMI1.21",
+        "drill_axis": "y",
+        "end_mm": 0.3,
+        "side_mm": 0.225,
+        "minimum_mm": 0.225
+      },
+      {
+        "pad": "HDMI1.22",
+        "drill_axis": "y",
+        "end_mm": 0.25,
+        "side_mm": 0.225,
+        "minimum_mm": 0.225
+      },
+      {
+        "pad": "HDMI1.23",
+        "drill_axis": "y",
+        "end_mm": 0.25,
+        "side_mm": 0.225,
+        "minimum_mm": 0.225
+      },
+      {
+        "pad": "TYPEC2.1",
+        "drill_axis": "y",
+        "end_mm": 0.15,
+        "side_mm": 0.275,
+        "minimum_mm": 0.15
+      },
+      {
+        "pad": "TYPEC2.2",
+        "drill_axis": "y",
+        "end_mm": 0.2,
+        "side_mm": 0.275,
+        "minimum_mm": 0.2
+      },
+      {
+        "pad": "TYPEC2.3",
+        "drill_axis": "y",
+        "end_mm": 0.2,
+        "side_mm": 0.275,
+        "minimum_mm": 0.2
+      },
+      {
+        "pad": "TYPEC2.4",
+        "drill_axis": "y",
+        "end_mm": 0.15,
+        "side_mm": 0.275,
+        "minimum_mm": 0.15
+      }
+    ],
+    "checked_bodies": 92,
+    "body_gap_reviews": 0,
+    "mask_nominal_mm": {
+      "TYPEC1.4/R47.1": 0.169999,
+      "TYPEC2.1/R48.2": 0.25
+    },
+    "bypass_mm": {
+      "U60.B7": 1.959898,
+      "U1.D7": 13.122083,
+      "L2.2": 22.597483,
+      "via": 0.675809
+    },
+    "tracks": 3842,
+    "vias": 1073,
+    "saved": {
+      "violations": 0,
+      "unconnected_items": 0,
+      "schematic_parity": 0
+    },
+    "USB": {
+      "tracks": 126,
+      "vias": 27,
+      "same_as_A11": true
+    },
+    "HDMI": {
+      "tracks": 118,
+      "vias": 16,
+      "same_as_A11": true
+    },
+    "LPDDR": {
+      "tracks": 621,
+      "vias": 164,
+      "same_as_A11": true
+    },
+    "RF": {
+      "tracks": 19,
+      "vias": 0,
+      "same_as_A11": true
+    }
+  },
+  "M18": {
+    "board_sha256": "729ae5b9de50c21c2c057dad911aec02fbd92d3f440efb788538b90d7eedd178",
+    "top_drill_crossings": 33,
+    "filled_land_review": 289,
+    "slot_rings": [
+      {
+        "pad": "TYPEC1.1",
+        "drill_axis": "y",
+        "end_mm": 0.2,
+        "side_mm": 0.205,
+        "minimum_mm": 0.2
+      },
+      {
+        "pad": "TYPEC1.2",
+        "drill_axis": "y",
+        "end_mm": 0.2,
+        "side_mm": 0.205,
+        "minimum_mm": 0.2
+      },
+      {
+        "pad": "TYPEC1.3",
+        "drill_axis": "y",
+        "end_mm": 0.2,
+        "side_mm": 0.205,
+        "minimum_mm": 0.2
+      },
+      {
+        "pad": "TYPEC1.4",
+        "drill_axis": "y",
+        "end_mm": 0.2,
+        "side_mm": 0.205,
+        "minimum_mm": 0.2
+      },
+      {
+        "pad": "HDMI1.20",
+        "drill_axis": "y",
+        "end_mm": 0.3,
+        "side_mm": 0.225,
+        "minimum_mm": 0.225
+      },
+      {
+        "pad": "HDMI1.21",
+        "drill_axis": "y",
+        "end_mm": 0.3,
+        "side_mm": 0.225,
+        "minimum_mm": 0.225
+      },
+      {
+        "pad": "HDMI1.22",
+        "drill_axis": "y",
+        "end_mm": 0.25,
+        "side_mm": 0.225,
+        "minimum_mm": 0.225
+      },
+      {
+        "pad": "HDMI1.23",
+        "drill_axis": "y",
+        "end_mm": 0.25,
+        "side_mm": 0.225,
+        "minimum_mm": 0.225
+      },
+      {
+        "pad": "TYPEC2.1",
+        "drill_axis": "y",
+        "end_mm": 0.2,
+        "side_mm": 0.205,
+        "minimum_mm": 0.2
+      },
+      {
+        "pad": "TYPEC2.2",
+        "drill_axis": "y",
+        "end_mm": 0.2,
+        "side_mm": 0.205,
+        "minimum_mm": 0.2
+      },
+      {
+        "pad": "TYPEC2.3",
+        "drill_axis": "y",
+        "end_mm": 0.2,
+        "side_mm": 0.205,
+        "minimum_mm": 0.2
+      },
+      {
+        "pad": "TYPEC2.4",
+        "drill_axis": "y",
+        "end_mm": 0.2,
+        "side_mm": 0.205,
+        "minimum_mm": 0.2
+      }
+    ],
+    "checked_bodies": 92,
+    "body_gap_reviews": 0,
+    "mask_nominal_mm": {
+      "TYPEC1.4/R47.1": 0.159999,
+      "TYPEC2.1/R48.2": 0.16
+    },
+    "bypass_mm": {
+      "U60.B7": 1.959898,
+      "U1.D7": 13.122083,
+      "L2.2": 22.597483,
+      "via": 0.675809
+    },
+    "tracks": 3840,
+    "vias": 1073,
+    "saved": {
+      "violations": 23,
+      "unconnected_items": 0,
+      "schematic_parity": 0
+    },
+    "conflicts": [
+      {
+        "type": "clearance",
+        "items": [
+          "Track [Net-(U1C-AC_VRA1)] on F.Cu, length 1.4200 mm",
+          "PTH pad 4 [GND] of TYPEC2"
+        ]
+      },
+      {
+        "type": "clearance",
+        "items": [
+          "Track [PMU_SDA] on In7.Cu, length 5.8548 mm",
+          "PTH pad 1 [GND] of TYPEC1"
+        ]
+      },
+      {
+        "type": "clearance",
+        "items": [
+          "Track [USB1_DM] on In3.Cu, length 5.1700 mm",
+          "PTH pad 4 [GND] of TYPEC2"
+        ]
+      },
+      {
+        "type": "clearance",
+        "items": [
+          "Track [USB1_DP] on B.Cu, length 5.6700 mm",
+          "PTH pad 4 [GND] of TYPEC2"
+        ]
+      },
+      {
+        "type": "clearance",
+        "items": [
+          "Track [LINEOUTR] on In3.Cu, length 2.9300 mm",
+          "PTH pad 1 [GND] of TYPEC2"
+        ]
+      },
+      {
+        "type": "clearance",
+        "items": [
+          "PTH pad 1 [GND] of TYPEC2",
+          "Track [LINEOUTL] on B.Cu, length 2.1496 mm"
+        ]
+      },
+      {
+        "type": "clearance",
+        "items": [
+          "Track [UART5_RX_PH3] on B.Cu, length 4.6000 mm",
+          "PTH pad 4 [GND] of TYPEC2"
+        ]
+      },
+      {
+        "type": "clearance",
+        "items": [
+          "Track [HSCL] on In7.Cu, length 4.5500 mm",
+          "PTH pad 4 [GND] of TYPEC2"
+        ]
+      },
+      {
+        "type": "clearance",
+        "items": [
+          "Track [PMU_SCK] on In2.Cu, length 1.4284 mm",
+          "PTH pad 1 [GND] of TYPEC2"
+        ]
+      },
+      {
+        "type": "clearance",
+        "items": [
+          "PTH pad 4 [GND] of TYPEC2",
+          "Track [HSDA] on In2.Cu, length 2.0700 mm"
+        ]
+      },
+      {
+        "type": "clearance",
+        "items": [
+          "Track [/Dual USB-C Power/Data, Status LEDs & CYW43438 Wi-Fi/BT/USB1_VBUS] on In2.Cu, length 1.7950 mm",
+          "PTH pad 4 [GND] of TYPEC2"
+        ]
+      },
+      {
+        "type": "clearance",
+        "items": [
+          "PTH pad 1 [GND] of TYPEC1",
+          "Track [Net-(U2-RTCLDO)] on In6.Cu, length 4.5821 mm"
+        ]
+      },
+      {
+        "type": "clearance",
+        "items": [
+          "PTH pad 1 [GND] of TYPEC1",
+          "Track [Net-(U2-RTCLDO)] on In6.Cu, length 4.4400 mm"
+        ]
+      },
+      {
+        "type": "clearance",
+        "items": [
+          "Track [+5V] on In6.Cu, length 0.2970 mm",
+          "PTH pad 1 [GND] of TYPEC2"
+        ]
+      },
+      {
+        "type": "clearance",
+        "items": [
+          "PTH pad 1 [GND] of TYPEC2",
+          "Track [+5V] on In6.Cu, length 4.9400 mm"
+        ]
+      },
+      {
+        "type": "clearance",
+        "items": [
+          "Track [+5V] on In6.Cu, length 5.5800 mm",
+          "PTH pad 4 [GND] of TYPEC2"
+        ]
+      },
+      {
+        "type": "clearance",
+        "items": [
+          "PTH pad 4 [GND] of TYPEC1",
+          "Track [TV_OUT] on In6.Cu, length 0.7637 mm"
+        ]
+      },
+      {
+        "type": "clearance",
+        "items": [
+          "Track [TV_OUT] on In3.Cu, length 1.1879 mm",
+          "PTH pad 1 [GND] of TYPEC1"
+        ]
+      },
+      {
+        "type": "clearance",
+        "items": [
+          "PTH pad 1 [GND] of TYPEC2",
+          "Track [TV_OUT] on In6.Cu, length 5.3800 mm"
+        ]
+      },
+      {
+        "type": "clearance",
+        "items": [
+          "PTH pad 4 [GND] of TYPEC1",
+          "Track [+3V3] on In3.Cu, length 7.3100 mm"
+        ]
+      },
+      {
+        "type": "clearance",
+        "items": [
+          "Track [+3V3] on In3.Cu, length 0.0990 mm",
+          "PTH pad 4 [GND] of TYPEC2"
+        ]
+      },
+      {
+        "type": "clearance",
+        "items": [
+          "Track [+3V3] on In3.Cu, length 3.4200 mm",
+          "PTH pad 4 [GND] of TYPEC2"
+        ]
+      },
+      {
+        "type": "clearance",
+        "items": [
+          "Track [+3V3] on In3.Cu, length 1.7600 mm",
+          "PTH pad 4 [GND] of TYPEC2"
+        ]
+      }
+    ],
+    "USB": {
+      "tracks": 126,
+      "vias": 27,
+      "same_as_A11": true
+    },
+    "HDMI": {
+      "tracks": 118,
+      "vias": 16,
+      "same_as_A11": true
+    },
+    "LPDDR": {
+      "tracks": 621,
+      "vias": 164,
+      "same_as_A11": true
+    },
+    "RF": {
+      "tracks": 19,
+      "vias": 0,
+      "same_as_A11": true
+    }
+  },
+  "M19": {
+    "board_sha256": "afb8a4f15834c612a4e6e0f523aade4efa85f24e3ac0ddd1a6bee442430d4d52",
+    "top_drill_crossings": 33,
+    "filled_land_review": 289,
+    "slot_rings": [
+      {
+        "pad": "TYPEC1.1",
+        "drill_axis": "y",
+        "end_mm": 0.15,
+        "side_mm": 0.205,
+        "minimum_mm": 0.15
+      },
+      {
+        "pad": "TYPEC1.2",
+        "drill_axis": "y",
+        "end_mm": 0.2,
+        "side_mm": 0.205,
+        "minimum_mm": 0.2
+      },
+      {
+        "pad": "TYPEC1.3",
+        "drill_axis": "y",
+        "end_mm": 0.2,
+        "side_mm": 0.205,
+        "minimum_mm": 0.2
+      },
+      {
+        "pad": "TYPEC1.4",
+        "drill_axis": "y",
+        "end_mm": 0.15,
+        "side_mm": 0.205,
+        "minimum_mm": 0.15
+      },
+      {
+        "pad": "HDMI1.20",
+        "drill_axis": "y",
+        "end_mm": 0.3,
+        "side_mm": 0.225,
+        "minimum_mm": 0.225
+      },
+      {
+        "pad": "HDMI1.21",
+        "drill_axis": "y",
+        "end_mm": 0.3,
+        "side_mm": 0.225,
+        "minimum_mm": 0.225
+      },
+      {
+        "pad": "HDMI1.22",
+        "drill_axis": "y",
+        "end_mm": 0.25,
+        "side_mm": 0.225,
+        "minimum_mm": 0.225
+      },
+      {
+        "pad": "HDMI1.23",
+        "drill_axis": "y",
+        "end_mm": 0.25,
+        "side_mm": 0.225,
+        "minimum_mm": 0.225
+      },
+      {
+        "pad": "TYPEC2.1",
+        "drill_axis": "y",
+        "end_mm": 0.15,
+        "side_mm": 0.205,
+        "minimum_mm": 0.15
+      },
+      {
+        "pad": "TYPEC2.2",
+        "drill_axis": "y",
+        "end_mm": 0.2,
+        "side_mm": 0.205,
+        "minimum_mm": 0.2
+      },
+      {
+        "pad": "TYPEC2.3",
+        "drill_axis": "y",
+        "end_mm": 0.2,
+        "side_mm": 0.205,
+        "minimum_mm": 0.2
+      },
+      {
+        "pad": "TYPEC2.4",
+        "drill_axis": "y",
+        "end_mm": 0.15,
+        "side_mm": 0.205,
+        "minimum_mm": 0.15
+      }
+    ],
+    "checked_bodies": 92,
+    "body_gap_reviews": 0,
+    "mask_nominal_mm": {
+      "TYPEC1.4/R47.1": 0.159999,
+      "TYPEC2.1/R48.2": 0.16
+    },
+    "bypass_mm": {
+      "U60.B7": 1.959898,
+      "U1.D7": 13.122083,
+      "L2.2": 22.597483,
+      "via": 0.675809
+    },
+    "tracks": 3840,
+    "vias": 1073,
+    "saved": {
+      "violations": 0,
+      "unconnected_items": 0,
+      "schematic_parity": 0
+    },
+    "USB": {
+      "tracks": 126,
+      "vias": 27,
+      "same_as_A11": true
+    },
+    "HDMI": {
+      "tracks": 118,
+      "vias": 16,
+      "same_as_A11": true
+    },
+    "LPDDR": {
+      "tracks": 621,
+      "vias": 164,
+      "same_as_A11": true
+    },
+    "RF": {
+      "tracks": 19,
+      "vias": 0,
+      "same_as_A11": true
+    }
+  }
+}
