@@ -1,5 +1,7 @@
 # Tau Zero: a 65 × 30 mm quad-core SBC with 32-bit LPDDR4, routed by CopperPilot
 
+**[Actual trace impedances and 720 layer orders](docs/compact-radio/checks/v251/README.md)** · REA v251 · Fabrication and assembly hold
+
 **[H19 antenna window, RF return and JLCDFM recheck](docs/compact-radio/checks/v249/README.md)** · REA v249 · Fabrication and assembly hold
 
 **[G20 radio regulator components, copper and residual capacitance](docs/compact-radio/checks/v248/README.md)** · REA v248 · Fabrication and assembly hold

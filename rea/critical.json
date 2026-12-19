@@ -5438,5 +5438,32 @@
     "reference": "In1.Cu",
     "ground": "GND",
     "max_bend_deg": 45.0
+  },
+  "line_sections": {
+    "basis": "Quasi-TEM engineering screen of uniform straight sections with continuous ideal reference planes. Three-width parallel window and tolerance are heuristic. No evidence credit for absent geometry. JLCPCB general coating dimensions and Dk are assumptions for HDI.",
+    "groups": [
+      "DDR_CK",
+      "DDR_DQS0",
+      "DDR_DQS1",
+      "DDR_DQS2",
+      "DDR_DQS3",
+      "DDR_CA",
+      "DDR_CKE",
+      "DDR_BYTE0",
+      "DDR_BYTE1",
+      "DDR_BYTE2",
+      "DDR_BYTE3",
+      "HDMI_TMDS",
+      "USB_DIFF"
+    ],
+    "extra_ohm": {
+      "RF_LINE": 50
+    },
+    "tolerance": 0.1,
+    "report_length_mm": 1.0,
+    "mask_mm": 0.01524,
+    "mask_base_mm": 0.03048,
+    "mask_dk": 3.8,
+    "resolution": 32
   }
 }
