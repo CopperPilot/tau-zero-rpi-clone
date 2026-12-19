@@ -1648,6 +1648,132 @@
       "minimum_gap_mm": 0.2,
       "spacing_class": "BGA",
       "source": "Cypress 002-14796 Rev *M, Figure 38. Local axes with A1 at bottom left."
+    },
+    "CW3": {
+      "lcsc": "C368809",
+      "size_mm": [
+        1,
+        0.5
+      ],
+      "max_size_mm": [
+        1.15,
+        0.65
+      ],
+      "minimum_gap_mm": 0.2,
+      "source": "CL05A475KP5NRNC section B",
+      "spacing_class": "0402"
+    },
+    "CW6": {
+      "lcsc": "C368809",
+      "size_mm": [
+        1,
+        0.5
+      ],
+      "max_size_mm": [
+        1.15,
+        0.65
+      ],
+      "minimum_gap_mm": 0.2,
+      "source": "CL05A475KP5NRNC section B",
+      "spacing_class": "0402"
+    },
+    "CW2": {
+      "lcsc": "C1705",
+      "size_mm": [
+        1.6,
+        0.8
+      ],
+      "max_size_mm": [
+        1.7,
+        0.9
+      ],
+      "minimum_gap_mm": 0.2,
+      "source": "CL10A475KP8NNNC section B",
+      "spacing_class": "0603"
+    },
+    "L3": {
+      "lcsc": "C365953",
+      "size_mm": [
+        1.6,
+        0.8
+      ],
+      "max_size_mm": [
+        1.8,
+        1.0
+      ],
+      "minimum_gap_mm": 0.2,
+      "source": "CPY160808T p3, Configuration and Dimensions",
+      "spacing_class": "0603"
+    },
+    "C40": {
+      "lcsc": "C96446",
+      "size_mm": [
+        1.6,
+        0.8
+      ],
+      "max_size_mm": [
+        1.8,
+        1
+      ],
+      "minimum_gap_mm": 0.2,
+      "source": "Samsung CL10A106MA8NRN section B",
+      "spacing_class": "0603"
+    },
+    "C5": {
+      "lcsc": "C96446",
+      "size_mm": [
+        1.6,
+        0.8
+      ],
+      "max_size_mm": [
+        1.8,
+        1
+      ],
+      "minimum_gap_mm": 0.2,
+      "source": "Samsung CL10A106MA8NRN section B",
+      "spacing_class": "0603"
+    },
+    "CP1": {
+      "lcsc": "C96446",
+      "size_mm": [
+        1.6,
+        0.8
+      ],
+      "max_size_mm": [
+        1.8,
+        1
+      ],
+      "minimum_gap_mm": 0.2,
+      "source": "Samsung CL10A106MA8NRN section B",
+      "spacing_class": "0603"
+    },
+    "CP6": {
+      "lcsc": "C96446",
+      "size_mm": [
+        1.6,
+        0.8
+      ],
+      "max_size_mm": [
+        1.8,
+        1
+      ],
+      "minimum_gap_mm": 0.2,
+      "source": "Samsung CL10A106MA8NRN section B",
+      "spacing_class": "0603"
+    },
+    "CP9": {
+      "lcsc": "C96446",
+      "size_mm": [
+        1.6,
+        0.8
+      ],
+      "max_size_mm": [
+        1.8,
+        1
+      ],
+      "minimum_gap_mm": 0.2,
+      "source": "Samsung CL10A106MA8NRN section B",
+      "spacing_class": "0603"
     }
   },
   "startup": {
@@ -4033,6 +4159,135 @@
           ]
         }
       }
+    },
+    "Samsung CL05 015": {
+      "basis": "recommendation",
+      "source": "Samsung CL05A475KP5NRN p34 reflow table 1005 \u00b10.15, nominal 1.00 \u00d7 0.50 mm",
+      "sha256": "ab19449e422226eace0c86ec4a84325030bd9d33c31c2d56801149ea636ee351",
+      "parts": {
+        "CW3": "C368809",
+        "CW6": "C368809"
+      },
+      "lands": {
+        "1": {
+          "at": [
+            -0.46,
+            0
+          ],
+          "size": [
+            0.52,
+            0.62
+          ]
+        },
+        "2": {
+          "at": [
+            0.46,
+            0
+          ],
+          "size": [
+            0.52,
+            0.62
+          ]
+        }
+      }
+    },
+    "Samsung CL10 010": {
+      "basis": "recommendation",
+      "source": "Samsung CL10A475KP8NNN p33 reflow table 1608 \u00b10.10, nominal 1.60 \u00d7 0.80 mm",
+      "sha256": "c58a47e601bced4e1ef5a926c578a3da490021e6909705e871fc9430139778a7",
+      "parts": {
+        "CW2": "C1705"
+      },
+      "lands": {
+        "1": {
+          "at": [
+            -0.7,
+            0
+          ],
+          "size": [
+            0.74,
+            0.84
+          ]
+        },
+        "2": {
+          "at": [
+            0.7,
+            0
+          ],
+          "size": [
+            0.74,
+            0.84
+          ]
+        }
+      }
+    },
+    "Chilisin CPY160808T": {
+      "basis": "recommendation",
+      "source": "Chilisin CPY160808T p8 recommended pattern, A 0.74 B 1.98 C 0.78 mm",
+      "sha256": "2adc38931f084cf84c7a16c42ec289bb6f771ebc5ab8b7031a1d325e2227c9ef",
+      "parts": {
+        "L3": "C365953"
+      },
+      "lands": {
+        "1": {
+          "at": [
+            -0.68,
+            0
+          ],
+          "size": [
+            0.62,
+            0.78
+          ]
+        },
+        "2": {
+          "at": [
+            0.68,
+            0
+          ],
+          "size": [
+            0.62,
+            0.78
+          ]
+        }
+      }
+    },
+    "Samsung CL10 020 10u": {
+      "basis": "recommendation",
+      "source": "Samsung CL10A106MA8NRN p33 reflow table 1608 \u00b10.20, board selected 25% corner radius",
+      "sha256": "58c0dd5bc062977f460dbbee0e849b67df385ba0a81127b1c2858c4885fba105",
+      "parts": {
+        "C40": "C96446",
+        "C5": "C96446",
+        "CP1": "C96446",
+        "CP6": "C96446",
+        "CP9": "C96446"
+      },
+      "lands": {
+        "1": {
+          "at": [
+            -0.775,
+            0
+          ],
+          "size": [
+            0.825,
+            0.95
+          ],
+          "shape": "roundrect",
+          "corner_ratio": 0.25
+        },
+        "2": {
+          "at": [
+            0.775,
+            0
+          ],
+          "size": [
+            0.825,
+            0.95
+          ],
+          "shape": "roundrect",
+          "corner_ratio": 0.25
+        }
+      }
     }
   },
   "package_keepouts": {
@@ -4824,6 +5079,236 @@
         ]
       },
       "basis": "graphic"
+    }
+  },
+  "mlcc": {
+    "parts": {
+      "C368809": {
+        "source": "Samsung CL05A475KP5NRNC characteristics chart 3 at 1 kHz, 0.5 Vrms. Approximate retention rounded down for the screen.",
+        "basis": "typical",
+        "sha256": "6b1d75503fd8f557ed030d8ec11f2ceaa3fbd5f4098b0cbf52698d5d47210c15",
+        "mpn": "CL05A475KP5NRNC",
+        "rated_V": 10,
+        "nominal_uF": 4.7,
+        "tolerance": 0.1,
+        "bias": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0.855
+          ],
+          [
+            1.35,
+            0.77
+          ],
+          [
+            1.45,
+            0.745
+          ],
+          [
+            1.5,
+            0.735
+          ],
+          [
+            2,
+            0.61
+          ],
+          [
+            3,
+            0.435
+          ],
+          [
+            3.3,
+            0.395
+          ],
+          [
+            3.5,
+            0.375
+          ],
+          [
+            3.6,
+            0.365
+          ],
+          [
+            4,
+            0.32
+          ]
+        ]
+      },
+      "C1705": {
+        "source": "Samsung CL10A475KP8NNNC characteristics chart 3 at 1 kHz, 1 Vrms. Approximate retention rounded down for the screen.",
+        "basis": "typical",
+        "sha256": "5f7131473f04525f441d7e31072bea5dbc2084e011abd51c0fecbe8a5d991535",
+        "mpn": "CL10A475KP8NNNC",
+        "rated_V": 10,
+        "nominal_uF": 4.7,
+        "tolerance": 0.1,
+        "bias": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0.88
+          ],
+          [
+            1.35,
+            0.81
+          ],
+          [
+            1.45,
+            0.79
+          ],
+          [
+            1.5,
+            0.775
+          ],
+          [
+            2,
+            0.66
+          ],
+          [
+            3,
+            0.48
+          ],
+          [
+            3.3,
+            0.435
+          ],
+          [
+            3.5,
+            0.41
+          ],
+          [
+            3.6,
+            0.395
+          ],
+          [
+            4,
+            0.35
+          ]
+        ]
+      }
+    },
+    "requirements": {
+      "CW2": {
+        "source": "CYW43438 002-14796 Table 35, component selection and residual capacitance, conservative engineering operating point",
+        "lcsc": "C1705",
+        "electrodes": [
+          "1",
+          "2"
+        ],
+        "nets": [
+          "+3V3",
+          "GND"
+        ],
+        "anchors": [
+          "U60.B7",
+          "U60.A7"
+        ],
+        "minimum_rating_V": 10,
+        "max_tolerance": 0.2,
+        "nominal_uF": 4.7,
+        "bias_V": 3.6,
+        "minimum_uF": 0.67,
+        "max_zero_bias_uF": null,
+        "conditions": {
+          "bounded": {
+            "role": "required",
+            "thermal": 0.15,
+            "aging": 0.05,
+            "signal": 0.35,
+            "notes": "Illustrative independent losses for X5R, aging and low ripple amplitude. Typical curves only."
+          },
+          "stress": {
+            "role": "sensitivity",
+            "thermal": 0.15,
+            "aging": 0.1,
+            "signal": 0.45,
+            "notes": "Stress extra aging and lower excitation. No vendor lower bound."
+          }
+        }
+      },
+      "CW3": {
+        "source": "CYW43438 002-14796 Table 35, component selection and residual capacitance, conservative engineering operating point",
+        "lcsc": "C368809",
+        "electrodes": [
+          "1",
+          "2"
+        ],
+        "nets": [
+          "RF_135",
+          "GND"
+        ],
+        "anchors": [
+          "U60.C7",
+          "U60.A7"
+        ],
+        "minimum_rating_V": 10,
+        "max_tolerance": 0.2,
+        "nominal_uF": 4.7,
+        "bias_V": 1.45,
+        "minimum_uF": 2.0,
+        "max_zero_bias_uF": 10.0,
+        "conditions": {
+          "bounded": {
+            "role": "required",
+            "thermal": 0.15,
+            "aging": 0.05,
+            "signal": 0.2,
+            "notes": "Illustrative independent losses for X5R, aging and low ripple amplitude. Typical curves only."
+          },
+          "stress": {
+            "role": "sensitivity",
+            "thermal": 0.15,
+            "aging": 0.1,
+            "signal": 0.3,
+            "notes": "Stress extra aging and lower excitation. No vendor lower bound."
+          }
+        }
+      },
+      "CW6": {
+        "source": "CYW43438 002-14796 Table 36, component selection and residual capacitance, conservative engineering operating point",
+        "lcsc": "C368809",
+        "electrodes": [
+          "1",
+          "2"
+        ],
+        "nets": [
+          "RF_PA",
+          "GND"
+        ],
+        "anchors": [
+          "U60.E7",
+          "U60.L2"
+        ],
+        "minimum_rating_V": 10,
+        "max_tolerance": 0.1,
+        "nominal_uF": 4.7,
+        "bias_V": 3.5,
+        "minimum_uF": 1.0,
+        "max_zero_bias_uF": 5.64,
+        "conditions": {
+          "bounded": {
+            "role": "required",
+            "thermal": 0.15,
+            "aging": 0.05,
+            "signal": 0.2,
+            "notes": "Illustrative independent losses for X5R, aging and low ripple amplitude. Typical curves only."
+          },
+          "stress": {
+            "role": "sensitivity",
+            "thermal": 0.15,
+            "aging": 0.1,
+            "signal": 0.3,
+            "notes": "Stress extra aging and lower excitation. No vendor lower bound."
+          }
+        }
+      }
     }
   }
 }
