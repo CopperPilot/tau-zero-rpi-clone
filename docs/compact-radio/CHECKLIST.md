@@ -1,6 +1,6 @@
 # Tau Zero release review · 19 December 2026
 
-**[H19 electrical and manufacturing checkpoint](checks/v249/README.md)** · REA v249 · Fabrication hold. Run both modes of `tools/check_design.py`. The [prototype](checks/v249/prototype.json) and [production](checks/v249/critical.json) reports preserve all 67 criteria. Next measure transmission lines and correct 3.3 V regulation and bypass. The supplier process reply is independent of those checks.
+**[H19 transmission lines and stack decision](checks/v251/README.md)** · REA v251 · Fabrication hold. Run both modes of `tools/check_design.py`. The [prototype](checks/v251/prototype.json) and [production](checks/v251/critical.json) reports preserve all 67 criteria. S1 rejected. Next correct 3.3 V regulation and bypass, check adjacent returns and address the [H19 factory findings](checks/v249/README.md).
 
 ## Earlier checkpoints
 
