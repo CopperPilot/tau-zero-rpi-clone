@@ -4,8 +4,9 @@ import argparse
 import json
 from pathlib import Path
 
+from rea_hardware import kicad
 from rea_hardware import routing as rt
-from rea_hardware.gates import GateResult, dc_drop
+from rea_hardware.gates import GateResult, critical, dc_drop, feedback
 
 
 def profile(board, *, scale=1.0):
@@ -29,14 +30,19 @@ def profile(board, *, scale=1.0):
         raise ValueError("radio I/O and PG must share the selected supply")
     shared = pg == "+3V3"
     pg_load = {"U1.D7": 0.01, "U60.F6": 0.01}
+    # Fixed contact-current experiment. A 3.42 V set point needs more input
+    # power than the earlier 3.327 V nominal. At 4.75 V local and 86%
+    # assumed efficiency, 0.380 A provides 1.552 W (3.42 V x 0.451 A).
+    u3_input = 0.380
+    total = 1.50 + u3_input
     loads = {
-        host_in: {"TYPEC1.A4B9": -1.86, "U6.5": 1.86},
+        host_in: {"TYPEC1.A4B9": -total, "U6.5": total},
         "+5V": {
-            "U6.6": -1.86,
+            "U6.6": -total,
             "U2.2": 0.22,
             "U2.17": 0.37,
             "U2.20": 0.36,
-            "U3.4": 0.36,
+            "U3.4": u3_input,
             "U4.5": 0.5,
             "U5.5": 0.05,
         },
@@ -60,11 +66,11 @@ def profile(board, *, scale=1.0):
         },
         "+3V3_VCC_IO": {"U2.12": -0.06, **share("U1", "+3V3_VCC_IO", 0.06)},
         "GND": {
-            "TYPEC1.A1B12": 1.86,
+            "TYPEC1.A1B12": total,
             "TYPEC2.A1B12": -0.50,
             "HDMI1.7": -0.05,
             "U2.21": 2.62 if shared else 2.64,
-            "U3.2": 0.09 if shared else 0.07,
+            "U3.2": (0.45 if shared else 0.43) - u3_input,
             **share("U1", "GND", -3.05),
             **share("UD1", "GND", -0.53),
             **share("U60", "GND", -0.33),
@@ -79,6 +85,17 @@ def profile(board, *, scale=1.0):
         loads["+3V3"]["Y3.4"] = 0.00025
         loads["GND"]["Y3.2"] = -0.00025
         loads["GND"]["U3.2"] += 0.00025
+    # Include the divider at nominal voltage and a 0.25 mA scenario
+    # allocation for U7 including one default-current Rp. Both are
+    # contained in the fixed input allocation. Exclude GPIO/FPC loads.
+    for supply, ground, amps in [
+        ("R40.1", "R41.2", 0.000060),
+        ("U7.12", "U7.10", 0.000250),
+    ]:
+        loads["+3V3"]["L2.2"] -= amps
+        loads["+3V3"][supply] = amps
+        loads["GND"][ground] = -amps
+        loads["GND"]["U3.2"] += amps
     # Tie only explicitly paired supply contacts at the mating boundary.
     common = {
         host_in: [["TYPEC1.A4B9", "TYPEC1.B4A9"]],
@@ -112,7 +129,7 @@ def profile(board, *, scale=1.0):
     add(
         "USB host 500 mA",
         250,
-        1.86 * 45 + 0.5 * 80,
+        total * 45 + 0.5 * 80,
         bus,
         ("U6.6", "U4.5"),
         ("U4.1", "TYPEC2.A4B9"),
@@ -121,13 +138,17 @@ def profile(board, *, scale=1.0):
     add(
         "HDMI 50 mA",
         200,
-        1.86 * 45 + 0.05 * 80,
+        total * 45 + 0.05 * 80,
         bus,
         ("U6.6", "U5.5"),
         ("U5.1", "HDMI1.18"),
         ("HDMI1.7", "TYPEC1.A1B12"),
     )
-    low = 0.588 * (1 + 100 * 0.99 / (22 * 1.01))
+    # Simple sense-to-load allocation. The feedback gate additionally
+    # solves both polarities including controller-to-shunt ground error.
+    upper = 47_000 * 0.999 * (1 - 60 * 25e-6)
+    lower = 10_000 * 1.001 * (1 + 60 * 25e-6)
+    low = 0.588 * (1 + upper / lower) - 50e-9 * upper
     for supply, ground in (("B7", "B6"), ("F7", "G2")):
         add(
             "CYW RF " + supply,
@@ -213,9 +234,34 @@ def main():
                     }
                 )
             )
+        # Lower aggregate efficiency at U3. Supply 0.42 A at 4.75 V, enough
+        # for 0.451 A at 3.51 V with 80% conversion efficiency. Other
+        # prescribed PMIC currents, output loads and switch values unchanged.
+        stressed = cfg.cases[0].model_copy(deep=True)
+        stressed.name = "U3 input 420 mA"
+        stressed.role = "sensitivity"
+        for nodes in stressed.currents_A.values():
+            for pin, change in (
+                ("TYPEC1.A4B9", -0.04),
+                ("U6.5", 0.04),
+                ("U6.6", -0.04),
+                ("U3.4", 0.04),
+                ("TYPEC1.A1B12", 0.04),
+                ("U3.2", -0.04),
+            ):
+                if pin in nodes:
+                    nodes[pin] += change
+        for item in stressed.budgets:
+            if item.name in ("USB host 500 mA", "HDMI 50 mA"):
+                item.fixed_mV += 0.04 * 45
+        cfg.cases.append(stressed)
     if args.replay:
         r = GateResult("dc", "electrical", "Copper")
         dc_drop.check(board, cfg, r)
+        design = critical.Design.model_validate_json(
+            (args.root / "rea/critical.json").read_bytes()
+        )
+        feedback.check(board, kicad.load_board(pcb).footprints, design.feedback, r)
         print(
             json.dumps(r.metrics | {"issues": [vars(x) for x in r.findings]}, indent=2)
         )

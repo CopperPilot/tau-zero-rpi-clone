@@ -33,8 +33,19 @@ Bbat bat 0 V={bat_v}*min(1,max(0,v(phase)))
 """
 
 
+def divider(shared):
+    if not shared:
+        hi, lo, err = 100000, 22000, .01
+    else:
+        d = json.loads((Path(__file__).resolve().parents[1]/"rea/critical.json").read_text())["feedback"]["U3"]
+        hi,lo,err = d["upper"]["ohm"],d["lower"]["ohm"],d["upper"]["tolerance"]
+        if d["lower"]["tolerance"] != err or d["reference_V"] != [.588,.612]:
+            raise ValueError("Reconcile timing sensitivity with the new divider")
+    return [v*(1+hi*(1+t)/(lo*(1-t))) for v, t in [(.588, -err), (.6, 0), (.612, err)]]
+
+
 def solve(executable, wd, td, ta, ss, ven, *, shared=False):
-    ref_v = .6 * (1 + 100/22)
+    ref_v = divider(shared)[1]
     netlist = wd / "case.cir"
     netlist.write_text(deck(td, ta, ss, ven, ref_v, shared))
     result = subprocess.run([executable, "-n", "-b", str(netlist)], cwd=wd, text=True,
@@ -70,7 +81,7 @@ def main():
         cases = [solve(exe, Path(wd), *case, shared=shared)
                  for case in product((40, 500, 2000), (40, 500, 2000), (600, 1200, 2400), (1.5, 2.0))]
     # Reference spread and opposite resistor corners only.
-    source = [v*(1+100*(1+t)/(22*(1-t))) for v, t in [(.588, -.01), (.6, 0), (.612, .01)]]
+    source = divider(shared)
     if shared and any(row[f"io_minus_bat_{n}_us"] != 0 for row in cases for n in (10, 90)):
         raise ValueError("Common rail should give identical crossings in the ideal-wire model")
     print(json.dumps(dict(
