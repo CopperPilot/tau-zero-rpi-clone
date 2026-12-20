@@ -37,7 +37,7 @@ Legend: [x] done · [~] partial or carried evidence · [ ] open · (H) needs a h
 - [~] R3.03 Symbol, land and polarity audit against datasheets (148 footprints audited previously, redo for changed parts)
   - [Shared six-layer audit](dfm-9cc2732/README.md#shared-pin-audit) matched 427 pins on 18 parts. AP6212 and Samsung DDR3L still require independent maps.
 - [ ] R3.04 Every BOM line is an LCSC part with JLC assembly stock for 5 + attrition
-- [~] R3.05 ERC clean on the schematic (0 violations, 19 Dec); re-run after PCB sync
+- [~] R3.05 [ERC and board parity clean on 4b7f3d7c](input-v281/checks.json). Repeat on release board.
 
 ## R4 Power (carry 03.x)
 - [~] R4.01 Supply tree and protection (TPS22950 switches, U6, PMIC) re-checked on the new board
@@ -65,10 +65,10 @@ Legend: [x] done · [~] partial or carried evidence · [ ] open · (H) needs a h
 - [ ] R7.02 Antenna clearance and matching review (EM simulation optional; (H) if required)
 
 ## R8 Factory DFM, assembly and package (carry 07.x/08.x)
-- [~] R8.01 [c2cef8b1](usb-v280/README.md) has 864 danger and 800 warning flags across 34 analyzed checks. Inspect trace spacing and drilled clearances.
-- [~] R8.02 [724 drill hits and 175 possible via-in-pad sites](usb-v280/README.md). Verify supplier interpretation.
+- [~] R8.01 [4b7f3d7c](input-v281/README.md) JLCDFM incomplete. Re-read existing viewer. Prior 191f15f4 has 864 danger and 803 warning flags.
+- [~] R8.02 [728 drill hits and 177 possible via-in-pad sites](input-v281/README.md). Verify supplier interpretation.
 - [ ] R8.03 BOM/CPL rotations verified against the JLC preview, including BGAs and bottom-side parts
-- [~] R8.04 [c2cef8b1](usb-v280/README.md) scratch package passed. Independent replot matched 13 Gerbers and two drill files. Repeat on release board.
+- [~] R8.04 [4b7f3d7c](input-v281/README.md) scratch package passed. Independent replot matched 13 Gerbers and two drill files. Repeat on release board.
 - [ ] R8.05 Cost: parts estimate + JLC online PCB/PCBA price, labelled as estimates
 - [ ] R8.06 (H) JLC quote and engineering confirmation
 - [ ] R8.07 Checklist reviews recorded against the new board fingerprint

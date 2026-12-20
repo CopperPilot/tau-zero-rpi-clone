@@ -1,0 +1,19 @@
+{
+  "base": "4b7f3d7c352ce49f49bf7e268758e014ca9ddd9813504eaa6c497b22106035db",
+  "net": "Net-(U2-VREF)",
+  "via_mm": [
+    132.5,
+    97.705,
+    0.3,
+    0.15
+  ],
+  "opens": 162,
+  "parity": 0,
+  "findings": {
+    "via_dangling": 80,
+    "track_dangling": 10,
+    "track_not_centered_on_via": 29,
+    "isolated_copper": 37
+  },
+  "remaining": []
+}

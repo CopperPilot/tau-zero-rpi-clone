@@ -384,3 +384,7 @@ local checks. Keep the six-layer design separate from the published fab/.
 ## 20 December · REA v280
 
 [USB0 detour and PMIC pin 2](usb-v280/README.md). 168 opens, 155 warnings. Investigate TYPEC1_VBUS and supplier spacing. Fabrication hold.
+
+## 20 December · REA v281
+
+[USB-C input feed](input-v281/README.md). 163 opens and 155 warnings. Recheck factory results, PMIC switch loops and VREF. Fabrication hold.
