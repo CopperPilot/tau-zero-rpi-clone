@@ -65,8 +65,8 @@ Legend: [x] done · [~] partial or carried evidence · [ ] open · (H) needs a h
 - [ ] R7.02 Antenna clearance and matching review (EM simulation optional; (H) if required)
 
 ## R8 Factory DFM, assembly and package (carry 07.x/08.x)
-- [~] R8.01 JLCDFM on f61c9d19 found 888 danger and 779 warning flags. Five hole spacing warnings resolved. [Comparison](dfm-9cc2732/README.md). [47db2c13 review](control-v273/README.md) timed out. Recheck after routing and review exceptions.
-- [ ] R8.02 NPTH vs PTH correct in drill files; POFV sites marked
+- [~] R8.01 [47db2c13 JLCDFM](drills-v274/README.md) completed 34 checks, 889 danger and 805 warning flags. Localize pad spacing and mask regressions.
+- [~] R8.02 [718 drill hits matched and 168 possible via-in-pad sites mapped](drills-v274/README.md). Verify supplier plating and filling coverage.
 - [ ] R8.03 BOM/CPL rotations verified against the JLC preview, including BGAs and bottom-side parts
 - [~] R8.04 [47db2c13](control-v273/README.md) scratch package passed. Independent replot matched 13 Gerbers and two drill files. Repeat on release board.
 - [ ] R8.05 Cost: parts estimate + JLC online PCB/PCBA price, labelled as estimates

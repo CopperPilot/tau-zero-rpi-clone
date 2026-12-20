@@ -356,3 +356,7 @@ and plane reach for the remaining power pads. Fabrication hold.
 190 → 179 opens, 13 requested pad pairs verified saved and refilled.
 Four complete nets and two partial nets. The scratch export passes
 local checks. Keep the six-layer design separate from the published fab/.
+
+## 20 December · REA v274
+
+[Drill audit, live DFM and rejected switch-node trials](drills-v274/README.md). Keep 47db2c13 and fabrication hold.

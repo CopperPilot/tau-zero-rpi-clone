@@ -1,0 +1,188 @@
+{
+  "board_sha256": "47db2c1354fc1cfcdeba4bf14b4de6d77a8540d1e207d3e4444e7096eb52854a",
+  "archive": "Tau6L-safe-DFM-ONLY.zip",
+  "archive_sha256": "631147e2ad80fe2b566d82270cb6f92416531a69268f82992b6ec56c6921dfb2",
+  "dfm": {
+    "danger": 889,
+    "warning": 805,
+    "checks": 34,
+    "unanalyzed": 0
+  },
+  "problems": [
+    {
+      "section": "Routing layer analysis",
+      "check": "Trace width",
+      "danger": 150,
+      "warning": 0,
+      "good": 0
+    },
+    {
+      "section": "Routing layer analysis",
+      "check": "",
+      "danger": 150,
+      "warning": 0,
+      "good": 0
+    },
+    {
+      "section": "Silkscreen layer analysis",
+      "check": "Silkscreen to pad",
+      "danger": 100,
+      "warning": 0,
+      "good": 0
+    },
+    {
+      "section": "Silkscreen layer analysis",
+      "check": "Silkscreen to hole",
+      "danger": 100,
+      "warning": 0,
+      "good": 0
+    },
+    {
+      "section": "Routing layer analysis",
+      "check": "tht to smd",
+      "danger": 95,
+      "warning": 5,
+      "good": 0
+    },
+    {
+      "section": "Routing layer analysis",
+      "check": "",
+      "danger": 93,
+      "warning": 57,
+      "good": 0
+    },
+    {
+      "section": "Routing layer analysis",
+      "check": "Trace spacing",
+      "danger": 73,
+      "warning": 33,
+      "good": 41
+    },
+    {
+      "section": "Routing layer analysis",
+      "check": "Pad spacing",
+      "danger": 56,
+      "warning": 165,
+      "good": 79
+    },
+    {
+      "section": "Routing layer analysis",
+      "check": "Trace spacing",
+      "danger": 53,
+      "warning": 8,
+      "good": 3
+    },
+    {
+      "section": "Soldermask layer analysis",
+      "check": "Soldermask bridge",
+      "danger": 6,
+      "warning": 15,
+      "good": 56
+    },
+    {
+      "section": "Routing layer analysis",
+      "check": "Via to pad",
+      "danger": 5,
+      "warning": 5,
+      "good": 16
+    },
+    {
+      "section": "Routing layer analysis",
+      "check": "",
+      "danger": 4,
+      "warning": 0,
+      "good": 1
+    },
+    {
+      "section": "Soldermask layer analysis",
+      "check": "Solder mask opening exposing trace",
+      "danger": 3,
+      "warning": 52,
+      "good": 24
+    },
+    {
+      "section": "Routing layer analysis",
+      "check": "Plated through-hole to trace clearance",
+      "danger": 1,
+      "warning": 149,
+      "good": 0
+    },
+    {
+      "section": "Silkscreen layer analysis",
+      "check": "Silkscreen line width",
+      "danger": 0,
+      "warning": 100,
+      "good": 0
+    },
+    {
+      "section": "Routing layer analysis",
+      "check": "Via placed within a pad",
+      "danger": 0,
+      "warning": 54,
+      "good": 0
+    },
+    {
+      "section": "Routing layer analysis",
+      "check": "BGA pad",
+      "danger": 0,
+      "warning": 50,
+      "good": 0
+    },
+    {
+      "section": "Drill layer analysis",
+      "check": "Unconnected via",
+      "danger": 0,
+      "warning": 50,
+      "good": 0
+    },
+    {
+      "section": "Routing layer analysis",
+      "check": "Unconnected trace end",
+      "danger": 0,
+      "warning": 20,
+      "good": 0
+    },
+    {
+      "section": "Drill layer analysis",
+      "check": "Pth without pad",
+      "danger": 0,
+      "warning": 20,
+      "good": 0
+    },
+    {
+      "section": "Drill layer analysis",
+      "check": "Slot width check",
+      "danger": 0,
+      "warning": 12,
+      "good": 0
+    },
+    {
+      "section": "Soldermask layer analysis",
+      "check": "Negative soldermask expansion",
+      "danger": 0,
+      "warning": 4,
+      "good": 0
+    },
+    {
+      "section": "Drill layer analysis",
+      "check": "Missing plated through-hole",
+      "danger": 0,
+      "warning": 3,
+      "good": 0
+    },
+    {
+      "section": "Routing layer analysis",
+      "check": "Sharp trace corner",
+      "danger": 0,
+      "warning": 2,
+      "good": 0
+    },
+    {
+      "section": "Routing layer analysis",
+      "check": "Fiducial",
+      "danger": 0,
+      "warning": 1,
+      "good": 0
+    }
+  ]
+}
