@@ -1,5 +1,5 @@
 # Tau Zero pre-fab checklist: standard 6L re-scope · 19 December 2026
-[DDR3L rail connectivity](LOG.md#20-december--ddr3l-rail-connected--rea-v265) · 326 opens and 599 warnings in both KiCad runs. Fabrication hold.
+[CPU and system output distribution](LOG.md#20-december--cpu-and-system-output-distribution--rea-v266) · 308 opens and 543 warnings in both KiCad runs. Fabrication hold.
 
 
 Replaces the HDI-specific items of [the v253 register](../compact-radio/CHECKLIST.md).

@@ -259,3 +259,49 @@ Remaining warnings include 372 silk, 80 isolated copper, 103 dangling
 vias, 26 dangling tracks and 18 off-centre tracks. Next protect the
 new distribution while completing CPU and system power, U1.V19/V21
 ground escapes and high-speed routes. No manufacturing package change.
+
+## 20 December · CPU and system output distribution · REA v266
+
+Engineering draft from 8fdd422. Fabrication hold. Board SHA-256
+`4755bd11d3d5c6badaffad81daea9de3ef851b1abefe16d16f40cb31d499004f`.
+
+![In4 CPU and system supply geometry](rail-v266.png)
+
+KiCad reaches all 13 CPU pads from LP2.2 and all 17 system pads from
+LP1.2, up from one and two. All 41 DDR3L pads remain connected.
+**The switch nodes U2.18 to LP1.1 and U2.19 to LP2.1 are still open.**
+The output connectivity result does not establish regulator operation.
+
+| Trial | Opens | Reason for decision |
+|---|---:|---|
+| A | 318 | Split 3.3 V at UW1.9, CW23, CW24 and U61.3 |
+| B | 320 | Also split DDR3L |
+| D | 315 | Preserved all existing groups, CPU drop 37.01 mV in partial model |
+| M | 308 | Wider CPU path and local connections, no prior groups split |
+
+The western boundary now leaves room for 3.3 V. Removed two In4 sliver
+warnings by changing the southern boundary. CP5 moved on B.Cu to
+(135.65,108), 90 degrees, sharing the local SYS and ground vias.
+Added seven 0.30/0.15 mm through vias. The CPU feedback trace uses In2
+between USB routes. Check coupling and loop noise before accepting SI.
+
+[Regression and DC evidence](rail-v266.json). Run `rea-hw pad-regressions
+BEFORE AFTER` with and without `--refill`. Both preserve every previous
+connection across 1,062 net-assigned pads. Groups fall from 631 to 613.
+KiCad 10.0.4 ERC, parity and DRC errors zero. Saved and refilled results
+both 308 opens and 543 warnings. Eight CPU and ten system opens closed.
+Warnings include 372 silk, 90 dangling vias, 37 isolated copper, 26
+dangling tracks and 18 off-centre tracks. REA DDR findings unchanged.
+
+Strict DC solver on saved copper at 0.09 mm mesh pitch, 85 °C, 20 µm
+via wall and 1 A per independent rail split equally among its connected
+U1 and UD1 contacts. Peak supply drops are 25.64 mV CPU, 10.25 mV SYS
+and 23.92 mV DDR3L. Alternative N reduced DDR3L to 23.70 mV but raised
+CPU to 26.65 mV. Previous DDR3L result was 23.45 mV. At 0.15 mm pitch,
+D and M used the same CPU ball loads, giving 37.01 and 25.46 mV.
+Normalized supply-only comparisons exclude ground, actual workload,
+regulator dynamics and thermal validation.
+
+Next plan the two switch loops with the input capacitors, preserve USB,
+recheck U1.V19/V21 returns and rerun the physical pad comparison.
+No manufacturing package changes.
