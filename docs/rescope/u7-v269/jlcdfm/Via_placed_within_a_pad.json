@@ -1,0 +1,398 @@
+{
+  "ok": true,
+  "status": "ok",
+  "command": "dfm-details",
+  "site": "jlcpcb",
+  "url": "https://jlcdfm.com/viewer?pcbUploadFileId=657423234296926209",
+  "title": "JLCDFM Viewer - Free Online PCB DFM Tool",
+  "data": {
+    "check": "Routing layer analysis > Via placed within a pad",
+    "description": "Non through-hole vias placed within pads may affect component soldering quality. This is considered poor design. If it uses a via-in-pad plating process, these warnings can be ignored.",
+    "alert_thresholds": "",
+    "layers": [
+      {
+        "layer": "Top copper",
+        "file": "tau-zero-rpi-clone-F_Cu.gtl",
+        "danger": 0,
+        "warning": 26,
+        "good": 0,
+        "selected": true,
+        "items": [
+          {
+            "no": 1,
+            "level": "Warning",
+            "value": "null",
+            "object1": "r5.90551",
+            "object2": "r11.811"
+          },
+          {
+            "no": 2,
+            "level": "Warning",
+            "value": "null",
+            "object1": "r5.90551",
+            "object2": "r11.811"
+          },
+          {
+            "no": 3,
+            "level": "Warning",
+            "value": "null",
+            "object1": "r9.84252",
+            "object2": "r17.7165"
+          },
+          {
+            "no": 4,
+            "level": "Warning",
+            "value": "null",
+            "object1": "r9.84252",
+            "object2": "r17.7165"
+          },
+          {
+            "no": 5,
+            "level": "Warning",
+            "value": "null",
+            "object1": "r9.84252",
+            "object2": "r17.7165"
+          },
+          {
+            "no": 6,
+            "level": "Warning",
+            "value": "null",
+            "object1": "r9.84252",
+            "object2": "r17.7165"
+          },
+          {
+            "no": 7,
+            "level": "Warning",
+            "value": "null",
+            "object1": "r9.84252",
+            "object2": "r17.7165"
+          },
+          {
+            "no": 8,
+            "level": "Warning",
+            "value": "null",
+            "object1": "r9.84252",
+            "object2": "r17.7165"
+          },
+          {
+            "no": 9,
+            "level": "Warning",
+            "value": "null",
+            "object1": "r9.84252",
+            "object2": "r17.7165"
+          },
+          {
+            "no": 10,
+            "level": "Warning",
+            "value": "null",
+            "object1": "r9.84252",
+            "object2": "r17.7165"
+          },
+          {
+            "no": 11,
+            "level": "Warning",
+            "value": "null",
+            "object1": "r9.84252",
+            "object2": "r17.7165"
+          },
+          {
+            "no": 12,
+            "level": "Warning",
+            "value": "null",
+            "object1": "r9.84252",
+            "object2": "r17.7165"
+          },
+          {
+            "no": 13,
+            "level": "Warning",
+            "value": "null",
+            "object1": "r9.84252",
+            "object2": "r17.7165"
+          },
+          {
+            "no": 14,
+            "level": "Warning",
+            "value": "null",
+            "object1": "r9.84252",
+            "object2": "r17.7165"
+          },
+          {
+            "no": 15,
+            "level": "Warning",
+            "value": "null",
+            "object1": "r9.84252",
+            "object2": "r17.7165"
+          },
+          {
+            "no": 16,
+            "level": "Warning",
+            "value": "null",
+            "object1": "r9.84252",
+            "object2": "r17.7165"
+          },
+          {
+            "no": 17,
+            "level": "Warning",
+            "value": "null",
+            "object1": "r9.84252",
+            "object2": "r17.7165"
+          },
+          {
+            "no": 18,
+            "level": "Warning",
+            "value": "null",
+            "object1": "r9.84252",
+            "object2": "r17.7165"
+          },
+          {
+            "no": 19,
+            "level": "Warning",
+            "value": "null",
+            "object1": "r9.84252",
+            "object2": "r17.7165"
+          },
+          {
+            "no": 20,
+            "level": "Warning",
+            "value": "null",
+            "object1": "r9.84252",
+            "object2": "r17.7165"
+          },
+          {
+            "no": 21,
+            "level": "Warning",
+            "value": "null",
+            "object1": "r9.84252",
+            "object2": "r17.7165"
+          },
+          {
+            "no": 22,
+            "level": "Warning",
+            "value": "null",
+            "object1": "r9.84252",
+            "object2": "r17.7165"
+          },
+          {
+            "no": 23,
+            "level": "Warning",
+            "value": "null",
+            "object1": "r9.84252",
+            "object2": "r17.7165"
+          },
+          {
+            "no": 24,
+            "level": "Warning",
+            "value": "null",
+            "object1": "r9.84252",
+            "object2": "r17.7165"
+          },
+          {
+            "no": 25,
+            "level": "Warning",
+            "value": "null",
+            "object1": "r9.84252",
+            "object2": "r17.7165"
+          },
+          {
+            "no": 26,
+            "level": "Warning",
+            "value": "null",
+            "object1": "r9.84252",
+            "object2": "r17.7165"
+          }
+        ]
+      },
+      {
+        "layer": "Bottom copper",
+        "file": "tau-zero-rpi-clone-B_Cu.gbl",
+        "danger": 0,
+        "warning": 25,
+        "good": 0,
+        "selected": false,
+        "items": [
+          {
+            "no": 1,
+            "level": "Warning",
+            "value": "null",
+            "object1": "r9.84252",
+            "object2": "r17.7165"
+          },
+          {
+            "no": 2,
+            "level": "Warning",
+            "value": "null",
+            "object1": "r9.84252",
+            "object2": "r17.7165"
+          },
+          {
+            "no": 3,
+            "level": "Warning",
+            "value": "null",
+            "object1": "r9.84252",
+            "object2": "i274x.RoundRect.d40"
+          },
+          {
+            "no": 4,
+            "level": "Warning",
+            "value": "null",
+            "object1": "r9.84252",
+            "object2": "r17.7165"
+          },
+          {
+            "no": 5,
+            "level": "Warning",
+            "value": "null",
+            "object1": "r9.84252",
+            "object2": "r17.7165"
+          },
+          {
+            "no": 6,
+            "level": "Warning",
+            "value": "null",
+            "object1": "r9.84252",
+            "object2": "r17.7165"
+          },
+          {
+            "no": 7,
+            "level": "Warning",
+            "value": "null",
+            "object1": "r9.84252",
+            "object2": "r17.7165"
+          },
+          {
+            "no": 8,
+            "level": "Warning",
+            "value": "null",
+            "object1": "r9.84252",
+            "object2": "r17.7165"
+          },
+          {
+            "no": 9,
+            "level": "Warning",
+            "value": "null",
+            "object1": "r9.84252",
+            "object2": "i274x.RoundRect.d23"
+          },
+          {
+            "no": 10,
+            "level": "Warning",
+            "value": "null",
+            "object1": "r9.84252",
+            "object2": "r17.7165"
+          },
+          {
+            "no": 11,
+            "level": "Warning",
+            "value": "null",
+            "object1": "r9.84252",
+            "object2": "r17.7165"
+          },
+          {
+            "no": 12,
+            "level": "Warning",
+            "value": "null",
+            "object1": "r9.84252",
+            "object2": "r17.7165"
+          },
+          {
+            "no": 13,
+            "level": "Warning",
+            "value": "null",
+            "object1": "r9.84252",
+            "object2": "r17.7165"
+          },
+          {
+            "no": 14,
+            "level": "Warning",
+            "value": "null",
+            "object1": "r9.84252",
+            "object2": "r17.7165"
+          },
+          {
+            "no": 15,
+            "level": "Warning",
+            "value": "null",
+            "object1": "r9.84252",
+            "object2": "r17.7165"
+          },
+          {
+            "no": 16,
+            "level": "Warning",
+            "value": "null",
+            "object1": "r9.84252",
+            "object2": "i274x.RoundRect.d23"
+          },
+          {
+            "no": 17,
+            "level": "Warning",
+            "value": "null",
+            "object1": "r9.84252",
+            "object2": "r7.87402"
+          },
+          {
+            "no": 18,
+            "level": "Warning",
+            "value": "null",
+            "object1": "r9.84252",
+            "object2": "r17.7165"
+          },
+          {
+            "no": 19,
+            "level": "Warning",
+            "value": "null",
+            "object1": "r9.84252",
+            "object2": "r17.7165"
+          },
+          {
+            "no": 20,
+            "level": "Warning",
+            "value": "null",
+            "object1": "r9.84252",
+            "object2": "r17.7165"
+          },
+          {
+            "no": 21,
+            "level": "Warning",
+            "value": "null",
+            "object1": "r9.84252",
+            "object2": "r17.7165"
+          },
+          {
+            "no": 22,
+            "level": "Warning",
+            "value": "null",
+            "object1": "r9.84252",
+            "object2": "r17.7165"
+          },
+          {
+            "no": 23,
+            "level": "Warning",
+            "value": "null",
+            "object1": "r9.84252",
+            "object2": "r17.7165"
+          },
+          {
+            "no": 24,
+            "level": "Warning",
+            "value": "null",
+            "object1": "r9.84252",
+            "object2": "r7.87402"
+          },
+          {
+            "no": 25,
+            "level": "Warning",
+            "value": "null",
+            "object1": "r9.84252",
+            "object2": "r7.87402"
+          }
+        ]
+      }
+    ],
+    "kicad_pcb": "/media/NG/hs-routing-2026-12-04/r5/tau/hardware/tau-zero-rpi-clone.kicad_pcb"
+  },
+  "next_actions": [
+    "board_xy_mm is in Gerber coordinates (this project exports with a lower-left aux origin). Map to KiCad items and decide: fix, or accept with rationale.",
+    "Read the zoomed screenshots before changing the layout."
+  ],
+  "elapsed_sec": 3.52
+}
