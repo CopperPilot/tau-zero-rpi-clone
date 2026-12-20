@@ -1,0 +1,245 @@
+[
+  {
+    "temp_C": 25,
+    "plating_um": 25,
+    "amps": 1,
+    "fraction_pin17": 0.2,
+    "worst_mV": 21.072247135661893,
+    "peak_barrel_A": 0.8000000000006868,
+    "loss_mW": 20.72226538622821
+  },
+  {
+    "temp_C": 25,
+    "plating_um": 25,
+    "amps": 2,
+    "fraction_pin17": 0.2,
+    "worst_mV": 42.14449427132379,
+    "peak_barrel_A": 1.6000000000013737,
+    "loss_mW": 82.88906154491283
+  },
+  {
+    "temp_C": 25,
+    "plating_um": 25,
+    "amps": 2.5,
+    "fraction_pin17": 0.2,
+    "worst_mV": 52.680617839157335,
+    "peak_barrel_A": 2.0000000000017337,
+    "loss_mW": 129.5141586639393
+  },
+  {
+    "temp_C": 25,
+    "plating_um": 25,
+    "amps": 1,
+    "fraction_pin17": 0.5,
+    "worst_mV": 20.33737769476099,
+    "peak_barrel_A": 0.5764167914037639,
+    "loss_mW": 20.249824605894958
+  },
+  {
+    "temp_C": 25,
+    "plating_um": 25,
+    "amps": 2,
+    "fraction_pin17": 0.5,
+    "worst_mV": 40.67475538952198,
+    "peak_barrel_A": 1.1528335828075278,
+    "loss_mW": 80.99929842357983
+  },
+  {
+    "temp_C": 25,
+    "plating_um": 25,
+    "amps": 2.5,
+    "fraction_pin17": 0.5,
+    "worst_mV": 50.84344423690081,
+    "peak_barrel_A": 1.441041978509213,
+    "loss_mW": 126.56140378683513
+  },
+  {
+    "temp_C": 25,
+    "plating_um": 25,
+    "amps": 1,
+    "fraction_pin17": 0.8,
+    "worst_mV": 21.352417065729593,
+    "peak_barrel_A": 0.8000000007511001,
+    "loss_mW": 20.932392836520485
+  },
+  {
+    "temp_C": 25,
+    "plating_um": 25,
+    "amps": 2,
+    "fraction_pin17": 0.8,
+    "worst_mV": 42.70483413145919,
+    "peak_barrel_A": 1.6000000015022002,
+    "loss_mW": 83.72957134608194
+  },
+  {
+    "temp_C": 25,
+    "plating_um": 25,
+    "amps": 2.5,
+    "fraction_pin17": 0.8,
+    "worst_mV": 53.3810426643278,
+    "peak_barrel_A": 2.00000000187774,
+    "loss_mW": 130.8274552282719
+  },
+  {
+    "temp_C": 85,
+    "plating_um": 20,
+    "amps": 1,
+    "fraction_pin17": 0.2,
+    "worst_mV": 26.78016787940369,
+    "peak_barrel_A": 0.800000000000845,
+    "loss_mW": 26.27097972699745
+  },
+  {
+    "temp_C": 85,
+    "plating_um": 20,
+    "amps": 2,
+    "fraction_pin17": 0.2,
+    "worst_mV": 53.56033575880738,
+    "peak_barrel_A": 1.60000000000169,
+    "loss_mW": 105.0839189079898
+  },
+  {
+    "temp_C": 85,
+    "plating_um": 20,
+    "amps": 2.5,
+    "fraction_pin17": 0.2,
+    "worst_mV": 66.9504196985079,
+    "peak_barrel_A": 2.0000000000020886,
+    "loss_mW": 164.19362329372746
+  },
+  {
+    "temp_C": 85,
+    "plating_um": 20,
+    "amps": 1,
+    "fraction_pin17": 0.5,
+    "worst_mV": 25.685049824626013,
+    "peak_barrel_A": 0.5653744892189296,
+    "loss_mW": 25.57389211949235
+  },
+  {
+    "temp_C": 85,
+    "plating_um": 20,
+    "amps": 2,
+    "fraction_pin17": 0.5,
+    "worst_mV": 51.370099649252026,
+    "peak_barrel_A": 1.1307489784378593,
+    "loss_mW": 102.2955684779694
+  },
+  {
+    "temp_C": 85,
+    "plating_um": 20,
+    "amps": 2.5,
+    "fraction_pin17": 0.5,
+    "worst_mV": 64.21262456156671,
+    "peak_barrel_A": 1.4134362230475606,
+    "loss_mW": 159.83682574683488
+  },
+  {
+    "temp_C": 85,
+    "plating_um": 20,
+    "amps": 1,
+    "fraction_pin17": 0.8,
+    "worst_mV": 27.13587254535035,
+    "peak_barrel_A": 0.8000000001133301,
+    "loss_mW": 26.537758227037564
+  },
+  {
+    "temp_C": 85,
+    "plating_um": 20,
+    "amps": 2,
+    "fraction_pin17": 0.8,
+    "worst_mV": 54.2717450907007,
+    "peak_barrel_A": 1.6000000002266601,
+    "loss_mW": 106.15103290815026
+  },
+  {
+    "temp_C": 85,
+    "plating_um": 20,
+    "amps": 2.5,
+    "fraction_pin17": 0.8,
+    "worst_mV": 67.83968136338125,
+    "peak_barrel_A": 2.0000000002833156,
+    "loss_mW": 165.86098891901145
+  },
+  {
+    "temp_C": 105,
+    "plating_um": 15,
+    "amps": 1,
+    "fraction_pin17": 0.2,
+    "worst_mV": 29.931661998762348,
+    "peak_barrel_A": 0.7999999999998092,
+    "loss_mW": 29.252089747735347
+  },
+  {
+    "temp_C": 105,
+    "plating_um": 15,
+    "amps": 2,
+    "fraction_pin17": 0.2,
+    "worst_mV": 59.863323997524695,
+    "peak_barrel_A": 1.5999999999996184,
+    "loss_mW": 117.00835899094139
+  },
+  {
+    "temp_C": 105,
+    "plating_um": 15,
+    "amps": 2.5,
+    "fraction_pin17": 0.2,
+    "worst_mV": 74.82915499690323,
+    "peak_barrel_A": 1.9999999999995357,
+    "loss_mW": 182.82556092333272
+  },
+  {
+    "temp_C": 105,
+    "plating_um": 15,
+    "amps": 1,
+    "fraction_pin17": 0.5,
+    "worst_mV": 28.430962956730447,
+    "peak_barrel_A": 0.5528910941329613,
+    "loss_mW": 28.307068217224405
+  },
+  {
+    "temp_C": 105,
+    "plating_um": 15,
+    "amps": 2,
+    "fraction_pin17": 0.5,
+    "worst_mV": 56.861925913460894,
+    "peak_barrel_A": 1.1057821882659227,
+    "loss_mW": 113.22827286889762
+  },
+  {
+    "temp_C": 105,
+    "plating_um": 15,
+    "amps": 2.5,
+    "fraction_pin17": 0.5,
+    "worst_mV": 71.07740739182553,
+    "peak_barrel_A": 1.3822277353322652,
+    "loss_mW": 176.91917635764958
+  },
+  {
+    "temp_C": 105,
+    "plating_um": 15,
+    "amps": 1,
+    "fraction_pin17": 0.8,
+    "worst_mV": 30.328125151605033,
+    "peak_barrel_A": 0.7999999998197787,
+    "loss_mW": 29.549437111134957
+  },
+  {
+    "temp_C": 105,
+    "plating_um": 15,
+    "amps": 2,
+    "fraction_pin17": 0.8,
+    "worst_mV": 60.656250303210065,
+    "peak_barrel_A": 1.5999999996395573,
+    "loss_mW": 118.19774844453983
+  },
+  {
+    "temp_C": 105,
+    "plating_um": 15,
+    "amps": 2.5,
+    "fraction_pin17": 0.8,
+    "worst_mV": 75.82031287901279,
+    "peak_barrel_A": 1.9999999995494409,
+    "loss_mW": 184.68398194459462
+  }
+]

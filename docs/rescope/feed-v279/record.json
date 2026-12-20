@@ -1,0 +1,1100 @@
+{
+  "before": "17e4e5b6a9ce6e8dadf0c068eba78e437bd809ebfe9658b8c6b04ccb5d568871",
+  "after": "580959574f6a77311f10cfe428e08f7cfca5a3469993f6fb2e92e0abf94b2253",
+  "erc": 0,
+  "ddr_messages": 79,
+  "ddr_unchanged": true,
+  "new_vias": [
+    {
+      "net": "+5V",
+      "x": 132.1,
+      "y": 100.58,
+      "drill": 0.15,
+      "size": 0.3
+    },
+    {
+      "net": "+5V",
+      "x": 133.3,
+      "y": 100.59,
+      "drill": 0.15,
+      "size": 0.3
+    },
+    {
+      "net": "+5V",
+      "x": 133.755,
+      "y": 93.23,
+      "drill": 0.15,
+      "size": 0.3
+    },
+    {
+      "net": "+5V",
+      "x": 133.755,
+      "y": 92.36,
+      "drill": 0.15,
+      "size": 0.3
+    }
+  ],
+  "trials": {
+    "short": {
+      "opens": 171,
+      "parity": 0,
+      "errors": {
+        "clearance": 1,
+        "shorting_items": 2
+      },
+      "warnings": {
+        "via_dangling": 80,
+        "track_dangling": 10,
+        "track_not_centered_on_via": 29,
+        "isolated_copper": 36
+      }
+    },
+    "long": {
+      "opens": 168,
+      "parity": 0,
+      "errors": {
+        "solder_mask_bridge": 2,
+        "shorting_items": 6,
+        "clearance": 2
+      },
+      "warnings": {
+        "via_dangling": 80,
+        "track_dangling": 10,
+        "track_not_centered_on_via": 30,
+        "isolated_copper": 36
+      }
+    },
+    "spine": {
+      "opens": 169,
+      "parity": 0,
+      "errors": {
+        "shorting_items": 1,
+        "clearance": 2
+      },
+      "warnings": {
+        "via_dangling": 80,
+        "track_dangling": 10,
+        "track_not_centered_on_via": 29,
+        "isolated_copper": 36
+      }
+    },
+    "tap": {
+      "opens": 170,
+      "parity": 0,
+      "errors": {},
+      "warnings": {
+        "via_dangling": 80,
+        "track_dangling": 10,
+        "track_not_centered_on_via": 29,
+        "isolated_copper": 36
+      }
+    },
+    "path2": {
+      "opens": 169,
+      "parity": 0,
+      "errors": {},
+      "warnings": {
+        "via_dangling": 80,
+        "track_dangling": 10,
+        "track_not_centered_on_via": 29,
+        "isolated_copper": 36
+      }
+    },
+    "fork2": {
+      "opens": 169,
+      "parity": 0,
+      "errors": {},
+      "warnings": {
+        "via_dangling": 80,
+        "track_dangling": 10,
+        "track_not_centered_on_via": 29,
+        "isolated_copper": 36
+      }
+    },
+    "clean": {
+      "opens": 169,
+      "parity": 0,
+      "errors": {},
+      "warnings": {
+        "via_dangling": 80,
+        "track_dangling": 10,
+        "track_not_centered_on_via": 29,
+        "isolated_copper": 36
+      }
+    },
+    "saved": {
+      "opens": 169,
+      "parity": 0,
+      "errors": {},
+      "warnings": {
+        "via_dangling": 80,
+        "track_dangling": 10,
+        "track_not_centered_on_via": 29,
+        "isolated_copper": 36
+      },
+      "connectivity": {
+        "mode": "saved",
+        "connections": [
+          {
+            "pads": [
+              "U6.6",
+              "U2.17"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U6.6",
+              "U2.20"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U6.6",
+              "CP1.1"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U6.6",
+              "CP6.1"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U6.6",
+              "CP9.1"
+            ],
+            "missing": [],
+            "connected": true
+          }
+        ],
+        "pads": 1062,
+        "groups_before": 479,
+        "groups_after": 474,
+        "splits": []
+      }
+    },
+    "refill": {
+      "opens": 169,
+      "parity": 0,
+      "errors": {},
+      "warnings": {
+        "via_dangling": 80,
+        "track_dangling": 10,
+        "track_not_centered_on_via": 29,
+        "isolated_copper": 36
+      },
+      "connectivity": {
+        "mode": "refill",
+        "connections": [
+          {
+            "pads": [
+              "U6.6",
+              "U2.17"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U6.6",
+              "U2.20"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U6.6",
+              "CP1.1"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U6.6",
+              "CP6.1"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U6.6",
+              "CP9.1"
+            ],
+            "missing": [],
+            "connected": true
+          }
+        ],
+        "pads": 1062,
+        "groups_before": 479,
+        "groups_after": 474,
+        "splits": []
+      }
+    }
+  },
+  "reachability": {
+    "tap": {
+      "net": "+5V",
+      "mode": "refill",
+      "pads": 19,
+      "islands": 11,
+      "groups": [
+        [
+          "CP1.1",
+          "CP6.1",
+          "CP9.1",
+          "U2.17",
+          "U2.20"
+        ],
+        [
+          "C3.1",
+          "DP40.2",
+          "DP40.4"
+        ],
+        [
+          "C40.1",
+          "CC7.1",
+          "U3.4"
+        ],
+        [
+          "CC4.1"
+        ],
+        [
+          "CP26.1"
+        ],
+        [
+          "ED11.5"
+        ],
+        [
+          "J1.1"
+        ],
+        [
+          "U2.2"
+        ],
+        [
+          "U4.B1"
+        ],
+        [
+          "U5.B1"
+        ],
+        [
+          "U6.6"
+        ]
+      ],
+      "source": "U6.6",
+      "reached": [
+        "U6.6"
+      ],
+      "unreached": [
+        "C3.1",
+        "C40.1",
+        "CC4.1",
+        "CC7.1",
+        "CP1.1",
+        "CP26.1",
+        "CP6.1",
+        "CP9.1",
+        "DP40.2",
+        "DP40.4",
+        "ED11.5",
+        "J1.1",
+        "U2.17",
+        "U2.2",
+        "U2.20",
+        "U3.4",
+        "U4.B1",
+        "U5.B1"
+      ],
+      "loads": [
+        {
+          "pad": "U2.17",
+          "total": 1,
+          "reached": 0,
+          "state": "disconnected"
+        },
+        {
+          "pad": "U2.20",
+          "total": 1,
+          "reached": 0,
+          "state": "disconnected"
+        },
+        {
+          "pad": "CP1.1",
+          "total": 1,
+          "reached": 0,
+          "state": "disconnected"
+        },
+        {
+          "pad": "CP6.1",
+          "total": 1,
+          "reached": 0,
+          "state": "disconnected"
+        },
+        {
+          "pad": "CP9.1",
+          "total": 1,
+          "reached": 0,
+          "state": "disconnected"
+        }
+      ],
+      "all_required_connected": false
+    },
+    "clean": {
+      "net": "+5V",
+      "mode": "refill",
+      "pads": 19,
+      "islands": 10,
+      "groups": [
+        [
+          "CP1.1",
+          "CP6.1",
+          "CP9.1",
+          "U2.17",
+          "U2.20",
+          "U6.6"
+        ],
+        [
+          "C3.1",
+          "DP40.2",
+          "DP40.4"
+        ],
+        [
+          "C40.1",
+          "CC7.1",
+          "U3.4"
+        ],
+        [
+          "CC4.1"
+        ],
+        [
+          "CP26.1"
+        ],
+        [
+          "ED11.5"
+        ],
+        [
+          "J1.1"
+        ],
+        [
+          "U2.2"
+        ],
+        [
+          "U4.B1"
+        ],
+        [
+          "U5.B1"
+        ]
+      ],
+      "source": "U6.6",
+      "reached": [
+        "CP1.1",
+        "CP6.1",
+        "CP9.1",
+        "U2.17",
+        "U2.20",
+        "U6.6"
+      ],
+      "unreached": [
+        "C3.1",
+        "C40.1",
+        "CC4.1",
+        "CC7.1",
+        "CP26.1",
+        "DP40.2",
+        "DP40.4",
+        "ED11.5",
+        "J1.1",
+        "U2.2",
+        "U3.4",
+        "U4.B1",
+        "U5.B1"
+      ],
+      "loads": [
+        {
+          "pad": "U2.17",
+          "total": 1,
+          "reached": 1,
+          "state": "connected"
+        },
+        {
+          "pad": "U2.20",
+          "total": 1,
+          "reached": 1,
+          "state": "connected"
+        },
+        {
+          "pad": "CP1.1",
+          "total": 1,
+          "reached": 1,
+          "state": "connected"
+        },
+        {
+          "pad": "CP6.1",
+          "total": 1,
+          "reached": 1,
+          "state": "connected"
+        },
+        {
+          "pad": "CP9.1",
+          "total": 1,
+          "reached": 1,
+          "state": "connected"
+        }
+      ],
+      "all_required_connected": true
+    },
+    "full": {
+      "net": "+5V",
+      "mode": "refill",
+      "pads": 19,
+      "islands": 10,
+      "groups": [
+        [
+          "CP1.1",
+          "CP6.1",
+          "CP9.1",
+          "U2.17",
+          "U2.20",
+          "U6.6"
+        ],
+        [
+          "C3.1",
+          "DP40.2",
+          "DP40.4"
+        ],
+        [
+          "C40.1",
+          "CC7.1",
+          "U3.4"
+        ],
+        [
+          "CC4.1"
+        ],
+        [
+          "CP26.1"
+        ],
+        [
+          "ED11.5"
+        ],
+        [
+          "J1.1"
+        ],
+        [
+          "U2.2"
+        ],
+        [
+          "U4.B1"
+        ],
+        [
+          "U5.B1"
+        ]
+      ],
+      "source": "U6.6",
+      "reached": [
+        "CP1.1",
+        "CP6.1",
+        "CP9.1",
+        "U2.17",
+        "U2.20",
+        "U6.6"
+      ],
+      "unreached": [
+        "C3.1",
+        "C40.1",
+        "CC4.1",
+        "CC7.1",
+        "CP26.1",
+        "DP40.2",
+        "DP40.4",
+        "ED11.5",
+        "J1.1",
+        "U2.2",
+        "U3.4",
+        "U4.B1",
+        "U5.B1"
+      ],
+      "loads": [
+        {
+          "pad": "U2.17",
+          "total": 1,
+          "reached": 1,
+          "state": "connected"
+        },
+        {
+          "pad": "U2.20",
+          "total": 1,
+          "reached": 1,
+          "state": "connected"
+        },
+        {
+          "pad": "U2.2",
+          "total": 1,
+          "reached": 0,
+          "state": "disconnected"
+        }
+      ],
+      "all_required_connected": false
+    }
+  },
+  "dc": {
+    "path20.055": {
+      "drop_mV": {
+        "U6.6": 0.0,
+        "U2.17": 28.549518541168005,
+        "U2.20": 27.09012310403345,
+        "CP1.1": 25.45788133886835,
+        "CP9.1": 25.578691360864422,
+        "CP6.1": 26.417469139989795
+      },
+      "diagnostic_only": true,
+      "disconnected_pins": [
+        "C3.1",
+        "C40.1",
+        "CC4.1",
+        "CC7.1",
+        "CP26.1",
+        "DP40.2",
+        "DP40.4",
+        "ED11.5",
+        "J1.1",
+        "U2.2",
+        "U3.4",
+        "U4.B1",
+        "U5.B1"
+      ],
+      "loss_mW": 27.81982082628118,
+      "layers_mW": {
+        "In4.Cu": 23.38134167471469,
+        "F.Cu": 0.4967602495698823,
+        "B.Cu": 0.601111230929315,
+        "In1.Cu": 1.0456556208237428e-25,
+        "In2.Cu": 1.0152587032054434e-25,
+        "In3.Cu": 1.0158827433570298e-25
+      },
+      "barrels_mW": 3.3406076710672927,
+      "peak_barrel": {
+        "current_A": 0.5653744892264894,
+        "location": "via 133.755,93.23 In3.Cu/In4.Cu"
+      },
+      "nodes": 12730,
+      "residual_A": 2.0658585953015063e-10,
+      "refinements": 0
+    },
+    "path20.09": {
+      "drop_mV": {
+        "U6.6": 0.0,
+        "U2.17": 28.46969087560936,
+        "U2.20": 27.01850124875832,
+        "CP1.1": 25.389510581370672,
+        "CP9.1": 25.508997942625513,
+        "CP6.1": 26.344128134762435
+      },
+      "diagnostic_only": true,
+      "disconnected_pins": [
+        "C3.1",
+        "C40.1",
+        "CC4.1",
+        "CC7.1",
+        "CP26.1",
+        "DP40.2",
+        "DP40.4",
+        "ED11.5",
+        "J1.1",
+        "U2.2",
+        "U3.4",
+        "U4.B1",
+        "U5.B1"
+      ],
+      "loss_mW": 27.744096040372323,
+      "layers_mW": {
+        "In4.Cu": 23.317918206342483,
+        "F.Cu": 0.48824814735318944,
+        "B.Cu": 0.5970223940370829,
+        "In1.Cu": 7.784696730480247e-26,
+        "In2.Cu": 7.10441962084101e-26,
+        "In3.Cu": 7.385704166764918e-26
+      },
+      "barrels_mW": 3.340907292639567,
+      "peak_barrel": {
+        "current_A": 0.5657144620074999,
+        "location": "via 133.755,93.23 F.Cu/In1.Cu"
+      },
+      "nodes": 6300,
+      "residual_A": 9.154672575562017e-10,
+      "refinements": 0
+    },
+    "clean0.055": {
+      "drop_mV": {
+        "U6.6": 0.0,
+        "U2.17": 25.685049824626013,
+        "U2.20": 25.462734408406998,
+        "CP1.1": 23.70436522146834,
+        "CP9.1": 23.723816745164957,
+        "CP6.1": 23.858867675375024
+      },
+      "diagnostic_only": true,
+      "disconnected_pins": [
+        "C3.1",
+        "C40.1",
+        "CC4.1",
+        "CC7.1",
+        "CP26.1",
+        "DP40.2",
+        "DP40.4",
+        "ED11.5",
+        "J1.1",
+        "U2.2",
+        "U3.4",
+        "U4.B1",
+        "U5.B1"
+      ],
+      "loss_mW": 25.57389211949235,
+      "layers_mW": {
+        "In4.Cu": 21.853543604253534,
+        "F.Cu": 0.49676024956037074,
+        "B.Cu": 0.022239495443784014,
+        "In1.Cu": 8.997427067516435e-26,
+        "In2.Cu": 8.438606776800602e-26,
+        "In3.Cu": 8.923391291778059e-26
+      },
+      "barrels_mW": 3.201348770234664,
+      "peak_barrel": {
+        "current_A": 0.5653744892189296,
+        "location": "via 133.755,93.23 In3.Cu/In4.Cu"
+      },
+      "nodes": 13181,
+      "residual_A": 2.0706678038884263e-10,
+      "refinements": 0
+    },
+    "clean0.09": {
+      "drop_mV": {
+        "U6.6": 0.0,
+        "U2.17": 25.61873882218529,
+        "U2.20": 25.395497586815143,
+        "CP1.1": 23.640940567582604,
+        "CP9.1": 23.660363237652682,
+        "CP6.1": 23.796113644282666
+      },
+      "diagnostic_only": true,
+      "disconnected_pins": [
+        "C3.1",
+        "C40.1",
+        "CC4.1",
+        "CC7.1",
+        "CP26.1",
+        "DP40.2",
+        "DP40.4",
+        "ED11.5",
+        "J1.1",
+        "U2.2",
+        "U3.4",
+        "U4.B1",
+        "U5.B1"
+      ],
+      "loss_mW": 25.507118185261753,
+      "layers_mW": {
+        "In4.Cu": 21.79471604760792,
+        "F.Cu": 0.48824814738453703,
+        "B.Cu": 0.02243432397113911,
+        "In1.Cu": 6.203063461653107e-26,
+        "In2.Cu": 6.086004562756753e-26,
+        "In3.Cu": 5.688590409153494e-26
+      },
+      "barrels_mW": 3.201719666298155,
+      "peak_barrel": {
+        "current_A": 0.5657144620370123,
+        "location": "via 133.755,93.23 F.Cu/In1.Cu"
+      },
+      "nodes": 6521,
+      "residual_A": 8.632992098966952e-10,
+      "refinements": 0
+    }
+  },
+  "before_dfm": {
+    "archive": "9718372cb0427e494ffcad2ec43beb6387057ee144a0414a296ca33d953d191b",
+    "summary": {
+      "state": "findings",
+      "analyzed": 34,
+      "danger": 859,
+      "warning": 786,
+      "checks": 34,
+      "unanalyzed": 0
+    },
+    "problems": [
+      {
+        "section": "Routing layer analysis",
+        "check": "Trace width",
+        "danger": 150,
+        "warning": 0,
+        "good": 0
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "",
+        "danger": 150,
+        "warning": 0,
+        "good": 0
+      },
+      {
+        "section": "Silkscreen layer analysis",
+        "check": "Silkscreen to pad",
+        "danger": 100,
+        "warning": 0,
+        "good": 0
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "tht to smd",
+        "danger": 95,
+        "warning": 5,
+        "good": 0
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "",
+        "danger": 93,
+        "warning": 57,
+        "good": 0
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "Trace spacing",
+        "danger": 73,
+        "warning": 37,
+        "good": 40
+      },
+      {
+        "section": "Silkscreen layer analysis",
+        "check": "Silkscreen to hole",
+        "danger": 70,
+        "warning": 5,
+        "good": 13
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "Pad spacing",
+        "danger": 56,
+        "warning": 179,
+        "good": 65
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "Trace spacing",
+        "danger": 53,
+        "warning": 8,
+        "good": 3
+      },
+      {
+        "section": "Soldermask layer analysis",
+        "check": "Soldermask bridge",
+        "danger": 6,
+        "warning": 15,
+        "good": 56
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "Via to pad",
+        "danger": 5,
+        "warning": 5,
+        "good": 18
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "",
+        "danger": 4,
+        "warning": 0,
+        "good": 1
+      },
+      {
+        "section": "Soldermask layer analysis",
+        "check": "Solder mask opening exposing trace",
+        "danger": 3,
+        "warning": 55,
+        "good": 22
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "Plated through-hole to trace clearance",
+        "danger": 1,
+        "warning": 149,
+        "good": 0
+      },
+      {
+        "section": "Silkscreen layer analysis",
+        "check": "Silkscreen line width",
+        "danger": 0,
+        "warning": 70,
+        "good": 7
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "Via placed within a pad",
+        "danger": 0,
+        "warning": 55,
+        "good": 0
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "BGA pad",
+        "danger": 0,
+        "warning": 50,
+        "good": 0
+      },
+      {
+        "section": "Drill layer analysis",
+        "check": "Unconnected via",
+        "danger": 0,
+        "warning": 50,
+        "good": 0
+      },
+      {
+        "section": "Drill layer analysis",
+        "check": "Pth without pad",
+        "danger": 0,
+        "warning": 20,
+        "good": 0
+      },
+      {
+        "section": "Drill layer analysis",
+        "check": "Slot width check",
+        "danger": 0,
+        "warning": 12,
+        "good": 0
+      },
+      {
+        "section": "Soldermask layer analysis",
+        "check": "Negative soldermask expansion",
+        "danger": 0,
+        "warning": 5,
+        "good": 0
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "Unconnected trace end",
+        "danger": 0,
+        "warning": 3,
+        "good": 0
+      },
+      {
+        "section": "Drill layer analysis",
+        "check": "Missing plated through-hole",
+        "danger": 0,
+        "warning": 3,
+        "good": 0
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "Sharp trace corner",
+        "danger": 0,
+        "warning": 2,
+        "good": 0
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "Fiducial",
+        "danger": 0,
+        "warning": 1,
+        "good": 0
+      }
+    ]
+  },
+  "after_dfm": {
+    "archive": "29613259892852dd7a3361ea0c7164ba8419652cd20295ef8c4227c55c431682",
+    "summary": {
+      "state": "findings",
+      "analyzed": 34,
+      "danger": 865,
+      "warning": 790,
+      "checks": 34,
+      "unanalyzed": 0
+    },
+    "problems": [
+      {
+        "section": "Routing layer analysis",
+        "check": "Trace width",
+        "danger": 150,
+        "warning": 0,
+        "good": 0
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "",
+        "danger": 150,
+        "warning": 0,
+        "good": 0
+      },
+      {
+        "section": "Silkscreen layer analysis",
+        "check": "Silkscreen to pad",
+        "danger": 100,
+        "warning": 0,
+        "good": 0
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "tht to smd",
+        "danger": 95,
+        "warning": 5,
+        "good": 0
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "",
+        "danger": 93,
+        "warning": 60,
+        "good": 10
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "Trace spacing",
+        "danger": 73,
+        "warning": 37,
+        "good": 40
+      },
+      {
+        "section": "Silkscreen layer analysis",
+        "check": "Silkscreen to hole",
+        "danger": 71,
+        "warning": 5,
+        "good": 13
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "Pad spacing",
+        "danger": 56,
+        "warning": 179,
+        "good": 65
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "Trace spacing",
+        "danger": 53,
+        "warning": 8,
+        "good": 3
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "",
+        "danger": 8,
+        "warning": 0,
+        "good": 5
+      },
+      {
+        "section": "Soldermask layer analysis",
+        "check": "Soldermask bridge",
+        "danger": 6,
+        "warning": 15,
+        "good": 56
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "Via to pad",
+        "danger": 6,
+        "warning": 6,
+        "good": 19
+      },
+      {
+        "section": "Soldermask layer analysis",
+        "check": "Solder mask opening exposing trace",
+        "danger": 3,
+        "warning": 55,
+        "good": 22
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "Plated through-hole to trace clearance",
+        "danger": 1,
+        "warning": 149,
+        "good": 5
+      },
+      {
+        "section": "Silkscreen layer analysis",
+        "check": "Silkscreen line width",
+        "danger": 0,
+        "warning": 70,
+        "good": 7
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "Via placed within a pad",
+        "danger": 0,
+        "warning": 55,
+        "good": 0
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "BGA pad",
+        "danger": 0,
+        "warning": 50,
+        "good": 0
+      },
+      {
+        "section": "Drill layer analysis",
+        "check": "Unconnected via",
+        "danger": 0,
+        "warning": 50,
+        "good": 0
+      },
+      {
+        "section": "Drill layer analysis",
+        "check": "Pth without pad",
+        "danger": 0,
+        "warning": 20,
+        "good": 0
+      },
+      {
+        "section": "Drill layer analysis",
+        "check": "Slot width check",
+        "danger": 0,
+        "warning": 12,
+        "good": 0
+      },
+      {
+        "section": "Soldermask layer analysis",
+        "check": "Negative soldermask expansion",
+        "danger": 0,
+        "warning": 5,
+        "good": 0
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "Unconnected trace end",
+        "danger": 0,
+        "warning": 3,
+        "good": 0
+      },
+      {
+        "section": "Drill layer analysis",
+        "check": "Missing plated through-hole",
+        "danger": 0,
+        "warning": 3,
+        "good": 0
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "Sharp trace corner",
+        "danger": 0,
+        "warning": 2,
+        "good": 0
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "Fiducial",
+        "danger": 0,
+        "warning": 1,
+        "good": 0
+      }
+    ]
+  }
+}

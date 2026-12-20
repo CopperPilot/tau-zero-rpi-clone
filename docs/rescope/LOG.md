@@ -376,3 +376,7 @@ local checks. Keep the six-layer design separate from the published fab/.
 ## 20 December · REA v278
 
 [Return vias and rail inventory](returns-v278/README.md). 174 opens, 156 warnings. Keep fabrication on hold. Prioritize 52 opens on four power rails and repeat supplier review.
+
+## 20 December · REA v279
+
+[Partial PMIC feed](feed-v279/README.md). 169 opens and 155 warnings. U2.2 is still isolated. JLCDFM added six danger and four warning flags. Hold fabrication.
