@@ -404,3 +404,7 @@ local checks. Keep the six-layer design separate from the published fab/.
 ## 21 December · REA v285
 
 [Direct supply ties and endpoint precision](ties-v285/README.md). 160 opens, 108 warnings, zero ERC and DRC errors. JLCDFM 874 danger, 825 warning. Two plated-hole danger flags cleared. Restore CPU and SYS copper, connect the 12 detached 5 V pins and verify the separate 97-warning trial before adoption. Fabrication hold.
+
+## 21 December · REA v286
+
+[USB switch feeds and 3.3 V bridge](feeds-v286/README.md). 157 opens and 97 warnings on 82376297. JLCDFM 875 danger and 842 warning. Seven 5 V pins remain detached. Evaluate the separate five-feed trial, investigate the factory regressions and check current density before promotion. Fabrication remains on hold.
