@@ -94,3 +94,42 @@ breakdown as v260. Only GND improved. REA DDR findings unchanged on
 51 nets. No impedance waiver or electrical signoff inferred.
 Next inspect the 19 remaining GND pad identities and loose track ends,
 protect HDMI and USB escapes, and rebuild the In4 distribution.
+
+## 20 December · Ground connectivity and detached tracks · REA v262
+
+From 20c186d, six-layer engineering draft, fabrication hold.
+Board SHA-256 `96fc8818ae97a53c13037236d1a0c94dd173c68a2aec86acf47de6ef97131ab0`.
+
+| Trial | Opens | Warnings | GND opens |
+|---|---:|---:|---:|
+| Starting refill | 377 | 670 | 33 |
+| REA tidy --isolated-only | 371 | 664 | 29 |
+| Existing via trial | 366 | 664 | 24 |
+| Broader island joins, rejected | 356 | 661 | 14 |
+| Main ground connections | 359 | 663 | 17 |
+| After redundant stub removal, saved and refilled | 359 | 639 | 17 |
+
+![H616 ground connections before and after](returns-v262.png)
+
+Four GND and two +1V35_VCC_DRAM fragments were completely detached.
+Removing them connected zero pads. The DDR_A10 spacing screen no longer
+reports a sub-2W neighbour, but still flags 15.3 mm of tight spacing
+(previously 15.6 mm). DDR signal copper unchanged.
+
+KiCad connectivity after refill confirmed returns to the main GND component
+for ED18.2, R15.2, CD9.2, ED7.3, CD13.2, CD3.2, ED11.2, U1.T8,
+U1.T3, U1.V12, UD1.G1 and UW1.20. Omitted a redundant U1.U13 path,
+two floating-to-floating joins and an R46 path through the R41 divider
+ground. Removed 25 redundant GND stubs in two passes with no other
+objects lost from the main ground component. Added 21 segments totaling
+13.724 mm. Via count remains 518. UW1.20 uses a 2.174 mm long 0.09 mm
+return requiring RF and impedance review. No process change.
+
+KiCad 10.0.4 ERC, parity and DRC errors zero. Warnings comprise 372 silk,
+113 isolated copper, 103 dangling vias, 33 dangling tracks and 18 off-centre
+tracks. No non-ground pad connection gained. No new manufacturing files.
+
+Remaining ground pads are UD1.T1, U1.V1, U1.T15, U1.U6, U1.V5, U1.V21,
+U1.N6, U1.N18, U1.T1, U1.T17, U1.V19, R46.2, ED12.2, RD6.2, CD12.2,
+ED10.3 and ED10.8. Next test local escape vias against plane integrity
+and HDMI/USB routing space. Keep R46 off the feedback return.
