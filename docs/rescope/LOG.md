@@ -344,3 +344,8 @@ parity 0, no pad-group splits and the DDR gate unchanged. FreeRouting's
 import rewrote existing copper, so only its new non-HS items were grafted.
 Next: HDMI TMDS and USB1 pairs with `hs-route`, SDIO/SD, the 24 MHz crystal,
 and plane reach for the remaining power pads. Fabrication hold.
+
+## 20 December · JLCDFM feedback and radio branches
+
+[Trial details](dfm-9cc2732/README.md) and [verification](dfm-9cc2732/verification.json).
+193 → 190 opens. No formerly connected pad group split. Online DFM remains open.
