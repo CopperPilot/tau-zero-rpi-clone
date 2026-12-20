@@ -372,3 +372,7 @@ local checks. Keep the six-layer design separate from the published fab/.
 ## 20 December · REA v277
 
 [DRAM cleanup and control routes](control-v277/README.md). 174 opens and 156 warnings. Review SD returns, PMIC escapes and fresh DFM. Fabrication hold.
+
+## 20 December · REA v278
+
+[Return vias and rail inventory](returns-v278/README.md). 174 opens, 156 warnings. Keep fabrication on hold. Prioritize 52 opens on four power rails and repeat supplier review.

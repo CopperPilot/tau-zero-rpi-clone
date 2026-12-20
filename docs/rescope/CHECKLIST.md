@@ -65,10 +65,10 @@ Legend: [x] done · [~] partial or carried evidence · [ ] open · (H) needs a h
 - [ ] R7.02 Antenna clearance and matching review (EM simulation optional; (H) if required)
 
 ## R8 Factory DFM, assembly and package (carry 07.x/08.x)
-- [~] R8.01 [Intermediate a9db819e](control-v277/README.md) had 859 danger and 789 warning flags. Selected 2bab3290 viewer timed out. Recheck this archive.
-- [~] R8.02 [716 drill hits and 170 possible via-in-pad sites](control-v277/README.md). Verify supplier interpretation.
+- [~] R8.01 [91e25465](returns-v278/README.md) had 859 danger and 793 warning flags. Recheck the wider 17e4e5b6 archive after the viewer loading failure.
+- [~] R8.02 [719 drill hits and 170 possible via-in-pad sites](returns-v278/README.md). Verify supplier interpretation.
 - [ ] R8.03 BOM/CPL rotations verified against the JLC preview, including BGAs and bottom-side parts
-- [~] R8.04 [2bab3290](control-v277/README.md) scratch package passed. Independent replot matched 13 Gerbers and two drill files. Repeat on release board.
+- [~] R8.04 [17e4e5b6](returns-v278/README.md) scratch package passed. Independent replot matched 13 Gerbers and two drill files. Repeat on release board.
 - [ ] R8.05 Cost: parts estimate + JLC online PCB/PCBA price, labelled as estimates
 - [ ] R8.06 (H) JLC quote and engineering confirmation
 - [ ] R8.07 Checklist reviews recorded against the new board fingerprint
