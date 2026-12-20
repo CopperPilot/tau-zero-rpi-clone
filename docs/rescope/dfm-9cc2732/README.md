@@ -59,3 +59,20 @@ These are comparisons only. The +3V3, I/O and +1V8 rails remain incomplete.
 
 Next address PMIC switching and bypass loops, radio paths to U1, remaining
 power islands, USB and HDMI. Keep the older fab package separate.
+
+## Shared pin audit
+
+Run `python tools/check_pinmaps.py --shared-six-layer` with REA installed.
+[427 symbol pin functions](shared-pins.csv) across 18 components matched
+the existing pin tables. H616 (284 balls) and the U4/U5 grids matched
+within 0.001 mm. For the six-layer assembly the two switches are on B.Cu,
+so mirror local Y before the 0° and 90° board rotations respectively.
+Connector pitch checks and DP40 power assignments passed. This does not
+verify CPL rotation or the suitability of every land. The AP6212 and
+Samsung DDR3L are excluded from the shared-part check and require
+independent manufacturer maps. No old radio table was applied to UW1.
+
+The earlier whole-board second pass had no saved result. A separate
+three-pass retry on 9fbb0a50 reached the 600 s budget (exit 124) without
+changing the scratch PCB. No router copper was accepted from that run.
+Use targeted rail and signal trials from f61c9d19 next.

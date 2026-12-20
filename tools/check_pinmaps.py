@@ -15,7 +15,7 @@ with tempfile.TemporaryDirectory() as tmp:
     subprocess.run(["kicad-cli", "sch", "export", "netlist", "--format", "kicadxml",
                     "-o", file, hw / "tau-zero-rpi-clone.kicad_sch"], check=True)
     tree = ET.parse(file)
-board = rt.load(next(hw.glob("*.kicad_pcb")))
+board = rt.load(hw / "tau-zero-rpi-clone.kicad_pcb")
 rows = "ABCDEFGHJKLMNPRTUV"
 expect = {}
 grid = {}
@@ -55,18 +55,30 @@ for refs, names in [
         expect[ref] = {str(i): name for i, name in enumerate(names.split(), 1)}
 # TI SLVSFJ2B p4 top view. Local A1 is bottom left, matching the
 # supplier placement reference rotated +90 degrees from the drawing.
-for ref, angle in (("U4", 90), ("U5", 180)):
+shared = sys.argv[1:] == ["--shared-six-layer"]
+switches = (("U4", 0), ("U5", 90)) if shared else (("U4", 90), ("U5", 180))
+for ref, angle in switches:
+    if shared and board.footprints[ref][3] != "B.Cu":
+        raise SystemExit(f"{ref} expected on bottom")
     expect[ref] = dict(A1="ON", A2="FLT", B1="VIN", B2="VOUT", C1="GND", C2="ILIM")
     if abs((board.footprints[ref][2] - angle + 180) % 360 - 180) > .001:
         raise SystemExit(f"{ref} fitted orientation changed")
     for row, x in zip("ABC", (-.4, 0, .4)):
         for col, y in enumerate((.2, -.2), 1):
-            grid[ref, row + str(col)] = (y, -x) if angle == 90 else (-x, -y)
+            if shared:  # Mirror Y before applying PCB rotation on the back.
+                y = -y
+            grid[ref, row + str(col)] = {0: (x, y), 90: (y, -x), 180: (-x, -y)}[angle]
 for ref in ("TYPEC1","TYPEC2"):
     expect[ref] = dict(A1B12="GND", A4B9="VBUS", B8="SBU2", A5="CC1",
                        B7="DN2", A6="DP1", A7="DN1", B6="DP2", A8="SBU1",
                        B5="CC2", B4A9="VBUS", B1A12="GND")
     expect[ref].update({str(i):"SHIELD" for i in range(1,5)})
+if shared:
+    # The AP6212 and DDR3L need independent maps. Never reuse the CYW43438 table.
+    expect = {ref: expect[ref] for ref in (
+        "U1", "U2", "U3", "U4", "U5", "U6", "U7", "U61", "ANT1",
+        "TYPEC1", "TYPEC2", "ED11", "ED12", "Q2", "Q4", "Q5", "TF1", "Y3"
+    )}
 writer = csv.writer(sys.stdout, lineterminator="\n")
 writer.writerow(("ref","pin","expected","symbol","net","grid_error_mm","result"))
 errors = []
