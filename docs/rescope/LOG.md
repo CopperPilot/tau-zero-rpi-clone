@@ -416,3 +416,7 @@ local checks. Keep the six-layer design separate from the published fab/.
 ## 21 December · REA v288
 
 [Complete +5V pad connectivity and bottom-side audit](feeds-v288/README.md). 155 → 152 opens, 96 warnings, no ERC or DRC errors. The additional Wi-Fi drop is 0.77 mV under the selected load. Next target the 17 +3V3_VCC_IO and 12 +3V3 unconnected items, checking the existing supplies for splits and voltage regression. Keep R8 blocked until JLCDFM and assembly review on matching files. No fabrication authorization.
+
+## 21 December · REA v289
+
+[PMIC escape and recovered factory checks](io-v289/README.md). 151 opens. Keep U2.12 to CP3.1 and reject the In4 crossing that split SYS and CPU. Next test an In2 escape with a transfer beyond the regulators. Fabrication remains on hold.
