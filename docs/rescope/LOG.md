@@ -330,3 +330,9 @@ All three passed saved and refilled, 613 → 611 groups without splits.
 ERC 0, DRC errors 0, parity 0, opens 308 → 306 and warnings 543 → 542.
 Next route LX1 U2.18 to LP1.1 and LX2 U2.19 to LP2.1 with their
 input bypass loops. Hold fabrication and keep fab/ unchanged.
+
+## 20 December · USB-C pull-ups and local DFM · REA v268–269
+
+[Review evidence and next steps](u7-v269/README.md). Moved RP3 and RP4,
+connected two control branches, preserved all existing physical pad groups.
+The online supplier review requires login. No release package change.

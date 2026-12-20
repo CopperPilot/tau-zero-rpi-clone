@@ -1,0 +1,290 @@
+{
+  "base": "f7405bf",
+  "board": "405f3f26d22f7549269ce64bdd52133470c8cd9161a60f27cd67209f22da472a",
+  "review_archive": "Tau6L-405f3f26-DFM-ONLY.zip",
+  "archive_sha256": "57c892ab4fe5e6bf58011f6dd040f80919454e20079aa9b626b4a00b89cc2708",
+  "online_dfm": "login_required",
+  "offline_preflight": {
+    "site": "jlcpcb",
+    "gerber": {
+      "file": "Tau6L-405f3f26-DFM-ONLY.zip",
+      "size_bytes": 493239,
+      "files": 15,
+      "layers": {
+        "bottom_copper": [
+          "tau-zero-rpi-clone-B_Cu.gbl"
+        ],
+        "bottom_mask": [
+          "tau-zero-rpi-clone-B_Mask.gbs"
+        ],
+        "bottom_paste": [
+          "tau-zero-rpi-clone-B_Paste.gbp"
+        ],
+        "bottom_silk": [
+          "tau-zero-rpi-clone-B_Silkscreen.gbo"
+        ],
+        "outline": [
+          "tau-zero-rpi-clone-Edge_Cuts.gm1"
+        ],
+        "top_copper": [
+          "tau-zero-rpi-clone-F_Cu.gtl"
+        ],
+        "top_mask": [
+          "tau-zero-rpi-clone-F_Mask.gts"
+        ],
+        "top_paste": [
+          "tau-zero-rpi-clone-F_Paste.gtp"
+        ],
+        "top_silk": [
+          "tau-zero-rpi-clone-F_Silkscreen.gto"
+        ],
+        "inner_copper": [
+          "tau-zero-rpi-clone-In1_Cu.g1",
+          "tau-zero-rpi-clone-In2_Cu.g2",
+          "tau-zero-rpi-clone-In3_Cu.g3",
+          "tau-zero-rpi-clone-In4_Cu.g4"
+        ],
+        "drill": [
+          "tau-zero-rpi-clone-NPTH.drl",
+          "tau-zero-rpi-clone-PTH.drl"
+        ]
+      },
+      "unrecognized": [],
+      "copper_layers": 6,
+      "job": null,
+      "issues": []
+    },
+    "issues": [],
+    "errors": 0,
+    "warnings": 0,
+    "verdict": "pass"
+  },
+  "plots": {
+    "gerber_copper_layers_checked": 6,
+    "gerber_copper_layers_differ": 0,
+    "gerber_layers_checked": 13,
+    "drill_files_checked": 2,
+    "plot_mismatches": []
+  },
+  "baseline": {
+    "mode": "saved",
+    "connections": [
+      {
+        "pads": [
+          "RP3.2",
+          "U7.9"
+        ],
+        "missing": [],
+        "connected": false
+      },
+      {
+        "pads": [
+          "RP4.2",
+          "U7.3"
+        ],
+        "missing": [],
+        "connected": false
+      },
+      {
+        "pads": [
+          "RP3.1",
+          "U7.12"
+        ],
+        "missing": [],
+        "connected": true
+      },
+      {
+        "pads": [
+          "RP4.1",
+          "U7.12"
+        ],
+        "missing": [],
+        "connected": true
+      }
+    ],
+    "pads": 1062,
+    "groups_before": 611,
+    "groups_after": 611,
+    "splits": []
+  },
+  "erc": 0,
+  "saved": {
+    "pads": {
+      "mode": "saved",
+      "connections": [
+        {
+          "pads": [
+            "RP3.2",
+            "U7.9"
+          ],
+          "missing": [],
+          "connected": true
+        },
+        {
+          "pads": [
+            "RP4.2",
+            "U7.3"
+          ],
+          "missing": [],
+          "connected": true
+        },
+        {
+          "pads": [
+            "RP3.1",
+            "U7.12"
+          ],
+          "missing": [],
+          "connected": true
+        },
+        {
+          "pads": [
+            "RP4.1",
+            "U7.12"
+          ],
+          "missing": [],
+          "connected": true
+        }
+      ],
+      "pads": 1062,
+      "groups_before": 611,
+      "groups_after": 609,
+      "splits": []
+    },
+    "opens": 304,
+    "parity": 0,
+    "errors": 0,
+    "warnings": {
+      "silk_overlap": 167,
+      "silk_over_copper": 199,
+      "silk_edge_clearance": 6,
+      "via_dangling": 90,
+      "track_dangling": 25,
+      "track_not_centered_on_via": 18,
+      "isolated_copper": 37
+    }
+  },
+  "fresh": {
+    "pads": {
+      "mode": "refill",
+      "connections": [
+        {
+          "pads": [
+            "RP3.2",
+            "U7.9"
+          ],
+          "missing": [],
+          "connected": true
+        },
+        {
+          "pads": [
+            "RP4.2",
+            "U7.3"
+          ],
+          "missing": [],
+          "connected": true
+        },
+        {
+          "pads": [
+            "RP3.1",
+            "U7.12"
+          ],
+          "missing": [],
+          "connected": true
+        },
+        {
+          "pads": [
+            "RP4.1",
+            "U7.12"
+          ],
+          "missing": [],
+          "connected": true
+        }
+      ],
+      "pads": 1062,
+      "groups_before": 611,
+      "groups_after": 609,
+      "splits": []
+    },
+    "opens": 304,
+    "parity": 0,
+    "errors": 0,
+    "warnings": {
+      "silk_overlap": 167,
+      "silk_over_copper": 199,
+      "silk_edge_clearance": 6,
+      "via_dangling": 90,
+      "track_dangling": 25,
+      "track_not_centered_on_via": 18,
+      "isolated_copper": 37
+    }
+  },
+  "via_structure": {
+    "status": "WARN",
+    "findings": [
+      {
+        "severity": "warning",
+        "message": "3 through-via sizes (0.15/0.3 x250, 0.25/0.45 x206, 0.15/0.35 x89): use one signal via and at most one power via",
+        "where": "",
+        "fix": ""
+      }
+    ]
+  },
+  "courtyards": {
+    "status": "WARN",
+    "findings": [
+      {
+        "severity": "warning",
+        "message": "30 footprints have pads outside their courtyard: Q2 by 1.0 mm, ED12 by 0.876 mm, CP26 by 0.863 mm, TYPEC1 by 0.86 mm, TYPEC2 by 0.86 mm, D17 by 0.85 mm, HDMI1 by 0.74 mm, U61 by 0.648 mm, UW1 by 0.64 mm, Q5 by 0.6 mm, Q4 by 0.6 mm, ED11 by 0.545 mm",
+        "where": "Q2",
+        "fix": "redraw the courtyard round body and pads (+0.25 mm, IPC-7351) in the library footprint, update it on the board, and re-check spacing to its neighbours"
+      }
+    ]
+  },
+  "routability": {
+    "status": "FAIL",
+    "findings": [
+      {
+        "severity": "warning",
+        "message": "U1 (0.65 mm pitch): the 0.12 mm high-speed tracks do not pass between fan-out vias (inner channel 0.1 mm); neck down to 0.09 mm inside the ball field only (margin 0.01 mm), then widen to the class width at the field edge. The margin is under 0.02 mm: a hole-to-copper clearance the fab allows below 0.2 mm would make this robust",
+        "where": "",
+        "fix": ""
+      },
+      {
+        "severity": "warning",
+        "message": "UD1: its escape needs 1 of the 1 inner signal layer(s), the same layers the memory lanes to U1 must cross, and every other route out of UD1 crosses them too: no layer is left for the crossing. Expect the whole-board routing to stall well short of done (tau-zero, 6 layers: 66-76 links left whatever the router did; 10 layers with 2 spare inner layers: 36). Add two signal layers (each next to a plane) before routing, or ask for them if the stackup is fixed by the spec",
+        "where": "",
+        "fix": ""
+      },
+      {
+        "severity": "warning",
+        "message": "U1: its escape needs 2 of the 1 inner signal layer(s), the same layers the memory lanes to UD1 must cross, and every other route out of U1 crosses them too: no layer is left for the crossing. Expect the whole-board routing to stall well short of done (tau-zero, 6 layers: 66-76 links left whatever the router did; 10 layers with 2 spare inner layers: 36). Add two signal layers (each next to a plane) before routing, or ask for them if the stackup is fixed by the spec",
+        "where": "",
+        "fix": ""
+      },
+      {
+        "severity": "error",
+        "message": "2 array lands contain through via centres despite disabled BGA via-in-pad",
+        "where": "U1.V19",
+        "fix": ""
+      },
+      {
+        "severity": "error",
+        "message": "2 array through vias differ from specified diameter 0.35 mm (first 0.3 mm)",
+        "where": "U1.V19",
+        "fix": ""
+      },
+      {
+        "severity": "warning",
+        "message": "UD1: 54 balls have no room for a fan-out via (A8, A9, B3, B7, B9, C1, C7, C9, D3, D7); parts under or beside the ball field: CD12, CD13, CD14, CD15, CD6, RD1, RD4",
+        "where": "UD1",
+        "fix": "move bottom-side parts that sit under the ball field off its fan-out grid (small decoupling caps between via rows are fine)"
+      },
+      {
+        "severity": "warning",
+        "message": "U1: 148 balls have no room for a fan-out via (B6, B16, C3, C4, C5, C6, C7, C9, C10, C12); parts under or beside the ball field: CD16, CD5, CD9, ED12, RD6",
+        "where": "U1",
+        "fix": "move bottom-side parts that sit under the ball field off its fan-out grid (small decoupling caps between via rows are fine)"
+      }
+    ]
+  }
+}

@@ -1,5 +1,5 @@
 # Tau Zero pre-fab checklist: standard 6L re-scope · 19 December 2026
-[U1 ground returns](LOG.md#20-december--u1-ground-returns--rea-v267) · 306 opens and 542 warnings saved and refilled. Fabrication hold.
+[USB-C pull-ups and DFM review](u7-v269/README.md) · 304 opens, 542 warnings, 11 spacing flags among 150 classified packages. JLCPCB login pending. Fabrication hold.
 
 
 Replaces the HDI-specific items of [the v253 register](../compact-radio/CHECKLIST.md).
