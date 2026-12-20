@@ -368,3 +368,7 @@ local checks. Keep the six-layer design separate from the published fab/.
 ## 20 December · REA v276
 
 [Silkscreen plots and matched supplier runs](silk-v276/README.md). 178 opens and 173 warnings. Keep fabrication on hold.
+
+## 20 December · REA v277
+
+[DRAM cleanup and control routes](control-v277/README.md). 174 opens and 156 warnings. Review SD returns, PMIC escapes and fresh DFM. Fabrication hold.

@@ -1,0 +1,1640 @@
+{
+  "before": "6e2b0f46132580742b99b8bed9f61254ec3deb05d7b47f986afcaf429328947e",
+  "after": "2bab329012c9b9e51120566a011afe75a3a37dc11bdd6519d0a1201daed290c1",
+  "archive": "706c1eddc3a6867d1e0da9bf2a7c36680c782cc6391fb657b3318887a5ce4fce",
+  "erc": 0,
+  "reference_mm": {
+    "SDC0_CMD": {
+      "F.Cu": [
+        24.9021,
+        4.3022
+      ],
+      "B.Cu": [
+        2.6746,
+        2.6746
+      ],
+      "In2.Cu": [
+        19.7859,
+        1.4413
+      ]
+    },
+    "HDMI_SCL": {
+      "F.Cu": [
+        4.101,
+        1.2882
+      ],
+      "B.Cu": [
+        11.0767,
+        11.0767
+      ],
+      "In2.Cu": [
+        18.7486,
+        1.9766
+      ]
+    }
+  },
+  "ddr_messages": 79,
+  "ddr_unchanged": true,
+  "saved": {
+    "opens": 174,
+    "parity": 0,
+    "errors": 0,
+    "warnings": {
+      "via_dangling": 80,
+      "track_dangling": 10,
+      "track_not_centered_on_via": 29,
+      "isolated_copper": 37
+    },
+    "connectivity": {
+      "mode": "saved",
+      "connections": [
+        {
+          "pads": [
+            "U1.K3",
+            "TF1.3"
+          ],
+          "missing": [],
+          "connected": true
+        },
+        {
+          "pads": [
+            "RC1.2",
+            "ED10.2"
+          ],
+          "missing": [],
+          "connected": true
+        },
+        {
+          "pads": [
+            "RC1.2",
+            "U1.K3"
+          ],
+          "missing": [],
+          "connected": true
+        },
+        {
+          "pads": [
+            "HDMI1.15",
+            "RH2.2"
+          ],
+          "missing": [],
+          "connected": true
+        },
+        {
+          "pads": [
+            "ED7.1",
+            "Q4.3"
+          ],
+          "missing": [],
+          "connected": true
+        },
+        {
+          "pads": [
+            "Q4.3",
+            "HDMI1.15"
+          ],
+          "missing": [],
+          "connected": true
+        }
+      ],
+      "pads": 1062,
+      "groups_before": 483,
+      "groups_after": 479,
+      "splits": []
+    }
+  },
+  "refill": {
+    "opens": 174,
+    "parity": 0,
+    "errors": 0,
+    "warnings": {
+      "via_dangling": 80,
+      "track_dangling": 10,
+      "track_not_centered_on_via": 29,
+      "isolated_copper": 37
+    },
+    "connectivity": {
+      "mode": "refill",
+      "connections": [
+        {
+          "pads": [
+            "U1.K3",
+            "TF1.3"
+          ],
+          "missing": [],
+          "connected": true
+        },
+        {
+          "pads": [
+            "RC1.2",
+            "ED10.2"
+          ],
+          "missing": [],
+          "connected": true
+        },
+        {
+          "pads": [
+            "RC1.2",
+            "U1.K3"
+          ],
+          "missing": [],
+          "connected": true
+        },
+        {
+          "pads": [
+            "HDMI1.15",
+            "RH2.2"
+          ],
+          "missing": [],
+          "connected": true
+        },
+        {
+          "pads": [
+            "ED7.1",
+            "Q4.3"
+          ],
+          "missing": [],
+          "connected": true
+        },
+        {
+          "pads": [
+            "Q4.3",
+            "HDMI1.15"
+          ],
+          "missing": [],
+          "connected": true
+        }
+      ],
+      "pads": 1062,
+      "groups_before": 483,
+      "groups_after": 479,
+      "splits": []
+    }
+  },
+  "baseline_pad277": {
+    "check": "Silkscreen layer analysis > Silkscreen to pad",
+    "alert_thresholds": "0.13mm 0.18mm",
+    "layers": [
+      {
+        "layer": "Top silkscreen",
+        "file": "tau-zero-rpi-clone-F_Silkscreen.gto",
+        "danger": 50,
+        "warning": 0,
+        "good": 0,
+        "selected": true,
+        "items": [
+          {
+            "no": 1,
+            "level": "Danger",
+            "value": "0mm",
+            "object1": "r2.3622",
+            "object2": "rect35.4331x31.4961"
+          },
+          {
+            "no": 2,
+            "level": "Danger",
+            "value": "0mm",
+            "object1": "r2.3622",
+            "object2": "i274x.FreePoly0.d16"
+          },
+          {
+            "no": 3,
+            "level": "Danger",
+            "value": "0.02mm",
+            "object1": "r2.3622",
+            "object2": "i274x.FreePoly0.d16"
+          },
+          {
+            "no": 4,
+            "level": "Danger",
+            "value": "0.03mm",
+            "object1": "r9.84252",
+            "object2": "i274x.FreePoly1.d18"
+          },
+          {
+            "no": 5,
+            "level": "Danger",
+            "value": "0.04mm",
+            "object1": "r2.3622",
+            "object2": "rect70.8661x43.3071"
+          },
+          {
+            "no": 6,
+            "level": "Danger",
+            "value": "0.04mm",
+            "object1": "r2.3622",
+            "object2": "rect70.8661x43.3071"
+          },
+          {
+            "no": 7,
+            "level": "Danger",
+            "value": "0.04mm",
+            "object1": "r2.3622",
+            "object2": "rect70.8661x43.3071"
+          },
+          {
+            "no": 8,
+            "level": "Danger",
+            "value": "0.04mm",
+            "object1": "r2.3622",
+            "object2": "rect70.8661x43.3071"
+          },
+          {
+            "no": 9,
+            "level": "Danger",
+            "value": "0.04mm",
+            "object1": "r2.3622",
+            "object2": "rect70.8661x43.3071"
+          },
+          {
+            "no": 10,
+            "level": "Danger",
+            "value": "0.04mm",
+            "object1": "r2.3622",
+            "object2": "rect70.8661x43.3071"
+          },
+          {
+            "no": 11,
+            "level": "Danger",
+            "value": "0.05mm",
+            "object1": "r9.84252",
+            "object2": "rect59.0551x23.622"
+          },
+          {
+            "no": 12,
+            "level": "Danger",
+            "value": "0.05mm",
+            "object1": "r9.84252",
+            "object2": "rect59.0551x23.622"
+          },
+          {
+            "no": 13,
+            "level": "Danger",
+            "value": "0.05mm",
+            "object1": "r9.84252",
+            "object2": "rect23.622x59.0551"
+          },
+          {
+            "no": 14,
+            "level": "Danger",
+            "value": "0.05mm",
+            "object1": "r9.84252",
+            "object2": "rect23.622x59.0551"
+          },
+          {
+            "no": 15,
+            "level": "Danger",
+            "value": "0.05mm",
+            "object1": "r9.84252",
+            "object2": "rect23.622x59.0551"
+          },
+          {
+            "no": 16,
+            "level": "Danger",
+            "value": "0.06mm",
+            "object1": "r9.84252",
+            "object2": "rect59.0551x23.622"
+          },
+          {
+            "no": 17,
+            "level": "Danger",
+            "value": "0.06mm",
+            "object1": "r9.84252",
+            "object2": "rect59.0551x23.622"
+          },
+          {
+            "no": 18,
+            "level": "Danger",
+            "value": "0.06mm",
+            "object1": "r9.84252",
+            "object2": "i274x.FreePoly1.d18"
+          },
+          {
+            "no": 19,
+            "level": "Danger",
+            "value": "0.06mm",
+            "object1": "r9.84252",
+            "object2": "i274x.FreePoly2.d20"
+          },
+          {
+            "no": 20,
+            "level": "Danger",
+            "value": "0.06mm",
+            "object1": "r7.87402",
+            "object2": "i274x.RoundRect.d13"
+          },
+          {
+            "no": 21,
+            "level": "Danger",
+            "value": "0.06mm",
+            "object1": "r7.87402",
+            "object2": "i274x.RoundRect.d13"
+          },
+          {
+            "no": 22,
+            "level": "Danger",
+            "value": "0.06mm",
+            "object1": "r7.87402",
+            "object2": "i274x.RoundRect.d13"
+          },
+          {
+            "no": 23,
+            "level": "Danger",
+            "value": "0.06mm",
+            "object1": "r7.87402",
+            "object2": "i274x.RoundRect.d13"
+          },
+          {
+            "no": 24,
+            "level": "Danger",
+            "value": "0.06mm",
+            "object1": "r9.84252",
+            "object2": "i274x.FreePoly2.d20"
+          },
+          {
+            "no": 25,
+            "level": "Danger",
+            "value": "0.07mm",
+            "object1": "r7.87402",
+            "object2": "rect13.7795x19.685"
+          },
+          {
+            "no": 26,
+            "level": "Danger",
+            "value": "0.07mm",
+            "object1": "r7.87402",
+            "object2": "rect13.7795x19.685"
+          },
+          {
+            "no": 27,
+            "level": "Danger",
+            "value": "0.07mm",
+            "object1": "r5.90551",
+            "object2": "rect11.811x9.84252"
+          },
+          {
+            "no": 28,
+            "level": "Danger",
+            "value": "0.07mm",
+            "object1": "r5.90551",
+            "object2": "rect11.811x9.84252"
+          },
+          {
+            "no": 29,
+            "level": "Danger",
+            "value": "0.08mm",
+            "object1": "r7.87402",
+            "object2": "rect13.7795x15.748"
+          },
+          {
+            "no": 30,
+            "level": "Danger",
+            "value": "0.08mm",
+            "object1": "r7.87402",
+            "object2": "rect13.7795x15.748"
+          },
+          {
+            "no": 31,
+            "level": "Danger",
+            "value": "0.08mm",
+            "object1": "r7.87402",
+            "object2": "rect13.7795x15.748"
+          },
+          {
+            "no": 32,
+            "level": "Danger",
+            "value": "0.08mm",
+            "object1": "r7.87402",
+            "object2": "rect13.7795x15.748"
+          },
+          {
+            "no": 33,
+            "level": "Danger",
+            "value": "0.09mm",
+            "object1": "r5.90551",
+            "object2": "i274x.FreePoly6.d44"
+          },
+          {
+            "no": 34,
+            "level": "Danger",
+            "value": "0.09mm",
+            "object1": "r7.87402",
+            "object2": "rect13.7795x15.748"
+          },
+          {
+            "no": 35,
+            "level": "Danger",
+            "value": "0.09mm",
+            "object1": "r7.87402",
+            "object2": "rect13.7795x15.748"
+          },
+          {
+            "no": 36,
+            "level": "Danger",
+            "value": "0.09mm",
+            "object1": "r7.87402",
+            "object2": "rect13.7795x15.748"
+          },
+          {
+            "no": 37,
+            "level": "Danger",
+            "value": "0.09mm",
+            "object1": "r7.87402",
+            "object2": "rect13.7795x15.748"
+          },
+          {
+            "no": 38,
+            "level": "Danger",
+            "value": "0.09mm",
+            "object1": "r7.87402",
+            "object2": "rect13.7795x15.748"
+          },
+          {
+            "no": 39,
+            "level": "Danger",
+            "value": "0.09mm",
+            "object1": "r7.87402",
+            "object2": "rect13.7795x15.748"
+          },
+          {
+            "no": 40,
+            "level": "Danger",
+            "value": "0.09mm",
+            "object1": "r7.87402",
+            "object2": "rect13.7795x15.748"
+          },
+          {
+            "no": 41,
+            "level": "Danger",
+            "value": "0.09mm",
+            "object1": "r7.87402",
+            "object2": "rect13.7795x15.748"
+          },
+          {
+            "no": 42,
+            "level": "Danger",
+            "value": "0.09mm",
+            "object1": "r7.87402",
+            "object2": "rect13.7795x15.748"
+          },
+          {
+            "no": 43,
+            "level": "Danger",
+            "value": "0.09mm",
+            "object1": "r7.87402",
+            "object2": "rect13.7795x15.748"
+          },
+          {
+            "no": 44,
+            "level": "Danger",
+            "value": "0.09mm",
+            "object1": "r7.87402",
+            "object2": "rect13.7795x15.748"
+          },
+          {
+            "no": 45,
+            "level": "Danger",
+            "value": "0.09mm",
+            "object1": "r7.87402",
+            "object2": "rect13.7795x15.748"
+          },
+          {
+            "no": 46,
+            "level": "Danger",
+            "value": "0.09mm",
+            "object1": "r7.87402",
+            "object2": "rect13.7795x15.748"
+          },
+          {
+            "no": 47,
+            "level": "Danger",
+            "value": "0.09mm",
+            "object1": "r7.87402",
+            "object2": "rect13.7795x15.748"
+          },
+          {
+            "no": 48,
+            "level": "Danger",
+            "value": "0.09mm",
+            "object1": "r7.87402",
+            "object2": "rect13.7795x15.748"
+          },
+          {
+            "no": 49,
+            "level": "Danger",
+            "value": "0.09mm",
+            "object1": "r7.87402",
+            "object2": "rect13.7795x15.748"
+          },
+          {
+            "no": 50,
+            "level": "Danger",
+            "value": "0.1mm",
+            "object1": "r4.72441",
+            "object2": "i274x.RoundRect.d14"
+          }
+        ]
+      },
+      {
+        "layer": "Bottom silkscreen",
+        "file": "tau-zero-rpi-clone-B_Silkscreen.gbo",
+        "danger": 50,
+        "warning": 0,
+        "good": 0,
+        "selected": false,
+        "items": [
+          {
+            "no": 1,
+            "level": "Danger",
+            "value": "0mm",
+            "object1": "r2.3622",
+            "object2": "rect35.4331x31.4961"
+          },
+          {
+            "no": 2,
+            "level": "Danger",
+            "value": "0mm",
+            "object1": "r5.90551",
+            "object2": "rect13.7795x15.748"
+          },
+          {
+            "no": 3,
+            "level": "Danger",
+            "value": "0.05mm",
+            "object1": "r5.90551",
+            "object2": "rect11.811x13.7795"
+          },
+          {
+            "no": 4,
+            "level": "Danger",
+            "value": "0.05mm",
+            "object1": "r5.90551",
+            "object2": "rect11.811x13.7795"
+          },
+          {
+            "no": 5,
+            "level": "Danger",
+            "value": "0.08mm",
+            "object1": "r9.84252",
+            "object2": "rect43.3071x86.6142"
+          },
+          {
+            "no": 6,
+            "level": "Danger",
+            "value": "0.08mm",
+            "object1": "r9.84252",
+            "object2": "rect43.3071x86.6142"
+          },
+          {
+            "no": 7,
+            "level": "Danger",
+            "value": "0.08mm",
+            "object1": "r9.84252",
+            "object2": "rect43.3071x86.6142"
+          },
+          {
+            "no": 8,
+            "level": "Danger",
+            "value": "0.08mm",
+            "object1": "r9.84252",
+            "object2": "rect43.3071x86.6142"
+          },
+          {
+            "no": 9,
+            "level": "Danger",
+            "value": "0.08mm",
+            "object1": "r5.90551",
+            "object2": "rect13.7795x11.811"
+          },
+          {
+            "no": 10,
+            "level": "Danger",
+            "value": "0.08mm",
+            "object1": "r5.90551",
+            "object2": "rect13.7795x11.811"
+          },
+          {
+            "no": 11,
+            "level": "Danger",
+            "value": "0.08mm",
+            "object1": "r5.90551",
+            "object2": "rect13.7795x15.748"
+          },
+          {
+            "no": 12,
+            "level": "Danger",
+            "value": "0.1mm",
+            "object1": "r4.72441",
+            "object2": "i274x.RoundRect.d24"
+          },
+          {
+            "no": 13,
+            "level": "Danger",
+            "value": "0.1mm",
+            "object1": "r4.72441",
+            "object2": "i274x.RoundRect.d26"
+          },
+          {
+            "no": 14,
+            "level": "Danger",
+            "value": "0.1mm",
+            "object1": "r4.72441",
+            "object2": "i274x.RoundRect.d26"
+          },
+          {
+            "no": 15,
+            "level": "Danger",
+            "value": "0.1mm",
+            "object1": "r4.72441",
+            "object2": "i274x.RoundRect.d24"
+          },
+          {
+            "no": 16,
+            "level": "Danger",
+            "value": "0.1mm",
+            "object1": "r4.72441",
+            "object2": "i274x.RoundRect.d24"
+          },
+          {
+            "no": 17,
+            "level": "Danger",
+            "value": "0.1mm",
+            "object1": "r4.72441",
+            "object2": "i274x.RoundRect.d24"
+          },
+          {
+            "no": 18,
+            "level": "Danger",
+            "value": "0.1mm",
+            "object1": "r4.72441",
+            "object2": "i274x.RoundRect.d24"
+          },
+          {
+            "no": 19,
+            "level": "Danger",
+            "value": "0.1mm",
+            "object1": "r4.72441",
+            "object2": "i274x.RoundRect.d24"
+          },
+          {
+            "no": 20,
+            "level": "Danger",
+            "value": "0.1mm",
+            "object1": "r4.72441",
+            "object2": "i274x.RoundRect.d26"
+          },
+          {
+            "no": 21,
+            "level": "Danger",
+            "value": "0.1mm",
+            "object1": "r4.72441",
+            "object2": "i274x.RoundRect.d24"
+          },
+          {
+            "no": 22,
+            "level": "Danger",
+            "value": "0.1mm",
+            "object1": "r4.72441",
+            "object2": "i274x.RoundRect.d24"
+          },
+          {
+            "no": 23,
+            "level": "Danger",
+            "value": "0.1mm",
+            "object1": "r4.72441",
+            "object2": "i274x.RoundRect.d24"
+          },
+          {
+            "no": 24,
+            "level": "Danger",
+            "value": "0.1mm",
+            "object1": "r4.72441",
+            "object2": "i274x.RoundRect.d24"
+          },
+          {
+            "no": 25,
+            "level": "Danger",
+            "value": "0.1mm",
+            "object1": "r4.72441",
+            "object2": "i274x.RoundRect.d26"
+          },
+          {
+            "no": 26,
+            "level": "Danger",
+            "value": "0.1mm",
+            "object1": "r4.72441",
+            "object2": "i274x.RoundRect.d26"
+          },
+          {
+            "no": 27,
+            "level": "Danger",
+            "value": "0.1mm",
+            "object1": "r4.72441",
+            "object2": "i274x.RoundRect.d24"
+          },
+          {
+            "no": 28,
+            "level": "Danger",
+            "value": "0.1mm",
+            "object1": "r4.72441",
+            "object2": "i274x.RoundRect.d24"
+          },
+          {
+            "no": 29,
+            "level": "Danger",
+            "value": "0.1mm",
+            "object1": "r4.72441",
+            "object2": "i274x.RoundRect.d26"
+          },
+          {
+            "no": 30,
+            "level": "Danger",
+            "value": "0.1mm",
+            "object1": "r4.72441",
+            "object2": "i274x.RoundRect.d26"
+          },
+          {
+            "no": 31,
+            "level": "Danger",
+            "value": "0.1mm",
+            "object1": "r4.72441",
+            "object2": "i274x.RoundRect.d24"
+          },
+          {
+            "no": 32,
+            "level": "Danger",
+            "value": "0.1mm",
+            "object1": "r4.72441",
+            "object2": "i274x.RoundRect.d24"
+          },
+          {
+            "no": 33,
+            "level": "Danger",
+            "value": "0.1mm",
+            "object1": "r4.72441",
+            "object2": "i274x.RoundRect.d24"
+          },
+          {
+            "no": 34,
+            "level": "Danger",
+            "value": "0.1mm",
+            "object1": "r4.72441",
+            "object2": "i274x.RoundRect.d26"
+          },
+          {
+            "no": 35,
+            "level": "Danger",
+            "value": "0.1mm",
+            "object1": "r4.72441",
+            "object2": "i274x.RoundRect.d24"
+          },
+          {
+            "no": 36,
+            "level": "Danger",
+            "value": "0.1mm",
+            "object1": "r4.72441",
+            "object2": "i274x.RoundRect.d24"
+          },
+          {
+            "no": 37,
+            "level": "Danger",
+            "value": "0.1mm",
+            "object1": "r4.72441",
+            "object2": "i274x.RoundRect.d24"
+          },
+          {
+            "no": 38,
+            "level": "Danger",
+            "value": "0.1mm",
+            "object1": "r4.72441",
+            "object2": "i274x.RoundRect.d24"
+          },
+          {
+            "no": 39,
+            "level": "Danger",
+            "value": "0.1mm",
+            "object1": "r4.72441",
+            "object2": "i274x.RoundRect.d24"
+          },
+          {
+            "no": 40,
+            "level": "Danger",
+            "value": "0.1mm",
+            "object1": "r4.72441",
+            "object2": "i274x.RoundRect.d24"
+          },
+          {
+            "no": 41,
+            "level": "Danger",
+            "value": "0.1mm",
+            "object1": "r4.72441",
+            "object2": "i274x.RoundRect.d24"
+          },
+          {
+            "no": 42,
+            "level": "Danger",
+            "value": "0.1mm",
+            "object1": "r4.72441",
+            "object2": "i274x.RoundRect.d24"
+          },
+          {
+            "no": 43,
+            "level": "Danger",
+            "value": "0.1mm",
+            "object1": "r4.72441",
+            "object2": "i274x.RoundRect.d24"
+          },
+          {
+            "no": 44,
+            "level": "Danger",
+            "value": "0.1mm",
+            "object1": "r4.72441",
+            "object2": "i274x.RoundRect.d24"
+          },
+          {
+            "no": 45,
+            "level": "Danger",
+            "value": "0.1mm",
+            "object1": "r4.72441",
+            "object2": "i274x.RoundRect.d24"
+          },
+          {
+            "no": 46,
+            "level": "Danger",
+            "value": "0.1mm",
+            "object1": "r4.72441",
+            "object2": "i274x.RoundRect.d24"
+          },
+          {
+            "no": 47,
+            "level": "Danger",
+            "value": "0.1mm",
+            "object1": "r4.72441",
+            "object2": "i274x.RoundRect.d26"
+          },
+          {
+            "no": 48,
+            "level": "Danger",
+            "value": "0.1mm",
+            "object1": "r4.72441",
+            "object2": "i274x.RoundRect.d26"
+          },
+          {
+            "no": 49,
+            "level": "Danger",
+            "value": "0.1mm",
+            "object1": "r4.72441",
+            "object2": "i274x.RoundRect.d26"
+          },
+          {
+            "no": 50,
+            "level": "Danger",
+            "value": "0.1mm",
+            "object1": "r4.72441",
+            "object2": "i274x.RoundRect.d26"
+          }
+        ]
+      }
+    ]
+  },
+  "baseline_hole277": {
+    "check": "Silkscreen layer analysis > Silkscreen to hole",
+    "alert_thresholds": "0.13mm 0.18mm",
+    "layers": [
+      {
+        "layer": "Top silkscreen",
+        "file": "tau-zero-rpi-clone-F_Silkscreen.gto",
+        "danger": 50,
+        "warning": 0,
+        "good": 0,
+        "selected": true,
+        "items": [
+          {
+            "no": 1,
+            "level": "Danger",
+            "value": "0mm",
+            "object1": "r7.87402",
+            "object2": "r5.90551"
+          },
+          {
+            "no": 2,
+            "level": "Danger",
+            "value": "0mm",
+            "object1": "r5.90551",
+            "object2": "r9.84252"
+          },
+          {
+            "no": 3,
+            "level": "Danger",
+            "value": "0mm",
+            "object1": "r5.90551",
+            "object2": "r5.90551"
+          },
+          {
+            "no": 4,
+            "level": "Danger",
+            "value": "0mm",
+            "object1": "r5.90551",
+            "object2": "r9.84252"
+          },
+          {
+            "no": 5,
+            "level": "Danger",
+            "value": "0mm",
+            "object1": "r9.84252",
+            "object2": "r9.84252"
+          },
+          {
+            "no": 6,
+            "level": "Danger",
+            "value": "0mm",
+            "object1": "r5.90551",
+            "object2": "r9.84252"
+          },
+          {
+            "no": 7,
+            "level": "Danger",
+            "value": "0mm",
+            "object1": "r9.84252",
+            "object2": "r5.90551"
+          },
+          {
+            "no": 8,
+            "level": "Danger",
+            "value": "0mm",
+            "object1": "r9.84252",
+            "object2": "r5.90551"
+          },
+          {
+            "no": 9,
+            "level": "Danger",
+            "value": "0mm",
+            "object1": "r9.84252",
+            "object2": "r7.87402"
+          },
+          {
+            "no": 10,
+            "level": "Danger",
+            "value": "0mm",
+            "object1": "r5.90551",
+            "object2": "r5.90551"
+          },
+          {
+            "no": 11,
+            "level": "Danger",
+            "value": "0mm",
+            "object1": "r5.90551",
+            "object2": "r7.87402"
+          },
+          {
+            "no": 12,
+            "level": "Danger",
+            "value": "0mm",
+            "object1": "r5.90551",
+            "object2": "r9.84252"
+          },
+          {
+            "no": 13,
+            "level": "Danger",
+            "value": "0mm",
+            "object1": "r5.90551",
+            "object2": "r9.84252"
+          },
+          {
+            "no": 14,
+            "level": "Danger",
+            "value": "0mm",
+            "object1": "r7.87402",
+            "object2": "r7.87402"
+          },
+          {
+            "no": 15,
+            "level": "Danger",
+            "value": "0mm",
+            "object1": "r9.84252",
+            "object2": "r7.87402"
+          },
+          {
+            "no": 16,
+            "level": "Danger",
+            "value": "0mm",
+            "object1": "r5.90551",
+            "object2": "r9.84252"
+          },
+          {
+            "no": 17,
+            "level": "Danger",
+            "value": "0mm",
+            "object1": "r5.90551",
+            "object2": "r7.87402"
+          },
+          {
+            "no": 18,
+            "level": "Danger",
+            "value": "0mm",
+            "object1": "surface",
+            "object2": "r5.90551"
+          },
+          {
+            "no": 19,
+            "level": "Danger",
+            "value": "0mm",
+            "object1": "r9.84252",
+            "object2": "r7.87402"
+          },
+          {
+            "no": 20,
+            "level": "Danger",
+            "value": "0mm",
+            "object1": "r5.90551",
+            "object2": "r9.84252"
+          },
+          {
+            "no": 21,
+            "level": "Danger",
+            "value": "0mm",
+            "object1": "r5.90551",
+            "object2": "r7.87402"
+          },
+          {
+            "no": 22,
+            "level": "Danger",
+            "value": "0mm",
+            "object1": "r7.87402",
+            "object2": "r9.84252"
+          },
+          {
+            "no": 23,
+            "level": "Danger",
+            "value": "0mm",
+            "object1": "r5.90551",
+            "object2": "r9.84252"
+          },
+          {
+            "no": 24,
+            "level": "Danger",
+            "value": "0mm",
+            "object1": "r9.84252",
+            "object2": "r9.84252"
+          },
+          {
+            "no": 25,
+            "level": "Danger",
+            "value": "0mm",
+            "object1": "r5.90551",
+            "object2": "r5.90551"
+          },
+          {
+            "no": 26,
+            "level": "Danger",
+            "value": "0mm",
+            "object1": "r5.90551",
+            "object2": "r5.90551"
+          },
+          {
+            "no": 27,
+            "level": "Danger",
+            "value": "0mm",
+            "object1": "r9.84252",
+            "object2": "r9.84252"
+          },
+          {
+            "no": 28,
+            "level": "Danger",
+            "value": "0mm",
+            "object1": "r4.72441",
+            "object2": "r7.87402"
+          },
+          {
+            "no": 29,
+            "level": "Danger",
+            "value": "0mm",
+            "object1": "r5.90551",
+            "object2": "r7.87402"
+          },
+          {
+            "no": 30,
+            "level": "Danger",
+            "value": "0mm",
+            "object1": "r7.87402",
+            "object2": "r5.90551"
+          },
+          {
+            "no": 31,
+            "level": "Danger",
+            "value": "0mm",
+            "object1": "r7.87402",
+            "object2": "r5.90551"
+          },
+          {
+            "no": 32,
+            "level": "Danger",
+            "value": "0mm",
+            "object1": "r7.87402",
+            "object2": "r5.90551"
+          },
+          {
+            "no": 33,
+            "level": "Danger",
+            "value": "0mm",
+            "object1": "r5.90551",
+            "object2": "r7.87402"
+          },
+          {
+            "no": 34,
+            "level": "Danger",
+            "value": "0mm",
+            "object1": "r7.87402",
+            "object2": "r5.90551"
+          },
+          {
+            "no": 35,
+            "level": "Danger",
+            "value": "0mm",
+            "object1": "r7.87402",
+            "object2": "r5.90551"
+          },
+          {
+            "no": 36,
+            "level": "Danger",
+            "value": "0mm",
+            "object1": "r7.87402",
+            "object2": "r5.90551"
+          },
+          {
+            "no": 37,
+            "level": "Danger",
+            "value": "0mm",
+            "object1": "r7.87402",
+            "object2": "r7.87402"
+          },
+          {
+            "no": 38,
+            "level": "Danger",
+            "value": "0mm",
+            "object1": "r7.87402",
+            "object2": "r5.90551"
+          },
+          {
+            "no": 39,
+            "level": "Danger",
+            "value": "0mm",
+            "object1": "r7.87402",
+            "object2": "r5.90551"
+          },
+          {
+            "no": 40,
+            "level": "Danger",
+            "value": "0mm",
+            "object1": "r7.87402",
+            "object2": "r5.90551"
+          },
+          {
+            "no": 41,
+            "level": "Danger",
+            "value": "0mm",
+            "object1": "r7.87402",
+            "object2": "r5.90551"
+          },
+          {
+            "no": 42,
+            "level": "Danger",
+            "value": "0mm",
+            "object1": "r7.87402",
+            "object2": "r5.90551"
+          },
+          {
+            "no": 43,
+            "level": "Danger",
+            "value": "0mm",
+            "object1": "r7.87402",
+            "object2": "r5.90551"
+          },
+          {
+            "no": 44,
+            "level": "Danger",
+            "value": "0mm",
+            "object1": "r7.87402",
+            "object2": "r5.90551"
+          },
+          {
+            "no": 45,
+            "level": "Danger",
+            "value": "0mm",
+            "object1": "r7.87402",
+            "object2": "r5.90551"
+          },
+          {
+            "no": 46,
+            "level": "Danger",
+            "value": "0mm",
+            "object1": "r7.87402",
+            "object2": "r5.90551"
+          },
+          {
+            "no": 47,
+            "level": "Danger",
+            "value": "0mm",
+            "object1": "r7.87402",
+            "object2": "r5.90551"
+          },
+          {
+            "no": 48,
+            "level": "Danger",
+            "value": "0mm",
+            "object1": "r7.87402",
+            "object2": "r5.90551"
+          },
+          {
+            "no": 49,
+            "level": "Danger",
+            "value": "0mm",
+            "object1": "r7.87402",
+            "object2": "r7.87402"
+          },
+          {
+            "no": 50,
+            "level": "Danger",
+            "value": "0mm",
+            "object1": "r5.90551",
+            "object2": "r7.87402"
+          }
+        ]
+      },
+      {
+        "layer": "Bottom silkscreen",
+        "file": "tau-zero-rpi-clone-B_Silkscreen.gbo",
+        "danger": 20,
+        "warning": 5,
+        "good": 13,
+        "selected": false,
+        "items": [
+          {
+            "no": 1,
+            "level": "Danger",
+            "value": "0mm",
+            "object1": "r9.84252",
+            "object2": "r9.84252"
+          },
+          {
+            "no": 2,
+            "level": "Danger",
+            "value": "0mm",
+            "object1": "r4.72441",
+            "object2": "r9.84252"
+          },
+          {
+            "no": 3,
+            "level": "Danger",
+            "value": "0mm",
+            "object1": "r4.72441",
+            "object2": "r9.84252"
+          },
+          {
+            "no": 4,
+            "level": "Danger",
+            "value": "0mm",
+            "object1": "r9.84252",
+            "object2": "r9.84252"
+          },
+          {
+            "no": 5,
+            "level": "Danger",
+            "value": "0mm",
+            "object1": "r4.72441",
+            "object2": "r9.84252"
+          },
+          {
+            "no": 6,
+            "level": "Danger",
+            "value": "0mm",
+            "object1": "r4.72441",
+            "object2": "r9.84252"
+          },
+          {
+            "no": 7,
+            "level": "Danger",
+            "value": "0mm",
+            "object1": "r11.811",
+            "object2": "r5.90551"
+          },
+          {
+            "no": 8,
+            "level": "Danger",
+            "value": "0mm",
+            "object1": "r11.811",
+            "object2": "r5.90551"
+          },
+          {
+            "no": 9,
+            "level": "Danger",
+            "value": "0mm",
+            "object1": "r9.84252",
+            "object2": "r7.87402"
+          },
+          {
+            "no": 10,
+            "level": "Danger",
+            "value": "0mm",
+            "object1": "r9.84252",
+            "object2": "r9.84252"
+          },
+          {
+            "no": 11,
+            "level": "Danger",
+            "value": "0.01mm",
+            "object1": "r4.72441",
+            "object2": "r7.87402"
+          },
+          {
+            "no": 12,
+            "level": "Danger",
+            "value": "0.03mm",
+            "object1": "r5.90551",
+            "object2": "r7.87402"
+          },
+          {
+            "no": 13,
+            "level": "Danger",
+            "value": "0.04mm",
+            "object1": "r4.72441",
+            "object2": "r9.84252"
+          },
+          {
+            "no": 14,
+            "level": "Danger",
+            "value": "0.07mm",
+            "object1": "r5.90551",
+            "object2": "r5.90551"
+          },
+          {
+            "no": 15,
+            "level": "Danger",
+            "value": "0.07mm",
+            "object1": "r4.72441",
+            "object2": "r9.84252"
+          },
+          {
+            "no": 16,
+            "level": "Danger",
+            "value": "0.08mm",
+            "object1": "r5.90551",
+            "object2": "r5.90551"
+          },
+          {
+            "no": 17,
+            "level": "Danger",
+            "value": "0.09mm",
+            "object1": "r5.90551",
+            "object2": "r9.84252"
+          },
+          {
+            "no": 18,
+            "level": "Danger",
+            "value": "0.09mm",
+            "object1": "r5.90551",
+            "object2": "r9.84252"
+          },
+          {
+            "no": 19,
+            "level": "Danger",
+            "value": "0.1mm",
+            "object1": "r4.72441",
+            "object2": "r9.84252"
+          },
+          {
+            "no": 20,
+            "level": "Danger",
+            "value": "0.11mm",
+            "object1": "r5.90551",
+            "object2": "r7.87402"
+          }
+        ]
+      }
+    ]
+  },
+  "first_trial": {
+    "board": "a9db819e4a398205065976be23ffb796d9a3a6a9657a4a937e91a6b5f965eb58",
+    "archive": "380a7b5273a48c33b94f55a3346ca08ba11ebf4119f5a3702a1ac857a99026ed",
+    "reference_mm": {
+      "SDC0_CMD": {
+        "F.Cu": [
+          5.101,
+          1.3285
+        ],
+        "B.Cu": [
+          11.6623,
+          11.6623
+        ],
+        "In2.Cu": [
+          28.9513,
+          3.3856
+        ]
+      },
+      "HDMI_SCL": {
+        "F.Cu": [
+          4.101,
+          1.2882
+        ],
+        "B.Cu": [
+          11.0767,
+          11.0767
+        ],
+        "In2.Cu": [
+          18.7486,
+          1.9766
+        ]
+      }
+    }
+  },
+  "first_dfm": {
+    "summary": {
+      "state": "findings",
+      "analyzed": 34,
+      "danger": 859,
+      "warning": 789,
+      "checks": 34,
+      "unanalyzed": 0
+    },
+    "problems": [
+      {
+        "section": "Routing layer analysis",
+        "check": "Trace width",
+        "danger": 150,
+        "warning": 0,
+        "good": 0
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "",
+        "danger": 150,
+        "warning": 0,
+        "good": 0
+      },
+      {
+        "section": "Silkscreen layer analysis",
+        "check": "Silkscreen to pad",
+        "danger": 100,
+        "warning": 0,
+        "good": 0
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "tht to smd",
+        "danger": 95,
+        "warning": 5,
+        "good": 0
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "",
+        "danger": 93,
+        "warning": 57,
+        "good": 0
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "Trace spacing",
+        "danger": 73,
+        "warning": 37,
+        "good": 40
+      },
+      {
+        "section": "Silkscreen layer analysis",
+        "check": "Silkscreen to hole",
+        "danger": 70,
+        "warning": 5,
+        "good": 13
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "Pad spacing",
+        "danger": 56,
+        "warning": 181,
+        "good": 63
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "Trace spacing",
+        "danger": 53,
+        "warning": 9,
+        "good": 2
+      },
+      {
+        "section": "Soldermask layer analysis",
+        "check": "Soldermask bridge",
+        "danger": 6,
+        "warning": 15,
+        "good": 56
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "Via to pad",
+        "danger": 5,
+        "warning": 5,
+        "good": 18
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "",
+        "danger": 4,
+        "warning": 0,
+        "good": 1
+      },
+      {
+        "section": "Soldermask layer analysis",
+        "check": "Solder mask opening exposing trace",
+        "danger": 3,
+        "warning": 55,
+        "good": 22
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "Plated through-hole to trace clearance",
+        "danger": 1,
+        "warning": 149,
+        "good": 0
+      },
+      {
+        "section": "Silkscreen layer analysis",
+        "check": "Silkscreen line width",
+        "danger": 0,
+        "warning": 70,
+        "good": 7
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "Via placed within a pad",
+        "danger": 0,
+        "warning": 55,
+        "good": 0
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "BGA pad",
+        "danger": 0,
+        "warning": 50,
+        "good": 0
+      },
+      {
+        "section": "Drill layer analysis",
+        "check": "Unconnected via",
+        "danger": 0,
+        "warning": 50,
+        "good": 0
+      },
+      {
+        "section": "Drill layer analysis",
+        "check": "Pth without pad",
+        "danger": 0,
+        "warning": 20,
+        "good": 0
+      },
+      {
+        "section": "Drill layer analysis",
+        "check": "Slot width check",
+        "danger": 0,
+        "warning": 12,
+        "good": 0
+      },
+      {
+        "section": "Soldermask layer analysis",
+        "check": "Negative soldermask expansion",
+        "danger": 0,
+        "warning": 5,
+        "good": 0
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "Unconnected trace end",
+        "danger": 0,
+        "warning": 3,
+        "good": 0
+      },
+      {
+        "section": "Drill layer analysis",
+        "check": "Missing plated through-hole",
+        "danger": 0,
+        "warning": 3,
+        "good": 0
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "Sharp trace corner",
+        "danger": 0,
+        "warning": 2,
+        "good": 0
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "Fiducial",
+        "danger": 0,
+        "warning": 1,
+        "good": 0
+      }
+    ]
+  },
+  "selected_dfm": {
+    "error": "JLCDFM viewer did not open within 120s."
+  }
+}
