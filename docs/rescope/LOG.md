@@ -380,3 +380,7 @@ local checks. Keep the six-layer design separate from the published fab/.
 ## 20 December · REA v279
 
 [Partial PMIC feed](feed-v279/README.md). 169 opens and 155 warnings. U2.2 is still isolated. JLCDFM added six danger and four warning flags. Hold fabrication.
+
+## 20 December · REA v280
+
+[USB0 detour and PMIC pin 2](usb-v280/README.md). 168 opens, 155 warnings. Investigate TYPEC1_VBUS and supplier spacing. Fabrication hold.
