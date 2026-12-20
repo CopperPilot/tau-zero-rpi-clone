@@ -396,3 +396,7 @@ local checks. Keep the six-layer design separate from the published fab/.
 ## 20 December · REA v283
 
 [LX1 and U2 audit](lx1-v283/README.md). 161 opens and 126 warnings. SYS drop and supplier flags worsened. Resolve LX2 and SYS together, check converter widths and inspect supplier flags. Hold fabrication.
+
+## 20 December · REA v284
+
+[LX2 and SYS bridge](lx2-v284/README.md). 160 opens and 126 warnings. The additional connection costs CPU and SYS copper. JLCDFM rose to 878 danger and 823 warning flags. Isolate the additional plated-hole clearance flag and shorten LX2 while restoring output copper. Draft only, fabrication on hold.
