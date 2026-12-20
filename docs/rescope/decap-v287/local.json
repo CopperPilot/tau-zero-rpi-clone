@@ -1,0 +1,161 @@
+{
+  "check": "Routing layer analysis > Via to pad",
+  "viewer_limit": null,
+  "rows": [
+    {
+      "layer": "Bottom copper",
+      "severity": "danger",
+      "listed": 7,
+      "captured": 7
+    },
+    {
+      "layer": "Bottom copper",
+      "severity": "warning",
+      "listed": 4,
+      "captured": 0
+    },
+    {
+      "layer": "Top copper",
+      "severity": "warning",
+      "listed": 4,
+      "captured": 0
+    }
+  ],
+  "incomplete": true,
+  "thresholds": "0.1mm 0.15mm",
+  "locations": [
+    {
+      "value": "0mm",
+      "board_xy_mm": {
+        "x_mm": 133.43,
+        "y_mm": -100.55
+      },
+      "nearest_via": [
+        133.37,
+        100.59,
+        "+5V"
+      ],
+      "nearby_pads": [
+        [
+          -0.075,
+          "CP9.1",
+          "+5V"
+        ]
+      ]
+    },
+    {
+      "value": "0mm",
+      "board_xy_mm": {
+        "x_mm": 128.23,
+        "y_mm": -100.13
+      },
+      "nearest_via": [
+        128.246,
+        100.254,
+        "GND"
+      ],
+      "nearby_pads": [
+        [
+          -0.125,
+          "C16.2",
+          "GND"
+        ]
+      ]
+    },
+    {
+      "value": "0mm",
+      "board_xy_mm": {
+        "x_mm": 139.66,
+        "y_mm": -91.26
+      },
+      "nearest_via": [
+        139.777,
+        91.234,
+        "GND"
+      ],
+      "nearby_pads": [
+        [
+          -0.1131,
+          "U4.C1",
+          "GND"
+        ]
+      ]
+    },
+    {
+      "value": "0mm",
+      "board_xy_mm": {
+        "x_mm": 166.52,
+        "y_mm": -92.5
+      },
+      "nearest_via": [
+        166.4,
+        92.5,
+        "GND"
+      ],
+      "nearby_pads": [
+        [
+          -0.0836,
+          "U5.C1",
+          "GND"
+        ]
+      ]
+    },
+    {
+      "value": "0mm",
+      "board_xy_mm": {
+        "x_mm": 166.43,
+        "y_mm": -93.33
+      },
+      "nearest_via": [
+        166.4,
+        93.45,
+        "+3V3_VCC_IO"
+      ],
+      "nearby_pads": [
+        [
+          -0.1131,
+          "U5.A1",
+          "+3V3_VCC_IO"
+        ]
+      ]
+    },
+    {
+      "value": "0.04mm",
+      "board_xy_mm": {
+        "x_mm": 134.6,
+        "y_mm": -100.67
+      },
+      "nearest_via": [
+        134.46,
+        100.627,
+        "GND"
+      ],
+      "nearby_pads": [
+        [
+          0.0125,
+          "CP9.2",
+          "GND"
+        ]
+      ]
+    },
+    {
+      "value": "0.06mm",
+      "board_xy_mm": {
+        "x_mm": 157.46,
+        "y_mm": -113.1
+      },
+      "nearest_via": [
+        157.566,
+        113.1,
+        "+1V35_VCC_DRAM"
+      ],
+      "nearby_pads": [
+        [
+          0.0575,
+          "CD1.1",
+          "+1V35_VCC_DRAM"
+        ]
+      ]
+    }
+  ]
+}

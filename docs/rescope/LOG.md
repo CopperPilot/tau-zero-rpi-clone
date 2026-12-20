@@ -408,3 +408,7 @@ local checks. Keep the six-layer design separate from the published fab/.
 ## 21 December · REA v286
 
 [USB switch feeds and 3.3 V bridge](feeds-v286/README.md). 157 opens and 97 warnings on 82376297. JLCDFM 875 danger and 842 warning. Seven 5 V pins remain detached. Evaluate the separate five-feed trial, investigate the factory regressions and check current density before promotion. Fabrication remains on hold.
+
+## 21 December · REA v287
+
+[Supply feeds and factory clearance](decap-v287/README.md). 89f11f15 has 155 opens, 96 warnings, 37 decoupling findings, 875 JLCDFM danger and 854 warning flags. The separate 153-open trial needs a Wi-Fi power comparison and JLCDFM. Investigate ED11.5 with USB0 and RP2, plus six remaining via-to-pad danger locations. Fabrication hold.

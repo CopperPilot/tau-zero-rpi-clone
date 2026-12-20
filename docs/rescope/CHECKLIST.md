@@ -37,12 +37,12 @@ Legend: [x] done · [~] partial or carried evidence · [ ] open · (H) needs a h
 - [~] R3.03 Symbol, land and polarity audit against datasheets (148 footprints audited previously, redo for changed parts)
   - [Shared six-layer audit](dfm-9cc2732/README.md#shared-pin-audit) matched 427 pins on 18 parts. AP6212 and Samsung DDR3L still require independent maps.
 - [ ] R3.04 Every BOM line is an LCSC part with JLC assembly stock for 5 + attrition
-- [~] R3.05 [ERC and board parity clean on 82376297](feeds-v286/checks.json). Repeat on release board.
+- [~] R3.05 [ERC and board parity clean on 89f11f15](decap-v287/checks.json). Repeat on release board.
 
 ## R4 Power (carry 03.x)
 - [~] R4.01 Supply tree and protection (TPS22950 switches, U6, PMIC) re-checked on the new board
 - [~] R4.02 Rail renamed `+1V35_VCC_DRAM`. AXP313A DCDC3 is register-set: SPL must set 1.36 V (`CONFIG_AXP_DCDC3_VOLT=1360`) before DRAM init, as on AXP313A + DDR3 boards (MangoPi MQ-Quad, YuzukiChameleon). Confirm the power-on default from the AXP313A datasheet
-- [ ] R4.03 [Partial rail sweep and 42 decoupling findings](feeds-v286/README.md). Verify decoupling within one via of each U1/UD1 rail ball and DC drop per rail. [CPU and SYS drops regressed at 1 A](lx2-v284/README.md).
+- [ ] R4.03 [Partial rail sweep and 37 decoupling findings](decap-v287/README.md). Verify decoupling within one via of each U1/UD1 rail ball and DC drop per rail. [CPU and SYS drops regressed at 1 A](lx2-v284/README.md).
 - [ ] R4.04 Startup and fault simulation
 
 ## R5 Boot and sequencing (carry 04.x)
@@ -52,7 +52,7 @@ Legend: [x] done · [~] partial or carried evidence · [ ] open · (H) needs a h
 
 ## R6 Layout and signal integrity
 - [ ] R6.01 Placement matches the Pi Zero / Orange Pi Zero connector positions
-- [ ] R6.02 Require 0 opens and clean saved and refilled DRC. [157 opens, 97 warnings, 0 errors on both](feeds-v286/checks.json).
+- [ ] R6.02 Require 0 opens and clean saved and refilled DRC. [155 opens, 96 warnings, 0 errors on both](decap-v287/checks.json).
 - [ ] R6.03 DDR: ≤ 2 vias per net, byte-lane and CK/DQS matching, spacing per H616 guide
 - [ ] R6.04 USB0–3 skew and protection branches; Type-C both orientations
 - [ ] R6.05 HDMI TMDS pairs and clamps
@@ -65,10 +65,10 @@ Legend: [x] done · [~] partial or carried evidence · [ ] open · (H) needs a h
 - [ ] R7.02 Antenna clearance and matching review (EM simulation optional; (H) if required)
 
 ## R8 Factory DFM, assembly and package (carry 07.x/08.x)
-- [~] R8.01 [82376297](feeds-v286/README.md) completed 34 checks with 875 danger and 842 warning flags. Plated-hole to trace danger cleared, 160 warnings remain in that check.
-- [~] R8.02 [736 drill hits](feeds-v286/package.json). Recheck via-in-pad count and supplier interpretation.
+- [~] R8.01 [89f11f15](decap-v287/README.md) completed 34 checks with 875 danger and 854 warning flags. Plated-hole to trace danger cleared, 162 warnings remain in that check.
+- [~] R8.02 [741 drill hits](decap-v287/package.json). Recheck via-in-pad count and supplier interpretation.
 - [ ] R8.03 BOM/CPL rotations verified against the JLC preview, including BGAs and bottom-side parts
-- [~] R8.04 [82376297](feeds-v286/README.md) scratch package passed. Independent replot matched 13 Gerbers and two drill files. Repeat on release board.
+- [~] R8.04 [89f11f15](decap-v287/README.md) scratch package passed. Independent replot matched 13 Gerbers and two drill files. Repeat on release board.
 - [ ] R8.05 Cost: parts estimate + JLC online PCB/PCBA price, labelled as estimates
 - [ ] R8.06 (H) JLC quote and engineering confirmation
 - [ ] R8.07 Checklist reviews recorded against the new board fingerprint

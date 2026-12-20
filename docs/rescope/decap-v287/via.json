@@ -1,0 +1,77 @@
+{
+  "check": "Routing layer analysis > Via to pad",
+  "viewer_limit": null,
+  "rows": [
+    {
+      "layer": "Bottom copper",
+      "severity": "danger",
+      "listed": 7,
+      "captured": 7
+    },
+    {
+      "layer": "Bottom copper",
+      "severity": "warning",
+      "listed": 4,
+      "captured": 0
+    },
+    {
+      "layer": "Top copper",
+      "severity": "warning",
+      "listed": 4,
+      "captured": 0
+    }
+  ],
+  "incomplete": true,
+  "thresholds": "0.1mm 0.15mm",
+  "locations": [
+    {
+      "value": "0mm",
+      "board_xy_mm": {
+        "x_mm": 133.43,
+        "y_mm": -100.55
+      }
+    },
+    {
+      "value": "0mm",
+      "board_xy_mm": {
+        "x_mm": 128.23,
+        "y_mm": -100.13
+      }
+    },
+    {
+      "value": "0mm",
+      "board_xy_mm": {
+        "x_mm": 139.66,
+        "y_mm": -91.26
+      }
+    },
+    {
+      "value": "0mm",
+      "board_xy_mm": {
+        "x_mm": 166.52,
+        "y_mm": -92.5
+      }
+    },
+    {
+      "value": "0mm",
+      "board_xy_mm": {
+        "x_mm": 166.43,
+        "y_mm": -93.33
+      }
+    },
+    {
+      "value": "0.04mm",
+      "board_xy_mm": {
+        "x_mm": 134.6,
+        "y_mm": -100.67
+      }
+    },
+    {
+      "value": "0.06mm",
+      "board_xy_mm": {
+        "x_mm": 157.46,
+        "y_mm": -113.1
+      }
+    }
+  ]
+}
