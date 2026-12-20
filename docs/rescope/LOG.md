@@ -360,3 +360,7 @@ local checks. Keep the six-layer design separate from the published fab/.
 ## 20 December · REA v274
 
 [Drill audit, live DFM and rejected switch-node trials](drills-v274/README.md). Keep 47db2c13 and fabrication hold.
+
+## 20 December · REA v275
+
+[PCM input, duplicate cleanup and supplier detail](pcm-v275/README.md). 178 opens, 545 warnings. Hold fabrication.
