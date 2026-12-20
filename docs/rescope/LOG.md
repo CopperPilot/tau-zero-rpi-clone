@@ -336,3 +336,11 @@ input bypass loops. Hold fabrication and keep fab/ unchanged.
 [Review evidence and next steps](u7-v269/README.md). Moved RP3 and RP4,
 connected two control branches, preserved all existing physical pad groups.
 The online supplier review requires login. No release package change.
+
+## 20 December · Plane taps and FreeRouting graft · REA v270
+
+[Evidence](route-v270/README.md). Opens 304 → 193 with DRC errors 0,
+parity 0, no pad-group splits and the DDR gate unchanged. FreeRouting's
+import rewrote existing copper, so only its new non-HS items were grafted.
+Next: HDMI TMDS and USB1 pairs with `hs-route`, SDIO/SD, the 24 MHz crystal,
+and plane reach for the remaining power pads. Fabrication hold.

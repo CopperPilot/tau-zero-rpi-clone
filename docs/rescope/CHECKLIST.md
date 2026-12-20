@@ -1,5 +1,5 @@
 # Tau Zero pre-fab checklist: standard 6L re-scope · 19 December 2026
-[USB-C pull-ups and DFM review](u7-v269/README.md) · 304 opens, 542 warnings, 11 spacing flags among 150 classified packages. JLCPCB login pending. Fabrication hold.
+[Plane taps + FreeRouting graft](route-v270/README.md) · 193 opens, 547 warnings, DRC 0. [JLCDFM online review](u7-v269/jlcdfm/README.md) done 20 Dec: no net-to-net or capability findings. Fabrication hold.
 
 
 Replaces the HDI-specific items of [the v253 register](../compact-radio/CHECKLIST.md).
@@ -64,7 +64,7 @@ Legend: [x] done · [~] partial or carried evidence · [ ] open · (H) needs a h
 - [ ] R7.02 Antenna clearance and matching review (EM simulation optional; (H) if required)
 
 ## R8 Factory DFM, assembly and package (carry 07.x/08.x)
-- [ ] R8.01 JLCDFM clean: no collision or edge dangers; widths and spacing within 6L limits
+- [~] R8.01 JLCDFM run 20 Dec on 405f3f26: 814 danger/722 warning, none net-to-net or beyond JLC 6L capability ([dispositions](u7-v269/jlcdfm/README.md)); rerun after routing
 - [ ] R8.02 NPTH vs PTH correct in drill files; POFV sites marked
 - [ ] R8.03 BOM/CPL rotations verified against the JLC preview, including BGAs and bottom-side parts
 - [ ] R8.04 Gerbers + drills re-exported and matched to the board (package gate)
