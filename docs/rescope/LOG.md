@@ -349,3 +349,10 @@ and plane reach for the remaining power pads. Fabrication hold.
 
 [Trial details](dfm-9cc2732/README.md) and [verification](dfm-9cc2732/verification.json).
 193 → 190 opens. No formerly connected pad group split. Online DFM remains open.
+
+## 20 December · Control routing and assembly export
+
+[Routing, power comparison and supplier map checks](control-v273/README.md).
+190 → 179 opens, 13 requested pad pairs verified saved and refilled.
+Four complete nets and two partial nets. The scratch export passes
+local checks. Keep the six-layer design separate from the published fab/.
