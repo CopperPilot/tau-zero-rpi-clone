@@ -412,3 +412,7 @@ local checks. Keep the six-layer design separate from the published fab/.
 ## 21 December · REA v287
 
 [Supply feeds and factory clearance](decap-v287/README.md). 89f11f15 has 155 opens, 96 warnings, 37 decoupling findings, 875 JLCDFM danger and 854 warning flags. The separate 153-open trial needs a Wi-Fi power comparison and JLCDFM. Investigate ED11.5 with USB0 and RP2, plus six remaining via-to-pad danger locations. Fabrication hold.
+
+## 21 December · REA v288
+
+[Complete +5V pad connectivity and bottom-side audit](feeds-v288/README.md). 155 → 152 opens, 96 warnings, no ERC or DRC errors. The additional Wi-Fi drop is 0.77 mV under the selected load. Next target the 17 +3V3_VCC_IO and 12 +3V3 unconnected items, checking the existing supplies for splits and voltage regression. Keep R8 blocked until JLCDFM and assembly review on matching files. No fabrication authorization.

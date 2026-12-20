@@ -43,7 +43,7 @@ def main():
     hw = Path(__file__).resolve().parents[1] / "hardware"
     fab = Path(sys.argv[1])
     cache = Path.home() / ".cache/rea-hardware/easyeda"
-    pcb, = hw.glob("*.kicad_pcb")
+    pcb = hw / "tau-zero-rpi-clone.kicad_pcb"
     board = k.LoadBoard(str(pcb))
     with tempfile.TemporaryDirectory() as tmp:
         xml = Path(tmp) / "net.xml"
@@ -55,7 +55,12 @@ def main():
             for net in root.findall("./nets/net") for p in net.findall("node")}
     cpl, = fab.glob("*cpl.csv")
     bom, = fab.glob("*bom.csv")
-    angles = {r["Designator"]: float(r["Rotation"]) for r in csv.DictReader(cpl.open())}
+    with cpl.open() as stream:
+        rows = list(csv.DictReader(stream))
+    angles = {r["Designator"]: float(r["Rotation"]) for r in rows}
+    if len(angles) != len(rows):
+        raise ValueError("Duplicate placement")
+    sides = {r["Designator"]: r["Layer"] for r in rows}
     writer = csv.writer(sys.stdout, lineterminator="\n")
     writer.writerow(["ref", "code", "numbered_pads", "net_or_identity_differences", "cpl_deg",
                      "library_screen", "best_deg", "max_error_mm"])
@@ -64,7 +69,7 @@ def main():
     for row in csv.DictReader(bom.open()):
         code = row["LCSC Part #"]
         files = list((cache / code / "lib.pretty").glob("*.kicad_mod"))
-        lib = centers(k.FootprintLoad(str(files[0].parent), files[0].stem)) if len(files) == 1 else None
+        template = centers(k.FootprintLoad(str(files[0].parent), files[0].stem)) if len(files) == 1 else None
         for ref in row["Designator"].split(","):
             if ref in seen:
                 raise ValueError(ref)
@@ -72,12 +77,18 @@ def main():
             fp = board.FindFootprintByReference(ref)
             mismatches = [p.GetNumber() for p in fp.Pads() if p.GetNumber()
                           and nets.get((ref, p.GetNumber()), "") != p.GetNetname().replace("{slash}", "/")]
+            if sides[ref] != ("Bottom" if fp.IsFlipped() else "Top"):
+                mismatches.append("side")
             codes = {field.text for field in parts[ref].findall("./fields/field")
                      if field.get("name") in ("LCSC", "LCSC Part")}
             if codes != {code}:
                 mismatches.append("code")
             if parts[ref].findtext("footprint") != fp.GetFPIDAsString():
                 mismatches.append("footprint")
+            # KiCad flips local Y before rotating into board coordinates.
+            lib = template
+            if lib and fp.IsFlipped():
+                lib = {n: [z.conjugate() for z in pts] for n, pts in lib.items()}
             result = compare(centers(fp), lib, angles[ref]) if lib else ("missing", "", "")
             if mismatches or (lib and result[1] != angles[ref] % 360):
                 failures.append(ref)

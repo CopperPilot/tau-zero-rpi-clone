@@ -123,3 +123,19 @@ for ref, count, pitch in [("J1",24,.50),("HDMI1",19,.40),("DP40",40,2.54)]:
         for net, numbers in [("+5V",[2,4]),("+3V3",[1,17]),("GND",[6,9,14,20,25,30,34,39])]:
             if sorted(int(n) for n,p in pads.items() if p.net==net) != numbers:
                 raise SystemExit(f"Header mismatch {net}")
+
+# Silergy SY8089/A Rev 0.9A p.9. Check the actual six-layer bottom
+# orientation and lands independently of the cached distributor pattern.
+if shared:
+    u3 = {p.num: p for p in board.pads if p.ref == "U3" and p.num}
+    offsets = {"1": (0, .95), "2": (0, 0), "3": (0, -.95),
+               "4": (2.40, -.95), "5": (2.40, .95)}
+    if set(u3) != set(offsets):
+        raise SystemExit("U3 numbering")
+    for number, offset in offsets.items():
+        pad = u3[number]
+        x0, y0, x1, y1 = pad.geom().bounds
+        relative = (pad.x - u3["2"].x, pad.y - u3["2"].y)
+        if (not pad.on("B.Cu") or pad.on("F.Cu") or dist(relative, offset) > .001
+                or dist((x1 - x0, y1 - y0), (.80, .55)) > .001):
+            raise SystemExit(f"U3.{number} land or orientation")
