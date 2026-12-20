@@ -420,3 +420,7 @@ local checks. Keep the six-layer design separate from the published fab/.
 ## 21 December · REA v289
 
 [PMIC escape and recovered factory checks](io-v289/README.md). 151 opens. Keep U2.12 to CP3.1 and reject the In4 crossing that split SYS and CPU. Next test an In2 escape with a transfer beyond the regulators. Fabrication remains on hold.
+
+## 21 December · REA v290
+
+[U2 to E18 via In2 and rear copper](io-v290/README.md). 150 opens, 92 warnings. The D10 extension broke the DRAM supply and was rejected. JLCDFM unchanged. Fabrication hold.
