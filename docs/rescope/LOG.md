@@ -305,3 +305,28 @@ regulator dynamics and thermal validation.
 Next plan the two switch loops with the input capacitors, preserve USB,
 recheck U1.V19/V21 returns and rerun the physical pad comparison.
 No manufacturing package changes.
+
+## 20 December · U1 ground returns · REA v267
+
+![Selected DDR tracks and ground balls](gnd267.svg)
+
+Starting from f25943d, centered 0.30/0.15 mm through vias alone shorted
+BA2 and violated A0 clearance. A uniform shift also failed drill clearance.
+Instead move the BA2 run locally on B.Cu and add a short 45° A0 detour on
+In2.Cu. Remove the old V21 stub and center the RD6 ground connection
+on the new via to clear two new off-center warnings. Keep filled and
+capped via-in-pad processing, including the bottom RD6 land overlap.
+
+A0 copper length 15.182 → 15.248 mm, BA2 13.981 → 13.955 mm, no signal
+via change. The DDR screen's count of vias lacking a ground via within
+0.635 mm fell from 55 to 54. This is a heuristic. A10 spacing exposure
+15.3 → 15.2 mm remains flagged. BA2 still lacks continuous reference
+coverage. No DDR signoff.
+
+[Verification](gnd267.json) on 1,062 pads using REA 1dc4009
+pad-regressions with repeated --require-connected for U1.V19,
+U1.V21 and RD6.2 each to U1.V12. The first two failed before.
+All three passed saved and refilled, 613 → 611 groups without splits.
+ERC 0, DRC errors 0, parity 0, opens 308 → 306 and warnings 543 → 542.
+Next route LX1 U2.18 to LP1.1 and LX2 U2.19 to LP2.1 with their
+input bypass loops. Hold fabrication and keep fab/ unchanged.

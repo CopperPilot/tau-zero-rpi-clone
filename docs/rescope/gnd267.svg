@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 395" font-family="sans-serif"><rect width="860" height="395" fill="#0d1c28"/>
+<text x="20" y="29" font-size="18" fill="white">Before · two open ground balls</text><svg x="20" y="46" width="400" height="290" viewBox="146.9 97.2 3.4 2.465" overflow="hidden"><rect x="146.9" y="97.2" width="3.4" height="2.465" fill="#183141"/>
+<circle cx="147.27943" cy="99.77091" r=".128" fill="#446072"/>
+<circle cx="147.27943" cy="98.47091" r=".128" fill="#446072"/>
+<circle cx="147.27943" cy="97.82091" r=".128" fill="#446072"/>
+<circle cx="147.92943" cy="99.77091" r=".128" fill="#446072"/>
+<circle cx="147.92943" cy="99.12091" r=".128" fill="#446072"/>
+<circle cx="147.92943" cy="98.47091" r=".128" fill="#446072"/>
+<circle cx="147.92943" cy="97.82091" r=".128" fill="#446072"/>
+<circle cx="148.57943" cy="99.12091" r=".128" fill="#60d3b5"/>
+<circle cx="148.57943" cy="98.47091" r=".128" fill="#446072"/>
+<circle cx="148.57943" cy="97.82091" r=".128" fill="#60d3b5"/>
+<path d="M 148.861679,99.14866 L 147.350179,99.14866" stroke="#fcb760" stroke-width="0.0975" stroke-linecap="round"/>
+<path d="M 147.350179,99.14866 L 147.319429,99.11791" stroke="#fcb760" stroke-width="0.0975" stroke-linecap="round"/>
+<path d="M 149.375679,98.63466 L 148.861679,99.14866" stroke="#fcb760" stroke-width="0.0975" stroke-linecap="round"/>
+<path d="M 154.176929,98.63466 L 149.375679,98.63466" stroke="#fcb760" stroke-width="0.0975" stroke-linecap="round"/>
+<path d="M 147.2644,98.3859 L 145.5144,98.3859" stroke="#78c7ff" stroke-width="0.09" stroke-linecap="round"/>
+<path d="M 148.0894,97.5609 L 147.2644,98.3859" stroke="#78c7ff" stroke-width="0.09" stroke-linecap="round"/>
+<path d="M 152.7894,97.5609 L 148.0894,97.5609" stroke="#78c7ff" stroke-width="0.09" stroke-linecap="round"/>
+<text x="148.05" y="98.06" fill="white" font-size=".13">V21</text>
+<text x="148.05" y="99.36" fill="white" font-size=".13">V19</text>
+</svg>
+<text x="440" y="29" font-size="18" fill="white">After · both ground vias connected</text><svg x="440" y="46" width="400" height="290" viewBox="146.9 97.2 3.4 2.465" overflow="hidden"><rect x="146.9" y="97.2" width="3.4" height="2.465" fill="#183141"/>
+<circle cx="147.27943" cy="99.77091" r=".128" fill="#446072"/>
+<circle cx="147.27943" cy="98.47091" r=".128" fill="#446072"/>
+<circle cx="147.27943" cy="97.82091" r=".128" fill="#446072"/>
+<circle cx="147.92943" cy="99.77091" r=".128" fill="#446072"/>
+<circle cx="147.92943" cy="99.12091" r=".128" fill="#446072"/>
+<circle cx="147.92943" cy="98.47091" r=".128" fill="#446072"/>
+<circle cx="147.92943" cy="97.82091" r=".128" fill="#446072"/>
+<circle cx="148.57943" cy="99.12091" r=".128" fill="#60d3b5"/>
+<circle cx="148.57943" cy="98.47091" r=".128" fill="#446072"/>
+<circle cx="148.57943" cy="97.82091" r=".128" fill="#60d3b5"/>
+<circle cx="148.5794" cy="99.1209" r=".1125" stroke="#82f8c1" stroke-width=".075" fill="#112531"/>
+<circle cx="148.5794" cy="97.8209" r=".1125" stroke="#82f8c1" stroke-width=".075" fill="#112531"/>
+<path d="M 149.231679,98.77866 L 147.65864,98.77866" stroke="#fcb760" stroke-width="0.0975" stroke-linecap="round"/>
+<path d="M 147.65864,98.77866 L 147.319429,99.11791" stroke="#fcb760" stroke-width="0.0975" stroke-linecap="round"/>
+<path d="M 149.375679,98.63466 L 149.231679,98.77866" stroke="#fcb760" stroke-width="0.0975" stroke-linecap="round"/>
+<path d="M 154.176929,98.63466 L 149.375679,98.63466" stroke="#fcb760" stroke-width="0.0975" stroke-linecap="round"/>
+<path d="M 147.2644,98.3859 L 145.5144,98.3859" stroke="#78c7ff" stroke-width="0.09" stroke-linecap="round"/>
+<path d="M 148.27,97.4809 L 148.19,97.5609" stroke="#78c7ff" stroke-width="0.09" stroke-linecap="round"/>
+<path d="M 148.0894,97.5609 L 147.2644,98.3859" stroke="#78c7ff" stroke-width="0.09" stroke-linecap="round"/>
+<path d="M 148.97,97.4809 L 148.27,97.4809" stroke="#78c7ff" stroke-width="0.09" stroke-linecap="round"/>
+<path d="M 148.19,97.5609 L 148.0894,97.5609" stroke="#78c7ff" stroke-width="0.09" stroke-linecap="round"/>
+<path d="M 149.05,97.5609 L 148.97,97.4809" stroke="#78c7ff" stroke-width="0.09" stroke-linecap="round"/>
+<path d="M 152.7894,97.5609 L 149.05,97.5609" stroke="#78c7ff" stroke-width="0.09" stroke-linecap="round"/>
+<text x="148.05" y="98.06" fill="white" font-size=".13">V21</text>
+<text x="148.05" y="99.36" fill="white" font-size=".13">V19</text>
+</svg>
+<text x="20" y="360" font-size="15" fill="#78c7ff">A0 · In2.Cu</text><text x="155" y="360" font-size="15" fill="#fcb760">BA2 · B.Cu</text><text x="295" y="360" font-size="15" fill="#82f8c1">GND · U1</text><text x="20" y="383" font-size="14" fill="#adc2d0">KiCad geometry, top view · Selected layers overlaid · Other routes hidden · Ball pitch 0.65 mm</text></svg>

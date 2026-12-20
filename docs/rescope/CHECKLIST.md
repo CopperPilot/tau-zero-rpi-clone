@@ -1,5 +1,5 @@
 # Tau Zero pre-fab checklist: standard 6L re-scope · 19 December 2026
-[CPU and system output distribution](LOG.md#20-december--cpu-and-system-output-distribution--rea-v266) · 308 opens and 543 warnings in both KiCad runs. Fabrication hold.
+[U1 ground returns](LOG.md#20-december--u1-ground-returns--rea-v267) · 306 opens and 542 warnings saved and refilled. Fabrication hold.
 
 
 Replaces the HDI-specific items of [the v253 register](../compact-radio/CHECKLIST.md).

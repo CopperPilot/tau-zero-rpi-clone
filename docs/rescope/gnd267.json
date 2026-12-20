@@ -1,0 +1,131 @@
+{
+  "before": "f25943d",
+  "sha256": "9399a219841456685e7d193968dce07231d2c68190e8432cadde9dabed158854",
+  "baseline": {
+    "mode": "saved",
+    "connections": [
+      {
+        "pads": [
+          "U1.V19",
+          "U1.V12"
+        ],
+        "missing": [],
+        "connected": false
+      },
+      {
+        "pads": [
+          "U1.V21",
+          "U1.V12"
+        ],
+        "missing": [],
+        "connected": false
+      },
+      {
+        "pads": [
+          "RD6.2",
+          "U1.V12"
+        ],
+        "missing": [],
+        "connected": true
+      }
+    ],
+    "pads": 1062,
+    "groups_before": 613,
+    "groups_after": 613,
+    "splits": []
+  },
+  "saved": {
+    "groups": {
+      "mode": "saved",
+      "connections": [
+        {
+          "pads": [
+            "U1.V19",
+            "U1.V12"
+          ],
+          "missing": [],
+          "connected": true
+        },
+        {
+          "pads": [
+            "U1.V21",
+            "U1.V12"
+          ],
+          "missing": [],
+          "connected": true
+        },
+        {
+          "pads": [
+            "RD6.2",
+            "U1.V12"
+          ],
+          "missing": [],
+          "connected": true
+        }
+      ],
+      "pads": 1062,
+      "groups_before": 613,
+      "groups_after": 611,
+      "splits": []
+    },
+    "opens": 306,
+    "parity": 0,
+    "errors": 0,
+    "warnings": {
+      "silk_overlap": 167,
+      "silk_over_copper": 199,
+      "silk_edge_clearance": 6,
+      "via_dangling": 90,
+      "track_dangling": 25,
+      "track_not_centered_on_via": 18,
+      "isolated_copper": 37
+    }
+  },
+  "fresh": {
+    "groups": {
+      "mode": "refill",
+      "connections": [
+        {
+          "pads": [
+            "U1.V19",
+            "U1.V12"
+          ],
+          "missing": [],
+          "connected": true
+        },
+        {
+          "pads": [
+            "U1.V21",
+            "U1.V12"
+          ],
+          "missing": [],
+          "connected": true
+        },
+        {
+          "pads": [
+            "RD6.2",
+            "U1.V12"
+          ],
+          "missing": [],
+          "connected": true
+        }
+      ],
+      "pads": 1062,
+      "groups_before": 613,
+      "groups_after": 611,
+      "splits": []
+    },
+    "opens": 306,
+    "parity": 0,
+    "errors": 0,
+    "warnings": {
+      "silk_overlap": 167,
+      "silk_over_copper": 199,
+      "silk_edge_clearance": 6,
+      "via_dangling": 90,
+      "track_dangling": 25,
+      "track_not_centered_on_via": 18,
+      "isolated_copper": 37
+    }
+  }
+}
