@@ -183,3 +183,37 @@ Remaining GND sites and probe conflicts on this checkpoint
   bottom route. Try capacitor rotation or translation first.
 
 Retest DDR timing and plane support after any local escape edits.
+
+## 20 December · Local DDR3L supply connections · REA v264
+
+Engineering draft, fabrication hold. PCB SHA-256
+`31e74d44d7dd00d596c2f645eddebb756fce1d57a14617e1581fd943ff70c29e`.
+
+![Before and after local supply and CD12 routing](power-v264.png)
+
+From 396b9b3, the extended surface search (5.5 mm goal radius, 55 s
+timeout) could not join U1.V19, U1.V21 or CD12.2. A bottom-side
+placement sweep around existing ground and DRAM via pairs put CD12
+at (158.041054,99.92091), 270 degrees. Two 0.20 mm links of 0.392 and
+0.408 mm reach the existing vias. Reload and refill verified connection
+to UD1.R1 and N1 and the main ground group. Opens 345 to 343.
+
+The first bottom feed to CP15 crossed ground, producing seven errors.
+Two separate taps passed DRC but left two dangling vias. The first
+In4 link created an extra isolated I/O pour. Moving the output via
+west to (134.6,98.4) kept the warning count unchanged. The selected
+route uses 0.45/0.25 and 0.30/0.15 mm through vias, a 0.45 mm In4 link,
+a short LX3 connection and a local feedback trace. Check regulator
+layout, DC drop, transient response and thermal performance before release.
+
+[Physical pad groups](rail-v264.json) from
+`rea-hw rail-islands BOARD --net +1V35_VCC_DRAM --source LP3.2`
+and the same command with `--refill` agree. The 41 pads now occupy
+14 groups, down from 18. The source reaches U2.4, CP10.1 and CP15.1.
+**No memory ball reaches LP3.2 yet.** Next connect the In4 supply
+groups without cutting I/O power or the DDR reference, then verify all
+41 pads and re-run PDN checks. U1.V19 and V21 still need ground escapes.
+
+KiCad 10.0.4 ERC and parity zero. Saved and refilled DRC both 0 errors,
+632 warnings and 339 opens. Four fewer DRAM supply opens, one fewer
+ground and one fewer LX3. REA DDR report unchanged. No package update.
