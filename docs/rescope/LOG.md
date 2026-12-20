@@ -364,3 +364,7 @@ local checks. Keep the six-layer design separate from the published fab/.
 ## 20 December · REA v275
 
 [PCM input, duplicate cleanup and supplier detail](pcm-v275/README.md). 178 opens, 545 warnings. Hold fabrication.
+
+## 20 December · REA v276
+
+[Silkscreen plots and matched supplier runs](silk-v276/README.md). 178 opens and 173 warnings. Keep fabrication on hold.

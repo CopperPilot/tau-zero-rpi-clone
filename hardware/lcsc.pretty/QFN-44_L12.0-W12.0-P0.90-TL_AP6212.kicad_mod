@@ -13,7 +13,7 @@
 	(fp_line (start -5.99 -4.98) (end -5.99 -5.99) (layer F.SilkS) (width 0.25))
 	(fp_line (start -5.99 -5.99) (end -4.98 -5.99) (layer F.SilkS) (width 0.25))
 	(fp_line (start 4.98 -5.99) (end 5.99 -5.99) (layer F.SilkS) (width 0.25))
-	(fp_line (start 5.99 -5.99) (end 5.99 -4.90) (layer F.SilkS) (width 0.25))
+	(fp_line (start 5.99 -5.99) (end 5.99 -5.05) (layer F.SilkS) (width 0.25))
 	(fp_line (start 5.99 4.98) (end 5.99 5.99) (layer F.SilkS) (width 0.25))
 	(fp_line (start 5.99 5.99) (end 4.98 5.99) (layer F.SilkS) (width 0.25))
 	(fp_line (start -4.98 5.99) (end -5.99 5.99) (layer F.SilkS) (width 0.25))

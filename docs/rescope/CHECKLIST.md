@@ -65,10 +65,10 @@ Legend: [x] done · [~] partial or carried evidence · [ ] open · (H) needs a h
 - [ ] R7.02 Antenna clearance and matching review (EM simulation optional; (H) if required)
 
 ## R8 Factory DFM, assembly and package (carry 07.x/08.x)
-- [~] R8.01 [47db2c13 JLCDFM](drills-v274/README.md) completed 34 checks, 889 danger and 805 warning flags. [Baseline details](pcm-v275/README.md). Locate flagged objects and rerun on 5a45cfa0.
-- [~] R8.02 [718 drill hits matched and 168 possible via-in-pad sites mapped](drills-v274/README.md). Inventory is for 47db2c13. Refresh and verify supplier coverage.
+- [~] R8.01 [6e2b0f46 JLCDFM](silk-v276/README.md) completed 34 checks with 859 danger and 786 warning flags. Investigate 100 silk-to-pad flags despite clean KiCad silkscreen.
+- [~] R8.02 [720 drill hits matched and 168 potential via-in-pad sites mapped](silk-v276/README.md). Verify supplier plating and filling coverage.
 - [ ] R8.03 BOM/CPL rotations verified against the JLC preview, including BGAs and bottom-side parts
-- [~] R8.04 [5a45cfa0](pcm-v275/README.md) scratch package passed. Independent replot matched 13 Gerbers and two drill files. Repeat on release board.
+- [~] R8.04 [6e2b0f46](silk-v276/README.md) scratch package passed. Independent replot matched 13 Gerbers and two drill files. Repeat on release board.
 - [ ] R8.05 Cost: parts estimate + JLC online PCB/PCBA price, labelled as estimates
 - [ ] R8.06 (H) JLC quote and engineering confirmation
 - [ ] R8.07 Checklist reviews recorded against the new board fingerprint
