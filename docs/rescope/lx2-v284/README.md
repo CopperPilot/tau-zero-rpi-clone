@@ -23,3 +23,12 @@ At 85 °C copper, 20 µm plating and 1 A shared equally among processor and memo
 CopperPilot MCP confirmed the six-layer 30 × 65 mm engineering upload. After the initial viewer launch failed, the retry used the same upload. The returned label matched Tau6L-aec71499-DFM-ONLY. [Both reports](factory.json) completed 34 checks. Danger flags rose from 866 to 878 and warnings from 806 to 823. Ten additional danger flags have blank routing labels, one is plated-hole to trace clearance (1 → 2), and one is silk to hole (73 → 74). Warning increases include five pad spacing and four plated-hole to trace flags. These counts are viewer flags and can overlap. The detail cap prevents inferring complete locations from the returned rows. The 15-file engineering archive excluded assembly data. No assembly acceptance or supplier quote.
 
 Next isolate the extra plated-hole clearance flag against the prior board and compare a shorter LX2 path with restored CPU/SYS copper. Require no pad splits, no additional opens, no new clearance violations and improved rail drops at identical mesh and loads before promotion.
+
+### Plated-hole detail and isolated trial
+
+CopperPilot captured both danger rows, excluding warnings. Its automatic KiCad offset placed both outside the board. Using the raw X and negated Y instead, the reported drill/track diameters and clearances match the following geometry by point-to-segment distance minus drill and track radii.
+
+* In4 at viewer (133.68, −99.35) matches the +5V drill at (133.80, 99.35), diameter 0.15 mm, and 0.40 mm +5V track at X 133.435. Gap 0.090 mm, newly introduced.
+* F.Cu at viewer (158.96, −107.06) matches the DRAM supply drill at (159.10, 107.00), diameter 0.15 mm, and its own 0.25 mm supply track ending at (158.779429, 107.15091). Gap 0.1543 mm on both boards.
+
+These are same-net manufacturing flags, with no evidence of a cross-net short at either location. Viewer thresholds are 0.18 and 0.23 mm. In a disposable copy move the In4 vertical segment to (133.35,98.65)–(133.35,100.57), moving the joining endpoints too. At 0.34 mm width the LX2 drill clearance fails at 0.185 mm against 0.200 mm. At 0.30 mm width the LX2 clearance becomes 0.205 mm and the +5V gap 0.225 mm, still inside the warning band. Saved and refilled KiCad each returned 160 opens, 126 warnings, zero errors and zero parity findings (trial 3b19875b). Do not promote yet. Check current density and drop against a wider local connection to the same-net via, then repeat factory review.
