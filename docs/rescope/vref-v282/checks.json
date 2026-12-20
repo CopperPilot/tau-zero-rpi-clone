@@ -1,0 +1,275 @@
+{
+  "erc": 0,
+  "ddr_unchanged": true,
+  "sha256": "16bfadef202fa2bb55668db27ac8788f6d1f53700d8d5413e605a16311ff6cb4",
+  "clean": {
+    "opens": 163,
+    "parity": 0,
+    "errors": {},
+    "warnings": {
+      "via_dangling": 80,
+      "track_dangling": 10,
+      "track_not_centered_on_via": 29,
+      "isolated_copper": 7
+    }
+  },
+  "cap": {
+    "opens": 162,
+    "parity": 0,
+    "errors": {},
+    "warnings": {
+      "via_dangling": 80,
+      "track_dangling": 10,
+      "track_not_centered_on_via": 29,
+      "isolated_copper": 7
+    }
+  },
+  "saved": {
+    "opens": 162,
+    "parity": 0,
+    "errors": {},
+    "warnings": {
+      "via_dangling": 80,
+      "track_dangling": 10,
+      "track_not_centered_on_via": 29,
+      "isolated_copper": 7
+    },
+    "groups": {
+      "mode": "saved",
+      "connections": [
+        {
+          "pads": [
+            "U2.8",
+            "CP12.1"
+          ],
+          "missing": [],
+          "connected": true
+        },
+        {
+          "pads": [
+            "U6.5",
+            "TYPEC1.A4B9"
+          ],
+          "missing": [],
+          "connected": true
+        },
+        {
+          "pads": [
+            "U6.5",
+            "TYPEC1.B4A9"
+          ],
+          "missing": [],
+          "connected": true
+        },
+        {
+          "pads": [
+            "U6.5",
+            "RE1.2"
+          ],
+          "missing": [],
+          "connected": true
+        },
+        {
+          "pads": [
+            "U6.5",
+            "R47.1"
+          ],
+          "missing": [],
+          "connected": true
+        },
+        {
+          "pads": [
+            "U6.5",
+            "C5.1"
+          ],
+          "missing": [],
+          "connected": true
+        },
+        {
+          "pads": [
+            "U6.5",
+            "ED2.1"
+          ],
+          "missing": [],
+          "connected": true
+        },
+        {
+          "pads": [
+            "U6.6",
+            "U2.2"
+          ],
+          "missing": [],
+          "connected": true
+        },
+        {
+          "pads": [
+            "U6.6",
+            "U2.17"
+          ],
+          "missing": [],
+          "connected": true
+        },
+        {
+          "pads": [
+            "U6.6",
+            "U2.20"
+          ],
+          "missing": [],
+          "connected": true
+        },
+        {
+          "pads": [
+            "U6.6",
+            "CP1.1"
+          ],
+          "missing": [],
+          "connected": true
+        },
+        {
+          "pads": [
+            "U6.6",
+            "CP6.1"
+          ],
+          "missing": [],
+          "connected": true
+        },
+        {
+          "pads": [
+            "U6.6",
+            "CP9.1"
+          ],
+          "missing": [],
+          "connected": true
+        }
+      ],
+      "pads": 1062,
+      "groups_before": 468,
+      "groups_after": 467,
+      "splits": []
+    }
+  },
+  "refill": {
+    "opens": 162,
+    "parity": 0,
+    "errors": {},
+    "warnings": {
+      "via_dangling": 80,
+      "track_dangling": 10,
+      "track_not_centered_on_via": 29,
+      "isolated_copper": 7
+    },
+    "groups": {
+      "mode": "refill",
+      "connections": [
+        {
+          "pads": [
+            "U2.8",
+            "CP12.1"
+          ],
+          "missing": [],
+          "connected": true
+        },
+        {
+          "pads": [
+            "U6.5",
+            "TYPEC1.A4B9"
+          ],
+          "missing": [],
+          "connected": true
+        },
+        {
+          "pads": [
+            "U6.5",
+            "TYPEC1.B4A9"
+          ],
+          "missing": [],
+          "connected": true
+        },
+        {
+          "pads": [
+            "U6.5",
+            "RE1.2"
+          ],
+          "missing": [],
+          "connected": true
+        },
+        {
+          "pads": [
+            "U6.5",
+            "R47.1"
+          ],
+          "missing": [],
+          "connected": true
+        },
+        {
+          "pads": [
+            "U6.5",
+            "C5.1"
+          ],
+          "missing": [],
+          "connected": true
+        },
+        {
+          "pads": [
+            "U6.5",
+            "ED2.1"
+          ],
+          "missing": [],
+          "connected": true
+        },
+        {
+          "pads": [
+            "U6.6",
+            "U2.2"
+          ],
+          "missing": [],
+          "connected": true
+        },
+        {
+          "pads": [
+            "U6.6",
+            "U2.17"
+          ],
+          "missing": [],
+          "connected": true
+        },
+        {
+          "pads": [
+            "U6.6",
+            "U2.20"
+          ],
+          "missing": [],
+          "connected": true
+        },
+        {
+          "pads": [
+            "U6.6",
+            "CP1.1"
+          ],
+          "missing": [],
+          "connected": true
+        },
+        {
+          "pads": [
+            "U6.6",
+            "CP6.1"
+          ],
+          "missing": [],
+          "connected": true
+        },
+        {
+          "pads": [
+            "U6.6",
+            "CP9.1"
+          ],
+          "missing": [],
+          "connected": true
+        }
+      ],
+      "pads": 1062,
+      "groups_before": 468,
+      "groups_after": 467,
+      "splits": []
+    }
+  }
+}

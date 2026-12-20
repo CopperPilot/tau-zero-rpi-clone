@@ -388,3 +388,7 @@ local checks. Keep the six-layer design separate from the published fab/.
 ## 20 December · REA v281
 
 [USB-C input feed](input-v281/README.md). 163 opens and 155 warnings. Recheck factory results, PMIC switch loops and VREF. Fabrication hold.
+
+## 20 December · REA v282
+
+[VREF and fill cleanup](vref-v282/README.md). 162 opens, 126 warnings. JLCDFM remains open. Prioritize LX1 and LX2. Fabrication hold.
