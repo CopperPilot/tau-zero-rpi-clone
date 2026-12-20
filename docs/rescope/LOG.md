@@ -400,3 +400,7 @@ local checks. Keep the six-layer design separate from the published fab/.
 ## 20 December · REA v284
 
 [LX2 and SYS bridge](lx2-v284/README.md). 160 opens and 126 warnings. The additional connection costs CPU and SYS copper. JLCDFM rose to 878 danger and 823 warning flags. Both plated-hole danger flags map to same-net copper. Compare the 0.30 mm trial with a direct via tie and shorten LX2 while restoring output copper. Draft only, fabrication on hold.
+
+## 21 December · REA v285
+
+[Direct supply ties and endpoint precision](ties-v285/README.md). 160 opens, 108 warnings, zero ERC and DRC errors. JLCDFM 874 danger, 825 warning. Two plated-hole danger flags cleared. Restore CPU and SYS copper, connect the 12 detached 5 V pins and verify the separate 97-warning trial before adoption. Fabrication hold.
