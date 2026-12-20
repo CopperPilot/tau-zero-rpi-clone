@@ -55,7 +55,7 @@ def court(f):
     return bb
 
 
-def legal(b, f, items, others, edge):
+def legal(b, f, items, others, edge, outline):
     for p in f.Pads():
         for lay in p.GetLayerSet().CuStack():
             sh = p.GetEffectiveShape(lay)
@@ -63,7 +63,11 @@ def legal(b, f, items, others, edge):
                 if it[0] != p.GetNetCode() or it[0] == 0:
                     if sh.Collide(it[1], FM(CLR)):
                         return False
-        q = p.GetPosition()
+        # An entirely off-board pad never intersects the edge strokes.
+        if not outline.Contains(p.GetPosition()):
+            return False
+        if not p.GetLayerSet().CuStack():
+            continue
         for e in edge:
             if e.Collide(p.GetEffectiveShape(p.GetLayerSet().CuStack()[0]), FM(EDGE)):
                 return False
@@ -84,6 +88,9 @@ def main(argv):
             radius = float(argv[i + 1]); i += 2; continue
         specs.append(argv[i]); i += 1
     b = pcbnew.LoadBoard(path)
+    outline = pcbnew.SHAPE_POLY_SET()
+    if not b.GetBoardPolygonOutlines(outline, True):
+        raise ValueError("Cannot place against an invalid outline")
     fps = {f.GetReference(): f for f in b.GetFootprints()}
     edge = [d.GetEffectiveShape() for d in b.GetDrawings() if d.GetLayerName() == "Edge.Cuts"]
     for s in specs:
@@ -104,7 +111,7 @@ def main(argv):
                     items.setdefault(lay, []).append((t.GetNetCode(), t.GetEffectiveShape(lay)))
         others = []
         for g in b.GetFootprints():
-            if g is f or not g.GetBoundingBox().Intersects(box):
+            if g.GetReference() == ref or not g.GetBoundingBox().Intersects(box):
                 continue
             for p in g.Pads():
                 for lay in p.GetLayerSet().CuStack():
@@ -122,7 +129,7 @@ def main(argv):
             for rot in (rot0, rot0 + 90, rot0 + 180, rot0 + 270):
                 f.SetOrientationDegrees(rot)
                 f.SetPosition(pcbnew.VECTOR2I(FM(sx + dx), FM(sy + dy)))
-                if legal(b, f, items, others, edge):
+                if legal(b, f, items, others, edge, outline):
                     best = (sx + dx, sy + dy, rot)
                     break
             if best:
@@ -130,7 +137,7 @@ def main(argv):
         if not best and flip:
             f.Flip(f.GetPosition(), pcbnew.FLIP_DIRECTION_LEFT_RIGHT)
             side = f.IsFlipped()
-            others = [court(g) for g in b.GetFootprints() if g is not f and g.IsFlipped() == side and g.GetBoundingBox().Intersects(box)]
+            others = [court(g) for g in b.GetFootprints() if g.GetReference() != ref and g.IsFlipped() == side and g.GetBoundingBox().Intersects(box)]
             rot0 = f.GetOrientationDegrees()
             for dx, dy in cand:
                 if dx * dx + dy * dy > radius * radius:
@@ -138,7 +145,7 @@ def main(argv):
                 for rot in (rot0, rot0 + 90, rot0 + 180, rot0 + 270):
                     f.SetOrientationDegrees(rot)
                     f.SetPosition(pcbnew.VECTOR2I(FM(sx + dx), FM(sy + dy)))
-                    if legal(b, f, items, others, edge):
+                    if legal(b, f, items, others, edge, outline):
                         best = (sx + dx, sy + dy, rot)
                         break
                 if best:

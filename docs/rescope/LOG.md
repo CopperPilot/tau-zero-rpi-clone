@@ -133,3 +133,53 @@ Remaining ground pads are UD1.T1, U1.V1, U1.T15, U1.U6, U1.V5, U1.V21,
 U1.N6, U1.N18, U1.T1, U1.T17, U1.V19, R46.2, ED12.2, RD6.2, CD12.2,
 ED10.3 and ED10.8. Next test local escape vias against plane integrity
 and HDMI/USB routing space. Keep R46 off the feedback return.
+
+## 20 December · ED12 containment and ground escapes · REA v263
+
+Board SHA-256 `c57d7b7f79a362bf4a816786e913d263c9ff16a92f5730e5b91629d5fca74df2`.
+Engineering draft only. Do not fabricate.
+
+![ED12 placement and connector projection](ed12-v263.png)
+
+4671e2e passed edge clearance with ED12.1–3 entirely off board.
+A ground trace to ED12.2 triggered three edge errors. The placement
+search now checks pad centres against the closed outline in addition
+to checking boundary collisions. REA #128 checks modeled land area.
+Only ED12 moved, from F.Cu (149.137499,90.096499) to B.Cu (140,96.8)
+under TYPEC2. No lands outside or crossing the outline. Nearest USB
+data pad projection fell from 9.254 to 0.578 mm. Check USB breakout,
+orientation, bottom CPL and assembly clearance before release.
+
+| Trial | Opens | GND | DRC errors |
+|---|---:|---:|---:|
+| Starting refill | 359 | 17 | 0 |
+| Direct ground taps including off-board ED12 | 349 | 7 | 3 |
+| ED12 repositioned and grounded | 349 | 7 | 0 |
+| V5 and RD6 tied to existing returns | 347 | 5 | 0 |
+| T17 via and stub cleanup | 346 | 4 | 0 |
+| T15 via at old stub end | 345 | 3 | 1 |
+| T15 via at (147.5924,102.0339) | 345 | 3 | 0 |
+
+Only GND improved. 518 to 530 vias, using the existing 0.30/0.15 mm
+through geometry. T15 originally had 0.1913 mm to DDR_CKE against
+0.20 mm. Shifted 12 µm towards the ball on both axes. DDR signal
+routes retained. REA's 0.635 mm return proximity advisory improved
+from 56 to 55 misses. The T17 return increased DDR_A14 close spacing
+from 15.1 to 15.9 mm. Eleven alternative parallel offsets failed the
+clearance screen. Keep this open for SI review.
+
+KiCad 10.0.4 ERC and schematic parity zero. Saved and fresh refill both
+345 open items, 0 DRC errors, 632 warnings (372 silk, 113 isolated
+copper, 103 dangling vias, 26 dangling tracks, 18 off-centre tracks).
+No factory review or release package generated for this revision.
+
+Remaining GND sites and probe conflicts on this checkpoint
+
+- U1.V21 stub end (148.9044,97.4959) intersects DDR_A0 on In2.
+- U1.V19 trial (148.9044,98.7959) intersects DDR_A10 on F.Cu
+  and misses DDR_ODT drill clearance on In2.
+- CD12.2 centre (155.03,100.5) conflicts with front DDR_A11.
+  The nearest screened off-pad via could not be reached by the local
+  bottom route. Try capacitor rotation or translation first.
+
+Retest DDR timing and plane support after any local escape edits.

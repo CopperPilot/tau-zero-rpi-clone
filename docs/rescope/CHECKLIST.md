@@ -1,5 +1,5 @@
 # Tau Zero pre-fab checklist: standard 6L re-scope · 19 December 2026
-[Latest ground connectivity trials](LOG.md#20-december--ground-connectivity-and-detached-tracks--rea-v262) · 359 opens and 639 warnings in both KiCad runs. Fabrication hold.
+[ED12 placement and ground escapes](LOG.md#20-december--ed12-containment-and-ground-escapes--rea-v263) · 345 opens and 632 warnings in both KiCad runs. Fabrication hold.
 
 
 Replaces the HDI-specific items of [the v253 register](../compact-radio/CHECKLIST.md).
