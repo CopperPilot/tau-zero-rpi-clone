@@ -17,6 +17,8 @@ The accepted trial moves CC2 to (126.005, 95.210) mm with an existing 0.30/0.15 
 
 ## Factory feedback
 
+[Final archive](upload.json) timed out twice in JLCPCB upload. Login succeeded, but neither attempt detected board dimensions or layer count. A follow-up quote read still had no detection. Do not assign prior findings to f13b4ca6. Retry after service recovery and match the label before interpreting any report.
+
 [Intermediate JLCDFM](factory153.json) matched the 65527573 label and all 34 checks. Danger remained 875. Warnings increased 854 → 856, including one additional via-within-pad flag. Counts can overlap.
 
 ## Pin and placement review

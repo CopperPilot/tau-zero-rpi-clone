@@ -65,7 +65,7 @@ Legend: [x] done · [~] partial or carried evidence · [ ] open · (H) needs a h
 - [ ] R7.02 Antenna clearance and matching review (EM simulation optional; (H) if required)
 
 ## R8 Factory DFM, assembly and package (carry 07.x/08.x)
-- [~] R8.01 [89f11f15](decap-v287/README.md) completed 34 checks with 875 danger and 854 warning flags. Plated-hole to trace danger cleared, 162 warnings remain in that check.
+- [~] R8.01 [f13b4ca6 upload timed out twice](feeds-v288/upload.json). Last matched 65527573 interim DFM had 875 danger and 856 warnings. Require a fresh matched report.
 - [~] R8.02 [745 drill hits](feeds-v288/package.json). Recheck via-in-pad count and supplier interpretation.
 - [ ] R8.03 BOM/CPL rotations verified against the JLC preview, including BGAs and bottom-side parts
 - [~] R8.04 [f13b4ca6](feeds-v288/README.md) scratch package passed. Independent replot matched 13 Gerbers and two drill files. Repeat on release board.

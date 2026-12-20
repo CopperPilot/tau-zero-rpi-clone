@@ -1,0 +1,16 @@
+{
+  "archive_sha256": "1d469500434b487f62292c7375c4daf19cfa24e8a698bdd8be2c7f19e625970c",
+  "attempts": [
+    {
+      "status": "ok",
+      "detected": null,
+      "idle_timeout": true
+    },
+    {
+      "status": "ok",
+      "detected": null,
+      "idle_timeout": true
+    }
+  ],
+  "dfm": "unverified"
+}
