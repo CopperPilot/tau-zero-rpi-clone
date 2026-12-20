@@ -1,0 +1,300 @@
+{
+  "pdf": "AXP313A_Datasheet_V1.0_cn.pdf",
+  "sha256": "ef73b22edbb44d37f3949aab4e27daeb8fae0a76a84a4bb6f2a6b0f41974d83b",
+  "pins": [
+    {
+      "pin": "1",
+      "function": "DCDC2",
+      "symbol": "DCDC2",
+      "net": "+0V9_VDD_CPU",
+      "center": [
+        133.91,
+        99.75
+      ],
+      "land_mm": [
+        0.665,
+        0.2
+      ]
+    },
+    {
+      "pin": "2",
+      "function": "VIN3",
+      "symbol": "VIN3",
+      "net": "+5V",
+      "center": [
+        133.91,
+        99.35000000000001
+      ],
+      "land_mm": [
+        0.665,
+        0.2
+      ]
+    },
+    {
+      "pin": "3",
+      "function": "LX3",
+      "symbol": "LX3",
+      "net": "Net-(U2-LX3)",
+      "center": [
+        133.91,
+        98.95
+      ],
+      "land_mm": [
+        0.665,
+        0.2
+      ]
+    },
+    {
+      "pin": "4",
+      "function": "DCDC3",
+      "symbol": "DCDC3",
+      "net": "+1V35_VCC_DRAM",
+      "center": [
+        133.91,
+        98.55
+      ],
+      "land_mm": [
+        0.665,
+        0.2
+      ]
+    },
+    {
+      "pin": "5",
+      "function": "SDA",
+      "symbol": "SDA",
+      "net": "PMU_SDA",
+      "center": [
+        133.91,
+        98.15
+      ],
+      "land_mm": [
+        0.665,
+        0.2
+      ]
+    },
+    {
+      "pin": "6",
+      "function": "SCL",
+      "symbol": "SCL",
+      "net": "PMU_SCK",
+      "center": [
+        133.3,
+        97.54
+      ],
+      "land_mm": [
+        0.2,
+        0.665
+      ]
+    },
+    {
+      "pin": "7",
+      "function": "RTCLDO",
+      "symbol": "RTCLDO",
+      "net": "Net-(U2-RTCLDO)",
+      "center": [
+        132.9,
+        97.54
+      ],
+      "land_mm": [
+        0.2,
+        0.665
+      ]
+    },
+    {
+      "pin": "8",
+      "function": "VREF",
+      "symbol": "VREF",
+      "net": "Net-(U2-VREF)",
+      "center": [
+        132.5,
+        97.54
+      ],
+      "land_mm": [
+        0.2,
+        0.665
+      ]
+    },
+    {
+      "pin": "9",
+      "function": "GND",
+      "symbol": "GND",
+      "net": "GND",
+      "center": [
+        132.1,
+        97.54
+      ],
+      "land_mm": [
+        0.2,
+        0.665
+      ]
+    },
+    {
+      "pin": "10",
+      "function": "NC",
+      "symbol": "NC",
+      "net": "unconnected-(U2-NC-Pad10)",
+      "center": [
+        131.7,
+        97.54
+      ],
+      "land_mm": [
+        0.2,
+        0.665
+      ]
+    },
+    {
+      "pin": "11",
+      "function": "IRQ",
+      "symbol": "~{IRQ}",
+      "net": "PMU_IRQ_N",
+      "center": [
+        131.09,
+        98.15
+      ],
+      "land_mm": [
+        0.665,
+        0.2
+      ]
+    },
+    {
+      "pin": "12",
+      "function": "DLDO1",
+      "symbol": "DLDO1",
+      "net": "+3V3_VCC_IO",
+      "center": [
+        131.09,
+        98.55
+      ],
+      "land_mm": [
+        0.665,
+        0.2
+      ]
+    },
+    {
+      "pin": "13",
+      "function": "PWROK",
+      "symbol": "PWROK",
+      "net": "AP_RESET_N",
+      "center": [
+        131.09,
+        98.95
+      ],
+      "land_mm": [
+        0.665,
+        0.2
+      ]
+    },
+    {
+      "pin": "14",
+      "function": "PWRON",
+      "symbol": "PWRON",
+      "net": "PWRON",
+      "center": [
+        131.09,
+        99.35000000000001
+      ],
+      "land_mm": [
+        0.665,
+        0.2
+      ]
+    },
+    {
+      "pin": "15",
+      "function": "ALDO1",
+      "symbol": "ALDO1",
+      "net": "+1V8",
+      "center": [
+        131.09,
+        99.75
+      ],
+      "land_mm": [
+        0.665,
+        0.2
+      ]
+    },
+    {
+      "pin": "16",
+      "function": "DCDC1",
+      "symbol": "DCDC1",
+      "net": "+0V9_VDD_SYS",
+      "center": [
+        131.7,
+        100.36
+      ],
+      "land_mm": [
+        0.2,
+        0.665
+      ]
+    },
+    {
+      "pin": "17",
+      "function": "VIN1",
+      "symbol": "VIN1",
+      "net": "+5V",
+      "center": [
+        132.1,
+        100.36
+      ],
+      "land_mm": [
+        0.2,
+        0.665
+      ]
+    },
+    {
+      "pin": "18",
+      "function": "LX1",
+      "symbol": "LX1",
+      "net": "Net-(U2-LX1)",
+      "center": [
+        132.5,
+        100.36
+      ],
+      "land_mm": [
+        0.2,
+        0.665
+      ]
+    },
+    {
+      "pin": "19",
+      "function": "LX2",
+      "symbol": "LX2",
+      "net": "Net-(U2-LX2)",
+      "center": [
+        132.9,
+        100.36
+      ],
+      "land_mm": [
+        0.2,
+        0.665
+      ]
+    },
+    {
+      "pin": "20",
+      "function": "VIN2",
+      "symbol": "VIN2",
+      "net": "+5V",
+      "center": [
+        133.3,
+        100.36
+      ],
+      "land_mm": [
+        0.2,
+        0.665
+      ]
+    },
+    {
+      "pin": "21",
+      "function": null,
+      "symbol": "EPAD",
+      "net": "GND",
+      "center": [
+        132.5,
+        98.95
+      ],
+      "land_mm": [
+        1.65,
+        1.65
+      ]
+    }
+  ]
+}

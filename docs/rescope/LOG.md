@@ -392,3 +392,7 @@ local checks. Keep the six-layer design separate from the published fab/.
 ## 20 December · REA v282
 
 [VREF and fill cleanup](vref-v282/README.md). 162 opens, 126 warnings. JLCDFM remains open. Prioritize LX1 and LX2. Fabrication hold.
+
+## 20 December · REA v283
+
+[LX1 and U2 audit](lx1-v283/README.md). 161 opens and 126 warnings. SYS drop and supplier flags worsened. Resolve LX2 and SYS together, check converter widths and inspect supplier flags. Hold fabrication.
