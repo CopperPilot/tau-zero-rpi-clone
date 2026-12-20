@@ -217,3 +217,45 @@ groups without cutting I/O power or the DDR reference, then verify all
 KiCad 10.0.4 ERC and parity zero. Saved and refilled DRC both 0 errors,
 632 warnings and 339 opens. Four fewer DRAM supply opens, one fewer
 ground and one fewer LX3. REA DDR report unchanged. No package update.
+
+## 20 December · DDR3L rail connected · REA v265
+
+Engineering draft from a9b91ff. PCB SHA-256
+`836d7f8e52ab7713d9079155c4a01fae8c9c839d6e675e23dc3df5c48a8af974`.
+Fabrication hold. [Connectivity and solver output](rail-v265.json).
+
+![In4 supply copper comparison](rail-v265.png)
+
+LP3.2 now reaches all 41 pads, including every U1 and UD1 rail ball.
+Run `rea-hw rail-islands BOARD --net +1V35_VCC_DRAM --source LP3.2`
+with and without `--refill`. Both show one group, previously 14.
+The first two corridors reached 32 pads. Local links and three 0.30/0.15
+mm taps closed the rest. The widest pour split the CPU and system rails,
+adding four opens each despite zero DRC errors. Rejected. The selected
+north corridor adds a 0.45/0.25 mm feed via and preserves every prior
+group of connected pads. Compared KiCad refill connectivity by UUID
+across 1,062 net-assigned pads, 644 groups to 631. No change in the REA
+DDR geometry report. This does not establish timing or reference integrity.
+
+| Supply-only trial | Reached | Worst drop |
+|---|---:|---:|
+| South, diagnostic | 32 | 51.11 mV |
+| North, diagnostic | 32 | 33.86 mV |
+| North, complete rail, single feed | 41 | 34.03 mV |
+| Two feeds | 41 | 29.03 mV |
+| Two feeds and adjusted corridor | 41 | 23.45 mV |
+
+REA dc_drop.extract and Mesh.solve with saved copper, LP3.2 reference,
+85 °C copper and 20 µm assumed via wall. Normalize to 1 A total, split
+equally over connected U1 and UD1 pins. Diagnostic rows use 19 loads
+and 0.15 mm mesh pitch. Complete rows use all 23 and 0.09 mm pitch with
+the strict solver. Compare within each group. These assumptions exclude
+ground return, regulator tolerance, dynamics, thermal feedback and actual
+workload. Verify a realistic current distribution before signoff.
+
+KiCad 10.0.4 saved and refilled both 326 opens, 599 warnings, zero
+DRC errors and parity issues. ERC zero. Only DRAM rail opens fell.
+Remaining warnings include 372 silk, 80 isolated copper, 103 dangling
+vias, 26 dangling tracks and 18 off-centre tracks. Next protect the
+new distribution while completing CPU and system power, U1.V19/V21
+ground escapes and high-speed routes. No manufacturing package change.
