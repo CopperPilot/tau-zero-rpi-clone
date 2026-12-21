@@ -448,3 +448,7 @@ f09cfa74 reaches all 11 pads from U2.15. 141 opens, 85 warnings, zero ERC findin
 ### 2026-12-21 · [Wi-Fi 3.3 V distribution and stencil inset](wifi-v296/README.md)
 
 7bf9007b reaches 40 of 50 +3V3 pads. 137 opens, 85 warnings, no ERC findings or DRC errors. Factory 891 danger and 878 warnings, two additional warnings. D3 via trial excluded due to RW5.2 hole overlap. Investigate mask markers and reroute D3 without adding a via in pad. Fabrication hold.
+
+### 2026-12-21 · [Routed closures and 0.10 mm track floor](route-v297/README.md)
+
+bd8332af closes LRADC, three EPHY lines, TYPEC1_CC1 and RESET. 137 → 131 opens, 85 warnings, zero ERC findings and zero DRC errors, saved and refilled. 2,049 tracks were raised to 0.10 mm; the 699 left are DDR (and 3 SDC0_CMD) at 0.0975/0.09. Pad groups 442 → 436 with no splits. DDR gate 79 → 78. Next: JLCDFM on this board, then power reach on In4, then USB1/HDMI. Fabrication hold.

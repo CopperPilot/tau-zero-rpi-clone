@@ -1,5 +1,5 @@
 # Tau Zero pre-fab checklist: standard 6L re-scope · 19 December 2026
-[Control routing and scratch assembly export](control-v273/README.md) · 179 opens, 547 warnings, zero DRC errors saved and refilled. Fabrication hold.
+[Routed closures and 0.10 mm track floor](route-v297/README.md) · bd8332af · 131 opens, 85 warnings, zero DRC errors and ERC saved and refilled. Fabrication hold.
 
 
 Replaces the HDI-specific items of [the v253 register](../compact-radio/CHECKLIST.md).
