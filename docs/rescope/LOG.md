@@ -428,3 +428,7 @@ local checks. Keep the six-layer design separate from the published fab/.
 ## 21 December · REA v291
 
 [Rear 1.8 V groups and DRAM bridge comparison](rail-v291/README.md). 147 opens, 87 warnings. U2.15 is isolated. The D10 bridge exceeded the comparative DC limit on 23 loads. JLCDFM added one via-within-pad warning with unchanged vias. Fabrication hold.
+
+## 21 December · REA v292
+
+[U2.15 to CP2 and the second ground return](rail-v292/README.md). 146 opens, 87 warnings. JLCDFM found three additional warnings. The D11 extension split CPU and SYS. H17 to L14 is a separate trial. Fabrication hold.

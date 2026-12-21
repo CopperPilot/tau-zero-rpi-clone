@@ -52,7 +52,7 @@ Legend: [x] done · [~] partial or carried evidence · [ ] open · (H) needs a h
 
 ## R6 Layout and signal integrity
 - [ ] R6.01 Placement matches the Pi Zero / Orange Pi Zero connector positions
-- [ ] R6.02 Require 0 opens and clean saved and refilled DRC. [147 opens, 87 warnings, 0 errors on both](rail-v291/checks.json).
+- [ ] R6.02 Require 0 opens and clean saved and refilled DRC. [146 opens, 87 warnings, 0 errors on both](rail-v292/checks.json).
 - [ ] R6.03 DDR: ≤ 2 vias per net, byte-lane and CK/DQS matching, spacing per H616 guide
 - [ ] R6.04 USB0–3 skew and protection branches; Type-C both orientations
 - [ ] R6.05 HDMI TMDS pairs and clamps
@@ -65,10 +65,10 @@ Legend: [x] done · [~] partial or carried evidence · [ ] open · (H) needs a h
 - [ ] R7.02 Antenna clearance and matching review (EM simulation optional; (H) if required)
 
 ## R8 Factory DFM, assembly and package (carry 07.x/08.x)
-- [~] R8.01 [1ce2985a](rail-v291/README.md) completed all 34 JLCDFM checks with 875 danger flags and 860 warnings. Verify the U2 and CP3 filled via.
-- [~] R8.02 [747 drill hits](rail-v291/package.json). Recheck via-in-pad count and supplier interpretation.
+- [~] R8.01 [bfbd57c4](rail-v292/README.md) completed all 34 JLCDFM checks with 875 danger flags and 863 warnings. Verify the U2 and CP3 filled via.
+- [~] R8.02 [747 drill hits](rail-v292/package.json). Recheck via-in-pad count and supplier interpretation.
 - [ ] R8.03 BOM/CPL rotations verified against the JLC preview, including BGAs and bottom-side parts
-- [~] R8.04 [1ce2985a](rail-v291/README.md) scratch package passed. Independent replot matched 13 Gerbers and two drill files. Repeat on release board.
+- [~] R8.04 [bfbd57c4](rail-v292/README.md) scratch package passed. Independent replot matched 13 Gerbers and two drill files. Repeat on release board.
 - [ ] R8.05 Cost: parts estimate + JLC online PCB/PCBA price, labelled as estimates
 - [ ] R8.06 (H) JLC quote and engineering confirmation
 - [ ] R8.07 Checklist reviews recorded against the new board fingerprint
