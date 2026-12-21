@@ -440,3 +440,7 @@ local checks. Keep the six-layer design separate from the published fab/.
 ### 2026-12-21 · [1.8 V source and TYPEC2 clearance](rail-v294/README.md)
 
 f09cfa74 reaches all 11 pads from U2.15. 141 opens, 85 warnings, zero ERC findings and DRC errors. Mask exposure 58 → 57. Factory counts 876/862 → 906/888 → 905/887 → 891/876. SYS drop and DFM regressed against the parent. Hold. Next recover the regulator crossing, resolve 27 remaining 3.3 V opens and port the failing six-layer checks. Separate Y3 trial at 140 opens.
+
+### 2026-12-21 · [Y3 enable and land verification](lands-v295/README.md)
+
+9dccea40 closes Y3.1. Saved and refilled 140 opens, 85 warnings, no ERC findings or DRC errors. JLCDFM 891/876 unchanged. REA v295 verifies 124 placements against registered drawings including 75 on the rear. Review the remaining 74, the 11 spacing pairs and the remaining 26 opens on +3V3 and IO. Fabrication hold.

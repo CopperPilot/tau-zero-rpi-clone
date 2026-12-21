@@ -1,0 +1,733 @@
+{
+  "land_patterns": {
+    "Chilisin HEI252012A": {
+      "source": "Chilisin HEI p27, recommended land gap 1.2, span 2.8, width 2.3 mm",
+      "sha256": "28af44397025b2bcd05e878c23eab0933c32f6ac932d79d5d4289196395717ae",
+      "basis": "recommendation",
+      "parts": {
+        "L2": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        }
+      }
+    },
+    "Johanson 2450AT07": {
+      "source": "Johanson 2450AT07A0100001T Rev 4.1 p3, numbered lands 0.25 by 0.30 mm with 0.10 and 0.30 gaps. Local frame at zero rotation.",
+      "sha256": "a674145a8f7ff6bb5fa144655aa2afd716e1a80f1dd172ce9a3c344b40e906ab",
+      "basis": "recommendation",
+      "parts": {
+        "ANT1": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 4
+        }
+      }
+    },
+    "Murata GRM033C71C104KE14": {
+      "source": "Murata GRM033C71C104KE14-01A pp.1,25, reflow \u00b10.03 mm row",
+      "sha256": "6f8977642b0ab8bbf3399206abcb461a0813e444ffb3e508131f1d88d54226d8",
+      "basis": "recommendation",
+      "parts": {
+        "C12": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "C42": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "CC2": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "CC4": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "CC5": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "CC6": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "CC8": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "CD10": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "CD11": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "CD12": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "CD13": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "CD14": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "CD15": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "CD6": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "CD7": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "CD8": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "CD9": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "CH1": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "CP14": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "CP27": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "CS10": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "CS13": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "CS15": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "CS5": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "CS7": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "CS8": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "CS9": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "CU7": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "CW24": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "CW26": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        }
+      }
+    },
+    "SCTF 1CKM": {
+      "source": "SCTF 1CKM drawing p3, pin 1 bottom left in top view",
+      "sha256": "8e3d4e019e49cb8fd3e63a121de8b00b285e6afdd9afe4bdca14661bc60e44f8",
+      "basis": "recommendation",
+      "parts": {
+        "Y3": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 4
+        }
+      }
+    },
+    "Samsung CL05 015": {
+      "source": "Samsung CL05A475KP5NRN p34 reflow table 1005 \u00b10.15, nominal 1.00 \u00d7 0.50 mm",
+      "sha256": "ab19449e422226eace0c86ec4a84325030bd9d33c31c2d56801149ea636ee351",
+      "basis": "recommendation",
+      "parts": {
+        "CW22": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        }
+      }
+    },
+    "Samsung CL05 020 10u": {
+      "source": "Samsung CL05A106MQ5NUNC p33, reflow \u00b10.20 mm",
+      "sha256": "af768783712071dd7108c21fa94233bb31d22df14c1945bb806f97d5d5dfad73",
+      "basis": "recommendation",
+      "parts": {
+        "C11": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "C16": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "C17": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "CC1": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "CC7": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "CD1": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "CH2": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "CP10": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "CP2": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "CP3": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "CP4": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "CP5": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "CP7": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "CP8": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "CS4": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "CS6": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        }
+      }
+    },
+    "Samsung CL05 020 22u": {
+      "source": "Samsung CL05A226MQ5QUNC section B and reflow p33, +/-0.20 mm",
+      "sha256": "0c3e0538d16ed66351e9f618d6681de2455ea810c927024b933d148ba5dc49c9",
+      "basis": "recommendation",
+      "parts": {
+        "C40": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        }
+      }
+    },
+    "Samsung CL10 020 10u": {
+      "source": "Samsung CL10A106MA8NRN p33 reflow table 1608 \u00b10.20, board selected 25% corner radius",
+      "sha256": "58c0dd5bc062977f460dbbee0e849b67df385ba0a81127b1c2858c4885fba105",
+      "basis": "recommendation",
+      "parts": {
+        "C5": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "CP1": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "CP6": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "CP9": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        }
+      }
+    },
+    "Silergy SY8089AAC": {
+      "source": "Silergy SY8089/A Rev 0.9A p9, SOT23-5",
+      "sha256": "9865cb2aa2ee42cf0a78a64047c6a998f528b217e4fbf830b0a2aba523a49ccc",
+      "basis": "recommendation",
+      "parts": {
+        "U3": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 5
+        }
+      }
+    },
+    "TI YBH0006-C02": {
+      "source": "TI TPS22950 SLVSFJ2B pp 4, 21-23. YBH0006-C02 A1 bottom left, NSMD and 75 um stencil",
+      "sha256": "e0f4f5766ba30309af96287e20345b34b38986da59bb0e644bf5401e009c0c66",
+      "basis": "recommendation",
+      "parts": {
+        "U4": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 6,
+          "stencil_pads": 6,
+          "mask_margins_mm": {
+            "A1": 0.025,
+            "A2": 0.025,
+            "B1": 0.025,
+            "B2": 0.025,
+            "C1": 0.025,
+            "C2": 0.025
+          }
+        },
+        "U5": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 6,
+          "stencil_pads": 6,
+          "mask_margins_mm": {
+            "A1": 0.025,
+            "A2": 0.025,
+            "B1": 0.025,
+            "B2": 0.025,
+            "C1": 0.025,
+            "C2": 0.025
+          }
+        }
+      }
+    },
+    "Yageo RC0201": {
+      "source": "Yageo surface mount resistor mounting guide V10, p4 Table 1, 0201 reflow",
+      "sha256": "591634ace247f61e9c6a263ca1ac98d7672fc163f5e87334c3460956f5c68b7b",
+      "basis": "recommendation",
+      "parts": {
+        "R10": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "R15": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "R19": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "R20": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "R23": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "R32": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "R33": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "R38": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "R39": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "R4": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "R42": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "R44": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "R45": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "R46": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "R47": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "R48": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "R49": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "R5": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "R6": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "R7": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "R8": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "R9": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "RC1": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "RC3": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "RC4": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "RC5": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "RD1": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "RD2": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "RD3": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "RD4": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "RD5": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "RD6": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "RE1": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "RH12": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "RH13": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "RH14": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "RH15": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "RH2": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "RH3": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "RH4": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "RH6": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "RH7": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "RP1": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "RP2": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "RP3": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "RP4": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "RP5": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "RP6": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "RP7": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "RS1": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "RS2": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "RS3": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "RS4": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "RS7": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "RS8": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "RS9": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "RW1": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "RW10": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "RW2": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "RW21": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "RW3": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "RW4": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "RW5": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        },
+        "RW9": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        }
+      }
+    },
+    "Yageo RT0201": {
+      "source": "Yageo surface mount resistor mounting guide V10, p4 Table 1, 0201 reflow",
+      "sha256": "591634ace247f61e9c6a263ca1ac98d7672fc163f5e87334c3460956f5c68b7b",
+      "basis": "recommendation",
+      "parts": {
+        "R41": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        }
+      }
+    },
+    "Yageo RT0402": {
+      "source": "Yageo chip resistor mounting V10 p4 table 1, 0402 reflow",
+      "sha256": "591634ace247f61e9c6a263ca1ac98d7672fc163f5e87334c3460956f5c68b7b",
+      "basis": "recommendation",
+      "parts": {
+        "R40": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2
+        }
+      }
+    }
+  }
+}
