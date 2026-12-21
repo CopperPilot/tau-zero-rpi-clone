@@ -452,3 +452,11 @@ f09cfa74 reaches all 11 pads from U2.15. 141 opens, 85 warnings, zero ERC findin
 ### 2026-12-21 · [Routed closures, 0.10 mm floor and JLCDFM thresholds](route-v297/README.md)
 
 983d1f36 closes LRADC, three EPHY lines, TYPEC1_CC1 and RESET ([REA v297 #163](https://github.com/CopperPilot/rea-hardware/pull/163) route --clearance/--nets). 137 → 131 opens, 85 warnings, zero ERC findings and DRC errors saved and refilled. Pad groups 442 → 436 with no splits, DDR gate 79 → 78. 1,989 tracks raised to 0.10 mm. JLCDFM 891/878 → 900/881: the increase is in spacing around the new EPHY/CC1 copper. JLCDFM marks width ≤ 0.10 mm as danger (warning < 0.13) and caps markers at 50 per layer (153 shown = 375 real), and gaps shown as 0.10 mm are danger. Default-threshold "DFM clean" is unreachable for a 0.65 mm BGA; the remainder needs a disposition against JLC's 0.09/0.09 capability. Fabrication hold.
+
+## 21 Dec 2026: parts at the board edge (owner review)
+
+- The owner found passives between the header and the bottom edge. 39 parts are within 1 mm of the edge (closest
+  0.25 mm), and no gate checked this. REA v298-v301 (#164-#167) add the edge gate, the THT-to-SMD gate, wider SMD
+  spacing coverage, `move-part --flip` and placer fixes. Silk-to-pad is fixed at export (JLCDFM 900/881 → 798/829).
+- Candidate placement 58441be7: 35 parts moved (29 to the bottom), 4 left. 0 DRC errors, 179 opens (main board
+  983d1f36 has 131). Evidence: [edge-v299](edge-v299/README.md).
