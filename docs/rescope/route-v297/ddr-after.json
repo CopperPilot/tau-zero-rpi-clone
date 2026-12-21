@@ -2,7 +2,7 @@
   "schema": "rea-hardware/gates/v1",
   "workspace": "/media/NG/hs-routing-2026-12-04/r5/tau",
   "verdict": "FAIL",
-  "generated_at": "2026-12-21T06:43:54Z",
+  "generated_at": "2026-12-21T07:31:01Z",
   "counts": {
     "PASS": 0,
     "WARN": 0,
@@ -247,7 +247,7 @@
         },
         {
           "severity": "error",
-          "message": "DDR_A3 is about 61 ohm on F.Cu at 0.1 mm; target 50.0 ohm +-10% (CA, Allwinner H616 hardware design guide v1.0 s2.4: 50 ohm SE / 100 ohm diff, 2W/4W spacing, <= 2 vias, <= 4000 mil; DDR3 x16 point-to-point (K4B4G1646E), H616 DDR3 remap per two working boards (tools/rescope/ddr3_map.py))",
+          "message": "DDR_A3 is about 62 ohm on F.Cu at 0.0975 mm; target 50.0 ohm +-10% (CA, Allwinner H616 hardware design guide v1.0 s2.4: 50 ohm SE / 100 ohm diff, 2W/4W spacing, <= 2 vias, <= 4000 mil; DDR3 x16 point-to-point (K4B4G1646E), H616 DDR3 remap per two working boards (tools/rescope/ddr3_map.py))",
           "where": "DDR_A3",
           "fix": "route it 0.149 mm wide on F.Cu"
         },
@@ -502,7 +502,7 @@
         "ddr_spacing_below_2w": 0
       },
       "evidence": [],
-      "seconds": 1.41
+      "seconds": 1.69
     }
   ]
 }

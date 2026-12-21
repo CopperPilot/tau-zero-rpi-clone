@@ -1,5 +1,5 @@
 # Tau Zero pre-fab checklist: standard 6L re-scope · 19 December 2026
-[Routed closures and 0.10 mm track floor](route-v297/README.md) · bd8332af · 131 opens, 85 warnings, zero DRC errors and ERC saved and refilled. Fabrication hold.
+[Routed closures, 0.10 mm floor and JLCDFM thresholds](route-v297/README.md) · 983d1f36 · 131 opens, 85 warnings, zero DRC errors and ERC saved and refilled; JLCDFM 900/881. Fabrication hold.
 
 
 Replaces the HDI-specific items of [the v253 register](../compact-radio/CHECKLIST.md).
