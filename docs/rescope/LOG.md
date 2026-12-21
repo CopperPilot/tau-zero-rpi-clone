@@ -432,3 +432,7 @@ local checks. Keep the six-layer design separate from the published fab/.
 ## 21 December · REA v292
 
 [U2.15 to CP2 and the second ground return](rail-v292/README.md). 146 opens, 87 warnings. JLCDFM found three additional warnings. The D11 extension split CPU and SYS. H17 to L14 is a separate trial. Fabrication hold.
+
+### 2026-12-21 · [Processor 1.8 V distribution](rail-v293/README.md)
+
+146 → 142 opens and 87 → 85 warnings on saved and refilled boards. U2.15 remains disconnected from the nine-pad load group. JLCDFM 876 danger flags and 862 warnings. Investigate the changed routing and mask markers and rebuild the supply crossing without splitting CPU copper. Fabrication hold.

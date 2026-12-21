@@ -1,0 +1,1 @@
+{"net": "+1V8", "mode": "refill", "pads": 11, "islands": 2, "groups": [["CS12.1", "CS13.1", "U1.D11", "U1.D12", "U1.D18", "U1.F18", "U1.H17", "U1.H20", "U1.L14"], ["CP2.1", "U2.15"]], "source": "U2.15", "reached": ["CP2.1", "U2.15"], "unreached": ["CS12.1", "CS13.1", "U1.D11", "U1.D12", "U1.D18", "U1.F18", "U1.H17", "U1.H20", "U1.L14"]}
