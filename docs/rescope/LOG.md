@@ -444,3 +444,7 @@ f09cfa74 reaches all 11 pads from U2.15. 141 opens, 85 warnings, zero ERC findin
 ### 2026-12-21 · [Y3 enable and land verification](lands-v295/README.md)
 
 9dccea40 closes Y3.1. Saved and refilled 140 opens, 85 warnings, no ERC findings or DRC errors. JLCDFM 891/876 unchanged. REA v295 verifies 124 placements against registered drawings including 75 on the rear. Review the remaining 74, the 11 spacing pairs and the remaining 26 opens on +3V3 and IO. Fabrication hold.
+
+### 2026-12-21 · [Wi-Fi 3.3 V distribution and stencil inset](wifi-v296/README.md)
+
+7bf9007b reaches 40 of 50 +3V3 pads. 137 opens, 85 warnings, no ERC findings or DRC errors. Factory 891 danger and 878 warnings, two additional warnings. D3 via trial excluded due to RW5.2 hole overlap. Investigate mask markers and reroute D3 without adding a via in pad. Fabrication hold.

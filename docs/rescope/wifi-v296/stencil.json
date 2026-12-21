@@ -1,0 +1,110 @@
+{
+  "land_patterns": {
+    "C170153": {
+      "source": "docs/rescope/lands-v295/c170153.json",
+      "sha256": "14bd18d22d7d8b65c87e8a65ede3bc237ed1dbe0c2ad79491a9ee1fb7db372c8",
+      "basis": "engineering choice",
+      "parts": {
+        "CD2": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2,
+          "offset_paste_inset_mm": {
+            "1": 0.020000000000000018,
+            "2": 0.020000000000000018
+          },
+          "stencil_pads": 2,
+          "mask_margins_mm": {}
+        },
+        "CD3": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2,
+          "offset_paste_inset_mm": {
+            "1": 0.020000000000000018,
+            "2": 0.020000000000000018
+          },
+          "stencil_pads": 2,
+          "mask_margins_mm": {}
+        },
+        "CD4": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2,
+          "offset_paste_inset_mm": {
+            "1": 0.020000000000000018,
+            "2": 0.020000000000000018
+          },
+          "stencil_pads": 2,
+          "mask_margins_mm": {}
+        },
+        "CD5": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2,
+          "offset_paste_inset_mm": {
+            "1": 0.020000000000000018,
+            "2": 0.020000000000000018
+          },
+          "stencil_pads": 2,
+          "mask_margins_mm": {}
+        },
+        "CP12": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2,
+          "offset_paste_inset_mm": {
+            "1": 0.020000000000000018,
+            "2": 0.020000000000000018
+          },
+          "stencil_pads": 2,
+          "mask_margins_mm": {}
+        },
+        "CP15": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2,
+          "offset_paste_inset_mm": {
+            "1": 0.020000000000000018,
+            "2": 0.020000000000000018
+          },
+          "stencil_pads": 2,
+          "mask_margins_mm": {}
+        },
+        "CS11": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2,
+          "offset_paste_inset_mm": {
+            "1": 0.020000000000000018,
+            "2": 0.020000000000000018
+          },
+          "stencil_pads": 2,
+          "mask_margins_mm": {}
+        },
+        "CS12": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2,
+          "offset_paste_inset_mm": {
+            "1": 0.020000000000000018,
+            "2": 0.020000000000000018
+          },
+          "stencil_pads": 2,
+          "mask_margins_mm": {}
+        },
+        "CS14": {
+          "issues": [],
+          "deltas": {},
+          "numbered_pads": 2,
+          "offset_paste_inset_mm": {
+            "1": 0.020000000000000018,
+            "2": 0.020000000000000018
+          },
+          "stencil_pads": 2,
+          "mask_margins_mm": {}
+        }
+      }
+    }
+  }
+}
