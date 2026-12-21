@@ -424,3 +424,7 @@ local checks. Keep the six-layer design separate from the published fab/.
 ## 21 December · REA v290
 
 [U2 to E18 via In2 and rear copper](io-v290/README.md). 150 opens, 92 warnings. The D10 extension broke the DRAM supply and was rejected. JLCDFM unchanged. Fabrication hold.
+
+## 21 December · REA v291
+
+[Rear 1.8 V groups and DRAM bridge comparison](rail-v291/README.md). 147 opens, 87 warnings. U2.15 is isolated. The D10 bridge exceeded the comparative DC limit on 23 loads. JLCDFM added one via-within-pad warning with unchanged vias. Fabrication hold.
