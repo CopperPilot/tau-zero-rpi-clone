@@ -1,0 +1,12 @@
+FAILED tools/test_board_current.py::test_physical_current_path
+FAILED tools/test_bus.py::test_no_local_pour_encroachment
+FAILED tools/test_patterns.py::test_pattern_coverage
+FAILED tools/test_patterns.py::test_classified_assembly_coverage
+FAILED tools/test_patterns.py::test_rf_window_and_full_feed
+FAILED tools/test_reference.py::test_actual_clock_reference_away_from_vias
+FAILED tools/test_review_package.py::EngineeringExportTests::test_exclusion_and_ignored_rule
+FAILED tools/test_review_package.py::EngineeringExportTests::test_interface_rotation
+FAILED tools/test_review_package.py::EngineeringExportTests::test_selected_hardware
+FAILED tools/test_sections.py::test_measured_lines_distinguish_open_geometry_and_stack_effects
+FAILED tools/test_sections.py::test_layer_sweep_cannot_reuse_a_screened_return
+FAILED tools/test_startup.py::test_radio_supply_and_sleep_clock

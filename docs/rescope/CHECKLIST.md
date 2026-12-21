@@ -42,7 +42,7 @@ Legend: [x] done · [~] partial or carried evidence · [ ] open · (H) needs a h
 ## R4 Power (carry 03.x)
 - [~] R4.01 Supply tree and protection (TPS22950 switches, U6, PMIC) re-checked on the new board
 - [~] R4.02 Rail renamed `+1V35_VCC_DRAM`. AXP313A DCDC3 is register-set: SPL must set 1.36 V (`CONFIG_AXP_DCDC3_VOLT=1360`) before DRAM init, as on AXP313A + DDR3 boards (MangoPi MQ-Quad, YuzukiChameleon). Confirm the power-on default from the AXP313A datasheet
-- [ ] R4.03 [19 of 19 +5V pads reachable and 37 decoupling findings](feeds-v288/README.md). Verify decoupling within one via of each U1/UD1 rail ball and DC drop per rail. [CPU and SYS drops regressed at 1 A](lx2-v284/README.md).
+- [ ] R4.03 [19 of 19 +5V pads reachable and 37 decoupling findings](feeds-v288/README.md). Verify decoupling within one via of each U1/UD1 rail ball and DC drop per rail. [1.8 V reaches 11 of 11, SYS loss increased at 1 A](rail-v294/README.md).
 - [ ] R4.04 Startup and fault simulation
 
 ## R5 Boot and sequencing (carry 04.x)
@@ -52,7 +52,7 @@ Legend: [x] done · [~] partial or carried evidence · [ ] open · (H) needs a h
 
 ## R6 Layout and signal integrity
 - [ ] R6.01 Placement matches the Pi Zero / Orange Pi Zero connector positions
-- [ ] R6.02 Require 0 opens and clean saved and refilled DRC. [142 opens, 85 warnings, 0 errors on both](rail-v293/checks.json).
+- [ ] R6.02 Require 0 opens and clean saved and refilled DRC. [141 opens, 85 warnings, 0 errors on both](rail-v294/checks.json).
 - [ ] R6.03 DDR: ≤ 2 vias per net, byte-lane and CK/DQS matching, spacing per H616 guide
 - [ ] R6.04 USB0–3 skew and protection branches; Type-C both orientations
 - [ ] R6.05 HDMI TMDS pairs and clamps
@@ -65,10 +65,10 @@ Legend: [x] done · [~] partial or carried evidence · [ ] open · (H) needs a h
 - [ ] R7.02 Antenna clearance and matching review (EM simulation optional; (H) if required)
 
 ## R8 Factory DFM, assembly and package (carry 07.x/08.x)
-- [~] R8.01 [2d57deae](rail-v293/README.md) completed all 34 JLCDFM checks with 876 danger flags and 862 warnings. Verify the U2 and CP3 filled via.
-- [~] R8.02 [747 drill hits](rail-v293/package.json). Recheck via-in-pad count and supplier interpretation.
+- [~] R8.01 [f09cfa74](rail-v294/README.md) completed all 34 JLCDFM checks with 891 danger flags and 876 warnings. Verify the U2 and CP3 filled via.
+- [~] R8.02 [747 drill hits](rail-v294/package.json). Recheck via-in-pad count and supplier interpretation.
 - [ ] R8.03 BOM/CPL rotations verified against the JLC preview, including BGAs and bottom-side parts
-- [~] R8.04 [2d57deae](rail-v293/README.md) scratch package passed. Independent replot matched 13 Gerbers and two drill files. Repeat on release board.
+- [~] R8.04 [f09cfa74](rail-v294/README.md) scratch package passed. Independent replot matched 13 Gerbers and two drill files. Repeat on release board.
 - [ ] R8.05 Cost: parts estimate + JLC online PCB/PCBA price, labelled as estimates
 - [ ] R8.06 (H) JLC quote and engineering confirmation
 - [ ] R8.07 Checklist reviews recorded against the new board fingerprint
