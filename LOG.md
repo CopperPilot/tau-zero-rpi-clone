@@ -1,3 +1,6 @@
 
 ## 2026-12-22 - Edge placement promoted (f9cb74f3)
 Rerouted the v299 edge candidate (plane taps, join at 0.11 mm per REA v303, snap-vias v302, tidy) and promoted it. DRC 0 errors, 130 opens (was 131), parity 0, ERC 0. Parts within 1 mm of the edge 39 -> 4; SMD near THT 93 -> 66. JLCDFM 798/829 -> 820/833 (pad-spacing counts same-net vias). Evidence: docs/rescope/edge-v303/. REA PR #168.
+
+## 2026-12-22 (2) - Power branches, 117 opens (4cbf8921)
+REA v304-v306 (#169-#171): spacing gate orients two-pad bodies (36 -> 31 pairs; ED20-27 were false), placer keeps JLC body spacing, join --width/--via. Board: DRC 0 errors, 117 opens (was 130), parity 0, ERC 0; JLCDFM 821/848. Evidence: docs/rescope/power-branches-v306/.
