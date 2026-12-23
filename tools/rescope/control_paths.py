@@ -12,7 +12,7 @@ BOARD = Path(__file__).resolve().parents[2] / "hardware/tau-zero-rpi-clone.kicad
 # Pin pairs are physical contacts. A good pull-up branch does not excuse
 # a missing receiver. The entire board must still reach zero opens.
 CONTACTS = {
-    "L2.2": ["R20.1", "R4.1", "R6.1", "R23.1", "RC1.1", "U61.3", "R38.1", "TF1.4", "CC6.1"],
+    "L2.2": ["R20.1", "R4.1", "R5.1", "R6.1", "R23.1", "RC1.1", "U61.3", "R38.1", "TF1.4", "CC6.1"],
     "U2.12": ["RS7.1", "RP5.1", "RP7.1", "RH13.1", "R42.2", "RC3.1"],
     "U1.K14": ["U1.K15", "RD5.2", "R49.2", "DP40.6", "CC5.2", "CC6.2", "C3.2", "RH15.2",
                "R19.1", "ED9.3", "ED9.8"],
@@ -26,6 +26,16 @@ CONTACTS = {
 # They include the traversed barrel, and do not imply timing signoff.
 THROUGH = {("U1.D1", "R38.2"): "U61.1"}
 ROUTES = [
+    # Both ends of RTS and its pull-up leg. Protect displaced SDIO,
+    # Wi-Fi enable, PCM and header signals independently.
+    ("U1.B3", "UW1.41", 8.), ("U1.B3", "R5.2", 7.), ("UW1.41", "R5.2", 3.),
+    ("U1.B5", "UW1.19", 15.), ("U1.A2", "UW1.12", 24.), ("U1.B10", "UW1.26", 23.),
+    ("U1.B14", "DP40.24", 23.), ("U1.A12", "DP40.26", 23.),
+    ("U1.B4", "UW1.42", 8.), ("U1.B8", "UW1.7", 16.), ("U1.B5", "RW3.2", 17.),
+    # Clamp segments on the flex connector. Full SoC paths remain
+    # separate gates even when these local segments pass.
+    ("J1.3", "ED15.1", 8.5), ("J1.4", "ED15.2", 8.5),
+    ("J1.22", "ED17.4", 17.), ("ED17.1", "J1.18", 12.),
     # PC5 pulls low, PC6 pulls high. The local IRQ leg stops at the pull-up.
     # U2.11 is still required for the net to pass the full-board checks.
     ("U1.D3", "R19.2", 3.), ("U1.E2", "R20.2", 3.3), ("U1.F1", "R42.1", 5.5),
@@ -58,6 +68,9 @@ ROUTES = [
     ("U1.C18", "U2.6", 12.), ("U1.B18", "U2.5", 10.), ("U1.B18", "RP7.2", 7.),
     ("U1.D16", "R8.2", 26.), ("R8.1", "DP40.8", 52.),
     ("U1.B7", "UW1.15", 16.), ("U1.H5", "DP40.22", 16.),
+    # SDIO clock split at the series terminator. Count the layer span on each leg.
+    ("U1.A6", "R33.2", 3.), ("R33.1", "UW1.17", 15.),
+    ("U1.A8", "UW1.13", 16.), ("U1.C7", "UW1.16", 20.), ("U1.C6", "UW1.18", 20.),
     ("U1.G17", "RH6.1", 23.), ("U1.E5", "DP40.7", 39.),
     # A local strap-to-probe connection can pass with the CPU ball open.
     # Measure both sides of the series reset resistor independently too.

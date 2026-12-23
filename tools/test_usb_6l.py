@@ -17,4 +17,26 @@ def test_usb_c_physical_paths_and_sections():
         for leg in pair.split("/"):
             assert len(data[leg]["returns"]) == 2
             assert any("In4.Cu" in r["layers"] for r in data[leg]["returns"])
+    # J1 to ED15 can pass before the controller end of USB port 3.
+    # Retain these screens when the complete path becomes available.
+    pair = "USB3_DP/USB3_DM"
+    row = report["ports"][pair]
+    data = row["metrics"]
+    assert data["impedance"]["modeled_mm"] > 5
+    assert data["impedance"]["outside_mm"] == 0
+    for leg in pair.split("/"):
+        assert data[leg]["longest_gap_mm"] <= 0.1
+        assert any("In4.Cu" in r["layers"] for r in data[leg]["returns"])
+        assert all(r["distance_mm"] <= usb.RETURN_MM for r in data[leg]["returns"])
+    paths = data[pair]
+    if paths.get("scope") == "partial":
+        assert row["status"] == "FAIL"
+        orientation, = paths["orientations"]
+        assert orientation["measured_skew"]["protectors"]["ps"] <= 1
+        for leg, pin, end in zip(orientation["legs"], ("J1.4", "J1.3"), ("ED15.2", "ED15.1"), strict=True):
+            clamp, = leg["protectors"]
+            assert leg["contact"] == pin and clamp["terminal"] == end
+            assert clamp["reachable"] and len(clamp["transitions"]) == 1
+    else:
+        assert row["status"] == "PASS", row["findings"]
     assert report["geometry_screen_passed"] == all(r["status"] == "PASS" for r in report["ports"].values())

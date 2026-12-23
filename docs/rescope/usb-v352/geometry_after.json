@@ -1,0 +1,1046 @@
+{
+ "board_sha256": "181b2542acbeeed08695f15f08d917d41084e587d3ae9157a3ab02439c32e927",
+ "nominal": {
+  "+3V3": {
+   "all_trace_mm": 102.8379087964602,
+   "mm_with_spans": 117.9959087964602,
+   "estimated_ps": 729.8168684524761,
+   "vias": 38,
+   "segments": 124,
+   "geometry": {
+    "B.Cu": {
+     "reference": [
+      "In4.Cu"
+     ],
+     "mm": 51.5105317546754,
+     "width_mm": [
+      0.09,
+      0.125,
+      0.13,
+      0.15,
+      0.16,
+      0.17,
+      0.18,
+      0.2,
+      0.21,
+      0.25,
+      0.3
+     ],
+     "z0_ohm": [
+      28.56840879071942,
+      34.39421675418338,
+      39.8195174858243,
+      41.30969794229059,
+      44.482821527918425,
+      46.17743650680024,
+      47.9532609998247,
+      49.818471968310725,
+      53.85655650456646,
+      54.938771960466354,
+      63.55397318405847
+     ],
+     "over_ground_mm": 0.0,
+     "over_ground_or_ddr_supply_mm": 12.914572422964657,
+     "track_area_mm2": 10.758658601822793,
+     "exposed_area_mm2": 8.62528955972909
+    },
+    "F.Cu": {
+     "reference": [
+      "In1.Cu"
+     ],
+     "mm": 38.982109086344316,
+     "width_mm": [
+      0.15,
+      0.16,
+      0.2,
+      0.25
+     ],
+     "z0_ohm": [
+      34.39421675418338,
+      41.30969794229059,
+      47.9532609998247,
+      49.818471968310725
+     ],
+     "over_ground_mm": 34.31549277131693,
+     "over_ground_or_ddr_supply_mm": 34.31549277131693,
+     "track_area_mm2": 9.177511845679822,
+     "exposed_area_mm2": 1.2359444007227118
+    },
+    "In2.Cu": {
+     "reference": [
+      "In1.Cu",
+      "In3.Cu"
+     ],
+     "mm": 12.345267955440494,
+     "width_mm": [
+      0.15,
+      0.25
+     ],
+     "z0_ohm": [
+      30.90558646972382,
+      46.728778293981044
+     ],
+     "over_ground_mm": 10.010479204783675,
+     "over_ground_or_ddr_supply_mm": 10.010479204783675,
+     "track_area_mm2": 2.998004962612887,
+     "exposed_area_mm2": 0.6369707770696962
+    }
+   }
+  },
+  "+5V": {
+   "all_trace_mm": 134.48371406487485,
+   "mm_with_spans": 147.57411406487483,
+   "estimated_ps": 907.0558970527522,
+   "vias": 15,
+   "segments": 110,
+   "geometry": {
+    "B.Cu": {
+     "reference": [
+      "In4.Cu"
+     ],
+     "mm": 19.39657203473193,
+     "width_mm": [
+      0.12,
+      0.16,
+      0.2,
+      0.25,
+      0.35,
+      0.45,
+      0.5
+     ],
+     "z0_ohm": [
+      11.572133183837364,
+      15.147263767191571,
+      23.535162851709167,
+      34.39421675418338,
+      41.30969794229059,
+      47.9532609998247,
+      56.05354008560475
+     ],
+     "over_ground_mm": 0.06860711795761176,
+     "over_ground_or_ddr_supply_mm": 1.7471280799343796,
+     "track_area_mm2": 5.847077213731644,
+     "exposed_area_mm2": 5.4209173599527904
+    },
+    "F.Cu": {
+     "reference": [
+      "In1.Cu"
+     ],
+     "mm": 6.292350647362949,
+     "width_mm": [
+      0.18,
+      0.25
+     ],
+     "z0_ohm": [
+      34.39421675418338,
+      44.482821527918425
+     ],
+     "over_ground_mm": 4.791758392393429,
+     "over_ground_or_ddr_supply_mm": 4.791758392393429,
+     "track_area_mm2": 1.359449248233283,
+     "exposed_area_mm2": 0.48101514020127334
+    },
+    "In2.Cu": {
+     "reference": [
+      "In1.Cu",
+      "In3.Cu"
+     ],
+     "mm": 6.946657666338191,
+     "width_mm": [
+      0.18,
+      0.25
+     ],
+     "z0_ohm": [
+      30.90558646972382,
+      41.325503984056894
+     ],
+     "over_ground_mm": 4.719592286231465,
+     "over_ground_or_ddr_supply_mm": 4.719592286231465,
+     "track_area_mm2": 1.5188225883617914,
+     "exposed_area_mm2": 0.5334576467408139
+    },
+    "In4.Cu": {
+     "reference": [
+      "In3.Cu"
+     ],
+     "mm": 101.84813371644178,
+     "width_mm": [
+      0.18,
+      0.25,
+      0.3,
+      0.4,
+      0.42,
+      0.45,
+      0.5
+     ],
+     "z0_ohm": [
+      73.44528554591517,
+      77.04026357895845,
+      79.38614211274704,
+      81.0408959529495,
+      90.71776826946973,
+      96.76775954171352,
+      107.46408748241255
+     ],
+     "over_ground_mm": 95.75458911280727,
+     "over_ground_or_ddr_supply_mm": 95.75458911280727,
+     "track_area_mm2": 43.73006828654683,
+     "exposed_area_mm2": 3.031434210517678
+    }
+   }
+  },
+  "BT_PCM_CLK": {
+   "all_trace_mm": 20.287620843521225,
+   "mm_with_spans": 21.667020843521225,
+   "estimated_ps": 133.6969953137878,
+   "vias": 2,
+   "segments": 21,
+   "geometry": {
+    "F.Cu": {
+     "reference": [
+      "In1.Cu"
+     ],
+     "mm": 15.216447686219215,
+     "width_mm": [
+      0.11
+     ],
+     "z0_ohm": [
+      58.38900521893101
+     ],
+     "over_ground_mm": 14.653844312803919,
+     "over_ground_or_ddr_supply_mm": 14.653844312803919,
+     "track_area_mm2": 1.6918475230573473,
+     "exposed_area_mm2": 0.07093647656186669
+    },
+    "In2.Cu": {
+     "reference": [
+      "In1.Cu",
+      "In3.Cu"
+     ],
+     "mm": 5.0711731573020105,
+     "width_mm": [
+      0.11
+     ],
+     "z0_ohm": [
+      55.405038365591736
+     ],
+     "over_ground_mm": 4.520172925984459,
+     "over_ground_or_ddr_supply_mm": 4.520172925984459,
+     "track_area_mm2": 0.5670491519743627,
+     "exposed_area_mm2": 0.07009805094104193
+    }
+   }
+  },
+  "BT_UART_RTS_N": {
+   "all_trace_mm": 6.431877061263468,
+   "mm_with_spans": 8.624977061263468,
+   "estimated_ps": 57.572378432007504,
+   "vias": 2,
+   "segments": 11,
+   "geometry": {
+    "B.Cu": {
+     "reference": [
+      "In4.Cu"
+     ],
+     "mm": 0.4470538238691665,
+     "width_mm": [
+      0.125
+     ],
+     "z0_ohm": [
+      54.938771960466354
+     ],
+     "over_ground_mm": 0.0,
+     "over_ground_or_ddr_supply_mm": 0.0,
+     "track_area_mm2": 0.06804736661447121,
+     "exposed_area_mm2": 0.06804736661447117
+    },
+    "F.Cu": {
+     "reference": [
+      "In1.Cu"
+     ],
+     "mm": 2.2915558511520366,
+     "width_mm": [
+      0.1,
+      0.125
+     ],
+     "z0_ohm": [
+      54.938771960466354,
+      60.881591058489434
+     ],
+     "over_ground_mm": 1.7236802841393308,
+     "over_ground_or_ddr_supply_mm": 1.7236802841393308,
+     "track_area_mm2": 0.27256429600228843,
+     "exposed_area_mm2": 0.07317185831194926
+    },
+    "In2.Cu": {
+     "reference": [
+      "In1.Cu",
+      "In3.Cu"
+     ],
+     "mm": 3.6932673862422654,
+     "width_mm": [
+      0.1
+     ],
+     "z0_ohm": [
+      57.94919405753894
+     ],
+     "over_ground_mm": 3.142267270583501,
+     "over_ground_or_ddr_supply_mm": 3.142267270583501,
+     "track_area_mm2": 0.37700202234270797,
+     "exposed_area_mm2": 0.06295493367606175
+    }
+   }
+  },
+  "BT_UART_TX": {
+   "all_trace_mm": 6.478139904486118,
+   "mm_with_spans": 7.857539904486118,
+   "estimated_ps": 52.448366515861395,
+   "vias": 2,
+   "segments": 9,
+   "geometry": {
+    "F.Cu": {
+     "reference": [
+      "In1.Cu"
+     ],
+     "mm": 2.477820786415755,
+     "width_mm": [
+      0.1
+     ],
+     "z0_ohm": [
+      60.881591058489434
+     ],
+     "over_ground_mm": 1.904121567242016,
+     "over_ground_or_ddr_supply_mm": 1.904121567242016,
+     "track_area_mm2": 0.26335409608901605,
+     "exposed_area_mm2": 0.06509746072581028
+    },
+    "In2.Cu": {
+     "reference": [
+      "In1.Cu",
+      "In3.Cu"
+     ],
+     "mm": 4.000319118070363,
+     "width_mm": [
+      0.1
+     ],
+     "z0_ohm": [
+      57.94919405753894
+     ],
+     "over_ground_mm": 3.449319118070375,
+     "over_ground_or_ddr_supply_mm": 3.449319118070375,
+     "track_area_mm2": 0.4076518330228941,
+     "exposed_area_mm2": 0.0629413712263761
+    }
+   }
+  },
+  "BT_WAKE_AP": {
+   "all_trace_mm": 11.912726906832818,
+   "mm_with_spans": 14.919526906832818,
+   "estimated_ps": 90.50154372857287,
+   "vias": 2,
+   "segments": 12,
+   "geometry": {
+    "B.Cu": {
+     "reference": [
+      "In4.Cu"
+     ],
+     "mm": 4.225304832720503,
+     "width_mm": [
+      0.13
+     ],
+     "z0_ohm": [
+      53.85655650456646
+     ],
+     "over_ground_mm": 0.0,
+     "over_ground_or_ddr_supply_mm": 0.0,
+     "track_area_mm2": 0.5624479829967307,
+     "exposed_area_mm2": 0.5624479829967307
+    },
+    "F.Cu": {
+     "reference": [
+      "In1.Cu"
+     ],
+     "mm": 7.687422074112314,
+     "width_mm": [
+      0.13
+     ],
+     "z0_ohm": [
+      53.85655650456646
+     ],
+     "over_ground_mm": 7.113723422253922,
+     "over_ground_or_ddr_supply_mm": 7.113723422253922,
+     "track_area_mm2": 1.0251202033439872,
+     "exposed_area_mm2": 0.08759148998149746
+    }
+   }
+  },
+  "GND": {
+   "all_trace_mm": 139.00270152290884,
+   "mm_with_spans": 175.08430152290885,
+   "estimated_ps": 1072.4205023775291,
+   "vias": 249,
+   "segments": 307,
+   "geometry": {
+    "B.Cu": {
+     "reference": [
+      "In4.Cu"
+     ],
+     "mm": 63.63799978845493,
+     "width_mm": [
+      0.14,
+      0.145,
+      0.15,
+      0.16,
+      0.165,
+      0.17,
+      0.18,
+      0.2,
+      0.21,
+      0.22,
+      0.25,
+      0.3
+     ],
+     "z0_ohm": [
+      28.56840879071942,
+      34.39421675418338,
+      38.38694317422304,
+      39.8195174858243,
+      41.30969794229059,
+      44.482821527918425,
+      46.17743650680024,
+      47.05471405667908,
+      47.9532609998247,
+      49.818471968310725,
+      50.78750091883811,
+      51.782547153696086
+     ],
+     "over_ground_mm": 4.776049478853465,
+     "over_ground_or_ddr_supply_mm": 18.31649737578932,
+     "track_area_mm2": 14.234705610840805,
+     "exposed_area_mm2": 10.584461143042233
+    },
+    "F.Cu": {
+     "reference": [
+      "In1.Cu"
+     ],
+     "mm": 75.36470173445387,
+     "width_mm": [
+      0.1,
+      0.13,
+      0.14,
+      0.15,
+      0.16,
+      0.17,
+      0.18,
+      0.2,
+      0.22,
+      0.25
+     ],
+     "z0_ohm": [
+      34.39421675418338,
+      38.38694317422304,
+      41.30969794229059,
+      44.482821527918425,
+      46.17743650680024,
+      47.9532609998247,
+      49.818471968310725,
+      51.782547153696086,
+      53.85655650456646,
+      60.881591058489434
+     ],
+     "over_ground_mm": 74.23970173445387,
+     "over_ground_or_ddr_supply_mm": 74.23970173445387,
+     "track_area_mm2": 15.01675125793762,
+     "exposed_area_mm2": 0.26698759779240694
+    }
+   }
+  },
+  "LINEOUTL": {
+   "all_trace_mm": 14.682317310628415,
+   "mm_with_spans": 16.185717310628416,
+   "estimated_ps": 111.07587039697134,
+   "vias": 2,
+   "segments": 9,
+   "geometry": {
+    "B.Cu": {
+     "reference": [
+      "In4.Cu"
+     ],
+     "mm": 0.9916147904132565,
+     "width_mm": [
+      0.1
+     ],
+     "z0_ohm": [
+      60.881591058489434
+     ],
+     "over_ground_mm": 0.0,
+     "over_ground_or_ddr_supply_mm": 0.0,
+     "track_area_mm2": 0.10694748776504535,
+     "exposed_area_mm2": 0.10694748776504534
+    },
+    "F.Cu": {
+     "reference": [
+      "In1.Cu"
+     ],
+     "mm": 1.8204913990547293,
+     "width_mm": [
+      0.1
+     ],
+     "z0_ohm": [
+      60.881591058489434
+     ],
+     "over_ground_mm": 1.4199913990547213,
+     "over_ground_or_ddr_supply_mm": 1.4199913990547213,
+     "track_area_mm2": 0.1897797861265488,
+     "exposed_area_mm2": 0.043970685613180946
+    },
+    "In2.Cu": {
+     "reference": [
+      "In1.Cu",
+      "In3.Cu"
+     ],
+     "mm": 11.870211121160429,
+     "width_mm": [
+      0.1
+     ],
+     "z0_ohm": [
+      57.94919405753894
+     ],
+     "over_ground_mm": 11.033875553914044,
+     "over_ground_or_ddr_supply_mm": 11.033875553914044,
+     "track_area_mm2": 1.194696395834403,
+     "exposed_area_mm2": 0.0956658345993644
+    }
+   }
+  },
+  "Net-(U1B-PG0)": {
+   "all_trace_mm": 1.0294125452170175,
+   "mm_with_spans": 2.5328125452170176,
+   "estimated_ps": 16.5611878041687,
+   "vias": 1,
+   "segments": 4,
+   "geometry": {
+    "B.Cu": {
+     "reference": [
+      "In4.Cu"
+     ],
+     "mm": 0.5234701294725977,
+     "width_mm": [
+      0.1
+     ],
+     "z0_ohm": [
+      60.881591058489434
+     ],
+     "over_ground_mm": 0.0,
+     "over_ground_or_ddr_supply_mm": 0.0,
+     "track_area_mm2": 0.060133021670983056,
+     "exposed_area_mm2": 0.06013302167098301
+    },
+    "F.Cu": {
+     "reference": [
+      "In1.Cu"
+     ],
+     "mm": 0.5059424157444199,
+     "width_mm": [
+      0.1
+     ],
+     "z0_ohm": [
+      60.881591058489434
+     ],
+     "over_ground_mm": 0.23044230008563932,
+     "over_ground_or_ddr_supply_mm": 0.23044230008563932,
+     "track_area_mm2": 0.05838025029816485,
+     "exposed_area_mm2": 0.0314706971790564
+    }
+   }
+  },
+  "PWRON": {
+   "all_trace_mm": 25.88290207673572,
+   "mm_with_spans": 28.889702076735723,
+   "estimated_ps": 170.33143456691388,
+   "vias": 2,
+   "segments": 23,
+   "geometry": {
+    "B.Cu": {
+     "reference": [
+      "In4.Cu"
+     ],
+     "mm": 12.473419364224842,
+     "width_mm": [
+      0.1
+     ],
+     "z0_ohm": [
+      60.881591058489434
+     ],
+     "over_ground_mm": 0.0,
+     "over_ground_or_ddr_supply_mm": 0.0,
+     "track_area_mm2": 1.0167199108386593,
+     "exposed_area_mm2": 1.0167199108386586
+    },
+    "F.Cu": {
+     "reference": [
+      "In1.Cu"
+     ],
+     "mm": 13.40948271251088,
+     "width_mm": [
+      0.1
+     ],
+     "z0_ohm": [
+      60.881591058489434
+     ],
+     "over_ground_mm": 12.439618259499488,
+     "over_ground_or_ddr_supply_mm": 12.439618259499488,
+     "track_area_mm2": 1.3481806549483681,
+     "exposed_area_mm2": 0.09798669537076962
+    }
+   }
+  },
+  "SPI1_CS0_N": {
+   "all_trace_mm": 20.500634472580064,
+   "mm_with_spans": 21.190334472580062,
+   "estimated_ps": 149.88145938549445,
+   "vias": 1,
+   "segments": 18,
+   "geometry": {
+    "F.Cu": {
+     "reference": [
+      "In1.Cu"
+     ],
+     "mm": 0.38890872965259915,
+     "width_mm": [
+      0.11
+     ],
+     "z0_ohm": [
+      58.38900521893101
+     ],
+     "over_ground_mm": 0.11340861399382864,
+     "over_ground_or_ddr_supply_mm": 0.11340861399382864,
+     "track_area_mm2": 0.05226801944568133,
+     "exposed_area_mm2": 0.03504902547091256
+    },
+    "In2.Cu": {
+     "reference": [
+      "In1.Cu",
+      "In3.Cu"
+     ],
+     "mm": 20.111725742927465,
+     "width_mm": [
+      0.11
+     ],
+     "z0_ohm": [
+      55.405038365591736
+     ],
+     "over_ground_mm": 18.055481145534877,
+     "over_ground_or_ddr_supply_mm": 18.055481145534877,
+     "track_area_mm2": 2.2207730614830026,
+     "exposed_area_mm2": 0.21928083975515061
+    }
+   }
+  },
+  "SPI1_CS1_N": {
+   "all_trace_mm": 21.50059362191636,
+   "mm_with_spans": 22.190293621916357,
+   "estimated_ps": 154.58726934144218,
+   "vias": 1,
+   "segments": 15,
+   "geometry": {
+    "F.Cu": {
+     "reference": [
+      "In1.Cu"
+     ],
+     "mm": 2.170519118070371,
+     "width_mm": [
+      0.1
+     ],
+     "z0_ohm": [
+      60.881591058489434
+     ],
+     "over_ground_mm": 1.8700191180703714,
+     "over_ground_or_ddr_supply_mm": 1.8700191180703714,
+     "track_area_mm2": 0.2248379205307646,
+     "exposed_area_mm2": 0.03394150021932271
+    },
+    "In2.Cu": {
+     "reference": [
+      "In1.Cu",
+      "In3.Cu"
+     ],
+     "mm": 19.330074503845985,
+     "width_mm": [
+      0.1
+     ],
+     "z0_ohm": [
+      57.94919405753894
+     ],
+     "over_ground_mm": 16.927987347623592,
+     "over_ground_or_ddr_supply_mm": 16.927987347623592,
+     "track_area_mm2": 1.9402398340819969,
+     "exposed_area_mm2": 0.2415913264989118
+    }
+   }
+  },
+  "USB3_DM": {
+   "all_trace_mm": 6.519178376530862,
+   "mm_with_spans": 8.022578376530863,
+   "estimated_ps": 48.59220005655666,
+   "vias": 1,
+   "segments": 8,
+   "geometry": {
+    "B.Cu": {
+     "reference": [
+      "In4.Cu"
+     ],
+     "mm": 0.9238662293556188,
+     "width_mm": [
+      0.16
+     ],
+     "z0_ohm": [
+      47.9532609998247
+     ],
+     "over_ground_mm": 0.543366905183305,
+     "over_ground_or_ddr_supply_mm": 0.543366905183305,
+     "track_area_mm2": 0.16775077902963847,
+     "exposed_area_mm2": 0.07483847750023483
+    },
+    "F.Cu": {
+     "reference": [
+      "In1.Cu"
+     ],
+     "mm": 5.5953121471752425,
+     "width_mm": [
+      0.125,
+      0.16
+     ],
+     "z0_ohm": [
+      47.9532609998247,
+      54.938771960466354
+     ],
+     "over_ground_mm": 5.2448127507699205,
+     "over_ground_or_ddr_supply_mm": 5.2448127507699205,
+     "track_area_mm2": 0.7707156028293615,
+     "exposed_area_mm2": 0.07345858624991876
+    }
+   }
+  },
+  "USB3_DP": {
+   "all_trace_mm": 6.651098607211439,
+   "mm_with_spans": 8.154498607211439,
+   "estimated_ps": 49.33190467697567,
+   "vias": 1,
+   "segments": 8,
+   "geometry": {
+    "B.Cu": {
+     "reference": [
+      "In4.Cu"
+     ],
+     "mm": 0.6473477631084922,
+     "width_mm": [
+      0.16
+     ],
+     "z0_ohm": [
+      47.9532609998247
+     ],
+     "over_ground_mm": 0.26546916263519904,
+     "over_ground_or_ddr_supply_mm": 0.26546916263519904,
+     "track_area_mm2": 0.12350782443010273,
+     "exposed_area_mm2": 0.0701565722223373
+    },
+    "F.Cu": {
+     "reference": [
+      "In1.Cu"
+     ],
+     "mm": 6.003750844102947,
+     "width_mm": [
+      0.125,
+      0.16
+     ],
+     "z0_ohm": [
+      47.9532609998247,
+      54.938771960466354
+     ],
+     "over_ground_mm": 5.653251447697625,
+     "over_ground_or_ddr_supply_mm": 5.653251447697625,
+     "track_area_mm2": 0.8143640838883843,
+     "exposed_area_mm2": 0.06845726235687755
+    }
+   }
+  },
+  "WL_REG_ON": {
+   "all_trace_mm": 21.39425530576335,
+   "mm_with_spans": 23.587355305763353,
+   "estimated_ps": 166.02038766057822,
+   "vias": 2,
+   "segments": 18,
+   "geometry": {
+    "F.Cu": {
+     "reference": [
+      "In1.Cu"
+     ],
+     "mm": 1.049590170442496,
+     "width_mm": [
+      0.13
+     ],
+     "z0_ohm": [
+      53.85655650456646
+     ],
+     "over_ground_mm": 0.7740901704424877,
+     "over_ground_or_ddr_supply_mm": 0.7740901704424877,
+     "track_area_mm2": 0.14951151427116488,
+     "exposed_area_mm2": 0.04239787474057079
+    },
+    "In2.Cu": {
+     "reference": [
+      "In1.Cu",
+      "In3.Cu"
+     ],
+     "mm": 20.344665135320856,
+     "width_mm": [
+      0.13
+     ],
+     "z0_ohm": [
+      50.808895474853124
+     ],
+     "over_ground_mm": 19.77096651242095,
+     "over_ground_or_ddr_supply_mm": 19.77096651242095,
+     "track_area_mm2": 2.6568420707812153,
+     "exposed_area_mm2": 0.08744315433429822
+    }
+   }
+  },
+  "WL_SDIO_CLK": {
+   "all_trace_mm": 13.058248483534383,
+   "mm_with_spans": 14.561648483534384,
+   "estimated_ps": 85.83838416365882,
+   "vias": 1,
+   "segments": 5,
+   "geometry": {
+    "B.Cu": {
+     "reference": [
+      "In4.Cu"
+     ],
+     "mm": 0.5360924958366746,
+     "width_mm": [
+      0.1
+     ],
+     "z0_ohm": [
+      60.881591058489434
+     ],
+     "over_ground_mm": 0.0,
+     "over_ground_or_ddr_supply_mm": 0.0,
+     "track_area_mm2": 0.061395258307386444,
+     "exposed_area_mm2": 0.06139525830738643
+    },
+    "F.Cu": {
+     "reference": [
+      "In1.Cu"
+     ],
+     "mm": 12.522155987697708,
+     "width_mm": [
+      0.1
+     ],
+     "z0_ohm": [
+      60.881591058489434
+     ],
+     "over_ground_mm": 12.246655987697714,
+     "over_ground_or_ddr_supply_mm": 12.246655987697714,
+     "track_area_mm2": 1.2599462449907848,
+     "exposed_area_mm2": 0.03147068561318021
+    }
+   }
+  },
+  "WL_SDIO_CMD": {
+   "all_trace_mm": 18.575685788361504,
+   "mm_with_spans": 21.582485788361502,
+   "estimated_ps": 128.24727444977316,
+   "vias": 2,
+   "segments": 16,
+   "geometry": {
+    "B.Cu": {
+     "reference": [
+      "In4.Cu"
+     ],
+     "mm": 17.049129339336176,
+     "width_mm": [
+      0.1
+     ],
+     "z0_ohm": [
+      60.881591058489434
+     ],
+     "over_ground_mm": 0.0,
+     "over_ground_or_ddr_supply_mm": 0.0,
+     "track_area_mm2": 1.7116056604374514,
+     "exposed_area_mm2": 1.711605660437467
+    },
+    "F.Cu": {
+     "reference": [
+      "In1.Cu"
+     ],
+     "mm": 1.526556449025332,
+     "width_mm": [
+      0.1
+     ],
+     "z0_ohm": [
+      60.881591058489434
+     ],
+     "over_ground_mm": 0.9481325040989408,
+     "over_ground_or_ddr_supply_mm": 0.9481325040989408,
+     "track_area_mm2": 0.16833838735526496,
+     "exposed_area_mm2": 0.06537163257187906
+    }
+   }
+  },
+  "WL_SDIO_D0": {
+   "all_trace_mm": 17.460004965268,
+   "mm_with_spans": 20.466804965267997,
+   "estimated_ps": 121.82177826275154,
+   "vias": 2,
+   "segments": 16,
+   "geometry": {
+    "B.Cu": {
+     "reference": [
+      "In4.Cu"
+     ],
+     "mm": 15.695265002182111,
+     "width_mm": [
+      0.1
+     ],
+     "z0_ohm": [
+      60.881591058489434
+     ],
+     "over_ground_mm": 0.0,
+     "over_ground_or_ddr_supply_mm": 0.0,
+     "track_area_mm2": 1.5768105442076954,
+     "exposed_area_mm2": 1.5768105442076947
+    },
+    "F.Cu": {
+     "reference": [
+      "In1.Cu"
+     ],
+     "mm": 1.7647399630858882,
+     "width_mm": [
+      0.1
+     ],
+     "z0_ohm": [
+      60.881591058489434
+     ],
+     "over_ground_mm": 1.1613043708200148,
+     "over_ground_or_ddr_supply_mm": 1.1613043708200148,
+     "track_area_mm2": 0.1915063565626217,
+     "exposed_area_mm2": 0.06747536756113187
+    }
+   }
+  },
+  "WL_SDIO_D1": {
+   "all_trace_mm": 15.935549786969567,
+   "mm_with_spans": 17.438949786969566,
+   "estimated_ps": 102.40951111273738,
+   "vias": 1,
+   "segments": 10,
+   "geometry": {
+    "B.Cu": {
+     "reference": [
+      "In4.Cu"
+     ],
+     "mm": 0.8908204178980359,
+     "width_mm": [
+      0.1
+     ],
+     "z0_ohm": [
+      60.881591058489434
+     ],
+     "over_ground_mm": 0.0,
+     "over_ground_or_ddr_supply_mm": 0.0,
+     "track_area_mm2": 0.09686805051352226,
+     "exposed_area_mm2": 0.09686805051352222
+    },
+    "F.Cu": {
+     "reference": [
+      "In1.Cu"
+     ],
+     "mm": 15.044729369071531,
+     "width_mm": [
+      0.1
+     ],
+     "z0_ohm": [
+      60.881591058489434
+     ],
+     "over_ground_mm": 14.42169102614898,
+     "over_ground_or_ddr_supply_mm": 14.42169102614898,
+     "track_area_mm2": 1.5114424759241967,
+     "exposed_area_mm2": 0.06163926727403189
+    }
+   }
+  },
+  "WL_SDIO_D3": {
+   "all_trace_mm": 18.24752833536779,
+   "mm_with_spans": 19.75092833536779,
+   "estimated_ps": 115.72479720506043,
+   "vias": 1,
+   "segments": 17,
+   "geometry": {
+    "B.Cu": {
+     "reference": [
+      "In4.Cu"
+     ],
+     "mm": 2.0473216582549916,
+     "width_mm": [
+      0.1
+     ],
+     "z0_ohm": [
+      60.881591058489434
+     ],
+     "over_ground_mm": 0.0,
+     "over_ground_or_ddr_supply_mm": 0.0,
+     "track_area_mm2": 0.2118124298478875,
+     "exposed_area_mm2": 0.2118124298478874
+    },
+    "F.Cu": {
+     "reference": [
+      "In1.Cu"
+     ],
+     "mm": 16.200206677112796,
+     "width_mm": [
+      0.1
+     ],
+     "z0_ohm": [
+      60.881591058489434
+     ],
+     "over_ground_mm": 15.880887103898019,
+     "over_ground_or_ddr_supply_mm": 15.880887103898019,
+     "track_area_mm2": 1.6347208529493715,
+     "exposed_area_mm2": 0.03553709267795676
+    }
+   }
+  },
+  "WL_WAKE_AP": {
+   "all_trace_mm": 15.351441936185532,
+   "mm_with_spans": 15.351441936185532,
+   "estimated_ps": 88.41294892273696,
+   "vias": 0,
+   "segments": 10,
+   "geometry": {
+    "F.Cu": {
+     "reference": [
+      "In1.Cu"
+     ],
+     "mm": 15.35144193618553,
+     "width_mm": [
+      0.1
+     ],
+     "z0_ohm": [
+      60.881591058489434
+     ],
+     "over_ground_mm": 15.35144193618553,
+     "over_ground_or_ddr_supply_mm": 15.35144193618553,
+     "track_area_mm2": 1.5424873023211,
+     "exposed_area_mm2": 0.0
+    }
+   }
+  }
+ },
+ "width_distribution": {
+  "100_to_under_130um": 3192,
+  "130um_plus": 1087,
+  "90_to_under_100um": 792
+ }
+}
