@@ -31,6 +31,7 @@ ROUTES = [
     ("U1.B3", "UW1.41", 8.), ("U1.B3", "R5.2", 7.), ("UW1.41", "R5.2", 3.),
     ("U1.B5", "UW1.19", 15.), ("U1.A2", "UW1.12", 24.), ("U1.B10", "UW1.26", 23.),
     ("U1.B14", "DP40.24", 23.), ("U1.A12", "DP40.26", 23.),
+    ("U1.B4", "UW1.42", 8.), ("U1.B8", "UW1.7", 16.), ("U1.B5", "RW3.2", 17.),
     # Clamp segments on the flex connector. Full SoC paths remain
     # separate gates even when these local segments pass.
     ("J1.3", "ED15.1", 8.5), ("J1.4", "ED15.2", 8.5),
