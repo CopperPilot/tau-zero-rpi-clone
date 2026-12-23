@@ -472,3 +472,7 @@ f09cfa74 reaches all 11 pads from U2.15. 141 opens, 85 warnings, zero ERC findin
 ### 23 Dec 2026 · [Two USB-C routes and ST clamp checks](usb-v315/README.md)
 
 9d72caad reduces opens from 98 to 90 with no new errors, warnings, parity issues or pad splits. USB0/1 pass both contact orientations. USB2/3 and full channel evidence remain open. JLCDFM rose from 728/775 to 731/783 danger/warning findings. Nominal fitted parts for five are estimated at $216.77. Fabrication stays on hold.
+
+### 23 Dec 2026 · [USB-C shunt routing and mask review](cc-v317/README.md)
+
+All four CC signal and return paths pass the local budgets. The full configuration routing fell from 119.45 to 42.60 mm. JLCDFM moved from 731/783 to 720/792 dangers/warnings. No splits or new rule errors. Still 90 opens. Next close RTCLDO, ILIM and CU7 and rerun the power and clearance checks. Fabrication remains on hold.

@@ -10,6 +10,7 @@ from rea_hardware import sexpr, smd_spacing
 from rea_hardware.gates import GateResult, lands, pin_table
 
 ROOT = Path(__file__).resolve().parents[2]
+SHUNTS = ("ED2", "ED3", "ED4", "ED13", "ED14")
 STEM = "tau-zero-rpi-clone"
 
 
@@ -17,8 +18,9 @@ def audit(root=ROOT, tables=ROOT / "rea/parts-6l.json"):
     register = json.loads(tables.read_text())
     specs = {ref: pin_table.Table.model_validate(row) for ref, row in register["pin_tables"].items()}
     drawings = {name: lands.Drawing.model_validate(row) for name, row in register["land_patterns"].items()}
-    if {ref: len(t.pins) for ref, t in specs.items()} != {"UD1": 96, "UW1": 47, "ED11": 6, "ED12": 6}:
-        raise ValueError("Require Samsung, AMPAK and both six-pin ST protectors")
+    expected = {"UD1": 96, "UW1": 47, "ED11": 6, "ED12": 6, **dict.fromkeys(SHUNTS, 2)}
+    if {ref: len(t.pins) for ref, t in specs.items()} != expected:
+        raise ValueError("Require Samsung, AMPAK, both ST and five Nexperia protectors")
     registered = {ref: (code, set(d.lands)) for d in drawings.values() for ref, code in d.parts.items()}
     if registered != {ref: (s.lcsc, set(s.pins)) for ref, s in specs.items()}:
         raise ValueError("Reference drawings must cover the same parts and pins")
@@ -33,6 +35,9 @@ def audit(root=ROOT, tables=ROOT / "rea/parts-6l.json"):
     # The screen takes the union with the actual six leads and lands.
     sizes = {"UW1": (12, 12), "ED11": (1.30, 1.70), "ED12": (1.30, 1.70)}
     classes = {"UW1": "QFN", "ED11": "SOT", "ED12": "SOT"}
+    # Nexperia SOD882. A custom name must never remove these devices from spacing checks.
+    sizes.update(dict.fromkeys(SHUNTS, (1.0, .6)))
+    classes.update(dict.fromkeys(SHUNTS, "0402"))
     result.metrics["spacing_screen"] = smd_spacing.screen(
         project.with_suffix(".kicad_pcb"), sizes=sizes, classes=classes)
     for ref in classes:
