@@ -1,0 +1,32 @@
+"""Both ends of the card data nets and their two-plane return must be present."""
+import json
+from pathlib import Path
+
+import pytest
+
+from rescope.sd_protection import measure
+
+ROOT = Path(__file__).resolve().parents[1]
+BOARD = ROOT / "hardware/tau-zero-rpi-clone.kicad_pcb"
+
+
+def test_sd_protection_leads_and_return():
+    result = measure(BOARD)
+    assert result.status == "PASS", result.findings
+    cfg = result.metrics["profile"]
+    assert cfg["ground_net"] == "GND" and set(cfg["planes"]) == {"In1.Cu", "In3.Cu"}
+    assert cfg["max_contact_transitions"] == 1
+    assert cfg["max_contact_mm"] <= 8 and cfg["max_return_mm"] <= .25
+    for row in result.metrics["clamps"].values():
+        assert row["return_mm"] == 0
+        assert len(row["contact_transitions"]) == 1
+        assert row["load_mm"] > row["contact_mm"]
+
+
+def test_sd_protection_requires_exact_assignment(tmp_path):
+    cfg = json.loads((ROOT / "rea/clamps-sd-6l.json").read_text())
+    cfg["branches"]["SDC0_D1"]["load"] = "U1.J3"
+    (tmp_path / "rea").mkdir()
+    (tmp_path / "rea/clamps-sd-6l.json").write_text(json.dumps(cfg))
+    with pytest.raises(ValueError):
+        measure(BOARD, tmp_path)
