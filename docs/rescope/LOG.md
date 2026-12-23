@@ -696,3 +696,12 @@ and reduces the estimate outside 45–55 Ω by 15.760 mm. The
 narrower escapes still need review. The next target is Bluetooth
 CTS with continuous CPU copper and a 23 mm SPI chip-select limit.
 Keep fabrication on hold with 33 opens.
+
+## 24 Dec 2026 · Bluetooth CTS
+
+[39f962d2](cts-v369/README.md) joins U1.C4 and R6.2 to UW1.44.
+32 opens remain. The first joined route exceeded the existing SPI
+chip select limit by 0.123 mm. The accepted route clears it by 0.050 mm.
+JLCDFM reports 596 dangers and 882 warnings, up two warnings. Preserve
+the system rail in the next experiments. Check the long SD clock detour
+and use the space it occupies to escape the GPIO group. Fabrication hold.
