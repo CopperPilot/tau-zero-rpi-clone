@@ -1,0 +1,77 @@
+{
+ "sha256": "f48a0a44c9548c735697cbd9a84c4901f5f618f1a86ed0b3da892f92152ecbbf",
+ "previous": "002e3d2f3a5d43d19c58e971ed8f37d15c57a6741ffc0b15d561e832b82cdb36",
+ "kicad": "10.0.4",
+ "erc": 0,
+ "saved": {
+  "errors": 0,
+  "warnings": 0,
+  "types": {},
+  "opens": 41,
+  "parity": 0
+ },
+ "refill": {
+  "errors": 0,
+  "warnings": 0,
+  "types": {},
+  "opens": 41,
+  "parity": 0
+ },
+ "assigned_pads": 1064,
+ "pad_groups": 346,
+ "refill_stable": true,
+ "changes": {
+  "saved": {
+   "groups_before": 350,
+   "groups_after": 346,
+   "net_changes": [
+    {
+     "net": "BT_UART_RTS_N",
+     "before": 3,
+     "after": 1,
+     "pad_state": "complete"
+    },
+    {
+     "net": "USB3_DM",
+     "before": 3,
+     "after": 2,
+     "pad_state": "partial"
+    },
+    {
+     "net": "USB3_DP",
+     "before": 3,
+     "after": 2,
+     "pad_state": "partial"
+    }
+   ],
+   "splits": []
+  },
+  "refill": {
+   "groups_before": 350,
+   "groups_after": 346,
+   "net_changes": [
+    {
+     "net": "BT_UART_RTS_N",
+     "before": 3,
+     "after": 1,
+     "pad_state": "complete"
+    },
+    {
+     "net": "USB3_DM",
+     "before": 3,
+     "after": 2,
+     "pad_state": "partial"
+    },
+    {
+     "net": "USB3_DP",
+     "before": 3,
+     "after": 2,
+     "pad_state": "partial"
+    }
+   ],
+   "splits": []
+  }
+ },
+ "consistent": true,
+ "kicad_clean": false
+}

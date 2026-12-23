@@ -1,0 +1,467 @@
+{
+  "added": {
+    "+3V3": {
+      "mm": 0.641032,
+      "tracks": 2,
+      "vias": 0,
+      "widths": [
+        0.15
+      ],
+      "layers": [
+        "B.Cu"
+      ]
+    },
+    "+5V": {
+      "mm": 5.700904,
+      "tracks": 3,
+      "vias": 0,
+      "widths": [
+        0.4
+      ],
+      "layers": [
+        "In4.Cu"
+      ]
+    },
+    "BT_PCM_CLK": {
+      "mm": 8.340996,
+      "tracks": 9,
+      "vias": 0,
+      "widths": [
+        0.11
+      ],
+      "layers": [
+        "F.Cu",
+        "In2.Cu"
+      ]
+    },
+    "BT_UART_RTS_N": {
+      "mm": 6.431877,
+      "tracks": 11,
+      "vias": 2,
+      "widths": [
+        0.1,
+        0.125
+      ],
+      "layers": [
+        "B.Cu",
+        "F.Cu",
+        "In2.Cu"
+      ]
+    },
+    "BT_UART_TX": {
+      "mm": 6.47814,
+      "tracks": 9,
+      "vias": 2,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "F.Cu",
+        "In2.Cu"
+      ]
+    },
+    "BT_WAKE_AP": {
+      "mm": 3.660036,
+      "tracks": 4,
+      "vias": 0,
+      "widths": [
+        0.13
+      ],
+      "layers": [
+        "F.Cu"
+      ]
+    },
+    "LINEOUTL": {
+      "mm": 12.861826,
+      "tracks": 6,
+      "vias": 1,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "B.Cu",
+        "In2.Cu"
+      ]
+    },
+    "Net-(U1B-PG0)": {
+      "mm": 1.029413,
+      "tracks": 4,
+      "vias": 1,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "B.Cu",
+        "F.Cu"
+      ]
+    },
+    "PWRON": {
+      "mm": 4.773308,
+      "tracks": 6,
+      "vias": 1,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "B.Cu",
+        "F.Cu"
+      ]
+    },
+    "SPI1_CS0_N": {
+      "mm": 9.697765,
+      "tracks": 5,
+      "vias": 0,
+      "widths": [
+        0.11
+      ],
+      "layers": [
+        "In2.Cu"
+      ]
+    },
+    "SPI1_CS1_N": {
+      "mm": 10.424897,
+      "tracks": 5,
+      "vias": 0,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "In2.Cu"
+      ]
+    },
+    "USB3_DM": {
+      "mm": 6.519178,
+      "tracks": 8,
+      "vias": 1,
+      "widths": [
+        0.125,
+        0.16
+      ],
+      "layers": [
+        "B.Cu",
+        "F.Cu"
+      ]
+    },
+    "USB3_DP": {
+      "mm": 6.651099,
+      "tracks": 8,
+      "vias": 1,
+      "widths": [
+        0.125,
+        0.16
+      ],
+      "layers": [
+        "B.Cu",
+        "F.Cu"
+      ]
+    },
+    "WL_REG_ON": {
+      "mm": 3.747792,
+      "tracks": 3,
+      "vias": 0,
+      "widths": [
+        0.13
+      ],
+      "layers": [
+        "In2.Cu"
+      ]
+    },
+    "WL_SDIO_CLK": {
+      "mm": 13.058248,
+      "tracks": 5,
+      "vias": 1,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "B.Cu",
+        "F.Cu"
+      ]
+    },
+    "WL_SDIO_CMD": {
+      "mm": 6.058845,
+      "tracks": 8,
+      "vias": 0,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "B.Cu"
+      ]
+    },
+    "WL_SDIO_D0": {
+      "mm": 5.301794,
+      "tracks": 5,
+      "vias": 1,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "B.Cu",
+        "F.Cu"
+      ]
+    },
+    "WL_SDIO_D1": {
+      "mm": 4.921121,
+      "tracks": 3,
+      "vias": 0,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "F.Cu"
+      ]
+    },
+    "WL_SDIO_D3": {
+      "mm": 11.838183,
+      "tracks": 6,
+      "vias": 0,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "F.Cu"
+      ]
+    },
+    "WL_WAKE_AP": {
+      "mm": 4.239432,
+      "tracks": 5,
+      "vias": 0,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "F.Cu"
+      ]
+    }
+  },
+  "removed": {
+    "+3V3": {
+      "mm": 0.728553,
+      "tracks": 2,
+      "vias": 0,
+      "widths": [
+        0.15
+      ],
+      "layers": [
+        "B.Cu"
+      ]
+    },
+    "+5V": {
+      "mm": 5.367006,
+      "tracks": 3,
+      "vias": 0,
+      "widths": [
+        0.4
+      ],
+      "layers": [
+        "In4.Cu"
+      ]
+    },
+    "BT_PCM_CLK": {
+      "mm": 7.502691,
+      "tracks": 7,
+      "vias": 0,
+      "widths": [
+        0.11
+      ],
+      "layers": [
+        "F.Cu",
+        "In2.Cu"
+      ]
+    },
+    "BT_WAKE_AP": {
+      "mm": 3.349569,
+      "tracks": 4,
+      "vias": 0,
+      "widths": [
+        0.13
+      ],
+      "layers": [
+        "F.Cu"
+      ]
+    },
+    "GND": {
+      "mm": 0.459619,
+      "tracks": 1,
+      "vias": 1,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "F.Cu"
+      ]
+    },
+    "LINEOUTL": {
+      "mm": 12.414404,
+      "tracks": 5,
+      "vias": 1,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "B.Cu",
+        "In2.Cu"
+      ]
+    },
+    "PWRON": {
+      "mm": 2.873949,
+      "tracks": 5,
+      "vias": 1,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "B.Cu",
+        "F.Cu"
+      ]
+    },
+    "SPI1_CS0_N": {
+      "mm": 9.095153,
+      "tracks": 2,
+      "vias": 0,
+      "widths": [
+        0.11
+      ],
+      "layers": [
+        "In2.Cu"
+      ]
+    },
+    "SPI1_CS1_N": {
+      "mm": 9.808796,
+      "tracks": 2,
+      "vias": 0,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "In2.Cu"
+      ]
+    },
+    "WL_REG_ON": {
+      "mm": 3.747792,
+      "tracks": 3,
+      "vias": 0,
+      "widths": [
+        0.13
+      ],
+      "layers": [
+        "In2.Cu"
+      ]
+    },
+    "WL_SDIO_CLK": {
+      "mm": 18.032179,
+      "tracks": 13,
+      "vias": 2,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "F.Cu",
+        "In2.Cu"
+      ]
+    },
+    "WL_SDIO_CMD": {
+      "mm": 5.110856,
+      "tracks": 3,
+      "vias": 0,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "B.Cu"
+      ]
+    },
+    "WL_SDIO_D0": {
+      "mm": 5.205227,
+      "tracks": 3,
+      "vias": 1,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "B.Cu",
+        "F.Cu"
+      ]
+    },
+    "WL_SDIO_D1": {
+      "mm": 4.921121,
+      "tracks": 4,
+      "vias": 0,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "F.Cu"
+      ]
+    },
+    "WL_SDIO_D3": {
+      "mm": 12.285534,
+      "tracks": 4,
+      "vias": 0,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "F.Cu"
+      ]
+    },
+    "WL_WAKE_AP": {
+      "mm": 5.052209,
+      "tracks": 6,
+      "vias": 0,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "F.Cu"
+      ]
+    }
+  },
+  "placements": {
+    "R33": [
+      {
+        "Designator": "R33",
+        "Mid X": "138.1100mm",
+        "Mid Y": "-112.5230mm",
+        "Layer": "Top",
+        "Rotation": "0.0"
+      },
+      {
+        "Designator": "R33",
+        "Mid X": "137.1500mm",
+        "Mid Y": "-107.6600mm",
+        "Layer": "Bottom",
+        "Rotation": "0.0"
+      }
+    ],
+    "R5": [
+      {
+        "Designator": "R5",
+        "Mid X": "135.6400mm",
+        "Mid Y": "-105.7500mm",
+        "Layer": "Bottom",
+        "Rotation": "0.0"
+      },
+      {
+        "Designator": "R5",
+        "Mid X": "135.5260mm",
+        "Mid Y": "-105.9430mm",
+        "Layer": "Bottom",
+        "Rotation": "0.0"
+      }
+    ]
+  },
+  "hashes": {
+    "before": {
+      "tau-zero-rpi-clone-bom.csv": "9be8d3077b3f9c1fc502f6f9a51e40a0e37a9cc051a1c614b9021e392fc196ec",
+      "tau-zero-rpi-clone-cpl.csv": "fc32c982586f613d18c7878f248e37e6fe599ebd37b5490c54eec3460120a35b",
+      "tau-zero-rpi-clone-gerbers.zip": "f304995b137902b3c0e44938e7547eaa3c4cc2ca39074e2604614f1e2f43c1e9"
+    },
+    "after": {
+      "tau-zero-rpi-clone-bom.csv": "9be8d3077b3f9c1fc502f6f9a51e40a0e37a9cc051a1c614b9021e392fc196ec",
+      "tau-zero-rpi-clone-cpl.csv": "eab55525e1a0ef9d95ec402bdbdcda041791fe23a38796e47bb34d71d9ced681",
+      "tau-zero-rpi-clone-gerbers.zip": "b6103abc169f829c43e63e25cdb22923e7ad955d09e38f921a199bc2aab98f55"
+    }
+  }
+}

@@ -1,0 +1,110 @@
+[
+ {
+  "label": "Tau6L-2914f468-DFM-ONLY",
+  "sha256": "002e3d2f3a5d43d19c58e971ed8f37d15c57a6741ffc0b15d561e832b82cdb36",
+  "saved": {
+   "errors": 0,
+   "warnings": 0,
+   "types": {},
+   "opens": 45,
+   "parity": 0
+  },
+  "refill": {
+   "errors": 0,
+   "warnings": 0,
+   "types": {},
+   "opens": 45,
+   "parity": 0
+  },
+  "online": {
+   "state": "findings",
+   "analyzed": 33,
+   "danger": 657,
+   "warning": 788,
+   "checks": 33,
+   "unanalyzed": 0
+  },
+  "via_count": 670
+ },
+ {
+  "label": "Tau6L-93096a7c-DFM-ONLY",
+  "sha256": "f48a0a44c9548c735697cbd9a84c4901f5f618f1a86ed0b3da892f92152ecbbf",
+  "saved": {
+   "errors": 0,
+   "warnings": 0,
+   "types": {},
+   "opens": 41,
+   "parity": 0
+  },
+  "refill": {
+   "errors": 0,
+   "warnings": 0,
+   "types": {},
+   "opens": 41,
+   "parity": 0
+  },
+  "online": {
+   "state": "findings",
+   "analyzed": 33,
+   "danger": 660,
+   "warning": 789,
+   "checks": 33,
+   "unanalyzed": 0
+  },
+  "via_count": 674
+ },
+ {
+  "label": "Tau6L-f79a0193-DFM-ONLY",
+  "sha256": "ec2ba5a93f916265ae4498cbf13ce1b99fdd96286bbd28d710afb6d60fe3cf3c",
+  "saved": {
+   "errors": 0,
+   "warnings": 0,
+   "types": {},
+   "opens": 40,
+   "parity": 0
+  },
+  "refill": {
+   "errors": 0,
+   "warnings": 0,
+   "types": {},
+   "opens": 40,
+   "parity": 0
+  },
+  "online": {
+   "state": "findings",
+   "analyzed": 33,
+   "danger": 658,
+   "warning": 792,
+   "checks": 33,
+   "unanalyzed": 0
+  },
+  "via_count": 676
+ },
+ {
+  "label": "Tau6L-18257d36-DFM-ONLY",
+  "sha256": "181b2542acbeeed08695f15f08d917d41084e587d3ae9157a3ab02439c32e927",
+  "saved": {
+   "errors": 0,
+   "warnings": 0,
+   "types": {},
+   "opens": 39,
+   "parity": 0
+  },
+  "refill": {
+   "errors": 0,
+   "warnings": 0,
+   "types": {},
+   "opens": 39,
+   "parity": 0
+  },
+  "online": {
+   "state": "findings",
+   "analyzed": 33,
+   "danger": 652,
+   "warning": 791,
+   "checks": 33,
+   "unanalyzed": 0
+  },
+  "via_count": 675
+ }
+]

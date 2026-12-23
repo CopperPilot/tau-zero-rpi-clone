@@ -604,3 +604,12 @@ independent retail inventory requirement. No component substitutions.
 U2.11 remains isolated. Moving R4 away from the indicator via first violated the
 header clearance. The revised move clears both locations. Five JLCDFM runs
 end at 657 dangers and 788 warnings, down four and one. Fabrication hold.
+
+## 23 Dec · [USB protection and the radio escape](usb-v352/README.md)
+
+18257d36 has 39 opens, down from 45. Both KiCad passes retain zero
+other errors, warnings or parity findings. ERC is clean. The four
+factory uploads ended at 652 dangers and 791 warnings. The fresh
+export and all 40 six-layer tests pass. Keep the fabrication hold.
+Next work targets SDIO D2, Bluetooth RX and CTS, the rear command/data
+gap and the remaining two front pad-spacing locations.
