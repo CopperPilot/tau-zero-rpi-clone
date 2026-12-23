@@ -1,0 +1,262 @@
+{
+  "added": {
+    "/Allwinner H616 SoC Core, 24MHz Clock & SPI0 NOR Boot Flash/SPI0_CS0_N": {
+      "mm": 31.152008,
+      "tracks": 17,
+      "vias": 3,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "B.Cu",
+        "F.Cu",
+        "In2.Cu"
+      ]
+    },
+    "BT_PCM_DIN": {
+      "mm": 15.583288,
+      "tracks": 11,
+      "vias": 4,
+      "widths": [
+        0.105,
+        0.11,
+        0.135
+      ],
+      "layers": [
+        "B.Cu",
+        "F.Cu",
+        "In4.Cu"
+      ]
+    },
+    "GPIO_PH4": {
+      "mm": 26.19612,
+      "tracks": 21,
+      "vias": 1,
+      "widths": [
+        0.1,
+        0.105
+      ],
+      "layers": [
+        "F.Cu",
+        "In2.Cu"
+      ]
+    },
+    "HCEC": {
+      "mm": 19.228911,
+      "tracks": 20,
+      "vias": 5,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "B.Cu",
+        "F.Cu",
+        "In2.Cu",
+        "In4.Cu"
+      ]
+    },
+    "I2C0_SDA_PI6": {
+      "mm": 13.128124,
+      "tracks": 15,
+      "vias": 2,
+      "widths": [
+        0.105,
+        0.11
+      ],
+      "layers": [
+        "F.Cu",
+        "In2.Cu"
+      ]
+    },
+    "I2C2_SCL_PI9": {
+      "mm": 13.186181,
+      "tracks": 10,
+      "vias": 2,
+      "widths": [
+        0.13
+      ],
+      "layers": [
+        "B.Cu",
+        "F.Cu",
+        "In2.Cu"
+      ]
+    },
+    "Net-(DP40-Pin_8)": {
+      "mm": 48.66805,
+      "tracks": 21,
+      "vias": 2,
+      "widths": [
+        0.105,
+        0.11
+      ],
+      "layers": [
+        "B.Cu",
+        "F.Cu",
+        "In2.Cu"
+      ]
+    },
+    "Net-(U1C-FEL)": {
+      "mm": 1.378858,
+      "tracks": 1,
+      "vias": 0,
+      "widths": [
+        0.11
+      ],
+      "layers": [
+        "B.Cu"
+      ]
+    },
+    "PWM3_PI13": {
+      "mm": 33.216526,
+      "tracks": 19,
+      "vias": 5,
+      "widths": [
+        0.11
+      ],
+      "layers": [
+        "B.Cu",
+        "F.Cu",
+        "In2.Cu"
+      ]
+    },
+    "SPI1_CS0_N": {
+      "mm": 19.898023,
+      "tracks": 15,
+      "vias": 1,
+      "widths": [
+        0.11
+      ],
+      "layers": [
+        "F.Cu",
+        "In2.Cu"
+      ]
+    },
+    "SPI1_MOSI": {
+      "mm": 22.216307,
+      "tracks": 18,
+      "vias": 2,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "B.Cu",
+        "F.Cu",
+        "In2.Cu"
+      ]
+    },
+    "UART0_TX_PH0": {
+      "mm": 22.113708,
+      "tracks": 24,
+      "vias": 4,
+      "widths": [
+        0.11
+      ],
+      "layers": [
+        "B.Cu",
+        "F.Cu",
+        "In2.Cu"
+      ]
+    },
+    "WL_SDIO_D3": {
+      "mm": 14.848707,
+      "tracks": 6,
+      "vias": 0,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "F.Cu"
+      ]
+    }
+  },
+  "removed": {
+    "/Allwinner H616 SoC Core, 24MHz Clock & SPI0 NOR Boot Flash/SPI0_CS0_N": {
+      "mm": 32.294003,
+      "tracks": 27,
+      "vias": 3,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "B.Cu",
+        "F.Cu",
+        "In2.Cu"
+      ]
+    },
+    "BT_PCM_DIN": {
+      "mm": 17.468781,
+      "tracks": 15,
+      "vias": 4,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "B.Cu",
+        "F.Cu"
+      ]
+    },
+    "GPIO_PH4": {
+      "mm": 26.453813,
+      "tracks": 17,
+      "vias": 2,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "B.Cu",
+        "F.Cu",
+        "In2.Cu"
+      ]
+    },
+    "I2C2_SCL_PI9": {
+      "mm": 14.073216,
+      "tracks": 14,
+      "vias": 2,
+      "widths": [
+        0.13
+      ],
+      "layers": [
+        "B.Cu",
+        "F.Cu",
+        "In2.Cu"
+      ]
+    },
+    "SPI1_CS0_N": {
+      "mm": 21.371576,
+      "tracks": 14,
+      "vias": 1,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "F.Cu",
+        "In2.Cu"
+      ]
+    },
+    "SPI1_MOSI": {
+      "mm": 23.113139,
+      "tracks": 11,
+      "vias": 2,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "F.Cu",
+        "In2.Cu"
+      ]
+    }
+  },
+  "placements": {},
+  "hashes": {
+    "before": {
+      "tau-zero-rpi-clone-bom.csv": "9be8d3077b3f9c1fc502f6f9a51e40a0e37a9cc051a1c614b9021e392fc196ec",
+      "tau-zero-rpi-clone-cpl.csv": "2db5926878a027c0a690ccab765e1cb5984a4cf11d3dcb9beb0ca1a15bef2883",
+      "tau-zero-rpi-clone-gerbers.zip": "f39742830c008ef122d6b1d1ba1db023b0c6d044880ba8882954ee40e9e4a44f"
+    },
+    "after": {
+      "tau-zero-rpi-clone-bom.csv": "9be8d3077b3f9c1fc502f6f9a51e40a0e37a9cc051a1c614b9021e392fc196ec",
+      "tau-zero-rpi-clone-cpl.csv": "2db5926878a027c0a690ccab765e1cb5984a4cf11d3dcb9beb0ca1a15bef2883",
+      "tau-zero-rpi-clone-gerbers.zip": "d07989ff74ce151f5eaead8d25f241b712c25cc97d248be1464e8d2c8d93150e"
+    }
+  }
+}

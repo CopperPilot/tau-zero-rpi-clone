@@ -1,0 +1,125 @@
+{
+  "sha256": "0da3a287fba85a8573b1af02538c4b365b10a930da6a309085488f75f38f2b7f",
+  "previous": "da8f46087613901c68dd5527865e86d67ea196e7ebc94be3d129e22b1f89907a",
+  "kicad": "10.0.4",
+  "erc": 0,
+  "saved": {
+    "errors": 0,
+    "warnings": 0,
+    "types": {},
+    "opens": 57,
+    "parity": 0
+  },
+  "refill": {
+    "errors": 0,
+    "warnings": 0,
+    "types": {},
+    "opens": 57,
+    "parity": 0
+  },
+  "assigned_pads": 1064,
+  "pad_groups": 362,
+  "refill_stable": true,
+  "changes": {
+    "saved": {
+      "groups_before": 369,
+      "groups_after": 362,
+      "net_changes": [
+        {
+          "net": "HCEC",
+          "before": 2,
+          "after": 1,
+          "pad_state": "complete"
+        },
+        {
+          "net": "I2C0_SDA_PI6",
+          "before": 2,
+          "after": 1,
+          "pad_state": "complete"
+        },
+        {
+          "net": "Net-(DP40-Pin_8)",
+          "before": 2,
+          "after": 1,
+          "pad_state": "complete"
+        },
+        {
+          "net": "Net-(U1C-FEL)",
+          "before": 3,
+          "after": 2,
+          "pad_state": "partial"
+        },
+        {
+          "net": "PWM3_PI13",
+          "before": 2,
+          "after": 1,
+          "pad_state": "complete"
+        },
+        {
+          "net": "UART0_TX_PH0",
+          "before": 2,
+          "after": 1,
+          "pad_state": "complete"
+        },
+        {
+          "net": "WL_SDIO_D3",
+          "before": 2,
+          "after": 1,
+          "pad_state": "complete"
+        }
+      ],
+      "splits": []
+    },
+    "refill": {
+      "groups_before": 369,
+      "groups_after": 362,
+      "net_changes": [
+        {
+          "net": "HCEC",
+          "before": 2,
+          "after": 1,
+          "pad_state": "complete"
+        },
+        {
+          "net": "I2C0_SDA_PI6",
+          "before": 2,
+          "after": 1,
+          "pad_state": "complete"
+        },
+        {
+          "net": "Net-(DP40-Pin_8)",
+          "before": 2,
+          "after": 1,
+          "pad_state": "complete"
+        },
+        {
+          "net": "Net-(U1C-FEL)",
+          "before": 3,
+          "after": 2,
+          "pad_state": "partial"
+        },
+        {
+          "net": "PWM3_PI13",
+          "before": 2,
+          "after": 1,
+          "pad_state": "complete"
+        },
+        {
+          "net": "UART0_TX_PH0",
+          "before": 2,
+          "after": 1,
+          "pad_state": "complete"
+        },
+        {
+          "net": "WL_SDIO_D3",
+          "before": 2,
+          "after": 1,
+          "pad_state": "complete"
+        }
+      ],
+      "splits": []
+    }
+  },
+  "consistent": true,
+  "kicad_clean": false
+}

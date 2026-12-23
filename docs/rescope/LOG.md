@@ -552,3 +552,10 @@ the hold, 64 opens, 27 assembly-spacing reviews and the unchanged BOM cost.
 CopperPilot verified zero via-to-pad dangers and two pad-spacing dangers
 at ANT1. Overall dangers dropped from 647 to 639 and warnings rose
 from 782 to 789. Keep the hold. 64 opens remain.
+
+## 23 Dec · [Signal closures and SPI return](routes-v340/README.md)
+
+bca604f4 takes 64 opens to 57 with six new complete nets and a partial
+FEL branch. The protected RF margin and I²C2 geometry pass. Both KiCad
+states have zero other violations. JLCDFM moved from 639/789 to 668/798
+dangers/warnings. Keep this as a routing checkpoint on the draft branch.

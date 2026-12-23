@@ -20,6 +20,9 @@ CONTACTS = {
     "TF1.9": ["U1.K2", "ED10.4", "RC3.2"],
     "U1.C18": ["U2.6"],
     "U1.D2": ["U61.2"],
+    "U1.B7": ["RW5.2"],
+    "U1.D5": ["DP40.28"],
+    "U1.B12": ["DP40.19"],
     "U1.A16": ["RS1.1", "CS3.1"],
 }
 # Branch-length budgets in mm for regression screening on this layout.
@@ -33,6 +36,14 @@ ROUTES = [
     ("U1.K3", "TF1.3", 29.), ("U1.K1", "RS4.2", 11.5),
     ("TF1.9", "CC2.1", 6.5),
     ("U2.14", "J1.18", 27.), ("U2.14", "ED17.1", 16.),
+    # New links use the next whole millimetre above measured pin-to-pin
+    # length, including via spans and the path up to the front header face.
+    # Require the two UART nets on opposite sides of R8 separately.
+    # RS9 to TP1 alone does not prove connection to U1.B17.
+    ("U1.D16", "R8.2", 26.), ("R8.1", "DP40.8", 52.),
+    ("U1.B7", "UW1.15", 16.), ("U1.H5", "DP40.22", 16.),
+    ("U1.G17", "RH6.1", 23.), ("U1.E5", "DP40.7", 39.),
+    ("RS9.2", "TP1.1", 2.),
     ("U2.14", "CP13.1", 19.), ("U2.14", "CP14.1", 21.5),
 ]
 
@@ -49,8 +60,11 @@ def inspect(path=BOARD):
         pairs.append((start, end))
         result = lengths[f"{start}-{end}"] = {"max_mm": limit}
         try:
+            face = "F.Cu" if end.startswith("DP40.") else None
+            if face:
+                result["header_face"] = face
             link = local_power.Link(pads=(start, end), net=pins[start], max_mm=limit,
-                                    basis="Six-layer control path regression")
+                                    basis="Six-layer control path regression", header_face=face)
             measured = local_power.length(board, copper, link)
         except (KeyError, ValueError) as exc:
             result.update(error=str(exc), passed=False)
