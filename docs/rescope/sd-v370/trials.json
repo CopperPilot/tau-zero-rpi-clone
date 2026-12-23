@@ -1,0 +1,86 @@
+[
+ {
+  "board_sha256": "28b0ae77c7f600f8a1d20a1b6d9fad0e070f720dbce1237b9ff25d7ff49b0577",
+  "name": "la3700",
+  "selected": true,
+  "opens": 32,
+  "drc": {},
+  "resistor_center": [
+   142.53,
+   112.375
+  ],
+  "clock_mm": 34.77167297018062,
+  "source_mm": 3.2847305401918723,
+  "source_ps": 20.98596363351686
+ },
+ {
+  "board_sha256": "6f46fb76fe092e5ae799ffbe508a5c7ad59df9bb17768d77ebaf20ac6dd23429",
+  "name": "la3701",
+  "selected": false,
+  "opens": 32,
+  "drc": {},
+  "resistor_center": [
+   142.491,
+   112.22200000000001
+  ],
+  "clock_mm": 34.737201974156235,
+  "source_mm": 3.1478848691244075,
+  "source_ps": 20.18662143806283
+ },
+ {
+  "board_sha256": "c9b60bf21cdf7d5242f0942253c5391c5e3b82fac10ec0bfde7688868fbe8136",
+  "name": "la3702",
+  "selected": false,
+  "opens": 32,
+  "drc": {},
+  "resistor_center": [
+   142.348,
+   112.143
+  ],
+  "clock_mm": 34.893157385003065,
+  "source_mm": 3.128117408543767,
+  "source_ps": 20.05002328680295
+ },
+ {
+  "board_sha256": "7dd5b1d619e388cf6f0c4cb0fcc9bff4b43c3c5fbf32651cc1e26a2df7004b7f",
+  "name": "la3703",
+  "selected": false,
+  "opens": 32,
+  "drc": {},
+  "resistor_center": [
+   142.62,
+   112.25200000000001
+  ],
+  "clock_mm": 34.572342017738926,
+  "source_mm": 3.1244513195782835,
+  "source_ps": 20.03485163169085
+ },
+ {
+  "board_sha256": "13f00a92e47498148190e334c86a7c188be4c037563b6fb39507d3957d5162e1",
+  "name": "la3704",
+  "selected": false,
+  "opens": 32,
+  "drc": {},
+  "resistor_center": [
+   142.377,
+   112.375
+  ],
+  "clock_mm": 34.98804764522369,
+  "source_mm": 3.348105215234948,
+  "source_ps": 21.34895250105584
+ },
+ {
+  "board_sha256": "45e7249b001077d354fc4ebe68c60a566d971bc433c40e225b9f66b7e8b0ed41",
+  "name": "la3705",
+  "selected": false,
+  "opens": 32,
+  "drc": {},
+  "resistor_center": [
+   142.542,
+   112.375
+  ],
+  "clock_mm": 34.75470240743214,
+  "source_mm": 3.279759977443395,
+  "source_ps": 20.863052439941768
+ }
+]
