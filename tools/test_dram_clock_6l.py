@@ -54,3 +54,16 @@ def test_repaired_memory_tuning_gaps():
     # three widened DQ14 tuning gaps without tying the test to segment IDs.
     dq14 = [s for s in spans if "DDR_DQ14" in s["nets"]]
     assert len(dq14) <= 2, dq14
+
+
+def test_memory_address_clearance_at_t17():
+    """Retain the measured margin of the escape flagged by the eef33e34 DFM trial."""
+    from rea_hardware import route_gaps
+
+    report = route_gaps.inspect(ROOT / "hardware/tau-zero-rpi-clone.kicad_pcb",
+                                width_mm=.09, gap_mm=.102)
+    hits = [row for row in report["findings"]
+            if row["layer"] == "F.Cu" and row["category"] == "segment"
+            and {row["net"], row["other_net"]} in ({"GND", "DDR_A14"}, {"GND", "DDR_A2"})
+            and 146 <= row["xy_mm"][0] <= 148 and 100 <= row["xy_mm"][1] <= 101]
+    assert not hits, hits
