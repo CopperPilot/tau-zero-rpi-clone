@@ -1485,6 +1485,354 @@
           "net": "Net-(D2-A)"
         }
       }
+    },
+    "ED7": {
+      "source": "TECH PUBLIC RCLAMP0524P p1, top view. Both GND pins bonded to the common land. 6, 7, 9 and 10 are NC. https://datasheet.lcsc.com/datasheet/pdf/255871e3104154bf4ada2e8976236f76.pdf?productCode=C907837#page=1",
+      "sha256": "898ca23e2a35c0b282dd3b06861c15f89c1887e194cbd0cdc0a7d52b80f095c8",
+      "mpn": "RCLAMP0524P",
+      "lcsc": "C907837",
+      "pins": {
+        "1": {
+          "name": "I/O1",
+          "kind": "passive",
+          "net": "/Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/HDMI_SCL"
+        },
+        "2": {
+          "name": "I/O2",
+          "kind": "passive",
+          "net": "/Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/HDMI_SDA"
+        },
+        "3": {
+          "name": "GND",
+          "kind": "passive",
+          "net": "GND"
+        },
+        "4": {
+          "name": "I/O3",
+          "kind": "passive",
+          "net": "/Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/HDMI_CEC"
+        },
+        "5": {
+          "name": "I/O4",
+          "kind": "passive",
+          "net": "/Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/HDMI_HPD"
+        },
+        "6": {
+          "name": "NC",
+          "kind": "passive",
+          "net": null
+        },
+        "7": {
+          "name": "NC",
+          "kind": "passive",
+          "net": null
+        },
+        "8": {
+          "name": "GND",
+          "kind": "passive",
+          "net": "GND"
+        },
+        "9": {
+          "name": "NC",
+          "kind": "passive",
+          "net": null
+        },
+        "10": {
+          "name": "NC",
+          "kind": "passive",
+          "net": null
+        }
+      }
+    },
+    "ED9": {
+      "source": "TECH PUBLIC RCLAMP0524P p1, top view. Both GND pins bonded to the common land. 6, 7, 9 and 10 are NC. https://datasheet.lcsc.com/datasheet/pdf/255871e3104154bf4ada2e8976236f76.pdf?productCode=C907837#page=1",
+      "sha256": "898ca23e2a35c0b282dd3b06861c15f89c1887e194cbd0cdc0a7d52b80f095c8",
+      "mpn": "RCLAMP0524P",
+      "lcsc": "C907837",
+      "pins": {
+        "1": {
+          "name": "I/O1",
+          "kind": "passive",
+          "net": "SDC0_D0"
+        },
+        "2": {
+          "name": "I/O2",
+          "kind": "passive",
+          "net": "SDC0_D1"
+        },
+        "3": {
+          "name": "GND",
+          "kind": "passive",
+          "net": "GND"
+        },
+        "4": {
+          "name": "I/O3",
+          "kind": "passive",
+          "net": "SDC0_D2"
+        },
+        "5": {
+          "name": "I/O4",
+          "kind": "passive",
+          "net": "SDC0_D3"
+        },
+        "6": {
+          "name": "NC",
+          "kind": "passive",
+          "net": null
+        },
+        "7": {
+          "name": "NC",
+          "kind": "passive",
+          "net": null
+        },
+        "8": {
+          "name": "GND",
+          "kind": "passive",
+          "net": "GND"
+        },
+        "9": {
+          "name": "NC",
+          "kind": "passive",
+          "net": null
+        },
+        "10": {
+          "name": "NC",
+          "kind": "passive",
+          "net": null
+        }
+      }
+    },
+    "ED10": {
+      "source": "TECH PUBLIC RCLAMP0524P p1, top view. Both GND pins bonded to the common land. 6, 7, 9 and 10 are NC. https://datasheet.lcsc.com/datasheet/pdf/255871e3104154bf4ada2e8976236f76.pdf?productCode=C907837#page=1",
+      "sha256": "898ca23e2a35c0b282dd3b06861c15f89c1887e194cbd0cdc0a7d52b80f095c8",
+      "mpn": "RCLAMP0524P",
+      "lcsc": "C907837",
+      "pins": {
+        "1": {
+          "name": "I/O1",
+          "kind": "passive",
+          "net": "SDC0_CLK"
+        },
+        "2": {
+          "name": "I/O2",
+          "kind": "passive",
+          "net": "SDC0_CMD"
+        },
+        "3": {
+          "name": "GND",
+          "kind": "passive",
+          "net": "GND"
+        },
+        "4": {
+          "name": "I/O3",
+          "kind": "passive",
+          "net": "SDC0_DET_N"
+        },
+        "5": {
+          "name": "I/O4",
+          "kind": "passive",
+          "net": "+3V3"
+        },
+        "6": {
+          "name": "NC",
+          "kind": "passive",
+          "net": null
+        },
+        "7": {
+          "name": "NC",
+          "kind": "passive",
+          "net": null
+        },
+        "8": {
+          "name": "GND",
+          "kind": "passive",
+          "net": "GND"
+        },
+        "9": {
+          "name": "NC",
+          "kind": "passive",
+          "net": null
+        },
+        "10": {
+          "name": "NC",
+          "kind": "passive",
+          "net": null
+        }
+      }
+    },
+    "ED15": {
+      "source": "TECH PUBLIC RCLAMP0524P p1, top view. Both GND pins bonded to the common land. 6, 7, 9 and 10 are NC. https://datasheet.lcsc.com/datasheet/pdf/255871e3104154bf4ada2e8976236f76.pdf?productCode=C907837#page=1",
+      "sha256": "898ca23e2a35c0b282dd3b06861c15f89c1887e194cbd0cdc0a7d52b80f095c8",
+      "mpn": "RCLAMP0524P",
+      "lcsc": "C907837",
+      "pins": {
+        "1": {
+          "name": "I/O1",
+          "kind": "passive",
+          "net": "USB3_DM"
+        },
+        "2": {
+          "name": "I/O2",
+          "kind": "passive",
+          "net": "USB3_DP"
+        },
+        "3": {
+          "name": "GND",
+          "kind": "passive",
+          "net": "GND"
+        },
+        "4": {
+          "name": "I/O3",
+          "kind": "passive",
+          "net": "USB2_DM"
+        },
+        "5": {
+          "name": "I/O4",
+          "kind": "passive",
+          "net": "USB2_DP"
+        },
+        "6": {
+          "name": "NC",
+          "kind": "passive",
+          "net": null
+        },
+        "7": {
+          "name": "NC",
+          "kind": "passive",
+          "net": null
+        },
+        "8": {
+          "name": "GND",
+          "kind": "passive",
+          "net": "GND"
+        },
+        "9": {
+          "name": "NC",
+          "kind": "passive",
+          "net": null
+        },
+        "10": {
+          "name": "NC",
+          "kind": "passive",
+          "net": null
+        }
+      }
+    },
+    "ED16": {
+      "source": "TECH PUBLIC RCLAMP0524P p1, top view. Both GND pins bonded to the common land. 6, 7, 9 and 10 are NC. https://datasheet.lcsc.com/datasheet/pdf/255871e3104154bf4ada2e8976236f76.pdf?productCode=C907837#page=1",
+      "sha256": "898ca23e2a35c0b282dd3b06861c15f89c1887e194cbd0cdc0a7d52b80f095c8",
+      "mpn": "RCLAMP0524P",
+      "lcsc": "C907837",
+      "pins": {
+        "1": {
+          "name": "I/O1",
+          "kind": "passive",
+          "net": "EPHY_RXN"
+        },
+        "2": {
+          "name": "I/O2",
+          "kind": "passive",
+          "net": "EPHY_RXP"
+        },
+        "3": {
+          "name": "GND",
+          "kind": "passive",
+          "net": "GND"
+        },
+        "4": {
+          "name": "I/O3",
+          "kind": "passive",
+          "net": "EPHY_TXN"
+        },
+        "5": {
+          "name": "I/O4",
+          "kind": "passive",
+          "net": "EPHY_TXP"
+        },
+        "6": {
+          "name": "NC",
+          "kind": "passive",
+          "net": null
+        },
+        "7": {
+          "name": "NC",
+          "kind": "passive",
+          "net": null
+        },
+        "8": {
+          "name": "GND",
+          "kind": "passive",
+          "net": "GND"
+        },
+        "9": {
+          "name": "NC",
+          "kind": "passive",
+          "net": null
+        },
+        "10": {
+          "name": "NC",
+          "kind": "passive",
+          "net": null
+        }
+      }
+    },
+    "ED17": {
+      "source": "TECH PUBLIC RCLAMP0524P p1, top view. Both GND pins bonded to the common land. 6, 7, 9 and 10 are NC. https://datasheet.lcsc.com/datasheet/pdf/255871e3104154bf4ada2e8976236f76.pdf?productCode=C907837#page=1",
+      "sha256": "898ca23e2a35c0b282dd3b06861c15f89c1887e194cbd0cdc0a7d52b80f095c8",
+      "mpn": "RCLAMP0524P",
+      "lcsc": "C907837",
+      "pins": {
+        "1": {
+          "name": "I/O1",
+          "kind": "passive",
+          "net": "PWRON"
+        },
+        "2": {
+          "name": "I/O2",
+          "kind": "passive",
+          "net": "LRADC"
+        },
+        "3": {
+          "name": "GND",
+          "kind": "passive",
+          "net": "GND"
+        },
+        "4": {
+          "name": "I/O3",
+          "kind": "passive",
+          "net": "LINEOUTL"
+        },
+        "5": {
+          "name": "I/O4",
+          "kind": "passive",
+          "net": "LINEOUTR"
+        },
+        "6": {
+          "name": "NC",
+          "kind": "passive",
+          "net": null
+        },
+        "7": {
+          "name": "NC",
+          "kind": "passive",
+          "net": null
+        },
+        "8": {
+          "name": "GND",
+          "kind": "passive",
+          "net": "GND"
+        },
+        "9": {
+          "name": "NC",
+          "kind": "passive",
+          "net": null
+        },
+        "10": {
+          "name": "NC",
+          "kind": "passive",
+          "net": null
+        }
+      }
     }
   },
   "land_patterns": {
@@ -4023,6 +4371,131 @@
             0.5
           ]
         }
+      }
+    },
+    "TECH PUBLIC RCLAMP0524P DFN2510-10": {
+      "source": "TECH PUBLIC RCLAMP0524P p5 DFN2510-10, pins 3 and 8 share one coincident X1 by Y1 land. https://datasheet.lcsc.com/datasheet/pdf/255871e3104154bf4ada2e8976236f76.pdf?productCode=C907837#page=5",
+      "sha256": "898ca23e2a35c0b282dd3b06861c15f89c1887e194cbd0cdc0a7d52b80f095c8",
+      "basis": "recommendation",
+      "parts": {
+        "ED7": "C907837",
+        "ED9": "C907837",
+        "ED10": "C907837",
+        "ED15": "C907837",
+        "ED16": "C907837",
+        "ED17": "C907837"
+      },
+      "bottom_refs": [
+        "ED9",
+        "ED10",
+        "ED15",
+        "ED16",
+        "ED17"
+      ],
+      "lands": {
+        "1": {
+          "at": [
+            -1.0,
+            0.4375
+          ],
+          "size": [
+            0.2,
+            0.675
+          ]
+        },
+        "2": {
+          "at": [
+            -0.5,
+            0.4375
+          ],
+          "size": [
+            0.2,
+            0.675
+          ]
+        },
+        "3": {
+          "at": [
+            0.0,
+            0.0
+          ],
+          "size": [
+            0.4,
+            1.55
+          ]
+        },
+        "4": {
+          "at": [
+            0.5,
+            0.4375
+          ],
+          "size": [
+            0.2,
+            0.675
+          ]
+        },
+        "5": {
+          "at": [
+            1.0,
+            0.4375
+          ],
+          "size": [
+            0.2,
+            0.675
+          ]
+        },
+        "6": {
+          "at": [
+            1.0,
+            -0.4375
+          ],
+          "size": [
+            0.2,
+            0.675
+          ]
+        },
+        "7": {
+          "at": [
+            0.5,
+            -0.4375
+          ],
+          "size": [
+            0.2,
+            0.675
+          ]
+        },
+        "8": {
+          "at": [
+            0.0,
+            -0.0
+          ],
+          "size": [
+            0.4,
+            1.55
+          ]
+        },
+        "9": {
+          "at": [
+            -0.5,
+            -0.4375
+          ],
+          "size": [
+            0.2,
+            0.675
+          ]
+        },
+        "10": {
+          "at": [
+            -1.0,
+            -0.4375
+          ],
+          "size": [
+            0.2,
+            0.675
+          ]
+        }
+      },
+      "coincident_pins": {
+        "8": "3"
       }
     }
   },

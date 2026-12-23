@@ -1,0 +1,302 @@
+[
+  {
+    "label": "39b877fd",
+    "board_sha256": "5152b6a60081f30b35f391719b72f8f7ba470cd3295592acb36217f2692c84ee",
+    "trial": "vc6",
+    "opens": 64,
+    "violations": [],
+    "SDA_to_ED7_pad1_gap_mm": 0.091701,
+    "angles": {
+      "ED7": 90,
+      "ED9": 180,
+      "ED10": 270,
+      "ED15": 0,
+      "ED16": 0,
+      "ED17": 90
+    },
+    "checks": {
+      "sha256": "5152b6a60081f30b35f391719b72f8f7ba470cd3295592acb36217f2692c84ee",
+      "previous": "39d02b99729a5313e060bd753e35d816fe91f640cec0a34e93c001eb42a8a3ac",
+      "kicad": "10.0.4",
+      "erc": 0,
+      "saved": {
+        "errors": 0,
+        "warnings": 0,
+        "types": {},
+        "opens": 64,
+        "parity": 0
+      },
+      "refill": {
+        "errors": 0,
+        "warnings": 0,
+        "types": {},
+        "opens": 64,
+        "parity": 0
+      },
+      "assigned_pads": 1064,
+      "pad_groups": 369,
+      "refill_stable": true,
+      "changes": {
+        "saved": {
+          "groups_before": 369,
+          "groups_after": 369,
+          "net_changes": [],
+          "splits": []
+        },
+        "refill": {
+          "groups_before": 369,
+          "groups_after": 369,
+          "net_changes": [],
+          "splits": []
+        }
+      },
+      "consistent": true,
+      "kicad_clean": false
+    }
+  },
+  {
+    "label": "dd53e0b7",
+    "board_sha256": "546f1cc1dea2daac6c1a216cef2a741afb9b482993b03a295e5cd58fbfb3d29d",
+    "trial": "ne1",
+    "opens": 64,
+    "violations": [
+      {
+        "description": "Clearance violation (netclass 'Default' clearance 0.0900 mm; actual 0.0792 mm)",
+        "items": [
+          {
+            "description": "Pad 1 [/Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/HDMI_SCL] of ED7 on F.Cu",
+            "pos": {
+              "x": 153.514999,
+              "y": 94.18
+            },
+            "uuid": "91d04c6b-b3ae-42ff-91e5-e0e3e8ff690d"
+          },
+          {
+            "description": "Track [/Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/HDMI_SDA] on F.Cu, length 0.6831 mm",
+            "pos": {
+              "x": 153.9817,
+              "y": 93.68
+            },
+            "uuid": "d57b1c5b-c7df-48fa-8a2d-42a0aad726b8"
+          }
+        ],
+        "severity": "error",
+        "type": "clearance"
+      }
+    ],
+    "SDA_to_ED7_pad1_gap_mm": 0.079201
+  },
+  {
+    "label": "3c748404",
+    "board_sha256": "508c79028105e65a65dcf8dd5a989e9f83361ef7a26fc47dbc75a97663c941a8",
+    "trial": "ne2",
+    "opens": 64,
+    "violations": [],
+    "SDA_to_ED7_pad1_gap_mm": 0.1022408
+  },
+  {
+    "label": "ae9704a7",
+    "board_sha256": "d072f09b7a8ce0fab2157ab76c740c8f83b4a7754f7c8c8a1143f6528ae5015f",
+    "trial": "ne3",
+    "opens": 64,
+    "violations": [],
+    "SDA_to_ED7_pad1_gap_mm": 0.123454
+  },
+  {
+    "label": "a2916555",
+    "board_sha256": "92634242564a445f9059e7559eb54a047c06d92e424c257c7dea45da64e8ab4d",
+    "trial": "ne4",
+    "opens": 64,
+    "violations": [],
+    "SDA_to_ED7_pad1_gap_mm": 0.1298
+  },
+  {
+    "label": "dd191df5",
+    "board_sha256": "0f10b7b5fc3f01ffb74efc82b3b6e78e525e593377b58dddc19f5026959705bf",
+    "trial": "ne5",
+    "opens": 64,
+    "violations": [],
+    "SDA_to_ED7_pad1_gap_mm": 0.123454,
+    "angles": {
+      "ED7": 90,
+      "ED9": 180,
+      "ED10": 270,
+      "ED15": 0,
+      "ED16": 0,
+      "ED17": 90
+    },
+    "checks": {
+      "sha256": "0f10b7b5fc3f01ffb74efc82b3b6e78e525e593377b58dddc19f5026959705bf",
+      "previous": "5152b6a60081f30b35f391719b72f8f7ba470cd3295592acb36217f2692c84ee",
+      "kicad": "10.0.4",
+      "erc": 0,
+      "saved": {
+        "errors": 0,
+        "warnings": 0,
+        "types": {},
+        "opens": 64,
+        "parity": 0
+      },
+      "refill": {
+        "errors": 0,
+        "warnings": 0,
+        "types": {},
+        "opens": 64,
+        "parity": 0
+      },
+      "assigned_pads": 1064,
+      "pad_groups": 369,
+      "refill_stable": true,
+      "changes": {
+        "saved": {
+          "groups_before": 369,
+          "groups_after": 369,
+          "net_changes": [],
+          "splits": []
+        },
+        "refill": {
+          "groups_before": 369,
+          "groups_after": 369,
+          "net_changes": [],
+          "splits": []
+        }
+      },
+      "consistent": true,
+      "kicad_clean": false
+    }
+  },
+  {
+    "label": "165b6e4d",
+    "board_sha256": "a8fdcd59532399d45786a1334606819648189b2871ee2ead1896f2dda3f00418",
+    "trial": "ne6",
+    "opens": 64,
+    "violations": [],
+    "SDA_to_ED7_pad1_gap_mm": 0.123454
+  },
+  {
+    "label": "b191c9d2",
+    "board_sha256": "a4d3f92f942ab1e5ae4a894b98dc876c5716994e5eb936763343e2aaddba3e27",
+    "trial": "ne7",
+    "opens": 64,
+    "violations": [],
+    "SDA_to_ED7_pad1_gap_mm": 0.123454
+  },
+  {
+    "label": "4b0eda04",
+    "board_sha256": "eecb750bf836e3dd645203e990c16a49f4bc91232b6214cd89b8b0130c165cdd",
+    "trial": "nl1",
+    "opens": 64,
+    "violations": [],
+    "SDA_to_ED7_pad1_gap_mm": 0.123454,
+    "angles": {
+      "ED7": 90,
+      "ED9": 180,
+      "ED10": 270,
+      "ED15": 0,
+      "ED16": 0,
+      "ED17": 90
+    },
+    "checks": {
+      "sha256": "eecb750bf836e3dd645203e990c16a49f4bc91232b6214cd89b8b0130c165cdd",
+      "previous": "5152b6a60081f30b35f391719b72f8f7ba470cd3295592acb36217f2692c84ee",
+      "kicad": "10.0.4",
+      "erc": 0,
+      "saved": {
+        "errors": 0,
+        "warnings": 0,
+        "types": {},
+        "opens": 64,
+        "parity": 0
+      },
+      "refill": {
+        "errors": 0,
+        "warnings": 0,
+        "types": {},
+        "opens": 64,
+        "parity": 0
+      },
+      "assigned_pads": 1064,
+      "pad_groups": 369,
+      "refill_stable": true,
+      "changes": {
+        "saved": {
+          "groups_before": 369,
+          "groups_after": 369,
+          "net_changes": [],
+          "splits": []
+        },
+        "refill": {
+          "groups_before": 369,
+          "groups_after": 369,
+          "net_changes": [],
+          "splits": []
+        }
+      },
+      "consistent": true,
+      "kicad_clean": false
+    }
+  },
+  {
+    "label": "8ebfa538",
+    "board_sha256": "b88f4e1e4bc9c059dffec03031f35dc9a64ed5ec92abdafc4ec78bc748cdab79",
+    "trial": "nl2",
+    "opens": 64,
+    "violations": [],
+    "SDA_to_ED7_pad1_gap_mm": 0.123454,
+    "angles": {
+      "ED7": 90,
+      "ED9": 180,
+      "ED10": 270,
+      "ED15": 0,
+      "ED16": 0,
+      "ED17": 90
+    },
+    "checks": {
+      "sha256": "b88f4e1e4bc9c059dffec03031f35dc9a64ed5ec92abdafc4ec78bc748cdab79",
+      "previous": "5152b6a60081f30b35f391719b72f8f7ba470cd3295592acb36217f2692c84ee",
+      "kicad": "10.0.4",
+      "erc": 0,
+      "saved": {
+        "errors": 0,
+        "warnings": 0,
+        "types": {},
+        "opens": 64,
+        "parity": 0
+      },
+      "refill": {
+        "errors": 0,
+        "warnings": 0,
+        "types": {},
+        "opens": 64,
+        "parity": 0
+      },
+      "assigned_pads": 1064,
+      "pad_groups": 369,
+      "refill_stable": true,
+      "changes": {
+        "saved": {
+          "groups_before": 369,
+          "groups_after": 369,
+          "net_changes": [],
+          "splits": []
+        },
+        "refill": {
+          "groups_before": 369,
+          "groups_after": 369,
+          "net_changes": [],
+          "splits": []
+        }
+      },
+      "consistent": true,
+      "kicad_clean": false
+    }
+  },
+  {
+    "label": "f85a55fa",
+    "board_sha256": "ca01fa5da6ce6a78f54b191f3c5640fe4d89016cf409530aa22273a732010625",
+    "trial": "nl3",
+    "opens": 64,
+    "violations": [],
+    "SDA_to_ED7_pad1_gap_mm": 0.123454
+  }
+]

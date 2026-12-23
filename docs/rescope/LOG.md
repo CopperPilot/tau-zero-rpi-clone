@@ -536,3 +536,12 @@ f63c51ef corrects all three Murata footprints, closes PWRON and improves the CPU
 dangers and 782 warnings to 651 and 778 on the live viewer. The extra
 fully contained bores still require fill and cap. 64 opens remain.
 Check the RCLAMP drawing and move the SD protection to the socket.
+
+## 23 Dec · [Six protection arrays and single ground apertures](arrays-v338/README.md)
+
+8ebfa538 adds 60 matched pin checks. The first land correction violated
+ED7.1 clearance and the first two aperture trials added factory findings.
+The selected geometry reaches 0.123454 mm at SDA and removes the new
+aperture alerts. The completed viewer has 647 dangers and 782 warnings,
+including four through-hole findings reclassified to warnings. Retain
+the hold, 64 opens, 27 assembly-spacing reviews and the unchanged BOM cost.

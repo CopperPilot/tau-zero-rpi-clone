@@ -1,0 +1,16 @@
+{
+  "C907837": [
+    {
+      "Comment": "RCLAMP0524P",
+      "Designator": "ED7,ED9,ED10,ED15,ED16,ED17",
+      "Footprint": "DFN2510-10_L2.5-W1.0-P0.50-BL",
+      "LCSC Part #": "C907837"
+    },
+    {
+      "Comment": "RCLAMP0524P",
+      "Designator": "ED7,ED9,ED10,ED15,ED16,ED17",
+      "Footprint": "Tech_Public_RCLAMP0524P_C907837_DFN2510-10",
+      "LCSC Part #": "C907837"
+    }
+  ]
+}
