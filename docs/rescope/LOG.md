@@ -686,3 +686,13 @@ retained 33 opens and 685 through vias. Its front escapes and the new
 unused barrel lengths need electrical review. Checking each routed width
 keeps 74 DDR errors open. Next, repair A1 and protect the CPU plane
 when crossing to the expansion header. Fabrication remains on hold.
+
+## 24 Dec 2026 · A1 escape and nominal impedance
+
+[The dd2edb45 checkpoint](a1-v368/README.md) removes eight more
+spacing dangers. JLCDFM now has 596 dangers and 880 warnings.
+A1 stays on the front over ground, cuts out 4.214 mm of copper
+and reduces the estimate outside 45–55 Ω by 15.760 mm. The
+narrower escapes still need review. The next target is Bluetooth
+CTS with continuous CPU copper and a 23 mm SPI chip-select limit.
+Keep fabrication on hold with 33 opens.

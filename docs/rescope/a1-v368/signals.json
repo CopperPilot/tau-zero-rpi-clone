@@ -1,0 +1,1148 @@
+{
+ "board_sha256": "738b4db5d6a4a456285c05f6e1c1a312f744168b57b738d731e5b5d0186d6cbd",
+ "refill_stable": true,
+ "paths": [
+  {
+   "pads": [
+    "U1.D4",
+    "DP40.12"
+   ],
+   "legs": [
+    {
+     "pads": [
+      "U1.D4",
+      "DP40.12"
+     ],
+     "net": "GPIO_PI1",
+     "saved": true,
+     "refilled": true,
+     "measured": true,
+     "mm": 35.72614050954255,
+     "ps": 247.33242765112175,
+     "transitions": [
+      {
+       "xy_mm": [
+        139.146,
+        109.22
+       ],
+       "start": "F.Cu",
+       "end": "In4.Cu"
+      },
+      {
+       "xy_mm": [
+        139.6,
+        111.78
+       ],
+       "start": "In4.Cu",
+       "end": "F.Cu"
+      },
+      {
+       "xy_mm": [
+        138.5,
+        112.92
+       ],
+       "start": "F.Cu",
+       "end": "In2.Cu"
+      },
+      {
+       "xy_mm": [
+        159.93,
+        117.75999999999999
+       ],
+       "start": "In2.Cu",
+       "end": "F.Cu",
+       "header": "DP40.12",
+       "mm": 0.6897000000000001,
+       "ps": 4.893000672325142
+      }
+     ],
+     "header_face": "F.Cu",
+     "arrival_layer": "In2.Cu",
+     "header_barrel_mm": 0.6897000000000001
+    }
+   ],
+   "complete": true,
+   "board_mm": 35.72614050954255,
+   "board_ps": 247.33242765112175,
+   "transitions": 4
+  },
+  {
+   "pads": [
+    "U1.D5",
+    "DP40.28"
+   ],
+   "legs": [
+    {
+     "pads": [
+      "U1.D5",
+      "DP40.28"
+     ],
+     "net": "I2C2_SCL_PI9",
+     "saved": true,
+     "refilled": true,
+     "measured": true,
+     "mm": 16.993964033509457,
+     "ps": 112.53312883404216,
+     "transitions": [
+      {
+       "xy_mm": [
+        139.185,
+        108.51534
+       ],
+       "start": "F.Cu",
+       "end": "In2.Cu"
+      },
+      {
+       "xy_mm": [
+        143.22,
+        114.32
+       ],
+       "start": "In2.Cu",
+       "end": "B.Cu"
+      },
+      {
+       "xy_mm": [
+        139.61,
+        117.75999999999999
+       ],
+       "start": "B.Cu",
+       "end": "F.Cu",
+       "header": "DP40.28",
+       "mm": 1.5034,
+       "ps": 10.632533078506395
+      }
+     ],
+     "header_face": "F.Cu",
+     "arrival_layer": "B.Cu",
+     "header_barrel_mm": 1.5034
+    }
+   ],
+   "complete": true,
+   "board_mm": 16.993964033509457,
+   "board_ps": 112.53312883404216,
+   "transitions": 3
+  },
+  {
+   "pads": [
+    "U1.F19",
+    "Q4.2"
+   ],
+   "legs": [
+    {
+     "pads": [
+      "U1.F19",
+      "Q4.2"
+     ],
+     "net": "HSCL",
+     "saved": true,
+     "refilled": true,
+     "measured": true,
+     "mm": 17.973226178692347,
+     "ps": 105.54941901081908,
+     "transitions": [
+      {
+       "xy_mm": [
+        141.1044,
+        98.79594
+       ],
+       "start": "F.Cu",
+       "end": "B.Cu"
+      }
+     ]
+    }
+   ],
+   "complete": true,
+   "board_mm": 17.973226178692347,
+   "board_ps": 105.54941901081908,
+   "transitions": 1
+  },
+  {
+   "pads": [
+    "U1.F19",
+    "RH13.2"
+   ],
+   "legs": [
+    {
+     "pads": [
+      "U1.F19",
+      "RH13.2"
+     ],
+     "net": "HSCL",
+     "saved": true,
+     "refilled": true,
+     "measured": true,
+     "mm": 19.94212141520849,
+     "ps": 116.99258999508903,
+     "transitions": [
+      {
+       "xy_mm": [
+        141.1044,
+        98.79594
+       ],
+       "start": "F.Cu",
+       "end": "B.Cu"
+      }
+     ]
+    }
+   ],
+   "complete": true,
+   "board_mm": 19.94212141520849,
+   "board_ps": 116.99258999508903,
+   "transitions": 1
+  },
+  {
+   "pads": [
+    "Q4.2",
+    "RH13.2"
+   ],
+   "legs": [
+    {
+     "pads": [
+      "Q4.2",
+      "RH13.2"
+     ],
+     "net": "HSCL",
+     "saved": true,
+     "refilled": true,
+     "measured": true,
+     "mm": 1.9688952365161416,
+     "ps": 11.443170984269962,
+     "transitions": []
+    }
+   ],
+   "complete": true,
+   "board_mm": 1.9688952365161416,
+   "board_ps": 11.443170984269962,
+   "transitions": 0
+  },
+  {
+   "pads": [
+    "U1.G18",
+    "RH3.1"
+   ],
+   "legs": [
+    {
+     "pads": [
+      "U1.G18",
+      "RH3.1"
+     ],
+     "net": "HHPD",
+     "saved": true,
+     "refilled": true,
+     "measured": true,
+     "mm": 72.17088933828846,
+     "ps": 441.46005891547827,
+     "transitions": [
+      {
+       "xy_mm": [
+        141.1044,
+        99.4459
+       ],
+       "start": "F.Cu",
+       "end": "In4.Cu"
+      },
+      {
+       "xy_mm": [
+        144.686,
+        97.191
+       ],
+       "start": "In4.Cu",
+       "end": "B.Cu"
+      },
+      {
+       "xy_mm": [
+        171.7283,
+        109.9852
+       ],
+       "start": "B.Cu",
+       "end": "In2.Cu"
+      },
+      {
+       "xy_mm": [
+        175.6425,
+        96.0075
+       ],
+       "start": "In2.Cu",
+       "end": "F.Cu"
+      }
+     ]
+    }
+   ],
+   "complete": true,
+   "board_mm": 72.17088933828846,
+   "board_ps": 441.46005891547827,
+   "transitions": 4
+  },
+  {
+   "pads": [
+    "U1.G18",
+    "RH15.1"
+   ],
+   "legs": [
+    {
+     "pads": [
+      "U1.G18",
+      "RH15.1"
+     ],
+     "net": "HHPD",
+     "saved": true,
+     "refilled": true,
+     "measured": true,
+     "mm": 47.41570885537134,
+     "ps": 276.0446114989616,
+     "transitions": [
+      {
+       "xy_mm": [
+        141.1044,
+        99.4459
+       ],
+       "start": "F.Cu",
+       "end": "In4.Cu"
+      },
+      {
+       "xy_mm": [
+        144.686,
+        97.191
+       ],
+       "start": "In4.Cu",
+       "end": "B.Cu"
+      }
+     ]
+    }
+   ],
+   "complete": true,
+   "board_mm": 47.41570885537134,
+   "board_ps": 276.0446114989616,
+   "transitions": 2
+  },
+  {
+   "pads": [
+    "U1.G17",
+    "RH6.1"
+   ],
+   "legs": [
+    {
+     "pads": [
+      "U1.G17",
+      "RH6.1"
+     ],
+     "net": "HCEC",
+     "saved": true,
+     "refilled": true,
+     "measured": true,
+     "mm": 20.578668517232963,
+     "ps": 123.08769622495574,
+     "transitions": [
+      {
+       "xy_mm": [
+        140.725,
+        100.425
+       ],
+       "start": "F.Cu",
+       "end": "In4.Cu"
+      },
+      {
+       "xy_mm": [
+        142.8,
+        93.75
+       ],
+       "start": "In4.Cu",
+       "end": "B.Cu"
+      },
+      {
+       "xy_mm": [
+        145.2,
+        93.775
+       ],
+       "start": "B.Cu",
+       "end": "F.Cu"
+      }
+     ]
+    }
+   ],
+   "complete": true,
+   "board_mm": 20.578668517232963,
+   "board_ps": 123.08769622495574,
+   "transitions": 3
+  },
+  {
+   "pads": [
+    "U1.E4",
+    "DP40.40"
+   ],
+   "legs": [
+    {
+     "pads": [
+      "U1.E4",
+      "DP40.40"
+     ],
+     "net": "GPIO_PI3",
+     "saved": true,
+     "refilled": true,
+     "measured": true,
+     "mm": 24.296645788245105,
+     "ps": 143.9600990173918,
+     "transitions": [
+      {
+       "xy_mm": [
+        135.62,
+        114.74
+       ],
+       "start": "F.Cu",
+       "end": "B.Cu"
+      },
+      {
+       "xy_mm": [
+        124.37,
+        117.75999999999999
+       ],
+       "start": "B.Cu",
+       "end": "F.Cu",
+       "header": "DP40.40",
+       "mm": 1.5034,
+       "ps": 10.632533078506395
+      }
+     ],
+     "header_face": "F.Cu",
+     "arrival_layer": "B.Cu",
+     "header_barrel_mm": 1.5034
+    }
+   ],
+   "complete": true,
+   "board_mm": 24.296645788245105,
+   "board_ps": 143.9600990173918,
+   "transitions": 2
+  },
+  {
+   "pads": [
+    "U1.D3",
+    "R19.2"
+   ],
+   "legs": [
+    {
+     "pads": [
+      "U1.D3",
+      "R19.2"
+     ],
+     "net": "Net-(U1B-PC5)",
+     "saved": true,
+     "refilled": true,
+     "measured": true,
+     "mm": 2.6015270145397156,
+     "ps": 16.988000755084013,
+     "transitions": [
+      {
+       "xy_mm": [
+        139.147,
+        109.857
+       ],
+       "start": "F.Cu",
+       "end": "B.Cu"
+      }
+     ]
+    }
+   ],
+   "complete": true,
+   "board_mm": 2.6015270145397156,
+   "board_ps": 16.988000755084013,
+   "transitions": 1
+  },
+  {
+   "pads": [
+    "R8.1",
+    "DP40.8"
+   ],
+   "legs": [
+    {
+     "pads": [
+      "R8.1",
+      "DP40.8"
+     ],
+     "net": "Net-(DP40-Pin_8)",
+     "saved": true,
+     "refilled": true,
+     "measured": true,
+     "mm": 51.164114559688194,
+     "ps": 317.4607956446649,
+     "transitions": [
+      {
+       "xy_mm": [
+        123.15,
+        107.45
+       ],
+       "start": "B.Cu",
+       "end": "In2.Cu"
+      },
+      {
+       "xy_mm": [
+        133.175,
+        117.95
+       ],
+       "start": "In2.Cu",
+       "end": "F.Cu"
+      }
+     ],
+     "header_face": "F.Cu",
+     "arrival_layer": "F.Cu",
+     "header_barrel_mm": 0.0
+    }
+   ],
+   "complete": true,
+   "board_mm": 51.164114559688194,
+   "board_ps": 317.4607956446649,
+   "transitions": 2
+  },
+  {
+   "pads": [
+    "U1.L6",
+    "DP40.16"
+   ],
+   "legs": [
+    {
+     "pads": [
+      "U1.L6",
+      "DP40.16"
+     ],
+     "net": "PWM4_PI14",
+     "saved": true,
+     "refilled": true,
+     "measured": true,
+     "mm": 20.56546690876034,
+     "ps": 122.75034041177713,
+     "transitions": [
+      {
+       "xy_mm": [
+        144.424,
+        107.397
+       ],
+       "start": "F.Cu",
+       "end": "In4.Cu"
+      },
+      {
+       "xy_mm": [
+        146.74,
+        113.75
+       ],
+       "start": "In4.Cu",
+       "end": "F.Cu"
+      }
+     ],
+     "header_face": "F.Cu",
+     "arrival_layer": "F.Cu",
+     "header_barrel_mm": 0.0
+    }
+   ],
+   "complete": true,
+   "board_mm": 20.56546690876034,
+   "board_ps": 122.75034041177713,
+   "transitions": 2
+  },
+  {
+   "pads": [
+    "U1.L4",
+    "DP40.31"
+   ],
+   "legs": [
+    {
+     "pads": [
+      "U1.L4",
+      "DP40.31"
+     ],
+     "net": "GPIO_PI15",
+     "saved": true,
+     "refilled": true,
+     "measured": true,
+     "mm": 19.348664918646666,
+     "ps": 115.38211876748446,
+     "transitions": [
+      {
+       "xy_mm": [
+        144.3244,
+        109.1959
+       ],
+       "start": "F.Cu",
+       "end": "B.Cu"
+      },
+      {
+       "xy_mm": [
+        134.53,
+        115.22
+       ],
+       "start": "B.Cu",
+       "end": "F.Cu",
+       "header": "DP40.31",
+       "mm": 1.5034,
+       "ps": 10.632533078506395
+      }
+     ],
+     "header_face": "F.Cu",
+     "arrival_layer": "B.Cu",
+     "header_barrel_mm": 1.5034
+    }
+   ],
+   "complete": true,
+   "board_mm": 19.348664918646666,
+   "board_ps": 115.38211876748446,
+   "transitions": 2
+  },
+  {
+   "pads": [
+    "U1.A4",
+    "UW1.43"
+   ],
+   "legs": [
+    {
+     "pads": [
+      "U1.A4",
+      "UW1.43"
+     ],
+     "net": "BT_UART_RX",
+     "saved": true,
+     "refilled": true,
+     "measured": true,
+     "mm": 9.075128673938783,
+     "ps": 61.79109235481606,
+     "transitions": [
+      {
+       "xy_mm": [
+        136.834,
+        108.557
+       ],
+       "start": "F.Cu",
+       "end": "In2.Cu"
+      },
+      {
+       "xy_mm": [
+        136.501,
+        104.045
+       ],
+       "start": "In2.Cu",
+       "end": "F.Cu"
+      }
+     ]
+    }
+   ],
+   "complete": true,
+   "board_mm": 9.075128673938783,
+   "board_ps": 61.79109235481606,
+   "transitions": 2
+  },
+  {
+   "pads": [
+    "U1.B14",
+    "DP40.24"
+   ],
+   "legs": [
+    {
+     "pads": [
+      "U1.B14",
+      "DP40.24"
+     ],
+     "net": "SPI1_CS0_N",
+     "saved": true,
+     "refilled": true,
+     "measured": true,
+     "mm": 22.984633638416806,
+     "ps": 162.5328288383462,
+     "transitions": [
+      {
+       "xy_mm": [
+        137.85,
+        102.675
+       ],
+       "start": "F.Cu",
+       "end": "In2.Cu"
+      },
+      {
+       "xy_mm": [
+        144.69,
+        117.75999999999999
+       ],
+       "start": "In2.Cu",
+       "end": "F.Cu",
+       "header": "DP40.24",
+       "mm": 0.6897000000000001,
+       "ps": 4.893000672325142
+      }
+     ],
+     "header_face": "F.Cu",
+     "arrival_layer": "In2.Cu",
+     "header_barrel_mm": 0.6897000000000001
+    }
+   ],
+   "complete": true,
+   "board_mm": 22.984633638416806,
+   "board_ps": 162.5328288383462,
+   "transitions": 2
+  },
+  {
+   "pads": [
+    "U1.A12",
+    "DP40.26"
+   ],
+   "legs": [
+    {
+     "pads": [
+      "U1.A12",
+      "DP40.26"
+     ],
+     "net": "SPI1_CS1_N",
+     "saved": true,
+     "refilled": true,
+     "measured": true,
+     "mm": 22.93354082920002,
+     "ps": 160.0266505410004,
+     "transitions": [
+      {
+       "xy_mm": [
+        136.6064,
+        102.007
+       ],
+       "start": "F.Cu",
+       "end": "In2.Cu"
+      },
+      {
+       "xy_mm": [
+        142.15,
+        117.75999999999999
+       ],
+       "start": "In2.Cu",
+       "end": "F.Cu",
+       "header": "DP40.26",
+       "mm": 0.6897000000000001,
+       "ps": 4.893000672325142
+      }
+     ],
+     "header_face": "F.Cu",
+     "arrival_layer": "In2.Cu",
+     "header_barrel_mm": 0.6897000000000001
+    }
+   ],
+   "complete": true,
+   "board_mm": 22.93354082920002,
+   "board_ps": 160.0266505410004,
+   "transitions": 2
+  },
+  {
+   "pads": [
+    "U1.B3",
+    "R5.2"
+   ],
+   "legs": [
+    {
+     "pads": [
+      "U1.B3",
+      "R5.2"
+     ],
+     "net": "BT_UART_RTS_N",
+     "saved": true,
+     "refilled": true,
+     "measured": true,
+     "mm": 6.9942551999627804,
+     "ps": 47.728504075354834,
+     "transitions": [
+      {
+       "xy_mm": [
+        136.848,
+        109.353
+       ],
+       "start": "F.Cu",
+       "end": "In2.Cu"
+      },
+      {
+       "xy_mm": [
+        136.252,
+        105.819
+       ],
+       "start": "In2.Cu",
+       "end": "B.Cu"
+      }
+     ]
+    }
+   ],
+   "complete": true,
+   "board_mm": 6.9942551999627804,
+   "board_ps": 47.728504075354834,
+   "transitions": 2
+  },
+  {
+   "pads": [
+    "U1.A6",
+    "R33.2",
+    "R33.1",
+    "UW1.17"
+   ],
+   "legs": [
+    {
+     "pads": [
+      "U1.A6",
+      "R33.2"
+     ],
+     "net": "Net-(U1B-PG0)",
+     "saved": true,
+     "refilled": true,
+     "measured": true,
+     "mm": 2.9150437296306784,
+     "ps": 18.762556660900295,
+     "transitions": [
+      {
+       "xy_mm": [
+        136.978,
+        107.37
+       ],
+       "start": "F.Cu",
+       "end": "B.Cu"
+      }
+     ]
+    },
+    {
+     "pads": [
+      "R33.1",
+      "UW1.17"
+     ],
+     "net": "WL_SDIO_CLK",
+     "saved": true,
+     "refilled": true,
+     "measured": true,
+     "mm": 14.565776333808266,
+     "ps": 85.86215752755145,
+     "transitions": [
+      {
+       "xy_mm": [
+        136.414,
+        107.962
+       ],
+       "start": "B.Cu",
+       "end": "F.Cu"
+      }
+     ]
+    }
+   ],
+   "complete": true,
+   "board_mm": 17.480820063438944,
+   "board_ps": 104.62471418845175,
+   "transitions": 2
+  },
+  {
+   "pads": [
+    "U1.B7",
+    "UW1.15"
+   ],
+   "legs": [
+    {
+     "pads": [
+      "U1.B7",
+      "UW1.15"
+     ],
+     "net": "WL_SDIO_D3",
+     "saved": true,
+     "refilled": true,
+     "measured": true,
+     "mm": 15.502845846321152,
+     "ps": 89.28492344012548,
+     "transitions": []
+    }
+   ],
+   "complete": true,
+   "board_mm": 15.502845846321152,
+   "board_ps": 89.28492344012548,
+   "transitions": 0
+  },
+  {
+   "pads": [
+    "U1.B5",
+    "UW1.19"
+   ],
+   "legs": [
+    {
+     "pads": [
+      "U1.B5",
+      "UW1.19"
+     ],
+     "net": "WL_SDIO_D1",
+     "saved": true,
+     "refilled": true,
+     "measured": true,
+     "mm": 14.872104477390499,
+     "ps": 85.65231976246862,
+     "transitions": []
+    }
+   ],
+   "complete": true,
+   "board_mm": 14.872104477390499,
+   "board_ps": 85.65231976246862,
+   "transitions": 0
+  },
+  {
+   "pads": [
+    "U1.C6",
+    "UW1.18"
+   ],
+   "legs": [
+    {
+     "pads": [
+      "U1.C6",
+      "UW1.18"
+     ],
+     "net": "WL_SDIO_D0",
+     "saved": true,
+     "refilled": true,
+     "measured": true,
+     "mm": 19.912475142233895,
+     "ps": 118.62924856202417,
+     "transitions": [
+      {
+       "xy_mm": [
+        138.526,
+        107.2459
+       ],
+       "start": "F.Cu",
+       "end": "B.Cu"
+      },
+      {
+       "xy_mm": [
+        124.9452,
+        108.0739
+       ],
+       "start": "B.Cu",
+       "end": "F.Cu"
+      }
+     ]
+    }
+   ],
+   "complete": true,
+   "board_mm": 19.912475142233895,
+   "board_ps": 118.62924856202417,
+   "transitions": 2
+  },
+  {
+   "pads": [
+    "U1.C7",
+    "UW1.16"
+   ],
+   "legs": [
+    {
+     "pads": [
+      "U1.C7",
+      "UW1.16"
+     ],
+     "net": "WL_SDIO_CMD",
+     "saved": true,
+     "refilled": true,
+     "measured": true,
+     "mm": 19.975820482930157,
+     "ps": 118.99407086306621,
+     "transitions": [
+      {
+       "xy_mm": [
+        138.5044,
+        106.5959
+       ],
+       "start": "F.Cu",
+       "end": "B.Cu"
+      },
+      {
+       "xy_mm": [
+        124.9184,
+        106.7947
+       ],
+       "start": "B.Cu",
+       "end": "F.Cu"
+      }
+     ]
+    }
+   ],
+   "complete": true,
+   "board_mm": 19.975820482930157,
+   "board_ps": 118.99407086306621,
+   "transitions": 2
+  },
+  {
+   "pads": [
+    "U1.C5",
+    "UW1.14"
+   ],
+   "legs": [
+    {
+     "pads": [
+      "U1.C5",
+      "UW1.14"
+     ],
+     "net": "WL_SDIO_D2",
+     "saved": true,
+     "refilled": true,
+     "measured": true,
+     "mm": 20.063706405546093,
+     "ps": 119.54400747411371,
+     "transitions": [
+      {
+       "xy_mm": [
+        128.713,
+        106.483
+       ],
+       "start": "F.Cu",
+       "end": "B.Cu"
+      },
+      {
+       "xy_mm": [
+        124.185,
+        104.86
+       ],
+       "start": "B.Cu",
+       "end": "F.Cu"
+      }
+     ]
+    }
+   ],
+   "complete": true,
+   "board_mm": 20.063706405546093,
+   "board_ps": 119.54400747411371,
+   "transitions": 2
+  },
+  {
+   "pads": [
+    "U1.B3",
+    "UW1.41"
+   ],
+   "legs": [
+    {
+     "pads": [
+      "U1.B3",
+      "UW1.41"
+     ],
+     "net": "BT_UART_RTS_N",
+     "saved": true,
+     "refilled": true,
+     "measured": true,
+     "mm": 7.713335935766531,
+     "ps": 51.77525030872097,
+     "transitions": [
+      {
+       "xy_mm": [
+        136.848,
+        109.353
+       ],
+       "start": "F.Cu",
+       "end": "In2.Cu"
+      },
+      {
+       "xy_mm": [
+        136.252,
+        105.819
+       ],
+       "start": "In2.Cu",
+       "end": "F.Cu"
+      }
+     ]
+    }
+   ],
+   "complete": true,
+   "board_mm": 7.713335935766531,
+   "board_ps": 51.77525030872097,
+   "transitions": 2
+  },
+  {
+   "pads": [
+    "U1.B4",
+    "UW1.42"
+   ],
+   "legs": [
+    {
+     "pads": [
+      "U1.B4",
+      "UW1.42"
+     ],
+     "net": "BT_UART_TX",
+     "saved": true,
+     "refilled": true,
+     "measured": true,
+     "mm": 7.873001158180183,
+     "ps": 53.20973988590835,
+     "transitions": [
+      {
+       "xy_mm": [
+        137.276,
+        108.55
+       ],
+       "start": "F.Cu",
+       "end": "In2.Cu"
+      },
+      {
+       "xy_mm": [
+        136.392,
+        104.85
+       ],
+       "start": "In2.Cu",
+       "end": "F.Cu"
+      }
+     ]
+    }
+   ],
+   "complete": true,
+   "board_mm": 7.873001158180183,
+   "board_ps": 53.20973988590835,
+   "transitions": 2
+  },
+  {
+   "pads": [
+    "U1.A8",
+    "UW1.13"
+   ],
+   "legs": [
+    {
+     "pads": [
+      "U1.A8",
+      "UW1.13"
+     ],
+     "net": "WL_WAKE_AP",
+     "saved": true,
+     "refilled": true,
+     "measured": true,
+     "mm": 14.44239453467109,
+     "ps": 83.17750838154612,
+     "transitions": []
+    }
+   ],
+   "complete": true,
+   "board_mm": 14.44239453467109,
+   "board_ps": 83.17750838154612,
+   "transitions": 0
+  },
+  {
+   "pads": [
+    "R5.2",
+    "UW1.41"
+   ],
+   "legs": [
+    {
+     "pads": [
+      "R5.2",
+      "UW1.41"
+     ],
+     "net": "BT_UART_RTS_N",
+     "saved": true,
+     "refilled": true,
+     "measured": true,
+     "mm": 2.34648073580375,
+     "ps": 15.525606730761293,
+     "transitions": [
+      {
+       "xy_mm": [
+        136.252,
+        105.819
+       ],
+       "start": "B.Cu",
+       "end": "F.Cu"
+      }
+     ]
+    }
+   ],
+   "complete": true,
+   "board_mm": 2.34648073580375,
+   "board_ps": 15.525606730761293,
+   "transitions": 1
+  }
+ ],
+ "scope": "board copper only",
+ "passed": true
+}
