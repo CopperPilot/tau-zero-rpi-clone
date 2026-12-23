@@ -1,0 +1,617 @@
+{
+ "before_sha256": "fda70641f483379f38cda8095e33aff1be62fabf71d234f99052db2ad0708776",
+ "after_sha256": "8ca57e65bf72861b2e4b7a2e2546d0abe7f174f023879c024f02a0c048158f12",
+ "within_scope": true,
+ "violations": [],
+ "zone_changes": [],
+ "array_clearance": {
+  "arrays": [
+   "U1",
+   "UD1"
+  ],
+  "lands": 380,
+  "closest": {
+   "pad": "UD1.C9",
+   "via_xy": [
+    151.589429,
+    108.71091
+   ],
+   "gap_mm": 0.1000010000014346
+  },
+  "overlapping_lands": []
+ },
+ "board_keepouts": {
+  "margin_mm": 0,
+  "checked": {
+   "segment": 36,
+   "via": 5
+  },
+  "regions": [
+   {
+    "uuid": "294f4d4b-536e-4768-9e29-b288e9fcd6b3",
+    "name": "TF1 Hirose note 3 end",
+    "layers": [
+     "F.Cu"
+    ],
+    "tracks_forbidden": true,
+    "vias_forbidden": true,
+    "outline_mm": [
+     [
+      179.34,
+      103.15
+     ],
+     [
+      179.34,
+      100.6
+     ],
+     [
+      180.69,
+      100.6
+     ],
+     [
+      180.69,
+      103.15
+     ],
+     [
+      179.34,
+      103.15
+     ]
+    ],
+    "bounds_mm": [
+     179.34,
+     100.6,
+     180.69,
+     103.15
+    ]
+   },
+   {
+    "uuid": "510b2f93-bd98-41e6-b05b-abf1d7947eec",
+    "name": "ANT1_launch",
+    "layers": [
+     "F.Cu"
+    ],
+    "tracks_forbidden": false,
+    "vias_forbidden": true,
+    "outline_mm": [
+     [
+      145.5,
+      90.0
+     ],
+     [
+      150.5,
+      90.0
+     ],
+     [
+      150.5,
+      93.0
+     ],
+     [
+      145.5,
+      93.0
+     ],
+     [
+      145.5,
+      90.0
+     ]
+    ],
+    "bounds_mm": [
+     145.5,
+     90.0,
+     150.5,
+     93.0
+    ]
+   },
+   {
+    "uuid": "51275593-e70d-4eeb-badf-b693c6bd9e5e",
+    "name": "TF1 Hirose note 3 side_middle",
+    "layers": [
+     "F.Cu"
+    ],
+    "tracks_forbidden": true,
+    "vias_forbidden": true,
+    "outline_mm": [
+     [
+      169.54,
+      113.3
+     ],
+     [
+      169.54,
+      112.55
+     ],
+     [
+      173.14,
+      112.55
+     ],
+     [
+      173.14,
+      113.3
+     ],
+     [
+      169.54,
+      113.3
+     ]
+    ],
+    "bounds_mm": [
+     169.54,
+     112.55,
+     173.14,
+     113.3
+    ]
+   },
+   {
+    "uuid": "7d3e3d79-cd9f-49bf-ad0d-96d67ee72b65",
+    "name": "TF1 Hirose note 3 cross",
+    "layers": [
+     "F.Cu"
+    ],
+    "tracks_forbidden": true,
+    "vias_forbidden": true,
+    "outline_mm": [
+     [
+      169.64,
+      111.5
+     ],
+     [
+      169.64,
+      102.8
+     ],
+     [
+      171.24,
+      102.8
+     ],
+     [
+      171.24,
+      111.5
+     ],
+     [
+      169.64,
+      111.5
+     ]
+    ],
+    "bounds_mm": [
+     169.64,
+     102.8,
+     171.24,
+     111.5
+    ]
+   },
+   {
+    "uuid": "b53b0e4f-8f41-48dc-812a-672ceb919372",
+    "name": "ANT1_clear",
+    "layers": [
+     "In1.Cu",
+     "In2.Cu",
+     "In3.Cu",
+     "In4.Cu",
+     "B.Cu"
+    ],
+    "tracks_forbidden": true,
+    "vias_forbidden": true,
+    "outline_mm": [
+     [
+      145.5,
+      90.0
+     ],
+     [
+      150.5,
+      90.0
+     ],
+     [
+      150.5,
+      93.0
+     ],
+     [
+      145.5,
+      93.0
+     ],
+     [
+      145.5,
+      90.0
+     ]
+    ],
+    "bounds_mm": [
+     145.5,
+     90.0,
+     150.5,
+     93.0
+    ]
+   },
+   {
+    "uuid": "ce792830-62f0-4977-9ce9-74c2a57484b1",
+    "name": "TF1 Hirose note 3 side_start",
+    "layers": [
+     "F.Cu"
+    ],
+    "tracks_forbidden": true,
+    "vias_forbidden": true,
+    "outline_mm": [
+     [
+      165.09,
+      113.3
+     ],
+     [
+      165.09,
+      112.55
+     ],
+     [
+      168.34,
+      112.55
+     ],
+     [
+      168.34,
+      113.3
+     ],
+     [
+      165.09,
+      113.3
+     ]
+    ],
+    "bounds_mm": [
+     165.09,
+     112.55,
+     168.34,
+     113.3
+    ]
+   },
+   {
+    "uuid": "e1ee2d16-31eb-4574-9a2d-ca192174ea1e",
+    "name": "TF1 Hirose note 3 long",
+    "layers": [
+     "F.Cu"
+    ],
+    "tracks_forbidden": true,
+    "vias_forbidden": true,
+    "outline_mm": [
+     [
+      170.94,
+      112.2
+     ],
+     [
+      170.94,
+      111.5
+     ],
+     [
+      178.54,
+      111.5
+     ],
+     [
+      178.54,
+      112.2
+     ],
+     [
+      170.94,
+      112.2
+     ]
+    ],
+    "bounds_mm": [
+     170.94,
+     111.5,
+     178.54,
+     112.2
+    ]
+   }
+  ],
+  "scope": "Edited segments and through vias against board rule areas only. Check footprint-local restrictions and other copper with KiCad DRC."
+ },
+ "scope": {
+  "nets": [
+   "+3V3",
+   "FPC_GPIO_PC16",
+   "I2C0_SCL_PI5",
+   "I2C0_SDA_PI6",
+   "I2C1_SCL_PI7",
+   "STATUS_LED"
+  ],
+  "rip_up": [
+   "+3V3",
+   "FPC_GPIO_PC16",
+   "I2C0_SCL_PI5",
+   "I2C0_SDA_PI6",
+   "I2C1_SCL_PI7"
+  ],
+  "layers": [
+   "B.Cu",
+   "F.Cu",
+   "In2.Cu",
+   "In4.Cu"
+  ],
+  "reshape_zones": [],
+  "octilinear": true,
+  "no_retrace": true,
+  "min_width_mm": 0.1,
+  "through_vias_mm": [
+   [
+    0.3,
+    0.15
+   ],
+   [
+    0.35,
+    0.15
+   ],
+   [
+    0.4,
+    0.2
+   ],
+   [
+    0.45,
+    0.25
+   ]
+  ],
+  "net_min_width_mm": {
+   "I2C0_SDA_PI6": 0.105,
+   "+3V3": 0.18
+  },
+  "min_array_bore_gap_mm": 0.1
+ },
+ "unchanged_targets": [],
+ "changes": {
+  "+3V3": {
+   "removed": {
+    "vias": 0,
+    "via_sizes_mm": {},
+    "segments": 6,
+    "arcs": 0,
+    "widths_mm": [
+     0.18
+    ],
+    "planar_mm": 3.205403,
+    "layer_mm": {
+     "F.Cu": 3.205403
+    }
+   },
+   "added": {
+    "vias": 0,
+    "via_sizes_mm": {},
+    "segments": 3,
+    "arcs": 0,
+    "widths_mm": [
+     0.24
+    ],
+    "planar_mm": 2.822935,
+    "layer_mm": {
+     "In4.Cu": 2.822935
+    }
+   }
+  },
+  "FPC_GPIO_PC16": {
+   "removed": {
+    "vias": 1,
+    "via_sizes_mm": {
+     "0.3/0.15": 1
+    },
+    "segments": 2,
+    "arcs": 0,
+    "widths_mm": [
+     0.1
+    ],
+    "planar_mm": 1.811749,
+    "layer_mm": {
+     "B.Cu": 1.35213,
+     "F.Cu": 0.459619
+    }
+   },
+   "added": {
+    "vias": 1,
+    "via_sizes_mm": {
+     "0.3/0.15": 1
+    },
+    "segments": 2,
+    "arcs": 0,
+    "widths_mm": [
+     0.1
+    ],
+    "planar_mm": 1.811749,
+    "layer_mm": {
+     "B.Cu": 1.343079,
+     "F.Cu": 0.46867
+    }
+   }
+  },
+  "I2C0_SCL_PI5": {
+   "removed": {
+    "vias": 0,
+    "via_sizes_mm": {},
+    "segments": 4,
+    "arcs": 0,
+    "widths_mm": [
+     0.1
+    ],
+    "planar_mm": 13.04877,
+    "layer_mm": {
+     "In2.Cu": 13.04877
+    }
+   },
+   "added": {
+    "vias": 0,
+    "via_sizes_mm": {},
+    "segments": 4,
+    "arcs": 0,
+    "widths_mm": [
+     0.1
+    ],
+    "planar_mm": 12.726255,
+    "layer_mm": {
+     "In2.Cu": 12.726255
+    }
+   }
+  },
+  "I2C0_SDA_PI6": {
+   "removed": {
+    "vias": 0,
+    "via_sizes_mm": {},
+    "segments": 3,
+    "arcs": 0,
+    "widths_mm": [
+     0.105
+    ],
+    "planar_mm": 5.692346,
+    "layer_mm": {
+     "In2.Cu": 5.692346
+    }
+   },
+   "added": {
+    "vias": 0,
+    "via_sizes_mm": {},
+    "segments": 6,
+    "arcs": 0,
+    "widths_mm": [
+     0.105
+    ],
+    "planar_mm": 5.821219,
+    "layer_mm": {
+     "In2.Cu": 5.821219
+    }
+   }
+  },
+  "I2C1_SCL_PI7": {
+   "removed": {
+    "vias": 0,
+    "via_sizes_mm": {},
+    "segments": 4,
+    "arcs": 0,
+    "widths_mm": [
+     0.1
+    ],
+    "planar_mm": 15.28507,
+    "layer_mm": {
+     "In2.Cu": 15.28507
+    }
+   },
+   "added": {
+    "vias": 0,
+    "via_sizes_mm": {},
+    "segments": 5,
+    "arcs": 0,
+    "widths_mm": [
+     0.1
+    ],
+    "planar_mm": 15.2678,
+    "layer_mm": {
+     "In2.Cu": 15.2678
+    }
+   }
+  },
+  "STATUS_LED": {
+   "removed": {
+    "vias": 0,
+    "via_sizes_mm": {},
+    "segments": 0,
+    "arcs": 0,
+    "widths_mm": [],
+    "planar_mm": 0,
+    "layer_mm": {}
+   },
+   "added": {
+    "vias": 4,
+    "via_sizes_mm": {
+     "0.3/0.15": 4
+    },
+    "segments": 16,
+    "arcs": 0,
+    "widths_mm": [
+     0.1
+    ],
+    "planar_mm": 37.106698,
+    "layer_mm": {
+     "B.Cu": 16.373204,
+     "F.Cu": 7.825719,
+     "In2.Cu": 12.907775
+    }
+   }
+  }
+ },
+ "connectivity": {
+  "stable": true,
+  "preserved": true,
+  "unexpected": [],
+  "requested_joins": [
+   {
+    "net": "STATUS_LED",
+    "pads": [
+     "U1.G3",
+     "R7.1"
+    ],
+    "separate_before": true,
+    "connected_after": true,
+    "credited": true
+   }
+  ],
+  "required_joined": true,
+  "required_complete": true,
+  "unmet": [],
+  "remaining": {},
+  "completed": [
+   "STATUS_LED"
+  ],
+  "partial": [],
+  "pad_groups_joined": 1,
+  "baseline_refill": [],
+  "candidate_refill": [],
+  "saved": {
+   "pads": 1064,
+   "groups_before": 335,
+   "net_changes": [
+    {
+     "net": "STATUS_LED",
+     "before": 2,
+     "after": 1,
+     "pad_state": "complete"
+    }
+   ],
+   "joins": [
+    {
+     "net": "STATUS_LED",
+     "fragments": [
+      [
+       {
+        "pad": "U1.G3",
+        "uuid": "5afa0e08-08e8-485c-8830-4d619a57f797"
+       }
+      ],
+      [
+       {
+        "pad": "R7.1",
+        "uuid": "c98574aa-c328-4916-b549-aafd451b350a"
+       }
+      ]
+     ]
+    }
+   ],
+   "groups_after": 334,
+   "splits": []
+  },
+  "refilled": {
+   "pads": 1064,
+   "groups_before": 335,
+   "net_changes": [
+    {
+     "net": "STATUS_LED",
+     "before": 2,
+     "after": 1,
+     "pad_state": "complete"
+    }
+   ],
+   "joins": [
+    {
+     "net": "STATUS_LED",
+     "fragments": [
+      [
+       {
+        "pad": "U1.G3",
+        "uuid": "5afa0e08-08e8-485c-8830-4d619a57f797"
+       }
+      ],
+      [
+       {
+        "pad": "R7.1",
+        "uuid": "c98574aa-c328-4916-b549-aafd451b350a"
+       }
+      ]
+     ]
+    }
+   ],
+   "groups_after": 334,
+   "splits": []
+  }
+ }
+}

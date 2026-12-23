@@ -14,7 +14,7 @@ BOARD = Path(__file__).resolve().parents[2] / "hardware/tau-zero-rpi-clone.kicad
 CONTACTS = {
     "L2.2": ["R20.1", "R4.1", "R5.1", "R6.1", "R23.1", "RC1.1", "U61.3", "R38.1", "TF1.4", "CC6.1", "Q2.2"],
     "U2.12": ["RS7.1", "RP5.1", "RP7.1", "RH13.1", "R42.2", "RC3.1"],
-    "U1.K14": ["U1.K15", "RD5.2", "R49.2", "DP40.6", "CC5.2", "CC6.2", "C3.2", "RH15.2",
+    "U1.K14": ["U1.K15", "RD5.2", "R49.2", "DP40.6", "D2.1", "CC5.2", "CC6.2", "C3.2", "RH15.2",
                "R19.1", "ED9.3", "ED9.8"],
     "DP40.2": ["C3.1"],
     "U1.K3": ["ED10.2"],
@@ -26,6 +26,12 @@ CONTACTS = {
 # They include the traversed barrel, and do not imply timing signoff.
 THROUGH = {("U1.D1", "R38.2"): "U61.1", ("U1.F19", "RH13.2"): "Q4.2"}
 ROUTES = [
+    # Status drive path, both clocks in the escape,
+    # the separate pull-up leg and the local 3.3 V feed.
+    ("U1.G3", "R7.1", 42.),
+    ("U1.H4", "DP40.15", 19.), ("U1.G4", "DP40.5", 33.5),
+    ("RC4.2", "DP40.5", 32.5),
+    ("C43.1", "U1.D7", 10.), ("U1.D7", "R6.1", 3.5),
     # Both ends of RTS and its pull-up leg. Protect displaced SDIO,
     # Wi-Fi enable, PCM and header signals independently.
     ("U1.B3", "UW1.41", 8.), ("U1.B3", "R5.2", 7.), ("UW1.41", "R5.2", 3.),
@@ -111,6 +117,10 @@ ROUTES = [
 def inspect(path=BOARD):
     board, copper = ddr.load(path), routing.load(path)
     pins = {f"{p.ref}.{p.num}": p.net for p in copper.pads}
+    for pin, expected in {"U1.G3": "STATUS_LED", "R7.1": "STATUS_LED",
+                          "R7.2": "Net-(D2-A)", "D2.2": "Net-(D2-A)", "D2.1": "GND"}.items():
+        if pins.get(pin) != expected:
+            raise ValueError(f"Unexpected status LED net at {pin}, expected {expected}")
     power_on = {p for p, net in pins.items() if net == "PWRON"}
     if power_on != {"U2.14", "J1.18", "ED17.1", "CP13.1", "CP14.1"}:
         raise ValueError("Power-on signal endpoints changed")

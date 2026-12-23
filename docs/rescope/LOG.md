@@ -728,3 +728,11 @@ deficits and three factory DQ14 spacing dangers. A new A14 danger on
 the intermediate trial cleared after centering the T17 ground escape.
 The 33 JLCDFM checks still show 594 dangers and 885 warnings. 30 opens
 remain. Continue the status LED escape and protect the power feeds.
+
+## 24 Dec 2026 · Status LED and CPU supply loss
+
+[89a61ac5](led-v373/README.md) joins U1.G3 to R7.1. Saved and refilled
+opens fall from 30 to 29. JLCDFM goes from 594 / 885 to 590 / 899
+dangers / warnings with two In2 spacing dangers cleared. The proposed
+PWM2 crossing adds 5.229 mV at one CPU ball at 1 A. Exclude that route
+and try PWM1 beside the SD escape. Fabrication hold.
