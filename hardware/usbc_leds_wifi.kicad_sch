@@ -499,7 +499,7 @@
 (symbol (lib_id "lcsc:TUSB320LAIRWBR") (at 167.64 309.88 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (fields_autoplaced no) (uuid "6a1edcbd-0966-4c41-9664-27f2bbfe710d")
 (property "Reference" "U7" (at 153.67 296 0) (effects (font (size 1.05 1.05)) (justify left)))
 (property "Value" "TUSB320LAIRWBR" (at 153.67 298 0) (effects (font (size 1.05 1.05)) (justify left)))
-(property "Footprint" "lcsc:X2QFN-12_L1.6-W1.6-P0.40-TL" (at 153.67 300 0) (effects (font (size 1.05 1.05)) hide))
+(property "Footprint" "tau_zero:TUSB320LAI_RWB0012A_TI" (at 153.67 300 0) (effects (font (size 1.05 1.05)) hide))
 (property "Datasheet" "https://www.ti.com/lit/ds/symlink/tusb320lai.pdf" (at 153.67 302 0) (effects (font (size 1.05 1.05)) hide))
 (property "Description" "" (at 153.67 304 0) (effects (font (size 1.05 1.05)) hide))
 (property "MPN" "TUSB320LAIRWBR" (at 153.67 306 0) (effects (font (size 1.05 1.05)) hide))

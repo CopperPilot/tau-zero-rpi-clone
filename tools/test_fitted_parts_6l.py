@@ -11,9 +11,9 @@ def test_fitted_pin_and_land_tables():
     assert result.status == "PASS", result.findings
     diodes = {"ED2", "ED3", "ED4", "ED13", "ED14"}
     assert {k: row["matched"] for k, row in result.metrics["pin_tables"].items()} == {
-        "UD1": 96, "UW1": 47, "ED11": 6, "ED12": 6, **dict.fromkeys(diodes, 2)}
+        "U7": 12, "UD1": 96, "UW1": 47, "ED11": 6, "ED12": 6, **dict.fromkeys(diodes, 2)}
     assert diodes <= set(result.metrics["spacing_screen"]["evaluated_refs"])
-    assert {"UW1", "ED11", "ED12"} <= set(result.metrics["spacing_screen"]["evaluated_refs"])
+    assert {"U7", "UW1", "ED11", "ED12"} <= set(result.metrics["spacing_screen"]["evaluated_refs"])
     data = json.loads((parts.ROOT / "rea/parts-6l.json").read_text())
     samsung = data["pin_tables"]["UD1"]["pins"]
     assert samsung["M7"] == dict(name="NC", kind="passive", net="DDR_A15")

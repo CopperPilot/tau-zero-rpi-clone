@@ -476,3 +476,7 @@ f09cfa74 reaches all 11 pads from U2.15. 141 opens, 85 warnings, zero ERC findin
 ### 23 Dec 2026 · [USB-C shunt routing and mask review](cc-v317/README.md)
 
 All four CC signal and return paths pass the local budgets. The full configuration routing fell from 119.45 to 42.60 mm. JLCDFM moved from 731/783 to 720/792 dangers/warnings. No splits or new rule errors. Still 90 opens. Next close RTCLDO, ILIM and CU7 and rerun the power and clearance checks. Fabrication remains on hold.
+
+### 23 Dec 2026 · [Input programming, RTC and host controller](power-v320/README.md)
+
+e10d3553 closes three of 90 opens with no splits and no other KiCad violations. Four factory reviews link the 720 dangers and 789 warnings to the retained board. The combined power gate still fails U4 and U5 layout. Manufacturing remains on hold.

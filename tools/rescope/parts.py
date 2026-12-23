@@ -1,4 +1,4 @@
-"""Audit the fitted memory, radio and USB protectors against independent source tables and drawings."""
+"""Audit the fitted memory, radio, USB controller and protectors against independent source tables and drawings."""
 from __future__ import annotations
 
 import argparse
@@ -18,23 +18,23 @@ def audit(root=ROOT, tables=ROOT / "rea/parts-6l.json"):
     register = json.loads(tables.read_text())
     specs = {ref: pin_table.Table.model_validate(row) for ref, row in register["pin_tables"].items()}
     drawings = {name: lands.Drawing.model_validate(row) for name, row in register["land_patterns"].items()}
-    expected = {"UD1": 96, "UW1": 47, "ED11": 6, "ED12": 6, **dict.fromkeys(SHUNTS, 2)}
+    expected = {"U7": 12, "UD1": 96, "UW1": 47, "ED11": 6, "ED12": 6, **dict.fromkeys(SHUNTS, 2)}
     if {ref: len(t.pins) for ref, t in specs.items()} != expected:
-        raise ValueError("Require Samsung, AMPAK, both ST and five Nexperia protectors")
+        raise ValueError("Require TI, Samsung, AMPAK, both ST and five Nexperia protectors")
     registered = {ref: (code, set(d.lands)) for d in drawings.values() for ref, code in d.parts.items()}
     if registered != {ref: (s.lcsc, set(s.pins)) for ref, s in specs.items()}:
         raise ValueError("Reference drawings must cover the same parts and pins")
     project = root / "hardware" / STEM
     pcb = sexpr.load(project.with_suffix(".kicad_pcb"))
-    result = GateResult("parts-6l", "electrical", "Fitted memory, radio and USB protectors")
+    result = GateResult("parts-6l", "electrical", "Fitted memory, radio, USB controller and protectors")
     pin_table.check(pcb, project.with_suffix(".kicad_sch"), specs, result)
     lands.check(pcb, drawings, result)
     # The module has a project-local footprint. Preserve the earlier QFN comparison
     # and use the manufacturer's nominal outline, never an inference from its name.
     # ST DS4260 table 4. E1 and D maxima on the footprint axes.
     # The screen takes the union with the actual six leads and lands.
-    sizes = {"UW1": (12, 12), "ED11": (1.30, 1.70), "ED12": (1.30, 1.70)}
-    classes = {"UW1": "QFN", "ED11": "SOT", "ED12": "SOT"}
+    sizes = {"U7": (1.6, 1.6), "UW1": (12, 12), "ED11": (1.30, 1.70), "ED12": (1.30, 1.70)}
+    classes = {"U7": "QFN", "UW1": "QFN", "ED11": "SOT", "ED12": "SOT"}
     # Nexperia SOD882. A custom name must never remove these devices from spacing checks.
     sizes.update(dict.fromkeys(SHUNTS, (1.0, .6)))
     classes.update(dict.fromkeys(SHUNTS, "0402"))
