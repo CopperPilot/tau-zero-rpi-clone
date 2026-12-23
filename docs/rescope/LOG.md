@@ -566,3 +566,12 @@ dangers/warnings. Keep this as a routing checkpoint on the draft branch.
 The clock pull-up grows to 4.471 mm. One through via added. JLCDFM
 reported 667 dangers and 795 warnings. Widen the clock-to-data gap
 and review the mask opening at the power connection. Hold fabrication.
+
+## 23 Dec · [microSD protection and data](sd-v343/README.md)
+
+da7c93e6 closes both remaining SD data connections, taking 54 opens to
+52 with no other KiCad violations. Moved ED9 closer to the socket, gave
+its central ground a filled return and removed three vias overall.
+The assembly review fell to 26 pairs. JLCDFM shows 667 dangers and 786
+warnings. Three unnamed rows report truncated coverage. Continue reset
+routing and factory review. Fabrication remains on hold.

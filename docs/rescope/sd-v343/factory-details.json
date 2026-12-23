@@ -1,0 +1,608 @@
+[
+ {
+  "board": "1a1f6b42",
+  "checks": [
+   {
+    "check": "Routing layer analysis > Trace spacing",
+    "thresholds": "0.1mm 0.15mm",
+    "layers": [
+     {
+      "layer": "Inner layers",
+      "file": "tau-zero-rpi-clone-In2_Cu.g2",
+      "dangers": 9,
+      "warnings": 40,
+      "items": 9,
+      "located": 9,
+      "at_escape": [
+       {
+        "x": 141.51,
+        "y": 110.6,
+        "value": "0.09mm",
+        "shape1": "r3.93701",
+        "shape2": "r3.93701"
+       },
+       {
+        "x": 143.88,
+        "y": 112.67,
+        "value": "0.09mm",
+        "shape1": "r3.93701",
+        "shape2": "r3.93701"
+       }
+      ]
+     },
+     {
+      "layer": "Top copper",
+      "file": "tau-zero-rpi-clone-F_Cu.gtl",
+      "dangers": 44,
+      "warnings": 6,
+      "items": 44,
+      "located": 44,
+      "at_escape": [
+       {
+        "x": 141.92,
+        "y": 111.18,
+        "value": "0.1mm",
+        "shape1": "r3.93701",
+        "shape2": "r3.93701"
+       },
+       {
+        "x": 146.26,
+        "y": 112.75,
+        "value": "0.1mm",
+        "shape1": "r3.83858",
+        "shape2": "r3.83858"
+       },
+       {
+        "x": 146.72,
+        "y": 112.54,
+        "value": "0.1mm",
+        "shape1": "r3.83858",
+        "shape2": "r3.83858"
+       },
+       {
+        "x": 145.87,
+        "y": 112.65,
+        "value": "0.1mm",
+        "shape1": "r3.83858",
+        "shape2": "r3.83858"
+       },
+       {
+        "x": 146.04,
+        "y": 113.15,
+        "value": "0.1mm",
+        "shape1": "r3.83858",
+        "shape2": "r3.83858"
+       },
+       {
+        "x": 145.66,
+        "y": 111.29,
+        "value": "0.1mm",
+        "shape1": "r3.83858",
+        "shape2": "r3.83858"
+       },
+       {
+        "x": 146.18,
+        "y": 112.95,
+        "value": "0.1mm",
+        "shape1": "r3.83858",
+        "shape2": "r3.83858"
+       },
+       {
+        "x": 150.23,
+        "y": 108.99,
+        "value": "0.1mm",
+        "shape1": "r3.83858",
+        "shape2": "r3.83858"
+       },
+       {
+        "x": 146.81,
+        "y": 112.74,
+        "value": "0.1mm",
+        "shape1": "r3.83858",
+        "shape2": "r3.83858"
+       }
+      ]
+     },
+     {
+      "layer": "Bottom copper",
+      "file": "tau-zero-rpi-clone-B_Cu.gbl",
+      "dangers": 16,
+      "warnings": 13,
+      "items": 16,
+      "located": 16,
+      "at_escape": [
+       {
+        "x": 148.22,
+        "y": 108.45,
+        "value": "0.1mm",
+        "shape1": "r3.83858",
+        "shape2": "r3.83858"
+       },
+       {
+        "x": 155.45,
+        "y": 103.24,
+        "value": "0.1mm",
+        "shape1": "r3.83858",
+        "shape2": "r3.83858"
+       },
+       {
+        "x": 151.21,
+        "y": 108.13,
+        "value": "0.1mm",
+        "shape1": "r3.83858",
+        "shape2": "r3.83858"
+       },
+       {
+        "x": 148.11,
+        "y": 108.25,
+        "value": "0.1mm",
+        "shape1": "r3.83858",
+        "shape2": "r3.83858"
+       },
+       {
+        "x": 146.77,
+        "y": 108.78,
+        "value": "0.1mm",
+        "shape1": "r3.83858",
+        "shape2": "r3.83858"
+       }
+      ]
+     },
+     {
+      "layer": "Inner layers",
+      "file": "tau-zero-rpi-clone-In4_Cu.g4",
+      "dangers": 0,
+      "warnings": 2,
+      "items": 0,
+      "located": 0,
+      "at_escape": []
+     }
+    ]
+   },
+   {
+    "check": "Soldermask layer analysis > Solder mask opening exposing trace",
+    "thresholds": "0.08mm 0.15mm",
+    "layers": [
+     {
+      "layer": "Top soldermask",
+      "file": "tau-zero-rpi-clone-F_Mask.gts",
+      "dangers": 0,
+      "warnings": 19,
+      "items": 19,
+      "located": 19,
+      "at_escape": [
+       {
+        "x": 142.6,
+        "y": 113.08,
+        "value": "0.1mm",
+        "shape1": "r3.93701",
+        "shape2": "i274x.RoundRect.d27"
+       },
+       {
+        "x": 144.04,
+        "y": 113.37,
+        "value": "0.12mm",
+        "shape1": "r5.11811",
+        "shape2": "i274x.RoundRect.d22"
+       },
+       {
+        "x": 144.04,
+        "y": 112.41,
+        "value": "0.12mm",
+        "shape1": "r5.11811",
+        "shape2": "i274x.RoundRect.d22"
+       },
+       {
+        "x": 142.61,
+        "y": 112.18,
+        "value": "0.13mm",
+        "shape1": "r3.93701",
+        "shape2": "i274x.RoundRect.d27"
+       },
+       {
+        "x": 142.69,
+        "y": 112.88,
+        "value": "0.14mm",
+        "shape1": "r3.93701",
+        "shape2": "i274x.RoundRect.d27"
+       }
+      ]
+     },
+     {
+      "layer": "Bottom soldermask",
+      "file": "tau-zero-rpi-clone-B_Mask.gbs",
+      "dangers": 0,
+      "warnings": 42,
+      "items": 42,
+      "located": 42,
+      "at_escape": [
+       {
+        "x": 146.45,
+        "y": 105.04,
+        "value": "0.11mm",
+        "shape1": "r11.811",
+        "shape2": "i274x.RoundRect.d32"
+       },
+       {
+        "x": 134.67,
+        "y": 95.44,
+        "value": "0.11mm",
+        "shape1": "r17.7165",
+        "shape2": "oval41.7323x82.6772"
+       },
+       {
+        "x": 135.26,
+        "y": 96.5,
+        "value": "0.14mm",
+        "shape1": "r9.84252",
+        "shape2": "oval41.7323x82.6772"
+       },
+       {
+        "x": 147.52,
+        "y": 105.08,
+        "value": "0.14mm",
+        "shape1": "r11.811",
+        "shape2": "i274x.RoundRect.d32"
+       },
+       {
+        "x": 159.71,
+        "y": 106.62,
+        "value": "0.15mm",
+        "shape1": "r9.84252",
+        "shape2": "i274x.RoundRect.d29"
+       },
+       {
+        "x": 144.88,
+        "y": 113.35,
+        "value": "0.15mm",
+        "shape1": "r17.7165",
+        "shape2": "i274x.RoundRect.d26"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "check": "Silkscreen layer analysis > Silkscreen line width",
+    "thresholds": "0.1mm 0.15mm",
+    "layers": [
+     {
+      "layer": "Top silkscreen",
+      "file": "tau-zero-rpi-clone-F_Silkscreen.gto",
+      "dangers": 0,
+      "warnings": 1,
+      "items": 1,
+      "located": 1,
+      "at_escape": [
+       {
+        "x": 171.05,
+        "y": 94.01,
+        "value": "0.12mm",
+        "shape1": "r4.72441",
+        "shape2": "null"
+       }
+      ]
+     },
+     {
+      "layer": "Bottom silkscreen",
+      "file": "tau-zero-rpi-clone-B_Silkscreen.gbo",
+      "dangers": 0,
+      "warnings": 0,
+      "items": 0,
+      "located": 0,
+      "at_escape": []
+     }
+    ]
+   },
+   {
+    "check": "Routing layer analysis > Via to pad",
+    "thresholds": "0.1mm 0.15mm",
+    "layers": [
+     {
+      "layer": "Top copper",
+      "file": "tau-zero-rpi-clone-F_Cu.gtl",
+      "dangers": 0,
+      "warnings": 4,
+      "items": 4,
+      "located": 4,
+      "at_escape": [
+       {
+        "x": 134.18,
+        "y": 96.11,
+        "value": "0.13mm",
+        "shape1": "r9.84252",
+        "shape2": "i274x.RoundRect.d44"
+       },
+       {
+        "x": 141.66,
+        "y": 112.91,
+        "value": "0.13mm",
+        "shape1": "r9.84252",
+        "shape2": "i274x.RoundRect.d26"
+       }
+      ]
+     },
+     {
+      "layer": "Bottom copper",
+      "file": "tau-zero-rpi-clone-B_Cu.gbl",
+      "dangers": 0,
+      "warnings": 6,
+      "items": 6,
+      "located": 6,
+      "at_escape": [
+       {
+        "x": 133.35,
+        "y": 100.64,
+        "value": "0.1mm",
+        "shape1": "r5.90551",
+        "shape2": "i274x.RoundRect.d48"
+       },
+       {
+        "x": 158.45,
+        "y": 113.09,
+        "value": "0.11mm",
+        "shape1": "r9.84252",
+        "shape2": "i274x.RoundRect.d25"
+       },
+       {
+        "x": 134.8,
+        "y": 100.67,
+        "value": "0.11mm",
+        "shape1": "r5.90551",
+        "shape2": "i274x.RoundRect.d48"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "board": "da7c93e6",
+  "checks": [
+   {
+    "check": "Routing layer analysis > Plated through-hole to trace clearance",
+    "thresholds": "0.18mm 0.23mm",
+    "layers": [
+     {
+      "layer": "tau-zero-rpi-clone-In2_Cu.g2",
+      "file": "tau-zero-rpi-clone-In2_Cu.g2",
+      "dangers": 0,
+      "warnings": 50,
+      "items": 50,
+      "located": 0,
+      "at_escape": []
+     },
+     {
+      "layer": "tau-zero-rpi-clone-In4_Cu.g4",
+      "file": "tau-zero-rpi-clone-In4_Cu.g4",
+      "dangers": 0,
+      "warnings": 25,
+      "items": 25,
+      "located": 0,
+      "at_escape": []
+     },
+     {
+      "layer": "tau-zero-rpi-clone-F_Cu.gtl",
+      "file": "tau-zero-rpi-clone-F_Cu.gtl",
+      "dangers": 0,
+      "warnings": 50,
+      "items": 50,
+      "located": 0,
+      "at_escape": []
+     },
+     {
+      "layer": "tau-zero-rpi-clone-B_Cu.gbl",
+      "file": "tau-zero-rpi-clone-B_Cu.gbl",
+      "dangers": 0,
+      "warnings": 50,
+      "items": 50,
+      "located": 0,
+      "at_escape": []
+     }
+    ]
+   },
+   {
+    "check": "Soldermask layer analysis > Soldermask bridge",
+    "thresholds": "0.1mm 0.15mm",
+    "layers": [
+     {
+      "layer": "tau-zero-rpi-clone-F_Mask.gts",
+      "file": "tau-zero-rpi-clone-F_Mask.gts",
+      "dangers": 2,
+      "warnings": 12,
+      "items": 2,
+      "located": 0,
+      "at_escape": []
+     },
+     {
+      "layer": "tau-zero-rpi-clone-B_Mask.gbs",
+      "file": "tau-zero-rpi-clone-B_Mask.gbs",
+      "dangers": 0,
+      "warnings": 1,
+      "items": 0,
+      "located": 0,
+      "at_escape": []
+     }
+    ]
+   },
+   {
+    "check": "Routing layer analysis > Pad spacing",
+    "thresholds": "0.1mm 0.15mm",
+    "layers": [
+     {
+      "layer": "tau-zero-rpi-clone-In2_Cu.g2",
+      "file": "tau-zero-rpi-clone-In2_Cu.g2",
+      "dangers": 0,
+      "warnings": 34,
+      "items": 0,
+      "located": 0,
+      "at_escape": []
+     },
+     {
+      "layer": "tau-zero-rpi-clone-In4_Cu.g4",
+      "file": "tau-zero-rpi-clone-In4_Cu.g4",
+      "dangers": 0,
+      "warnings": 29,
+      "items": 0,
+      "located": 0,
+      "at_escape": []
+     },
+     {
+      "layer": "tau-zero-rpi-clone-F_Cu.gtl",
+      "file": "tau-zero-rpi-clone-F_Cu.gtl",
+      "dangers": 2,
+      "warnings": 48,
+      "items": 2,
+      "located": 0,
+      "at_escape": []
+     },
+     {
+      "layer": "tau-zero-rpi-clone-In1_Cu.g1",
+      "file": "tau-zero-rpi-clone-In1_Cu.g1",
+      "dangers": 0,
+      "warnings": 26,
+      "items": 0,
+      "located": 0,
+      "at_escape": []
+     },
+     {
+      "layer": "tau-zero-rpi-clone-In3_Cu.g3",
+      "file": "tau-zero-rpi-clone-In3_Cu.g3",
+      "dangers": 0,
+      "warnings": 26,
+      "items": 0,
+      "located": 0,
+      "at_escape": []
+     },
+     {
+      "layer": "tau-zero-rpi-clone-B_Cu.gbl",
+      "file": "tau-zero-rpi-clone-B_Cu.gbl",
+      "dangers": 0,
+      "warnings": 50,
+      "items": 0,
+      "located": 0,
+      "at_escape": []
+     }
+    ]
+   }
+  ],
+  "unlabelled_rows": [
+   {
+    "row_index": 6,
+    "summary": {
+     "section": "Routing layer analysis",
+     "check": "",
+     "danger": 33,
+     "warning": 6,
+     "good": 11
+    },
+    "modal": {
+     "description": "Note: This analysis item has 86 results, only showing the first 50 results 。",
+     "alert_thresholds": "0.1mm 0.15mm",
+     "layers": [
+      {
+       "layer": "tau-zero-rpi-clone-In4_Cu.g4",
+       "file": "tau-zero-rpi-clone-In4_Cu.g4",
+       "danger": 33,
+       "warning": 6,
+       "good": 11,
+       "selected": true
+      }
+     ],
+     "title": "Routing layer analysis >"
+    }
+   },
+   {
+    "row_index": 11,
+    "summary": {
+     "section": "Routing layer analysis",
+     "check": "",
+     "danger": 107,
+     "warning": 83,
+     "good": 10
+    },
+    "modal": {
+     "description": "Note: This analysis item has 820 results, only showing the first 50 results 。",
+     "alert_thresholds": "0.1mm 0.15mm",
+     "layers": [
+      {
+       "layer": "tau-zero-rpi-clone-In2_Cu.g2",
+       "file": "tau-zero-rpi-clone-In2_Cu.g2",
+       "danger": 10,
+       "warning": 40,
+       "good": 0,
+       "selected": true
+      },
+      {
+       "layer": "tau-zero-rpi-clone-In4_Cu.g4",
+       "file": "tau-zero-rpi-clone-In4_Cu.g4",
+       "danger": 0,
+       "warning": 40,
+       "good": 10,
+       "selected": false
+      },
+      {
+       "layer": "tau-zero-rpi-clone-F_Cu.gtl",
+       "file": "tau-zero-rpi-clone-F_Cu.gtl",
+       "danger": 50,
+       "warning": 0,
+       "good": 0,
+       "selected": false
+      },
+      {
+       "layer": "tau-zero-rpi-clone-B_Cu.gbl",
+       "file": "tau-zero-rpi-clone-B_Cu.gbl",
+       "danger": 47,
+       "warning": 3,
+       "good": 0,
+       "selected": false
+      }
+     ],
+     "title": "Routing layer analysis >"
+    }
+   },
+   {
+    "row_index": 13,
+    "summary": {
+     "section": "Routing layer analysis",
+     "check": "",
+     "danger": 150,
+     "warning": 0,
+     "good": 0
+    },
+    "modal": {
+     "description": "Note: This analysis item has 805 results, only showing the first 50 results 。",
+     "alert_thresholds": "0.1mm 0.15mm",
+     "layers": [
+      {
+       "layer": "tau-zero-rpi-clone-In4_Cu.g4",
+       "file": "tau-zero-rpi-clone-In4_Cu.g4",
+       "danger": 50,
+       "warning": 0,
+       "good": 0,
+       "selected": true
+      },
+      {
+       "layer": "tau-zero-rpi-clone-In1_Cu.g1",
+       "file": "tau-zero-rpi-clone-In1_Cu.g1",
+       "danger": 50,
+       "warning": 0,
+       "good": 0,
+       "selected": false
+      },
+      {
+       "layer": "tau-zero-rpi-clone-In3_Cu.g3",
+       "file": "tau-zero-rpi-clone-In3_Cu.g3",
+       "danger": 50,
+       "warning": 0,
+       "good": 0,
+       "selected": false
+      }
+     ],
+     "title": "Routing layer analysis >"
+    }
+   }
+  ]
+ }
+]
