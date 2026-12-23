@@ -492,3 +492,7 @@ ba6206fe takes 87 → 85 opens and retains zero saved/refilled rule and parity v
 ### 23 Dec 2026 · [Protect the lower 3.3 V path](plane-v324/README.md)
 
 38c18f79 restores 0.338 mm between the header pins without changing connectivity. The 500 mA DC sensitivity case falls from 44.721 to 21.160 mV. The prior 5e290101 DFM result was recovered at 714 dangers and 775 warnings. Fabrication remains on hold.
+
+### 23 Dec 2026 · [Fixed antenna window and Q2 assembly dot](antenna-v325/README.md)
+
+474c1338 clears all six layers and restores the seven connections affected by the move. It retains 85 opens including the radio feed. Plotted marks pass 20/20. The antenna keepout costs 15.631 mV in the 500 mA model. JLCDFM reports 712 dangers and 775 warnings. Fabrication hold.

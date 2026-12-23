@@ -9,7 +9,7 @@ prepares the two silk plots with the 0.20 mm pad margin also applied to exterior
 Four loose dots remained on the front after ED11, ED16, ED17 and Q4 moved to the rear.
 A fifth marked a removed part, ED6, near the present ED24. Tracking their UUIDs back to
 3e5d9c2 identifies the old locations. Move four, remove the fifth, retain U6 and Q5,
-add fourteen. The [manifest](../../../rea/orientation-6l.json) associates all twenty
+add fourteen. The [manifest](../../../rea/tau-zero-rpi-clone.legend.json) associates all twenty
 dots with actual 1/A1 positions. The test rejects a wrong face, a moved anchor,
 a missing or stale dot and a dot closer to another pin of the same part.
 Three legend overlaps in the first placement trial excluded that trial.
