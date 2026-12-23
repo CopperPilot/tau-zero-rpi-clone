@@ -53,9 +53,16 @@ def test_lot_prices_and_failing_retail_inventory():
 
     row = {"LCSC Part #": "C123", "Designator": "R1,R2"}
     p = PartInfo("C123", True, stock=10, tiers=[dict(price=.4, **{"from": 1}),
-                                                 dict(price=.31, **{"from": 10})])
+                                                 dict(price=.31, **{"from": 10}),
+                                                 dict(price=.25, **{"from": 20})],
+                 min_purchase_num=8, least_patch_number=15, loss_number=5)
     result = availability.line(row, p, 9, "snapshot")
     assert result["dollars_five"] == Decimal("3.10") and result["jlc_enough"] and not result["retail_enough"]
+    assert result["plan"] == 20 and result["margin"] == -10 and not result["plan_enough"]
+    assert result["dollars_plan"] == Decimal("5") and result["plan_tier_from"] == 20
+    p.loss_number = None
+    with pytest.raises(ValueError, match="loss"):
+        availability.line(row, p, 20, "snapshot")
     with pytest.raises(ValueError):
         availability.line(row, p, None, "snapshot")
     with pytest.raises(ValueError):
