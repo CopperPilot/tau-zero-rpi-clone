@@ -21,7 +21,7 @@ def audit():
         sha256=hashlib.sha256(source.read_bytes()).hexdigest(),
         basis="engineering choice",
         parts={ref: "C170153" for ref in refs},
-        bottom_refs="CD2 CD3 CD4 CD5 CP12 CP15 CS14".split(),
+        bottom_refs="CD2 CD3 CD4 CD5 CP12 CP15 CS11 CS14".split(),
         lands=pair(.320, .460, .400),
         separate_paste=pair(.345, .318, .360),
         offset_paste_pins={"1", "2"},
