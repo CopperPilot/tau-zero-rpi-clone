@@ -1,0 +1,260 @@
+{
+ "board_sha256": "49ca913717d1ec8469d2c787106446b70464dbd03fb80ede50df8c131f4bfe49",
+ "refill_stable": true,
+ "paths": [
+  {
+   "pads": [
+    "U1.T14",
+    "UD1.J7"
+   ],
+   "legs": [
+    {
+     "pads": [
+      "U1.T14",
+      "UD1.J7"
+     ],
+     "net": "DDR_CK_P",
+     "saved": true,
+     "refilled": true,
+     "measured": true,
+     "mm": 11.697013905653439,
+     "ps": 78.31742001566329,
+     "transitions": [
+      {
+       "xy_mm": [
+        149.223186,
+        103.094607
+       ],
+       "start": "F.Cu",
+       "end": "In2.Cu"
+      },
+      {
+       "xy_mm": [
+        153.884974,
+        104.615365
+       ],
+       "start": "In2.Cu",
+       "end": "F.Cu"
+      }
+     ]
+    }
+   ],
+   "complete": true,
+   "board_mm": 11.697013905653439,
+   "board_ps": 78.31742001566329,
+   "transitions": 2
+  },
+  {
+   "pads": [
+    "U1.U14",
+    "UD1.K7"
+   ],
+   "legs": [
+    {
+     "pads": [
+      "U1.U14",
+      "UD1.K7"
+     ],
+     "net": "DDR_CK_N",
+     "saved": true,
+     "refilled": true,
+     "measured": true,
+     "mm": 12.200432521660785,
+     "ps": 82.60981258079465,
+     "transitions": [
+      {
+       "xy_mm": [
+        149.223186,
+        102.544607
+       ],
+       "start": "F.Cu",
+       "end": "In2.Cu"
+      },
+      {
+       "xy_mm": [
+        154.273884,
+        104.226455
+       ],
+       "start": "In2.Cu",
+       "end": "F.Cu"
+      }
+     ]
+    }
+   ],
+   "complete": true,
+   "board_mm": 12.200432521660785,
+   "board_ps": 82.60981258079465,
+   "transitions": 2
+  },
+  {
+   "pads": [
+    "U1.U2",
+    "UD1.F3"
+   ],
+   "legs": [
+    {
+     "pads": [
+      "U1.U2",
+      "UD1.F3"
+     ],
+     "net": "DDR_DQS0_P",
+     "saved": true,
+     "refilled": true,
+     "measured": true,
+     "mm": 13.900506064202307,
+     "ps": 94.52765758398236,
+     "transitions": [
+      {
+       "xy_mm": [
+        149.6394,
+        110.6109
+       ],
+       "start": "F.Cu",
+       "end": "In2.Cu"
+      },
+      {
+       "xy_mm": [
+        155.679429,
+        106.53591
+       ],
+       "start": "In2.Cu",
+       "end": "F.Cu"
+      }
+     ]
+    }
+   ],
+   "complete": true,
+   "board_mm": 13.900506064202307,
+   "board_ps": 94.52765758398236,
+   "transitions": 2
+  },
+  {
+   "pads": [
+    "U1.V2",
+    "UD1.G3"
+   ],
+   "legs": [
+    {
+     "pads": [
+      "U1.V2",
+      "UD1.G3"
+     ],
+     "net": "DDR_DQS0_N",
+     "saved": true,
+     "refilled": true,
+     "measured": true,
+     "mm": 13.675332215571915,
+     "ps": 94.51779006510904,
+     "transitions": [
+      {
+       "xy_mm": [
+        149.1894,
+        110.6859
+       ],
+       "start": "F.Cu",
+       "end": "In2.Cu"
+      },
+      {
+       "xy_mm": [
+        155.679429,
+        105.98591
+       ],
+       "start": "In2.Cu",
+       "end": "F.Cu"
+      }
+     ]
+    }
+   ],
+   "complete": true,
+   "board_mm": 13.675332215571915,
+   "board_ps": 94.51779006510904,
+   "transitions": 2
+  },
+  {
+   "pads": [
+    "U1.R2",
+    "UD1.C7"
+   ],
+   "legs": [
+    {
+     "pads": [
+      "U1.R2",
+      "UD1.C7"
+     ],
+     "net": "DDR_DQS1_P",
+     "saved": true,
+     "refilled": true,
+     "measured": true,
+     "mm": 17.03763981981877,
+     "ps": 101.6274232748932,
+     "transitions": [
+      {
+       "xy_mm": [
+        146.185165,
+        112.236232
+       ],
+       "start": "F.Cu",
+       "end": "B.Cu"
+      },
+      {
+       "xy_mm": [
+        153.919429,
+        109.18591
+       ],
+       "start": "B.Cu",
+       "end": "F.Cu"
+      }
+     ]
+    }
+   ],
+   "complete": true,
+   "board_mm": 17.03763981981877,
+   "board_ps": 101.6274232748932,
+   "transitions": 2
+  },
+  {
+   "pads": [
+    "U1.R1",
+    "UD1.B7"
+   ],
+   "legs": [
+    {
+     "pads": [
+      "U1.R1",
+      "UD1.B7"
+     ],
+     "net": "DDR_DQS1_N",
+     "saved": true,
+     "refilled": true,
+     "measured": true,
+     "mm": 17.00628640004639,
+     "ps": 101.44685077151455,
+     "transitions": [
+      {
+       "xy_mm": [
+        146.185165,
+        111.686232
+       ],
+       "start": "F.Cu",
+       "end": "B.Cu"
+      },
+      {
+       "xy_mm": [
+        153.919429,
+        109.73591
+       ],
+       "start": "B.Cu",
+       "end": "F.Cu"
+      }
+     ]
+    }
+   ],
+   "complete": true,
+   "board_mm": 17.00628640004639,
+   "board_ps": 101.44685077151455,
+   "transitions": 2
+  }
+ ],
+ "scope": "board copper only",
+ "passed": true
+}

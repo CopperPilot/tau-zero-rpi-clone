@@ -667,3 +667,12 @@ layout restores the clock width, avoids array lands, and recovers
 independent replot pass. JLCDFM reports 614 dangers and 880 warnings.
 The wider audit still has profile conflicts and open electrical checks.
 Keep the hold.
+
+## 24 Dec 2026 · Clock flight and spacing
+
+[The c30870c8 checkpoint](clock-v365/README.md) keeps the two clock
+vias on each leg, reduces CK skew from 4.292 to 0.192 ps and removes
+11 CA flight errors using the same v366 pin model. KiCad still finds
+33 opens. The 615th JLCDFM danger is on the unchanged back layer.
+Repair the repeated A15 turns and check the other rows separately.
+Keep the fabrication hold.

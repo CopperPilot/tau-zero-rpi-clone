@@ -1,0 +1,80 @@
+[
+ {
+  "severity": "error",
+  "message": "DDR_CK: DDR_CK_P/DDR_CK_N skew 0.50 mm (allowed 0.1 mm)",
+  "where": "DDR_CK",
+  "fix": ""
+ },
+ {
+  "severity": "error",
+  "message": "DDR_DQS0: DDR_DQS0_P/DDR_DQS0_N skew 0.23 mm (allowed 0.1 mm)",
+  "where": "DDR_DQS0",
+  "fix": ""
+ },
+ {
+  "severity": "error",
+  "message": "DDR_DQS0: DDR_DQS0_P/DDR_DQS0_N is about 118 ohm differential on In2.Cu (width 0.09 mm, gap 0.202 mm); target 100 ohm",
+  "where": "DDR_DQS0",
+  "fix": ""
+ },
+ {
+  "severity": "error",
+  "message": "DDR_DQS1: DDR_DQS1_P/DDR_DQS1_N is about 119 ohm differential on B.Cu (width 0.1 mm, gap 0.306 mm); target 100 ohm",
+  "where": "DDR_DQS1",
+  "fix": ""
+ },
+ {
+  "severity": "error",
+  "message": "DDR_CA: lengths spread 9.60 mm (longest DDR_A3 24.63, shortest DDR_CKE 15.03); allowed 2.5 mm",
+  "where": "DDR_CA",
+  "fix": ""
+ },
+ {
+  "severity": "error",
+  "message": "DDR_CA: 25 nets miss 50 ohm: ['DDR_A0 58 ohm on In2.Cu at 0.1 mm', 'DDR_A1 61 ohm on F.Cu at 0.1 mm', 'DDR_A10 62 ohm on F.Cu at 0.0975 mm', 'DDR_A11 62 ohm on F.Cu at 0.0975 mm', 'DDR_A12 62 ohm on F.Cu at 0.0975 mm']",
+  "where": "DDR_CA",
+  "fix": ""
+ },
+ {
+  "severity": "error",
+  "message": "DDR_BYTE0: lengths spread 6.50 mm (longest DDR_DQ4 18.79, shortest DDR_DM0 12.29); allowed 1.25 mm",
+  "where": "DDR_BYTE0",
+  "fix": ""
+ },
+ {
+  "severity": "error",
+  "message": "DDR_BYTE0: 9 nets miss 50 ohm: ['DDR_DM0 62 ohm on B.Cu at 0.0975 mm', 'DDR_DQ0 61 ohm on B.Cu at 0.1 mm', 'DDR_DQ1 61 ohm on B.Cu at 0.1 mm', 'DDR_DQ2 62 ohm on B.Cu at 0.0975 mm', 'DDR_DQ3 61 ohm on B.Cu at 0.1 mm']",
+  "where": "DDR_BYTE0",
+  "fix": ""
+ },
+ {
+  "severity": "error",
+  "message": "DDR_BYTE1: lengths spread 3.41 mm (longest DDR_DQ13 16.79, shortest DDR_DM1 13.37); allowed 1.25 mm",
+  "where": "DDR_BYTE1",
+  "fix": ""
+ },
+ {
+  "severity": "error",
+  "message": "DDR_BYTE1: 9 nets miss 50 ohm: ['DDR_DM1 61 ohm on B.Cu at 0.1 mm', 'DDR_DQ10 61 ohm on F.Cu at 0.1 mm', 'DDR_DQ11 62 ohm on F.Cu at 0.0975 mm', 'DDR_DQ12 61 ohm on F.Cu at 0.1 mm', 'DDR_DQ13 62 ohm on F.Cu at 0.0975 mm']",
+  "where": "DDR_BYTE1",
+  "fix": ""
+ },
+ {
+  "severity": "error",
+  "message": "USB_DIFF: USB0_DP/USB0_DM is about 107 ohm differential on In2.Cu (width 0.1 mm, gap 0.118 mm); target 90 ohm",
+  "where": "USB_DIFF",
+  "fix": ""
+ },
+ {
+  "severity": "error",
+  "message": "USB_DIFF: USB1_DP/USB1_DM is about 102 ohm differential on In2.Cu (width 0.115 mm, gap 0.145 mm); target 90 ohm",
+  "where": "USB_DIFF",
+  "fix": ""
+ },
+ {
+  "severity": "error",
+  "message": "USB_DIFF: USB2_DP/USB2_DM is about 115 ohm differential on In2.Cu (width 0.1 mm, gap 0.272 mm); target 90 ohm",
+  "where": "USB_DIFF",
+  "fix": ""
+ }
+]

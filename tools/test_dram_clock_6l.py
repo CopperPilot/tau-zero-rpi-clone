@@ -1,0 +1,42 @@
+"""Board-level DDR3L flight screens. Package and receiver margins need separate evidence."""
+from pathlib import Path
+
+import yaml
+
+from rea_hardware.gates import ddr
+
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def test_memory_clock_and_address_flight():
+    b = ddr.load(ROOT / "hardware/tau-zero-rpi-clone.kicad_pcb")
+    spec = yaml.safe_load((ROOT / "rea/spec.yaml").read_text())["electrical"]
+    assert spec["ddr_rules"] == "micron-tn4113-ddr3"
+    _, budget = ddr.rules_for(b, spec["ddr_rules"])
+    groups = {g["name"]: g for g in spec["high_speed"]}
+    clock = groups["DDR_CK"]
+    assert set(clock["nets"]) == {"DDR_CK_P", "DDR_CK_N"}
+    assert clock["tolerance_mm"] <= .1 and clock["max_vias"] <= 2
+    assert not b.land_errors
+
+    def path(net):
+        terminals = [p for p in b.pads if p.net == net]
+        assert sum(p.dram for p in terminals) == 1, net
+        assert all(p.land is not None for p in terminals), net
+        measured = ddr.measure(b, net)
+        assert measured and len(measured.paths) == 1, net
+        return measured
+
+    p, n = (path(net) for net in clock["nets"])
+    assert len(p.vias) == len(n.vias) <= clock["max_vias"]
+    assert abs(p.mm - n.mm) <= clock["tolerance_mm"]
+    assert abs(p.ps - n.ps) <= budget["ck_pn"] <= 2
+    reference = (p.ps + n.ps) / 2
+    ca = groups["DDR_CA"]["nets"]
+    assert len(set(ca)) == len(ca) == 25
+    # M7 is an unconnected die pad on the fitted 4 Gb option. Retain the
+    # project's A15 routing allowance for the alternate without qualifying it.
+    assert "DDR_A15" in ca
+    for net in ca:
+        assert abs(path(net).ps - reference) <= budget["ca_ck"] <= 44, net
