@@ -1,0 +1,42 @@
+{
+  "id": "stock",
+  "stage": "electrical",
+  "title": "Point in time sourcing audit, independent live API captures",
+  "status": "FAIL",
+  "findings": [
+    {
+      "severity": "error",
+      "message": "C59461 LCSC stock 0, need 20",
+      "where": "C41,C43,CW23,CW25",
+      "fix": ""
+    },
+    {
+      "severity": "error",
+      "message": "C17531353 LCSC stock 2, need 5",
+      "where": "ANT1",
+      "fix": ""
+    },
+    {
+      "severity": "info",
+      "message": "65 extended parts (each adds a JLCPCB feeder fee); prefer basic parts where equivalent",
+      "where": "",
+      "fix": ""
+    }
+  ],
+  "metrics": {
+    "stock_boards": 5,
+    "placed_symbols": 201,
+    "unique_parts": 69,
+    "extended_parts": 65
+  },
+  "evidence": [
+    "build/rea/parts.json"
+  ],
+  "seconds": 0.0,
+  "bom_sha256": "48f6b247701b777b65dcd5315a9705986d7e4c224782deb8f6d36d99533c3efb",
+  "basis": "Nominal five-board fitted quantities only. No attrition, MOQ, setup, assembly, PCB, tax or delivery. No quote.",
+  "jlc_enough": 69,
+  "lcsc_enough": 67,
+  "lines": 69,
+  "components_USD": 216.77
+}

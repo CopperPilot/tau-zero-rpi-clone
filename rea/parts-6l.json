@@ -806,6 +806,96 @@
           "net": "USB1_DM"
         }
       }
+    },
+    "ED2": {
+      "source": "Nexperia PESD24VF1BL Table 2, Fig 9. https://datasheet.lcsc.com/datasheet/pdf/a0a13a37652c10ad2f9b1e7a586598b3.pdf",
+      "sha256": "cbeb9da9c31a4ff082663662ddfb121807c3ee81e26beef81838e7473a80dab8",
+      "lcsc": "C2443373",
+      "mpn": "PESD24VF1BLYL",
+      "pins": {
+        "1": {
+          "name": "K1",
+          "kind": "passive",
+          "net": "/Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS"
+        },
+        "2": {
+          "name": "K2",
+          "kind": "passive",
+          "net": "GND"
+        }
+      }
+    },
+    "ED3": {
+      "source": "Nexperia PESD24VF1BL Table 2, Fig 9. https://datasheet.lcsc.com/datasheet/pdf/a0a13a37652c10ad2f9b1e7a586598b3.pdf",
+      "sha256": "cbeb9da9c31a4ff082663662ddfb121807c3ee81e26beef81838e7473a80dab8",
+      "lcsc": "C2443373",
+      "mpn": "PESD24VF1BLYL",
+      "pins": {
+        "1": {
+          "name": "K1",
+          "kind": "passive",
+          "net": "/Dual USB-C Power and Data, Status LEDs/TYPEC1_CC1"
+        },
+        "2": {
+          "name": "K2",
+          "kind": "passive",
+          "net": "GND"
+        }
+      }
+    },
+    "ED4": {
+      "source": "Nexperia PESD24VF1BL Table 2, Fig 9. https://datasheet.lcsc.com/datasheet/pdf/a0a13a37652c10ad2f9b1e7a586598b3.pdf",
+      "sha256": "cbeb9da9c31a4ff082663662ddfb121807c3ee81e26beef81838e7473a80dab8",
+      "lcsc": "C2443373",
+      "mpn": "PESD24VF1BLYL",
+      "pins": {
+        "1": {
+          "name": "K1",
+          "kind": "passive",
+          "net": "/Dual USB-C Power and Data, Status LEDs/TYPEC1_CC2"
+        },
+        "2": {
+          "name": "K2",
+          "kind": "passive",
+          "net": "GND"
+        }
+      }
+    },
+    "ED13": {
+      "source": "Nexperia PESD24VF1BL Table 2, Fig 9. https://datasheet.lcsc.com/datasheet/pdf/a0a13a37652c10ad2f9b1e7a586598b3.pdf",
+      "sha256": "cbeb9da9c31a4ff082663662ddfb121807c3ee81e26beef81838e7473a80dab8",
+      "lcsc": "C2443373",
+      "mpn": "PESD24VF1BLYL",
+      "pins": {
+        "1": {
+          "name": "K1",
+          "kind": "passive",
+          "net": "/Dual USB-C Power and Data, Status LEDs/TYPEC2_CC1"
+        },
+        "2": {
+          "name": "K2",
+          "kind": "passive",
+          "net": "GND"
+        }
+      }
+    },
+    "ED14": {
+      "source": "Nexperia PESD24VF1BL Table 2, Fig 9. https://datasheet.lcsc.com/datasheet/pdf/a0a13a37652c10ad2f9b1e7a586598b3.pdf",
+      "sha256": "cbeb9da9c31a4ff082663662ddfb121807c3ee81e26beef81838e7473a80dab8",
+      "lcsc": "C2443373",
+      "mpn": "PESD24VF1BLYL",
+      "pins": {
+        "1": {
+          "name": "K1",
+          "kind": "passive",
+          "net": "/Dual USB-C Power and Data, Status LEDs/TYPEC2_CC2"
+        },
+        "2": {
+          "name": "K2",
+          "kind": "passive",
+          "net": "GND"
+        }
+      }
     }
   },
   "land_patterns": {
@@ -2429,6 +2519,76 @@
           "size": [
             0.99,
             0.3
+          ]
+        }
+      }
+    },
+    "Nexperia PESD24VF1BL SOD882": {
+      "source": "Nexperia PESD24VF1BL Table 2, Fig 9. https://datasheet.lcsc.com/datasheet/pdf/a0a13a37652c10ad2f9b1e7a586598b3.pdf",
+      "sha256": "cbeb9da9c31a4ff082663662ddfb121807c3ee81e26beef81838e7473a80dab8",
+      "basis": "recommendation",
+      "parts": {
+        "ED2": "C2443373",
+        "ED3": "C2443373",
+        "ED4": "C2443373",
+        "ED13": "C2443373",
+        "ED14": "C2443373"
+      },
+      "bottom_refs": [
+        "ED3",
+        "ED4",
+        "ED13",
+        "ED14"
+      ],
+      "lands": {
+        "1": {
+          "at": [
+            -0.35,
+            0
+          ],
+          "size": [
+            0.4,
+            0.7
+          ],
+          "shape": "roundrect",
+          "corner_ratio": 0.125
+        },
+        "2": {
+          "at": [
+            0.35,
+            0
+          ],
+          "size": [
+            0.4,
+            0.7
+          ],
+          "shape": "roundrect",
+          "corner_ratio": 0.125
+        }
+      },
+      "mask_margin_mm": {
+        "1": 0.05,
+        "2": 0.05
+      },
+      "separate_paste": {
+        "1": {
+          "at": [
+            -0.35,
+            0
+          ],
+          "size": [
+            0.3,
+            0.6
+          ]
+        },
+        "2": {
+          "at": [
+            0.35,
+            0
+          ],
+          "size": [
+            0.3,
+            0.6
           ]
         }
       }

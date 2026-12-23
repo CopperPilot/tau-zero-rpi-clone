@@ -9,7 +9,10 @@ from rescope import parts
 def test_fitted_pin_and_land_tables():
     result = parts.audit()
     assert result.status == "PASS", result.findings
-    assert {k: row["matched"] for k, row in result.metrics["pin_tables"].items()} == {"UD1": 96, "UW1": 47, "ED11": 6, "ED12": 6}
+    diodes = {"ED2", "ED3", "ED4", "ED13", "ED14"}
+    assert {k: row["matched"] for k, row in result.metrics["pin_tables"].items()} == {
+        "UD1": 96, "UW1": 47, "ED11": 6, "ED12": 6, **dict.fromkeys(diodes, 2)}
+    assert diodes <= set(result.metrics["spacing_screen"]["evaluated_refs"])
     assert {"UW1", "ED11", "ED12"} <= set(result.metrics["spacing_screen"]["evaluated_refs"])
     data = json.loads((parts.ROOT / "rea/parts-6l.json").read_text())
     samsung = data["pin_tables"]["UD1"]["pins"]
@@ -61,3 +64,23 @@ def test_st_dual_clamp_polarity_and_net_assignment():
     drawing = data["land_patterns"]["ST USBLC6-2P6"]
     assert drawing["bottom_refs"] == ["ED11", "ED12"]
     assert drawing["lands"]["1"] == dict(at=[0.805, 0.5], size=[0.99, 0.30])
+
+
+def test_cc_diodes_and_ground_returns():
+    from rescope import clamps
+
+    result = clamps.measure(parts.ROOT / "hardware" / (parts.STEM + ".kicad_pcb"))
+    assert result.status == "PASS", result.findings
+    assert set(result.metrics["profile"]["planes"]) == {"In1.Cu", "In3.Cu", "In4.Cu"}
+    assert len(result.metrics["clamps"]) == 4
+    for row in result.metrics["clamps"].values():
+        assert 0 < row["contact_mm"] <= 5 and 0 <= row["return_mm"] <= 1
+        assert row["load_mm"] > 0 and row["signal_vias"] <= 2
+    data = json.loads((parts.ROOT / "rea/parts-6l.json").read_text())
+    drawing = data["land_patterns"]["Nexperia PESD24VF1BL SOD882"]
+    assert drawing["parts"] == dict.fromkeys(["ED2", "ED3", "ED4", "ED13", "ED14"], "C2443373")
+    assert set(drawing["bottom_refs"]) == {"ED3", "ED4", "ED13", "ED14"}
+    for i, x in (("1", -.35), ("2", .35)):
+        assert drawing["lands"][i] == dict(at=[x, 0], size=[.4, .7], shape="roundrect", corner_ratio=.125)
+        assert drawing["mask_margin_mm"][i] == .05
+        assert drawing["separate_paste"][i] == dict(at=[x, 0], size=[.3, .6])
