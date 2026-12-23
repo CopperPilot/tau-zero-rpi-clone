@@ -27,14 +27,18 @@ def audit(root=ROOT, tables=ROOT / "rea/parts-6l.json"):
                 or assignment["parts"] != drawing["parts"]):
             raise ValueError(f"Changed shared drawing {name}")
         drawings[name] = lands.Drawing.model_validate({**drawing, **assignment})
-    expected = {"CP26": 2, "U3": 5, "L2": 2, "U4": 6, "U5": 6, "U7": 12, "UD1": 96, "UW1": 47, "ED11": 6, "ED12": 6, **dict.fromkeys(SHUNTS, 2)}
+    expected = {"CP26": 2, "U3": 5, "L2": 2, "U4": 6, "U5": 6, "U7": 12, "UD1": 96, "UW1": 47, "ED11": 6, "ED12": 6, "TYPEC1": 16, "TYPEC2": 16, **dict.fromkeys(SHUNTS, 2)}
     if {ref: len(t.pins) for ref, t in specs.items()} != expected:
-        raise ValueError("Require polarized bulk capacitor, regulator, inductor, switches, controller, Samsung, AMPAK, both ST and five Nexperia protectors")
+        raise ValueError("Require polarized bulk capacitor, regulator, inductor, switches, controller, Samsung, AMPAK, both ST arrays, five Nexperia protectors and both HRO ports")
     registered = {ref: (code, set(d.lands)) for d in drawings.values() for ref, code in d.parts.items()}
     if sum(len(d.parts) for d in drawings.values()) != len(registered):
         raise ValueError("Duplicate drawing assignment")
     if registered != {ref: (s.lcsc, set(s.pins)) for ref, s in specs.items()}:
         raise ValueError("Reference drawings must cover the same parts and pins")
+    for ref, spec in specs.items():
+        drawing = next(d for d in drawings.values() if ref in d.parts)
+        if spec.plated_pins != drawing.plated_drills_mm.keys() or spec.locating_holes != len(drawing.locating_holes):
+            raise ValueError(f"Drilled features differ for {ref}")
     project = root / "hardware" / STEM
     pcb = sexpr.load(project.with_suffix(".kicad_pcb"))
     result = GateResult("parts-6l", "electrical", "Fitted power, memory, radio and USB parts")

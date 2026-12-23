@@ -11,7 +11,7 @@ def test_fitted_pin_and_land_tables():
     assert result.status == "PASS", result.findings
     diodes = {"ED2", "ED3", "ED4", "ED13", "ED14"}
     assert {k: row["matched"] for k, row in result.metrics["pin_tables"].items()} == {
-        "CP26": 2, "U3": 5, "L2": 2, "U4": 6, "U5": 6, "U7": 12, "UD1": 96, "UW1": 47, "ED11": 6, "ED12": 6, **dict.fromkeys(diodes, 2)}
+        "CP26": 2, "U3": 5, "L2": 2, "U4": 6, "U5": 6, "U7": 12, "UD1": 96, "UW1": 47, "ED11": 6, "ED12": 6, "TYPEC1": 16, "TYPEC2": 16, **dict.fromkeys(diodes, 2)}
     assert diodes <= set(result.metrics["spacing_screen"]["evaluated_refs"])
     assert {"U7", "UW1", "ED11", "ED12"} <= set(result.metrics["spacing_screen"]["evaluated_refs"])
     data = json.loads((parts.ROOT / "rea/parts-6l.json").read_text())
@@ -125,3 +125,29 @@ def test_kemet_bulk_positive_stripe_and_density_b():
     legend = json.loads((parts.ROOT / "rea" / (parts.STEM + ".legend.json")).read_text())
     assert [m["layer"] for m in legend["marks"] if m["ref"].startswith("CP26.")] == ["F"]
     assert any(m["ref"] == "CP26.1" for m in legend["marks"])
+
+
+def test_hro_reversible_contacts_and_plated_shield_slots():
+    data = json.loads((parts.ROOT / "rea/parts-6l.json").read_text())
+    drawing = data["land_patterns"]["HRO TYPE-C-31-M-12"]
+    assert drawing["basis"] == "engineering choice"
+    assert drawing["parts"] == {"TYPEC1": "C165948", "TYPEC2": "C165948"}
+    shell = {"1": [.65, 1.7], "2": [.65, 1.4], "3": [.65, 1.4], "4": [.65, 1.7]}
+    assert drawing["plated_drills_mm"] == shell
+    assert drawing["lands"]["B1A12"] == {"at": [3.2, -2.32], "size": [.6, 1.14]}
+    for i, ref in enumerate(("TYPEC1", "TYPEC2")):
+        table = data["pin_tables"][ref]
+        assert table["sha256"] == drawing["sha256"]
+        assert (table["lcsc"], table["mpn"]) == ("C165948", "TYPE-C-31-M-12")
+        assert set(table["plated_pins"]) == shell.keys()
+        assert table["locating_holes"] == len(drawing["locating_holes"]) == 2
+        pins = table["pins"]
+        for k in (*shell, "A1B12", "B1A12"):
+            assert pins[k]["net"] == "GND"
+        for side, index in (("A", 1), ("B", 2)):
+            for pad, function, line in (("6", "DP", "DP"), ("7", "DN", "DM")):
+                assert pins[side + pad] == dict(name=function + str(index), kind="passive", net=f"USB{i}_{line}")
+            assert pins[side + "5"]["net"].endswith(f"/{ref}_CC{index}")
+            assert pins[side + "8"]["net"] is None
+        assert pins["A4B9"] == pins["B4A9"]
+        assert pins["A4B9"]["net"].endswith("/USB1_VBUS" if i else "/TYPEC1_VBUS")
