@@ -46,6 +46,8 @@ ROUTES = [
     ("U1.L6", "DP40.16", 21.),
     # PI3 reaches the front header through the rear corridor beside UART0.
     ("U1.E4", "DP40.40", 25.),
+    # PI1 crosses the CPU pour and returns to the front header face.
+    ("U1.D4", "DP40.12", 36.),
     ("U1.D5", "DP40.28", 17.5), ("U1.B12", "DP40.19", 27.),
     # NOR paths include the through-barrel distance for each transition.
     # Check the two copper runs meeting at U61.1 independently above the

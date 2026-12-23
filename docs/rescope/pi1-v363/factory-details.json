@@ -1,0 +1,264 @@
+[
+ {
+  "board": "50aa9b44",
+  "checks": [
+   {
+    "check": "Routing layer analysis > Plated through-hole to trace clearance",
+    "thresholds": "0.18mm 0.23mm",
+    "layers": [
+     {
+      "layer": "Top copper",
+      "file": "tau-zero-rpi-clone-F_Cu.gtl",
+      "dangers": 0,
+      "warnings": 50,
+      "items": 50,
+      "located": 0,
+      "at_escape": []
+     },
+     {
+      "layer": "Bottom copper",
+      "file": "tau-zero-rpi-clone-B_Cu.gbl",
+      "dangers": 0,
+      "warnings": 50,
+      "items": 50,
+      "located": 0,
+      "at_escape": []
+     },
+     {
+      "layer": "Inner layers",
+      "file": "tau-zero-rpi-clone-In4_Cu.g4",
+      "dangers": 0,
+      "warnings": 33,
+      "items": 33,
+      "located": 0,
+      "at_escape": []
+     },
+     {
+      "layer": "Inner layers",
+      "file": "tau-zero-rpi-clone-In2_Cu.g2",
+      "dangers": 0,
+      "warnings": 50,
+      "items": 33,
+      "located": 0,
+      "at_escape": []
+     }
+    ]
+   },
+   {
+    "check": "Soldermask layer analysis > Soldermask bridge",
+    "thresholds": "0.1mm 0.15mm",
+    "layers": [
+     {
+      "layer": "Top soldermask",
+      "file": "tau-zero-rpi-clone-F_Mask.gts",
+      "dangers": 2,
+      "warnings": 12,
+      "items": 2,
+      "located": 0,
+      "at_escape": []
+     },
+     {
+      "layer": "Bottom soldermask",
+      "file": "tau-zero-rpi-clone-B_Mask.gbs",
+      "dangers": 0,
+      "warnings": 1,
+      "items": 0,
+      "located": 0,
+      "at_escape": []
+     }
+    ]
+   },
+   {
+    "check": "Routing layer analysis > Pad spacing",
+    "thresholds": "0.1mm 0.15mm",
+    "layers": [
+     {
+      "layer": "Top copper",
+      "file": "tau-zero-rpi-clone-F_Cu.gtl",
+      "dangers": 2,
+      "warnings": 48,
+      "items": 2,
+      "located": 0,
+      "at_escape": []
+     },
+     {
+      "layer": "Bottom copper",
+      "file": "tau-zero-rpi-clone-B_Cu.gbl",
+      "dangers": 0,
+      "warnings": 50,
+      "items": 0,
+      "located": 0,
+      "at_escape": []
+     },
+     {
+      "layer": "Inner layers",
+      "file": "tau-zero-rpi-clone-In3_Cu.g3",
+      "dangers": 0,
+      "warnings": 27,
+      "items": 0,
+      "located": 0,
+      "at_escape": []
+     },
+     {
+      "layer": "Inner layers",
+      "file": "tau-zero-rpi-clone-In4_Cu.g4",
+      "dangers": 0,
+      "warnings": 30,
+      "items": 0,
+      "located": 0,
+      "at_escape": []
+     },
+     {
+      "layer": "Inner layers",
+      "file": "tau-zero-rpi-clone-In1_Cu.g1",
+      "dangers": 0,
+      "warnings": 27,
+      "items": 0,
+      "located": 0,
+      "at_escape": []
+     },
+     {
+      "layer": "Inner layers",
+      "file": "tau-zero-rpi-clone-In2_Cu.g2",
+      "dangers": 0,
+      "warnings": 35,
+      "items": 0,
+      "located": 0,
+      "at_escape": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "board": "1ba619f2",
+  "checks": [
+   {
+    "check": "Routing layer analysis > Plated through-hole to trace clearance",
+    "thresholds": "0.18mm 0.23mm",
+    "layers": [
+     {
+      "layer": "Top copper",
+      "file": "tau-zero-rpi-clone-F_Cu.gtl",
+      "dangers": 0,
+      "warnings": 50,
+      "items": 50,
+      "located": 0,
+      "at_escape": []
+     },
+     {
+      "layer": "Bottom copper",
+      "file": "tau-zero-rpi-clone-B_Cu.gbl",
+      "dangers": 0,
+      "warnings": 50,
+      "items": 50,
+      "located": 0,
+      "at_escape": []
+     },
+     {
+      "layer": "Inner layers",
+      "file": "tau-zero-rpi-clone-In2_Cu.g2",
+      "dangers": 0,
+      "warnings": 50,
+      "items": 50,
+      "located": 0,
+      "at_escape": []
+     },
+     {
+      "layer": "Inner layers",
+      "file": "tau-zero-rpi-clone-In4_Cu.g4",
+      "dangers": 0,
+      "warnings": 33,
+      "items": 50,
+      "located": 0,
+      "at_escape": []
+     }
+    ]
+   },
+   {
+    "check": "Soldermask layer analysis > Soldermask bridge",
+    "thresholds": "0.1mm 0.15mm",
+    "layers": [
+     {
+      "layer": "Top soldermask",
+      "file": "tau-zero-rpi-clone-F_Mask.gts",
+      "dangers": 2,
+      "warnings": 12,
+      "items": 2,
+      "located": 0,
+      "at_escape": []
+     },
+     {
+      "layer": "Bottom soldermask",
+      "file": "tau-zero-rpi-clone-B_Mask.gbs",
+      "dangers": 0,
+      "warnings": 1,
+      "items": 0,
+      "located": 0,
+      "at_escape": []
+     }
+    ]
+   },
+   {
+    "check": "Routing layer analysis > Pad spacing",
+    "thresholds": "0.1mm 0.15mm",
+    "layers": [
+     {
+      "layer": "Top copper",
+      "file": "tau-zero-rpi-clone-F_Cu.gtl",
+      "dangers": 2,
+      "warnings": 48,
+      "items": 2,
+      "located": 0,
+      "at_escape": []
+     },
+     {
+      "layer": "Bottom copper",
+      "file": "tau-zero-rpi-clone-B_Cu.gbl",
+      "dangers": 0,
+      "warnings": 50,
+      "items": 0,
+      "located": 0,
+      "at_escape": []
+     },
+     {
+      "layer": "Inner layers",
+      "file": "tau-zero-rpi-clone-In2_Cu.g2",
+      "dangers": 0,
+      "warnings": 34,
+      "items": 0,
+      "located": 0,
+      "at_escape": []
+     },
+     {
+      "layer": "Inner layers",
+      "file": "tau-zero-rpi-clone-In1_Cu.g1",
+      "dangers": 0,
+      "warnings": 26,
+      "items": 0,
+      "located": 0,
+      "at_escape": []
+     },
+     {
+      "layer": "Inner layers",
+      "file": "tau-zero-rpi-clone-In3_Cu.g3",
+      "dangers": 0,
+      "warnings": 26,
+      "items": 0,
+      "located": 0,
+      "at_escape": []
+     },
+     {
+      "layer": "Inner layers",
+      "file": "tau-zero-rpi-clone-In4_Cu.g4",
+      "dangers": 0,
+      "warnings": 29,
+      "items": 0,
+      "located": 0,
+      "at_escape": []
+     }
+    ]
+   }
+  ]
+ }
+]

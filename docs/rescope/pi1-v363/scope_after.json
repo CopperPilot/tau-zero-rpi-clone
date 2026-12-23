@@ -1,0 +1,380 @@
+{
+ "before_sha256": "90a28e81d27b18a404055970795a40bffd6f4faeea20271874d4de1eeb2cd6f3",
+ "after_sha256": "49ca913717d1ec8469d2c787106446b70464dbd03fb80ede50df8c131f4bfe49",
+ "within_scope": true,
+ "violations": [],
+ "zone_changes": [
+  {
+   "uuid": "070de1ea-f8cf-4019-ad7c-cb982f771adc",
+   "net": "+0V9_VDD_CPU",
+   "layer": "In4.Cu",
+   "outline_added_mm2": 3.207250624999981,
+   "outline_removed_mm2": 0.0
+  }
+ ],
+ "array_clearance": {
+  "arrays": [
+   "U1",
+   "UD1"
+  ],
+  "lands": 380,
+  "closest": {
+   "pad": "UD1.C9",
+   "via_xy": [
+    151.589429,
+    108.71091
+   ],
+   "gap_mm": 0.1000010000014346
+  },
+  "overlapping_lands": []
+ },
+ "placement": {
+  "checked": 204,
+  "allowed": [
+   "R6"
+  ],
+  "max_move_mm": 0.35,
+  "moves": [
+   {
+    "ref": "R6",
+    "uuid": "dd47d686-7b07-4530-ba47-82cd175845df",
+    "layer": "B.Cu",
+    "before_mm_deg": [
+     139.15443,
+     108.08,
+     270.0
+    ],
+    "after_mm_deg": [
+     139.23,
+     107.82,
+     180.0
+    ],
+    "distance_mm": 0.270759718,
+    "rotation_deg": -90.0
+   }
+  ]
+ },
+ "scope": {
+  "nets": [
+   "+0V9_VDD_CPU",
+   "+3V3",
+   "BT_PCM_CLK",
+   "BT_UART_CTS_N",
+   "GPIO_PI1",
+   "I2C2_SCL_PI9"
+  ],
+  "rip_up": [
+   "+3V3",
+   "BT_PCM_CLK",
+   "BT_UART_CTS_N",
+   "I2C2_SCL_PI9"
+  ],
+  "layers": [
+   "B.Cu",
+   "F.Cu",
+   "In2.Cu",
+   "In4.Cu"
+  ],
+  "reshape_zones": [
+   "070de1ea-f8cf-4019-ad7c-cb982f771adc"
+  ],
+  "octilinear": true,
+  "no_retrace": true,
+  "min_width_mm": 0.1,
+  "through_vias_mm": [
+   [
+    0.3,
+    0.15
+   ],
+   [
+    0.35,
+    0.15
+   ],
+   [
+    0.4,
+    0.2
+   ],
+   [
+    0.45,
+    0.25
+   ]
+  ],
+  "net_min_width_mm": {
+   "I2C2_SCL_PI9": 0.13
+  },
+  "min_array_bore_gap_mm": 0.1
+ },
+ "unchanged_targets": [],
+ "changes": {
+  "+3V3": {
+   "removed": {
+    "vias": 0,
+    "via_sizes_mm": {},
+    "segments": 1,
+    "arcs": 0,
+    "widths_mm": [
+     0.13
+    ],
+    "planar_mm": 0.75909,
+    "layer_mm": {
+     "B.Cu": 0.75909
+    }
+   },
+   "added": {
+    "vias": 0,
+    "via_sizes_mm": {},
+    "segments": 2,
+    "arcs": 0,
+    "widths_mm": [
+     0.13
+    ],
+    "planar_mm": 0.990012,
+    "layer_mm": {
+     "B.Cu": 0.990012
+    }
+   }
+  },
+  "BT_PCM_CLK": {
+   "removed": {
+    "vias": 0,
+    "via_sizes_mm": {},
+    "segments": 3,
+    "arcs": 0,
+    "widths_mm": [
+     0.11
+    ],
+    "planar_mm": 2.252985,
+    "layer_mm": {
+     "In2.Cu": 2.252985
+    }
+   },
+   "added": {
+    "vias": 0,
+    "via_sizes_mm": {},
+    "segments": 4,
+    "arcs": 0,
+    "widths_mm": [
+     0.11
+    ],
+    "planar_mm": 2.202451,
+    "layer_mm": {
+     "In2.Cu": 2.202451
+    }
+   }
+  },
+  "BT_UART_CTS_N": {
+   "removed": {
+    "vias": 0,
+    "via_sizes_mm": {},
+    "segments": 2,
+    "arcs": 0,
+    "widths_mm": [
+     0.11
+    ],
+    "planar_mm": 0.708367,
+    "layer_mm": {
+     "B.Cu": 0.708367
+    }
+   },
+   "added": {
+    "vias": 0,
+    "via_sizes_mm": {},
+    "segments": 2,
+    "arcs": 0,
+    "widths_mm": [
+     0.11
+    ],
+    "planar_mm": 0.891832,
+    "layer_mm": {
+     "B.Cu": 0.891832
+    }
+   }
+  },
+  "GPIO_PI1": {
+   "removed": {
+    "vias": 0,
+    "via_sizes_mm": {},
+    "segments": 0,
+    "arcs": 0,
+    "widths_mm": [],
+    "planar_mm": 0,
+    "layer_mm": {}
+   },
+   "added": {
+    "vias": 3,
+    "via_sizes_mm": {
+     "0.3/0.15": 3
+    },
+    "segments": 21,
+    "arcs": 0,
+    "widths_mm": [
+     0.102
+    ],
+    "planar_mm": 30.755094,
+    "layer_mm": {
+     "F.Cu": 2.082836,
+     "In2.Cu": 25.924205,
+     "In4.Cu": 2.748053
+    }
+   }
+  },
+  "I2C2_SCL_PI9": {
+   "removed": {
+    "vias": 1,
+    "via_sizes_mm": {
+     "0.35/0.15": 1
+    },
+    "segments": 5,
+    "arcs": 0,
+    "widths_mm": [
+     0.13
+    ],
+    "planar_mm": 2.01493,
+    "layer_mm": {
+     "F.Cu": 1.131402,
+     "In2.Cu": 0.883528
+    }
+   },
+   "added": {
+    "vias": 1,
+    "via_sizes_mm": {
+     "0.35/0.15": 1
+    },
+    "segments": 4,
+    "arcs": 0,
+    "widths_mm": [
+     0.13
+    ],
+    "planar_mm": 1.99422,
+    "layer_mm": {
+     "F.Cu": 0.416387,
+     "In2.Cu": 1.577833
+    }
+   }
+  }
+ },
+ "connectivity": {
+  "stable": true,
+  "preserved": true,
+  "unexpected": [],
+  "requested_joins": [
+   {
+    "net": "BT_UART_CTS_N",
+    "pads": [
+     "U1.C4",
+     "R6.2"
+    ],
+    "separate_before": false,
+    "connected_after": true,
+    "credited": false
+   },
+   {
+    "net": "GPIO_PI1",
+    "pads": [
+     "U1.D4",
+     "DP40.12"
+    ],
+    "separate_before": true,
+    "connected_after": true,
+    "credited": true
+   },
+   {
+    "net": "I2C2_SCL_PI9",
+    "pads": [
+     "U1.D5",
+     "DP40.28"
+    ],
+    "separate_before": false,
+    "connected_after": true,
+    "credited": false
+   }
+  ],
+  "required_joined": false,
+  "required_complete": true,
+  "unmet": [],
+  "remaining": {
+   "BT_UART_CTS_N": [
+    [
+     "R6.2",
+     "U1.C4"
+    ],
+    [
+     "UW1.44"
+    ]
+   ]
+  },
+  "completed": [
+   "GPIO_PI1"
+  ],
+  "partial": [],
+  "pad_groups_joined": 1,
+  "baseline_refill": [],
+  "candidate_refill": [],
+  "saved": {
+   "pads": 1064,
+   "groups_before": 339,
+   "net_changes": [
+    {
+     "net": "GPIO_PI1",
+     "before": 2,
+     "after": 1,
+     "pad_state": "complete"
+    }
+   ],
+   "joins": [
+    {
+     "net": "GPIO_PI1",
+     "fragments": [
+      [
+       {
+        "pad": "DP40.12",
+        "uuid": "bd56e9db-7dba-4d9f-9618-3d8dacef00c9"
+       }
+      ],
+      [
+       {
+        "pad": "U1.D4",
+        "uuid": "daac257e-0249-45cb-b196-56f5fca8359b"
+       }
+      ]
+     ]
+    }
+   ],
+   "groups_after": 338,
+   "splits": []
+  },
+  "refilled": {
+   "pads": 1064,
+   "groups_before": 339,
+   "net_changes": [
+    {
+     "net": "GPIO_PI1",
+     "before": 2,
+     "after": 1,
+     "pad_state": "complete"
+    }
+   ],
+   "joins": [
+    {
+     "net": "GPIO_PI1",
+     "fragments": [
+      [
+       {
+        "pad": "DP40.12",
+        "uuid": "bd56e9db-7dba-4d9f-9618-3d8dacef00c9"
+       }
+      ],
+      [
+       {
+        "pad": "U1.D4",
+        "uuid": "daac257e-0249-45cb-b196-56f5fca8359b"
+       }
+      ]
+     ]
+    }
+   ],
+   "groups_after": 338,
+   "splits": []
+  }
+ }
+}
