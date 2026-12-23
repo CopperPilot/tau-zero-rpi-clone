@@ -1,0 +1,166 @@
+{
+ "before_sha256": "d3639d757bf7e32904fad8d7b518f553107fcb3ac1fcd2be283aa1f31340b497",
+ "after_sha256": "dbc039137bd98ed05efaf2ba67fe11ef0cf70206207c4bb7eed7161bbf253d5c",
+ "within_scope": false,
+ "violations": [
+  {
+   "uuid": "82faec11-baf2-4aab-b80d-5a570a1aaf3c",
+   "ref": "R19",
+   "reason": "placement not allowed"
+  }
+ ],
+ "zone_changes": [],
+ "placement": {
+  "checked": 204,
+  "allowed": [],
+  "max_move_mm": null,
+  "moves": [
+   {
+    "ref": "R19",
+    "uuid": "82faec11-baf2-4aab-b80d-5a570a1aaf3c",
+    "layer": "B.Cu",
+    "before_mm_deg": [
+     140.089,
+     109.857,
+     180.0
+    ],
+    "after_mm_deg": [
+     139.764,
+     109.521,
+     270.0
+    ],
+    "distance_mm": 0.467462298,
+    "rotation_deg": 90.0
+   }
+  ]
+ },
+ "scope": {
+  "nets": [
+   "+3V3",
+   "GND",
+   "GPIO_PI3"
+  ],
+  "rip_up": [
+   "+3V3",
+   "GND"
+  ],
+  "layers": [
+   "B.Cu",
+   "F.Cu",
+   "In2.Cu"
+  ],
+  "reshape_zones": [],
+  "octilinear": true,
+  "no_retrace": true,
+  "min_width_mm": 0.1,
+  "through_vias_mm": [
+   [
+    0.3,
+    0.15
+   ],
+   [
+    0.35,
+    0.15
+   ],
+   [
+    0.4,
+    0.2
+   ],
+   [
+    0.45,
+    0.25
+   ]
+  ]
+ },
+ "unchanged_targets": [],
+ "changes": {
+  "+3V3": {
+   "removed": {
+    "vias": 0,
+    "via_sizes_mm": {},
+    "segments": 10,
+    "arcs": 0,
+    "widths_mm": [
+     0.16
+    ],
+    "planar_mm": 6.727351,
+    "layer_mm": {
+     "F.Cu": 6.727351
+    }
+   },
+   "added": {
+    "vias": 2,
+    "via_sizes_mm": {
+     "0.3/0.15": 2
+    },
+    "segments": 11,
+    "arcs": 0,
+    "widths_mm": [
+     0.174,
+     0.18,
+     0.245
+    ],
+    "planar_mm": 6.522663,
+    "layer_mm": {
+     "F.Cu": 4.968336,
+     "In2.Cu": 1.554327
+    }
+   }
+  },
+  "GND": {
+   "removed": {
+    "vias": 0,
+    "via_sizes_mm": {},
+    "segments": 1,
+    "arcs": 0,
+    "widths_mm": [
+     0.16
+    ],
+    "planar_mm": 0.661,
+    "layer_mm": {
+     "B.Cu": 0.661
+    }
+   },
+   "added": {
+    "vias": 0,
+    "via_sizes_mm": {},
+    "segments": 1,
+    "arcs": 0,
+    "widths_mm": [
+     0.16
+    ],
+    "planar_mm": 0.65,
+    "layer_mm": {
+     "B.Cu": 0.65
+    }
+   }
+  },
+  "GPIO_PI3": {
+   "removed": {
+    "vias": 0,
+    "via_sizes_mm": {},
+    "segments": 0,
+    "arcs": 0,
+    "widths_mm": [],
+    "planar_mm": 0,
+    "layer_mm": {}
+   },
+   "added": {
+    "vias": 1,
+    "via_sizes_mm": {
+     "0.3/0.15": 1
+    },
+    "segments": 13,
+    "arcs": 0,
+    "widths_mm": [
+     0.102
+    ],
+    "planar_mm": 20.398763,
+    "layer_mm": {
+     "B.Cu": 12.113869,
+     "F.Cu": 8.284895
+    }
+   }
+  }
+ }
+}

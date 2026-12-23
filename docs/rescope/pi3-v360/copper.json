@@ -1,0 +1,95 @@
+{
+  "added": {
+    "+3V3": {
+      "mm": 6.522663,
+      "tracks": 11,
+      "vias": 2,
+      "widths": [
+        0.166,
+        0.18,
+        0.245
+      ],
+      "layers": [
+        "F.Cu",
+        "In2.Cu"
+      ]
+    },
+    "GND": {
+      "mm": 0.65,
+      "tracks": 1,
+      "vias": 0,
+      "widths": [
+        0.16
+      ],
+      "layers": [
+        "B.Cu"
+      ]
+    },
+    "GPIO_PI3": {
+      "mm": 20.398763,
+      "tracks": 13,
+      "vias": 1,
+      "widths": [
+        0.102
+      ],
+      "layers": [
+        "B.Cu",
+        "F.Cu"
+      ]
+    }
+  },
+  "removed": {
+    "+3V3": {
+      "mm": 6.727351,
+      "tracks": 10,
+      "vias": 0,
+      "widths": [
+        0.16
+      ],
+      "layers": [
+        "F.Cu"
+      ]
+    },
+    "GND": {
+      "mm": 0.661,
+      "tracks": 1,
+      "vias": 0,
+      "widths": [
+        0.16
+      ],
+      "layers": [
+        "B.Cu"
+      ]
+    }
+  },
+  "placements": {
+    "R19": [
+      {
+        "Designator": "R19",
+        "Mid X": "140.0890mm",
+        "Mid Y": "-109.8570mm",
+        "Layer": "Bottom",
+        "Rotation": "180.0"
+      },
+      {
+        "Designator": "R19",
+        "Mid X": "139.7640mm",
+        "Mid Y": "-109.5210mm",
+        "Layer": "Bottom",
+        "Rotation": "270.0"
+      }
+    ]
+  },
+  "hashes": {
+    "before": {
+      "tau-zero-rpi-clone-bom.csv": "9be8d3077b3f9c1fc502f6f9a51e40a0e37a9cc051a1c614b9021e392fc196ec",
+      "tau-zero-rpi-clone-cpl.csv": "209785000de4532ca8c7489d3156efd111c683141b9bb7138bd9c6599c703e43",
+      "tau-zero-rpi-clone-gerbers.zip": "105af0acd3142aea83cdaaec4b32c2ff1a2e99bfa003ff6cfb95d52bf2368fae"
+    },
+    "after": {
+      "tau-zero-rpi-clone-bom.csv": "9be8d3077b3f9c1fc502f6f9a51e40a0e37a9cc051a1c614b9021e392fc196ec",
+      "tau-zero-rpi-clone-cpl.csv": "e9bd3375a1ecc08a93309b8931c97291c12fdd925ebbde101b0fc1e08807592c",
+      "tau-zero-rpi-clone-gerbers.zip": "cabf887b670463c672e630129933daf97dfc0607440784426a66701a2f0cc49e"
+    }
+  }
+}
