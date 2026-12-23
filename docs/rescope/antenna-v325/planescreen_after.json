@@ -1,0 +1,86 @@
+{
+  "passes": true,
+  "stable": true,
+  "saved": {
+    "id": "plane",
+    "stage": "electrical",
+    "title": "Preserve lower +3V3 crossing",
+    "status": "PASS",
+    "findings": [],
+    "metrics": {
+      "plane_paths": {
+        "DP40_15_16": {
+          "profile": {
+            "net": "+3V3",
+            "layer": "In4.Cu",
+            "window_mm": [
+              151.0,
+              113.25,
+              160.0,
+              119.5
+            ],
+            "start_mm": [
+              152.31,
+              116.49
+            ],
+            "end_mm": [
+              157.39,
+              116.49
+            ],
+            "min_width_mm": 0.3
+          },
+          "connected": true,
+          "passes": true,
+          "clear_width_mm": 0.338,
+          "area_mm2": 18.910392960910947,
+          "start_in_fill": true,
+          "end_in_fill": true
+        }
+      }
+    },
+    "evidence": [],
+    "seconds": 0.0,
+    "board_sha256": "66750477271a132adb93a1feb5f09fe486d474a941cdeb477fb9bebecf75dd24"
+  },
+  "refill": {
+    "id": "plane",
+    "stage": "electrical",
+    "title": "Preserve lower +3V3 crossing",
+    "status": "PASS",
+    "findings": [],
+    "metrics": {
+      "plane_paths": {
+        "DP40_15_16": {
+          "profile": {
+            "net": "+3V3",
+            "layer": "In4.Cu",
+            "window_mm": [
+              151.0,
+              113.25,
+              160.0,
+              119.5
+            ],
+            "start_mm": [
+              152.31,
+              116.49
+            ],
+            "end_mm": [
+              157.39,
+              116.49
+            ],
+            "min_width_mm": 0.3
+          },
+          "connected": true,
+          "passes": true,
+          "clear_width_mm": 0.338,
+          "area_mm2": 18.910392960910947,
+          "start_in_fill": true,
+          "end_in_fill": true
+        }
+      }
+    },
+    "evidence": [],
+    "seconds": 0.0,
+    "board_sha256": "66750477271a132adb93a1feb5f09fe486d474a941cdeb477fb9bebecf75dd24"
+  }
+}

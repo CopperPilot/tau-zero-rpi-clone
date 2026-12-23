@@ -1,0 +1,74 @@
+{
+  "before": {
+    "board_sha256": "db2af5d859580a81c675e53f626e8558d49df020dd83158d6724685eea73352a",
+    "sides": {
+      "B": "8da4633067566309f2a124be58521a97ec1ca2dcfd76cd70fbcfca5e1d220b32",
+      "F": "0f8ecc2594dde268841073f3d4fa2c27689bb477ea748fa2e890b9acf6501ac3"
+    },
+    "q2": {
+      "layer": "B",
+      "xy_mm": [
+        145.819,
+        91.137
+      ],
+      "radius_mm": 0.15000000000001706,
+      "coverage_pct": 99.99851430812184,
+      "complete": true
+    },
+    "status": "PASS"
+  },
+  "clipped1": {
+    "board_sha256": "1d2b3ae873d5962d87670c560d92798ee18bf188f3ace283bde01b531be805a6",
+    "sides": {
+      "B": "c35fb945e36405333c8f4e972f2c806e30ef2c67314fd0eae5ac9f832a938486",
+      "F": "aad073ed2695aa20a4a48e2582b29aca0004b5895ef36f35a2509cf6a9004f1e"
+    },
+    "q2": {
+      "layer": "B",
+      "xy_mm": [
+        152.08,
+        93.41
+      ],
+      "radius_mm": 0.14999999999998864,
+      "coverage_pct": 16.01289291868691,
+      "complete": false
+    },
+    "status": "FAIL"
+  },
+  "clipped2": {
+    "board_sha256": "fef9fced155e12c441ddb3a80e81a957111a9c32eac8206ed83c950df3337add",
+    "sides": {
+      "B": "2b9e5ea5efab859220bc62e70bb8960b3bc3b09847d2194d71deb72d9f75b66c",
+      "F": "a9792e126621b3824fb63823039074aafb54910e2010a2b3457c0f9c2789dd2c"
+    },
+    "q2": {
+      "layer": "B",
+      "xy_mm": [
+        151.275,
+        92.55
+      ],
+      "radius_mm": 0.14999999999998864,
+      "coverage_pct": 69.32346695111612,
+      "complete": false
+    },
+    "status": "FAIL"
+  },
+  "after": {
+    "board_sha256": "66750477271a132adb93a1feb5f09fe486d474a941cdeb477fb9bebecf75dd24",
+    "sides": {
+      "B": "1ad81e6a098854adeeec28da57a0460895589b664c0d710278c652968e6fe81b",
+      "F": "ca902cd3e511d1ccf7c8a7548f3df6228c4f1c03116d3cf54d821c9c912b3ee2"
+    },
+    "q2": {
+      "layer": "B",
+      "xy_mm": [
+        150.73,
+        92.65
+      ],
+      "radius_mm": 0.15000000000001706,
+      "coverage_pct": 99.99851430812163,
+      "complete": true
+    },
+    "status": "PASS"
+  }
+}

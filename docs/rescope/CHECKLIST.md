@@ -1,5 +1,5 @@
 # Tau Zero pre-fab checklist: standard 6L re-scope · 19 December 2026
-[38c18f79 engineering checkpoint](plane-v324/README.md) · 85 opens, zero warnings and zero rule errors saved and refilled. ERC and parity zero. Fabrication hold.
+[474c1338 engineering checkpoint](antenna-v325/README.md) · 85 opens, zero warnings and zero rule errors saved and refilled. ERC and parity zero. Fabrication hold.
 
 
 Replaces the HDI-specific items of [the v253 register](../compact-radio/CHECKLIST.md).
@@ -37,12 +37,12 @@ Legend: [x] done · [~] partial or carried evidence · [ ] open · (H) needs a h
 - [~] R3.03 [427 shared pins and 124 of 198 registered land checks including 98 on the rear](hdmi-v308/README.md).
   - [Independent Samsung and AMPAK audit](parts-v310/README.md) matched another 143 functions. [ST protection audit](usb-v315/parts.json) checks another twelve pins and lands. [Five Nexperia diodes](cc-v317/parts.json) bring land coverage to 133/198. [CC signal and ground paths](cc-v317/contact.json) pass the engineering budget. [U7 adds 12 checked pins and a TI land pattern](power-v320/parts.json). [U3, L2, U4 and U5 add 19 checks](switches-v321/parts.json). Combined registered land coverage reaches 135/199. Full assembly review open.
 - [ ] R3.04 Every BOM line is an LCSC part with JLC assembly stock for 5 + attrition. [Nominal JLC 69/69, LCSC 67/69](switches-v321/stock.json).
-- [~] R3.05 [ERC and parity clean on 38c18f79](plane-v324/checks.json). Repeat on the release board.
+- [~] R3.05 [ERC and parity clean on 474c1338](antenna-v325/checks.json). Repeat on the release board.
 
 ## R4 Power (carry 03.x)
 - [~] R4.01 [23 power contacts, 18 routes and three switch placement screens pass](switches-v321/power_after.json). Check loaded behavior and effective capacitance.
 - [~] R4.02 Rail renamed `+1V35_VCC_DRAM`. AXP313A DCDC3 is register-set: SPL must set 1.36 V (`CONFIG_AXP_DCDC3_VOLT=1360`) before DRAM init, as on AXP313A + DDR3 boards (MangoPi MQ-Quad, YuzukiChameleon). Confirm the power-on default from the AXP313A datasheet
-- [ ] R4.03 [Lower 3.3 V path restored, 44.721 to 21.160 mV at 500 mA](plane-v324/README.md). [VCC_PG now supplied, 34 decoupling findings](enable-v312/README.md). Earlier [19 of 19 +5V pads reachable and 37 decoupling findings](feeds-v288/README.md). Verify decoupling within one via of each U1/UD1 rail ball and DC drop per rail. [1.8 V reaches 11 of 11, SYS loss increased at 1 A](rail-v294/README.md).
+- [ ] R4.03 [Lower 3.3 V path restored](plane-v324/README.md). [Antenna window increases 500 mA loss from 21.160 to 36.791 mV](antenna-v325/rail_after.json). [VCC_PG now supplied, 34 decoupling findings](enable-v312/README.md). Earlier [19 of 19 +5V pads reachable and 37 decoupling findings](feeds-v288/README.md). Verify decoupling within one via of each U1/UD1 rail ball and DC drop per rail. [1.8 V reaches 11 of 11, SYS loss increased at 1 A](rail-v294/README.md).
 - [ ] R4.04 Startup and fault simulation
 
 ## R5 Boot and sequencing (carry 04.x)
@@ -52,23 +52,23 @@ Legend: [x] done · [~] partial or carried evidence · [ ] open · (H) needs a h
 
 ## R6 Layout and signal integrity
 - [ ] R6.01 Placement matches the Pi Zero / Orange Pi Zero connector positions. [I²C2 reaches DP40.27/28](gpio-v322/header.json).
-- [ ] R6.02 [Saved and refilled](plane-v324/checks.json) 85 opens, zero warnings and zero rule errors. Require zero of each.
+- [ ] R6.02 [Saved and refilled](antenna-v325/checks.json) 85 opens, zero warnings and zero rule errors. Require zero of each.
 - [ ] R6.03 DDR: ≤ 2 vias per net, byte-lane and CK/DQS matching, spacing per H616 guide
 - [~] R6.04 [USB0 and USB1 pass both orientations](usb-v315/after.json). USB2 fails skew and branch limits. USB3 open.
 - [~] R6.05 [Eight HDMI connector-to-clamp legs joined](hdmi-v308/hdmi.svg). U1 to clamp routing and full channel checks open.
 - [ ] R6.06 Impedance check of every controlled section against the saved JLC stack
-- [ ] R6.07 [Antenna clearance conflicts and open AP6212 feed](gpio-v322/rfcheck.json).
+- [~] R6.07 [Six-layer window clear, UW1.2 to R10.1 still open](antenna-v325/aperture_after.json).
 - [ ] R6.08 REA board.prototype and board.critical pass (automatic checks)
 
 ## R7 Thermal and RF (carry 06.x)
 - [ ] R7.01 SoC/PMIC thermal estimate with 6L copper
-- [ ] R7.02 Antenna clearance and matching review (EM simulation optional; (H) if required)
+- [~] R7.02 [Window clear, 36.791 mV modeled 3.3 V supply drop at 500 mA](antenna-v325/README.md). Antenna matching review (EM simulation optional; (H) if required)
 
 ## R8 Factory DFM, assembly and package (carry 07.x/08.x)
-- [~] R8.01 [JLCDFM](plane-v324/factory.json) on 5e290101, 714 dangers and 775 warnings across 33 completed rows. [Silk to hole and line width clear](legend-v311/README.md).
-- [~] R8.02 [662 through vias on one span](gpio-v322/local.json). Check filled via eligibility and plating with the supplier.
+- [~] R8.01 [JLCDFM](antenna-v325/factory.json) on 474c1338, 712 dangers and 775 warnings across 33 completed rows. [Silk to hole and line width clear](legend-v311/README.md).
+- [~] R8.02 [659 through vias on one span](antenna-v325/local.json). Check filled via eligibility and plating with the supplier.
 - [ ] R8.03 BOM/CPL rotations verified against the JLC preview, including BGAs and bottom-side parts
-- [~] R8.04 [38c18f79 scratch package](plane-v324/package.json) matched 13 Gerbers and two drills. Repeat on release board.
+- [~] R8.04 [474c1338 scratch package](antenna-v325/package.json) matched 13 Gerbers and two drills. All 20 plotted dots pass. Repeat on release board.
 - [~] R8.05 [Five-board fitted parts estimate $216.84](switches-v321/availability.csv). Board and assembly estimates remain open.
 - [ ] R8.06 (H) JLC quote and engineering confirmation
 - [ ] R8.07 Checklist reviews recorded against the new board fingerprint
