@@ -6,8 +6,8 @@ from dataclasses import asdict
 import json
 from pathlib import Path
 
-from rea_hardware import sexpr, smd_spacing
-from rea_hardware.gates import GateResult, lands, pin_table
+from rea_hardware import kicad, routing, sexpr, smd_spacing
+from rea_hardware.gates import GateResult, lands, package_keepout, pin_table
 
 ROOT = Path(__file__).resolve().parents[2]
 SHUNTS = ("ED2", "ED3", "ED4", "ED13", "ED14")
@@ -28,9 +28,9 @@ def audit(root=ROOT, tables=ROOT / "rea/parts-6l.json"):
                 or assignment["parts"] != drawing["parts"]):
             raise ValueError(f"Changed shared drawing {name}")
         drawings[name] = lands.Drawing.model_validate({**drawing, **assignment})
-    expected = {"D17": 2, "CP26": 2, "U3": 5, "L2": 2, "U4": 6, "U5": 6, "U7": 12, "UD1": 96, "UW1": 47, "ED11": 6, "ED12": 6, "TYPEC1": 16, "TYPEC2": 16, **dict.fromkeys(SHUNTS, 2), **dict.fromkeys(PMIC_INDUCTORS, 2)}
+    expected = {"TF1": 14, "D1": 2, "D2": 2, "D17": 2, "CP26": 2, "U3": 5, "L2": 2, "U4": 6, "U5": 6, "U7": 12, "UD1": 96, "UW1": 47, "ED11": 6, "ED12": 6, "TYPEC1": 16, "TYPEC2": 16, **dict.fromkeys(SHUNTS, 2), **dict.fromkeys(PMIC_INDUCTORS, 2)}
     if {ref: len(t.pins) for ref, t in specs.items()} != expected:
-        raise ValueError("Require CEC diode, polarized bulk capacitor, regulator, four power inductors, switches, controller, Samsung, AMPAK, both ST arrays, five Nexperia protectors and both HRO ports")
+        raise ValueError("Require microSD socket, both LEDs, CEC diode, polarized bulk capacitor, regulator, four power inductors, switches, controller, Samsung, AMPAK, both ST arrays, five Nexperia protectors and both HRO ports")
     registered = {ref: (code, set(d.lands)) for d in drawings.values() for ref, code in d.parts.items()}
     if sum(len(d.parts) for d in drawings.values()) != len(registered):
         raise ValueError("Duplicate drawing assignment")
@@ -42,9 +42,17 @@ def audit(root=ROOT, tables=ROOT / "rea/parts-6l.json"):
             raise ValueError(f"Drilled features differ for {ref}")
     project = root / "hardware" / STEM
     pcb = sexpr.load(project.with_suffix(".kicad_pcb"))
-    result = GateResult("parts-6l", "electrical", "Fitted power, memory, radio, CEC and USB parts")
+    result = GateResult("parts-6l", "electrical", "Fitted parts, pins, lands and mounting restrictions")
     pin_table.check(pcb, project.with_suffix(".kicad_sch"), specs, result)
     lands.check(pcb, drawings, result)
+    exclusions = {k: package_keepout.Drawing.model_validate(v) for k, v in register["package_keepouts"].items()}
+    socket = exclusions["TF1"]
+    required_regions = {"side_start", "side_middle", "long", "cross", "end"}
+    if (socket.sha256 != specs["TF1"].sha256 or socket.regions.keys() != required_regions
+            or socket.grid.keys() != specs["TF1"].pins.keys()):
+        raise ValueError("Missing Hirose contacts or exclusions, or inconsistent drawing")
+    path = project.with_suffix(".kicad_pcb")
+    package_keepout.check(routing.load(path), pcb, kicad.load_board(path).footprints, exclusions, result)
     # The module has a project-local footprint. Preserve the earlier QFN comparison
     # and use the manufacturer's nominal outline, never an inference from its name.
     # ST DS4260 table 4. E1 and D maxima on the footprint axes.
