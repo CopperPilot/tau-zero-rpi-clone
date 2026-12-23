@@ -26,9 +26,9 @@ CONTACTS = {
 # They include the traversed barrel, and do not imply timing signoff.
 THROUGH = {("U1.D1", "R38.2"): "U61.1", ("U1.F19", "RH13.2"): "Q4.2"}
 ROUTES = [
-    # Both sides of the status resistor, both clocks in the escape,
+    # Status drive path, both clocks in the escape,
     # the separate pull-up leg and the local 3.3 V feed.
-    ("U1.G3", "R7.1", 42.), ("R7.2", "D2.2", 6.),
+    ("U1.G3", "R7.1", 42.),
     ("U1.H4", "DP40.15", 19.), ("U1.G4", "DP40.5", 33.5),
     ("RC4.2", "DP40.5", 32.5),
     ("C43.1", "U1.D7", 10.), ("U1.D7", "R6.1", 3.5),
