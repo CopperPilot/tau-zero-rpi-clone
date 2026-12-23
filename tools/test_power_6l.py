@@ -72,13 +72,30 @@ def test_3v3_plane_path_at_header_survives_refill():
         assert bypass["profile"]["net"] == "+3V3"
 
 
-def test_pmic_bore_edges_on_each_face():
+def test_bore_edges_on_both_faces_and_via_pair_spacing():
     from rea_hardware.gates import run_gates
 
     check, = run_gates(local_power.ROOT, only=["board.via_lands"], offline=True)["results"]
-    assert check["status"] in ("WARN", "PASS")
+    assert check["status"] == "PASS", check["findings"]
     m = check["metrics"]["via_lands"]
     assert m["smd_faces"] >= 1000
-    crossings = {r["pad"] for r in m["contacts"] if r["type"] == "crossing"}
-    assert not crossings.intersection({"LP1.1", "LP1.2", "LP2.1", "LP2.2", "LP3.1",
-                                        "LP3.2", "U2.20", "CP9.1", "CP9.2", "C16.2"})
+    assert m["crossing_bores"] == m["crossing_lands"] == 0
+    assert m["through_vias"] > 0 and m["contacts"]
+    spacing = check["metrics"]["via_spacing"]
+    assert spacing["min_mm"] == .10 and spacing["below_min"] == 0
+    assert all(row["gap_mm"] >= .10 for row in spacing["pairs"])
+
+
+def test_dram_and_io_dc_sensitivity_loads():
+    from rescope import rail_study
+    from rea_hardware import routing
+
+    board = routing.load(local_power.BOARD)
+    dram = rail_study.cases(board, "+1V35_VCC_DRAM")["1A"]
+    assert sum(dram.values()) == pytest.approx(1)
+    assert len(dram) == 23
+    assert sum(p.startswith("UD1.") for p in dram) == 18
+    io = rail_study.cases(board, "+3V3_VCC_IO")["20mA_each"]
+    assert sum(io.values()) == pytest.approx(.106)
+    for ref in ("R39.1", "RH14.1", "Q5.1"):
+        assert io[ref] == .002

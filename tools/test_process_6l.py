@@ -53,3 +53,15 @@ def test_ddr_fill_after_refill():
         reference.check_ddr(sexpr.load(path), board.st, board.segs, signals, ctx.spec().board.ddr_fill, fresh)
         assert fresh.status == "PASS", fresh.findings
         assert saved == fresh.metrics["ddr_fill"]
+        # Refill must also preserve assigned through-via nets and nominal land geometry.
+        from rea_hardware import routing
+        from rea_hardware.gates import jlc_6l
+
+        def spacing(file):
+            actual = routing.load(file)
+            result = GateResult("via", "electrical", "Nominal via layout")
+            jlc_6l.check_via_lands(actual, result)
+            assert result.status == "PASS", result.findings
+            return sorted((v.uuid, v.net, v.x, v.y, v.size, v.drill) for v in actual.vias)
+
+        assert spacing(BOARD) == spacing(path)
