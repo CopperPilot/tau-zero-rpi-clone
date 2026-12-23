@@ -1,4 +1,4 @@
-"""Check the lower 3.3 V bypass on both the saved board and a freshly filled copy."""
+"""Check the lower 3.3 V bypass and the DDR-adjacent 1.8 V path on both the saved board and a freshly filled copy."""
 import argparse
 from dataclasses import asdict
 from hashlib import sha256
@@ -19,10 +19,18 @@ BYPASS = plane_path.Corridor(
 )
 
 
+# Keep at least 0.25 mm of the original 0.270 mm route between CS13
+# and the main 1.8 V pour near CS12. Probe copper beside the bores.
+BYPASS_1V8 = plane_path.Corridor(
+    net="+1V8", layer="In4.Cu", window_mm=(144.6, 94.2, 147.65, 97.2),
+    start_mm=(146.78, 95.42), end_mm=(145.14, 96.45), min_width_mm=.25,
+)
+
+
 def measure(pcb=BOARD):
     def screen(path):
-        result = GateResult("plane", "electrical", "Preserve lower +3V3 crossing")
-        plane_path.check(routing.load(path), sexpr.load(path), {"DP40_15_16": BYPASS}, result)
+        result = GateResult("plane", "electrical", "Preserve +3V3 and +1V8 crossings")
+        plane_path.check(routing.load(path), sexpr.load(path), {"DP40_15_16": BYPASS, "CS13_1V8": BYPASS_1V8}, result)
         return asdict(result) | {"board_sha256": sha256(path.read_bytes()).hexdigest()}
 
     original = screen(pcb)

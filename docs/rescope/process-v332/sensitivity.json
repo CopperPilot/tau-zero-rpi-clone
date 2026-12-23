@@ -1,0 +1,2412 @@
+{
+  "board_sha256": "f8d565df3b6d949ded812f337394f0fe44d91ed0bec92c25b9092dce47524fb2",
+  "ends": [
+    "UW1.2",
+    "R10.1"
+  ],
+  "interpretation": "Sensitivity samples only. Geometry, material and load ranges are engineering assumptions.",
+  "assumptions": [
+    "PEC rectangles, 2D isotropic dielectrics, uniform lossless line, 50 ohm source reference.",
+    "All lengths are mm. Board stack supplies nominal copper, prepreg and mask. Mask Dk 3.8 assumed.",
+    "Two lateral cases. Isolated trace or hypothetical symmetric continuous grounded guards at the closest switch gap.",
+    "The actual switch is active copper. Neither case predicts injected noise or bounds that coupling.",
+    "Resistive and reactive test loads at R10.1 combine all unknown downstream effects into a lumped impedance.",
+    "No extracted module, bends, launches, 0 ohm jumper, antenna, enclosure, radiation, interference or loss model."
+  ],
+  "axes": {
+    "width": [
+      0.14,
+      0.16999999999999998
+    ],
+    "height": [
+      0.08946,
+      0.10934
+    ],
+    "dk": [
+      3.8999999999999995,
+      4.3
+    ],
+    "mask": [
+      0.005,
+      0.015
+    ]
+  },
+  "guard_gap_mm": [
+    null,
+    0.2625
+  ],
+  "load_ohm": [
+    [
+      25.0,
+      -25.0
+    ],
+    [
+      25.0,
+      0.0
+    ],
+    [
+      25.0,
+      25.0
+    ],
+    [
+      50.0,
+      -25.0
+    ],
+    [
+      50.0,
+      0.0
+    ],
+    [
+      50.0,
+      25.0
+    ],
+    [
+      75.0,
+      -25.0
+    ],
+    [
+      75.0,
+      0.0
+    ],
+    [
+      75.0,
+      25.0
+    ]
+  ],
+  "frequencies_mhz": [
+    2400,
+    2401,
+    2402,
+    2403,
+    2404,
+    2405,
+    2406,
+    2407,
+    2408,
+    2409,
+    2410,
+    2411,
+    2412,
+    2413,
+    2414,
+    2415,
+    2416,
+    2417,
+    2418,
+    2419,
+    2420,
+    2421,
+    2422,
+    2423,
+    2424,
+    2425,
+    2426,
+    2427,
+    2428,
+    2429,
+    2430,
+    2431,
+    2432,
+    2433,
+    2434,
+    2435,
+    2436,
+    2437,
+    2438,
+    2439,
+    2440,
+    2441,
+    2442,
+    2443,
+    2444,
+    2445,
+    2446,
+    2447,
+    2448,
+    2449,
+    2450,
+    2451,
+    2452,
+    2453,
+    2454,
+    2455,
+    2456,
+    2457,
+    2458,
+    2459,
+    2460,
+    2461,
+    2462,
+    2463,
+    2464,
+    2465,
+    2466,
+    2467,
+    2468,
+    2469,
+    2470,
+    2471,
+    2472,
+    2473,
+    2474,
+    2475,
+    2476,
+    2477,
+    2478,
+    2479,
+    2480,
+    2481,
+    2482,
+    2483,
+    2484
+  ],
+  "length_mm": 20.50928282274301,
+  "sections": 52,
+  "samples": 39780,
+  "ohm": [
+    44.21450940374956,
+    58.79314621820328
+  ],
+  "delay_ps": [
+    114.16768106564068,
+    125.37792550863688
+  ],
+  "worst": {
+    "matched": {
+      "magnitude": 0.15831204952658448,
+      "mhz": 2400,
+      "phase_deg": 99.80728351212083,
+      "load_ohm": [
+        50.0,
+        0.0
+      ],
+      "return_loss_dB": 16.009720572778132,
+      "ohm": 58.79314621820328,
+      "case": "corner",
+      "geometry": {
+        "width": 0.14,
+        "thickness": 0.035,
+        "height": 0.10934,
+        "dk": 3.8999999999999995,
+        "pair_gap": null,
+        "guard_gap": null,
+        "mask": 0.005,
+        "mask_dk": 3.8,
+        "mask_base": null,
+        "lid": null,
+        "upper_dk": null
+      }
+    },
+    "unknown_load": {
+      "magnitude": 0.535523855951385,
+      "mhz": 2484,
+      "phase_deg": 103.30053843504506,
+      "load_ohm": [
+        25.0,
+        -25.0
+      ],
+      "return_loss_dB": 5.42442355818204,
+      "ohm": 58.79314621820328,
+      "case": "corner",
+      "geometry": {
+        "width": 0.14,
+        "thickness": 0.035,
+        "height": 0.10934,
+        "dk": 3.8999999999999995,
+        "pair_gap": null,
+        "guard_gap": null,
+        "mask": 0.005,
+        "mask_dk": 3.8,
+        "mask_base": null,
+        "lid": null,
+        "upper_dk": null
+      }
+    }
+  },
+  "rows": [
+    {
+      "case": "nominal",
+      "resolution": 32,
+      "geometry": {
+        "width": 0.155,
+        "thickness": 0.035,
+        "height": 0.0994,
+        "dk": 4.1,
+        "pair_gap": null,
+        "guard_gap": null,
+        "mask": 0.01,
+        "mask_dk": 3.8,
+        "mask_base": null,
+        "lid": null,
+        "upper_dk": null
+      },
+      "delay_ps": 120.60077519172725,
+      "effective_dk": 3.1077112251234222,
+      "ohm": 51.37082192878013,
+      "worst": {
+        "unknown_load": {
+          "magnitude": 0.4618525282085416,
+          "mhz": 2484,
+          "phase_deg": 107.84603720745018,
+          "load_ohm": [
+            25.0,
+            -25.0
+          ],
+          "return_loss_dB": 6.70993349360953
+        },
+        "matched": {
+          "magnitude": 0.02621520930394609,
+          "mhz": 2400,
+          "phase_deg": 104.19906976565235,
+          "load_ohm": [
+            50.0,
+            0.0
+          ],
+          "return_loss_dB": 31.62893341001721
+        }
+      }
+    },
+    {
+      "case": "mesh",
+      "resolution": 64,
+      "geometry": {
+        "width": 0.155,
+        "thickness": 0.035,
+        "height": 0.0994,
+        "dk": 4.1,
+        "pair_gap": null,
+        "guard_gap": null,
+        "mask": 0.01,
+        "mask_dk": 3.8,
+        "mask_base": null,
+        "lid": null,
+        "upper_dk": null
+      },
+      "delay_ps": 120.57907267399965,
+      "effective_dk": 3.106592839452084,
+      "ohm": 51.44404526278739,
+      "worst": {
+        "unknown_load": {
+          "magnitude": 0.462631520382914,
+          "mhz": 2484,
+          "phase_deg": 107.82662994799745,
+          "load_ohm": [
+            25.0,
+            -25.0
+          ],
+          "return_loss_dB": 6.695295617126532
+        },
+        "matched": {
+          "magnitude": 0.02759738047633564,
+          "mhz": 2400,
+          "phase_deg": 104.18031879033569,
+          "load_ohm": [
+            50.0,
+            0.0
+          ],
+          "return_loss_dB": 31.182642778016767
+        }
+      }
+    },
+    {
+      "case": "width",
+      "resolution": 32,
+      "geometry": {
+        "width": 0.14,
+        "thickness": 0.035,
+        "height": 0.0994,
+        "dk": 4.1,
+        "pair_gap": null,
+        "guard_gap": null,
+        "mask": 0.01,
+        "mask_dk": 3.8,
+        "mask_base": null,
+        "lid": null,
+        "upper_dk": null
+      },
+      "delay_ps": 120.15081039574515,
+      "effective_dk": 3.084564574793456,
+      "ohm": 53.89771252479181,
+      "worst": {
+        "unknown_load": {
+          "magnitude": 0.4885338484607626,
+          "mhz": 2484,
+          "phase_deg": 107.44366068829115,
+          "load_ohm": [
+            25.0,
+            -25.0
+          ],
+          "return_loss_dB": 6.222106809202596
+        },
+        "matched": {
+          "magnitude": 0.0727700382504853,
+          "mhz": 2400,
+          "phase_deg": 103.81030018192381,
+          "load_ohm": [
+            50.0,
+            0.0
+          ],
+          "return_loss_dB": 22.760947935961422
+        }
+      }
+    },
+    {
+      "case": "width",
+      "resolution": 32,
+      "geometry": {
+        "width": 0.16999999999999998,
+        "thickness": 0.035,
+        "height": 0.0994,
+        "dk": 4.1,
+        "pair_gap": null,
+        "guard_gap": null,
+        "mask": 0.01,
+        "mask_dk": 3.8,
+        "mask_base": null,
+        "lid": null,
+        "upper_dk": null
+      },
+      "delay_ps": 121.02696281538257,
+      "effective_dk": 3.1297145382828773,
+      "ohm": 49.08533243793449,
+      "worst": {
+        "unknown_load": {
+          "magnitude": 0.4455016686903349,
+          "mhz": 2484,
+          "phase_deg": 108.22715122802771,
+          "load_ohm": [
+            25.0,
+            25.0
+          ],
+          "return_loss_dB": 7.023013298236977
+        },
+        "matched": {
+          "magnitude": 0.017867382309006863,
+          "mhz": 2400,
+          "phase_deg": 104.56729587249055,
+          "load_ohm": [
+            50.0,
+            0.0
+          ],
+          "return_loss_dB": 34.95878139759562
+        }
+      }
+    },
+    {
+      "case": "height",
+      "resolution": 32,
+      "geometry": {
+        "width": 0.155,
+        "thickness": 0.035,
+        "height": 0.08946,
+        "dk": 4.1,
+        "pair_gap": null,
+        "guard_gap": null,
+        "mask": 0.01,
+        "mask_dk": 3.8,
+        "mask_base": null,
+        "lid": null,
+        "upper_dk": null
+      },
+      "delay_ps": 121.14179085988212,
+      "effective_dk": 3.135656181001749,
+      "ohm": 48.3652715322303,
+      "worst": {
+        "unknown_load": {
+          "magnitude": 0.44464558174112473,
+          "mhz": 2484,
+          "phase_deg": 108.32983505854098,
+          "load_ohm": [
+            25.0,
+            25.0
+          ],
+          "return_loss_dB": 7.039720374623265
+        },
+        "matched": {
+          "magnitude": 0.03214715154488765,
+          "mhz": 2400,
+          "phase_deg": 104.66650730293814,
+          "load_ohm": [
+            50.0,
+            0.0
+          ],
+          "return_loss_dB": 29.857150049284723
+        }
+      }
+    },
+    {
+      "case": "height",
+      "resolution": 32,
+      "geometry": {
+        "width": 0.155,
+        "thickness": 0.035,
+        "height": 0.10934,
+        "dk": 4.1,
+        "pair_gap": null,
+        "guard_gap": null,
+        "mask": 0.01,
+        "mask_dk": 3.8,
+        "mask_base": null,
+        "lid": null,
+        "upper_dk": null
+      },
+      "delay_ps": 120.13590575626988,
+      "effective_dk": 3.083799345308448,
+      "ohm": 54.1206035090629,
+      "worst": {
+        "unknown_load": {
+          "magnitude": 0.4908634441205057,
+          "mhz": 2484,
+          "phase_deg": 107.43033236348678,
+          "load_ohm": [
+            25.0,
+            -25.0
+          ],
+          "return_loss_dB": 6.180786194747162
+        },
+        "matched": {
+          "magnitude": 0.07676013240470068,
+          "mhz": 2400,
+          "phase_deg": 103.79742257341717,
+          "load_ohm": [
+            50.0,
+            0.0
+          ],
+          "return_loss_dB": 22.297285696297426
+        }
+      }
+    },
+    {
+      "case": "dk",
+      "resolution": 32,
+      "geometry": {
+        "width": 0.155,
+        "thickness": 0.035,
+        "height": 0.0994,
+        "dk": 3.8999999999999995,
+        "pair_gap": null,
+        "guard_gap": null,
+        "mask": 0.01,
+        "mask_dk": 3.8,
+        "mask_base": null,
+        "lid": null,
+        "upper_dk": null
+      },
+      "delay_ps": 118.18021344170059,
+      "effective_dk": 2.984214235872607,
+      "ohm": 52.422996764202814,
+      "worst": {
+        "unknown_load": {
+          "magnitude": 0.4724838692756683,
+          "mhz": 2484,
+          "phase_deg": 105.68147406810633,
+          "load_ohm": [
+            25.0,
+            -25.0
+          ],
+          "return_loss_dB": 6.51226027660334
+        },
+        "matched": {
+          "magnitude": 0.04623744166727522,
+          "mhz": 2400,
+          "phase_deg": 102.1077044136293,
+          "load_ohm": [
+            50.0,
+            0.0
+          ],
+          "return_loss_dB": 26.700124071561362
+        }
+      }
+    },
+    {
+      "case": "dk",
+      "resolution": 32,
+      "geometry": {
+        "width": 0.155,
+        "thickness": 0.035,
+        "height": 0.0994,
+        "dk": 4.3,
+        "pair_gap": null,
+        "guard_gap": null,
+        "mask": 0.01,
+        "mask_dk": 3.8,
+        "mask_base": null,
+        "lid": null,
+        "upper_dk": null
+      },
+      "delay_ps": 122.96788043248547,
+      "effective_dk": 3.2309023508300583,
+      "ohm": 50.381944659512776,
+      "worst": {
+        "unknown_load": {
+          "magnitude": 0.45138206592934577,
+          "mhz": 2484,
+          "phase_deg": 109.9627973979458,
+          "load_ohm": [
+            25.0,
+            -25.0
+          ],
+          "return_loss_dB": 6.909114001427818
+        },
+        "matched": {
+          "magnitude": 0.007305938626092838,
+          "mhz": 2400,
+          "phase_deg": 106.24424869366744,
+          "load_ohm": [
+            50.0,
+            0.0
+          ],
+          "return_loss_dB": 42.726479608431035
+        }
+      }
+    },
+    {
+      "case": "mask",
+      "resolution": 32,
+      "geometry": {
+        "width": 0.155,
+        "thickness": 0.035,
+        "height": 0.0994,
+        "dk": 4.1,
+        "pair_gap": null,
+        "guard_gap": null,
+        "mask": 0.005,
+        "mask_dk": 3.8,
+        "mask_base": null,
+        "lid": null,
+        "upper_dk": null
+      },
+      "delay_ps": 118.86466182734303,
+      "effective_dk": 3.018880874387647,
+      "ohm": 52.11904893868873,
+      "worst": {
+        "unknown_load": {
+          "magnitude": 0.4694652475550156,
+          "mhz": 2484,
+          "phase_deg": 106.29353519248322,
+          "load_ohm": [
+            25.0,
+            -25.0
+          ],
+          "return_loss_dB": 6.567931022321715
+        },
+        "matched": {
+          "magnitude": 0.04047059230136851,
+          "mhz": 2400,
+          "phase_deg": 102.69906781882437,
+          "load_ohm": [
+            50.0,
+            0.0
+          ],
+          "return_loss_dB": 27.857208790185165
+        }
+      }
+    },
+    {
+      "case": "mask",
+      "resolution": 32,
+      "geometry": {
+        "width": 0.155,
+        "thickness": 0.035,
+        "height": 0.0994,
+        "dk": 4.1,
+        "pair_gap": null,
+        "guard_gap": null,
+        "mask": 0.015,
+        "mask_dk": 3.8,
+        "mask_base": null,
+        "lid": null,
+        "upper_dk": null
+      },
+      "delay_ps": 122.04029978073594,
+      "effective_dk": 3.1823430166182045,
+      "ohm": 50.76230592649012,
+      "worst": {
+        "unknown_load": {
+          "magnitude": 0.4554640153760798,
+          "mhz": 2484,
+          "phase_deg": 109.1333176759253,
+          "load_ohm": [
+            25.0,
+            -25.0
+          ],
+          "return_loss_dB": 6.830918588570023
+        },
+        "matched": {
+          "magnitude": 0.014583788090615541,
+          "mhz": 2400,
+          "phase_deg": 105.44281901055585,
+          "load_ohm": [
+            50.0,
+            0.0
+          ],
+          "return_loss_dB": 36.72259309625655
+        }
+      }
+    },
+    {
+      "case": "corner",
+      "resolution": 32,
+      "geometry": {
+        "width": 0.14,
+        "thickness": 0.035,
+        "height": 0.08946,
+        "dk": 3.8999999999999995,
+        "pair_gap": null,
+        "guard_gap": null,
+        "mask": 0.005,
+        "mask_dk": 3.8,
+        "mask_base": null,
+        "lid": null,
+        "upper_dk": null
+      },
+      "delay_ps": 116.40343020718113,
+      "effective_dk": 2.8951562983766266,
+      "ohm": 52.693001361484775,
+      "worst": {
+        "unknown_load": {
+          "magnitude": 0.47477106291958826,
+          "mhz": 2484,
+          "phase_deg": 104.09260342846964,
+          "load_ohm": [
+            25.0,
+            -25.0
+          ],
+          "return_loss_dB": 6.470315179240268
+        },
+        "matched": {
+          "magnitude": 0.05152417764424463,
+          "mhz": 2400,
+          "phase_deg": 100.57256369900449,
+          "load_ohm": [
+            50.0,
+            0.0
+          ],
+          "return_loss_dB": 25.75977862170447
+        }
+      }
+    },
+    {
+      "case": "corner",
+      "resolution": 32,
+      "geometry": {
+        "width": 0.14,
+        "thickness": 0.035,
+        "height": 0.08946,
+        "dk": 3.8999999999999995,
+        "pair_gap": null,
+        "guard_gap": null,
+        "mask": 0.015,
+        "mask_dk": 3.8,
+        "mask_base": null,
+        "lid": null,
+        "upper_dk": null
+      },
+      "delay_ps": 119.80131842393588,
+      "effective_dk": 3.0666460492942202,
+      "ohm": 51.19755442422425,
+      "worst": {
+        "unknown_load": {
+          "magnitude": 0.4598990621490212,
+          "mhz": 2484,
+          "phase_deg": 107.13113098742042,
+          "load_ohm": [
+            25.0,
+            -25.0
+          ],
+          "return_loss_dB": 6.746749521235936
+        },
+        "matched": {
+          "magnitude": 0.023010041107256494,
+          "mhz": 2400,
+          "phase_deg": 103.5083391182806,
+          "load_ohm": [
+            50.0,
+            0.0
+          ],
+          "return_loss_dB": 32.76165210934011
+        }
+      }
+    },
+    {
+      "case": "corner",
+      "resolution": 32,
+      "geometry": {
+        "width": 0.14,
+        "thickness": 0.035,
+        "height": 0.08946,
+        "dk": 4.3,
+        "pair_gap": null,
+        "guard_gap": null,
+        "mask": 0.005,
+        "mask_dk": 3.8,
+        "mask_base": null,
+        "lid": null,
+        "upper_dk": null
+      },
+      "delay_ps": 121.18104227658704,
+      "effective_dk": 3.137688491834693,
+      "ohm": 50.61555826850282,
+      "worst": {
+        "unknown_load": {
+          "magnitude": 0.45382124512032285,
+          "mhz": 2484,
+          "phase_deg": 108.36493524541518,
+          "load_ohm": [
+            25.0,
+            -25.0
+          ],
+          "return_loss_dB": 6.862303539557004
+        },
+        "matched": {
+          "magnitude": 0.011834931139281855,
+          "mhz": 2400,
+          "phase_deg": 104.7004205269712,
+          "load_ohm": [
+            50.0,
+            0.0
+          ],
+          "return_loss_dB": 38.53668529279161
+        }
+      }
+    },
+    {
+      "case": "corner",
+      "resolution": 32,
+      "geometry": {
+        "width": 0.14,
+        "thickness": 0.035,
+        "height": 0.08946,
+        "dk": 4.3,
+        "pair_gap": null,
+        "guard_gap": null,
+        "mask": 0.015,
+        "mask_dk": 3.8,
+        "mask_base": null,
+        "lid": null,
+        "upper_dk": null
+      },
+      "delay_ps": 124.55241626093081,
+      "effective_dk": 3.314704149143418,
+      "ohm": 49.24460483571705,
+      "worst": {
+        "unknown_load": {
+          "magnitude": 0.4464023161059379,
+          "mhz": 2484,
+          "phase_deg": 111.37975271717477,
+          "load_ohm": [
+            25.0,
+            25.0
+          ],
+          "return_loss_dB": 7.005471215575373
+        },
+        "matched": {
+          "magnitude": 0.014508568196155014,
+          "mhz": 2400,
+          "phase_deg": 107.61328764944422,
+          "load_ohm": [
+            50.0,
+            0.0
+          ],
+          "return_loss_dB": 36.76750889141202
+        }
+      }
+    },
+    {
+      "case": "corner",
+      "resolution": 32,
+      "geometry": {
+        "width": 0.14,
+        "thickness": 0.035,
+        "height": 0.10934,
+        "dk": 3.8999999999999995,
+        "pair_gap": null,
+        "guard_gap": null,
+        "mask": 0.005,
+        "mask_dk": 3.8,
+        "mask_base": null,
+        "lid": null,
+        "upper_dk": null
+      },
+      "delay_ps": 115.51768925013985,
+      "effective_dk": 2.8512640848262554,
+      "ohm": 58.79314621820328,
+      "worst": {
+        "unknown_load": {
+          "magnitude": 0.535523855951385,
+          "mhz": 2484,
+          "phase_deg": 103.30053843504506,
+          "load_ohm": [
+            25.0,
+            -25.0
+          ],
+          "return_loss_dB": 5.42442355818204
+        },
+        "matched": {
+          "magnitude": 0.15831204952658448,
+          "mhz": 2400,
+          "phase_deg": 99.80728351212083,
+          "load_ohm": [
+            50.0,
+            0.0
+          ],
+          "return_loss_dB": 16.009720572778132
+        }
+      }
+    },
+    {
+      "case": "corner",
+      "resolution": 32,
+      "geometry": {
+        "width": 0.14,
+        "thickness": 0.035,
+        "height": 0.10934,
+        "dk": 3.8999999999999995,
+        "pair_gap": null,
+        "guard_gap": null,
+        "mask": 0.015,
+        "mask_dk": 3.8,
+        "mask_base": null,
+        "lid": null,
+        "upper_dk": null
+      },
+      "delay_ps": 118.82756223899482,
+      "effective_dk": 3.0169966851323795,
+      "ohm": 57.154180894998916,
+      "worst": {
+        "unknown_load": {
+          "magnitude": 0.5213620577212441,
+          "mhz": 2484,
+          "phase_deg": 106.26035925659872,
+          "load_ohm": [
+            25.0,
+            -25.0
+          ],
+          "return_loss_dB": 5.6572115585544145
+        },
+        "matched": {
+          "magnitude": 0.12975757296377718,
+          "mhz": 2400,
+          "phase_deg": 102.66701377449152,
+          "load_ohm": [
+            50.0,
+            0.0
+          ],
+          "return_loss_dB": 17.737345725404463
+        }
+      }
+    },
+    {
+      "case": "corner",
+      "resolution": 32,
+      "geometry": {
+        "width": 0.14,
+        "thickness": 0.035,
+        "height": 0.10934,
+        "dk": 4.3,
+        "pair_gap": null,
+        "guard_gap": null,
+        "mask": 0.005,
+        "mask_dk": 3.8,
+        "mask_base": null,
+        "lid": null,
+        "upper_dk": null
+      },
+      "delay_ps": 120.22549633780802,
+      "effective_dk": 3.088400507496225,
+      "ohm": 56.49091583526807,
+      "worst": {
+        "unknown_load": {
+          "magnitude": 0.5153301218197734,
+          "mhz": 2484,
+          "phase_deg": 107.51044784512145,
+          "load_ohm": [
+            25.0,
+            -25.0
+          ],
+          "return_loss_dB": 5.75828943264222
+        },
+        "matched": {
+          "magnitude": 0.11796053807498963,
+          "mhz": 2400,
+          "phase_deg": 103.87482883586613,
+          "load_ohm": [
+            50.0,
+            0.0
+          ],
+          "return_loss_dB": 18.565265101776465
+        }
+      }
+    },
+    {
+      "case": "corner",
+      "resolution": 32,
+      "geometry": {
+        "width": 0.14,
+        "thickness": 0.035,
+        "height": 0.10934,
+        "dk": 4.3,
+        "pair_gap": null,
+        "guard_gap": null,
+        "mask": 0.015,
+        "mask_dk": 3.8,
+        "mask_base": null,
+        "lid": null,
+        "upper_dk": null
+      },
+      "delay_ps": 123.50871708901433,
+      "effective_dk": 3.2593851237350036,
+      "ohm": 54.987956701262924,
+      "worst": {
+        "unknown_load": {
+          "magnitude": 0.5009983526715471,
+          "mhz": 2484,
+          "phase_deg": 110.44643516968016,
+          "load_ohm": [
+            25.0,
+            -25.0
+          ],
+          "return_loss_dB": 6.003274042608505
+        },
+        "matched": {
+          "magnitude": 0.0908352159853519,
+          "mhz": 2400,
+          "phase_deg": 106.71153156490838,
+          "load_ohm": [
+            50.0,
+            0.0
+          ],
+          "return_loss_dB": 20.8349149363984
+        }
+      }
+    },
+    {
+      "case": "corner",
+      "resolution": 32,
+      "geometry": {
+        "width": 0.16999999999999998,
+        "thickness": 0.035,
+        "height": 0.08946,
+        "dk": 3.8999999999999995,
+        "pair_gap": null,
+        "guard_gap": null,
+        "mask": 0.005,
+        "mask_dk": 3.8,
+        "mask_base": null,
+        "lid": null,
+        "upper_dk": null
+      },
+      "delay_ps": 117.43246703773767,
+      "effective_dk": 2.946570436424,
+      "ohm": 47.76454489312706,
+      "worst": {
+        "unknown_load": {
+          "magnitude": 0.44215696647561065,
+          "mhz": 2484,
+          "phase_deg": 105.01280932382653,
+          "load_ohm": [
+            25.0,
+            25.0
+          ],
+          "return_loss_dB": 7.088470559959601
+        },
+        "matched": {
+          "magnitude": 0.044797854652709516,
+          "mhz": 2400,
+          "phase_deg": 101.46165152060534,
+          "load_ohm": [
+            50.0,
+            0.0
+          ],
+          "return_loss_dB": 26.97485567307252
+        }
+      }
+    },
+    {
+      "case": "corner",
+      "resolution": 32,
+      "geometry": {
+        "width": 0.16999999999999998,
+        "thickness": 0.035,
+        "height": 0.08946,
+        "dk": 3.8999999999999995,
+        "pair_gap": null,
+        "guard_gap": null,
+        "mask": 0.015,
+        "mask_dk": 3.8,
+        "mask_base": null,
+        "lid": null,
+        "upper_dk": null
+      },
+      "delay_ps": 120.50117726743555,
+      "effective_dk": 3.1025803496722992,
+      "ohm": 46.547514915618684,
+      "worst": {
+        "unknown_load": {
+          "magnitude": 0.4437653536515685,
+          "mhz": 2484,
+          "phase_deg": 107.75697275963157,
+          "load_ohm": [
+            25.0,
+            25.0
+          ],
+          "return_loss_dB": 7.056932154081208
+        },
+        "matched": {
+          "magnitude": 0.06928212892826652,
+          "mhz": 2400,
+          "phase_deg": 104.11301715906431,
+          "load_ohm": [
+            50.0,
+            0.0
+          ],
+          "return_loss_dB": 23.187575512310467
+        }
+      }
+    },
+    {
+      "case": "corner",
+      "resolution": 32,
+      "geometry": {
+        "width": 0.16999999999999998,
+        "thickness": 0.035,
+        "height": 0.08946,
+        "dk": 4.3,
+        "pair_gap": null,
+        "guard_gap": null,
+        "mask": 0.005,
+        "mask_dk": 3.8,
+        "mask_base": null,
+        "lid": null,
+        "upper_dk": null
+      },
+      "delay_ps": 122.33466754781375,
+      "effective_dk": 3.197713496541311,
+      "ohm": 45.85052181992809,
+      "worst": {
+        "unknown_load": {
+          "magnitude": 0.4461245656427747,
+          "mhz": 2484,
+          "phase_deg": 109.39655310795696,
+          "load_ohm": [
+            25.0,
+            25.0
+          ],
+          "return_loss_dB": 7.0108772375051736
+        },
+        "matched": {
+          "magnitude": 0.08322003558584402,
+          "mhz": 2400,
+          "phase_deg": 105.69715276131107,
+          "load_ohm": [
+            50.0,
+            0.0
+          ],
+          "return_loss_dB": 21.595442056674365
+        }
+      }
+    },
+    {
+      "case": "corner",
+      "resolution": 32,
+      "geometry": {
+        "width": 0.16999999999999998,
+        "thickness": 0.035,
+        "height": 0.08946,
+        "dk": 4.3,
+        "pair_gap": null,
+        "guard_gap": null,
+        "mask": 0.015,
+        "mask_dk": 3.8,
+        "mask_base": null,
+        "lid": null,
+        "upper_dk": null
+      },
+      "delay_ps": 125.37792550863688,
+      "effective_dk": 3.3587881887213777,
+      "ohm": 44.73698478779807,
+      "worst": {
+        "unknown_load": {
+          "magnitude": 0.45198780039707426,
+          "mhz": 2484,
+          "phase_deg": 112.11795610684344,
+          "load_ohm": [
+            25.0,
+            25.0
+          ],
+          "return_loss_dB": 6.897465741459683
+        },
+        "matched": {
+          "magnitude": 0.10521185609582698,
+          "mhz": 2400,
+          "phase_deg": 108.32652763946226,
+          "load_ohm": [
+            50.0,
+            0.0
+          ],
+          "return_loss_dB": 19.55870635443138
+        }
+      }
+    },
+    {
+      "case": "corner",
+      "resolution": 32,
+      "geometry": {
+        "width": 0.16999999999999998,
+        "thickness": 0.035,
+        "height": 0.10934,
+        "dk": 3.8999999999999995,
+        "pair_gap": null,
+        "guard_gap": null,
+        "mask": 0.005,
+        "mask_dk": 3.8,
+        "mask_base": null,
+        "lid": null,
+        "upper_dk": null
+      },
+      "delay_ps": 116.4699506305646,
+      "effective_dk": 2.8984662017137692,
+      "ohm": 53.64556973074854,
+      "worst": {
+        "unknown_load": {
+          "magnitude": 0.484586262165639,
+          "mhz": 2484,
+          "phase_deg": 104.15208865187607,
+          "load_ohm": [
+            25.0,
+            -25.0
+          ],
+          "return_loss_dB": 6.29257804211413
+        },
+        "matched": {
+          "magnitude": 0.06905998189085709,
+          "mhz": 2400,
+          "phase_deg": 100.6300373448078,
+          "load_ohm": [
+            50.0,
+            0.0
+          ],
+          "return_loss_dB": 23.21547079737446
+        }
+      }
+    },
+    {
+      "case": "corner",
+      "resolution": 32,
+      "geometry": {
+        "width": 0.16999999999999998,
+        "thickness": 0.035,
+        "height": 0.10934,
+        "dk": 3.8999999999999995,
+        "pair_gap": null,
+        "guard_gap": null,
+        "mask": 0.015,
+        "mask_dk": 3.8,
+        "mask_base": null,
+        "lid": null,
+        "upper_dk": null
+      },
+      "delay_ps": 119.47541843297434,
+      "effective_dk": 3.049984120139323,
+      "ohm": 52.29517430717372,
+      "worst": {
+        "unknown_load": {
+          "magnitude": 0.47146150759187744,
+          "mhz": 2484,
+          "phase_deg": 106.83969817950297,
+          "load_ohm": [
+            25.0,
+            -25.0
+          ],
+          "return_loss_dB": 6.531075187816383
+        },
+        "matched": {
+          "magnitude": 0.04366347995367854,
+          "mhz": 2400,
+          "phase_deg": 103.22676152608982,
+          "load_ohm": [
+            50.0,
+            0.0
+          ],
+          "return_loss_dB": 27.197633084652836
+        }
+      }
+    },
+    {
+      "case": "corner",
+      "resolution": 32,
+      "geometry": {
+        "width": 0.16999999999999998,
+        "thickness": 0.035,
+        "height": 0.10934,
+        "dk": 4.3,
+        "pair_gap": null,
+        "guard_gap": null,
+        "mask": 0.005,
+        "mask_dk": 3.8,
+        "mask_base": null,
+        "lid": null,
+        "upper_dk": null
+      },
+      "delay_ps": 121.29274402668848,
+      "effective_dk": 3.1434756483676374,
+      "ohm": 51.51253612263898,
+      "worst": {
+        "unknown_load": {
+          "magnitude": 0.46346970715456903,
+          "mhz": 2484,
+          "phase_deg": 108.46482341842591,
+          "load_ohm": [
+            25.0,
+            -25.0
+          ],
+          "return_loss_dB": 6.679572930305438
+        },
+        "matched": {
+          "magnitude": 0.02880617087645218,
+          "mhz": 2400,
+          "phase_deg": 104.79693083905885,
+          "load_ohm": [
+            50.0,
+            0.0
+          ],
+          "return_loss_dB": 30.810289348622376
+        }
+      }
+    },
+    {
+      "case": "corner",
+      "resolution": 32,
+      "geometry": {
+        "width": 0.16999999999999998,
+        "thickness": 0.035,
+        "height": 0.10934,
+        "dk": 4.3,
+        "pair_gap": null,
+        "guard_gap": null,
+        "mask": 0.015,
+        "mask_dk": 3.8,
+        "mask_base": null,
+        "lid": null,
+        "upper_dk": null
+      },
+      "delay_ps": 124.27266398114897,
+      "effective_dk": 3.299830818079115,
+      "ohm": 50.27644561737786,
+      "worst": {
+        "unknown_load": {
+          "magnitude": 0.45026398371640636,
+          "mhz": 2484,
+          "phase_deg": 111.12958703850265,
+          "load_ohm": [
+            25.0,
+            -25.0
+          ],
+          "return_loss_dB": 6.930655810854142
+        },
+        "matched": {
+          "magnitude": 0.0052621506078669505,
+          "mhz": 2400,
+          "phase_deg": 107.3715816797127,
+          "load_ohm": [
+            50.0,
+            0.0
+          ],
+          "return_loss_dB": 45.576734522841676
+        }
+      }
+    },
+    {
+      "case": "nominal",
+      "resolution": 32,
+      "geometry": {
+        "width": 0.155,
+        "thickness": 0.035,
+        "height": 0.0994,
+        "dk": 4.1,
+        "pair_gap": null,
+        "guard_gap": 0.2625,
+        "mask": 0.01,
+        "mask_dk": 3.8,
+        "mask_base": null,
+        "lid": null,
+        "upper_dk": null
+      },
+      "delay_ps": 119.41003800941812,
+      "effective_dk": 3.0466469534659133,
+      "ohm": 50.652691978546756,
+      "worst": {
+        "unknown_load": {
+          "magnitude": 0.4540911531048546,
+          "mhz": 2484,
+          "phase_deg": 106.78123238954205,
+          "load_ohm": [
+            25.0,
+            -25.0
+          ],
+          "return_loss_dB": 6.857139184406171
+        },
+        "matched": {
+          "magnitude": 0.01262758944468151,
+          "mhz": 2400,
+          "phase_deg": 103.17027284013724,
+          "load_ohm": [
+            50.0,
+            0.0
+          ],
+          "return_loss_dB": 37.97359093155433
+        }
+      }
+    },
+    {
+      "case": "mesh",
+      "resolution": 64,
+      "geometry": {
+        "width": 0.155,
+        "thickness": 0.035,
+        "height": 0.0994,
+        "dk": 4.1,
+        "pair_gap": null,
+        "guard_gap": 0.2625,
+        "mask": 0.01,
+        "mask_dk": 3.8,
+        "mask_base": null,
+        "lid": null,
+        "upper_dk": null
+      },
+      "delay_ps": 119.39187684192773,
+      "effective_dk": 3.0457202900314857,
+      "ohm": 50.71619953443689,
+      "worst": {
+        "unknown_load": {
+          "magnitude": 0.45476005834765326,
+          "mhz": 2484,
+          "phase_deg": 106.76499194712545,
+          "load_ohm": [
+            25.0,
+            -25.0
+          ],
+          "return_loss_dB": 6.844353729332509
+        },
+        "matched": {
+          "magnitude": 0.01384830983552051,
+          "mhz": 2400,
+          "phase_deg": 103.15458159142555,
+          "load_ohm": [
+            50.0,
+            0.0
+          ],
+          "return_loss_dB": 37.17206456650138
+        }
+      }
+    },
+    {
+      "case": "width",
+      "resolution": 32,
+      "geometry": {
+        "width": 0.14,
+        "thickness": 0.035,
+        "height": 0.0994,
+        "dk": 4.1,
+        "pair_gap": null,
+        "guard_gap": 0.2625,
+        "mask": 0.01,
+        "mask_dk": 3.8,
+        "mask_base": null,
+        "lid": null,
+        "upper_dk": null
+      },
+      "delay_ps": 118.95899193831572,
+      "effective_dk": 3.0236742984336797,
+      "ohm": 53.13780498084338,
+      "worst": {
+        "unknown_load": {
+          "magnitude": 0.48018727147983875,
+          "mhz": 2484,
+          "phase_deg": 106.37788895091944,
+          "load_ohm": [
+            25.0,
+            -25.0
+          ],
+          "return_loss_dB": 6.371787122953161
+        },
+        "matched": {
+          "magnitude": 0.059289817903513786,
+          "mhz": 2400,
+          "phase_deg": 102.78056903470478,
+          "load_ohm": [
+            50.0,
+            0.0
+          ],
+          "return_loss_dB": 24.54039766998404
+        }
+      }
+    },
+    {
+      "case": "width",
+      "resolution": 32,
+      "geometry": {
+        "width": 0.16999999999999998,
+        "thickness": 0.035,
+        "height": 0.0994,
+        "dk": 4.1,
+        "pair_gap": null,
+        "guard_gap": 0.2625,
+        "mask": 0.01,
+        "mask_dk": 3.8,
+        "mask_base": null,
+        "lid": null,
+        "upper_dk": null
+      },
+      "delay_ps": 119.8385189642675,
+      "effective_dk": 3.0685508463976414,
+      "ohm": 48.40529450381193,
+      "worst": {
+        "unknown_load": {
+          "magnitude": 0.4441696762744759,
+          "mhz": 2484,
+          "phase_deg": 107.16439719860657,
+          "load_ohm": [
+            25.0,
+            25.0
+          ],
+          "return_loss_dB": 7.0490218863136125
+        },
+        "matched": {
+          "magnitude": 0.03150273190492436,
+          "mhz": 2400,
+          "phase_deg": 103.54048038512711,
+          "load_ohm": [
+            50.0,
+            0.0
+          ],
+          "return_loss_dB": 30.033035654501358
+        }
+      }
+    },
+    {
+      "case": "height",
+      "resolution": 32,
+      "geometry": {
+        "width": 0.155,
+        "thickness": 0.035,
+        "height": 0.08946,
+        "dk": 4.1,
+        "pair_gap": null,
+        "guard_gap": 0.2625,
+        "mask": 0.01,
+        "mask_dk": 3.8,
+        "mask_base": null,
+        "lid": null,
+        "upper_dk": null
+      },
+      "delay_ps": 120.12721063889859,
+      "effective_dk": 3.083352967071645,
+      "ohm": 47.80814797249828,
+      "worst": {
+        "unknown_load": {
+          "magnitude": 0.44369771063967833,
+          "mhz": 2484,
+          "phase_deg": 107.42255684172868,
+          "load_ohm": [
+            25.0,
+            25.0
+          ],
+          "return_loss_dB": 7.058256242397315
+        },
+        "matched": {
+          "magnitude": 0.04350818522428424,
+          "mhz": 2400,
+          "phase_deg": 103.78990999200838,
+          "load_ohm": [
+            50.0,
+            0.0
+          ],
+          "return_loss_dB": 27.228580624890903
+        }
+      }
+    },
+    {
+      "case": "height",
+      "resolution": 32,
+      "geometry": {
+        "width": 0.155,
+        "thickness": 0.035,
+        "height": 0.10934,
+        "dk": 4.1,
+        "pair_gap": null,
+        "guard_gap": 0.2625,
+        "mask": 0.01,
+        "mask_dk": 3.8,
+        "mask_base": null,
+        "lid": null,
+        "upper_dk": null
+      },
+      "delay_ps": 118.75928770411272,
+      "effective_dk": 3.0135307406057037,
+      "ohm": 53.21838418938885,
+      "worst": {
+        "unknown_load": {
+          "magnitude": 0.4809688992197675,
+          "mhz": 2484,
+          "phase_deg": 106.19930543652576,
+          "load_ohm": [
+            25.0,
+            -25.0
+          ],
+          "return_loss_dB": 6.357660108029607
+        },
+        "matched": {
+          "magnitude": 0.06080343867013386,
+          "mhz": 2400,
+          "phase_deg": 102.60802457635339,
+          "load_ohm": [
+            50.0,
+            0.0
+          ],
+          "return_loss_dB": 24.321437179928598
+        }
+      }
+    },
+    {
+      "case": "dk",
+      "resolution": 32,
+      "geometry": {
+        "width": 0.155,
+        "thickness": 0.035,
+        "height": 0.0994,
+        "dk": 3.8999999999999995,
+        "pair_gap": null,
+        "guard_gap": 0.2625,
+        "mask": 0.01,
+        "mask_dk": 3.8,
+        "mask_base": null,
+        "lid": null,
+        "upper_dk": null
+      },
+      "delay_ps": 117.03204545474932,
+      "effective_dk": 2.926510245823972,
+      "ohm": 51.681912000557624,
+      "worst": {
+        "unknown_load": {
+          "magnitude": 0.4645075882456971,
+          "mhz": 2484,
+          "phase_deg": 104.65473632745503,
+          "load_ohm": [
+            25.0,
+            -25.0
+          ],
+          "return_loss_dB": 6.660143738624643
+        },
+        "matched": {
+          "magnitude": 0.03245299540119943,
+          "mhz": 2400,
+          "phase_deg": 101.11568727290341,
+          "load_ohm": [
+            50.0,
+            0.0
+          ],
+          "return_loss_dB": 29.774904235408165
+        }
+      }
+    },
+    {
+      "case": "dk",
+      "resolution": 32,
+      "geometry": {
+        "width": 0.155,
+        "thickness": 0.035,
+        "height": 0.0994,
+        "dk": 4.3,
+        "pair_gap": null,
+        "guard_gap": 0.2625,
+        "mask": 0.01,
+        "mask_dk": 3.8,
+        "mask_base": null,
+        "lid": null,
+        "upper_dk": null
+      },
+      "delay_ps": 121.73664058942465,
+      "effective_dk": 3.16652618428785,
+      "ohm": 49.684629419312614,
+      "worst": {
+        "unknown_load": {
+          "magnitude": 0.44660913721438805,
+          "mhz": 2484,
+          "phase_deg": 108.8617734806871,
+          "load_ohm": [
+            25.0,
+            25.0
+          ],
+          "return_loss_dB": 7.001447918117631
+        },
+        "matched": {
+          "magnitude": 0.006106525562909413,
+          "mhz": 2400,
+          "phase_deg": 105.1804574692629,
+          "load_ohm": [
+            50.0,
+            0.0
+          ],
+          "return_loss_dB": 44.28411641067524
+        }
+      }
+    },
+    {
+      "case": "mask",
+      "resolution": 32,
+      "geometry": {
+        "width": 0.155,
+        "thickness": 0.035,
+        "height": 0.0994,
+        "dk": 4.1,
+        "pair_gap": null,
+        "guard_gap": 0.2625,
+        "mask": 0.005,
+        "mask_dk": 3.8,
+        "mask_base": null,
+        "lid": null,
+        "upper_dk": null
+      },
+      "delay_ps": 117.65817577953557,
+      "effective_dk": 2.957908116058017,
+      "ohm": 51.40156445573033,
+      "worst": {
+        "unknown_load": {
+          "magnitude": 0.46171966680634363,
+          "mhz": 2484,
+          "phase_deg": 105.21464710909189,
+          "load_ohm": [
+            25.0,
+            -25.0
+          ],
+          "return_loss_dB": 6.7124325283159445
+        },
+        "matched": {
+          "magnitude": 0.0270689644865893,
+          "mhz": 2400,
+          "phase_deg": 101.65666387351874,
+          "load_ohm": [
+            50.0,
+            0.0
+          ],
+          "return_loss_dB": 31.35056715378972
+        }
+      }
+    },
+    {
+      "case": "mask",
+      "resolution": 32,
+      "geometry": {
+        "width": 0.155,
+        "thickness": 0.035,
+        "height": 0.0994,
+        "dk": 4.1,
+        "pair_gap": null,
+        "guard_gap": 0.2625,
+        "mask": 0.015,
+        "mask_dk": 3.8,
+        "mask_base": null,
+        "lid": null,
+        "upper_dk": null
+      },
+      "delay_ps": 120.8723876378061,
+      "effective_dk": 3.121725124507281,
+      "ohm": 50.03819891107054,
+      "worst": {
+        "unknown_load": {
+          "magnitude": 0.4476219553350382,
+          "mhz": 2484,
+          "phase_deg": 108.08892392123172,
+          "load_ohm": [
+            25.0,
+            -25.0
+          ],
+          "return_loss_dB": 6.981772399665114
+        },
+        "matched": {
+          "magnitude": 0.0007395818137181142,
+          "mhz": 2400,
+          "phase_deg": 104.43374291906447,
+          "load_ohm": [
+            50.0,
+            0.0
+          ],
+          "return_loss_dB": 62.620275533247465
+        }
+      }
+    },
+    {
+      "case": "corner",
+      "resolution": 32,
+      "geometry": {
+        "width": 0.14,
+        "thickness": 0.035,
+        "height": 0.08946,
+        "dk": 3.8999999999999995,
+        "pair_gap": null,
+        "guard_gap": 0.2625,
+        "mask": 0.005,
+        "mask_dk": 3.8,
+        "mask_base": null,
+        "lid": null,
+        "upper_dk": null
+      },
+      "delay_ps": 115.41217032645055,
+      "effective_dk": 2.846057524533732,
+      "ohm": 52.08757956684017,
+      "worst": {
+        "unknown_load": {
+          "magnitude": 0.46828453774905526,
+          "mhz": 2484,
+          "phase_deg": 103.20617919272513,
+          "load_ohm": [
+            25.0,
+            -25.0
+          ],
+          "return_loss_dB": 6.58980363834199
+        },
+        "matched": {
+          "magnitude": 0.040295289888432104,
+          "mhz": 2400,
+          "phase_deg": 99.71611516205327,
+          "load_ohm": [
+            50.0,
+            0.0
+          ],
+          "return_loss_dB": 27.89491431043437
+        }
+      }
+    },
+    {
+      "case": "corner",
+      "resolution": 32,
+      "geometry": {
+        "width": 0.14,
+        "thickness": 0.035,
+        "height": 0.08946,
+        "dk": 3.8999999999999995,
+        "pair_gap": null,
+        "guard_gap": 0.2625,
+        "mask": 0.015,
+        "mask_dk": 3.8,
+        "mask_base": null,
+        "lid": null,
+        "upper_dk": null
+      },
+      "delay_ps": 118.83995159829166,
+      "effective_dk": 3.017625842271296,
+      "ohm": 50.57464490102049,
+      "worst": {
+        "unknown_load": {
+          "magnitude": 0.4532280964222905,
+          "mhz": 2484,
+          "phase_deg": 106.27143831725634,
+          "load_ohm": [
+            25.0,
+            -25.0
+          ],
+          "return_loss_dB": 6.87366350561065
+        },
+        "matched": {
+          "magnitude": 0.01114830683077464,
+          "mhz": 2400,
+          "phase_deg": 102.67771818092399,
+          "load_ohm": [
+            50.0,
+            0.0
+          ],
+          "return_loss_dB": 39.05582173731869
+        }
+      }
+    },
+    {
+      "case": "corner",
+      "resolution": 32,
+      "geometry": {
+        "width": 0.14,
+        "thickness": 0.035,
+        "height": 0.08946,
+        "dk": 4.3,
+        "pair_gap": null,
+        "guard_gap": 0.2625,
+        "mask": 0.005,
+        "mask_dk": 3.8,
+        "mask_base": null,
+        "lid": null,
+        "upper_dk": null
+      },
+      "delay_ps": 120.124561444074,
+      "effective_dk": 3.083216972693529,
+      "ohm": 50.044225199186066,
+      "worst": {
+        "unknown_load": {
+          "magnitude": 0.4476825327990502,
+          "mhz": 2484,
+          "phase_deg": 107.42018782574874,
+          "load_ohm": [
+            25.0,
+            -25.0
+          ],
+          "return_loss_dB": 6.980597002524279
+        },
+        "matched": {
+          "magnitude": 0.0008586378198133667,
+          "mhz": 2400,
+          "phase_deg": 103.78762108767994,
+          "load_ohm": [
+            50.0,
+            0.0
+          ],
+          "return_loss_dB": 61.32379972746196
+        }
+      }
+    },
+    {
+      "case": "corner",
+      "resolution": 32,
+      "geometry": {
+        "width": 0.14,
+        "thickness": 0.035,
+        "height": 0.08946,
+        "dk": 4.3,
+        "pair_gap": null,
+        "guard_gap": 0.2625,
+        "mask": 0.015,
+        "mask_dk": 3.8,
+        "mask_base": null,
+        "lid": null,
+        "upper_dk": null
+      },
+      "delay_ps": 123.51751337182931,
+      "effective_dk": 3.259849406661452,
+      "ohm": 48.65940212093707,
+      "worst": {
+        "unknown_load": {
+          "magnitude": 0.4457328687317622,
+          "mhz": 2484,
+          "phase_deg": 110.45430115762464,
+          "load_ohm": [
+            25.0,
+            25.0
+          ],
+          "return_loss_dB": 7.018506789557434
+        },
+        "matched": {
+          "magnitude": 0.026023435655108274,
+          "mhz": 2400,
+          "phase_deg": 106.71913155326051,
+          "load_ohm": [
+            50.0,
+            0.0
+          ],
+          "return_loss_dB": 31.692707354906688
+        }
+      }
+    },
+    {
+      "case": "corner",
+      "resolution": 32,
+      "geometry": {
+        "width": 0.14,
+        "thickness": 0.035,
+        "height": 0.10934,
+        "dk": 3.8999999999999995,
+        "pair_gap": null,
+        "guard_gap": 0.2625,
+        "mask": 0.005,
+        "mask_dk": 3.8,
+        "mask_base": null,
+        "lid": null,
+        "upper_dk": null
+      },
+      "delay_ps": 114.16768106564068,
+      "effective_dk": 2.785010376242264,
+      "ohm": 57.81935190678531,
+      "worst": {
+        "unknown_load": {
+          "magnitude": 0.5251525070751265,
+          "mhz": 2484,
+          "phase_deg": 102.09330711613852,
+          "load_ohm": [
+            25.0,
+            -25.0
+          ],
+          "return_loss_dB": 5.594291137098275
+        },
+        "matched": {
+          "magnitude": 0.1426823411438582,
+          "mhz": 2400,
+          "phase_deg": 98.64087644071354,
+          "load_ohm": [
+            50.0,
+            0.0
+          ],
+          "return_loss_dB": 16.91259546669645
+        }
+      }
+    },
+    {
+      "case": "corner",
+      "resolution": 32,
+      "geometry": {
+        "width": 0.14,
+        "thickness": 0.035,
+        "height": 0.10934,
+        "dk": 3.8999999999999995,
+        "pair_gap": null,
+        "guard_gap": 0.2625,
+        "mask": 0.015,
+        "mask_dk": 3.8,
+        "mask_base": null,
+        "lid": null,
+        "upper_dk": null
+      },
+      "delay_ps": 117.5404084460421,
+      "effective_dk": 2.9519897748093062,
+      "ohm": 56.146025896461865,
+      "worst": {
+        "unknown_load": {
+          "magnitude": 0.5105866488444827,
+          "mhz": 2484,
+          "phase_deg": 105.10933484878868,
+          "load_ohm": [
+            25.0,
+            -25.0
+          ],
+          "return_loss_dB": 5.838610912021068
+        },
+        "matched": {
+          "magnitude": 0.1131073870819364,
+          "mhz": 2400,
+          "phase_deg": 101.55491289738036,
+          "load_ohm": [
+            50.0,
+            0.0
+          ],
+          "return_loss_dB": 18.930180604557776
+        }
+      }
+    },
+    {
+      "case": "corner",
+      "resolution": 32,
+      "geometry": {
+        "width": 0.14,
+        "thickness": 0.035,
+        "height": 0.10934,
+        "dk": 4.3,
+        "pair_gap": null,
+        "guard_gap": 0.2625,
+        "mask": 0.005,
+        "mask_dk": 3.8,
+        "mask_base": null,
+        "lid": null,
+        "upper_dk": null
+      },
+      "delay_ps": 118.78298078690361,
+      "effective_dk": 3.014733290015113,
+      "ohm": 55.57278731503016,
+      "worst": {
+        "unknown_load": {
+          "magnitude": 0.5053538757167052,
+          "mhz": 2484,
+          "phase_deg": 106.22049273888068,
+          "load_ohm": [
+            25.0,
+            -25.0
+          ],
+          "return_loss_dB": 5.928087984208109
+        },
+        "matched": {
+          "magnitude": 0.10275940015798501,
+          "mhz": 2400,
+          "phase_deg": 102.62849539988473,
+          "load_ohm": [
+            50.0,
+            0.0
+          ],
+          "return_loss_dB": 19.763568790495583
+        }
+      }
+    },
+    {
+      "case": "corner",
+      "resolution": 32,
+      "geometry": {
+        "width": 0.14,
+        "thickness": 0.035,
+        "height": 0.10934,
+        "dk": 4.3,
+        "pair_gap": null,
+        "guard_gap": 0.2625,
+        "mask": 0.015,
+        "mask_dk": 3.8,
+        "mask_base": null,
+        "lid": null,
+        "upper_dk": null
+      },
+      "delay_ps": 122.1165904980522,
+      "effective_dk": 3.186322998921227,
+      "ohm": 54.042016646357716,
+      "worst": {
+        "unknown_load": {
+          "magnitude": 0.4906545026279961,
+          "mhz": 2484,
+          "phase_deg": 109.2015398869782,
+          "load_ohm": [
+            25.0,
+            -25.0
+          ],
+          "return_loss_dB": 6.184484227530316
+        },
+        "matched": {
+          "magnitude": 0.07477388697054743,
+          "mhz": 2400,
+          "phase_deg": 105.5087341903171,
+          "load_ohm": [
+            50.0,
+            0.0
+          ],
+          "return_loss_dB": 22.52500085677797
+        }
+      }
+    },
+    {
+      "case": "corner",
+      "resolution": 32,
+      "geometry": {
+        "width": 0.16999999999999998,
+        "thickness": 0.035,
+        "height": 0.08946,
+        "dk": 3.8999999999999995,
+        "pair_gap": null,
+        "guard_gap": 0.2625,
+        "mask": 0.005,
+        "mask_dk": 3.8,
+        "mask_base": null,
+        "lid": null,
+        "upper_dk": null
+      },
+      "delay_ps": 116.44358586487817,
+      "effective_dk": 2.8971541253761504,
+      "ohm": 47.22375055891189,
+      "worst": {
+        "unknown_load": {
+          "magnitude": 0.44084033603095685,
+          "mhz": 2484,
+          "phase_deg": 104.12851222380866,
+          "load_ohm": [
+            25.0,
+            25.0
+          ],
+          "return_loss_dB": 7.114373504803123
+        },
+        "matched": {
+          "magnitude": 0.05609197647451021,
+          "mhz": 2400,
+          "phase_deg": 100.60725818725473,
+          "load_ohm": [
+            50.0,
+            0.0
+          ],
+          "return_loss_dB": 25.02198513568048
+        }
+      }
+    },
+    {
+      "case": "corner",
+      "resolution": 32,
+      "geometry": {
+        "width": 0.16999999999999998,
+        "thickness": 0.035,
+        "height": 0.08946,
+        "dk": 3.8999999999999995,
+        "pair_gap": null,
+        "guard_gap": 0.2625,
+        "mask": 0.015,
+        "mask_dk": 3.8,
+        "mask_base": null,
+        "lid": null,
+        "upper_dk": null
+      },
+      "delay_ps": 119.54184894366188,
+      "effective_dk": 3.0533767566051573,
+      "ohm": 45.99116123943971,
+      "worst": {
+        "unknown_load": {
+          "magnitude": 0.4432077378366425,
+          "mhz": 2484,
+          "phase_deg": 106.89910299938019,
+          "load_ohm": [
+            25.0,
+            25.0
+          ],
+          "return_loss_dB": 7.067853319815432
+        },
+        "matched": {
+          "magnitude": 0.08116360038373478,
+          "mhz": 2400,
+          "phase_deg": 103.28415748732387,
+          "load_ohm": [
+            50.0,
+            0.0
+          ],
+          "return_loss_dB": 21.81277392175675
+        }
+      }
+    },
+    {
+      "case": "corner",
+      "resolution": 32,
+      "geometry": {
+        "width": 0.16999999999999998,
+        "thickness": 0.035,
+        "height": 0.08946,
+        "dk": 4.3,
+        "pair_gap": null,
+        "guard_gap": 0.2625,
+        "mask": 0.005,
+        "mask_dk": 3.8,
+        "mask_base": null,
+        "lid": null,
+        "upper_dk": null
+      },
+      "delay_ps": 121.28036148562538,
+      "effective_dk": 3.1428338584607443,
+      "ohm": 45.34042268434363,
+      "worst": {
+        "unknown_load": {
+          "magnitude": 0.4458388052639304,
+          "mhz": 2484,
+          "phase_deg": 108.45375045490563,
+          "load_ohm": [
+            25.0,
+            25.0
+          ],
+          "return_loss_dB": 7.0164426750095625
+        },
+        "matched": {
+          "magnitude": 0.09431322049453683,
+          "mhz": 2400,
+          "phase_deg": 104.78623232358032,
+          "load_ohm": [
+            50.0,
+            0.0
+          ],
+          "return_loss_dB": 20.508548502541064
+        }
+      }
+    },
+    {
+      "case": "corner",
+      "resolution": 32,
+      "geometry": {
+        "width": 0.16999999999999998,
+        "thickness": 0.035,
+        "height": 0.08946,
+        "dk": 4.3,
+        "pair_gap": null,
+        "guard_gap": 0.2625,
+        "mask": 0.015,
+        "mask_dk": 3.8,
+        "mask_base": null,
+        "lid": null,
+        "upper_dk": null
+      },
+      "delay_ps": 124.34534553859504,
+      "effective_dk": 3.303691795552931,
+      "ohm": 44.21450940374956,
+      "worst": {
+        "unknown_load": {
+          "magnitude": 0.45243552759940586,
+          "mhz": 2484,
+          "phase_deg": 111.19458179443322,
+          "load_ohm": [
+            25.0,
+            25.0
+          ],
+          "return_loss_dB": 6.888865986754755
+        },
+        "matched": {
+          "magnitude": 0.11681156149380038,
+          "mhz": 2400,
+          "phase_deg": 107.43437854534612,
+          "load_ohm": [
+            50.0,
+            0.0
+          ],
+          "return_loss_dB": 18.65028341083043
+        }
+      }
+    },
+    {
+      "case": "corner",
+      "resolution": 32,
+      "geometry": {
+        "width": 0.16999999999999998,
+        "thickness": 0.035,
+        "height": 0.10934,
+        "dk": 3.8999999999999995,
+        "pair_gap": null,
+        "guard_gap": 0.2625,
+        "mask": 0.005,
+        "mask_dk": 3.8,
+        "mask_base": null,
+        "lid": null,
+        "upper_dk": null
+      },
+      "delay_ps": 115.12396151372477,
+      "effective_dk": 2.8318608470587456,
+      "ohm": 52.77270299059884,
+      "worst": {
+        "unknown_load": {
+          "magnitude": 0.47516538474061376,
+          "mhz": 2484,
+          "phase_deg": 102.94845134403323,
+          "load_ohm": [
+            25.0,
+            -25.0
+          ],
+          "return_loss_dB": 6.463104094699891
+        },
+        "matched": {
+          "magnitude": 0.05318644977852732,
+          "mhz": 2400,
+          "phase_deg": 99.46710274785819,
+          "load_ohm": [
+            50.0,
+            0.0
+          ],
+          "return_loss_dB": 25.483979961609947
+        }
+      }
+    },
+    {
+      "case": "corner",
+      "resolution": 32,
+      "geometry": {
+        "width": 0.16999999999999998,
+        "thickness": 0.035,
+        "height": 0.10934,
+        "dk": 3.8999999999999995,
+        "pair_gap": null,
+        "guard_gap": 0.2625,
+        "mask": 0.015,
+        "mask_dk": 3.8,
+        "mask_base": null,
+        "lid": null,
+        "upper_dk": null
+      },
+      "delay_ps": 118.19045515367017,
+      "effective_dk": 2.9847314931377933,
+      "ohm": 51.391684590538745,
+      "worst": {
+        "unknown_load": {
+          "magnitude": 0.461705693061569,
+          "mhz": 2484,
+          "phase_deg": 105.69063261661802,
+          "load_ohm": [
+            25.0,
+            -25.0
+          ],
+          "return_loss_dB": 6.7126954069637
+        },
+        "matched": {
+          "magnitude": 0.02683549061572715,
+          "mhz": 2400,
+          "phase_deg": 102.11655325277103,
+          "load_ohm": [
+            50.0,
+            0.0
+          ],
+          "return_loss_dB": 31.42580920764676
+        }
+      }
+    },
+    {
+      "case": "corner",
+      "resolution": 32,
+      "geometry": {
+        "width": 0.16999999999999998,
+        "thickness": 0.035,
+        "height": 0.10934,
+        "dk": 4.3,
+        "pair_gap": null,
+        "guard_gap": 0.2625,
+        "mask": 0.005,
+        "mask_dk": 3.8,
+        "mask_base": null,
+        "lid": null,
+        "upper_dk": null
+      },
+      "delay_ps": 119.85427994383566,
+      "effective_dk": 3.069358041746017,
+      "ohm": 50.68990970461709,
+      "worst": {
+        "unknown_load": {
+          "magnitude": 0.45451947031558904,
+          "mhz": 2484,
+          "phase_deg": 107.17849129697561,
+          "load_ohm": [
+            25.0,
+            -25.0
+          ],
+          "return_loss_dB": 6.848950162173326
+        },
+        "matched": {
+          "magnitude": 0.013321435147211166,
+          "mhz": 2400,
+          "phase_deg": 103.554097871474,
+          "load_ohm": [
+            50.0,
+            0.0
+          ],
+          "return_loss_dB": 37.50897970310436
+        }
+      }
+    },
+    {
+      "case": "corner",
+      "resolution": 32,
+      "geometry": {
+        "width": 0.16999999999999998,
+        "thickness": 0.035,
+        "height": 0.10934,
+        "dk": 4.3,
+        "pair_gap": null,
+        "guard_gap": 0.2625,
+        "mask": 0.015,
+        "mask_dk": 3.8,
+        "mask_base": null,
+        "lid": null,
+        "upper_dk": null
+      },
+      "delay_ps": 122.88345229384853,
+      "effective_dk": 3.2264672832763597,
+      "ohm": 49.42900349466903,
+      "worst": {
+        "unknown_load": {
+          "magnitude": 0.4463320448606351,
+          "mhz": 2484,
+          "phase_deg": 109.8872983792511,
+          "load_ohm": [
+            25.0,
+            25.0
+          ],
+          "return_loss_dB": 7.006838628569377
+        },
+        "matched": {
+          "magnitude": 0.011030760831305575,
+          "mhz": 2400,
+          "phase_deg": 106.17130278188513,
+          "load_ohm": [
+            50.0,
+            0.0
+          ],
+          "return_loss_dB": 39.14789063344077
+        }
+      }
+    }
+  ]
+}

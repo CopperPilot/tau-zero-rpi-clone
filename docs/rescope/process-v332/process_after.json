@@ -1,0 +1,603 @@
+{
+  "board_sha256": "f8d565df3b6d949ded812f337394f0fe44d91ed0bec92c25b9092dce47524fb2",
+  "nominal": {
+    "DDR_A0": {
+      "all_trace_mm": 15.493888953010357,
+      "mm_with_spans": 16.873288953010356,
+      "estimated_ps": 118.48513575948921,
+      "vias": 2,
+      "segments": 12,
+      "geometry": {
+        "F.Cu": {
+          "reference": [
+            "In1.Cu"
+          ],
+          "mm": 0.947213595499948,
+          "width_mm": [
+            0.1
+          ],
+          "z0_ohm": [
+            60.881591058489434
+          ],
+          "over_ground_mm": 0.3927220950664002,
+          "over_ground_or_ddr_supply_mm": 0.3927220950664002,
+          "track_area_mm2": 0.11040410200273942,
+          "exposed_area_mm2": 0.06300538796443791
+        },
+        "In2.Cu": {
+          "reference": [
+            "In1.Cu",
+            "In3.Cu"
+          ],
+          "mm": 14.546675357510411,
+          "width_mm": [
+            0.09,
+            0.1
+          ],
+          "z0_ohm": [
+            57.94919405753894,
+            60.696331487963036
+          ],
+          "over_ground_mm": 13.994801413692574,
+          "over_ground_or_ddr_supply_mm": 13.994801413692574,
+          "track_area_mm2": 1.4581317069822008,
+          "exposed_area_mm2": 0.0630208456940682
+        }
+      }
+    },
+    "DDR_BA2": {
+      "all_trace_mm": 14.017704700730523,
+      "mm_with_spans": 17.024504700730525,
+      "estimated_ps": 101.95370744126907,
+      "vias": 2,
+      "segments": 15,
+      "geometry": {
+        "B.Cu": {
+          "reference": [
+            "In4.Cu"
+          ],
+          "mm": 12.533980961268579,
+          "width_mm": [
+            0.0975,
+            0.1
+          ],
+          "z0_ohm": [
+            60.881591058489434,
+            61.53184012451255
+          ],
+          "over_ground_mm": 0.0,
+          "over_ground_or_ddr_supply_mm": 11.982980543589816,
+          "track_area_mm2": 1.2418178379158606,
+          "exposed_area_mm2": 0.06615997705880705
+        },
+        "F.Cu": {
+          "reference": [
+            "In1.Cu"
+          ],
+          "mm": 1.4837237394619436,
+          "width_mm": [
+            0.0975,
+            0.1
+          ],
+          "z0_ohm": [
+            60.881591058489434,
+            61.53184012451255
+          ],
+          "over_ground_mm": 0.9180319842887366,
+          "over_ground_or_ddr_supply_mm": 0.9180319842887366,
+          "track_area_mm2": 0.16039309827320414,
+          "exposed_area_mm2": 0.06237726322013414
+        }
+      }
+    },
+    "DDR_ODT": {
+      "all_trace_mm": 17.394906628567032,
+      "mm_with_spans": 18.774306628567032,
+      "estimated_ps": 131.74568371840653,
+      "vias": 2,
+      "segments": 14,
+      "geometry": {
+        "F.Cu": {
+          "reference": [
+            "In1.Cu"
+          ],
+          "mm": 1.1204181089921084,
+          "width_mm": [
+            0.1
+          ],
+          "z0_ohm": [
+            60.881591058489434
+          ],
+          "over_ground_mm": 0.566379067541177,
+          "over_ground_or_ddr_supply_mm": 0.566379067541177,
+          "track_area_mm2": 0.12767469079222615,
+          "exposed_area_mm2": 0.06298131278756555
+        },
+        "In2.Cu": {
+          "reference": [
+            "In1.Cu",
+            "In3.Cu"
+          ],
+          "mm": 16.27448851957492,
+          "width_mm": [
+            0.1
+          ],
+          "z0_ohm": [
+            57.94919405753894
+          ],
+          "over_ground_mm": 15.707439823663531,
+          "over_ground_or_ddr_supply_mm": 15.707439823663531,
+          "track_area_mm2": 1.6347312590459013,
+          "exposed_area_mm2": 0.06410724821126415
+        }
+      }
+    },
+    "DDR_A10": {
+      "all_trace_mm": 22.546712388117978,
+      "mm_with_spans": 22.546712388117978,
+      "estimated_ps": 129.77093811028791,
+      "vias": 0,
+      "segments": 69,
+      "geometry": {
+        "F.Cu": {
+          "reference": [
+            "In1.Cu"
+          ],
+          "mm": 22.546712388117975,
+          "width_mm": [
+            0.0975,
+            0.1
+          ],
+          "z0_ohm": [
+            60.881591058489434,
+            61.53184012451255
+          ],
+          "over_ground_mm": 22.546712388117975,
+          "over_ground_or_ddr_supply_mm": 22.546712388117975,
+          "track_area_mm2": 2.214812568868925,
+          "exposed_area_mm2": 0.00022392097482775835
+        }
+      }
+    },
+    "SDC0_CMD": {
+      "all_trace_mm": 44.95416541773734,
+      "mm_with_spans": 47.836965417737346,
+      "estimated_ps": 303.5057017461285,
+      "vias": 3,
+      "segments": 39,
+      "geometry": {
+        "B.Cu": {
+          "reference": [
+            "In4.Cu"
+          ],
+          "mm": 2.6756689014324326,
+          "width_mm": [
+            0.1
+          ],
+          "z0_ohm": [
+            60.881591058489434
+          ],
+          "over_ground_mm": 0.0,
+          "over_ground_or_ddr_supply_mm": 2.355168901432437,
+          "track_area_mm2": 0.2761699316437074,
+          "exposed_area_mm2": 0.03598629614408573
+        },
+        "F.Cu": {
+          "reference": [
+            "In1.Cu"
+          ],
+          "mm": 24.205613254815958,
+          "width_mm": [
+            0.1
+          ],
+          "z0_ohm": [
+            60.881591058489434
+          ],
+          "over_ground_mm": 20.445322238916756,
+          "over_ground_or_ddr_supply_mm": 20.445322238916756,
+          "track_area_mm2": 2.432000403515687,
+          "exposed_area_mm2": 0.36737497415154413
+        },
+        "In2.Cu": {
+          "reference": [
+            "In1.Cu",
+            "In3.Cu"
+          ],
+          "mm": 18.07288326148895,
+          "width_mm": [
+            0.09,
+            0.1
+          ],
+          "z0_ohm": [
+            57.94919405753894,
+            60.696331487963036
+          ],
+          "over_ground_mm": 17.489569433355555,
+          "over_ground_or_ddr_supply_mm": 17.489569433355555,
+          "track_area_mm2": 1.7478823425778665,
+          "exposed_area_mm2": 0.06600951981692717
+        }
+      }
+    },
+    "DDR_CK_P": {
+      "all_trace_mm": 13.709649136019834,
+      "mm_with_spans": 16.716449136019833,
+      "estimated_ps": 109.44465301507279,
+      "vias": 2,
+      "segments": 28,
+      "geometry": {
+        "B.Cu": {
+          "reference": [
+            "In4.Cu"
+          ],
+          "mm": 3.392034523259587,
+          "width_mm": [
+            0.1
+          ],
+          "z0_ohm": [
+            60.881591058489434
+          ],
+          "over_ground_mm": 0.0,
+          "over_ground_or_ddr_supply_mm": 2.8392191536927665,
+          "track_area_mm2": 0.30450377826881053,
+          "exposed_area_mm2": 0.0629765547277426
+        },
+        "F.Cu": {
+          "reference": [
+            "In1.Cu"
+          ],
+          "mm": 3.4259560134015907,
+          "width_mm": [
+            0.1
+          ],
+          "z0_ohm": [
+            60.881591058489434
+          ],
+          "over_ground_mm": 2.8295581131408167,
+          "over_ground_or_ddr_supply_mm": 2.8295581131408167,
+          "track_area_mm2": 0.35750548610262534,
+          "exposed_area_mm2": 0.06707543384012538
+        },
+        "In2.Cu": {
+          "reference": [
+            "In1.Cu",
+            "In3.Cu"
+          ],
+          "mm": 6.891658599358657,
+          "width_mm": [
+            0.1
+          ],
+          "z0_ohm": [
+            57.94919405753894
+          ],
+          "over_ground_mm": 6.340658244735581,
+          "over_ground_or_ddr_supply_mm": 6.340658244735581,
+          "track_area_mm2": 0.6947932153386802,
+          "exposed_area_mm2": 0.0629414066886657
+        }
+      }
+    },
+    "DDR_CK_N": {
+      "all_trace_mm": 13.771971997470443,
+      "mm_with_spans": 16.778771997470443,
+      "estimated_ps": 111.19666033253506,
+      "vias": 2,
+      "segments": 28,
+      "geometry": {
+        "B.Cu": {
+          "reference": [
+            "In4.Cu"
+          ],
+          "mm": 2.950937061596071,
+          "width_mm": [
+            0.1
+          ],
+          "z0_ohm": [
+            60.881591058489434
+          ],
+          "over_ground_mm": 0.0,
+          "over_ground_or_ddr_supply_mm": 2.380035756778306,
+          "track_area_mm2": 0.28472477334291046,
+          "exposed_area_mm2": 0.06427711038093313
+        },
+        "F.Cu": {
+          "reference": [
+            "In1.Cu"
+          ],
+          "mm": 2.8737111247470204,
+          "width_mm": [
+            0.093,
+            0.1
+          ],
+          "z0_ohm": [
+            60.881591058489434,
+            62.731834201377545
+          ],
+          "over_ground_mm": 2.2773132015352084,
+          "over_ground_or_ddr_supply_mm": 2.2773132015352084,
+          "track_area_mm2": 0.2924230245533109,
+          "exposed_area_mm2": 0.06642385661514714
+        },
+        "In2.Cu": {
+          "reference": [
+            "In1.Cu",
+            "In3.Cu"
+          ],
+          "mm": 7.947323811127352,
+          "width_mm": [
+            0.1
+          ],
+          "z0_ohm": [
+            57.94919405753894
+          ],
+          "over_ground_mm": 7.39632411567203,
+          "over_ground_or_ddr_supply_mm": 7.39632411567203,
+          "track_area_mm2": 0.7980904785378106,
+          "exposed_area_mm2": 0.06294134077189428
+        }
+      }
+    }
+  },
+  "minimum_array_ring_gap_mm": 1.000001434603437e-06,
+  "ring_at": [
+    "UD1.C9",
+    "a9ab9f89-d6fe-41fd-b72b-caf5b4d0089c"
+  ],
+  "width_distribution": {
+    "100_to_under_130um": 2927,
+    "130um_plus": 1018,
+    "90_to_under_100um": 849
+  },
+  "gates": {
+    "kicad.rules": {
+      "id": "kicad.rules",
+      "stage": "electrical",
+      "title": "Project rules are no looser than the fab profile; nothing silenced",
+      "status": "PASS",
+      "findings": [],
+      "metrics": {
+        "fab": "jlcpcb",
+        "copper_layers": 6,
+        "tracks": 4794,
+        "vias": 657
+      },
+      "evidence": []
+    },
+    "board.via_structure": {
+      "id": "board.via_structure",
+      "stage": "electrical",
+      "title": "Every via is a span the declared build makes (fab.hdi): no stray blind/buried spans, laser and drill limits",
+      "status": "WARN",
+      "findings": [
+        {
+          "severity": "warning",
+          "message": "4 through-via sizes (0.15/0.3 x236, 0.25/0.45 x205, 0.2/0.4 x113, 0.15/0.35 x103): use one signal via and at most one power via",
+          "where": "",
+          "fix": ""
+        }
+      ],
+      "metrics": {
+        "vias": 657,
+        "via_spans": 1,
+        "via_types": 4,
+        "hdi": "none",
+        "spans": {
+          "F.Cu-B.Cu": 657
+        }
+      },
+      "evidence": []
+    },
+    "board.routability": {
+      "id": "board.routability",
+      "stage": "electrical",
+      "title": "Every BGA can escape with this board's rules and layers (channel arithmetic, fan-out room)",
+      "status": "WARN",
+      "findings": [
+        {
+          "severity": "warning",
+          "message": "U1 (0.65 mm pitch): the 0.12 mm high-speed tracks do not pass between fan-out vias (inner channel 0.1 mm); neck down to 0.09 mm inside the ball field only (margin 0.01 mm), then widen to the class width at the field edge. The margin is under 0.02 mm: a hole-to-copper clearance the fab allows below 0.2 mm would make this robust",
+          "where": "",
+          "fix": ""
+        },
+        {
+          "severity": "warning",
+          "message": "UD1: its escape needs 1 of the 1 inner signal layer(s), the same layers the memory lanes to U1 must cross, and every other route out of UD1 crosses them too: no layer is left for the crossing. Expect the whole-board routing to stall well short of done (tau-zero, 6 layers: 66-76 links left whatever the router did; 10 layers with 2 spare inner layers: 36). Add two signal layers (each next to a plane) before routing, or ask for them if the stackup is fixed by the spec",
+          "where": "",
+          "fix": ""
+        },
+        {
+          "severity": "warning",
+          "message": "U1: its escape needs 2 of the 1 inner signal layer(s), the same layers the memory lanes to UD1 must cross, and every other route out of U1 crosses them too: no layer is left for the crossing. Expect the whole-board routing to stall well short of done (tau-zero, 6 layers: 66-76 links left whatever the router did; 10 layers with 2 spare inner layers: 36). Add two signal layers (each next to a plane) before routing, or ask for them if the stackup is fixed by the spec",
+          "where": "",
+          "fix": ""
+        },
+        {
+          "severity": "warning",
+          "message": "UD1: 59 balls have no room for a fan-out via (A8, A9, B2, B3, B7, B9, C1, C3, C7, C9); parts under or beside the ball field: CD12, CD13, CD14, CD15, CD6, RD1, RD4",
+          "where": "UD1",
+          "fix": "move bottom-side parts that sit under the ball field off its fan-out grid (small decoupling caps between via rows are fine)"
+        },
+        {
+          "severity": "warning",
+          "message": "U1: 142 balls have no room for a fan-out via (A1, A10, A18, A21, B6, B16, C3, C5, C6, C7); parts under or beside the ball field: C12, CD16, CD5, CD9, CS10, CS11, CS8, CS9, RD6, RS2, RS8, RS9",
+          "where": "U1",
+          "fix": "move bottom-side parts that sit under the ball field off its fan-out grid (small decoupling caps between via rows are fine)"
+        }
+      ],
+      "metrics": {
+        "escape:main": [
+          {
+            "ref": "UD1",
+            "pitch": 0.8,
+            "ball": 0.35,
+            "balls": 96,
+            "rings": 3,
+            "signal_rings": 3,
+            "signals_per_ring": {
+              "0": 10,
+              "1": 20,
+              "2": 23
+            },
+            "via": [
+              0.3,
+              0.15
+            ],
+            "dog_bone_fits": true,
+            "channels": {
+              "surface": 0.27,
+              "between_vias_inner": 0.25,
+              "between_vias_top_vip": 0.25
+            },
+            "tracks_per_channel": {
+              "surface": 2,
+              "inner": 1,
+              "inner_necked": 1
+            },
+            "hs_track": 0.12,
+            "layers_used_for_escape": 1,
+            "inner_signal_layers": 1,
+            "escape_headroom": 0
+          },
+          {
+            "ref": "U1",
+            "pitch": 0.65,
+            "ball": 0.256,
+            "balls": 284,
+            "rings": 9,
+            "signal_rings": 7,
+            "signals_per_ring": {
+              "0": 30,
+              "1": 51,
+              "2": 34,
+              "3": 21,
+              "4": 13,
+              "5": 6,
+              "6": 1,
+              "7": 0,
+              "8": 0
+            },
+            "via": [
+              0.3,
+              0.15
+            ],
+            "dog_bone_fits": true,
+            "channels": {
+              "surface": 0.214,
+              "between_vias_inner": 0.1,
+              "between_vias_top_vip": 0.1
+            },
+            "tracks_per_channel": {
+              "surface": 1,
+              "inner": 0,
+              "inner_necked": 1
+            },
+            "hs_track": 0.12,
+            "layers_used_for_escape": 2,
+            "inner_signal_layers": 1,
+            "escape_headroom": -1
+          }
+        ],
+        "array_bore_clearance:main": {
+          "pad": "UD1.C9",
+          "via_xy": [
+            151.589429,
+            108.71091
+          ],
+          "gap_mm": 0.1000010000014346,
+          "required_mm": 0.1
+        },
+        "array_through_vias:main": []
+      },
+      "evidence": []
+    },
+    "board.jlc_6l": {
+      "id": "board.jlc_6l",
+      "stage": "electrical",
+      "title": "Selected six-layer construction, filled vias and minimum trace width",
+      "status": "PASS",
+      "findings": [],
+      "metrics": {
+        "variant": "jlc-6l-std",
+        "stack_id": "JLC06161H-3313",
+        "stack": [
+          {
+            "name": "F.Cu",
+            "kind": "copper",
+            "material": null,
+            "thickness_mm": 0.035
+          },
+          {
+            "name": "dielectric 1",
+            "kind": "prepreg",
+            "material": "3313",
+            "thickness_mm": 0.0994
+          },
+          {
+            "name": "In1.Cu",
+            "kind": "copper",
+            "material": null,
+            "thickness_mm": 0.0152
+          },
+          {
+            "name": "dielectric 2",
+            "kind": "core",
+            "material": "FR4",
+            "thickness_mm": 0.55
+          },
+          {
+            "name": "In2.Cu",
+            "kind": "copper",
+            "material": null,
+            "thickness_mm": 0.0152
+          },
+          {
+            "name": "dielectric 3",
+            "kind": "prepreg",
+            "material": "2116",
+            "thickness_mm": 0.1088
+          },
+          {
+            "name": "In3.Cu",
+            "kind": "copper",
+            "material": null,
+            "thickness_mm": 0.0152
+          },
+          {
+            "name": "dielectric 4",
+            "kind": "core",
+            "material": "FR4",
+            "thickness_mm": 0.55
+          },
+          {
+            "name": "In4.Cu",
+            "kind": "copper",
+            "material": null,
+            "thickness_mm": 0.0152
+          },
+          {
+            "name": "dielectric 5",
+            "kind": "prepreg",
+            "material": "3313",
+            "thickness_mm": 0.0994
+          },
+          {
+            "name": "B.Cu",
+            "kind": "copper",
+            "material": null,
+            "thickness_mm": 0.035
+          }
+        ],
+        "vias": 657,
+        "drill_pad_mm": {
+          "0.15/0.3": 236,
+          "0.25/0.45": 205,
+          "0.15/0.35": 103,
+          "0.2/0.4": 113
+        },
+        "min_ring_mm": 0.075,
+        "min_track_mm": 0.09
+      },
+      "evidence": []
+    }
+  }
+}

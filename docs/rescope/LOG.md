@@ -508,3 +508,7 @@ ba6206fe takes 87 → 85 opens and retains zero saved/refilled rule and parity v
 ### 23 Dec 2026 · [RF feed and processor bypass](rf-v328/README.md)
 
 ce0853ce closes six nets, taking the saved and refilled board from 85 to 79 opens. The 20.509 mm radio feed stays on the front with a continuous reference. LX3 exposure falls from 4.328 mm to 2.226 mm within 0.50 mm. The return beside CS9 now clears its land by 0.18974 mm. JLCDFM reports 695 dangers and 795 warnings. Verify the six-layer process and continue with the open boot, radio and port connections. Fabrication remains on hold.
+
+### 23 Dec 2026 · [Array bores and the DDR supply return](process-v332/README.md)
+
+43b7b684 moves three processor bores off the lands and cuts the longest gap in actual DDR reference fills from 13.700 to 0.551 mm while retaining the 0.270 mm passage to CS13. 79 opens remain. JLCDFM moves from 695 dangers and 795 warnings to 693 and 789. The full DDR gate still has 75 errors. No release.

@@ -1,5 +1,5 @@
 # Tau Zero pre-fab checklist: standard 6L re-scope · 19 December 2026
-[ce0853ce engineering checkpoint](rf-v328/README.md) · 79 opens, zero warnings and zero rule errors saved and refilled. ERC and parity zero. Fabrication hold.
+[43b7b684 engineering checkpoint](process-v332/README.md) · 79 opens, zero warnings and zero other rule errors saved and refilled. ERC and parity zero. Fabrication hold.
 
 
 Replaces the HDI-specific items of [the v253 register](../compact-radio/CHECKLIST.md).
@@ -16,12 +16,12 @@ Legend: [x] done · [~] partial or carried evidence · [ ] open · (H) needs a h
 - [x] R0.05 v254 AD5 banked: commit ee81f5e on `engineering/ports254`, tag `hdi-final` (not for release)
 
 ## R1 Process and rules (REA pipeline)
-- [ ] R1.01 Pick an orderable JLC 6L impedance stack and save it exactly in the board (replaces old 05.01)
-- [ ] R1.02 REA `jlc-6l-std` profile: through-only, POFV via-in-pad, reject blind/buried/micro vias
-- [ ] R1.03 KiCad DRU from published JLC 6L limits (track/space, drill, annular ring, hole-to-hole, mask)
+- [x] R1.01 [JLC06161H-3313 selected and matched](process-v332/process_after.json). Order-specific acceptance remains at R8.
+- [x] R1.02 [REA jlc-6l-std](https://github.com/CopperPilot/rea-hardware/pull/195) active, POFV through-only, no array bores on lands.
+- [~] R1.03 [Minimum track, drill and annular ring checked](process-v332/process_after.json). Reconcile hole, space and mask rules with all live findings.
 - [ ] R1.04 Net classes: DDR 50 Ω SE / 100 Ω diff (or the stack's achievable values), USB 90 Ω, HDMI 100 Ω
 - [ ] R1.05 (H) Confirm JLC accepts 0.15 mm drill in BGA fields, or design to 0.20 mm
-- [ ] R1.06 REA PR: version bump, EXPERIMENTS.md entry, test in tests/test_core.py
+- [x] R1.06 [Process profile](https://github.com/CopperPilot/rea-hardware/pull/195), [bore reserve](https://github.com/CopperPilot/rea-hardware/pull/196), [saved DDR fill](https://github.com/CopperPilot/rea-hardware/pull/197). Each has version, experiment and regression tests.
 
 ## R2 Feasibility spike (A and B)
 - [x] R2.01 Spike dropped: B chosen directly
@@ -52,8 +52,8 @@ Legend: [x] done · [~] partial or carried evidence · [ ] open · (H) needs a h
 
 ## R6 Layout and signal integrity
 - [ ] R6.01 Placement matches the Pi Zero / Orange Pi Zero connector positions. [I²C2 reaches DP40.27/28](gpio-v322/header.json).
-- [ ] R6.02 [Saved and refilled](rf-v328/checks.json) 79 opens, zero warnings and zero rule errors. Require zero of each.
-- [ ] R6.03 DDR: ≤ 2 vias per net, byte-lane and CK/DQS matching, spacing per H616 guide
+- [ ] R6.02 [Saved and refilled](process-v332/checks.json) 79 opens, zero warnings and zero other rule errors. Require zero of each.
+- [~] R6.03 [DDR](process-v332/ddr_after.json) longest projected gap 0.551 mm, zero runs above one DRAM pitch. 75 errors remain including delay, spacing and edge screens.
 - [~] R6.04 [USB0 and USB1 pass both orientations](rf-v328/compare_after.json). USB2 fails skew and branch limits. USB3 open.
 - [~] R6.05 [Eight HDMI connector-to-clamp legs joined](hdmi-v308/hdmi.svg). U1 to clamp routing and full channel checks open.
 - [ ] R6.06 Impedance check of every controlled section against the saved JLC stack. [First feed sensitivity study](rf-v328/README.md).
@@ -65,10 +65,10 @@ Legend: [x] done · [~] partial or carried evidence · [ ] open · (H) needs a h
 - [~] R7.02 [Uniform feed sweep](rf-v328/sensitivity.json) spans 44.21–58.79 Ω. Check the launch, matching and sensitivity under load.
 
 ## R8 Factory DFM, assembly and package (carry 07.x/08.x)
-- [~] R8.01 [JLCDFM](rf-v328/factory.json) on ce0853ce, 695 dangers and 795 warnings across 33 completed rows. [No mask webs below 0.10 mm locally](rf-v328/mask_web_after.json). Two 0.10 mm ANT1 gaps match the viewer flags. [Silk to hole and line width clear](legend-v311/README.md).
-- [~] R8.02 [657 through vias on one span](rf-v328/local.json). Check filled via eligibility and plating with the supplier.
+- [~] R8.01 [JLCDFM](process-v332/factory.json) 43b7b684, 693 dangers and 789 warnings across 33 completed rows. [Local mask report](process-v332/mask_web_after.json).
+- [~] R8.02 [657 through vias on one span](process-v332/process_after.json). No array bore intersections. Confirm fill, plating and order eligibility.
 - [ ] R8.03 BOM/CPL rotations verified against the JLC preview, including BGAs and bottom-side parts
-- [~] R8.04 [ce0853ce scratch package](rf-v328/package.json) matched 13 Gerbers and two drills. All 21 plotted dots pass. Repeat on release board.
+- [~] R8.04 [43b7b684 engineering package](process-v332/package.json) matched all 15 machine files, BOM and CPL on clean regeneration. Repeat at release.
 - [~] R8.05 [Five-board fitted parts estimate $216.84](switches-v321/availability.csv). Board and assembly estimates remain open.
 - [ ] R8.06 (H) JLC quote and engineering confirmation
 - [ ] R8.07 Checklist reviews recorded against the new board fingerprint
