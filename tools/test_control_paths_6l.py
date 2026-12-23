@@ -9,8 +9,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def test_controls_survive_refill_and_have_explicit_copper_paths():
     report = inspect()
-    assert len(report["refill"]["connections"]) == 85
-    assert len(report["routes"]) == 52
+    assert len(report["refill"]["connections"]) == 92
+    assert len(report["routes"]) == 59
     assert {"U1.B17-RS9.2", "U1.B17-TP1.1", "RS9.1-U2.12", "RS7.1-RP7.1", "U2.13-RS1.2",
             "U1.A16-RS1.1", "RS1.1-CS3.1"} <= report["routes"].keys()
     assert {"U1.B1-U61.6", "U1.C1-U61.5", "U1.D1-U61.1", "U61.1-R38.2",
@@ -18,12 +18,15 @@ def test_controls_survive_refill_and_have_explicit_copper_paths():
     assert report["routes"]["U1.D1-R38.2"]["through_pad"] == "U61.1"
     pairs = [tuple(link["pads"]) for link in report["refill"]["connections"]]
     assert ("U1.D1", "R38.2") in pairs and ("L2.2", "R38.1") in pairs
+    assert ("U1.K14", "R19.1") in pairs and ("L2.2", "R20.1") in pairs
+    assert {"U1.D3-R19.2", "U1.E2-R20.2", "U1.F1-R42.1", "U1.K1-RS4.2",
+            "U1.H3-J1.16", "U1.L4-DP40.31", "U1.B12-DP40.19", "U1.D5-DP40.28"} <= report["routes"].keys()
     assert len(set(map(frozenset, pairs))) == len(pairs)
     assert report["passed"], report
 
 
 def test_moved_resistors_keep_clear_of_plated_lands():
-    refs = set("RC1 RC3 R4 R6 RS7 RP5 RP7 R23 RD5 RH13 R42 R38".split())
+    refs = set("RC1 RC3 R4 R6 RS7 RP5 RP7 R23 RD5 RH13 R42 R38 R19".split())
     check, = run_gates(ROOT, only=["board.tht_smd"], offline=True)["results"]
     assert check["status"] in {"PASS", "WARN"}
     m = check["metrics"]["tht_smd"]
