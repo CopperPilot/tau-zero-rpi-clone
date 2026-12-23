@@ -1,0 +1,992 @@
+{
+  "board_sha256": "9a0c9af4bd2e43fc857012e92d8cd5de20eaab914e3b46ac6064e8559b53a85f",
+  "sections": {
+    "basis": "Mask and dielectric constants are engineering assumptions for this 6-layer comparison.",
+    "groups": [
+      "USB_DIFF"
+    ],
+    "extra_ohm": {},
+    "tolerance": 0.1,
+    "report_length_mm": 1.0,
+    "mask_mm": 0.01524,
+    "mask_dk": 3.8,
+    "mask_base_mm": 0.03048,
+    "parallel_widths": 3,
+    "resolution": 32
+  },
+  "reference": {
+    "layers": {
+      "F.Cu": "In1.Cu",
+      "In2.Cu": "In3.Cu",
+      "B.Cu": "In4.Cu",
+      "In4.Cu": "In3.Cu"
+    },
+    "net": "GND",
+    "extra_nets": [],
+    "via_exit_mm": 0.3,
+    "max_gap_mm": 0.5,
+    "local_pours": null
+  },
+  "max_return_mm": 1.0,
+  "ports": {
+    "USB0_DP/USB0_DM": {
+      "id": "usb",
+      "stage": "electrical",
+      "title": "TYPEC1",
+      "status": "FAIL",
+      "findings": [
+        {
+          "severity": "error",
+          "message": "skew mm 4.9968 exceeds 0.25",
+          "where": "TYPEC1.A6/A7",
+          "fix": ""
+        },
+        {
+          "severity": "error",
+          "message": "skew ps 31.9095 exceeds 2.0",
+          "where": "TYPEC1.A6/A7",
+          "fix": ""
+        },
+        {
+          "severity": "error",
+          "message": "protection branch mm 3.1984 exceeds 2.0",
+          "where": "TYPEC1.A6/A7",
+          "fix": ""
+        },
+        {
+          "severity": "error",
+          "message": "skew mm 1.3245 exceeds 0.25",
+          "where": "TYPEC1.B6/B7",
+          "fix": ""
+        },
+        {
+          "severity": "error",
+          "message": "skew ps 10.5096 exceeds 2.0",
+          "where": "TYPEC1.B6/B7",
+          "fix": ""
+        },
+        {
+          "severity": "error",
+          "message": "protection branch mm 3.6990 exceeds 2.0",
+          "where": "TYPEC1.B6/B7",
+          "fix": ""
+        },
+        {
+          "severity": "error",
+          "message": "No return touches the required ground fills",
+          "where": "USB0_DP at 126.6750,95.6500",
+          "fix": ""
+        },
+        {
+          "severity": "error",
+          "message": "Adjacent GND gap exceeds the local limit",
+          "where": "USB0_DP",
+          "fix": ""
+        },
+        {
+          "severity": "error",
+          "message": "No return touches the required ground fills",
+          "where": "USB0_DM at 128.1750,96.6500",
+          "fix": ""
+        },
+        {
+          "severity": "error",
+          "message": "No return touches the required ground fills",
+          "where": "USB0_DM at 127.1000,96.8250",
+          "fix": ""
+        }
+      ],
+      "metrics": {
+        "USB0_DP/USB0_DM": {
+          "quality": {
+            "coupled": 0.894,
+            "spacing": {
+              "USB0_DP": {
+                "gap_p5": 0.1041,
+                "share_mate_3w": 0.894,
+                "mate_cv": 0.47
+              },
+              "USB0_DM": {
+                "gap_p5": 0.1041,
+                "share_mate_3w": 0.936,
+                "mate_cv": 0.387
+              }
+            }
+          },
+          "legs": [
+            {
+              "A6": {
+                "mm": 24.186681886639086,
+                "ps": 166.46960401747188,
+                "branches_mm": {
+                  "1": 3.1984000000000066,
+                  "6": 1.7584000000000088
+                }
+              },
+              "B6": {
+                "mm": 21.856676944712483,
+                "ps": 152.92565030170124,
+                "branches_mm": {
+                  "1": 3.6990246098625263,
+                  "6": 2.2590246098625286
+                }
+              }
+            },
+            {
+              "A7": {
+                "mm": 19.189855032817665,
+                "ps": 134.56011053698018,
+                "branches_mm": {
+                  "3": 3.0426388155424995,
+                  "4": 1.057651839509349
+                }
+              },
+              "B7": {
+                "mm": 20.532224677166646,
+                "ps": 142.41601556768256,
+                "branches_mm": {
+                  "3": 1.6983999999999924,
+                  "4": 1.057651839509349
+                }
+              }
+            }
+          ],
+          "orientations": [
+            {
+              "p": "A6",
+              "n": "A7",
+              "skew_mm": 4.996826853821421,
+              "skew_ps": 31.909493480491705,
+              "longest_branch_mm": 3.1984000000000066
+            },
+            {
+              "p": "B6",
+              "n": "B7",
+              "skew_mm": 1.324452267545837,
+              "skew_ps": 10.509634734018675,
+              "longest_branch_mm": 3.6990246098625263
+            }
+          ]
+        },
+        "connectivity_and_geometry": "FAIL",
+        "vias": [
+          3,
+          3
+        ],
+        "impedance": {
+          "target_ohm": 90,
+          "length_mm": [
+            24.50728188663909,
+            20.121022728700588
+          ],
+          "modeled_mm": 7.122667415977585,
+          "unmodeled_mm": [
+            17.384614470661504,
+            12.998355312723003
+          ],
+          "outside_mm": 0.0,
+          "sections": [
+            {
+              "layer": "In2.Cu",
+              "length_mm": 0.3459999999999752,
+              "ohm": 92.78730254348677,
+              "geometry": {
+                "width": 0.09,
+                "thickness": 0.0152,
+                "height": 0.1088,
+                "dk": 4.16,
+                "pair_gap": 0.114,
+                "guard_gap": null,
+                "mask": 0.0,
+                "mask_dk": 3.8,
+                "mask_base": null,
+                "lid": 0.55,
+                "upper_dk": 4.6
+              },
+              "reference": [
+                "In1.Cu",
+                "In3.Cu"
+              ],
+              "mode": "odd",
+              "modal_ohm": 46.39365127174339,
+              "cap_pF_m": 150.51221691805767,
+              "vacuum_pF_m": 34.34549137777291,
+              "effective_dk": 4.382299128073137,
+              "delay_ps_mm": 6.982811303833362,
+              "lower_energy_fraction": 0.47049483949309046,
+              "nodes": 5415
+            },
+            {
+              "layer": "In2.Cu",
+              "length_mm": 6.7766674159776095,
+              "ohm": 87.41950884310909,
+              "geometry": {
+                "width": 0.1,
+                "thickness": 0.0152,
+                "height": 0.1088,
+                "dk": 4.16,
+                "pair_gap": 0.104,
+                "guard_gap": null,
+                "mask": 0.0,
+                "mask_dk": 3.8,
+                "mask_base": null,
+                "lid": 0.55,
+                "upper_dk": 4.6
+              },
+              "reference": [
+                "In1.Cu",
+                "In3.Cu"
+              ],
+              "mode": "odd",
+              "modal_ohm": 43.70975442155454,
+              "cap_pF_m": 159.7410532511409,
+              "vacuum_pF_m": 36.45736846731886,
+              "effective_dk": 4.38158484736319,
+              "delay_ps_mm": 6.982242208647834,
+              "lower_energy_fraction": 0.4720736036190861,
+              "nodes": 4823
+            }
+          ]
+        },
+        "USB0_DP": {
+          "length_mm": 24.507282,
+          "uncovered_mm": 3.697412,
+          "away_from_vias_mm": 1.630434,
+          "longest_gap_mm": 1.4,
+          "worst": {
+            "layer": "B.Cu",
+            "reference": "In4.Cu",
+            "start_mm": [
+              126.975,
+              95.65
+            ],
+            "end_mm": [
+              128.375,
+              95.65
+            ]
+          },
+          "layers": {
+            "B.Cu": {
+              "reference": "In4.Cu",
+              "intervening_layers": [],
+              "length_mm": 1.7,
+              "uncovered_mm": 1.7,
+              "away_from_vias_mm": 1.4
+            },
+            "F.Cu": {
+              "reference": "In1.Cu",
+              "intervening_layers": [],
+              "length_mm": 3.887112,
+              "uncovered_mm": 1.360549,
+              "away_from_vias_mm": 0.169077
+            },
+            "In2.Cu": {
+              "reference": "In3.Cu",
+              "intervening_layers": [],
+              "length_mm": 18.92017,
+              "uncovered_mm": 0.636863,
+              "away_from_vias_mm": 0.061357
+            }
+          },
+          "returns": [
+            {
+              "via": [
+                142.4044,
+                98.1459
+              ],
+              "layers": [
+                "In1.Cu",
+                "In3.Cu"
+              ],
+              "nearest": [
+                141.7544,
+                98.7959
+              ],
+              "distance_mm": 0.9192388155425198
+            },
+            {
+              "via": [
+                126.825,
+                97.175
+              ],
+              "layers": [
+                "In1.Cu",
+                "In3.Cu"
+              ],
+              "nearest": [
+                125.975,
+                97.15
+              ],
+              "distance_mm": 0.8503675675847557
+            },
+            {
+              "via": [
+                126.675,
+                95.65
+              ],
+              "layers": [
+                "In1.Cu",
+                "In3.Cu",
+                "In4.Cu"
+              ],
+              "nearest": null,
+              "distance_mm": null
+            }
+          ]
+        },
+        "USB0_DM": {
+          "length_mm": 20.121023,
+          "uncovered_mm": 2.854382,
+          "away_from_vias_mm": 0.258955,
+          "longest_gap_mm": 0.056506,
+          "worst": {
+            "layer": "F.Cu",
+            "reference": "In1.Cu",
+            "start_mm": [
+              127.380683,
+              96.930683
+            ],
+            "end_mm": [
+              127.420638,
+              96.970638
+            ]
+          },
+          "layers": {
+            "B.Cu": {
+              "reference": "In4.Cu",
+              "intervening_layers": [],
+              "length_mm": 0.447487,
+              "uncovered_mm": 0.447487,
+              "away_from_vias_mm": 0.0
+            },
+            "F.Cu": {
+              "reference": "In1.Cu",
+              "intervening_layers": [],
+              "length_mm": 3.000194,
+              "uncovered_mm": 1.780888,
+              "away_from_vias_mm": 0.208449
+            },
+            "In2.Cu": {
+              "reference": "In3.Cu",
+              "intervening_layers": [],
+              "length_mm": 16.673342,
+              "uncovered_mm": 0.626006,
+              "away_from_vias_mm": 0.050506
+            }
+          },
+          "returns": [
+            {
+              "via": [
+                128.175,
+                96.65
+              ],
+              "layers": [
+                "In1.Cu",
+                "In3.Cu",
+                "In4.Cu"
+              ],
+              "nearest": null,
+              "distance_mm": null
+            },
+            {
+              "via": [
+                127.1,
+                96.825
+              ],
+              "layers": [
+                "In1.Cu",
+                "In3.Cu",
+                "In4.Cu"
+              ],
+              "nearest": null,
+              "distance_mm": null
+            },
+            {
+              "via": [
+                142.4044,
+                98.7959
+              ],
+              "layers": [
+                "In1.Cu",
+                "In3.Cu"
+              ],
+              "nearest": [
+                141.7544,
+                98.7959
+              ],
+              "distance_mm": 0.6500000000000057
+            }
+          ]
+        }
+      },
+      "evidence": [],
+      "seconds": 0.0
+    },
+    "USB1_DP/USB1_DM": {
+      "id": "usb",
+      "stage": "electrical",
+      "title": "TYPEC2",
+      "status": "FAIL",
+      "findings": [
+        {
+          "severity": "error",
+          "message": "Unresolved USB endpoint or path (139.84, 96.15)",
+          "where": "USB1_DP/USB1_DM",
+          "fix": ""
+        },
+        {
+          "severity": "error",
+          "message": "Missing or curved line requires separate extraction",
+          "where": "USB1_DP/USB1_DM",
+          "fix": ""
+        },
+        {
+          "severity": "error",
+          "message": "Missing tracks or unknown reference",
+          "where": "USB1_DP",
+          "fix": ""
+        },
+        {
+          "severity": "error",
+          "message": "Missing tracks or unknown reference",
+          "where": "USB1_DM",
+          "fix": ""
+        }
+      ],
+      "metrics": {
+        "connectivity_and_geometry": "FAIL",
+        "vias": [
+          0,
+          0
+        ]
+      },
+      "evidence": [],
+      "seconds": 0.0
+    },
+    "USB2_DP/USB2_DM": {
+      "id": "usb",
+      "stage": "electrical",
+      "title": "J1",
+      "status": "FAIL",
+      "findings": [
+        {
+          "severity": "error",
+          "message": "skew mm 2.4243 exceeds 0.25",
+          "where": "J1.6/5",
+          "fix": ""
+        },
+        {
+          "severity": "error",
+          "message": "skew ps 17.2060 exceeds 2.0",
+          "where": "J1.6/5",
+          "fix": ""
+        },
+        {
+          "severity": "error",
+          "message": "protection branch mm 10.6315 exceeds 2.0",
+          "where": "J1.6/5",
+          "fix": ""
+        },
+        {
+          "severity": "error",
+          "message": "Missing paired section or impedance outside modeled tolerance",
+          "where": "USB2_DP/USB2_DM",
+          "fix": ""
+        },
+        {
+          "severity": "error",
+          "message": "Nearest return at 1.0861 mm exceeds 1.0 mm",
+          "where": "USB2_DP at 125.6044,98.1709",
+          "fix": ""
+        },
+        {
+          "severity": "error",
+          "message": "Nearest return at 1.2589 mm exceeds 1.0 mm",
+          "where": "USB2_DM at 120.1294,101.2459",
+          "fix": ""
+        },
+        {
+          "severity": "error",
+          "message": "Nearest return at 1.3000 mm exceeds 1.0 mm",
+          "where": "USB2_DM at 143.0544,99.4459",
+          "fix": ""
+        },
+        {
+          "severity": "error",
+          "message": "Nearest return at 1.3000 mm exceeds 1.0 mm",
+          "where": "USB2_DM at 143.7044,98.7959",
+          "fix": ""
+        }
+      ],
+      "metrics": {
+        "USB2_DP/USB2_DM": {
+          "quality": {
+            "coupled": 0.995,
+            "spacing": {
+              "USB2_DP": {
+                "gap_p5": 0.125,
+                "share_mate_3w": 1.0,
+                "mate_cv": 0.29
+              },
+              "USB2_DM": {
+                "gap_p5": 0.125,
+                "share_mate_3w": 0.995,
+                "mate_cv": 0.333
+              }
+            }
+          },
+          "legs": [
+            {
+              "6": {
+                "mm": 28.936571109426804,
+                "ps": 204.6321108402011,
+                "branches_mm": {
+                  "5": 10.631466952966365
+                }
+              }
+            },
+            {
+              "5": {
+                "mm": 26.51230704071481,
+                "ps": 187.426087184758,
+                "branches_mm": {
+                  "4": 3.7136999999999922
+                }
+              }
+            }
+          ],
+          "orientations": [
+            {
+              "p": "6",
+              "n": "5",
+              "skew_mm": 2.424264068711995,
+              "skew_ps": 17.20602365544312,
+              "longest_branch_mm": 10.631466952966365
+            }
+          ]
+        },
+        "connectivity_and_geometry": "FAIL",
+        "vias": [
+          3,
+          4
+        ],
+        "impedance": {
+          "target_ohm": 90,
+          "length_mm": [
+            37.36469696196703,
+            28.482285348059936
+          ],
+          "modeled_mm": 21.379594154601797,
+          "unmodeled_mm": [
+            15.98510280736523,
+            7.1026911934581385
+          ],
+          "outside_mm": 3.047487373415275,
+          "sections": [
+            {
+              "layer": "In2.Cu",
+              "length_mm": 4.400000000000006,
+              "ohm": 91.33578939235782,
+              "geometry": {
+                "width": 0.1,
+                "thickness": 0.0152,
+                "height": 0.1088,
+                "dk": 4.16,
+                "pair_gap": 0.125,
+                "guard_gap": null,
+                "mask": 0.0,
+                "mask_dk": 3.8,
+                "mask_base": null,
+                "lid": 0.55,
+                "upper_dk": 4.6
+              },
+              "reference": [
+                "In1.Cu",
+                "In3.Cu"
+              ],
+              "mode": "odd",
+              "modal_ohm": 45.66789469617891,
+              "cap_pF_m": 152.811463670373,
+              "vacuum_pF_m": 34.91247813239332,
+              "effective_dk": 4.376987021399317,
+              "delay_ps_mm": 6.978577831267564,
+              "lower_energy_fraction": 0.4825629067544074,
+              "nodes": 4929
+            },
+            {
+              "layer": "In2.Cu",
+              "length_mm": 0.7071067811865375,
+              "ohm": 94.59763530717603,
+              "geometry": {
+                "width": 0.1,
+                "thickness": 0.0152,
+                "height": 0.1088,
+                "dk": 4.16,
+                "pair_gap": 0.147,
+                "guard_gap": null,
+                "mask": 0.0,
+                "mask_dk": 3.8,
+                "mask_base": null,
+                "lid": 0.55,
+                "upper_dk": 4.6
+              },
+              "reference": [
+                "In1.Cu",
+                "In3.Cu"
+              ],
+              "mode": "odd",
+              "modal_ohm": 47.29881765358802,
+              "cap_pF_m": 147.4718385462516,
+              "vacuum_pF_m": 33.72476484875967,
+              "effective_dk": 4.372805539418767,
+              "delay_ps_mm": 6.975243600438528,
+              "lower_energy_fraction": 0.49212622129379385,
+              "nodes": 5035
+            },
+            {
+              "layer": "In2.Cu",
+              "length_mm": 13.22499999999998,
+              "ohm": 94.988412370108,
+              "geometry": {
+                "width": 0.1,
+                "thickness": 0.0152,
+                "height": 0.1088,
+                "dk": 4.16,
+                "pair_gap": 0.15,
+                "guard_gap": null,
+                "mask": 0.0,
+                "mask_dk": 3.8,
+                "mask_base": null,
+                "lid": 0.55,
+                "upper_dk": 4.6
+              },
+              "reference": [
+                "In1.Cu",
+                "In3.Cu"
+              ],
+              "mode": "odd",
+              "modal_ohm": 47.494206185054,
+              "cap_pF_m": 146.8562541027182,
+              "vacuum_pF_m": 33.58805697317771,
+              "effective_dk": 4.372275961660797,
+              "delay_ps_mm": 6.97482121191918,
+              "lower_energy_fraction": 0.4933390740066247,
+              "nodes": 5035
+            },
+            {
+              "layer": "In2.Cu",
+              "length_mm": 0.125,
+              "ohm": 101.97162369677702,
+              "geometry": {
+                "width": 0.1,
+                "thickness": 0.0152,
+                "height": 0.1088,
+                "dk": 4.16,
+                "pair_gap": 0.225,
+                "guard_gap": null,
+                "mask": 0.0,
+                "mask_dk": 3.8,
+                "mask_base": null,
+                "lid": 0.55,
+                "upper_dk": 4.6
+              },
+              "reference": [
+                "In1.Cu",
+                "In3.Cu"
+              ],
+              "mode": "odd",
+              "modal_ohm": 50.98581184838851,
+              "cap_pF_m": 136.62859847472853,
+              "vacuum_pF_m": 31.326963624208943,
+              "effective_dk": 4.361373802890501,
+              "delay_ps_mm": 6.966120014941531,
+              "lower_energy_fraction": 0.5183968608044146,
+              "nodes": 5141
+            },
+            {
+              "layer": "In2.Cu",
+              "length_mm": 0.24748737341527757,
+              "ohm": 103.72081897243575,
+              "geometry": {
+                "width": 0.1,
+                "thickness": 0.0152,
+                "height": 0.1088,
+                "dk": 4.16,
+                "pair_gap": 0.254,
+                "guard_gap": null,
+                "mask": 0.0,
+                "mask_dk": 3.8,
+                "mask_base": null,
+                "lid": 0.55,
+                "upper_dk": 4.6
+              },
+              "reference": [
+                "In1.Cu",
+                "In3.Cu"
+              ],
+              "mode": "odd",
+              "modal_ohm": 51.860409486217875,
+              "cap_pF_m": 134.2740804137739,
+              "vacuum_pF_m": 30.810200474346956,
+              "effective_dk": 4.358104729814159,
+              "delay_ps_mm": 6.963508793643665,
+              "lower_energy_fraction": 0.5259471482681894,
+              "nodes": 5247
+            },
+            {
+              "layer": "In2.Cu",
+              "length_mm": 2.674999999999997,
+              "ohm": 105.8079473878124,
+              "geometry": {
+                "width": 0.1,
+                "thickness": 0.0152,
+                "height": 0.1088,
+                "dk": 4.16,
+                "pair_gap": 0.3,
+                "guard_gap": null,
+                "mask": 0.0,
+                "mask_dk": 3.8,
+                "mask_base": null,
+                "lid": 0.55,
+                "upper_dk": 4.6
+              },
+              "reference": [
+                "In1.Cu",
+                "In3.Cu"
+              ],
+              "mode": "odd",
+              "modal_ohm": 52.9039736939062,
+              "cap_pF_m": 131.55924113346646,
+              "vacuum_pF_m": 30.217647240174145,
+              "effective_dk": 4.353722183855512,
+              "delay_ps_mm": 6.960006632115171,
+              "lower_energy_fraction": 0.536101136252775,
+              "nodes": 5353
+            }
+          ]
+        },
+        "USB2_DP": {
+          "length_mm": 37.364697,
+          "uncovered_mm": 1.727378,
+          "away_from_vias_mm": 0.276378,
+          "longest_gap_mm": 0.092127,
+          "worst": {
+            "layer": "In2.Cu",
+            "reference": "In3.Cu",
+            "start_mm": [
+              119.917268,
+              101.533768
+            ],
+            "end_mm": [
+              119.852125,
+              101.468625
+            ]
+          },
+          "layers": {
+            "F.Cu": {
+              "reference": "In1.Cu",
+              "intervening_layers": [],
+              "length_mm": 0.459619,
+              "uncovered_mm": 0.2755,
+              "away_from_vias_mm": 0.0
+            },
+            "In2.Cu": {
+              "reference": "In3.Cu",
+              "intervening_layers": [],
+              "length_mm": 36.905078,
+              "uncovered_mm": 1.451878,
+              "away_from_vias_mm": 0.276378
+            }
+          },
+          "returns": [
+            {
+              "via": [
+                120.1294,
+                101.7459
+              ],
+              "layers": [
+                "In1.Cu",
+                "In3.Cu"
+              ],
+              "nearest": [
+                119.37,
+                102.25
+              ],
+              "distance_mm": 0.9114851452437353
+            },
+            {
+              "via": [
+                125.6044,
+                98.1709
+              ],
+              "layers": [
+                "In1.Cu",
+                "In3.Cu"
+              ],
+              "nearest": [
+                125.975,
+                97.15
+              ],
+              "distance_mm": 1.0860852498768188
+            },
+            {
+              "via": [
+                143.7044,
+                98.1459
+              ],
+              "layers": [
+                "In1.Cu",
+                "In3.Cu"
+              ],
+              "nearest": [
+                143.7044,
+                97.4959
+              ],
+              "distance_mm": 0.6499999999999915
+            }
+          ]
+        },
+        "USB2_DM": {
+          "length_mm": 28.482285,
+          "uncovered_mm": 2.099046,
+          "away_from_vias_mm": 0.110611,
+          "longest_gap_mm": 0.060111,
+          "worst": {
+            "layer": "In2.Cu",
+            "reference": "In3.Cu",
+            "start_mm": [
+              120.433086,
+              101.0709
+            ],
+            "end_mm": [
+              120.372975,
+              101.0709
+            ]
+          },
+          "layers": {
+            "F.Cu": {
+              "reference": "In1.Cu",
+              "intervening_layers": [],
+              "length_mm": 0.919239,
+              "uncovered_mm": 0.551,
+              "away_from_vias_mm": 0.0
+            },
+            "In2.Cu": {
+              "reference": "In3.Cu",
+              "intervening_layers": [],
+              "length_mm": 27.563047,
+              "uncovered_mm": 1.548045,
+              "away_from_vias_mm": 0.110611
+            }
+          },
+          "returns": [
+            {
+              "via": [
+                125.1044,
+                98.1709
+              ],
+              "layers": [
+                "In1.Cu",
+                "In3.Cu"
+              ],
+              "nearest": [
+                124.5,
+                97.62
+              ],
+              "distance_mm": 0.8177959219756457
+            },
+            {
+              "via": [
+                120.1294,
+                101.2459
+              ],
+              "layers": [
+                "In1.Cu",
+                "In3.Cu"
+              ],
+              "nearest": [
+                119.37,
+                102.25
+              ],
+              "distance_mm": 1.2589301688338346
+            },
+            {
+              "via": [
+                143.0544,
+                99.4459
+              ],
+              "layers": [
+                "In1.Cu",
+                "In3.Cu"
+              ],
+              "nearest": [
+                141.7544,
+                99.4459
+              ],
+              "distance_mm": 1.299999999999983
+            },
+            {
+              "via": [
+                143.7044,
+                98.7959
+              ],
+              "layers": [
+                "In1.Cu",
+                "In3.Cu"
+              ],
+              "nearest": [
+                143.7044,
+                97.4959
+              ],
+              "distance_mm": 1.2999999999999972
+            }
+          ]
+        }
+      },
+      "evidence": [],
+      "seconds": 0.0
+    },
+    "USB3_DP/USB3_DM": {
+      "id": "usb",
+      "stage": "electrical",
+      "title": "J1",
+      "status": "FAIL",
+      "findings": [
+        {
+          "severity": "error",
+          "message": "Unresolved USB endpoint or path (120.12, 100.75)",
+          "where": "USB3_DP/USB3_DM",
+          "fix": ""
+        },
+        {
+          "severity": "error",
+          "message": "Missing or curved line requires separate extraction",
+          "where": "USB3_DP/USB3_DM",
+          "fix": ""
+        },
+        {
+          "severity": "error",
+          "message": "Missing tracks or unknown reference",
+          "where": "USB3_DP",
+          "fix": ""
+        },
+        {
+          "severity": "error",
+          "message": "Missing tracks or unknown reference",
+          "where": "USB3_DM",
+          "fix": ""
+        }
+      ],
+      "metrics": {
+        "connectivity_and_geometry": "FAIL",
+        "vias": [
+          0,
+          0
+        ]
+      },
+      "evidence": [],
+      "seconds": 0.0
+    }
+  },
+  "geometry_screen_passed": false
+}

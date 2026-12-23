@@ -1,4 +1,4 @@
-"""Audit the fitted memory and radio against independent source tables and drawings."""
+"""Audit the fitted memory, radio and USB protectors against independent source tables and drawings."""
 from __future__ import annotations
 
 import argparse
@@ -17,22 +17,27 @@ def audit(root=ROOT, tables=ROOT / "rea/parts-6l.json"):
     register = json.loads(tables.read_text())
     specs = {ref: pin_table.Table.model_validate(row) for ref, row in register["pin_tables"].items()}
     drawings = {name: lands.Drawing.model_validate(row) for name, row in register["land_patterns"].items()}
-    if {ref: len(t.pins) for ref, t in specs.items()} != {"UD1": 96, "UW1": 47}:
-        raise ValueError("Require the 96-ball Samsung and all 47 AMPAK contacts")
+    if {ref: len(t.pins) for ref, t in specs.items()} != {"UD1": 96, "UW1": 47, "ED11": 6, "ED12": 6}:
+        raise ValueError("Require Samsung, AMPAK and both six-pin ST protectors")
     registered = {ref: (code, set(d.lands)) for d in drawings.values() for ref, code in d.parts.items()}
     if registered != {ref: (s.lcsc, set(s.pins)) for ref, s in specs.items()}:
         raise ValueError("Reference drawings must cover the same parts and pins")
     project = root / "hardware" / STEM
     pcb = sexpr.load(project.with_suffix(".kicad_pcb"))
-    result = GateResult("parts-6l", "electrical", "Fitted memory and radio")
+    result = GateResult("parts-6l", "electrical", "Fitted memory, radio and USB protectors")
     pin_table.check(pcb, project.with_suffix(".kicad_sch"), specs, result)
     lands.check(pcb, drawings, result)
     # The module has a project-local footprint. Preserve the earlier QFN comparison
     # and use the manufacturer's nominal outline, never an inference from its name.
+    # ST DS4260 table 4. E1 and D maxima on the footprint axes.
+    # The screen takes the union with the actual six leads and lands.
+    sizes = {"UW1": (12, 12), "ED11": (1.30, 1.70), "ED12": (1.30, 1.70)}
+    classes = {"UW1": "QFN", "ED11": "SOT", "ED12": "SOT"}
     result.metrics["spacing_screen"] = smd_spacing.screen(
-        project.with_suffix(".kicad_pcb"), sizes={"UW1": (12, 12)}, classes={"UW1": "QFN"})
-    if "UW1" in result.metrics["spacing_screen"]["unclassified"]:
-        result.error("Missing radio in assembly spacing screen", "UW1")
+        project.with_suffix(".kicad_pcb"), sizes=sizes, classes=classes)
+    for ref in classes:
+        if ref in result.metrics["spacing_screen"]["unclassified"]:
+            result.error("Missing part in assembly spacing screen", ref)
     return result
 
 

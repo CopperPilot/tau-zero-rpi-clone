@@ -1,0 +1,1760 @@
+{
+  "usbB1": {
+    "sha256": "f907193d74653491e5ef332641b1fa236d92909a24f82ff709a2a72548ab1e7c",
+    "refill_issues": {
+      "track_dangling": 1
+    },
+    "opens": 90,
+    "usb": {
+      "USB0_DP/USB0_DM": {
+        "id": "usb",
+        "stage": "electrical",
+        "title": "TYPEC1",
+        "status": "FAIL",
+        "findings": [
+          {
+            "severity": "error",
+            "message": "skew mm 4.9968 exceeds 0.25",
+            "where": "TYPEC1.A6/A7",
+            "fix": ""
+          },
+          {
+            "severity": "error",
+            "message": "skew ps 31.9095 exceeds 2.0",
+            "where": "TYPEC1.A6/A7",
+            "fix": ""
+          },
+          {
+            "severity": "error",
+            "message": "protection branch mm 3.1984 exceeds 2.0",
+            "where": "TYPEC1.A6/A7",
+            "fix": ""
+          },
+          {
+            "severity": "error",
+            "message": "skew mm 1.3245 exceeds 0.25",
+            "where": "TYPEC1.B6/B7",
+            "fix": ""
+          },
+          {
+            "severity": "error",
+            "message": "skew ps 10.5096 exceeds 2.0",
+            "where": "TYPEC1.B6/B7",
+            "fix": ""
+          },
+          {
+            "severity": "error",
+            "message": "protection branch mm 3.6990 exceeds 2.0",
+            "where": "TYPEC1.B6/B7",
+            "fix": ""
+          }
+        ],
+        "metrics": {
+          "USB0_DP/USB0_DM": {
+            "quality": {
+              "coupled": 0.894,
+              "spacing": {
+                "USB0_DP": {
+                  "gap_p5": 0.1041,
+                  "share_mate_3w": 0.894,
+                  "mate_cv": 0.47
+                },
+                "USB0_DM": {
+                  "gap_p5": 0.1041,
+                  "share_mate_3w": 0.936,
+                  "mate_cv": 0.387
+                }
+              }
+            },
+            "legs": [
+              {
+                "A6": {
+                  "mm": 24.186681886639086,
+                  "ps": 166.46960401747188,
+                  "branches_mm": {
+                    "1": 3.1984000000000066,
+                    "6": 1.7584000000000088
+                  }
+                },
+                "B6": {
+                  "mm": 21.856676944712483,
+                  "ps": 152.92565030170124,
+                  "branches_mm": {
+                    "1": 3.6990246098625263,
+                    "6": 2.2590246098625286
+                  }
+                }
+              },
+              {
+                "A7": {
+                  "mm": 19.189855032817665,
+                  "ps": 134.56011053698018,
+                  "branches_mm": {
+                    "3": 3.0426388155424995,
+                    "4": 1.057651839509349
+                  }
+                },
+                "B7": {
+                  "mm": 20.532224677166646,
+                  "ps": 142.41601556768256,
+                  "branches_mm": {
+                    "3": 1.6983999999999924,
+                    "4": 1.057651839509349
+                  }
+                }
+              }
+            ],
+            "orientations": [
+              {
+                "p": "A6",
+                "n": "A7",
+                "skew_mm": 4.996826853821421,
+                "skew_ps": 31.909493480491705,
+                "longest_branch_mm": 3.1984000000000066
+              },
+              {
+                "p": "B6",
+                "n": "B7",
+                "skew_mm": 1.324452267545837,
+                "skew_ps": 10.509634734018675,
+                "longest_branch_mm": 3.6990246098625263
+              }
+            ]
+          },
+          "all_legs": {
+            "p": "USB0_DP",
+            "n": "USB0_DM",
+            "layers_p": [
+              "B.Cu",
+              "F.Cu",
+              "In2.Cu"
+            ],
+            "layers_n": [
+              "B.Cu",
+              "F.Cu",
+              "In2.Cu"
+            ],
+            "skew_mm": 4.386,
+            "coupled": 0.648,
+            "length_p_mm": 24.507282,
+            "length_n_mm": 20.121023,
+            "min_track_gap_mm": 0.104071
+          },
+          "vias": [
+            3,
+            3
+          ]
+        },
+        "evidence": [],
+        "seconds": 0.0
+      },
+      "USB1_DP/USB1_DM": {
+        "id": "usb",
+        "stage": "electrical",
+        "title": "TYPEC2",
+        "status": "FAIL",
+        "findings": [
+          {
+            "severity": "error",
+            "message": "Coupled share 0.446 below 0.5 or unknown",
+            "where": "USB1_DP/USB1_DM",
+            "fix": ""
+          },
+          {
+            "severity": "error",
+            "message": "skew mm 5.2220 exceeds 0.25",
+            "where": "TYPEC2.A6/A7",
+            "fix": ""
+          },
+          {
+            "severity": "error",
+            "message": "skew ps 30.9646 exceeds 2.0",
+            "where": "TYPEC2.A6/A7",
+            "fix": ""
+          },
+          {
+            "severity": "error",
+            "message": "protection branch mm 3.1367 exceeds 2.0",
+            "where": "TYPEC2.A6/A7",
+            "fix": ""
+          },
+          {
+            "severity": "error",
+            "message": "skew mm 5.2250 exceeds 0.25",
+            "where": "TYPEC2.B6/B7",
+            "fix": ""
+          },
+          {
+            "severity": "error",
+            "message": "skew ps 30.9816 exceeds 2.0",
+            "where": "TYPEC2.B6/B7",
+            "fix": ""
+          },
+          {
+            "severity": "error",
+            "message": "protection branch mm 3.1367 exceeds 2.0",
+            "where": "TYPEC2.B6/B7",
+            "fix": ""
+          }
+        ],
+        "metrics": {
+          "USB1_DP/USB1_DM": {
+            "quality": {
+              "coupled": 0.446,
+              "spacing": {
+                "USB1_DP": {
+                  "gap_p5": 0.285,
+                  "share_mate_3w": 0.556,
+                  "mate_cv": 0.048
+                },
+                "USB1_DM": {
+                  "gap_p5": 0.19,
+                  "share_mate_3w": 0.446,
+                  "mate_cv": 0.189
+                }
+              }
+            },
+            "legs": [
+              {
+                "A6": {
+                  "mm": 10.988376475741006,
+                  "ps": 67.06268383740299,
+                  "branches_mm": {
+                    "1": 2.476659018078035,
+                    "6": 3.1366590180780225
+                  }
+                },
+                "B6": {
+                  "mm": 11.839000934146148,
+                  "ps": 72.00649239582867,
+                  "branches_mm": {
+                    "1": 2.4766590180780357,
+                    "6": 3.1366590180780216
+                  }
+                }
+              },
+              {
+                "A7": {
+                  "mm": 16.210406113157937,
+                  "ps": 98.02728822646719,
+                  "branches_mm": {
+                    "3": 0.0,
+                    "4": 0.0
+                  }
+                },
+                "B7": {
+                  "mm": 17.06395950375121,
+                  "ps": 102.98811966717149,
+                  "branches_mm": {
+                    "3": 0.0,
+                    "4": 0.0
+                  }
+                }
+              }
+            ],
+            "orientations": [
+              {
+                "p": "A6",
+                "n": "A7",
+                "skew_mm": 5.222029637416931,
+                "skew_ps": 30.964604389064206,
+                "longest_branch_mm": 3.1366590180780225
+              },
+              {
+                "p": "B6",
+                "n": "B7",
+                "skew_mm": 5.224958569605063,
+                "skew_ps": 30.981627271342816,
+                "longest_branch_mm": 3.1366590180780216
+              }
+            ]
+          },
+          "all_legs": {
+            "p": "USB1_DP",
+            "n": "USB1_DM",
+            "layers_p": [
+              "B.Cu",
+              "F.Cu",
+              "In4.Cu"
+            ],
+            "layers_n": [
+              "B.Cu",
+              "F.Cu",
+              "In4.Cu"
+            ],
+            "skew_mm": 2.179,
+            "coupled": 0.0,
+            "length_p_mm": 12.498595,
+            "length_n_mm": 14.677935,
+            "min_track_gap_mm": 0.2
+          },
+          "vias": [
+            3,
+            3
+          ]
+        },
+        "evidence": [],
+        "seconds": 0.0
+      }
+    }
+  },
+  "path3": {
+    "sha256": "64c66c7af6faae5f4463f92db44a9ae24e32493f428c91da5c64814c7537ea23",
+    "refill_issues": {},
+    "opens": 90,
+    "usb": {
+      "USB0_DP/USB0_DM": {
+        "id": "usb",
+        "stage": "electrical",
+        "title": "TYPEC1",
+        "status": "FAIL",
+        "findings": [
+          {
+            "severity": "error",
+            "message": "skew mm 4.9968 exceeds 0.25",
+            "where": "TYPEC1.A6/A7",
+            "fix": ""
+          },
+          {
+            "severity": "error",
+            "message": "skew ps 31.9095 exceeds 2.0",
+            "where": "TYPEC1.A6/A7",
+            "fix": ""
+          },
+          {
+            "severity": "error",
+            "message": "protection branch mm 3.1984 exceeds 2.0",
+            "where": "TYPEC1.A6/A7",
+            "fix": ""
+          },
+          {
+            "severity": "error",
+            "message": "skew mm 1.3245 exceeds 0.25",
+            "where": "TYPEC1.B6/B7",
+            "fix": ""
+          },
+          {
+            "severity": "error",
+            "message": "skew ps 10.5096 exceeds 2.0",
+            "where": "TYPEC1.B6/B7",
+            "fix": ""
+          },
+          {
+            "severity": "error",
+            "message": "protection branch mm 3.6990 exceeds 2.0",
+            "where": "TYPEC1.B6/B7",
+            "fix": ""
+          }
+        ],
+        "metrics": {
+          "USB0_DP/USB0_DM": {
+            "quality": {
+              "coupled": 0.894,
+              "spacing": {
+                "USB0_DP": {
+                  "gap_p5": 0.1041,
+                  "share_mate_3w": 0.894,
+                  "mate_cv": 0.47
+                },
+                "USB0_DM": {
+                  "gap_p5": 0.1041,
+                  "share_mate_3w": 0.936,
+                  "mate_cv": 0.387
+                }
+              }
+            },
+            "legs": [
+              {
+                "A6": {
+                  "mm": 24.186681886639086,
+                  "ps": 166.46960401747188,
+                  "branches_mm": {
+                    "1": 3.1984000000000066,
+                    "6": 1.7584000000000088
+                  }
+                },
+                "B6": {
+                  "mm": 21.856676944712483,
+                  "ps": 152.92565030170124,
+                  "branches_mm": {
+                    "1": 3.6990246098625263,
+                    "6": 2.2590246098625286
+                  }
+                }
+              },
+              {
+                "A7": {
+                  "mm": 19.189855032817665,
+                  "ps": 134.56011053698018,
+                  "branches_mm": {
+                    "3": 3.0426388155424995,
+                    "4": 1.057651839509349
+                  }
+                },
+                "B7": {
+                  "mm": 20.532224677166646,
+                  "ps": 142.41601556768256,
+                  "branches_mm": {
+                    "3": 1.6983999999999924,
+                    "4": 1.057651839509349
+                  }
+                }
+              }
+            ],
+            "orientations": [
+              {
+                "p": "A6",
+                "n": "A7",
+                "skew_mm": 4.996826853821421,
+                "skew_ps": 31.909493480491705,
+                "longest_branch_mm": 3.1984000000000066
+              },
+              {
+                "p": "B6",
+                "n": "B7",
+                "skew_mm": 1.324452267545837,
+                "skew_ps": 10.509634734018675,
+                "longest_branch_mm": 3.6990246098625263
+              }
+            ]
+          },
+          "all_legs": {
+            "p": "USB0_DP",
+            "n": "USB0_DM",
+            "layers_p": [
+              "B.Cu",
+              "F.Cu",
+              "In2.Cu"
+            ],
+            "layers_n": [
+              "B.Cu",
+              "F.Cu",
+              "In2.Cu"
+            ],
+            "skew_mm": 4.386,
+            "coupled": 0.648,
+            "length_p_mm": 24.507282,
+            "length_n_mm": 20.121023,
+            "min_track_gap_mm": 0.104071
+          },
+          "vias": [
+            3,
+            3
+          ]
+        },
+        "evidence": [],
+        "seconds": 0.0
+      },
+      "USB1_DP/USB1_DM": {
+        "id": "usb",
+        "stage": "electrical",
+        "title": "TYPEC2",
+        "status": "FAIL",
+        "findings": [
+          {
+            "severity": "error",
+            "message": "Coupled share 0.443 below 0.5 or unknown",
+            "where": "USB1_DP/USB1_DM",
+            "fix": ""
+          },
+          {
+            "severity": "error",
+            "message": "skew mm 0.7507 exceeds 0.25",
+            "where": "TYPEC2.A6/A7",
+            "fix": ""
+          },
+          {
+            "severity": "error",
+            "message": "skew ps 4.8260 exceeds 2.0",
+            "where": "TYPEC2.A6/A7",
+            "fix": ""
+          },
+          {
+            "severity": "error",
+            "message": "protection branch mm 2.5337 exceeds 2.0",
+            "where": "TYPEC2.A6/A7",
+            "fix": ""
+          },
+          {
+            "severity": "error",
+            "message": "skew mm 0.7507 exceeds 0.25",
+            "where": "TYPEC2.B6/B7",
+            "fix": ""
+          },
+          {
+            "severity": "error",
+            "message": "skew ps 4.8260 exceeds 2.0",
+            "where": "TYPEC2.B6/B7",
+            "fix": ""
+          },
+          {
+            "severity": "error",
+            "message": "protection branch mm 2.5337 exceeds 2.0",
+            "where": "TYPEC2.B6/B7",
+            "fix": ""
+          }
+        ],
+        "metrics": {
+          "USB1_DP/USB1_DM": {
+            "quality": {
+              "coupled": 0.443,
+              "spacing": {
+                "USB1_DP": {
+                  "gap_p5": 0.235,
+                  "share_mate_3w": 0.443,
+                  "mate_cv": 0.159
+                },
+                "USB1_DM": {
+                  "gap_p5": 0.285,
+                  "share_mate_3w": 1.0,
+                  "mate_cv": 0.016
+                }
+              }
+            },
+            "legs": [
+              {
+                "A6": {
+                  "mm": 9.668917328619052,
+                  "ps": 66.00032912176334,
+                  "branches_mm": {
+                    "1": 2.5336999999999996,
+                    "6": 1.593700000000002
+                  }
+                },
+                "B6": {
+                  "mm": 10.168917328619061,
+                  "ps": 68.9063168990811,
+                  "branches_mm": {
+                    "1": 2.5336999999999987,
+                    "6": 1.593700000000001
+                  }
+                }
+              },
+              {
+                "A7": {
+                  "mm": 8.918183109408474,
+                  "ps": 61.17427917906124,
+                  "branches_mm": {
+                    "3": 2.5336999999999996,
+                    "4": 1.593700000000002
+                  }
+                },
+                "B7": {
+                  "mm": 9.418183109408467,
+                  "ps": 64.0802669563789,
+                  "branches_mm": {
+                    "3": 2.5336999999999987,
+                    "4": 1.593700000000001
+                  }
+                }
+              }
+            ],
+            "orientations": [
+              {
+                "p": "A6",
+                "n": "A7",
+                "skew_mm": 0.7507342192105781,
+                "skew_ps": 4.826049942702106,
+                "longest_branch_mm": 2.5336999999999996
+              },
+              {
+                "p": "B6",
+                "n": "B7",
+                "skew_mm": 0.7507342192105941,
+                "skew_ps": 4.826049942702198,
+                "longest_branch_mm": 2.5336999999999987
+              }
+            ]
+          },
+          "all_legs": {
+            "p": "USB1_DP",
+            "n": "USB1_DM",
+            "layers_p": [
+              "B.Cu",
+              "F.Cu",
+              "In2.Cu"
+            ],
+            "layers_n": [
+              "B.Cu",
+              "F.Cu",
+              "In2.Cu"
+            ],
+            "skew_mm": 0.751,
+            "coupled": 0.297,
+            "length_p_mm": 12.37236,
+            "length_n_mm": 11.621626,
+            "min_track_gap_mm": 0.12
+          },
+          "vias": [
+            2,
+            2
+          ]
+        },
+        "evidence": [],
+        "seconds": 0.0
+      }
+    }
+  },
+  "st10": {
+    "sha256": "3bad23a3a9f1e8f06500270d80404d347331372a262c0f70446607b240cf7f0f",
+    "refill_issues": {},
+    "opens": 90,
+    "usb": {
+      "USB0_DP/USB0_DM": {
+        "id": "usb",
+        "stage": "electrical",
+        "title": "TYPEC1",
+        "status": "FAIL",
+        "findings": [
+          {
+            "severity": "error",
+            "message": "skew mm 4.9968 exceeds 0.25",
+            "where": "TYPEC1.A6/A7",
+            "fix": ""
+          },
+          {
+            "severity": "error",
+            "message": "skew ps 31.9095 exceeds 2.0",
+            "where": "TYPEC1.A6/A7",
+            "fix": ""
+          },
+          {
+            "severity": "error",
+            "message": "protection branch mm 3.1984 exceeds 2.0",
+            "where": "TYPEC1.A6/A7",
+            "fix": ""
+          },
+          {
+            "severity": "error",
+            "message": "skew mm 1.3245 exceeds 0.25",
+            "where": "TYPEC1.B6/B7",
+            "fix": ""
+          },
+          {
+            "severity": "error",
+            "message": "skew ps 10.5096 exceeds 2.0",
+            "where": "TYPEC1.B6/B7",
+            "fix": ""
+          },
+          {
+            "severity": "error",
+            "message": "protection branch mm 3.6990 exceeds 2.0",
+            "where": "TYPEC1.B6/B7",
+            "fix": ""
+          }
+        ],
+        "metrics": {
+          "USB0_DP/USB0_DM": {
+            "quality": {
+              "coupled": 0.894,
+              "spacing": {
+                "USB0_DP": {
+                  "gap_p5": 0.1041,
+                  "share_mate_3w": 0.894,
+                  "mate_cv": 0.47
+                },
+                "USB0_DM": {
+                  "gap_p5": 0.1041,
+                  "share_mate_3w": 0.936,
+                  "mate_cv": 0.387
+                }
+              }
+            },
+            "legs": [
+              {
+                "A6": {
+                  "mm": 24.186681886639086,
+                  "ps": 166.46960401747188,
+                  "branches_mm": {
+                    "1": 3.1984000000000066,
+                    "6": 1.7584000000000088
+                  }
+                },
+                "B6": {
+                  "mm": 21.856676944712483,
+                  "ps": 152.92565030170124,
+                  "branches_mm": {
+                    "1": 3.6990246098625263,
+                    "6": 2.2590246098625286
+                  }
+                }
+              },
+              {
+                "A7": {
+                  "mm": 19.189855032817665,
+                  "ps": 134.56011053698018,
+                  "branches_mm": {
+                    "3": 3.0426388155424995,
+                    "4": 1.057651839509349
+                  }
+                },
+                "B7": {
+                  "mm": 20.532224677166646,
+                  "ps": 142.41601556768256,
+                  "branches_mm": {
+                    "3": 1.6983999999999924,
+                    "4": 1.057651839509349
+                  }
+                }
+              }
+            ],
+            "orientations": [
+              {
+                "p": "A6",
+                "n": "A7",
+                "skew_mm": 4.996826853821421,
+                "skew_ps": 31.909493480491705,
+                "longest_branch_mm": 3.1984000000000066
+              },
+              {
+                "p": "B6",
+                "n": "B7",
+                "skew_mm": 1.324452267545837,
+                "skew_ps": 10.509634734018675,
+                "longest_branch_mm": 3.6990246098625263
+              }
+            ]
+          },
+          "all_legs": {
+            "p": "USB0_DP",
+            "n": "USB0_DM",
+            "layers_p": [
+              "B.Cu",
+              "F.Cu",
+              "In2.Cu"
+            ],
+            "layers_n": [
+              "B.Cu",
+              "F.Cu",
+              "In2.Cu"
+            ],
+            "skew_mm": 4.386,
+            "coupled": 0.648,
+            "length_p_mm": 24.507282,
+            "length_n_mm": 20.121023,
+            "min_track_gap_mm": 0.104071
+          },
+          "vias": [
+            3,
+            3
+          ]
+        },
+        "evidence": [],
+        "seconds": 0.0
+      },
+      "USB1_DP/USB1_DM": {
+        "id": "usb",
+        "stage": "electrical",
+        "title": "TYPEC2",
+        "status": "PASS",
+        "findings": [],
+        "metrics": {
+          "USB1_DP/USB1_DM": {
+            "quality": {
+              "coupled": 0.562,
+              "spacing": {
+                "USB1_DP": {
+                  "gap_p5": 0.12,
+                  "share_mate_3w": 0.562,
+                  "mate_cv": 0.304
+                },
+                "USB1_DM": {
+                  "gap_p5": 0.1281,
+                  "share_mate_3w": 0.647,
+                  "mate_cv": 0.212
+                }
+              }
+            },
+            "legs": [
+              {
+                "A6": {
+                  "mm": 9.270582551032756,
+                  "ps": 63.173179351079796,
+                  "branches_mm": {
+                    "3": 1.805096103067898,
+                    "4": 1.8050961030679051
+                  }
+                },
+                "B6": {
+                  "mm": 9.770582551032765,
+                  "ps": 66.07916712839757,
+                  "branches_mm": {
+                    "3": 1.8050961030678971,
+                    "4": 1.8050961030679051
+                  }
+                }
+              },
+              {
+                "A7": {
+                  "mm": 9.232985416812022,
+                  "ps": 63.408563809139224,
+                  "branches_mm": {
+                    "1": 1.8050961030678874,
+                    "6": 1.8050961030678954
+                  }
+                },
+                "B7": {
+                  "mm": 9.732985416812015,
+                  "ps": 66.3145515864569,
+                  "branches_mm": {
+                    "1": 1.8050961030678865,
+                    "6": 1.8050961030678954
+                  }
+                }
+              }
+            ],
+            "orientations": [
+              {
+                "p": "A6",
+                "n": "A7",
+                "skew_mm": 0.03759713422073396,
+                "skew_ps": 0.23538445805942843,
+                "longest_branch_mm": 1.8050961030679051
+              },
+              {
+                "p": "B6",
+                "n": "B7",
+                "skew_mm": 0.03759713422074995,
+                "skew_ps": 0.23538445805932895,
+                "longest_branch_mm": 1.8050961030679051
+              }
+            ]
+          },
+          "all_legs": {
+            "p": "USB1_DP",
+            "n": "USB1_DM",
+            "layers_p": [
+              "B.Cu",
+              "F.Cu",
+              "In2.Cu"
+            ],
+            "layers_n": [
+              "B.Cu",
+              "F.Cu",
+              "In2.Cu"
+            ],
+            "skew_mm": 0.038,
+            "coupled": 0.331,
+            "length_p_mm": 11.456817,
+            "length_n_mm": 11.41922,
+            "min_track_gap_mm": 0.12
+          },
+          "vias": [
+            2,
+            2
+          ]
+        },
+        "evidence": [],
+        "seconds": 0.0
+      }
+    }
+  },
+  "z13": {
+    "sha256": "e7b55f7de6e12374bf276b5b342ec6f29451db32b990f94be61ad8a355bb6106",
+    "refill_issues": {},
+    "opens": 90,
+    "usb": {
+      "USB0_DP/USB0_DM": {
+        "id": "usb",
+        "stage": "electrical",
+        "title": "TYPEC1",
+        "status": "FAIL",
+        "findings": [
+          {
+            "severity": "error",
+            "message": "skew mm 4.9968 exceeds 0.25",
+            "where": "TYPEC1.A6/A7",
+            "fix": ""
+          },
+          {
+            "severity": "error",
+            "message": "skew ps 31.9095 exceeds 2.0",
+            "where": "TYPEC1.A6/A7",
+            "fix": ""
+          },
+          {
+            "severity": "error",
+            "message": "protection branch mm 3.1984 exceeds 2.0",
+            "where": "TYPEC1.A6/A7",
+            "fix": ""
+          },
+          {
+            "severity": "error",
+            "message": "skew mm 1.3245 exceeds 0.25",
+            "where": "TYPEC1.B6/B7",
+            "fix": ""
+          },
+          {
+            "severity": "error",
+            "message": "skew ps 10.5096 exceeds 2.0",
+            "where": "TYPEC1.B6/B7",
+            "fix": ""
+          },
+          {
+            "severity": "error",
+            "message": "protection branch mm 3.6990 exceeds 2.0",
+            "where": "TYPEC1.B6/B7",
+            "fix": ""
+          }
+        ],
+        "metrics": {
+          "USB0_DP/USB0_DM": {
+            "quality": {
+              "coupled": 0.894,
+              "spacing": {
+                "USB0_DP": {
+                  "gap_p5": 0.1041,
+                  "share_mate_3w": 0.894,
+                  "mate_cv": 0.47
+                },
+                "USB0_DM": {
+                  "gap_p5": 0.1041,
+                  "share_mate_3w": 0.936,
+                  "mate_cv": 0.387
+                }
+              }
+            },
+            "legs": [
+              {
+                "A6": {
+                  "mm": 24.186681886639086,
+                  "ps": 166.46960401747188,
+                  "branches_mm": {
+                    "1": 3.1984000000000066,
+                    "6": 1.7584000000000088
+                  }
+                },
+                "B6": {
+                  "mm": 21.856676944712483,
+                  "ps": 152.92565030170124,
+                  "branches_mm": {
+                    "1": 3.6990246098625263,
+                    "6": 2.2590246098625286
+                  }
+                }
+              },
+              {
+                "A7": {
+                  "mm": 19.189855032817665,
+                  "ps": 134.56011053698018,
+                  "branches_mm": {
+                    "3": 3.0426388155424995,
+                    "4": 1.057651839509349
+                  }
+                },
+                "B7": {
+                  "mm": 20.532224677166646,
+                  "ps": 142.41601556768256,
+                  "branches_mm": {
+                    "3": 1.6983999999999924,
+                    "4": 1.057651839509349
+                  }
+                }
+              }
+            ],
+            "orientations": [
+              {
+                "p": "A6",
+                "n": "A7",
+                "skew_mm": 4.996826853821421,
+                "skew_ps": 31.909493480491705,
+                "longest_branch_mm": 3.1984000000000066
+              },
+              {
+                "p": "B6",
+                "n": "B7",
+                "skew_mm": 1.324452267545837,
+                "skew_ps": 10.509634734018675,
+                "longest_branch_mm": 3.6990246098625263
+              }
+            ]
+          },
+          "all_legs": {
+            "p": "USB0_DP",
+            "n": "USB0_DM",
+            "layers_p": [
+              "B.Cu",
+              "F.Cu",
+              "In2.Cu"
+            ],
+            "layers_n": [
+              "B.Cu",
+              "F.Cu",
+              "In2.Cu"
+            ],
+            "skew_mm": 4.386,
+            "coupled": 0.648,
+            "length_p_mm": 24.507282,
+            "length_n_mm": 20.121023,
+            "min_track_gap_mm": 0.104071
+          },
+          "vias": [
+            3,
+            3
+          ]
+        },
+        "evidence": [],
+        "seconds": 0.0
+      },
+      "USB1_DP/USB1_DM": {
+        "id": "usb",
+        "stage": "electrical",
+        "title": "TYPEC2",
+        "status": "PASS",
+        "findings": [],
+        "metrics": {
+          "USB1_DP/USB1_DM": {
+            "quality": {
+              "coupled": 0.537,
+              "spacing": {
+                "USB1_DP": {
+                  "gap_p5": 0.145,
+                  "share_mate_3w": 0.537,
+                  "mate_cv": 0.238
+                },
+                "USB1_DM": {
+                  "gap_p5": 0.1528,
+                  "share_mate_3w": 0.618,
+                  "mate_cv": 0.169
+                }
+              }
+            },
+            "legs": [
+              {
+                "A6": {
+                  "mm": 9.270582551032756,
+                  "ps": 63.07950806947781,
+                  "branches_mm": {
+                    "3": 1.805096103067898,
+                    "4": 1.8050961030679051
+                  }
+                },
+                "B6": {
+                  "mm": 9.770582551032765,
+                  "ps": 65.98549584679559,
+                  "branches_mm": {
+                    "3": 1.8050961030678971,
+                    "4": 1.8050961030679051
+                  }
+                }
+              },
+              {
+                "A7": {
+                  "mm": 9.232985416812022,
+                  "ps": 63.408563809139224,
+                  "branches_mm": {
+                    "1": 1.8050961030678874,
+                    "6": 1.8050961030678954
+                  }
+                },
+                "B7": {
+                  "mm": 9.732985416812015,
+                  "ps": 66.3145515864569,
+                  "branches_mm": {
+                    "1": 1.8050961030678865,
+                    "6": 1.8050961030678954
+                  }
+                }
+              }
+            ],
+            "orientations": [
+              {
+                "p": "A6",
+                "n": "A7",
+                "skew_mm": 0.03759713422073396,
+                "skew_ps": 0.3290557396614133,
+                "longest_branch_mm": 1.8050961030679051
+              },
+              {
+                "p": "B6",
+                "n": "B7",
+                "skew_mm": 0.03759713422074995,
+                "skew_ps": 0.32905573966131385,
+                "longest_branch_mm": 1.8050961030679051
+              }
+            ]
+          },
+          "all_legs": {
+            "p": "USB1_DP",
+            "n": "USB1_DM",
+            "layers_p": [
+              "B.Cu",
+              "F.Cu",
+              "In2.Cu"
+            ],
+            "layers_n": [
+              "B.Cu",
+              "F.Cu",
+              "In2.Cu"
+            ],
+            "skew_mm": 0.038,
+            "coupled": 0.331,
+            "length_p_mm": 11.456817,
+            "length_n_mm": 11.41922,
+            "min_track_gap_mm": 0.145
+          },
+          "vias": [
+            2,
+            2
+          ]
+        },
+        "evidence": [],
+        "seconds": 0.0
+      }
+    }
+  },
+  "u06": {
+    "sha256": "002070ca9288e8efd798eb211e4309529934d8d50d11109d79f7ee6faa265257",
+    "refill_issues": {},
+    "opens": 90,
+    "usb": {
+      "USB0_DP/USB0_DM": {
+        "id": "usb",
+        "stage": "electrical",
+        "title": "TYPEC1",
+        "status": "PASS",
+        "findings": [],
+        "metrics": {
+          "USB0_DP/USB0_DM": {
+            "quality": {
+              "coupled": 0.76,
+              "spacing": {
+                "USB0_DP": {
+                  "gap_p5": 0.1041,
+                  "share_mate_3w": 0.862,
+                  "mate_cv": 0.493
+                },
+                "USB0_DM": {
+                  "gap_p5": 0.1041,
+                  "share_mate_3w": 0.76,
+                  "mate_cv": 0.488
+                }
+              }
+            },
+            "legs": [
+              {
+                "A6": {
+                  "mm": 21.298098300949793,
+                  "ps": 149.03786161592473,
+                  "branches_mm": {
+                    "3": 1.8750961030678912,
+                    "4": 1.7350961030678853
+                  }
+                },
+                "B6": {
+                  "mm": 21.7980983009498,
+                  "ps": 151.94384939324246,
+                  "branches_mm": {
+                    "3": 1.8750961030678894,
+                    "4": 1.7350961030678835
+                  }
+                }
+              },
+              {
+                "A7": {
+                  "mm": 21.29776844496071,
+                  "ps": 149.03552048897228,
+                  "branches_mm": {
+                    "1": 1.8750961030679,
+                    "6": 1.7350961030679084
+                  }
+                },
+                "B7": {
+                  "mm": 21.797768444960706,
+                  "ps": 151.94150826628996,
+                  "branches_mm": {
+                    "1": 1.8750961030679,
+                    "6": 1.7350961030679084
+                  }
+                }
+              }
+            ],
+            "orientations": [
+              {
+                "p": "A6",
+                "n": "A7",
+                "skew_mm": 0.0003298559890829722,
+                "skew_ps": 0.0023411269524444833,
+                "longest_branch_mm": 1.8750961030679
+              },
+              {
+                "p": "B6",
+                "n": "B7",
+                "skew_mm": 0.00032985598909363034,
+                "skew_ps": 0.0023411269525013267,
+                "longest_branch_mm": 1.8750961030679
+              }
+            ]
+          },
+          "all_legs": {
+            "p": "USB0_DP",
+            "n": "USB0_DM",
+            "layers_p": [
+              "B.Cu",
+              "F.Cu",
+              "In2.Cu"
+            ],
+            "layers_n": [
+              "B.Cu",
+              "F.Cu",
+              "In2.Cu"
+            ],
+            "skew_mm": 0.0,
+            "coupled": 0.659,
+            "length_p_mm": 23.484333,
+            "length_n_mm": 23.484003,
+            "min_track_gap_mm": 0.104071
+          },
+          "vias": [
+            2,
+            2
+          ]
+        },
+        "evidence": [],
+        "seconds": 0.0
+      },
+      "USB1_DP/USB1_DM": {
+        "id": "usb",
+        "stage": "electrical",
+        "title": "TYPEC2",
+        "status": "PASS",
+        "findings": [],
+        "metrics": {
+          "USB1_DP/USB1_DM": {
+            "quality": {
+              "coupled": 0.537,
+              "spacing": {
+                "USB1_DP": {
+                  "gap_p5": 0.145,
+                  "share_mate_3w": 0.537,
+                  "mate_cv": 0.238
+                },
+                "USB1_DM": {
+                  "gap_p5": 0.1528,
+                  "share_mate_3w": 0.618,
+                  "mate_cv": 0.169
+                }
+              }
+            },
+            "legs": [
+              {
+                "A6": {
+                  "mm": 9.270582551032756,
+                  "ps": 63.07950806947781,
+                  "branches_mm": {
+                    "3": 1.805096103067898,
+                    "4": 1.8050961030679051
+                  }
+                },
+                "B6": {
+                  "mm": 9.770582551032765,
+                  "ps": 65.98549584679559,
+                  "branches_mm": {
+                    "3": 1.8050961030678971,
+                    "4": 1.8050961030679051
+                  }
+                }
+              },
+              {
+                "A7": {
+                  "mm": 9.232985416812022,
+                  "ps": 63.408563809139224,
+                  "branches_mm": {
+                    "1": 1.8050961030678874,
+                    "6": 1.8050961030678954
+                  }
+                },
+                "B7": {
+                  "mm": 9.732985416812015,
+                  "ps": 66.3145515864569,
+                  "branches_mm": {
+                    "1": 1.8050961030678865,
+                    "6": 1.8050961030678954
+                  }
+                }
+              }
+            ],
+            "orientations": [
+              {
+                "p": "A6",
+                "n": "A7",
+                "skew_mm": 0.03759713422073396,
+                "skew_ps": 0.3290557396614133,
+                "longest_branch_mm": 1.8050961030679051
+              },
+              {
+                "p": "B6",
+                "n": "B7",
+                "skew_mm": 0.03759713422074995,
+                "skew_ps": 0.32905573966131385,
+                "longest_branch_mm": 1.8050961030679051
+              }
+            ]
+          },
+          "all_legs": {
+            "p": "USB1_DP",
+            "n": "USB1_DM",
+            "layers_p": [
+              "B.Cu",
+              "F.Cu",
+              "In2.Cu"
+            ],
+            "layers_n": [
+              "B.Cu",
+              "F.Cu",
+              "In2.Cu"
+            ],
+            "skew_mm": 0.038,
+            "coupled": 0.331,
+            "length_p_mm": 11.456817,
+            "length_n_mm": 11.41922,
+            "min_track_gap_mm": 0.145
+          },
+          "vias": [
+            2,
+            2
+          ]
+        },
+        "evidence": [],
+        "seconds": 0.0
+      }
+    }
+  },
+  "u07": {
+    "sha256": "bce5b00d04d3221ef99c30c6bb07b22bc4f1d663351b744e7e913c7db6bf8d57",
+    "refill_issues": {
+      "hole_clearance": 1,
+      "clearance": 1
+    },
+    "opens": 90,
+    "usb": {
+      "USB0_DP/USB0_DM": {
+        "id": "usb",
+        "stage": "electrical",
+        "title": "TYPEC1",
+        "status": "PASS",
+        "findings": [],
+        "metrics": {
+          "USB0_DP/USB0_DM": {
+            "quality": {
+              "coupled": 0.771,
+              "spacing": {
+                "USB0_DP": {
+                  "gap_p5": 0.1041,
+                  "share_mate_3w": 0.862,
+                  "mate_cv": 0.444
+                },
+                "USB0_DM": {
+                  "gap_p5": 0.1041,
+                  "share_mate_3w": 0.771,
+                  "mate_cv": 0.45
+                }
+              }
+            },
+            "legs": [
+              {
+                "A6": {
+                  "mm": 21.298098300949793,
+                  "ps": 149.03786161592473,
+                  "branches_mm": {
+                    "3": 1.8750961030678912,
+                    "4": 1.7350961030678853
+                  }
+                },
+                "B6": {
+                  "mm": 21.7980983009498,
+                  "ps": 151.94384939324246,
+                  "branches_mm": {
+                    "3": 1.8750961030678894,
+                    "4": 1.7350961030678835
+                  }
+                }
+              },
+              {
+                "A7": {
+                  "mm": 21.251491316388186,
+                  "ps": 148.70707220678992,
+                  "branches_mm": {
+                    "1": 1.8750961030679,
+                    "6": 1.735096103067896
+                  }
+                },
+                "B7": {
+                  "mm": 21.751491316388183,
+                  "ps": 151.6130599841076,
+                  "branches_mm": {
+                    "1": 1.8750961030679,
+                    "6": 1.735096103067896
+                  }
+                }
+              }
+            ],
+            "orientations": [
+              {
+                "p": "A6",
+                "n": "A7",
+                "skew_mm": 0.04660698456160617,
+                "skew_ps": 0.3307894091348089,
+                "longest_branch_mm": 1.8750961030679
+              },
+              {
+                "p": "B6",
+                "n": "B7",
+                "skew_mm": 0.04660698456161683,
+                "skew_ps": 0.33078940913486576,
+                "longest_branch_mm": 1.8750961030679
+              }
+            ]
+          },
+          "all_legs": {
+            "p": "USB0_DP",
+            "n": "USB0_DM",
+            "layers_p": [
+              "B.Cu",
+              "F.Cu",
+              "In2.Cu"
+            ],
+            "layers_n": [
+              "B.Cu",
+              "F.Cu",
+              "In2.Cu"
+            ],
+            "skew_mm": 0.047,
+            "coupled": 0.659,
+            "length_p_mm": 23.484333,
+            "length_n_mm": 23.437726,
+            "min_track_gap_mm": 0.0966
+          },
+          "vias": [
+            2,
+            2
+          ]
+        },
+        "evidence": [],
+        "seconds": 0.0
+      },
+      "USB1_DP/USB1_DM": {
+        "id": "usb",
+        "stage": "electrical",
+        "title": "TYPEC2",
+        "status": "PASS",
+        "findings": [],
+        "metrics": {
+          "USB1_DP/USB1_DM": {
+            "quality": {
+              "coupled": 0.537,
+              "spacing": {
+                "USB1_DP": {
+                  "gap_p5": 0.145,
+                  "share_mate_3w": 0.537,
+                  "mate_cv": 0.238
+                },
+                "USB1_DM": {
+                  "gap_p5": 0.1528,
+                  "share_mate_3w": 0.618,
+                  "mate_cv": 0.169
+                }
+              }
+            },
+            "legs": [
+              {
+                "A6": {
+                  "mm": 9.270582551032756,
+                  "ps": 63.07950806947781,
+                  "branches_mm": {
+                    "3": 1.805096103067898,
+                    "4": 1.8050961030679051
+                  }
+                },
+                "B6": {
+                  "mm": 9.770582551032765,
+                  "ps": 65.98549584679559,
+                  "branches_mm": {
+                    "3": 1.8050961030678971,
+                    "4": 1.8050961030679051
+                  }
+                }
+              },
+              {
+                "A7": {
+                  "mm": 9.232985416812022,
+                  "ps": 63.408563809139224,
+                  "branches_mm": {
+                    "1": 1.8050961030678874,
+                    "6": 1.8050961030678954
+                  }
+                },
+                "B7": {
+                  "mm": 9.732985416812015,
+                  "ps": 66.3145515864569,
+                  "branches_mm": {
+                    "1": 1.8050961030678865,
+                    "6": 1.8050961030678954
+                  }
+                }
+              }
+            ],
+            "orientations": [
+              {
+                "p": "A6",
+                "n": "A7",
+                "skew_mm": 0.03759713422073396,
+                "skew_ps": 0.3290557396614133,
+                "longest_branch_mm": 1.8050961030679051
+              },
+              {
+                "p": "B6",
+                "n": "B7",
+                "skew_mm": 0.03759713422074995,
+                "skew_ps": 0.32905573966131385,
+                "longest_branch_mm": 1.8050961030679051
+              }
+            ]
+          },
+          "all_legs": {
+            "p": "USB1_DP",
+            "n": "USB1_DM",
+            "layers_p": [
+              "B.Cu",
+              "F.Cu",
+              "In2.Cu"
+            ],
+            "layers_n": [
+              "B.Cu",
+              "F.Cu",
+              "In2.Cu"
+            ],
+            "skew_mm": 0.038,
+            "coupled": 0.331,
+            "length_p_mm": 11.456817,
+            "length_n_mm": 11.41922,
+            "min_track_gap_mm": 0.145
+          },
+          "vias": [
+            2,
+            2
+          ]
+        },
+        "evidence": [],
+        "seconds": 0.0
+      }
+    }
+  },
+  "u08": {
+    "sha256": "59bbe475c53fcf75d9d4eeb82c67153a22fc7cd720b0b8466301f5bcee73b496",
+    "refill_issues": {},
+    "opens": 90,
+    "usb": {
+      "USB0_DP/USB0_DM": {
+        "id": "usb",
+        "stage": "electrical",
+        "title": "TYPEC1",
+        "status": "PASS",
+        "findings": [],
+        "metrics": {
+          "USB0_DP/USB0_DM": {
+            "quality": {
+              "coupled": 0.775,
+              "spacing": {
+                "USB0_DP": {
+                  "gap_p5": 0.1041,
+                  "share_mate_3w": 0.862,
+                  "mate_cv": 0.474
+                },
+                "USB0_DM": {
+                  "gap_p5": 0.1041,
+                  "share_mate_3w": 0.775,
+                  "mate_cv": 0.476
+                }
+              }
+            },
+            "legs": [
+              {
+                "A6": {
+                  "mm": 21.29809830094979,
+                  "ps": 149.03786161592473,
+                  "branches_mm": {
+                    "3": 1.8750961030678894,
+                    "4": 1.7350961030678995
+                  }
+                },
+                "B6": {
+                  "mm": 21.798098300949796,
+                  "ps": 151.94384939324246,
+                  "branches_mm": {
+                    "3": 1.8750961030678894,
+                    "4": 1.7350961030678995
+                  }
+                }
+              },
+              {
+                "A7": {
+                  "mm": 21.297859736334182,
+                  "ps": 149.03616842231904,
+                  "branches_mm": {
+                    "1": 1.8750961030679,
+                    "6": 1.7350961030679084
+                  }
+                },
+                "B7": {
+                  "mm": 21.79785973633418,
+                  "ps": 151.9421561996367,
+                  "branches_mm": {
+                    "1": 1.8750961030679,
+                    "6": 1.7350961030679084
+                  }
+                }
+              }
+            ],
+            "orientations": [
+              {
+                "p": "A6",
+                "n": "A7",
+                "skew_mm": 0.0002385646156071175,
+                "skew_ps": 0.0016931936056892027,
+                "longest_branch_mm": 1.8750961030679
+              },
+              {
+                "p": "B6",
+                "n": "B7",
+                "skew_mm": 0.00023856461561777564,
+                "skew_ps": 0.0016931936057460462,
+                "longest_branch_mm": 1.8750961030679
+              }
+            ]
+          },
+          "all_legs": {
+            "p": "USB0_DP",
+            "n": "USB0_DM",
+            "layers_p": [
+              "B.Cu",
+              "F.Cu",
+              "In2.Cu"
+            ],
+            "layers_n": [
+              "B.Cu",
+              "F.Cu",
+              "In2.Cu"
+            ],
+            "skew_mm": 0.0,
+            "coupled": 0.658,
+            "length_p_mm": 23.484333,
+            "length_n_mm": 23.484095,
+            "min_track_gap_mm": 0.100209
+          },
+          "vias": [
+            2,
+            2
+          ]
+        },
+        "evidence": [],
+        "seconds": 0.0
+      },
+      "USB1_DP/USB1_DM": {
+        "id": "usb",
+        "stage": "electrical",
+        "title": "TYPEC2",
+        "status": "PASS",
+        "findings": [],
+        "metrics": {
+          "USB1_DP/USB1_DM": {
+            "quality": {
+              "coupled": 0.537,
+              "spacing": {
+                "USB1_DP": {
+                  "gap_p5": 0.145,
+                  "share_mate_3w": 0.537,
+                  "mate_cv": 0.238
+                },
+                "USB1_DM": {
+                  "gap_p5": 0.1528,
+                  "share_mate_3w": 0.618,
+                  "mate_cv": 0.169
+                }
+              }
+            },
+            "legs": [
+              {
+                "A6": {
+                  "mm": 9.270582551032756,
+                  "ps": 63.07950806947781,
+                  "branches_mm": {
+                    "3": 1.805096103067898,
+                    "4": 1.8050961030679051
+                  }
+                },
+                "B6": {
+                  "mm": 9.770582551032765,
+                  "ps": 65.98549584679559,
+                  "branches_mm": {
+                    "3": 1.8050961030678971,
+                    "4": 1.8050961030679051
+                  }
+                }
+              },
+              {
+                "A7": {
+                  "mm": 9.232985416812022,
+                  "ps": 63.408563809139224,
+                  "branches_mm": {
+                    "1": 1.8050961030678874,
+                    "6": 1.8050961030678954
+                  }
+                },
+                "B7": {
+                  "mm": 9.732985416812015,
+                  "ps": 66.3145515864569,
+                  "branches_mm": {
+                    "1": 1.8050961030678865,
+                    "6": 1.8050961030678954
+                  }
+                }
+              }
+            ],
+            "orientations": [
+              {
+                "p": "A6",
+                "n": "A7",
+                "skew_mm": 0.03759713422073396,
+                "skew_ps": 0.3290557396614133,
+                "longest_branch_mm": 1.8050961030679051
+              },
+              {
+                "p": "B6",
+                "n": "B7",
+                "skew_mm": 0.03759713422074995,
+                "skew_ps": 0.32905573966131385,
+                "longest_branch_mm": 1.8050961030679051
+              }
+            ]
+          },
+          "all_legs": {
+            "p": "USB1_DP",
+            "n": "USB1_DM",
+            "layers_p": [
+              "B.Cu",
+              "F.Cu",
+              "In2.Cu"
+            ],
+            "layers_n": [
+              "B.Cu",
+              "F.Cu",
+              "In2.Cu"
+            ],
+            "skew_mm": 0.038,
+            "coupled": 0.331,
+            "length_p_mm": 11.456817,
+            "length_n_mm": 11.41922,
+            "min_track_gap_mm": 0.145
+          },
+          "vias": [
+            2,
+            2
+          ]
+        },
+        "evidence": [],
+        "seconds": 0.0
+      }
+    }
+  }
+}

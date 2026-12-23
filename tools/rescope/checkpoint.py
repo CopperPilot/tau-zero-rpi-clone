@@ -32,7 +32,9 @@ def evaluate(erc, saved, fresh, stable, splits):
                 not any(saved[k] for k in ("errors", "warnings", "opens", "parity"))))
 
 
-def measure(root: Path, old: Path | None = None):
+def measure(root: Path, old: Path | None = None, *, permutation: dict | None = None):
+    if permutation is not None and old is None:
+        raise ValueError("Pin reassignment requires a baseline")
     hw = root / "hardware"
     pcb = hw / (STEM + ".kicad_pcb")
     project = kicad.Project(root, pcb.with_suffix(".kicad_pro"), pcb.with_suffix(".kicad_sch"), pcb)
@@ -47,8 +49,13 @@ def measure(root: Path, old: Path | None = None):
     changes = {}
     if old is not None:
         for key in modes:
-            delta = rail_islands.compare_boards(old, pcb, refill=key == "refill")
+            if permutation is None:
+                delta = rail_islands.compare_boards(old, pcb, refill=key == "refill")
+            else:
+                delta = rail_islands.compare_permuted_boards(old, pcb, permutation, refill=key == "refill")
             changes[key] = {k: delta[k] for k in ("groups_before", "groups_after", "net_changes", "splits")}
+            if permutation is not None:
+                changes[key]["permutation"] = delta["permutation"]
     if digest(pcb) != stamp:
         raise RuntimeError("Board changed during verification")
     status = evaluate(errors, modes["saved"], modes["refill"], stable["stable"],
@@ -62,7 +69,14 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=ROOT)
     parser.add_argument("--baseline", type=Path, help="Earlier .kicad_pcb next to its project and custom rules")
+    parser.add_argument("--permutation", type=Path,
+                        help="Explicit within-device signal exchange for this baseline only")
     args = parser.parse_args()
-    result = measure(args.root.resolve(), args.baseline)
+    mapping = None
+    if args.permutation:
+        mapping = json.loads(args.permutation.read_text())
+        if not isinstance(mapping, dict) or not mapping or args.baseline is None:
+            parser.error("Expected a nonempty pin exchange and --baseline")
+    result = measure(args.root.resolve(), args.baseline, permutation=mapping)
     print(json.dumps(result, indent=2))
     raise SystemExit(0 if result["kicad_clean"] else 1)

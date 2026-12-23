@@ -730,6 +730,82 @@
           "net": null
         }
       }
+    },
+    "ED11": {
+      "source": "ST USBLC6-2 DS4260 Rev 7 p1 and section 2.3. https://www.st.com/resource/en/datasheet/usblc6-2.pdf",
+      "sha256": "bc30154f310cd631043214ed52571daefe04270587ec55072d49a23bd18b9068",
+      "lcsc": "C15999",
+      "mpn": "USBLC6-2P6",
+      "pins": {
+        "1": {
+          "name": "IO1",
+          "kind": "passive",
+          "net": "USB0_DM"
+        },
+        "2": {
+          "name": "GND",
+          "kind": "passive",
+          "net": "GND"
+        },
+        "3": {
+          "name": "IO2",
+          "kind": "passive",
+          "net": "USB0_DP"
+        },
+        "4": {
+          "name": "IO2",
+          "kind": "passive",
+          "net": "USB0_DP"
+        },
+        "5": {
+          "name": "VBUS",
+          "kind": "passive",
+          "net": "+5V"
+        },
+        "6": {
+          "name": "IO1",
+          "kind": "passive",
+          "net": "USB0_DM"
+        }
+      }
+    },
+    "ED12": {
+      "source": "ST USBLC6-2 DS4260 Rev 7 p1 and section 2.3. https://www.st.com/resource/en/datasheet/usblc6-2.pdf",
+      "sha256": "bc30154f310cd631043214ed52571daefe04270587ec55072d49a23bd18b9068",
+      "lcsc": "C15999",
+      "mpn": "USBLC6-2P6",
+      "pins": {
+        "1": {
+          "name": "IO1",
+          "kind": "passive",
+          "net": "USB1_DM"
+        },
+        "2": {
+          "name": "GND",
+          "kind": "passive",
+          "net": "GND"
+        },
+        "3": {
+          "name": "IO2",
+          "kind": "passive",
+          "net": "USB1_DP"
+        },
+        "4": {
+          "name": "IO2",
+          "kind": "passive",
+          "net": "USB1_DP"
+        },
+        "5": {
+          "name": "VBUS",
+          "kind": "passive",
+          "net": "/Dual USB-C Power and Data, Status LEDs/USB1_VBUS"
+        },
+        "6": {
+          "name": "IO1",
+          "kind": "passive",
+          "net": "USB1_DM"
+        }
+      }
     }
   },
   "land_patterns": {
@@ -2279,6 +2355,81 @@
             0.6
           ],
           "shape": "circle"
+        }
+      }
+    },
+    "ST USBLC6-2P6": {
+      "source": "ST USBLC6-2 DS4260 Rev 7 p15. SOT-666 recommended land pattern rotated a quarter turn to the library axes. https://www.st.com/resource/en/datasheet/usblc6-2.pdf#page=15",
+      "sha256": "bc30154f310cd631043214ed52571daefe04270587ec55072d49a23bd18b9068",
+      "basis": "recommendation",
+      "parts": {
+        "ED11": "C15999",
+        "ED12": "C15999"
+      },
+      "bottom_refs": [
+        "ED11",
+        "ED12"
+      ],
+      "lands": {
+        "1": {
+          "at": [
+            0.805,
+            0.5
+          ],
+          "size": [
+            0.99,
+            0.3
+          ]
+        },
+        "2": {
+          "at": [
+            0.805,
+            0
+          ],
+          "size": [
+            0.99,
+            0.3
+          ]
+        },
+        "3": {
+          "at": [
+            0.805,
+            -0.5
+          ],
+          "size": [
+            0.99,
+            0.3
+          ]
+        },
+        "4": {
+          "at": [
+            -0.805,
+            -0.5
+          ],
+          "size": [
+            0.99,
+            0.3
+          ]
+        },
+        "5": {
+          "at": [
+            -0.805,
+            0
+          ],
+          "size": [
+            0.99,
+            0.3
+          ]
+        },
+        "6": {
+          "at": [
+            -0.805,
+            0.5
+          ],
+          "size": [
+            0.99,
+            0.3
+          ]
         }
       }
     }
