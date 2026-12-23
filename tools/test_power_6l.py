@@ -1,0 +1,37 @@
+"""Power regressions. The standalone gate also checks the two branch switches."""
+import json
+
+import pytest
+
+from rescope import local_power
+
+
+def test_power_contacts_and_efuse():
+    out = local_power.measure()
+    c = out["contacts"]
+    assert c["status"] == "PASS", c["findings"]
+    measured = c["metrics"]["local_power"]
+    assert measured["refill"]["stable"]
+    assert len(measured["refill"]["connections"]) >= 19
+    assert all(row["connected"] for row in measured["refill"]["connections"])
+    assert all(0 < row["mm"] <= row["max_mm"] for row in measured["routes"].values())
+    sw = out["locations"]["metrics"]["protection"]["devices"]
+    assert sw.keys() == {"U4", "U5", "U6"}
+    u6 = sw["U6"]
+    assert 0 < u6["track_mm"] <= u6["max_track_mm"] == 2.1 and u6["vias"] <= 2
+    assert u6["nominal_A"] == pytest.approx(2.507, abs=.001) and u6["max_A"] < 3
+
+
+def test_u7_port_strap_and_controller_lands():
+    db = json.loads((local_power.ROOT / "rea/parts-6l.json").read_text())
+    pins = db["pin_tables"]["U7"]["pins"]
+    assert pins["3"]["name"] == "PORT" and pins["3"]["net"].endswith("/PORT_DFP")
+    assert pins["11"]["net"] == pins["10"]["net"] == "GND"
+    assert pins["12"]["net"] == "+3V3" and pins["9"]["net"].endswith("/HOST_ID")
+    assert {int(k) for k, row in pins.items() if row["net"] is None} == {4, 5, 6, 7, 8}
+    drawing = db["land_patterns"]["TI TUSB320LAI RWB0012A"]
+    for k in pins:
+        side = int(k) in (1, 2, 7, 8)
+        assert drawing["lands"][k]["size"] == ([.70, .20] if side else [.20, .50])
+        assert drawing["separate_paste"][k]["size"] == ([.67, .20] if side else [.20, .50])
+        assert drawing["mask_margin_mm"][k] == .02

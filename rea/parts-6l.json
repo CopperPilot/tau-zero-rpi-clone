@@ -896,6 +896,74 @@
           "net": "GND"
         }
       }
+    },
+    "U7": {
+      "source": "TI TUSB320LAI SLLSEQ8D Pin Functions (GPIO mode), RWB0012A layout and stencil examples, pages 36–37. https://www.ti.com/lit/ds/symlink/tusb320lai.pdf",
+      "sha256": "62f7b3f65338e25ebd6fd46ef04474ba806b06b1cc04bc0b3d7b8191b01ca87d",
+      "lcsc": "C132554",
+      "mpn": "TUSB320LAIRWBR",
+      "pins": {
+        "1": {
+          "name": "CC1",
+          "kind": "bidirectional",
+          "net": "/Dual USB-C Power and Data, Status LEDs/TYPEC2_CC1"
+        },
+        "2": {
+          "name": "CC2",
+          "kind": "bidirectional",
+          "net": "/Dual USB-C Power and Data, Status LEDs/TYPEC2_CC2"
+        },
+        "3": {
+          "name": "PORT",
+          "kind": "input",
+          "net": "/Dual USB-C Power and Data, Status LEDs/PORT_DFP"
+        },
+        "4": {
+          "name": "VBUS_DET",
+          "kind": "input",
+          "net": null
+        },
+        "5": {
+          "name": "ADDR",
+          "kind": "input",
+          "net": null
+        },
+        "6": {
+          "name": "INT_N/OUT3",
+          "kind": "open_collector",
+          "net": null
+        },
+        "7": {
+          "name": "SDA/OUT1",
+          "kind": "open_collector",
+          "net": null
+        },
+        "8": {
+          "name": "SCL/OUT2",
+          "kind": "open_collector",
+          "net": null
+        },
+        "9": {
+          "name": "ID",
+          "kind": "open_collector",
+          "net": "/Dual USB-C Power and Data, Status LEDs/HOST_ID"
+        },
+        "10": {
+          "name": "GND",
+          "kind": "power_in",
+          "net": "GND"
+        },
+        "11": {
+          "name": "EN_N",
+          "kind": "input",
+          "net": "GND"
+        },
+        "12": {
+          "name": "VDD",
+          "kind": "power_in",
+          "net": "+3V3"
+        }
+      }
     }
   },
   "land_patterns": {
@@ -2590,6 +2658,320 @@
             0.3,
             0.6
           ]
+        }
+      }
+    },
+    "TI TUSB320LAI RWB0012A": {
+      "source": "TI TUSB320LAI SLLSEQ8D Pin Functions (GPIO mode), RWB0012A layout and stencil examples, pages 36–37. https://www.ti.com/lit/ds/symlink/tusb320lai.pdf",
+      "sha256": "62f7b3f65338e25ebd6fd46ef04474ba806b06b1cc04bc0b3d7b8191b01ca87d",
+      "parts": {
+        "U7": "C132554"
+      },
+      "basis": "recommendation",
+      "lands": {
+        "1": {
+          "at": [
+            -0.65,
+            -0.2
+          ],
+          "size": [
+            0.7,
+            0.2
+          ],
+          "shape": "roundrect",
+          "corner_ratio": 0.25
+        },
+        "2": {
+          "at": [
+            -0.65,
+            0.2
+          ],
+          "size": [
+            0.7,
+            0.2
+          ],
+          "shape": "roundrect",
+          "corner_ratio": 0.25
+        },
+        "3": {
+          "at": [
+            -0.6,
+            0.75
+          ],
+          "size": [
+            0.2,
+            0.5
+          ],
+          "shape": "roundrect",
+          "corner_ratio": 0.25
+        },
+        "4": {
+          "at": [
+            -0.2,
+            0.75
+          ],
+          "size": [
+            0.2,
+            0.5
+          ],
+          "shape": "roundrect",
+          "corner_ratio": 0.25
+        },
+        "5": {
+          "at": [
+            0.2,
+            0.75
+          ],
+          "size": [
+            0.2,
+            0.5
+          ],
+          "shape": "roundrect",
+          "corner_ratio": 0.25
+        },
+        "6": {
+          "at": [
+            0.6,
+            0.75
+          ],
+          "size": [
+            0.2,
+            0.5
+          ],
+          "shape": "roundrect",
+          "corner_ratio": 0.25
+        },
+        "7": {
+          "at": [
+            0.65,
+            0.2
+          ],
+          "size": [
+            0.7,
+            0.2
+          ],
+          "shape": "roundrect",
+          "corner_ratio": 0.25
+        },
+        "8": {
+          "at": [
+            0.65,
+            -0.2
+          ],
+          "size": [
+            0.7,
+            0.2
+          ],
+          "shape": "roundrect",
+          "corner_ratio": 0.25
+        },
+        "9": {
+          "at": [
+            0.6,
+            -0.75
+          ],
+          "size": [
+            0.2,
+            0.5
+          ],
+          "shape": "roundrect",
+          "corner_ratio": 0.25
+        },
+        "10": {
+          "at": [
+            0.2,
+            -0.75
+          ],
+          "size": [
+            0.2,
+            0.5
+          ],
+          "shape": "roundrect",
+          "corner_ratio": 0.25
+        },
+        "11": {
+          "at": [
+            -0.2,
+            -0.75
+          ],
+          "size": [
+            0.2,
+            0.5
+          ],
+          "shape": "roundrect",
+          "corner_ratio": 0.25
+        },
+        "12": {
+          "at": [
+            -0.6,
+            -0.75
+          ],
+          "size": [
+            0.2,
+            0.5
+          ],
+          "shape": "roundrect",
+          "corner_ratio": 0.25
+        }
+      },
+      "mask_margin_mm": {
+        "1": 0.02,
+        "2": 0.02,
+        "3": 0.02,
+        "4": 0.02,
+        "5": 0.02,
+        "6": 0.02,
+        "7": 0.02,
+        "8": 0.02,
+        "9": 0.02,
+        "10": 0.02,
+        "11": 0.02,
+        "12": 0.02
+      },
+      "separate_paste": {
+        "1": {
+          "at": [
+            -0.65,
+            -0.2
+          ],
+          "size": [
+            0.67,
+            0.2
+          ],
+          "shape": "roundrect",
+          "corner_ratio": 0.25
+        },
+        "2": {
+          "at": [
+            -0.65,
+            0.2
+          ],
+          "size": [
+            0.67,
+            0.2
+          ],
+          "shape": "roundrect",
+          "corner_ratio": 0.25
+        },
+        "3": {
+          "at": [
+            -0.6,
+            0.75
+          ],
+          "size": [
+            0.2,
+            0.5
+          ],
+          "shape": "roundrect",
+          "corner_ratio": 0.25
+        },
+        "4": {
+          "at": [
+            -0.2,
+            0.75
+          ],
+          "size": [
+            0.2,
+            0.5
+          ],
+          "shape": "roundrect",
+          "corner_ratio": 0.25
+        },
+        "5": {
+          "at": [
+            0.2,
+            0.75
+          ],
+          "size": [
+            0.2,
+            0.5
+          ],
+          "shape": "roundrect",
+          "corner_ratio": 0.25
+        },
+        "6": {
+          "at": [
+            0.6,
+            0.75
+          ],
+          "size": [
+            0.2,
+            0.5
+          ],
+          "shape": "roundrect",
+          "corner_ratio": 0.25
+        },
+        "7": {
+          "at": [
+            0.65,
+            0.2
+          ],
+          "size": [
+            0.67,
+            0.2
+          ],
+          "shape": "roundrect",
+          "corner_ratio": 0.25
+        },
+        "8": {
+          "at": [
+            0.65,
+            -0.2
+          ],
+          "size": [
+            0.67,
+            0.2
+          ],
+          "shape": "roundrect",
+          "corner_ratio": 0.25
+        },
+        "9": {
+          "at": [
+            0.6,
+            -0.75
+          ],
+          "size": [
+            0.2,
+            0.5
+          ],
+          "shape": "roundrect",
+          "corner_ratio": 0.25
+        },
+        "10": {
+          "at": [
+            0.2,
+            -0.75
+          ],
+          "size": [
+            0.2,
+            0.5
+          ],
+          "shape": "roundrect",
+          "corner_ratio": 0.25
+        },
+        "11": {
+          "at": [
+            -0.2,
+            -0.75
+          ],
+          "size": [
+            0.2,
+            0.5
+          ],
+          "shape": "roundrect",
+          "corner_ratio": 0.25
+        },
+        "12": {
+          "at": [
+            -0.6,
+            -0.75
+          ],
+          "size": [
+            0.2,
+            0.5
+          ],
+          "shape": "roundrect",
+          "corner_ratio": 0.25
         }
       }
     }

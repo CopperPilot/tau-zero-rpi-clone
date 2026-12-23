@@ -1,0 +1,184 @@
+{
+  "before": {
+    "id": "cc",
+    "stage": "electrical",
+    "title": "Configuration channel shunt paths",
+    "status": "PASS",
+    "findings": [],
+    "metrics": {
+      "board_sha256": "75094f340705c492f6635df4566b626d80db83ec1908f0d802f380d8f2a845ab",
+      "profile": {
+        "basis": "Engineering layout budgets at 5 mm to shunt including barrel and 1 mm planar lead to a ground via. No ESD test or vendor guarantee.",
+        "ground_net": "GND",
+        "planes": [
+          "In1.Cu",
+          "In3.Cu",
+          "In4.Cu"
+        ],
+        "max_contact_mm": 5.0,
+        "max_return_mm": 1.0,
+        "branches": {
+          "/Dual USB-C Power and Data, Status LEDs/TYPEC1_CC1": {
+            "contact": "TYPEC1.A5",
+            "clamp": "ED3.1",
+            "load": "RP1.1",
+            "ground": "ED3.2"
+          },
+          "/Dual USB-C Power and Data, Status LEDs/TYPEC1_CC2": {
+            "contact": "TYPEC1.B5",
+            "clamp": "ED4.1",
+            "load": "RP2.1",
+            "ground": "ED4.2"
+          },
+          "/Dual USB-C Power and Data, Status LEDs/TYPEC2_CC1": {
+            "contact": "TYPEC2.A5",
+            "clamp": "ED13.1",
+            "load": "U7.1",
+            "ground": "ED13.2"
+          },
+          "/Dual USB-C Power and Data, Status LEDs/TYPEC2_CC2": {
+            "contact": "TYPEC2.B5",
+            "clamp": "ED14.1",
+            "load": "U7.2",
+            "ground": "ED14.2"
+          }
+        }
+      },
+      "clamps": {
+        "/Dual USB-C Power and Data, Status LEDs/TYPEC1_CC1": {
+          "contact_mm": 3.033816305603445,
+          "load_mm": 4.508471426749406,
+          "return_mm": 0.0,
+          "return_xy": [
+            129.18,
+            94.69
+          ],
+          "signal_vias": 1
+        },
+        "/Dual USB-C Power and Data, Status LEDs/TYPEC1_CC2": {
+          "contact_mm": 2.0994482030024293,
+          "load_mm": 3.5536730003673758,
+          "return_mm": 0.9489911460669558,
+          "return_xy": [
+            124.2,
+            96.15
+          ],
+          "signal_vias": 1
+        },
+        "/Dual USB-C Power and Data, Status LEDs/TYPEC2_CC1": {
+          "contact_mm": 3.431771310686569,
+          "load_mm": 18.51782802208993,
+          "return_mm": 0.15239750654126338,
+          "return_xy": [
+            141.365,
+            95.13
+          ],
+          "signal_vias": 2
+        },
+        "/Dual USB-C Power and Data, Status LEDs/TYPEC2_CC2": {
+          "contact_mm": 4.789440764008582,
+          "load_mm": 21.791646726839666,
+          "return_mm": 0.7401219330881946,
+          "return_xy": [
+            140.15,
+            95.135
+          ],
+          "signal_vias": 2
+        }
+      }
+    },
+    "evidence": [],
+    "seconds": 0.0
+  },
+  "after": {
+    "id": "cc",
+    "stage": "electrical",
+    "title": "Configuration channel shunt paths",
+    "status": "PASS",
+    "findings": [],
+    "metrics": {
+      "board_sha256": "f8a059fbb8d672b6145427e789627b45346f7814453c383d8af1815f0d21aac9",
+      "profile": {
+        "basis": "Engineering layout budgets at 5 mm to shunt including barrel and 1 mm planar lead to a ground via. No ESD test or vendor guarantee.",
+        "ground_net": "GND",
+        "planes": [
+          "In1.Cu",
+          "In3.Cu",
+          "In4.Cu"
+        ],
+        "max_contact_mm": 5.0,
+        "max_return_mm": 1.0,
+        "branches": {
+          "/Dual USB-C Power and Data, Status LEDs/TYPEC1_CC1": {
+            "contact": "TYPEC1.A5",
+            "clamp": "ED3.1",
+            "load": "RP1.1",
+            "ground": "ED3.2"
+          },
+          "/Dual USB-C Power and Data, Status LEDs/TYPEC1_CC2": {
+            "contact": "TYPEC1.B5",
+            "clamp": "ED4.1",
+            "load": "RP2.1",
+            "ground": "ED4.2"
+          },
+          "/Dual USB-C Power and Data, Status LEDs/TYPEC2_CC1": {
+            "contact": "TYPEC2.A5",
+            "clamp": "ED13.1",
+            "load": "U7.1",
+            "ground": "ED13.2"
+          },
+          "/Dual USB-C Power and Data, Status LEDs/TYPEC2_CC2": {
+            "contact": "TYPEC2.B5",
+            "clamp": "ED14.1",
+            "load": "U7.2",
+            "ground": "ED14.2"
+          }
+        }
+      },
+      "clamps": {
+        "/Dual USB-C Power and Data, Status LEDs/TYPEC1_CC1": {
+          "contact_mm": 3.033816305603445,
+          "load_mm": 4.508471426749406,
+          "return_mm": 0.0,
+          "return_xy": [
+            129.18,
+            94.69
+          ],
+          "signal_vias": 1
+        },
+        "/Dual USB-C Power and Data, Status LEDs/TYPEC1_CC2": {
+          "contact_mm": 2.0994482030024293,
+          "load_mm": 3.5536730003673758,
+          "return_mm": 0.9489911460669558,
+          "return_xy": [
+            124.2,
+            96.15
+          ],
+          "signal_vias": 1
+        },
+        "/Dual USB-C Power and Data, Status LEDs/TYPEC2_CC1": {
+          "contact_mm": 3.431771310686569,
+          "load_mm": 19.13508721963672,
+          "return_mm": 0.15239750654126338,
+          "return_xy": [
+            141.365,
+            95.13
+          ],
+          "signal_vias": 2
+        },
+        "/Dual USB-C Power and Data, Status LEDs/TYPEC2_CC2": {
+          "contact_mm": 4.789440764008582,
+          "load_mm": 22.20017343935022,
+          "return_mm": 0.7401219330881946,
+          "return_xy": [
+            140.15,
+            95.135
+          ],
+          "signal_vias": 2
+        }
+      }
+    },
+    "evidence": [],
+    "seconds": 0.0
+  }
+}

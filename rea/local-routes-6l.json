@@ -1,0 +1,65 @@
+{
+  "U7.12-CU7.1": {
+    "pads": [
+      "U7.12",
+      "CU7.1"
+    ],
+    "net": "+3V3",
+    "basis": "TI TUSB320LAI section 10.1 recommends 100 nF at VDD. Engineering budget includes one board crossing.",
+    "max_mm": 2.25
+  },
+  "U7.10-CU7.2": {
+    "pads": [
+      "U7.10",
+      "CU7.2"
+    ],
+    "net": "GND",
+    "basis": "Engineering return budget for the TUSB320LAI 100 nF bypass with one board crossing.",
+    "max_mm": 2.6
+  },
+  "U6.9-RE2.1": {
+    "pads": [
+      "U6.9",
+      "RE2.1"
+    ],
+    "net": "ILIM",
+    "basis": "Engineering length including one barrel, in addition to the 2.1 mm planar track limit.",
+    "max_mm": 3.0
+  },
+  "U6.8-RE2.2": {
+    "pads": [
+      "U6.8",
+      "RE2.2"
+    ],
+    "net": "GND",
+    "basis": "Engineering return length including one barrel to the eFuse ground.",
+    "max_mm": 3.0
+  },
+  "U2.7-CP11.1": {
+    "pads": [
+      "U2.7",
+      "CP11.1"
+    ],
+    "net": "Net-(U2-RTCLDO)",
+    "basis": "Engineering length including one barrel to the RTC decoupler.",
+    "max_mm": 6.0
+  },
+  "U2.7-RP6.1": {
+    "pads": [
+      "U2.7",
+      "RP6.1"
+    ],
+    "net": "Net-(U2-RTCLDO)",
+    "basis": "Engineering length including one barrel to the RTC load.",
+    "max_mm": 6.0
+  },
+  "U7.3-RP4.2": {
+    "pads": [
+      "U7.3",
+      "RP4.2"
+    ],
+    "net": "/Dual USB-C Power and Data, Status LEDs/PORT_DFP",
+    "basis": "Engineering length to host-only mode pull-up.",
+    "max_mm": 2.0
+  }
+}
