@@ -12,7 +12,7 @@ BOARD = Path(__file__).resolve().parents[2] / "hardware/tau-zero-rpi-clone.kicad
 # Pin pairs are physical contacts. A good pull-up branch does not excuse
 # a missing receiver. The entire board must still reach zero opens.
 CONTACTS = {
-    "L2.2": ["R20.1", "R4.1", "R5.1", "R6.1", "R23.1", "RC1.1", "U61.3", "R38.1", "TF1.4", "CC6.1"],
+    "L2.2": ["R20.1", "R4.1", "R5.1", "R6.1", "R23.1", "RC1.1", "U61.3", "R38.1", "TF1.4", "CC6.1", "Q2.2"],
     "U2.12": ["RS7.1", "RP5.1", "RP7.1", "RH13.1", "R42.2", "RC3.1"],
     "U1.K14": ["U1.K15", "RD5.2", "R49.2", "DP40.6", "CC5.2", "CC6.2", "C3.2", "RH15.2",
                "R19.1", "ED9.3", "ED9.8"],
@@ -24,7 +24,7 @@ CONTACTS = {
 }
 # Branch-length budgets in mm for regression screening on this layout.
 # They include the traversed barrel, and do not imply timing signoff.
-THROUGH = {("U1.D1", "R38.2"): "U61.1"}
+THROUGH = {("U1.D1", "R38.2"): "U61.1", ("U1.F19", "RH13.2"): "Q4.2"}
 ROUTES = [
     # Both ends of RTS and its pull-up leg. Protect displaced SDIO,
     # Wi-Fi enable, PCM and header signals independently.
@@ -62,6 +62,14 @@ ROUTES = [
     ("D1.2", "R4.2", 3.5), ("U1.C4", "R6.2", 3.0),
     ("U61.2", "R23.2", 2.), ("U1.L15", "RD5.1", 2.8),
     ("U1.C18", "RP5.2", 4.5), ("U1.A16", "RS7.2", 4.5),
+    # SCL must reach the level shifter and its pull-up, even if their
+    # short local link is already complete. Keep both hot-plug branches.
+    ("U1.F19", "Q4.2", 18.5), ("U1.F19", "RH13.2", 20.5),
+    ("U1.G18", "RH15.1", 48.), ("U1.G18", "RH3.1", 73.),
+    ("RH15.1", "RH3.1", 25.5),
+    # Both signal paths and the supply contact at the moved USB switch.
+    ("U7.9", "Q2.1", 10.75), ("Q2.1", "RP3.2", 13.75),
+    ("Q2.3", "U4.A1", 14.), ("Q2.3", "R44.1", 14.5), ("R44.1", "U4.A1", 1.5),
     ("Q4.2", "RH13.2", 2.4), ("U1.K3", "RC1.2", 23.0),
     ("U1.K3", "TF1.3", 29.), ("U1.K1", "RS4.2", 11.),
     ("TF1.9", "CC2.1", 6.5),
