@@ -1,0 +1,273 @@
+{
+  "added": {
+    "+3V3_VCC_IO": {
+      "mm": 5.969108,
+      "tracks": 10,
+      "vias": 0,
+      "widths": [
+        0.1,
+        0.105,
+        0.11,
+        0.113
+      ],
+      "layers": [
+        "B.Cu"
+      ]
+    },
+    "AP_RESET_N": {
+      "mm": 5.138039,
+      "tracks": 6,
+      "vias": 1,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "B.Cu"
+      ]
+    },
+    "GND": {
+      "mm": 0.442702,
+      "tracks": 1,
+      "vias": 1,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "F.Cu"
+      ]
+    },
+    "Net-(U1C-FEL)": {
+      "mm": 5.042127,
+      "tracks": 7,
+      "vias": 1,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "B.Cu",
+        "F.Cu"
+      ]
+    },
+    "Net-(U1C-~{RESET})": {
+      "mm": 5.02918,
+      "tracks": 10,
+      "vias": 1,
+      "widths": [
+        0.1,
+        0.103,
+        0.104,
+        0.105
+      ],
+      "layers": [
+        "B.Cu",
+        "F.Cu"
+      ]
+    },
+    "SDC0_CMD": {
+      "mm": 10.0727,
+      "tracks": 7,
+      "vias": 0,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "In2.Cu"
+      ]
+    },
+    "UART0_TX_PH0": {
+      "mm": 3.774359,
+      "tracks": 5,
+      "vias": 1,
+      "widths": [
+        0.1,
+        0.11
+      ],
+      "layers": [
+        "F.Cu",
+        "In2.Cu"
+      ]
+    },
+    "USB0_DM": {
+      "mm": 6.550551,
+      "tracks": 3,
+      "vias": 0,
+      "widths": [
+        0.1,
+        0.104
+      ],
+      "layers": [
+        "In2.Cu"
+      ]
+    },
+    "USB0_DP": {
+      "mm": 6.872372,
+      "tracks": 3,
+      "vias": 0,
+      "widths": [
+        0.1,
+        0.104
+      ],
+      "layers": [
+        "In2.Cu"
+      ]
+    }
+  },
+  "removed": {
+    "+3V3_VCC_IO": {
+      "mm": 5.500886,
+      "tracks": 3,
+      "vias": 0,
+      "widths": [
+        0.09,
+        0.125
+      ],
+      "layers": [
+        "B.Cu"
+      ]
+    },
+    "GND": {
+      "mm": 0.919239,
+      "tracks": 2,
+      "vias": 2,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "F.Cu"
+      ]
+    },
+    "Net-(U1C-FEL)": {
+      "mm": 1.378858,
+      "tracks": 1,
+      "vias": 0,
+      "widths": [
+        0.11
+      ],
+      "layers": [
+        "B.Cu"
+      ]
+    },
+    "Net-(U1C-~{RESET})": {
+      "mm": 8.845266,
+      "tracks": 12,
+      "vias": 1,
+      "widths": [
+        0.1,
+        0.11
+      ],
+      "layers": [
+        "B.Cu",
+        "F.Cu"
+      ]
+    },
+    "SDC0_CMD": {
+      "mm": 10.045919,
+      "tracks": 7,
+      "vias": 0,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "In2.Cu"
+      ]
+    },
+    "UART0_TX_PH0": {
+      "mm": 3.483883,
+      "tracks": 5,
+      "vias": 1,
+      "widths": [
+        0.11
+      ],
+      "layers": [
+        "F.Cu",
+        "In2.Cu"
+      ]
+    },
+    "USB0_DM": {
+      "mm": 6.384866,
+      "tracks": 3,
+      "vias": 0,
+      "widths": [
+        0.1,
+        0.104
+      ],
+      "layers": [
+        "In2.Cu"
+      ]
+    },
+    "USB0_DP": {
+      "mm": 6.706686,
+      "tracks": 3,
+      "vias": 0,
+      "widths": [
+        0.1,
+        0.104
+      ],
+      "layers": [
+        "In2.Cu"
+      ]
+    }
+  },
+  "placements": {
+    "RS1": [
+      {
+        "Designator": "RS1",
+        "Mid X": "136.2810mm",
+        "Mid Y": "-104.3940mm",
+        "Layer": "Bottom",
+        "Rotation": "90.0"
+      },
+      {
+        "Designator": "RS1",
+        "Mid X": "135.5990mm",
+        "Mid Y": "-98.0330mm",
+        "Layer": "Bottom",
+        "Rotation": "90.0"
+      }
+    ],
+    "RS7": [
+      {
+        "Designator": "RS7",
+        "Mid X": "137.6300mm",
+        "Mid Y": "-101.3700mm",
+        "Layer": "Bottom",
+        "Rotation": "180.0"
+      },
+      {
+        "Designator": "RS7",
+        "Mid X": "137.8100mm",
+        "Mid Y": "-99.7890mm",
+        "Layer": "Bottom",
+        "Rotation": "270.0"
+      }
+    ],
+    "RS9": [
+      {
+        "Designator": "RS9",
+        "Mid X": "141.7600mm",
+        "Mid Y": "-111.1250mm",
+        "Layer": "Bottom",
+        "Rotation": "180.0"
+      },
+      {
+        "Designator": "RS9",
+        "Mid X": "138.5980mm",
+        "Mid Y": "-103.1280mm",
+        "Layer": "Bottom",
+        "Rotation": "270.0"
+      }
+    ]
+  },
+  "hashes": {
+    "before": {
+      "tau-zero-rpi-clone-bom.csv": "9be8d3077b3f9c1fc502f6f9a51e40a0e37a9cc051a1c614b9021e392fc196ec",
+      "tau-zero-rpi-clone-cpl.csv": "863b1744320b24b2bdd38b77a81f79e43e4299250cbb92b3b82366ecd34a8990",
+      "tau-zero-rpi-clone-gerbers.zip": "8fd293e50679c386850a634c0362e65c666eb095385d6643c7fb05055c928303"
+    },
+    "after": {
+      "tau-zero-rpi-clone-bom.csv": "9be8d3077b3f9c1fc502f6f9a51e40a0e37a9cc051a1c614b9021e392fc196ec",
+      "tau-zero-rpi-clone-cpl.csv": "973a9e1d79d904b6484b7a052bd41b0761abb0702ccc7f596c22cb84a9bde64d",
+      "tau-zero-rpi-clone-gerbers.zip": "9713083f8f26409a561872e3dbd6a547847803152fa32bbc1e622e7d2097a617"
+    }
+  }
+}

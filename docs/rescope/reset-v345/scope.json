@@ -1,0 +1,674 @@
+{
+  "before_sha256": "3940cfa92bb9f349a3a000b3d7f49b4002505298f1350599a74f5a6bfa59675d",
+  "after_sha256": "42e46bd6e7ac50e81877a6bf73b43f20a1c093ae86b337f1112c5575f2cd6748",
+  "within_scope": true,
+  "violations": [],
+  "scope": {
+    "nets": [
+      "+3V3_VCC_IO",
+      "AP_RESET_N",
+      "GND",
+      "Net-(U1C-FEL)",
+      "Net-(U1C-~{RESET})",
+      "SDC0_CMD",
+      "UART0_TX_PH0",
+      "USB0_DM",
+      "USB0_DP"
+    ],
+    "rip_up": [
+      "+3V3_VCC_IO",
+      "GND",
+      "Net-(U1C-FEL)",
+      "Net-(U1C-~{RESET})",
+      "SDC0_CMD",
+      "UART0_TX_PH0",
+      "USB0_DM",
+      "USB0_DP"
+    ],
+    "layers": [
+      "B.Cu",
+      "F.Cu",
+      "In2.Cu",
+      "In4.Cu"
+    ],
+    "min_width_mm": 0.1,
+    "through_vias_mm": [
+      [
+        0.3,
+        0.15
+      ],
+      [
+        0.35,
+        0.15
+      ],
+      [
+        0.4,
+        0.2
+      ],
+      [
+        0.45,
+        0.25
+      ]
+    ]
+  },
+  "unchanged_targets": [],
+  "changes": {
+    "+3V3_VCC_IO": {
+      "removed": {
+        "vias": 0,
+        "via_sizes_mm": {},
+        "segments": 3,
+        "arcs": 0,
+        "widths_mm": [
+          0.09,
+          0.125
+        ],
+        "planar_mm": 5.500886,
+        "layer_mm": {
+          "B.Cu": 5.500886
+        }
+      },
+      "added": {
+        "vias": 0,
+        "via_sizes_mm": {},
+        "segments": 10,
+        "arcs": 0,
+        "widths_mm": [
+          0.1,
+          0.105,
+          0.11,
+          0.113
+        ],
+        "planar_mm": 5.969108,
+        "layer_mm": {
+          "B.Cu": 5.969108
+        }
+      }
+    },
+    "AP_RESET_N": {
+      "removed": {
+        "vias": 0,
+        "via_sizes_mm": {},
+        "segments": 0,
+        "arcs": 0,
+        "widths_mm": [],
+        "planar_mm": 0,
+        "layer_mm": {}
+      },
+      "added": {
+        "vias": 1,
+        "via_sizes_mm": {
+          "0.3/0.15": 1
+        },
+        "segments": 6,
+        "arcs": 0,
+        "widths_mm": [
+          0.1
+        ],
+        "planar_mm": 5.138039,
+        "layer_mm": {
+          "B.Cu": 5.138039
+        }
+      }
+    },
+    "GND": {
+      "removed": {
+        "vias": 2,
+        "via_sizes_mm": {
+          "0.3/0.15": 2
+        },
+        "segments": 2,
+        "arcs": 0,
+        "widths_mm": [
+          0.1
+        ],
+        "planar_mm": 0.919239,
+        "layer_mm": {
+          "F.Cu": 0.919239
+        }
+      },
+      "added": {
+        "vias": 1,
+        "via_sizes_mm": {
+          "0.3/0.15": 1
+        },
+        "segments": 1,
+        "arcs": 0,
+        "widths_mm": [
+          0.1
+        ],
+        "planar_mm": 0.442702,
+        "layer_mm": {
+          "F.Cu": 0.442702
+        }
+      }
+    },
+    "Net-(U1C-FEL)": {
+      "removed": {
+        "vias": 0,
+        "via_sizes_mm": {},
+        "segments": 1,
+        "arcs": 0,
+        "widths_mm": [
+          0.11
+        ],
+        "planar_mm": 1.378858,
+        "layer_mm": {
+          "B.Cu": 1.378858
+        }
+      },
+      "added": {
+        "vias": 1,
+        "via_sizes_mm": {
+          "0.3/0.15": 1
+        },
+        "segments": 7,
+        "arcs": 0,
+        "widths_mm": [
+          0.1
+        ],
+        "planar_mm": 5.042127,
+        "layer_mm": {
+          "B.Cu": 4.638001,
+          "F.Cu": 0.404126
+        }
+      }
+    },
+    "Net-(U1C-~{RESET})": {
+      "removed": {
+        "vias": 1,
+        "via_sizes_mm": {
+          "0.4/0.2": 1
+        },
+        "segments": 12,
+        "arcs": 0,
+        "widths_mm": [
+          0.1,
+          0.11
+        ],
+        "planar_mm": 8.845266,
+        "layer_mm": {
+          "B.Cu": 7.586829,
+          "F.Cu": 1.258438
+        }
+      },
+      "added": {
+        "vias": 1,
+        "via_sizes_mm": {
+          "0.4/0.2": 1
+        },
+        "segments": 10,
+        "arcs": 0,
+        "widths_mm": [
+          0.1,
+          0.103,
+          0.104,
+          0.105
+        ],
+        "planar_mm": 5.02918,
+        "layer_mm": {
+          "B.Cu": 4.371334,
+          "F.Cu": 0.657846
+        }
+      }
+    },
+    "SDC0_CMD": {
+      "removed": {
+        "vias": 0,
+        "via_sizes_mm": {},
+        "segments": 7,
+        "arcs": 0,
+        "widths_mm": [
+          0.1
+        ],
+        "planar_mm": 10.045919,
+        "layer_mm": {
+          "In2.Cu": 10.045919
+        }
+      },
+      "added": {
+        "vias": 0,
+        "via_sizes_mm": {},
+        "segments": 7,
+        "arcs": 0,
+        "widths_mm": [
+          0.1
+        ],
+        "planar_mm": 10.0727,
+        "layer_mm": {
+          "In2.Cu": 10.0727
+        }
+      }
+    },
+    "UART0_TX_PH0": {
+      "removed": {
+        "vias": 1,
+        "via_sizes_mm": {
+          "0.3/0.15": 1
+        },
+        "segments": 5,
+        "arcs": 0,
+        "widths_mm": [
+          0.11
+        ],
+        "planar_mm": 3.483883,
+        "layer_mm": {
+          "F.Cu": 0.563909,
+          "In2.Cu": 2.919975
+        }
+      },
+      "added": {
+        "vias": 1,
+        "via_sizes_mm": {
+          "0.3/0.15": 1
+        },
+        "segments": 5,
+        "arcs": 0,
+        "widths_mm": [
+          0.1,
+          0.11
+        ],
+        "planar_mm": 3.774359,
+        "layer_mm": {
+          "F.Cu": 0.734512,
+          "In2.Cu": 3.039847
+        }
+      }
+    },
+    "USB0_DM": {
+      "removed": {
+        "vias": 0,
+        "via_sizes_mm": {},
+        "segments": 3,
+        "arcs": 0,
+        "widths_mm": [
+          0.1,
+          0.104
+        ],
+        "planar_mm": 6.384866,
+        "layer_mm": {
+          "In2.Cu": 6.384866
+        }
+      },
+      "added": {
+        "vias": 0,
+        "via_sizes_mm": {},
+        "segments": 3,
+        "arcs": 0,
+        "widths_mm": [
+          0.1,
+          0.104
+        ],
+        "planar_mm": 6.550551,
+        "layer_mm": {
+          "In2.Cu": 6.550551
+        }
+      }
+    },
+    "USB0_DP": {
+      "removed": {
+        "vias": 0,
+        "via_sizes_mm": {},
+        "segments": 3,
+        "arcs": 0,
+        "widths_mm": [
+          0.1,
+          0.104
+        ],
+        "planar_mm": 6.706686,
+        "layer_mm": {
+          "In2.Cu": 6.706686
+        }
+      },
+      "added": {
+        "vias": 0,
+        "via_sizes_mm": {},
+        "segments": 3,
+        "arcs": 0,
+        "widths_mm": [
+          0.1,
+          0.104
+        ],
+        "planar_mm": 6.872372,
+        "layer_mm": {
+          "In2.Cu": 6.872372
+        }
+      }
+    }
+  },
+  "connectivity": {
+    "stable": true,
+    "preserved": true,
+    "unexpected": [],
+    "required_complete": true,
+    "unmet": [],
+    "remaining": {},
+    "completed": [
+      "+3V3_VCC_IO",
+      "AP_RESET_N",
+      "Net-(U1C-FEL)"
+    ],
+    "partial": [],
+    "pad_groups_joined": 3,
+    "baseline_refill": [],
+    "candidate_refill": [],
+    "saved": {
+      "pads": 1064,
+      "groups_before": 357,
+      "net_changes": [
+        {
+          "net": "+3V3_VCC_IO",
+          "before": 2,
+          "after": 1,
+          "pad_state": "complete"
+        },
+        {
+          "net": "AP_RESET_N",
+          "before": 2,
+          "after": 1,
+          "pad_state": "complete"
+        },
+        {
+          "net": "Net-(U1C-FEL)",
+          "before": 2,
+          "after": 1,
+          "pad_state": "complete"
+        }
+      ],
+      "joins": [
+        {
+          "net": "+3V3_VCC_IO",
+          "fragments": [
+            [
+              {
+                "pad": "RS9.1",
+                "uuid": "06de391b-b6ec-45c3-93e6-2afcf71a6552"
+              }
+            ],
+            [
+              {
+                "pad": "U2.12",
+                "uuid": "101af728-edc9-4b60-80bb-3c7c66b643c6"
+              },
+              {
+                "pad": "Q4.1",
+                "uuid": "2ba088b6-0f61-47e9-82bf-e1e82f8b4b6f"
+              },
+              {
+                "pad": "R39.1",
+                "uuid": "47d917e8-6f9e-4ed7-9c2e-2ce139b6bebd"
+              },
+              {
+                "pad": "RH13.1",
+                "uuid": "6281e982-514e-4e9c-8bd9-5d31414705c5"
+              },
+              {
+                "pad": "U1.E18",
+                "uuid": "675792ba-a05f-4d9e-a943-2abd479028f4"
+              },
+              {
+                "pad": "R42.2",
+                "uuid": "6cec2657-e536-4af1-920a-198353619d46"
+              },
+              {
+                "pad": "RH7.2",
+                "uuid": "6f2839e6-9dcc-4a94-a789-8014f05eb707"
+              },
+              {
+                "pad": "RP5.1",
+                "uuid": "6f4b6062-78d5-40c8-a4cf-11769d431066"
+              },
+              {
+                "pad": "RC3.1",
+                "uuid": "815371e8-b6cd-4029-bfb6-3706b1c1e3cb"
+              },
+              {
+                "pad": "RP7.1",
+                "uuid": "843ad127-0e1d-4674-94de-5e64dd285793"
+              },
+              {
+                "pad": "U1.J6",
+                "uuid": "ad30fdf3-8267-43e7-b21b-ce6efc096d7d"
+              },
+              {
+                "pad": "U5.A1",
+                "uuid": "ada491a1-0ee3-4420-9189-f99e427bed7c"
+              },
+              {
+                "pad": "U1.D10",
+                "uuid": "b3a5c042-c7d6-4741-a942-5591baa4e632"
+              },
+              {
+                "pad": "CP3.1",
+                "uuid": "bbb6f9ac-02c6-4bba-b5ff-a5b1c487276f"
+              },
+              {
+                "pad": "U1.M18",
+                "uuid": "c7d4becd-7c60-43e8-a530-aa0f62b4d6e8"
+              },
+              {
+                "pad": "Q5.1",
+                "uuid": "cf800c9c-f3b7-4763-9115-5f9ce870066b"
+              },
+              {
+                "pad": "CS14.1",
+                "uuid": "d3013ead-d683-44c8-b74d-fe0b18d5323e"
+              },
+              {
+                "pad": "RS7.1",
+                "uuid": "e120b0f0-9209-43ee-803c-3903bb180ca3"
+              },
+              {
+                "pad": "U1.F5",
+                "uuid": "edae8c90-2011-479f-b197-4d53de5d40b4"
+              },
+              {
+                "pad": "RH14.1",
+                "uuid": "f838ccf3-d203-4e6f-b3a1-b1c1416916ee"
+              }
+            ]
+          ]
+        },
+        {
+          "net": "AP_RESET_N",
+          "fragments": [
+            [
+              {
+                "pad": "RS1.2",
+                "uuid": "3e54fb80-b76f-4636-bb36-51f82ba2af20"
+              }
+            ],
+            [
+              {
+                "pad": "U2.13",
+                "uuid": "f09319e3-8242-4088-9689-15c0e4630bb5"
+              }
+            ]
+          ]
+        },
+        {
+          "net": "Net-(U1C-FEL)",
+          "fragments": [
+            [
+              {
+                "pad": "U1.B17",
+                "uuid": "7ff61adf-0e3d-46cb-9fd9-742a3e1913d3"
+              }
+            ],
+            [
+              {
+                "pad": "TP1.1",
+                "uuid": "e72baf1e-a24e-4eb0-a445-28ef36e95167"
+              },
+              {
+                "pad": "RS9.2",
+                "uuid": "facec61d-c8bd-4b63-b869-09648c50f5da"
+              }
+            ]
+          ]
+        }
+      ],
+      "groups_after": 354,
+      "splits": []
+    },
+    "refilled": {
+      "pads": 1064,
+      "groups_before": 357,
+      "net_changes": [
+        {
+          "net": "+3V3_VCC_IO",
+          "before": 2,
+          "after": 1,
+          "pad_state": "complete"
+        },
+        {
+          "net": "AP_RESET_N",
+          "before": 2,
+          "after": 1,
+          "pad_state": "complete"
+        },
+        {
+          "net": "Net-(U1C-FEL)",
+          "before": 2,
+          "after": 1,
+          "pad_state": "complete"
+        }
+      ],
+      "joins": [
+        {
+          "net": "+3V3_VCC_IO",
+          "fragments": [
+            [
+              {
+                "pad": "RS9.1",
+                "uuid": "06de391b-b6ec-45c3-93e6-2afcf71a6552"
+              }
+            ],
+            [
+              {
+                "pad": "U2.12",
+                "uuid": "101af728-edc9-4b60-80bb-3c7c66b643c6"
+              },
+              {
+                "pad": "Q4.1",
+                "uuid": "2ba088b6-0f61-47e9-82bf-e1e82f8b4b6f"
+              },
+              {
+                "pad": "R39.1",
+                "uuid": "47d917e8-6f9e-4ed7-9c2e-2ce139b6bebd"
+              },
+              {
+                "pad": "RH13.1",
+                "uuid": "6281e982-514e-4e9c-8bd9-5d31414705c5"
+              },
+              {
+                "pad": "U1.E18",
+                "uuid": "675792ba-a05f-4d9e-a943-2abd479028f4"
+              },
+              {
+                "pad": "R42.2",
+                "uuid": "6cec2657-e536-4af1-920a-198353619d46"
+              },
+              {
+                "pad": "RH7.2",
+                "uuid": "6f2839e6-9dcc-4a94-a789-8014f05eb707"
+              },
+              {
+                "pad": "RP5.1",
+                "uuid": "6f4b6062-78d5-40c8-a4cf-11769d431066"
+              },
+              {
+                "pad": "RC3.1",
+                "uuid": "815371e8-b6cd-4029-bfb6-3706b1c1e3cb"
+              },
+              {
+                "pad": "RP7.1",
+                "uuid": "843ad127-0e1d-4674-94de-5e64dd285793"
+              },
+              {
+                "pad": "U1.J6",
+                "uuid": "ad30fdf3-8267-43e7-b21b-ce6efc096d7d"
+              },
+              {
+                "pad": "U5.A1",
+                "uuid": "ada491a1-0ee3-4420-9189-f99e427bed7c"
+              },
+              {
+                "pad": "U1.D10",
+                "uuid": "b3a5c042-c7d6-4741-a942-5591baa4e632"
+              },
+              {
+                "pad": "CP3.1",
+                "uuid": "bbb6f9ac-02c6-4bba-b5ff-a5b1c487276f"
+              },
+              {
+                "pad": "U1.M18",
+                "uuid": "c7d4becd-7c60-43e8-a530-aa0f62b4d6e8"
+              },
+              {
+                "pad": "Q5.1",
+                "uuid": "cf800c9c-f3b7-4763-9115-5f9ce870066b"
+              },
+              {
+                "pad": "CS14.1",
+                "uuid": "d3013ead-d683-44c8-b74d-fe0b18d5323e"
+              },
+              {
+                "pad": "RS7.1",
+                "uuid": "e120b0f0-9209-43ee-803c-3903bb180ca3"
+              },
+              {
+                "pad": "U1.F5",
+                "uuid": "edae8c90-2011-479f-b197-4d53de5d40b4"
+              },
+              {
+                "pad": "RH14.1",
+                "uuid": "f838ccf3-d203-4e6f-b3a1-b1c1416916ee"
+              }
+            ]
+          ]
+        },
+        {
+          "net": "AP_RESET_N",
+          "fragments": [
+            [
+              {
+                "pad": "RS1.2",
+                "uuid": "3e54fb80-b76f-4636-bb36-51f82ba2af20"
+              }
+            ],
+            [
+              {
+                "pad": "U2.13",
+                "uuid": "f09319e3-8242-4088-9689-15c0e4630bb5"
+              }
+            ]
+          ]
+        },
+        {
+          "net": "Net-(U1C-FEL)",
+          "fragments": [
+            [
+              {
+                "pad": "U1.B17",
+                "uuid": "7ff61adf-0e3d-46cb-9fd9-742a3e1913d3"
+              }
+            ],
+            [
+              {
+                "pad": "TP1.1",
+                "uuid": "e72baf1e-a24e-4eb0-a445-28ef36e95167"
+              },
+              {
+                "pad": "RS9.2",
+                "uuid": "facec61d-c8bd-4b63-b869-09648c50f5da"
+              }
+            ]
+          ]
+        }
+      ],
+      "groups_after": 354,
+      "splits": []
+    }
+  }
+}

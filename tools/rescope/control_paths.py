@@ -20,10 +20,10 @@ CONTACTS = {
     "U1.K3": ["ED10.2"],
     "TF1.9": ["U1.K2", "ED10.4", "RC3.2"],
     "U1.D2": ["U61.2"],
+    "RS9.1": ["RS7.1"],
     "U1.B7": ["RW5.2"],
     "U1.D5": ["DP40.28"],
     "U1.B12": ["DP40.19"],
-    "U1.A16": ["RS1.1", "CS3.1"],
 }
 # Branch-length budgets in mm for regression screening on this layout.
 # They include the traversed barrel, and do not imply timing signoff.
@@ -43,13 +43,20 @@ ROUTES = [
     # New links use the next whole millimetre above measured pin-to-pin
     # length, including via spans and the path up to the front header face.
     # Require the two UART nets on opposite sides of R8 separately.
-    # RS9 to TP1 alone does not prove connection to U1.B17.
     # Measure the full PMIC bus in addition to each pull-up leg.
     ("U1.C18", "U2.6", 12.), ("U1.B18", "U2.5", 10.), ("U1.B18", "RP7.2", 7.),
     ("U1.D16", "R8.2", 26.), ("R8.1", "DP40.8", 52.),
     ("U1.B7", "UW1.15", 16.), ("U1.H5", "DP40.22", 16.),
     ("U1.G17", "RH6.1", 23.), ("U1.E5", "DP40.7", 39.),
+    # A local strap-to-probe connection can pass with the CPU ball open.
+    # Measure both sides of the series reset resistor independently too.
+    ("U1.B17", "RS9.2", 6.), ("U1.B17", "TP1.1", 7.),
     ("RS9.2", "TP1.1", 2.),
+    # Independent I/O feeds. Check both taps and retain the cross-plane
+    # RS9 to RS7 connectivity assertion after a fresh refill.
+    ("RS7.1", "RP7.1", 1.2), ("RS9.1", "U1.E18", 5.5), ("RS9.1", "U2.12", 21.),
+    ("U2.13", "RS1.2", 7.), ("RS1.1", "CS3.1", 1.),
+    ("U1.A16", "RS1.1", 9.), ("U1.A16", "CS3.1", 8.),
     ("U2.14", "CP13.1", 19.), ("U2.14", "CP14.1", 21.5),
 ]
 
