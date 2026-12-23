@@ -1,0 +1,824 @@
+{
+ "label": "Tau6L-89a61ac5-DFM-ONLY",
+ "row_index": 12,
+ "row": {
+  "section": "Routing layer analysis",
+  "check": "Pad spacing",
+  "danger": 2,
+  "warning": 225,
+  "good": 73
+ },
+ "measured": 110,
+ "layers": [
+  {
+   "layer": "gtl",
+   "danger": 2,
+   "warning": 48,
+   "warning_sites": [
+    {
+     "x_mm": 136.05,
+     "y_mm": 105.82,
+     "value": "0.1mm",
+     "first": "rect44.2913x19.685",
+     "second": "r11.811"
+    },
+    {
+     "x_mm": 134.82,
+     "y_mm": 103.07,
+     "value": "0.1mm",
+     "first": "rect44.2913x19.685",
+     "second": "r15.748"
+    },
+    {
+     "x_mm": 137.66,
+     "y_mm": 110.94,
+     "value": "0.1mm",
+     "first": "r10.0787",
+     "second": "r13.7795"
+    },
+    {
+     "x_mm": 131.55,
+     "y_mm": 97.31,
+     "value": "0.11mm",
+     "first": "rect7.87402x26.1811",
+     "second": "r17.7165"
+    },
+    {
+     "x_mm": 165.29,
+     "y_mm": 110.05,
+     "value": "0.11mm",
+     "first": "rect47.2441x27.5591",
+     "second": "r15.748"
+    },
+    {
+     "x_mm": 153.77,
+     "y_mm": 92.03,
+     "value": "0.11mm",
+     "first": "rect26.5748x7.87402",
+     "second": "r15.748"
+    },
+    {
+     "x_mm": 164.86,
+     "y_mm": 98.04,
+     "value": "0.11mm",
+     "first": "rect11.811x9.84252",
+     "second": "r15.748"
+    },
+    {
+     "x_mm": 134.78,
+     "y_mm": 97.44,
+     "value": "0.11mm",
+     "first": "rect78.7402x31.4961",
+     "second": "r17.7165"
+    },
+    {
+     "x_mm": 143.01,
+     "y_mm": 111.21,
+     "value": "0.11mm",
+     "first": "r15.748",
+     "second": "r15.748"
+    },
+    {
+     "x_mm": 130.03,
+     "y_mm": 102.47,
+     "value": "0.11mm",
+     "first": "rect19.685x44.2913",
+     "second": "r17.7165"
+    },
+    {
+     "x_mm": 134.67,
+     "y_mm": 95.44,
+     "value": "0.11mm",
+     "first": "oval41.7323x82.6772",
+     "second": "r17.7165"
+    },
+    {
+     "x_mm": 152.25,
+     "y_mm": 94.05,
+     "value": "0.11mm",
+     "first": "rect26.5748x7.87402",
+     "second": "r15.748"
+    },
+    {
+     "x_mm": 152.25,
+     "y_mm": 93.81,
+     "value": "0.11mm",
+     "first": "rect26.5748x7.87402",
+     "second": "r15.748"
+    },
+    {
+     "x_mm": 128.96,
+     "y_mm": 102.87,
+     "value": "0.12mm",
+     "first": "r15.748",
+     "second": "r13.7795"
+    },
+    {
+     "x_mm": 160.73,
+     "y_mm": 98.34,
+     "value": "0.12mm",
+     "first": "rect11.811x9.84252",
+     "second": "r17.7165"
+    },
+    {
+     "x_mm": 134.81,
+     "y_mm": 93.84,
+     "value": "0.12mm",
+     "first": "i274x.FreePoly2.d16",
+     "second": "r15.748"
+    },
+    {
+     "x_mm": 135.91,
+     "y_mm": 112.36,
+     "value": "0.12mm",
+     "first": "rect44.2913x19.685",
+     "second": "r17.7165"
+    },
+    {
+     "x_mm": 172.04,
+     "y_mm": 94.04,
+     "value": "0.12mm",
+     "first": "i274x.RoundRect.d28",
+     "second": "r17.7165"
+    },
+    {
+     "x_mm": 132.32,
+     "y_mm": 95.45,
+     "value": "0.12mm",
+     "first": "oval41.7323x82.6772",
+     "second": "r17.7165"
+    },
+    {
+     "x_mm": 150.57,
+     "y_mm": 94.16,
+     "value": "0.12mm",
+     "first": "rect13.7795x15.748",
+     "second": "r13.7795"
+    },
+    {
+     "x_mm": 152.25,
+     "y_mm": 92.31,
+     "value": "0.12mm",
+     "first": "rect26.5748x7.87402",
+     "second": "r15.748"
+    },
+    {
+     "x_mm": 143.95,
+     "y_mm": 110.34,
+     "value": "0.12mm",
+     "first": "r10.0787",
+     "second": "r11.811"
+    },
+    {
+     "x_mm": 152.25,
+     "y_mm": 92.55,
+     "value": "0.12mm",
+     "first": "rect26.5748x7.87402",
+     "second": "r15.748"
+    },
+    {
+     "x_mm": 119.44,
+     "y_mm": 106.08,
+     "value": "0.12mm",
+     "first": "rect49.2126x11.811",
+     "second": "r15.748"
+    },
+    {
+     "x_mm": 150.55,
+     "y_mm": 94.17,
+     "value": "0.12mm",
+     "first": "r17.7165",
+     "second": "r13.7795"
+    },
+    {
+     "x_mm": 171.89,
+     "y_mm": 96.29,
+     "value": "0.12mm",
+     "first": "rect70.8661x87.7953",
+     "second": "r15.748"
+    },
+    {
+     "x_mm": 119.44,
+     "y_mm": 105.92,
+     "value": "0.12mm",
+     "first": "rect49.2126x11.811",
+     "second": "r15.748"
+    },
+    {
+     "x_mm": 152.99,
+     "y_mm": 101.19,
+     "value": "0.12mm",
+     "first": "r13.7795",
+     "second": "r13.7795"
+    },
+    {
+     "x_mm": 152.59,
+     "y_mm": 101.19,
+     "value": "0.12mm",
+     "first": "r13.7795",
+     "second": "r13.7795"
+    },
+    {
+     "x_mm": 157.8,
+     "y_mm": 104.4,
+     "value": "0.12mm",
+     "first": "r13.7795",
+     "second": "r13.7795"
+    },
+    {
+     "x_mm": 156.26,
+     "y_mm": 103.26,
+     "value": "0.12mm",
+     "first": "r13.7795",
+     "second": "r13.7795"
+    },
+    {
+     "x_mm": 145.17,
+     "y_mm": 116.06,
+     "value": "0.12mm",
+     "first": "r70.8661",
+     "second": "r15.748"
+    },
+    {
+     "x_mm": 131.29,
+     "y_mm": 98.79,
+     "value": "0.12mm",
+     "first": "rect26.1811x7.87402",
+     "second": "r13.7795"
+    },
+    {
+     "x_mm": 131.29,
+     "y_mm": 98.31,
+     "value": "0.12mm",
+     "first": "rect26.1811x7.87402",
+     "second": "r13.7795"
+    },
+    {
+     "x_mm": 164.45,
+     "y_mm": 98.58,
+     "value": "0.12mm",
+     "first": "rect11.811x9.84252",
+     "second": "r17.7165"
+    },
+    {
+     "x_mm": 131.45,
+     "y_mm": 102.49,
+     "value": "0.13mm",
+     "first": "rect19.685x44.2913",
+     "second": "r11.811"
+    },
+    {
+     "x_mm": 120.12,
+     "y_mm": 110.46,
+     "value": "0.13mm",
+     "first": "rect49.2126x11.811",
+     "second": "r17.7165"
+    },
+    {
+     "x_mm": 141.29,
+     "y_mm": 108.09,
+     "value": "0.13mm",
+     "first": "r10.0787",
+     "second": "r11.811"
+    },
+    {
+     "x_mm": 142.22,
+     "y_mm": 109.65,
+     "value": "0.13mm",
+     "first": "r10.0787",
+     "second": "r13.7795"
+    },
+    {
+     "x_mm": 142.58,
+     "y_mm": 109.65,
+     "value": "0.13mm",
+     "first": "r10.0787",
+     "second": "r13.7795"
+    },
+    {
+     "x_mm": 158.59,
+     "y_mm": 108.58,
+     "value": "0.13mm",
+     "first": "r13.7795",
+     "second": "r15.748"
+    },
+    {
+     "x_mm": 123.44,
+     "y_mm": 104.59,
+     "value": "0.13mm",
+     "first": "rect44.2913x19.685",
+     "second": "r13.7795"
+    },
+    {
+     "x_mm": 140.59,
+     "y_mm": 100.26,
+     "value": "0.13mm",
+     "first": "r11.811",
+     "second": "r11.811"
+    },
+    {
+     "x_mm": 138.3,
+     "y_mm": 109.37,
+     "value": "0.13mm",
+     "first": "r10.0787",
+     "second": "r11.811"
+    },
+    {
+     "x_mm": 151.86,
+     "y_mm": 114.37,
+     "value": "0.13mm",
+     "first": "r70.8661",
+     "second": "r11.811"
+    },
+    {
+     "x_mm": 136.78,
+     "y_mm": 97.22,
+     "value": "0.13mm",
+     "first": "r11.811",
+     "second": "r11.811"
+    },
+    {
+     "x_mm": 137.42,
+     "y_mm": 98.62,
+     "value": "0.13mm",
+     "first": "r10.0787",
+     "second": "r11.811"
+    },
+    {
+     "x_mm": 137.42,
+     "y_mm": 98.97,
+     "value": "0.13mm",
+     "first": "r10.0787",
+     "second": "r11.811"
+    }
+   ]
+  },
+  {
+   "layer": "g1",
+   "danger": 0,
+   "warning": 29,
+   "warning_sites": [
+    {
+     "x_mm": 143.01,
+     "y_mm": 111.21,
+     "value": "0.11mm",
+     "first": "r15.748",
+     "second": "r15.748"
+    },
+    {
+     "x_mm": 128.96,
+     "y_mm": 102.87,
+     "value": "0.12mm",
+     "first": "r15.748",
+     "second": "r13.7795"
+    },
+    {
+     "x_mm": 132.32,
+     "y_mm": 95.45,
+     "value": "0.12mm",
+     "first": "oval41.7323x82.6772",
+     "second": "r17.7165"
+    },
+    {
+     "x_mm": 150.55,
+     "y_mm": 94.17,
+     "value": "0.12mm",
+     "first": "r17.7165",
+     "second": "r13.7795"
+    },
+    {
+     "x_mm": 145.17,
+     "y_mm": 116.06,
+     "value": "0.12mm",
+     "first": "r70.8661",
+     "second": "r15.748"
+    },
+    {
+     "x_mm": 128.89,
+     "y_mm": 99.18,
+     "value": "0.13mm",
+     "first": "r11.811",
+     "second": "r17.7165"
+    },
+    {
+     "x_mm": 140.59,
+     "y_mm": 100.26,
+     "value": "0.13mm",
+     "first": "r11.811",
+     "second": "r11.811"
+    },
+    {
+     "x_mm": 151.86,
+     "y_mm": 114.37,
+     "value": "0.13mm",
+     "first": "r70.8661",
+     "second": "r11.811"
+    },
+    {
+     "x_mm": 136.78,
+     "y_mm": 97.22,
+     "value": "0.13mm",
+     "first": "r11.811",
+     "second": "r11.811"
+    },
+    {
+     "x_mm": 127.69,
+     "y_mm": 102.81,
+     "value": "0.13mm",
+     "first": "r17.7165",
+     "second": "r11.811"
+    },
+    {
+     "x_mm": 122.51,
+     "y_mm": 105.33,
+     "value": "0.13mm",
+     "first": "r17.7165",
+     "second": "r11.811"
+    },
+    {
+     "x_mm": 151.54,
+     "y_mm": 114.18,
+     "value": "0.13mm",
+     "first": "r11.811",
+     "second": "r11.811"
+    },
+    {
+     "x_mm": 153.84,
+     "y_mm": 106.18,
+     "value": "0.13mm",
+     "first": "r13.7795",
+     "second": "r11.811"
+    },
+    {
+     "x_mm": 145.04,
+     "y_mm": 114.32,
+     "value": "0.13mm",
+     "first": "r70.8661",
+     "second": "r11.811"
+    },
+    {
+     "x_mm": 119.14,
+     "y_mm": 109.08,
+     "value": "0.13mm",
+     "first": "r17.7165",
+     "second": "r15.748"
+    },
+    {
+     "x_mm": 169.54,
+     "y_mm": 95.4,
+     "value": "0.13mm",
+     "first": "oval43.3071x78.7402",
+     "second": "r17.7165"
+    },
+    {
+     "x_mm": 160.5,
+     "y_mm": 106.72,
+     "value": "0.14mm",
+     "first": "r11.811",
+     "second": "r15.748"
+    },
+    {
+     "x_mm": 132.72,
+     "y_mm": 100.24,
+     "value": "0.14mm",
+     "first": "r11.811",
+     "second": "r11.811"
+    },
+    {
+     "x_mm": 135.42,
+     "y_mm": 114.83,
+     "value": "0.14mm",
+     "first": "r70.8661",
+     "second": "r11.811"
+    },
+    {
+     "x_mm": 128.88,
+     "y_mm": 97.25,
+     "value": "0.14mm",
+     "first": "r11.811",
+     "second": "r17.7165"
+    },
+    {
+     "x_mm": 130.12,
+     "y_mm": 107.16,
+     "value": "0.14mm",
+     "first": "r11.811",
+     "second": "r11.811"
+    },
+    {
+     "x_mm": 137.05,
+     "y_mm": 108.55,
+     "value": "0.14mm",
+     "first": "r11.811",
+     "second": "r11.811"
+    },
+    {
+     "x_mm": 137.69,
+     "y_mm": 103.2,
+     "value": "0.14mm",
+     "first": "r11.811",
+     "second": "r11.811"
+    },
+    {
+     "x_mm": 131.94,
+     "y_mm": 93.02,
+     "value": "0.15mm",
+     "first": "r15.748",
+     "second": "r17.7165"
+    },
+    {
+     "x_mm": 146.43,
+     "y_mm": 95.21,
+     "value": "0.15mm",
+     "first": "r17.7165",
+     "second": "r17.7165"
+    },
+    {
+     "x_mm": 132.95,
+     "y_mm": 117.91,
+     "value": "0.15mm",
+     "first": "r70.8661",
+     "second": "r11.811"
+    },
+    {
+     "x_mm": 131.32,
+     "y_mm": 100.35,
+     "value": "0.15mm",
+     "first": "r15.748",
+     "second": "r11.811"
+    },
+    {
+     "x_mm": 123.81,
+     "y_mm": 97.41,
+     "value": "0.15mm",
+     "first": "r11.811",
+     "second": "r11.811"
+    },
+    {
+     "x_mm": 171.95,
+     "y_mm": 92.24,
+     "value": "0.15mm",
+     "first": "r17.7165",
+     "second": "r15.748"
+    }
+   ]
+  },
+  {
+   "layer": "g3",
+   "danger": 0,
+   "warning": 29,
+   "warning_sites": [
+    {
+     "x_mm": 143.01,
+     "y_mm": 111.21,
+     "value": "0.11mm",
+     "first": "r15.748",
+     "second": "r15.748"
+    },
+    {
+     "x_mm": 128.96,
+     "y_mm": 102.87,
+     "value": "0.12mm",
+     "first": "r15.748",
+     "second": "r13.7795"
+    },
+    {
+     "x_mm": 132.32,
+     "y_mm": 95.45,
+     "value": "0.12mm",
+     "first": "oval41.7323x82.6772",
+     "second": "r17.7165"
+    },
+    {
+     "x_mm": 150.55,
+     "y_mm": 94.17,
+     "value": "0.12mm",
+     "first": "r17.7165",
+     "second": "r13.7795"
+    },
+    {
+     "x_mm": 145.17,
+     "y_mm": 116.06,
+     "value": "0.12mm",
+     "first": "r70.8661",
+     "second": "r15.748"
+    },
+    {
+     "x_mm": 128.89,
+     "y_mm": 99.18,
+     "value": "0.13mm",
+     "first": "r11.811",
+     "second": "r17.7165"
+    },
+    {
+     "x_mm": 140.59,
+     "y_mm": 100.26,
+     "value": "0.13mm",
+     "first": "r11.811",
+     "second": "r11.811"
+    },
+    {
+     "x_mm": 151.86,
+     "y_mm": 114.37,
+     "value": "0.13mm",
+     "first": "r70.8661",
+     "second": "r11.811"
+    },
+    {
+     "x_mm": 136.78,
+     "y_mm": 97.22,
+     "value": "0.13mm",
+     "first": "r11.811",
+     "second": "r11.811"
+    },
+    {
+     "x_mm": 127.69,
+     "y_mm": 102.81,
+     "value": "0.13mm",
+     "first": "r17.7165",
+     "second": "r11.811"
+    },
+    {
+     "x_mm": 122.51,
+     "y_mm": 105.33,
+     "value": "0.13mm",
+     "first": "r17.7165",
+     "second": "r11.811"
+    },
+    {
+     "x_mm": 151.54,
+     "y_mm": 114.18,
+     "value": "0.13mm",
+     "first": "r11.811",
+     "second": "r11.811"
+    },
+    {
+     "x_mm": 153.84,
+     "y_mm": 106.18,
+     "value": "0.13mm",
+     "first": "r13.7795",
+     "second": "r11.811"
+    },
+    {
+     "x_mm": 145.04,
+     "y_mm": 114.32,
+     "value": "0.13mm",
+     "first": "r70.8661",
+     "second": "r11.811"
+    },
+    {
+     "x_mm": 119.14,
+     "y_mm": 109.08,
+     "value": "0.13mm",
+     "first": "r17.7165",
+     "second": "r15.748"
+    },
+    {
+     "x_mm": 169.54,
+     "y_mm": 95.4,
+     "value": "0.13mm",
+     "first": "oval43.3071x78.7402",
+     "second": "r17.7165"
+    },
+    {
+     "x_mm": 160.5,
+     "y_mm": 106.72,
+     "value": "0.14mm",
+     "first": "r11.811",
+     "second": "r15.748"
+    },
+    {
+     "x_mm": 132.72,
+     "y_mm": 100.24,
+     "value": "0.14mm",
+     "first": "r11.811",
+     "second": "r11.811"
+    },
+    {
+     "x_mm": 135.42,
+     "y_mm": 114.83,
+     "value": "0.14mm",
+     "first": "r70.8661",
+     "second": "r11.811"
+    },
+    {
+     "x_mm": 128.88,
+     "y_mm": 97.25,
+     "value": "0.14mm",
+     "first": "r11.811",
+     "second": "r17.7165"
+    },
+    {
+     "x_mm": 130.12,
+     "y_mm": 107.16,
+     "value": "0.14mm",
+     "first": "r11.811",
+     "second": "r11.811"
+    },
+    {
+     "x_mm": 137.05,
+     "y_mm": 108.55,
+     "value": "0.14mm",
+     "first": "r11.811",
+     "second": "r11.811"
+    },
+    {
+     "x_mm": 137.69,
+     "y_mm": 103.2,
+     "value": "0.14mm",
+     "first": "r11.811",
+     "second": "r11.811"
+    },
+    {
+     "x_mm": 131.94,
+     "y_mm": 93.02,
+     "value": "0.15mm",
+     "first": "r15.748",
+     "second": "r17.7165"
+    },
+    {
+     "x_mm": 146.43,
+     "y_mm": 95.21,
+     "value": "0.15mm",
+     "first": "r17.7165",
+     "second": "r17.7165"
+    },
+    {
+     "x_mm": 132.95,
+     "y_mm": 117.91,
+     "value": "0.15mm",
+     "first": "r70.8661",
+     "second": "r11.811"
+    },
+    {
+     "x_mm": 131.32,
+     "y_mm": 100.35,
+     "value": "0.15mm",
+     "first": "r15.748",
+     "second": "r11.811"
+    },
+    {
+     "x_mm": 123.81,
+     "y_mm": 97.41,
+     "value": "0.15mm",
+     "first": "r11.811",
+     "second": "r11.811"
+    },
+    {
+     "x_mm": 171.95,
+     "y_mm": 92.24,
+     "value": "0.15mm",
+     "first": "r17.7165",
+     "second": "r15.748"
+    }
+   ]
+  },
+  {
+   "layer": "gbl",
+   "danger": 0,
+   "warning": 50,
+   "warning_sites": [
+    {
+     "x_mm": 125.75,
+     "y_mm": 99.27,
+     "value": "0.1mm",
+     "first": "rect7.87402x26.5748",
+     "second": "r15.748"
+    },
+    {
+     "x_mm": 123.99,
+     "y_mm": 97.77,
+     "value": "0.11mm",
+     "first": "rect7.87402x26.5748",
+     "second": "r11.811"
+    },
+    {
+     "x_mm": 146.45,
+     "y_mm": 105.04,
+     "value": "0.11mm",
+     "first": "i274x.RoundRect.d29",
+     "second": "r11.811"
+    },
+    {
+     "x_mm": 143.01,
+     "y_mm": 111.21,
+     "value": "0.11mm",
+     "first": "r15.748",
+     "second": "r15.748"
+    }
+   ]
+  },
+  {
+   "layer": "g2",
+   "danger": 0,
+   "warning": 37,
+   "warning_sites": []
+  },
+  {
+   "layer": "g4",
+   "danger": 0,
+   "warning": 32,
+   "warning_sites": []
+  }
+ ]
+}
