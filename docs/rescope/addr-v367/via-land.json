@@ -1,0 +1,4254 @@
+{
+ "board_sha256": "77021248a0ae763ae0cb9283c4fbbc45ae06784acb8a5ac5e4d39f026eef58ec",
+ "width_mm": 0.1,
+ "gap_mm": 0.1,
+ "via_land_gap_mm": 0.15,
+ "segments": 5147,
+ "counts": {
+  "below_010": 58,
+  "below_015": 271,
+  "below_010_same_net": 58
+ },
+ "findings": [
+  {
+   "layer": "B.Cu",
+   "category": "via_land",
+   "via": "c9a28a5e-3444-4117-b2ca-7c92926345c9",
+   "net": "/Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS",
+   "other": "00298a53-1da6-45b1-ad32-d8280e43f611",
+   "pad": "TYPEC1.4",
+   "other_net": "GND",
+   "same_net": false,
+   "mm": 0.119,
+   "xy_mm": [
+    132.3195,
+    95.45
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "via_land",
+   "via": "68158031-bdca-4fae-8318-2d65b6c3c617",
+   "net": "GND",
+   "other": "00a96cdf-4a66-4794-bbce-0fbcc107c628",
+   "pad": "ED15.9",
+   "other_net": "unconnected-(ED15-NC-Pad9)",
+   "same_net": false,
+   "mm": 0.133503835,
+   "xy_mm": [
+    124.20931,
+    99.4411
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "via_land",
+   "via": "70b53613-e583-4872-8a78-899a20607089",
+   "net": "GND",
+   "other": "03d1b8a0-4f5c-5288-a1a0-524e13db76df",
+   "pad": "RW9.1",
+   "other_net": "/Wi-Fi BT AP6212/WL_LPO_OSC",
+   "same_net": false,
+   "mm": 0.12816002,
+   "xy_mm": [
+    126.097067,
+    112.145028
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "via_land",
+   "via": "a9d90f0d-70af-4676-b23d-6869e0418587",
+   "net": "+3V3",
+   "other": "03f3d3c6-2acb-4703-aecf-ea604bb223e6",
+   "pad": "ED18.2",
+   "other_net": "GND",
+   "same_net": false,
+   "mm": 0.11140007,
+   "xy_mm": [
+    123.135559,
+    104.353483
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "via_land",
+   "via": "04fbae7d-ee73-4a5b-8f0b-8a135a8a269e",
+   "net": "GND",
+   "other": "cb56d7e6-8889-4b95-ac97-d718a45bcde9",
+   "pad": "CD13.2",
+   "other_net": "GND",
+   "same_net": true,
+   "mm": 0.020332637,
+   "xy_mm": [
+    156.095872,
+    110.286878
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "via_land",
+   "via": "06c969fd-8756-4376-aed1-509cba1d53a5",
+   "net": "GND",
+   "other": "f2df8563-b446-4db4-8ff2-b1a7c1ab9043",
+   "pad": "CD11.2",
+   "other_net": "GND",
+   "same_net": true,
+   "mm": 0.025,
+   "xy_mm": [
+    162.6,
+    102.5675
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "via_land",
+   "via": "07541922-960b-4361-a28f-bc5623bc241a",
+   "net": "GND",
+   "other": "1eeada97-db65-4235-9a31-44dd984a847f",
+   "pad": "RD3.2",
+   "other_net": "GND",
+   "same_net": true,
+   "mm": 0.049589,
+   "xy_mm": [
+    159.449,
+    105.068206
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "via_land",
+   "via": "0ae2148b-7ae4-4868-90b2-40874a641c66",
+   "net": "USB3_DP",
+   "other": "96cc063e-abe7-4f8b-932d-910ee984d6a9",
+   "pad": "ED15.2",
+   "other_net": "USB3_DP",
+   "same_net": true,
+   "mm": 0.107751819,
+   "xy_mm": [
+    123.993729,
+    97.77149
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "via_land",
+   "via": "6e66f7fd-7f30-415a-8ceb-cbf0cad69863",
+   "net": "SPI1_CS1_N",
+   "other": "0b13bb20-d920-4415-8023-1eb43633f287",
+   "pad": "CP10.2",
+   "other_net": "GND",
+   "same_net": false,
+   "mm": 0.11933662,
+   "xy_mm": [
+    136.388246,
+    102.147842
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "via_land",
+   "via": "b2af7eb1-e81b-4774-9da2-91f189380855",
+   "net": "/Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/HDMI_5V",
+   "other": "0f9d5a45-5017-486d-bdf2-b3d1c82c8fbc",
+   "pad": "HDMI1.20",
+   "other_net": "GND",
+   "same_net": false,
+   "mm": 0.1349,
+   "xy_mm": [
+    169.53745,
+    95.405
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "via_land",
+   "via": "4fd84344-eae6-4d0f-ac0e-baad5dc8591d",
+   "net": "/Wi-Fi BT AP6212/WL_XTAL_OUT",
+   "other": "0fd1c563-071c-4191-9ade-36faf5cdf419",
+   "pad": "ED15.6",
+   "other_net": "unconnected-(ED15-NC-Pad6)",
+   "same_net": false,
+   "mm": 0.1045,
+   "xy_mm": [
+    125.75225,
+    99.2662
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "via_land",
+   "via": "105e7f98-71b0-4e48-b8e7-939f3e6b8ea0",
+   "net": "GND",
+   "other": "b0aa2232-64f3-4d06-89a3-b50ad6d69acb",
+   "pad": "CP7.1",
+   "other_net": "+0V9_VDD_CPU",
+   "same_net": false,
+   "mm": 0.146042655,
+   "xy_mm": [
+    144.87645,
+    113.365464
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "via_land",
+   "via": "105f0479-630a-43b3-9a99-02c893314623",
+   "net": "GND",
+   "other": "906cd120-2bac-4724-9e5f-b28dc4bf0989",
+   "pad": "CD4.2",
+   "other_net": "GND",
+   "same_net": true,
+   "mm": 0.02457,
+   "xy_mm": [
+    159.681715,
+    108.753
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "via_land",
+   "via": "11f38c7e-de23-4dc6-ab60-4c45a7081ba9",
+   "net": "SDC0_D1",
+   "other": "8a0a8b47-23a6-449e-bd97-a75b18501ba4",
+   "pad": "ED9.2",
+   "other_net": "SDC0_D1",
+   "same_net": true,
+   "mm": 0.065,
+   "xy_mm": [
+    166.7925,
+    108.35
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "via_land",
+   "via": "1212688b-8f57-45ad-bd1e-c3d2856d056a",
+   "net": "GND",
+   "other": "b67e34bb-d0b7-453c-bd48-98fef8c69f95",
+   "pad": "CD1.2",
+   "other_net": "GND",
+   "same_net": true,
+   "mm": 0.0075,
+   "xy_mm": [
+    158.39725,
+    113.1
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "via_land",
+   "via": "ff3bf9d4-58a6-437e-8eeb-a99bdb6d304e",
+   "net": "GND",
+   "other": "126ec8dc-e466-4f42-b78e-4f3ff183507b",
+   "pad": "CC5.2",
+   "other_net": "GND",
+   "same_net": true,
+   "mm": 0.1,
+   "xy_mm": [
+    165.91,
+    106.43
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "via_land",
+   "via": "aad98f15-8664-464b-90db-96bb2b181911",
+   "net": "GND",
+   "other": "12eb16cb-ed60-41e1-96a2-7fad291740d1",
+   "pad": "CD7.2",
+   "other_net": "GND",
+   "same_net": true,
+   "mm": 0.025411,
+   "xy_mm": [
+    160.169,
+    110.875706
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "via_land",
+   "via": "326b010a-05f1-4874-baf1-2aeeb0b9bc69",
+   "net": "EPHY_RXN",
+   "other": "15e4a468-269f-4e85-8547-e690b74bf216",
+   "pad": "ED16.10",
+   "other_net": "unconnected-(ED16-NC-Pad10)",
+   "same_net": false,
+   "mm": 0.135372345,
+   "xy_mm": [
+    121.44692,
+    102.417
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "via_land",
+   "via": "16bcfe04-b865-4d48-9ea3-5c608df86c5b",
+   "net": "BT_PCM_DIN",
+   "other": "1d4c2db7-1249-4a1a-a3bc-625fc3ed6a75",
+   "pad": "U61.2",
+   "other_net": "/Allwinner H616 SoC Core, 24MHz Clock & SPI0 NOR Boot Flash/SPI0_MISO",
+   "same_net": false,
+   "mm": 0.149335782,
+   "xy_mm": [
+    130.3914,
+    107.273585
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "via_land",
+   "via": "2351c687-f29b-4c77-8aca-f17aa7204142",
+   "net": "GND",
+   "other": "16f89c48-47a8-432f-a279-7a352e9e9dc7",
+   "pad": "Q2.3",
+   "other_net": "/Dual USB-C Power and Data, Status LEDs/USB1_VBUS_EN",
+   "same_net": false,
+   "mm": 0.11,
+   "xy_mm": [
+    149.497,
+    93.91
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "via_land",
+   "via": "1b564f3d-2669-40b4-9c49-817f923025da",
+   "net": "Net-(U1B-PG0)",
+   "other": "6e63f5a7-de92-41af-ba7a-37070584bb41",
+   "pad": "R33.1",
+   "other_net": "WL_SDIO_CLK",
+   "same_net": false,
+   "mm": 0.128,
+   "xy_mm": [
+    136.978,
+    107.584
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "via_land",
+   "via": "52a49d89-501b-4941-84a2-baaf226a8652",
+   "net": "/Allwinner H616 SoC Core, 24MHz Clock & SPI0 NOR Boot Flash/SPI0_MISO",
+   "other": "1d4c2db7-1249-4a1a-a3bc-625fc3ed6a75",
+   "pad": "U61.2",
+   "other_net": "/Allwinner H616 SoC Core, 24MHz Clock & SPI0 NOR Boot Flash/SPI0_MISO",
+   "same_net": true,
+   "mm": 0.119268645,
+   "xy_mm": [
+    130.709827,
+    106.073577
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "via_land",
+   "via": "bace1867-1ae6-440e-8a1c-85dccec2bb5a",
+   "net": "BT_WAKE_AP",
+   "other": "1d53ee24-fd46-4ade-afca-c61a19cb83ba",
+   "pad": "XS1.2",
+   "other_net": "GND",
+   "same_net": false,
+   "mm": 0.114999,
+   "xy_mm": [
+    132.882499,
+    103.625
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "via_land",
+   "via": "2072c33f-45b9-4599-83e4-66aff335ccb1",
+   "net": "I2C0_SDA_PI6",
+   "other": "40464cb7-3104-4725-aa6a-e49946bae143",
+   "pad": "DP40.23",
+   "other_net": "SPI1_CLK",
+   "same_net": false,
+   "mm": 0.131058847,
+   "xy_mm": [
+    145.04153,
+    114.320737
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "via_land",
+   "via": "317b8562-9a0d-46fb-90a1-9d9073813375",
+   "net": "+1V35_VCC_DRAM",
+   "other": "2281d646-6bae-4b7c-a006-0a972333b65f",
+   "pad": "CD5.1",
+   "other_net": "+1V35_VCC_DRAM",
+   "same_net": true,
+   "mm": 0.10796672,
+   "xy_mm": [
+    146.455872,
+    105.047093
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "via_land",
+   "via": "f7c7168a-6ecc-4df1-8c2b-420520961026",
+   "net": "+1V35_VCC_DRAM",
+   "other": "2281d646-6bae-4b7c-a006-0a972333b65f",
+   "pad": "CD5.1",
+   "other_net": "+1V35_VCC_DRAM",
+   "same_net": true,
+   "mm": 0.049911,
+   "xy_mm": [
+    146.687,
+    104.605956
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "via_land",
+   "via": "24181998-6f25-4b18-89fd-88f3d21033c1",
+   "net": "/Wi-Fi BT AP6212/WL_LPO",
+   "other": "275211de-0ecd-5c8a-97e0-6ea05365cd28",
+   "pad": "Y3.2",
+   "other_net": "GND",
+   "same_net": false,
+   "mm": 0.1195,
+   "xy_mm": [
+    126.68325,
+    111.6584
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "via_land",
+   "via": "25c5f8e1-adfa-4897-86a2-44160bec668e",
+   "net": "GND",
+   "other": "9379f6e1-5de7-458e-bdd8-6ecc94b0bd48",
+   "pad": "TYPEC2.1",
+   "other_net": "GND",
+   "same_net": true,
+   "mm": 0.11,
+   "xy_mm": [
+    134.675,
+    95.445
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "via_land",
+   "via": "271cc4fb-e396-4620-9e72-317d792682f4",
+   "net": "SDC0_D2",
+   "other": "bb3a8c8b-f4c8-4d51-a6c6-0af6eb4273ab",
+   "pad": "ED9.4",
+   "other_net": "SDC0_D2",
+   "same_net": true,
+   "mm": 0.065,
+   "xy_mm": [
+    166.7925,
+    107.35
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "via_land",
+   "via": "3268a32a-6dc9-4e8f-a20a-c1e55d55b031",
+   "net": "+5V",
+   "other": "28d91545-c09d-4055-a95d-6fd011317491",
+   "pad": "CP6.1",
+   "other_net": "+5V",
+   "same_net": true,
+   "mm": 0.0675,
+   "xy_mm": [
+    132.1,
+    100.76375
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "via_land",
+   "via": "a27d0135-2287-409e-a7f9-54fae9477e95",
+   "net": "GND",
+   "other": "2a0dd853-b52f-4bf9-a93f-a491007856ba",
+   "pad": "RH15.2",
+   "other_net": "GND",
+   "same_net": true,
+   "mm": 0.135,
+   "xy_mm": [
+    167.51,
+    112.0425
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "via_land",
+   "via": "4196e198-3585-4055-8e03-6c1b82152d58",
+   "net": "TV_OUT",
+   "other": "2af0d1f7-9d4b-4772-b5f1-11b734e403a0",
+   "pad": "ED18.1",
+   "other_net": "TV_OUT",
+   "same_net": true,
+   "mm": 0.110097,
+   "xy_mm": [
+    121.969949,
+    103.7044
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "via_land",
+   "via": "5c537f65-6e45-42b9-956b-04dc510c5856",
+   "net": "GND",
+   "other": "2b0b2385-c670-4055-ab48-215303eb20d3",
+   "pad": "CD5.2",
+   "other_net": "GND",
+   "same_net": true,
+   "mm": 0.143655142,
+   "xy_mm": [
+    147.5213,
+    105.090226
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "via_land",
+   "via": "5c9fc69b-d55d-49c8-80e4-eca1d2884427",
+   "net": "+1V8",
+   "other": "2b474c6d-5811-409f-91ae-bb76a809f0bf",
+   "pad": "CP6.2",
+   "other_net": "GND",
+   "same_net": false,
+   "mm": 0.133820019,
+   "xy_mm": [
+    131.339026,
+    100.017859
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "via_land",
+   "via": "2e237bb9-e7d4-4753-8d85-2b6abb6030ee",
+   "net": "/Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS",
+   "other": "da4411c1-22fe-469d-a552-281fbfd7b4b7",
+   "pad": "RP1.1",
+   "other_net": "/Dual USB-C Power and Data, Status LEDs/TYPEC1_CC1",
+   "same_net": false,
+   "mm": 0.115,
+   "xy_mm": [
+    129.5575,
+    95.78
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "via_land",
+   "via": "da80776e-4ff4-4933-95b4-05c44bd67f2f",
+   "net": "+3V3",
+   "other": "3639cd17-c348-4d96-87af-4895d5bc8c3c",
+   "pad": "C12.1",
+   "other_net": "+3V3",
+   "same_net": true,
+   "mm": 0.075,
+   "xy_mm": [
+    139.1544,
+    106.7834
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "via_land",
+   "via": "37c03e9a-c3b4-45f9-ba03-2e5d06cbac6a",
+   "net": "BT_UART_RX",
+   "other": "e72baf1e-a24e-4eb0-a445-28ef36e95167",
+   "pad": "TP1.1",
+   "other_net": "Net-(U1C-FEL)",
+   "same_net": false,
+   "mm": 0.13414922,
+   "xy_mm": [
+    136.711113,
+    103.990465
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "via_land",
+   "via": "7e59e71f-457d-40a3-ad71-45b86b21778a",
+   "net": "GND",
+   "other": "38b3801f-9182-45aa-ae13-5b3b4b859d39",
+   "pad": "CS7.1",
+   "other_net": "+0V9_VDD_SYS",
+   "same_net": false,
+   "mm": 0.14,
+   "xy_mm": [
+    134.526027,
+    109.72774
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "via_land",
+   "via": "db3b1d6b-fa1d-4d26-b5be-b47f8634a332",
+   "net": "GND",
+   "other": "39051bd9-c877-4aa8-9a86-1eaf763bc541",
+   "pad": "CD2.2",
+   "other_net": "GND",
+   "same_net": true,
+   "mm": 0.130585286,
+   "xy_mm": [
+    159.684716,
+    96.92193
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "via_land",
+   "via": "a910dd7f-3a3d-4c1a-adf9-048e2c56ee9d",
+   "net": "USB0_DP",
+   "other": "39670a51-34da-4332-94d5-4aa8f7cc3110",
+   "pad": "ED11.4",
+   "other_net": "USB0_DP",
+   "same_net": true,
+   "mm": 0.133019434,
+   "xy_mm": [
+    127.2164,
+    96.83525
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "via_land",
+   "via": "3b0618a6-cb35-49dc-9a03-0d0946522ca1",
+   "net": "+1V35_VCC_DRAM",
+   "other": "cf2d8b21-2dbe-44d7-8d90-de075d269d11",
+   "pad": "CD12.1",
+   "other_net": "+1V35_VCC_DRAM",
+   "same_net": true,
+   "mm": 0.041625,
+   "xy_mm": [
+    158.236867,
+    99.64091
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "via_land",
+   "via": "3e655b47-2371-4ac6-961f-5f0bc7f397b5",
+   "net": "GND",
+   "other": "3b1fc4e4-662b-4d53-9aba-7c96e080e3bd",
+   "pad": "CS2.2",
+   "other_net": "GND",
+   "same_net": true,
+   "mm": 0.107083325,
+   "xy_mm": [
+    134.130095,
+    102.011413
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "via_land",
+   "via": "3c1b3278-419f-44b6-8f7c-6a73ebfdcb2b",
+   "net": "GND",
+   "other": "96cc063e-abe7-4f8b-932d-910ee984d6a9",
+   "pad": "ED15.2",
+   "other_net": "USB3_DP",
+   "same_net": false,
+   "mm": 0.138352446,
+   "xy_mm": [
+    124.257115,
+    97.785971
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "via_land",
+   "via": "e2e025f2-703e-42f3-94ec-75651c79976d",
+   "net": "+1V35_VCC_DRAM",
+   "other": "3e54fb80-b76f-4636-bb36-51f82ba2af20",
+   "pad": "RS1.2",
+   "other_net": "AP_RESET_N",
+   "same_net": false,
+   "mm": 0.13031676,
+   "xy_mm": [
+    135.83586,
+    97.479269
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "via_land",
+   "via": "3e655b47-2371-4ac6-961f-5f0bc7f397b5",
+   "net": "GND",
+   "other": "ce401309-1165-4fc5-8353-af70cc26352b",
+   "pad": "CP9.1",
+   "other_net": "+5V",
+   "same_net": false,
+   "mm": 0.111700389,
+   "xy_mm": [
+    134.025118,
+    101.591759
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "via_land",
+   "via": "fe213862-59ff-4323-804f-e6e44b5da011",
+   "net": "Net-(DP40-Pin_10)",
+   "other": "40464cb7-3104-4725-aa6a-e49946bae143",
+   "pad": "DP40.23",
+   "other_net": "SPI1_CLK",
+   "same_net": false,
+   "mm": 0.124846929,
+   "xy_mm": [
+    145.165379,
+    116.056824
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "via_land",
+   "via": "fc3bb90e-b42d-4477-a055-0d3a1d1bb34b",
+   "net": "/Wi-Fi BT AP6212/WL_BUCK_OUT",
+   "other": "4182f87a-2ba4-4160-a3fe-bbd4467306a5",
+   "pad": "CW25.2",
+   "other_net": "GND",
+   "same_net": false,
+   "mm": 0.12041035,
+   "xy_mm": [
+    124.303722,
+    113.534167
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "via_land",
+   "via": "4206c4b1-3ac4-43ff-a45e-587c66e5cff8",
+   "net": "GND",
+   "other": "db4658d9-f075-4a09-913d-9752a142720d",
+   "pad": "R46.2",
+   "other_net": "GND",
+   "same_net": true,
+   "mm": 0.025,
+   "xy_mm": [
+    159.7425,
+    93.5
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "via_land",
+   "via": "542a2572-c8ec-4a7c-a5f9-6cc08c91b44a",
+   "net": "/Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/HDMI_5V",
+   "other": "43bd70ba-2fc9-4803-bec7-d7a81a28f098",
+   "pad": "CC8.1",
+   "other_net": "/Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/HDMI_5V",
+   "same_net": true,
+   "mm": 0.1401,
+   "xy_mm": [
+    167.89105,
+    93.321
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "via_land",
+   "via": "455b3b96-eb96-400e-b1dc-84ce40874b75",
+   "net": "/Allwinner H616 SoC Core, 24MHz Clock & SPI0 NOR Boot Flash/SPI0_MOSI",
+   "other": "81a2f78b-6c80-4306-a0b5-3e76a32882ec",
+   "pad": "U61.5",
+   "other_net": "/Allwinner H616 SoC Core, 24MHz Clock & SPI0 NOR Boot Flash/SPI0_MOSI",
+   "same_net": true,
+   "mm": 0.1075,
+   "xy_mm": [
+    133.59625,
+    112.475
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "via_land",
+   "via": "752a7836-4218-4286-a332-4febe23c8f61",
+   "net": "+3V3_VCC_IO",
+   "other": "47d917e8-6f9e-4ed7-9c2e-2ce139b6bebd",
+   "pad": "R39.1",
+   "other_net": "+3V3_VCC_IO",
+   "same_net": true,
+   "mm": 0.054508497,
+   "xy_mm": [
+    158.668185,
+    92.588125
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "via_land",
+   "via": "e8ba7da1-b295-4525-a70a-8644cb488d7a",
+   "net": "GND",
+   "other": "4983d15b-7ff9-43a6-92e0-2a80bc229577",
+   "pad": "U4.C1",
+   "other_net": "GND",
+   "same_net": true,
+   "mm": 0.128832886,
+   "xy_mm": [
+    139.752806,
+    92.144144
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "via_land",
+   "via": "4a81cee8-2b25-4ea6-9e7b-56d7eb275e94",
+   "net": "Net-(D1-A)",
+   "other": "58621e63-f29f-4f0d-8bc6-cb1e5241780e",
+   "pad": "R4.1",
+   "other_net": "+3V3",
+   "same_net": false,
+   "mm": 0.125056358,
+   "xy_mm": [
+    140.500913,
+    111.845531
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "via_land",
+   "via": "4b603f84-8388-4840-b9c9-31c6b0b4ea39",
+   "net": "+0V9_VDD_CPU",
+   "other": "b0aa2232-64f3-4d06-89a3-b50ad6d69acb",
+   "pad": "CP7.1",
+   "other_net": "+0V9_VDD_CPU",
+   "same_net": true,
+   "mm": 0.0325,
+   "xy_mm": [
+    144.48,
+    113.46375
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "via_land",
+   "via": "4cd1af72-62b3-4bec-a356-8b94b5fba323",
+   "net": "GND",
+   "other": "e6907541-a7a8-4bbc-8034-99f729b89d61",
+   "pad": "U61.6",
+   "other_net": "/Allwinner H616 SoC Core, 24MHz Clock & SPI0 NOR Boot Flash/SPI0_CLK",
+   "same_net": false,
+   "mm": 0.118744629,
+   "xy_mm": [
+    132.289813,
+    113.304818
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "via_land",
+   "via": "4e109977-142c-423b-9672-7337edfbd965",
+   "net": "+5V",
+   "other": "b32987c3-f6c8-474a-9331-283e396e506b",
+   "pad": "U5.B1",
+   "other_net": "+5V",
+   "same_net": true,
+   "mm": 0.046057427,
+   "xy_mm": [
+    166.377411,
+    92.989611
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "via_land",
+   "via": "7e59e71f-457d-40a3-ad71-45b86b21778a",
+   "net": "GND",
+   "other": "4f42c558-ebf4-421a-841c-e28bf8c9ee2b",
+   "pad": "CS7.2",
+   "other_net": "GND",
+   "same_net": true,
+   "mm": 0.05,
+   "xy_mm": [
+    134.72,
+    109.7
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "via_land",
+   "via": "4fe5c707-322c-46fc-9413-7e7fea76e13f",
+   "net": "+1V35_VCC_DRAM",
+   "other": "6c74930c-0501-4f4f-ac50-9a8c6e731a9d",
+   "pad": "CP10.1",
+   "other_net": "+1V35_VCC_DRAM",
+   "same_net": true,
+   "mm": 0.138675881,
+   "xy_mm": [
+    135.421638,
+    102.122583
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "via_land",
+   "via": "a05ab8a9-3692-47db-997b-82be2eb01834",
+   "net": "GND",
+   "other": "51877f35-f50a-47ab-8287-2ec9f00f7f35",
+   "pad": "CD12.2",
+   "other_net": "GND",
+   "same_net": true,
+   "mm": 0.058375,
+   "xy_mm": [
+    158.245242,
+    100.20091
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "via_land",
+   "via": "52a49d89-501b-4941-84a2-baaf226a8652",
+   "net": "/Allwinner H616 SoC Core, 24MHz Clock & SPI0 NOR Boot Flash/SPI0_MISO",
+   "other": "89b2b850-7fd1-4e51-b037-0304d75364a2",
+   "pad": "R38.1",
+   "other_net": "+3V3",
+   "same_net": false,
+   "mm": 0.116640885,
+   "xy_mm": [
+    130.479877,
+    105.680225
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "via_land",
+   "via": "d9ce140a-8d8c-4525-a709-4dd0cb1d8e07",
+   "net": "+3V3",
+   "other": "58621e63-f29f-4f0d-8bc6-cb1e5241780e",
+   "pad": "R4.1",
+   "other_net": "+3V3",
+   "same_net": true,
+   "mm": 0.111007663,
+   "xy_mm": [
+    140.090343,
+    112.338961
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "via_land",
+   "via": "5a29337d-1b60-46ac-b846-189c84b4a720",
+   "net": "GND",
+   "other": "e72baf1e-a24e-4eb0-a445-28ef36e95167",
+   "pad": "TP1.1",
+   "other_net": "Net-(U1C-FEL)",
+   "same_net": false,
+   "mm": 0.149834839,
+   "xy_mm": [
+    137.220035,
+    104.421527
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "via_land",
+   "via": "5cee701a-a8c1-4dcd-8631-8d5369e02e05",
+   "net": "DDR_WE_N",
+   "other": "743ac039-9af8-40b8-8650-c42b37af7423",
+   "pad": "RD6.2",
+   "other_net": "GND",
+   "same_net": false,
+   "mm": 0.124557848,
+   "xy_mm": [
+    148.891659,
+    97.77375
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "via_land",
+   "via": "6098ad63-df7b-4f3f-a0f1-92176b363e73",
+   "net": "GND",
+   "other": "73f6c6ad-765c-4978-85b1-942fdc2c5e6c",
+   "pad": "C3.2",
+   "other_net": "GND",
+   "same_net": true,
+   "mm": 0.08,
+   "xy_mm": [
+    166.71,
+    110.835
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "via_land",
+   "via": "632b4eaf-74dd-4472-acc9-cfe25ceba171",
+   "net": "+1V35_VCC_DRAM",
+   "other": "b82f534f-4c87-4b64-bcec-194f4b56456a",
+   "pad": "CD8.1",
+   "other_net": "+1V35_VCC_DRAM",
+   "same_net": true,
+   "mm": 0.118135161,
+   "xy_mm": [
+    157.290983,
+    111.804609
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "via_land",
+   "via": "7fe9bc0f-d340-4939-9787-ff1e0f882467",
+   "net": "LINEOUTR",
+   "other": "633788e4-0aed-4c23-b528-2d0d5a227a46",
+   "pad": "ED17.5",
+   "other_net": "LINEOUTR",
+   "same_net": true,
+   "mm": 0.116145188,
+   "xy_mm": [
+    122.241089,
+    97.567662
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "via_land",
+   "via": "8cc5816e-9f3f-4aef-92d1-5c3205fc2f8e",
+   "net": "Net-(U1A-SZQ)",
+   "other": "69cc9f22-e13d-4e45-bf19-49ef794e73ad",
+   "pad": "RD5.1",
+   "other_net": "Net-(U1A-SZQ)",
+   "same_net": true,
+   "mm": 0.0641,
+   "xy_mm": [
+    143.7044,
+    101.57795
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "via_land",
+   "via": "6b8970bc-8eaf-4056-97f1-f2047d26f154",
+   "net": "EPHY_RXP",
+   "other": "6be15c3c-f47f-4093-9ec7-79573ce02c64",
+   "pad": "ED17.1",
+   "other_net": "PWRON",
+   "same_net": false,
+   "mm": 0.1157,
+   "xy_mm": [
+    122.1429,
+    99.88185
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "via_land",
+   "via": "77654a63-b7b7-4ee3-bde7-f3458e876045",
+   "net": "GND",
+   "other": "a3bcca87-a223-4811-85f8-fb3b1ec20d6d",
+   "pad": "CD14.2",
+   "other_net": "GND",
+   "same_net": true,
+   "mm": 0.00043,
+   "xy_mm": [
+    157.854215,
+    107.071
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "via_land",
+   "via": "7c5f3160-b364-471a-9280-0b7b946a21df",
+   "net": "PWM3_PI13",
+   "other": "bca35574-6c71-4783-bca5-372cd8d7c221",
+   "pad": "CC4.2",
+   "other_net": "GND",
+   "same_net": false,
+   "mm": 0.149802018,
+   "xy_mm": [
+    162.511236,
+    111.865672
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "via_land",
+   "via": "7e867809-734c-4d69-81d7-1b917775bba0",
+   "net": "SDC0_D3",
+   "other": "d7217b43-5d07-4c9f-854f-15d081a0ef4f",
+   "pad": "ED9.5",
+   "other_net": "SDC0_D3",
+   "same_net": true,
+   "mm": 0.065,
+   "xy_mm": [
+    166.7925,
+    106.85
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "via_land",
+   "via": "7fe9bc0f-d340-4939-9787-ff1e0f882467",
+   "net": "LINEOUTR",
+   "other": "9c208de5-1730-4714-9638-79577b179237",
+   "pad": "ED17.6",
+   "other_net": "unconnected-(ED17-NC-Pad6)",
+   "same_net": false,
+   "mm": 0.130556773,
+   "xy_mm": [
+    122.402651,
+    97.563433
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "via_land",
+   "via": "839df8af-ba78-42ef-8246-c1d6bc7010db",
+   "net": "GND",
+   "other": "b4522b89-7b3c-45bf-9600-e23d12355dfc",
+   "pad": "ED12.1",
+   "other_net": "USB1_DM",
+   "same_net": false,
+   "mm": 0.128,
+   "xy_mm": [
+    139.015,
+    96.864
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "via_land",
+   "via": "8423ced9-06cc-4cec-9891-587e9cdec61e",
+   "net": "GND",
+   "other": "c98574aa-c328-4916-b549-aafd451b350a",
+   "pad": "R7.1",
+   "other_net": "STATUS_LED",
+   "same_net": false,
+   "mm": 0.141320963,
+   "xy_mm": [
+    173.569964,
+    110.667264
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "via_land",
+   "via": "8423ced9-06cc-4cec-9891-587e9cdec61e",
+   "net": "GND",
+   "other": "ddfe2715-852b-4dec-8a07-42e747d00529",
+   "pad": "CC6.2",
+   "other_net": "GND",
+   "same_net": true,
+   "mm": 0.1,
+   "xy_mm": [
+    173.09,
+    110.81
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "via_land",
+   "via": "86937637-860e-4263-b1c6-a80e41399029",
+   "net": "+1V35_VCC_DRAM",
+   "other": "b47227d0-1176-43f6-9159-d303cf8c9a8d",
+   "pad": "CD6.1",
+   "other_net": "+1V35_VCC_DRAM",
+   "same_net": true,
+   "mm": 0.025,
+   "xy_mm": [
+    156.47693,
+    111.188411
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "via_land",
+   "via": "8aae05cc-dcbd-40b5-adaa-ba4a67ad5a08",
+   "net": "GND",
+   "other": "ae4ef8d1-5bfa-4525-bad7-b958a54a70ae",
+   "pad": "R40.1",
+   "other_net": "+3V3",
+   "same_net": false,
+   "mm": 0.13,
+   "xy_mm": [
+    161.1,
+    95.955
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "via_land",
+   "via": "a9d90f0d-70af-4676-b23d-6869e0418587",
+   "net": "+3V3",
+   "other": "8cee5a4a-ed80-4a1a-9a1c-29fe6529c6c7",
+   "pad": "CP14.2",
+   "other_net": "GND",
+   "same_net": false,
+   "mm": 0.112116701,
+   "xy_mm": [
+    122.993983,
+    104.679618
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "via_land",
+   "via": "e8ba7da1-b295-4525-a70a-8644cb488d7a",
+   "net": "GND",
+   "other": "92f099e3-0d4b-5714-a465-5f3457119e53",
+   "pad": "CU4.2",
+   "other_net": "GND",
+   "same_net": true,
+   "mm": 0.026192719,
+   "xy_mm": [
+    140.001845,
+    91.813805
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "via_land",
+   "via": "fc3bb90e-b42d-4477-a055-0d3a1d1bb34b",
+   "net": "/Wi-Fi BT AP6212/WL_BUCK_OUT",
+   "other": "9e5a7d1a-a240-43cb-b5d6-7565be962c21",
+   "pad": "CW25.1",
+   "other_net": "+3V3",
+   "same_net": false,
+   "mm": 0.144291182,
+   "xy_mm": [
+    123.778392,
+    113.534081
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "via_land",
+   "via": "cae0eaa2-145b-4c95-b6e3-dc53d0fc782a",
+   "net": "I2C1_SDA_PI8",
+   "other": "9f80e36c-13f9-49ed-9b87-63f2c1c6bf17",
+   "pad": "RC5.1",
+   "other_net": "+3V3",
+   "same_net": false,
+   "mm": 0.115356941,
+   "xy_mm": [
+    155.779691,
+    112.262126
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "via_land",
+   "via": "a9d90f0d-70af-4676-b23d-6869e0418587",
+   "net": "+3V3",
+   "other": "a20d3000-15d2-48c2-bf1c-b8ad19b5002b",
+   "pad": "RW4.1",
+   "other_net": "+3V3",
+   "same_net": true,
+   "mm": 0.006176709,
+   "xy_mm": [
+    123.357273,
+    104.658551
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "via_land",
+   "via": "cc701e3f-dbd0-43c1-96ab-0c3dcead1af4",
+   "net": "+3V3_VCC_IO",
+   "other": "ada491a1-0ee3-4420-9189-f99e427bed7c",
+   "pad": "U5.A1",
+   "other_net": "+3V3_VCC_IO",
+   "same_net": true,
+   "mm": 0.149341649,
+   "xy_mm": [
+    166.555236,
+    93.565707
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "via_land",
+   "via": "afb58738-016f-41b8-8a3e-1f9bd100aa33",
+   "net": "GPIO_PI3",
+   "other": "d98a2ae2-29af-40db-8f37-ac3e6c7b720e",
+   "pad": "DP40.31",
+   "other_net": "GPIO_PI15",
+   "same_net": false,
+   "mm": 0.141007976,
+   "xy_mm": [
+    135.418197,
+    114.828868
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "via_land",
+   "via": "b00f2b2f-de2c-4d11-92e8-426ff84728b7",
+   "net": "GND",
+   "other": "d718d4f0-1d39-4253-959f-6e78edbc7f0f",
+   "pad": "RD5.2",
+   "other_net": "GND",
+   "same_net": true,
+   "mm": 0.0641,
+   "xy_mm": [
+    143.0544,
+    101.57795
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "via_land",
+   "via": "d8de4271-86a9-4a9a-9bce-96200b93a38a",
+   "net": "+1V35_VCC_DRAM",
+   "other": "b20be900-ee6e-4f55-b540-475d3ca47f9b",
+   "pad": "CD2.1",
+   "other_net": "+1V35_VCC_DRAM",
+   "same_net": true,
+   "mm": 0.07,
+   "xy_mm": [
+    159.41943,
+    97.958411
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "via_land",
+   "via": "babd341f-e7ea-4236-bdd7-672822df8bda",
+   "net": "GND",
+   "other": "be836b0d-7276-4282-8d47-223e26ef3bec",
+   "pad": "CD8.2",
+   "other_net": "GND",
+   "same_net": true,
+   "mm": 0.02493,
+   "xy_mm": [
+    156.379465,
+    111.981
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "via_land",
+   "via": "fedd408a-d530-4e18-8bfd-2a8bcb789e6f",
+   "net": "GND",
+   "other": "bca35574-6c71-4783-bca5-372cd8d7c221",
+   "pad": "CC4.2",
+   "other_net": "GND",
+   "same_net": true,
+   "mm": 0.14,
+   "xy_mm": [
+    162.12,
+    112.2
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "via_land",
+   "via": "f4ce4386-d0e8-4b4a-893f-e5c80fe2c8ed",
+   "net": "GND",
+   "other": "bff9176a-0ed4-4a50-a13d-01c3635ba76a",
+   "pad": "CP9.2",
+   "other_net": "GND",
+   "same_net": true,
+   "mm": 0.038026077,
+   "xy_mm": [
+    134.823772,
+    100.712567
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "via_land",
+   "via": "c51ea8d6-28a5-4ea5-8766-0b3f53f113ac",
+   "net": "SPI1_MOSI",
+   "other": "e72baf1e-a24e-4eb0-a445-28ef36e95167",
+   "pad": "TP1.1",
+   "other_net": "Net-(U1C-FEL)",
+   "same_net": false,
+   "mm": 0.131219559,
+   "xy_mm": [
+    137.723366,
+    103.523644
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "via_land",
+   "via": "c6da2c5b-027a-4582-a2ad-7e392ec874b0",
+   "net": "+5V",
+   "other": "ce401309-1165-4fc5-8353-af70cc26352b",
+   "pad": "CP9.1",
+   "other_net": "+5V",
+   "same_net": true,
+   "mm": 0.027176166,
+   "xy_mm": [
+    133.352438,
+    100.683246
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "via_land",
+   "via": "cb2f3c8b-8261-49e5-8f9a-d94e92048f0a",
+   "net": "+3V3",
+   "other": "d48916ee-ed77-4d00-b070-7f35fb1977dd",
+   "pad": "CC6.1",
+   "other_net": "+3V3",
+   "same_net": true,
+   "mm": 0.1,
+   "xy_mm": [
+    172.15,
+    110.81
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "c9a28a5e-3444-4117-b2ca-7c92926345c9",
+   "net": "/Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS",
+   "other": "00298a53-1da6-45b1-ad32-d8280e43f611",
+   "pad": "TYPEC1.4",
+   "other_net": "GND",
+   "same_net": false,
+   "mm": 0.119,
+   "xy_mm": [
+    132.3195,
+    95.45
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "050bc29a-1fa1-4977-ae1e-69b6e3152133",
+   "net": "SDC0_D3",
+   "other": "00dd30a6-4cac-4a95-ad5d-b500ac8adb9b",
+   "pad": "U1.L2",
+   "other_net": "SDC0_D3",
+   "same_net": true,
+   "mm": 0.121498126,
+   "xy_mm": [
+    143.951743,
+    110.34293
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "d25f4ee3-3221-43c8-8f80-f085ddd5b2ad",
+   "net": "GND",
+   "other": "00dd30a6-4cac-4a95-ad5d-b500ac8adb9b",
+   "pad": "U1.L2",
+   "other_net": "SDC0_D3",
+   "same_net": false,
+   "mm": 0.130262744,
+   "xy_mm": [
+    144.183173,
+    110.287798
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "cec4cc4e-839e-4613-8f52-591f8e3063dc",
+   "net": "GND",
+   "other": "01e10bff-6159-48a4-bc02-1ee4675a151f",
+   "pad": "J1.18",
+   "other_net": "PWRON",
+   "same_net": false,
+   "mm": 0.146651719,
+   "xy_mm": [
+    119.470338,
+    107.969054
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "02f7944a-bde0-4ede-8bb2-ba99446f4ec0",
+   "net": "GND",
+   "other": "de96371c-f17c-4dce-84cd-859246ea3015",
+   "pad": "U1.L19",
+   "other_net": "USB3_DM",
+   "same_net": false,
+   "mm": 0.144616603,
+   "xy_mm": [
+    144.171892,
+    99.261722
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "0302cc08-7685-4fb0-86a8-af5eba4cec08",
+   "net": "+3V3",
+   "other": "fa007372-ec0f-46fe-a6d9-d111bb34155d",
+   "pad": "C41.1",
+   "other_net": "+3V3",
+   "same_net": true,
+   "mm": 0.117501,
+   "xy_mm": [
+    172.038,
+    94.041249
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "069234d4-79b7-4272-ac80-ff3438948e91",
+   "net": "WL_REG_ON",
+   "other": "043be452-6c22-4dc5-be20-46503d05f0d6",
+   "pad": "U1.A1",
+   "other_net": "GND",
+   "same_net": false,
+   "mm": 0.104451633,
+   "xy_mm": [
+    137.662379,
+    110.942589
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "05ca0d40-baab-4670-8656-8e73905b91f6",
+   "net": "SDC0_D0",
+   "other": "8353656c-cda0-4f62-b0ce-7e3f793496d9",
+   "pad": "TF1.7",
+   "other_net": "SDC0_D0",
+   "same_net": true,
+   "mm": 0.107,
+   "xy_mm": [
+    165.2935,
+    110.049
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "5fe0a3c8-7826-4611-979f-ce5230b77f81",
+   "net": "GND",
+   "other": "0621e6ec-b2ac-4d12-ba44-8b3f91e9a670",
+   "pad": "U1.A21",
+   "other_net": "GND",
+   "same_net": true,
+   "mm": 0.131675268,
+   "xy_mm": [
+    137.411412,
+    97.974679
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "069234d4-79b7-4272-ac80-ff3438948e91",
+   "net": "WL_REG_ON",
+   "other": "824c34ad-1d61-42db-87c2-d7d81dba6bb1",
+   "pad": "U1.B1",
+   "other_net": "/Allwinner H616 SoC Core, 24MHz Clock & SPI0 NOR Boot Flash/SPI0_CLK",
+   "same_net": false,
+   "mm": 0.141719949,
+   "xy_mm": [
+    138.02318,
+    110.943919
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "125570f5-ac24-47dc-8976-823b137148e7",
+   "net": "DDR_DQ3",
+   "other": "0696cd92-f58b-433a-98de-a0b2c7edff60",
+   "pad": "U1.R6",
+   "other_net": "DDR_DQ3",
+   "same_net": true,
+   "mm": 0.136318313,
+   "xy_mm": [
+    146.499942,
+    107.423562
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "06c0983e-7c6e-4859-985c-88244416c1e9",
+   "net": "DDR_BA0",
+   "other": "aa247f81-b91a-4795-9b38-743452bd2fa8",
+   "pad": "U1.R19",
+   "other_net": "DDR_A3",
+   "same_net": false,
+   "mm": 0.146503612,
+   "xy_mm": [
+    146.473416,
+    99.24804
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "59facdd7-9f9f-4bc0-a7d5-35a1911f10fd",
+   "net": "GND",
+   "other": "07ee25b2-4b23-45b5-901d-dd89f87f2cbf",
+   "pad": "ED20.2",
+   "other_net": "GND",
+   "same_net": true,
+   "mm": 0.05,
+   "xy_mm": [
+    161.96,
+    98.46
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "091e94f6-23b7-4200-a2ea-9bb3a082583c",
+   "net": "GND",
+   "other": "d2bee783-f71b-4b5b-b4f0-007379325d13",
+   "pad": "CP8.2",
+   "other_net": "GND",
+   "same_net": true,
+   "mm": 0.0075,
+   "xy_mm": [
+    136.79875,
+    113.38
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "e38cce0e-b7aa-47f9-b0ed-f31f6b054426",
+   "net": "GND",
+   "other": "09f91c97-dedf-474c-95cb-8d613cc29729",
+   "pad": "U7.11",
+   "other_net": "GND",
+   "same_net": true,
+   "mm": 0.13,
+   "xy_mm": [
+    155.83,
+    91.525
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "a2232751-b28c-4fd0-94d5-4d5a4f2da09b",
+   "net": "/Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS",
+   "other": "0a0bde43-3fb5-47ce-ace8-808cbfc9ca90",
+   "pad": "ED2.1",
+   "other_net": "/Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS",
+   "same_net": true,
+   "mm": 0.025,
+   "xy_mm": [
+    134.1325,
+    96.12
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "5e2a6d76-fba9-49da-8f52-9422bd66d662",
+   "net": "GND",
+   "other": "0ae11185-7187-424b-ba77-5645da0be568",
+   "pad": "HDMI1.9",
+   "other_net": "HTX0_N",
+   "same_net": false,
+   "mm": 0.135555128,
+   "xy_mm": [
+    163.256394,
+    96.282404
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "378ea2c7-f0ed-4ff4-81cc-090af720ab10",
+   "net": "DDR_VREF",
+   "other": "0b03c61c-25f1-43e7-8466-65f143fdbf21",
+   "pad": "UD1.M7",
+   "other_net": "DDR_A15",
+   "same_net": false,
+   "mm": 0.12721264,
+   "xy_mm": [
+    152.98943,
+    101.991037
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "455b3b96-eb96-400e-b1dc-84ce40874b75",
+   "net": "/Allwinner H616 SoC Core, 24MHz Clock & SPI0 NOR Boot Flash/SPI0_MOSI",
+   "other": "0dfbbee9-c48c-4cac-8451-929be3ecf97e",
+   "pad": "UW1.32",
+   "other_net": "unconnected-(UW1-NC-Pad32)",
+   "same_net": false,
+   "mm": 0.132842712,
+   "xy_mm": [
+    133.646967,
+    112.628033
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "a05ab8a9-3692-47db-997b-82be2eb01834",
+   "net": "GND",
+   "other": "0f16d4af-be9f-4e8e-ae97-a57b056ee10d",
+   "pad": "UD1.P1",
+   "other_net": "GND",
+   "same_net": true,
+   "mm": 0.113895678,
+   "xy_mm": [
+    158.219429,
+    100.23091
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "b2af7eb1-e81b-4774-9da2-91f189380855",
+   "net": "/Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/HDMI_5V",
+   "other": "0f9d5a45-5017-486d-bdf2-b3d1c82c8fbc",
+   "pad": "HDMI1.20",
+   "other_net": "GND",
+   "same_net": false,
+   "mm": 0.1349,
+   "xy_mm": [
+    169.53745,
+    95.405
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "0fac9962-b75b-4c8c-9eb1-5c319eed9701",
+   "net": "/Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/HDMI_CEC",
+   "other": "308bdef8-58ec-4084-b380-4695825b2e76",
+   "pad": "ED24.1",
+   "other_net": "HTXC_N",
+   "same_net": false,
+   "mm": 0.1079,
+   "xy_mm": [
+    164.86395,
+    98.0445
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "8f81585e-0154-42e7-9e95-3844a8faac37",
+   "net": "AP_RESET_N",
+   "other": "101af728-edc9-4b60-80bb-3c7c66b643c6",
+   "pad": "U2.12",
+   "other_net": "+3V3_VCC_IO",
+   "same_net": false,
+   "mm": 0.149,
+   "xy_mm": [
+    130.975,
+    98.7245
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "12fdb4bc-4e41-4a2b-988b-3ede7d46195d",
+   "net": "Net-(U1C-REXT)",
+   "other": "8a65e5c7-f123-4fca-a2b5-caac0d310961",
+   "pad": "U1.L18",
+   "other_net": "LRADC",
+   "same_net": false,
+   "mm": 0.137026881,
+   "xy_mm": [
+    143.913219,
+    99.929379
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "15c891b5-5ff0-499c-9fb4-06b09cf039e9",
+   "net": "/Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/HDMI_HPD",
+   "other": "5a7e7a84-6c8e-47b5-ab35-d832e57bea83",
+   "pad": "CP26.2",
+   "other_net": "GND",
+   "same_net": false,
+   "mm": 0.124042374,
+   "xy_mm": [
+    171.886037,
+    96.293995
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "17199aa2-1e3e-45a3-9ed7-a73bbed47edd",
+   "net": "DDR_A15",
+   "other": "c3662109-865c-442c-963a-849582609983",
+   "pad": "U1.T18",
+   "other_net": "DDR_A2",
+   "same_net": false,
+   "mm": 0.149547633,
+   "xy_mm": [
+    147.422813,
+    99.914293
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "455b3b96-eb96-400e-b1dc-84ce40874b75",
+   "net": "/Allwinner H616 SoC Core, 24MHz Clock & SPI0 NOR Boot Flash/SPI0_MOSI",
+   "other": "19984718-52df-4a82-a330-5a9ae0c1df7c",
+   "pad": "UW1.33",
+   "other_net": "GND",
+   "same_net": false,
+   "mm": 0.132842712,
+   "xy_mm": [
+    133.953033,
+    112.628033
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "c4cf7738-7476-4651-aa70-44dc9ce93b7e",
+   "net": "GND",
+   "other": "1a7b46ad-fa73-4cd0-a08b-d8154d462b1c",
+   "pad": "J1.6",
+   "other_net": "USB2_DP",
+   "same_net": false,
+   "mm": 0.146651719,
+   "xy_mm": [
+    119.470338,
+    101.969054
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "1e585671-9986-41a9-945d-a6acce64ecc0",
+   "net": "+0V9_VDD_CPU",
+   "other": "6dbcb620-4a7e-49d8-acb3-040f8bf82a86",
+   "pad": "CP8.1",
+   "other_net": "+0V9_VDD_CPU",
+   "same_net": true,
+   "mm": 0.0325,
+   "xy_mm": [
+    138.31375,
+    113.38
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "1e8ee393-e03c-4ba5-88f0-8ff87dd4d413",
+   "net": "Net-(D2-A)",
+   "other": "2a5a0d8d-4b15-40d9-ad4f-0cd36107f746",
+   "pad": "D2.2",
+   "other_net": "Net-(D2-A)",
+   "same_net": true,
+   "mm": 0.0825,
+   "xy_mm": [
+    174.10625,
+    113.7775
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "9c5a97b2-645c-47e8-8437-d98cb297b6a7",
+   "net": "BT_PCM_CLK",
+   "other": "1f7400e7-42c3-48cc-a5b1-82df3f38e589",
+   "pad": "U1.B4",
+   "other_net": "BT_UART_TX",
+   "same_net": false,
+   "mm": 0.132615213,
+   "xy_mm": [
+    138.295636,
+    109.026639
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "2072c33f-45b9-4599-83e4-66aff335ccb1",
+   "net": "I2C0_SDA_PI6",
+   "other": "40464cb7-3104-4725-aa6a-e49946bae143",
+   "pad": "DP40.23",
+   "other_net": "SPI1_CLK",
+   "same_net": false,
+   "mm": 0.131058847,
+   "xy_mm": [
+    145.04153,
+    114.320737
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "998fd5f5-50d9-4c98-85c9-327b890d576d",
+   "net": "GND",
+   "other": "2134b5f0-67b9-48c9-9401-1bacbfc0b439",
+   "pad": "HDMI1.12",
+   "other_net": "HTXC_N",
+   "same_net": false,
+   "mm": 0.135555128,
+   "xy_mm": [
+    164.456394,
+    96.282404
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "f40b6ea6-0210-46b6-839b-86ead13081dd",
+   "net": "GND",
+   "other": "2198a459-aebb-4079-a008-9895ac837834",
+   "pad": "ED7.8",
+   "other_net": "GND",
+   "same_net": true,
+   "mm": 0.146021489,
+   "xy_mm": [
+    153.920881,
+    92.954418
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "22753bc3-9f85-4c80-ad2e-32081a762621",
+   "net": "/Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/HDMI_SCL",
+   "other": "b475b71d-e9bb-4c9d-80df-00299836353a",
+   "pad": "ED7.9",
+   "other_net": "unconnected-(ED7-NC-Pad9)",
+   "same_net": false,
+   "mm": 0.110355194,
+   "xy_mm": [
+    152.254194,
+    93.806668
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "22753bc3-9f85-4c80-ad2e-32081a762621",
+   "net": "/Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/HDMI_SCL",
+   "other": "de648371-7941-4d37-bfd3-0096df8d8e59",
+   "pad": "ED7.10",
+   "other_net": "unconnected-(ED7-NC-Pad10)",
+   "same_net": false,
+   "mm": 0.110355194,
+   "xy_mm": [
+    152.254194,
+    94.053332
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "480bef70-ce65-408b-961e-125e4d2fdc67",
+   "net": "PMU_SDA",
+   "other": "252fcdfc-947a-43c7-9ec0-dc20995f9ec6",
+   "pad": "U1.A20",
+   "other_net": "EPHY_TXN",
+   "same_net": false,
+   "mm": 0.147036884,
+   "xy_mm": [
+    137.681419,
+    98.603232
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "5fe0a3c8-7826-4611-979f-ce5230b77f81",
+   "net": "GND",
+   "other": "252fcdfc-947a-43c7-9ec0-dc20995f9ec6",
+   "pad": "U1.A20",
+   "other_net": "EPHY_TXN",
+   "same_net": false,
+   "mm": 0.131691134,
+   "xy_mm": [
+    137.411412,
+    98.317131
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "9b0a6a9a-c69d-472b-9b65-789503813df1",
+   "net": "+3V3_VCC_IO",
+   "other": "252fcdfc-947a-43c7-9ec0-dc20995f9ec6",
+   "pad": "U1.A20",
+   "other_net": "EPHY_TXN",
+   "same_net": false,
+   "mm": 0.126862254,
+   "xy_mm": [
+    137.415275,
+    98.62458
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "54d819e9-f1ac-40b3-9e77-ffc971eefd62",
+   "net": "DDR_DQ5",
+   "other": "25421fa0-36e7-4b28-93e7-24e857d9df04",
+   "pad": "U1.P5",
+   "other_net": "DDR_DQ5",
+   "same_net": true,
+   "mm": 0.135368142,
+   "xy_mm": [
+    145.837747,
+    108.085935
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "25c5f8e1-adfa-4897-86a2-44160bec668e",
+   "net": "GND",
+   "other": "9379f6e1-5de7-458e-bdd8-6ecc94b0bd48",
+   "pad": "TYPEC2.1",
+   "other_net": "GND",
+   "same_net": true,
+   "mm": 0.11,
+   "xy_mm": [
+    134.675,
+    95.445
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "bf3bc0bb-79b3-4551-ae11-b5c9d2cdfa17",
+   "net": "/Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/HDMI_CEC",
+   "other": "2768a155-e3bd-4fb3-9986-bca5d73367bd",
+   "pad": "ED7.7",
+   "other_net": "unconnected-(ED7-NC-Pad7)",
+   "same_net": false,
+   "mm": 0.122946327,
+   "xy_mm": [
+    152.24823,
+    92.551124
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "2921e2bc-3a45-4e46-9ca6-14d3ac4522d1",
+   "net": "GND",
+   "other": "5a1e3ef8-4900-462a-a71c-0a7e3e31c15a",
+   "pad": "UW1.6",
+   "other_net": "AP_WAKE_BT",
+   "same_net": false,
+   "mm": 0.10943983,
+   "xy_mm": [
+    130.028633,
+    102.471631
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "2921e2bc-3a45-4e46-9ca6-14d3ac4522d1",
+   "net": "GND",
+   "other": "c3dfb5c4-2415-4cb3-9d58-e769a98fa8bc",
+   "pad": "UW1.5",
+   "other_net": "unconnected-(UW1-NC-Pad5)",
+   "same_net": false,
+   "mm": 0.138111553,
+   "xy_mm": [
+    130.35721,
+    102.479201
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "2b5ad85e-784f-449c-bdf1-02afb42bf53f",
+   "net": "+3V3_VCC_IO",
+   "other": "f838ccf3-d203-4e6f-b3a1-b1c1416916ee",
+   "pad": "RH14.1",
+   "other_net": "+3V3_VCC_IO",
+   "same_net": true,
+   "mm": 0.0255,
+   "xy_mm": [
+    173.018,
+    91.72975
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "2c7f0531-7883-4122-afee-f33f76352678",
+   "net": "GND",
+   "other": "99f683fd-d851-4b59-b2a2-62761f0c04d3",
+   "pad": "U2.8",
+   "other_net": "Net-(U2-VREF)",
+   "same_net": false,
+   "mm": 0.14554858,
+   "xy_mm": [
+    132.341081,
+    97.164784
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "2c7f0531-7883-4122-afee-f33f76352678",
+   "net": "GND",
+   "other": "cb7dd055-f2a3-4af4-a5e5-601d46b91a12",
+   "pad": "U2.10",
+   "other_net": "unconnected-(U2-NC-Pad10)",
+   "same_net": false,
+   "mm": 0.14554858,
+   "xy_mm": [
+    131.858919,
+    97.164784
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "6ed9cdd3-20f9-4181-babe-20c9389a0bec",
+   "net": "GND",
+   "other": "2cf621c0-7f8a-4f0d-b16a-35065ef5f197",
+   "pad": "UW1.34",
+   "other_net": "BT_REG_ON",
+   "same_net": false,
+   "mm": 0.117,
+   "xy_mm": [
+    135.908,
+    112.3585
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "f4ce4386-d0e8-4b4a-893f-e5c80fe2c8ed",
+   "net": "GND",
+   "other": "2d70728a-417d-4a23-a14e-d942d2704abc",
+   "pad": "LP3.1",
+   "other_net": "Net-(U2-LX3)",
+   "same_net": false,
+   "mm": 0.128,
+   "xy_mm": [
+    134.727,
+    100.36
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "c9c90c5d-8f8a-4d53-8ffe-dc44128f75f9",
+   "net": "WL_SDIO_D0",
+   "other": "30d800fb-e6e0-488f-974a-0fd3c0d718a3",
+   "pad": "UW1.18",
+   "other_net": "WL_SDIO_D0",
+   "same_net": true,
+   "mm": 0.144135511,
+   "xy_mm": [
+    124.692055,
+    108.173593
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "317b8562-9a0d-46fb-90a1-9d9073813375",
+   "net": "+1V35_VCC_DRAM",
+   "other": "aadb01c0-7f71-4646-9800-d5ffe5781ee8",
+   "pad": "U1.P10",
+   "other_net": "unconnected-(U1A-SDQ28-PadP10)",
+   "same_net": false,
+   "mm": 0.13466889,
+   "xy_mm": [
+    146.141584,
+    105.079822
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "93860c83-8b6b-440a-b0d0-da96382dfaab",
+   "net": "GND",
+   "other": "32039303-b977-4127-bbdc-496ac2006cb6",
+   "pad": "J1.11",
+   "other_net": "EPHY_TXN",
+   "same_net": false,
+   "mm": 0.146651719,
+   "xy_mm": [
+    119.470338,
+    104.030946
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "32391361-f70c-4e96-81d9-b90ce68c836b",
+   "net": "DDR_ODT",
+   "other": "be7aa659-345e-4b76-aed0-765b56055214",
+   "pad": "U1.P20",
+   "other_net": "DDR_BA0",
+   "same_net": false,
+   "mm": 0.149769986,
+   "xy_mm": [
+    145.831557,
+    98.60982
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "32391361-f70c-4e96-81d9-b90ce68c836b",
+   "net": "DDR_ODT",
+   "other": "ed44692f-d042-40ab-a5c0-d7d50c664b91",
+   "pad": "U1.N20",
+   "other_net": "DDR_ODT",
+   "same_net": true,
+   "mm": 0.14253267,
+   "xy_mm": [
+    145.472551,
+    98.609559
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "7d4a8f0c-548d-4eb9-b9c5-a815ab8c6895",
+   "net": "DDR_CAS_N",
+   "other": "359ff2c4-0134-4ece-b756-13d6f73508a0",
+   "pad": "U1.N15",
+   "other_net": "GND",
+   "same_net": false,
+   "mm": 0.146501008,
+   "xy_mm": [
+    145.469384,
+    101.576291
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "378ea2c7-f0ed-4ff4-81cc-090af720ab10",
+   "net": "DDR_VREF",
+   "other": "9c843440-aa93-4dec-a953-43132aeebdca",
+   "pad": "UD1.M8",
+   "other_net": "DDR_VREF",
+   "same_net": true,
+   "mm": 0.127210963,
+   "xy_mm": [
+    152.589429,
+    101.991037
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "c8702230-68f2-477e-9686-ae649a0e3501",
+   "net": "WL_SDIO_D1",
+   "other": "382cdeb6-9690-491d-9ef5-eac0df7db91c",
+   "pad": "UW1.19",
+   "other_net": "WL_SDIO_D1",
+   "same_net": true,
+   "mm": 0.127727021,
+   "xy_mm": [
+    124.687747,
+    109.611887
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "ae0bee0a-ef12-42a7-ae68-3f5aac25612c",
+   "net": "GND",
+   "other": "3884d416-ce8f-4f3c-8682-be3d707ac868",
+   "pad": "UD1.T1",
+   "other_net": "GND",
+   "same_net": true,
+   "mm": 0.03856759,
+   "xy_mm": [
+    158.176234,
+    98.60752
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "39eecf4a-2d4e-4d4d-8cc1-09c5d173bbd3",
+   "net": "GND",
+   "other": "9333b04e-58cb-49ce-ad2a-ac4cf1cc7647",
+   "pad": "C43.2",
+   "other_net": "GND",
+   "same_net": true,
+   "mm": 0.027624329,
+   "xy_mm": [
+    141.7125,
+    112.915
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "3a6052e2-955e-4c9c-98b9-53a3bc71d97e",
+   "net": "+1V35_VCC_DRAM",
+   "other": "ce6bb5b1-4859-4afd-b15b-2550ed9c995e",
+   "pad": "UD1.A3",
+   "other_net": "DDR_DQ15",
+   "same_net": false,
+   "mm": 0.139519061,
+   "xy_mm": [
+    156.59229,
+    110.523961
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "3b0618a6-cb35-49dc-9a03-0d0946522ca1",
+   "net": "+1V35_VCC_DRAM",
+   "other": "de8bbd66-445f-43a1-a9d9-76b4948722e5",
+   "pad": "UD1.R1",
+   "other_net": "+1V35_VCC_DRAM",
+   "same_net": true,
+   "mm": 0.12840288,
+   "xy_mm": [
+    158.211054,
+    99.550911
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "3c304d9c-501c-4734-af4f-922452d671df",
+   "net": "TV_OUT",
+   "other": "5aebd009-49d3-4e01-92c0-e8ba441bc437",
+   "pad": "U1.J21",
+   "other_net": "TV_OUT",
+   "same_net": true,
+   "mm": 0.110377076,
+   "xy_mm": [
+    142.578762,
+    97.716712
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "fe213862-59ff-4323-804f-e6e44b5da011",
+   "net": "Net-(DP40-Pin_10)",
+   "other": "40464cb7-3104-4725-aa6a-e49946bae143",
+   "pad": "DP40.23",
+   "other_net": "SPI1_CLK",
+   "same_net": false,
+   "mm": 0.124846929,
+   "xy_mm": [
+    145.165379,
+    116.056824
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "4ffd075a-e398-4b69-924b-dae882ae598f",
+   "net": "I2C2_SDA_PI10",
+   "other": "42a1bd7d-b557-4fb7-aea7-83ea3f25b870",
+   "pad": "U1.H3",
+   "other_net": "FPC_GPIO_PC16",
+   "same_net": false,
+   "mm": 0.141195737,
+   "xy_mm": [
+    142.233933,
+    109.64569
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "57d7002b-bb8e-4dd4-82d8-d64b872dbf35",
+   "net": "GND",
+   "other": "42b16c8c-2e7a-474c-9671-de94bde19954",
+   "pad": "UD1.H8",
+   "other_net": "DDR_DQ5",
+   "same_net": false,
+   "mm": 0.14578213,
+   "xy_mm": [
+    152.57443,
+    104.89591
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "b231a490-fde6-4f73-abd1-193716627e00",
+   "net": "/Allwinner H616 SoC Core, 24MHz Clock & SPI0 NOR Boot Flash/SPI0_CLK",
+   "other": "43dd8584-3bf1-4291-9985-4a48d3df19e2",
+   "pad": "UW1.31",
+   "other_net": "GND",
+   "same_net": false,
+   "mm": 0.132842712,
+   "xy_mm": [
+    132.153033,
+    113.846967
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "46ca6bc5-2b97-4f01-a55f-04cf9005f924",
+   "net": "+3V3_VCC_IO",
+   "other": "942ed2c3-1924-4f7e-a153-22270cbdd452",
+   "pad": "U2.11",
+   "other_net": "PMU_IRQ_N",
+   "same_net": false,
+   "mm": 0.125,
+   "xy_mm": [
+    131.29,
+    98.3125
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "46ca6bc5-2b97-4f01-a55f-04cf9005f924",
+   "net": "+3V3_VCC_IO",
+   "other": "f09319e3-8242-4088-9689-15c0e4630bb5",
+   "pad": "U2.13",
+   "other_net": "AP_RESET_N",
+   "same_net": false,
+   "mm": 0.125,
+   "xy_mm": [
+    131.29,
+    98.7875
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "494d299d-ab69-4d8e-ada8-ab2a4ec5a6fc",
+   "net": "GND",
+   "other": "5b8f6b4a-ced2-466b-a3cc-783979b841d6",
+   "pad": "TYPEC2.B7",
+   "other_net": "USB1_DM",
+   "same_net": false,
+   "mm": 0.147699513,
+   "xy_mm": [
+    140.180077,
+    95.35682
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "499418ce-2801-4a3b-a6ca-80412f7249a6",
+   "net": "DDR_A15",
+   "other": "8e4f69c7-35a2-4200-826b-c84fec27111d",
+   "pad": "UD1.N8",
+   "other_net": "DDR_BA1",
+   "same_net": false,
+   "mm": 0.124500569,
+   "xy_mm": [
+    152.5895,
+    101.188424
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "499418ce-2801-4a3b-a6ca-80412f7249a6",
+   "net": "DDR_A15",
+   "other": "d109c9b1-32ad-4c9f-8544-1a89073d5046",
+   "pad": "UD1.N7",
+   "other_net": "DDR_A12",
+   "same_net": false,
+   "mm": 0.124264473,
+   "xy_mm": [
+    152.9895,
+    101.188424
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "ba361bcd-a786-44a0-adfa-6530d9248ed7",
+   "net": "GND",
+   "other": "4bacafeb-a723-4b5a-bdd7-6a049ed22525",
+   "pad": "U1.V19",
+   "other_net": "GND",
+   "same_net": true,
+   "mm": 0.035955411,
+   "xy_mm": [
+    148.476208,
+    99.017688
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "4c4ba0c4-b103-4196-994e-f7f30415e918",
+   "net": "/Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/HDMI_HPD",
+   "other": "cbbca078-1207-4e32-92c0-d2f8dd5a4265",
+   "pad": "RH3.2",
+   "other_net": "/Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/HDMI_HPD",
+   "same_net": true,
+   "mm": 0.11,
+   "xy_mm": [
+    174.0975,
+    93.9825
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "b5dbb85f-5055-48fe-932c-da83668554b4",
+   "net": "GND",
+   "other": "4cfd4bbd-5b27-4465-a5ab-3083b4f64e1e",
+   "pad": "ED22.2",
+   "other_net": "GND",
+   "same_net": true,
+   "mm": 0.05,
+   "xy_mm": [
+    160.52,
+    98.46
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "eea25bc4-5010-40cd-9b3b-8f647fdd459f",
+   "net": "GND",
+   "other": "4cfd4bbd-5b27-4465-a5ab-3083b4f64e1e",
+   "pad": "ED22.2",
+   "other_net": "GND",
+   "same_net": true,
+   "mm": 0.115,
+   "xy_mm": [
+    160.7275,
+    98.345
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "93860c83-8b6b-440a-b0d0-da96382dfaab",
+   "net": "GND",
+   "other": "4f0c38f1-449d-4163-8471-2285baea0293",
+   "pad": "J1.9",
+   "other_net": "EPHY_RXP",
+   "same_net": false,
+   "mm": 0.146651719,
+   "xy_mm": [
+    119.470338,
+    103.469054
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "4ffd075a-e398-4b69-924b-dae882ae598f",
+   "net": "I2C2_SDA_PI10",
+   "other": "5504cd32-724a-455c-a9fd-d7aa2ef629cb",
+   "pad": "U1.J3",
+   "other_net": "SDC0_D0",
+   "same_net": false,
+   "mm": 0.109999822,
+   "xy_mm": [
+    142.594537,
+    109.644575
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "b231a490-fde6-4f73-abd1-193716627e00",
+   "net": "/Allwinner H616 SoC Core, 24MHz Clock & SPI0 NOR Boot Flash/SPI0_CLK",
+   "other": "508c56d4-1c65-48b9-bd1c-0c6069bd42e8",
+   "pad": "UW1.30",
+   "other_net": "unconnected-(UW1-NC-Pad30)",
+   "same_net": false,
+   "mm": 0.132842712,
+   "xy_mm": [
+    131.846967,
+    113.846967
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "63cb6481-db6d-43e1-b13e-ee771e94ef95",
+   "net": "DDR_DM1",
+   "other": "5254224c-d68f-4232-a92d-160de2dfd5c1",
+   "pad": "U1.V1",
+   "other_net": "GND",
+   "same_net": false,
+   "mm": 0.149366563,
+   "xy_mm": [
+    148.439372,
+    110.674403
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "e55d3cd1-7951-4ba5-8ad4-772096fa57e7",
+   "net": "GND",
+   "other": "5254224c-d68f-4232-a92d-160de2dfd5c1",
+   "pad": "U1.V1",
+   "other_net": "GND",
+   "same_net": true,
+   "mm": 0.026297869,
+   "xy_mm": [
+    148.556038,
+    110.960107
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "6f6a4612-aabe-4cc8-ba9e-d163df5a8ed1",
+   "net": "GND",
+   "other": "53ab893f-40b8-4949-9221-a95dafcc4315",
+   "pad": "ED24.2",
+   "other_net": "GND",
+   "same_net": true,
+   "mm": 0.125,
+   "xy_mm": [
+    164.4475,
+    98.58
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "77654a63-b7b7-4ee3-bde7-f3458e876045",
+   "net": "GND",
+   "other": "53e1d630-371a-4916-84ba-925fd503ab24",
+   "pad": "UD1.F1",
+   "other_net": "+1V35_VCC_DRAM",
+   "same_net": false,
+   "mm": 0.145969571,
+   "xy_mm": [
+    157.825719,
+    106.847177
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "a9ab9f89-d6fe-41fd-b72b-caf5b4d0089c",
+   "net": "+1V35_VCC_DRAM",
+   "other": "5467638c-b970-477e-99c0-73b594f4e403",
+   "pad": "UD1.D9",
+   "other_net": "+1V35_VCC_DRAM",
+   "same_net": true,
+   "mm": 0.099999,
+   "xy_mm": [
+    151.589429,
+    108.48591
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "54d819e9-f1ac-40b3-9e77-ffc971eefd62",
+   "net": "DDR_DQ5",
+   "other": "d8a2555b-6f54-4fc4-ba0e-e52f44ff3568",
+   "pad": "U1.N5",
+   "other_net": "DDR_DQ7",
+   "same_net": false,
+   "mm": 0.146501756,
+   "xy_mm": [
+    145.478343,
+    108.085534
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "556b81f3-818d-40a5-8d2e-57cf81653694",
+   "net": "GND",
+   "other": "7aab645f-3c3d-45c6-930f-90fad8c05a75",
+   "pad": "ED27.2",
+   "other_net": "GND",
+   "same_net": true,
+   "mm": 0.05,
+   "xy_mm": [
+    162.58,
+    98.46
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "5fd85728-bd76-4837-b206-10e92b6d7e80",
+   "net": "BT_PCM_CLK",
+   "other": "55d873ef-3020-4205-8103-cb9dc2b87815",
+   "pad": "U1.C10",
+   "other_net": "BT_PCM_DIN",
+   "same_net": false,
+   "mm": 0.126970805,
+   "xy_mm": [
+    138.661842,
+    104.878276
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "f10902af-ad29-4037-a5fd-3426d069085a",
+   "net": "BT_PCM_DIN",
+   "other": "55d873ef-3020-4205-8103-cb9dc2b87815",
+   "pad": "U1.C10",
+   "other_net": "BT_PCM_DIN",
+   "same_net": true,
+   "mm": 0.119707438,
+   "xy_mm": [
+    138.713201,
+    105.11849
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "566c91e2-65ca-4ab6-8c79-ba2e9052cf85",
+   "net": "+1V35_VCC_DRAM",
+   "other": "dafb3eba-925a-4aa6-90b7-29ceaef88b6c",
+   "pad": "UD1.K8",
+   "other_net": "+1V35_VCC_DRAM",
+   "same_net": true,
+   "mm": 0.028920461,
+   "xy_mm": [
+    152.25537,
+    103.594788
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "56f2aed4-3458-4d95-8976-0eac2e974976",
+   "net": "GND",
+   "other": "cb7dd055-f2a3-4af4-a5e5-601d46b91a12",
+   "pad": "U2.10",
+   "other_net": "unconnected-(U2-NC-Pad10)",
+   "same_net": false,
+   "mm": 0.106,
+   "xy_mm": [
+    131.547,
+    97.31
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "577c4ec5-3225-40c1-a262-920ce5097bc0",
+   "net": "DDR_DQ2",
+   "other": "b4f131e6-b58b-4927-8d1c-0be394883304",
+   "pad": "U1.R3",
+   "other_net": "DDR_DM0",
+   "same_net": false,
+   "mm": 0.146501454,
+   "xy_mm": [
+    146.774999,
+    109.381944
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "577c4ec5-3225-40c1-a262-920ce5097bc0",
+   "net": "DDR_DQ2",
+   "other": "dee391e2-5f2c-415e-98be-647a24f063fb",
+   "pad": "U1.T3",
+   "other_net": "GND",
+   "same_net": false,
+   "mm": 0.146309089,
+   "xy_mm": [
+    147.133988,
+    109.381951
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "d25f4ee3-3221-43c8-8f80-f085ddd5b2ad",
+   "net": "GND",
+   "other": "584fd830-3022-4659-b967-e3743dce5c7d",
+   "pad": "U1.M2",
+   "other_net": "GND",
+   "same_net": true,
+   "mm": 0.130262744,
+   "xy_mm": [
+    144.525687,
+    110.287798
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "5fd85728-bd76-4837-b206-10e92b6d7e80",
+   "net": "BT_PCM_CLK",
+   "other": "58d306fc-c82d-4b8c-9525-8ee9e0b988e4",
+   "pad": "U1.B10",
+   "other_net": "BT_PCM_CLK",
+   "same_net": true,
+   "mm": 0.076601682,
+   "xy_mm": [
+    138.318046,
+    104.879032
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "9c7fe21b-d992-4451-a48f-a3f803e54fd9",
+   "net": "I2C1_SDA_PI8",
+   "other": "59059d40-71c2-4683-b680-4420eb16b81d",
+   "pad": "UD1.H3",
+   "other_net": "DDR_DQ4",
+   "same_net": false,
+   "mm": 0.146605008,
+   "xy_mm": [
+    156.580116,
+    105.219949
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "5a681ea3-a53a-4558-819c-89377cc19757",
+   "net": "GND",
+   "other": "87491fa5-fbb1-485e-aea3-3a65e96807e6",
+   "pad": "UD1.J2",
+   "other_net": "GND",
+   "same_net": true,
+   "mm": 0.148664537,
+   "xy_mm": [
+    157.396778,
+    104.399379
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "5a681ea3-a53a-4558-819c-89377cc19757",
+   "net": "GND",
+   "other": "b103a439-17b1-4fdd-a805-218b1b3527b4",
+   "pad": "UD1.J1",
+   "other_net": "unconnected-(UD1-NC-PadJ1)",
+   "same_net": false,
+   "mm": 0.124502603,
+   "xy_mm": [
+    157.796778,
+    104.399379
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "5aed089f-26dd-405f-8054-6e9afde70d67",
+   "net": "GND",
+   "other": "8a68db22-de7d-41c1-9165-05690732241a",
+   "pad": "U6.7",
+   "other_net": "unconnected-(U6-DVDT-Pad7)",
+   "same_net": false,
+   "mm": 0.124268016,
+   "xy_mm": [
+    134.747182,
+    93.471123
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "5aed089f-26dd-405f-8054-6e9afde70d67",
+   "net": "GND",
+   "other": "f0c35e78-c3da-4437-86af-42143d1fcddf",
+   "pad": "U6.9",
+   "other_net": "ILIM",
+   "same_net": false,
+   "mm": 0.142049043,
+   "xy_mm": [
+    134.734025,
+    92.934823
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "8d63613f-3b18-415b-b8b2-09723a457bea",
+   "net": "GND",
+   "other": "5b93d428-e385-43df-a9a7-4cb551625fc4",
+   "pad": "U1.A18",
+   "other_net": "GND",
+   "same_net": true,
+   "mm": 0.131675268,
+   "xy_mm": [
+    137.411412,
+    99.924679
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "5be8ea18-5556-48f1-9db9-d7c66b6199a2",
+   "net": "GND",
+   "other": "6d945ec1-b76a-4f57-b621-2d8c04cf9c58",
+   "pad": "LP3.2",
+   "other_net": "+1V35_VCC_DRAM",
+   "same_net": false,
+   "mm": 0.108,
+   "xy_mm": [
+    134.78,
+    97.442
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "8fd934c8-eaf5-42de-98fa-f61b7bb46fe4",
+   "net": "DDR_WE_N",
+   "other": "5c5b1f10-2ceb-447d-9257-1c9f16c2ca2e",
+   "pad": "UD1.K3",
+   "other_net": "DDR_CAS_N",
+   "same_net": false,
+   "mm": 0.12450432,
+   "xy_mm": [
+    156.262488,
+    103.260476
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "5c9fc69b-d55d-49c8-80e4-eca1d2884427",
+   "net": "+1V8",
+   "other": "905e3d38-8455-46ed-9f4f-6de5e75f828d",
+   "pad": "U2.15",
+   "other_net": "+1V8",
+   "same_net": true,
+   "mm": 0.116,
+   "xy_mm": [
+    131.117,
+    99.908
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "b8d9a095-713d-42f8-b71a-2aedc1261061",
+   "net": "DDR_DQ6",
+   "other": "5ce078f6-38ee-421b-b154-d341ead66859",
+   "pad": "U1.N3",
+   "other_net": "DDR_DQ13",
+   "same_net": false,
+   "mm": 0.14650052,
+   "xy_mm": [
+    145.474938,
+    109.381881
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "5d29b184-0af1-4572-b520-672c09a71a4c",
+   "net": "I2C0_SDA_PI6",
+   "other": "bc1f4429-b70a-4631-8bf2-ade752639371",
+   "pad": "U1.G5",
+   "other_net": "GPIO_PI4",
+   "same_net": false,
+   "mm": 0.125336278,
+   "xy_mm": [
+    141.292608,
+    108.088116
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "7e101b9e-fb76-4206-bb95-36ac98513767",
+   "net": "DDR_BA1",
+   "other": "5d904ac3-57f0-4caa-a50d-4baa843be52b",
+   "pad": "U1.V15",
+   "other_net": "DDR_CKE",
+   "same_net": false,
+   "mm": 0.142127364,
+   "xy_mm": [
+    148.442694,
+    101.865581
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "5e2a6d76-fba9-49da-8f52-9422bd66d662",
+   "net": "GND",
+   "other": "d3d38cc1-3627-4e37-915d-5e9c3a29a8b6",
+   "pad": "HDMI1.11",
+   "other_net": "HTXC_P",
+   "same_net": false,
+   "mm": 0.135555128,
+   "xy_mm": [
+    163.743606,
+    96.282404
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "5f6e1af0-96d3-434b-94e2-9b0a0ecc3a74",
+   "net": "Net-(U1C-VRA1)",
+   "other": "b3584c6f-05c4-45bb-aa65-ae6545c79296",
+   "pad": "U1.H19",
+   "other_net": "GND",
+   "same_net": false,
+   "mm": 0.142584689,
+   "xy_mm": [
+    142.205933,
+    99.274905
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "5f6e1af0-96d3-434b-94e2-9b0a0ecc3a74",
+   "net": "Net-(U1C-VRA1)",
+   "other": "ffef4978-21fe-4dbd-b95d-2ef014915a78",
+   "pad": "U1.H18",
+   "other_net": "GND",
+   "same_net": false,
+   "mm": 0.142600144,
+   "xy_mm": [
+    142.205933,
+    99.616905
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "998fd5f5-50d9-4c98-85c9-327b890d576d",
+   "net": "GND",
+   "other": "61f481b8-8c7a-4180-938a-bd0d98c6c699",
+   "pad": "HDMI1.14",
+   "other_net": "/Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/HDMI_CEC",
+   "same_net": false,
+   "mm": 0.135555128,
+   "xy_mm": [
+    164.943606,
+    96.282404
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "cea0a36d-1c0c-479c-afb8-e205c80df91c",
+   "net": "GND",
+   "other": "62146cdb-bcef-4e9b-b5dc-86ba28cae478",
+   "pad": "LP1.2",
+   "other_net": "+0V9_VDD_SYS",
+   "same_net": false,
+   "mm": 0.132,
+   "xy_mm": [
+    128.478,
+    99.679
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "e0c96a3a-85ad-4239-bac1-82883f29f438",
+   "net": "+0V9_VDD_SYS",
+   "other": "62146cdb-bcef-4e9b-b5dc-86ba28cae478",
+   "pad": "LP1.2",
+   "other_net": "+0V9_VDD_SYS",
+   "same_net": true,
+   "mm": 0.085,
+   "xy_mm": [
+    129.03,
+    99.7025
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "f10902af-ad29-4037-a5fd-3426d069085a",
+   "net": "BT_PCM_DIN",
+   "other": "6373a302-457d-49a8-864d-dc7af1477d26",
+   "pad": "U1.C9",
+   "other_net": "BT_PCM_SYNC",
+   "same_net": false,
+   "mm": 0.139724797,
+   "xy_mm": [
+    138.712875,
+    105.461021
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "63cb6481-db6d-43e1-b13e-ee771e94ef95",
+   "net": "DDR_DM1",
+   "other": "6bd54b56-7943-45b5-ad5d-615c1ab52e13",
+   "pad": "U1.V2",
+   "other_net": "DDR_DQS0_N",
+   "same_net": false,
+   "mm": 0.146502399,
+   "xy_mm": [
+    148.439475,
+    110.315529
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "644cbfeb-1efb-4dd9-8ccd-b8b537d869bb",
+   "net": "+1V35_VCC_DRAM",
+   "other": "6d945ec1-b76a-4f57-b621-2d8c04cf9c58",
+   "pad": "LP3.2",
+   "other_net": "+1V35_VCC_DRAM",
+   "same_net": true,
+   "mm": 0.001,
+   "xy_mm": [
+    134.55,
+    98.2965
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "69561749-4bee-45d4-9489-d9e000fa8026",
+   "net": "+3V3",
+   "other": "e739163f-ab01-48f3-a0d8-fc4e1ce29a63",
+   "pad": "UW1.28",
+   "other_net": "BT_PCM_SYNC",
+   "same_net": false,
+   "mm": 0.13638622,
+   "xy_mm": [
+    129.47396,
+    112.611975
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "a1489fc6-7400-4980-8f82-7cd79d339d19",
+   "net": "GND",
+   "other": "6b57debb-c2eb-463f-bffb-7918e12fe3db",
+   "pad": "CS13.2",
+   "other_net": "GND",
+   "same_net": true,
+   "mm": 9e-05,
+   "xy_mm": [
+    146.137,
+    95.039955
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "c17abff6-a69b-4016-878e-6843cf717f5a",
+   "net": "PMU_SDA",
+   "other": "6d945ec1-b76a-4f57-b621-2d8c04cf9c58",
+   "pad": "LP3.2",
+   "other_net": "+1V35_VCC_DRAM",
+   "same_net": false,
+   "mm": 0.1335,
+   "xy_mm": [
+    135.4125,
+    97.42925
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "e2e025f2-703e-42f3-94ec-75651c79976d",
+   "net": "+1V35_VCC_DRAM",
+   "other": "6d945ec1-b76a-4f57-b621-2d8c04cf9c58",
+   "pad": "LP3.2",
+   "other_net": "+1V35_VCC_DRAM",
+   "same_net": true,
+   "mm": 0.031,
+   "xy_mm": [
+    136.0,
+    97.4805
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "e1b7d39d-04df-4373-a878-e1f18f51a1a7",
+   "net": "GPIO_PI1",
+   "other": "6dbcb620-4a7e-49d8-acb3-040f8bf82a86",
+   "pad": "CP8.1",
+   "other_net": "+0V9_VDD_CPU",
+   "same_net": false,
+   "mm": 0.14360012,
+   "xy_mm": [
+    138.325482,
+    113.05689
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "6f4af5b2-34e9-4c1d-bbe7-07677dd8b224",
+   "net": "/Dual USB-C Power and Data, Status LEDs/TYPEC2_CC2",
+   "other": "9ab8b39d-d3a3-47a6-91c7-c0eeccbfd323",
+   "pad": "ED7.5",
+   "other_net": "/Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/HDMI_HPD",
+   "same_net": false,
+   "mm": 0.137501,
+   "xy_mm": [
+    153.921249,
+    92.18
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "bc922ab0-4155-451f-91de-9d1342a36ebf",
+   "net": "+3V3",
+   "other": "6f7433ad-2d5f-4d1e-ad48-46e7835a0bf2",
+   "pad": "UW1.46",
+   "other_net": "unconnected-(UW1-TP2-Pad46)",
+   "same_net": false,
+   "mm": 0.127169819,
+   "xy_mm": [
+    133.696469,
+    106.76024
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "f40b6ea6-0210-46b6-839b-86ead13081dd",
+   "net": "GND",
+   "other": "708e7948-86a1-459a-b961-9b1961f71b9b",
+   "pad": "ED7.4",
+   "other_net": "/Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/HDMI_CEC",
+   "same_net": false,
+   "mm": 0.129481234,
+   "xy_mm": [
+    153.915965,
+    92.792784
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "71d94bd4-48e8-4647-87d0-f008525e1d6d",
+   "net": "/Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/HDMI_HPD",
+   "other": "9ab8b39d-d3a3-47a6-91c7-c0eeccbfd323",
+   "pad": "ED7.5",
+   "other_net": "/Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/HDMI_HPD",
+   "same_net": true,
+   "mm": 0.1072,
+   "xy_mm": [
+    153.7702,
+    92.0264
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "7213f9f5-119a-4ef5-8ba7-de9f0bcc19e6",
+   "net": "+1V35_VCC_DRAM",
+   "other": "9489b39c-486c-47e1-87db-91efdf01dbe5",
+   "pad": "UD1.A8",
+   "other_net": "+1V35_VCC_DRAM",
+   "same_net": true,
+   "mm": 0.139606605,
+   "xy_mm": [
+    152.584429,
+    110.80891
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "85ec7bf6-78cd-4303-8633-108a4387aead",
+   "net": "Net-(U2-LX1)",
+   "other": "73ab0f1a-034b-4873-81fa-f1b1c505c88d",
+   "pad": "U2.19",
+   "other_net": "Net-(U2-LX2)",
+   "same_net": false,
+   "mm": 0.13,
+   "xy_mm": [
+    132.735,
+    100.33
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "e63282b2-8b34-4583-92a2-b64d50a4399c",
+   "net": "GND",
+   "other": "7754fcd4-b37d-438d-9f22-5331dd0d5c73",
+   "pad": "CS4.2",
+   "other_net": "GND",
+   "same_net": true,
+   "mm": 0.0075,
+   "xy_mm": [
+    143.65,
+    113.51125
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "77654a63-b7b7-4ee3-bde7-f3458e876045",
+   "net": "GND",
+   "other": "f4e28f37-a7dc-4808-ab0e-19795200f2d8",
+   "pad": "UD1.E1",
+   "other_net": "GND",
+   "same_net": true,
+   "mm": 0.130980577,
+   "xy_mm": [
+    157.826185,
+    107.284314
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "80a57d78-e926-4979-91b5-b9dbf78dea2f",
+   "net": "GND",
+   "other": "78b194a4-6416-4e38-b1e8-a8bc4ce5d63a",
+   "pad": "J1.20",
+   "other_net": "TV_OUT",
+   "same_net": false,
+   "mm": 0.146651719,
+   "xy_mm": [
+    119.470338,
+    108.969054
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "b0b701cb-88a1-43c2-a70b-a15734174d9f",
+   "net": "TV_OUT",
+   "other": "78b194a4-6416-4e38-b1e8-a8bc4ce5d63a",
+   "pad": "J1.20",
+   "other_net": "TV_OUT",
+   "same_net": true,
+   "mm": 0.1023,
+   "xy_mm": [
+    120.79615,
+    108.75
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "cec4cc4e-839e-4613-8f52-591f8e3063dc",
+   "net": "GND",
+   "other": "78b194a4-6416-4e38-b1e8-a8bc4ce5d63a",
+   "pad": "J1.20",
+   "other_net": "TV_OUT",
+   "same_net": false,
+   "mm": 0.146651719,
+   "xy_mm": [
+    119.470338,
+    108.530946
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "c22a7e23-c97e-4186-a57c-b0cf8e6230b5",
+   "net": "GND",
+   "other": "794a6d5a-ea26-435c-8998-ca7f79221928",
+   "pad": "U1.V21",
+   "other_net": "GND",
+   "same_net": true,
+   "mm": 0.049540307,
+   "xy_mm": [
+    148.610013,
+    97.671232
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "c79ff29e-320a-4f7c-b9b2-e5e5f72fecd8",
+   "net": "Net-(U2-LX2)",
+   "other": "797dc9c7-9733-412d-859a-e02db594c17c",
+   "pad": "U2.20",
+   "other_net": "+5V",
+   "same_net": false,
+   "mm": 0.13,
+   "xy_mm": [
+    133.135,
+    100.145
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "7d4a8f0c-548d-4eb9-b9c5-a815ab8c6895",
+   "net": "DDR_CAS_N",
+   "other": "cc910025-a94c-4b7c-9563-974a5be41352",
+   "pad": "U1.N16",
+   "other_net": "DDR_CAS_N",
+   "same_net": true,
+   "mm": 0.149365181,
+   "xy_mm": [
+    145.469487,
+    101.217417
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "b8d9a095-713d-42f8-b71a-2aedc1261061",
+   "net": "DDR_DQ6",
+   "other": "7d99a6a9-8caf-4742-8156-b00194bdb4b4",
+   "pad": "U1.P3",
+   "other_net": "GND",
+   "same_net": false,
+   "mm": 0.146503412,
+   "xy_mm": [
+    145.83392,
+    109.381881
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "9f721bea-65ce-4c17-b54e-255b1d6259b6",
+   "net": "Net-(U1C-FEL)",
+   "other": "7ff61adf-0e3d-46cb-9fd9-742a3e1913d3",
+   "pad": "U1.B17",
+   "other_net": "Net-(U1C-FEL)",
+   "same_net": true,
+   "mm": 0.126125937,
+   "xy_mm": [
+    138.044484,
+    100.556168
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "7ff85810-d044-4293-9f48-57e31fec2b03",
+   "net": "GND",
+   "other": "8c2264e5-8454-4c12-9a28-53b8daed7d0d",
+   "pad": "J1.23",
+   "other_net": "LINEOUTR",
+   "same_net": false,
+   "mm": 0.125,
+   "xy_mm": [
+    120.12,
+    110.4625
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "80a57d78-e926-4979-91b5-b9dbf78dea2f",
+   "net": "GND",
+   "other": "80e9e8bb-6c6f-4bf7-8476-fceafe64c82c",
+   "pad": "J1.22",
+   "other_net": "LINEOUTL",
+   "same_net": false,
+   "mm": 0.146651719,
+   "xy_mm": [
+    119.470338,
+    109.530946
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "817ce5f7-7ea2-49d8-a452-a52836e80712",
+   "net": "+3V3",
+   "other": "ab85f1bb-af23-40c0-82d8-90d35c2bd052",
+   "pad": "R49.1",
+   "other_net": "/Dual USB-C Power and Data, Status LEDs/USB1_VBUS",
+   "same_net": false,
+   "mm": 0.119170019,
+   "xy_mm": [
+    150.565726,
+    94.162536
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "843ccfd8-4477-4b94-8417-f0f97dfdc1f5",
+   "net": "LRADC",
+   "other": "9aa5bdde-2754-4a4f-96d5-c4ec734605e3",
+   "pad": "J1.15",
+   "other_net": "FPC_GPIO_PC15",
+   "same_net": false,
+   "mm": 0.123271805,
+   "xy_mm": [
+    119.436295,
+    106.08122
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "843ccfd8-4477-4b94-8417-f0f97dfdc1f5",
+   "net": "LRADC",
+   "other": "ad0808e2-d6b6-465c-b7bf-bfea7aa2e188",
+   "pad": "J1.14",
+   "other_net": "LRADC",
+   "same_net": true,
+   "mm": 0.124198489,
+   "xy_mm": [
+    119.436023,
+    105.919442
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "8540828d-f55e-4907-8e14-577529927cea",
+   "net": "Net-(U2-LX2)",
+   "other": "870581f0-517c-4657-9d56-15fa8857fd96",
+   "pad": "LP2.1",
+   "other_net": "Net-(U2-LX2)",
+   "same_net": true,
+   "mm": 0.091611258,
+   "xy_mm": [
+    127.920029,
+    99.756396
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "86f1a0f8-6fa0-45ee-b02c-2d877eef19f7",
+   "net": "EF_OVLO",
+   "other": "8a68db22-de7d-41c1-9165-05690732241a",
+   "pad": "U6.7",
+   "other_net": "unconnected-(U6-DVDT-Pad7)",
+   "same_net": false,
+   "mm": 0.116024,
+   "xy_mm": [
+    134.813088,
+    93.8372
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "87dc61a7-8572-4607-93e6-dbff5f0c0be4",
+   "net": "/Allwinner H616 SoC Core, 24MHz Clock & SPI0 NOR Boot Flash/DXIN",
+   "other": "ef0b25ca-7742-4654-980d-8b80379d5733",
+   "pad": "UW1.44",
+   "other_net": "BT_UART_CTS_N",
+   "same_net": false,
+   "mm": 0.1038,
+   "xy_mm": [
+    134.8231,
+    103.0665
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "8fd934c8-eaf5-42de-98fa-f61b7bb46fe4",
+   "net": "DDR_WE_N",
+   "other": "e4e1dde8-5423-4ff8-ba74-ff16fb2158d7",
+   "pad": "UD1.L3",
+   "other_net": "DDR_WE_N",
+   "same_net": true,
+   "mm": 0.123035253,
+   "xy_mm": [
+    156.262488,
+    102.860476
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "d482090a-a39b-4e52-82e7-c1405ba7b5ac",
+   "net": "GND",
+   "other": "907acca0-42ae-4fc6-b326-6dbea0bfd37e",
+   "pad": "J1.3",
+   "other_net": "USB3_DM",
+   "same_net": false,
+   "mm": 0.146651719,
+   "xy_mm": [
+    119.470338,
+    100.030946
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "90d301c8-9720-414a-9386-470acf2fd11d",
+   "net": "EF_OVLO",
+   "other": "e2ae8405-2805-43bc-8e2e-187caa676cc1",
+   "pad": "U6.2",
+   "other_net": "EF_OVLO",
+   "same_net": true,
+   "mm": 0.1018,
+   "xy_mm": [
+    132.2341,
+    92.745
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "90dea59a-2db3-4b65-af29-4ed568b5999c",
+   "net": "DDR_DQ4",
+   "other": "d8a2555b-6f54-4fc4-ba0e-e52f44ff3568",
+   "pad": "U1.N5",
+   "other_net": "DDR_DQ7",
+   "same_net": false,
+   "mm": 0.146501417,
+   "xy_mm": [
+    145.471736,
+    108.363216
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "d80962ab-5130-442d-a36e-b72a08fff1b4",
+   "net": "GND",
+   "other": "942ed2c3-1924-4f7e-a153-22270cbdd452",
+   "pad": "U2.11",
+   "other_net": "PMU_IRQ_N",
+   "same_net": false,
+   "mm": 0.149,
+   "xy_mm": [
+    130.974,
+    97.9755
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "9b0a6a9a-c69d-472b-9b65-789503813df1",
+   "net": "+3V3_VCC_IO",
+   "other": "d14a9741-7208-49df-8d5b-a15674cea3d6",
+   "pad": "U1.A19",
+   "other_net": "EPHY_TXP",
+   "same_net": false,
+   "mm": 0.126862254,
+   "xy_mm": [
+    137.415275,
+    98.96724
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "9c5a97b2-645c-47e8-8437-d98cb297b6a7",
+   "net": "BT_PCM_CLK",
+   "other": "f059fd97-b9ab-4a20-83fe-b6e99bba9771",
+   "pad": "U1.B3",
+   "other_net": "BT_UART_RTS_N",
+   "same_net": false,
+   "mm": 0.126088917,
+   "xy_mm": [
+    138.29553,
+    109.369191
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "9c7fe21b-d992-4451-a48f-a3f803e54fd9",
+   "net": "I2C1_SDA_PI8",
+   "other": "df1bc0ff-0eed-4378-ad6c-7c04dd64a2b7",
+   "pad": "UD1.H2",
+   "other_net": "+1V35_VCC_DRAM",
+   "same_net": false,
+   "mm": 0.14573005,
+   "xy_mm": [
+    156.999303,
+    105.219936
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "e5656932-1374-4753-aa04-84f7d10f5998",
+   "net": "WL_SDIO_CMD",
+   "other": "9d6f702b-c6b4-48a2-a75e-464ee1379ba6",
+   "pad": "UW1.16",
+   "other_net": "WL_SDIO_CMD",
+   "same_net": true,
+   "mm": 0.0934,
+   "xy_mm": [
+    124.6717,
+    106.7947
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "9e4955a8-7802-459b-8fba-24b317db164f",
+   "net": "I2C2_SCL_PI9",
+   "other": "ec713ac1-dcd7-4754-8ff5-448a936caf57",
+   "pad": "U1.D5",
+   "other_net": "I2C2_SCL_PI9",
+   "same_net": true,
+   "mm": 0.113386899,
+   "xy_mm": [
+    139.348832,
+    108.351508
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "e3a74a43-d450-4ef3-b55f-aa4e6b5cbafc",
+   "net": "BT_UART_RTS_N",
+   "other": "9ff2cea2-901b-47f6-b027-b7a4ce95b660",
+   "pad": "UW1.41",
+   "other_net": "BT_UART_RTS_N",
+   "same_net": true,
+   "mm": 0.102,
+   "xy_mm": [
+    136.051,
+    105.819
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "aa0c2495-4c8a-4aa7-bcea-c0701a591fa6",
+   "net": "BT_UART_TX",
+   "other": "a22817dd-637b-48bc-bb1a-13239cbd42ae",
+   "pad": "U1.A4",
+   "other_net": "BT_UART_RX",
+   "same_net": false,
+   "mm": 0.130913185,
+   "xy_mm": [
+    137.409532,
+    108.719088
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "a9ab9f89-d6fe-41fd-b72b-caf5b4d0089c",
+   "net": "+1V35_VCC_DRAM",
+   "other": "a329b2e1-2efb-42cc-8aad-a8eaec7f6327",
+   "pad": "UD1.C9",
+   "other_net": "+1V35_VCC_DRAM",
+   "same_net": true,
+   "mm": 1e-06,
+   "xy_mm": [
+    151.589429,
+    108.88591
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "c6963344-7462-4ae4-9f50-8eaaff870082",
+   "net": "+3V3",
+   "other": "a3c66a7e-7a40-4485-87eb-12d1f61bb04f",
+   "pad": "U7.12",
+   "other_net": "+3V3",
+   "same_net": true,
+   "mm": 0.132415403,
+   "xy_mm": [
+    155.316017,
+    91.524637
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "a46440fa-2839-4304-b51b-94215460102c",
+   "net": "Net-(U2-LX1)",
+   "other": "c4c31da7-60eb-44b1-8dcc-1346b592a6e0",
+   "pad": "LP1.1",
+   "other_net": "Net-(U2-LX1)",
+   "same_net": true,
+   "mm": 0.04,
+   "xy_mm": [
+    129.85,
+    98.565
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "a9d90f0d-70af-4676-b23d-6869e0418587",
+   "net": "+3V3",
+   "other": "eaa94c88-0fd4-41be-b725-ee13b824298b",
+   "pad": "UW1.14",
+   "other_net": "WL_SDIO_D2",
+   "same_net": false,
+   "mm": 0.126039864,
+   "xy_mm": [
+    123.437198,
+    104.594766
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "b2af7eb1-e81b-4774-9da2-91f189380855",
+   "net": "/Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/HDMI_5V",
+   "other": "ac9a470f-7c16-44e9-8cd4-6f4cfca232ed",
+   "pad": "RH2.1",
+   "other_net": "/Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/HDMI_5V",
+   "same_net": true,
+   "mm": 0.1451,
+   "xy_mm": [
+    170.12745,
+    95.405
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "d3cc010e-a8cc-4f88-91fb-48acc76e884b",
+   "net": "+3V3",
+   "other": "ad0808e2-d6b6-465c-b7bf-bfea7aa2e188",
+   "pad": "J1.14",
+   "other_net": "LRADC",
+   "same_net": false,
+   "mm": 0.146651719,
+   "xy_mm": [
+    119.470338,
+    105.530946
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "afb58738-016f-41b8-8a3e-1f9bd100aa33",
+   "net": "GPIO_PI3",
+   "other": "d98a2ae2-29af-40db-8f37-ac3e6c7b720e",
+   "pad": "DP40.31",
+   "other_net": "GPIO_PI15",
+   "same_net": false,
+   "mm": 0.141007976,
+   "xy_mm": [
+    135.418197,
+    114.828868
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "ce04c6c6-fc5c-47c5-89c6-476d2eb047e0",
+   "net": "GND",
+   "other": "b3584c6f-05c4-45bb-aa65-ae6545c79296",
+   "pad": "U1.H19",
+   "other_net": "GND",
+   "same_net": true,
+   "mm": 0.14645716,
+   "xy_mm": [
+    141.949991,
+    99.274983
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "ef10869a-e0be-4a35-883d-4cd2563ab142",
+   "net": "DDR_DM0",
+   "other": "b4f131e6-b58b-4927-8d1c-0be394883304",
+   "pad": "U1.R3",
+   "other_net": "DDR_DM0",
+   "same_net": true,
+   "mm": 0.121264776,
+   "xy_mm": [
+    146.496047,
+    109.387527
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "b6d799f1-c4ce-4fe6-89b0-ceebafcc3dda",
+   "net": "GND",
+   "other": "ff6474cc-8a30-4fbe-877e-bc7a5ce5e42f",
+   "pad": "U1.N18",
+   "other_net": "GND",
+   "same_net": true,
+   "mm": 0.042354792,
+   "xy_mm": [
+    145.236097,
+    99.654536
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "bf3bc0bb-79b3-4551-ae11-b5c9d2cdfa17",
+   "net": "/Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/HDMI_CEC",
+   "other": "ef88fcc3-84c5-4076-bbb8-0e3781886c49",
+   "pad": "ED7.6",
+   "other_net": "unconnected-(ED7-NC-Pad6)",
+   "same_net": false,
+   "mm": 0.121363237,
+   "xy_mm": [
+    152.248665,
+    92.308003
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "c06d260b-8daa-44a9-a330-87c5d4ea5263",
+   "net": "GND",
+   "other": "c02f5a92-fb6e-4a8a-8bb4-73dd66a6f1ad",
+   "pad": "ED23.2",
+   "other_net": "GND",
+   "same_net": true,
+   "mm": 0.05,
+   "xy_mm": [
+    159.9,
+    98.46
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "c2d53097-04c9-41db-b268-5fd868b62f6b",
+   "net": "GND",
+   "other": "caee6617-7b3b-42be-8597-9d55272a60f6",
+   "pad": "U1.D14",
+   "other_net": "unconnected-(U1C-PLLTEST-PadD14)",
+   "same_net": false,
+   "mm": 0.138203075,
+   "xy_mm": [
+    139.32552,
+    102.247782
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "c2d53097-04c9-41db-b268-5fd868b62f6b",
+   "net": "GND",
+   "other": "f203b4d3-14c7-4640-b530-c80fb11aafbf",
+   "pad": "U1.C14",
+   "other_net": "SPI1_CLK",
+   "same_net": false,
+   "mm": 0.138203075,
+   "xy_mm": [
+    138.98334,
+    102.247782
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "c4725382-55b0-46bf-90a0-382e162376e7",
+   "net": "/Wi-Fi BT AP6212/WL_XTAL_IN",
+   "other": "feda3a90-51f3-44d0-8400-7faa4c4d1464",
+   "pad": "UW1.10",
+   "other_net": "/Wi-Fi BT AP6212/WL_XTAL_IN",
+   "same_net": true,
+   "mm": 0.0941,
+   "xy_mm": [
+    126.1036,
+    102.47205
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "c4cf7738-7476-4651-aa70-44dc9ce93b7e",
+   "net": "GND",
+   "other": "e639f08c-82fc-49fc-8ff7-0f499101c139",
+   "pad": "J1.8",
+   "other_net": "EPHY_RXN",
+   "same_net": false,
+   "mm": 0.146651719,
+   "xy_mm": [
+    119.470338,
+    102.530946
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "c51ea8d6-28a5-4ea5-8766-0b3f53f113ac",
+   "net": "SPI1_MOSI",
+   "other": "e44fa791-f8d0-4c1c-b27e-2c44721e3afd",
+   "pad": "U1.B12",
+   "other_net": "SPI1_MOSI",
+   "same_net": true,
+   "mm": 0.111195777,
+   "xy_mm": [
+    138.047613,
+    103.543112
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "d9ce140a-8d8c-4525-a709-4dd0cb1d8e07",
+   "net": "+3V3",
+   "other": "c9071030-581f-4df7-a5dc-8e4c8a9eacae",
+   "pad": "C43.1",
+   "other_net": "+3V3",
+   "same_net": true,
+   "mm": 0.1,
+   "xy_mm": [
+    140.125,
+    112.461
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "dc004ce2-6a03-4777-ac92-6bdb6eb0de0d",
+   "net": "UART0_TX_PH0",
+   "other": "cb6e8083-6230-4e48-9412-4bf8ed11e61a",
+   "pad": "UW1.4",
+   "other_net": "unconnected-(UW1-FM_RX-Pad4)",
+   "same_net": false,
+   "mm": 0.125,
+   "xy_mm": [
+    131.45,
+    102.4875
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "ce04c6c6-fc5c-47c5-89c6-476d2eb047e0",
+   "net": "GND",
+   "other": "ffef4978-21fe-4dbd-b95d-2ef014915a78",
+   "pad": "U1.H18",
+   "other_net": "GND",
+   "same_net": true,
+   "mm": 0.146472474,
+   "xy_mm": [
+    141.94999,
+    99.616827
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "d3cc010e-a8cc-4f88-91fb-48acc76e884b",
+   "net": "+3V3",
+   "other": "cfc72355-0988-4821-ab25-2ef95bcdba90",
+   "pad": "J1.12",
+   "other_net": "EPHY_TXP",
+   "same_net": false,
+   "mm": 0.146651719,
+   "xy_mm": [
+    119.470338,
+    104.969054
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "ee935014-3aa4-4bfc-aacf-f388bf8ebfe6",
+   "net": "DDR_RAS_N",
+   "other": "d090d805-3a15-4d38-a382-226eb67ec1d6",
+   "pad": "UD1.J3",
+   "other_net": "DDR_RAS_N",
+   "same_net": true,
+   "mm": 0.13270086,
+   "xy_mm": [
+    156.20443,
+    104.41591
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "f40b6ea6-0210-46b6-839b-86ead13081dd",
+   "net": "GND",
+   "other": "d249bdc0-5a95-403a-9957-e61eabefed23",
+   "pad": "ED7.3",
+   "other_net": "GND",
+   "same_net": true,
+   "mm": 0.146021489,
+   "xy_mm": [
+    153.920881,
+    92.954418
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "via_land",
+   "via": "d482090a-a39b-4e52-82e7-c1405ba7b5ac",
+   "net": "GND",
+   "other": "e86ccc1c-a659-4f15-9d5b-8575f82ef344",
+   "pad": "J1.1",
+   "other_net": "+5V",
+   "same_net": false,
+   "mm": 0.146651719,
+   "xy_mm": [
+    119.470338,
+    99.469054
+   ]
+  }
+ ],
+ "parallel": {
+  "pair_mm": 27.82716936,
+  "spans": [
+   {
+    "layer": "In2.Cu",
+    "nets": [
+     "/Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/HDMI_CEC",
+     "/Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/HDMI_SDA"
+    ],
+    "start_mm": [
+     154.7442,
+     97.56335
+    ],
+    "end_mm": [
+     164.7326,
+     97.56335
+    ],
+    "length_mm": 9.9884,
+    "min_gap_mm": 0.0917
+   },
+   {
+    "layer": "In2.Cu",
+    "nets": [
+     "I2C0_SCL_PI5",
+     "I2C1_SCL_PI7"
+    ],
+    "start_mm": [
+     143.6248,
+     112.68075
+    ],
+    "end_mm": [
+     151.8994,
+     112.68075
+    ],
+    "length_mm": 8.2746,
+    "min_gap_mm": 0.0917
+   },
+   {
+    "layer": "In2.Cu",
+    "nets": [
+     "I2C0_SCL_PI5",
+     "I2C1_SCL_PI7"
+    ],
+    "start_mm": [
+     141.330725,
+     110.426375
+    ],
+    "end_mm": [
+     143.557025,
+     112.652675
+    ],
+    "length_mm": 3.148463654,
+    "min_gap_mm": 0.091696648
+   },
+   {
+    "layer": "In2.Cu",
+    "nets": [
+     "/Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/HDMI_HPD",
+     "/Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/HDMI_SCL"
+    ],
+    "start_mm": [
+     165.787175,
+     96.894225
+    ],
+    "end_mm": [
+     167.069075,
+     98.176125
+    ],
+    "length_mm": 1.812880366,
+    "min_gap_mm": 0.091696648
+   },
+   {
+    "layer": "F.Cu",
+    "nets": [
+     "FPC_GPIO_PC15",
+     "GPIO_PC12"
+    ],
+    "start_mm": [
+     141.737225,
+     111.007875
+    ],
+    "end_mm": [
+     142.882575,
+     112.153225
+    ],
+    "length_mm": 1.619769504,
+    "min_gap_mm": 0.098484873
+   },
+   {
+    "layer": "F.Cu",
+    "nets": [
+     "DDR_A11",
+     "DDR_A12"
+    ],
+    "start_mm": [
+     149.244602,
+     98.682553
+    ],
+    "end_mm": [
+     149.769256,
+     98.157899
+    ],
+    "length_mm": 0.741972972,
+    "min_gap_mm": 0.099999944
+   },
+   {
+    "layer": "F.Cu",
+    "nets": [
+     "DDR_A11",
+     "DDR_A14"
+    ],
+    "start_mm": [
+     149.442102,
+     98.76436
+    ],
+    "end_mm": [
+     149.966756,
+     98.239706
+    ],
+    "length_mm": 0.741972972,
+    "min_gap_mm": 0.099999944
+   },
+   {
+    "layer": "F.Cu",
+    "nets": [
+     "DDR_A14",
+     "DDR_A8"
+    ],
+    "start_mm": [
+     149.639602,
+     98.846167
+    ],
+    "end_mm": [
+     150.164256,
+     98.321513
+    ],
+    "length_mm": 0.741972972,
+    "min_gap_mm": 0.099999944
+   },
+   {
+    "layer": "F.Cu",
+    "nets": [
+     "DDR_A14",
+     "DDR_A8"
+    ],
+    "start_mm": [
+     151.000032,
+     97.485737
+    ],
+    "end_mm": [
+     151.407878,
+     97.077891
+    ],
+    "length_mm": 0.576781557,
+    "min_gap_mm": 0.099999962
+   },
+   {
+    "layer": "B.Cu",
+    "nets": [
+     "DDR_CKE",
+     "DDR_DQ7"
+    ],
+    "start_mm": [
+     149.070659,
+     104.70072
+    ],
+    "end_mm": [
+     149.19819,
+     104.57319
+    ],
+    "length_mm": 0.180355363,
+    "min_gap_mm": 0.099953205
+   }
+  ]
+ }
+}
