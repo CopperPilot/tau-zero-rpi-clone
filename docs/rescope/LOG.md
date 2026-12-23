@@ -559,3 +559,10 @@ bca604f4 takes 64 opens to 57 with six new complete nets and a partial
 FEL branch. The protected RF margin and I²C2 geometry pass. Both KiCad
 states have zero other violations. JLCDFM moved from 639/789 to 668/798
 dangers/warnings. Keep this as a routing checkpoint on the draft branch.
+
+## 23 Dec · [PMIC data and clock](pmu-v342/README.md)
+
+44f3a44f takes 57 opens to 54 and retains 60 checked control contacts.
+The clock pull-up grows to 4.471 mm. One through via added. JLCDFM
+reported 667 dangers and 795 warnings. Widen the clock-to-data gap
+and review the mask opening at the power connection. Hold fabrication.
