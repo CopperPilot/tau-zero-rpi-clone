@@ -1,0 +1,94 @@
+{
+  "added": {
+    "/Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/HDMI_5V": {
+      "mm": 15.56939,
+      "tracks": 7,
+      "vias": 0,
+      "widths": [
+        0.25
+      ],
+      "layers": [
+        "F.Cu"
+      ]
+    },
+    "/Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/HDMI_CEC": {
+      "mm": 3.539684,
+      "tracks": 6,
+      "vias": 0,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "F.Cu"
+      ]
+    }
+  },
+  "removed": {
+    "/Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/HDMI_5V": {
+      "mm": 15.292017,
+      "tracks": 8,
+      "vias": 0,
+      "widths": [
+        0.25
+      ],
+      "layers": [
+        "F.Cu"
+      ]
+    },
+    "/Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/HDMI_CEC": {
+      "mm": 3.465231,
+      "tracks": 4,
+      "vias": 0,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "F.Cu"
+      ]
+    }
+  },
+  "placements": {
+    "CP26": [
+      {
+        "Designator": "CP26",
+        "Mid X": "172.1405mm",
+        "Mid Y": "-97.2535mm",
+        "Layer": "Top",
+        "Rotation": "180.0"
+      },
+      {
+        "Designator": "CP26",
+        "Mid X": "172.3850mm",
+        "Mid Y": "-97.4200mm",
+        "Layer": "Top",
+        "Rotation": "180.0"
+      }
+    ]
+  },
+  "bom_delta": [
+    {
+      "Comment": "150uF",
+      "Designator": "CP26",
+      "Footprint": "CASE-B_3528",
+      "LCSC Part #": "C696794"
+    },
+    {
+      "Comment": "150uF",
+      "Designator": "CP26",
+      "Footprint": "KEMET_T490_B_3528_21_DensityB",
+      "LCSC Part #": "C696794"
+    }
+  ],
+  "hashes": {
+    "before": {
+      "tau-zero-rpi-clone-bom.csv": "c96b582b76cf616426fcc99a713e46f0a5e2fab1bba630fc68840873fd8090ae",
+      "tau-zero-rpi-clone-cpl.csv": "4c9d1c35549edf430d7f45f36673e861c1caae5d4122a365897ad21ebd56d992",
+      "tau-zero-rpi-clone-gerbers.zip": "5402fdc5a10ba9b789204d78f4f3e3a186005eb237f96869cea677ca9796c7c5"
+    },
+    "after": {
+      "tau-zero-rpi-clone-bom.csv": "57cfa9b2bc027ddce038f27a68cd211bfde6fc1f1b9be9428905ebfc95642c62",
+      "tau-zero-rpi-clone-cpl.csv": "7080c7932a19cdfe85ff4659bb54d7b57e8f6084aaa3fdeeae9ecc0ea172894a",
+      "tau-zero-rpi-clone-gerbers.zip": "593414550e2b7089f3e3c31c42e5fe622841b6c4222e091406607d7e4b726561"
+    }
+  }
+}
