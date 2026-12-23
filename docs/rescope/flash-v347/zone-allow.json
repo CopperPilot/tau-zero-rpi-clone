@@ -1,0 +1,48 @@
+{
+ "before_sha256": "1a22c4da20ae77ef04696a9f09e49fbb5174eaf55137778a261eee88d5e85504",
+ "after_sha256": "5b7eeca795d3d71e0a67c1ba4f1fad471a39ec47970f62836d92b3d55a56082b",
+ "within_scope": true,
+ "violations": [],
+ "zone_changes": [
+  {
+   "uuid": "070de1ea-f8cf-4019-ad7c-cb982f771adc",
+   "net": "+0V9_VDD_CPU",
+   "layer": "In4.Cu",
+   "outline_added_mm2": 5.248412499999945,
+   "outline_removed_mm2": 1.0747499999999943
+  }
+ ],
+ "scope": {
+  "nets": [
+   "+0V9_VDD_CPU"
+  ],
+  "rip_up": [],
+  "layers": [
+   "In4.Cu"
+  ],
+  "reshape_zones": [
+   "070de1ea-f8cf-4019-ad7c-cb982f771adc"
+  ],
+  "min_width_mm": 0.1,
+  "through_vias_mm": [
+   [
+    0.3,
+    0.15
+   ],
+   [
+    0.35,
+    0.15
+   ],
+   [
+    0.4,
+    0.2
+   ],
+   [
+    0.45,
+    0.25
+   ]
+  ]
+ },
+ "unchanged_targets": [],
+ "changes": {}
+}

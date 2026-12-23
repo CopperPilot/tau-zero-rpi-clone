@@ -1,0 +1,437 @@
+{
+  "before_sha256": "42e46bd6e7ac50e81877a6bf73b43f20a1c093ae86b337f1112c5575f2cd6748",
+  "after_sha256": "511cf17d3b16eb35e9c9944e85eb59b5da330c6fb62f28796bdfc0783c56cd3e",
+  "within_scope": true,
+  "violations": [],
+  "zone_changes": [],
+  "scope": {
+    "nets": [
+      "+0V9_VDD_CPU",
+      "+3V3",
+      "/Allwinner H616 SoC Core, 24MHz Clock & SPI0 NOR Boot Flash/SPI0_CLK",
+      "/Allwinner H616 SoC Core, 24MHz Clock & SPI0 NOR Boot Flash/SPI0_CS0_N",
+      "/Allwinner H616 SoC Core, 24MHz Clock & SPI0 NOR Boot Flash/SPI0_MISO",
+      "/Allwinner H616 SoC Core, 24MHz Clock & SPI0 NOR Boot Flash/SPI0_MOSI",
+      "GND",
+      "WL_REG_ON"
+    ],
+    "rip_up": [
+      "+0V9_VDD_CPU",
+      "+3V3",
+      "/Allwinner H616 SoC Core, 24MHz Clock & SPI0 NOR Boot Flash/SPI0_CS0_N",
+      "/Allwinner H616 SoC Core, 24MHz Clock & SPI0 NOR Boot Flash/SPI0_MISO",
+      "GND",
+      "WL_REG_ON"
+    ],
+    "layers": [
+      "B.Cu",
+      "F.Cu",
+      "In2.Cu",
+      "In4.Cu"
+    ],
+    "reshape_zones": [],
+    "min_width_mm": 0.1,
+    "through_vias_mm": [
+      [
+        0.3,
+        0.15
+      ],
+      [
+        0.35,
+        0.15
+      ],
+      [
+        0.4,
+        0.2
+      ],
+      [
+        0.45,
+        0.25
+      ]
+    ]
+  },
+  "unchanged_targets": [],
+  "changes": {
+    "+0V9_VDD_CPU": {
+      "removed": {
+        "vias": 1,
+        "via_sizes_mm": {
+          "0.3/0.15": 1
+        },
+        "segments": 1,
+        "arcs": 0,
+        "widths_mm": [
+          0.18
+        ],
+        "planar_mm": 0.35,
+        "layer_mm": {
+          "F.Cu": 0.35
+        }
+      },
+      "added": {
+        "vias": 1,
+        "via_sizes_mm": {
+          "0.3/0.15": 1
+        },
+        "segments": 2,
+        "arcs": 0,
+        "widths_mm": [
+          0.18
+        ],
+        "planar_mm": 0.285333,
+        "layer_mm": {
+          "F.Cu": 0.285333
+        }
+      }
+    },
+    "+3V3": {
+      "removed": {
+        "vias": 1,
+        "via_sizes_mm": {
+          "0.45/0.25": 1
+        },
+        "segments": 2,
+        "arcs": 0,
+        "widths_mm": [
+          0.2
+        ],
+        "planar_mm": 0.410921,
+        "layer_mm": {
+          "B.Cu": 0.410921
+        }
+      },
+      "added": {
+        "vias": 0,
+        "via_sizes_mm": {},
+        "segments": 5,
+        "arcs": 0,
+        "widths_mm": [
+          0.125
+        ],
+        "planar_mm": 2.312685,
+        "layer_mm": {
+          "B.Cu": 2.312685
+        }
+      }
+    },
+    "/Allwinner H616 SoC Core, 24MHz Clock & SPI0 NOR Boot Flash/SPI0_CLK": {
+      "removed": {
+        "vias": 0,
+        "via_sizes_mm": {},
+        "segments": 0,
+        "arcs": 0,
+        "widths_mm": [],
+        "planar_mm": 0,
+        "layer_mm": {}
+      },
+      "added": {
+        "vias": 3,
+        "via_sizes_mm": {
+          "0.3/0.15": 3
+        },
+        "segments": 14,
+        "arcs": 0,
+        "widths_mm": [
+          0.1
+        ],
+        "planar_mm": 10.293266,
+        "layer_mm": {
+          "B.Cu": 2.595648,
+          "F.Cu": 7.697619
+        }
+      }
+    },
+    "/Allwinner H616 SoC Core, 24MHz Clock & SPI0 NOR Boot Flash/SPI0_CS0_N": {
+      "removed": {
+        "vias": 3,
+        "via_sizes_mm": {
+          "0.3/0.15": 3
+        },
+        "segments": 17,
+        "arcs": 0,
+        "widths_mm": [
+          0.1
+        ],
+        "planar_mm": 31.152008,
+        "layer_mm": {
+          "B.Cu": 2.874264,
+          "F.Cu": 24.133505,
+          "In2.Cu": 4.144239
+        }
+      },
+      "added": {
+        "vias": 2,
+        "via_sizes_mm": {
+          "0.3/0.15": 2
+        },
+        "segments": 18,
+        "arcs": 0,
+        "widths_mm": [
+          0.1,
+          0.102
+        ],
+        "planar_mm": 14.625183,
+        "layer_mm": {
+          "B.Cu": 1.66475,
+          "F.Cu": 2.258676,
+          "In2.Cu": 10.701757
+        }
+      }
+    },
+    "/Allwinner H616 SoC Core, 24MHz Clock & SPI0 NOR Boot Flash/SPI0_MISO": {
+      "removed": {
+        "vias": 1,
+        "via_sizes_mm": {
+          "0.4/0.2": 1
+        },
+        "segments": 14,
+        "arcs": 0,
+        "widths_mm": [
+          0.1
+        ],
+        "planar_mm": 18.546478,
+        "layer_mm": {
+          "F.Cu": 4.803632,
+          "In2.Cu": 13.742846
+        }
+      },
+      "added": {
+        "vias": 1,
+        "via_sizes_mm": {
+          "0.3/0.15": 1
+        },
+        "segments": 22,
+        "arcs": 0,
+        "widths_mm": [
+          0.1
+        ],
+        "planar_mm": 18.73617,
+        "layer_mm": {
+          "F.Cu": 3.023692,
+          "In2.Cu": 15.712478
+        }
+      }
+    },
+    "/Allwinner H616 SoC Core, 24MHz Clock & SPI0 NOR Boot Flash/SPI0_MOSI": {
+      "removed": {
+        "vias": 0,
+        "via_sizes_mm": {},
+        "segments": 0,
+        "arcs": 0,
+        "widths_mm": [],
+        "planar_mm": 0,
+        "layer_mm": {}
+      },
+      "added": {
+        "vias": 1,
+        "via_sizes_mm": {
+          "0.3/0.15": 1
+        },
+        "segments": 12,
+        "arcs": 0,
+        "widths_mm": [
+          0.1
+        ],
+        "planar_mm": 7.047543,
+        "layer_mm": {
+          "B.Cu": 0.325,
+          "F.Cu": 6.722543
+        }
+      }
+    },
+    "GND": {
+      "removed": {
+        "vias": 1,
+        "via_sizes_mm": {
+          "0.45/0.25": 1
+        },
+        "segments": 1,
+        "arcs": 0,
+        "widths_mm": [
+          0.2
+        ],
+        "planar_mm": 0.65,
+        "layer_mm": {
+          "B.Cu": 0.65
+        }
+      },
+      "added": {
+        "vias": 1,
+        "via_sizes_mm": {
+          "0.45/0.25": 1
+        },
+        "segments": 2,
+        "arcs": 0,
+        "widths_mm": [
+          0.2
+        ],
+        "planar_mm": 0.61561,
+        "layer_mm": {
+          "B.Cu": 0.61561
+        }
+      }
+    },
+    "WL_REG_ON": {
+      "removed": {
+        "vias": 1,
+        "via_sizes_mm": {
+          "0.35/0.15": 1
+        },
+        "segments": 5,
+        "arcs": 0,
+        "widths_mm": [
+          0.13
+        ],
+        "planar_mm": 1.600305,
+        "layer_mm": {
+          "F.Cu": 1.140685,
+          "In2.Cu": 0.459619
+        }
+      },
+      "added": {
+        "vias": 1,
+        "via_sizes_mm": {
+          "0.35/0.15": 1
+        },
+        "segments": 5,
+        "arcs": 0,
+        "widths_mm": [
+          0.13
+        ],
+        "planar_mm": 1.621932,
+        "layer_mm": {
+          "F.Cu": 1.04959,
+          "In2.Cu": 0.572342
+        }
+      }
+    }
+  },
+  "connectivity": {
+    "stable": true,
+    "preserved": true,
+    "unexpected": [],
+    "required_complete": true,
+    "unmet": [],
+    "remaining": {},
+    "completed": [
+      "/Allwinner H616 SoC Core, 24MHz Clock & SPI0 NOR Boot Flash/SPI0_CLK",
+      "/Allwinner H616 SoC Core, 24MHz Clock & SPI0 NOR Boot Flash/SPI0_MOSI"
+    ],
+    "partial": [],
+    "pad_groups_joined": 2,
+    "baseline_refill": [],
+    "candidate_refill": [],
+    "saved": {
+      "pads": 1064,
+      "groups_before": 354,
+      "net_changes": [
+        {
+          "net": "/Allwinner H616 SoC Core, 24MHz Clock & SPI0 NOR Boot Flash/SPI0_CLK",
+          "before": 2,
+          "after": 1,
+          "pad_state": "complete"
+        },
+        {
+          "net": "/Allwinner H616 SoC Core, 24MHz Clock & SPI0 NOR Boot Flash/SPI0_MOSI",
+          "before": 2,
+          "after": 1,
+          "pad_state": "complete"
+        }
+      ],
+      "joins": [
+        {
+          "net": "/Allwinner H616 SoC Core, 24MHz Clock & SPI0 NOR Boot Flash/SPI0_CLK",
+          "fragments": [
+            [
+              {
+                "pad": "U1.B1",
+                "uuid": "824c34ad-1d61-42db-87c2-d7d81dba6bb1"
+              }
+            ],
+            [
+              {
+                "pad": "U61.6",
+                "uuid": "e6907541-a7a8-4bbc-8034-99f729b89d61"
+              }
+            ]
+          ]
+        },
+        {
+          "net": "/Allwinner H616 SoC Core, 24MHz Clock & SPI0 NOR Boot Flash/SPI0_MOSI",
+          "fragments": [
+            [
+              {
+                "pad": "U1.C1",
+                "uuid": "44beee7f-55b7-4d57-9454-a958c09f0a2a"
+              }
+            ],
+            [
+              {
+                "pad": "U61.5",
+                "uuid": "81a2f78b-6c80-4306-a0b5-3e76a32882ec"
+              }
+            ]
+          ]
+        }
+      ],
+      "groups_after": 352,
+      "splits": []
+    },
+    "refilled": {
+      "pads": 1064,
+      "groups_before": 354,
+      "net_changes": [
+        {
+          "net": "/Allwinner H616 SoC Core, 24MHz Clock & SPI0 NOR Boot Flash/SPI0_CLK",
+          "before": 2,
+          "after": 1,
+          "pad_state": "complete"
+        },
+        {
+          "net": "/Allwinner H616 SoC Core, 24MHz Clock & SPI0 NOR Boot Flash/SPI0_MOSI",
+          "before": 2,
+          "after": 1,
+          "pad_state": "complete"
+        }
+      ],
+      "joins": [
+        {
+          "net": "/Allwinner H616 SoC Core, 24MHz Clock & SPI0 NOR Boot Flash/SPI0_CLK",
+          "fragments": [
+            [
+              {
+                "pad": "U1.B1",
+                "uuid": "824c34ad-1d61-42db-87c2-d7d81dba6bb1"
+              }
+            ],
+            [
+              {
+                "pad": "U61.6",
+                "uuid": "e6907541-a7a8-4bbc-8034-99f729b89d61"
+              }
+            ]
+          ]
+        },
+        {
+          "net": "/Allwinner H616 SoC Core, 24MHz Clock & SPI0 NOR Boot Flash/SPI0_MOSI",
+          "fragments": [
+            [
+              {
+                "pad": "U1.C1",
+                "uuid": "44beee7f-55b7-4d57-9454-a958c09f0a2a"
+              }
+            ],
+            [
+              {
+                "pad": "U61.5",
+                "uuid": "81a2f78b-6c80-4306-a0b5-3e76a32882ec"
+              }
+            ]
+          ]
+        }
+      ],
+      "groups_after": 352,
+      "splits": []
+    }
+  }
+}
