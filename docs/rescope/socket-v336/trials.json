@@ -1,0 +1,1965 @@
+[
+  {
+    "trial": "tf1",
+    "board_sha256": "363aed43eb3208a9f4b74f4dc9dba3307297606fc6a759906b859e8ea1376f26",
+    "opens": 65,
+    "violations": {
+      "solder_mask_bridge": 1,
+      "courtyards_overlap": 1,
+      "shorting_items": 1
+    },
+    "status_attempts": []
+  },
+  {
+    "trial": "tf2",
+    "board_sha256": "dc3399020d1be0b1b17eb5c7f7f8cf7d958febc86147c685fd725d884206971d",
+    "opens": 65,
+    "violations": {
+      "solder_mask_bridge": 2,
+      "courtyards_overlap": 1,
+      "shorting_items": 2,
+      "clearance": 1,
+      "tracks_crossing": 1
+    },
+    "status_attempts": []
+  },
+  {
+    "trial": "tf3",
+    "board_sha256": "a09988436ea6ce7fc6b3cbc5538cbff2766db4e4f91f7a7b4558cc9d2a8b6564",
+    "opens": 65,
+    "violations": {
+      "solder_mask_bridge": 2,
+      "courtyards_overlap": 1,
+      "shorting_items": 2,
+      "tracks_crossing": 1,
+      "clearance": 1
+    },
+    "status_attempts": []
+  },
+  {
+    "trial": "tf4",
+    "board_sha256": "ead1c08aa1a488ce2c7f6d26abf8ed4d1930ef0ef16bf9e30b0a1154a2e3b5fb",
+    "opens": 65,
+    "violations": {
+      "solder_mask_bridge": 2,
+      "courtyards_overlap": 1,
+      "shorting_items": 2,
+      "clearance": 1,
+      "tracks_crossing": 1
+    },
+    "status_attempts": []
+  },
+  {
+    "trial": "tf5",
+    "board_sha256": "191b40a4d92be24efa5ee301f0a3c2aaafded583cbf567f053152c12c7b1ef0d",
+    "opens": 64,
+    "violations": {},
+    "socket": "PASS",
+    "status_attempts": []
+  },
+  {
+    "trial": "tf6",
+    "board_sha256": "5fb61a7a2a323f12852bcba221caf8a94fc8bce802a318ea6f34847cca5a4f4a",
+    "opens": 64,
+    "violations": {},
+    "status_attempts": []
+  },
+  {
+    "trial": "tf7",
+    "board_sha256": "09c786daf497e398c18c7dd8c01bef2396b9bc370d942e8ac910879c4eb8e1e4",
+    "opens": 65,
+    "violations": {
+      "solder_mask_bridge": 2,
+      "shorting_items": 2,
+      "via_dangling": 1
+    },
+    "socket": "PASS",
+    "status_attempts": []
+  },
+  {
+    "trial": "tf8",
+    "board_sha256": "acf3075100aa2cbca390d35cc41e5a7ef4e0949fdfaa89a32878687b02720e6b",
+    "opens": 65,
+    "violations": {
+      "solder_mask_bridge": 2,
+      "shorting_items": 2,
+      "via_dangling": 1
+    },
+    "socket": "PASS",
+    "status_attempts": []
+  },
+  {
+    "trial": "tf9",
+    "board_sha256": "bf48a70847ceaf2fbcdefdfb5da1ea76949d886ba3e75e36e123569845d2fe55",
+    "opens": 65,
+    "violations": {
+      "solder_mask_bridge": 2,
+      "shorting_items": 2,
+      "via_dangling": 1
+    },
+    "status_attempts": []
+  },
+  {
+    "trial": "tf10",
+    "board_sha256": "88bc1bd12593a20705415ff2ad6a001ca23e307395f233b84906bf24c4be01f2",
+    "opens": 64,
+    "violations": {},
+    "socket": "PASS",
+    "status_attempts": []
+  },
+  {
+    "trial": "tf11",
+    "board_sha256": "9073eb3455ce2997e0764f5ebbefd160ffbfcb4c50f9acf0ea4761d4e441a025",
+    "opens": 64,
+    "violations": {},
+    "local336": {
+      "D2.2-R7.2": 0.946141,
+      "D2.1-TF1.11": null,
+      "TF1.4-CC5.1": 2.103816,
+      "C3.1-DP40.4": null,
+      "C3.1-DP40.2": null,
+      "TF1.6-CC5.2": null,
+      "C3.2-TF1.10": null
+    },
+    "socket": "PASS",
+    "status_attempts": [
+      {
+        "n": "STATUS_LED",
+        "sg": 5853,
+        "tg": 5575,
+        "res": 0,
+        "info": [
+          21,
+          99,
+          295,
+          0,
+          0
+        ],
+        "seconds": 0.075,
+        "step": 0.025,
+        "w": 0.1,
+        "cl": 0.099,
+        "via": 0.3,
+        "drill": 0.15,
+        "lm": 7,
+        "plane": false,
+        "blockers": [
+          [
+            "FPC_GPIO_PC16",
+            60,
+            "d9d4c8c0-b49a-438e-bcac-504d4df15a69"
+          ],
+          [
+            "I2C1_SCL_PI7",
+            60,
+            "9bfb505d-56e3-4927-88e7-c717a88e8663"
+          ],
+          [
+            "I2C0_SCL_PI5",
+            47,
+            "fb8acac7-87e3-4631-baa5-1cb6fd9de70d"
+          ],
+          [
+            "+3V3",
+            18,
+            "5ba64859-23a3-41ab-9a00-0db17334cafc"
+          ],
+          [
+            "+3V3",
+            17,
+            "024c83a4-561e-4f1f-ba45-ebaac4bf7771"
+          ],
+          [
+            "GPIO_PC12",
+            17,
+            "U1.G2"
+          ],
+          [
+            "unconnected-(U1B-PC11-PadF3)",
+            15,
+            "U1.F3"
+          ],
+          [
+            "+3V3",
+            12,
+            "34e55a1d-0e3d-4f05-ab95-6b9ee6f4630a"
+          ]
+        ]
+      },
+      {
+        "n": "STATUS_LED",
+        "sg": 5575,
+        "tg": 5853,
+        "res": 0,
+        "info": [
+          99,
+          21,
+          2024588,
+          0,
+          0
+        ],
+        "seconds": 0.505,
+        "step": 0.025,
+        "w": 0.1,
+        "cl": 0.099,
+        "via": 0.3,
+        "drill": 0.15,
+        "lm": 7,
+        "plane": false,
+        "blockers": [
+          [
+            "I2C1_SDA_PI8",
+            8164,
+            "4fd7e0e7-7b7b-4e0f-a397-4881b9883734"
+          ],
+          [
+            "+1V35_VCC_DRAM",
+            5837,
+            "ba0e676d-746a-47f0-a2b7-b42f3352c784"
+          ],
+          [
+            "GND",
+            5327,
+            "396b01a8-c4d7-4f74-89b2-f9c9860fa050"
+          ],
+          [
+            "SDC0_DET_N",
+            4850,
+            "TF1.9"
+          ],
+          [
+            "GND",
+            4412,
+            "fedd408a-d530-4e18-8bfd-2a8bcb789e6f"
+          ],
+          [
+            "GND",
+            4295,
+            "a27d0135-2287-409e-a7f9-54fae9477e95"
+          ],
+          [
+            "GND",
+            4285,
+            "817a46e3-78f1-4744-9e09-1e0653bef2dc"
+          ],
+          [
+            "SDC0_CMD",
+            4146,
+            "b69e5c07-782a-4648-82e8-b26159715e4f"
+          ],
+          [
+            "I2C1_SDA_PI8",
+            3895,
+            "1e77413c-6b68-4716-87a7-8500f5a18338"
+          ],
+          [
+            "+1V35_VCC_DRAM",
+            3879,
+            "c78c3dbf-4670-4939-a6a4-6a766695f4ef"
+          ],
+          [
+            "GND",
+            3688,
+            "7bf0756e-5843-4058-af8c-0c3731be4d7b"
+          ],
+          [
+            "SDC0_CLK",
+            3608,
+            "8dd1b5f9-d728-4ed8-a44a-b2e7fda3c250"
+          ]
+        ]
+      },
+      {
+        "n": "STATUS_LED",
+        "sg": 5853,
+        "tg": 5575,
+        "res": 0,
+        "info": [
+          30,
+          154,
+          464,
+          0,
+          0
+        ],
+        "seconds": 0.111,
+        "step": 0.02,
+        "w": 0.1,
+        "cl": 0.095,
+        "via": 0.3,
+        "drill": 0.15,
+        "lm": 7,
+        "plane": false,
+        "blockers": [
+          [
+            "FPC_GPIO_PC16",
+            88,
+            "d9d4c8c0-b49a-438e-bcac-504d4df15a69"
+          ],
+          [
+            "I2C1_SCL_PI7",
+            78,
+            "9bfb505d-56e3-4927-88e7-c717a88e8663"
+          ],
+          [
+            "I2C0_SCL_PI5",
+            65,
+            "fb8acac7-87e3-4631-baa5-1cb6fd9de70d"
+          ],
+          [
+            "+3V3",
+            25,
+            "024c83a4-561e-4f1f-ba45-ebaac4bf7771"
+          ],
+          [
+            "unconnected-(U1B-PC11-PadF3)",
+            20,
+            "U1.F3"
+          ],
+          [
+            "+3V3",
+            19,
+            "5ba64859-23a3-41ab-9a00-0db17334cafc"
+          ],
+          [
+            "GPIO_PC12",
+            19,
+            "U1.G2"
+          ],
+          [
+            "+3V3",
+            14,
+            "34e55a1d-0e3d-4f05-ab95-6b9ee6f4630a"
+          ]
+        ]
+      },
+      {
+        "n": "STATUS_LED",
+        "sg": 5575,
+        "tg": 5853,
+        "res": 0,
+        "info": [
+          154,
+          30,
+          3430613,
+          0,
+          0
+        ],
+        "seconds": 0.817,
+        "step": 0.02,
+        "w": 0.1,
+        "cl": 0.095,
+        "via": 0.3,
+        "drill": 0.15,
+        "lm": 7,
+        "plane": false,
+        "blockers": [
+          [
+            "I2C1_SDA_PI8",
+            12650,
+            "4fd7e0e7-7b7b-4e0f-a397-4881b9883734"
+          ],
+          [
+            "+1V35_VCC_DRAM",
+            9064,
+            "ba0e676d-746a-47f0-a2b7-b42f3352c784"
+          ],
+          [
+            "GND",
+            8153,
+            "396b01a8-c4d7-4f74-89b2-f9c9860fa050"
+          ],
+          [
+            "SDC0_DET_N",
+            6962,
+            "TF1.9"
+          ],
+          [
+            "GND",
+            6522,
+            "817a46e3-78f1-4744-9e09-1e0653bef2dc"
+          ],
+          [
+            "GND",
+            6490,
+            "a27d0135-2287-409e-a7f9-54fae9477e95"
+          ],
+          [
+            "GND",
+            6485,
+            "fedd408a-d530-4e18-8bfd-2a8bcb789e6f"
+          ],
+          [
+            "SDC0_CMD",
+            6307,
+            "b69e5c07-782a-4648-82e8-b26159715e4f"
+          ],
+          [
+            "+1V35_VCC_DRAM",
+            5824,
+            "c78c3dbf-4670-4939-a6a4-6a766695f4ef"
+          ],
+          [
+            "I2C1_SDA_PI8",
+            5763,
+            "1e77413c-6b68-4716-87a7-8500f5a18338"
+          ],
+          [
+            "GND",
+            5493,
+            "7bf0756e-5843-4058-af8c-0c3731be4d7b"
+          ],
+          [
+            "GND",
+            4996,
+            "aad98f15-8664-464b-90db-96bb2b181911"
+          ]
+        ]
+      },
+      {
+        "n": "STATUS_LED",
+        "sg": 5853,
+        "tg": 5575,
+        "res": 0,
+        "info": [
+          22,
+          99,
+          306,
+          0,
+          0
+        ],
+        "seconds": 0.068,
+        "step": 0.025,
+        "w": 0.095,
+        "cl": 0.094,
+        "via": 0.3,
+        "drill": 0.15,
+        "lm": 7,
+        "plane": false,
+        "blockers": [
+          [
+            "FPC_GPIO_PC16",
+            66,
+            "d9d4c8c0-b49a-438e-bcac-504d4df15a69"
+          ],
+          [
+            "I2C1_SCL_PI7",
+            66,
+            "9bfb505d-56e3-4927-88e7-c717a88e8663"
+          ],
+          [
+            "I2C0_SCL_PI5",
+            51,
+            "fb8acac7-87e3-4631-baa5-1cb6fd9de70d"
+          ],
+          [
+            "+3V3",
+            18,
+            "5ba64859-23a3-41ab-9a00-0db17334cafc"
+          ],
+          [
+            "+3V3",
+            17,
+            "024c83a4-561e-4f1f-ba45-ebaac4bf7771"
+          ],
+          [
+            "GPIO_PC12",
+            16,
+            "U1.G2"
+          ],
+          [
+            "unconnected-(U1B-PC11-PadF3)",
+            14,
+            "U1.F3"
+          ],
+          [
+            "+3V3",
+            12,
+            "34e55a1d-0e3d-4f05-ab95-6b9ee6f4630a"
+          ]
+        ]
+      },
+      {
+        "n": "STATUS_LED",
+        "sg": 5575,
+        "tg": 5853,
+        "res": 0,
+        "info": [
+          99,
+          22,
+          2007293,
+          0,
+          0
+        ],
+        "seconds": 0.455,
+        "step": 0.025,
+        "w": 0.095,
+        "cl": 0.094,
+        "via": 0.3,
+        "drill": 0.15,
+        "lm": 7,
+        "plane": false,
+        "blockers": [
+          [
+            "I2C1_SDA_PI8",
+            8741,
+            "4fd7e0e7-7b7b-4e0f-a397-4881b9883734"
+          ],
+          [
+            "+1V35_VCC_DRAM",
+            5457,
+            "ba0e676d-746a-47f0-a2b7-b42f3352c784"
+          ],
+          [
+            "GND",
+            4885,
+            "396b01a8-c4d7-4f74-89b2-f9c9860fa050"
+          ],
+          [
+            "SDC0_DET_N",
+            4447,
+            "TF1.9"
+          ],
+          [
+            "GND",
+            4179,
+            "a27d0135-2287-409e-a7f9-54fae9477e95"
+          ],
+          [
+            "I2C1_SDA_PI8",
+            4029,
+            "334a68e4-8844-407d-bf57-47967890a667"
+          ],
+          [
+            "GND",
+            3848,
+            "fedd408a-d530-4e18-8bfd-2a8bcb789e6f"
+          ],
+          [
+            "SDC0_CMD",
+            3842,
+            "b69e5c07-782a-4648-82e8-b26159715e4f"
+          ],
+          [
+            "GND",
+            3838,
+            "817a46e3-78f1-4744-9e09-1e0653bef2dc"
+          ],
+          [
+            "I2C1_SDA_PI8",
+            3615,
+            "1e77413c-6b68-4716-87a7-8500f5a18338"
+          ],
+          [
+            "+1V35_VCC_DRAM",
+            3593,
+            "c78c3dbf-4670-4939-a6a4-6a766695f4ef"
+          ],
+          [
+            "GND",
+            3419,
+            "7bf0756e-5843-4058-af8c-0c3731be4d7b"
+          ]
+        ]
+      },
+      {
+        "n": "STATUS_LED",
+        "sg": 5853,
+        "tg": 5575,
+        "res": 0,
+        "info": [
+          83,
+          396,
+          1203,
+          0,
+          0
+        ],
+        "seconds": 0.249,
+        "step": 0.0125,
+        "w": 0.098,
+        "cl": 0.099,
+        "via": 0.3,
+        "drill": 0.15,
+        "lm": 7,
+        "plane": false,
+        "blockers": [
+          [
+            "FPC_GPIO_PC16",
+            131,
+            "d9d4c8c0-b49a-438e-bcac-504d4df15a69"
+          ],
+          [
+            "I2C1_SCL_PI7",
+            125,
+            "9bfb505d-56e3-4927-88e7-c717a88e8663"
+          ],
+          [
+            "I2C0_SCL_PI5",
+            103,
+            "fb8acac7-87e3-4631-baa5-1cb6fd9de70d"
+          ],
+          [
+            "+3V3",
+            37,
+            "024c83a4-561e-4f1f-ba45-ebaac4bf7771"
+          ],
+          [
+            "GPIO_PC12",
+            33,
+            "U1.G2"
+          ],
+          [
+            "unconnected-(U1B-PC11-PadF3)",
+            31,
+            "U1.F3"
+          ],
+          [
+            "+3V3",
+            30,
+            "5ba64859-23a3-41ab-9a00-0db17334cafc"
+          ],
+          [
+            "+3V3",
+            24,
+            "34e55a1d-0e3d-4f05-ab95-6b9ee6f4630a"
+          ]
+        ]
+      },
+      {
+        "n": "STATUS_LED",
+        "sg": 5575,
+        "tg": 5853,
+        "res": -2,
+        "info": [
+          396,
+          83,
+          5900001,
+          0,
+          0
+        ],
+        "seconds": 1.632,
+        "step": 0.0125,
+        "w": 0.098,
+        "cl": 0.099,
+        "via": 0.3,
+        "drill": 0.15,
+        "lm": 7,
+        "plane": false,
+        "blockers": [
+          [
+            "I2C1_SDA_PI8",
+            31325,
+            "4fd7e0e7-7b7b-4e0f-a397-4881b9883734"
+          ],
+          [
+            "+1V35_VCC_DRAM",
+            22966,
+            "ba0e676d-746a-47f0-a2b7-b42f3352c784"
+          ],
+          [
+            "GND",
+            18898,
+            "396b01a8-c4d7-4f74-89b2-f9c9860fa050"
+          ],
+          [
+            "SDC0_DET_N",
+            17582,
+            "TF1.9"
+          ],
+          [
+            "SDC0_CMD",
+            15571,
+            "b69e5c07-782a-4648-82e8-b26159715e4f"
+          ],
+          [
+            "GND",
+            15454,
+            "fedd408a-d530-4e18-8bfd-2a8bcb789e6f"
+          ],
+          [
+            "+1V35_VCC_DRAM",
+            14765,
+            "c78c3dbf-4670-4939-a6a4-6a766695f4ef"
+          ],
+          [
+            "GND",
+            13698,
+            "7bf0756e-5843-4058-af8c-0c3731be4d7b"
+          ],
+          [
+            "GND",
+            12791,
+            "aad98f15-8664-464b-90db-96bb2b181911"
+          ],
+          [
+            "I2C1_SDA_PI8",
+            12776,
+            "1e77413c-6b68-4716-87a7-8500f5a18338"
+          ],
+          [
+            "GND",
+            12519,
+            "817a46e3-78f1-4744-9e09-1e0653bef2dc"
+          ],
+          [
+            "GND",
+            12439,
+            "a27d0135-2287-409e-a7f9-54fae9477e95"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "trial": "tf12",
+    "board_sha256": "c54e3f38e06d8a1e4b29edece2b9136befde967b705305228f9602ca3b1bc759",
+    "opens": 64,
+    "violations": {},
+    "socket": "PASS",
+    "status_attempts": []
+  },
+  {
+    "trial": "tf13",
+    "board_sha256": "42e3bd5cd4db66e5390dd6b849f488506d90037dbe328590f6beeef5f3417641",
+    "opens": 64,
+    "violations": {},
+    "socket": "PASS",
+    "status_attempts": []
+  },
+  {
+    "trial": "tf14",
+    "board_sha256": "32cf83542dd2bef48cdf1b708672657ce9576605026c6af5734bab4cce4814f6",
+    "opens": 64,
+    "violations": {},
+    "socket": "PASS",
+    "status_attempts": [
+      {
+        "n": "STATUS_LED",
+        "sg": 5855,
+        "tg": 6572,
+        "res": 0,
+        "info": [
+          21,
+          99,
+          295,
+          0,
+          0
+        ],
+        "seconds": 0.066,
+        "step": 0.025,
+        "w": 0.1,
+        "cl": 0.099,
+        "via": 0.3,
+        "drill": 0.15,
+        "lm": 7,
+        "plane": false,
+        "blockers": [
+          [
+            "FPC_GPIO_PC16",
+            60,
+            "d9d4c8c0-b49a-438e-bcac-504d4df15a69"
+          ],
+          [
+            "I2C1_SCL_PI7",
+            60,
+            "9bfb505d-56e3-4927-88e7-c717a88e8663"
+          ],
+          [
+            "I2C0_SCL_PI5",
+            47,
+            "fb8acac7-87e3-4631-baa5-1cb6fd9de70d"
+          ],
+          [
+            "+3V3",
+            18,
+            "5ba64859-23a3-41ab-9a00-0db17334cafc"
+          ],
+          [
+            "+3V3",
+            17,
+            "024c83a4-561e-4f1f-ba45-ebaac4bf7771"
+          ],
+          [
+            "GPIO_PC12",
+            17,
+            "U1.G2"
+          ],
+          [
+            "unconnected-(U1B-PC11-PadF3)",
+            15,
+            "U1.F3"
+          ],
+          [
+            "+3V3",
+            12,
+            "34e55a1d-0e3d-4f05-ab95-6b9ee6f4630a"
+          ]
+        ]
+      },
+      {
+        "n": "STATUS_LED",
+        "sg": 6572,
+        "tg": 5855,
+        "res": 0,
+        "info": [
+          99,
+          21,
+          1801820,
+          0,
+          0
+        ],
+        "seconds": 0.47,
+        "step": 0.025,
+        "w": 0.1,
+        "cl": 0.099,
+        "via": 0.3,
+        "drill": 0.15,
+        "lm": 7,
+        "plane": false,
+        "blockers": [
+          [
+            "HHPD",
+            8822,
+            "70838024-3a4b-4075-8bb8-7d382e7827c0"
+          ],
+          [
+            "I2C1_SCL_PI7",
+            5342,
+            "9c463740-0f36-4523-a480-2ecfc490a085"
+          ],
+          [
+            "+1V35_VCC_DRAM",
+            4134,
+            "ba0e676d-746a-47f0-a2b7-b42f3352c784"
+          ],
+          [
+            "GND",
+            4075,
+            "817a46e3-78f1-4744-9e09-1e0653bef2dc"
+          ],
+          [
+            "+3V3_VCC_IO",
+            4043,
+            "a6a0591f-28f6-455b-bbe9-e0f04753f355"
+          ],
+          [
+            "I2C1_SDA_PI8",
+            3759,
+            "4fd7e0e7-7b7b-4e0f-a397-4881b9883734"
+          ],
+          [
+            "SDC0_CLK",
+            3734,
+            "8dd1b5f9-d728-4ed8-a44a-b2e7fda3c250"
+          ],
+          [
+            "GND",
+            3612,
+            "396b01a8-c4d7-4f74-89b2-f9c9860fa050"
+          ],
+          [
+            "GND",
+            3480,
+            "fedd408a-d530-4e18-8bfd-2a8bcb789e6f"
+          ],
+          [
+            "I2C1_SDA_PI8",
+            3435,
+            "334a68e4-8844-407d-bf57-47967890a667"
+          ],
+          [
+            "SDC0_CMD",
+            3053,
+            "b02293d0-3b92-46c0-a206-1c51d5b73445"
+          ],
+          [
+            "I2C1_SDA_PI8",
+            2963,
+            "1e77413c-6b68-4716-87a7-8500f5a18338"
+          ]
+        ]
+      },
+      {
+        "n": "STATUS_LED",
+        "sg": 5855,
+        "tg": 6572,
+        "res": 0,
+        "info": [
+          30,
+          154,
+          464,
+          0,
+          0
+        ],
+        "seconds": 0.099,
+        "step": 0.02,
+        "w": 0.1,
+        "cl": 0.095,
+        "via": 0.3,
+        "drill": 0.15,
+        "lm": 7,
+        "plane": false,
+        "blockers": [
+          [
+            "FPC_GPIO_PC16",
+            88,
+            "d9d4c8c0-b49a-438e-bcac-504d4df15a69"
+          ],
+          [
+            "I2C1_SCL_PI7",
+            78,
+            "9bfb505d-56e3-4927-88e7-c717a88e8663"
+          ],
+          [
+            "I2C0_SCL_PI5",
+            65,
+            "fb8acac7-87e3-4631-baa5-1cb6fd9de70d"
+          ],
+          [
+            "+3V3",
+            25,
+            "024c83a4-561e-4f1f-ba45-ebaac4bf7771"
+          ],
+          [
+            "unconnected-(U1B-PC11-PadF3)",
+            20,
+            "U1.F3"
+          ],
+          [
+            "+3V3",
+            19,
+            "5ba64859-23a3-41ab-9a00-0db17334cafc"
+          ],
+          [
+            "GPIO_PC12",
+            19,
+            "U1.G2"
+          ],
+          [
+            "+3V3",
+            14,
+            "34e55a1d-0e3d-4f05-ab95-6b9ee6f4630a"
+          ]
+        ]
+      },
+      {
+        "n": "STATUS_LED",
+        "sg": 6572,
+        "tg": 5855,
+        "res": 0,
+        "info": [
+          154,
+          30,
+          2914904,
+          0,
+          0
+        ],
+        "seconds": 0.674,
+        "step": 0.02,
+        "w": 0.1,
+        "cl": 0.095,
+        "via": 0.3,
+        "drill": 0.15,
+        "lm": 7,
+        "plane": false,
+        "blockers": [
+          [
+            "HHPD",
+            13162,
+            "70838024-3a4b-4075-8bb8-7d382e7827c0"
+          ],
+          [
+            "I2C1_SCL_PI7",
+            7676,
+            "9c463740-0f36-4523-a480-2ecfc490a085"
+          ],
+          [
+            "+1V35_VCC_DRAM",
+            6169,
+            "ba0e676d-746a-47f0-a2b7-b42f3352c784"
+          ],
+          [
+            "+3V3_VCC_IO",
+            6117,
+            "a6a0591f-28f6-455b-bbe9-e0f04753f355"
+          ],
+          [
+            "GND",
+            5511,
+            "817a46e3-78f1-4744-9e09-1e0653bef2dc"
+          ],
+          [
+            "GND",
+            4941,
+            "fedd408a-d530-4e18-8bfd-2a8bcb789e6f"
+          ],
+          [
+            "I2C1_SDA_PI8",
+            4501,
+            "4fd7e0e7-7b7b-4e0f-a397-4881b9883734"
+          ],
+          [
+            "HHPD",
+            4425,
+            "8c770843-a1f1-40c2-94cc-e91b374d7921"
+          ],
+          [
+            "SDC0_CLK",
+            4419,
+            "8dd1b5f9-d728-4ed8-a44a-b2e7fda3c250"
+          ],
+          [
+            "I2C1_SDA_PI8",
+            4350,
+            "334a68e4-8844-407d-bf57-47967890a667"
+          ],
+          [
+            "SDC0_CMD",
+            4278,
+            "b69e5c07-782a-4648-82e8-b26159715e4f"
+          ],
+          [
+            "GND",
+            4142,
+            "d07c3acf-dab7-4b18-86fe-c6d5a676c0b7"
+          ]
+        ]
+      },
+      {
+        "n": "STATUS_LED",
+        "sg": 5855,
+        "tg": 6572,
+        "res": 0,
+        "info": [
+          22,
+          99,
+          306,
+          0,
+          0
+        ],
+        "seconds": 0.059,
+        "step": 0.025,
+        "w": 0.095,
+        "cl": 0.094,
+        "via": 0.3,
+        "drill": 0.15,
+        "lm": 7,
+        "plane": false,
+        "blockers": [
+          [
+            "FPC_GPIO_PC16",
+            66,
+            "d9d4c8c0-b49a-438e-bcac-504d4df15a69"
+          ],
+          [
+            "I2C1_SCL_PI7",
+            66,
+            "9bfb505d-56e3-4927-88e7-c717a88e8663"
+          ],
+          [
+            "I2C0_SCL_PI5",
+            51,
+            "fb8acac7-87e3-4631-baa5-1cb6fd9de70d"
+          ],
+          [
+            "+3V3",
+            18,
+            "5ba64859-23a3-41ab-9a00-0db17334cafc"
+          ],
+          [
+            "+3V3",
+            17,
+            "024c83a4-561e-4f1f-ba45-ebaac4bf7771"
+          ],
+          [
+            "GPIO_PC12",
+            16,
+            "U1.G2"
+          ],
+          [
+            "unconnected-(U1B-PC11-PadF3)",
+            14,
+            "U1.F3"
+          ],
+          [
+            "+3V3",
+            12,
+            "34e55a1d-0e3d-4f05-ab95-6b9ee6f4630a"
+          ]
+        ]
+      },
+      {
+        "n": "STATUS_LED",
+        "sg": 6572,
+        "tg": 5855,
+        "res": 0,
+        "info": [
+          99,
+          22,
+          1760335,
+          0,
+          0
+        ],
+        "seconds": 0.4,
+        "step": 0.025,
+        "w": 0.095,
+        "cl": 0.094,
+        "via": 0.3,
+        "drill": 0.15,
+        "lm": 7,
+        "plane": false,
+        "blockers": [
+          [
+            "HHPD",
+            8754,
+            "70838024-3a4b-4075-8bb8-7d382e7827c0"
+          ],
+          [
+            "I2C1_SCL_PI7",
+            5008,
+            "9c463740-0f36-4523-a480-2ecfc490a085"
+          ],
+          [
+            "+3V3_VCC_IO",
+            4176,
+            "a6a0591f-28f6-455b-bbe9-e0f04753f355"
+          ],
+          [
+            "I2C1_SDA_PI8",
+            4029,
+            "334a68e4-8844-407d-bf57-47967890a667"
+          ],
+          [
+            "GND",
+            3652,
+            "817a46e3-78f1-4744-9e09-1e0653bef2dc"
+          ],
+          [
+            "SDC0_CLK",
+            3618,
+            "8dd1b5f9-d728-4ed8-a44a-b2e7fda3c250"
+          ],
+          [
+            "SDC0_CMD",
+            3546,
+            "b02293d0-3b92-46c0-a206-1c51d5b73445"
+          ],
+          [
+            "+1V35_VCC_DRAM",
+            3539,
+            "ba0e676d-746a-47f0-a2b7-b42f3352c784"
+          ],
+          [
+            "GND",
+            3289,
+            "396b01a8-c4d7-4f74-89b2-f9c9860fa050"
+          ],
+          [
+            "HHPD",
+            2945,
+            "8c770843-a1f1-40c2-94cc-e91b374d7921"
+          ],
+          [
+            "GND",
+            2816,
+            "d07c3acf-dab7-4b18-86fe-c6d5a676c0b7"
+          ],
+          [
+            "I2C1_SDA_PI8",
+            2735,
+            "4fd7e0e7-7b7b-4e0f-a397-4881b9883734"
+          ]
+        ]
+      },
+      {
+        "n": "STATUS_LED",
+        "sg": 5855,
+        "tg": 6572,
+        "res": 0,
+        "info": [
+          83,
+          396,
+          1202,
+          0,
+          0
+        ],
+        "seconds": 0.206,
+        "step": 0.0125,
+        "w": 0.098,
+        "cl": 0.099,
+        "via": 0.3,
+        "drill": 0.15,
+        "lm": 7,
+        "plane": false,
+        "blockers": [
+          [
+            "FPC_GPIO_PC16",
+            131,
+            "d9d4c8c0-b49a-438e-bcac-504d4df15a69"
+          ],
+          [
+            "I2C1_SCL_PI7",
+            125,
+            "9bfb505d-56e3-4927-88e7-c717a88e8663"
+          ],
+          [
+            "I2C0_SCL_PI5",
+            103,
+            "fb8acac7-87e3-4631-baa5-1cb6fd9de70d"
+          ],
+          [
+            "+3V3",
+            37,
+            "024c83a4-561e-4f1f-ba45-ebaac4bf7771"
+          ],
+          [
+            "GPIO_PC12",
+            33,
+            "U1.G2"
+          ],
+          [
+            "unconnected-(U1B-PC11-PadF3)",
+            31,
+            "U1.F3"
+          ],
+          [
+            "+3V3",
+            30,
+            "5ba64859-23a3-41ab-9a00-0db17334cafc"
+          ],
+          [
+            "+3V3",
+            24,
+            "34e55a1d-0e3d-4f05-ab95-6b9ee6f4630a"
+          ]
+        ]
+      },
+      {
+        "n": "STATUS_LED",
+        "sg": 6572,
+        "tg": 5855,
+        "res": -2,
+        "info": [
+          396,
+          83,
+          5900001,
+          0,
+          0
+        ],
+        "seconds": 1.716,
+        "step": 0.0125,
+        "w": 0.098,
+        "cl": 0.099,
+        "via": 0.3,
+        "drill": 0.15,
+        "lm": 7,
+        "plane": false,
+        "blockers": [
+          [
+            "HHPD",
+            31362,
+            "70838024-3a4b-4075-8bb8-7d382e7827c0"
+          ],
+          [
+            "I2C1_SCL_PI7",
+            17975,
+            "9c463740-0f36-4523-a480-2ecfc490a085"
+          ],
+          [
+            "+1V35_VCC_DRAM",
+            14653,
+            "ba0e676d-746a-47f0-a2b7-b42f3352c784"
+          ],
+          [
+            "+3V3_VCC_IO",
+            13758,
+            "a6a0591f-28f6-455b-bbe9-e0f04753f355"
+          ],
+          [
+            "GND",
+            13649,
+            "817a46e3-78f1-4744-9e09-1e0653bef2dc"
+          ],
+          [
+            "GND",
+            11847,
+            "396b01a8-c4d7-4f74-89b2-f9c9860fa050"
+          ],
+          [
+            "GND",
+            11345,
+            "fedd408a-d530-4e18-8bfd-2a8bcb789e6f"
+          ],
+          [
+            "HHPD",
+            10645,
+            "8c770843-a1f1-40c2-94cc-e91b374d7921"
+          ],
+          [
+            "SDC0_CMD",
+            10114,
+            "b69e5c07-782a-4648-82e8-b26159715e4f"
+          ],
+          [
+            "GND",
+            9597,
+            "d07c3acf-dab7-4b18-86fe-c6d5a676c0b7"
+          ],
+          [
+            "GND",
+            9407,
+            "7bf0756e-5843-4058-af8c-0c3731be4d7b"
+          ],
+          [
+            "+1V35_VCC_DRAM",
+            9271,
+            "c78c3dbf-4670-4939-a6a4-6a766695f4ef"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "trial": "tf15",
+    "board_sha256": "18ffa2063cf70364ec9ca321cd04cb50a281f12b26f94683c509e0df8bdec012",
+    "opens": 64,
+    "violations": {},
+    "status_attempts": []
+  },
+  {
+    "trial": "tf16",
+    "board_sha256": "39d02b99729a5313e060bd753e35d816fe91f640cec0a34e93c001eb42a8a3ac",
+    "opens": 64,
+    "violations": {},
+    "local336": {
+      "D2.2-R7.2": 5.592431,
+      "D2.1-TF1.11": 1.925054,
+      "TF1.4-CC5.1": 2.103816,
+      "C3.1-DP40.4": null,
+      "C3.1-DP40.2": null,
+      "TF1.6-CC5.2": null,
+      "C3.2-TF1.10": null
+    },
+    "socket": "PASS",
+    "status_attempts": [
+      {
+        "n": "STATUS_LED",
+        "sg": 5855,
+        "tg": 6572,
+        "res": 0,
+        "info": [
+          21,
+          99,
+          295,
+          0,
+          0
+        ],
+        "seconds": 0.062,
+        "step": 0.025,
+        "w": 0.1,
+        "cl": 0.099,
+        "via": 0.3,
+        "drill": 0.15,
+        "lm": 7,
+        "plane": false,
+        "blockers": [
+          [
+            "FPC_GPIO_PC16",
+            60,
+            "d9d4c8c0-b49a-438e-bcac-504d4df15a69"
+          ],
+          [
+            "I2C1_SCL_PI7",
+            60,
+            "9bfb505d-56e3-4927-88e7-c717a88e8663"
+          ],
+          [
+            "I2C0_SCL_PI5",
+            47,
+            "fb8acac7-87e3-4631-baa5-1cb6fd9de70d"
+          ],
+          [
+            "+3V3",
+            18,
+            "5ba64859-23a3-41ab-9a00-0db17334cafc"
+          ],
+          [
+            "+3V3",
+            17,
+            "024c83a4-561e-4f1f-ba45-ebaac4bf7771"
+          ],
+          [
+            "GPIO_PC12",
+            17,
+            "U1.G2"
+          ],
+          [
+            "unconnected-(U1B-PC11-PadF3)",
+            15,
+            "U1.F3"
+          ],
+          [
+            "+3V3",
+            12,
+            "34e55a1d-0e3d-4f05-ab95-6b9ee6f4630a"
+          ]
+        ]
+      },
+      {
+        "n": "STATUS_LED",
+        "sg": 6572,
+        "tg": 5855,
+        "res": 0,
+        "info": [
+          99,
+          21,
+          1445015,
+          0,
+          0
+        ],
+        "seconds": 0.357,
+        "step": 0.025,
+        "w": 0.1,
+        "cl": 0.099,
+        "via": 0.3,
+        "drill": 0.15,
+        "lm": 7,
+        "plane": false,
+        "blockers": [
+          [
+            "I2C1_SDA_PI8",
+            3435,
+            "334a68e4-8844-407d-bf57-47967890a667"
+          ],
+          [
+            "GND",
+            3278,
+            "d07c3acf-dab7-4b18-86fe-c6d5a676c0b7"
+          ],
+          [
+            "+3V3_VCC_IO",
+            3091,
+            "a6a0591f-28f6-455b-bbe9-e0f04753f355"
+          ],
+          [
+            "SDC0_CLK",
+            2905,
+            "8dd1b5f9-d728-4ed8-a44a-b2e7fda3c250"
+          ],
+          [
+            "+3V3_VCC_IO",
+            2881,
+            "6abfa383-7bac-409f-85e9-3a9fb185d2f8"
+          ],
+          [
+            "GND",
+            2518,
+            "396b01a8-c4d7-4f74-89b2-f9c9860fa050"
+          ],
+          [
+            "GND",
+            2515,
+            "72922a22-b353-4e45-914e-3361488d18a5"
+          ],
+          [
+            "SDC0_CMD",
+            2511,
+            "b02293d0-3b92-46c0-a206-1c51d5b73445"
+          ],
+          [
+            "GND",
+            2369,
+            "TF1.6"
+          ],
+          [
+            "HHPD",
+            2349,
+            "70838024-3a4b-4075-8bb8-7d382e7827c0"
+          ],
+          [
+            "SDC0_D0",
+            2158,
+            "5ac17e9c-0faf-4a24-b32f-bfeb5ffc98fa"
+          ],
+          [
+            "SDC0_CMD",
+            2115,
+            "6f146f1d-931e-41fc-898f-2a537d106865"
+          ]
+        ]
+      },
+      {
+        "n": "STATUS_LED",
+        "sg": 5855,
+        "tg": 6572,
+        "res": 0,
+        "info": [
+          30,
+          154,
+          464,
+          0,
+          0
+        ],
+        "seconds": 0.099,
+        "step": 0.02,
+        "w": 0.1,
+        "cl": 0.095,
+        "via": 0.3,
+        "drill": 0.15,
+        "lm": 7,
+        "plane": false,
+        "blockers": [
+          [
+            "FPC_GPIO_PC16",
+            88,
+            "d9d4c8c0-b49a-438e-bcac-504d4df15a69"
+          ],
+          [
+            "I2C1_SCL_PI7",
+            78,
+            "9bfb505d-56e3-4927-88e7-c717a88e8663"
+          ],
+          [
+            "I2C0_SCL_PI5",
+            65,
+            "fb8acac7-87e3-4631-baa5-1cb6fd9de70d"
+          ],
+          [
+            "+3V3",
+            25,
+            "024c83a4-561e-4f1f-ba45-ebaac4bf7771"
+          ],
+          [
+            "unconnected-(U1B-PC11-PadF3)",
+            20,
+            "U1.F3"
+          ],
+          [
+            "+3V3",
+            19,
+            "5ba64859-23a3-41ab-9a00-0db17334cafc"
+          ],
+          [
+            "GPIO_PC12",
+            19,
+            "U1.G2"
+          ],
+          [
+            "+3V3",
+            14,
+            "34e55a1d-0e3d-4f05-ab95-6b9ee6f4630a"
+          ]
+        ]
+      },
+      {
+        "n": "STATUS_LED",
+        "sg": 6572,
+        "tg": 5855,
+        "res": 0,
+        "info": [
+          154,
+          30,
+          2377722,
+          0,
+          0
+        ],
+        "seconds": 0.587,
+        "step": 0.02,
+        "w": 0.1,
+        "cl": 0.095,
+        "via": 0.3,
+        "drill": 0.15,
+        "lm": 7,
+        "plane": false,
+        "blockers": [
+          [
+            "GND",
+            5089,
+            "d07c3acf-dab7-4b18-86fe-c6d5a676c0b7"
+          ],
+          [
+            "+3V3_VCC_IO",
+            4420,
+            "a6a0591f-28f6-455b-bbe9-e0f04753f355"
+          ],
+          [
+            "I2C1_SDA_PI8",
+            4350,
+            "334a68e4-8844-407d-bf57-47967890a667"
+          ],
+          [
+            "+3V3_VCC_IO",
+            4116,
+            "6abfa383-7bac-409f-85e9-3a9fb185d2f8"
+          ],
+          [
+            "GND",
+            3745,
+            "TF1.6"
+          ],
+          [
+            "SDC0_CLK",
+            3684,
+            "8dd1b5f9-d728-4ed8-a44a-b2e7fda3c250"
+          ],
+          [
+            "GND",
+            3443,
+            "396b01a8-c4d7-4f74-89b2-f9c9860fa050"
+          ],
+          [
+            "SDC0_D0",
+            3403,
+            "5ac17e9c-0faf-4a24-b32f-bfeb5ffc98fa"
+          ],
+          [
+            "GND",
+            3312,
+            "72922a22-b353-4e45-914e-3361488d18a5"
+          ],
+          [
+            "GND",
+            3142,
+            "817a46e3-78f1-4744-9e09-1e0653bef2dc"
+          ],
+          [
+            "SDC0_CMD",
+            3044,
+            "6f146f1d-931e-41fc-898f-2a537d106865"
+          ],
+          [
+            "HHPD",
+            2997,
+            "70838024-3a4b-4075-8bb8-7d382e7827c0"
+          ]
+        ]
+      },
+      {
+        "n": "STATUS_LED",
+        "sg": 5855,
+        "tg": 6572,
+        "res": 0,
+        "info": [
+          22,
+          99,
+          306,
+          0,
+          0
+        ],
+        "seconds": 0.059,
+        "step": 0.025,
+        "w": 0.095,
+        "cl": 0.094,
+        "via": 0.3,
+        "drill": 0.15,
+        "lm": 7,
+        "plane": false,
+        "blockers": [
+          [
+            "FPC_GPIO_PC16",
+            66,
+            "d9d4c8c0-b49a-438e-bcac-504d4df15a69"
+          ],
+          [
+            "I2C1_SCL_PI7",
+            66,
+            "9bfb505d-56e3-4927-88e7-c717a88e8663"
+          ],
+          [
+            "I2C0_SCL_PI5",
+            51,
+            "fb8acac7-87e3-4631-baa5-1cb6fd9de70d"
+          ],
+          [
+            "+3V3",
+            18,
+            "5ba64859-23a3-41ab-9a00-0db17334cafc"
+          ],
+          [
+            "+3V3",
+            17,
+            "024c83a4-561e-4f1f-ba45-ebaac4bf7771"
+          ],
+          [
+            "GPIO_PC12",
+            16,
+            "U1.G2"
+          ],
+          [
+            "unconnected-(U1B-PC11-PadF3)",
+            14,
+            "U1.F3"
+          ],
+          [
+            "+3V3",
+            12,
+            "34e55a1d-0e3d-4f05-ab95-6b9ee6f4630a"
+          ]
+        ]
+      },
+      {
+        "n": "STATUS_LED",
+        "sg": 6572,
+        "tg": 5855,
+        "res": 0,
+        "info": [
+          99,
+          22,
+          1615933,
+          0,
+          0
+        ],
+        "seconds": 0.359,
+        "step": 0.025,
+        "w": 0.095,
+        "cl": 0.094,
+        "via": 0.3,
+        "drill": 0.15,
+        "lm": 7,
+        "plane": false,
+        "blockers": [
+          [
+            "SDC0_CLK",
+            22125,
+            "8dd1b5f9-d728-4ed8-a44a-b2e7fda3c250"
+          ],
+          [
+            "I2C0_SCL_PI5",
+            11102,
+            "DP40.15"
+          ],
+          [
+            "SDC0_CLK",
+            10447,
+            "3c18ee35-5b96-4d7e-bf42-048a6170ff6c"
+          ],
+          [
+            "+3V3",
+            9918,
+            "DP40.17"
+          ],
+          [
+            "SDC0_CMD",
+            7365,
+            "fe8cbd0d-0301-4c8d-be56-a85cf86d8d92"
+          ],
+          [
+            "UART5_RX_PH3",
+            5298,
+            "DP40.13"
+          ],
+          [
+            "GND",
+            4621,
+            "f538a92b-64a3-434f-bfae-3ddb405435d8"
+          ],
+          [
+            "I2C1_SDA_PI8",
+            4029,
+            "334a68e4-8844-407d-bf57-47967890a667"
+          ],
+          [
+            "GND",
+            3564,
+            "d07c3acf-dab7-4b18-86fe-c6d5a676c0b7"
+          ],
+          [
+            "+3V3_VCC_IO",
+            3123,
+            "a6a0591f-28f6-455b-bbe9-e0f04753f355"
+          ],
+          [
+            "SDC0_CMD",
+            2873,
+            "b02293d0-3b92-46c0-a206-1c51d5b73445"
+          ],
+          [
+            "+3V3_VCC_IO",
+            2873,
+            "6abfa383-7bac-409f-85e9-3a9fb185d2f8"
+          ]
+        ]
+      },
+      {
+        "n": "STATUS_LED",
+        "sg": 5855,
+        "tg": 6572,
+        "res": 0,
+        "info": [
+          83,
+          396,
+          1203,
+          0,
+          0
+        ],
+        "seconds": 0.211,
+        "step": 0.0125,
+        "w": 0.098,
+        "cl": 0.099,
+        "via": 0.3,
+        "drill": 0.15,
+        "lm": 7,
+        "plane": false,
+        "blockers": [
+          [
+            "FPC_GPIO_PC16",
+            132,
+            "d9d4c8c0-b49a-438e-bcac-504d4df15a69"
+          ],
+          [
+            "I2C1_SCL_PI7",
+            125,
+            "9bfb505d-56e3-4927-88e7-c717a88e8663"
+          ],
+          [
+            "I2C0_SCL_PI5",
+            103,
+            "fb8acac7-87e3-4631-baa5-1cb6fd9de70d"
+          ],
+          [
+            "+3V3",
+            37,
+            "024c83a4-561e-4f1f-ba45-ebaac4bf7771"
+          ],
+          [
+            "GPIO_PC12",
+            33,
+            "U1.G2"
+          ],
+          [
+            "unconnected-(U1B-PC11-PadF3)",
+            31,
+            "U1.F3"
+          ],
+          [
+            "+3V3",
+            30,
+            "5ba64859-23a3-41ab-9a00-0db17334cafc"
+          ],
+          [
+            "+3V3",
+            24,
+            "34e55a1d-0e3d-4f05-ab95-6b9ee6f4630a"
+          ]
+        ]
+      },
+      {
+        "n": "STATUS_LED",
+        "sg": 6572,
+        "tg": 5855,
+        "res": -2,
+        "info": [
+          396,
+          83,
+          5900001,
+          0,
+          0
+        ],
+        "seconds": 1.878,
+        "step": 0.0125,
+        "w": 0.098,
+        "cl": 0.099,
+        "via": 0.3,
+        "drill": 0.15,
+        "lm": 7,
+        "plane": false,
+        "blockers": [
+          [
+            "GND",
+            11607,
+            "d07c3acf-dab7-4b18-86fe-c6d5a676c0b7"
+          ],
+          [
+            "+3V3_VCC_IO",
+            10176,
+            "a6a0591f-28f6-455b-bbe9-e0f04753f355"
+          ],
+          [
+            "+3V3_VCC_IO",
+            9623,
+            "6abfa383-7bac-409f-85e9-3a9fb185d2f8"
+          ],
+          [
+            "SDC0_D3",
+            8005,
+            "bb1bdcce-1b06-461f-8db2-ce1685b9b1ec"
+          ],
+          [
+            "GND",
+            7700,
+            "396b01a8-c4d7-4f74-89b2-f9c9860fa050"
+          ],
+          [
+            "GND",
+            7490,
+            "TF1.6"
+          ],
+          [
+            "GND",
+            7293,
+            "72922a22-b353-4e45-914e-3361488d18a5"
+          ],
+          [
+            "SDC0_CMD",
+            7057,
+            "b02293d0-3b92-46c0-a206-1c51d5b73445"
+          ],
+          [
+            "+3V3_VCC_IO",
+            6805,
+            "5a93fe8f-e93e-49b1-a007-9d4bfc1c383a"
+          ],
+          [
+            "+1V35_VCC_DRAM",
+            6759,
+            "ba0e676d-746a-47f0-a2b7-b42f3352c784"
+          ],
+          [
+            "HHPD",
+            6647,
+            "70838024-3a4b-4075-8bb8-7d382e7827c0"
+          ],
+          [
+            "GND",
+            6274,
+            "817a46e3-78f1-4744-9e09-1e0653bef2dc"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "trial": "tf17",
+    "board_sha256": "200a21d4481a1628a0e02d6f33d593267f61d43e79b57e63d83f441eb9a16b8c",
+    "opens": 64,
+    "violations": {
+      "clearance": 1
+    },
+    "status_attempts": []
+  },
+  {
+    "trial": "tf18",
+    "board_sha256": "03b3387b1d1c48687970dfa551f4cc189f18565eed3182a3b1bc59b06c954c3f",
+    "opens": 64,
+    "violations": {
+      "clearance": 1
+    },
+    "status_attempts": []
+  },
+  {
+    "trial": "tf19",
+    "board_sha256": "d9d68acb47ccee78bee5fb277527f4a90fd1758a1ea9ab771463417cec5ccef2",
+    "opens": 64,
+    "violations": {
+      "clearance": 1
+    },
+    "status_attempts": []
+  },
+  {
+    "trial": "tf20",
+    "board_sha256": "ac43845451633150a3a1f67da3afca676140ad924901fe03c0bd89ba6f341946",
+    "opens": 64,
+    "violations": {},
+    "socket": "PASS",
+    "status_attempts": []
+  }
+]

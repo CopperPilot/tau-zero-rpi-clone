@@ -1,0 +1,139 @@
+{
+  "id": "socket",
+  "stage": "engineering",
+  "title": "Hirose, note 3",
+  "status": "FAIL",
+  "findings": [
+    {
+      "severity": "error",
+      "message": "[requirement] 1 front copper features inside package exclusion or review margin",
+      "where": "TF1 area side_middle",
+      "fix": "Check the source drawing and reroute the affected contacts"
+    },
+    {
+      "severity": "error",
+      "message": "[requirement] 1 front copper features inside package exclusion or review margin",
+      "where": "TF1 area long",
+      "fix": "Check the source drawing and reroute the affected contacts"
+    },
+    {
+      "severity": "error",
+      "message": "[requirement] 3 front copper features inside package exclusion or review margin",
+      "where": "TF1 area cross",
+      "fix": "Check the source drawing and reroute the affected contacts"
+    }
+  ],
+  "metrics": {
+    "package_keepouts": {
+      "TF1": {
+        "source": "Hirose EDC-325165-00-00 rev 1, 02 Sep 2024, sheet 1, note 3 and recommended mounting side artwork. https://s3.amazonaws.com/snapeda/datasheet/DM3AT-SF-PEJM5_Hirose.pdf#page=1",
+        "sha256": "90ae91dd43965a160e7710be663d18c77dda09768d594a0db07ae18ce6d21cab",
+        "basis": "dimensions",
+        "lcsc": "C114218",
+        "registration_mm": 0.0,
+        "margin_mm": 0.1,
+        "pins": 14,
+        "regions": {
+          "side_start": {
+            "bounds_mm": [
+              165.08999999999997,
+              112.55,
+              168.33999999999997,
+              113.30000000000001
+            ],
+            "gap_mm": 0.0,
+            "findings": [],
+            "shared_edges_mm": {
+              "TF1.10": 0.75
+            },
+            "other_gap_mm": 0.25
+          },
+          "side_middle": {
+            "bounds_mm": [
+              169.54,
+              112.55000000000001,
+              173.14,
+              113.30000000000001
+            ],
+            "gap_mm": 0.0,
+            "findings": [
+              {
+                "kind": "pad",
+                "id": "R7.2",
+                "net": "Net-(D2-A)",
+                "gap_mm": 0.0,
+                "contact": true
+              }
+            ],
+            "shared_edges_mm": {
+              "TF1.10": 0.75
+            },
+            "other_gap_mm": 0.0
+          },
+          "long": {
+            "bounds_mm": [
+              170.94,
+              111.5,
+              178.54,
+              112.20000000000002
+            ],
+            "gap_mm": 0.0,
+            "findings": [
+              {
+                "kind": "via",
+                "id": "87d83b29-e3a3-41c4-800d-9983b9733572",
+                "net": "+3V3",
+                "gap_mm": 0.0,
+                "contact": true
+              }
+            ]
+          },
+          "cross": {
+            "bounds_mm": [
+              169.64,
+              102.80000000000001,
+              171.23999999999998,
+              111.50000000000001
+            ],
+            "gap_mm": 0.0,
+            "findings": [
+              {
+                "kind": "track",
+                "id": "9dd34485-8b51-4c11-bf92-0a5803959598",
+                "net": "+5V",
+                "gap_mm": 0.0,
+                "contact": true
+              },
+              {
+                "kind": "via",
+                "id": "c1dec0e6-774f-4cb1-aabf-d27d0c19c4a1",
+                "net": "HHPD",
+                "gap_mm": 0.0,
+                "contact": true
+              },
+              {
+                "kind": "via",
+                "id": "dce6a9dd-dae1-42b2-bfa1-fcd16c36536b",
+                "net": "+5V",
+                "gap_mm": 0.0,
+                "contact": true
+              }
+            ]
+          },
+          "end": {
+            "bounds_mm": [
+              179.34,
+              100.60000000000001,
+              180.69,
+              103.15000000000002
+            ],
+            "gap_mm": 0.55,
+            "findings": []
+          }
+        }
+      }
+    }
+  },
+  "evidence": [],
+  "seconds": 0.0
+}
