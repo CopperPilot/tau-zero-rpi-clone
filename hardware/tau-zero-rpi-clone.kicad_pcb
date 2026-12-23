@@ -42450,7 +42450,7 @@
 	(footprint "lcsc:R_Yageo_RC0201"
 		(layer "B.Cu")
 		(uuid "eb0fe8a3-f99b-4366-b881-e5bfe2237687")
-		(at 140.435 112.025)
+		(at 140.475 112.15)
 		(descr "Yageo Chip Resistor Surface Mount, Mounting V10 p4 Table 1, 0201 reflow")
 		(property "Reference" "R4"
 			(at 0 1.05 180)
@@ -74983,14 +74983,6 @@
 		(uuid "fc8ed2f4-061e-4c82-8140-bcc5d957865c")
 	)
 	(segment
-		(start 140.11 112.025)
-		(end 140.11 112.474)
-		(width 0.15)
-		(layer "B.Cu")
-		(net "+3V3")
-		(uuid "03ff8d60-91c6-4b08-aba5-9b22afb70d93")
-	)
-	(segment
 		(start 123.61 105.62)
 		(end 123.61 105.1933)
 		(width 0.25)
@@ -75183,6 +75175,14 @@
 		(uuid "60a1edf9-4f7f-450e-93a7-c8159a6dbf31")
 	)
 	(segment
+		(start 140.15 112.434)
+		(end 139.92 112.664)
+		(width 0.15)
+		(layer "B.Cu")
+		(net "+3V3")
+		(uuid "682bfcfe-f64c-43fb-8c30-6b755843bdde")
+	)
+	(segment
 		(start 172.35 110.81)
 		(end 171.9 110.81)
 		(width 0.21)
@@ -75293,6 +75293,14 @@
 		(layer "B.Cu")
 		(net "+3V3")
 		(uuid "93faba2f-f0a8-4a2d-8f04-8194521a6aeb")
+	)
+	(segment
+		(start 140.15 112.15)
+		(end 140.15 112.434)
+		(width 0.15)
+		(layer "B.Cu")
+		(net "+3V3")
+		(uuid "9485e381-049d-492a-aca9-e6443c43d0be")
 	)
 	(segment
 		(start 121.67 109.35)
@@ -75557,14 +75565,6 @@
 		(layer "B.Cu")
 		(net "+3V3")
 		(uuid "f6509d87-2340-415f-a1b3-85b7f73a7491")
-	)
-	(segment
-		(start 140.11 112.474)
-		(end 139.92 112.664)
-		(width 0.15)
-		(layer "B.Cu")
-		(net "+3V3")
-		(uuid "f86b3d62-1a60-48ff-8083-b7335717cb4d")
 	)
 	(segment
 		(start 130.255 105.45)
@@ -83095,20 +83095,20 @@
 		(uuid "f4668441-0395-4e5b-82c5-411c3fdd336e")
 	)
 	(segment
-		(start 140.76 111.895)
-		(end 140.76 112.025)
+		(start 140.51 111.645)
+		(end 140.8 111.935)
 		(width 0.115)
 		(layer "B.Cu")
 		(net "Net-(D1-A)")
-		(uuid "15bef048-6bf5-41f1-870e-00cd90c5f88f")
+		(uuid "74bf7ee6-56a4-4975-af8a-51028118fdfe")
 	)
 	(segment
-		(start 140.51 111.645)
-		(end 140.76 111.895)
+		(start 140.8 111.935)
+		(end 140.8 112.15)
 		(width 0.115)
 		(layer "B.Cu")
 		(net "Net-(D1-A)")
-		(uuid "4944c1c3-957b-4cde-a014-b73d146fb98c")
+		(uuid "fc2a9489-93b4-49e6-a4f2-466c862f71e4")
 	)
 	(segment
 		(start 138.84 96)
