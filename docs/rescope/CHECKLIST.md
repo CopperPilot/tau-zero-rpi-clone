@@ -65,10 +65,10 @@ Legend: [x] done · [~] partial or carried evidence · [ ] open · (H) needs a h
 - [ ] R7.02 Antenna clearance and matching review (EM simulation optional; (H) if required)
 
 ## R8 Factory DFM, assembly and package (carry 07.x/08.x)
-- [~] R8.01 [34 factory checks](parts-v310/factory.json) on 7db88c03, 802 danger and 860 warnings. [76 listed silk markers](parts-v310/silk.csv).
+- [~] R8.01 [34 factory checks](legend-v311/comparison.json) on 6f723ce2, 730 dangers and 834 warnings. [Silk to hole and line width clear](legend-v311/README.md).
 - [~] R8.02 [719 through vias on one span](hdmi-v308/evidence.json). Check filled via eligibility and plating with the supplier.
 - [ ] R8.03 BOM/CPL rotations verified against the JLC preview, including BGAs and bottom-side parts
-- [~] R8.04 [7db88c03 scratch package](parts-v310/package.json) matched 13 Gerbers and two drills. Repeat on release board.
+- [~] R8.04 [6f723ce2 scratch package](legend-v311/package.json) matched 13 Gerbers and two drills. Repeat on release board.
 - [~] R8.05 [Five-board fitted parts estimate $215.58](parts-v310/availability.csv). Board and assembly estimates remain open.
 - [ ] R8.06 (H) JLC quote and engineering confirmation
 - [ ] R8.07 Checklist reviews recorded against the new board fingerprint
