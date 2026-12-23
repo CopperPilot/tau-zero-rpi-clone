@@ -9,7 +9,7 @@ d["product"]["summary"] = ("65 x 30 mm 6-layer Allwinner H616/H618 quad-core Cor
                            "16-bit DDR3L, AXP313A PMIC, 16 MB SPI NOR, Wi-Fi 4 + BT 4.1 (AMPAK AP6212), Mini-HDMI, dual "
                            "USB-C, MicroSD, 24-pin FPC and 40-pin GPIO, for JLCPCB standard 6-layer PCBA (no HDI).")
 f = d["fab"]
-f.update(layers=6, thickness_mm=1.6, assembly_sides=["top", "bottom"], via_process="POFV_epoxy_filled_capped",
+f.update(layers=6, thickness_mm=1.6, jlc_lcsc_stock_boards=5, assembly_sides=["top", "bottom"], via_process="POFV_epoxy_filled_capped",
          min_clearance_mm=0.09, min_track_mm=0.09, min_via_drill_mm=0.15, min_via_diameter_mm=0.3,
          min_hole_clearance_mm=0.2, min_copper_to_edge_mm=0.3,
          stackup=("JLC06161H-3313, 1.6 mm: F.Cu (sig) / 3313 0.0994 / In1 GND / core 0.55 / In2 sig / 2116 0.1088 / "

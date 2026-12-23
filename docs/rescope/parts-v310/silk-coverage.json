@@ -1,0 +1,31 @@
+{
+  "check": "Silkscreen layer analysis > Silkscreen to hole",
+  "viewer_limit": 50,
+  "rows": [
+    {
+      "layer": "Top silkscreen",
+      "severity": "danger",
+      "listed": 50,
+      "captured": 50,
+      "located": 50,
+      "unlocated": []
+    },
+    {
+      "layer": "Bottom silkscreen",
+      "severity": "danger",
+      "listed": 22,
+      "captured": 22,
+      "located": 22,
+      "unlocated": []
+    },
+    {
+      "layer": "Bottom silkscreen",
+      "severity": "warning",
+      "listed": 4,
+      "captured": 4,
+      "located": 4,
+      "unlocated": []
+    }
+  ],
+  "incomplete": true
+}
