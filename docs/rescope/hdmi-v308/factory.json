@@ -1,0 +1,270 @@
+{
+  "previous": {
+    "filename": "Tau6L-4cbf8921-DFM-ONLY.zip",
+    "sha256": "c1614c657ed41e976e2926e55d3fa22c202bafb32f2cb32532f616e0f3475565",
+    "summary": {
+      "state": "findings",
+      "analyzed": 34,
+      "danger": 821,
+      "warning": 848,
+      "checks": 34,
+      "unanalyzed": 0
+    },
+    "problems": [
+      {
+        "check": "Trace width",
+        "danger": 153,
+        "warning": 0
+      },
+      {
+        "check": "",
+        "danger": 150,
+        "warning": 0
+      },
+      {
+        "check": "",
+        "danger": 95,
+        "warning": 94
+      },
+      {
+        "check": "tht to smd",
+        "danger": 91,
+        "warning": 9
+      },
+      {
+        "check": "Pad spacing",
+        "danger": 76,
+        "warning": 194
+      },
+      {
+        "check": "Trace spacing",
+        "danger": 73,
+        "warning": 49
+      },
+      {
+        "check": "Silkscreen to hole",
+        "danger": 72,
+        "warning": 4
+      },
+      {
+        "check": "Trace spacing",
+        "danger": 60,
+        "warning": 2
+      },
+      {
+        "check": "",
+        "danger": 30,
+        "warning": 7
+      },
+      {
+        "check": "Via to pad",
+        "danger": 10,
+        "warning": 9
+      },
+      {
+        "check": "Soldermask bridge",
+        "danger": 7,
+        "warning": 18
+      },
+      {
+        "check": "Solder mask opening exposing trace",
+        "danger": 3,
+        "warning": 68
+      },
+      {
+        "check": "Plated through-hole to trace clearance",
+        "danger": 1,
+        "warning": 164
+      },
+      {
+        "check": "Via placed within a pad",
+        "danger": 0,
+        "warning": 61
+      },
+      {
+        "check": "BGA pad",
+        "danger": 0,
+        "warning": 50
+      },
+      {
+        "check": "Unconnected via",
+        "danger": 0,
+        "warning": 50
+      },
+      {
+        "check": "Silkscreen line width",
+        "danger": 0,
+        "warning": 20
+      },
+      {
+        "check": "Pth without pad",
+        "danger": 0,
+        "warning": 20
+      },
+      {
+        "check": "Slot width check",
+        "danger": 0,
+        "warning": 12
+      },
+      {
+        "check": "Plated through-hole spacing",
+        "danger": 0,
+        "warning": 6
+      },
+      {
+        "check": "Negative soldermask expansion",
+        "danger": 0,
+        "warning": 5
+      },
+      {
+        "check": "Sharp trace corner",
+        "danger": 0,
+        "warning": 3
+      },
+      {
+        "check": "Missing plated through-hole",
+        "danger": 0,
+        "warning": 2
+      },
+      {
+        "check": "Fiducial",
+        "danger": 0,
+        "warning": 1
+      }
+    ]
+  },
+  "current": {
+    "filename": "Tau6L-4756bbf7-DFM-ONLY.zip",
+    "sha256": "b02aab39b049c5798141634af4538ccb79ddc72e05dc1d0d58563c9f89eecd46",
+    "summary": {
+      "state": "findings",
+      "analyzed": 34,
+      "danger": 817,
+      "warning": 848,
+      "checks": 34,
+      "unanalyzed": 0
+    },
+    "problems": [
+      {
+        "check": "Trace width",
+        "danger": 153,
+        "warning": 0
+      },
+      {
+        "check": "",
+        "danger": 150,
+        "warning": 0
+      },
+      {
+        "check": "",
+        "danger": 95,
+        "warning": 94
+      },
+      {
+        "check": "tht to smd",
+        "danger": 91,
+        "warning": 9
+      },
+      {
+        "check": "Trace spacing",
+        "danger": 73,
+        "warning": 49
+      },
+      {
+        "check": "Silkscreen to hole",
+        "danger": 72,
+        "warning": 4
+      },
+      {
+        "check": "Pad spacing",
+        "danger": 71,
+        "warning": 191
+      },
+      {
+        "check": "Trace spacing",
+        "danger": 61,
+        "warning": 2
+      },
+      {
+        "check": "",
+        "danger": 30,
+        "warning": 7
+      },
+      {
+        "check": "Via to pad",
+        "danger": 10,
+        "warning": 9
+      },
+      {
+        "check": "Soldermask bridge",
+        "danger": 7,
+        "warning": 18
+      },
+      {
+        "check": "Solder mask opening exposing trace",
+        "danger": 3,
+        "warning": 68
+      },
+      {
+        "check": "Plated through-hole to trace clearance",
+        "danger": 1,
+        "warning": 164
+      },
+      {
+        "check": "Via placed within a pad",
+        "danger": 0,
+        "warning": 62
+      },
+      {
+        "check": "BGA pad",
+        "danger": 0,
+        "warning": 50
+      },
+      {
+        "check": "Unconnected via",
+        "danger": 0,
+        "warning": 50
+      },
+      {
+        "check": "Silkscreen line width",
+        "danger": 0,
+        "warning": 22
+      },
+      {
+        "check": "Pth without pad",
+        "danger": 0,
+        "warning": 20
+      },
+      {
+        "check": "Slot width check",
+        "danger": 0,
+        "warning": 12
+      },
+      {
+        "check": "Plated through-hole spacing",
+        "danger": 0,
+        "warning": 6
+      },
+      {
+        "check": "Negative soldermask expansion",
+        "danger": 0,
+        "warning": 5
+      },
+      {
+        "check": "Sharp trace corner",
+        "danger": 0,
+        "warning": 3
+      },
+      {
+        "check": "Missing plated through-hole",
+        "danger": 0,
+        "warning": 2
+      },
+      {
+        "check": "Fiducial",
+        "danger": 0,
+        "warning": 1
+      }
+    ]
+  }
+}

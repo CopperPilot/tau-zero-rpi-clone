@@ -1,0 +1,727 @@
+{
+  "baseline": {
+    "sha256": "767ba22eb8059241792f4bff2458a884396a11edd698562fb1056a4ce70fd0fc",
+    "saved": {
+      "opens": 117,
+      "parity": 0,
+      "items": {
+        "error/clearance": 181,
+        "error/hole_clearance": 179,
+        "warning/silk_over_copper": 2,
+        "warning/via_dangling": 73,
+        "warning/track_not_centered_on_via": 17,
+        "warning/isolated_copper": 6
+      }
+    },
+    "refill": {
+      "opens": 117,
+      "parity": 0,
+      "items": {
+        "warning/silk_over_copper": 2,
+        "warning/via_dangling": 73,
+        "warning/track_not_centered_on_via": 17,
+        "warning/isolated_copper": 6
+      }
+    }
+  },
+  "clean": {
+    "sha256": "c0379eb4935be715355ff8b572282241145f53d62f4bb3b0bd46b7b3cbd3fce5",
+    "saved": {
+      "opens": 117,
+      "parity": 0,
+      "items": {
+        "warning/silk_over_copper": 2,
+        "warning/via_dangling": 73,
+        "warning/track_not_centered_on_via": 17,
+        "warning/isolated_copper": 6
+      }
+    },
+    "refill": {
+      "opens": 117,
+      "parity": 0,
+      "items": {
+        "warning/silk_over_copper": 2,
+        "warning/via_dangling": 73,
+        "warning/track_not_centered_on_via": 17,
+        "warning/isolated_copper": 6
+      }
+    }
+  },
+  "a2": {
+    "sha256": "31ce46c7beb5e7f73b59763363b0bbffb34f5aa51de2a748c6c6576b0bb76a7a",
+    "saved": {
+      "opens": 113,
+      "parity": 0,
+      "items": {
+        "warning/via_dangling": 59
+      }
+    },
+    "refill": {
+      "opens": 113,
+      "parity": 0,
+      "items": {
+        "warning/via_dangling": 59
+      }
+    }
+  },
+  "h1": {
+    "sha256": "0a3afe1a94f705ec7008b27a85de71c1a93fabb9274f23390c367f729bdbf588",
+    "saved": {
+      "opens": 105,
+      "parity": 0,
+      "items": {
+        "warning/via_dangling": 59
+      }
+    },
+    "refill": {
+      "opens": 105,
+      "parity": 0,
+      "items": {
+        "warning/via_dangling": 59
+      }
+    }
+  },
+  "via_structure": {
+    "status": "WARN",
+    "metrics": {
+      "vias": 719,
+      "via_spans": 1,
+      "via_types": 4,
+      "hdi": "none",
+      "spans": {
+        "F.Cu-B.Cu": 719
+      }
+    },
+    "findings": [
+      "4 through-via sizes (0.15/0.3 x256, 0.25/0.45 x235, 0.2/0.4 x138, 0.15/0.35 x90): use one signal via and at most one power via"
+    ]
+  },
+  "courtyards": {
+    "status": "WARN",
+    "metrics": {
+      "lands_outside_board": [],
+      "lands_crossing_edge": [],
+      "pads_outside_courtyard": 30
+    },
+    "findings": [
+      "30 footprints have pads outside their courtyard: Q2 by 1.0 mm, ED12 by 0.876 mm, CP26 by 0.863 mm, TYPEC1 by 0.86 mm, TYPEC2 by 0.86 mm, D17 by 0.85 mm, HDMI1 by 0.74 mm, U61 by 0.648 mm, UW1 by 0.64 mm, Q5 by 0.6 mm, Q4 by 0.6 mm, ED11 by 0.545 mm"
+    ]
+  },
+  "edge_clearance": {
+    "status": "FAIL",
+    "metrics": {
+      "edge_clearance": {
+        "min_part_to_edge_mm": 1.0,
+        "checked": 191,
+        "close": [
+          {
+            "ref": "U3",
+            "edge_mm": 0.332,
+            "at": [
+              161.64,
+              91.92
+            ]
+          },
+          {
+            "ref": "C40",
+            "edge_mm": 0.38,
+            "at": [
+              163.9,
+              91.2
+            ]
+          },
+          {
+            "ref": "CC7",
+            "edge_mm": 0.64,
+            "at": [
+              164.95,
+              91.55
+            ]
+          },
+          {
+            "ref": "U7",
+            "edge_mm": 0.725,
+            "at": [
+              155.82,
+              91.73
+            ]
+          }
+        ],
+        "nearest_part": {
+          "ref": "TYPEC1",
+          "edge_mm": 0.0
+        },
+        "needs_rails": true
+      }
+    },
+    "findings": [
+      "4 parts within 1.0 mm of the board edge: U3 0.332 mm, C40 0.38 mm, CC7 0.64 mm, U7 0.725 mm",
+      "TYPEC1 is 0.0 mm from the edge (assembler limit 2.5 mm): order the railed panel (`rea-hw fab` panel, 5 mm rails), not single boards"
+    ]
+  },
+  "tht_smd": {
+    "status": "WARN",
+    "metrics": {
+      "tht_smd": {
+        "min_mm": 2.03,
+        "parts": 66,
+        "worst": [
+          {
+            "smd": "CP26.2",
+            "tht": "HDMI1.20",
+            "gap_mm": 0.058
+          },
+          {
+            "smd": "RS8.1",
+            "tht": "TYPEC2.4",
+            "gap_mm": 0.128
+          },
+          {
+            "smd": "UW1.33",
+            "tht": "DP40.31",
+            "gap_mm": 0.13
+          },
+          {
+            "smd": "R47.1",
+            "tht": "TYPEC1.4",
+            "gap_mm": 0.16
+          },
+          {
+            "smd": "R48.2",
+            "tht": "TYPEC2.1",
+            "gap_mm": 0.16
+          },
+          {
+            "smd": "U6.10",
+            "tht": "TYPEC2.2",
+            "gap_mm": 0.166
+          },
+          {
+            "smd": "CS9.1",
+            "tht": "TYPEC2.4",
+            "gap_mm": 0.252
+          },
+          {
+            "smd": "ED10.5",
+            "tht": "DP40.19",
+            "gap_mm": 0.302
+          },
+          {
+            "smd": "Y3.1",
+            "tht": "DP40.37",
+            "gap_mm": 0.41
+          },
+          {
+            "smd": "R41.1",
+            "tht": "HDMI1.21",
+            "gap_mm": 0.424
+          },
+          {
+            "smd": "CW22.1",
+            "tht": "DP40.37",
+            "gap_mm": 0.545
+          },
+          {
+            "smd": "R39.1",
+            "tht": "HDMI1.23",
+            "gap_mm": 0.593
+          },
+          {
+            "smd": "R10.1",
+            "tht": "TYPEC2.3",
+            "gap_mm": 0.607
+          },
+          {
+            "smd": "CW25.2",
+            "tht": "DP40.39",
+            "gap_mm": 0.608
+          },
+          {
+            "smd": "CP8.2",
+            "tht": "DP40.29",
+            "gap_mm": 0.61
+          },
+          {
+            "smd": "R7.2",
+            "tht": "DP40.1",
+            "gap_mm": 0.62
+          },
+          {
+            "smd": "CS11.1",
+            "tht": "TYPEC2.4",
+            "gap_mm": 0.63
+          },
+          {
+            "smd": "R20.1",
+            "tht": "DP40.27",
+            "gap_mm": 0.652
+          },
+          {
+            "smd": "ED2.1",
+            "tht": "TYPEC2.1",
+            "gap_mm": 0.66
+          },
+          {
+            "smd": "RP3.1",
+            "tht": "HDMI1.21",
+            "gap_mm": 0.664
+          },
+          {
+            "smd": "U7.8",
+            "tht": "HDMI1.23",
+            "gap_mm": 0.708
+          },
+          {
+            "smd": "CP3.2",
+            "tht": "TYPEC1.4",
+            "gap_mm": 0.713
+          },
+          {
+            "smd": "CP11.2",
+            "tht": "TYPEC2.1",
+            "gap_mm": 0.717
+          },
+          {
+            "smd": "D2.1",
+            "tht": "DP40.1",
+            "gap_mm": 0.73
+          },
+          {
+            "smd": "RH2.1",
+            "tht": "HDMI1.20",
+            "gap_mm": 0.73
+          },
+          {
+            "smd": "CD2.2",
+            "tht": "HDMI1.21",
+            "gap_mm": 0.742
+          },
+          {
+            "smd": "U2.10",
+            "tht": "TYPEC1.4",
+            "gap_mm": 0.818
+          },
+          {
+            "smd": "CS12.2",
+            "tht": "TYPEC2.4",
+            "gap_mm": 0.843
+          },
+          {
+            "smd": "CP7.1",
+            "tht": "DP40.23",
+            "gap_mm": 0.873
+          },
+          {
+            "smd": "CD1.1",
+            "tht": "DP40.13",
+            "gap_mm": 0.89
+          },
+          {
+            "smd": "U61.6",
+            "tht": "DP40.33",
+            "gap_mm": 0.891
+          },
+          {
+            "smd": "CC8.2",
+            "tht": "HDMI1.22",
+            "gap_mm": 0.937
+          },
+          {
+            "smd": "RS7.2",
+            "tht": "TYPEC2.1",
+            "gap_mm": 0.951
+          },
+          {
+            "smd": "CS4.2",
+            "tht": "DP40.23",
+            "gap_mm": 0.954
+          },
+          {
+            "smd": "TF1.10",
+            "tht": "DP40.3",
+            "gap_mm": 1.001
+          },
+          {
+            "smd": "CP12.1",
+            "tht": "TYPEC1.4",
+            "gap_mm": 1.049
+          },
+          {
+            "smd": "C41.2",
+            "tht": "HDMI1.20",
+            "gap_mm": 1.066
+          },
+          {
+            "smd": "Q2.1",
+            "tht": "TYPEC2.3",
+            "gap_mm": 1.069
+          },
+          {
+            "smd": "CS14.2",
+            "tht": "TYPEC1.4",
+            "gap_mm": 1.081
+          },
+          {
+            "smd": "RP6.2",
+            "tht": "TYPEC2.1",
+            "gap_mm": 1.104
+          }
+        ]
+      }
+    },
+    "findings": [
+      "66 SMD parts within 2.03 mm of another part's through-hole pad: CP26.2-HDMI1.20 0.058 mm, RS8.1-TYPEC2.4 0.128 mm, UW1.33-DP40.31 0.13 mm, R47.1-TYPEC1.4 0.16 mm, R48.2-TYPEC2.1 0.16 mm, U6.10-TYPEC2.2 0.166 mm, CS9.1-TYPEC2.4 0.252 mm, ED10.5-DP40.19 0.302 mm, Y3.1-DP40.37 0.41 mm, R41.1-HDMI1.21 0.424 mm, CW22.1-DP40.37 0.545 mm, R39.1-HDMI1.23 0.593 mm"
+    ]
+  },
+  "smd_spacing": {
+    "status": "WARN",
+    "metrics": {
+      "smd_spacing": {
+        "checked": 177,
+        "unclassified": [
+          "ANT1",
+          "CP26",
+          "D17",
+          "HDMI1",
+          "J1",
+          "L2",
+          "LP1",
+          "LP2",
+          "LP3",
+          "LW1",
+          "TF1",
+          "TP1",
+          "TYPEC1",
+          "TYPEC2",
+          "U3",
+          "U4",
+          "U5",
+          "U61",
+          "XS1",
+          "Y3",
+          "YW1"
+        ],
+        "pairs": [
+          {
+            "refs": [
+              "ED4",
+              "R19"
+            ],
+            "side": "bottom",
+            "gap_mm": 0.055,
+            "recommended_mm": 0.15
+          },
+          {
+            "refs": [
+              "D1",
+              "U1"
+            ],
+            "side": "top",
+            "gap_mm": 0.07659,
+            "recommended_mm": 1.0
+          },
+          {
+            "refs": [
+              "ED3",
+              "RD5"
+            ],
+            "side": "top",
+            "gap_mm": 0.1395,
+            "recommended_mm": 0.15
+          },
+          {
+            "refs": [
+              "RD5",
+              "RH6"
+            ],
+            "side": "top",
+            "gap_mm": 0.14,
+            "recommended_mm": 0.15
+          },
+          {
+            "refs": [
+              "D2",
+              "R7"
+            ],
+            "side": "top",
+            "gap_mm": 0.1475,
+            "recommended_mm": 0.15
+          },
+          {
+            "refs": [
+              "RE2",
+              "RP6"
+            ],
+            "side": "bottom",
+            "gap_mm": 0.147999,
+            "recommended_mm": 0.15
+          },
+          {
+            "refs": [
+              "ED14",
+              "U7"
+            ],
+            "side": "top",
+            "gap_mm": 0.1775,
+            "recommended_mm": 1.0
+          },
+          {
+            "refs": [
+              "ED14",
+              "ED7"
+            ],
+            "side": "top",
+            "gap_mm": 0.200001,
+            "recommended_mm": 1.0
+          },
+          {
+            "refs": [
+              "U2",
+              "UW1"
+            ],
+            "side": "top",
+            "gap_mm": 0.2175,
+            "recommended_mm": 1.0
+          },
+          {
+            "refs": [
+              "ED15",
+              "ED17"
+            ],
+            "side": "bottom",
+            "gap_mm": 0.2605,
+            "recommended_mm": 1.0
+          },
+          {
+            "refs": [
+              "CU7",
+              "ED7"
+            ],
+            "side": "top",
+            "gap_mm": 0.305001,
+            "recommended_mm": 1.0
+          },
+          {
+            "refs": [
+              "RS8",
+              "U1"
+            ],
+            "side": "top",
+            "gap_mm": 0.40591,
+            "recommended_mm": 1.0
+          },
+          {
+            "refs": [
+              "CS5",
+              "U1"
+            ],
+            "side": "top",
+            "gap_mm": 0.41409,
+            "recommended_mm": 1.0
+          },
+          {
+            "refs": [
+              "CP13",
+              "ED16"
+            ],
+            "side": "bottom",
+            "gap_mm": 0.4375,
+            "recommended_mm": 1.0
+          },
+          {
+            "refs": [
+              "ED16",
+              "R15"
+            ],
+            "side": "bottom",
+            "gap_mm": 0.4875,
+            "recommended_mm": 1.0
+          },
+          {
+            "refs": [
+              "CW21",
+              "ED16"
+            ],
+            "side": "bottom",
+            "gap_mm": 0.492263,
+            "recommended_mm": 1.0
+          },
+          {
+            "refs": [
+              "ED13",
+              "ED7"
+            ],
+            "side": "top",
+            "gap_mm": 0.602499,
+            "recommended_mm": 1.0
+          },
+          {
+            "refs": [
+              "ED7",
+              "RH6"
+            ],
+            "side": "top",
+            "gap_mm": 0.634999,
+            "recommended_mm": 1.0
+          },
+          {
+            "refs": [
+              "U1",
+              "UW1"
+            ],
+            "side": "top",
+            "gap_mm": 0.66443,
+            "recommended_mm": 1.5
+          },
+          {
+            "refs": [
+              "CS4",
+              "U1"
+            ],
+            "side": "top",
+            "gap_mm": 0.69159,
+            "recommended_mm": 1.0
+          },
+          {
+            "refs": [
+              "ED8",
+              "ED9"
+            ],
+            "side": "bottom",
+            "gap_mm": 0.695,
+            "recommended_mm": 1.0
+          },
+          {
+            "refs": [
+              "ED2",
+              "U2"
+            ],
+            "side": "top",
+            "gap_mm": 0.7375,
+            "recommended_mm": 1.0
+          },
+          {
+            "refs": [
+              "CP8",
+              "UW1"
+            ],
+            "side": "top",
+            "gap_mm": 0.8125,
+            "recommended_mm": 1.0
+          },
+          {
+            "refs": [
+              "ED9",
+              "RH13"
+            ],
+            "side": "bottom",
+            "gap_mm": 0.825,
+            "recommended_mm": 1.0
+          },
+          {
+            "refs": [
+              "ED15",
+              "RW20"
+            ],
+            "side": "bottom",
+            "gap_mm": 0.8375,
+            "recommended_mm": 1.0
+          },
+          {
+            "refs": [
+              "C43",
+              "U1"
+            ],
+            "side": "top",
+            "gap_mm": 0.84409,
+            "recommended_mm": 1.0
+          },
+          {
+            "refs": [
+              "ED16",
+              "ED17"
+            ],
+            "side": "bottom",
+            "gap_mm": 0.8635,
+            "recommended_mm": 1.0
+          },
+          {
+            "refs": [
+              "ED9",
+              "RC4"
+            ],
+            "side": "bottom",
+            "gap_mm": 0.8975,
+            "recommended_mm": 1.0
+          },
+          {
+            "refs": [
+              "CW21",
+              "ED15"
+            ],
+            "side": "bottom",
+            "gap_mm": 0.9615,
+            "recommended_mm": 1.0
+          },
+          {
+            "refs": [
+              "ED7",
+              "U7"
+            ],
+            "side": "top",
+            "gap_mm": 0.97891,
+            "recommended_mm": 1.0
+          },
+          {
+            "refs": [
+              "U1",
+              "UD1"
+            ],
+            "side": "top",
+            "gap_mm": 1.985,
+            "recommended_mm": 2.0
+          }
+        ]
+      }
+    },
+    "findings": [
+      "31 pairs below JLCPCB recommended spacing among 177 packages",
+      "Spacing unverified for 21 unclassified SMD footprints"
+    ]
+  },
+  "artifacts": {
+    "tau-zero-rpi-clone-bom.csv": "32fa31d154ce4673a3f900258e0b727669bb3b66f2fa9042d9288139a8704b55",
+    "tau-zero-rpi-clone-cpl.csv": "879d1b8624c901f268470ed5dad6249d816d81367f89cf38c8897cb6a0497c87",
+    "tau-zero-rpi-clone-gerbers.zip": "233c5dae33f629a2d4b29a6fee0e930ab3123f0b781c4aefb7e742e2341bd84d"
+  },
+  "board_matches_package_input": true,
+  "decoupling": {
+    "orig": 36,
+    "new": 36
+  },
+  "lands": {
+    "Chilisin HEI252012A": 1,
+    "Johanson 2450AT07": 1,
+    "Murata GRM033C71C104KE14": 30,
+    "SCTF 1CKM": 1,
+    "Samsung CL05 015": 1,
+    "Samsung CL05 020 10u": 16,
+    "Samsung CL05 020 22u": 1,
+    "Samsung CL10 020 10u": 4,
+    "Silergy SY8089AAC": 1,
+    "TI YBH0006-C02": 2,
+    "Yageo RC0201": 64,
+    "Yageo RT0201": 1,
+    "Yageo RT0402": 1
+  },
+  "ddr": {
+    "before": 78,
+    "after": 78,
+    "removed": [
+      "DDR_DM1: 9.1 mm of track has no solid GND/DDR-supply plane on a neighbouring layer within 12 mil of its edges (worst: 2.6 mm on B.Cu from (153.98, 110.58) to (155.85, 108.71), over In4.Cu; RK3588 Hardware Design Guide V1.0 \u00a73.4.3.2 items 4 and 6)"
+    ],
+    "added": [
+      "DDR_DM1: 9.2 mm of track has no solid GND/DDR-supply plane on a neighbouring layer within 12 mil of its edges (worst: 2.6 mm on B.Cu from (153.98, 110.58) to (155.85, 108.71), over In4.Cu; RK3588 Hardware Design Guide V1.0 \u00a73.4.3.2 items 4 and 6)"
+    ]
+  }
+}

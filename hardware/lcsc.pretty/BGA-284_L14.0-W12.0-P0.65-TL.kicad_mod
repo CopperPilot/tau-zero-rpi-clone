@@ -121,13 +121,23 @@
 	)
 	(fp_line
 		(start -7.08 6.08)
-		(end -7.08 -6.08)
+		(end -7.08 -0.96443)
 		(stroke
 			(width 0.15)
 			(type solid)
 		)
 		(layer "F.SilkS")
 		(uuid "f81dc400-aac1-4a25-a5db-8e9cbbbc49db")
+	)
+	(fp_line
+		(start -7.08 -2.70443)
+		(end -7.08 -6.08)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "1d3a9653-5b22-44ae-87d8-c4bc89726a23")
 	)
 	(fp_line
 		(start 7.08 -6.08)
