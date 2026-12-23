@@ -464,3 +464,7 @@ f09cfa74 reaches all 11 pads from U2.15. 141 opens, 85 warnings, zero ERC findin
 ### 23 Dec 2026 · [Orientation dots and factory legend clearance](legend-v311/README.md)
 
 6f723ce2 clears all listed silk to hole and silk line width findings. Only the two ink layers changed. JLCDFM still reports 730 dangers and 834 warnings. The board has 105 opens and 59 dangling via warnings. Fabrication hold.
+
+### 23 Dec 2026 · [VCC_PG, wireless enable and escape cleanup](enable-v312/README.md)
+
+125ba5bc brings 105 → 98 opens, 59 → 0 warnings and 719 → 665 through vias. ERC, parity and rule errors are zero on saved and refilled copper. The separate 23-point control connectivity test passes. JLCDFM returns 728 dangers and 775 warnings. Hold fabrication.

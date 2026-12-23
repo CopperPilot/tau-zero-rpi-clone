@@ -1,0 +1,89 @@
+{
+  "sha256": "9a0c9af4bd2e43fc857012e92d8cd5de20eaab914e3b46ac6064e8559b53a85f",
+  "previous": "ac8289e908f2c39b90ca49371097ec5a50eb1fae6d742224ed2ee5e02f987a2d",
+  "kicad": "10.0.4",
+  "erc": 0,
+  "saved": {
+    "errors": 0,
+    "warnings": 0,
+    "types": {},
+    "opens": 98,
+    "parity": 0
+  },
+  "refill": {
+    "errors": 0,
+    "warnings": 0,
+    "types": {},
+    "opens": 98,
+    "parity": 0
+  },
+  "assigned_pads": 1062,
+  "pad_groups": 403,
+  "refill_stable": true,
+  "changes": {
+    "saved": {
+      "groups_before": 410,
+      "groups_after": 403,
+      "net_changes": [
+        {
+          "net": "+3V3",
+          "before": 9,
+          "after": 5,
+          "pad_state": "partial"
+        },
+        {
+          "net": "BT_PCM_CLK",
+          "before": 2,
+          "after": 1,
+          "pad_state": "complete"
+        },
+        {
+          "net": "BT_WAKE_AP",
+          "before": 2,
+          "after": 1,
+          "pad_state": "complete"
+        },
+        {
+          "net": "WL_REG_ON",
+          "before": 2,
+          "after": 1,
+          "pad_state": "complete"
+        }
+      ],
+      "splits": []
+    },
+    "refill": {
+      "groups_before": 410,
+      "groups_after": 403,
+      "net_changes": [
+        {
+          "net": "+3V3",
+          "before": 9,
+          "after": 5,
+          "pad_state": "partial"
+        },
+        {
+          "net": "BT_PCM_CLK",
+          "before": 2,
+          "after": 1,
+          "pad_state": "complete"
+        },
+        {
+          "net": "BT_WAKE_AP",
+          "before": 2,
+          "after": 1,
+          "pad_state": "complete"
+        },
+        {
+          "net": "WL_REG_ON",
+          "before": 2,
+          "after": 1,
+          "pad_state": "complete"
+        }
+      ],
+      "splits": []
+    }
+  },
+  "consistent": true,
+  "kicad_clean": false
+}
