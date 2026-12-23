@@ -65,3 +65,12 @@ def test_ddr_fill_after_refill():
             return sorted((v.uuid, v.net, v.x, v.y, v.size, v.drill) for v in actual.vias)
 
         assert spacing(BOARD) == spacing(path)
+
+
+def test_nominal_hole_to_trace_clearance():
+    """Check the nominal 0.20 mm hole gap independently of the copper ring."""
+    from rea_hardware import route_gaps
+
+    report = route_gaps.inspect(BOARD, width_mm=.09, gap_mm=.09, drill_gap_mm=.20)
+    assert report["segments"] > 0
+    assert not report["findings"], report["findings"][:10]

@@ -720,3 +720,11 @@ shortfalls. Fabrication hold.
 by 3.119 mm. 30 opens remain. Three through vias added. The worst CPU
 drop change is +0.3884 mV at 1 A. Investigate two new rear danger
 flags and close the 17 drill clearance deficits. Fabrication hold.
+
+## 24 Dec 2026 · Drill clearance and DRAM return
+
+[852423ab](gaps-v372/README.md) clears 17 nominal drill-to-track
+deficits and three factory DQ14 spacing dangers. A new A14 danger on
+the intermediate trial cleared after centering the T17 ground escape.
+The 33 JLCDFM checks still show 594 dangers and 885 warnings. 30 opens
+remain. Continue the status LED escape and protect the power feeds.
