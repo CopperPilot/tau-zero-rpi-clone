@@ -20,6 +20,7 @@ CONTACTS = {
     "U1.K3": ["ED10.2"],
     "TF1.9": ["U1.K2", "ED10.4", "RC3.2"],
     "U1.D2": ["U61.2"],
+    "RS9.1": ["RS7.1"],
     "U1.B7": ["RW5.2"],
     "U1.D5": ["DP40.28"],
     "U1.B12": ["DP40.19"],
@@ -50,7 +51,10 @@ ROUTES = [
     # A local strap-to-probe connection can pass with the CPU ball open.
     # Measure both sides of the series reset resistor independently too.
     ("U1.B17", "RS9.2", 6.), ("U1.B17", "TP1.1", 7.),
-    ("RS9.2", "TP1.1", 2.), ("RS9.1", "RS7.1", 3.),
+    ("RS9.2", "TP1.1", 2.),
+    # Independent I/O feeds. Check both taps and retain the cross-plane
+    # RS9 to RS7 connectivity assertion after a fresh refill.
+    ("RS7.1", "RP7.1", 1.2), ("RS9.1", "U1.E18", 5.5), ("RS9.1", "U2.12", 21.),
     ("U2.13", "RS1.2", 7.), ("RS1.1", "CS3.1", 1.),
     ("U1.A16", "RS1.1", 9.), ("U1.A16", "CS3.1", 8.),
     ("U2.14", "CP13.1", 19.), ("U2.14", "CP14.1", 21.5),
