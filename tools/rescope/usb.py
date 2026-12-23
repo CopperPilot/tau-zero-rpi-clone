@@ -38,8 +38,8 @@ def profile(root):
 def returns(board, net, planes, result):
     rows = []
     for v in (v for v in board.vias if v.net == net):
-        # All four ports change from an outer layer to an internal layer.
-        # A rear protection spur at the via also needs the local In4 ground.
+        # Require a ground via touching both solid planes, even for a
+        # front-to-back escape. Rear traces also need the local In4 fill.
         need = {"In1.Cu", "In3.Cu"}
         if any(t.net == net and t.layer == "B.Cu" and
                LineString((t.a, t.b)).distance(Point(v.x, v.y)) < (t.w + v.size) / 2

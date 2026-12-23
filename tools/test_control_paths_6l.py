@@ -21,6 +21,10 @@ def test_controls_survive_refill_and_have_explicit_copper_paths():
     assert ("U1.K14", "R19.1") in pairs and ("L2.2", "R20.1") in pairs
     assert {"U1.D3-R19.2", "U1.E2-R20.2", "U1.F1-R42.1", "U1.K1-RS4.2",
             "U1.H3-J1.16", "U1.L4-DP40.31", "U1.B12-DP40.19", "U1.D5-DP40.28"} <= report["routes"].keys()
+    assert ("L2.2", "R5.1") in pairs
+    assert {"U1.B3-UW1.41", "U1.B3-R5.2", "UW1.41-R5.2", "U1.B5-UW1.19", "U1.A2-UW1.12",
+            "U1.B10-UW1.26", "U1.B14-DP40.24", "U1.A12-DP40.26", "J1.3-ED15.1", "J1.4-ED15.2",
+            "J1.22-ED17.4", "ED17.1-J1.18"} <= report["routes"].keys()
     assert len(set(map(frozenset, pairs))) == len(pairs)
     assert report["passed"], report
 
