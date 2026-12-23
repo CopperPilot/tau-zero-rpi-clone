@@ -1371,6 +1371,120 @@
           "net": "+1V35_VCC_DRAM"
         }
       }
+    },
+    "TF1": {
+      "source": "Hirose EDC-325165-00-00 rev 1, 02 Sep 2024, sheet 1, note 3 and recommended mounting side artwork. https://s3.amazonaws.com/snapeda/datasheet/DM3AT-SF-PEJM5_Hirose.pdf#page=1",
+      "sha256": "90ae91dd43965a160e7710be663d18c77dda09768d594a0db07ae18ce6d21cab",
+      "lcsc": "C114218",
+      "mpn": "DM3AT-SF-PEJM5",
+      "pins": {
+        "1": {
+          "name": "DAT2",
+          "kind": "passive",
+          "net": "SDC0_D2"
+        },
+        "2": {
+          "name": "CD/DAT3",
+          "kind": "passive",
+          "net": "SDC0_D3"
+        },
+        "3": {
+          "name": "CMD",
+          "kind": "passive",
+          "net": "SDC0_CMD"
+        },
+        "4": {
+          "name": "VDD",
+          "kind": "passive",
+          "net": "+3V3"
+        },
+        "5": {
+          "name": "CLK",
+          "kind": "passive",
+          "net": "SDC0_CLK"
+        },
+        "6": {
+          "name": "VSS",
+          "kind": "passive",
+          "net": "GND"
+        },
+        "7": {
+          "name": "DAT0",
+          "kind": "passive",
+          "net": "SDC0_D0"
+        },
+        "8": {
+          "name": "DAT1",
+          "kind": "passive",
+          "net": "SDC0_D1"
+        },
+        "9": {
+          "name": "SW_B",
+          "kind": "passive",
+          "net": "SDC0_DET_N"
+        },
+        "10": {
+          "name": "10",
+          "kind": "passive",
+          "net": "GND"
+        },
+        "11": {
+          "name": "SW_A",
+          "kind": "passive",
+          "net": "GND"
+        },
+        "12": {
+          "name": "12",
+          "kind": "passive",
+          "net": "GND"
+        },
+        "13": {
+          "name": "13",
+          "kind": "passive",
+          "net": "GND"
+        },
+        "14": {
+          "name": "14",
+          "kind": "passive",
+          "net": "GND"
+        }
+      }
+    },
+    "D1": {
+      "source": "Nationstar NCD0402R1, p2, polarity, cathode mark and recommended pads. https://datasheet.lcsc.com/datasheet/pdf/173b863487fbc96058d97a8db0e2fbb3.pdf?productCode=C130719#page=2",
+      "sha256": "4b33f70b950e857eaa0388e2f3410de5d3aca906e3e8a3b788b58286439e7c24",
+      "mpn": "NCD0402R1",
+      "lcsc": "C130719",
+      "pins": {
+        "1": {
+          "name": "K",
+          "kind": "passive",
+          "net": "GND"
+        },
+        "2": {
+          "name": "A",
+          "kind": "passive",
+          "net": "Net-(D1-A)"
+        }
+      }
+    },
+    "D2": {
+      "source": "Nationstar NCD0402G1, p2, polarity, cathode mark and recommended pads. https://datasheet.lcsc.com/datasheet/pdf/3ef27e1d06d585dc1d40cc88a660fdcb.pdf?productCode=C130723#page=2",
+      "sha256": "5932e94c41e09d056dab091aab644fc2aee05d5c31723915719467fb0a617361",
+      "mpn": "NCD0402G1",
+      "lcsc": "C130723",
+      "pins": {
+        "1": {
+          "name": "K",
+          "kind": "passive",
+          "net": "GND"
+        },
+        "2": {
+          "name": "A",
+          "kind": "passive",
+          "net": "Net-(D2-A)"
+        }
+      }
     }
   },
   "land_patterns": {
@@ -3697,11 +3811,391 @@
           ]
         }
       }
+    },
+    "Hirose DM3AT-SF-PEJM5": {
+      "source": "Hirose EDC-325165-00-00 rev 1, 02 Sep 2024, sheet 1, note 3 and recommended mounting side artwork. https://s3.amazonaws.com/snapeda/datasheet/DM3AT-SF-PEJM5_Hirose.pdf#page=1 The project uses rectangular shell pads. Pin 13 uses the primary rectangle without the small adjoining chamfered toe. This is a review choice.",
+      "sha256": "90ae91dd43965a160e7710be663d18c77dda09768d594a0db07ae18ce6d21cab",
+      "basis": "engineering choice",
+      "parts": {
+        "TF1": "C114218"
+      },
+      "placement_keepout": "MATING",
+      "lands": {
+        "1": {
+          "at": [
+            2.85,
+            -7.55
+          ],
+          "size": [
+            0.7,
+            1.2
+          ]
+        },
+        "2": {
+          "at": [
+            1.75,
+            -7.55
+          ],
+          "size": [
+            0.7,
+            1.2
+          ]
+        },
+        "3": {
+          "at": [
+            0.65,
+            -7.55
+          ],
+          "size": [
+            0.7,
+            1.2
+          ]
+        },
+        "4": {
+          "at": [
+            -0.45,
+            -7.55
+          ],
+          "size": [
+            0.7,
+            1.2
+          ]
+        },
+        "5": {
+          "at": [
+            -1.55,
+            -7.55
+          ],
+          "size": [
+            0.7,
+            1.2
+          ]
+        },
+        "6": {
+          "at": [
+            -2.65,
+            -7.55
+          ],
+          "size": [
+            0.7,
+            1.2
+          ]
+        },
+        "7": {
+          "at": [
+            -3.75,
+            -7.55
+          ],
+          "size": [
+            0.7,
+            1.2
+          ]
+        },
+        "8": {
+          "at": [
+            -4.85,
+            -7.55
+          ],
+          "size": [
+            0.7,
+            1.2
+          ]
+        },
+        "9": {
+          "at": [
+            -5.8,
+            -7.55
+          ],
+          "size": [
+            0.7,
+            1.2
+          ]
+        },
+        "10": {
+          "at": [
+            -6.75,
+            -3.25
+          ],
+          "size": [
+            1.0,
+            1.2
+          ]
+        },
+        "11": {
+          "at": [
+            -6.75,
+            2.95
+          ],
+          "size": [
+            1.0,
+            0.8
+          ]
+        },
+        "12": {
+          "at": [
+            -6.75,
+            7.1
+          ],
+          "size": [
+            1.0,
+            2.8
+          ]
+        },
+        "13": {
+          "at": [
+            6.75,
+            7.55
+          ],
+          "size": [
+            1.3,
+            1.9
+          ]
+        },
+        "14": {
+          "at": [
+            4.4,
+            -7.55
+          ],
+          "size": [
+            1.0,
+            1.2
+          ]
+        }
+      }
+    },
+    "Nationstar NCD0402R1": {
+      "source": "Nationstar NCD0402R1, p2, polarity, cathode mark and recommended pads. https://datasheet.lcsc.com/datasheet/pdf/173b863487fbc96058d97a8db0e2fbb3.pdf?productCode=C130719#page=2 1.10 mm span and 0.40 mm gap, ±0.10 mm drawing tolerance. Limit registration to 0.005 mm per land.",
+      "sha256": "4b33f70b950e857eaa0388e2f3410de5d3aca906e3e8a3b788b58286439e7c24",
+      "basis": "recommendation",
+      "parts": {
+        "D1": "C130719"
+      },
+      "tolerance_mm": 0.005,
+      "lands": {
+        "1": {
+          "at": [
+            -0.375,
+            0
+          ],
+          "size": [
+            0.35,
+            0.5
+          ]
+        },
+        "2": {
+          "at": [
+            0.375,
+            0
+          ],
+          "size": [
+            0.35,
+            0.5
+          ]
+        }
+      }
+    },
+    "Nationstar NCD0402G1": {
+      "source": "Nationstar NCD0402G1, p2, polarity, cathode mark and recommended pads. https://datasheet.lcsc.com/datasheet/pdf/3ef27e1d06d585dc1d40cc88a660fdcb.pdf?productCode=C130723#page=2 1.10 mm span and 0.40 mm gap, ±0.10 mm drawing tolerance. Limit registration to 0.005 mm per land.",
+      "sha256": "5932e94c41e09d056dab091aab644fc2aee05d5c31723915719467fb0a617361",
+      "basis": "recommendation",
+      "parts": {
+        "D2": "C130723"
+      },
+      "tolerance_mm": 0.005,
+      "lands": {
+        "1": {
+          "at": [
+            -0.375,
+            0
+          ],
+          "size": [
+            0.35,
+            0.5
+          ]
+        },
+        "2": {
+          "at": [
+            0.375,
+            0
+          ],
+          "size": [
+            0.35,
+            0.5
+          ]
+        }
+      }
     }
   },
   "shared_land_patterns": {
     "Silergy SY8089AAC": "9865cb2aa2ee42cf0a78a64047c6a998f528b217e4fbf830b0a2aba523a49ccc",
     "Chilisin HEI252012A": "28af44397025b2bcd05e878c23eab0933c32f6ac932d79d5d4289196395717ae",
     "TI YBH0006-C02": "e0f4f5766ba30309af96287e20345b34b38986da59bb0e644bf5401e009c0c66"
+  },
+  "package_keepouts": {
+    "TF1": {
+      "lcsc": "C114218",
+      "source": "Hirose EDC-325165-00-00 rev 1, 02 Sep 2024, sheet 1, note 3 and recommended mounting side artwork. https://s3.amazonaws.com/snapeda/datasheet/DM3AT-SF-PEJM5_Hirose.pdf#page=1",
+      "sha256": "90ae91dd43965a160e7710be663d18c77dda09768d594a0db07ae18ce6d21cab",
+      "basis": "dimensions",
+      "margin_mm": 0.1,
+      "grid": {
+        "1": [
+          -0.0,
+          -0.6
+        ],
+        "2": [
+          -1.1,
+          -0.6
+        ],
+        "3": [
+          -2.2,
+          -0.6
+        ],
+        "4": [
+          -3.3,
+          -0.6
+        ],
+        "5": [
+          -4.4,
+          -0.6
+        ],
+        "6": [
+          -5.5,
+          -0.6
+        ],
+        "7": [
+          -6.6,
+          -0.6
+        ],
+        "8": [
+          -7.7,
+          -0.6
+        ],
+        "9": [
+          -8.65,
+          -0.6
+        ],
+        "10": [
+          -9.6,
+          3.7
+        ],
+        "11": [
+          -9.6,
+          9.9
+        ],
+        "12": [
+          -9.6,
+          14.05
+        ],
+        "13": [
+          3.9,
+          14.5
+        ],
+        "14": [
+          1.55,
+          -0.6
+        ]
+      },
+      "regions": {
+        "side_start": [
+          [
+            -10,
+            -0.15
+          ],
+          [
+            -9.25,
+            -0.15
+          ],
+          [
+            -9.25,
+            3.1
+          ],
+          [
+            -10,
+            3.1
+          ]
+        ],
+        "side_middle": [
+          [
+            -10,
+            4.3
+          ],
+          [
+            -9.25,
+            4.3
+          ],
+          [
+            -9.25,
+            7.9
+          ],
+          [
+            -10,
+            7.9
+          ]
+        ],
+        "long": [
+          [
+            -8.9,
+            5.7
+          ],
+          [
+            -8.2,
+            5.7
+          ],
+          [
+            -8.2,
+            13.3
+          ],
+          [
+            -8.9,
+            13.3
+          ]
+        ],
+        "cross": [
+          [
+            -8.2,
+            4.4
+          ],
+          [
+            0.5,
+            4.4
+          ],
+          [
+            0.5,
+            6.0
+          ],
+          [
+            -8.2,
+            6.0
+          ]
+        ],
+        "end": [
+          [
+            0.15,
+            14.1
+          ],
+          [
+            2.7,
+            14.1
+          ],
+          [
+            2.7,
+            15.45
+          ],
+          [
+            0.15,
+            15.45
+          ]
+        ]
+      },
+      "shared_edges_mm": {
+        "side_start": {
+          "10": 0.75
+        },
+        "side_middle": {
+          "10": 0.75
+        }
+      }
+    }
   }
 }

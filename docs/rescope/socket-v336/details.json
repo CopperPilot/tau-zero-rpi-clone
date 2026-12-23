@@ -1,0 +1,1122 @@
+{
+  "label": "140c0dc9",
+  "note": "Authenticated viewer detail. Samples can be capped, duplicated across layers or incomplete. Use the summary for totals.",
+  "records": [
+    {
+      "check": "Routing layer analysis > tht to smd",
+      "alert_thresholds": "2.03mm 3.05mm",
+      "layers": [
+        {
+          "file": "tau-zero-rpi-clone-B_Cu.gbl",
+          "layer": "Bottom copper",
+          "danger": 45,
+          "warning": 5,
+          "good": 0,
+          "items": [
+            {
+              "no": 1,
+              "level": "Danger",
+              "value": "0.3mm",
+              "object1": "r70.8661",
+              "object2": "rect26.1811x7.87402"
+            },
+            {
+              "no": 2,
+              "level": "Danger",
+              "value": "0.38mm",
+              "object1": "r70.8661",
+              "object2": "rect26.1811x7.87402"
+            },
+            {
+              "no": 3,
+              "level": "Danger",
+              "value": "0.41mm",
+              "object1": "r70.8661",
+              "object2": "rect31.4961x35.4331"
+            },
+            {
+              "no": 4,
+              "level": "Danger",
+              "value": "0.54mm",
+              "object1": "r70.8661",
+              "object2": "rect24.4094x20.4724"
+            },
+            {
+              "no": 5,
+              "level": "Danger",
+              "value": "0.62mm",
+              "object1": "r70.8661",
+              "object2": "i274x.RoundRect.d47"
+            },
+            {
+              "no": 6,
+              "level": "Danger",
+              "value": "0.65mm",
+              "object1": "r70.8661",
+              "object2": "rect31.4961x35.4331"
+            },
+            {
+              "no": 7,
+              "level": "Danger",
+              "value": "0.69mm",
+              "object1": "r70.8661",
+              "object2": "rect31.4961x35.4331"
+            },
+            {
+              "no": 8,
+              "level": "Danger",
+              "value": "0.78mm",
+              "object1": "r70.8661",
+              "object2": "rect26.1811x7.87402"
+            },
+            {
+              "no": 9,
+              "level": "Danger",
+              "value": "0.8mm",
+              "object1": "r70.8661",
+              "object2": "rect26.1811x7.87402"
+            },
+            {
+              "no": 10,
+              "level": "Danger",
+              "value": "0.83mm",
+              "object1": "r70.8661",
+              "object2": "rect26.1811x7.87402"
+            },
+            {
+              "no": 11,
+              "level": "Danger",
+              "value": "0.87mm",
+              "object1": "r70.8661",
+              "object2": "i274x.RoundRect.d23"
+            },
+            {
+              "no": 12,
+              "level": "Danger",
+              "value": "0.89mm",
+              "object1": "r70.8661",
+              "object2": "oval22.874x50.2362"
+            },
+            {
+              "no": 13,
+              "level": "Danger",
+              "value": "0.89mm",
+              "object1": "r70.8661",
+              "object2": "oval22.874x50.2362"
+            },
+            {
+              "no": 14,
+              "level": "Danger",
+              "value": "0.89mm",
+              "object1": "r70.8661",
+              "object2": "i274x.RoundRect.d25"
+            },
+            {
+              "no": 15,
+              "level": "Danger",
+              "value": "0.94mm",
+              "object1": "r70.8661",
+              "object2": "rect26.1811x7.87402"
+            },
+            {
+              "no": 16,
+              "level": "Danger",
+              "value": "0.98mm",
+              "object1": "r70.8661",
+              "object2": "i274x.RoundRect.d25"
+            },
+            {
+              "no": 17,
+              "level": "Danger",
+              "value": "1.06mm",
+              "object1": "r70.8661",
+              "object2": "rect24.4094x20.4724"
+            },
+            {
+              "no": 18,
+              "level": "Danger",
+              "value": "1.17mm",
+              "object1": "r70.8661",
+              "object2": "rect26.1811x7.87402"
+            },
+            {
+              "no": 19,
+              "level": "Danger",
+              "value": "1.17mm",
+              "object1": "r70.8661",
+              "object2": "rect26.1811x15.748"
+            },
+            {
+              "no": 20,
+              "level": "Danger",
+              "value": "1.21mm",
+              "object1": "r70.8661",
+              "object2": "rect26.1811x15.748"
+            },
+            {
+              "no": 21,
+              "level": "Danger",
+              "value": "1.22mm",
+              "object1": "r70.8661",
+              "object2": "r39.3701"
+            },
+            {
+              "no": 22,
+              "level": "Danger",
+              "value": "1.24mm",
+              "object1": "r70.8661",
+              "object2": "oval22.874x50.2362"
+            },
+            {
+              "no": 23,
+              "level": "Danger",
+              "value": "1.25mm",
+              "object1": "r70.8661",
+              "object2": "oval22.874x50.2362"
+            },
+            {
+              "no": 24,
+              "level": "Danger",
+              "value": "1.25mm",
+              "object1": "r70.8661",
+              "object2": "oval22.874x50.2362"
+            },
+            {
+              "no": 25,
+              "level": "Danger",
+              "value": "1.25mm",
+              "object1": "r70.8661",
+              "object2": "oval22.874x50.2362"
+            },
+            {
+              "no": 26,
+              "level": "Danger",
+              "value": "1.29mm",
+              "object1": "r70.8661",
+              "object2": "rect26.1811x7.87402"
+            },
+            {
+              "no": 27,
+              "level": "Danger",
+              "value": "1.41mm",
+              "object1": "r70.8661",
+              "object2": "rect31.4961x35.4331"
+            },
+            {
+              "no": 28,
+              "level": "Danger",
+              "value": "1.43mm",
+              "object1": "r70.8661",
+              "object2": "i274x.RoundRect.d47"
+            },
+            {
+              "no": 29,
+              "level": "Danger",
+              "value": "1.43mm",
+              "object1": "r70.8661",
+              "object2": "rect24.4094x20.4724"
+            },
+            {
+              "no": 30,
+              "level": "Danger",
+              "value": "1.49mm",
+              "object1": "r70.8661",
+              "object2": "rect26.1811x15.748"
+            },
+            {
+              "no": 31,
+              "level": "Danger",
+              "value": "1.5mm",
+              "object1": "r70.8661",
+              "object2": "rect11.811x13.7795"
+            },
+            {
+              "no": 32,
+              "level": "Danger",
+              "value": "1.51mm",
+              "object1": "r70.8661",
+              "object2": "rect11.811x13.7795"
+            },
+            {
+              "no": 33,
+              "level": "Danger",
+              "value": "1.51mm",
+              "object1": "r70.8661",
+              "object2": "i274x.RoundRect.d25"
+            },
+            {
+              "no": 34,
+              "level": "Danger",
+              "value": "1.6mm",
+              "object1": "r70.8661",
+              "object2": "rect26.1811x15.748"
+            },
+            {
+              "no": 35,
+              "level": "Danger",
+              "value": "1.76mm",
+              "object1": "r70.8661",
+              "object2": "rect26.1811x7.87402"
+            },
+            {
+              "no": 36,
+              "level": "Danger",
+              "value": "1.78mm",
+              "object1": "r70.8661",
+              "object2": "rect24.4094x20.4724"
+            },
+            {
+              "no": 37,
+              "level": "Danger",
+              "value": "1.79mm",
+              "object1": "r70.8661",
+              "object2": "rect26.1811x7.87402"
+            },
+            {
+              "no": 38,
+              "level": "Danger",
+              "value": "1.81mm",
+              "object1": "r70.8661",
+              "object2": "rect31.4961x35.4331"
+            },
+            {
+              "no": 39,
+              "level": "Danger",
+              "value": "1.82mm",
+              "object1": "r70.8661",
+              "object2": "rect15.748x13.7795"
+            },
+            {
+              "no": 40,
+              "level": "Danger",
+              "value": "1.83mm",
+              "object1": "r70.8661",
+              "object2": "i274x.RoundRect.d23"
+            },
+            {
+              "no": 41,
+              "level": "Danger",
+              "value": "1.83mm",
+              "object1": "r70.8661",
+              "object2": "i274x.RoundRect.d23"
+            },
+            {
+              "no": 42,
+              "level": "Danger",
+              "value": "1.88mm",
+              "object1": "r70.8661",
+              "object2": "i274x.RoundRect.d25"
+            },
+            {
+              "no": 43,
+              "level": "Danger",
+              "value": "1.94mm",
+              "object1": "r70.8661",
+              "object2": "rect31.4961x35.4331"
+            },
+            {
+              "no": 44,
+              "level": "Danger",
+              "value": "1.96mm",
+              "object1": "r70.8661",
+              "object2": "rect31.4961x35.4331"
+            },
+            {
+              "no": 45,
+              "level": "Danger",
+              "value": "2.02mm",
+              "object1": "r70.8661",
+              "object2": "rect26.1811x7.87402"
+            }
+          ]
+        },
+        {
+          "file": "tau-zero-rpi-clone-F_Cu.gtl",
+          "layer": "Top copper",
+          "danger": 41,
+          "warning": 9,
+          "good": 0,
+          "items": [
+            {
+              "no": 1,
+              "level": "Danger",
+              "value": "0.52mm",
+              "object1": "r70.8661",
+              "object2": "rect19.685x44.2913"
+            },
+            {
+              "no": 2,
+              "level": "Danger",
+              "value": "0.52mm",
+              "object1": "r70.8661",
+              "object2": "rect19.685x44.2913"
+            },
+            {
+              "no": 3,
+              "level": "Danger",
+              "value": "0.53mm",
+              "object1": "r70.8661",
+              "object2": "rect19.685x44.2913"
+            },
+            {
+              "no": 4,
+              "level": "Danger",
+              "value": "0.54mm",
+              "object1": "r70.8661",
+              "object2": "rect19.685x44.2913"
+            },
+            {
+              "no": 5,
+              "level": "Danger",
+              "value": "0.56mm",
+              "object1": "r70.8661",
+              "object2": "rect19.685x44.2913"
+            },
+            {
+              "no": 6,
+              "level": "Danger",
+              "value": "0.61mm",
+              "object1": "r70.8661",
+              "object2": "rect19.685x44.2913"
+            },
+            {
+              "no": 7,
+              "level": "Danger",
+              "value": "0.61mm",
+              "object1": "r70.8661",
+              "object2": "i274x.RoundRect.d10"
+            },
+            {
+              "no": 8,
+              "level": "Danger",
+              "value": "0.65mm",
+              "object1": "r70.8661",
+              "object2": "rect15.748x13.7795"
+            },
+            {
+              "no": 9,
+              "level": "Danger",
+              "value": "0.65mm",
+              "object1": "r70.8661",
+              "object2": "rect19.685x44.2913"
+            },
+            {
+              "no": 10,
+              "level": "Danger",
+              "value": "0.72mm",
+              "object1": "r70.8661",
+              "object2": "rect19.685x44.2913"
+            },
+            {
+              "no": 11,
+              "level": "Danger",
+              "value": "0.73mm",
+              "object1": "rect62.0079x70.8661",
+              "object2": "rect19.685x13.7795"
+            },
+            {
+              "no": 12,
+              "level": "Danger",
+              "value": "0.8mm",
+              "object1": "r70.8661",
+              "object2": "rect19.685x44.2913"
+            },
+            {
+              "no": 13,
+              "level": "Danger",
+              "value": "0.81mm",
+              "object1": "r70.8661",
+              "object2": "i274x.RoundRect.d10"
+            },
+            {
+              "no": 14,
+              "level": "Danger",
+              "value": "0.81mm",
+              "object1": "r70.8661",
+              "object2": "rect19.685x44.2913"
+            },
+            {
+              "no": 15,
+              "level": "Danger",
+              "value": "0.82mm",
+              "object1": "rect62.0079x70.8661",
+              "object2": "rect19.685x13.7795"
+            },
+            {
+              "no": 16,
+              "level": "Danger",
+              "value": "0.89mm",
+              "object1": "r70.8661",
+              "object2": "rect19.685x44.2913"
+            },
+            {
+              "no": 17,
+              "level": "Danger",
+              "value": "0.9mm",
+              "object1": "r70.8661",
+              "object2": "rect19.685x44.2913"
+            },
+            {
+              "no": 18,
+              "level": "Danger",
+              "value": "0.99mm",
+              "object1": "r70.8661",
+              "object2": "rect19.685x44.2913"
+            },
+            {
+              "no": 19,
+              "level": "Danger",
+              "value": "1mm",
+              "object1": "r70.8661",
+              "object2": "i274x.RoundRect.d21"
+            },
+            {
+              "no": 20,
+              "level": "Danger",
+              "value": "1.1mm",
+              "object1": "r70.8661",
+              "object2": "rect19.685x44.2913"
+            },
+            {
+              "no": 21,
+              "level": "Danger",
+              "value": "1.16mm",
+              "object1": "r70.8661",
+              "object2": "i274x.RoundRect.d10"
+            },
+            {
+              "no": 22,
+              "level": "Danger",
+              "value": "1.19mm",
+              "object1": "r70.8661",
+              "object2": "rect19.685x44.2913"
+            },
+            {
+              "no": 23,
+              "level": "Danger",
+              "value": "1.21mm",
+              "object1": "r70.8661",
+              "object2": "i274x.RoundRect.d26"
+            },
+            {
+              "no": 24,
+              "level": "Danger",
+              "value": "1.23mm",
+              "object1": "r70.8661",
+              "object2": "i274x.RoundRect.d21"
+            },
+            {
+              "no": 25,
+              "level": "Danger",
+              "value": "1.3mm",
+              "object1": "r70.8661",
+              "object2": "rect15.748x13.7795"
+            },
+            {
+              "no": 26,
+              "level": "Danger",
+              "value": "1.31mm",
+              "object1": "r70.8661",
+              "object2": "rect19.685x44.2913"
+            },
+            {
+              "no": 27,
+              "level": "Danger",
+              "value": "1.34mm",
+              "object1": "r70.8661",
+              "object2": "i274x.RoundRect.d26"
+            },
+            {
+              "no": 28,
+              "level": "Danger",
+              "value": "1.42mm",
+              "object1": "r70.8661",
+              "object2": "rect19.685x44.2913"
+            },
+            {
+              "no": 29,
+              "level": "Danger",
+              "value": "1.43mm",
+              "object1": "r70.8661",
+              "object2": "rect19.685x44.2913"
+            },
+            {
+              "no": 30,
+              "level": "Danger",
+              "value": "1.54mm",
+              "object1": "r70.8661",
+              "object2": "i274x.RoundRect.d26"
+            },
+            {
+              "no": 31,
+              "level": "Danger",
+              "value": "1.54mm",
+              "object1": "r70.8661",
+              "object2": "rect19.685x44.2913"
+            },
+            {
+              "no": 32,
+              "level": "Danger",
+              "value": "1.65mm",
+              "object1": "r70.8661",
+              "object2": "rect13.7795x15.748"
+            },
+            {
+              "no": 33,
+              "level": "Danger",
+              "value": "1.68mm",
+              "object1": "r70.8661",
+              "object2": "rect19.685x44.2913"
+            },
+            {
+              "no": 34,
+              "level": "Danger",
+              "value": "1.7mm",
+              "object1": "r70.8661",
+              "object2": "rect15.748x13.7795"
+            },
+            {
+              "no": 35,
+              "level": "Danger",
+              "value": "1.79mm",
+              "object1": "r70.8661",
+              "object2": "rect13.7795x15.748"
+            },
+            {
+              "no": 36,
+              "level": "Danger",
+              "value": "1.87mm",
+              "object1": "r70.8661",
+              "object2": "rect13.7795x15.748"
+            },
+            {
+              "no": 37,
+              "level": "Danger",
+              "value": "1.88mm",
+              "object1": "r70.8661",
+              "object2": "i274x.RoundRect.d10"
+            },
+            {
+              "no": 38,
+              "level": "Danger",
+              "value": "1.88mm",
+              "object1": "r70.8661",
+              "object2": "i274x.RoundRect.d10"
+            },
+            {
+              "no": 39,
+              "level": "Danger",
+              "value": "1.9mm",
+              "object1": "r70.8661",
+              "object2": "i274x.RoundRect.d21"
+            },
+            {
+              "no": 40,
+              "level": "Danger",
+              "value": "1.91mm",
+              "object1": "r70.8661",
+              "object2": "rect19.685x44.2913"
+            },
+            {
+              "no": 41,
+              "level": "Danger",
+              "value": "2.02mm",
+              "object1": "r70.8661",
+              "object2": "rect44.2913x19.685"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "check": "Routing layer analysis > tht to smd",
+      "alert_thresholds": "2.03mm 3.05mm",
+      "layers": [
+        {
+          "file": "tau-zero-rpi-clone-B_Cu.gbl",
+          "layer": "Bottom copper",
+          "danger": 45,
+          "warning": 5,
+          "good": 0,
+          "items": [
+            {
+              "no": 46,
+              "level": "Warning",
+              "value": "2.03mm",
+              "object1": "r70.8661",
+              "object2": "rect15.748x13.7795"
+            },
+            {
+              "no": 47,
+              "level": "Warning",
+              "value": "2.03mm",
+              "object1": "r70.8661",
+              "object2": "rect11.811x13.7795"
+            },
+            {
+              "no": 48,
+              "level": "Warning",
+              "value": "2.04mm",
+              "object1": "r70.8661",
+              "object2": "rect11.811x13.7795"
+            },
+            {
+              "no": 49,
+              "level": "Warning",
+              "value": "2.04mm",
+              "object1": "r70.8661",
+              "object2": "rect11.811x13.7795"
+            },
+            {
+              "no": 50,
+              "level": "Warning",
+              "value": "2.05mm",
+              "object1": "r70.8661",
+              "object2": "rect15.748x13.7795"
+            }
+          ]
+        },
+        {
+          "file": "tau-zero-rpi-clone-F_Cu.gtl",
+          "layer": "Top copper",
+          "danger": 41,
+          "warning": 9,
+          "good": 0,
+          "items": [
+            {
+              "no": 42,
+              "level": "Warning",
+              "value": "2.05mm",
+              "object1": "r70.8661",
+              "object2": "rect19.685x44.2913"
+            },
+            {
+              "no": 43,
+              "level": "Warning",
+              "value": "2.06mm",
+              "object1": "r70.8661",
+              "object2": "i274x.RoundRect.d21"
+            },
+            {
+              "no": 44,
+              "level": "Warning",
+              "value": "2.09mm",
+              "object1": "r70.8661",
+              "object2": "rect13.7795x15.748"
+            },
+            {
+              "no": 45,
+              "level": "Warning",
+              "value": "2.12mm",
+              "object1": "r70.8661",
+              "object2": "rect15.748x13.7795"
+            },
+            {
+              "no": 46,
+              "level": "Warning",
+              "value": "2.13mm",
+              "object1": "r70.8661",
+              "object2": "rect15.748x13.7795"
+            },
+            {
+              "no": 47,
+              "level": "Warning",
+              "value": "2.14mm",
+              "object1": "r70.8661",
+              "object2": "i274x.RoundRect.d26"
+            },
+            {
+              "no": 48,
+              "level": "Warning",
+              "value": "2.18mm",
+              "object1": "r70.8661",
+              "object2": "rect19.685x44.2913"
+            },
+            {
+              "no": 49,
+              "level": "Warning",
+              "value": "2.18mm",
+              "object1": "r70.8661",
+              "object2": "i274x.RoundRect.d26"
+            },
+            {
+              "no": 50,
+              "level": "Warning",
+              "value": "2.19mm",
+              "object1": "r70.8661",
+              "object2": "rect19.685x44.2913"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "check": "Routing layer analysis > Pad spacing",
+      "alert_thresholds": "0.1mm 0.15mm",
+      "layers": [
+        {
+          "file": "tau-zero-rpi-clone-B_Cu.gbl",
+          "layer": "Bottom copper",
+          "danger": 8,
+          "warning": 42,
+          "good": 0,
+          "items": [
+            {
+              "no": 1,
+              "level": "Danger",
+              "value": "0mm",
+              "object1": "r17.7165",
+              "object2": "r17.7165"
+            },
+            {
+              "no": 2,
+              "level": "Danger",
+              "value": "0mm",
+              "object1": "r17.7165",
+              "object2": "r17.7165"
+            },
+            {
+              "no": 3,
+              "level": "Danger",
+              "value": "0mm",
+              "object1": "r17.7165",
+              "object2": "r17.7165"
+            },
+            {
+              "no": 4,
+              "level": "Danger",
+              "value": "0.02mm",
+              "object1": "r17.7165",
+              "object2": "r17.7165"
+            },
+            {
+              "no": 5,
+              "level": "Danger",
+              "value": "0.04mm",
+              "object1": "r17.7165",
+              "object2": "r17.7165"
+            },
+            {
+              "no": 6,
+              "level": "Danger",
+              "value": "0.07mm",
+              "object1": "r17.7165",
+              "object2": "r11.811"
+            },
+            {
+              "no": 7,
+              "level": "Danger",
+              "value": "0.09mm",
+              "object1": "r17.7165",
+              "object2": "r17.7165"
+            },
+            {
+              "no": 8,
+              "level": "Danger",
+              "value": "0.1mm",
+              "object1": "i274x.RoundRect.d23",
+              "object2": "r11.811"
+            }
+          ]
+        },
+        {
+          "file": "tau-zero-rpi-clone-In1_Cu.g1",
+          "layer": "Inner layers",
+          "danger": 6,
+          "warning": 24,
+          "good": 20,
+          "items": [
+            {
+              "no": 1,
+              "level": "Danger",
+              "value": "0mm",
+              "object1": "r17.7165",
+              "object2": "r17.7165"
+            },
+            {
+              "no": 2,
+              "level": "Danger",
+              "value": "0mm",
+              "object1": "r17.7165",
+              "object2": "r17.7165"
+            },
+            {
+              "no": 3,
+              "level": "Danger",
+              "value": "0mm",
+              "object1": "r17.7165",
+              "object2": "r17.7165"
+            },
+            {
+              "no": 4,
+              "level": "Danger",
+              "value": "0.03mm",
+              "object1": "r13.7795",
+              "object2": "r11.811"
+            },
+            {
+              "no": 5,
+              "level": "Danger",
+              "value": "0.04mm",
+              "object1": "r17.7165",
+              "object2": "r17.7165"
+            },
+            {
+              "no": 6,
+              "level": "Danger",
+              "value": "0.06mm",
+              "object1": "r17.7165",
+              "object2": "r17.7165"
+            }
+          ]
+        },
+        {
+          "file": "tau-zero-rpi-clone-In4_Cu.g4",
+          "layer": "Inner layers",
+          "danger": 4,
+          "warning": 29,
+          "good": 17,
+          "items": [
+            {
+              "no": 1,
+              "level": "Danger",
+              "value": "0mm",
+              "object1": "r17.7165",
+              "object2": "r17.7165"
+            },
+            {
+              "no": 2,
+              "level": "Danger",
+              "value": "0mm",
+              "object1": "r17.7165",
+              "object2": "r17.7165"
+            },
+            {
+              "no": 3,
+              "level": "Danger",
+              "value": "0mm",
+              "object1": "r17.7165",
+              "object2": "r17.7165"
+            },
+            {
+              "no": 4,
+              "level": "Danger",
+              "value": "0.03mm",
+              "object1": "r13.7795",
+              "object2": "r11.811"
+            },
+            {
+              "no": 5,
+              "level": "Danger",
+              "value": "0.04mm",
+              "object1": "r17.7165",
+              "object2": "r17.7165"
+            },
+            {
+              "no": 6,
+              "level": "Danger",
+              "value": "0.06mm",
+              "object1": "r17.7165",
+              "object2": "r17.7165"
+            }
+          ]
+        },
+        {
+          "file": "tau-zero-rpi-clone-F_Cu.gtl",
+          "layer": "Top copper",
+          "danger": 12,
+          "warning": 38,
+          "good": 0,
+          "items": [
+            {
+              "no": 1,
+              "level": "Danger",
+              "value": "0mm",
+              "object1": "r17.7165",
+              "object2": "r17.7165"
+            },
+            {
+              "no": 2,
+              "level": "Danger",
+              "value": "0.02mm",
+              "object1": "r17.7165",
+              "object2": "r17.7165"
+            },
+            {
+              "no": 3,
+              "level": "Danger",
+              "value": "0.04mm",
+              "object1": "r17.7165",
+              "object2": "r17.7165"
+            },
+            {
+              "no": 4,
+              "level": "Danger",
+              "value": "0.06mm",
+              "object1": "r11.811",
+              "object2": "r11.811"
+            },
+            {
+              "no": 5,
+              "level": "Danger",
+              "value": "0.06mm",
+              "object1": "rect26.1811x7.87402",
+              "object2": "r11.811"
+            },
+            {
+              "no": 6,
+              "level": "Danger",
+              "value": "0.06mm",
+              "object1": "r17.7165",
+              "object2": "r17.7165"
+            },
+            {
+              "no": 7,
+              "level": "Danger",
+              "value": "0.07mm",
+              "object1": "r17.7165",
+              "object2": "r11.811"
+            },
+            {
+              "no": 8,
+              "level": "Danger",
+              "value": "0.09mm",
+              "object1": "rect11.811x9.84252",
+              "object2": "r17.7165"
+            },
+            {
+              "no": 9,
+              "level": "Danger",
+              "value": "0.09mm",
+              "object1": "r17.7165",
+              "object2": "r17.7165"
+            },
+            {
+              "no": 10,
+              "level": "Danger",
+              "value": "0.1mm",
+              "object1": "rect44.2913x19.685",
+              "object2": "r15.748"
+            },
+            {
+              "no": 11,
+              "level": "Danger",
+              "value": "0.1mm",
+              "object1": "rect9.84252x11.811",
+              "object2": "rect9.84252x11.811"
+            },
+            {
+              "no": 12,
+              "level": "Danger",
+              "value": "0.1mm",
+              "object1": "rect9.84252x11.811",
+              "object2": "rect9.84252x11.811"
+            }
+          ]
+        },
+        {
+          "file": "tau-zero-rpi-clone-In3_Cu.g3",
+          "layer": "Inner layers",
+          "danger": 6,
+          "warning": 24,
+          "good": 20,
+          "items": [
+            {
+              "no": 1,
+              "level": "Danger",
+              "value": "0mm",
+              "object1": "r17.7165",
+              "object2": "r17.7165"
+            },
+            {
+              "no": 2,
+              "level": "Danger",
+              "value": "0mm",
+              "object1": "r17.7165",
+              "object2": "r17.7165"
+            },
+            {
+              "no": 3,
+              "level": "Danger",
+              "value": "0mm",
+              "object1": "r17.7165",
+              "object2": "r17.7165"
+            },
+            {
+              "no": 4,
+              "level": "Danger",
+              "value": "0.03mm",
+              "object1": "r13.7795",
+              "object2": "r11.811"
+            },
+            {
+              "no": 5,
+              "level": "Danger",
+              "value": "0.04mm",
+              "object1": "r17.7165",
+              "object2": "r17.7165"
+            },
+            {
+              "no": 6,
+              "level": "Danger",
+              "value": "0.06mm",
+              "object1": "r17.7165",
+              "object2": "r17.7165"
+            }
+          ]
+        },
+        {
+          "file": "tau-zero-rpi-clone-In2_Cu.g2",
+          "layer": "Inner layers",
+          "danger": 10,
+          "warning": 32,
+          "good": 8,
+          "items": [
+            {
+              "no": 1,
+              "level": "Danger",
+              "value": "0mm",
+              "object1": "r17.7165",
+              "object2": "r17.7165"
+            },
+            {
+              "no": 2,
+              "level": "Danger",
+              "value": "0mm",
+              "object1": "r17.7165",
+              "object2": "r17.7165"
+            },
+            {
+              "no": 3,
+              "level": "Danger",
+              "value": "0mm",
+              "object1": "r17.7165",
+              "object2": "r17.7165"
+            },
+            {
+              "no": 4,
+              "level": "Danger",
+              "value": "0.03mm",
+              "object1": "r13.7795",
+              "object2": "r11.811"
+            },
+            {
+              "no": 5,
+              "level": "Danger",
+              "value": "0.04mm",
+              "object1": "r17.7165",
+              "object2": "r17.7165"
+            },
+            {
+              "no": 6,
+              "level": "Danger",
+              "value": "0.06mm",
+              "object1": "r17.7165",
+              "object2": "r17.7165"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

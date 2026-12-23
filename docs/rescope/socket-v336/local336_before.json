@@ -1,0 +1,12 @@
+{
+  "sha256": "e641038ab523e4f5713d67e256ea36eb534e71d0b7860cd2cfbfe0fb5e84d3f7",
+  "mm": {
+    "D2.2-R7.2": 1.610279,
+    "D2.1-TF1.11": null,
+    "TF1.4-CC5.1": null,
+    "C3.1-DP40.4": null,
+    "C3.1-DP40.2": null,
+    "TF1.6-CC5.2": null,
+    "C3.2-TF1.10": null
+  }
+}

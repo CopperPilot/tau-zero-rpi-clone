@@ -524,3 +524,7 @@ fb17f815 completes six nets and improves three, taking 79 opens to 66 without sp
 ### 23 Dec 2026 · [PMIC lands, switch current paths and PWRON](pmic-v335/README.md)
 
 f63c51ef corrects all three Murata footprints, closes PWRON and improves the CPU and SYS copper. 64 opens remain. The KiCad saved and refilled checks agree. Partial land contacts fall from 38 to 32 and decoupling findings from 34 to 33. The factory viewer moves from 692 dangers and 786 warnings to 693 and 780. Continue the signal escapes, inductor sizing and power integrity checks. Fabrication stays on hold.
+
+### 23 Dec 2026 · [Socket exclusions and LED polarity](socket-v336/README.md)
+
+140c0dc9 clears five foreign copper sites in Hirose's no-pattern regions. The two permitted mounting-tab borders match the drawing. The change keeps 64 opens and zero other KiCad issues. The portal shifts two through-hole spacing alerts from danger to warning. Next check close via lands and the long microSD ESD branches. Hold fabrication.

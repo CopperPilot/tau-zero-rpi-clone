@@ -12,7 +12,17 @@ def test_fitted_pin_and_land_tables():
     diodes = {"ED2", "ED3", "ED4", "ED13", "ED14"}
     assert {k: row["matched"] for k, row in result.metrics["pin_tables"].items()} == {
         "D17": 2, "CP26": 2, "U3": 5, "L2": 2, "U4": 6, "U5": 6, "U7": 12, "UD1": 96, "UW1": 47, "ED11": 6, "ED12": 6, "TYPEC1": 16, "TYPEC2": 16, **dict.fromkeys(diodes, 2),
-        "LP1": 2, "LP2": 2, "LP3": 2}
+        "LP1": 2, "LP2": 2, "LP3": 2, "TF1": 14, "D1": 2, "D2": 2}
+    socket = result.metrics["package_keepouts"]["TF1"]
+    assert socket["pins"] == 14 and socket["registration_mm"] == 0
+    assert socket["basis"] == "dimensions" and socket["margin_mm"] >= 0.1
+    for name, region in socket["regions"].items():
+        assert not region["findings"]
+        if name in ("side_start", "side_middle"):
+            assert region["shared_edges_mm"] == {"TF1.10": .75}
+            assert region["other_gap_mm"] >= .10
+        else:
+            assert region["gap_mm"] >= .10
     assert diodes <= set(result.metrics["spacing_screen"]["evaluated_refs"])
     assert {"D17", "LP1", "LP2", "LP3", "U7", "UW1", "ED11", "ED12"} <= set(result.metrics["spacing_screen"]["evaluated_refs"])
     data = json.loads((parts.ROOT / "rea/parts-6l.json").read_text())
@@ -188,3 +198,49 @@ def test_axp_buck_inductor_patterns_and_connections():
         assert row["mpn"] == "DFE252012F-1R0M=P2"
         assert row["pins"]["1"]["net"] == f"Net-(U2-LX{i})"
         assert row["pins"]["2"]["net"] == rail
+
+
+def test_socket_hatches_align_with_native_front_copper_rules():
+    from rea_hardware import sexpr as sx
+
+    data = json.loads((parts.ROOT / "rea/parts-6l.json").read_text())
+    profile = data["package_keepouts"]["TF1"]
+    pcb = sx.load(parts.ROOT / "hardware" / (parts.STEM + ".kicad_pcb"))
+    actual = {}
+    prefix = "TF1 Hirose note 3 "
+    for zone in sx.children(pcb, "zone"):
+        name = sx.value(sx.child(zone, "name")) or ""
+        if not name.startswith(prefix):
+            continue
+        area = name[len(prefix):]
+        assert area not in actual and sx.value(sx.child(zone, "layer")) == "F.Cu"
+        block = sx.child(zone, "keepout")
+        for kind in ("tracks", "vias", "copperpour"):
+            assert sx.value(sx.child(block, kind)) == "not_allowed"
+        pts = sx.child(sx.child(zone, "polygon"), "pts")
+        actual[area] = [(sx.num(p), sx.num(p, 2)) for p in sx.children(pts, "xy")]
+    # The connector faces the board end. Express the drawing in board coordinates.
+    expected = {key: [(round(165.24 + y, 6), round(103.3 - x, 6)) for x, y in corners]
+                for key, corners in profile["regions"].items()}
+    assert actual == expected
+    assert profile["shared_edges_mm"] == {"side_start": {"10": .75}, "side_middle": {"10": .75}}
+    pins = data["pin_tables"]["TF1"]["pins"]
+    assert [pins[str(i)]["net"] for i in range(1, 10)] == [
+        "SDC0_D2", "SDC0_D3", "SDC0_CMD", "+3V3", "SDC0_CLK", "GND",
+        "SDC0_D0", "SDC0_D1", "SDC0_DET_N"]
+    assert pins["11"]["name"] == "SW_A" and pins["11"]["net"] == "GND"
+
+
+def test_nationstar_cathode_and_independent_drawings():
+    data = json.loads((parts.ROOT / "rea/parts-6l.json").read_text())
+    marks = json.loads((parts.ROOT / "rea" / (parts.STEM + ".legend.json")).read_text())["marks"]
+    for ref, mpn in (("D1", "NCD0402R1"), ("D2", "NCD0402G1")):
+        spec = data["pin_tables"][ref]
+        assert spec["mpn"] == mpn
+        assert spec["pins"]["1"] == dict(name="K", kind="passive", net="GND")
+        assert spec["pins"]["2"] == dict(name="A", kind="passive", net=f"Net-({ref}-A)")
+        assert [a["layer"] for a in marks if a["ref"] == ref + ".1"] == ["F"]
+        drawing = data["land_patterns"]["Nationstar " + mpn]
+        assert drawing["sha256"] == spec["sha256"] and drawing["tolerance_mm"] <= .005
+        assert drawing["lands"]["1"] == {"at": [-.375, 0], "size": [.35, .5]}
+        assert drawing["lands"]["2"] == {"at": [.375, 0], "size": [.35, .5]}

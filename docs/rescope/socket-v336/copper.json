@@ -1,0 +1,200 @@
+{
+  "added": {
+    "+3V3": {
+      "mm": 1.050416,
+      "tracks": 3,
+      "vias": 1,
+      "widths": [
+        0.2,
+        0.21
+      ],
+      "layers": [
+        "B.Cu"
+      ]
+    },
+    "+5V": {
+      "mm": 0.365,
+      "tracks": 1,
+      "vias": 0,
+      "widths": [
+        0.25
+      ],
+      "layers": [
+        "B.Cu"
+      ]
+    },
+    "GND": {
+      "mm": 3.815054,
+      "tracks": 6,
+      "vias": 4,
+      "widths": [
+        0.18,
+        0.2,
+        0.21,
+        0.22
+      ],
+      "layers": [
+        "B.Cu",
+        "F.Cu"
+      ]
+    },
+    "HHPD": {
+      "mm": 16.89988,
+      "tracks": 6,
+      "vias": 1,
+      "widths": [
+        0.1,
+        0.11
+      ],
+      "layers": [
+        "B.Cu",
+        "In2.Cu"
+      ]
+    },
+    "Net-(D2-A)": {
+      "mm": 4.089031,
+      "tracks": 3,
+      "vias": 1,
+      "widths": [
+        0.14
+      ],
+      "layers": [
+        "B.Cu",
+        "F.Cu"
+      ]
+    }
+  },
+  "removed": {
+    "+3V3": {
+      "mm": 0,
+      "tracks": 0,
+      "vias": 2,
+      "widths": [],
+      "layers": []
+    },
+    "+5V": {
+      "mm": 4.2,
+      "tracks": 2,
+      "vias": 2,
+      "widths": [
+        0.25
+      ],
+      "layers": [
+        "B.Cu",
+        "F.Cu"
+      ]
+    },
+    "GND": {
+      "mm": 2.999141,
+      "tracks": 5,
+      "vias": 2,
+      "widths": [
+        0.25
+      ],
+      "layers": [
+        "B.Cu"
+      ]
+    },
+    "HHPD": {
+      "mm": 15.777877,
+      "tracks": 9,
+      "vias": 1,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "B.Cu",
+        "In2.Cu"
+      ]
+    },
+    "Net-(D2-A)": {
+      "mm": 1.610279,
+      "tracks": 5,
+      "vias": 0,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "F.Cu"
+      ]
+    }
+  },
+  "placements": {
+    "C3": [
+      {
+        "Designator": "C3",
+        "Mid X": "170.3075mm",
+        "Mid Y": "-111.7925mm",
+        "Layer": "Bottom",
+        "Rotation": "270.0"
+      },
+      {
+        "Designator": "C3",
+        "Mid X": "166.4700mm",
+        "Mid Y": "-111.1550mm",
+        "Layer": "Bottom",
+        "Rotation": "90.0"
+      }
+    ],
+    "CC5": [
+      {
+        "Designator": "CC5",
+        "Mid X": "169.1925mm",
+        "Mid Y": "-112.1425mm",
+        "Layer": "Bottom",
+        "Rotation": "180.0"
+      },
+      {
+        "Designator": "CC5",
+        "Mid X": "165.4400mm",
+        "Mid Y": "-106.4300mm",
+        "Layer": "Bottom",
+        "Rotation": "0.0"
+      }
+    ],
+    "CC6": [
+      {
+        "Designator": "CC6",
+        "Mid X": "171.2225mm",
+        "Mid Y": "-112.1225mm",
+        "Layer": "Bottom",
+        "Rotation": "180.0"
+      },
+      {
+        "Designator": "CC6",
+        "Mid X": "172.6200mm",
+        "Mid Y": "-110.8100mm",
+        "Layer": "Bottom",
+        "Rotation": "0.0"
+      }
+    ],
+    "R7": [
+      {
+        "Designator": "R7",
+        "Mid X": "173.5000mm",
+        "Mid Y": "-113.5000mm",
+        "Layer": "Top",
+        "Rotation": "180.0"
+      },
+      {
+        "Designator": "R7",
+        "Mid X": "174.1300mm",
+        "Mid Y": "-110.4300mm",
+        "Layer": "Bottom",
+        "Rotation": "0.0"
+      }
+    ]
+  },
+  "hashes": {
+    "before": {
+      "tau-zero-rpi-clone-bom.csv": "813d94c3e8b3a330177361c54515f42ea58d25511ad4b9aee6b3631c58b622e0",
+      "tau-zero-rpi-clone-cpl.csv": "bf8ec6cdc2944cc80d02bded950e431b82066c665ec12f48c81941c427aa02ff",
+      "tau-zero-rpi-clone-gerbers.zip": "fa4ec4a46b2997db941ad6447bec7b4d46344e871a24255f660991d07547da49"
+    },
+    "after": {
+      "tau-zero-rpi-clone-bom.csv": "813d94c3e8b3a330177361c54515f42ea58d25511ad4b9aee6b3631c58b622e0",
+      "tau-zero-rpi-clone-cpl.csv": "ed3cbbf04fac3c875effcffc0702de085be8f32568600a7bcc6bf1a9d14a69bf",
+      "tau-zero-rpi-clone-gerbers.zip": "8945ad364fa7138b217331e8c0aacd8f968f21a9bbfc97599818399cfae00300"
+    }
+  }
+}
