@@ -1,0 +1,149 @@
+{
+  "sha256": "d495b48507cc586a69ae6cda66f608f831388a84e435f7ff01d3dd63cdb7c4f5",
+  "previous": "f8d565df3b6d949ded812f337394f0fe44d91ed0bec92c25b9092dce47524fb2",
+  "kicad": "10.0.4",
+  "erc": 0,
+  "saved": {
+    "errors": 0,
+    "warnings": 0,
+    "types": {},
+    "opens": 66,
+    "parity": 0
+  },
+  "refill": {
+    "errors": 0,
+    "warnings": 0,
+    "types": {},
+    "opens": 66,
+    "parity": 0
+  },
+  "assigned_pads": 1064,
+  "pad_groups": 371,
+  "refill_stable": true,
+  "changes": {
+    "saved": {
+      "groups_before": 384,
+      "groups_after": 371,
+      "net_changes": [
+        {
+          "net": "+3V3",
+          "before": 4,
+          "after": 1,
+          "pad_state": "complete"
+        },
+        {
+          "net": "+3V3_VCC_IO",
+          "before": 6,
+          "after": 3,
+          "pad_state": "partial"
+        },
+        {
+          "net": "/Allwinner H616 SoC Core, 24MHz Clock & SPI0 NOR Boot Flash/SPI0_MISO",
+          "before": 2,
+          "after": 1,
+          "pad_state": "complete"
+        },
+        {
+          "net": "BT_UART_CTS_N",
+          "before": 3,
+          "after": 2,
+          "pad_state": "partial"
+        },
+        {
+          "net": "HSCL",
+          "before": 3,
+          "after": 2,
+          "pad_state": "partial"
+        },
+        {
+          "net": "Net-(D1-A)",
+          "before": 2,
+          "after": 1,
+          "pad_state": "complete"
+        },
+        {
+          "net": "Net-(U1A-SZQ)",
+          "before": 2,
+          "after": 1,
+          "pad_state": "complete"
+        },
+        {
+          "net": "PMU_SCK",
+          "before": 2,
+          "after": 1,
+          "pad_state": "complete"
+        },
+        {
+          "net": "SDC0_CMD",
+          "before": 2,
+          "after": 1,
+          "pad_state": "complete"
+        }
+      ],
+      "splits": []
+    },
+    "refill": {
+      "groups_before": 384,
+      "groups_after": 371,
+      "net_changes": [
+        {
+          "net": "+3V3",
+          "before": 4,
+          "after": 1,
+          "pad_state": "complete"
+        },
+        {
+          "net": "+3V3_VCC_IO",
+          "before": 6,
+          "after": 3,
+          "pad_state": "partial"
+        },
+        {
+          "net": "/Allwinner H616 SoC Core, 24MHz Clock & SPI0 NOR Boot Flash/SPI0_MISO",
+          "before": 2,
+          "after": 1,
+          "pad_state": "complete"
+        },
+        {
+          "net": "BT_UART_CTS_N",
+          "before": 3,
+          "after": 2,
+          "pad_state": "partial"
+        },
+        {
+          "net": "HSCL",
+          "before": 3,
+          "after": 2,
+          "pad_state": "partial"
+        },
+        {
+          "net": "Net-(D1-A)",
+          "before": 2,
+          "after": 1,
+          "pad_state": "complete"
+        },
+        {
+          "net": "Net-(U1A-SZQ)",
+          "before": 2,
+          "after": 1,
+          "pad_state": "complete"
+        },
+        {
+          "net": "PMU_SCK",
+          "before": 2,
+          "after": 1,
+          "pad_state": "complete"
+        },
+        {
+          "net": "SDC0_CMD",
+          "before": 2,
+          "after": 1,
+          "pad_state": "complete"
+        }
+      ],
+      "splits": []
+    }
+  },
+  "consistent": true,
+  "kicad_clean": false
+}

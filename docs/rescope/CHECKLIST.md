@@ -1,5 +1,5 @@
 # Tau Zero pre-fab checklist: standard 6L re-scope · 19 December 2026
-[43b7b684 engineering checkpoint](process-v332/README.md) · 79 opens, zero warnings and zero other rule errors saved and refilled. ERC and parity zero. Fabrication hold.
+[fb17f815 engineering checkpoint](controls-v333/README.md) · 66 opens, zero warnings and zero other rule errors saved and refilled. ERC and parity zero. Fabrication hold.
 
 
 Replaces the HDI-specific items of [the v253 register](../compact-radio/CHECKLIST.md).
@@ -37,7 +37,7 @@ Legend: [x] done · [~] partial or carried evidence · [ ] open · (H) needs a h
 - [~] R3.03 [427 shared pins and 124 of 198 registered land checks including 98 on the rear](hdmi-v308/README.md).
   - [Independent Samsung and AMPAK audit](parts-v310/README.md) matched another 143 functions. [ST protection audit](usb-v315/parts.json) checks another twelve pins and lands. [Five Nexperia diodes](cc-v317/parts.json) bring land coverage to 133/198. [CC signal and ground paths](cc-v317/contact.json) pass the engineering budget. [U7 adds 12 checked pins and a TI land pattern](power-v320/parts.json). [U3, L2, U4 and U5 add 19 checks](switches-v321/parts.json). [CP26 adds two polarity checks and a corrected land pattern](bulk-v326/README.md). [HRO ports add 32 pins and four locating holes](typec-v327/README.md). Registered land coverage reaches 138/199. Full assembly review open.
 - [ ] R3.04 Every BOM line is an LCSC part with JLC assembly stock for 5 + attrition. [Nominal JLC 69/69, LCSC 67/69](switches-v321/stock.json).
-- [~] R3.05 [ERC and parity clean on ce0853ce](rf-v328/checks.json). Repeat on the release board.
+- [~] R3.05 [ERC and parity clean on fb17f815](controls-v333/checks.json). Repeat on the release board.
 
 ## R4 Power (carry 03.x)
 - [~] R4.01 [23 power contacts, 18 routes and three switch placement screens pass](switches-v321/power_after.json). Check loaded behavior and effective capacitance.
@@ -46,15 +46,15 @@ Legend: [x] done · [~] partial or carried evidence · [ ] open · (H) needs a h
 - [ ] R4.04 Startup and fault simulation
 
 ## R5 Boot and sequencing (carry 04.x)
-- [~] R5.01 PMIC sequence, reset, 24 MHz and 32 kHz clocks
+- [~] R5.01 [34 routed contacts and control paths](controls-v333/controls_after.json) pass. PMIC data, reset input, clock and sequence verification open.
 - [ ] R5.02 DRAM init for the chosen type in mainline u-boot (DDR3 or LPDDR4 driver, operating point)
 - [ ] R5.03 Wi-Fi LPO before enable, FEL and recovery. [Clock budget exceeds ±30 ppm](parts-v310/README.md). [23 control connections including WL_REG_ON pass](enable-v312/cap2-radio.json). Sequence timing open.
 
 ## R6 Layout and signal integrity
 - [ ] R6.01 Placement matches the Pi Zero / Orange Pi Zero connector positions. [I²C2 reaches DP40.27/28](gpio-v322/header.json).
-- [ ] R6.02 [Saved and refilled](process-v332/checks.json) 79 opens, zero warnings and zero other rule errors. Require zero of each.
-- [~] R6.03 [DDR](process-v332/ddr_after.json) longest projected gap 0.551 mm, zero runs above one DRAM pitch. 75 errors remain including delay, spacing and edge screens.
-- [~] R6.04 [USB0 and USB1 pass both orientations](rf-v328/compare_after.json). USB2 fails skew and branch limits. USB3 open.
+- [ ] R6.02 [Saved and refilled](controls-v333/checks.json) 66 opens, zero warnings and zero other rule errors. Require zero of each.
+- [~] R6.03 [DDR](controls-v333/ddr_after.json) longest projected gap 0.551 mm, zero runs above one DRAM pitch. 75 errors remain including delay, spacing and edge screens.
+- [~] R6.04 [USB0 and USB1 pass both orientations](controls-v333/compare_after.json). USB2 fails skew and branch limits. USB3 open.
 - [~] R6.05 [Eight HDMI connector-to-clamp legs joined](hdmi-v308/hdmi.svg). U1 to clamp routing and full channel checks open.
 - [ ] R6.06 Impedance check of every controlled section against the saved JLC stack. [First feed sensitivity study](rf-v328/README.md).
 - [~] R6.07 [Six-layer window clear, UW1.2 to R10.1 routed on front copper](rf-v328/aperture.json). Measure return loss and interference.
@@ -65,10 +65,10 @@ Legend: [x] done · [~] partial or carried evidence · [ ] open · (H) needs a h
 - [~] R7.02 [Uniform feed sweep](rf-v328/sensitivity.json) spans 44.21–58.79 Ω. Check the launch, matching and sensitivity under load.
 
 ## R8 Factory DFM, assembly and package (carry 07.x/08.x)
-- [~] R8.01 [JLCDFM](process-v332/factory.json) 43b7b684, 693 dangers and 789 warnings across 33 completed rows. [Local mask report](process-v332/mask_web_after.json).
-- [~] R8.02 [657 through vias on one span](process-v332/process_after.json). No array bore intersections. Confirm fill, plating and order eligibility.
+- [~] R8.01 [JLCDFM](controls-v333/factory.json) fb17f815, 692 dangers and 786 warnings across 33 completed rows. [Local mask report](controls-v333/mask_web_after.json).
+- [~] R8.02 [657 through vias on one span](controls-v333/sdsection_after.json). No array bore intersections. Confirm fill, plating and order eligibility.
 - [ ] R8.03 BOM/CPL rotations verified against the JLC preview, including BGAs and bottom-side parts
-- [~] R8.04 [43b7b684 engineering package](process-v332/package.json) matched all 15 machine files, BOM and CPL on clean regeneration. Repeat at release.
+- [~] R8.04 [fb17f815 engineering package](controls-v333/package.json) matched all 15 machine files, BOM and CPL on clean regeneration. Repeat at release.
 - [~] R8.05 [Five-board fitted parts estimate $216.84](switches-v321/availability.csv). Board and assembly estimates remain open.
 - [ ] R8.06 (H) JLC quote and engineering confirmation
 - [ ] R8.07 Checklist reviews recorded against the new board fingerprint
