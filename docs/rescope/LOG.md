@@ -713,3 +713,10 @@ clock by 16.831 mm and opens a bottom corridor. D0 and D2 lag the
 clock more. JLCDFM reports 595 dangers and 883 warnings. 32 opens
 remain. Test the PI0 and PI16 escapes and the 17 nominal clearance
 shortfalls. Fabrication hold.
+
+## 24 Dec 2026 · Two GPIO escapes
+
+[db6506eb](pi-v371/README.md) closes PI0 and PI16 and shortens PI15
+by 3.119 mm. 30 opens remain. Three through vias added. The worst CPU
+drop change is +0.3884 mV at 1 A. Investigate two new rear danger
+flags and close the 17 drill clearance deficits. Fabrication hold.
