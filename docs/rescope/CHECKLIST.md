@@ -1,5 +1,5 @@
 # Tau Zero pre-fab checklist: standard 6L re-scope · 19 December 2026
-[18257d36 engineering checkpoint](usb-v352/README.md) · 39 opens, zero warnings and zero other rule errors saved and refilled. ERC and parity zero. Fabrication hold.
+[8ce11911 engineering checkpoint](sdio-v355/README.md) · 38 opens, zero warnings and zero other rule errors saved and refilled. ERC and parity zero. Fabrication hold.
 
 
 Replaces the HDI-specific items of [the v253 register](../compact-radio/CHECKLIST.md).
@@ -37,24 +37,24 @@ Legend: [x] done · [~] partial or carried evidence · [ ] open · (H) needs a h
 - [~] R3.03 [427 shared pins and 124 of 198 registered land checks including 98 on the rear](hdmi-v308/README.md).
   - [Independent Samsung and AMPAK audit](parts-v310/README.md) matched another 143 functions. [ST protection audit](usb-v315/parts.json) checks another twelve pins and lands. [Five Nexperia diodes](cc-v317/parts.json) bring land coverage to 133/198. [CC signal and ground paths](cc-v317/contact.json) pass the engineering budget. [U7 adds 12 checked pins and a TI land pattern](power-v320/parts.json). [U3, L2, U4 and U5 add 19 checks](switches-v321/parts.json). [CP26 adds two polarity checks and a corrected land pattern](bulk-v326/README.md). [HRO ports add 32 pins and four locating holes](typec-v327/README.md). [D17 adds two pins and a corrected footprint](cec-v334/README.md). [Three Murata inductors add six pins and corrected pads](pmic-v335/README.md). [DM3AT, red and green LEDs add 18 pins and a no-copper check](socket-v336/README.md). [Six TECH PUBLIC protection arrays](arrays-v338/README.md) add 60 pin and land checks. Registered land coverage reaches 151/199. Full assembly review open.
 - [ ] R3.04 Every BOM line is an LCSC part with JLC assembly stock for 5 + attrition. [JLC 69/69 with catalog allowance, LCSC retail 66/69](catalog-v349/README.md).
-- [~] R3.05 [ERC and parity clean on 18257d36](usb-v352/checks.json). Repeat on the release board.
+- [~] R3.05 [ERC and parity clean on 8ce11911](sdio-v355/checks.json). Repeat on the release board.
 
 ## R4 Power (carry 03.x)
 - [~] R4.01 [29 power contacts, 24 routes and three switch placement screens pass](pmic-v335/local_screen_after.json). Check loaded behavior and effective capacitance.
 - [~] R4.02 Rail renamed `+1V35_VCC_DRAM`. AXP313A DCDC3 is register-set: SPL must set 1.36 V (`CONFIG_AXP_DCDC3_VOLT=1360`) before DRAM init, as on AXP313A + DDR3 boards (MangoPi MQ-Quad, YuzukiChameleon). Confirm the power-on default from the AXP313A datasheet
 - [ ] R4.03 [Lower 3.3 V path restored](plane-v324/README.md). [Antenna window increases 500 mA loss from 21.160 to 36.791 mV](antenna-v325/rail_after.json). [VCC_PG now supplied, 34 decoupling findings](enable-v312/README.md). Earlier [19 of 19 +5V pads reachable and 37 decoupling findings](feeds-v288/README.md). [CPU and SYS drop reduced under 1 A sensitivity loads](pmic-v335/README.md). [Socket bypass reduces decoupling findings from 33 to 32](socket-v336/README.md). [Forward drop on six rails](vias-v337/README.md). Verify decoupling within one via of each U1/UD1 rail ball and DC drop per rail. [1.8 V reaches 11 of 11, SYS loss increased at 1 A](rail-v294/README.md).
-- [ ] R4.04 Startup and fault simulation. [DC sensitivities](usb-v352/rails_after.json) exclude startup and fault behavior.
+- [ ] R4.04 Startup and fault simulation. [DC sensitivities](sdio-v355/rails_after.json) exclude startup and fault behavior.
 
 ## R5 Boot and sequencing (carry 04.x)
-- [~] R5.01 [113 contacts including PC5, Bluetooth TX and RTS, and both sides of R33](usb-v352/controls_after.json) pass. Reset timing, oscillator and startup verification open.
+- [~] R5.01 [116 contacts including all six SDIO lines](sdio-v355/controls_after.json) pass. Reset timing, oscillator and startup verification open.
 - [ ] R5.02 DRAM init for the chosen type in mainline u-boot (DDR3 or LPDDR4 driver, operating point)
 - [ ] R5.03 Wi-Fi LPO before enable, FEL and recovery. [Clock budget exceeds ±30 ppm](parts-v310/README.md). [23 control connections including WL_REG_ON pass](enable-v312/cap2-radio.json). Sequence timing open.
 
 ## R6 Layout and signal integrity
 - [ ] R6.01 Placement matches the Pi Zero / Orange Pi Zero connector positions. [I²C2 reaches DP40.27/28](gpio-v322/header.json).
-- [ ] R6.02 [Saved and refilled](usb-v352/checks.json) 39 opens, zero warnings and zero other rule errors. Require zero of each.
-- [~] R6.03 [DDR](usb-v352/ddr_after.json) longest projected gap 0.551 mm, zero runs above one DRAM pitch. 75 errors remain including delay, spacing and edge screens.
-- [~] R6.04 [USB0 and USB1 pass both orientations](usb-v352/compare_after.json). USB2 fails skew and branch limits. [USB3 reaches ED15](usb-v352/usb_after.json). Both controller pins are open.
+- [ ] R6.02 [Saved and refilled](sdio-v355/checks.json) 38 opens, zero warnings and zero other rule errors. Require zero of each.
+- [~] R6.03 [DDR](sdio-v355/ddr_after.json) longest projected gap 0.551 mm, zero runs above one DRAM pitch. 75 errors remain including delay, spacing and edge screens.
+- [~] R6.04 [USB0 and USB1 pass both orientations](sdio-v355/compare_after.json). USB2 fails skew and branch limits. [USB3 reaches ED15](sdio-v355/usb_after.json). Both controller pins are open.
 - [~] R6.05 [Eight HDMI connector-to-clamp legs joined](hdmi-v308/hdmi.svg). U1 to clamp routing and full channel checks open.
 - [ ] R6.06 Impedance check of every controlled section against the saved JLC stack. [First feed sensitivity study](rf-v328/README.md).
 - [~] R6.07 [Six-layer window clear, UW1.2 to R10.1 routed on front copper](rf-v328/aperture.json). Measure return loss and interference.
@@ -65,10 +65,10 @@ Legend: [x] done · [~] partial or carried evidence · [ ] open · (H) needs a h
 - [~] R7.02 [Uniform feed sweep](rf-v328/sensitivity.json) spans 44.21–58.79 Ω. Check the launch, matching and sensitivity under load.
 
 ## R8 Factory DFM, assembly and package (carry 07.x/08.x)
-- [~] R8.01 [JLCDFM](usb-v352/factory.json) 18257d36, 652 dangers and 791 warnings across 33 completed rows. Two pad spacing dangers remain. [Earlier location map](sites-v339/locations.json). [Local mask report](usb-v352/mask_web_after.json).
-- [~] R8.02 [675 through vias on one span](usb-v352/local.json). No array bore intersections. [Zero partial bore contacts, 141 distinct contained land contacts](usb-v352/bore335_after.json). Four additional pin labels share those same bores. Check tolerances. Confirm fill, plating and order eligibility.
-- [~] R8.03 [64 supplier angle matches including 42 rear](usb-v352/package.json). Check all 199 in the JLC assembly preview.
-- [~] R8.04 [18257d36 engineering package](usb-v352/package.json) matched all 15 machine files, BOM and CPL on clean regeneration. Repeat at release.
+- [~] R8.01 [JLCDFM](sdio-v355/factory.json) 8ce11911, 649 dangers and 793 warnings across 33 completed rows. Two pad spacing dangers remain. [Earlier location map](sites-v339/locations.json). [Local mask report](sdio-v355/mask_web_after.json).
+- [~] R8.02 [676 through vias on one span](sdio-v355/local.json). No array bore intersections. [Zero partial bore contacts, 141 distinct contained land contacts](sdio-v355/bore335_after.json). Four additional pin labels share those same bores. Check tolerances. Confirm fill, plating and order eligibility.
+- [~] R8.03 [64 supplier angle matches including 42 rear](sdio-v355/package.json). Check all 199 in the JLC assembly preview.
+- [~] R8.04 [8ce11911 engineering package](sdio-v355/package.json) matched all 15 machine files, BOM and CPL on clean regeneration. Repeat at release.
 - [~] R8.05 [Five-board parts estimate $216.84 fitted, $229.29 with allowance](catalog-v349/README.md). Board and assembly estimates remain open.
 - [ ] R8.06 (H) JLC quote and engineering confirmation
 - [ ] R8.07 Checklist reviews recorded against the new board fingerprint
