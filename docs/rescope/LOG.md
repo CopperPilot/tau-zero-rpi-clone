@@ -488,3 +488,7 @@ e10d3553 closes three of 90 opens with no splits and no other KiCad violations. 
 ### 23 Dec 2026 · [I²C2 header and rejected CPU cuts](gpio-v322/README.md)
 
 ba6206fe takes 87 → 85 opens and retains zero saved/refilled rule and parity violations, warnings and ERC findings. U1.D5 and L5 reach header pins 28 and 27. Reject a nominal 80-open state because the CPU supply splits four ways. The radio aperture and factory analysis remain open. Fabrication hold.
+
+### 23 Dec 2026 · [Protect the lower 3.3 V path](plane-v324/README.md)
+
+38c18f79 restores 0.338 mm between the header pins without changing connectivity. The 500 mA DC sensitivity case falls from 44.721 to 21.160 mV. The prior 5e290101 DFM result was recovered at 714 dangers and 775 warnings. Fabrication remains on hold.

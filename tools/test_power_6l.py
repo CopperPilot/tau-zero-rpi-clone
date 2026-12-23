@@ -52,3 +52,15 @@ def test_straight_buck_switch_path():
     tracks = [t for t in copper.tracks if t.net == lx]
     assert tracks and all(t.layer == "B.Cu" and t.w >= .50 for t in tracks)
     assert sum(t.length for t in tracks) <= 3.25
+
+
+def test_3v3_plane_path_at_header_survives_refill():
+    from rescope import supply_crossing
+
+    result = supply_crossing.measure()
+    assert result["stable"] and result["passes"], result
+    for mode in ("saved", "refill"):
+        bypass = result[mode]["metrics"]["plane_paths"]["DP40_15_16"]
+        assert bypass["connected"] and bypass["clear_width_mm"] >= .30
+        assert bypass["profile"]["layer"] == "In4.Cu"
+        assert bypass["profile"]["net"] == "+3V3"
