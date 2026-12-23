@@ -1,0 +1,2536 @@
+{
+  "zn0": {
+    "board_sha256": "e372343efc615bc2c07b30104ebf842d4d2465c112cf1eb13cad924c5e658267",
+    "changes": {
+      "pads": 1064,
+      "groups_before": 390,
+      "net_changes": [],
+      "joins": [],
+      "groups_after": 390,
+      "splits": []
+    },
+    "refill_opens": 85,
+    "refill_issues": {},
+    "dc": null
+  },
+  "zn1": {
+    "board_sha256": "316573adaca7d609e24ef6e9821d5d2234b1b8f32137e9623679137123151c9c",
+    "changes": {
+      "pads": 1064,
+      "groups_before": 390,
+      "net_changes": [
+        {
+          "net": "+3V3",
+          "before": 4,
+          "after": 5,
+          "pad_state": "split"
+        },
+        {
+          "net": "GND",
+          "before": 1,
+          "after": 3,
+          "pad_state": "split"
+        }
+      ],
+      "joins": [],
+      "groups_after": 393,
+      "splits": [
+        {
+          "net": "+3V3",
+          "fragments": [
+            [
+              {
+                "pad": "U61.8",
+                "uuid": "01be2580-7611-4f06-9d47-6c9fca54f5b3"
+              },
+              {
+                "pad": "UW1.22",
+                "uuid": "0c9a08e8-18d5-47e4-807e-45ca0e99d2f8"
+              },
+              {
+                "pad": "R23.1",
+                "uuid": "1140f5df-83f1-4aaf-9ad3-311d16e80a00"
+              },
+              {
+                "pad": "RW3.1",
+                "uuid": "13e3342d-3bb6-4ec1-bda9-2c689c7b7f64"
+              },
+              {
+                "pad": "RW2.1",
+                "uuid": "219b1933-88a0-485e-9f5e-a2153e0db240"
+              },
+              {
+                "pad": "R5.1",
+                "uuid": "31f3c799-95ee-4a45-84aa-7808f881efa6"
+              },
+              {
+                "pad": "C12.1",
+                "uuid": "3639cd17-c348-4d96-87af-4895d5bc8c3c"
+              },
+              {
+                "pad": "DP40.17",
+                "uuid": "3cd22702-77bc-468e-986d-b3ca19588b31"
+              },
+              {
+                "pad": "C42.1",
+                "uuid": "4077f8cc-ce0b-46b0-9635-178e0cbc0098"
+              },
+              {
+                "pad": "CS15.1",
+                "uuid": "48b056eb-494c-4082-a8e4-426d03c7b657"
+              },
+              {
+                "pad": "U61.3",
+                "uuid": "4eec2f4a-e899-4824-ae23-96faa637e42d"
+              },
+              {
+                "pad": "CW23.1",
+                "uuid": "51077ab8-c391-4c22-91a4-c63c09ad6bfc"
+              },
+              {
+                "pad": "J1.13",
+                "uuid": "551df201-72f9-4f39-9b5f-558e699c9008"
+              },
+              {
+                "pad": "UW1.9",
+                "uuid": "5d4f951f-e3cf-4fe6-958e-8fdc96fbbe92"
+              },
+              {
+                "pad": "Q2.2",
+                "uuid": "614d3e2f-4c42-4edf-bbbf-60b9468fb3d1"
+              },
+              {
+                "pad": "CW26.1",
+                "uuid": "61f64b17-9463-4b8c-aacb-7ed631024e4d"
+              },
+              {
+                "pad": "U1.D7",
+                "uuid": "7a337f17-1b91-40ce-af20-33603343b999"
+              },
+              {
+                "pad": "R38.1",
+                "uuid": "89b2b850-7fd1-4e51-b037-0304d75364a2"
+              },
+              {
+                "pad": "RW1.1",
+                "uuid": "8a2c2c13-6e2b-4358-9140-23320a478faa"
+              },
+              {
+                "pad": "C11.1",
+                "uuid": "95a5b550-65db-442d-a982-04a8a0f1e519"
+              },
+              {
+                "pad": "C16.1",
+                "uuid": "962c39f8-a10c-4333-bdc8-76167356ad3b"
+              },
+              {
+                "pad": "CW25.1",
+                "uuid": "9e5a7d1a-a240-43cb-b5d6-7565be962c21"
+              },
+              {
+                "pad": "RW4.1",
+                "uuid": "a20d3000-15d2-48c2-bf1c-b8ad19b5002b"
+              },
+              {
+                "pad": "R20.1",
+                "uuid": "b034d059-3710-44a0-b58f-f70764410de1"
+              },
+              {
+                "pad": "Y3.4",
+                "uuid": "b7a2fef3-eca0-54f7-98a1-d67e9e32af84"
+              },
+              {
+                "pad": "C43.1",
+                "uuid": "c9071030-581f-4df7-a5dc-8e4c8a9eacae"
+              },
+              {
+                "pad": "U61.7",
+                "uuid": "d99db14f-9493-429f-ade8-ff66045e183d"
+              },
+              {
+                "pad": "Y3.1",
+                "uuid": "dc59632b-ef2b-54da-86b2-3f0463f0ece7"
+              },
+              {
+                "pad": "CW24.1",
+                "uuid": "f5d83244-204e-481c-b9ce-2a3cd590cfdc"
+              },
+              {
+                "pad": "C17.1",
+                "uuid": "fae53fe1-e921-4566-a47f-49a90b7881a5"
+              },
+              {
+                "pad": "RW5.1",
+                "uuid": "fc37c387-c268-48d8-8a4b-d166f5351c90"
+              },
+              {
+                "pad": "ED10.5",
+                "uuid": "ff547cdb-f8ce-42e8-ac9a-a7d4cb72645c"
+              }
+            ],
+            [
+              {
+                "pad": "CU7.1",
+                "uuid": "07dfb899-2517-4b5c-9fe8-804a90d25dce"
+              },
+              {
+                "pad": "RP3.1",
+                "uuid": "106d47e7-d7af-4552-8ee0-b512dcace154"
+              },
+              {
+                "pad": "DP40.1",
+                "uuid": "1aaf1ea8-7004-4416-b8da-4797b100974e"
+              },
+              {
+                "pad": "L2.2",
+                "uuid": "39b8e9a6-770c-4335-9b95-a470231587fe"
+              },
+              {
+                "pad": "CC5.1",
+                "uuid": "52c227a8-2973-4fbb-b447-1c36cae37284"
+              },
+              {
+                "pad": "RP4.1",
+                "uuid": "9d4a4a34-d0d6-4090-9b99-17ff28c3fc23"
+              },
+              {
+                "pad": "RC5.1",
+                "uuid": "9f80e36c-13f9-49ed-9b87-63f2c1c6bf17"
+              },
+              {
+                "pad": "U7.12",
+                "uuid": "a3c66a7e-7a40-4485-87eb-12d1f61bb04f"
+              },
+              {
+                "pad": "R40.1",
+                "uuid": "ae4ef8d1-5bfa-4525-bad7-b958a54a70ae"
+              },
+              {
+                "pad": "C4.1",
+                "uuid": "b26a781d-5eb2-49ea-a705-92c38be7ed02"
+              },
+              {
+                "pad": "TF1.4",
+                "uuid": "bde35345-f7ca-4090-9b5a-9628c79fdb70"
+              },
+              {
+                "pad": "RC4.1",
+                "uuid": "cf30d0a4-050a-49c7-88cf-a1612d8eb56c"
+              },
+              {
+                "pad": "CC6.1",
+                "uuid": "d48916ee-ed77-4d00-b070-7f35fb1977dd"
+              },
+              {
+                "pad": "CC1.1",
+                "uuid": "f80febea-3b4d-45ba-afe5-d1087c0b3d68"
+              },
+              {
+                "pad": "C41.1",
+                "uuid": "fa007372-ec0f-46fe-a6d9-d111bb34155d"
+              }
+            ]
+          ]
+        },
+        {
+          "net": "GND",
+          "fragments": [
+            [
+              {
+                "pad": "TYPEC1.4",
+                "uuid": "00298a53-1da6-45b1-ad32-d8280e43f611"
+              },
+              {
+                "pad": "CP5.2",
+                "uuid": "01226317-50f0-4791-bcb3-42bbca15e58d"
+              },
+              {
+                "pad": "ED2.2",
+                "uuid": "02cd8d9f-48d8-4d15-a118-bf4d4c5ab660"
+              },
+              {
+                "pad": "ED18.2",
+                "uuid": "03f3d3c6-2acb-4703-aecf-ea604bb223e6"
+              },
+              {
+                "pad": "U1.A1",
+                "uuid": "043be452-6c22-4dc5-be20-46503d05f0d6"
+              },
+              {
+                "pad": "UD1.G9",
+                "uuid": "058a8deb-5860-455a-946a-cbadec25c74e"
+              },
+              {
+                "pad": "CP13.2",
+                "uuid": "060884d3-e3bd-4a47-a123-cc88fb822d78"
+              },
+              {
+                "pad": "U1.B6",
+                "uuid": "0610ae21-df17-45e7-b206-6ab8c7e9231a"
+              },
+              {
+                "pad": "U1.A21",
+                "uuid": "0621e6ec-b2ac-4d12-ba44-8b3f91e9a670"
+              },
+              {
+                "pad": "U1.G14",
+                "uuid": "06c0491c-f4cb-46ba-b74c-5dd132306844"
+              },
+              {
+                "pad": "ED12.2",
+                "uuid": "071cacce-42b5-47b3-ac84-14fa0c2ae1b6"
+              },
+              {
+                "pad": "ED20.2",
+                "uuid": "07ee25b2-4b23-45b5-901d-dd89f87f2cbf"
+              },
+              {
+                "pad": "U61.4",
+                "uuid": "08899797-4fd6-4f95-b44d-85da820e4c47"
+              },
+              {
+                "pad": "CP11.2",
+                "uuid": "08fefbae-2562-45f0-bc16-9811cbe27e32"
+              },
+              {
+                "pad": "RS2.2",
+                "uuid": "096a6348-f014-4b98-bb89-2874db1b80e7"
+              },
+              {
+                "pad": "CS10.2",
+                "uuid": "09b0622b-7ead-4472-8102-caeda46a8e0d"
+              },
+              {
+                "pad": "U7.11",
+                "uuid": "09f91c97-dedf-474c-95cb-8d613cc29729"
+              },
+              {
+                "pad": "CP10.2",
+                "uuid": "0b13bb20-d920-4415-8023-1eb43633f287"
+              },
+              {
+                "pad": "UD1.P1",
+                "uuid": "0f16d4af-be9f-4e8e-ae97-a57b056ee10d"
+              },
+              {
+                "pad": "HDMI1.20",
+                "uuid": "0f9d5a45-5017-486d-bdf2-b3d1c82c8fbc"
+              },
+              {
+                "pad": "CC5.2",
+                "uuid": "126ec8dc-e466-4f42-b78e-4f3ff183507b"
+              },
+              {
+                "pad": "CD7.2",
+                "uuid": "12eb16cb-ed60-41e1-96a2-7fad291740d1"
+              },
+              {
+                "pad": "U1.T1",
+                "uuid": "13952561-827f-4667-ab3e-b39bcc6a4c0d"
+              },
+              {
+                "pad": "ED15.8",
+                "uuid": "15c70600-464a-4612-b0e6-04cd56d7e86f"
+              },
+              {
+                "pad": "UD1.A9",
+                "uuid": "15d9415b-e950-4626-babd-7c5f9d705f41"
+              },
+              {
+                "pad": "U1.H15",
+                "uuid": "16bc3ffa-f297-4da1-8605-c8b234ab2cf7"
+              },
+              {
+                "pad": "U1.K8",
+                "uuid": "17276903-0965-4852-9eba-eeda59d52ff2"
+              },
+              {
+                "pad": "U1.J15",
+                "uuid": "176dbe50-35ec-45c0-bee6-022c5fbaa394"
+              },
+              {
+                "pad": "U1.K11",
+                "uuid": "17fffc24-bbe4-4d86-b46c-5403fc7d7ab0"
+              },
+              {
+                "pad": "RP1.2",
+                "uuid": "1843a3d0-8cbb-4568-99b9-88cde7ef5a6f"
+              },
+              {
+                "pad": "HDMI1.13",
+                "uuid": "186e48f5-4356-4c04-b8c2-90b09e067a2e"
+              },
+              {
+                "pad": "C5.2",
+                "uuid": "192bf63a-c0b7-493c-9c57-b6e6239ae660"
+              },
+              {
+                "pad": "ED21.2",
+                "uuid": "194ff7c1-84fe-4fea-88bf-3425ad7ea683"
+              },
+              {
+                "pad": "UW1.33",
+                "uuid": "19984718-52df-4a82-a330-5a9ae0c1df7c"
+              },
+              {
+                "pad": "U1.K9",
+                "uuid": "1b173f8b-1803-428f-b3af-838d356419ad"
+              },
+              {
+                "pad": "CP2.2",
+                "uuid": "1bf557f3-da5e-4c85-9156-45015e8a0822"
+              },
+              {
+                "pad": "U6.8",
+                "uuid": "1cde408a-d6be-4891-8ea8-2a5fa57a5b64"
+              },
+              {
+                "pad": "UW1.20",
+                "uuid": "1d064ff8-6ca3-4141-9c9c-89638d9f1a83"
+              },
+              {
+                "pad": "XS1.2",
+                "uuid": "1d53ee24-fd46-4ade-afca-c61a19cb83ba"
+              },
+              {
+                "pad": "C11.2",
+                "uuid": "1e6b762d-255d-4b93-acc5-4e57cbb30867"
+              },
+              {
+                "pad": "R44.2",
+                "uuid": "1ec62f65-799b-45a8-90cf-9cc6a10de399"
+              },
+              {
+                "pad": "RD3.2",
+                "uuid": "1eeada97-db65-4235-9a31-44dd984a847f"
+              },
+              {
+                "pad": "U1.H13",
+                "uuid": "21444db2-d3a8-4557-8507-ede8e0ab014b"
+              },
+              {
+                "pad": "ED7.8",
+                "uuid": "2198a459-aebb-4079-a008-9895ac837834"
+              },
+              {
+                "pad": "U1.D19",
+                "uuid": "222ec6ec-dbd5-414f-bc50-303e41f345ea"
+              },
+              {
+                "pad": "TF1.6",
+                "uuid": "23f5a495-218c-42df-ab0f-3f3ad94bdac7"
+              },
+              {
+                "pad": "U1.J13",
+                "uuid": "25ed1363-71e4-4917-8ec1-921619644940"
+              },
+              {
+                "pad": "TYPEC1.2",
+                "uuid": "26553ff9-e03f-4860-ace7-f23b766e9b43"
+              },
+              {
+                "pad": "TYPEC1.A1B12",
+                "uuid": "2725efd5-2ea0-4ba9-bff9-fd376665a59f"
+              },
+              {
+                "pad": "Y3.2",
+                "uuid": "275211de-0ecd-5c8a-97e0-6ea05365cd28"
+              },
+              {
+                "pad": "CW21.2",
+                "uuid": "27903aae-4369-484c-b442-a4e8f22bbdda"
+              },
+              {
+                "pad": "UD1.M9",
+                "uuid": "2923d73a-6f90-43fd-8040-2ff6bf13993e"
+              },
+              {
+                "pad": "U1.U6",
+                "uuid": "29a4a28f-9188-4cc0-bec1-24edc85cf923"
+              },
+              {
+                "pad": "U1.H12",
+                "uuid": "29f45cd6-7efa-4e6f-8e39-7328e7353538"
+              },
+              {
+                "pad": "RH15.2",
+                "uuid": "2a0dd853-b52f-4bf9-a93f-a491007856ba"
+              },
+              {
+                "pad": "ED3.2",
+                "uuid": "2aafd662-74eb-4857-a227-ea97e044604b"
+              },
+              {
+                "pad": "ED17.8",
+                "uuid": "2b012a54-7170-4037-842d-b6f0d60ef6dd"
+              },
+              {
+                "pad": "CD5.2",
+                "uuid": "2b0b2385-c670-4055-ab48-215303eb20d3"
+              },
+              {
+                "pad": "CP6.2",
+                "uuid": "2b474c6d-5811-409f-91ae-bb76a809f0bf"
+              },
+              {
+                "pad": "CS3.2",
+                "uuid": "2b74c4a4-5781-40ea-8a30-18fee8ea02c0"
+              },
+              {
+                "pad": "UD1.G1",
+                "uuid": "2f2ea5ac-cd2c-46f6-ac0b-d3afecb9cf3c"
+              },
+              {
+                "pad": "ED9.3",
+                "uuid": "2f784dbb-58b4-4aff-baf7-43122ddce4d7"
+              },
+              {
+                "pad": "ED15.3",
+                "uuid": "302ea5d0-217a-4871-b2da-b33a733e4bdd"
+              },
+              {
+                "pad": "U1.N15",
+                "uuid": "359ff2c4-0134-4ece-b756-13d6f73508a0"
+              },
+              {
+                "pad": "R19.1",
+                "uuid": "35a3e7fe-1e1c-4b31-a7a7-7aaccae6dd91"
+              },
+              {
+                "pad": "C41.2",
+                "uuid": "3707a63e-4582-454d-a2a7-ae6189ea5802"
+              },
+              {
+                "pad": "UD1.T1",
+                "uuid": "3884d416-ce8f-4f3c-8682-be3d707ac868"
+              },
+              {
+                "pad": "CD2.2",
+                "uuid": "39051bd9-c877-4aa8-9a86-1eaf763bc541"
+              },
+              {
+                "pad": "TF1.12",
+                "uuid": "3912e611-ab78-4405-939d-44aa924f78d9"
+              },
+              {
+                "pad": "CS2.2",
+                "uuid": "3b1fc4e4-662b-4d53-9aba-7c96e080e3bd"
+              },
+              {
+                "pad": "CP7.2",
+                "uuid": "3c08fe15-f5a1-4a3f-a4bb-a4fb4005264b"
+              },
+              {
+                "pad": "CP1.2",
+                "uuid": "3d5ac8aa-06db-4442-8e0b-5a17409efa6b"
+              },
+              {
+                "pad": "YW1.4",
+                "uuid": "3e40e953-1e91-4ccf-933c-647d4292c41d"
+              },
+              {
+                "pad": "U1.M1",
+                "uuid": "3ef7c8af-c0e4-4974-ab08-bd64437605d2"
+              },
+              {
+                "pad": "TF1.13",
+                "uuid": "4005be37-8933-435f-b8f0-2afed9951ca1"
+              },
+              {
+                "pad": "ED16.8",
+                "uuid": "40522104-c230-43e8-b525-187522ed081c"
+              },
+              {
+                "pad": "CW25.2",
+                "uuid": "4182f87a-2ba4-4160-a3fe-bbd4467306a5"
+              },
+              {
+                "pad": "UW1.31",
+                "uuid": "43dd8584-3bf1-4291-9985-4a48d3df19e2"
+              },
+              {
+                "pad": "CS14.2",
+                "uuid": "47919c70-e911-432a-861d-97f51ba3d4d9"
+              },
+              {
+                "pad": "C16.2",
+                "uuid": "47ef21cb-33da-4169-ad3a-255ef122d4e9"
+              },
+              {
+                "pad": "CP27.2",
+                "uuid": "48cbebc5-568e-4ce5-9a82-b474815df883"
+              },
+              {
+                "pad": "U4.C1",
+                "uuid": "4983d15b-7ff9-43a6-92e0-2a80bc229577"
+              },
+              {
+                "pad": "U1.B16",
+                "uuid": "49b8f33e-1740-4f86-867b-677fd3db7da7"
+              },
+              {
+                "pad": "C42.2",
+                "uuid": "4a36926f-dc28-4101-a426-743b5c71d38b"
+              },
+              {
+                "pad": "U1.V19",
+                "uuid": "4bacafeb-a723-4b5a-bdd7-6a049ed22525"
+              },
+              {
+                "pad": "CS6.2",
+                "uuid": "4cbd23c9-e343-4827-a91d-669ad3d00e0d"
+              },
+              {
+                "pad": "TYPEC1.1",
+                "uuid": "4cf9e15c-2139-4a62-ad4f-3b428a1b87ae"
+              },
+              {
+                "pad": "ED22.2",
+                "uuid": "4cfd4bbd-5b27-4465-a5ab-3083b4f64e1e"
+              },
+              {
+                "pad": "R48.2",
+                "uuid": "4f2dd1e7-769d-40e0-a150-54dfb84764e9"
+              },
+              {
+                "pad": "CS7.2",
+                "uuid": "4f42c558-ebf4-421a-841c-e28bf8c9ee2b"
+              },
+              {
+                "pad": "UD1.E2",
+                "uuid": "4faaa177-c86c-4652-bc13-ed8ea512fe9f"
+              },
+              {
+                "pad": "U3.2",
+                "uuid": "50b767f3-5887-40bf-ac98-131832356d09"
+              },
+              {
+                "pad": "HDMI1.22",
+                "uuid": "50db986c-b3f5-44f5-bbc8-8d8280ab83ec"
+              },
+              {
+                "pad": "U1.M3",
+                "uuid": "515812dc-7450-496d-bdae-34568a0576e4"
+              },
+              {
+                "pad": "CD12.2",
+                "uuid": "51877f35-f50a-47ab-8287-2ec9f00f7f35"
+              },
+              {
+                "pad": "U1.V1",
+                "uuid": "5254224c-d68f-4232-a92d-160de2dfd5c1"
+              },
+              {
+                "pad": "ED24.2",
+                "uuid": "53ab893f-40b8-4949-9221-a95dafcc4315"
+              },
+              {
+                "pad": "CS9.2",
+                "uuid": "53cbd678-7768-4115-8266-854fad7325f3"
+              },
+              {
+                "pad": "R45.2",
+                "uuid": "54354ea4-5a6d-4f3a-889d-7c33e26263cb"
+              },
+              {
+                "pad": "ED25.2",
+                "uuid": "54531af5-cb77-48ef-bcfe-e2726f0ff3f9"
+              },
+              {
+                "pad": "CC1.2",
+                "uuid": "55ce12c5-dd6f-41af-9429-cbecbc685613"
+              },
+              {
+                "pad": "U1.V5",
+                "uuid": "582e30df-0a30-414b-94ea-e9f21fac51a6"
+              },
+              {
+                "pad": "U1.M2",
+                "uuid": "584fd830-3022-4659-b967-e3743dce5c7d"
+              },
+              {
+                "pad": "CP26.2",
+                "uuid": "5a7e7a84-6c8e-47b5-ab35-d832e57bea83"
+              },
+              {
+                "pad": "U1.A18",
+                "uuid": "5b93d428-e385-43df-a9a7-4cb551625fc4"
+              },
+              {
+                "pad": "RW21.2",
+                "uuid": "5d1f549d-dd12-4d9d-8c04-1ed593c78019"
+              },
+              {
+                "pad": "C4.2",
+                "uuid": "5d64cf2f-71ca-44c8-90d3-752e5af6c023"
+              },
+              {
+                "pad": "TYPEC2.A1B12",
+                "uuid": "5dfa3690-62a2-435f-b683-44b219d4b05f"
+              },
+              {
+                "pad": "HDMI1.4",
+                "uuid": "5f01bd54-fdf8-4687-ba4c-38153cc0c0b1"
+              },
+              {
+                "pad": "RW10.2",
+                "uuid": "5f130ed6-bff1-58ea-b3d5-7b8a24b1366f"
+              },
+              {
+                "pad": "UD1.B1",
+                "uuid": "6190f576-8c2d-4cea-bf1c-54c37f2b868c"
+              },
+              {
+                "pad": "CD6.2",
+                "uuid": "635c746f-d93e-4160-b40c-29ee242a3d3e"
+              },
+              {
+                "pad": "CD15.2",
+                "uuid": "63954638-f7fe-4fa7-8866-f210e146fe10"
+              },
+              {
+                "pad": "U1.T15",
+                "uuid": "63bfd315-030d-4a90-abc7-7d41ab9bd21f"
+              },
+              {
+                "pad": "CW26.2",
+                "uuid": "6562f84c-5147-47b8-ae3c-73074c2f5af3"
+              },
+              {
+                "pad": "RP2.2",
+                "uuid": "6718c70d-3a81-4e77-92a0-cd9e74137756"
+              },
+              {
+                "pad": "UD1.T9",
+                "uuid": "681b3ebf-ddf8-4aa4-9d96-433bc37f6957"
+              },
+              {
+                "pad": "RH12.2",
+                "uuid": "6a6e2cec-3393-4e27-a643-1b45318ccce9"
+              },
+              {
+                "pad": "CS13.2",
+                "uuid": "6b57debb-c2eb-463f-bffb-7918e12fe3db"
+              },
+              {
+                "pad": "CP3.2",
+                "uuid": "6c68443d-40a4-44d5-8be0-33efcb90aee3"
+              },
+              {
+                "pad": "CH1.2",
+                "uuid": "6cc5939b-3724-4ed3-b7c9-e2c1eb7379f8"
+              },
+              {
+                "pad": "TF1.10",
+                "uuid": "6ccfc69c-697d-4320-937a-646d83d70d84"
+              },
+              {
+                "pad": "HDMI1.21",
+                "uuid": "6d051dd9-c636-4e19-82b0-d62c6c3b321f"
+              },
+              {
+                "pad": "ED10.8",
+                "uuid": "6d308041-7dd5-4ffe-bc3b-8ca9ee8d7895"
+              },
+              {
+                "pad": "U1.R21",
+                "uuid": "6ecfd47d-e87e-4f29-aa14-defc7f0119f9"
+              },
+              {
+                "pad": "ED26.2",
+                "uuid": "6f387e31-0fd5-45a4-9cd5-f48ff95e5840"
+              },
+              {
+                "pad": "DP40.9",
+                "uuid": "73717523-af67-4f84-bd28-77fff281f6a4"
+              },
+              {
+                "pad": "U1.U13",
+                "uuid": "73799f57-5ee8-4c6b-a119-1711d15e6b98"
+              },
+              {
+                "pad": "C3.2",
+                "uuid": "73f6c6ad-765c-4978-85b1-942fdc2c5e6c"
+              },
+              {
+                "pad": "RD6.2",
+                "uuid": "743ac039-9af8-40b8-8650-c42b37af7423"
+              },
+              {
+                "pad": "U1.H11",
+                "uuid": "74fdc7ce-23e4-410a-a62c-ee41374bec79"
+              },
+              {
+                "pad": "R49.2",
+                "uuid": "765f3a4d-eafc-4049-8946-7ea44d29ed2f"
+              },
+              {
+                "pad": "UD1.B3",
+                "uuid": "76ef579f-d348-4855-83b5-1156b2920f80"
+              },
+              {
+                "pad": "CS4.2",
+                "uuid": "7754fcd4-b37d-438d-9f22-5331dd0d5c73"
+              },
+              {
+                "pad": "U1.H14",
+                "uuid": "7888f2e2-61fd-4d01-a86b-41b241c4ca8c"
+              },
+              {
+                "pad": "U1.V21",
+                "uuid": "794a6d5a-ea26-435c-8998-ca7f79221928"
+              },
+              {
+                "pad": "ED27.2",
+                "uuid": "7aab645f-3c3d-45c6-930f-90fad8c05a75"
+              },
+              {
+                "pad": "R41.2",
+                "uuid": "7b3cb41e-8317-453a-adbb-99b61c85c2c7"
+              },
+              {
+                "pad": "J1.25",
+                "uuid": "7cd15630-2a92-4e9e-8054-caebf2ebbb37"
+              },
+              {
+                "pad": "DP40.20",
+                "uuid": "7d6c1a60-6896-4cbe-9dff-43701fe16e81"
+              },
+              {
+                "pad": "UD1.M1",
+                "uuid": "7d884dc7-ddc9-4a57-bf75-c5a15fa74e60"
+              },
+              {
+                "pad": "U1.P3",
+                "uuid": "7d99a6a9-8caf-4742-8156-b00194bdb4b4"
+              },
+              {
+                "pad": "U1.J14",
+                "uuid": "7ea89ed0-eb85-4997-a389-43f81bcf7e48"
+              },
+              {
+                "pad": "CC8.2",
+                "uuid": "7faa235b-5394-440b-afed-365aa338570a"
+              },
+              {
+                "pad": "U1.N6",
+                "uuid": "81b5d20c-387e-45cb-ba7c-8a1f00d8feec"
+              },
+              {
+                "pad": "CH2.2",
+                "uuid": "83161233-35c3-4485-b114-490d8ba9d242"
+              },
+              {
+                "pad": "CS12.2",
+                "uuid": "84e2d7ab-4a18-43c1-88dd-2fdb88b92359"
+              },
+              {
+                "pad": "UW1.1",
+                "uuid": "85924de4-9e97-4653-be7e-f96816590ad6"
+              },
+              {
+                "pad": "UD1.J2",
+                "uuid": "87491fa5-fbb1-485e-aea3-3a65e96807e6"
+              },
+              {
+                "pad": "ED4.2",
+                "uuid": "892331cf-7944-48f9-86ca-fbd99a9984c2"
+              },
+              {
+                "pad": "U1.V12",
+                "uuid": "8b99d5cf-75b2-4275-b5dd-3c056819c99d"
+              },
+              {
+                "pad": "U1.L21",
+                "uuid": "8bdb85f1-635f-48dc-8427-95ae643c1c17"
+              },
+              {
+                "pad": "U1.F15",
+                "uuid": "8c44155c-d0d6-4354-bbd6-265e2fa36f08"
+              },
+              {
+                "pad": "CS5.2",
+                "uuid": "8ce87b40-f942-4c8e-b6e9-3d93b0b50e1f"
+              },
+              {
+                "pad": "CP14.2",
+                "uuid": "8cee5a4a-ed80-4a1a-9a1c-29fe6529c6c7"
+              },
+              {
+                "pad": "DP40.30",
+                "uuid": "8d0e0491-ffb4-4aed-8231-be6cd9aa1219"
+              },
+              {
+                "pad": "HDMI1.23",
+                "uuid": "8e486a3d-6fc1-41cc-9899-d580e965c089"
+              },
+              {
+                "pad": "CD4.2",
+                "uuid": "906cd120-2bac-4724-9e5f-b28dc4bf0989"
+              },
+              {
+                "pad": "HDMI1.1",
+                "uuid": "908ccfa2-2c5b-4d86-8aa2-4571ff6819e8"
+              },
+              {
+                "pad": "TF1.14",
+                "uuid": "921c279b-8014-469f-9a51-cf7ddf077315"
+              },
+              {
+                "pad": "CW20.2",
+                "uuid": "9296b3ff-e1b3-4a5c-b2d3-9a2214c8924e"
+              },
+              {
+                "pad": "UD1.D8",
+                "uuid": "92999b81-9e92-4b0c-b061-c0fb2acad98b"
+              },
+              {
+                "pad": "CW24.2",
+                "uuid": "92daee3d-0553-4442-9f41-4463b8bd5fcc"
+              },
+              {
+                "pad": "DP40.14",
+                "uuid": "92e661d6-ae90-4336-9648-60fff1de9fda"
+              },
+              {
+                "pad": "CU4.2",
+                "uuid": "92f099e3-0d4b-5714-a465-5f3457119e53"
+              },
+              {
+                "pad": "C43.2",
+                "uuid": "9333b04e-58cb-49ce-ad2a-ac4cf1cc7647"
+              },
+              {
+                "pad": "TYPEC2.1",
+                "uuid": "9379f6e1-5de7-458e-bdd8-6ecc94b0bd48"
+              },
+              {
+                "pad": "UW1.36",
+                "uuid": "954f27b9-c9f8-4c48-9328-9c4befb41374"
+              },
+              {
+                "pad": "XS1.4",
+                "uuid": "95b7d5e4-66bb-4ae3-ae77-37759fd2ee9c"
+              },
+              {
+                "pad": "U1.K15",
+                "uuid": "96aae9ec-4672-4589-9f72-df1ade9725e4"
+              },
+              {
+                "pad": "CS8.2",
+                "uuid": "974f75a2-06ad-43b5-91fc-b7f102fc2447"
+              },
+              {
+                "pad": "UD1.E8",
+                "uuid": "99fd0260-1598-408c-a5ad-7f37694701b4"
+              },
+              {
+                "pad": "TYPEC1.3",
+                "uuid": "9c786510-df6c-4aa6-b119-66fa142d9508"
+              },
+              {
+                "pad": "R15.2",
+                "uuid": "9eaf4e7b-3ffa-4222-890b-d7ec63b797ae"
+              },
+              {
+                "pad": "YW1.2",
+                "uuid": "9ee0751c-3d07-4e94-bd43-331784d21252"
+              },
+              {
+                "pad": "UD1.J8",
+                "uuid": "a0078648-29a4-472d-beb6-027d8f542959"
+              },
+              {
+                "pad": "D1.1",
+                "uuid": "a0d6b814-eced-42d0-aab1-54eb9b58201d"
+              },
+              {
+                "pad": "ED17.3",
+                "uuid": "a3a25a8b-5669-4032-88c6-fcf7fa9048a1"
+              },
+              {
+                "pad": "CD14.2",
+                "uuid": "a3bcca87-a223-4811-85f8-fb3b1ec20d6d"
+              },
+              {
+                "pad": "RD1.2",
+                "uuid": "a7b6e839-6668-4038-8877-09cad2ae8dc3"
+              },
+              {
+                "pad": "U1.K12",
+                "uuid": "a7d5a22e-61d1-47c7-b2a6-2e8083dfd110"
+              },
+              {
+                "pad": "TF1.11",
+                "uuid": "ab183db7-af0a-4a74-b2d7-e757060da6b4"
+              },
+              {
+                "pad": "HDMI1.10",
+                "uuid": "abf3a5c2-2712-4af1-8879-44e92f817cb1"
+              },
+              {
+                "pad": "U2.9",
+                "uuid": "ac2d941d-3f81-4d25-a871-1ff3063ac857"
+              },
+              {
+                "pad": "U1.H10",
+                "uuid": "ad1dcc25-8ae8-40ac-b2a2-65392aa8b6a1"
+              },
+              {
+                "pad": "U2.21",
+                "uuid": "ad48601c-fa60-4910-96a7-4945ee2660ca"
+              },
+              {
+                "pad": "CP4.2",
+                "uuid": "aed3f096-8658-40e6-bb1f-56194f3071a6"
+              },
+              {
+                "pad": "TYPEC2.B1A12",
+                "uuid": "af538875-83c5-4654-90f2-ad5bbe224481"
+              },
+              {
+                "pad": "UD1.B9",
+                "uuid": "afbc8fab-4d77-441b-8ac5-fd1ee7aa6160"
+              },
+              {
+                "pad": "U1.J12",
+                "uuid": "afc5ca3f-312e-4168-8c26-c487dbfe7ee1"
+              },
+              {
+                "pad": "U1.A10",
+                "uuid": "b0901042-ad50-44eb-ad89-308b66977baf"
+              },
+              {
+                "pad": "U1.H19",
+                "uuid": "b3584c6f-05c4-45bb-aa65-ae6545c79296"
+              },
+              {
+                "pad": "UW1.3",
+                "uuid": "b39d45e5-c220-4acd-9feb-2617b0785ebf"
+              },
+              {
+                "pad": "HDMI1.7",
+                "uuid": "b42cc6e3-fa53-4672-9436-696c634fa6a3"
+              },
+              {
+                "pad": "ED9.8",
+                "uuid": "b4a98fbd-e514-43c8-ad89-26dd5c965794"
+              },
+              {
+                "pad": "DP40.25",
+                "uuid": "b4f0b645-da0c-499d-9eaf-73d34650e064"
+              },
+              {
+                "pad": "U1.G13",
+                "uuid": "b5558eae-e256-4313-935b-8058b0fcce45"
+              },
+              {
+                "pad": "C40.2",
+                "uuid": "b5a76e2a-f3de-4161-b361-b364c31840ad"
+              },
+              {
+                "pad": "U1.T17",
+                "uuid": "b5f2ad86-b80f-4612-b71e-bea5f73a5ceb"
+              },
+              {
+                "pad": "U1.K13",
+                "uuid": "b66d4c05-0de2-4975-8d4e-e7fd46dca446"
+              },
+              {
+                "pad": "CD1.2",
+                "uuid": "b67e34bb-d0b7-453c-bd48-98fef8c69f95"
+              },
+              {
+                "pad": "J1.24",
+                "uuid": "b8705313-72df-475a-a585-0c79545362ee"
+              },
+              {
+                "pad": "J1.26",
+                "uuid": "ba2e35d7-08d0-4806-a46b-2a5d3fc97d74"
+              },
+              {
+                "pad": "U7.10",
+                "uuid": "bb240a9c-2ad8-418c-8664-38b5ff2b479e"
+              },
+              {
+                "pad": "U5.C1",
+                "uuid": "bc0ab5ea-c3a8-4d51-aeb3-8bf9d1bc12d4"
+              },
+              {
+                "pad": "CC4.2",
+                "uuid": "bca35574-6c71-4783-bca5-372cd8d7c221"
+              },
+              {
+                "pad": "CD8.2",
+                "uuid": "be836b0d-7276-4282-8d47-223e26ef3bec"
+              },
+              {
+                "pad": "CS1.2",
+                "uuid": "bfcb3939-f8d2-4630-8ecb-0ca79b2f5032"
+              },
+              {
+                "pad": "CP9.2",
+                "uuid": "bff9176a-0ed4-4a50-a13d-01c3635ba76a"
+              },
+              {
+                "pad": "ED23.2",
+                "uuid": "c02f5a92-fb6e-4a8a-8bb4-73dd66a6f1ad"
+              },
+              {
+                "pad": "U1.K14",
+                "uuid": "c337531c-50a6-49dd-8fbe-c3ad4b1d4bdf"
+              },
+              {
+                "pad": "U1.R5",
+                "uuid": "c5a3bf53-b82f-47bc-b4e3-5a17698a5f76"
+              },
+              {
+                "pad": "CW23.2",
+                "uuid": "c6428149-c48a-4ab3-bb7f-6a55a52d08ce"
+              },
+              {
+                "pad": "ED11.2",
+                "uuid": "c6cc3c26-d8f8-461e-9df0-ab771e5bdebc"
+              },
+              {
+                "pad": "CD9.2",
+                "uuid": "c71edea2-52f3-44d7-bb67-2348cc07a5e7"
+              },
+              {
+                "pad": "C12.2",
+                "uuid": "ca1e6c7e-e50d-407c-96e4-42e51a056954"
+              },
+              {
+                "pad": "CW22.2",
+                "uuid": "ca7157d3-c70f-45d5-96d0-cd0f70478e67"
+              },
+              {
+                "pad": "ED8.2",
+                "uuid": "caff002e-3a84-4ee3-ba63-c7fc6dcbab47"
+              },
+              {
+                "pad": "RP6.2",
+                "uuid": "cb4df19b-e52f-4057-a526-18c788d40653"
+              },
+              {
+                "pad": "CD13.2",
+                "uuid": "cb56d7e6-8889-4b95-ac97-d718a45bcde9"
+              },
+              {
+                "pad": "R32.2",
+                "uuid": "ce69bf59-0101-4142-a224-fc5ee18e453f"
+              },
+              {
+                "pad": "ED13.2",
+                "uuid": "ce996368-d107-4e50-80f7-5889d59039ec"
+              },
+              {
+                "pad": "CS15.2",
+                "uuid": "cf50d2fb-fc1c-4e36-b92f-f9907d622308"
+              },
+              {
+                "pad": "CP12.2",
+                "uuid": "d01ab4f8-8644-4e04-b5eb-656b39aae1e5"
+              },
+              {
+                "pad": "ED7.3",
+                "uuid": "d249bdc0-5a95-403a-9957-e61eabefed23"
+              },
+              {
+                "pad": "CP8.2",
+                "uuid": "d2bee783-f71b-4b5b-b4f0-007379325d13"
+              },
+              {
+                "pad": "UD1.P9",
+                "uuid": "d36bcb9f-7d5b-4431-b0d4-ab71e91c69bb"
+              },
+              {
+                "pad": "U1.N12",
+                "uuid": "d3d559d3-9b23-4042-b384-f958628ad697"
+              },
+              {
+                "pad": "TYPEC2.3",
+                "uuid": "d5805ebf-b1d5-4a77-993a-30e7aacae527"
+              },
+              {
+                "pad": "RS8.2",
+                "uuid": "d5e8a17e-c88d-44bc-bad4-60f438cf965c"
+              },
+              {
+                "pad": "TYPEC2.4",
+                "uuid": "d687d4a7-6cd5-47ef-ba88-7642787b7ee7"
+              },
+              {
+                "pad": "RD5.2",
+                "uuid": "d718d4f0-1d39-4253-959f-6e78edbc7f0f"
+              },
+              {
+                "pad": "U1.T8",
+                "uuid": "d84ab537-6bd9-470f-aa3b-ef1e82830d2b"
+              },
+              {
+                "pad": "DP40.34",
+                "uuid": "d8975fbc-880b-4510-87a9-436ab68cecfd"
+              },
+              {
+                "pad": "R46.2",
+                "uuid": "db4658d9-f075-4a09-913d-9752a142720d"
+              },
+              {
+                "pad": "U1.G15",
+                "uuid": "db9957e8-63c7-4e7d-8138-7d369d4ddcf5"
+              },
+              {
+                "pad": "UD1.D1",
+                "uuid": "dc4c9dd2-d968-4203-8e12-93f090f80b5d"
+              },
+              {
+                "pad": "DP40.6",
+                "uuid": "dd4c2e91-6db9-472a-b090-382d7517d00b"
+              },
+              {
+                "pad": "CD10.2",
+                "uuid": "dd871158-2b7d-48bd-a4fc-95df88eca7ea"
+              },
+              {
+                "pad": "CC6.2",
+                "uuid": "ddfe2715-852b-4dec-8a07-42e747d00529"
+              },
+              {
+                "pad": "ED16.3",
+                "uuid": "de71d5c8-7c00-45da-a329-50b5518c440c"
+              },
+              {
+                "pad": "U1.T3",
+                "uuid": "dee391e2-5f2c-415e-98be-647a24f063fb"
+              },
+              {
+                "pad": "DP40.39",
+                "uuid": "e176a27e-537b-43b5-85e9-c636a4feec78"
+              },
+              {
+                "pad": "U1.N9",
+                "uuid": "e45dbff7-8d44-46d7-be43-487228eaa4d9"
+              },
+              {
+                "pad": "J1.10",
+                "uuid": "e5dd7d18-2bb6-4fc4-a803-2f1ef4cdfe46"
+              },
+              {
+                "pad": "CU7.2",
+                "uuid": "e6a10948-694d-406d-8a04-215abcec64b1"
+              },
+              {
+                "pad": "D2.1",
+                "uuid": "e9abdfa1-feb4-4d88-8b3d-6fb4752cd185"
+              },
+              {
+                "pad": "J1.2",
+                "uuid": "eb92d9d7-205c-4bb7-af61-f52813f20abb"
+              },
+              {
+                "pad": "UD1.F9",
+                "uuid": "ebb19995-bb96-4087-b8ed-ee54ed40192b"
+              },
+              {
+                "pad": "J1.7",
+                "uuid": "ed488e87-72e0-4aed-9f80-e8f8e4f45aa0"
+              },
+              {
+                "pad": "C17.2",
+                "uuid": "f10b1db9-ecd6-4bc6-92cf-d6c92355beb2"
+              },
+              {
+                "pad": "TYPEC2.2",
+                "uuid": "f14b637c-749e-4977-8d54-ae218ab0be69"
+              },
+              {
+                "pad": "J1.19",
+                "uuid": "f298c7a2-6c88-40d6-8c80-b1e3c7bdb59f"
+              },
+              {
+                "pad": "CD11.2",
+                "uuid": "f2df8563-b446-4db4-8ff2-b1a7c1ab9043"
+              },
+              {
+                "pad": "TYPEC1.B1A12",
+                "uuid": "f3faf1c5-f261-4ab0-bb93-81d2482c75ef"
+              },
+              {
+                "pad": "UD1.E1",
+                "uuid": "f4e28f37-a7dc-4808-ab0e-19795200f2d8"
+              },
+              {
+                "pad": "ED10.3",
+                "uuid": "f568510c-4188-4a50-b911-02b8fa5a037b"
+              },
+              {
+                "pad": "U1.T10",
+                "uuid": "f586bfa9-bd53-4f49-93bc-bd397808175d"
+              },
+              {
+                "pad": "UD1.G8",
+                "uuid": "f695aa30-485f-4848-ac97-1484e7698525"
+              },
+              {
+                "pad": "U1.F14",
+                "uuid": "f7bedac3-ab8e-4b0c-8790-51a46dfdd9c5"
+              },
+              {
+                "pad": "CS11.2",
+                "uuid": "f8b9dbf4-629b-4c2b-8c32-cb45aa24218f"
+              },
+              {
+                "pad": "RE2.2",
+                "uuid": "f90094c2-8a67-4d3f-a69e-a5bcb11642f7"
+              },
+              {
+                "pad": "U1.K10",
+                "uuid": "f919ef8c-c2fe-475b-a8b8-5c2a7557cfda"
+              },
+              {
+                "pad": "CP15.2",
+                "uuid": "fa008f91-a64f-4654-b1ce-e0908cb59045"
+              },
+              {
+                "pad": "ED14.2",
+                "uuid": "fa0408ab-55d8-4e4e-b71d-ac76d316acb4"
+              },
+              {
+                "pad": "CD3.2",
+                "uuid": "fb98e900-fdf6-44c9-b9cd-3c4ab0c50d23"
+              },
+              {
+                "pad": "CC2.2",
+                "uuid": "fe032322-75ec-42c5-a0de-b58ed7f8bf4a"
+              },
+              {
+                "pad": "J1.21",
+                "uuid": "fe46d90c-3ace-4d4b-a9c1-df90ac738f96"
+              },
+              {
+                "pad": "U1.N18",
+                "uuid": "ff6474cc-8a30-4fbe-877e-bc7a5ce5e42f"
+              },
+              {
+                "pad": "CC7.2",
+                "uuid": "ffdb707c-6e61-4ca0-b6d1-4ab72f819eec"
+              },
+              {
+                "pad": "U1.H18",
+                "uuid": "ffef4978-21fe-4dbd-b95d-2ef014915a78"
+              }
+            ],
+            [
+              {
+                "pad": "ANT1.2",
+                "uuid": "66e20624-fb0a-4a10-8806-77cdcbd85a22"
+              }
+            ],
+            [
+              {
+                "pad": "ANT1.3",
+                "uuid": "d7bb7653-0ed3-49bc-bdce-9c9cf62f732a"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    "refill_opens": 88,
+    "refill_issues": {
+      "items_not_allowed": 16,
+      "via_dangling": 2
+    },
+    "dc": null
+  },
+  "rfw4": {
+    "board_sha256": "2cb42ea34fe9eb67812014f5985760c211d68bd66f1f88bc38492a6fb9369900",
+    "changes": {
+      "pads": 1064,
+      "groups_before": 390,
+      "net_changes": [
+        {
+          "net": "GND",
+          "before": 1,
+          "after": 3,
+          "pad_state": "split"
+        }
+      ],
+      "joins": [],
+      "groups_after": 392,
+      "splits": [
+        {
+          "net": "GND",
+          "fragments": [
+            [
+              {
+                "pad": "TYPEC1.4",
+                "uuid": "00298a53-1da6-45b1-ad32-d8280e43f611"
+              },
+              {
+                "pad": "CP5.2",
+                "uuid": "01226317-50f0-4791-bcb3-42bbca15e58d"
+              },
+              {
+                "pad": "ED2.2",
+                "uuid": "02cd8d9f-48d8-4d15-a118-bf4d4c5ab660"
+              },
+              {
+                "pad": "ED18.2",
+                "uuid": "03f3d3c6-2acb-4703-aecf-ea604bb223e6"
+              },
+              {
+                "pad": "U1.A1",
+                "uuid": "043be452-6c22-4dc5-be20-46503d05f0d6"
+              },
+              {
+                "pad": "UD1.G9",
+                "uuid": "058a8deb-5860-455a-946a-cbadec25c74e"
+              },
+              {
+                "pad": "CP13.2",
+                "uuid": "060884d3-e3bd-4a47-a123-cc88fb822d78"
+              },
+              {
+                "pad": "U1.B6",
+                "uuid": "0610ae21-df17-45e7-b206-6ab8c7e9231a"
+              },
+              {
+                "pad": "U1.A21",
+                "uuid": "0621e6ec-b2ac-4d12-ba44-8b3f91e9a670"
+              },
+              {
+                "pad": "U1.G14",
+                "uuid": "06c0491c-f4cb-46ba-b74c-5dd132306844"
+              },
+              {
+                "pad": "ED12.2",
+                "uuid": "071cacce-42b5-47b3-ac84-14fa0c2ae1b6"
+              },
+              {
+                "pad": "ED20.2",
+                "uuid": "07ee25b2-4b23-45b5-901d-dd89f87f2cbf"
+              },
+              {
+                "pad": "U61.4",
+                "uuid": "08899797-4fd6-4f95-b44d-85da820e4c47"
+              },
+              {
+                "pad": "CP11.2",
+                "uuid": "08fefbae-2562-45f0-bc16-9811cbe27e32"
+              },
+              {
+                "pad": "RS2.2",
+                "uuid": "096a6348-f014-4b98-bb89-2874db1b80e7"
+              },
+              {
+                "pad": "CS10.2",
+                "uuid": "09b0622b-7ead-4472-8102-caeda46a8e0d"
+              },
+              {
+                "pad": "U7.11",
+                "uuid": "09f91c97-dedf-474c-95cb-8d613cc29729"
+              },
+              {
+                "pad": "CP10.2",
+                "uuid": "0b13bb20-d920-4415-8023-1eb43633f287"
+              },
+              {
+                "pad": "UD1.P1",
+                "uuid": "0f16d4af-be9f-4e8e-ae97-a57b056ee10d"
+              },
+              {
+                "pad": "HDMI1.20",
+                "uuid": "0f9d5a45-5017-486d-bdf2-b3d1c82c8fbc"
+              },
+              {
+                "pad": "CC5.2",
+                "uuid": "126ec8dc-e466-4f42-b78e-4f3ff183507b"
+              },
+              {
+                "pad": "CD7.2",
+                "uuid": "12eb16cb-ed60-41e1-96a2-7fad291740d1"
+              },
+              {
+                "pad": "U1.T1",
+                "uuid": "13952561-827f-4667-ab3e-b39bcc6a4c0d"
+              },
+              {
+                "pad": "ED15.8",
+                "uuid": "15c70600-464a-4612-b0e6-04cd56d7e86f"
+              },
+              {
+                "pad": "UD1.A9",
+                "uuid": "15d9415b-e950-4626-babd-7c5f9d705f41"
+              },
+              {
+                "pad": "U1.H15",
+                "uuid": "16bc3ffa-f297-4da1-8605-c8b234ab2cf7"
+              },
+              {
+                "pad": "U1.K8",
+                "uuid": "17276903-0965-4852-9eba-eeda59d52ff2"
+              },
+              {
+                "pad": "U1.J15",
+                "uuid": "176dbe50-35ec-45c0-bee6-022c5fbaa394"
+              },
+              {
+                "pad": "U1.K11",
+                "uuid": "17fffc24-bbe4-4d86-b46c-5403fc7d7ab0"
+              },
+              {
+                "pad": "RP1.2",
+                "uuid": "1843a3d0-8cbb-4568-99b9-88cde7ef5a6f"
+              },
+              {
+                "pad": "HDMI1.13",
+                "uuid": "186e48f5-4356-4c04-b8c2-90b09e067a2e"
+              },
+              {
+                "pad": "C5.2",
+                "uuid": "192bf63a-c0b7-493c-9c57-b6e6239ae660"
+              },
+              {
+                "pad": "ED21.2",
+                "uuid": "194ff7c1-84fe-4fea-88bf-3425ad7ea683"
+              },
+              {
+                "pad": "UW1.33",
+                "uuid": "19984718-52df-4a82-a330-5a9ae0c1df7c"
+              },
+              {
+                "pad": "U1.K9",
+                "uuid": "1b173f8b-1803-428f-b3af-838d356419ad"
+              },
+              {
+                "pad": "CP2.2",
+                "uuid": "1bf557f3-da5e-4c85-9156-45015e8a0822"
+              },
+              {
+                "pad": "U6.8",
+                "uuid": "1cde408a-d6be-4891-8ea8-2a5fa57a5b64"
+              },
+              {
+                "pad": "UW1.20",
+                "uuid": "1d064ff8-6ca3-4141-9c9c-89638d9f1a83"
+              },
+              {
+                "pad": "XS1.2",
+                "uuid": "1d53ee24-fd46-4ade-afca-c61a19cb83ba"
+              },
+              {
+                "pad": "C11.2",
+                "uuid": "1e6b762d-255d-4b93-acc5-4e57cbb30867"
+              },
+              {
+                "pad": "R44.2",
+                "uuid": "1ec62f65-799b-45a8-90cf-9cc6a10de399"
+              },
+              {
+                "pad": "RD3.2",
+                "uuid": "1eeada97-db65-4235-9a31-44dd984a847f"
+              },
+              {
+                "pad": "U1.H13",
+                "uuid": "21444db2-d3a8-4557-8507-ede8e0ab014b"
+              },
+              {
+                "pad": "ED7.8",
+                "uuid": "2198a459-aebb-4079-a008-9895ac837834"
+              },
+              {
+                "pad": "U1.D19",
+                "uuid": "222ec6ec-dbd5-414f-bc50-303e41f345ea"
+              },
+              {
+                "pad": "TF1.6",
+                "uuid": "23f5a495-218c-42df-ab0f-3f3ad94bdac7"
+              },
+              {
+                "pad": "U1.J13",
+                "uuid": "25ed1363-71e4-4917-8ec1-921619644940"
+              },
+              {
+                "pad": "TYPEC1.2",
+                "uuid": "26553ff9-e03f-4860-ace7-f23b766e9b43"
+              },
+              {
+                "pad": "TYPEC1.A1B12",
+                "uuid": "2725efd5-2ea0-4ba9-bff9-fd376665a59f"
+              },
+              {
+                "pad": "Y3.2",
+                "uuid": "275211de-0ecd-5c8a-97e0-6ea05365cd28"
+              },
+              {
+                "pad": "CW21.2",
+                "uuid": "27903aae-4369-484c-b442-a4e8f22bbdda"
+              },
+              {
+                "pad": "UD1.M9",
+                "uuid": "2923d73a-6f90-43fd-8040-2ff6bf13993e"
+              },
+              {
+                "pad": "U1.U6",
+                "uuid": "29a4a28f-9188-4cc0-bec1-24edc85cf923"
+              },
+              {
+                "pad": "U1.H12",
+                "uuid": "29f45cd6-7efa-4e6f-8e39-7328e7353538"
+              },
+              {
+                "pad": "RH15.2",
+                "uuid": "2a0dd853-b52f-4bf9-a93f-a491007856ba"
+              },
+              {
+                "pad": "ED3.2",
+                "uuid": "2aafd662-74eb-4857-a227-ea97e044604b"
+              },
+              {
+                "pad": "ED17.8",
+                "uuid": "2b012a54-7170-4037-842d-b6f0d60ef6dd"
+              },
+              {
+                "pad": "CD5.2",
+                "uuid": "2b0b2385-c670-4055-ab48-215303eb20d3"
+              },
+              {
+                "pad": "CP6.2",
+                "uuid": "2b474c6d-5811-409f-91ae-bb76a809f0bf"
+              },
+              {
+                "pad": "CS3.2",
+                "uuid": "2b74c4a4-5781-40ea-8a30-18fee8ea02c0"
+              },
+              {
+                "pad": "UD1.G1",
+                "uuid": "2f2ea5ac-cd2c-46f6-ac0b-d3afecb9cf3c"
+              },
+              {
+                "pad": "ED9.3",
+                "uuid": "2f784dbb-58b4-4aff-baf7-43122ddce4d7"
+              },
+              {
+                "pad": "ED15.3",
+                "uuid": "302ea5d0-217a-4871-b2da-b33a733e4bdd"
+              },
+              {
+                "pad": "U1.N15",
+                "uuid": "359ff2c4-0134-4ece-b756-13d6f73508a0"
+              },
+              {
+                "pad": "R19.1",
+                "uuid": "35a3e7fe-1e1c-4b31-a7a7-7aaccae6dd91"
+              },
+              {
+                "pad": "C41.2",
+                "uuid": "3707a63e-4582-454d-a2a7-ae6189ea5802"
+              },
+              {
+                "pad": "UD1.T1",
+                "uuid": "3884d416-ce8f-4f3c-8682-be3d707ac868"
+              },
+              {
+                "pad": "CD2.2",
+                "uuid": "39051bd9-c877-4aa8-9a86-1eaf763bc541"
+              },
+              {
+                "pad": "TF1.12",
+                "uuid": "3912e611-ab78-4405-939d-44aa924f78d9"
+              },
+              {
+                "pad": "CS2.2",
+                "uuid": "3b1fc4e4-662b-4d53-9aba-7c96e080e3bd"
+              },
+              {
+                "pad": "CP7.2",
+                "uuid": "3c08fe15-f5a1-4a3f-a4bb-a4fb4005264b"
+              },
+              {
+                "pad": "CP1.2",
+                "uuid": "3d5ac8aa-06db-4442-8e0b-5a17409efa6b"
+              },
+              {
+                "pad": "YW1.4",
+                "uuid": "3e40e953-1e91-4ccf-933c-647d4292c41d"
+              },
+              {
+                "pad": "U1.M1",
+                "uuid": "3ef7c8af-c0e4-4974-ab08-bd64437605d2"
+              },
+              {
+                "pad": "TF1.13",
+                "uuid": "4005be37-8933-435f-b8f0-2afed9951ca1"
+              },
+              {
+                "pad": "ED16.8",
+                "uuid": "40522104-c230-43e8-b525-187522ed081c"
+              },
+              {
+                "pad": "CW25.2",
+                "uuid": "4182f87a-2ba4-4160-a3fe-bbd4467306a5"
+              },
+              {
+                "pad": "UW1.31",
+                "uuid": "43dd8584-3bf1-4291-9985-4a48d3df19e2"
+              },
+              {
+                "pad": "CS14.2",
+                "uuid": "47919c70-e911-432a-861d-97f51ba3d4d9"
+              },
+              {
+                "pad": "C16.2",
+                "uuid": "47ef21cb-33da-4169-ad3a-255ef122d4e9"
+              },
+              {
+                "pad": "CP27.2",
+                "uuid": "48cbebc5-568e-4ce5-9a82-b474815df883"
+              },
+              {
+                "pad": "U4.C1",
+                "uuid": "4983d15b-7ff9-43a6-92e0-2a80bc229577"
+              },
+              {
+                "pad": "U1.B16",
+                "uuid": "49b8f33e-1740-4f86-867b-677fd3db7da7"
+              },
+              {
+                "pad": "C42.2",
+                "uuid": "4a36926f-dc28-4101-a426-743b5c71d38b"
+              },
+              {
+                "pad": "U1.V19",
+                "uuid": "4bacafeb-a723-4b5a-bdd7-6a049ed22525"
+              },
+              {
+                "pad": "CS6.2",
+                "uuid": "4cbd23c9-e343-4827-a91d-669ad3d00e0d"
+              },
+              {
+                "pad": "TYPEC1.1",
+                "uuid": "4cf9e15c-2139-4a62-ad4f-3b428a1b87ae"
+              },
+              {
+                "pad": "ED22.2",
+                "uuid": "4cfd4bbd-5b27-4465-a5ab-3083b4f64e1e"
+              },
+              {
+                "pad": "R48.2",
+                "uuid": "4f2dd1e7-769d-40e0-a150-54dfb84764e9"
+              },
+              {
+                "pad": "CS7.2",
+                "uuid": "4f42c558-ebf4-421a-841c-e28bf8c9ee2b"
+              },
+              {
+                "pad": "UD1.E2",
+                "uuid": "4faaa177-c86c-4652-bc13-ed8ea512fe9f"
+              },
+              {
+                "pad": "U3.2",
+                "uuid": "50b767f3-5887-40bf-ac98-131832356d09"
+              },
+              {
+                "pad": "HDMI1.22",
+                "uuid": "50db986c-b3f5-44f5-bbc8-8d8280ab83ec"
+              },
+              {
+                "pad": "U1.M3",
+                "uuid": "515812dc-7450-496d-bdae-34568a0576e4"
+              },
+              {
+                "pad": "CD12.2",
+                "uuid": "51877f35-f50a-47ab-8287-2ec9f00f7f35"
+              },
+              {
+                "pad": "U1.V1",
+                "uuid": "5254224c-d68f-4232-a92d-160de2dfd5c1"
+              },
+              {
+                "pad": "ED24.2",
+                "uuid": "53ab893f-40b8-4949-9221-a95dafcc4315"
+              },
+              {
+                "pad": "CS9.2",
+                "uuid": "53cbd678-7768-4115-8266-854fad7325f3"
+              },
+              {
+                "pad": "R45.2",
+                "uuid": "54354ea4-5a6d-4f3a-889d-7c33e26263cb"
+              },
+              {
+                "pad": "ED25.2",
+                "uuid": "54531af5-cb77-48ef-bcfe-e2726f0ff3f9"
+              },
+              {
+                "pad": "CC1.2",
+                "uuid": "55ce12c5-dd6f-41af-9429-cbecbc685613"
+              },
+              {
+                "pad": "U1.V5",
+                "uuid": "582e30df-0a30-414b-94ea-e9f21fac51a6"
+              },
+              {
+                "pad": "U1.M2",
+                "uuid": "584fd830-3022-4659-b967-e3743dce5c7d"
+              },
+              {
+                "pad": "CP26.2",
+                "uuid": "5a7e7a84-6c8e-47b5-ab35-d832e57bea83"
+              },
+              {
+                "pad": "U1.A18",
+                "uuid": "5b93d428-e385-43df-a9a7-4cb551625fc4"
+              },
+              {
+                "pad": "RW21.2",
+                "uuid": "5d1f549d-dd12-4d9d-8c04-1ed593c78019"
+              },
+              {
+                "pad": "C4.2",
+                "uuid": "5d64cf2f-71ca-44c8-90d3-752e5af6c023"
+              },
+              {
+                "pad": "TYPEC2.A1B12",
+                "uuid": "5dfa3690-62a2-435f-b683-44b219d4b05f"
+              },
+              {
+                "pad": "HDMI1.4",
+                "uuid": "5f01bd54-fdf8-4687-ba4c-38153cc0c0b1"
+              },
+              {
+                "pad": "RW10.2",
+                "uuid": "5f130ed6-bff1-58ea-b3d5-7b8a24b1366f"
+              },
+              {
+                "pad": "UD1.B1",
+                "uuid": "6190f576-8c2d-4cea-bf1c-54c37f2b868c"
+              },
+              {
+                "pad": "CD6.2",
+                "uuid": "635c746f-d93e-4160-b40c-29ee242a3d3e"
+              },
+              {
+                "pad": "CD15.2",
+                "uuid": "63954638-f7fe-4fa7-8866-f210e146fe10"
+              },
+              {
+                "pad": "U1.T15",
+                "uuid": "63bfd315-030d-4a90-abc7-7d41ab9bd21f"
+              },
+              {
+                "pad": "CW26.2",
+                "uuid": "6562f84c-5147-47b8-ae3c-73074c2f5af3"
+              },
+              {
+                "pad": "RP2.2",
+                "uuid": "6718c70d-3a81-4e77-92a0-cd9e74137756"
+              },
+              {
+                "pad": "UD1.T9",
+                "uuid": "681b3ebf-ddf8-4aa4-9d96-433bc37f6957"
+              },
+              {
+                "pad": "RH12.2",
+                "uuid": "6a6e2cec-3393-4e27-a643-1b45318ccce9"
+              },
+              {
+                "pad": "CS13.2",
+                "uuid": "6b57debb-c2eb-463f-bffb-7918e12fe3db"
+              },
+              {
+                "pad": "CP3.2",
+                "uuid": "6c68443d-40a4-44d5-8be0-33efcb90aee3"
+              },
+              {
+                "pad": "CH1.2",
+                "uuid": "6cc5939b-3724-4ed3-b7c9-e2c1eb7379f8"
+              },
+              {
+                "pad": "TF1.10",
+                "uuid": "6ccfc69c-697d-4320-937a-646d83d70d84"
+              },
+              {
+                "pad": "HDMI1.21",
+                "uuid": "6d051dd9-c636-4e19-82b0-d62c6c3b321f"
+              },
+              {
+                "pad": "ED10.8",
+                "uuid": "6d308041-7dd5-4ffe-bc3b-8ca9ee8d7895"
+              },
+              {
+                "pad": "U1.R21",
+                "uuid": "6ecfd47d-e87e-4f29-aa14-defc7f0119f9"
+              },
+              {
+                "pad": "ED26.2",
+                "uuid": "6f387e31-0fd5-45a4-9cd5-f48ff95e5840"
+              },
+              {
+                "pad": "DP40.9",
+                "uuid": "73717523-af67-4f84-bd28-77fff281f6a4"
+              },
+              {
+                "pad": "U1.U13",
+                "uuid": "73799f57-5ee8-4c6b-a119-1711d15e6b98"
+              },
+              {
+                "pad": "C3.2",
+                "uuid": "73f6c6ad-765c-4978-85b1-942fdc2c5e6c"
+              },
+              {
+                "pad": "RD6.2",
+                "uuid": "743ac039-9af8-40b8-8650-c42b37af7423"
+              },
+              {
+                "pad": "U1.H11",
+                "uuid": "74fdc7ce-23e4-410a-a62c-ee41374bec79"
+              },
+              {
+                "pad": "R49.2",
+                "uuid": "765f3a4d-eafc-4049-8946-7ea44d29ed2f"
+              },
+              {
+                "pad": "UD1.B3",
+                "uuid": "76ef579f-d348-4855-83b5-1156b2920f80"
+              },
+              {
+                "pad": "CS4.2",
+                "uuid": "7754fcd4-b37d-438d-9f22-5331dd0d5c73"
+              },
+              {
+                "pad": "U1.H14",
+                "uuid": "7888f2e2-61fd-4d01-a86b-41b241c4ca8c"
+              },
+              {
+                "pad": "U1.V21",
+                "uuid": "794a6d5a-ea26-435c-8998-ca7f79221928"
+              },
+              {
+                "pad": "ED27.2",
+                "uuid": "7aab645f-3c3d-45c6-930f-90fad8c05a75"
+              },
+              {
+                "pad": "R41.2",
+                "uuid": "7b3cb41e-8317-453a-adbb-99b61c85c2c7"
+              },
+              {
+                "pad": "J1.25",
+                "uuid": "7cd15630-2a92-4e9e-8054-caebf2ebbb37"
+              },
+              {
+                "pad": "DP40.20",
+                "uuid": "7d6c1a60-6896-4cbe-9dff-43701fe16e81"
+              },
+              {
+                "pad": "UD1.M1",
+                "uuid": "7d884dc7-ddc9-4a57-bf75-c5a15fa74e60"
+              },
+              {
+                "pad": "U1.P3",
+                "uuid": "7d99a6a9-8caf-4742-8156-b00194bdb4b4"
+              },
+              {
+                "pad": "U1.J14",
+                "uuid": "7ea89ed0-eb85-4997-a389-43f81bcf7e48"
+              },
+              {
+                "pad": "CC8.2",
+                "uuid": "7faa235b-5394-440b-afed-365aa338570a"
+              },
+              {
+                "pad": "U1.N6",
+                "uuid": "81b5d20c-387e-45cb-ba7c-8a1f00d8feec"
+              },
+              {
+                "pad": "CH2.2",
+                "uuid": "83161233-35c3-4485-b114-490d8ba9d242"
+              },
+              {
+                "pad": "CS12.2",
+                "uuid": "84e2d7ab-4a18-43c1-88dd-2fdb88b92359"
+              },
+              {
+                "pad": "UW1.1",
+                "uuid": "85924de4-9e97-4653-be7e-f96816590ad6"
+              },
+              {
+                "pad": "UD1.J2",
+                "uuid": "87491fa5-fbb1-485e-aea3-3a65e96807e6"
+              },
+              {
+                "pad": "ED4.2",
+                "uuid": "892331cf-7944-48f9-86ca-fbd99a9984c2"
+              },
+              {
+                "pad": "U1.V12",
+                "uuid": "8b99d5cf-75b2-4275-b5dd-3c056819c99d"
+              },
+              {
+                "pad": "U1.L21",
+                "uuid": "8bdb85f1-635f-48dc-8427-95ae643c1c17"
+              },
+              {
+                "pad": "U1.F15",
+                "uuid": "8c44155c-d0d6-4354-bbd6-265e2fa36f08"
+              },
+              {
+                "pad": "CS5.2",
+                "uuid": "8ce87b40-f942-4c8e-b6e9-3d93b0b50e1f"
+              },
+              {
+                "pad": "CP14.2",
+                "uuid": "8cee5a4a-ed80-4a1a-9a1c-29fe6529c6c7"
+              },
+              {
+                "pad": "DP40.30",
+                "uuid": "8d0e0491-ffb4-4aed-8231-be6cd9aa1219"
+              },
+              {
+                "pad": "HDMI1.23",
+                "uuid": "8e486a3d-6fc1-41cc-9899-d580e965c089"
+              },
+              {
+                "pad": "CD4.2",
+                "uuid": "906cd120-2bac-4724-9e5f-b28dc4bf0989"
+              },
+              {
+                "pad": "HDMI1.1",
+                "uuid": "908ccfa2-2c5b-4d86-8aa2-4571ff6819e8"
+              },
+              {
+                "pad": "TF1.14",
+                "uuid": "921c279b-8014-469f-9a51-cf7ddf077315"
+              },
+              {
+                "pad": "CW20.2",
+                "uuid": "9296b3ff-e1b3-4a5c-b2d3-9a2214c8924e"
+              },
+              {
+                "pad": "UD1.D8",
+                "uuid": "92999b81-9e92-4b0c-b061-c0fb2acad98b"
+              },
+              {
+                "pad": "CW24.2",
+                "uuid": "92daee3d-0553-4442-9f41-4463b8bd5fcc"
+              },
+              {
+                "pad": "DP40.14",
+                "uuid": "92e661d6-ae90-4336-9648-60fff1de9fda"
+              },
+              {
+                "pad": "CU4.2",
+                "uuid": "92f099e3-0d4b-5714-a465-5f3457119e53"
+              },
+              {
+                "pad": "C43.2",
+                "uuid": "9333b04e-58cb-49ce-ad2a-ac4cf1cc7647"
+              },
+              {
+                "pad": "TYPEC2.1",
+                "uuid": "9379f6e1-5de7-458e-bdd8-6ecc94b0bd48"
+              },
+              {
+                "pad": "UW1.36",
+                "uuid": "954f27b9-c9f8-4c48-9328-9c4befb41374"
+              },
+              {
+                "pad": "XS1.4",
+                "uuid": "95b7d5e4-66bb-4ae3-ae77-37759fd2ee9c"
+              },
+              {
+                "pad": "U1.K15",
+                "uuid": "96aae9ec-4672-4589-9f72-df1ade9725e4"
+              },
+              {
+                "pad": "CS8.2",
+                "uuid": "974f75a2-06ad-43b5-91fc-b7f102fc2447"
+              },
+              {
+                "pad": "UD1.E8",
+                "uuid": "99fd0260-1598-408c-a5ad-7f37694701b4"
+              },
+              {
+                "pad": "TYPEC1.3",
+                "uuid": "9c786510-df6c-4aa6-b119-66fa142d9508"
+              },
+              {
+                "pad": "R15.2",
+                "uuid": "9eaf4e7b-3ffa-4222-890b-d7ec63b797ae"
+              },
+              {
+                "pad": "YW1.2",
+                "uuid": "9ee0751c-3d07-4e94-bd43-331784d21252"
+              },
+              {
+                "pad": "UD1.J8",
+                "uuid": "a0078648-29a4-472d-beb6-027d8f542959"
+              },
+              {
+                "pad": "D1.1",
+                "uuid": "a0d6b814-eced-42d0-aab1-54eb9b58201d"
+              },
+              {
+                "pad": "ED17.3",
+                "uuid": "a3a25a8b-5669-4032-88c6-fcf7fa9048a1"
+              },
+              {
+                "pad": "CD14.2",
+                "uuid": "a3bcca87-a223-4811-85f8-fb3b1ec20d6d"
+              },
+              {
+                "pad": "RD1.2",
+                "uuid": "a7b6e839-6668-4038-8877-09cad2ae8dc3"
+              },
+              {
+                "pad": "U1.K12",
+                "uuid": "a7d5a22e-61d1-47c7-b2a6-2e8083dfd110"
+              },
+              {
+                "pad": "TF1.11",
+                "uuid": "ab183db7-af0a-4a74-b2d7-e757060da6b4"
+              },
+              {
+                "pad": "HDMI1.10",
+                "uuid": "abf3a5c2-2712-4af1-8879-44e92f817cb1"
+              },
+              {
+                "pad": "U2.9",
+                "uuid": "ac2d941d-3f81-4d25-a871-1ff3063ac857"
+              },
+              {
+                "pad": "U1.H10",
+                "uuid": "ad1dcc25-8ae8-40ac-b2a2-65392aa8b6a1"
+              },
+              {
+                "pad": "U2.21",
+                "uuid": "ad48601c-fa60-4910-96a7-4945ee2660ca"
+              },
+              {
+                "pad": "CP4.2",
+                "uuid": "aed3f096-8658-40e6-bb1f-56194f3071a6"
+              },
+              {
+                "pad": "TYPEC2.B1A12",
+                "uuid": "af538875-83c5-4654-90f2-ad5bbe224481"
+              },
+              {
+                "pad": "UD1.B9",
+                "uuid": "afbc8fab-4d77-441b-8ac5-fd1ee7aa6160"
+              },
+              {
+                "pad": "U1.J12",
+                "uuid": "afc5ca3f-312e-4168-8c26-c487dbfe7ee1"
+              },
+              {
+                "pad": "U1.A10",
+                "uuid": "b0901042-ad50-44eb-ad89-308b66977baf"
+              },
+              {
+                "pad": "U1.H19",
+                "uuid": "b3584c6f-05c4-45bb-aa65-ae6545c79296"
+              },
+              {
+                "pad": "UW1.3",
+                "uuid": "b39d45e5-c220-4acd-9feb-2617b0785ebf"
+              },
+              {
+                "pad": "HDMI1.7",
+                "uuid": "b42cc6e3-fa53-4672-9436-696c634fa6a3"
+              },
+              {
+                "pad": "ED9.8",
+                "uuid": "b4a98fbd-e514-43c8-ad89-26dd5c965794"
+              },
+              {
+                "pad": "DP40.25",
+                "uuid": "b4f0b645-da0c-499d-9eaf-73d34650e064"
+              },
+              {
+                "pad": "U1.G13",
+                "uuid": "b5558eae-e256-4313-935b-8058b0fcce45"
+              },
+              {
+                "pad": "C40.2",
+                "uuid": "b5a76e2a-f3de-4161-b361-b364c31840ad"
+              },
+              {
+                "pad": "U1.T17",
+                "uuid": "b5f2ad86-b80f-4612-b71e-bea5f73a5ceb"
+              },
+              {
+                "pad": "U1.K13",
+                "uuid": "b66d4c05-0de2-4975-8d4e-e7fd46dca446"
+              },
+              {
+                "pad": "CD1.2",
+                "uuid": "b67e34bb-d0b7-453c-bd48-98fef8c69f95"
+              },
+              {
+                "pad": "J1.24",
+                "uuid": "b8705313-72df-475a-a585-0c79545362ee"
+              },
+              {
+                "pad": "J1.26",
+                "uuid": "ba2e35d7-08d0-4806-a46b-2a5d3fc97d74"
+              },
+              {
+                "pad": "U7.10",
+                "uuid": "bb240a9c-2ad8-418c-8664-38b5ff2b479e"
+              },
+              {
+                "pad": "U5.C1",
+                "uuid": "bc0ab5ea-c3a8-4d51-aeb3-8bf9d1bc12d4"
+              },
+              {
+                "pad": "CC4.2",
+                "uuid": "bca35574-6c71-4783-bca5-372cd8d7c221"
+              },
+              {
+                "pad": "CD8.2",
+                "uuid": "be836b0d-7276-4282-8d47-223e26ef3bec"
+              },
+              {
+                "pad": "CS1.2",
+                "uuid": "bfcb3939-f8d2-4630-8ecb-0ca79b2f5032"
+              },
+              {
+                "pad": "CP9.2",
+                "uuid": "bff9176a-0ed4-4a50-a13d-01c3635ba76a"
+              },
+              {
+                "pad": "ED23.2",
+                "uuid": "c02f5a92-fb6e-4a8a-8bb4-73dd66a6f1ad"
+              },
+              {
+                "pad": "U1.K14",
+                "uuid": "c337531c-50a6-49dd-8fbe-c3ad4b1d4bdf"
+              },
+              {
+                "pad": "U1.R5",
+                "uuid": "c5a3bf53-b82f-47bc-b4e3-5a17698a5f76"
+              },
+              {
+                "pad": "CW23.2",
+                "uuid": "c6428149-c48a-4ab3-bb7f-6a55a52d08ce"
+              },
+              {
+                "pad": "ED11.2",
+                "uuid": "c6cc3c26-d8f8-461e-9df0-ab771e5bdebc"
+              },
+              {
+                "pad": "CD9.2",
+                "uuid": "c71edea2-52f3-44d7-bb67-2348cc07a5e7"
+              },
+              {
+                "pad": "C12.2",
+                "uuid": "ca1e6c7e-e50d-407c-96e4-42e51a056954"
+              },
+              {
+                "pad": "CW22.2",
+                "uuid": "ca7157d3-c70f-45d5-96d0-cd0f70478e67"
+              },
+              {
+                "pad": "ED8.2",
+                "uuid": "caff002e-3a84-4ee3-ba63-c7fc6dcbab47"
+              },
+              {
+                "pad": "RP6.2",
+                "uuid": "cb4df19b-e52f-4057-a526-18c788d40653"
+              },
+              {
+                "pad": "CD13.2",
+                "uuid": "cb56d7e6-8889-4b95-ac97-d718a45bcde9"
+              },
+              {
+                "pad": "R32.2",
+                "uuid": "ce69bf59-0101-4142-a224-fc5ee18e453f"
+              },
+              {
+                "pad": "ED13.2",
+                "uuid": "ce996368-d107-4e50-80f7-5889d59039ec"
+              },
+              {
+                "pad": "CS15.2",
+                "uuid": "cf50d2fb-fc1c-4e36-b92f-f9907d622308"
+              },
+              {
+                "pad": "CP12.2",
+                "uuid": "d01ab4f8-8644-4e04-b5eb-656b39aae1e5"
+              },
+              {
+                "pad": "ED7.3",
+                "uuid": "d249bdc0-5a95-403a-9957-e61eabefed23"
+              },
+              {
+                "pad": "CP8.2",
+                "uuid": "d2bee783-f71b-4b5b-b4f0-007379325d13"
+              },
+              {
+                "pad": "UD1.P9",
+                "uuid": "d36bcb9f-7d5b-4431-b0d4-ab71e91c69bb"
+              },
+              {
+                "pad": "U1.N12",
+                "uuid": "d3d559d3-9b23-4042-b384-f958628ad697"
+              },
+              {
+                "pad": "TYPEC2.3",
+                "uuid": "d5805ebf-b1d5-4a77-993a-30e7aacae527"
+              },
+              {
+                "pad": "RS8.2",
+                "uuid": "d5e8a17e-c88d-44bc-bad4-60f438cf965c"
+              },
+              {
+                "pad": "TYPEC2.4",
+                "uuid": "d687d4a7-6cd5-47ef-ba88-7642787b7ee7"
+              },
+              {
+                "pad": "RD5.2",
+                "uuid": "d718d4f0-1d39-4253-959f-6e78edbc7f0f"
+              },
+              {
+                "pad": "U1.T8",
+                "uuid": "d84ab537-6bd9-470f-aa3b-ef1e82830d2b"
+              },
+              {
+                "pad": "DP40.34",
+                "uuid": "d8975fbc-880b-4510-87a9-436ab68cecfd"
+              },
+              {
+                "pad": "R46.2",
+                "uuid": "db4658d9-f075-4a09-913d-9752a142720d"
+              },
+              {
+                "pad": "U1.G15",
+                "uuid": "db9957e8-63c7-4e7d-8138-7d369d4ddcf5"
+              },
+              {
+                "pad": "UD1.D1",
+                "uuid": "dc4c9dd2-d968-4203-8e12-93f090f80b5d"
+              },
+              {
+                "pad": "DP40.6",
+                "uuid": "dd4c2e91-6db9-472a-b090-382d7517d00b"
+              },
+              {
+                "pad": "CD10.2",
+                "uuid": "dd871158-2b7d-48bd-a4fc-95df88eca7ea"
+              },
+              {
+                "pad": "CC6.2",
+                "uuid": "ddfe2715-852b-4dec-8a07-42e747d00529"
+              },
+              {
+                "pad": "ED16.3",
+                "uuid": "de71d5c8-7c00-45da-a329-50b5518c440c"
+              },
+              {
+                "pad": "U1.T3",
+                "uuid": "dee391e2-5f2c-415e-98be-647a24f063fb"
+              },
+              {
+                "pad": "DP40.39",
+                "uuid": "e176a27e-537b-43b5-85e9-c636a4feec78"
+              },
+              {
+                "pad": "U1.N9",
+                "uuid": "e45dbff7-8d44-46d7-be43-487228eaa4d9"
+              },
+              {
+                "pad": "J1.10",
+                "uuid": "e5dd7d18-2bb6-4fc4-a803-2f1ef4cdfe46"
+              },
+              {
+                "pad": "CU7.2",
+                "uuid": "e6a10948-694d-406d-8a04-215abcec64b1"
+              },
+              {
+                "pad": "D2.1",
+                "uuid": "e9abdfa1-feb4-4d88-8b3d-6fb4752cd185"
+              },
+              {
+                "pad": "J1.2",
+                "uuid": "eb92d9d7-205c-4bb7-af61-f52813f20abb"
+              },
+              {
+                "pad": "UD1.F9",
+                "uuid": "ebb19995-bb96-4087-b8ed-ee54ed40192b"
+              },
+              {
+                "pad": "J1.7",
+                "uuid": "ed488e87-72e0-4aed-9f80-e8f8e4f45aa0"
+              },
+              {
+                "pad": "C17.2",
+                "uuid": "f10b1db9-ecd6-4bc6-92cf-d6c92355beb2"
+              },
+              {
+                "pad": "TYPEC2.2",
+                "uuid": "f14b637c-749e-4977-8d54-ae218ab0be69"
+              },
+              {
+                "pad": "J1.19",
+                "uuid": "f298c7a2-6c88-40d6-8c80-b1e3c7bdb59f"
+              },
+              {
+                "pad": "CD11.2",
+                "uuid": "f2df8563-b446-4db4-8ff2-b1a7c1ab9043"
+              },
+              {
+                "pad": "TYPEC1.B1A12",
+                "uuid": "f3faf1c5-f261-4ab0-bb93-81d2482c75ef"
+              },
+              {
+                "pad": "UD1.E1",
+                "uuid": "f4e28f37-a7dc-4808-ab0e-19795200f2d8"
+              },
+              {
+                "pad": "ED10.3",
+                "uuid": "f568510c-4188-4a50-b911-02b8fa5a037b"
+              },
+              {
+                "pad": "U1.T10",
+                "uuid": "f586bfa9-bd53-4f49-93bc-bd397808175d"
+              },
+              {
+                "pad": "UD1.G8",
+                "uuid": "f695aa30-485f-4848-ac97-1484e7698525"
+              },
+              {
+                "pad": "U1.F14",
+                "uuid": "f7bedac3-ab8e-4b0c-8790-51a46dfdd9c5"
+              },
+              {
+                "pad": "CS11.2",
+                "uuid": "f8b9dbf4-629b-4c2b-8c32-cb45aa24218f"
+              },
+              {
+                "pad": "RE2.2",
+                "uuid": "f90094c2-8a67-4d3f-a69e-a5bcb11642f7"
+              },
+              {
+                "pad": "U1.K10",
+                "uuid": "f919ef8c-c2fe-475b-a8b8-5c2a7557cfda"
+              },
+              {
+                "pad": "CP15.2",
+                "uuid": "fa008f91-a64f-4654-b1ce-e0908cb59045"
+              },
+              {
+                "pad": "ED14.2",
+                "uuid": "fa0408ab-55d8-4e4e-b71d-ac76d316acb4"
+              },
+              {
+                "pad": "CD3.2",
+                "uuid": "fb98e900-fdf6-44c9-b9cd-3c4ab0c50d23"
+              },
+              {
+                "pad": "CC2.2",
+                "uuid": "fe032322-75ec-42c5-a0de-b58ed7f8bf4a"
+              },
+              {
+                "pad": "J1.21",
+                "uuid": "fe46d90c-3ace-4d4b-a9c1-df90ac738f96"
+              },
+              {
+                "pad": "U1.N18",
+                "uuid": "ff6474cc-8a30-4fbe-877e-bc7a5ce5e42f"
+              },
+              {
+                "pad": "CC7.2",
+                "uuid": "ffdb707c-6e61-4ca0-b6d1-4ab72f819eec"
+              },
+              {
+                "pad": "U1.H18",
+                "uuid": "ffef4978-21fe-4dbd-b95d-2ef014915a78"
+              }
+            ],
+            [
+              {
+                "pad": "ANT1.2",
+                "uuid": "66e20624-fb0a-4a10-8806-77cdcbd85a22"
+              }
+            ],
+            [
+              {
+                "pad": "ANT1.3",
+                "uuid": "d7bb7653-0ed3-49bc-bdce-9c9cf62f732a"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    "refill_opens": 87,
+    "refill_issues": {
+      "items_not_allowed": 16,
+      "via_dangling": 2
+    },
+    "dc": {
+      "0.09load": {
+        "A": {
+          "L2.2": -0.5,
+          "U7.12": 0.1,
+          "UW1.9": 0.2,
+          "UW1.22": 0.2
+        },
+        "mV": {
+          "U7.12": 2.497532438436121,
+          "UW1.9": 36.73098791854286,
+          "UW1.22": 36.45458126396693
+        },
+        "loss_mW": 14.886867260361397
+      },
+      "0.09add": {
+        "A": {
+          "L2.2": -0.6000000000000001,
+          "U7.12": 0.1,
+          "UW1.9": 0.2,
+          "UW1.22": 0.2,
+          "U1.D7": 0.1
+        },
+        "mV": {
+          "U7.12": 2.5885812022802406,
+          "UW1.9": 44.4261025158615,
+          "UW1.22": 44.149694604888445,
+          "U1.D7": 42.64620272928547
+        },
+        "loss_mW": 22.238638118272128
+      },
+      "0.045load": {
+        "A": {
+          "L2.2": -0.5,
+          "U7.12": 0.1,
+          "UW1.9": 0.2,
+          "UW1.22": 0.2
+        },
+        "mV": {
+          "U7.12": 2.506918925471,
+          "UW1.9": 36.791274925885865,
+          "UW1.22": 36.51394353485171
+        },
+        "loss_mW": 14.911735700150661
+      },
+      "0.045add": {
+        "A": {
+          "L2.2": -0.6000000000000001,
+          "U7.12": 0.1,
+          "UW1.9": 0.2,
+          "UW1.22": 0.2,
+          "U1.D7": 0.1
+        },
+        "mV": {
+          "U7.12": 2.5983289790243074,
+          "UW1.9": 44.498774788446596,
+          "UW1.22": 44.22144214883651,
+          "U1.D7": 42.73412857050392
+        },
+        "loss_mW": 22.27728933433547
+      }
+    }
+  }
+}
