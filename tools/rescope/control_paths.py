@@ -71,6 +71,8 @@ ROUTES = [
     # SDIO clock split at the series terminator. Count the layer span on each leg.
     ("U1.A6", "R33.2", 3.), ("R33.1", "UW1.17", 15.),
     ("U1.A8", "UW1.13", 16.), ("U1.C7", "UW1.16", 20.), ("U1.C6", "UW1.18", 20.),
+    # The module leg reaches the underside pull-up via. Verify that branch as well.
+    ("U1.C5", "UW1.14", 21.), ("U1.C5", "RW4.2", 19.), ("UW1.14", "RW4.2", 2.),
     ("U1.G17", "RH6.1", 23.), ("U1.E5", "DP40.7", 39.),
     # A local strap-to-probe connection can pass with the CPU ball open.
     # Measure both sides of the series reset resistor independently too.
