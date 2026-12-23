@@ -705,3 +705,11 @@ chip select limit by 0.123 mm. The accepted route clears it by 0.050 mm.
 JLCDFM reports 596 dangers and 882 warnings, up two warnings. Preserve
 the system rail in the next experiments. Check the long SD clock detour
 and use the space it occupies to escape the GPIO group. Fabrication hold.
+
+## 24 Dec 2026 · SD clock
+
+[fcca3a9d](sd-v370/README.md) moves RS4 closer to U1, shortens the
+clock by 16.831 mm and opens a bottom corridor. D0 and D2 lag the
+clock more. JLCDFM reports 595 dangers and 883 warnings. 32 opens
+remain. Test the PI0 and PI16 escapes and the 17 nominal clearance
+shortfalls. Fabrication hold.

@@ -1,0 +1,80 @@
+{
+  "added": {
+    "Net-(U1B-PF2)": {
+      "mm": 1.150731,
+      "tracks": 2,
+      "vias": 0,
+      "widths": [
+        0.149
+      ],
+      "layers": [
+        "B.Cu"
+      ]
+    },
+    "SDC0_CLK": {
+      "mm": 0.8286,
+      "tracks": 2,
+      "vias": 0,
+      "widths": [
+        0.149
+      ],
+      "layers": [
+        "B.Cu"
+      ]
+    }
+  },
+  "removed": {
+    "Net-(U1B-PF2)": {
+      "mm": 8.60258,
+      "tracks": 7,
+      "vias": 0,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "B.Cu"
+      ]
+    },
+    "SDC0_CLK": {
+      "mm": 10.207479,
+      "tracks": 6,
+      "vias": 0,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "B.Cu"
+      ]
+    }
+  },
+  "placements": {
+    "RS4": [
+      {
+        "Designator": "RS4",
+        "Mid X": "134.5000mm",
+        "Mid Y": "-112.0000mm",
+        "Layer": "Bottom",
+        "Rotation": "90.0"
+      },
+      {
+        "Designator": "RS4",
+        "Mid X": "142.5300mm",
+        "Mid Y": "-112.3750mm",
+        "Layer": "Bottom",
+        "Rotation": "90.0"
+      }
+    ]
+  },
+  "hashes": {
+    "before": {
+      "tau-zero-rpi-clone-bom.csv": "9be8d3077b3f9c1fc502f6f9a51e40a0e37a9cc051a1c614b9021e392fc196ec",
+      "tau-zero-rpi-clone-cpl.csv": "34223162a93e2f5d05fbc4133a2029b8856832fb3e7cac300cbb79542896a397",
+      "tau-zero-rpi-clone-gerbers.zip": "909fd0ecfce9fc6efb68b63d0790c44c154cc8de91baa00bc78dd441fd5abeb1"
+    },
+    "after": {
+      "tau-zero-rpi-clone-bom.csv": "9be8d3077b3f9c1fc502f6f9a51e40a0e37a9cc051a1c614b9021e392fc196ec",
+      "tau-zero-rpi-clone-cpl.csv": "8b6f9132c66548f7da1a5ce6f0ea187e954d667367052589fd799cb897ec19c3",
+      "tau-zero-rpi-clone-gerbers.zip": "b34d07f7350030f26d44c706a76812000636a981b1c91a85a3d309be17f0ceea"
+    }
+  }
+}

@@ -1,0 +1,207 @@
+{
+ "before_sha256": "716af33a39f9afcbf5c33f4ff5169bc13472c7e73b42ee438ff698ef03702b9d",
+ "after_sha256": "28b0ae77c7f600f8a1d20a1b6d9fad0e070f720dbce1237b9ff25d7ff49b0577",
+ "within_scope": true,
+ "violations": [],
+ "zone_changes": [],
+ "array_clearance": {
+  "arrays": [
+   "U1",
+   "UD1"
+  ],
+  "lands": 380,
+  "closest": {
+   "pad": "UD1.C9",
+   "via_xy": [
+    151.589429,
+    108.71091
+   ],
+   "gap_mm": 0.1000010000014346
+  },
+  "overlapping_lands": []
+ },
+ "placement": {
+  "checked": 204,
+  "allowed": [
+   "RS4"
+  ],
+  "max_move_mm": 8.1,
+  "moves": [
+   {
+    "ref": "RS4",
+    "uuid": "2cfe9703-79c0-4130-bcc4-869aeb1481a1",
+    "layer": "B.Cu",
+    "before_mm_deg": [
+     134.5,
+     112.0,
+     90.0
+    ],
+    "after_mm_deg": [
+     142.53,
+     112.375,
+     90.0
+    ],
+    "distance_mm": 8.038751458,
+    "rotation_deg": 0.0
+   }
+  ]
+ },
+ "scope": {
+  "nets": [
+   "Net-(U1B-PF2)",
+   "SDC0_CLK"
+  ],
+  "rip_up": [
+   "Net-(U1B-PF2)",
+   "SDC0_CLK"
+  ],
+  "layers": [
+   "B.Cu"
+  ],
+  "reshape_zones": [],
+  "octilinear": true,
+  "no_retrace": true,
+  "min_width_mm": 0.1,
+  "through_vias_mm": [
+   [
+    0.3,
+    0.15
+   ],
+   [
+    0.35,
+    0.15
+   ],
+   [
+    0.4,
+    0.2
+   ],
+   [
+    0.45,
+    0.25
+   ]
+  ],
+  "net_min_width_mm": {},
+  "min_array_bore_gap_mm": 0.1
+ },
+ "unchanged_targets": [],
+ "changes": {
+  "Net-(U1B-PF2)": {
+   "removed": {
+    "vias": 0,
+    "via_sizes_mm": {},
+    "segments": 7,
+    "arcs": 0,
+    "widths_mm": [
+     0.1
+    ],
+    "planar_mm": 8.60258,
+    "layer_mm": {
+     "B.Cu": 8.60258
+    }
+   },
+   "added": {
+    "vias": 0,
+    "via_sizes_mm": {},
+    "segments": 2,
+    "arcs": 0,
+    "widths_mm": [
+     0.149
+    ],
+    "planar_mm": 1.150731,
+    "layer_mm": {
+     "B.Cu": 1.150731
+    }
+   }
+  },
+  "SDC0_CLK": {
+   "removed": {
+    "vias": 0,
+    "via_sizes_mm": {},
+    "segments": 6,
+    "arcs": 0,
+    "widths_mm": [
+     0.1
+    ],
+    "planar_mm": 10.207479,
+    "layer_mm": {
+     "B.Cu": 10.207479
+    }
+   },
+   "added": {
+    "vias": 0,
+    "via_sizes_mm": {},
+    "segments": 2,
+    "arcs": 0,
+    "widths_mm": [
+     0.149
+    ],
+    "planar_mm": 0.8286,
+    "layer_mm": {
+     "B.Cu": 0.8286
+    }
+   }
+  }
+ },
+ "connectivity": {
+  "stable": true,
+  "preserved": true,
+  "unexpected": [],
+  "requested_joins": [
+   {
+    "net": "Net-(U1B-PF2)",
+    "pads": [
+     "U1.K1",
+     "RS4.2"
+    ],
+    "separate_before": false,
+    "connected_after": true,
+    "credited": false
+   },
+   {
+    "net": "SDC0_CLK",
+    "pads": [
+     "RS4.1",
+     "ED10.1"
+    ],
+    "separate_before": false,
+    "connected_after": true,
+    "credited": false
+   },
+   {
+    "net": "SDC0_CLK",
+    "pads": [
+     "ED10.1",
+     "TF1.5"
+    ],
+    "separate_before": false,
+    "connected_after": true,
+    "credited": false
+   }
+  ],
+  "required_joined": false,
+  "required_complete": true,
+  "unmet": [],
+  "remaining": {},
+  "completed": [],
+  "partial": [],
+  "pad_groups_joined": 0,
+  "baseline_refill": [],
+  "candidate_refill": [],
+  "saved": {
+   "pads": 1064,
+   "groups_before": 337,
+   "net_changes": [],
+   "joins": [],
+   "groups_after": 337,
+   "splits": []
+  },
+  "refilled": {
+   "pads": 1064,
+   "groups_before": 337,
+   "net_changes": [],
+   "joins": [],
+   "groups_after": 337,
+   "splits": []
+  }
+ }
+}
