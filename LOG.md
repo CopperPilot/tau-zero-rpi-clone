@@ -4,3 +4,6 @@ Rerouted the v299 edge candidate (plane taps, join at 0.11 mm per REA v303, snap
 
 ## 2026-12-22 (2) - Power branches, 117 opens (4cbf8921)
 REA v304-v306 (#169-#171): spacing gate orients two-pad bodies (36 -> 31 pairs; ED20-27 were false), placer keeps JLC body spacing, join --width/--via. Board: DRC 0 errors, 117 opens (was 130), parity 0, ERC 0; JLCDFM 821/848. Evidence: docs/rescope/power-branches-v306/.
+
+## 2026-12-23 — Stored fills and HDMI protection (4756bbf7)
+[Evidence](docs/rescope/hdmi-v308/README.md). Saved DRC errors 360 → 0, warnings 98 → 59, opens 117 → 105. Eight real joins and four orphan markers removed. REA v307/v308 merged. Fabrication hold.
