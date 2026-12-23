@@ -1,0 +1,2286 @@
+{
+  "pin_tables": {
+    "UD1": {
+      "source": "Samsung K4B4G1646E Rev 1.1 p6 (top view), p7 and p8. https://datasheet.lcsc.com/datasheet/pdf/93e08929cb6df02951a3e8ade9d17a70.pdf#page=6",
+      "sha256": "bc8db23bf9c3608d98446cb6a9a2594514e78f168738ea80ca9b24382effd013",
+      "lcsc": "C2940213",
+      "mpn": "K4B4G1646E-BYMA",
+      "pins": {
+        "A1": {
+          "name": "VDDQ",
+          "kind": "power_in",
+          "net": "+1V35_VCC_DRAM"
+        },
+        "A2": {
+          "name": "DQU5",
+          "kind": "bidirectional",
+          "net": "DDR_DQ13"
+        },
+        "A3": {
+          "name": "DQU7",
+          "kind": "bidirectional",
+          "net": "DDR_DQ15"
+        },
+        "A7": {
+          "name": "DQU4",
+          "kind": "bidirectional",
+          "net": "DDR_DQ12"
+        },
+        "A8": {
+          "name": "VDDQ",
+          "kind": "power_in",
+          "net": "+1V35_VCC_DRAM"
+        },
+        "A9": {
+          "name": "VSS",
+          "kind": "power_in",
+          "net": "GND"
+        },
+        "B1": {
+          "name": "VSSQ",
+          "kind": "power_in",
+          "net": "GND"
+        },
+        "B2": {
+          "name": "VDD",
+          "kind": "power_in",
+          "net": "+1V35_VCC_DRAM"
+        },
+        "B3": {
+          "name": "VSS",
+          "kind": "power_in",
+          "net": "GND"
+        },
+        "B7": {
+          "name": "~{DQSU}",
+          "kind": "bidirectional",
+          "net": "DDR_DQS1_N"
+        },
+        "B8": {
+          "name": "DQU6",
+          "kind": "bidirectional",
+          "net": "DDR_DQ14"
+        },
+        "B9": {
+          "name": "VSSQ",
+          "kind": "power_in",
+          "net": "GND"
+        },
+        "C1": {
+          "name": "VDDQ",
+          "kind": "power_in",
+          "net": "+1V35_VCC_DRAM"
+        },
+        "C2": {
+          "name": "DQU3",
+          "kind": "bidirectional",
+          "net": "DDR_DQ11"
+        },
+        "C3": {
+          "name": "DQU1",
+          "kind": "bidirectional",
+          "net": "DDR_DQ9"
+        },
+        "C7": {
+          "name": "DQSU",
+          "kind": "bidirectional",
+          "net": "DDR_DQS1_P"
+        },
+        "C8": {
+          "name": "DQU2",
+          "kind": "bidirectional",
+          "net": "DDR_DQ10"
+        },
+        "C9": {
+          "name": "VDDQ",
+          "kind": "power_in",
+          "net": "+1V35_VCC_DRAM"
+        },
+        "D1": {
+          "name": "VSSQ",
+          "kind": "power_in",
+          "net": "GND"
+        },
+        "D2": {
+          "name": "VDDQ",
+          "kind": "power_in",
+          "net": "+1V35_VCC_DRAM"
+        },
+        "D3": {
+          "name": "DMU",
+          "kind": "input",
+          "net": "DDR_DM1"
+        },
+        "D7": {
+          "name": "DQU0",
+          "kind": "bidirectional",
+          "net": "DDR_DQ8"
+        },
+        "D8": {
+          "name": "VSSQ",
+          "kind": "power_in",
+          "net": "GND"
+        },
+        "D9": {
+          "name": "VDD",
+          "kind": "power_in",
+          "net": "+1V35_VCC_DRAM"
+        },
+        "E1": {
+          "name": "VSS",
+          "kind": "power_in",
+          "net": "GND"
+        },
+        "E2": {
+          "name": "VSSQ",
+          "kind": "power_in",
+          "net": "GND"
+        },
+        "E3": {
+          "name": "DQL0",
+          "kind": "bidirectional",
+          "net": "DDR_DQ0"
+        },
+        "E7": {
+          "name": "DML",
+          "kind": "input",
+          "net": "DDR_DM0"
+        },
+        "E8": {
+          "name": "VSSQ",
+          "kind": "power_in",
+          "net": "GND"
+        },
+        "E9": {
+          "name": "VDDQ",
+          "kind": "power_in",
+          "net": "+1V35_VCC_DRAM"
+        },
+        "F1": {
+          "name": "VDDQ",
+          "kind": "power_in",
+          "net": "+1V35_VCC_DRAM"
+        },
+        "F2": {
+          "name": "DQL2",
+          "kind": "bidirectional",
+          "net": "DDR_DQ2"
+        },
+        "F3": {
+          "name": "DQSL",
+          "kind": "bidirectional",
+          "net": "DDR_DQS0_P"
+        },
+        "F7": {
+          "name": "DQL1",
+          "kind": "bidirectional",
+          "net": "DDR_DQ1"
+        },
+        "F8": {
+          "name": "DQL3",
+          "kind": "bidirectional",
+          "net": "DDR_DQ3"
+        },
+        "F9": {
+          "name": "VSSQ",
+          "kind": "power_in",
+          "net": "GND"
+        },
+        "G1": {
+          "name": "VSSQ",
+          "kind": "power_in",
+          "net": "GND"
+        },
+        "G2": {
+          "name": "DQL6",
+          "kind": "bidirectional",
+          "net": "DDR_DQ6"
+        },
+        "G3": {
+          "name": "~{DQSL}",
+          "kind": "bidirectional",
+          "net": "DDR_DQS0_N"
+        },
+        "G7": {
+          "name": "VDD",
+          "kind": "power_in",
+          "net": "+1V35_VCC_DRAM"
+        },
+        "G8": {
+          "name": "VSS",
+          "kind": "power_in",
+          "net": "GND"
+        },
+        "G9": {
+          "name": "VSSQ",
+          "kind": "power_in",
+          "net": "GND"
+        },
+        "H1": {
+          "name": "VREFDQ",
+          "kind": "passive",
+          "net": "DDR_VREF"
+        },
+        "H2": {
+          "name": "VDDQ",
+          "kind": "power_in",
+          "net": "+1V35_VCC_DRAM"
+        },
+        "H3": {
+          "name": "DQL4",
+          "kind": "bidirectional",
+          "net": "DDR_DQ4"
+        },
+        "H7": {
+          "name": "DQL7",
+          "kind": "bidirectional",
+          "net": "DDR_DQ7"
+        },
+        "H8": {
+          "name": "DQL5",
+          "kind": "bidirectional",
+          "net": "DDR_DQ5"
+        },
+        "H9": {
+          "name": "VDDQ",
+          "kind": "power_in",
+          "net": "+1V35_VCC_DRAM"
+        },
+        "J1": {
+          "name": "NC",
+          "kind": "no_connect",
+          "net": null
+        },
+        "J2": {
+          "name": "VSS",
+          "kind": "power_in",
+          "net": "GND"
+        },
+        "J3": {
+          "name": "~{RAS}",
+          "kind": "input",
+          "net": "DDR_RAS_N"
+        },
+        "J7": {
+          "name": "CK",
+          "kind": "input",
+          "net": "DDR_CK_P"
+        },
+        "J8": {
+          "name": "VSS",
+          "kind": "power_in",
+          "net": "GND"
+        },
+        "J9": {
+          "name": "NC",
+          "kind": "no_connect",
+          "net": null
+        },
+        "K1": {
+          "name": "ODT",
+          "kind": "input",
+          "net": "DDR_ODT"
+        },
+        "K2": {
+          "name": "VDD",
+          "kind": "power_in",
+          "net": "+1V35_VCC_DRAM"
+        },
+        "K3": {
+          "name": "~{CAS}",
+          "kind": "input",
+          "net": "DDR_CAS_N"
+        },
+        "K7": {
+          "name": "~{CK}",
+          "kind": "input",
+          "net": "DDR_CK_N"
+        },
+        "K8": {
+          "name": "VDD",
+          "kind": "power_in",
+          "net": "+1V35_VCC_DRAM"
+        },
+        "K9": {
+          "name": "CKE",
+          "kind": "input",
+          "net": "DDR_CKE"
+        },
+        "L1": {
+          "name": "NC",
+          "kind": "no_connect",
+          "net": null
+        },
+        "L2": {
+          "name": "~{CS}",
+          "kind": "input",
+          "net": "DDR_CS_N"
+        },
+        "L3": {
+          "name": "~{WE}",
+          "kind": "input",
+          "net": "DDR_WE_N"
+        },
+        "L7": {
+          "name": "A10/AP",
+          "kind": "input",
+          "net": "DDR_A10"
+        },
+        "L8": {
+          "name": "ZQ",
+          "kind": "passive",
+          "net": "DDR_ZQ"
+        },
+        "L9": {
+          "name": "NC",
+          "kind": "no_connect",
+          "net": null
+        },
+        "M1": {
+          "name": "VSS",
+          "kind": "power_in",
+          "net": "GND"
+        },
+        "M2": {
+          "name": "BA0",
+          "kind": "input",
+          "net": "DDR_BA0"
+        },
+        "M3": {
+          "name": "BA2",
+          "kind": "input",
+          "net": "DDR_BA2"
+        },
+        "M7": {
+          "name": "NC",
+          "kind": "passive",
+          "net": "DDR_A15"
+        },
+        "M8": {
+          "name": "VREFCA",
+          "kind": "passive",
+          "net": "DDR_VREF"
+        },
+        "M9": {
+          "name": "VSS",
+          "kind": "power_in",
+          "net": "GND"
+        },
+        "N1": {
+          "name": "VDD",
+          "kind": "power_in",
+          "net": "+1V35_VCC_DRAM"
+        },
+        "N2": {
+          "name": "A3",
+          "kind": "input",
+          "net": "DDR_A3"
+        },
+        "N3": {
+          "name": "A0",
+          "kind": "input",
+          "net": "DDR_A0"
+        },
+        "N7": {
+          "name": "A12/~{BC}",
+          "kind": "input",
+          "net": "DDR_A12"
+        },
+        "N8": {
+          "name": "BA1",
+          "kind": "input",
+          "net": "DDR_BA1"
+        },
+        "N9": {
+          "name": "VDD",
+          "kind": "power_in",
+          "net": "+1V35_VCC_DRAM"
+        },
+        "P1": {
+          "name": "VSS",
+          "kind": "power_in",
+          "net": "GND"
+        },
+        "P2": {
+          "name": "A5",
+          "kind": "input",
+          "net": "DDR_A5"
+        },
+        "P3": {
+          "name": "A2",
+          "kind": "input",
+          "net": "DDR_A2"
+        },
+        "P7": {
+          "name": "A1",
+          "kind": "input",
+          "net": "DDR_A1"
+        },
+        "P8": {
+          "name": "A4",
+          "kind": "input",
+          "net": "DDR_A4"
+        },
+        "P9": {
+          "name": "VSS",
+          "kind": "power_in",
+          "net": "GND"
+        },
+        "R1": {
+          "name": "VDD",
+          "kind": "power_in",
+          "net": "+1V35_VCC_DRAM"
+        },
+        "R2": {
+          "name": "A7",
+          "kind": "input",
+          "net": "DDR_A7"
+        },
+        "R3": {
+          "name": "A9",
+          "kind": "input",
+          "net": "DDR_A9"
+        },
+        "R7": {
+          "name": "A11",
+          "kind": "input",
+          "net": "DDR_A11"
+        },
+        "R8": {
+          "name": "A6",
+          "kind": "input",
+          "net": "DDR_A6"
+        },
+        "R9": {
+          "name": "VDD",
+          "kind": "power_in",
+          "net": "+1V35_VCC_DRAM"
+        },
+        "T1": {
+          "name": "VSS",
+          "kind": "power_in",
+          "net": "GND"
+        },
+        "T2": {
+          "name": "~{RESET}",
+          "kind": "input",
+          "net": "DDR_RST_N"
+        },
+        "T3": {
+          "name": "A13",
+          "kind": "input",
+          "net": "DDR_A13"
+        },
+        "T7": {
+          "name": "A14",
+          "kind": "input",
+          "net": "DDR_A14"
+        },
+        "T8": {
+          "name": "A8",
+          "kind": "input",
+          "net": "DDR_A8"
+        },
+        "T9": {
+          "name": "VSS",
+          "kind": "power_in",
+          "net": "GND"
+        }
+      }
+    },
+    "UW1": {
+      "source": "AMPAK AP6212 v2.3, §8 pp11–12 (PDF pp13–14), top view. https://atta.szlcsc.com/upload/public/pdf/source/20211112/AA78F03D5C0D0696D3667FAF5868FDF6.pdf#page=13",
+      "sha256": "7a1668a3ff74245bb2562628632068bf7b9949d793c91ad17ab10d7cb08cccf0",
+      "lcsc": "C2798300",
+      "mpn": "AP6212",
+      "pins": {
+        "1": {
+          "name": "GND",
+          "kind": "power_in",
+          "net": "GND"
+        },
+        "2": {
+          "name": "WL_BT_ANT",
+          "kind": "bidirectional",
+          "net": "/Wi-Fi BT AP6212/RF_LINE"
+        },
+        "3": {
+          "name": "GND",
+          "kind": "power_in",
+          "net": "GND"
+        },
+        "4": {
+          "name": "FM_RX",
+          "kind": "input",
+          "net": null
+        },
+        "5": {
+          "name": "NC",
+          "kind": "no_connect",
+          "net": null
+        },
+        "6": {
+          "name": "BT_WAKE",
+          "kind": "input",
+          "net": "AP_WAKE_BT"
+        },
+        "7": {
+          "name": "BT_HOST_WAKE",
+          "kind": "output",
+          "net": "BT_WAKE_AP"
+        },
+        "8": {
+          "name": "NC",
+          "kind": "no_connect",
+          "net": null
+        },
+        "9": {
+          "name": "VBAT",
+          "kind": "power_in",
+          "net": "+3V3"
+        },
+        "10": {
+          "name": "XTAL_IN",
+          "kind": "input",
+          "net": "/Wi-Fi BT AP6212/WL_XTAL_IN"
+        },
+        "11": {
+          "name": "XTAL_OUT",
+          "kind": "output",
+          "net": "/Wi-Fi BT AP6212/WL_XTAL_OUT"
+        },
+        "12": {
+          "name": "WL_REG_ON",
+          "kind": "input",
+          "net": "WL_REG_ON"
+        },
+        "13": {
+          "name": "WL_HOST_WAKE",
+          "kind": "output",
+          "net": "WL_WAKE_AP"
+        },
+        "14": {
+          "name": "SDIO_D2",
+          "kind": "bidirectional",
+          "net": "WL_SDIO_D2"
+        },
+        "15": {
+          "name": "SDIO_D3",
+          "kind": "bidirectional",
+          "net": "WL_SDIO_D3"
+        },
+        "16": {
+          "name": "SDIO_CMD",
+          "kind": "bidirectional",
+          "net": "WL_SDIO_CMD"
+        },
+        "17": {
+          "name": "SDIO_CLK",
+          "kind": "input",
+          "net": "WL_SDIO_CLK"
+        },
+        "18": {
+          "name": "SDIO_D0",
+          "kind": "bidirectional",
+          "net": "WL_SDIO_D0"
+        },
+        "19": {
+          "name": "SDIO_D1",
+          "kind": "bidirectional",
+          "net": "WL_SDIO_D1"
+        },
+        "20": {
+          "name": "GND",
+          "kind": "power_in",
+          "net": "GND"
+        },
+        "21": {
+          "name": "VIN_LDO_OUT",
+          "kind": "power_out",
+          "net": "/Wi-Fi BT AP6212/WL_BUCK_LX"
+        },
+        "22": {
+          "name": "VDDIO",
+          "kind": "power_in",
+          "net": "+3V3"
+        },
+        "23": {
+          "name": "VIN_LDO",
+          "kind": "passive",
+          "net": "/Wi-Fi BT AP6212/WL_BUCK_OUT"
+        },
+        "24": {
+          "name": "LPO",
+          "kind": "input",
+          "net": "/Wi-Fi BT AP6212/WL_LPO"
+        },
+        "25": {
+          "name": "PCM_OUT",
+          "kind": "output",
+          "net": "BT_PCM_DOUT"
+        },
+        "26": {
+          "name": "PCM_CLK",
+          "kind": "bidirectional",
+          "net": "BT_PCM_CLK"
+        },
+        "27": {
+          "name": "PCM_IN",
+          "kind": "input",
+          "net": "BT_PCM_DIN"
+        },
+        "28": {
+          "name": "PCM_SYNC",
+          "kind": "bidirectional",
+          "net": "BT_PCM_SYNC"
+        },
+        "29": {
+          "name": "NC",
+          "kind": "no_connect",
+          "net": null
+        },
+        "30": {
+          "name": "NC",
+          "kind": "no_connect",
+          "net": null
+        },
+        "31": {
+          "name": "GND",
+          "kind": "power_in",
+          "net": "GND"
+        },
+        "32": {
+          "name": "NC",
+          "kind": "no_connect",
+          "net": null
+        },
+        "33": {
+          "name": "GND",
+          "kind": "power_in",
+          "net": "GND"
+        },
+        "34": {
+          "name": "BT_RST_N",
+          "kind": "input",
+          "net": "BT_REG_ON"
+        },
+        "35": {
+          "name": "NC",
+          "kind": "no_connect",
+          "net": null
+        },
+        "36": {
+          "name": "GND",
+          "kind": "power_in",
+          "net": "GND"
+        },
+        "37": {
+          "name": "GPIO4",
+          "kind": "bidirectional",
+          "net": null
+        },
+        "38": {
+          "name": "GPIO3",
+          "kind": "bidirectional",
+          "net": null
+        },
+        "39": {
+          "name": "GPIO2",
+          "kind": "bidirectional",
+          "net": null
+        },
+        "40": {
+          "name": "GPIO1",
+          "kind": "bidirectional",
+          "net": null
+        },
+        "41": {
+          "name": "UART_RTS_N",
+          "kind": "output",
+          "net": "BT_UART_RTS_N"
+        },
+        "42": {
+          "name": "UART_TXD",
+          "kind": "output",
+          "net": "BT_UART_TX"
+        },
+        "43": {
+          "name": "UART_RXD",
+          "kind": "input",
+          "net": "BT_UART_RX"
+        },
+        "44": {
+          "name": "UART_CTS_N",
+          "kind": "input",
+          "net": "BT_UART_CTS_N"
+        },
+        "45": {
+          "name": "TP1",
+          "kind": "output",
+          "net": null
+        },
+        "46": {
+          "name": "TP2",
+          "kind": "output",
+          "net": null
+        },
+        "47": {
+          "name": "NC",
+          "kind": "no_connect",
+          "net": null
+        }
+      }
+    }
+  },
+  "land_patterns": {
+    "Samsung K4B4G1646E": {
+      "source": "Samsung K4B4G1646E Rev 1.1 p6–7 centres. 0.35 mm NSMD-style circular land is project choice, one-to-one mask and paste. https://datasheet.lcsc.com/datasheet/pdf/93e08929cb6df02951a3e8ade9d17a70.pdf#page=6",
+      "sha256": "bc8db23bf9c3608d98446cb6a9a2594514e78f168738ea80ca9b24382effd013",
+      "basis": "engineering choice",
+      "parts": {
+        "UD1": "C2940213"
+      },
+      "lands": {
+        "A1": {
+          "at": [
+            -3.2,
+            -6.0
+          ],
+          "size": [
+            0.35,
+            0.35
+          ],
+          "shape": "circle"
+        },
+        "A2": {
+          "at": [
+            -2.4,
+            -6.0
+          ],
+          "size": [
+            0.35,
+            0.35
+          ],
+          "shape": "circle"
+        },
+        "A3": {
+          "at": [
+            -1.6,
+            -6.0
+          ],
+          "size": [
+            0.35,
+            0.35
+          ],
+          "shape": "circle"
+        },
+        "A7": {
+          "at": [
+            1.6,
+            -6.0
+          ],
+          "size": [
+            0.35,
+            0.35
+          ],
+          "shape": "circle"
+        },
+        "A8": {
+          "at": [
+            2.4,
+            -6.0
+          ],
+          "size": [
+            0.35,
+            0.35
+          ],
+          "shape": "circle"
+        },
+        "A9": {
+          "at": [
+            3.2,
+            -6.0
+          ],
+          "size": [
+            0.35,
+            0.35
+          ],
+          "shape": "circle"
+        },
+        "B1": {
+          "at": [
+            -3.2,
+            -5.2
+          ],
+          "size": [
+            0.35,
+            0.35
+          ],
+          "shape": "circle"
+        },
+        "B2": {
+          "at": [
+            -2.4,
+            -5.2
+          ],
+          "size": [
+            0.35,
+            0.35
+          ],
+          "shape": "circle"
+        },
+        "B3": {
+          "at": [
+            -1.6,
+            -5.2
+          ],
+          "size": [
+            0.35,
+            0.35
+          ],
+          "shape": "circle"
+        },
+        "B7": {
+          "at": [
+            1.6,
+            -5.2
+          ],
+          "size": [
+            0.35,
+            0.35
+          ],
+          "shape": "circle"
+        },
+        "B8": {
+          "at": [
+            2.4,
+            -5.2
+          ],
+          "size": [
+            0.35,
+            0.35
+          ],
+          "shape": "circle"
+        },
+        "B9": {
+          "at": [
+            3.2,
+            -5.2
+          ],
+          "size": [
+            0.35,
+            0.35
+          ],
+          "shape": "circle"
+        },
+        "C1": {
+          "at": [
+            -3.2,
+            -4.4
+          ],
+          "size": [
+            0.35,
+            0.35
+          ],
+          "shape": "circle"
+        },
+        "C2": {
+          "at": [
+            -2.4,
+            -4.4
+          ],
+          "size": [
+            0.35,
+            0.35
+          ],
+          "shape": "circle"
+        },
+        "C3": {
+          "at": [
+            -1.6,
+            -4.4
+          ],
+          "size": [
+            0.35,
+            0.35
+          ],
+          "shape": "circle"
+        },
+        "C7": {
+          "at": [
+            1.6,
+            -4.4
+          ],
+          "size": [
+            0.35,
+            0.35
+          ],
+          "shape": "circle"
+        },
+        "C8": {
+          "at": [
+            2.4,
+            -4.4
+          ],
+          "size": [
+            0.35,
+            0.35
+          ],
+          "shape": "circle"
+        },
+        "C9": {
+          "at": [
+            3.2,
+            -4.4
+          ],
+          "size": [
+            0.35,
+            0.35
+          ],
+          "shape": "circle"
+        },
+        "D1": {
+          "at": [
+            -3.2,
+            -3.6
+          ],
+          "size": [
+            0.35,
+            0.35
+          ],
+          "shape": "circle"
+        },
+        "D2": {
+          "at": [
+            -2.4,
+            -3.6
+          ],
+          "size": [
+            0.35,
+            0.35
+          ],
+          "shape": "circle"
+        },
+        "D3": {
+          "at": [
+            -1.6,
+            -3.6
+          ],
+          "size": [
+            0.35,
+            0.35
+          ],
+          "shape": "circle"
+        },
+        "D7": {
+          "at": [
+            1.6,
+            -3.6
+          ],
+          "size": [
+            0.35,
+            0.35
+          ],
+          "shape": "circle"
+        },
+        "D8": {
+          "at": [
+            2.4,
+            -3.6
+          ],
+          "size": [
+            0.35,
+            0.35
+          ],
+          "shape": "circle"
+        },
+        "D9": {
+          "at": [
+            3.2,
+            -3.6
+          ],
+          "size": [
+            0.35,
+            0.35
+          ],
+          "shape": "circle"
+        },
+        "E1": {
+          "at": [
+            -3.2,
+            -2.8
+          ],
+          "size": [
+            0.35,
+            0.35
+          ],
+          "shape": "circle"
+        },
+        "E2": {
+          "at": [
+            -2.4,
+            -2.8
+          ],
+          "size": [
+            0.35,
+            0.35
+          ],
+          "shape": "circle"
+        },
+        "E3": {
+          "at": [
+            -1.6,
+            -2.8
+          ],
+          "size": [
+            0.35,
+            0.35
+          ],
+          "shape": "circle"
+        },
+        "E7": {
+          "at": [
+            1.6,
+            -2.8
+          ],
+          "size": [
+            0.35,
+            0.35
+          ],
+          "shape": "circle"
+        },
+        "E8": {
+          "at": [
+            2.4,
+            -2.8
+          ],
+          "size": [
+            0.35,
+            0.35
+          ],
+          "shape": "circle"
+        },
+        "E9": {
+          "at": [
+            3.2,
+            -2.8
+          ],
+          "size": [
+            0.35,
+            0.35
+          ],
+          "shape": "circle"
+        },
+        "F1": {
+          "at": [
+            -3.2,
+            -2.0
+          ],
+          "size": [
+            0.35,
+            0.35
+          ],
+          "shape": "circle"
+        },
+        "F2": {
+          "at": [
+            -2.4,
+            -2.0
+          ],
+          "size": [
+            0.35,
+            0.35
+          ],
+          "shape": "circle"
+        },
+        "F3": {
+          "at": [
+            -1.6,
+            -2.0
+          ],
+          "size": [
+            0.35,
+            0.35
+          ],
+          "shape": "circle"
+        },
+        "F7": {
+          "at": [
+            1.6,
+            -2.0
+          ],
+          "size": [
+            0.35,
+            0.35
+          ],
+          "shape": "circle"
+        },
+        "F8": {
+          "at": [
+            2.4,
+            -2.0
+          ],
+          "size": [
+            0.35,
+            0.35
+          ],
+          "shape": "circle"
+        },
+        "F9": {
+          "at": [
+            3.2,
+            -2.0
+          ],
+          "size": [
+            0.35,
+            0.35
+          ],
+          "shape": "circle"
+        },
+        "G1": {
+          "at": [
+            -3.2,
+            -1.2
+          ],
+          "size": [
+            0.35,
+            0.35
+          ],
+          "shape": "circle"
+        },
+        "G2": {
+          "at": [
+            -2.4,
+            -1.2
+          ],
+          "size": [
+            0.35,
+            0.35
+          ],
+          "shape": "circle"
+        },
+        "G3": {
+          "at": [
+            -1.6,
+            -1.2
+          ],
+          "size": [
+            0.35,
+            0.35
+          ],
+          "shape": "circle"
+        },
+        "G7": {
+          "at": [
+            1.6,
+            -1.2
+          ],
+          "size": [
+            0.35,
+            0.35
+          ],
+          "shape": "circle"
+        },
+        "G8": {
+          "at": [
+            2.4,
+            -1.2
+          ],
+          "size": [
+            0.35,
+            0.35
+          ],
+          "shape": "circle"
+        },
+        "G9": {
+          "at": [
+            3.2,
+            -1.2
+          ],
+          "size": [
+            0.35,
+            0.35
+          ],
+          "shape": "circle"
+        },
+        "H1": {
+          "at": [
+            -3.2,
+            -0.4
+          ],
+          "size": [
+            0.35,
+            0.35
+          ],
+          "shape": "circle"
+        },
+        "H2": {
+          "at": [
+            -2.4,
+            -0.4
+          ],
+          "size": [
+            0.35,
+            0.35
+          ],
+          "shape": "circle"
+        },
+        "H3": {
+          "at": [
+            -1.6,
+            -0.4
+          ],
+          "size": [
+            0.35,
+            0.35
+          ],
+          "shape": "circle"
+        },
+        "H7": {
+          "at": [
+            1.6,
+            -0.4
+          ],
+          "size": [
+            0.35,
+            0.35
+          ],
+          "shape": "circle"
+        },
+        "H8": {
+          "at": [
+            2.4,
+            -0.4
+          ],
+          "size": [
+            0.35,
+            0.35
+          ],
+          "shape": "circle"
+        },
+        "H9": {
+          "at": [
+            3.2,
+            -0.4
+          ],
+          "size": [
+            0.35,
+            0.35
+          ],
+          "shape": "circle"
+        },
+        "J1": {
+          "at": [
+            -3.2,
+            0.4
+          ],
+          "size": [
+            0.35,
+            0.35
+          ],
+          "shape": "circle"
+        },
+        "J2": {
+          "at": [
+            -2.4,
+            0.4
+          ],
+          "size": [
+            0.35,
+            0.35
+          ],
+          "shape": "circle"
+        },
+        "J3": {
+          "at": [
+            -1.6,
+            0.4
+          ],
+          "size": [
+            0.35,
+            0.35
+          ],
+          "shape": "circle"
+        },
+        "J7": {
+          "at": [
+            1.6,
+            0.4
+          ],
+          "size": [
+            0.35,
+            0.35
+          ],
+          "shape": "circle"
+        },
+        "J8": {
+          "at": [
+            2.4,
+            0.4
+          ],
+          "size": [
+            0.35,
+            0.35
+          ],
+          "shape": "circle"
+        },
+        "J9": {
+          "at": [
+            3.2,
+            0.4
+          ],
+          "size": [
+            0.35,
+            0.35
+          ],
+          "shape": "circle"
+        },
+        "K1": {
+          "at": [
+            -3.2,
+            1.2
+          ],
+          "size": [
+            0.35,
+            0.35
+          ],
+          "shape": "circle"
+        },
+        "K2": {
+          "at": [
+            -2.4,
+            1.2
+          ],
+          "size": [
+            0.35,
+            0.35
+          ],
+          "shape": "circle"
+        },
+        "K3": {
+          "at": [
+            -1.6,
+            1.2
+          ],
+          "size": [
+            0.35,
+            0.35
+          ],
+          "shape": "circle"
+        },
+        "K7": {
+          "at": [
+            1.6,
+            1.2
+          ],
+          "size": [
+            0.35,
+            0.35
+          ],
+          "shape": "circle"
+        },
+        "K8": {
+          "at": [
+            2.4,
+            1.2
+          ],
+          "size": [
+            0.35,
+            0.35
+          ],
+          "shape": "circle"
+        },
+        "K9": {
+          "at": [
+            3.2,
+            1.2
+          ],
+          "size": [
+            0.35,
+            0.35
+          ],
+          "shape": "circle"
+        },
+        "L1": {
+          "at": [
+            -3.2,
+            2.0
+          ],
+          "size": [
+            0.35,
+            0.35
+          ],
+          "shape": "circle"
+        },
+        "L2": {
+          "at": [
+            -2.4,
+            2.0
+          ],
+          "size": [
+            0.35,
+            0.35
+          ],
+          "shape": "circle"
+        },
+        "L3": {
+          "at": [
+            -1.6,
+            2.0
+          ],
+          "size": [
+            0.35,
+            0.35
+          ],
+          "shape": "circle"
+        },
+        "L7": {
+          "at": [
+            1.6,
+            2.0
+          ],
+          "size": [
+            0.35,
+            0.35
+          ],
+          "shape": "circle"
+        },
+        "L8": {
+          "at": [
+            2.4,
+            2.0
+          ],
+          "size": [
+            0.35,
+            0.35
+          ],
+          "shape": "circle"
+        },
+        "L9": {
+          "at": [
+            3.2,
+            2.0
+          ],
+          "size": [
+            0.35,
+            0.35
+          ],
+          "shape": "circle"
+        },
+        "M1": {
+          "at": [
+            -3.2,
+            2.8
+          ],
+          "size": [
+            0.35,
+            0.35
+          ],
+          "shape": "circle"
+        },
+        "M2": {
+          "at": [
+            -2.4,
+            2.8
+          ],
+          "size": [
+            0.35,
+            0.35
+          ],
+          "shape": "circle"
+        },
+        "M3": {
+          "at": [
+            -1.6,
+            2.8
+          ],
+          "size": [
+            0.35,
+            0.35
+          ],
+          "shape": "circle"
+        },
+        "M7": {
+          "at": [
+            1.6,
+            2.8
+          ],
+          "size": [
+            0.35,
+            0.35
+          ],
+          "shape": "circle"
+        },
+        "M8": {
+          "at": [
+            2.4,
+            2.8
+          ],
+          "size": [
+            0.35,
+            0.35
+          ],
+          "shape": "circle"
+        },
+        "M9": {
+          "at": [
+            3.2,
+            2.8
+          ],
+          "size": [
+            0.35,
+            0.35
+          ],
+          "shape": "circle"
+        },
+        "N1": {
+          "at": [
+            -3.2,
+            3.6
+          ],
+          "size": [
+            0.35,
+            0.35
+          ],
+          "shape": "circle"
+        },
+        "N2": {
+          "at": [
+            -2.4,
+            3.6
+          ],
+          "size": [
+            0.35,
+            0.35
+          ],
+          "shape": "circle"
+        },
+        "N3": {
+          "at": [
+            -1.6,
+            3.6
+          ],
+          "size": [
+            0.35,
+            0.35
+          ],
+          "shape": "circle"
+        },
+        "N7": {
+          "at": [
+            1.6,
+            3.6
+          ],
+          "size": [
+            0.35,
+            0.35
+          ],
+          "shape": "circle"
+        },
+        "N8": {
+          "at": [
+            2.4,
+            3.6
+          ],
+          "size": [
+            0.35,
+            0.35
+          ],
+          "shape": "circle"
+        },
+        "N9": {
+          "at": [
+            3.2,
+            3.6
+          ],
+          "size": [
+            0.35,
+            0.35
+          ],
+          "shape": "circle"
+        },
+        "P1": {
+          "at": [
+            -3.2,
+            4.4
+          ],
+          "size": [
+            0.35,
+            0.35
+          ],
+          "shape": "circle"
+        },
+        "P2": {
+          "at": [
+            -2.4,
+            4.4
+          ],
+          "size": [
+            0.35,
+            0.35
+          ],
+          "shape": "circle"
+        },
+        "P3": {
+          "at": [
+            -1.6,
+            4.4
+          ],
+          "size": [
+            0.35,
+            0.35
+          ],
+          "shape": "circle"
+        },
+        "P7": {
+          "at": [
+            1.6,
+            4.4
+          ],
+          "size": [
+            0.35,
+            0.35
+          ],
+          "shape": "circle"
+        },
+        "P8": {
+          "at": [
+            2.4,
+            4.4
+          ],
+          "size": [
+            0.35,
+            0.35
+          ],
+          "shape": "circle"
+        },
+        "P9": {
+          "at": [
+            3.2,
+            4.4
+          ],
+          "size": [
+            0.35,
+            0.35
+          ],
+          "shape": "circle"
+        },
+        "R1": {
+          "at": [
+            -3.2,
+            5.2
+          ],
+          "size": [
+            0.35,
+            0.35
+          ],
+          "shape": "circle"
+        },
+        "R2": {
+          "at": [
+            -2.4,
+            5.2
+          ],
+          "size": [
+            0.35,
+            0.35
+          ],
+          "shape": "circle"
+        },
+        "R3": {
+          "at": [
+            -1.6,
+            5.2
+          ],
+          "size": [
+            0.35,
+            0.35
+          ],
+          "shape": "circle"
+        },
+        "R7": {
+          "at": [
+            1.6,
+            5.2
+          ],
+          "size": [
+            0.35,
+            0.35
+          ],
+          "shape": "circle"
+        },
+        "R8": {
+          "at": [
+            2.4,
+            5.2
+          ],
+          "size": [
+            0.35,
+            0.35
+          ],
+          "shape": "circle"
+        },
+        "R9": {
+          "at": [
+            3.2,
+            5.2
+          ],
+          "size": [
+            0.35,
+            0.35
+          ],
+          "shape": "circle"
+        },
+        "T1": {
+          "at": [
+            -3.2,
+            6.0
+          ],
+          "size": [
+            0.35,
+            0.35
+          ],
+          "shape": "circle"
+        },
+        "T2": {
+          "at": [
+            -2.4,
+            6.0
+          ],
+          "size": [
+            0.35,
+            0.35
+          ],
+          "shape": "circle"
+        },
+        "T3": {
+          "at": [
+            -1.6,
+            6.0
+          ],
+          "size": [
+            0.35,
+            0.35
+          ],
+          "shape": "circle"
+        },
+        "T7": {
+          "at": [
+            1.6,
+            6.0
+          ],
+          "size": [
+            0.35,
+            0.35
+          ],
+          "shape": "circle"
+        },
+        "T8": {
+          "at": [
+            2.4,
+            6.0
+          ],
+          "size": [
+            0.35,
+            0.35
+          ],
+          "shape": "circle"
+        },
+        "T9": {
+          "at": [
+            3.2,
+            6.0
+          ],
+          "size": [
+            0.35,
+            0.35
+          ],
+          "shape": "circle"
+        }
+      }
+    },
+    "AMPAK AP6212": {
+      "source": "AMPAK AP6212 v2.3, §9.2 p14 (PDF p16), top view. https://atta.szlcsc.com/upload/public/pdf/source/20211112/AA78F03D5C0D0696D3667FAF5868FDF6.pdf#page=16",
+      "sha256": "7a1668a3ff74245bb2562628632068bf7b9949d793c91ad17ab10d7cb08cccf0",
+      "basis": "recommendation",
+      "parts": {
+        "UW1": "C2798300"
+      },
+      "lands": {
+        "1": {
+          "at": [
+            -5.6875,
+            -4.5
+          ],
+          "size": [
+            1.125,
+            0.5
+          ]
+        },
+        "2": {
+          "at": [
+            -5.6875,
+            -3.6
+          ],
+          "size": [
+            1.125,
+            0.5
+          ]
+        },
+        "3": {
+          "at": [
+            -5.6875,
+            -2.7
+          ],
+          "size": [
+            1.125,
+            0.5
+          ]
+        },
+        "4": {
+          "at": [
+            -5.6875,
+            -1.8
+          ],
+          "size": [
+            1.125,
+            0.5
+          ]
+        },
+        "5": {
+          "at": [
+            -5.6875,
+            -0.9
+          ],
+          "size": [
+            1.125,
+            0.5
+          ]
+        },
+        "6": {
+          "at": [
+            -5.6875,
+            0.0
+          ],
+          "size": [
+            1.125,
+            0.5
+          ]
+        },
+        "7": {
+          "at": [
+            -5.6875,
+            0.9
+          ],
+          "size": [
+            1.125,
+            0.5
+          ]
+        },
+        "8": {
+          "at": [
+            -5.6875,
+            1.8
+          ],
+          "size": [
+            1.125,
+            0.5
+          ]
+        },
+        "9": {
+          "at": [
+            -5.6875,
+            2.7
+          ],
+          "size": [
+            1.125,
+            0.5
+          ]
+        },
+        "10": {
+          "at": [
+            -5.6875,
+            3.6
+          ],
+          "size": [
+            1.125,
+            0.5
+          ]
+        },
+        "11": {
+          "at": [
+            -5.6875,
+            4.5
+          ],
+          "size": [
+            1.125,
+            0.5
+          ]
+        },
+        "12": {
+          "at": [
+            -4.5,
+            5.6875
+          ],
+          "size": [
+            0.5,
+            1.125
+          ]
+        },
+        "13": {
+          "at": [
+            -3.6,
+            5.6875
+          ],
+          "size": [
+            0.5,
+            1.125
+          ]
+        },
+        "14": {
+          "at": [
+            -2.7,
+            5.6875
+          ],
+          "size": [
+            0.5,
+            1.125
+          ]
+        },
+        "15": {
+          "at": [
+            -1.8,
+            5.6875
+          ],
+          "size": [
+            0.5,
+            1.125
+          ]
+        },
+        "16": {
+          "at": [
+            -0.9,
+            5.6875
+          ],
+          "size": [
+            0.5,
+            1.125
+          ]
+        },
+        "17": {
+          "at": [
+            0.0,
+            5.6875
+          ],
+          "size": [
+            0.5,
+            1.125
+          ]
+        },
+        "18": {
+          "at": [
+            0.9,
+            5.6875
+          ],
+          "size": [
+            0.5,
+            1.125
+          ]
+        },
+        "19": {
+          "at": [
+            1.8,
+            5.6875
+          ],
+          "size": [
+            0.5,
+            1.125
+          ]
+        },
+        "20": {
+          "at": [
+            2.7,
+            5.6875
+          ],
+          "size": [
+            0.5,
+            1.125
+          ]
+        },
+        "21": {
+          "at": [
+            3.6,
+            5.6875
+          ],
+          "size": [
+            0.5,
+            1.125
+          ]
+        },
+        "22": {
+          "at": [
+            4.5,
+            5.6875
+          ],
+          "size": [
+            0.5,
+            1.125
+          ]
+        },
+        "23": {
+          "at": [
+            5.6875,
+            4.5
+          ],
+          "size": [
+            1.125,
+            0.5
+          ]
+        },
+        "24": {
+          "at": [
+            5.6875,
+            3.6
+          ],
+          "size": [
+            1.125,
+            0.5
+          ]
+        },
+        "25": {
+          "at": [
+            5.6875,
+            2.7
+          ],
+          "size": [
+            1.125,
+            0.5
+          ]
+        },
+        "26": {
+          "at": [
+            5.6875,
+            1.8
+          ],
+          "size": [
+            1.125,
+            0.5
+          ]
+        },
+        "27": {
+          "at": [
+            5.6875,
+            0.9
+          ],
+          "size": [
+            1.125,
+            0.5
+          ]
+        },
+        "28": {
+          "at": [
+            5.6875,
+            -0.0
+          ],
+          "size": [
+            1.125,
+            0.5
+          ]
+        },
+        "29": {
+          "at": [
+            5.6875,
+            -0.9
+          ],
+          "size": [
+            1.125,
+            0.5
+          ]
+        },
+        "30": {
+          "at": [
+            5.6875,
+            -1.8
+          ],
+          "size": [
+            1.125,
+            0.5
+          ]
+        },
+        "31": {
+          "at": [
+            5.6875,
+            -2.7
+          ],
+          "size": [
+            1.125,
+            0.5
+          ]
+        },
+        "32": {
+          "at": [
+            5.6875,
+            -3.6
+          ],
+          "size": [
+            1.125,
+            0.5
+          ]
+        },
+        "33": {
+          "at": [
+            5.6875,
+            -4.5
+          ],
+          "size": [
+            1.125,
+            0.5
+          ]
+        },
+        "34": {
+          "at": [
+            4.5,
+            -5.6875
+          ],
+          "size": [
+            0.5,
+            1.125
+          ]
+        },
+        "35": {
+          "at": [
+            3.6,
+            -5.6875
+          ],
+          "size": [
+            0.5,
+            1.125
+          ]
+        },
+        "36": {
+          "at": [
+            2.7,
+            -5.6875
+          ],
+          "size": [
+            0.5,
+            1.125
+          ]
+        },
+        "37": {
+          "at": [
+            1.8,
+            -5.6875
+          ],
+          "size": [
+            0.5,
+            1.125
+          ]
+        },
+        "38": {
+          "at": [
+            0.9,
+            -5.6875
+          ],
+          "size": [
+            0.5,
+            1.125
+          ]
+        },
+        "39": {
+          "at": [
+            -0.0,
+            -5.6875
+          ],
+          "size": [
+            0.5,
+            1.125
+          ]
+        },
+        "40": {
+          "at": [
+            -0.9,
+            -5.6875
+          ],
+          "size": [
+            0.5,
+            1.125
+          ]
+        },
+        "41": {
+          "at": [
+            -1.8,
+            -5.6875
+          ],
+          "size": [
+            0.5,
+            1.125
+          ]
+        },
+        "42": {
+          "at": [
+            -2.7,
+            -5.6875
+          ],
+          "size": [
+            0.5,
+            1.125
+          ]
+        },
+        "43": {
+          "at": [
+            -3.6,
+            -5.6875
+          ],
+          "size": [
+            0.5,
+            1.125
+          ]
+        },
+        "44": {
+          "at": [
+            -4.5,
+            -5.6875
+          ],
+          "size": [
+            0.5,
+            1.125
+          ]
+        },
+        "45": {
+          "at": [
+            -2.7,
+            -3.6
+          ],
+          "size": [
+            0.6,
+            0.6
+          ],
+          "shape": "circle"
+        },
+        "46": {
+          "at": [
+            -0.9,
+            -3.6
+          ],
+          "size": [
+            0.6,
+            0.6
+          ],
+          "shape": "circle"
+        },
+        "47": {
+          "at": [
+            0.9,
+            -3.6
+          ],
+          "size": [
+            0.6,
+            0.6
+          ],
+          "shape": "circle"
+        }
+      }
+    }
+  }
+}

@@ -195,8 +195,11 @@ AP_RIGHT = [("17", "SDIO_CLK", "input"), ("16", "SDIO_CMD", "bidirectional"), ("
             ("41", "UART_RTS_N", "output"), None, ("26", "PCM_CLK", "bidirectional"),
             ("28", "PCM_SYNC", "bidirectional"), ("27", "PCM_IN", "input"), ("25", "PCM_OUT", "output"), None]
 AP_RIGHT += [(n, "GND", "power_in") for n in ("1", "3", "20", "31", "33", "36")]
-AP_RIGHT += [(n, "NC", "no_connect") for n in ("4", "5", "8", "29", "30", "32", "35", "37", "38", "39", "40", "45", "46",
-                                              "47")]
+# Unused functions are real pins. Leave an explicit no-connect on the schematic.
+UNUSED = {"4": ("FM_RX", "input"), "45": ("TP1", "output"), "46": ("TP2", "output"),
+          **{str(n): (f"GPIO{41 - n}", "bidirectional") for n in range(37, 41)}}
+AP_RIGHT += [(n, *UNUSED.get(n, ("NC", "no_connect"))) for n in
+             ("4", "5", "8", "29", "30", "32", "35", "37", "38", "39", "40", "45", "46", "47")]
 AP_NET = {"2": "RF_LINE", "10": "WL_XTAL_IN", "11": "WL_XTAL_OUT", "24": "WL_LPO", "12": "WL_REG_ON",
           "13": "WL_WAKE_AP", "34": "BT_REG_ON", "6": "AP_WAKE_BT", "7": "BT_WAKE_AP", "9": "+3V3", "22": "+3V3",
           "21": "WL_BUCK_LX", "23": "WL_BUCK_OUT", "17": "WL_SDIO_CLK", "16": "WL_SDIO_CMD", "18": "WL_SDIO_D0",
@@ -217,7 +220,7 @@ def build_new(fields):
     # symbols for the kept parts come from the old sheet (Y3, ANT1) or are generic (R, C)
     ap_sym, ap_top = generic_symbol("tau_zero:AP6212", AP_LEFT, AP_RIGHT,
                                     "AMPAK AP6212 Wi-Fi 802.11b/g/n + BT 4.1, BCM43438, 12x12 mm",
-                                    "lcsc:QFN-44_L12.0-W12.0-P0.90-TL_AP6212")
+                                    "tau_zero:AP6212_12x12_P0.90_AMPAK")
     xt_sym, _ = generic_symbol("tau_zero:X322526MQB4SI", [("1", "OSC1", "passive"), ("2", "GND", "passive")],
                                [("3", "OSC2", "passive"), ("4", "GND", "passive")], "26 MHz 16 pF +-10 ppm 3225",
                                "lcsc:CRYSTAL-SMD_4P-L3.2-W2.5-BL")
@@ -312,9 +315,12 @@ def build_new(fields):
             num, nm, typ = it
             ex = round(ax + side * (25.4 / 2 + 5.08), 2)
             ey = round(ay - (ap_top - i * 2.54), 2)
+            if num in UNUSED:
+                items.append(f'(no_connect (at {ex} {ey}) (uuid "{uid("nc", "UW1", num)}"))')
+                continue
             attach("GND" if nm == "GND" else AP_NET[num], ex, ey, side < 0)
     place("tau_zero:AP6212", "UW1", "AP6212", ax, ay, [p[0] for p in AP_LEFT + AP_RIGHT if p],
-          "lcsc:QFN-44_L12.0-W12.0-P0.90-TL_AP6212", {"LCSC": "C2798300", "MPN": "AP6212", "Manufacturer": "AMPAK"})
+          "tau_zero:AP6212_12x12_P0.90_AMPAK", {"LCSC": "C2798300", "MPN": "AP6212", "Manufacturer": "AMPAK"})
 
     def two_pin(lib, ref, value, x, y, n1, n2, footprint, lcsc, mpn):
         place(lib, ref, value, x, y, ["1", "2"], footprint, {"LCSC": lcsc, "MPN": mpn})
@@ -399,7 +405,7 @@ def build_new(fields):
     notes = ["1. Replaces the CYW43438 WLBGA-63 (0.4 mm pitch, not fan-out-able on a standard JLC process).",
              "2. AMPAK AP6212 spec rev 1.1 + AMPAK AP6XXX reference (options 1, 2): 26 MHz 16 pF +-10 ppm, 2x 22 pF C0G,",
              "   22R on XTAL_OUT; 4.7 uH VIN_LDO_OUT -> VIN_LDO with 4.7 uF; 22 uF + 100 nF on VBAT and VDDIO.",
-             "3. VDDIO = 3.3 V (H616 VCC_PG). LPO: Y3 32.768 kHz, RW9/RW10 divider -> ~2.4 V high (spec 0.7 Vio - Vio).",
+             "3. VDDIO = 3.3 V (H616 VCC_PG). LPO: Y3 32.768 kHz, RW9/RW10 divider -> ~2.4 V nominal. Check load, jitter and delay before enable.",
              "4. RF_LINE: 50 ohm F.Cu microstrip (0.155 mm over In1 GND) to R10 (0R match placeholder) and ANT1.",
              "5. BT_RST_N = BT_REG_ON (PG19) with RW21 100k pull-down: must not float."]
     for i, s in enumerate(notes):

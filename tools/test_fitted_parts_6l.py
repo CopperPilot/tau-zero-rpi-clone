@@ -1,0 +1,46 @@
+"""Keep independent source tables separate from schematic generation inputs."""
+import json
+from pathlib import Path
+
+from rea_hardware import fab, kicad
+from rescope import parts
+
+
+def test_fitted_pin_and_land_tables():
+    result = parts.audit()
+    assert result.status == "PASS", result.findings
+    assert {k: row["matched"] for k, row in result.metrics["pin_tables"].items()} == {"UD1": 96, "UW1": 47}
+    data = json.loads((parts.ROOT / "rea/parts-6l.json").read_text())
+    samsung = data["pin_tables"]["UD1"]["pins"]
+    assert samsung["M7"] == dict(name="NC", kind="passive", net="DDR_A15")
+    assert samsung["B7"]["net"] == "DDR_DQS1_N"
+    assert samsung["C7"]["net"] == "DDR_DQS1_P"
+    assert samsung["D3"]["kind"] == samsung["E7"]["kind"] == "input"
+    radio = data["pin_tables"]["UW1"]["pins"]
+    for key in ("4", "37", "38", "39", "40", "45", "46"):
+        assert radio[key]["name"] != "NC" and radio[key]["net"] is None
+
+
+def test_jlc_6l_placement_axes():
+    pcb = Path(parts.ROOT) / "hardware" / (parts.STEM + ".kicad_pcb")
+    placements = fab._rows_for_bom(kicad.load_board(pcb))
+    angles = fab.jlc_rotations(parts.ROOT, parts.STEM, placements, pcb)
+    assert angles["UW1"] == 270 and angles["UD1"] == 180
+
+
+def test_lot_prices_and_failing_retail_inventory():
+    from decimal import Decimal
+
+    import pytest
+    from rea_hardware.lcsc import PartInfo
+    from rescope import availability
+
+    row = {"LCSC Part #": "C123", "Designator": "R1,R2"}
+    p = PartInfo("C123", True, stock=10, tiers=[dict(price=.4, **{"from": 1}),
+                                                 dict(price=.31, **{"from": 10})])
+    result = availability.line(row, p, 9, "snapshot")
+    assert result["dollars_five"] == Decimal("3.10") and result["jlc_enough"] and not result["retail_enough"]
+    with pytest.raises(ValueError):
+        availability.line(row, p, None, "snapshot")
+    with pytest.raises(ValueError):
+        availability.check([row, row])

@@ -423,7 +423,7 @@
     "refs": [
       "UW1"
     ],
-    "footprint": "lcsc:QFN-44_L12.0-W12.0-P0.90-TL_AP6212",
+    "footprint": "tau_zero:AP6212_12x12_P0.90_AMPAK",
     "source": "EasyEDA via easyeda2kicad C2798300 QFN-44_L12.0-W12.0-P0.90-TL_AP6212.kicad_mod sha256 2bd031df2fe4cdf5ad5d3f25a6971acef435bdba8bdade6345cf247909810f38",
     "pads": {
       "1": [
@@ -614,6 +614,10 @@
         0.9,
         -3.61
       ]
+    },
+    "land_reference": {
+      "file": "parts-6l.json",
+      "drawing": "AMPAK AP6212"
     }
   }
 }

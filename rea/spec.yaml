@@ -161,6 +161,7 @@ fidelity:
     notes: Bottom edge vertical 2x20 2.54mm GPIO header (+Z top face access)
 fab:
   profile: jlcpcb
+  jlc_lcsc_stock_boards: 5
   layers: 6
   thickness_mm: 1.6
   assembly_sides:

@@ -47,7 +47,8 @@ DRAM_SIGNALS = {
     "P8": ("A4", "DDR_A4"), "P2": ("A5", "DDR_A5"), "R8": ("A6", "DDR_A6"), "R2": ("A7", "DDR_A7"),
     "T8": ("A8", "DDR_A8"), "R3": ("A9", "DDR_A9"), "L7": ("A10/AP", "DDR_A10"), "R7": ("A11", "DDR_A11"),
     "N7": ("A12/~{BC}", "DDR_A12"), "T3": ("A13", "DDR_A13"), "T7": ("A14", "DDR_A14"),
-    "M7": ("A15", "DDR_A15"),
+    # Samsung Rev 1.1 pp 6–8. External trace reserved for the 8 Gb alternate.
+    "M7": ("NC", "DDR_A15"),
     "M2": ("BA0", "DDR_BA0"), "N8": ("BA1", "DDR_BA1"), "M3": ("BA2", "DDR_BA2"),
     "J3": ("~{RAS}", "DDR_RAS_N"), "K3": ("~{CAS}", "DDR_CAS_N"), "L3": ("~{WE}", "DDR_WE_N"),
     "L2": ("~{CS}", "DDR_CS_N"), "K1": ("ODT", "DDR_ODT"), "K9": ("CKE", "DDR_CKE"),

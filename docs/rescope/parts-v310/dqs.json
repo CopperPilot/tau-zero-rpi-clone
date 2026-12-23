@@ -1,0 +1,38 @@
+{
+  "orig.pcb": {
+    "p": "DDR_DQS0_P",
+    "n": "DDR_DQS0_N",
+    "layers_p": [
+      "F.Cu",
+      "In2.Cu"
+    ],
+    "layers_n": [
+      "F.Cu",
+      "In2.Cu"
+    ],
+    "skew_mm": 0.222,
+    "coupled": 0.482,
+    "length_p_mm": 12.52909,
+    "length_n_mm": 12.306749,
+    "min_track_gap_mm": 0.117132,
+    "vias": 4
+  },
+  "final.pcb": {
+    "p": "DDR_DQS0_P",
+    "n": "DDR_DQS0_N",
+    "layers_p": [
+      "F.Cu",
+      "In2.Cu"
+    ],
+    "layers_n": [
+      "F.Cu",
+      "In2.Cu"
+    ],
+    "skew_mm": 0.222,
+    "coupled": 0.482,
+    "length_p_mm": 12.52909,
+    "length_n_mm": 12.306749,
+    "min_track_gap_mm": 0.117132,
+    "vias": 4
+  }
+}

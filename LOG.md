@@ -7,3 +7,6 @@ REA v304-v306 (#169-#171): spacing gate orients two-pad bodies (36 -> 31 pairs; 
 
 ## 2026-12-23 — Stored fills and HDMI protection (4756bbf7)
 [Evidence](docs/rescope/hdmi-v308/README.md). Saved DRC errors 360 → 0, warnings 98 → 59, opens 117 → 105. Eight real joins and four orphan markers removed. REA v307/v308 merged. Fabrication hold.
+
+## 2026-12-23 — Fitted pin audit and AP6212 geometry (7db88c03)
+[Evidence](docs/rescope/parts-v310/README.md). Corrected 10 symbol issues and verified the 143 memory and radio pins. 105 opens, 59 dangling vias. JLCDFM 802 dangers and 860 warnings. Hold.

@@ -54,7 +54,7 @@ def dram_pins() -> list[tuple[str, str, str, float, float, int]]:
     for ball in ["E3", "F7", "F2", "F8", "H3", "H8", "G2", "H7", "F3", "G3", "E7",
                  "D7", "C3", "C8", "C2", "A7", "A2", "B8", "A3", "C7", "B7", "D3"]:
         name, _ = M.DRAM_SIGNALS[ball]
-        left.append((ball, name, "bidirectional"))
+        left.append((ball, name, "input" if name in ("DMU", "DML") else "bidirectional"))
     left.append(None)
     left += [(b, "VDD", "power_in") for b in M.VDD]
     left += [(b, "VDDQ", "power_in") for b in M.VDDQ]
@@ -62,7 +62,7 @@ def dram_pins() -> list[tuple[str, str, str, float, float, int]]:
     for ball in ["N3", "P7", "P3", "N2", "P8", "P2", "R8", "R2", "T8", "R3", "L7", "R7", "N7", "T3", "T7", "M7",
                  "M2", "N8", "M3", "J3", "K3", "L3", "L2", "K1", "K9", "J7", "K7", "T2"]:
         name, _ = M.DRAM_SIGNALS[ball]
-        right.append((ball, name, "input"))
+        right.append((ball, name, "passive" if ball == "M7" else "input"))
     right.append(None)
     right += [("L8", "ZQ", "passive"), ("H1", "VREFDQ", "passive"), ("M8", "VREFCA", "passive")]
     right += [(b, "NC", "no_connect") for b in M.DRAM_NC]
@@ -184,7 +184,7 @@ def main() -> None:
     pins, _, _ = dram_pins()
     place(f"tau_zero:{SYM}", "UD1", SYM, ux, uy,
           fields={"MPN": SYM, "LCSC": "C2940213", "Manufacturer": "Samsung",
-                  "Alternate": "MT41K512M16VRP-107 IT:P (C2831669), 1 GB, same ball map"},
+                  "Alternate": "MT41K512M16VRP-107 IT:P (C2831669), 1 GB, M7 = A15, requires qualification"},
           pins=[p[0] for p in pins], footprint="lcsc:TFBGA-96_L13.0-W7.5-R16-C6-P0.80-TL")
     for num, nm, typ, px, py, ang in pins:
         ex, ey = round(ux + px, 2), round(uy - py, 2)
@@ -242,7 +242,7 @@ def main() -> None:
         "   section: fly-by, 2.2 pF at the SoC end, 100R at the far DRAM). No VTT termination: single point-to-point rank.",
         "5. CD1-CD13 VDD/VDDQ decoupling: 10uF + 4x 1uF + 8x 100nF, placed under UD1 on the bottom side.",
         "6. RD6 10k holds DDR_RST_N low while the rails ramp and until the controller drives it (JEDEC power-up).",
-        "7. M7 = A15 is wired so the 1 GB MT41K512M16VRP (8Gb, same ball map) fits without a board change.",
+        "7. M7 has no internal connection on Samsung 4 Gb. DDR_A15 is reserved for a separately qualified 8 Gb part.",
     ]
     for i, s in enumerate(notes):
         text(s, 220.98, 175.26 + i * 6.35)
