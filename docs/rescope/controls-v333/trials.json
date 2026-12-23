@@ -1,0 +1,104 @@
+[
+  {
+    "trial": "pu1",
+    "board_sha256": "b1fd61d026563013bcd64227064a2934c18260420cbd6512f733ce0a714241df",
+    "opens": 76,
+    "violations": {}
+  },
+  {
+    "trial": "pu2",
+    "board_sha256": "d92deda4d2a56c42e7f519a3068dd317a34e1729099a02babf2111f1ad139616",
+    "opens": 73,
+    "violations": {
+      "silk_over_copper": 2
+    }
+  },
+  {
+    "trial": "pu3",
+    "board_sha256": "2382781bff1f3cbdc54646829c37e5205f4e849b33fe43f0599749b6a57f2200",
+    "opens": 73,
+    "violations": {}
+  },
+  {
+    "trial": "pu4",
+    "board_sha256": "d974b4dad9af2f4a51c5829e532a82d128e2aab3789c6f442fb4740a7921dfb3",
+    "opens": 69,
+    "violations": {}
+  },
+  {
+    "trial": "pu5",
+    "board_sha256": "8e89b451ff30ab84e9edb8d66228b551dd5208ab3d02935f6357ebb658c6e1a2",
+    "opens": 67,
+    "violations": {},
+    "ddr_findings": 78
+  },
+  {
+    "trial": "pu6",
+    "board_sha256": "141380ea2cf066daee2e240bde2c262998564b93c1cf365e355a899ac6180ffe",
+    "opens": 67,
+    "violations": {
+      "clearance": 1,
+      "hole_clearance": 1
+    }
+  },
+  {
+    "trial": "sz1",
+    "board_sha256": "99cee084b3c338548cae1cea0eaff578b9e7106bffef983a5c2f9eb8502003b1",
+    "opens": 66,
+    "violations": {},
+    "ddr_findings": 78,
+    "reserve": {
+      "pad": "UD1.C9",
+      "via_xy": [
+        151.589429,
+        108.71091
+      ],
+      "gap_mm": 0.1000010000014346,
+      "required_mm": 0.1
+    }
+  },
+  {
+    "trial": "sz2",
+    "board_sha256": "26766946a58302c48604e50513421c78c5ad60c845e1bb08d7fe77f9bd15f737",
+    "opens": 66,
+    "violations": {},
+    "ddr_findings": 78,
+    "reserve": {
+      "pad": "UD1.C9",
+      "via_xy": [
+        151.589429,
+        108.71091
+      ],
+      "gap_mm": 0.1000010000014346,
+      "required_mm": 0.1
+    }
+  },
+  {
+    "trial": "sz3",
+    "board_sha256": "9a1d7a579450d644e171578ed0abf76312345a76d403b5657ff037f6ed02fd59",
+    "opens": 66,
+    "violations": {
+      "clearance": 1
+    }
+  },
+  {
+    "trial": "pu8",
+    "board_sha256": "eaac1d2798cbe50dac52248e3e6aca362a708ce01e86c7ad6572c1364033732b",
+    "opens": 66,
+    "violations": {}
+  },
+  {
+    "trial": "pu9",
+    "board_sha256": "3c9d2c5d8d027a47a63fbed3f73796e7117b479aa0a5bae23f06f0237bf2b084",
+    "opens": 66,
+    "violations": {},
+    "ddr_findings": 78
+  },
+  {
+    "trial": "pu10",
+    "board_sha256": "d495b48507cc586a69ae6cda66f608f831388a84e435f7ff01d3dd63cdb7c4f5",
+    "opens": 66,
+    "violations": {},
+    "ddr_findings": 78
+  }
+]

@@ -512,3 +512,7 @@ ce0853ce closes six nets, taking the saved and refilled board from 85 to 79 open
 ### 23 Dec 2026 · [Array bores and the DDR supply return](process-v332/README.md)
 
 43b7b684 moves three processor bores off the lands and cuts the longest gap in actual DDR reference fills from 13.700 to 0.551 mm while retaining the 0.270 mm passage to CS13. 79 opens remain. JLCDFM moves from 695 dangers and 795 warnings to 693 and 789. The full DDR gate still has 75 errors. No release.
+
+### 23 Dec 2026 · [Control paths and header clearance](controls-v333/README.md)
+
+fb17f815 completes six nets and improves three, taking 79 opens to 66 without splitting previous contacts. The explicit card-detect junction and 34 contacts pass. All ten moved resistors clear the 2.03 mm plated-land screen. JLCDFM returns 692 dangers and 786 warnings. Next close HDMI CEC bias and plan the three congested PMIC exits. Hold fabrication.

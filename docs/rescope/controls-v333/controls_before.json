@@ -1,0 +1,345 @@
+{
+  "board_sha256": "f8d565df3b6d949ded812f337394f0fe44d91ed0bec92c25b9092dce47524fb2",
+  "refill": {
+    "mode": "saved_to_refill",
+    "connections": [
+      {
+        "pads": [
+          "L2.2",
+          "R4.1"
+        ],
+        "missing": [],
+        "connected": false
+      },
+      {
+        "pads": [
+          "L2.2",
+          "R6.1"
+        ],
+        "missing": [],
+        "connected": false
+      },
+      {
+        "pads": [
+          "L2.2",
+          "R23.1"
+        ],
+        "missing": [],
+        "connected": true
+      },
+      {
+        "pads": [
+          "L2.2",
+          "RC1.1"
+        ],
+        "missing": [],
+        "connected": false
+      },
+      {
+        "pads": [
+          "L2.2",
+          "U61.3"
+        ],
+        "missing": [],
+        "connected": true
+      },
+      {
+        "pads": [
+          "L2.2",
+          "TF1.4"
+        ],
+        "missing": [],
+        "connected": true
+      },
+      {
+        "pads": [
+          "U2.12",
+          "RS7.1"
+        ],
+        "missing": [],
+        "connected": false
+      },
+      {
+        "pads": [
+          "U2.12",
+          "RP5.1"
+        ],
+        "missing": [],
+        "connected": true
+      },
+      {
+        "pads": [
+          "U2.12",
+          "RH13.1"
+        ],
+        "missing": [],
+        "connected": false
+      },
+      {
+        "pads": [
+          "U2.12",
+          "R42.2"
+        ],
+        "missing": [],
+        "connected": true
+      },
+      {
+        "pads": [
+          "U2.12",
+          "RC3.1"
+        ],
+        "missing": [],
+        "connected": false
+      },
+      {
+        "pads": [
+          "U1.K14",
+          "U1.K15"
+        ],
+        "missing": [],
+        "connected": true
+      },
+      {
+        "pads": [
+          "U1.K14",
+          "RD5.2"
+        ],
+        "missing": [],
+        "connected": true
+      },
+      {
+        "pads": [
+          "U1.K14",
+          "R49.2"
+        ],
+        "missing": [],
+        "connected": true
+      },
+      {
+        "pads": [
+          "U1.K14",
+          "DP40.6"
+        ],
+        "missing": [],
+        "connected": true
+      },
+      {
+        "pads": [
+          "U1.K3",
+          "ED10.2"
+        ],
+        "missing": [],
+        "connected": true
+      },
+      {
+        "pads": [
+          "TF1.9",
+          "U1.K2"
+        ],
+        "missing": [],
+        "connected": true
+      },
+      {
+        "pads": [
+          "TF1.9",
+          "ED10.4"
+        ],
+        "missing": [],
+        "connected": true
+      },
+      {
+        "pads": [
+          "TF1.9",
+          "RC3.2"
+        ],
+        "missing": [],
+        "connected": true
+      },
+      {
+        "pads": [
+          "U1.C18",
+          "U2.6"
+        ],
+        "missing": [],
+        "connected": true
+      },
+      {
+        "pads": [
+          "U1.D2",
+          "U61.2"
+        ],
+        "missing": [],
+        "connected": true
+      },
+      {
+        "pads": [
+          "U1.A16",
+          "RS1.1"
+        ],
+        "missing": [],
+        "connected": true
+      },
+      {
+        "pads": [
+          "U1.A16",
+          "CS3.1"
+        ],
+        "missing": [],
+        "connected": true
+      },
+      {
+        "pads": [
+          "D1.2",
+          "R4.2"
+        ],
+        "missing": [],
+        "connected": false
+      },
+      {
+        "pads": [
+          "U1.C4",
+          "R6.2"
+        ],
+        "missing": [],
+        "connected": false
+      },
+      {
+        "pads": [
+          "U61.2",
+          "R23.2"
+        ],
+        "missing": [],
+        "connected": false
+      },
+      {
+        "pads": [
+          "U1.L15",
+          "RD5.1"
+        ],
+        "missing": [],
+        "connected": false
+      },
+      {
+        "pads": [
+          "U1.C18",
+          "RP5.2"
+        ],
+        "missing": [],
+        "connected": false
+      },
+      {
+        "pads": [
+          "U1.A16",
+          "RS7.2"
+        ],
+        "missing": [],
+        "connected": true
+      },
+      {
+        "pads": [
+          "Q4.2",
+          "RH13.2"
+        ],
+        "missing": [],
+        "connected": false
+      },
+      {
+        "pads": [
+          "U1.K3",
+          "RC1.2"
+        ],
+        "missing": [],
+        "connected": false
+      },
+      {
+        "pads": [
+          "U1.K3",
+          "TF1.3"
+        ],
+        "missing": [],
+        "connected": true
+      },
+      {
+        "pads": [
+          "U1.K1",
+          "RS4.2"
+        ],
+        "missing": [],
+        "connected": true
+      },
+      {
+        "pads": [
+          "TF1.9",
+          "CC2.1"
+        ],
+        "missing": [],
+        "connected": true
+      }
+    ],
+    "pads": 1064,
+    "groups_before": 384,
+    "net_changes": [],
+    "joins": [],
+    "groups_after": 384,
+    "splits": [],
+    "stable": true
+  },
+  "routes": {
+    "D1.2-R4.2": {
+      "max_mm": 3.5,
+      "error": "No explicit local route found within the 4.5 mm search radius",
+      "passed": false
+    },
+    "U1.C4-R6.2": {
+      "max_mm": 3.0,
+      "error": "No explicit local route found within the 4 mm search radius",
+      "passed": false
+    },
+    "U61.2-R23.2": {
+      "max_mm": 2.5,
+      "error": "No explicit local route found within the 3.5 mm search radius",
+      "passed": false
+    },
+    "U1.L15-RD5.1": {
+      "max_mm": 2.8,
+      "error": "No explicit local route found within the 3.8 mm search radius",
+      "passed": false
+    },
+    "U1.C18-RP5.2": {
+      "max_mm": 4.5,
+      "error": "No explicit local route found within the 5.5 mm search radius",
+      "passed": false
+    },
+    "U1.A16-RS7.2": {
+      "max_mm": 4.5,
+      "mm": 9.279079,
+      "passed": false
+    },
+    "Q4.2-RH13.2": {
+      "max_mm": 2.4,
+      "error": "No explicit local route found within the 3.4 mm search radius",
+      "passed": false
+    },
+    "U1.K3-RC1.2": {
+      "max_mm": 23.0,
+      "error": "No explicit local route found within the 24 mm search radius",
+      "passed": false
+    },
+    "U1.K3-TF1.3": {
+      "max_mm": 29.0,
+      "mm": 27.764848,
+      "passed": true
+    },
+    "U1.K1-RS4.2": {
+      "max_mm": 11.5,
+      "mm": 10.73658,
+      "passed": true
+    },
+    "TF1.9-CC2.1": {
+      "max_mm": 6.5,
+      "mm": 5.679336,
+      "passed": true
+    }
+  },
+  "passed": false
+}
