@@ -676,3 +676,13 @@ vias on each leg, reduces CK skew from 4.292 to 0.192 ps and removes
 33 opens. The 615th JLCDFM danger is on the unchanged back layer.
 Repair the repeated A15 turns and check the other rows separately.
 Keep the fabrication hold.
+
+## 24 Dec 2026 · A15 tuning and same-net spacing
+
+[The dfcab2de checkpoint](addr-v367/README.md) removed 11 JLCDFM
+dangers. The second trace spacing row now has 50, the first still has
+60. There are 604 dangers and 880 warnings overall. Moving A15 to In2
+retained 33 opens and 685 through vias. Its front escapes and the new
+unused barrel lengths need electrical review. Checking each routed width
+keeps 74 DDR errors open. Next, repair A1 and protect the CPU plane
+when crossing to the expansion header. Fabrication remains on hold.

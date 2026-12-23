@@ -1,0 +1,55 @@
+{
+ "board_sha256": "5fcdbc591ad8356e837d1baf45295760280d80e082c283947d6bd9f0f581c97e",
+ "nominal": {
+  "DDR_A15": {
+   "all_trace_mm": 19.911621829367697,
+   "mm_with_spans": 22.8884139430182,
+   "estimated_ps": 135.76622497673495,
+   "vias": 2,
+   "segments": 77,
+   "geometry": {
+    "B.Cu": {
+     "reference": [
+      "In4.Cu"
+     ],
+     "mm": 18.743143241035742,
+     "width_mm": [
+      0.1
+     ],
+     "z0_ohm": [
+      60.881591058489434
+     ],
+     "over_ground_mm": 0.0,
+     "over_ground_or_ddr_supply_mm": 18.19214208602309,
+     "track_area_mm2": 1.8737285329508762,
+     "exposed_area_mm2": 0.06314350910469127
+    },
+    "F.Cu": {
+     "reference": [
+      "In1.Cu"
+     ],
+     "mm": 1.1684785883319564,
+     "width_mm": [
+      0.0975,
+      0.1
+     ],
+     "z0_ohm": [
+      60.881591058489434,
+      61.53184012451255
+     ],
+     "over_ground_mm": 0.6142479487488578,
+     "over_ground_or_ddr_supply_mm": 0.6142479487488578,
+     "track_area_mm2": 0.13091096358343862,
+     "exposed_area_mm2": 0.062099434358555985
+    }
+   }
+  }
+ },
+ "minimum_array_ring_gap_mm": null,
+ "ring_at": [],
+ "width_distribution": {
+  "100_to_under_130um": 3329,
+  "130um_plus": 1081,
+  "90_to_under_100um": 792
+ }
+}

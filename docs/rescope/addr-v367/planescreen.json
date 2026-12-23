@@ -1,0 +1,140 @@
+{
+  "passes": true,
+  "stable": true,
+  "saved": {
+    "id": "plane",
+    "stage": "electrical",
+    "title": "Preserve +3V3 and +1V8 crossings",
+    "status": "PASS",
+    "findings": [],
+    "metrics": {
+      "plane_paths": {
+        "DP40_15_16": {
+          "profile": {
+            "net": "+3V3",
+            "layer": "In4.Cu",
+            "window_mm": [
+              151.0,
+              113.25,
+              160.0,
+              119.5
+            ],
+            "start_mm": [
+              152.31,
+              116.49
+            ],
+            "end_mm": [
+              157.39,
+              116.49
+            ],
+            "min_width_mm": 0.3
+          },
+          "connected": true,
+          "passes": true,
+          "clear_width_mm": 0.338,
+          "area_mm2": 18.91039179368193,
+          "start_in_fill": true,
+          "end_in_fill": true
+        },
+        "CS13_1V8": {
+          "profile": {
+            "net": "+1V8",
+            "layer": "In4.Cu",
+            "window_mm": [
+              144.6,
+              94.2,
+              147.65,
+              97.2
+            ],
+            "start_mm": [
+              146.78,
+              95.42
+            ],
+            "end_mm": [
+              145.14,
+              96.45
+            ],
+            "min_width_mm": 0.25
+          },
+          "connected": true,
+          "passes": true,
+          "clear_width_mm": 0.27,
+          "area_mm2": 2.9572443832222297,
+          "start_in_fill": true,
+          "end_in_fill": true
+        }
+      }
+    },
+    "evidence": [],
+    "seconds": 0.0,
+    "board_sha256": "77021248a0ae763ae0cb9283c4fbbc45ae06784acb8a5ac5e4d39f026eef58ec"
+  },
+  "refill": {
+    "id": "plane",
+    "stage": "electrical",
+    "title": "Preserve +3V3 and +1V8 crossings",
+    "status": "PASS",
+    "findings": [],
+    "metrics": {
+      "plane_paths": {
+        "DP40_15_16": {
+          "profile": {
+            "net": "+3V3",
+            "layer": "In4.Cu",
+            "window_mm": [
+              151.0,
+              113.25,
+              160.0,
+              119.5
+            ],
+            "start_mm": [
+              152.31,
+              116.49
+            ],
+            "end_mm": [
+              157.39,
+              116.49
+            ],
+            "min_width_mm": 0.3
+          },
+          "connected": true,
+          "passes": true,
+          "clear_width_mm": 0.338,
+          "area_mm2": 18.91039179368193,
+          "start_in_fill": true,
+          "end_in_fill": true
+        },
+        "CS13_1V8": {
+          "profile": {
+            "net": "+1V8",
+            "layer": "In4.Cu",
+            "window_mm": [
+              144.6,
+              94.2,
+              147.65,
+              97.2
+            ],
+            "start_mm": [
+              146.78,
+              95.42
+            ],
+            "end_mm": [
+              145.14,
+              96.45
+            ],
+            "min_width_mm": 0.25
+          },
+          "connected": true,
+          "passes": true,
+          "clear_width_mm": 0.27,
+          "area_mm2": 2.9572443832222297,
+          "start_in_fill": true,
+          "end_in_fill": true
+        }
+      }
+    },
+    "evidence": [],
+    "seconds": 0.0,
+    "board_sha256": "77021248a0ae763ae0cb9283c4fbbc45ae06784acb8a5ac5e4d39f026eef58ec"
+  }
+}

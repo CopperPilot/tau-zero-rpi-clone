@@ -40,3 +40,13 @@ def test_memory_clock_and_address_flight():
     assert "DDR_A15" in ca
     for net in ca:
         assert abs(path(net).ps - reference) <= budget["ca_ck"] <= 44, net
+
+
+def test_address_line_tuning_gaps():
+    """Keep the repaired folds clear of the spacing sites found on c30870c8."""
+    from rea_hardware import route_gaps
+
+    report = route_gaps.inspect(ROOT / "hardware/tau-zero-rpi-clone.kicad_pcb",
+                                width_mm=.10, gap_mm=.10, same_net_gap_mm=.102)
+    spans = report["same_net_parallel"]["spans"]
+    assert not [s for s in spans if "DDR_A15" in s["nets"]]
