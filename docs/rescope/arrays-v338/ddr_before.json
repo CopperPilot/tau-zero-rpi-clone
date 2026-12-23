@@ -1,0 +1,2342 @@
+{
+  "id": "board.ddr",
+  "stage": "electrical",
+  "title": "audit",
+  "status": "FAIL",
+  "findings": [
+    {
+      "severity": "info",
+      "message": "DDR rules from the spec (electrical.ddr_rules: micron-tn4113-ddr3): DDR3/DDR3L point-to-point (Micron TN-41-13 budget, Allwinner H616 guide geometry), Micron TN-41-13 rev B; Allwinner H616 HW design guide v1.0",
+      "where": "",
+      "fix": ""
+    },
+    {
+      "severity": "info",
+      "message": "delay = length x sqrt(eps_eff) / c (c = 0.299792458 mm/ps) per layer from the board stackup, plus each via's span between the layers it joins; package pin delays are not included (RK3588 Hardware Design Guide V1.0 §3.4.3.2.1 asks for them; add them from Rockchip's pin-delay table if you have it)",
+      "where": "",
+      "fix": ""
+    },
+    {
+      "severity": "error",
+      "message": "DDR_A15: 18.7 mm of track has no solid GND/DDR-supply plane on a neighbouring layer within 12 mil of its edges (worst: 1.3 mm on B.Cu from (152.11, 101.14) to (153.00, 100.25), over In4.Cu; RK3588 Hardware Design Guide V1.0 §3.4.3.2 items 4 and 6)",
+      "where": "DDR_A15",
+      "fix": "extend or join the GND zone on In4.Cu under that run (no split, void or other-net zone within 0.30 mm of the track), or reroute DDR_A15 over solid GND"
+    },
+    {
+      "severity": "error",
+      "message": "DDR_A2: 18.3 mm of track has no solid GND/DDR-supply plane on a neighbouring layer within 12 mil of its edges (worst: 1.3 mm on B.Cu from (147.13, 99.96) to (145.86, 99.96), over In4.Cu; RK3588 Hardware Design Guide V1.0 §3.4.3.2 items 4 and 6)",
+      "where": "DDR_A2",
+      "fix": "extend or join the GND zone on In4.Cu under that run (no split, void or other-net zone within 0.30 mm of the track), or reroute DDR_A2 over solid GND"
+    },
+    {
+      "severity": "error",
+      "message": "DDR_BA0: 18.1 mm of track has no solid GND/DDR-supply plane on a neighbouring layer within 12 mil of its edges (worst: 7.8 mm on B.Cu from (147.92, 96.43) to (155.69, 96.43), over In4.Cu; RK3588 Hardware Design Guide V1.0 §3.4.3.2 items 4 and 6)",
+      "where": "DDR_BA0",
+      "fix": "extend or join the GND zone on In4.Cu under that run (no split, void or other-net zone within 0.30 mm of the track), or reroute DDR_BA0 over solid GND"
+    },
+    {
+      "severity": "error",
+      "message": "DDR_BA1: 15.2 mm of track has no solid GND/DDR-supply plane on a neighbouring layer within 12 mil of its edges (worst: 3.3 mm on B.Cu from (152.83, 99.32) to (149.49, 99.32), over In4.Cu; RK3588 Hardware Design Guide V1.0 §3.4.3.2 items 4 and 6)",
+      "where": "DDR_BA1",
+      "fix": "extend or join the GND zone on In4.Cu under that run (no split, void or other-net zone within 0.30 mm of the track), or reroute DDR_BA1 over solid GND"
+    },
+    {
+      "severity": "error",
+      "message": "DDR_BA2: 12.5 mm of track has no solid GND/DDR-supply plane on a neighbouring layer within 12 mil of its edges (worst: 4.8 mm on B.Cu from (154.18, 98.63) to (149.38, 98.63), over In4.Cu; RK3588 Hardware Design Guide V1.0 §3.4.3.2 items 4 and 6)",
+      "where": "DDR_BA2",
+      "fix": "extend or join the GND zone on In4.Cu under that run (no split, void or other-net zone within 0.30 mm of the track), or reroute DDR_BA2 over solid GND"
+    },
+    {
+      "severity": "error",
+      "message": "DDR_CAS_N: 14.4 mm of track has no solid GND/DDR-supply plane on a neighbouring layer within 12 mil of its edges (worst: 3.3 mm on B.Cu from (145.64, 101.40) to (148.91, 101.40), over In4.Cu; RK3588 Hardware Design Guide V1.0 §3.4.3.2 items 4 and 6)",
+      "where": "DDR_CAS_N",
+      "fix": "extend or join the GND zone on In4.Cu under that run (no split, void or other-net zone within 0.30 mm of the track), or reroute DDR_CAS_N over solid GND"
+    },
+    {
+      "severity": "error",
+      "message": "DDR_CKE: 10.3 mm of track has no solid GND/DDR-supply plane on a neighbouring layer within 12 mil of its edges (worst: 1.3 mm on B.Cu from (146.90, 102.64) to (146.90, 103.96), over In4.Cu; RK3588 Hardware Design Guide V1.0 §3.4.3.2 items 4 and 6)",
+      "where": "DDR_CKE",
+      "fix": "extend or join the GND zone on In4.Cu under that run (no split, void or other-net zone within 0.30 mm of the track), or reroute DDR_CKE over solid GND"
+    },
+    {
+      "severity": "error",
+      "message": "DDR_CK_N: 3.0 mm of track has no solid GND/DDR-supply plane on a neighbouring layer within 12 mil of its edges (worst: 1.2 mm on B.Cu from (154.27, 104.23) to (154.27, 105.40), over In4.Cu; RK3588 Hardware Design Guide V1.0 §3.4.3.2 items 4 and 6)",
+      "where": "DDR_CK_N",
+      "fix": "extend or join the GND zone on In4.Cu under that run (no split, void or other-net zone within 0.30 mm of the track), or reroute DDR_CK_N over solid GND"
+    },
+    {
+      "severity": "error",
+      "message": "DDR_CK_P: 3.4 mm of track has no solid GND/DDR-supply plane on a neighbouring layer within 12 mil of its edges (worst: 0.9 mm on B.Cu from (149.22, 103.45) to (148.60, 104.08), over In4.Cu; RK3588 Hardware Design Guide V1.0 §3.4.3.2 items 4 and 6)",
+      "where": "DDR_CK_P",
+      "fix": "extend or join the GND zone on In4.Cu under that run (no split, void or other-net zone within 0.30 mm of the track), or reroute DDR_CK_P over solid GND"
+    },
+    {
+      "severity": "error",
+      "message": "DDR_CS_N: 18.9 mm of track has no solid GND/DDR-supply plane on a neighbouring layer within 12 mil of its edges (worst: 8.9 mm on B.Cu from (147.03, 96.07) to (155.91, 96.07), over In4.Cu; RK3588 Hardware Design Guide V1.0 §3.4.3.2 items 4 and 6)",
+      "where": "DDR_CS_N",
+      "fix": "extend or join the GND zone on In4.Cu under that run (no split, void or other-net zone within 0.30 mm of the track), or reroute DDR_CS_N over solid GND"
+    },
+    {
+      "severity": "error",
+      "message": "DDR_DM0: 8.3 mm of track has no solid GND/DDR-supply plane on a neighbouring layer within 12 mil of its edges (worst: 3.0 mm on B.Cu from (147.86, 108.35) to (150.86, 108.35), over In4.Cu; RK3588 Hardware Design Guide V1.0 §3.4.3.2 items 4 and 6)",
+      "where": "DDR_DM0",
+      "fix": "extend or join the GND zone on In4.Cu under that run (no split, void or other-net zone within 0.30 mm of the track), or reroute DDR_DM0 over solid GND"
+    },
+    {
+      "severity": "error",
+      "message": "DDR_DM1: 9.2 mm of track has no solid GND/DDR-supply plane on a neighbouring layer within 12 mil of its edges (worst: 2.6 mm on B.Cu from (153.98, 110.58) to (155.85, 108.71), over In4.Cu; RK3588 Hardware Design Guide V1.0 §3.4.3.2 items 4 and 6)",
+      "where": "DDR_DM1",
+      "fix": "extend or join the GND zone on In4.Cu under that run (no split, void or other-net zone within 0.30 mm of the track), or reroute DDR_DM1 over solid GND"
+    },
+    {
+      "severity": "error",
+      "message": "DDR_DQ0: 9.8 mm of track has no solid GND/DDR-supply plane on a neighbouring layer within 12 mil of its edges (worst: 1.2 mm on B.Cu from (154.99, 108.69) to (155.86, 107.88), over In4.Cu; RK3588 Hardware Design Guide V1.0 §3.4.3.2 items 4 and 6)",
+      "where": "DDR_DQ0",
+      "fix": "extend or join the GND zone on In4.Cu under that run (no split, void or other-net zone within 0.30 mm of the track), or reroute DDR_DQ0 over solid GND"
+    },
+    {
+      "severity": "error",
+      "message": "DDR_DQ1: 11.7 mm of track has no solid GND/DDR-supply plane on a neighbouring layer within 12 mil of its edges (worst: 0.7 mm on B.Cu from (151.07, 105.87) to (151.07, 106.57), over In4.Cu; RK3588 Hardware Design Guide V1.0 §3.4.3.2 items 4 and 6)",
+      "where": "DDR_DQ1",
+      "fix": "extend or join the GND zone on In4.Cu under that run (no split, void or other-net zone within 0.30 mm of the track), or reroute DDR_DQ1 over solid GND"
+    },
+    {
+      "severity": "error",
+      "message": "DDR_DQ2: 11.7 mm of track has no solid GND/DDR-supply plane on a neighbouring layer within 12 mil of its edges (worst: 3.1 mm on B.Cu from (147.97, 108.55) to (151.10, 108.55), over In4.Cu; RK3588 Hardware Design Guide V1.0 §3.4.3.2 items 4 and 6)",
+      "where": "DDR_DQ2",
+      "fix": "extend or join the GND zone on In4.Cu under that run (no split, void or other-net zone within 0.30 mm of the track), or reroute DDR_DQ2 over solid GND"
+    },
+    {
+      "severity": "error",
+      "message": "DDR_DQ3: 9.9 mm of track has no solid GND/DDR-supply plane on a neighbouring layer within 12 mil of its edges (worst: 2.0 mm on B.Cu from (146.50, 107.08) to (148.46, 107.08), over In4.Cu; RK3588 Hardware Design Guide V1.0 §3.4.3.2 items 4 and 6)",
+      "where": "DDR_DQ3",
+      "fix": "extend or join the GND zone on In4.Cu under that run (no split, void or other-net zone within 0.30 mm of the track), or reroute DDR_DQ3 over solid GND"
+    },
+    {
+      "severity": "error",
+      "message": "DDR_DQ4: 14.6 mm of track has no solid GND/DDR-supply plane on a neighbouring layer within 12 mil of its edges (worst: 2.4 mm on B.Cu from (154.32, 106.75) to (151.87, 106.75), over In4.Cu; RK3588 Hardware Design Guide V1.0 §3.4.3.2 items 4 and 6)",
+      "where": "DDR_DQ4",
+      "fix": "extend or join the GND zone on In4.Cu under that run (no split, void or other-net zone within 0.30 mm of the track), or reroute DDR_DQ4 over solid GND"
+    },
+    {
+      "severity": "error",
+      "message": "DDR_DQ5: 10.8 mm of track has no solid GND/DDR-supply plane on a neighbouring layer within 12 mil of its edges (worst: 2.4 mm on B.Cu from (146.08, 106.51) to (148.47, 106.51), over In4.Cu; RK3588 Hardware Design Guide V1.0 §3.4.3.2 items 4 and 6)",
+      "where": "DDR_DQ5",
+      "fix": "extend or join the GND zone on In4.Cu under that run (no split, void or other-net zone within 0.30 mm of the track), or reroute DDR_DQ5 over solid GND"
+    },
+    {
+      "severity": "error",
+      "message": "DDR_DQ6: 13.2 mm of track has no solid GND/DDR-supply plane on a neighbouring layer within 12 mil of its edges (worst: 2.9 mm on B.Cu from (150.56, 108.16) to (147.70, 108.16), over In4.Cu; RK3588 Hardware Design Guide V1.0 §3.4.3.2 items 4 and 6)",
+      "where": "DDR_DQ6",
+      "fix": "extend or join the GND zone on In4.Cu under that run (no split, void or other-net zone within 0.30 mm of the track), or reroute DDR_DQ6 over solid GND"
+    },
+    {
+      "severity": "error",
+      "message": "DDR_DQ7: 12.7 mm of track has no solid GND/DDR-supply plane on a neighbouring layer within 12 mil of its edges (worst: 2.8 mm on B.Cu from (145.32, 106.24) to (148.10, 106.24), over In4.Cu; RK3588 Hardware Design Guide V1.0 §3.4.3.2 items 4 and 6)",
+      "where": "DDR_DQ7",
+      "fix": "extend or join the GND zone on In4.Cu under that run (no split, void or other-net zone within 0.30 mm of the track), or reroute DDR_DQ7 over solid GND"
+    },
+    {
+      "severity": "error",
+      "message": "DDR_DQS1_N: 11.7 mm of track has no solid GND/DDR-supply plane on a neighbouring layer within 12 mil of its edges (worst: 3.4 mm on B.Cu from (153.79, 109.61) to (150.40, 109.61), over In4.Cu; RK3588 Hardware Design Guide V1.0 §3.4.3.2 items 4 and 6)",
+      "where": "DDR_DQS1_N",
+      "fix": "extend or join the GND zone on In4.Cu under that run (no split, void or other-net zone within 0.30 mm of the track), or reroute DDR_DQS1_N over solid GND"
+    },
+    {
+      "severity": "error",
+      "message": "DDR_DQS1_P: 10.5 mm of track has no solid GND/DDR-supply plane on a neighbouring layer within 12 mil of its edges (worst: 3.3 mm on B.Cu from (153.79, 109.31) to (150.52, 109.31), over In4.Cu; RK3588 Hardware Design Guide V1.0 §3.4.3.2 items 4 and 6)",
+      "where": "DDR_DQS1_P",
+      "fix": "extend or join the GND zone on In4.Cu under that run (no split, void or other-net zone within 0.30 mm of the track), or reroute DDR_DQS1_P over solid GND"
+    },
+    {
+      "severity": "error",
+      "message": "DDR_RAS_N: 11.6 mm of track has no solid GND/DDR-supply plane on a neighbouring layer within 12 mil of its edges (worst: 2.7 mm on B.Cu from (150.51, 102.72) to (153.24, 102.72), over In4.Cu; RK3588 Hardware Design Guide V1.0 §3.4.3.2 items 4 and 6)",
+      "where": "DDR_RAS_N",
+      "fix": "extend or join the GND zone on In4.Cu under that run (no split, void or other-net zone within 0.30 mm of the track), or reroute DDR_RAS_N over solid GND"
+    },
+    {
+      "severity": "error",
+      "message": "DDR_WE_N: 12.4 mm of track has no solid GND/DDR-supply plane on a neighbouring layer within 12 mil of its edges (worst: 7.0 mm on B.Cu from (156.12, 97.93) to (149.07, 97.93), over In4.Cu; RK3588 Hardware Design Guide V1.0 §3.4.3.2 items 4 and 6)",
+      "where": "DDR_WE_N",
+      "fix": "extend or join the GND zone on In4.Cu under that run (no split, void or other-net zone within 0.30 mm of the track), or reroute DDR_WE_N over solid GND"
+    },
+    {
+      "severity": "error",
+      "message": "via counts in byte - byte 1 differ by 2 (DDR_DM1 2, DDR_DQ10 0; allowed 0, Micron TN-41-13 rev B; Allwinner H616 HW design guide v1.0)",
+      "where": "DDR_DM1",
+      "fix": "route the group's nets with the same layer changes"
+    },
+    {
+      "severity": "error",
+      "message": "via counts in the CA group differ by 2 (DDR_A0 2, DDR_A1 0; allowed 1, Micron TN-41-13 rev B; Allwinner H616 HW design guide v1.0)",
+      "where": "DDR_A0",
+      "fix": "route the group's nets with the same layer changes"
+    },
+    {
+      "severity": "warning",
+      "message": "54 DDR signal vias have no GND via within 25 mil (0.635 mm, centre to centre; RK3588 Hardware Design Guide V1.0 §3.4.3.2 item 2): ['DDR_A0 at (156.79, 100.76)', 'DDR_A0 at (145.78, 99.37)', 'DDR_A15 at (147.60, 100.09)', 'DDR_A15 at (152.79, 101.32)', 'DDR_A2 at (155.89, 99.59)', 'DDR_BA0 at (157.60, 102.28)']",
+      "where": "",
+      "fix": "add a GND stitching via beside each signal via, joining the reference planes on both sides"
+    },
+    {
+      "severity": "error",
+      "message": "DDR_A0 is about 58 ohm on In2.Cu at 0.1 mm; target 50.0 ohm +-10% (CA, Allwinner H616 hardware design guide v1.0 s2.4: 50 ohm SE / 100 ohm diff, 2W/4W spacing, <= 2 vias, <= 4000 mil; DDR3 x16 point-to-point (K4B4G1646E), H616 DDR3 remap per two working boards (tools/rescope/ddr3_map.py))",
+      "where": "DDR_A0",
+      "fix": "change its width on In2.Cu"
+    },
+    {
+      "severity": "error",
+      "message": "DDR_A1 is about 61 ohm on F.Cu at 0.1 mm; target 50.0 ohm +-10% (CA, Allwinner H616 hardware design guide v1.0 s2.4: 50 ohm SE / 100 ohm diff, 2W/4W spacing, <= 2 vias, <= 4000 mil; DDR3 x16 point-to-point (K4B4G1646E), H616 DDR3 remap per two working boards (tools/rescope/ddr3_map.py))",
+      "where": "DDR_A1",
+      "fix": "route it 0.149 mm wide on F.Cu"
+    },
+    {
+      "severity": "error",
+      "message": "DDR_A10 is about 62 ohm on F.Cu at 0.0975 mm; target 50.0 ohm +-10% (CA, Allwinner H616 hardware design guide v1.0 s2.4: 50 ohm SE / 100 ohm diff, 2W/4W spacing, <= 2 vias, <= 4000 mil; DDR3 x16 point-to-point (K4B4G1646E), H616 DDR3 remap per two working boards (tools/rescope/ddr3_map.py))",
+      "where": "DDR_A10",
+      "fix": "route it 0.149 mm wide on F.Cu"
+    },
+    {
+      "severity": "error",
+      "message": "DDR_A11 is about 62 ohm on F.Cu at 0.0975 mm; target 50.0 ohm +-10% (CA, Allwinner H616 hardware design guide v1.0 s2.4: 50 ohm SE / 100 ohm diff, 2W/4W spacing, <= 2 vias, <= 4000 mil; DDR3 x16 point-to-point (K4B4G1646E), H616 DDR3 remap per two working boards (tools/rescope/ddr3_map.py))",
+      "where": "DDR_A11",
+      "fix": "route it 0.149 mm wide on F.Cu"
+    },
+    {
+      "severity": "error",
+      "message": "DDR_A12 is about 62 ohm on F.Cu at 0.0975 mm; target 50.0 ohm +-10% (CA, Allwinner H616 hardware design guide v1.0 s2.4: 50 ohm SE / 100 ohm diff, 2W/4W spacing, <= 2 vias, <= 4000 mil; DDR3 x16 point-to-point (K4B4G1646E), H616 DDR3 remap per two working boards (tools/rescope/ddr3_map.py))",
+      "where": "DDR_A12",
+      "fix": "route it 0.149 mm wide on F.Cu"
+    },
+    {
+      "severity": "error",
+      "message": "DDR_A13 is about 62 ohm on F.Cu at 0.0975 mm; target 50.0 ohm +-10% (CA, Allwinner H616 hardware design guide v1.0 s2.4: 50 ohm SE / 100 ohm diff, 2W/4W spacing, <= 2 vias, <= 4000 mil; DDR3 x16 point-to-point (K4B4G1646E), H616 DDR3 remap per two working boards (tools/rescope/ddr3_map.py))",
+      "where": "DDR_A13",
+      "fix": "route it 0.149 mm wide on F.Cu"
+    },
+    {
+      "severity": "error",
+      "message": "DDR_A14 is about 62 ohm on F.Cu at 0.0975 mm; target 50.0 ohm +-10% (CA, Allwinner H616 hardware design guide v1.0 s2.4: 50 ohm SE / 100 ohm diff, 2W/4W spacing, <= 2 vias, <= 4000 mil; DDR3 x16 point-to-point (K4B4G1646E), H616 DDR3 remap per two working boards (tools/rescope/ddr3_map.py))",
+      "where": "DDR_A14",
+      "fix": "route it 0.149 mm wide on F.Cu"
+    },
+    {
+      "severity": "error",
+      "message": "DDR_A15 is about 61 ohm on B.Cu at 0.1 mm; target 50.0 ohm +-10% (CA, Allwinner H616 hardware design guide v1.0 s2.4: 50 ohm SE / 100 ohm diff, 2W/4W spacing, <= 2 vias, <= 4000 mil; DDR3 x16 point-to-point (K4B4G1646E), H616 DDR3 remap per two working boards (tools/rescope/ddr3_map.py))",
+      "where": "DDR_A15",
+      "fix": "route it 0.149 mm wide on B.Cu"
+    },
+    {
+      "severity": "error",
+      "message": "DDR_A2 is about 61 ohm on B.Cu at 0.1 mm; target 50.0 ohm +-10% (CA, Allwinner H616 hardware design guide v1.0 s2.4: 50 ohm SE / 100 ohm diff, 2W/4W spacing, <= 2 vias, <= 4000 mil; DDR3 x16 point-to-point (K4B4G1646E), H616 DDR3 remap per two working boards (tools/rescope/ddr3_map.py))",
+      "where": "DDR_A2",
+      "fix": "route it 0.149 mm wide on B.Cu"
+    },
+    {
+      "severity": "error",
+      "message": "DDR_A3 is about 62 ohm on F.Cu at 0.0975 mm; target 50.0 ohm +-10% (CA, Allwinner H616 hardware design guide v1.0 s2.4: 50 ohm SE / 100 ohm diff, 2W/4W spacing, <= 2 vias, <= 4000 mil; DDR3 x16 point-to-point (K4B4G1646E), H616 DDR3 remap per two working boards (tools/rescope/ddr3_map.py))",
+      "where": "DDR_A3",
+      "fix": "route it 0.149 mm wide on F.Cu"
+    },
+    {
+      "severity": "error",
+      "message": "DDR_A4 is about 62 ohm on F.Cu at 0.0975 mm; target 50.0 ohm +-10% (CA, Allwinner H616 hardware design guide v1.0 s2.4: 50 ohm SE / 100 ohm diff, 2W/4W spacing, <= 2 vias, <= 4000 mil; DDR3 x16 point-to-point (K4B4G1646E), H616 DDR3 remap per two working boards (tools/rescope/ddr3_map.py))",
+      "where": "DDR_A4",
+      "fix": "route it 0.149 mm wide on F.Cu"
+    },
+    {
+      "severity": "error",
+      "message": "DDR_A5 is about 62 ohm on F.Cu at 0.0975 mm; target 50.0 ohm +-10% (CA, Allwinner H616 hardware design guide v1.0 s2.4: 50 ohm SE / 100 ohm diff, 2W/4W spacing, <= 2 vias, <= 4000 mil; DDR3 x16 point-to-point (K4B4G1646E), H616 DDR3 remap per two working boards (tools/rescope/ddr3_map.py))",
+      "where": "DDR_A5",
+      "fix": "route it 0.149 mm wide on F.Cu"
+    },
+    {
+      "severity": "error",
+      "message": "DDR_A6 is about 61 ohm on F.Cu at 0.1 mm; target 50.0 ohm +-10% (CA, Allwinner H616 hardware design guide v1.0 s2.4: 50 ohm SE / 100 ohm diff, 2W/4W spacing, <= 2 vias, <= 4000 mil; DDR3 x16 point-to-point (K4B4G1646E), H616 DDR3 remap per two working boards (tools/rescope/ddr3_map.py))",
+      "where": "DDR_A6",
+      "fix": "route it 0.149 mm wide on F.Cu"
+    },
+    {
+      "severity": "error",
+      "message": "DDR_A7 is about 62 ohm on F.Cu at 0.0975 mm; target 50.0 ohm +-10% (CA, Allwinner H616 hardware design guide v1.0 s2.4: 50 ohm SE / 100 ohm diff, 2W/4W spacing, <= 2 vias, <= 4000 mil; DDR3 x16 point-to-point (K4B4G1646E), H616 DDR3 remap per two working boards (tools/rescope/ddr3_map.py))",
+      "where": "DDR_A7",
+      "fix": "route it 0.149 mm wide on F.Cu"
+    },
+    {
+      "severity": "error",
+      "message": "DDR_A8 is about 62 ohm on F.Cu at 0.0975 mm; target 50.0 ohm +-10% (CA, Allwinner H616 hardware design guide v1.0 s2.4: 50 ohm SE / 100 ohm diff, 2W/4W spacing, <= 2 vias, <= 4000 mil; DDR3 x16 point-to-point (K4B4G1646E), H616 DDR3 remap per two working boards (tools/rescope/ddr3_map.py))",
+      "where": "DDR_A8",
+      "fix": "route it 0.149 mm wide on F.Cu"
+    },
+    {
+      "severity": "error",
+      "message": "DDR_A9 is about 61 ohm on F.Cu at 0.1 mm; target 50.0 ohm +-10% (CA, Allwinner H616 hardware design guide v1.0 s2.4: 50 ohm SE / 100 ohm diff, 2W/4W spacing, <= 2 vias, <= 4000 mil; DDR3 x16 point-to-point (K4B4G1646E), H616 DDR3 remap per two working boards (tools/rescope/ddr3_map.py))",
+      "where": "DDR_A9",
+      "fix": "route it 0.149 mm wide on F.Cu"
+    },
+    {
+      "severity": "error",
+      "message": "DDR_BA0 is about 61 ohm on B.Cu at 0.1 mm; target 50.0 ohm +-10% (CA, Allwinner H616 hardware design guide v1.0 s2.4: 50 ohm SE / 100 ohm diff, 2W/4W spacing, <= 2 vias, <= 4000 mil; DDR3 x16 point-to-point (K4B4G1646E), H616 DDR3 remap per two working boards (tools/rescope/ddr3_map.py))",
+      "where": "DDR_BA0",
+      "fix": "route it 0.149 mm wide on B.Cu"
+    },
+    {
+      "severity": "error",
+      "message": "DDR_BA1 is about 61 ohm on B.Cu at 0.1 mm; target 50.0 ohm +-10% (CA, Allwinner H616 hardware design guide v1.0 s2.4: 50 ohm SE / 100 ohm diff, 2W/4W spacing, <= 2 vias, <= 4000 mil; DDR3 x16 point-to-point (K4B4G1646E), H616 DDR3 remap per two working boards (tools/rescope/ddr3_map.py))",
+      "where": "DDR_BA1",
+      "fix": "route it 0.149 mm wide on B.Cu"
+    },
+    {
+      "severity": "error",
+      "message": "DDR_BA2 is about 62 ohm on B.Cu at 0.0975 mm; target 50.0 ohm +-10% (CA, Allwinner H616 hardware design guide v1.0 s2.4: 50 ohm SE / 100 ohm diff, 2W/4W spacing, <= 2 vias, <= 4000 mil; DDR3 x16 point-to-point (K4B4G1646E), H616 DDR3 remap per two working boards (tools/rescope/ddr3_map.py))",
+      "where": "DDR_BA2",
+      "fix": "route it 0.149 mm wide on B.Cu"
+    },
+    {
+      "severity": "error",
+      "message": "DDR_CAS_N is about 62 ohm on B.Cu at 0.0975 mm; target 50.0 ohm +-10% (CA, Allwinner H616 hardware design guide v1.0 s2.4: 50 ohm SE / 100 ohm diff, 2W/4W spacing, <= 2 vias, <= 4000 mil; DDR3 x16 point-to-point (K4B4G1646E), H616 DDR3 remap per two working boards (tools/rescope/ddr3_map.py))",
+      "where": "DDR_CAS_N",
+      "fix": "route it 0.149 mm wide on B.Cu"
+    },
+    {
+      "severity": "error",
+      "message": "DDR_CKE is about 61 ohm on B.Cu at 0.1 mm; target 50.0 ohm +-10% (CKE, Allwinner H616 hardware design guide v1.0 s2.4: 50 ohm SE / 100 ohm diff, 2W/4W spacing, <= 2 vias, <= 4000 mil; DDR3 x16 point-to-point (K4B4G1646E), H616 DDR3 remap per two working boards (tools/rescope/ddr3_map.py))",
+      "where": "DDR_CKE",
+      "fix": "route it 0.149 mm wide on B.Cu"
+    },
+    {
+      "severity": "error",
+      "message": "DDR_CS_N is about 61 ohm on B.Cu at 0.1 mm; target 50.0 ohm +-10% (CS, Allwinner H616 hardware design guide v1.0 s2.4: 50 ohm SE / 100 ohm diff, 2W/4W spacing, <= 2 vias, <= 4000 mil; DDR3 x16 point-to-point (K4B4G1646E), H616 DDR3 remap per two working boards (tools/rescope/ddr3_map.py))",
+      "where": "DDR_CS_N",
+      "fix": "route it 0.149 mm wide on B.Cu"
+    },
+    {
+      "severity": "error",
+      "message": "DDR_DM0 is about 62 ohm on B.Cu at 0.0975 mm; target 50.0 ohm +-10% (DM, Allwinner H616 hardware design guide v1.0 s2.4: 50 ohm SE / 100 ohm diff, 2W/4W spacing, <= 2 vias, <= 4000 mil; DDR3 x16 point-to-point (K4B4G1646E), H616 DDR3 remap per two working boards (tools/rescope/ddr3_map.py))",
+      "where": "DDR_DM0",
+      "fix": "route it 0.149 mm wide on B.Cu"
+    },
+    {
+      "severity": "error",
+      "message": "DDR_DM1 is about 61 ohm on B.Cu at 0.1 mm; target 50.0 ohm +-10% (DM, Allwinner H616 hardware design guide v1.0 s2.4: 50 ohm SE / 100 ohm diff, 2W/4W spacing, <= 2 vias, <= 4000 mil; DDR3 x16 point-to-point (K4B4G1646E), H616 DDR3 remap per two working boards (tools/rescope/ddr3_map.py))",
+      "where": "DDR_DM1",
+      "fix": "route it 0.149 mm wide on B.Cu"
+    },
+    {
+      "severity": "error",
+      "message": "DDR_DQ0 is about 61 ohm on B.Cu at 0.1 mm; target 50.0 ohm +-10% (DQ, Allwinner H616 hardware design guide v1.0 s2.4: 50 ohm SE / 100 ohm diff, 2W/4W spacing, <= 2 vias, <= 4000 mil; DDR3 x16 point-to-point (K4B4G1646E), H616 DDR3 remap per two working boards (tools/rescope/ddr3_map.py))",
+      "where": "DDR_DQ0",
+      "fix": "route it 0.149 mm wide on B.Cu"
+    },
+    {
+      "severity": "error",
+      "message": "DDR_DQ1 is about 61 ohm on B.Cu at 0.1 mm; target 50.0 ohm +-10% (DQ, Allwinner H616 hardware design guide v1.0 s2.4: 50 ohm SE / 100 ohm diff, 2W/4W spacing, <= 2 vias, <= 4000 mil; DDR3 x16 point-to-point (K4B4G1646E), H616 DDR3 remap per two working boards (tools/rescope/ddr3_map.py))",
+      "where": "DDR_DQ1",
+      "fix": "route it 0.149 mm wide on B.Cu"
+    },
+    {
+      "severity": "error",
+      "message": "DDR_DQ10 is about 61 ohm on F.Cu at 0.1 mm; target 50.0 ohm +-10% (DQ, Allwinner H616 hardware design guide v1.0 s2.4: 50 ohm SE / 100 ohm diff, 2W/4W spacing, <= 2 vias, <= 4000 mil; DDR3 x16 point-to-point (K4B4G1646E), H616 DDR3 remap per two working boards (tools/rescope/ddr3_map.py))",
+      "where": "DDR_DQ10",
+      "fix": "route it 0.149 mm wide on F.Cu"
+    },
+    {
+      "severity": "error",
+      "message": "DDR_DQ11 is about 62 ohm on F.Cu at 0.0975 mm; target 50.0 ohm +-10% (DQ, Allwinner H616 hardware design guide v1.0 s2.4: 50 ohm SE / 100 ohm diff, 2W/4W spacing, <= 2 vias, <= 4000 mil; DDR3 x16 point-to-point (K4B4G1646E), H616 DDR3 remap per two working boards (tools/rescope/ddr3_map.py))",
+      "where": "DDR_DQ11",
+      "fix": "route it 0.149 mm wide on F.Cu"
+    },
+    {
+      "severity": "error",
+      "message": "DDR_DQ12 is about 61 ohm on F.Cu at 0.1 mm; target 50.0 ohm +-10% (DQ, Allwinner H616 hardware design guide v1.0 s2.4: 50 ohm SE / 100 ohm diff, 2W/4W spacing, <= 2 vias, <= 4000 mil; DDR3 x16 point-to-point (K4B4G1646E), H616 DDR3 remap per two working boards (tools/rescope/ddr3_map.py))",
+      "where": "DDR_DQ12",
+      "fix": "route it 0.149 mm wide on F.Cu"
+    },
+    {
+      "severity": "error",
+      "message": "DDR_DQ13 is about 62 ohm on F.Cu at 0.0975 mm; target 50.0 ohm +-10% (DQ, Allwinner H616 hardware design guide v1.0 s2.4: 50 ohm SE / 100 ohm diff, 2W/4W spacing, <= 2 vias, <= 4000 mil; DDR3 x16 point-to-point (K4B4G1646E), H616 DDR3 remap per two working boards (tools/rescope/ddr3_map.py))",
+      "where": "DDR_DQ13",
+      "fix": "route it 0.149 mm wide on F.Cu"
+    },
+    {
+      "severity": "error",
+      "message": "DDR_DQ14 is about 61 ohm on F.Cu at 0.1 mm; target 50.0 ohm +-10% (DQ, Allwinner H616 hardware design guide v1.0 s2.4: 50 ohm SE / 100 ohm diff, 2W/4W spacing, <= 2 vias, <= 4000 mil; DDR3 x16 point-to-point (K4B4G1646E), H616 DDR3 remap per two working boards (tools/rescope/ddr3_map.py))",
+      "where": "DDR_DQ14",
+      "fix": "route it 0.149 mm wide on F.Cu"
+    },
+    {
+      "severity": "error",
+      "message": "DDR_DQ15 is about 62 ohm on F.Cu at 0.0975 mm; target 50.0 ohm +-10% (DQ, Allwinner H616 hardware design guide v1.0 s2.4: 50 ohm SE / 100 ohm diff, 2W/4W spacing, <= 2 vias, <= 4000 mil; DDR3 x16 point-to-point (K4B4G1646E), H616 DDR3 remap per two working boards (tools/rescope/ddr3_map.py))",
+      "where": "DDR_DQ15",
+      "fix": "route it 0.149 mm wide on F.Cu"
+    },
+    {
+      "severity": "error",
+      "message": "DDR_DQ2 is about 62 ohm on B.Cu at 0.0975 mm; target 50.0 ohm +-10% (DQ, Allwinner H616 hardware design guide v1.0 s2.4: 50 ohm SE / 100 ohm diff, 2W/4W spacing, <= 2 vias, <= 4000 mil; DDR3 x16 point-to-point (K4B4G1646E), H616 DDR3 remap per two working boards (tools/rescope/ddr3_map.py))",
+      "where": "DDR_DQ2",
+      "fix": "route it 0.149 mm wide on B.Cu"
+    },
+    {
+      "severity": "error",
+      "message": "DDR_DQ3 is about 61 ohm on B.Cu at 0.1 mm; target 50.0 ohm +-10% (DQ, Allwinner H616 hardware design guide v1.0 s2.4: 50 ohm SE / 100 ohm diff, 2W/4W spacing, <= 2 vias, <= 4000 mil; DDR3 x16 point-to-point (K4B4G1646E), H616 DDR3 remap per two working boards (tools/rescope/ddr3_map.py))",
+      "where": "DDR_DQ3",
+      "fix": "route it 0.149 mm wide on B.Cu"
+    },
+    {
+      "severity": "error",
+      "message": "DDR_DQ4 is about 61 ohm on B.Cu at 0.1 mm; target 50.0 ohm +-10% (DQ, Allwinner H616 hardware design guide v1.0 s2.4: 50 ohm SE / 100 ohm diff, 2W/4W spacing, <= 2 vias, <= 4000 mil; DDR3 x16 point-to-point (K4B4G1646E), H616 DDR3 remap per two working boards (tools/rescope/ddr3_map.py))",
+      "where": "DDR_DQ4",
+      "fix": "route it 0.149 mm wide on B.Cu"
+    },
+    {
+      "severity": "error",
+      "message": "DDR_DQ5 is about 61 ohm on B.Cu at 0.1 mm; target 50.0 ohm +-10% (DQ, Allwinner H616 hardware design guide v1.0 s2.4: 50 ohm SE / 100 ohm diff, 2W/4W spacing, <= 2 vias, <= 4000 mil; DDR3 x16 point-to-point (K4B4G1646E), H616 DDR3 remap per two working boards (tools/rescope/ddr3_map.py))",
+      "where": "DDR_DQ5",
+      "fix": "route it 0.149 mm wide on B.Cu"
+    },
+    {
+      "severity": "error",
+      "message": "DDR_DQ6 is about 62 ohm on B.Cu at 0.0975 mm; target 50.0 ohm +-10% (DQ, Allwinner H616 hardware design guide v1.0 s2.4: 50 ohm SE / 100 ohm diff, 2W/4W spacing, <= 2 vias, <= 4000 mil; DDR3 x16 point-to-point (K4B4G1646E), H616 DDR3 remap per two working boards (tools/rescope/ddr3_map.py))",
+      "where": "DDR_DQ6",
+      "fix": "route it 0.149 mm wide on B.Cu"
+    },
+    {
+      "severity": "error",
+      "message": "DDR_DQ7 is about 61 ohm on B.Cu at 0.1 mm; target 50.0 ohm +-10% (DQ, Allwinner H616 hardware design guide v1.0 s2.4: 50 ohm SE / 100 ohm diff, 2W/4W spacing, <= 2 vias, <= 4000 mil; DDR3 x16 point-to-point (K4B4G1646E), H616 DDR3 remap per two working boards (tools/rescope/ddr3_map.py))",
+      "where": "DDR_DQ7",
+      "fix": "route it 0.149 mm wide on B.Cu"
+    },
+    {
+      "severity": "error",
+      "message": "DDR_DQ8 is about 61 ohm on F.Cu at 0.1 mm; target 50.0 ohm +-10% (DQ, Allwinner H616 hardware design guide v1.0 s2.4: 50 ohm SE / 100 ohm diff, 2W/4W spacing, <= 2 vias, <= 4000 mil; DDR3 x16 point-to-point (K4B4G1646E), H616 DDR3 remap per two working boards (tools/rescope/ddr3_map.py))",
+      "where": "DDR_DQ8",
+      "fix": "route it 0.149 mm wide on F.Cu"
+    },
+    {
+      "severity": "error",
+      "message": "DDR_DQ9 is about 61 ohm on F.Cu at 0.1 mm; target 50.0 ohm +-10% (DQ, Allwinner H616 hardware design guide v1.0 s2.4: 50 ohm SE / 100 ohm diff, 2W/4W spacing, <= 2 vias, <= 4000 mil; DDR3 x16 point-to-point (K4B4G1646E), H616 DDR3 remap per two working boards (tools/rescope/ddr3_map.py))",
+      "where": "DDR_DQ9",
+      "fix": "route it 0.149 mm wide on F.Cu"
+    },
+    {
+      "severity": "error",
+      "message": "DDR_DQS0_P/DDR_DQS0_N is about 118 ohm differential on In2.Cu (width 0.09 mm, gap 0.202 mm); target 100.0-100.0 ohm +-10% (Allwinner H616 hardware design guide v1.0 s2.4: 50 ohm SE / 100 ohm diff, 2W/4W spacing, <= 2 vias, <= 4000 mil; DDR3 x16 point-to-point (K4B4G1646E), H616 DDR3 remap per two working boards (tools/rescope/ddr3_map.py))",
+      "where": "DDR_DQS0_P",
+      "fix": "widen the tracks or close the gap on In2.Cu (compute it on this stackup)"
+    },
+    {
+      "severity": "error",
+      "message": "DDR_DQS1_P/DDR_DQS1_N is about 119 ohm differential on B.Cu (width 0.1 mm, gap 0.306 mm); target 100.0-100.0 ohm +-10% (Allwinner H616 hardware design guide v1.0 s2.4: 50 ohm SE / 100 ohm diff, 2W/4W spacing, <= 2 vias, <= 4000 mil; DDR3 x16 point-to-point (K4B4G1646E), H616 DDR3 remap per two working boards (tools/rescope/ddr3_map.py))",
+      "where": "DDR_DQS1_P",
+      "fix": "widen the tracks or close the gap on B.Cu (compute it on this stackup)"
+    },
+    {
+      "severity": "error",
+      "message": "DDR_RAS_N is about 62 ohm on B.Cu at 0.0975 mm; target 50.0 ohm +-10% (CA, Allwinner H616 hardware design guide v1.0 s2.4: 50 ohm SE / 100 ohm diff, 2W/4W spacing, <= 2 vias, <= 4000 mil; DDR3 x16 point-to-point (K4B4G1646E), H616 DDR3 remap per two working boards (tools/rescope/ddr3_map.py))",
+      "where": "DDR_RAS_N",
+      "fix": "route it 0.149 mm wide on B.Cu"
+    },
+    {
+      "severity": "error",
+      "message": "DDR_WE_N is about 61 ohm on B.Cu at 0.1 mm; target 50.0 ohm +-10% (CA, Allwinner H616 hardware design guide v1.0 s2.4: 50 ohm SE / 100 ohm diff, 2W/4W spacing, <= 2 vias, <= 4000 mil; DDR3 x16 point-to-point (K4B4G1646E), H616 DDR3 remap per two working boards (tools/rescope/ddr3_map.py))",
+      "where": "DDR_WE_N",
+      "fix": "route it 0.149 mm wide on B.Cu"
+    },
+    {
+      "severity": "error",
+      "message": "DDR_A12: 19.0 mm of track closer than 3w (own group) / 5w (others) centre to centre; Micron TN-41-13 rev B; Allwinner H616 HW design guide v1.0 allows 2w for at most 12.7 mm near the ends",
+      "where": "DDR_A12",
+      "fix": "spread the lane outside the ball fields (3w within the byte or CA group, 5w to other nets)"
+    },
+    {
+      "severity": "error",
+      "message": "DDR_A11: 16.1 mm of track closer than 3w (own group) / 5w (others) centre to centre; Micron TN-41-13 rev B; Allwinner H616 HW design guide v1.0 allows 2w for at most 12.7 mm near the ends",
+      "where": "DDR_A11",
+      "fix": "spread the lane outside the ball fields (3w within the byte or CA group, 5w to other nets)"
+    },
+    {
+      "severity": "error",
+      "message": "DDR_A14: 16.0 mm of track closer than 3w (own group) / 5w (others) centre to centre; Micron TN-41-13 rev B; Allwinner H616 HW design guide v1.0 allows 2w for at most 12.7 mm near the ends",
+      "where": "DDR_A14",
+      "fix": "spread the lane outside the ball fields (3w within the byte or CA group, 5w to other nets)"
+    },
+    {
+      "severity": "error",
+      "message": "DDR_A5: 15.6 mm of track closer than 3w (own group) / 5w (others) centre to centre; Micron TN-41-13 rev B; Allwinner H616 HW design guide v1.0 allows 2w for at most 12.7 mm near the ends",
+      "where": "DDR_A5",
+      "fix": "spread the lane outside the ball fields (3w within the byte or CA group, 5w to other nets)"
+    },
+    {
+      "severity": "error",
+      "message": "DDR_A10: 15.3 mm of track closer than 3w (own group) / 5w (others) centre to centre; Micron TN-41-13 rev B; Allwinner H616 HW design guide v1.0 allows 2w for at most 12.7 mm near the ends",
+      "where": "DDR_A10",
+      "fix": "spread the lane outside the ball fields (3w within the byte or CA group, 5w to other nets)"
+    }
+  ],
+  "metrics": {
+    "ddr_rules": "DDR3/DDR3L point-to-point (Micron TN-41-13 budget, Allwinner H616 guide geometry): Micron TN-41-13 rev B; Allwinner H616 HW design guide v1.0",
+    "ddr_nets": 51,
+    "ps_per_mm": {
+      "F.Cu": 5.759,
+      "In1.Cu": 5.731,
+      "In2.Cu": 7.097,
+      "In3.Cu": 7.079,
+      "In4.Cu": 5.843,
+      "B.Cu": 5.759
+    },
+    "ddr_plane_misses": 24,
+    "ddr_spacing_over_relax": 5,
+    "ddr_spacing_below_2w": 0,
+    "ddr_fill": {
+      "profile": {
+        "planes": {
+          "In1.Cu": "GND",
+          "In3.Cu": "GND",
+          "In4.Cu": "+1V35_VCC_DRAM"
+        },
+        "max_gap_mm": 0.8,
+        "extra_nets": [
+          "DDR_VREF",
+          "DDR_ZQ"
+        ]
+      },
+      "rows": [
+        {
+          "net": "DDR_A15",
+          "layer": "B.Cu",
+          "references": [
+            "In4.Cu"
+          ],
+          "length_mm": 18.743143,
+          "covered_mm_by_plane": {
+            "In4.Cu": 18.192142
+          },
+          "gap_mm": 0.551001,
+          "longest_mm": 0.275501,
+          "endpoints_mm": [
+            [
+              152.78957,
+              101.315938
+            ],
+            [
+              152.594761,
+              101.121129
+            ]
+          ]
+        },
+        {
+          "net": "DDR_A2",
+          "layer": "B.Cu",
+          "references": [
+            "In4.Cu"
+          ],
+          "length_mm": 18.346618,
+          "covered_mm_by_plane": {
+            "In4.Cu": 17.795618
+          },
+          "gap_mm": 0.551,
+          "longest_mm": 0.2755,
+          "endpoints_mm": [
+            [
+              145.762679,
+              100.14241
+            ],
+            [
+              145.762679,
+              100.41791
+            ]
+          ]
+        },
+        {
+          "net": "DDR_BA0",
+          "layer": "B.Cu",
+          "references": [
+            "In4.Cu"
+          ],
+          "length_mm": 18.063365,
+          "covered_mm_by_plane": {
+            "In4.Cu": 17.512363
+          },
+          "gap_mm": 0.551002,
+          "longest_mm": 0.275502,
+          "endpoints_mm": [
+            [
+              157.40462,
+              102.086101
+            ],
+            [
+              157.599429,
+              102.28091
+            ]
+          ]
+        },
+        {
+          "net": "DDR_BA1",
+          "layer": "B.Cu",
+          "references": [
+            "In4.Cu"
+          ],
+          "length_mm": 15.155977,
+          "covered_mm_by_plane": {
+            "In4.Cu": 14.37148
+          },
+          "gap_mm": 0.784498,
+          "longest_mm": 0.2982,
+          "endpoints_mm": [
+            [
+              153.909429,
+              101.316438
+            ],
+            [
+              153.638934,
+              101.249553
+            ]
+          ]
+        },
+        {
+          "net": "DDR_BA2",
+          "layer": "B.Cu",
+          "references": [
+            "In4.Cu"
+          ],
+          "length_mm": 12.533981,
+          "covered_mm_by_plane": {
+            "In4.Cu": 11.982981
+          },
+          "gap_mm": 0.551,
+          "longest_mm": 0.2755,
+          "endpoints_mm": [
+            [
+              147.319429,
+              99.11791
+            ],
+            [
+              147.514237,
+              98.923102
+            ]
+          ]
+        },
+        {
+          "net": "DDR_CAS_N",
+          "layer": "B.Cu",
+          "references": [
+            "In4.Cu"
+          ],
+          "length_mm": 14.395194,
+          "covered_mm_by_plane": {
+            "In4.Cu": 13.844194
+          },
+          "gap_mm": 0.551,
+          "longest_mm": 0.2755,
+          "endpoints_mm": [
+            [
+              156.154237,
+              104.005718
+            ],
+            [
+              155.959429,
+              103.81091
+            ]
+          ]
+        },
+        {
+          "net": "DDR_CKE",
+          "layer": "B.Cu",
+          "references": [
+            "In4.Cu"
+          ],
+          "length_mm": 10.305844,
+          "covered_mm_by_plane": {
+            "In4.Cu": 9.734844
+          },
+          "gap_mm": 0.571,
+          "longest_mm": 0.2955,
+          "endpoints_mm": [
+            [
+              150.673929,
+              104.39095
+            ],
+            [
+              150.969429,
+              104.39091
+            ]
+          ]
+        },
+        {
+          "net": "DDR_CK_N",
+          "layer": "B.Cu",
+          "references": [
+            "In4.Cu"
+          ],
+          "length_mm": 2.950937,
+          "covered_mm_by_plane": {
+            "In4.Cu": 2.380036
+          },
+          "gap_mm": 0.570901,
+          "longest_mm": 0.295401,
+          "endpoints_mm": [
+            [
+              149.223186,
+              102.544607
+            ],
+            [
+              148.947686,
+              102.592653
+            ]
+          ]
+        },
+        {
+          "net": "DDR_CK_P",
+          "layer": "B.Cu",
+          "references": [
+            "In4.Cu"
+          ],
+          "length_mm": 3.392035,
+          "covered_mm_by_plane": {
+            "In4.Cu": 2.839219
+          },
+          "gap_mm": 0.552815,
+          "longest_mm": 0.277315,
+          "endpoints_mm": [
+            [
+              153.884974,
+              104.615365
+            ],
+            [
+              153.916653,
+              104.890865
+            ]
+          ]
+        },
+        {
+          "net": "DDR_CS_N",
+          "layer": "B.Cu",
+          "references": [
+            "In4.Cu"
+          ],
+          "length_mm": 18.88058,
+          "covered_mm_by_plane": {
+            "In4.Cu": 18.32958
+          },
+          "gap_mm": 0.551,
+          "longest_mm": 0.2755,
+          "endpoints_mm": [
+            [
+              145.629429,
+              97.47091
+            ],
+            [
+              145.824237,
+              97.276102
+            ]
+          ]
+        },
+        {
+          "net": "DDR_DM0",
+          "layer": "B.Cu",
+          "references": [
+            "In4.Cu"
+          ],
+          "length_mm": 8.278919,
+          "covered_mm_by_plane": {
+            "In4.Cu": 7.726027
+          },
+          "gap_mm": 0.552892,
+          "longest_mm": 0.277392,
+          "endpoints_mm": [
+            [
+              146.329429,
+              109.22091
+            ],
+            [
+              146.464747,
+              108.978762
+            ]
+          ]
+        },
+        {
+          "net": "DDR_DM1",
+          "layer": "B.Cu",
+          "references": [
+            "In4.Cu"
+          ],
+          "length_mm": 9.213327,
+          "covered_mm_by_plane": {
+            "In4.Cu": 8.639629
+          },
+          "gap_mm": 0.573698,
+          "longest_mm": 0.298198,
+          "endpoints_mm": [
+            [
+              155.71677,
+              108.84416
+            ],
+            [
+              155.849429,
+              108.60091
+            ]
+          ]
+        },
+        {
+          "net": "DDR_DQ0",
+          "layer": "B.Cu",
+          "references": [
+            "In4.Cu"
+          ],
+          "length_mm": 9.814817,
+          "covered_mm_by_plane": {
+            "In4.Cu": 9.240941
+          },
+          "gap_mm": 0.573877,
+          "longest_mm": 0.298199,
+          "endpoints_mm": [
+            [
+              149.759429,
+              109.56091
+            ],
+            [
+              150.022582,
+              109.645517
+            ]
+          ]
+        },
+        {
+          "net": "DDR_DQ1",
+          "layer": "B.Cu",
+          "references": [
+            "In4.Cu"
+          ],
+          "length_mm": 11.73686,
+          "covered_mm_by_plane": {
+            "In4.Cu": 11.161518
+          },
+          "gap_mm": 0.575342,
+          "longest_mm": 0.2982,
+          "endpoints_mm": [
+            [
+              152.789429,
+              106.26091
+            ],
+            [
+              152.727062,
+              105.988543
+            ]
+          ]
+        },
+        {
+          "net": "DDR_DQ2",
+          "layer": "B.Cu",
+          "references": [
+            "In4.Cu"
+          ],
+          "length_mm": 11.698744,
+          "covered_mm_by_plane": {
+            "In4.Cu": 11.147744
+          },
+          "gap_mm": 0.551,
+          "longest_mm": 0.2755,
+          "endpoints_mm": [
+            [
+              156.644621,
+              107.235718
+            ],
+            [
+              156.839429,
+              107.04091
+            ]
+          ]
+        },
+        {
+          "net": "DDR_DQ3",
+          "layer": "B.Cu",
+          "references": [
+            "In4.Cu"
+          ],
+          "length_mm": 9.874133,
+          "covered_mm_by_plane": {
+            "In4.Cu": 9.295063
+          },
+          "gap_mm": 0.57907,
+          "longest_mm": 0.29527,
+          "endpoints_mm": [
+            [
+              146.339429,
+              107.24091
+            ],
+            [
+              146.567987,
+              107.079852
+            ]
+          ]
+        },
+        {
+          "net": "DDR_DQ4",
+          "layer": "B.Cu",
+          "references": [
+            "In4.Cu"
+          ],
+          "length_mm": 14.59158,
+          "covered_mm_by_plane": {
+            "In4.Cu": 14.018073
+          },
+          "gap_mm": 0.573507,
+          "longest_mm": 0.2755,
+          "endpoints_mm": [
+            [
+              145.647275,
+              108.538756
+            ],
+            [
+              145.842076,
+              108.343941
+            ]
+          ]
+        },
+        {
+          "net": "DDR_DQ5",
+          "layer": "B.Cu",
+          "references": [
+            "In4.Cu"
+          ],
+          "length_mm": 10.823773,
+          "covered_mm_by_plane": {
+            "In4.Cu": 10.272771
+          },
+          "gap_mm": 0.551002,
+          "longest_mm": 0.275502,
+          "endpoints_mm": [
+            [
+              145.662034,
+              107.918542
+            ],
+            [
+              145.467225,
+              107.723733
+            ]
+          ]
+        },
+        {
+          "net": "DDR_DQ6",
+          "layer": "B.Cu",
+          "references": [
+            "In4.Cu"
+          ],
+          "length_mm": 13.246261,
+          "covered_mm_by_plane": {
+            "In4.Cu": 12.695261
+          },
+          "gap_mm": 0.551,
+          "longest_mm": 0.2755,
+          "endpoints_mm": [
+            [
+              156.81042,
+              106.269989
+            ],
+            [
+              156.615612,
+              106.464797
+            ]
+          ]
+        },
+        {
+          "net": "DDR_DQ7",
+          "layer": "B.Cu",
+          "references": [
+            "In4.Cu"
+          ],
+          "length_mm": 12.660139,
+          "covered_mm_by_plane": {
+            "In4.Cu": 12.109136
+          },
+          "gap_mm": 0.551003,
+          "longest_mm": 0.275502,
+          "endpoints_mm": [
+            [
+              152.59462,
+              105.276101
+            ],
+            [
+              152.789429,
+              105.47091
+            ]
+          ]
+        },
+        {
+          "net": "DDR_DQS1_N",
+          "layer": "B.Cu",
+          "references": [
+            "In4.Cu"
+          ],
+          "length_mm": 11.702545,
+          "covered_mm_by_plane": {
+            "In4.Cu": 11.12823
+          },
+          "gap_mm": 0.574315,
+          "longest_mm": 0.2982,
+          "endpoints_mm": [
+            [
+              153.919429,
+              109.73591
+            ],
+            [
+              153.674455,
+              109.607411
+            ]
+          ]
+        },
+        {
+          "net": "DDR_DQS1_P",
+          "layer": "B.Cu",
+          "references": [
+            "In4.Cu"
+          ],
+          "length_mm": 10.453465,
+          "covered_mm_by_plane": {
+            "In4.Cu": 9.866266
+          },
+          "gap_mm": 0.587199,
+          "longest_mm": 0.298198,
+          "endpoints_mm": [
+            [
+              153.919429,
+              109.18591
+            ],
+            [
+              153.674457,
+              109.314409
+            ]
+          ]
+        },
+        {
+          "net": "DDR_RAS_N",
+          "layer": "B.Cu",
+          "references": [
+            "In4.Cu"
+          ],
+          "length_mm": 11.580657,
+          "covered_mm_by_plane": {
+            "In4.Cu": 11.029655
+          },
+          "gap_mm": 0.551002,
+          "longest_mm": 0.275502,
+          "endpoints_mm": [
+            [
+              155.82462,
+              104.376101
+            ],
+            [
+              156.019429,
+              104.57091
+            ]
+          ]
+        },
+        {
+          "net": "DDR_RST_N",
+          "layer": "B.Cu",
+          "references": [
+            "In4.Cu"
+          ],
+          "length_mm": 11.39544,
+          "covered_mm_by_plane": {
+            "In4.Cu": 10.84444
+          },
+          "gap_mm": 0.551,
+          "longest_mm": 0.2755,
+          "endpoints_mm": [
+            [
+              147.915296,
+              97.291245
+            ],
+            [
+              148.110104,
+              97.096437
+            ]
+          ]
+        },
+        {
+          "net": "DDR_VREF",
+          "layer": "B.Cu",
+          "references": [
+            "In4.Cu"
+          ],
+          "length_mm": 6.606525,
+          "covered_mm_by_plane": {
+            "In4.Cu": 5.775317
+          },
+          "gap_mm": 0.831208,
+          "longest_mm": 0.551,
+          "endpoints_mm": [
+            [
+              158.399121,
+              105.705718
+            ],
+            [
+              158.788737,
+              105.316102
+            ]
+          ]
+        },
+        {
+          "net": "DDR_WE_N",
+          "layer": "B.Cu",
+          "references": [
+            "In4.Cu"
+          ],
+          "length_mm": 12.429268,
+          "covered_mm_by_plane": {
+            "In4.Cu": 11.878268
+          },
+          "gap_mm": 0.551,
+          "longest_mm": 0.2755,
+          "endpoints_mm": [
+            [
+              156.135545,
+              103.060041
+            ],
+            [
+              156.330353,
+              102.865233
+            ]
+          ]
+        },
+        {
+          "net": "DDR_ZQ",
+          "layer": "B.Cu",
+          "references": [
+            "In4.Cu"
+          ],
+          "length_mm": 1.480984,
+          "covered_mm_by_plane": {
+            "In4.Cu": 1.205484
+          },
+          "gap_mm": 0.2755,
+          "longest_mm": 0.2755,
+          "endpoints_mm": [
+            [
+              153.759429,
+              103.44091
+            ],
+            [
+              154.034929,
+              103.44091
+            ]
+          ]
+        },
+        {
+          "net": "DDR_A0",
+          "layer": "F.Cu",
+          "references": [
+            "In1.Cu"
+          ],
+          "length_mm": 0.947214,
+          "covered_mm_by_plane": {
+            "In1.Cu": 0.392722
+          },
+          "gap_mm": 0.554492,
+          "longest_mm": 0.278297,
+          "endpoints_mm": [
+            [
+              156.567362,
+              100.926978
+            ],
+            [
+              156.79,
+              100.76
+            ]
+          ]
+        },
+        {
+          "net": "DDR_A1",
+          "layer": "F.Cu",
+          "references": [
+            "In1.Cu"
+          ],
+          "length_mm": 21.73639,
+          "covered_mm_by_plane": {
+            "In1.Cu": 21.73639
+          },
+          "gap_mm": 0.0,
+          "longest_mm": 0.0,
+          "endpoints_mm": []
+        },
+        {
+          "net": "DDR_A10",
+          "layer": "F.Cu",
+          "references": [
+            "In1.Cu"
+          ],
+          "length_mm": 22.54671,
+          "covered_mm_by_plane": {
+            "In1.Cu": 22.54671
+          },
+          "gap_mm": 0.0,
+          "longest_mm": 0.0,
+          "endpoints_mm": []
+        },
+        {
+          "net": "DDR_A11",
+          "layer": "F.Cu",
+          "references": [
+            "In1.Cu"
+          ],
+          "length_mm": 22.901304,
+          "covered_mm_by_plane": {
+            "In1.Cu": 22.901304
+          },
+          "gap_mm": 0.0,
+          "longest_mm": 0.0,
+          "endpoints_mm": []
+        },
+        {
+          "net": "DDR_A12",
+          "layer": "F.Cu",
+          "references": [
+            "In1.Cu"
+          ],
+          "length_mm": 23.314396,
+          "covered_mm_by_plane": {
+            "In1.Cu": 23.314396
+          },
+          "gap_mm": 0.0,
+          "longest_mm": 0.0,
+          "endpoints_mm": []
+        },
+        {
+          "net": "DDR_A13",
+          "layer": "F.Cu",
+          "references": [
+            "In1.Cu"
+          ],
+          "length_mm": 21.519946,
+          "covered_mm_by_plane": {
+            "In1.Cu": 21.519946
+          },
+          "gap_mm": 0.0,
+          "longest_mm": 0.0,
+          "endpoints_mm": []
+        },
+        {
+          "net": "DDR_A14",
+          "layer": "F.Cu",
+          "references": [
+            "In1.Cu"
+          ],
+          "length_mm": 20.556805,
+          "covered_mm_by_plane": {
+            "In1.Cu": 20.556805
+          },
+          "gap_mm": 0.0,
+          "longest_mm": 0.0,
+          "endpoints_mm": []
+        },
+        {
+          "net": "DDR_A15",
+          "layer": "F.Cu",
+          "references": [
+            "In1.Cu"
+          ],
+          "length_mm": 1.168479,
+          "covered_mm_by_plane": {
+            "In1.Cu": 0.614248
+          },
+          "gap_mm": 0.554231,
+          "longest_mm": 0.278731,
+          "endpoints_mm": [
+            [
+              152.78957,
+              101.315938
+            ],
+            [
+              152.954458,
+              101.540666
+            ]
+          ]
+        },
+        {
+          "net": "DDR_A2",
+          "layer": "F.Cu",
+          "references": [
+            "In1.Cu"
+          ],
+          "length_mm": 2.672105,
+          "covered_mm_by_plane": {
+            "In1.Cu": 2.095532
+          },
+          "gap_mm": 0.576572,
+          "longest_mm": 0.298199,
+          "endpoints_mm": [
+            [
+              145.762679,
+              100.41791
+            ],
+            [
+              146.00879,
+              100.29216
+            ]
+          ]
+        },
+        {
+          "net": "DDR_A3",
+          "layer": "F.Cu",
+          "references": [
+            "In1.Cu"
+          ],
+          "length_mm": 24.628953,
+          "covered_mm_by_plane": {
+            "In1.Cu": 23.776742
+          },
+          "gap_mm": 0.852211,
+          "longest_mm": 0.36459,
+          "endpoints_mm": [
+            [
+              151.790195,
+              94.68841
+            ],
+            [
+              151.425604,
+              94.68841
+            ]
+          ]
+        },
+        {
+          "net": "DDR_A4",
+          "layer": "F.Cu",
+          "references": [
+            "In1.Cu"
+          ],
+          "length_mm": 20.945126,
+          "covered_mm_by_plane": {
+            "In1.Cu": 20.915145
+          },
+          "gap_mm": 0.02998,
+          "longest_mm": 0.02998,
+          "endpoints_mm": [
+            [
+              150.756065,
+              99.228583
+            ],
+            [
+              150.736594,
+              99.207384
+            ]
+          ]
+        },
+        {
+          "net": "DDR_A5",
+          "layer": "F.Cu",
+          "references": [
+            "In1.Cu"
+          ],
+          "length_mm": 24.577885,
+          "covered_mm_by_plane": {
+            "In1.Cu": 24.577885
+          },
+          "gap_mm": 0.0,
+          "longest_mm": 0.0,
+          "endpoints_mm": []
+        },
+        {
+          "net": "DDR_A6",
+          "layer": "F.Cu",
+          "references": [
+            "In1.Cu"
+          ],
+          "length_mm": 20.803724,
+          "covered_mm_by_plane": {
+            "In1.Cu": 20.500965
+          },
+          "gap_mm": 0.302759,
+          "longest_mm": 0.302759,
+          "endpoints_mm": [
+            [
+              150.321432,
+              100.778907
+            ],
+            [
+              150.535515,
+              100.564824
+            ]
+          ]
+        },
+        {
+          "net": "DDR_A7",
+          "layer": "F.Cu",
+          "references": [
+            "In1.Cu"
+          ],
+          "length_mm": 20.871853,
+          "covered_mm_by_plane": {
+            "In1.Cu": 20.871853
+          },
+          "gap_mm": 0.0,
+          "longest_mm": 0.0,
+          "endpoints_mm": []
+        },
+        {
+          "net": "DDR_A8",
+          "layer": "F.Cu",
+          "references": [
+            "In1.Cu"
+          ],
+          "length_mm": 20.527287,
+          "covered_mm_by_plane": {
+            "In1.Cu": 20.527287
+          },
+          "gap_mm": 0.0,
+          "longest_mm": 0.0,
+          "endpoints_mm": []
+        },
+        {
+          "net": "DDR_A9",
+          "layer": "F.Cu",
+          "references": [
+            "In1.Cu"
+          ],
+          "length_mm": 20.794462,
+          "covered_mm_by_plane": {
+            "In1.Cu": 20.794462
+          },
+          "gap_mm": 0.0,
+          "longest_mm": 0.0,
+          "endpoints_mm": []
+        },
+        {
+          "net": "DDR_BA0",
+          "layer": "F.Cu",
+          "references": [
+            "In1.Cu"
+          ],
+          "length_mm": 1.648678,
+          "covered_mm_by_plane": {
+            "In1.Cu": 1.097678
+          },
+          "gap_mm": 0.551,
+          "longest_mm": 0.2755,
+          "endpoints_mm": [
+            [
+              157.404621,
+              102.086102
+            ],
+            [
+              157.599429,
+              102.28091
+            ]
+          ]
+        },
+        {
+          "net": "DDR_BA1",
+          "layer": "F.Cu",
+          "references": [
+            "In1.Cu"
+          ],
+          "length_mm": 2.521871,
+          "covered_mm_by_plane": {
+            "In1.Cu": 1.969251
+          },
+          "gap_mm": 0.55262,
+          "longest_mm": 0.277108,
+          "endpoints_mm": [
+            [
+              153.909429,
+              101.316438
+            ],
+            [
+              153.735702,
+              101.100549
+            ]
+          ]
+        },
+        {
+          "net": "DDR_BA2",
+          "layer": "F.Cu",
+          "references": [
+            "In1.Cu"
+          ],
+          "length_mm": 1.483724,
+          "covered_mm_by_plane": {
+            "In1.Cu": 0.918032
+          },
+          "gap_mm": 0.565692,
+          "longest_mm": 0.290192,
+          "endpoints_mm": [
+            [
+              147.539317,
+              98.948182
+            ],
+            [
+              147.319429,
+              99.11791
+            ]
+          ]
+        },
+        {
+          "net": "DDR_CAS_N",
+          "layer": "F.Cu",
+          "references": [
+            "In1.Cu"
+          ],
+          "length_mm": 1.031442,
+          "covered_mm_by_plane": {
+            "In1.Cu": 0.480442
+          },
+          "gap_mm": 0.551,
+          "longest_mm": 0.2755,
+          "endpoints_mm": [
+            [
+              145.642022,
+              101.397897
+            ],
+            [
+              145.447214,
+              101.203089
+            ]
+          ]
+        },
+        {
+          "net": "DDR_CKE",
+          "layer": "F.Cu",
+          "references": [
+            "In1.Cu"
+          ],
+          "length_mm": 1.714193,
+          "covered_mm_by_plane": {
+            "In1.Cu": 1.063192
+          },
+          "gap_mm": 0.651001,
+          "longest_mm": 0.375501,
+          "endpoints_mm": [
+            [
+              150.969429,
+              104.39091
+            ],
+            [
+              151.234198,
+              104.124642
+            ]
+          ]
+        },
+        {
+          "net": "DDR_CK_N",
+          "layer": "F.Cu",
+          "references": [
+            "In1.Cu"
+          ],
+          "length_mm": 2.873711,
+          "covered_mm_by_plane": {
+            "In1.Cu": 2.277313
+          },
+          "gap_mm": 0.596398,
+          "longest_mm": 0.298199,
+          "endpoints_mm": [
+            [
+              154.009799,
+              104.144097
+            ],
+            [
+              154.273884,
+              104.226455
+            ]
+          ]
+        },
+        {
+          "net": "DDR_CK_P",
+          "layer": "F.Cu",
+          "references": [
+            "In1.Cu"
+          ],
+          "length_mm": 3.425956,
+          "covered_mm_by_plane": {
+            "In1.Cu": 2.829558
+          },
+          "gap_mm": 0.596398,
+          "longest_mm": 0.298199,
+          "endpoints_mm": [
+            [
+              153.802616,
+              104.35128
+            ],
+            [
+              153.884974,
+              104.615365
+            ]
+          ]
+        },
+        {
+          "net": "DDR_CS_N",
+          "layer": "F.Cu",
+          "references": [
+            "In1.Cu"
+          ],
+          "length_mm": 1.072376,
+          "covered_mm_by_plane": {
+            "In1.Cu": 0.521376
+          },
+          "gap_mm": 0.551,
+          "longest_mm": 0.2755,
+          "endpoints_mm": [
+            [
+              157.374621,
+              102.886102
+            ],
+            [
+              157.569429,
+              103.08091
+            ]
+          ]
+        },
+        {
+          "net": "DDR_DM0",
+          "layer": "F.Cu",
+          "references": [
+            "In1.Cu"
+          ],
+          "length_mm": 1.005807,
+          "covered_mm_by_plane": {
+            "In1.Cu": 0.454807
+          },
+          "gap_mm": 0.551,
+          "longest_mm": 0.2755,
+          "endpoints_mm": [
+            [
+              146.524237,
+              109.415718
+            ],
+            [
+              146.329429,
+              109.22091
+            ]
+          ]
+        },
+        {
+          "net": "DDR_DM1",
+          "layer": "F.Cu",
+          "references": [
+            "In1.Cu"
+          ],
+          "length_mm": 1.153682,
+          "covered_mm_by_plane": {
+            "In1.Cu": 0.579983
+          },
+          "gap_mm": 0.573699,
+          "longest_mm": 0.298199,
+          "endpoints_mm": [
+            [
+              155.849429,
+              108.60091
+            ],
+            [
+              156.118866,
+              108.531473
+            ]
+          ]
+        },
+        {
+          "net": "DDR_DQ0",
+          "layer": "F.Cu",
+          "references": [
+            "In1.Cu"
+          ],
+          "length_mm": 1.884647,
+          "covered_mm_by_plane": {
+            "In1.Cu": 1.333489
+          },
+          "gap_mm": 0.551158,
+          "longest_mm": 0.275658,
+          "endpoints_mm": [
+            [
+              149.759429,
+              109.56091
+            ],
+            [
+              149.483929,
+              109.551571
+            ]
+          ]
+        },
+        {
+          "net": "DDR_DQ1",
+          "layer": "F.Cu",
+          "references": [
+            "In1.Cu"
+          ],
+          "length_mm": 1.03076,
+          "covered_mm_by_plane": {
+            "In1.Cu": 0.47976
+          },
+          "gap_mm": 0.551,
+          "longest_mm": 0.2755,
+          "endpoints_mm": [
+            [
+              152.984237,
+              106.455718
+            ],
+            [
+              152.789429,
+              106.26091
+            ]
+          ]
+        },
+        {
+          "net": "DDR_DQ10",
+          "layer": "F.Cu",
+          "references": [
+            "In1.Cu"
+          ],
+          "length_mm": 15.578393,
+          "covered_mm_by_plane": {
+            "In1.Cu": 15.578393
+          },
+          "gap_mm": 0.0,
+          "longest_mm": 0.0,
+          "endpoints_mm": []
+        },
+        {
+          "net": "DDR_DQ11",
+          "layer": "F.Cu",
+          "references": [
+            "In1.Cu"
+          ],
+          "length_mm": 15.915783,
+          "covered_mm_by_plane": {
+            "In1.Cu": 15.915783
+          },
+          "gap_mm": 0.0,
+          "longest_mm": 0.0,
+          "endpoints_mm": []
+        },
+        {
+          "net": "DDR_DQ12",
+          "layer": "F.Cu",
+          "references": [
+            "In1.Cu"
+          ],
+          "length_mm": 15.188464,
+          "covered_mm_by_plane": {
+            "In1.Cu": 15.188464
+          },
+          "gap_mm": 0.0,
+          "longest_mm": 0.0,
+          "endpoints_mm": []
+        },
+        {
+          "net": "DDR_DQ13",
+          "layer": "F.Cu",
+          "references": [
+            "In1.Cu"
+          ],
+          "length_mm": 16.785872,
+          "covered_mm_by_plane": {
+            "In1.Cu": 16.785872
+          },
+          "gap_mm": 0.0,
+          "longest_mm": 0.0,
+          "endpoints_mm": []
+        },
+        {
+          "net": "DDR_DQ14",
+          "layer": "F.Cu",
+          "references": [
+            "In1.Cu"
+          ],
+          "length_mm": 15.323181,
+          "covered_mm_by_plane": {
+            "In1.Cu": 15.323181
+          },
+          "gap_mm": 0.0,
+          "longest_mm": 0.0,
+          "endpoints_mm": []
+        },
+        {
+          "net": "DDR_DQ15",
+          "layer": "F.Cu",
+          "references": [
+            "In1.Cu"
+          ],
+          "length_mm": 15.068551,
+          "covered_mm_by_plane": {
+            "In1.Cu": 15.068551
+          },
+          "gap_mm": 0.0,
+          "longest_mm": 0.0,
+          "endpoints_mm": []
+        },
+        {
+          "net": "DDR_DQ2",
+          "layer": "F.Cu",
+          "references": [
+            "In1.Cu"
+          ],
+          "length_mm": 0.999263,
+          "covered_mm_by_plane": {
+            "In1.Cu": 0.448262
+          },
+          "gap_mm": 0.551,
+          "longest_mm": 0.2755,
+          "endpoints_mm": [
+            [
+              157.034237,
+              106.846102
+            ],
+            [
+              156.839429,
+              107.04091
+            ]
+          ]
+        },
+        {
+          "net": "DDR_DQ3",
+          "layer": "F.Cu",
+          "references": [
+            "In1.Cu"
+          ],
+          "length_mm": 1.023381,
+          "covered_mm_by_plane": {
+            "In1.Cu": 0.472381
+          },
+          "gap_mm": 0.551,
+          "longest_mm": 0.2755,
+          "endpoints_mm": [
+            [
+              152.164237,
+              106.485718
+            ],
+            [
+              151.969429,
+              106.29091
+            ]
+          ]
+        },
+        {
+          "net": "DDR_DQ4",
+          "layer": "F.Cu",
+          "references": [
+            "In1.Cu"
+          ],
+          "length_mm": 1.191274,
+          "covered_mm_by_plane": {
+            "In1.Cu": 0.640207
+          },
+          "gap_mm": 0.551067,
+          "longest_mm": 0.275567,
+          "endpoints_mm": [
+            [
+              145.647275,
+              108.538756
+            ],
+            [
+              145.456755,
+              108.737852
+            ]
+          ]
+        },
+        {
+          "net": "DDR_DQ5",
+          "layer": "F.Cu",
+          "references": [
+            "In1.Cu"
+          ],
+          "length_mm": 0.975899,
+          "covered_mm_by_plane": {
+            "In1.Cu": 0.424899
+          },
+          "gap_mm": 0.551,
+          "longest_mm": 0.2755,
+          "endpoints_mm": [
+            [
+              145.856842,
+              108.11335
+            ],
+            [
+              145.662034,
+              107.918542
+            ]
+          ]
+        },
+        {
+          "net": "DDR_DQ6",
+          "layer": "F.Cu",
+          "references": [
+            "In1.Cu"
+          ],
+          "length_mm": 1.036035,
+          "covered_mm_by_plane": {
+            "In1.Cu": 0.48497
+          },
+          "gap_mm": 0.551066,
+          "longest_mm": 0.275565,
+          "endpoints_mm": [
+            [
+              145.654428,
+              109.210383
+            ],
+            [
+              145.844993,
+              109.011332
+            ]
+          ]
+        },
+        {
+          "net": "DDR_DQ7",
+          "layer": "F.Cu",
+          "references": [
+            "In1.Cu"
+          ],
+          "length_mm": 1.086518,
+          "covered_mm_by_plane": {
+            "In1.Cu": 0.535518
+          },
+          "gap_mm": 0.551,
+          "longest_mm": 0.2755,
+          "endpoints_mm": [
+            [
+              152.984237,
+              105.276102
+            ],
+            [
+              152.789429,
+              105.47091
+            ]
+          ]
+        },
+        {
+          "net": "DDR_DQ8",
+          "layer": "F.Cu",
+          "references": [
+            "In1.Cu"
+          ],
+          "length_mm": 15.804055,
+          "covered_mm_by_plane": {
+            "In1.Cu": 15.804055
+          },
+          "gap_mm": 0.0,
+          "longest_mm": 0.0,
+          "endpoints_mm": []
+        },
+        {
+          "net": "DDR_DQ9",
+          "layer": "F.Cu",
+          "references": [
+            "In1.Cu"
+          ],
+          "length_mm": 15.19983,
+          "covered_mm_by_plane": {
+            "In1.Cu": 15.19983
+          },
+          "gap_mm": 0.0,
+          "longest_mm": 0.0,
+          "endpoints_mm": []
+        },
+        {
+          "net": "DDR_DQS0_N",
+          "layer": "F.Cu",
+          "references": [
+            "In1.Cu"
+          ],
+          "length_mm": 1.823057,
+          "covered_mm_by_plane": {
+            "In1.Cu": 1.229447
+          },
+          "gap_mm": 0.59361,
+          "longest_mm": 0.298199,
+          "endpoints_mm": [
+            [
+              149.1894,
+              110.6859
+            ],
+            [
+              149.119962,
+              110.416462
+            ]
+          ]
+        },
+        {
+          "net": "DDR_DQS0_P",
+          "layer": "F.Cu",
+          "references": [
+            "In1.Cu"
+          ],
+          "length_mm": 3.00714,
+          "covered_mm_by_plane": {
+            "In1.Cu": 2.436224
+          },
+          "gap_mm": 0.570917,
+          "longest_mm": 0.295416,
+          "endpoints_mm": [
+            [
+              155.925847,
+              106.4109
+            ],
+            [
+              155.679429,
+              106.53591
+            ]
+          ]
+        },
+        {
+          "net": "DDR_DQS1_N",
+          "layer": "F.Cu",
+          "references": [
+            "In1.Cu"
+          ],
+          "length_mm": 2.296941,
+          "covered_mm_by_plane": {
+            "In1.Cu": 1.700544
+          },
+          "gap_mm": 0.596397,
+          "longest_mm": 0.298199,
+          "endpoints_mm": [
+            [
+              153.674456,
+              109.607411
+            ],
+            [
+              153.919429,
+              109.73591
+            ]
+          ]
+        },
+        {
+          "net": "DDR_DQS1_P",
+          "layer": "F.Cu",
+          "references": [
+            "In1.Cu"
+          ],
+          "length_mm": 3.577377,
+          "covered_mm_by_plane": {
+            "In1.Cu": 2.98098
+          },
+          "gap_mm": 0.596397,
+          "longest_mm": 0.298199,
+          "endpoints_mm": [
+            [
+              153.674456,
+              109.314409
+            ],
+            [
+              153.919429,
+              109.18591
+            ]
+          ]
+        },
+        {
+          "net": "DDR_ODT",
+          "layer": "F.Cu",
+          "references": [
+            "In1.Cu"
+          ],
+          "length_mm": 1.120418,
+          "covered_mm_by_plane": {
+            "In1.Cu": 0.566379
+          },
+          "gap_mm": 0.554039,
+          "longest_mm": 0.278539,
+          "endpoints_mm": [
+            [
+              158.529429,
+              103.86091
+            ],
+            [
+              158.305607,
+              103.695116
+            ]
+          ]
+        },
+        {
+          "net": "DDR_RAS_N",
+          "layer": "F.Cu",
+          "references": [
+            "In1.Cu"
+          ],
+          "length_mm": 0.998935,
+          "covered_mm_by_plane": {
+            "In1.Cu": 0.447935
+          },
+          "gap_mm": 0.551001,
+          "longest_mm": 0.275501,
+          "endpoints_mm": [
+            [
+              146.778901,
+              101.06991
+            ],
+            [
+              147.054401,
+              101.07046
+            ]
+          ]
+        },
+        {
+          "net": "DDR_RST_N",
+          "layer": "F.Cu",
+          "references": [
+            "In1.Cu"
+          ],
+          "length_mm": 1.883113,
+          "covered_mm_by_plane": {
+            "In1.Cu": 1.332014
+          },
+          "gap_mm": 0.551098,
+          "longest_mm": 0.275598,
+          "endpoints_mm": [
+            [
+              147.922647,
+              97.566745
+            ],
+            [
+              147.915296,
+              97.291245
+            ]
+          ]
+        },
+        {
+          "net": "DDR_VREF",
+          "layer": "F.Cu",
+          "references": [
+            "In1.Cu"
+          ],
+          "length_mm": 1.298696,
+          "covered_mm_by_plane": {
+            "In1.Cu": 0.747696
+          },
+          "gap_mm": 0.551,
+          "longest_mm": 0.2755,
+          "endpoints_mm": [
+            [
+              152.594621,
+              101.926355
+            ],
+            [
+              152.789429,
+              102.121163
+            ]
+          ]
+        },
+        {
+          "net": "DDR_WE_N",
+          "layer": "F.Cu",
+          "references": [
+            "In1.Cu"
+          ],
+          "length_mm": 1.226,
+          "covered_mm_by_plane": {
+            "In1.Cu": 0.670785
+          },
+          "gap_mm": 0.555215,
+          "longest_mm": 0.279715,
+          "endpoints_mm": [
+            [
+              156.135545,
+              103.060041
+            ],
+            [
+              156.285672,
+              102.824027
+            ]
+          ]
+        },
+        {
+          "net": "DDR_ZQ",
+          "layer": "F.Cu",
+          "references": [
+            "In1.Cu"
+          ],
+          "length_mm": 1.693087,
+          "covered_mm_by_plane": {
+            "In1.Cu": 1.417586
+          },
+          "gap_mm": 0.2755,
+          "longest_mm": 0.2755,
+          "endpoints_mm": [
+            [
+              153.564621,
+              103.246102
+            ],
+            [
+              153.759429,
+              103.44091
+            ]
+          ]
+        },
+        {
+          "net": "DDR_A0",
+          "layer": "In2.Cu",
+          "references": [
+            "In1.Cu",
+            "In3.Cu"
+          ],
+          "length_mm": 14.546675,
+          "covered_mm_by_plane": {
+            "In1.Cu": 13.994801,
+            "In3.Cu": 13.994801
+          },
+          "gap_mm": 0.551874,
+          "longest_mm": 0.276374,
+          "endpoints_mm": [
+            [
+              145.569671,
+              99.190712
+            ],
+            [
+              145.78,
+              99.37
+            ]
+          ]
+        },
+        {
+          "net": "DDR_CK_N",
+          "layer": "In2.Cu",
+          "references": [
+            "In1.Cu",
+            "In3.Cu"
+          ],
+          "length_mm": 7.947324,
+          "covered_mm_by_plane": {
+            "In1.Cu": 7.396324,
+            "In3.Cu": 7.396324
+          },
+          "gap_mm": 0.551,
+          "longest_mm": 0.2755,
+          "endpoints_mm": [
+            [
+              153.998384,
+              104.226159
+            ],
+            [
+              154.273884,
+              104.226455
+            ]
+          ]
+        },
+        {
+          "net": "DDR_CK_P",
+          "layer": "In2.Cu",
+          "references": [
+            "In1.Cu",
+            "In3.Cu"
+          ],
+          "length_mm": 6.891659,
+          "covered_mm_by_plane": {
+            "In1.Cu": 6.340658,
+            "In3.Cu": 6.340658
+          },
+          "gap_mm": 0.551,
+          "longest_mm": 0.2755,
+          "endpoints_mm": [
+            [
+              149.223186,
+              103.094607
+            ],
+            [
+              149.498686,
+              103.094968
+            ]
+          ]
+        },
+        {
+          "net": "DDR_DQS0_N",
+          "layer": "In2.Cu",
+          "references": [
+            "In1.Cu",
+            "In3.Cu"
+          ],
+          "length_mm": 10.483692,
+          "covered_mm_by_plane": {
+            "In1.Cu": 9.932691,
+            "In3.Cu": 9.932691
+          },
+          "gap_mm": 0.551002,
+          "longest_mm": 0.275502,
+          "endpoints_mm": [
+            [
+              155.679429,
+              105.98591
+            ],
+            [
+              155.48527,
+              106.181367
+            ]
+          ]
+        },
+        {
+          "net": "DDR_DQS0_P",
+          "layer": "In2.Cu",
+          "references": [
+            "In1.Cu",
+            "In3.Cu"
+          ],
+          "length_mm": 9.521949,
+          "covered_mm_by_plane": {
+            "In1.Cu": 8.956257,
+            "In3.Cu": 8.956257
+          },
+          "gap_mm": 0.565693,
+          "longest_mm": 0.290193,
+          "endpoints_mm": [
+            [
+              155.679429,
+              106.53591
+            ],
+            [
+              155.403929,
+              106.571371
+            ]
+          ]
+        },
+        {
+          "net": "DDR_ODT",
+          "layer": "In2.Cu",
+          "references": [
+            "In1.Cu",
+            "In3.Cu"
+          ],
+          "length_mm": 16.274489,
+          "covered_mm_by_plane": {
+            "In1.Cu": 15.70744,
+            "In3.Cu": 15.70744
+          },
+          "gap_mm": 0.567049,
+          "longest_mm": 0.291529,
+          "endpoints_mm": [
+            [
+              145.649429,
+              98.78091
+            ],
+            [
+              145.869035,
+              98.6109
+            ]
+          ]
+        },
+        {
+          "net": "DDR_VREF",
+          "layer": "In2.Cu",
+          "references": [
+            "In1.Cu",
+            "In3.Cu"
+          ],
+          "length_mm": 8.909062,
+          "covered_mm_by_plane": {
+            "In1.Cu": 8.358062,
+            "In3.Cu": 8.358062
+          },
+          "gap_mm": 0.551,
+          "longest_mm": 0.2755,
+          "endpoints_mm": [
+            [
+              158.399121,
+              105.316102
+            ],
+            [
+              158.593929,
+              105.51091
+            ]
+          ]
+        }
+      ],
+      "total_gap_mm": 37.640969,
+      "max_gap_mm": 0.551
+    }
+  },
+  "evidence": [],
+  "seconds": 0.0,
+  "board_sha256": "5152b6a60081f30b35f391719b72f8f7ba470cd3295592acb36217f2692c84ee"
+}
