@@ -30,3 +30,16 @@ def test_sd_protection_requires_exact_assignment(tmp_path):
     (tmp_path / "rea/clamps-sd-6l.json").write_text(json.dumps(cfg))
     with pytest.raises(ValueError):
         measure(BOARD, tmp_path)
+
+
+def test_sd_board_flight_includes_both_clock_legs_and_all_card_data():
+    """Project regression limits only. These omit the card, drivers and series R delay."""
+    from rea_hardware import route_paths
+
+    ref = ("U1.K1", "RS4.2", "RS4.1", "TF1.5")
+    group = [ref, ("U1.K3", "TF1.3"), ("U1.J3", "TF1.7"), ("U1.J2", "TF1.8"),
+             ("U1.L3", "TF1.1"), ("U1.L2", "TF1.2")]
+    timing = route_paths.measure(BOARD, group, reference_path=ref, max_skew_ps=120., max_mm={ref: 35.})
+    assert timing["passed"], timing
+    assert timing["paths"][0]["transitions"] <= 2
+    assert timing["relative_flight"]["span_ps"] <= 136.

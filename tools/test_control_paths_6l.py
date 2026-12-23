@@ -9,8 +9,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def test_controls_survive_refill_and_have_explicit_copper_paths():
     report = inspect()
-    assert len(report["refill"]["connections"]) == 133
-    assert len(report["routes"]) == 98
+    assert len(report["refill"]["connections"]) == 135
+    assert len(report["routes"]) == 100
     assert {"U1.C5-UW1.14", "U1.C5-RW4.2", "UW1.14-RW4.2"} <= report["routes"].keys()
     assert {"U1.A6-R33.2", "R33.1-UW1.17", "U1.A8-UW1.13",
             "U1.C7-UW1.16", "U1.C6-UW1.18"} <= report["routes"].keys()
@@ -23,6 +23,7 @@ def test_controls_survive_refill_and_have_explicit_copper_paths():
     assert ("U1.D1", "R38.2") in pairs and ("L2.2", "R38.1") in pairs
     assert ("U1.K14", "R19.1") in pairs and ("L2.2", "R20.1") in pairs
     assert {"U1.D3-R19.2", "U1.E2-R20.2", "U1.F1-R42.1", "U1.K1-RS4.2",
+            "RS4.1-ED10.1", "ED10.1-TF1.5",
             "U1.H3-J1.16", "U1.L4-DP40.31", "U1.B12-DP40.19", "U1.D5-DP40.28"} <= report["routes"].keys()
     assert ("L2.2", "R5.1") in pairs
     assert {"U1.B3-UW1.41", "U1.B3-R5.2", "UW1.41-R5.2", "U1.B5-UW1.19", "U1.A2-UW1.12",
