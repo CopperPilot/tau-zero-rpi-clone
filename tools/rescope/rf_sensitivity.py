@@ -77,7 +77,7 @@ def sweep(line, length, spacing, resolution=32):
         return [min(key(r) for r in rows), max(key(r) for r in rows)]
 
     return dict(
-        interpretation="Sensitivity samples only. The temperature, material and load ranges are not vendor limits.",
+        interpretation="Sensitivity samples only. Geometry, material and load ranges are engineering assumptions.",
         assumptions=[
             "PEC rectangles, 2D isotropic dielectrics, uniform lossless line, 50 ohm source reference.",
             "All lengths are mm. Board stack supplies nominal copper, prepreg and mask. Mask Dk 3.8 assumed.",

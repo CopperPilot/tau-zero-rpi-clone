@@ -1,7 +1,7 @@
 """Protect the physical endpoints and test the limited uniform line model."""
 import math
 
-from shapely import Point
+from shapely import LineString, Point
 
 from rea_hardware import rail_islands, routing
 from rescope import rf_sensitivity as rf
@@ -29,6 +29,10 @@ def test_local_bypass_and_phy_land_escapes():
         via, = [v for v in board.vias if v.net == part.net]
         assert via.drill == .15 and via.size == .30
         assert part.geom().covers(Point(via.x, via.y).buffer(via.drill / 2 + .07))
+        for land in (part, by_number[ref + ".2"]):
+            gap = min(land.geom().distance(LineString([t.a, t.b])) - t.w / 2
+                      for t in board.tracks if t.layer == "B.Cu" and t.net != land.net)
+            assert gap >= .10 - 1e-6, (ref, land.num, gap)
         ground = by_number[ref + ".2"].geom()
         for other in board.vias:
             if other.net != "GND":
