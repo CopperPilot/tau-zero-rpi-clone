@@ -1,0 +1,1537 @@
+[
+ {
+  "board": "0b636ee5",
+  "sha256": "d3639d757bf7e32904fad8d7b518f553107fcb3ac1fcd2be283aa1f31340b497",
+  "row_index": 11,
+  "thresholds": "0.1mm 0.15mm",
+  "layers": [
+   {
+    "file": "tau-zero-rpi-clone-In2_Cu.g2",
+    "danger": 8,
+    "warning": 42,
+    "good": 0
+   },
+   {
+    "file": "tau-zero-rpi-clone-F_Cu.gtl",
+    "danger": 46,
+    "warning": 4,
+    "good": 0
+   },
+   {
+    "file": "tau-zero-rpi-clone-B_Cu.gbl",
+    "danger": 48,
+    "warning": 2,
+    "good": 0
+   },
+   {
+    "file": "tau-zero-rpi-clone-In4_Cu.g4",
+    "danger": 0,
+    "warning": 43,
+    "good": 7
+   }
+  ],
+  "screen_mm_010": {
+   "pad": 22,
+   "segment": 46,
+   "via": 11,
+   "width": 792
+  },
+  "screen_mm_012": {
+   "pad": 22,
+   "segment": 46,
+   "via": 11,
+   "width": 792,
+   "pad_fill": 17,
+   "via_fill": 469,
+   "segment_fill": 53
+  }
+ },
+ {
+  "board": "7458db4b",
+  "sha256": "dbc039137bd98ed05efaf2ba67fe11ef0cf70206207c4bb7eed7161bbf253d5c",
+  "row_index": 11,
+  "thresholds": "0.1mm 0.15mm",
+  "layers": [
+   {
+    "file": "tau-zero-rpi-clone-B_Cu.gbl",
+    "danger": 48,
+    "warning": 2,
+    "good": 0
+   },
+   {
+    "file": "tau-zero-rpi-clone-In2_Cu.g2",
+    "danger": 8,
+    "warning": 42,
+    "good": 0
+   },
+   {
+    "file": "tau-zero-rpi-clone-In4_Cu.g4",
+    "danger": 0,
+    "warning": 43,
+    "good": 7
+   },
+   {
+    "file": "tau-zero-rpi-clone-F_Cu.gtl",
+    "danger": 50,
+    "warning": 0,
+    "good": 0
+   }
+  ],
+  "screen_mm_010": {
+   "pad": 22,
+   "segment": 46,
+   "via": 11,
+   "width": 792
+  },
+  "screen_mm_012": {
+   "pad": 22,
+   "segment": 46,
+   "via": 11,
+   "width": 792,
+   "pad_fill": 17,
+   "via_fill": 469,
+   "segment_fill": 53
+  },
+  "new_under_150um": [
+   {
+    "layer": "B.Cu",
+    "segment": "0eaceb29-daec-43a0-b8ce-948142888bb6",
+    "net": "GPIO_PI3",
+    "category": "pad",
+    "other": "14c2428b-2042-4736-aab9-2b3bc5820797",
+    "other_net": "GPIO_PC12",
+    "pad": "DP40.36",
+    "mm": 0.109,
+    "xy_mm": [
+     129.45,
+     116.8055
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "0eaceb29-daec-43a0-b8ce-948142888bb6",
+    "net": "GPIO_PI3",
+    "category": "pad",
+    "other": "33017c66-56d9-4594-babe-5c979927dd12",
+    "other_net": "GPIO_PI4",
+    "pad": "DP40.38",
+    "mm": 0.109,
+    "xy_mm": [
+     126.91,
+     116.8055
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "0eaceb29-daec-43a0-b8ce-948142888bb6",
+    "net": "GPIO_PI3",
+    "category": "pad",
+    "other": "d8975fbc-880b-4510-87a9-436ab68cecfd",
+    "other_net": "GND",
+    "pad": "DP40.34",
+    "mm": 0.109,
+    "xy_mm": [
+     131.99,
+     116.8055
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "0eaceb29-daec-43a0-b8ce-948142888bb6",
+    "net": "GPIO_PI3",
+    "category": "pad",
+    "other": "db34114e-b889-4bf6-9c48-df7a25d92550",
+    "other_net": "PWM1_PI11",
+    "pad": "DP40.32",
+    "mm": 0.109,
+    "xy_mm": [
+     134.53,
+     116.8055
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "8cff4230-a806-405c-b8de-c2ba7b6243fd",
+    "net": "GPIO_PI3",
+    "category": "pad",
+    "other": "d98a2ae2-29af-40db-8f37-ac3e6c7b720e",
+    "other_net": "GPIO_PI15",
+    "pad": "DP40.31",
+    "mm": 0.102589104,
+    "xy_mm": [
+     135.202667,
+     115.892667
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "8cff4230-a806-405c-b8de-c2ba7b6243fd",
+    "net": "GPIO_PI3",
+    "category": "pad",
+    "other": "db34114e-b889-4bf6-9c48-df7a25d92550",
+    "other_net": "PWM1_PI11",
+    "pad": "DP40.32",
+    "mm": 0.109047169,
+    "xy_mm": [
+     134.539005,
+     116.805519
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "8e79f6b0-d8d2-4f15-9781-9edc67721bdf",
+    "net": "GPIO_PI3",
+    "category": "pad",
+    "other": "d98a2ae2-29af-40db-8f37-ac3e6c7b720e",
+    "other_net": "GPIO_PI15",
+    "pad": "DP40.31",
+    "mm": 0.139,
+    "xy_mm": [
+     135.4995,
+     115.22
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "82f9ecc9-deb1-4741-9a00-954374bc69ab",
+    "net": "PMU_IRQ_N",
+    "category": "via",
+    "other": "7e0ef15c-561b-4e66-ab1b-01777d146bb7",
+    "other_net": "+3V3",
+    "pad": "",
+    "mm": 0.133,
+    "xy_mm": [
+     140.6435,
+     109.846
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "category": "via_land",
+    "via": "3633a41f-219d-4518-a9c5-4c67fd914314",
+    "net": "GPIO_PI3",
+    "other": "d98a2ae2-29af-40db-8f37-ac3e6c7b720e",
+    "pad": "DP40.31",
+    "other_net": "GPIO_PI15",
+    "same_net": false,
+    "mm": 0.141007976,
+    "xy_mm": [
+     135.418197,
+     114.828868
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "04d3703f-9aed-49a5-b0d7-79ac76031cd7",
+    "net": "+3V3",
+    "category": "pad",
+    "other": "78ac335d-6ae1-41e4-b772-554d0382c088",
+    "other_net": "PWM3_PI13",
+    "pad": "U1.E5",
+    "mm": 0.10143,
+    "xy_mm": [
+     139.950715,
+     108.22091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "04d3703f-9aed-49a5-b0d7-79ac76031cd7",
+    "net": "+3V3",
+    "category": "pad",
+    "other": "ec713ac1-dcd7-4754-8ff5-448a936caf57",
+    "other_net": "I2C2_SCL_PI9",
+    "pad": "U1.D5",
+    "mm": 0.11857,
+    "xy_mm": [
+     139.666715,
+     108.22091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "48070b34-1553-4d39-b1ab-12c4fb415baf",
+    "net": "GPIO_PI3",
+    "category": "pad",
+    "other": "153dab2a-70f2-4518-b14e-efdc2a6411f0",
+    "other_net": "Net-(U1B-PC5)",
+    "pad": "U1.D3",
+    "mm": 0.10157,
+    "xy_mm": [
+     139.658215,
+     109.52091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "5fe55ed8-d3be-4cf1-9b6d-a21aa6fd47d7",
+    "net": "+3V3",
+    "category": "pad",
+    "other": "1612221d-0af4-4740-bfc9-2a51a0dde9b5",
+    "other_net": "unconnected-(U1B-PC10-PadF2)",
+    "pad": "U1.F2",
+    "mm": 0.133064375,
+    "xy_mm": [
+     140.916985,
+     110.033355
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "6c26422d-6fc9-49ea-a078-78b23857e1f3",
+    "net": "+3V3",
+    "category": "pad",
+    "other": "1612221d-0af4-4740-bfc9-2a51a0dde9b5",
+    "other_net": "unconnected-(U1B-PC10-PadF2)",
+    "pad": "U1.F2",
+    "mm": 0.10657,
+    "xy_mm": [
+     140.960715,
+     110.17091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "eef4b390-6f00-4bbf-8425-b89faf552b1e",
+    "net": "+3V3",
+    "category": "pad",
+    "other": "1612221d-0af4-4740-bfc9-2a51a0dde9b5",
+    "other_net": "unconnected-(U1B-PC10-PadF2)",
+    "pad": "U1.F2",
+    "mm": 0.10691,
+    "xy_mm": [
+     140.77943,
+     109.989455
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "1c6624a8-9e80-482b-9b89-bfe9fe21bd9a",
+    "net": "GPIO_PI3",
+    "category": "pad",
+    "other": "d2bee783-f71b-4b5b-b4f0-007379325d13",
+    "other_net": "GND",
+    "pad": "CP8.2",
+    "mm": 0.112234848,
+    "xy_mm": [
+     137.338007,
+     113.710507
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "2bc6c9bf-340f-4617-b7c1-5ded04ec6683",
+    "net": "+3V3",
+    "category": "pad",
+    "other": "a0d6b814-eced-42d0-aab1-54eb9b58201d",
+    "other_net": "GND",
+    "pad": "D1.1",
+    "mm": 0.140285149,
+    "xy_mm": [
+     141.355605,
+     111.934812
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "2bc6c9bf-340f-4617-b7c1-5ded04ec6683",
+    "net": "+3V3",
+    "category": "pad",
+    "other": "ba976517-a8aa-4f27-8ff2-24157c20326f",
+    "other_net": "Net-(D1-A)",
+    "pad": "D1.2",
+    "mm": 0.134506403,
+    "xy_mm": [
+     141.072555,
+     111.945055
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "48070b34-1553-4d39-b1ab-12c4fb415baf",
+    "net": "GPIO_PI3",
+    "category": "pad",
+    "other": "7f31dbe8-4ee6-43c5-8c4a-6bdf9519f617",
+    "other_net": "/Allwinner H616 SoC Core, 24MHz Clock & SPI0 NOR Boot Flash/SPI0_CS0_N",
+    "pad": "U1.D1",
+    "mm": 0.10157,
+    "xy_mm": [
+     139.658215,
+     110.82091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "48070b34-1553-4d39-b1ab-12c4fb415baf",
+    "net": "GPIO_PI3",
+    "category": "pad",
+    "other": "876a7193-cc1e-4343-92d4-251be961383c",
+    "other_net": "/Allwinner H616 SoC Core, 24MHz Clock & SPI0 NOR Boot Flash/SPI0_MISO",
+    "pad": "U1.D2",
+    "mm": 0.10157,
+    "xy_mm": [
+     139.658215,
+     110.17091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "5fe55ed8-d3be-4cf1-9b6d-a21aa6fd47d7",
+    "net": "+3V3",
+    "category": "pad",
+    "other": "9dac4e62-d266-4bd5-9b72-ca9056be25c2",
+    "other_net": "unconnected-(U1B-PC11-PadF3)",
+    "pad": "U1.F3",
+    "mm": 0.149586416,
+    "xy_mm": [
+     140.874083,
+     109.700258
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "6c26422d-6fc9-49ea-a078-78b23857e1f3",
+    "net": "+3V3",
+    "category": "pad",
+    "other": "a131dd48-c882-417b-8090-fd840734223e",
+    "other_net": "PMU_IRQ_N",
+    "pad": "U1.F1",
+    "mm": 0.10657,
+    "xy_mm": [
+     140.960715,
+     110.82091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "6c26422d-6fc9-49ea-a078-78b23857e1f3",
+    "net": "+3V3",
+    "category": "pad",
+    "other": "ba976517-a8aa-4f27-8ff2-24157c20326f",
+    "other_net": "Net-(D1-A)",
+    "pad": "D1.2",
+    "mm": 0.119005383,
+    "xy_mm": [
+     141.047491,
+     111.342412
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "6c26422d-6fc9-49ea-a078-78b23857e1f3",
+    "net": "+3V3",
+    "category": "pad",
+    "other": "c67a68b0-4f14-463f-86cc-2a106c0afc32",
+    "other_net": "GPIO_PC12",
+    "pad": "U1.G2",
+    "mm": 0.10743,
+    "xy_mm": [
+     141.247715,
+     110.17091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "6c803bc4-1c2a-48bc-b36d-5451f06eacad",
+    "net": "GPIO_PI3",
+    "category": "pad",
+    "other": "6dbcb620-4a7e-49d8-acb3-040f8bf82a86",
+    "other_net": "+0V9_VDD_CPU",
+    "pad": "CP8.1",
+    "mm": 0.119,
+    "xy_mm": [
+     137.89625,
+     112.9905
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "6f6cba33-e7df-4b2b-ade4-91ffda870fba",
+    "net": "GPIO_PI3",
+    "category": "pad",
+    "other": "6dbcb620-4a7e-49d8-acb3-040f8bf82a86",
+    "other_net": "+0V9_VDD_CPU",
+    "pad": "CP8.1",
+    "mm": 0.119,
+    "xy_mm": [
+     137.98,
+     112.9905
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "9d40fd95-046d-4e58-ad3b-1176b3ef0f43",
+    "net": "GPIO_PI3",
+    "category": "pad",
+    "other": "6dbcb620-4a7e-49d8-acb3-040f8bf82a86",
+    "other_net": "+0V9_VDD_CPU",
+    "pad": "CP8.1",
+    "mm": 0.112234848,
+    "xy_mm": [
+     137.761993,
+     113.049493
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "75692a99-45cc-4a5d-90f0-cc3bafb0115e",
+    "net": "GPIO_PI3",
+    "category": "pad",
+    "other": "d2bee783-f71b-4b5b-b4f0-007379325d13",
+    "other_net": "GND",
+    "pad": "CP8.2",
+    "mm": 0.1115,
+    "xy_mm": [
+     137.39325,
+     113.18375
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "fe9bedd1-285f-42a9-9bb5-6095b4a1e584",
+    "net": "+3V3",
+    "category": "pad",
+    "other": "78ac335d-6ae1-41e4-b772-554d0382c088",
+    "other_net": "PWM3_PI13",
+    "pad": "U1.E5",
+    "mm": 0.13643906,
+    "xy_mm": [
+     139.952757,
+     108.135536
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "84df6b2f-0975-4354-9b04-d3d5dc1ece90",
+    "net": "+3V3",
+    "category": "pad",
+    "other": "a0d6b814-eced-42d0-aab1-54eb9b58201d",
+    "other_net": "GND",
+    "pad": "D1.1",
+    "mm": 0.105,
+    "xy_mm": [
+     141.3625,
+     111.8975
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "84df6b2f-0975-4354-9b04-d3d5dc1ece90",
+    "net": "+3V3",
+    "category": "pad",
+    "other": "ba976517-a8aa-4f27-8ff2-24157c20326f",
+    "other_net": "Net-(D1-A)",
+    "pad": "D1.2",
+    "mm": 0.105,
+    "xy_mm": [
+     141.0775,
+     111.3975
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "9d40fd95-046d-4e58-ad3b-1176b3ef0f43",
+    "net": "GPIO_PI3",
+    "category": "pad",
+    "other": "d2bee783-f71b-4b5b-b4f0-007379325d13",
+    "other_net": "GND",
+    "pad": "CP8.2",
+    "mm": 0.112450479,
+    "xy_mm": [
+     137.393118,
+     113.168569
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "eef4b390-6f00-4bbf-8425-b89faf552b1e",
+    "net": "+3V3",
+    "category": "pad",
+    "other": "9dac4e62-d266-4bd5-9b72-ca9056be25c2",
+    "other_net": "unconnected-(U1B-PC11-PadF3)",
+    "pad": "U1.F3",
+    "mm": 0.10709,
+    "xy_mm": [
+     140.77943,
+     109.702455
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "bc7a666c-8028-4285-8cb8-33aaff07a6bd",
+    "net": "+3V3",
+    "category": "pad",
+    "other": "a0d6b814-eced-42d0-aab1-54eb9b58201d",
+    "other_net": "GND",
+    "pad": "D1.1",
+    "mm": 0.119836246,
+    "xy_mm": [
+     141.359318,
+     111.37537
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "bc7a666c-8028-4285-8cb8-33aaff07a6bd",
+    "net": "+3V3",
+    "category": "pad",
+    "other": "ba976517-a8aa-4f27-8ff2-24157c20326f",
+    "other_net": "Net-(D1-A)",
+    "pad": "D1.2",
+    "mm": 0.102686598,
+    "xy_mm": [
+     141.061305,
+     111.361195
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "fe9bedd1-285f-42a9-9bb5-6095b4a1e584",
+    "net": "+3V3",
+    "category": "pad",
+    "other": "ec713ac1-dcd7-4754-8ff5-448a936caf57",
+    "other_net": "I2C2_SCL_PI9",
+    "pad": "U1.D5",
+    "mm": 0.128993307,
+    "xy_mm": [
+     139.615546,
+     108.084794
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "bccf881e-a79b-4bad-80ac-d6df26c2d260",
+    "net": "GPIO_PC12",
+    "category": "segment",
+    "other": "1c6624a8-9e80-482b-9b89-bfe9fe21bd9a",
+    "other_net": "GPIO_PI3",
+    "pad": "",
+    "mm": 0.1136,
+    "xy_mm": [
+     137.26,
+     114.0478
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "6f6cba33-e7df-4b2b-ade4-91ffda870fba",
+    "net": "GPIO_PI3",
+    "category": "segment",
+    "other": "49272075-2a8e-409c-85cf-acee4502b210",
+    "other_net": "/Allwinner H616 SoC Core, 24MHz Clock & SPI0 NOR Boot Flash/SPI0_CS0_N",
+    "pad": "",
+    "mm": 0.102646753,
+    "xy_mm": [
+     139.286646,
+     111.428646
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "68b4e144-a62e-4ca5-a726-c40cd2020bd0",
+    "net": "GPIO_PC12",
+    "category": "segment",
+    "other": "b16f898b-3fbf-488e-ac6f-16637f84bccf",
+    "other_net": "GPIO_PI3",
+    "pad": "",
+    "mm": 0.1136,
+    "xy_mm": [
+     136.5557,
+     114.0478
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "68b4e144-a62e-4ca5-a726-c40cd2020bd0",
+    "net": "GPIO_PC12",
+    "category": "segment",
+    "other": "d91c74ea-bfdc-4257-83dd-5e9b42c11ebe",
+    "other_net": "GPIO_PI3",
+    "pad": "",
+    "mm": 0.146699505,
+    "xy_mm": [
+     136.468479,
+     114.067379
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "6f6cba33-e7df-4b2b-ade4-91ffda870fba",
+    "net": "GPIO_PI3",
+    "category": "segment",
+    "other": "79fd01ac-7231-4068-9691-535c51d9da5c",
+    "other_net": "/Allwinner H616 SoC Core, 24MHz Clock & SPI0 NOR Boot Flash/SPI0_CS0_N",
+    "pad": "",
+    "mm": 0.102646753,
+    "xy_mm": [
+     139.551076,
+     111.164216
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "6f6cba33-e7df-4b2b-ade4-91ffda870fba",
+    "net": "GPIO_PI3",
+    "category": "segment",
+    "other": "8fe4fd34-54ac-4e81-b567-93f478586566",
+    "other_net": "/Allwinner H616 SoC Core, 24MHz Clock & SPI0 NOR Boot Flash/SPI0_CS0_N",
+    "pad": "",
+    "mm": 0.102646753,
+    "xy_mm": [
+     139.286646,
+     111.428646
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "bccf881e-a79b-4bad-80ac-d6df26c2d260",
+    "net": "GPIO_PC12",
+    "category": "segment",
+    "other": "b16f898b-3fbf-488e-ac6f-16637f84bccf",
+    "other_net": "GPIO_PI3",
+    "pad": "",
+    "mm": 0.1136,
+    "xy_mm": [
+     137.26,
+     114.0478
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "bccf881e-a79b-4bad-80ac-d6df26c2d260",
+    "net": "GPIO_PC12",
+    "category": "segment",
+    "other": "d91c74ea-bfdc-4257-83dd-5e9b42c11ebe",
+    "other_net": "GPIO_PI3",
+    "pad": "",
+    "mm": 0.146699505,
+    "xy_mm": [
+     136.468479,
+     114.067379
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "d3a54580-0497-4327-a557-1b98ef5b02d0",
+    "net": "GPIO_PC12",
+    "category": "segment",
+    "other": "d91c74ea-bfdc-4257-83dd-5e9b42c11ebe",
+    "other_net": "GPIO_PI3",
+    "pad": "",
+    "mm": 0.146699505,
+    "xy_mm": [
+     135.904879,
+     114.630979
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "47e93434-93a1-41ad-b72b-1737298c0865",
+    "net": "I2C2_SCL_PI9",
+    "category": "via",
+    "other": "671318f2-3417-44ff-bf9d-0698c4841d74",
+    "other_net": "+3V3",
+    "pad": "",
+    "mm": 0.130759953,
+    "xy_mm": [
+     139.605213,
+     108.489314
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "a5772c8c-807f-4930-b7c3-abd1b5699aca",
+    "net": "I2C2_SCL_PI9",
+    "category": "via",
+    "other": "671318f2-3417-44ff-bf9d-0698c4841d74",
+    "other_net": "+3V3",
+    "pad": "",
+    "mm": 0.130759953,
+    "xy_mm": [
+     139.605213,
+     108.489314
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "category": "via_land",
+    "via": "3633a41f-219d-4518-a9c5-4c67fd914314",
+    "net": "GPIO_PI3",
+    "other": "d98a2ae2-29af-40db-8f37-ac3e6c7b720e",
+    "pad": "DP40.31",
+    "other_net": "GPIO_PI15",
+    "same_net": false,
+    "mm": 0.141007976,
+    "xy_mm": [
+     135.418197,
+     114.828868
+    ]
+   },
+   {
+    "layer": "In2.Cu",
+    "segment": "322f2670-eccd-4e7e-82e3-b7ecc3e202d0",
+    "net": "I2C0_SDA_PI6",
+    "category": "via",
+    "other": "7e0ef15c-561b-4e66-ab1b-01777d146bb7",
+    "other_net": "+3V3",
+    "pad": "",
+    "mm": 0.1305,
+    "xy_mm": [
+     140.64225,
+     109.846
+    ]
+   }
+  ],
+  "worse_under_150um": [],
+  "narrowest_by_pad_mm": {
+   "U1.D1": 0.10157,
+   "U1.D2": 0.10157,
+   "U1.D3": 0.10157,
+   "U1.E5": 0.10143
+  }
+ },
+ {
+  "board": "c0a20d3f",
+  "sha256": "7414a70f80a9bfa29eb16a4347806b3cac7a95303583ef457bb5492c91744a52",
+  "row_index": 11,
+  "thresholds": "0.1mm 0.15mm",
+  "layers": [
+   {
+    "file": "tau-zero-rpi-clone-In4_Cu.g4",
+    "danger": 0,
+    "warning": 43,
+    "good": 7
+   },
+   {
+    "file": "tau-zero-rpi-clone-B_Cu.gbl",
+    "danger": 48,
+    "warning": 2,
+    "good": 0
+   },
+   {
+    "file": "tau-zero-rpi-clone-F_Cu.gtl",
+    "danger": 46,
+    "warning": 4,
+    "good": 0
+   },
+   {
+    "file": "tau-zero-rpi-clone-In2_Cu.g2",
+    "danger": 8,
+    "warning": 42,
+    "good": 0
+   }
+  ],
+  "screen_mm_010": {
+   "pad": 22,
+   "segment": 46,
+   "via": 11,
+   "width": 792
+  },
+  "screen_mm_012": {
+   "pad": 22,
+   "segment": 46,
+   "via": 11,
+   "width": 792,
+   "pad_fill": 17,
+   "via_fill": 469,
+   "segment_fill": 53
+  },
+  "new_under_150um": [
+   {
+    "layer": "B.Cu",
+    "segment": "4f6464a9-dced-48dc-ac94-0b191263e3a4",
+    "net": "GPIO_PI3",
+    "category": "pad",
+    "other": "14c2428b-2042-4736-aab9-2b3bc5820797",
+    "other_net": "GPIO_PC12",
+    "pad": "DP40.36",
+    "mm": 0.109,
+    "xy_mm": [
+     129.45,
+     116.8055
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "4f6464a9-dced-48dc-ac94-0b191263e3a4",
+    "net": "GPIO_PI3",
+    "category": "pad",
+    "other": "33017c66-56d9-4594-babe-5c979927dd12",
+    "other_net": "GPIO_PI4",
+    "pad": "DP40.38",
+    "mm": 0.109,
+    "xy_mm": [
+     126.91,
+     116.8055
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "4f6464a9-dced-48dc-ac94-0b191263e3a4",
+    "net": "GPIO_PI3",
+    "category": "pad",
+    "other": "d8975fbc-880b-4510-87a9-436ab68cecfd",
+    "other_net": "GND",
+    "pad": "DP40.34",
+    "mm": 0.109,
+    "xy_mm": [
+     131.99,
+     116.8055
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "4f6464a9-dced-48dc-ac94-0b191263e3a4",
+    "net": "GPIO_PI3",
+    "category": "pad",
+    "other": "db34114e-b889-4bf6-9c48-df7a25d92550",
+    "other_net": "PWM1_PI11",
+    "pad": "DP40.32",
+    "mm": 0.109,
+    "xy_mm": [
+     134.53,
+     116.8055
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "6b05f013-07ec-4b1f-9640-d019cf491098",
+    "net": "GPIO_PI3",
+    "category": "pad",
+    "other": "d98a2ae2-29af-40db-8f37-ac3e6c7b720e",
+    "other_net": "GPIO_PI15",
+    "pad": "DP40.31",
+    "mm": 0.102589104,
+    "xy_mm": [
+     135.202667,
+     115.892667
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "6b05f013-07ec-4b1f-9640-d019cf491098",
+    "net": "GPIO_PI3",
+    "category": "pad",
+    "other": "db34114e-b889-4bf6-9c48-df7a25d92550",
+    "other_net": "PWM1_PI11",
+    "pad": "DP40.32",
+    "mm": 0.109047169,
+    "xy_mm": [
+     134.539005,
+     116.805519
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "ef2b3c45-06e6-48d8-9602-f2a08286b0fd",
+    "net": "GPIO_PI3",
+    "category": "pad",
+    "other": "d98a2ae2-29af-40db-8f37-ac3e6c7b720e",
+    "other_net": "GPIO_PI15",
+    "pad": "DP40.31",
+    "mm": 0.139,
+    "xy_mm": [
+     135.4995,
+     115.22
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "82f9ecc9-deb1-4741-9a00-954374bc69ab",
+    "net": "PMU_IRQ_N",
+    "category": "via",
+    "other": "5724f166-7586-4fb0-a01c-6f91331a9bd7",
+    "other_net": "+3V3",
+    "pad": "",
+    "mm": 0.133,
+    "xy_mm": [
+     140.6435,
+     109.846
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "category": "via_land",
+    "via": "afb58738-016f-41b8-8a3e-1f9bd100aa33",
+    "net": "GPIO_PI3",
+    "other": "d98a2ae2-29af-40db-8f37-ac3e6c7b720e",
+    "pad": "DP40.31",
+    "other_net": "GPIO_PI15",
+    "same_net": false,
+    "mm": 0.141007976,
+    "xy_mm": [
+     135.418197,
+     114.828868
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "0f666cb2-6391-4518-8224-b9b74ce8cf09",
+    "net": "+3V3",
+    "category": "pad",
+    "other": "78ac335d-6ae1-41e4-b772-554d0382c088",
+    "other_net": "PWM3_PI13",
+    "pad": "U1.E5",
+    "mm": 0.10543,
+    "xy_mm": [
+     139.948715,
+     108.22091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "0f666cb2-6391-4518-8224-b9b74ce8cf09",
+    "net": "+3V3",
+    "category": "pad",
+    "other": "ec713ac1-dcd7-4754-8ff5-448a936caf57",
+    "other_net": "I2C2_SCL_PI9",
+    "pad": "U1.D5",
+    "mm": 0.12257,
+    "xy_mm": [
+     139.668715,
+     108.22091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "72287c17-9a8c-476d-ae8b-f89c4e0ebec6",
+    "net": "GPIO_PI3",
+    "category": "pad",
+    "other": "153dab2a-70f2-4518-b14e-efdc2a6411f0",
+    "other_net": "Net-(U1B-PC5)",
+    "pad": "U1.D3",
+    "mm": 0.13257,
+    "xy_mm": [
+     139.673715,
+     109.52091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "364abc56-dc4a-4e74-bf1f-b18834adf89e",
+    "net": "+3V3",
+    "category": "pad",
+    "other": "1612221d-0af4-4740-bfc9-2a51a0dde9b5",
+    "other_net": "unconnected-(U1B-PC10-PadF2)",
+    "pad": "U1.F2",
+    "mm": 0.10691,
+    "xy_mm": [
+     140.77943,
+     109.989455
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "5e15e50c-e2e8-4bd8-b54d-b2aa78979603",
+    "net": "+3V3",
+    "category": "pad",
+    "other": "1612221d-0af4-4740-bfc9-2a51a0dde9b5",
+    "other_net": "unconnected-(U1B-PC10-PadF2)",
+    "pad": "U1.F2",
+    "mm": 0.10657,
+    "xy_mm": [
+     140.960715,
+     110.17091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "dbfb1a44-7cca-4595-91be-141527abfdb5",
+    "net": "+3V3",
+    "category": "pad",
+    "other": "1612221d-0af4-4740-bfc9-2a51a0dde9b5",
+    "other_net": "unconnected-(U1B-PC10-PadF2)",
+    "pad": "U1.F2",
+    "mm": 0.133064375,
+    "xy_mm": [
+     140.916985,
+     110.033355
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "3199d392-2ff3-4d15-a57e-eda4593c27a9",
+    "net": "GPIO_PI3",
+    "category": "pad",
+    "other": "d2bee783-f71b-4b5b-b4f0-007379325d13",
+    "other_net": "GND",
+    "pad": "CP8.2",
+    "mm": 0.112234848,
+    "xy_mm": [
+     137.338007,
+     113.710507
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "364abc56-dc4a-4e74-bf1f-b18834adf89e",
+    "net": "+3V3",
+    "category": "pad",
+    "other": "9dac4e62-d266-4bd5-9b72-ca9056be25c2",
+    "other_net": "unconnected-(U1B-PC11-PadF3)",
+    "pad": "U1.F3",
+    "mm": 0.10709,
+    "xy_mm": [
+     140.77943,
+     109.702455
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "5e15e50c-e2e8-4bd8-b54d-b2aa78979603",
+    "net": "+3V3",
+    "category": "pad",
+    "other": "a131dd48-c882-417b-8090-fd840734223e",
+    "other_net": "PMU_IRQ_N",
+    "pad": "U1.F1",
+    "mm": 0.10657,
+    "xy_mm": [
+     140.960715,
+     110.82091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "5e15e50c-e2e8-4bd8-b54d-b2aa78979603",
+    "net": "+3V3",
+    "category": "pad",
+    "other": "ba976517-a8aa-4f27-8ff2-24157c20326f",
+    "other_net": "Net-(D1-A)",
+    "pad": "D1.2",
+    "mm": 0.119005383,
+    "xy_mm": [
+     141.047491,
+     111.342412
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "5e15e50c-e2e8-4bd8-b54d-b2aa78979603",
+    "net": "+3V3",
+    "category": "pad",
+    "other": "c67a68b0-4f14-463f-86cc-2a106c0afc32",
+    "other_net": "GPIO_PC12",
+    "pad": "U1.G2",
+    "mm": 0.10743,
+    "xy_mm": [
+     141.247715,
+     110.17091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "5ff5e043-d0e5-49b9-8aaa-513b449fbf39",
+    "net": "GPIO_PI3",
+    "category": "pad",
+    "other": "6dbcb620-4a7e-49d8-acb3-040f8bf82a86",
+    "other_net": "+0V9_VDD_CPU",
+    "pad": "CP8.1",
+    "mm": 0.112234848,
+    "xy_mm": [
+     137.761993,
+     113.049493
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "5ff5e043-d0e5-49b9-8aaa-513b449fbf39",
+    "net": "GPIO_PI3",
+    "category": "pad",
+    "other": "d2bee783-f71b-4b5b-b4f0-007379325d13",
+    "other_net": "GND",
+    "pad": "CP8.2",
+    "mm": 0.112450479,
+    "xy_mm": [
+     137.393118,
+     113.168569
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "6103b36b-3f80-4f92-96f8-418f7bc790fa",
+    "net": "+3V3",
+    "category": "pad",
+    "other": "78ac335d-6ae1-41e4-b772-554d0382c088",
+    "other_net": "PWM3_PI13",
+    "pad": "U1.E5",
+    "mm": 0.14043906,
+    "xy_mm": [
+     139.950956,
+     108.134665
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "6103b36b-3f80-4f92-96f8-418f7bc790fa",
+    "net": "+3V3",
+    "category": "pad",
+    "other": "ec713ac1-dcd7-4754-8ff5-448a936caf57",
+    "other_net": "I2C2_SCL_PI9",
+    "pad": "U1.D5",
+    "mm": 0.132993307,
+    "xy_mm": [
+     139.61696,
+     108.08338
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "c7392359-620c-4494-b7f4-eb808edc59dd",
+    "net": "GPIO_PI3",
+    "category": "pad",
+    "other": "6dbcb620-4a7e-49d8-acb3-040f8bf82a86",
+    "other_net": "+0V9_VDD_CPU",
+    "pad": "CP8.1",
+    "mm": 0.119,
+    "xy_mm": [
+     137.89625,
+     112.9905
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "e7622e6c-562c-443a-b685-90a0b9ebd8b6",
+    "net": "GPIO_PI3",
+    "category": "pad",
+    "other": "6dbcb620-4a7e-49d8-acb3-040f8bf82a86",
+    "other_net": "+0V9_VDD_CPU",
+    "pad": "CP8.1",
+    "mm": 0.119,
+    "xy_mm": [
+     137.98,
+     112.9905
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "72287c17-9a8c-476d-ae8b-f89c4e0ebec6",
+    "net": "GPIO_PI3",
+    "category": "pad",
+    "other": "7f31dbe8-4ee6-43c5-8c4a-6bdf9519f617",
+    "other_net": "/Allwinner H616 SoC Core, 24MHz Clock & SPI0 NOR Boot Flash/SPI0_CS0_N",
+    "pad": "U1.D1",
+    "mm": 0.13257,
+    "xy_mm": [
+     139.673715,
+     110.82091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "72287c17-9a8c-476d-ae8b-f89c4e0ebec6",
+    "net": "GPIO_PI3",
+    "category": "pad",
+    "other": "876a7193-cc1e-4343-92d4-251be961383c",
+    "other_net": "/Allwinner H616 SoC Core, 24MHz Clock & SPI0 NOR Boot Flash/SPI0_MISO",
+    "pad": "U1.D2",
+    "mm": 0.13257,
+    "xy_mm": [
+     139.673715,
+     110.17091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "7c7b7dc9-b2f2-4325-bd83-0dfc93e6b272",
+    "net": "+3V3",
+    "category": "pad",
+    "other": "a0d6b814-eced-42d0-aab1-54eb9b58201d",
+    "other_net": "GND",
+    "pad": "D1.1",
+    "mm": 0.140285149,
+    "xy_mm": [
+     141.355605,
+     111.934812
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "7c7b7dc9-b2f2-4325-bd83-0dfc93e6b272",
+    "net": "+3V3",
+    "category": "pad",
+    "other": "ba976517-a8aa-4f27-8ff2-24157c20326f",
+    "other_net": "Net-(D1-A)",
+    "pad": "D1.2",
+    "mm": 0.134506403,
+    "xy_mm": [
+     141.072555,
+     111.945055
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "7e958d6e-765a-40fc-9124-458da8816594",
+    "net": "GPIO_PI3",
+    "category": "pad",
+    "other": "d2bee783-f71b-4b5b-b4f0-007379325d13",
+    "other_net": "GND",
+    "pad": "CP8.2",
+    "mm": 0.1115,
+    "xy_mm": [
+     137.39325,
+     113.18375
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "dbfb1a44-7cca-4595-91be-141527abfdb5",
+    "net": "+3V3",
+    "category": "pad",
+    "other": "9dac4e62-d266-4bd5-9b72-ca9056be25c2",
+    "other_net": "unconnected-(U1B-PC11-PadF3)",
+    "pad": "U1.F3",
+    "mm": 0.149586416,
+    "xy_mm": [
+     140.874083,
+     109.700258
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "d48be05e-048d-4dcb-aed6-9a49c05c7f64",
+    "net": "+3V3",
+    "category": "pad",
+    "other": "a0d6b814-eced-42d0-aab1-54eb9b58201d",
+    "other_net": "GND",
+    "pad": "D1.1",
+    "mm": 0.105,
+    "xy_mm": [
+     141.3625,
+     111.8975
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "f9aa5c84-75c0-42e3-a0b9-eeb44879d61e",
+    "net": "+3V3",
+    "category": "pad",
+    "other": "a0d6b814-eced-42d0-aab1-54eb9b58201d",
+    "other_net": "GND",
+    "pad": "D1.1",
+    "mm": 0.119836246,
+    "xy_mm": [
+     141.359318,
+     111.37537
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "d48be05e-048d-4dcb-aed6-9a49c05c7f64",
+    "net": "+3V3",
+    "category": "pad",
+    "other": "ba976517-a8aa-4f27-8ff2-24157c20326f",
+    "other_net": "Net-(D1-A)",
+    "pad": "D1.2",
+    "mm": 0.105,
+    "xy_mm": [
+     141.0775,
+     111.3975
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "f9aa5c84-75c0-42e3-a0b9-eeb44879d61e",
+    "net": "+3V3",
+    "category": "pad",
+    "other": "ba976517-a8aa-4f27-8ff2-24157c20326f",
+    "other_net": "Net-(D1-A)",
+    "pad": "D1.2",
+    "mm": 0.102686598,
+    "xy_mm": [
+     141.061305,
+     111.361195
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "bccf881e-a79b-4bad-80ac-d6df26c2d260",
+    "net": "GPIO_PC12",
+    "category": "segment",
+    "other": "3199d392-2ff3-4d15-a57e-eda4593c27a9",
+    "other_net": "GPIO_PI3",
+    "pad": "",
+    "mm": 0.1136,
+    "xy_mm": [
+     137.26,
+     114.0478
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "e7622e6c-562c-443a-b685-90a0b9ebd8b6",
+    "net": "GPIO_PI3",
+    "category": "segment",
+    "other": "49272075-2a8e-409c-85cf-acee4502b210",
+    "other_net": "/Allwinner H616 SoC Core, 24MHz Clock & SPI0 NOR Boot Flash/SPI0_CS0_N",
+    "pad": "",
+    "mm": 0.102646753,
+    "xy_mm": [
+     139.286646,
+     111.428646
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "68b4e144-a62e-4ca5-a726-c40cd2020bd0",
+    "net": "GPIO_PC12",
+    "category": "segment",
+    "other": "4e2786fc-51c0-43f5-aed9-6f1312e7e3d9",
+    "other_net": "GPIO_PI3",
+    "pad": "",
+    "mm": 0.146699505,
+    "xy_mm": [
+     136.468479,
+     114.067379
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "bccf881e-a79b-4bad-80ac-d6df26c2d260",
+    "net": "GPIO_PC12",
+    "category": "segment",
+    "other": "4e2786fc-51c0-43f5-aed9-6f1312e7e3d9",
+    "other_net": "GPIO_PI3",
+    "pad": "",
+    "mm": 0.146699505,
+    "xy_mm": [
+     136.468479,
+     114.067379
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "d3a54580-0497-4327-a557-1b98ef5b02d0",
+    "net": "GPIO_PC12",
+    "category": "segment",
+    "other": "4e2786fc-51c0-43f5-aed9-6f1312e7e3d9",
+    "other_net": "GPIO_PI3",
+    "pad": "",
+    "mm": 0.146699505,
+    "xy_mm": [
+     135.904879,
+     114.630979
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "68b4e144-a62e-4ca5-a726-c40cd2020bd0",
+    "net": "GPIO_PC12",
+    "category": "segment",
+    "other": "7add51d3-1179-4c0e-9c08-b715064db28b",
+    "other_net": "GPIO_PI3",
+    "pad": "",
+    "mm": 0.1136,
+    "xy_mm": [
+     136.5557,
+     114.0478
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "e7622e6c-562c-443a-b685-90a0b9ebd8b6",
+    "net": "GPIO_PI3",
+    "category": "segment",
+    "other": "79fd01ac-7231-4068-9691-535c51d9da5c",
+    "other_net": "/Allwinner H616 SoC Core, 24MHz Clock & SPI0 NOR Boot Flash/SPI0_CS0_N",
+    "pad": "",
+    "mm": 0.102646753,
+    "xy_mm": [
+     139.551076,
+     111.164216
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "bccf881e-a79b-4bad-80ac-d6df26c2d260",
+    "net": "GPIO_PC12",
+    "category": "segment",
+    "other": "7add51d3-1179-4c0e-9c08-b715064db28b",
+    "other_net": "GPIO_PI3",
+    "pad": "",
+    "mm": 0.1136,
+    "xy_mm": [
+     137.26,
+     114.0478
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "e7622e6c-562c-443a-b685-90a0b9ebd8b6",
+    "net": "GPIO_PI3",
+    "category": "segment",
+    "other": "8fe4fd34-54ac-4e81-b567-93f478586566",
+    "other_net": "/Allwinner H616 SoC Core, 24MHz Clock & SPI0 NOR Boot Flash/SPI0_CS0_N",
+    "pad": "",
+    "mm": 0.102646753,
+    "xy_mm": [
+     139.286646,
+     111.428646
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "47e93434-93a1-41ad-b72b-1737298c0865",
+    "net": "I2C2_SCL_PI9",
+    "category": "via",
+    "other": "c3417842-7bad-44eb-83dd-4b01edba7957",
+    "other_net": "+3V3",
+    "pad": "",
+    "mm": 0.130759953,
+    "xy_mm": [
+     139.605213,
+     108.489314
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "a5772c8c-807f-4930-b7c3-abd1b5699aca",
+    "net": "I2C2_SCL_PI9",
+    "category": "via",
+    "other": "c3417842-7bad-44eb-83dd-4b01edba7957",
+    "other_net": "+3V3",
+    "pad": "",
+    "mm": 0.130759953,
+    "xy_mm": [
+     139.605213,
+     108.489314
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "category": "via_land",
+    "via": "afb58738-016f-41b8-8a3e-1f9bd100aa33",
+    "net": "GPIO_PI3",
+    "other": "d98a2ae2-29af-40db-8f37-ac3e6c7b720e",
+    "pad": "DP40.31",
+    "other_net": "GPIO_PI15",
+    "same_net": false,
+    "mm": 0.141007976,
+    "xy_mm": [
+     135.418197,
+     114.828868
+    ]
+   },
+   {
+    "layer": "In2.Cu",
+    "segment": "322f2670-eccd-4e7e-82e3-b7ecc3e202d0",
+    "net": "I2C0_SDA_PI6",
+    "category": "via",
+    "other": "5724f166-7586-4fb0-a01c-6f91331a9bd7",
+    "other_net": "+3V3",
+    "pad": "",
+    "mm": 0.1305,
+    "xy_mm": [
+     140.64225,
+     109.846
+    ]
+   }
+  ],
+  "worse_under_150um": [],
+  "narrowest_by_pad_mm": {
+   "U1.D1": 0.13257,
+   "U1.D2": 0.13257,
+   "U1.D3": 0.13257,
+   "U1.E5": 0.10543
+  }
+ }
+]

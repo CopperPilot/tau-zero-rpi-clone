@@ -639,3 +639,11 @@ regeneration matches. The scoped rule removed 67 close object-to-fill
 pairs. JLCDFM reports 616 dangers and 858 warnings. Keep the hold.
 Investigate PI3 without cutting through the CPU supply or extending
 UART0. Recheck R19, the local 3.3 V feed and the header contact.
+
+## 23 Dec UTC · [PI3, R19 and the 3.3 V crossing](pi3-v360/README.md)
+
+c0a20d3f has 35 opens saved and refilled. No other errors, warnings
+or parity issues. ERC zero. Matched regeneration and 40 passing tests.
+JLCDFM reports 616 dangers and 865 warnings. The revised bridge recovered
+four front-layer margins. Track the cumulative CPU drop and PI3 return,
+then free a passage for HDMI SCL while preserving HPD. Hold fabrication.

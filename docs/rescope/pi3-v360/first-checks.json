@@ -1,0 +1,53 @@
+{
+ "sha256": "dbc039137bd98ed05efaf2ba67fe11ef0cf70206207c4bb7eed7161bbf253d5c",
+ "previous": "d3639d757bf7e32904fad8d7b518f553107fcb3ac1fcd2be283aa1f31340b497",
+ "kicad": "10.0.4",
+ "erc": 0,
+ "saved": {
+  "errors": 0,
+  "warnings": 0,
+  "types": {},
+  "opens": 35,
+  "parity": 0
+ },
+ "refill": {
+  "errors": 0,
+  "warnings": 0,
+  "types": {},
+  "opens": 35,
+  "parity": 0
+ },
+ "assigned_pads": 1064,
+ "pad_groups": 340,
+ "refill_stable": true,
+ "changes": {
+  "saved": {
+   "groups_before": 341,
+   "groups_after": 340,
+   "net_changes": [
+    {
+     "net": "GPIO_PI3",
+     "before": 2,
+     "after": 1,
+     "pad_state": "complete"
+    }
+   ],
+   "splits": []
+  },
+  "refill": {
+   "groups_before": 341,
+   "groups_after": 340,
+   "net_changes": [
+    {
+     "net": "GPIO_PI3",
+     "before": 2,
+     "after": 1,
+     "pad_state": "complete"
+    }
+   ],
+   "splits": []
+  }
+ },
+ "consistent": true,
+ "kicad_clean": false
+}
