@@ -1,0 +1,2295 @@
+[
+ {
+  "name": "ee3620",
+  "role": "before",
+  "sha256": "49ca913717d1ec8469d2c787106446b70464dbd03fb80ede50df8c131f4bfe49",
+  "refill": {
+   "opens": 33,
+   "violations": 0,
+   "parity": 0
+  },
+  "clock": {
+   "DDR_CK_N": {
+    "all_trace_mm": 13.771971997470443,
+    "mm_with_spans": 11.836980493109385,
+    "estimated_ps": 80.5165977694592,
+    "vias": 2,
+    "segments": 28,
+    "geometry": {
+     "B.Cu": {
+      "reference": [
+       "In4.Cu"
+      ],
+      "mm": 2.950937061596071,
+      "width_mm": [
+       0.1
+      ],
+      "z0_ohm": [
+       60.881591058489434
+      ],
+      "over_ground_mm": 0.0,
+      "over_ground_or_ddr_supply_mm": 2.380035756778306,
+      "track_area_mm2": 0.28472477334291046,
+      "exposed_area_mm2": 0.06427711038093313
+     },
+     "F.Cu": {
+      "reference": [
+       "In1.Cu"
+      ],
+      "mm": 2.8737111247470204,
+      "width_mm": [
+       0.093,
+       0.1
+      ],
+      "z0_ohm": [
+       60.881591058489434,
+       62.731834201377545
+      ],
+      "over_ground_mm": 2.27731313614163,
+      "over_ground_or_ddr_supply_mm": 2.27731313614163,
+      "track_area_mm2": 0.2924230245533109,
+      "exposed_area_mm2": 0.06642386374828123
+     },
+     "In2.Cu": {
+      "reference": [
+       "In1.Cu",
+       "In3.Cu"
+      ],
+      "mm": 7.947323811127352,
+      "width_mm": [
+       0.1
+      ],
+      "z0_ohm": [
+       57.94919405753894
+      ],
+      "over_ground_mm": 7.39632411567203,
+      "over_ground_or_ddr_supply_mm": 7.39632411567203,
+      "track_area_mm2": 0.7980904785378106,
+      "exposed_area_mm2": 0.06294134077189428
+     }
+    }
+   },
+   "DDR_CK_P": {
+    "all_trace_mm": 13.709649136019834,
+    "mm_with_spans": 11.333562584208876,
+    "estimated_ps": 76.2242092767401,
+    "vias": 2,
+    "segments": 28,
+    "geometry": {
+     "B.Cu": {
+      "reference": [
+       "In4.Cu"
+      ],
+      "mm": 3.392034523259587,
+      "width_mm": [
+       0.1
+      ],
+      "z0_ohm": [
+       60.881591058489434
+      ],
+      "over_ground_mm": 0.0,
+      "over_ground_or_ddr_supply_mm": 2.8392191536927665,
+      "track_area_mm2": 0.30450377826881053,
+      "exposed_area_mm2": 0.0629765547277426
+     },
+     "F.Cu": {
+      "reference": [
+       "In1.Cu"
+      ],
+      "mm": 3.4259560134015907,
+      "width_mm": [
+       0.1
+      ],
+      "z0_ohm": [
+       60.881591058489434
+      ],
+      "over_ground_mm": 2.8295579222961718,
+      "over_ground_or_ddr_supply_mm": 2.8295579222961718,
+      "track_area_mm2": 0.35750548610262534,
+      "exposed_area_mm2": 0.06707544585003812
+     },
+     "In2.Cu": {
+      "reference": [
+       "In1.Cu",
+       "In3.Cu"
+      ],
+      "mm": 6.891658599358657,
+      "width_mm": [
+       0.1
+      ],
+      "z0_ohm": [
+       57.94919405753894
+      ],
+      "over_ground_mm": 6.340658244735581,
+      "over_ground_or_ddr_supply_mm": 6.340658244735581,
+      "track_area_mm2": 0.6947932153386802,
+      "exposed_area_mm2": 0.0629414066886657
+     }
+    }
+   }
+  },
+  "derived": {
+   "skew_estimated_ps": 4.292388492719098,
+   "skew_mm_with_spans": 0.5034179089005093,
+   "mean_ps": 78.37040352309964
+  },
+  "ddr": {
+   "counts": {
+    "info": 2,
+    "error": 89,
+    "warning": 1
+   },
+   "issues": [
+    "DDR_CK_P is 4.3 ps shorter than DDR_CK_N (CK P/N skew; allowed 2.0 ps, Micron TN-41-13 rev B; Allwinner H616 HW design guide v1.0)",
+    "DDR_A1 is 46.8 ps longer than CK DDR_CK_P/DDR_CK_N (command/address vs CK; allowed 44.0 ps, Micron TN-41-13 rev B; Allwinner H616 HW design guide v1.0)",
+    "DDR_A10 is 51.4 ps longer than CK DDR_CK_P/DDR_CK_N (command/address vs CK; allowed 44.0 ps, Micron TN-41-13 rev B; Allwinner H616 HW design guide v1.0)",
+    "DDR_A11 is 53.4 ps longer than CK DDR_CK_P/DDR_CK_N (command/address vs CK; allowed 44.0 ps, Micron TN-41-13 rev B; Allwinner H616 HW design guide v1.0)",
+    "DDR_A12 is 55.8 ps longer than CK DDR_CK_P/DDR_CK_N (command/address vs CK; allowed 44.0 ps, Micron TN-41-13 rev B; Allwinner H616 HW design guide v1.0)",
+    "DDR_A13 is 45.5 ps longer than CK DDR_CK_P/DDR_CK_N (command/address vs CK; allowed 44.0 ps, Micron TN-41-13 rev B; Allwinner H616 HW design guide v1.0)",
+    "DDR_A15 is 57.6 ps longer than CK DDR_CK_P/DDR_CK_N (command/address vs CK; allowed 44.0 ps, Micron TN-41-13 rev B; Allwinner H616 HW design guide v1.0)",
+    "DDR_A2 is 63.9 ps longer than CK DDR_CK_P/DDR_CK_N (command/address vs CK; allowed 44.0 ps, Micron TN-41-13 rev B; Allwinner H616 HW design guide v1.0)",
+    "DDR_A3 is 63.4 ps longer than CK DDR_CK_P/DDR_CK_N (command/address vs CK; allowed 44.0 ps, Micron TN-41-13 rev B; Allwinner H616 HW design guide v1.0)",
+    "DDR_A5 is 63.1 ps longer than CK DDR_CK_P/DDR_CK_N (command/address vs CK; allowed 44.0 ps, Micron TN-41-13 rev B; Allwinner H616 HW design guide v1.0)",
+    "DDR_BA0 is 56.4 ps longer than CK DDR_CK_P/DDR_CK_N (command/address vs CK; allowed 44.0 ps, Micron TN-41-13 rev B; Allwinner H616 HW design guide v1.0)",
+    "DDR_BA1 is 44.7 ps longer than CK DDR_CK_P/DDR_CK_N (command/address vs CK; allowed 44.0 ps, Micron TN-41-13 rev B; Allwinner H616 HW design guide v1.0)",
+    "DDR_CS_N is 57.8 ps longer than CK DDR_CK_P/DDR_CK_N (command/address vs CK; allowed 44.0 ps, Micron TN-41-13 rev B; Allwinner H616 HW design guide v1.0)",
+    "DDR_ODT is 53.4 ps longer than CK DDR_CK_P/DDR_CK_N (command/address vs CK; allowed 44.0 ps, Micron TN-41-13 rev B; Allwinner H616 HW design guide v1.0)",
+    "DDR_CK_N: 3.0 mm of track has no solid GND/DDR-supply plane on a neighbouring layer within 12 mil of its edges (worst: 1.2 mm on B.Cu from (154.27, 104.23) to (154.27, 105.40), over In4.Cu; RK3588 Hardware Design Guide V1.0 \u00a73.4.3.2 items 4 and 6)",
+    "DDR_CK_P: 3.4 mm of track has no solid GND/DDR-supply plane on a neighbouring layer within 12 mil of its edges (worst: 0.9 mm on B.Cu from (149.22, 103.45) to (148.60, 104.08), over In4.Cu; RK3588 Hardware Design Guide V1.0 \u00a73.4.3.2 items 4 and 6)"
+   ]
+  },
+  "high_speed": {
+   "counts": {
+    "error": 14
+   },
+   "issues": [
+    "DDR_CK: DDR_CK_P/DDR_CK_N skew 0.50 mm (allowed 0.1 mm)"
+   ]
+  },
+  "pin_paths": {
+   "DDR_CK_N": {
+    "basis": "clock",
+    "origin": "U1.U14",
+    "attachments": [
+     "CD16.2",
+     "RD4.2"
+    ],
+    "loads": [
+     {
+      "xy_mm": [
+       153.189,
+       103.461
+      ],
+      "mm": 11.83698290732296,
+      "ps": 80.51661166002849
+     }
+    ]
+   },
+   "DDR_CK_P": {
+    "basis": "clock",
+    "origin": "U1.T14",
+    "attachments": [
+     "CD16.1",
+     "RD4.1"
+    ],
+    "loads": [
+     {
+      "xy_mm": [
+       153.189,
+       104.261
+      ],
+      "mm": 11.333562584208876,
+      "ps": 76.2242092767401
+     }
+    ]
+   },
+   "DDR_VREF": {
+    "basis": "divider",
+    "origin": "RD2.2",
+    "attachments": [
+     "CD14.1",
+     "CD15.1",
+     "RD3.1"
+    ],
+    "loads": [
+     {
+      "xy_mm": [
+       152.389,
+       101.861
+      ],
+      "mm": 14.091516385064837
+     },
+     {
+      "xy_mm": [
+       157.989,
+       105.061
+      ],
+      "mm": 5.450796941303685
+     }
+    ]
+   }
+  },
+  "route_quality": {
+   "counts": {
+    "warning": 18,
+    "error": 15
+   },
+   "issues": [
+    "DDR_CK_P: routed length is 1.65x the shortest octilinear path (meanders excluded)"
+   ]
+  },
+  "coupling": {
+   "P": {
+    "length_mm": 6.8916585993586565,
+    "parallel_mm": 4.683086835548631,
+    "matched_mm": 4.683086835548631,
+    "parallel_percent": 67.95297195923841,
+    "in_band_percent": 67.95297195923841,
+    "sections": [
+     {
+      "mm": 0.5499999999999972,
+      "width": 0.1,
+      "gap": 0.15,
+      "estimated_ohm": 109.69108424269899
+     },
+     {
+      "mm": 0.8700000000000045,
+      "width": 0.1,
+      "gap": 0.15,
+      "estimated_ohm": 109.69108424269899
+     },
+     {
+      "mm": 0.12700000000000955,
+      "width": 0.1,
+      "gap": 0.15,
+      "estimated_ohm": 109.69108424269899
+     },
+     {
+      "mm": 1.8497591326541665,
+      "width": 0.1,
+      "gap": 0.15030252169485833,
+      "estimated_ohm": 109.7144326082959
+     },
+     {
+      "mm": 0.5499999999999972,
+      "width": 0.1,
+      "gap": 0.15,
+      "estimated_ohm": 109.69108424269899
+     },
+     {
+      "mm": 0.0003277028944368432,
+      "width": 0.1,
+      "gap": 0.1499997852215337,
+      "estimated_ohm": 109.69106763500453
+     },
+     {
+      "mm": 0.7360000000000184,
+      "width": 0.1,
+      "gap": 0.15,
+      "estimated_ohm": 109.69108424269899
+     }
+    ]
+   },
+   "N": {
+    "length_mm": 7.947323811127352,
+    "parallel_mm": 4.682791339584025,
+    "matched_mm": 4.682791339584025,
+    "parallel_percent": 58.92287077855655,
+    "in_band_percent": 58.92287077855655,
+    "sections": [
+     {
+      "mm": 0.7360000000000184,
+      "width": 0.1,
+      "gap": 0.15,
+      "estimated_ohm": 109.69108424269899
+     },
+     {
+      "mm": 1.849791339583998,
+      "width": 0.1,
+      "gap": 0.15031580054002722,
+      "estimated_ohm": 109.71545544373318
+     },
+     {
+      "mm": 0.8700000000000045,
+      "width": 0.1,
+      "gap": 0.15,
+      "estimated_ohm": 109.69108424269899
+     },
+     {
+      "mm": 0.5499999999999972,
+      "width": 0.1,
+      "gap": 0.15,
+      "estimated_ohm": 109.69108424269899
+     },
+     {
+      "mm": 0.5499999999999972,
+      "width": 0.1,
+      "gap": 0.15,
+      "estimated_ohm": 109.69108424269899
+     },
+     {
+      "mm": 0.12700000000000955,
+      "width": 0.1,
+      "gap": 0.15,
+      "estimated_ohm": 109.69108424269899
+     }
+    ]
+   },
+   "parallel_fraction": 0.6311671458357031,
+   "in_band_fraction": 0.6311671458357031
+  },
+  "v366": {
+   "ddr": {
+    "counts": {
+     "info": 2,
+     "error": 87,
+     "warning": 1
+    },
+    "issues": [
+     "DDR_CK_P is 4.3 ps shorter than DDR_CK_N (CK P/N skew; allowed 2.0 ps, Micron TN-41-13 rev B; Allwinner H616 HW design guide v1.0)",
+     "DDR_A1 is 44.5 ps longer than CK DDR_CK_P/DDR_CK_N (command/address vs CK; allowed 44.0 ps, Micron TN-41-13 rev B; Allwinner H616 HW design guide v1.0)",
+     "DDR_A10 is 49.2 ps longer than CK DDR_CK_P/DDR_CK_N (command/address vs CK; allowed 44.0 ps, Micron TN-41-13 rev B; Allwinner H616 HW design guide v1.0)",
+     "DDR_A11 is 51.2 ps longer than CK DDR_CK_P/DDR_CK_N (command/address vs CK; allowed 44.0 ps, Micron TN-41-13 rev B; Allwinner H616 HW design guide v1.0)",
+     "DDR_A12 is 53.4 ps longer than CK DDR_CK_P/DDR_CK_N (command/address vs CK; allowed 44.0 ps, Micron TN-41-13 rev B; Allwinner H616 HW design guide v1.0)",
+     "DDR_A15 is 55.2 ps longer than CK DDR_CK_P/DDR_CK_N (command/address vs CK; allowed 44.0 ps, Micron TN-41-13 rev B; Allwinner H616 HW design guide v1.0)",
+     "DDR_A2 is 61.7 ps longer than CK DDR_CK_P/DDR_CK_N (command/address vs CK; allowed 44.0 ps, Micron TN-41-13 rev B; Allwinner H616 HW design guide v1.0)",
+     "DDR_A3 is 61.2 ps longer than CK DDR_CK_P/DDR_CK_N (command/address vs CK; allowed 44.0 ps, Micron TN-41-13 rev B; Allwinner H616 HW design guide v1.0)",
+     "DDR_A5 is 60.8 ps longer than CK DDR_CK_P/DDR_CK_N (command/address vs CK; allowed 44.0 ps, Micron TN-41-13 rev B; Allwinner H616 HW design guide v1.0)",
+     "DDR_BA0 is 54.2 ps longer than CK DDR_CK_P/DDR_CK_N (command/address vs CK; allowed 44.0 ps, Micron TN-41-13 rev B; Allwinner H616 HW design guide v1.0)",
+     "DDR_CS_N is 55.6 ps longer than CK DDR_CK_P/DDR_CK_N (command/address vs CK; allowed 44.0 ps, Micron TN-41-13 rev B; Allwinner H616 HW design guide v1.0)",
+     "DDR_ODT is 51.2 ps longer than CK DDR_CK_P/DDR_CK_N (command/address vs CK; allowed 44.0 ps, Micron TN-41-13 rev B; Allwinner H616 HW design guide v1.0)",
+     "DDR_CK_N: 3.0 mm of track has no solid GND/DDR-supply plane on a neighbouring layer within 12 mil of its edges (worst: 1.2 mm on B.Cu from (154.27, 104.23) to (154.27, 105.40), over In4.Cu; RK3588 Hardware Design Guide V1.0 \u00a73.4.3.2 items 4 and 6)",
+     "DDR_CK_P: 3.4 mm of track has no solid GND/DDR-supply plane on a neighbouring layer within 12 mil of its edges (worst: 0.9 mm on B.Cu from (149.22, 103.45) to (148.60, 104.08), over In4.Cu; RK3588 Hardware Design Guide V1.0 \u00a73.4.3.2 items 4 and 6)"
+    ]
+   },
+   "pins": [
+    {
+     "xy_mm": [
+      153.189,
+      104.261
+     ],
+     "mm": 11.697013905653439,
+     "ps": 78.42997462235977
+    },
+    {
+     "xy_mm": [
+      153.189,
+      103.461
+     ],
+     "mm": 12.200432521660785,
+     "ps": 82.72236718749113
+    }
+   ],
+   "ca_misses": 11,
+   "high_speed": {
+    "counts": {
+     "error": 13
+    },
+    "issues": [
+     "DDR_CK: DDR_CK_P/DDR_CK_N skew 0.50 mm (allowed 0.1 mm)"
+    ]
+   },
+   "route_quality": {
+    "counts": {
+     "warning": 18,
+     "error": 15
+    },
+    "issues": [
+     "DDR_CK_P: routed length is 1.65x the shortest octilinear path (meanders excluded)"
+    ]
+   }
+  }
+ },
+ {
+  "name": "ga3640",
+  "role": "tall",
+  "sha256": "8ce8dc20a924d802bab2451d0f6fb2679efe14866dff7d5a00f5fd9b9c04b945",
+  "refill": {
+   "opens": 33,
+   "violations": 0,
+   "parity": 0
+  },
+  "clock": {
+   "DDR_CK_N": {
+    "all_trace_mm": 16.558026081180472,
+    "mm_with_spans": 14.623034576819418,
+    "estimated_ps": 100.29039761591221,
+    "vias": 2,
+    "segments": 27,
+    "geometry": {
+     "B.Cu": {
+      "reference": [
+       "In4.Cu"
+      ],
+      "mm": 2.950937061596071,
+      "width_mm": [
+       0.1
+      ],
+      "z0_ohm": [
+       60.881591058489434
+      ],
+      "over_ground_mm": 0.0,
+      "over_ground_or_ddr_supply_mm": 2.380035756778306,
+      "track_area_mm2": 0.28472477334291046,
+      "exposed_area_mm2": 0.06427711038093313
+     },
+     "F.Cu": {
+      "reference": [
+       "In1.Cu"
+      ],
+      "mm": 2.8737111247470204,
+      "width_mm": [
+       0.093,
+       0.1
+      ],
+      "z0_ohm": [
+       60.881591058489434,
+       62.731834201377545
+      ],
+      "over_ground_mm": 2.27731313614163,
+      "over_ground_or_ddr_supply_mm": 2.27731313614163,
+      "track_area_mm2": 0.2924230245533109,
+      "exposed_area_mm2": 0.06642386374828123
+     },
+     "In2.Cu": {
+      "reference": [
+       "In1.Cu",
+       "In3.Cu"
+      ],
+      "mm": 10.733377894837382,
+      "width_mm": [
+       0.115
+      ],
+      "z0_ohm": [
+       54.19918429337975
+      ],
+      "over_ground_mm": 10.170772222267665,
+      "over_ground_or_ddr_supply_mm": 10.170772222267665,
+      "track_area_mm2": 1.2439032853461316,
+      "exposed_area_mm2": 0.07457353648825465
+     }
+    }
+   },
+   "DDR_CK_P": {
+    "all_trace_mm": 17.06771848338599,
+    "mm_with_spans": 14.691631931575031,
+    "estimated_ps": 100.05784249067398,
+    "vias": 2,
+    "segments": 32,
+    "geometry": {
+     "B.Cu": {
+      "reference": [
+       "In4.Cu"
+      ],
+      "mm": 3.392034523259587,
+      "width_mm": [
+       0.1
+      ],
+      "z0_ohm": [
+       60.881591058489434
+      ],
+      "over_ground_mm": 0.0,
+      "over_ground_or_ddr_supply_mm": 2.8392191536927665,
+      "track_area_mm2": 0.30450377826881053,
+      "exposed_area_mm2": 0.0629765547277426
+     },
+     "F.Cu": {
+      "reference": [
+       "In1.Cu"
+      ],
+      "mm": 3.4259560134015907,
+      "width_mm": [
+       0.1
+      ],
+      "z0_ohm": [
+       60.881591058489434
+      ],
+      "over_ground_mm": 2.8295579222961718,
+      "over_ground_or_ddr_supply_mm": 2.8295579222961718,
+      "track_area_mm2": 0.35750548610262534,
+      "exposed_area_mm2": 0.06707544585003812
+     },
+     "In2.Cu": {
+      "reference": [
+       "In1.Cu",
+       "In3.Cu"
+      ],
+      "mm": 10.249727946724812,
+      "width_mm": [
+       0.115
+      ],
+      "z0_ohm": [
+       54.19918429337975
+      ],
+      "over_ground_mm": 9.676028462836475,
+      "over_ground_or_ddr_supply_mm": 9.676028462836475,
+      "track_area_mm2": 1.1883567582229333,
+      "exposed_area_mm2": 0.07576618147356232
+     }
+    }
+   }
+  },
+  "derived": {
+   "skew_estimated_ps": 0.2325551252382354,
+   "skew_mm_with_spans": 0.06859735475561379,
+   "mean_ps": 100.1741200532931
+  },
+  "ddr": {
+   "counts": {
+    "info": 2,
+    "error": 75,
+    "warning": 1
+   },
+   "issues": [
+    "DDR_CK_N: 3.0 mm of track has no solid GND/DDR-supply plane on a neighbouring layer within 12 mil of its edges (worst: 1.2 mm on B.Cu from (154.27, 104.23) to (154.27, 105.40), over In4.Cu; RK3588 Hardware Design Guide V1.0 \u00a73.4.3.2 items 4 and 6)",
+    "DDR_CK_P: 3.4 mm of track has no solid GND/DDR-supply plane on a neighbouring layer within 12 mil of its edges (worst: 0.9 mm on B.Cu from (149.22, 103.45) to (148.60, 104.08), over In4.Cu; RK3588 Hardware Design Guide V1.0 \u00a73.4.3.2 items 4 and 6)"
+   ]
+  },
+  "high_speed": {
+   "counts": {
+    "error": 13
+   },
+   "issues": []
+  },
+  "pin_paths": {
+   "DDR_CK_N": {
+    "basis": "clock",
+    "origin": "U1.U14",
+    "attachments": [
+     "CD16.2",
+     "RD4.2"
+    ],
+    "loads": [
+     {
+      "xy_mm": [
+       153.189,
+       103.461
+      ],
+      "mm": 14.623034576819418,
+      "ps": 100.29039761591221
+     }
+    ]
+   },
+   "DDR_CK_P": {
+    "basis": "clock",
+    "origin": "U1.T14",
+    "attachments": [
+     "CD16.1",
+     "RD4.1"
+    ],
+    "loads": [
+     {
+      "xy_mm": [
+       153.189,
+       104.261
+      ],
+      "mm": 14.691631931575031,
+      "ps": 100.05784249067398
+     }
+    ]
+   },
+   "DDR_VREF": {
+    "basis": "divider",
+    "origin": "RD2.2",
+    "attachments": [
+     "CD14.1",
+     "CD15.1",
+     "RD3.1"
+    ],
+    "loads": [
+     {
+      "xy_mm": [
+       152.389,
+       101.861
+      ],
+      "mm": 14.091516385064837
+     },
+     {
+      "xy_mm": [
+       157.989,
+       105.061
+      ],
+      "mm": 5.450796941303685
+     }
+    ]
+   }
+  },
+  "route_quality": {
+   "counts": {
+    "error": 17,
+    "warning": 19
+   },
+   "issues": [
+    "DDR_CK_N: 1 isolated tall bumps (a single U-turn taller than 15 W acts as a stub) (picture: build/rea/routing/DDR_CK.png)",
+    "DDR_CK_N: routed length is 1.971x the shortest octilinear path (meanders excluded)",
+    "DDR_CK_P: 1 isolated tall bumps (a single U-turn taller than 15 W acts as a stub) (picture: build/rea/routing/DDR_CK.png)",
+    "DDR_CK_P: routed length is 2.054x the shortest octilinear path (meanders excluded)"
+   ]
+  },
+  "projections": [
+   {
+    "net": "DDR_CK_N",
+    "layer": "In2.Cu",
+    "reference_layer": "In1.Cu",
+    "reference_net": "GND",
+    "rerouted": true,
+    "before_trace_mm": 7.947323811127351,
+    "trace_mm": 10.733377894837382,
+    "before_mm": 7.39632411567203,
+    "after_mm": 10.170772222267663,
+    "before_gap_mm": 0.5509996954553212,
+    "after_gap_mm": 0.5626056725697184,
+    "exits": [
+     {
+      "via_mm": [
+       149.223186,
+       102.544607
+      ],
+      "before_mm": 0.275499536739475,
+      "after_mm": 0.2754994085519911,
+      "hausdorff_mm": 0.0002657652402485121,
+      "outside_prior_corridor_mm": 0.0
+     }
+    ],
+    "flagged_gap_mm": 0.2871062640177273
+   },
+   {
+    "net": "DDR_CK_N",
+    "layer": "In2.Cu",
+    "reference_layer": "In3.Cu",
+    "reference_net": "GND",
+    "rerouted": true,
+    "before_trace_mm": 7.947323811127351,
+    "trace_mm": 10.733377894837382,
+    "before_mm": 7.39632411567203,
+    "after_mm": 10.170772222267663,
+    "before_gap_mm": 0.5509996954553212,
+    "after_gap_mm": 0.5626056725697184,
+    "exits": [
+     {
+      "via_mm": [
+       149.223186,
+       102.544607
+      ],
+      "before_mm": 0.275499536739475,
+      "after_mm": 0.2754994085519911,
+      "hausdorff_mm": 0.0002657652402485121,
+      "outside_prior_corridor_mm": 0.0
+     }
+    ],
+    "flagged_gap_mm": 0.2871062640177273
+   },
+   {
+    "net": "DDR_CK_P",
+    "layer": "In2.Cu",
+    "reference_layer": "In1.Cu",
+    "reference_net": "GND",
+    "rerouted": true,
+    "before_trace_mm": 6.891658599358657,
+    "trace_mm": 10.249727946724812,
+    "before_mm": 6.340658244735581,
+    "after_mm": 9.676028462836475,
+    "before_gap_mm": 0.5510003546230771,
+    "after_gap_mm": 0.5736994838883367,
+    "exits": [
+     {
+      "via_mm": [
+       149.223186,
+       103.094607
+      ],
+      "before_mm": 0.2755002366860671,
+      "after_mm": 0.27549999999999386,
+      "hausdorff_mm": 0.0003611288999252338,
+      "outside_prior_corridor_mm": 0.0
+     }
+    ],
+    "flagged_gap_mm": 0.29819948388834283
+   },
+   {
+    "net": "DDR_CK_P",
+    "layer": "In2.Cu",
+    "reference_layer": "In3.Cu",
+    "reference_net": "GND",
+    "rerouted": true,
+    "before_trace_mm": 6.891658599358657,
+    "trace_mm": 10.249727946724812,
+    "before_mm": 6.340658244735581,
+    "after_mm": 9.676028462836475,
+    "before_gap_mm": 0.5510003546230771,
+    "after_gap_mm": 0.5736994838883367,
+    "exits": [
+     {
+      "via_mm": [
+       149.223186,
+       103.094607
+      ],
+      "before_mm": 0.2755002366860671,
+      "after_mm": 0.27549999999999386,
+      "hausdorff_mm": 0.0003611288999252338,
+      "outside_prior_corridor_mm": 0.0
+     }
+    ],
+    "flagged_gap_mm": 0.29819948388834283
+   }
+  ],
+  "regressions": [
+   {
+    "net": "DDR_CK_N",
+    "layer": "In2.Cu",
+    "reference_layer": "In1.Cu",
+    "reference_net": "GND",
+    "mm": 0.2871062640177273,
+    "endpoints_mm": [
+     [
+      153.998384,
+      104.19843499999998
+     ],
+     [
+      154.273884,
+      104.226455
+     ]
+    ]
+   },
+   {
+    "net": "DDR_CK_N",
+    "layer": "In2.Cu",
+    "reference_layer": "In3.Cu",
+    "reference_net": "GND",
+    "mm": 0.2871062640177273,
+    "endpoints_mm": [
+     [
+      153.998384,
+      104.19843499999998
+     ],
+     [
+      154.273884,
+      104.226455
+     ]
+    ]
+   },
+   {
+    "net": "DDR_CK_P",
+    "layer": "In2.Cu",
+    "reference_layer": "In1.Cu",
+    "reference_net": "GND",
+    "mm": 0.29819948388834283,
+    "endpoints_mm": [
+     [
+      153.81412226547116,
+      104.34651326547116
+     ],
+     [
+      153.884974,
+      104.615365
+     ]
+    ]
+   },
+   {
+    "net": "DDR_CK_P",
+    "layer": "In2.Cu",
+    "reference_layer": "In3.Cu",
+    "reference_net": "GND",
+    "mm": 0.29819948388834283,
+    "endpoints_mm": [
+     [
+      153.81412226547116,
+      104.34651326547116
+     ],
+     [
+      153.884974,
+      104.615365
+     ]
+    ]
+   }
+  ],
+  "coupling": {
+   "P": {
+    "length_mm": 10.249727946724812,
+    "parallel_mm": 8.923019025199155,
+    "matched_mm": 8.923019025199155,
+    "parallel_percent": 87.05615477384849,
+    "in_band_percent": 87.05615477384849,
+    "sections": [
+     {
+      "mm": 0.21661509134868107,
+      "width": 0.115,
+      "gap": 0.11999986765953867,
+      "estimated_ohm": 99.96211073606435
+     },
+     {
+      "mm": 0.2511440000000107,
+      "width": 0.115,
+      "gap": 0.11999999999999943,
+      "estimated_ohm": 99.9621246438232
+     },
+     {
+      "mm": 0.21661509134870113,
+      "width": 0.115,
+      "gap": 0.17091155590497892,
+      "estimated_ohm": 103.92415924465935
+     },
+     {
+      "mm": 1.3186599999999942,
+      "width": 0.115,
+      "gap": 0.19200000000000217,
+      "estimated_ohm": 104.95782333377403
+     },
+     {
+      "mm": 0.21661509134870116,
+      "width": 0.115,
+      "gap": 0.11999986765952862,
+      "estimated_ohm": 99.9621107360633
+     },
+     {
+      "mm": 1.8356746598044074,
+      "width": 0.115,
+      "gap": 0.11999986765953811,
+      "estimated_ohm": 99.9621107360643
+     },
+     {
+      "mm": 0.37154599999999505,
+      "width": 0.115,
+      "gap": 0.11999999999999943,
+      "estimated_ohm": 99.9621246438232
+     },
+     {
+      "mm": 2.139766999999992,
+      "width": 0.115,
+      "gap": 0.11999999999998522,
+      "estimated_ohm": 99.96212464382171
+     },
+     {
+      "mm": 0.21661509134868104,
+      "width": 0.115,
+      "gap": 0.1709115559049842,
+      "estimated_ohm": 103.92415924465965
+     },
+     {
+      "mm": 2.139766999999992,
+      "width": 0.115,
+      "gap": 0.12000000000001364,
+      "estimated_ohm": 99.9621246438247
+     }
+    ]
+   },
+   "N": {
+    "length_mm": 10.733377894837382,
+    "parallel_mm": 8.923019025199158,
+    "matched_mm": 8.923019025199158,
+    "parallel_percent": 83.13337248184486,
+    "in_band_percent": 83.13337248184486,
+    "sections": [
+     {
+      "mm": 0.37154599999999505,
+      "width": 0.115,
+      "gap": 0.11999999999999943,
+      "estimated_ohm": 99.9621246438232
+     },
+     {
+      "mm": 0.21661509134868107,
+      "width": 0.115,
+      "gap": 0.17091155590498208,
+      "estimated_ohm": 103.92415924465953
+     },
+     {
+      "mm": 0.21661509134870116,
+      "width": 0.115,
+      "gap": 0.17091155590497203,
+      "estimated_ohm": 103.92415924465897
+     },
+     {
+      "mm": 0.21661509134868104,
+      "width": 0.115,
+      "gap": 0.11999986765953417,
+      "estimated_ohm": 99.96211073606388
+     },
+     {
+      "mm": 1.3186599999999942,
+      "width": 0.115,
+      "gap": 0.19200000000000217,
+      "estimated_ohm": 104.95782333377403
+     },
+     {
+      "mm": 2.139766999999992,
+      "width": 0.115,
+      "gap": 0.11999999999998522,
+      "estimated_ohm": 99.96212464382171
+     },
+     {
+      "mm": 0.2511440000000107,
+      "width": 0.115,
+      "gap": 0.11999999999999943,
+      "estimated_ohm": 99.9621246438232
+     },
+     {
+      "mm": 2.139766999999992,
+      "width": 0.115,
+      "gap": 0.12000000000001364,
+      "estimated_ohm": 99.9621246438247
+     },
+     {
+      "mm": 1.8356746598044087,
+      "width": 0.115,
+      "gap": 0.11999986765953864,
+      "estimated_ohm": 99.96211073606435
+     },
+     {
+      "mm": 0.21661509134870113,
+      "width": 0.115,
+      "gap": 0.11999986765952413,
+      "estimated_ohm": 99.96211073606281
+     }
+    ]
+   },
+   "parallel_fraction": 0.8504955455664649,
+   "in_band_fraction": 0.8504955455664649
+  },
+  "v366": {
+   "ddr": {
+    "counts": {
+     "info": 2,
+     "error": 75,
+     "warning": 1
+    },
+    "issues": [
+     "DDR_CK_N: 3.0 mm of track has no solid GND/DDR-supply plane on a neighbouring layer within 12 mil of its edges (worst: 1.2 mm on B.Cu from (154.27, 104.23) to (154.27, 105.40), over In4.Cu; RK3588 Hardware Design Guide V1.0 \u00a73.4.3.2 items 4 and 6)",
+     "DDR_CK_P: 3.4 mm of track has no solid GND/DDR-supply plane on a neighbouring layer within 12 mil of its edges (worst: 0.9 mm on B.Cu from (149.22, 103.45) to (148.60, 104.08), over In4.Cu; RK3588 Hardware Design Guide V1.0 \u00a73.4.3.2 items 4 and 6)"
+    ]
+   },
+   "pins": [
+    {
+     "xy_mm": [
+      153.189,
+      104.261
+     ],
+     "mm": 15.055083253019596,
+     "ps": 102.26360783629364
+    },
+    {
+     "xy_mm": [
+      153.189,
+      103.461
+     ],
+     "mm": 14.986486605370818,
+     "ps": 102.49616703394415
+    }
+   ],
+   "ca_misses": 0,
+   "high_speed": {
+    "counts": {
+     "error": 12
+    },
+    "issues": []
+   },
+   "route_quality": {
+    "counts": {
+     "error": 17,
+     "warning": 19
+    },
+    "issues": [
+     "DDR_CK_N: 1 isolated tall bumps (a single U-turn taller than 15 W acts as a stub) (picture: build/rea/routing/DDR_CK.png)",
+     "DDR_CK_N: routed length is 1.971x the shortest octilinear path (meanders excluded)",
+     "DDR_CK_P: 1 isolated tall bumps (a single U-turn taller than 15 W acts as a stub) (picture: build/rea/routing/DDR_CK.png)",
+     "DDR_CK_P: routed length is 2.054x the shortest octilinear path (meanders excluded)"
+    ]
+   }
+  }
+ },
+ {
+  "name": "gb3640",
+  "role": "short-exit",
+  "sha256": "f9516535af6cc05ee7ca66c377f67980868b3c3b2fb8fe6d8a569d796ebf5879",
+  "refill": {
+   "opens": 33,
+   "violations": 0,
+   "parity": 0
+  },
+  "clock": {
+   "DDR_CK_N": {
+    "all_trace_mm": 16.530493680985128,
+    "mm_with_spans": 14.595502176624066,
+    "estimated_ps": 100.09498856985724,
+    "vias": 2,
+    "segments": 33,
+    "geometry": {
+     "B.Cu": {
+      "reference": [
+       "In4.Cu"
+      ],
+      "mm": 2.950937061596071,
+      "width_mm": [
+       0.1
+      ],
+      "z0_ohm": [
+       60.881591058489434
+      ],
+      "over_ground_mm": 0.0,
+      "over_ground_or_ddr_supply_mm": 2.380035756778306,
+      "track_area_mm2": 0.28472477334291046,
+      "exposed_area_mm2": 0.06427711038093313
+     },
+     "F.Cu": {
+      "reference": [
+       "In1.Cu"
+      ],
+      "mm": 2.8737111247470204,
+      "width_mm": [
+       0.093,
+       0.1
+      ],
+      "z0_ohm": [
+       60.881591058489434,
+       62.731834201377545
+      ],
+      "over_ground_mm": 2.27731313614163,
+      "over_ground_or_ddr_supply_mm": 2.27731313614163,
+      "track_area_mm2": 0.2924230245533109,
+      "exposed_area_mm2": 0.06642386374828123
+     },
+     "In2.Cu": {
+      "reference": [
+       "In1.Cu",
+       "In3.Cu"
+      ],
+      "mm": 10.705845494642032,
+      "width_mm": [
+       0.115
+      ],
+      "z0_ohm": [
+       54.19918429337975
+      ],
+      "over_ground_mm": 10.140340327135712,
+      "over_ground_or_ddr_supply_mm": 10.140340327135712,
+      "track_area_mm2": 1.2402977578652619,
+      "exposed_area_mm2": 0.07477518604428417
+     }
+    }
+   },
+   "DDR_CK_P": {
+    "all_trace_mm": 17.044286588254028,
+    "mm_with_spans": 14.66820003644307,
+    "estimated_ps": 99.89153645696426,
+    "vias": 2,
+    "segments": 38,
+    "geometry": {
+     "B.Cu": {
+      "reference": [
+       "In4.Cu"
+      ],
+      "mm": 3.392034523259587,
+      "width_mm": [
+       0.1
+      ],
+      "z0_ohm": [
+       60.881591058489434
+      ],
+      "over_ground_mm": 0.0,
+      "over_ground_or_ddr_supply_mm": 2.8392191536927665,
+      "track_area_mm2": 0.30450377826881053,
+      "exposed_area_mm2": 0.0629765547277426
+     },
+     "F.Cu": {
+      "reference": [
+       "In1.Cu"
+      ],
+      "mm": 3.4259560134015907,
+      "width_mm": [
+       0.1
+      ],
+      "z0_ohm": [
+       60.881591058489434
+      ],
+      "over_ground_mm": 2.8295579222961718,
+      "over_ground_or_ddr_supply_mm": 2.8295579222961718,
+      "track_area_mm2": 0.35750548610262534,
+      "exposed_area_mm2": 0.06707544585003812
+     },
+     "In2.Cu": {
+      "reference": [
+       "In1.Cu",
+       "In3.Cu"
+      ],
+      "mm": 10.226296051592849,
+      "width_mm": [
+       0.115
+      ],
+      "z0_ohm": [
+       54.19918429337975
+      ],
+      "over_ground_mm": 9.652596491297,
+      "over_ground_or_ddr_supply_mm": 9.652596491297,
+      "track_area_mm2": 1.1852227888243303,
+      "exposed_area_mm2": 0.07563882669347727
+     }
+    }
+   }
+  },
+  "derived": {
+   "skew_estimated_ps": 0.20345211289297538,
+   "skew_mm_with_spans": 0.07269785981900334,
+   "mean_ps": 99.99326251341074
+  },
+  "ddr": {
+   "counts": {
+    "info": 2,
+    "error": 75,
+    "warning": 1
+   },
+   "issues": [
+    "DDR_CK_N: 3.0 mm of track has no solid GND/DDR-supply plane on a neighbouring layer within 12 mil of its edges (worst: 1.2 mm on B.Cu from (154.27, 104.23) to (154.27, 105.40), over In4.Cu; RK3588 Hardware Design Guide V1.0 \u00a73.4.3.2 items 4 and 6)",
+    "DDR_CK_P: 3.4 mm of track has no solid GND/DDR-supply plane on a neighbouring layer within 12 mil of its edges (worst: 0.9 mm on B.Cu from (149.22, 103.45) to (148.60, 104.08), over In4.Cu; RK3588 Hardware Design Guide V1.0 \u00a73.4.3.2 items 4 and 6)"
+   ]
+  },
+  "high_speed": {
+   "counts": {
+    "error": 13
+   },
+   "issues": []
+  },
+  "pin_paths": {
+   "DDR_CK_N": {
+    "basis": "clock",
+    "origin": "U1.U14",
+    "attachments": [
+     "CD16.2",
+     "RD4.2"
+    ],
+    "loads": [
+     {
+      "xy_mm": [
+       153.189,
+       103.461
+      ],
+      "mm": 14.595502176624066,
+      "ps": 100.09498856985724
+     }
+    ]
+   },
+   "DDR_CK_P": {
+    "basis": "clock",
+    "origin": "U1.T14",
+    "attachments": [
+     "CD16.1",
+     "RD4.1"
+    ],
+    "loads": [
+     {
+      "xy_mm": [
+       153.189,
+       104.261
+      ],
+      "mm": 14.66820003644307,
+      "ps": 99.89153645696426
+     }
+    ]
+   },
+   "DDR_VREF": {
+    "basis": "divider",
+    "origin": "RD2.2",
+    "attachments": [
+     "CD14.1",
+     "CD15.1",
+     "RD3.1"
+    ],
+    "loads": [
+     {
+      "xy_mm": [
+       152.389,
+       101.861
+      ],
+      "mm": 14.091516385064837
+     },
+     {
+      "xy_mm": [
+       157.989,
+       105.061
+      ],
+      "mm": 5.450796941303685
+     }
+    ]
+   }
+  },
+  "route_quality": {
+   "counts": {
+    "error": 15,
+    "warning": 17
+   },
+   "issues": []
+  },
+  "projections": [
+   {
+    "net": "DDR_CK_N",
+    "layer": "In2.Cu",
+    "reference_layer": "In1.Cu",
+    "reference_net": "GND",
+    "rerouted": true,
+    "before_trace_mm": 7.947323811127351,
+    "trace_mm": 10.705845494642032,
+    "before_mm": 7.39632411567203,
+    "after_mm": 10.140340327135712,
+    "before_gap_mm": 0.5509996954553212,
+    "after_gap_mm": 0.5655051675063204,
+    "exits": [
+     {
+      "via_mm": [
+       149.223186,
+       102.544607
+      ],
+      "before_mm": 0.275499536739475,
+      "after_mm": 0.2754994085519911,
+      "hausdorff_mm": 0.0002657652402485121,
+      "outside_prior_corridor_mm": 0.0
+     }
+    ],
+    "flagged_gap_mm": 0.2900057589543293
+   },
+   {
+    "net": "DDR_CK_N",
+    "layer": "In2.Cu",
+    "reference_layer": "In3.Cu",
+    "reference_net": "GND",
+    "rerouted": true,
+    "before_trace_mm": 7.947323811127351,
+    "trace_mm": 10.705845494642032,
+    "before_mm": 7.39632411567203,
+    "after_mm": 10.140340327135712,
+    "before_gap_mm": 0.5509996954553212,
+    "after_gap_mm": 0.5655051675063204,
+    "exits": [
+     {
+      "via_mm": [
+       149.223186,
+       102.544607
+      ],
+      "before_mm": 0.275499536739475,
+      "after_mm": 0.2754994085519911,
+      "hausdorff_mm": 0.0002657652402485121,
+      "outside_prior_corridor_mm": 0.0
+     }
+    ],
+    "flagged_gap_mm": 0.2900057589543293
+   },
+   {
+    "net": "DDR_CK_P",
+    "layer": "In2.Cu",
+    "reference_layer": "In1.Cu",
+    "reference_net": "GND",
+    "rerouted": true,
+    "before_trace_mm": 6.891658599358657,
+    "trace_mm": 10.22629605159285,
+    "before_mm": 6.340658244735581,
+    "after_mm": 9.652596491297002,
+    "before_gap_mm": 0.5510003546230771,
+    "after_gap_mm": 0.5736995602958488,
+    "exits": [
+     {
+      "via_mm": [
+       149.223186,
+       103.094607
+      ],
+      "before_mm": 0.2755002366860671,
+      "after_mm": 0.27549999999999386,
+      "hausdorff_mm": 0.0003611288999252338,
+      "outside_prior_corridor_mm": 0.0
+     }
+    ],
+    "flagged_gap_mm": 0.29819956029585487
+   },
+   {
+    "net": "DDR_CK_P",
+    "layer": "In2.Cu",
+    "reference_layer": "In3.Cu",
+    "reference_net": "GND",
+    "rerouted": true,
+    "before_trace_mm": 6.891658599358657,
+    "trace_mm": 10.22629605159285,
+    "before_mm": 6.340658244735581,
+    "after_mm": 9.652596491297002,
+    "before_gap_mm": 0.5510003546230771,
+    "after_gap_mm": 0.5736995602958488,
+    "exits": [
+     {
+      "via_mm": [
+       149.223186,
+       103.094607
+      ],
+      "before_mm": 0.2755002366860671,
+      "after_mm": 0.27549999999999386,
+      "hausdorff_mm": 0.0003611288999252338,
+      "outside_prior_corridor_mm": 0.0
+     }
+    ],
+    "flagged_gap_mm": 0.29819956029585487
+   }
+  ],
+  "regressions": [
+   {
+    "net": "DDR_CK_N",
+    "layer": "In2.Cu",
+    "reference_layer": "In1.Cu",
+    "reference_net": "GND",
+    "mm": 0.2900057589543293,
+    "endpoints_mm": [
+     [
+      153.998384,
+      104.191435
+     ],
+     [
+      154.273884,
+      104.226455
+     ]
+    ]
+   },
+   {
+    "net": "DDR_CK_N",
+    "layer": "In2.Cu",
+    "reference_layer": "In3.Cu",
+    "reference_net": "GND",
+    "mm": 0.2900057589543293,
+    "endpoints_mm": [
+     [
+      153.998384,
+      104.191435
+     ],
+     [
+      154.273884,
+      104.226455
+     ]
+    ]
+   },
+   {
+    "net": "DDR_CK_P",
+    "layer": "In2.Cu",
+    "reference_layer": "In1.Cu",
+    "reference_net": "GND",
+    "mm": 0.29819956029585487,
+    "endpoints_mm": [
+     [
+      153.8190719589112,
+      104.3444629589112
+     ],
+     [
+      153.884974,
+      104.615365
+     ]
+    ]
+   },
+   {
+    "net": "DDR_CK_P",
+    "layer": "In2.Cu",
+    "reference_layer": "In3.Cu",
+    "reference_net": "GND",
+    "mm": 0.29819956029585487,
+    "endpoints_mm": [
+     [
+      153.8190719589112,
+      104.3444629589112
+     ],
+     [
+      153.884974,
+      104.615365
+     ]
+    ]
+   }
+  ],
+  "coupling": {
+   "P": {
+    "length_mm": 10.226296051592849,
+    "parallel_mm": 8.318445666509371,
+    "matched_mm": 8.318445666509371,
+    "parallel_percent": 81.34368127562362,
+    "in_band_percent": 81.34368127562362,
+    "sections": [
+     {
+      "mm": 0.9966599999999914,
+      "width": 0.115,
+      "gap": 0.11999999999998522,
+      "estimated_ohm": 99.96212464382171
+     },
+     {
+      "mm": 0.7855529999999931,
+      "width": 0.115,
+      "gap": 0.12000000000001364,
+      "estimated_ohm": 99.9621246438247
+     },
+     {
+      "mm": 0.026144000000016376,
+      "width": 0.115,
+      "gap": 0.11999999999999943,
+      "estimated_ohm": 99.9621246438232
+     },
+     {
+      "mm": 0.4426600000000178,
+      "width": 0.115,
+      "gap": 0.19200000000000217,
+      "estimated_ohm": 104.95782333377403
+     },
+     {
+      "mm": 0.17136025735273694,
+      "width": 0.115,
+      "gap": 0.17091155590495466,
+      "estimated_ohm": 103.924159244658
+     },
+     {
+      "mm": 1.8356746598043874,
+      "width": 0.115,
+      "gap": 0.11999986765953811,
+      "estimated_ohm": 99.9621107360643
+     },
+     {
+      "mm": 0.17136025735275703,
+      "width": 0.115,
+      "gap": 0.170911555904962,
+      "estimated_ohm": 103.92415924465841
+     },
+     {
+      "mm": 0.17136025735274696,
+      "width": 0.115,
+      "gap": 0.119999867659536,
+      "estimated_ohm": 99.96211073606408
+     },
+     {
+      "mm": 0.13465999999999667,
+      "width": 0.115,
+      "gap": 0.11999999999999943,
+      "estimated_ohm": 99.9621246438232
+     },
+     {
+      "mm": 0.20054600000000278,
+      "width": 0.115,
+      "gap": 0.11999999999999943,
+      "estimated_ohm": 99.9621246438232
+     },
+     {
+      "mm": 1.2337670000000003,
+      "width": 0.115,
+      "gap": 0.12000000000001364,
+      "estimated_ohm": 99.9621246438247
+     },
+     {
+      "mm": 0.171360257352757,
+      "width": 0.115,
+      "gap": 0.119999867659536,
+      "estimated_ohm": 99.96211073606408
+     },
+     {
+      "mm": 0.6076599999999956,
+      "width": 0.115,
+      "gap": 0.11999999999998522,
+      "estimated_ohm": 99.96212464382171
+     },
+     {
+      "mm": 0.17136025735273694,
+      "width": 0.115,
+      "gap": 0.11999986765950717,
+      "estimated_ohm": 99.96211073606104
+     },
+     {
+      "mm": 0.171360257352757,
+      "width": 0.115,
+      "gap": 0.11999986765954605,
+      "estimated_ohm": 99.96211073606513
+     },
+     {
+      "mm": 1.026959462588477,
+      "width": 0.115,
+      "gap": 0.11999986765952948,
+      "estimated_ohm": 99.96211073606338
+     }
+    ]
+   },
+   "N": {
+    "length_mm": 10.705845494642032,
+    "parallel_mm": 8.31844566650937,
+    "matched_mm": 8.31844566650937,
+    "parallel_percent": 77.70003472096167,
+    "in_band_percent": 77.70003472096167,
+    "sections": [
+     {
+      "mm": 0.6076599999999956,
+      "width": 0.115,
+      "gap": 0.11999999999998522,
+      "estimated_ohm": 99.96212464382171
+     },
+     {
+      "mm": 0.9966599999999914,
+      "width": 0.115,
+      "gap": 0.11999999999998522,
+      "estimated_ohm": 99.96212464382171
+     },
+     {
+      "mm": 0.171360257352747,
+      "width": 0.115,
+      "gap": 0.11999986765953295,
+      "estimated_ohm": 99.96211073606375
+     },
+     {
+      "mm": 0.171360257352757,
+      "width": 0.115,
+      "gap": 0.17091155590496326,
+      "estimated_ohm": 103.92415924465848
+     },
+     {
+      "mm": 0.20054600000000278,
+      "width": 0.115,
+      "gap": 0.11999999999999943,
+      "estimated_ohm": 99.9621246438232
+     },
+     {
+      "mm": 0.17136025735275703,
+      "width": 0.115,
+      "gap": 0.11999986765953867,
+      "estimated_ohm": 99.96211073606435
+     },
+     {
+      "mm": 0.17136025735275703,
+      "width": 0.115,
+      "gap": 0.11999986765954872,
+      "estimated_ohm": 99.96211073606541
+     },
+     {
+      "mm": 1.0269594625884773,
+      "width": 0.115,
+      "gap": 0.11999986765952948,
+      "estimated_ohm": 99.96211073606338
+     },
+     {
+      "mm": 1.835674659804386,
+      "width": 0.115,
+      "gap": 0.11999986765953767,
+      "estimated_ohm": 99.96211073606425
+     },
+     {
+      "mm": 0.026144000000016376,
+      "width": 0.115,
+      "gap": 0.11999999999999943,
+      "estimated_ohm": 99.9621246438232
+     },
+     {
+      "mm": 1.2337670000000003,
+      "width": 0.115,
+      "gap": 0.12000000000001364,
+      "estimated_ohm": 99.9621246438247
+     },
+     {
+      "mm": 0.1713602573527369,
+      "width": 0.115,
+      "gap": 0.11999986765952124,
+      "estimated_ohm": 99.96211073606251
+     },
+     {
+      "mm": 0.13465999999999667,
+      "width": 0.115,
+      "gap": 0.11999999999999943,
+      "estimated_ohm": 99.9621246438232
+     },
+     {
+      "mm": 0.7855529999999931,
+      "width": 0.115,
+      "gap": 0.12000000000001364,
+      "estimated_ohm": 99.9621246438247
+     },
+     {
+      "mm": 0.4426600000000178,
+      "width": 0.115,
+      "gap": 0.19200000000000217,
+      "estimated_ohm": 104.95782333377403
+     },
+     {
+      "mm": 0.1713602573527369,
+      "width": 0.115,
+      "gap": 0.17091155590496798,
+      "estimated_ohm": 103.92415924465875
+     }
+    ]
+   },
+   "parallel_fraction": 0.7948012054223501,
+   "in_band_fraction": 0.7948012054223501
+  },
+  "v366": {
+   "ddr": {
+    "counts": {
+     "info": 2,
+     "error": 75,
+     "warning": 1
+    },
+    "issues": [
+     "DDR_CK_N: 3.0 mm of track has no solid GND/DDR-supply plane on a neighbouring layer within 12 mil of its edges (worst: 1.2 mm on B.Cu from (154.27, 104.23) to (154.27, 105.40), over In4.Cu; RK3588 Hardware Design Guide V1.0 \u00a73.4.3.2 items 4 and 6)",
+     "DDR_CK_P: 3.4 mm of track has no solid GND/DDR-supply plane on a neighbouring layer within 12 mil of its edges (worst: 0.9 mm on B.Cu from (149.22, 103.45) to (148.60, 104.08), over In4.Cu; RK3588 Hardware Design Guide V1.0 \u00a73.4.3.2 items 4 and 6)"
+    ]
+   },
+   "pins": [
+    {
+     "xy_mm": [
+      153.189,
+      104.261
+     ],
+     "mm": 15.031651357887633,
+     "ps": 102.09730180258394
+    },
+    {
+     "xy_mm": [
+      153.189,
+      103.461
+     ],
+     "mm": 14.958954205175466,
+     "ps": 102.3007579878892
+    }
+   ],
+   "ca_misses": 0,
+   "high_speed": {
+    "counts": {
+     "error": 12
+    },
+    "issues": []
+   },
+   "route_quality": {
+    "counts": {
+     "error": 15,
+     "warning": 17
+    },
+    "issues": []
+   }
+  }
+ },
+ {
+  "name": "gc3640",
+  "role": "after",
+  "sha256": "5fcdbc591ad8356e837d1baf45295760280d80e082c283947d6bd9f0f581c97e",
+  "refill": {
+   "opens": 33,
+   "violations": 0,
+   "parity": 0
+  },
+  "clock": {
+   "DDR_CK_N": {
+    "all_trace_mm": 16.516493680985107,
+    "mm_with_spans": 14.581502176624047,
+    "estimated_ps": 99.99562467040198,
+    "vias": 2,
+    "segments": 33,
+    "geometry": {
+     "B.Cu": {
+      "reference": [
+       "In4.Cu"
+      ],
+      "mm": 2.950937061596071,
+      "width_mm": [
+       0.1
+      ],
+      "z0_ohm": [
+       60.881591058489434
+      ],
+      "over_ground_mm": 0.0,
+      "over_ground_or_ddr_supply_mm": 2.380035756778306,
+      "track_area_mm2": 0.28472477334291046,
+      "exposed_area_mm2": 0.06427711038093313
+     },
+     "F.Cu": {
+      "reference": [
+       "In1.Cu"
+      ],
+      "mm": 2.8737111247470204,
+      "width_mm": [
+       0.093,
+       0.1
+      ],
+      "z0_ohm": [
+       60.881591058489434,
+       62.731834201377545
+      ],
+      "over_ground_mm": 2.27731313614163,
+      "over_ground_or_ddr_supply_mm": 2.27731313614163,
+      "track_area_mm2": 0.2924230245533109,
+      "exposed_area_mm2": 0.06642386374828123
+     },
+     "In2.Cu": {
+      "reference": [
+       "In1.Cu",
+       "In3.Cu"
+      ],
+      "mm": 10.691845494642013,
+      "width_mm": [
+       0.115
+      ],
+      "z0_ohm": [
+       54.19918429337975
+      ],
+      "over_ground_mm": 10.14084608609,
+      "over_ground_or_ddr_supply_mm": 10.14084608609,
+      "track_area_mm2": 1.2386877578652602,
+      "exposed_area_mm2": 0.07378851003199034
+     }
+    }
+   },
+   "DDR_CK_P": {
+    "all_trace_mm": 17.031926198560818,
+    "mm_with_spans": 14.655839646749863,
+    "estimated_ps": 99.80380956277125,
+    "vias": 2,
+    "segments": 39,
+    "geometry": {
+     "B.Cu": {
+      "reference": [
+       "In4.Cu"
+      ],
+      "mm": 3.392034523259587,
+      "width_mm": [
+       0.1
+      ],
+      "z0_ohm": [
+       60.881591058489434
+      ],
+      "over_ground_mm": 0.0,
+      "over_ground_or_ddr_supply_mm": 2.8392191536927665,
+      "track_area_mm2": 0.30450377826881053,
+      "exposed_area_mm2": 0.0629765547277426
+     },
+     "F.Cu": {
+      "reference": [
+       "In1.Cu"
+      ],
+      "mm": 3.4259560134015907,
+      "width_mm": [
+       0.1
+      ],
+      "z0_ohm": [
+       60.881591058489434
+      ],
+      "over_ground_mm": 2.8295579222961718,
+      "over_ground_or_ddr_supply_mm": 2.8295579222961718,
+      "track_area_mm2": 0.35750548610262534,
+      "exposed_area_mm2": 0.06707544585003812
+     },
+     "In2.Cu": {
+      "reference": [
+       "In1.Cu",
+       "In3.Cu"
+      ],
+      "mm": 10.213935661899642,
+      "width_mm": [
+       0.115
+      ],
+      "z0_ohm": [
+       54.19918429337975
+      ],
+      "over_ground_mm": 9.66293554624088,
+      "over_ground_or_ddr_supply_mm": 9.66293554624088,
+      "track_area_mm2": 1.1837281270998568,
+      "exposed_area_mm2": 0.07372918296368677
+     }
+    }
+   }
+  },
+  "derived": {
+   "skew_estimated_ps": 0.19181510763073106,
+   "skew_mm_with_spans": 0.07433747012581549,
+   "mean_ps": 99.89971711658661
+  },
+  "ddr": {
+   "counts": {
+    "info": 2,
+    "error": 75,
+    "warning": 1
+   },
+   "issues": [
+    "DDR_CK_N: 3.0 mm of track has no solid GND/DDR-supply plane on a neighbouring layer within 12 mil of its edges (worst: 1.2 mm on B.Cu from (154.27, 104.23) to (154.27, 105.40), over In4.Cu; RK3588 Hardware Design Guide V1.0 \u00a73.4.3.2 items 4 and 6)",
+    "DDR_CK_P: 3.4 mm of track has no solid GND/DDR-supply plane on a neighbouring layer within 12 mil of its edges (worst: 0.9 mm on B.Cu from (149.22, 103.45) to (148.60, 104.08), over In4.Cu; RK3588 Hardware Design Guide V1.0 \u00a73.4.3.2 items 4 and 6)"
+   ]
+  },
+  "high_speed": {
+   "counts": {
+    "error": 13
+   },
+   "issues": []
+  },
+  "pin_paths": {
+   "DDR_CK_N": {
+    "basis": "clock",
+    "origin": "U1.U14",
+    "attachments": [
+     "CD16.2",
+     "RD4.2"
+    ],
+    "loads": [
+     {
+      "xy_mm": [
+       153.189,
+       103.461
+      ],
+      "mm": 14.581502176624047,
+      "ps": 99.99562467040198
+     }
+    ]
+   },
+   "DDR_CK_P": {
+    "basis": "clock",
+    "origin": "U1.T14",
+    "attachments": [
+     "CD16.1",
+     "RD4.1"
+    ],
+    "loads": [
+     {
+      "xy_mm": [
+       153.189,
+       104.261
+      ],
+      "mm": 14.655839646749863,
+      "ps": 99.80380956277125
+     }
+    ]
+   },
+   "DDR_VREF": {
+    "basis": "divider",
+    "origin": "RD2.2",
+    "attachments": [
+     "CD14.1",
+     "CD15.1",
+     "RD3.1"
+    ],
+    "loads": [
+     {
+      "xy_mm": [
+       152.389,
+       101.861
+      ],
+      "mm": 14.091516385064837
+     },
+     {
+      "xy_mm": [
+       157.989,
+       105.061
+      ],
+      "mm": 5.450796941303685
+     }
+    ]
+   }
+  },
+  "route_quality": {
+   "counts": {
+    "error": 15,
+    "warning": 17
+   },
+   "issues": []
+  },
+  "projections": [
+   {
+    "net": "DDR_CK_N",
+    "layer": "In2.Cu",
+    "reference_layer": "In1.Cu",
+    "reference_net": "GND",
+    "rerouted": true,
+    "before_trace_mm": 7.947323811127351,
+    "trace_mm": 10.691845494642013,
+    "before_mm": 7.39632411567203,
+    "after_mm": 10.14084608609,
+    "before_gap_mm": 0.5509996954553212,
+    "after_gap_mm": 0.5509994085520133,
+    "exits": [
+     {
+      "via_mm": [
+       149.223186,
+       102.544607
+      ],
+      "before_mm": 0.275499536739475,
+      "after_mm": 0.2754994085519911,
+      "hausdorff_mm": 0.0002657652402485121,
+      "outside_prior_corridor_mm": 0.0
+     },
+     {
+      "via_mm": [
+       154.273884,
+       104.226455
+      ],
+      "before_mm": 0.2755001587158462,
+      "after_mm": 0.2755000000000223,
+      "hausdorff_mm": 0.0002957235941920544,
+      "outside_prior_corridor_mm": 0.0
+     }
+    ],
+    "flagged_gap_mm": 0
+   },
+   {
+    "net": "DDR_CK_N",
+    "layer": "In2.Cu",
+    "reference_layer": "In3.Cu",
+    "reference_net": "GND",
+    "rerouted": true,
+    "before_trace_mm": 7.947323811127351,
+    "trace_mm": 10.691845494642013,
+    "before_mm": 7.39632411567203,
+    "after_mm": 10.14084608609,
+    "before_gap_mm": 0.5509996954553212,
+    "after_gap_mm": 0.5509994085520133,
+    "exits": [
+     {
+      "via_mm": [
+       149.223186,
+       102.544607
+      ],
+      "before_mm": 0.275499536739475,
+      "after_mm": 0.2754994085519911,
+      "hausdorff_mm": 0.0002657652402485121,
+      "outside_prior_corridor_mm": 0.0
+     },
+     {
+      "via_mm": [
+       154.273884,
+       104.226455
+      ],
+      "before_mm": 0.2755001587158462,
+      "after_mm": 0.2755000000000223,
+      "hausdorff_mm": 0.0002957235941920544,
+      "outside_prior_corridor_mm": 0.0
+     }
+    ],
+    "flagged_gap_mm": 0
+   },
+   {
+    "net": "DDR_CK_P",
+    "layer": "In2.Cu",
+    "reference_layer": "In1.Cu",
+    "reference_net": "GND",
+    "rerouted": true,
+    "before_trace_mm": 6.891658599358657,
+    "trace_mm": 10.213935661899644,
+    "before_mm": 6.340658244735581,
+    "after_mm": 9.66293554624088,
+    "before_gap_mm": 0.5510003546230771,
+    "after_gap_mm": 0.5510001156587644,
+    "exits": [
+     {
+      "via_mm": [
+       149.223186,
+       103.094607
+      ],
+      "before_mm": 0.2755002366860671,
+      "after_mm": 0.27549999999999386,
+      "hausdorff_mm": 0.0003611288999252338,
+      "outside_prior_corridor_mm": 0.0
+     },
+     {
+      "via_mm": [
+       153.884974,
+       104.615365
+      ],
+      "before_mm": 0.2755001179370099,
+      "after_mm": 0.27550011565877053,
+      "hausdorff_mm": 3.5430438929146065e-05,
+      "outside_prior_corridor_mm": 0.0
+     }
+    ],
+    "flagged_gap_mm": 0
+   },
+   {
+    "net": "DDR_CK_P",
+    "layer": "In2.Cu",
+    "reference_layer": "In3.Cu",
+    "reference_net": "GND",
+    "rerouted": true,
+    "before_trace_mm": 6.891658599358657,
+    "trace_mm": 10.213935661899644,
+    "before_mm": 6.340658244735581,
+    "after_mm": 9.66293554624088,
+    "before_gap_mm": 0.5510003546230771,
+    "after_gap_mm": 0.5510001156587644,
+    "exits": [
+     {
+      "via_mm": [
+       149.223186,
+       103.094607
+      ],
+      "before_mm": 0.2755002366860671,
+      "after_mm": 0.27549999999999386,
+      "hausdorff_mm": 0.0003611288999252338,
+      "outside_prior_corridor_mm": 0.0
+     },
+     {
+      "via_mm": [
+       153.884974,
+       104.615365
+      ],
+      "before_mm": 0.2755001179370099,
+      "after_mm": 0.27550011565877053,
+      "hausdorff_mm": 3.5430438929146065e-05,
+      "outside_prior_corridor_mm": 0.0
+     }
+    ],
+    "flagged_gap_mm": 0
+   }
+  ],
+  "regressions": [],
+  "coupling": {
+   "P": {
+    "length_mm": 10.213935661899642,
+    "parallel_mm": 8.17430858151954,
+    "matched_mm": 8.17430858151954,
+    "parallel_percent": 80.0309386323199,
+    "in_band_percent": 80.0309386323199,
+    "sections": [
+     {
+      "mm": 0.171360257352757,
+      "width": 0.115,
+      "gap": 0.119999867659536,
+      "estimated_ohm": 99.96211073606408
+     },
+     {
+      "mm": 0.17136025735273694,
+      "width": 0.115,
+      "gap": 0.11999986765950717,
+      "estimated_ohm": 99.96211073606104
+     },
+     {
+      "mm": 1.026959462588477,
+      "width": 0.115,
+      "gap": 0.11999986765952948,
+      "estimated_ohm": 99.96211073606338
+     },
+     {
+      "mm": 0.4426600000000178,
+      "width": 0.115,
+      "gap": 0.17799999999999216,
+      "estimated_ohm": 104.30229608572088
+     },
+     {
+      "mm": 0.6146600000000007,
+      "width": 0.115,
+      "gap": 0.11999999999998522,
+      "estimated_ohm": 99.96212464382171
+     },
+     {
+      "mm": 0.17136025735274696,
+      "width": 0.115,
+      "gap": 0.119999867659536,
+      "estimated_ohm": 99.96211073606408
+     },
+     {
+      "mm": 0.17136025735273694,
+      "width": 0.115,
+      "gap": 0.1610120609683371,
+      "estimated_ohm": 103.33694338808328
+     },
+     {
+      "mm": 0.7855529999999931,
+      "width": 0.115,
+      "gap": 0.12000000000001364,
+      "estimated_ohm": 99.9621246438247
+     },
+     {
+      "mm": 0.15554599999998686,
+      "width": 0.115,
+      "gap": 0.11999999999999943,
+      "estimated_ohm": 99.9621246438232
+     },
+     {
+      "mm": 0.9966599999999914,
+      "width": 0.115,
+      "gap": 0.11999999999998522,
+      "estimated_ohm": 99.96212464382171
+     },
+     {
+      "mm": 0.026144000000016376,
+      "width": 0.115,
+      "gap": 0.11999999999999943,
+      "estimated_ohm": 99.9621246438232
+     },
+     {
+      "mm": 0.171360257352757,
+      "width": 0.115,
+      "gap": 0.11999986765954605,
+      "estimated_ohm": 99.96211073606513
+     },
+     {
+      "mm": 0.17136025735275703,
+      "width": 0.115,
+      "gap": 0.16101206096834325,
+      "estimated_ohm": 103.33694338808367
+     },
+     {
+      "mm": 1.2407670000000053,
+      "width": 0.115,
+      "gap": 0.12000000000001364,
+      "estimated_ohm": 99.9621246438247
+     },
+     {
+      "mm": 0.13465999999999667,
+      "width": 0.115,
+      "gap": 0.11999999999999943,
+      "estimated_ohm": 99.9621246438232
+     },
+     {
+      "mm": 0.1686591094486212,
+      "width": 0.115,
+      "gap": 0.23313695264938394,
+      "estimated_ohm": 106.33738135707823
+     },
+     {
+      "mm": 1.5538784653659423,
+      "width": 0.115,
+      "gap": 0.11999986765953867,
+      "estimated_ohm": 99.96211073606435
+     }
+    ]
+   },
+   "N": {
+    "length_mm": 10.691845494642013,
+    "parallel_mm": 8.174308581519542,
+    "matched_mm": 8.174308581519542,
+    "parallel_percent": 76.45367290067855,
+    "in_band_percent": 76.45367290067855,
+    "sections": [
+     {
+      "mm": 0.026144000000016376,
+      "width": 0.115,
+      "gap": 0.11999999999999943,
+      "estimated_ohm": 99.9621246438232
+     },
+     {
+      "mm": 0.1713602573527369,
+      "width": 0.115,
+      "gap": 0.16101206096834952,
+      "estimated_ohm": 103.33694338808407
+     },
+     {
+      "mm": 0.9966599999999914,
+      "width": 0.115,
+      "gap": 0.11999999999998522,
+      "estimated_ohm": 99.96212464382171
+     },
+     {
+      "mm": 0.17136025735275703,
+      "width": 0.115,
+      "gap": 0.11999986765953867,
+      "estimated_ohm": 99.96211073606435
+     },
+     {
+      "mm": 0.6146600000000007,
+      "width": 0.115,
+      "gap": 0.11999999999998522,
+      "estimated_ohm": 99.96212464382171
+     },
+     {
+      "mm": 1.2407670000000053,
+      "width": 0.115,
+      "gap": 0.12000000000001364,
+      "estimated_ohm": 99.9621246438247
+     },
+     {
+      "mm": 0.17136025735275703,
+      "width": 0.115,
+      "gap": 0.11999986765954872,
+      "estimated_ohm": 99.96211073606541
+     },
+     {
+      "mm": 1.0269594625884773,
+      "width": 0.115,
+      "gap": 0.11999986765952948,
+      "estimated_ohm": 99.96211073606338
+     },
+     {
+      "mm": 1.553878465365942,
+      "width": 0.115,
+      "gap": 0.11999986765953864,
+      "estimated_ohm": 99.96211073606435
+     },
+     {
+      "mm": 0.1686591094486214,
+      "width": 0.115,
+      "gap": 0.23313695264938383,
+      "estimated_ohm": 106.33738135707823
+     },
+     {
+      "mm": 0.171360257352757,
+      "width": 0.115,
+      "gap": 0.1610120609683448,
+      "estimated_ohm": 103.33694338808377
+     },
+     {
+      "mm": 0.15554599999998686,
+      "width": 0.115,
+      "gap": 0.11999999999999943,
+      "estimated_ohm": 99.9621246438232
+     },
+     {
+      "mm": 0.7855529999999931,
+      "width": 0.115,
+      "gap": 0.12000000000001364,
+      "estimated_ohm": 99.9621246438247
+     },
+     {
+      "mm": 0.1713602573527369,
+      "width": 0.115,
+      "gap": 0.11999986765952124,
+      "estimated_ohm": 99.96211073606251
+     },
+     {
+      "mm": 0.171360257352747,
+      "width": 0.115,
+      "gap": 0.11999986765953295,
+      "estimated_ohm": 99.96211073606375
+     },
+     {
+      "mm": 0.13465999999999667,
+      "width": 0.115,
+      "gap": 0.11999999999999943,
+      "estimated_ohm": 99.9621246438232
+     },
+     {
+      "mm": 0.4426600000000178,
+      "width": 0.115,
+      "gap": 0.17799999999999216,
+      "estimated_ohm": 104.30229608572088
+     }
+    ]
+   },
+   "parallel_fraction": 0.7820141730472201,
+   "in_band_fraction": 0.7820141730472201
+  },
+  "v366": {
+   "ddr": {
+    "counts": {
+     "info": 2,
+     "error": 75,
+     "warning": 1
+    },
+    "issues": [
+     "DDR_CK_N: 3.0 mm of track has no solid GND/DDR-supply plane on a neighbouring layer within 12 mil of its edges (worst: 1.2 mm on B.Cu from (154.27, 104.23) to (154.27, 105.40), over In4.Cu; RK3588 Hardware Design Guide V1.0 \u00a73.4.3.2 items 4 and 6)",
+     "DDR_CK_P: 3.4 mm of track has no solid GND/DDR-supply plane on a neighbouring layer within 12 mil of its edges (worst: 0.9 mm on B.Cu from (149.22, 103.45) to (148.60, 104.08), over In4.Cu; RK3588 Hardware Design Guide V1.0 \u00a73.4.3.2 items 4 and 6)"
+    ]
+   },
+   "pins": [
+    {
+     "xy_mm": [
+      153.189,
+      104.261
+     ],
+     "mm": 15.019290968194426,
+     "ps": 102.00957490839093
+    },
+    {
+     "xy_mm": [
+      153.189,
+      103.461
+     ],
+     "mm": 14.944954205175447,
+     "ps": 102.20139408843391
+    }
+   ],
+   "ca_misses": 0,
+   "high_speed": {
+    "counts": {
+     "error": 12
+    },
+    "issues": []
+   },
+   "route_quality": {
+    "counts": {
+     "error": 15,
+     "warning": 17
+    },
+    "issues": []
+   }
+  }
+ }
+]
