@@ -4374,7 +4374,7 @@
       }
     },
     "TECH PUBLIC RCLAMP0524P DFN2510-10": {
-      "source": "TECH PUBLIC RCLAMP0524P p5 DFN2510-10, pins 3 and 8 together form X1 by Y1. https://datasheet.lcsc.com/datasheet/pdf/255871e3104154bf4ada2e8976236f76.pdf?productCode=C907837#page=5",
+      "source": "TECH PUBLIC RCLAMP0524P p5 DFN2510-10, pins 3 and 8 share one coincident X1 by Y1 land. https://datasheet.lcsc.com/datasheet/pdf/255871e3104154bf4ada2e8976236f76.pdf?productCode=C907837#page=5",
       "sha256": "898ca23e2a35c0b282dd3b06861c15f89c1887e194cbd0cdc0a7d52b80f095c8",
       "basis": "recommendation",
       "parts": {
@@ -4416,11 +4416,11 @@
         "3": {
           "at": [
             0.0,
-            0.3875
+            0.0
           ],
           "size": [
             0.4,
-            0.775
+            1.55
           ]
         },
         "4": {
@@ -4466,11 +4466,11 @@
         "8": {
           "at": [
             0.0,
-            -0.3875
+            -0.0
           ],
           "size": [
             0.4,
-            0.775
+            1.55
           ]
         },
         "9": {
@@ -4493,6 +4493,9 @@
             0.675
           ]
         }
+      },
+      "coincident_pins": {
+        "8": "3"
       }
     }
   },

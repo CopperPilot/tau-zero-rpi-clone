@@ -256,6 +256,7 @@ def test_tech_public_array_pinout_and_single_reference_land():
     assert drawing["basis"] == "recommendation"
     assert drawing["parts"] == dict.fromkeys(expected, "C907837")
     assert set(drawing["bottom_refs"]) == expected - {"ED7"}
+    assert drawing["coincident_pins"] == {"8": "3"}
     path = parts.ROOT / "rea/tau-zero-rpi-clone.mask-web.json"
     profile = Profile.model_validate_json(path.read_bytes())
     assert profile.minimum_mm >= .1 and profile.common_lands.keys() == expected
@@ -273,5 +274,5 @@ def test_tech_public_array_pinout_and_single_reference_land():
     for i in range(1, 6):
         for pin, sign in ((i, 1), (11 - i, -1)):
             land = lands[str(pin)]
-            assert land["at"] == [(i - 3) * .5, sign * (.3875 if i == 3 else .4375)]
-            assert land["size"] == ([.4, .775] if i == 3 else [.2, .675])
+            assert land["at"] == [(i - 3) * .5, sign * (0.0 if i == 3 else .4375)]
+            assert land["size"] == ([.4, 1.55] if i == 3 else [.2, .675])
