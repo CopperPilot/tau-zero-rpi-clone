@@ -1,0 +1,14 @@
+[
+ {
+  "layer": "tau-zero-rpi-clone-F_Cu.gtl",
+  "x_mm": 146.45,
+  "y_mm": 91.3,
+  "gap": "0.1mm"
+ },
+ {
+  "layer": "tau-zero-rpi-clone-F_Cu.gtl",
+  "x_mm": 146.45,
+  "y_mm": 90.7,
+  "gap": "0.1mm"
+ }
+]

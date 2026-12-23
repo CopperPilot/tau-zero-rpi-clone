@@ -630,3 +630,12 @@ and one component spacing flag. JLCDFM reports 649 dangers and 800
 warnings. All 40 tests pass and clean regeneration matches. Keep the
 fabrication hold. Check PWM4 and Bluetooth corridors against the CPU
 supply and DDR reference before retaining any new trace.
+
+## 23 Dec UTC · [PWM4 and the BGA clearance rule](pwm-v358/README.md)
+
+0b636ee5 has 36 opens in both board states. ERC, warnings, other DRC
+errors and schematic differences are zero. All 40 tests pass and
+regeneration matches. The scoped rule removed 67 close object-to-fill
+pairs. JLCDFM reports 616 dangers and 858 warnings. Keep the hold.
+Investigate PI3 without cutting through the CPU supply or extending
+UART0. Recheck R19, the local 3.3 V feed and the header contact.

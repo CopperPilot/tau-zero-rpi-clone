@@ -42,6 +42,8 @@ ROUTES = [
     ("U1.D3", "R19.2", 3.), ("U1.E2", "R20.2", 3.3), ("U1.F1", "R42.1", 5.5),
     # Keep the adjacent clock, flex and header routes bounded after moving R19.
     ("U1.H3", "J1.16", 30.), ("U1.L4", "DP40.31", 20.),
+    # PWM4 crosses the edge of the CPU pour beside PI15 and the byte lane.
+    ("U1.L6", "DP40.16", 21.),
     ("U1.D5", "DP40.28", 17.5), ("U1.B12", "DP40.19", 27.),
     # NOR paths include the through-barrel distance for each transition.
     # Check the two copper runs meeting at U61.1 independently above the

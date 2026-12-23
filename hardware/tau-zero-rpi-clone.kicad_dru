@@ -17,3 +17,8 @@
   (layer "In2.Cu")
   (condition "A.hasNetclass('HS_DDR_CK') || A.hasNetclass('HS_DDR_DQS0') || A.hasNetclass('HS_DDR_DQS1') || A.hasNetclass('HS_HDMI_TMDS')")
   (constraint diff_pair_gap (min 0.15mm) (opt 0.2mm)))
+
+# Retain wider plane clearances outside the existing escape areas.
+(rule "escape_pour_spacing"
+  (condition "(A.Type == 'Track' || A.Type == 'Pad') && B.Type == 'Zone' && (A.intersectsArea('neck_U1') || A.intersectsArea('neck_UD1') || A.intersectsArea('neck_UW1'))")
+  (constraint clearance (min 0.102mm)))
