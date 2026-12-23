@@ -1,0 +1,361 @@
+{
+  "before_sha256": "7414a70f80a9bfa29eb16a4347806b3cac7a95303583ef457bb5492c91744a52",
+  "after_sha256": "90a28e81d27b18a404055970795a40bffd6f4faeea20271874d4de1eeb2cd6f3",
+  "within_scope": true,
+  "violations": [],
+  "zone_changes": [],
+  "placement": {
+    "checked": 204,
+    "allowed": [
+      "Q2"
+    ],
+    "max_move_mm": 0.25,
+    "moves": [
+      {
+        "ref": "Q2",
+        "uuid": "89063b41-7e91-4076-9db1-1e2ecd9f2c1f",
+        "layer": "B.Cu",
+        "before_mm_deg": [
+          150.125,
+          94.36,
+          0.0
+        ],
+        "after_mm_deg": [
+          150.092,
+          94.14,
+          0.0
+        ],
+        "distance_mm": 0.222461233,
+        "rotation_deg": 0.0
+      }
+    ]
+  },
+  "scope": {
+    "nets": [
+      "+3V3_VCC_IO",
+      "/Dual USB-C Power and Data, Status LEDs/USB1_VBUS_EN",
+      "GND",
+      "HHPD",
+      "HSCL"
+    ],
+    "rip_up": [
+      "+3V3_VCC_IO",
+      "/Dual USB-C Power and Data, Status LEDs/USB1_VBUS_EN",
+      "GND",
+      "HHPD"
+    ],
+    "layers": [
+      "B.Cu",
+      "F.Cu",
+      "In4.Cu"
+    ],
+    "reshape_zones": [],
+    "octilinear": true,
+    "no_retrace": true,
+    "min_width_mm": 0.1,
+    "through_vias_mm": [
+      [
+        0.3,
+        0.15
+      ],
+      [
+        0.35,
+        0.15
+      ],
+      [
+        0.4,
+        0.2
+      ],
+      [
+        0.45,
+        0.25
+      ]
+    ]
+  },
+  "unchanged_targets": [],
+  "changes": {
+    "+3V3_VCC_IO": {
+      "removed": {
+        "vias": 0,
+        "via_sizes_mm": {},
+        "segments": 4,
+        "arcs": 0,
+        "widths_mm": [
+          0.15
+        ],
+        "planar_mm": 7.868896,
+        "layer_mm": {
+          "B.Cu": 7.868896
+        }
+      },
+      "added": {
+        "vias": 0,
+        "via_sizes_mm": {},
+        "segments": 7,
+        "arcs": 0,
+        "widths_mm": [
+          0.132,
+          0.15
+        ],
+        "planar_mm": 7.861281,
+        "layer_mm": {
+          "B.Cu": 7.861281
+        }
+      }
+    },
+    "/Dual USB-C Power and Data, Status LEDs/USB1_VBUS_EN": {
+      "removed": {
+        "vias": 0,
+        "via_sizes_mm": {},
+        "segments": 3,
+        "arcs": 0,
+        "widths_mm": [
+          0.13
+        ],
+        "planar_mm": 4.830076,
+        "layer_mm": {
+          "B.Cu": 4.830076
+        }
+      },
+      "added": {
+        "vias": 0,
+        "via_sizes_mm": {},
+        "segments": 2,
+        "arcs": 0,
+        "widths_mm": [
+          0.13
+        ],
+        "planar_mm": 4.589969,
+        "layer_mm": {
+          "B.Cu": 4.589969
+        }
+      }
+    },
+    "GND": {
+      "removed": {
+        "vias": 1,
+        "via_sizes_mm": {
+          "0.3/0.15": 1
+        },
+        "segments": 1,
+        "arcs": 0,
+        "widths_mm": [
+          0.1
+        ],
+        "planar_mm": 0.459619,
+        "layer_mm": {
+          "F.Cu": 0.459619
+        }
+      },
+      "added": {
+        "vias": 1,
+        "via_sizes_mm": {
+          "0.3/0.15": 1
+        },
+        "segments": 1,
+        "arcs": 0,
+        "widths_mm": [
+          0.107
+        ],
+        "planar_mm": 0.453963,
+        "layer_mm": {
+          "F.Cu": 0.453963
+        }
+      }
+    },
+    "HHPD": {
+      "removed": {
+        "vias": 1,
+        "via_sizes_mm": {
+          "0.4/0.2": 1
+        },
+        "segments": 12,
+        "arcs": 0,
+        "widths_mm": [
+          0.13
+        ],
+        "planar_mm": 20.668878,
+        "layer_mm": {
+          "B.Cu": 14.074138,
+          "In4.Cu": 6.594741
+        }
+      },
+      "added": {
+        "vias": 1,
+        "via_sizes_mm": {
+          "0.3/0.15": 1
+        },
+        "segments": 11,
+        "arcs": 0,
+        "widths_mm": [
+          0.102,
+          0.11
+        ],
+        "planar_mm": 19.0244,
+        "layer_mm": {
+          "B.Cu": 12.404564,
+          "In4.Cu": 6.619836
+        }
+      }
+    },
+    "HSCL": {
+      "removed": {
+        "vias": 0,
+        "via_sizes_mm": {},
+        "segments": 0,
+        "arcs": 0,
+        "widths_mm": [],
+        "planar_mm": 0,
+        "layer_mm": {}
+      },
+      "added": {
+        "vias": 1,
+        "via_sizes_mm": {
+          "0.3/0.15": 1
+        },
+        "segments": 12,
+        "arcs": 0,
+        "widths_mm": [
+          0.102
+        ],
+        "planar_mm": 16.469826,
+        "layer_mm": {
+          "B.Cu": 16.010249,
+          "F.Cu": 0.459577
+        }
+      }
+    }
+  },
+  "connectivity": {
+    "stable": true,
+    "preserved": true,
+    "unexpected": [],
+    "requested_joins": [
+      {
+        "net": "HSCL",
+        "pads": [
+          "U1.F19",
+          "Q4.2"
+        ],
+        "separate_before": true,
+        "connected_after": true,
+        "credited": true
+      },
+      {
+        "net": "HSCL",
+        "pads": [
+          "U1.F19",
+          "RH13.2"
+        ],
+        "separate_before": true,
+        "connected_after": true,
+        "credited": true
+      },
+      {
+        "net": "HHPD",
+        "pads": [
+          "U1.G18",
+          "RH3.1"
+        ],
+        "separate_before": false,
+        "connected_after": true,
+        "credited": false
+      },
+      {
+        "net": "HHPD",
+        "pads": [
+          "U1.G18",
+          "RH15.1"
+        ],
+        "separate_before": false,
+        "connected_after": true,
+        "credited": false
+      }
+    ],
+    "required_joined": false,
+    "required_complete": true,
+    "unmet": [],
+    "remaining": {},
+    "completed": [
+      "HSCL"
+    ],
+    "partial": [],
+    "pad_groups_joined": 1,
+    "baseline_refill": [],
+    "candidate_refill": [],
+    "saved": {
+      "pads": 1064,
+      "groups_before": 340,
+      "net_changes": [
+        {
+          "net": "HSCL",
+          "before": 2,
+          "after": 1,
+          "pad_state": "complete"
+        }
+      ],
+      "joins": [
+        {
+          "net": "HSCL",
+          "fragments": [
+            [
+              {
+                "pad": "RH13.2",
+                "uuid": "e8467191-981c-412e-a439-41cba0f2c529"
+              },
+              {
+                "pad": "Q4.2",
+                "uuid": "ecf072ac-3aaf-4ddf-83a8-d6ba0ec0690e"
+              }
+            ],
+            [
+              {
+                "pad": "U1.F19",
+                "uuid": "eb034e71-816a-4daf-abbb-dd8da389cde4"
+              }
+            ]
+          ]
+        }
+      ],
+      "groups_after": 339,
+      "splits": []
+    },
+    "refilled": {
+      "pads": 1064,
+      "groups_before": 340,
+      "net_changes": [
+        {
+          "net": "HSCL",
+          "before": 2,
+          "after": 1,
+          "pad_state": "complete"
+        }
+      ],
+      "joins": [
+        {
+          "net": "HSCL",
+          "fragments": [
+            [
+              {
+                "pad": "RH13.2",
+                "uuid": "e8467191-981c-412e-a439-41cba0f2c529"
+              },
+              {
+                "pad": "Q4.2",
+                "uuid": "ecf072ac-3aaf-4ddf-83a8-d6ba0ec0690e"
+              }
+            ],
+            [
+              {
+                "pad": "U1.F19",
+                "uuid": "eb034e71-816a-4daf-abbb-dd8da389cde4"
+              }
+            ]
+          ]
+        }
+      ],
+      "groups_after": 339,
+      "splits": []
+    }
+  }
+}
