@@ -1,0 +1,447 @@
+{
+  "projection": {
+    "SPI1_MOSI": {
+      "F.Cu": {
+        "over": {
+          "GND": 0.389084
+        },
+        "mm": 2.2545212608728207,
+        "outside_zones_mm": 1.8654375531893868
+      },
+      "In2.Cu": {
+        "over": {
+          "GND": 20.157416
+        },
+        "mm": 20.85861727752881,
+        "outside_zones_mm": 0.7012015745018987
+      }
+    },
+    "WL_SDIO_D3": {
+      "F.Cu": {
+        "over": {
+          "GND": 1.479531
+        },
+        "mm": 1.7988506201784782,
+        "outside_zones_mm": 0.319319573214778
+      },
+      "B.Cu": {
+        "over": {
+          "+3V3": 1.722805
+        },
+        "mm": 2.047321658254991,
+        "outside_zones_mm": 0.3245161697991028
+      }
+    },
+    "SPI0_CS0_N": {
+      "F.Cu": {
+        "over": {
+          "GND": 11.646474
+        },
+        "mm": 11.946973824415593,
+        "outside_zones_mm": 0.30049999999999955
+      },
+      "In2.Cu": {
+        "over": {
+          "GND": 14.69879
+        },
+        "mm": 15.700289765979736,
+        "outside_zones_mm": 1.001499999999993
+      },
+      "B.Cu": {
+        "over": {
+          "+3V3": 3.926137
+        },
+        "mm": 4.646739090375728,
+        "outside_zones_mm": 0.7206024900996628
+      }
+    },
+    "HCEC": {},
+    "BT_PCM_DIN": {
+      "F.Cu": {
+        "over": {
+          "GND": 8.417339
+        },
+        "mm": 9.601652550771934,
+        "outside_zones_mm": 1.1843132870564952
+      },
+      "B.Cu": {
+        "over": {
+          "+0V9_VDD_CPU": 0.246278,
+          "+0V9_VDD_SYS": 4.740217,
+          "+3V3": 1.502493
+        },
+        "mm": 7.867128077144471,
+        "outside_zones_mm": 1.378140010167531
+      }
+    }
+  },
+  "scopeProfile": {
+    "nominal": {
+      "/Allwinner H616 SoC Core, 24MHz Clock & SPI0 NOR Boot Flash/SPI0_CS0_N": {
+        "all_trace_mm": 32.29400268077106,
+        "mm_with_spans": 34.61110268077106,
+        "estimated_ps": 223.3707400207031,
+        "vias": 3,
+        "segments": 27,
+        "geometry": {
+          "B.Cu": {
+            "reference": [
+              "In4.Cu"
+            ],
+            "mm": 4.646739090375728,
+            "width_mm": [
+              0.1
+            ],
+            "z0_ohm": [
+              60.881591058489434
+            ],
+            "over_ground_mm": 0.0,
+            "over_ground_or_ddr_supply_mm": 0.0,
+            "track_area_mm2": 0.47970626929161114,
+            "exposed_area_mm2": 0.47970626929161114
+          },
+          "F.Cu": {
+            "reference": [
+              "In1.Cu"
+            ],
+            "mm": 11.946973824415592,
+            "width_mm": [
+              0.1
+            ],
+            "z0_ohm": [
+              60.881591058489434
+            ],
+            "over_ground_mm": 11.646473824415592,
+            "over_ground_or_ddr_supply_mm": 11.646473824415592,
+            "track_area_mm2": 1.2021512161493184,
+            "exposed_area_mm2": 0.033941496528079866
+          },
+          "In2.Cu": {
+            "reference": [
+              "In1.Cu",
+              "In3.Cu"
+            ],
+            "mm": 15.700289765979736,
+            "width_mm": [
+              0.1
+            ],
+            "z0_ohm": [
+              57.94919405753894
+            ],
+            "over_ground_mm": 14.698789765979743,
+            "over_ground_or_ddr_supply_mm": 14.698789765979743,
+            "track_area_mm2": 1.5754436536054575,
+            "exposed_area_mm2": 0.11185368446403862
+          }
+        }
+      },
+      "BT_PCM_DIN": {
+        "all_trace_mm": 17.46878062791641,
+        "mm_with_spans": 23.48238062791641,
+        "estimated_ps": 143.13738574459376,
+        "vias": 4,
+        "segments": 15,
+        "geometry": {
+          "B.Cu": {
+            "reference": [
+              "In4.Cu"
+            ],
+            "mm": 7.867128077144472,
+            "width_mm": [
+              0.1
+            ],
+            "z0_ohm": [
+              60.881591058489434
+            ],
+            "over_ground_mm": 0.0,
+            "over_ground_or_ddr_supply_mm": 0.0,
+            "track_area_mm2": 0.8016235136057279,
+            "exposed_area_mm2": 0.8016235136057233
+          },
+          "F.Cu": {
+            "reference": [
+              "In1.Cu"
+            ],
+            "mm": 9.601652550771934,
+            "width_mm": [
+              0.1
+            ],
+            "z0_ohm": [
+              60.881591058489434
+            ],
+            "over_ground_mm": 8.417339263715439,
+            "over_ground_or_ddr_supply_mm": 8.417339263715439,
+            "track_area_mm2": 0.9834679180738737,
+            "exposed_area_mm2": 0.13378161870396732
+          }
+        }
+      },
+      "GPIO_PH4": {
+        "all_trace_mm": 26.45381329581149,
+        "mm_with_spans": 27.95721329581149,
+        "estimated_ps": 192.92971958180033,
+        "vias": 2,
+        "segments": 17,
+        "geometry": {
+          "B.Cu": {
+            "reference": [
+              "In4.Cu"
+            ],
+            "mm": 3.6360876964590596,
+            "width_mm": [
+              0.1
+            ],
+            "z0_ohm": [
+              60.881591058489434
+            ],
+            "over_ground_mm": 0.0,
+            "over_ground_or_ddr_supply_mm": 0.0,
+            "track_area_mm2": 0.3713947783696052,
+            "exposed_area_mm2": 0.3713947783696061
+          },
+          "F.Cu": {
+            "reference": [
+              "In1.Cu"
+            ],
+            "mm": 0.4414999999999907,
+            "width_mm": [
+              0.1
+            ],
+            "z0_ohm": [
+              60.881591058489434
+            ],
+            "over_ground_mm": 0.14099999999999113,
+            "over_ground_or_ddr_supply_mm": 0.14099999999999113,
+            "track_area_mm2": 0.0519913712263739,
+            "exposed_area_mm2": 0.03394150222198733
+          },
+          "In2.Cu": {
+            "reference": [
+              "In1.Cu",
+              "In3.Cu"
+            ],
+            "mm": 22.37622559935244,
+            "width_mm": [
+              0.1
+            ],
+            "z0_ohm": [
+              57.94919405753894
+            ],
+            "over_ground_mm": 20.125028910303428,
+            "over_ground_or_ddr_supply_mm": 20.125028910303428,
+            "track_area_mm2": 2.2447442186272406,
+            "exposed_area_mm2": 0.22711213502447064
+          }
+        }
+      },
+      "I2C2_SCL_PI9": {
+        "all_trace_mm": 14.07321644158762,
+        "mm_with_spans": 15.576616441587621,
+        "estimated_ps": 98.45214043268271,
+        "vias": 2,
+        "segments": 14,
+        "geometry": {
+          "B.Cu": {
+            "reference": [
+              "In4.Cu"
+            ],
+            "mm": 6.021312947077551,
+            "width_mm": [
+              0.13
+            ],
+            "z0_ohm": [
+              53.85655650456646
+            ],
+            "over_ground_mm": 0.0,
+            "over_ground_or_ddr_supply_mm": 0.0,
+            "track_area_mm2": 0.7957419126041974,
+            "exposed_area_mm2": 0.7957419126041937
+          },
+          "F.Cu": {
+            "reference": [
+              "In1.Cu"
+            ],
+            "mm": 3.3635521292721444,
+            "width_mm": [
+              0.13
+            ],
+            "z0_ohm": [
+              53.85655650456646
+            ],
+            "over_ground_mm": 3.0880521292721363,
+            "over_ground_or_ddr_supply_mm": 3.0880521292721363,
+            "track_area_mm2": 0.4499523184011704,
+            "exposed_area_mm2": 0.04239787468750287
+          },
+          "In2.Cu": {
+            "reference": [
+              "In1.Cu",
+              "In3.Cu"
+            ],
+            "mm": 4.688351365237926,
+            "width_mm": [
+              0.13
+            ],
+            "z0_ohm": [
+              50.808895474853124
+            ],
+            "over_ground_mm": 4.037351385818186,
+            "over_ground_or_ddr_supply_mm": 4.037351385818186,
+            "track_area_mm2": 0.6225504695944872,
+            "exposed_area_mm2": 0.0977739174306084
+          }
+        }
+      },
+      "SPI1_CS0_N": {
+        "all_trace_mm": 21.371576174927903,
+        "mm_with_spans": 22.0612761749279,
+        "estimated_ps": 155.96265885855706,
+        "vias": 1,
+        "segments": 14,
+        "geometry": {
+          "F.Cu": {
+            "reference": [
+              "In1.Cu"
+            ],
+            "mm": 0.4584079287299252,
+            "width_mm": [
+              0.1
+            ],
+            "z0_ohm": [
+              60.881591058489434
+            ],
+            "over_ground_mm": 0.15790805282230744,
+            "over_ground_or_ddr_supply_mm": 0.15790805282230744,
+            "track_area_mm2": 0.053626801596714666,
+            "exposed_area_mm2": 0.03394147893330106
+          },
+          "In2.Cu": {
+            "reference": [
+              "In1.Cu",
+              "In3.Cu"
+            ],
+            "mm": 20.913168246197973,
+            "width_mm": [
+              0.1
+            ],
+            "z0_ohm": [
+              57.94919405753894
+            ],
+            "over_ground_mm": 18.88638336179745,
+            "over_ground_or_ddr_supply_mm": 18.88638336179745,
+            "track_area_mm2": 2.0985492083171553,
+            "exposed_area_mm2": 0.20579977254650564
+          }
+        }
+      },
+      "SPI1_MOSI": {
+        "all_trace_mm": 23.113138538401632,
+        "mm_with_spans": 24.492538538401632,
+        "estimated_ps": 170.8127723904684,
+        "vias": 2,
+        "segments": 11,
+        "geometry": {
+          "F.Cu": {
+            "reference": [
+              "In1.Cu"
+            ],
+            "mm": 2.2545212608728207,
+            "width_mm": [
+              0.1
+            ],
+            "z0_ohm": [
+              60.881591058489434
+            ],
+            "over_ground_mm": 0.3890837076834339,
+            "over_ground_or_ddr_supply_mm": 0.3890837076834339,
+            "track_area_mm2": 0.24107950603737538,
+            "exposed_area_mm2": 0.1993040597735114
+          },
+          "In2.Cu": {
+            "reference": [
+              "In1.Cu",
+              "In3.Cu"
+            ],
+            "mm": 20.85861727752881,
+            "width_mm": [
+              0.1
+            ],
+            "z0_ohm": [
+              57.94919405753894
+            ],
+            "over_ground_mm": 20.157415703026913,
+            "over_ground_or_ddr_supply_mm": 20.157415703026913,
+            "track_area_mm2": 2.0933089424888234,
+            "exposed_area_mm2": 0.07791907470325982
+          }
+        }
+      },
+      "WL_SDIO_D3": {
+        "all_trace_mm": 3.8461722784334693,
+        "mm_with_spans": 5.349572278433469,
+        "estimated_ps": 32.783640095993505,
+        "vias": 1,
+        "segments": 9,
+        "geometry": {
+          "B.Cu": {
+            "reference": [
+              "In4.Cu"
+            ],
+            "mm": 2.0473216582549916,
+            "width_mm": [
+              0.1
+            ],
+            "z0_ohm": [
+              60.881591058489434
+            ],
+            "over_ground_mm": 0.0,
+            "over_ground_or_ddr_supply_mm": 0.0,
+            "track_area_mm2": 0.2118124298478875,
+            "exposed_area_mm2": 0.2118124298478874
+          },
+          "F.Cu": {
+            "reference": [
+              "In1.Cu"
+            ],
+            "mm": 1.7988506201784782,
+            "width_mm": [
+              0.1
+            ],
+            "z0_ohm": [
+              60.881591058489434
+            ],
+            "over_ground_mm": 1.4795310469637002,
+            "over_ground_or_ddr_supply_mm": 1.4795310469637002,
+            "track_area_mm2": 0.18713141354815468,
+            "exposed_area_mm2": 0.03553709267795676
+          }
+        }
+      }
+    },
+    "board_sha256": "da8f46087613901c68dd5527865e86d67ea196e7ebc94be3d129e22b1f89907a",
+    "width_distribution": {
+      "100_to_under_130um": 2934,
+      "130um_plus": 1075,
+      "90_to_under_100um": 840
+    }
+  },
+  "nomgap": {
+    "board_sha256": "da8f46087613901c68dd5527865e86d67ea196e7ebc94be3d129e22b1f89907a",
+    "summary": {
+      "width": {
+        "F.Cu": 650,
+        "In2.Cu": 47,
+        "B.Cu": 143
+      },
+      "pairs": {
+        "F.Cu via": 7,
+        "F.Cu track": 10,
+        "F.Cu pad": 19,
+        "In2.Cu track": 39,
+        "B.Cu track": 18,
+        "B.Cu via": 3,
+        "B.Cu pad": 22
+      }
+    }
+  }
+}

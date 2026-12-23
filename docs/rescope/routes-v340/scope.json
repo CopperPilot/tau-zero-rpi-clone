@@ -1,0 +1,846 @@
+{
+  "before_sha256": "da8f46087613901c68dd5527865e86d67ea196e7ebc94be3d129e22b1f89907a",
+  "after_sha256": "0da3a287fba85a8573b1af02538c4b365b10a930da6a309085488f75f38f2b7f",
+  "within_scope": true,
+  "violations": [],
+  "scope": {
+    "nets": [
+      "/Allwinner H616 SoC Core, 24MHz Clock & SPI0 NOR Boot Flash/SPI0_CS0_N",
+      "BT_PCM_DIN",
+      "GPIO_PH4",
+      "HCEC",
+      "I2C0_SDA_PI6",
+      "I2C2_SCL_PI9",
+      "Net-(DP40-Pin_8)",
+      "Net-(U1C-FEL)",
+      "PWM3_PI13",
+      "SPI1_CS0_N",
+      "SPI1_MOSI",
+      "UART0_TX_PH0",
+      "WL_SDIO_D3"
+    ],
+    "rip_up": [
+      "/Allwinner H616 SoC Core, 24MHz Clock & SPI0 NOR Boot Flash/SPI0_CS0_N",
+      "BT_PCM_DIN",
+      "GPIO_PH4",
+      "I2C2_SCL_PI9",
+      "SPI1_CS0_N",
+      "SPI1_MOSI"
+    ],
+    "layers": [
+      "B.Cu",
+      "F.Cu",
+      "In2.Cu",
+      "In4.Cu"
+    ],
+    "min_width_mm": 0.1,
+    "through_vias_mm": [
+      [
+        0.3,
+        0.15
+      ],
+      [
+        0.35,
+        0.15
+      ],
+      [
+        0.4,
+        0.2
+      ],
+      [
+        0.45,
+        0.25
+      ]
+    ]
+  },
+  "unchanged_targets": [],
+  "changes": {
+    "/Allwinner H616 SoC Core, 24MHz Clock & SPI0 NOR Boot Flash/SPI0_CS0_N": {
+      "removed": {
+        "vias": 3,
+        "via_sizes_mm": {
+          "0.4/0.2": 3
+        },
+        "segments": 27,
+        "arcs": 0,
+        "widths_mm": [
+          0.1
+        ],
+        "planar_mm": 32.294003,
+        "layer_mm": {
+          "B.Cu": 4.646739,
+          "F.Cu": 11.946974,
+          "In2.Cu": 15.70029
+        }
+      },
+      "added": {
+        "vias": 3,
+        "via_sizes_mm": {
+          "0.3/0.15": 3
+        },
+        "segments": 17,
+        "arcs": 0,
+        "widths_mm": [
+          0.1
+        ],
+        "planar_mm": 31.152008,
+        "layer_mm": {
+          "B.Cu": 2.874264,
+          "F.Cu": 24.133505,
+          "In2.Cu": 4.144239
+        }
+      }
+    },
+    "BT_PCM_DIN": {
+      "removed": {
+        "vias": 4,
+        "via_sizes_mm": {
+          "0.4/0.2": 3,
+          "0.3/0.15": 1
+        },
+        "segments": 15,
+        "arcs": 0,
+        "widths_mm": [
+          0.1
+        ],
+        "planar_mm": 17.468781,
+        "layer_mm": {
+          "B.Cu": 7.867128,
+          "F.Cu": 9.601653
+        }
+      },
+      "added": {
+        "vias": 4,
+        "via_sizes_mm": {
+          "0.3/0.15": 4
+        },
+        "segments": 11,
+        "arcs": 0,
+        "widths_mm": [
+          0.105,
+          0.11,
+          0.135
+        ],
+        "planar_mm": 15.583288,
+        "layer_mm": {
+          "B.Cu": 5.597464,
+          "F.Cu": 6.489258,
+          "In4.Cu": 3.496566
+        }
+      }
+    },
+    "GPIO_PH4": {
+      "removed": {
+        "vias": 2,
+        "via_sizes_mm": {
+          "0.4/0.2": 2
+        },
+        "segments": 17,
+        "arcs": 0,
+        "widths_mm": [
+          0.1
+        ],
+        "planar_mm": 26.453813,
+        "layer_mm": {
+          "B.Cu": 3.636088,
+          "F.Cu": 0.4415,
+          "In2.Cu": 22.376226
+        }
+      },
+      "added": {
+        "vias": 1,
+        "via_sizes_mm": {
+          "0.3/0.15": 1
+        },
+        "segments": 21,
+        "arcs": 0,
+        "widths_mm": [
+          0.1,
+          0.105
+        ],
+        "planar_mm": 26.19612,
+        "layer_mm": {
+          "F.Cu": 0.625,
+          "In2.Cu": 25.57112
+        }
+      }
+    },
+    "HCEC": {
+      "removed": {
+        "vias": 0,
+        "via_sizes_mm": {},
+        "segments": 0,
+        "arcs": 0,
+        "widths_mm": [],
+        "planar_mm": 0,
+        "layer_mm": {}
+      },
+      "added": {
+        "vias": 5,
+        "via_sizes_mm": {
+          "0.3/0.15": 5
+        },
+        "segments": 20,
+        "arcs": 0,
+        "widths_mm": [
+          0.1
+        ],
+        "planar_mm": 19.228911,
+        "layer_mm": {
+          "B.Cu": 4.273833,
+          "F.Cu": 7.119239,
+          "In2.Cu": 1.574264,
+          "In4.Cu": 6.261575
+        }
+      }
+    },
+    "I2C0_SDA_PI6": {
+      "removed": {
+        "vias": 0,
+        "via_sizes_mm": {},
+        "segments": 0,
+        "arcs": 0,
+        "widths_mm": [],
+        "planar_mm": 0,
+        "layer_mm": {}
+      },
+      "added": {
+        "vias": 2,
+        "via_sizes_mm": {
+          "0.3/0.15": 2
+        },
+        "segments": 15,
+        "arcs": 0,
+        "widths_mm": [
+          0.105,
+          0.11
+        ],
+        "planar_mm": 13.128124,
+        "layer_mm": {
+          "F.Cu": 4.609848,
+          "In2.Cu": 8.518276
+        }
+      }
+    },
+    "I2C2_SCL_PI9": {
+      "removed": {
+        "vias": 2,
+        "via_sizes_mm": {
+          "0.35/0.15": 2
+        },
+        "segments": 14,
+        "arcs": 0,
+        "widths_mm": [
+          0.13
+        ],
+        "planar_mm": 14.073216,
+        "layer_mm": {
+          "B.Cu": 6.021313,
+          "F.Cu": 3.363552,
+          "In2.Cu": 4.688351
+        }
+      },
+      "added": {
+        "vias": 2,
+        "via_sizes_mm": {
+          "0.35/0.15": 2
+        },
+        "segments": 10,
+        "arcs": 0,
+        "widths_mm": [
+          0.13
+        ],
+        "planar_mm": 13.186181,
+        "layer_mm": {
+          "B.Cu": 5.273072,
+          "F.Cu": 1.131402,
+          "In2.Cu": 6.781707
+        }
+      }
+    },
+    "Net-(DP40-Pin_8)": {
+      "removed": {
+        "vias": 0,
+        "via_sizes_mm": {},
+        "segments": 0,
+        "arcs": 0,
+        "widths_mm": [],
+        "planar_mm": 0,
+        "layer_mm": {}
+      },
+      "added": {
+        "vias": 2,
+        "via_sizes_mm": {
+          "0.3/0.15": 2
+        },
+        "segments": 21,
+        "arcs": 0,
+        "widths_mm": [
+          0.105,
+          0.11
+        ],
+        "planar_mm": 48.66805,
+        "layer_mm": {
+          "B.Cu": 1.646016,
+          "F.Cu": 31.944848,
+          "In2.Cu": 15.077186
+        }
+      }
+    },
+    "Net-(U1C-FEL)": {
+      "removed": {
+        "vias": 0,
+        "via_sizes_mm": {},
+        "segments": 0,
+        "arcs": 0,
+        "widths_mm": [],
+        "planar_mm": 0,
+        "layer_mm": {}
+      },
+      "added": {
+        "vias": 0,
+        "via_sizes_mm": {},
+        "segments": 1,
+        "arcs": 0,
+        "widths_mm": [
+          0.11
+        ],
+        "planar_mm": 1.378858,
+        "layer_mm": {
+          "B.Cu": 1.378858
+        }
+      }
+    },
+    "PWM3_PI13": {
+      "removed": {
+        "vias": 0,
+        "via_sizes_mm": {},
+        "segments": 0,
+        "arcs": 0,
+        "widths_mm": [],
+        "planar_mm": 0,
+        "layer_mm": {}
+      },
+      "added": {
+        "vias": 5,
+        "via_sizes_mm": {
+          "0.3/0.15": 5
+        },
+        "segments": 19,
+        "arcs": 0,
+        "widths_mm": [
+          0.11
+        ],
+        "planar_mm": 33.216526,
+        "layer_mm": {
+          "B.Cu": 7.207716,
+          "F.Cu": 4.581676,
+          "In2.Cu": 21.427134
+        }
+      }
+    },
+    "SPI1_CS0_N": {
+      "removed": {
+        "vias": 1,
+        "via_sizes_mm": {
+          "0.4/0.2": 1
+        },
+        "segments": 14,
+        "arcs": 0,
+        "widths_mm": [
+          0.1
+        ],
+        "planar_mm": 21.371576,
+        "layer_mm": {
+          "F.Cu": 0.458408,
+          "In2.Cu": 20.913168
+        }
+      },
+      "added": {
+        "vias": 1,
+        "via_sizes_mm": {
+          "0.3/0.15": 1
+        },
+        "segments": 15,
+        "arcs": 0,
+        "widths_mm": [
+          0.11
+        ],
+        "planar_mm": 19.898023,
+        "layer_mm": {
+          "F.Cu": 0.388909,
+          "In2.Cu": 19.509114
+        }
+      }
+    },
+    "SPI1_MOSI": {
+      "removed": {
+        "vias": 2,
+        "via_sizes_mm": {
+          "0.4/0.2": 2
+        },
+        "segments": 11,
+        "arcs": 0,
+        "widths_mm": [
+          0.1
+        ],
+        "planar_mm": 23.113139,
+        "layer_mm": {
+          "F.Cu": 2.254521,
+          "In2.Cu": 20.858617
+        }
+      },
+      "added": {
+        "vias": 2,
+        "via_sizes_mm": {
+          "0.3/0.15": 2
+        },
+        "segments": 18,
+        "arcs": 0,
+        "widths_mm": [
+          0.1
+        ],
+        "planar_mm": 22.216307,
+        "layer_mm": {
+          "B.Cu": 8.596955,
+          "F.Cu": 0.339411,
+          "In2.Cu": 13.279941
+        }
+      }
+    },
+    "UART0_TX_PH0": {
+      "removed": {
+        "vias": 0,
+        "via_sizes_mm": {},
+        "segments": 0,
+        "arcs": 0,
+        "widths_mm": [],
+        "planar_mm": 0,
+        "layer_mm": {}
+      },
+      "added": {
+        "vias": 4,
+        "via_sizes_mm": {
+          "0.3/0.15": 4
+        },
+        "segments": 24,
+        "arcs": 0,
+        "widths_mm": [
+          0.11
+        ],
+        "planar_mm": 22.113708,
+        "layer_mm": {
+          "B.Cu": 5.761575,
+          "F.Cu": 2.048528,
+          "In2.Cu": 14.303606
+        }
+      }
+    },
+    "WL_SDIO_D3": {
+      "removed": {
+        "vias": 0,
+        "via_sizes_mm": {},
+        "segments": 0,
+        "arcs": 0,
+        "widths_mm": [],
+        "planar_mm": 0,
+        "layer_mm": {}
+      },
+      "added": {
+        "vias": 0,
+        "via_sizes_mm": {},
+        "segments": 6,
+        "arcs": 0,
+        "widths_mm": [
+          0.1
+        ],
+        "planar_mm": 14.848707,
+        "layer_mm": {
+          "F.Cu": 14.848707
+        }
+      }
+    }
+  },
+  "connectivity": {
+    "stable": true,
+    "preserved": true,
+    "unexpected": [],
+    "required_complete": true,
+    "unmet": [],
+    "remaining": {
+      "Net-(U1C-FEL)": [
+        [
+          "RS9.2",
+          "TP1.1"
+        ],
+        [
+          "U1.B17"
+        ]
+      ]
+    },
+    "completed": [
+      "HCEC",
+      "I2C0_SDA_PI6",
+      "Net-(DP40-Pin_8)",
+      "PWM3_PI13",
+      "UART0_TX_PH0",
+      "WL_SDIO_D3"
+    ],
+    "partial": [
+      "Net-(U1C-FEL)"
+    ],
+    "pad_groups_joined": 7,
+    "baseline_refill": [],
+    "candidate_refill": [],
+    "saved": {
+      "pads": 1064,
+      "groups_before": 369,
+      "net_changes": [
+        {
+          "net": "HCEC",
+          "before": 2,
+          "after": 1,
+          "pad_state": "complete"
+        },
+        {
+          "net": "I2C0_SDA_PI6",
+          "before": 2,
+          "after": 1,
+          "pad_state": "complete"
+        },
+        {
+          "net": "Net-(DP40-Pin_8)",
+          "before": 2,
+          "after": 1,
+          "pad_state": "complete"
+        },
+        {
+          "net": "Net-(U1C-FEL)",
+          "before": 3,
+          "after": 2,
+          "pad_state": "partial"
+        },
+        {
+          "net": "PWM3_PI13",
+          "before": 2,
+          "after": 1,
+          "pad_state": "complete"
+        },
+        {
+          "net": "UART0_TX_PH0",
+          "before": 2,
+          "after": 1,
+          "pad_state": "complete"
+        },
+        {
+          "net": "WL_SDIO_D3",
+          "before": 2,
+          "after": 1,
+          "pad_state": "complete"
+        }
+      ],
+      "joins": [
+        {
+          "net": "HCEC",
+          "fragments": [
+            [
+              {
+                "pad": "RH6.1",
+                "uuid": "60fa0ebb-6e8a-4977-a068-001af552db05"
+              }
+            ],
+            [
+              {
+                "pad": "U1.G17",
+                "uuid": "6d03b7bd-9ec9-4aa6-8c3c-003340450651"
+              }
+            ]
+          ]
+        },
+        {
+          "net": "I2C0_SDA_PI6",
+          "fragments": [
+            [
+              {
+                "pad": "DP40.22",
+                "uuid": "3c6e63d7-a35b-47d0-a3df-46c9ad7e1bf1"
+              }
+            ],
+            [
+              {
+                "pad": "U1.H5",
+                "uuid": "57036be4-fdd5-4e04-b8f1-151c7ef7fa88"
+              }
+            ]
+          ]
+        },
+        {
+          "net": "Net-(DP40-Pin_8)",
+          "fragments": [
+            [
+              {
+                "pad": "DP40.8",
+                "uuid": "20e06859-ce23-49df-9c81-f0591b24cb87"
+              }
+            ],
+            [
+              {
+                "pad": "R8.1",
+                "uuid": "834b73c4-8660-49f8-b169-42ee80e0404a"
+              }
+            ]
+          ]
+        },
+        {
+          "net": "Net-(U1C-FEL)",
+          "fragments": [
+            [
+              {
+                "pad": "TP1.1",
+                "uuid": "e72baf1e-a24e-4eb0-a445-28ef36e95167"
+              }
+            ],
+            [
+              {
+                "pad": "RS9.2",
+                "uuid": "facec61d-c8bd-4b63-b869-09648c50f5da"
+              }
+            ]
+          ]
+        },
+        {
+          "net": "PWM3_PI13",
+          "fragments": [
+            [
+              {
+                "pad": "DP40.7",
+                "uuid": "3f125b28-2cc3-4404-b23c-c3aa066c2fbf"
+              }
+            ],
+            [
+              {
+                "pad": "U1.E5",
+                "uuid": "78ac335d-6ae1-41e4-b772-554d0382c088"
+              }
+            ]
+          ]
+        },
+        {
+          "net": "UART0_TX_PH0",
+          "fragments": [
+            [
+              {
+                "pad": "R8.2",
+                "uuid": "8d3cfd26-f489-496c-928f-d4f48b8b6e3c"
+              }
+            ],
+            [
+              {
+                "pad": "U1.D16",
+                "uuid": "a7637b8e-dbea-43e6-83e1-5357587c867d"
+              }
+            ]
+          ]
+        },
+        {
+          "net": "WL_SDIO_D3",
+          "fragments": [
+            [
+              {
+                "pad": "UW1.15",
+                "uuid": "32c072e6-8247-475a-827d-45fd16dcc14d"
+              },
+              {
+                "pad": "RW5.2",
+                "uuid": "fec50315-3553-48b5-bf09-4f8344d66836"
+              }
+            ],
+            [
+              {
+                "pad": "U1.B7",
+                "uuid": "c3288a05-7abc-4f60-81f8-09bfc711c479"
+              }
+            ]
+          ]
+        }
+      ],
+      "groups_after": 362,
+      "splits": []
+    },
+    "refilled": {
+      "pads": 1064,
+      "groups_before": 369,
+      "net_changes": [
+        {
+          "net": "HCEC",
+          "before": 2,
+          "after": 1,
+          "pad_state": "complete"
+        },
+        {
+          "net": "I2C0_SDA_PI6",
+          "before": 2,
+          "after": 1,
+          "pad_state": "complete"
+        },
+        {
+          "net": "Net-(DP40-Pin_8)",
+          "before": 2,
+          "after": 1,
+          "pad_state": "complete"
+        },
+        {
+          "net": "Net-(U1C-FEL)",
+          "before": 3,
+          "after": 2,
+          "pad_state": "partial"
+        },
+        {
+          "net": "PWM3_PI13",
+          "before": 2,
+          "after": 1,
+          "pad_state": "complete"
+        },
+        {
+          "net": "UART0_TX_PH0",
+          "before": 2,
+          "after": 1,
+          "pad_state": "complete"
+        },
+        {
+          "net": "WL_SDIO_D3",
+          "before": 2,
+          "after": 1,
+          "pad_state": "complete"
+        }
+      ],
+      "joins": [
+        {
+          "net": "HCEC",
+          "fragments": [
+            [
+              {
+                "pad": "RH6.1",
+                "uuid": "60fa0ebb-6e8a-4977-a068-001af552db05"
+              }
+            ],
+            [
+              {
+                "pad": "U1.G17",
+                "uuid": "6d03b7bd-9ec9-4aa6-8c3c-003340450651"
+              }
+            ]
+          ]
+        },
+        {
+          "net": "I2C0_SDA_PI6",
+          "fragments": [
+            [
+              {
+                "pad": "DP40.22",
+                "uuid": "3c6e63d7-a35b-47d0-a3df-46c9ad7e1bf1"
+              }
+            ],
+            [
+              {
+                "pad": "U1.H5",
+                "uuid": "57036be4-fdd5-4e04-b8f1-151c7ef7fa88"
+              }
+            ]
+          ]
+        },
+        {
+          "net": "Net-(DP40-Pin_8)",
+          "fragments": [
+            [
+              {
+                "pad": "DP40.8",
+                "uuid": "20e06859-ce23-49df-9c81-f0591b24cb87"
+              }
+            ],
+            [
+              {
+                "pad": "R8.1",
+                "uuid": "834b73c4-8660-49f8-b169-42ee80e0404a"
+              }
+            ]
+          ]
+        },
+        {
+          "net": "Net-(U1C-FEL)",
+          "fragments": [
+            [
+              {
+                "pad": "TP1.1",
+                "uuid": "e72baf1e-a24e-4eb0-a445-28ef36e95167"
+              }
+            ],
+            [
+              {
+                "pad": "RS9.2",
+                "uuid": "facec61d-c8bd-4b63-b869-09648c50f5da"
+              }
+            ]
+          ]
+        },
+        {
+          "net": "PWM3_PI13",
+          "fragments": [
+            [
+              {
+                "pad": "DP40.7",
+                "uuid": "3f125b28-2cc3-4404-b23c-c3aa066c2fbf"
+              }
+            ],
+            [
+              {
+                "pad": "U1.E5",
+                "uuid": "78ac335d-6ae1-41e4-b772-554d0382c088"
+              }
+            ]
+          ]
+        },
+        {
+          "net": "UART0_TX_PH0",
+          "fragments": [
+            [
+              {
+                "pad": "R8.2",
+                "uuid": "8d3cfd26-f489-496c-928f-d4f48b8b6e3c"
+              }
+            ],
+            [
+              {
+                "pad": "U1.D16",
+                "uuid": "a7637b8e-dbea-43e6-83e1-5357587c867d"
+              }
+            ]
+          ]
+        },
+        {
+          "net": "WL_SDIO_D3",
+          "fragments": [
+            [
+              {
+                "pad": "UW1.15",
+                "uuid": "32c072e6-8247-475a-827d-45fd16dcc14d"
+              },
+              {
+                "pad": "RW5.2",
+                "uuid": "fec50315-3553-48b5-bf09-4f8344d66836"
+              }
+            ],
+            [
+              {
+                "pad": "U1.B7",
+                "uuid": "c3288a05-7abc-4f60-81f8-09bfc711c479"
+              }
+            ]
+          ]
+        }
+      ],
+      "groups_after": 362,
+      "splits": []
+    }
+  }
+}
