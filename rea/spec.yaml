@@ -163,6 +163,7 @@ fab:
   profile: jlcpcb
   process_variant: jlc-6l-std
   jlc_lcsc_stock_boards: 5
+  jlc_assembly_reserve: true
   layers: 6
   thickness_mm: 1.6
   assembly_sides:

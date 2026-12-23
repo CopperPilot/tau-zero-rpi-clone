@@ -591,3 +591,9 @@ cbe24989 closes two links and retains all 85 control checks. The new
 data-in escape avoids a CPU plane cut. Widening two clock gaps took
 JLCDFM from 663 dangers and 787 warnings to 661 and 789. The remaining
 47 opens prevent release. Next inspect PC5 and both interrupt legs.
+
+## 23 Dec · [Assembly allowance and retail shortages](catalog-v349/README.md)
+
+Enabled REA v349 on the six-layer branch. The JLC inventory snapshot
+covers 1,797 planned pieces for 995 placements. Three lines fail the
+independent retail inventory requirement. No component substitutions.
