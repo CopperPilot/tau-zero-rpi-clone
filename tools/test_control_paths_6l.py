@@ -9,8 +9,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def test_controls_survive_refill_and_have_explicit_copper_paths():
     report = inspect()
-    assert len(report["refill"]["connections"]) == 92
-    assert len(report["routes"]) == 59
+    assert len(report["refill"]["connections"]) == 105
+    assert len(report["routes"]) == 71
     assert {"U1.B17-RS9.2", "U1.B17-TP1.1", "RS9.1-U2.12", "RS7.1-RP7.1", "U2.13-RS1.2",
             "U1.A16-RS1.1", "RS1.1-CS3.1"} <= report["routes"].keys()
     assert {"U1.B1-U61.6", "U1.C1-U61.5", "U1.D1-U61.1", "U61.1-R38.2",
