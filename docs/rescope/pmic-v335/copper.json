@@ -1,0 +1,372 @@
+{
+  "added": {
+    "+0V9_VDD_CPU": {
+      "mm": 4.20669,
+      "tracks": 5,
+      "vias": 1,
+      "widths": [
+        0.13,
+        0.52
+      ],
+      "layers": [
+        "F.Cu",
+        "In2.Cu"
+      ]
+    },
+    "+0V9_VDD_SYS": {
+      "mm": 6.928781,
+      "tracks": 13,
+      "vias": 2,
+      "widths": [
+        0.22,
+        0.26,
+        0.3,
+        0.32,
+        0.4
+      ],
+      "layers": [
+        "B.Cu",
+        "F.Cu"
+      ]
+    },
+    "+1V35_VCC_DRAM": {
+      "mm": 13.426603,
+      "tracks": 17,
+      "vias": 3,
+      "widths": [
+        0.16,
+        0.3,
+        0.4,
+        0.45,
+        0.54
+      ],
+      "layers": [
+        "B.Cu",
+        "F.Cu",
+        "In4.Cu"
+      ]
+    },
+    "+1V8": {
+      "mm": 6.601389,
+      "tracks": 9,
+      "vias": 0,
+      "widths": [
+        0.1,
+        0.15
+      ],
+      "layers": [
+        "In4.Cu"
+      ]
+    },
+    "+5V": {
+      "mm": 1.748635,
+      "tracks": 5,
+      "vias": 1,
+      "widths": [
+        0.35
+      ],
+      "layers": [
+        "B.Cu"
+      ]
+    },
+    "/Wi-Fi BT AP6212/WL_XTAL_OUT": {
+      "mm": 1.814624,
+      "tracks": 3,
+      "vias": 0,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "F.Cu"
+      ]
+    },
+    "GND": {
+      "mm": 5.040159,
+      "tracks": 13,
+      "vias": 6,
+      "widths": [
+        0.16,
+        0.2,
+        0.22,
+        0.25
+      ],
+      "layers": [
+        "B.Cu"
+      ]
+    },
+    "Net-(U2-LX1)": {
+      "mm": 0.535,
+      "tracks": 1,
+      "vias": 0,
+      "widths": [
+        0.4
+      ],
+      "layers": [
+        "F.Cu"
+      ]
+    },
+    "Net-(U2-LX2)": {
+      "mm": 9.542128,
+      "tracks": 10,
+      "vias": 1,
+      "widths": [
+        0.22,
+        0.32,
+        0.42,
+        0.45,
+        0.465
+      ],
+      "layers": [
+        "F.Cu",
+        "In4.Cu"
+      ]
+    },
+    "Net-(U2-LX3)": {
+      "mm": 2.063503,
+      "tracks": 3,
+      "vias": 0,
+      "widths": [
+        0.2,
+        0.4
+      ],
+      "layers": [
+        "F.Cu"
+      ]
+    },
+    "PWRON": {
+      "mm": 14.79616,
+      "tracks": 15,
+      "vias": 1,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "B.Cu",
+        "F.Cu"
+      ]
+    }
+  },
+  "removed": {
+    "+0V9_VDD_CPU": {
+      "mm": 2.352578,
+      "tracks": 3,
+      "vias": 1,
+      "widths": [
+        0.13,
+        0.2,
+        0.35
+      ],
+      "layers": [
+        "F.Cu",
+        "In2.Cu"
+      ]
+    },
+    "+0V9_VDD_SYS": {
+      "mm": 8.232751,
+      "tracks": 11,
+      "vias": 2,
+      "widths": [
+        0.16,
+        0.2,
+        0.24,
+        0.35
+      ],
+      "layers": [
+        "B.Cu",
+        "F.Cu"
+      ]
+    },
+    "+1V35_VCC_DRAM": {
+      "mm": 12.327517,
+      "tracks": 11,
+      "vias": 3,
+      "widths": [
+        0.16,
+        0.3,
+        0.4,
+        0.45,
+        0.54
+      ],
+      "layers": [
+        "B.Cu",
+        "F.Cu",
+        "In4.Cu"
+      ]
+    },
+    "+1V8": {
+      "mm": 6.422138,
+      "tracks": 6,
+      "vias": 0,
+      "widths": [
+        0.1,
+        0.15
+      ],
+      "layers": [
+        "In4.Cu"
+      ]
+    },
+    "+5V": {
+      "mm": 1.839011,
+      "tracks": 5,
+      "vias": 1,
+      "widths": [
+        0.25,
+        0.35
+      ],
+      "layers": [
+        "B.Cu",
+        "F.Cu"
+      ]
+    },
+    "/Wi-Fi BT AP6212/WL_XTAL_OUT": {
+      "mm": 1.814624,
+      "tracks": 3,
+      "vias": 0,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "F.Cu"
+      ]
+    },
+    "GND": {
+      "mm": 3.653412,
+      "tracks": 8,
+      "vias": 6,
+      "widths": [
+        0.2,
+        0.22
+      ],
+      "layers": [
+        "B.Cu"
+      ]
+    },
+    "Net-(U2-LX2)": {
+      "mm": 9.532128,
+      "tracks": 8,
+      "vias": 1,
+      "widths": [
+        0.22,
+        0.42
+      ],
+      "layers": [
+        "In4.Cu"
+      ]
+    },
+    "Net-(U2-LX3)": {
+      "mm": 1.837645,
+      "tracks": 2,
+      "vias": 0,
+      "widths": [
+        0.2,
+        0.4
+      ],
+      "layers": [
+        "F.Cu"
+      ]
+    },
+    "PWRON": {
+      "mm": 1.290852,
+      "tracks": 3,
+      "vias": 0,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "B.Cu"
+      ]
+    }
+  },
+  "placements": {
+    "CP9": [
+      {
+        "Designator": "CP9",
+        "Mid X": "134.2350mm",
+        "Mid Y": "-101.0270mm",
+        "Layer": "Bottom",
+        "Rotation": "0.0"
+      },
+      {
+        "Designator": "CP9",
+        "Mid X": "134.3840mm",
+        "Mid Y": "-101.1660mm",
+        "Layer": "Bottom",
+        "Rotation": "0.0"
+      }
+    ],
+    "LP1": [
+      {
+        "Designator": "LP1",
+        "Mid X": "129.5500mm",
+        "Mid Y": "-99.2000mm",
+        "Layer": "Top",
+        "Rotation": "270.0"
+      },
+      {
+        "Designator": "LP1",
+        "Mid X": "129.4560mm",
+        "Mid Y": "-99.1450mm",
+        "Layer": "Top",
+        "Rotation": "270.0"
+      }
+    ],
+    "LP2": [
+      {
+        "Designator": "LP2",
+        "Mid X": "126.9500mm",
+        "Mid Y": "-99.2000mm",
+        "Layer": "Top",
+        "Rotation": "270.0"
+      },
+      {
+        "Designator": "LP2",
+        "Mid X": "126.9060mm",
+        "Mid Y": "-99.2000mm",
+        "Layer": "Top",
+        "Rotation": "90.0"
+      }
+    ],
+    "LP3": [
+      {
+        "Designator": "LP3",
+        "Mid X": "135.6500mm",
+        "Mid Y": "-98.9600mm",
+        "Layer": "Top",
+        "Rotation": "90.0"
+      },
+      {
+        "Designator": "LP3",
+        "Mid X": "135.5500mm",
+        "Mid Y": "-98.8960mm",
+        "Layer": "Top",
+        "Rotation": "90.0"
+      }
+    ]
+  },
+  "bom_delta": [
+    {
+      "Comment": "1uH",
+      "Designator": "LP1,LP2,LP3",
+      "Footprint": "IND-SMD_L2.5-W2.0_WPN252012H",
+      "LCSC Part #": "C435392"
+    },
+    {
+      "Comment": "1uH",
+      "Designator": "LP1,LP2,LP3",
+      "Footprint": "Murata_DFE252012F_2520",
+      "LCSC Part #": "C435392"
+    }
+  ],
+  "hashes": {
+    "before": {
+      "tau-zero-rpi-clone-bom.csv": "e64104898c2432f9fa068b5a23a2c92a1a8e1a05b14468ca620f0139155ddde9",
+      "tau-zero-rpi-clone-cpl.csv": "dd50cb2bc0c59b3f5239ea9570d455ed3f9085b11755f06e46b888a24145b82b",
+      "tau-zero-rpi-clone-gerbers.zip": "de7d0bb2660ad190c81f86b5921caa43ccb3e303e982ce27bd79bdf51e95560b"
+    },
+    "after": {
+      "tau-zero-rpi-clone-bom.csv": "813d94c3e8b3a330177361c54515f42ea58d25511ad4b9aee6b3631c58b622e0",
+      "tau-zero-rpi-clone-cpl.csv": "bf8ec6cdc2944cc80d02bded950e431b82066c665ec12f48c81941c427aa02ff",
+      "tau-zero-rpi-clone-gerbers.zip": "fa4ec4a46b2997db941ad6447bec7b4d46344e871a24255f660991d07547da49"
+    }
+  }
+}

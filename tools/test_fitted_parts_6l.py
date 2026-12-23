@@ -11,9 +11,10 @@ def test_fitted_pin_and_land_tables():
     assert result.status == "PASS", result.findings
     diodes = {"ED2", "ED3", "ED4", "ED13", "ED14"}
     assert {k: row["matched"] for k, row in result.metrics["pin_tables"].items()} == {
-        "D17": 2, "CP26": 2, "U3": 5, "L2": 2, "U4": 6, "U5": 6, "U7": 12, "UD1": 96, "UW1": 47, "ED11": 6, "ED12": 6, "TYPEC1": 16, "TYPEC2": 16, **dict.fromkeys(diodes, 2)}
+        "D17": 2, "CP26": 2, "U3": 5, "L2": 2, "U4": 6, "U5": 6, "U7": 12, "UD1": 96, "UW1": 47, "ED11": 6, "ED12": 6, "TYPEC1": 16, "TYPEC2": 16, **dict.fromkeys(diodes, 2),
+        "LP1": 2, "LP2": 2, "LP3": 2}
     assert diodes <= set(result.metrics["spacing_screen"]["evaluated_refs"])
-    assert {"D17", "U7", "UW1", "ED11", "ED12"} <= set(result.metrics["spacing_screen"]["evaluated_refs"])
+    assert {"D17", "LP1", "LP2", "LP3", "U7", "UW1", "ED11", "ED12"} <= set(result.metrics["spacing_screen"]["evaluated_refs"])
     data = json.loads((parts.ROOT / "rea/parts-6l.json").read_text())
     samsung = data["pin_tables"]["UD1"]["pins"]
     assert samsung["M7"] == dict(name="NC", kind="passive", net="DDR_A15")
@@ -171,3 +172,19 @@ def test_cec_bias_pin_identity_and_placement_mark():
     assert data["pin_tables"]["D17"]["pins"]["2"]["name"] == "A"
     marks = json.loads((parts.ROOT / "rea" / (parts.STEM + ".legend.json")).read_text())["marks"]
     assert [m["layer"] for m in marks if m["ref"] == "D17.1"] == ["B"]
+
+
+def test_axp_buck_inductor_patterns_and_connections():
+    data = json.loads((parts.ROOT / "rea/parts-6l.json").read_text())
+    drawing = data["land_patterns"]["Murata DFE252012F"]
+    assert drawing["basis"] == "recommendation"
+    assert drawing["parts"] == dict.fromkeys(("LP1", "LP2", "LP3"), "C435392")
+    assert drawing["lands"] == {
+        "1": {"at": [-1, 0], "size": [.8, 2]},
+        "2": {"at": [1, 0], "size": [.8, 2]},
+    }
+    for i, rail in enumerate(("+0V9_VDD_SYS", "+0V9_VDD_CPU", "+1V35_VCC_DRAM"), 1):
+        row = data["pin_tables"][f"LP{i}"]
+        assert row["mpn"] == "DFE252012F-1R0M=P2"
+        assert row["pins"]["1"]["net"] == f"Net-(U2-LX{i})"
+        assert row["pins"]["2"]["net"] == rail

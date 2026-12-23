@@ -1317,6 +1317,60 @@
           "net": "Net-(D17-A)"
         }
       }
+    },
+    "LP1": {
+      "source": "Murata DFE252012F-1R0M=P2 p1. Nonpolar inductor. Pin 1 on LX by design. https://datasheet.lcsc.com/datasheet/pdf/0dc89483a78e98ffcb2e4fafa3d565e2.pdf?productCode=C435392",
+      "sha256": "b08089f3788187292f0d3af38c89d61ac24387b6e163c1b8bae46910b3622f88",
+      "lcsc": "C435392",
+      "mpn": "DFE252012F-1R0M=P2",
+      "pins": {
+        "1": {
+          "name": "1",
+          "kind": "passive",
+          "net": "Net-(U2-LX1)"
+        },
+        "2": {
+          "name": "2",
+          "kind": "passive",
+          "net": "+0V9_VDD_SYS"
+        }
+      }
+    },
+    "LP2": {
+      "source": "Murata DFE252012F-1R0M=P2 p1. Nonpolar inductor. Pin 1 on LX by design. https://datasheet.lcsc.com/datasheet/pdf/0dc89483a78e98ffcb2e4fafa3d565e2.pdf?productCode=C435392",
+      "sha256": "b08089f3788187292f0d3af38c89d61ac24387b6e163c1b8bae46910b3622f88",
+      "lcsc": "C435392",
+      "mpn": "DFE252012F-1R0M=P2",
+      "pins": {
+        "1": {
+          "name": "1",
+          "kind": "passive",
+          "net": "Net-(U2-LX2)"
+        },
+        "2": {
+          "name": "2",
+          "kind": "passive",
+          "net": "+0V9_VDD_CPU"
+        }
+      }
+    },
+    "LP3": {
+      "source": "Murata DFE252012F-1R0M=P2 p1. Nonpolar inductor. Pin 1 on LX by design. https://datasheet.lcsc.com/datasheet/pdf/0dc89483a78e98ffcb2e4fafa3d565e2.pdf?productCode=C435392",
+      "sha256": "b08089f3788187292f0d3af38c89d61ac24387b6e163c1b8bae46910b3622f88",
+      "lcsc": "C435392",
+      "mpn": "DFE252012F-1R0M=P2",
+      "pins": {
+        "1": {
+          "name": "1",
+          "kind": "passive",
+          "net": "Net-(U2-LX3)"
+        },
+        "2": {
+          "name": "2",
+          "kind": "passive",
+          "net": "+1V35_VCC_DRAM"
+        }
+      }
     }
   },
   "land_patterns": {
@@ -3608,6 +3662,38 @@
           "size": [
             0.7,
             0.7
+          ]
+        }
+      }
+    },
+    "Murata DFE252012F": {
+      "source": "Murata DFE252012F series p1 recommended patterns. 2.8 mm span, 1.2 mm gap and 2.0 mm width. https://www.murata.com/~/media/webrenewal/products/inductor/chip/tokoproducts/wirewoundmetalalloychiptype/m_dfe252012f.ashx",
+      "sha256": "6175add0e7dc8af340ee6cb7e0e6740226cc12a5de93c05f8ba1015b0503251f",
+      "basis": "recommendation",
+      "parts": {
+        "LP1": "C435392",
+        "LP2": "C435392",
+        "LP3": "C435392"
+      },
+      "lands": {
+        "1": {
+          "at": [
+            -1,
+            0
+          ],
+          "size": [
+            0.8,
+            2
+          ]
+        },
+        "2": {
+          "at": [
+            1,
+            0
+          ],
+          "size": [
+            0.8,
+            2
           ]
         }
       }

@@ -160,5 +160,59 @@
     "net": "Net-(U3-FB)",
     "basis": "Engineering limit on explicit copper including barrels. Silergy AN_SY8089/A p8 calls for nearby L, CIN and feedback components.",
     "max_mm": 3
+  },
+  "U2.18-LP1.1": {
+    "pads": [
+      "U2.18",
+      "LP1.1"
+    ],
+    "net": "Net-(U2-LX1)",
+    "basis": "AXP313A switch or feedback to Murata inductor. Six-layer routing regression budget including barrels, without an electrical signoff claim.",
+    "max_mm": 9
+  },
+  "U2.16-LP1.2": {
+    "pads": [
+      "U2.16",
+      "LP1.2"
+    ],
+    "net": "+0V9_VDD_SYS",
+    "basis": "AXP313A switch or feedback to Murata inductor. Six-layer routing regression budget including barrels, without an electrical signoff claim.",
+    "max_mm": 3
+  },
+  "U2.19-LP2.1": {
+    "pads": [
+      "U2.19",
+      "LP2.1"
+    ],
+    "net": "Net-(U2-LX2)",
+    "basis": "AXP313A switch or feedback to Murata inductor. Six-layer routing regression budget including barrels, without an electrical signoff claim.",
+    "max_mm": 13
+  },
+  "U2.1-LP2.2": {
+    "pads": [
+      "U2.1",
+      "LP2.2"
+    ],
+    "net": "+0V9_VDD_CPU",
+    "basis": "AXP313A switch or feedback to Murata inductor. Six-layer routing regression budget including barrels, without an electrical signoff claim.",
+    "max_mm": 12
+  },
+  "U2.3-LP3.1": {
+    "pads": [
+      "U2.3",
+      "LP3.1"
+    ],
+    "net": "Net-(U2-LX3)",
+    "basis": "AXP313A switch or feedback to Murata inductor. Six-layer routing regression budget including barrels, without an electrical signoff claim.",
+    "max_mm": 2.5
+  },
+  "U2.4-LP3.2": {
+    "pads": [
+      "U2.4",
+      "LP3.2"
+    ],
+    "net": "+1V35_VCC_DRAM",
+    "basis": "AXP313A switch or feedback to Murata inductor. Six-layer routing regression budget including barrels, without an electrical signoff claim.",
+    "max_mm": 2.3
   }
 }

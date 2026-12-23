@@ -30,12 +30,17 @@ ROUTES = [
     ("Q4.2", "RH13.2", 2.4), ("U1.K3", "RC1.2", 23.0),
     ("U1.K3", "TF1.3", 29.), ("U1.K1", "RS4.2", 11.5),
     ("TF1.9", "CC2.1", 6.5),
+    ("U2.14", "J1.18", 27.), ("U2.14", "ED17.1", 16.),
+    ("U2.14", "CP13.1", 19.), ("U2.14", "CP14.1", 21.5),
 ]
 
 
 def inspect(path=BOARD):
     board, copper = ddr.load(path), routing.load(path)
     pins = {f"{p.ref}.{p.num}": p.net for p in copper.pads}
+    power_on = {p for p, net in pins.items() if net == "PWRON"}
+    if power_on != {"U2.14", "J1.18", "ED17.1", "CP13.1", "CP14.1"}:
+        raise ValueError("Power-on signal endpoints changed")
     pairs = [(a, b) for a, ends in CONTACTS.items() for b in ends]
     lengths = {}
     for start, end, limit in ROUTES:
