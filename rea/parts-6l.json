@@ -1091,6 +1091,24 @@
           "net": "Net-(U5-ILIM)"
         }
       }
+    },
+    "CP26": {
+      "source": "KEMET T2004 T490 pp5-6 case B, p8 polarity stripe and Table 2 density B. Board assigns positive pin 1. https://content.kemet.com/datasheets/KEM_T2004_T490.pdf#page=8",
+      "sha256": "02a4c33830115ef8ec77fd70a7a92cda73dc215b04d1501742aead64bec8a167",
+      "lcsc": "C696794",
+      "mpn": "T490B157M010ATE500",
+      "pins": {
+        "1": {
+          "name": "+",
+          "kind": "passive",
+          "net": "+5V"
+        },
+        "2": {
+          "name": "-",
+          "kind": "passive",
+          "net": "GND"
+        }
+      }
     }
   },
   "land_patterns": {
@@ -3099,6 +3117,39 @@
           ],
           "shape": "roundrect",
           "corner_ratio": 0.25
+        }
+      }
+    },
+    "KEMET T490 B 3528-21 density B": {
+      "source": "KEMET T2004 T490 pp5-6 case B, p8 polarity stripe and Table 2 density B. Board assigns positive pin 1. https://content.kemet.com/datasheets/KEM_T2004_T490.pdf#page=8",
+      "sha256": "02a4c33830115ef8ec77fd70a7a92cda73dc215b04d1501742aead64bec8a167",
+      "basis": "recommendation",
+      "parts": {
+        "CP26": "C696794"
+      },
+      "bottom_refs": [],
+      "lands": {
+        "1": {
+          "at": [
+            -1.46,
+            0
+          ],
+          "size": [
+            1.8,
+            2.23
+          ],
+          "shape": "rect"
+        },
+        "2": {
+          "at": [
+            1.46,
+            0
+          ],
+          "size": [
+            1.8,
+            2.23
+          ],
+          "shape": "rect"
         }
       }
     }

@@ -496,3 +496,7 @@ ba6206fe takes 87 → 85 opens and retains zero saved/refilled rule and parity v
 ### 23 Dec 2026 · [Fixed antenna window and Q2 assembly dot](antenna-v325/README.md)
 
 474c1338 clears all six layers and restores the seven connections affected by the move. It retains 85 opens including the radio feed. Plotted marks pass 20/20. The antenna keepout costs 15.631 mV in the 500 mA model. JLCDFM reports 712 dangers and 775 warnings. Fabrication hold.
+
+### 23 Dec 2026 · [Bulk capacitor and HDMI shell](bulk-v326/README.md)
+
+36cf0076 replaces a generic symbol and wide land gap with the KEMET polarized case B pattern. Moving HDMI power around the negative land clears a 0.0575 mm mask gap. REA still flags both USB connectors. The viewer reports 711 dangers and 774 warnings. 85 opens, fabrication hold.
