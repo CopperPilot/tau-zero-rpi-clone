@@ -621,3 +621,12 @@ warnings or parity findings. ERC is clean. JLCDFM counted 649 dangers
 and 793 warnings. The re-export and all 40 six-layer tests pass.
 Keep the fabrication hold. Next work targets Bluetooth RX and CTS,
 the HDMI and I²C spacing runs and power-plane continuity.
+
+## 23 Dec UTC · [Bluetooth RX and CPU decoupling](uart-v356/README.md)
+
+d5329c26 has 37 opens, zero other errors, warnings or parity differences
+in both states and clean ERC. Rear CS5 clears two decoupling findings
+and one component spacing flag. JLCDFM reports 649 dangers and 800
+warnings. All 40 tests pass and clean regeneration matches. Keep the
+fabrication hold. Check PWM4 and Bluetooth corridors against the CPU
+supply and DDR reference before retaining any new trace.
