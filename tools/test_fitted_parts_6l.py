@@ -42,6 +42,13 @@ def test_jlc_6l_placement_axes():
     placements = fab._rows_for_bom(kicad.load_board(pcb))
     angles = fab.jlc_rotations(parts.ROOT, parts.STEM, placements, pcb)
     assert angles["UW1"] == 270 and angles["UD1"] == 180
+    assert angles["CS5"] == 0
+    sides = {f.ref: f.side for f in placements}
+    drawings = json.loads((parts.ROOT / "rea/lands-6l.json").read_text())
+    assert sides["CS5"] == "bottom"
+    for drawing in drawings.values():
+        for ref in drawing["parts"]:
+            assert sides[ref] == ("bottom" if ref in drawing["bottom_refs"] else "top"), ref
 
 
 def test_lot_prices_and_failing_retail_inventory():
