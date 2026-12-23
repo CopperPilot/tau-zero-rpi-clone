@@ -13,12 +13,11 @@ BOARD = Path(__file__).resolve().parents[2] / "hardware/tau-zero-rpi-clone.kicad
 # a missing receiver. The entire board must still reach zero opens.
 CONTACTS = {
     "L2.2": ["R4.1", "R6.1", "R23.1", "RC1.1", "U61.3", "TF1.4", "CC6.1"],
-    "U2.12": ["RS7.1", "RP5.1", "RH13.1", "R42.2", "RC3.1"],
+    "U2.12": ["RS7.1", "RP5.1", "RP7.1", "RH13.1", "R42.2", "RC3.1"],
     "U1.K14": ["U1.K15", "RD5.2", "R49.2", "DP40.6", "CC5.2", "CC6.2", "C3.2", "RH15.2"],
     "DP40.2": ["C3.1"],
     "U1.K3": ["ED10.2"],
     "TF1.9": ["U1.K2", "ED10.4", "RC3.2"],
-    "U1.C18": ["U2.6"],
     "U1.D2": ["U61.2"],
     "U1.B7": ["RW5.2"],
     "U1.D5": ["DP40.28"],
@@ -40,6 +39,8 @@ ROUTES = [
     # length, including via spans and the path up to the front header face.
     # Require the two UART nets on opposite sides of R8 separately.
     # RS9 to TP1 alone does not prove connection to U1.B17.
+    # Measure the full PMIC bus in addition to each pull-up leg.
+    ("U1.C18", "U2.6", 12.), ("U1.B18", "U2.5", 10.), ("U1.B18", "RP7.2", 7.),
     ("U1.D16", "R8.2", 26.), ("R8.1", "DP40.8", 52.),
     ("U1.B7", "UW1.15", 16.), ("U1.H5", "DP40.22", 16.),
     ("U1.G17", "RH6.1", 23.), ("U1.E5", "DP40.7", 39.),

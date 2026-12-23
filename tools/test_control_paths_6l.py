@@ -9,13 +9,13 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def test_controls_survive_refill_and_have_explicit_copper_paths():
     report = inspect()
-    assert len(report["refill"]["connections"]) == 57
-    assert len(report["routes"]) == 25
+    assert len(report["refill"]["connections"]) == 60
+    assert len(report["routes"]) == 28
     assert report["passed"], report
 
 
 def test_moved_resistors_keep_clear_of_plated_lands():
-    refs = set("RC1 RC3 R4 R6 RS7 RP5 R23 RD5 RH13 R42".split())
+    refs = set("RC1 RC3 R4 R6 RS7 RP5 RP7 R23 RD5 RH13 R42".split())
     check, = run_gates(ROOT, only=["board.tht_smd"], offline=True)["results"]
     assert check["status"] in {"PASS", "WARN"}
     m = check["metrics"]["tht_smd"]
