@@ -12,22 +12,26 @@ BOARD = Path(__file__).resolve().parents[2] / "hardware/tau-zero-rpi-clone.kicad
 # Pin pairs are physical contacts. A good pull-up branch does not excuse
 # a missing receiver. The entire board must still reach zero opens.
 CONTACTS = {
-    "L2.2": ["R4.1", "R6.1", "R23.1", "RC1.1", "U61.3", "R38.1", "TF1.4", "CC6.1"],
+    "L2.2": ["R20.1", "R4.1", "R6.1", "R23.1", "RC1.1", "U61.3", "R38.1", "TF1.4", "CC6.1"],
     "U2.12": ["RS7.1", "RP5.1", "RP7.1", "RH13.1", "R42.2", "RC3.1"],
     "U1.K14": ["U1.K15", "RD5.2", "R49.2", "DP40.6", "CC5.2", "CC6.2", "C3.2", "RH15.2",
-               "ED9.3", "ED9.8"],
+               "R19.1", "ED9.3", "ED9.8"],
     "DP40.2": ["C3.1"],
     "U1.K3": ["ED10.2"],
     "TF1.9": ["U1.K2", "ED10.4", "RC3.2"],
     "RS9.1": ["RS7.1"],
     "U1.B7": ["RW5.2"],
-    "U1.D5": ["DP40.28"],
-    "U1.B12": ["DP40.19"],
 }
 # Branch-length budgets in mm for regression screening on this layout.
 # They include the traversed barrel, and do not imply timing signoff.
 THROUGH = {("U1.D1", "R38.2"): "U61.1"}
 ROUTES = [
+    # PC5 pulls low, PC6 pulls high. The local IRQ leg stops at the pull-up.
+    # U2.11 is still required for the net to pass the full-board checks.
+    ("U1.D3", "R19.2", 3.), ("U1.E2", "R20.2", 3.3), ("U1.F1", "R42.1", 5.5),
+    # Keep the adjacent clock, flex and header routes bounded after moving R19.
+    ("U1.H3", "J1.16", 30.), ("U1.L4", "DP40.31", 20.),
+    ("U1.D5", "DP40.28", 17.5), ("U1.B12", "DP40.19", 27.),
     # NOR paths include the through-barrel distance for each transition.
     # Check the two copper runs meeting at U61.1 independently above the
     # pad-level continuity check between the SoC and the pull-up.
@@ -44,7 +48,7 @@ ROUTES = [
     ("U61.2", "R23.2", 2.), ("U1.L15", "RD5.1", 2.8),
     ("U1.C18", "RP5.2", 4.5), ("U1.A16", "RS7.2", 4.5),
     ("Q4.2", "RH13.2", 2.4), ("U1.K3", "RC1.2", 23.0),
-    ("U1.K3", "TF1.3", 29.), ("U1.K1", "RS4.2", 11.5),
+    ("U1.K3", "TF1.3", 29.), ("U1.K1", "RS4.2", 11.),
     ("TF1.9", "CC2.1", 6.5),
     ("U2.14", "J1.18", 27.), ("U2.14", "ED17.1", 16.),
     # New links use the next whole millimetre above measured pin-to-pin

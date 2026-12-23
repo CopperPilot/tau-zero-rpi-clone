@@ -1,0 +1,1325 @@
+{
+ "row_index": 16,
+ "matched_within_mm": 0.025,
+ "old": "a2a27c96",
+ "new": "2914f468",
+ "old_visible_dangers": [
+  {
+   "layer": "gtl",
+   "x_mm": 126.91,
+   "y_mm": 114.05,
+   "value": "0.52mm",
+   "first": "r70.8661",
+   "second": "rect19.685x44.2913"
+  },
+  {
+   "layer": "gtl",
+   "x_mm": 129.49,
+   "y_mm": 114.05,
+   "value": "0.52mm",
+   "first": "r70.8661",
+   "second": "rect19.685x44.2913"
+  },
+  {
+   "layer": "gtl",
+   "x_mm": 131.84,
+   "y_mm": 114.06,
+   "value": "0.53mm",
+   "first": "r70.8661",
+   "second": "rect19.685x44.2913"
+  },
+  {
+   "layer": "gtl",
+   "x_mm": 132.16,
+   "y_mm": 114.06,
+   "value": "0.54mm",
+   "first": "r70.8661",
+   "second": "rect19.685x44.2913"
+  },
+  {
+   "layer": "gtl",
+   "x_mm": 129.17,
+   "y_mm": 114.07,
+   "value": "0.56mm",
+   "first": "r70.8661",
+   "second": "rect19.685x44.2913"
+  },
+  {
+   "layer": "gtl",
+   "x_mm": 126.5,
+   "y_mm": 114.08,
+   "value": "0.61mm",
+   "first": "r70.8661",
+   "second": "rect19.685x44.2913"
+  },
+  {
+   "layer": "gtl",
+   "x_mm": 137.07,
+   "y_mm": 114.01,
+   "value": "0.61mm",
+   "first": "r70.8661",
+   "second": "i274x.RoundRect.d10"
+  },
+  {
+   "layer": "gtl",
+   "x_mm": 139.57,
+   "y_mm": 113.99,
+   "value": "0.65mm",
+   "first": "r70.8661",
+   "second": "rect15.748x13.7795"
+  },
+  {
+   "layer": "gtl",
+   "x_mm": 124.87,
+   "y_mm": 114.09,
+   "value": "0.65mm",
+   "first": "r70.8661",
+   "second": "rect19.685x44.2913"
+  },
+  {
+   "layer": "gtl",
+   "x_mm": 127.52,
+   "y_mm": 114.11,
+   "value": "0.72mm",
+   "first": "r70.8661",
+   "second": "rect19.685x44.2913"
+  },
+  {
+   "layer": "gtl",
+   "x_mm": 173.78,
+   "y_mm": 114.69,
+   "value": "0.73mm",
+   "first": "rect62.0079x70.8661",
+   "second": "rect19.685x13.7795"
+  },
+  {
+   "layer": "gtl",
+   "x_mm": 133.82,
+   "y_mm": 114.13,
+   "value": "0.8mm",
+   "first": "r70.8661",
+   "second": "rect19.685x44.2913"
+  },
+  {
+   "layer": "gtl",
+   "x_mm": 137.66,
+   "y_mm": 114.05,
+   "value": "0.81mm",
+   "first": "r70.8661",
+   "second": "i274x.RoundRect.d10"
+  },
+  {
+   "layer": "gtl",
+   "x_mm": 130.18,
+   "y_mm": 114.13,
+   "value": "0.81mm",
+   "first": "r70.8661",
+   "second": "rect19.685x44.2913"
+  },
+  {
+   "layer": "gtl",
+   "x_mm": 173.78,
+   "y_mm": 114.13,
+   "value": "0.82mm",
+   "first": "rect62.0079x70.8661",
+   "second": "rect19.685x13.7795"
+  },
+  {
+   "layer": "gtl",
+   "x_mm": 131.17,
+   "y_mm": 114.15,
+   "value": "0.89mm",
+   "first": "r70.8661",
+   "second": "rect19.685x44.2913"
+  },
+  {
+   "layer": "gtl",
+   "x_mm": 132.82,
+   "y_mm": 114.15,
+   "value": "0.9mm",
+   "first": "r70.8661",
+   "second": "rect19.685x44.2913"
+  },
+  {
+   "layer": "gtl",
+   "x_mm": 128.53,
+   "y_mm": 114.16,
+   "value": "0.99mm",
+   "first": "r70.8661",
+   "second": "rect19.685x44.2913"
+  },
+  {
+   "layer": "gtl",
+   "x_mm": 144.11,
+   "y_mm": 113.94,
+   "value": "1mm",
+   "first": "r70.8661",
+   "second": "i274x.RoundRect.d21"
+  },
+  {
+   "layer": "gtl",
+   "x_mm": 125.89,
+   "y_mm": 114.18,
+   "value": "1.1mm",
+   "first": "r70.8661",
+   "second": "rect19.685x44.2913"
+  },
+  {
+   "layer": "gtl",
+   "x_mm": 138.64,
+   "y_mm": 114.1,
+   "value": "1.16mm",
+   "first": "r70.8661",
+   "second": "i274x.RoundRect.d10"
+  },
+  {
+   "layer": "gtl",
+   "x_mm": 125.46,
+   "y_mm": 114.2,
+   "value": "1.19mm",
+   "first": "r70.8661",
+   "second": "rect19.685x44.2913"
+  },
+  {
+   "layer": "gtl",
+   "x_mm": 142.15,
+   "y_mm": 113.71,
+   "value": "1.21mm",
+   "first": "r70.8661",
+   "second": "i274x.RoundRect.d26"
+  },
+  {
+   "layer": "gtl",
+   "x_mm": 143.02,
+   "y_mm": 113.98,
+   "value": "1.23mm",
+   "first": "r70.8661",
+   "second": "i274x.RoundRect.d21"
+  },
+  {
+   "layer": "gtl",
+   "x_mm": 139.57,
+   "y_mm": 113.66,
+   "value": "1.3mm",
+   "first": "r70.8661",
+   "second": "rect15.748x13.7795"
+  },
+  {
+   "layer": "gtl",
+   "x_mm": 128.1,
+   "y_mm": 114.21,
+   "value": "1.31mm",
+   "first": "r70.8661",
+   "second": "rect19.685x44.2913"
+  },
+  {
+   "layer": "gtl",
+   "x_mm": 140.1,
+   "y_mm": 113.72,
+   "value": "1.34mm",
+   "first": "r70.8661",
+   "second": "i274x.RoundRect.d26"
+  },
+  {
+   "layer": "gtl",
+   "x_mm": 133.26,
+   "y_mm": 114.23,
+   "value": "1.42mm",
+   "first": "r70.8661",
+   "second": "rect19.685x44.2913"
+  },
+  {
+   "layer": "gtl",
+   "x_mm": 130.73,
+   "y_mm": 114.23,
+   "value": "1.43mm",
+   "first": "r70.8661",
+   "second": "rect19.685x44.2913"
+  },
+  {
+   "layer": "gtl",
+   "x_mm": 141.35,
+   "y_mm": 113.75,
+   "value": "1.54mm",
+   "first": "r70.8661",
+   "second": "i274x.RoundRect.d26"
+  },
+  {
+   "layer": "gtl",
+   "x_mm": 130.63,
+   "y_mm": 114.24,
+   "value": "1.54mm",
+   "first": "r70.8661",
+   "second": "rect19.685x44.2913"
+  },
+  {
+   "layer": "gtl",
+   "x_mm": 137.44,
+   "y_mm": 113.52,
+   "value": "1.65mm",
+   "first": "r70.8661",
+   "second": "rect13.7795x15.748"
+  },
+  {
+   "layer": "gtl",
+   "x_mm": 128.0,
+   "y_mm": 114.25,
+   "value": "1.68mm",
+   "first": "r70.8661",
+   "second": "rect19.685x44.2913"
+  },
+  {
+   "layer": "gtl",
+   "x_mm": 138.48,
+   "y_mm": 114.17,
+   "value": "1.7mm",
+   "first": "r70.8661",
+   "second": "rect15.748x13.7795"
+  },
+  {
+   "layer": "gtl",
+   "x_mm": 138.94,
+   "y_mm": 113.55,
+   "value": "1.79mm",
+   "first": "r70.8661",
+   "second": "rect13.7795x15.748"
+  },
+  {
+   "layer": "gtl",
+   "x_mm": 137.86,
+   "y_mm": 113.56,
+   "value": "1.87mm",
+   "first": "r70.8661",
+   "second": "rect13.7795x15.748"
+  },
+  {
+   "layer": "gtl",
+   "x_mm": 136.05,
+   "y_mm": 114.17,
+   "value": "1.88mm",
+   "first": "r70.8661",
+   "second": "i274x.RoundRect.d10"
+  },
+  {
+   "layer": "gtl",
+   "x_mm": 138.09,
+   "y_mm": 114.17,
+   "value": "1.88mm",
+   "first": "r70.8661",
+   "second": "i274x.RoundRect.d10"
+  },
+  {
+   "layer": "gtl",
+   "x_mm": 144.15,
+   "y_mm": 113.44,
+   "value": "1.9mm",
+   "first": "r70.8661",
+   "second": "i274x.RoundRect.d21"
+  },
+  {
+   "layer": "gtl",
+   "x_mm": 125.97,
+   "y_mm": 114.28,
+   "value": "1.91mm",
+   "first": "r70.8661",
+   "second": "rect19.685x44.2913"
+  },
+  {
+   "layer": "gtl",
+   "x_mm": 124.37,
+   "y_mm": 113.3,
+   "value": "2.02mm",
+   "first": "r70.8661",
+   "second": "rect44.2913x19.685"
+  },
+  {
+   "layer": "gbl",
+   "x_mm": 149.42,
+   "y_mm": 114.23,
+   "value": "0.3mm",
+   "first": "r70.8661",
+   "second": "rect26.5748x7.87402"
+  },
+  {
+   "layer": "gbl",
+   "x_mm": 147.73,
+   "y_mm": 114.25,
+   "value": "0.37mm",
+   "first": "r70.8661",
+   "second": "rect26.5748x7.87402"
+  },
+  {
+   "layer": "gbl",
+   "x_mm": 126.91,
+   "y_mm": 114.11,
+   "value": "0.41mm",
+   "first": "r70.8661",
+   "second": "rect31.4961x35.4331"
+  },
+  {
+   "layer": "gbl",
+   "x_mm": 126.5,
+   "y_mm": 114.11,
+   "value": "0.54mm",
+   "first": "r70.8661",
+   "second": "rect24.4094x20.4724"
+  },
+  {
+   "layer": "gbl",
+   "x_mm": 124.51,
+   "y_mm": 114.01,
+   "value": "0.62mm",
+   "first": "r70.8661",
+   "second": "i274x.RoundRect.d47"
+  },
+  {
+   "layer": "gbl",
+   "x_mm": 127.57,
+   "y_mm": 114.18,
+   "value": "0.65mm",
+   "first": "r70.8661",
+   "second": "rect31.4961x35.4331"
+  },
+  {
+   "layer": "gbl",
+   "x_mm": 128.74,
+   "y_mm": 114.19,
+   "value": "0.69mm",
+   "first": "r70.8661",
+   "second": "rect31.4961x35.4331"
+  },
+  {
+   "layer": "gbl",
+   "x_mm": 149.46,
+   "y_mm": 113.96,
+   "value": "0.78mm",
+   "first": "r70.8661",
+   "second": "rect26.5748x7.87402"
+  },
+  {
+   "layer": "gbl",
+   "x_mm": 148.79,
+   "y_mm": 114.35,
+   "value": "0.8mm",
+   "first": "r70.8661",
+   "second": "rect26.5748x7.87402"
+  },
+  {
+   "layer": "gbl",
+   "x_mm": 147.68,
+   "y_mm": 113.98,
+   "value": "0.83mm",
+   "first": "r70.8661",
+   "second": "rect26.5748x7.87402"
+  },
+  {
+   "layer": "gbl",
+   "x_mm": 144.68,
+   "y_mm": 113.88,
+   "value": "0.87mm",
+   "first": "r70.8661",
+   "second": "i274x.RoundRect.d23"
+  },
+  {
+   "layer": "gbl",
+   "x_mm": 129.45,
+   "y_mm": 113.87,
+   "value": "0.89mm",
+   "first": "r70.8661",
+   "second": "oval22.874x50.2362"
+  },
+  {
+   "layer": "gbl",
+   "x_mm": 131.98,
+   "y_mm": 113.87,
+   "value": "0.89mm",
+   "first": "r70.8661",
+   "second": "oval22.874x50.2362"
+  },
+  {
+   "layer": "gbl",
+   "x_mm": 157.32,
+   "y_mm": 113.87,
+   "value": "0.89mm",
+   "first": "r70.8661",
+   "second": "i274x.RoundRect.d25"
+  },
+  {
+   "layer": "gbl",
+   "x_mm": 148.32,
+   "y_mm": 114.37,
+   "value": "0.95mm",
+   "first": "r70.8661",
+   "second": "rect26.5748x7.87402"
+  },
+  {
+   "layer": "gbl",
+   "x_mm": 157.8,
+   "y_mm": 113.88,
+   "value": "0.98mm",
+   "first": "r70.8661",
+   "second": "i274x.RoundRect.d25"
+  },
+  {
+   "layer": "gbl",
+   "x_mm": 125.41,
+   "y_mm": 114.22,
+   "value": "1.06mm",
+   "first": "r70.8661",
+   "second": "rect24.4094x20.4724"
+  },
+  {
+   "layer": "gbl",
+   "x_mm": 148.85,
+   "y_mm": 114.05,
+   "value": "1.17mm",
+   "first": "r70.8661",
+   "second": "rect26.5748x7.87402"
+  },
+  {
+   "layer": "gbl",
+   "x_mm": 132.78,
+   "y_mm": 113.91,
+   "value": "1.24mm",
+   "first": "r70.8661",
+   "second": "oval22.874x50.2362"
+  },
+  {
+   "layer": "gbl",
+   "x_mm": 131.2,
+   "y_mm": 113.91,
+   "value": "1.25mm",
+   "first": "r70.8661",
+   "second": "oval22.874x50.2362"
+  },
+  {
+   "layer": "gbl",
+   "x_mm": 130.24,
+   "y_mm": 113.91,
+   "value": "1.25mm",
+   "first": "r70.8661",
+   "second": "oval22.874x50.2362"
+  },
+  {
+   "layer": "gbl",
+   "x_mm": 133.73,
+   "y_mm": 113.91,
+   "value": "1.25mm",
+   "first": "r70.8661",
+   "second": "oval22.874x50.2362"
+  },
+  {
+   "layer": "gbl",
+   "x_mm": 148.26,
+   "y_mm": 114.06,
+   "value": "1.29mm",
+   "first": "r70.8661",
+   "second": "rect26.5748x7.87402"
+  },
+  {
+   "layer": "gbl",
+   "x_mm": 128.13,
+   "y_mm": 114.3,
+   "value": "1.41mm",
+   "first": "r70.8661",
+   "second": "rect31.4961x35.4331"
+  },
+  {
+   "layer": "gbl",
+   "x_mm": 125.72,
+   "y_mm": 114.12,
+   "value": "1.43mm",
+   "first": "r70.8661",
+   "second": "i274x.RoundRect.d47"
+  },
+  {
+   "layer": "gbl",
+   "x_mm": 126.56,
+   "y_mm": 113.64,
+   "value": "1.43mm",
+   "first": "r70.8661",
+   "second": "rect24.4094x20.4724"
+  },
+  {
+   "layer": "gbl",
+   "x_mm": 152.35,
+   "y_mm": 113.56,
+   "value": "1.5mm",
+   "first": "r70.8661",
+   "second": "rect11.811x13.7795"
+  },
+  {
+   "layer": "gbl",
+   "x_mm": 152.18,
+   "y_mm": 113.56,
+   "value": "1.51mm",
+   "first": "r70.8661",
+   "second": "rect11.811x13.7795"
+  },
+  {
+   "layer": "gbl",
+   "x_mm": 158.85,
+   "y_mm": 113.96,
+   "value": "1.51mm",
+   "first": "r70.8661",
+   "second": "i274x.RoundRect.d25"
+  },
+  {
+   "layer": "gbl",
+   "x_mm": 149.5,
+   "y_mm": 113.45,
+   "value": "1.76mm",
+   "first": "r70.8661",
+   "second": "rect26.5748x7.87402"
+  },
+  {
+   "layer": "gbl",
+   "x_mm": 125.32,
+   "y_mm": 113.69,
+   "value": "1.78mm",
+   "first": "r70.8661",
+   "second": "rect24.4094x20.4724"
+  },
+  {
+   "layer": "gbl",
+   "x_mm": 147.62,
+   "y_mm": 113.46,
+   "value": "1.79mm",
+   "first": "r70.8661",
+   "second": "rect26.5748x7.87402"
+  },
+  {
+   "layer": "gbl",
+   "x_mm": 125.95,
+   "y_mm": 114.34,
+   "value": "1.81mm",
+   "first": "r70.8661",
+   "second": "rect31.4961x35.4331"
+  },
+  {
+   "layer": "gbl",
+   "x_mm": 134.53,
+   "y_mm": 113.4,
+   "value": "1.82mm",
+   "first": "r70.8661",
+   "second": "rect15.748x13.7795"
+  },
+  {
+   "layer": "gbl",
+   "x_mm": 143.51,
+   "y_mm": 114.01,
+   "value": "1.83mm",
+   "first": "r70.8661",
+   "second": "i274x.RoundRect.d23"
+  },
+  {
+   "layer": "gbl",
+   "x_mm": 144.68,
+   "y_mm": 113.4,
+   "value": "1.83mm",
+   "first": "r70.8661",
+   "second": "i274x.RoundRect.d23"
+  },
+  {
+   "layer": "gbl",
+   "x_mm": 156.23,
+   "y_mm": 114.0,
+   "value": "1.88mm",
+   "first": "r70.8661",
+   "second": "i274x.RoundRect.d25"
+  },
+  {
+   "layer": "gbl",
+   "x_mm": 127.46,
+   "y_mm": 113.43,
+   "value": "1.94mm",
+   "first": "r70.8661",
+   "second": "rect31.4961x35.4331"
+  },
+  {
+   "layer": "gbl",
+   "x_mm": 128.85,
+   "y_mm": 113.43,
+   "value": "1.96mm",
+   "first": "r70.8661",
+   "second": "rect31.4961x35.4331"
+  },
+  {
+   "layer": "gbl",
+   "x_mm": 139.85,
+   "y_mm": 113.33,
+   "value": "1.99mm",
+   "first": "r70.8661",
+   "second": "rect13.7795x15.748"
+  },
+  {
+   "layer": "gbl",
+   "x_mm": 148.93,
+   "y_mm": 113.49,
+   "value": "2.02mm",
+   "first": "r70.8661",
+   "second": "rect26.5748x7.87402"
+  }
+ ],
+ "new_visible_dangers": [
+  {
+   "layer": "gtl",
+   "x_mm": 126.91,
+   "y_mm": 114.05,
+   "value": "0.52mm",
+   "first": "r70.8661",
+   "second": "rect19.685x44.2913"
+  },
+  {
+   "layer": "gtl",
+   "x_mm": 129.49,
+   "y_mm": 114.05,
+   "value": "0.52mm",
+   "first": "r70.8661",
+   "second": "rect19.685x44.2913"
+  },
+  {
+   "layer": "gtl",
+   "x_mm": 131.84,
+   "y_mm": 114.06,
+   "value": "0.53mm",
+   "first": "r70.8661",
+   "second": "rect19.685x44.2913"
+  },
+  {
+   "layer": "gtl",
+   "x_mm": 132.16,
+   "y_mm": 114.06,
+   "value": "0.54mm",
+   "first": "r70.8661",
+   "second": "rect19.685x44.2913"
+  },
+  {
+   "layer": "gtl",
+   "x_mm": 129.17,
+   "y_mm": 114.07,
+   "value": "0.56mm",
+   "first": "r70.8661",
+   "second": "rect19.685x44.2913"
+  },
+  {
+   "layer": "gtl",
+   "x_mm": 126.5,
+   "y_mm": 114.08,
+   "value": "0.61mm",
+   "first": "r70.8661",
+   "second": "rect19.685x44.2913"
+  },
+  {
+   "layer": "gtl",
+   "x_mm": 137.07,
+   "y_mm": 114.01,
+   "value": "0.61mm",
+   "first": "r70.8661",
+   "second": "i274x.RoundRect.d10"
+  },
+  {
+   "layer": "gtl",
+   "x_mm": 139.57,
+   "y_mm": 113.99,
+   "value": "0.65mm",
+   "first": "r70.8661",
+   "second": "rect15.748x13.7795"
+  },
+  {
+   "layer": "gtl",
+   "x_mm": 124.87,
+   "y_mm": 114.09,
+   "value": "0.65mm",
+   "first": "r70.8661",
+   "second": "rect19.685x44.2913"
+  },
+  {
+   "layer": "gtl",
+   "x_mm": 127.52,
+   "y_mm": 114.11,
+   "value": "0.72mm",
+   "first": "r70.8661",
+   "second": "rect19.685x44.2913"
+  },
+  {
+   "layer": "gtl",
+   "x_mm": 173.78,
+   "y_mm": 114.69,
+   "value": "0.73mm",
+   "first": "rect62.0079x70.8661",
+   "second": "rect19.685x13.7795"
+  },
+  {
+   "layer": "gtl",
+   "x_mm": 133.82,
+   "y_mm": 114.13,
+   "value": "0.8mm",
+   "first": "r70.8661",
+   "second": "rect19.685x44.2913"
+  },
+  {
+   "layer": "gtl",
+   "x_mm": 137.66,
+   "y_mm": 114.05,
+   "value": "0.81mm",
+   "first": "r70.8661",
+   "second": "i274x.RoundRect.d10"
+  },
+  {
+   "layer": "gtl",
+   "x_mm": 130.18,
+   "y_mm": 114.13,
+   "value": "0.81mm",
+   "first": "r70.8661",
+   "second": "rect19.685x44.2913"
+  },
+  {
+   "layer": "gtl",
+   "x_mm": 173.78,
+   "y_mm": 114.13,
+   "value": "0.82mm",
+   "first": "rect62.0079x70.8661",
+   "second": "rect19.685x13.7795"
+  },
+  {
+   "layer": "gtl",
+   "x_mm": 131.17,
+   "y_mm": 114.15,
+   "value": "0.89mm",
+   "first": "r70.8661",
+   "second": "rect19.685x44.2913"
+  },
+  {
+   "layer": "gtl",
+   "x_mm": 132.82,
+   "y_mm": 114.15,
+   "value": "0.9mm",
+   "first": "r70.8661",
+   "second": "rect19.685x44.2913"
+  },
+  {
+   "layer": "gtl",
+   "x_mm": 128.53,
+   "y_mm": 114.16,
+   "value": "0.99mm",
+   "first": "r70.8661",
+   "second": "rect19.685x44.2913"
+  },
+  {
+   "layer": "gtl",
+   "x_mm": 144.11,
+   "y_mm": 113.94,
+   "value": "1mm",
+   "first": "r70.8661",
+   "second": "i274x.RoundRect.d21"
+  },
+  {
+   "layer": "gtl",
+   "x_mm": 125.89,
+   "y_mm": 114.18,
+   "value": "1.1mm",
+   "first": "r70.8661",
+   "second": "rect19.685x44.2913"
+  },
+  {
+   "layer": "gtl",
+   "x_mm": 138.64,
+   "y_mm": 114.1,
+   "value": "1.16mm",
+   "first": "r70.8661",
+   "second": "i274x.RoundRect.d10"
+  },
+  {
+   "layer": "gtl",
+   "x_mm": 125.46,
+   "y_mm": 114.2,
+   "value": "1.19mm",
+   "first": "r70.8661",
+   "second": "rect19.685x44.2913"
+  },
+  {
+   "layer": "gtl",
+   "x_mm": 142.15,
+   "y_mm": 113.71,
+   "value": "1.21mm",
+   "first": "r70.8661",
+   "second": "i274x.RoundRect.d26"
+  },
+  {
+   "layer": "gtl",
+   "x_mm": 143.02,
+   "y_mm": 113.98,
+   "value": "1.23mm",
+   "first": "r70.8661",
+   "second": "i274x.RoundRect.d21"
+  },
+  {
+   "layer": "gtl",
+   "x_mm": 139.57,
+   "y_mm": 113.66,
+   "value": "1.3mm",
+   "first": "r70.8661",
+   "second": "rect15.748x13.7795"
+  },
+  {
+   "layer": "gtl",
+   "x_mm": 128.1,
+   "y_mm": 114.21,
+   "value": "1.31mm",
+   "first": "r70.8661",
+   "second": "rect19.685x44.2913"
+  },
+  {
+   "layer": "gtl",
+   "x_mm": 140.1,
+   "y_mm": 113.72,
+   "value": "1.34mm",
+   "first": "r70.8661",
+   "second": "i274x.RoundRect.d26"
+  },
+  {
+   "layer": "gtl",
+   "x_mm": 133.26,
+   "y_mm": 114.23,
+   "value": "1.42mm",
+   "first": "r70.8661",
+   "second": "rect19.685x44.2913"
+  },
+  {
+   "layer": "gtl",
+   "x_mm": 130.73,
+   "y_mm": 114.23,
+   "value": "1.43mm",
+   "first": "r70.8661",
+   "second": "rect19.685x44.2913"
+  },
+  {
+   "layer": "gtl",
+   "x_mm": 141.35,
+   "y_mm": 113.75,
+   "value": "1.54mm",
+   "first": "r70.8661",
+   "second": "i274x.RoundRect.d26"
+  },
+  {
+   "layer": "gtl",
+   "x_mm": 130.63,
+   "y_mm": 114.24,
+   "value": "1.54mm",
+   "first": "r70.8661",
+   "second": "rect19.685x44.2913"
+  },
+  {
+   "layer": "gtl",
+   "x_mm": 137.44,
+   "y_mm": 113.52,
+   "value": "1.65mm",
+   "first": "r70.8661",
+   "second": "rect13.7795x15.748"
+  },
+  {
+   "layer": "gtl",
+   "x_mm": 128.0,
+   "y_mm": 114.25,
+   "value": "1.68mm",
+   "first": "r70.8661",
+   "second": "rect19.685x44.2913"
+  },
+  {
+   "layer": "gtl",
+   "x_mm": 138.48,
+   "y_mm": 114.17,
+   "value": "1.7mm",
+   "first": "r70.8661",
+   "second": "rect15.748x13.7795"
+  },
+  {
+   "layer": "gtl",
+   "x_mm": 138.94,
+   "y_mm": 113.55,
+   "value": "1.79mm",
+   "first": "r70.8661",
+   "second": "rect13.7795x15.748"
+  },
+  {
+   "layer": "gtl",
+   "x_mm": 137.86,
+   "y_mm": 113.56,
+   "value": "1.87mm",
+   "first": "r70.8661",
+   "second": "rect13.7795x15.748"
+  },
+  {
+   "layer": "gtl",
+   "x_mm": 136.05,
+   "y_mm": 114.17,
+   "value": "1.88mm",
+   "first": "r70.8661",
+   "second": "i274x.RoundRect.d10"
+  },
+  {
+   "layer": "gtl",
+   "x_mm": 138.09,
+   "y_mm": 114.17,
+   "value": "1.88mm",
+   "first": "r70.8661",
+   "second": "i274x.RoundRect.d10"
+  },
+  {
+   "layer": "gtl",
+   "x_mm": 144.15,
+   "y_mm": 113.44,
+   "value": "1.9mm",
+   "first": "r70.8661",
+   "second": "i274x.RoundRect.d21"
+  },
+  {
+   "layer": "gtl",
+   "x_mm": 125.97,
+   "y_mm": 114.28,
+   "value": "1.91mm",
+   "first": "r70.8661",
+   "second": "rect19.685x44.2913"
+  },
+  {
+   "layer": "gtl",
+   "x_mm": 124.37,
+   "y_mm": 113.3,
+   "value": "2.02mm",
+   "first": "r70.8661",
+   "second": "rect44.2913x19.685"
+  },
+  {
+   "layer": "gbl",
+   "x_mm": 149.42,
+   "y_mm": 114.23,
+   "value": "0.3mm",
+   "first": "r70.8661",
+   "second": "rect26.5748x7.87402"
+  },
+  {
+   "layer": "gbl",
+   "x_mm": 147.73,
+   "y_mm": 114.25,
+   "value": "0.37mm",
+   "first": "r70.8661",
+   "second": "rect26.5748x7.87402"
+  },
+  {
+   "layer": "gbl",
+   "x_mm": 126.91,
+   "y_mm": 114.11,
+   "value": "0.41mm",
+   "first": "r70.8661",
+   "second": "rect31.4961x35.4331"
+  },
+  {
+   "layer": "gbl",
+   "x_mm": 126.5,
+   "y_mm": 114.11,
+   "value": "0.54mm",
+   "first": "r70.8661",
+   "second": "rect24.4094x20.4724"
+  },
+  {
+   "layer": "gbl",
+   "x_mm": 124.51,
+   "y_mm": 114.01,
+   "value": "0.62mm",
+   "first": "r70.8661",
+   "second": "i274x.RoundRect.d47"
+  },
+  {
+   "layer": "gbl",
+   "x_mm": 127.57,
+   "y_mm": 114.18,
+   "value": "0.65mm",
+   "first": "r70.8661",
+   "second": "rect31.4961x35.4331"
+  },
+  {
+   "layer": "gbl",
+   "x_mm": 128.74,
+   "y_mm": 114.19,
+   "value": "0.69mm",
+   "first": "r70.8661",
+   "second": "rect31.4961x35.4331"
+  },
+  {
+   "layer": "gbl",
+   "x_mm": 149.46,
+   "y_mm": 113.96,
+   "value": "0.78mm",
+   "first": "r70.8661",
+   "second": "rect26.5748x7.87402"
+  },
+  {
+   "layer": "gbl",
+   "x_mm": 148.79,
+   "y_mm": 114.35,
+   "value": "0.8mm",
+   "first": "r70.8661",
+   "second": "rect26.5748x7.87402"
+  },
+  {
+   "layer": "gbl",
+   "x_mm": 147.68,
+   "y_mm": 113.98,
+   "value": "0.83mm",
+   "first": "r70.8661",
+   "second": "rect26.5748x7.87402"
+  },
+  {
+   "layer": "gbl",
+   "x_mm": 144.68,
+   "y_mm": 113.88,
+   "value": "0.87mm",
+   "first": "r70.8661",
+   "second": "i274x.RoundRect.d23"
+  },
+  {
+   "layer": "gbl",
+   "x_mm": 129.45,
+   "y_mm": 113.87,
+   "value": "0.89mm",
+   "first": "r70.8661",
+   "second": "oval22.874x50.2362"
+  },
+  {
+   "layer": "gbl",
+   "x_mm": 131.98,
+   "y_mm": 113.87,
+   "value": "0.89mm",
+   "first": "r70.8661",
+   "second": "oval22.874x50.2362"
+  },
+  {
+   "layer": "gbl",
+   "x_mm": 157.32,
+   "y_mm": 113.87,
+   "value": "0.89mm",
+   "first": "r70.8661",
+   "second": "i274x.RoundRect.d25"
+  },
+  {
+   "layer": "gbl",
+   "x_mm": 148.32,
+   "y_mm": 114.37,
+   "value": "0.95mm",
+   "first": "r70.8661",
+   "second": "rect26.5748x7.87402"
+  },
+  {
+   "layer": "gbl",
+   "x_mm": 157.8,
+   "y_mm": 113.88,
+   "value": "0.98mm",
+   "first": "r70.8661",
+   "second": "i274x.RoundRect.d25"
+  },
+  {
+   "layer": "gbl",
+   "x_mm": 125.41,
+   "y_mm": 114.22,
+   "value": "1.06mm",
+   "first": "r70.8661",
+   "second": "rect24.4094x20.4724"
+  },
+  {
+   "layer": "gbl",
+   "x_mm": 148.85,
+   "y_mm": 114.05,
+   "value": "1.17mm",
+   "first": "r70.8661",
+   "second": "rect26.5748x7.87402"
+  },
+  {
+   "layer": "gbl",
+   "x_mm": 132.78,
+   "y_mm": 113.91,
+   "value": "1.24mm",
+   "first": "r70.8661",
+   "second": "oval22.874x50.2362"
+  },
+  {
+   "layer": "gbl",
+   "x_mm": 131.2,
+   "y_mm": 113.91,
+   "value": "1.25mm",
+   "first": "r70.8661",
+   "second": "oval22.874x50.2362"
+  },
+  {
+   "layer": "gbl",
+   "x_mm": 130.24,
+   "y_mm": 113.91,
+   "value": "1.25mm",
+   "first": "r70.8661",
+   "second": "oval22.874x50.2362"
+  },
+  {
+   "layer": "gbl",
+   "x_mm": 133.73,
+   "y_mm": 113.91,
+   "value": "1.25mm",
+   "first": "r70.8661",
+   "second": "oval22.874x50.2362"
+  },
+  {
+   "layer": "gbl",
+   "x_mm": 148.26,
+   "y_mm": 114.06,
+   "value": "1.29mm",
+   "first": "r70.8661",
+   "second": "rect26.5748x7.87402"
+  },
+  {
+   "layer": "gbl",
+   "x_mm": 128.13,
+   "y_mm": 114.3,
+   "value": "1.41mm",
+   "first": "r70.8661",
+   "second": "rect31.4961x35.4331"
+  },
+  {
+   "layer": "gbl",
+   "x_mm": 125.72,
+   "y_mm": 114.12,
+   "value": "1.43mm",
+   "first": "r70.8661",
+   "second": "i274x.RoundRect.d47"
+  },
+  {
+   "layer": "gbl",
+   "x_mm": 126.56,
+   "y_mm": 113.64,
+   "value": "1.43mm",
+   "first": "r70.8661",
+   "second": "rect24.4094x20.4724"
+  },
+  {
+   "layer": "gbl",
+   "x_mm": 152.35,
+   "y_mm": 113.56,
+   "value": "1.5mm",
+   "first": "r70.8661",
+   "second": "rect11.811x13.7795"
+  },
+  {
+   "layer": "gbl",
+   "x_mm": 152.18,
+   "y_mm": 113.56,
+   "value": "1.51mm",
+   "first": "r70.8661",
+   "second": "rect11.811x13.7795"
+  },
+  {
+   "layer": "gbl",
+   "x_mm": 158.85,
+   "y_mm": 113.96,
+   "value": "1.51mm",
+   "first": "r70.8661",
+   "second": "i274x.RoundRect.d25"
+  },
+  {
+   "layer": "gbl",
+   "x_mm": 149.5,
+   "y_mm": 113.45,
+   "value": "1.76mm",
+   "first": "r70.8661",
+   "second": "rect26.5748x7.87402"
+  },
+  {
+   "layer": "gbl",
+   "x_mm": 125.32,
+   "y_mm": 113.69,
+   "value": "1.78mm",
+   "first": "r70.8661",
+   "second": "rect24.4094x20.4724"
+  },
+  {
+   "layer": "gbl",
+   "x_mm": 147.62,
+   "y_mm": 113.46,
+   "value": "1.79mm",
+   "first": "r70.8661",
+   "second": "rect26.5748x7.87402"
+  },
+  {
+   "layer": "gbl",
+   "x_mm": 125.95,
+   "y_mm": 114.34,
+   "value": "1.81mm",
+   "first": "r70.8661",
+   "second": "rect31.4961x35.4331"
+  },
+  {
+   "layer": "gbl",
+   "x_mm": 134.53,
+   "y_mm": 113.4,
+   "value": "1.82mm",
+   "first": "r70.8661",
+   "second": "rect15.748x13.7795"
+  },
+  {
+   "layer": "gbl",
+   "x_mm": 143.51,
+   "y_mm": 114.01,
+   "value": "1.83mm",
+   "first": "r70.8661",
+   "second": "i274x.RoundRect.d23"
+  },
+  {
+   "layer": "gbl",
+   "x_mm": 144.68,
+   "y_mm": 113.4,
+   "value": "1.83mm",
+   "first": "r70.8661",
+   "second": "i274x.RoundRect.d23"
+  },
+  {
+   "layer": "gbl",
+   "x_mm": 156.23,
+   "y_mm": 114.0,
+   "value": "1.88mm",
+   "first": "r70.8661",
+   "second": "i274x.RoundRect.d25"
+  },
+  {
+   "layer": "gbl",
+   "x_mm": 127.46,
+   "y_mm": 113.43,
+   "value": "1.94mm",
+   "first": "r70.8661",
+   "second": "rect31.4961x35.4331"
+  },
+  {
+   "layer": "gbl",
+   "x_mm": 128.85,
+   "y_mm": 113.43,
+   "value": "1.96mm",
+   "first": "r70.8661",
+   "second": "rect31.4961x35.4331"
+  },
+  {
+   "layer": "gbl",
+   "x_mm": 148.93,
+   "y_mm": 113.49,
+   "value": "2.02mm",
+   "first": "r70.8661",
+   "second": "rect26.5748x7.87402"
+  }
+ ],
+ "old_only": [
+  {
+   "layer": "gbl",
+   "x_mm": 139.85,
+   "y_mm": 113.33,
+   "value": "1.99mm",
+   "first": "r70.8661",
+   "second": "rect13.7795x15.748"
+  }
+ ],
+ "new_only": []
+}
