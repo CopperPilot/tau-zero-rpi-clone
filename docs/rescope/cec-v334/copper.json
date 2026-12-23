@@ -1,0 +1,111 @@
+{
+  "added": {
+    "+3V3_VCC_IO": {
+      "mm": 13.2725,
+      "tracks": 3,
+      "vias": 0,
+      "widths": [
+        0.15
+      ],
+      "layers": [
+        "B.Cu"
+      ]
+    },
+    "/Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/HDMI_CEC": {
+      "mm": 2.5955,
+      "tracks": 2,
+      "vias": 1,
+      "widths": [
+        0.125
+      ],
+      "layers": [
+        "B.Cu",
+        "In2.Cu"
+      ]
+    },
+    "Net-(D17-A)": {
+      "mm": 1.48,
+      "tracks": 1,
+      "vias": 0,
+      "widths": [
+        0.15
+      ],
+      "layers": [
+        "B.Cu"
+      ]
+    }
+  },
+  "removed": {
+    "+3V3_VCC_IO": {
+      "mm": 18.527082,
+      "tracks": 5,
+      "vias": 1,
+      "widths": [
+        0.15
+      ],
+      "layers": [
+        "B.Cu",
+        "In2.Cu"
+      ]
+    },
+    "/Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/HDMI_CEC": {
+      "mm": 10.954421,
+      "tracks": 8,
+      "vias": 1,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "B.Cu",
+        "F.Cu"
+      ]
+    }
+  },
+  "placements": {
+    "D17": [
+      {
+        "Designator": "D17",
+        "Mid X": "172.5000mm",
+        "Mid Y": "-94.9885mm",
+        "Layer": "Top",
+        "Rotation": "180.0"
+      },
+      {
+        "Designator": "D17",
+        "Mid X": "166.1929mm",
+        "Mid Y": "-100.6400mm",
+        "Layer": "Bottom",
+        "Rotation": "0.0"
+      }
+    ],
+    "RH7": [
+      {
+        "Designator": "RH7",
+        "Mid X": "166.5625mm",
+        "Mid Y": "-112.1250mm",
+        "Layer": "Bottom",
+        "Rotation": "180.0"
+      },
+      {
+        "Designator": "RH7",
+        "Mid X": "168.7479mm",
+        "Mid Y": "-100.3150mm",
+        "Layer": "Bottom",
+        "Rotation": "90.0"
+      }
+    ]
+  },
+  "bom_delta": [],
+  "hashes": {
+    "before": {
+      "tau-zero-rpi-clone-bom.csv": "e64104898c2432f9fa068b5a23a2c92a1a8e1a05b14468ca620f0139155ddde9",
+      "tau-zero-rpi-clone-cpl.csv": "dccf3385e03c72f1c2d733776580ea0abed9c5387b822dfe5d50fb5203dc9407",
+      "tau-zero-rpi-clone-gerbers.zip": "4aae6069c8c726efd64eaa556721353b1b5cf9fdf1acc29ed7477d1ebc28606a"
+    },
+    "after": {
+      "tau-zero-rpi-clone-bom.csv": "e64104898c2432f9fa068b5a23a2c92a1a8e1a05b14468ca620f0139155ddde9",
+      "tau-zero-rpi-clone-cpl.csv": "dd50cb2bc0c59b3f5239ea9570d455ed3f9085b11755f06e46b888a24145b82b",
+      "tau-zero-rpi-clone-gerbers.zip": "de7d0bb2660ad190c81f86b5921caa43ccb3e303e982ce27bd79bdf51e95560b"
+    }
+  }
+}

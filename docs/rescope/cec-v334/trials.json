@@ -1,0 +1,16 @@
+[
+  {
+    "trial": "ce1",
+    "board_sha256": "32b8e869d9a5b0c84a66d888df491e9ad253240dc830107ddc8a6e56bbd5c52c",
+    "opens": 65,
+    "violations": {},
+    "ddr_findings": 78
+  },
+  {
+    "trial": "ce2",
+    "board_sha256": "7abf168e76cb4250c003a1b67396b04498ca3e27ea7b36e6e1d7c6bb18fd79c8",
+    "opens": 65,
+    "violations": {},
+    "ddr_findings": 78
+  }
+]

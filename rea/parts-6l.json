@@ -1299,6 +1299,24 @@
         "4"
       ],
       "locating_holes": 2
+    },
+    "D17": {
+      "source": "Jiangsu Changjiang Electronics Technology B5817WS–B5819WS Rev E Mar 2015 p1 polarity and p3 body and suggested pad layout. Cathode stripe corresponds to library pad 1 (K). https://datasheet.lcsc.com/datasheet/pdf/4be659a7eb08489faf3506e39e4b2342.pdf?productCode=C22624#page=3",
+      "sha256": "830776b9d47e7e2a7bbe5fea9bc5deb8dbfb1e5159dee0c387795b51bebe90e9",
+      "lcsc": "C22624",
+      "mpn": "B5819WS",
+      "pins": {
+        "1": {
+          "name": "K",
+          "kind": "passive",
+          "net": "/Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/HDMI_CEC"
+        },
+        "2": {
+          "name": "A",
+          "kind": "passive",
+          "net": "Net-(D17-A)"
+        }
+      }
     }
   },
   "land_patterns": {
@@ -3560,6 +3578,39 @@
         }
       ],
       "placement_keepout": "MATING"
+    },
+    "CJ B5819WS SOD-323": {
+      "source": "Jiangsu Changjiang Electronics Technology B5817WS–B5819WS Rev E Mar 2015 p1 polarity and p3 body and suggested pad layout. Cathode stripe corresponds to library pad 1 (K). https://datasheet.lcsc.com/datasheet/pdf/4be659a7eb08489faf3506e39e4b2342.pdf?productCode=C22624#page=3",
+      "sha256": "830776b9d47e7e2a7bbe5fea9bc5deb8dbfb1e5159dee0c387795b51bebe90e9",
+      "basis": "recommendation",
+      "parts": {
+        "D17": "C22624"
+      },
+      "bottom_refs": [
+        "D17"
+      ],
+      "lands": {
+        "1": {
+          "at": [
+            -1.075,
+            0
+          ],
+          "size": [
+            0.7,
+            0.7
+          ]
+        },
+        "2": {
+          "at": [
+            1.075,
+            0
+          ],
+          "size": [
+            0.7,
+            0.7
+          ]
+        }
+      }
     }
   },
   "shared_land_patterns": {

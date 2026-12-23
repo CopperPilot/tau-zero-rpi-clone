@@ -516,3 +516,7 @@ ce0853ce closes six nets, taking the saved and refilled board from 85 to 79 open
 ### 23 Dec 2026 · [Control paths and header clearance](controls-v333/README.md)
 
 fb17f815 completes six nets and improves three, taking 79 opens to 66 without splitting previous contacts. The explicit card-detect junction and 34 contacts pass. All ten moved resistors clear the 2.03 mm plated-land screen. JLCDFM returns 692 dangers and 786 warnings. Next close HDMI CEC bias and plan the three congested PMIC exits. Hold fabrication.
+
+### 23 Dec 2026 · [CEC pull-up, cathode mark and mirrored placements](cec-v334/README.md)
+
+49ca7956 puts D17 and RH7 together and corrects both lands to the CJ drawing. The anode now connects in 1.480 mm, down from an uncommitted 23.624 mm proposal. One fewer via and 65 opens remain. Both copper faces now have explicit angle checks. The portal counters hold at 692 dangers and 786 warnings. The PMIC escapes and the three Murata inductor lands need joint review.
