@@ -11,6 +11,7 @@ from rea_hardware.gates import GateResult, lands, pin_table
 
 ROOT = Path(__file__).resolve().parents[2]
 SHUNTS = ("ED2", "ED3", "ED4", "ED13", "ED14")
+PMIC_INDUCTORS = ("LP1", "LP2", "LP3")
 STEM = "tau-zero-rpi-clone"
 
 
@@ -27,9 +28,9 @@ def audit(root=ROOT, tables=ROOT / "rea/parts-6l.json"):
                 or assignment["parts"] != drawing["parts"]):
             raise ValueError(f"Changed shared drawing {name}")
         drawings[name] = lands.Drawing.model_validate({**drawing, **assignment})
-    expected = {"D17": 2, "CP26": 2, "U3": 5, "L2": 2, "U4": 6, "U5": 6, "U7": 12, "UD1": 96, "UW1": 47, "ED11": 6, "ED12": 6, "TYPEC1": 16, "TYPEC2": 16, **dict.fromkeys(SHUNTS, 2)}
+    expected = {"D17": 2, "CP26": 2, "U3": 5, "L2": 2, "U4": 6, "U5": 6, "U7": 12, "UD1": 96, "UW1": 47, "ED11": 6, "ED12": 6, "TYPEC1": 16, "TYPEC2": 16, **dict.fromkeys(SHUNTS, 2), **dict.fromkeys(PMIC_INDUCTORS, 2)}
     if {ref: len(t.pins) for ref, t in specs.items()} != expected:
-        raise ValueError("Require CEC diode, polarized bulk capacitor, regulator, inductor, switches, controller, Samsung, AMPAK, both ST arrays, five Nexperia protectors and both HRO ports")
+        raise ValueError("Require CEC diode, polarized bulk capacitor, regulator, four power inductors, switches, controller, Samsung, AMPAK, both ST arrays, five Nexperia protectors and both HRO ports")
     registered = {ref: (code, set(d.lands)) for d in drawings.values() for ref, code in d.parts.items()}
     if sum(len(d.parts) for d in drawings.values()) != len(registered):
         raise ValueError("Duplicate drawing assignment")
@@ -55,6 +56,10 @@ def audit(root=ROOT, tables=ROOT / "rea/parts-6l.json"):
     # Nexperia SOD882. A custom name must never remove these devices from spacing checks.
     sizes.update(dict.fromkeys(SHUNTS, (1.0, .6)))
     classes.update(dict.fromkeys(SHUNTS, "0402"))
+    # Murata C435392 maximum body. Use the 1206 clearance row as a
+    # conservative chip proxy. The case is 1008, absent from this table.
+    sizes.update(dict.fromkeys(PMIC_INDUCTORS, (2.7, 2.2)))
+    classes.update(dict.fromkeys(PMIC_INDUCTORS, "1206"))
     result.metrics["spacing_screen"] = smd_spacing.screen(
         project.with_suffix(".kicad_pcb"), sizes=sizes, classes=classes)
     for ref in classes:

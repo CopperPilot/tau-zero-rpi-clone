@@ -13,8 +13,12 @@ def test_power_contacts_and_efuse():
     assert c["status"] == "PASS", c["findings"]
     measured = c["metrics"]["local_power"]
     assert measured["refill"]["stable"]
-    assert len(measured["refill"]["connections"]) >= 23
-    assert len(measured["routes"]) >= 18
+    assert len(measured["refill"]["connections"]) >= 29
+    assert len(measured["routes"]) >= 24
+    routes = measured["routes"]
+    for i, (lx, fb) in enumerate(((18, 16), (19, 1), (3, 4)), 1):
+        assert routes[f"U2.{lx}-LP{i}.1"]["net"] == f"Net-(U2-LX{i})"
+        assert routes[f"U2.{fb}-LP{i}.2"]["net"] == ("+0V9_VDD_SYS", "+0V9_VDD_CPU", "+1V35_VCC_DRAM")[i - 1]
     assert all(row["connected"] for row in measured["refill"]["connections"])
     assert all(0 < row["mm"] <= row["max_mm"] for row in measured["routes"].values())
     sw = out["locations"]["metrics"]["protection"]["devices"]
@@ -66,3 +70,15 @@ def test_3v3_plane_path_at_header_survives_refill():
         assert bypass["connected"] and bypass["clear_width_mm"] >= .30
         assert bypass["profile"]["layer"] == "In4.Cu"
         assert bypass["profile"]["net"] == "+3V3"
+
+
+def test_pmic_bore_edges_on_each_face():
+    from rea_hardware.gates import run_gates
+
+    check, = run_gates(local_power.ROOT, only=["board.via_lands"], offline=True)["results"]
+    assert check["status"] in ("WARN", "PASS")
+    m = check["metrics"]["via_lands"]
+    assert m["smd_faces"] >= 1000
+    crossings = {r["pad"] for r in m["contacts"] if r["type"] == "crossing"}
+    assert not crossings.intersection({"LP1.1", "LP1.2", "LP2.1", "LP2.2", "LP3.1",
+                                        "LP3.2", "U2.20", "CP9.1", "CP9.2", "C16.2"})

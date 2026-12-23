@@ -22,6 +22,8 @@ def measure(pcb=BOARD, root=ROOT):
     required.update({"U4.C2-R45.1", "U4.C1-R45.2", "U4.B1-CU4.1", "U4.C1-CU4.2",
                      "U4.B2-CP27.1", "U5.C2-RH12.1", "U5.C1-RH12.2",
                      "U3.3-L2.1", "U3.4-C40.1", "U3.5-R40.2", "U3.5-R41.1"})
+    required.update({"U2.18-LP1.1", "U2.16-LP1.2", "U2.19-LP2.1",
+                     "U2.1-LP2.2", "U2.3-LP3.1", "U2.4-LP3.2"})
     if not required <= links.keys() or any("-".join(link.pads) != k for k, link in links.items()):
         raise ValueError("Missing or changed power connection target")
     if (set(profile.switches) != {"U4", "U5", "U6"}
