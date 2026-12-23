@@ -1,0 +1,195 @@
+{
+ "sha256": "61809e5e85ebb32beab820e21d52b0e1c2b6dbe21e7b0c4bc4d73d61eccc7679",
+ "opens": 47,
+ "violations": 0,
+ "pads": {
+  "pads": 1064,
+  "groups_before": 350,
+  "net_changes": [
+   {
+    "net": "+0V9_VDD_CPU",
+    "before": 1,
+    "after": 2,
+    "pad_state": "split"
+   },
+   {
+    "net": "+0V9_VDD_SYS",
+    "before": 1,
+    "after": 3,
+    "pad_state": "split"
+   },
+   {
+    "net": "PMU_IRQ_N",
+    "before": 2,
+    "after": 1,
+    "pad_state": "complete"
+   }
+  ],
+  "joins": [
+   {
+    "net": "PMU_IRQ_N",
+    "fragments": [
+     [
+      {
+       "pad": "U2.11",
+       "uuid": "942ed2c3-1924-4f7e-a153-22270cbdd452"
+      }
+     ],
+     [
+      {
+       "pad": "U1.F1",
+       "uuid": "a131dd48-c882-417b-8090-fd840734223e"
+      },
+      {
+       "pad": "R42.1",
+       "uuid": "c29adb39-5277-41a2-9c25-35b7437160a3"
+      }
+     ]
+    ]
+   }
+  ],
+  "groups_after": 352,
+  "splits": [
+   {
+    "net": "+0V9_VDD_CPU",
+    "fragments": [
+     [
+      {
+       "pad": "U1.H8",
+       "uuid": "0205e9e8-4f78-4be4-91f0-4f33ed7be018"
+      },
+      {
+       "pad": "CS4.1",
+       "uuid": "080dd8e2-83e0-4b7d-ba0e-8e0758339515"
+      },
+      {
+       "pad": "U1.L8",
+       "uuid": "16a51f54-0e36-4359-ad9f-3dc7bd5d2adb"
+      },
+      {
+       "pad": "U1.H9",
+       "uuid": "2f2882fb-bd06-40f5-a671-3f0aaa35493a"
+      },
+      {
+       "pad": "U1.J11",
+       "uuid": "61b224cb-6275-48b1-9733-5dd2de994ce3"
+      },
+      {
+       "pad": "U1.J8",
+       "uuid": "66bfed12-cc6e-4eb7-89a9-5405efc51bd5"
+      },
+      {
+       "pad": "CP8.1",
+       "uuid": "6dbcb620-4a7e-49d8-acb3-040f8bf82a86"
+      },
+      {
+       "pad": "U1.J9",
+       "uuid": "a5cacd8e-bbfa-411b-82d8-5dc2a1fc4663"
+      },
+      {
+       "pad": "CS5.1",
+       "uuid": "adb5a9a9-e45a-4999-98ea-4dfa979b30f9"
+      },
+      {
+       "pad": "CP7.1",
+       "uuid": "b0aa2232-64f3-4d06-89a3-b50ad6d69acb"
+      },
+      {
+       "pad": "U1.J10",
+       "uuid": "faf75124-c9b0-4ea9-8e1c-24074e755275"
+      }
+     ],
+     [
+      {
+       "pad": "LP2.2",
+       "uuid": "20d61e63-dfdf-439f-b808-b62edc55fbe9"
+      },
+      {
+       "pad": "U2.1",
+       "uuid": "33727d85-a355-4849-af00-160fb92ba837"
+      }
+     ]
+    ]
+   },
+   {
+    "net": "+0V9_VDD_SYS",
+    "fragments": [
+     [
+      {
+       "pad": "U1.G10",
+       "uuid": "093be45a-6c01-4a33-8b62-8fa1c6ca290c"
+      },
+      {
+       "pad": "U1.F13",
+       "uuid": "0ba80094-2207-409b-a148-f26d46cf9cb4"
+      },
+      {
+       "pad": "U1.G11",
+       "uuid": "18586efe-2a5c-4ef7-bea9-e085e54d637b"
+      },
+      {
+       "pad": "U1.G9",
+       "uuid": "1d0d4bf8-f8e6-477c-a478-d93da84836d1"
+      },
+      {
+       "pad": "U1.G12",
+       "uuid": "4b93a47d-a0df-40fd-8cfd-e3b9a10bbe0c"
+      },
+      {
+       "pad": "U1.F11",
+       "uuid": "559f8464-3333-479f-8c34-c806478eb9d4"
+      },
+      {
+       "pad": "LP1.2",
+       "uuid": "62146cdb-bcef-4e9b-b5dc-86ba28cae478"
+      },
+      {
+       "pad": "U1.F10",
+       "uuid": "6353044a-4b30-4f7f-991b-6a78dc5d2c3c"
+      },
+      {
+       "pad": "U1.F12",
+       "uuid": "71f3c64c-0623-45c2-8bbe-8072829aac0f"
+      },
+      {
+       "pad": "U2.16",
+       "uuid": "768777b6-f96d-4161-9bdc-6090e7fca083"
+      },
+      {
+       "pad": "U1.G8",
+       "uuid": "b975859c-97cf-4b3b-87ab-44ebba16313e"
+      },
+      {
+       "pad": "U1.F8",
+       "uuid": "d06758a4-9aa5-4a6c-a3f4-5c112e022a03"
+      },
+      {
+       "pad": "U1.F9",
+       "uuid": "fee45be3-8aa1-43e3-86de-92127427d603"
+      }
+     ],
+     [
+      {
+       "pad": "CP4.1",
+       "uuid": "81353302-e44e-4ac5-9a23-0a873a07da13"
+      }
+     ],
+     [
+      {
+       "pad": "CS7.1",
+       "uuid": "38b3801f-9182-45aa-ae13-5b3b4b859d39"
+      },
+      {
+       "pad": "CS6.1",
+       "uuid": "9ca670d1-69ff-4531-a416-163206b0926d"
+      },
+      {
+       "pad": "CP5.1",
+       "uuid": "b4180d38-9f23-41f1-aba3-b08618b91ee2"
+      }
+     ]
+    ]
+   }
+  ]
+ }
+}

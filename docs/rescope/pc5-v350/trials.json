@@ -1,0 +1,583 @@
+[
+ {
+  "label": "Tau6L-cbe24989-DFM-ONLY",
+  "sha256": "511cf17d3b16eb35e9c9944e85eb59b5da330c6fb62f28796bdfc0783c56cd3e",
+  "saved": {
+   "errors": 0,
+   "warnings": 0,
+   "types": {},
+   "opens": 47,
+   "parity": 0
+  },
+  "refill": {
+   "errors": 0,
+   "warnings": 0,
+   "types": {},
+   "opens": 47,
+   "parity": 0
+  },
+  "nearest_header": {
+   "smd": "R4.1",
+   "tht": "DP40.27",
+   "smd_xy": [
+    140.11,
+    112.025
+   ],
+   "tht_xy": [
+    139.61,
+    115.22
+   ],
+   "side": "B.Cu",
+   "band": "review",
+   "gap_mm": 2.112645
+  },
+  "outline_to_same_net_ring": {},
+  "via_land_review": {
+   "below_010": 62,
+   "below_015": 268,
+   "below_010_same_net": 62
+  },
+  "online": {
+   "state": "findings",
+   "analyzed": 33,
+   "danger": 661,
+   "warning": 789,
+   "checks": 33,
+   "unanalyzed": 0
+  },
+  "details": {
+   "2": {
+    "section": "Routing layer analysis",
+    "check": "Via placed within a pad",
+    "danger": 0,
+    "warning": 56,
+    "good": 0
+   },
+   "4": {
+    "section": "Routing layer analysis",
+    "check": "Trace spacing",
+    "danger": 67,
+    "warning": 64,
+    "good": 22
+   },
+   "12": {
+    "section": "Routing layer analysis",
+    "check": "Pad spacing",
+    "danger": 2,
+    "warning": 209,
+    "good": 89
+   },
+   "16": {
+    "section": "Routing layer analysis",
+    "check": "tht to smd",
+    "danger": 81,
+    "warning": 19,
+    "good": 0
+   }
+  }
+ },
+ {
+  "label": "Tau6L-dee0d037-DFM-ONLY",
+  "sha256": "1787668977cf5fbb60b6e00b5173205087e35a6c8e1569f433ec74c005003091",
+  "saved": {
+   "errors": 0,
+   "warnings": 0,
+   "types": {},
+   "opens": 45,
+   "parity": 0
+  },
+  "refill": {
+   "errors": 0,
+   "warnings": 0,
+   "types": {},
+   "opens": 45,
+   "parity": 0
+  },
+  "nearest_header": {
+   "smd": "R4.1",
+   "tht": "DP40.27",
+   "smd_xy": [
+    140.11,
+    112.025
+   ],
+   "tht_xy": [
+    139.61,
+    115.22
+   ],
+   "side": "B.Cu",
+   "band": "review",
+   "gap_mm": 2.112645
+  },
+  "outline_to_same_net_ring": {
+   "D1.1": {
+    "pad_mm": [
+     141.59,
+     111.6475
+    ],
+    "via_mm": [
+     141.475,
+     112.94
+    ],
+    "gap_mm": 0.8175,
+    "net": "GND"
+   },
+   "D1.2": {
+    "pad_mm": [
+     140.85,
+     111.6475
+    ],
+    "via_mm": [
+     140.5,
+     111.532
+    ],
+    "gap_mm": 0.025,
+    "net": "Net-(D1-A)"
+   },
+   "R4.1": {
+    "pad_mm": [
+     140.11,
+     112.025
+    ],
+    "via_mm": [
+     139.92,
+     112.664
+    ],
+    "gap_mm": 0.289256,
+    "net": "+3V3"
+   },
+   "R4.2": {
+    "pad_mm": [
+     140.76,
+     112.025
+    ],
+    "via_mm": [
+     140.5,
+     111.532
+    ],
+    "gap_mm": 0.15508,
+    "net": "Net-(D1-A)"
+   }
+  },
+  "via_land_review": {
+   "below_010": 62,
+   "below_015": 267,
+   "below_010_same_net": 62
+  },
+  "online": {
+   "state": "findings",
+   "analyzed": 33,
+   "danger": 662,
+   "warning": 790,
+   "checks": 33,
+   "unanalyzed": 0
+  },
+  "details": {
+   "2": {
+    "section": "Routing layer analysis",
+    "check": "Via placed within a pad",
+    "danger": 0,
+    "warning": 56,
+    "good": 0
+   },
+   "4": {
+    "section": "Routing layer analysis",
+    "check": "Trace spacing",
+    "danger": 68,
+    "warning": 65,
+    "good": 20
+   },
+   "12": {
+    "section": "Routing layer analysis",
+    "check": "Pad spacing",
+    "danger": 2,
+    "warning": 209,
+    "good": 89
+   },
+   "16": {
+    "section": "Routing layer analysis",
+    "check": "tht to smd",
+    "danger": 81,
+    "warning": 19,
+    "good": 0
+   }
+  }
+ },
+ {
+  "label": "Tau6L-0d932f16-DFM-ONLY",
+  "sha256": "0f90ea4dac8350e0407fe613b9bde32172865c43107f0b3e40a39b3cc2b3da9c",
+  "saved": {
+   "errors": 0,
+   "warnings": 0,
+   "types": {},
+   "opens": 45,
+   "parity": 0
+  },
+  "refill": {
+   "errors": 0,
+   "warnings": 0,
+   "types": {},
+   "opens": 45,
+   "parity": 0
+  },
+  "nearest_header": {
+   "smd": "R4.1",
+   "tht": "DP40.27",
+   "smd_xy": [
+    140.11,
+    112.025
+   ],
+   "tht_xy": [
+    139.61,
+    115.22
+   ],
+   "side": "B.Cu",
+   "band": "review",
+   "gap_mm": 2.112645
+  },
+  "outline_to_same_net_ring": {
+   "D1.1": {
+    "pad_mm": [
+     141.59,
+     111.6475
+    ],
+    "via_mm": [
+     141.475,
+     112.94
+    ],
+    "gap_mm": 0.8175,
+    "net": "GND"
+   },
+   "D1.2": {
+    "pad_mm": [
+     140.85,
+     111.6475
+    ],
+    "via_mm": [
+     140.51,
+     111.645
+    ],
+    "gap_mm": 0.015,
+    "net": "Net-(D1-A)"
+   },
+   "R4.1": {
+    "pad_mm": [
+     140.11,
+     112.025
+    ],
+    "via_mm": [
+     139.92,
+     112.664
+    ],
+    "gap_mm": 0.289256,
+    "net": "+3V3"
+   },
+   "R4.2": {
+    "pad_mm": [
+     140.76,
+     112.025
+    ],
+    "via_mm": [
+     140.51,
+     111.645
+    ],
+    "gap_mm": 0.045,
+    "net": "Net-(D1-A)"
+   }
+  },
+  "via_land_review": {
+   "below_010": 63,
+   "below_015": 269,
+   "below_010_same_net": 63
+  },
+  "online": {
+   "state": "findings",
+   "analyzed": 33,
+   "danger": 658,
+   "warning": 788,
+   "checks": 33,
+   "unanalyzed": 0
+  },
+  "details": {
+   "2": {
+    "section": "Routing layer analysis",
+    "check": "Via placed within a pad",
+    "danger": 0,
+    "warning": 56,
+    "good": 0
+   },
+   "4": {
+    "section": "Routing layer analysis",
+    "check": "Trace spacing",
+    "danger": 63,
+    "warning": 64,
+    "good": 26
+   },
+   "12": {
+    "section": "Routing layer analysis",
+    "check": "Pad spacing",
+    "danger": 3,
+    "warning": 208,
+    "good": 89
+   },
+   "16": {
+    "section": "Routing layer analysis",
+    "check": "tht to smd",
+    "danger": 81,
+    "warning": 19,
+    "good": 0
+   }
+  }
+ },
+ {
+  "label": "Tau6L-a2a27c96-DFM-ONLY",
+  "sha256": "772ade395610c83257f5b2bdfcd0e6ecd0790b7c597300c37e066aa691fe87f4",
+  "saved": {
+   "errors": 0,
+   "warnings": 0,
+   "types": {},
+   "opens": 45,
+   "parity": 0
+  },
+  "refill": {
+   "errors": 0,
+   "warnings": 0,
+   "types": {},
+   "opens": 45,
+   "parity": 0
+  },
+  "nearest_header": {
+   "smd": "R4.1",
+   "tht": "DP40.27",
+   "smd_xy": [
+    140.15,
+    112.15
+   ],
+   "tht_xy": [
+    139.61,
+    115.22
+   ],
+   "side": "B.Cu",
+   "band": "below_min",
+   "gap_mm": 1.993641
+  },
+  "outline_to_same_net_ring": {
+   "D1.1": {
+    "pad_mm": [
+     141.59,
+     111.6475
+    ],
+    "via_mm": [
+     141.475,
+     112.94
+    ],
+    "gap_mm": 0.8175,
+    "net": "GND"
+   },
+   "D1.2": {
+    "pad_mm": [
+     140.85,
+     111.6475
+    ],
+    "via_mm": [
+     140.51,
+     111.645
+    ],
+    "gap_mm": 0.015,
+    "net": "Net-(D1-A)"
+   },
+   "R4.1": {
+    "pad_mm": [
+     140.15,
+     112.15
+    ],
+    "via_mm": [
+     139.92,
+     112.664
+    ],
+    "gap_mm": 0.16878,
+    "net": "+3V3"
+   },
+   "R4.2": {
+    "pad_mm": [
+     140.79999999999998,
+     112.15
+    ],
+    "via_mm": [
+     140.51,
+     111.645
+    ],
+    "gap_mm": 0.17596,
+    "net": "Net-(D1-A)"
+   }
+  },
+  "via_land_review": {
+   "below_010": 62,
+   "below_015": 267,
+   "below_010_same_net": 62
+  },
+  "online": {
+   "state": "findings",
+   "analyzed": 33,
+   "danger": 658,
+   "warning": 788,
+   "checks": 33,
+   "unanalyzed": 0
+  },
+  "details": {
+   "2": {
+    "section": "Routing layer analysis",
+    "check": "Via placed within a pad",
+    "danger": 0,
+    "warning": 56,
+    "good": 0
+   },
+   "4": {
+    "section": "Routing layer analysis",
+    "check": "Trace spacing",
+    "danger": 63,
+    "warning": 64,
+    "good": 26
+   },
+   "12": {
+    "section": "Routing layer analysis",
+    "check": "Pad spacing",
+    "danger": 2,
+    "warning": 209,
+    "good": 89
+   },
+   "16": {
+    "section": "Routing layer analysis",
+    "check": "tht to smd",
+    "danger": 82,
+    "warning": 18,
+    "good": 0
+   }
+  }
+ },
+ {
+  "label": "Tau6L-2914f468-DFM-ONLY",
+  "sha256": "002e3d2f3a5d43d19c58e971ed8f37d15c57a6741ffc0b15d561e832b82cdb36",
+  "saved": {
+   "errors": 0,
+   "warnings": 0,
+   "types": {},
+   "opens": 45,
+   "parity": 0
+  },
+  "refill": {
+   "errors": 0,
+   "warnings": 0,
+   "types": {},
+   "opens": 45,
+   "parity": 0
+  },
+  "nearest_header": {
+   "smd": "R4.1",
+   "tht": "DP40.27",
+   "smd_xy": [
+    140.23000000000002,
+    112.106
+   ],
+   "tht_xy": [
+    139.61,
+    115.22
+   ],
+   "side": "B.Cu",
+   "band": "review",
+   "gap_mm": 2.04884
+  },
+  "outline_to_same_net_ring": {
+   "D1.1": {
+    "pad_mm": [
+     141.59,
+     111.6475
+    ],
+    "via_mm": [
+     141.475,
+     112.94
+    ],
+    "gap_mm": 0.8175,
+    "net": "GND"
+   },
+   "D1.2": {
+    "pad_mm": [
+     140.85,
+     111.6475
+    ],
+    "via_mm": [
+     140.555,
+     111.64
+    ],
+    "gap_mm": -0.03,
+    "net": "Net-(D1-A)"
+   },
+   "R4.1": {
+    "pad_mm": [
+     140.23000000000002,
+     112.106
+    ],
+    "via_mm": [
+     139.92,
+     112.664
+    ],
+    "gap_mm": 0.232608,
+    "net": "+3V3"
+   },
+   "R4.2": {
+    "pad_mm": [
+     140.88,
+     112.106
+    ],
+    "via_mm": [
+     140.555,
+     111.64
+    ],
+    "gap_mm": 0.155378,
+    "net": "Net-(D1-A)"
+   }
+  },
+  "via_land_review": {
+   "below_010": 61,
+   "below_015": 266,
+   "below_010_same_net": 61
+  },
+  "online": {
+   "state": "findings",
+   "analyzed": 33,
+   "danger": 657,
+   "warning": 788,
+   "checks": 33,
+   "unanalyzed": 0
+  },
+  "details": {
+   "2": {
+    "section": "Routing layer analysis",
+    "check": "Via placed within a pad",
+    "danger": 0,
+    "warning": 55,
+    "good": 0
+   },
+   "4": {
+    "section": "Routing layer analysis",
+    "check": "Trace spacing",
+    "danger": 63,
+    "warning": 64,
+    "good": 26
+   },
+   "12": {
+    "section": "Routing layer analysis",
+    "check": "Pad spacing",
+    "danger": 2,
+    "warning": 209,
+    "good": 89
+   },
+   "16": {
+    "section": "Routing layer analysis",
+    "check": "tht to smd",
+    "danger": 81,
+    "warning": 19,
+    "good": 0
+   }
+  }
+ }
+]

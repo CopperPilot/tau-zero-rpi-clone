@@ -1,0 +1,65 @@
+{
+ "sha256": "772ade395610c83257f5b2bdfcd0e6ecd0790b7c597300c37e066aa691fe87f4",
+ "previous": "511cf17d3b16eb35e9c9944e85eb59b5da330c6fb62f28796bdfc0783c56cd3e",
+ "kicad": "10.0.4",
+ "erc": 0,
+ "saved": {
+  "errors": 0,
+  "warnings": 0,
+  "types": {},
+  "opens": 45,
+  "parity": 0
+ },
+ "refill": {
+  "errors": 0,
+  "warnings": 0,
+  "types": {},
+  "opens": 45,
+  "parity": 0
+ },
+ "assigned_pads": 1064,
+ "pad_groups": 350,
+ "refill_stable": true,
+ "changes": {
+  "saved": {
+   "groups_before": 352,
+   "groups_after": 350,
+   "net_changes": [
+    {
+     "net": "Net-(U1B-PC5)",
+     "before": 2,
+     "after": 1,
+     "pad_state": "complete"
+    },
+    {
+     "net": "PMU_IRQ_N",
+     "before": 3,
+     "after": 2,
+     "pad_state": "partial"
+    }
+   ],
+   "splits": []
+  },
+  "refill": {
+   "groups_before": 352,
+   "groups_after": 350,
+   "net_changes": [
+    {
+     "net": "Net-(U1B-PC5)",
+     "before": 2,
+     "after": 1,
+     "pad_state": "complete"
+    },
+    {
+     "net": "PMU_IRQ_N",
+     "before": 3,
+     "after": 2,
+     "pad_state": "partial"
+    }
+   ],
+   "splits": []
+  }
+ },
+ "consistent": true,
+ "kicad_clean": false
+}

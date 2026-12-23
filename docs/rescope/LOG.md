@@ -597,3 +597,10 @@ JLCDFM from 663 dangers and 787 warnings to 661 and 789. The remaining
 Enabled REA v349 on the six-layer branch. The JLC inventory snapshot
 covers 1,797 planned pieces for 995 placements. Three lines fail the
 independent retail inventory requirement. No component substitutions.
+
+## 23 Dec · [Boot strap, interrupt and R4 clearance](pc5-v350/README.md)
+
+2914f468 takes 47 opens to 45, completing PC5 and the pull-up leg of PMU_IRQ_N.
+U2.11 remains isolated. Moving R4 away from the indicator via first violated the
+header clearance. The revised move clears both locations. Five JLCDFM runs
+end at 657 dangers and 788 warnings, down four and one. Fabrication hold.
