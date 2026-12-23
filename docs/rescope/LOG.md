@@ -647,3 +647,13 @@ or parity issues. ERC zero. Matched regeneration and 40 passing tests.
 JLCDFM reports 616 dangers and 865 warnings. The revised bridge recovered
 four front-layer margins. Track the cumulative CPU drop and PI3 return,
 then free a passage for HDMI SCL while preserving HPD. Hold fabrication.
+
+## 24 Dec 2026 · HDMI clock
+
+[HSCL and hot-plug escape](hscl-v361/README.md) at f486b2d1 joins Q4
+and RH13. Opens fell from 35 to 34 with zero ERC, parity, warnings or
+other rule errors. Rejected a partial R49 bore. JLCDFM found 616 dangers
+and 876 warnings on the revised geometry. Fresh outputs matched and
+40 tests passed. The cumulative CPU drop change of +0.624 mV fails
+the fixed reference comparison. Rebuild the local pour with PI1.
+Fabrication remains on hold.
