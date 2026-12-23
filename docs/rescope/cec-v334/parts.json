@@ -1,0 +1,858 @@
+{
+  "id": "parts-6l",
+  "stage": "electrical",
+  "title": "Fitted power, memory, radio, CEC and USB parts",
+  "status": "PASS",
+  "findings": [],
+  "metrics": {
+    "pin_tables": {
+      "UD1": {
+        "source": "Samsung K4B4G1646E Rev 1.1 p6 (top view), p7 and p8. https://datasheet.lcsc.com/datasheet/pdf/93e08929cb6df02951a3e8ade9d17a70.pdf#page=6",
+        "sha256": "bc8db23bf9c3608d98446cb6a9a2594514e78f168738ea80ca9b24382effd013",
+        "mpn": "K4B4G1646E-BYMA",
+        "lcsc": "C2940213",
+        "expected": 96,
+        "matched": 96,
+        "issues": []
+      },
+      "UW1": {
+        "source": "AMPAK AP6212 v2.3, §8 pp11–12 (PDF pp13–14), top view. https://atta.szlcsc.com/upload/public/pdf/source/20211112/AA78F03D5C0D0696D3667FAF5868FDF6.pdf#page=13",
+        "sha256": "7a1668a3ff74245bb2562628632068bf7b9949d793c91ad17ab10d7cb08cccf0",
+        "mpn": "AP6212",
+        "lcsc": "C2798300",
+        "expected": 47,
+        "matched": 47,
+        "issues": []
+      },
+      "ED11": {
+        "source": "ST USBLC6-2 DS4260 Rev 7 p1 and section 2.3. https://www.st.com/resource/en/datasheet/usblc6-2.pdf",
+        "sha256": "bc30154f310cd631043214ed52571daefe04270587ec55072d49a23bd18b9068",
+        "mpn": "USBLC6-2P6",
+        "lcsc": "C15999",
+        "expected": 6,
+        "matched": 6,
+        "issues": []
+      },
+      "ED12": {
+        "source": "ST USBLC6-2 DS4260 Rev 7 p1 and section 2.3. https://www.st.com/resource/en/datasheet/usblc6-2.pdf",
+        "sha256": "bc30154f310cd631043214ed52571daefe04270587ec55072d49a23bd18b9068",
+        "mpn": "USBLC6-2P6",
+        "lcsc": "C15999",
+        "expected": 6,
+        "matched": 6,
+        "issues": []
+      },
+      "ED2": {
+        "source": "Nexperia PESD24VF1BL Table 2, Fig 9. https://datasheet.lcsc.com/datasheet/pdf/a0a13a37652c10ad2f9b1e7a586598b3.pdf",
+        "sha256": "cbeb9da9c31a4ff082663662ddfb121807c3ee81e26beef81838e7473a80dab8",
+        "mpn": "PESD24VF1BLYL",
+        "lcsc": "C2443373",
+        "expected": 2,
+        "matched": 2,
+        "issues": []
+      },
+      "ED3": {
+        "source": "Nexperia PESD24VF1BL Table 2, Fig 9. https://datasheet.lcsc.com/datasheet/pdf/a0a13a37652c10ad2f9b1e7a586598b3.pdf",
+        "sha256": "cbeb9da9c31a4ff082663662ddfb121807c3ee81e26beef81838e7473a80dab8",
+        "mpn": "PESD24VF1BLYL",
+        "lcsc": "C2443373",
+        "expected": 2,
+        "matched": 2,
+        "issues": []
+      },
+      "ED4": {
+        "source": "Nexperia PESD24VF1BL Table 2, Fig 9. https://datasheet.lcsc.com/datasheet/pdf/a0a13a37652c10ad2f9b1e7a586598b3.pdf",
+        "sha256": "cbeb9da9c31a4ff082663662ddfb121807c3ee81e26beef81838e7473a80dab8",
+        "mpn": "PESD24VF1BLYL",
+        "lcsc": "C2443373",
+        "expected": 2,
+        "matched": 2,
+        "issues": []
+      },
+      "ED13": {
+        "source": "Nexperia PESD24VF1BL Table 2, Fig 9. https://datasheet.lcsc.com/datasheet/pdf/a0a13a37652c10ad2f9b1e7a586598b3.pdf",
+        "sha256": "cbeb9da9c31a4ff082663662ddfb121807c3ee81e26beef81838e7473a80dab8",
+        "mpn": "PESD24VF1BLYL",
+        "lcsc": "C2443373",
+        "expected": 2,
+        "matched": 2,
+        "issues": []
+      },
+      "ED14": {
+        "source": "Nexperia PESD24VF1BL Table 2, Fig 9. https://datasheet.lcsc.com/datasheet/pdf/a0a13a37652c10ad2f9b1e7a586598b3.pdf",
+        "sha256": "cbeb9da9c31a4ff082663662ddfb121807c3ee81e26beef81838e7473a80dab8",
+        "mpn": "PESD24VF1BLYL",
+        "lcsc": "C2443373",
+        "expected": 2,
+        "matched": 2,
+        "issues": []
+      },
+      "U7": {
+        "source": "TI TUSB320LAI SLLSEQ8D Pin Functions (GPIO mode), RWB0012A layout and stencil examples, pages 36–37. https://www.ti.com/lit/ds/symlink/tusb320lai.pdf",
+        "sha256": "62f7b3f65338e25ebd6fd46ef04474ba806b06b1cc04bc0b3d7b8191b01ca87d",
+        "mpn": "TUSB320LAIRWBR",
+        "lcsc": "C132554",
+        "expected": 12,
+        "matched": 12,
+        "issues": []
+      },
+      "U3": {
+        "source": "Silergy AN_SY8089/A 0.9A pp 2, 8 and 9, SOT23-5. https://datasheet.lcsc.com/datasheet/pdf/b89d9965f449d2e3580efdbdb3cc709b.pdf",
+        "sha256": "9865cb2aa2ee42cf0a78a64047c6a998f528b217e4fbf830b0a2aba523a49ccc",
+        "mpn": "SY8089AAC",
+        "lcsc": "C5187495",
+        "expected": 5,
+        "matched": 5,
+        "issues": []
+      },
+      "L2": {
+        "source": "Chilisin molding power inductors HEI252012A p27 footprint and HEI252012A-2R2M-Q8 row. Unpolarized. Pin 1 on LX by design. https://datasheet.lcsc.com/datasheet/pdf/da990aa7bb045a9a3e5896c9529471e6.pdf",
+        "sha256": "28af44397025b2bcd05e878c23eab0933c32f6ac932d79d5d4289196395717ae",
+        "mpn": "HEI252012A-2R2M-Q8",
+        "lcsc": "C412888",
+        "expected": 2,
+        "matched": 2,
+        "issues": []
+      },
+      "U4": {
+        "source": "TI TPS22950 SLVSFJ2B pp 4, 17 and 21–23 YBH0006-C02. https://www.ti.com/lit/ds/symlink/tps22950.pdf",
+        "sha256": "e0f4f5766ba30309af96287e20345b34b38986da59bb0e644bf5401e009c0c66",
+        "mpn": "TPS22950YBHR",
+        "lcsc": "C3230039",
+        "expected": 6,
+        "matched": 6,
+        "issues": []
+      },
+      "U5": {
+        "source": "TI TPS22950 SLVSFJ2B pp 4, 17 and 21–23 YBH0006-C02. https://www.ti.com/lit/ds/symlink/tps22950.pdf",
+        "sha256": "e0f4f5766ba30309af96287e20345b34b38986da59bb0e644bf5401e009c0c66",
+        "mpn": "TPS22950YBHR",
+        "lcsc": "C3230039",
+        "expected": 6,
+        "matched": 6,
+        "issues": []
+      },
+      "CP26": {
+        "source": "KEMET T2004 T490 pp5-6 case B, p8 polarity stripe and Table 2 density B. Board assigns positive pin 1. https://content.kemet.com/datasheets/KEM_T2004_T490.pdf#page=8",
+        "sha256": "02a4c33830115ef8ec77fd70a7a92cda73dc215b04d1501742aead64bec8a167",
+        "mpn": "T490B157M010ATE500",
+        "lcsc": "C696794",
+        "expected": 2,
+        "matched": 2,
+        "issues": []
+      },
+      "TYPEC1": {
+        "source": "HRO TYPE-C-31-M-12, contact table and recommended PCB layout (component side), sheet 1. https://datasheet.lcsc.com/datasheet/pdf/9e56b777c022540fcce7c7f67825f55e.pdf",
+        "sha256": "6ae33d50ac47820114661138dc4e4659f40fdc5d4f485b46685dfec338da1a9e",
+        "mpn": "TYPE-C-31-M-12",
+        "lcsc": "C165948",
+        "expected": 16,
+        "matched": 16,
+        "issues": []
+      },
+      "TYPEC2": {
+        "source": "HRO TYPE-C-31-M-12, contact table and recommended PCB layout (component side), sheet 1. https://datasheet.lcsc.com/datasheet/pdf/9e56b777c022540fcce7c7f67825f55e.pdf",
+        "sha256": "6ae33d50ac47820114661138dc4e4659f40fdc5d4f485b46685dfec338da1a9e",
+        "mpn": "TYPE-C-31-M-12",
+        "lcsc": "C165948",
+        "expected": 16,
+        "matched": 16,
+        "issues": []
+      },
+      "D17": {
+        "source": "Jiangsu Changjiang Electronics Technology B5817WS–B5819WS Rev E Mar 2015 p1 polarity and p3 body and suggested pad layout. Cathode stripe corresponds to library pad 1 (K). https://datasheet.lcsc.com/datasheet/pdf/4be659a7eb08489faf3506e39e4b2342.pdf?productCode=C22624#page=3",
+        "sha256": "830776b9d47e7e2a7bbe5fea9bc5deb8dbfb1e5159dee0c387795b51bebe90e9",
+        "mpn": "B5819WS",
+        "lcsc": "C22624",
+        "expected": 2,
+        "matched": 2,
+        "issues": []
+      }
+    },
+    "land_patterns": {
+      "Samsung K4B4G1646E": {
+        "source": "Samsung K4B4G1646E Rev 1.1 p6–7 centres. 0.35 mm NSMD-style circular land is project choice, one-to-one mask and paste. https://datasheet.lcsc.com/datasheet/pdf/93e08929cb6df02951a3e8ade9d17a70.pdf#page=6",
+        "sha256": "bc8db23bf9c3608d98446cb6a9a2594514e78f168738ea80ca9b24382effd013",
+        "basis": "engineering choice",
+        "parts": {
+          "UD1": {
+            "issues": [],
+            "deltas": {},
+            "numbered_pads": 96
+          }
+        }
+      },
+      "AMPAK AP6212": {
+        "source": "AMPAK AP6212 v2.3, §9.2 p14 (PDF p16), top view. https://atta.szlcsc.com/upload/public/pdf/source/20211112/AA78F03D5C0D0696D3667FAF5868FDF6.pdf#page=16",
+        "sha256": "7a1668a3ff74245bb2562628632068bf7b9949d793c91ad17ab10d7cb08cccf0",
+        "basis": "recommendation",
+        "parts": {
+          "UW1": {
+            "issues": [],
+            "deltas": {},
+            "numbered_pads": 47
+          }
+        }
+      },
+      "ST USBLC6-2P6": {
+        "source": "ST USBLC6-2 DS4260 Rev 7 p15. SOT-666 recommended land pattern rotated a quarter turn to the library axes. https://www.st.com/resource/en/datasheet/usblc6-2.pdf#page=15",
+        "sha256": "bc30154f310cd631043214ed52571daefe04270587ec55072d49a23bd18b9068",
+        "basis": "recommendation",
+        "parts": {
+          "ED11": {
+            "issues": [],
+            "deltas": {},
+            "numbered_pads": 6
+          },
+          "ED12": {
+            "issues": [],
+            "deltas": {},
+            "numbered_pads": 6
+          }
+        }
+      },
+      "Nexperia PESD24VF1BL SOD882": {
+        "source": "Nexperia PESD24VF1BL Table 2, Fig 9. https://datasheet.lcsc.com/datasheet/pdf/a0a13a37652c10ad2f9b1e7a586598b3.pdf",
+        "sha256": "cbeb9da9c31a4ff082663662ddfb121807c3ee81e26beef81838e7473a80dab8",
+        "basis": "recommendation",
+        "parts": {
+          "ED2": {
+            "issues": [],
+            "deltas": {},
+            "numbered_pads": 2,
+            "stencil_pads": 2,
+            "mask_margins_mm": {
+              "1": 0.05,
+              "2": 0.05
+            }
+          },
+          "ED3": {
+            "issues": [],
+            "deltas": {},
+            "numbered_pads": 2,
+            "stencil_pads": 2,
+            "mask_margins_mm": {
+              "1": 0.05,
+              "2": 0.05
+            }
+          },
+          "ED4": {
+            "issues": [],
+            "deltas": {},
+            "numbered_pads": 2,
+            "stencil_pads": 2,
+            "mask_margins_mm": {
+              "1": 0.05,
+              "2": 0.05
+            }
+          },
+          "ED13": {
+            "issues": [],
+            "deltas": {},
+            "numbered_pads": 2,
+            "stencil_pads": 2,
+            "mask_margins_mm": {
+              "1": 0.05,
+              "2": 0.05
+            }
+          },
+          "ED14": {
+            "issues": [],
+            "deltas": {},
+            "numbered_pads": 2,
+            "stencil_pads": 2,
+            "mask_margins_mm": {
+              "1": 0.05,
+              "2": 0.05
+            }
+          }
+        }
+      },
+      "TI TUSB320LAI RWB0012A": {
+        "source": "TI TUSB320LAI SLLSEQ8D Pin Functions (GPIO mode), RWB0012A layout and stencil examples, pages 36–37. https://www.ti.com/lit/ds/symlink/tusb320lai.pdf",
+        "sha256": "62f7b3f65338e25ebd6fd46ef04474ba806b06b1cc04bc0b3d7b8191b01ca87d",
+        "basis": "recommendation",
+        "parts": {
+          "U7": {
+            "issues": [],
+            "deltas": {},
+            "numbered_pads": 12,
+            "stencil_pads": 12,
+            "mask_margins_mm": {
+              "1": 0.02,
+              "2": 0.02,
+              "3": 0.02,
+              "4": 0.02,
+              "5": 0.02,
+              "6": 0.02,
+              "7": 0.02,
+              "8": 0.02,
+              "9": 0.02,
+              "10": 0.02,
+              "11": 0.02,
+              "12": 0.02
+            }
+          }
+        }
+      },
+      "KEMET T490 B 3528-21 density B": {
+        "source": "KEMET T2004 T490 pp5-6 case B, p8 polarity stripe and Table 2 density B. Board assigns positive pin 1. https://content.kemet.com/datasheets/KEM_T2004_T490.pdf#page=8",
+        "sha256": "02a4c33830115ef8ec77fd70a7a92cda73dc215b04d1501742aead64bec8a167",
+        "basis": "recommendation",
+        "parts": {
+          "CP26": {
+            "issues": [],
+            "deltas": {},
+            "numbered_pads": 2
+          }
+        }
+      },
+      "HRO TYPE-C-31-M-12": {
+        "source": "Engineering adaptation for plated slot annulus, peg centers, contact row and existing board edge. See docs/rescope/typec-v327. HRO TYPE-C-31-M-12, contact table and recommended PCB layout (component side), sheet 1. https://datasheet.lcsc.com/datasheet/pdf/9e56b777c022540fcce7c7f67825f55e.pdf",
+        "sha256": "6ae33d50ac47820114661138dc4e4659f40fdc5d4f485b46685dfec338da1a9e",
+        "basis": "engineering choice",
+        "parts": {
+          "TYPEC1": {
+            "issues": [],
+            "deltas": {},
+            "numbered_pads": 16,
+            "plated_drills_mm": {
+              "1": [
+                0.65,
+                1.7
+              ],
+              "2": [
+                0.65,
+                1.4
+              ],
+              "3": [
+                0.65,
+                1.4
+              ],
+              "4": [
+                0.65,
+                1.7
+              ]
+            },
+            "locating_holes": 2
+          },
+          "TYPEC2": {
+            "issues": [],
+            "deltas": {},
+            "numbered_pads": 16,
+            "plated_drills_mm": {
+              "1": [
+                0.65,
+                1.7
+              ],
+              "2": [
+                0.65,
+                1.4
+              ],
+              "3": [
+                0.65,
+                1.4
+              ],
+              "4": [
+                0.65,
+                1.7
+              ]
+            },
+            "locating_holes": 2
+          }
+        }
+      },
+      "CJ B5819WS SOD-323": {
+        "source": "Jiangsu Changjiang Electronics Technology B5817WS–B5819WS Rev E Mar 2015 p1 polarity and p3 body and suggested pad layout. Cathode stripe corresponds to library pad 1 (K). https://datasheet.lcsc.com/datasheet/pdf/4be659a7eb08489faf3506e39e4b2342.pdf?productCode=C22624#page=3",
+        "sha256": "830776b9d47e7e2a7bbe5fea9bc5deb8dbfb1e5159dee0c387795b51bebe90e9",
+        "basis": "recommendation",
+        "parts": {
+          "D17": {
+            "issues": [],
+            "deltas": {},
+            "numbered_pads": 2
+          }
+        }
+      },
+      "Silergy SY8089AAC": {
+        "source": "Silergy SY8089/A Rev 0.9A p9, SOT23-5",
+        "sha256": "9865cb2aa2ee42cf0a78a64047c6a998f528b217e4fbf830b0a2aba523a49ccc",
+        "basis": "recommendation",
+        "parts": {
+          "U3": {
+            "issues": [],
+            "deltas": {},
+            "numbered_pads": 5
+          }
+        }
+      },
+      "Chilisin HEI252012A": {
+        "source": "Chilisin HEI p27, recommended land gap 1.2, span 2.8, width 2.3 mm",
+        "sha256": "28af44397025b2bcd05e878c23eab0933c32f6ac932d79d5d4289196395717ae",
+        "basis": "recommendation",
+        "parts": {
+          "L2": {
+            "issues": [],
+            "deltas": {},
+            "numbered_pads": 2
+          }
+        }
+      },
+      "TI YBH0006-C02": {
+        "source": "TI TPS22950 SLVSFJ2B pp 4, 21-23. YBH0006-C02 A1 bottom left, NSMD and 75 um stencil",
+        "sha256": "e0f4f5766ba30309af96287e20345b34b38986da59bb0e644bf5401e009c0c66",
+        "basis": "recommendation",
+        "parts": {
+          "U4": {
+            "issues": [],
+            "deltas": {},
+            "numbered_pads": 6,
+            "stencil_pads": 6,
+            "mask_margins_mm": {
+              "A1": 0.025,
+              "A2": 0.025,
+              "B1": 0.025,
+              "B2": 0.025,
+              "C1": 0.025,
+              "C2": 0.025
+            }
+          },
+          "U5": {
+            "issues": [],
+            "deltas": {},
+            "numbered_pads": 6,
+            "stencil_pads": 6,
+            "mask_margins_mm": {
+              "A1": 0.025,
+              "A2": 0.025,
+              "B1": 0.025,
+              "B2": 0.025,
+              "C1": 0.025,
+              "C2": 0.025
+            }
+          }
+        }
+      }
+    },
+    "spacing_screen": {
+      "checked": 179,
+      "unclassified": [
+        "ANT1",
+        "CP26",
+        "HDMI1",
+        "J1",
+        "L2",
+        "LP1",
+        "LP2",
+        "LP3",
+        "LW1",
+        "TF1",
+        "TP1",
+        "TYPEC1",
+        "TYPEC2",
+        "U3",
+        "U4",
+        "U5",
+        "U61",
+        "XS1",
+        "Y3",
+        "YW1"
+      ],
+      "pairs": [
+        {
+          "refs": [
+            "D1",
+            "U1"
+          ],
+          "side": "top",
+          "gap_mm": 0.07659,
+          "recommended_mm": 1.0
+        },
+        {
+          "refs": [
+            "D2",
+            "R7"
+          ],
+          "side": "top",
+          "gap_mm": 0.1475,
+          "recommended_mm": 0.15
+        },
+        {
+          "refs": [
+            "RP3",
+            "U7"
+          ],
+          "side": "top",
+          "gap_mm": 0.259,
+          "recommended_mm": 1.0
+        },
+        {
+          "refs": [
+            "RP4",
+            "U7"
+          ],
+          "side": "top",
+          "gap_mm": 0.259,
+          "recommended_mm": 1.0
+        },
+        {
+          "refs": [
+            "ED15",
+            "ED17"
+          ],
+          "side": "bottom",
+          "gap_mm": 0.2605,
+          "recommended_mm": 1.0
+        },
+        {
+          "refs": [
+            "CS5",
+            "U1"
+          ],
+          "side": "top",
+          "gap_mm": 0.41409,
+          "recommended_mm": 1.0
+        },
+        {
+          "refs": [
+            "CP13",
+            "ED16"
+          ],
+          "side": "bottom",
+          "gap_mm": 0.4375,
+          "recommended_mm": 1.0
+        },
+        {
+          "refs": [
+            "ED16",
+            "R15"
+          ],
+          "side": "bottom",
+          "gap_mm": 0.4875,
+          "recommended_mm": 1.0
+        },
+        {
+          "refs": [
+            "CW21",
+            "ED16"
+          ],
+          "side": "bottom",
+          "gap_mm": 0.492263,
+          "recommended_mm": 1.0
+        },
+        {
+          "refs": [
+            "U2",
+            "UW1"
+          ],
+          "side": "top",
+          "gap_mm": 0.6075,
+          "recommended_mm": 1.0
+        },
+        {
+          "refs": [
+            "ED7",
+            "RH6"
+          ],
+          "side": "top",
+          "gap_mm": 0.634999,
+          "recommended_mm": 1.0
+        },
+        {
+          "refs": [
+            "ED2",
+            "U2"
+          ],
+          "side": "top",
+          "gap_mm": 0.6875,
+          "recommended_mm": 1.0
+        },
+        {
+          "refs": [
+            "CS4",
+            "U1"
+          ],
+          "side": "top",
+          "gap_mm": 0.69159,
+          "recommended_mm": 1.0
+        },
+        {
+          "refs": [
+            "ED8",
+            "ED9"
+          ],
+          "side": "bottom",
+          "gap_mm": 0.695,
+          "recommended_mm": 1.0
+        },
+        {
+          "refs": [
+            "ED15",
+            "RW20"
+          ],
+          "side": "bottom",
+          "gap_mm": 0.8375,
+          "recommended_mm": 1.0
+        },
+        {
+          "refs": [
+            "C43",
+            "U1"
+          ],
+          "side": "top",
+          "gap_mm": 0.84409,
+          "recommended_mm": 1.0
+        },
+        {
+          "refs": [
+            "ED16",
+            "ED17"
+          ],
+          "side": "bottom",
+          "gap_mm": 0.8635,
+          "recommended_mm": 1.0
+        },
+        {
+          "refs": [
+            "ED9",
+            "RC4"
+          ],
+          "side": "bottom",
+          "gap_mm": 0.8975,
+          "recommended_mm": 1.0
+        },
+        {
+          "refs": [
+            "ED15",
+            "RP2"
+          ],
+          "side": "bottom",
+          "gap_mm": 0.9275,
+          "recommended_mm": 1.0
+        },
+        {
+          "refs": [
+            "CW21",
+            "ED15"
+          ],
+          "side": "bottom",
+          "gap_mm": 0.9615,
+          "recommended_mm": 1.0
+        },
+        {
+          "refs": [
+            "U1",
+            "UW1"
+          ],
+          "side": "top",
+          "gap_mm": 1.05443,
+          "recommended_mm": 1.5
+        },
+        {
+          "refs": [
+            "U1",
+            "UD1"
+          ],
+          "side": "top",
+          "gap_mm": 1.985,
+          "recommended_mm": 2.0
+        }
+      ],
+      "declared_classes": {
+        "D17": "SOT",
+        "ED11": "SOT",
+        "ED12": "SOT",
+        "ED13": "0402",
+        "ED14": "0402",
+        "ED2": "0402",
+        "ED3": "0402",
+        "ED4": "0402",
+        "U7": "QFN",
+        "UW1": "QFN"
+      },
+      "evaluated_refs": [
+        "C11",
+        "C12",
+        "C16",
+        "C17",
+        "C3",
+        "C4",
+        "C40",
+        "C41",
+        "C42",
+        "C43",
+        "C5",
+        "CC1",
+        "CC2",
+        "CC4",
+        "CC5",
+        "CC6",
+        "CC7",
+        "CC8",
+        "CD1",
+        "CD10",
+        "CD11",
+        "CD12",
+        "CD13",
+        "CD14",
+        "CD15",
+        "CD16",
+        "CD2",
+        "CD3",
+        "CD4",
+        "CD5",
+        "CD6",
+        "CD7",
+        "CD8",
+        "CD9",
+        "CH1",
+        "CH2",
+        "CP1",
+        "CP10",
+        "CP11",
+        "CP12",
+        "CP13",
+        "CP14",
+        "CP15",
+        "CP2",
+        "CP27",
+        "CP3",
+        "CP4",
+        "CP5",
+        "CP6",
+        "CP7",
+        "CP8",
+        "CP9",
+        "CS1",
+        "CS10",
+        "CS11",
+        "CS12",
+        "CS13",
+        "CS14",
+        "CS15",
+        "CS2",
+        "CS3",
+        "CS4",
+        "CS5",
+        "CS6",
+        "CS7",
+        "CS8",
+        "CS9",
+        "CU4",
+        "CU7",
+        "CW20",
+        "CW21",
+        "CW22",
+        "CW23",
+        "CW24",
+        "CW25",
+        "CW26",
+        "D1",
+        "D17",
+        "D2",
+        "ED10",
+        "ED11",
+        "ED12",
+        "ED13",
+        "ED14",
+        "ED15",
+        "ED16",
+        "ED17",
+        "ED18",
+        "ED2",
+        "ED20",
+        "ED21",
+        "ED22",
+        "ED23",
+        "ED24",
+        "ED25",
+        "ED26",
+        "ED27",
+        "ED3",
+        "ED4",
+        "ED7",
+        "ED8",
+        "ED9",
+        "Q2",
+        "Q4",
+        "Q5",
+        "R10",
+        "R15",
+        "R19",
+        "R20",
+        "R23",
+        "R32",
+        "R33",
+        "R38",
+        "R39",
+        "R4",
+        "R40",
+        "R41",
+        "R42",
+        "R44",
+        "R45",
+        "R46",
+        "R47",
+        "R48",
+        "R49",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9",
+        "RC1",
+        "RC3",
+        "RC4",
+        "RC5",
+        "RD1",
+        "RD2",
+        "RD3",
+        "RD4",
+        "RD5",
+        "RD6",
+        "RE1",
+        "RE2",
+        "RH12",
+        "RH13",
+        "RH14",
+        "RH15",
+        "RH2",
+        "RH3",
+        "RH4",
+        "RH6",
+        "RH7",
+        "RP1",
+        "RP2",
+        "RP3",
+        "RP4",
+        "RP5",
+        "RP6",
+        "RP7",
+        "RS1",
+        "RS2",
+        "RS3",
+        "RS4",
+        "RS7",
+        "RS8",
+        "RS9",
+        "RW1",
+        "RW10",
+        "RW2",
+        "RW20",
+        "RW21",
+        "RW3",
+        "RW4",
+        "RW5",
+        "RW9",
+        "U1",
+        "U2",
+        "U6",
+        "U7",
+        "UD1",
+        "UW1"
+      ]
+    }
+  },
+  "evidence": [],
+  "seconds": 0.0
+}
