@@ -1,0 +1,128 @@
+{
+ "introduced": [
+  {
+   "layer": "F.Cu",
+   "segment": "738770f6-6c8c-4af5-bacf-b9f37c42d0ef",
+   "net": "PMU_SDA",
+   "category": "pad",
+   "other": "036ceddb-8546-4234-a787-eac83800f380",
+   "other_net": "Net-(U1C-EPHY_RTX)",
+   "pad": "U1.B19",
+   "mm": 0.096725127,
+   "xy_mm": [
+    138.054723,
+    99.245617
+   ]
+  },
+  {
+   "layer": "In2.Cu",
+   "segment": "b8852363-a1e6-4292-b8b2-71eb8a8eefc0",
+   "net": "LINEOUTR",
+   "category": "pad",
+   "other": "9379f6e1-5de7-458e-bdd8-6ecc94b0bd48",
+   "other_net": "GND",
+   "pad": "TYPEC2.1",
+   "mm": 0.09,
+   "xy_mm": [
+    135.26,
+    96.485
+   ]
+  }
+ ],
+ "first_route": "9b2a7809cae33aa3107474159fdc1debb85feff65916f732c5248b6da60f1518",
+ "rejected": {
+  "board_sha256": "2d09cc9079d17f96d065316e7f0983e91bffa647796fe0f90ec8559bd12e5b5e",
+  "pullup": {
+   "max_mm": 7.0,
+   "mm": 6.677643,
+   "passed": true
+  },
+  "shield": [
+   {
+    "smd": "RP7.2",
+    "tht": "TYPEC2.1",
+    "smd_xy": [
+     135.4125,
+     97.21249999999999
+    ],
+    "tht_xy": [
+     135.26,
+     95.39
+    ],
+    "side": "B.Cu",
+    "band": "below_min",
+    "gap_mm": 0.5975
+   },
+   {
+    "smd": "RP7.1",
+    "tht": "TYPEC2.1",
+    "smd_xy": [
+     135.4125,
+     97.8625
+    ],
+    "tht_xy": [
+     135.26,
+     95.39
+    ],
+    "side": "B.Cu",
+    "band": "below_min",
+    "gap_mm": 1.2475
+   }
+  ],
+  "bore": 666,
+  "saved": {
+   "errors": 0,
+   "warnings": 0,
+   "types": {},
+   "opens": 54,
+   "parity": 0
+  },
+  "refill": {
+   "errors": 0,
+   "warnings": 0,
+   "types": {},
+   "opens": 54,
+   "parity": 0
+  }
+ },
+ "selected": {
+  "board_sha256": "83929421bc16f7426cc142c4f209472f7e7165b5f09a0739f6a99e2223fe586b",
+  "pullup": {
+   "max_mm": 7.0,
+   "mm": 2.706808,
+   "passed": true
+  },
+  "shield": [
+   {
+    "smd": "RP7.1",
+    "tht": "TYPEC2.1",
+    "smd_xy": [
+     137.19650000000001,
+     98.79591
+    ],
+    "tht_xy": [
+     135.26,
+     95.39
+    ],
+    "side": "B.Cu",
+    "band": "review",
+    "gap_mm": 2.682031
+   }
+  ],
+  "bore": 667,
+  "saved": {
+   "errors": 0,
+   "warnings": 0,
+   "types": {},
+   "opens": 54,
+   "parity": 0
+  },
+  "refill": {
+   "errors": 0,
+   "warnings": 0,
+   "types": {},
+   "opens": 54,
+   "parity": 0
+  }
+ }
+}
