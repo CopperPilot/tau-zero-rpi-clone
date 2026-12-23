@@ -545,3 +545,10 @@ The selected geometry reaches 0.123454 mm at SDA and removes the new
 aperture alerts. The completed viewer has 647 dangers and 782 warnings,
 including four through-hole findings reclassified to warnings. Retain
 the hold, 64 opens, 27 assembly-spacing reviews and the unchanged BOM cost.
+
+## 23 Dec · [Correlated factory sites](sites-v339/README.md)
+
+16b438dc moves eight vias with all original diameters and drill sizes.
+CopperPilot verified zero via-to-pad dangers and two pad-spacing dangers
+at ANT1. Overall dangers dropped from 647 to 639 and warnings rose
+from 782 to 789. Keep the hold. 64 opens remain.
