@@ -41,9 +41,13 @@ ROUTES = [
     # U2.11 is still required for the net to pass the full-board checks.
     ("U1.D3", "R19.2", 3.), ("U1.E2", "R20.2", 3.3), ("U1.F1", "R42.1", 5.5),
     # Keep the adjacent clock, flex and header routes bounded after moving R19.
-    ("U1.H3", "J1.16", 30.), ("U1.L4", "DP40.31", 20.),
+    ("U1.H3", "J1.16", 30.), ("U1.L4", "DP40.31", 16.5),
     # PWM4 crosses the edge of the CPU pour beside PI15 and the byte lane.
     ("U1.L6", "DP40.16", 21.),
+    # The rear SD breakout makes room for PI0 and PI16. Keep the adjacent
+    # I2C2 and PI15 paths short, including the header barrel where used.
+    ("U1.H6", "DP40.29", 20.5), ("U1.K6", "DP40.37", 26.5),
+    ("U1.L5", "DP40.27", 16.),
     # PI3 reaches the front header through the rear corridor beside UART0.
     ("U1.E4", "DP40.40", 25.),
     # PI1 crosses the CPU pour and returns to the front header face.
