@@ -575,3 +575,12 @@ its central ground a filled return and removed three vias overall.
 The assembly review fell to 26 pairs. JLCDFM shows 667 dangers and 786
 warnings. Three unnamed rows report truncated coverage. Continue reset
 routing and factory review. Fabrication remains on hold.
+
+## 23 Dec · [Reset, recovery and separate I/O taps](reset-v345/README.md)
+
+d61d97ee brings 52 opens to 49. A recovery path across the memory
+supply raised its estimated drop by 7.99 mV/A. A rear route and two
+separate taps keep the increase to 0.26 mV/A. KiCad and 78 control
+checks confirm the three joins. JLCDFM shows 662 dangers and 789
+warnings with incomplete detail coverage. Continue with boot flash.
+Fabrication remains on hold.
