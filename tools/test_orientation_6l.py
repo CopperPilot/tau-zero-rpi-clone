@@ -40,7 +40,7 @@ def test_fixed_antenna_window_and_its_contacts():
     from rescope import antenna
 
     report = antenna.measure()
-    assert report["stable"] and report["window_clear"], report
+    assert report["passes"] and report["stable"] and report["window_clear"], report
     for mode in ("saved", "refill"):
         metrics = report[mode]["metrics"]["rf_path"]
         assert set(metrics["aperture"]) == {"F.Cu", "In1.Cu", "In2.Cu", "In3.Cu", "In4.Cu", "B.Cu"}
@@ -50,5 +50,14 @@ def test_fixed_antenna_window_and_its_contacts():
         assert profile["reference"] == "In1.Cu" and profile["width_mm"] == .155
         for pin, (net, _) in profile["terminals"].items():
             assert net == ("GND" if pin in ("2", "3") else "/Wi-Fi BT AP6212/ANT_FEED")
-        if report[mode]["findings"]:
-            assert not report["passes"]
+        assert not report[mode]["findings"]
+        assert 0 < metrics["length_mm"] <= 20.51 and metrics["max_bend_deg"] <= 45.001
+        assert metrics["uncovered_mm2"] == 0 and metrics["centerline_gap_mm"] == 0
+        assert metrics["edge_margin_mm"] >= .035
+        nearby = metrics["isolation"]
+        assert set(nearby) == {*(f"Net-(U2-LX{i})" for i in (1, 2, 3)), "/Wi-Fi BT AP6212/WL_BUCK_LX"}
+        assert profile["isolation"]["minimum_mm"] >= .15 and profile["isolation"]["review_mm"] == .5
+        # Preserve the measured improvement. These are engineering regression
+        # budgets on this layout, independent of the actual receiver noise floor.
+        assert min(a["gap_mm"] for a in nearby.values()) >= .26
+        assert sum(a["nearby_length_mm"] for a in nearby.values()) <= 2.23
