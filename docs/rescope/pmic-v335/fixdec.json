@@ -1,0 +1,1128 @@
+{
+  "orig": {
+    "metrics": {
+      "decoupling:main": {
+        "caps": 32,
+        "far": 19,
+        "worst_mm": 37.1,
+        "verified_feeds": {
+          "CP8.1": {
+            "net": "+0V9_VDD_CPU",
+            "via_mm": [
+              138.48,
+              113.38
+            ],
+            "distance_mm": 0.45,
+            "exit_layer": null
+          },
+          "CP8.2": {
+            "net": "GND",
+            "via_mm": [
+              136.57,
+              113.38
+            ],
+            "distance_mm": 0.5,
+            "exit_layer": null
+          },
+          "CS4.1": {
+            "net": "+0V9_VDD_CPU",
+            "via_mm": [
+              143.65,
+              111.83
+            ],
+            "distance_mm": 0.45,
+            "exit_layer": null
+          },
+          "CS4.2": {
+            "net": "GND",
+            "via_mm": [
+              143.65,
+              113.74
+            ],
+            "distance_mm": 0.5,
+            "exit_layer": null
+          },
+          "CC1.1": {
+            "net": "+3V3",
+            "via_mm": [
+              169.03,
+              98.32
+            ],
+            "distance_mm": 0.0,
+            "exit_layer": null
+          },
+          "CC1.2": {
+            "net": "GND",
+            "via_mm": [
+              168.07,
+              98.32
+            ],
+            "distance_mm": 0.0,
+            "exit_layer": null
+          },
+          "C41.1": {
+            "net": "+3V3",
+            "via_mm": [
+              171.828,
+              93.507
+            ],
+            "distance_mm": 0.000706,
+            "exit_layer": null
+          },
+          "C41.2": {
+            "net": "GND",
+            "via_mm": [
+              170.278,
+              93.507
+            ],
+            "distance_mm": 0.000706,
+            "exit_layer": null
+          },
+          "CS13.1": {
+            "net": "+1V8",
+            "via_mm": [
+              146.728,
+              95.165
+            ],
+            "distance_mm": 0.304309,
+            "exit_layer": null
+          },
+          "CS13.2": {
+            "net": "GND",
+            "via_mm": [
+              146.137,
+              95.265
+            ],
+            "distance_mm": 0.40009,
+            "exit_layer": null
+          },
+          "CS5.1": {
+            "net": "+0V9_VDD_CPU",
+            "via_mm": [
+              138.27,
+              111.91
+            ],
+            "distance_mm": 0.35,
+            "exit_layer": null
+          },
+          "CS5.2": {
+            "net": "GND",
+            "via_mm": [
+              139.56,
+              111.91
+            ],
+            "distance_mm": 0.4,
+            "exit_layer": null
+          },
+          "CS12.1": {
+            "net": "+1V8",
+            "via_mm": [
+              145.493,
+              96.09
+            ],
+            "distance_mm": 0.000707,
+            "exit_layer": null
+          },
+          "CS12.2": {
+            "net": "GND",
+            "via_mm": [
+              145.493,
+              95.451
+            ],
+            "distance_mm": 0.000707,
+            "exit_layer": null
+          },
+          "C42.1": {
+            "net": "+3V3",
+            "via_mm": [
+              126.559,
+              110.365
+            ],
+            "distance_mm": 0.1,
+            "exit_layer": null
+          },
+          "C42.2": {
+            "net": "GND",
+            "via_mm": [
+              127.199,
+              110.365
+            ],
+            "distance_mm": 0.0,
+            "exit_layer": null
+          },
+          "C4.1": {
+            "net": "+3V3",
+            "via_mm": [
+              175.738,
+              114.973
+            ],
+            "distance_mm": 0.000707,
+            "exit_layer": null
+          },
+          "C4.2": {
+            "net": "GND",
+            "via_mm": [
+              175.738,
+              115.612
+            ],
+            "distance_mm": 0.000707,
+            "exit_layer": null
+          },
+          "CD3.1": {
+            "net": "+1V35_VCC_DRAM",
+            "via_mm": [
+              159.1,
+              107.0
+            ],
+            "distance_mm": 0.364707,
+            "exit_layer": null
+          },
+          "CD3.2": {
+            "net": "GND",
+            "via_mm": [
+              159.08943,
+              106.493411
+            ],
+            "distance_mm": 0.35,
+            "exit_layer": null
+          },
+          "CC5.1": {
+            "net": "+3V3",
+            "via_mm": [
+              169.563,
+              112.042
+            ],
+            "distance_mm": 0.142128,
+            "exit_layer": null
+          },
+          "CD4.1": {
+            "net": "+1V35_VCC_DRAM",
+            "via_mm": [
+              158.92,
+              109.53091
+            ],
+            "distance_mm": 0.566374,
+            "exit_layer": null
+          },
+          "CD4.2": {
+            "net": "GND",
+            "via_mm": [
+              159.919,
+              108.753
+            ],
+            "distance_mm": 0.44957,
+            "exit_layer": null
+          },
+          "C12.2": {
+            "net": "GND",
+            "via_mm": [
+              139.6944,
+              106.3959
+            ],
+            "distance_mm": 0.6,
+            "exit_layer": null
+          },
+          "CS15.1": {
+            "net": "+3V3",
+            "via_mm": [
+              127.757,
+              109.07
+            ],
+            "distance_mm": 0.1,
+            "exit_layer": null
+          },
+          "CS15.2": {
+            "net": "GND",
+            "via_mm": [
+              128.397,
+              109.07
+            ],
+            "distance_mm": 0.0,
+            "exit_layer": null
+          },
+          "CD12.1": {
+            "net": "+1V35_VCC_DRAM",
+            "via_mm": [
+              158.432679,
+              99.64091
+            ],
+            "distance_mm": 0.391753,
+            "exit_layer": null
+          },
+          "CD12.2": {
+            "net": "GND",
+            "via_mm": [
+              158.449429,
+              100.20091
+            ],
+            "distance_mm": 0.408497,
+            "exit_layer": null
+          },
+          "CD8.1": {
+            "net": "+1V35_VCC_DRAM",
+            "via_mm": [
+              157.5,
+              111.8
+            ],
+            "distance_mm": 0.455534,
+            "exit_layer": null
+          },
+          "CD8.2": {
+            "net": "GND",
+            "via_mm": [
+              156.142,
+              111.981
+            ],
+            "distance_mm": 0.39993,
+            "exit_layer": null
+          },
+          "CD13.1": {
+            "net": "+1V35_VCC_DRAM",
+            "via_mm": [
+              156.774429,
+              110.401
+            ],
+            "distance_mm": 0.290801,
+            "exit_layer": null
+          },
+          "CD13.2": {
+            "net": "GND",
+            "via_mm": [
+              155.911398,
+              110.302879
+            ],
+            "distance_mm": 0.394421,
+            "exit_layer": null
+          },
+          "CD11.2": {
+            "net": "GND",
+            "via_mm": [
+              162.6,
+              102.33
+            ],
+            "distance_mm": 0.4,
+            "exit_layer": null
+          },
+          "CD1.1": {
+            "net": "+1V35_VCC_DRAM",
+            "via_mm": [
+              156.526,
+              112.98
+            ],
+            "distance_mm": 0.651153,
+            "exit_layer": null
+          },
+          "CD1.2": {
+            "net": "GND",
+            "via_mm": [
+              158.626,
+              113.1
+            ],
+            "distance_mm": 0.5,
+            "exit_layer": null
+          },
+          "CD5.1": {
+            "net": "+1V35_VCC_DRAM",
+            "via_mm": [
+              146.687,
+              104.431
+            ],
+            "distance_mm": 0.399911,
+            "exit_layer": null
+          },
+          "CD5.2": {
+            "net": "GND",
+            "via_mm": [
+              147.6044,
+              104.6459
+            ],
+            "distance_mm": 0.333495,
+            "exit_layer": null
+          },
+          "CC6.1": {
+            "net": "+3V3",
+            "via_mm": [
+              171.493,
+              112.123
+            ],
+            "distance_mm": 0.000707,
+            "exit_layer": null
+          },
+          "CC6.2": {
+            "net": "GND",
+            "via_mm": [
+              170.308,
+              112.112
+            ],
+            "distance_mm": 0.644586,
+            "exit_layer": null
+          },
+          "CS6.1": {
+            "net": "+0V9_VDD_SYS",
+            "via_mm": [
+              134.5,
+              108.48
+            ],
+            "distance_mm": 0.05,
+            "exit_layer": null
+          },
+          "CS6.2": {
+            "net": "GND",
+            "via_mm": [
+              134.5,
+              107.52
+            ],
+            "distance_mm": 0.05,
+            "exit_layer": null
+          },
+          "CP7.1": {
+            "net": "+0V9_VDD_CPU",
+            "via_mm": [
+              144.48,
+              113.63
+            ],
+            "distance_mm": 0.45,
+            "exit_layer": null
+          },
+          "CD7.1": {
+            "net": "+1V35_VCC_DRAM",
+            "via_mm": [
+              159.9,
+              111.8
+            ],
+            "distance_mm": 0.348846,
+            "exit_layer": null
+          },
+          "CD7.2": {
+            "net": "GND",
+            "via_mm": [
+              159.919,
+              111.038
+            ],
+            "distance_mm": 0.250429,
+            "exit_layer": null
+          },
+          "CD6.1": {
+            "net": "+1V35_VCC_DRAM",
+            "via_mm": [
+              156.47693,
+              111.350911
+            ],
+            "distance_mm": 0.35,
+            "exit_layer": null
+          },
+          "CD6.2": {
+            "net": "GND",
+            "via_mm": [
+              155.911398,
+              110.302879
+            ],
+            "distance_mm": 0.698499,
+            "exit_layer": null
+          },
+          "CD9.1": {
+            "net": "+1V35_VCC_DRAM",
+            "via_mm": [
+              146.322,
+              105.201
+            ],
+            "distance_mm": 0.558969,
+            "exit_layer": null
+          },
+          "CD2.1": {
+            "net": "+1V35_VCC_DRAM",
+            "via_mm": [
+              159.41943,
+              98.143411
+            ],
+            "distance_mm": 0.45,
+            "exit_layer": null
+          },
+          "CD2.2": {
+            "net": "GND",
+            "via_mm": [
+              159.8,
+              96.92
+            ],
+            "distance_mm": 0.403277,
+            "exit_layer": null
+          },
+          "CP10.2": {
+            "net": "GND",
+            "via_mm": [
+              136.092,
+              102.349
+            ],
+            "distance_mm": 0.1,
+            "exit_layer": null
+          },
+          "CS7.1": {
+            "net": "+0V9_VDD_SYS",
+            "via_mm": [
+              134.28,
+              109.5
+            ],
+            "distance_mm": 0.05,
+            "exit_layer": null
+          },
+          "CS7.2": {
+            "net": "GND",
+            "via_mm": [
+              134.72,
+              109.95
+            ],
+            "distance_mm": 0.474342,
+            "exit_layer": null
+          }
+        },
+        "via_roles_by_cap": {
+          "both": [
+            "C4",
+            "C41",
+            "C42",
+            "CC1",
+            "CC6",
+            "CD1",
+            "CD12",
+            "CD13",
+            "CD2",
+            "CD3",
+            "CD4",
+            "CD5",
+            "CD6",
+            "CD7",
+            "CD8",
+            "CP8",
+            "CS12",
+            "CS13",
+            "CS15",
+            "CS4",
+            "CS5",
+            "CS6",
+            "CS7"
+          ],
+          "rail_only": [
+            "CC5",
+            "CD9",
+            "CP7"
+          ],
+          "return_only": [
+            "C12",
+            "CD11",
+            "CP10"
+          ],
+          "neither": [
+            "C43",
+            "CD10",
+            "CP5"
+          ]
+        },
+        "pads_without_via": 12,
+        "rails_short_of_caps": 3
+      }
+    },
+    "findings": [
+      "C4 (4.7uF, +3V3) is 37.1 mm from U1.D7, the nearest ball of its rail (bulk cap)",
+      "C41 (22uF, +3V3) is 35.0 mm from U1.D7, the nearest ball of its rail (bulk cap)",
+      "C42 (100nF, +3V3) is 13.3 mm from U1.D7, the nearest ball of its rail",
+      "C43 (22uF, +3V3) is 5.8 mm from U1.D7, the nearest ball of its rail (bulk cap)",
+      "CC1 (10uF, +3V3) is 30.8 mm from U1.D7, the nearest ball of its rail (bulk cap)",
+      "CC5 (100nF, +3V3) is 30.4 mm from U1.D7, the nearest ball of its rail",
+      "CC6 (100nF, +3V3) is 32.4 mm from U1.D7, the nearest ball of its rail",
+      "CD11 (100nF, +1V35_VCC_DRAM) is 5.1 mm from UD1.N1, the nearest ball of its rail",
+      "CP10 (10uF, +1V35_VCC_DRAM) is 8.9 mm from U1.L13, the nearest ball of its rail (bulk cap)",
+      "CP5 (10uF, +0V9_VDD_SYS) is 5.6 mm from U1.F8, the nearest ball of its rail (bulk cap)",
+      "CP7 (10uF, +0V9_VDD_CPU) is 6.9 mm from U1.L8, the nearest ball of its rail (bulk cap)",
+      "CP8 (10uF, +0V9_VDD_CPU) is 8.2 mm from U1.H8, the nearest ball of its rail (bulk cap)",
+      "CS12 (1uF, +1V8) is 4.2 mm from U1.H20, the nearest ball of its rail",
+      "CS13 (100nF, +1V8) is 5.8 mm from U1.H20, the nearest ball of its rail",
+      "CS15 (100nF, +3V3) is 11.8 mm from U1.D7, the nearest ball of its rail",
+      "CS4 (10uF, +0V9_VDD_CPU) is 6.0 mm from U1.L8, the nearest ball of its rail (bulk cap)",
+      "CS5 (100nF, +0V9_VDD_CPU) is 6.6 mm from U1.H8, the nearest ball of its rail",
+      "CS6 (10uF, +0V9_VDD_SYS) is 6.6 mm from U1.F8, the nearest ball of its rail (bulk cap)",
+      "CS7 (100nF, +0V9_VDD_SYS) is 7.2 mm from U1.F8, the nearest ball of its rail",
+      "C43 +3V3 pad has no via contacting refilled copper within 0.7 mm (nearest 1.79 mm)",
+      "C43 GND pad has no via contacting refilled copper within 0.7 mm (nearest 0.76 mm)",
+      "CC5 GND pad has no via contacting refilled copper within 0.7 mm (nearest 0.76 mm)",
+      "C12 +3V3 pad has no via contacting refilled copper within 0.7 mm (nearest 7.18 mm)",
+      "CD11 +1V35_VCC_DRAM pad has no via contacting refilled copper within 0.7 mm (nearest 0.97 mm)",
+      "CD10 +1V35_VCC_DRAM pad has no via contacting refilled copper within 0.7 mm (nearest 1.70 mm)",
+      "CD10 GND pad has no via contacting refilled copper within 0.7 mm (nearest 0.80 mm)",
+      "CP7 GND pad has no via contacting refilled copper within 0.7 mm (nearest 1.08 mm)",
+      "CP5 +0V9_VDD_SYS pad has no via contacting refilled copper within 0.7 mm (nearest 1.15 mm)",
+      "CP5 GND pad has no via contacting refilled copper within 0.7 mm (nearest 1.15 mm)",
+      "CD9 GND pad has no via contacting refilled copper within 0.7 mm (nearest 1.04 mm)",
+      "CP10 +1V35_VCC_DRAM pad has no via contacting refilled copper within 0.7 mm (nearest 1.06 mm)",
+      "U1 +3V3_VCC_IO: 5 balls but 0 decoupling caps within 5 mm of them (wants 1: one per 8 balls)",
+      "U1 +0V9_VDD_SYS: 11 balls but 0 decoupling caps within 5 mm of them (wants 2: one per 8 balls)",
+      "U1 +0V9_VDD_CPU: 7 balls but 0 decoupling caps within 5 mm of them (wants 1: one per 8 balls)"
+    ]
+  },
+  "new": {
+    "metrics": {
+      "decoupling:main": {
+        "caps": 32,
+        "far": 19,
+        "worst_mm": 37.1,
+        "verified_feeds": {
+          "CP8.1": {
+            "net": "+0V9_VDD_CPU",
+            "via_mm": [
+              138.48,
+              113.38
+            ],
+            "distance_mm": 0.45,
+            "exit_layer": null
+          },
+          "CP8.2": {
+            "net": "GND",
+            "via_mm": [
+              136.57,
+              113.38
+            ],
+            "distance_mm": 0.5,
+            "exit_layer": null
+          },
+          "CS4.1": {
+            "net": "+0V9_VDD_CPU",
+            "via_mm": [
+              143.65,
+              111.83
+            ],
+            "distance_mm": 0.45,
+            "exit_layer": null
+          },
+          "CS4.2": {
+            "net": "GND",
+            "via_mm": [
+              143.65,
+              113.74
+            ],
+            "distance_mm": 0.5,
+            "exit_layer": null
+          },
+          "CC1.1": {
+            "net": "+3V3",
+            "via_mm": [
+              169.03,
+              98.32
+            ],
+            "distance_mm": 0.0,
+            "exit_layer": null
+          },
+          "CC1.2": {
+            "net": "GND",
+            "via_mm": [
+              168.07,
+              98.32
+            ],
+            "distance_mm": 0.0,
+            "exit_layer": null
+          },
+          "C41.1": {
+            "net": "+3V3",
+            "via_mm": [
+              171.828,
+              93.507
+            ],
+            "distance_mm": 0.000706,
+            "exit_layer": null
+          },
+          "C41.2": {
+            "net": "GND",
+            "via_mm": [
+              170.278,
+              93.507
+            ],
+            "distance_mm": 0.000706,
+            "exit_layer": null
+          },
+          "CS13.1": {
+            "net": "+1V8",
+            "via_mm": [
+              146.728,
+              95.165
+            ],
+            "distance_mm": 0.304309,
+            "exit_layer": null
+          },
+          "CS13.2": {
+            "net": "GND",
+            "via_mm": [
+              146.137,
+              95.265
+            ],
+            "distance_mm": 0.40009,
+            "exit_layer": null
+          },
+          "CS5.1": {
+            "net": "+0V9_VDD_CPU",
+            "via_mm": [
+              138.27,
+              111.91
+            ],
+            "distance_mm": 0.35,
+            "exit_layer": null
+          },
+          "CS5.2": {
+            "net": "GND",
+            "via_mm": [
+              139.56,
+              111.91
+            ],
+            "distance_mm": 0.4,
+            "exit_layer": null
+          },
+          "CS12.1": {
+            "net": "+1V8",
+            "via_mm": [
+              145.493,
+              96.09
+            ],
+            "distance_mm": 0.000707,
+            "exit_layer": null
+          },
+          "CS12.2": {
+            "net": "GND",
+            "via_mm": [
+              145.493,
+              95.451
+            ],
+            "distance_mm": 0.000707,
+            "exit_layer": null
+          },
+          "C42.1": {
+            "net": "+3V3",
+            "via_mm": [
+              126.559,
+              110.365
+            ],
+            "distance_mm": 0.1,
+            "exit_layer": null
+          },
+          "C42.2": {
+            "net": "GND",
+            "via_mm": [
+              127.199,
+              110.365
+            ],
+            "distance_mm": 0.0,
+            "exit_layer": null
+          },
+          "C4.1": {
+            "net": "+3V3",
+            "via_mm": [
+              175.738,
+              114.973
+            ],
+            "distance_mm": 0.000707,
+            "exit_layer": null
+          },
+          "C4.2": {
+            "net": "GND",
+            "via_mm": [
+              175.738,
+              115.612
+            ],
+            "distance_mm": 0.000707,
+            "exit_layer": null
+          },
+          "CD3.1": {
+            "net": "+1V35_VCC_DRAM",
+            "via_mm": [
+              159.1,
+              107.0
+            ],
+            "distance_mm": 0.364707,
+            "exit_layer": null
+          },
+          "CD3.2": {
+            "net": "GND",
+            "via_mm": [
+              159.08943,
+              106.493411
+            ],
+            "distance_mm": 0.35,
+            "exit_layer": null
+          },
+          "CC5.1": {
+            "net": "+3V3",
+            "via_mm": [
+              169.563,
+              112.042
+            ],
+            "distance_mm": 0.142128,
+            "exit_layer": null
+          },
+          "CD4.1": {
+            "net": "+1V35_VCC_DRAM",
+            "via_mm": [
+              158.92,
+              109.53091
+            ],
+            "distance_mm": 0.566374,
+            "exit_layer": null
+          },
+          "CD4.2": {
+            "net": "GND",
+            "via_mm": [
+              159.919,
+              108.753
+            ],
+            "distance_mm": 0.44957,
+            "exit_layer": null
+          },
+          "C12.2": {
+            "net": "GND",
+            "via_mm": [
+              139.6944,
+              106.3959
+            ],
+            "distance_mm": 0.6,
+            "exit_layer": null
+          },
+          "CS15.1": {
+            "net": "+3V3",
+            "via_mm": [
+              127.757,
+              109.07
+            ],
+            "distance_mm": 0.1,
+            "exit_layer": null
+          },
+          "CS15.2": {
+            "net": "GND",
+            "via_mm": [
+              128.397,
+              109.07
+            ],
+            "distance_mm": 0.0,
+            "exit_layer": null
+          },
+          "CD12.1": {
+            "net": "+1V35_VCC_DRAM",
+            "via_mm": [
+              158.432679,
+              99.64091
+            ],
+            "distance_mm": 0.391753,
+            "exit_layer": null
+          },
+          "CD12.2": {
+            "net": "GND",
+            "via_mm": [
+              158.449429,
+              100.20091
+            ],
+            "distance_mm": 0.408497,
+            "exit_layer": null
+          },
+          "CD8.1": {
+            "net": "+1V35_VCC_DRAM",
+            "via_mm": [
+              157.5,
+              111.8
+            ],
+            "distance_mm": 0.455534,
+            "exit_layer": null
+          },
+          "CD8.2": {
+            "net": "GND",
+            "via_mm": [
+              156.142,
+              111.981
+            ],
+            "distance_mm": 0.39993,
+            "exit_layer": null
+          },
+          "CD13.1": {
+            "net": "+1V35_VCC_DRAM",
+            "via_mm": [
+              156.774429,
+              110.401
+            ],
+            "distance_mm": 0.290801,
+            "exit_layer": null
+          },
+          "CD13.2": {
+            "net": "GND",
+            "via_mm": [
+              155.911398,
+              110.302879
+            ],
+            "distance_mm": 0.394421,
+            "exit_layer": null
+          },
+          "CD11.2": {
+            "net": "GND",
+            "via_mm": [
+              162.6,
+              102.33
+            ],
+            "distance_mm": 0.4,
+            "exit_layer": null
+          },
+          "CD1.1": {
+            "net": "+1V35_VCC_DRAM",
+            "via_mm": [
+              156.526,
+              112.98
+            ],
+            "distance_mm": 0.651153,
+            "exit_layer": null
+          },
+          "CD1.2": {
+            "net": "GND",
+            "via_mm": [
+              158.626,
+              113.1
+            ],
+            "distance_mm": 0.5,
+            "exit_layer": null
+          },
+          "CD5.1": {
+            "net": "+1V35_VCC_DRAM",
+            "via_mm": [
+              146.687,
+              104.431
+            ],
+            "distance_mm": 0.399911,
+            "exit_layer": null
+          },
+          "CD5.2": {
+            "net": "GND",
+            "via_mm": [
+              147.6044,
+              104.6459
+            ],
+            "distance_mm": 0.333495,
+            "exit_layer": null
+          },
+          "CC6.1": {
+            "net": "+3V3",
+            "via_mm": [
+              171.493,
+              112.123
+            ],
+            "distance_mm": 0.000707,
+            "exit_layer": null
+          },
+          "CC6.2": {
+            "net": "GND",
+            "via_mm": [
+              170.308,
+              112.112
+            ],
+            "distance_mm": 0.644586,
+            "exit_layer": null
+          },
+          "CS6.1": {
+            "net": "+0V9_VDD_SYS",
+            "via_mm": [
+              134.5,
+              108.48
+            ],
+            "distance_mm": 0.05,
+            "exit_layer": null
+          },
+          "CS6.2": {
+            "net": "GND",
+            "via_mm": [
+              134.5,
+              107.52
+            ],
+            "distance_mm": 0.05,
+            "exit_layer": null
+          },
+          "CP7.1": {
+            "net": "+0V9_VDD_CPU",
+            "via_mm": [
+              144.48,
+              113.63
+            ],
+            "distance_mm": 0.45,
+            "exit_layer": null
+          },
+          "CD7.1": {
+            "net": "+1V35_VCC_DRAM",
+            "via_mm": [
+              159.9,
+              111.8
+            ],
+            "distance_mm": 0.348846,
+            "exit_layer": null
+          },
+          "CD7.2": {
+            "net": "GND",
+            "via_mm": [
+              159.919,
+              111.038
+            ],
+            "distance_mm": 0.250429,
+            "exit_layer": null
+          },
+          "CD6.1": {
+            "net": "+1V35_VCC_DRAM",
+            "via_mm": [
+              156.47693,
+              111.350911
+            ],
+            "distance_mm": 0.35,
+            "exit_layer": null
+          },
+          "CD6.2": {
+            "net": "GND",
+            "via_mm": [
+              155.911398,
+              110.302879
+            ],
+            "distance_mm": 0.698499,
+            "exit_layer": null
+          },
+          "CD9.1": {
+            "net": "+1V35_VCC_DRAM",
+            "via_mm": [
+              146.322,
+              105.201
+            ],
+            "distance_mm": 0.558969,
+            "exit_layer": null
+          },
+          "CD2.1": {
+            "net": "+1V35_VCC_DRAM",
+            "via_mm": [
+              159.41943,
+              98.143411
+            ],
+            "distance_mm": 0.45,
+            "exit_layer": null
+          },
+          "CD2.2": {
+            "net": "GND",
+            "via_mm": [
+              159.8,
+              96.92
+            ],
+            "distance_mm": 0.403277,
+            "exit_layer": null
+          },
+          "CP10.1": {
+            "net": "+1V35_VCC_DRAM",
+            "via_mm": [
+              135.59,
+              101.982
+            ],
+            "distance_mm": 0.654105,
+            "exit_layer": null
+          },
+          "CP10.2": {
+            "net": "GND",
+            "via_mm": [
+              136.092,
+              102.349
+            ],
+            "distance_mm": 0.1,
+            "exit_layer": null
+          },
+          "CS7.1": {
+            "net": "+0V9_VDD_SYS",
+            "via_mm": [
+              134.28,
+              109.5
+            ],
+            "distance_mm": 0.05,
+            "exit_layer": null
+          },
+          "CS7.2": {
+            "net": "GND",
+            "via_mm": [
+              134.72,
+              109.95
+            ],
+            "distance_mm": 0.474342,
+            "exit_layer": null
+          }
+        },
+        "via_roles_by_cap": {
+          "both": [
+            "C4",
+            "C41",
+            "C42",
+            "CC1",
+            "CC6",
+            "CD1",
+            "CD12",
+            "CD13",
+            "CD2",
+            "CD3",
+            "CD4",
+            "CD5",
+            "CD6",
+            "CD7",
+            "CD8",
+            "CP10",
+            "CP8",
+            "CS12",
+            "CS13",
+            "CS15",
+            "CS4",
+            "CS5",
+            "CS6",
+            "CS7"
+          ],
+          "rail_only": [
+            "CC5",
+            "CD9",
+            "CP7"
+          ],
+          "return_only": [
+            "C12",
+            "CD11"
+          ],
+          "neither": [
+            "C43",
+            "CD10",
+            "CP5"
+          ]
+        },
+        "pads_without_via": 11,
+        "rails_short_of_caps": 3
+      }
+    },
+    "findings": [
+      "C4 (4.7uF, +3V3) is 37.1 mm from U1.D7, the nearest ball of its rail (bulk cap)",
+      "C41 (22uF, +3V3) is 35.0 mm from U1.D7, the nearest ball of its rail (bulk cap)",
+      "C42 (100nF, +3V3) is 13.3 mm from U1.D7, the nearest ball of its rail",
+      "C43 (22uF, +3V3) is 5.8 mm from U1.D7, the nearest ball of its rail (bulk cap)",
+      "CC1 (10uF, +3V3) is 30.8 mm from U1.D7, the nearest ball of its rail (bulk cap)",
+      "CC5 (100nF, +3V3) is 30.4 mm from U1.D7, the nearest ball of its rail",
+      "CC6 (100nF, +3V3) is 32.4 mm from U1.D7, the nearest ball of its rail",
+      "CD11 (100nF, +1V35_VCC_DRAM) is 5.1 mm from UD1.N1, the nearest ball of its rail",
+      "CP10 (10uF, +1V35_VCC_DRAM) is 8.9 mm from U1.L13, the nearest ball of its rail (bulk cap)",
+      "CP5 (10uF, +0V9_VDD_SYS) is 5.6 mm from U1.F8, the nearest ball of its rail (bulk cap)",
+      "CP7 (10uF, +0V9_VDD_CPU) is 6.9 mm from U1.L8, the nearest ball of its rail (bulk cap)",
+      "CP8 (10uF, +0V9_VDD_CPU) is 8.2 mm from U1.H8, the nearest ball of its rail (bulk cap)",
+      "CS12 (1uF, +1V8) is 4.2 mm from U1.H20, the nearest ball of its rail",
+      "CS13 (100nF, +1V8) is 5.8 mm from U1.H20, the nearest ball of its rail",
+      "CS15 (100nF, +3V3) is 11.8 mm from U1.D7, the nearest ball of its rail",
+      "CS4 (10uF, +0V9_VDD_CPU) is 6.0 mm from U1.L8, the nearest ball of its rail (bulk cap)",
+      "CS5 (100nF, +0V9_VDD_CPU) is 6.6 mm from U1.H8, the nearest ball of its rail",
+      "CS6 (10uF, +0V9_VDD_SYS) is 6.6 mm from U1.F8, the nearest ball of its rail (bulk cap)",
+      "CS7 (100nF, +0V9_VDD_SYS) is 7.2 mm from U1.F8, the nearest ball of its rail",
+      "C43 +3V3 pad has no via contacting refilled copper within 0.7 mm (nearest 1.79 mm)",
+      "C43 GND pad has no via contacting refilled copper within 0.7 mm (nearest 0.76 mm)",
+      "CC5 GND pad has no via contacting refilled copper within 0.7 mm (nearest 0.76 mm)",
+      "C12 +3V3 pad has no via contacting refilled copper within 0.7 mm (nearest 7.18 mm)",
+      "CD11 +1V35_VCC_DRAM pad has no via contacting refilled copper within 0.7 mm (nearest 0.97 mm)",
+      "CD10 +1V35_VCC_DRAM pad has no via contacting refilled copper within 0.7 mm (nearest 1.70 mm)",
+      "CD10 GND pad has no via contacting refilled copper within 0.7 mm (nearest 0.80 mm)",
+      "CP7 GND pad has no via contacting refilled copper within 0.7 mm (nearest 1.08 mm)",
+      "CP5 +0V9_VDD_SYS pad has no via contacting refilled copper within 0.7 mm (nearest 1.15 mm)",
+      "CP5 GND pad has no via contacting refilled copper within 0.7 mm (nearest 1.15 mm)",
+      "CD9 GND pad has no via contacting refilled copper within 0.7 mm (nearest 1.04 mm)",
+      "U1 +3V3_VCC_IO: 5 balls but 0 decoupling caps within 5 mm of them (wants 1: one per 8 balls)",
+      "U1 +0V9_VDD_SYS: 11 balls but 0 decoupling caps within 5 mm of them (wants 2: one per 8 balls)",
+      "U1 +0V9_VDD_CPU: 7 balls but 0 decoupling caps within 5 mm of them (wants 1: one per 8 balls)"
+    ]
+  }
+}

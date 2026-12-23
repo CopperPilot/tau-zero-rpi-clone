@@ -520,3 +520,7 @@ fb17f815 completes six nets and improves three, taking 79 opens to 66 without sp
 ### 23 Dec 2026 · [CEC pull-up, cathode mark and mirrored placements](cec-v334/README.md)
 
 49ca7956 puts D17 and RH7 together and corrects both lands to the CJ drawing. The anode now connects in 1.480 mm, down from an uncommitted 23.624 mm proposal. One fewer via and 65 opens remain. Both copper faces now have explicit angle checks. The portal counters hold at 692 dangers and 786 warnings. The PMIC escapes and the three Murata inductor lands need joint review.
+
+### 23 Dec 2026 · [PMIC lands, switch current paths and PWRON](pmic-v335/README.md)
+
+f63c51ef corrects all three Murata footprints, closes PWRON and improves the CPU and SYS copper. 64 opens remain. The KiCad saved and refilled checks agree. Partial land contacts fall from 38 to 32 and decoupling findings from 34 to 33. The factory viewer moves from 692 dangers and 786 warnings to 693 and 780. Continue the signal escapes, inductor sizing and power integrity checks. Fabrication stays on hold.
