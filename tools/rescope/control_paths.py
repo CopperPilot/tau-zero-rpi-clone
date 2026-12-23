@@ -1,0 +1,65 @@
+"""Lock down both ends of moved resistors and the routed SD and startup paths."""
+import argparse
+from hashlib import sha256
+import json
+from pathlib import Path
+
+from rea_hardware import rail_islands, routing
+from rea_hardware.gates import ddr, local_power
+
+BOARD = Path(__file__).resolve().parents[2] / "hardware/tau-zero-rpi-clone.kicad_pcb"
+
+# Pin pairs are physical contacts. A good pull-up branch does not excuse
+# a missing receiver. The entire board must still reach zero opens.
+CONTACTS = {
+    "L2.2": ["R4.1", "R6.1", "R23.1", "RC1.1", "U61.3", "TF1.4"],
+    "U2.12": ["RS7.1", "RP5.1", "RH13.1", "R42.2", "RC3.1"],
+    "U1.K14": ["U1.K15", "RD5.2", "R49.2", "DP40.6"],
+    "U1.K3": ["ED10.2"],
+    "TF1.9": ["U1.K2", "ED10.4", "RC3.2"],
+    "U1.C18": ["U2.6"],
+    "U1.D2": ["U61.2"],
+    "U1.A16": ["RS1.1", "CS3.1"],
+}
+# Branch-length budgets in mm for regression screening on this layout.
+# They include the traversed barrel, and do not imply timing signoff.
+ROUTES = [
+    ("D1.2", "R4.2", 3.5), ("U1.C4", "R6.2", 3.0),
+    ("U61.2", "R23.2", 2.5), ("U1.L15", "RD5.1", 2.8),
+    ("U1.C18", "RP5.2", 4.5), ("U1.A16", "RS7.2", 4.5),
+    ("Q4.2", "RH13.2", 2.4), ("U1.K3", "RC1.2", 23.0),
+    ("U1.K3", "TF1.3", 29.), ("U1.K1", "RS4.2", 11.5),
+    ("TF1.9", "CC2.1", 6.5),
+]
+
+
+def inspect(path=BOARD):
+    board, copper = ddr.load(path), routing.load(path)
+    pins = {f"{p.ref}.{p.num}": p.net for p in copper.pads}
+    pairs = [(a, b) for a, ends in CONTACTS.items() for b in ends]
+    lengths = {}
+    for start, end, limit in ROUTES:
+        pairs.append((start, end))
+        result = lengths[f"{start}-{end}"] = {"max_mm": limit}
+        try:
+            link = local_power.Link(pads=(start, end), net=pins[start], max_mm=limit,
+                                    basis="Six-layer control path regression")
+            measured = local_power.length(board, copper, link)
+        except (KeyError, ValueError) as exc:
+            result.update(error=str(exc), passed=False)
+        else:
+            result.update(mm=round(measured, 6), passed=measured <= limit)
+    report = rail_islands.check_refill(path, required=pairs)
+    complete = (report["stable"] and len(report["connections"]) == len(pairs)
+                and all(row["connected"] for row in report["connections"]))
+    return dict(board_sha256=sha256(path.read_bytes()).hexdigest(), refill=report, routes=lengths,
+                passed=complete and all(row["passed"] for row in lengths.values()))
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("pcb", type=Path, default=BOARD, nargs="?")
+    args = parser.parse_args()
+    out = inspect(args.pcb)
+    print(json.dumps(out, indent=2))
+    raise SystemExit(0 if out["passed"] else 1)
