@@ -12,14 +12,13 @@ BOARD = Path(__file__).resolve().parents[2] / "hardware/tau-zero-rpi-clone.kicad
 # Pin pairs are physical contacts. A good pull-up branch does not excuse
 # a missing receiver. The entire board must still reach zero opens.
 CONTACTS = {
-    "L2.2": ["R4.1", "R6.1", "R23.1", "RC1.1", "U61.3", "TF1.4", "CC6.1"],
+    "L2.2": ["R4.1", "R6.1", "R23.1", "RC1.1", "U61.3", "R38.1", "TF1.4", "CC6.1"],
     "U2.12": ["RS7.1", "RP5.1", "RP7.1", "RH13.1", "R42.2", "RC3.1"],
     "U1.K14": ["U1.K15", "RD5.2", "R49.2", "DP40.6", "CC5.2", "CC6.2", "C3.2", "RH15.2",
                "ED9.3", "ED9.8"],
     "DP40.2": ["C3.1"],
     "U1.K3": ["ED10.2"],
     "TF1.9": ["U1.K2", "ED10.4", "RC3.2"],
-    "U1.D2": ["U61.2"],
     "RS9.1": ["RS7.1"],
     "U1.B7": ["RW5.2"],
     "U1.D5": ["DP40.28"],
@@ -27,14 +26,22 @@ CONTACTS = {
 }
 # Branch-length budgets in mm for regression screening on this layout.
 # They include the traversed barrel, and do not imply timing signoff.
+THROUGH = {("U1.D1", "R38.2"): "U61.1"}
 ROUTES = [
+    # NOR paths include the through-barrel distance for each transition.
+    # Check the two copper runs meeting at U61.1 independently above the
+    # pad-level continuity check between the SoC and the pull-up.
+    ("U1.B1", "U61.6", 16.), ("U1.C1", "U61.5", 9.5),
+    ("U1.D1", "U61.1", 15.5), ("U61.1", "R38.2", 1.6),
+    ("R38.1", "U61.3", 3.8), ("U1.D2", "U61.2", 21.5),
+    ("U1.D1", "R38.2", 17.),
     ("TF1.7", "ED9.1", 5.), ("TF1.8", "ED9.2", 7.),
     ("TF1.1", "ED9.4", 8.), ("TF1.2", "ED9.5", 6.),
     ("TF1.7", "U1.J3", 47.), ("TF1.8", "U1.J2", 27.),
     ("TF1.1", "U1.L3", 46.), ("TF1.2", "U1.L2", 26.),
     ("TF1.4", "CC5.1", 2.5), ("D2.1", "TF1.11", 2.5), ("D2.2", "R7.2", 6.),
     ("D1.2", "R4.2", 3.5), ("U1.C4", "R6.2", 3.0),
-    ("U61.2", "R23.2", 2.5), ("U1.L15", "RD5.1", 2.8),
+    ("U61.2", "R23.2", 2.), ("U1.L15", "RD5.1", 2.8),
     ("U1.C18", "RP5.2", 4.5), ("U1.A16", "RS7.2", 4.5),
     ("Q4.2", "RH13.2", 2.4), ("U1.K3", "RC1.2", 23.0),
     ("U1.K3", "TF1.3", 29.), ("U1.K1", "RS4.2", 11.5),
@@ -76,13 +83,19 @@ def inspect(path=BOARD):
             face = "F.Cu" if end.startswith("DP40.") else None
             if face:
                 result["header_face"] = face
-            link = local_power.Link(pads=(start, end), net=pins[start], max_mm=limit,
+            through = THROUGH.get((start, end))
+            if through:
+                result["through_pad"] = through
+            link = local_power.Link(pads=(start, end), net=pins[start], max_mm=limit, through_pad=through,
                                     basis="Six-layer control path regression", header_face=face)
             measured = local_power.length(board, copper, link)
         except (KeyError, ValueError) as exc:
             result.update(error=str(exc), passed=False)
         else:
             result.update(mm=round(measured, 6), passed=measured <= limit)
+    for (a, b), pin in THROUGH.items():
+        if (a, pin) not in pairs or (pin, b) not in pairs:
+            raise ValueError("Intermediate route contacts must be checked separately")
     report = rail_islands.check_refill(path, required=pairs)
     complete = (report["stable"] and len(report["connections"]) == len(pairs)
                 and all(row["connected"] for row in report["connections"]))
