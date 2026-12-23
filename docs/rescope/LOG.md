@@ -613,3 +613,11 @@ factory uploads ended at 652 dangers and 791 warnings. The fresh
 export and all 40 six-layer tests pass. Keep the fabrication hold.
 Next work targets SDIO D2, Bluetooth RX and CTS, the rear command/data
 gap and the remaining two front pad-spacing locations.
+
+## 23 Dec · [SDIO D2 and command clearance](sdio-v355/README.md)
+
+8ce11911 has 38 opens. Both KiCad passes retain zero other errors,
+warnings or parity findings. ERC is clean. JLCDFM counted 649 dangers
+and 793 warnings. The re-export and all 40 six-layer tests pass.
+Keep the fabrication hold. Next work targets Bluetooth RX and CTS,
+the HDMI and I²C spacing runs and power-plane continuity.
