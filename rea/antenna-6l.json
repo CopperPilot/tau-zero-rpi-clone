@@ -60,5 +60,16 @@
   "width_mm": 0.155,
   "reference": "In1.Cu",
   "ground": "GND",
-  "max_bend_deg": 45.0
+  "max_bend_deg": 45.0,
+  "isolation": {
+    "basis": "Engineering screen for F.Cu switching neighbours using the RF50 clearance. Measure exposure within 0.50 mm separately. No interference limit inferred.",
+    "nets": [
+      "Net-(U2-LX1)",
+      "Net-(U2-LX2)",
+      "Net-(U2-LX3)",
+      "/Wi-Fi BT AP6212/WL_BUCK_LX"
+    ],
+    "minimum_mm": 0.15,
+    "review_mm": 0.5
+  }
 }

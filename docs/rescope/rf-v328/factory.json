@@ -1,0 +1,1331 @@
+[
+  {
+    "label": "Tau6L-24215716-DFM-ONLY",
+    "board_sha256": "8945f1491362df323cb66141956fac957ecf818eafd44d65fab3ee5eaa77c689",
+    "archive_sha256": "1f8b0621796c97c63de677b834d284da79362966fbbdad60a68a45546900c302",
+    "original_package_sha256": "fcbd4d18ea6d7ba5244b1de6c427a5efff327b2ad0485417236eecc9a0bc82ed",
+    "fresh_package_sha256": "fcbd4d18ea6d7ba5244b1de6c427a5efff327b2ad0485417236eecc9a0bc82ed",
+    "summary": {
+      "state": "findings",
+      "analyzed": 33,
+      "danger": 702,
+      "warning": 770,
+      "checks": 33,
+      "unanalyzed": 0
+    },
+    "all_checks": [
+      {
+        "section": "Routing layer analysis",
+        "check": "Sharp trace corner",
+        "danger": 0,
+        "warning": 3,
+        "good": 0
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "BGA pad",
+        "danger": 0,
+        "warning": 50,
+        "good": 0
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "Via placed within a pad",
+        "danger": 0,
+        "warning": 54,
+        "good": 0
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "Trace to board edge",
+        "danger": 0,
+        "warning": 0,
+        "good": 0
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "Trace spacing",
+        "danger": 72,
+        "warning": 58,
+        "good": 22
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "Trace spacing",
+        "danger": 61,
+        "warning": 2,
+        "good": 1
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "",
+        "danger": 33,
+        "warning": 9,
+        "good": 8
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "Unconnected trace end",
+        "danger": 0,
+        "warning": 0,
+        "good": 0
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "Trace width",
+        "danger": 153,
+        "warning": 0,
+        "good": 16
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "Fiducial",
+        "danger": 0,
+        "warning": 1,
+        "good": 0
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "Pad to board edge",
+        "danger": 0,
+        "warning": 0,
+        "good": 132
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "",
+        "danger": 83,
+        "warning": 102,
+        "good": 15
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "Pad spacing",
+        "danger": 53,
+        "warning": 186,
+        "good": 61
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "",
+        "danger": 150,
+        "warning": 0,
+        "good": 0
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "Plated through-hole to trace clearance",
+        "danger": 0,
+        "warning": 163,
+        "good": 37
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "Annular ring",
+        "danger": 0,
+        "warning": 0,
+        "good": 6
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "tht to smd",
+        "danger": 88,
+        "warning": 12,
+        "good": 0
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "Via to pad",
+        "danger": 7,
+        "warning": 7,
+        "good": 18
+      },
+      {
+        "section": "Soldermask layer analysis",
+        "check": "Soldermask bridge",
+        "danger": 2,
+        "warning": 13,
+        "good": 81
+      },
+      {
+        "section": "Soldermask layer analysis",
+        "check": "Solder mask opening exposing trace",
+        "danger": 0,
+        "warning": 68,
+        "good": 18
+      },
+      {
+        "section": "Soldermask layer analysis",
+        "check": "Soldermask opening with multiple segments",
+        "danger": 0,
+        "warning": 0,
+        "good": 0
+      },
+      {
+        "section": "Soldermask layer analysis",
+        "check": "Negative soldermask expansion",
+        "danger": 0,
+        "warning": 3,
+        "good": 0
+      },
+      {
+        "section": "Silkscreen layer analysis",
+        "check": "Silkscreen to pad",
+        "danger": 0,
+        "warning": 0,
+        "good": 100
+      },
+      {
+        "section": "Silkscreen layer analysis",
+        "check": "Silkscreen to hole",
+        "danger": 0,
+        "warning": 0,
+        "good": 90
+      },
+      {
+        "section": "Silkscreen layer analysis",
+        "check": "Silkscreen line width",
+        "danger": 0,
+        "warning": 0,
+        "good": 4
+      },
+      {
+        "section": "Drill layer analysis",
+        "check": "Unconnected via",
+        "danger": 0,
+        "warning": 0,
+        "good": 0
+      },
+      {
+        "section": "Drill layer analysis",
+        "check": "Missing plated through-hole",
+        "danger": 0,
+        "warning": 1,
+        "good": 0
+      },
+      {
+        "section": "Drill layer analysis",
+        "check": "Plated through-hole spacing",
+        "danger": 0,
+        "warning": 6,
+        "good": 5
+      },
+      {
+        "section": "Drill layer analysis",
+        "check": "Pth without pad",
+        "danger": 0,
+        "warning": 20,
+        "good": 0
+      },
+      {
+        "section": "Drill layer analysis",
+        "check": "Short slot detection",
+        "danger": 0,
+        "warning": 0,
+        "good": 0
+      },
+      {
+        "section": "Drill layer analysis",
+        "check": "Slot width check",
+        "danger": 0,
+        "warning": 12,
+        "good": 0
+      },
+      {
+        "section": "Drill layer analysis",
+        "check": "Via to PTH spacing",
+        "danger": 0,
+        "warning": 0,
+        "good": 0
+      },
+      {
+        "section": "Drill layer analysis",
+        "check": "Via without pad",
+        "danger": 0,
+        "warning": 0,
+        "good": 0
+      }
+    ],
+    "delta_vs_previous": null
+  },
+  {
+    "label": "Tau6L-9b5f0c1b-DFM-ONLY",
+    "board_sha256": "09f1bfcc68b82a2a4dd7a7b36e8c0246b0ede21a22ee10512227637afdacc46d",
+    "archive_sha256": "aaf3adbbe56c9f3380decfa34f881d0a0367dca0a5969f54e71d5bc778819563",
+    "original_package_sha256": "0003c2d365c2c20c7a0bc08314d1872aa37baedad80891b61707a6b9fc85642c",
+    "fresh_package_sha256": "0003c2d365c2c20c7a0bc08314d1872aa37baedad80891b61707a6b9fc85642c",
+    "summary": {
+      "state": "findings",
+      "analyzed": 33,
+      "danger": 694,
+      "warning": 776,
+      "checks": 33,
+      "unanalyzed": 0
+    },
+    "all_checks": [
+      {
+        "section": "Routing layer analysis",
+        "check": "Sharp trace corner",
+        "danger": 0,
+        "warning": 3,
+        "good": 0
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "BGA pad",
+        "danger": 0,
+        "warning": 50,
+        "good": 0
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "Via placed within a pad",
+        "danger": 0,
+        "warning": 55,
+        "good": 0
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "Trace to board edge",
+        "danger": 0,
+        "warning": 0,
+        "good": 0
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "Trace spacing",
+        "danger": 72,
+        "warning": 58,
+        "good": 22
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "Trace spacing",
+        "danger": 61,
+        "warning": 2,
+        "good": 1
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "",
+        "danger": 33,
+        "warning": 9,
+        "good": 8
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "Unconnected trace end",
+        "danger": 0,
+        "warning": 0,
+        "good": 0
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "Trace width",
+        "danger": 153,
+        "warning": 0,
+        "good": 16
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "Fiducial",
+        "danger": 0,
+        "warning": 1,
+        "good": 0
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "Pad to board edge",
+        "danger": 0,
+        "warning": 0,
+        "good": 132
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "",
+        "danger": 83,
+        "warning": 101,
+        "good": 16
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "Pad spacing",
+        "danger": 45,
+        "warning": 194,
+        "good": 61
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "",
+        "danger": 150,
+        "warning": 0,
+        "good": 0
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "Plated through-hole to trace clearance",
+        "danger": 0,
+        "warning": 163,
+        "good": 37
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "Annular ring",
+        "danger": 0,
+        "warning": 0,
+        "good": 6
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "tht to smd",
+        "danger": 88,
+        "warning": 12,
+        "good": 0
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "Via to pad",
+        "danger": 7,
+        "warning": 7,
+        "good": 18
+      },
+      {
+        "section": "Soldermask layer analysis",
+        "check": "Soldermask bridge",
+        "danger": 2,
+        "warning": 13,
+        "good": 81
+      },
+      {
+        "section": "Soldermask layer analysis",
+        "check": "Solder mask opening exposing trace",
+        "danger": 0,
+        "warning": 67,
+        "good": 20
+      },
+      {
+        "section": "Soldermask layer analysis",
+        "check": "Soldermask opening with multiple segments",
+        "danger": 0,
+        "warning": 0,
+        "good": 0
+      },
+      {
+        "section": "Soldermask layer analysis",
+        "check": "Negative soldermask expansion",
+        "danger": 0,
+        "warning": 3,
+        "good": 0
+      },
+      {
+        "section": "Silkscreen layer analysis",
+        "check": "Silkscreen to pad",
+        "danger": 0,
+        "warning": 0,
+        "good": 100
+      },
+      {
+        "section": "Silkscreen layer analysis",
+        "check": "Silkscreen to hole",
+        "danger": 0,
+        "warning": 0,
+        "good": 90
+      },
+      {
+        "section": "Silkscreen layer analysis",
+        "check": "Silkscreen line width",
+        "danger": 0,
+        "warning": 0,
+        "good": 4
+      },
+      {
+        "section": "Drill layer analysis",
+        "check": "Unconnected via",
+        "danger": 0,
+        "warning": 0,
+        "good": 0
+      },
+      {
+        "section": "Drill layer analysis",
+        "check": "Missing plated through-hole",
+        "danger": 0,
+        "warning": 1,
+        "good": 0
+      },
+      {
+        "section": "Drill layer analysis",
+        "check": "Plated through-hole spacing",
+        "danger": 0,
+        "warning": 5,
+        "good": 5
+      },
+      {
+        "section": "Drill layer analysis",
+        "check": "Pth without pad",
+        "danger": 0,
+        "warning": 20,
+        "good": 0
+      },
+      {
+        "section": "Drill layer analysis",
+        "check": "Short slot detection",
+        "danger": 0,
+        "warning": 0,
+        "good": 0
+      },
+      {
+        "section": "Drill layer analysis",
+        "check": "Slot width check",
+        "danger": 0,
+        "warning": 12,
+        "good": 0
+      },
+      {
+        "section": "Drill layer analysis",
+        "check": "Via to PTH spacing",
+        "danger": 0,
+        "warning": 0,
+        "good": 0
+      },
+      {
+        "section": "Drill layer analysis",
+        "check": "Via without pad",
+        "danger": 0,
+        "warning": 0,
+        "good": 0
+      }
+    ],
+    "delta_vs_previous": {
+      "before": {
+        "state": "findings",
+        "analyzed": 33,
+        "danger": 702,
+        "warning": 770,
+        "checks": 33,
+        "unanalyzed": 0
+      },
+      "after": {
+        "state": "findings",
+        "analyzed": 33,
+        "danger": 694,
+        "warning": 776,
+        "checks": 33,
+        "unanalyzed": 0
+      },
+      "changes": [
+        {
+          "index": 2,
+          "section": "Routing layer analysis",
+          "check": "Via placed within a pad",
+          "ambiguous": false,
+          "before": {
+            "danger": 0,
+            "warning": 54,
+            "good": 0
+          },
+          "after": {
+            "danger": 0,
+            "warning": 55,
+            "good": 0
+          },
+          "delta": {
+            "danger": 0,
+            "warning": 1,
+            "good": 0
+          }
+        },
+        {
+          "index": 11,
+          "section": "Routing layer analysis",
+          "check": "",
+          "ambiguous": true,
+          "before": {
+            "danger": 83,
+            "warning": 102,
+            "good": 15
+          },
+          "after": {
+            "danger": 83,
+            "warning": 101,
+            "good": 16
+          },
+          "delta": {
+            "danger": 0,
+            "warning": -1,
+            "good": 1
+          }
+        },
+        {
+          "index": 12,
+          "section": "Routing layer analysis",
+          "check": "Pad spacing",
+          "ambiguous": false,
+          "before": {
+            "danger": 53,
+            "warning": 186,
+            "good": 61
+          },
+          "after": {
+            "danger": 45,
+            "warning": 194,
+            "good": 61
+          },
+          "delta": {
+            "danger": -8,
+            "warning": 8,
+            "good": 0
+          }
+        },
+        {
+          "index": 19,
+          "section": "Soldermask layer analysis",
+          "check": "Solder mask opening exposing trace",
+          "ambiguous": false,
+          "before": {
+            "danger": 0,
+            "warning": 68,
+            "good": 18
+          },
+          "after": {
+            "danger": 0,
+            "warning": 67,
+            "good": 20
+          },
+          "delta": {
+            "danger": 0,
+            "warning": -1,
+            "good": 2
+          }
+        },
+        {
+          "index": 27,
+          "section": "Drill layer analysis",
+          "check": "Plated through-hole spacing",
+          "ambiguous": false,
+          "before": {
+            "danger": 0,
+            "warning": 6,
+            "good": 5
+          },
+          "after": {
+            "danger": 0,
+            "warning": 5,
+            "good": 5
+          },
+          "delta": {
+            "danger": 0,
+            "warning": -1,
+            "good": 0
+          }
+        }
+      ],
+      "rows": 33
+    }
+  },
+  {
+    "label": "Tau6L-c905e617-DFM-ONLY",
+    "board_sha256": "e82be4affbc87f47c9da9186c51b787d38acc8bbc6f747db8ac366c6c3eaa1e1",
+    "archive_sha256": "ee8bacd166182e1812f5e2ac19eba3b049fd54d5c6d3b424b73dd42092172937",
+    "original_package_sha256": "a7d4b386fc1543135d45a8c8931fb0356825a932e46c4f19c85c61dc8ae2b2d1",
+    "fresh_package_sha256": "a7d4b386fc1543135d45a8c8931fb0356825a932e46c4f19c85c61dc8ae2b2d1",
+    "summary": {
+      "state": "findings",
+      "analyzed": 33,
+      "danger": 696,
+      "warning": 794,
+      "checks": 33,
+      "unanalyzed": 0
+    },
+    "all_checks": [
+      {
+        "section": "Routing layer analysis",
+        "check": "Sharp trace corner",
+        "danger": 0,
+        "warning": 3,
+        "good": 0
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "BGA pad",
+        "danger": 0,
+        "warning": 50,
+        "good": 0
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "Via placed within a pad",
+        "danger": 0,
+        "warning": 59,
+        "good": 0
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "Trace to board edge",
+        "danger": 0,
+        "warning": 0,
+        "good": 0
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "Trace spacing",
+        "danger": 72,
+        "warning": 58,
+        "good": 22
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "Trace spacing",
+        "danger": 61,
+        "warning": 2,
+        "good": 1
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "",
+        "danger": 32,
+        "warning": 9,
+        "good": 9
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "Unconnected trace end",
+        "danger": 0,
+        "warning": 0,
+        "good": 0
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "Trace width",
+        "danger": 153,
+        "warning": 0,
+        "good": 16
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "Fiducial",
+        "danger": 0,
+        "warning": 1,
+        "good": 0
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "Pad to board edge",
+        "danger": 0,
+        "warning": 0,
+        "good": 132
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "",
+        "danger": 86,
+        "warning": 106,
+        "good": 8
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "Pad spacing",
+        "danger": 45,
+        "warning": 198,
+        "good": 57
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "",
+        "danger": 150,
+        "warning": 0,
+        "good": 0
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "Plated through-hole to trace clearance",
+        "danger": 0,
+        "warning": 168,
+        "good": 32
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "Annular ring",
+        "danger": 0,
+        "warning": 0,
+        "good": 6
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "tht to smd",
+        "danger": 88,
+        "warning": 12,
+        "good": 0
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "Via to pad",
+        "danger": 7,
+        "warning": 7,
+        "good": 18
+      },
+      {
+        "section": "Soldermask layer analysis",
+        "check": "Soldermask bridge",
+        "danger": 2,
+        "warning": 13,
+        "good": 81
+      },
+      {
+        "section": "Soldermask layer analysis",
+        "check": "Solder mask opening exposing trace",
+        "danger": 0,
+        "warning": 66,
+        "good": 19
+      },
+      {
+        "section": "Soldermask layer analysis",
+        "check": "Soldermask opening with multiple segments",
+        "danger": 0,
+        "warning": 0,
+        "good": 0
+      },
+      {
+        "section": "Soldermask layer analysis",
+        "check": "Negative soldermask expansion",
+        "danger": 0,
+        "warning": 3,
+        "good": 0
+      },
+      {
+        "section": "Silkscreen layer analysis",
+        "check": "Silkscreen to pad",
+        "danger": 0,
+        "warning": 0,
+        "good": 100
+      },
+      {
+        "section": "Silkscreen layer analysis",
+        "check": "Silkscreen to hole",
+        "danger": 0,
+        "warning": 0,
+        "good": 90
+      },
+      {
+        "section": "Silkscreen layer analysis",
+        "check": "Silkscreen line width",
+        "danger": 0,
+        "warning": 0,
+        "good": 4
+      },
+      {
+        "section": "Drill layer analysis",
+        "check": "Unconnected via",
+        "danger": 0,
+        "warning": 0,
+        "good": 0
+      },
+      {
+        "section": "Drill layer analysis",
+        "check": "Missing plated through-hole",
+        "danger": 0,
+        "warning": 1,
+        "good": 0
+      },
+      {
+        "section": "Drill layer analysis",
+        "check": "Plated through-hole spacing",
+        "danger": 0,
+        "warning": 6,
+        "good": 5
+      },
+      {
+        "section": "Drill layer analysis",
+        "check": "Pth without pad",
+        "danger": 0,
+        "warning": 20,
+        "good": 0
+      },
+      {
+        "section": "Drill layer analysis",
+        "check": "Short slot detection",
+        "danger": 0,
+        "warning": 0,
+        "good": 0
+      },
+      {
+        "section": "Drill layer analysis",
+        "check": "Slot width check",
+        "danger": 0,
+        "warning": 12,
+        "good": 0
+      },
+      {
+        "section": "Drill layer analysis",
+        "check": "Via to PTH spacing",
+        "danger": 0,
+        "warning": 0,
+        "good": 0
+      },
+      {
+        "section": "Drill layer analysis",
+        "check": "Via without pad",
+        "danger": 0,
+        "warning": 0,
+        "good": 0
+      }
+    ],
+    "delta_vs_previous": {
+      "before": {
+        "state": "findings",
+        "analyzed": 33,
+        "danger": 694,
+        "warning": 776,
+        "checks": 33,
+        "unanalyzed": 0
+      },
+      "after": {
+        "state": "findings",
+        "analyzed": 33,
+        "danger": 696,
+        "warning": 794,
+        "checks": 33,
+        "unanalyzed": 0
+      },
+      "changes": [
+        {
+          "index": 2,
+          "section": "Routing layer analysis",
+          "check": "Via placed within a pad",
+          "ambiguous": false,
+          "before": {
+            "danger": 0,
+            "warning": 55,
+            "good": 0
+          },
+          "after": {
+            "danger": 0,
+            "warning": 59,
+            "good": 0
+          },
+          "delta": {
+            "danger": 0,
+            "warning": 4,
+            "good": 0
+          }
+        },
+        {
+          "index": 6,
+          "section": "Routing layer analysis",
+          "check": "",
+          "ambiguous": true,
+          "before": {
+            "danger": 33,
+            "warning": 9,
+            "good": 8
+          },
+          "after": {
+            "danger": 32,
+            "warning": 9,
+            "good": 9
+          },
+          "delta": {
+            "danger": -1,
+            "warning": 0,
+            "good": 1
+          }
+        },
+        {
+          "index": 11,
+          "section": "Routing layer analysis",
+          "check": "",
+          "ambiguous": true,
+          "before": {
+            "danger": 83,
+            "warning": 101,
+            "good": 16
+          },
+          "after": {
+            "danger": 86,
+            "warning": 106,
+            "good": 8
+          },
+          "delta": {
+            "danger": 3,
+            "warning": 5,
+            "good": -8
+          }
+        },
+        {
+          "index": 12,
+          "section": "Routing layer analysis",
+          "check": "Pad spacing",
+          "ambiguous": false,
+          "before": {
+            "danger": 45,
+            "warning": 194,
+            "good": 61
+          },
+          "after": {
+            "danger": 45,
+            "warning": 198,
+            "good": 57
+          },
+          "delta": {
+            "danger": 0,
+            "warning": 4,
+            "good": -4
+          }
+        },
+        {
+          "index": 14,
+          "section": "Routing layer analysis",
+          "check": "Plated through-hole to trace clearance",
+          "ambiguous": false,
+          "before": {
+            "danger": 0,
+            "warning": 163,
+            "good": 37
+          },
+          "after": {
+            "danger": 0,
+            "warning": 168,
+            "good": 32
+          },
+          "delta": {
+            "danger": 0,
+            "warning": 5,
+            "good": -5
+          }
+        },
+        {
+          "index": 19,
+          "section": "Soldermask layer analysis",
+          "check": "Solder mask opening exposing trace",
+          "ambiguous": false,
+          "before": {
+            "danger": 0,
+            "warning": 67,
+            "good": 20
+          },
+          "after": {
+            "danger": 0,
+            "warning": 66,
+            "good": 19
+          },
+          "delta": {
+            "danger": 0,
+            "warning": -1,
+            "good": -1
+          }
+        },
+        {
+          "index": 27,
+          "section": "Drill layer analysis",
+          "check": "Plated through-hole spacing",
+          "ambiguous": false,
+          "before": {
+            "danger": 0,
+            "warning": 5,
+            "good": 5
+          },
+          "after": {
+            "danger": 0,
+            "warning": 6,
+            "good": 5
+          },
+          "delta": {
+            "danger": 0,
+            "warning": 1,
+            "good": 0
+          }
+        }
+      ],
+      "rows": 33
+    }
+  },
+  {
+    "label": "Tau6L-ce0853ce-DFM-ONLY",
+    "board_sha256": "ad1e57178063ee572d4037a05781e80dab74c34b2119cbb76d147c65a9c36673",
+    "archive_sha256": "d4e6504e723a83a484f3f96d7562182104d907f17c27f613b4ee255ab57998f1",
+    "original_package_sha256": "0fa13f25201324bf67804a30b414f77cbb37e7d9d73374ffaf23b06e5729a41f",
+    "fresh_package_sha256": "0fa13f25201324bf67804a30b414f77cbb37e7d9d73374ffaf23b06e5729a41f",
+    "summary": {
+      "state": "findings",
+      "analyzed": 33,
+      "danger": 695,
+      "warning": 795,
+      "checks": 33,
+      "unanalyzed": 0
+    },
+    "all_checks": [
+      {
+        "section": "Routing layer analysis",
+        "check": "Sharp trace corner",
+        "danger": 0,
+        "warning": 3,
+        "good": 0
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "BGA pad",
+        "danger": 0,
+        "warning": 50,
+        "good": 0
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "Via placed within a pad",
+        "danger": 0,
+        "warning": 59,
+        "good": 0
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "Trace to board edge",
+        "danger": 0,
+        "warning": 0,
+        "good": 0
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "Trace spacing",
+        "danger": 72,
+        "warning": 58,
+        "good": 22
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "Trace spacing",
+        "danger": 61,
+        "warning": 2,
+        "good": 1
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "",
+        "danger": 32,
+        "warning": 9,
+        "good": 9
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "Unconnected trace end",
+        "danger": 0,
+        "warning": 0,
+        "good": 0
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "Trace width",
+        "danger": 153,
+        "warning": 0,
+        "good": 16
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "Fiducial",
+        "danger": 0,
+        "warning": 1,
+        "good": 0
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "Pad to board edge",
+        "danger": 0,
+        "warning": 0,
+        "good": 132
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "",
+        "danger": 85,
+        "warning": 107,
+        "good": 8
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "Pad spacing",
+        "danger": 45,
+        "warning": 198,
+        "good": 57
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "",
+        "danger": 150,
+        "warning": 0,
+        "good": 0
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "Plated through-hole to trace clearance",
+        "danger": 0,
+        "warning": 168,
+        "good": 32
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "Annular ring",
+        "danger": 0,
+        "warning": 0,
+        "good": 6
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "tht to smd",
+        "danger": 88,
+        "warning": 12,
+        "good": 0
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "Via to pad",
+        "danger": 7,
+        "warning": 7,
+        "good": 18
+      },
+      {
+        "section": "Soldermask layer analysis",
+        "check": "Soldermask bridge",
+        "danger": 2,
+        "warning": 13,
+        "good": 81
+      },
+      {
+        "section": "Soldermask layer analysis",
+        "check": "Solder mask opening exposing trace",
+        "danger": 0,
+        "warning": 66,
+        "good": 19
+      },
+      {
+        "section": "Soldermask layer analysis",
+        "check": "Soldermask opening with multiple segments",
+        "danger": 0,
+        "warning": 0,
+        "good": 0
+      },
+      {
+        "section": "Soldermask layer analysis",
+        "check": "Negative soldermask expansion",
+        "danger": 0,
+        "warning": 3,
+        "good": 0
+      },
+      {
+        "section": "Silkscreen layer analysis",
+        "check": "Silkscreen to pad",
+        "danger": 0,
+        "warning": 0,
+        "good": 100
+      },
+      {
+        "section": "Silkscreen layer analysis",
+        "check": "Silkscreen to hole",
+        "danger": 0,
+        "warning": 0,
+        "good": 90
+      },
+      {
+        "section": "Silkscreen layer analysis",
+        "check": "Silkscreen line width",
+        "danger": 0,
+        "warning": 0,
+        "good": 4
+      },
+      {
+        "section": "Drill layer analysis",
+        "check": "Unconnected via",
+        "danger": 0,
+        "warning": 0,
+        "good": 0
+      },
+      {
+        "section": "Drill layer analysis",
+        "check": "Missing plated through-hole",
+        "danger": 0,
+        "warning": 1,
+        "good": 0
+      },
+      {
+        "section": "Drill layer analysis",
+        "check": "Plated through-hole spacing",
+        "danger": 0,
+        "warning": 6,
+        "good": 5
+      },
+      {
+        "section": "Drill layer analysis",
+        "check": "Pth without pad",
+        "danger": 0,
+        "warning": 20,
+        "good": 0
+      },
+      {
+        "section": "Drill layer analysis",
+        "check": "Short slot detection",
+        "danger": 0,
+        "warning": 0,
+        "good": 0
+      },
+      {
+        "section": "Drill layer analysis",
+        "check": "Slot width check",
+        "danger": 0,
+        "warning": 12,
+        "good": 0
+      },
+      {
+        "section": "Drill layer analysis",
+        "check": "Via to PTH spacing",
+        "danger": 0,
+        "warning": 0,
+        "good": 0
+      },
+      {
+        "section": "Drill layer analysis",
+        "check": "Via without pad",
+        "danger": 0,
+        "warning": 0,
+        "good": 0
+      }
+    ],
+    "delta_vs_previous": {
+      "before": {
+        "state": "findings",
+        "analyzed": 33,
+        "danger": 696,
+        "warning": 794,
+        "checks": 33,
+        "unanalyzed": 0
+      },
+      "after": {
+        "state": "findings",
+        "analyzed": 33,
+        "danger": 695,
+        "warning": 795,
+        "checks": 33,
+        "unanalyzed": 0
+      },
+      "changes": [
+        {
+          "index": 11,
+          "section": "Routing layer analysis",
+          "check": "",
+          "ambiguous": true,
+          "before": {
+            "danger": 86,
+            "warning": 106,
+            "good": 8
+          },
+          "after": {
+            "danger": 85,
+            "warning": 107,
+            "good": 8
+          },
+          "delta": {
+            "danger": -1,
+            "warning": 1,
+            "good": 0
+          }
+        }
+      ],
+      "rows": 33
+    }
+  }
+]

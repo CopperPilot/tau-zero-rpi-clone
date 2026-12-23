@@ -1,5 +1,5 @@
 # Tau Zero pre-fab checklist: standard 6L re-scope · 19 December 2026
-[24215716 engineering checkpoint](typec-v327/README.md) · 85 opens, zero warnings and zero rule errors saved and refilled. ERC and parity zero. Fabrication hold.
+[ce0853ce engineering checkpoint](rf-v328/README.md) · 79 opens, zero warnings and zero rule errors saved and refilled. ERC and parity zero. Fabrication hold.
 
 
 Replaces the HDI-specific items of [the v253 register](../compact-radio/CHECKLIST.md).
@@ -37,7 +37,7 @@ Legend: [x] done · [~] partial or carried evidence · [ ] open · (H) needs a h
 - [~] R3.03 [427 shared pins and 124 of 198 registered land checks including 98 on the rear](hdmi-v308/README.md).
   - [Independent Samsung and AMPAK audit](parts-v310/README.md) matched another 143 functions. [ST protection audit](usb-v315/parts.json) checks another twelve pins and lands. [Five Nexperia diodes](cc-v317/parts.json) bring land coverage to 133/198. [CC signal and ground paths](cc-v317/contact.json) pass the engineering budget. [U7 adds 12 checked pins and a TI land pattern](power-v320/parts.json). [U3, L2, U4 and U5 add 19 checks](switches-v321/parts.json). [CP26 adds two polarity checks and a corrected land pattern](bulk-v326/README.md). [HRO ports add 32 pins and four locating holes](typec-v327/README.md). Registered land coverage reaches 138/199. Full assembly review open.
 - [ ] R3.04 Every BOM line is an LCSC part with JLC assembly stock for 5 + attrition. [Nominal JLC 69/69, LCSC 67/69](switches-v321/stock.json).
-- [~] R3.05 [ERC and parity clean on 24215716](typec-v327/checks.json). Repeat on the release board.
+- [~] R3.05 [ERC and parity clean on ce0853ce](rf-v328/checks.json). Repeat on the release board.
 
 ## R4 Power (carry 03.x)
 - [~] R4.01 [23 power contacts, 18 routes and three switch placement screens pass](switches-v321/power_after.json). Check loaded behavior and effective capacitance.
@@ -52,23 +52,23 @@ Legend: [x] done · [~] partial or carried evidence · [ ] open · (H) needs a h
 
 ## R6 Layout and signal integrity
 - [ ] R6.01 Placement matches the Pi Zero / Orange Pi Zero connector positions. [I²C2 reaches DP40.27/28](gpio-v322/header.json).
-- [ ] R6.02 [Saved and refilled](typec-v327/checks.json) 85 opens, zero warnings and zero rule errors. Require zero of each.
+- [ ] R6.02 [Saved and refilled](rf-v328/checks.json) 79 opens, zero warnings and zero rule errors. Require zero of each.
 - [ ] R6.03 DDR: ≤ 2 vias per net, byte-lane and CK/DQS matching, spacing per H616 guide
-- [~] R6.04 [USB0 and USB1 pass both orientations](typec-v327/compare_after.json). USB2 fails skew and branch limits. USB3 open.
+- [~] R6.04 [USB0 and USB1 pass both orientations](rf-v328/compare_after.json). USB2 fails skew and branch limits. USB3 open.
 - [~] R6.05 [Eight HDMI connector-to-clamp legs joined](hdmi-v308/hdmi.svg). U1 to clamp routing and full channel checks open.
-- [ ] R6.06 Impedance check of every controlled section against the saved JLC stack
-- [~] R6.07 [Six-layer window clear, UW1.2 to R10.1 still open](antenna-v325/aperture_after.json).
+- [ ] R6.06 Impedance check of every controlled section against the saved JLC stack. [First feed sensitivity study](rf-v328/README.md).
+- [~] R6.07 [Six-layer window clear, UW1.2 to R10.1 routed on front copper](rf-v328/aperture.json). Measure return loss and interference.
 - [ ] R6.08 REA board.prototype and board.critical pass (automatic checks)
 
 ## R7 Thermal and RF (carry 06.x)
 - [ ] R7.01 SoC/PMIC thermal estimate with 6L copper
-- [~] R7.02 [Window clear, 36.791 mV modeled 3.3 V supply drop at 500 mA](antenna-v325/README.md). Antenna matching review (EM simulation optional; (H) if required)
+- [~] R7.02 [Uniform feed sweep](rf-v328/sensitivity.json) spans 44.21–58.79 Ω. Check the launch, matching and sensitivity under load.
 
 ## R8 Factory DFM, assembly and package (carry 07.x/08.x)
-- [~] R8.01 [JLCDFM](typec-v327/factory.json) on 24215716, 702 dangers and 770 warnings across 33 completed rows. [No mask webs below 0.10 mm locally](typec-v327/mask_web_after.json). Two 0.10 mm ANT1 gaps match the viewer flags. [Silk to hole and line width clear](legend-v311/README.md).
-- [~] R8.02 [659 through vias on one span](antenna-v325/local.json). Check filled via eligibility and plating with the supplier.
+- [~] R8.01 [JLCDFM](rf-v328/factory.json) on ce0853ce, 695 dangers and 795 warnings across 33 completed rows. [No mask webs below 0.10 mm locally](rf-v328/mask_web_after.json). Two 0.10 mm ANT1 gaps match the viewer flags. [Silk to hole and line width clear](legend-v311/README.md).
+- [~] R8.02 [657 through vias on one span](rf-v328/local.json). Check filled via eligibility and plating with the supplier.
 - [ ] R8.03 BOM/CPL rotations verified against the JLC preview, including BGAs and bottom-side parts
-- [~] R8.04 [24215716 scratch package](typec-v327/package.json) matched 13 Gerbers and two drills. All 21 plotted dots pass. Repeat on release board.
+- [~] R8.04 [ce0853ce scratch package](rf-v328/package.json) matched 13 Gerbers and two drills. All 21 plotted dots pass. Repeat on release board.
 - [~] R8.05 [Five-board fitted parts estimate $216.84](switches-v321/availability.csv). Board and assembly estimates remain open.
 - [ ] R8.06 (H) JLC quote and engineering confirmation
 - [ ] R8.07 Checklist reviews recorded against the new board fingerprint

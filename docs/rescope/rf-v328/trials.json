@@ -1,0 +1,109 @@
+[
+  {
+    "trial": "rr1",
+    "board_sha256": "0a83169181b4672b83cd83a46e8e701d1377a5e5a95c0f4990557127e64d0485",
+    "opens": 83,
+    "violations": {
+      "shorting_items": 3,
+      "clearance": 3,
+      "hole_clearance": 2
+    }
+  },
+  {
+    "trial": "rr2",
+    "board_sha256": "23c4c681ab0501183abb549fd07a97d5603820a7cb8a5348bf7c6c4039d17c73",
+    "opens": 84,
+    "violations": {
+      "clearance": 2,
+      "hole_clearance": 4,
+      "track_dangling": 1,
+      "via_dangling": 1
+    }
+  },
+  {
+    "trial": "rr4",
+    "board_sha256": "1535393f8f62134b001ccf61fa16fd5633a82e475ea06c466c68ad5fb3b80007",
+    "opens": 83,
+    "violations": {}
+  },
+  {
+    "trial": "rr12",
+    "board_sha256": "09f1bfcc68b82a2a4dd7a7b36e8c0246b0ede21a22ee10512227637afdacc46d",
+    "opens": 83,
+    "violations": {}
+  },
+  {
+    "trial": "rl3",
+    "board_sha256": "b6206fc877945702b7e97ce5d4bad0ced32bc65ba0eafa272174a9619138558c",
+    "opens": 83,
+    "violations": {}
+  },
+  {
+    "trial": "rl4",
+    "board_sha256": "7dbad35fa0965a674b63897d30b44235daee30a169cbeffaabef4c5553f364d0",
+    "opens": 83,
+    "violations": {
+      "clearance": 2,
+      "hole_clearance": 7
+    }
+  },
+  {
+    "trial": "rl5",
+    "board_sha256": "d9d0c59da232d1b4b1920d28d545fba76b0a7cf6c7aaea00be52598e825c18b0",
+    "opens": 83,
+    "violations": {
+      "clearance": 4,
+      "hole_clearance": 1,
+      "shorting_items": 1
+    }
+  },
+  {
+    "trial": "rl6",
+    "board_sha256": "493be8405e0122529c8d3ebddd6e53e0488bd0059959cce5fd7f08ed443b872b",
+    "opens": 83,
+    "violations": {
+      "clearance": 5,
+      "hole_clearance": 6
+    }
+  },
+  {
+    "trial": "rl7",
+    "board_sha256": "dacc66f70dfcc230d0f074718f2833227b9b89fbfc43a4b2d999009c050354d3",
+    "opens": 83,
+    "violations": {
+      "clearance": 1
+    }
+  },
+  {
+    "trial": "rl8",
+    "board_sha256": "d8f92a07a25800241133ac604f269def7e225c7570e683a6d82d2464e19176c5",
+    "opens": 83,
+    "violations": {}
+  },
+  {
+    "trial": "cb1",
+    "board_sha256": "7e13f9c36087ed82a6988b6bf3c9aeb419626a4ace83551f40188f2d6580b4e7",
+    "opens": 79,
+    "violations": {
+      "hole_clearance": 3
+    }
+  },
+  {
+    "trial": "cb2",
+    "board_sha256": "42aa5dafa3a2168118c4069984bd1cd85d24d9962408fd4e7b6db28108a38b68",
+    "opens": 79,
+    "violations": {}
+  },
+  {
+    "trial": "cb3",
+    "board_sha256": "e82be4affbc87f47c9da9186c51b787d38acc8bbc6f747db8ac366c6c3eaa1e1",
+    "opens": 79,
+    "violations": {}
+  },
+  {
+    "trial": "cb4",
+    "board_sha256": "ad1e57178063ee572d4037a05781e80dab74c34b2119cbb76d147c65a9c36673",
+    "opens": 79,
+    "violations": {}
+  }
+]
