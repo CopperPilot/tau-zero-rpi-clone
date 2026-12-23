@@ -11,7 +11,7 @@ def test_fitted_pin_and_land_tables():
     assert result.status == "PASS", result.findings
     diodes = {"ED2", "ED3", "ED4", "ED13", "ED14"}
     assert {k: row["matched"] for k, row in result.metrics["pin_tables"].items()} == {
-        "U3": 5, "L2": 2, "U4": 6, "U5": 6, "U7": 12, "UD1": 96, "UW1": 47, "ED11": 6, "ED12": 6, **dict.fromkeys(diodes, 2)}
+        "CP26": 2, "U3": 5, "L2": 2, "U4": 6, "U5": 6, "U7": 12, "UD1": 96, "UW1": 47, "ED11": 6, "ED12": 6, **dict.fromkeys(diodes, 2)}
     assert diodes <= set(result.metrics["spacing_screen"]["evaluated_refs"])
     assert {"U7", "UW1", "ED11", "ED12"} <= set(result.metrics["spacing_screen"]["evaluated_refs"])
     data = json.loads((parts.ROOT / "rea/parts-6l.json").read_text())
@@ -101,3 +101,27 @@ def test_bottom_switches_and_silergy_map():
     assert rows["L2"]["pins"]["2"]["net"] == "+3V3"
     subprocess.run([sys.executable, str(parts.ROOT / "tools/check_pinmaps.py"), "--shared-six-layer"],
                    check=True, stdout=subprocess.DEVNULL)
+
+
+def test_kemet_bulk_positive_stripe_and_density_b():
+    """KEMET T490, case B, p8 Table 2. Board pin 1 is the striped terminal."""
+    from rea_hardware import sexpr as sx
+
+    data = json.loads((parts.ROOT / "rea/parts-6l.json").read_text())
+    cp = data["pin_tables"]["CP26"]
+    assert cp["mpn"] == "T490B157M010ATE500" and cp["lcsc"] == "C696794"
+    assert cp["pins"] == {"1": dict(name="+", kind="passive", net="+5V"),
+                          "2": dict(name="-", kind="passive", net="GND")}
+    drawing = data["land_patterns"]["KEMET T490 B 3528-21 density B"]
+    assert drawing["sha256"] == cp["sha256"] and drawing["parts"] == {"CP26": "C696794"}
+    assert drawing["lands"] == {str(k): dict(shape="rect", at=[x, 0], size=[1.8, 2.23])
+                                for k, x in [(1, -1.46), (2, 1.46)]}
+    root = sx.load(parts.ROOT / "hardware" / (parts.STEM + ".kicad_pcb"))
+    fp, = [f for f in sx.children(root, "footprint") if sx.value(f).endswith("KEMET_T490_B_3528_21_DensityB")]
+    ends = {tuple(sx.num(sx.child(line, k), i) for i in (1, 2))
+            for line in sx.children(fp, "fp_line") if sx.value(sx.child(line, "layer")) == "F.CrtYd"
+            for k in ("start", "end")}
+    assert ends == {(x, y) for x in (-2.61, 2.61) for y in (-1.75, 1.75)}
+    legend = json.loads((parts.ROOT / "rea" / (parts.STEM + ".legend.json")).read_text())
+    assert [m["layer"] for m in legend["marks"] if m["ref"].startswith("CP26.")] == ["F"]
+    assert any(m["ref"] == "CP26.1" for m in legend["marks"])

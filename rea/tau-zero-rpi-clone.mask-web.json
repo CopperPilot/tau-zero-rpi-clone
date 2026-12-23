@@ -1,0 +1,5 @@
+{
+  "basis": "JLCPCB 1 oz green LDI, minimum mask bridge. https://jlcpcb.com/capabilities/pcb-capabilities",
+  "minimum_mm": 0.1,
+  "review_margin_mm": 0.05
+}
