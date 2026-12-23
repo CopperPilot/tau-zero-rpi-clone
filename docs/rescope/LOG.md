@@ -460,3 +460,7 @@ f09cfa74 reaches all 11 pads from U2.15. 141 opens, 85 warnings, zero ERC findin
   spacing coverage, `move-part --flip` and placer fixes. Silk-to-pad is fixed at export (JLCDFM 900/881 → 798/829).
 - Candidate placement 58441be7: 35 parts moved (29 to the bottom), 4 left. 0 DRC errors, 179 opens (main board
   983d1f36 has 131). Evidence: [edge-v299](edge-v299/README.md).
+
+### 23 Dec 2026 · [Orientation dots and factory legend clearance](legend-v311/README.md)
+
+6f723ce2 clears all listed silk to hole and silk line width findings. Only the two ink layers changed. JLCDFM still reports 730 dangers and 834 warnings. The board has 105 opens and 59 dangling via warnings. Fabrication hold.
