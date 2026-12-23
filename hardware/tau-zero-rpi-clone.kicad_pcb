@@ -9161,7 +9161,7 @@
 		(pad "8" smd rect
 			(at 0 0 270)
 			(size 0.4 1.55)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu")
 			(net "GND")
 			(uuid "2198a459-aebb-4079-a008-9895ac837834")
 		)
@@ -29836,7 +29836,7 @@
 		(pad "8" smd rect
 			(at 0 0 90)
 			(size 0.4 1.55)
-			(layers "B.Cu" "B.Mask" "B.Paste")
+			(layers "B.Cu")
 			(net "GND")
 			(uuid "6d308041-7dd5-4ffe-bc3b-8ca9ee8d7895")
 		)
@@ -33673,7 +33673,7 @@
 		(pad "8" smd rect
 			(at 0 0)
 			(size 0.4 1.55)
-			(layers "B.Cu" "B.Mask" "B.Paste")
+			(layers "B.Cu")
 			(net "GND")
 			(uuid "b4a98fbd-e514-43c8-ad89-26dd5c965794")
 		)
@@ -37537,7 +37537,7 @@
 		(pad "8" smd rect
 			(at 0 0 270)
 			(size 0.4 1.55)
-			(layers "B.Cu" "B.Mask" "B.Paste")
+			(layers "B.Cu")
 			(net "GND")
 			(uuid "2b012a54-7170-4037-842d-b6f0d60ef6dd")
 		)
@@ -41319,7 +41319,7 @@
 		(pad "8" smd rect
 			(at 0 0 180)
 			(size 0.4 1.55)
-			(layers "B.Cu" "B.Mask" "B.Paste")
+			(layers "B.Cu")
 			(net "GND")
 			(uuid "15c70600-464a-4612-b0e6-04cd56d7e86f")
 		)
@@ -42416,7 +42416,7 @@
 		(pad "8" smd rect
 			(at 0 0 180)
 			(size 0.4 1.55)
-			(layers "B.Cu" "B.Mask" "B.Paste")
+			(layers "B.Cu")
 			(net "GND")
 			(uuid "40522104-c230-43e8-b525-187522ed081c")
 		)

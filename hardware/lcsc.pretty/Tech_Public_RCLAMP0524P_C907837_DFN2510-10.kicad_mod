@@ -240,7 +240,7 @@
 	(pad "8" smd rect
 		(at 0 0 180)
 		(size 0.4 1.55)
-		(layers "F.Cu" "F.Mask" "F.Paste")
+		(layers "F.Cu")
 		(uuid "2f680b89-a1db-41ef-a56e-804090f4070f")
 	)
 	(pad "9" smd rect
