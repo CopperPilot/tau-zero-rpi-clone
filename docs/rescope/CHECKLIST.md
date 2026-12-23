@@ -37,22 +37,22 @@ Legend: [x] done · [~] partial or carried evidence · [ ] open · (H) needs a h
 - [~] R3.03 [427 shared pins and 124 of 198 registered land checks including 98 on the rear](hdmi-v308/README.md).
   - [Independent Samsung and AMPAK audit](parts-v310/README.md) matched another 143 functions. Geometry now covers 126/198. Full assembly review open.
 - [ ] R3.04 Every BOM line is an LCSC part with JLC assembly stock for 5 + attrition. [Nominal JLC 70/70, LCSC 68/70](parts-v310/stock.json).
-- [~] R3.05 [ERC and parity clean on 7db88c03](parts-v310/checks.json). Repeat on the release board.
+- [~] R3.05 [ERC and parity clean on 125ba5bc](enable-v312/checks.json). Repeat on the release board.
 
 ## R4 Power (carry 03.x)
 - [~] R4.01 Supply tree and protection (TPS22950 switches, U6, PMIC) re-checked on the new board
 - [~] R4.02 Rail renamed `+1V35_VCC_DRAM`. AXP313A DCDC3 is register-set: SPL must set 1.36 V (`CONFIG_AXP_DCDC3_VOLT=1360`) before DRAM init, as on AXP313A + DDR3 boards (MangoPi MQ-Quad, YuzukiChameleon). Confirm the power-on default from the AXP313A datasheet
-- [ ] R4.03 [19 of 19 +5V pads reachable and 37 decoupling findings](feeds-v288/README.md). Verify decoupling within one via of each U1/UD1 rail ball and DC drop per rail. [1.8 V reaches 11 of 11, SYS loss increased at 1 A](rail-v294/README.md).
+- [ ] R4.03 [VCC_PG now supplied, 34 decoupling findings](enable-v312/README.md). Earlier [19 of 19 +5V pads reachable and 37 decoupling findings](feeds-v288/README.md). Verify decoupling within one via of each U1/UD1 rail ball and DC drop per rail. [1.8 V reaches 11 of 11, SYS loss increased at 1 A](rail-v294/README.md).
 - [ ] R4.04 Startup and fault simulation
 
 ## R5 Boot and sequencing (carry 04.x)
 - [~] R5.01 PMIC sequence, reset, 24 MHz and 32 kHz clocks
 - [ ] R5.02 DRAM init for the chosen type in mainline u-boot (DDR3 or LPDDR4 driver, operating point)
-- [ ] R5.03 Wi-Fi LPO before enable, FEL and recovery. [Clock budget exceeds ±30 ppm and WL_REG_ON remains open](parts-v310/README.md).
+- [ ] R5.03 Wi-Fi LPO before enable, FEL and recovery. [Clock budget exceeds ±30 ppm](parts-v310/README.md). [23 control connections including WL_REG_ON pass](enable-v312/cap2-radio.json). Sequence timing open.
 
 ## R6 Layout and signal integrity
 - [ ] R6.01 Placement matches the Pi Zero / Orange Pi Zero connector positions
-- [ ] R6.02 [Saved and refilled](parts-v310/checks.json) 105 opens, 59 warnings and zero rule errors. Require zero of each.
+- [ ] R6.02 [Saved and refilled](enable-v312/checks.json) 98 opens, zero warnings and zero rule errors. Require zero of each.
 - [ ] R6.03 DDR: ≤ 2 vias per net, byte-lane and CK/DQS matching, spacing per H616 guide
 - [ ] R6.04 USB0–3 skew and protection branches; Type-C both orientations
 - [~] R6.05 [Eight HDMI connector-to-clamp legs joined](hdmi-v308/hdmi.svg). U1 to clamp routing and full channel checks open.
@@ -65,10 +65,10 @@ Legend: [x] done · [~] partial or carried evidence · [ ] open · (H) needs a h
 - [ ] R7.02 Antenna clearance and matching review (EM simulation optional; (H) if required)
 
 ## R8 Factory DFM, assembly and package (carry 07.x/08.x)
-- [~] R8.01 [34 factory checks](legend-v311/comparison.json) on 6f723ce2, 730 dangers and 834 warnings. [Silk to hole and line width clear](legend-v311/README.md).
-- [~] R8.02 [719 through vias on one span](hdmi-v308/evidence.json). Check filled via eligibility and plating with the supplier.
+- [~] R8.01 [33 reported rows](enable-v312/factory.json) on 125ba5bc, 728 dangers and 775 warnings. [Silk to hole and line width clear](legend-v311/README.md).
+- [~] R8.02 [665 through vias on one span](enable-v312/local.json). Check filled via eligibility and plating with the supplier.
 - [ ] R8.03 BOM/CPL rotations verified against the JLC preview, including BGAs and bottom-side parts
-- [~] R8.04 [6f723ce2 scratch package](legend-v311/package.json) matched 13 Gerbers and two drills. Repeat on release board.
+- [~] R8.04 [125ba5bc scratch package](enable-v312/package.json) matched 13 Gerbers and two drills. Repeat on release board.
 - [~] R8.05 [Five-board fitted parts estimate $215.58](parts-v310/availability.csv). Board and assembly estimates remain open.
 - [ ] R8.06 (H) JLC quote and engineering confirmation
 - [ ] R8.07 Checklist reviews recorded against the new board fingerprint
