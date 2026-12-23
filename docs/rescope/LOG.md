@@ -528,3 +528,11 @@ f63c51ef corrects all three Murata footprints, closes PWRON and improves the CPU
 ### 23 Dec 2026 · [Socket exclusions and LED polarity](socket-v336/README.md)
 
 140c0dc9 clears five foreign copper sites in Hirose's no-pattern regions. The two permitted mounting-tab borders match the drawing. The change keeps 64 opens and zero other KiCad issues. The portal shifts two through-hole spacing alerts from danger to warning. Next check close via lands and the long microSD ESD branches. Hold fabrication.
+
+### 23 Dec 2026 · [Through-via land and power comparison](vias-v337/README.md)
+
+39b877fd clears all 31 partial bore contacts and removes eight vias.
+39 fewer pad-spacing dangers account for most of the change from 691
+dangers and 782 warnings to 651 and 778 on the live viewer. The extra
+fully contained bores still require fill and cap. 64 opens remain.
+Check the RCLAMP drawing and move the SD protection to the socket.
