@@ -1,0 +1,82 @@
+{
+ "check": "Routing layer analysis > Pad spacing",
+ "thresholds": "0.1mm 0.15mm",
+ "layers": [
+  {
+   "layer": "Inner layers",
+   "file": "tau-zero-rpi-clone-In4_Cu.g4",
+   "dangers": 0,
+   "warnings": 29,
+   "items": 0,
+   "located": 0,
+   "at_escape": []
+  },
+  {
+   "layer": "Inner layers",
+   "file": "tau-zero-rpi-clone-In1_Cu.g1",
+   "dangers": 0,
+   "warnings": 26,
+   "items": 0,
+   "located": 0,
+   "at_escape": []
+  },
+  {
+   "layer": "Bottom copper",
+   "file": "tau-zero-rpi-clone-B_Cu.gbl",
+   "dangers": 0,
+   "warnings": 50,
+   "items": 0,
+   "located": 0,
+   "at_escape": []
+  },
+  {
+   "layer": "Inner layers",
+   "file": "tau-zero-rpi-clone-In2_Cu.g2",
+   "dangers": 0,
+   "warnings": 34,
+   "items": 0,
+   "located": 0,
+   "at_escape": []
+  },
+  {
+   "layer": "Top copper",
+   "file": "tau-zero-rpi-clone-F_Cu.gtl",
+   "dangers": 3,
+   "warnings": 47,
+   "items": 3,
+   "located": 3,
+   "at_escape": [
+    {
+     "x": 139.32,
+     "y": 111.73,
+     "value": "0.03mm",
+     "shape1": "rect11.811x13.7795",
+     "shape2": "r17.7165"
+    },
+    {
+     "x": 146.45,
+     "y": 91.29,
+     "value": "0.1mm",
+     "shape1": "rect9.84252x11.811",
+     "shape2": "rect9.84252x11.811"
+    },
+    {
+     "x": 146.45,
+     "y": 90.69,
+     "value": "0.1mm",
+     "shape1": "rect9.84252x11.811",
+     "shape2": "rect9.84252x11.811"
+    }
+   ]
+  },
+  {
+   "layer": "Inner layers",
+   "file": "tau-zero-rpi-clone-In3_Cu.g3",
+   "dangers": 0,
+   "warnings": 26,
+   "items": 0,
+   "located": 0,
+   "at_escape": []
+  }
+ ]
+}
