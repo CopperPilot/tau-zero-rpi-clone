@@ -500,3 +500,7 @@ ba6206fe takes 87 → 85 opens and retains zero saved/refilled rule and parity v
 ### 23 Dec 2026 · [Bulk capacitor and HDMI shell](bulk-v326/README.md)
 
 36cf0076 replaces a generic symbol and wide land gap with the KEMET polarized case B pattern. Moving HDMI power around the negative land clears a 0.0575 mm mask gap. REA still flags both USB connectors. The viewer reports 711 dangers and 774 warnings. 85 opens, fabrication hold.
+
+### 23 Dec 2026 · [USB-C lands and shield slots](typec-v327/README.md)
+
+24215716 improves the two mask webs to 0.20 mm. Host coupling increases to 54.9% with both plug orientations passing the geometry screen. The two protection branches grow slightly. All 24 nominal contact projections fit. Eight plated slots and four peg holes pass the new drawing checks. JLCDFM drops to 702 dangers and 770 warnings. Mating depth, plated fill and two antenna bridge flags need further review. 85 opens remain. Hold.
