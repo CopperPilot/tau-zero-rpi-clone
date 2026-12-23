@@ -1109,6 +1109,196 @@
           "net": "GND"
         }
       }
+    },
+    "TYPEC1": {
+      "source": "HRO TYPE-C-31-M-12, contact table and recommended PCB layout (component side), sheet 1. https://datasheet.lcsc.com/datasheet/pdf/9e56b777c022540fcce7c7f67825f55e.pdf",
+      "sha256": "6ae33d50ac47820114661138dc4e4659f40fdc5d4f485b46685dfec338da1a9e",
+      "lcsc": "C165948",
+      "mpn": "TYPE-C-31-M-12",
+      "pins": {
+        "1": {
+          "name": "SHIELD",
+          "kind": "passive",
+          "net": "GND"
+        },
+        "2": {
+          "name": "SHIELD",
+          "kind": "passive",
+          "net": "GND"
+        },
+        "3": {
+          "name": "SHIELD",
+          "kind": "passive",
+          "net": "GND"
+        },
+        "4": {
+          "name": "SHIELD",
+          "kind": "passive",
+          "net": "GND"
+        },
+        "A1B12": {
+          "name": "GND",
+          "kind": "passive",
+          "net": "GND"
+        },
+        "A4B9": {
+          "name": "VBUS",
+          "kind": "passive",
+          "net": "/Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS"
+        },
+        "B8": {
+          "name": "SBU2",
+          "kind": "passive",
+          "net": null
+        },
+        "A5": {
+          "name": "CC1",
+          "kind": "passive",
+          "net": "/Dual USB-C Power and Data, Status LEDs/TYPEC1_CC1"
+        },
+        "B7": {
+          "name": "DN2",
+          "kind": "passive",
+          "net": "USB0_DM"
+        },
+        "A6": {
+          "name": "DP1",
+          "kind": "passive",
+          "net": "USB0_DP"
+        },
+        "A7": {
+          "name": "DN1",
+          "kind": "passive",
+          "net": "USB0_DM"
+        },
+        "B6": {
+          "name": "DP2",
+          "kind": "passive",
+          "net": "USB0_DP"
+        },
+        "A8": {
+          "name": "SBU1",
+          "kind": "passive",
+          "net": null
+        },
+        "B5": {
+          "name": "CC2",
+          "kind": "passive",
+          "net": "/Dual USB-C Power and Data, Status LEDs/TYPEC1_CC2"
+        },
+        "B4A9": {
+          "name": "VBUS",
+          "kind": "passive",
+          "net": "/Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS"
+        },
+        "B1A12": {
+          "name": "GND",
+          "kind": "passive",
+          "net": "GND"
+        }
+      },
+      "plated_pins": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "locating_holes": 2
+    },
+    "TYPEC2": {
+      "source": "HRO TYPE-C-31-M-12, contact table and recommended PCB layout (component side), sheet 1. https://datasheet.lcsc.com/datasheet/pdf/9e56b777c022540fcce7c7f67825f55e.pdf",
+      "sha256": "6ae33d50ac47820114661138dc4e4659f40fdc5d4f485b46685dfec338da1a9e",
+      "lcsc": "C165948",
+      "mpn": "TYPE-C-31-M-12",
+      "pins": {
+        "1": {
+          "name": "SHIELD",
+          "kind": "passive",
+          "net": "GND"
+        },
+        "2": {
+          "name": "SHIELD",
+          "kind": "passive",
+          "net": "GND"
+        },
+        "3": {
+          "name": "SHIELD",
+          "kind": "passive",
+          "net": "GND"
+        },
+        "4": {
+          "name": "SHIELD",
+          "kind": "passive",
+          "net": "GND"
+        },
+        "A1B12": {
+          "name": "GND",
+          "kind": "passive",
+          "net": "GND"
+        },
+        "A4B9": {
+          "name": "VBUS",
+          "kind": "passive",
+          "net": "/Dual USB-C Power and Data, Status LEDs/USB1_VBUS"
+        },
+        "B8": {
+          "name": "SBU2",
+          "kind": "passive",
+          "net": null
+        },
+        "A5": {
+          "name": "CC1",
+          "kind": "passive",
+          "net": "/Dual USB-C Power and Data, Status LEDs/TYPEC2_CC1"
+        },
+        "B7": {
+          "name": "DN2",
+          "kind": "passive",
+          "net": "USB1_DM"
+        },
+        "A6": {
+          "name": "DP1",
+          "kind": "passive",
+          "net": "USB1_DP"
+        },
+        "A7": {
+          "name": "DN1",
+          "kind": "passive",
+          "net": "USB1_DM"
+        },
+        "B6": {
+          "name": "DP2",
+          "kind": "passive",
+          "net": "USB1_DP"
+        },
+        "A8": {
+          "name": "SBU1",
+          "kind": "passive",
+          "net": null
+        },
+        "B5": {
+          "name": "CC2",
+          "kind": "passive",
+          "net": "/Dual USB-C Power and Data, Status LEDs/TYPEC2_CC2"
+        },
+        "B4A9": {
+          "name": "VBUS",
+          "kind": "passive",
+          "net": "/Dual USB-C Power and Data, Status LEDs/USB1_VBUS"
+        },
+        "B1A12": {
+          "name": "GND",
+          "kind": "passive",
+          "net": "GND"
+        }
+      },
+      "plated_pins": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "locating_holes": 2
     }
   },
   "land_patterns": {
@@ -3152,6 +3342,224 @@
           "shape": "rect"
         }
       }
+    },
+    "HRO TYPE-C-31-M-12": {
+      "source": "Engineering adaptation for plated slot annulus, peg centers, contact row and existing board edge. See docs/rescope/typec-v327. HRO TYPE-C-31-M-12, contact table and recommended PCB layout (component side), sheet 1. https://datasheet.lcsc.com/datasheet/pdf/9e56b777c022540fcce7c7f67825f55e.pdf",
+      "sha256": "6ae33d50ac47820114661138dc4e4659f40fdc5d4f485b46685dfec338da1a9e",
+      "basis": "engineering choice",
+      "parts": {
+        "TYPEC1": "C165948",
+        "TYPEC2": "C165948"
+      },
+      "lands": {
+        "A1B12": {
+          "at": [
+            -3.2,
+            -2.32
+          ],
+          "size": [
+            0.6,
+            1.14
+          ]
+        },
+        "A4B9": {
+          "at": [
+            -2.4,
+            -2.32
+          ],
+          "size": [
+            0.6,
+            1.14
+          ]
+        },
+        "B8": {
+          "at": [
+            -1.75,
+            -2.32
+          ],
+          "size": [
+            0.3,
+            1.14
+          ]
+        },
+        "A5": {
+          "at": [
+            -1.25,
+            -2.32
+          ],
+          "size": [
+            0.3,
+            1.14
+          ]
+        },
+        "B7": {
+          "at": [
+            -0.75,
+            -2.32
+          ],
+          "size": [
+            0.3,
+            1.14
+          ]
+        },
+        "A6": {
+          "at": [
+            -0.25,
+            -2.32
+          ],
+          "size": [
+            0.3,
+            1.14
+          ]
+        },
+        "A7": {
+          "at": [
+            0.25,
+            -2.32
+          ],
+          "size": [
+            0.3,
+            1.14
+          ]
+        },
+        "B6": {
+          "at": [
+            0.75,
+            -2.32
+          ],
+          "size": [
+            0.3,
+            1.14
+          ]
+        },
+        "A8": {
+          "at": [
+            1.25,
+            -2.32
+          ],
+          "size": [
+            0.3,
+            1.14
+          ]
+        },
+        "B5": {
+          "at": [
+            1.75,
+            -2.32
+          ],
+          "size": [
+            0.3,
+            1.14
+          ]
+        },
+        "B4A9": {
+          "at": [
+            2.4,
+            -2.32
+          ],
+          "size": [
+            0.6,
+            1.14
+          ]
+        },
+        "B1A12": {
+          "at": [
+            3.2,
+            -2.32
+          ],
+          "size": [
+            0.6,
+            1.14
+          ]
+        },
+        "1": {
+          "at": [
+            4.33,
+            -1.71
+          ],
+          "size": [
+            1.06,
+            2.1
+          ],
+          "shape": "oval"
+        },
+        "2": {
+          "at": [
+            4.33,
+            2.47
+          ],
+          "size": [
+            1.06,
+            1.8
+          ],
+          "shape": "oval"
+        },
+        "3": {
+          "at": [
+            -4.33,
+            2.47
+          ],
+          "size": [
+            1.06,
+            1.8
+          ],
+          "shape": "oval"
+        },
+        "4": {
+          "at": [
+            -4.33,
+            -1.71
+          ],
+          "size": [
+            1.06,
+            2.1
+          ],
+          "shape": "oval"
+        }
+      },
+      "plated_drills_mm": {
+        "1": [
+          0.65,
+          1.7
+        ],
+        "2": [
+          0.65,
+          1.4
+        ],
+        "3": [
+          0.65,
+          1.4
+        ],
+        "4": [
+          0.65,
+          1.7
+        ]
+      },
+      "locating_holes": [
+        {
+          "at": [
+            -2.9,
+            -1.21
+          ],
+          "size": [
+            0.6,
+            0.6
+          ],
+          "shape": "circle"
+        },
+        {
+          "at": [
+            2.9,
+            -1.21
+          ],
+          "size": [
+            0.6,
+            0.6
+          ],
+          "shape": "circle"
+        }
+      ],
+      "placement_keepout": "MATING"
     }
   },
   "shared_land_patterns": {

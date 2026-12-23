@@ -1,0 +1,365 @@
+{
+  "added": {
+    "/Dual USB-C Power and Data, Status LEDs/TYPEC1_CC2": {
+      "mm": 0.729975,
+      "tracks": 2,
+      "vias": 1,
+      "widths": [
+        0.13
+      ],
+      "layers": [
+        "B.Cu"
+      ]
+    },
+    "/Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS": {
+      "mm": 3.379305,
+      "tracks": 6,
+      "vias": 1,
+      "widths": [
+        0.25
+      ],
+      "layers": [
+        "B.Cu"
+      ]
+    },
+    "/Dual USB-C Power and Data, Status LEDs/TYPEC2_CC2": {
+      "mm": 2.107203,
+      "tracks": 3,
+      "vias": 0,
+      "widths": [
+        0.13
+      ],
+      "layers": [
+        "In2.Cu"
+      ]
+    },
+    "/Dual USB-C Power and Data, Status LEDs/USB1_VBUS": {
+      "mm": 5.880581,
+      "tracks": 8,
+      "vias": 1,
+      "widths": [
+        0.11,
+        0.16,
+        0.22,
+        0.25
+      ],
+      "layers": [
+        "B.Cu",
+        "F.Cu",
+        "In2.Cu"
+      ]
+    },
+    "GND": {
+      "mm": 0,
+      "tracks": 0,
+      "vias": 1,
+      "widths": [],
+      "layers": []
+    },
+    "LINEOUTR": {
+      "mm": 4.105668,
+      "tracks": 7,
+      "vias": 0,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "F.Cu",
+        "In2.Cu"
+      ]
+    },
+    "Net-(U1C-REXT)": {
+      "mm": 1.285125,
+      "tracks": 2,
+      "vias": 0,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "F.Cu"
+      ]
+    },
+    "TV_OUT": {
+      "mm": 19.670723,
+      "tracks": 6,
+      "vias": 0,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "In2.Cu"
+      ]
+    },
+    "USB0_DM": {
+      "mm": 5.892427,
+      "tracks": 14,
+      "vias": 1,
+      "widths": [
+        0.13,
+        0.145
+      ],
+      "layers": [
+        "B.Cu",
+        "F.Cu",
+        "In2.Cu"
+      ]
+    },
+    "USB0_DP": {
+      "mm": 4.674214,
+      "tracks": 11,
+      "vias": 1,
+      "widths": [
+        0.13,
+        0.145
+      ],
+      "layers": [
+        "B.Cu",
+        "F.Cu",
+        "In2.Cu"
+      ]
+    },
+    "USB1_DM": {
+      "mm": 6.651377,
+      "tracks": 12,
+      "vias": 1,
+      "widths": [
+        0.115,
+        0.13,
+        0.145
+      ],
+      "layers": [
+        "B.Cu",
+        "F.Cu",
+        "In2.Cu"
+      ]
+    },
+    "USB1_DP": {
+      "mm": 6.82613,
+      "tracks": 13,
+      "vias": 1,
+      "widths": [
+        0.115,
+        0.13,
+        0.145
+      ],
+      "layers": [
+        "B.Cu",
+        "F.Cu",
+        "In2.Cu"
+      ]
+    }
+  },
+  "removed": {
+    "/Dual USB-C Power and Data, Status LEDs/TYPEC1_CC2": {
+      "mm": 1.304975,
+      "tracks": 4,
+      "vias": 1,
+      "widths": [
+        0.13
+      ],
+      "layers": [
+        "B.Cu",
+        "F.Cu"
+      ]
+    },
+    "/Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS": {
+      "mm": 3.724452,
+      "tracks": 6,
+      "vias": 1,
+      "widths": [
+        0.25
+      ],
+      "layers": [
+        "B.Cu",
+        "F.Cu"
+      ]
+    },
+    "/Dual USB-C Power and Data, Status LEDs/TYPEC2_CC2": {
+      "mm": 2.072056,
+      "tracks": 2,
+      "vias": 0,
+      "widths": [
+        0.13
+      ],
+      "layers": [
+        "In2.Cu"
+      ]
+    },
+    "/Dual USB-C Power and Data, Status LEDs/USB1_VBUS": {
+      "mm": 6.298388,
+      "tracks": 9,
+      "vias": 1,
+      "widths": [
+        0.09,
+        0.16,
+        0.2,
+        0.22,
+        0.25
+      ],
+      "layers": [
+        "B.Cu",
+        "F.Cu",
+        "In2.Cu"
+      ]
+    },
+    "GND": {
+      "mm": 0,
+      "tracks": 0,
+      "vias": 1,
+      "widths": [],
+      "layers": []
+    },
+    "LINEOUTR": {
+      "mm": 4.172178,
+      "tracks": 7,
+      "vias": 0,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "F.Cu",
+        "In2.Cu"
+      ]
+    },
+    "Net-(U1C-REXT)": {
+      "mm": 1.344239,
+      "tracks": 2,
+      "vias": 0,
+      "widths": [
+        0.09,
+        0.1
+      ],
+      "layers": [
+        "F.Cu"
+      ]
+    },
+    "TV_OUT": {
+      "mm": 19.579007,
+      "tracks": 5,
+      "vias": 0,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "In2.Cu"
+      ]
+    },
+    "USB0_DM": {
+      "mm": 5.618163,
+      "tracks": 13,
+      "vias": 1,
+      "widths": [
+        0.13,
+        0.145
+      ],
+      "layers": [
+        "B.Cu",
+        "F.Cu",
+        "In2.Cu"
+      ]
+    },
+    "USB0_DP": {
+      "mm": 4.648478,
+      "tracks": 10,
+      "vias": 1,
+      "widths": [
+        0.13,
+        0.145
+      ],
+      "layers": [
+        "B.Cu",
+        "F.Cu"
+      ]
+    },
+    "USB1_DM": {
+      "mm": 6.108179,
+      "tracks": 12,
+      "vias": 1,
+      "widths": [
+        0.115,
+        0.13,
+        0.145
+      ],
+      "layers": [
+        "B.Cu",
+        "F.Cu",
+        "In2.Cu"
+      ]
+    },
+    "USB1_DP": {
+      "mm": 6.580387,
+      "tracks": 12,
+      "vias": 1,
+      "widths": [
+        0.115,
+        0.13,
+        0.145
+      ],
+      "layers": [
+        "B.Cu",
+        "F.Cu",
+        "In2.Cu"
+      ]
+    }
+  },
+  "placements": {
+    "ED14": [
+      {
+        "Designator": "ED14",
+        "Mid X": "140.0900mm",
+        "Mid Y": "-94.5150mm",
+        "Layer": "Bottom",
+        "Rotation": "0.0"
+      },
+      {
+        "Designator": "ED14",
+        "Mid X": "140.0900mm",
+        "Mid Y": "-94.4450mm",
+        "Layer": "Bottom",
+        "Rotation": "0.0"
+      }
+    ],
+    "RS8": [
+      {
+        "Designator": "RS8",
+        "Mid X": "144.4550mm",
+        "Mid Y": "-96.7150mm",
+        "Layer": "Top",
+        "Rotation": "0.0"
+      },
+      {
+        "Designator": "RS8",
+        "Mid X": "144.4550mm",
+        "Mid Y": "-96.8650mm",
+        "Layer": "Top",
+        "Rotation": "0.0"
+      }
+    ]
+  },
+  "bom_delta": [
+    {
+      "Comment": "TYPE-C-31-M-12",
+      "Designator": "TYPEC1,TYPEC2",
+      "Footprint": "USB-C_SMD-TYPE-C-31-M-12_1",
+      "LCSC Part #": "C165948"
+    },
+    {
+      "Comment": "TYPE-C-31-M-12",
+      "Designator": "TYPEC1,TYPEC2",
+      "Footprint": "HRO_TYPE-C-31-M-12",
+      "LCSC Part #": "C165948"
+    }
+  ],
+  "hashes": {
+    "before": {
+      "tau-zero-rpi-clone-bom.csv": "57cfa9b2bc027ddce038f27a68cd211bfde6fc1f1b9be9428905ebfc95642c62",
+      "tau-zero-rpi-clone-cpl.csv": "7080c7932a19cdfe85ff4659bb54d7b57e8f6084aaa3fdeeae9ecc0ea172894a",
+      "tau-zero-rpi-clone-gerbers.zip": "593414550e2b7089f3e3c31c42e5fe622841b6c4222e091406607d7e4b726561"
+    },
+    "after": {
+      "tau-zero-rpi-clone-bom.csv": "e64104898c2432f9fa068b5a23a2c92a1a8e1a05b14468ca620f0139155ddde9",
+      "tau-zero-rpi-clone-cpl.csv": "458cde0e527f7b78f6feda1ccb5a6d615b20f45a533352ac49bcb26339ce54a5",
+      "tau-zero-rpi-clone-gerbers.zip": "fcbd4d18ea6d7ba5244b1de6c427a5efff327b2ad0485417236eecc9a0bc82ed"
+    }
+  }
+}

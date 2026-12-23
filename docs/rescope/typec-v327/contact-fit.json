@@ -1,0 +1,1374 @@
+{
+  "step_sha256": "149e18e3a030c08af50d9be03937e0801fc269db7e386ae9cb8c356851da5533",
+  "board_sha256": "8945f1491362df323cb66141956fac957ecf818eafd44d65fab3ee5eaa77c689",
+  "board_edge": 90,
+  "model_front": 88.640074,
+  "before": {
+    "TYPEC1.A1B12": {
+      "plotted_mask_bbox": [
+        130.250077,
+        95.44991200000001,
+        130.95005,
+        96.850088
+      ],
+      "step_contact": [
+        130.425,
+        95.690074,
+        130.825,
+        96.540074
+      ],
+      "covered": true,
+      "lead_to_opening_edge_mm": 0.12505,
+      "via": {
+        "xy": [
+          130.6,
+          96.15
+        ],
+        "diameter": 0.45,
+        "drill": 0.25,
+        "drill_margin_mm": 0.224923,
+        "via_copper_margin_mm": 0.124923
+      }
+    },
+    "TYPEC1.A4B9": {
+      "plotted_mask_bbox": [
+        129.449924,
+        95.449938,
+        130.149898,
+        96.849935
+      ],
+      "step_contact": [
+        129.65,
+        95.690074,
+        130.05,
+        96.540074
+      ],
+      "covered": true,
+      "lead_to_opening_edge_mm": 0.099898,
+      "via": {
+        "xy": [
+          129.84,
+          95.525
+        ],
+        "diameter": 0.45,
+        "drill": 0.25,
+        "drill_margin_mm": -0.049938,
+        "via_copper_margin_mm": -0.149938
+      }
+    },
+    "TYPEC1.A5": {
+      "plotted_mask_bbox": [
+        128.5,
+        95.5,
+        128.8,
+        96.80000000000001
+      ],
+      "step_contact": [
+        128.55,
+        95.690074,
+        128.75,
+        96.540074
+      ],
+      "covered": true,
+      "lead_to_opening_edge_mm": 0.05
+    },
+    "TYPEC1.A6": {
+      "plotted_mask_bbox": [
+        127.5,
+        95.5,
+        127.80000000000001,
+        96.80000000000001
+      ],
+      "step_contact": [
+        127.55,
+        95.690074,
+        127.75,
+        96.540074
+      ],
+      "covered": true,
+      "lead_to_opening_edge_mm": 0.05
+    },
+    "TYPEC1.A7": {
+      "plotted_mask_bbox": [
+        127.0,
+        95.5,
+        127.30000000000001,
+        96.80000000000001
+      ],
+      "step_contact": [
+        127.05,
+        95.690074,
+        127.25,
+        96.540074
+      ],
+      "covered": true,
+      "lead_to_opening_edge_mm": 0.05
+    },
+    "TYPEC1.A8": {
+      "plotted_mask_bbox": [
+        126.0,
+        95.5,
+        126.30000000000001,
+        96.80000000000001
+      ],
+      "step_contact": [
+        126.05,
+        95.690074,
+        126.25,
+        96.540074
+      ],
+      "covered": true,
+      "lead_to_opening_edge_mm": 0.05
+    },
+    "TYPEC1.B1A12": {
+      "plotted_mask_bbox": [
+        123.850128,
+        95.45011600000001,
+        124.550152,
+        96.850088
+      ],
+      "step_contact": [
+        123.975,
+        95.690074,
+        124.375,
+        96.540074
+      ],
+      "covered": true,
+      "lead_to_opening_edge_mm": 0.124872,
+      "via": {
+        "xy": [
+          124.2,
+          96.15
+        ],
+        "diameter": 0.45,
+        "drill": 0.25,
+        "drill_margin_mm": 0.224872,
+        "via_copper_margin_mm": 0.124872
+      }
+    },
+    "TYPEC1.B4A9": {
+      "plotted_mask_bbox": [
+        124.650128,
+        95.45011600000001,
+        125.350152,
+        96.850088
+      ],
+      "step_contact": [
+        124.75,
+        95.690074,
+        125.15,
+        96.540074
+      ],
+      "covered": true,
+      "lead_to_opening_edge_mm": 0.099872
+    },
+    "TYPEC1.B5": {
+      "plotted_mask_bbox": [
+        125.5,
+        95.5,
+        125.80000000000001,
+        96.80000000000001
+      ],
+      "step_contact": [
+        125.55,
+        95.690074,
+        125.75,
+        96.540074
+      ],
+      "covered": true,
+      "lead_to_opening_edge_mm": 0.05,
+      "via": {
+        "xy": [
+          125.63,
+          95.63
+        ],
+        "diameter": 0.3,
+        "drill": 0.15,
+        "drill_margin_mm": 0.055,
+        "via_copper_margin_mm": -0.02
+      }
+    },
+    "TYPEC1.B6": {
+      "plotted_mask_bbox": [
+        126.5,
+        95.5,
+        126.80000000000001,
+        96.80000000000001
+      ],
+      "step_contact": [
+        126.55,
+        95.690074,
+        126.75,
+        96.540074
+      ],
+      "covered": true,
+      "lead_to_opening_edge_mm": 0.05
+    },
+    "TYPEC1.B7": {
+      "plotted_mask_bbox": [
+        128.0,
+        95.5,
+        128.3,
+        96.80000000000001
+      ],
+      "step_contact": [
+        128.05,
+        95.690074,
+        128.25,
+        96.540074
+      ],
+      "covered": true,
+      "lead_to_opening_edge_mm": 0.05
+    },
+    "TYPEC1.B8": {
+      "plotted_mask_bbox": [
+        129.0,
+        95.5,
+        129.3,
+        96.80000000000001
+      ],
+      "step_contact": [
+        129.05,
+        95.690074,
+        129.25,
+        96.540074
+      ],
+      "covered": true,
+      "lead_to_opening_edge_mm": 0.05
+    },
+    "TYPEC2.A1B12": {
+      "plotted_mask_bbox": [
+        142.440077,
+        95.44991200000001,
+        143.14005,
+        96.850088
+      ],
+      "step_contact": [
+        142.615,
+        95.690074,
+        143.015,
+        96.540074
+      ],
+      "covered": true,
+      "lead_to_opening_edge_mm": 0.12505,
+      "via": {
+        "xy": [
+          142.79,
+          96.15
+        ],
+        "diameter": 0.45,
+        "drill": 0.25,
+        "drill_margin_mm": 0.224923,
+        "via_copper_margin_mm": 0.124923
+      }
+    },
+    "TYPEC2.A4B9": {
+      "plotted_mask_bbox": [
+        141.639924,
+        95.449938,
+        142.339898,
+        96.849935
+      ],
+      "step_contact": [
+        141.84,
+        95.690074,
+        142.24,
+        96.540074
+      ],
+      "covered": true,
+      "lead_to_opening_edge_mm": 0.099898,
+      "via": {
+        "xy": [
+          142.16,
+          96.625
+        ],
+        "diameter": 0.3,
+        "drill": 0.15,
+        "drill_margin_mm": 0.104898,
+        "via_copper_margin_mm": 0.029898
+      }
+    },
+    "TYPEC2.A5": {
+      "plotted_mask_bbox": [
+        140.69,
+        95.5,
+        140.99,
+        96.80000000000001
+      ],
+      "step_contact": [
+        140.74,
+        95.690074,
+        140.94,
+        96.540074
+      ],
+      "covered": true,
+      "lead_to_opening_edge_mm": 0.05
+    },
+    "TYPEC2.A6": {
+      "plotted_mask_bbox": [
+        139.69,
+        95.5,
+        139.99,
+        96.80000000000001
+      ],
+      "step_contact": [
+        139.74,
+        95.690074,
+        139.94,
+        96.540074
+      ],
+      "covered": true,
+      "lead_to_opening_edge_mm": 0.05
+    },
+    "TYPEC2.A7": {
+      "plotted_mask_bbox": [
+        139.19,
+        95.5,
+        139.49,
+        96.80000000000001
+      ],
+      "step_contact": [
+        139.24,
+        95.690074,
+        139.44,
+        96.540074
+      ],
+      "covered": true,
+      "lead_to_opening_edge_mm": 0.05
+    },
+    "TYPEC2.A8": {
+      "plotted_mask_bbox": [
+        138.19,
+        95.5,
+        138.49,
+        96.80000000000001
+      ],
+      "step_contact": [
+        138.24,
+        95.690074,
+        138.44,
+        96.540074
+      ],
+      "covered": true,
+      "lead_to_opening_edge_mm": 0.05
+    },
+    "TYPEC2.B1A12": {
+      "plotted_mask_bbox": [
+        136.04012799999998,
+        95.45011600000001,
+        136.740152,
+        96.850088
+      ],
+      "step_contact": [
+        136.165,
+        95.690074,
+        136.565,
+        96.540074
+      ],
+      "covered": true,
+      "lead_to_opening_edge_mm": 0.124872,
+      "via": {
+        "xy": [
+          136.39,
+          96.15
+        ],
+        "diameter": 0.45,
+        "drill": 0.25,
+        "drill_margin_mm": 0.224872,
+        "via_copper_margin_mm": 0.124872
+      }
+    },
+    "TYPEC2.B4A9": {
+      "plotted_mask_bbox": [
+        136.840128,
+        95.45011600000001,
+        137.540152,
+        96.850088
+      ],
+      "step_contact": [
+        136.94,
+        95.690074,
+        137.34,
+        96.540074
+      ],
+      "covered": true,
+      "lead_to_opening_edge_mm": 0.099872
+    },
+    "TYPEC2.B5": {
+      "plotted_mask_bbox": [
+        137.69,
+        95.5,
+        137.99,
+        96.80000000000001
+      ],
+      "step_contact": [
+        137.74,
+        95.690074,
+        137.94,
+        96.540074
+      ],
+      "covered": true,
+      "lead_to_opening_edge_mm": 0.05
+    },
+    "TYPEC2.B6": {
+      "plotted_mask_bbox": [
+        138.69,
+        95.5,
+        138.99,
+        96.80000000000001
+      ],
+      "step_contact": [
+        138.74,
+        95.690074,
+        138.94,
+        96.540074
+      ],
+      "covered": true,
+      "lead_to_opening_edge_mm": 0.05
+    },
+    "TYPEC2.B7": {
+      "plotted_mask_bbox": [
+        140.19,
+        95.5,
+        140.49,
+        96.80000000000001
+      ],
+      "step_contact": [
+        140.24,
+        95.690074,
+        140.44,
+        96.540074
+      ],
+      "covered": true,
+      "lead_to_opening_edge_mm": 0.05
+    },
+    "TYPEC2.B8": {
+      "plotted_mask_bbox": [
+        141.19,
+        95.5,
+        141.49,
+        96.80000000000001
+      ],
+      "step_contact": [
+        141.24,
+        95.690074,
+        141.44,
+        96.540074
+      ],
+      "covered": true,
+      "lead_to_opening_edge_mm": 0.05
+    }
+  },
+  "intermediate": {
+    "TYPEC1.A1B12": {
+      "plotted_mask_bbox": [
+        130.29999999999998,
+        95.43,
+        130.9,
+        96.57
+      ],
+      "step_contact": [
+        130.425,
+        95.690074,
+        130.825,
+        96.540074
+      ],
+      "covered": true,
+      "lead_to_opening_edge_mm": 0.029926,
+      "via": {
+        "xy": [
+          130.6,
+          96.15
+        ],
+        "diameter": 0.45,
+        "drill": 0.25,
+        "drill_margin_mm": 0.175,
+        "via_copper_margin_mm": 0.075
+      }
+    },
+    "TYPEC1.A4B9": {
+      "plotted_mask_bbox": [
+        129.5,
+        95.43,
+        130.10000000000002,
+        96.57
+      ],
+      "step_contact": [
+        129.65,
+        95.690074,
+        130.05,
+        96.540074
+      ],
+      "covered": true,
+      "lead_to_opening_edge_mm": 0.029926,
+      "via": {
+        "xy": [
+          129.84,
+          95.525
+        ],
+        "diameter": 0.45,
+        "drill": 0.25,
+        "drill_margin_mm": -0.03,
+        "via_copper_margin_mm": -0.13
+      }
+    },
+    "TYPEC1.A5": {
+      "plotted_mask_bbox": [
+        128.5,
+        95.43,
+        128.8,
+        96.57
+      ],
+      "step_contact": [
+        128.55,
+        95.690074,
+        128.75,
+        96.540074
+      ],
+      "covered": true,
+      "lead_to_opening_edge_mm": 0.029926
+    },
+    "TYPEC1.A6": {
+      "plotted_mask_bbox": [
+        127.5,
+        95.43,
+        127.80000000000001,
+        96.57
+      ],
+      "step_contact": [
+        127.55,
+        95.690074,
+        127.75,
+        96.540074
+      ],
+      "covered": true,
+      "lead_to_opening_edge_mm": 0.029926
+    },
+    "TYPEC1.A7": {
+      "plotted_mask_bbox": [
+        127.0,
+        95.43,
+        127.30000000000001,
+        96.57
+      ],
+      "step_contact": [
+        127.05,
+        95.690074,
+        127.25,
+        96.540074
+      ],
+      "covered": true,
+      "lead_to_opening_edge_mm": 0.029926
+    },
+    "TYPEC1.A8": {
+      "plotted_mask_bbox": [
+        126.0,
+        95.43,
+        126.30000000000001,
+        96.57
+      ],
+      "step_contact": [
+        126.05,
+        95.690074,
+        126.25,
+        96.540074
+      ],
+      "covered": true,
+      "lead_to_opening_edge_mm": 0.029926
+    },
+    "TYPEC1.B1A12": {
+      "plotted_mask_bbox": [
+        123.9,
+        95.43,
+        124.5,
+        96.57
+      ],
+      "step_contact": [
+        123.975,
+        95.690074,
+        124.375,
+        96.540074
+      ],
+      "covered": true,
+      "lead_to_opening_edge_mm": 0.029926,
+      "via": {
+        "xy": [
+          124.2,
+          96.15
+        ],
+        "diameter": 0.45,
+        "drill": 0.25,
+        "drill_margin_mm": 0.175,
+        "via_copper_margin_mm": 0.075
+      }
+    },
+    "TYPEC1.B4A9": {
+      "plotted_mask_bbox": [
+        124.7,
+        95.43,
+        125.3,
+        96.57
+      ],
+      "step_contact": [
+        124.75,
+        95.690074,
+        125.15,
+        96.540074
+      ],
+      "covered": true,
+      "lead_to_opening_edge_mm": 0.029926
+    },
+    "TYPEC1.B5": {
+      "plotted_mask_bbox": [
+        125.5,
+        95.43,
+        125.80000000000001,
+        96.57
+      ],
+      "step_contact": [
+        125.55,
+        95.690074,
+        125.75,
+        96.540074
+      ],
+      "covered": true,
+      "lead_to_opening_edge_mm": 0.029926,
+      "via": {
+        "xy": [
+          125.63,
+          95.63
+        ],
+        "diameter": 0.3,
+        "drill": 0.15,
+        "drill_margin_mm": 0.055,
+        "via_copper_margin_mm": -0.02
+      }
+    },
+    "TYPEC1.B6": {
+      "plotted_mask_bbox": [
+        126.5,
+        95.43,
+        126.80000000000001,
+        96.57
+      ],
+      "step_contact": [
+        126.55,
+        95.690074,
+        126.75,
+        96.540074
+      ],
+      "covered": true,
+      "lead_to_opening_edge_mm": 0.029926
+    },
+    "TYPEC1.B7": {
+      "plotted_mask_bbox": [
+        128.0,
+        95.43,
+        128.3,
+        96.57
+      ],
+      "step_contact": [
+        128.05,
+        95.690074,
+        128.25,
+        96.540074
+      ],
+      "covered": true,
+      "lead_to_opening_edge_mm": 0.029926
+    },
+    "TYPEC1.B8": {
+      "plotted_mask_bbox": [
+        129.0,
+        95.43,
+        129.3,
+        96.57
+      ],
+      "step_contact": [
+        129.05,
+        95.690074,
+        129.25,
+        96.540074
+      ],
+      "covered": true,
+      "lead_to_opening_edge_mm": 0.029926
+    },
+    "TYPEC2.A1B12": {
+      "plotted_mask_bbox": [
+        142.48999999999998,
+        95.43,
+        143.09,
+        96.57
+      ],
+      "step_contact": [
+        142.615,
+        95.690074,
+        143.015,
+        96.540074
+      ],
+      "covered": true,
+      "lead_to_opening_edge_mm": 0.029926,
+      "via": {
+        "xy": [
+          142.79,
+          96.15
+        ],
+        "diameter": 0.45,
+        "drill": 0.25,
+        "drill_margin_mm": 0.175,
+        "via_copper_margin_mm": 0.075
+      }
+    },
+    "TYPEC2.A4B9": {
+      "plotted_mask_bbox": [
+        141.69,
+        95.43,
+        142.29000000000002,
+        96.57
+      ],
+      "step_contact": [
+        141.84,
+        95.690074,
+        142.24,
+        96.540074
+      ],
+      "covered": true,
+      "lead_to_opening_edge_mm": 0.029926,
+      "via": {
+        "xy": [
+          142.16,
+          96.625
+        ],
+        "diameter": 0.3,
+        "drill": 0.15,
+        "drill_margin_mm": -0.13,
+        "via_copper_margin_mm": -0.205
+      }
+    },
+    "TYPEC2.A5": {
+      "plotted_mask_bbox": [
+        140.69,
+        95.43,
+        140.99,
+        96.57
+      ],
+      "step_contact": [
+        140.74,
+        95.690074,
+        140.94,
+        96.540074
+      ],
+      "covered": true,
+      "lead_to_opening_edge_mm": 0.029926
+    },
+    "TYPEC2.A6": {
+      "plotted_mask_bbox": [
+        139.69,
+        95.43,
+        139.99,
+        96.57
+      ],
+      "step_contact": [
+        139.74,
+        95.690074,
+        139.94,
+        96.540074
+      ],
+      "covered": true,
+      "lead_to_opening_edge_mm": 0.029926
+    },
+    "TYPEC2.A7": {
+      "plotted_mask_bbox": [
+        139.19,
+        95.43,
+        139.49,
+        96.57
+      ],
+      "step_contact": [
+        139.24,
+        95.690074,
+        139.44,
+        96.540074
+      ],
+      "covered": true,
+      "lead_to_opening_edge_mm": 0.029926
+    },
+    "TYPEC2.A8": {
+      "plotted_mask_bbox": [
+        138.19,
+        95.43,
+        138.49,
+        96.57
+      ],
+      "step_contact": [
+        138.24,
+        95.690074,
+        138.44,
+        96.540074
+      ],
+      "covered": true,
+      "lead_to_opening_edge_mm": 0.029926
+    },
+    "TYPEC2.B1A12": {
+      "plotted_mask_bbox": [
+        136.08999999999997,
+        95.43,
+        136.69,
+        96.57
+      ],
+      "step_contact": [
+        136.165,
+        95.690074,
+        136.565,
+        96.540074
+      ],
+      "covered": true,
+      "lead_to_opening_edge_mm": 0.029926,
+      "via": {
+        "xy": [
+          136.39,
+          96.15
+        ],
+        "diameter": 0.45,
+        "drill": 0.25,
+        "drill_margin_mm": 0.175,
+        "via_copper_margin_mm": 0.075
+      }
+    },
+    "TYPEC2.B4A9": {
+      "plotted_mask_bbox": [
+        136.89,
+        95.43,
+        137.49,
+        96.57
+      ],
+      "step_contact": [
+        136.94,
+        95.690074,
+        137.34,
+        96.540074
+      ],
+      "covered": true,
+      "lead_to_opening_edge_mm": 0.029926
+    },
+    "TYPEC2.B5": {
+      "plotted_mask_bbox": [
+        137.69,
+        95.43,
+        137.99,
+        96.57
+      ],
+      "step_contact": [
+        137.74,
+        95.690074,
+        137.94,
+        96.540074
+      ],
+      "covered": true,
+      "lead_to_opening_edge_mm": 0.029926
+    },
+    "TYPEC2.B6": {
+      "plotted_mask_bbox": [
+        138.69,
+        95.43,
+        138.99,
+        96.57
+      ],
+      "step_contact": [
+        138.74,
+        95.690074,
+        138.94,
+        96.540074
+      ],
+      "covered": true,
+      "lead_to_opening_edge_mm": 0.029926
+    },
+    "TYPEC2.B7": {
+      "plotted_mask_bbox": [
+        140.19,
+        95.43,
+        140.49,
+        96.57
+      ],
+      "step_contact": [
+        140.24,
+        95.690074,
+        140.44,
+        96.540074
+      ],
+      "covered": true,
+      "lead_to_opening_edge_mm": 0.029926
+    },
+    "TYPEC2.B8": {
+      "plotted_mask_bbox": [
+        141.19,
+        95.43,
+        141.49,
+        96.57
+      ],
+      "step_contact": [
+        141.24,
+        95.690074,
+        141.44,
+        96.540074
+      ],
+      "covered": true,
+      "lead_to_opening_edge_mm": 0.029926
+    }
+  },
+  "after": {
+    "TYPEC1.A1B12": {
+      "plotted_mask_bbox": [
+        130.29999999999998,
+        95.43,
+        130.9,
+        96.57
+      ],
+      "step_contact": [
+        130.425,
+        95.690074,
+        130.825,
+        96.540074
+      ],
+      "covered": true,
+      "lead_to_opening_edge_mm": 0.029926,
+      "via": {
+        "xy": [
+          130.6,
+          96.15
+        ],
+        "diameter": 0.45,
+        "drill": 0.25,
+        "drill_margin_mm": 0.175,
+        "via_copper_margin_mm": 0.075
+      }
+    },
+    "TYPEC1.A4B9": {
+      "plotted_mask_bbox": [
+        129.5,
+        95.43,
+        130.10000000000002,
+        96.57
+      ],
+      "step_contact": [
+        129.65,
+        95.690074,
+        130.05,
+        96.540074
+      ],
+      "covered": true,
+      "lead_to_opening_edge_mm": 0.029926,
+      "via": {
+        "xy": [
+          129.84,
+          95.78
+        ],
+        "diameter": 0.45,
+        "drill": 0.25,
+        "drill_margin_mm": 0.135,
+        "via_copper_margin_mm": 0.035
+      }
+    },
+    "TYPEC1.A5": {
+      "plotted_mask_bbox": [
+        128.5,
+        95.43,
+        128.8,
+        96.57
+      ],
+      "step_contact": [
+        128.55,
+        95.690074,
+        128.75,
+        96.540074
+      ],
+      "covered": true,
+      "lead_to_opening_edge_mm": 0.029926
+    },
+    "TYPEC1.A6": {
+      "plotted_mask_bbox": [
+        127.5,
+        95.43,
+        127.80000000000001,
+        96.57
+      ],
+      "step_contact": [
+        127.55,
+        95.690074,
+        127.75,
+        96.540074
+      ],
+      "covered": true,
+      "lead_to_opening_edge_mm": 0.029926
+    },
+    "TYPEC1.A7": {
+      "plotted_mask_bbox": [
+        127.0,
+        95.43,
+        127.30000000000001,
+        96.57
+      ],
+      "step_contact": [
+        127.05,
+        95.690074,
+        127.25,
+        96.540074
+      ],
+      "covered": true,
+      "lead_to_opening_edge_mm": 0.029926
+    },
+    "TYPEC1.A8": {
+      "plotted_mask_bbox": [
+        126.0,
+        95.43,
+        126.30000000000001,
+        96.57
+      ],
+      "step_contact": [
+        126.05,
+        95.690074,
+        126.25,
+        96.540074
+      ],
+      "covered": true,
+      "lead_to_opening_edge_mm": 0.029926
+    },
+    "TYPEC1.B1A12": {
+      "plotted_mask_bbox": [
+        123.9,
+        95.43,
+        124.5,
+        96.57
+      ],
+      "step_contact": [
+        123.975,
+        95.690074,
+        124.375,
+        96.540074
+      ],
+      "covered": true,
+      "lead_to_opening_edge_mm": 0.029926,
+      "via": {
+        "xy": [
+          124.2,
+          96.15
+        ],
+        "diameter": 0.45,
+        "drill": 0.25,
+        "drill_margin_mm": 0.175,
+        "via_copper_margin_mm": 0.075
+      }
+    },
+    "TYPEC1.B4A9": {
+      "plotted_mask_bbox": [
+        124.7,
+        95.43,
+        125.3,
+        96.57
+      ],
+      "step_contact": [
+        124.75,
+        95.690074,
+        125.15,
+        96.540074
+      ],
+      "covered": true,
+      "lead_to_opening_edge_mm": 0.029926
+    },
+    "TYPEC1.B5": {
+      "plotted_mask_bbox": [
+        125.5,
+        95.43,
+        125.80000000000001,
+        96.57
+      ],
+      "step_contact": [
+        125.55,
+        95.690074,
+        125.75,
+        96.540074
+      ],
+      "covered": true,
+      "lead_to_opening_edge_mm": 0.029926,
+      "via": {
+        "xy": [
+          125.65,
+          95.685
+        ],
+        "diameter": 0.3,
+        "drill": 0.15,
+        "drill_margin_mm": 0.075,
+        "via_copper_margin_mm": 0.0
+      }
+    },
+    "TYPEC1.B6": {
+      "plotted_mask_bbox": [
+        126.5,
+        95.43,
+        126.80000000000001,
+        96.57
+      ],
+      "step_contact": [
+        126.55,
+        95.690074,
+        126.75,
+        96.540074
+      ],
+      "covered": true,
+      "lead_to_opening_edge_mm": 0.029926
+    },
+    "TYPEC1.B7": {
+      "plotted_mask_bbox": [
+        128.0,
+        95.43,
+        128.3,
+        96.57
+      ],
+      "step_contact": [
+        128.05,
+        95.690074,
+        128.25,
+        96.540074
+      ],
+      "covered": true,
+      "lead_to_opening_edge_mm": 0.029926
+    },
+    "TYPEC1.B8": {
+      "plotted_mask_bbox": [
+        129.0,
+        95.43,
+        129.3,
+        96.57
+      ],
+      "step_contact": [
+        129.05,
+        95.690074,
+        129.25,
+        96.540074
+      ],
+      "covered": true,
+      "lead_to_opening_edge_mm": 0.029926
+    },
+    "TYPEC2.A1B12": {
+      "plotted_mask_bbox": [
+        142.48999999999998,
+        95.43,
+        143.09,
+        96.57
+      ],
+      "step_contact": [
+        142.615,
+        95.690074,
+        143.015,
+        96.540074
+      ],
+      "covered": true,
+      "lead_to_opening_edge_mm": 0.029926,
+      "via": {
+        "xy": [
+          142.79,
+          96.15
+        ],
+        "diameter": 0.45,
+        "drill": 0.25,
+        "drill_margin_mm": 0.175,
+        "via_copper_margin_mm": 0.075
+      }
+    },
+    "TYPEC2.A4B9": {
+      "plotted_mask_bbox": [
+        141.69,
+        95.43,
+        142.29000000000002,
+        96.57
+      ],
+      "step_contact": [
+        141.84,
+        95.690074,
+        142.24,
+        96.540074
+      ],
+      "covered": true,
+      "lead_to_opening_edge_mm": 0.029926,
+      "via": {
+        "xy": [
+          141.88,
+          95.84
+        ],
+        "diameter": 0.3,
+        "drill": 0.15,
+        "drill_margin_mm": 0.115,
+        "via_copper_margin_mm": 0.04
+      }
+    },
+    "TYPEC2.A5": {
+      "plotted_mask_bbox": [
+        140.69,
+        95.43,
+        140.99,
+        96.57
+      ],
+      "step_contact": [
+        140.74,
+        95.690074,
+        140.94,
+        96.540074
+      ],
+      "covered": true,
+      "lead_to_opening_edge_mm": 0.029926
+    },
+    "TYPEC2.A6": {
+      "plotted_mask_bbox": [
+        139.69,
+        95.43,
+        139.99,
+        96.57
+      ],
+      "step_contact": [
+        139.74,
+        95.690074,
+        139.94,
+        96.540074
+      ],
+      "covered": true,
+      "lead_to_opening_edge_mm": 0.029926
+    },
+    "TYPEC2.A7": {
+      "plotted_mask_bbox": [
+        139.19,
+        95.43,
+        139.49,
+        96.57
+      ],
+      "step_contact": [
+        139.24,
+        95.690074,
+        139.44,
+        96.540074
+      ],
+      "covered": true,
+      "lead_to_opening_edge_mm": 0.029926
+    },
+    "TYPEC2.A8": {
+      "plotted_mask_bbox": [
+        138.19,
+        95.43,
+        138.49,
+        96.57
+      ],
+      "step_contact": [
+        138.24,
+        95.690074,
+        138.44,
+        96.540074
+      ],
+      "covered": true,
+      "lead_to_opening_edge_mm": 0.029926
+    },
+    "TYPEC2.B1A12": {
+      "plotted_mask_bbox": [
+        136.08999999999997,
+        95.43,
+        136.69,
+        96.57
+      ],
+      "step_contact": [
+        136.165,
+        95.690074,
+        136.565,
+        96.540074
+      ],
+      "covered": true,
+      "lead_to_opening_edge_mm": 0.029926,
+      "via": {
+        "xy": [
+          136.39,
+          96.15
+        ],
+        "diameter": 0.45,
+        "drill": 0.25,
+        "drill_margin_mm": 0.175,
+        "via_copper_margin_mm": 0.075
+      }
+    },
+    "TYPEC2.B4A9": {
+      "plotted_mask_bbox": [
+        136.89,
+        95.43,
+        137.49,
+        96.57
+      ],
+      "step_contact": [
+        136.94,
+        95.690074,
+        137.34,
+        96.540074
+      ],
+      "covered": true,
+      "lead_to_opening_edge_mm": 0.029926
+    },
+    "TYPEC2.B5": {
+      "plotted_mask_bbox": [
+        137.69,
+        95.43,
+        137.99,
+        96.57
+      ],
+      "step_contact": [
+        137.74,
+        95.690074,
+        137.94,
+        96.540074
+      ],
+      "covered": true,
+      "lead_to_opening_edge_mm": 0.029926
+    },
+    "TYPEC2.B6": {
+      "plotted_mask_bbox": [
+        138.69,
+        95.43,
+        138.99,
+        96.57
+      ],
+      "step_contact": [
+        138.74,
+        95.690074,
+        138.94,
+        96.540074
+      ],
+      "covered": true,
+      "lead_to_opening_edge_mm": 0.029926
+    },
+    "TYPEC2.B7": {
+      "plotted_mask_bbox": [
+        140.19,
+        95.43,
+        140.49,
+        96.57
+      ],
+      "step_contact": [
+        140.24,
+        95.690074,
+        140.44,
+        96.540074
+      ],
+      "covered": true,
+      "lead_to_opening_edge_mm": 0.029926
+    },
+    "TYPEC2.B8": {
+      "plotted_mask_bbox": [
+        141.19,
+        95.43,
+        141.49,
+        96.57
+      ],
+      "step_contact": [
+        141.24,
+        95.690074,
+        141.44,
+        96.540074
+      ],
+      "covered": true,
+      "lead_to_opening_edge_mm": 0.029926
+    }
+  }
+}
