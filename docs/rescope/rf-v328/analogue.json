@@ -1,0 +1,900 @@
+{
+  "uc23": {
+    "board_sha256": "8945f1491362df323cb66141956fac957ecf818eafd44d65fab3ee5eaa77c689",
+    "contacts": {
+      "CS9": {
+        "source": "U1.J18",
+        "net": "Net-(U1C-VRA1)",
+        "start_xy": [
+          142.72943,
+          99.77091
+        ],
+        "end_xy": [
+          144.8775,
+          95.9275
+        ],
+        "face": "F.Cu",
+        "pad_dist_mm": 4.402954,
+        "tracks": 0,
+        "length_mm": 0,
+        "vias": 0,
+        "drill_at_signal": [],
+        "near_ground": {
+          "offset": 0.000707,
+          "diameter": 0.45,
+          "drill": 0.25,
+          "drill_in_land_mm": 0.0245
+        }
+      },
+      "RS8": {
+        "source": "U1.K18",
+        "net": "Net-(U1C-REXT)",
+        "start_xy": [
+          143.37942999999999,
+          99.77091
+        ],
+        "end_xy": [
+          144.13000000000002,
+          96.865
+        ],
+        "face": "F.Cu",
+        "pad_dist_mm": 3.001278,
+        "tracks": 8,
+        "length_mm": 5.025379,
+        "vias": 2,
+        "drill_at_signal": [
+          {
+            "offset": 3.302336,
+            "diameter": 0.4,
+            "drill": 0.2,
+            "drill_in_land_mm": -3.187432
+          },
+          {
+            "offset": 1.672597,
+            "diameter": 0.3,
+            "drill": 0.15,
+            "drill_in_land_mm": -1.481909
+          }
+        ],
+        "near_ground": {
+          "offset": 0.3,
+          "diameter": 0.45,
+          "drill": 0.25,
+          "drill_in_land_mm": -0.225
+        }
+      },
+      "CS10": {
+        "source": "U1.J17",
+        "net": "Net-(U1C-VRA2)",
+        "start_xy": [
+          142.72943,
+          100.42090999999999
+        ],
+        "end_xy": [
+          148.98243000000002,
+          94.083999
+        ],
+        "face": "F.Cu",
+        "pad_dist_mm": 8.902609,
+        "tracks": 0,
+        "length_mm": 0,
+        "vias": 0,
+        "drill_at_signal": [],
+        "near_ground": {
+          "offset": 0.40043,
+          "diameter": 0.45,
+          "drill": 0.25,
+          "drill_in_land_mm": -0.37543
+        }
+      },
+      "CS11": {
+        "source": "U1.C17",
+        "net": "Net-(U1C-AC_VRA1)",
+        "start_xy": [
+          138.82943,
+          100.42090999999999
+        ],
+        "end_xy": [
+          145.26,
+          94.475
+        ],
+        "face": "F.Cu",
+        "pad_dist_mm": 8.758201,
+        "tracks": 0,
+        "length_mm": 0,
+        "vias": 0,
+        "drill_at_signal": [],
+        "near_ground": {
+          "offset": 0.15,
+          "diameter": 0.45,
+          "drill": 0.25,
+          "drill_in_land_mm": -0.075
+        }
+      },
+      "CS8": {
+        "source": "U1.D13",
+        "net": "Net-(U1C-DXLDO_OUT)",
+        "start_xy": [
+          139.47943,
+          103.02091
+        ],
+        "end_xy": [
+          132.407,
+          105.595
+        ],
+        "face": "B.Cu",
+        "pad_dist_mm": 7.526301,
+        "tracks": 0,
+        "length_mm": 0,
+        "vias": 0,
+        "drill_at_signal": [],
+        "near_ground": {
+          "offset": 0.0,
+          "diameter": 0.45,
+          "drill": 0.25,
+          "drill_in_land_mm": 0.025
+        }
+      },
+      "RS2": {
+        "source": "U1.B19",
+        "net": "Net-(U1C-EPHY_RTX)",
+        "start_xy": [
+          138.17943,
+          99.12091
+        ],
+        "end_xy": [
+          133.211,
+          102.89
+        ],
+        "face": "B.Cu",
+        "pad_dist_mm": 6.236292,
+        "tracks": 0,
+        "length_mm": 0,
+        "vias": 0,
+        "drill_at_signal": [],
+        "near_ground": {
+          "offset": 0.55,
+          "diameter": 0.45,
+          "drill": 0.25,
+          "drill_in_land_mm": -0.475
+        }
+      }
+    }
+  },
+  "rl8": {
+    "board_sha256": "d8f92a07a25800241133ac604f269def7e225c7570e683a6d82d2464e19176c5",
+    "contacts": {
+      "CS9": {
+        "source": "U1.J18",
+        "net": "Net-(U1C-VRA1)",
+        "start_xy": [
+          142.72943,
+          99.77091
+        ],
+        "end_xy": [
+          142.3984,
+          99.4399
+        ],
+        "face": "B.Cu",
+        "pad_dist_mm": 0.468133,
+        "tracks": 1,
+        "length_mm": 0.468133,
+        "vias": 1,
+        "drill_at_signal": [
+          {
+            "offset": 0.0,
+            "diameter": 0.3,
+            "drill": 0.15,
+            "drill_in_land_mm": 0.075
+          }
+        ],
+        "near_ground": {
+          "offset": 0.104173,
+          "diameter": 0.3,
+          "drill": 0.15,
+          "drill_in_land_mm": -0.029
+        }
+      },
+      "RS8": {
+        "source": "U1.K18",
+        "net": "Net-(U1C-REXT)",
+        "start_xy": [
+          143.37942999999999,
+          99.77091
+        ],
+        "end_xy": [
+          142.94,
+          97.62091
+        ],
+        "face": "B.Cu",
+        "pad_dist_mm": 2.194447,
+        "tracks": 5,
+        "length_mm": 3.442856,
+        "vias": 1,
+        "drill_at_signal": [
+          {
+            "offset": 2.653097,
+            "diameter": 0.4,
+            "drill": 0.2,
+            "drill_in_land_mm": -2.511327
+          }
+        ],
+        "near_ground": {
+          "offset": 0.0,
+          "diameter": 0.3,
+          "drill": 0.15,
+          "drill_in_land_mm": 0.1
+        }
+      },
+      "CS10": {
+        "source": "U1.J17",
+        "net": "Net-(U1C-VRA2)",
+        "start_xy": [
+          142.72943,
+          100.42090999999999
+        ],
+        "end_xy": [
+          148.98243000000002,
+          94.083999
+        ],
+        "face": "F.Cu",
+        "pad_dist_mm": 8.902609,
+        "tracks": 0,
+        "length_mm": 0,
+        "vias": 0,
+        "drill_at_signal": [],
+        "near_ground": {
+          "offset": 0.40043,
+          "diameter": 0.45,
+          "drill": 0.25,
+          "drill_in_land_mm": -0.37543
+        }
+      },
+      "CS11": {
+        "source": "U1.C17",
+        "net": "Net-(U1C-AC_VRA1)",
+        "start_xy": [
+          138.82943,
+          100.42090999999999
+        ],
+        "end_xy": [
+          145.26,
+          94.475
+        ],
+        "face": "F.Cu",
+        "pad_dist_mm": 8.758201,
+        "tracks": 0,
+        "length_mm": 0,
+        "vias": 0,
+        "drill_at_signal": [],
+        "near_ground": {
+          "offset": 0.15,
+          "diameter": 0.45,
+          "drill": 0.25,
+          "drill_in_land_mm": -0.075
+        }
+      },
+      "CS8": {
+        "source": "U1.D13",
+        "net": "Net-(U1C-DXLDO_OUT)",
+        "start_xy": [
+          139.47943,
+          103.02091
+        ],
+        "end_xy": [
+          132.407,
+          105.595
+        ],
+        "face": "B.Cu",
+        "pad_dist_mm": 7.526301,
+        "tracks": 0,
+        "length_mm": 0,
+        "vias": 0,
+        "drill_at_signal": [],
+        "near_ground": {
+          "offset": 0.0,
+          "diameter": 0.45,
+          "drill": 0.25,
+          "drill_in_land_mm": 0.025
+        }
+      },
+      "RS2": {
+        "source": "U1.B19",
+        "net": "Net-(U1C-EPHY_RTX)",
+        "start_xy": [
+          138.17943,
+          99.12091
+        ],
+        "end_xy": [
+          133.211,
+          102.89
+        ],
+        "face": "B.Cu",
+        "pad_dist_mm": 6.236292,
+        "tracks": 0,
+        "length_mm": 0,
+        "vias": 0,
+        "drill_at_signal": [],
+        "near_ground": {
+          "offset": 0.55,
+          "diameter": 0.45,
+          "drill": 0.25,
+          "drill_in_land_mm": -0.475
+        }
+      }
+    }
+  },
+  "cb2": {
+    "board_sha256": "42aa5dafa3a2168118c4069984bd1cd85d24d9962408fd4e7b6db28108a38b68",
+    "contacts": {
+      "CS9": {
+        "source": "U1.J18",
+        "net": "Net-(U1C-VRA1)",
+        "start_xy": [
+          142.72943,
+          99.77091
+        ],
+        "end_xy": [
+          142.3984,
+          99.4399
+        ],
+        "face": "B.Cu",
+        "pad_dist_mm": 0.468133,
+        "tracks": 1,
+        "length_mm": 0.468133,
+        "vias": 1,
+        "drill_at_signal": [
+          {
+            "offset": 0.0,
+            "diameter": 0.3,
+            "drill": 0.15,
+            "drill_in_land_mm": 0.075
+          }
+        ],
+        "near_ground": {
+          "offset": 0.104173,
+          "diameter": 0.3,
+          "drill": 0.15,
+          "drill_in_land_mm": -0.029
+        }
+      },
+      "RS8": {
+        "source": "U1.K18",
+        "net": "Net-(U1C-REXT)",
+        "start_xy": [
+          143.37942999999999,
+          99.77091
+        ],
+        "end_xy": [
+          142.94,
+          97.62091
+        ],
+        "face": "B.Cu",
+        "pad_dist_mm": 2.194447,
+        "tracks": 5,
+        "length_mm": 3.442856,
+        "vias": 1,
+        "drill_at_signal": [
+          {
+            "offset": 2.653097,
+            "diameter": 0.4,
+            "drill": 0.2,
+            "drill_in_land_mm": -2.511327
+          }
+        ],
+        "near_ground": {
+          "offset": 0.0,
+          "diameter": 0.3,
+          "drill": 0.15,
+          "drill_in_land_mm": 0.1
+        }
+      },
+      "CS10": {
+        "source": "U1.J17",
+        "net": "Net-(U1C-VRA2)",
+        "start_xy": [
+          142.72943,
+          100.42090999999999
+        ],
+        "end_xy": [
+          143.04500000000002,
+          100.105
+        ],
+        "face": "B.Cu",
+        "pad_dist_mm": 0.446524,
+        "tracks": 1,
+        "length_mm": 0.446524,
+        "vias": 1,
+        "drill_at_signal": [
+          {
+            "offset": 0.0,
+            "diameter": 0.3,
+            "drill": 0.15,
+            "drill_in_land_mm": 0.075
+          }
+        ],
+        "near_ground": {
+          "offset": 0.998906,
+          "diameter": 0.3,
+          "drill": 0.15,
+          "drill_in_land_mm": -0.84641
+        }
+      },
+      "CS11": {
+        "source": "U1.C17",
+        "net": "Net-(U1C-AC_VRA1)",
+        "start_xy": [
+          138.82943,
+          100.42090999999999
+        ],
+        "end_xy": [
+          138.49,
+          100.11500000000001
+        ],
+        "face": "B.Cu",
+        "pad_dist_mm": 0.456939,
+        "tracks": 1,
+        "length_mm": 0.456939,
+        "vias": 1,
+        "drill_at_signal": [
+          {
+            "offset": 0.0,
+            "diameter": 0.3,
+            "drill": 0.15,
+            "drill_in_land_mm": 0.125
+          }
+        ],
+        "near_ground": {
+          "offset": 0.017034,
+          "diameter": 0.3,
+          "drill": 0.15,
+          "drill_in_land_mm": 0.1106
+        }
+      },
+      "CS8": {
+        "source": "U1.D13",
+        "net": "Net-(U1C-DXLDO_OUT)",
+        "start_xy": [
+          139.47943,
+          103.02091
+        ],
+        "end_xy": [
+          139.15443,
+          102.65091
+        ],
+        "face": "B.Cu",
+        "pad_dist_mm": 0.492468,
+        "tracks": 1,
+        "length_mm": 0.492468,
+        "vias": 1,
+        "drill_at_signal": [
+          {
+            "offset": 0.0,
+            "diameter": 0.3,
+            "drill": 0.15,
+            "drill_in_land_mm": 0.075
+          }
+        ],
+        "near_ground": {
+          "offset": 0.0,
+          "diameter": 0.3,
+          "drill": 0.15,
+          "drill_in_land_mm": 0.075
+        }
+      },
+      "RS2": {
+        "source": "U1.B19",
+        "net": "Net-(U1C-EPHY_RTX)",
+        "start_xy": [
+          138.17943,
+          99.12091
+        ],
+        "end_xy": [
+          138.50443,
+          98.79591
+        ],
+        "face": "B.Cu",
+        "pad_dist_mm": 0.459619,
+        "tracks": 1,
+        "length_mm": 0.459619,
+        "vias": 1,
+        "drill_at_signal": [
+          {
+            "offset": 0.0,
+            "diameter": 0.3,
+            "drill": 0.15,
+            "drill_in_land_mm": 0.1
+          }
+        ],
+        "near_ground": {
+          "offset": 3.2e-05,
+          "diameter": 0.3,
+          "drill": 0.15,
+          "drill_in_land_mm": 0.09997
+        }
+      }
+    }
+  },
+  "cb3": {
+    "board_sha256": "e82be4affbc87f47c9da9186c51b787d38acc8bbc6f747db8ac366c6c3eaa1e1",
+    "contacts": {
+      "CS9": {
+        "source": "U1.J18",
+        "net": "Net-(U1C-VRA1)",
+        "start_xy": [
+          142.72943,
+          99.77091
+        ],
+        "end_xy": [
+          142.34640000000002,
+          99.4459
+        ],
+        "face": "B.Cu",
+        "pad_dist_mm": 0.502338,
+        "tracks": 1,
+        "length_mm": 0.502338,
+        "vias": 1,
+        "drill_at_signal": [
+          {
+            "offset": 0.0,
+            "diameter": 0.3,
+            "drill": 0.15,
+            "drill_in_land_mm": 0.075
+          }
+        ],
+        "near_ground": {
+          "offset": 0.0,
+          "diameter": 0.3,
+          "drill": 0.15,
+          "drill_in_land_mm": 0.075
+        }
+      },
+      "RS8": {
+        "source": "U1.K18",
+        "net": "Net-(U1C-REXT)",
+        "start_xy": [
+          143.37942999999999,
+          99.77091
+        ],
+        "end_xy": [
+          142.94,
+          97.62091
+        ],
+        "face": "B.Cu",
+        "pad_dist_mm": 2.194447,
+        "tracks": 5,
+        "length_mm": 3.442856,
+        "vias": 1,
+        "drill_at_signal": [
+          {
+            "offset": 2.653097,
+            "diameter": 0.4,
+            "drill": 0.2,
+            "drill_in_land_mm": -2.511327
+          }
+        ],
+        "near_ground": {
+          "offset": 0.0,
+          "diameter": 0.3,
+          "drill": 0.15,
+          "drill_in_land_mm": 0.1
+        }
+      },
+      "CS10": {
+        "source": "U1.J17",
+        "net": "Net-(U1C-VRA2)",
+        "start_xy": [
+          142.72943,
+          100.42090999999999
+        ],
+        "end_xy": [
+          143.04500000000002,
+          100.105
+        ],
+        "face": "B.Cu",
+        "pad_dist_mm": 0.446524,
+        "tracks": 1,
+        "length_mm": 0.446524,
+        "vias": 1,
+        "drill_at_signal": [
+          {
+            "offset": 0.0,
+            "diameter": 0.3,
+            "drill": 0.15,
+            "drill_in_land_mm": 0.075
+          }
+        ],
+        "near_ground": {
+          "offset": 0.960445,
+          "diameter": 0.3,
+          "drill": 0.15,
+          "drill_in_land_mm": -0.806652
+        }
+      },
+      "CS11": {
+        "source": "U1.C17",
+        "net": "Net-(U1C-AC_VRA1)",
+        "start_xy": [
+          138.82943,
+          100.42090999999999
+        ],
+        "end_xy": [
+          138.49,
+          100.11500000000001
+        ],
+        "face": "B.Cu",
+        "pad_dist_mm": 0.456939,
+        "tracks": 1,
+        "length_mm": 0.456939,
+        "vias": 1,
+        "drill_at_signal": [
+          {
+            "offset": 0.0,
+            "diameter": 0.3,
+            "drill": 0.15,
+            "drill_in_land_mm": 0.125
+          }
+        ],
+        "near_ground": {
+          "offset": 0.017034,
+          "diameter": 0.3,
+          "drill": 0.15,
+          "drill_in_land_mm": 0.1106
+        }
+      },
+      "CS8": {
+        "source": "U1.D13",
+        "net": "Net-(U1C-DXLDO_OUT)",
+        "start_xy": [
+          139.47943,
+          103.02091
+        ],
+        "end_xy": [
+          139.15443,
+          102.65091
+        ],
+        "face": "B.Cu",
+        "pad_dist_mm": 0.492468,
+        "tracks": 1,
+        "length_mm": 0.492468,
+        "vias": 1,
+        "drill_at_signal": [
+          {
+            "offset": 0.0,
+            "diameter": 0.3,
+            "drill": 0.15,
+            "drill_in_land_mm": 0.075
+          }
+        ],
+        "near_ground": {
+          "offset": 0.0,
+          "diameter": 0.3,
+          "drill": 0.15,
+          "drill_in_land_mm": 0.075
+        }
+      },
+      "RS2": {
+        "source": "U1.B19",
+        "net": "Net-(U1C-EPHY_RTX)",
+        "start_xy": [
+          138.17943,
+          99.12091
+        ],
+        "end_xy": [
+          138.50443,
+          98.79591
+        ],
+        "face": "B.Cu",
+        "pad_dist_mm": 0.459619,
+        "tracks": 1,
+        "length_mm": 0.459619,
+        "vias": 1,
+        "drill_at_signal": [
+          {
+            "offset": 0.0,
+            "diameter": 0.3,
+            "drill": 0.15,
+            "drill_in_land_mm": 0.1
+          }
+        ],
+        "near_ground": {
+          "offset": 3.2e-05,
+          "diameter": 0.3,
+          "drill": 0.15,
+          "drill_in_land_mm": 0.09997
+        }
+      }
+    }
+  },
+  "cb4": {
+    "board_sha256": "ad1e57178063ee572d4037a05781e80dab74c34b2119cbb76d147c65a9c36673",
+    "contacts": {
+      "CS9": {
+        "source": "U1.J18",
+        "net": "Net-(U1C-VRA1)",
+        "start_xy": [
+          142.72943,
+          99.77091
+        ],
+        "end_xy": [
+          142.34640000000002,
+          99.4459
+        ],
+        "face": "B.Cu",
+        "pad_dist_mm": 0.502338,
+        "tracks": 1,
+        "length_mm": 0.502338,
+        "vias": 1,
+        "drill_at_signal": [
+          {
+            "offset": 0.0,
+            "diameter": 0.3,
+            "drill": 0.15,
+            "drill_in_land_mm": 0.075
+          }
+        ],
+        "near_ground": {
+          "offset": 0.0,
+          "diameter": 0.3,
+          "drill": 0.15,
+          "drill_in_land_mm": 0.075
+        }
+      },
+      "RS8": {
+        "source": "U1.K18",
+        "net": "Net-(U1C-REXT)",
+        "start_xy": [
+          143.37942999999999,
+          99.77091
+        ],
+        "end_xy": [
+          142.94,
+          97.62091
+        ],
+        "face": "B.Cu",
+        "pad_dist_mm": 2.194447,
+        "tracks": 5,
+        "length_mm": 3.442856,
+        "vias": 1,
+        "drill_at_signal": [
+          {
+            "offset": 2.653097,
+            "diameter": 0.4,
+            "drill": 0.2,
+            "drill_in_land_mm": -2.511327
+          }
+        ],
+        "near_ground": {
+          "offset": 0.0,
+          "diameter": 0.3,
+          "drill": 0.15,
+          "drill_in_land_mm": 0.1
+        }
+      },
+      "CS10": {
+        "source": "U1.J17",
+        "net": "Net-(U1C-VRA2)",
+        "start_xy": [
+          142.72943,
+          100.42090999999999
+        ],
+        "end_xy": [
+          143.04500000000002,
+          100.105
+        ],
+        "face": "B.Cu",
+        "pad_dist_mm": 0.446524,
+        "tracks": 1,
+        "length_mm": 0.446524,
+        "vias": 1,
+        "drill_at_signal": [
+          {
+            "offset": 0.0,
+            "diameter": 0.3,
+            "drill": 0.15,
+            "drill_in_land_mm": 0.075
+          }
+        ],
+        "near_ground": {
+          "offset": 0.960445,
+          "diameter": 0.3,
+          "drill": 0.15,
+          "drill_in_land_mm": -0.806652
+        }
+      },
+      "CS11": {
+        "source": "U1.C17",
+        "net": "Net-(U1C-AC_VRA1)",
+        "start_xy": [
+          138.82943,
+          100.42090999999999
+        ],
+        "end_xy": [
+          138.49,
+          100.11500000000001
+        ],
+        "face": "B.Cu",
+        "pad_dist_mm": 0.456939,
+        "tracks": 1,
+        "length_mm": 0.456939,
+        "vias": 1,
+        "drill_at_signal": [
+          {
+            "offset": 0.0,
+            "diameter": 0.3,
+            "drill": 0.15,
+            "drill_in_land_mm": 0.125
+          }
+        ],
+        "near_ground": {
+          "offset": 0.017034,
+          "diameter": 0.3,
+          "drill": 0.15,
+          "drill_in_land_mm": 0.1106
+        }
+      },
+      "CS8": {
+        "source": "U1.D13",
+        "net": "Net-(U1C-DXLDO_OUT)",
+        "start_xy": [
+          139.47943,
+          103.02091
+        ],
+        "end_xy": [
+          139.15443,
+          102.65091
+        ],
+        "face": "B.Cu",
+        "pad_dist_mm": 0.492468,
+        "tracks": 1,
+        "length_mm": 0.492468,
+        "vias": 1,
+        "drill_at_signal": [
+          {
+            "offset": 0.0,
+            "diameter": 0.3,
+            "drill": 0.15,
+            "drill_in_land_mm": 0.075
+          }
+        ],
+        "near_ground": {
+          "offset": 0.0,
+          "diameter": 0.3,
+          "drill": 0.15,
+          "drill_in_land_mm": 0.075
+        }
+      },
+      "RS2": {
+        "source": "U1.B19",
+        "net": "Net-(U1C-EPHY_RTX)",
+        "start_xy": [
+          138.17943,
+          99.12091
+        ],
+        "end_xy": [
+          138.50443,
+          98.79591
+        ],
+        "face": "B.Cu",
+        "pad_dist_mm": 0.459619,
+        "tracks": 1,
+        "length_mm": 0.459619,
+        "vias": 1,
+        "drill_at_signal": [
+          {
+            "offset": 0.0,
+            "diameter": 0.3,
+            "drill": 0.15,
+            "drill_in_land_mm": 0.1
+          }
+        ],
+        "near_ground": {
+          "offset": 3.2e-05,
+          "diameter": 0.3,
+          "drill": 0.15,
+          "drill_in_land_mm": 0.09997
+        }
+      }
+    }
+  }
+}

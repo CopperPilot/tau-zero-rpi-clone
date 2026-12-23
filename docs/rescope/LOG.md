@@ -504,3 +504,7 @@ ba6206fe takes 87 → 85 opens and retains zero saved/refilled rule and parity v
 ### 23 Dec 2026 · [USB-C lands and shield slots](typec-v327/README.md)
 
 24215716 improves the two mask webs to 0.20 mm. Host coupling increases to 54.9% with both plug orientations passing the geometry screen. The two protection branches grow slightly. All 24 nominal contact projections fit. Eight plated slots and four peg holes pass the new drawing checks. JLCDFM drops to 702 dangers and 770 warnings. Mating depth, plated fill and two antenna bridge flags need further review. 85 opens remain. Hold.
+
+### 23 Dec 2026 · [RF feed and processor bypass](rf-v328/README.md)
+
+ce0853ce closes six nets, taking the saved and refilled board from 85 to 79 opens. The 20.509 mm radio feed stays on the front with a continuous reference. LX3 exposure falls from 4.328 mm to 2.226 mm within 0.50 mm. The return beside CS9 now clears its land by 0.18974 mm. JLCDFM reports 695 dangers and 795 warnings. Verify the six-layer process and continue with the open boot, radio and port connections. Fabrication remains on hold.
