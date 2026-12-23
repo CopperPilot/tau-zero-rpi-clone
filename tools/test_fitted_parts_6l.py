@@ -9,7 +9,8 @@ from rescope import parts
 def test_fitted_pin_and_land_tables():
     result = parts.audit()
     assert result.status == "PASS", result.findings
-    assert {k: row["matched"] for k, row in result.metrics["pin_tables"].items()} == {"UD1": 96, "UW1": 47}
+    assert {k: row["matched"] for k, row in result.metrics["pin_tables"].items()} == {"UD1": 96, "UW1": 47, "ED11": 6, "ED12": 6}
+    assert {"UW1", "ED11", "ED12"} <= set(result.metrics["spacing_screen"]["evaluated_refs"])
     data = json.loads((parts.ROOT / "rea/parts-6l.json").read_text())
     samsung = data["pin_tables"]["UD1"]["pins"]
     assert samsung["M7"] == dict(name="NC", kind="passive", net="DDR_A15")
@@ -44,3 +45,19 @@ def test_lot_prices_and_failing_retail_inventory():
         availability.line(row, p, None, "snapshot")
     with pytest.raises(ValueError):
         availability.check([row, row])
+
+
+def test_st_dual_clamp_polarity_and_net_assignment():
+    data = json.loads((parts.ROOT / "rea/parts-6l.json").read_text())
+    for i, ref in enumerate(("ED11", "ED12")):
+        table = data["pin_tables"][ref]
+        assert (table["lcsc"], table["mpn"]) == ("C15999", "USBLC6-2P6")
+        pins = table["pins"]
+        assert pins["1"] == pins["6"] == dict(name="IO1", kind="passive", net=f"USB{i}_DM")
+        assert pins["3"] == pins["4"] == dict(name="IO2", kind="passive", net=f"USB{i}_DP")
+        assert pins["2"] == dict(name="GND", kind="passive", net="GND")
+        assert pins["5"]["name"] == "VBUS"
+        assert pins["5"]["net"] == ("+5V" if not i else "/Dual USB-C Power and Data, Status LEDs/USB1_VBUS")
+    drawing = data["land_patterns"]["ST USBLC6-2P6"]
+    assert drawing["bottom_refs"] == ["ED11", "ED12"]
+    assert drawing["lands"]["1"] == dict(at=[0.805, 0.5], size=[0.99, 0.30])

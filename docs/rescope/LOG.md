@@ -468,3 +468,7 @@ f09cfa74 reaches all 11 pads from U2.15. 141 opens, 85 warnings, zero ERC findin
 ### 23 Dec 2026 · [VCC_PG, wireless enable and escape cleanup](enable-v312/README.md)
 
 125ba5bc brings 105 → 98 opens, 59 → 0 warnings and 719 → 665 through vias. ERC, parity and rule errors are zero on saved and refilled copper. The separate 23-point control connectivity test passes. JLCDFM returns 728 dangers and 775 warnings. Hold fabrication.
+
+### 23 Dec 2026 · [Two USB-C routes and ST clamp checks](usb-v315/README.md)
+
+9d72caad reduces opens from 98 to 90 with no new errors, warnings, parity issues or pad splits. USB0/1 pass both contact orientations. USB2/3 and full channel evidence remain open. JLCDFM rose from 728/775 to 731/783 danger/warning findings. Nominal fitted parts for five are estimated at $216.77. Fabrication stays on hold.
