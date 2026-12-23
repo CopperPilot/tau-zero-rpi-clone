@@ -913,7 +913,7 @@
       "ED7",
       "ED9"
     ],
-    "footprint": "lcsc:DFN2510-10_L2.5-W1.0-P0.50-BL",
+    "footprint": "lcsc:Tech_Public_RCLAMP0524P_C907837_DFN2510-10",
     "source": "EasyEDA via easyeda2kicad C907837 DFN2510-10_L2.5-W1.0-P0.50-BL.kicad_mod sha256 31959c7c0578c92a2172a5ea07538c938a0ce73dcb6592a013e1f51a7f0859a7",
     "pads": {
       "1": [
@@ -963,7 +963,11 @@
       "ED16",
       "ED17",
       "ED9"
-    ]
+    ],
+    "land_reference": {
+      "file": "parts-6l.json",
+      "drawing": "TECH PUBLIC RCLAMP0524P DFN2510-10"
+    }
   },
   "C2905641": {
     "lcsc": "C2905641",

@@ -12,7 +12,8 @@ def test_fitted_pin_and_land_tables():
     diodes = {"ED2", "ED3", "ED4", "ED13", "ED14"}
     assert {k: row["matched"] for k, row in result.metrics["pin_tables"].items()} == {
         "D17": 2, "CP26": 2, "U3": 5, "L2": 2, "U4": 6, "U5": 6, "U7": 12, "UD1": 96, "UW1": 47, "ED11": 6, "ED12": 6, "TYPEC1": 16, "TYPEC2": 16, **dict.fromkeys(diodes, 2),
-        "LP1": 2, "LP2": 2, "LP3": 2, "TF1": 14, "D1": 2, "D2": 2}
+        "LP1": 2, "LP2": 2, "LP3": 2, "TF1": 14, "D1": 2, "D2": 2,
+        "ED7": 10, "ED9": 10, "ED10": 10, "ED15": 10, "ED16": 10, "ED17": 10}
     socket = result.metrics["package_keepouts"]["TF1"]
     assert socket["pins"] == 14 and socket["registration_mm"] == 0
     assert socket["basis"] == "dimensions" and socket["margin_mm"] >= 0.1
@@ -244,3 +245,33 @@ def test_nationstar_cathode_and_independent_drawings():
         assert drawing["sha256"] == spec["sha256"] and drawing["tolerance_mm"] <= .005
         assert drawing["lands"]["1"] == {"at": [-.375, 0], "size": [.35, .5]}
         assert drawing["lands"]["2"] == {"at": [.375, 0], "size": [.35, .5]}
+
+
+def test_tech_public_array_pinout_and_single_reference_land():
+    from rea_hardware.gates.mask_web import Profile
+
+    expected = {"ED7", "ED9", "ED10", "ED15", "ED16", "ED17"}
+    data = json.loads((parts.ROOT / "rea/parts-6l.json").read_text())
+    drawing = data["land_patterns"]["TECH PUBLIC RCLAMP0524P DFN2510-10"]
+    assert drawing["basis"] == "recommendation"
+    assert drawing["parts"] == dict.fromkeys(expected, "C907837")
+    assert set(drawing["bottom_refs"]) == expected - {"ED7"}
+    path = parts.ROOT / "rea/tau-zero-rpi-clone.mask-web.json"
+    profile = Profile.model_validate_json(path.read_bytes())
+    assert profile.minimum_mm >= .1 and profile.common_lands.keys() == expected
+    for ref, common in profile.common_lands.items():
+        table = data["pin_tables"][ref]
+        assert table["sha256"] == drawing["sha256"] == common.sha256
+        assert common.side == ("F" if ref == "ED7" else "B")
+        assert common.size_mm == (.40, 1.55)
+        assert common.net == "GND" and set(common.pins) == {"3", "8"}
+        pins = table["pins"]
+        assert {n for n, p in pins.items() if p["net"] is None} == {"6", "7", "9", "10"}
+        assert {n for n, p in pins.items() if p["net"] == "GND"} == {"3", "8"}
+        assert [pins[n]["name"] for n in "1245"] == ["I/O1", "I/O2", "I/O3", "I/O4"]
+    lands = drawing["lands"]
+    for i in range(1, 6):
+        for pin, sign in ((i, 1), (11 - i, -1)):
+            land = lands[str(pin)]
+            assert land["at"] == [(i - 3) * .5, sign * (.3875 if i == 3 else .4375)]
+            assert land["size"] == ([.4, .775] if i == 3 else [.2, .675])
