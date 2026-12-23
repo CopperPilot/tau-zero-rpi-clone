@@ -1,5 +1,5 @@
 # Tau Zero pre-fab checklist: standard 6L re-scope · 19 December 2026
-[5e290101 engineering checkpoint](switches-v321/README.md) · 87 opens, zero warnings and zero rule errors saved and refilled. ERC and parity zero. Fabrication hold.
+[ba6206fe engineering checkpoint](gpio-v322/README.md) · 85 opens, zero warnings and zero rule errors saved and refilled. ERC and parity zero. Fabrication hold.
 
 
 Replaces the HDI-specific items of [the v253 register](../compact-radio/CHECKLIST.md).
@@ -37,7 +37,7 @@ Legend: [x] done · [~] partial or carried evidence · [ ] open · (H) needs a h
 - [~] R3.03 [427 shared pins and 124 of 198 registered land checks including 98 on the rear](hdmi-v308/README.md).
   - [Independent Samsung and AMPAK audit](parts-v310/README.md) matched another 143 functions. [ST protection audit](usb-v315/parts.json) checks another twelve pins and lands. [Five Nexperia diodes](cc-v317/parts.json) bring land coverage to 133/198. [CC signal and ground paths](cc-v317/contact.json) pass the engineering budget. [U7 adds 12 checked pins and a TI land pattern](power-v320/parts.json). [U3, L2, U4 and U5 add 19 checks](switches-v321/parts.json). Combined registered land coverage reaches 135/199. Full assembly review open.
 - [ ] R3.04 Every BOM line is an LCSC part with JLC assembly stock for 5 + attrition. [Nominal JLC 69/69, LCSC 67/69](switches-v321/stock.json).
-- [~] R3.05 [ERC and parity clean on 5e290101](switches-v321/checks.json). Repeat on the release board.
+- [~] R3.05 [ERC and parity clean on ba6206fe](gpio-v322/checks.json). Repeat on the release board.
 
 ## R4 Power (carry 03.x)
 - [~] R4.01 [23 power contacts, 18 routes and three switch placement screens pass](switches-v321/power_after.json). Check loaded behavior and effective capacitance.
@@ -51,13 +51,13 @@ Legend: [x] done · [~] partial or carried evidence · [ ] open · (H) needs a h
 - [ ] R5.03 Wi-Fi LPO before enable, FEL and recovery. [Clock budget exceeds ±30 ppm](parts-v310/README.md). [23 control connections including WL_REG_ON pass](enable-v312/cap2-radio.json). Sequence timing open.
 
 ## R6 Layout and signal integrity
-- [ ] R6.01 Placement matches the Pi Zero / Orange Pi Zero connector positions
-- [ ] R6.02 [Saved and refilled](switches-v321/checks.json) 87 opens, zero warnings and zero rule errors. Require zero of each.
+- [ ] R6.01 Placement matches the Pi Zero / Orange Pi Zero connector positions. [I²C2 reaches DP40.27/28](gpio-v322/header.json).
+- [ ] R6.02 [Saved and refilled](gpio-v322/checks.json) 85 opens, zero warnings and zero rule errors. Require zero of each.
 - [ ] R6.03 DDR: ≤ 2 vias per net, byte-lane and CK/DQS matching, spacing per H616 guide
 - [~] R6.04 [USB0 and USB1 pass both orientations](usb-v315/after.json). USB2 fails skew and branch limits. USB3 open.
 - [~] R6.05 [Eight HDMI connector-to-clamp legs joined](hdmi-v308/hdmi.svg). U1 to clamp routing and full channel checks open.
 - [ ] R6.06 Impedance check of every controlled section against the saved JLC stack
-- [ ] R6.07 Antenna keep-out on all layers; RF feed length
+- [ ] R6.07 [Antenna clearance conflicts and open AP6212 feed](gpio-v322/rfcheck.json).
 - [ ] R6.08 REA board.prototype and board.critical pass (automatic checks)
 
 ## R7 Thermal and RF (carry 06.x)
@@ -66,9 +66,9 @@ Legend: [x] done · [~] partial or carried evidence · [ ] open · (H) needs a h
 
 ## R8 Factory DFM, assembly and package (carry 07.x/08.x)
 - [~] R8.01 [JLCDFM](switches-v321/factory.json) on intermediate 49cececd, 714 dangers and 780 warnings. 5e290101 pending with 30 unanalyzed checks. [Silk to hole and line width clear](legend-v311/README.md).
-- [~] R8.02 [658 through vias on one span](switches-v321/local.json). Check filled via eligibility and plating with the supplier.
+- [~] R8.02 [662 through vias on one span](gpio-v322/local.json). Check filled via eligibility and plating with the supplier.
 - [ ] R8.03 BOM/CPL rotations verified against the JLC preview, including BGAs and bottom-side parts
-- [~] R8.04 [5e290101 scratch package](switches-v321/package.json) matched 13 Gerbers and two drills. Repeat on release board.
+- [~] R8.04 [ba6206fe scratch package](gpio-v322/package.json) matched 13 Gerbers and two drills. Repeat on release board.
 - [~] R8.05 [Five-board fitted parts estimate $216.84](switches-v321/availability.csv). Board and assembly estimates remain open.
 - [ ] R8.06 (H) JLC quote and engineering confirmation
 - [ ] R8.07 Checklist reviews recorded against the new board fingerprint

@@ -1,0 +1,2995 @@
+{
+  "power": {
+    "sha256": "144b6d162d3caa7477f7eca3ccba23878af6104ddf7fcaf86709e94450a7c600",
+    "refill_opens": 80,
+    "refill_violations": {
+      "isolated_copper": 3
+    },
+    "changes": [
+      {
+        "net": "+0V9_VDD_CPU",
+        "before": 1,
+        "after": 4,
+        "pad_state": "split"
+      },
+      {
+        "net": "GPIO_PI1",
+        "before": 2,
+        "after": 1,
+        "pad_state": "complete"
+      },
+      {
+        "net": "GPIO_PI16",
+        "before": 2,
+        "after": 1,
+        "pad_state": "complete"
+      },
+      {
+        "net": "GPIO_PI2",
+        "before": 2,
+        "after": 1,
+        "pad_state": "complete"
+      },
+      {
+        "net": "GPIO_PI3",
+        "before": 2,
+        "after": 1,
+        "pad_state": "complete"
+      },
+      {
+        "net": "GPIO_PI4",
+        "before": 2,
+        "after": 1,
+        "pad_state": "complete"
+      },
+      {
+        "net": "I2C0_SDA_PI6",
+        "before": 2,
+        "after": 1,
+        "pad_state": "complete"
+      },
+      {
+        "net": "I2C2_SDA_PI10",
+        "before": 2,
+        "after": 1,
+        "pad_state": "complete"
+      },
+      {
+        "net": "PWM1_PI11",
+        "before": 2,
+        "after": 1,
+        "pad_state": "complete"
+      },
+      {
+        "net": "PWM2_PI12",
+        "before": 2,
+        "after": 1,
+        "pad_state": "complete"
+      },
+      {
+        "net": "PWM4_PI14",
+        "before": 2,
+        "after": 1,
+        "pad_state": "complete"
+      }
+    ],
+    "splits": [
+      {
+        "net": "+0V9_VDD_CPU",
+        "fragments": [
+          [
+            {
+              "pad": "CP8.1",
+              "uuid": "6dbcb620-4a7e-49d8-acb3-040f8bf82a86"
+            }
+          ],
+          [
+            {
+              "pad": "CS4.1",
+              "uuid": "080dd8e2-83e0-4b7d-ba0e-8e0758339515"
+            }
+          ],
+          [
+            {
+              "pad": "LP2.2",
+              "uuid": "20d61e63-dfdf-439f-b808-b62edc55fbe9"
+            },
+            {
+              "pad": "U2.1",
+              "uuid": "33727d85-a355-4849-af00-160fb92ba837"
+            }
+          ],
+          [
+            {
+              "pad": "U1.H8",
+              "uuid": "0205e9e8-4f78-4be4-91f0-4f33ed7be018"
+            },
+            {
+              "pad": "U1.L8",
+              "uuid": "16a51f54-0e36-4359-ad9f-3dc7bd5d2adb"
+            },
+            {
+              "pad": "U1.H9",
+              "uuid": "2f2882fb-bd06-40f5-a671-3f0aaa35493a"
+            },
+            {
+              "pad": "U1.J11",
+              "uuid": "61b224cb-6275-48b1-9733-5dd2de994ce3"
+            },
+            {
+              "pad": "U1.J8",
+              "uuid": "66bfed12-cc6e-4eb7-89a9-5405efc51bd5"
+            },
+            {
+              "pad": "U1.J9",
+              "uuid": "a5cacd8e-bbfa-411b-82d8-5dc2a1fc4663"
+            },
+            {
+              "pad": "CS5.1",
+              "uuid": "adb5a9a9-e45a-4999-98ea-4dfa979b30f9"
+            },
+            {
+              "pad": "CP7.1",
+              "uuid": "b0aa2232-64f3-4d06-89a3-b50ad6d69acb"
+            },
+            {
+              "pad": "U1.J10",
+              "uuid": "faf75124-c9b0-4ea9-8e1c-24074e755275"
+            }
+          ]
+        ]
+      }
+    ],
+    "scope": {
+      "before_sha256": "7f575c19cb7ad826b5c61431e6fd5127056d7a49ca8eb370eefb9b98606d3854",
+      "after_sha256": "144b6d162d3caa7477f7eca3ccba23878af6104ddf7fcaf86709e94450a7c600",
+      "within_scope": false,
+      "violations": [
+        {
+          "uuid": "038440cb-f829-40ad-976c-1e613f65924f",
+          "net": "GPIO_PI4",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "0437f1f9-f988-4548-81cc-008759e6ab7e",
+          "net": "PWM2_PI12",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "05a83e56-5324-4796-919b-706240198306",
+          "net": "GPIO_PI2",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "11e48cb5-4c04-4cb2-a769-f16c1c9ca49d",
+          "net": "GPIO_PI1",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "1459ed6c-81ed-4f7b-9044-bbf9eebe2757",
+          "net": "I2C2_SDA_PI10",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "15a3229f-463a-4966-a217-00d79ff5da66",
+          "net": "GPIO_PI2",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "1633b368-27d4-4fd5-bf97-0fa1bb8379b2",
+          "net": "PWM1_PI11",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "17fd8e02-d443-4d81-be6e-f79ff76cbf30",
+          "net": "I2C2_SDA_PI10",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "191aa25c-aaeb-40be-83c7-27d4c1fd63ad",
+          "net": "GPIO_PI2",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "19cb5926-1139-4f98-a022-a7139a7c129e",
+          "net": "PWM1_PI11",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "1dc5a962-00af-4c40-9d89-b8e9514e053d",
+          "net": "GPIO_PI2",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "2638ee6a-1aa5-4ec2-8e78-54fee1e9ebaf",
+          "net": "GPIO_PI4",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "2af379b0-ed83-466c-8940-14637a402bc2",
+          "net": "GPIO_PI4",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "317f19ff-55d2-4aa5-bb78-2c785c177b52",
+          "net": "I2C2_SDA_PI10",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "327bb20c-ef41-485c-bbbb-caa6798a045d",
+          "net": "GPIO_PI1",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "38df17f6-e2d0-4f4b-bba2-388200de27f1",
+          "net": "GPIO_PI4",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "39c998a8-c3ca-4c9e-ba2e-2bac9e267337",
+          "net": "GPIO_PI4",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "3b48ff57-01d7-4af2-b4c9-2b0191ca4611",
+          "net": "GPIO_PI1",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "3b8cbe8d-4b2f-40a6-86d2-dc76f6577ee6",
+          "net": "PWM4_PI14",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "3d2d9efa-9ff6-4ed4-81b1-94e0124b13ea",
+          "net": "PWM1_PI11",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "41fc75f9-5d98-4a6e-9b01-abe1d328d468",
+          "net": "PWM2_PI12",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "446e1919-7cab-4a40-89cd-12e43a35be6b",
+          "net": "GPIO_PI4",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "4b42eadb-b4c2-421f-b0cd-3b93f20c842f",
+          "net": "GPIO_PI3",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "4b4b530a-6609-4734-9b99-3028a4db3283",
+          "net": "GPIO_PI4",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "4d06e2a3-0cc8-46e1-98a1-2241849036ae",
+          "net": "PWM1_PI11",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "50eee03a-c46f-4e23-a5d1-6372d9b4f56d",
+          "net": "PWM1_PI11",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "51ec1872-500c-4257-bbe0-cb29d6b15926",
+          "net": "PWM4_PI14",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "5265756c-3c43-454a-b3a2-e5072c07b911",
+          "net": "GPIO_PI1",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "58897d6f-f516-4ee7-b12f-2adc9edec14d",
+          "net": "GPIO_PI2",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "5c01de36-08dd-4abf-a1ae-80f5560b405f",
+          "net": "PWM2_PI12",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "5f731b1d-d51b-49d8-a935-a12713b7f7ec",
+          "net": "I2C2_SDA_PI10",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "60ae26f0-f73b-4375-b5e0-4142400f8af9",
+          "net": "PWM1_PI11",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "65569bd7-a5ab-4fc7-b496-d62f3d8fb645",
+          "net": "GPIO_PI1",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "655b2307-2e96-42d6-9284-bf866d7b47a7",
+          "net": "I2C2_SDA_PI10",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "65f92f85-733d-4105-b04a-1f16ddd4ec3c",
+          "net": "PWM4_PI14",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "66c660cc-b721-4b2f-9fc5-8a942294ca11",
+          "net": "PWM2_PI12",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "67b7809c-f2a6-460a-9b74-6d795b8204a9",
+          "net": "GPIO_PI3",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "69aa4a64-d889-4efe-a29d-2ce8cf888962",
+          "net": "I2C2_SDA_PI10",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "6f1222eb-3402-4d7e-9be4-e64e4ce11762",
+          "net": "I2C2_SDA_PI10",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "703ab3f6-6836-462b-9a6a-a59114a953e5",
+          "net": "PWM2_PI12",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "71edead4-2fbc-4b76-9f39-7a820416e03a",
+          "net": "GPIO_PI16",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "83fb5361-01aa-4c65-8b6d-097661bf1d71",
+          "net": "GPIO_PI1",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "85da8e14-3a8d-4a69-bdb6-9683a6a8cc3a",
+          "net": "I2C2_SDA_PI10",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "87b32b70-f2a3-47ee-ba43-913fe01548d7",
+          "net": "GPIO_PI4",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "89f41905-d92c-4b90-b39c-f7feda32eeb7",
+          "net": "PWM2_PI12",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "8f470628-a7d1-4fb8-af62-4626fc801cb5",
+          "net": "PWM2_PI12",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "910c7a47-b828-424d-ae97-1a96936bf9f2",
+          "net": "GPIO_PI3",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "95d711e8-cedd-4f08-8406-43540237a43c",
+          "net": "PWM4_PI14",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "9a426da7-4eec-4f99-a55b-f85b18ff1ace",
+          "net": "PWM4_PI14",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "9fa66369-a9f8-4e68-a771-6c07ed6d4068",
+          "net": "GPIO_PI1",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "a076f118-45ed-48a2-9007-fb64636ed7ef",
+          "net": "PWM2_PI12",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "a20625cf-55e3-4dcd-9759-8fa7bd1fc9a6",
+          "net": "GPIO_PI1",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "a8a46244-ce30-4bf0-a751-71eec5ad1431",
+          "net": "GPIO_PI1",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "acd0b3a6-94e6-4f74-aee7-8b94e2ba6618",
+          "net": "PWM2_PI12",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "ad218b9a-bd75-4b6b-9435-e85e68906828",
+          "net": "PWM1_PI11",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "aec83d92-9edf-4476-8038-a01d5ea15a16",
+          "net": "GPIO_PI16",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "af051186-ac8f-4dd4-8d22-b8f745813f31",
+          "net": "GPIO_PI1",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "b103fcbc-5074-4bd5-a23e-69ca28903e36",
+          "net": "PWM2_PI12",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "b5b94b09-e699-49b5-bcda-f619ede9b098",
+          "net": "GPIO_PI16",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "b8d1417a-12a7-40e7-bfe0-e0ab6d32abd0",
+          "net": "PWM2_PI12",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "be8b873c-563a-42ac-8607-ea5dadc046ab",
+          "net": "PWM4_PI14",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "c151d3c5-3349-4cc3-afc1-f8114ab4863e",
+          "net": "GPIO_PI4",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "c63cf4a6-349f-4905-b19f-c97e2ec3cb56",
+          "net": "PWM2_PI12",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "ca24e2d6-3ef7-478f-a8a4-f73bbe7d8df8",
+          "net": "PWM2_PI12",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "d008aa1a-bcc0-4662-8665-2de03a769944",
+          "net": "GPIO_PI1",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "d21fd91f-ba9e-41d5-93d5-bd08f9794804",
+          "net": "PWM1_PI11",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "d489b42d-2985-471c-9864-c81109b69c14",
+          "net": "PWM4_PI14",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "ddfebf27-918b-4211-9233-ff50998d99f9",
+          "net": "GPIO_PI3",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "e9081792-e409-4c5e-8896-c5d498009890",
+          "net": "GPIO_PI4",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "e9dbaf43-40cd-4425-aa5a-b1baae8fff29",
+          "net": "PWM1_PI11",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "f751a50f-5cdf-43af-bc9a-ab5cf237a4ae",
+          "net": "GPIO_PI4",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "f893a706-bab1-49a4-b893-5ed5a3f7e6f6",
+          "net": "GPIO_PI2",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "f98ee367-b14c-4a48-8b4f-28e24fbe1fc2",
+          "net": "GPIO_PI1",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "fe7e9731-6a67-44b1-8ad8-7d7a2445fc73",
+          "net": "PWM2_PI12",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "feabc2f8-1b2a-4cbe-a975-f76f68475560",
+          "net": "PWM2_PI12",
+          "reason": "layer not allowed"
+        }
+      ],
+      "scope": {
+        "nets": [
+          "GPIO_PI1",
+          "GPIO_PI16",
+          "GPIO_PI2",
+          "GPIO_PI3",
+          "GPIO_PI4",
+          "I2C0_SDA_PI6",
+          "I2C2_SDA_PI10",
+          "PWM1_PI11",
+          "PWM2_PI12",
+          "PWM4_PI14"
+        ],
+        "rip_up": [],
+        "layers": [
+          "B.Cu",
+          "F.Cu",
+          "In2.Cu"
+        ],
+        "min_width_mm": 0.1,
+        "through_vias_mm": [
+          [
+            0.3,
+            0.15
+          ],
+          [
+            0.35,
+            0.15
+          ],
+          [
+            0.4,
+            0.2
+          ],
+          [
+            0.45,
+            0.25
+          ]
+        ]
+      },
+      "unchanged_targets": [],
+      "changes": {
+        "GPIO_PI1": {
+          "removed": {
+            "vias": 0,
+            "via_sizes_mm": {},
+            "segments": 0,
+            "arcs": 0,
+            "widths_mm": [],
+            "planar_mm": 0,
+            "layer_mm": {}
+          },
+          "added": {
+            "vias": 3,
+            "via_sizes_mm": {
+              "0.35/0.15": 3
+            },
+            "segments": 23,
+            "arcs": 0,
+            "widths_mm": [
+              0.115
+            ],
+            "planar_mm": 28.674978,
+            "layer_mm": {
+              "B.Cu": 15.745763,
+              "F.Cu": 0.424264,
+              "In4.Cu": 12.504951
+            }
+          }
+        },
+        "GPIO_PI16": {
+          "removed": {
+            "vias": 0,
+            "via_sizes_mm": {},
+            "segments": 0,
+            "arcs": 0,
+            "widths_mm": [],
+            "planar_mm": 0,
+            "layer_mm": {}
+          },
+          "added": {
+            "vias": 2,
+            "via_sizes_mm": {
+              "0.35/0.15": 2
+            },
+            "segments": 11,
+            "arcs": 0,
+            "widths_mm": [
+              0.115
+            ],
+            "planar_mm": 18.975231,
+            "layer_mm": {
+              "F.Cu": 11.795584,
+              "In4.Cu": 7.179646
+            }
+          }
+        },
+        "GPIO_PI2": {
+          "removed": {
+            "vias": 0,
+            "via_sizes_mm": {},
+            "segments": 0,
+            "arcs": 0,
+            "widths_mm": [],
+            "planar_mm": 0,
+            "layer_mm": {}
+          },
+          "added": {
+            "vias": 1,
+            "via_sizes_mm": {
+              "0.35/0.15": 1
+            },
+            "segments": 8,
+            "arcs": 0,
+            "widths_mm": [
+              0.115
+            ],
+            "planar_mm": 14.9748,
+            "layer_mm": {
+              "F.Cu": 0.362132,
+              "In4.Cu": 14.612668
+            }
+          }
+        },
+        "GPIO_PI3": {
+          "removed": {
+            "vias": 0,
+            "via_sizes_mm": {},
+            "segments": 0,
+            "arcs": 0,
+            "widths_mm": [],
+            "planar_mm": 0,
+            "layer_mm": {}
+          },
+          "added": {
+            "vias": 2,
+            "via_sizes_mm": {
+              "0.35/0.15": 2
+            },
+            "segments": 9,
+            "arcs": 0,
+            "widths_mm": [
+              0.115
+            ],
+            "planar_mm": 20.20985,
+            "layer_mm": {
+              "F.Cu": 0.247487,
+              "In2.Cu": 9.885229,
+              "In4.Cu": 10.077134
+            }
+          }
+        },
+        "GPIO_PI4": {
+          "removed": {
+            "vias": 0,
+            "via_sizes_mm": {},
+            "segments": 0,
+            "arcs": 0,
+            "widths_mm": [],
+            "planar_mm": 0,
+            "layer_mm": {}
+          },
+          "added": {
+            "vias": 3,
+            "via_sizes_mm": {
+              "0.35/0.15": 3
+            },
+            "segments": 24,
+            "arcs": 0,
+            "widths_mm": [
+              0.115
+            ],
+            "planar_mm": 19.211932,
+            "layer_mm": {
+              "B.Cu": 7.140559,
+              "F.Cu": 0.247487,
+              "In2.Cu": 3.456676,
+              "In4.Cu": 8.36721
+            }
+          }
+        },
+        "I2C0_SDA_PI6": {
+          "removed": {
+            "vias": 0,
+            "via_sizes_mm": {},
+            "segments": 0,
+            "arcs": 0,
+            "widths_mm": [],
+            "planar_mm": 0,
+            "layer_mm": {}
+          },
+          "added": {
+            "vias": 2,
+            "via_sizes_mm": {
+              "0.35/0.15": 2
+            },
+            "segments": 14,
+            "arcs": 0,
+            "widths_mm": [
+              0.11
+            ],
+            "planar_mm": 11.18792,
+            "layer_mm": {
+              "F.Cu": 9.234798,
+              "In2.Cu": 1.953122
+            }
+          }
+        },
+        "I2C2_SDA_PI10": {
+          "removed": {
+            "vias": 0,
+            "via_sizes_mm": {},
+            "segments": 0,
+            "arcs": 0,
+            "widths_mm": [],
+            "planar_mm": 0,
+            "layer_mm": {}
+          },
+          "added": {
+            "vias": 1,
+            "via_sizes_mm": {
+              "0.35/0.15": 1
+            },
+            "segments": 9,
+            "arcs": 0,
+            "widths_mm": [
+              0.115
+            ],
+            "planar_mm": 8.033631,
+            "layer_mm": {
+              "F.Cu": 0.424264,
+              "In4.Cu": 7.609367
+            }
+          }
+        },
+        "PWM1_PI11": {
+          "removed": {
+            "vias": 0,
+            "via_sizes_mm": {},
+            "segments": 0,
+            "arcs": 0,
+            "widths_mm": [],
+            "planar_mm": 0,
+            "layer_mm": {}
+          },
+          "added": {
+            "vias": 1,
+            "via_sizes_mm": {
+              "0.35/0.15": 1
+            },
+            "segments": 11,
+            "arcs": 0,
+            "widths_mm": [
+              0.115
+            ],
+            "planar_mm": 13.250231,
+            "layer_mm": {
+              "F.Cu": 0.337132,
+              "In4.Cu": 12.913099
+            }
+          }
+        },
+        "PWM2_PI12": {
+          "removed": {
+            "vias": 0,
+            "via_sizes_mm": {},
+            "segments": 0,
+            "arcs": 0,
+            "widths_mm": [],
+            "planar_mm": 0,
+            "layer_mm": {}
+          },
+          "added": {
+            "vias": 3,
+            "via_sizes_mm": {
+              "0.35/0.15": 3
+            },
+            "segments": 23,
+            "arcs": 0,
+            "widths_mm": [
+              0.115
+            ],
+            "planar_mm": 20.083631,
+            "layer_mm": {
+              "B.Cu": 12.409924,
+              "F.Cu": 1.131371,
+              "In4.Cu": 6.542336
+            }
+          }
+        },
+        "PWM4_PI14": {
+          "removed": {
+            "vias": 0,
+            "via_sizes_mm": {},
+            "segments": 0,
+            "arcs": 0,
+            "widths_mm": [],
+            "planar_mm": 0,
+            "layer_mm": {}
+          },
+          "added": {
+            "vias": 3,
+            "via_sizes_mm": {
+              "0.35/0.15": 3
+            },
+            "segments": 17,
+            "arcs": 0,
+            "widths_mm": [
+              0.115
+            ],
+            "planar_mm": 23.408326,
+            "layer_mm": {
+              "F.Cu": 5.648528,
+              "In2.Cu": 10.357412,
+              "In4.Cu": 7.402386
+            }
+          }
+        }
+      }
+    }
+  },
+  "unrestricted": {
+    "sha256": "0e336898430b8833db0da68464364ee783cd372a4016292c6ddf8dbc2035d8a0",
+    "refill_opens": 85,
+    "refill_violations": {
+      "isolated_copper": 3
+    },
+    "changes": [
+      {
+        "net": "+0V9_VDD_CPU",
+        "before": 1,
+        "after": 5,
+        "pad_state": "split"
+      },
+      {
+        "net": "+0V9_VDD_SYS",
+        "before": 1,
+        "after": 2,
+        "pad_state": "split"
+      },
+      {
+        "net": "+3V3",
+        "before": 4,
+        "after": 7,
+        "pad_state": "split"
+      },
+      {
+        "net": "GPIO_PI0",
+        "before": 2,
+        "after": 1,
+        "pad_state": "complete"
+      },
+      {
+        "net": "GPIO_PI1",
+        "before": 2,
+        "after": 1,
+        "pad_state": "complete"
+      },
+      {
+        "net": "GPIO_PI16",
+        "before": 2,
+        "after": 1,
+        "pad_state": "complete"
+      },
+      {
+        "net": "GPIO_PI3",
+        "before": 2,
+        "after": 1,
+        "pad_state": "complete"
+      },
+      {
+        "net": "GPIO_PI4",
+        "before": 2,
+        "after": 1,
+        "pad_state": "complete"
+      },
+      {
+        "net": "I2C2_SDA_PI10",
+        "before": 2,
+        "after": 1,
+        "pad_state": "complete"
+      },
+      {
+        "net": "PWM1_PI11",
+        "before": 2,
+        "after": 1,
+        "pad_state": "complete"
+      },
+      {
+        "net": "PWM2_PI12",
+        "before": 2,
+        "after": 1,
+        "pad_state": "complete"
+      },
+      {
+        "net": "PWM3_PI13",
+        "before": 2,
+        "after": 1,
+        "pad_state": "complete"
+      },
+      {
+        "net": "PWM4_PI14",
+        "before": 2,
+        "after": 1,
+        "pad_state": "complete"
+      }
+    ],
+    "splits": [
+      {
+        "net": "+0V9_VDD_CPU",
+        "fragments": [
+          [
+            {
+              "pad": "CP8.1",
+              "uuid": "6dbcb620-4a7e-49d8-acb3-040f8bf82a86"
+            },
+            {
+              "pad": "CS5.1",
+              "uuid": "adb5a9a9-e45a-4999-98ea-4dfa979b30f9"
+            }
+          ],
+          [
+            {
+              "pad": "CS4.1",
+              "uuid": "080dd8e2-83e0-4b7d-ba0e-8e0758339515"
+            }
+          ],
+          [
+            {
+              "pad": "LP2.2",
+              "uuid": "20d61e63-dfdf-439f-b808-b62edc55fbe9"
+            },
+            {
+              "pad": "U2.1",
+              "uuid": "33727d85-a355-4849-af00-160fb92ba837"
+            }
+          ],
+          [
+            {
+              "pad": "U1.H8",
+              "uuid": "0205e9e8-4f78-4be4-91f0-4f33ed7be018"
+            },
+            {
+              "pad": "U1.L8",
+              "uuid": "16a51f54-0e36-4359-ad9f-3dc7bd5d2adb"
+            },
+            {
+              "pad": "U1.H9",
+              "uuid": "2f2882fb-bd06-40f5-a671-3f0aaa35493a"
+            },
+            {
+              "pad": "U1.J11",
+              "uuid": "61b224cb-6275-48b1-9733-5dd2de994ce3"
+            },
+            {
+              "pad": "U1.J8",
+              "uuid": "66bfed12-cc6e-4eb7-89a9-5405efc51bd5"
+            },
+            {
+              "pad": "U1.J9",
+              "uuid": "a5cacd8e-bbfa-411b-82d8-5dc2a1fc4663"
+            },
+            {
+              "pad": "U1.J10",
+              "uuid": "faf75124-c9b0-4ea9-8e1c-24074e755275"
+            }
+          ],
+          [
+            {
+              "pad": "CP7.1",
+              "uuid": "b0aa2232-64f3-4d06-89a3-b50ad6d69acb"
+            }
+          ]
+        ]
+      },
+      {
+        "net": "+0V9_VDD_SYS",
+        "fragments": [
+          [
+            {
+              "pad": "U1.G10",
+              "uuid": "093be45a-6c01-4a33-8b62-8fa1c6ca290c"
+            },
+            {
+              "pad": "U1.F13",
+              "uuid": "0ba80094-2207-409b-a148-f26d46cf9cb4"
+            },
+            {
+              "pad": "U1.G11",
+              "uuid": "18586efe-2a5c-4ef7-bea9-e085e54d637b"
+            },
+            {
+              "pad": "U1.G9",
+              "uuid": "1d0d4bf8-f8e6-477c-a478-d93da84836d1"
+            },
+            {
+              "pad": "U1.G12",
+              "uuid": "4b93a47d-a0df-40fd-8cfd-e3b9a10bbe0c"
+            },
+            {
+              "pad": "U1.F11",
+              "uuid": "559f8464-3333-479f-8c34-c806478eb9d4"
+            },
+            {
+              "pad": "LP1.2",
+              "uuid": "62146cdb-bcef-4e9b-b5dc-86ba28cae478"
+            },
+            {
+              "pad": "U1.F10",
+              "uuid": "6353044a-4b30-4f7f-991b-6a78dc5d2c3c"
+            },
+            {
+              "pad": "U1.F12",
+              "uuid": "71f3c64c-0623-45c2-8bbe-8072829aac0f"
+            },
+            {
+              "pad": "U2.16",
+              "uuid": "768777b6-f96d-4161-9bdc-6090e7fca083"
+            },
+            {
+              "pad": "CP4.1",
+              "uuid": "81353302-e44e-4ac5-9a23-0a873a07da13"
+            },
+            {
+              "pad": "CS6.1",
+              "uuid": "9ca670d1-69ff-4531-a416-163206b0926d"
+            },
+            {
+              "pad": "CP5.1",
+              "uuid": "b4180d38-9f23-41f1-aba3-b08618b91ee2"
+            },
+            {
+              "pad": "U1.G8",
+              "uuid": "b975859c-97cf-4b3b-87ab-44ebba16313e"
+            },
+            {
+              "pad": "U1.F8",
+              "uuid": "d06758a4-9aa5-4a6c-a3f4-5c112e022a03"
+            },
+            {
+              "pad": "U1.F9",
+              "uuid": "fee45be3-8aa1-43e3-86de-92127427d603"
+            }
+          ],
+          [
+            {
+              "pad": "CS7.1",
+              "uuid": "38b3801f-9182-45aa-ae13-5b3b4b859d39"
+            }
+          ]
+        ]
+      },
+      {
+        "net": "+3V3",
+        "fragments": [
+          [
+            {
+              "pad": "CU7.1",
+              "uuid": "07dfb899-2517-4b5c-9fe8-804a90d25dce"
+            },
+            {
+              "pad": "UW1.22",
+              "uuid": "0c9a08e8-18d5-47e4-807e-45ca0e99d2f8"
+            },
+            {
+              "pad": "RP3.1",
+              "uuid": "106d47e7-d7af-4552-8ee0-b512dcace154"
+            },
+            {
+              "pad": "RW3.1",
+              "uuid": "13e3342d-3bb6-4ec1-bda9-2c689c7b7f64"
+            },
+            {
+              "pad": "DP40.1",
+              "uuid": "1aaf1ea8-7004-4416-b8da-4797b100974e"
+            },
+            {
+              "pad": "RW2.1",
+              "uuid": "219b1933-88a0-485e-9f5e-a2153e0db240"
+            },
+            {
+              "pad": "R5.1",
+              "uuid": "31f3c799-95ee-4a45-84aa-7808f881efa6"
+            },
+            {
+              "pad": "L2.2",
+              "uuid": "39b8e9a6-770c-4335-9b95-a470231587fe"
+            },
+            {
+              "pad": "C42.1",
+              "uuid": "4077f8cc-ce0b-46b0-9635-178e0cbc0098"
+            },
+            {
+              "pad": "CS15.1",
+              "uuid": "48b056eb-494c-4082-a8e4-426d03c7b657"
+            },
+            {
+              "pad": "U61.3",
+              "uuid": "4eec2f4a-e899-4824-ae23-96faa637e42d"
+            },
+            {
+              "pad": "CW23.1",
+              "uuid": "51077ab8-c391-4c22-91a4-c63c09ad6bfc"
+            },
+            {
+              "pad": "CC5.1",
+              "uuid": "52c227a8-2973-4fbb-b447-1c36cae37284"
+            },
+            {
+              "pad": "J1.13",
+              "uuid": "551df201-72f9-4f39-9b5f-558e699c9008"
+            },
+            {
+              "pad": "UW1.9",
+              "uuid": "5d4f951f-e3cf-4fe6-958e-8fdc96fbbe92"
+            },
+            {
+              "pad": "Q2.2",
+              "uuid": "614d3e2f-4c42-4edf-bbbf-60b9468fb3d1"
+            },
+            {
+              "pad": "CW26.1",
+              "uuid": "61f64b17-9463-4b8c-aacb-7ed631024e4d"
+            },
+            {
+              "pad": "R38.1",
+              "uuid": "89b2b850-7fd1-4e51-b037-0304d75364a2"
+            },
+            {
+              "pad": "RW1.1",
+              "uuid": "8a2c2c13-6e2b-4358-9140-23320a478faa"
+            },
+            {
+              "pad": "C11.1",
+              "uuid": "95a5b550-65db-442d-a982-04a8a0f1e519"
+            },
+            {
+              "pad": "C16.1",
+              "uuid": "962c39f8-a10c-4333-bdc8-76167356ad3b"
+            },
+            {
+              "pad": "RP4.1",
+              "uuid": "9d4a4a34-d0d6-4090-9b99-17ff28c3fc23"
+            },
+            {
+              "pad": "CW25.1",
+              "uuid": "9e5a7d1a-a240-43cb-b5d6-7565be962c21"
+            },
+            {
+              "pad": "RC5.1",
+              "uuid": "9f80e36c-13f9-49ed-9b87-63f2c1c6bf17"
+            },
+            {
+              "pad": "RW4.1",
+              "uuid": "a20d3000-15d2-48c2-bf1c-b8ad19b5002b"
+            },
+            {
+              "pad": "U7.12",
+              "uuid": "a3c66a7e-7a40-4485-87eb-12d1f61bb04f"
+            },
+            {
+              "pad": "R40.1",
+              "uuid": "ae4ef8d1-5bfa-4525-bad7-b958a54a70ae"
+            },
+            {
+              "pad": "C4.1",
+              "uuid": "b26a781d-5eb2-49ea-a705-92c38be7ed02"
+            },
+            {
+              "pad": "TF1.4",
+              "uuid": "bde35345-f7ca-4090-9b5a-9628c79fdb70"
+            },
+            {
+              "pad": "RC4.1",
+              "uuid": "cf30d0a4-050a-49c7-88cf-a1612d8eb56c"
+            },
+            {
+              "pad": "CC6.1",
+              "uuid": "d48916ee-ed77-4d00-b070-7f35fb1977dd"
+            },
+            {
+              "pad": "CW24.1",
+              "uuid": "f5d83244-204e-481c-b9ce-2a3cd590cfdc"
+            },
+            {
+              "pad": "CC1.1",
+              "uuid": "f80febea-3b4d-45ba-afe5-d1087c0b3d68"
+            },
+            {
+              "pad": "C41.1",
+              "uuid": "fa007372-ec0f-46fe-a6d9-d111bb34155d"
+            },
+            {
+              "pad": "C17.1",
+              "uuid": "fae53fe1-e921-4566-a47f-49a90b7881a5"
+            },
+            {
+              "pad": "RW5.1",
+              "uuid": "fc37c387-c268-48d8-8a4b-d166f5351c90"
+            }
+          ],
+          [
+            {
+              "pad": "R23.1",
+              "uuid": "1140f5df-83f1-4aaf-9ad3-311d16e80a00"
+            },
+            {
+              "pad": "C12.1",
+              "uuid": "3639cd17-c348-4d96-87af-4895d5bc8c3c"
+            },
+            {
+              "pad": "U1.D7",
+              "uuid": "7a337f17-1b91-40ce-af20-33603343b999"
+            },
+            {
+              "pad": "R20.1",
+              "uuid": "b034d059-3710-44a0-b58f-f70764410de1"
+            },
+            {
+              "pad": "C43.1",
+              "uuid": "c9071030-581f-4df7-a5dc-8e4c8a9eacae"
+            }
+          ],
+          [
+            {
+              "pad": "DP40.17",
+              "uuid": "3cd22702-77bc-468e-986d-b3ca19588b31"
+            },
+            {
+              "pad": "ED10.5",
+              "uuid": "ff547cdb-f8ce-42e8-ac9a-a7d4cb72645c"
+            }
+          ],
+          [
+            {
+              "pad": "U61.8",
+              "uuid": "01be2580-7611-4f06-9d47-6c9fca54f5b3"
+            },
+            {
+              "pad": "Y3.4",
+              "uuid": "b7a2fef3-eca0-54f7-98a1-d67e9e32af84"
+            },
+            {
+              "pad": "U61.7",
+              "uuid": "d99db14f-9493-429f-ade8-ff66045e183d"
+            },
+            {
+              "pad": "Y3.1",
+              "uuid": "dc59632b-ef2b-54da-86b2-3f0463f0ece7"
+            }
+          ]
+        ]
+      }
+    ],
+    "scope": {
+      "before_sha256": "7f575c19cb7ad826b5c61431e6fd5127056d7a49ca8eb370eefb9b98606d3854",
+      "after_sha256": "0e336898430b8833db0da68464364ee783cd372a4016292c6ddf8dbc2035d8a0",
+      "within_scope": false,
+      "violations": [
+        {
+          "uuid": "0080e172-adb7-409f-b088-f698a0a6a80a",
+          "net": "PWM1_PI11",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "031c333d-143e-4f73-8cd5-81e609a25500",
+          "net": "PWM2_PI12",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "04b4d4ee-224c-44bd-af6e-26c21210df7c",
+          "net": "PWM1_PI11",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "07d6af24-0739-4190-ba8f-03fb7213f2e3",
+          "net": "GPIO_PI16",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "09cdd263-6e38-44d5-a71a-9b5a41670f36",
+          "net": "GPIO_PI3",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "0ef416c6-9919-4216-ad5f-57a3489004e2",
+          "net": "GPIO_PI16",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "109885df-fb27-4e95-af57-9994e77ac780",
+          "net": "PWM2_PI12",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "11c1c8cd-cb7b-4a05-a4db-2b038b31bb88",
+          "net": "PWM3_PI13",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "1458fcf8-cbf0-4cc9-ac96-7399ff448fb0",
+          "net": "PWM2_PI12",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "16672ca5-f48c-4bb4-9dff-9eada0b1bd26",
+          "net": "GPIO_PI16",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "1865134b-f084-4deb-8fdb-683330091acc",
+          "net": "PWM1_PI11",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "19c02b6e-b97e-4eaf-abbf-1f1a9b277b48",
+          "net": "I2C2_SDA_PI10",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "19c49ddd-6171-4d95-9f9e-24167c660b51",
+          "net": "PWM4_PI14",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "1a20e55b-4b42-4e71-a5a5-32a1a1c5ba0a",
+          "net": "I2C2_SDA_PI10",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "1abfce84-59a5-491c-b5c5-3181e765d57d",
+          "net": "PWM4_PI14",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "217ef4c8-f081-42b0-bf47-385ce70fb558",
+          "net": "PWM2_PI12",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "2567f673-cf00-47b3-94cf-d4ade7d8625e",
+          "net": "PWM1_PI11",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "2670e8b7-5f6c-45ad-ba65-5aac514e91ee",
+          "net": "PWM2_PI12",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "29323377-a366-47a2-b8ca-c250f05da44d",
+          "net": "PWM1_PI11",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "2feab039-7183-4fd9-b876-1dcbf4589b20",
+          "net": "GPIO_PI0",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "32076b17-2430-4f80-9b46-7ca2ab9137ce",
+          "net": "PWM1_PI11",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "33bb4643-a8a0-4164-bbe3-e884c3d0d88a",
+          "net": "PWM1_PI11",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "351dfd25-2da5-410d-b90c-ac2732929b86",
+          "net": "GPIO_PI3",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "3804ab64-1c86-4022-bc78-aece3ff12f73",
+          "net": "GPIO_PI16",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "3d420294-4e2c-4cc7-b514-f56420f21021",
+          "net": "GPIO_PI16",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "4426e218-e221-487e-874c-639bb5bbbcdd",
+          "net": "PWM1_PI11",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "45844afa-404f-4207-9e15-5385d2d6d431",
+          "net": "PWM2_PI12",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "4d47e0ab-37f8-417e-a222-4227cafbad9b",
+          "net": "PWM3_PI13",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "52613103-7863-4925-95a8-10238e6e4426",
+          "net": "PWM1_PI11",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "55ebfb76-5170-40b6-934e-14954299f58d",
+          "net": "PWM4_PI14",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "55ee77a1-2485-4dc4-a1a2-e06bcd39ce54",
+          "net": "I2C2_SDA_PI10",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "5e343bfd-9c60-4b6e-8393-03689d3dc705",
+          "net": "PWM1_PI11",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "6250b3b1-76cd-4612-b8f4-c56604435ca8",
+          "net": "PWM1_PI11",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "68e805ea-8220-4c02-9937-6aee74445ef6",
+          "net": "I2C2_SDA_PI10",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "6a1072b3-25d1-4a99-b157-84724f6fa87f",
+          "net": "PWM1_PI11",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "6a30044d-b084-4d82-a379-dd1d7956b5a4",
+          "net": "GPIO_PI3",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "6a9a4c51-cc08-4729-85f9-6685d091eeb5",
+          "net": "PWM2_PI12",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "6c947ee0-e61f-413f-a96c-9b79dad77940",
+          "net": "PWM2_PI12",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "72a5702e-106d-47d2-bf39-b0d3b35c9628",
+          "net": "PWM1_PI11",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "747965d2-3f71-4b0d-8bbb-29f7241b64ac",
+          "net": "PWM1_PI11",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "77d8d089-64e5-4528-a0ad-45a31d9055d1",
+          "net": "PWM2_PI12",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "7ad1c4de-3f45-4629-9f4e-614f5c429527",
+          "net": "GPIO_PI3",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "7c404b16-fdcf-4124-a8c6-6cdc2f567fee",
+          "net": "PWM2_PI12",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "80c16844-6850-42de-9a8e-b32e19c4d9f1",
+          "net": "GPIO_PI16",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "8678e756-3c81-4563-a984-e00f90d92a26",
+          "net": "PWM4_PI14",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "86ef70f0-7f8d-4f54-8f29-f3298a439430",
+          "net": "PWM1_PI11",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "8f50b194-d9e0-47dd-bfd1-4f02997ada46",
+          "net": "PWM3_PI13",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "9239d700-d663-4af0-91cf-1114f5a4abca",
+          "net": "PWM1_PI11",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "9652d593-61e2-456e-affd-9da25558a906",
+          "net": "GPIO_PI16",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "97244fba-8ae9-4915-a93b-2303e572a6e7",
+          "net": "PWM1_PI11",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "9be8bf5f-e6f1-4921-b45c-c1fedcca3dcb",
+          "net": "GPIO_PI3",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "9c8beb9e-2071-4f35-8b5f-eaf0aab7f56d",
+          "net": "GPIO_PI3",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "a33fec74-55d8-482a-8727-549f4bf8991b",
+          "net": "PWM1_PI11",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "a3923293-2ad7-4a76-8c3a-9830651f9763",
+          "net": "I2C2_SDA_PI10",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "a7871dc1-812a-4517-a67a-ce8e08d78be2",
+          "net": "PWM4_PI14",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "a7fc16d4-12ef-4584-a7a2-91eb39e3e649",
+          "net": "PWM4_PI14",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "a94a3b76-ade4-4a12-b5d4-fa3c3432e996",
+          "net": "PWM2_PI12",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "a9a19d6d-47d3-47d1-a342-87e4a458b01f",
+          "net": "I2C2_SDA_PI10",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "a9d83f2f-dcc3-4d34-b39c-d1005ec14bd2",
+          "net": "GPIO_PI16",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "ab0b449a-fb6c-4970-a94c-571a9af82dce",
+          "net": "GPIO_PI16",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "ac04ae45-9c31-4913-8fe9-86a21b848384",
+          "net": "I2C2_SDA_PI10",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "ad573e95-c6cd-477f-8a53-c2519eec2ab2",
+          "net": "PWM1_PI11",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "c256eee4-c13f-4b41-8d28-ab21fcf459bb",
+          "net": "PWM2_PI12",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "c68ccc32-034e-4f02-9b75-25dfcbc6bb45",
+          "net": "PWM3_PI13",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "c6b16db2-52d2-4ed3-84f6-80f00dcdb1b5",
+          "net": "PWM1_PI11",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "c74bd29a-41e3-4af3-89fc-1a9b81be8173",
+          "net": "PWM2_PI12",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "cbb622da-de04-44af-a9b7-d27798ce1fd4",
+          "net": "I2C2_SDA_PI10",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "cc62022d-9467-46b3-823b-ef8b7cd257be",
+          "net": "PWM3_PI13",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "ccc36bd6-d1a5-4482-a3e7-1a51db14b57a",
+          "net": "PWM1_PI11",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "cee6dbba-cd96-4b48-80be-d0660f827ba0",
+          "net": "PWM1_PI11",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "cfd17d71-5a36-4e9b-aae0-6e7b66cd3518",
+          "net": "PWM1_PI11",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "d0d77072-81df-4f02-b536-87c7bc638bb1",
+          "net": "GPIO_PI16",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "d2957c6c-e6ea-4aa8-977f-5e3cfbfd36f6",
+          "net": "PWM3_PI13",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "d491f795-20c3-41d2-8d30-ebd1a7d122c2",
+          "net": "PWM3_PI13",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "d8761472-832e-4c9c-8383-a75fdcb1bca6",
+          "net": "PWM3_PI13",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "d9e263b2-c82f-4fed-965e-3a68a924f6d3",
+          "net": "PWM1_PI11",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "da51ba09-f16e-4419-9b81-0332557d862e",
+          "net": "GPIO_PI16",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "db38f9ce-4bc6-4bc5-abec-ee6e62ee80d2",
+          "net": "PWM2_PI12",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "db9ec16b-02cf-4a3d-ba00-7f872f80506f",
+          "net": "GPIO_PI16",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "dc86060d-c77b-41af-8e76-40e7033f7278",
+          "net": "PWM1_PI11",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "dc967798-0aef-4b2e-863b-e248001ae111",
+          "net": "GPIO_PI16",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "e28d3a8c-30aa-414b-966c-77e7fbb651d8",
+          "net": "GPIO_PI16",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "ec03dd06-bac2-4ca5-9e5e-ebed3c5e2d3d",
+          "net": "PWM2_PI12",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "edf39efa-457c-4b05-946e-5dd20d8e71fe",
+          "net": "PWM1_PI11",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "f2423857-a099-45d8-b1ba-1d3994e47f29",
+          "net": "PWM1_PI11",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "f27aa350-b53c-4d49-b758-5cf7ac1055ed",
+          "net": "PWM3_PI13",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "f2936aa0-952d-4e6f-82fd-2bafa30593c0",
+          "net": "GPIO_PI16",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "f86abe20-5053-421a-8bd7-bad7e6a1a4e2",
+          "net": "GPIO_PI0",
+          "reason": "layer not allowed"
+        },
+        {
+          "uuid": "f8bdad98-41a6-429a-985b-8c66c7eeed96",
+          "net": "PWM1_PI11",
+          "reason": "layer not allowed"
+        }
+      ],
+      "scope": {
+        "nets": [
+          "GPIO_PI0",
+          "GPIO_PI1",
+          "GPIO_PI16",
+          "GPIO_PI3",
+          "GPIO_PI4",
+          "I2C2_SDA_PI10",
+          "PWM1_PI11",
+          "PWM2_PI12",
+          "PWM3_PI13",
+          "PWM4_PI14"
+        ],
+        "rip_up": [],
+        "layers": [
+          "B.Cu",
+          "F.Cu",
+          "In2.Cu"
+        ],
+        "min_width_mm": 0.1,
+        "through_vias_mm": [
+          [
+            0.3,
+            0.15
+          ],
+          [
+            0.35,
+            0.15
+          ],
+          [
+            0.4,
+            0.2
+          ],
+          [
+            0.45,
+            0.25
+          ]
+        ]
+      },
+      "unchanged_targets": [],
+      "changes": {
+        "GPIO_PI0": {
+          "removed": {
+            "vias": 0,
+            "via_sizes_mm": {},
+            "segments": 0,
+            "arcs": 0,
+            "widths_mm": [],
+            "planar_mm": 0,
+            "layer_mm": {}
+          },
+          "added": {
+            "vias": 1,
+            "via_sizes_mm": {
+              "0.35/0.15": 1
+            },
+            "segments": 3,
+            "arcs": 0,
+            "widths_mm": [
+              0.115
+            ],
+            "planar_mm": 8.790738,
+            "layer_mm": {
+              "F.Cu": 0.424264,
+              "In4.Cu": 8.366474
+            }
+          }
+        },
+        "GPIO_PI1": {
+          "removed": {
+            "vias": 0,
+            "via_sizes_mm": {},
+            "segments": 0,
+            "arcs": 0,
+            "widths_mm": [],
+            "planar_mm": 0,
+            "layer_mm": {}
+          },
+          "added": {
+            "vias": 2,
+            "via_sizes_mm": {
+              "0.3/0.15": 2
+            },
+            "segments": 19,
+            "arcs": 0,
+            "widths_mm": [
+              0.1
+            ],
+            "planar_mm": 26.042262,
+            "layer_mm": {
+              "F.Cu": 16.030382,
+              "In2.Cu": 10.01188
+            }
+          }
+        },
+        "GPIO_PI16": {
+          "removed": {
+            "vias": 0,
+            "via_sizes_mm": {},
+            "segments": 0,
+            "arcs": 0,
+            "widths_mm": [],
+            "planar_mm": 0,
+            "layer_mm": {}
+          },
+          "added": {
+            "vias": 1,
+            "via_sizes_mm": {
+              "0.35/0.15": 1
+            },
+            "segments": 16,
+            "arcs": 0,
+            "widths_mm": [
+              0.115
+            ],
+            "planar_mm": 22.32419,
+            "layer_mm": {
+              "F.Cu": 0.919239,
+              "In4.Cu": 21.404951
+            }
+          }
+        },
+        "GPIO_PI3": {
+          "removed": {
+            "vias": 0,
+            "via_sizes_mm": {},
+            "segments": 0,
+            "arcs": 0,
+            "widths_mm": [],
+            "planar_mm": 0,
+            "layer_mm": {}
+          },
+          "added": {
+            "vias": 1,
+            "via_sizes_mm": {
+              "0.35/0.15": 1
+            },
+            "segments": 8,
+            "arcs": 0,
+            "widths_mm": [
+              0.115
+            ],
+            "planar_mm": 20.13485,
+            "layer_mm": {
+              "F.Cu": 0.251777,
+              "In4.Cu": 19.883074
+            }
+          }
+        },
+        "GPIO_PI4": {
+          "removed": {
+            "vias": 0,
+            "via_sizes_mm": {},
+            "segments": 0,
+            "arcs": 0,
+            "widths_mm": [],
+            "planar_mm": 0,
+            "layer_mm": {}
+          },
+          "added": {
+            "vias": 3,
+            "via_sizes_mm": {
+              "0.35/0.15": 3
+            },
+            "segments": 17,
+            "arcs": 0,
+            "widths_mm": [
+              0.11
+            ],
+            "planar_mm": 25.52358,
+            "layer_mm": {
+              "F.Cu": 13.194113,
+              "In2.Cu": 12.329468
+            }
+          }
+        },
+        "I2C2_SDA_PI10": {
+          "removed": {
+            "vias": 0,
+            "via_sizes_mm": {},
+            "segments": 0,
+            "arcs": 0,
+            "widths_mm": [],
+            "planar_mm": 0,
+            "layer_mm": {}
+          },
+          "added": {
+            "vias": 1,
+            "via_sizes_mm": {
+              "0.35/0.15": 1
+            },
+            "segments": 9,
+            "arcs": 0,
+            "widths_mm": [
+              0.115
+            ],
+            "planar_mm": 8.006854,
+            "layer_mm": {
+              "F.Cu": 0.388909,
+              "In4.Cu": 7.617946
+            }
+          }
+        },
+        "PWM1_PI11": {
+          "removed": {
+            "vias": 0,
+            "via_sizes_mm": {},
+            "segments": 0,
+            "arcs": 0,
+            "widths_mm": [],
+            "planar_mm": 0,
+            "layer_mm": {}
+          },
+          "added": {
+            "vias": 1,
+            "via_sizes_mm": {
+              "0.35/0.15": 1
+            },
+            "segments": 30,
+            "arcs": 0,
+            "widths_mm": [
+              0.115
+            ],
+            "planar_mm": 18.531602,
+            "layer_mm": {
+              "F.Cu": 0.322487,
+              "In4.Cu": 18.209114
+            }
+          }
+        },
+        "PWM2_PI12": {
+          "removed": {
+            "vias": 0,
+            "via_sizes_mm": {},
+            "segments": 0,
+            "arcs": 0,
+            "widths_mm": [],
+            "planar_mm": 0,
+            "layer_mm": {}
+          },
+          "added": {
+            "vias": 2,
+            "via_sizes_mm": {
+              "0.3/0.15": 2
+            },
+            "segments": 21,
+            "arcs": 0,
+            "widths_mm": [
+              0.1
+            ],
+            "planar_mm": 22.645942,
+            "layer_mm": {
+              "B.Cu": 8.335965,
+              "F.Cu": 1.113909,
+              "In4.Cu": 13.196068
+            }
+          }
+        },
+        "PWM3_PI13": {
+          "removed": {
+            "vias": 0,
+            "via_sizes_mm": {},
+            "segments": 0,
+            "arcs": 0,
+            "widths_mm": [],
+            "planar_mm": 0,
+            "layer_mm": {}
+          },
+          "added": {
+            "vias": 1,
+            "via_sizes_mm": {
+              "0.3/0.15": 1
+            },
+            "segments": 14,
+            "arcs": 0,
+            "widths_mm": [
+              0.1
+            ],
+            "planar_mm": 27.796551,
+            "layer_mm": {
+              "F.Cu": 1.436396,
+              "In4.Cu": 26.360155
+            }
+          }
+        },
+        "PWM4_PI14": {
+          "removed": {
+            "vias": 0,
+            "via_sizes_mm": {},
+            "segments": 0,
+            "arcs": 0,
+            "widths_mm": [],
+            "planar_mm": 0,
+            "layer_mm": {}
+          },
+          "added": {
+            "vias": 3,
+            "via_sizes_mm": {
+              "0.35/0.15": 3
+            },
+            "segments": 9,
+            "arcs": 0,
+            "widths_mm": [
+              0.115
+            ],
+            "planar_mm": 18.656907,
+            "layer_mm": {
+              "F.Cu": 2.447056,
+              "In4.Cu": 16.20985
+            }
+          }
+        }
+      }
+    }
+  },
+  "rip_up": {
+    "sha256": "6249c2b745370b329f4e67d3bffa417c5fbd0d247a5aa9d584571e098c28027e",
+    "refill_opens": 84,
+    "refill_violations": {},
+    "changes": [
+      {
+        "net": "GPIO_PI2",
+        "before": 2,
+        "after": 1,
+        "pad_state": "complete"
+      },
+      {
+        "net": "I2C0_SDA_PI6",
+        "before": 2,
+        "after": 1,
+        "pad_state": "complete"
+      },
+      {
+        "net": "I2C2_SCL_PI9",
+        "before": 2,
+        "after": 1,
+        "pad_state": "complete"
+      }
+    ],
+    "splits": [],
+    "scope": {
+      "before_sha256": "7f575c19cb7ad826b5c61431e6fd5127056d7a49ca8eb370eefb9b98606d3854",
+      "after_sha256": "6249c2b745370b329f4e67d3bffa417c5fbd0d247a5aa9d584571e098c28027e",
+      "within_scope": true,
+      "violations": [],
+      "scope": {
+        "nets": [
+          "GPIO_PI2",
+          "I2C0_SDA_PI6",
+          "I2C2_SCL_PI9",
+          "SPI1_MOSI"
+        ],
+        "rip_up": [
+          "SPI1_MOSI"
+        ],
+        "layers": [
+          "B.Cu",
+          "F.Cu",
+          "In2.Cu"
+        ],
+        "min_width_mm": 0.1,
+        "through_vias_mm": [
+          [
+            0.3,
+            0.15
+          ],
+          [
+            0.35,
+            0.15
+          ],
+          [
+            0.4,
+            0.2
+          ],
+          [
+            0.45,
+            0.25
+          ]
+        ]
+      },
+      "unchanged_targets": [],
+      "changes": {
+        "GPIO_PI2": {
+          "removed": {
+            "vias": 0,
+            "via_sizes_mm": {},
+            "segments": 0,
+            "arcs": 0,
+            "widths_mm": [],
+            "planar_mm": 0,
+            "layer_mm": {}
+          },
+          "added": {
+            "vias": 3,
+            "via_sizes_mm": {
+              "0.35/0.15": 3
+            },
+            "segments": 9,
+            "arcs": 0,
+            "widths_mm": [
+              0.11
+            ],
+            "planar_mm": 24.223023,
+            "layer_mm": {
+              "B.Cu": 18.212615,
+              "F.Cu": 0.459619,
+              "In2.Cu": 5.550788
+            }
+          }
+        },
+        "I2C0_SDA_PI6": {
+          "removed": {
+            "vias": 0,
+            "via_sizes_mm": {},
+            "segments": 0,
+            "arcs": 0,
+            "widths_mm": [],
+            "planar_mm": 0,
+            "layer_mm": {}
+          },
+          "added": {
+            "vias": 2,
+            "via_sizes_mm": {
+              "0.35/0.15": 2
+            },
+            "segments": 15,
+            "arcs": 0,
+            "widths_mm": [
+              0.11
+            ],
+            "planar_mm": 11.18792,
+            "layer_mm": {
+              "F.Cu": 9.199443,
+              "In2.Cu": 1.988478
+            }
+          }
+        },
+        "I2C2_SCL_PI9": {
+          "removed": {
+            "vias": 0,
+            "via_sizes_mm": {},
+            "segments": 0,
+            "arcs": 0,
+            "widths_mm": [],
+            "planar_mm": 0,
+            "layer_mm": {}
+          },
+          "added": {
+            "vias": 3,
+            "via_sizes_mm": {
+              "0.35/0.15": 3
+            },
+            "segments": 13,
+            "arcs": 0,
+            "widths_mm": [
+              0.11
+            ],
+            "planar_mm": 14.546246,
+            "layer_mm": {
+              "B.Cu": 7.011575,
+              "F.Cu": 0.247487,
+              "In2.Cu": 7.287184
+            }
+          }
+        },
+        "SPI1_MOSI": {
+          "removed": {
+            "vias": 2,
+            "via_sizes_mm": {
+              "0.4/0.2": 2
+            },
+            "segments": 11,
+            "arcs": 0,
+            "widths_mm": [
+              0.1
+            ],
+            "planar_mm": 23.113139,
+            "layer_mm": {
+              "F.Cu": 2.254521,
+              "In2.Cu": 20.858617
+            }
+          },
+          "added": {
+            "vias": 3,
+            "via_sizes_mm": {
+              "0.35/0.15": 3
+            },
+            "segments": 15,
+            "arcs": 0,
+            "widths_mm": [
+              0.11
+            ],
+            "planar_mm": 19.685155,
+            "layer_mm": {
+              "F.Cu": 0.982843,
+              "In2.Cu": 18.702312
+            }
+          }
+        }
+      }
+    }
+  },
+  "locked": {
+    "sha256": "ac9877b58e63b993927472b96c272accbd1f0db24bd150d58c8f17a5619698dc",
+    "refill_opens": 85,
+    "refill_violations": {},
+    "changes": [
+      {
+        "net": "I2C2_SCL_PI9",
+        "before": 2,
+        "after": 1,
+        "pad_state": "complete"
+      },
+      {
+        "net": "I2C2_SDA_PI10",
+        "before": 2,
+        "after": 1,
+        "pad_state": "complete"
+      }
+    ],
+    "splits": [],
+    "scope": {
+      "before_sha256": "7f575c19cb7ad826b5c61431e6fd5127056d7a49ca8eb370eefb9b98606d3854",
+      "after_sha256": "ac9877b58e63b993927472b96c272accbd1f0db24bd150d58c8f17a5619698dc",
+      "within_scope": true,
+      "violations": [],
+      "scope": {
+        "nets": [
+          "I2C2_SCL_PI9",
+          "I2C2_SDA_PI10"
+        ],
+        "rip_up": [],
+        "layers": [
+          "B.Cu",
+          "F.Cu",
+          "In2.Cu"
+        ],
+        "min_width_mm": 0.1,
+        "through_vias_mm": [
+          [
+            0.3,
+            0.15
+          ],
+          [
+            0.35,
+            0.15
+          ],
+          [
+            0.4,
+            0.2
+          ],
+          [
+            0.45,
+            0.25
+          ]
+        ]
+      },
+      "unchanged_targets": [],
+      "changes": {
+        "I2C2_SCL_PI9": {
+          "removed": {
+            "vias": 0,
+            "via_sizes_mm": {},
+            "segments": 0,
+            "arcs": 0,
+            "widths_mm": [],
+            "planar_mm": 0,
+            "layer_mm": {}
+          },
+          "added": {
+            "vias": 2,
+            "via_sizes_mm": {
+              "0.3/0.15": 2
+            },
+            "segments": 14,
+            "arcs": 0,
+            "widths_mm": [
+              0.1
+            ],
+            "planar_mm": 13.028175,
+            "layer_mm": {
+              "B.Cu": 5.089518,
+              "F.Cu": 3.239949,
+              "In2.Cu": 4.698707
+            }
+          }
+        },
+        "I2C2_SDA_PI10": {
+          "removed": {
+            "vias": 0,
+            "via_sizes_mm": {},
+            "segments": 0,
+            "arcs": 0,
+            "widths_mm": [],
+            "planar_mm": 0,
+            "layer_mm": {}
+          },
+          "added": {
+            "vias": 2,
+            "via_sizes_mm": {
+              "0.35/0.15": 2
+            },
+            "segments": 16,
+            "arcs": 0,
+            "widths_mm": [
+              0.11
+            ],
+            "planar_mm": 12.956423,
+            "layer_mm": {
+              "F.Cu": 11.003301,
+              "In2.Cu": 1.953122
+            }
+          }
+        }
+      }
+    }
+  },
+  "rip_up_checks": {
+    "before_sha256": "7f575c19cb7ad826b5c61431e6fd5127056d7a49ca8eb370eefb9b98606d3854",
+    "after_sha256": "6249c2b745370b329f4e67d3bffa417c5fbd0d247a5aa9d584571e098c28027e",
+    "within_scope": false,
+    "violations": [
+      {
+        "uuid": "0620a0d4-8692-4666-b5f9-0c6cfc1ef878",
+        "net": "SPI1_MOSI",
+        "reason": "rip-up not allowed"
+      },
+      {
+        "uuid": "41a8f686-f81a-4e10-ab0d-e689e030ca8f",
+        "net": "SPI1_MOSI",
+        "reason": "rip-up not allowed"
+      },
+      {
+        "uuid": "55250c93-bab5-4a35-8c58-4dee83eef82e",
+        "net": "SPI1_MOSI",
+        "reason": "rip-up not allowed"
+      },
+      {
+        "uuid": "5536a6b7-8a10-4e25-bf44-85ae15c53275",
+        "net": "SPI1_MOSI",
+        "reason": "rip-up not allowed"
+      },
+      {
+        "uuid": "651ae116-252e-47fc-9f54-7e8a05170a5c",
+        "net": "SPI1_MOSI",
+        "reason": "rip-up not allowed"
+      },
+      {
+        "uuid": "69528809-0f9e-4e90-9ad2-6f8ccdc2a295",
+        "net": "SPI1_MOSI",
+        "reason": "rip-up not allowed"
+      },
+      {
+        "uuid": "8ed07ac0-fdc9-407c-ae54-2f1de0886c30",
+        "net": "SPI1_MOSI",
+        "reason": "rip-up not allowed"
+      },
+      {
+        "uuid": "9b70a1c1-8d64-43c7-ac58-65a3563eeddf",
+        "net": "SPI1_MOSI",
+        "reason": "rip-up not allowed"
+      },
+      {
+        "uuid": "b95292f4-5d30-4ef4-9308-371aadb0df9d",
+        "net": "SPI1_MOSI",
+        "reason": "rip-up not allowed"
+      },
+      {
+        "uuid": "baba5462-1a60-46f1-8991-f0b00d9285eb",
+        "net": "SPI1_MOSI",
+        "reason": "rip-up not allowed"
+      },
+      {
+        "uuid": "bc007838-1474-4eae-a441-c13aef5d730a",
+        "net": "SPI1_MOSI",
+        "reason": "rip-up not allowed"
+      },
+      {
+        "uuid": "e26dfc18-d329-466f-b74b-d0ec353068fb",
+        "net": "SPI1_MOSI",
+        "reason": "rip-up not allowed"
+      },
+      {
+        "uuid": "f6a55ba3-378c-425d-aaf8-f5fff6a3f51b",
+        "net": "SPI1_MOSI",
+        "reason": "rip-up not allowed"
+      }
+    ],
+    "scope": {
+      "nets": [
+        "GPIO_PI2",
+        "I2C0_SDA_PI6",
+        "I2C2_SCL_PI9",
+        "SPI1_MOSI"
+      ],
+      "rip_up": [],
+      "layers": [
+        "B.Cu",
+        "F.Cu",
+        "In2.Cu"
+      ],
+      "min_width_mm": 0.1,
+      "through_vias_mm": [
+        [
+          0.3,
+          0.15
+        ],
+        [
+          0.35,
+          0.15
+        ],
+        [
+          0.4,
+          0.2
+        ],
+        [
+          0.45,
+          0.25
+        ]
+      ]
+    },
+    "unchanged_targets": [],
+    "changes": {
+      "GPIO_PI2": {
+        "removed": {
+          "vias": 0,
+          "via_sizes_mm": {},
+          "segments": 0,
+          "arcs": 0,
+          "widths_mm": [],
+          "planar_mm": 0,
+          "layer_mm": {}
+        },
+        "added": {
+          "vias": 3,
+          "via_sizes_mm": {
+            "0.35/0.15": 3
+          },
+          "segments": 9,
+          "arcs": 0,
+          "widths_mm": [
+            0.11
+          ],
+          "planar_mm": 24.223023,
+          "layer_mm": {
+            "B.Cu": 18.212615,
+            "F.Cu": 0.459619,
+            "In2.Cu": 5.550788
+          }
+        }
+      },
+      "I2C0_SDA_PI6": {
+        "removed": {
+          "vias": 0,
+          "via_sizes_mm": {},
+          "segments": 0,
+          "arcs": 0,
+          "widths_mm": [],
+          "planar_mm": 0,
+          "layer_mm": {}
+        },
+        "added": {
+          "vias": 2,
+          "via_sizes_mm": {
+            "0.35/0.15": 2
+          },
+          "segments": 15,
+          "arcs": 0,
+          "widths_mm": [
+            0.11
+          ],
+          "planar_mm": 11.18792,
+          "layer_mm": {
+            "F.Cu": 9.199443,
+            "In2.Cu": 1.988478
+          }
+        }
+      },
+      "I2C2_SCL_PI9": {
+        "removed": {
+          "vias": 0,
+          "via_sizes_mm": {},
+          "segments": 0,
+          "arcs": 0,
+          "widths_mm": [],
+          "planar_mm": 0,
+          "layer_mm": {}
+        },
+        "added": {
+          "vias": 3,
+          "via_sizes_mm": {
+            "0.35/0.15": 3
+          },
+          "segments": 13,
+          "arcs": 0,
+          "widths_mm": [
+            0.11
+          ],
+          "planar_mm": 14.546246,
+          "layer_mm": {
+            "B.Cu": 7.011575,
+            "F.Cu": 0.247487,
+            "In2.Cu": 7.287184
+          }
+        }
+      },
+      "SPI1_MOSI": {
+        "removed": {
+          "vias": 2,
+          "via_sizes_mm": {
+            "0.4/0.2": 2
+          },
+          "segments": 11,
+          "arcs": 0,
+          "widths_mm": [
+            0.1
+          ],
+          "planar_mm": 23.113139,
+          "layer_mm": {
+            "F.Cu": 2.254521,
+            "In2.Cu": 20.858617
+          }
+        },
+        "added": {
+          "vias": 3,
+          "via_sizes_mm": {
+            "0.35/0.15": 3
+          },
+          "segments": 15,
+          "arcs": 0,
+          "widths_mm": [
+            0.11
+          ],
+          "planar_mm": 19.685155,
+          "layer_mm": {
+            "F.Cu": 0.982843,
+            "In2.Cu": 18.702312
+          }
+        }
+      }
+    }
+  },
+  "spi_rail": {
+    "+3V3/module/0.09": {
+      "A": {
+        "L2.2": -0.5,
+        "U7.12": 0.1,
+        "UW1.9": 0.2,
+        "UW1.22": 0.2
+      },
+      "peak_path": {
+        "source": "L2.2",
+        "load": "UW1.9",
+        "drop_mV": 44.37260647644127
+      },
+      "millivolts": {
+        "U7.12": 8.794467846267068,
+        "UW1.9": 44.37260647644127,
+        "UW1.22": 44.26287278893767
+      },
+      "loss_mW": 18.60654293642146,
+      "other_islands": [
+        "R4.1",
+        "R6.1",
+        "RC1.1"
+      ]
+    },
+    "+3V3/VCC_PG_10mA/0.09": {
+      "A": {
+        "L2.2": -0.51,
+        "U7.12": 0.1,
+        "UW1.9": 0.2,
+        "UW1.22": 0.2,
+        "U1.D7": 0.01
+      },
+      "peak_path": {
+        "source": "L2.2",
+        "load": "UW1.9",
+        "drop_mV": 45.42168316362621
+      },
+      "millivolts": {
+        "U7.12": 8.960996108495475,
+        "UW1.9": 45.42168316362621,
+        "UW1.22": 45.316116175018756,
+        "U1.D7": 45.29868319724247
+      },
+      "loss_mW": 19.496646628025715,
+      "other_islands": [
+        "R4.1",
+        "R6.1",
+        "RC1.1"
+      ]
+    },
+    "+3V3/VCC_PG_50mA/0.09": {
+      "A": {
+        "L2.2": -0.55,
+        "U7.12": 0.1,
+        "UW1.9": 0.2,
+        "UW1.22": 0.2,
+        "U1.D7": 0.05
+      },
+      "peak_path": {
+        "source": "L2.2",
+        "load": "U1.D7",
+        "drop_mV": 51.6466796358023
+      },
+      "millivolts": {
+        "U7.12": 9.627109157409068,
+        "UW1.9": 49.61798991236573,
+        "UW1.22": 49.5290897193431,
+        "U1.D7": 51.6466796358023
+      },
+      "loss_mW": 23.374461222089245,
+      "other_islands": [
+        "R4.1",
+        "R6.1",
+        "RC1.1"
+      ]
+    },
+    "+3V3/VCC_PG_100mA/0.09": {
+      "A": {
+        "L2.2": -0.6000000000000001,
+        "U7.12": 0.1,
+        "UW1.9": 0.2,
+        "UW1.22": 0.2,
+        "U1.D7": 0.1
+      },
+      "peak_path": {
+        "source": "L2.2",
+        "load": "U1.D7",
+        "drop_mV": 59.58167518400214
+      },
+      "millivolts": {
+        "U7.12": 10.45975046855108,
+        "UW1.9": 54.86337334829022,
+        "UW1.22": 54.795306649748504,
+        "U1.D7": 59.58167518400214
+      },
+      "loss_mW": 28.935879076873547,
+      "other_islands": [
+        "R4.1",
+        "R6.1",
+        "RC1.1"
+      ]
+    },
+    "+3V3/module/0.045": {
+      "A": {
+        "L2.2": -0.5,
+        "U7.12": 0.1,
+        "UW1.9": 0.2,
+        "UW1.22": 0.2
+      },
+      "peak_path": {
+        "source": "L2.2",
+        "load": "UW1.9",
+        "drop_mV": 44.720965486445316
+      },
+      "millivolts": {
+        "U7.12": 8.822645991695648,
+        "UW1.9": 44.720965486445316,
+        "UW1.22": 44.610393857726486
+      },
+      "loss_mW": 18.748536665868322,
+      "other_islands": [
+        "R4.1",
+        "R6.1",
+        "RC1.1"
+      ]
+    },
+    "+3V3/VCC_PG_10mA/0.045": {
+      "A": {
+        "L2.2": -0.51,
+        "U7.12": 0.1,
+        "UW1.9": 0.2,
+        "UW1.22": 0.2,
+        "U1.D7": 0.01
+      },
+      "peak_path": {
+        "source": "L2.2",
+        "load": "UW1.9",
+        "drop_mV": 45.778552997667326
+      },
+      "millivolts": {
+        "U7.12": 8.989680174206264,
+        "UW1.9": 45.778552997667326,
+        "UW1.22": 45.67215023884756,
+        "U1.D7": 45.655482393939316
+      },
+      "loss_mW": 19.645663699180403,
+      "other_islands": [
+        "R4.1",
+        "R6.1",
+        "RC1.1"
+      ]
+    },
+    "+3V3/VCC_PG_50mA/0.045": {
+      "A": {
+        "L2.2": -0.55,
+        "U7.12": 0.1,
+        "UW1.9": 0.2,
+        "UW1.22": 0.2,
+        "U1.D7": 0.05
+      },
+      "peak_path": {
+        "source": "L2.2",
+        "load": "U1.D7",
+        "drop_mV": 52.048533281774176
+      },
+      "millivolts": {
+        "U7.12": 9.65781690424877,
+        "UW1.9": 50.0089030425559,
+        "UW1.22": 49.91917576333203,
+        "U1.D7": 52.048533281774176
+      },
+      "loss_mW": 23.553824380676424,
+      "other_islands": [
+        "R4.1",
+        "R6.1",
+        "RC1.1"
+      ]
+    },
+    "+3V3/VCC_PG_100mA/0.045": {
+      "A": {
+        "L2.2": -0.6000000000000001,
+        "U7.12": 0.1,
+        "UW1.9": 0.2,
+        "UW1.22": 0.2,
+        "U1.D7": 0.1
+      },
+      "peak_path": {
+        "source": "L2.2",
+        "load": "U1.D7",
+        "drop_mV": 60.039846891567755
+      },
+      "millivolts": {
+        "U7.12": 10.492987816801914,
+        "UW1.9": 55.29684059866648,
+        "UW1.22": 55.22795766893762,
+        "U1.D7": 60.039846891567755
+      },
+      "loss_mW": 29.15824346610306,
+      "other_islands": [
+        "R4.1",
+        "R6.1",
+        "RC1.1"
+      ]
+    },
+    "+0V9_VDD_SYS/1A/0.09": {
+      "A": {
+        "LP1.2": -1.0,
+        "U1.F10": 0.09090909090909091,
+        "U1.F11": 0.09090909090909091,
+        "U1.F12": 0.09090909090909091,
+        "U1.F13": 0.09090909090909091,
+        "U1.F8": 0.09090909090909091,
+        "U1.F9": 0.09090909090909091,
+        "U1.G10": 0.09090909090909091,
+        "U1.G11": 0.09090909090909091,
+        "U1.G12": 0.09090909090909091,
+        "U1.G8": 0.09090909090909091,
+        "U1.G9": 0.09090909090909091
+      },
+      "peak_path": {
+        "source": "LP1.2",
+        "load": "U1.F13",
+        "drop_mV": 23.96815301084228
+      },
+      "millivolts": {
+        "U1.F10": 23.27280199905258,
+        "U1.F11": 23.498312295967516,
+        "U1.F12": 23.917133522756846,
+        "U1.F13": 23.96815301084228,
+        "U1.F8": 23.213691173337345,
+        "U1.F9": 23.307288940091237,
+        "U1.G10": 23.410726203460918,
+        "U1.G11": 23.829878905086744,
+        "U1.G12": 23.929038100729848,
+        "U1.G8": 23.38123158086964,
+        "U1.G9": 23.456013294614774
+      },
+      "loss_mW": 23.56220628264331,
+      "other_islands": []
+    },
+    "+0V9_VDD_SYS/1A/0.045": {
+      "A": {
+        "LP1.2": -1.0,
+        "U1.F10": 0.09090909090909091,
+        "U1.F11": 0.09090909090909091,
+        "U1.F12": 0.09090909090909091,
+        "U1.F13": 0.09090909090909091,
+        "U1.F8": 0.09090909090909091,
+        "U1.F9": 0.09090909090909091,
+        "U1.G10": 0.09090909090909091,
+        "U1.G11": 0.09090909090909091,
+        "U1.G12": 0.09090909090909091,
+        "U1.G8": 0.09090909090909091,
+        "U1.G9": 0.09090909090909091
+      },
+      "peak_path": {
+        "source": "LP1.2",
+        "load": "U1.F13",
+        "drop_mV": 24.34653893125699
+      },
+      "millivolts": {
+        "U1.F10": 23.644930074643646,
+        "U1.F11": 23.871896253921868,
+        "U1.F12": 24.295199980538715,
+        "U1.F13": 24.34653893125699,
+        "U1.F8": 23.587176814180328,
+        "U1.F9": 23.68122510205014,
+        "U1.G10": 23.78385744276502,
+        "U1.G11": 24.20715954770224,
+        "U1.G12": 24.30707377336557,
+        "U1.G8": 23.755893463675235,
+        "U1.G9": 23.83066199962261
+      },
+      "loss_mW": 23.937419397219685,
+      "other_islands": []
+    },
+    "+0V9_VDD_CPU/1A/0.09": {
+      "A": {
+        "LP2.2": -1.0,
+        "U1.H8": 0.14285714285714285,
+        "U1.H9": 0.14285714285714285,
+        "U1.J10": 0.14285714285714285,
+        "U1.J11": 0.14285714285714285,
+        "U1.J8": 0.14285714285714285,
+        "U1.J9": 0.14285714285714285,
+        "U1.L8": 0.14285714285714285
+      },
+      "peak_path": {
+        "source": "LP2.2",
+        "load": "U1.H9",
+        "drop_mV": 33.54983591808241
+      },
+      "millivolts": {
+        "U1.H8": 33.299360830701936,
+        "U1.H9": 33.54983591808241,
+        "U1.J10": 33.196654444117016,
+        "U1.J11": 33.48829219646735,
+        "U1.J8": 32.796339652408456,
+        "U1.J9": 33.05094113091574,
+        "U1.L8": 32.97612816759928
+      },
+      "loss_mW": 33.193936074186,
+      "other_islands": []
+    },
+    "+0V9_VDD_CPU/1A/0.045": {
+      "A": {
+        "LP2.2": -1.0,
+        "U1.H8": 0.14285714285714285,
+        "U1.H9": 0.14285714285714285,
+        "U1.J10": 0.14285714285714285,
+        "U1.J11": 0.14285714285714285,
+        "U1.J8": 0.14285714285714285,
+        "U1.J9": 0.14285714285714285,
+        "U1.L8": 0.14285714285714285
+      },
+      "peak_path": {
+        "source": "LP2.2",
+        "load": "U1.H9",
+        "drop_mV": 33.62845678744232
+      },
+      "millivolts": {
+        "U1.H8": 33.37623525224901,
+        "U1.H9": 33.62845678744232,
+        "U1.J10": 33.27432124821861,
+        "U1.J11": 33.56953177445327,
+        "U1.J8": 32.87141673001366,
+        "U1.J9": 33.127694537612534,
+        "U1.L8": 33.04938492299175
+      },
+      "loss_mW": 33.271005775909245,
+      "other_islands": []
+    },
+    "+1V8/20mA_each/0.09": {
+      "A": {
+        "U2.15": -0.14,
+        "U1.D11": 0.02,
+        "U1.D12": 0.02,
+        "U1.D18": 0.02,
+        "U1.F18": 0.02,
+        "U1.H17": 0.02,
+        "U1.H20": 0.02,
+        "U1.L14": 0.02
+      },
+      "peak_path": {
+        "source": "U2.15",
+        "load": "U1.D18",
+        "drop_mV": 21.815417253251805
+      },
+      "millivolts": {
+        "U1.D11": 16.845206484824722,
+        "U1.D12": 17.15390963873246,
+        "U1.D18": 21.815417253251805,
+        "U1.F18": 21.75746734893976,
+        "U1.H17": 21.385658362361443,
+        "U1.H20": 21.719821218241925,
+        "U1.L14": 20.308640654489036
+      },
+      "loss_mW": 2.8197224340317533,
+      "other_islands": []
+    },
+    "+1V8/20mA_each/0.045": {
+      "A": {
+        "U2.15": -0.14,
+        "U1.D11": 0.02,
+        "U1.D12": 0.02,
+        "U1.D18": 0.02,
+        "U1.F18": 0.02,
+        "U1.H17": 0.02,
+        "U1.H20": 0.02,
+        "U1.L14": 0.02
+      },
+      "peak_path": {
+        "source": "U2.15",
+        "load": "U1.D18",
+        "drop_mV": 21.865286691954786
+      },
+      "millivolts": {
+        "U1.D11": 16.88948280566375,
+        "U1.D12": 17.198213523286118,
+        "U1.D18": 21.865286691954786,
+        "U1.F18": 21.80732712541237,
+        "U1.H17": 21.434623136856807,
+        "U1.H20": 21.769262072279947,
+        "U1.L14": 20.35678462606888
+      },
+      "loss_mW": 2.826419592414641,
+      "other_islands": []
+    }
+  },
+  "center_trials": {
+    "iic1": {
+      "errors": [
+        "Clearance violation (rule 'bga_neckdown' clearance 0.0900 mm; actual 0.0812 mm)",
+        "Clearance violation (rule 'bga_neckdown' clearance 0.0900 mm; actual 0.0812 mm)"
+      ]
+    },
+    "iic2": {
+      "errors": [
+        "Clearance violation (rule 'bga_neckdown' clearance 0.0900 mm; actual 0.0885 mm)",
+        "Hole clearance violation (board setup constraints hole clearance 0.2000 mm; actual 0.1885 mm)"
+      ]
+    },
+    "iic3": {
+      "errors": [
+        "Hole clearance violation (board setup constraints hole clearance 0.2000 mm; actual 0.1935 mm)",
+        "Hole clearance violation (board setup constraints hole clearance 0.2000 mm; actual 0.1935 mm)"
+      ]
+    },
+    "iic4": {
+      "errors": [
+        "Clearance violation (rule 'bga_neckdown' clearance 0.0900 mm; actual 0.0856 mm)",
+        "Hole clearance violation (board setup constraints hole clearance 0.2000 mm; actual 0.1956 mm)",
+        "Hole clearance violation (board setup constraints hole clearance 0.2000 mm; actual 0.1956 mm)",
+        "Hole clearance violation (board setup constraints hole clearance 0.2000 mm; actual 0.1956 mm)",
+        "Hole clearance violation (board setup constraints hole clearance 0.2000 mm; actual 0.1956 mm)",
+        "Hole clearance violation (board setup constraints hole clearance 0.2000 mm; actual 0.1956 mm)",
+        "Hole clearance violation (board setup constraints hole clearance 0.2000 mm; actual 0.1956 mm)",
+        "Hole clearance violation (board setup constraints hole clearance 0.2000 mm; actual 0.1856 mm)"
+      ]
+    },
+    "iic5": {
+      "errors": []
+    }
+  }
+}

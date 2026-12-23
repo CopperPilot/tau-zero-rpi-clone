@@ -1,0 +1,95 @@
+{
+  "before_sha256": "7f575c19cb7ad826b5c61431e6fd5127056d7a49ca8eb370eefb9b98606d3854",
+  "after_sha256": "bd9555073f0bc1add50a97fae92a2d232d8efaae0063545d22c7391b78881e11",
+  "within_scope": true,
+  "violations": [],
+  "scope": {
+    "nets": [
+      "I2C2_SCL_PI9",
+      "I2C2_SDA_PI10"
+    ],
+    "rip_up": [],
+    "layers": [
+      "B.Cu",
+      "F.Cu",
+      "In2.Cu"
+    ],
+    "min_width_mm": 0.1,
+    "through_vias_mm": [
+      [
+        0.3,
+        0.15
+      ],
+      [
+        0.35,
+        0.15
+      ],
+      [
+        0.4,
+        0.2
+      ],
+      [
+        0.45,
+        0.25
+      ]
+    ]
+  },
+  "unchanged_targets": [],
+  "changes": {
+    "I2C2_SCL_PI9": {
+      "removed": {
+        "vias": 0,
+        "via_sizes_mm": {},
+        "segments": 0,
+        "arcs": 0,
+        "widths_mm": [],
+        "planar_mm": 0,
+        "layer_mm": {}
+      },
+      "added": {
+        "vias": 2,
+        "via_sizes_mm": {
+          "0.35/0.15": 2
+        },
+        "segments": 14,
+        "arcs": 0,
+        "widths_mm": [
+          0.13
+        ],
+        "planar_mm": 14.073216,
+        "layer_mm": {
+          "B.Cu": 6.021313,
+          "F.Cu": 3.363552,
+          "In2.Cu": 4.688351
+        }
+      }
+    },
+    "I2C2_SDA_PI10": {
+      "removed": {
+        "vias": 0,
+        "via_sizes_mm": {},
+        "segments": 0,
+        "arcs": 0,
+        "widths_mm": [],
+        "planar_mm": 0,
+        "layer_mm": {}
+      },
+      "added": {
+        "vias": 2,
+        "via_sizes_mm": {
+          "0.35/0.15": 2
+        },
+        "segments": 16,
+        "arcs": 0,
+        "widths_mm": [
+          0.13
+        ],
+        "planar_mm": 13.841014,
+        "layer_mm": {
+          "F.Cu": 12.03057,
+          "In2.Cu": 1.810445
+        }
+      }
+    }
+  }
+}
