@@ -484,3 +484,7 @@ e10d3553 closes three of 90 opens with no splits and no other KiCad violations. 
 ### 23 Dec 2026 · [Buck loop and both load switches](switches-v321/README.md)
 
 5e290101 retains 87 opens with no splits or other KiCad findings. LX drops from 8.832 mm to 3.093 mm including barrel distance. The prior three switch layout failures clear. The verified new bypass costs $0.0685 for five at captured component rates. JLCDFM processed the intermediate 49cececd board at 714/780. The 5e290101 result is pending. Fabrication remains on hold.
+
+### 23 Dec 2026 · [I²C2 header and rejected CPU cuts](gpio-v322/README.md)
+
+ba6206fe takes 87 → 85 opens and retains zero saved/refilled rule and parity violations, warnings and ERC findings. U1.D5 and L5 reach header pins 28 and 27. Reject a nominal 80-open state because the CPU supply splits four ways. The radio aperture and factory analysis remain open. Fabrication hold.
