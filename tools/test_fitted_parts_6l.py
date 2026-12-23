@@ -11,7 +11,7 @@ def test_fitted_pin_and_land_tables():
     assert result.status == "PASS", result.findings
     diodes = {"ED2", "ED3", "ED4", "ED13", "ED14"}
     assert {k: row["matched"] for k, row in result.metrics["pin_tables"].items()} == {
-        "U7": 12, "UD1": 96, "UW1": 47, "ED11": 6, "ED12": 6, **dict.fromkeys(diodes, 2)}
+        "U3": 5, "L2": 2, "U4": 6, "U5": 6, "U7": 12, "UD1": 96, "UW1": 47, "ED11": 6, "ED12": 6, **dict.fromkeys(diodes, 2)}
     assert diodes <= set(result.metrics["spacing_screen"]["evaluated_refs"])
     assert {"U7", "UW1", "ED11", "ED12"} <= set(result.metrics["spacing_screen"]["evaluated_refs"])
     data = json.loads((parts.ROOT / "rea/parts-6l.json").read_text())
@@ -84,3 +84,20 @@ def test_cc_diodes_and_ground_returns():
         assert drawing["lands"][i] == dict(at=[x, 0], size=[.4, .7], shape="roundrect", corner_ratio=.125)
         assert drawing["mask_margin_mm"][i] == .05
         assert drawing["separate_paste"][i] == dict(at=[x, 0], size=[.3, .6])
+
+
+def test_bottom_switches_and_silergy_map():
+    import subprocess
+    import sys
+
+    data = json.loads((parts.ROOT / "rea/parts-6l.json").read_text())
+    rows = data["pin_tables"]
+    for ref in ("U4", "U5"):
+        pins = rows[ref]["pins"]
+        assert pins["C1"]["net"] == "GND" and pins["C2"]["name"] == "ILIM"
+        assert pins["B1"]["net"] == "+5V" and pins["B2"]["kind"] == "power_out"
+        assert pins["A1"]["name"] == "ON" and pins["A2"]["net"] is None
+    assert rows["U3"]["pins"]["3"]["net"] == rows["L2"]["pins"]["1"]["net"] == "Net-(U3-LX)"
+    assert rows["L2"]["pins"]["2"]["net"] == "+3V3"
+    subprocess.run([sys.executable, str(parts.ROOT / "tools/check_pinmaps.py"), "--shared-six-layer"],
+                   check=True, stdout=subprocess.DEVNULL)

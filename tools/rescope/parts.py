@@ -1,4 +1,4 @@
-"""Audit the fitted memory, radio, USB controller and protectors against independent source tables and drawings."""
+"""Audit the fitted power, memory, radio and USB parts against independent source tables and drawings."""
 from __future__ import annotations
 
 import argparse
@@ -18,15 +18,26 @@ def audit(root=ROOT, tables=ROOT / "rea/parts-6l.json"):
     register = json.loads(tables.read_text())
     specs = {ref: pin_table.Table.model_validate(row) for ref, row in register["pin_tables"].items()}
     drawings = {name: lands.Drawing.model_validate(row) for name, row in register["land_patterns"].items()}
-    expected = {"U7": 12, "UD1": 96, "UW1": 47, "ED11": 6, "ED12": 6, **dict.fromkeys(SHUNTS, 2)}
+    legacy = json.loads((root / "rea/critical.json").read_text())["land_patterns"]
+    placements = json.loads((root / "rea/lands-6l.json").read_text())
+    for name, digest in register["shared_land_patterns"].items():
+        drawing, assignment = legacy[name], placements[name]
+        if (drawing["sha256"] != digest or name in drawings
+                or set(assignment) != {"parts", "bottom_refs"}
+                or assignment["parts"] != drawing["parts"]):
+            raise ValueError(f"Changed shared drawing {name}")
+        drawings[name] = lands.Drawing.model_validate({**drawing, **assignment})
+    expected = {"U3": 5, "L2": 2, "U4": 6, "U5": 6, "U7": 12, "UD1": 96, "UW1": 47, "ED11": 6, "ED12": 6, **dict.fromkeys(SHUNTS, 2)}
     if {ref: len(t.pins) for ref, t in specs.items()} != expected:
-        raise ValueError("Require TI, Samsung, AMPAK, both ST and five Nexperia protectors")
+        raise ValueError("Require regulator, inductor, switches, controller, Samsung, AMPAK, both ST and five Nexperia protectors")
     registered = {ref: (code, set(d.lands)) for d in drawings.values() for ref, code in d.parts.items()}
+    if sum(len(d.parts) for d in drawings.values()) != len(registered):
+        raise ValueError("Duplicate drawing assignment")
     if registered != {ref: (s.lcsc, set(s.pins)) for ref, s in specs.items()}:
         raise ValueError("Reference drawings must cover the same parts and pins")
     project = root / "hardware" / STEM
     pcb = sexpr.load(project.with_suffix(".kicad_pcb"))
-    result = GateResult("parts-6l", "electrical", "Fitted memory, radio, USB controller and protectors")
+    result = GateResult("parts-6l", "electrical", "Fitted power, memory, radio and USB parts")
     pin_table.check(pcb, project.with_suffix(".kicad_sch"), specs, result)
     lands.check(pcb, drawings, result)
     # The module has a project-local footprint. Preserve the earlier QFN comparison

@@ -19,6 +19,9 @@ def measure(pcb=BOARD, root=ROOT):
              for k, v in json.loads((base / "local-routes-6l.json").read_text()).items()}
     required = {"U6.9-RE2.1", "U6.8-RE2.2", "U7.12-CU7.1", "U7.10-CU7.2",
                 "U2.7-CP11.1", "U2.7-RP6.1", "U7.3-RP4.2"}
+    required.update({"U4.C2-R45.1", "U4.C1-R45.2", "U4.B1-CU4.1", "U4.C1-CU4.2",
+                     "U4.B2-CP27.1", "U5.C2-RH12.1", "U5.C1-RH12.2",
+                     "U3.3-L2.1", "U3.4-C40.1", "U3.5-R40.2", "U3.5-R41.1"})
     if not required <= links.keys() or any("-".join(link.pads) != k for k, link in links.items()):
         raise ValueError("Missing or changed power connection target")
     if (set(profile.switches) != {"U4", "U5", "U6"}

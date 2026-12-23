@@ -32,7 +32,10 @@ def evaluate(erc, saved, fresh, stable, splits):
                 not any(saved[k] for k in ("errors", "warnings", "opens", "parity"))))
 
 
-def measure(root: Path, old: Path | None = None, *, permutation: dict | None = None):
+def measure(root: Path, old: Path | None = None, *, permutation: dict | None = None,
+            additions: dict | None = None):
+    if additions is not None and (old is None or permutation is not None or not additions):
+        raise ValueError("New pads require a baseline and cannot accompany pin reassignment")
     if permutation is not None and old is None:
         raise ValueError("Pin reassignment requires a baseline")
     hw = root / "hardware"
@@ -49,11 +52,15 @@ def measure(root: Path, old: Path | None = None, *, permutation: dict | None = N
     changes = {}
     if old is not None:
         for key in modes:
-            if permutation is None:
+            if additions is not None:
+                delta = rail_islands.compare_added_boards(old, pcb, additions, refill=key == "refill")
+            elif permutation is None:
                 delta = rail_islands.compare_boards(old, pcb, refill=key == "refill")
             else:
                 delta = rail_islands.compare_permuted_boards(old, pcb, permutation, refill=key == "refill")
             changes[key] = {k: delta[k] for k in ("groups_before", "groups_after", "net_changes", "splits")}
+            if additions is not None:
+                changes[key]["additions"] = delta["additions"]
             if permutation is not None:
                 changes[key]["permutation"] = delta["permutation"]
     if digest(pcb) != stamp:
@@ -69,14 +76,21 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=ROOT)
     parser.add_argument("--baseline", type=Path, help="Earlier .kicad_pcb next to its project and custom rules")
-    parser.add_argument("--permutation", type=Path,
-                        help="Explicit within-device signal exchange for this baseline only")
+    mutation = parser.add_mutually_exclusive_group()
+    mutation.add_argument("--additions", type=Path, help="Exact added pad nets and previous anchor pins")
+    mutation.add_argument("--permutation", type=Path,
+                          help="Explicit within-device signal exchange for this baseline only")
     args = parser.parse_args()
     mapping = None
     if args.permutation:
         mapping = json.loads(args.permutation.read_text())
         if not isinstance(mapping, dict) or not mapping or args.baseline is None:
             parser.error("Expected a nonempty pin exchange and --baseline")
-    result = measure(args.root.resolve(), args.baseline, permutation=mapping)
+    added = None
+    if args.additions:
+        added = json.loads(args.additions.read_text())
+        if not isinstance(added, dict) or not added or args.baseline is None:
+            parser.error("Expected nonempty pad additions and --baseline")
+    result = measure(args.root.resolve(), args.baseline, permutation=mapping, additions=added)
     print(json.dumps(result, indent=2))
     raise SystemExit(0 if result["kicad_clean"] else 1)

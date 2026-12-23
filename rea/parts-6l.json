@@ -964,6 +964,133 @@
           "net": "+3V3"
         }
       }
+    },
+    "U3": {
+      "source": "Silergy AN_SY8089/A 0.9A pp 2, 8 and 9, SOT23-5. https://datasheet.lcsc.com/datasheet/pdf/b89d9965f449d2e3580efdbdb3cc709b.pdf",
+      "sha256": "9865cb2aa2ee42cf0a78a64047c6a998f528b217e4fbf830b0a2aba523a49ccc",
+      "lcsc": "C5187495",
+      "mpn": "SY8089AAC",
+      "pins": {
+        "1": {
+          "name": "EN",
+          "kind": "passive",
+          "net": "Net-(U3-EN)"
+        },
+        "2": {
+          "name": "GND",
+          "kind": "passive",
+          "net": "GND"
+        },
+        "3": {
+          "name": "LX",
+          "kind": "passive",
+          "net": "Net-(U3-LX)"
+        },
+        "4": {
+          "name": "IN",
+          "kind": "passive",
+          "net": "+5V"
+        },
+        "5": {
+          "name": "FB",
+          "kind": "passive",
+          "net": "Net-(U3-FB)"
+        }
+      }
+    },
+    "L2": {
+      "source": "Chilisin molding power inductors HEI252012A p27 footprint and HEI252012A-2R2M-Q8 row. Unpolarized. Pin 1 on LX by design. https://datasheet.lcsc.com/datasheet/pdf/da990aa7bb045a9a3e5896c9529471e6.pdf",
+      "sha256": "28af44397025b2bcd05e878c23eab0933c32f6ac932d79d5d4289196395717ae",
+      "lcsc": "C412888",
+      "mpn": "HEI252012A-2R2M-Q8",
+      "pins": {
+        "1": {
+          "name": "1",
+          "kind": "passive",
+          "net": "Net-(U3-LX)"
+        },
+        "2": {
+          "name": "2",
+          "kind": "passive",
+          "net": "+3V3"
+        }
+      }
+    },
+    "U4": {
+      "source": "TI TPS22950 SLVSFJ2B pp 4, 17 and 21–23 YBH0006-C02. https://www.ti.com/lit/ds/symlink/tps22950.pdf",
+      "sha256": "e0f4f5766ba30309af96287e20345b34b38986da59bb0e644bf5401e009c0c66",
+      "lcsc": "C3230039",
+      "mpn": "TPS22950YBHR",
+      "pins": {
+        "A1": {
+          "name": "ON",
+          "kind": "input",
+          "net": "/Dual USB-C Power and Data, Status LEDs/USB1_VBUS_EN"
+        },
+        "A2": {
+          "name": "~{FLT}",
+          "kind": "open_collector",
+          "net": null
+        },
+        "B1": {
+          "name": "VIN",
+          "kind": "power_in",
+          "net": "+5V"
+        },
+        "B2": {
+          "name": "VOUT",
+          "kind": "power_out",
+          "net": "/Dual USB-C Power and Data, Status LEDs/USB1_VBUS"
+        },
+        "C1": {
+          "name": "GND",
+          "kind": "power_in",
+          "net": "GND"
+        },
+        "C2": {
+          "name": "ILIM",
+          "kind": "passive",
+          "net": "Net-(U4-ILIM)"
+        }
+      }
+    },
+    "U5": {
+      "source": "TI TPS22950 SLVSFJ2B pp 4, 17 and 21–23 YBH0006-C02. https://www.ti.com/lit/ds/symlink/tps22950.pdf",
+      "sha256": "e0f4f5766ba30309af96287e20345b34b38986da59bb0e644bf5401e009c0c66",
+      "lcsc": "C3230039",
+      "mpn": "TPS22950YBHR",
+      "pins": {
+        "A1": {
+          "name": "ON",
+          "kind": "input",
+          "net": "+3V3_VCC_IO"
+        },
+        "A2": {
+          "name": "~{FLT}",
+          "kind": "open_collector",
+          "net": null
+        },
+        "B1": {
+          "name": "VIN",
+          "kind": "power_in",
+          "net": "+5V"
+        },
+        "B2": {
+          "name": "VOUT",
+          "kind": "power_out",
+          "net": "/Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/HDMI_5V"
+        },
+        "C1": {
+          "name": "GND",
+          "kind": "power_in",
+          "net": "GND"
+        },
+        "C2": {
+          "name": "ILIM",
+          "kind": "passive",
+          "net": "Net-(U5-ILIM)"
+        }
+      }
     }
   },
   "land_patterns": {
@@ -2975,5 +3102,10 @@
         }
       }
     }
+  },
+  "shared_land_patterns": {
+    "Silergy SY8089AAC": "9865cb2aa2ee42cf0a78a64047c6a998f528b217e4fbf830b0a2aba523a49ccc",
+    "Chilisin HEI252012A": "28af44397025b2bcd05e878c23eab0933c32f6ac932d79d5d4289196395717ae",
+    "TI YBH0006-C02": "e0f4f5766ba30309af96287e20345b34b38986da59bb0e644bf5401e009c0c66"
   }
 }

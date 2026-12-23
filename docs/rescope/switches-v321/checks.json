@@ -1,0 +1,67 @@
+{
+  "sha256": "7f575c19cb7ad826b5c61431e6fd5127056d7a49ca8eb370eefb9b98606d3854",
+  "previous": "f8a059fbb8d672b6145427e789627b45346f7814453c383d8af1815f0d21aac9",
+  "kicad": "10.0.4",
+  "erc": 0,
+  "saved": {
+    "errors": 0,
+    "warnings": 0,
+    "types": {},
+    "opens": 87,
+    "parity": 0
+  },
+  "refill": {
+    "errors": 0,
+    "warnings": 0,
+    "types": {},
+    "opens": 87,
+    "parity": 0
+  },
+  "assigned_pads": 1064,
+  "pad_groups": 392,
+  "refill_stable": true,
+  "changes": {
+    "saved": {
+      "groups_before": 392,
+      "groups_after": 392,
+      "net_changes": [],
+      "splits": [],
+      "additions": [
+        {
+          "uuid": "79d5e7d0-955f-574a-8d9b-c62abf3016d6",
+          "pad": "CU4.1",
+          "net": "+5V",
+          "anchor": "U4.B1"
+        },
+        {
+          "uuid": "92f099e3-0d4b-5714-a465-5f3457119e53",
+          "pad": "CU4.2",
+          "net": "GND",
+          "anchor": "U4.C1"
+        }
+      ]
+    },
+    "refill": {
+      "groups_before": 392,
+      "groups_after": 392,
+      "net_changes": [],
+      "splits": [],
+      "additions": [
+        {
+          "uuid": "79d5e7d0-955f-574a-8d9b-c62abf3016d6",
+          "pad": "CU4.1",
+          "net": "+5V",
+          "anchor": "U4.B1"
+        },
+        {
+          "uuid": "92f099e3-0d4b-5714-a465-5f3457119e53",
+          "pad": "CU4.2",
+          "net": "GND",
+          "anchor": "U4.C1"
+        }
+      ]
+    }
+  },
+  "consistent": true,
+  "kicad_clean": false
+}

@@ -61,5 +61,104 @@
     "net": "/Dual USB-C Power and Data, Status LEDs/PORT_DFP",
     "basis": "Engineering length to host-only mode pull-up.",
     "max_mm": 2.0
+  },
+  "U4.C2-R45.1": {
+    "pads": [
+      "U4.C2",
+      "R45.1"
+    ],
+    "net": "Net-(U4-ILIM)",
+    "basis": "Engineering limit on explicit copper including barrels. TI TPS22950 sections 10.3 and 10.4 call for short, local connections.",
+    "max_mm": 1.1
+  },
+  "U4.C1-R45.2": {
+    "pads": [
+      "U4.C1",
+      "R45.2"
+    ],
+    "net": "GND",
+    "basis": "Engineering limit on explicit copper including barrels. TI TPS22950 sections 10.3 and 10.4 call for short, local connections.",
+    "max_mm": 1.5
+  },
+  "U4.B1-CU4.1": {
+    "pads": [
+      "U4.B1",
+      "CU4.1"
+    ],
+    "net": "+5V",
+    "basis": "Engineering limit on explicit copper including barrels. TI TPS22950 sections 10.3 and 10.4 call for short, local connections.",
+    "max_mm": 1.5
+  },
+  "U4.C1-CU4.2": {
+    "pads": [
+      "U4.C1",
+      "CU4.2"
+    ],
+    "net": "GND",
+    "basis": "Engineering limit on explicit copper including barrels. TI TPS22950 sections 10.3 and 10.4 call for short, local connections.",
+    "max_mm": 1.5
+  },
+  "U4.B2-CP27.1": {
+    "pads": [
+      "U4.B2",
+      "CP27.1"
+    ],
+    "net": "/Dual USB-C Power and Data, Status LEDs/USB1_VBUS",
+    "basis": "Engineering limit on explicit copper including barrels. TI TPS22950 sections 10.3 and 10.4 call for short, local connections.",
+    "max_mm": 2
+  },
+  "U5.C2-RH12.1": {
+    "pads": [
+      "U5.C2",
+      "RH12.1"
+    ],
+    "net": "Net-(U5-ILIM)",
+    "basis": "Engineering limit on explicit copper including barrels. TI TPS22950 sections 10.3 and 10.4 call for short, local connections.",
+    "max_mm": 1.1
+  },
+  "U5.C1-RH12.2": {
+    "pads": [
+      "U5.C1",
+      "RH12.2"
+    ],
+    "net": "GND",
+    "basis": "Engineering limit on explicit copper including barrels. TI TPS22950 sections 10.3 and 10.4 call for short, local connections.",
+    "max_mm": 1.5
+  },
+  "U3.3-L2.1": {
+    "pads": [
+      "U3.3",
+      "L2.1"
+    ],
+    "net": "Net-(U3-LX)",
+    "basis": "Engineering limit on explicit copper including barrels. Silergy AN_SY8089/A p8 calls for nearby L, CIN and feedback components.",
+    "max_mm": 3.25
+  },
+  "U3.4-C40.1": {
+    "pads": [
+      "U3.4",
+      "C40.1"
+    ],
+    "net": "+5V",
+    "basis": "Engineering limit on explicit copper including barrels. Silergy AN_SY8089/A p8 calls for nearby L, CIN and feedback components.",
+    "max_mm": 1.5
+  },
+  "U3.5-R40.2": {
+    "pads": [
+      "U3.5",
+      "R40.2"
+    ],
+    "net": "Net-(U3-FB)",
+    "basis": "Engineering limit on explicit copper including barrels. Silergy AN_SY8089/A p8 calls for nearby L, CIN and feedback components.",
+    "max_mm": 1.5
+  },
+  "U3.5-R41.1": {
+    "pads": [
+      "U3.5",
+      "R41.1"
+    ],
+    "net": "Net-(U3-FB)",
+    "basis": "Engineering limit on explicit copper including barrels. Silergy AN_SY8089/A p8 calls for nearby L, CIN and feedback components.",
+    "max_mm": 3
   }
 }

@@ -1,4 +1,4 @@
-"""Power regressions. The standalone gate also checks the two branch switches."""
+"""Power regressions for both branch switches, the eFuse, buck, RTC and host controller."""
 import json
 
 import pytest
@@ -8,15 +8,21 @@ from rescope import local_power
 
 def test_power_contacts_and_efuse():
     out = local_power.measure()
+    assert out["status"] == "PASS", out["locations"]["findings"]
     c = out["contacts"]
     assert c["status"] == "PASS", c["findings"]
     measured = c["metrics"]["local_power"]
     assert measured["refill"]["stable"]
-    assert len(measured["refill"]["connections"]) >= 19
+    assert len(measured["refill"]["connections"]) >= 23
+    assert len(measured["routes"]) >= 18
     assert all(row["connected"] for row in measured["refill"]["connections"])
     assert all(0 < row["mm"] <= row["max_mm"] for row in measured["routes"].values())
     sw = out["locations"]["metrics"]["protection"]["devices"]
     assert sw.keys() == {"U4", "U5", "U6"}
+    for name in ("U4", "U5"):
+        assert 0 < sw[name]["track_mm"] <= 1.1 and sw[name]["vias"] == 0
+    assert sw["U4"]["local"]["U4.B1"]["ref"] == "CU4"
+    assert sw["U4"]["local"]["U4.B1"]["nominal_uF"] == pytest.approx(10)
     u6 = sw["U6"]
     assert 0 < u6["track_mm"] <= u6["max_track_mm"] == 2.1 and u6["vias"] <= 2
     assert u6["nominal_A"] == pytest.approx(2.507, abs=.001) and u6["max_A"] < 3
@@ -35,3 +41,14 @@ def test_u7_port_strap_and_controller_lands():
         assert drawing["lands"][k]["size"] == ([.70, .20] if side else [.20, .50])
         assert drawing["separate_paste"][k]["size"] == ([.67, .20] if side else [.20, .50])
         assert drawing["mask_margin_mm"][k] == .02
+
+
+def test_straight_buck_switch_path():
+    from rea_hardware import routing
+
+    copper = routing.load(local_power.BOARD)
+    lx = "Net-(U3-LX)"
+    assert not [v for v in copper.vias if v.net == lx]
+    tracks = [t for t in copper.tracks if t.net == lx]
+    assert tracks and all(t.layer == "B.Cu" and t.w >= .50 for t in tracks)
+    assert sum(t.length for t in tracks) <= 3.25

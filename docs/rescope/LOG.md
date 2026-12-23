@@ -480,3 +480,7 @@ All four CC signal and return paths pass the local budgets. The full configurati
 ### 23 Dec 2026 · [Input programming, RTC and host controller](power-v320/README.md)
 
 e10d3553 closes three of 90 opens with no splits and no other KiCad violations. Four factory reviews link the 720 dangers and 789 warnings to the retained board. The combined power gate still fails U4 and U5 layout. Manufacturing remains on hold.
+
+### 23 Dec 2026 · [Buck loop and both load switches](switches-v321/README.md)
+
+5e290101 retains 87 opens with no splits or other KiCad findings. LX drops from 8.832 mm to 3.093 mm including barrel distance. The prior three switch layout failures clear. The verified new bypass costs $0.0685 for five at captured component rates. JLCDFM processed the intermediate 49cececd board at 714/780. The 5e290101 result is pending. Fabrication remains on hold.

@@ -1,0 +1,471 @@
+{
+  "board_sha256": "7f575c19cb7ad826b5c61431e6fd5127056d7a49ca8eb370eefb9b98606d3854",
+  "contacts": {
+    "id": "contacts",
+    "stage": "electrical",
+    "title": "Power contacts and explicit routes",
+    "status": "PASS",
+    "findings": [],
+    "metrics": {
+      "local_power": {
+        "refill": {
+          "mode": "saved_to_refill",
+          "connections": [
+            {
+              "pads": [
+                "U6.9",
+                "RE2.1"
+              ],
+              "missing": [],
+              "connected": true
+            },
+            {
+              "pads": [
+                "U6.8",
+                "RE2.2"
+              ],
+              "missing": [],
+              "connected": true
+            },
+            {
+              "pads": [
+                "U4.C2",
+                "R45.1"
+              ],
+              "missing": [],
+              "connected": true
+            },
+            {
+              "pads": [
+                "U4.C1",
+                "R45.2"
+              ],
+              "missing": [],
+              "connected": true
+            },
+            {
+              "pads": [
+                "U4.B1",
+                "CU4.1"
+              ],
+              "missing": [],
+              "connected": true
+            },
+            {
+              "pads": [
+                "U4.C1",
+                "CU4.2"
+              ],
+              "missing": [],
+              "connected": true
+            },
+            {
+              "pads": [
+                "U4.B2",
+                "CP27.1"
+              ],
+              "missing": [],
+              "connected": true
+            },
+            {
+              "pads": [
+                "U4.C1",
+                "CP27.2"
+              ],
+              "missing": [],
+              "connected": true
+            },
+            {
+              "pads": [
+                "U5.C2",
+                "RH12.1"
+              ],
+              "missing": [],
+              "connected": true
+            },
+            {
+              "pads": [
+                "U5.C1",
+                "RH12.2"
+              ],
+              "missing": [],
+              "connected": true
+            },
+            {
+              "pads": [
+                "U5.B1",
+                "CC7.1"
+              ],
+              "missing": [],
+              "connected": true
+            },
+            {
+              "pads": [
+                "U5.C1",
+                "CC7.2"
+              ],
+              "missing": [],
+              "connected": true
+            },
+            {
+              "pads": [
+                "U5.B2",
+                "CC8.1"
+              ],
+              "missing": [],
+              "connected": true
+            },
+            {
+              "pads": [
+                "U5.C1",
+                "CC8.2"
+              ],
+              "missing": [],
+              "connected": true
+            },
+            {
+              "pads": [
+                "U7.12",
+                "CU7.1"
+              ],
+              "missing": [],
+              "connected": true
+            },
+            {
+              "pads": [
+                "U7.10",
+                "CU7.2"
+              ],
+              "missing": [],
+              "connected": true
+            },
+            {
+              "pads": [
+                "U2.7",
+                "CP11.1"
+              ],
+              "missing": [],
+              "connected": true
+            },
+            {
+              "pads": [
+                "U2.7",
+                "RP6.1"
+              ],
+              "missing": [],
+              "connected": true
+            },
+            {
+              "pads": [
+                "U7.3",
+                "RP4.2"
+              ],
+              "missing": [],
+              "connected": true
+            },
+            {
+              "pads": [
+                "U3.3",
+                "L2.1"
+              ],
+              "missing": [],
+              "connected": true
+            },
+            {
+              "pads": [
+                "U3.4",
+                "C40.1"
+              ],
+              "missing": [],
+              "connected": true
+            },
+            {
+              "pads": [
+                "U3.5",
+                "R40.2"
+              ],
+              "missing": [],
+              "connected": true
+            },
+            {
+              "pads": [
+                "U3.5",
+                "R41.1"
+              ],
+              "missing": [],
+              "connected": true
+            }
+          ],
+          "pads": 1064,
+          "groups_before": 392,
+          "net_changes": [],
+          "joins": [],
+          "groups_after": 392,
+          "splits": [],
+          "stable": true
+        },
+        "routes": {
+          "U7.12-CU7.1": {
+            "pads": [
+              "U7.12",
+              "CU7.1"
+            ],
+            "net": "+3V3",
+            "basis": "TI TUSB320LAI section 10.1 recommends 100 nF at VDD. Engineering budget includes one board crossing.",
+            "max_mm": 2.25,
+            "mm": 2.070679220613581
+          },
+          "U7.10-CU7.2": {
+            "pads": [
+              "U7.10",
+              "CU7.2"
+            ],
+            "net": "GND",
+            "basis": "Engineering return budget for the TUSB320LAI 100 nF bypass with one board crossing.",
+            "max_mm": 2.6,
+            "mm": 2.454110678118642
+          },
+          "U6.9-RE2.1": {
+            "pads": [
+              "U6.9",
+              "RE2.1"
+            ],
+            "net": "ILIM",
+            "basis": "Engineering length including one barrel, in addition to the 2.1 mm planar track limit.",
+            "max_mm": 3.0,
+            "mm": 2.5470396103067916
+          },
+          "U6.8-RE2.2": {
+            "pads": [
+              "U6.8",
+              "RE2.2"
+            ],
+            "net": "GND",
+            "basis": "Engineering return length including one barrel to the eFuse ground.",
+            "max_mm": 3.0,
+            "mm": 2.5566112573061104
+          },
+          "U2.7-CP11.1": {
+            "pads": [
+              "U2.7",
+              "CP11.1"
+            ],
+            "net": "Net-(U2-RTCLDO)",
+            "basis": "Engineering length including one barrel to the RTC decoupler.",
+            "max_mm": 6.0,
+            "mm": 5.457577848998431
+          },
+          "U2.7-RP6.1": {
+            "pads": [
+              "U2.7",
+              "RP6.1"
+            ],
+            "net": "Net-(U2-RTCLDO)",
+            "basis": "Engineering length including one barrel to the RTC load.",
+            "max_mm": 6.0,
+            "mm": 5.4275778489984585
+          },
+          "U7.3-RP4.2": {
+            "pads": [
+              "U7.3",
+              "RP4.2"
+            ],
+            "net": "/Dual USB-C Power and Data, Status LEDs/PORT_DFP",
+            "basis": "Engineering length to host-only mode pull-up.",
+            "max_mm": 2.0,
+            "mm": 0.7752731699796853
+          },
+          "U4.C2-R45.1": {
+            "pads": [
+              "U4.C2",
+              "R45.1"
+            ],
+            "net": "Net-(U4-ILIM)",
+            "basis": "Engineering limit on explicit copper including barrels. TI TPS22950 sections 10.3 and 10.4 call for short, local connections.",
+            "max_mm": 1.1,
+            "mm": 1.075416305603408
+          },
+          "U4.C1-R45.2": {
+            "pads": [
+              "U4.C1",
+              "R45.2"
+            ],
+            "net": "GND",
+            "basis": "Engineering limit on explicit copper including barrels. TI TPS22950 sections 10.3 and 10.4 call for short, local connections.",
+            "max_mm": 1.5,
+            "mm": 1.2560134187981071
+          },
+          "U4.B1-CU4.1": {
+            "pads": [
+              "U4.B1",
+              "CU4.1"
+            ],
+            "net": "+5V",
+            "basis": "Engineering limit on explicit copper including barrels. TI TPS22950 sections 10.3 and 10.4 call for short, local connections.",
+            "max_mm": 1.5,
+            "mm": 0.769999999999996
+          },
+          "U4.C1-CU4.2": {
+            "pads": [
+              "U4.C1",
+              "CU4.2"
+            ],
+            "net": "GND",
+            "basis": "Engineering limit on explicit copper including barrels. TI TPS22950 sections 10.3 and 10.4 call for short, local connections.",
+            "max_mm": 1.5,
+            "mm": 1.0019595949289302
+          },
+          "U4.B2-CP27.1": {
+            "pads": [
+              "U4.B2",
+              "CP27.1"
+            ],
+            "net": "/Dual USB-C Power and Data, Status LEDs/USB1_VBUS",
+            "basis": "Engineering limit on explicit copper including barrels. TI TPS22950 sections 10.3 and 10.4 call for short, local connections.",
+            "max_mm": 2.0,
+            "mm": 1.0159999999999911
+          },
+          "U5.C2-RH12.1": {
+            "pads": [
+              "U5.C2",
+              "RH12.1"
+            ],
+            "net": "Net-(U5-ILIM)",
+            "basis": "Engineering limit on explicit copper including barrels. TI TPS22950 sections 10.3 and 10.4 call for short, local connections.",
+            "max_mm": 1.1,
+            "mm": 1.0
+          },
+          "U5.C1-RH12.2": {
+            "pads": [
+              "U5.C1",
+              "RH12.2"
+            ],
+            "net": "GND",
+            "basis": "Engineering limit on explicit copper including barrels. TI TPS22950 sections 10.3 and 10.4 call for short, local connections.",
+            "max_mm": 1.5,
+            "mm": 1.1035533905932737
+          },
+          "U3.3-L2.1": {
+            "pads": [
+              "U3.3",
+              "L2.1"
+            ],
+            "net": "Net-(U3-LX)",
+            "basis": "Engineering limit on explicit copper including barrels. Silergy AN_SY8089/A p8 calls for nearby L, CIN and feedback components.",
+            "max_mm": 3.25,
+            "mm": 3.0933304448274
+          },
+          "U3.4-C40.1": {
+            "pads": [
+              "U3.4",
+              "C40.1"
+            ],
+            "net": "+5V",
+            "basis": "Engineering limit on explicit copper including barrels. Silergy AN_SY8089/A p8 calls for nearby L, CIN and feedback components.",
+            "max_mm": 1.5,
+            "mm": 1.1855634918610165
+          },
+          "U3.5-R40.2": {
+            "pads": [
+              "U3.5",
+              "R40.2"
+            ],
+            "net": "Net-(U3-FB)",
+            "basis": "Engineering limit on explicit copper including barrels. Silergy AN_SY8089/A p8 calls for nearby L, CIN and feedback components.",
+            "max_mm": 1.5,
+            "mm": 0.8594112549695215
+          },
+          "U3.5-R41.1": {
+            "pads": [
+              "U3.5",
+              "R41.1"
+            ],
+            "net": "Net-(U3-FB)",
+            "basis": "Engineering limit on explicit copper including barrels. Silergy AN_SY8089/A p8 calls for nearby L, CIN and feedback components.",
+            "max_mm": 3.0,
+            "mm": 2.5955361466505558
+          }
+        }
+      }
+    },
+    "evidence": [],
+    "seconds": 0.0
+  },
+  "locations": {
+    "id": "locations",
+    "stage": "electrical",
+    "title": "Protection settings and local placement",
+    "status": "PASS",
+    "findings": [],
+    "metrics": {
+      "protection": {
+        "devices": {
+          "U6": {
+            "min_A": 2.182740340068659,
+            "nominal_A": 2.506766917293233,
+            "max_A": 2.844754506804369,
+            "track_mm": 1.0436396103067915,
+            "vias": 1,
+            "local": {},
+            "max_track_mm": 2.1,
+            "max_vias": 2
+          },
+          "U4": {
+            "min_A": 0.5448149491088143,
+            "nominal_A": 0.7640331066718362,
+            "max_A": 0.9936090199190214,
+            "track_mm": 1.075416305603408,
+            "vias": 0,
+            "local": {
+              "U4.B1": {
+                "ref": "CU4",
+                "nominal_uF": 10.0,
+                "gap_mm": 0.769999999999996,
+                "max_mm": 2.5,
+                "min_nominal_uF": 1.0
+              },
+              "U4.B2": {
+                "ref": "CP27",
+                "nominal_uF": 0.1,
+                "gap_mm": 1.0159999999999911,
+                "max_mm": 2.0,
+                "min_nominal_uF": 0.1
+              }
+            },
+            "max_track_mm": 1.1,
+            "max_vias": 0
+          },
+          "U5": {
+            "min_A": 0.144794150424146,
+            "nominal_A": 0.2245913903063545,
+            "max_A": 0.3081750880639378,
+            "track_mm": 1.0,
+            "vias": 0,
+            "local": {
+              "U5.B1": {
+                "ref": "CC7",
+                "nominal_uF": 10.0,
+                "gap_mm": 2.053972735943686,
+                "max_mm": 2.5,
+                "min_nominal_uF": 1.0
+              },
+              "U5.B2": {
+                "ref": "CC8",
+                "nominal_uF": 0.1,
+                "gap_mm": 0.8121311470446215,
+                "max_mm": 2.0,
+                "min_nominal_uF": 0.1
+              }
+            },
+            "max_track_mm": 1.1,
+            "max_vias": 0
+          }
+        },
+        "paths": {}
+      }
+    },
+    "evidence": [],
+    "seconds": 0.0
+  },
+  "status": "PASS"
+}
