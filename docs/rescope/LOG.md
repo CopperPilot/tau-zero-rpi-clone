@@ -657,3 +657,13 @@ and 876 warnings on the revised geometry. Fresh outputs matched and
 40 tests passed. The cumulative CPU drop change of +0.624 mV fails
 the fixed reference comparison. Rebuild the local pour with PI1.
 Fabrication remains on hold.
+
+## 24 Dec 2026 · PI1 and CPU supply
+
+[PI1 to header pin 12](pi1-v363/README.md) brings 1ba619f2 from 34
+to 33 opens. The first connected layout failed two tests. The final
+layout restores the clock width, avoids array lands, and recovers
+1.460 mV of modeled forward CPU drop at 1 A. Forty board tests and the
+independent replot pass. JLCDFM reports 614 dangers and 880 warnings.
+The wider audit still has profile conflicts and open electrical checks.
+Keep the hold.

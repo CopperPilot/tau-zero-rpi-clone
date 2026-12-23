@@ -1,0 +1,17 @@
+{
+ "opens": 33,
+ "violations": [],
+ "parity": [],
+ "fill359": {
+  "before": "49ca913717d1ec8469d2c787106446b70464dbd03fb80ede50df8c131f4bfe49",
+  "after": "49ca913717d1ec8469d2c787106446b70464dbd03fb80ede50df8c131f4bfe49",
+  "identical": true,
+  "findings": 871
+ },
+ "fill359h": {
+  "before": "49ca913717d1ec8469d2c787106446b70464dbd03fb80ede50df8c131f4bfe49",
+  "after": "49ca913717d1ec8469d2c787106446b70464dbd03fb80ede50df8c131f4bfe49",
+  "identical": true,
+  "findings": 1419
+ }
+}
