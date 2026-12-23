@@ -11,9 +11,9 @@ def test_fitted_pin_and_land_tables():
     assert result.status == "PASS", result.findings
     diodes = {"ED2", "ED3", "ED4", "ED13", "ED14"}
     assert {k: row["matched"] for k, row in result.metrics["pin_tables"].items()} == {
-        "CP26": 2, "U3": 5, "L2": 2, "U4": 6, "U5": 6, "U7": 12, "UD1": 96, "UW1": 47, "ED11": 6, "ED12": 6, "TYPEC1": 16, "TYPEC2": 16, **dict.fromkeys(diodes, 2)}
+        "D17": 2, "CP26": 2, "U3": 5, "L2": 2, "U4": 6, "U5": 6, "U7": 12, "UD1": 96, "UW1": 47, "ED11": 6, "ED12": 6, "TYPEC1": 16, "TYPEC2": 16, **dict.fromkeys(diodes, 2)}
     assert diodes <= set(result.metrics["spacing_screen"]["evaluated_refs"])
-    assert {"U7", "UW1", "ED11", "ED12"} <= set(result.metrics["spacing_screen"]["evaluated_refs"])
+    assert {"D17", "U7", "UW1", "ED11", "ED12"} <= set(result.metrics["spacing_screen"]["evaluated_refs"])
     data = json.loads((parts.ROOT / "rea/parts-6l.json").read_text())
     samsung = data["pin_tables"]["UD1"]["pins"]
     assert samsung["M7"] == dict(name="NC", kind="passive", net="DDR_A15")
@@ -151,3 +151,23 @@ def test_hro_reversible_contacts_and_plated_shield_slots():
             assert pins[side + "8"]["net"] is None
         assert pins["A4B9"] == pins["B4A9"]
         assert pins["A4B9"]["net"].endswith("/USB1_VBUS" if i else "/TYPEC1_VBUS")
+
+
+def test_supplier_orientation_maps_cover_mixed_sides():
+    pcb = parts.ROOT / "hardware" / (parts.STEM + ".kicad_pcb")
+    placements = fab._rows_for_bom(kicad.load_board(pcb))
+    angles = fab.jlc_rotations(parts.ROOT, parts.STEM, placements, pcb)
+    rear = {p.ref for p in placements if p.side == "bottom" and p.ref in angles}
+    assert len(angles) >= 64 and len(rear) >= 42
+    assert {"Q2", "Q4", "U61", "XS1", "YW1"} <= rear
+    assert angles["Q4"] == angles["Q5"] == 180
+    assert angles["U1"] == angles["U2"] == angles["XS1"] == 90
+
+
+def test_cec_bias_pin_identity_and_placement_mark():
+    data = json.loads((parts.ROOT / "rea/parts-6l.json").read_text())
+    cathode = data["pin_tables"]["D17"]["pins"]["1"]
+    assert cathode["name"] == "K" and cathode["net"].endswith("/HDMI_CEC")
+    assert data["pin_tables"]["D17"]["pins"]["2"]["name"] == "A"
+    marks = json.loads((parts.ROOT / "rea" / (parts.STEM + ".legend.json")).read_text())["marks"]
+    assert [m["layer"] for m in marks if m["ref"] == "D17.1"] == ["B"]
