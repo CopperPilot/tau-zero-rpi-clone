@@ -86,10 +86,10 @@
       "max_vias": 0,
       "local": {
         "U4.B1": {
-          "lcsc": "C105226",
-          "mpn": "CL05A226MQ5QUNC",
-          "hot": "C40.1",
-          "cold": "C40.2",
+          "lcsc": "C15525",
+          "mpn": "CL05A106MQ5NUNC",
+          "hot": "CU4.1",
+          "cold": "CU4.2",
           "min_nominal_uF": 1,
           "max_mm": 2.5
         },

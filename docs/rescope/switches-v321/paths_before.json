@@ -1,0 +1,103 @@
+{
+  "U4.C2-R45.1": {
+    "pads": [
+      "U4.C2",
+      "R45.1"
+    ],
+    "net": "Net-(U4-ILIM)",
+    "mm": 5.659260061547657
+  },
+  "U4.C1-R45.2": {
+    "pads": [
+      "U4.C1",
+      "R45.2"
+    ],
+    "net": "GND",
+    "mm": null,
+    "err": "No explicit local route found within the 16 mm search radius"
+  },
+  "U4.B1-CU4.1": {
+    "pads": [
+      "U4.B1",
+      "CU4.1"
+    ],
+    "net": "+5V",
+    "mm": null,
+    "err": "Expected exactly two named pads on +5V"
+  },
+  "U4.C1-CU4.2": {
+    "pads": [
+      "U4.C1",
+      "CU4.2"
+    ],
+    "net": "GND",
+    "mm": null,
+    "err": "Expected exactly two named pads on GND"
+  },
+  "U4.B2-CP27.1": {
+    "pads": [
+      "U4.B2",
+      "CP27.1"
+    ],
+    "net": "/Dual USB-C Power and Data, Status LEDs/USB1_VBUS",
+    "mm": 2.2880839754233113
+  },
+  "U5.C2-RH12.1": {
+    "pads": [
+      "U5.C2",
+      "RH12.1"
+    ],
+    "net": "Net-(U5-ILIM)",
+    "mm": 7.964263385804441
+  },
+  "U5.C1-RH12.2": {
+    "pads": [
+      "U5.C1",
+      "RH12.2"
+    ],
+    "net": "GND",
+    "mm": null,
+    "err": "No explicit local route found within the 16 mm search radius"
+  },
+  "U5.B1-CC7.1": {
+    "pads": [
+      "U5.B1",
+      "CC7.1"
+    ],
+    "net": "+5V",
+    "mm": 2.1894892433043243
+  },
+  "U3.3-L2.1": {
+    "pads": [
+      "U3.3",
+      "L2.1"
+    ],
+    "net": "Net-(U3-LX)",
+    "mm": 8.832011524620956
+  },
+  "U3.4-C40.1": {
+    "pads": [
+      "U3.4",
+      "C40.1"
+    ],
+    "net": "+5V",
+    "mm": null,
+    "err": "No explicit local route found within the 16 mm search radius"
+  },
+  "U3.5-R40.2": {
+    "pads": [
+      "U3.5",
+      "R40.2"
+    ],
+    "net": "Net-(U3-FB)",
+    "mm": 1.8181148114393162
+  },
+  "U3.5-R41.1": {
+    "pads": [
+      "U3.5",
+      "R41.1"
+    ],
+    "net": "Net-(U3-FB)",
+    "mm": 5.4079512898429165
+  }
+}

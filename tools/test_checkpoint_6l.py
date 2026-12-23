@@ -20,3 +20,18 @@ def test_pin_reassignment_only_with_baseline(tmp_path):
 
     with pytest.raises(ValueError, match="baseline"):
         measure(tmp_path, permutation={"D1.1": {"net": "DP", "to": "D1.4"}})
+
+
+def test_new_component_requires_exact_anchors_and_baseline(tmp_path):
+    import json
+    from pathlib import Path
+    import pytest
+
+    from rescope.checkpoint import measure
+
+    cfg = json.loads((Path(__file__).resolve().parents[1] / "rea/cu4-additions-6l.json").read_text())
+    assert cfg == {"CU4.1": dict(net="+5V", anchor="U4.B1"), "CU4.2": dict(net="GND", anchor="U4.C1")}
+    with pytest.raises(ValueError, match="baseline"):
+        measure(tmp_path, additions=cfg)
+    with pytest.raises(ValueError, match="reassignment"):
+        measure(tmp_path, tmp_path / "old", additions=cfg, permutation={"x": {}})

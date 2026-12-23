@@ -28,7 +28,7 @@ def audit():
 def test_6l_registered_lands():
     result, specs = audit()
     assert result.status == "PASS", result.findings
-    assert sum(len(s.parts) for s in specs.values()) >= 124
+    assert sum(len(s.parts) for s in specs.values()) >= 125
     assert sum(len(s.bottom_refs) for s in specs.values()) >= 75
     assert "Y3" in specs["SCTF 1CKM"].bottom_refs
     assert specs["SCTF 1CKM"].lands["1"].at == (-0.7, 0.5)
