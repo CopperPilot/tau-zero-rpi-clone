@@ -584,3 +584,10 @@ separate taps keep the increase to 0.26 mV/A. KiCad and 78 control
 checks confirm the three joins. JLCDFM shows 662 dangers and 789
 warnings with incomplete detail coverage. Continue with boot flash.
 Fabrication remains on hold.
+
+## 23 Dec · [Boot flash and clock clearance](flash-v347/README.md)
+
+cbe24989 closes two links and retains all 85 control checks. The new
+data-in escape avoids a CPU plane cut. Widening two clock gaps took
+JLCDFM from 663 dangers and 787 warnings to 661 and 789. The remaining
+47 opens prevent release. Next inspect PC5 and both interrupt legs.

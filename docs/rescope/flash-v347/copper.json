@@ -1,0 +1,201 @@
+{
+  "added": {
+    "+0V9_VDD_CPU": {
+      "mm": 0.285333,
+      "tracks": 2,
+      "vias": 1,
+      "widths": [
+        0.18
+      ],
+      "layers": [
+        "F.Cu"
+      ]
+    },
+    "+3V3": {
+      "mm": 2.312685,
+      "tracks": 5,
+      "vias": 0,
+      "widths": [
+        0.125
+      ],
+      "layers": [
+        "B.Cu"
+      ]
+    },
+    "/Allwinner H616 SoC Core, 24MHz Clock & SPI0 NOR Boot Flash/SPI0_CLK": {
+      "mm": 10.293266,
+      "tracks": 14,
+      "vias": 3,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "B.Cu",
+        "F.Cu"
+      ]
+    },
+    "/Allwinner H616 SoC Core, 24MHz Clock & SPI0 NOR Boot Flash/SPI0_CS0_N": {
+      "mm": 14.625183,
+      "tracks": 18,
+      "vias": 2,
+      "widths": [
+        0.1,
+        0.102
+      ],
+      "layers": [
+        "B.Cu",
+        "F.Cu",
+        "In2.Cu"
+      ]
+    },
+    "/Allwinner H616 SoC Core, 24MHz Clock & SPI0 NOR Boot Flash/SPI0_MISO": {
+      "mm": 18.73617,
+      "tracks": 22,
+      "vias": 1,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "F.Cu",
+        "In2.Cu"
+      ]
+    },
+    "/Allwinner H616 SoC Core, 24MHz Clock & SPI0 NOR Boot Flash/SPI0_MOSI": {
+      "mm": 7.047543,
+      "tracks": 12,
+      "vias": 1,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "B.Cu",
+        "F.Cu"
+      ]
+    },
+    "GND": {
+      "mm": 0.61561,
+      "tracks": 2,
+      "vias": 1,
+      "widths": [
+        0.2
+      ],
+      "layers": [
+        "B.Cu"
+      ]
+    },
+    "WL_REG_ON": {
+      "mm": 1.621932,
+      "tracks": 5,
+      "vias": 1,
+      "widths": [
+        0.13
+      ],
+      "layers": [
+        "F.Cu",
+        "In2.Cu"
+      ]
+    }
+  },
+  "removed": {
+    "+0V9_VDD_CPU": {
+      "mm": 0.35,
+      "tracks": 1,
+      "vias": 1,
+      "widths": [
+        0.18
+      ],
+      "layers": [
+        "F.Cu"
+      ]
+    },
+    "+3V3": {
+      "mm": 0.410921,
+      "tracks": 2,
+      "vias": 1,
+      "widths": [
+        0.2
+      ],
+      "layers": [
+        "B.Cu"
+      ]
+    },
+    "/Allwinner H616 SoC Core, 24MHz Clock & SPI0 NOR Boot Flash/SPI0_CS0_N": {
+      "mm": 31.152008,
+      "tracks": 17,
+      "vias": 3,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "B.Cu",
+        "F.Cu",
+        "In2.Cu"
+      ]
+    },
+    "/Allwinner H616 SoC Core, 24MHz Clock & SPI0 NOR Boot Flash/SPI0_MISO": {
+      "mm": 18.546478,
+      "tracks": 14,
+      "vias": 1,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "F.Cu",
+        "In2.Cu"
+      ]
+    },
+    "GND": {
+      "mm": 0.65,
+      "tracks": 1,
+      "vias": 1,
+      "widths": [
+        0.2
+      ],
+      "layers": [
+        "B.Cu"
+      ]
+    },
+    "WL_REG_ON": {
+      "mm": 1.600305,
+      "tracks": 5,
+      "vias": 1,
+      "widths": [
+        0.13
+      ],
+      "layers": [
+        "F.Cu",
+        "In2.Cu"
+      ]
+    }
+  },
+  "placements": {
+    "R38": [
+      {
+        "Designator": "R38",
+        "Mid X": "121.4925mm",
+        "Mid Y": "-113.5250mm",
+        "Layer": "Bottom",
+        "Rotation": "270.0"
+      },
+      {
+        "Designator": "R38",
+        "Mid X": "129.9300mm",
+        "Mid Y": "-105.4500mm",
+        "Layer": "Bottom",
+        "Rotation": "180.0"
+      }
+    ]
+  },
+  "hashes": {
+    "before": {
+      "tau-zero-rpi-clone-bom.csv": "9be8d3077b3f9c1fc502f6f9a51e40a0e37a9cc051a1c614b9021e392fc196ec",
+      "tau-zero-rpi-clone-cpl.csv": "973a9e1d79d904b6484b7a052bd41b0761abb0702ccc7f596c22cb84a9bde64d",
+      "tau-zero-rpi-clone-gerbers.zip": "9713083f8f26409a561872e3dbd6a547847803152fa32bbc1e622e7d2097a617"
+    },
+    "after": {
+      "tau-zero-rpi-clone-bom.csv": "9be8d3077b3f9c1fc502f6f9a51e40a0e37a9cc051a1c614b9021e392fc196ec",
+      "tau-zero-rpi-clone-cpl.csv": "1f0fcaa13e4f55681e13202a43f6f061df9b47a5de529e7f2a431c418f320dea",
+      "tau-zero-rpi-clone-gerbers.zip": "ebef47b4a730d833e9a85109e29e8e5bc126d35c5261cc4eceb7a128e63429ac"
+    }
+  }
+}
