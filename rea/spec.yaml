@@ -161,6 +161,7 @@ fidelity:
     notes: Bottom edge vertical 2x20 2.54mm GPIO header (+Z top face access)
 fab:
   profile: jlcpcb
+  process_variant: jlc-6l-std
   jlc_lcsc_stock_boards: 5
   layers: 6
   thickness_mm: 1.6
@@ -427,6 +428,15 @@ electrical:
     diff_impedance_ohm: 90.0
     source: USB 2.0 High-Speed Specification (90 ohm +-10% diff, intra-pair skew <= 0.25 mm)
 board:
+  ddr_fill:
+    planes:
+      In1.Cu: GND
+      In3.Cu: GND
+      In4.Cu: +1V35_VCC_DRAM
+    max_gap_mm: 0.8
+    extra_nets:
+    - DDR_VREF
+    - DDR_ZQ
   width_mm: 65.0
   height_mm: 30.0
   corner_radius_mm: 3.0
@@ -447,6 +457,7 @@ board:
     min_copper_edge_clearance_mm: 0.3
     bga_fanout_style: dogbone
     bga_via_in_pad_pofv: false
+    bga_min_bore_clearance_mm: 0.10
     pofv_via_drill_mm: 0.15
     pofv_via_diameter_mm: 0.35
     refill_zones_before_drc: true
@@ -471,9 +482,9 @@ board:
     - DDR_DQS1
     hs_route_keep_netclass_widths: true
     hs_layer_plan:
-      ddr: F.Cu between U1 and UD1 over In1 GND; In2.Cu over In3 GND for the inner rows
+      ddr: F.Cu over In1 GND, In2.Cu between In1 and In3 GND, B.Cu over In4 +1V35_VCC_DRAM
       hdmi_usb: F.Cu over In1 GND
-      rf: In2.Cu stripline 0.13 mm from UW1 to ANT1
+      rf: F.Cu 0.155 mm feed over In1.Cu GND from UW1 through R10 to ANT1
   max_component_height_mm:
     top: 8.5
     bottom: 2.0

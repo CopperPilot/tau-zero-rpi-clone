@@ -60,6 +60,8 @@ def test_3v3_plane_path_at_header_survives_refill():
     result = supply_crossing.measure()
     assert result["stable"] and result["passes"], result
     for mode in ("saved", "refill"):
+        upper = result[mode]["metrics"]["plane_paths"]["CS13_1V8"]
+        assert upper["connected"] and upper["clear_width_mm"] >= .25
         bypass = result[mode]["metrics"]["plane_paths"]["DP40_15_16"]
         assert bypass["connected"] and bypass["clear_width_mm"] >= .30
         assert bypass["profile"]["layer"] == "In4.Cu"
