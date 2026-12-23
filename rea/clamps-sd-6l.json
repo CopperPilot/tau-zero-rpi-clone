@@ -1,0 +1,37 @@
+{
+  "basis": "Engineering regression budgets including traversed barrel length. Require a nearby return to both ground layers. No immunity or timing qualification.",
+  "ground_net": "GND",
+  "planes": [
+    "In1.Cu",
+    "In3.Cu"
+  ],
+  "max_contact_transitions": 1,
+  "max_contact_mm": 8,
+  "max_return_mm": 0.25,
+  "branches": {
+    "SDC0_D0": {
+      "contact": "TF1.7",
+      "clamp": "ED9.1",
+      "load": "U1.J3",
+      "ground": "ED9.3"
+    },
+    "SDC0_D1": {
+      "contact": "TF1.8",
+      "clamp": "ED9.2",
+      "load": "U1.J2",
+      "ground": "ED9.3"
+    },
+    "SDC0_D2": {
+      "contact": "TF1.1",
+      "clamp": "ED9.4",
+      "load": "U1.L3",
+      "ground": "ED9.3"
+    },
+    "SDC0_D3": {
+      "contact": "TF1.2",
+      "clamp": "ED9.5",
+      "load": "U1.L2",
+      "ground": "ED9.3"
+    }
+  }
+}

@@ -14,7 +14,8 @@ BOARD = Path(__file__).resolve().parents[2] / "hardware/tau-zero-rpi-clone.kicad
 CONTACTS = {
     "L2.2": ["R4.1", "R6.1", "R23.1", "RC1.1", "U61.3", "TF1.4", "CC6.1"],
     "U2.12": ["RS7.1", "RP5.1", "RP7.1", "RH13.1", "R42.2", "RC3.1"],
-    "U1.K14": ["U1.K15", "RD5.2", "R49.2", "DP40.6", "CC5.2", "CC6.2", "C3.2", "RH15.2"],
+    "U1.K14": ["U1.K15", "RD5.2", "R49.2", "DP40.6", "CC5.2", "CC6.2", "C3.2", "RH15.2",
+               "ED9.3", "ED9.8"],
     "DP40.2": ["C3.1"],
     "U1.K3": ["ED10.2"],
     "TF1.9": ["U1.K2", "ED10.4", "RC3.2"],
@@ -27,6 +28,10 @@ CONTACTS = {
 # Branch-length budgets in mm for regression screening on this layout.
 # They include the traversed barrel, and do not imply timing signoff.
 ROUTES = [
+    ("TF1.7", "ED9.1", 5.), ("TF1.8", "ED9.2", 7.),
+    ("TF1.1", "ED9.4", 8.), ("TF1.2", "ED9.5", 6.),
+    ("TF1.7", "U1.J3", 47.), ("TF1.8", "U1.J2", 27.),
+    ("TF1.1", "U1.L3", 46.), ("TF1.2", "U1.L2", 26.),
     ("TF1.4", "CC5.1", 2.5), ("D2.1", "TF1.11", 2.5), ("D2.2", "R7.2", 6.),
     ("D1.2", "R4.2", 3.5), ("U1.C4", "R6.2", 3.0),
     ("U61.2", "R23.2", 2.5), ("U1.L15", "RD5.1", 2.8),

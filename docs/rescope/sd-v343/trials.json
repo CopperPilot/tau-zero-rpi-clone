@@ -1,0 +1,115 @@
+{
+ "first_escape": {
+  "sha256": "49f6640037a0ee04d10eb5862894246f67791765cee0b8fd31cafcfc5221ec25",
+  "opens": 53,
+  "violations": {
+   "track_dangling": 1
+  }
+ },
+ "closed": {
+  "sha256": "c053c45b03afbd00db21f490bfd507b0a313082dc0d969dfe0677fd8ad548d71",
+  "opens": 52,
+  "violations": {},
+  "widths": 842,
+  "pairs": 113,
+  "new_sites": [
+   {
+    "layer": "In2.Cu",
+    "segment": "43f41d0c-0b91-4720-8258-a9afe4ed0be2",
+    "net": "SDC0_D2",
+    "category": "width",
+    "mm": 0.09,
+    "xy_mm": [
+     144.06365,
+     109.8459
+    ]
+   },
+   {
+    "layer": "In2.Cu",
+    "segment": "6965b2d2-a8a4-4608-b22b-0d68ab121888",
+    "net": "SDC0_D2",
+    "category": "width",
+    "mm": 0.09,
+    "xy_mm": [
+     143.10324500000002,
+     109.523
+    ]
+   },
+   {
+    "layer": "In2.Cu",
+    "segment": "8117d885-5b01-44d8-a422-fae3cc88f018",
+    "net": "SDC0_D2",
+    "category": "width",
+    "mm": 0.09,
+    "xy_mm": [
+     142.417945,
+     109.184455
+    ]
+   },
+   {
+    "layer": "In2.Cu",
+    "segment": "c1d84a82-2fcf-4a5c-8855-72125de0de07",
+    "net": "SDC0_D2",
+    "category": "width",
+    "mm": 0.09,
+    "xy_mm": [
+     143.61145,
+     109.68445
+    ]
+   }
+  ]
+ },
+ "data_widened": {
+  "sha256": "cbe0adf86a79e24921bcc785a61fa7d61fe0fe700ad2ca29f411f90a60f829b0",
+  "opens": 52,
+  "violations": {},
+  "widths": 805,
+  "pairs": 113,
+  "new_sites": []
+ },
+ "command_widened": {
+  "sha256": "7893481e2b637e3da10ff6a491c5ce407a21ef22dd978d5613f0c5fd34b76829",
+  "opens": 52,
+  "violations": {},
+  "widths": 801,
+  "pairs": 115,
+  "new_sites": [
+   {
+    "layer": "In2.Cu",
+    "segment": "5d7345ec-b14e-4e34-b827-748c49083475",
+    "net": "DDR_DQS0_P",
+    "category": "segment",
+    "other": "77bd57c3-4ec0-47ba-a8f4-6538c1be1eec",
+    "other_net": "SDC0_CMD",
+    "pad": "",
+    "mm": 0.099878629,
+    "xy_mm": [
+     153.959332,
+     108.150232
+    ]
+   },
+   {
+    "layer": "In2.Cu",
+    "segment": "5d7345ec-b14e-4e34-b827-748c49083475",
+    "net": "DDR_DQS0_P",
+    "category": "segment",
+    "other": "b2dea66a-2abf-4098-8d3a-6ce1ffe2da63",
+    "other_net": "SDC0_CMD",
+    "pad": "",
+    "mm": 0.099878629,
+    "xy_mm": [
+     153.959332,
+     108.150232
+    ]
+   }
+  ]
+ },
+ "shifted_command": {
+  "sha256": "3940cfa92bb9f349a3a000b3d7f49b4002505298f1350599a74f5a6bfa59675d",
+  "opens": 52,
+  "violations": {},
+  "widths": 801,
+  "pairs": 113,
+  "new_sites": []
+ }
+}
