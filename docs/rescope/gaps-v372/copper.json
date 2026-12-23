@@ -1,0 +1,413 @@
+{
+  "added": {
+    "+1V8": {
+      "mm": 2.013804,
+      "tracks": 3,
+      "vias": 0,
+      "widths": [
+        0.1,
+        0.15
+      ],
+      "layers": [
+        "In4.Cu"
+      ]
+    },
+    "/Allwinner H616 SoC Core, 24MHz Clock & SPI0 NOR Boot Flash/DXIN": {
+      "mm": 1.90847,
+      "tracks": 2,
+      "vias": 0,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "F.Cu"
+      ]
+    },
+    "BT_PCM_CLK": {
+      "mm": 3.37467,
+      "tracks": 3,
+      "vias": 0,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "In2.Cu"
+      ]
+    },
+    "BT_PCM_DIN": {
+      "mm": 2.905511,
+      "tracks": 3,
+      "vias": 1,
+      "widths": [
+        0.105,
+        0.11
+      ],
+      "layers": [
+        "B.Cu",
+        "F.Cu"
+      ]
+    },
+    "BT_UART_CTS_N": {
+      "mm": 3.613903,
+      "tracks": 3,
+      "vias": 0,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "In2.Cu"
+      ]
+    },
+    "DDR_A10": {
+      "mm": 4.780949,
+      "tracks": 6,
+      "vias": 0,
+      "widths": [
+        0.0975
+      ],
+      "layers": [
+        "F.Cu"
+      ]
+    },
+    "DDR_A12": {
+      "mm": 7.671984,
+      "tracks": 9,
+      "vias": 0,
+      "widths": [
+        0.0975,
+        0.1
+      ],
+      "layers": [
+        "F.Cu"
+      ]
+    },
+    "DDR_A13": {
+      "mm": 0.804149,
+      "tracks": 3,
+      "vias": 0,
+      "widths": [
+        0.0975,
+        0.1
+      ],
+      "layers": [
+        "F.Cu"
+      ]
+    },
+    "DDR_A14": {
+      "mm": 1.955759,
+      "tracks": 3,
+      "vias": 0,
+      "widths": [
+        0.0975
+      ],
+      "layers": [
+        "F.Cu"
+      ]
+    },
+    "DDR_A2": {
+      "mm": 1.804247,
+      "tracks": 6,
+      "vias": 0,
+      "widths": [
+        0.0975,
+        0.1
+      ],
+      "layers": [
+        "B.Cu"
+      ]
+    },
+    "DDR_BA1": {
+      "mm": 1.440026,
+      "tracks": 3,
+      "vias": 0,
+      "widths": [
+        0.0975,
+        0.1
+      ],
+      "layers": [
+        "B.Cu"
+      ]
+    },
+    "DDR_DQ11": {
+      "mm": 1.844426,
+      "tracks": 3,
+      "vias": 0,
+      "widths": [
+        0.0975,
+        0.1
+      ],
+      "layers": [
+        "F.Cu"
+      ]
+    },
+    "DDR_DQ14": {
+      "mm": 5.705329,
+      "tracks": 14,
+      "vias": 0,
+      "widths": [
+        0.0975,
+        0.1
+      ],
+      "layers": [
+        "F.Cu"
+      ]
+    },
+    "GND": {
+      "mm": 1.203995,
+      "tracks": 3,
+      "vias": 0,
+      "widths": [
+        0.15
+      ],
+      "layers": [
+        "F.Cu"
+      ]
+    },
+    "UART0_TX_PH0": {
+      "mm": 5.357647,
+      "tracks": 3,
+      "vias": 0,
+      "widths": [
+        0.11
+      ],
+      "layers": [
+        "In2.Cu"
+      ]
+    },
+    "WL_SDIO_CMD": {
+      "mm": 4.530051,
+      "tracks": 6,
+      "vias": 0,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "B.Cu"
+      ]
+    },
+    "WL_SDIO_D0": {
+      "mm": 2.465857,
+      "tracks": 3,
+      "vias": 1,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "B.Cu",
+        "F.Cu"
+      ]
+    }
+  },
+  "removed": {
+    "+1V8": {
+      "mm": 2.013441,
+      "tracks": 3,
+      "vias": 0,
+      "widths": [
+        0.1,
+        0.15
+      ],
+      "layers": [
+        "In4.Cu"
+      ]
+    },
+    "/Allwinner H616 SoC Core, 24MHz Clock & SPI0 NOR Boot Flash/DXIN": {
+      "mm": 1.908466,
+      "tracks": 2,
+      "vias": 0,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "F.Cu"
+      ]
+    },
+    "BT_PCM_CLK": {
+      "mm": 3.37467,
+      "tracks": 3,
+      "vias": 0,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "In2.Cu"
+      ]
+    },
+    "BT_PCM_DIN": {
+      "mm": 2.905511,
+      "tracks": 3,
+      "vias": 1,
+      "widths": [
+        0.105,
+        0.11
+      ],
+      "layers": [
+        "B.Cu",
+        "F.Cu"
+      ]
+    },
+    "BT_UART_CTS_N": {
+      "mm": 3.613903,
+      "tracks": 3,
+      "vias": 0,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "In2.Cu"
+      ]
+    },
+    "DDR_A10": {
+      "mm": 4.78124,
+      "tracks": 6,
+      "vias": 0,
+      "widths": [
+        0.0975
+      ],
+      "layers": [
+        "F.Cu"
+      ]
+    },
+    "DDR_A12": {
+      "mm": 7.671692,
+      "tracks": 9,
+      "vias": 0,
+      "widths": [
+        0.0975,
+        0.1
+      ],
+      "layers": [
+        "F.Cu"
+      ]
+    },
+    "DDR_A13": {
+      "mm": 0.804149,
+      "tracks": 3,
+      "vias": 0,
+      "widths": [
+        0.0975,
+        0.1
+      ],
+      "layers": [
+        "F.Cu"
+      ]
+    },
+    "DDR_A14": {
+      "mm": 1.955759,
+      "tracks": 3,
+      "vias": 0,
+      "widths": [
+        0.0975
+      ],
+      "layers": [
+        "F.Cu"
+      ]
+    },
+    "DDR_A2": {
+      "mm": 1.80342,
+      "tracks": 6,
+      "vias": 0,
+      "widths": [
+        0.0975,
+        0.1
+      ],
+      "layers": [
+        "B.Cu"
+      ]
+    },
+    "DDR_BA1": {
+      "mm": 1.440026,
+      "tracks": 3,
+      "vias": 0,
+      "widths": [
+        0.0975,
+        0.1
+      ],
+      "layers": [
+        "B.Cu"
+      ]
+    },
+    "DDR_DQ11": {
+      "mm": 1.844012,
+      "tracks": 3,
+      "vias": 0,
+      "widths": [
+        0.0975,
+        0.1
+      ],
+      "layers": [
+        "F.Cu"
+      ]
+    },
+    "DDR_DQ14": {
+      "mm": 5.695544,
+      "tracks": 14,
+      "vias": 0,
+      "widths": [
+        0.0975,
+        0.1
+      ],
+      "layers": [
+        "F.Cu"
+      ]
+    },
+    "GND": {
+      "mm": 1.203907,
+      "tracks": 3,
+      "vias": 0,
+      "widths": [
+        0.15
+      ],
+      "layers": [
+        "F.Cu"
+      ]
+    },
+    "UART0_TX_PH0": {
+      "mm": 5.357412,
+      "tracks": 3,
+      "vias": 0,
+      "widths": [
+        0.11
+      ],
+      "layers": [
+        "In2.Cu"
+      ]
+    },
+    "WL_SDIO_CMD": {
+      "mm": 4.530051,
+      "tracks": 6,
+      "vias": 0,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "B.Cu"
+      ]
+    },
+    "WL_SDIO_D0": {
+      "mm": 2.465797,
+      "tracks": 3,
+      "vias": 1,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "B.Cu",
+        "F.Cu"
+      ]
+    }
+  },
+  "placements": {},
+  "hashes": {
+    "before": {
+      "tau-zero-rpi-clone-bom.csv": "9be8d3077b3f9c1fc502f6f9a51e40a0e37a9cc051a1c614b9021e392fc196ec",
+      "tau-zero-rpi-clone-cpl.csv": "8b6f9132c66548f7da1a5ce6f0ea187e954d667367052589fd799cb897ec19c3",
+      "tau-zero-rpi-clone-gerbers.zip": "fb79d23afd2e370a4b12cc188cabe62604396938608de21fe4e9a5c48024b7ba"
+    },
+    "after": {
+      "tau-zero-rpi-clone-bom.csv": "9be8d3077b3f9c1fc502f6f9a51e40a0e37a9cc051a1c614b9021e392fc196ec",
+      "tau-zero-rpi-clone-cpl.csv": "8b6f9132c66548f7da1a5ce6f0ea187e954d667367052589fd799cb897ec19c3",
+      "tau-zero-rpi-clone-gerbers.zip": "e75f2f47b6edd0aeb54bc21eba36187c343bdd9e219d811ebdecbbb4040d69c7"
+    }
+  }
+}
