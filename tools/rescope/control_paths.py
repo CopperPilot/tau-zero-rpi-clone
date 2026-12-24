@@ -21,6 +21,8 @@ CONTACTS = {
     "TF1.9": ["U1.K2", "ED10.4", "RC3.2"],
     "RS9.1": ["RS7.1"],
     "U1.B7": ["RW5.2"],
+    # ED18 has a custom SMD land. Require both contacts independently of timing support.
+    "U1.J21": ["J1.20", "ED18.1"],
 }
 # Branch-length budgets in mm for regression screening on this layout.
 # They include the traversed barrel, and do not imply timing signoff.
@@ -42,6 +44,9 @@ ROUTES = [
     # Clamp segments on the flex connector. Full SoC paths remain
     # separate gates even when these local segments pass.
     ("J1.3", "ED15.1", 8.5), ("J1.4", "ED15.2", 8.5),
+    # The stereo signals must reach both the flex and the protection array.
+    ("U1.G19", "ED17.4", 29.5), ("U1.G19", "J1.22", 42.),
+    ("U1.G20", "ED17.5", 26.5), ("U1.G20", "J1.23", 42.),
     ("J1.22", "ED17.4", 17.), ("ED17.1", "J1.18", 12.),
     # PC5 pulls low, PC6 pulls high. The local IRQ leg stops at the pull-up.
     # U2.11 is still required for the net to pass the full-board checks.
@@ -121,6 +126,13 @@ def inspect(path=BOARD):
                           "R7.2": "Net-(D2-A)", "D2.2": "Net-(D2-A)", "D2.1": "GND"}.items():
         if pins.get(pin) != expected:
             raise ValueError(f"Unexpected status LED net at {pin}, expected {expected}")
+    for net, expected in {
+        "LINEOUTL": {"U1.G19", "J1.22", "ED17.4"},
+        "LINEOUTR": {"U1.G20", "J1.23", "ED17.5"},
+        "TV_OUT": {"U1.J21", "J1.20", "ED18.1"},
+    }.items():
+        if {p for p, assigned in pins.items() if assigned == net} != expected:
+            raise ValueError(f"Unexpected endpoints on {net}")
     power_on = {p for p, net in pins.items() if net == "PWRON"}
     if power_on != {"U2.14", "J1.18", "ED17.1", "CP13.1", "CP14.1"}:
         raise ValueError("Power-on signal endpoints changed")
