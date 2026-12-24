@@ -1,0 +1,258 @@
+{
+ "board_sha256": "0bf71e9669646155af19b52517cd72250d80749ec03e4fabb4c5b0719564756c",
+ "pair": [
+  "LINEOUTL",
+  "TV_OUT"
+ ],
+ "Vpp": 1,
+ "layer": "In2.Cu",
+ "width_mm": 0.1,
+ "copper_mm": 0.0152,
+ "height_mm": 0.1088,
+ "lower_Dk": 4.16,
+ "lid_mm": 0.55,
+ "upper_Dk": 4.6,
+ "cutoff_mm": 0.3,
+ "estimates": [
+  {
+   "resolution": 12,
+   "extent": 12,
+   "total_pF": 0.19885946877920693,
+   "sections": [
+    {
+     "gap_mm": 0.1177,
+     "cm_pF_m": 25.975254108437525,
+     "odd": {
+      "mode": "odd",
+      "modal_ohm": 44.49503998234632,
+      "cap_pF_m": 156.8462675320468,
+      "vacuum_pF_m": 35.83118763136317,
+      "effective_dk": 4.37736725742126,
+      "delay_ps_mm": 6.978880944920209,
+      "lower_energy_fraction": 0.48158431851345274,
+      "nodes": 2205
+     },
+     "even": {
+      "mode": "even",
+      "modal_ohm": 65.97854471694461,
+      "cap_pF_m": 104.89575931517174,
+      "vacuum_pF_m": 24.366614858539997,
+      "effective_dk": 4.304896676216309,
+      "delay_ps_mm": 6.920869546593919,
+      "lower_energy_fraction": 0.6502672601497602,
+      "nodes": 2205
+     }
+    },
+    {
+     "gap_mm": 0.287211673,
+     "cm_pF_m": 8.167961382722709,
+     "odd": {
+      "mode": "odd",
+      "modal_ohm": 52.14282952113435,
+      "cap_pF_m": 133.47842332866966,
+      "vacuum_pF_m": 30.659024842343285,
+      "effective_dk": 4.353642166215351,
+      "delay_ps_mm": 6.959942672376625,
+      "lower_energy_fraction": 0.5361539059343041,
+      "nodes": 2415
+     },
+     "even": {
+      "mode": "even",
+      "modal_ohm": 59.14560537246544,
+      "cap_pF_m": 117.14250056322425,
+      "vacuum_pF_m": 27.151832211135474,
+      "effective_dk": 4.314349751880903,
+      "delay_ps_mm": 6.9284641106562725,
+      "lower_energy_fraction": 0.6287607059680118,
+      "nodes": 2415
+     }
+    }
+   ]
+  },
+  {
+   "resolution": 20,
+   "extent": 12,
+   "total_pF": 0.1961193391129554,
+   "sections": [
+    {
+     "gap_mm": 0.1177,
+     "cm_pF_m": 25.61703461927945,
+     "odd": {
+      "mode": "odd",
+      "modal_ohm": 44.83979899866706,
+      "cap_pF_m": 155.65168157347603,
+      "vacuum_pF_m": 35.5530990646073,
+      "effective_dk": 4.378006015470687,
+      "delay_ps_mm": 6.979390115559195,
+      "lower_energy_fraction": 0.4801901339315783,
+      "nodes": 3375
+     },
+     "even": {
+      "mode": "even",
+      "modal_ohm": 66.28662731087428,
+      "cap_pF_m": 104.41761233491712,
+      "vacuum_pF_m": 24.2511864678393,
+      "effective_dk": 4.305670259613503,
+      "delay_ps_mm": 6.921491353536,
+      "lower_energy_fraction": 0.6485272232044232,
+      "nodes": 3375
+     }
+    },
+    {
+     "gap_mm": 0.287211673,
+     "cm_pF_m": 8.0705115657112,
+     "odd": {
+      "mode": "odd",
+      "modal_ohm": 52.45783904370403,
+      "cap_pF_m": 132.68748182320118,
+      "vacuum_pF_m": 30.472483437544977,
+      "effective_dk": 4.354337646787188,
+      "delay_ps_mm": 6.960498564595891,
+      "lower_energy_fraction": 0.5346181975797806,
+      "nodes": 3645
+     },
+     "even": {
+      "mode": "even",
+      "modal_ohm": 59.453964152437784,
+      "cap_pF_m": 116.54645869177878,
+      "vacuum_pF_m": 27.008339143505744,
+      "effective_dk": 4.315202725814513,
+      "delay_ps_mm": 6.929148977154585,
+      "lower_energy_fraction": 0.6268425665484066,
+      "nodes": 3645
+     }
+    }
+   ]
+  },
+  {
+   "resolution": 20,
+   "extent": 20,
+   "total_pF": 0.19611933911285886,
+   "sections": [
+    {
+     "gap_mm": 0.1177,
+     "cm_pF_m": 25.617034619266903,
+     "odd": {
+      "mode": "odd",
+      "modal_ohm": 44.8397989986625,
+      "cap_pF_m": 155.65168157349464,
+      "vacuum_pF_m": 35.55309906461028,
+      "effective_dk": 4.378006015470844,
+      "delay_ps_mm": 6.97939011555932,
+      "lower_energy_fraction": 0.48019013393114596,
+      "nodes": 3645
+     },
+     "even": {
+      "mode": "even",
+      "modal_ohm": 66.28662731085085,
+      "cap_pF_m": 104.41761233496084,
+      "vacuum_pF_m": 24.251186467846296,
+      "effective_dk": 4.305670259614065,
+      "delay_ps_mm": 6.921491353536452,
+      "lower_energy_fraction": 0.6485272232028565,
+      "nodes": 3645
+     }
+    },
+    {
+     "gap_mm": 0.287211673,
+     "cm_pF_m": 8.070511565704152,
+     "odd": {
+      "mode": "odd",
+      "modal_ohm": 52.45783904369552,
+      "cap_pF_m": 132.6874818232266,
+      "vacuum_pF_m": 30.472483437549034,
+      "effective_dk": 4.354337646787442,
+      "delay_ps_mm": 6.960498564596094,
+      "lower_energy_fraction": 0.5346181975790798,
+      "nodes": 3915
+     },
+     "even": {
+      "mode": "even",
+      "modal_ohm": 59.45396415242078,
+      "cap_pF_m": 116.54645869181829,
+      "vacuum_pF_m": 27.00833914351203,
+      "effective_dk": 4.315202725814971,
+      "delay_ps_mm": 6.929148977154954,
+      "lower_energy_fraction": 0.6268425665471329,
+      "nodes": 3915
+     }
+    }
+   ]
+  }
+ ],
+ "first_order": [
+  {
+   "assumed_shunt_ohm": 10,
+   "aggressor_Hz": 15625,
+   "displacement_current_uApp": 0.019253971093245087,
+   "pickup_mVpp": 0.00019253971093245088
+  },
+  {
+   "assumed_shunt_ohm": 10,
+   "aggressor_Hz": 1000000,
+   "displacement_current_uApp": 1.2322541499676856,
+   "pickup_mVpp": 0.012322541499676857
+  },
+  {
+   "assumed_shunt_ohm": 10,
+   "aggressor_Hz": 5000000,
+   "displacement_current_uApp": 6.161270749838429,
+   "pickup_mVpp": 0.06161270749838429
+  },
+  {
+   "assumed_shunt_ohm": 75,
+   "aggressor_Hz": 15625,
+   "displacement_current_uApp": 0.019253971093245087,
+   "pickup_mVpp": 0.0014440478319933815
+  },
+  {
+   "assumed_shunt_ohm": 75,
+   "aggressor_Hz": 1000000,
+   "displacement_current_uApp": 1.2322541499676856,
+   "pickup_mVpp": 0.09241906124757641
+  },
+  {
+   "assumed_shunt_ohm": 75,
+   "aggressor_Hz": 5000000,
+   "displacement_current_uApp": 6.161270749838429,
+   "pickup_mVpp": 0.46209530623788214
+  },
+  {
+   "assumed_shunt_ohm": 1000,
+   "aggressor_Hz": 15625,
+   "displacement_current_uApp": 0.019253971093245087,
+   "pickup_mVpp": 0.019253971093245087
+  },
+  {
+   "assumed_shunt_ohm": 1000,
+   "aggressor_Hz": 1000000,
+   "displacement_current_uApp": 1.2322541499676856,
+   "pickup_mVpp": 1.2322541499676856
+  },
+  {
+   "assumed_shunt_ohm": 1000,
+   "aggressor_Hz": 5000000,
+   "displacement_current_uApp": 6.161270749838429,
+   "pickup_mVpp": 6.161270749838429
+  },
+  {
+   "assumed_shunt_ohm": 10000,
+   "aggressor_Hz": 15625,
+   "displacement_current_uApp": 0.019253971093245087,
+   "pickup_mVpp": 0.19253971093245087
+  },
+  {
+   "assumed_shunt_ohm": 10000,
+   "aggressor_Hz": 1000000,
+   "displacement_current_uApp": 1.2322541499676856,
+   "pickup_mVpp": 12.322541499676856
+  },
+  {
+   "assumed_shunt_ohm": 10000,
+   "aggressor_Hz": 5000000,
+   "displacement_current_uApp": 6.161270749838429,
+   "pickup_mVpp": 61.61270749838429
+  }
+ ],
+ "scope": "Mutual C from parallel spans only. Two identical rectangular traces between ideal planes. C=(Codd-Ceven)/2, current=2 pi f C V, pickup=IR with assumed shunt impedance. No plane breaks, other conductors, via coupling, inductive coupling, IC or termination model."
+}
