@@ -752,3 +752,13 @@ Opens fall from 29 to 28. JLCDFM moves from 590 / 898 to 589 / 905.
 The C17.2 warning returns on unchanged copper. Track all 142 bore
 faces and mitigate the increase in estimated video coupling from
 0.196 to 0.582 pF. Keep the fabrication hold.
+
+## 24 Dec 2026 · PWM1 and factory-led clearance repairs
+
+[db985286](pwm1-v384/README.md) takes the six-layer board from
+28 to 27 opens with clean ERC, no other DRC errors or warnings and
+the ID bus intact. The first acceptable KiCad route created factory
+dangers at U1.L4 and C43.2. A second pass removed both. JLCDFM
+changes from 589 dangers and 905 warnings to 585 and 919. Keep
+the two antenna pad flags and both top silk warnings open. Check
+the analog flex connections next. Fabrication stays on hold.

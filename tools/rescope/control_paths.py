@@ -59,6 +59,8 @@ ROUTES = [
     # I2C2 and PI15 paths short, including the header barrel where used.
     ("U1.H6", "DP40.29", 20.5), ("U1.K6", "DP40.37", 26.5),
     ("U1.L5", "DP40.27", 16.),
+    # The rear escape passes between PI15 and PI16 before reaching In2.
+    ("U1.K4", "DP40.32", 21.5),
     # PI3 reaches the front header through the rear corridor beside UART0.
     ("U1.E4", "DP40.40", 25.),
     # PI1 crosses the CPU pour and returns to the front header face.
@@ -127,6 +129,7 @@ def inspect(path=BOARD):
         if pins.get(pin) != expected:
             raise ValueError(f"Unexpected status LED net at {pin}, expected {expected}")
     for net, expected in {
+        "PWM1_PI11": {"U1.K4", "DP40.32"},
         "LINEOUTL": {"U1.G19", "J1.22", "ED17.4"},
         "LINEOUTR": {"U1.G20", "J1.23", "ED17.5"},
         "TV_OUT": {"U1.J21", "J1.20", "ED18.1"},

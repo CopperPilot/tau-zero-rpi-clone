@@ -1,0 +1,3113 @@
+{
+ "board_sha256": "4e84d9cf378a13d8e2fdcf98ab482f9fa5908892addf3b3a00bdf349a33aa441",
+ "width_mm": 0.09,
+ "gap_mm": 0.09,
+ "bore_land_gap_mm": 0.1,
+ "allow_filled_via_in_pad": true,
+ "filled_via_review": [
+  {
+   "layer": "B.Cu",
+   "category": "bore_land",
+   "via": "00fa8c5b-8120-4f5a-9e5b-4a4dc2f97e50",
+   "net": "GND",
+   "other": "192bf63a-c0b7-493c-9c57-b6e6239ae660",
+   "pad": "C5.2",
+   "other_net": "GND",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.37,
+   "drill_mm": 0.15,
+   "xy_mm": [
+    128.946,
+    93.21
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "bore_land",
+   "via": "69561749-4bee-45d4-9489-d9e000fa8026",
+   "net": "+3V3",
+   "other": "01be2580-7611-4f06-9d47-6c9fca54f5b3",
+   "pad": "U61.8",
+   "other_net": "+3V3",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.279095271,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    129.362,
+    112.341
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "bore_land",
+   "via": "e68ae6c9-a3a4-4312-8cad-b51f177c24d7",
+   "net": "ILIM",
+   "other": "02028b58-bdf6-4634-85fe-299ab34b10a2",
+   "pad": "RE2.1",
+   "other_net": "ILIM",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.226562,
+   "drill_mm": 0.15,
+   "xy_mm": [
+    135.43,
+    92.79
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "bore_land",
+   "via": "048a34c4-8763-474e-8054-84ae3a7bb1ea",
+   "net": "GND",
+   "other": "2b012a54-7170-4037-842d-b6f0d60ef6dd",
+   "pad": "ED17.8",
+   "other_net": "GND",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.325,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    122.757,
+    98.724
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "bore_land",
+   "via": "048a34c4-8763-474e-8054-84ae3a7bb1ea",
+   "net": "GND",
+   "other": "a3a25a8b-5669-4032-88c6-fcf7fa9048a1",
+   "pad": "ED17.3",
+   "other_net": "GND",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.325,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    122.757,
+    98.724
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "bore_land",
+   "via": "d629226b-45e6-4e86-bb37-8608ba2d7118",
+   "net": "Net-(U1C-EPHY_RTX)",
+   "other": "04950f74-e2a1-4740-a166-ad30a02287e4",
+   "pad": "RS2.1",
+   "other_net": "Net-(U1C-EPHY_RTX)",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.25,
+   "drill_mm": 0.15,
+   "xy_mm": [
+    138.50443,
+    98.79591
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "bore_land",
+   "via": "0589fd25-6d66-4272-9434-044cdefc29ef",
+   "net": "GND",
+   "other": "f10b1db9-ecd6-4bc6-92cf-d6c92355beb2",
+   "pad": "C17.2",
+   "other_net": "GND",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.3925,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    121.686,
+    110.238
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "bore_land",
+   "via": "9e6f982f-2ec7-460f-aa74-575d9a2a3624",
+   "net": "GND",
+   "other": "060884d3-e3bd-4a47-a123-cc88fb822d78",
+   "pad": "CP13.2",
+   "other_net": "GND",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.325,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    122.72,
+    103.0
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "bore_land",
+   "via": "c6963344-7462-4ae4-9f50-8eaaff870082",
+   "net": "+3V3",
+   "other": "07dfb899-2517-4b5c-9fe8-804a90d25dce",
+   "pad": "CU7.1",
+   "other_net": "+3V3",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.225,
+   "drill_mm": 0.15,
+   "xy_mm": [
+    155.29,
+    91.31
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "bore_land",
+   "via": "5be8ea18-5556-48f1-9db9-d7c66b6199a2",
+   "net": "GND",
+   "other": "08fefbae-2562-45f0-bc16-9811cbe27e32",
+   "pad": "CP11.2",
+   "other_net": "GND",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.256,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    134.78,
+    97.163
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "bore_land",
+   "via": "a8ceecf6-9f9b-4235-8cf0-f6708725321a",
+   "net": "GND",
+   "other": "096a6348-f014-4b98-bb89-2874db1b80e7",
+   "pad": "RS2.2",
+   "other_net": "GND",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.24997,
+   "drill_mm": 0.15,
+   "xy_mm": [
+    139.1544,
+    98.7959
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "bore_land",
+   "via": "62dc9e6e-4ca5-4a8c-903b-14244ff59d21",
+   "net": "GND",
+   "other": "0b13bb20-d920-4415-8023-1eb43633f287",
+   "pad": "CP10.2",
+   "other_net": "GND",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.355,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    136.092,
+    102.349
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "bore_land",
+   "via": "1176fab4-89e7-436c-abc8-62029cdbe42d",
+   "net": "GND",
+   "other": "b5a76e2a-f3de-4161-b361-b364c31840ad",
+   "pad": "C40.2",
+   "other_net": "GND",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.395,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    161.71,
+    95.02
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "bore_land",
+   "via": "1290d8d3-3ac1-4bfb-91ff-958378483a6e",
+   "net": "GND",
+   "other": "2aafd662-74eb-4857-a227-ea97e044604b",
+   "pad": "ED3.2",
+   "other_net": "GND",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.275,
+   "drill_mm": 0.15,
+   "xy_mm": [
+    129.18,
+    94.69
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "bore_land",
+   "via": "134a0dd8-a2ac-4388-8966-23fd598e6c89",
+   "net": "+3V3",
+   "other": "b26a781d-5eb2-49ea-a705-92c38be7ed02",
+   "pad": "C4.1",
+   "other_net": "+3V3",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.2995,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    175.738,
+    114.973
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "bore_land",
+   "via": "144816b4-e64a-443c-9541-76332907735e",
+   "net": "+0V9_VDD_SYS",
+   "other": "38b3801f-9182-45aa-ae13-5b3b4b859d39",
+   "pad": "CS7.1",
+   "other_net": "+0V9_VDD_SYS",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.275,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    134.33,
+    109.5
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "bore_land",
+   "via": "16a76cfe-f68a-4b50-8f3e-ab18d673e94c",
+   "net": "USB2_DM",
+   "other": "a1ebbeca-3abf-4e22-8f7a-39cf35b98e3a",
+   "pad": "ED15.4",
+   "other_net": "USB2_DM",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.1706,
+   "drill_mm": 0.15,
+   "xy_mm": [
+    125.1044,
+    98.1709
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "bore_land",
+   "via": "18a5757f-19b7-4d32-9c2a-78e5086b143e",
+   "net": "GND",
+   "other": "2f784dbb-58b4-4aff-baf7-43122ddce4d7",
+   "pad": "ED9.3",
+   "other_net": "GND",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.275,
+   "drill_mm": 0.15,
+   "xy_mm": [
+    167.6,
+    107.85
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "bore_land",
+   "via": "18a5757f-19b7-4d32-9c2a-78e5086b143e",
+   "net": "GND",
+   "other": "b4a98fbd-e514-43c8-ad89-26dd5c965794",
+   "pad": "ED9.8",
+   "other_net": "GND",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.275,
+   "drill_mm": 0.15,
+   "xy_mm": [
+    167.6,
+    107.85
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "bore_land",
+   "via": "8bb0e3d7-72a4-4471-8946-1b0c0c62342e",
+   "net": "+5V",
+   "other": "19f287fe-199e-4aea-a36f-e2ceaa7c423c",
+   "pad": "CP1.1",
+   "other_net": "+5V",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.1525,
+   "drill_mm": 0.15,
+   "xy_mm": [
+    133.8,
+    99.35
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "bore_land",
+   "via": "1d2ef6bc-10fb-4c3f-8ae0-a1d59bac3694",
+   "net": "GND",
+   "other": "95b7d5e4-66bb-4ae3-ae77-37759fd2ee9c",
+   "pad": "XS1.4",
+   "other_net": "GND",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.437001,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    134.352,
+    105.447
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "bore_land",
+   "via": "3ed4d2d7-1dce-4cb0-9889-656c9997cb38",
+   "net": "GND",
+   "other": "1d53ee24-fd46-4ade-afca-c61a19cb83ba",
+   "pad": "XS1.2",
+   "other_net": "GND",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.524999,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    133.34,
+    103.948
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "bore_land",
+   "via": "830f57ec-8649-4610-8b93-8231d716132f",
+   "net": "GND",
+   "other": "1e6b762d-255d-4b93-acc5-4e57cbb30867",
+   "pad": "C11.2",
+   "other_net": "GND",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.3925,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    128.102,
+    109.973
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "bore_land",
+   "via": "d6852dc9-94aa-423c-b9e2-b807fbf2fa05",
+   "net": "GND",
+   "other": "1ec62f65-799b-45a8-90cf-9cc6a10de399",
+   "pad": "R44.2",
+   "other_net": "GND",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.3,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    138.2,
+    92.275
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "bore_land",
+   "via": "e9ed3a7d-d181-4217-8426-577e9a2a9a64",
+   "net": "Net-(U1C-DXLDO_OUT)",
+   "other": "1ff6df3b-6f1d-4e8f-8d4d-c689f9123a35",
+   "pad": "CS8.1",
+   "other_net": "Net-(U1C-DXLDO_OUT)",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.225,
+   "drill_mm": 0.15,
+   "xy_mm": [
+    139.15443,
+    102.65091
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "bore_land",
+   "via": "23d2914c-c22b-4278-91ff-8c0b44c0530e",
+   "net": "+0V9_VDD_SYS",
+   "other": "9ca670d1-69ff-4531-a416-163206b0926d",
+   "pad": "CS6.1",
+   "other_net": "+0V9_VDD_SYS",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.3925,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    134.5,
+    108.48
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "bore_land",
+   "via": "24e8744b-3ce6-4741-8437-fc2679272e6d",
+   "net": "/Dual USB-C Power and Data, Status LEDs/TYPEC1_CC2",
+   "other": "c49fa702-91ff-4158-a23b-c076783b6bdb",
+   "pad": "ED4.1",
+   "other_net": "/Dual USB-C Power and Data, Status LEDs/TYPEC1_CC2",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.245,
+   "drill_mm": 0.15,
+   "xy_mm": [
+    125.65,
+    95.685
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "bore_land",
+   "via": "6bd843db-05ea-4f89-aa04-275be8405a36",
+   "net": "GND",
+   "other": "275211de-0ecd-5c8a-97e0-6ea05365cd28",
+   "pad": "Y3.2",
+   "other_net": "GND",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.525,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    127.143,
+    112.06
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "bore_land",
+   "via": "54a38b15-536b-4cbc-8888-15085d596768",
+   "net": "Net-(DP40-Pin_10)",
+   "other": "2ad3a26b-1cae-403e-8b00-c06cfe0835cb",
+   "pad": "R9.1",
+   "other_net": "Net-(DP40-Pin_10)",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.275,
+   "drill_mm": 0.2,
+   "xy_mm": [
+    121.22,
+    117.485
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "bore_land",
+   "via": "2c1372d2-9f5d-4ae5-8b35-6d069ed6e175",
+   "net": "GND",
+   "other": "2b012a54-7170-4037-842d-b6f0d60ef6dd",
+   "pad": "ED17.8",
+   "other_net": "GND",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.325,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    121.897,
+    98.724
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "bore_land",
+   "via": "2c1372d2-9f5d-4ae5-8b35-6d069ed6e175",
+   "net": "GND",
+   "other": "a3a25a8b-5669-4032-88c6-fcf7fa9048a1",
+   "pad": "ED17.3",
+   "other_net": "GND",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.325,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    121.897,
+    98.724
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "bore_land",
+   "via": "2d4b2885-4f51-46c9-8353-e9a2f438c157",
+   "net": "+3V3_VCC_IO",
+   "other": "d3013ead-d683-44c8-b74d-fe0b18d5323e",
+   "pad": "CS14.1",
+   "other_net": "+3V3_VCC_IO",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.3185,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    129.8175,
+    97.2925
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "bore_land",
+   "via": "5f6e1af0-96d3-434b-94e2-9b0a0ecc3a74",
+   "net": "Net-(U1C-VRA1)",
+   "other": "2d7f8d5c-15c7-46c3-8bc4-225755f6b849",
+   "pad": "CS9.1",
+   "other_net": "Net-(U1C-VRA1)",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.225,
+   "drill_mm": 0.15,
+   "xy_mm": [
+    142.3464,
+    99.4459
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "bore_land",
+   "via": "5c49edc1-9a24-43ba-a047-1d0cd29d46ef",
+   "net": "+3V3",
+   "other": "39b8e9a6-770c-4335-9b95-a470231587fe",
+   "pad": "L2.2",
+   "other_net": "+3V3",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.525,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    164.55,
+    95.2
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "bore_land",
+   "via": "971c595c-b676-494c-88f2-159159d723e7",
+   "net": "USB2_DP",
+   "other": "3cccee73-95ef-4a03-a946-f44b46076397",
+   "pad": "ED15.5",
+   "other_net": "USB2_DP",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.1706,
+   "drill_mm": 0.15,
+   "xy_mm": [
+    125.6044,
+    98.1709
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "bore_land",
+   "via": "85288fc9-dfee-434a-9a46-5f872b61517e",
+   "net": "GND",
+   "other": "3e40e953-1e91-4ccf-933c-647d4292c41d",
+   "pad": "YW1.4",
+   "other_net": "GND",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.725,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    125.524,
+    105.683
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "bore_land",
+   "via": "3f1926e8-7bb4-43d2-a741-8f36834c23e7",
+   "net": "GND",
+   "other": "50b767f3-5887-40bf-ac98-131832356d09",
+   "pad": "U3.2",
+   "other_net": "GND",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.4,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    161.63,
+    91.48
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "bore_land",
+   "via": "c78a4b06-638d-49be-9775-026bc95f4af4",
+   "net": "GND",
+   "other": "40522104-c230-43e8-b525-187522ed081c",
+   "pad": "ED16.8",
+   "other_net": "GND",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.325,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    122.6,
+    102.03
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "bore_land",
+   "via": "40644520-896c-42fb-80c3-4d69b89c2c52",
+   "net": "+5V",
+   "other": "b1e19599-1212-4b7a-b5ac-b470ffcafad8",
+   "pad": "U3.4",
+   "other_net": "+5V",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.4,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    162.58,
+    93.88
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "bore_land",
+   "via": "58ba847f-feaf-417c-b4b8-e6cb2c4dc55b",
+   "net": "+3V3",
+   "other": "4077f8cc-ce0b-46b0-9635-178e0cbc0098",
+   "pad": "C42.1",
+   "other_net": "+3V3",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.195,
+   "drill_mm": 0.15,
+   "xy_mm": [
+    126.629,
+    110.365
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "bore_land",
+   "via": "eca7ad11-ae86-4bd7-9bb8-103a88c61b97",
+   "net": "GND",
+   "other": "4182f87a-2ba4-4160-a3fe-bbd4467306a5",
+   "pad": "CW25.2",
+   "other_net": "GND",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.325,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    124.56,
+    113.237
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "bore_land",
+   "via": "46ca6bc5-2b97-4f01-a55f-04cf9005f924",
+   "net": "+3V3_VCC_IO",
+   "other": "bbb6f9ac-02c6-4bba-b5ff-a5b1c487276f",
+   "pad": "CP3.1",
+   "other_net": "+3V3_VCC_IO",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.1875,
+   "drill_mm": 0.15,
+   "xy_mm": [
+    131.29,
+    98.55
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "bore_land",
+   "via": "4708d137-fa71-46ce-828d-f74acb2af3b8",
+   "net": "BT_REG_ON",
+   "other": "dc6f4bf3-c455-46a8-8199-d2dff00b071f",
+   "pad": "RW21.1",
+   "other_net": "BT_REG_ON",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.3,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    135.315,
+    112.05
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "bore_land",
+   "via": "c7840284-73e4-4487-8937-5510da82daf8",
+   "net": "GND",
+   "other": "47919c70-e911-432a-861d-97f51ba3d4d9",
+   "pad": "CS14.2",
+   "other_net": "GND",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.275,
+   "drill_mm": 0.15,
+   "xy_mm": [
+    130.458,
+    97.286
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "bore_land",
+   "via": "480bef70-ce65-408b-961e-125e4d2fdc67",
+   "net": "PMU_SDA",
+   "other": "7b539b8d-b50f-4eec-b5b3-202d11bcc272",
+   "pad": "RP7.2",
+   "other_net": "PMU_SDA",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.22909,
+   "drill_mm": 0.15,
+   "xy_mm": [
+    137.85,
+    98.75
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "bore_land",
+   "via": "c73534ab-6fa2-4eed-b325-d93a49f18fac",
+   "net": "GND",
+   "other": "48cbebc5-568e-4ce5-9a82-b474815df883",
+   "pad": "CP27.2",
+   "other_net": "GND",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.168,
+   "drill_mm": 0.15,
+   "xy_mm": [
+    139.71,
+    93.645
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "bore_land",
+   "via": "4933119c-8f45-4025-86c0-de0ff24cc320",
+   "net": "+3V3",
+   "other": "95a5b550-65db-442d-a982-04a8a0f1e519",
+   "pad": "C11.1",
+   "other_net": "+3V3",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.3925,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    128.102,
+    110.933
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "bore_land",
+   "via": "9adc11a3-4c5d-4511-be05-62f82763166c",
+   "net": "GND",
+   "other": "4a36926f-dc28-4101-a426-743b5c71d38b",
+   "pad": "C42.2",
+   "other_net": "GND",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.275,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    127.199,
+    110.365
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "bore_land",
+   "via": "b6c92604-569b-449f-9058-7201079fde87",
+   "net": "WL_SDIO_D2",
+   "other": "4a506360-e3b2-4e43-9742-0b03a3884799",
+   "pad": "RW4.2",
+   "other_net": "WL_SDIO_D2",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.3,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    124.185,
+    104.86
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "bore_land",
+   "via": "535383e8-19ad-4f7f-a299-1492d432cf89",
+   "net": "GND",
+   "other": "4cbd23c9-e343-4827-a91d-669ad3d00e0d",
+   "pad": "CS6.2",
+   "other_net": "GND",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.3925,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    134.5,
+    107.52
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "bore_land",
+   "via": "4e80f2ef-bcd8-4ff8-a277-87e03baed282",
+   "net": "+3V3",
+   "other": "d99db14f-9493-429f-ade8-ff66045e183d",
+   "pad": "U61.7",
+   "other_net": "+3V3",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.263,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    130.722,
+    112.291
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "bore_land",
+   "via": "aad7a122-7ddc-4080-9e48-6ed56eeb66b9",
+   "net": "+3V3",
+   "other": "4eec2f4a-e899-4824-ae23-96faa637e42d",
+   "pad": "U61.3",
+   "other_net": "+3V3",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.4155,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    131.982,
+    106.771
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "bore_land",
+   "via": "ce04c6c6-fc5c-47c5-89c6-476d2eb047e0",
+   "net": "GND",
+   "other": "53cbd678-7768-4115-8266-854fad7325f3",
+   "pad": "CS9.2",
+   "other_net": "GND",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.225,
+   "drill_mm": 0.15,
+   "xy_mm": [
+    141.8064,
+    99.4459
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "bore_land",
+   "via": "549e814a-87a2-47b0-8b18-38bf8cf9ab37",
+   "net": "/Dual USB-C Power and Data, Status LEDs/TYPEC2_CC1",
+   "other": "eff07e74-24c2-486b-a433-cd26127627f0",
+   "pad": "ED13.1",
+   "other_net": "/Dual USB-C Power and Data, Status LEDs/TYPEC2_CC1",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.265,
+   "drill_mm": 0.15,
+   "xy_mm": [
+    141.39,
+    94.54
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "bore_land",
+   "via": "c4a51d8b-e9bf-409a-8c15-e9a4317a6c05",
+   "net": "/Dual USB-C Power and Data, Status LEDs/TYPEC2_CC2",
+   "other": "56a6ea33-af74-44b0-842f-b999714bd2b7",
+   "pad": "ED14.1",
+   "other_net": "/Dual USB-C Power and Data, Status LEDs/TYPEC2_CC2",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.275,
+   "drill_mm": 0.15,
+   "xy_mm": [
+    139.74,
+    94.515
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "bore_land",
+   "via": "56f2aed4-3458-4d95-8976-0eac2e974976",
+   "net": "GND",
+   "other": "6c68443d-40a4-44d5-8be0-33efcb90aee3",
+   "pad": "CP3.2",
+   "other_net": "GND",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.2675,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    131.269,
+    97.31
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "bore_land",
+   "via": "e5630819-5b6b-4fda-af2d-bc26138ebaaa",
+   "net": "GND",
+   "other": "5d64cf2f-71ca-44c8-90d3-752e5af6c023",
+   "pad": "C4.2",
+   "other_net": "GND",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.2995,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    175.738,
+    115.612
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "bore_land",
+   "via": "cb08e872-fdb7-4060-a2dc-c567aa1ea9ce",
+   "net": "GND",
+   "other": "5f130ed6-bff1-58ea-b3d5-7b8a24b1366f",
+   "pad": "RW10.2",
+   "other_net": "GND",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.3,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    127.193,
+    111.101
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "bore_land",
+   "via": "8f33fa15-6940-46af-b3ad-55428b7bfb25",
+   "net": "GND",
+   "other": "6562f84c-5147-47b8-ae3c-73074c2f5af3",
+   "pad": "CW26.2",
+   "other_net": "GND",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.275,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    121.886,
+    112.104
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "bore_land",
+   "via": "6e9e84bb-f8b2-453a-baa5-9aba747bf4a6",
+   "net": "GND",
+   "other": "d5e8a17e-c88d-44bc-bad4-60f438cf965c",
+   "pad": "RS8.2",
+   "other_net": "GND",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.25,
+   "drill_mm": 0.15,
+   "xy_mm": [
+    143.59,
+    97.62091
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "bore_land",
+   "via": "6eccf302-ebee-4248-b742-7330860bf020",
+   "net": "Net-(U1C-VRA2)",
+   "other": "e63c7730-7831-4d82-92dd-0c3fd791e850",
+   "pad": "CS10.1",
+   "other_net": "Net-(U1C-VRA2)",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.225,
+   "drill_mm": 0.15,
+   "xy_mm": [
+    143.045,
+    100.105
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "bore_land",
+   "via": "70bc3192-1dc1-49a5-b62a-f55640c9f500",
+   "net": "/Dual USB-C Power and Data, Status LEDs/TYPEC1_CC1",
+   "other": "a8ff9968-2aec-4447-a3c3-eb1766348336",
+   "pad": "ED3.1",
+   "other_net": "/Dual USB-C Power and Data, Status LEDs/TYPEC1_CC1",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.275,
+   "drill_mm": 0.15,
+   "xy_mm": [
+    128.48,
+    94.69
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "bore_land",
+   "via": "72ee5feb-c186-4e77-ad98-7e455809f858",
+   "net": "+3V3",
+   "other": "9e5a7d1a-a240-43cb-b5d6-7565be962c21",
+   "pad": "CW25.1",
+   "other_net": "+3V3",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.575,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    123.26,
+    113.237
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "bore_land",
+   "via": "c22a7e23-c97e-4186-a57c-b0cf8e6230b5",
+   "net": "GND",
+   "other": "743ac039-9af8-40b8-8650-c42b37af7423",
+   "pad": "RD6.2",
+   "other_net": "GND",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.1925,
+   "drill_mm": 0.15,
+   "xy_mm": [
+    148.645,
+    97.5
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "bore_land",
+   "via": "b0cc60e6-ef4b-4113-ba7c-9d0fb5babde1",
+   "net": "Net-(U2-VREF)",
+   "other": "76440e7d-5517-442c-8d98-073dbfb79473",
+   "pad": "CP12.1",
+   "other_net": "Net-(U2-VREF)",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.175,
+   "drill_mm": 0.15,
+   "xy_mm": [
+    132.5,
+    97.73
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "bore_land",
+   "via": "78a9d866-08c0-4af5-b9d6-b5cdf9facea3",
+   "net": "GND",
+   "other": "ffdb707c-6e61-4ca0-b6d1-4ab72f819eec",
+   "pad": "CC7.2",
+   "other_net": "GND",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.3925,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    163.992,
+    91.65
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "bore_land",
+   "via": "b74df77e-b5b3-4da1-b61f-6cdaddf84d0c",
+   "net": "WL_REG_ON",
+   "other": "797cdb55-2242-4a06-8a62-8556adb32adf",
+   "pad": "R15.1",
+   "other_net": "WL_REG_ON",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.18,
+   "drill_mm": 0.15,
+   "xy_mm": [
+    123.605,
+    103.05
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "bore_land",
+   "via": "97a6646c-c597-4751-a5c6-2e31e7eaa5e7",
+   "net": "+5V",
+   "other": "79d5e7d0-955f-574a-8d9b-c62abf3016d6",
+   "pad": "CU4.1",
+   "other_net": "+5V",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.3925,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    139.227,
+    91.48
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "bore_land",
+   "via": "e4836111-84ea-436d-b406-688bcd6c856f",
+   "net": "GND",
+   "other": "7faa235b-5394-440b-afed-365aa338570a",
+   "pad": "CC8.2",
+   "other_net": "GND",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.275,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    167.646,
+    92.781
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "bore_land",
+   "via": "9b0a6a9a-c69d-472b-9b65-789503813df1",
+   "net": "+3V3_VCC_IO",
+   "other": "843ad127-0e1d-4674-94de-5e64dd285793",
+   "pad": "RP7.1",
+   "other_net": "+3V3_VCC_IO",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.1585,
+   "drill_mm": 0.15,
+   "xy_mm": [
+    137.288,
+    98.79591
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "bore_land",
+   "via": "8478ae46-b853-4246-9bd8-698f2c2cd7d3",
+   "net": "GND",
+   "other": "ce996368-d107-4e50-80f7-5889d59039ec",
+   "pad": "ED13.2",
+   "other_net": "GND",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.175,
+   "drill_mm": 0.15,
+   "xy_mm": [
+    141.365,
+    95.13
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "bore_land",
+   "via": "864d05fb-7808-4dc3-8d0f-edf33e8d2d88",
+   "net": "+3V3",
+   "other": "ae4ef8d1-5bfa-4525-bad7-b958a54a70ae",
+   "pad": "R40.1",
+   "other_net": "+3V3",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.305,
+   "drill_mm": 0.15,
+   "xy_mm": [
+    160.856,
+    95.62
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "bore_land",
+   "via": "97c403e2-185b-452d-afe6-eec0b792e0a8",
+   "net": "+5V",
+   "other": "89ebc473-cb80-4669-ae79-6e7dac1c28f1",
+   "pad": "CC7.1",
+   "other_net": "+5V",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.3925,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    164.952,
+    91.65
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "bore_land",
+   "via": "8f3d5596-3624-48c5-aa29-2a26aaeefbc8",
+   "net": "+3V3",
+   "other": "ff547cdb-f8ce-42e8-ac9a-a7d4cb72645c",
+   "pad": "ED10.5",
+   "other_net": "+3V3",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.175,
+   "drill_mm": 0.15,
+   "xy_mm": [
+    149.02226,
+    113.99341
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "bore_land",
+   "via": "925af390-8974-4227-8680-5b4eb770cce8",
+   "net": "GND",
+   "other": "cb4df19b-e52f-4057-a526-18c788d40653",
+   "pad": "RP6.2",
+   "other_net": "GND",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.27,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    133.835,
+    97.24
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "bore_land",
+   "via": "b4812122-10b5-4681-96fa-c3d1be18fd89",
+   "net": "GND",
+   "other": "92daee3d-0553-4442-9f41-4463b8bd5fcc",
+   "pad": "CW24.2",
+   "other_net": "GND",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.275,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    127.405,
+    102.858
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "bore_land",
+   "via": "a0843275-997e-4af7-bc08-4de4a017017c",
+   "net": "Net-(U1C-AC_VRA1)",
+   "other": "96b3334c-2ef6-4eb9-85c6-c49201663c2e",
+   "pad": "CS11.1",
+   "other_net": "Net-(U1C-AC_VRA1)",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.275,
+   "drill_mm": 0.15,
+   "xy_mm": [
+    138.49,
+    100.115
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "bore_land",
+   "via": "c2d53097-04c9-41db-b268-5fd868b62f6b",
+   "net": "GND",
+   "other": "974f75a2-06ad-43b5-91fc-b7f102fc2447",
+   "pad": "CS8.2",
+   "other_net": "GND",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.225,
+   "drill_mm": 0.15,
+   "xy_mm": [
+    139.15443,
+    102.11091
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "bore_land",
+   "via": "9a184373-1e2f-4ef5-8c97-e91d21fc03d7",
+   "net": "GND",
+   "other": "cf50d2fb-fc1c-4e36-b92f-f9907d622308",
+   "pad": "CS15.2",
+   "other_net": "GND",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.275,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    128.397,
+    109.07
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "bore_land",
+   "via": "a3c69885-d321-47c6-b19e-df246b38e328",
+   "net": "GND",
+   "other": "9ee0751c-3d07-4e94-bd43-331784d21252",
+   "pad": "YW1.2",
+   "other_net": "GND",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.725,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    127.724,
+    103.983
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "bore_land",
+   "via": "e3a74a43-d450-4ef3-b55f-aa4e6b5cbafc",
+   "net": "BT_UART_RTS_N",
+   "other": "abddb0b9-5cc5-468d-857e-a932b0038511",
+   "pad": "R5.2",
+   "other_net": "BT_UART_RTS_N",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.25,
+   "drill_mm": 0.15,
+   "xy_mm": [
+    136.252,
+    105.819
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "bore_land",
+   "via": "afd19573-4c5f-41b1-a503-931f9c269eab",
+   "net": "+3V3",
+   "other": "fae53fe1-e921-4566-a47f-49a90b7881a5",
+   "pad": "C17.1",
+   "other_net": "+3V3",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.3925,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    121.686,
+    111.198
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "bore_land",
+   "via": "c78a4b06-638d-49be-9775-026bc95f4af4",
+   "net": "GND",
+   "other": "de71d5c8-7c00-45da-a329-50b5518c440c",
+   "pad": "ED16.3",
+   "other_net": "GND",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.325,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    122.6,
+    102.03
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "bore_land",
+   "via": "e38cce0e-b7aa-47f9-b0ed-f31f6b054426",
+   "net": "GND",
+   "other": "e6a10948-694d-406d-8a04-215abcec64b1",
+   "pad": "CU7.2",
+   "other_net": "GND",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.225,
+   "drill_mm": 0.15,
+   "xy_mm": [
+    155.83,
+    91.31
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "bore_land",
+   "via": "e5c5a049-f7df-4ed0-9a6a-6833f4d575a5",
+   "net": "GND",
+   "other": "f8b9dbf4-629b-4c2b-8c32-cb45aa24218f",
+   "pad": "CS11.2",
+   "other_net": "GND",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.2606,
+   "drill_mm": 0.15,
+   "xy_mm": [
+    138.5044,
+    100.7459
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "bore_land",
+   "via": "24e8744b-3ce6-4741-8437-fc2679272e6d",
+   "net": "/Dual USB-C Power and Data, Status LEDs/TYPEC1_CC2",
+   "other": "00e96d2c-dab9-4235-b264-2e657fe70498",
+   "pad": "TYPEC1.B5",
+   "other_net": "/Dual USB-C Power and Data, Status LEDs/TYPEC1_CC2",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.225,
+   "drill_mm": 0.15,
+   "xy_mm": [
+    125.65,
+    95.685
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "bore_land",
+   "via": "a1cbab80-f3ab-4124-b9ed-ed7c6648d0a7",
+   "net": "PWRON",
+   "other": "01e10bff-6159-48a4-bc02-1ee4675a151f",
+   "pad": "J1.18",
+   "other_net": "PWRON",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.25,
+   "drill_mm": 0.2,
+   "xy_mm": [
+    120.12,
+    107.75
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "bore_land",
+   "via": "ba390ac0-2703-4345-88cd-14c66b912ff5",
+   "net": "GND",
+   "other": "02cd8d9f-48d8-4d15-a118-bf4d4c5ab660",
+   "pad": "ED2.2",
+   "other_net": "GND",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.275,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    133.27,
+    96.17
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "bore_land",
+   "via": "037183f8-a79b-4f08-bf61-7a9d5d30dbf7",
+   "net": "GND",
+   "other": "f3faf1c5-f261-4ab0-bb93-81d2482c75ef",
+   "pad": "TYPEC1.B1A12",
+   "other_net": "GND",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.425,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    124.2,
+    96.15
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "bore_land",
+   "via": "077d19fc-bf39-4844-89f4-72ced4f4c1f2",
+   "net": "GND",
+   "other": "23f5a495-218c-42df-ab0f-3f3ad94bdac7",
+   "pad": "TF1.6",
+   "other_net": "GND",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.475,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    164.64,
+    108.8
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "bore_land",
+   "via": "771761e7-7a4c-4b65-86f7-8ab2ea1036c6",
+   "net": "+0V9_VDD_CPU",
+   "other": "080dd8e2-83e0-4b7d-ba0e-8e0758339515",
+   "pad": "CS4.1",
+   "other_net": "+0V9_VDD_CPU",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.1625,
+   "drill_mm": 0.15,
+   "xy_mm": [
+    143.65,
+    112.1
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "bore_land",
+   "via": "8bb0e3d7-72a4-4471-8946-1b0c0c62342e",
+   "net": "+5V",
+   "other": "0a3d4b7c-d4c2-4c23-b6a7-c6d9cafe06ab",
+   "pad": "U2.2",
+   "other_net": "+5V",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.175,
+   "drill_mm": 0.15,
+   "xy_mm": [
+    133.8,
+    99.35
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "bore_land",
+   "via": "0dca24a9-a23d-4f83-bc0c-6086549ef7f8",
+   "net": "HSDA",
+   "other": "3fbf9dca-7191-4f0c-ae70-8fba8270d751",
+   "pad": "Q5.2",
+   "other_net": "HSDA",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.4975,
+   "drill_mm": 0.2,
+   "xy_mm": [
+    175.5925,
+    97.1425
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "bore_land",
+   "via": "46ca6bc5-2b97-4f01-a55f-04cf9005f924",
+   "net": "+3V3_VCC_IO",
+   "other": "101af728-edc9-4b60-80bb-3c7c66b643c6",
+   "pad": "U2.12",
+   "other_net": "+3V3_VCC_IO",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.175,
+   "drill_mm": 0.15,
+   "xy_mm": [
+    131.29,
+    98.55
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "bore_land",
+   "via": "fc8ed2f4-061e-4c82-8140-bcc5d957865c",
+   "net": "+3V3",
+   "other": "106d47e7-d7af-4552-8ee0-b512dcace154",
+   "pad": "RP3.1",
+   "other_net": "+3V3",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.3,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    157.34,
+    94.049
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "bore_land",
+   "via": "149c6a11-6f1d-45d8-9570-5e415b7c7d2a",
+   "net": "GND",
+   "other": "af538875-83c5-4654-90f2-ad5bbe224481",
+   "pad": "TYPEC2.B1A12",
+   "other_net": "GND",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.425,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    136.39,
+    96.15
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "bore_land",
+   "via": "e4cfeeee-7742-49fa-a580-f0212fedba10",
+   "net": "GND",
+   "other": "19984718-52df-4a82-a330-5a9ae0c1df7c",
+   "pad": "UW1.33",
+   "other_net": "GND",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.375,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    134.25,
+    113.44
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "bore_land",
+   "via": "968dcaba-f335-4e79-9146-f938ec10c1d6",
+   "net": "USB2_DP",
+   "other": "1a7b46ad-fa73-4cd0-a08b-d8154d462b1c",
+   "pad": "J1.6",
+   "other_net": "USB2_DP",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.2209,
+   "drill_mm": 0.15,
+   "xy_mm": [
+    120.1294,
+    101.7459
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "bore_land",
+   "via": "b74df77e-b5b3-4da1-b61f-6cdaddf84d0c",
+   "net": "WL_REG_ON",
+   "other": "1d0acbae-efb6-470e-9a4c-50cf3d7ebf8e",
+   "pad": "UW1.12",
+   "other_net": "WL_REG_ON",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.18,
+   "drill_mm": 0.15,
+   "xy_mm": [
+    123.605,
+    103.05
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "bore_land",
+   "via": "20c38a5f-3de5-4ee4-899a-a57155e679d3",
+   "net": "GND",
+   "other": "ba2e35d7-08d0-4806-a46b-2a5d3fc97d74",
+   "pad": "J1.26",
+   "other_net": "GND",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -1.125,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    117.8,
+    97.56
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "bore_land",
+   "via": "2351c687-f29b-4c77-8aca-f17aa7204142",
+   "net": "GND",
+   "other": "765f3a4d-eafc-4049-8946-7ea44d29ed2f",
+   "pad": "R49.2",
+   "other_net": "GND",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.222,
+   "drill_mm": 0.2,
+   "xy_mm": [
+    149.752,
+    93.91
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "bore_land",
+   "via": "25c5f8e1-adfa-4897-86a2-44160bec668e",
+   "net": "GND",
+   "other": "4f2dd1e7-769d-40e0-a150-54dfb84764e9",
+   "pad": "R48.2",
+   "other_net": "GND",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.3,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    134.395,
+    95.445
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "bore_land",
+   "via": "8135b352-d4f3-4024-bdb1-275345c244a1",
+   "net": "GND",
+   "other": "2725efd5-2ea0-4ba9-bff9-fd376665a59f",
+   "pad": "TYPEC1.A1B12",
+   "other_net": "GND",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.425,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    130.6,
+    96.15
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "bore_land",
+   "via": "4708d137-fa71-46ce-828d-f74acb2af3b8",
+   "net": "BT_REG_ON",
+   "other": "2cf621c0-7f8a-4f0d-b16a-35065ef5f197",
+   "pad": "UW1.34",
+   "other_net": "BT_REG_ON",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.375,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    135.315,
+    112.05
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "bore_land",
+   "via": "fef2019a-f7c4-465d-9b98-603b379ff92f",
+   "net": "SDC0_DET_N",
+   "other": "2e160884-b30e-48d0-9e15-161903b9e654",
+   "pad": "TF1.9",
+   "other_net": "SDC0_DET_N",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.4425,
+   "drill_mm": 0.2,
+   "xy_mm": [
+    164.635,
+    111.9425
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "bore_land",
+   "via": "2e237bb9-e7d4-4753-8d85-2b6abb6030ee",
+   "net": "/Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS",
+   "other": "ff0fdcaf-7e8c-4dda-bf0e-47d2ff17bdd9",
+   "pad": "TYPEC1.A4B9",
+   "other_net": "/Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.385,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    129.84,
+    95.78
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "bore_land",
+   "via": "2e76cfaf-3945-42a0-a01d-7ed7538a9ef1",
+   "net": "+3V3_VCC_IO",
+   "other": "cf800c9c-f3b7-4763-9115-5f9ce870066b",
+   "pad": "Q5.1",
+   "other_net": "+3V3_VCC_IO",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.525,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    175.6,
+    98.44
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "bore_land",
+   "via": "3268a32a-6dc9-4e8f-a20a-c1e55d55b031",
+   "net": "+5V",
+   "other": "831a5b08-1ba7-4ac2-b90c-0972756a9472",
+   "pad": "U2.17",
+   "other_net": "+5V",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.175,
+   "drill_mm": 0.15,
+   "xy_mm": [
+    132.1,
+    100.58
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "bore_land",
+   "via": "d7d87cc4-c044-44bd-98dd-770326617e78",
+   "net": "/Dual USB-C Power and Data, Status LEDs/USB1_VBUS",
+   "other": "34f272f0-801d-474e-9da8-115a851dde76",
+   "pad": "TYPEC2.A4B9",
+   "other_net": "/Dual USB-C Power and Data, Status LEDs/USB1_VBUS",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.265,
+   "drill_mm": 0.15,
+   "xy_mm": [
+    141.88,
+    95.84
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "bore_land",
+   "via": "36557c02-22e9-42af-9dea-49ea1820166c",
+   "net": "+3V3",
+   "other": "5d4f951f-e3cf-4fe6-958e-8fdc96fbbe92",
+   "pad": "UW1.9",
+   "other_net": "+3V3",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.28,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    127.06,
+    102.27
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "bore_land",
+   "via": "72a7a9c8-0b0a-495e-975b-3c83dcbe3bce",
+   "net": "GND",
+   "other": "3707a63e-4582-454d-a2a7-ae6189ea5802",
+   "pad": "C41.2",
+   "other_net": "GND",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.5745,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    170.278,
+    93.507
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "bore_land",
+   "via": "37a36134-78a5-4cc5-9c0b-7f55ab8b2ead",
+   "net": "GND",
+   "other": "5a7e7a84-6c8e-47b5-ab35-d832e57bea83",
+   "pad": "CP26.2",
+   "other_net": "GND",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.38,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    170.28,
+    97.254
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "bore_land",
+   "via": "fcc946a3-20b8-4be6-a6fc-2dacf38112e1",
+   "net": "GND",
+   "other": "3912e611-ab78-4405-939d-44aa924f78d9",
+   "pad": "TF1.12",
+   "other_net": "GND",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.625,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    179.29,
+    112.9
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "bore_land",
+   "via": "3e655b47-2371-4ac6-961f-5f0bc7f397b5",
+   "net": "GND",
+   "other": "85924de4-9e97-4653-be7e-f96816590ad6",
+   "pad": "UW1.1",
+   "other_net": "GND",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.375,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    134.25,
+    101.76
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "bore_land",
+   "via": "f84e3eaa-2741-413f-b975-265f0255d320",
+   "net": "GND",
+   "other": "4005be37-8933-435f-b8f0-2afed9951ca1",
+   "pad": "TF1.13",
+   "other_net": "GND",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.775,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    179.74,
+    99.4
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "bore_land",
+   "via": "427aa179-787e-4655-9cc4-72b7eb748064",
+   "net": "USB2_DM",
+   "other": "46cf8ec2-3cb9-441b-93d3-b284b9872ea6",
+   "pad": "J1.5",
+   "other_net": "USB2_DM",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.2209,
+   "drill_mm": 0.15,
+   "xy_mm": [
+    120.1294,
+    101.2459
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "bore_land",
+   "via": "4cd1af72-62b3-4bec-a356-8b94b5fba323",
+   "net": "GND",
+   "other": "43dd8584-3bf1-4291-9985-4a48d3df19e2",
+   "pad": "UW1.31",
+   "other_net": "GND",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.285,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    132.54,
+    113.44
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "bore_land",
+   "via": "527203e0-7eb9-4974-a0fc-a04579754284",
+   "net": "+5V",
+   "other": "ed4a8289-44f0-498a-8321-5a9f79bc2757",
+   "pad": "CP26.1",
+   "other_net": "+5V",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.869,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    174.001,
+    97.254
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "bore_land",
+   "via": "55b30b82-0a73-41f2-a8d2-c2f1f7713b4d",
+   "net": "GND",
+   "other": "954f27b9-c9f8-4c48-9328-9c4befb41374",
+   "pad": "UW1.36",
+   "other_net": "GND",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.365,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    135.64,
+    110.24
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "bore_land",
+   "via": "65b9db50-8138-4de9-960c-a0ef23c850e5",
+   "net": "GND",
+   "other": "55ce12c5-dd6f-41af-9429-cbecbc685613",
+   "pad": "CC1.2",
+   "other_net": "GND",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.3925,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    168.07,
+    98.32
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "bore_land",
+   "via": "5ef7000f-6a0a-4b56-8778-df0fee1dcb25",
+   "net": "GND",
+   "other": "5dfa3690-62a2-435f-b683-44b219d4b05f",
+   "pad": "TYPEC2.A1B12",
+   "other_net": "GND",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.425,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    142.79,
+    96.15
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "bore_land",
+   "via": "f11f9cfe-aa25-4d1c-9dda-43cb0799db2b",
+   "net": "+1V8",
+   "other": "5e3c252f-5ea5-4375-8231-6d83f862413f",
+   "pad": "CS12.1",
+   "other_net": "+1V8",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.3245,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    145.493,
+    96.09
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "bore_land",
+   "via": "85ec7bf6-78cd-4303-8633-108a4387aead",
+   "net": "Net-(U2-LX1)",
+   "other": "6c70ca80-07f5-4f00-9cda-22f1990a123c",
+   "pad": "U2.18",
+   "other_net": "Net-(U2-LX1)",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.155,
+   "drill_mm": 0.15,
+   "xy_mm": [
+    132.52,
+    100.33
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "bore_land",
+   "via": "a8a3215d-ed3c-4e04-8d55-58f24a2281ae",
+   "net": "GND",
+   "other": "6ccfc69c-697d-4320-937a-646d83d70d84",
+   "pad": "TF1.10",
+   "other_net": "GND",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.625,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    168.94,
+    112.9
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "bore_land",
+   "via": "6de84012-8476-4955-b507-e9963f6b5175",
+   "net": "GND",
+   "other": "ad48601c-fa60-4910-96a7-4945ee2660ca",
+   "pad": "U2.21",
+   "other_net": "GND",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.7,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    132.5,
+    98.7
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "bore_land",
+   "via": "c79ff29e-320a-4f7c-b9b2-e5e5f72fecd8",
+   "net": "Net-(U2-LX2)",
+   "other": "73ab0f1a-034b-4873-81fa-f1b1c505c88d",
+   "pad": "U2.19",
+   "other_net": "Net-(U2-LX2)",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.155,
+   "drill_mm": 0.15,
+   "xy_mm": [
+    132.92,
+    100.145
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "bore_land",
+   "via": "74bd19a1-a18e-4f09-9082-4b499571cab4",
+   "net": "+3V3",
+   "other": "bde35345-f7ca-4090-9b5a-9628c79fdb70",
+   "pad": "TF1.4",
+   "other_net": "+3V3",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.475,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    164.64,
+    106.6
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "bore_land",
+   "via": "c6da2c5b-027a-4582-a2ad-7e392ec874b0",
+   "net": "+5V",
+   "other": "797dc9c7-9733-412d-859a-e02db594c17c",
+   "pad": "U2.20",
+   "other_net": "+5V",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.16,
+   "drill_mm": 0.15,
+   "xy_mm": [
+    133.315,
+    100.524
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "bore_land",
+   "via": "edd76c56-6862-469d-be99-8fa5061ffa81",
+   "net": "GND",
+   "other": "7cd15630-2a92-4e9e-8054-caebf2ebbb37",
+   "pad": "J1.25",
+   "other_net": "GND",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -1.125,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    117.8,
+    112.44
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "bore_land",
+   "via": "7ff85810-d044-4293-9f48-57e31fec2b03",
+   "net": "GND",
+   "other": "b8705313-72df-475a-a585-0c79545362ee",
+   "pad": "J1.24",
+   "other_net": "GND",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.275,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    120.12,
+    110.75
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "bore_land",
+   "via": "8203683c-ad19-4706-aa90-7e289bff4bfa",
+   "net": "+3V3",
+   "other": "f80febea-3b4d-45ba-afe5-d1087c0b3d68",
+   "pad": "CC1.1",
+   "other_net": "+3V3",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.3925,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    169.03,
+    98.32
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "bore_land",
+   "via": "9ac1cf56-641f-47dc-94df-29b928dfc5bd",
+   "net": "GND",
+   "other": "83161233-35c3-4485-b114-490d8ba9d242",
+   "pad": "CH2.2",
+   "other_net": "GND",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.392,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    178.467,
+    97.358
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "bore_land",
+   "via": "b95e4992-ad98-4ec1-9d4b-da8563c5e054",
+   "net": "GND",
+   "other": "84e2d7ab-4a18-43c1-88dd-2fdb88b92359",
+   "pad": "CS12.2",
+   "other_net": "GND",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.3245,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    145.493,
+    95.451
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "bore_land",
+   "via": "8932bb72-dc28-4d14-a0ce-72b7ec27ceeb",
+   "net": "/Dual USB-C Power and Data, Status LEDs/USB1_VBUS",
+   "other": "ab85f1bb-af23-40c0-82d8-90d35c2bd052",
+   "pad": "R49.1",
+   "other_net": "/Dual USB-C Power and Data, Status LEDs/USB1_VBUS",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.265,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    150.34,
+    93.98
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "bore_land",
+   "via": "8f81585e-0154-42e7-9e95-3844a8faac37",
+   "net": "AP_RESET_N",
+   "other": "f09319e3-8242-4088-9689-15c0e4630bb5",
+   "pad": "U2.13",
+   "other_net": "AP_RESET_N",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.174,
+   "drill_mm": 0.15,
+   "xy_mm": [
+    130.975,
+    98.949
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "bore_land",
+   "via": "db3b1d6b-fa1d-4d26-b5be-b47f8634a332",
+   "net": "GND",
+   "other": "908ccfa2-2c5b-4d86-8aa2-4571ff6819e8",
+   "pad": "HDMI1.1",
+   "other_net": "GND",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.175,
+   "drill_mm": 0.15,
+   "xy_mm": [
+    159.9,
+    96.92
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "bore_land",
+   "via": "ff63ebe1-8801-4358-aaae-547959be86a9",
+   "net": "GND",
+   "other": "921c279b-8014-469f-9a51-cf7ddf077315",
+   "pad": "TF1.14",
+   "other_net": "GND",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.625,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    164.64,
+    101.75
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "bore_land",
+   "via": "9238f3a2-e495-41ad-a040-b15e5b69a7c8",
+   "net": "GND",
+   "other": "b39d45e5-c220-4acd-9feb-2617b0785ebf",
+   "pad": "UW1.3",
+   "other_net": "GND",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.251,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    132.54,
+    102.299
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "bore_land",
+   "via": "b0cc60e6-ef4b-4113-ba7c-9d0fb5babde1",
+   "net": "Net-(U2-VREF)",
+   "other": "99f683fd-d851-4b59-b2a2-62761f0c04d3",
+   "pad": "U2.8",
+   "other_net": "Net-(U2-VREF)",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.175,
+   "drill_mm": 0.15,
+   "xy_mm": [
+    132.5,
+    97.73
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "bore_land",
+   "via": "ed37a25d-fc09-4f9d-b17c-85563587559e",
+   "net": "+3V3",
+   "other": "9d4a4a34-d0d6-4090-9b99-17ff28c3fc23",
+   "pad": "RP4.1",
+   "other_net": "+3V3",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.25,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    155.82,
+    94.049
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "bore_land",
+   "via": "e938952c-43eb-4ea9-8b74-4dfd1537f8cd",
+   "net": "GND",
+   "other": "ab183db7-af0a-4a74-b2d7-e757060da6b4",
+   "pad": "TF1.11",
+   "other_net": "GND",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.525,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    175.14,
+    112.9
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "bore_land",
+   "via": "b6c92604-569b-449f-9058-7201079fde87",
+   "net": "WL_SDIO_D2",
+   "other": "eaa94c88-0fd4-41be-b725-ee13b824298b",
+   "pad": "UW1.14",
+   "other_net": "WL_SDIO_D2",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.365,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    124.185,
+    104.86
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "bore_land",
+   "via": "c9a28a5e-3444-4117-b2ca-7c92926345c9",
+   "net": "/Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS",
+   "other": "b6da883c-231f-4df9-bf61-085179fc8dcd",
+   "pad": "R47.1",
+   "other_net": "/Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.290999,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    132.604,
+    95.45
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "bore_land",
+   "via": "ba9511bd-e0cf-4a9f-8e27-77b7efdd9101",
+   "net": "+5V",
+   "other": "fe030a29-64c8-45d4-815a-28c5b2dace9e",
+   "pad": "U6.6",
+   "other_net": "+5V",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.225,
+   "drill_mm": 0.15,
+   "xy_mm": [
+    133.755,
+    93.23
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "bore_land",
+   "via": "dd1a49bc-304e-40c9-bf88-29b43d961af3",
+   "net": "+3V3",
+   "other": "fa007372-ec0f-46fe-a6d9-d111bb34155d",
+   "pad": "C41.1",
+   "other_net": "+3V3",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.5745,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    171.828,
+    93.507
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "bore_land",
+   "via": "e2aca90f-8bb2-41cb-8164-a21b1c610a43",
+   "net": "+5V",
+   "other": "fe030a29-64c8-45d4-815a-28c5b2dace9e",
+   "pad": "U6.6",
+   "other_net": "+5V",
+   "same_net": true,
+   "relation": "contained",
+   "mm": -0.225,
+   "drill_mm": 0.15,
+   "xy_mm": [
+    133.755,
+    92.36
+   ]
+  }
+ ],
+ "segments": 5200,
+ "counts": {
+  "bore_land": 36
+ },
+ "findings": [
+  {
+   "layer": "B.Cu",
+   "category": "bore_land",
+   "via": "2c1406b6-a598-4c1a-ac35-a6768d1e5ae9",
+   "net": "GND",
+   "other": "08899797-4fd6-4f95-b44d-85da820e4c47",
+   "pad": "U61.4",
+   "other_net": "GND",
+   "same_net": true,
+   "relation": "adjacent",
+   "mm": 0.036507774,
+   "drill_mm": 0.15,
+   "xy_mm": [
+    132.85,
+    107.121
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "bore_land",
+   "via": "3c1b3278-419f-44b6-8f7c-6a73ebfdcb2b",
+   "net": "GND",
+   "other": "15c70600-464a-4612-b0e6-04cd56d7e86f",
+   "pad": "ED15.8",
+   "other_net": "GND",
+   "same_net": true,
+   "relation": "adjacent",
+   "mm": 0.08,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    124.5,
+    97.62
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "bore_land",
+   "via": "781537f2-e68d-4287-814c-e1d90cbf3155",
+   "net": "GND",
+   "other": "2b0b2385-c670-4055-ab48-215303eb20d3",
+   "pad": "CD5.2",
+   "other_net": "GND",
+   "same_net": true,
+   "relation": "adjacent",
+   "mm": 0.035408106,
+   "drill_mm": 0.15,
+   "xy_mm": [
+    147.6494,
+    104.6459
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "bore_land",
+   "via": "3c1b3278-419f-44b6-8f7c-6a73ebfdcb2b",
+   "net": "GND",
+   "other": "302ea5d0-217a-4871-b2da-b33a733e4bdd",
+   "pad": "ED15.3",
+   "other_net": "GND",
+   "same_net": true,
+   "relation": "adjacent",
+   "mm": 0.08,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    124.5,
+    97.62
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "bore_land",
+   "via": "34205622-c254-4882-8cad-9492e1dea449",
+   "net": "+3V3",
+   "other": "48b056eb-494c-4082-a8e4-426d03c7b657",
+   "pad": "CS15.1",
+   "other_net": "+3V3",
+   "same_net": true,
+   "relation": "adjacent",
+   "mm": 0.05,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    127.532,
+    108.95
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "bore_land",
+   "via": "3a6052e2-955e-4c9c-98b9-53a3bc71d97e",
+   "net": "+1V35_VCC_DRAM",
+   "other": "b2c8cca3-c3cf-4753-8958-714d0b571400",
+   "pad": "CD13.1",
+   "other_net": "+1V35_VCC_DRAM",
+   "same_net": true,
+   "relation": "adjacent",
+   "mm": 0.04,
+   "drill_mm": 0.15,
+   "xy_mm": [
+    156.774429,
+    110.401
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "bore_land",
+   "via": "98abd030-5afa-4cae-8b2e-979ddfb9097a",
+   "net": "+3V3",
+   "other": "61f64b17-9463-4b8c-aacb-7ed631024e4d",
+   "pad": "CW26.1",
+   "other_net": "+3V3",
+   "same_net": true,
+   "relation": "adjacent",
+   "mm": 0.060973116,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    122.08,
+    112.979
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "bore_land",
+   "via": "d80962ab-5130-442d-a36e-b72a08fff1b4",
+   "net": "GND",
+   "other": "6c68443d-40a4-44d5-8be0-33efcb90aee3",
+   "pad": "CP3.2",
+   "other_net": "GND",
+   "same_net": true,
+   "relation": "adjacent",
+   "mm": 0.0691171,
+   "drill_mm": 0.15,
+   "xy_mm": [
+    130.974,
+    97.751
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "bore_land",
+   "via": "70b53613-e583-4872-8a78-899a20607089",
+   "net": "GND",
+   "other": "ca7157d3-c70f-45d5-96d0-cd0f70478e67",
+   "pad": "CW22.2",
+   "other_net": "GND",
+   "same_net": true,
+   "relation": "adjacent",
+   "mm": 0.015,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    126.35,
+    112.285
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "bore_land",
+   "via": "ba0e676d-746a-47f0-a2b7-b42f3352c784",
+   "net": "+1V35_VCC_DRAM",
+   "other": "748ca3e5-47f6-4751-b110-71d936422440",
+   "pad": "CD7.1",
+   "other_net": "+1V35_VCC_DRAM",
+   "same_net": true,
+   "relation": "adjacent",
+   "mm": 0.04349819,
+   "drill_mm": 0.15,
+   "xy_mm": [
+    159.9,
+    111.8
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "bore_land",
+   "via": "97e6f687-9157-48e0-b395-a2155bb7f8b5",
+   "net": "GND",
+   "other": "fb98e900-fdf6-44c9-b9cd-3c4ab0c50d23",
+   "pad": "CD3.2",
+   "other_net": "GND",
+   "same_net": true,
+   "relation": "adjacent",
+   "mm": 0.075,
+   "drill_mm": 0.15,
+   "xy_mm": [
+    159.08943,
+    106.493411
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "bore_land",
+   "via": "a74bbcfe-507c-42ef-943f-9cdaa30238d9",
+   "net": "GND",
+   "other": "caff002e-3a84-4ee3-ba63-c7fc6dcbab47",
+   "pad": "ED8.2",
+   "other_net": "GND",
+   "same_net": true,
+   "relation": "adjacent",
+   "mm": 0.051144401,
+   "drill_mm": 0.15,
+   "xy_mm": [
+    174.808,
+    94.228
+   ]
+  },
+  {
+   "layer": "B.Cu",
+   "category": "bore_land",
+   "via": "ef9706a0-b1e1-4b69-bb42-b6a0bcf4e542",
+   "net": "+3V3",
+   "other": "f5d83244-204e-481c-b9ce-2a3cd590cfdc",
+   "pad": "CW24.1",
+   "other_net": "+3V3",
+   "same_net": true,
+   "relation": "adjacent",
+   "mm": 0.03,
+   "drill_mm": 0.15,
+   "xy_mm": [
+    126.61,
+    102.858
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "bore_land",
+   "via": "8ed1425d-8507-4a7f-bf38-37f6fceb3151",
+   "net": "+3V3",
+   "other": "0c9a08e8-18d5-47e4-807e-45ca0e99d2f8",
+   "pad": "UW1.22",
+   "other_net": "+3V3",
+   "same_net": true,
+   "relation": "adjacent",
+   "mm": 0.045,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    123.86,
+    112.47
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "bore_land",
+   "via": "998fd5f5-50d9-4c98-85c9-327b890d576d",
+   "net": "GND",
+   "other": "186e48f5-4356-4c04-b8c2-90b09e067a2e",
+   "pad": "HDMI1.13",
+   "other_net": "GND",
+   "same_net": true,
+   "relation": "adjacent",
+   "mm": 0.075,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    164.7,
+    96.12
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "bore_land",
+   "via": "eea25bc4-5010-40cd-9b3b-8f647fdd459f",
+   "net": "GND",
+   "other": "194ff7c1-84fe-4fea-88bf-3425ad7ea683",
+   "pad": "ED21.2",
+   "other_net": "GND",
+   "same_net": true,
+   "relation": "adjacent",
+   "mm": 0.095,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    161.01,
+    98.345
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "bore_land",
+   "via": "5aed089f-26dd-405f-8054-6e9afde70d67",
+   "net": "GND",
+   "other": "1cde408a-d6be-4891-8ea8-2a5fa57a5b64",
+   "pad": "U6.8",
+   "other_net": "GND",
+   "same_net": true,
+   "relation": "adjacent",
+   "mm": 0.025,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    134.855,
+    93.205
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "bore_land",
+   "via": "9b961f25-e566-481e-90a9-ed6133c1b4b0",
+   "net": "GND",
+   "other": "2198a459-aebb-4079-a008-9895ac837834",
+   "pad": "ED7.8",
+   "other_net": "GND",
+   "same_net": true,
+   "relation": "adjacent",
+   "mm": 0.037499,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    152.14,
+    93.18
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "bore_land",
+   "via": "292e4f1a-0253-4fdf-92af-103fb6a13cf1",
+   "net": "+0V9_VDD_SYS",
+   "other": "768777b6-f96d-4161-9bdc-6090e7fca083",
+   "pad": "U2.16",
+   "other_net": "+0V9_VDD_SYS",
+   "same_net": true,
+   "relation": "adjacent",
+   "mm": 0.035,
+   "drill_mm": 0.15,
+   "xy_mm": [
+    131.49,
+    100.5
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "bore_land",
+   "via": "2c7f0531-7883-4122-afee-f33f76352678",
+   "net": "GND",
+   "other": "ac2d941d-3f81-4d25-a871-1ff3063ac857",
+   "pad": "U2.9",
+   "other_net": "GND",
+   "same_net": true,
+   "relation": "adjacent",
+   "mm": 0.0925,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    132.1,
+    96.99
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "bore_land",
+   "via": "4a81cee8-2b25-4ea6-9e7b-56d7eb275e94",
+   "net": "Net-(D1-A)",
+   "other": "ba976517-a8aa-4f27-8ff2-24157c20326f",
+   "pad": "D1.2",
+   "other_net": "Net-(D1-A)",
+   "same_net": true,
+   "relation": "adjacent",
+   "mm": 0.045,
+   "drill_mm": 0.15,
+   "xy_mm": [
+    140.555,
+    111.64
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "bore_land",
+   "via": "6f6a4612-aabe-4cc8-ba9e-d163df5a8ed1",
+   "net": "GND",
+   "other": "54531af5-cb77-48ef-bcfe-e2726f0ff3f9",
+   "pad": "ED25.2",
+   "other_net": "GND",
+   "same_net": true,
+   "relation": "adjacent",
+   "mm": 0.02,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    164.16,
+    98.58
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "bore_land",
+   "via": "d3cc010e-a8cc-4f88-91fb-48acc76e884b",
+   "net": "+3V3",
+   "other": "551df201-72f9-4f39-9b5f-558e699c9008",
+   "pad": "J1.13",
+   "other_net": "+3V3",
+   "same_net": true,
+   "relation": "adjacent",
+   "mm": -0.0,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    119.37,
+    105.25
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "bore_land",
+   "via": "5e2a6d76-fba9-49da-8f52-9422bd66d662",
+   "net": "GND",
+   "other": "abf3a5c2-2712-4af1-8879-44e92f817cb1",
+   "pad": "HDMI1.10",
+   "other_net": "GND",
+   "same_net": true,
+   "relation": "adjacent",
+   "mm": 0.075,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    163.5,
+    96.12
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "bore_land",
+   "via": "8aae05cc-dcbd-40b5-adaa-ba4a67ad5a08",
+   "net": "GND",
+   "other": "5f01bd54-fdf8-4687-ba4c-38153cc0c0b1",
+   "pad": "HDMI1.4",
+   "other_net": "GND",
+   "same_net": true,
+   "relation": "adjacent",
+   "mm": 0.05,
+   "drill_mm": 0.15,
+   "xy_mm": [
+    161.1,
+    96.195
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "bore_land",
+   "via": "644cbfeb-1efb-4dd9-8ccd-b8b537d869bb",
+   "net": "+1V35_VCC_DRAM",
+   "other": "6d945ec1-b76a-4f57-b621-2d8c04cf9c58",
+   "pad": "LP3.2",
+   "other_net": "+1V35_VCC_DRAM",
+   "same_net": true,
+   "relation": "adjacent",
+   "mm": 0.076,
+   "drill_mm": 0.15,
+   "xy_mm": [
+    134.55,
+    98.447
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "bore_land",
+   "via": "ef1a7a7c-52e3-4ecd-8fc0-2913fc836cf7",
+   "net": "GND",
+   "other": "6f387e31-0fd5-45a4-9cd5-f48ff95e5840",
+   "pad": "ED26.2",
+   "other_net": "GND",
+   "same_net": true,
+   "relation": "adjacent",
+   "mm": 0.04,
+   "drill_mm": 0.15,
+   "xy_mm": [
+    163.11,
+    98.55
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "bore_land",
+   "via": "7e59e71f-457d-40a3-ad71-45b86b21778a",
+   "net": "GND",
+   "other": "954f27b9-c9f8-4c48-9328-9c4befb41374",
+   "pad": "UW1.36",
+   "other_net": "GND",
+   "same_net": true,
+   "relation": "adjacent",
+   "mm": 0.037864975,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    134.72,
+    109.95
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "bore_land",
+   "via": "80a57d78-e926-4979-91b5-b9dbf78dea2f",
+   "net": "GND",
+   "other": "fe46d90c-3ace-4d4b-a9c1-df90ac738f96",
+   "pad": "J1.21",
+   "other_net": "GND",
+   "same_net": true,
+   "relation": "adjacent",
+   "mm": -0.0,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    119.37,
+    109.25
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "bore_land",
+   "via": "e8360c2c-2fb4-4807-bffa-8df4b8504305",
+   "net": "+1V8",
+   "other": "8934d138-8c2e-4967-b2f4-c7cc2d6a966b",
+   "pad": "CS13.1",
+   "other_net": "+1V8",
+   "same_net": true,
+   "relation": "adjacent",
+   "mm": 9e-05,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    146.728,
+    95.165
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "bore_land",
+   "via": "93860c83-8b6b-440a-b0d0-da96382dfaab",
+   "net": "GND",
+   "other": "e5dd7d18-2bb6-4fc4-a803-2f1ef4cdfe46",
+   "pad": "J1.10",
+   "other_net": "GND",
+   "same_net": true,
+   "relation": "adjacent",
+   "mm": -0.0,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    119.37,
+    103.75
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "bore_land",
+   "via": "9b961f25-e566-481e-90a9-ed6133c1b4b0",
+   "net": "GND",
+   "other": "d249bdc0-5a95-403a-9957-e61eabefed23",
+   "pad": "ED7.3",
+   "other_net": "GND",
+   "same_net": true,
+   "relation": "adjacent",
+   "mm": 0.037499,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    152.14,
+    93.18
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "bore_land",
+   "via": "c4cf7738-7476-4651-aa70-44dc9ce93b7e",
+   "net": "GND",
+   "other": "ed488e87-72e0-4aed-9f80-e8f8e4f45aa0",
+   "pad": "J1.7",
+   "other_net": "GND",
+   "same_net": true,
+   "relation": "adjacent",
+   "mm": -0.0,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    119.37,
+    102.25
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "bore_land",
+   "via": "cec4cc4e-839e-4613-8f52-591f8e3063dc",
+   "net": "GND",
+   "other": "f298c7a2-6c88-40d6-8c80-b1e3c7bdb59f",
+   "pad": "J1.19",
+   "other_net": "GND",
+   "same_net": true,
+   "relation": "adjacent",
+   "mm": -0.0,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    119.37,
+    108.25
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "bore_land",
+   "via": "d482090a-a39b-4e52-82e7-c1405ba7b5ac",
+   "net": "GND",
+   "other": "eb92d9d7-205c-4bb7-af61-f52813f20abb",
+   "pad": "J1.2",
+   "other_net": "GND",
+   "same_net": true,
+   "relation": "adjacent",
+   "mm": -0.0,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    119.37,
+    99.75
+   ]
+  },
+  {
+   "layer": "F.Cu",
+   "category": "bore_land",
+   "via": "efa8b066-b200-401f-84db-c92cfc52b917",
+   "net": "+5V",
+   "other": "e86ccc1c-a659-4f15-9d5b-8575f82ef344",
+   "pad": "J1.1",
+   "other_net": "+5V",
+   "same_net": true,
+   "relation": "adjacent",
+   "mm": 0.045,
+   "drill_mm": 0.25,
+   "xy_mm": [
+    120.12,
+    98.93
+   ]
+  }
+ ],
+ "parallel": {
+  "pair_mm": 0.0,
+  "spans": []
+ }
+}
