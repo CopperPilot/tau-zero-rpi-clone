@@ -1,0 +1,257 @@
+{
+ "board_sha256": "acd0e8d37e9e3fdb84f0d4ee7a6c1ade38ece18aacae6f397178d68efe59ddc6",
+ "gap_mm": 0.3,
+ "pairs": {
+  "LINEOUTL,TV_OUT": {
+   "mm": 24.899913,
+   "minimum_mm": 0.103,
+   "longest_mm": 9.182
+  },
+  "LINEOUTL,LINEOUTR": {
+   "mm": 4.302145,
+   "minimum_mm": 0.104,
+   "longest_mm": 2.275045358
+  }
+ },
+ "parallel": [
+  {
+   "layer": "In2.Cu",
+   "nets": [
+    "LINEOUTL",
+    "TV_OUT"
+   ],
+   "start_mm": [
+    122.998,
+    93.8385
+   ],
+   "end_mm": [
+    132.18,
+    93.8385
+   ],
+   "length_mm": 9.182,
+   "min_gap_mm": 0.131
+  },
+  {
+   "layer": "In2.Cu",
+   "nets": [
+    "LINEOUTL",
+    "TV_OUT"
+   ],
+   "start_mm": [
+    118.65115,
+    101.146
+   ],
+   "end_mm": [
+    118.65115,
+    108.7541
+   ],
+   "length_mm": 7.6081,
+   "min_gap_mm": 0.1177
+  },
+  {
+   "layer": "In2.Cu",
+   "nets": [
+    "LINEOUTL",
+    "TV_OUT"
+   ],
+   "start_mm": [
+    132.685,
+    94.0795
+   ],
+   "end_mm": [
+    135.564,
+    94.0795
+   ],
+   "length_mm": 2.879,
+   "min_gap_mm": 0.103
+  },
+  {
+   "layer": "In2.Cu",
+   "nets": [
+    "LINEOUTL",
+    "LINEOUTR"
+   ],
+   "start_mm": [
+    119.44705,
+    100.61645
+   ],
+   "end_mm": [
+    121.05575,
+    99.00775
+   ],
+   "length_mm": 2.275045358,
+   "min_gap_mm": 0.122738636
+  },
+  {
+   "layer": "In2.Cu",
+   "nets": [
+    "LINEOUTL",
+    "LINEOUTR"
+   ],
+   "start_mm": [
+    125.505,
+    94.08115
+   ],
+   "end_mm": [
+    127.345,
+    94.08115
+   ],
+   "length_mm": 1.84,
+   "min_gap_mm": 0.1458
+  },
+  {
+   "layer": "In2.Cu",
+   "nets": [
+    "LINEOUTL",
+    "TV_OUT"
+   ],
+   "start_mm": [
+    122.153825,
+    94.569825
+   ],
+   "end_mm": [
+    122.883825,
+    93.839825
+   ],
+   "length_mm": 1.032375901,
+   "min_gap_mm": 0.222935667
+  },
+  {
+   "layer": "In2.Cu",
+   "nets": [
+    "LINEOUTL",
+    "TV_OUT"
+   ],
+   "start_mm": [
+    137.8735,
+    95.5115
+   ],
+   "end_mm": [
+    138.5585,
+    96.1965
+   ],
+   "length_mm": 0.96873629,
+   "min_gap_mm": 0.263452886
+  },
+  {
+   "layer": "In2.Cu",
+   "nets": [
+    "LINEOUTL",
+    "TV_OUT"
+   ],
+   "start_mm": [
+    139.061,
+    97.708
+   ],
+   "end_mm": [
+    139.965,
+    97.708
+   ],
+   "length_mm": 0.904,
+   "min_gap_mm": 0.116
+  },
+  {
+   "layer": "In2.Cu",
+   "nets": [
+    "LINEOUTL",
+    "TV_OUT"
+   ],
+   "start_mm": [
+    138.5855,
+    96.379
+   ],
+   "end_mm": [
+    138.5855,
+    97.226
+   ],
+   "length_mm": 0.847,
+   "min_gap_mm": 0.103
+  },
+  {
+   "layer": "In2.Cu",
+   "nets": [
+    "LINEOUTL",
+    "TV_OUT"
+   ],
+   "start_mm": [
+    138.612,
+    97.301
+   ],
+   "end_mm": [
+    138.986,
+    97.675
+   ],
+   "length_mm": 0.528915872,
+   "min_gap_mm": 0.112132034
+  },
+  {
+   "layer": "In2.Cu",
+   "nets": [
+    "LINEOUTL",
+    "TV_OUT"
+   ],
+   "start_mm": [
+    135.74275,
+    94.10525
+   ],
+   "end_mm": [
+    136.08975,
+    94.45225
+   ],
+   "length_mm": 0.490732106,
+   "min_gap_mm": 0.259917352
+  },
+  {
+   "layer": "In2.Cu",
+   "nets": [
+    "LINEOUTL",
+    "TV_OUT"
+   ],
+   "start_mm": [
+    132.30975,
+    93.84325
+   ],
+   "end_mm": [
+    132.52725,
+    94.06075
+   ],
+   "length_mm": 0.30759145,
+   "min_gap_mm": 0.240118362
+  },
+  {
+   "layer": "In2.Cu",
+   "nets": [
+    "LINEOUTL",
+    "LINEOUTR"
+   ],
+   "start_mm": [
+    138.382,
+    97.1359
+   ],
+   "end_mm": [
+    138.382,
+    97.323
+   ],
+   "length_mm": 0.1871,
+   "min_gap_mm": 0.104
+  },
+  {
+   "layer": "In2.Cu",
+   "nets": [
+    "LINEOUTL",
+    "TV_OUT"
+   ],
+   "start_mm": [
+    118.6792,
+    108.9471
+   ],
+   "end_mm": [
+    118.7863,
+    109.0542
+   ],
+   "length_mm": 0.151462273,
+   "min_gap_mm": 0.287211673
+  }
+ ],
+ "scope": "Same-layer parallel projection with gap below 0.300 mm on audio L/R and video. Excludes package, nonparallel and field coupling."
+}

@@ -1,0 +1,9648 @@
+{
+ "before": {
+  "board_sha256": "0bf71e9669646155af19b52517cd72250d80749ec03e4fabb4c5b0719564756c",
+  "width_mm": 0.1,
+  "gap_mm": 0.1,
+  "segments": 5153,
+  "counts": {
+   "pad": 21,
+   "width": 778,
+   "segment": 37
+  },
+  "parallel": {
+   "pair_mm": 16.223750343,
+   "spans": [
+    {
+     "layer": "In2.Cu",
+     "nets": [
+      "/Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/HDMI_CEC",
+      "/Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/HDMI_SDA"
+     ],
+     "start_mm": [
+      154.7442,
+      97.56335
+     ],
+     "end_mm": [
+      164.7326,
+      97.56335
+     ],
+     "length_mm": 9.9884,
+     "min_gap_mm": 0.0917
+    },
+    {
+     "layer": "In2.Cu",
+     "nets": [
+      "/Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/HDMI_HPD",
+      "/Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/HDMI_SCL"
+     ],
+     "start_mm": [
+      165.787175,
+      96.894225
+     ],
+     "end_mm": [
+      167.069075,
+      98.176125
+     ],
+     "length_mm": 1.812880366,
+     "min_gap_mm": 0.091696648
+    },
+    {
+     "layer": "F.Cu",
+     "nets": [
+      "FPC_GPIO_PC15",
+      "GPIO_PC12"
+     ],
+     "start_mm": [
+      141.737225,
+      111.007875
+     ],
+     "end_mm": [
+      142.882575,
+      112.153225
+     ],
+     "length_mm": 1.619769504,
+     "min_gap_mm": 0.098484873
+    },
+    {
+     "layer": "F.Cu",
+     "nets": [
+      "DDR_A11",
+      "DDR_A12"
+     ],
+     "start_mm": [
+      149.244602,
+      98.682553
+     ],
+     "end_mm": [
+      149.769256,
+      98.157899
+     ],
+     "length_mm": 0.741972972,
+     "min_gap_mm": 0.099999944
+    },
+    {
+     "layer": "F.Cu",
+     "nets": [
+      "DDR_A11",
+      "DDR_A14"
+     ],
+     "start_mm": [
+      149.442102,
+      98.76436
+     ],
+     "end_mm": [
+      149.966756,
+      98.239706
+     ],
+     "length_mm": 0.741972972,
+     "min_gap_mm": 0.099999944
+    },
+    {
+     "layer": "F.Cu",
+     "nets": [
+      "DDR_A14",
+      "DDR_A8"
+     ],
+     "start_mm": [
+      149.639602,
+      98.846167
+     ],
+     "end_mm": [
+      150.164256,
+      98.321513
+     ],
+     "length_mm": 0.741972972,
+     "min_gap_mm": 0.099999944
+    },
+    {
+     "layer": "F.Cu",
+     "nets": [
+      "DDR_A14",
+      "DDR_A8"
+     ],
+     "start_mm": [
+      151.000032,
+      97.485737
+     ],
+     "end_mm": [
+      151.407878,
+      97.077891
+     ],
+     "length_mm": 0.576781557,
+     "min_gap_mm": 0.099999962
+    }
+   ]
+  }
+ },
+ "after": {
+  "board_sha256": "acd0e8d37e9e3fdb84f0d4ee7a6c1ade38ece18aacae6f397178d68efe59ddc6",
+  "width_mm": 0.1,
+  "gap_mm": 0.1,
+  "segments": 5170,
+  "counts": {
+   "pad": 21,
+   "width": 778,
+   "segment": 37
+  },
+  "findings": [
+   {
+    "layer": "B.Cu",
+    "segment": "1a0fe87d-48be-44ce-bd99-7f5f7baa7e4c",
+    "net": "/Allwinner H616 SoC Core, 24MHz Clock & SPI0 NOR Boot Flash/DXIN",
+    "category": "pad",
+    "other": "2a1b1da0-762e-49c2-8b2d-4fa0a77f3d19",
+    "other_net": "/Allwinner H616 SoC Core, 24MHz Clock & SPI0 NOR Boot Flash/DXOUT",
+    "pad": "XS1.3",
+    "mm": 0.098199,
+    "xy_mm": [
+     133.990899,
+     103.498
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "3889b153-0e43-4a1c-b57b-b7d4a105e63c",
+    "net": "FPC_GPIO_PC16",
+    "category": "pad",
+    "other": "6021444d-6411-4120-a380-981cfcae37fc",
+    "other_net": "",
+    "pad": "U61.9",
+    "mm": 0.098704556,
+    "xy_mm": [
+     133.536897,
+     111.515897
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "b44c5a7e-3ce5-4827-9571-612edcad1e2a",
+    "net": "/Wi-Fi BT AP6212/WL_XTAL_X2",
+    "category": "pad",
+    "other": "4a506360-e3b2-4e43-9742-0b03a3884799",
+    "other_net": "WL_SDIO_D2",
+    "pad": "RW4.2",
+    "mm": 0.091987042,
+    "xy_mm": [
+     124.392522,
+     104.627478
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "cda6b7d3-653f-4c4b-b1fb-1b6c2dd53926",
+    "net": "/Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/HDMI_HPD",
+    "category": "pad",
+    "other": "6cc5939b-3724-4ed3-b7c9-e2c1eb7379f8",
+    "other_net": "GND",
+    "pad": "CH1.2",
+    "mm": 0.098492424,
+    "xy_mm": [
+     160.879822,
+     111.315178
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "6dec1aea-c9a2-48d2-8322-c27ae31119e2",
+    "net": "SDC0_CLK",
+    "category": "pad",
+    "other": "91bed93f-4790-4b47-84fd-f2385ed8192f",
+    "other_net": "unconnected-(ED10-NC-Pad10)",
+    "pad": "ED10.10",
+    "mm": 0.09999,
+    "xy_mm": [
+     148.49226,
+     112.143405
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "fc1a40cc-8aa1-488b-bccd-e0c4adfb7741",
+    "net": "/Wi-Fi BT AP6212/WL_XTAL_X2",
+    "category": "pad",
+    "other": "7194f118-60da-4ff6-a8d0-a912a9e302a9",
+    "other_net": "/Wi-Fi BT AP6212/WL_XTAL_IN",
+    "pad": "YW1.1",
+    "mm": 0.0987,
+    "xy_mm": [
+     126.224,
+     104.63235
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "b44c5a7e-3ce5-4827-9571-612edcad1e2a",
+    "net": "/Wi-Fi BT AP6212/WL_XTAL_X2",
+    "category": "pad",
+    "other": "797cdb55-2242-4a06-8a62-8556adb32adf",
+    "other_net": "WL_REG_ON",
+    "pad": "R15.1",
+    "mm": 0.097926739,
+    "xy_mm": [
+     123.325378,
+     103.284622
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "864b769c-1a25-404d-8d40-b2a3884a0775",
+    "net": "UART0_TX_PH0",
+    "category": "pad",
+    "other": "c6428149-c48a-4ab3-bb7f-6a55a52d08ce",
+    "other_net": "GND",
+    "pad": "CW23.2",
+    "mm": 0.09792195,
+    "xy_mm": [
+     128.306471,
+     102.029611
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "9dc778ee-9cee-440c-a5f6-8eb3bbe3df8f",
+    "net": "UART0_TX_PH0",
+    "category": "pad",
+    "other": "c6428149-c48a-4ab3-bb7f-6a55a52d08ce",
+    "other_net": "GND",
+    "pad": "CW23.2",
+    "mm": 0.09792195,
+    "xy_mm": [
+     128.306471,
+     102.029611
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "026a56aa-5664-42f5-a7c8-bece65b1d11c",
+    "net": "DDR_RAS_N",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     153.303227,
+     102.78074000000001
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "0ba2866e-8652-42eb-9892-6469b62a416e",
+    "net": "DDR_DQ1",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     149.608804,
+     106.150285
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "0d3c927b-80d0-4be3-97ee-7a0d59685095",
+    "net": "DDR_DQ2",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     147.63962249999997,
+     108.88071650000002
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "1151d35d-9453-4600-b625-e5776ae6eb37",
+    "net": "DDR_CAS_N",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     153.206759,
+     102.97823999999999
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "195eab3e-7e8c-4489-b0b2-80111ba2f8ca",
+    "net": "DDR_DM1",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     151.174429,
+     111.05467399999999
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "198c6cc9-d707-4a2d-b2fd-1b3fd67bd6df",
+    "net": "DDR_DM0",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     151.118871,
+     108.09216
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "1ab2a5ff-8883-4877-99c3-97bf2021c0f5",
+    "net": "DDR_A2",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     147.451929,
+     100.80541000000001
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "1bcbba76-f84e-4111-979e-f278a662ba70",
+    "net": "+3V3",
+    "category": "width",
+    "mm": 0.09,
+    "xy_mm": [
+     158.685,
+     107.63499999999999
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "2042543b-33ae-4061-a00d-9c0aad00e9fe",
+    "net": "DDR_BA1",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     145.438929,
+     100.49533600000001
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "21e7543c-b84f-4d09-b2c5-81c92bb531f5",
+    "net": "DDR_CAS_N",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     156.019429,
+     104.89466
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "2240eb62-678a-4897-9f19-af15136d359b",
+    "net": "DDR_DQ2",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     149.534429,
+     108.55091000000002
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "22427e19-fd6a-4cd3-a371-d84e1a93530f",
+    "net": "DDR_CKE",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     148.502601,
+     102.279332
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "23b9d1a8-f23b-4405-9a70-92bcc1fef440",
+    "net": "DDR_DQ2",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     155.85942899999998,
+     107.55716
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "24cf8557-765a-4490-be29-94e6bf291357",
+    "net": "DDR_DQ3",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     148.991236,
+     106.97341000000002
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "283a01e8-8da8-46c6-822b-c12a363cd639",
+    "net": "DDR_RAS_N",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     154.899429,
+     102.62716
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "29a3559f-a39d-4760-8b81-3d7bfdec3dc3",
+    "net": "DDR_DQ6",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     145.8300535,
+     109.210383
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "2e0853c9-3dd8-40fd-9be8-1a8441f1ddf9",
+    "net": "+3V3_VCC_IO",
+    "category": "width",
+    "mm": 0.09,
+    "xy_mm": [
+     139.64190000000002,
+     105.78170000000001
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "2e4dc36b-d510-48f6-976c-eb0cd59e06c3",
+    "net": "DDR_DQ1",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.102554,
+     106.351535
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "2fe86680-7f89-4335-b305-1a3b9e2cf0f1",
+    "net": "DDR_DQ5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     145.021929,
+     106.978437
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "32c5a135-bfe2-4b1d-98d7-797fe525ef53",
+    "net": "DDR_DQ1",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     149.905054,
+     106.150285
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "3aa8cda7-ea0c-432e-96bd-1ab995da3b03",
+    "net": "DDR_CAS_N",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     149.6652525,
+     102.1567335
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "3e5aa276-1c86-435d-a944-c57ac3b25a14",
+    "net": "+3V3_VCC_IO",
+    "category": "width",
+    "mm": 0.09,
+    "xy_mm": [
+     140.1294,
+     106.91749999999999
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "3e5bd126-91d9-4bc6-a8e6-a2836406dbaf",
+    "net": "DDR_DQ1",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     149.855679,
+     106.22591
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "404af9df-b55f-4943-b8e7-43d1be10758c",
+    "net": "DDR_A2",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     147.201929,
+     100.03041
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "4247001e-3865-437f-aee2-359c28b29d06",
+    "net": "DDR_DQ6",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     149.134429,
+     108.15591
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "43ffa6fb-a52e-4844-828b-99a8dd06b423",
+    "net": "DDR_DQ1",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     149.48442899999998,
+     106.10091
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "483e3cf5-ecc4-4737-be29-c6e7e4948795",
+    "net": "DDR_BA1",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     145.318272,
+     101.40483599999999
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "4a789d0f-22ac-4860-8d40-3cb61af17273",
+    "net": "DDR_DQ2",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     156.075943,
+     107.639572
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "4bcb0349-9edf-499f-a48e-c740210121db",
+    "net": "DDR_RAS_N",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     155.545679,
+     103.4904375
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "4f2954cd-0693-4ed4-aeae-fe68e8b63ec3",
+    "net": "DDR_A2",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.42598950000001,
+     101.3836435
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "5607d0f5-432b-4e72-818f-62f8c8fe209c",
+    "net": "DDR_A2",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     147.701929,
+     100.48041
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "5bf481ad-d86c-4a7c-ae15-fea3d738d7ff",
+    "net": "/Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS",
+    "category": "width",
+    "mm": 0.09,
+    "xy_mm": [
+     137.0795,
+     96.5855
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "5d27ee42-f39a-4b11-a23c-c08721712dc2",
+    "net": "DDR_RST_N",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     156.819429,
+     98.85091
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "5d8a1225-d7cd-49be-9751-85f9ddf45e5a",
+    "net": "DDR_BA1",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     147.414083,
+     99.76091
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "5ea68d61-136c-4173-9292-8f35be6dd074",
+    "net": "DDR_CAS_N",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     155.616753,
+     104.626086
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "60a1edf9-4f7f-450e-93a7-c8159a6dbf31",
+    "net": "+3V3",
+    "category": "width",
+    "mm": 0.09,
+    "xy_mm": [
+     155.448,
+     111.87299999999999
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "62a61819-3d59-4e0c-bf0a-385a35ef0e9a",
+    "net": "DDR_DM0",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     146.424429,
+     109.05091
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "62d0c827-e803-44a1-975a-ef4ba4169506",
+    "net": "I2C1_SDA_PI8",
+    "category": "width",
+    "mm": 0.09,
+    "xy_mm": [
+     156.06470000000002,
+     108.87
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "649ac5fa-6d9e-484f-bbb4-063be2d52e91",
+    "net": "DDR_DQ1",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     148.8145905,
+     106.6957475
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "69ee9dc9-4594-4a0f-9f58-1e1252660ffa",
+    "net": "DDR_A2",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     147.576929,
+     100.48041
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "6a266cf2-6cc0-4002-9a52-221f2cfd840f",
+    "net": "DDR_DM1",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     152.32350300000002,
+     110.72091
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "6ad50af0-30be-4a06-89aa-66debdcdd5e3",
+    "net": "DDR_CAS_N",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     154.50110999999998,
+     102.91509099999999
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "6c227cf9-9420-4753-9b37-2eda37da1b51",
+    "net": "DDR_DQ1",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     149.806304,
+     106.301535
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "74d218ef-5898-4d81-ae49-b086024ee06e",
+    "net": "DDR_CAS_N",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     154.410679,
+     103.02321599999999
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "75609f6a-9226-4129-9bc5-7943f7a99bd3",
+    "net": "DDR_DQ1",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     147.880679,
+     106.71341
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "75caff2d-230c-4572-958e-c6df9d5046d9",
+    "net": "DDR_DQ6",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     146.3307465,
+     108.79028499999998
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "76cef4de-7184-42f3-be3b-c5148f900f17",
+    "net": "DDR_DQ6",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     146.20959899999997,
+     108.89716
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "77de0565-e23d-4587-8ceb-14e0e7dda323",
+    "net": "DDR_DQ5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     149.976929,
+     105.815021
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "781d5089-6274-44f6-b86a-35bbdbecc47f",
+    "net": "DDR_DQ1",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     147.634429,
+     106.73590999999999
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "7e500fde-8be6-4bf1-806e-8ddc5da24b11",
+    "net": "DDR_DQ6",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     146.8072755,
+     108.68341
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "80e3a554-1bda-4e97-b63b-802258578845",
+    "net": "DDR_DQ5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     145.146929,
+     106.853437
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "812add31-ae6c-40b8-9058-ac6733a492e8",
+    "net": "I2C1_SDA_PI8",
+    "category": "width",
+    "mm": 0.09,
+    "xy_mm": [
+     156.9897,
+     105.595
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "8144fda4-7387-443f-9e56-8bd9cf56b4a9",
+    "net": "DDR_DQ5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     145.47942899999998,
+     106.51091
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "84754cd8-74ed-4c42-87af-98b2f77fa55d",
+    "net": "DDR_DM1",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     152.627577,
+     110.65091000000001
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "8537437d-cc6c-449b-b550-21c2a91eb5c1",
+    "net": "DDR_DQ2",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     155.103452,
+     108.179035
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "86c00c7f-59b3-4841-b2ca-49ed07e72fa6",
+    "net": "DDR_BA2",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     156.212679,
+     100.494137
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "891705bc-97ee-48af-94e6-212132d52ad0",
+    "net": "DDR_RAS_N",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     155.417402,
+     102.7554375
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "8cf160ab-db03-4eb9-a77e-1d914c12f707",
+    "net": "DDR_CKE",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     148.597425,
+     102.107709
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "8d298c67-9b56-4628-8d21-20e32ebbc21a",
+    "net": "DDR_DM0",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     149.35727500000002,
+     108.35341
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "8ead8829-794c-4fd0-867d-e39c63c9a1f6",
+    "net": "DDR_A2",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     145.762679,
+     100.24603499999999
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "8f2c629f-2c9b-4002-b2b3-2e7cd05a5c25",
+    "net": "DDR_RST_N",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     156.397554,
+     97.419035
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "91135094-a4e6-4ca5-801c-78833cf60322",
+    "net": "+3V3_VCC_IO",
+    "category": "width",
+    "mm": 0.09,
+    "xy_mm": [
+     140.61095,
+     107.73339999999999
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "91934d87-784a-4ae6-8bad-9d45d3ee276d",
+    "net": "DDR_DQ5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     149.527275,
+     105.90341
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "9251b0a2-5550-461f-a144-4e4e00ae8660",
+    "net": "DDR_DQ3",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     148.544265,
+     106.99538100000001
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "9594fc67-95ea-493a-9693-3402a534119c",
+    "net": "DDR_RST_N",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     152.09253,
+     96.99716
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "9ba25bcd-b706-4722-bcb2-9c9b8025265e",
+    "net": "DDR_A2",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     153.905468,
+     101.640188
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "9dd533c5-a4d9-480c-b9eb-42ff00085f39",
+    "net": "DDR_A2",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     152.80546800000002,
+     101.639688
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "9e09b3f5-340d-423f-9c14-309fa57b10f8",
+    "net": "DDR_DQ5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     147.274775,
+     106.51091
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "9edb304c-57b5-424a-ba79-30b3ca7740df",
+    "net": "DDR_A2",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     146.495583,
+     99.95841
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "9f134dde-fe9c-46fb-a172-079b5beb769a",
+    "net": "DDR_DQ1",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     149.321925,
+     106.188414
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "a15af43e-9c3f-4184-b423-5059a1baf6a4",
+    "net": "DDR_DM0",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     146.924429,
+     108.88091
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "a1e550e5-b656-4ad9-a146-2bd62e9c8c83",
+    "net": "Net-(U1C-REXT)",
+    "category": "width",
+    "mm": 0.09,
+    "xy_mm": [
+     143.75443,
+     99.74591
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "a2b11d4f-9d72-42d4-82c2-690c59ca0ac2",
+    "net": "DDR_DQ6",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     146.100503,
+     108.991984
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "a4d27e0f-8043-4ce8-b9f5-b29ca5073b66",
+    "net": "DDR_BA2",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     151.77630399999998,
+     98.63466
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "a4e866b2-0bf1-4c0a-8a01-cb4677a74844",
+    "net": "DDR_DQ1",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.003804,
+     106.150285
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "a5c732ac-d156-4b6d-b38b-3100da4df6b8",
+    "net": "DDR_CKE",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     149.120849,
+     104.51091000000001
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "a761e322-f9ed-47b8-9789-9012d02fccde",
+    "net": "DDR_DQ6",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     147.440679,
+     108.41966
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "a7c758ea-1b31-4fb9-b676-c8ee196d9448",
+    "net": "DDR_RAS_N",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     147.81831899999997,
+     101.06991
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "a8e959e5-6c68-4e16-bd00-b97e4e521e82",
+    "net": "DDR_DQ6",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     152.183179,
+     107.54716
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "af749fca-2a80-413b-aba1-b1d199fe3ccf",
+    "net": "DDR_DQ5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     145.269429,
+     106.57090999999998
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "b45ad33e-7cda-4703-b433-1dc9d9aa5762",
+    "net": "DDR_CAS_N",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     147.27421900000002,
+     101.39789699999999
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "b53ca5fa-2862-4853-b534-df0d760e8888",
+    "net": "I2C1_SDA_PI8",
+    "category": "width",
+    "mm": 0.09,
+    "xy_mm": [
+     154.94,
+     110.97800000000001
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "b5b78c79-e053-4247-ac7b-51c6a10e1031",
+    "net": "+3V3",
+    "category": "width",
+    "mm": 0.09,
+    "xy_mm": [
+     156.7475,
+     108.89750000000001
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "b5ba9427-ec26-47df-8763-f1e902610127",
+    "net": "DDR_DQ3",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     147.4801405,
+     107.079852
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "bb4a23c9-d279-491d-8cf0-91f43a874c03",
+    "net": "DDR_DQ1",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     149.70755400000002,
+     106.301535
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "c2e97b26-7513-426b-8ef6-130d14feaba4",
+    "net": "DDR_DQ2",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     151.579429,
+     108.16091
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "c6bdded3-1895-4994-9e31-eaa6b41cd4eb",
+    "net": "DDR_CAS_N",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     153.840054,
+     103.04091
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "c6c2e3de-eb28-4a8c-9b3e-09ca31d521ef",
+    "net": "I2C1_SDA_PI8",
+    "category": "width",
+    "mm": 0.09,
+    "xy_mm": [
+     157.1894,
+     106.77000000000001
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "c73867e8-02bc-4227-bf11-720a98994e30",
+    "net": "+3V3",
+    "category": "width",
+    "mm": 0.09,
+    "xy_mm": [
+     158.3475,
+     107.50999999999999
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "c8e05664-2d33-4a2b-946b-1f258e523ad4",
+    "net": "DDR_DQ6",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.868804,
+     107.85153500000001
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "cab53c15-21eb-4f9a-a741-99eac328c36c",
+    "net": "DDR_BA0",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     156.424083,
+     97.166256
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "cbd90196-b60d-455c-9896-1c8db5420bdb",
+    "net": "+3V3_VCC_IO",
+    "category": "width",
+    "mm": 0.09,
+    "xy_mm": [
+     142.23595,
+     107.4084
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "cbf02993-314c-4dc8-b85c-b069ff9ed3b3",
+    "net": "DDR_DQ3",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     148.77873599999998,
+     106.91090999999999
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "cc34a040-9581-4d34-a042-42700e01c33a",
+    "net": "DDR_DQ2",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     151.099429,
+     108.47091
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "ccfb80be-9e9e-4c7c-b038-46c2da5080d7",
+    "net": "DDR_BA1",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     145.60917899999998,
+     99.93116
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "cda723c6-a4cc-45a3-8abd-61170c844c61",
+    "net": "DDR_RAS_N",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     154.401608,
+     102.735285
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "cde3d671-ae0c-4068-938e-f2d9d325a540",
+    "net": "Net-(U1C-REXT)",
+    "category": "width",
+    "mm": 0.09,
+    "xy_mm": [
+     143.31693,
+     98.90841
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "ce7b7706-2e54-41c3-9b3a-ce0c585ae429",
+    "net": "+3V3_VCC_IO",
+    "category": "width",
+    "mm": 0.09,
+    "xy_mm": [
+     141.41750000000002,
+     107.5709
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "cfc99cc0-e194-408c-9890-1adb4dc944dc",
+    "net": "+3V3",
+    "category": "width",
+    "mm": 0.09,
+    "xy_mm": [
+     159.0495,
+     107.76
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "d466bb2f-4f86-43c7-8399-bf628e01e9d0",
+    "net": "DDR_DQ1",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     149.658179,
+     106.22591
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "d5c20ef9-d0f1-4b3b-8ef4-cb0f296f2ee3",
+    "net": "DDR_A2",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     152.596079,
+     101.580299
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "d63d86db-4743-411e-b729-0d40c3440073",
+    "net": "DDR_CAS_N",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     156.31648,
+     104.731711
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "d6b1d262-24f6-479c-a2de-a27cc3bfb777",
+    "net": "DDR_DQ5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     145.209429,
+     106.7109235
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "d6dbcf0a-e3d4-49fc-9513-e0c8d4eb9493",
+    "net": "DDR_DQ2",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     151.214429,
+     108.27591000000002
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "d730493d-416e-4124-b574-5ccd3fcf8209",
+    "net": "DDR_RAS_N",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     153.82969,
+     102.84341
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "d830631c-d17c-4997-b50b-ae61c70fda09",
+    "net": "DDR_DQ6",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     146.005679,
+     109.1485955
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "dadab244-4286-4a5d-997c-fe5198b80a28",
+    "net": "DDR_CAS_N",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     151.784089,
+     102.91557
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "e01c5970-7851-47c1-9d0d-04f455cb0974",
+    "net": "/Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS",
+    "category": "width",
+    "mm": 0.09,
+    "xy_mm": [
+     136.622,
+     96.65
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "e2ec6b3b-bb93-4d95-8f47-582ced1e7813",
+    "net": "DDR_A2",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     147.134679,
+     99.96316
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "e316c823-2254-408a-b22c-dc38bb7a1a86",
+    "net": "DDR_DQ4",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     151.67657150000002,
+     106.9459155
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "e31e8187-661a-4369-8c4f-d3dac28d227a",
+    "net": "DDR_DQ5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     145.021929,
+     107.103437
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "e466e2ee-bf8c-425a-8800-f8db685f76cc",
+    "net": "DDR_CKE",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     148.65117249999997,
+     104.63091
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "e53b280d-7379-43f8-93cb-4743848c8122",
+    "net": "+3V3",
+    "category": "width",
+    "mm": 0.09,
+    "xy_mm": [
+     155.36,
+     111.03500000000001
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "ea5532c6-1999-4c0f-8bec-3c6c7a5c6aea",
+    "net": "DDR_RAS_N",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     149.681817,
+     101.89399
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "ebe957c4-7cdb-4d03-a950-d884c57dacfc",
+    "net": "DDR_RAS_N",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     155.782554,
+     104.33403500000001
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "ed246e8b-6ffb-4e3e-9400-34584ead1211",
+    "net": "DDR_DM0",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     147.59317900000002,
+     108.61716
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "eddb4bef-98ad-49d8-adfc-bf764e144809",
+    "net": "DDR_CAS_N",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     155.348179,
+     103.673586
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "f0029b56-b46b-44ce-9fee-3248fb04545c",
+    "net": "DDR_A2",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     145.75838099999999,
+     100.069862
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "f08a2ac9-29dc-46d9-9223-ebd5d88a63fe",
+    "net": "+3V3_VCC_IO",
+    "category": "width",
+    "mm": 0.09,
+    "xy_mm": [
+     138.9919,
+     104.48169999999999
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "f5202eb3-ed86-4f0a-bfa7-96e585e15afe",
+    "net": "DDR_A2",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     145.80766,
+     100.011987
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "f8258ae1-7293-41b3-84a1-60867d73ffa6",
+    "net": "DDR_CKE",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     148.788427,
+     102.03091000000002
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "f95ca670-1eac-4e75-b9f6-ffc1fdc205bc",
+    "net": "+3V3_VCC_IO",
+    "category": "width",
+    "mm": 0.09,
+    "xy_mm": [
+     140.2919,
+     107.73169999999999
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "fc192868-b273-4aeb-ac6e-89f82040e465",
+    "net": "DDR_RAS_N",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     151.87322699999999,
+     102.71807
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "fcb2d24f-5266-41ac-94a3-ea262132953a",
+    "net": "DDR_DQ1",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.053179,
+     106.25091
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "fe3b45ca-f04b-4b6b-b550-ea25640e69a9",
+    "net": "DDR_CAS_N",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     155.26567899999998,
+     102.90716
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "ff608194-a800-49d7-aca1-aa3065994cde",
+    "net": "DDR_CAS_N",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     154.88736,
+     102.82466
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "ff68d88d-0ded-4f09-a255-b0e89bab111f",
+    "net": "DDR_CKE",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     149.5755,
+     104.391
+    ]
+   },
+   {
+    "layer": "B.Cu",
+    "segment": "ffa9ce33-00cb-4f90-a00a-d0f6a6b279f9",
+    "net": "DDR_DQ1",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     148.549429,
+     106.71341
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "0001aaf8-9f1c-4006-9283-a42ef0d52c5e",
+    "net": "/Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/HDMI_CEC",
+    "category": "pad",
+    "other": "9ab8b39d-d3a3-47a6-91c7-c0eeccbfd323",
+    "other_net": "/Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/HDMI_HPD",
+    "pad": "ED7.5",
+    "mm": 0.0983,
+    "xy_mm": [
+     153.2558,
+     92.32915
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "36f65e23-c578-4ff8-b301-36651ffe8fb4",
+    "net": "I2C0_SDA_PI6",
+    "category": "pad",
+    "other": "64fa9984-407a-4564-bd18-5e7398001378",
+    "other_net": "SPI1_MISO",
+    "pad": "DP40.21",
+    "mm": 0.095761629,
+    "xy_mm": [
+     146.282806,
+     115.183916
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "9bbcf74d-d03c-47ae-9e61-4ec52ae225ee",
+    "net": "FPC_GPIO_PC15",
+    "category": "pad",
+    "other": "390900a3-79f0-4a78-b0f1-c085df3126d3",
+    "other_net": "unconnected-(U1B-PC14-PadH1)",
+    "pad": "U1.H1",
+    "mm": 0.096937259,
+    "xy_mm": [
+     141.954648,
+     110.945692
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "abbea703-53e6-4391-9067-006e6e51b5b9",
+    "net": "FPC_GPIO_PC15",
+    "category": "pad",
+    "other": "390900a3-79f0-4a78-b0f1-c085df3126d3",
+    "other_net": "unconnected-(U1B-PC14-PadH1)",
+    "pad": "U1.H1",
+    "mm": 0.09403,
+    "xy_mm": [
+     141.904415,
+     110.82091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "3ce68d7d-c24b-4075-9aef-ed90aeb45c5d",
+    "net": "GPIO_PC12",
+    "category": "pad",
+    "other": "57c838f3-51fc-4412-8fff-99b7b52e3ed3",
+    "other_net": "Net-(U1B-PC6)",
+    "pad": "R20.2",
+    "mm": 0.0983,
+    "xy_mm": [
+     139.56,
+     113.06915
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "491a107f-670b-4298-aae9-59ac4512f42a",
+    "net": "Net-(DP40-Pin_8)",
+    "category": "pad",
+    "other": "86a98153-5b0e-423f-9d14-c1a7a92e503b",
+    "other_net": "GPIO_PH4",
+    "pad": "DP40.18",
+    "mm": 0.096879271,
+    "xy_mm": [
+     152.909605,
+     118.494855
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "b285c053-4a4f-4fa7-be47-469a7dd8ec04",
+    "net": "I2C0_SDA_PI6",
+    "category": "pad",
+    "other": "64fa9984-407a-4564-bd18-5e7398001378",
+    "other_net": "SPI1_MISO",
+    "pad": "DP40.21",
+    "mm": 0.095,
+    "xy_mm": [
+     146.2825,
+     115.22
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "e67b5d6b-e597-4a92-a061-6d4ba6ae0f1c",
+    "net": "Net-(DP40-Pin_8)",
+    "category": "pad",
+    "other": "86a98153-5b0e-423f-9d14-c1a7a92e503b",
+    "other_net": "GPIO_PH4",
+    "pad": "DP40.18",
+    "mm": 0.096879271,
+    "xy_mm": [
+     152.909605,
+     118.494855
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "b5eabae6-67e2-4b53-ba30-b5176c00cae1",
+    "net": "/Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/HDMI_CEC",
+    "category": "pad",
+    "other": "9ab8b39d-d3a3-47a6-91c7-c0eeccbfd323",
+    "other_net": "/Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/HDMI_HPD",
+    "pad": "ED7.5",
+    "mm": 0.0983,
+    "xy_mm": [
+     153.177499,
+     92.32915
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "b5eabae6-67e2-4b53-ba30-b5176c00cae1",
+    "net": "/Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/HDMI_CEC",
+    "category": "pad",
+    "other": "ef88fcc3-84c5-4076-bbb8-0e3781886c49",
+    "other_net": "unconnected-(ED7-NC-Pad6)",
+    "pad": "ED7.6",
+    "mm": 0.0983,
+    "xy_mm": [
+     152.977499,
+     92.32915
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "c6bbf5c2-816d-4311-a80d-78705e1aa815",
+    "net": "I2C0_SDA_PI6",
+    "category": "pad",
+    "other": "bc1f4429-b70a-4631-8bf2-ade752639371",
+    "other_net": "GPIO_PI4",
+    "pad": "U1.G5",
+    "mm": 0.09791,
+    "xy_mm": [
+     141.42943,
+     108.043955
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "d56f42ef-c8e5-4fff-b591-24712f45af82",
+    "net": "I2C0_SDA_PI6",
+    "category": "pad",
+    "other": "bc1f4429-b70a-4631-8bf2-ade752639371",
+    "other_net": "GPIO_PI4",
+    "pad": "U1.G5",
+    "mm": 0.093818163,
+    "xy_mm": [
+     141.553109,
+     108.097231
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "6662634a-1c3c-458d-bcbe-e995ccc59f3c",
+    "net": "DDR_A12",
+    "category": "segment",
+    "other": "1431fcf5-2e43-4573-b957-eab6ee0c99d1",
+    "other_net": "DDR_A11",
+    "pad": "",
+    "mm": 0.099999944,
+    "xy_mm": [
+     149.244602,
+     98.682553
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "9a91a06b-cb67-4709-9e76-277794b3a579",
+    "net": "DDR_A11",
+    "category": "segment",
+    "other": "1ad205ba-6e69-49ff-b1a5-854a439533ba",
+    "other_net": "DDR_A14",
+    "pad": "",
+    "mm": 0.099999944,
+    "xy_mm": [
+     149.442102,
+     98.76436
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "1cacb015-b434-45b9-8d93-e5d263e96e47",
+    "net": "DDR_A12",
+    "category": "segment",
+    "other": "3e3a4344-bf9e-4b9f-b4b8-a86d56c19b8a",
+    "other_net": "DDR_A11",
+    "pad": "",
+    "mm": 0.099999252,
+    "xy_mm": [
+     151.256072,
+     96.671083
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "1cacb015-b434-45b9-8d93-e5d263e96e47",
+    "net": "DDR_A12",
+    "category": "segment",
+    "other": "6af30a65-1ae5-40f3-bb1b-629be59e4c0a",
+    "other_net": "DDR_A11",
+    "pad": "",
+    "mm": 0.099999252,
+    "xy_mm": [
+     151.256072,
+     96.671083
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "1f589920-0af6-4b6f-8ece-f975cbd006fa",
+    "net": "DDR_A12",
+    "category": "segment",
+    "other": "9d9dae12-6e08-45a6-9ab5-e3828d800ab3",
+    "other_net": "DDR_A2",
+    "pad": "",
+    "mm": 0.099999969,
+    "xy_mm": [
+     146.833858,
+     100.163987
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "45a1e754-920b-4be2-8b6f-c060af6cae15",
+    "net": "DDR_A14",
+    "category": "segment",
+    "other": "2b1c8dd4-4325-494a-9c6f-181faed0c6f4",
+    "other_net": "DDR_A8",
+    "pad": "",
+    "mm": 0.099999962,
+    "xy_mm": [
+     151.407878,
+     97.077891
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "2eb5a10d-48b2-47b5-9b8c-7ae500da04c9",
+    "net": "DDR_A12",
+    "category": "segment",
+    "other": "3e3a4344-bf9e-4b9f-b4b8-a86d56c19b8a",
+    "other_net": "DDR_A11",
+    "pad": "",
+    "mm": 0.099999874,
+    "xy_mm": [
+     150.836418,
+     97.090737
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "faff1efb-bcbb-4f69-82fb-583ffd908a64",
+    "net": "DDR_DQ11",
+    "category": "segment",
+    "other": "30a321df-8294-4d28-95c9-174fccda0f2c",
+    "other_net": "DDR_DQ9",
+    "pad": "",
+    "mm": 0.099999986,
+    "xy_mm": [
+     145.939815,
+     112.729809
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "3117cb0f-4cec-42ad-85c7-26fcd940cce3",
+    "net": "DDR_A14",
+    "category": "segment",
+    "other": "461b9d19-cc52-4f0c-a589-eb87b4963dcb",
+    "other_net": "DDR_A8",
+    "pad": "",
+    "mm": 0.099999944,
+    "xy_mm": [
+     149.639602,
+     98.846167
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "9a91a06b-cb67-4709-9e76-277794b3a579",
+    "net": "DDR_A11",
+    "category": "segment",
+    "other": "3117cb0f-4cec-42ad-85c7-26fcd940cce3",
+    "other_net": "DDR_A14",
+    "pad": "",
+    "mm": 0.099999944,
+    "xy_mm": [
+     149.966756,
+     98.239706
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "3117cb0f-4cec-42ad-85c7-26fcd940cce3",
+    "net": "DDR_A14",
+    "category": "segment",
+    "other": "bb114531-d3cf-48e2-b063-83a57311c892",
+    "other_net": "DDR_A8",
+    "pad": "",
+    "mm": 0.099999944,
+    "xy_mm": [
+     149.639602,
+     98.846167
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "c8c56283-538f-4ca4-b06f-47ed09ec3c6c",
+    "net": "DDR_A11",
+    "category": "segment",
+    "other": "3117cb0f-4cec-42ad-85c7-26fcd940cce3",
+    "other_net": "DDR_A14",
+    "pad": "",
+    "mm": 0.099999944,
+    "xy_mm": [
+     149.966756,
+     98.239706
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "3e3a4344-bf9e-4b9f-b4b8-a86d56c19b8a",
+    "net": "DDR_A11",
+    "category": "segment",
+    "other": "45a1e754-920b-4be2-8b6f-c060af6cae15",
+    "other_net": "DDR_A14",
+    "pad": "",
+    "mm": 0.099999962,
+    "xy_mm": [
+     150.918225,
+     97.288237
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "43e2b714-7839-48d0-9f78-717fd8222cff",
+    "net": "GPIO_PC12",
+    "category": "segment",
+    "other": "9bbcf74d-d03c-47ae-9e61-4ec52ae225ee",
+    "other_net": "FPC_GPIO_PC15",
+    "pad": "",
+    "mm": 0.098484873,
+    "xy_mm": [
+     142.882575,
+     112.153225
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "43e2b714-7839-48d0-9f78-717fd8222cff",
+    "net": "GPIO_PC12",
+    "category": "segment",
+    "other": "abbea703-53e6-4391-9067-006e6e51b5b9",
+    "other_net": "FPC_GPIO_PC15",
+    "pad": "",
+    "mm": 0.098484873,
+    "xy_mm": [
+     141.737225,
+     111.007875
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "7b49fa95-9ac4-4ff0-942d-4b9434d20bf0",
+    "net": "DDR_A11",
+    "category": "segment",
+    "other": "45a1e754-920b-4be2-8b6f-c060af6cae15",
+    "other_net": "DDR_A14",
+    "pad": "",
+    "mm": 0.099999962,
+    "xy_mm": [
+     150.918225,
+     97.288237
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "45a1e754-920b-4be2-8b6f-c060af6cae15",
+    "net": "DDR_A14",
+    "category": "segment",
+    "other": "7fc5aa53-7c5b-49ca-8afe-4a73746febb3",
+    "other_net": "DDR_A8",
+    "pad": "",
+    "mm": 0.099999962,
+    "xy_mm": [
+     151.407878,
+     97.077891
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "faff1efb-bcbb-4f69-82fb-583ffd908a64",
+    "net": "DDR_DQ11",
+    "category": "segment",
+    "other": "5b2e7e34-1cd1-4c41-9880-6ad097b51c0a",
+    "other_net": "DDR_DQ9",
+    "pad": "",
+    "mm": 0.099999986,
+    "xy_mm": [
+     145.939815,
+     112.729809
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "d3ccf90a-7632-4fd4-8aa1-4f38b9734a4c",
+    "net": "DDR_A10",
+    "category": "segment",
+    "other": "5d325567-02bf-4827-9480-5fa7745059f6",
+    "other_net": "DDR_A12",
+    "pad": "",
+    "mm": 0.099999999,
+    "xy_mm": [
+     154.014602,
+     96.146083
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "d3ccf90a-7632-4fd4-8aa1-4f38b9734a4c",
+    "net": "DDR_A10",
+    "category": "segment",
+    "other": "5e128540-423a-449a-a83a-32444e9a6479",
+    "other_net": "DDR_A12",
+    "pad": "",
+    "mm": 0.099999999,
+    "xy_mm": [
+     154.014602,
+     96.146083
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "6662634a-1c3c-458d-bcbe-e995ccc59f3c",
+    "net": "DDR_A12",
+    "category": "segment",
+    "other": "9a91a06b-cb67-4709-9e76-277794b3a579",
+    "other_net": "DDR_A11",
+    "pad": "",
+    "mm": 0.099999944,
+    "xy_mm": [
+     149.244602,
+     98.682553
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "93cb9495-4192-4366-ad02-9f9304bc9d28",
+    "net": "DDR_A14",
+    "category": "segment",
+    "other": "7fc5aa53-7c5b-49ca-8afe-4a73746febb3",
+    "other_net": "DDR_A8",
+    "pad": "",
+    "mm": 0.099999962,
+    "xy_mm": [
+     151.000032,
+     97.485737
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "99e94b1f-7702-402d-8063-c794719623ad",
+    "net": "DDR_A14",
+    "category": "segment",
+    "other": "bb114531-d3cf-48e2-b063-83a57311c892",
+    "other_net": "DDR_A8",
+    "pad": "",
+    "mm": 0.099999944,
+    "xy_mm": [
+     150.164256,
+     98.321513
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "f2ee4e54-4b3e-44d8-b446-532200eb8162",
+    "net": "DDR_A12",
+    "category": "segment",
+    "other": "9a91a06b-cb67-4709-9e76-277794b3a579",
+    "other_net": "DDR_A11",
+    "pad": "",
+    "mm": 0.099999944,
+    "xy_mm": [
+     149.769256,
+     98.157899
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "a85a1d8f-1342-42f5-a14b-2fb6fcebd117",
+    "net": "GPIO_PC12",
+    "category": "segment",
+    "other": "9bbcf74d-d03c-47ae-9e61-4ec52ae225ee",
+    "other_net": "FPC_GPIO_PC15",
+    "pad": "",
+    "mm": 0.098484873,
+    "xy_mm": [
+     142.882575,
+     112.153225
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "df0a01ba-ba31-4081-a8fc-c7ed643313fc",
+    "net": "DDR_A12",
+    "category": "segment",
+    "other": "9d9dae12-6e08-45a6-9ab5-e3828d800ab3",
+    "other_net": "DDR_A2",
+    "pad": "",
+    "mm": 0.099999969,
+    "xy_mm": [
+     146.833858,
+     100.163987
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "ab5f2b17-c972-4532-ab68-e1f35cd6fb5c",
+    "net": "DDR_A6",
+    "category": "segment",
+    "other": "dd334ad9-922f-4dad-9858-4a34f3c91e23",
+    "other_net": "DDR_A14",
+    "pad": "",
+    "mm": 0.099968105,
+    "xy_mm": [
+     146.472563,
+     101.301086
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "ab5f2b17-c972-4532-ab68-e1f35cd6fb5c",
+    "net": "DDR_A6",
+    "category": "segment",
+    "other": "ffb16db0-9a3c-4c41-b852-3823a402b262",
+    "other_net": "DDR_A14",
+    "pad": "",
+    "mm": 0.099968105,
+    "xy_mm": [
+     146.472563,
+     101.301086
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "d08abb6b-a0c1-4137-87d8-884f24c9ba68",
+    "net": "DDR_A6",
+    "category": "segment",
+    "other": "dd334ad9-922f-4dad-9858-4a34f3c91e23",
+    "other_net": "DDR_A14",
+    "pad": "",
+    "mm": 0.099968105,
+    "xy_mm": [
+     146.472563,
+     101.301086
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "d08abb6b-a0c1-4137-87d8-884f24c9ba68",
+    "net": "DDR_A6",
+    "category": "segment",
+    "other": "ffb16db0-9a3c-4c41-b852-3823a402b262",
+    "other_net": "DDR_A14",
+    "pad": "",
+    "mm": 0.099968105,
+    "xy_mm": [
+     146.472563,
+     101.301086
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "009d1239-4d70-40c5-b8af-242c81f58a83",
+    "net": "DDR_DQ8",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     151.3634505,
+     107.7281385
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "0160c8e2-a363-45da-871a-08d2dbca2422",
+    "net": "DDR_A8",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     154.2546025,
+     97.4559105
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "01a3caa0-04a4-4fbb-8d7f-4f8981a9649b",
+    "net": "DDR_A7",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     148.5958255,
+     95.23451200000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "02fca39e-9909-4e98-90eb-34a8aa86e8d3",
+    "net": "DDR_A7",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.93942800000002,
+     95.24091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "038a4039-c609-4299-a839-aac21240acb1",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     149.618045,
+     94.91091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "0395d788-9524-4327-b937-7358122730c5",
+    "net": "DDR_A7",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     147.5622735,
+     96.268068
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "03df0d97-20d4-421e-b369-8b74d9c0e253",
+    "net": "DDR_A4",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     149.2070085,
+     100.372642
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "04314515-25c4-4bc2-90c5-d10ee6ba49d3",
+    "net": "DDR_DQ14",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     148.53067900000002,
+     109.16840999999998
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "049fd838-0724-4043-bc98-cc36a7152503",
+    "net": "DDR_DQ11",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     145.563915,
+     111.5399935
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "0500aed0-a4bf-48f9-9778-852d0aae501a",
+    "net": "DDR_A4",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     148.576795,
+     100.789834
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "052f2db5-9a04-4a74-a33f-6e41b9a6023b",
+    "net": "BT_REG_ON",
+    "category": "width",
+    "mm": 0.09,
+    "xy_mm": [
+     136.397,
+     111.668
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "05b1e171-a7fa-4dc1-b4ce-5c11c47fcfa3",
+    "net": "+3V3_VCC_IO",
+    "category": "width",
+    "mm": 0.09,
+    "xy_mm": [
+     142.08,
+     101.0709
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "05b37868-60e8-48bc-bd4c-ccd7b9563797",
+    "net": "DDR_DQ10",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.71817900000002,
+     107.714117
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "0647c60e-98d1-48e3-8ece-039d44f2ac55",
+    "net": "DDR_A8",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.3992325,
+     97.910397
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "0683b7b9-4e2c-4b13-8e8a-f73342ab0631",
+    "net": "DDR_A13",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.699429,
+     96.20091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "06af63aa-ae78-4a6c-b122-ef35214e342c",
+    "net": "DDR_A14",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     149.2179,
+     99.80313100000002
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "06e91a83-555c-466e-b7fc-ff9c5951b370",
+    "net": "DDR_A4",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     151.650696,
+     97.600285
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "071c8c3b-1afb-45c1-abd0-4791b290621d",
+    "net": "DDR_A10",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     156.12692900000002,
+     97.677718
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "074d93e0-91a8-45ee-8026-c84ad6a5800a",
+    "net": "DDR_A8",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     152.434987,
+     97.24771799999999
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "07a8c685-3671-42fd-9c9d-fe9ca52c2d3a",
+    "net": "DDR_BA1",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     152.599986,
+     100.95966000000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "082942d4-0b93-42f1-8e03-c4c931ee8e4f",
+    "net": "DDR_A8",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     148.72942899999998,
+     100.42091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "083d65f9-14d0-4cc0-88fb-675559ee36e2",
+    "net": "DDR_A9",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     148.9538715,
+     95.59091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "08dc6e4f-8e10-4882-9bf7-cdb8658ec3f8",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     152.975545,
+     94.96091000000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "0997e976-70b6-43ae-a373-95070a9fbe3b",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     149.815545,
+     94.96091000000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "09a72d99-9a72-4777-b46d-adf1aedd3324",
+    "net": "DDR_DQ15",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     146.815739,
+     112.877946
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "0aab225c-3cc8-43f1-98b7-7bb1f420f9ff",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     148.63054499999998,
+     94.96091000000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "0ab76d77-d9b5-4635-a328-2650ba1605af",
+    "net": "DDR_A10",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     148.919429,
+     98.92622150000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "0b5a4ec3-6497-4cb2-9cb2-80bc47b640c7",
+    "net": "DDR_A11",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     155.30942900000002,
+     98.377126
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "0b9ca106-0291-4cdb-bacc-bda377d7ed60",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     151.469295,
+     94.98591
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "0c043afe-19cc-4da4-87f1-55553d2fb43c",
+    "net": "DDR_A13",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.449429,
+     96.40091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "0c8d850b-47fd-4d01-b560-f862f2844750",
+    "net": "DDR_A11",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     149.07824599999998,
+     99.66347700000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "0cbd460c-25c4-4c42-be9f-7a337790ea18",
+    "net": "DDR_A10",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     155.90230400000002,
+     98.654828
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "0d38a76d-5c3e-4524-91c1-3f4e6b93eddd",
+    "net": "EPHY_TXP",
+    "category": "width",
+    "mm": 0.09,
+    "xy_mm": [
+     137.67943,
+     99.47091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "0d540b9c-3ba7-4b3c-a8a6-bf20d35461a2",
+    "net": "DDR_A10",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     155.55600950000002,
+     96.31893249999999
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "0f1f0e38-fbcd-4ef9-8fc7-a2f85f4405df",
+    "net": "DDR_A7",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     151.339428,
+     95.24091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "0f447077-c9c0-41f5-b73d-0dbd46140666",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     149.889295,
+     94.98591
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "0fa38a6d-358b-4921-974a-c50fcae4f665",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     148.0359385,
+     95.0881875
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "100e1404-efd3-406e-9d40-a6a9c477184f",
+    "net": "DDR_A9",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     153.57074599999999,
+     95.741535
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "101fa43b-7016-4f0c-bb12-709d034de74a",
+    "net": "DDR_A8",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     154.449429,
+     97.73216
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "10eb2aff-8224-4785-8856-e610f2834bc0",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     151.59304500000002,
+     94.91091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "110cbf2f-b706-4241-8efa-b1690550de2f",
+    "net": "DDR_A7",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.139428,
+     95.24091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "117c8116-bb0e-4726-854f-03c53d333c69",
+    "net": "DDR_A4",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     148.646622,
+     100.7898335
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "121572fe-8c9e-4002-9dea-242711e9a043",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     148.778045,
+     94.96091000000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "12208094-d906-4ff6-8685-1f2209c03bfb",
+    "net": "DDR_A3",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     158.82648,
+     100.28171099999999
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "129e601e-83b2-45cd-8721-13d6a80dac36",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     152.778045,
+     94.91091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "12fd3320-3e10-403a-a9a6-d998630d8160",
+    "net": "DDR_A4",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     148.8242845,
+     100.967494
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "13452390-ffc8-4764-b074-09cc57e31254",
+    "net": "DDR_A7",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     148.7644285,
+     95.19091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "1389166a-aabf-437e-a797-f3d0ef058a07",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     152.06179500000002,
+     94.88591
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "1391ed41-6f0c-48a1-84d7-795378b9d30c",
+    "net": "DDR_DQ14",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     148.15567900000002,
+     109.29466
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "1404bc9e-8fb9-4f20-9111-3ae8e3d2deb0",
+    "net": "DDR_A3",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     158.9245,
+     95.9945
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "140be02b-c7c0-4a9d-8a17-f1f33f18271b",
+    "net": "DDR_A13",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     152.4701215,
+     96.05091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "1431fcf5-2e43-4573-b957-eab6ee0c99d1",
+    "net": "DDR_A11",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     149.314429,
+     99.089837
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "155fcd01-3018-41d4-b62a-a4961ac1b92f",
+    "net": "DDR_BA1",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     152.4440825,
+     101.06091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "15a8e582-d6f5-4479-8bec-a6fa8ad72277",
+    "net": "DDR_A11",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     155.208804,
+     98.62400099999999
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "15c93910-5175-477e-81f2-c9e6f396d247",
+    "net": "DDR_A9",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.706996,
+     95.640285
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "16ac8b54-abe7-471f-9093-57275ef69836",
+    "net": "DDR_A13",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.24942900000002,
+     96.10091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "1754f8be-6372-4db8-a54d-8862d75a10a8",
+    "net": "DDR_A3",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     146.46630399999998,
+     98.957785
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "17e7d0c1-e591-4e31-a857-3da61cdaa176",
+    "net": "DDR_A7",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     153.039428,
+     95.34091000000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "1826ccc3-da0c-4622-86fe-327f7dbb602b",
+    "net": "DDR_A9",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     149.916996,
+     95.640285
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "18403eb3-fd84-433e-b21d-eb4ca9320519",
+    "net": "DDR_A11",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     148.602791,
+     99.89966
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "1841e5d0-31b8-468b-9d02-56343e9fb8d5",
+    "net": "DDR_A7",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     152.73942799999998,
+     95.34091000000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "19539f69-479c-4961-9684-8d3f923c1546",
+    "net": "DDR_DQ13",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     145.29334,
+     112.964821
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "19a98fae-96cd-492b-a6da-f01706b21ccc",
+    "net": "DDR_DQ14",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.10873800000002,
+     108.6302185
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "19af5c41-26ed-4420-af74-1bcee01b4e6c",
+    "net": "DDR_A7",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     154.639428,
+     95.34091000000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "1ad205ba-6e69-49ff-b1a5-854a439533ba",
+    "net": "DDR_A14",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     149.511929,
+     99.17164450000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "1b5d2318-e37b-4b5f-a8e1-3a9b85944888",
+    "net": "DDR_A14",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     153.927911,
+     100.226878
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "1b77aaa1-c389-4acf-8d72-a9b9eef53d82",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     147.6540985,
+     95.8235835
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "1bc5cca0-b599-4f5c-b674-cb13fe55d515",
+    "net": "DDR_DQ10",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.426929,
+     109.17216
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "1c3731d4-884e-47f4-a8d7-4cd707fcd7fa",
+    "net": "DDR_A7",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     151.539428,
+     95.34091000000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "1c68bc84-110e-44e6-bd6c-7a8e9120f191",
+    "net": "DDR_A11",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     154.41067900000002,
+     96.74091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "1cacb015-b434-45b9-8d93-e5d263e96e47",
+    "net": "DDR_A12",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     151.0053415,
+     96.78216
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "1da4ceb3-7928-4d31-ba12-160136fa155e",
+    "net": "DDR_A11",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     155.159429,
+     97.409643
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "1db88430-cc12-4d3d-a0e7-17f5a4c7d87c",
+    "net": "DDR_A10",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     149.1669165,
+     98.270565
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "1dc808dd-0112-4540-a9ee-c23bec6a1e01",
+    "net": "DDR_DQ14",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.129429,
+     109.14591
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "1e030ef3-206f-4061-8953-20737a084965",
+    "net": "DDR_A7",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     157.713965,
+     97.347579
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "1e4a0594-070f-43fd-b018-896494b813b7",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     154.900545,
+     94.91091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "1e6fcbed-cf5b-48fb-a69c-dcb977fe21fe",
+    "net": "DDR_A9",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     153.373246,
+     95.640285
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "1e84f4af-6457-42ff-92af-cb3b783384ac",
+    "net": "DDR_A10",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     149.95952499999999,
+     96.766006
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "1f4792f2-d209-427c-a8ce-226a24a9d89d",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     155.543045,
+     94.91091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "1f589920-0af6-4b6f-8ece-f975cbd006fa",
+    "net": "DDR_A12",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     146.09172999999998,
+     100.09416
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "1fb05186-5176-4e0f-b8c3-dad9a91db7c7",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     152.925545,
+     94.91091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "2036e147-6131-4b46-9255-4e3f6e01adaf",
+    "net": "DDR_A4",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     148.92770050000001,
+     100.651948
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "20b56884-6b66-4560-afac-07510fc18b39",
+    "net": "DDR_A11",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     155.610054,
+     98.130251
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "20b8a933-8ca2-4b70-b964-4e093441d3e8",
+    "net": "DDR_A8",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     152.484362,
+     97.298343
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "213140a4-ddfd-4a7f-9d51-63284bb01f75",
+    "net": "DDR_A10",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     156.089429,
+     97.515218
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "214f95ab-6e76-44c2-8f61-7e8442899fc1",
+    "net": "DDR_A7",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     153.639428,
+     95.24091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "2187e27d-e35d-4f50-85e6-92591b6a2867",
+    "net": "DDR_A6",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.27423149999998,
+     102.2462315
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "21913f15-2b86-47e4-a028-f748fbb876b8",
+    "net": "DDR_DQ14",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     148.456929,
+     109.14340999999999
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "2223dae4-b9f9-473e-b3f5-17b276f3301c",
+    "net": "DDR_A8",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     152.385612,
+     97.197093
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "22264ca4-0d9e-43b2-88b9-06df6dcc9dbe",
+    "net": "DDR_A8",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.55656299999998,
+     97.7884195
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "2367c346-ed2b-476d-80b0-ba1d5fc61200",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.67929500000002,
+     94.98591
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "24d817d7-24c0-4faf-a6ce-8fdd5bf6efc5",
+    "net": "DDR_A10",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     155.803498,
+     96.407321
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "2544bee8-be06-48b0-8381-05fc0d938324",
+    "net": "DDR_A13",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     156.45960849999997,
+     97.94158949999999
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "25469ddf-6dee-47f4-bf89-54e607895759",
+    "net": "DDR_A12",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     155.4965595,
+     96.6087795
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "257643a7-7a32-46c1-8808-1570d2dbe2fa",
+    "net": "DDR_DQ9",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     145.87042200000002,
+     110.92991699999999
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "257cc640-cd9e-4fdb-a831-cf66abc0e4d4",
+    "net": "DDR_DQ11",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.286448,
+     112.36091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "2580a160-b5f6-4d5b-b89f-08ee4af2e8aa",
+    "net": "DDR_A10",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     155.8565315,
+     96.407321
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "25859cb0-874f-4204-ab03-a5149a335951",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     153.24679500000002,
+     94.88591
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "25d1004a-2b18-44f3-85b2-5a168150ed51",
+    "net": "DDR_A7",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.539428,
+     95.24091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "26b181d2-dbb3-4733-bee9-49a9be0d0f71",
+    "net": "DDR_A10",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     148.828938,
+     99.354169
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "27425bb2-0c6b-4898-81df-d190465f95d8",
+    "net": "DDR_BA2",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     156.11345749999998,
+     102.01333550000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "275f9316-a3fa-404b-92bb-8a782063b35b",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.605545,
+     94.96091000000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "27bc099d-ddb1-4464-b62f-b95cdd2c5b39",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     148.0032345,
+     95.54427449999999
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "27d050e7-178c-47f1-97d4-4e7a5ee34ada",
+    "net": "DDR_A8",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     152.829987,
+     97.447718
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "28543b96-7b90-4531-87b3-b3c0a3ecedb6",
+    "net": "DDR_A8",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     153.760512,
+     97.60086749999999
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "2912888f-14e7-4b06-9d83-8a063a291551",
+    "net": "DDR_A12",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     155.689429,
+     101.42509749999999
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "2a138926-638b-41c3-949c-fa189af29888",
+    "net": "DDR_A4",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     149.556143,
+     100.093331
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "2a4d1965-680d-4821-98de-909c62fa51e2",
+    "net": "DDR_A4",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     152.27662500000002,
+     97.55091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "2a4f3470-23e8-424c-99e1-cf3a48c7861f",
+    "net": "DDR_A7",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     158.219429,
+     97.78930650000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "2a73213d-e6f9-4309-b71b-3aabe2c6773a",
+    "net": "DDR_A4",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     149.906929,
+     99.0140105
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "2a895e9d-b25a-4f02-bd08-c29e2fe05c80",
+    "net": "DDR_A7",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     152.43942800000002,
+     95.24091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "2a92fc62-59cf-4fb4-b7a3-e57cbce6ab1f",
+    "net": "DDR_A9",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     149.126996,
+     95.640285
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "2b1c8dd4-4325-494a-9c6f-181faed0c6f4",
+    "net": "DDR_A8",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     151.906971,
+     97.14771799999998
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "2b2e7897-dec1-49ae-a0a6-99b7a92d32d9",
+    "net": "DDR_A7",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     152.93942800000002,
+     95.24091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "2b3ecab8-d63e-4fe8-9bd1-0695161f9b19",
+    "net": "DDR_A11",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.191929,
+     97.271443
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "2b73a22a-906e-4fc0-ab20-4f33a4041d3b",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     153.839295,
+     94.98591
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "2bb69498-d04f-420b-ab62-bda222b25b2b",
+    "net": "DDR_A11",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     155.410054,
+     98.525251
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "2bcf1dd2-eace-4f7d-9d00-dab1520f87b6",
+    "net": "DDR_A10",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     149.3385275,
+     98.16966550000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "2be65175-a513-4f78-9d85-68cb89ca9ef2",
+    "net": "DDR_A11",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     155.1640735,
+     101.58697599999999
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "2c3ef66b-babc-4dab-a6b3-91679a68eaf6",
+    "net": "+3V3_VCC_IO",
+    "category": "width",
+    "mm": 0.09,
+    "xy_mm": [
+     144.83595,
+     100.2584
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "2d1d0afd-2672-4dbd-92d9-9541b41cee48",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     155.148045,
+     94.91091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "2d5fa4b2-d4ef-47d3-ba14-ddb0f9a7dcda",
+    "net": "DDR_A4",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     149.4863165,
+     100.1631605
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "2e1138f1-fca8-40e1-a6a0-acd27d57a501",
+    "net": "DDR_A11",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     155.159429,
+     98.845876
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "2e80eb55-f9fc-4868-9728-082b74487493",
+    "net": "DDR_A7",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     149.339428,
+     95.24091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "2eb5a10d-48b2-47b5-9b8c-7ae500da04c9",
+    "net": "DDR_A12",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.31801000000002,
+     97.02091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "2ebb7134-d9d0-4875-9edd-579c619f05b4",
+    "net": "DDR_A8",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.600757,
+     97.832613
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "2eedc4e6-81d4-4da3-93d5-13bbc94e2a81",
+    "net": "DDR_A13",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.949429,
+     96.10091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "2f485ec7-b7df-4e46-ae2f-ccafb44f41e0",
+    "net": "DDR_DQ8",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     151.2937125,
+     107.168397
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "2f6a710b-4aa2-42a4-a019-98c17a76daec",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     149.09929499999998,
+     94.98591
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "2f9a32b0-6c4b-497a-9c43-84976f345459",
+    "net": "DDR_A8",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     152.978112,
+     97.698343
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "2fed0b45-db75-4184-bd1d-1012d929026f",
+    "net": "DDR_A12",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     147.050503,
+     99.541984
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "306f03d2-777b-4418-9112-69703b1f91a4",
+    "net": "DDR_A7",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     151.23942799999998,
+     95.24091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "30966a1b-9420-4523-82dd-83690f0fe82c",
+    "net": "DDR_A11",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     154.029429,
+     96.66591
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "30a321df-8294-4d28-95c9-174fccda0f2c",
+    "net": "DDR_DQ9",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     146.2423645,
+     112.659982
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "30c543e7-9783-420c-b122-a54095a872fe",
+    "net": "DDR_A10",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     155.4676215,
+     96.124477
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "30e62eb1-f611-4e00-8c3d-28ce3223b6a4",
+    "net": "DDR_A6",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.344058,
+     102.2462315
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "3117cb0f-4cec-42ad-85c7-26fcd940cce3",
+    "net": "DDR_A14",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     149.803179,
+     98.5429365
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "31273c8d-4db1-4253-8034-5c3ca783e763",
+    "net": "DDR_A2",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     145.825554,
+     100.35503499999999
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "312c8e15-152b-4e1d-917e-8eebbef8af42",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     148.828045,
+     94.91091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "313a83c2-fa45-4487-be9a-2abaaf2a6075",
+    "net": "DDR_DQ10",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.79834449999998,
+     107.2696515
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "31885ada-94bd-4967-a6cc-e2d87eded138",
+    "net": "DDR_A4",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     152.14444600000002,
+     97.501535
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "32310880-2a34-45ef-b160-142e1efd7125",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     154.358045,
+     94.91091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "32e4a30e-2986-4994-85fa-a5e69db0131e",
+    "net": "DDR_A10",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     155.565179,
+     99.4632325
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "34cf7b8e-94d7-4572-93b3-256092c20c81",
+    "net": "DDR_A10",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     149.822025,
+     96.803506
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "34fc264e-8a7a-4bdc-8f56-144905fd63a4",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     147.444618,
+     96.1028915
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "350abf88-c9f6-4045-b9c2-836a82fd1995",
+    "net": "DDR_A7",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     152.539428,
+     95.24091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "351ea84e-8dee-42d4-b50d-32861e169cfe",
+    "net": "DDR_A10",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     155.697431,
+     96.407321
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "351f53a9-046a-4d9d-9552-e65a02a849fe",
+    "net": "DDR_CK_N",
+    "category": "width",
+    "mm": 0.093,
+    "xy_mm": [
+     153.836134,
+     103.97043199999999
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "35d0ca92-b9d3-4998-8b7c-5b9e224bc1f8",
+    "net": "DDR_A11",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     154.735053,
+     101.770285
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "360219f7-02ba-439d-a4eb-4cac160b4f65",
+    "net": "DDR_A4",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     151.269878,
+     97.704683
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "367f08e1-e786-4718-bcba-f442fb2c3200",
+    "net": "DDR_A14",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     153.710136,
+     99.7487565
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "37382c56-a14e-47ac-a93f-87e1a040c58e",
+    "net": "DDR_A8",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     153.027487,
+     97.447718
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "3794078b-ac59-4e5f-b682-76c669e56246",
+    "net": "DDR_A7",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     154.73942799999998,
+     95.34091000000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "38489f70-e22b-49ad-b922-73a31e110eab",
+    "net": "DDR_A7",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.039428,
+     95.24091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "386693b1-941a-485a-863d-3aeb68bb3fea",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.87679500000002,
+     94.88591
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "38fb37c3-03c4-4eb3-ae46-c90b5d03ff6f",
+    "net": "DDR_A10",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     154.9335605,
+     102.5857335
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "3974d279-ed3f-46de-9304-b20181dd4870",
+    "net": "DDR_A11",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.1919285,
+     97.3775095
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "3a0a9dd6-d664-40c0-a6a4-11a013aad459",
+    "net": "DDR_A11",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     155.149429,
+     101.7216205
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "3aabad9c-1f16-4673-aecf-c20255d1c254",
+    "net": "DDR_A11",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     155.3413895,
+     101.48091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "3b216a45-9177-4a35-9db4-65ed954199fa",
+    "net": "DDR_A11",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     155.2336765,
+     96.627341
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "3c9168fe-2c70-4cc6-b85e-37496d7dad27",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.086795,
+     94.88591
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "3cafe05c-b3db-444e-a06d-3778393f96c3",
+    "net": "DDR_A2",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     146.3668835,
+     100.29216
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "3cb45a88-d7a4-42c0-a060-d796d7e96fc7",
+    "net": "DDR_A7",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     158.1081185,
+     97.5295995
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "3dee00bc-a851-4143-b29e-a7dae1a09f68",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     153.049295,
+     94.98591
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "3dfdd4e8-d0a2-4c9b-8299-edcdea28168c",
+    "net": "DDR_A10",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     149.439429,
+     97.87983750000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "3e3a4344-bf9e-4b9f-b4b8-a86d56c19b8a",
+    "net": "DDR_A11",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     151.087148,
+     96.97965999999998
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "3f0e9675-1ed2-4046-aeee-d07068c5934a",
+    "net": "DDR_A7",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     148.552222,
+     95.2781145
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "3f4bdca0-aa38-450a-bfb2-f0139a73ffe8",
+    "net": "DDR_A4",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     148.92770050000001,
+     100.6519495
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "3f4d21ec-d269-4a34-aa35-3ee3f7c5bcf3",
+    "net": "DDR_DQ15",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     145.329429,
+     111.38590999999998
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "3f9adafc-3b97-4025-9973-3a6104a66dfe",
+    "net": "DDR_A7",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     155.039428,
+     95.34091000000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "3fb53b24-46e7-4886-88c7-46df6c973dc4",
+    "net": "DDR_A11",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     154.6372725,
+     96.808753
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "401344b1-f173-4e54-821a-c673453f4ee5",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     152.135545,
+     94.91091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "40ace22e-9b6e-4c34-bfa6-74cf3572dde2",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     151.148045,
+     94.96091000000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "411c0bff-1807-4d7d-b2ea-579dc1020cbe",
+    "net": "DDR_A4",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.331929,
+     99.12896900000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "412c549a-bef2-45f5-8e51-0dabf84290ba",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     155.098045,
+     94.96091000000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "4153ab95-eb61-43a8-9377-4cea33a9b26d",
+    "net": "DDR_DQ14",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     148.60442899999998,
+     109.14340999999999
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "415e245a-0962-477a-ac1e-c6035b776ea0",
+    "net": "DDR_A7",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.839428,
+     95.24091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "418cc3e5-6221-4924-b2dd-87d25126d624",
+    "net": "DDR_A10",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     154.783737,
+     102.43591
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "41d2eacd-781d-46c0-bfce-536a5f2e00d6",
+    "net": "DDR_A8",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     149.29442899999998,
+     100.00591
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "420428d2-4cd6-44a6-8a2f-424f3723a6f0",
+    "net": "DDR_A10",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     148.9194295,
+     98.518053
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "420c93b6-3626-49b4-b14c-e34f35edc890",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     151.271795,
+     94.88591
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "4276722d-1799-40d6-b159-82ca7d949f38",
+    "net": "DDR_A11",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     154.7749425,
+     96.8765965
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "42a4e392-828c-4409-b96a-41ee20aee65c",
+    "net": "DDR_DQ14",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.119083,
+     108.640564
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "42ce690b-daa0-4157-9f27-22c53be4efe0",
+    "net": "DDR_A13",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.849429,
+     96.30091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "42e34a26-3b78-4909-bc86-94f778dd4040",
+    "net": "DDR_DQ14",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     148.965553,
+     108.89340200000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "4314e130-799c-4d8d-b667-92c28ebe02a0",
+    "net": "DDR_A14",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     146.455151,
+     101.067734
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "4330e378-532b-4198-93a5-a338f341d828",
+    "net": "DDR_A7",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     156.741697,
+     96.163178
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "43795bd5-f3d1-4ee8-98ad-a881cdabb3e6",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     154.703045,
+     94.96091000000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "43a299d4-07d6-4d32-adad-c2297efbe820",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     155.61679500000002,
+     94.88591
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "44790ef1-eb1d-4abf-b3f3-a0393d7efb5d",
+    "net": "DDR_A4",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.326772,
+     98.647786
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "44e9effa-cbf5-43a1-899f-e3840dd963ad",
+    "net": "DDR_BA2",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     147.34450900000002,
+     99.11791
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "44f5c3a6-c0bf-4915-8f34-9ba53dcdd32d",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     155.716929,
+     94.88965999999999
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "45176ac3-1c34-4585-b392-c4e584facb20",
+    "net": "DDR_A13",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     147.508605,
+     98.69958600000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "4523ce0d-7e6d-4890-a614-2e7c87c7aabb",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     153.641795,
+     94.88591
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "45367d38-b6f3-42f5-b923-f90c8a7af59e",
+    "net": "DDR_A7",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     152.639428,
+     95.34091000000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "456378ab-24b8-453d-b638-3e0dfaf90673",
+    "net": "DDR_A11",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     155.409429,
+     98.179626
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "456ebca3-58f8-40cf-ba48-e17b8a683d69",
+    "net": "DDR_DQ10",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     148.29800849999998,
+     108.87091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "45a1e754-920b-4be2-8b6f-c060af6cae15",
+    "net": "DDR_A14",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     151.1630515,
+     97.18306399999999
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "461b9d19-cc52-4f0c-a589-eb87b4963dcb",
+    "net": "DDR_A8",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     149.709429,
+     99.253452
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "4637c593-5309-4a82-97ec-90bc2e85971f",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     148.003235,
+     95.474448
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "4659f037-3c08-455c-a072-ba4c777604aa",
+    "net": "DDR_A4",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     152.459429,
+     97.87430649999999
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "46b285da-2187-4a09-8ec4-5855bb9ce8f8",
+    "net": "DDR_A4",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     149.4907345,
+     100.7960215
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "4740932f-b93c-4245-9d78-3506e56af2a8",
+    "net": "DDR_A12",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     147.604429,
+     99.44716
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "4744d394-4b2b-4915-ae66-6969664974ac",
+    "net": "DDR_A11",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     153.97942899999998,
+     96.71591000000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "47600fd1-b9d4-43d7-aed6-0e154465f9f7",
+    "net": "DDR_A7",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     153.539428,
+     95.34091000000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "476e6092-53dd-4456-a919-8553345e6897",
+    "net": "DDR_A11",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     155.109049,
+     96.89162149999999
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "480c4a9a-e8b8-481d-8453-154f03843c85",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     151.988045,
+     94.91091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "48d34b6b-21b4-4f71-bb0a-983f2b3b64ed",
+    "net": "DDR_A14",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     146.20835499999998,
+     101.299836
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "48d9d8e0-509e-416d-9454-483a8edaf33e",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     154.629295,
+     94.98591
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "494e02cd-4228-40a5-b863-ef56fa04127e",
+    "net": "DDR_DQ10",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.376304,
+     109.41903500000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "49692f76-f984-4208-85c0-c8e1631c86ff",
+    "net": "DDR_DQ15",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.4411005,
+     112.70091000000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "49e79eea-282d-4ed8-8291-25ad9f011fca",
+    "net": "DDR_DQ10",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.363179,
+     109.50466
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "4aeb10f3-0505-4dec-bda8-d7a6d7082cd9",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.160545,
+     94.91091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "4ba35f4e-c23e-4c09-9f0d-bb649a94c859",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     147.7239255,
+     95.82358349999998
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "4bc91e1b-6c13-46ad-abb5-beaa6a0b6ac4",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     153.370545,
+     94.96091000000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "4bd3a4b9-eccf-4b43-b864-21d2cf819f2e",
+    "net": "DDR_A8",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     153.076862,
+     97.197093
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "4be80f14-a70f-4ce0-aa54-88712c310fbe",
+    "net": "DDR_A8",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.503531,
+     97.770743
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "4c18c334-b6f1-4422-990b-2f6f947eb858",
+    "net": "DDR_A11",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     154.103179,
+     96.64091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "4d2b6ed6-4452-4256-8e09-1e5a9c5f51db",
+    "net": "DDR_A8",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     153.471862,
+     97.197093
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "4d4f8fc0-6c2f-43d5-bb6e-04c95ced5786",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     155.024295,
+     94.98591
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "4d617a26-f0fb-47aa-9921-d5e0fbcc94d4",
+    "net": "DDR_A7",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     153.339428,
+     95.24091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "4de0ff22-9563-4578-a61c-eb97052d7db4",
+    "net": "DDR_DQ10",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.993804,
+     107.664742
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "4def5d20-7d26-46b2-b6ba-b63e9d635342",
+    "net": "DDR_CK_N",
+    "category": "width",
+    "mm": 0.093,
+    "xy_mm": [
+     153.5115195,
+     103.714409
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "4e1443f4-cd89-4e52-ba66-acab56002c08",
+    "net": "DDR_A9",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     148.803565,
+     95.6174675
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "501fce3f-3263-4fca-851f-820ed667314d",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.48179499999998,
+     94.88591
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "514855af-b84e-4cd1-9181-42117d261785",
+    "net": "DDR_A13",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     156.54499900000002,
+     98.026962
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "5187979f-1c80-4e13-8226-463c6e7eb383",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     152.728045,
+     94.96091000000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "51ccf273-1a18-47de-ac08-3ef89d06b5ad",
+    "net": "DDR_A7",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.43942800000002,
+     95.24091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "51fe9108-3300-4f0e-817d-0213e67133e0",
+    "net": "DDR_WE_N",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     148.824429,
+     98.17591
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "5241bf50-9ad3-4fc0-b753-a4ebfab57868",
+    "net": "DDR_A10",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     151.008486,
+     96.499708
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "53d46bab-3292-486d-b52d-207c375721ad",
+    "net": "DDR_A7",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     154.23942799999998,
+     95.34091000000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "5478a7a4-54aa-4185-8118-a5e069e23be9",
+    "net": "DDR_A7",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     157.92609800000002,
+     97.41829
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "54ef4766-a87d-4014-abe9-402ac3f22a84",
+    "net": "DDR_A13",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     148.239429,
+     97.17090999999999
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "5526639b-a3e1-4cc8-aa3e-21650bf9acb6",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     151.790545,
+     94.96091000000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "5541f624-e832-4902-8da5-474d269c98d3",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     152.654295,
+     94.98591
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "5589764b-477c-4ba4-9c53-e8e7b0b4bf69",
+    "net": "EPHY_TXP",
+    "category": "width",
+    "mm": 0.09,
+    "xy_mm": [
+     137.52943,
+     99.22091000000002
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "55a7a708-2ea9-45d0-9ac5-be435499bba8",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     154.160545,
+     94.96091000000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "562d52f2-e944-46d7-b6ca-1c8bdb090d1d",
+    "net": "DDR_A11",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     155.071925,
+     97.243406
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "56adde33-3884-4cbe-9e44-86660843399d",
+    "net": "DDR_A11",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     155.208804,
+     97.932751
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "57025fc7-4fd3-4188-a22c-cabf953da20c",
+    "net": "DDR_A8",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.3992325,
+     97.87504150000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "58d4da24-fbcd-436d-954a-807a834eee0c",
+    "net": "DDR_A7",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     155.43942800000002,
+     95.34091000000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "5ab1cbba-6f20-4119-8709-ca871a51c78b",
+    "net": "DDR_A4",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.227011,
+     100.4150665
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "5ad063c5-14a8-44f2-87ce-ba33f00013e4",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     148.975545,
+     94.91091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "5b2e7e34-1cd1-4c41-9880-6ad097b51c0a",
+    "net": "DDR_DQ9",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     145.88552850000002,
+     112.53586849999999
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "5b81dfae-3dd7-423b-bf7c-e215f3e5313e",
+    "net": "DDR_A13",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.899429,
+     96.20091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "5c1c8e86-7f1b-4f50-a62e-28e96678424b",
+    "net": "DDR_A7",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     149.539428,
+     95.34091000000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "5c5385d8-4918-4740-b598-29659dabb44f",
+    "net": "DDR_DQ8",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     151.2406795,
+     107.22143
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "5c6e124f-597a-473b-a8df-e98c145713d8",
+    "net": "DDR_A7",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     151.039428,
+     95.34091000000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "5d2ebbc0-9e44-4e29-a2f6-8cb72e58d052",
+    "net": "DDR_A4",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     151.31184900000002,
+     97.5928825
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "5d325567-02bf-4827-9480-5fa7745059f6",
+    "net": "DDR_A12",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     154.59405950000001,
+     96.21591
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "5e128540-423a-449a-a83a-32444e9a6479",
+    "net": "DDR_A12",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     153.920679,
+     96.37966
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "5e2a493b-fe25-4a97-8f49-2cc8b3ff2b6e",
+    "net": "DDR_A8",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     153.224987,
+     97.447718
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "5f3076bd-4b19-455b-98d3-0f85b71603a2",
+    "net": "DDR_DQ11",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     146.805181,
+     112.60919599999998
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "5f51c9a2-99b8-4dfb-8beb-ee6737ce4a4e",
+    "net": "DDR_A11",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     155.094024,
+     96.6273415
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "5f662742-3c2d-42c4-91fa-cffbf51bbcda",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.753045,
+     94.96091000000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "5fc496c5-ee9b-407f-ba2d-021993eac105",
+    "net": "DDR_A4",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     151.2698775,
+     97.63485550000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "602b81f5-0522-43a7-8f2a-3737d937f404",
+    "net": "DDR_BA0",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     146.130198,
+     98.90098700000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "60471a9e-a7e7-4a20-8cf0-1920086f66d0",
+    "net": "DDR_DQ10",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.477554,
+     109.221535
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "606aa777-e139-411b-bacd-cf518f6f54dd",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     153.123045,
+     94.96091000000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "606fdafa-c418-4bd3-a4a4-0dc094566e24",
+    "net": "DDR_A10",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     156.201929,
+     97.752718
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "6075ac31-7164-46f1-956e-9e5042162dd2",
+    "net": "DDR_A8",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     152.87936200000001,
+     97.698343
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "612424ff-1433-4af3-b035-d53cb6dff368",
+    "net": "DDR_A11",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     155.1638505,
+     96.6273415
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "61f970f5-7692-44fd-b73a-fc2ac0619c08",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.210545,
+     94.96091000000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "62b6e8ae-ff49-499f-b2c5-c156b042a085",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     148.431795,
+     94.88591
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "62f72b47-28e4-424e-8caa-393c15abef73",
+    "net": "DDR_A4",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.227011,
+     100.484893
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "6327b0ca-449a-439c-86f8-5235f8e99059",
+    "net": "DDR_DQ14",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     148.654429,
+     109.09341
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "63305c12-e8ca-4d92-8497-b68b077fcafe",
+    "net": "DDR_A11",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     155.610054,
+     97.735251
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "633e2055-0959-408f-a26a-a33b99163cf8",
+    "net": "+3V3_VCC_IO",
+    "category": "width",
+    "mm": 0.09,
+    "xy_mm": [
+     143.7175,
+     100.7459
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "6378ce70-55b7-44c1-8aa8-0b6267474cdc",
+    "net": "DDR_DQ10",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     151.043179,
+     107.530013
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "639bf008-68b7-44f8-bcec-0ae943fd98cc",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     149.370545,
+     94.91091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "6662634a-1c3c-458d-bcbe-e995ccc59f3c",
+    "net": "DDR_A12",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     149.40817900000002,
+     98.3793225
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "668ecc41-b1f0-4b05-98c1-4676a381cf23",
+    "net": "DDR_A8",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     153.902817,
+     97.4585625
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "66cd14dc-7c61-48e6-a8b5-b29b356e362f",
+    "net": "DDR_A13",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.54942899999998,
+     96.10091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "66ce7fab-c47e-4c44-aa7c-8e2c481be306",
+    "net": "DDR_A11",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     154.685678,
+     101.82090999999998
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "66e6a6af-dabe-42aa-912b-d359f34003ac",
+    "net": "DDR_CKE",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     151.279429,
+     104.079154
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "684c7327-249b-4c21-a84b-d6019458aa4c",
+    "net": "DDR_A8",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     154.045123,
+     97.246431
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "68599f69-1bde-4266-8b4e-f9f094b36e94",
+    "net": "DDR_A10",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     148.919429,
+     98.4473425
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "6992676e-7d62-4132-b85a-d6ea60e0951b",
+    "net": "DDR_A11",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.105307,
+     97.46413000000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "69ca75fa-9197-4875-8a9a-0c98bdfd547b",
+    "net": "DDR_A9",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     153.076996,
+     95.640285
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "6a38dde2-6e50-469f-9a89-ab2b13a89f50",
+    "net": "DDR_A9",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     151.398246,
+     95.640285
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "6a66bff1-0f44-4481-89d1-c365933aecc9",
+    "net": "DDR_A13",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     156.4729715,
+     97.97759500000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "6af30a65-1ae5-40f3-bb1b-629be59e4c0a",
+    "net": "DDR_A11",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     152.6401635,
+     96.74091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "6b597064-be82-4e78-93aa-9686cd536775",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     151.395545,
+     94.96091000000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "6b6c3e78-f004-47eb-a16a-5d3b9a64f15b",
+    "net": "DDR_A10",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.4633565,
+     96.653506
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "6bcb0801-817c-4591-92f3-14d54e489df6",
+    "net": "DDR_A14",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     147.35341499999998,
+     100.74615999999999
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "6bdbf515-ea72-4b9d-b584-b0e6fdaaaffb",
+    "net": "DDR_A7",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     154.339428,
+     95.34091000000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "6be80ace-b63f-4a6f-9147-3d6cc0f4d4c9",
+    "net": "DDR_A4",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     151.342356,
+     97.8469885
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "6c10f9c5-e3e2-4755-83f9-4c01cd209cf8",
+    "net": "DDR_A4",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     149.9963175,
+     100.1843725
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "6c25ae8e-beaa-4ad3-bd81-eb111f1980f5",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     153.56804499999998,
+     94.91091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "6c5d1e8a-5af3-4f47-b8c2-3b82075f9838",
+    "net": "DDR_A4",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     149.276835,
+     100.372639
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "6d17faf2-cfdf-4dae-a381-e1129f6cc134",
+    "net": "DDR_A4",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     149.7656245,
+     99.814026
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "6d805128-bf6d-4b62-89dd-51800bc59da3",
+    "net": "DDR_A11",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     149.99924049999998,
+     97.4641295
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "6e90f638-1d2d-4867-bbc2-56f3a0fc002b",
+    "net": "DDR_A13",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     151.124429,
+     96.05091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "6ea1a7ac-6876-4183-bfa5-8f5847659da3",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     147.9334075,
+     95.5442745
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "6ef7d15e-892d-4089-a465-e623b96482cd",
+    "net": "DDR_A10",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     149.129429,
+     97.25091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "6f132651-26da-441f-9ca0-cdbcc355c8f7",
+    "net": "DDR_A11",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     155.610054,
+     98.03150099999999
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "6f3ae392-b7cd-4364-9801-c897f5414f99",
+    "net": "DDR_A7",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     155.539428,
+     95.34091000000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "6fde8301-1a5f-4862-b485-53dedf9f3c93",
+    "net": "DDR_BA1",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     152.799979,
+     100.85841000000002
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "7093c7f6-0df0-4fa9-a717-9f6c93f3a1c5",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     154.110545,
+     94.91091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "70d20c0b-0325-4ced-bbab-354d9b38c546",
+    "net": "DDR_A9",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     151.10199599999999,
+     95.640285
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "70d482ad-d3b8-41e1-ba21-443cea150888",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     151.864295,
+     94.98591
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "70f306bd-cd78-41a0-89c0-a705820d86a8",
+    "net": "DDR_A7",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     149.139428,
+     95.34091000000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "717dfae2-c173-4737-b29d-71535faf1a24",
+    "net": "DDR_A9",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.608246,
+     95.640285
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "71d1ed30-eb1a-411f-8319-4f3726e76839",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     147.723926,
+     95.75375700000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "7220d1ff-c1ce-4ba9-8e1e-41c764065211",
+    "net": "DDR_A4",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     148.507853,
+     100.930372
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "723ee874-2c21-4ef6-a5fe-77c6bdac5a68",
+    "net": "DDR_DQ14",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.233365,
+     108.3659375
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "723f5444-29b5-478b-82d4-6397ecd099ef",
+    "net": "DDR_A8",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     153.7605125,
+     97.6706945
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "72771b95-8e3c-4e88-824e-1a1f61276eb5",
+    "net": "DDR_A7",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     153.23942799999998,
+     95.24091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "730d623c-faba-4dc2-83f8-9f59871452c3",
+    "net": "DDR_A9",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     148.7770085,
+     95.6440255
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "732e8cb1-5c70-4925-899d-f8228a4c97bb",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     149.49429500000002,
+     94.98591
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "736e4e5b-46ea-449f-b602-2d39bbe00279",
+    "net": "DDR_A4",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     149.207008,
+     100.3726405
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "73ca83d3-f209-47de-9d8e-8eada023a440",
+    "net": "DDR_A12",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     155.474075,
+     101.91555600000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "751fca58-f537-46bc-8813-9f112f5d5aff",
+    "net": "DDR_A9",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     149.423246,
+     95.640285
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "7537bb12-6aef-466f-bb8d-73b92f85cd61",
+    "net": "DDR_A10",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     154.7351215,
+     96.01841000000002
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "7570d3f8-89ac-48ae-b5c6-62562553e390",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     153.444295,
+     94.98591
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "75aaa209-b19e-4dd5-b847-0b7f0200b10a",
+    "net": "DDR_A7",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     153.93942800000002,
+     95.34091000000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "762edaa5-c7f8-4583-b4ce-1a4e84ef0fbe",
+    "net": "DDR_A13",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     156.574429,
+     98.47591
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "7825d046-de6b-413a-aef1-77ba5acc3cb8",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     151.198045,
+     94.91091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "78533ee7-2949-4494-b960-d587155281c2",
+    "net": "DDR_A11",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     155.480679,
+     101.22216
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "78c4f0bf-259d-45a0-a335-9fa4ccc9d780",
+    "net": "DDR_A7",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     149.23942799999998,
+     95.24091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "78c63e6c-8262-4807-937a-54dde3ee39c7",
+    "net": "DDR_A9",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     147.591546,
+     97.12741650000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "78cc766c-3469-4775-9eb4-db5d9bab4447",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     151.074295,
+     94.98591
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "78fdc041-1bc3-4616-8ec3-9d87c84c7350",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.555545,
+     94.91091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "79fde8f0-58a2-45a2-bb50-3c8943ba08c0",
+    "net": "DDR_A4",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     149.956304,
+     99.375844
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "7a110e44-5d96-496b-9062-b584831aa6fe",
+    "net": "DDR_A8",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.88947050000002,
+     97.61341
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "7ad22884-72f3-4797-a673-84f69094e263",
+    "net": "DDR_A13",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.299429,
+     96.25091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "7b49fa95-9ac4-4ff0-942d-4b9434d20bf0",
+    "net": "DDR_A11",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.5201635,
+     97.21841
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "7b670812-36e8-49ce-a12c-55202a5e438b",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.950545,
+     94.91091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "7c3b3623-92f2-4f61-a65e-b11b017ae583",
+    "net": "DDR_DQ8",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     151.2406795,
+     107.2921405
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "7d0f1843-e7a7-44da-95e2-7d34c8b3cac1",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     153.173045,
+     94.91091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "7d42e486-10f5-4bc8-a019-fdf88c008c1b",
+    "net": "DDR_A10",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     155.4476565,
+     102.2212845
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "7e8848f7-bc74-45ce-9c7d-bb247186f39c",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     155.41929499999998,
+     94.98591
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "7e8925d5-1a01-4c85-9be4-31f56832792e",
+    "net": "DDR_A7",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.639428,
+     95.34091000000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "7f6c2ae0-c459-47e2-886d-f475d40a7905",
+    "net": "DDR_A4",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     151.342356,
+     97.916815
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "7f7fbd2a-3dec-4130-a4a4-6dc511345feb",
+    "net": "DDR_A13",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     154.78012199999998,
+     95.82090999999998
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "7fc1f0ad-1e70-4808-b8d3-21c299397f3f",
+    "net": "DDR_A13",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.649429,
+     96.10091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "7fc5aa53-7c5b-49ca-8afe-4a73746febb3",
+    "net": "DDR_A8",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     151.2448585,
+     97.38056399999999
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "7fdd7481-9612-46ea-9fc7-6a27bf0323d1",
+    "net": "DDR_A7",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     148.375445,
+     95.2427595
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "80ba091a-3aac-4872-8260-89d34b5d2392",
+    "net": "DDR_A7",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.73942799999998,
+     95.34091000000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "812598c4-94dd-4ad2-8f99-7193498b9053",
+    "net": "DDR_A4",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.08193699999998,
+     98.82279399999999
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "82120af6-c6ba-486a-99b4-be1288eb5802",
+    "net": "DDR_A7",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     147.5622735,
+     96.33877849999999
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "82c8aaa1-cad6-4d94-9214-bfe2ea7967cc",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     152.456795,
+     94.88591
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "83304a42-b49c-4a7d-b2aa-26e14cfdea23",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     153.963045,
+     94.91091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "83313409-de2d-4995-9ec4-b59688e04565",
+    "net": "DDR_A8",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     154.1847755,
+     97.45591
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "83794070-9a42-4e23-9e4d-12f3537df9ef",
+    "net": "DDR_DQ9",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     146.799623,
+     112.33544599999999
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "84be724f-9172-492c-a341-6a79c37306f2",
+    "net": "DDR_A13",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     156.60942899999998,
+     98.02716
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "85807fc4-2c3e-4c6c-b690-db882b68ffb0",
+    "net": "DDR_A4",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     149.7656245,
+     99.88385249999999
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "86486f0a-0073-477d-86df-e8034273c19b",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     153.765545,
+     94.96091000000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "8663c96c-e451-433b-8d34-37aa7085d861",
+    "net": "DDR_A7",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     151.43942800000002,
+     95.34091000000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "867229c6-e121-4385-ba53-b0bcc436a1da",
+    "net": "DDR_A12",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     155.367679,
+     99.869194
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "86a0de6d-1dff-4131-b0dd-7ba9a793e2d2",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     155.295545,
+     94.91091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "86ed2daf-83e0-4519-9b24-df4f380e5b7d",
+    "net": "DDR_A7",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     157.7139655,
+     97.20615649999999
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "871ab746-d357-4727-9926-bccdb7be7f03",
+    "net": "DDR_A3",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     146.303179,
+     98.240734
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "8741a908-b649-4c60-aacf-6cc94374c58d",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     154.23429499999997,
+     94.98591
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "87af7085-8e78-41ab-b017-e1d7659fc8f1",
+    "net": "DDR_DQ14",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     151.014429,
+     111.054674
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "87bd1723-98b4-4e17-9f22-bf147fdc0235",
+    "net": "DDR_A11",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     155.409429,
+     97.784626
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "8824c2df-ce5a-4c35-b565-e80a3cdce8df",
+    "net": "DDR_DQ14",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     148.734987,
+     109.06841
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "89ab68a2-e147-4ec5-8731-a63094ea6299",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     149.223045,
+     94.91091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "8a099139-7ded-4310-80c5-f5399d84c62d",
+    "net": "DDR_A11",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     154.9844215,
+     97.016249
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "8a44173a-9d6d-4e5a-98a2-4263820ec591",
+    "net": "DDR_A9",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     152.978246,
+     95.640285
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "8c25eb1f-cb09-491f-a8bc-9e04bfb2b9e5",
+    "net": "DDR_A8",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     154.386929,
+     97.51841
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "8c8c9370-c2f1-4360-b14e-e308441eec45",
+    "net": "DDR_A7",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     154.039428,
+     95.24091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "8c9758b5-2114-40e7-8e81-582d7cb77164",
+    "net": "DDR_A13",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     156.199429,
+     96.38091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "8d3fa05a-8a44-412c-8572-2b02ae81721f",
+    "net": "DDR_A12",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     152.50051050000002,
+     96.54341
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "8d5b8416-ab95-4fbb-8a06-2387d4acb8ec",
+    "net": "DDR_A9",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     154.93732649999995,
+     95.59091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "8eed7268-74ad-4072-a703-82d1bcd97db3",
+    "net": "DDR_A10",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     152.4187025,
+     96.34591
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "8f311075-5c27-43fc-ad79-34953d331b65",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     148.580545,
+     94.91091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "8f41a72d-b8d0-491a-8cad-71cb66a2d310",
+    "net": "DDR_A11",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     155.215598,
+     101.081906
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "8fe18799-5842-4558-b07b-bd9d37740748",
+    "net": "DDR_A10",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     155.46762149999998,
+     96.0714435
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "90cbd1f8-7c3e-4415-bf48-838a9027082a",
+    "net": "DDR_A8",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     152.681862,
+     97.197093
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "9200f3d4-3090-4ce7-ba04-b6e41711a5a7",
+    "net": "DDR_A13",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     147.275105,
+     98.79416
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "923cb6e4-a823-4455-a013-69ceaf736de2",
+    "net": "DDR_A12",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     155.628554,
+     98.64927
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "9261c9da-3bcf-47cc-b274-9ded25639dce",
+    "net": "DDR_A8",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     152.583112,
+     97.298343
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "9284ebad-23dc-4997-8e50-dc8e877a149f",
+    "net": "DDR_A10",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     156.12692900000002,
+     97.35271800000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "928a7b06-b8bc-4888-80ad-1c2072f2d940",
+    "net": "DDR_A11",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     154.96939650000002,
+     96.751969
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "93cb9495-4192-4366-ad02-9f9304bc9d28",
+    "net": "DDR_A14",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.727317,
+     97.41591
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "93d788c2-2d39-4e73-96d8-7c816dbe8dbc",
+    "net": "DDR_A10",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     156.239429,
+     98.05396049999999
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "94acf7f0-6284-4b99-b3e8-a686bbfccb4c",
+    "net": "DDR_A4",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     149.956304,
+     99.079594
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "94c6e867-313a-49fd-b32b-719e48c8d801",
+    "net": "DDR_A7",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     154.43942800000002,
+     95.24091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "94e3bd62-9c1b-4169-a434-815366c8056f",
+    "net": "DDR_A7",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     154.839428,
+     95.24091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "94e75518-749c-4cca-a6c5-b0d7220cb5e5",
+    "net": "DDR_A12",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     155.52855399999999,
+     100.98911799999999
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "9591616c-226f-4174-a4dd-93ad74f48e97",
+    "net": "DDR_A9",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     153.9413705,
+     95.59091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "96a26c6f-62e0-4a26-8693-4aac2f163e77",
+    "net": "DDR_A4",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     148.997527,
+     100.651947
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "972cdc44-d596-4499-800f-d5a526555fd4",
+    "net": "DDR_A10",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     155.726054,
+     100.095387
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "97761347-408b-4987-8475-b2d4af4e7225",
+    "net": "DDR_A7",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     153.73942799999998,
+     95.24091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "97843950-28cb-48b7-ba39-08abdd3fed7b",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     153.913045,
+     94.96091000000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "989588ed-9473-436b-bc2e-a10bb199ef51",
+    "net": "DDR_A7",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     157.7846755,
+     97.4182905
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "989f8d29-a43e-4a1c-90e6-ac328c08b57b",
+    "net": "DDR_A10",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     155.467621,
+     96.17751100000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "9915a52e-c623-485e-94e3-cd9207bc1201",
+    "net": "DDR_DQ10",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.561929,
+     109.54091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "99e94b1f-7702-402d-8063-c794719623ad",
+    "net": "DDR_A14",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.094429,
+     98.048798
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "9a356bdf-8558-4423-b1c5-84389c41432b",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     151.34554500000002,
+     94.91091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "9a91a06b-cb67-4709-9e76-277794b3a579",
+    "net": "DDR_A11",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     149.605679,
+     98.4611295
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "9acd0812-92d1-4ee2-9d79-07ba3921bee3",
+    "net": "DDR_A12",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     148.53939300000002,
+     99.70216000000002
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "9bd83674-94d8-4353-a3cd-9b12fe241380",
+    "net": "DDR_A4",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     148.219083,
+     101.07091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "9c1d4ea2-3213-434f-a818-49452657ba59",
+    "net": "DDR_A11",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     153.4360325,
+     100.0143065
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "9d5c9e21-f5e2-4979-bd9f-699ae8750dab",
+    "net": "DDR_A8",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     153.274362,
+     97.698343
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "9d78132c-4fa5-43a4-b8a1-7e10d020139a",
+    "net": "DDR_A7",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     149.839428,
+     95.34091000000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "9d9dae12-6e08-45a6-9ab5-e3828d800ab3",
+    "net": "DDR_A2",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     147.0623835,
+     100.075115
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "9de40bb4-3cf0-4cd1-9fed-fa05af68c8fd",
+    "net": "DDR_A9",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     153.669496,
+     95.741535
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "9ec0c6e3-e322-430e-807c-936372bdf02b",
+    "net": "DDR_A7",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     148.481511,
+     95.278115
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "9ef968f0-a347-4a6c-87bd-823619827884",
+    "net": "DDR_A11",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     155.208804,
+     98.229001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "9f33ead1-abb6-4aa7-93ee-6e77a95f00d1",
+    "net": "DDR_A11",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     155.2336765,
+     96.6971675
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "9f78b219-deea-475d-b900-19ca3ed9fd66",
+    "net": "DDR_A8",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     153.768737,
+     97.147718
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "9ff44a53-36bc-4f2d-b3fc-8e5d9fec0a73",
+    "net": "DDR_A3",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     156.079,
+     94.688
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "9ffcda03-1523-4fe0-9bcf-cab4cc92c176",
+    "net": "DDR_A13",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     147.603179,
+     98.466086
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "a003e28d-cf83-4542-bfa1-cf0e1925961b",
+    "net": "DDR_A12",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     149.116929,
+     99.00802949999999
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "a00fe9c3-d4e7-4048-ae25-6c15395a9f0c",
+    "net": "DDR_A11",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     155.491929,
+     101.30716000000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "a0522238-6307-4b33-8dbe-2539a3d03972",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     151.740545,
+     94.91091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "a09adffd-cee2-46f4-8683-5d4e2adf094f",
+    "net": "DDR_A4",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     149.4863165,
+     100.0933335
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "a15913a3-ed6c-4b13-87c1-ff1c765e4bb8",
+    "net": "DDR_A7",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     157.7139655,
+     97.2768675
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "a2aa1c48-abf6-4cbf-844e-8e544e520cce",
+    "net": "DDR_A8",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     152.780612,
+     97.197093
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "a331503c-e0cf-4101-84f3-96c236f10a28",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     149.765545,
+     94.91091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "a3cc5f27-12d7-4a1e-8a7b-bce74e12bf25",
+    "net": "DDR_A10",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     148.919429,
+     98.55340899999999
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "a3dedcfe-39e6-4243-950d-225e5c93d033",
+    "net": "DDR_A10",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     148.9194295,
+     98.4826975
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "a40a65fb-49ac-4558-9ddb-830b5338290b",
+    "net": "DDR_A11",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     154.93255299999998,
+     101.871535
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "a4c12acf-2331-4742-9493-9a7daeff9ca2",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     149.56804499999998,
+     94.96091000000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "a4cc1bba-96ae-425f-9304-1b4832445c23",
+    "net": "DDR_A6",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.344058,
+     102.176406
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "a53ee00b-1705-4a96-bbd9-83b469030c70",
+    "net": "DDR_A13",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.74942900000002,
+     96.30091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "a593c323-d365-4f54-954f-9d6f9a32f972",
+    "net": "DDR_A8",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     154.0424705,
+     97.59821500000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "a597a48b-8beb-4955-8c49-649aa5d0e7d7",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.013045,
+     94.91091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "a6f04e30-926c-4a08-87c3-81c2553d56b7",
+    "net": "DDR_DQ14",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.63606800000002,
+     110.407174
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "a70f576e-ce8e-499e-a3ab-975857476c80",
+    "net": "DDR_A14",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     148.34925299999998,
+     100.193234
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "a82987bb-335c-4487-87d2-829a8f42e951",
+    "net": "DDR_A7",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     153.139428,
+     95.34091000000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "a851f11b-0e82-480d-9f5a-5704f00f68f0",
+    "net": "DDR_A9",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     151.003246,
+     95.640285
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "a896e496-dfa8-4207-8c76-67b0e34216fa",
+    "net": "DDR_A7",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     148.93942800000002,
+     95.24091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "a8b3b225-1eb7-44ea-b81c-f43bec2c6722",
+    "net": "DDR_A10",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     149.2022715,
+     98.2705655
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "a936c764-351e-4a00-8251-de5772016048",
+    "net": "DDR_A14",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     148.253179,
+     100.42216
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "a93a4eaf-e02e-4a65-a344-50fe2d68e2fd",
+    "net": "DDR_DQ9",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     145.761415,
+     111.72533949999999
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "a93f7a49-3956-4fdd-a6c1-bf65ada79078",
+    "net": "DDR_A8",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.3992335,
+     97.981108
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "a981583d-dd88-47fe-b8fd-636177d483ab",
+    "net": "DDR_A7",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     153.839428,
+     95.34091000000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "a9e17d3d-f38a-45a2-ba8a-77086cc664cc",
+    "net": "DDR_DQ11",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     155.913097,
+     109.843328
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "a9f9ac8c-f75d-43f3-8109-3a114acec5b0",
+    "net": "DDR_A7",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     149.43942800000002,
+     95.34091000000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "aa0574ea-183f-46ba-9fac-9fb97310be52",
+    "net": "DDR_A11",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     153.538179,
+     100.1230565
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "aa3ea75b-337b-43d4-b171-fc179879d6c6",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     154.50554499999998,
+     94.91091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "aae826a9-9a85-4d1a-b16b-1fe2fb97dcac",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     153.715545,
+     94.91091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "ab2aad31-fde5-4591-9c4f-c1dc706670eb",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     149.29679499999997,
+     94.88591
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "ab34a1fe-30df-4a8b-9515-e1533908e1cd",
+    "net": "DDR_A3",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     146.076929,
+     97.46055799999999
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "ab5f2b17-c972-4532-ab68-e1f35cd6fb5c",
+    "net": "DDR_A6",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     147.361577,
+     101.39716
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "ab853a98-507f-42cd-b45c-9d7bb28c12f2",
+    "net": "DDR_A9",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.311996,
+     95.640285
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "abc952ac-7af7-456d-bc6e-30abd89619b7",
+    "net": "DDR_A7",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     148.2340245,
+     95.3134705
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "abde4ee0-fdd8-4c1b-bb43-79601869e33d",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     149.025545,
+     94.96091000000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "ac24c8b9-58a2-4061-8c59-b95607ade10c",
+    "net": "DDR_A13",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     146.85835500000002,
+     99.349836
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "ac7fd70d-9688-4276-8fd1-56d42b43321e",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     154.555545,
+     94.96091000000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "ac81921e-376a-4831-bb1a-f3d67b60efcc",
+    "net": "DDR_A7",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     157.9968085,
+     97.4182895
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "acc883a9-c06d-4415-ad7f-e4779db6bd4e",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     155.493045,
+     94.96091000000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "ad7b592b-7258-4207-9376-a29fa478d532",
+    "net": "DDR_A7",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     147.63298300000002,
+     96.268067
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "ad8a3485-7f5e-42bc-a2fd-9a704eab0728",
+    "net": "DDR_A15",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     147.759429,
+     99.93091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "add2e4d3-5f0f-4758-b9ac-c8a203765313",
+    "net": "DDR_A11",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     155.208804,
+     98.327751
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "ade7dc46-452f-48f9-a1a9-70948cd2f284",
+    "net": "DDR_A11",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     149.92156799999998,
+     97.48876949999999
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "af888281-50eb-48f0-a6dc-b0fd29d1c2e6",
+    "net": "DDR_A12",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     146.955679,
+     99.76966
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "afe9f44e-8663-4343-86b4-06b40f52d5a5",
+    "net": "DDR_A14",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.309429,
+     97.63091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "aff4df4a-edc8-4fc6-86e2-c30da6062458",
+    "net": "DDR_A10",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     156.04798,
+     96.5987695
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "b0e53408-057c-4c04-812d-296c9b67db4a",
+    "net": "DDR_A4",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     148.506969,
+     100.859661
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "b1b1cceb-0d1f-46ba-927f-f57d4baee7ac",
+    "net": "DDR_A7",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     149.93942800000002,
+     95.34091000000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "b1c9d795-00a0-4197-941d-d8529fe83c1c",
+    "net": "DDR_A9",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     157.457877,
+     97.363004
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "b2e7f139-b02d-43c6-90a4-e84ac947c990",
+    "net": "DDR_CK_N",
+    "category": "width",
+    "mm": 0.093,
+    "xy_mm": [
+     148.2230195,
+     102.37091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "b4012947-61e8-4c68-9ee9-80c663ce1368",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     152.185545,
+     94.96091000000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "b534c3b2-0701-4bab-b514-4c45f08b114a",
+    "net": "DDR_A7",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     148.198669,
+     95.702381
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "b53dc5cf-5d67-4f5c-a43b-cee9b9b67552",
+    "net": "DDR_DQ15",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     146.21110199999998,
+     113.05498200000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "b55359c2-6317-4a82-9e51-2452df5a7d98",
+    "net": "DDR_A8",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     152.632487,
+     97.24771799999999
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "b6c5e135-d13a-4544-9ffb-c12a4a91aaef",
+    "net": "DDR_A10",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.034525,
+     96.69100599999999
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "b7eee31b-deb2-46c9-9227-ff6cc674dac0",
+    "net": "DDR_A7",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     148.234025,
+     95.2427595
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "b8631b5f-10a1-42d4-ba24-49c5d33bcbf1",
+    "net": "DDR_A9",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     157.3514155,
+     97.1327925
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "b89bc7fd-94e3-4c83-ac5c-aebbb9249142",
+    "net": "DDR_A8",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.4681755,
+     97.770743
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "b93ea858-4c38-4bcb-a80a-71b4417552aa",
+    "net": "DDR_A13",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     146.69648,
+     99.44466
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "b950b6c6-2554-4897-adaa-1eea442fd68a",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     151.543045,
+     94.96091000000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "b99f418c-feeb-4644-a50f-f27fd59a3aa4",
+    "net": "DDR_A11",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     155.0156785,
+     101.92091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "ba2baf88-8123-482e-881f-f1520a3325da",
+    "net": "DDR_A9",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     156.42206099999999,
+     96.203438
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "bade4fee-f733-44b6-936d-874792f93a46",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     155.34554500000002,
+     94.96091000000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "bb114531-d3cf-48e2-b063-83a57311c892",
+    "net": "DDR_A8",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.000679,
+     98.6247435
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "bc270f2c-20d1-482c-861b-9a4082f3b026",
+    "net": "DDR_A8",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.345581,
+     98.03475900000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "bc505cc0-218e-4f2d-bc8f-bfcc769c70fa",
+    "net": "DDR_A4",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     149.906929,
+     99.5489685
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "bcab339c-a61b-4ef3-afe9-8f260ffbd6cf",
+    "net": "DDR_A3",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     158.78,
+     95.225
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "bced779e-5477-47fa-ae40-0b0a0d512390",
+    "net": "DDR_A10",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     149.0078175,
+     98.35895400000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "bcf86ace-1032-46c2-a4dc-233b3b8f0c2c",
+    "net": "DDR_A14",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     152.84731749999997,
+     96.950218
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "bd343397-e2ba-4a21-8522-69cdf29b77cb",
+    "net": "DDR_A12",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     155.889429,
+     97.695022
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "bddd92c0-6c0a-4dd0-8485-7d159c3c001f",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     147.37479150000001,
+     96.1028915
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "bdf9da06-ccfa-49ff-85e4-bde07d6488b7",
+    "net": "DDR_A4",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     149.856664,
+     100.324025
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "be00aa6a-0747-4440-b8e4-30e01f0ea10f",
+    "net": "DDR_A11",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     155.30942900000002,
+     98.574626
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "bf7203b8-9ede-4f37-96f8-48663735f6b9",
+    "net": "DDR_A7",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     147.8451165,
+     95.985225
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "c08c50b4-b20e-4b46-8289-ad789772b23a",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     148.2069045,
+     94.9870495
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "c0fd2fd6-6887-4980-be50-e496aebd575b",
+    "net": "DDR_A11",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     154.833803,
+     101.770285
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "c1774d25-b152-4950-a937-45ca48334a72",
+    "net": "DDR_A10",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     148.574563,
+     99.44466
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "c1780746-44e0-4018-8c97-25ed779890f2",
+    "net": "DDR_A7",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     151.139428,
+     95.34091000000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "c1ce5d54-3f4d-4432-a4b3-8cb32ad62145",
+    "net": "DDR_A11",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     154.636303,
+     101.871535
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "c22f318d-656b-40d6-9c9b-62fc4395cd1b",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     151.66679499999998,
+     94.88591
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "c2914449-141b-4cdc-abef-259a6beb7e1a",
+    "net": "DDR_A8",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.291929,
+     98.2109515
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "c34f7661-5877-410a-aa47-eb793c290821",
+    "net": "DDR_A11",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     155.44192900000002,
+     101.43091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "c3d680ab-c3f8-47cd-8466-4f9981d2ac9a",
+    "net": "DDR_DQ15",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     145.556465,
+     112.82794599999998
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "c49ed0da-416e-45e4-bea4-12a964ee8a0c",
+    "net": "DDR_BA2",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     147.649509,
+     98.83798999999999
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "c4e467b6-37b9-432e-8c31-a7dfaad2927e",
+    "net": "DDR_A4",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     148.508737,
+     101.001083
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "c5abc85a-ac4a-4fcc-b92b-eab8c91e6562",
+    "net": "DDR_A13",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     156.459584,
+     97.9152235
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "c5de679e-16bd-4df2-a9b9-1bdc7ef5fb58",
+    "net": "DDR_A9",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     148.777009,
+     95.713853
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "c5ef62b2-f822-4c5d-92bc-84efd5cd16fa",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     147.444618,
+     96.03306599999999
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "c63fbd4d-09aa-4c55-8380-04b83c9db10a",
+    "net": "DDR_A9",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     153.471996,
+     95.640285
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "c683f23a-be7d-413b-a337-8aa438421a3a",
+    "net": "DDR_A8",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     153.830339,
+     97.740521
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "c7129108-6f3b-4116-81d6-efccc49a3c27",
+    "net": "DDR_A12",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     148.191031,
+     99.57466
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "c83b6789-3f7a-4c5a-ba15-20fdf27bd63d",
+    "net": "DDR_A4",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     151.306117,
+     97.810749
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "c8437cb6-bf56-4a76-b64b-51b9c9b2df25",
+    "net": "DDR_A7",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     148.304735,
+     95.242759
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "c890bb62-b1c4-4e1f-a1a3-d31666f5e88b",
+    "net": "DDR_A7",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     155.139428,
+     95.34091000000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "c8af8ffc-ea73-4620-8a94-d6f3a206a0fb",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.40804500000002,
+     94.91091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "c8c56283-538f-4ca4-b06f-47ed09ec3c6c",
+    "net": "DDR_A11",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     149.896929,
+     97.8416445
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "c92e27c9-75ad-4d23-8ba5-431c2dc1cbd0",
+    "net": "DDR_A4",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     149.2070085,
+     100.44246849999999
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "c9391298-205e-481c-9bcc-a0d78a4e2745",
+    "net": "DDR_A2",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     147.279429,
+     99.81449
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "c99b2696-24e6-4737-b777-0da2481888fc",
+    "net": "DDR_A14",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     154.5839035,
+     97.23538450000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "c9a16ee0-d7b0-4a08-9d3b-3a6ccc308a79",
+    "net": "DDR_A4",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.331929,
+     99.326469
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "caa76fc3-77b0-4cf6-a0d4-3b84404f707c",
+    "net": "DDR_A11",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     154.9844215,
+     97.08607549999999
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "cb56b2f2-adff-4e77-a612-7f95e6c7075b",
+    "net": "DDR_A7",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     155.639428,
+     95.24091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "cb6c5e43-0864-43ef-95ca-14510e807399",
+    "net": "DDR_A11",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     154.883178,
+     101.82090999999998
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "cc3ddd5c-127a-451d-9e06-d892453fdf4f",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     154.308045,
+     94.96091000000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "cc5538eb-180e-4548-abe5-5983e3757629",
+    "net": "DDR_A6",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     146.305679,
+     101.81573399999999
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "ccc842f1-7e3a-4e87-b655-4d5076e52c06",
+    "net": "DDR_A8",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.766929,
+     97.66644299999999
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "cd00c7b2-b4ba-4ebc-aa6e-f1effd371a17",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     148.901795,
+     94.88591
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "cd1d08de-ee00-4d6b-b19b-73f2f00ae3bf",
+    "net": "DDR_A7",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     154.539428,
+     95.24091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "cde973bb-564c-4759-94f2-437e3777de68",
+    "net": "DDR_A12",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     149.784429,
+     97.10591
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "ce097476-a539-4dc3-8495-53ff59a566b4",
+    "net": "DDR_BA1",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     153.023097,
+     100.734035
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "ce559688-5d4e-4d78-8526-4b2dac2680ca",
+    "net": "DDR_DQ14",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.234318,
+     109.745799
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "ce5e82ba-c12d-4d3e-abea-9a9677453325",
+    "net": "DDR_A11",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     155.410054,
+     98.426501
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "cfab7b70-eca0-476f-81f5-3684462237ea",
+    "net": "Net-(U1C-REXT)",
+    "category": "width",
+    "mm": 0.09,
+    "xy_mm": [
+     143.56693,
+     99.95841
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "cffe8b35-1e97-4d20-8aac-8a65de9dae87",
+    "net": "DDR_A11",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     154.22692899999998,
+     96.71591000000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "d08a614e-3618-4abb-9b97-4023c8a1bbc9",
+    "net": "DDR_A11",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     155.099429,
+     101.87091000000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "d08abb6b-a0c1-4137-87d8-884f24c9ba68",
+    "net": "DDR_A6",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     146.40050300000001,
+     101.491984
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "d1cc7a01-87ba-4fd0-9a5d-91a01ad99527",
+    "net": "DDR_A14",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     146.54997500000002,
+     100.84098399999999
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "d2282713-3411-414c-8b9b-b2206a13f82c",
+    "net": "DDR_A11",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     148.146474,
+     100.116705
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "d29008c1-bbb6-4a3d-a211-843991a93878",
+    "net": "DDR_A4",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     151.477571,
+     97.55091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "d2ed1fe8-d8d0-446a-b87f-a88224d24e78",
+    "net": "DDR_A7",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     148.32241299999998,
+     95.47257049999999
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "d3ccf90a-7632-4fd4-8aa1-4f38b9734a4c",
+    "net": "DDR_A10",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     153.83887149999998,
+     96.18216000000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "d3d9a2b4-4dd9-4bb2-8a71-762579275972",
+    "net": "DDR_A7",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     149.039428,
+     95.34091000000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "d519acc9-d5db-4ed5-8e68-fde1afac4b15",
+    "net": "DDR_A4",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     151.946946,
+     97.400285
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "d55efd3e-9713-482b-9324-73e5bb0b2d56",
+    "net": "DDR_DQ14",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.10873850000002,
+     108.5603925
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "d58b7a1d-423f-43ea-b5e3-0acf708ee0ce",
+    "net": "DDR_A4",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     148.92770050000001,
+     100.7217765
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "d5f27c06-d93d-443d-969e-23522089e84a",
+    "net": "DDR_A4",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     149.8362765,
+     99.743372
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "d6474df5-f13e-436e-8425-4a58f87c2183",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     149.691795,
+     94.88591
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "d6d9a5bc-8357-4c17-bf20-9032f06ebb93",
+    "net": "DDR_A7",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     158.219429,
+     97.990736
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "d79f7fb5-1a7b-4f9c-b7c0-c703901f00b4",
+    "net": "DDR_A3",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     151.844429,
+     94.68841
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "d94c6884-6559-45f5-b8f1-cf20ac1ea265",
+    "net": "DDR_A10",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     149.1315615,
+     98.2705645
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "d96c6021-39e0-4c12-8d99-da5b03702137",
+    "net": "DDR_DQ10",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     148.8836335,
+     108.6538645
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "d99e188a-e11f-41c0-ac3a-27816e8bc47d",
+    "net": "DDR_A10",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     154.683737,
+     102.36090999999999
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "d9abe1a3-704d-4141-8d75-fbd97971dc56",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     154.950545,
+     94.96091000000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "d9d06aea-7fdd-4333-88a9-a182a2b832c5",
+    "net": "DDR_A13",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     156.47292900000002,
+     97.8792
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "da226b1e-cec8-49fe-aa3a-4a3e97e57d4a",
+    "net": "DDR_DQ13",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.51075600000001,
+     113.01091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "da3d9475-a4f0-4363-b52e-d9a9cf7e421f",
+    "net": "DDR_A14",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     148.684599,
+     100.09716
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "da7f63f4-4a41-4736-bf5f-9fe76ee5d3d8",
+    "net": "DDR_A11",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     147.929429,
+     100.37733
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "dad78e0f-1d5c-42fb-afbb-edcc698a1fd3",
+    "net": "DDR_A14",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     148.157605,
+     100.650586
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "dbc43de2-f335-4146-82af-c821d51d8210",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     151.000545,
+     94.96091000000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "dbe89104-2c5f-430d-8ce7-ff78e6c9c6e5",
+    "net": "DDR_A7",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     154.139428,
+     95.24091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "dc5471b7-0125-4df9-9972-3bf4156f0fae",
+    "net": "DDR_DQ10",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.477554,
+     109.320285
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "dd15e68a-7702-4a95-9984-f39471031838",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     157.251121,
+     96.391218
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "dd334ad9-922f-4dad-9858-4a34f3c91e23",
+    "net": "DDR_A14",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     146.376489,
+     101.205012
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "dd452536-fdf5-4bd4-ac29-45633b966c2a",
+    "net": "DDR_A11",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     154.3631785,
+     101.92091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "dd729c32-ea12-40f6-bbc6-fffa0cf88362",
+    "net": "DDR_A11",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     155.409429,
+     97.982126
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "dd98d381-a7a9-4c7f-b513-18406c1cf9ed",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.358045,
+     94.96091000000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "de0e6533-a3a2-4272-8a9c-61ab0c58a502",
+    "net": "DDR_A11",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.175134,
+     97.4473365
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "de23e6fe-e44c-4700-8f3a-cb189c3c8244",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     153.32054499999998,
+     94.91091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "de2edfd0-8005-4699-914f-aa21a43f208d",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     152.38304499999998,
+     94.91091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "de451df4-7f4c-42e2-9f6e-79ddca096b56",
+    "net": "DDR_A11",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     155.2554945,
+     101.495555
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "de50337d-9828-472a-bfbe-2fe9c354ab85",
+    "net": "DDR_A7",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     152.839428,
+     95.24091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "dea923de-ffda-43ce-b18d-c3af5562e6ba",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     154.826795,
+     94.88591
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "deeb159c-e8b6-447b-95b9-d051538d4f2c",
+    "net": "DDR_A7",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     153.43942800000002,
+     95.34091000000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "df0a01ba-ba31-4081-a8fc-c7ed643313fc",
+    "net": "DDR_A12",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     146.85985499999998,
+     99.998336
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "df47a4fc-35a2-4f83-a378-f2e42bca6a63",
+    "net": "DDR_A8",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     153.373112,
+     97.698343
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "dfae7866-e728-422d-9394-5b6030ba0baf",
+    "net": "DDR_A4",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     149.612711,
+     100.63868799999999
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "e0695ee5-c444-4bb7-8985-1b7727bb6bdc",
+    "net": "DDR_A4",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     152.095071,
+     97.45091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "e1397f72-a629-4e6e-8436-0fcbf2fd3188",
+    "net": "DDR_A13",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     156.389429,
+     98.66591
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "e192ada4-2e95-4475-9a95-d9d8c9c9bb09",
+    "net": "DDR_A7",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     157.8553865,
+     97.4182905
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "e1a78dc9-59a2-4fbd-9ba5-08bdd5e4d149",
+    "net": "DDR_A11",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     155.1994285,
+     101.5309105
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "e1d4cfe5-67e3-4b3c-b396-7752df1c2997",
+    "net": "DDR_A7",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.23942799999998,
+     95.34091000000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "e2dd33b3-6f61-4096-aa36-6026b4c10270",
+    "net": "DDR_DQ13",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     146.841297,
+     113.13169599999999
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "e340bbf1-ac44-4821-b084-76d2f9e3f171",
+    "net": "DDR_DQ14",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     148.406929,
+     109.09341
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "e37a734d-07ca-4021-b7f8-f39050bac6f7",
+    "net": "DDR_A7",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.339428,
+     95.34091000000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "e3896ba9-8ce8-4046-81a5-c22d9aa5cf02",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     148.1057645,
+     95.088188
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "e40680c7-4e93-4801-8b34-2a32e2e764de",
+    "net": "DDR_A4",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     149.4863165,
+     100.093332
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "e46a79ab-008b-4f27-83ab-d75b372129c6",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     149.173045,
+     94.96091000000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "e47bff59-89aa-454c-8bac-ecc1300fee4f",
+    "net": "DDR_A10",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     154.58373699999999,
+     102.43591
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "e47ea518-aa93-489a-8aef-8eab752e674a",
+    "net": "DDR_A7",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     155.72942849999998,
+     95.19091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "e4b1c65e-ab08-440b-9bc5-bf5361ef3581",
+    "net": "DDR_A13",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     156.508987,
+     98.0135925
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "e4f25eee-e1e5-43a1-baa0-0ce63169ce61",
+    "net": "DDR_A13",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     146.953179,
+     99.116086
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "e658dc9e-9d68-482f-95f8-98e7d359180f",
+    "net": "DDR_A8",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     153.422487,
+     97.447718
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "e6625ea0-6d4a-4f2b-8bfc-eb7f986f1e6a",
+    "net": "DDR_A8",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     154.03068,
+     97.162161
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "e67314cb-dccf-46ef-87e9-b0bcbfc7b81c",
+    "net": "DDR_A10",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     155.886929,
+     101.294137
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "e6ca1838-a5f9-47e2-8d23-d6e818fe6cff",
+    "net": "DDR_A4",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     149.7523655,
+     100.49903549999999
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "e71d05b6-f540-4369-9494-aa3e60778033",
+    "net": "DDR_A8",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.3992335,
+     97.9457525
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "e804a6b9-7d7f-4f20-b15c-149e95b7dc58",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     152.580545,
+     94.96091000000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "e86d901e-f472-4b64-ac7e-beb1eef7b3c8",
+    "net": "DDR_DQ10",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.376304,
+     109.122785
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "e95c1030-4116-4050-8fb7-4950a4ab7952",
+    "net": "DDR_A7",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     154.93942800000002,
+     95.24091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "e9c39e84-f487-47c3-b0d3-89c08ae1a8a7",
+    "net": "DDR_A11",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     154.176929,
+     96.66591
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "ea759653-d33a-4007-b308-72821ded3636",
+    "net": "DDR_DQ11",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     146.242365,
+     112.857482
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "ebeed27b-456e-4814-a2b7-da9a323a079b",
+    "net": "DDR_DQ10",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.426929,
+     109.36965999999998
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "ec0abe99-a7d9-4395-a7a5-75103dba3207",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     155.221795,
+     94.88591
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "ede58f8e-7e3b-4c1d-be39-617898d6a006",
+    "net": "DDR_A13",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.349429,
+     96.40091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "edf8e9c6-0607-4dea-b92b-50bc406e463f",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     153.518045,
+     94.96091000000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "ef210214-b368-4f0b-864b-36e69b2aac7d",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.284295,
+     94.98591
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "ef37a421-51d4-40d9-9a45-c4baf9e8d8f3",
+    "net": "EPHY_TXP",
+    "category": "width",
+    "mm": 0.09,
+    "xy_mm": [
+     137.82943,
+     99.90841
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "ef80d9fe-8951-4316-a05c-8091f041d028",
+    "net": "DDR_DQ14",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.157186,
+     109.66866699999999
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "f0c1efeb-1642-4235-be94-5afa6b95edf6",
+    "net": "DDR_BA0",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     146.280967,
+     99.2283075
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "f1170fc6-5e67-4e8d-82de-b31afc5739cc",
+    "net": "DDR_DQ8",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     151.240679,
+     107.484109
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "f1ce522a-e315-462d-b05d-ad0550fdbd6c",
+    "net": "DDR_A4",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     152.045696,
+     97.400285
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "f1d0bfcf-432b-40ea-8d34-8e94be996a66",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.803045,
+     94.91091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "f2d616b8-963b-4443-9766-412789724a2c",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     154.43179500000002,
+     94.88591
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "f2ee4e54-4b3e-44d8-b446-532200eb8162",
+    "net": "DDR_A12",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     149.699429,
+     97.63949099999999
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "f345fb78-ed0a-419d-ba89-b42032a00187",
+    "net": "DDR_A11",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     155.610054,
+     97.636501
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "f346c090-7146-4911-be33-ade38c9a86ce",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     152.259295,
+     94.98591
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "f36c57ea-8907-4db5-b33f-f805627a6078",
+    "net": "+3V3_VCC_IO",
+    "category": "width",
+    "mm": 0.09,
+    "xy_mm": [
+     144.355,
+     100.4209
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "f47c9c44-a2a5-4be4-87fc-b6d185f742c0",
+    "net": "DDR_A13",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.499429,
+     96.25091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "f53efed5-cca7-4aac-98f3-ca5eec7b3c8e",
+    "net": "DDR_DQ13",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     146.150756,
+     113.25248200000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "f5748c5e-4b69-4912-85f6-0e8a2202a441",
+    "net": "DDR_A13",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     146.629429,
+     99.60778500000002
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "f5be51ab-b4a7-429b-bf8b-548334c3d369",
+    "net": "DDR_A12",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     154.634075,
+     102.13091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "f5e42130-9628-482c-8123-9f711120e58a",
+    "net": "DDR_A10",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     149.2376265,
+     98.2705655
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "f6464598-d33f-4934-8234-474ad9f7b149",
+    "net": "DDR_A3",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     145.850679,
+     96.951638
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "f6506457-2bd1-41dc-b107-a2fa38b6cef6",
+    "net": "DDR_A10",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     155.467621,
+     96.23054450000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "f67a343b-06e7-4361-8965-f7445d2b6f2a",
+    "net": "DDR_A7",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     148.3931225,
+     95.2604375
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "f71598b9-313d-4e98-b424-7ea4e4b49e0a",
+    "net": "DDR_A8",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.433704,
+     97.8052145
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "f72d9b30-8241-4296-944e-8dc94d5ecd9f",
+    "net": "DDR_A10",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     149.684525,
+     96.766006
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "f86839c2-bcd2-4f74-8c7c-ea260c71ccfd",
+    "net": "DDR_A8",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     153.175612,
+     97.197093
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "f891c480-0a9d-4261-85d4-14c261876f62",
+    "net": "+3V3_VCC_IO",
+    "category": "width",
+    "mm": 0.09,
+    "xy_mm": [
+     140.28595,
+     100.5834
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "f8affa70-fa09-4ae4-bf0c-335a4afbfedc",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     152.53054500000002,
+     94.91091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "f8ce7883-f8bf-4951-a1f7-d6963112e4c1",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     148.704295,
+     94.98591
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "fa35cd46-266d-4060-a9a6-105c5a277558",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     149.420545,
+     94.96091000000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "fa4f260c-0f89-4957-ad94-eb8cc3bcf032",
+    "net": "DDR_DQ10",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.95567499999999,
+     107.357155
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "fad3aea4-c670-4c5d-8ab0-151f9f8d3a28",
+    "net": "DDR_DQ10",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.578179,
+     108.49216000000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "faff1efb-bcbb-4f69-82fb-583ffd908a64",
+    "net": "DDR_DQ11",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     145.745875,
+     112.6755225
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "fb4f00b6-342b-49c9-9ea3-3b807beddec3",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     154.03679499999998,
+     94.88591
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "fb974339-e14f-409e-b8ec-4ff8563477ad",
+    "net": "DDR_A12",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     148.938592,
+     99.523823
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "fbba1456-0757-487d-bb5b-5095dc61e4db",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     154.753045,
+     94.91091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "fbbf51f8-181e-4c48-ab85-3488e46bbc8c",
+    "net": "DDR_A4",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     152.409429,
+     97.60091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "fcbb8584-7422-453b-8559-2167dfcacd91",
+    "net": "DDR_A11",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     155.4070155,
+     101.21091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "fd00f1c1-390d-4bc4-a7be-7490b698120d",
+    "net": "DDR_A10",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     149.284429,
+     97.53591
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "fd313904-c862-433e-a292-d4f22865b47b",
+    "net": "DDR_A15",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     147.924429,
+     99.77091
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "fd8963b6-78f8-4b22-aba2-cf96461b3ce9",
+    "net": "DDR_DQ10",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     150.326929,
+     108.90841
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "fda0e7e7-5576-46f5-b3b6-1ea18a16be5d",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     152.85179499999998,
+     94.88591
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "fe33478a-b137-426d-97c5-f66f3ba92596",
+    "net": "DDR_A13",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     153.8058145,
+     95.93591
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "ff2746e6-2458-4056-a72c-989577a618a7",
+    "net": "DDR_A5",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     151.938045,
+     94.96091000000001
+    ]
+   },
+   {
+    "layer": "F.Cu",
+    "segment": "ffb16db0-9a3c-4c41-b852-3823a402b262",
+    "net": "DDR_A14",
+    "category": "width",
+    "mm": 0.0975,
+    "xy_mm": [
+     146.452475,
+     101.202336
+    ]
+   },
+   {
+    "layer": "In2.Cu",
+    "segment": "29c48d71-53a2-46d4-9631-797820982cb2",
+    "net": "/Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/HDMI_SCL",
+    "category": "segment",
+    "other": "39c39860-35d0-4af3-8392-3a6e754e9d7c",
+    "other_net": "/Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/HDMI_HPD",
+    "pad": "",
+    "mm": 0.091696648,
+    "xy_mm": [
+     165.787175,
+     96.894225
+    ]
+   },
+   {
+    "layer": "In2.Cu",
+    "segment": "6a4317c1-e150-4595-9daf-4f6d3b3ca03c",
+    "net": "/Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/HDMI_SCL",
+    "category": "segment",
+    "other": "39c39860-35d0-4af3-8392-3a6e754e9d7c",
+    "other_net": "/Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/HDMI_HPD",
+    "pad": "",
+    "mm": 0.091696648,
+    "xy_mm": [
+     165.787175,
+     96.894225
+    ]
+   },
+   {
+    "layer": "In2.Cu",
+    "segment": "aa1bb035-b63e-4bad-bb4b-de6e3221e2ef",
+    "net": "/Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/HDMI_SCL",
+    "category": "segment",
+    "other": "39c39860-35d0-4af3-8392-3a6e754e9d7c",
+    "other_net": "/Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/HDMI_HPD",
+    "pad": "",
+    "mm": 0.091696648,
+    "xy_mm": [
+     167.069075,
+     98.176125
+    ]
+   },
+   {
+    "layer": "In2.Cu",
+    "segment": "a7e7a25f-38c0-4ba0-957f-bc225581bc5e",
+    "net": "UART0_TX_PH0",
+    "category": "segment",
+    "other": "864afc46-defa-47b3-9b0a-7be9e746f150",
+    "other_net": "USB2_DP",
+    "pad": "",
+    "mm": 0.0991,
+    "xy_mm": [
+     135.025,
+     101.42045
+    ]
+   },
+   {
+    "layer": "In2.Cu",
+    "segment": "9579b874-0350-43cf-944e-3f76d92cf150",
+    "net": "/Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/HDMI_SDA",
+    "category": "segment",
+    "other": "bcb7d779-e439-4924-9087-f8f35b4ff4c7",
+    "other_net": "/Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/HDMI_CEC",
+    "pad": "",
+    "mm": 0.0917,
+    "xy_mm": [
+     154.7442,
+     97.56335
+    ]
+   },
+   {
+    "layer": "In2.Cu",
+    "segment": "f71eb779-9abe-475f-a454-82c310ce0da4",
+    "net": "/Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/HDMI_SDA",
+    "category": "segment",
+    "other": "bcb7d779-e439-4924-9087-f8f35b4ff4c7",
+    "other_net": "/Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/HDMI_CEC",
+    "pad": "",
+    "mm": 0.0917,
+    "xy_mm": [
+     164.7326,
+     97.56335
+    ]
+   },
+   {
+    "layer": "In2.Cu",
+    "segment": "f71eb779-9abe-475f-a454-82c310ce0da4",
+    "net": "/Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/HDMI_SDA",
+    "category": "segment",
+    "other": "ccc2a355-c333-478f-9dcd-8500d50c77d0",
+    "other_net": "/Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/HDMI_CEC",
+    "pad": "",
+    "mm": 0.0917,
+    "xy_mm": [
+     164.7326,
+     97.56335
+    ]
+   },
+   {
+    "layer": "In2.Cu",
+    "segment": "12288b7b-fab6-4c40-a38a-d6f768e0d502",
+    "net": "USB0_DP",
+    "category": "width",
+    "mm": 0.09,
+    "xy_mm": [
+     136.8,
+     99.54795
+    ]
+   },
+   {
+    "layer": "In2.Cu",
+    "segment": "24ac3234-1841-4918-8944-3a3a63061130",
+    "net": "DDR_A0",
+    "category": "width",
+    "mm": 0.09,
+    "xy_mm": [
+     145.3294,
+     98.77340000000001
+    ]
+   },
+   {
+    "layer": "In2.Cu",
+    "segment": "2ce39b52-1639-4878-b7c7-cd33a8761e7d",
+    "net": "I2C1_SDA_PI8",
+    "category": "width",
+    "mm": 0.09,
+    "xy_mm": [
+     144.6775,
+     105.75795
+    ]
+   },
+   {
+    "layer": "In2.Cu",
+    "segment": "334a68e4-8844-407d-bf57-47967890a667",
+    "net": "I2C1_SDA_PI8",
+    "category": "width",
+    "mm": 0.09,
+    "xy_mm": [
+     148.9525,
+     105.895
+    ]
+   },
+   {
+    "layer": "In2.Cu",
+    "segment": "5a45d514-1855-4eb5-9927-fd930d8edaaa",
+    "net": "I2C1_SDA_PI8",
+    "category": "width",
+    "mm": 0.09,
+    "xy_mm": [
+     142.71499999999997,
+     105.6209
+    ]
+   },
+   {
+    "layer": "In2.Cu",
+    "segment": "5d7345ec-b14e-4e34-b827-748c49083475",
+    "net": "DDR_DQS0_P",
+    "category": "width",
+    "mm": 0.09,
+    "xy_mm": [
+     153.6644,
+     108.31089999999999
+    ]
+   },
+   {
+    "layer": "In2.Cu",
+    "segment": "922d19d6-b3d0-40e9-86e9-04745a3ea1ba",
+    "net": "I2C1_SDA_PI8",
+    "category": "width",
+    "mm": 0.09,
+    "xy_mm": [
+     140.61689999999996,
+     107.08295000000001
+    ]
+   },
+   {
+    "layer": "In2.Cu",
+    "segment": "92d30aaf-4186-4b94-bc22-288cb63ed6b9",
+    "net": "I2C1_SDA_PI8",
+    "category": "width",
+    "mm": 0.09,
+    "xy_mm": [
+     155.46499999999997,
+     104.19500000000001
+    ]
+   },
+   {
+    "layer": "In2.Cu",
+    "segment": "974c6069-993e-4fbc-8904-d4d558765997",
+    "net": "I2C1_SDA_PI8",
+    "category": "width",
+    "mm": 0.09,
+    "xy_mm": [
+     153.94,
+     105.04499999999999
+    ]
+   },
+   {
+    "layer": "In2.Cu",
+    "segment": "a26c2b14-aa8a-4327-ae3c-53eab7b67f85",
+    "net": "I2C1_SDA_PI8",
+    "category": "width",
+    "mm": 0.09,
+    "xy_mm": [
+     156.365,
+     104.695
+    ]
+   },
+   {
+    "layer": "In2.Cu",
+    "segment": "a4aa4111-0f50-483e-95e0-eba9497d065a",
+    "net": "USB0_DP",
+    "category": "width",
+    "mm": 0.09,
+    "xy_mm": [
+     136.402,
+     99.32500000000002
+    ]
+   },
+   {
+    "layer": "In2.Cu",
+    "segment": "b2c45532-40d7-40e7-99b8-9faaef854541",
+    "net": "USB0_DM",
+    "category": "width",
+    "mm": 0.09,
+    "xy_mm": [
+     139.152,
+     99.1209
+    ]
+   },
+   {
+    "layer": "In2.Cu",
+    "segment": "c3e4b5c5-df07-423a-9c8e-ff7a5a4572c8",
+    "net": "I2C1_SDA_PI8",
+    "category": "width",
+    "mm": 0.09,
+    "xy_mm": [
+     156.5775,
+     105.1825
+    ]
+   },
+   {
+    "layer": "In2.Cu",
+    "segment": "c5f30bc1-a907-4804-b536-02dddc56535c",
+    "net": "DDR_DQS0_P",
+    "category": "width",
+    "mm": 0.09,
+    "xy_mm": [
+     151.5505,
+     110.086
+    ]
+   },
+   {
+    "layer": "In2.Cu",
+    "segment": "cd2ed508-da71-4652-8356-2846fdb9a69f",
+    "net": "I2C1_SDA_PI8",
+    "category": "width",
+    "mm": 0.09,
+    "xy_mm": [
+     140.8347,
+     105.67045
+    ]
+   },
+   {
+    "layer": "In2.Cu",
+    "segment": "eb2815ae-4eb5-451c-bc70-a1d3e405f143",
+    "net": "I2C1_SDA_PI8",
+    "category": "width",
+    "mm": 0.09,
+    "xy_mm": [
+     156.2525,
+     104.3075
+    ]
+   },
+   {
+    "layer": "In2.Cu",
+    "segment": "f02517f6-b3a3-4441-81df-eee69d2cdaf8",
+    "net": "I2C1_SDA_PI8",
+    "category": "width",
+    "mm": 0.09,
+    "xy_mm": [
+     140.7794,
+     106.32
+    ]
+   }
+  ],
+  "parallel": {
+   "pair_mm": 16.223750343,
+   "spans": [
+    {
+     "layer": "In2.Cu",
+     "nets": [
+      "/Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/HDMI_CEC",
+      "/Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/HDMI_SDA"
+     ],
+     "start_mm": [
+      154.7442,
+      97.56335
+     ],
+     "end_mm": [
+      164.7326,
+      97.56335
+     ],
+     "length_mm": 9.9884,
+     "min_gap_mm": 0.0917
+    },
+    {
+     "layer": "In2.Cu",
+     "nets": [
+      "/Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/HDMI_HPD",
+      "/Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/HDMI_SCL"
+     ],
+     "start_mm": [
+      165.787175,
+      96.894225
+     ],
+     "end_mm": [
+      167.069075,
+      98.176125
+     ],
+     "length_mm": 1.812880366,
+     "min_gap_mm": 0.091696648
+    },
+    {
+     "layer": "F.Cu",
+     "nets": [
+      "FPC_GPIO_PC15",
+      "GPIO_PC12"
+     ],
+     "start_mm": [
+      141.737225,
+      111.007875
+     ],
+     "end_mm": [
+      142.882575,
+      112.153225
+     ],
+     "length_mm": 1.619769504,
+     "min_gap_mm": 0.098484873
+    },
+    {
+     "layer": "F.Cu",
+     "nets": [
+      "DDR_A11",
+      "DDR_A12"
+     ],
+     "start_mm": [
+      149.244602,
+      98.682553
+     ],
+     "end_mm": [
+      149.769256,
+      98.157899
+     ],
+     "length_mm": 0.741972972,
+     "min_gap_mm": 0.099999944
+    },
+    {
+     "layer": "F.Cu",
+     "nets": [
+      "DDR_A11",
+      "DDR_A14"
+     ],
+     "start_mm": [
+      149.442102,
+      98.76436
+     ],
+     "end_mm": [
+      149.966756,
+      98.239706
+     ],
+     "length_mm": 0.741972972,
+     "min_gap_mm": 0.099999944
+    },
+    {
+     "layer": "F.Cu",
+     "nets": [
+      "DDR_A14",
+      "DDR_A8"
+     ],
+     "start_mm": [
+      149.639602,
+      98.846167
+     ],
+     "end_mm": [
+      150.164256,
+      98.321513
+     ],
+     "length_mm": 0.741972972,
+     "min_gap_mm": 0.099999944
+    },
+    {
+     "layer": "F.Cu",
+     "nets": [
+      "DDR_A14",
+      "DDR_A8"
+     ],
+     "start_mm": [
+      151.000032,
+      97.485737
+     ],
+     "end_mm": [
+      151.407878,
+      97.077891
+     ],
+     "length_mm": 0.576781557,
+     "min_gap_mm": 0.099999962
+    }
+   ]
+  }
+ },
+ "parallel_pair_mm_delta": 0.0,
+ "introduced": [],
+ "removed": [],
+ "worsened": []
+}

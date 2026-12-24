@@ -744,3 +744,11 @@ delay relative to mean DQS0 falls from +5.787 to +0.014 ps.
 Six segment pairs clear 0.102 mm. The 29 opens and 590 JLCDFM
 dangers remain. Warnings fall from 899 to 898 at an unchanged
 C17.2 via. Keep the local bore inventory and fabrication hold.
+
+## 24 Dec 2026 · Left audio and via-in-pad reconciliation
+
+[d8800b34](audio-v377/README.md) joins G19 to ED17.4 and J1.22.
+Opens fall from 29 to 28. JLCDFM moves from 590 / 898 to 589 / 905.
+The C17.2 warning returns on unchanged copper. Track all 142 bore
+faces and mitigate the increase in estimated video coupling from
+0.196 to 0.582 pF. Keep the fabrication hold.
