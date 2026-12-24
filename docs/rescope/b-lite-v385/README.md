@@ -233,3 +233,12 @@ Fabrication hold.
 - `why-open`: every SD net is held up by low-speed header nets that were routed first (I2C1_SDA_PI8, I2C0_SCL_PI5, GPIO_PI2, I2C0_SDA_PI6). After ripping those four and routing SD first, SDC0_CLK, CMD and D0 close: **60 -> 58 opens, 0 errors** (`b-lite-scratch/usb-bulk61/usb-58.kicad_pcb`). D1-D3, DET_N and the four ripped nets do not come back with `--may-move auto` (15 -> 15 joins).
 - Per-net transplant from cbfc9b15 (replace a net's copper with the real board's, keep only when DRC errors stay 0 and opens drop): 0 of 30 nets kept; every one collides (1-47 errors). The scratch routing has diverged too far for reuse.
 - Automatic routing has stalled at 58. What remains is hand surgery, cluster by cluster, or the In4 split redraw (option a) to make room for SD.
+
+### Automatic routing exhausted at 58 opens (25-26 Dec, REA v394)
+
+- Pour keep-out channel on In4 along the south edge (rule area `sd_channel_in4`, x 145-162.5, y 113.35-114.2; in `/dev/shm/ch`): no rail splits once ED10.5 (+3V3) is re-joined, and the board stays at 58 opens. SD still cannot use it: 15 via barrels (GND stitching, +1V35, +3V3, PWM4, SDC0_CMD) sit at every height in the 0.85 mm channel.
+- Per-net `join --may-move auto` over all 43 open signal nets (4 min cap each): **0 of 43 closed**.
+- TYPEC2 CC1/CC2 with USB1_VBUS and GND movable: the CC pads are sealed. TYPEC2.A5 reaches 542 grid cells (vs ~600 000), ED14 reaches 859. The USB1 escapes plus the HDMI lanes enclose that corner.
+- REA v394 (#259): `join` now salvages a run that split a pour instead of discarding it (the In4 bulk join here: kept, 92 -> 85, previously rejected outright).
+
+**Verdict.** B-lite + split exit closes HDMI 4/4 and DDR 49/49, but leaves 58 opens: SD, the TYPEC2 corner (CC, DDC/CEC/HPD), the west FPC/audio group and header GPIOs. Every automatic tool now gains nothing. The real board cbfc9b15 (26 opens, 8 of them HDMI) is still better. Getting B-lite below 26 needs either a re-plan of the TYPEC2 corner and SD exit by hand (many hours, uncertain), a bigger re-placement (full option B), or a stackup with four signal layers. This choice goes back to the owner.
