@@ -55,7 +55,7 @@ Legend: [x] done · [~] partial or carried evidence · [ ] open · (H) needs a h
 - [ ] R6.02 [Saved and refilled](flex-v387/checks.json) 26 opens, zero warnings and zero other rule errors. Require zero of each.
 - [~] R6.03 [DDR](pwm1-v384/ddr_after.json) longest projected gap 0.551 mm, zero runs above one DRAM pitch. Clock skew 0.192 ps. All 25 CA reservations inside the board flight screen. 74 errors remain including impedance, spacing and return-path screens.
 - [~] R6.04 [USB0 and USB1 pass both orientations](pwm1-v384/compare_after.json). USB2 fails skew and branch limits. [USB3 reaches ED15](pwm1-v384/usb_after.json). Both controller pins are open.
-- [~] R6.05 [Eight HDMI connector-to-clamp legs joined](hdmi-v308/hdmi.svg). U1 to clamp routing and full channel checks open.
+- [~] R6.05 [Eight HDMI connector-to-clamp legs joined](hdmi-v308/hdmi.svg). U1 to clamp routing and full channel checks open. [Routing alone cannot close it](hdmi-v384/README.md): the U1 corner (TYPEC2, RF_LINE) and the clamp GND via row seal both ends; option A (rework the corner and clamp row) or B (re-place U1/DDR) first.
 - [ ] R6.06 Impedance check of every controlled section against the saved JLC stack. [First feed sensitivity study](rf-v328/README.md).
 - [~] R6.07 [Six-layer window clear, UW1.2 to R10.1 routed on front copper](rf-v328/aperture.json). Measure return loss and interference.
 - [ ] R6.08 REA board.prototype and board.critical pass (automatic checks)
