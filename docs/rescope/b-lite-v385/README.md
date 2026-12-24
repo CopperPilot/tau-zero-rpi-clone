@@ -226,3 +226,10 @@ REA this stretch:
 LPO: the TG-3541CE footprint (`lcsc:OSC-SMD_10P-L3.2-W2.5-BL-1`) imports with `rea-hw lcsc-part C1987384`, and its pins match the boot-v385 table. The swap goes in with the placement work.
 
 Fabrication hold.
+
+### SD follow-up: 58 opens (25 Dec, REA v393)
+
+- REA v393 (#258): an `@In4.Cu` avoid box no longer exempts a net because of its F.Cu pads. Before this, SDC0_CMD crossed the +1V35 pour on In4 despite the box. With the box enforced, SD routes nothing on F/In2/B (20 -> 20 joins). This confirms the corridor finding above.
+- `why-open`: every SD net is held up by low-speed header nets that were routed first (I2C1_SDA_PI8, I2C0_SCL_PI5, GPIO_PI2, I2C0_SDA_PI6). After ripping those four and routing SD first, SDC0_CLK, CMD and D0 close: **60 -> 58 opens, 0 errors** (`b-lite-scratch/usb-bulk61/usb-58.kicad_pcb`). D1-D3, DET_N and the four ripped nets do not come back with `--may-move auto` (15 -> 15 joins).
+- Per-net transplant from cbfc9b15 (replace a net's copper with the real board's, keep only when DRC errors stay 0 and opens drop): 0 of 30 nets kept; every one collides (1-47 errors). The scratch routing has diverged too far for reuse.
+- Automatic routing has stalled at 58. What remains is hand surgery, cluster by cluster, or the In4 split redraw (option a) to make room for SD.
