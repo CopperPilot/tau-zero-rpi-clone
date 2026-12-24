@@ -95,7 +95,9 @@ of x 138.
 
 **Why the router stops at 2 pairs.** At U1, the pairs leave west to east in the order HTX2 (column C), HTX1 (D),
 HTX0 (E), HTXC (F). The path runs north, then east, then south into the clamps, and those two right turns reverse the
-order. West to east at the clamps the pairs must arrive as HTX1, HTX0, HTX2, HTXC. Two pairs can share a layer only if
+order. (Correction, 24 Dec evening: HDMI1's pins run HTX2, HTX1, HTX0, HTXC west to east, the same order as U1. The
+reversal is real only for a bundle that reaches the clamps from the north. The four-pair layout below comes in from
+the south and keeps the order.) Two pairs can share a layer only if
 the reversal leaves them in the connector's order, and only {HTX2, HTX1} and {HTX2, HTX0} pass. HTXC is compatible
 with no other pair. So no two-layer split of the four pairs can work. It takes three layers (or a lane passing under
 the other pairs' clamp ends).
@@ -127,3 +129,54 @@ which is the DRAM's space. The next step is to draw the lanes directly, using th
 
 Move the two dog-bone vias in the F.Cu corridor (HTXC_N at 140.45, 97.50 and the one at 143.6, 97.6). Then reroute
 DDR and confirm it still routes 49/49.
+
+## Four of four, then DDR 49/49 around it (24 Dec, REA v388/v389)
+
+**Connector end rebuilt** ([connector.py](scripts/connector.py)). Clamps ED20–ED27 move to B.Cu under the pins. Each
+pin drops through a via, staggered in two rows at y 97.85 / 98.35 because a 0.4 mm row breaks the 0.2 mm hole rules,
+with a GND via at every GND pin and a B.Cu GND strip at y 99.55. Pairs now arrive from the south: HTX2 and HTX1 on
+F.Cu, HTX0 and HTXC on In2, each pair in the connector's order.
+
+**Escape and lanes** ([escapes.py](scripts/escapes.py), [cleanup.py](scripts/cleanup.py), HTXC by
+`rea-hw bundle-trial` with [htxc.json](scripts/htxc.json), REA v388 #253):
+
+| pair | U1 escape | corridor north of U1 | into HDMI1 |
+|---|---|---|---|
+| HTX2, HTX1 | C/D balls north on F.Cu (HTX2_P from In2 via 138.3, 97.15) | F.Cu y 96.71 / 96.96 / 97.21 / 97.46 | 45° drop at x 151.5, east at y 98.70–99.45, north into the vias |
+| HTX0 | E balls to In2 | In2 y 96.95 / 97.20 | 45° drop at x 151, In2 y 98.70 / 98.95 |
+| HTXC | F balls to B.Cu | B.Cu y 96.95 / 97.20, jog north of RD6 | vias at (150.30, 98.25) / (150.70, 98.90), In2 y 99.45 / 99.20 |
+
+Result on scratch ([H4.png](H4.png)): **all 8 HTX nets connected, 0 HTX DRC errors**. Intra-pair skew is 1.0–1.7 mm,
+about 11 ps or 0.016 UI at 1.485 Gb/s, against an HDMI budget of 0.15 UI. The L21 GND via moved off the ball to M21:
+the first try had put a through via in a 0.256 mm BGA pad, and JLC POFV needs pads of at least 0.35 mm.
+
+**DDR around it.** With HDMI fixed, `hs-route --group DDR` gave 44/49. The CA nets in U1's two outer rows had
+escaped north on F.Cu, and that corridor is now HDMI's. The fix:
+1. Fan out every CA ball first.
+2. Reassign five interstitial via sites so the row-21 balls P21, T21 and U21 get one ([sites.py](scripts/sites.py)).
+   No site is free otherwise, and via-in-pad is out for the same POFV reason.
+3. Allow In4 for CA and DQS0. In4 is already a mixed layer here, with about 100 mm of +5V, LRADC, PWM and buck LX.
+4. Route DQS1 → BYTE1 → BYTE0, then DQS0.
+
+**DDR 49/49 + HDMI 8/8** ([M1.png](M1.png); HDMI and DDR in red). 158 mm of DDR now runs on In4 over In3 GND. After
+`plane-taps` and `join` (19 power joins → 0), the board has 0 shorts or clearance errors from this work.
+
+The cost, measured with the [rail-v291](../rail-v291/README.md) method (1 A equal split): +1V35 worst DC drop 20.4 →
+34.7 mV, at UD1.N9. That is 2.6 % of 1.35 V, inside DDR3L's ±5 %. The causes are UD1 sitting 2 mm farther away and
+the In4 slots. It still needs work before promotion.
+
+**Open: TYPEC2 is boxed in.** The F.Cu lanes run 0.09 mm under TYPEC2's pad row, so the USB1, CC1 and VBUS pads
+lost their south exits. DRC could not see this because those nets were open at the time. REA v389 (#254) now refuses
+a bundle that does this: replaying the HTX2/HTX1 lanes on the pre-HDMI board rolls back with joint escape 56 → 49
+pads, naming TYPEC2.A7 and ED12.1. On the board, D+, CC1, CC2 and VBUS can escape north under the connector body,
+as on the main board. USB1_DM (A7) has no legal 0.3 mm spot there: an In2 +3V3_VCC_IO feed diagonal crosses
+(139.34, 95.1), 0.12 mm too close. The plan:
+1. Move that feed.
+2. A7/B7 vias at y 95.15, joined on In4. Join ED12.1/.6 on B.Cu through ED12's centre gap.
+3. D+ vias north of the pads, joined to ED12.3/.4 on B.Cu.
+4. Run both lines south on In4 along U1's K/L column lines (0.125 mm from the field vias) to U1's vias at
+   (145.004, 98.146) / (144.354, 99.446).
+
+**Still to do on this scratch line:** USB0/USB3 (the same In4 crossing), HDMI DDC/CEC/HPD, SD, audio, TV_OUT and the
+remaining low-speed nets (about 100 opens). Then refill, ERC, parity and a JLCDFM run. Promote only if it beats
+cbfc9b15. Fabrication hold.
