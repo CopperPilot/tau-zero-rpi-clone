@@ -62,7 +62,7 @@ Legend: [x] done · [~] partial or carried evidence · [ ] open · (H) needs a h
 - [~] R6.09 [Separate left audio and composite video](audio-v377/README.md). Verify the custom ED18.1 video path and loading.
 
 ## R7 Thermal and RF (carry 06.x)
-- [ ] R7.01 SoC/PMIC thermal estimate with 6L copper
+- [~] R7.01 [Still-air estimate](thermal-v385/README.md): θBA ≈ 19 °C/W. At 25 °C ambient, SoC Tj is 43 °C idle, 68 °C typical and 112 °C at 3.5 W full load, so sustained full load relies on mainline throttling (60/70 °C trips) or a heatsink on U1. Power and θJB are assumptions; measure at bring-up.
 - [~] R7.02 [Uniform feed sweep](rf-v328/sensitivity.json) spans 44.21–58.79 Ω. Check the launch, matching and sensitivity under load.
 
 ## R8 Factory DFM, assembly and package (carry 07.x/08.x)

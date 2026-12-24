@@ -774,3 +774,6 @@ Scratch only; board stays at cbfc9b15. All 8 HDMI balls fanned out (REA v385 #25
 
 ## 24 Dec 2026 · Boot, DRAM rail and Wi-Fi LPO
 Board unchanged (cbfc9b15). Datasheet and U-Boot source review. The fitted LPO oscillator totals ±43 ppm against the AP6212's ±30 ppm; the Epson TG-3541CE (C1987384, ≈ ±10.4 ppm) replaces it at placement time, with WL_REG_ON held low ≥ 1 s for its start-up. AXP313A DCDC3 default is OTP-customized; SPL sets it before DRAM init, and the AXP313 Kconfig default (1100 mV) is too low, so a draft defconfig based on the YuzukiHD Chameleon sets 1500 mV first (the K4B4G1646E is 1.35/1.5 V dual rated), then 1360. [Evidence](docs/rescope/boot-v385/README.md). Hold.
+
+## 24 Dec 2026 · Still-air thermal estimate
+Board unchanged (cbfc9b15). Lumped model: θBA ≈ 19 °C/W (two-sided convection and radiation; 6L copper gives fin efficiency 0.9). At 25 °C ambient, SoC Tj is 43 °C idle, 68 °C typical and 112 °C at 3.5 W full load (40 °C ambient: 127 °C). Sustained full load needs mainline throttling or a U1 heatsink; the board would otherwise pass the DRAM's 85 °C limit. Not a PCB change. Power figures are assumptions to measure at bring-up. [Evidence](docs/rescope/thermal-v385/README.md). Hold.
