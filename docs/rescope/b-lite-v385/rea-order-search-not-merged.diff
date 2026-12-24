@@ -1,0 +1,146 @@
+diff --git a/src/rea_hardware/hsroute.py b/src/rea_hardware/hsroute.py
+index e97f35a..5b8ecf8 100644
+--- a/src/rea_hardware/hsroute.py
++++ b/src/rea_hardware/hsroute.py
+@@ -1811,6 +1811,56 @@ def _selected_jobs(all_nets, nets, exact):
+     return sorted(pairs), sorted(lone)
+ 
+ 
++ORDER_SEARCH_JOBS = int(os.environ.get("REA_ORDER_SEARCH_JOBS", "5"))  # groups up to this many jobs get an order search
++ORDER_SEARCH_MAX = int(os.environ.get("REA_ORDER_SEARCH_MAX", "24"))  # orders tried at most per group
++
++
++def best_order(todo: list, route_all, deadline: float | None = None,
++               jobs_max: int | None = None, orders_max: int | None = None) -> tuple[list, list, int]:
++    """Route a group's jobs in the order that connects the most of them.
++
++    ``route_all(order)`` routes the jobs in that order and returns ``(got, bad)`` with the board restored. First the
++    failures go first (a cheap negotiation, three attempts). If something still fails and the group is small (a
++    four-lane HDMI bundle), other orders are tried up to ``orders_max``: the first pair routed takes the shortest
++    path and can seal its neighbours in, so which goes first decides how many fit (v386). Returns the best
++    ``(got, bad)`` and the number of orders tried."""
++    from itertools import permutations
++    jobs_max = ORDER_SEARCH_JOBS if jobs_max is None else jobs_max
++    orders_max = ORDER_SEARCH_MAX if orders_max is None else orders_max
++    key = lambda order: tuple(tuple(ns) for ns, _ in order)
++    seen: set = set()
++    best = None
++    order = list(todo)
++    last_bad: set = set()
++    for attempt in range(3):
++        got, bad = route_all(order)
++        seen.add(key(order))
++        if best is None or len(got) > len(best[0]):
++            best = (got, bad)
++        if not bad:
++            return got, bad, len(seen)
++        failed = [(ns, lay) for ns, lay, _ in bad]
++        if attempt and {tuple(x) for x, _ in failed} == last_bad:
++            break  # routing the failures first did not help
++        if deadline and time.time() > deadline:
++            return best[0], best[1], len(seen)
++        last_bad = {tuple(x) for x, _ in failed}
++        order = failed + [(ns, lay) for ns, lay in order if (ns, lay) not in failed]
++    if 2 <= len(todo) <= jobs_max:
++        for perm in permutations(todo):
++            if len(seen) >= orders_max or (deadline and time.time() > deadline):
++                break
++            if key(perm) in seen:
++                continue
++            seen.add(key(perm))
++            got, bad = route_all(list(perm))
++            if len(got) > len(best[0]):
++                best = (got, bad)
++            if not bad:
++                break
++    return best[0], best[1], len(seen)
++
++
+ def route_groups(pcb: str | Path, groups: list, plan: dict | None = None, only: list[str] | None = None,
+                  nets: list[str] | None = None, layers: list[str] | None = None, st: Settings | None = None,
+                  verify: bool = True, dry_run: bool = False, log=print, max_seconds: float | None = 600,
+@@ -1921,14 +1971,12 @@ def route_groups(pcb: str | Path, groups: list, plan: dict | None = None, only:
+                 report["skipped"].append({"group": name, "nets": ns, "why": "already has copper"})
+             else:
+                 todo.append((ns, lay))
+-        best = None
+-        order = todo
+-        last_bad: set = set()
+-        for attempt in range(3):  # rip up the group and route its failures first (a cheap negotiation)
++        lane = _is_lane(name) and getattr(by.get(name), "kind", "") != "diff_pairs"
++
++        def route_all(order, name=name, lane=lane):
+             snap = (list(bd.tracks), list(bd.vias))
+             got, bad = [], []
+             prev = None  # the lane-mate routed last (ribbon, v182)
+-            lane = _is_lane(name) and getattr(by.get(name), "kind", "") != "diff_pairs"
+             for ns, lay in order:
+                 done, why = _route_job(router, bd, ns, lay, escape_of.get(name),
+                                        _vb(by, name, ns), prev if lane else None)
+@@ -1940,19 +1988,13 @@ def route_groups(pcb: str | Path, groups: list, plan: dict | None = None, only:
+                     got.append((ns, done))
+                 else:
+                     bad.append((ns, lay, why))
+-            if best is None or len(got) > len(best[0]):
+-                best = (got, bad)
+             bd.tracks, bd.vias = snap
+-            if not bad:
+-                break
+-            failed = [(ns, lay) for ns, lay, _ in bad]
+-            if attempt and {tuple(x) for x, _ in failed} == last_bad:
+-                break  # routing the failures first did not help: they are blocked, not crowded out
+-            if max_seconds and time.time() - t0 > max_seconds:
+-                break
+-            last_bad = {tuple(x) for x, _ in failed}
+-            order = failed + [(ns, lay) for ns, lay in order if (ns, lay) not in failed]
+-        got, bad = best or ([], [])
++            return got, bad
++
++        deadline = t0 + max_seconds if max_seconds else None
++        got, bad, tried = best_order(todo, route_all, deadline=deadline)
++        if tried > 3:
++            log(f"  {name}: tried {tried} orders, best routes {len(got)} of {len(todo)}")
+         group_results = []
+         for ns, done in got:
+             for r in done:
+diff --git a/tests/test_core.py b/tests/test_core.py
+index 856bf6a..2b021a6 100644
+--- a/tests/test_core.py
++++ b/tests/test_core.py
+@@ -14189,3 +14189,36 @@ def test_v385_fanout_uses_an_empty_ball_site_when_the_diagonals_are_taken():
+     (v,) = plan["vias"]
+     assert (round(v["x"], 3), round(v["y"], 3)) == (round(10 + 2 * 0.65, 3), 10.0)  # the empty site
+     assert plan["stubs"][0]["b"] == (round(v["x"], 4), round(v["y"], 4))
++
++
++def test_v386_hs_route_searches_pair_orders_when_failures_first_is_not_enough():
++    """Tau Zero HDMI (24 Dec): each TMDS pair takes the shortest path and seals a neighbour in, so how many of the
++    four route depends on which goes first. Routing the failures first stalls at 3 of 4; an order search finds the
++    order that fits all four."""
++    from rea_hardware import hsroute
++    seals = {"J1": {"J4"}, "J4": {"J2"}, "J2": {"J3"}}  # routing the key first blocks the values
++    jobs = [([j], ["In2.Cu"]) for j in ("J1", "J2", "J3", "J4")]
++    orders = []
++
++    def route_all(order):
++        orders.append([ns[0] for ns, _ in order])
++        got, bad, done = [], [], set()
++        for ns, lay in order:
++            if any(ns[0] in seals.get(d, ()) for d in done):
++                bad.append((ns, lay, "sealed in"))
++            else:
++                got.append((ns, ["ok"]))
++                done.add(ns[0])
++        return got, bad
++
++    got, bad, tried = hsroute.best_order(jobs, route_all)
++    assert not bad and len(got) == 4
++    assert [ns[0] for ns, _ in got] == ["J3", "J2", "J4", "J1"]
++    assert tried > 3  # the three failures-first attempts alone leave one pair out
++    assert orders[:3] == [["J1", "J2", "J3", "J4"], ["J3", "J4", "J1", "J2"], ["J2", "J3", "J4", "J1"]]  # v385
++    # large groups (a DDR byte lane) keep the cheap negotiation only
++    orders.clear()
++    many = [([f"N{i}"], ["F.Cu"]) for i in range(6)]
++    seals.update({"N0": {"N1"}})
++    got, bad, tried = hsroute.best_order(many, route_all)
++    assert tried <= 3 and len(orders) <= 3

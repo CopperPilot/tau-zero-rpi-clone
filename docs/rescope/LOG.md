@@ -777,3 +777,6 @@ Board unchanged (cbfc9b15). Datasheet and U-Boot source review. The fitted LPO o
 
 ## 24 Dec 2026 · Still-air thermal estimate
 Board unchanged (cbfc9b15). Lumped model: θBA ≈ 19 °C/W (two-sided convection and radiation; 6L copper gives fin efficiency 0.9). At 25 °C ambient, SoC Tj is 43 °C idle, 68 °C typical and 112 °C at 3.5 W full load (40 °C ambient: 127 °C). Sustained full load needs mainline throttling or a U1 heatsink; the board would otherwise pass the DRAM's 85 °C limit. Not a PCB change. Power figures are assumptions to measure at bring-up. [Evidence](docs/rescope/thermal-v385/README.md). Hold.
+
+## 24 Dec 2026 · B-lite trial
+Scratch only; board stays at cbfc9b15. UD1 and 15 bottom parts moved 2.0 mm south: 0 DRC errors, DDR reroutes 49/49 with `hs-route`. HDMI's connector end needed the clamps 0.6 mm south and an F.Cu GND strip instead of the via row; then 3 of 4 pairs route in lane order with DDR unrouted. HTX2_P (U1.C19) stays sealed in every order, and the routes use In2 over UD1 that DDR needs. A pair-order search in REA was tried and not merged (no gain, 8× time). [Evidence](docs/rescope/b-lite-v385/README.md). Hold.
