@@ -53,3 +53,38 @@ move first. REA v384 ([#249](https://github.com/CopperPilot/rea-hardware/pull/24
 
 The low-speed group (12) is congestion left of U1 around UART0_TX_PH0, UW1 and J1. It needs the same kind of
 area rework after the HDMI decision, because both areas share In2.Cu.
+
+## Follow-up the same day: option A tested (scratch copies)
+
+What worked:
+
+- **All eight HDMI balls fanned out.** With the blocking signal nets and the RF line unrouted, 7 of 8 balls got
+  dog-bone vias. Then the +3V3_VCC_IO feed on B.Cu (RP5.1 to E18's via) moved from y 97.725 to y 97.45. It ran
+  over the empty row-21 sites, and with it moved, D21 got its via in empty site C21. REA v385
+  ([#250](https://github.com/CopperPilot/rea-hardware/pull/250)) adds empty-site fan-out to the pipeline.
+- **The clamp ground vias straightened.** Each clamp's GND via now sits straight below its GND pad at 0.3/0.15 mm.
+  Before, ED21's via sat in the ED22–ED21 gap and two others were 0.45 mm. This opens a one- or two-track channel
+  between most clamps.
+- **USB1 cleared off In2.Cu.** The USB1 pair and VBUS ran on In2.Cu across the top of the HDMI escape, from
+  TYPEC2 to U1 M19/M20. With them unrouted, each HDMI pair routes on its own as a coupled In2.Cu stripline over
+  the DDR: HTX1, HTX2 and HTXC each completed alone.
+
+What fails:
+
+- **No two pairs fit together, in any order, as a group, or with avoid boxes.** The reason is topological. U1's
+  balls run HTX2, HTX1, HTX0, HTXC west to east (columns C–F), and the connector clamps run in the same order. The
+  only free channel is an arch: north out of U1, east over the DDR, then south to the clamps. An arch on one layer
+  reverses lane order, so the lanes would arrive mirrored and every pair would have to cross every other.
+- **The only planar fix is an S-shaped path.** It would drop south past the clamp row and enter the clamps from
+  below through the new GND-via gaps. Forcing that path (avoid boxes over the west and north approaches) routes
+  nothing: the south band (x 154–166, y 99–102) holds DDR CA copper on all three signal layers (DDR_ODT and DDR_A0
+  on In2.Cu, address lines on F.Cu and B.Cu) and the length-matched SD bus (SDC0_D0, SDC0_D2).
+- **HTX0 is also boxed in at the connector.** The +3V3_VCC_IO feed on B.Cu runs under its clamp, so there is no
+  via spot next to ED26.
+
+## Conclusion
+
+Option A as scoped does not close HDMI. Closing it also means re-routing DDR CA copper and the SD bus south of the
+connector, which makes it about as big as option B (re-place U1/DDR so lane order doesn't flip). That is a
+placement decision for the owner. The board stays at cbfc9b15. The fan-out, GND-via and +3V3 moves above are
+recorded here and in REA v385 for whichever option goes ahead.
