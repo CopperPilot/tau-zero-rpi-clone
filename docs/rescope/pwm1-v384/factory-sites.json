@@ -1,0 +1,114 @@
+[
+ {
+  "label": "63b15654",
+  "index": 12,
+  "check": "Pad spacing",
+  "level": "danger",
+  "sites": [
+   {
+    "layer": "Top copper",
+    "x_mm": 146.45,
+    "y_mm": 90.7,
+    "value": "0.1mm",
+    "objects": [
+     "rect9.84252x11.811",
+     "rect9.84252x11.811"
+    ]
+   },
+   {
+    "layer": "Top copper",
+    "x_mm": 146.45,
+    "y_mm": 91.3,
+    "value": "0.1mm",
+    "objects": [
+     "rect9.84252x11.811",
+     "rect9.84252x11.811"
+    ]
+   },
+   {
+    "layer": "Top copper",
+    "x_mm": 144.14,
+    "y_mm": 108.73,
+    "value": "0.1mm",
+    "objects": [
+     "r10.0787",
+     "r13.7795"
+    ]
+   }
+  ]
+ },
+ {
+  "label": "63b15654",
+  "index": 17,
+  "check": "Via to pad",
+  "level": "danger",
+  "sites": [
+   {
+    "layer": "Top copper",
+    "x_mm": 141.71,
+    "y_mm": 112.94,
+    "value": "0.04mm",
+    "objects": [
+     "r9.84252",
+     "i274x.RoundRect.d26"
+    ]
+   }
+  ]
+ },
+ {
+  "label": "db985286",
+  "index": 12,
+  "check": "Pad spacing",
+  "level": "danger",
+  "sites": [
+   {
+    "layer": "Top copper",
+    "x_mm": 146.45,
+    "y_mm": 90.7,
+    "value": "0.1mm",
+    "objects": [
+     "rect9.84252x11.811",
+     "rect9.84252x11.811"
+    ]
+   },
+   {
+    "layer": "Top copper",
+    "x_mm": 146.45,
+    "y_mm": 91.3,
+    "value": "0.1mm",
+    "objects": [
+     "rect9.84252x11.811",
+     "rect9.84252x11.811"
+    ]
+   }
+  ]
+ },
+ {
+  "label": "db985286",
+  "index": 24,
+  "check": "Silkscreen line width",
+  "level": "warning",
+  "sites": [
+   {
+    "layer": "Top silkscreen",
+    "x_mm": 141.4,
+    "y_mm": 113.15,
+    "value": "0.12mm",
+    "objects": [
+     "r4.72441",
+     "null"
+    ]
+   },
+   {
+    "layer": "Top silkscreen",
+    "x_mm": 171.05,
+    "y_mm": 94.02,
+    "value": "0.12mm",
+    "objects": [
+     "r4.72441",
+     "null"
+    ]
+   }
+  ]
+ }
+]
