@@ -90,3 +90,40 @@ its ball field on In2 (the "split exit" as chosen). So far they have no room, be
 north edge of the field where they would come out. Next: reserve the field-threading pairs' path first (route HTX1 and
 HTXC as single traces through the field, then HTX0 and HTX2 in the corridor), or move the corridor pairs' entry west
 of x 138.
+
+## Lane assignment (24 Dec, REA v386/v387)
+
+**Why the router stops at 2 pairs.** At U1, the pairs leave west to east in the order HTX2 (column C), HTX1 (D),
+HTX0 (E), HTXC (F). The path runs north, then east, then south into the clamps, and those two right turns reverse the
+order. West to east at the clamps the pairs must arrive as HTX1, HTX0, HTX2, HTXC. Two pairs can share a layer only if
+the reversal leaves them in the connector's order, and only {HTX2, HTX1} and {HTX2, HTX0} pass. HTXC is compatible
+with no other pair. So no two-layer split of the four pairs can work. It takes three layers (or a lane passing under
+the other pairs' clamp ends).
+
+**Capacity at TYPEC2's rear slot (x 143.9):** F.Cu takes 2 pairs and In2 takes 1. That gives this assignment:
+
+| pair | layer | why |
+|---|---|---|
+| HTX2, HTX1 | F.Cu (In2 only at the ends) | the only compatible F.Cu pair; C19 and the ED20 clamp need In2 to escape |
+| HTX0 | In2 stripline | the In2 corridor holds one pair |
+| HTXC | B.Cu, over In4 | the TMDS clock runs at a tenth of the data rate, so it is the best pair for the weaker reference |
+
+For HTXC to reach B.Cu, a 10-segment +1V8 / REXT B.Cu stub beside the HDMI corner was ripped up; it has to be
+rejoined. The lanes were enforced with per-layer regions (REA v386), and v387 (#252) stops the search placing vias
+inside those regions.
+
+| trial | result |
+|---|---|
+| Y1: HTXC B, HTX0 In2, then HTX2/HTX1 F only | HTXC + HTX0 route (`Y1z.png`); HTX2/HTX1 sealed at their ends on F.Cu |
+| A3: HTX2, HTX1 F+In2 first | HTX2 + HTX1 route |
+| B1: A3 + rip + HTXC B.Cu | 3 of 4; HTX0 boxed in because HTX2/HTX1 took In2 (`B1z.png`) |
+| C1–C4 (v386) / E1–E4 (v387), lane regions | 1, 2, 2, 3 → 3, 3, 3, 2 of 4 (`E1.png`) |
+
+**Not promoted.** The 3-of-4 results detour over UD1 (HTX0 on In2 at y ≈ 100.7, HTXC on F.Cu south of the clamps),
+which is the DRAM's space. The next step is to draw the lanes directly, using the assignment above:
+1. HTX2 + HTX1 on F.Cu hugging TYPEC2's pad edge (centres at y ≈ 96.70 / 96.95 and 97.20 / 97.45).
+2. HTX0 on the In2 corridor.
+3. HTXC dropping to B.Cu at its fan-out vias.
+
+Move the two dog-bone vias in the F.Cu corridor (HTXC_N at 140.45, 97.50 and the one at 143.6, 97.6). Then reroute
+DDR and confirm it still routes 49/49.
