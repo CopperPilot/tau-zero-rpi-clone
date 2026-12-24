@@ -36,3 +36,23 @@ Fabrication hold.
 - Four orders on the corrected board: 2, 2, 2 and **3 of 4**. In the best order (HTX1, HTXC, HTX0, then HTX2) HTX1 takes the In2 via sites beside HTX2's legs at the connector ([plot](connector_end_order_v.png)). The autorouted pairs also loop past the connector and run over UD1, so even 4 of 4 from this router would not be usable copper.
 
 Conclusion: the TMDS bundle needs hand-placed geometry. Fix the escape vias of the eight balls and one In2 lane per pair, in order, from U1 to the moved clamps, then let DDR and the low-speed nets route around it. Fabrication hold.
+
+## Room for the east leg north of U1 (24 Dec)
+
+Measured on the scratch board at the TYPEC2 rear shield slot (pad 4, 143.92 / 95.39, 1.06 × 2.1 mm). This is the narrowest point of the leg from the U1 TMDS balls toward the clamps.
+
+| Layer | Bounded by | Free | Pairs (0.1/0.15/0.1, 0.09 mm apart) |
+|---|---|---|---|
+| F.Cu | TYPEC2 SMD pads (bottom edge ≈ 96.7) / U1 row-21 pads (top ≈ 97.69) | 0.99 mm | 2 at the bare minimum (needs 0.97) |
+| In2.Cu | slot pad (bottom 96.44) / U1 top-row vias (top ≈ 97.35) | 0.91 mm | 1 |
+| In4.Cu | split power pours | — | 0 without cutting the planes |
+| B.Cu | bottom-side parts under U1's north edge | — | 0 |
+
+North of the slot, between it and the front slots (y 92.1–94.3), there is 2.2 mm. That is enough for four pairs, but it runs 1–3 mm from ANT1 (146.3–146.6, 90.5–91.2) and through the RF feed area, so it is not usable.
+
+**Result:** B-lite fixes the turn order and the DRAM side, but at most 2–3 pairs can leave U1's north edge at minimum spacing. Four in-order TMDS pairs do not fit this exit. Closing HDMI needs one of:
+- (a) a second exit for two pairs through U1's own ball field on In2 (single traces per channel, decoupled pairs for about 4 mm);
+- (b) full option B, re-placing U1/UD1 so the TMDS corner faces the connector without TYPEC2 above it;
+- (c) moving TYPEC2's rear slots (a different USB-C part) to widen the In2 strip.
+
+Fabrication hold.
