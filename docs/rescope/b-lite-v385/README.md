@@ -56,3 +56,17 @@ North of the slot, between it and the front slots (y 92.1–94.3), there is 2.2 
 - (c) moving TYPEC2's rear slots (a different USB-C part) to widen the In2 strip.
 
 Fabrication hold.
+
+## Option (c): a USB-C part that widens the In2 strip (24 Dec)
+
+TYPEC2 is the HRO TYPE-C-31-M-12 (C165948). It has four THT shell legs; the rear pair (0.65 × 1.7 mm slots) sits 4.18 mm behind the front pair.
+
+Two common JLC-stocked alternatives have the same leg pattern (front slots 0.65 × 1.4 mm, rear slots 0.65 × 1.7 mm, 4.17–4.18 mm apart, 5.78 mm across, recommended layout per their drawings):
+- [SHOU HAN TYPE-C 16PIN 2MD(073), C2765186](https://jlcpcb.com/partdetail/C2765186)
+- [SHOU HAN TYPE-C16PIN, C393939](https://www.lcsc.com/datasheet/lcsc_datasheet_1912111437_SHOU-HAN-TYPE-C16PIN_C393939.pdf)
+
+That spacing is common to the 16-pin top-mount family, so a like-for-like swap does not move the rear slot. Option (c) therefore means a different mounting style:
+- a short-body part (rear legs and pads move about 0.8 mm toward the edge, so the In2 strip grows from 0.91 to about 1.7 mm, about two more pairs); or
+- a sink (mid-mount) part, which needs a board cutout at the edge.
+
+Either changes the TYPEC2 footprint and must keep the Pi Zero port position. Not chosen; listed for the owner's decision. Fabrication hold.
