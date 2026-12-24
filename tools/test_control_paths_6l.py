@@ -9,8 +9,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def test_controls_survive_refill_and_have_explicit_copper_paths():
     report = inspect()
-    assert len(report["refill"]["connections"]) == 152
-    assert len(report["routes"]) == 114
+    assert len(report["refill"]["connections"]) == 157
+    assert len(report["routes"]) == 121
     assert {"U1.C5-UW1.14", "U1.C5-RW4.2", "UW1.14-RW4.2"} <= report["routes"].keys()
     assert {"U1.A6-R33.2", "R33.1-UW1.17", "U1.A8-UW1.13",
             "U1.C7-UW1.16", "U1.C6-UW1.18"} <= report["routes"].keys()
@@ -36,6 +36,13 @@ def test_controls_survive_refill_and_have_explicit_copper_paths():
         assert (source, pad) in pairs and (source, flex) in pairs
         assert report["routes"][source + "-" + pad]["max_mm"] == limit
         assert report["routes"][source + "-" + flex]["max_mm"] == 42.
+    for start, end, budget in [("U1.L18", "ED17.2", 39.), ("U1.L18", "J1.14", 49.),
+                               ("ED17.2", "J1.14", 11.), ("U6.1", "RE1.1", 9.),
+                               ("U1.J21", "J1.20", 46.5), ("U1.J21", "ED18.1", 52.),
+                               ("ED18.1", "J1.20", 8.5)]:
+        assert (start, end) in pairs
+        path = report["routes"][start + "-" + end]
+        assert path["passed"] and path["max_mm"] == budget and 0 < path["mm"] <= budget
     assert ("U1.A4", "UW1.43") in pairs
     for source, limit in [("U1.C4", 10.), ("R6.2", 11.)]:
         assert (source, "UW1.44") in pairs
