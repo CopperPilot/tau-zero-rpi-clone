@@ -180,3 +180,49 @@ as on the main board. USB1_DM (A7) has no legal 0.3 mm spot there: an In2 +3V3_V
 **Still to do on this scratch line:** USB0/USB3 (the same In4 crossing), HDMI DDC/CEC/HPD, SD, audio, TV_OUT and the
 remaining low-speed nets (about 100 opens). Then refill, ERC, parity and a JLCDFM run. Promote only if it beats
 cbfc9b15. Fabrication hold.
+
+## TYPEC2 unblocked, USB0/USB1 routed, bulk join to 60 opens (25 Dec, REA v390-v392)
+
+Scratch board, not promoted: `/media/NG/hs-routing-2026-12-04/b-lite-scratch/usb-bulk61/` (61 opens) and `/dev/shm/perm/usb-60.kicad_pcb` (60). Starting point: HDMI 4/4 + DDR 49/49 + power joins. Real board unchanged: cbfc9b15, 26 opens.
+
+**TYPEC2 escapes.** [scripts/typec2.py](scripts/typec2.py) removes the In2 +3V3_VCC_IO diagonal, the GND via at 140.15,95.135 and a +1V8 In2 stub. It then places USB1 D- vias north of A7/B7, joined on In4, and an ED12 D- row on B.Cu east to a via at (144.75, 96.35); D+ goes from B6/A6 to ED12.3/.4 on B.Cu. [scripts/typec2fix.py](scripts/typec2fix.py) clears that via's conflicts (+1V8 via 145.04,96.04 and the GND tap 144.19,97.87). DDR_A7 was re-routed off the USB1_DP site, and a +1V8 via and a duplicate +1V35 via were removed.
+- USB1: `hs-route --nets 'USB1_D*' --layers F.Cu,In2.Cu,In4.Cu,B.Cu` routed both nets, 0 DRC errors ([U1usb.png](U1usb.png)).
+- USB0: the pair route failed (sealed by +5V/GND/PWRON/TYPEC1_CC1). `join` DP first, then DM on all four layers, closed it: 23.3/22.3 mm, about 1 mm skew, fine for USB 2.0.
+- USB3 (U1 L19/L20 to the 24-pin FPC J1) is still open: blocked by HTX0 on In2 and by the WL_XTAL_OUT/EPHY/UART0 corridor.
+
+**Bulk join of the low-speed nets.** `join --nets '*' --keep-nets 'HTX*,DDR_*,USB0*,USB1*,HSDA,HSCL,+*,GND'`:
+
+| Layers | Result |
+|---|---|
+| F, In2, In4, B | 92 -> 64 opens, rejected after 13 min: In4 tracks split the +0V9_VDD_CPU, +1V35 and +3V3 pours, even with power copper locked |
+| F, In2, B | **92 -> 61, kept** (0 errors, no splits) |
+| F, In2, B with `--may-move auto` | 61 -> 60 in 52 min (exhausted) |
+
+In4 is not a signal layer on this board. Under U1 it is fully poured: +0V9_VDD_CPU, +0V9_VDD_SYS, +1V35 over the DDR, and the +3V3 flood. The +0V9_VDD_CPU path from the PMIC inductor LP2 to the U1 core balls is also fragile on the surface: four signal vias together in the west ball field (BT_PCM_DOUT, PWM3, I2C1_SDA, GPIO_PI2) cut LP2 off.
+
+**Remaining 60 opens** ([O60.png](O60.png)):
+- SD south-east (~16)
+- West, U1 to FPC/audio: LINEOUT L/R, TV_OUT, LRADC, EPHY, USB3
+- North: TYPEC2 CC1/CC2, HDMI DDC/CEC/HPD
+- South: header GPIO/SPI/UART/PWM
+
+**SD is a capacity block, not a router problem.** The real board ran SD east on In2 (D0-D3, CMD) under the old DDR position. In B-lite that In2 corridor carries the re-routed DDR.
+- SD join on all four layers: pathfinder 9 -> 2 joins, but the stitch repair put 8 blind vias on power nets (REA bug, fixed in v392).
+- Rerun on v392: through via, 0 errors, 60 -> 57, but the +0V9_VDD_CPU pour split.
+- With In4 kept out of both core pours (`--avoid ...@In4.Cu`, REA v391): SD routes completely (5 -> 0 joins), but crossing the DDR area on In4 splits +1V35_VCC_DRAM into 3 pieces and +0V9_VDD_SYS into 2. Rejected.
+
+Options for the next session:
+- **a)** Redraw the In4 power split so the +1V35 pour wraps around an SD channel (south edge, y 113-115). This also gives a chance to fix the +1V35 drop (34.7 mV).
+- **b)** Run SD on B.Cu around UD1, moving bottom decouplers.
+- **c)** Change the stackup to F / GND / sig / sig / GND / B with power as surface pours. This is a full re-route.
+
+Option a is the smallest step. The B-lite move is not yet better than cbfc9b15 (26 opens), so the real board stays.
+
+REA this stretch:
+- v390 (#255): `hs-route` rolls back a pair that seals open pads' escapes. On hdmi-pre it names USB3/HSDA/TV_OUT/LINEOUTR/EPHY_RXN.
+- v391 (#256): `join --avoid x,y,x,y@layer` crashed.
+- v392 (#257): `stitch` placed blind vias on a through-only board.
+
+LPO: the TG-3541CE footprint (`lcsc:OSC-SMD_10P-L3.2-W2.5-BL-1`) imports with `rea-hw lcsc-part C1987384`, and its pins match the boot-v385 table. The swap goes in with the placement work.
+
+Fabrication hold.
