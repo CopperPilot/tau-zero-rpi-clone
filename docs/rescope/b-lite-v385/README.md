@@ -70,3 +70,23 @@ That spacing is common to the 16-pin top-mount family, so a like-for-like swap d
 - a sink (mid-mount) part, which needs a board cutout at the edge.
 
 Either changes the TYPEC2 footprint and must keep the Pi Zero port position. Not chosen; listed for the owner's decision. Fabrication hold.
+
+## Split exit trials with REA v386 (24 Dec)
+
+REA v386 (rea-hardware #251) lets an `--avoid` region name its layers. Every trial starts from the B-lite scratch
+board (UD1 2 mm south, clamps moved, GND strip, DDR unrouted) with HTX1 unrouted. The trials run on scratch only; the
+real board is unchanged. Scratch boards are copied to `/media/NG/hs-routing-2026-12-04/b-lite-scratch/`.
+
+| order (layers) | regions | result |
+|---|---|---|
+| HTX1 (F.Cu only), then HTX2 | none | HTX1 fails at ED20.1 (v385) |
+| HTX1 (F+In2), then HTX2 | `134,95.6,143,97.45@In2.Cu` | HTX1 2/2, then HTX2 sealed at HDMI1.3 |
+| HTX2, HTX1, HTX0, HTXC | none | 2/4; HTX1 loops through the DDR field on In2 (`S2.png`) |
+| HTX0, HTXC, HTX2, HTX1 | DDR field `143.5,99.6,160,113@In2.Cu\|F.Cu` | 2/4: HTX0 on F.Cu and HTX2 on In2 go east in the corridor B-lite freed (`T1.png`) |
+| HTXC first | same | HTXC 2/2, then 0 of the other three |
+
+Finding: the corridor north of U1 holds one pair per signal layer, so two pairs. The other two must leave U1 through
+its ball field on In2 (the "split exit" as chosen). So far they have no room, because the corridor pairs pass over the
+north edge of the field where they would come out. Next: reserve the field-threading pairs' path first (route HTX1 and
+HTXC as single traces through the field, then HTX0 and HTX2 in the corridor), or move the corridor pairs' entry west
+of x 138.
