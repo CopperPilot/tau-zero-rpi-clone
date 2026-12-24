@@ -4,7 +4,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 
-from rea_hardware import rail_islands, routing
+from rea_hardware import rail_islands, route_paths, routing
 from rea_hardware.gates import ddr, local_power
 
 BOARD = Path(__file__).resolve().parents[2] / "hardware/tau-zero-rpi-clone.kicad_pcb"
@@ -21,12 +21,17 @@ CONTACTS = {
     "TF1.9": ["U1.K2", "ED10.4", "RC3.2"],
     "RS9.1": ["RS7.1"],
     "U1.B7": ["RW5.2"],
-    # ED18 has a custom SMD land. Require both contacts independently of timing support.
-    "U1.J21": ["J1.20", "ED18.1"],
 }
 # Branch-length budgets in mm for regression screening on this layout.
 # They include the traversed barrel, and do not imply timing signoff.
 THROUGH = {("U1.D1", "R38.2"): "U61.1", ("U1.F19", "RH13.2"): "Q4.2"}
+# REA v380 resolves ED18 and the eFuse enable polygon lands. Keep all
+# three contacts on each flex signal in the refill and length checks.
+SIGNAL_PATHS = {
+    ("U1.L18", "ED17.2"): 39., ("U1.L18", "J1.14"): 49., ("ED17.2", "J1.14"): 11.,
+    ("U6.1", "RE1.1"): 9.,
+    ("U1.J21", "J1.20"): 46.5, ("U1.J21", "ED18.1"): 52., ("ED18.1", "J1.20"): 8.5,
+}
 ROUTES = [
     # Status drive path, both clocks in the escape,
     # the separate pull-up leg and the local 3.3 V feed.
@@ -129,6 +134,8 @@ def inspect(path=BOARD):
         if pins.get(pin) != expected:
             raise ValueError(f"Unexpected status LED net at {pin}, expected {expected}")
     for net, expected in {
+        "LRADC": {"U1.L18", "ED17.2", "J1.14"},
+        "EF_EN": {"U6.1", "RE1.1"},
         "PWM1_PI11": {"U1.K4", "DP40.32"},
         "LINEOUTL": {"U1.G19", "J1.22", "ED17.4"},
         "LINEOUTR": {"U1.G20", "J1.23", "ED17.5"},
@@ -158,6 +165,17 @@ def inspect(path=BOARD):
             result.update(error=str(exc), passed=False)
         else:
             result.update(mm=round(measured, 6), passed=measured <= limit)
+    measured_paths = route_paths.measure(path, SIGNAL_PATHS, max_mm=SIGNAL_PATHS)
+    if measured_paths["board_sha256"] != sha256(path.read_bytes()).hexdigest():
+        raise ValueError("PCB changed during signal checks")
+    for channel in measured_paths["paths"]:
+        key = tuple(channel["pads"])
+        pairs.append(key)
+        lengths["-".join(key)] = dict(
+            max_mm=SIGNAL_PATHS[key], mm=channel.get("board_mm"),
+            transitions=channel.get("transitions"),
+            passed=channel["complete"] and channel["within_limit"],
+        )
     for (a, b), pin in THROUGH.items():
         if (a, pin) not in pairs or (pin, b) not in pairs:
             raise ValueError("Intermediate route contacts must be checked separately")
@@ -165,7 +183,7 @@ def inspect(path=BOARD):
     complete = (report["stable"] and len(report["connections"]) == len(pairs)
                 and all(row["connected"] for row in report["connections"]))
     return dict(board_sha256=sha256(path.read_bytes()).hexdigest(), refill=report, routes=lengths,
-                passed=complete and all(row["passed"] for row in lengths.values()))
+                passed=complete and measured_paths["passed"] and all(row["passed"] for row in lengths.values()))
 
 
 if __name__ == "__main__":
