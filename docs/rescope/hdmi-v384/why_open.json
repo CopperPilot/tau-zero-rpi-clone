@@ -1,0 +1,1142 @@
+[
+ {
+  "net": "+1V35_VCC_DRAM",
+  "kind": "power",
+  "pieces": 2,
+  "where": [
+   {
+    "part": "UD1",
+    "x": 154.75,
+    "y": 105.91
+   },
+   {
+    "part": "LP3",
+    "x": 135.29,
+    "y": 99.65
+   }
+  ],
+  "status": "needs room (chain)",
+  "may_move": [
+   "UART0_TX_PH0"
+  ],
+  "movers_fit": false,
+  "then": {
+   "UART0_TX_PH0": [
+    "DXOUT",
+    "BT_PCM_DIN",
+    "SDC0_D2",
+    "SPI1_CS1_N"
+   ]
+  },
+  "next": "rea-hw join <pcb> --nets '+1V35_VCC_DRAM' --may-move 'UART0_TX_PH0,DXOUT,BT_PCM_DIN,SDC0_D2,SPI1_CS1_N,+0V9_VDD_CPU,+0V9_VDD_SYS,+1V35_VCC_DRAM,+1V8,+3V3,+3V3_VCC_IO,+5V'"
+ },
+ {
+  "net": "+3V3_VCC_IO",
+  "kind": "power",
+  "pieces": 2,
+  "where": [
+   {
+    "part": "RH14",
+    "x": 150.6,
+    "y": 98.41
+   },
+   {
+    "part": "RS7",
+    "x": 137.43,
+    "y": 99.1
+   }
+  ],
+  "status": "routes now",
+  "next": "rea-hw join <pcb> --nets '+3V3_VCC_IO'"
+ },
+ {
+  "net": "BT_PCM_DOUT",
+  "kind": "signal",
+  "pieces": 2,
+  "where": [
+   {
+    "part": "UW1",
+    "x": 127.05,
+    "y": 113.24
+   },
+   {
+    "part": "U1",
+    "x": 138.18,
+    "y": 105.62
+   }
+  ],
+  "status": "needs room (chain)",
+  "may_move": [
+   "SPI1_CS1_N",
+   "UART0_TX_PH0",
+   "WL_REG_ON"
+  ],
+  "movers_fit": false,
+  "then": {
+   "SPI1_CS1_N": [
+    "DXOUT",
+    "BT_PCM_DIN",
+    "GPIO_PI0",
+    "GPIO_PI15",
+    "GPIO_PI16",
+    "PWM1_PI11"
+   ],
+   "UART0_TX_PH0": [
+    "DXOUT",
+    "BT_PCM_DIN"
+   ],
+   "WL_REG_ON": [
+    "SPI0_CLK",
+    "BT_REG_ON"
+   ]
+  },
+  "next": "rea-hw join <pcb> --nets 'BT_PCM_DOUT' --may-move 'SPI1_CS1_N,UART0_TX_PH0,WL_REG_ON,DXOUT,BT_PCM_DIN,GPIO_PI0,GPIO_PI15,GPIO_PI16,PWM1_PI11,DXOUT,BT_PCM_DIN,SPI0_CLK,BT_REG_ON,+0V9_VDD_CPU,+0V9_VDD_SYS,+1V8,+3V3,+3V3_VCC_IO'"
+ },
+ {
+  "net": "BT_PCM_SYNC",
+  "kind": "signal",
+  "pieces": 2,
+  "where": [
+   {
+    "part": "UW1",
+    "x": 129.75,
+    "y": 113.24
+   },
+   {
+    "part": "U1",
+    "x": 138.83,
+    "y": 105.62
+   }
+  ],
+  "status": "needs room (chain)",
+  "may_move": [
+   "SPI1_CS1_N",
+   "UART0_TX_PH0",
+   "WL_REG_ON"
+  ],
+  "movers_fit": false,
+  "then": {
+   "SPI1_CS1_N": [
+    "DXOUT",
+    "BT_PCM_DIN",
+    "GPIO_PI0",
+    "GPIO_PI15",
+    "GPIO_PI16",
+    "PWM1_PI11"
+   ],
+   "UART0_TX_PH0": [
+    "DXOUT",
+    "BT_PCM_DIN"
+   ],
+   "WL_REG_ON": [
+    "SPI0_CLK",
+    "BT_REG_ON"
+   ]
+  },
+  "next": "rea-hw join <pcb> --nets 'BT_PCM_SYNC' --may-move 'SPI1_CS1_N,UART0_TX_PH0,WL_REG_ON,DXOUT,BT_PCM_DIN,GPIO_PI0,GPIO_PI15,GPIO_PI16,PWM1_PI11,DXOUT,BT_PCM_DIN,SPI0_CLK,BT_REG_ON,+0V9_VDD_CPU,+0V9_VDD_SYS,+1V8,+3V3,+3V3_VCC_IO'"
+ },
+ {
+  "net": "EPHY_RXN",
+  "kind": "signal",
+  "pieces": 2,
+  "where": [
+   {
+    "part": "U1",
+    "x": 138.18,
+    "y": 97.82
+   },
+   {
+    "part": "J1",
+    "x": 121.1,
+    "y": 102.25
+   }
+  ],
+  "status": "needs room (chain)",
+  "may_move": [
+   "EPHY_TXP",
+   "PMU_SDA",
+   "SPI1_CS1_N",
+   "WL_REG_ON"
+  ],
+  "movers_fit": false,
+  "then": {
+   "EPHY_TXP": [
+    "RF_LINE"
+   ],
+   "PMU_SDA": [],
+   "SPI1_CS1_N": [],
+   "WL_REG_ON": [
+    "SPI0_CLK",
+    "BT_REG_ON"
+   ]
+  },
+  "next": "rea-hw join <pcb> --nets 'EPHY_RXN' --may-move 'EPHY_TXP,PMU_SDA,SPI1_CS1_N,WL_REG_ON,RF_LINE,SPI0_CLK,BT_REG_ON,+0V9_VDD_CPU,+0V9_VDD_SYS,+1V35_VCC_DRAM,+1V8,+3V3,+3V3_VCC_IO,+5V'"
+ },
+ {
+  "net": "EPHY_RXP",
+  "kind": "signal",
+  "pieces": 2,
+  "where": [
+   {
+    "part": "U1",
+    "x": 138.18,
+    "y": 98.47
+   },
+   {
+    "part": "J1",
+    "x": 121.58,
+    "y": 101.52
+   }
+  ],
+  "status": "needs room (chain)",
+  "may_move": [
+   "RF_LINE",
+   "WL_XTAL_OUT",
+   "EPHY_TXP",
+   "PMU_SDA"
+  ],
+  "movers_fit": false,
+  "then": {
+   "RF_LINE": [
+    "USB1_VBUS",
+    "SDC0_D0",
+    "SDC0_D2",
+    "SPI1_CS1_N",
+    "UART0_TX_PH0"
+   ],
+   "EPHY_TXP": [
+    "LRADC"
+   ],
+   "PMU_SDA": []
+  },
+  "next": "rea-hw join <pcb> --nets 'EPHY_RXP' --may-move 'RF_LINE,WL_XTAL_OUT,EPHY_TXP,PMU_SDA,USB1_VBUS,SDC0_D0,SDC0_D2,SPI1_CS1_N,UART0_TX_PH0,LRADC,+0V9_VDD_CPU,+0V9_VDD_SYS,+1V35_VCC_DRAM,+1V8,+3V3,+3V3_VCC_IO,+5V'"
+ },
+ {
+  "net": "EPHY_TXN",
+  "kind": "signal",
+  "pieces": 2,
+  "where": [
+   {
+    "part": "U1",
+    "x": 137.53,
+    "y": 98.47
+   },
+   {
+    "part": "J1",
+    "x": 122.0,
+    "y": 102.01
+   }
+  ],
+  "status": "needs room (chain)",
+  "may_move": [
+   "RF_LINE",
+   "WL_XTAL_OUT"
+  ],
+  "movers_fit": false,
+  "then": {
+   "RF_LINE": [
+    "USB1_VBUS",
+    "SDC0_D0",
+    "SDC0_D2",
+    "SPI1_CS1_N",
+    "UART0_TX_PH0"
+   ],
+   "WL_XTAL_OUT": [
+    "WL_XTAL_IN",
+    "EPHY_TXP"
+   ]
+  },
+  "next": "rea-hw join <pcb> --nets 'EPHY_TXN' --may-move 'RF_LINE,WL_XTAL_OUT,USB1_VBUS,SDC0_D0,SDC0_D2,SPI1_CS1_N,UART0_TX_PH0,WL_XTAL_IN,EPHY_TXP,+0V9_VDD_CPU,+0V9_VDD_SYS,+1V35_VCC_DRAM,+1V8,+3V3,+3V3_VCC_IO,+5V'"
+ },
+ {
+  "net": "GPIO_PI2",
+  "kind": "signal",
+  "pieces": 2,
+  "where": [
+   {
+    "part": "DP40",
+    "x": 129.45,
+    "y": 115.22
+   },
+   {
+    "part": "U1",
+    "x": 141.43,
+    "y": 107.57
+   }
+  ],
+  "status": "needs room (chain)",
+  "may_move": [
+   "GPIO_PI15",
+   "GPIO_PI16",
+   "PWM1_PI11",
+   "PWM3_PI13"
+  ],
+  "movers_fit": false,
+  "then": {
+   "GPIO_PI16": [
+    "I2C0_SCL_PI5",
+    "I2C1_SCL_PI7",
+    "SDC0_D2",
+    "SDC0_DET_N",
+    "STATUS_LED"
+   ],
+   "PWM1_PI11": [
+    "I2C0_SCL_PI5",
+    "I2C1_SCL_PI7",
+    "SDC0_D2",
+    "SDC0_DET_N",
+    "STATUS_LED"
+   ],
+   "PWM3_PI13": [
+    "I2C0_SCL_PI5",
+    "I2C0_SDA_PI6",
+    "I2C1_SCL_PI7",
+    "SDC0_D2",
+    "SDC0_DET_N",
+    "STATUS_LED"
+   ]
+  },
+  "next": "rea-hw join <pcb> --nets 'GPIO_PI2' --may-move 'GPIO_PI15,GPIO_PI16,PWM1_PI11,PWM3_PI13,I2C0_SCL_PI5,I2C1_SCL_PI7,SDC0_D2,SDC0_DET_N,STATUS_LED,I2C0_SCL_PI5,I2C1_SCL_PI7,SDC0_D2,SDC0_DET_N,STATUS_LED,I2C0_SCL_PI5,I2C0_SDA_PI6,I2C1_SCL_PI7,SDC0_D2,SDC0_DET_N,STATUS_LED,+0V9_VDD_CPU,+0V9_VDD_SYS,+1V35_VCC_DRAM,+3V3,+3V3_VCC_IO'"
+ },
+ {
+  "net": "GPIO_PI4",
+  "kind": "signal",
+  "pieces": 2,
+  "where": [
+   {
+    "part": "DP40",
+    "x": 126.91,
+    "y": 117.76
+   },
+   {
+    "part": "U1",
+    "x": 141.43,
+    "y": 108.22
+   }
+  ],
+  "status": "needs room (chain)",
+  "may_move": [
+   "GPIO_PI0",
+   "GPIO_PI15",
+   "GPIO_PI16",
+   "I2C0_SDA_PI6",
+   "PWM1_PI11",
+   "PWM3_PI13"
+  ],
+  "movers_fit": false,
+  "then": {
+   "GPIO_PI0": [
+    "AP_WAKE_BT",
+    "FPC_GPIO_PC16",
+    "PMU_IRQ_N"
+   ],
+   "GPIO_PI16": [
+    "AP_WAKE_BT",
+    "FPC_GPIO_PC16",
+    "PMU_IRQ_N"
+   ],
+   "I2C0_SDA_PI6": [
+    "I2C0_SCL_PI5",
+    "I2C1_SCL_PI7",
+    "SDC0_D2",
+    "SDC0_DET_N",
+    "STATUS_LED"
+   ],
+   "PWM1_PI11": [
+    "AP_WAKE_BT",
+    "FPC_GPIO_PC16",
+    "PMU_IRQ_N"
+   ],
+   "PWM3_PI13": [
+    "SDC0_CMD",
+    "SDC0_D3"
+   ]
+  },
+  "next": "rea-hw join <pcb> --nets 'GPIO_PI4' --may-move 'GPIO_PI0,GPIO_PI15,GPIO_PI16,I2C0_SDA_PI6,PWM1_PI11,PWM3_PI13,AP_WAKE_BT,FPC_GPIO_PC16,PMU_IRQ_N,AP_WAKE_BT,FPC_GPIO_PC16,PMU_IRQ_N,I2C0_SCL_PI5,I2C1_SCL_PI7,SDC0_D2,SDC0_DET_N,STATUS_LED,AP_WAKE_BT,FPC_GPIO_PC16,PMU_IRQ_N,SDC0_CMD,SDC0_D3,+0V9_VDD_CPU,+0V9_VDD_SYS,+1V35_VCC_DRAM,+3V3,+3V3_VCC_IO'"
+ },
+ {
+  "net": "HSDA",
+  "kind": "signal",
+  "pieces": 2,
+  "where": [
+   {
+    "part": "RH14",
+    "x": 173.84,
+    "y": 93.47
+   },
+   {
+    "part": "U1",
+    "x": 141.43,
+    "y": 97.82
+   }
+  ],
+  "status": "needs room (chain)",
+  "may_move": [
+   "HOST_ID",
+   "RF_LINE"
+  ],
+  "movers_fit": false,
+  "then": {
+   "HOST_ID": [
+    "HDMI_HPD"
+   ],
+   "RF_LINE": [
+    "DXOUT",
+    "TYPEC2_CC1",
+    "TYPEC2_CC2",
+    "USB1_VBUS",
+    "BT_PCM_DIN",
+    "SDC0_D0",
+    "SDC0_D2"
+   ]
+  },
+  "next": "rea-hw join <pcb> --nets 'HSDA' --may-move 'HOST_ID,RF_LINE,HDMI_HPD,DXOUT,TYPEC2_CC1,TYPEC2_CC2,USB1_VBUS,BT_PCM_DIN,SDC0_D0,SDC0_D2,+1V35_VCC_DRAM,+1V8,+3V3,+3V3_VCC_IO,+5V,HDMI_5V'"
+ },
+ {
+  "net": "HTX0_N",
+  "kind": "high-speed (HDMI_TMDS)",
+  "pieces": 2,
+  "where": [
+   {
+    "part": "HDMI1",
+    "x": 163.13,
+    "y": 97.56
+   },
+   {
+    "part": "U1",
+    "x": 140.13,
+    "y": 98.47
+   }
+  ],
+  "status": "needs room (chain)",
+  "may_move": [
+   "TYPEC2_CC1",
+   "TYPEC2_CC2",
+   "HDMI_CEC",
+   "HDMI_SCL",
+   "RF_LINE",
+   "LINEOUTR"
+  ],
+  "movers_fit": false,
+  "then": {
+   "HDMI_CEC": [],
+   "HDMI_SCL": [
+    "HDMI_SDA"
+   ],
+   "RF_LINE": [
+    "EF_EN",
+    "LINEOUTL",
+    "TV_OUT"
+   ],
+   "LINEOUTR": [
+    "HHPD",
+    "LINEOUTL"
+   ]
+  },
+  "next": "rea-hw join <pcb> --nets 'HTX0_N' --may-move 'TYPEC2_CC1,TYPEC2_CC2,HDMI_CEC,HDMI_SCL,RF_LINE,LINEOUTR,HDMI_SDA,EF_EN,LINEOUTL,TV_OUT,HHPD,LINEOUTL,+1V35_VCC_DRAM,+1V8,+3V3,+3V3_VCC_IO,+5V'"
+ },
+ {
+  "net": "HTX0_P",
+  "kind": "high-speed (HDMI_TMDS)",
+  "pieces": 2,
+  "where": [
+   {
+    "part": "HDMI1",
+    "x": 162.62,
+    "y": 97.56
+   },
+   {
+    "part": "U1",
+    "x": 140.13,
+    "y": 99.12
+   }
+  ],
+  "status": "needs room (chain)",
+  "may_move": [
+   "TYPEC2_CC1",
+   "TYPEC2_CC2",
+   "HDMI_CEC",
+   "HDMI_SCL",
+   "RF_LINE",
+   "LINEOUTR"
+  ],
+  "movers_fit": false,
+  "then": {
+   "HDMI_CEC": [],
+   "HDMI_SCL": [
+    "HDMI_SDA"
+   ],
+   "RF_LINE": [
+    "EF_EN",
+    "LINEOUTL",
+    "TV_OUT"
+   ],
+   "LINEOUTR": [
+    "HHPD",
+    "LINEOUTL"
+   ]
+  },
+  "next": "rea-hw join <pcb> --nets 'HTX0_P' --may-move 'TYPEC2_CC1,TYPEC2_CC2,HDMI_CEC,HDMI_SCL,RF_LINE,LINEOUTR,HDMI_SDA,EF_EN,LINEOUTL,TV_OUT,HHPD,LINEOUTL,+1V35_VCC_DRAM,+1V8,+3V3,+3V3_VCC_IO,+5V'"
+ },
+ {
+  "net": "HTX1_N",
+  "kind": "high-speed (HDMI_TMDS)",
+  "pieces": 2,
+  "where": [
+   {
+    "part": "ED20",
+    "x": 161.95,
+    "y": 97.56
+   },
+   {
+    "part": "U1",
+    "x": 139.48,
+    "y": 97.82
+   }
+  ],
+  "status": "needs room (chain)",
+  "may_move": [
+   "TYPEC2_CC1",
+   "TYPEC2_CC2",
+   "HDMI_CEC",
+   "RF_LINE"
+  ],
+  "movers_fit": false,
+  "then": {
+   "HDMI_CEC": [],
+   "RF_LINE": [
+    "EF_EN",
+    "LINEOUTL",
+    "LINEOUTR",
+    "TV_OUT"
+   ]
+  },
+  "next": "rea-hw join <pcb> --nets 'HTX1_N' --may-move 'TYPEC2_CC1,TYPEC2_CC2,HDMI_CEC,RF_LINE,EF_EN,LINEOUTL,LINEOUTR,TV_OUT,+1V35_VCC_DRAM,+1V8,+3V3,+3V3_VCC_IO,+5V'"
+ },
+ {
+  "net": "HTX1_P",
+  "kind": "high-speed (HDMI_TMDS)",
+  "pieces": 2,
+  "where": [
+   {
+    "part": "HDMI1",
+    "x": 161.44,
+    "y": 97.56
+   },
+   {
+    "part": "U1",
+    "x": 139.48,
+    "y": 98.47
+   }
+  ],
+  "status": "needs room (chain)",
+  "may_move": [
+   "TYPEC2_CC1",
+   "TYPEC2_CC2",
+   "HDMI_CEC",
+   "HDMI_SCL",
+   "RF_LINE",
+   "LINEOUTR"
+  ],
+  "movers_fit": false,
+  "then": {
+   "HDMI_CEC": [],
+   "HDMI_SCL": [
+    "HDMI_SDA"
+   ],
+   "RF_LINE": [
+    "EF_EN",
+    "LINEOUTL",
+    "TV_OUT"
+   ],
+   "LINEOUTR": [
+    "HHPD",
+    "LINEOUTL"
+   ]
+  },
+  "next": "rea-hw join <pcb> --nets 'HTX1_P' --may-move 'TYPEC2_CC1,TYPEC2_CC2,HDMI_CEC,HDMI_SCL,RF_LINE,LINEOUTR,HDMI_SDA,EF_EN,LINEOUTL,TV_OUT,HHPD,LINEOUTL,+1V35_VCC_DRAM,+1V8,+3V3,+3V3_VCC_IO,+5V'"
+ },
+ {
+  "net": "HTX2_N",
+  "kind": "high-speed (HDMI_TMDS)",
+  "pieces": 2,
+  "where": [
+   {
+    "part": "HDMI1",
+    "x": 160.61,
+    "y": 97.56
+   },
+   {
+    "part": "U1",
+    "x": 138.83,
+    "y": 98.47
+   }
+  ],
+  "status": "needs room (chain)",
+  "may_move": [
+   "TYPEC2_CC1",
+   "TYPEC2_CC2",
+   "HDMI_CEC",
+   "HDMI_SCL",
+   "RF_LINE",
+   "LINEOUTR"
+  ],
+  "movers_fit": false,
+  "then": {
+   "HDMI_CEC": [],
+   "HDMI_SCL": [
+    "HDMI_SDA"
+   ],
+   "RF_LINE": [
+    "EF_EN",
+    "LINEOUTL",
+    "TV_OUT"
+   ],
+   "LINEOUTR": [
+    "HHPD",
+    "LINEOUTL"
+   ]
+  },
+  "next": "rea-hw join <pcb> --nets 'HTX2_N' --may-move 'TYPEC2_CC1,TYPEC2_CC2,HDMI_CEC,HDMI_SCL,RF_LINE,LINEOUTR,HDMI_SDA,EF_EN,LINEOUTL,TV_OUT,HHPD,LINEOUTL,+1V35_VCC_DRAM,+1V8,+3V3,+3V3_VCC_IO,+5V'"
+ },
+ {
+  "net": "HTX2_P",
+  "kind": "high-speed (HDMI_TMDS)",
+  "pieces": 2,
+  "where": [
+   {
+    "part": "ED23",
+    "x": 160.1,
+    "y": 97.56
+   },
+   {
+    "part": "U1",
+    "x": 138.83,
+    "y": 99.12
+   }
+  ],
+  "status": "blocked by fixed copper",
+  "blockers": [
+   {
+    "net": "+1V35_VCC_DRAM",
+    "kind": "power"
+   },
+   {
+    "net": "+1V8",
+    "kind": "power"
+   },
+   {
+    "net": "DDR_ODT",
+    "kind": "high-speed (DDR_CA)"
+   }
+  ],
+  "may_move": [
+   "PMU_SCK"
+  ],
+  "next": "re-route the high-speed group(s) DDR_CA on another planned layer, or route HTX2_P before them (`rea-hw unroute --nets` them, join this, `rea-hw hs-route`); power tracks are in the way: let them re-route (their plane taps stay): `rea-hw join <pcb> --nets 'HTX2_P' --may-move '+1V35_VCC_DRAM,+1V8'`, or give the rail a plane area there; or try other layers: `rea-hw join <pcb> --nets ... --layers ...`"
+ },
+ {
+  "net": "HTXC_N",
+  "kind": "high-speed (HDMI_TMDS)",
+  "pieces": 2,
+  "where": [
+   {
+    "part": "HDMI1",
+    "x": 164.48,
+    "y": 97.64
+   },
+   {
+    "part": "U1",
+    "x": 140.78,
+    "y": 97.82
+   }
+  ],
+  "status": "needs room (chain)",
+  "may_move": [
+   "TYPEC2_CC1",
+   "TYPEC2_CC2",
+   "HDMI_CEC",
+   "HDMI_SCL",
+   "RF_LINE"
+  ],
+  "movers_fit": false,
+  "then": {
+   "HDMI_CEC": [],
+   "HDMI_SCL": [
+    "HDMI_SDA"
+   ],
+   "RF_LINE": [
+    "EF_EN",
+    "LINEOUTL",
+    "LINEOUTR",
+    "TV_OUT"
+   ]
+  },
+  "next": "rea-hw join <pcb> --nets 'HTXC_N' --may-move 'TYPEC2_CC1,TYPEC2_CC2,HDMI_CEC,HDMI_SCL,RF_LINE,HDMI_SDA,EF_EN,LINEOUTL,LINEOUTR,TV_OUT,+1V35_VCC_DRAM,+1V8,+3V3,+3V3_VCC_IO,+5V,HDMI_5V'"
+ },
+ {
+  "net": "HTXC_P",
+  "kind": "high-speed (HDMI_TMDS)",
+  "pieces": 2,
+  "where": [
+   {
+    "part": "HDMI1",
+    "x": 163.97,
+    "y": 97.56
+   },
+   {
+    "part": "U1",
+    "x": 140.78,
+    "y": 98.47
+   }
+  ],
+  "status": "needs room (chain)",
+  "may_move": [
+   "TYPEC2_CC1",
+   "TYPEC2_CC2",
+   "HDMI_CEC",
+   "HDMI_SCL",
+   "RF_LINE",
+   "LINEOUTR"
+  ],
+  "movers_fit": false,
+  "then": {
+   "HDMI_CEC": [],
+   "HDMI_SCL": [
+    "HDMI_SDA"
+   ],
+   "RF_LINE": [
+    "EF_EN",
+    "LINEOUTL",
+    "TV_OUT"
+   ],
+   "LINEOUTR": [
+    "HHPD",
+    "LINEOUTL"
+   ]
+  },
+  "next": "rea-hw join <pcb> --nets 'HTXC_P' --may-move 'TYPEC2_CC1,TYPEC2_CC2,HDMI_CEC,HDMI_SCL,RF_LINE,LINEOUTR,HDMI_SDA,EF_EN,LINEOUTL,TV_OUT,HHPD,LINEOUTL,+1V35_VCC_DRAM,+1V8,+3V3,+3V3_VCC_IO,+5V,HDMI_5V'"
+ },
+ {
+  "net": "PH10_IR_RX",
+  "kind": "signal",
+  "pieces": 2,
+  "where": [
+   {
+    "part": "U1",
+    "x": 138.18,
+    "y": 103.02
+   },
+   {
+    "part": "J1",
+    "x": 120.12,
+    "y": 107.25
+   }
+  ],
+  "status": "needs room (chain)",
+  "may_move": [
+   "SPI1_CS1_N",
+   "UART0_TX_PH0",
+   "WL_REG_ON"
+  ],
+  "movers_fit": false,
+  "then": {
+   "SPI1_CS1_N": [
+    "DXOUT",
+    "BT_PCM_DIN",
+    "GPIO_PI0",
+    "GPIO_PI15",
+    "GPIO_PI16",
+    "PWM1_PI11"
+   ],
+   "UART0_TX_PH0": [],
+   "WL_REG_ON": [
+    "SPI0_CLK",
+    "BT_REG_ON"
+   ]
+  },
+  "next": "rea-hw join <pcb> --nets 'PH10_IR_RX' --may-move 'SPI1_CS1_N,UART0_TX_PH0,WL_REG_ON,DXOUT,BT_PCM_DIN,GPIO_PI0,GPIO_PI15,GPIO_PI16,PWM1_PI11,SPI0_CLK,BT_REG_ON,+0V9_VDD_CPU,+0V9_VDD_SYS,+1V35_VCC_DRAM,+1V8,+3V3,+3V3_VCC_IO,+5V'"
+ },
+ {
+  "net": "PMU_IRQ_N",
+  "kind": "signal",
+  "pieces": 2,
+  "where": [
+   {
+    "part": "U1",
+    "x": 140.87,
+    "y": 109.65
+   },
+   {
+    "part": "U2",
+    "x": 131.09,
+    "y": 98.15
+   }
+  ],
+  "status": "blocked by fixed copper",
+  "blockers": [
+   {
+    "net": "+0V9_VDD_SYS",
+    "kind": "power"
+   },
+   {
+    "net": "+3V3_VCC_IO",
+    "kind": "power"
+   },
+   {
+    "net": "GND",
+    "kind": "GND"
+   }
+  ],
+  "may_move": [
+   "GPIO_PI0",
+   "PWRON",
+   "SPI1_CS1_N",
+   "UART0_TX_PH0"
+  ],
+  "next": "power tracks are in the way: let them re-route (their plane taps stay): `rea-hw join <pcb> --nets 'PMU_IRQ_N' --may-move '+0V9_VDD_SYS,+3V3_VCC_IO'`, or give the rail a plane area there; GND copper is in the way: a GND track or stitching via; move it by hand if it is not a plane tap; or try other layers: `rea-hw join <pcb> --nets ... --layers ...`"
+ },
+ {
+  "net": "PWM2_PI12",
+  "kind": "signal",
+  "pieces": 2,
+  "where": [
+   {
+    "part": "DP40",
+    "x": 131.99,
+    "y": 115.22
+   },
+   {
+    "part": "U1",
+    "x": 143.38,
+    "y": 108.22
+   }
+  ],
+  "status": "needs room (chain)",
+  "may_move": [
+   "GPIO_PI0",
+   "GPIO_PI15",
+   "GPIO_PI16",
+   "PWM1_PI11"
+  ],
+  "movers_fit": false,
+  "then": {
+   "GPIO_PI0": [
+    "I2C0_SCL_PI5",
+    "I2C1_SCL_PI7",
+    "SDC0_D2",
+    "SDC0_DET_N",
+    "STATUS_LED"
+   ],
+   "GPIO_PI16": [
+    "SPI0_CLK",
+    "FPC_GPIO_PC15"
+   ],
+   "PWM1_PI11": [
+    "SPI0_CLK",
+    "FPC_GPIO_PC15",
+    "SDC0_D0"
+   ]
+  },
+  "next": "rea-hw join <pcb> --nets 'PWM2_PI12' --may-move 'GPIO_PI0,GPIO_PI15,GPIO_PI16,PWM1_PI11,I2C0_SCL_PI5,I2C1_SCL_PI7,SDC0_D2,SDC0_DET_N,STATUS_LED,SPI0_CLK,FPC_GPIO_PC15,SPI0_CLK,FPC_GPIO_PC15,SDC0_D0,+0V9_VDD_CPU,+0V9_VDD_SYS,+1V35_VCC_DRAM,+3V3,+3V3_VCC_IO'"
+ },
+ {
+  "net": "SPI1_CLK",
+  "kind": "signal",
+  "pieces": 2,
+  "where": [
+   {
+    "part": "DP40",
+    "x": 144.69,
+    "y": 115.22
+   },
+   {
+    "part": "U1",
+    "x": 138.83,
+    "y": 102.37
+   }
+  ],
+  "status": "needs room (chain)",
+  "may_move": [
+   "I2C0_SCL_PI5",
+   "I2C1_SCL_PI7",
+   "SDC0_D2",
+   "SDC0_DET_N",
+   "STATUS_LED",
+   "UART0_TX_PH0"
+  ],
+  "movers_fit": false,
+  "then": {
+   "I2C0_SCL_PI5": [
+    "Net-(U1B-PF2)"
+   ],
+   "I2C1_SCL_PI7": [
+    "GPIO_PI0"
+   ],
+   "SDC0_D2": [
+    "SDC0_D1",
+    "SDC0_D3"
+   ],
+   "SDC0_DET_N": [
+    "I2C2_SDA_PI10",
+    "SDC0_CLK"
+   ],
+   "STATUS_LED": [
+    "I2C2_SDA_PI10",
+    "SDC0_CLK"
+   ],
+   "UART0_TX_PH0": []
+  },
+  "next": "rea-hw join <pcb> --nets 'SPI1_CLK' --may-move 'I2C0_SCL_PI5,I2C1_SCL_PI7,SDC0_D2,SDC0_DET_N,STATUS_LED,UART0_TX_PH0,Net-(U1B-PF2),GPIO_PI0,SDC0_D1,SDC0_D3,I2C2_SDA_PI10,SDC0_CLK,I2C2_SDA_PI10,SDC0_CLK,+0V9_VDD_CPU,+0V9_VDD_SYS,+1V35_VCC_DRAM,+1V8,+3V3,+3V3_VCC_IO'"
+ },
+ {
+  "net": "SPI1_MISO",
+  "kind": "signal",
+  "pieces": 2,
+  "where": [
+   {
+    "part": "DP40",
+    "x": 147.23,
+    "y": 115.22
+   },
+   {
+    "part": "U1",
+    "x": 138.83,
+    "y": 103.02
+   }
+  ],
+  "status": "needs room (chain)",
+  "may_move": [
+   "I2C0_SCL_PI5",
+   "I2C1_SCL_PI7",
+   "SDC0_D2",
+   "SDC0_DET_N",
+   "STATUS_LED",
+   "UART0_TX_PH0"
+  ],
+  "movers_fit": false,
+  "then": {
+   "I2C0_SCL_PI5": [
+    "Net-(U1B-PF2)"
+   ],
+   "I2C1_SCL_PI7": [
+    "GPIO_PI0"
+   ],
+   "SDC0_D2": [
+    "SDC0_D1",
+    "SDC0_D3"
+   ],
+   "SDC0_DET_N": [
+    "I2C2_SDA_PI10",
+    "SDC0_CLK"
+   ],
+   "STATUS_LED": [
+    "GPIO_PI0",
+    "PWM3_PI13",
+    "SDC0_CMD",
+    "SDC0_D1",
+    "SDC0_D3"
+   ],
+   "UART0_TX_PH0": []
+  },
+  "next": "rea-hw join <pcb> --nets 'SPI1_MISO' --may-move 'I2C0_SCL_PI5,I2C1_SCL_PI7,SDC0_D2,SDC0_DET_N,STATUS_LED,UART0_TX_PH0,Net-(U1B-PF2),GPIO_PI0,SDC0_D1,SDC0_D3,I2C2_SDA_PI10,SDC0_CLK,GPIO_PI0,PWM3_PI13,SDC0_CMD,SDC0_D1,SDC0_D3,+0V9_VDD_CPU,+0V9_VDD_SYS,+1V35_VCC_DRAM,+1V8,+3V3,+3V3_VCC_IO'"
+ },
+ {
+  "net": "UART0_RX_PH1",
+  "kind": "signal",
+  "pieces": 2,
+  "where": [
+   {
+    "part": "U1",
+    "x": 139.48,
+    "y": 101.72
+   },
+   {
+    "part": "R9",
+    "x": 121.22,
+    "y": 118.14
+   }
+  ],
+  "status": "needs room (chain)",
+  "may_move": [
+   "SPI1_CS1_N",
+   "UART0_TX_PH0",
+   "WL_REG_ON"
+  ],
+  "movers_fit": false,
+  "then": {
+   "SPI1_CS1_N": [
+    "DXOUT",
+    "BT_PCM_DIN",
+    "GPIO_PI0",
+    "GPIO_PI15",
+    "GPIO_PI16",
+    "PWM1_PI11"
+   ],
+   "UART0_TX_PH0": [],
+   "WL_REG_ON": [
+    "SPI0_CLK",
+    "BT_REG_ON"
+   ]
+  },
+  "next": "rea-hw join <pcb> --nets 'UART0_RX_PH1' --may-move 'SPI1_CS1_N,UART0_TX_PH0,WL_REG_ON,DXOUT,BT_PCM_DIN,GPIO_PI0,GPIO_PI15,GPIO_PI16,PWM1_PI11,SPI0_CLK,BT_REG_ON,+0V9_VDD_CPU,+0V9_VDD_SYS,+1V35_VCC_DRAM,+1V8,+3V3,+3V3_VCC_IO,+5V'"
+ },
+ {
+  "net": "UART5_RX_PH3",
+  "kind": "signal",
+  "pieces": 2,
+  "where": [
+   {
+    "part": "DP40",
+    "x": 157.39,
+    "y": 115.22
+   },
+   {
+    "part": "U1",
+    "x": 138.83,
+    "y": 101.72
+   }
+  ],
+  "status": "needs room (chain)",
+  "may_move": [
+   "I2C0_SCL_PI5",
+   "I2C1_SCL_PI7",
+   "SDC0_D2",
+   "SDC0_DET_N",
+   "STATUS_LED",
+   "UART0_TX_PH0"
+  ],
+  "movers_fit": false,
+  "then": {
+   "I2C1_SCL_PI7": [
+    "GPIO_PI0"
+   ],
+   "SDC0_D2": [
+    "SDC0_D1",
+    "SDC0_D3"
+   ],
+   "SDC0_DET_N": [
+    "GPIO_PI15",
+    "I2C2_SDA_PI10",
+    "PWM1_PI11",
+    "SDC0_CLK",
+    "SDC0_D1"
+   ],
+   "STATUS_LED": [
+    "I2C0_SDA_PI6"
+   ],
+   "UART0_TX_PH0": []
+  },
+  "next": "rea-hw join <pcb> --nets 'UART5_RX_PH3' --may-move 'I2C0_SCL_PI5,I2C1_SCL_PI7,SDC0_D2,SDC0_DET_N,STATUS_LED,UART0_TX_PH0,GPIO_PI0,SDC0_D1,SDC0_D3,GPIO_PI15,I2C2_SDA_PI10,PWM1_PI11,SDC0_CLK,SDC0_D1,I2C0_SDA_PI6,+0V9_VDD_CPU,+0V9_VDD_SYS,+1V35_VCC_DRAM,+1V8,+3V3,+3V3_VCC_IO'"
+ },
+ {
+  "net": "UART5_TX_PH2",
+  "kind": "signal",
+  "pieces": 2,
+  "where": [
+   {
+    "part": "DP40",
+    "x": 159.93,
+    "y": 115.22
+   },
+   {
+    "part": "U1",
+    "x": 138.18,
+    "y": 101.72
+   }
+  ],
+  "status": "needs room (chain)",
+  "may_move": [
+   "I2C0_SCL_PI5",
+   "I2C1_SCL_PI7",
+   "SDC0_D2",
+   "SDC0_DET_N",
+   "STATUS_LED",
+   "UART0_TX_PH0"
+  ],
+  "movers_fit": false,
+  "then": {
+   "I2C1_SCL_PI7": [
+    "GPIO_PI0"
+   ],
+   "SDC0_D2": [
+    "I2C1_SDA_PI8"
+   ],
+   "SDC0_DET_N": [
+    "GPIO_PI15",
+    "I2C2_SDA_PI10",
+    "PWM1_PI11",
+    "SDC0_CLK",
+    "SDC0_D1",
+    "SPI1_MOSI"
+   ],
+   "UART0_TX_PH0": []
+  },
+  "next": "rea-hw join <pcb> --nets 'UART5_TX_PH2' --may-move 'I2C0_SCL_PI5,I2C1_SCL_PI7,SDC0_D2,SDC0_DET_N,STATUS_LED,UART0_TX_PH0,GPIO_PI0,I2C1_SDA_PI8,GPIO_PI15,I2C2_SDA_PI10,PWM1_PI11,SDC0_CLK,SDC0_D1,SPI1_MOSI,+0V9_VDD_CPU,+0V9_VDD_SYS,+1V35_VCC_DRAM,+1V8,+3V3,+3V3_VCC_IO,+5V'"
+ },
+ {
+  "net": "USB3_DM",
+  "kind": "high-speed (USB_DIFF)",
+  "pieces": 2,
+  "where": [
+   {
+    "part": "U1",
+    "x": 144.03,
+    "y": 99.12
+   },
+   {
+    "part": "J1",
+    "x": 122.3,
+    "y": 98.43
+   }
+  ],
+  "status": "blocked by fixed copper",
+  "blockers": [
+   {
+    "net": "+3V3_VCC_IO",
+    "kind": "power"
+   }
+  ],
+  "may_move": [
+   "Net-(U1C-REXT)",
+   "SPI1_CS1_N",
+   "UART0_TX_PH0"
+  ],
+  "next": "power tracks are in the way: let them re-route (their plane taps stay): `rea-hw join <pcb> --nets 'USB3_DM' --may-move '+3V3_VCC_IO'`, or give the rail a plane area there; or try other layers: `rea-hw join <pcb> --nets ... --layers ...`"
+ },
+ {
+  "net": "USB3_DP",
+  "kind": "high-speed (USB_DIFF)",
+  "pieces": 2,
+  "where": [
+   {
+    "part": "U1",
+    "x": 144.03,
+    "y": 98.47
+   },
+   {
+    "part": "J1",
+    "x": 122.56,
+    "y": 98.7
+   }
+  ],
+  "status": "blocked by fixed copper",
+  "blockers": [
+   {
+    "net": "+3V3_VCC_IO",
+    "kind": "power"
+   },
+   {
+    "net": "USB2_DM",
+    "kind": "high-speed (USB_DIFF)"
+   }
+  ],
+  "may_move": [
+   "EPHY_TXP",
+   "Net-(U1C-REXT)",
+   "SPI1_CS1_N",
+   "WL_REG_ON"
+  ],
+  "next": "re-route the high-speed group(s) USB_DIFF on another planned layer, or route USB3_DP before them (`rea-hw unroute --nets` them, join this, `rea-hw hs-route`); power tracks are in the way: let them re-route (their plane taps stay): `rea-hw join <pcb> --nets 'USB3_DP' --may-move '+3V3_VCC_IO'`, or give the rail a plane area there; or try other layers: `rea-hw join <pcb> --nets ... --layers ...`"
+ }
+]

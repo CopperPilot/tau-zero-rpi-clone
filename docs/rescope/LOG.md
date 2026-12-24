@@ -765,3 +765,6 @@ the analog flex connections next. Fabrication stays on hold.
 
 ## 2026-12-24 — LRADC flex branch and widened new copper (cbfc9b15)
 [Evidence](docs/rescope/flex-v387/README.md). 27 → 26 opens; saved and refilled zero errors and warnings; ERC and parity zero; 157 contacts and 121 paths pass. REA v383 `widen` (#248) raised 25 new 0.10 mm segments. JLCDFM 593/950 (db985286 585/919). Hold.
+
+## 24 Dec 2026 · Why the 26 opens resist the router
+Board unchanged (cbfc9b15, 26 opens, 0 errors and warnings, ERC and parity 0). `why-open` splits the opens into HDMI (8, chained to HDMI_CEC), low-speed left of U1 (12, chained to UART0_TX_PH0) and 6 blocked by fixed power or RF copper. `join`, `hs-route` and FreeRouting were tried on scratch copies; none closed HDMI. FreeRouting sees 655–773 false violations on this board and made it worse. Geometry: the HDMI corner of U1 faces TYPEC2 with ~0.9 mm of usable copper that the RF line already uses, and the clamp GND via row seals the connector end. REA v384 (#249) makes `fanout` name each skipped ball's blockers; with it, 6 of 8 HDMI balls got vias after unrouting the named signal nets. [Evidence](docs/rescope/hdmi-v384/README.md). Next: option A (RF to In2 at the crossing, clamp via row, TMDS on In2) or B (re-place U1/DDR). Hold.

@@ -1,0 +1,55 @@
+# HDMI and the 26 opens: routing alone cannot close them (24 Dec 2026, board cbfc9b15)
+
+The board is unchanged. This folder records why the remaining opens did not yield to the router, and what has to
+move first. REA v384 ([#249](https://github.com/CopperPilot/rea-hardware/pull/249)) came out of this work.
+
+## The 26 opens
+
+`rea-hw why-open` on cbfc9b15 ([why_open.json](why_open.json)) puts them in three groups:
+
+| Group | Opens | What stops them |
+|---|---|---|
+| HDMI TMDS (HTX0/1/2/C, P and N) | 8 | The whole U1-to-clamp run (~22 mm) is missing. Every chain ends at HDMI_CEC: "no way found (fixed copper or pads)" |
+| Low-speed GPIO, UART, SPI, PCM, IR, UART0_RX | 12 | Every chain ends at UART0_TX_PH0: "no way found" |
+| USB3_DM/DP, PMU_IRQ_N, EPHY (4), HSDA | 6 | Fixed power copper (+3V3_VCC_IO, +0V9_VDD_SYS) or chains through RF_LINE |
+
+## What was tried (scratch copies only)
+
+| Attempt | Result |
+|---|---|
+| `join HTX*` (keep copper, 0.11 mm and net-class clearance) | 0 of 8 routed |
+| `join HTX*` with `--may-move auto`, DDR/USB/power kept | 0 of 8 after 238 s |
+| FreeRouting on the 33 low-speed nets after unrouting them | 55 → 53 opens and 12 new DRC errors. FreeRouting sees 655–773 "pre-existing violations" on a board KiCad passes clean, so it cannot work around this board's copper. Discarded |
+| Free In2.Cu (unroute CEC, DDC, HPD, TYPEC2 CC, audio, TV_OUT), `hs-route HTX*` | 0 of 4 pairs. The U1 side and the connector side are separate regions on the search grid |
+| `fanout U1 --nets HTX*` after unrouting the blockers v384 names | 6 of 8 balls get a via. D21 and F21 are blocked by RF_LINE. `hs-route` still finds no path: the connector end is sealed |
+
+## Why (geometry)
+
+![corridor](corridor.png)
+
+1. **U1 end.** The HDMI balls are the top-left corner of U1 (rows 19–21, columns C–F). Directly above them on
+   F.Cu are TYPEC2's pads; the gap from those pads to U1's row 21 is about 1.1 mm, or about 0.9 mm of usable copper
+   after clearances. The Wi-Fi RF line (RF50, 0.155 mm, 0.15 mm clearance) takes about 0.46 mm of it. Four TMDS
+   pairs need about 2 mm. ([u1_corner.png](u1_corner.png))
+2. **The RF line can't avoid the HDMI exit.** UW1.2 (133.4, 101.9) feeds ANT1 at (146.6, 91). The two USB-C
+   receptacles cover the top edge from x 125 to 146 mm, so its only path is between TYPEC2 and U1, across the HDMI
+   exit. HDMI and RF can cross only on different layers. ([rf_line.png](rf_line.png))
+3. **Inner-row HDMI balls have no free via spots.** They are ringed by HSCL, LINEOUTL/R, TV_OUT, HCEC and HHPD
+   copper, power and GND vias, and the part RS2. U1 pads are 0.256 mm, below JLC POFV's 0.35 mm minimum, so
+   via-in-pad is out.
+4. **DDR sits between U1 and HDMI1** (x 145–158) and fills F.Cu with length-tuned copper.
+5. **Connector end.** The ESD clamps (ED20–ED26, y ≈ 98.4 mm) have a row of GND through-vias right behind them
+   (y ≈ 99 mm). Every exit from the clamp row is closed on all layers. ([connector_end.png](connector_end.png))
+
+## What has to change first (engineering options, not yet done)
+
+- **A. Rework the U1 corner and the clamp row.** Move the RF line to In2.Cu stripline where it crosses the HDMI
+  exit (two RF via transitions with ground stitching), and route the low-speed nets now there on other layers.
+  Fan out all eight HDMI balls, run TMDS on In2.Cu above the DDR, and re-place the clamp GND vias to leave four
+  pair gaps. Keeps placement; touches the RF channel (needs an RF re-check).
+- **B. Re-place U1 and DDR.** Rotate or move U1 so its HDMI/USB corner faces HDMI1, and move the DDR out of that
+  path. DDR routing would have to be redone, but it already fails R6.03 (74 errors), so this costs less than it
+  sounds. This is the structurally clean option, and the biggest.
+
+The low-speed group (12) is congestion left of U1 around UART0_TX_PH0, UW1 and J1. It needs the same kind of
+area rework after the HDMI decision, because both areas share In2.Cu.
