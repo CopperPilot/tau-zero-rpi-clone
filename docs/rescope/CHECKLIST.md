@@ -1,5 +1,5 @@
 # Tau Zero pre-fab checklist: standard 6L re-scope · 19 December 2026
-[db985286 engineering checkpoint](pwm1-v384/README.md) · 27 opens, zero warnings and zero other rule errors saved and refilled. ERC and parity zero. Fabrication hold.
+[cbfc9b15 engineering checkpoint](flex-v387/README.md) · 26 opens, zero warnings and zero other rule errors saved and refilled. ERC and parity zero. Fabrication hold.
 
 
 Replaces the HDI-specific items of [the v253 register](../compact-radio/CHECKLIST.md).
@@ -52,7 +52,7 @@ Legend: [x] done · [~] partial or carried evidence · [ ] open · (H) needs a h
 
 ## R6 Layout and signal integrity
 - [ ] R6.01 Placement matches the Pi Zero / Orange Pi Zero connector positions. [I²C2 reaches DP40.27/28](gpio-v322/header.json).
-- [ ] R6.02 [Saved and refilled](pwm1-v384/checks.json) 27 opens, zero warnings and zero other rule errors. Require zero of each.
+- [ ] R6.02 [Saved and refilled](flex-v387/checks.json) 26 opens, zero warnings and zero other rule errors. Require zero of each.
 - [~] R6.03 [DDR](pwm1-v384/ddr_after.json) longest projected gap 0.551 mm, zero runs above one DRAM pitch. Clock skew 0.192 ps. All 25 CA reservations inside the board flight screen. 74 errors remain including impedance, spacing and return-path screens.
 - [~] R6.04 [USB0 and USB1 pass both orientations](pwm1-v384/compare_after.json). USB2 fails skew and branch limits. [USB3 reaches ED15](pwm1-v384/usb_after.json). Both controller pins are open.
 - [~] R6.05 [Eight HDMI connector-to-clamp legs joined](hdmi-v308/hdmi.svg). U1 to clamp routing and full channel checks open.
@@ -66,7 +66,7 @@ Legend: [x] done · [~] partial or carried evidence · [ ] open · (H) needs a h
 - [~] R7.02 [Uniform feed sweep](rf-v328/sensitivity.json) spans 44.21–58.79 Ω. Check the launch, matching and sensitivity under load.
 
 ## R8 Factory DFM, assembly and package (carry 07.x/08.x)
-- [~] R8.01 [JLCDFM](pwm1-v384/factory.json) db985286, 585 dangers and 919 warnings across 33 completed rows. [39 danger sites on the second trace spacing check](pwm1-v384/spacing-secondary.json). Both [remaining pad-spacing dangers](pwm1-v384/factory-sites.json) are at ANT1. [Earlier location map](sites-v339/locations.json). [Local mask report](pwm1-v384/mask_web_after.json).
+- [~] R8.01 [JLCDFM](flex-v387/factory.json) cbfc9b15, 593 dangers and 950 warnings across 33 completed rows (db985286: 585/919; the difference is trace width on the new LRADC copper, partly widened by REA v383). Earlier site detail: [pwm1-v384](pwm1-v384/factory.json).
 - [~] R8.02 [696 through vias on one span](pwm1-v384/local.json). No array bore intersections. [Zero partial bore contacts, 142 distinct contained land contacts](pwm1-v384/bore335_after.json). Four additional pin labels share those same bores. Check tolerances. [55 matched viewer sites and 87 local-only faces](pwm1-v384/via-after.json). Confirm fill, plating and order eligibility.
 - [~] R8.03 [64 supplier angle matches including 43 rear](pwm1-v384/package.json). Check all 199 in the JLC assembly preview.
 - [~] R8.04 [db985286 engineering package](pwm1-v384/package.json) matched all 15 machine files, BOM and CPL on clean regeneration. Repeat at release.

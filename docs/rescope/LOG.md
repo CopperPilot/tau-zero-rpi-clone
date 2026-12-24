@@ -762,3 +762,6 @@ dangers at U1.L4 and C43.2. A second pass removed both. JLCDFM
 changes from 589 dangers and 905 warnings to 585 and 919. Keep
 the two antenna pad flags and both top silk warnings open. Check
 the analog flex connections next. Fabrication stays on hold.
+
+## 2026-12-24 — LRADC flex branch and widened new copper (cbfc9b15)
+[Evidence](docs/rescope/flex-v387/README.md). 27 → 26 opens; saved and refilled zero errors and warnings; ERC and parity zero; 157 contacts and 121 paths pass. REA v383 `widen` (#248) raised 25 new 0.10 mm segments. JLCDFM 593/950 (db985286 585/919). Hold.
