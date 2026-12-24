@@ -88,3 +88,24 @@ Option A as scoped does not close HDMI. Closing it also means re-routing DDR CA 
 connector, which makes it about as big as option B (re-place U1/DDR so lane order doesn't flip). That is a
 placement decision for the owner. The board stays at cbfc9b15. The fan-out, GND-via and +3V3 moves above are
 recorded here and in REA v385 for whichever option goes ahead.
+
+## Placement study: smallest change that makes HDMI planar (24 Dec 2026)
+
+Paper study only; the board stays at cbfc9b15.
+
+**Turn rule.** U1's TMDS balls run HTX2, HTX1, HTX0, HTXC west to east, and the connector's pins and clamps run in the same order. The connector can only be entered from the south. A bundle keeps its order only if its right and left turns cancel.
+
+- Today's arch (north, east, south) makes two right turns, so the order reverses. This is the failure in option A.
+- A path that goes north, east, south, east, north (right, right, left, left) keeps the order. It needs an eastbound run **south** of the clamp row (y > 98.5) between x ≈ 151 and 159. Today that strip is UD1 and its fan-out.
+
+**B-lite.** Move UD1, and the bottom-side decoupling under it, 2.4 mm south.
+
+- Room exists: UD1's courtyard bottom is at 111.3 mm, DP40's courtyard top is at 113.8 mm, and the top side is empty between them. The bottom-side parts there (RC3, RC5, CD1, CD6, CD8, CD10) move with UD1 and stay clear of the DP40 pins.
+- This opens an In2 corridor from y ≈ 97.6 to 100.4 (about 2.8 mm) above UD1. Four 100 Ω pairs need about 2.2 mm.
+- The cost:
+  - reroute the short U1–UD1 DDR links (2 mm fly gap, same topology);
+  - keep USB1 off In2 above U1 (as in the option A test);
+  - give the HDMI east leg the In2 strip under TYPEC2, between its pegs.
+- U1, UW1, J1 and TF1 stay where they are, and the connectors keep their Pi Zero positions.
+
+Full option B (rotating UD1 90°, 13.3 mm wide in the 14.8 mm between U1 and TF1, moved to the bottom of the band) frees a 7 mm corridor but changes every DDR route. B-lite is the experiment to try first.
