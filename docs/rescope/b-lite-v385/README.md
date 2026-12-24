@@ -28,3 +28,11 @@ Scratch only; the board stays at cbfc9b15. This tests the [placement study](../h
 - Full B: rotate UD1 90° to free a 7 mm corridor.
 
 Fabrication hold.
+
+## Follow-up: what sealed HTX2 (24 Dec)
+
+- The [U1 corner on all layers](u1_corner_layers.png) shows a single In2 track, **USB0_DM**, at y ≈ 99.1 across the TMDS fan-out from x 135 to 142. The option A recipe unrouted USB0_DP but not its partner. With USB0_DM unrouted, HTX2 routes when it goes first.
+- HTX2 on B.Cu does not help: it failed the same way before USB0_DM was found.
+- Four orders on the corrected board: 2, 2, 2 and **3 of 4**. In the best order (HTX1, HTXC, HTX0, then HTX2) HTX1 takes the In2 via sites beside HTX2's legs at the connector ([plot](connector_end_order_v.png)). The autorouted pairs also loop past the connector and run over UD1, so even 4 of 4 from this router would not be usable copper.
+
+Conclusion: the TMDS bundle needs hand-placed geometry. Fix the escape vias of the eight balls and one In2 lane per pair, in order, from U1 to the moved clamps, then let DDR and the low-speed nets route around it. Fabrication hold.
