@@ -41,14 +41,14 @@ Legend: [x] done · [~] partial or carried evidence · [ ] open · (H) needs a h
 
 ## R4 Power (carry 03.x)
 - [~] R4.01 [29 power contacts, 24 routes and three switch placement screens pass](pmic-v335/local_screen_after.json). Check loaded behavior and effective capacitance.
-- [~] R4.02 Rail renamed `+1V35_VCC_DRAM`. AXP313A DCDC3 is register-set: SPL must set 1.36 V (`CONFIG_AXP_DCDC3_VOLT=1360`) before DRAM init, as on AXP313A + DDR3 boards (MangoPi MQ-Quad, YuzukiChameleon). Confirm the power-on default from the AXP313A datasheet
+- [~] R4.02 Rail renamed `+1V35_VCC_DRAM`. [AXP313A datasheet: DCDC3 0.5–1.84 V, power-on default is customer OTP and not published](boot-v385/README.md). SPL sets DCDC3 before DRAM init; AXP313 Kconfig default is 1100 mV, so the defconfig sets 1500 (first boot, the DRAM is also 1.5 V rated) then 1360. Measure the rail before loading SPL at bring-up.
 - [ ] R4.03 [Lower 3.3 V path restored](plane-v324/README.md). [Antenna window increases 500 mA loss from 21.160 to 36.791 mV](antenna-v325/rail_after.json). [VCC_PG now supplied, 30 decoupling findings](enable-v312/README.md). Earlier [19 of 19 +5V pads reachable and 37 decoupling findings](feeds-v288/README.md). [CPU and SYS drop reduced under 1 A sensitivity loads](pmic-v335/README.md). [Socket bypass reduces decoupling findings from 33 to 32](socket-v336/README.md). [Forward drop on six rails](vias-v337/README.md). Verify decoupling within one via of each U1/UD1 rail ball and DC drop per rail. [1.8 V reaches 11 of 11, SYS loss increased at 1 A](rail-v294/README.md).
 - [ ] R4.04 Startup and fault simulation. [DC sensitivities](pwm1-v384/rails_after.json) exclude startup and fault behavior.
 
 ## R5 Boot and sequencing (carry 04.x)
 - [~] R5.01 [152 contacts including PWM1, audio, video, the status LED, PI0, PI16, PI1, HSCL, PI3, PWM4, Bluetooth RX, CTS and all six SDIO lines](pwm1-v384/controls_after.json) pass. [SD clock at 34.772 mm](pwm1-v384/group_after.json), worst clock offset 113.103 ps. Reset timing, oscillator and startup verification open.
-- [ ] R5.02 DRAM init for the chosen type in mainline u-boot (DDR3 or LPDDR4 driver, operating point)
-- [ ] R5.03 Wi-Fi LPO before enable, FEL and recovery. [Clock budget exceeds ±30 ppm](parts-v310/README.md). [23 control connections including WL_REG_ON pass](enable-v312/cap2-radio.json). Sequence timing open.
+- [~] R5.02 [Mainline `SUNXI_DRAM_H616_DDR3_1333`, Chameleon (H618 + AXP313A + DDR3) reference, draft defconfig](boot-v385/README.md). Device tree and DRAM tuning at bring-up.
+- [ ] R5.03 Wi-Fi LPO before enable, FEL and recovery. [Fitted Y3 totals ±43 ppm against AP6212 ±30 ppm; Epson TG-3541CE (C1987384) ≈ ±10.4 ppm chosen, WL_REG_ON/BT_REG_ON held low ≥ 1 s (3 s worst case) for its start-up](boot-v385/README.md). Part swap goes in with the placement work. [23 control connections including WL_REG_ON pass](enable-v312/cap2-radio.json).
 
 ## R6 Layout and signal integrity
 - [ ] R6.01 Placement matches the Pi Zero / Orange Pi Zero connector positions. [I²C2 reaches DP40.27/28](gpio-v322/header.json).
