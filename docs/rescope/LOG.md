@@ -771,3 +771,6 @@ Board unchanged (cbfc9b15, 26 opens, 0 errors and warnings, ERC and parity 0). `
 
 ## 24 Dec 2026 · HDMI option A tested
 Scratch only; board stays at cbfc9b15. All 8 HDMI balls fanned out (REA v385 #250 empty-site via, D21 in C21 after moving the +3V3_VCC_IO feed). Clamp GND vias realigned under their pads. With USB1 off In2.Cu, HTX1, HTX2 and HTXC each route alone as In2.Cu striplines. No two pairs fit together: the lane order reverses over the north-east-south arch, and the S path south of the clamps runs through DDR CA (ODT, A0) and the SD bus. HDMI waits on an owner decision: re-place U1/DDR (B) or reroute DDR CA/SD south of the connector (extended A). [Evidence](docs/rescope/hdmi-v384/README.md). Hold.
+
+## 24 Dec 2026 · Boot, DRAM rail and Wi-Fi LPO
+Board unchanged (cbfc9b15). Datasheet and U-Boot source review. The fitted LPO oscillator totals ±43 ppm against the AP6212's ±30 ppm; the Epson TG-3541CE (C1987384, ≈ ±10.4 ppm) replaces it at placement time, with WL_REG_ON held low ≥ 1 s for its start-up. AXP313A DCDC3 default is OTP-customized; SPL sets it before DRAM init, and the AXP313 Kconfig default (1100 mV) is too low, so a draft defconfig based on the YuzukiHD Chameleon sets 1500 mV first (the K4B4G1646E is 1.35/1.5 V dual rated), then 1360. [Evidence](docs/rescope/boot-v385/README.md). Hold.
