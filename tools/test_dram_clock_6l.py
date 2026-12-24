@@ -67,3 +67,24 @@ def test_memory_address_clearance_at_t17():
             and {row["net"], row["other_net"]} in ({"GND", "DDR_A14"}, {"GND", "DDR_A2"})
             and 146 <= row["xy_mm"][0] <= 148 and 100 <= row["xy_mm"][1] <= 101]
     assert not hits, hits
+
+
+def test_dq7_retune_and_escape():
+    """Protect flight and spacing gained at N5. This is a layout regression limit."""
+    from rea_hardware import route_gaps
+
+    board = ROOT / "hardware/tau-zero-rpi-clone.kicad_pcb"
+    model = ddr.load(board)
+    dq7, strobe_p, strobe_n = [
+        ddr.measure(model, n) for n in ("DDR_DQ7", "DDR_DQS0_P", "DDR_DQS0_N")
+    ]
+    assert not model.land_errors
+    assert all(item and len(item.paths) == 1 for item in (dq7, strobe_p, strobe_n))
+    assert len(dq7.vias) <= 2
+    assert abs(dq7.ps - (strobe_p.ps + strobe_n.ps) / 2) <= .5
+    assert dq7.mm <= 16.
+    report = route_gaps.inspect(board, width_mm=.1, gap_mm=.102, same_net_gap_mm=.102)
+    hits = [row for row in report["findings"]
+            if row["layer"] == "B.Cu" and "DDR_DQ7" in (row["net"], row.get("other_net"))
+            and row["category"] in ("width", "segment", "same_net_parallel")]
+    assert not hits, hits

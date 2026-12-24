@@ -736,3 +736,11 @@ opens fall from 30 to 29. JLCDFM goes from 594 / 885 to 590 / 899
 dangers / warnings with two In2 spacing dangers cleared. The proposed
 PWM2 crossing adds 5.229 mV at one CPU ball at 1 A. Exclude that route
 and try PWM1 beside the SD escape. Fabrication hold.
+
+## 24 Dec 2026
+
+[55fdbedb](dq7-v375/README.md) shortens DQ7 by 1.005 mm. Board
+delay relative to mean DQS0 falls from +5.787 to +0.014 ps.
+Six segment pairs clear 0.102 mm. The 29 opens and 590 JLCDFM
+dangers remain. Warnings fall from 899 to 898 at an unchanged
+C17.2 via. Keep the local bore inventory and fabrication hold.

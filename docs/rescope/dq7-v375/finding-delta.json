@@ -1,0 +1,10 @@
+{
+  "before": [
+    "DDR_DQ7 is about 61 ohm on B.Cu at 0.1 mm; target 50.0 ohm +-10% (DQ, Allwinner H616 hardware design guide v1.0 s2.4: 50 ohm SE / 100 ohm diff, 2W/4W spacing, <= 2 vias, <= 4000 mil; DDR3 x16 point-to-point (K4B4G1646E), H616 DDR3 remap per two working boards (tools/rescope/ddr3_map.py)). 13.747 mm outside the nominal band across 3 width/layer groups",
+    "DDR_DQ7: 12.7 mm of track has no solid GND/DDR-supply plane on a neighbouring layer within 12 mil of its edges (worst: 2.8 mm on B.Cu from (145.32, 106.24) to (148.10, 106.24), over In4.Cu; RK3588 Hardware Design Guide V1.0 §3.4.3.2 items 4 and 6)"
+  ],
+  "after": [
+    "DDR_DQ7 is about 61 ohm on B.Cu at 0.1 mm; target 50.0 ohm +-10% (DQ, Allwinner H616 hardware design guide v1.0 s2.4: 50 ohm SE / 100 ohm diff, 2W/4W spacing, <= 2 vias, <= 4000 mil; DDR3 x16 point-to-point (K4B4G1646E), H616 DDR3 remap per two working boards (tools/rescope/ddr3_map.py)). 12.742 mm outside the nominal band across 2 width/layer groups",
+    "DDR_DQ7: 11.7 mm of track has no solid GND/DDR-supply plane on a neighbouring layer within 12 mil of its edges (worst: 2.8 mm on B.Cu from (145.30, 106.24) to (148.10, 106.24), over In4.Cu; RK3588 Hardware Design Guide V1.0 §3.4.3.2 items 4 and 6)"
+  ]
+}
