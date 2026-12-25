@@ -1,0 +1,52 @@
+{
+  "ok": true,
+  "status": "ok",
+  "command": "dfm-details",
+  "site": "jlcpcb",
+  "url": "https://jlcdfm.com/viewer?pcbUploadFileId=657423234296926209",
+  "title": "JLCDFM Viewer - Free Online PCB DFM Tool",
+  "data": {
+    "check": "Drill layer analysis > Missing plated through-hole",
+    "description": "If top and bottom pads are co-located without plated holes, it may be a design error, unless intended (such as alignment fiducials).",
+    "alert_thresholds": "",
+    "layers": [
+      {
+        "layer": "Top copper",
+        "file": "tau-zero-rpi-clone-F_Cu.gtl",
+        "danger": 0,
+        "warning": 3,
+        "good": 0,
+        "selected": true,
+        "items": [
+          {
+            "no": 1,
+            "level": "Warning",
+            "value": "null",
+            "object1": "rect59.0551x23.622",
+            "object2": "i274x.RoundRect.d21"
+          },
+          {
+            "no": 2,
+            "level": "Warning",
+            "value": "null",
+            "object1": "rect59.0551x23.622",
+            "object2": "i274x.RoundRect.d21"
+          },
+          {
+            "no": 3,
+            "level": "Warning",
+            "value": "null",
+            "object1": "rect7.87402x26.1811",
+            "object2": "i274x.RoundRect.d27"
+          }
+        ]
+      }
+    ],
+    "kicad_pcb": "/media/NG/hs-routing-2026-12-04/r5/tau/hardware/tau-zero-rpi-clone.kicad_pcb"
+  },
+  "next_actions": [
+    "board_xy_mm is in Gerber coordinates (this project exports with a lower-left aux origin). Map to KiCad items and decide: fix, or accept with rationale.",
+    "Read the zoomed screenshots before changing the layout."
+  ],
+  "elapsed_sec": 2.6
+}

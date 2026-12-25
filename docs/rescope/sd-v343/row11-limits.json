@@ -1,0 +1,158 @@
+[
+ {
+  "index": 11,
+  "unnamed": true,
+  "layers": [
+   {
+    "index": 0,
+    "suffix": "g2",
+    "danger": 10,
+    "warning": 40,
+    "good": 0
+   },
+   {
+    "index": 1,
+    "suffix": "g4",
+    "danger": 0,
+    "warning": 40,
+    "good": 10
+   },
+   {
+    "index": 2,
+    "suffix": "gtl",
+    "danger": 50,
+    "warning": 0,
+    "good": 0
+   },
+   {
+    "index": 3,
+    "suffix": "gbl",
+    "danger": 47,
+    "warning": 3,
+    "good": 0
+   }
+  ],
+  "selected": 0,
+  "viewer_limit": 50,
+  "reported_results": 820,
+  "undisplayed": 770,
+  "incomplete": true
+ },
+ {
+  "index": 11,
+  "unnamed": true,
+  "layers": [
+   {
+    "index": 0,
+    "suffix": "g2",
+    "danger": 10,
+    "warning": 40,
+    "good": 0
+   },
+   {
+    "index": 1,
+    "suffix": "g4",
+    "danger": 0,
+    "warning": 40,
+    "good": 10
+   },
+   {
+    "index": 2,
+    "suffix": "gtl",
+    "danger": 50,
+    "warning": 0,
+    "good": 0
+   },
+   {
+    "index": 3,
+    "suffix": "gbl",
+    "danger": 47,
+    "warning": 3,
+    "good": 0
+   }
+  ],
+  "selected": 1,
+  "viewer_limit": 50,
+  "reported_results": 121,
+  "undisplayed": 71,
+  "incomplete": true
+ },
+ {
+  "index": 11,
+  "unnamed": true,
+  "layers": [
+   {
+    "index": 0,
+    "suffix": "g2",
+    "danger": 10,
+    "warning": 40,
+    "good": 0
+   },
+   {
+    "index": 1,
+    "suffix": "g4",
+    "danger": 0,
+    "warning": 40,
+    "good": 10
+   },
+   {
+    "index": 2,
+    "suffix": "gtl",
+    "danger": 50,
+    "warning": 0,
+    "good": 0
+   },
+   {
+    "index": 3,
+    "suffix": "gbl",
+    "danger": 47,
+    "warning": 3,
+    "good": 0
+   }
+  ],
+  "selected": 2,
+  "viewer_limit": 50,
+  "reported_results": 1584,
+  "undisplayed": 1534,
+  "incomplete": true
+ },
+ {
+  "index": 11,
+  "unnamed": true,
+  "layers": [
+   {
+    "index": 0,
+    "suffix": "g2",
+    "danger": 10,
+    "warning": 40,
+    "good": 0
+   },
+   {
+    "index": 1,
+    "suffix": "g4",
+    "danger": 0,
+    "warning": 40,
+    "good": 10
+   },
+   {
+    "index": 2,
+    "suffix": "gtl",
+    "danger": 50,
+    "warning": 0,
+    "good": 0
+   },
+   {
+    "index": 3,
+    "suffix": "gbl",
+    "danger": 47,
+    "warning": 3,
+    "good": 0
+   }
+  ],
+  "selected": 3,
+  "viewer_limit": 50,
+  "reported_results": 1164,
+  "undisplayed": 1114,
+  "incomplete": true
+ }
+]

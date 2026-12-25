@@ -2,9 +2,9 @@
   "supply": {
     "source_V": 5,
     "source_A": 3,
-    "limit_A": 2.5,
-    "limit_tolerance": 0.1,
-    "resistor_tolerance": 0.01,
+    "limit_A": 2.506766917293233,
+    "limit_tolerance": 0.11,
+    "resistor_tolerance": 0.02212,
     "external_A": 0.566,
     "bus_floor_V": 4.75,
     "cases": [
@@ -515,10 +515,16 @@
     "CD1": {
       "lcsc": "C15525",
       "size_mm": [
-        1,
+        1.0,
         0.5
       ],
-      "source": "0402 nominal chip body, CL05A106MQ5NUNC"
+      "max_size_mm": [
+        1.2,
+        0.7
+      ],
+      "minimum_gap_mm": 0.2,
+      "source": "Samsung CL05A106MQ5NUNC p33, reflow ±0.20 mm",
+      "spacing_class": "0402"
     },
     "CD4": {
       "lcsc": "C170153",
@@ -562,11 +568,13 @@
         0.6,
         0.3
       ],
-      "source": "Murata GRM033C71C104KE14_ reference sheet §3, 0.60 and 0.30 ±0.03 mm",
       "max_size_mm": [
         0.63,
         0.33
-      ]
+      ],
+      "minimum_gap_mm": 0.2,
+      "source": "Murata GRM033C71C104KE14-01A pp.1,25, reflow ±0.03 mm row",
+      "spacing_class": "0201"
     },
     "CD8": {
       "lcsc": "C85923",
@@ -574,11 +582,13 @@
         0.6,
         0.3
       ],
-      "source": "Murata GRM033C71C104KE14_ reference sheet §3, 0.60 and 0.30 ±0.03 mm",
       "max_size_mm": [
         0.63,
         0.33
-      ]
+      ],
+      "minimum_gap_mm": 0.2,
+      "source": "Murata GRM033C71C104KE14-01A pp.1,25, reflow ±0.03 mm row",
+      "spacing_class": "0201"
     },
     "CD9": {
       "lcsc": "C85923",
@@ -586,11 +596,13 @@
         0.6,
         0.3
       ],
-      "source": "Murata GRM033C71C104KE14_ reference sheet §3, 0.60 and 0.30 ±0.03 mm",
       "max_size_mm": [
         0.63,
         0.33
-      ]
+      ],
+      "minimum_gap_mm": 0.2,
+      "source": "Murata GRM033C71C104KE14-01A pp.1,25, reflow ±0.03 mm row",
+      "spacing_class": "0201"
     },
     "CD11": {
       "lcsc": "C170153",
@@ -1816,6 +1828,552 @@
       "spacing_class": "BGA",
       "source": "TI TPS22950 SLVSFJ2B pp 4, 21-23. YBH0006-C02 A1 bottom left, NSMD and 75 um stencil",
       "lcsc": "C3230039"
+    },
+    "CC7": {
+      "lcsc": "C15525",
+      "size_mm": [
+        1.0,
+        0.5
+      ],
+      "max_size_mm": [
+        1.2,
+        0.7
+      ],
+      "minimum_gap_mm": 0.2,
+      "source": "Samsung CL05A106MQ5NUNC p33, reflow ±0.20 mm",
+      "spacing_class": "0402"
+    },
+    "C42": {
+      "lcsc": "C85923",
+      "size_mm": [
+        0.6,
+        0.3
+      ],
+      "max_size_mm": [
+        0.63,
+        0.33
+      ],
+      "minimum_gap_mm": 0.2,
+      "source": "Murata GRM033C71C104KE14-01A pp.1,25, reflow ±0.03 mm row",
+      "spacing_class": "0201"
+    },
+    "CS9": {
+      "lcsc": "C85923",
+      "size_mm": [
+        0.6,
+        0.3
+      ],
+      "max_size_mm": [
+        0.63,
+        0.33
+      ],
+      "minimum_gap_mm": 0.2,
+      "source": "Murata GRM033C71C104KE14-01A pp.1,25, reflow ±0.03 mm row",
+      "spacing_class": "0201"
+    },
+    "CC2": {
+      "lcsc": "C85923",
+      "size_mm": [
+        0.6,
+        0.3
+      ],
+      "max_size_mm": [
+        0.63,
+        0.33
+      ],
+      "minimum_gap_mm": 0.2,
+      "source": "Murata GRM033C71C104KE14-01A pp.1,25, reflow ±0.03 mm row",
+      "spacing_class": "0201"
+    },
+    "CS8": {
+      "lcsc": "C85923",
+      "size_mm": [
+        0.6,
+        0.3
+      ],
+      "max_size_mm": [
+        0.63,
+        0.33
+      ],
+      "minimum_gap_mm": 0.2,
+      "source": "Murata GRM033C71C104KE14-01A pp.1,25, reflow ±0.03 mm row",
+      "spacing_class": "0201"
+    },
+    "CC5": {
+      "lcsc": "C85923",
+      "size_mm": [
+        0.6,
+        0.3
+      ],
+      "max_size_mm": [
+        0.63,
+        0.33
+      ],
+      "minimum_gap_mm": 0.2,
+      "source": "Murata GRM033C71C104KE14-01A pp.1,25, reflow ±0.03 mm row",
+      "spacing_class": "0201"
+    },
+    "C12": {
+      "lcsc": "C85923",
+      "size_mm": [
+        0.6,
+        0.3
+      ],
+      "max_size_mm": [
+        0.63,
+        0.33
+      ],
+      "minimum_gap_mm": 0.2,
+      "source": "Murata GRM033C71C104KE14-01A pp.1,25, reflow ±0.03 mm row",
+      "spacing_class": "0201"
+    },
+    "CP14": {
+      "lcsc": "C85923",
+      "size_mm": [
+        0.6,
+        0.3
+      ],
+      "max_size_mm": [
+        0.63,
+        0.33
+      ],
+      "minimum_gap_mm": 0.2,
+      "source": "Murata GRM033C71C104KE14-01A pp.1,25, reflow ±0.03 mm row",
+      "spacing_class": "0201"
+    },
+    "CS13": {
+      "lcsc": "C85923",
+      "size_mm": [
+        0.6,
+        0.3
+      ],
+      "max_size_mm": [
+        0.63,
+        0.33
+      ],
+      "minimum_gap_mm": 0.2,
+      "source": "Murata GRM033C71C104KE14-01A pp.1,25, reflow ±0.03 mm row",
+      "spacing_class": "0201"
+    },
+    "CS15": {
+      "lcsc": "C85923",
+      "size_mm": [
+        0.6,
+        0.3
+      ],
+      "max_size_mm": [
+        0.63,
+        0.33
+      ],
+      "minimum_gap_mm": 0.2,
+      "source": "Murata GRM033C71C104KE14-01A pp.1,25, reflow ±0.03 mm row",
+      "spacing_class": "0201"
+    },
+    "CW7": {
+      "lcsc": "C85923",
+      "size_mm": [
+        0.6,
+        0.3
+      ],
+      "max_size_mm": [
+        0.63,
+        0.33
+      ],
+      "minimum_gap_mm": 0.2,
+      "source": "Murata GRM033C71C104KE14-01A pp.1,25, reflow ±0.03 mm row",
+      "spacing_class": "0201"
+    },
+    "CD12": {
+      "lcsc": "C85923",
+      "size_mm": [
+        0.6,
+        0.3
+      ],
+      "max_size_mm": [
+        0.63,
+        0.33
+      ],
+      "minimum_gap_mm": 0.2,
+      "source": "Murata GRM033C71C104KE14-01A pp.1,25, reflow ±0.03 mm row",
+      "spacing_class": "0201"
+    },
+    "CS5": {
+      "lcsc": "C85923",
+      "size_mm": [
+        0.6,
+        0.3
+      ],
+      "max_size_mm": [
+        0.63,
+        0.33
+      ],
+      "minimum_gap_mm": 0.2,
+      "source": "Murata GRM033C71C104KE14-01A pp.1,25, reflow ±0.03 mm row",
+      "spacing_class": "0201"
+    },
+    "CP27": {
+      "lcsc": "C85923",
+      "size_mm": [
+        0.6,
+        0.3
+      ],
+      "max_size_mm": [
+        0.63,
+        0.33
+      ],
+      "minimum_gap_mm": 0.2,
+      "source": "Murata GRM033C71C104KE14-01A pp.1,25, reflow ±0.03 mm row",
+      "spacing_class": "0201"
+    },
+    "CH1": {
+      "lcsc": "C85923",
+      "size_mm": [
+        0.6,
+        0.3
+      ],
+      "max_size_mm": [
+        0.63,
+        0.33
+      ],
+      "minimum_gap_mm": 0.2,
+      "source": "Murata GRM033C71C104KE14-01A pp.1,25, reflow ±0.03 mm row",
+      "spacing_class": "0201"
+    },
+    "CC4": {
+      "lcsc": "C85923",
+      "size_mm": [
+        0.6,
+        0.3
+      ],
+      "max_size_mm": [
+        0.63,
+        0.33
+      ],
+      "minimum_gap_mm": 0.2,
+      "source": "Murata GRM033C71C104KE14-01A pp.1,25, reflow ±0.03 mm row",
+      "spacing_class": "0201"
+    },
+    "CS10": {
+      "lcsc": "C85923",
+      "size_mm": [
+        0.6,
+        0.3
+      ],
+      "max_size_mm": [
+        0.63,
+        0.33
+      ],
+      "minimum_gap_mm": 0.2,
+      "source": "Murata GRM033C71C104KE14-01A pp.1,25, reflow ±0.03 mm row",
+      "spacing_class": "0201"
+    },
+    "CD10": {
+      "lcsc": "C85923",
+      "size_mm": [
+        0.6,
+        0.3
+      ],
+      "max_size_mm": [
+        0.63,
+        0.33
+      ],
+      "minimum_gap_mm": 0.2,
+      "source": "Murata GRM033C71C104KE14-01A pp.1,25, reflow ±0.03 mm row",
+      "spacing_class": "0201"
+    },
+    "CU7": {
+      "lcsc": "C85923",
+      "size_mm": [
+        0.6,
+        0.3
+      ],
+      "max_size_mm": [
+        0.63,
+        0.33
+      ],
+      "minimum_gap_mm": 0.2,
+      "source": "Murata GRM033C71C104KE14-01A pp.1,25, reflow ±0.03 mm row",
+      "spacing_class": "0201"
+    },
+    "CC6": {
+      "lcsc": "C85923",
+      "size_mm": [
+        0.6,
+        0.3
+      ],
+      "max_size_mm": [
+        0.63,
+        0.33
+      ],
+      "minimum_gap_mm": 0.2,
+      "source": "Murata GRM033C71C104KE14-01A pp.1,25, reflow ±0.03 mm row",
+      "spacing_class": "0201"
+    },
+    "CC8": {
+      "lcsc": "C85923",
+      "size_mm": [
+        0.6,
+        0.3
+      ],
+      "max_size_mm": [
+        0.63,
+        0.33
+      ],
+      "minimum_gap_mm": 0.2,
+      "source": "Murata GRM033C71C104KE14-01A pp.1,25, reflow ±0.03 mm row",
+      "spacing_class": "0201"
+    },
+    "CS7": {
+      "lcsc": "C85923",
+      "size_mm": [
+        0.6,
+        0.3
+      ],
+      "max_size_mm": [
+        0.63,
+        0.33
+      ],
+      "minimum_gap_mm": 0.2,
+      "source": "Murata GRM033C71C104KE14-01A pp.1,25, reflow ±0.03 mm row",
+      "spacing_class": "0201"
+    },
+    "CP8": {
+      "lcsc": "C15525",
+      "size_mm": [
+        1.0,
+        0.5
+      ],
+      "max_size_mm": [
+        1.2,
+        0.7
+      ],
+      "minimum_gap_mm": 0.2,
+      "source": "Samsung CL05A106MQ5NUNC p33, reflow ±0.20 mm",
+      "spacing_class": "0402"
+    },
+    "CP2": {
+      "lcsc": "C15525",
+      "size_mm": [
+        1.0,
+        0.5
+      ],
+      "max_size_mm": [
+        1.2,
+        0.7
+      ],
+      "minimum_gap_mm": 0.2,
+      "source": "Samsung CL05A106MQ5NUNC p33, reflow ±0.20 mm",
+      "spacing_class": "0402"
+    },
+    "CP4": {
+      "lcsc": "C15525",
+      "size_mm": [
+        1.0,
+        0.5
+      ],
+      "max_size_mm": [
+        1.2,
+        0.7
+      ],
+      "minimum_gap_mm": 0.2,
+      "source": "Samsung CL05A106MQ5NUNC p33, reflow ±0.20 mm",
+      "spacing_class": "0402"
+    },
+    "CD2": {
+      "lcsc": "C15525",
+      "size_mm": [
+        1.0,
+        0.5
+      ],
+      "max_size_mm": [
+        1.2,
+        0.7
+      ],
+      "minimum_gap_mm": 0.2,
+      "source": "Samsung CL05A106MQ5NUNC p33, reflow ±0.20 mm",
+      "spacing_class": "0402"
+    },
+    "CS4": {
+      "lcsc": "C15525",
+      "size_mm": [
+        1.0,
+        0.5
+      ],
+      "max_size_mm": [
+        1.2,
+        0.7
+      ],
+      "minimum_gap_mm": 0.2,
+      "source": "Samsung CL05A106MQ5NUNC p33, reflow ±0.20 mm",
+      "spacing_class": "0402"
+    },
+    "CC1": {
+      "lcsc": "C15525",
+      "size_mm": [
+        1.0,
+        0.5
+      ],
+      "max_size_mm": [
+        1.2,
+        0.7
+      ],
+      "minimum_gap_mm": 0.2,
+      "source": "Samsung CL05A106MQ5NUNC p33, reflow ±0.20 mm",
+      "spacing_class": "0402"
+    },
+    "C11": {
+      "lcsc": "C15525",
+      "size_mm": [
+        1.0,
+        0.5
+      ],
+      "max_size_mm": [
+        1.2,
+        0.7
+      ],
+      "minimum_gap_mm": 0.2,
+      "source": "Samsung CL05A106MQ5NUNC p33, reflow ±0.20 mm",
+      "spacing_class": "0402"
+    },
+    "CS6": {
+      "lcsc": "C15525",
+      "size_mm": [
+        1.0,
+        0.5
+      ],
+      "max_size_mm": [
+        1.2,
+        0.7
+      ],
+      "minimum_gap_mm": 0.2,
+      "source": "Samsung CL05A106MQ5NUNC p33, reflow ±0.20 mm",
+      "spacing_class": "0402"
+    },
+    "CP7": {
+      "lcsc": "C15525",
+      "size_mm": [
+        1.0,
+        0.5
+      ],
+      "max_size_mm": [
+        1.2,
+        0.7
+      ],
+      "minimum_gap_mm": 0.2,
+      "source": "Samsung CL05A106MQ5NUNC p33, reflow ±0.20 mm",
+      "spacing_class": "0402"
+    },
+    "C16": {
+      "lcsc": "C15525",
+      "size_mm": [
+        1.0,
+        0.5
+      ],
+      "max_size_mm": [
+        1.2,
+        0.7
+      ],
+      "minimum_gap_mm": 0.2,
+      "source": "Samsung CL05A106MQ5NUNC p33, reflow ±0.20 mm",
+      "spacing_class": "0402"
+    },
+    "CH2": {
+      "lcsc": "C15525",
+      "size_mm": [
+        1.0,
+        0.5
+      ],
+      "max_size_mm": [
+        1.2,
+        0.7
+      ],
+      "minimum_gap_mm": 0.2,
+      "source": "Samsung CL05A106MQ5NUNC p33, reflow ±0.20 mm",
+      "spacing_class": "0402"
+    },
+    "CP3": {
+      "lcsc": "C15525",
+      "size_mm": [
+        1.0,
+        0.5
+      ],
+      "max_size_mm": [
+        1.2,
+        0.7
+      ],
+      "minimum_gap_mm": 0.2,
+      "source": "Samsung CL05A106MQ5NUNC p33, reflow ±0.20 mm",
+      "spacing_class": "0402"
+    },
+    "CP5": {
+      "lcsc": "C15525",
+      "size_mm": [
+        1.0,
+        0.5
+      ],
+      "max_size_mm": [
+        1.2,
+        0.7
+      ],
+      "minimum_gap_mm": 0.2,
+      "source": "Samsung CL05A106MQ5NUNC p33, reflow ±0.20 mm",
+      "spacing_class": "0402"
+    },
+    "CP10": {
+      "lcsc": "C15525",
+      "size_mm": [
+        1.0,
+        0.5
+      ],
+      "max_size_mm": [
+        1.2,
+        0.7
+      ],
+      "minimum_gap_mm": 0.2,
+      "source": "Samsung CL05A106MQ5NUNC p33, reflow ±0.20 mm",
+      "spacing_class": "0402"
+    },
+    "C17": {
+      "lcsc": "C15525",
+      "size_mm": [
+        1.0,
+        0.5
+      ],
+      "max_size_mm": [
+        1.2,
+        0.7
+      ],
+      "minimum_gap_mm": 0.2,
+      "source": "Samsung CL05A106MQ5NUNC p33, reflow ±0.20 mm",
+      "spacing_class": "0402"
+    },
+    "CW4": {
+      "lcsc": "C76993",
+      "size_mm": [
+        1.0,
+        0.5
+      ],
+      "max_size_mm": [
+        1.05,
+        0.55
+      ],
+      "minimum_gap_mm": 0.2,
+      "source": "Murata GRM155R60J225ME15 pp. 1,25 Table 2 GRM15 within ±0.10 mm",
+      "spacing_class": "0402"
+    },
+    "CW5": {
+      "lcsc": "C76993",
+      "size_mm": [
+        1.0,
+        0.5
+      ],
+      "max_size_mm": [
+        1.05,
+        0.55
+      ],
+      "minimum_gap_mm": 0.2,
+      "source": "Murata GRM155R60J225ME15 pp. 1,25 Table 2 GRM15 within ±0.10 mm",
+      "spacing_class": "0402"
     }
   },
   "startup": {
@@ -4634,6 +5192,140 @@
         "C1": 0.025,
         "C2": 0.025
       }
+    },
+    "Murata GRM033C71C104KE14": {
+      "source": "Murata GRM033C71C104KE14-01A pp.1,25, reflow ±0.03 mm row",
+      "sha256": "6f8977642b0ab8bbf3399206abcb461a0813e444ffb3e508131f1d88d54226d8",
+      "basis": "recommendation",
+      "parts": {
+        "C42": "C85923",
+        "CS9": "C85923",
+        "CC2": "C85923",
+        "CS8": "C85923",
+        "CC5": "C85923",
+        "C12": "C85923",
+        "CP14": "C85923",
+        "CS13": "C85923",
+        "CS15": "C85923",
+        "CW7": "C85923",
+        "CD12": "C85923",
+        "CD8": "C85923",
+        "CS5": "C85923",
+        "CP27": "C85923",
+        "CH1": "C85923",
+        "CC4": "C85923",
+        "CS10": "C85923",
+        "CD10": "C85923",
+        "CU7": "C85923",
+        "CC6": "C85923",
+        "CC8": "C85923",
+        "CD7": "C85923",
+        "CD9": "C85923",
+        "CS7": "C85923"
+      },
+      "lands": {
+        "1": {
+          "at": [
+            -0.27,
+            0
+          ],
+          "size": [
+            0.3,
+            0.35
+          ]
+        },
+        "2": {
+          "at": [
+            0.27,
+            0
+          ],
+          "size": [
+            0.3,
+            0.35
+          ]
+        }
+      }
+    },
+    "Samsung CL05 020 10u": {
+      "source": "Samsung CL05A106MQ5NUNC p33, reflow ±0.20 mm",
+      "sha256": "af768783712071dd7108c21fa94233bb31d22df14c1945bb806f97d5d5dfad73",
+      "basis": "recommendation",
+      "parts": {
+        "CP8": "C15525",
+        "CP2": "C15525",
+        "CP4": "C15525",
+        "CD2": "C15525",
+        "CS4": "C15525",
+        "CC1": "C15525",
+        "C11": "C15525",
+        "CD1": "C15525",
+        "CS6": "C15525",
+        "CP7": "C15525",
+        "C16": "C15525",
+        "CH2": "C15525",
+        "CP3": "C15525",
+        "CP5": "C15525",
+        "CP10": "C15525",
+        "CC7": "C15525",
+        "C17": "C15525"
+      },
+      "lands": {
+        "1": {
+          "at": [
+            -0.48,
+            0
+          ],
+          "size": [
+            0.535,
+            0.66
+          ],
+          "shape": "roundrect",
+          "corner_ratio": 0.25
+        },
+        "2": {
+          "at": [
+            0.48,
+            0
+          ],
+          "size": [
+            0.535,
+            0.66
+          ],
+          "shape": "roundrect",
+          "corner_ratio": 0.25
+        }
+      }
+    },
+    "Murata GRM155R60J225ME15": {
+      "source": "Murata GRM155R60J225ME15 pp. 1,25 Table 2 GRM15 within ±0.10 mm",
+      "sha256": "c1c98bc9e2101570aaad6a9a3e5a2ed0a7cfe97eeaeeec2938a0d8da1ada1193",
+      "basis": "recommendation",
+      "parts": {
+        "CW4": "C76993",
+        "CW5": "C76993"
+      },
+      "lands": {
+        "1": {
+          "at": [
+            -0.475,
+            0
+          ],
+          "size": [
+            0.45,
+            0.6
+          ]
+        },
+        "2": {
+          "at": [
+            0.475,
+            0
+          ],
+          "size": [
+            0.45,
+            0.6
+          ]
+        }
+      }
     }
   },
   "package_keepouts": {
@@ -5538,6 +6230,53 @@
             0.35
           ]
         ]
+      },
+      "C15525": {
+        "source": "Samsung CL05A106MQ5NUNC chart 3 at 1 kHz and 0.5 Vrms. Retentions approximated down from the plotted curve.",
+        "basis": "typical",
+        "mpn": "CL05A106MQ5NUNC",
+        "sha256": "b0b18958cb9ba2629b0f2dd2b963846d96fcfb94a36f9ba5e5c107d906156210",
+        "rated_V": 6.3,
+        "nominal_uF": 10,
+        "tolerance": 0.2,
+        "bias": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0.855
+          ],
+          [
+            2,
+            0.6
+          ],
+          [
+            3,
+            0.43
+          ],
+          [
+            4,
+            0.32
+          ],
+          [
+            5,
+            0.245
+          ],
+          [
+            5.3,
+            0.22
+          ],
+          [
+            6,
+            0.19
+          ],
+          [
+            6.3,
+            0.18
+          ]
+        ]
       }
     },
     "requirements": {
@@ -5638,6 +6377,43 @@
         "bias_V": 3.5,
         "minimum_uF": 1.0,
         "max_zero_bias_uF": 5.64,
+        "conditions": {
+          "bounded": {
+            "role": "required",
+            "thermal": 0.15,
+            "aging": 0.05,
+            "signal": 0.2,
+            "notes": "Illustrative independent losses for X5R, aging and low ripple amplitude. Typical curves only."
+          },
+          "stress": {
+            "role": "sensitivity",
+            "thermal": 0.15,
+            "aging": 0.1,
+            "signal": 0.3,
+            "notes": "Stress extra aging and lower excitation. No vendor lower bound."
+          }
+        }
+      },
+      "CC7": {
+        "source": "Local target from TI SLVSFJ2B 10.3 typical 1 uF input example. Screen after estimated bias loss.",
+        "lcsc": "C15525",
+        "electrodes": [
+          "1",
+          "2"
+        ],
+        "nets": [
+          "+5V",
+          "GND"
+        ],
+        "anchors": [
+          "U5.B1",
+          "U5.C1"
+        ],
+        "minimum_rating_V": 6.3,
+        "max_tolerance": 0.2,
+        "nominal_uF": 10,
+        "bias_V": 5.3,
+        "minimum_uF": 1.0,
         "conditions": {
           "bounded": {
             "role": "required",
@@ -5889,6 +6665,205 @@
           ],
           "reserve_mV": 30,
           "source": "SCTF 1CKM 32.768 kHz supply"
+        }
+      }
+    }
+  },
+  "protection": {
+    "input_pin": "TYPEC1.A4B9",
+    "return_pin": "TYPEC1.A1B12",
+    "connector": {
+      "lcsc": "C165948",
+      "mpn": "TYPE-C-31-M-12"
+    },
+    "supply_V": 5,
+    "ground_net": "GND",
+    "switches": {
+      "U6": {
+        "lcsc": "C3662799",
+        "mpn": "TPS259470ARPWR",
+        "source": "TI SLVSFC9C sections 6.5, 7.3.5.3, Eq 7",
+        "assumptions": "Use 11% between 750 and 1650 ohm test points plus independent 1% and 200 ppm/K resistor allowances. Use 3 A RON bound at lower currents. Require DC limit below supply rating. Check ITIMER, peak and foldback separately.",
+        "vin": "U6.5",
+        "vout": "U6.6",
+        "control": {
+          "U6.1": "EF_EN",
+          "U6.2": "EF_OVLO"
+        },
+        "unused": [
+          "U6.3",
+          "U6.4",
+          "U6.7",
+          "U6.10"
+        ],
+        "ground": "U6.8",
+        "ilim": "U6.9",
+        "resistor": {
+          "lcsc": "C166360",
+          "mpn": "RTT011331FTH",
+          "junction": "RE2.1",
+          "outside": "RE2.2",
+          "ohm": 1330,
+          "tolerance": 0.01,
+          "tcr_ppm_K": 200
+        },
+        "delta_K": 60,
+        "gain_A": 3.334,
+        "exponent": 1,
+        "error_fraction": 0.11,
+        "domain_kohm": [
+          0.75,
+          1.65
+        ],
+        "ron_mohm": 45,
+        "max_track_mm": 2.1,
+        "max_vias": 2,
+        "ceiling_A": 3
+      },
+      "U4": {
+        "lcsc": "C3230039",
+        "mpn": "TPS22950YBHR",
+        "source": "TI SLVSFJ2B sections 7.5 and 9.3.3 Eq 1, 10.3, 10.4",
+        "assumptions": "Use ±27% as an engineering envelope around the fit at intermediate resistor values. Apply the 5 V 200 mA 125 C maximum at the allocated branch current. Bypass thresholds are nominal design targets. Check derating separately.",
+        "vin": "U4.B1",
+        "vout": "U4.B2",
+        "ground": "U4.C1",
+        "control": {
+          "U4.A1": "/Dual USB-C Power{slash}Data, Status LEDs & CYW43438 Wi-Fi{slash}BT/USB1_VBUS_EN"
+        },
+        "unused": [
+          "U4.A2"
+        ],
+        "ilim": "U4.C2",
+        "resistor": {
+          "lcsc": "C155737",
+          "mpn": "RC0201FR-071K5L",
+          "junction": "R45.1",
+          "outside": "R45.2",
+          "ohm": 1500,
+          "tolerance": 0.01,
+          "tcr_ppm_K": 200
+        },
+        "delta_K": 60,
+        "gain_A": 1.18,
+        "exponent": 1.072,
+        "error_fraction": 0.27,
+        "domain_kohm": [
+          0.61,
+          19.2
+        ],
+        "ron_mohm": 54,
+        "max_track_mm": 1.1,
+        "max_vias": 0,
+        "local": {
+          "U4.B1": {
+            "lcsc": "C105226",
+            "mpn": "CL05A226MQ5QUNC",
+            "hot": "C40.1",
+            "cold": "C40.2",
+            "min_nominal_uF": 1,
+            "max_mm": 2.5
+          },
+          "U4.B2": {
+            "lcsc": "C85923",
+            "mpn": "GRM033C71C104KE14D",
+            "hot": "CP27.1",
+            "cold": "CP27.2",
+            "min_nominal_uF": 0.1,
+            "max_mm": 2
+          }
+        }
+      },
+      "U5": {
+        "lcsc": "C3230039",
+        "mpn": "TPS22950YBHR",
+        "source": "TI SLVSFJ2B sections 7.5 and 9.3.3 Eq 1, 10.3, 10.4",
+        "assumptions": "Use ±34% as an engineering envelope around the fit at intermediate resistor values. Apply the 5 V 200 mA 125 C maximum at the allocated branch current. Bypass thresholds are nominal design targets. Check derating separately.",
+        "vin": "U5.B1",
+        "vout": "U5.B2",
+        "ground": "U5.C1",
+        "control": {
+          "U5.A1": "+3V3_VCC_IO"
+        },
+        "unused": [
+          "U5.A2"
+        ],
+        "ilim": "U5.C2",
+        "resistor": {
+          "lcsc": "C138135",
+          "mpn": "RC0201FR-074K7L",
+          "junction": "RH12.1",
+          "outside": "RH12.2",
+          "ohm": 4700,
+          "tolerance": 0.01,
+          "tcr_ppm_K": 200
+        },
+        "delta_K": 60,
+        "gain_A": 1.18,
+        "exponent": 1.072,
+        "error_fraction": 0.34,
+        "domain_kohm": [
+          0.61,
+          19.2
+        ],
+        "ron_mohm": 54,
+        "max_track_mm": 1.1,
+        "max_vias": 0,
+        "local": {
+          "U5.B1": {
+            "lcsc": "C15525",
+            "mpn": "CL05A106MQ5NUNC",
+            "hot": "CC7.1",
+            "cold": "CC7.2",
+            "min_nominal_uF": 1,
+            "max_mm": 2.5
+          },
+          "U5.B2": {
+            "lcsc": "C85923",
+            "mpn": "GRM033C71C104KE14D",
+            "hot": "CC8.1",
+            "cold": "CC8.2",
+            "min_nominal_uF": 0.1,
+            "max_mm": 2
+          }
+        },
+        "ceiling_A": 0.5
+      }
+    },
+    "paths": {
+      "USB host 500 mA": {
+        "chain": [
+          "U6",
+          "U4"
+        ],
+        "output_pin": "TYPEC2.A4B9",
+        "return_pin": "TYPEC2.A1B12",
+        "loads_A": {
+          "TYPEC2.A4B9": 0.5,
+          "R49.1": 0.0055
+        },
+        "min_V": 4.75,
+        "connector": {
+          "lcsc": "C165948",
+          "mpn": "TYPE-C-31-M-12"
+        }
+      },
+      "HDMI 55 mA": {
+        "chain": [
+          "U6",
+          "U5"
+        ],
+        "output_pin": "HDMI1.18",
+        "return_pin": "HDMI1.7",
+        "loads_A": {
+          "HDMI1.18": 0.055,
+          "RH2.1": 0.00275,
+          "RH4.1": 0.00275
+        },
+        "min_V": 4.8,
+        "connector": {
+          "lcsc": "C2682170",
+          "mpn": "A71-05H4-111N1"
         }
       }
     }

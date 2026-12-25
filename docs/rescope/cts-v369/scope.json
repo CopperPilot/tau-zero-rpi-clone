@@ -1,0 +1,616 @@
+{
+ "before_sha256": "738b4db5d6a4a456285c05f6e1c1a312f744168b57b738d731e5b5d0186d6cbd",
+ "after_sha256": "716af33a39f9afcbf5c33f4ff5169bc13472c7e73b42ee438ff698ef03702b9d",
+ "within_scope": true,
+ "violations": [],
+ "zone_changes": [],
+ "array_clearance": {
+  "arrays": [
+   "U1",
+   "UD1"
+  ],
+  "lands": 380,
+  "closest": {
+   "pad": "UD1.C9",
+   "via_xy": [
+    151.589429,
+    108.71091
+   ],
+   "gap_mm": 0.1000010000014346
+  },
+  "overlapping_lands": []
+ },
+ "placement": {
+  "checked": 204,
+  "allowed": [
+   "TP1"
+  ],
+  "max_move_mm": 0.24,
+  "moves": [
+   {
+    "ref": "TP1",
+    "uuid": "9a717e09-e195-49e2-94e9-43a8fa050904",
+    "layer": "B.Cu",
+    "before_mm_deg": [
+     137.26,
+     103.848,
+     180.0
+    ],
+    "after_mm_deg": [
+     137.082,
+     103.878,
+     180.0
+    ],
+    "distance_mm": 0.180510388,
+    "rotation_deg": 0.0
+   }
+  ]
+ },
+ "scope": {
+  "nets": [
+   "+1V8",
+   "/Allwinner H616 SoC Core, 24MHz Clock & SPI0 NOR Boot Flash/DXIN",
+   "BT_PCM_CLK",
+   "BT_PCM_DIN",
+   "BT_UART_CTS_N",
+   "BT_UART_RX",
+   "BT_WAKE_AP",
+   "GPIO_PH4",
+   "Net-(U1C-FEL)",
+   "SPI1_CS0_N",
+   "SPI1_MOSI",
+   "WL_SDIO_CMD",
+   "WL_SDIO_D0"
+  ],
+  "rip_up": [
+   "+1V8",
+   "/Allwinner H616 SoC Core, 24MHz Clock & SPI0 NOR Boot Flash/DXIN",
+   "BT_PCM_CLK",
+   "BT_PCM_DIN",
+   "BT_UART_RX",
+   "BT_WAKE_AP",
+   "GPIO_PH4",
+   "Net-(U1C-FEL)",
+   "SPI1_CS0_N",
+   "SPI1_MOSI",
+   "WL_SDIO_CMD",
+   "WL_SDIO_D0"
+  ],
+  "layers": [
+   "B.Cu",
+   "F.Cu",
+   "In2.Cu",
+   "In4.Cu"
+  ],
+  "reshape_zones": [],
+  "octilinear": true,
+  "no_retrace": true,
+  "min_width_mm": 0.1,
+  "through_vias_mm": [
+   [
+    0.3,
+    0.15
+   ],
+   [
+    0.35,
+    0.15
+   ],
+   [
+    0.4,
+    0.2
+   ],
+   [
+    0.45,
+    0.25
+   ]
+  ],
+  "net_min_width_mm": {
+   "+1V8": 0.15
+  },
+  "min_array_bore_gap_mm": 0.1
+ },
+ "unchanged_targets": [],
+ "changes": {
+  "+1V8": {
+   "removed": {
+    "vias": 0,
+    "via_sizes_mm": {},
+    "segments": 3,
+    "arcs": 0,
+    "widths_mm": [
+     0.15
+    ],
+    "planar_mm": 2.964356,
+    "layer_mm": {
+     "In4.Cu": 2.964356
+    }
+   },
+   "added": {
+    "vias": 0,
+    "via_sizes_mm": {},
+    "segments": 3,
+    "arcs": 0,
+    "widths_mm": [
+     0.15
+    ],
+    "planar_mm": 2.964356,
+    "layer_mm": {
+     "In4.Cu": 2.964356
+    }
+   }
+  },
+  "/Allwinner H616 SoC Core, 24MHz Clock & SPI0 NOR Boot Flash/DXIN": {
+   "removed": {
+    "vias": 0,
+    "via_sizes_mm": {},
+    "segments": 3,
+    "arcs": 0,
+    "widths_mm": [
+     0.1
+    ],
+    "planar_mm": 3.725966,
+    "layer_mm": {
+     "F.Cu": 3.725966
+    }
+   },
+   "added": {
+    "vias": 0,
+    "via_sizes_mm": {},
+    "segments": 3,
+    "arcs": 0,
+    "widths_mm": [
+     0.1
+    ],
+    "planar_mm": 3.725966,
+    "layer_mm": {
+     "F.Cu": 3.725966
+    }
+   }
+  },
+  "BT_PCM_CLK": {
+   "removed": {
+    "vias": 0,
+    "via_sizes_mm": {},
+    "segments": 5,
+    "arcs": 0,
+    "widths_mm": [
+     0.11
+    ],
+    "planar_mm": 3.743084,
+    "layer_mm": {
+     "In2.Cu": 3.743084
+    }
+   },
+   "added": {
+    "vias": 0,
+    "via_sizes_mm": {},
+    "segments": 4,
+    "arcs": 0,
+    "widths_mm": [
+     0.1
+    ],
+    "planar_mm": 3.6141,
+    "layer_mm": {
+     "In2.Cu": 3.6141
+    }
+   }
+  },
+  "BT_PCM_DIN": {
+   "removed": {
+    "vias": 1,
+    "via_sizes_mm": {
+     "0.3/0.15": 1
+    },
+    "segments": 3,
+    "arcs": 0,
+    "widths_mm": [
+     0.105,
+     0.11
+    ],
+    "planar_mm": 2.844696,
+    "layer_mm": {
+     "B.Cu": 2.491142,
+     "F.Cu": 0.353553
+    }
+   },
+   "added": {
+    "vias": 1,
+    "via_sizes_mm": {
+     "0.3/0.15": 1
+    },
+    "segments": 3,
+    "arcs": 0,
+    "widths_mm": [
+     0.105,
+     0.11
+    ],
+    "planar_mm": 2.905511,
+    "layer_mm": {
+     "B.Cu": 2.445892,
+     "F.Cu": 0.459619
+    }
+   }
+  },
+  "BT_UART_CTS_N": {
+   "removed": {
+    "vias": 0,
+    "via_sizes_mm": {},
+    "segments": 0,
+    "arcs": 0,
+    "widths_mm": [],
+    "planar_mm": 0,
+    "layer_mm": {}
+   },
+   "added": {
+    "vias": 1,
+    "via_sizes_mm": {
+     "0.3/0.15": 1
+    },
+    "segments": 8,
+    "arcs": 0,
+    "widths_mm": [
+     0.1
+    ],
+    "planar_mm": 7.569988,
+    "layer_mm": {
+     "F.Cu": 2.750749,
+     "In2.Cu": 4.819239
+    }
+   }
+  },
+  "BT_UART_RX": {
+   "removed": {
+    "vias": 1,
+    "via_sizes_mm": {
+     "0.3/0.15": 1
+    },
+    "segments": 4,
+    "arcs": 0,
+    "widths_mm": [
+     0.1
+    ],
+    "planar_mm": 2.245793,
+    "layer_mm": {
+     "F.Cu": 1.10285,
+     "In2.Cu": 1.142942
+    }
+   },
+   "added": {
+    "vias": 1,
+    "via_sizes_mm": {
+     "0.3/0.15": 1
+    },
+    "segments": 4,
+    "arcs": 0,
+    "widths_mm": [
+     0.1
+    ],
+    "planar_mm": 1.96591,
+    "layer_mm": {
+     "F.Cu": 0.992757,
+     "In2.Cu": 0.973153
+    }
+   }
+  },
+  "BT_WAKE_AP": {
+   "removed": {
+    "vias": 0,
+    "via_sizes_mm": {},
+    "segments": 3,
+    "arcs": 0,
+    "widths_mm": [
+     0.13
+    ],
+    "planar_mm": 3.357394,
+    "layer_mm": {
+     "F.Cu": 3.357394
+    }
+   },
+   "added": {
+    "vias": 0,
+    "via_sizes_mm": {},
+    "segments": 5,
+    "arcs": 0,
+    "widths_mm": [
+     0.13
+    ],
+    "planar_mm": 3.341578,
+    "layer_mm": {
+     "F.Cu": 3.341578
+    }
+   }
+  },
+  "GPIO_PH4": {
+   "removed": {
+    "vias": 0,
+    "via_sizes_mm": {},
+    "segments": 1,
+    "arcs": 0,
+    "widths_mm": [
+     0.105
+    ],
+    "planar_mm": 1.525,
+    "layer_mm": {
+     "In2.Cu": 1.525
+    }
+   },
+   "added": {
+    "vias": 0,
+    "via_sizes_mm": {},
+    "segments": 4,
+    "arcs": 0,
+    "widths_mm": [
+     0.105
+    ],
+    "planar_mm": 1.739563,
+    "layer_mm": {
+     "In2.Cu": 1.739563
+    }
+   }
+  },
+  "Net-(U1C-FEL)": {
+   "removed": {
+    "vias": 0,
+    "via_sizes_mm": {},
+    "segments": 3,
+    "arcs": 0,
+    "widths_mm": [
+     0.1
+    ],
+    "planar_mm": 1.097678,
+    "layer_mm": {
+     "B.Cu": 1.097678
+    }
+   },
+   "added": {
+    "vias": 0,
+    "via_sizes_mm": {},
+    "segments": 3,
+    "arcs": 0,
+    "widths_mm": [
+     0.1
+    ],
+    "planar_mm": 1.288105,
+    "layer_mm": {
+     "B.Cu": 1.288105
+    }
+   }
+  },
+  "SPI1_CS0_N": {
+   "removed": {
+    "vias": 0,
+    "via_sizes_mm": {},
+    "segments": 5,
+    "arcs": 0,
+    "widths_mm": [
+     0.11
+    ],
+    "planar_mm": 9.194166,
+    "layer_mm": {
+     "In2.Cu": 9.194166
+    }
+   },
+   "added": {
+    "vias": 0,
+    "via_sizes_mm": {},
+    "segments": 5,
+    "arcs": 0,
+    "widths_mm": [
+     0.11
+    ],
+    "planar_mm": 9.159087,
+    "layer_mm": {
+     "In2.Cu": 9.159087
+    }
+   }
+  },
+  "SPI1_MOSI": {
+   "removed": {
+    "vias": 1,
+    "via_sizes_mm": {
+     "0.3/0.15": 1
+    },
+    "segments": 2,
+    "arcs": 0,
+    "widths_mm": [
+     0.1
+    ],
+    "planar_mm": 3.659411,
+    "layer_mm": {
+     "F.Cu": 0.339411,
+     "In2.Cu": 3.32
+    }
+   },
+   "added": {
+    "vias": 1,
+    "via_sizes_mm": {
+     "0.3/0.15": 1
+    },
+    "segments": 5,
+    "arcs": 0,
+    "widths_mm": [
+     0.1
+    ],
+    "planar_mm": 4.140406,
+    "layer_mm": {
+     "F.Cu": 0.459619,
+     "In2.Cu": 3.680786
+    }
+   }
+  },
+  "WL_SDIO_CMD": {
+   "removed": {
+    "vias": 0,
+    "via_sizes_mm": {},
+    "segments": 3,
+    "arcs": 0,
+    "widths_mm": [
+     0.1
+    ],
+    "planar_mm": 1.822603,
+    "layer_mm": {
+     "B.Cu": 1.822603
+    }
+   },
+   "added": {
+    "vias": 0,
+    "via_sizes_mm": {},
+    "segments": 3,
+    "arcs": 0,
+    "widths_mm": [
+     0.1
+    ],
+    "planar_mm": 1.822603,
+    "layer_mm": {
+     "B.Cu": 1.822603
+    }
+   }
+  },
+  "WL_SDIO_D0": {
+   "removed": {
+    "vias": 1,
+    "via_sizes_mm": {
+     "0.3/0.15": 1
+    },
+    "segments": 4,
+    "arcs": 0,
+    "widths_mm": [
+     0.1
+    ],
+    "planar_mm": 2.465817,
+    "layer_mm": {
+     "B.Cu": 2.015122,
+     "F.Cu": 0.450695
+    }
+   },
+   "added": {
+    "vias": 1,
+    "via_sizes_mm": {
+     "0.3/0.15": 1
+    },
+    "segments": 3,
+    "arcs": 0,
+    "widths_mm": [
+     0.1
+    ],
+    "planar_mm": 2.465797,
+    "layer_mm": {
+     "B.Cu": 2.006177,
+     "F.Cu": 0.459619
+    }
+   }
+  }
+ },
+ "connectivity": {
+  "stable": true,
+  "preserved": true,
+  "unexpected": [],
+  "requested_joins": [
+   {
+    "net": "BT_UART_CTS_N",
+    "pads": [
+     "U1.C4",
+     "UW1.44"
+    ],
+    "separate_before": true,
+    "connected_after": true,
+    "credited": true
+   },
+   {
+    "net": "BT_UART_CTS_N",
+    "pads": [
+     "R6.2",
+     "UW1.44"
+    ],
+    "separate_before": true,
+    "connected_after": true,
+    "credited": true
+   }
+  ],
+  "required_joined": true,
+  "required_complete": true,
+  "unmet": [],
+  "remaining": {},
+  "completed": [
+   "BT_UART_CTS_N"
+  ],
+  "partial": [],
+  "pad_groups_joined": 1,
+  "baseline_refill": [],
+  "candidate_refill": [],
+  "saved": {
+   "pads": 1064,
+   "groups_before": 338,
+   "net_changes": [
+    {
+     "net": "BT_UART_CTS_N",
+     "before": 2,
+     "after": 1,
+     "pad_state": "complete"
+    }
+   ],
+   "joins": [
+    {
+     "net": "BT_UART_CTS_N",
+     "fragments": [
+      [
+       {
+        "pad": "U1.C4",
+        "uuid": "93dc4d09-7338-48f4-ad5d-ff68772d6856"
+       },
+       {
+        "pad": "R6.2",
+        "uuid": "c954d3b4-37f4-4e08-ba2a-c00f24faefdc"
+       }
+      ],
+      [
+       {
+        "pad": "UW1.44",
+        "uuid": "ef0b25ca-7742-4654-980d-8b80379d5733"
+       }
+      ]
+     ]
+    }
+   ],
+   "groups_after": 337,
+   "splits": []
+  },
+  "refilled": {
+   "pads": 1064,
+   "groups_before": 338,
+   "net_changes": [
+    {
+     "net": "BT_UART_CTS_N",
+     "before": 2,
+     "after": 1,
+     "pad_state": "complete"
+    }
+   ],
+   "joins": [
+    {
+     "net": "BT_UART_CTS_N",
+     "fragments": [
+      [
+       {
+        "pad": "U1.C4",
+        "uuid": "93dc4d09-7338-48f4-ad5d-ff68772d6856"
+       },
+       {
+        "pad": "R6.2",
+        "uuid": "c954d3b4-37f4-4e08-ba2a-c00f24faefdc"
+       }
+      ],
+      [
+       {
+        "pad": "UW1.44",
+        "uuid": "ef0b25ca-7742-4654-980d-8b80379d5733"
+       }
+      ]
+     ]
+    }
+   ],
+   "groups_after": 337,
+   "splits": []
+  }
+ }
+}

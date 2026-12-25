@@ -1,0 +1,65 @@
+{
+  "sha256": "bd9555073f0bc1add50a97fae92a2d232d8efaae0063545d22c7391b78881e11",
+  "previous": "7f575c19cb7ad826b5c61431e6fd5127056d7a49ca8eb370eefb9b98606d3854",
+  "kicad": "10.0.4",
+  "erc": 0,
+  "saved": {
+    "errors": 0,
+    "warnings": 0,
+    "types": {},
+    "opens": 85,
+    "parity": 0
+  },
+  "refill": {
+    "errors": 0,
+    "warnings": 0,
+    "types": {},
+    "opens": 85,
+    "parity": 0
+  },
+  "assigned_pads": 1064,
+  "pad_groups": 390,
+  "refill_stable": true,
+  "changes": {
+    "saved": {
+      "groups_before": 392,
+      "groups_after": 390,
+      "net_changes": [
+        {
+          "net": "I2C2_SCL_PI9",
+          "before": 2,
+          "after": 1,
+          "pad_state": "complete"
+        },
+        {
+          "net": "I2C2_SDA_PI10",
+          "before": 2,
+          "after": 1,
+          "pad_state": "complete"
+        }
+      ],
+      "splits": []
+    },
+    "refill": {
+      "groups_before": 392,
+      "groups_after": 390,
+      "net_changes": [
+        {
+          "net": "I2C2_SCL_PI9",
+          "before": 2,
+          "after": 1,
+          "pad_state": "complete"
+        },
+        {
+          "net": "I2C2_SDA_PI10",
+          "before": 2,
+          "after": 1,
+          "pad_state": "complete"
+        }
+      ],
+      "splits": []
+    }
+  },
+  "consistent": true,
+  "kicad_clean": false
+}

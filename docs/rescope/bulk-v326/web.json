@@ -1,0 +1,42 @@
+{
+  "before": {
+    "width_mm": 0.05750000000000455,
+    "nearest_mm": [
+      [
+        169.5275,
+        96.22
+      ],
+      [
+        169.47,
+        96.22
+      ]
+    ],
+    "opening_sha256": "82b98734a86b0d54d56f6ff744fedfb87ccc55fcaca6cdcd2a8e53b3fb31532c",
+    "through_via_screen": [
+      "71 SMD parts within 2.03 mm of another part's through-hole pad: CP26.2-HDMI1.20 0.058 mm, RS8.1-TYPEC2.4 0.128 mm, R47.1-TYPEC1.4 0.16 mm, R48.2-TYPEC2.1 0.16 mm, U6.10-TYPEC2.2 0.166 mm, CS9.1-TYPEC2.4 0.252 mm, ED10.5-DP40.19 0.302 mm, R10.2-TYPEC2.3 0.41 mm, Y3.1-DP40.37 0.41 mm, R41.1-HDMI1.21 0.424 mm, UW1.25-DP40.37 0.52 mm, RE2.1-TYPEC2.2 0.528 mm"
+    ],
+    "courtyards": [
+      "27 footprints have pads outside their courtyard: Q2 by 1.0 mm, CP26 by 0.863 mm, TYPEC1 by 0.86 mm, TYPEC2 by 0.86 mm, D17 by 0.85 mm, HDMI1 by 0.74 mm, U61 by 0.648 mm, Q5 by 0.6 mm, Q4 by 0.6 mm, TF1 by 0.51 mm, J1 by 0.34 mm, ED7 by 0.262 mm"
+    ]
+  },
+  "after": {
+    "width_mm": 0.5582773488813825,
+    "nearest_mm": [
+      [
+        170.025,
+        96.305
+      ],
+      [
+        169.46823532778077,
+        96.26393057046127
+      ]
+    ],
+    "opening_sha256": "ba1064a7b1732a95d74322fdac3d7c2de87e8d247b4be610a3a4458cc010cba3",
+    "through_via_screen": [
+      "71 SMD parts within 2.03 mm of another part's through-hole pad: RS8.1-TYPEC2.4 0.128 mm, R47.1-TYPEC1.4 0.16 mm, R48.2-TYPEC2.1 0.16 mm, U6.10-TYPEC2.2 0.166 mm, CS9.1-TYPEC2.4 0.252 mm, ED10.5-DP40.19 0.302 mm, R10.2-TYPEC2.3 0.41 mm, Y3.1-DP40.37 0.41 mm, R41.1-HDMI1.21 0.424 mm, UW1.25-DP40.37 0.52 mm, RE2.1-TYPEC2.2 0.528 mm, CW22.1-DP40.37 0.545 mm"
+    ],
+    "courtyards": [
+      "26 footprints have pads outside their courtyard: Q2 by 1.0 mm, TYPEC1 by 0.86 mm, TYPEC2 by 0.86 mm, D17 by 0.85 mm, HDMI1 by 0.74 mm, U61 by 0.648 mm, Q5 by 0.6 mm, Q4 by 0.6 mm, TF1 by 0.51 mm, J1 by 0.34 mm, ED7 by 0.262 mm, ED10 by 0.262 mm"
+    ]
+  }
+}

@@ -1,0 +1,800 @@
+[
+ {
+  "case": "ja3680",
+  "opens": 33,
+  "parity": 0,
+  "violations": {},
+  "board_sha256": "4889548d8d763295ac03d2f721a2d50d59666b0ade057b008d7b1fd613139433",
+  "nominal": {
+   "DDR_A1": {
+    "all_trace_mm": 17.6956548512509,
+    "mm_with_spans": 17.68565414414413,
+    "estimated_ps": 101.8515833975815,
+    "vias": 0,
+    "segments": 58,
+    "geometry": {
+     "F.Cu": {
+      "reference": [
+       "In1.Cu"
+      ],
+      "mm": 17.695654851250897,
+      "width_mm": [
+       0.0975,
+       0.1
+      ],
+      "z0_ohm": [
+       60.881591058489434,
+       61.53184012451255
+      ],
+      "over_ground_mm": 17.695654851250897,
+      "over_ground_or_ddr_supply_mm": 17.695654851250897,
+      "track_area_mm2": 1.770792427826533,
+      "exposed_area_mm2": 0.0
+     }
+    }
+   }
+  },
+  "minimum_array_ring_gap_mm": null,
+  "ring_at": [],
+  "width_distribution": {
+   "100_to_under_130um": 3240,
+   "130um_plus": 1099,
+   "90_to_under_100um": 788
+  },
+  "selected": false
+ },
+ {
+  "case": "ja3681",
+  "opens": 33,
+  "parity": 0,
+  "violations": {},
+  "board_sha256": "6f4be5b1590e14b2e3aeb3953a84afda13321811e9cf7c87ad0011505f41baaf",
+  "nominal": {
+   "DDR_A1": {
+    "all_trace_mm": 17.65565485125088,
+    "mm_with_spans": 17.64565414414411,
+    "estimated_ps": 101.91251851105899,
+    "vias": 0,
+    "segments": 58,
+    "geometry": {
+     "F.Cu": {
+      "reference": [
+       "In1.Cu"
+      ],
+      "mm": 17.655654851250876,
+      "width_mm": [
+       0.0975,
+       0.1,
+       0.115
+      ],
+      "z0_ohm": [
+       57.20288012121909,
+       60.881591058489434,
+       61.53184012451255
+      ],
+      "over_ground_mm": 17.655654851250876,
+      "over_ground_or_ddr_supply_mm": 17.655654851250876,
+      "track_area_mm2": 1.9259192721312655,
+      "exposed_area_mm2": 0.0
+     }
+    }
+   }
+  },
+  "minimum_array_ring_gap_mm": null,
+  "ring_at": [],
+  "width_distribution": {
+   "100_to_under_130um": 3240,
+   "130um_plus": 1099,
+   "90_to_under_100um": 788
+  },
+  "selected": false
+ },
+ {
+  "case": "ja3682",
+  "opens": 33,
+  "parity": 0,
+  "violations": {},
+  "board_sha256": "e42559958f5410eef68518b762719f394b4e01dfceed51929ab4d093188f6747",
+  "nominal": {
+   "DDR_A1": {
+    "all_trace_mm": 17.667873105320403,
+    "mm_with_spans": 17.657872398213634,
+    "estimated_ps": 101.88895317087669,
+    "vias": 0,
+    "segments": 58,
+    "geometry": {
+     "F.Cu": {
+      "reference": [
+       "In1.Cu"
+      ],
+      "mm": 17.667873105320403,
+      "width_mm": [
+       0.0975,
+       0.1,
+       0.11
+      ],
+      "z0_ohm": [
+       58.38900521893101,
+       60.881591058489434,
+       61.53184012451255
+      ],
+      "over_ground_mm": 17.667873105320403,
+      "over_ground_or_ddr_supply_mm": 17.667873105320403,
+      "track_area_mm2": 1.8741668131353875,
+      "exposed_area_mm2": 0.0
+     }
+    }
+   }
+  },
+  "minimum_array_ring_gap_mm": null,
+  "ring_at": [],
+  "width_distribution": {
+   "100_to_under_130um": 3240,
+   "130um_plus": 1099,
+   "90_to_under_100um": 788
+  },
+  "selected": false
+ },
+ {
+  "case": "ja3683",
+  "opens": 33,
+  "parity": 0,
+  "violations": {},
+  "board_sha256": "cbabf39cc9e5eb9fa1606121a49eac0e9006275d9dd03ac456bf79a5b0ac26ec",
+  "nominal": {
+   "DDR_A1": {
+    "all_trace_mm": 17.575654851250913,
+    "mm_with_spans": 17.565654144144144,
+    "estimated_ps": 101.25982654112003,
+    "vias": 0,
+    "segments": 58,
+    "geometry": {
+     "F.Cu": {
+      "reference": [
+       "In1.Cu"
+      ],
+      "mm": 17.575654851250906,
+      "width_mm": [
+       0.0975,
+       0.1,
+       0.105
+      ],
+      "z0_ohm": [
+       59.614348092764,
+       60.881591058489434,
+       61.53184012451255
+      ],
+      "over_ground_mm": 17.575654851250906,
+      "over_ground_or_ddr_supply_mm": 17.575654851250906,
+      "track_area_mm2": 1.811375727465103,
+      "exposed_area_mm2": 0.0
+     }
+    }
+   }
+  },
+  "minimum_array_ring_gap_mm": null,
+  "ring_at": [],
+  "width_distribution": {
+   "100_to_under_130um": 3240,
+   "130um_plus": 1099,
+   "90_to_under_100um": 788
+  },
+  "selected": false
+ },
+ {
+  "case": "ja3684",
+  "opens": 33,
+  "parity": 0,
+  "violations": {},
+  "board_sha256": "f3ece7c793d6c4dfc9a8ae179967bbdae59e05d677f08d149ec0ca47063a8491",
+  "nominal": {
+   "DDR_A1": {
+    "all_trace_mm": 17.53565485125087,
+    "mm_with_spans": 17.525654144144106,
+    "estimated_ps": 101.64667364447386,
+    "vias": 0,
+    "segments": 58,
+    "geometry": {
+     "F.Cu": {
+      "reference": [
+       "In1.Cu"
+      ],
+      "mm": 17.53565485125087,
+      "width_mm": [
+       0.0975,
+       0.1,
+       0.14
+      ],
+      "z0_ohm": [
+       51.782547153696086,
+       60.881591058489434,
+       61.53184012451255
+      ],
+      "over_ground_mm": 17.53565485125087,
+      "over_ground_or_ddr_supply_mm": 17.53565485125087,
+      "track_area_mm2": 2.1752372391990145,
+      "exposed_area_mm2": 0.0
+     }
+    }
+   }
+  },
+  "minimum_array_ring_gap_mm": null,
+  "ring_at": [],
+  "width_distribution": {
+   "100_to_under_130um": 3217,
+   "130um_plus": 1122,
+   "90_to_under_100um": 788
+  },
+  "introduced": 0,
+  "removed": 11,
+  "worsened": 0,
+  "selected": false
+ },
+ {
+  "case": "ja3685",
+  "opens": 33,
+  "parity": 0,
+  "violations": {},
+  "board_sha256": "950f03b2c8a99ece4b74fbab97cbd7264a5e21512c2c8dca754608e9a720b180",
+  "nominal": {
+   "DDR_A1": {
+    "all_trace_mm": 17.495654851250908,
+    "mm_with_spans": 17.485654144144142,
+    "estimated_ps": 101.5999403996099,
+    "vias": 0,
+    "segments": 58,
+    "geometry": {
+     "F.Cu": {
+      "reference": [
+       "In1.Cu"
+      ],
+      "mm": 17.495654851250908,
+      "width_mm": [
+       0.0975,
+       0.1,
+       0.152
+      ],
+      "z0_ohm": [
+       49.43784478649235,
+       60.881591058489434,
+       61.53184012451255
+      ],
+      "over_ground_mm": 17.495654851250908,
+      "over_ground_or_ddr_supply_mm": 17.495654851250908,
+      "track_area_mm2": 2.295801895210399,
+      "exposed_area_mm2": 0.0
+     }
+    }
+   }
+  },
+  "minimum_array_ring_gap_mm": null,
+  "ring_at": [],
+  "width_distribution": {
+   "100_to_under_130um": 3217,
+   "130um_plus": 1122,
+   "90_to_under_100um": 788
+  },
+  "introduced": 0,
+  "removed": 11,
+  "worsened": 0,
+  "selected": false
+ },
+ {
+  "case": "ja3686",
+  "opens": 33,
+  "parity": 0,
+  "violations": {},
+  "board_sha256": "f264cdc39057ba27570f17f456bb421362baad06c7e5791e7f0cb715b9bcd397",
+  "nominal": {
+   "DDR_A1": {
+    "all_trace_mm": 17.5358731053204,
+    "mm_with_spans": 17.52587239821363,
+    "estimated_ps": 101.95404687489989,
+    "vias": 0,
+    "segments": 58,
+    "geometry": {
+     "F.Cu": {
+      "reference": [
+       "In1.Cu"
+      ],
+      "mm": 17.5358731053204,
+      "width_mm": [
+       0.0975,
+       0.1,
+       0.16
+      ],
+      "z0_ohm": [
+       47.9532609998247,
+       60.881591058489434,
+       61.53184012451255
+      ],
+      "over_ground_mm": 17.5358731053204,
+      "over_ground_or_ddr_supply_mm": 17.5358731053204,
+      "track_area_mm2": 2.3864659467143365,
+      "exposed_area_mm2": 0.0
+     }
+    }
+   }
+  },
+  "minimum_array_ring_gap_mm": null,
+  "ring_at": [],
+  "width_distribution": {
+   "100_to_under_130um": 3217,
+   "130um_plus": 1122,
+   "90_to_under_100um": 788
+  },
+  "introduced": 0,
+  "removed": 11,
+  "worsened": 0,
+  "selected": false
+ },
+ {
+  "case": "ja3687",
+  "opens": 33,
+  "parity": 0,
+  "violations": {},
+  "board_sha256": "82069603b742b187b71d04aee17ff85a6789934064822a8fa34d0e5031ab306a",
+  "nominal": {
+   "DDR_A1": {
+    "all_trace_mm": 17.459654851250924,
+    "mm_with_spans": 17.44965414414416,
+    "estimated_ps": 101.6495126261688,
+    "vias": 0,
+    "segments": 58,
+    "geometry": {
+     "F.Cu": {
+      "reference": [
+       "In1.Cu"
+      ],
+      "mm": 17.45965485125092,
+      "width_mm": [
+       0.0975,
+       0.1,
+       0.17
+      ],
+      "z0_ohm": [
+       46.17743650680024,
+       60.881591058489434,
+       61.53184012451255
+      ],
+      "over_ground_mm": 17.45965485125092,
+      "over_ground_or_ddr_supply_mm": 17.45965485125092,
+      "track_area_mm2": 2.479327222109665,
+      "exposed_area_mm2": 0.0
+     }
+    }
+   }
+  },
+  "minimum_array_ring_gap_mm": null,
+  "ring_at": [],
+  "width_distribution": {
+   "100_to_under_130um": 3217,
+   "130um_plus": 1122,
+   "90_to_under_100um": 788
+  },
+  "introduced": 0,
+  "removed": 11,
+  "worsened": 0,
+  "selected": false
+ },
+ {
+  "case": "jc3680",
+  "opens": 33,
+  "parity": 0,
+  "violations": {
+   "clearance": 2
+  },
+  "selected": false
+ },
+ {
+  "case": "jc3681",
+  "opens": 33,
+  "parity": 0,
+  "violations": {
+   "clearance": 2
+  },
+  "selected": false
+ },
+ {
+  "case": "jc3682",
+  "opens": 33,
+  "parity": 0,
+  "violations": {
+   "clearance": 2
+  },
+  "selected": false
+ },
+ {
+  "case": "jc3683",
+  "opens": 33,
+  "parity": 0,
+  "violations": {
+   "clearance": 2
+  },
+  "selected": false
+ },
+ {
+  "case": "jd3680",
+  "opens": 33,
+  "parity": 0,
+  "violations": {},
+  "board_sha256": "f4c5d75265536cb9819f4c2e6e53ef344ce76239995e09da3ef60d9fa7458448",
+  "nominal": {
+   "DDR_A1": {
+    "all_trace_mm": 17.75808729669251,
+    "mm_with_spans": 17.758087296692505,
+    "estimated_ps": 103.28446427329061,
+    "vias": 0,
+    "segments": 36,
+    "geometry": {
+     "F.Cu": {
+      "reference": [
+       "In1.Cu"
+      ],
+      "mm": 17.758087296692505,
+      "width_mm": [
+       0.1,
+       0.11,
+       0.149
+      ],
+      "z0_ohm": [
+       50.01026150927312,
+       58.38900521893101,
+       60.881591058489434
+      ],
+      "over_ground_mm": 17.758087296692505,
+      "over_ground_or_ddr_supply_mm": 17.758087296692505,
+      "track_area_mm2": 2.3861410852976213,
+      "exposed_area_mm2": 0.0
+     }
+    }
+   }
+  },
+  "minimum_array_ring_gap_mm": null,
+  "ring_at": [],
+  "width_distribution": {
+   "100_to_under_130um": 3201,
+   "130um_plus": 1122,
+   "90_to_under_100um": 782
+  },
+  "introduced": 3,
+  "removed": 18,
+  "worsened": 0,
+  "selected": false
+ },
+ {
+  "case": "jd3681",
+  "opens": 33,
+  "parity": 0,
+  "violations": {},
+  "board_sha256": "b5e96c4fa2b089309bda7b2af7c79568d63983991035d9ebbfc9e221bc89d6e7",
+  "nominal": {
+   "DDR_A1": {
+    "all_trace_mm": 17.816974598320257,
+    "mm_with_spans": 17.81697459832026,
+    "estimated_ps": 103.58213190446372,
+    "vias": 0,
+    "segments": 36,
+    "geometry": {
+     "F.Cu": {
+      "reference": [
+       "In1.Cu"
+      ],
+      "mm": 17.81697459832026,
+      "width_mm": [
+       0.1,
+       0.149
+      ],
+      "z0_ohm": [
+       50.01026150927312,
+       60.881591058489434
+      ],
+      "over_ground_mm": 17.81697459832026,
+      "over_ground_or_ddr_supply_mm": 17.81697459832026,
+      "track_area_mm2": 2.369780046667107,
+      "exposed_area_mm2": 0.0
+     }
+    }
+   }
+  },
+  "minimum_array_ring_gap_mm": null,
+  "ring_at": [],
+  "width_distribution": {
+   "100_to_under_130um": 3201,
+   "130um_plus": 1122,
+   "90_to_under_100um": 782
+  },
+  "introduced": 3,
+  "removed": 18,
+  "worsened": 0,
+  "selected": false
+ },
+ {
+  "case": "jd3682",
+  "opens": 33,
+  "parity": 0,
+  "violations": {},
+  "board_sha256": "5f20c8c98eddbaeabab2a0a2c9c53993cac15fe2b8044043225b846040915cc2",
+  "nominal": {
+   "DDR_A1": {
+    "all_trace_mm": 17.956070052749812,
+    "mm_with_spans": 17.956070052749812,
+    "estimated_ps": 104.48596013780096,
+    "vias": 0,
+    "segments": 36,
+    "geometry": {
+     "F.Cu": {
+      "reference": [
+       "In1.Cu"
+      ],
+      "mm": 17.95607005274981,
+      "width_mm": [
+       0.1,
+       0.12,
+       0.149
+      ],
+      "z0_ohm": [
+       50.01026150927312,
+       56.05354008560475,
+       60.881591058489434
+      ],
+      "over_ground_mm": 17.95607005274981,
+      "over_ground_or_ddr_supply_mm": 17.95607005274981,
+      "track_area_mm2": 2.441764212450266,
+      "exposed_area_mm2": 0.0
+     }
+    }
+   }
+  },
+  "minimum_array_ring_gap_mm": null,
+  "ring_at": [],
+  "width_distribution": {
+   "100_to_under_130um": 3201,
+   "130um_plus": 1122,
+   "90_to_under_100um": 782
+  },
+  "introduced": 4,
+  "removed": 18,
+  "worsened": 0,
+  "selected": false
+ },
+ {
+  "case": "jd3683",
+  "opens": 33,
+  "parity": 0,
+  "violations": {},
+  "board_sha256": "81e7cb4a53e5e4ace94ae6bc269874656ac0da06ca4e0b24a32a2eb23009ab04",
+  "nominal": {
+   "DDR_A1": {
+    "all_trace_mm": 18.34947712363728,
+    "mm_with_spans": 18.349477123637282,
+    "estimated_ps": 106.69354270306968,
+    "vias": 0,
+    "segments": 36,
+    "geometry": {
+     "F.Cu": {
+      "reference": [
+       "In1.Cu"
+      ],
+      "mm": 18.349477123637275,
+      "width_mm": [
+       0.1,
+       0.149
+      ],
+      "z0_ohm": [
+       50.01026150927312,
+       60.881591058489434
+      ],
+      "over_ground_mm": 18.349477123637275,
+      "over_ground_or_ddr_supply_mm": 18.349477123637275,
+      "track_area_mm2": 2.4496969936482285,
+      "exposed_area_mm2": 0.0
+     }
+    }
+   }
+  },
+  "minimum_array_ring_gap_mm": null,
+  "ring_at": [],
+  "width_distribution": {
+   "100_to_under_130um": 3201,
+   "130um_plus": 1122,
+   "90_to_under_100um": 782
+  },
+  "introduced": 3,
+  "removed": 18,
+  "worsened": 0,
+  "selected": false
+ },
+ {
+  "case": "je3680",
+  "opens": 33,
+  "parity": 0,
+  "violations": {},
+  "board_sha256": "0b3b0dc232ce368d3ee8bc3f7b0bc8de6cbd3c255a33598997abe91b194385f1",
+  "nominal": {
+   "DDR_A1": {
+    "all_trace_mm": 17.58677358819353,
+    "mm_with_spans": 17.58677358819353,
+    "estimated_ps": 102.28340359518239,
+    "vias": 0,
+    "segments": 36,
+    "geometry": {
+     "F.Cu": {
+      "reference": [
+       "In1.Cu"
+      ],
+      "mm": 17.58677358819353,
+      "width_mm": [
+       0.1,
+       0.11,
+       0.149
+      ],
+      "z0_ohm": [
+       50.01026150927312,
+       58.38900521893101,
+       60.881591058489434
+      ],
+      "over_ground_mm": 17.58677358819353,
+      "over_ground_or_ddr_supply_mm": 17.58677358819353,
+      "track_area_mm2": 2.360385714447706,
+      "exposed_area_mm2": 0.0
+     }
+    }
+   }
+  },
+  "minimum_array_ring_gap_mm": null,
+  "ring_at": [],
+  "width_distribution": {
+   "100_to_under_130um": 3201,
+   "130um_plus": 1122,
+   "90_to_under_100um": 782
+  },
+  "introduced": 0,
+  "removed": 18,
+  "worsened": 0,
+  "selected": false
+ },
+ {
+  "case": "je3681",
+  "opens": 33,
+  "parity": 0,
+  "violations": {},
+  "board_sha256": "33f3644c54433eeddcba072887e66c4f92be5d2bcee7a206c4df521f5ee44e79",
+  "nominal": {
+   "DDR_A1": {
+    "all_trace_mm": 17.536004035571814,
+    "mm_with_spans": 17.536004035571814,
+    "estimated_ps": 101.9403522167995,
+    "vias": 0,
+    "segments": 36,
+    "geometry": {
+     "F.Cu": {
+      "reference": [
+       "In1.Cu"
+      ],
+      "mm": 17.53600403557181,
+      "width_mm": [
+       0.1,
+       0.149
+      ],
+      "z0_ohm": [
+       50.01026150927312,
+       60.881591058489434
+      ],
+      "over_ground_mm": 17.53600403557181,
+      "over_ground_or_ddr_supply_mm": 17.53600403557181,
+      "track_area_mm2": 2.3275709903922692,
+      "exposed_area_mm2": 0.0
+     }
+    }
+   }
+  },
+  "minimum_array_ring_gap_mm": null,
+  "ring_at": [],
+  "width_distribution": {
+   "100_to_under_130um": 3201,
+   "130um_plus": 1122,
+   "90_to_under_100um": 782
+  },
+  "introduced": 0,
+  "removed": 18,
+  "worsened": 0,
+  "selected": false
+ },
+ {
+  "case": "je3682",
+  "opens": 33,
+  "parity": 0,
+  "violations": {},
+  "board_sha256": "738b4db5d6a4a456285c05f6e1c1a312f744168b57b738d731e5b5d0186d6cbd",
+  "nominal": {
+   "DDR_A1": {
+    "all_trace_mm": 17.522614208627076,
+    "mm_with_spans": 17.52261420862708,
+    "estimated_ps": 101.95319627105332,
+    "vias": 0,
+    "segments": 36,
+    "geometry": {
+     "F.Cu": {
+      "reference": [
+       "In1.Cu"
+      ],
+      "mm": 17.522614208627076,
+      "width_mm": [
+       0.1,
+       0.12,
+       0.149
+      ],
+      "z0_ohm": [
+       50.01026150927312,
+       56.05354008560475,
+       60.881591058489434
+      ],
+      "over_ground_mm": 17.522614208627076,
+      "over_ground_or_ddr_supply_mm": 17.522614208627076,
+      "track_area_mm2": 2.376662628037985,
+      "exposed_area_mm2": 0.0
+     }
+    }
+   }
+  },
+  "minimum_array_ring_gap_mm": null,
+  "ring_at": [],
+  "width_distribution": {
+   "100_to_under_130um": 3201,
+   "130um_plus": 1122,
+   "90_to_under_100um": 782
+  },
+  "introduced": 0,
+  "removed": 18,
+  "worsened": 0,
+  "selected": true
+ },
+ {
+  "case": "je3683",
+  "opens": 33,
+  "parity": 0,
+  "violations": {},
+  "board_sha256": "033504e5ac33ac5008eb2d491bdb53750a8958761ee396641e1d8dba5c0e97d9",
+  "nominal": {
+   "DDR_A1": {
+    "all_trace_mm": 17.72840605582539,
+    "mm_with_spans": 17.72840605582539,
+    "estimated_ps": 103.06550575266819,
+    "vias": 0,
+    "segments": 36,
+    "geometry": {
+     "F.Cu": {
+      "reference": [
+       "In1.Cu"
+      ],
+      "mm": 17.72840605582539,
+      "width_mm": [
+       0.1,
+       0.149
+      ],
+      "z0_ohm": [
+       50.01026150927312,
+       60.881591058489434
+      ],
+      "over_ground_mm": 17.72840605582539,
+      "over_ground_or_ddr_supply_mm": 17.72840605582539,
+      "track_area_mm2": 2.357013886867034,
+      "exposed_area_mm2": 0.0
+     }
+    }
+   }
+  },
+  "minimum_array_ring_gap_mm": null,
+  "ring_at": [],
+  "width_distribution": {
+   "100_to_under_130um": 3201,
+   "130um_plus": 1122,
+   "90_to_under_100um": 782
+  },
+  "introduced": 0,
+  "removed": 18,
+  "worsened": 0,
+  "selected": false
+ }
+]

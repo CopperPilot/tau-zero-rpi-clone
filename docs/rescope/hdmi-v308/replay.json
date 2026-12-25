@@ -1,0 +1,61 @@
+{
+  "saved": {
+    "unconnected": 117,
+    "errors": 0,
+    "error_types": {}
+  },
+  "refill": {
+    "unconnected": 117,
+    "errors": 0,
+    "error_types": {}
+  },
+  "stable": true,
+  "via_changes": [],
+  "pad_changes": [
+    {
+      "net": "+3V3_VCC_IO",
+      "before": 13,
+      "after": 6,
+      "pad_state": "partial"
+    },
+    {
+      "net": "/Dual USB-C Power and Data, Status LEDs/TYPEC2_CC2",
+      "before": 2,
+      "after": 1,
+      "pad_state": "complete"
+    },
+    {
+      "net": "/Dual USB-C Power and Data, Status LEDs/USB1_VBUS",
+      "before": 2,
+      "after": 1,
+      "pad_state": "complete"
+    },
+    {
+      "net": "EPHY_TXP",
+      "before": 2,
+      "after": 1,
+      "pad_state": "complete"
+    },
+    {
+      "net": "HSDA",
+      "before": 3,
+      "after": 2,
+      "pad_state": "partial"
+    },
+    {
+      "net": "Net-(DP40-Pin_10)",
+      "before": 2,
+      "after": 1,
+      "pad_state": "complete"
+    },
+    {
+      "net": "Net-(U1C-REXT)",
+      "before": 2,
+      "after": 1,
+      "pad_state": "complete"
+    }
+  ],
+  "splits": [],
+  "accepted": true,
+  "reason": null
+}

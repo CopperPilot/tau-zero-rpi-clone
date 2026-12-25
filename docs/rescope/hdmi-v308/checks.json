@@ -1,0 +1,141 @@
+{
+  "sha256": "0a3afe1a94f705ec7008b27a85de71c1a93fabb9274f23390c367f729bdbf588",
+  "previous": "767ba22eb8059241792f4bff2458a884396a11edd698562fb1056a4ce70fd0fc",
+  "kicad": "10.0.4",
+  "erc": 0,
+  "saved": {
+    "errors": 0,
+    "warnings": 59,
+    "types": {
+      "warning/via_dangling": 59
+    },
+    "opens": 105,
+    "parity": 0
+  },
+  "refill": {
+    "errors": 0,
+    "warnings": 59,
+    "types": {
+      "warning/via_dangling": 59
+    },
+    "opens": 105,
+    "parity": 0
+  },
+  "assigned_pads": 1062,
+  "pad_groups": 410,
+  "refill_stable": true,
+  "changes": {
+    "saved": {
+      "groups_before": 418,
+      "groups_after": 410,
+      "net_changes": [
+        {
+          "net": "HTX0_N",
+          "before": 3,
+          "after": 2,
+          "pad_state": "partial"
+        },
+        {
+          "net": "HTX0_P",
+          "before": 3,
+          "after": 2,
+          "pad_state": "partial"
+        },
+        {
+          "net": "HTX1_N",
+          "before": 3,
+          "after": 2,
+          "pad_state": "partial"
+        },
+        {
+          "net": "HTX1_P",
+          "before": 3,
+          "after": 2,
+          "pad_state": "partial"
+        },
+        {
+          "net": "HTX2_N",
+          "before": 3,
+          "after": 2,
+          "pad_state": "partial"
+        },
+        {
+          "net": "HTX2_P",
+          "before": 3,
+          "after": 2,
+          "pad_state": "partial"
+        },
+        {
+          "net": "HTXC_N",
+          "before": 3,
+          "after": 2,
+          "pad_state": "partial"
+        },
+        {
+          "net": "HTXC_P",
+          "before": 3,
+          "after": 2,
+          "pad_state": "partial"
+        }
+      ],
+      "splits": []
+    },
+    "refill": {
+      "groups_before": 418,
+      "groups_after": 410,
+      "net_changes": [
+        {
+          "net": "HTX0_N",
+          "before": 3,
+          "after": 2,
+          "pad_state": "partial"
+        },
+        {
+          "net": "HTX0_P",
+          "before": 3,
+          "after": 2,
+          "pad_state": "partial"
+        },
+        {
+          "net": "HTX1_N",
+          "before": 3,
+          "after": 2,
+          "pad_state": "partial"
+        },
+        {
+          "net": "HTX1_P",
+          "before": 3,
+          "after": 2,
+          "pad_state": "partial"
+        },
+        {
+          "net": "HTX2_N",
+          "before": 3,
+          "after": 2,
+          "pad_state": "partial"
+        },
+        {
+          "net": "HTX2_P",
+          "before": 3,
+          "after": 2,
+          "pad_state": "partial"
+        },
+        {
+          "net": "HTXC_N",
+          "before": 3,
+          "after": 2,
+          "pad_state": "partial"
+        },
+        {
+          "net": "HTXC_P",
+          "before": 3,
+          "after": 2,
+          "pad_state": "partial"
+        }
+      ],
+      "splits": []
+    }
+  },
+  "consistent": true,
+  "kicad_clean": false
+}

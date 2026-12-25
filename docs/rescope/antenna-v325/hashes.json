@@ -1,0 +1,12 @@
+{
+  "before": {
+    "tau-zero-rpi-clone-bom.csv": "c96b582b76cf616426fcc99a713e46f0a5e2fab1bba630fc68840873fd8090ae",
+    "tau-zero-rpi-clone-cpl.csv": "fe18c56d130b1ac6808a3dd31e58dce439f183d28b6feb69eff14e831f86a81b",
+    "tau-zero-rpi-clone-gerbers.zip": "a8bd6395d6ec21896afa6d161305aead6536d001ae6d857d949c3beccea5b889"
+  },
+  "after": {
+    "tau-zero-rpi-clone-bom.csv": "c96b582b76cf616426fcc99a713e46f0a5e2fab1bba630fc68840873fd8090ae",
+    "tau-zero-rpi-clone-cpl.csv": "4c9d1c35549edf430d7f45f36673e861c1caae5d4122a365897ad21ebd56d992",
+    "tau-zero-rpi-clone-gerbers.zip": "5402fdc5a10ba9b789204d78f4f3e3a186005eb237f96869cea677ca9796c7c5"
+  }
+}

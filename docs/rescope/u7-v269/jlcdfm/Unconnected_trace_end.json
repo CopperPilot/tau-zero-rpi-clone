@@ -1,0 +1,167 @@
+{
+  "ok": true,
+  "status": "ok",
+  "command": "dfm-details",
+  "site": "jlcpcb",
+  "url": "https://jlcdfm.com/viewer?pcbUploadFileId=657423234296926209",
+  "title": "JLCDFM Viewer - Free Online PCB DFM Tool",
+  "data": {
+    "check": "Routing layer analysis > Unconnected trace end",
+    "description": "Good design practices have trace ends always connecting to other elements (like pads). Unconnected trace ends are considered poor routing design, unless by special design.",
+    "alert_thresholds": "",
+    "layers": [
+      {
+        "layer": "Top copper",
+        "file": "tau-zero-rpi-clone-F_Cu.gtl",
+        "danger": 0,
+        "warning": 16,
+        "good": 0,
+        "selected": true,
+        "items": [
+          {
+            "no": 1,
+            "level": "Warning",
+            "value": "null",
+            "object1": "r3.54331",
+            "object2": "null"
+          },
+          {
+            "no": 2,
+            "level": "Warning",
+            "value": "null",
+            "object1": "r3.54331",
+            "object2": "null"
+          },
+          {
+            "no": 3,
+            "level": "Warning",
+            "value": "null",
+            "object1": "r3.54331",
+            "object2": "null"
+          },
+          {
+            "no": 4,
+            "level": "Warning",
+            "value": "null",
+            "object1": "r3.54331",
+            "object2": "null"
+          },
+          {
+            "no": 5,
+            "level": "Warning",
+            "value": "null",
+            "object1": "r3.54331",
+            "object2": "null"
+          },
+          {
+            "no": 6,
+            "level": "Warning",
+            "value": "null",
+            "object1": "r3.54331",
+            "object2": "null"
+          },
+          {
+            "no": 7,
+            "level": "Warning",
+            "value": "null",
+            "object1": "r3.54331",
+            "object2": "null"
+          },
+          {
+            "no": 8,
+            "level": "Warning",
+            "value": "null",
+            "object1": "r3.54331",
+            "object2": "null"
+          },
+          {
+            "no": 9,
+            "level": "Warning",
+            "value": "null",
+            "object1": "r3.54331",
+            "object2": "null"
+          },
+          {
+            "no": 10,
+            "level": "Warning",
+            "value": "null",
+            "object1": "r9.84252",
+            "object2": "null"
+          },
+          {
+            "no": 11,
+            "level": "Warning",
+            "value": "null",
+            "object1": "r3.54331",
+            "object2": "null"
+          },
+          {
+            "no": 12,
+            "level": "Warning",
+            "value": "null",
+            "object1": "r3.54331",
+            "object2": "null"
+          },
+          {
+            "no": 13,
+            "level": "Warning",
+            "value": "null",
+            "object1": "r3.54331",
+            "object2": "null"
+          },
+          {
+            "no": 14,
+            "level": "Warning",
+            "value": "null",
+            "object1": "r3.54331",
+            "object2": "null"
+          },
+          {
+            "no": 15,
+            "level": "Warning",
+            "value": "null",
+            "object1": "r3.54331",
+            "object2": "null"
+          },
+          {
+            "no": 16,
+            "level": "Warning",
+            "value": "null",
+            "object1": "r3.54331",
+            "object2": "null"
+          }
+        ]
+      },
+      {
+        "layer": "Bottom copper",
+        "file": "tau-zero-rpi-clone-B_Cu.gbl",
+        "danger": 0,
+        "warning": 2,
+        "good": 0,
+        "selected": false,
+        "items": [
+          {
+            "no": 1,
+            "level": "Warning",
+            "value": "null",
+            "object1": "r9.84252",
+            "object2": "null"
+          },
+          {
+            "no": 2,
+            "level": "Warning",
+            "value": "null",
+            "object1": "r3.93701",
+            "object2": "null"
+          }
+        ]
+      }
+    ],
+    "kicad_pcb": "/media/NG/hs-routing-2026-12-04/r5/tau/hardware/tau-zero-rpi-clone.kicad_pcb"
+  },
+  "next_actions": [
+    "board_xy_mm is in Gerber coordinates (this project exports with a lower-left aux origin). Map to KiCad items and decide: fix, or accept with rationale.",
+    "Read the zoomed screenshots before changing the layout."
+  ],
+  "elapsed_sec": 3.49
+}

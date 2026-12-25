@@ -1,0 +1,69 @@
+{
+  "ok": true,
+  "status": "ok",
+  "command": "dfm-details",
+  "site": "jlcpcb",
+  "url": "https://jlcdfm.com/viewer?pcbUploadFileId=657423234296926209",
+  "title": "JLCDFM Viewer - Free Online PCB DFM Tool",
+  "data": {
+    "check": "Routing layer analysis > Plated through-hole to trace clearance",
+    "description": "Note: This analysis item has 185 results, only showing the first 50 results 。 If traces are too close to plated through-holes, it can cause shorts. Inner layers may short due to the board's fiber weave effect (note: avoid using substandard materials like FR4 with only 6 fibreglass layers).",
+    "alert_thresholds": "0.18mm 0.23mm",
+    "layers": [
+      {
+        "layer": "Top copper",
+        "file": "tau-zero-rpi-clone-F_Cu.gtl",
+        "danger": 1,
+        "warning": 49,
+        "good": 0,
+        "selected": true,
+        "items": [
+          {
+            "no": 1,
+            "level": "Danger",
+            "value": "0.15mm",
+            "object1": "r5.90551",
+            "object2": "r9.84252",
+            "board_xy_mm": {
+              "x_mm": 158.96,
+              "y_mm": -107.06
+            },
+            "screenshot": "shots/20261220-104104-dfm-plated-through-hole-to-trace-clearance-top-copper-1.png",
+            "kicad": {
+              "kicad_xy_mm": [
+                274.96,
+                197.06
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "layer": "Inner layers",
+        "file": "tau-zero-rpi-clone-In2_Cu.g2",
+        "danger": 0,
+        "warning": 50,
+        "good": 0,
+        "selected": false,
+        "items": [],
+        "skipped": "no items at requested levels"
+      },
+      {
+        "layer": "Bottom copper",
+        "file": "tau-zero-rpi-clone-B_Cu.gbl",
+        "danger": 0,
+        "warning": 50,
+        "good": 0,
+        "selected": false,
+        "items": [],
+        "skipped": "no items at requested levels"
+      }
+    ],
+    "kicad_pcb": "/media/NG/hs-routing-2026-12-04/r5/tau/hardware/tau-zero-rpi-clone.kicad_pcb"
+  },
+  "next_actions": [
+    "board_xy_mm is in Gerber coordinates (this project exports with a lower-left aux origin). Map to KiCad items and decide: fix, or accept with rationale.",
+    "Read the zoomed screenshots before changing the layout."
+  ],
+  "elapsed_sec": 5.23
+}

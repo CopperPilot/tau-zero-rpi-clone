@@ -1,0 +1,213 @@
+{
+  "before_sha256": "a7bd82421e78de532b2a3b1dcb743e3438eeb6ecbe648909a57531da2dd4aec9",
+  "after_sha256": "d3639d757bf7e32904fad8d7b518f553107fcb3ac1fcd2be283aa1f31340b497",
+  "within_scope": true,
+  "violations": [],
+  "zone_changes": [],
+  "scope": {
+    "nets": [
+      "GPIO_PI15",
+      "PWM4_PI14"
+    ],
+    "rip_up": [
+      "GPIO_PI15"
+    ],
+    "layers": [
+      "B.Cu",
+      "F.Cu",
+      "In2.Cu",
+      "In4.Cu"
+    ],
+    "reshape_zones": [],
+    "octilinear": true,
+    "no_retrace": true,
+    "min_width_mm": 0.1,
+    "through_vias_mm": [
+      [
+        0.3,
+        0.15
+      ],
+      [
+        0.35,
+        0.15
+      ],
+      [
+        0.4,
+        0.2
+      ],
+      [
+        0.45,
+        0.25
+      ]
+    ]
+  },
+  "unchanged_targets": [],
+  "changes": {
+    "GPIO_PI15": {
+      "removed": {
+        "vias": 1,
+        "via_sizes_mm": {
+          "0.3/0.15": 1
+        },
+        "segments": 3,
+        "arcs": 0,
+        "widths_mm": [
+          0.1
+        ],
+        "planar_mm": 3.48486,
+        "layer_mm": {
+          "B.Cu": 3.02524,
+          "F.Cu": 0.459619
+        }
+      },
+      "added": {
+        "vias": 1,
+        "via_sizes_mm": {
+          "0.3/0.15": 1
+        },
+        "segments": 4,
+        "arcs": 0,
+        "widths_mm": [
+          0.1
+        ],
+        "planar_mm": 3.442521,
+        "layer_mm": {
+          "B.Cu": 2.995328,
+          "F.Cu": 0.447193
+        }
+      }
+    },
+    "PWM4_PI14": {
+      "removed": {
+        "vias": 0,
+        "via_sizes_mm": {},
+        "segments": 0,
+        "arcs": 0,
+        "widths_mm": [],
+        "planar_mm": 0,
+        "layer_mm": {}
+      },
+      "added": {
+        "vias": 2,
+        "via_sizes_mm": {
+          "0.3/0.15": 2
+        },
+        "segments": 16,
+        "arcs": 0,
+        "widths_mm": [
+          0.1,
+          0.102
+        ],
+        "planar_mm": 17.807667,
+        "layer_mm": {
+          "F.Cu": 10.495348,
+          "In4.Cu": 7.312319
+        }
+      }
+    }
+  },
+  "connectivity": {
+    "stable": true,
+    "preserved": true,
+    "unexpected": [],
+    "requested_joins": [
+      {
+        "net": "PWM4_PI14",
+        "pads": [
+          "U1.L6",
+          "DP40.16"
+        ],
+        "separate_before": true,
+        "connected_after": true,
+        "credited": true
+      },
+      {
+        "net": "GPIO_PI15",
+        "pads": [
+          "U1.L4",
+          "DP40.31"
+        ],
+        "separate_before": false,
+        "connected_after": true,
+        "credited": false
+      }
+    ],
+    "required_joined": false,
+    "required_complete": true,
+    "unmet": [],
+    "remaining": {},
+    "completed": [
+      "PWM4_PI14"
+    ],
+    "partial": [],
+    "pad_groups_joined": 1,
+    "baseline_refill": [],
+    "candidate_refill": [],
+    "saved": {
+      "pads": 1064,
+      "groups_before": 342,
+      "net_changes": [
+        {
+          "net": "PWM4_PI14",
+          "before": 2,
+          "after": 1,
+          "pad_state": "complete"
+        }
+      ],
+      "joins": [
+        {
+          "net": "PWM4_PI14",
+          "fragments": [
+            [
+              {
+                "pad": "U1.L6",
+                "uuid": "5a10d388-289e-42e7-8d67-e10603aa438f"
+              }
+            ],
+            [
+              {
+                "pad": "DP40.16",
+                "uuid": "f4540f6d-7693-4654-abf8-f1c9b0f31432"
+              }
+            ]
+          ]
+        }
+      ],
+      "groups_after": 341,
+      "splits": []
+    },
+    "refilled": {
+      "pads": 1064,
+      "groups_before": 342,
+      "net_changes": [
+        {
+          "net": "PWM4_PI14",
+          "before": 2,
+          "after": 1,
+          "pad_state": "complete"
+        }
+      ],
+      "joins": [
+        {
+          "net": "PWM4_PI14",
+          "fragments": [
+            [
+              {
+                "pad": "U1.L6",
+                "uuid": "5a10d388-289e-42e7-8d67-e10603aa438f"
+              }
+            ],
+            [
+              {
+                "pad": "DP40.16",
+                "uuid": "f4540f6d-7693-4654-abf8-f1c9b0f31432"
+              }
+            ]
+          ]
+        }
+      ],
+      "groups_after": 341,
+      "splits": []
+    }
+  }
+}

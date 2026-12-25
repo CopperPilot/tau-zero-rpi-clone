@@ -1,0 +1,36 @@
+{
+  "main": {
+    "tau-zero-rpi-clone-F_Paste.gtp": "db7d2df0672eda45429515aaa86db5a00700a43853849dfb3f0c3c874344db6c",
+    "tau-zero-rpi-clone-B_Silkscreen.gbo": "69341d65e94884aaa2edb39ab8f7a0cd5345b1ccd16c7a91738408ed8900bfff",
+    "tau-zero-rpi-clone-PTH.drl": "ca0b48eca61155c1655ca1ae6b7351bd45f85ce30c93687221be22ebf1963442",
+    "tau-zero-rpi-clone-B_Cu.gbl": "6bae9b567d9b5b5fc20176787dbc182a8d5df971e11fc3a05b6153dcb86200b7",
+    "tau-zero-rpi-clone-F_Cu.gtl": "abb8f5669f1f778d048ae140c1a6e62c3118746986cb73e41a5989811d1cfd7e",
+    "tau-zero-rpi-clone-In1_Cu.g1": "c95f7cade72113cbf4e6481558600a9ab025bbf64c686a52c58a495f9a2a12be",
+    "tau-zero-rpi-clone-In2_Cu.g2": "9e4f227be8996ca1b2f24ecca7a39a9fd5ef7ca5c87f7f2685a80a072106e239",
+    "tau-zero-rpi-clone-F_Mask.gts": "b004f101b737d19d7e0832c752beb178daf06b32ea999d02aeb74c8c5f0aa9df",
+    "tau-zero-rpi-clone-Edge_Cuts.gm1": "c76f386f3ab25e44482a2801c4e9bd2b8a843274aa70668f36dae2cfc1c8206e",
+    "tau-zero-rpi-clone-B_Mask.gbs": "3f63bd1a5d7d4de02ab9fa122d2153b0e80186888cbafd059702fda3475f1b0c",
+    "tau-zero-rpi-clone-F_Silkscreen.gto": "85da89d2f49f6cd7275ec37e432c5c7b76c6ebd99bc76d53608020ff48d3d7ef",
+    "tau-zero-rpi-clone-In3_Cu.g3": "0c57c749c6cad1848a30e473913e6dd2f181b020c8382bdbf2bc1183e4136ee8",
+    "tau-zero-rpi-clone-In4_Cu.g4": "021a30d463e9a7392217f864a25c20a10a1fa24b0ff6b7c1d7788350a0a114af",
+    "tau-zero-rpi-clone-B_Paste.gbp": "de47b61f23d36f09e28ae44a55b6d45eeea2c56ecfa7caba70c845572bb4fe81",
+    "tau-zero-rpi-clone-NPTH.drl": "6b93408a8b7d7f2756ec27db910e14369a1d35f76bb2d8c0916c98c194c6d8e0"
+  },
+  "diagnostic": {
+    "tau-zero-rpi-clone-F_Paste.gtp": "db7d2df0672eda45429515aaa86db5a00700a43853849dfb3f0c3c874344db6c",
+    "tau-zero-rpi-clone-B_Silkscreen.gbo": "69341d65e94884aaa2edb39ab8f7a0cd5345b1ccd16c7a91738408ed8900bfff",
+    "tau-zero-rpi-clone-PTH.drl": "ca0b48eca61155c1655ca1ae6b7351bd45f85ce30c93687221be22ebf1963442",
+    "tau-zero-rpi-clone-B_Cu.gbl": "6bae9b567d9b5b5fc20176787dbc182a8d5df971e11fc3a05b6153dcb86200b7",
+    "tau-zero-rpi-clone-F_Cu.gtl": "abb8f5669f1f778d048ae140c1a6e62c3118746986cb73e41a5989811d1cfd7e",
+    "tau-zero-rpi-clone-In1_Cu.g1": "c95f7cade72113cbf4e6481558600a9ab025bbf64c686a52c58a495f9a2a12be",
+    "tau-zero-rpi-clone-In2_Cu.g2": "9e4f227be8996ca1b2f24ecca7a39a9fd5ef7ca5c87f7f2685a80a072106e239",
+    "tau-zero-rpi-clone-F_Mask.gts": "b004f101b737d19d7e0832c752beb178daf06b32ea999d02aeb74c8c5f0aa9df",
+    "tau-zero-rpi-clone-Edge_Cuts.gm1": "c76f386f3ab25e44482a2801c4e9bd2b8a843274aa70668f36dae2cfc1c8206e",
+    "tau-zero-rpi-clone-B_Mask.gbs": "3f63bd1a5d7d4de02ab9fa122d2153b0e80186888cbafd059702fda3475f1b0c",
+    "tau-zero-rpi-clone-F_Silkscreen.gto": "85da89d2f49f6cd7275ec37e432c5c7b76c6ebd99bc76d53608020ff48d3d7ef",
+    "tau-zero-rpi-clone-In3_Cu.g3": "0c57c749c6cad1848a30e473913e6dd2f181b020c8382bdbf2bc1183e4136ee8",
+    "tau-zero-rpi-clone-In4_Cu.g4": "021a30d463e9a7392217f864a25c20a10a1fa24b0ff6b7c1d7788350a0a114af",
+    "tau-zero-rpi-clone-B_Paste.gbp": "de47b61f23d36f09e28ae44a55b6d45eeea2c56ecfa7caba70c845572bb4fe81",
+    "tau-zero-rpi-clone-NPTH.drl": "6b93408a8b7d7f2756ec27db910e14369a1d35f76bb2d8c0916c98c194c6d8e0"
+  }
+}

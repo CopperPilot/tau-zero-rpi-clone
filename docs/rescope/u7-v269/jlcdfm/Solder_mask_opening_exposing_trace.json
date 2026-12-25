@@ -1,0 +1,95 @@
+{
+  "ok": true,
+  "status": "ok",
+  "command": "dfm-details",
+  "site": "jlcpcb",
+  "url": "https://jlcdfm.com/viewer?pcbUploadFileId=657423234296926209",
+  "title": "JLCDFM Viewer - Free Online PCB DFM Tool",
+  "data": {
+    "check": "Soldermask layer analysis > Solder mask opening exposing trace",
+    "description": "If solder mask openings are too close to traces, the nearby traces may be exposed, causing oxidation or shorts during soldering.",
+    "alert_thresholds": "0.08mm 0.15mm",
+    "layers": [
+      {
+        "layer": "Top soldermask",
+        "file": "tau-zero-rpi-clone-F_Mask.gts",
+        "danger": 0,
+        "warning": 3,
+        "good": 2,
+        "selected": true,
+        "items": [],
+        "skipped": "no items at requested levels"
+      },
+      {
+        "layer": "Bottom soldermask",
+        "file": "tau-zero-rpi-clone-B_Mask.gbs",
+        "danger": 3,
+        "warning": 10,
+        "good": 10,
+        "selected": false,
+        "items": [
+          {
+            "no": 1,
+            "level": "Danger",
+            "value": "0.02mm",
+            "object1": "r11.811",
+            "object2": "i274x.RoundRect.d27",
+            "board_xy_mm": {
+              "x_mm": 159.26,
+              "y_mm": -109.39
+            },
+            "screenshot": "shots/20261220-104054-dfm-solder-mask-opening-exposing-trace-bottom-soldermask-1.png",
+            "kicad": {
+              "kicad_xy_mm": [
+                275.26,
+                199.39
+              ]
+            }
+          },
+          {
+            "no": 2,
+            "level": "Danger",
+            "value": "0.03mm",
+            "object1": "r17.7165",
+            "object2": "i274x.RoundRect.d30",
+            "board_xy_mm": {
+              "x_mm": 130.67,
+              "y_mm": -97.46
+            },
+            "screenshot": "shots/20261220-104057-dfm-solder-mask-opening-exposing-trace-bottom-soldermask-2.png",
+            "kicad": {
+              "kicad_xy_mm": [
+                246.67,
+                187.46
+              ]
+            }
+          },
+          {
+            "no": 3,
+            "level": "Danger",
+            "value": "0.06mm",
+            "object1": "r17.7165",
+            "object2": "i274x.RoundRect.d44",
+            "board_xy_mm": {
+              "x_mm": 129.23,
+              "y_mm": -94.87
+            },
+            "screenshot": "shots/20261220-104059-dfm-solder-mask-opening-exposing-trace-bottom-soldermask-3.png",
+            "kicad": {
+              "kicad_xy_mm": [
+                245.23,
+                184.87
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "kicad_pcb": "/media/NG/hs-routing-2026-12-04/r5/tau/hardware/tau-zero-rpi-clone.kicad_pcb"
+  },
+  "next_actions": [
+    "board_xy_mm is in Gerber coordinates (this project exports with a lower-left aux origin). Map to KiCad items and decide: fix, or accept with rationale.",
+    "Read the zoomed screenshots before changing the layout."
+  ],
+  "elapsed_sec": 10.29
+}

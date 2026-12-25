@@ -1,0 +1,16 @@
+{
+ "saved": {
+  "errors": 0,
+  "warnings": 0,
+  "opens": 26,
+  "parity": 0
+ },
+ "refill": {
+  "errors": 0,
+  "warnings": 0,
+  "opens": 26,
+  "parity": 0
+ },
+ "erc": 0,
+ "board_sha256": "8419ac84da1eb5484b6d19404335d14c1a93a74716cd4cb3b0ce4bfc6fd28244"
+}

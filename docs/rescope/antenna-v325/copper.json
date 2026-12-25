@@ -1,0 +1,246 @@
+{
+  "added": {
+    "+3V3": {
+      "mm": 1.205746,
+      "tracks": 2,
+      "vias": 1,
+      "widths": [
+        0.18
+      ],
+      "layers": [
+        "B.Cu"
+      ]
+    },
+    "+3V3_VCC_IO": {
+      "mm": 14.213757,
+      "tracks": 11,
+      "vias": 0,
+      "widths": [
+        0.15
+      ],
+      "layers": [
+        "B.Cu"
+      ]
+    },
+    "/Dual USB-C Power and Data, Status LEDs/HOST_ID": {
+      "mm": 7.153063,
+      "tracks": 4,
+      "vias": 1,
+      "widths": [
+        0.125
+      ],
+      "layers": [
+        "B.Cu",
+        "F.Cu"
+      ]
+    },
+    "/Dual USB-C Power and Data, Status LEDs/TYPEC2_CC1": {
+      "mm": 12.964252,
+      "tracks": 9,
+      "vias": 1,
+      "widths": [
+        0.13
+      ],
+      "layers": [
+        "F.Cu",
+        "In2.Cu"
+      ]
+    },
+    "/Dual USB-C Power and Data, Status LEDs/TYPEC2_CC2": {
+      "mm": 16.962027,
+      "tracks": 15,
+      "vias": 0,
+      "widths": [
+        0.13
+      ],
+      "layers": [
+        "In2.Cu"
+      ]
+    },
+    "/Dual USB-C Power and Data, Status LEDs/USB1_VBUS_EN": {
+      "mm": 4.830076,
+      "tracks": 3,
+      "vias": 0,
+      "widths": [
+        0.13
+      ],
+      "layers": [
+        "B.Cu"
+      ]
+    },
+    "/Wi-Fi BT AP6212/ANT_FEED": {
+      "mm": 1.589853,
+      "tracks": 3,
+      "vias": 0,
+      "widths": [
+        0.155
+      ],
+      "layers": [
+        "F.Cu"
+      ]
+    },
+    "GND": {
+      "mm": 2.708063,
+      "tracks": 6,
+      "vias": 3,
+      "widths": [
+        0.2,
+        0.22
+      ],
+      "layers": [
+        "F.Cu"
+      ]
+    },
+    "HHPD": {
+      "mm": 14.074138,
+      "tracks": 5,
+      "vias": 0,
+      "widths": [
+        0.13
+      ],
+      "layers": [
+        "B.Cu"
+      ]
+    }
+  },
+  "removed": {
+    "+3V3": {
+      "mm": 5.865059,
+      "tracks": 3,
+      "vias": 1,
+      "widths": [
+        0.25
+      ],
+      "layers": [
+        "F.Cu"
+      ]
+    },
+    "+3V3_VCC_IO": {
+      "mm": 11.304468,
+      "tracks": 9,
+      "vias": 0,
+      "widths": [
+        0.15
+      ],
+      "layers": [
+        "B.Cu"
+      ]
+    },
+    "/Dual USB-C Power and Data, Status LEDs/HOST_ID": {
+      "mm": 11.086877,
+      "tracks": 5,
+      "vias": 1,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "B.Cu",
+        "F.Cu"
+      ]
+    },
+    "/Dual USB-C Power and Data, Status LEDs/TYPEC2_CC1": {
+      "mm": 13.045623,
+      "tracks": 8,
+      "vias": 1,
+      "widths": [
+        0.1,
+        0.13
+      ],
+      "layers": [
+        "F.Cu",
+        "In2.Cu"
+      ]
+    },
+    "/Dual USB-C Power and Data, Status LEDs/TYPEC2_CC2": {
+      "mm": 16.142062,
+      "tracks": 10,
+      "vias": 0,
+      "widths": [
+        0.1,
+        0.13
+      ],
+      "layers": [
+        "In2.Cu"
+      ]
+    },
+    "/Dual USB-C Power and Data, Status LEDs/USB1_VBUS_EN": {
+      "mm": 2.488214,
+      "tracks": 2,
+      "vias": 0,
+      "widths": [
+        0.25
+      ],
+      "layers": [
+        "B.Cu"
+      ]
+    },
+    "/Wi-Fi BT AP6212/ANT_FEED": {
+      "mm": 3.509504,
+      "tracks": 6,
+      "vias": 0,
+      "widths": [
+        0.155
+      ],
+      "layers": [
+        "F.Cu"
+      ]
+    },
+    "GND": {
+      "mm": 1.0505,
+      "tracks": 2,
+      "vias": 5,
+      "widths": [
+        0.2
+      ],
+      "layers": [
+        "F.Cu"
+      ]
+    },
+    "HHPD": {
+      "mm": 14.384798,
+      "tracks": 5,
+      "vias": 1,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "B.Cu",
+        "In2.Cu"
+      ]
+    }
+  },
+  "cpl_changes": {
+    "Q2": [
+      {
+        "Designator": "Q2",
+        "Mid X": "146.7690mm",
+        "Mid Y": "-93.1620mm",
+        "Layer": "Bottom",
+        "Rotation": "90.0"
+      },
+      {
+        "Designator": "Q2",
+        "Mid X": "150.1250mm",
+        "Mid Y": "-94.3600mm",
+        "Layer": "Bottom",
+        "Rotation": "0.0"
+      }
+    ],
+    "R10": [
+      {
+        "Designator": "R10",
+        "Mid X": "145.1900mm",
+        "Mid Y": "-92.4600mm",
+        "Layer": "Top",
+        "Rotation": "270.0"
+      },
+      {
+        "Designator": "R10",
+        "Mid X": "145.0600mm",
+        "Mid Y": "-91.5350mm",
+        "Layer": "Top",
+        "Rotation": "90.0"
+      }
+    ]
+  }
+}

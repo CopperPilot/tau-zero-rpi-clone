@@ -1,0 +1,92 @@
+{
+ "board_sha256": "604bff4f9850f162d87544af60c8bd5e44eeb7ccc0b23dbd8fd4a04500dde7a6",
+ "nominal": {
+  "GPIO_PI15": {
+   "all_trace_mm": 16.384213470466612,
+   "mm_with_spans": 17.88761347046661,
+   "estimated_ps": 104.99348201901489,
+   "vias": 1,
+   "segments": 16,
+   "geometry": {
+    "B.Cu": {
+     "reference": [
+      "In4.Cu"
+     ],
+     "mm": 15.924594062695371,
+     "width_mm": [
+      0.1
+     ],
+     "z0_ohm": [
+      60.881591058489434
+     ],
+     "over_ground_mm": 0.0,
+     "over_ground_or_ddr_supply_mm": 0.0,
+     "track_area_mm2": 1.5995257314957516,
+     "exposed_area_mm2": 1.5995257314957476
+    },
+    "F.Cu": {
+     "reference": [
+      "In1.Cu"
+     ],
+     "mm": 0.45961940777123983,
+     "width_mm": [
+      0.1
+     ],
+     "z0_ohm": [
+      60.881591058489434
+     ],
+     "over_ground_mm": 0.1841192921124693,
+     "over_ground_or_ddr_supply_mm": 0.1841192921124693,
+     "track_area_mm2": 0.05380331200348175,
+     "exposed_area_mm2": 0.03147069717905524
+    }
+   }
+  },
+  "PWM4_PI14": {
+   "all_trace_mm": 16.744692629208107,
+   "mm_with_spans": 19.502492629208106,
+   "estimated_ps": 116.5913647963828,
+   "vias": 2,
+   "segments": 12,
+   "geometry": {
+    "F.Cu": {
+     "reference": [
+      "In1.Cu"
+     ],
+     "mm": 9.732001435749977,
+     "width_mm": [
+      0.1
+     ],
+     "z0_ohm": [
+      60.881591058489434
+     ],
+     "over_ground_mm": 5.971513026491415,
+     "over_ground_or_ddr_supply_mm": 5.971513026491415,
+     "track_area_mm2": 0.9884953485091752,
+     "exposed_area_mm2": 0.37099525279901613
+    },
+    "In4.Cu": {
+     "reference": [
+      "In3.Cu"
+     ],
+     "mm": 7.01269119345813,
+     "width_mm": [
+      0.1
+     ],
+     "z0_ohm": [
+      125.71137525674663
+     ],
+     "over_ground_mm": 6.3866909742872275,
+     "over_ground_or_ddr_supply_mm": 6.3866909742872275,
+     "track_area_mm2": 0.7089997655669391,
+     "exposed_area_mm2": 0.07043740685306213
+    }
+   }
+  }
+ },
+ "width_distribution": {
+  "100_to_under_130um": 3250,
+  "130um_plus": 1090,
+  "90_to_under_100um": 792
+ }
+}

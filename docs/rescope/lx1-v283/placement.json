@@ -1,0 +1,134 @@
+[
+  {
+    "layer": "F.Cu",
+    "width": 2.33,
+    "height": 3,
+    "clearance": 0,
+    "nearest_mm": 5.758897463924865,
+    "center": [
+      127.21999999999998,
+      99.41
+    ]
+  },
+  {
+    "layer": "F.Cu",
+    "width": 2.33,
+    "height": 3,
+    "clearance": 0.1,
+    "nearest_mm": 5.874597858577229,
+    "center": [
+      127.11999999999999,
+      99.31
+    ]
+  },
+  {
+    "layer": "F.Cu",
+    "width": 2.33,
+    "height": 3,
+    "clearance": 0.2,
+    "nearest_mm": 5.9914021731144285,
+    "center": [
+      127.01999999999998,
+      99.21
+    ]
+  },
+  {
+    "layer": "F.Cu",
+    "width": 3,
+    "height": 2.33,
+    "clearance": 0,
+    "nearest_mm": 6.046358408166042,
+    "center": [
+      126.88499999999999,
+      99.74499999999999
+    ]
+  },
+  {
+    "layer": "F.Cu",
+    "width": 3,
+    "height": 2.33,
+    "clearance": 0.1,
+    "nearest_mm": 6.1566589965662475,
+    "center": [
+      126.785,
+      99.645
+    ]
+  },
+  {
+    "layer": "F.Cu",
+    "width": 3,
+    "height": 2.33,
+    "clearance": 0.2,
+    "nearest_mm": 6.268209473206861,
+    "center": [
+      126.68499999999999,
+      99.54499999999999
+    ]
+  },
+  {
+    "layer": "B.Cu",
+    "width": 2.33,
+    "height": 3,
+    "clearance": 0,
+    "nearest_mm": 3.64967998597137,
+    "center": [
+      130.942,
+      103.44
+    ]
+  },
+  {
+    "layer": "B.Cu",
+    "width": 2.33,
+    "height": 3,
+    "clearance": 0.1,
+    "nearest_mm": 3.7878442417818508,
+    "center": [
+      130.842,
+      103.53999999999999
+    ]
+  },
+  {
+    "layer": "B.Cu",
+    "width": 2.33,
+    "height": 3,
+    "clearance": 0.2,
+    "nearest_mm": 3.9262404409307323,
+    "center": [
+      130.74200000000002,
+      103.64
+    ]
+  },
+  {
+    "layer": "B.Cu",
+    "width": 3,
+    "height": 2.33,
+    "clearance": 0,
+    "nearest_mm": 3.417053419248959,
+    "center": [
+      130.864999,
+      103.105
+    ]
+  },
+  {
+    "layer": "B.Cu",
+    "width": 3,
+    "height": 2.33,
+    "clearance": 0.1,
+    "nearest_mm": 3.5570007407928586,
+    "center": [
+      130.76499900000002,
+      103.205
+    ]
+  },
+  {
+    "layer": "B.Cu",
+    "width": 3,
+    "height": 2.33,
+    "clearance": 0.2,
+    "nearest_mm": 3.697060247007204,
+    "center": [
+      130.66499900000002,
+      103.305
+    ]
+  }
+]

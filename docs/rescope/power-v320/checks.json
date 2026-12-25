@@ -1,0 +1,77 @@
+{
+  "sha256": "f8a059fbb8d672b6145427e789627b45346f7814453c383d8af1815f0d21aac9",
+  "previous": "75094f340705c492f6635df4566b626d80db83ec1908f0d802f380d8f2a845ab",
+  "kicad": "10.0.4",
+  "erc": 0,
+  "saved": {
+    "errors": 0,
+    "warnings": 0,
+    "types": {},
+    "opens": 87,
+    "parity": 0
+  },
+  "refill": {
+    "errors": 0,
+    "warnings": 0,
+    "types": {},
+    "opens": 87,
+    "parity": 0
+  },
+  "assigned_pads": 1062,
+  "pad_groups": 392,
+  "refill_stable": true,
+  "changes": {
+    "saved": {
+      "groups_before": 395,
+      "groups_after": 392,
+      "net_changes": [
+        {
+          "net": "+3V3",
+          "before": 5,
+          "after": 4,
+          "pad_state": "partial"
+        },
+        {
+          "net": "ILIM",
+          "before": 2,
+          "after": 1,
+          "pad_state": "complete"
+        },
+        {
+          "net": "Net-(U2-RTCLDO)",
+          "before": 2,
+          "after": 1,
+          "pad_state": "complete"
+        }
+      ],
+      "splits": []
+    },
+    "refill": {
+      "groups_before": 395,
+      "groups_after": 392,
+      "net_changes": [
+        {
+          "net": "+3V3",
+          "before": 5,
+          "after": 4,
+          "pad_state": "partial"
+        },
+        {
+          "net": "ILIM",
+          "before": 2,
+          "after": 1,
+          "pad_state": "complete"
+        },
+        {
+          "net": "Net-(U2-RTCLDO)",
+          "before": 2,
+          "after": 1,
+          "pad_state": "complete"
+        }
+      ],
+      "splits": []
+    }
+  },
+  "consistent": true,
+  "kicad_clean": false
+}

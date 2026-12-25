@@ -1,0 +1,602 @@
+{
+  "CS11": [
+    {
+      "number": "",
+      "shape": "roundrect",
+      "at": [
+        "-0.345",
+        "0",
+        "90"
+      ],
+      "size": [
+        "0.318",
+        "0.36"
+      ],
+      "layers": [
+        "F.Paste"
+      ]
+    },
+    {
+      "number": "",
+      "shape": "roundrect",
+      "at": [
+        "0.345",
+        "0",
+        "90"
+      ],
+      "size": [
+        "0.318",
+        "0.36"
+      ],
+      "layers": [
+        "F.Paste"
+      ]
+    },
+    {
+      "number": "1",
+      "shape": "roundrect",
+      "at": [
+        "-0.32",
+        "0",
+        "90"
+      ],
+      "size": [
+        "0.46",
+        "0.4"
+      ],
+      "layers": [
+        "F.Cu",
+        "F.Mask"
+      ]
+    },
+    {
+      "number": "2",
+      "shape": "roundrect",
+      "at": [
+        "0.32",
+        "0",
+        "90"
+      ],
+      "size": [
+        "0.46",
+        "0.4"
+      ],
+      "layers": [
+        "F.Cu",
+        "F.Mask"
+      ]
+    }
+  ],
+  "CS12": [
+    {
+      "number": "",
+      "shape": "roundrect",
+      "at": [
+        "-0.345",
+        "0",
+        "90"
+      ],
+      "size": [
+        "0.318",
+        "0.36"
+      ],
+      "layers": [
+        "F.Paste"
+      ]
+    },
+    {
+      "number": "",
+      "shape": "roundrect",
+      "at": [
+        "0.345",
+        "0",
+        "90"
+      ],
+      "size": [
+        "0.318",
+        "0.36"
+      ],
+      "layers": [
+        "F.Paste"
+      ]
+    },
+    {
+      "number": "1",
+      "shape": "roundrect",
+      "at": [
+        "-0.32",
+        "0",
+        "90"
+      ],
+      "size": [
+        "0.46",
+        "0.4"
+      ],
+      "layers": [
+        "F.Cu",
+        "F.Mask"
+      ]
+    },
+    {
+      "number": "2",
+      "shape": "roundrect",
+      "at": [
+        "0.32",
+        "0",
+        "90"
+      ],
+      "size": [
+        "0.46",
+        "0.4"
+      ],
+      "layers": [
+        "F.Cu",
+        "F.Mask"
+      ]
+    }
+  ],
+  "CP15": [
+    {
+      "number": "",
+      "shape": "roundrect",
+      "at": [
+        "-0.345",
+        "0",
+        "90"
+      ],
+      "size": [
+        "0.318",
+        "0.36"
+      ],
+      "layers": [
+        "B.Paste"
+      ]
+    },
+    {
+      "number": "",
+      "shape": "roundrect",
+      "at": [
+        "0.345",
+        "0",
+        "90"
+      ],
+      "size": [
+        "0.318",
+        "0.36"
+      ],
+      "layers": [
+        "B.Paste"
+      ]
+    },
+    {
+      "number": "1",
+      "shape": "roundrect",
+      "at": [
+        "-0.32",
+        "0",
+        "90"
+      ],
+      "size": [
+        "0.46",
+        "0.4"
+      ],
+      "layers": [
+        "B.Cu",
+        "B.Mask"
+      ]
+    },
+    {
+      "number": "2",
+      "shape": "roundrect",
+      "at": [
+        "0.32",
+        "0",
+        "90"
+      ],
+      "size": [
+        "0.46",
+        "0.4"
+      ],
+      "layers": [
+        "B.Cu",
+        "B.Mask"
+      ]
+    }
+  ],
+  "CD3": [
+    {
+      "number": "",
+      "shape": "roundrect",
+      "at": [
+        "-0.345",
+        "0",
+        "90"
+      ],
+      "size": [
+        "0.318",
+        "0.36"
+      ],
+      "layers": [
+        "B.Paste"
+      ]
+    },
+    {
+      "number": "",
+      "shape": "roundrect",
+      "at": [
+        "0.345",
+        "0",
+        "90"
+      ],
+      "size": [
+        "0.318",
+        "0.36"
+      ],
+      "layers": [
+        "B.Paste"
+      ]
+    },
+    {
+      "number": "1",
+      "shape": "roundrect",
+      "at": [
+        "-0.32",
+        "0",
+        "90"
+      ],
+      "size": [
+        "0.46",
+        "0.4"
+      ],
+      "layers": [
+        "B.Cu",
+        "B.Mask"
+      ]
+    },
+    {
+      "number": "2",
+      "shape": "roundrect",
+      "at": [
+        "0.32",
+        "0",
+        "90"
+      ],
+      "size": [
+        "0.46",
+        "0.4"
+      ],
+      "layers": [
+        "B.Cu",
+        "B.Mask"
+      ]
+    }
+  ],
+  "CD4": [
+    {
+      "number": "",
+      "shape": "roundrect",
+      "at": [
+        "-0.345",
+        "0",
+        "90"
+      ],
+      "size": [
+        "0.318",
+        "0.36"
+      ],
+      "layers": [
+        "B.Paste"
+      ]
+    },
+    {
+      "number": "",
+      "shape": "roundrect",
+      "at": [
+        "0.345",
+        "0",
+        "90"
+      ],
+      "size": [
+        "0.318",
+        "0.36"
+      ],
+      "layers": [
+        "B.Paste"
+      ]
+    },
+    {
+      "number": "1",
+      "shape": "roundrect",
+      "at": [
+        "-0.32",
+        "0",
+        "90"
+      ],
+      "size": [
+        "0.46",
+        "0.4"
+      ],
+      "layers": [
+        "B.Cu",
+        "B.Mask"
+      ]
+    },
+    {
+      "number": "2",
+      "shape": "roundrect",
+      "at": [
+        "0.32",
+        "0",
+        "90"
+      ],
+      "size": [
+        "0.46",
+        "0.4"
+      ],
+      "layers": [
+        "B.Cu",
+        "B.Mask"
+      ]
+    }
+  ],
+  "CP12": [
+    {
+      "number": "",
+      "shape": "roundrect",
+      "at": [
+        "-0.345",
+        "0"
+      ],
+      "size": [
+        "0.318",
+        "0.36"
+      ],
+      "layers": [
+        "B.Paste"
+      ]
+    },
+    {
+      "number": "",
+      "shape": "roundrect",
+      "at": [
+        "0.345",
+        "0"
+      ],
+      "size": [
+        "0.318",
+        "0.36"
+      ],
+      "layers": [
+        "B.Paste"
+      ]
+    },
+    {
+      "number": "1",
+      "shape": "roundrect",
+      "at": [
+        "-0.32",
+        "0"
+      ],
+      "size": [
+        "0.46",
+        "0.4"
+      ],
+      "layers": [
+        "B.Cu",
+        "B.Mask"
+      ]
+    },
+    {
+      "number": "2",
+      "shape": "roundrect",
+      "at": [
+        "0.32",
+        "0"
+      ],
+      "size": [
+        "0.46",
+        "0.4"
+      ],
+      "layers": [
+        "B.Cu",
+        "B.Mask"
+      ]
+    }
+  ],
+  "CD5": [
+    {
+      "number": "",
+      "shape": "roundrect",
+      "at": [
+        "-0.345",
+        "0"
+      ],
+      "size": [
+        "0.318",
+        "0.36"
+      ],
+      "layers": [
+        "B.Paste"
+      ]
+    },
+    {
+      "number": "",
+      "shape": "roundrect",
+      "at": [
+        "0.345",
+        "0"
+      ],
+      "size": [
+        "0.318",
+        "0.36"
+      ],
+      "layers": [
+        "B.Paste"
+      ]
+    },
+    {
+      "number": "1",
+      "shape": "roundrect",
+      "at": [
+        "-0.32",
+        "0"
+      ],
+      "size": [
+        "0.46",
+        "0.4"
+      ],
+      "layers": [
+        "B.Cu",
+        "B.Mask"
+      ]
+    },
+    {
+      "number": "2",
+      "shape": "roundrect",
+      "at": [
+        "0.32",
+        "0"
+      ],
+      "size": [
+        "0.46",
+        "0.4"
+      ],
+      "layers": [
+        "B.Cu",
+        "B.Mask"
+      ]
+    }
+  ],
+  "CD2": [
+    {
+      "number": "",
+      "shape": "roundrect",
+      "at": [
+        "-0.345",
+        "0",
+        "90"
+      ],
+      "size": [
+        "0.318",
+        "0.36"
+      ],
+      "layers": [
+        "B.Paste"
+      ]
+    },
+    {
+      "number": "",
+      "shape": "roundrect",
+      "at": [
+        "0.345",
+        "0",
+        "90"
+      ],
+      "size": [
+        "0.318",
+        "0.36"
+      ],
+      "layers": [
+        "B.Paste"
+      ]
+    },
+    {
+      "number": "1",
+      "shape": "roundrect",
+      "at": [
+        "-0.32",
+        "0",
+        "90"
+      ],
+      "size": [
+        "0.46",
+        "0.4"
+      ],
+      "layers": [
+        "B.Cu",
+        "B.Mask"
+      ]
+    },
+    {
+      "number": "2",
+      "shape": "roundrect",
+      "at": [
+        "0.32",
+        "0",
+        "90"
+      ],
+      "size": [
+        "0.46",
+        "0.4"
+      ],
+      "layers": [
+        "B.Cu",
+        "B.Mask"
+      ]
+    }
+  ],
+  "CS14": [
+    {
+      "number": "",
+      "shape": "roundrect",
+      "at": [
+        "-0.345",
+        "0"
+      ],
+      "size": [
+        "0.318",
+        "0.36"
+      ],
+      "layers": [
+        "B.Paste"
+      ]
+    },
+    {
+      "number": "",
+      "shape": "roundrect",
+      "at": [
+        "0.345",
+        "0"
+      ],
+      "size": [
+        "0.318",
+        "0.36"
+      ],
+      "layers": [
+        "B.Paste"
+      ]
+    },
+    {
+      "number": "1",
+      "shape": "roundrect",
+      "at": [
+        "-0.32",
+        "0"
+      ],
+      "size": [
+        "0.46",
+        "0.4"
+      ],
+      "layers": [
+        "B.Cu",
+        "B.Mask"
+      ]
+    },
+    {
+      "number": "2",
+      "shape": "roundrect",
+      "at": [
+        "0.32",
+        "0"
+      ],
+      "size": [
+        "0.46",
+        "0.4"
+      ],
+      "layers": [
+        "B.Cu",
+        "B.Mask"
+      ]
+    }
+  ]
+}

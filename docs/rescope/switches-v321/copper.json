@@ -1,0 +1,432 @@
+{
+  "added": {
+    "+3V3": {
+      "mm": 0,
+      "tracks": 0,
+      "vias": 2,
+      "widths": [],
+      "layers": []
+    },
+    "+3V3_VCC_IO": {
+      "mm": 11.383021,
+      "tracks": 15,
+      "vias": 0,
+      "widths": [
+        0.15
+      ],
+      "layers": [
+        "B.Cu"
+      ]
+    },
+    "+5V": {
+      "mm": 8.667131,
+      "tracks": 9,
+      "vias": 3,
+      "widths": [
+        0.2,
+        0.3,
+        0.42,
+        0.45,
+        0.5
+      ],
+      "layers": [
+        "B.Cu",
+        "In4.Cu"
+      ]
+    },
+    "/Dual USB-C Power and Data, Status LEDs/USB1_VBUS": {
+      "mm": 6.045972,
+      "tracks": 7,
+      "vias": 0,
+      "widths": [
+        0.21,
+        0.22,
+        0.25
+      ],
+      "layers": [
+        "B.Cu",
+        "F.Cu"
+      ]
+    },
+    "/Dual USB-C Power and Data, Status LEDs/USB1_VBUS_EN": {
+      "mm": 9.46101,
+      "tracks": 9,
+      "vias": 0,
+      "widths": [
+        0.11
+      ],
+      "layers": [
+        "B.Cu"
+      ]
+    },
+    "GND": {
+      "mm": 3.601451,
+      "tracks": 9,
+      "vias": 7,
+      "widths": [
+        0.18,
+        0.2
+      ],
+      "layers": [
+        "B.Cu",
+        "F.Cu"
+      ]
+    },
+    "Net-(U3-EN)": {
+      "mm": 3.036407,
+      "tracks": 5,
+      "vias": 0,
+      "widths": [
+        0.125
+      ],
+      "layers": [
+        "B.Cu"
+      ]
+    },
+    "Net-(U3-FB)": {
+      "mm": 3.454947,
+      "tracks": 6,
+      "vias": 0,
+      "widths": [
+        0.13
+      ],
+      "layers": [
+        "B.Cu"
+      ]
+    },
+    "Net-(U3-LX)": {
+      "mm": 3.09333,
+      "tracks": 3,
+      "vias": 0,
+      "widths": [
+        0.52
+      ],
+      "layers": [
+        "B.Cu"
+      ]
+    },
+    "Net-(U4-ILIM)": {
+      "mm": 1.075416,
+      "tracks": 2,
+      "vias": 0,
+      "widths": [
+        0.14
+      ],
+      "layers": [
+        "B.Cu"
+      ]
+    },
+    "Net-(U5-ILIM)": {
+      "mm": 1.0,
+      "tracks": 1,
+      "vias": 0,
+      "widths": [
+        0.14
+      ],
+      "layers": [
+        "B.Cu"
+      ]
+    }
+  },
+  "removed": {
+    "+3V3": {
+      "mm": 0.860989,
+      "tracks": 2,
+      "vias": 2,
+      "widths": [
+        0.2
+      ],
+      "layers": [
+        "B.Cu"
+      ]
+    },
+    "+3V3_VCC_IO": {
+      "mm": 11.458783,
+      "tracks": 10,
+      "vias": 1,
+      "widths": [
+        0.15,
+        0.17,
+        0.2
+      ],
+      "layers": [
+        "B.Cu"
+      ]
+    },
+    "+5V": {
+      "mm": 2.64394,
+      "tracks": 2,
+      "vias": 4,
+      "widths": [
+        0.2,
+        0.5
+      ],
+      "layers": [
+        "B.Cu",
+        "In4.Cu"
+      ]
+    },
+    "/Dual USB-C Power and Data, Status LEDs/USB1_VBUS": {
+      "mm": 7.040366,
+      "tracks": 9,
+      "vias": 1,
+      "widths": [
+        0.25
+      ],
+      "layers": [
+        "B.Cu",
+        "F.Cu",
+        "In2.Cu"
+      ]
+    },
+    "/Dual USB-C Power and Data, Status LEDs/USB1_VBUS_EN": {
+      "mm": 8.489087,
+      "tracks": 7,
+      "vias": 0,
+      "widths": [
+        0.25
+      ],
+      "layers": [
+        "B.Cu"
+      ]
+    },
+    "GND": {
+      "mm": 1.312677,
+      "tracks": 3,
+      "vias": 9,
+      "widths": [
+        0.18,
+        0.2
+      ],
+      "layers": [
+        "B.Cu",
+        "F.Cu"
+      ]
+    },
+    "Net-(U3-EN)": {
+      "mm": 2.553718,
+      "tracks": 11,
+      "vias": 0,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "B.Cu"
+      ]
+    },
+    "Net-(U3-FB)": {
+      "mm": 6.819966,
+      "tracks": 11,
+      "vias": 0,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "B.Cu"
+      ]
+    },
+    "Net-(U3-LX)": {
+      "mm": 7.204612,
+      "tracks": 4,
+      "vias": 2,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "B.Cu",
+        "In2.Cu"
+      ]
+    },
+    "Net-(U4-ILIM)": {
+      "mm": 4.03186,
+      "tracks": 5,
+      "vias": 2,
+      "widths": [
+        0.1,
+        0.13
+      ],
+      "layers": [
+        "B.Cu",
+        "In2.Cu"
+      ]
+    },
+    "Net-(U5-ILIM)": {
+      "mm": 6.336863,
+      "tracks": 9,
+      "vias": 2,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "B.Cu",
+        "In2.Cu"
+      ]
+    }
+  },
+  "from_files": {
+    "tau-zero-rpi-clone-bom.csv": "8f74268a13722150169d52a20b090d39c23254e00cac48b24701b014f5180b02",
+    "tau-zero-rpi-clone-cpl.csv": "4449210d7672dba6682e450b07528b5fc36cb83e2ca60c1c45922dfa1f0cf9ec",
+    "tau-zero-rpi-clone-gerbers.zip": "73beb3c045c5908b55e42129ea91e61e23e15c96e266506b5f0ca58fe2f9f049"
+  },
+  "to_files": {
+    "tau-zero-rpi-clone-bom.csv": "c96b582b76cf616426fcc99a713e46f0a5e2fab1bba630fc68840873fd8090ae",
+    "tau-zero-rpi-clone-cpl.csv": "fe18c56d130b1ac6808a3dd31e58dce439f183d28b6feb69eff14e831f86a81b",
+    "tau-zero-rpi-clone-gerbers.zip": "16a2292f72c3270be85db23387d274b98ea1d40bb5e178b45f3e3f07f9569719"
+  },
+  "cpl_changes": {
+    "C40": [
+      {
+        "Designator": "C40",
+        "Mid X": "163.9000mm",
+        "Mid Y": "-91.2000mm",
+        "Layer": "Bottom",
+        "Rotation": "90.0"
+      },
+      {
+        "Designator": "C40",
+        "Mid X": "162.2000mm",
+        "Mid Y": "-95.0200mm",
+        "Layer": "Bottom",
+        "Rotation": "180.0"
+      }
+    ],
+    "CC7": [
+      {
+        "Designator": "CC7",
+        "Mid X": "164.9520mm",
+        "Mid Y": "-91.5500mm",
+        "Layer": "Bottom",
+        "Rotation": "90.0"
+      },
+      {
+        "Designator": "CC7",
+        "Mid X": "164.4720mm",
+        "Mid Y": "-91.6500mm",
+        "Layer": "Bottom",
+        "Rotation": "180.0"
+      }
+    ],
+    "CP27": [
+      {
+        "Designator": "CP27",
+        "Mid X": "140.8140mm",
+        "Mid Y": "-91.7190mm",
+        "Layer": "Bottom",
+        "Rotation": "0.0"
+      },
+      {
+        "Designator": "CP27",
+        "Mid X": "139.4970mm",
+        "Mid Y": "-93.6660mm",
+        "Layer": "Bottom",
+        "Rotation": "0.0"
+      }
+    ],
+    "CU4": [
+      null,
+      {
+        "Designator": "CU4",
+        "Mid X": "139.7070mm",
+        "Mid Y": "-91.4800mm",
+        "Layer": "Bottom",
+        "Rotation": "0.0"
+      }
+    ],
+    "L2": [
+      {
+        "Designator": "L2",
+        "Mid X": "164.7500mm",
+        "Mid Y": "-94.2000mm",
+        "Layer": "Bottom",
+        "Rotation": "90.0"
+      },
+      {
+        "Designator": "L2",
+        "Mid X": "164.7500mm",
+        "Mid Y": "-94.2000mm",
+        "Layer": "Bottom",
+        "Rotation": "270.0"
+      }
+    ],
+    "R40": [
+      {
+        "Designator": "R40",
+        "Mid X": "161.4180mm",
+        "Mid Y": "-94.0800mm",
+        "Layer": "Bottom",
+        "Rotation": "0.0"
+      },
+      {
+        "Designator": "R40",
+        "Mid X": "160.9200mm",
+        "Mid Y": "-95.1400mm",
+        "Layer": "Bottom",
+        "Rotation": "90.0"
+      }
+    ],
+    "R45": [
+      {
+        "Designator": "R45",
+        "Mid X": "137.8300mm",
+        "Mid Y": "-94.0400mm",
+        "Layer": "Bottom",
+        "Rotation": "90.0"
+      },
+      {
+        "Designator": "R45",
+        "Mid X": "140.6320mm",
+        "Mid Y": "-92.4950mm",
+        "Layer": "Bottom",
+        "Rotation": "90.0"
+      }
+    ],
+    "RH12": [
+      {
+        "Designator": "RH12",
+        "Mid X": "166.1380mm",
+        "Mid Y": "-96.1450mm",
+        "Layer": "Bottom",
+        "Rotation": "0.0"
+      },
+      {
+        "Designator": "RH12",
+        "Mid X": "166.5750mm",
+        "Mid Y": "-91.6000mm",
+        "Layer": "Bottom",
+        "Rotation": "180.0"
+      }
+    ],
+    "U3": [
+      {
+        "Designator": "U3",
+        "Mid X": "161.6370mm",
+        "Mid Y": "-91.9220mm",
+        "Layer": "Bottom",
+        "Rotation": "90.0"
+      },
+      {
+        "Designator": "U3",
+        "Mid X": "161.6300mm",
+        "Mid Y": "-92.6800mm",
+        "Layer": "Bottom",
+        "Rotation": "0.0"
+      }
+    ],
+    "U4": [
+      {
+        "Designator": "U4",
+        "Mid X": "139.3270mm",
+        "Mid Y": "-91.5340mm",
+        "Layer": "Bottom",
+        "Rotation": "0.0"
+      },
+      {
+        "Designator": "U4",
+        "Mid X": "139.2270mm",
+        "Mid Y": "-92.4500mm",
+        "Layer": "Bottom",
+        "Rotation": "0.0"
+      }
+    ]
+  }
+}

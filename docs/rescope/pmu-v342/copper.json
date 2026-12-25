@@ -1,0 +1,191 @@
+{
+  "added": {
+    "+3V3_VCC_IO": {
+      "mm": 0.688,
+      "tracks": 1,
+      "vias": 1,
+      "widths": [
+        0.2
+      ],
+      "layers": [
+        "In4.Cu"
+      ]
+    },
+    "/Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS": {
+      "mm": 2.288061,
+      "tracks": 6,
+      "vias": 1,
+      "widths": [
+        0.25
+      ],
+      "layers": [
+        "B.Cu",
+        "F.Cu",
+        "In2.Cu"
+      ]
+    },
+    "GND": {
+      "mm": 0,
+      "tracks": 0,
+      "vias": 1,
+      "widths": [],
+      "layers": []
+    },
+    "HCEC": {
+      "mm": 2.687132,
+      "tracks": 3,
+      "vias": 0,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "In4.Cu"
+      ]
+    },
+    "LINEOUTR": {
+      "mm": 3.604403,
+      "tracks": 3,
+      "vias": 0,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "In2.Cu"
+      ]
+    },
+    "Net-(U1C-~{RESET})": {
+      "mm": 1.526807,
+      "tracks": 4,
+      "vias": 0,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "B.Cu"
+      ]
+    },
+    "PMU_SCK": {
+      "mm": 8.807005,
+      "tracks": 18,
+      "vias": 2,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "B.Cu",
+        "F.Cu"
+      ]
+    },
+    "PMU_SDA": {
+      "mm": 7.976914,
+      "tracks": 13,
+      "vias": 2,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "F.Cu",
+        "In2.Cu"
+      ]
+    }
+  },
+  "removed": {
+    "/Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS": {
+      "mm": 2.235182,
+      "tracks": 3,
+      "vias": 1,
+      "widths": [
+        0.25
+      ],
+      "layers": [
+        "B.Cu",
+        "F.Cu",
+        "In2.Cu"
+      ]
+    },
+    "GND": {
+      "mm": 0,
+      "tracks": 0,
+      "vias": 1,
+      "widths": [],
+      "layers": []
+    },
+    "HCEC": {
+      "mm": 4.562006,
+      "tracks": 6,
+      "vias": 2,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "B.Cu",
+        "In2.Cu",
+        "In4.Cu"
+      ]
+    },
+    "LINEOUTR": {
+      "mm": 3.579551,
+      "tracks": 3,
+      "vias": 0,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "In2.Cu"
+      ]
+    },
+    "Net-(U1C-~{RESET})": {
+      "mm": 1.526807,
+      "tracks": 2,
+      "vias": 0,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "B.Cu"
+      ]
+    },
+    "PMU_SCK": {
+      "mm": 8.186541,
+      "tracks": 14,
+      "vias": 2,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "B.Cu",
+        "F.Cu"
+      ]
+    }
+  },
+  "placements": {
+    "RP7": [
+      {
+        "Designator": "RP7",
+        "Mid X": "127.0375mm",
+        "Mid Y": "-109.5250mm",
+        "Layer": "Bottom",
+        "Rotation": "180.0"
+      },
+      {
+        "Designator": "RP7",
+        "Mid X": "137.5215mm",
+        "Mid Y": "-98.7959mm",
+        "Layer": "Bottom",
+        "Rotation": "0.0"
+      }
+    ]
+  },
+  "hashes": {
+    "before": {
+      "tau-zero-rpi-clone-bom.csv": "9be8d3077b3f9c1fc502f6f9a51e40a0e37a9cc051a1c614b9021e392fc196ec",
+      "tau-zero-rpi-clone-cpl.csv": "2db5926878a027c0a690ccab765e1cb5984a4cf11d3dcb9beb0ca1a15bef2883",
+      "tau-zero-rpi-clone-gerbers.zip": "d07989ff74ce151f5eaead8d25f241b712c25cc97d248be1464e8d2c8d93150e"
+    },
+    "after": {
+      "tau-zero-rpi-clone-bom.csv": "9be8d3077b3f9c1fc502f6f9a51e40a0e37a9cc051a1c614b9021e392fc196ec",
+      "tau-zero-rpi-clone-cpl.csv": "06d87834b5b25cc82063fef5bcc5eff4a59e101d7d3b14562b21273a266c5132",
+      "tau-zero-rpi-clone-gerbers.zip": "adac5f7fb3cc2a9c1ac43f3ec26145df441ed1fbdd5641e19cd0835ebafdd89e"
+    }
+  }
+}

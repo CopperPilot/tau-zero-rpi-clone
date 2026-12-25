@@ -1,0 +1,212 @@
+[
+  {
+    "name": "ld3710",
+    "accepted": true,
+    "opens": 30,
+    "violations": {},
+    "board_sha256": "8b5e9142acd1f2ec03d72d3c842b5f2ed4b4701e8007d2794a2b1cd30bea1678",
+    "paths": [
+      {
+        "pads": [
+          "U1.H6",
+          "DP40.29"
+        ],
+        "length_mm": 20.017288116408427,
+        "transitions": 3
+      },
+      {
+        "pads": [
+          "U1.K6",
+          "DP40.37"
+        ],
+        "length_mm": 25.868157393774233,
+        "transitions": 2
+      },
+      {
+        "pads": [
+          "U1.L4",
+          "DP40.31"
+        ],
+        "length_mm": 16.22958770957736,
+        "transitions": 2
+      },
+      {
+        "pads": [
+          "U1.L5",
+          "DP40.27"
+        ],
+        "length_mm": 15.222835393103733,
+        "transitions": 2
+      }
+    ]
+  },
+  {
+    "name": "ld3711",
+    "accepted": false,
+    "opens": 30,
+    "violations": {},
+    "board_sha256": "ad0a940c0c0ab3e598ddfd3374f30eb94874264f81bc12cf3f52e397f820a979",
+    "paths": [
+      {
+        "pads": [
+          "U1.H6",
+          "DP40.29"
+        ],
+        "length_mm": 20.081905432138633,
+        "transitions": 3
+      },
+      {
+        "pads": [
+          "U1.K6",
+          "DP40.37"
+        ],
+        "length_mm": 25.89731172270677,
+        "transitions": 2
+      },
+      {
+        "pads": [
+          "U1.L4",
+          "DP40.31"
+        ],
+        "length_mm": 16.22958770957736,
+        "transitions": 2
+      },
+      {
+        "pads": [
+          "U1.L5",
+          "DP40.27"
+        ],
+        "length_mm": 15.222835393103733,
+        "transitions": 2
+      }
+    ]
+  },
+  {
+    "name": "ld3712",
+    "accepted": false,
+    "opens": 30,
+    "violations": {},
+    "board_sha256": "69b60406a570da157c915238c0840744489a94c6e9ff8b2d5b1350ef17a4be01",
+    "paths": [
+      {
+        "pads": [
+          "U1.H6",
+          "DP40.29"
+        ],
+        "length_mm": 20.078591723639626,
+        "transitions": 3
+      },
+      {
+        "pads": [
+          "U1.K6",
+          "DP40.37"
+        ],
+        "length_mm": 25.9218802652017,
+        "transitions": 2
+      },
+      {
+        "pads": [
+          "U1.L4",
+          "DP40.31"
+        ],
+        "length_mm": 16.22958770957736,
+        "transitions": 2
+      },
+      {
+        "pads": [
+          "U1.L5",
+          "DP40.27"
+        ],
+        "length_mm": 15.222835393103733,
+        "transitions": 2
+      }
+    ]
+  },
+  {
+    "name": "ld3713",
+    "accepted": false,
+    "opens": 30,
+    "violations": {
+      "clearance": 1
+    },
+    "at": [
+      {
+        "explanation": "Clearance violation (rule 'bga_neckdown' clearance 0.0900 mm; actual 0.0849 mm)",
+        "items": [
+          [
+            "Track [GPIO_PI16] on B.Cu, length 2.2246 mm",
+            {
+              "x": 134.64,
+              "y": 113.559
+            }
+          ],
+          [
+            "Via [GND] on F.Cu - B.Cu",
+            {
+              "x": 134.25,
+              "y": 113.44
+            }
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "name": "ld3714",
+    "accepted": false,
+    "opens": 30,
+    "violations": {
+      "clearance": 1
+    },
+    "at": [
+      {
+        "explanation": "Clearance violation (rule 'bga_neckdown' clearance 0.0900 mm; actual 0.0715 mm)",
+        "items": [
+          [
+            "Track [GPIO_PI16] on B.Cu, length 2.2246 mm",
+            {
+              "x": 134.64,
+              "y": 113.54
+            }
+          ],
+          [
+            "Via [GND] on F.Cu - B.Cu",
+            {
+              "x": 134.25,
+              "y": 113.44
+            }
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "name": "ld3715",
+    "accepted": false,
+    "opens": 30,
+    "violations": {
+      "clearance": 1
+    },
+    "at": [
+      {
+        "explanation": "Clearance violation (rule 'bga_neckdown' clearance 0.0900 mm; actual 0.0715 mm)",
+        "items": [
+          [
+            "Track [GPIO_PI16] on B.Cu, length 2.2246 mm",
+            {
+              "x": 134.64,
+              "y": 113.54
+            }
+          ],
+          [
+            "Via [GND] on F.Cu - B.Cu",
+            {
+              "x": 134.25,
+              "y": 113.44
+            }
+          ]
+        ]
+      }
+    ]
+  }
+]

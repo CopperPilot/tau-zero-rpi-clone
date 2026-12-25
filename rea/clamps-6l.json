@@ -1,0 +1,37 @@
+{
+  "basis": "Engineering layout budgets at 5 mm to shunt including barrel and 1 mm planar lead to a ground via. No ESD test or vendor guarantee.",
+  "ground_net": "GND",
+  "planes": [
+    "In1.Cu",
+    "In3.Cu",
+    "In4.Cu"
+  ],
+  "max_contact_mm": 5.0,
+  "max_return_mm": 1.0,
+  "branches": {
+    "/Dual USB-C Power and Data, Status LEDs/TYPEC1_CC1": {
+      "contact": "TYPEC1.A5",
+      "clamp": "ED3.1",
+      "load": "RP1.1",
+      "ground": "ED3.2"
+    },
+    "/Dual USB-C Power and Data, Status LEDs/TYPEC1_CC2": {
+      "contact": "TYPEC1.B5",
+      "clamp": "ED4.1",
+      "load": "RP2.1",
+      "ground": "ED4.2"
+    },
+    "/Dual USB-C Power and Data, Status LEDs/TYPEC2_CC1": {
+      "contact": "TYPEC2.A5",
+      "clamp": "ED13.1",
+      "load": "U7.1",
+      "ground": "ED13.2"
+    },
+    "/Dual USB-C Power and Data, Status LEDs/TYPEC2_CC2": {
+      "contact": "TYPEC2.B5",
+      "clamp": "ED14.1",
+      "load": "U7.2",
+      "ground": "ED14.2"
+    }
+  }
+}

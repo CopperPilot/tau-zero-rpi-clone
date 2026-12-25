@@ -1,0 +1,752 @@
+{
+  "id": "fab.mask_web",
+  "stage": "package",
+  "title": "Mask bridge",
+  "status": "PASS",
+  "findings": [],
+  "metrics": {
+    "mask_web": {
+      "profile": {
+        "basis": "JLCPCB 1 oz green LDI, minimum mask bridge. https://jlcpcb.com/capabilities/pcb-capabilities",
+        "minimum_mm": 0.1,
+        "review_margin_mm": 0.05,
+        "common_lands": {
+          "ED7": {
+            "source": "TECH PUBLIC RCLAMP0524P p5 DFN2510-10, pins 3 and 8 share one coincident X1 by Y1 land. https://datasheet.lcsc.com/datasheet/pdf/255871e3104154bf4ada2e8976236f76.pdf?productCode=C907837#page=5",
+            "sha256": "898ca23e2a35c0b282dd3b06861c15f89c1887e194cbd0cdc0a7d52b80f095c8",
+            "side": "F",
+            "pins": [
+              "3",
+              "8"
+            ],
+            "net": "GND",
+            "size_mm": [
+              0.4,
+              1.55
+            ]
+          },
+          "ED9": {
+            "source": "TECH PUBLIC RCLAMP0524P p5 DFN2510-10, pins 3 and 8 share one coincident X1 by Y1 land. https://datasheet.lcsc.com/datasheet/pdf/255871e3104154bf4ada2e8976236f76.pdf?productCode=C907837#page=5",
+            "sha256": "898ca23e2a35c0b282dd3b06861c15f89c1887e194cbd0cdc0a7d52b80f095c8",
+            "side": "B",
+            "pins": [
+              "3",
+              "8"
+            ],
+            "net": "GND",
+            "size_mm": [
+              0.4,
+              1.55
+            ]
+          },
+          "ED10": {
+            "source": "TECH PUBLIC RCLAMP0524P p5 DFN2510-10, pins 3 and 8 share one coincident X1 by Y1 land. https://datasheet.lcsc.com/datasheet/pdf/255871e3104154bf4ada2e8976236f76.pdf?productCode=C907837#page=5",
+            "sha256": "898ca23e2a35c0b282dd3b06861c15f89c1887e194cbd0cdc0a7d52b80f095c8",
+            "side": "B",
+            "pins": [
+              "3",
+              "8"
+            ],
+            "net": "GND",
+            "size_mm": [
+              0.4,
+              1.55
+            ]
+          },
+          "ED15": {
+            "source": "TECH PUBLIC RCLAMP0524P p5 DFN2510-10, pins 3 and 8 share one coincident X1 by Y1 land. https://datasheet.lcsc.com/datasheet/pdf/255871e3104154bf4ada2e8976236f76.pdf?productCode=C907837#page=5",
+            "sha256": "898ca23e2a35c0b282dd3b06861c15f89c1887e194cbd0cdc0a7d52b80f095c8",
+            "side": "B",
+            "pins": [
+              "3",
+              "8"
+            ],
+            "net": "GND",
+            "size_mm": [
+              0.4,
+              1.55
+            ]
+          },
+          "ED16": {
+            "source": "TECH PUBLIC RCLAMP0524P p5 DFN2510-10, pins 3 and 8 share one coincident X1 by Y1 land. https://datasheet.lcsc.com/datasheet/pdf/255871e3104154bf4ada2e8976236f76.pdf?productCode=C907837#page=5",
+            "sha256": "898ca23e2a35c0b282dd3b06861c15f89c1887e194cbd0cdc0a7d52b80f095c8",
+            "side": "B",
+            "pins": [
+              "3",
+              "8"
+            ],
+            "net": "GND",
+            "size_mm": [
+              0.4,
+              1.55
+            ]
+          },
+          "ED17": {
+            "source": "TECH PUBLIC RCLAMP0524P p5 DFN2510-10, pins 3 and 8 share one coincident X1 by Y1 land. https://datasheet.lcsc.com/datasheet/pdf/255871e3104154bf4ada2e8976236f76.pdf?productCode=C907837#page=5",
+            "sha256": "898ca23e2a35c0b282dd3b06861c15f89c1887e194cbd0cdc0a7d52b80f095c8",
+            "side": "B",
+            "pins": [
+              "3",
+              "8"
+            ],
+            "net": "GND",
+            "size_mm": [
+              0.4,
+              1.55
+            ]
+          }
+        }
+      },
+      "sides": {
+        "F": {
+          "apertures": 701,
+          "assigned": 701,
+          "unassigned": 0,
+          "unresolved": [],
+          "shared": [],
+          "common_lands": {
+            "ED7": {
+              "pins": [
+                "3",
+                "8"
+              ],
+              "area_mm2": 0.61999999999998,
+              "bounds_mm": [
+                152.302499,
+                92.98,
+                153.852499,
+                93.38
+              ]
+            }
+          },
+          "near": [
+            {
+              "from_pads": [
+                "ANT1.3"
+              ],
+              "to_pads": [
+                "ANT1.2"
+              ],
+              "endpoints_mm": [
+                [
+                  146.4,
+                  90.7
+                ],
+                [
+                  146.5,
+                  90.7
+                ]
+              ],
+              "width_mm": 0.09999999999999432,
+              "below_minimum": false
+            },
+            {
+              "from_pads": [
+                "ANT1.4"
+              ],
+              "to_pads": [
+                "ANT1.1"
+              ],
+              "endpoints_mm": [
+                [
+                  146.4,
+                  91.30000000000001
+                ],
+                [
+                  146.5,
+                  91.30000000000001
+                ]
+              ],
+              "width_mm": 0.09999999999999432,
+              "below_minimum": false
+            },
+            {
+              "from_pads": [
+                "ED2.2"
+              ],
+              "to_pads": [
+                "R47.2"
+              ],
+              "endpoints_mm": [
+                [
+                  133.07,
+                  95.77000000000001
+                ],
+                [
+                  133.07,
+                  95.645
+                ]
+              ],
+              "width_mm": 0.1250000000000142,
+              "below_minimum": false
+            },
+            {
+              "from_pads": [
+                "ED2.1"
+              ],
+              "to_pads": [
+                "R48.1"
+              ],
+              "endpoints_mm": [
+                [
+                  133.76999999999998,
+                  95.77000000000001
+                ],
+                [
+                  133.76999999999998,
+                  95.645
+                ]
+              ],
+              "width_mm": 0.1250000000000142,
+              "below_minimum": false
+            },
+            {
+              "from_pads": [
+                "ED23.2"
+              ],
+              "to_pads": [
+                "ED23.1"
+              ],
+              "endpoints_mm": [
+                [
+                  159.75,
+                  98.185
+                ],
+                [
+                  159.75,
+                  98.035
+                ]
+              ],
+              "width_mm": 0.15000000000000568,
+              "below_minimum": false
+            },
+            {
+              "from_pads": [
+                "ED22.2"
+              ],
+              "to_pads": [
+                "ED22.1"
+              ],
+              "endpoints_mm": [
+                [
+                  160.37,
+                  98.185
+                ],
+                [
+                  160.37,
+                  98.035
+                ]
+              ],
+              "width_mm": 0.15000000000000568,
+              "below_minimum": false
+            },
+            {
+              "from_pads": [
+                "ED21.2"
+              ],
+              "to_pads": [
+                "ED21.1"
+              ],
+              "endpoints_mm": [
+                [
+                  161.23,
+                  98.185
+                ],
+                [
+                  161.23,
+                  98.035
+                ]
+              ],
+              "width_mm": 0.15000000000000568,
+              "below_minimum": false
+            },
+            {
+              "from_pads": [
+                "ED20.2"
+              ],
+              "to_pads": [
+                "ED20.1"
+              ],
+              "endpoints_mm": [
+                [
+                  161.85,
+                  98.185
+                ],
+                [
+                  161.85,
+                  98.035
+                ]
+              ],
+              "width_mm": 0.15000000000000568,
+              "below_minimum": false
+            },
+            {
+              "from_pads": [
+                "ED27.2"
+              ],
+              "to_pads": [
+                "ED27.1"
+              ],
+              "endpoints_mm": [
+                [
+                  162.39,
+                  98.185
+                ],
+                [
+                  162.39,
+                  98.035
+                ]
+              ],
+              "width_mm": 0.15000000000000568,
+              "below_minimum": false
+            },
+            {
+              "from_pads": [
+                "ED26.2"
+              ],
+              "to_pads": [
+                "ED26.1"
+              ],
+              "endpoints_mm": [
+                [
+                  163.01,
+                  98.185
+                ],
+                [
+                  163.01,
+                  98.035
+                ]
+              ],
+              "width_mm": 0.15000000000000568,
+              "below_minimum": false
+            },
+            {
+              "from_pads": [
+                "ED25.2"
+              ],
+              "to_pads": [
+                "ED25.1"
+              ],
+              "endpoints_mm": [
+                [
+                  163.89,
+                  98.185
+                ],
+                [
+                  163.89,
+                  98.035
+                ]
+              ],
+              "width_mm": 0.15000000000000568,
+              "below_minimum": false
+            },
+            {
+              "from_pads": [
+                "ED24.2"
+              ],
+              "to_pads": [
+                "ED24.1"
+              ],
+              "endpoints_mm": [
+                [
+                  164.81,
+                  98.345
+                ],
+                [
+                  164.81,
+                  98.195
+                ]
+              ],
+              "width_mm": 0.15000000000000568,
+              "below_minimum": false
+            }
+          ],
+          "below_minimum": 0,
+          "paste_sha256": "9a6c88701ffc7c2b5d1722a35b3c9b32fdc5530f5fcbbd90decdc0fbcf68c6b0",
+          "sha256": "c78b9db2c0b5a98d7b2dcaac65f67cfc3ef99d289fd7b3d94979640e80950f10"
+        },
+        "B": {
+          "apertures": 430,
+          "assigned": 430,
+          "unassigned": 0,
+          "unresolved": [],
+          "shared": [],
+          "common_lands": {
+            "ED9": {
+              "pins": [
+                "3",
+                "8"
+              ],
+              "area_mm2": 0.6199999999999913,
+              "bounds_mm": [
+                166.825,
+                107.65,
+                168.375,
+                108.05
+              ]
+            },
+            "ED10": {
+              "pins": [
+                "3",
+                "8"
+              ],
+              "area_mm2": 0.620000000000002,
+              "bounds_mm": [
+                147.81726,
+                112.79341,
+                149.36726,
+                113.19341
+              ]
+            },
+            "ED15": {
+              "pins": [
+                "3",
+                "8"
+              ],
+              "area_mm2": 0.6199999999999857,
+              "bounds_mm": [
+                124.4,
+                97.825,
+                124.8,
+                99.375
+              ]
+            },
+            "ED16": {
+              "pins": [
+                "3",
+                "8"
+              ],
+              "area_mm2": 0.6199999999999857,
+              "bounds_mm": [
+                122.4,
+                100.825,
+                122.8,
+                102.375
+              ]
+            },
+            "ED17": {
+              "pins": [
+                "3",
+                "8"
+              ],
+              "area_mm2": 0.6200000000000077,
+              "bounds_mm": [
+                121.552,
+                98.524,
+                123.102,
+                98.924
+              ]
+            }
+          },
+          "near": [
+            {
+              "from_pads": [
+                "R40.2"
+              ],
+              "to_pads": [
+                "U3.5"
+              ],
+              "endpoints_mm": [
+                [
+                  160.955,
+                  94.39
+                ],
+                [
+                  160.955,
+                  94.28
+                ]
+              ],
+              "width_mm": 0.10999999999999943,
+              "below_minimum": false
+            },
+            {
+              "from_pads": [
+                "U4.A2"
+              ],
+              "to_pads": [
+                "U4.A1"
+              ],
+              "endpoints_mm": [
+                [
+                  138.827,
+                  92.525
+                ],
+                [
+                  138.827,
+                  92.375
+                ]
+              ],
+              "width_mm": 0.15000000000000568,
+              "below_minimum": false
+            },
+            {
+              "from_pads": [
+                "U4.B1"
+              ],
+              "to_pads": [
+                "U4.A1"
+              ],
+              "endpoints_mm": [
+                [
+                  139.102,
+                  92.25
+                ],
+                [
+                  138.952,
+                  92.25
+                ]
+              ],
+              "width_mm": 0.15000000000000568,
+              "below_minimum": false
+            },
+            {
+              "from_pads": [
+                "U4.B2"
+              ],
+              "to_pads": [
+                "U4.A2"
+              ],
+              "endpoints_mm": [
+                [
+                  139.102,
+                  92.65
+                ],
+                [
+                  138.952,
+                  92.65
+                ]
+              ],
+              "width_mm": 0.15000000000000568,
+              "below_minimum": false
+            },
+            {
+              "from_pads": [
+                "U4.B2"
+              ],
+              "to_pads": [
+                "U4.B1"
+              ],
+              "endpoints_mm": [
+                [
+                  139.227,
+                  92.525
+                ],
+                [
+                  139.227,
+                  92.375
+                ]
+              ],
+              "width_mm": 0.15000000000000568,
+              "below_minimum": false
+            },
+            {
+              "from_pads": [
+                "U4.B1"
+              ],
+              "to_pads": [
+                "U4.C1"
+              ],
+              "endpoints_mm": [
+                [
+                  139.352,
+                  92.25
+                ],
+                [
+                  139.502,
+                  92.25
+                ]
+              ],
+              "width_mm": 0.15000000000000568,
+              "below_minimum": false
+            },
+            {
+              "from_pads": [
+                "U4.B2"
+              ],
+              "to_pads": [
+                "U4.C2"
+              ],
+              "endpoints_mm": [
+                [
+                  139.352,
+                  92.65
+                ],
+                [
+                  139.502,
+                  92.65
+                ]
+              ],
+              "width_mm": 0.15000000000000568,
+              "below_minimum": false
+            },
+            {
+              "from_pads": [
+                "U4.C2"
+              ],
+              "to_pads": [
+                "U4.C1"
+              ],
+              "endpoints_mm": [
+                [
+                  139.627,
+                  92.525
+                ],
+                [
+                  139.627,
+                  92.375
+                ]
+              ],
+              "width_mm": 0.15000000000000568,
+              "below_minimum": false
+            },
+            {
+              "from_pads": [
+                "U5.B1"
+              ],
+              "to_pads": [
+                "U5.C1"
+              ],
+              "endpoints_mm": [
+                [
+                  166.5,
+                  92.875
+                ],
+                [
+                  166.5,
+                  92.725
+                ]
+              ],
+              "width_mm": 0.15000000000000568,
+              "below_minimum": false
+            },
+            {
+              "from_pads": [
+                "U5.A1"
+              ],
+              "to_pads": [
+                "U5.B1"
+              ],
+              "endpoints_mm": [
+                [
+                  166.5,
+                  93.275
+                ],
+                [
+                  166.5,
+                  93.125
+                ]
+              ],
+              "width_mm": 0.15000000000000568,
+              "below_minimum": false
+            },
+            {
+              "from_pads": [
+                "U5.C1"
+              ],
+              "to_pads": [
+                "U5.C2"
+              ],
+              "endpoints_mm": [
+                [
+                  166.625,
+                  92.6
+                ],
+                [
+                  166.775,
+                  92.6
+                ]
+              ],
+              "width_mm": 0.15000000000000568,
+              "below_minimum": false
+            },
+            {
+              "from_pads": [
+                "U5.B1"
+              ],
+              "to_pads": [
+                "U5.B2"
+              ],
+              "endpoints_mm": [
+                [
+                  166.625,
+                  93.0
+                ],
+                [
+                  166.775,
+                  93.0
+                ]
+              ],
+              "width_mm": 0.15000000000000568,
+              "below_minimum": false
+            },
+            {
+              "from_pads": [
+                "U5.A1"
+              ],
+              "to_pads": [
+                "U5.A2"
+              ],
+              "endpoints_mm": [
+                [
+                  166.625,
+                  93.4
+                ],
+                [
+                  166.775,
+                  93.4
+                ]
+              ],
+              "width_mm": 0.15000000000000568,
+              "below_minimum": false
+            },
+            {
+              "from_pads": [
+                "U5.B2"
+              ],
+              "to_pads": [
+                "U5.C2"
+              ],
+              "endpoints_mm": [
+                [
+                  166.9,
+                  92.875
+                ],
+                [
+                  166.9,
+                  92.725
+                ]
+              ],
+              "width_mm": 0.15000000000000568,
+              "below_minimum": false
+            },
+            {
+              "from_pads": [
+                "U5.A2"
+              ],
+              "to_pads": [
+                "U5.B2"
+              ],
+              "endpoints_mm": [
+                [
+                  166.9,
+                  93.275
+                ],
+                [
+                  166.9,
+                  93.125
+                ]
+              ],
+              "width_mm": 0.15000000000000568,
+              "below_minimum": false
+            }
+          ],
+          "below_minimum": 0,
+          "paste_sha256": "b09583dd126772cee70b50da83e2e15ec78581dae8fe81571e262a37799a319b",
+          "sha256": "d3062eb35b8227721cc19105f09925c8bd002305272184a1811274420554dd8e"
+        }
+      }
+    }
+  },
+  "evidence": [],
+  "seconds": 0.0
+}

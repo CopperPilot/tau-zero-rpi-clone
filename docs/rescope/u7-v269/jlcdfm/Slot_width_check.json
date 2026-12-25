@@ -1,0 +1,115 @@
+{
+  "ok": true,
+  "status": "ok",
+  "command": "dfm-details",
+  "site": "jlcpcb",
+  "url": "https://jlcdfm.com/viewer?pcbUploadFileId=657423234296926209",
+  "title": "JLCDFM Viewer - Free Online PCB DFM Tool",
+  "data": {
+    "check": "Drill layer analysis > Slot width check",
+    "description": "There are manufacturing limits on slot widths, with smaller widths being more difficult to produce.",
+    "alert_thresholds": "0.61mm 0.81mm",
+    "layers": [
+      {
+        "layer": "Plated drill layers",
+        "file": "tau-zero-rpi-clone-PTH.drl",
+        "danger": 0,
+        "warning": 12,
+        "good": 0,
+        "selected": true,
+        "items": [
+          {
+            "no": 1,
+            "level": "Warning",
+            "value": "0.65mm",
+            "object1": "r25.5906",
+            "object2": "null"
+          },
+          {
+            "no": 2,
+            "level": "Warning",
+            "value": "0.65mm",
+            "object1": "r25.5906",
+            "object2": "null"
+          },
+          {
+            "no": 3,
+            "level": "Warning",
+            "value": "0.65mm",
+            "object1": "r25.5906",
+            "object2": "null"
+          },
+          {
+            "no": 4,
+            "level": "Warning",
+            "value": "0.65mm",
+            "object1": "r25.5906",
+            "object2": "null"
+          },
+          {
+            "no": 5,
+            "level": "Warning",
+            "value": "0.65mm",
+            "object1": "r25.5906",
+            "object2": "null"
+          },
+          {
+            "no": 6,
+            "level": "Warning",
+            "value": "0.65mm",
+            "object1": "r25.5906",
+            "object2": "null"
+          },
+          {
+            "no": 7,
+            "level": "Warning",
+            "value": "0.65mm",
+            "object1": "r25.5906",
+            "object2": "null"
+          },
+          {
+            "no": 8,
+            "level": "Warning",
+            "value": "0.65mm",
+            "object1": "r25.5906",
+            "object2": "null"
+          },
+          {
+            "no": 9,
+            "level": "Warning",
+            "value": "0.65mm",
+            "object1": "r25.5906",
+            "object2": "null"
+          },
+          {
+            "no": 10,
+            "level": "Warning",
+            "value": "0.65mm",
+            "object1": "r25.5906",
+            "object2": "null"
+          },
+          {
+            "no": 11,
+            "level": "Warning",
+            "value": "0.65mm",
+            "object1": "r25.5906",
+            "object2": "null"
+          },
+          {
+            "no": 12,
+            "level": "Warning",
+            "value": "0.65mm",
+            "object1": "r25.5906",
+            "object2": "null"
+          }
+        ]
+      }
+    ],
+    "kicad_pcb": "/media/NG/hs-routing-2026-12-04/r5/tau/hardware/tau-zero-rpi-clone.kicad_pcb"
+  },
+  "next_actions": [
+    "board_xy_mm is in Gerber coordinates (this project exports with a lower-left aux origin). Map to KiCad items and decide: fix, or accept with rationale.",
+    "Read the zoomed screenshots before changing the layout."
+  ],
+  "elapsed_sec": 2.61
+}

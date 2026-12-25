@@ -1,0 +1,54 @@
+{
+  "id": "stock",
+  "stage": "electrical",
+  "title": "Independent JLCPCB and LCSC point in time sourcing audit",
+  "status": "FAIL",
+  "findings": [
+    {
+      "severity": "error",
+      "message": "C170153 LCSC stock 0, need 45",
+      "where": "CP12,CP15,CS12,CS14,CS11,CD2",
+      "fix": ""
+    },
+    {
+      "severity": "error",
+      "message": "C59461 LCSC stock 0, need 20",
+      "where": "C41,C43,CW23,CW25",
+      "fix": ""
+    },
+    {
+      "severity": "error",
+      "message": "C17531353 LCSC stock 2, need 5",
+      "where": "ANT1",
+      "fix": ""
+    },
+    {
+      "severity": "info",
+      "message": "65 extended parts (each adds a JLCPCB feeder fee); prefer basic parts where equivalent",
+      "where": "",
+      "fix": ""
+    }
+  ],
+  "metrics": {
+    "stock_boards": 5,
+    "jlc_assembly_reserve": "catalog floor plus fixed loss allowance per fitted code",
+    "placed_symbols": 202,
+    "unique_parts": 69,
+    "extended_parts": 65
+  },
+  "evidence": [
+    "build/rea/parts.json"
+  ],
+  "seconds": 0.0,
+  "bom_sha256": "9be8d3077b3f9c1fc502f6f9a51e40a0e37a9cc051a1c614b9021e392fc196ec",
+  "basis": "Five boards at public USD quantity tiers. Plan uses max(minPurchaseNum, max(fitted, leastPatchNumber) + lossNumber) per part as a sensitivity assumption. Excludes setup, assembly, PCB, tax and delivery. No quote or reservation.",
+  "jlc_enough": 69,
+  "lcsc_enough": 66,
+  "plan_enough": 69,
+  "nominal": 995,
+  "planned": 1797,
+  "changed": 54,
+  "lines": 69,
+  "components_USD": 216.8385,
+  "plan_USD": 229.2886
+}

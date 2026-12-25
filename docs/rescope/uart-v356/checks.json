@@ -1,0 +1,53 @@
+{
+  "sha256": "a7bd82421e78de532b2a3b1dcb743e3438eeb6ecbe648909a57531da2dd4aec9",
+  "previous": "222e90df3bce21492ea107244127ba1d7a2be3ccefbc234f363bc2a3e5de5e70",
+  "kicad": "10.0.4",
+  "erc": 0,
+  "saved": {
+    "errors": 0,
+    "warnings": 0,
+    "types": {},
+    "opens": 37,
+    "parity": 0
+  },
+  "refill": {
+    "errors": 0,
+    "warnings": 0,
+    "types": {},
+    "opens": 37,
+    "parity": 0
+  },
+  "assigned_pads": 1064,
+  "pad_groups": 342,
+  "refill_stable": true,
+  "changes": {
+    "saved": {
+      "groups_before": 343,
+      "groups_after": 342,
+      "net_changes": [
+        {
+          "net": "BT_UART_RX",
+          "before": 2,
+          "after": 1,
+          "pad_state": "complete"
+        }
+      ],
+      "splits": []
+    },
+    "refill": {
+      "groups_before": 343,
+      "groups_after": 342,
+      "net_changes": [
+        {
+          "net": "BT_UART_RX",
+          "before": 2,
+          "after": 1,
+          "pad_state": "complete"
+        }
+      ],
+      "splits": []
+    }
+  },
+  "consistent": true,
+  "kicad_clean": false
+}

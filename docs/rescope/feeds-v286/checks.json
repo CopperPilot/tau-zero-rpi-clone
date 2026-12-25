@@ -1,0 +1,1354 @@
+{
+  "orig": {
+    "board_sha256": "2f55be454c59f29c51e87c18f3335308de0c7e4150ff6cd89112136061bd0752",
+    "erc": 0,
+    "ddr_count": 79,
+    "ddr_changed": [],
+    "saved": {
+      "opens": 160,
+      "parity": 0,
+      "errors": 0,
+      "warnings": {
+        "via_dangling": 80,
+        "track_dangling": 10,
+        "track_not_centered_on_via": 11,
+        "isolated_copper": 7
+      }
+    },
+    "refill": {
+      "opens": 160,
+      "parity": 0,
+      "errors": 0,
+      "warnings": {
+        "via_dangling": 80,
+        "track_dangling": 10,
+        "track_not_centered_on_via": 11,
+        "isolated_copper": 7
+      }
+    }
+  },
+  "new": {
+    "board_sha256": "3a10292e32676bef5b277897d538e9366759777f6c26ce269089d43e7f5d5e1f",
+    "erc": 0,
+    "ddr_count": 79,
+    "ddr_changed": [
+      "DDR_DQS0_P/DDR_DQS0_N is about 118 ohm differential on In2.Cu (width 0.09 mm, gap 0.212 mm); target 100.0-100.0 ohm +-10% (Allwinner H616 hardware design guide v1.0 s2.4: 50 ohm SE / 100 ohm diff, 2W/4W spacing, <= 2 vias, <= 4000 mil; DDR3 x16 point-to-point (K4B4G1646E), H616 DDR3 remap per two working boards (tools/rescope/ddr3_map.py))"
+    ],
+    "saved": {
+      "opens": 159,
+      "parity": 0,
+      "errors": 0,
+      "warnings": {
+        "via_dangling": 80,
+        "track_dangling": 10,
+        "isolated_copper": 7
+      },
+      "pad_comparison": {
+        "mode": "saved",
+        "connections": [
+          {
+            "pads": [
+              "U2.19",
+              "LP2.1"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "LP1.2",
+              "U1.F13"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U2.18",
+              "LP1.1"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U2.8",
+              "CP12.1"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U6.5",
+              "TYPEC1.A4B9"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U6.5",
+              "TYPEC1.B4A9"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U6.5",
+              "RE1.2"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U6.5",
+              "R47.1"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U6.5",
+              "C5.1"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U6.5",
+              "ED2.1"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U6.6",
+              "U2.2"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U6.6",
+              "U2.17"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U6.6",
+              "U2.20"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U6.6",
+              "CP1.1"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U6.6",
+              "CP6.1"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U6.6",
+              "CP9.1"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U6.6",
+              "U4.B1"
+            ],
+            "missing": [],
+            "connected": true
+          }
+        ],
+        "pads": 1062,
+        "groups_before": 465,
+        "net_changes": [
+          {
+            "net": "+5V",
+            "before": 9,
+            "after": 8,
+            "pad_state": "partial"
+          }
+        ],
+        "joins": [
+          {
+            "net": "+5V",
+            "fragments": [
+              [
+                {
+                  "pad": "U2.2",
+                  "uuid": "0a3d4b7c-d4c2-4c23-b6a7-c6d9cafe06ab"
+                },
+                {
+                  "pad": "CP1.1",
+                  "uuid": "19f287fe-199e-4aea-a36f-e2ceaa7c423c"
+                },
+                {
+                  "pad": "CP6.1",
+                  "uuid": "28d91545-c09d-4055-a95d-6fd011317491"
+                },
+                {
+                  "pad": "U2.20",
+                  "uuid": "797dc9c7-9733-412d-859a-e02db594c17c"
+                },
+                {
+                  "pad": "U2.17",
+                  "uuid": "831a5b08-1ba7-4ac2-b90c-0972756a9472"
+                },
+                {
+                  "pad": "CP9.1",
+                  "uuid": "ce401309-1165-4fc5-8353-af70cc26352b"
+                },
+                {
+                  "pad": "U6.6",
+                  "uuid": "fe030a29-64c8-45d4-815a-28c5b2dace9e"
+                }
+              ],
+              [
+                {
+                  "pad": "U4.B1",
+                  "uuid": "3e4bf9d7-c34b-4c3c-82f8-1b3c4f4547b3"
+                }
+              ]
+            ]
+          }
+        ],
+        "groups_after": 464,
+        "splits": []
+      }
+    },
+    "refill": {
+      "opens": 159,
+      "parity": 0,
+      "errors": 0,
+      "warnings": {
+        "via_dangling": 80,
+        "track_dangling": 10,
+        "isolated_copper": 7
+      },
+      "pad_comparison": {
+        "mode": "refill",
+        "connections": [
+          {
+            "pads": [
+              "U2.19",
+              "LP2.1"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "LP1.2",
+              "U1.F13"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U2.18",
+              "LP1.1"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U2.8",
+              "CP12.1"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U6.5",
+              "TYPEC1.A4B9"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U6.5",
+              "TYPEC1.B4A9"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U6.5",
+              "RE1.2"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U6.5",
+              "R47.1"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U6.5",
+              "C5.1"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U6.5",
+              "ED2.1"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U6.6",
+              "U2.2"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U6.6",
+              "U2.17"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U6.6",
+              "U2.20"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U6.6",
+              "CP1.1"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U6.6",
+              "CP6.1"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U6.6",
+              "CP9.1"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U6.6",
+              "U4.B1"
+            ],
+            "missing": [],
+            "connected": true
+          }
+        ],
+        "pads": 1062,
+        "groups_before": 465,
+        "net_changes": [
+          {
+            "net": "+5V",
+            "before": 9,
+            "after": 8,
+            "pad_state": "partial"
+          }
+        ],
+        "joins": [
+          {
+            "net": "+5V",
+            "fragments": [
+              [
+                {
+                  "pad": "U2.2",
+                  "uuid": "0a3d4b7c-d4c2-4c23-b6a7-c6d9cafe06ab"
+                },
+                {
+                  "pad": "CP1.1",
+                  "uuid": "19f287fe-199e-4aea-a36f-e2ceaa7c423c"
+                },
+                {
+                  "pad": "CP6.1",
+                  "uuid": "28d91545-c09d-4055-a95d-6fd011317491"
+                },
+                {
+                  "pad": "U2.20",
+                  "uuid": "797dc9c7-9733-412d-859a-e02db594c17c"
+                },
+                {
+                  "pad": "U2.17",
+                  "uuid": "831a5b08-1ba7-4ac2-b90c-0972756a9472"
+                },
+                {
+                  "pad": "CP9.1",
+                  "uuid": "ce401309-1165-4fc5-8353-af70cc26352b"
+                },
+                {
+                  "pad": "U6.6",
+                  "uuid": "fe030a29-64c8-45d4-815a-28c5b2dace9e"
+                }
+              ],
+              [
+                {
+                  "pad": "U4.B1",
+                  "uuid": "3e4bf9d7-c34b-4c3c-82f8-1b3c4f4547b3"
+                }
+              ]
+            ]
+          }
+        ],
+        "groups_after": 464,
+        "splits": []
+      }
+    }
+  },
+  "next": {
+    "board_sha256": "6092ec1158eb29dd4d1b77d0d2f3ebd1b5a5c0f73f09d16b4dddb103c7df68a2",
+    "erc": 0,
+    "ddr_count": 79,
+    "ddr_changed": [
+      "DDR_DQS0_P/DDR_DQS0_N is about 118 ohm differential on In2.Cu (width 0.09 mm, gap 0.212 mm); target 100.0-100.0 ohm +-10% (Allwinner H616 hardware design guide v1.0 s2.4: 50 ohm SE / 100 ohm diff, 2W/4W spacing, <= 2 vias, <= 4000 mil; DDR3 x16 point-to-point (K4B4G1646E), H616 DDR3 remap per two working boards (tools/rescope/ddr3_map.py))"
+    ],
+    "saved": {
+      "opens": 158,
+      "parity": 0,
+      "errors": 0,
+      "warnings": {
+        "via_dangling": 80,
+        "track_dangling": 10,
+        "isolated_copper": 7
+      },
+      "pad_comparison": {
+        "mode": "saved",
+        "connections": [
+          {
+            "pads": [
+              "U5.B1",
+              "CC7.1"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U2.19",
+              "LP2.1"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "LP1.2",
+              "U1.F13"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U2.18",
+              "LP1.1"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U2.8",
+              "CP12.1"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U6.5",
+              "TYPEC1.A4B9"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U6.5",
+              "TYPEC1.B4A9"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U6.5",
+              "RE1.2"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U6.5",
+              "R47.1"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U6.5",
+              "C5.1"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U6.5",
+              "ED2.1"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U6.6",
+              "U2.2"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U6.6",
+              "U2.17"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U6.6",
+              "U2.20"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U6.6",
+              "CP1.1"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U6.6",
+              "CP6.1"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U6.6",
+              "CP9.1"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U6.6",
+              "U4.B1"
+            ],
+            "missing": [],
+            "connected": true
+          }
+        ],
+        "pads": 1062,
+        "groups_before": 464,
+        "net_changes": [
+          {
+            "net": "+5V",
+            "before": 8,
+            "after": 7,
+            "pad_state": "partial"
+          }
+        ],
+        "joins": [
+          {
+            "net": "+5V",
+            "fragments": [
+              [
+                {
+                  "pad": "C40.1",
+                  "uuid": "1750232a-526b-47e2-8acd-24c3d2b07a1b"
+                },
+                {
+                  "pad": "CC7.1",
+                  "uuid": "89ebc473-cb80-4669-ae79-6e7dac1c28f1"
+                },
+                {
+                  "pad": "U3.4",
+                  "uuid": "b1e19599-1212-4b7a-b5ac-b470ffcafad8"
+                }
+              ],
+              [
+                {
+                  "pad": "U5.B1",
+                  "uuid": "b32987c3-f6c8-474a-9331-283e396e506b"
+                }
+              ]
+            ]
+          }
+        ],
+        "groups_after": 463,
+        "splits": []
+      }
+    },
+    "refill": {
+      "opens": 158,
+      "parity": 0,
+      "errors": 0,
+      "warnings": {
+        "via_dangling": 80,
+        "track_dangling": 10,
+        "isolated_copper": 7
+      },
+      "pad_comparison": {
+        "mode": "refill",
+        "connections": [
+          {
+            "pads": [
+              "U5.B1",
+              "CC7.1"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U2.19",
+              "LP2.1"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "LP1.2",
+              "U1.F13"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U2.18",
+              "LP1.1"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U2.8",
+              "CP12.1"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U6.5",
+              "TYPEC1.A4B9"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U6.5",
+              "TYPEC1.B4A9"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U6.5",
+              "RE1.2"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U6.5",
+              "R47.1"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U6.5",
+              "C5.1"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U6.5",
+              "ED2.1"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U6.6",
+              "U2.2"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U6.6",
+              "U2.17"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U6.6",
+              "U2.20"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U6.6",
+              "CP1.1"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U6.6",
+              "CP6.1"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U6.6",
+              "CP9.1"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U6.6",
+              "U4.B1"
+            ],
+            "missing": [],
+            "connected": true
+          }
+        ],
+        "pads": 1062,
+        "groups_before": 464,
+        "net_changes": [
+          {
+            "net": "+5V",
+            "before": 8,
+            "after": 7,
+            "pad_state": "partial"
+          }
+        ],
+        "joins": [
+          {
+            "net": "+5V",
+            "fragments": [
+              [
+                {
+                  "pad": "C40.1",
+                  "uuid": "1750232a-526b-47e2-8acd-24c3d2b07a1b"
+                },
+                {
+                  "pad": "CC7.1",
+                  "uuid": "89ebc473-cb80-4669-ae79-6e7dac1c28f1"
+                },
+                {
+                  "pad": "U3.4",
+                  "uuid": "b1e19599-1212-4b7a-b5ac-b470ffcafad8"
+                }
+              ],
+              [
+                {
+                  "pad": "U5.B1",
+                  "uuid": "b32987c3-f6c8-474a-9331-283e396e506b"
+                }
+              ]
+            ]
+          }
+        ],
+        "groups_after": 463,
+        "splits": []
+      }
+    }
+  },
+  "trunk": {
+    "board_sha256": "82376297d805caab4a6eb6ce37c879b7c30b8c74eaa3668b262e05a47cc6b179",
+    "erc": 0,
+    "ddr_count": 79,
+    "ddr_changed": [
+      "DDR_DQS0_P/DDR_DQS0_N is about 118 ohm differential on In2.Cu (width 0.09 mm, gap 0.212 mm); target 100.0-100.0 ohm +-10% (Allwinner H616 hardware design guide v1.0 s2.4: 50 ohm SE / 100 ohm diff, 2W/4W spacing, <= 2 vias, <= 4000 mil; DDR3 x16 point-to-point (K4B4G1646E), H616 DDR3 remap per two working boards (tools/rescope/ddr3_map.py))"
+    ],
+    "saved": {
+      "opens": 157,
+      "parity": 0,
+      "errors": 0,
+      "warnings": {
+        "via_dangling": 80,
+        "track_dangling": 10,
+        "isolated_copper": 7
+      },
+      "pad_comparison": {
+        "mode": "saved",
+        "connections": [
+          {
+            "pads": [
+              "U5.B1",
+              "CC7.1"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U6.6",
+              "U5.B1"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "L2.2",
+              "U7.12"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U2.19",
+              "LP2.1"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "LP1.2",
+              "U1.F13"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U2.18",
+              "LP1.1"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U2.8",
+              "CP12.1"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U6.5",
+              "TYPEC1.A4B9"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U6.5",
+              "TYPEC1.B4A9"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U6.5",
+              "RE1.2"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U6.5",
+              "R47.1"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U6.5",
+              "C5.1"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U6.5",
+              "ED2.1"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U6.6",
+              "U2.2"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U6.6",
+              "U2.17"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U6.6",
+              "U2.20"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U6.6",
+              "CP1.1"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U6.6",
+              "CP6.1"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U6.6",
+              "CP9.1"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U6.6",
+              "U4.B1"
+            ],
+            "missing": [],
+            "connected": true
+          }
+        ],
+        "pads": 1062,
+        "groups_before": 463,
+        "net_changes": [
+          {
+            "net": "+5V",
+            "before": 7,
+            "after": 6,
+            "pad_state": "partial"
+          }
+        ],
+        "joins": [
+          {
+            "net": "+5V",
+            "fragments": [
+              [
+                {
+                  "pad": "U2.2",
+                  "uuid": "0a3d4b7c-d4c2-4c23-b6a7-c6d9cafe06ab"
+                },
+                {
+                  "pad": "CP1.1",
+                  "uuid": "19f287fe-199e-4aea-a36f-e2ceaa7c423c"
+                },
+                {
+                  "pad": "CP6.1",
+                  "uuid": "28d91545-c09d-4055-a95d-6fd011317491"
+                },
+                {
+                  "pad": "U4.B1",
+                  "uuid": "3e4bf9d7-c34b-4c3c-82f8-1b3c4f4547b3"
+                },
+                {
+                  "pad": "U2.20",
+                  "uuid": "797dc9c7-9733-412d-859a-e02db594c17c"
+                },
+                {
+                  "pad": "U2.17",
+                  "uuid": "831a5b08-1ba7-4ac2-b90c-0972756a9472"
+                },
+                {
+                  "pad": "CP9.1",
+                  "uuid": "ce401309-1165-4fc5-8353-af70cc26352b"
+                },
+                {
+                  "pad": "U6.6",
+                  "uuid": "fe030a29-64c8-45d4-815a-28c5b2dace9e"
+                }
+              ],
+              [
+                {
+                  "pad": "C40.1",
+                  "uuid": "1750232a-526b-47e2-8acd-24c3d2b07a1b"
+                },
+                {
+                  "pad": "CC7.1",
+                  "uuid": "89ebc473-cb80-4669-ae79-6e7dac1c28f1"
+                },
+                {
+                  "pad": "U3.4",
+                  "uuid": "b1e19599-1212-4b7a-b5ac-b470ffcafad8"
+                },
+                {
+                  "pad": "U5.B1",
+                  "uuid": "b32987c3-f6c8-474a-9331-283e396e506b"
+                }
+              ]
+            ]
+          }
+        ],
+        "groups_after": 462,
+        "splits": []
+      }
+    },
+    "refill": {
+      "opens": 157,
+      "parity": 0,
+      "errors": 0,
+      "warnings": {
+        "via_dangling": 80,
+        "track_dangling": 10,
+        "isolated_copper": 7
+      },
+      "pad_comparison": {
+        "mode": "refill",
+        "connections": [
+          {
+            "pads": [
+              "U5.B1",
+              "CC7.1"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U6.6",
+              "U5.B1"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "L2.2",
+              "U7.12"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U2.19",
+              "LP2.1"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "LP1.2",
+              "U1.F13"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U2.18",
+              "LP1.1"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U2.8",
+              "CP12.1"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U6.5",
+              "TYPEC1.A4B9"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U6.5",
+              "TYPEC1.B4A9"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U6.5",
+              "RE1.2"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U6.5",
+              "R47.1"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U6.5",
+              "C5.1"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U6.5",
+              "ED2.1"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U6.6",
+              "U2.2"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U6.6",
+              "U2.17"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U6.6",
+              "U2.20"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U6.6",
+              "CP1.1"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U6.6",
+              "CP6.1"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U6.6",
+              "CP9.1"
+            ],
+            "missing": [],
+            "connected": true
+          },
+          {
+            "pads": [
+              "U6.6",
+              "U4.B1"
+            ],
+            "missing": [],
+            "connected": true
+          }
+        ],
+        "pads": 1062,
+        "groups_before": 463,
+        "net_changes": [
+          {
+            "net": "+5V",
+            "before": 7,
+            "after": 6,
+            "pad_state": "partial"
+          }
+        ],
+        "joins": [
+          {
+            "net": "+5V",
+            "fragments": [
+              [
+                {
+                  "pad": "U2.2",
+                  "uuid": "0a3d4b7c-d4c2-4c23-b6a7-c6d9cafe06ab"
+                },
+                {
+                  "pad": "CP1.1",
+                  "uuid": "19f287fe-199e-4aea-a36f-e2ceaa7c423c"
+                },
+                {
+                  "pad": "CP6.1",
+                  "uuid": "28d91545-c09d-4055-a95d-6fd011317491"
+                },
+                {
+                  "pad": "U4.B1",
+                  "uuid": "3e4bf9d7-c34b-4c3c-82f8-1b3c4f4547b3"
+                },
+                {
+                  "pad": "U2.20",
+                  "uuid": "797dc9c7-9733-412d-859a-e02db594c17c"
+                },
+                {
+                  "pad": "U2.17",
+                  "uuid": "831a5b08-1ba7-4ac2-b90c-0972756a9472"
+                },
+                {
+                  "pad": "CP9.1",
+                  "uuid": "ce401309-1165-4fc5-8353-af70cc26352b"
+                },
+                {
+                  "pad": "U6.6",
+                  "uuid": "fe030a29-64c8-45d4-815a-28c5b2dace9e"
+                }
+              ],
+              [
+                {
+                  "pad": "C40.1",
+                  "uuid": "1750232a-526b-47e2-8acd-24c3d2b07a1b"
+                },
+                {
+                  "pad": "CC7.1",
+                  "uuid": "89ebc473-cb80-4669-ae79-6e7dac1c28f1"
+                },
+                {
+                  "pad": "U3.4",
+                  "uuid": "b1e19599-1212-4b7a-b5ac-b470ffcafad8"
+                },
+                {
+                  "pad": "U5.B1",
+                  "uuid": "b32987c3-f6c8-474a-9331-283e396e506b"
+                }
+              ]
+            ]
+          }
+        ],
+        "groups_after": 462,
+        "splits": []
+      }
+    }
+  }
+}

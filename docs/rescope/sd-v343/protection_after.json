@@ -1,0 +1,235 @@
+{
+ "id": "sd",
+ "stage": "electrical",
+ "title": "microSD data shunt paths",
+ "status": "PASS",
+ "findings": [],
+ "metrics": {
+  "board_sha256": "3940cfa92bb9f349a3a000b3d7f49b4002505298f1350599a74f5a6bfa59675d",
+  "profile": {
+   "basis": "Engineering regression budgets including traversed barrel length. Require a nearby return to both ground layers. No immunity or timing qualification.",
+   "ground_net": "GND",
+   "planes": [
+    "In1.Cu",
+    "In3.Cu"
+   ],
+   "max_contact_mm": 8.0,
+   "max_return_mm": 0.25,
+   "max_contact_transitions": 1,
+   "branches": {
+    "SDC0_D0": {
+     "contact": "TF1.7",
+     "clamp": "ED9.1",
+     "load": "U1.J3",
+     "ground": "ED9.3"
+    },
+    "SDC0_D1": {
+     "contact": "TF1.8",
+     "clamp": "ED9.2",
+     "load": "U1.J2",
+     "ground": "ED9.3"
+    },
+    "SDC0_D2": {
+     "contact": "TF1.1",
+     "clamp": "ED9.4",
+     "load": "U1.L3",
+     "ground": "ED9.3"
+    },
+    "SDC0_D3": {
+     "contact": "TF1.2",
+     "clamp": "ED9.5",
+     "load": "U1.L2",
+     "ground": "ED9.3"
+    }
+   }
+  },
+  "clamps": {
+   "SDC0_D0": {
+    "contact_mm": 4.579784394336844,
+    "load_mm": 46.37042886054387,
+    "return_mm": 0.0,
+    "return_xy": [
+     167.6,
+     107.85
+    ],
+    "signal_vias": 4,
+    "contact_transitions": [
+     {
+      "xy_mm": [
+       165.547,
+       110.049
+      ],
+      "start": "F.Cu",
+      "end": "B.Cu"
+     }
+    ],
+    "load_transitions": [
+     {
+      "xy_mm": [
+       165.547,
+       110.049
+      ],
+      "start": "F.Cu",
+      "end": "B.Cu"
+     },
+     {
+      "xy_mm": [
+       160.02943,
+       102.77091
+      ],
+      "start": "B.Cu",
+      "end": "In2.Cu"
+     },
+     {
+      "xy_mm": [
+       144.85443,
+       104.52091
+      ],
+      "start": "In2.Cu",
+      "end": "B.Cu"
+     },
+     {
+      "xy_mm": [
+       143.0544,
+       109.1959
+      ],
+      "start": "B.Cu",
+      "end": "F.Cu"
+     }
+    ]
+   },
+   "SDC0_D1": {
+    "contact_mm": 6.072539969244301,
+    "load_mm": 26.465203776012917,
+    "return_mm": 0.0,
+    "return_xy": [
+     167.6,
+     107.85
+    ],
+    "signal_vias": 3,
+    "contact_transitions": [
+     {
+      "xy_mm": [
+       166.61,
+       108.35
+      ],
+      "start": "F.Cu",
+      "end": "B.Cu"
+     }
+    ],
+    "load_transitions": [
+     {
+      "xy_mm": [
+       163.72,
+       111.04
+      ],
+      "start": "F.Cu",
+      "end": "In2.Cu"
+     },
+     {
+      "xy_mm": [
+       143.05443,
+       109.851
+      ],
+      "start": "In2.Cu",
+      "end": "F.Cu"
+     }
+    ]
+   },
+   "SDC0_D2": {
+    "contact_mm": 7.977880515339447,
+    "load_mm": 45.76946195101136,
+    "return_mm": 0.0,
+    "return_xy": [
+     167.6,
+     107.85
+    ],
+    "signal_vias": 5,
+    "contact_transitions": [
+     {
+      "xy_mm": [
+       166.61,
+       107.35
+      ],
+      "start": "F.Cu",
+      "end": "B.Cu"
+     }
+    ],
+    "load_transitions": [
+     {
+      "xy_mm": [
+       163.20443,
+       102.02091
+      ],
+      "start": "F.Cu",
+      "end": "In2.Cu"
+     },
+     {
+      "xy_mm": [
+       144.90443,
+       98.04591
+      ],
+      "start": "In2.Cu",
+      "end": "B.Cu"
+     },
+     {
+      "xy_mm": [
+       144.22943,
+       100.79591
+      ],
+      "start": "B.Cu",
+      "end": "In2.Cu"
+     },
+     {
+      "xy_mm": [
+       144.3544,
+       109.8459
+      ],
+      "start": "In2.Cu",
+      "end": "F.Cu"
+     }
+    ]
+   },
+   "SDC0_D3": {
+    "contact_mm": 5.849108511739204,
+    "load_mm": 25.884153306113163,
+    "return_mm": 0.0,
+    "return_xy": [
+     167.6,
+     107.85
+    ],
+    "signal_vias": 3,
+    "contact_transitions": [
+     {
+      "xy_mm": [
+       166.61,
+       106.85
+      ],
+      "start": "F.Cu",
+      "end": "B.Cu"
+     }
+    ],
+    "load_transitions": [
+     {
+      "xy_mm": [
+       163.464,
+       104.4
+      ],
+      "start": "F.Cu",
+      "end": "In2.Cu"
+     },
+     {
+      "xy_mm": [
+       143.865,
+       110.535
+      ],
+      "start": "In2.Cu",
+      "end": "F.Cu"
+     }
+    ]
+   }
+  }
+ },
+ "evidence": [],
+ "seconds": 0.0
+}

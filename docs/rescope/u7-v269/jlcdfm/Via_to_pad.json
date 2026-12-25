@@ -1,0 +1,134 @@
+{
+  "ok": true,
+  "status": "ok",
+  "command": "dfm-details",
+  "site": "jlcpcb",
+  "url": "https://jlcdfm.com/viewer?pcbUploadFileId=657423234296926209",
+  "title": "JLCDFM Viewer - Free Online PCB DFM Tool",
+  "data": {
+    "check": "Routing layer analysis > Via to pad",
+    "description": "Vias are only intended to stitch different routing layers, so they should be kept away from pads by design. If too close, it can cause issues like solder wicking. Vias too close to pads are reported here.",
+    "alert_thresholds": "0.1mm 0.15mm",
+    "layers": [
+      {
+        "layer": "Top copper",
+        "file": "tau-zero-rpi-clone-F_Cu.gtl",
+        "danger": 0,
+        "warning": 4,
+        "good": 2,
+        "selected": true,
+        "items": [],
+        "skipped": "no items at requested levels"
+      },
+      {
+        "layer": "Bottom copper",
+        "file": "tau-zero-rpi-clone-B_Cu.gbl",
+        "danger": 5,
+        "warning": 1,
+        "good": 6,
+        "selected": false,
+        "items": [
+          {
+            "no": 1,
+            "level": "Danger",
+            "value": "0mm",
+            "object1": "r9.84252",
+            "object2": "i274x.RoundRect.d23",
+            "board_xy_mm": {
+              "x_mm": 118.94,
+              "y_mm": -100.34
+            },
+            "screenshot": "shots/20261220-104038-dfm-via-to-pad-bottom-copper-1.png",
+            "kicad": {
+              "kicad_xy_mm": [
+                234.94,
+                190.34
+              ]
+            }
+          },
+          {
+            "no": 2,
+            "level": "Danger",
+            "value": "0mm",
+            "object1": "r9.84252",
+            "object2": "r7.87402",
+            "board_xy_mm": {
+              "x_mm": 139.66,
+              "y_mm": -91.26
+            },
+            "screenshot": "shots/20261220-104041-dfm-via-to-pad-bottom-copper-2.png",
+            "kicad": {
+              "kicad_xy_mm": [
+                255.66,
+                181.26
+              ]
+            }
+          },
+          {
+            "no": 3,
+            "level": "Danger",
+            "value": "0mm",
+            "object1": "r9.84252",
+            "object2": "r7.87402",
+            "board_xy_mm": {
+              "x_mm": 166.52,
+              "y_mm": -92.5
+            },
+            "screenshot": "shots/20261220-104043-dfm-via-to-pad-bottom-copper-3.png",
+            "kicad": {
+              "kicad_xy_mm": [
+                282.52,
+                182.5
+              ]
+            }
+          },
+          {
+            "no": 4,
+            "level": "Danger",
+            "value": "0mm",
+            "object1": "r9.84252",
+            "object2": "r7.87402",
+            "board_xy_mm": {
+              "x_mm": 166.43,
+              "y_mm": -93.32
+            },
+            "screenshot": "shots/20261220-104046-dfm-via-to-pad-bottom-copper-4.png",
+            "kicad": {
+              "kicad_xy_mm": [
+                282.43,
+                183.32
+              ]
+            }
+          },
+          {
+            "no": 5,
+            "level": "Danger",
+            "value": "0.04mm",
+            "object1": "r9.84252",
+            "object2": "i274x.RoundRect.d41",
+            "board_xy_mm": {
+              "x_mm": 134.6,
+              "y_mm": -100.67
+            },
+            "screenshot": "shots/20261220-104049-dfm-via-to-pad-bottom-copper-5.png",
+            "kicad": {
+              "kicad_xy_mm": [
+                250.6,
+                190.67
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "kicad_pcb": "/media/NG/hs-routing-2026-12-04/r5/tau/hardware/tau-zero-rpi-clone.kicad_pcb"
+  },
+  "warnings": [
+    "Chrome window was 600px wide (mobile layout); widened it to 1280px."
+  ],
+  "next_actions": [
+    "board_xy_mm is in Gerber coordinates (this project exports with a lower-left aux origin). Map to KiCad items and decide: fix, or accept with rationale.",
+    "Read the zoomed screenshots before changing the layout."
+  ],
+  "elapsed_sec": 17.74
+}

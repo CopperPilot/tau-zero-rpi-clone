@@ -1,0 +1,90 @@
+{
+  "added": {
+    "GPIO_PI0": {
+      "mm": 17.010488,
+      "tracks": 18,
+      "vias": 2,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "B.Cu",
+        "F.Cu",
+        "In2.Cu"
+      ]
+    },
+    "GPIO_PI15": {
+      "mm": 12.775605,
+      "tracks": 11,
+      "vias": 0,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "B.Cu"
+      ]
+    },
+    "GPIO_PI16": {
+      "mm": 22.861357,
+      "tracks": 15,
+      "vias": 1,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "B.Cu",
+        "F.Cu"
+      ]
+    },
+    "I2C2_SDA_PI10": {
+      "mm": 3.615881,
+      "tracks": 4,
+      "vias": 1,
+      "widths": [
+        0.13
+      ],
+      "layers": [
+        "F.Cu",
+        "In2.Cu"
+      ]
+    }
+  },
+  "removed": {
+    "GPIO_PI15": {
+      "mm": 15.894682,
+      "tracks": 15,
+      "vias": 0,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "B.Cu"
+      ]
+    },
+    "I2C2_SDA_PI10": {
+      "mm": 3.598815,
+      "tracks": 4,
+      "vias": 1,
+      "widths": [
+        0.13
+      ],
+      "layers": [
+        "F.Cu",
+        "In2.Cu"
+      ]
+    }
+  },
+  "placements": {},
+  "hashes": {
+    "before": {
+      "tau-zero-rpi-clone-bom.csv": "9be8d3077b3f9c1fc502f6f9a51e40a0e37a9cc051a1c614b9021e392fc196ec",
+      "tau-zero-rpi-clone-cpl.csv": "8b6f9132c66548f7da1a5ce6f0ea187e954d667367052589fd799cb897ec19c3",
+      "tau-zero-rpi-clone-gerbers.zip": "b34d07f7350030f26d44c706a76812000636a981b1c91a85a3d309be17f0ceea"
+    },
+    "after": {
+      "tau-zero-rpi-clone-bom.csv": "9be8d3077b3f9c1fc502f6f9a51e40a0e37a9cc051a1c614b9021e392fc196ec",
+      "tau-zero-rpi-clone-cpl.csv": "8b6f9132c66548f7da1a5ce6f0ea187e954d667367052589fd799cb897ec19c3",
+      "tau-zero-rpi-clone-gerbers.zip": "fb79d23afd2e370a4b12cc188cabe62604396938608de21fe4e9a5c48024b7ba"
+    }
+  }
+}

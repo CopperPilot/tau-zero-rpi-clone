@@ -1,0 +1,139 @@
+{
+  "added": {
+    "+3V3": {
+      "mm": 0.990012,
+      "tracks": 2,
+      "vias": 0,
+      "widths": [
+        0.13
+      ],
+      "layers": [
+        "B.Cu"
+      ]
+    },
+    "BT_PCM_CLK": {
+      "mm": 2.202451,
+      "tracks": 4,
+      "vias": 0,
+      "widths": [
+        0.11
+      ],
+      "layers": [
+        "In2.Cu"
+      ]
+    },
+    "BT_UART_CTS_N": {
+      "mm": 0.891832,
+      "tracks": 2,
+      "vias": 0,
+      "widths": [
+        0.11
+      ],
+      "layers": [
+        "B.Cu"
+      ]
+    },
+    "GPIO_PI1": {
+      "mm": 30.755094,
+      "tracks": 21,
+      "vias": 3,
+      "widths": [
+        0.102
+      ],
+      "layers": [
+        "F.Cu",
+        "In2.Cu",
+        "In4.Cu"
+      ]
+    },
+    "I2C2_SCL_PI9": {
+      "mm": 1.99422,
+      "tracks": 4,
+      "vias": 1,
+      "widths": [
+        0.13
+      ],
+      "layers": [
+        "F.Cu",
+        "In2.Cu"
+      ]
+    }
+  },
+  "removed": {
+    "+3V3": {
+      "mm": 0.75909,
+      "tracks": 1,
+      "vias": 0,
+      "widths": [
+        0.13
+      ],
+      "layers": [
+        "B.Cu"
+      ]
+    },
+    "BT_PCM_CLK": {
+      "mm": 2.252985,
+      "tracks": 3,
+      "vias": 0,
+      "widths": [
+        0.11
+      ],
+      "layers": [
+        "In2.Cu"
+      ]
+    },
+    "BT_UART_CTS_N": {
+      "mm": 0.708367,
+      "tracks": 2,
+      "vias": 0,
+      "widths": [
+        0.11
+      ],
+      "layers": [
+        "B.Cu"
+      ]
+    },
+    "I2C2_SCL_PI9": {
+      "mm": 2.01493,
+      "tracks": 5,
+      "vias": 1,
+      "widths": [
+        0.13
+      ],
+      "layers": [
+        "F.Cu",
+        "In2.Cu"
+      ]
+    }
+  },
+  "placements": {
+    "R6": [
+      {
+        "Designator": "R6",
+        "Mid X": "139.1544mm",
+        "Mid Y": "-108.0800mm",
+        "Layer": "Bottom",
+        "Rotation": "270.0"
+      },
+      {
+        "Designator": "R6",
+        "Mid X": "139.2300mm",
+        "Mid Y": "-107.8200mm",
+        "Layer": "Bottom",
+        "Rotation": "180.0"
+      }
+    ]
+  },
+  "hashes": {
+    "before": {
+      "tau-zero-rpi-clone-bom.csv": "9be8d3077b3f9c1fc502f6f9a51e40a0e37a9cc051a1c614b9021e392fc196ec",
+      "tau-zero-rpi-clone-cpl.csv": "8eebb6e59beb8eef693d15f15280c3cab0dadc850da40c9b345e2770f7d08e94",
+      "tau-zero-rpi-clone-gerbers.zip": "823818d2cc19e7229de10fbded16e718123e5564bc319513dcd6dc6292292acb"
+    },
+    "after": {
+      "tau-zero-rpi-clone-bom.csv": "9be8d3077b3f9c1fc502f6f9a51e40a0e37a9cc051a1c614b9021e392fc196ec",
+      "tau-zero-rpi-clone-cpl.csv": "34223162a93e2f5d05fbc4133a2029b8856832fb3e7cac300cbb79542896a397",
+      "tau-zero-rpi-clone-gerbers.zip": "0cc5353c60cde7cb7247950233901ea18f970ba08407c94b5cf45b3e47de9843"
+    }
+  }
+}

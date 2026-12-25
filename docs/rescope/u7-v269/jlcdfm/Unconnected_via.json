@@ -1,0 +1,10 @@
+{
+  "ok": false,
+  "status": "error",
+  "command": "dfm-details",
+  "site": "jlcpcb",
+  "data": {
+    "error": "Cannot open details for 'Unconnected via' (disabled). Use names from `dfm-summary`; checks with 0/0/0 have no details."
+  },
+  "elapsed_sec": 0.27
+}

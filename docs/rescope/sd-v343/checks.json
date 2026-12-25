@@ -1,0 +1,65 @@
+{
+  "sha256": "3940cfa92bb9f349a3a000b3d7f49b4002505298f1350599a74f5a6bfa59675d",
+  "previous": "83929421bc16f7426cc142c4f209472f7e7165b5f09a0739f6a99e2223fe586b",
+  "kicad": "10.0.4",
+  "erc": 0,
+  "saved": {
+    "errors": 0,
+    "warnings": 0,
+    "types": {},
+    "opens": 52,
+    "parity": 0
+  },
+  "refill": {
+    "errors": 0,
+    "warnings": 0,
+    "types": {},
+    "opens": 52,
+    "parity": 0
+  },
+  "assigned_pads": 1064,
+  "pad_groups": 357,
+  "refill_stable": true,
+  "changes": {
+    "saved": {
+      "groups_before": 359,
+      "groups_after": 357,
+      "net_changes": [
+        {
+          "net": "SDC0_D1",
+          "before": 2,
+          "after": 1,
+          "pad_state": "complete"
+        },
+        {
+          "net": "SDC0_D2",
+          "before": 2,
+          "after": 1,
+          "pad_state": "complete"
+        }
+      ],
+      "splits": []
+    },
+    "refill": {
+      "groups_before": 359,
+      "groups_after": 357,
+      "net_changes": [
+        {
+          "net": "SDC0_D1",
+          "before": 2,
+          "after": 1,
+          "pad_state": "complete"
+        },
+        {
+          "net": "SDC0_D2",
+          "before": 2,
+          "after": 1,
+          "pad_state": "complete"
+        }
+      ],
+      "splits": []
+    }
+  },
+  "consistent": true,
+  "kicad_clean": false
+}

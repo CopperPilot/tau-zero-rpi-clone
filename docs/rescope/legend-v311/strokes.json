@@ -1,0 +1,62 @@
+[
+  {
+    "layer": "Top silkscreen",
+    "reported_mm": "0.12mm",
+    "location": {
+      "x_mm": 171.05,
+      "y_mm": -93.0
+    },
+    "graphic": "f8f57969-4e52-4576-96f9-3334c8e76a02",
+    "part": "C41"
+  },
+  {
+    "layer": "Top silkscreen",
+    "reported_mm": "0.15mm",
+    "location": {
+      "x_mm": 172.14,
+      "y_mm": -98.73
+    },
+    "graphic": "f43f21df-35a1-497b-9dc0-5bedfc457c59",
+    "part": "CP26"
+  },
+  {
+    "layer": "Bottom silkscreen",
+    "reported_mm": "0.12mm",
+    "location": {
+      "x_mm": 127.06,
+      "y_mm": -101.15
+    },
+    "graphic": "2f8c8a41-7697-4d07-b0c1-3f6a695cc011",
+    "part": "CW23"
+  },
+  {
+    "layer": "Bottom silkscreen",
+    "reported_mm": "0.12mm",
+    "location": {
+      "x_mm": 128.17,
+      "y_mm": -93.88
+    },
+    "graphic": "853cee84-f54d-4e07-8038-276fc4277556",
+    "part": "C5"
+  },
+  {
+    "layer": "Bottom silkscreen",
+    "reported_mm": "0.12mm",
+    "location": {
+      "x_mm": 128.17,
+      "y_mm": -94.9
+    },
+    "graphic": "32c8d184-3621-4aba-befe-60deb5b9c75d",
+    "part": "C5"
+  },
+  {
+    "layer": "Bottom silkscreen",
+    "reported_mm": "0.12mm",
+    "location": {
+      "x_mm": 134.24,
+      "y_mm": -98.84
+    },
+    "graphic": "504a7c31-c700-4626-96e9-3858e8caf473",
+    "part": "CP1"
+  }
+]

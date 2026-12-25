@@ -1,0 +1,92 @@
+[
+ {
+  "file": "tau-zero-rpi-clone-B_Cu.gbl",
+  "before": "e10b597438ad0f8b5e2830d9580c4e71ad69df4a07308573a2d1ba219bd1cc51",
+  "after": "f2b5762fa62c6d9adb11729e71bafff14ea0bdf375e6f64ba4e186d74cce933f",
+  "changed": true
+ },
+ {
+  "file": "tau-zero-rpi-clone-B_Mask.gbs",
+  "before": "0bfe6cf929766aa87dc690cf14cba4687b3b096801029578bdabc961bce4c25e",
+  "after": "0bfe6cf929766aa87dc690cf14cba4687b3b096801029578bdabc961bce4c25e",
+  "changed": false
+ },
+ {
+  "file": "tau-zero-rpi-clone-B_Paste.gbp",
+  "before": "ab72a16484d16fc3c0bb01c70f432d5f1cbea04014f2b0823cfbaf22b7fd4105",
+  "after": "ab72a16484d16fc3c0bb01c70f432d5f1cbea04014f2b0823cfbaf22b7fd4105",
+  "changed": false
+ },
+ {
+  "file": "tau-zero-rpi-clone-B_Silkscreen.gbo",
+  "before": "1ed471fc0acbe8d2f8bce7d08f7ad43c3aa62ddecc05c6cbb5156a90fdbd2c89",
+  "after": "a00e9053a630559f4de1f13c7207bdebc5037660b014b9e861f2fb0384afa041",
+  "changed": true
+ },
+ {
+  "file": "tau-zero-rpi-clone-Edge_Cuts.gm1",
+  "before": "7461e3eaa8a54b3475b936b267aeb3b5f1f3d2ffbd4c4b1f78067d46084186b4",
+  "after": "7461e3eaa8a54b3475b936b267aeb3b5f1f3d2ffbd4c4b1f78067d46084186b4",
+  "changed": false
+ },
+ {
+  "file": "tau-zero-rpi-clone-F_Cu.gtl",
+  "before": "77099794d09a8c185d3ba126a71dd4af18253af8e09538562a199b3d5bce7366",
+  "after": "ce2e85bb29b091bb8140fe39291edff3e8a756cd255e27c60a8d0fb24c873f6f",
+  "changed": true
+ },
+ {
+  "file": "tau-zero-rpi-clone-F_Mask.gts",
+  "before": "1d2887dff91de34c413ab922b1f56e9efb87d9e602e18f123aa5a2dabc6c2ab0",
+  "after": "1d2887dff91de34c413ab922b1f56e9efb87d9e602e18f123aa5a2dabc6c2ab0",
+  "changed": false
+ },
+ {
+  "file": "tau-zero-rpi-clone-F_Paste.gtp",
+  "before": "47e0157f8a4dfba3f1905734451459ef7db5423f4dfc079ab9313844eaf756a1",
+  "after": "47e0157f8a4dfba3f1905734451459ef7db5423f4dfc079ab9313844eaf756a1",
+  "changed": false
+ },
+ {
+  "file": "tau-zero-rpi-clone-F_Silkscreen.gto",
+  "before": "57dfaca3d7691a06ed561f708fd3bf2a33ac23b1ad950e9bf75a34c12ecdfd09",
+  "after": "fe2f38c1017e54cb0c68ab1cf5371f132a4fcd5d5143409d5f7a907e5496cbde",
+  "changed": true
+ },
+ {
+  "file": "tau-zero-rpi-clone-In1_Cu.g1",
+  "before": "87fb9f5fe1dbf38604e59a73d1f2a3145f5d59a4c98b39f0b2b262335b17cfbc",
+  "after": "e82aa52adcae4621cf1fce2f5a1d0e9e9d28c3479c8729c6f2ef96e6c2c5c03a",
+  "changed": true
+ },
+ {
+  "file": "tau-zero-rpi-clone-In2_Cu.g2",
+  "before": "a9522af020e5132eae58373b6fd6784e41f1ab260e70305266103848bf0306f1",
+  "after": "761e6f06d6f8d0a72f0b952878b26d2130b3a307430661330b4f9ccd5c5285b6",
+  "changed": true
+ },
+ {
+  "file": "tau-zero-rpi-clone-In3_Cu.g3",
+  "before": "be81342ed0b2a48f9497d890e47c719009ea846da8cb7ddf2de6b6311c0fb15d",
+  "after": "4bc5b9da83019e47e69da5edb0bd4d294dc577310b7472912f681ec3dfdc2da7",
+  "changed": true
+ },
+ {
+  "file": "tau-zero-rpi-clone-In4_Cu.g4",
+  "before": "e29b59440a889e4e08a9775cda112416385251977117144503a433ce09a948ae",
+  "after": "683adf943faddd246ab34f52aa4ffc45894b916a3436e0c251a4ac13cb0bb20f",
+  "changed": true
+ },
+ {
+  "file": "tau-zero-rpi-clone-NPTH.drl",
+  "before": "a8334777143c6a21ab6d71eff1b37fe8fe3337b4a2841a6ed7310ceead13aa08",
+  "after": "a8334777143c6a21ab6d71eff1b37fe8fe3337b4a2841a6ed7310ceead13aa08",
+  "changed": false
+ },
+ {
+  "file": "tau-zero-rpi-clone-PTH.drl",
+  "before": "7fc2886861c1f8a7e7cc4da4a763db83ab9d5de69d5d25979f496bc3f7d06b3e",
+  "after": "d07b13cc165072885ff2f47ca5556d209664d90b93ab08ecfa75b7dd091471c4",
+  "changed": true
+ }
+]

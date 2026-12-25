@@ -1,0 +1,26 @@
+[
+  {
+    "layer": "Top copper",
+    "file": "tau-zero-rpi-clone-F_Cu.gtl",
+    "danger": 0,
+    "warning": 2,
+    "good": 0,
+    "selected": true,
+    "items": [
+      {
+        "no": 1,
+        "level": "Warning",
+        "value": "null",
+        "object1": "rect59.0551x23.622",
+        "object2": "i274x.RoundRect.d21"
+      },
+      {
+        "no": 2,
+        "level": "Warning",
+        "value": "null",
+        "object1": "rect59.0551x23.622",
+        "object2": "i274x.RoundRect.d21"
+      }
+    ]
+  }
+]

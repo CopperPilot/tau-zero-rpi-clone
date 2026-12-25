@@ -1,0 +1,324 @@
+{
+  "id": "fab",
+  "stage": "package",
+  "title": "review",
+  "status": "PASS",
+  "findings": [],
+  "metrics": {
+    "assembled_by_side": {
+      "top": 50,
+      "bottom": 149
+    },
+    "disallowed_placements": [],
+    "supplier_angles": {
+      "ED20": 270,
+      "ED21": 270,
+      "ED22": 270,
+      "ED23": 270,
+      "ED24": 270,
+      "ED25": 270,
+      "ED26": 270,
+      "ED27": 270,
+      "UD1": 180,
+      "UW1": 270,
+      "C12": 0,
+      "C42": 0,
+      "CC2": 180,
+      "CC4": 180,
+      "CC5": 0,
+      "CC6": 0,
+      "CC8": 90,
+      "CD10": 180,
+      "CD11": 90,
+      "CD12": 270,
+      "CD13": 180,
+      "CD14": 270,
+      "CD15": 180,
+      "CD6": 180,
+      "CD7": 90,
+      "CD8": 180,
+      "CD9": 0,
+      "CH1": 180,
+      "CP14": 0,
+      "CP27": 0,
+      "CS10": 180,
+      "CS13": 180,
+      "CS15": 0,
+      "CS5": 0,
+      "CS7": 0,
+      "CS8": 90,
+      "CS9": 180,
+      "CU7": 0,
+      "CW24": 0,
+      "CW26": 90,
+      "D1": 180,
+      "D2": 90,
+      "DP40": 180,
+      "ED10": 270,
+      "ED15": 0,
+      "ED16": 0,
+      "ED17": 90,
+      "ED7": 90,
+      "ED9": 90,
+      "ED18": 0,
+      "ED8": 90,
+      "J1": 270,
+      "LW1": 0,
+      "Q2": 0,
+      "Q4": 180,
+      "Q5": 180,
+      "RE2": 270,
+      "TF1": 90,
+      "U1": 90,
+      "U2": 90,
+      "U6": 0,
+      "U61": 0,
+      "XS1": 90,
+      "YW1": 0
+    },
+    "silk_sourcing_fields": [],
+    "legend": {
+      "sides": {
+        "B": "2e1a9943cde0ad3841bbae4713af6f84ba66b911c0e94d7ef5335239d8a9fe62",
+        "F": "f2f66c4fd88f1acdf4f57935d5501380f06bec84f3894cea570219ccc8912119"
+      },
+      "marks": {
+        "ED16.1": {
+          "layer": "B",
+          "xy_mm": [
+            121.125,
+            101.145
+          ],
+          "radius_mm": 0.15000000000000285,
+          "coverage_pct": 99.9985143081427,
+          "complete": true
+        },
+        "ED17.1": {
+          "layer": "B",
+          "xy_mm": [
+            121.202,
+            99.746
+          ],
+          "radius_mm": 0.15000000000000285,
+          "coverage_pct": 99.9985143081427,
+          "complete": true
+        },
+        "ED11.1": {
+          "layer": "B",
+          "xy_mm": [
+            127.85,
+            95.125
+          ],
+          "radius_mm": 0.15000000000000285,
+          "coverage_pct": 99.99851430814289,
+          "complete": true
+        },
+        "Q4.1": {
+          "layer": "B",
+          "xy_mm": [
+            153.004,
+            92.495
+          ],
+          "radius_mm": 0.15000000000001706,
+          "coverage_pct": 99.9985143081219,
+          "complete": true
+        },
+        "ED12.1": {
+          "layer": "B",
+          "xy_mm": [
+            138.55,
+            97.45
+          ],
+          "radius_mm": 0.14999999999998864,
+          "coverage_pct": 99.9985143081423,
+          "complete": true
+        },
+        "D17.1": {
+          "layer": "B",
+          "xy_mm": [
+            164.2079,
+            100.64
+          ],
+          "radius_mm": 0.15000000000001706,
+          "coverage_pct": 99.99851430812183,
+          "complete": true
+        },
+        "ED15.1": {
+          "layer": "B",
+          "xy_mm": [
+            123.52,
+            96.8
+          ],
+          "radius_mm": 0.15000000000000285,
+          "coverage_pct": 99.99851430814239,
+          "complete": true
+        },
+        "ED9.1": {
+          "layer": "B",
+          "xy_mm": [
+            167.17499999999998,
+            109.39
+          ],
+          "radius_mm": 0.14999999999998864,
+          "coverage_pct": 99.99851430814212,
+          "complete": true
+        },
+        "ED10.1": {
+          "layer": "B",
+          "xy_mm": [
+            149.04726,
+            111.51841
+          ],
+          "radius_mm": 0.15000000000001706,
+          "coverage_pct": 99.99851430812161,
+          "complete": true
+        },
+        "U4.A1": {
+          "layer": "B",
+          "xy_mm": [
+            138.532,
+            91.703
+          ],
+          "radius_mm": 0.14999999999998864,
+          "coverage_pct": 99.99851430814226,
+          "complete": true
+        },
+        "U5.A1": {
+          "layer": "B",
+          "xy_mm": [
+            166.15,
+            93.875
+          ],
+          "radius_mm": 0.14999999999998864,
+          "coverage_pct": 99.99851430814226,
+          "complete": true
+        },
+        "U3.1": {
+          "layer": "B",
+          "xy_mm": [
+            160.0,
+            90.93
+          ],
+          "radius_mm": 0.14999999999998864,
+          "coverage_pct": 99.9985143081421,
+          "complete": true
+        },
+        "Q2.1": {
+          "layer": "B",
+          "xy_mm": [
+            150.697,
+            92.43
+          ],
+          "radius_mm": 0.14999999999998864,
+          "coverage_pct": 99.99851430814215,
+          "complete": true
+        },
+        "U6.1": {
+          "layer": "F",
+          "xy_mm": [
+            132.685,
+            91.375
+          ],
+          "radius_mm": 0.14999999999998864,
+          "coverage_pct": 99.99788835332885,
+          "complete": true
+        },
+        "Q5.1": {
+          "layer": "F",
+          "xy_mm": [
+            175.6,
+            99.19
+          ],
+          "radius_mm": 0.15000000000001706,
+          "coverage_pct": 99.99851430812184,
+          "complete": true
+        },
+        "U7.1": {
+          "layer": "F",
+          "xy_mm": [
+            154.67,
+            92.12
+          ],
+          "radius_mm": 0.15000000000001706,
+          "coverage_pct": 99.99851430812184,
+          "complete": true
+        },
+        "ED7.1": {
+          "layer": "F",
+          "xy_mm": [
+            153.5325,
+            94.655
+          ],
+          "radius_mm": 0.14999999999998864,
+          "coverage_pct": 99.9985143081422,
+          "complete": true
+        },
+        "D1.1": {
+          "layer": "F",
+          "xy_mm": [
+            142.14,
+            111.6475
+          ],
+          "radius_mm": 0.15000000000001706,
+          "coverage_pct": 99.99851430812183,
+          "complete": true
+        },
+        "D2.1": {
+          "layer": "F",
+          "xy_mm": [
+            174.3975,
+            115.0675
+          ],
+          "radius_mm": 0.14999999999998864,
+          "coverage_pct": 99.99851430814238,
+          "complete": true
+        },
+        "DP40.1": {
+          "layer": "F",
+          "xy_mm": [
+            171.48,
+            115.22
+          ],
+          "radius_mm": 0.15000000000001706,
+          "coverage_pct": 99.99851430812184,
+          "complete": true
+        },
+        "CP26.1": {
+          "layer": "F",
+          "xy_mm": [
+            174.12,
+            95.89
+          ],
+          "radius_mm": 0.14999999999998864,
+          "coverage_pct": 99.99851430814245,
+          "complete": true
+        }
+      }
+    },
+    "duplicate_segments": 0,
+    "through_drills": {
+      "NPTH 0.600 mm round": 4,
+      "NPTH 1.000 mm round": 2,
+      "NPTH 3.000 mm round": 4,
+      "PTH 0.150 mm round": 420,
+      "PTH 0.200 mm round": 92,
+      "PTH 0.250 mm round": 173,
+      "PTH 0.650 mm slot": 12,
+      "PTH 1.100 mm round": 40
+    },
+    "placement_errors": 0,
+    "overlapping_pad_pairs": 0,
+    "bom_lines": 69,
+    "placements": 199,
+    "gerber_files": 18,
+    "refill_via_net_changes": [],
+    "silk_to_pad_mm": 0.2,
+    "gerber_copper_layers_checked": 6,
+    "gerber_copper_layers_differ": 0,
+    "gerber_layers_checked": 13,
+    "drill_files_checked": 2,
+    "plot_mismatches": []
+  },
+  "evidence": [],
+  "seconds": 0.0
+}

@@ -1,0 +1,121 @@
+{
+ "before_sha256": "5fcdbc591ad8356e837d1baf45295760280d80e082c283947d6bd9f0f581c97e",
+ "after_sha256": "77021248a0ae763ae0cb9283c4fbbc45ae06784acb8a5ac5e4d39f026eef58ec",
+ "within_scope": true,
+ "violations": [],
+ "zone_changes": [],
+ "array_clearance": {
+  "arrays": [
+   "U1",
+   "UD1"
+  ],
+  "lands": 380,
+  "closest": {
+   "pad": "UD1.C9",
+   "via_xy": [
+    151.589429,
+    108.71091
+   ],
+   "gap_mm": 0.1000010000014346
+  },
+  "overlapping_lands": []
+ },
+ "scope": {
+  "nets": [
+   "DDR_A15"
+  ],
+  "rip_up": [
+   "DDR_A15"
+  ],
+  "layers": [
+   "B.Cu",
+   "In2.Cu"
+  ],
+  "reshape_zones": [],
+  "octilinear": true,
+  "no_retrace": true,
+  "min_width_mm": 0.13,
+  "through_vias_mm": [
+   [
+    0.3,
+    0.15
+   ],
+   [
+    0.35,
+    0.15
+   ],
+   [
+    0.4,
+    0.2
+   ],
+   [
+    0.45,
+    0.25
+   ]
+  ],
+  "net_min_width_mm": {},
+  "min_array_bore_gap_mm": 0.1
+ },
+ "unchanged_targets": [],
+ "changes": {
+  "DDR_A15": {
+   "removed": {
+    "vias": 0,
+    "via_sizes_mm": {},
+    "segments": 73,
+    "arcs": 0,
+    "widths_mm": [
+     0.1
+    ],
+    "planar_mm": 18.743143,
+    "layer_mm": {
+     "B.Cu": 18.743143
+    }
+   },
+   "added": {
+    "vias": 0,
+    "via_sizes_mm": {},
+    "segments": 18,
+    "arcs": 0,
+    "widths_mm": [
+     0.134
+    ],
+    "planar_mm": 12.0039,
+    "layer_mm": {
+     "In2.Cu": 12.0039
+    }
+   }
+  }
+ },
+ "connectivity": {
+  "stable": true,
+  "preserved": true,
+  "unexpected": [],
+  "requested_joins": [],
+  "required_joined": true,
+  "required_complete": true,
+  "unmet": [],
+  "remaining": {},
+  "completed": [],
+  "partial": [],
+  "pad_groups_joined": 0,
+  "baseline_refill": [],
+  "candidate_refill": [],
+  "saved": {
+   "pads": 1064,
+   "groups_before": 338,
+   "net_changes": [],
+   "joins": [],
+   "groups_after": 338,
+   "splits": []
+  },
+  "refilled": {
+   "pads": 1064,
+   "groups_before": 338,
+   "net_changes": [],
+   "joins": [],
+   "groups_after": 338,
+   "splits": []
+  }
+ }
+}

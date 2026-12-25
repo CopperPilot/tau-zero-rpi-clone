@@ -1,0 +1,453 @@
+{
+ "state": "incomplete",
+ "analyzed": 33,
+ "danger": 616,
+ "warning": 858,
+ "checks": 33,
+ "unanalyzed": 0,
+ "rows": [
+  {
+   "section": "Routing layer analysis",
+   "check": "Sharp trace corner",
+   "danger": 0,
+   "warning": 3,
+   "good": 0
+  },
+  {
+   "section": "Routing layer analysis",
+   "check": "BGA pad",
+   "danger": 0,
+   "warning": 50,
+   "good": 0
+  },
+  {
+   "section": "Routing layer analysis",
+   "check": "Via placed within a pad",
+   "danger": 0,
+   "warning": 56,
+   "good": 0
+  },
+  {
+   "section": "Routing layer analysis",
+   "check": "Trace to board edge",
+   "danger": 0,
+   "warning": 0,
+   "good": 0
+  },
+  {
+   "section": "Routing layer analysis",
+   "check": "Trace spacing",
+   "danger": 60,
+   "warning": 67,
+   "good": 26
+  },
+  {
+   "section": "Routing layer analysis",
+   "check": "Trace spacing",
+   "danger": 61,
+   "warning": 3,
+   "good": 0
+  },
+  {
+   "section": "Routing layer analysis",
+   "check": "",
+   "danger": 0,
+   "warning": 50,
+   "good": 0
+  },
+  {
+   "section": "Routing layer analysis",
+   "check": "Unconnected trace end",
+   "danger": 0,
+   "warning": 0,
+   "good": 0
+  },
+  {
+   "section": "Routing layer analysis",
+   "check": "Trace width",
+   "danger": 161,
+   "warning": 6,
+   "good": 18
+  },
+  {
+   "section": "Routing layer analysis",
+   "check": "Fiducial",
+   "danger": 0,
+   "warning": 0,
+   "good": 0
+  },
+  {
+   "section": "Routing layer analysis",
+   "check": "Pad to board edge",
+   "danger": 0,
+   "warning": 0,
+   "good": 126
+  },
+  {
+   "section": "Routing layer analysis",
+   "check": "",
+   "danger": 102,
+   "warning": 91,
+   "good": 7
+  },
+  {
+   "section": "Routing layer analysis",
+   "check": "Pad spacing",
+   "danger": 2,
+   "warning": 213,
+   "good": 85
+  },
+  {
+   "section": "Routing layer analysis",
+   "check": "",
+   "danger": 150,
+   "warning": 0,
+   "good": 0
+  },
+  {
+   "section": "Routing layer analysis",
+   "check": "Plated through-hole to trace clearance",
+   "danger": 0,
+   "warning": 179,
+   "good": 21
+  },
+  {
+   "section": "Routing layer analysis",
+   "check": "Annular ring",
+   "danger": 0,
+   "warning": 0,
+   "good": 6
+  },
+  {
+   "section": "Routing layer analysis",
+   "check": "tht to smd",
+   "danger": 78,
+   "warning": 22,
+   "good": 0
+  },
+  {
+   "section": "Routing layer analysis",
+   "check": "Via to pad",
+   "danger": 0,
+   "warning": 10,
+   "good": 19
+  },
+  {
+   "section": "Soldermask layer analysis",
+   "check": "Soldermask bridge",
+   "danger": 2,
+   "warning": 13,
+   "good": 74
+  },
+  {
+   "section": "Soldermask layer analysis",
+   "check": "Solder mask opening exposing trace",
+   "danger": 0,
+   "warning": 62,
+   "good": 17
+  },
+  {
+   "section": "Soldermask layer analysis",
+   "check": "Soldermask opening with multiple segments",
+   "danger": 0,
+   "warning": 0,
+   "good": 0
+  },
+  {
+   "section": "Soldermask layer analysis",
+   "check": "Negative soldermask expansion",
+   "danger": 0,
+   "warning": 0,
+   "good": 0
+  },
+  {
+   "section": "Silkscreen layer analysis",
+   "check": "Silkscreen to pad",
+   "danger": 0,
+   "warning": 0,
+   "good": 100
+  },
+  {
+   "section": "Silkscreen layer analysis",
+   "check": "Silkscreen to hole",
+   "danger": 0,
+   "warning": 0,
+   "good": 96
+  },
+  {
+   "section": "Silkscreen layer analysis",
+   "check": "Silkscreen line width",
+   "danger": 0,
+   "warning": 1,
+   "good": 5
+  },
+  {
+   "section": "Drill layer analysis",
+   "check": "Unconnected via",
+   "danger": 0,
+   "warning": 0,
+   "good": 0
+  },
+  {
+   "section": "Drill layer analysis",
+   "check": "Missing plated through-hole",
+   "danger": 0,
+   "warning": 0,
+   "good": 0
+  },
+  {
+   "section": "Drill layer analysis",
+   "check": "Plated through-hole spacing",
+   "danger": 0,
+   "warning": 0,
+   "good": 0
+  },
+  {
+   "section": "Drill layer analysis",
+   "check": "Pth without pad",
+   "danger": 0,
+   "warning": 20,
+   "good": 0
+  },
+  {
+   "section": "Drill layer analysis",
+   "check": "Short slot detection",
+   "danger": 0,
+   "warning": 0,
+   "good": 0
+  },
+  {
+   "section": "Drill layer analysis",
+   "check": "Slot width check",
+   "danger": 0,
+   "warning": 12,
+   "good": 0
+  },
+  {
+   "section": "Drill layer analysis",
+   "check": "Via to PTH spacing",
+   "danger": 0,
+   "warning": 0,
+   "good": 0
+  },
+  {
+   "section": "Drill layer analysis",
+   "check": "Via without pad",
+   "danger": 0,
+   "warning": 0,
+   "good": 0
+  }
+ ],
+ "details": [
+  {
+   "check": "Routing layer analysis > Trace spacing",
+   "rows": [
+    {
+     "layer": "Inner layers",
+     "severity": "danger",
+     "listed": 4,
+     "captured": 4,
+     "located": 4,
+     "unlocated": []
+    },
+    {
+     "layer": "Inner layers",
+     "severity": "warning",
+     "listed": 46,
+     "captured": 0,
+     "located": 0,
+     "unlocated": []
+    },
+    {
+     "layer": "Top copper",
+     "severity": "danger",
+     "listed": 44,
+     "captured": 44,
+     "located": 44,
+     "unlocated": []
+    },
+    {
+     "layer": "Top copper",
+     "severity": "warning",
+     "listed": 6,
+     "captured": 0,
+     "located": 0,
+     "unlocated": []
+    },
+    {
+     "layer": "Bottom copper",
+     "severity": "danger",
+     "listed": 12,
+     "captured": 12,
+     "located": 12,
+     "unlocated": []
+    },
+    {
+     "layer": "Bottom copper",
+     "severity": "warning",
+     "listed": 13,
+     "captured": 0,
+     "located": 0,
+     "unlocated": []
+    },
+    {
+     "layer": "Inner layers",
+     "severity": "warning",
+     "listed": 2,
+     "captured": 0,
+     "located": 0,
+     "unlocated": []
+    }
+   ],
+   "index": 4,
+   "unnamed": false,
+   "layers": [
+    {
+     "index": 0,
+     "suffix": "g2",
+     "danger": 4,
+     "warning": 46,
+     "good": 0
+    },
+    {
+     "index": 1,
+     "suffix": "gtl",
+     "danger": 44,
+     "warning": 6,
+     "good": 0
+    },
+    {
+     "index": 2,
+     "suffix": "gbl",
+     "danger": 12,
+     "warning": 13,
+     "good": 25
+    },
+    {
+     "index": 3,
+     "suffix": "g4",
+     "danger": 0,
+     "warning": 2,
+     "good": 1
+    }
+   ],
+   "selected": 0,
+   "viewer_limit": 50,
+   "reported_results": 96,
+   "undisplayed": 46,
+   "incomplete": true
+  },
+  {
+   "check": "Routing layer analysis > Pad spacing",
+   "rows": [
+    {
+     "layer": "Inner layers",
+     "severity": "warning",
+     "listed": 34,
+     "captured": 0,
+     "located": 0,
+     "unlocated": []
+    },
+    {
+     "layer": "Top copper",
+     "severity": "danger",
+     "listed": 2,
+     "captured": 2,
+     "located": 2,
+     "unlocated": []
+    },
+    {
+     "layer": "Top copper",
+     "severity": "warning",
+     "listed": 48,
+     "captured": 0,
+     "located": 0,
+     "unlocated": []
+    },
+    {
+     "layer": "Bottom copper",
+     "severity": "warning",
+     "listed": 50,
+     "captured": 0,
+     "located": 0,
+     "unlocated": []
+    },
+    {
+     "layer": "Inner layers",
+     "severity": "warning",
+     "listed": 26,
+     "captured": 0,
+     "located": 0,
+     "unlocated": []
+    },
+    {
+     "layer": "Inner layers",
+     "severity": "warning",
+     "listed": 29,
+     "captured": 0,
+     "located": 0,
+     "unlocated": []
+    },
+    {
+     "layer": "Inner layers",
+     "severity": "warning",
+     "listed": 26,
+     "captured": 0,
+     "located": 0,
+     "unlocated": []
+    }
+   ],
+   "index": 12,
+   "unnamed": false,
+   "layers": [
+    {
+     "index": 0,
+     "suffix": "g2",
+     "danger": 0,
+     "warning": 34,
+     "good": 16
+    },
+    {
+     "index": 1,
+     "suffix": "gtl",
+     "danger": 2,
+     "warning": 48,
+     "good": 0
+    },
+    {
+     "index": 2,
+     "suffix": "gbl",
+     "danger": 0,
+     "warning": 50,
+     "good": 0
+    },
+    {
+     "index": 3,
+     "suffix": "g1",
+     "danger": 0,
+     "warning": 26,
+     "good": 24
+    },
+    {
+     "index": 4,
+     "suffix": "g4",
+     "danger": 0,
+     "warning": 29,
+     "good": 21
+    },
+    {
+     "index": 5,
+     "suffix": "g3",
+     "danger": 0,
+     "warning": 26,
+     "good": 24
+    }
+   ],
+   "selected": 0,
+   "viewer_limit": 50,
+   "reported_results": 345,
+   "undisplayed": 295,
+   "incomplete": true
+  }
+ ]
+}

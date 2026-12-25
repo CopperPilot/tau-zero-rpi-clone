@@ -1,0 +1,29 @@
+{
+ "base": "e67261c board 405f3f26",
+ "board": "9fbb0a50",
+ "rea": "e999d5c (v270)",
+ "drc_refilled_saved": {
+  "errors": 0,
+  "warnings": 547,
+  "unconnected": 193,
+  "schematic_parity": 0
+ },
+ "erc": 0,
+ "pad_groups": {
+  "pads": 1062,
+  "before": 609,
+  "after": 498,
+  "splits": 0
+ },
+ "ddr_gate_findings": {
+  "before": 79,
+  "after": 79,
+  "identical_types": true
+ },
+ "steps": [
+  "plane-taps default: 12 taps, 304->300",
+  "FreeRouting non-HS 30 passes on scratch copy (1686 s)",
+  "graft only new non-HS items onto the tapped board (1026)",
+  "drop SDC0_DET_N, SDC0_CMD, D17-A grafts (66 items) that split +3V3 RC1.1 and +3V3_VCC_IO RC3/RH7"
+ ]
+}

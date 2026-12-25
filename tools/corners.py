@@ -9,7 +9,7 @@ from envelope import rf as feed_cases
 
 s = Supply.model_validate(json.loads(Path("rea/critical.json").read_text())["supply"])
 e = json.loads(Path("rea/operating-envelope.json").read_text())
-if (s.source_V, s.source_A, s.limit_A, round(s.external_A, 6)) != (
+if (s.source_V, s.source_A, round(s.limit_A, 1), round(s.external_A, 6)) != (
     e["regulated_input_V"], e["source_capability_A"], e["input_efuse_nominal_A"],
     round(e["usb_peripheral_A"] + e["gpio_guaranteed_A"] + e["assumptions"]["hdmi_A"]
     + e["assumptions"]["fpc_external_A"] + e["assumptions"]["usb_bleed_and_ddc_A"], 6)):

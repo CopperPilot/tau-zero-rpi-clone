@@ -1,0 +1,42 @@
+{
+  "added": {
+    "DDR_DQ7": {
+      "mm": 8.359698,
+      "tracks": 12,
+      "vias": 0,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "B.Cu"
+      ]
+    }
+  },
+  "removed": {
+    "DDR_DQ7": {
+      "mm": 9.364322,
+      "tracks": 15,
+      "vias": 0,
+      "widths": [
+        0.0975,
+        0.1
+      ],
+      "layers": [
+        "B.Cu"
+      ]
+    }
+  },
+  "placements": {},
+  "hashes": {
+    "before": {
+      "tau-zero-rpi-clone-bom.csv": "9be8d3077b3f9c1fc502f6f9a51e40a0e37a9cc051a1c614b9021e392fc196ec",
+      "tau-zero-rpi-clone-cpl.csv": "8b6f9132c66548f7da1a5ce6f0ea187e954d667367052589fd799cb897ec19c3",
+      "tau-zero-rpi-clone-gerbers.zip": "d47a004de78e0956e287eb1b7839a63d364f82b54524a211ec00b4523309374e"
+    },
+    "after": {
+      "tau-zero-rpi-clone-bom.csv": "9be8d3077b3f9c1fc502f6f9a51e40a0e37a9cc051a1c614b9021e392fc196ec",
+      "tau-zero-rpi-clone-cpl.csv": "8b6f9132c66548f7da1a5ce6f0ea187e954d667367052589fd799cb897ec19c3",
+      "tau-zero-rpi-clone-gerbers.zip": "bd588024615102c0c49baff46e3360108573f8cf0be84973173fbfb997a61a77"
+    }
+  }
+}

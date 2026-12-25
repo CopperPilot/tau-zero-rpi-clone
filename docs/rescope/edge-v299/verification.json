@@ -1,0 +1,40 @@
+{
+ "board_parent": "983d1f36",
+ "candidate_sha8": "58441be7",
+ "drc_parent": {
+  "errors": 0,
+  "warnings": 283,
+  "opens": 131,
+  "parity": 0
+ },
+ "drc_after_moves": {
+  "errors": 0,
+  "warnings": 326,
+  "opens": 192,
+  "parity": 0
+ },
+ "drc_candidate": {
+  "errors": 0,
+  "warnings": 335,
+  "opens": 179,
+  "parity": 0
+ },
+ "edge_within_1mm": {
+  "parent": 39,
+  "candidate": 4,
+  "left": [
+   "U3",
+   "C40",
+   "CC7",
+   "U7"
+  ]
+ },
+ "tht_smd_within_2.03mm": {
+  "parent": 93,
+  "candidate_before_reroute": 66
+ },
+ "smd_spacing_pairs_parent": 34,
+ "moved": 35,
+ "flipped": 29,
+ "route": "{\"unrouted\": 458, \"violations\": 495, \"seconds\": 1689.2, \"blocked\": 495, \"added\": 81, \"dropped_other_nets\": 41, \"unrouted_nets\": []}"
+}

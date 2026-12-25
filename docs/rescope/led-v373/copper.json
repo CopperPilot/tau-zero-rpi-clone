@@ -1,0 +1,144 @@
+{
+  "added": {
+    "+3V3": {
+      "mm": 2.822935,
+      "tracks": 3,
+      "vias": 0,
+      "widths": [
+        0.24
+      ],
+      "layers": [
+        "In4.Cu"
+      ]
+    },
+    "FPC_GPIO_PC16": {
+      "mm": 1.811749,
+      "tracks": 2,
+      "vias": 1,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "B.Cu",
+        "F.Cu"
+      ]
+    },
+    "I2C0_SCL_PI5": {
+      "mm": 12.726255,
+      "tracks": 4,
+      "vias": 0,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "In2.Cu"
+      ]
+    },
+    "I2C0_SDA_PI6": {
+      "mm": 5.821219,
+      "tracks": 6,
+      "vias": 0,
+      "widths": [
+        0.105
+      ],
+      "layers": [
+        "In2.Cu"
+      ]
+    },
+    "I2C1_SCL_PI7": {
+      "mm": 15.2678,
+      "tracks": 5,
+      "vias": 0,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "In2.Cu"
+      ]
+    },
+    "STATUS_LED": {
+      "mm": 37.106698,
+      "tracks": 16,
+      "vias": 4,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "B.Cu",
+        "F.Cu",
+        "In2.Cu"
+      ]
+    }
+  },
+  "removed": {
+    "+3V3": {
+      "mm": 3.205403,
+      "tracks": 6,
+      "vias": 0,
+      "widths": [
+        0.18
+      ],
+      "layers": [
+        "F.Cu"
+      ]
+    },
+    "FPC_GPIO_PC16": {
+      "mm": 1.811749,
+      "tracks": 2,
+      "vias": 1,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "B.Cu",
+        "F.Cu"
+      ]
+    },
+    "I2C0_SCL_PI5": {
+      "mm": 13.04877,
+      "tracks": 4,
+      "vias": 0,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "In2.Cu"
+      ]
+    },
+    "I2C0_SDA_PI6": {
+      "mm": 5.692346,
+      "tracks": 3,
+      "vias": 0,
+      "widths": [
+        0.105
+      ],
+      "layers": [
+        "In2.Cu"
+      ]
+    },
+    "I2C1_SCL_PI7": {
+      "mm": 15.28507,
+      "tracks": 4,
+      "vias": 0,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "In2.Cu"
+      ]
+    }
+  },
+  "placements": {},
+  "hashes": {
+    "before": {
+      "tau-zero-rpi-clone-bom.csv": "9be8d3077b3f9c1fc502f6f9a51e40a0e37a9cc051a1c614b9021e392fc196ec",
+      "tau-zero-rpi-clone-cpl.csv": "8b6f9132c66548f7da1a5ce6f0ea187e954d667367052589fd799cb897ec19c3",
+      "tau-zero-rpi-clone-gerbers.zip": "e75f2f47b6edd0aeb54bc21eba36187c343bdd9e219d811ebdecbbb4040d69c7"
+    },
+    "after": {
+      "tau-zero-rpi-clone-bom.csv": "9be8d3077b3f9c1fc502f6f9a51e40a0e37a9cc051a1c614b9021e392fc196ec",
+      "tau-zero-rpi-clone-cpl.csv": "8b6f9132c66548f7da1a5ce6f0ea187e954d667367052589fd799cb897ec19c3",
+      "tau-zero-rpi-clone-gerbers.zip": "d47a004de78e0956e287eb1b7839a63d364f82b54524a211ec00b4523309374e"
+    }
+  }
+}

@@ -1,0 +1,188 @@
+{
+  "ok": true,
+  "status": "ok",
+  "command": "dfm-details",
+  "site": "jlcpcb",
+  "url": "https://jlcdfm.com/viewer?pcbUploadFileId=657423234296926209",
+  "title": "JLCDFM Viewer - Free Online PCB DFM Tool",
+  "data": {
+    "check": "Soldermask layer analysis > Soldermask bridge",
+    "description": "Note: This analysis item has 131 results, only showing the first 50 results 。 The gap between parallel solder mask openings is called a soldermask bridge and it separates the two pads. If this bridge is too narrow, the solder mask may flake off, affecting solder joint quality.",
+    "alert_thresholds": "0.1mm 0.15mm",
+    "layers": [
+      {
+        "layer": "Top soldermask",
+        "file": "tau-zero-rpi-clone-F_Mask.gts",
+        "danger": 6,
+        "warning": 15,
+        "good": 29,
+        "selected": true,
+        "items": [
+          {
+            "no": 1,
+            "level": "Danger",
+            "value": "0.1mm",
+            "object1": "rect9.84252x11.811",
+            "object2": "rect9.84252x11.811"
+          },
+          {
+            "no": 2,
+            "level": "Danger",
+            "value": "0.1mm",
+            "object1": "rect9.84252x11.811",
+            "object2": "rect9.84252x11.811"
+          },
+          {
+            "no": 3,
+            "level": "Danger",
+            "value": "0.1mm",
+            "object1": "i274x.FreePoly6.d44",
+            "object2": "i274x.FreePoly6.d44"
+          },
+          {
+            "no": 4,
+            "level": "Danger",
+            "value": "0.1mm",
+            "object1": "i274x.FreePoly6.d44",
+            "object2": "i274x.FreePoly6.d44"
+          },
+          {
+            "no": 5,
+            "level": "Danger",
+            "value": "0.1mm",
+            "object1": "i274x.FreePoly5.d42",
+            "object2": "i274x.FreePoly4.d41"
+          },
+          {
+            "no": 6,
+            "level": "Danger",
+            "value": "0.1mm",
+            "object1": "i274x.FreePoly5.d42",
+            "object2": "i274x.FreePoly4.d41"
+          },
+          {
+            "no": 7,
+            "level": "Warning",
+            "value": "0.15mm",
+            "object1": "rect11.811x9.84252",
+            "object2": "rect11.811x9.84252"
+          },
+          {
+            "no": 8,
+            "level": "Warning",
+            "value": "0.15mm",
+            "object1": "rect11.811x9.84252",
+            "object2": "rect11.811x9.84252"
+          },
+          {
+            "no": 9,
+            "level": "Warning",
+            "value": "0.15mm",
+            "object1": "rect11.811x9.84252",
+            "object2": "rect11.811x9.84252"
+          },
+          {
+            "no": 10,
+            "level": "Warning",
+            "value": "0.15mm",
+            "object1": "rect11.811x9.84252",
+            "object2": "rect11.811x9.84252"
+          },
+          {
+            "no": 11,
+            "level": "Warning",
+            "value": "0.15mm",
+            "object1": "rect11.811x9.84252",
+            "object2": "rect11.811x9.84252"
+          },
+          {
+            "no": 12,
+            "level": "Warning",
+            "value": "0.15mm",
+            "object1": "rect11.811x9.84252",
+            "object2": "rect11.811x9.84252"
+          },
+          {
+            "no": 13,
+            "level": "Warning",
+            "value": "0.15mm",
+            "object1": "rect11.811x9.84252",
+            "object2": "rect11.811x9.84252"
+          },
+          {
+            "no": 14,
+            "level": "Warning",
+            "value": "0.15mm",
+            "object1": "rect11.811x9.84252",
+            "object2": "rect11.811x9.84252"
+          },
+          {
+            "no": 15,
+            "level": "Warning",
+            "value": "0.15mm",
+            "object1": "rect11.811x51.1811",
+            "object2": "i274x.FreePoly6.d44"
+          },
+          {
+            "no": 16,
+            "level": "Warning",
+            "value": "0.15mm",
+            "object1": "rect13.7795x15.748",
+            "object2": "rect13.7795x15.748"
+          },
+          {
+            "no": 17,
+            "level": "Warning",
+            "value": "0.15mm",
+            "object1": "i274x.FreePoly6.d44",
+            "object2": "rect11.811x51.1811"
+          },
+          {
+            "no": 18,
+            "level": "Warning",
+            "value": "0.15mm",
+            "object1": "i274x.FreePoly5.d42",
+            "object2": "rect11.811x51.1811"
+          },
+          {
+            "no": 19,
+            "level": "Warning",
+            "value": "0.15mm",
+            "object1": "rect11.811x94.4882",
+            "object2": "i274x.FreePoly2.d20"
+          },
+          {
+            "no": 20,
+            "level": "Warning",
+            "value": "0.15mm",
+            "object1": "rect11.811x94.4882",
+            "object2": "i274x.FreePoly3.d21"
+          },
+          {
+            "no": 21,
+            "level": "Warning",
+            "value": "0.15mm",
+            "object1": "i274x.FreePoly5.d42",
+            "object2": "rect11.811x51.1811"
+          }
+        ]
+      },
+      {
+        "layer": "Bottom soldermask",
+        "file": "tau-zero-rpi-clone-B_Mask.gbs",
+        "danger": 0,
+        "warning": 0,
+        "good": 27,
+        "selected": false,
+        "items": [],
+        "skipped": "no items at requested levels"
+      }
+    ],
+    "kicad_pcb": "/media/NG/hs-routing-2026-12-04/r5/tau/hardware/tau-zero-rpi-clone.kicad_pcb"
+  },
+  "next_actions": [
+    "board_xy_mm is in Gerber coordinates (this project exports with a lower-left aux origin). Map to KiCad items and decide: fix, or accept with rationale.",
+    "Read the zoomed screenshots before changing the layout."
+  ],
+  "elapsed_sec": 2.64
+}

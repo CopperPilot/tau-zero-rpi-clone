@@ -1,0 +1,39 @@
+{
+ "_note": "v3 19 Dec 2026: power-switch column moved to the bottom under TYPEC2/HDMI1; UD1 2 mm right, 0.4 mm down (channel 5.2 mm)",
+ "UD1": [
+  158.3,
+  106.6,
+  180,
+  "top"
+ ],
+ "UW1": [
+  129.75,
+  107.55,
+  -90,
+  "top"
+ ],
+ "LP2": [
+  126.95,
+  99.2,
+  -90,
+  "top"
+ ],
+ "LP1": [
+  129.55,
+  99.2,
+  -90,
+  "top"
+ ],
+ "U2": [
+  132.5,
+  98.95,
+  90,
+  "top"
+ ],
+ "LP3": [
+  135.75,
+  99.2,
+  90,
+  "top"
+ ]
+}

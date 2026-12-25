@@ -1,0 +1,276 @@
+{
+  "before_sha256": "d3639d757bf7e32904fad8d7b518f553107fcb3ac1fcd2be283aa1f31340b497",
+  "after_sha256": "7414a70f80a9bfa29eb16a4347806b3cac7a95303583ef457bb5492c91744a52",
+  "within_scope": true,
+  "violations": [],
+  "zone_changes": [],
+  "placement": {
+    "checked": 204,
+    "allowed": [
+      "R19"
+    ],
+    "max_move_mm": 0.5,
+    "moves": [
+      {
+        "ref": "R19",
+        "uuid": "82faec11-baf2-4aab-b80d-5a570a1aaf3c",
+        "layer": "B.Cu",
+        "before_mm_deg": [
+          140.089,
+          109.857,
+          180.0
+        ],
+        "after_mm_deg": [
+          139.764,
+          109.521,
+          270.0
+        ],
+        "distance_mm": 0.467462298,
+        "rotation_deg": 90.0
+      }
+    ]
+  },
+  "scope": {
+    "nets": [
+      "+3V3",
+      "GND",
+      "GPIO_PI3"
+    ],
+    "rip_up": [
+      "+3V3",
+      "GND"
+    ],
+    "layers": [
+      "B.Cu",
+      "F.Cu",
+      "In2.Cu"
+    ],
+    "reshape_zones": [],
+    "octilinear": true,
+    "no_retrace": true,
+    "min_width_mm": 0.1,
+    "through_vias_mm": [
+      [
+        0.3,
+        0.15
+      ],
+      [
+        0.35,
+        0.15
+      ],
+      [
+        0.4,
+        0.2
+      ],
+      [
+        0.45,
+        0.25
+      ]
+    ]
+  },
+  "unchanged_targets": [],
+  "changes": {
+    "+3V3": {
+      "removed": {
+        "vias": 0,
+        "via_sizes_mm": {},
+        "segments": 10,
+        "arcs": 0,
+        "widths_mm": [
+          0.16
+        ],
+        "planar_mm": 6.727351,
+        "layer_mm": {
+          "F.Cu": 6.727351
+        }
+      },
+      "added": {
+        "vias": 2,
+        "via_sizes_mm": {
+          "0.3/0.15": 2
+        },
+        "segments": 11,
+        "arcs": 0,
+        "widths_mm": [
+          0.166,
+          0.18,
+          0.245
+        ],
+        "planar_mm": 6.522663,
+        "layer_mm": {
+          "F.Cu": 4.968336,
+          "In2.Cu": 1.554327
+        }
+      }
+    },
+    "GND": {
+      "removed": {
+        "vias": 0,
+        "via_sizes_mm": {},
+        "segments": 1,
+        "arcs": 0,
+        "widths_mm": [
+          0.16
+        ],
+        "planar_mm": 0.661,
+        "layer_mm": {
+          "B.Cu": 0.661
+        }
+      },
+      "added": {
+        "vias": 0,
+        "via_sizes_mm": {},
+        "segments": 1,
+        "arcs": 0,
+        "widths_mm": [
+          0.16
+        ],
+        "planar_mm": 0.65,
+        "layer_mm": {
+          "B.Cu": 0.65
+        }
+      }
+    },
+    "GPIO_PI3": {
+      "removed": {
+        "vias": 0,
+        "via_sizes_mm": {},
+        "segments": 0,
+        "arcs": 0,
+        "widths_mm": [],
+        "planar_mm": 0,
+        "layer_mm": {}
+      },
+      "added": {
+        "vias": 1,
+        "via_sizes_mm": {
+          "0.3/0.15": 1
+        },
+        "segments": 13,
+        "arcs": 0,
+        "widths_mm": [
+          0.102
+        ],
+        "planar_mm": 20.398763,
+        "layer_mm": {
+          "B.Cu": 12.113869,
+          "F.Cu": 8.284895
+        }
+      }
+    }
+  },
+  "connectivity": {
+    "stable": true,
+    "preserved": true,
+    "unexpected": [],
+    "requested_joins": [
+      {
+        "net": "GPIO_PI3",
+        "pads": [
+          "U1.E4",
+          "DP40.40"
+        ],
+        "separate_before": true,
+        "connected_after": true,
+        "credited": true
+      },
+      {
+        "net": "+3V3",
+        "pads": [
+          "U1.D7",
+          "C12.1"
+        ],
+        "separate_before": false,
+        "connected_after": true,
+        "credited": false
+      },
+      {
+        "net": "GND",
+        "pads": [
+          "U1.K14",
+          "R19.1"
+        ],
+        "separate_before": false,
+        "connected_after": true,
+        "credited": false
+      }
+    ],
+    "required_joined": false,
+    "required_complete": true,
+    "unmet": [],
+    "remaining": {},
+    "completed": [
+      "GPIO_PI3"
+    ],
+    "partial": [],
+    "pad_groups_joined": 1,
+    "baseline_refill": [],
+    "candidate_refill": [],
+    "saved": {
+      "pads": 1064,
+      "groups_before": 341,
+      "net_changes": [
+        {
+          "net": "GPIO_PI3",
+          "before": 2,
+          "after": 1,
+          "pad_state": "complete"
+        }
+      ],
+      "joins": [
+        {
+          "net": "GPIO_PI3",
+          "fragments": [
+            [
+              {
+                "pad": "U1.E4",
+                "uuid": "5cfb37cf-8b12-4361-9f81-f2a01fe97952"
+              }
+            ],
+            [
+              {
+                "pad": "DP40.40",
+                "uuid": "f21f1533-81ae-4be2-824b-f4506dfd5ab1"
+              }
+            ]
+          ]
+        }
+      ],
+      "groups_after": 340,
+      "splits": []
+    },
+    "refilled": {
+      "pads": 1064,
+      "groups_before": 341,
+      "net_changes": [
+        {
+          "net": "GPIO_PI3",
+          "before": 2,
+          "after": 1,
+          "pad_state": "complete"
+        }
+      ],
+      "joins": [
+        {
+          "net": "GPIO_PI3",
+          "fragments": [
+            [
+              {
+                "pad": "U1.E4",
+                "uuid": "5cfb37cf-8b12-4361-9f81-f2a01fe97952"
+              }
+            ],
+            [
+              {
+                "pad": "DP40.40",
+                "uuid": "f21f1533-81ae-4be2-824b-f4506dfd5ab1"
+              }
+            ]
+          ]
+        }
+      ],
+      "groups_after": 340,
+      "splits": []
+    }
+  }
+}

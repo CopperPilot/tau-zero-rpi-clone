@@ -1,0 +1,1109 @@
+{
+ "before_sha256": "8ca57e65bf72861b2e4b7a2e2546d0abe7f174f023879c024f02a0c048158f12",
+ "after_sha256": "0bf71e9669646155af19b52517cd72250d80749ec03e4fabb4c5b0719564756c",
+ "rows": [
+  {
+   "net": "DDR_A0",
+   "layer": "F.Cu",
+   "reference_layer": "In1.Cu",
+   "reference_net": "GND",
+   "trace_mm": 0.947213595499948,
+   "before_mm": 0.3927220950664002,
+   "after_mm": 0.3927220950664002,
+   "lost_mm": 0.0,
+   "gained_mm": 0.0
+  },
+  {
+   "net": "DDR_A0",
+   "layer": "In2.Cu",
+   "reference_layer": "In1.Cu",
+   "reference_net": "GND",
+   "trace_mm": 14.546675357510413,
+   "before_mm": 13.994801413692578,
+   "after_mm": 13.994801413692578,
+   "lost_mm": 0.0,
+   "gained_mm": 0.0
+  },
+  {
+   "net": "DDR_A0",
+   "layer": "In2.Cu",
+   "reference_layer": "In3.Cu",
+   "reference_net": "GND",
+   "trace_mm": 14.546675357510413,
+   "before_mm": 13.994801413692578,
+   "after_mm": 13.994801413692578,
+   "lost_mm": 0.0,
+   "gained_mm": 0.0
+  },
+  {
+   "net": "DDR_A1",
+   "layer": "F.Cu",
+   "reference_layer": "In1.Cu",
+   "reference_net": "GND",
+   "trace_mm": 17.522614208627076,
+   "before_mm": 17.522614208627076,
+   "after_mm": 17.522614208627076,
+   "lost_mm": 0.0,
+   "gained_mm": 0.0
+  },
+  {
+   "net": "DDR_A10",
+   "layer": "F.Cu",
+   "reference_layer": "In1.Cu",
+   "reference_net": "GND",
+   "trace_mm": 22.546418894572984,
+   "before_mm": 22.546418894572984,
+   "after_mm": 22.546418894572984,
+   "lost_mm": 0.0,
+   "gained_mm": 0.0
+  },
+  {
+   "net": "DDR_A11",
+   "layer": "F.Cu",
+   "reference_layer": "In1.Cu",
+   "reference_net": "GND",
+   "trace_mm": 22.90130412502009,
+   "before_mm": 22.90130412502009,
+   "after_mm": 22.90130412502009,
+   "lost_mm": 0.0,
+   "gained_mm": 0.0
+  },
+  {
+   "net": "DDR_A12",
+   "layer": "F.Cu",
+   "reference_layer": "In1.Cu",
+   "reference_net": "GND",
+   "trace_mm": 23.31468875239982,
+   "before_mm": 23.31468875239982,
+   "after_mm": 23.31468875239982,
+   "lost_mm": 0.0,
+   "gained_mm": 0.0
+  },
+  {
+   "net": "DDR_A13",
+   "layer": "F.Cu",
+   "reference_layer": "In1.Cu",
+   "reference_net": "GND",
+   "trace_mm": 21.51994637829581,
+   "before_mm": 21.51994637829581,
+   "after_mm": 21.51994637829581,
+   "lost_mm": 0.0,
+   "gained_mm": 0.0
+  },
+  {
+   "net": "DDR_A14",
+   "layer": "F.Cu",
+   "reference_layer": "In1.Cu",
+   "reference_net": "GND",
+   "trace_mm": 20.55680519919207,
+   "before_mm": 20.55680519919207,
+   "after_mm": 20.55680519919207,
+   "lost_mm": 0.0,
+   "gained_mm": 0.0
+  },
+  {
+   "net": "DDR_A15",
+   "layer": "F.Cu",
+   "reference_layer": "In1.Cu",
+   "reference_net": "GND",
+   "trace_mm": 1.1684785883319564,
+   "before_mm": 0.6142479487488578,
+   "after_mm": 0.6142479487488578,
+   "lost_mm": 0.0,
+   "gained_mm": 0.0
+  },
+  {
+   "net": "DDR_A15",
+   "layer": "In2.Cu",
+   "reference_layer": "In1.Cu",
+   "reference_net": "GND",
+   "trace_mm": 12.003900278401334,
+   "before_mm": 11.45290016274254,
+   "after_mm": 11.45290016274254,
+   "lost_mm": 0.0,
+   "gained_mm": 0.0
+  },
+  {
+   "net": "DDR_A15",
+   "layer": "In2.Cu",
+   "reference_layer": "In3.Cu",
+   "reference_net": "GND",
+   "trace_mm": 12.003900278401334,
+   "before_mm": 11.45290016274254,
+   "after_mm": 11.45290016274254,
+   "lost_mm": 0.0,
+   "gained_mm": 0.0
+  },
+  {
+   "net": "DDR_A2",
+   "layer": "B.Cu",
+   "reference_layer": "In4.Cu",
+   "reference_net": "+1V35_VCC_DRAM",
+   "trace_mm": 18.34744613455906,
+   "before_mm": 17.796446134559044,
+   "after_mm": 17.796446134559044,
+   "lost_mm": 0.0,
+   "gained_mm": 0.0
+  },
+  {
+   "net": "DDR_A2",
+   "layer": "F.Cu",
+   "reference_layer": "In1.Cu",
+   "reference_net": "GND",
+   "trace_mm": 2.6721045584159935,
+   "before_mm": 2.095532314490548,
+   "after_mm": 2.095532314490548,
+   "lost_mm": 0.0,
+   "gained_mm": 0.0
+  },
+  {
+   "net": "DDR_A3",
+   "layer": "F.Cu",
+   "reference_layer": "In1.Cu",
+   "reference_net": "GND",
+   "trace_mm": 24.628952837931966,
+   "before_mm": 23.77674177358985,
+   "after_mm": 23.77674177358985,
+   "lost_mm": 0.0,
+   "gained_mm": 0.0
+  },
+  {
+   "net": "DDR_A4",
+   "layer": "F.Cu",
+   "reference_layer": "In1.Cu",
+   "reference_net": "GND",
+   "trace_mm": 20.94512569757491,
+   "before_mm": 20.915145409052965,
+   "after_mm": 20.915145409052965,
+   "lost_mm": 0.0,
+   "gained_mm": 0.0
+  },
+  {
+   "net": "DDR_A5",
+   "layer": "F.Cu",
+   "reference_layer": "In1.Cu",
+   "reference_net": "GND",
+   "trace_mm": 24.57788493243332,
+   "before_mm": 24.57788493243332,
+   "after_mm": 24.57788493243332,
+   "lost_mm": 0.0,
+   "gained_mm": 0.0
+  },
+  {
+   "net": "DDR_A6",
+   "layer": "F.Cu",
+   "reference_layer": "In1.Cu",
+   "reference_net": "GND",
+   "trace_mm": 20.803723625860133,
+   "before_mm": 20.500964713670257,
+   "after_mm": 20.500964713670257,
+   "lost_mm": 3.1776437161565096e-14,
+   "gained_mm": 3.1776437161565096e-14
+  },
+  {
+   "net": "DDR_A7",
+   "layer": "F.Cu",
+   "reference_layer": "In1.Cu",
+   "reference_net": "GND",
+   "trace_mm": 20.871853366617096,
+   "before_mm": 20.871853366617096,
+   "after_mm": 20.871853366617096,
+   "lost_mm": 0.0,
+   "gained_mm": 0.0
+  },
+  {
+   "net": "DDR_A8",
+   "layer": "F.Cu",
+   "reference_layer": "In1.Cu",
+   "reference_net": "GND",
+   "trace_mm": 20.52728668115572,
+   "before_mm": 20.52728668115572,
+   "after_mm": 20.52728668115572,
+   "lost_mm": 0.0,
+   "gained_mm": 0.0
+  },
+  {
+   "net": "DDR_A9",
+   "layer": "F.Cu",
+   "reference_layer": "In1.Cu",
+   "reference_net": "GND",
+   "trace_mm": 20.794462206549134,
+   "before_mm": 20.794462206549134,
+   "after_mm": 20.794462206549134,
+   "lost_mm": 0.0,
+   "gained_mm": 0.0
+  },
+  {
+   "net": "DDR_BA0",
+   "layer": "B.Cu",
+   "reference_layer": "In4.Cu",
+   "reference_net": "+1V35_VCC_DRAM",
+   "trace_mm": 18.063364721750716,
+   "before_mm": 17.512363191878364,
+   "after_mm": 17.512363191878364,
+   "lost_mm": 0.0,
+   "gained_mm": 0.0
+  },
+  {
+   "net": "DDR_BA0",
+   "layer": "F.Cu",
+   "reference_layer": "In1.Cu",
+   "reference_net": "GND",
+   "trace_mm": 1.6486776897438191,
+   "before_mm": 1.0976775740850306,
+   "after_mm": 1.0976775740850306,
+   "lost_mm": 0.0,
+   "gained_mm": 0.0
+  },
+  {
+   "net": "DDR_BA1",
+   "layer": "B.Cu",
+   "reference_layer": "In4.Cu",
+   "reference_net": "+1V35_VCC_DRAM",
+   "trace_mm": 15.155977366303581,
+   "before_mm": 14.582264847139323,
+   "after_mm": 14.582264847139323,
+   "lost_mm": 0.0,
+   "gained_mm": 0.0
+  },
+  {
+   "net": "DDR_BA1",
+   "layer": "F.Cu",
+   "reference_layer": "In1.Cu",
+   "reference_net": "GND",
+   "trace_mm": 2.5218711598205537,
+   "before_mm": 1.9692509652338424,
+   "after_mm": 1.9692509652338424,
+   "lost_mm": 1.4210854715202004e-14,
+   "gained_mm": 1.4210854715202004e-14
+  },
+  {
+   "net": "DDR_BA2",
+   "layer": "B.Cu",
+   "reference_layer": "In4.Cu",
+   "reference_net": "+1V35_VCC_DRAM",
+   "trace_mm": 12.533980961268579,
+   "before_mm": 11.982980543589814,
+   "after_mm": 11.982980543589814,
+   "lost_mm": 0.0,
+   "gained_mm": 0.0
+  },
+  {
+   "net": "DDR_BA2",
+   "layer": "F.Cu",
+   "reference_layer": "In1.Cu",
+   "reference_net": "GND",
+   "trace_mm": 1.4837237394619436,
+   "before_mm": 0.9180319842887366,
+   "after_mm": 0.9180319842887366,
+   "lost_mm": 1.4210854715202004e-14,
+   "gained_mm": 1.4210854715202004e-14
+  },
+  {
+   "net": "DDR_CAS_N",
+   "layer": "B.Cu",
+   "reference_layer": "In4.Cu",
+   "reference_net": "+1V35_VCC_DRAM",
+   "trace_mm": 14.39519440945066,
+   "before_mm": 13.844194293791896,
+   "after_mm": 13.844194293791896,
+   "lost_mm": 0.0,
+   "gained_mm": 0.0
+  },
+  {
+   "net": "DDR_CAS_N",
+   "layer": "F.Cu",
+   "reference_layer": "In1.Cu",
+   "reference_net": "GND",
+   "trace_mm": 1.031442006933486,
+   "before_mm": 0.48044177561592494,
+   "after_mm": 0.48044177561592494,
+   "lost_mm": 0.0,
+   "gained_mm": 0.0
+  },
+  {
+   "net": "DDR_CKE",
+   "layer": "B.Cu",
+   "reference_layer": "In4.Cu",
+   "reference_net": "+1V35_VCC_DRAM",
+   "trace_mm": 10.305844150570858,
+   "before_mm": 9.734844147900265,
+   "after_mm": 9.734844147900265,
+   "lost_mm": 0.0,
+   "gained_mm": 0.0
+  },
+  {
+   "net": "DDR_CKE",
+   "layer": "F.Cu",
+   "reference_layer": "In1.Cu",
+   "reference_net": "GND",
+   "trace_mm": 1.714193478840095,
+   "before_mm": 1.0631920018474055,
+   "after_mm": 1.0631920018474055,
+   "lost_mm": 0.0,
+   "gained_mm": 0.0
+  },
+  {
+   "net": "DDR_CK_N",
+   "layer": "B.Cu",
+   "reference_layer": "In4.Cu",
+   "reference_net": "+1V35_VCC_DRAM",
+   "trace_mm": 2.9509370615960715,
+   "before_mm": 2.380035756778306,
+   "after_mm": 2.380035756778306,
+   "lost_mm": 0.0,
+   "gained_mm": 0.0
+  },
+  {
+   "net": "DDR_CK_N",
+   "layer": "F.Cu",
+   "reference_layer": "In1.Cu",
+   "reference_net": "GND",
+   "trace_mm": 2.8737111247470204,
+   "before_mm": 2.27731313614163,
+   "after_mm": 2.27731313614163,
+   "lost_mm": 0.0,
+   "gained_mm": 0.0
+  },
+  {
+   "net": "DDR_CK_N",
+   "layer": "In2.Cu",
+   "reference_layer": "In1.Cu",
+   "reference_net": "GND",
+   "trace_mm": 10.691845494642015,
+   "before_mm": 10.14084608609,
+   "after_mm": 10.14084608609,
+   "lost_mm": 1.4210854715202004e-14,
+   "gained_mm": 1.4210854715202004e-14
+  },
+  {
+   "net": "DDR_CK_N",
+   "layer": "In2.Cu",
+   "reference_layer": "In3.Cu",
+   "reference_net": "GND",
+   "trace_mm": 10.691845494642015,
+   "before_mm": 10.14084608609,
+   "after_mm": 10.14084608609,
+   "lost_mm": 1.4210854715202004e-14,
+   "gained_mm": 1.4210854715202004e-14
+  },
+  {
+   "net": "DDR_CK_P",
+   "layer": "B.Cu",
+   "reference_layer": "In4.Cu",
+   "reference_net": "+1V35_VCC_DRAM",
+   "trace_mm": 3.392034523259587,
+   "before_mm": 2.839219153692767,
+   "after_mm": 2.839219153692767,
+   "lost_mm": 0.0,
+   "gained_mm": 0.0
+  },
+  {
+   "net": "DDR_CK_P",
+   "layer": "F.Cu",
+   "reference_layer": "In1.Cu",
+   "reference_net": "GND",
+   "trace_mm": 3.4259560134015907,
+   "before_mm": 2.8295579222961718,
+   "after_mm": 2.8295579222961718,
+   "lost_mm": 0.0,
+   "gained_mm": 0.0
+  },
+  {
+   "net": "DDR_CK_P",
+   "layer": "In2.Cu",
+   "reference_layer": "In1.Cu",
+   "reference_net": "GND",
+   "trace_mm": 10.213935661899642,
+   "before_mm": 9.662935546240877,
+   "after_mm": 9.662935546240877,
+   "lost_mm": 0.0,
+   "gained_mm": 0.0
+  },
+  {
+   "net": "DDR_CK_P",
+   "layer": "In2.Cu",
+   "reference_layer": "In3.Cu",
+   "reference_net": "GND",
+   "trace_mm": 10.213935661899642,
+   "before_mm": 9.662935546240877,
+   "after_mm": 9.662935546240877,
+   "lost_mm": 0.0,
+   "gained_mm": 0.0
+  },
+  {
+   "net": "DDR_CS_N",
+   "layer": "B.Cu",
+   "reference_layer": "In4.Cu",
+   "reference_net": "+1V35_VCC_DRAM",
+   "trace_mm": 18.88058007951269,
+   "before_mm": 18.329579848195095,
+   "after_mm": 18.329579848195095,
+   "lost_mm": 0.0,
+   "gained_mm": 0.0
+  },
+  {
+   "net": "DDR_CS_N",
+   "layer": "F.Cu",
+   "reference_layer": "In1.Cu",
+   "reference_net": "GND",
+   "trace_mm": 1.0723759005323874,
+   "before_mm": 0.521375669214796,
+   "after_mm": 0.521375669214796,
+   "lost_mm": 0.0,
+   "gained_mm": 0.0
+  },
+  {
+   "net": "DDR_DM0",
+   "layer": "B.Cu",
+   "reference_layer": "In4.Cu",
+   "reference_net": "+1V35_VCC_DRAM",
+   "trace_mm": 8.27891901726309,
+   "before_mm": 7.726026721400117,
+   "after_mm": 7.726026721400117,
+   "lost_mm": 0.0,
+   "gained_mm": 0.0
+  },
+  {
+   "net": "DDR_DM0",
+   "layer": "F.Cu",
+   "reference_layer": "In1.Cu",
+   "reference_net": "GND",
+   "trace_mm": 1.0058073580374336,
+   "before_mm": 0.45480712671989254,
+   "after_mm": 0.45480712671989254,
+   "lost_mm": 0.0,
+   "gained_mm": 0.0
+  },
+  {
+   "net": "DDR_DM1",
+   "layer": "B.Cu",
+   "reference_layer": "In4.Cu",
+   "reference_net": "+1V35_VCC_DRAM",
+   "trace_mm": 9.213327063231114,
+   "before_mm": 8.639628592988489,
+   "after_mm": 8.639628592988489,
+   "lost_mm": 0.0,
+   "gained_mm": 0.0
+  },
+  {
+   "net": "DDR_DM1",
+   "layer": "F.Cu",
+   "reference_layer": "In1.Cu",
+   "reference_net": "GND",
+   "trace_mm": 1.1536820613265797,
+   "before_mm": 0.5799831238471633,
+   "after_mm": 0.5799831238471633,
+   "lost_mm": 1.4210854715202004e-14,
+   "gained_mm": 1.4210854715202004e-14
+  },
+  {
+   "net": "DDR_DQ0",
+   "layer": "B.Cu",
+   "reference_layer": "In4.Cu",
+   "reference_net": "+1V35_VCC_DRAM",
+   "trace_mm": 9.814817362673953,
+   "before_mm": 9.240940698590562,
+   "after_mm": 9.240940698590562,
+   "lost_mm": 0.0,
+   "gained_mm": 0.0
+  },
+  {
+   "net": "DDR_DQ0",
+   "layer": "F.Cu",
+   "reference_layer": "In1.Cu",
+   "reference_net": "GND",
+   "trace_mm": 1.8846474676483482,
+   "before_mm": 1.3334891095870762,
+   "after_mm": 1.3334891095870762,
+   "lost_mm": 0.0,
+   "gained_mm": 0.0
+  },
+  {
+   "net": "DDR_DQ1",
+   "layer": "B.Cu",
+   "reference_layer": "In4.Cu",
+   "reference_net": "+1V35_VCC_DRAM",
+   "trace_mm": 11.736860023462436,
+   "before_mm": 11.161517754535234,
+   "after_mm": 11.161517754535234,
+   "lost_mm": 0.0,
+   "gained_mm": 0.0
+  },
+  {
+   "net": "DDR_DQ1",
+   "layer": "F.Cu",
+   "reference_layer": "In1.Cu",
+   "reference_net": "GND",
+   "trace_mm": 1.030760246934055,
+   "before_mm": 0.479760015616504,
+   "after_mm": 0.479760015616504,
+   "lost_mm": 0.0,
+   "gained_mm": 0.0
+  },
+  {
+   "net": "DDR_DQ10",
+   "layer": "F.Cu",
+   "reference_layer": "In1.Cu",
+   "reference_net": "GND",
+   "trace_mm": 15.578393489556348,
+   "before_mm": 15.578393489556348,
+   "after_mm": 15.578393489556348,
+   "lost_mm": 0.0,
+   "gained_mm": 0.0
+  },
+  {
+   "net": "DDR_DQ11",
+   "layer": "F.Cu",
+   "reference_layer": "In1.Cu",
+   "reference_net": "GND",
+   "trace_mm": 15.916197180226444,
+   "before_mm": 15.916197180226444,
+   "after_mm": 15.916197180226444,
+   "lost_mm": 0.0,
+   "gained_mm": 0.0
+  },
+  {
+   "net": "DDR_DQ12",
+   "layer": "F.Cu",
+   "reference_layer": "In1.Cu",
+   "reference_net": "GND",
+   "trace_mm": 15.188463753491364,
+   "before_mm": 15.188463753491364,
+   "after_mm": 15.188463753491364,
+   "lost_mm": 0.0,
+   "gained_mm": 0.0
+  },
+  {
+   "net": "DDR_DQ13",
+   "layer": "F.Cu",
+   "reference_layer": "In1.Cu",
+   "reference_net": "GND",
+   "trace_mm": 16.785872086216287,
+   "before_mm": 16.785872086216287,
+   "after_mm": 16.785872086216287,
+   "lost_mm": 0.0,
+   "gained_mm": 0.0
+  },
+  {
+   "net": "DDR_DQ14",
+   "layer": "F.Cu",
+   "reference_layer": "In1.Cu",
+   "reference_net": "GND",
+   "trace_mm": 15.332964832697968,
+   "before_mm": 15.332964832697968,
+   "after_mm": 15.332964832697968,
+   "lost_mm": 0.0,
+   "gained_mm": 0.0
+  },
+  {
+   "net": "DDR_DQ15",
+   "layer": "F.Cu",
+   "reference_layer": "In1.Cu",
+   "reference_net": "GND",
+   "trace_mm": 15.068550622970262,
+   "before_mm": 15.068550622970262,
+   "after_mm": 15.068550622970262,
+   "lost_mm": 0.0,
+   "gained_mm": 0.0
+  },
+  {
+   "net": "DDR_DQ2",
+   "layer": "B.Cu",
+   "reference_layer": "In4.Cu",
+   "reference_net": "+1V35_VCC_DRAM",
+   "trace_mm": 11.698743872622206,
+   "before_mm": 11.147743756963441,
+   "after_mm": 11.147743756963441,
+   "lost_mm": 0.0,
+   "gained_mm": 0.0
+  },
+  {
+   "net": "DDR_DQ2",
+   "layer": "F.Cu",
+   "reference_layer": "In1.Cu",
+   "reference_net": "GND",
+   "trace_mm": 0.9992626592192067,
+   "before_mm": 0.4482624279016758,
+   "after_mm": 0.4482624279016758,
+   "lost_mm": 0.0,
+   "gained_mm": 0.0
+  },
+  {
+   "net": "DDR_DQ3",
+   "layer": "B.Cu",
+   "reference_layer": "In4.Cu",
+   "reference_net": "+1V35_VCC_DRAM",
+   "trace_mm": 9.8741329168049,
+   "before_mm": 9.295063245539783,
+   "after_mm": 9.295063245539783,
+   "lost_mm": 0.0,
+   "gained_mm": 0.0
+  },
+  {
+   "net": "DDR_DQ3",
+   "layer": "F.Cu",
+   "reference_layer": "In1.Cu",
+   "reference_net": "GND",
+   "trace_mm": 1.0233809511662513,
+   "before_mm": 0.47238071984868024,
+   "after_mm": 0.47238071984868024,
+   "lost_mm": 0.0,
+   "gained_mm": 0.0
+  },
+  {
+   "net": "DDR_DQ4",
+   "layer": "B.Cu",
+   "reference_layer": "In4.Cu",
+   "reference_net": "+1V35_VCC_DRAM",
+   "trace_mm": 14.591579916352055,
+   "before_mm": 14.01807284756127,
+   "after_mm": 14.01807284756127,
+   "lost_mm": 0.0,
+   "gained_mm": 0.0
+  },
+  {
+   "net": "DDR_DQ4",
+   "layer": "F.Cu",
+   "reference_layer": "In1.Cu",
+   "reference_net": "GND",
+   "trace_mm": 1.1912740359935787,
+   "before_mm": 0.6402070671135316,
+   "after_mm": 0.6402070671135316,
+   "lost_mm": 0.0,
+   "gained_mm": 0.0
+  },
+  {
+   "net": "DDR_DQ5",
+   "layer": "B.Cu",
+   "reference_layer": "In4.Cu",
+   "reference_net": "+1V35_VCC_DRAM",
+   "trace_mm": 10.82377291911335,
+   "before_mm": 10.272771742801252,
+   "after_mm": 10.272771742801252,
+   "lost_mm": 0.0,
+   "gained_mm": 0.0
+  },
+  {
+   "net": "DDR_DQ5",
+   "layer": "F.Cu",
+   "reference_layer": "In1.Cu",
+   "reference_net": "GND",
+   "trace_mm": 0.9758989445056758,
+   "before_mm": 0.4248987131881348,
+   "after_mm": 0.4248987131881348,
+   "lost_mm": 0.0,
+   "gained_mm": 0.0
+  },
+  {
+   "net": "DDR_DQ6",
+   "layer": "B.Cu",
+   "reference_layer": "In4.Cu",
+   "reference_net": "+1V35_VCC_DRAM",
+   "trace_mm": 13.246261339657826,
+   "before_mm": 12.695261223999053,
+   "after_mm": 12.695261223999053,
+   "lost_mm": 0.0,
+   "gained_mm": 0.0
+  },
+  {
+   "net": "DDR_DQ6",
+   "layer": "F.Cu",
+   "reference_layer": "In1.Cu",
+   "reference_net": "GND",
+   "trace_mm": 1.0360351643800756,
+   "before_mm": 0.48496959873579154,
+   "after_mm": 0.48496959873579154,
+   "lost_mm": 0.0,
+   "gained_mm": 0.0
+  },
+  {
+   "net": "DDR_DQ7",
+   "layer": "B.Cu",
+   "reference_layer": "In4.Cu",
+   "reference_net": "+1V35_VCC_DRAM",
+   "retuned": true,
+   "identical_fill": true,
+   "legacy_joins_mm": [
+    [
+     [
+      144.759,
+      106.802
+     ],
+     [
+      144.759429,
+      106.801602
+     ]
+    ],
+    [
+     [
+      144.759,
+      108.361
+     ],
+     [
+      144.759429,
+      108.36091
+     ]
+    ],
+    [
+     [
+      148.279,
+      105.632
+     ],
+     [
+      148.279429,
+      105.631637
+     ]
+    ],
+    [
+     [
+      149.268,
+      104.643
+     ],
+     [
+      149.268361,
+      104.642705
+     ]
+    ]
+   ],
+   "before_trace_mm": 12.660139166697368,
+   "trace_mm": 11.65551512761514,
+   "before_gap_mm": 0.5510015609076583,
+   "after_gap_mm": 0.5510011541341492,
+   "exits": [
+    {
+     "via_mm": [
+      144.959429,
+      108.56091
+     ],
+     "nearest_edge_mm": 0.2754988836073915,
+     "before_mm": 0.27550040677351717,
+     "after_mm": 0.27550000000000807,
+     "hausdorff_mm": 0.1948082058491991
+    },
+    {
+     "via_mm": [
+      152.789429,
+      105.47091
+     ],
+     "nearest_edge_mm": 0.27549955602503523,
+     "before_mm": 0.2755011541341411,
+     "after_mm": 0.2755011541341411,
+     "hausdorff_mm": 0.0
+    }
+   ],
+   "flagged_gap_mm": 0
+  },
+  {
+   "net": "DDR_DQ7",
+   "layer": "F.Cu",
+   "reference_layer": "In1.Cu",
+   "reference_net": "GND",
+   "trace_mm": 1.0865180361560753,
+   "before_mm": 0.5355178048385241,
+   "after_mm": 0.5355178048385241,
+   "lost_mm": 0.0,
+   "gained_mm": 0.0
+  },
+  {
+   "net": "DDR_DQ8",
+   "layer": "F.Cu",
+   "reference_layer": "In1.Cu",
+   "reference_net": "GND",
+   "trace_mm": 15.804054952407022,
+   "before_mm": 15.804054952407022,
+   "after_mm": 15.804054952407022,
+   "lost_mm": 0.0,
+   "gained_mm": 0.0
+  },
+  {
+   "net": "DDR_DQ9",
+   "layer": "F.Cu",
+   "reference_layer": "In1.Cu",
+   "reference_net": "GND",
+   "trace_mm": 15.199830363982874,
+   "before_mm": 15.199830363982874,
+   "after_mm": 15.199830363982874,
+   "lost_mm": 0.0,
+   "gained_mm": 0.0
+  },
+  {
+   "net": "DDR_DQS0_N",
+   "layer": "F.Cu",
+   "reference_layer": "In1.Cu",
+   "reference_net": "GND",
+   "trace_mm": 1.8230567538247304,
+   "before_mm": 1.2294466937406896,
+   "after_mm": 1.2294466937406896,
+   "lost_mm": 0.0,
+   "gained_mm": 0.0
+  },
+  {
+   "net": "DDR_DQS0_N",
+   "layer": "In2.Cu",
+   "reference_layer": "In1.Cu",
+   "reference_net": "GND",
+   "trace_mm": 10.483692369245649,
+   "before_mm": 9.93269072479428,
+   "after_mm": 9.93269072479428,
+   "lost_mm": 0.0,
+   "gained_mm": 0.0
+  },
+  {
+   "net": "DDR_DQS0_N",
+   "layer": "In2.Cu",
+   "reference_layer": "In3.Cu",
+   "reference_net": "GND",
+   "trace_mm": 10.483692369245649,
+   "before_mm": 9.93269072479428,
+   "after_mm": 9.93269072479428,
+   "lost_mm": 0.0,
+   "gained_mm": 0.0
+  },
+  {
+   "net": "DDR_DQS0_P",
+   "layer": "F.Cu",
+   "reference_layer": "In1.Cu",
+   "reference_net": "GND",
+   "trace_mm": 3.0071403422815797,
+   "before_mm": 2.4362236322341086,
+   "after_mm": 2.4362236322341086,
+   "lost_mm": 0.0,
+   "gained_mm": 0.0
+  },
+  {
+   "net": "DDR_DQS0_P",
+   "layer": "In2.Cu",
+   "reference_layer": "In1.Cu",
+   "reference_net": "GND",
+   "trace_mm": 9.52194926687871,
+   "before_mm": 8.956256581740702,
+   "after_mm": 8.956256581740702,
+   "lost_mm": 0.0,
+   "gained_mm": 0.0
+  },
+  {
+   "net": "DDR_DQS0_P",
+   "layer": "In2.Cu",
+   "reference_layer": "In3.Cu",
+   "reference_net": "GND",
+   "trace_mm": 9.52194926687871,
+   "before_mm": 8.956256581740702,
+   "after_mm": 8.956256581740702,
+   "lost_mm": 0.0,
+   "gained_mm": 0.0
+  },
+  {
+   "net": "DDR_DQS1_N",
+   "layer": "B.Cu",
+   "reference_layer": "In4.Cu",
+   "reference_net": "+1V35_VCC_DRAM",
+   "trace_mm": 11.70254543573322,
+   "before_mm": 11.128230882683024,
+   "after_mm": 11.128230882683024,
+   "lost_mm": 1.4210854715202004e-14,
+   "gained_mm": 1.4210854715202004e-14
+  },
+  {
+   "net": "DDR_DQS1_N",
+   "layer": "F.Cu",
+   "reference_layer": "In1.Cu",
+   "reference_net": "GND",
+   "trace_mm": 2.2969409643131997,
+   "before_mm": 1.700544162323638,
+   "after_mm": 1.700544162323638,
+   "lost_mm": 0.0,
+   "gained_mm": 0.0
+  },
+  {
+   "net": "DDR_DQS1_P",
+   "layer": "B.Cu",
+   "reference_layer": "In4.Cu",
+   "reference_net": "+1V35_VCC_DRAM",
+   "trace_mm": 10.453465099430998,
+   "before_mm": 9.866266280464556,
+   "after_mm": 9.866266280464556,
+   "lost_mm": 0.0,
+   "gained_mm": 0.0
+  },
+  {
+   "net": "DDR_DQS1_P",
+   "layer": "F.Cu",
+   "reference_layer": "In1.Cu",
+   "reference_net": "GND",
+   "trace_mm": 3.577376841708131,
+   "before_mm": 2.9809797753716887,
+   "after_mm": 2.9809797753716887,
+   "lost_mm": 0.0,
+   "gained_mm": 0.0
+  },
+  {
+   "net": "DDR_ODT",
+   "layer": "F.Cu",
+   "reference_layer": "In1.Cu",
+   "reference_net": "GND",
+   "trace_mm": 1.1204181089921084,
+   "before_mm": 0.566379067541177,
+   "after_mm": 0.566379067541177,
+   "lost_mm": 0.0,
+   "gained_mm": 0.0
+  },
+  {
+   "net": "DDR_ODT",
+   "layer": "In2.Cu",
+   "reference_layer": "In1.Cu",
+   "reference_net": "GND",
+   "trace_mm": 16.274488519574923,
+   "before_mm": 15.707439823663531,
+   "after_mm": 15.707439823663531,
+   "lost_mm": 0.0,
+   "gained_mm": 0.0
+  },
+  {
+   "net": "DDR_ODT",
+   "layer": "In2.Cu",
+   "reference_layer": "In3.Cu",
+   "reference_net": "GND",
+   "trace_mm": 16.274488519574923,
+   "before_mm": 15.707439823663531,
+   "after_mm": 15.707439823663531,
+   "lost_mm": 0.0,
+   "gained_mm": 0.0
+  },
+  {
+   "net": "DDR_RAS_N",
+   "layer": "B.Cu",
+   "reference_layer": "In4.Cu",
+   "reference_net": "+1V35_VCC_DRAM",
+   "trace_mm": 11.580656964294676,
+   "before_mm": 11.029655434422324,
+   "after_mm": 11.029655434422324,
+   "lost_mm": 0.0,
+   "gained_mm": 0.0
+  },
+  {
+   "net": "DDR_RAS_N",
+   "layer": "F.Cu",
+   "reference_layer": "In1.Cu",
+   "reference_net": "GND",
+   "trace_mm": 0.9989352032797848,
+   "before_mm": 0.44793453778341197,
+   "after_mm": 0.44793453778341197,
+   "lost_mm": 0.0,
+   "gained_mm": 0.0
+  },
+  {
+   "net": "DDR_RST_N",
+   "layer": "B.Cu",
+   "reference_layer": "In4.Cu",
+   "reference_net": "+1V35_VCC_DRAM",
+   "trace_mm": 11.39543968874281,
+   "before_mm": 10.84443957308402,
+   "after_mm": 10.84443957308402,
+   "lost_mm": 0.0,
+   "gained_mm": 0.0
+  },
+  {
+   "net": "DDR_RST_N",
+   "layer": "F.Cu",
+   "reference_layer": "In1.Cu",
+   "reference_net": "GND",
+   "trace_mm": 1.883112539264776,
+   "before_mm": 1.3320144818380042,
+   "after_mm": 1.3320144818380042,
+   "lost_mm": 0.0,
+   "gained_mm": 0.0
+  },
+  {
+   "net": "DDR_VREF",
+   "layer": "B.Cu",
+   "reference_layer": "In4.Cu",
+   "reference_net": "+1V35_VCC_DRAM",
+   "trace_mm": 6.606524968006478,
+   "before_mm": 5.775317059616328,
+   "after_mm": 5.775317059616328,
+   "lost_mm": 0.0,
+   "gained_mm": 0.0
+  },
+  {
+   "net": "DDR_VREF",
+   "layer": "F.Cu",
+   "reference_layer": "In1.Cu",
+   "reference_net": "GND",
+   "trace_mm": 1.298696425316173,
+   "before_mm": 0.7476961939986018,
+   "after_mm": 0.7476961939986018,
+   "lost_mm": 0.0,
+   "gained_mm": 0.0
+  },
+  {
+   "net": "DDR_VREF",
+   "layer": "In2.Cu",
+   "reference_layer": "In1.Cu",
+   "reference_net": "GND",
+   "trace_mm": 8.909062224580744,
+   "before_mm": 8.358062108921981,
+   "after_mm": 8.358062108921981,
+   "lost_mm": 0.0,
+   "gained_mm": 0.0
+  },
+  {
+   "net": "DDR_VREF",
+   "layer": "In2.Cu",
+   "reference_layer": "In3.Cu",
+   "reference_net": "GND",
+   "trace_mm": 8.909062224580744,
+   "before_mm": 8.358062108921981,
+   "after_mm": 8.358062108921981,
+   "lost_mm": 0.0,
+   "gained_mm": 0.0
+  },
+  {
+   "net": "DDR_WE_N",
+   "layer": "B.Cu",
+   "reference_layer": "In4.Cu",
+   "reference_net": "+1V35_VCC_DRAM",
+   "trace_mm": 12.429267942900097,
+   "before_mm": 11.878267827241332,
+   "after_mm": 11.878267827241332,
+   "lost_mm": 0.0,
+   "gained_mm": 0.0
+  },
+  {
+   "net": "DDR_WE_N",
+   "layer": "F.Cu",
+   "reference_layer": "In1.Cu",
+   "reference_net": "GND",
+   "trace_mm": 1.2260002051320715,
+   "before_mm": 0.6707849620761865,
+   "after_mm": 0.6707849620761865,
+   "lost_mm": 0.0,
+   "gained_mm": 0.0
+  },
+  {
+   "net": "DDR_ZQ",
+   "layer": "B.Cu",
+   "reference_layer": "In4.Cu",
+   "reference_net": "+1V35_VCC_DRAM",
+   "trace_mm": 1.48098446964231,
+   "before_mm": 1.2054844696423161,
+   "after_mm": 1.2054844696423161,
+   "lost_mm": 0.0,
+   "gained_mm": 0.0
+  },
+  {
+   "net": "DDR_ZQ",
+   "layer": "F.Cu",
+   "reference_layer": "In1.Cu",
+   "reference_net": "GND",
+   "trace_mm": 1.6930865786510192,
+   "before_mm": 1.4175864629922184,
+   "after_mm": 1.4175864629922184,
+   "lost_mm": 0.0,
+   "gained_mm": 0.0
+  }
+ ],
+ "regressions": [],
+ "passed": true,
+ "scope": "saved fill under locked straight traces, per plane, two-via retunes on identical fills with radial exits and exact new joins, 0.000001 mm length resolution"
+}

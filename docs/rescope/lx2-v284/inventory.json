@@ -1,0 +1,404 @@
+{
+  "saved": {
+    "+3V3_VCC_IO": 17,
+    "+3V3": 12,
+    "+1V8": 9,
+    "+5V": 8,
+    "USB1_DP": 4,
+    "USB1_DM": 4,
+    "/Dual USB-C Power and Data, Status LEDs/USB1_VBUS": 3,
+    "HSDA": 2,
+    "Net-(U1C-FEL)": 2,
+    "BT_UART_RTS_N": 2,
+    "BT_UART_CTS_N": 2,
+    "HSCL": 2,
+    "HTX1_N": 2,
+    "/Dual USB-C Power and Data, Status LEDs/TYPEC1_CC1": 2,
+    "HTX2_P": 2,
+    "HTX2_N": 2,
+    "HTX1_P": 2,
+    "HTX0_P": 2,
+    "HTX0_N": 2,
+    "HTXC_P": 2,
+    "HTXC_N": 2,
+    "PMU_SDA": 2,
+    "HHPD": 2,
+    "EPHY_TXP": 2,
+    "EPHY_TXN": 2,
+    "EPHY_RXP": 2,
+    "LRADC": 2,
+    "USB3_DM": 2,
+    "USB3_DP": 2,
+    "Net-(U1C-VRA1)": 1,
+    "Net-(U1C-AC_VRA1)": 1,
+    "Net-(DP40-Pin_10)": 1,
+    "UART0_RX_PH1": 1,
+    "PMU_IRQ_N": 1,
+    "/Wi-Fi BT AP6212/RF_LINE": 1,
+    "BT_WAKE_AP": 1,
+    "WL_REG_ON": 1,
+    "WL_SDIO_D2": 1,
+    "WL_SDIO_D3": 1,
+    "BT_PCM_DOUT": 1,
+    "BT_PCM_CLK": 1,
+    "BT_PCM_SYNC": 1,
+    "BT_UART_TX": 1,
+    "BT_UART_RX": 1,
+    "/Dual USB-C Power and Data, Status LEDs/TYPEC2_CC2": 1,
+    "Net-(U1B-PG0)": 1,
+    "I2C1_SDA_PI8": 1,
+    "PWM3_PI13": 1,
+    "Net-(DP40-Pin_8)": 1,
+    "UART5_TX_PH2": 1,
+    "GPIO_PI1": 1,
+    "UART5_RX_PH3": 1,
+    "PWM4_PI14": 1,
+    "SPI1_MISO": 1,
+    "I2C0_SDA_PI6": 1,
+    "SPI1_CLK": 1,
+    "I2C2_SDA_PI10": 1,
+    "I2C2_SCL_PI9": 1,
+    "GPIO_PI0": 1,
+    "PWM1_PI11": 1,
+    "PWM2_PI12": 1,
+    "GPIO_PI2": 1,
+    "GPIO_PI16": 1,
+    "GPIO_PI4": 1,
+    "GPIO_PI3": 1,
+    "/Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/HDMI_CEC": 1,
+    "Net-(U1B-PC5)": 1,
+    "Net-(U1C-VRA2)": 1,
+    "Net-(U1A-SZQ)": 1,
+    "HCEC": 1,
+    "SDC0_D0": 1,
+    "SDC0_D1": 1,
+    "SDC0_D2": 1,
+    "Net-(D17-A)": 1,
+    "STATUS_LED": 1,
+    "Net-(U1C-~{RESET})": 1,
+    "/Allwinner H616 SoC Core, 24MHz Clock & SPI0 NOR Boot Flash/SPI0_CLK": 1,
+    "PH10_IR_RX": 1,
+    "Net-(U1C-EPHY_RTX)": 1,
+    "EPHY_RXN": 1,
+    "/Allwinner H616 SoC Core, 24MHz Clock & SPI0 NOR Boot Flash/SPI0_MOSI": 1,
+    "Net-(U1C-DXLDO_OUT)": 1,
+    "UART0_TX_PH0": 1,
+    "LINEOUTL": 1,
+    "Net-(U1C-REXT)": 1,
+    "PWRON": 1,
+    "Net-(U2-RTCLDO)": 1,
+    "AP_RESET_N": 1
+  },
+  "refill": {
+    "+3V3_VCC_IO": 17,
+    "+3V3": 12,
+    "+1V8": 9,
+    "+5V": 8,
+    "USB1_DP": 4,
+    "USB1_DM": 4,
+    "/Dual USB-C Power and Data, Status LEDs/USB1_VBUS": 3,
+    "HSDA": 2,
+    "Net-(U1C-FEL)": 2,
+    "BT_UART_RTS_N": 2,
+    "BT_UART_CTS_N": 2,
+    "HSCL": 2,
+    "HTX1_N": 2,
+    "/Dual USB-C Power and Data, Status LEDs/TYPEC1_CC1": 2,
+    "HTX2_P": 2,
+    "HTX2_N": 2,
+    "HTX1_P": 2,
+    "HTX0_P": 2,
+    "HTX0_N": 2,
+    "HTXC_P": 2,
+    "HTXC_N": 2,
+    "PMU_SDA": 2,
+    "HHPD": 2,
+    "EPHY_TXP": 2,
+    "EPHY_TXN": 2,
+    "EPHY_RXP": 2,
+    "LRADC": 2,
+    "USB3_DM": 2,
+    "USB3_DP": 2,
+    "Net-(U1C-VRA1)": 1,
+    "Net-(U1C-AC_VRA1)": 1,
+    "Net-(DP40-Pin_10)": 1,
+    "UART0_RX_PH1": 1,
+    "PMU_IRQ_N": 1,
+    "/Wi-Fi BT AP6212/RF_LINE": 1,
+    "BT_WAKE_AP": 1,
+    "WL_REG_ON": 1,
+    "WL_SDIO_D2": 1,
+    "WL_SDIO_D3": 1,
+    "BT_PCM_DOUT": 1,
+    "BT_PCM_CLK": 1,
+    "BT_PCM_SYNC": 1,
+    "BT_UART_TX": 1,
+    "BT_UART_RX": 1,
+    "/Dual USB-C Power and Data, Status LEDs/TYPEC2_CC2": 1,
+    "Net-(U1B-PG0)": 1,
+    "I2C1_SDA_PI8": 1,
+    "PWM3_PI13": 1,
+    "Net-(DP40-Pin_8)": 1,
+    "UART5_TX_PH2": 1,
+    "GPIO_PI1": 1,
+    "UART5_RX_PH3": 1,
+    "PWM4_PI14": 1,
+    "SPI1_MISO": 1,
+    "I2C0_SDA_PI6": 1,
+    "SPI1_CLK": 1,
+    "I2C2_SDA_PI10": 1,
+    "I2C2_SCL_PI9": 1,
+    "GPIO_PI0": 1,
+    "PWM1_PI11": 1,
+    "PWM2_PI12": 1,
+    "GPIO_PI2": 1,
+    "GPIO_PI16": 1,
+    "GPIO_PI4": 1,
+    "GPIO_PI3": 1,
+    "/Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/HDMI_CEC": 1,
+    "Net-(U1B-PC5)": 1,
+    "Net-(U1C-VRA2)": 1,
+    "Net-(U1A-SZQ)": 1,
+    "HCEC": 1,
+    "SDC0_D0": 1,
+    "SDC0_D1": 1,
+    "SDC0_D2": 1,
+    "Net-(D17-A)": 1,
+    "STATUS_LED": 1,
+    "Net-(U1C-~{RESET})": 1,
+    "/Allwinner H616 SoC Core, 24MHz Clock & SPI0 NOR Boot Flash/SPI0_CLK": 1,
+    "PH10_IR_RX": 1,
+    "Net-(U1C-EPHY_RTX)": 1,
+    "EPHY_RXN": 1,
+    "/Allwinner H616 SoC Core, 24MHz Clock & SPI0 NOR Boot Flash/SPI0_MOSI": 1,
+    "Net-(U1C-DXLDO_OUT)": 1,
+    "UART0_TX_PH0": 1,
+    "LINEOUTL": 1,
+    "Net-(U1C-REXT)": 1,
+    "PWRON": 1,
+    "Net-(U2-RTCLDO)": 1,
+    "AP_RESET_N": 1
+  },
+  "associated_pads": {
+    "EF_EN": [
+      "U6.1",
+      "RE1.1"
+    ],
+    "EF_OVLO": [
+      "U6.2",
+      "R47.2",
+      "R48.1"
+    ],
+    "unconnected-(U6-AUXOFF-Pad3)": [
+      "U6.3"
+    ],
+    "unconnected-(U6-~{FLT}-Pad4)": [
+      "U6.4"
+    ],
+    "/Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS": [
+      "U6.5",
+      "RE1.2",
+      "R47.1",
+      "ED2.1",
+      "C5.1"
+    ],
+    "+5V": [
+      "U6.6",
+      "U2.2",
+      "U2.17",
+      "U2.20"
+    ],
+    "unconnected-(U6-DVDT-Pad7)": [
+      "U6.7"
+    ],
+    "GND": [
+      "U6.8",
+      "UW1.1",
+      "UW1.3",
+      "UW1.20",
+      "UW1.31",
+      "UW1.33",
+      "UW1.36",
+      "R48.2",
+      "ED2.2",
+      "U2.9",
+      "U2.21",
+      "C5.2"
+    ],
+    "ILIM": [
+      "U6.9"
+    ],
+    "unconnected-(U6-ITIMER-Pad10)": [
+      "U6.10"
+    ],
+    "/Wi-Fi BT AP6212/RF_LINE": [
+      "UW1.2"
+    ],
+    "unconnected-(UW1-NC-Pad4)": [
+      "UW1.4"
+    ],
+    "unconnected-(UW1-NC-Pad5)": [
+      "UW1.5"
+    ],
+    "AP_WAKE_BT": [
+      "UW1.6"
+    ],
+    "BT_WAKE_AP": [
+      "UW1.7"
+    ],
+    "unconnected-(UW1-NC-Pad8)": [
+      "UW1.8"
+    ],
+    "+3V3": [
+      "UW1.9",
+      "UW1.22"
+    ],
+    "/Wi-Fi BT AP6212/WL_XTAL_IN": [
+      "UW1.10"
+    ],
+    "/Wi-Fi BT AP6212/WL_XTAL_OUT": [
+      "UW1.11"
+    ],
+    "WL_REG_ON": [
+      "UW1.12"
+    ],
+    "WL_WAKE_AP": [
+      "UW1.13"
+    ],
+    "WL_SDIO_D2": [
+      "UW1.14"
+    ],
+    "WL_SDIO_D3": [
+      "UW1.15"
+    ],
+    "WL_SDIO_CMD": [
+      "UW1.16"
+    ],
+    "WL_SDIO_CLK": [
+      "UW1.17"
+    ],
+    "WL_SDIO_D0": [
+      "UW1.18"
+    ],
+    "WL_SDIO_D1": [
+      "UW1.19"
+    ],
+    "/Wi-Fi BT AP6212/WL_BUCK_LX": [
+      "UW1.21"
+    ],
+    "/Wi-Fi BT AP6212/WL_BUCK_OUT": [
+      "UW1.23"
+    ],
+    "/Wi-Fi BT AP6212/WL_LPO": [
+      "UW1.24"
+    ],
+    "BT_PCM_DOUT": [
+      "UW1.25"
+    ],
+    "BT_PCM_CLK": [
+      "UW1.26"
+    ],
+    "BT_PCM_DIN": [
+      "UW1.27"
+    ],
+    "BT_PCM_SYNC": [
+      "UW1.28"
+    ],
+    "unconnected-(UW1-NC-Pad29)": [
+      "UW1.29"
+    ],
+    "unconnected-(UW1-NC-Pad30)": [
+      "UW1.30"
+    ],
+    "unconnected-(UW1-NC-Pad32)": [
+      "UW1.32"
+    ],
+    "BT_REG_ON": [
+      "UW1.34"
+    ],
+    "unconnected-(UW1-NC-Pad35)": [
+      "UW1.35"
+    ],
+    "unconnected-(UW1-NC-Pad37)": [
+      "UW1.37"
+    ],
+    "unconnected-(UW1-NC-Pad38)": [
+      "UW1.38"
+    ],
+    "unconnected-(UW1-NC-Pad39)": [
+      "UW1.39"
+    ],
+    "unconnected-(UW1-NC-Pad40)": [
+      "UW1.40"
+    ],
+    "BT_UART_RTS_N": [
+      "UW1.41"
+    ],
+    "BT_UART_TX": [
+      "UW1.42"
+    ],
+    "BT_UART_RX": [
+      "UW1.43"
+    ],
+    "BT_UART_CTS_N": [
+      "UW1.44"
+    ],
+    "unconnected-(UW1-NC-Pad45)": [
+      "UW1.45"
+    ],
+    "unconnected-(UW1-NC-Pad46)": [
+      "UW1.46"
+    ],
+    "unconnected-(UW1-NC-Pad47)": [
+      "UW1.47"
+    ],
+    "+0V9_VDD_CPU": [
+      "U2.1"
+    ],
+    "Net-(U2-LX3)": [
+      "U2.3"
+    ],
+    "+1V35_VCC_DRAM": [
+      "U2.4"
+    ],
+    "PMU_SDA": [
+      "U2.5"
+    ],
+    "PMU_SCK": [
+      "U2.6"
+    ],
+    "Net-(U2-RTCLDO)": [
+      "U2.7"
+    ],
+    "Net-(U2-VREF)": [
+      "U2.8"
+    ],
+    "unconnected-(U2-NC-Pad10)": [
+      "U2.10"
+    ],
+    "PMU_IRQ_N": [
+      "U2.11"
+    ],
+    "+3V3_VCC_IO": [
+      "U2.12"
+    ],
+    "AP_RESET_N": [
+      "U2.13"
+    ],
+    "PWRON": [
+      "U2.14"
+    ],
+    "+1V8": [
+      "U2.15"
+    ],
+    "+0V9_VDD_SYS": [
+      "U2.16"
+    ],
+    "Net-(U2-LX1)": [
+      "U2.18"
+    ],
+    "Net-(U2-LX2)": [
+      "U2.19"
+    ]
+  }
+}

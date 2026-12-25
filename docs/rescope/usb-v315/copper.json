@@ -1,0 +1,600 @@
+{
+  "added": {
+    "+1V8": {
+      "mm": 1.790721,
+      "tracks": 3,
+      "vias": 0,
+      "widths": [
+        0.145
+      ],
+      "layers": [
+        "B.Cu"
+      ]
+    },
+    "+3V3": {
+      "mm": 6.845017,
+      "tracks": 4,
+      "vias": 0,
+      "widths": [
+        0.25
+      ],
+      "layers": [
+        "In2.Cu"
+      ]
+    },
+    "+3V3_VCC_IO": {
+      "mm": 8.811695,
+      "tracks": 9,
+      "vias": 0,
+      "widths": [
+        0.17
+      ],
+      "layers": [
+        "B.Cu"
+      ]
+    },
+    "+5V": {
+      "mm": 7.549576,
+      "tracks": 9,
+      "vias": 1,
+      "widths": [
+        0.12,
+        0.4
+      ],
+      "layers": [
+        "B.Cu",
+        "In4.Cu"
+      ]
+    },
+    "/Dual USB-C Power and Data, Status LEDs/TYPEC1_CC2": {
+      "mm": 2.872769,
+      "tracks": 6,
+      "vias": 1,
+      "widths": [
+        0.12
+      ],
+      "layers": [
+        "B.Cu",
+        "F.Cu"
+      ]
+    },
+    "/Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS": {
+      "mm": 0.954465,
+      "tracks": 2,
+      "vias": 0,
+      "widths": [
+        0.25
+      ],
+      "layers": [
+        "B.Cu"
+      ]
+    },
+    "/Dual USB-C Power and Data, Status LEDs/TYPEC2_CC1": {
+      "mm": 4.387968,
+      "tracks": 4,
+      "vias": 1,
+      "widths": [
+        0.13
+      ],
+      "layers": [
+        "F.Cu",
+        "In2.Cu"
+      ]
+    },
+    "/Dual USB-C Power and Data, Status LEDs/TYPEC2_CC2": {
+      "mm": 6.848635,
+      "tracks": 6,
+      "vias": 1,
+      "widths": [
+        0.13
+      ],
+      "layers": [
+        "F.Cu",
+        "In2.Cu"
+      ]
+    },
+    "/Dual USB-C Power and Data, Status LEDs/USB1_VBUS": {
+      "mm": 5.204752,
+      "tracks": 11,
+      "vias": 1,
+      "widths": [
+        0.16,
+        0.2,
+        0.22,
+        0.25
+      ],
+      "layers": [
+        "B.Cu",
+        "F.Cu",
+        "In2.Cu"
+      ]
+    },
+    "EF_EN": {
+      "mm": 1.273614,
+      "tracks": 2,
+      "vias": 0,
+      "widths": [
+        0.13
+      ],
+      "layers": [
+        "B.Cu"
+      ]
+    },
+    "GND": {
+      "mm": 4.513699,
+      "tracks": 11,
+      "vias": 7,
+      "widths": [
+        0.1,
+        0.16,
+        0.18,
+        0.2
+      ],
+      "layers": [
+        "B.Cu",
+        "F.Cu"
+      ]
+    },
+    "HHPD": {
+      "mm": 6.594741,
+      "tracks": 7,
+      "vias": 0,
+      "widths": [
+        0.13
+      ],
+      "layers": [
+        "In4.Cu"
+      ]
+    },
+    "LINEOUTR": {
+      "mm": 11.452697,
+      "tracks": 14,
+      "vias": 1,
+      "widths": [
+        0.1,
+        0.117
+      ],
+      "layers": [
+        "F.Cu",
+        "In2.Cu"
+      ]
+    },
+    "Net-(U1C-REXT)": {
+      "mm": 2.091726,
+      "tracks": 4,
+      "vias": 1,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "B.Cu",
+        "F.Cu"
+      ]
+    },
+    "Net-(U4-ILIM)": {
+      "mm": 1.096705,
+      "tracks": 2,
+      "vias": 0,
+      "widths": [
+        0.13
+      ],
+      "layers": [
+        "B.Cu"
+      ]
+    },
+    "SDC0_D2": {
+      "mm": 2.39321,
+      "tracks": 4,
+      "vias": 0,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "B.Cu"
+      ]
+    },
+    "TV_OUT": {
+      "mm": 6.252984,
+      "tracks": 6,
+      "vias": 1,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "F.Cu",
+        "In2.Cu"
+      ]
+    },
+    "USB0_DM": {
+      "mm": 13.096427,
+      "tracks": 18,
+      "vias": 1,
+      "widths": [
+        0.1,
+        0.104,
+        0.13,
+        0.145
+      ],
+      "layers": [
+        "B.Cu",
+        "F.Cu",
+        "In2.Cu"
+      ]
+    },
+    "USB0_DP": {
+      "mm": 11.150103,
+      "tracks": 13,
+      "vias": 1,
+      "widths": [
+        0.1,
+        0.104,
+        0.13,
+        0.145
+      ],
+      "layers": [
+        "B.Cu",
+        "F.Cu",
+        "In2.Cu"
+      ]
+    },
+    "USB1_DM": {
+      "mm": 11.41922,
+      "tracks": 19,
+      "vias": 2,
+      "widths": [
+        0.1,
+        0.11,
+        0.115,
+        0.13,
+        0.145
+      ],
+      "layers": [
+        "B.Cu",
+        "F.Cu",
+        "In2.Cu"
+      ]
+    },
+    "USB1_DP": {
+      "mm": 11.456817,
+      "tracks": 17,
+      "vias": 2,
+      "widths": [
+        0.1,
+        0.115,
+        0.13,
+        0.145
+      ],
+      "layers": [
+        "B.Cu",
+        "F.Cu",
+        "In2.Cu"
+      ]
+    }
+  },
+  "removed": {
+    "+1V8": {
+      "mm": 1.790721,
+      "tracks": 3,
+      "vias": 0,
+      "widths": [
+        0.16
+      ],
+      "layers": [
+        "B.Cu"
+      ]
+    },
+    "+3V3": {
+      "mm": 7.267514,
+      "tracks": 3,
+      "vias": 0,
+      "widths": [
+        0.25
+      ],
+      "layers": [
+        "In2.Cu"
+      ]
+    },
+    "+3V3_VCC_IO": {
+      "mm": 8.25658,
+      "tracks": 8,
+      "vias": 0,
+      "widths": [
+        0.09,
+        0.15,
+        0.16
+      ],
+      "layers": [
+        "B.Cu"
+      ]
+    },
+    "+5V": {
+      "mm": 7.966661,
+      "tracks": 11,
+      "vias": 1,
+      "widths": [
+        0.12,
+        0.2,
+        0.4
+      ],
+      "layers": [
+        "B.Cu",
+        "In4.Cu"
+      ]
+    },
+    "/Dual USB-C Power and Data, Status LEDs/TYPEC1_CC2": {
+      "mm": 3.643966,
+      "tracks": 8,
+      "vias": 1,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "B.Cu",
+        "F.Cu"
+      ]
+    },
+    "/Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS": {
+      "mm": 1.302491,
+      "tracks": 1,
+      "vias": 0,
+      "widths": [
+        0.25
+      ],
+      "layers": [
+        "B.Cu"
+      ]
+    },
+    "/Dual USB-C Power and Data, Status LEDs/TYPEC2_CC1": {
+      "mm": 6.102515,
+      "tracks": 6,
+      "vias": 1,
+      "widths": [
+        0.09,
+        0.1
+      ],
+      "layers": [
+        "F.Cu",
+        "In2.Cu"
+      ]
+    },
+    "/Dual USB-C Power and Data, Status LEDs/TYPEC2_CC2": {
+      "mm": 6.508021,
+      "tracks": 4,
+      "vias": 1,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "F.Cu",
+        "In2.Cu"
+      ]
+    },
+    "/Dual USB-C Power and Data, Status LEDs/USB1_VBUS": {
+      "mm": 5.069113,
+      "tracks": 5,
+      "vias": 1,
+      "widths": [
+        0.09,
+        0.25
+      ],
+      "layers": [
+        "B.Cu",
+        "F.Cu",
+        "In2.Cu"
+      ]
+    },
+    "EF_EN": {
+      "mm": 1.449569,
+      "tracks": 1,
+      "vias": 0,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "B.Cu"
+      ]
+    },
+    "GND": {
+      "mm": 3.274239,
+      "tracks": 5,
+      "vias": 3,
+      "widths": [
+        0.1,
+        0.18,
+        0.2
+      ],
+      "layers": [
+        "B.Cu",
+        "F.Cu"
+      ]
+    },
+    "HHPD": {
+      "mm": 7.416284,
+      "tracks": 7,
+      "vias": 0,
+      "widths": [
+        0.09,
+        0.1
+      ],
+      "layers": [
+        "B.Cu"
+      ]
+    },
+    "LINEOUTR": {
+      "mm": 8.597852,
+      "tracks": 6,
+      "vias": 1,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "F.Cu",
+        "In2.Cu"
+      ]
+    },
+    "Net-(U1C-REXT)": {
+      "mm": 2.091726,
+      "tracks": 3,
+      "vias": 1,
+      "widths": [
+        0.09
+      ],
+      "layers": [
+        "B.Cu",
+        "F.Cu"
+      ]
+    },
+    "Net-(U4-ILIM)": {
+      "mm": 0.674621,
+      "tracks": 1,
+      "vias": 0,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "B.Cu"
+      ]
+    },
+    "SDC0_D2": {
+      "mm": 2.393219,
+      "tracks": 2,
+      "vias": 0,
+      "widths": [
+        0.09
+      ],
+      "layers": [
+        "B.Cu"
+      ]
+    },
+    "TV_OUT": {
+      "mm": 5.706209,
+      "tracks": 3,
+      "vias": 1,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "F.Cu",
+        "In2.Cu"
+      ]
+    },
+    "USB0_DM": {
+      "mm": 9.733355,
+      "tracks": 10,
+      "vias": 2,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "B.Cu",
+        "F.Cu",
+        "In2.Cu"
+      ]
+    },
+    "USB0_DP": {
+      "mm": 12.173051,
+      "tracks": 12,
+      "vias": 2,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "B.Cu",
+        "F.Cu",
+        "In2.Cu"
+      ]
+    }
+  },
+  "from_files": {
+    "tau-zero-rpi-clone-bom.csv": "19d92b1ffd8bd0ac528a9e227211ee97eb836ba2836e5578fee16437d70435ab",
+    "tau-zero-rpi-clone-cpl.csv": "3ac960fb407ac8adec5aefd040658ff5c082e8a593b3cc310e7f7f787703909b",
+    "tau-zero-rpi-clone-gerbers.zip": "113245625cadd13f0667821d43c2c59ab2136e38d6e8538e16745e2fa3f02c22"
+  },
+  "to_files": {
+    "tau-zero-rpi-clone-bom.csv": "716cb7592b0ac9313e1920048c7cb5ed3a4345fdf522d793968279b76d937e4f",
+    "tau-zero-rpi-clone-cpl.csv": "0b4b883cd17a176c628da8c6b50ae0288e8c87bae14b8eb7918d46784c970b09",
+    "tau-zero-rpi-clone-gerbers.zip": "02f8dcad0a6ca7a6f0e94e8aa96743e911c5b44c318892a53df9266ab32e8617"
+  },
+  "cpl_changes": {
+    "ED11": [
+      {
+        "Designator": "ED11",
+        "Mid X": "127.6500mm",
+        "Mid Y": "-96.1500mm",
+        "Layer": "Bottom",
+        "Rotation": "0.0"
+      },
+      {
+        "Designator": "ED11",
+        "Mid X": "127.4700mm",
+        "Mid Y": "-96.1500mm",
+        "Layer": "Bottom",
+        "Rotation": "0.0"
+      }
+    ],
+    "ED12": [
+      {
+        "Designator": "ED12",
+        "Mid X": "140.0000mm",
+        "Mid Y": "-96.8000mm",
+        "Layer": "Bottom",
+        "Rotation": "180.0"
+      },
+      {
+        "Designator": "ED12",
+        "Mid X": "139.5900mm",
+        "Mid Y": "-96.1500mm",
+        "Layer": "Bottom",
+        "Rotation": "180.0"
+      }
+    ],
+    "R45": [
+      {
+        "Designator": "R45",
+        "Mid X": "138.2560mm",
+        "Mid Y": "-94.1250mm",
+        "Layer": "Bottom",
+        "Rotation": "90.0"
+      },
+      {
+        "Designator": "R45",
+        "Mid X": "137.8300mm",
+        "Mid Y": "-94.0400mm",
+        "Layer": "Bottom",
+        "Rotation": "90.0"
+      }
+    ],
+    "RE1": [
+      {
+        "Designator": "RE1",
+        "Mid X": "138.0630mm",
+        "Mid Y": "-95.2800mm",
+        "Layer": "Bottom",
+        "Rotation": "270.0"
+      },
+      {
+        "Designator": "RE1",
+        "Mid X": "137.4300mm",
+        "Mid Y": "-95.3600mm",
+        "Layer": "Bottom",
+        "Rotation": "270.0"
+      }
+    ],
+    "RP2": [
+      {
+        "Designator": "RP2",
+        "Mid X": "125.6500mm",
+        "Mid Y": "-96.1500mm",
+        "Layer": "Bottom",
+        "Rotation": "0.0"
+      },
+      {
+        "Designator": "RP2",
+        "Mid X": "125.1800mm",
+        "Mid Y": "-96.1500mm",
+        "Layer": "Bottom",
+        "Rotation": "0.0"
+      }
+    ]
+  }
+}

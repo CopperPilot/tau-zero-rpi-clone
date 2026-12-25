@@ -1,0 +1,412 @@
+{
+  "id": "antenna",
+  "stage": "electrical",
+  "title": "AP6212 RF launch",
+  "status": "FAIL",
+  "findings": [
+    {
+      "severity": "error",
+      "message": "[RF] 0.921616 mm² of unexpected copper in antenna clearance",
+      "where": "F.Cu",
+      "fix": "Inspect the listed objects and refill all layers"
+    },
+    {
+      "severity": "error",
+      "message": "[RF] 12.7001 mm² of unexpected copper in antenna clearance",
+      "where": "In1.Cu",
+      "fix": "Inspect the listed objects and refill all layers"
+    },
+    {
+      "severity": "error",
+      "message": "[RF] 1.56875 mm² of unexpected copper in antenna clearance",
+      "where": "In2.Cu",
+      "fix": "Inspect the listed objects and refill all layers"
+    },
+    {
+      "severity": "error",
+      "message": "[RF] 12.7001 mm² of unexpected copper in antenna clearance",
+      "where": "In3.Cu",
+      "fix": "Inspect the listed objects and refill all layers"
+    },
+    {
+      "severity": "error",
+      "message": "[RF] Incomplete antenna copper projection: Missing saved fill on In4.Cu for zone b7c65abb-b31c-49c4-8622-49d33094e024 (+3V3_VCC_IO)",
+      "where": "In4.Cu",
+      "fix": ""
+    },
+    {
+      "severity": "error",
+      "message": "[RF] 5 known intersections of unexpected copper in antenna clearance",
+      "where": "In4.Cu",
+      "fix": "Inspect the listed objects and refill all layers"
+    },
+    {
+      "severity": "error",
+      "message": "[RF] 2.8399 mm² of unexpected copper in antenna clearance",
+      "where": "B.Cu",
+      "fix": "Inspect the listed objects and refill all layers"
+    },
+    {
+      "severity": "error",
+      "message": "[RF] RF line branches or lacks two endpoints",
+      "where": "ANT1",
+      "fix": ""
+    }
+  ],
+  "metrics": {
+    "rf_path": {
+      "profile": {
+        "source": "Johanson 2450AT07A0100001T Rev 4.1 p3. Nominal board window and assigned launch envelopes. 45 degree bend screen and full width projection are engineering choices.",
+        "sha256": "a674145a8f7ff6bb5fa144655aa2afd716e1a80f1dd172ce9a3c344b40e906ab",
+        "antenna": "ANT1",
+        "window_mm": [
+          145.5,
+          90.0,
+          150.5,
+          93.0
+        ],
+        "terminals": {
+          "1": [
+            "/Wi-Fi BT AP6212/ANT_FEED",
+            [
+              146.625,
+              91.15
+            ]
+          ],
+          "2": [
+            "GND",
+            [
+              146.625,
+              90.55
+            ]
+          ],
+          "3": [
+            "GND",
+            [
+              146.275,
+              90.55
+            ]
+          ],
+          "4": [
+            "/Wi-Fi BT AP6212/ANT_FEED",
+            [
+              146.275,
+              91.15
+            ]
+          ]
+        },
+        "launch_mm": {
+          "GND": [
+            145.5,
+            90.39,
+            146.8,
+            90.71
+          ],
+          "/Wi-Fi BT AP6212/ANT_FEED": [
+            145.5,
+            90.988,
+            146.8,
+            91.93
+          ]
+        },
+        "line": "/Wi-Fi BT AP6212/RF_LINE",
+        "endpoints": [
+          "UW1.2",
+          "R10.1"
+        ],
+        "width_mm": 0.155,
+        "reference": "In1.Cu",
+        "ground": "GND",
+        "max_bend_deg": 45.0
+      },
+      "aperture": {
+        "F.Cu": {
+          "complete": true,
+          "unexpected_mm2": 0.921616287,
+          "conflicts": [
+            {
+              "kind": "track",
+              "net": "+3V3",
+              "object": "2f861a52-2e38-4b14-a01d-3e963b4726ca",
+              "area_mm2": 0.37532784
+            },
+            {
+              "kind": "track",
+              "net": "/Dual USB-C Power and Data, Status LEDs/TYPEC2_CC1",
+              "object": "58ba7093-904a-4210-97dd-bc3cbc99be53",
+              "area_mm2": 0.045175414
+            },
+            {
+              "kind": "via",
+              "net": "GND",
+              "object": "6260de18-7b0f-432c-b55c-b3197a3fbc97",
+              "area_mm2": 0.158979265
+            },
+            {
+              "kind": "via",
+              "net": "GND",
+              "object": "b6b5f1df-526c-47bf-a172-15a7230b5d2f",
+              "area_mm2": 0.158979265
+            },
+            {
+              "kind": "via",
+              "net": "+3V3",
+              "object": "d9648057-a83e-4548-b685-c467395e570e",
+              "area_mm2": 0.158979265
+            },
+            {
+              "kind": "via",
+              "net": "/Dual USB-C Power and Data, Status LEDs/TYPEC2_CC1",
+              "object": "287164b7-a2b7-4b9a-8206-d2322ccf1424",
+              "area_mm2": 0.125613246
+            }
+          ]
+        },
+        "In1.Cu": {
+          "complete": true,
+          "unexpected_mm2": 12.700115459,
+          "conflicts": [
+            {
+              "kind": "via",
+              "net": "GND",
+              "object": "6260de18-7b0f-432c-b55c-b3197a3fbc97",
+              "area_mm2": 0.158979265
+            },
+            {
+              "kind": "via",
+              "net": "GND",
+              "object": "b6b5f1df-526c-47bf-a172-15a7230b5d2f",
+              "area_mm2": 0.158979265
+            },
+            {
+              "kind": "via",
+              "net": "+3V3",
+              "object": "d9648057-a83e-4548-b685-c467395e570e",
+              "area_mm2": 0.158979265
+            },
+            {
+              "kind": "via",
+              "net": "/Dual USB-C Power and Data, Status LEDs/TYPEC2_CC1",
+              "object": "287164b7-a2b7-4b9a-8206-d2322ccf1424",
+              "area_mm2": 0.125613246
+            },
+            {
+              "kind": "zone",
+              "net": "GND",
+              "object": "8c791d78-b3d8-45a0-895a-afa53c186910",
+              "area_mm2": 12.415522948
+            }
+          ]
+        },
+        "In2.Cu": {
+          "complete": true,
+          "unexpected_mm2": 1.568745095,
+          "conflicts": [
+            {
+              "kind": "track",
+              "net": "/Dual USB-C Power and Data, Status LEDs/TYPEC2_CC1",
+              "object": "682bfd6c-a3aa-4e2f-aa17-223255a78186",
+              "area_mm2": 0.435175414
+            },
+            {
+              "kind": "track",
+              "net": "/Dual USB-C Power and Data, Status LEDs/TYPEC2_CC1",
+              "object": "e57014ab-288e-4f5c-9b0a-7bf8b2a9ba5f",
+              "area_mm2": 0.046741701
+            },
+            {
+              "kind": "track",
+              "net": "/Dual USB-C Power and Data, Status LEDs/TYPEC2_CC2",
+              "object": "21fb6fe0-da3b-493f-91bc-3b4e73c42b83",
+              "area_mm2": 0.058372636
+            },
+            {
+              "kind": "track",
+              "net": "/Dual USB-C Power and Data, Status LEDs/TYPEC2_CC2",
+              "object": "c23c8369-9358-408e-b4b5-d7b22f9ef663",
+              "area_mm2": 0.465425414
+            },
+            {
+              "kind": "via",
+              "net": "GND",
+              "object": "6260de18-7b0f-432c-b55c-b3197a3fbc97",
+              "area_mm2": 0.158979265
+            },
+            {
+              "kind": "via",
+              "net": "GND",
+              "object": "b6b5f1df-526c-47bf-a172-15a7230b5d2f",
+              "area_mm2": 0.158979265
+            },
+            {
+              "kind": "via",
+              "net": "+3V3",
+              "object": "d9648057-a83e-4548-b685-c467395e570e",
+              "area_mm2": 0.158979265
+            },
+            {
+              "kind": "via",
+              "net": "/Dual USB-C Power and Data, Status LEDs/TYPEC2_CC1",
+              "object": "287164b7-a2b7-4b9a-8206-d2322ccf1424",
+              "area_mm2": 0.125613246
+            }
+          ]
+        },
+        "In3.Cu": {
+          "complete": true,
+          "unexpected_mm2": 12.700115459,
+          "conflicts": [
+            {
+              "kind": "via",
+              "net": "GND",
+              "object": "6260de18-7b0f-432c-b55c-b3197a3fbc97",
+              "area_mm2": 0.158979265
+            },
+            {
+              "kind": "via",
+              "net": "GND",
+              "object": "b6b5f1df-526c-47bf-a172-15a7230b5d2f",
+              "area_mm2": 0.158979265
+            },
+            {
+              "kind": "via",
+              "net": "+3V3",
+              "object": "d9648057-a83e-4548-b685-c467395e570e",
+              "area_mm2": 0.158979265
+            },
+            {
+              "kind": "via",
+              "net": "/Dual USB-C Power and Data, Status LEDs/TYPEC2_CC1",
+              "object": "287164b7-a2b7-4b9a-8206-d2322ccf1424",
+              "area_mm2": 0.125613246
+            },
+            {
+              "kind": "zone",
+              "net": "GND",
+              "object": "c4f81e13-3977-41d9-a424-603227796677",
+              "area_mm2": 12.415522948
+            }
+          ]
+        },
+        "In4.Cu": {
+          "complete": false,
+          "unexpected_mm2": null,
+          "conflicts": [
+            {
+              "kind": "via",
+              "net": "GND",
+              "object": "6260de18-7b0f-432c-b55c-b3197a3fbc97",
+              "area_mm2": 0.158979265
+            },
+            {
+              "kind": "via",
+              "net": "GND",
+              "object": "b6b5f1df-526c-47bf-a172-15a7230b5d2f",
+              "area_mm2": 0.158979265
+            },
+            {
+              "kind": "via",
+              "net": "+3V3",
+              "object": "d9648057-a83e-4548-b685-c467395e570e",
+              "area_mm2": 0.158979265
+            },
+            {
+              "kind": "via",
+              "net": "/Dual USB-C Power and Data, Status LEDs/TYPEC2_CC1",
+              "object": "287164b7-a2b7-4b9a-8206-d2322ccf1424",
+              "area_mm2": 0.125613246
+            },
+            {
+              "kind": "zone",
+              "net": "+3V3",
+              "object": "65c84d86-d90f-4333-829b-d11fb7fbf9d1",
+              "area_mm2": 11.424022921
+            }
+          ],
+          "error": "Missing saved fill on In4.Cu for zone b7c65abb-b31c-49c4-8622-49d33094e024 (+3V3_VCC_IO)"
+        },
+        "B.Cu": {
+          "complete": true,
+          "unexpected_mm2": 2.839895433,
+          "conflicts": [
+            {
+              "kind": "track",
+              "net": "+3V3_VCC_IO",
+              "object": "53e562cc-700e-4c42-a39d-96bd894db230",
+              "area_mm2": 0.673914363
+            },
+            {
+              "kind": "track",
+              "net": "+3V3_VCC_IO",
+              "object": "7cd38d82-5490-40fa-83be-12393e23104c",
+              "area_mm2": 0.028454395
+            },
+            {
+              "kind": "track",
+              "net": "+3V3_VCC_IO",
+              "object": "d5719b32-d38c-44fb-a3d6-589af74720b9",
+              "area_mm2": 0.031636375
+            },
+            {
+              "kind": "track",
+              "net": "/Dual USB-C Power and Data, Status LEDs/HOST_ID",
+              "object": "6cdd3442-ef03-41b2-83d4-d966026a288d",
+              "area_mm2": 0.212360251
+            },
+            {
+              "kind": "track",
+              "net": "/Dual USB-C Power and Data, Status LEDs/HOST_ID",
+              "object": "927b2aa3-6663-4c53-b91d-c535e7aaa7af",
+              "area_mm2": 0.283245414
+            },
+            {
+              "kind": "track",
+              "net": "/Dual USB-C Power and Data, Status LEDs/HOST_ID",
+              "object": "eda4ff88-4a04-49c9-8bac-f98acf2e8623",
+              "area_mm2": 0.052020828
+            },
+            {
+              "kind": "via",
+              "net": "GND",
+              "object": "6260de18-7b0f-432c-b55c-b3197a3fbc97",
+              "area_mm2": 0.158979265
+            },
+            {
+              "kind": "via",
+              "net": "GND",
+              "object": "b6b5f1df-526c-47bf-a172-15a7230b5d2f",
+              "area_mm2": 0.158979265
+            },
+            {
+              "kind": "via",
+              "net": "+3V3",
+              "object": "d9648057-a83e-4548-b685-c467395e570e",
+              "area_mm2": 0.158979265
+            },
+            {
+              "kind": "via",
+              "net": "/Dual USB-C Power and Data, Status LEDs/TYPEC2_CC1",
+              "object": "287164b7-a2b7-4b9a-8206-d2322ccf1424",
+              "area_mm2": 0.125613246
+            },
+            {
+              "kind": "pad",
+              "net": "/Dual USB-C Power and Data, Status LEDs/HOST_ID",
+              "object": "Q2.1",
+              "area_mm2": 0.6
+            },
+            {
+              "kind": "pad",
+              "net": "+3V3",
+              "object": "Q2.2",
+              "area_mm2": 0.6
+            }
+          ]
+        }
+      }
+    }
+  },
+  "evidence": [],
+  "seconds": 0.0,
+  "board_sha256": "bd9555073f0bc1add50a97fae92a2d232d8efaae0063545d22c7391b78881e11"
+}

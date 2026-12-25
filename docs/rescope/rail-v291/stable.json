@@ -1,0 +1,1 @@
+{"mode": "saved_to_refill", "connections": [{"pads": ["U1.D11", "U1.D12"], "missing": [], "connected": true}, {"pads": ["U1.D18", "U1.H17"], "missing": [], "connected": true}], "pads": 1062, "groups_before": 452, "net_changes": [], "joins": [], "groups_after": 452, "splits": [], "stable": true}

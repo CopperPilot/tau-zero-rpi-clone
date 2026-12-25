@@ -1,0 +1,101 @@
+{
+  "sha256": "bd9555073f0bc1add50a97fae92a2d232d8efaae0063545d22c7391b78881e11",
+  "contacts": {
+    "mode": "saved_to_refill",
+    "connections": [
+      {
+        "pads": [
+          "U1.D5",
+          "DP40.28"
+        ],
+        "missing": [],
+        "connected": true
+      },
+      {
+        "pads": [
+          "U1.L5",
+          "DP40.27"
+        ],
+        "missing": [],
+        "connected": true
+      }
+    ],
+    "pads": 1064,
+    "groups_before": 390,
+    "net_changes": [],
+    "joins": [],
+    "groups_after": 390,
+    "splits": [],
+    "stable": true
+  },
+  "centerline_mm": {
+    "I2C2_SDA_PI10": [
+      {
+        "layer": "F.Cu",
+        "reference": "In1.Cu",
+        "net": "GND",
+        "length": 12.030569832778598,
+        "over": 9.915668171776847,
+        "uncovered": 2.1149016610017495
+      },
+      {
+        "layer": "In2.Cu",
+        "reference": "In1.Cu",
+        "net": "GND",
+        "length": 1.8104446224960322,
+        "over": 1.25212182121461,
+        "uncovered": 0.5583228012814222
+      },
+      {
+        "layer": "In2.Cu",
+        "reference": "In3.Cu",
+        "net": "GND",
+        "length": 1.8104446224960322,
+        "over": 1.25212182121461,
+        "uncovered": 0.5583228012814222
+      }
+    ],
+    "I2C2_SCL_PI9": [
+      {
+        "layer": "F.Cu",
+        "reference": "In1.Cu",
+        "net": "GND",
+        "length": 3.363552129272144,
+        "over": 3.0880521292721363,
+        "uncovered": 0.27550000000000807
+      },
+      {
+        "layer": "In2.Cu",
+        "reference": "In1.Cu",
+        "net": "GND",
+        "length": 4.688351365237926,
+        "over": 4.037351385818186,
+        "uncovered": 0.6509999794197396
+      },
+      {
+        "layer": "In2.Cu",
+        "reference": "In3.Cu",
+        "net": "GND",
+        "length": 4.688351365237926,
+        "over": 4.037351385818186,
+        "uncovered": 0.6509999794197396
+      },
+      {
+        "layer": "B.Cu",
+        "reference": "In4.Cu",
+        "net": "+3V3",
+        "length": 6.021312947077551,
+        "over": 3.1823396017212757,
+        "uncovered": 2.838973345356275
+      },
+      {
+        "layer": "B.Cu",
+        "reference": "In3.Cu",
+        "net": "GND",
+        "length": 6.021312947077551,
+        "over": 4.195236213055367,
+        "uncovered": 1.826076734022184
+      }
+    ]
+  }
+}

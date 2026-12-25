@@ -1,0 +1,3684 @@
+{
+  "id": "board.via_lands",
+  "stage": "electrical",
+  "title": "Through-via bores and rings at surface-mount lands",
+  "status": "PASS",
+  "findings": [],
+  "metrics": {
+    "via_spacing": {
+      "min_mm": 0.1,
+      "review_mm": 0.15,
+      "below_min": 0,
+      "same_net_below_min": 0,
+      "review": 24,
+      "pairs": [
+        {
+          "indices": [
+            106,
+            196
+          ],
+          "uuids": [
+            "6b3dd209-1ac0-45b6-b971-2d936ce97b54",
+            "c21c5ad8-11fe-452d-9057-a7a8ccb40ab9"
+          ],
+          "nets": [
+            "GND",
+            "GND"
+          ],
+          "same_net": true,
+          "xy_mm": [
+            [
+              128.222,
+              97.13
+            ],
+            [
+              128.66,
+              97.22
+            ]
+          ],
+          "diameters_mm": [
+            0.3,
+            0.3
+          ],
+          "gap_mm": 0.147150981,
+          "bores_mm": 0.297150981,
+          "band": "review"
+        },
+        {
+          "indices": [
+            128,
+            413
+          ],
+          "uuids": [
+            "7e59e71f-457d-40a3-ad71-45b86b21778a",
+            "5e7890cf-c018-4e20-a7fb-2d43f46b6099"
+          ],
+          "nets": [
+            "GND",
+            "AP_WAKE_BT"
+          ],
+          "same_net": false,
+          "xy_mm": [
+            [
+              134.72,
+              109.95
+            ],
+            [
+              134.3275,
+              110.3412
+            ]
+          ],
+          "diameters_mm": [
+            0.45,
+            0.4
+          ],
+          "gap_mm": 0.129160347,
+          "bores_mm": 0.329160347,
+          "band": "review"
+        },
+        {
+          "indices": [
+            128,
+            533
+          ],
+          "uuids": [
+            "7e59e71f-457d-40a3-ad71-45b86b21778a",
+            "144816b4-e64a-443c-9541-76332907735e"
+          ],
+          "nets": [
+            "GND",
+            "+0V9_VDD_SYS"
+          ],
+          "same_net": false,
+          "xy_mm": [
+            [
+              134.72,
+              109.95
+            ],
+            [
+              134.33,
+              109.5
+            ]
+          ],
+          "diameters_mm": [
+            0.45,
+            0.45
+          ],
+          "gap_mm": 0.145482997,
+          "bores_mm": 0.345482997,
+          "band": "review"
+        },
+        {
+          "indices": [
+            130,
+            615
+          ],
+          "uuids": [
+            "80a57d78-e926-4979-91b5-b9dbf78dea2f",
+            "9a281285-14a0-47e6-939a-3282b95bdf77"
+          ],
+          "nets": [
+            "GND",
+            "LINEOUTL"
+          ],
+          "same_net": false,
+          "xy_mm": [
+            [
+              119.37,
+              109.25
+            ],
+            [
+              118.9232,
+              108.9173
+            ]
+          ],
+          "diameters_mm": [
+            0.45,
+            0.4
+          ],
+          "gap_mm": 0.132063309,
+          "bores_mm": 0.332063309,
+          "band": "review"
+        },
+        {
+          "indices": [
+            142,
+            375
+          ],
+          "uuids": [
+            "8d1c0536-52e2-414b-b81b-bf7ef1860bd1",
+            "8fd934c8-eaf5-42de-98fa-f61b7bb46fe4"
+          ],
+          "nets": [
+            "GND",
+            "DDR_WE_N"
+          ],
+          "same_net": false,
+          "xy_mm": [
+            [
+              155.849429,
+              102.65091
+            ],
+            [
+              156.135545,
+              103.060041
+            ]
+          ],
+          "diameters_mm": [
+            0.35,
+            0.35
+          ],
+          "gap_mm": 0.149249978,
+          "bores_mm": 0.349249978,
+          "band": "review"
+        },
+        {
+          "indices": [
+            142,
+            379
+          ],
+          "uuids": [
+            "8d1c0536-52e2-414b-b81b-bf7ef1860bd1",
+            "06c3f613-dd06-44ad-8ec4-de2f98b9c5d8"
+          ],
+          "nets": [
+            "GND",
+            "DDR_BA2"
+          ],
+          "same_net": false,
+          "xy_mm": [
+            [
+              155.849429,
+              102.65091
+            ],
+            [
+              155.961032,
+              102.165761
+            ]
+          ],
+          "diameters_mm": [
+            0.35,
+            0.35
+          ],
+          "gap_mm": 0.14782003,
+          "bores_mm": 0.34782003,
+          "band": "review"
+        },
+        {
+          "indices": [
+            152,
+            611
+          ],
+          "uuids": [
+            "95a7a077-1e52-4c32-bac5-c0adb2651f65",
+            "bcd35891-5b19-47ab-8950-0b7e6ac53c54"
+          ],
+          "nets": [
+            "GND",
+            "UART0_TX_PH0"
+          ],
+          "same_net": false,
+          "xy_mm": [
+            [
+              122.794,
+              105.28
+            ],
+            [
+              122.3,
+              105.375
+            ]
+          ],
+          "diameters_mm": [
+            0.45,
+            0.3
+          ],
+          "gap_mm": 0.128051687,
+          "bores_mm": 0.303051687,
+          "band": "review"
+        },
+        {
+          "indices": [
+            164,
+            519
+          ],
+          "uuids": [
+            "a1489fc6-7400-4980-8f82-7cd79d339d19",
+            "e8360c2c-2fb4-4807-bffa-8df4b8504305"
+          ],
+          "nets": [
+            "GND",
+            "+1V8"
+          ],
+          "same_net": false,
+          "xy_mm": [
+            [
+              146.137,
+              95.265
+            ],
+            [
+              146.728,
+              95.165
+            ]
+          ],
+          "diameters_mm": [
+            0.45,
+            0.45
+          ],
+          "gap_mm": 0.149400534,
+          "bores_mm": 0.349400534,
+          "band": "review"
+        },
+        {
+          "indices": [
+            179,
+            612
+          ],
+          "uuids": [
+            "b4812122-10b5-4681-96fa-c3d1be18fd89",
+            "c51be9e3-5ad0-4976-b4fc-ea954daac3da"
+          ],
+          "nets": [
+            "GND",
+            "UART0_TX_PH0"
+          ],
+          "same_net": false,
+          "xy_mm": [
+            [
+              127.405,
+              102.858
+            ],
+            [
+              127.9,
+              102.775
+            ]
+          ],
+          "diameters_mm": [
+            0.45,
+            0.3
+          ],
+          "gap_mm": 0.126910351,
+          "bores_mm": 0.301910351,
+          "band": "review"
+        },
+        {
+          "indices": [
+            180,
+            645
+          ],
+          "uuids": [
+            "b4c819db-572d-4982-9835-2ed6447b0b0b",
+            "f81cc63c-b4ec-4db0-9f36-475eb207afdb"
+          ],
+          "nets": [
+            "GND",
+            "SDC0_CMD"
+          ],
+          "same_net": false,
+          "xy_mm": [
+            [
+              158.369429,
+              108.67091
+            ],
+            [
+              158.83,
+              108.475
+            ]
+          ],
+          "diameters_mm": [
+            0.35,
+            0.4
+          ],
+          "gap_mm": 0.125506118,
+          "bores_mm": 0.325506118,
+          "band": "review"
+        },
+        {
+          "indices": [
+            188,
+            482
+          ],
+          "uuids": [
+            "babd341f-e7ea-4236-bdd7-672822df8bda",
+            "cae0eaa2-145b-4c95-b6e3-dc53d0fc782a"
+          ],
+          "nets": [
+            "GND",
+            "I2C1_SDA_PI8"
+          ],
+          "same_net": false,
+          "xy_mm": [
+            [
+              156.142,
+              111.981
+            ],
+            [
+              155.89,
+              112.495
+            ]
+          ],
+          "diameters_mm": [
+            0.45,
+            0.4
+          ],
+          "gap_mm": 0.147450871,
+          "bores_mm": 0.347450871,
+          "band": "review"
+        },
+        {
+          "indices": [
+            196,
+            551
+          ],
+          "uuids": [
+            "c21c5ad8-11fe-452d-9057-a7a8ccb40ab9",
+            "f32f6c0c-a1d0-447a-af8c-aca4a03b1e15"
+          ],
+          "nets": [
+            "GND",
+            "+0V9_VDD_SYS"
+          ],
+          "same_net": false,
+          "xy_mm": [
+            [
+              128.66,
+              97.22
+            ],
+            [
+              129.17,
+              97.3
+            ]
+          ],
+          "diameters_mm": [
+            0.3,
+            0.45
+          ],
+          "gap_mm": 0.14123638,
+          "bores_mm": 0.31623638,
+          "band": "review"
+        },
+        {
+          "indices": [
+            272,
+            443
+          ],
+          "uuids": [
+            "90d301c8-9720-414a-9386-470acf2fd11d",
+            "b5a311f9-f65e-48a9-bf21-1688404b9920"
+          ],
+          "nets": [
+            "EF_OVLO",
+            "+3V3"
+          ],
+          "same_net": false,
+          "xy_mm": [
+            [
+              131.9832,
+              92.745
+            ],
+            [
+              131.885,
+              93.31
+            ]
+          ],
+          "diameters_mm": [
+            0.4,
+            0.45
+          ],
+          "gap_mm": 0.148470348,
+          "bores_mm": 0.348470348,
+          "band": "review"
+        },
+        {
+          "indices": [
+            294,
+            434
+          ],
+          "uuids": [
+            "8932bb72-dc28-4d14-a0ce-72b7ec27ceeb",
+            "817ce5f7-7ea2-49d8-a452-a52836e80712"
+          ],
+          "nets": [
+            "/Dual USB-C Power and Data, Status LEDs/USB1_VBUS",
+            "+3V3"
+          ],
+          "same_net": false,
+          "xy_mm": [
+            [
+              150.34,
+              93.98
+            ],
+            [
+              150.73,
+              94.33
+            ]
+          ],
+          "diameters_mm": [
+            0.45,
+            0.35
+          ],
+          "gap_mm": 0.1240229,
+          "bores_mm": 0.3240229,
+          "band": "review"
+        },
+        {
+          "indices": [
+            316,
+            487
+          ],
+          "uuids": [
+            "97f114e0-9d44-4eb7-9c7f-1e6be89d01ef",
+            "37041063-8bb1-4958-97e7-f6364a2fd1a4"
+          ],
+          "nets": [
+            "+1V35_VCC_DRAM",
+            "PWM3_PI13"
+          ],
+          "same_net": false,
+          "xy_mm": [
+            [
+              153.609429,
+              106.24091
+            ],
+            [
+              154.05,
+              106.125
+            ]
+          ],
+          "diameters_mm": [
+            0.35,
+            0.3
+          ],
+          "gap_mm": 0.130563315,
+          "bores_mm": 0.305563315,
+          "band": "review"
+        },
+        {
+          "indices": [
+            398,
+            602
+          ],
+          "uuids": [
+            "43e61830-254c-4bd7-9823-30a3bae2cd80",
+            "1b7922fd-46a9-46e0-91f6-ea1d76354448"
+          ],
+          "nets": [
+            "+3V3_VCC_IO",
+            "PMU_SCK"
+          ],
+          "same_net": false,
+          "xy_mm": [
+            [
+              136.57,
+              97.175
+            ],
+            [
+              136.9875,
+              97.2625
+            ]
+          ],
+          "diameters_mm": [
+            0.3,
+            0.3
+          ],
+          "gap_mm": 0.126570627,
+          "bores_mm": 0.276570627,
+          "band": "review"
+        },
+        {
+          "indices": [
+            415,
+            416
+          ],
+          "uuids": [
+            "d7ccdb4b-f196-44d8-ab53-01f4ed306f06",
+            "6cd98b37-9a26-4901-98fc-9c88db707929"
+          ],
+          "nets": [
+            "AP_WAKE_BT",
+            "BT_WAKE_AP"
+          ],
+          "same_net": false,
+          "xy_mm": [
+            [
+              129.21,
+              102.83
+            ],
+            [
+              128.725,
+              102.9
+            ]
+          ],
+          "diameters_mm": [
+            0.4,
+            0.35
+          ],
+          "gap_mm": 0.11502551,
+          "bores_mm": 0.31502551,
+          "band": "review"
+        },
+        {
+          "indices": [
+            465,
+            467
+          ],
+          "uuids": [
+            "a195c0c8-d6b8-4c77-8cb1-bc9765cf9e7c",
+            "c9c90c5d-8f8a-4d53-8ffe-dc44128f75f9"
+          ],
+          "nets": [
+            "WL_SDIO_CLK",
+            "WL_SDIO_D0"
+          ],
+          "same_net": false,
+          "xy_mm": [
+            [
+              125.3507,
+              107.7413
+            ],
+            [
+              124.9452,
+              108.0739
+            ]
+          ],
+          "diameters_mm": [
+            0.4,
+            0.4
+          ],
+          "gap_mm": 0.124454965,
+          "bores_mm": 0.324454965,
+          "band": "review"
+        },
+        {
+          "indices": [
+            489,
+            565
+          ],
+          "uuids": [
+            "74ea6334-847b-41be-bc8d-c5c2fe52a434",
+            "13680862-4051-463a-9d0e-bea29b07ed9b"
+          ],
+          "nets": [
+            "PWM3_PI13",
+            "/Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/HDMI_HPD"
+          ],
+          "same_net": false,
+          "xy_mm": [
+            [
+              160.325,
+              106.85
+            ],
+            [
+              160.725,
+              106.57
+            ]
+          ],
+          "diameters_mm": [
+            0.3,
+            0.4
+          ],
+          "gap_mm": 0.138262225,
+          "bores_mm": 0.313262225,
+          "band": "review"
+        },
+        {
+          "indices": [
+            510,
+            570
+          ],
+          "uuids": [
+            "0e5b662e-f619-42bb-9aaa-cbf25617528b",
+            "9f2592fa-f0ae-4e95-9c2e-226b41a4ffbc"
+          ],
+          "nets": [
+            "+1V8",
+            "HCEC"
+          ],
+          "same_net": false,
+          "xy_mm": [
+            [
+              140.4544,
+              100.0959
+            ],
+            [
+              140.725,
+              100.425
+            ]
+          ],
+          "diameters_mm": [
+            0.3,
+            0.3
+          ],
+          "gap_mm": 0.126064749,
+          "bores_mm": 0.276064749,
+          "band": "review"
+        },
+        {
+          "indices": [
+            528,
+            529
+          ],
+          "uuids": [
+            "c79ff29e-320a-4f7c-b9b2-e5e5f72fecd8",
+            "85ec7bf6-78cd-4303-8633-108a4387aead"
+          ],
+          "nets": [
+            "Net-(U2-LX2)",
+            "Net-(U2-LX1)"
+          ],
+          "same_net": false,
+          "xy_mm": [
+            [
+              132.92,
+              100.145
+            ],
+            [
+              132.52,
+              100.33
+            ]
+          ],
+          "diameters_mm": [
+            0.3,
+            0.3
+          ],
+          "gap_mm": 0.140709655,
+          "bores_mm": 0.290709655,
+          "band": "review"
+        },
+        {
+          "indices": [
+            531,
+            549
+          ],
+          "uuids": [
+            "000cc15c-bd5b-472c-b5ea-a5642dc06e46",
+            "e0c96a3a-85ad-4239-bac1-82883f29f438"
+          ],
+          "nets": [
+            "+0V9_VDD_SYS",
+            "+0V9_VDD_SYS"
+          ],
+          "same_net": true,
+          "xy_mm": [
+            [
+              128.79,
+              98.996
+            ],
+            [
+              129.03,
+              99.435
+            ]
+          ],
+          "diameters_mm": [
+            0.3,
+            0.45
+          ],
+          "gap_mm": 0.125320897,
+          "bores_mm": 0.300320897,
+          "band": "review"
+        },
+        {
+          "indices": [
+            571,
+            582
+          ],
+          "uuids": [
+            "b82d0a69-5367-4afb-9aa0-c91c2aef84fb",
+            "073876ec-1dc1-40d4-8cce-3e00db0685f0"
+          ],
+          "nets": [
+            "HCEC",
+            "HHPD"
+          ],
+          "same_net": false,
+          "xy_mm": [
+            [
+              142.8,
+              93.75
+            ],
+            [
+              143.2925,
+              93.7575
+            ]
+          ],
+          "diameters_mm": [
+            0.3,
+            0.4
+          ],
+          "gap_mm": 0.142557103,
+          "bores_mm": 0.317557103,
+          "band": "review"
+        },
+        {
+          "indices": [
+            638,
+            639
+          ],
+          "uuids": [
+            "5d4ba1bc-e6ee-4157-963c-37bba372e2ec",
+            "4920877c-f9ef-4b90-91c8-e9218909cf33"
+          ],
+          "nets": [
+            "Net-(U1B-PF2)",
+            "SDC0_DET_N"
+          ],
+          "same_net": false,
+          "xy_mm": [
+            [
+              142.8333,
+              111.0249
+            ],
+            [
+              143.185,
+              111.3925
+            ]
+          ],
+          "diameters_mm": [
+            0.4,
+            0.4
+          ],
+          "gap_mm": 0.108746155,
+          "bores_mm": 0.308746155,
+          "band": "review"
+        }
+      ]
+    },
+    "via_lands": {
+      "through_vias": 670,
+      "smd_faces": 1013,
+      "crossing_bores": 0,
+      "crossing_lands": 0,
+      "distinct_via_faces": {
+        "inside": 141,
+        "ring_only": 33
+      },
+      "counts": {
+        "inside": 145,
+        "ring_only": 35
+      },
+      "contacts": [
+        {
+          "pad": "U6.6",
+          "layer": "F.Cu",
+          "via": "ba9511bd-e0cf-4a9f-8e27-77b7efdd9101",
+          "via_xy": [
+            133.755,
+            93.23
+          ],
+          "pad_net": "+5V",
+          "via_net": "+5V",
+          "type": "inside",
+          "drill_mm": 0.15,
+          "diameter_mm": 0.3,
+          "bore_gap_mm": -0.225,
+          "inset_mm": 0.075
+        },
+        {
+          "pad": "U6.6",
+          "layer": "F.Cu",
+          "via": "e2aca90f-8bb2-41cb-8164-a21b1c610a43",
+          "via_xy": [
+            133.755,
+            92.36
+          ],
+          "pad_net": "+5V",
+          "via_net": "+5V",
+          "type": "inside",
+          "drill_mm": 0.15,
+          "diameter_mm": 0.3,
+          "bore_gap_mm": -0.225,
+          "inset_mm": 0.075
+        },
+        {
+          "pad": "U6.8",
+          "layer": "F.Cu",
+          "via": "5aed089f-26dd-405f-8054-6e9afde70d67",
+          "via_xy": [
+            134.855,
+            93.205
+          ],
+          "pad_net": "GND",
+          "via_net": "GND",
+          "type": "ring_only",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": 0.025,
+          "inset_mm": -0.275
+        },
+        {
+          "pad": "R49.1",
+          "layer": "F.Cu",
+          "via": "8932bb72-dc28-4d14-a0ce-72b7ec27ceeb",
+          "via_xy": [
+            150.34,
+            93.98
+          ],
+          "pad_net": "/Dual USB-C Power and Data, Status LEDs/USB1_VBUS",
+          "via_net": "/Dual USB-C Power and Data, Status LEDs/USB1_VBUS",
+          "type": "inside",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": -0.265,
+          "inset_mm": 0.015
+        },
+        {
+          "pad": "R49.2",
+          "layer": "F.Cu",
+          "via": "2351c687-f29b-4c77-8aca-f17aa7204142",
+          "via_xy": [
+            149.752,
+            93.91
+          ],
+          "pad_net": "GND",
+          "via_net": "GND",
+          "type": "inside",
+          "drill_mm": 0.2,
+          "diameter_mm": 0.4,
+          "bore_gap_mm": -0.222,
+          "inset_mm": 0.022
+        },
+        {
+          "pad": "CS4.1",
+          "layer": "F.Cu",
+          "via": "771761e7-7a4c-4b65-86f7-8ab2ea1036c6",
+          "via_xy": [
+            143.65,
+            112.1
+          ],
+          "pad_net": "+0V9_VDD_CPU",
+          "via_net": "+0V9_VDD_CPU",
+          "type": "inside",
+          "drill_mm": 0.15,
+          "diameter_mm": 0.3,
+          "bore_gap_mm": -0.1625,
+          "inset_mm": 0.0125
+        },
+        {
+          "pad": "UW1.1",
+          "layer": "F.Cu",
+          "via": "3e655b47-2371-4ac6-961f-5f0bc7f397b5",
+          "via_xy": [
+            134.25,
+            101.76
+          ],
+          "pad_net": "GND",
+          "via_net": "GND",
+          "type": "inside",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": -0.375,
+          "inset_mm": 0.125
+        },
+        {
+          "pad": "UW1.3",
+          "layer": "F.Cu",
+          "via": "9238f3a2-e495-41ad-a040-b15e5b69a7c8",
+          "via_xy": [
+            132.54,
+            102.299
+          ],
+          "pad_net": "GND",
+          "via_net": "GND",
+          "type": "inside",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": -0.251,
+          "inset_mm": 0.001
+        },
+        {
+          "pad": "UW1.9",
+          "layer": "F.Cu",
+          "via": "36557c02-22e9-42af-9dea-49ea1820166c",
+          "via_xy": [
+            127.06,
+            102.27
+          ],
+          "pad_net": "+3V3",
+          "via_net": "+3V3",
+          "type": "inside",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": -0.28,
+          "inset_mm": 0.03
+        },
+        {
+          "pad": "UW1.12",
+          "layer": "F.Cu",
+          "via": "b74df77e-b5b3-4da1-b61f-6cdaddf84d0c",
+          "via_xy": [
+            123.605,
+            103.05
+          ],
+          "pad_net": "WL_REG_ON",
+          "via_net": "WL_REG_ON",
+          "type": "inside",
+          "drill_mm": 0.15,
+          "diameter_mm": 0.3,
+          "bore_gap_mm": -0.18,
+          "inset_mm": 0.03
+        },
+        {
+          "pad": "UW1.14",
+          "layer": "F.Cu",
+          "via": "b6c92604-569b-449f-9058-7201079fde87",
+          "via_xy": [
+            124.185,
+            104.86
+          ],
+          "pad_net": "WL_SDIO_D2",
+          "via_net": "WL_SDIO_D2",
+          "type": "inside",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": -0.365,
+          "inset_mm": 0.115
+        },
+        {
+          "pad": "UW1.22",
+          "layer": "F.Cu",
+          "via": "8ed1425d-8507-4a7f-bf38-37f6fceb3151",
+          "via_xy": [
+            123.86,
+            112.47
+          ],
+          "pad_net": "+3V3",
+          "via_net": "+3V3",
+          "type": "ring_only",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": 0.045,
+          "inset_mm": -0.295
+        },
+        {
+          "pad": "UW1.31",
+          "layer": "F.Cu",
+          "via": "4cd1af72-62b3-4bec-a356-8b94b5fba323",
+          "via_xy": [
+            132.54,
+            113.44
+          ],
+          "pad_net": "GND",
+          "via_net": "GND",
+          "type": "inside",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": -0.285,
+          "inset_mm": 0.035
+        },
+        {
+          "pad": "UW1.33",
+          "layer": "F.Cu",
+          "via": "e4cfeeee-7742-49fa-a580-f0212fedba10",
+          "via_xy": [
+            134.25,
+            113.44
+          ],
+          "pad_net": "GND",
+          "via_net": "GND",
+          "type": "inside",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": -0.375,
+          "inset_mm": 0.125
+        },
+        {
+          "pad": "UW1.34",
+          "layer": "F.Cu",
+          "via": "4708d137-fa71-46ce-828d-f74acb2af3b8",
+          "via_xy": [
+            135.315,
+            112.05
+          ],
+          "pad_net": "BT_REG_ON",
+          "via_net": "BT_REG_ON",
+          "type": "inside",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": -0.375,
+          "inset_mm": 0.125
+        },
+        {
+          "pad": "UW1.36",
+          "layer": "F.Cu",
+          "via": "55b30b82-0a73-41f2-a8d2-c2f1f7713b4d",
+          "via_xy": [
+            135.64,
+            110.24
+          ],
+          "pad_net": "GND",
+          "via_net": "GND",
+          "type": "inside",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": -0.365,
+          "inset_mm": 0.115
+        },
+        {
+          "pad": "UW1.36",
+          "layer": "F.Cu",
+          "via": "7e59e71f-457d-40a3-ad71-45b86b21778a",
+          "via_xy": [
+            134.72,
+            109.95
+          ],
+          "pad_net": "GND",
+          "via_net": "GND",
+          "type": "ring_only",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": 0.037864975,
+          "inset_mm": -0.287864975
+        },
+        {
+          "pad": "CC1.1",
+          "layer": "F.Cu",
+          "via": "8203683c-ad19-4706-aa90-7e289bff4bfa",
+          "via_xy": [
+            169.03,
+            98.32
+          ],
+          "pad_net": "+3V3",
+          "via_net": "+3V3",
+          "type": "inside",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": -0.3925,
+          "inset_mm": 0.1425
+        },
+        {
+          "pad": "CC1.2",
+          "layer": "F.Cu",
+          "via": "65b9db50-8138-4de9-960c-a0ef23c850e5",
+          "via_xy": [
+            168.07,
+            98.32
+          ],
+          "pad_net": "GND",
+          "via_net": "GND",
+          "type": "inside",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": -0.3925,
+          "inset_mm": 0.1425
+        },
+        {
+          "pad": "C41.1",
+          "layer": "F.Cu",
+          "via": "dd1a49bc-304e-40c9-bf88-29b43d961af3",
+          "via_xy": [
+            171.828,
+            93.507
+          ],
+          "pad_net": "+3V3",
+          "via_net": "+3V3",
+          "type": "inside",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": -0.5745,
+          "inset_mm": 0.3245
+        },
+        {
+          "pad": "C41.2",
+          "layer": "F.Cu",
+          "via": "72a7a9c8-0b0a-495e-975b-3c83dcbe3bce",
+          "via_xy": [
+            170.278,
+            93.507
+          ],
+          "pad_net": "GND",
+          "via_net": "GND",
+          "type": "inside",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": -0.5745,
+          "inset_mm": 0.3245
+        },
+        {
+          "pad": "CS13.1",
+          "layer": "F.Cu",
+          "via": "e8360c2c-2fb4-4807-bffa-8df4b8504305",
+          "via_xy": [
+            146.728,
+            95.165
+          ],
+          "pad_net": "+1V8",
+          "via_net": "+1V8",
+          "type": "ring_only",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": 9e-05,
+          "inset_mm": -0.25009
+        },
+        {
+          "pad": "Q5.1",
+          "layer": "F.Cu",
+          "via": "2e76cfaf-3945-42a0-a01d-7ed7538a9ef1",
+          "via_xy": [
+            175.6,
+            98.44
+          ],
+          "pad_net": "+3V3_VCC_IO",
+          "via_net": "+3V3_VCC_IO",
+          "type": "inside",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": -0.525,
+          "inset_mm": 0.275
+        },
+        {
+          "pad": "Q5.2",
+          "layer": "F.Cu",
+          "via": "0dca24a9-a23d-4f83-bc0c-6086549ef7f8",
+          "via_xy": [
+            175.5925,
+            97.1425
+          ],
+          "pad_net": "HSDA",
+          "via_net": "HSDA",
+          "type": "inside",
+          "drill_mm": 0.2,
+          "diameter_mm": 0.4,
+          "bore_gap_mm": -0.4975,
+          "inset_mm": 0.2975
+        },
+        {
+          "pad": "R47.1",
+          "layer": "F.Cu",
+          "via": "c9a28a5e-3444-4117-b2ca-7c92926345c9",
+          "via_xy": [
+            132.604,
+            95.45
+          ],
+          "pad_net": "/Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS",
+          "via_net": "/Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS",
+          "type": "inside",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": -0.290999,
+          "inset_mm": 0.040999
+        },
+        {
+          "pad": "CS5.1",
+          "layer": "F.Cu",
+          "via": "a7227ede-7118-4252-82b6-d4ae00b1e2a2",
+          "via_xy": [
+            138.391,
+            112.046
+          ],
+          "pad_net": "+0V9_VDD_CPU",
+          "via_net": "+0V9_VDD_CPU",
+          "type": "ring_only",
+          "drill_mm": 0.15,
+          "diameter_mm": 0.3,
+          "bore_gap_mm": 0.004,
+          "inset_mm": -0.154
+        },
+        {
+          "pad": "RP3.1",
+          "layer": "F.Cu",
+          "via": "fc8ed2f4-061e-4c82-8140-bcc5d957865c",
+          "via_xy": [
+            157.34,
+            94.049
+          ],
+          "pad_net": "+3V3",
+          "via_net": "+3V3",
+          "type": "inside",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": -0.3,
+          "inset_mm": 0.05
+        },
+        {
+          "pad": "TYPEC1.A1B12",
+          "layer": "F.Cu",
+          "via": "8135b352-d4f3-4024-bdb1-275345c244a1",
+          "via_xy": [
+            130.6,
+            96.15
+          ],
+          "pad_net": "GND",
+          "via_net": "GND",
+          "type": "inside",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": -0.425,
+          "inset_mm": 0.175
+        },
+        {
+          "pad": "TYPEC1.A4B9",
+          "layer": "F.Cu",
+          "via": "2e237bb9-e7d4-4753-8d85-2b6abb6030ee",
+          "via_xy": [
+            129.84,
+            95.78
+          ],
+          "pad_net": "/Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS",
+          "via_net": "/Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS",
+          "type": "inside",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": -0.385,
+          "inset_mm": 0.135
+        },
+        {
+          "pad": "TYPEC1.B1A12",
+          "layer": "F.Cu",
+          "via": "037183f8-a79b-4f08-bf61-7a9d5d30dbf7",
+          "via_xy": [
+            124.2,
+            96.15
+          ],
+          "pad_net": "GND",
+          "via_net": "GND",
+          "type": "inside",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": -0.425,
+          "inset_mm": 0.175
+        },
+        {
+          "pad": "TYPEC1.B5",
+          "layer": "F.Cu",
+          "via": "24e8744b-3ce6-4741-8437-fc2679272e6d",
+          "via_xy": [
+            125.65,
+            95.685
+          ],
+          "pad_net": "/Dual USB-C Power and Data, Status LEDs/TYPEC1_CC2",
+          "via_net": "/Dual USB-C Power and Data, Status LEDs/TYPEC1_CC2",
+          "type": "inside",
+          "drill_mm": 0.15,
+          "diameter_mm": 0.3,
+          "bore_gap_mm": -0.225,
+          "inset_mm": 0.075
+        },
+        {
+          "pad": "R48.2",
+          "layer": "F.Cu",
+          "via": "25c5f8e1-adfa-4897-86a2-44160bec668e",
+          "via_xy": [
+            134.395,
+            95.445
+          ],
+          "pad_net": "GND",
+          "via_net": "GND",
+          "type": "inside",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": -0.3,
+          "inset_mm": 0.05
+        },
+        {
+          "pad": "HDMI1.1",
+          "layer": "F.Cu",
+          "via": "db3b1d6b-fa1d-4d26-b5be-b47f8634a332",
+          "via_xy": [
+            159.9,
+            96.92
+          ],
+          "pad_net": "GND",
+          "via_net": "GND",
+          "type": "inside",
+          "drill_mm": 0.15,
+          "diameter_mm": 0.3,
+          "bore_gap_mm": -0.175,
+          "inset_mm": 0.025
+        },
+        {
+          "pad": "HDMI1.4",
+          "layer": "F.Cu",
+          "via": "8aae05cc-dcbd-40b5-adaa-ba4a67ad5a08",
+          "via_xy": [
+            161.1,
+            96.195
+          ],
+          "pad_net": "GND",
+          "via_net": "GND",
+          "type": "ring_only",
+          "drill_mm": 0.15,
+          "diameter_mm": 0.35,
+          "bore_gap_mm": 0.05,
+          "inset_mm": -0.2
+        },
+        {
+          "pad": "HDMI1.10",
+          "layer": "F.Cu",
+          "via": "5e2a6d76-fba9-49da-8f52-9422bd66d662",
+          "via_xy": [
+            163.5,
+            96.12
+          ],
+          "pad_net": "GND",
+          "via_net": "GND",
+          "type": "ring_only",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": 0.075,
+          "inset_mm": -0.325
+        },
+        {
+          "pad": "HDMI1.13",
+          "layer": "F.Cu",
+          "via": "998fd5f5-50d9-4c98-85c9-327b890d576d",
+          "via_xy": [
+            164.7,
+            96.12
+          ],
+          "pad_net": "GND",
+          "via_net": "GND",
+          "type": "ring_only",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": 0.075,
+          "inset_mm": -0.325
+        },
+        {
+          "pad": "ED25.2",
+          "layer": "F.Cu",
+          "via": "6f6a4612-aabe-4cc8-ba9e-d163df5a8ed1",
+          "via_xy": [
+            164.16,
+            98.58
+          ],
+          "pad_net": "GND",
+          "via_net": "GND",
+          "type": "ring_only",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": 0.02,
+          "inset_mm": -0.27
+        },
+        {
+          "pad": "ED7.3",
+          "layer": "F.Cu",
+          "via": "9b961f25-e566-481e-90a9-ed6133c1b4b0",
+          "via_xy": [
+            152.14,
+            93.18
+          ],
+          "pad_net": "GND",
+          "via_net": "GND",
+          "type": "ring_only",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": 0.037499,
+          "inset_mm": -0.287499
+        },
+        {
+          "pad": "ED7.8",
+          "layer": "F.Cu",
+          "via": "9b961f25-e566-481e-90a9-ed6133c1b4b0",
+          "via_xy": [
+            152.14,
+            93.18
+          ],
+          "pad_net": "GND",
+          "via_net": "GND",
+          "type": "ring_only",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": 0.037499,
+          "inset_mm": -0.287499
+        },
+        {
+          "pad": "CS12.1",
+          "layer": "F.Cu",
+          "via": "f11f9cfe-aa25-4d1c-9dda-43cb0799db2b",
+          "via_xy": [
+            145.493,
+            96.09
+          ],
+          "pad_net": "+1V8",
+          "via_net": "+1V8",
+          "type": "inside",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": -0.3245,
+          "inset_mm": 0.0745
+        },
+        {
+          "pad": "CS12.2",
+          "layer": "F.Cu",
+          "via": "b95e4992-ad98-4ec1-9d4b-da8563c5e054",
+          "via_xy": [
+            145.493,
+            95.451
+          ],
+          "pad_net": "GND",
+          "via_net": "GND",
+          "type": "inside",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": -0.3245,
+          "inset_mm": 0.0745
+        },
+        {
+          "pad": "ED2.2",
+          "layer": "F.Cu",
+          "via": "ba390ac0-2703-4345-88cd-14c66b912ff5",
+          "via_xy": [
+            133.27,
+            96.17
+          ],
+          "pad_net": "GND",
+          "via_net": "GND",
+          "type": "inside",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": -0.275,
+          "inset_mm": 0.025
+        },
+        {
+          "pad": "ED21.2",
+          "layer": "F.Cu",
+          "via": "eea25bc4-5010-40cd-9b3b-8f647fdd459f",
+          "via_xy": [
+            161.01,
+            98.345
+          ],
+          "pad_net": "GND",
+          "via_net": "GND",
+          "type": "ring_only",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": 0.095,
+          "inset_mm": -0.345
+        },
+        {
+          "pad": "CH2.2",
+          "layer": "F.Cu",
+          "via": "9ac1cf56-641f-47dc-94df-29b928dfc5bd",
+          "via_xy": [
+            178.467,
+            97.358
+          ],
+          "pad_net": "GND",
+          "via_net": "GND",
+          "type": "inside",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": -0.392,
+          "inset_mm": 0.142
+        },
+        {
+          "pad": "RP4.1",
+          "layer": "F.Cu",
+          "via": "ed37a25d-fc09-4f9d-b17c-85563587559e",
+          "via_xy": [
+            155.82,
+            94.049
+          ],
+          "pad_net": "+3V3",
+          "via_net": "+3V3",
+          "type": "inside",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": -0.25,
+          "inset_mm": 0.0
+        },
+        {
+          "pad": "D1.2",
+          "layer": "F.Cu",
+          "via": "4a81cee8-2b25-4ea6-9e7b-56d7eb275e94",
+          "via_xy": [
+            140.555,
+            111.64
+          ],
+          "pad_net": "Net-(D1-A)",
+          "via_net": "Net-(D1-A)",
+          "type": "ring_only",
+          "drill_mm": 0.15,
+          "diameter_mm": 0.3,
+          "bore_gap_mm": 0.045,
+          "inset_mm": -0.195
+        },
+        {
+          "pad": "TYPEC2.A1B12",
+          "layer": "F.Cu",
+          "via": "5ef7000f-6a0a-4b56-8778-df0fee1dcb25",
+          "via_xy": [
+            142.79,
+            96.15
+          ],
+          "pad_net": "GND",
+          "via_net": "GND",
+          "type": "inside",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": -0.425,
+          "inset_mm": 0.175
+        },
+        {
+          "pad": "TYPEC2.A4B9",
+          "layer": "F.Cu",
+          "via": "d7d87cc4-c044-44bd-98dd-770326617e78",
+          "via_xy": [
+            141.88,
+            95.84
+          ],
+          "pad_net": "/Dual USB-C Power and Data, Status LEDs/USB1_VBUS",
+          "via_net": "/Dual USB-C Power and Data, Status LEDs/USB1_VBUS",
+          "type": "inside",
+          "drill_mm": 0.15,
+          "diameter_mm": 0.3,
+          "bore_gap_mm": -0.265,
+          "inset_mm": 0.115
+        },
+        {
+          "pad": "TYPEC2.B1A12",
+          "layer": "F.Cu",
+          "via": "149c6a11-6f1d-45d8-9570-5e415b7c7d2a",
+          "via_xy": [
+            136.39,
+            96.15
+          ],
+          "pad_net": "GND",
+          "via_net": "GND",
+          "type": "inside",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": -0.425,
+          "inset_mm": 0.175
+        },
+        {
+          "pad": "J1.1",
+          "layer": "F.Cu",
+          "via": "efa8b066-b200-401f-84db-c92cfc52b917",
+          "via_xy": [
+            120.12,
+            98.93
+          ],
+          "pad_net": "+5V",
+          "via_net": "+5V",
+          "type": "ring_only",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": 0.045,
+          "inset_mm": -0.295
+        },
+        {
+          "pad": "J1.2",
+          "layer": "F.Cu",
+          "via": "d482090a-a39b-4e52-82e7-c1405ba7b5ac",
+          "via_xy": [
+            119.37,
+            99.75
+          ],
+          "pad_net": "GND",
+          "via_net": "GND",
+          "type": "ring_only",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": -0.0,
+          "inset_mm": -0.25
+        },
+        {
+          "pad": "J1.5",
+          "layer": "F.Cu",
+          "via": "427aa179-787e-4655-9cc4-72b7eb748064",
+          "via_xy": [
+            120.1294,
+            101.2459
+          ],
+          "pad_net": "USB2_DM",
+          "via_net": "USB2_DM",
+          "type": "inside",
+          "drill_mm": 0.15,
+          "diameter_mm": 0.3,
+          "bore_gap_mm": -0.2209,
+          "inset_mm": 0.0709
+        },
+        {
+          "pad": "J1.6",
+          "layer": "F.Cu",
+          "via": "968dcaba-f335-4e79-9146-f938ec10c1d6",
+          "via_xy": [
+            120.1294,
+            101.7459
+          ],
+          "pad_net": "USB2_DP",
+          "via_net": "USB2_DP",
+          "type": "inside",
+          "drill_mm": 0.15,
+          "diameter_mm": 0.3,
+          "bore_gap_mm": -0.2209,
+          "inset_mm": 0.0709
+        },
+        {
+          "pad": "J1.7",
+          "layer": "F.Cu",
+          "via": "c4cf7738-7476-4651-aa70-44dc9ce93b7e",
+          "via_xy": [
+            119.37,
+            102.25
+          ],
+          "pad_net": "GND",
+          "via_net": "GND",
+          "type": "ring_only",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": -0.0,
+          "inset_mm": -0.25
+        },
+        {
+          "pad": "J1.10",
+          "layer": "F.Cu",
+          "via": "93860c83-8b6b-440a-b0d0-da96382dfaab",
+          "via_xy": [
+            119.37,
+            103.75
+          ],
+          "pad_net": "GND",
+          "via_net": "GND",
+          "type": "ring_only",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": -0.0,
+          "inset_mm": -0.25
+        },
+        {
+          "pad": "J1.13",
+          "layer": "F.Cu",
+          "via": "d3cc010e-a8cc-4f88-91fb-48acc76e884b",
+          "via_xy": [
+            119.37,
+            105.25
+          ],
+          "pad_net": "+3V3",
+          "via_net": "+3V3",
+          "type": "ring_only",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": -0.0,
+          "inset_mm": -0.25
+        },
+        {
+          "pad": "J1.18",
+          "layer": "F.Cu",
+          "via": "a1cbab80-f3ab-4124-b9ed-ed7c6648d0a7",
+          "via_xy": [
+            120.12,
+            107.75
+          ],
+          "pad_net": "PWRON",
+          "via_net": "PWRON",
+          "type": "inside",
+          "drill_mm": 0.2,
+          "diameter_mm": 0.4,
+          "bore_gap_mm": -0.25,
+          "inset_mm": 0.05
+        },
+        {
+          "pad": "J1.19",
+          "layer": "F.Cu",
+          "via": "cec4cc4e-839e-4613-8f52-591f8e3063dc",
+          "via_xy": [
+            119.37,
+            108.25
+          ],
+          "pad_net": "GND",
+          "via_net": "GND",
+          "type": "ring_only",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": -0.0,
+          "inset_mm": -0.25
+        },
+        {
+          "pad": "J1.21",
+          "layer": "F.Cu",
+          "via": "80a57d78-e926-4979-91b5-b9dbf78dea2f",
+          "via_xy": [
+            119.37,
+            109.25
+          ],
+          "pad_net": "GND",
+          "via_net": "GND",
+          "type": "ring_only",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": -0.0,
+          "inset_mm": -0.25
+        },
+        {
+          "pad": "J1.24",
+          "layer": "F.Cu",
+          "via": "7ff85810-d044-4293-9f48-57e31fec2b03",
+          "via_xy": [
+            120.12,
+            110.75
+          ],
+          "pad_net": "GND",
+          "via_net": "GND",
+          "type": "inside",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": -0.275,
+          "inset_mm": 0.025
+        },
+        {
+          "pad": "J1.25",
+          "layer": "F.Cu",
+          "via": "edd76c56-6862-469d-be99-8fa5061ffa81",
+          "via_xy": [
+            117.8,
+            112.44
+          ],
+          "pad_net": "GND",
+          "via_net": "GND",
+          "type": "inside",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": -1.125,
+          "inset_mm": 0.875
+        },
+        {
+          "pad": "J1.26",
+          "layer": "F.Cu",
+          "via": "20c38a5f-3de5-4ee4-899a-a57155e679d3",
+          "via_xy": [
+            117.8,
+            97.56
+          ],
+          "pad_net": "GND",
+          "via_net": "GND",
+          "type": "inside",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": -1.125,
+          "inset_mm": 0.875
+        },
+        {
+          "pad": "TF1.4",
+          "layer": "F.Cu",
+          "via": "74bd19a1-a18e-4f09-9082-4b499571cab4",
+          "via_xy": [
+            164.64,
+            106.6
+          ],
+          "pad_net": "+3V3",
+          "via_net": "+3V3",
+          "type": "inside",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": -0.475,
+          "inset_mm": 0.225
+        },
+        {
+          "pad": "TF1.6",
+          "layer": "F.Cu",
+          "via": "077d19fc-bf39-4844-89f4-72ced4f4c1f2",
+          "via_xy": [
+            164.64,
+            108.8
+          ],
+          "pad_net": "GND",
+          "via_net": "GND",
+          "type": "inside",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": -0.475,
+          "inset_mm": 0.225
+        },
+        {
+          "pad": "TF1.9",
+          "layer": "F.Cu",
+          "via": "fef2019a-f7c4-465d-9b98-603b379ff92f",
+          "via_xy": [
+            164.635,
+            111.9425
+          ],
+          "pad_net": "SDC0_DET_N",
+          "via_net": "SDC0_DET_N",
+          "type": "inside",
+          "drill_mm": 0.2,
+          "diameter_mm": 0.4,
+          "bore_gap_mm": -0.4425,
+          "inset_mm": 0.2425
+        },
+        {
+          "pad": "TF1.10",
+          "layer": "F.Cu",
+          "via": "a8a3215d-ed3c-4e04-8d55-58f24a2281ae",
+          "via_xy": [
+            168.94,
+            112.9
+          ],
+          "pad_net": "GND",
+          "via_net": "GND",
+          "type": "inside",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": -0.625,
+          "inset_mm": 0.375
+        },
+        {
+          "pad": "TF1.11",
+          "layer": "F.Cu",
+          "via": "e938952c-43eb-4ea9-8b74-4dfd1537f8cd",
+          "via_xy": [
+            175.14,
+            112.9
+          ],
+          "pad_net": "GND",
+          "via_net": "GND",
+          "type": "inside",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": -0.525,
+          "inset_mm": 0.275
+        },
+        {
+          "pad": "TF1.12",
+          "layer": "F.Cu",
+          "via": "fcc946a3-20b8-4be6-a6fc-2dacf38112e1",
+          "via_xy": [
+            179.29,
+            112.9
+          ],
+          "pad_net": "GND",
+          "via_net": "GND",
+          "type": "inside",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": -0.625,
+          "inset_mm": 0.375
+        },
+        {
+          "pad": "TF1.13",
+          "layer": "F.Cu",
+          "via": "f84e3eaa-2741-413f-b975-265f0255d320",
+          "via_xy": [
+            179.74,
+            99.4
+          ],
+          "pad_net": "GND",
+          "via_net": "GND",
+          "type": "inside",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": -0.775,
+          "inset_mm": 0.525
+        },
+        {
+          "pad": "TF1.14",
+          "layer": "F.Cu",
+          "via": "ff63ebe1-8801-4358-aaae-547959be86a9",
+          "via_xy": [
+            164.64,
+            101.75
+          ],
+          "pad_net": "GND",
+          "via_net": "GND",
+          "type": "inside",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": -0.625,
+          "inset_mm": 0.375
+        },
+        {
+          "pad": "U2.2",
+          "layer": "F.Cu",
+          "via": "8bb0e3d7-72a4-4471-8946-1b0c0c62342e",
+          "via_xy": [
+            133.8,
+            99.35
+          ],
+          "pad_net": "+5V",
+          "via_net": "+5V",
+          "type": "inside",
+          "drill_mm": 0.15,
+          "diameter_mm": 0.3,
+          "bore_gap_mm": -0.175,
+          "inset_mm": 0.025
+        },
+        {
+          "pad": "U2.8",
+          "layer": "F.Cu",
+          "via": "b0cc60e6-ef4b-4113-ba7c-9d0fb5babde1",
+          "via_xy": [
+            132.5,
+            97.73
+          ],
+          "pad_net": "Net-(U2-VREF)",
+          "via_net": "Net-(U2-VREF)",
+          "type": "inside",
+          "drill_mm": 0.15,
+          "diameter_mm": 0.3,
+          "bore_gap_mm": -0.175,
+          "inset_mm": 0.025
+        },
+        {
+          "pad": "U2.9",
+          "layer": "F.Cu",
+          "via": "2c7f0531-7883-4122-afee-f33f76352678",
+          "via_xy": [
+            132.1,
+            96.99
+          ],
+          "pad_net": "GND",
+          "via_net": "GND",
+          "type": "ring_only",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": 0.0925,
+          "inset_mm": -0.3425
+        },
+        {
+          "pad": "U2.12",
+          "layer": "F.Cu",
+          "via": "46ca6bc5-2b97-4f01-a55f-04cf9005f924",
+          "via_xy": [
+            131.29,
+            98.55
+          ],
+          "pad_net": "+3V3_VCC_IO",
+          "via_net": "+3V3_VCC_IO",
+          "type": "inside",
+          "drill_mm": 0.15,
+          "diameter_mm": 0.35,
+          "bore_gap_mm": -0.175,
+          "inset_mm": 0.025
+        },
+        {
+          "pad": "U2.13",
+          "layer": "F.Cu",
+          "via": "8f81585e-0154-42e7-9e95-3844a8faac37",
+          "via_xy": [
+            130.975,
+            98.949
+          ],
+          "pad_net": "AP_RESET_N",
+          "via_net": "AP_RESET_N",
+          "type": "inside",
+          "drill_mm": 0.15,
+          "diameter_mm": 0.3,
+          "bore_gap_mm": -0.174,
+          "inset_mm": 0.024
+        },
+        {
+          "pad": "U2.16",
+          "layer": "F.Cu",
+          "via": "292e4f1a-0253-4fdf-92af-103fb6a13cf1",
+          "via_xy": [
+            131.49,
+            100.5
+          ],
+          "pad_net": "+0V9_VDD_SYS",
+          "via_net": "+0V9_VDD_SYS",
+          "type": "ring_only",
+          "drill_mm": 0.15,
+          "diameter_mm": 0.3,
+          "bore_gap_mm": 0.035,
+          "inset_mm": -0.185
+        },
+        {
+          "pad": "U2.17",
+          "layer": "F.Cu",
+          "via": "3268a32a-6dc9-4e8f-a20a-c1e55d55b031",
+          "via_xy": [
+            132.1,
+            100.58
+          ],
+          "pad_net": "+5V",
+          "via_net": "+5V",
+          "type": "inside",
+          "drill_mm": 0.15,
+          "diameter_mm": 0.3,
+          "bore_gap_mm": -0.175,
+          "inset_mm": 0.025
+        },
+        {
+          "pad": "U2.18",
+          "layer": "F.Cu",
+          "via": "85ec7bf6-78cd-4303-8633-108a4387aead",
+          "via_xy": [
+            132.52,
+            100.33
+          ],
+          "pad_net": "Net-(U2-LX1)",
+          "via_net": "Net-(U2-LX1)",
+          "type": "inside",
+          "drill_mm": 0.15,
+          "diameter_mm": 0.3,
+          "bore_gap_mm": -0.155,
+          "inset_mm": 0.005
+        },
+        {
+          "pad": "U2.19",
+          "layer": "F.Cu",
+          "via": "c79ff29e-320a-4f7c-b9b2-e5e5f72fecd8",
+          "via_xy": [
+            132.92,
+            100.145
+          ],
+          "pad_net": "Net-(U2-LX2)",
+          "via_net": "Net-(U2-LX2)",
+          "type": "inside",
+          "drill_mm": 0.15,
+          "diameter_mm": 0.3,
+          "bore_gap_mm": -0.155,
+          "inset_mm": 0.005
+        },
+        {
+          "pad": "U2.20",
+          "layer": "F.Cu",
+          "via": "c6da2c5b-027a-4582-a2ad-7e392ec874b0",
+          "via_xy": [
+            133.315,
+            100.524
+          ],
+          "pad_net": "+5V",
+          "via_net": "+5V",
+          "type": "inside",
+          "drill_mm": 0.15,
+          "diameter_mm": 0.3,
+          "bore_gap_mm": -0.16,
+          "inset_mm": 0.01
+        },
+        {
+          "pad": "U2.21",
+          "layer": "F.Cu",
+          "via": "6de84012-8476-4955-b507-e9963f6b5175",
+          "via_xy": [
+            132.5,
+            98.7
+          ],
+          "pad_net": "GND",
+          "via_net": "GND",
+          "type": "inside",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": -0.7,
+          "inset_mm": 0.45
+        },
+        {
+          "pad": "ED26.2",
+          "layer": "F.Cu",
+          "via": "ef1a7a7c-52e3-4ecd-8fc0-2913fc836cf7",
+          "via_xy": [
+            163.11,
+            98.55
+          ],
+          "pad_net": "GND",
+          "via_net": "GND",
+          "type": "ring_only",
+          "drill_mm": 0.15,
+          "diameter_mm": 0.3,
+          "bore_gap_mm": 0.04,
+          "inset_mm": -0.19
+        },
+        {
+          "pad": "CP26.1",
+          "layer": "F.Cu",
+          "via": "527203e0-7eb9-4974-a0fc-a04579754284",
+          "via_xy": [
+            174.001,
+            97.254
+          ],
+          "pad_net": "+5V",
+          "via_net": "+5V",
+          "type": "inside",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": -0.869,
+          "inset_mm": 0.619
+        },
+        {
+          "pad": "CP26.2",
+          "layer": "F.Cu",
+          "via": "37a36134-78a5-4cc5-9c0b-7f55ab8b2ead",
+          "via_xy": [
+            170.28,
+            97.254
+          ],
+          "pad_net": "GND",
+          "via_net": "GND",
+          "type": "inside",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": -0.38,
+          "inset_mm": 0.13
+        },
+        {
+          "pad": "C42.1",
+          "layer": "B.Cu",
+          "via": "58ba847f-feaf-417c-b4b8-e6cb2c4dc55b",
+          "via_xy": [
+            126.629,
+            110.365
+          ],
+          "pad_net": "+3V3",
+          "via_net": "+3V3",
+          "type": "inside",
+          "drill_mm": 0.15,
+          "diameter_mm": 0.3,
+          "bore_gap_mm": -0.195,
+          "inset_mm": 0.045
+        },
+        {
+          "pad": "C42.2",
+          "layer": "B.Cu",
+          "via": "9adc11a3-4c5d-4511-be05-62f82763166c",
+          "via_xy": [
+            127.199,
+            110.365
+          ],
+          "pad_net": "GND",
+          "via_net": "GND",
+          "type": "inside",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": -0.275,
+          "inset_mm": 0.025
+        },
+        {
+          "pad": "CS9.1",
+          "layer": "B.Cu",
+          "via": "5f6e1af0-96d3-434b-94e2-9b0a0ecc3a74",
+          "via_xy": [
+            142.3464,
+            99.4459
+          ],
+          "pad_net": "Net-(U1C-VRA1)",
+          "via_net": "Net-(U1C-VRA1)",
+          "type": "inside",
+          "drill_mm": 0.15,
+          "diameter_mm": 0.3,
+          "bore_gap_mm": -0.225,
+          "inset_mm": 0.075
+        },
+        {
+          "pad": "CS9.2",
+          "layer": "B.Cu",
+          "via": "ce04c6c6-fc5c-47c5-89c6-476d2eb047e0",
+          "via_xy": [
+            141.8064,
+            99.4459
+          ],
+          "pad_net": "GND",
+          "via_net": "GND",
+          "type": "inside",
+          "drill_mm": 0.15,
+          "diameter_mm": 0.3,
+          "bore_gap_mm": -0.225,
+          "inset_mm": 0.075
+        },
+        {
+          "pad": "CS11.1",
+          "layer": "B.Cu",
+          "via": "a0843275-997e-4af7-bc08-4de4a017017c",
+          "via_xy": [
+            138.49,
+            100.115
+          ],
+          "pad_net": "Net-(U1C-AC_VRA1)",
+          "via_net": "Net-(U1C-AC_VRA1)",
+          "type": "inside",
+          "drill_mm": 0.15,
+          "diameter_mm": 0.3,
+          "bore_gap_mm": -0.275,
+          "inset_mm": 0.125
+        },
+        {
+          "pad": "CS11.2",
+          "layer": "B.Cu",
+          "via": "e5c5a049-f7df-4ed0-9a6a-6833f4d575a5",
+          "via_xy": [
+            138.5044,
+            100.7459
+          ],
+          "pad_net": "GND",
+          "via_net": "GND",
+          "type": "inside",
+          "drill_mm": 0.15,
+          "diameter_mm": 0.3,
+          "bore_gap_mm": -0.2606,
+          "inset_mm": 0.1106
+        },
+        {
+          "pad": "C4.1",
+          "layer": "B.Cu",
+          "via": "134a0dd8-a2ac-4388-8966-23fd598e6c89",
+          "via_xy": [
+            175.738,
+            114.973
+          ],
+          "pad_net": "+3V3",
+          "via_net": "+3V3",
+          "type": "inside",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": -0.2995,
+          "inset_mm": 0.0495
+        },
+        {
+          "pad": "C4.2",
+          "layer": "B.Cu",
+          "via": "e5630819-5b6b-4fda-af2d-bc26138ebaaa",
+          "via_xy": [
+            175.738,
+            115.612
+          ],
+          "pad_net": "GND",
+          "via_net": "GND",
+          "type": "inside",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": -0.2995,
+          "inset_mm": 0.0495
+        },
+        {
+          "pad": "RP6.2",
+          "layer": "B.Cu",
+          "via": "925af390-8974-4227-8680-5b4eb770cce8",
+          "via_xy": [
+            133.835,
+            97.24
+          ],
+          "pad_net": "GND",
+          "via_net": "GND",
+          "type": "inside",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": -0.27,
+          "inset_mm": 0.02
+        },
+        {
+          "pad": "R9.1",
+          "layer": "B.Cu",
+          "via": "54a38b15-536b-4cbc-8888-15085d596768",
+          "via_xy": [
+            121.22,
+            117.485
+          ],
+          "pad_net": "Net-(DP40-Pin_10)",
+          "via_net": "Net-(DP40-Pin_10)",
+          "type": "inside",
+          "drill_mm": 0.2,
+          "diameter_mm": 0.4,
+          "bore_gap_mm": -0.275,
+          "inset_mm": 0.075
+        },
+        {
+          "pad": "Y3.2",
+          "layer": "B.Cu",
+          "via": "6bd843db-05ea-4f89-aa04-275be8405a36",
+          "via_xy": [
+            127.143,
+            112.06
+          ],
+          "pad_net": "GND",
+          "via_net": "GND",
+          "type": "inside",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": -0.525,
+          "inset_mm": 0.275
+        },
+        {
+          "pad": "CS8.1",
+          "layer": "B.Cu",
+          "via": "e9ed3a7d-d181-4217-8426-577e9a2a9a64",
+          "via_xy": [
+            139.15443,
+            102.65091
+          ],
+          "pad_net": "Net-(U1C-DXLDO_OUT)",
+          "via_net": "Net-(U1C-DXLDO_OUT)",
+          "type": "inside",
+          "drill_mm": 0.15,
+          "diameter_mm": 0.3,
+          "bore_gap_mm": -0.225,
+          "inset_mm": 0.075
+        },
+        {
+          "pad": "CS8.2",
+          "layer": "B.Cu",
+          "via": "c2d53097-04c9-41db-b268-5fd868b62f6b",
+          "via_xy": [
+            139.15443,
+            102.11091
+          ],
+          "pad_net": "GND",
+          "via_net": "GND",
+          "type": "inside",
+          "drill_mm": 0.15,
+          "diameter_mm": 0.3,
+          "bore_gap_mm": -0.225,
+          "inset_mm": 0.075
+        },
+        {
+          "pad": "RW4.2",
+          "layer": "B.Cu",
+          "via": "b6c92604-569b-449f-9058-7201079fde87",
+          "via_xy": [
+            124.185,
+            104.86
+          ],
+          "pad_net": "WL_SDIO_D2",
+          "via_net": "WL_SDIO_D2",
+          "type": "inside",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": -0.3,
+          "inset_mm": 0.05
+        },
+        {
+          "pad": "U3.2",
+          "layer": "B.Cu",
+          "via": "3f1926e8-7bb4-43d2-a741-8f36834c23e7",
+          "via_xy": [
+            161.63,
+            91.48
+          ],
+          "pad_net": "GND",
+          "via_net": "GND",
+          "type": "inside",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": -0.4,
+          "inset_mm": 0.15
+        },
+        {
+          "pad": "U3.4",
+          "layer": "B.Cu",
+          "via": "40644520-896c-42fb-80c3-4d69b89c2c52",
+          "via_xy": [
+            162.58,
+            93.88
+          ],
+          "pad_net": "+5V",
+          "via_net": "+5V",
+          "type": "inside",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": -0.4,
+          "inset_mm": 0.15
+        },
+        {
+          "pad": "CP12.1",
+          "layer": "B.Cu",
+          "via": "b0cc60e6-ef4b-4113-ba7c-9d0fb5babde1",
+          "via_xy": [
+            132.5,
+            97.73
+          ],
+          "pad_net": "Net-(U2-VREF)",
+          "via_net": "Net-(U2-VREF)",
+          "type": "inside",
+          "drill_mm": 0.15,
+          "diameter_mm": 0.3,
+          "bore_gap_mm": -0.175,
+          "inset_mm": 0.025
+        },
+        {
+          "pad": "ED14.1",
+          "layer": "B.Cu",
+          "via": "c4a51d8b-e9bf-409a-8c15-e9a4317a6c05",
+          "via_xy": [
+            139.74,
+            94.515
+          ],
+          "pad_net": "/Dual USB-C Power and Data, Status LEDs/TYPEC2_CC2",
+          "via_net": "/Dual USB-C Power and Data, Status LEDs/TYPEC2_CC2",
+          "type": "inside",
+          "drill_mm": 0.15,
+          "diameter_mm": 0.3,
+          "bore_gap_mm": -0.275,
+          "inset_mm": 0.125
+        },
+        {
+          "pad": "U61.3",
+          "layer": "B.Cu",
+          "via": "aad7a122-7ddc-4080-9e48-6ed56eeb66b9",
+          "via_xy": [
+            131.982,
+            106.771
+          ],
+          "pad_net": "+3V3",
+          "via_net": "+3V3",
+          "type": "inside",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": -0.4155,
+          "inset_mm": 0.1655
+        },
+        {
+          "pad": "U61.4",
+          "layer": "B.Cu",
+          "via": "2c1406b6-a598-4c1a-ac35-a6768d1e5ae9",
+          "via_xy": [
+            132.85,
+            107.121
+          ],
+          "pad_net": "GND",
+          "via_net": "GND",
+          "type": "ring_only",
+          "drill_mm": 0.15,
+          "diameter_mm": 0.3,
+          "bore_gap_mm": 0.036507774,
+          "inset_mm": -0.186507774
+        },
+        {
+          "pad": "U61.7",
+          "layer": "B.Cu",
+          "via": "4e80f2ef-bcd8-4ff8-a277-87e03baed282",
+          "via_xy": [
+            130.722,
+            112.291
+          ],
+          "pad_net": "+3V3",
+          "via_net": "+3V3",
+          "type": "inside",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": -0.263,
+          "inset_mm": 0.013
+        },
+        {
+          "pad": "U61.8",
+          "layer": "B.Cu",
+          "via": "69561749-4bee-45d4-9489-d9e000fa8026",
+          "via_xy": [
+            129.362,
+            112.341
+          ],
+          "pad_net": "+3V3",
+          "via_net": "+3V3",
+          "type": "inside",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": -0.279095271,
+          "inset_mm": 0.029095271
+        },
+        {
+          "pad": "C40.2",
+          "layer": "B.Cu",
+          "via": "1176fab4-89e7-436c-abc8-62029cdbe42d",
+          "via_xy": [
+            161.71,
+            95.02
+          ],
+          "pad_net": "GND",
+          "via_net": "GND",
+          "type": "inside",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": -0.395,
+          "inset_mm": 0.145
+        },
+        {
+          "pad": "RD6.2",
+          "layer": "B.Cu",
+          "via": "c22a7e23-c97e-4186-a57c-b0cf8e6230b5",
+          "via_xy": [
+            148.645,
+            97.5
+          ],
+          "pad_net": "GND",
+          "via_net": "GND",
+          "type": "inside",
+          "drill_mm": 0.15,
+          "diameter_mm": 0.3,
+          "bore_gap_mm": -0.1925,
+          "inset_mm": 0.0425
+        },
+        {
+          "pad": "C11.1",
+          "layer": "B.Cu",
+          "via": "4933119c-8f45-4025-86c0-de0ff24cc320",
+          "via_xy": [
+            128.102,
+            110.933
+          ],
+          "pad_net": "+3V3",
+          "via_net": "+3V3",
+          "type": "inside",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": -0.3925,
+          "inset_mm": 0.1425
+        },
+        {
+          "pad": "C11.2",
+          "layer": "B.Cu",
+          "via": "830f57ec-8649-4610-8b93-8231d716132f",
+          "via_xy": [
+            128.102,
+            109.973
+          ],
+          "pad_net": "GND",
+          "via_net": "GND",
+          "type": "inside",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": -0.3925,
+          "inset_mm": 0.1425
+        },
+        {
+          "pad": "CS15.1",
+          "layer": "B.Cu",
+          "via": "34205622-c254-4882-8cad-9492e1dea449",
+          "via_xy": [
+            127.532,
+            108.95
+          ],
+          "pad_net": "+3V3",
+          "via_net": "+3V3",
+          "type": "ring_only",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": 0.05,
+          "inset_mm": -0.3
+        },
+        {
+          "pad": "CS15.2",
+          "layer": "B.Cu",
+          "via": "9a184373-1e2f-4ef5-8c97-e91d21fc03d7",
+          "via_xy": [
+            128.397,
+            109.07
+          ],
+          "pad_net": "GND",
+          "via_net": "GND",
+          "type": "inside",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": -0.275,
+          "inset_mm": 0.025
+        },
+        {
+          "pad": "CP11.2",
+          "layer": "B.Cu",
+          "via": "5be8ea18-5556-48f1-9db9-d7c66b6199a2",
+          "via_xy": [
+            134.78,
+            97.163
+          ],
+          "pad_net": "GND",
+          "via_net": "GND",
+          "type": "inside",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": -0.256,
+          "inset_mm": 0.006
+        },
+        {
+          "pad": "CU4.1",
+          "layer": "B.Cu",
+          "via": "97a6646c-c597-4751-a5c6-2e31e7eaa5e7",
+          "via_xy": [
+            139.227,
+            91.48
+          ],
+          "pad_net": "+5V",
+          "via_net": "+5V",
+          "type": "inside",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": -0.3925,
+          "inset_mm": 0.1425
+        },
+        {
+          "pad": "ED3.1",
+          "layer": "B.Cu",
+          "via": "70bc3192-1dc1-49a5-b62a-f55640c9f500",
+          "via_xy": [
+            128.48,
+            94.69
+          ],
+          "pad_net": "/Dual USB-C Power and Data, Status LEDs/TYPEC1_CC1",
+          "via_net": "/Dual USB-C Power and Data, Status LEDs/TYPEC1_CC1",
+          "type": "inside",
+          "drill_mm": 0.15,
+          "diameter_mm": 0.3,
+          "bore_gap_mm": -0.275,
+          "inset_mm": 0.125
+        },
+        {
+          "pad": "ED3.2",
+          "layer": "B.Cu",
+          "via": "1290d8d3-3ac1-4bfb-91ff-958378483a6e",
+          "via_xy": [
+            129.18,
+            94.69
+          ],
+          "pad_net": "GND",
+          "via_net": "GND",
+          "type": "inside",
+          "drill_mm": 0.15,
+          "diameter_mm": 0.3,
+          "bore_gap_mm": -0.275,
+          "inset_mm": 0.125
+        },
+        {
+          "pad": "R40.1",
+          "layer": "B.Cu",
+          "via": "864d05fb-7808-4dc3-8d0f-edf33e8d2d88",
+          "via_xy": [
+            160.856,
+            95.62
+          ],
+          "pad_net": "+3V3",
+          "via_net": "+3V3",
+          "type": "inside",
+          "drill_mm": 0.15,
+          "diameter_mm": 0.3,
+          "bore_gap_mm": -0.305,
+          "inset_mm": 0.155
+        },
+        {
+          "pad": "RS2.1",
+          "layer": "B.Cu",
+          "via": "d629226b-45e6-4e86-bb37-8608ba2d7118",
+          "via_xy": [
+            138.50443,
+            98.79591
+          ],
+          "pad_net": "Net-(U1C-EPHY_RTX)",
+          "via_net": "Net-(U1C-EPHY_RTX)",
+          "type": "inside",
+          "drill_mm": 0.15,
+          "diameter_mm": 0.3,
+          "bore_gap_mm": -0.25,
+          "inset_mm": 0.1
+        },
+        {
+          "pad": "RS2.2",
+          "layer": "B.Cu",
+          "via": "a8ceecf6-9f9b-4235-8cf0-f6708725321a",
+          "via_xy": [
+            139.1544,
+            98.7959
+          ],
+          "pad_net": "GND",
+          "via_net": "GND",
+          "type": "inside",
+          "drill_mm": 0.15,
+          "diameter_mm": 0.3,
+          "bore_gap_mm": -0.24997,
+          "inset_mm": 0.09997
+        },
+        {
+          "pad": "ED4.1",
+          "layer": "B.Cu",
+          "via": "24e8744b-3ce6-4741-8437-fc2679272e6d",
+          "via_xy": [
+            125.65,
+            95.685
+          ],
+          "pad_net": "/Dual USB-C Power and Data, Status LEDs/TYPEC1_CC2",
+          "via_net": "/Dual USB-C Power and Data, Status LEDs/TYPEC1_CC2",
+          "type": "inside",
+          "drill_mm": 0.15,
+          "diameter_mm": 0.3,
+          "bore_gap_mm": -0.245,
+          "inset_mm": 0.095
+        },
+        {
+          "pad": "CP27.2",
+          "layer": "B.Cu",
+          "via": "c73534ab-6fa2-4eed-b325-d93a49f18fac",
+          "via_xy": [
+            139.71,
+            93.645
+          ],
+          "pad_net": "GND",
+          "via_net": "GND",
+          "type": "inside",
+          "drill_mm": 0.15,
+          "diameter_mm": 0.3,
+          "bore_gap_mm": -0.168,
+          "inset_mm": 0.018
+        },
+        {
+          "pad": "CD13.1",
+          "layer": "B.Cu",
+          "via": "3a6052e2-955e-4c9c-98b9-53a3bc71d97e",
+          "via_xy": [
+            156.774429,
+            110.401
+          ],
+          "pad_net": "+1V35_VCC_DRAM",
+          "via_net": "+1V35_VCC_DRAM",
+          "type": "ring_only",
+          "drill_mm": 0.15,
+          "diameter_mm": 0.3,
+          "bore_gap_mm": 0.04,
+          "inset_mm": -0.19
+        },
+        {
+          "pad": "ED13.1",
+          "layer": "B.Cu",
+          "via": "549e814a-87a2-47b0-8b18-38bf8cf9ab37",
+          "via_xy": [
+            141.39,
+            94.54
+          ],
+          "pad_net": "/Dual USB-C Power and Data, Status LEDs/TYPEC2_CC1",
+          "via_net": "/Dual USB-C Power and Data, Status LEDs/TYPEC2_CC1",
+          "type": "inside",
+          "drill_mm": 0.15,
+          "diameter_mm": 0.3,
+          "bore_gap_mm": -0.265,
+          "inset_mm": 0.115
+        },
+        {
+          "pad": "ED13.2",
+          "layer": "B.Cu",
+          "via": "8478ae46-b853-4246-9bd8-698f2c2cd7d3",
+          "via_xy": [
+            141.365,
+            95.13
+          ],
+          "pad_net": "GND",
+          "via_net": "GND",
+          "type": "inside",
+          "drill_mm": 0.15,
+          "diameter_mm": 0.3,
+          "bore_gap_mm": -0.175,
+          "inset_mm": 0.025
+        },
+        {
+          "pad": "ED10.5",
+          "layer": "B.Cu",
+          "via": "8f3d5596-3624-48c5-aa29-2a26aaeefbc8",
+          "via_xy": [
+            149.02226,
+            113.99341
+          ],
+          "pad_net": "+3V3",
+          "via_net": "+3V3",
+          "type": "inside",
+          "drill_mm": 0.15,
+          "diameter_mm": 0.3,
+          "bore_gap_mm": -0.175,
+          "inset_mm": 0.025
+        },
+        {
+          "pad": "L2.2",
+          "layer": "B.Cu",
+          "via": "5c49edc1-9a24-43ba-a047-1d0cd29d46ef",
+          "via_xy": [
+            164.55,
+            95.2
+          ],
+          "pad_net": "+3V3",
+          "via_net": "+3V3",
+          "type": "inside",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": -0.525,
+          "inset_mm": 0.275
+        },
+        {
+          "pad": "ED8.2",
+          "layer": "B.Cu",
+          "via": "a74bbcfe-507c-42ef-943f-9cdaa30238d9",
+          "via_xy": [
+            174.808,
+            94.228
+          ],
+          "pad_net": "GND",
+          "via_net": "GND",
+          "type": "ring_only",
+          "drill_mm": 0.15,
+          "diameter_mm": 0.3,
+          "bore_gap_mm": 0.051144401,
+          "inset_mm": -0.201144401
+        },
+        {
+          "pad": "C5.2",
+          "layer": "B.Cu",
+          "via": "00fa8c5b-8120-4f5a-9e5b-4a4dc2f97e50",
+          "via_xy": [
+            128.946,
+            93.21
+          ],
+          "pad_net": "GND",
+          "via_net": "GND",
+          "type": "inside",
+          "drill_mm": 0.15,
+          "diameter_mm": 0.3,
+          "bore_gap_mm": -0.37,
+          "inset_mm": 0.22
+        },
+        {
+          "pad": "CS10.1",
+          "layer": "B.Cu",
+          "via": "6eccf302-ebee-4248-b742-7330860bf020",
+          "via_xy": [
+            143.045,
+            100.105
+          ],
+          "pad_net": "Net-(U1C-VRA2)",
+          "via_net": "Net-(U1C-VRA2)",
+          "type": "inside",
+          "drill_mm": 0.15,
+          "diameter_mm": 0.3,
+          "bore_gap_mm": -0.225,
+          "inset_mm": 0.075
+        },
+        {
+          "pad": "ED9.3",
+          "layer": "B.Cu",
+          "via": "18a5757f-19b7-4d32-9c2a-78e5086b143e",
+          "via_xy": [
+            167.6,
+            107.85
+          ],
+          "pad_net": "GND",
+          "via_net": "GND",
+          "type": "inside",
+          "drill_mm": 0.15,
+          "diameter_mm": 0.3,
+          "bore_gap_mm": -0.275,
+          "inset_mm": 0.125
+        },
+        {
+          "pad": "ED9.8",
+          "layer": "B.Cu",
+          "via": "18a5757f-19b7-4d32-9c2a-78e5086b143e",
+          "via_xy": [
+            167.6,
+            107.85
+          ],
+          "pad_net": "GND",
+          "via_net": "GND",
+          "type": "inside",
+          "drill_mm": 0.15,
+          "diameter_mm": 0.3,
+          "bore_gap_mm": -0.275,
+          "inset_mm": 0.125
+        },
+        {
+          "pad": "CW25.1",
+          "layer": "B.Cu",
+          "via": "72ee5feb-c186-4e77-ad98-7e455809f858",
+          "via_xy": [
+            123.26,
+            113.237
+          ],
+          "pad_net": "+3V3",
+          "via_net": "+3V3",
+          "type": "inside",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": -0.575,
+          "inset_mm": 0.325
+        },
+        {
+          "pad": "CW25.2",
+          "layer": "B.Cu",
+          "via": "eca7ad11-ae86-4bd7-9bb8-103a88c61b97",
+          "via_xy": [
+            124.56,
+            113.237
+          ],
+          "pad_net": "GND",
+          "via_net": "GND",
+          "type": "inside",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": -0.325,
+          "inset_mm": 0.075
+        },
+        {
+          "pad": "CU7.1",
+          "layer": "B.Cu",
+          "via": "c6963344-7462-4ae4-9f50-8eaaff870082",
+          "via_xy": [
+            155.29,
+            91.31
+          ],
+          "pad_net": "+3V3",
+          "via_net": "+3V3",
+          "type": "inside",
+          "drill_mm": 0.15,
+          "diameter_mm": 0.3,
+          "bore_gap_mm": -0.225,
+          "inset_mm": 0.075
+        },
+        {
+          "pad": "CU7.2",
+          "layer": "B.Cu",
+          "via": "e38cce0e-b7aa-47f9-b0ed-f31f6b054426",
+          "via_xy": [
+            155.83,
+            91.31
+          ],
+          "pad_net": "GND",
+          "via_net": "GND",
+          "type": "inside",
+          "drill_mm": 0.15,
+          "diameter_mm": 0.3,
+          "bore_gap_mm": -0.225,
+          "inset_mm": 0.075
+        },
+        {
+          "pad": "XS1.2",
+          "layer": "B.Cu",
+          "via": "3ed4d2d7-1dce-4cb0-9889-656c9997cb38",
+          "via_xy": [
+            133.34,
+            103.948
+          ],
+          "pad_net": "GND",
+          "via_net": "GND",
+          "type": "inside",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": -0.524999,
+          "inset_mm": 0.274999
+        },
+        {
+          "pad": "XS1.4",
+          "layer": "B.Cu",
+          "via": "585989b3-1662-4d15-b953-22f725556678",
+          "via_xy": [
+            134.44,
+            105.348
+          ],
+          "pad_net": "GND",
+          "via_net": "GND",
+          "type": "inside",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": -0.524999,
+          "inset_mm": 0.274999
+        },
+        {
+          "pad": "CD5.2",
+          "layer": "B.Cu",
+          "via": "781537f2-e68d-4287-814c-e1d90cbf3155",
+          "via_xy": [
+            147.6494,
+            104.6459
+          ],
+          "pad_net": "GND",
+          "via_net": "GND",
+          "type": "ring_only",
+          "drill_mm": 0.15,
+          "diameter_mm": 0.3,
+          "bore_gap_mm": 0.035408106,
+          "inset_mm": -0.185408106
+        },
+        {
+          "pad": "CW24.1",
+          "layer": "B.Cu",
+          "via": "ef9706a0-b1e1-4b69-bb42-b6a0bcf4e542",
+          "via_xy": [
+            126.61,
+            102.858
+          ],
+          "pad_net": "+3V3",
+          "via_net": "+3V3",
+          "type": "ring_only",
+          "drill_mm": 0.15,
+          "diameter_mm": 0.3,
+          "bore_gap_mm": 0.03,
+          "inset_mm": -0.18
+        },
+        {
+          "pad": "CW24.2",
+          "layer": "B.Cu",
+          "via": "b4812122-10b5-4681-96fa-c3d1be18fd89",
+          "via_xy": [
+            127.405,
+            102.858
+          ],
+          "pad_net": "GND",
+          "via_net": "GND",
+          "type": "inside",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": -0.275,
+          "inset_mm": 0.025
+        },
+        {
+          "pad": "CC8.2",
+          "layer": "B.Cu",
+          "via": "e4836111-84ea-436d-b406-688bcd6c856f",
+          "via_xy": [
+            167.646,
+            92.781
+          ],
+          "pad_net": "GND",
+          "via_net": "GND",
+          "type": "inside",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": -0.275,
+          "inset_mm": 0.025
+        },
+        {
+          "pad": "CS6.1",
+          "layer": "B.Cu",
+          "via": "23d2914c-c22b-4278-91ff-8c0b44c0530e",
+          "via_xy": [
+            134.5,
+            108.48
+          ],
+          "pad_net": "+0V9_VDD_SYS",
+          "via_net": "+0V9_VDD_SYS",
+          "type": "inside",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": -0.3925,
+          "inset_mm": 0.1425
+        },
+        {
+          "pad": "CS6.2",
+          "layer": "B.Cu",
+          "via": "535383e8-19ad-4f7f-a299-1492d432cf89",
+          "via_xy": [
+            134.5,
+            107.52
+          ],
+          "pad_net": "GND",
+          "via_net": "GND",
+          "type": "inside",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": -0.3925,
+          "inset_mm": 0.1425
+        },
+        {
+          "pad": "RE2.1",
+          "layer": "B.Cu",
+          "via": "e68ae6c9-a3a4-4312-8cad-b51f177c24d7",
+          "via_xy": [
+            135.43,
+            92.79
+          ],
+          "pad_net": "ILIM",
+          "via_net": "ILIM",
+          "type": "inside",
+          "drill_mm": 0.15,
+          "diameter_mm": 0.3,
+          "bore_gap_mm": -0.226562,
+          "inset_mm": 0.076562
+        },
+        {
+          "pad": "CW26.1",
+          "layer": "B.Cu",
+          "via": "98abd030-5afa-4cae-8b2e-979ddfb9097a",
+          "via_xy": [
+            122.08,
+            112.979
+          ],
+          "pad_net": "+3V3",
+          "via_net": "+3V3",
+          "type": "ring_only",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": 0.060973116,
+          "inset_mm": -0.310973116
+        },
+        {
+          "pad": "CW26.2",
+          "layer": "B.Cu",
+          "via": "8f33fa15-6940-46af-b3ad-55428b7bfb25",
+          "via_xy": [
+            121.886,
+            112.104
+          ],
+          "pad_net": "GND",
+          "via_net": "GND",
+          "type": "inside",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": -0.275,
+          "inset_mm": 0.025
+        },
+        {
+          "pad": "R44.2",
+          "layer": "B.Cu",
+          "via": "d6852dc9-94aa-423c-b9e2-b807fbf2fa05",
+          "via_xy": [
+            138.2,
+            92.275
+          ],
+          "pad_net": "GND",
+          "via_net": "GND",
+          "type": "inside",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": -0.3,
+          "inset_mm": 0.05
+        },
+        {
+          "pad": "RP7.1",
+          "layer": "B.Cu",
+          "via": "9b0a6a9a-c69d-472b-9b65-789503813df1",
+          "via_xy": [
+            137.288,
+            98.79591
+          ],
+          "pad_net": "+3V3_VCC_IO",
+          "via_net": "+3V3_VCC_IO",
+          "type": "inside",
+          "drill_mm": 0.15,
+          "diameter_mm": 0.3,
+          "bore_gap_mm": -0.1585,
+          "inset_mm": 0.0085
+        },
+        {
+          "pad": "RP7.2",
+          "layer": "B.Cu",
+          "via": "480bef70-ce65-408b-961e-125e4d2fdc67",
+          "via_xy": [
+            137.85,
+            98.75
+          ],
+          "pad_net": "PMU_SDA",
+          "via_net": "PMU_SDA",
+          "type": "inside",
+          "drill_mm": 0.15,
+          "diameter_mm": 0.3,
+          "bore_gap_mm": -0.22909,
+          "inset_mm": 0.07909
+        },
+        {
+          "pad": "ED17.3",
+          "layer": "B.Cu",
+          "via": "048a34c4-8763-474e-8054-84ae3a7bb1ea",
+          "via_xy": [
+            122.757,
+            98.724
+          ],
+          "pad_net": "GND",
+          "via_net": "GND",
+          "type": "inside",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": -0.325,
+          "inset_mm": 0.075
+        },
+        {
+          "pad": "ED17.3",
+          "layer": "B.Cu",
+          "via": "2c1372d2-9f5d-4ae5-8b35-6d069ed6e175",
+          "via_xy": [
+            121.897,
+            98.724
+          ],
+          "pad_net": "GND",
+          "via_net": "GND",
+          "type": "inside",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": -0.325,
+          "inset_mm": 0.075
+        },
+        {
+          "pad": "ED17.8",
+          "layer": "B.Cu",
+          "via": "048a34c4-8763-474e-8054-84ae3a7bb1ea",
+          "via_xy": [
+            122.757,
+            98.724
+          ],
+          "pad_net": "GND",
+          "via_net": "GND",
+          "type": "inside",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": -0.325,
+          "inset_mm": 0.075
+        },
+        {
+          "pad": "ED17.8",
+          "layer": "B.Cu",
+          "via": "2c1372d2-9f5d-4ae5-8b35-6d069ed6e175",
+          "via_xy": [
+            121.897,
+            98.724
+          ],
+          "pad_net": "GND",
+          "via_net": "GND",
+          "type": "inside",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": -0.325,
+          "inset_mm": 0.075
+        },
+        {
+          "pad": "R15.1",
+          "layer": "B.Cu",
+          "via": "b74df77e-b5b3-4da1-b61f-6cdaddf84d0c",
+          "via_xy": [
+            123.605,
+            103.05
+          ],
+          "pad_net": "WL_REG_ON",
+          "via_net": "WL_REG_ON",
+          "type": "inside",
+          "drill_mm": 0.15,
+          "diameter_mm": 0.3,
+          "bore_gap_mm": -0.18,
+          "inset_mm": 0.03
+        },
+        {
+          "pad": "CD7.1",
+          "layer": "B.Cu",
+          "via": "ba0e676d-746a-47f0-a2b7-b42f3352c784",
+          "via_xy": [
+            159.9,
+            111.8
+          ],
+          "pad_net": "+1V35_VCC_DRAM",
+          "via_net": "+1V35_VCC_DRAM",
+          "type": "ring_only",
+          "drill_mm": 0.15,
+          "diameter_mm": 0.3,
+          "bore_gap_mm": 0.04349819,
+          "inset_mm": -0.19349819
+        },
+        {
+          "pad": "CP3.1",
+          "layer": "B.Cu",
+          "via": "46ca6bc5-2b97-4f01-a55f-04cf9005f924",
+          "via_xy": [
+            131.29,
+            98.55
+          ],
+          "pad_net": "+3V3_VCC_IO",
+          "via_net": "+3V3_VCC_IO",
+          "type": "inside",
+          "drill_mm": 0.15,
+          "diameter_mm": 0.35,
+          "bore_gap_mm": -0.1875,
+          "inset_mm": 0.0375
+        },
+        {
+          "pad": "CP3.2",
+          "layer": "B.Cu",
+          "via": "56f2aed4-3458-4d95-8976-0eac2e974976",
+          "via_xy": [
+            131.269,
+            97.31
+          ],
+          "pad_net": "GND",
+          "via_net": "GND",
+          "type": "inside",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": -0.2675,
+          "inset_mm": 0.0175
+        },
+        {
+          "pad": "CP3.2",
+          "layer": "B.Cu",
+          "via": "d80962ab-5130-442d-a36e-b72a08fff1b4",
+          "via_xy": [
+            130.974,
+            97.751
+          ],
+          "pad_net": "GND",
+          "via_net": "GND",
+          "type": "ring_only",
+          "drill_mm": 0.15,
+          "diameter_mm": 0.3,
+          "bore_gap_mm": 0.0691171,
+          "inset_mm": -0.2191171
+        },
+        {
+          "pad": "RW21.1",
+          "layer": "B.Cu",
+          "via": "4708d137-fa71-46ce-828d-f74acb2af3b8",
+          "via_xy": [
+            135.315,
+            112.05
+          ],
+          "pad_net": "BT_REG_ON",
+          "via_net": "BT_REG_ON",
+          "type": "inside",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": -0.3,
+          "inset_mm": 0.05
+        },
+        {
+          "pad": "CP1.1",
+          "layer": "B.Cu",
+          "via": "8bb0e3d7-72a4-4471-8946-1b0c0c62342e",
+          "via_xy": [
+            133.8,
+            99.35
+          ],
+          "pad_net": "+5V",
+          "via_net": "+5V",
+          "type": "inside",
+          "drill_mm": 0.15,
+          "diameter_mm": 0.3,
+          "bore_gap_mm": -0.1525,
+          "inset_mm": 0.0025
+        },
+        {
+          "pad": "YW1.2",
+          "layer": "B.Cu",
+          "via": "a3c69885-d321-47c6-b19e-df246b38e328",
+          "via_xy": [
+            127.724,
+            103.983
+          ],
+          "pad_net": "GND",
+          "via_net": "GND",
+          "type": "inside",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": -0.725,
+          "inset_mm": 0.475
+        },
+        {
+          "pad": "YW1.4",
+          "layer": "B.Cu",
+          "via": "85288fc9-dfee-434a-9a46-5f872b61517e",
+          "via_xy": [
+            125.524,
+            105.683
+          ],
+          "pad_net": "GND",
+          "via_net": "GND",
+          "type": "inside",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": -0.725,
+          "inset_mm": 0.475
+        },
+        {
+          "pad": "CW22.2",
+          "layer": "B.Cu",
+          "via": "70b53613-e583-4872-8a78-899a20607089",
+          "via_xy": [
+            126.35,
+            112.285
+          ],
+          "pad_net": "GND",
+          "via_net": "GND",
+          "type": "ring_only",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": 0.015,
+          "inset_mm": -0.265
+        },
+        {
+          "pad": "CP13.2",
+          "layer": "B.Cu",
+          "via": "9e6f982f-2ec7-460f-aa74-575d9a2a3624",
+          "via_xy": [
+            122.72,
+            103.0
+          ],
+          "pad_net": "GND",
+          "via_net": "GND",
+          "type": "inside",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": -0.325,
+          "inset_mm": 0.075
+        },
+        {
+          "pad": "ED15.3",
+          "layer": "B.Cu",
+          "via": "3c1b3278-419f-44b6-8f7c-6a73ebfdcb2b",
+          "via_xy": [
+            124.5,
+            97.62
+          ],
+          "pad_net": "GND",
+          "via_net": "GND",
+          "type": "ring_only",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": 0.08,
+          "inset_mm": -0.33
+        },
+        {
+          "pad": "ED15.4",
+          "layer": "B.Cu",
+          "via": "16a76cfe-f68a-4b50-8f3e-ab18d673e94c",
+          "via_xy": [
+            125.1044,
+            98.1709
+          ],
+          "pad_net": "USB2_DM",
+          "via_net": "USB2_DM",
+          "type": "inside",
+          "drill_mm": 0.15,
+          "diameter_mm": 0.3,
+          "bore_gap_mm": -0.1706,
+          "inset_mm": 0.0206
+        },
+        {
+          "pad": "ED15.5",
+          "layer": "B.Cu",
+          "via": "971c595c-b676-494c-88f2-159159d723e7",
+          "via_xy": [
+            125.6044,
+            98.1709
+          ],
+          "pad_net": "USB2_DP",
+          "via_net": "USB2_DP",
+          "type": "inside",
+          "drill_mm": 0.15,
+          "diameter_mm": 0.3,
+          "bore_gap_mm": -0.1706,
+          "inset_mm": 0.0206
+        },
+        {
+          "pad": "ED15.8",
+          "layer": "B.Cu",
+          "via": "3c1b3278-419f-44b6-8f7c-6a73ebfdcb2b",
+          "via_xy": [
+            124.5,
+            97.62
+          ],
+          "pad_net": "GND",
+          "via_net": "GND",
+          "type": "ring_only",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": 0.08,
+          "inset_mm": -0.33
+        },
+        {
+          "pad": "CP10.2",
+          "layer": "B.Cu",
+          "via": "62dc9e6e-4ca5-4a8c-903b-14244ff59d21",
+          "via_xy": [
+            136.092,
+            102.349
+          ],
+          "pad_net": "GND",
+          "via_net": "GND",
+          "type": "inside",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": -0.355,
+          "inset_mm": 0.105
+        },
+        {
+          "pad": "ED16.3",
+          "layer": "B.Cu",
+          "via": "c78a4b06-638d-49be-9775-026bc95f4af4",
+          "via_xy": [
+            122.6,
+            102.03
+          ],
+          "pad_net": "GND",
+          "via_net": "GND",
+          "type": "inside",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": -0.325,
+          "inset_mm": 0.075
+        },
+        {
+          "pad": "ED16.8",
+          "layer": "B.Cu",
+          "via": "c78a4b06-638d-49be-9775-026bc95f4af4",
+          "via_xy": [
+            122.6,
+            102.03
+          ],
+          "pad_net": "GND",
+          "via_net": "GND",
+          "type": "inside",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": -0.325,
+          "inset_mm": 0.075
+        },
+        {
+          "pad": "CS7.1",
+          "layer": "B.Cu",
+          "via": "144816b4-e64a-443c-9541-76332907735e",
+          "via_xy": [
+            134.33,
+            109.5
+          ],
+          "pad_net": "+0V9_VDD_SYS",
+          "via_net": "+0V9_VDD_SYS",
+          "type": "inside",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": -0.275,
+          "inset_mm": 0.025
+        },
+        {
+          "pad": "RW10.2",
+          "layer": "B.Cu",
+          "via": "cb08e872-fdb7-4060-a2dc-c567aa1ea9ce",
+          "via_xy": [
+            127.193,
+            111.101
+          ],
+          "pad_net": "GND",
+          "via_net": "GND",
+          "type": "inside",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": -0.3,
+          "inset_mm": 0.05
+        },
+        {
+          "pad": "RS8.2",
+          "layer": "B.Cu",
+          "via": "6e9e84bb-f8b2-453a-baa5-9aba747bf4a6",
+          "via_xy": [
+            143.59,
+            97.62091
+          ],
+          "pad_net": "GND",
+          "via_net": "GND",
+          "type": "inside",
+          "drill_mm": 0.15,
+          "diameter_mm": 0.3,
+          "bore_gap_mm": -0.25,
+          "inset_mm": 0.1
+        },
+        {
+          "pad": "CC7.1",
+          "layer": "B.Cu",
+          "via": "97c403e2-185b-452d-afe6-eec0b792e0a8",
+          "via_xy": [
+            164.952,
+            91.65
+          ],
+          "pad_net": "+5V",
+          "via_net": "+5V",
+          "type": "inside",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": -0.3925,
+          "inset_mm": 0.1425
+        },
+        {
+          "pad": "CC7.2",
+          "layer": "B.Cu",
+          "via": "78a9d866-08c0-4af5-b9d6-b5cdf9facea3",
+          "via_xy": [
+            163.992,
+            91.65
+          ],
+          "pad_net": "GND",
+          "via_net": "GND",
+          "type": "inside",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": -0.3925,
+          "inset_mm": 0.1425
+        },
+        {
+          "pad": "C17.1",
+          "layer": "B.Cu",
+          "via": "afd19573-4c5f-41b1-a503-931f9c269eab",
+          "via_xy": [
+            121.686,
+            111.198
+          ],
+          "pad_net": "+3V3",
+          "via_net": "+3V3",
+          "type": "inside",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": -0.3925,
+          "inset_mm": 0.1425
+        },
+        {
+          "pad": "C17.2",
+          "layer": "B.Cu",
+          "via": "0589fd25-6d66-4272-9434-044cdefc29ef",
+          "via_xy": [
+            121.686,
+            110.238
+          ],
+          "pad_net": "GND",
+          "via_net": "GND",
+          "type": "inside",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": -0.3925,
+          "inset_mm": 0.1425
+        },
+        {
+          "pad": "CS14.1",
+          "layer": "B.Cu",
+          "via": "2d4b2885-4f51-46c9-8353-e9a2f438c157",
+          "via_xy": [
+            129.8175,
+            97.2925
+          ],
+          "pad_net": "+3V3_VCC_IO",
+          "via_net": "+3V3_VCC_IO",
+          "type": "inside",
+          "drill_mm": 0.25,
+          "diameter_mm": 0.45,
+          "bore_gap_mm": -0.3185,
+          "inset_mm": 0.0685
+        },
+        {
+          "pad": "CS14.2",
+          "layer": "B.Cu",
+          "via": "c7840284-73e4-4487-8937-5510da82daf8",
+          "via_xy": [
+            130.458,
+            97.286
+          ],
+          "pad_net": "GND",
+          "via_net": "GND",
+          "type": "inside",
+          "drill_mm": 0.15,
+          "diameter_mm": 0.35,
+          "bore_gap_mm": -0.275,
+          "inset_mm": 0.125
+        }
+      ]
+    }
+  },
+  "evidence": [],
+  "board_sha256": "002e3d2f3a5d43d19c58e971ed8f37d15c57a6741ffc0b15d561e832b82cdb36"
+}

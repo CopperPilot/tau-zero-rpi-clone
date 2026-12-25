@@ -1,0 +1,82 @@
+{
+  "id": "socket",
+  "stage": "engineering",
+  "title": "Hirose, note 3",
+  "status": "PASS",
+  "findings": [],
+  "metrics": {
+    "package_keepouts": {
+      "TF1": {
+        "source": "Hirose EDC-325165-00-00 rev 1, 02 Sep 2024, sheet 1, note 3 and recommended mounting side artwork. https://s3.amazonaws.com/snapeda/datasheet/DM3AT-SF-PEJM5_Hirose.pdf#page=1",
+        "sha256": "90ae91dd43965a160e7710be663d18c77dda09768d594a0db07ae18ce6d21cab",
+        "basis": "dimensions",
+        "lcsc": "C114218",
+        "registration_mm": 0.0,
+        "margin_mm": 0.1,
+        "pins": 14,
+        "regions": {
+          "side_start": {
+            "bounds_mm": [
+              165.08999999999997,
+              112.55,
+              168.33999999999997,
+              113.30000000000001
+            ],
+            "gap_mm": 0.0,
+            "findings": [],
+            "shared_edges_mm": {
+              "TF1.10": 0.75
+            },
+            "other_gap_mm": 0.25
+          },
+          "side_middle": {
+            "bounds_mm": [
+              169.54,
+              112.55000000000001,
+              173.14,
+              113.30000000000001
+            ],
+            "gap_mm": 0.0,
+            "findings": [],
+            "shared_edges_mm": {
+              "TF1.10": 0.75
+            },
+            "other_gap_mm": 0.375
+          },
+          "long": {
+            "bounds_mm": [
+              170.94,
+              111.5,
+              178.54,
+              112.20000000000002
+            ],
+            "gap_mm": 0.2,
+            "findings": []
+          },
+          "cross": {
+            "bounds_mm": [
+              169.64,
+              102.80000000000001,
+              171.23999999999998,
+              111.50000000000001
+            ],
+            "gap_mm": 0.2883,
+            "findings": []
+          },
+          "end": {
+            "bounds_mm": [
+              179.34,
+              100.60000000000001,
+              180.69,
+              103.15000000000002
+            ],
+            "gap_mm": 0.55,
+            "findings": []
+          }
+        }
+      }
+    }
+  },
+  "evidence": [],
+  "seconds": 0.0
+}

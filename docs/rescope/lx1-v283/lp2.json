@@ -1,0 +1,670 @@
+{
+  "near": {
+    "opens": 162,
+    "parity": 0,
+    "errors": [
+      {
+        "description": "Rear solder mask aperture bridges items with different nets",
+        "items": [
+          {
+            "description": "Track [GND] on B.Cu, length 1.0548 mm",
+            "pos": {
+              "x": 130.075,
+              "y": 101.66
+            },
+            "uuid": "c187f4a9-f9ae-4198-8971-14b6a8d8420a"
+          },
+          {
+            "description": "Pad 2 [+0V9_VDD_CPU] of LP2 on B.Cu",
+            "pos": {
+              "x": 129.714999,
+              "y": 103.305
+            },
+            "uuid": "20d61e63-dfdf-439f-b808-b62edc55fbe9"
+          }
+        ],
+        "severity": "error",
+        "type": "solder_mask_bridge"
+      },
+      {
+        "description": "Rear solder mask aperture bridges items with different nets",
+        "items": [
+          {
+            "description": "Track [PMU_SCK] on B.Cu, length 3.4648 mm",
+            "pos": {
+              "x": 129.93,
+              "y": 100.8775
+            },
+            "uuid": "1cb5e7cd-1719-44d9-bf3a-22b967f2e977"
+          },
+          {
+            "description": "Pad 1 [Net-(U2-LX2)] of LP2 on B.Cu",
+            "pos": {
+              "x": 131.614999,
+              "y": 103.305
+            },
+            "uuid": "870581f0-517c-4657-9d56-15fa8857fd96"
+          }
+        ],
+        "severity": "error",
+        "type": "solder_mask_bridge"
+      },
+      {
+        "description": "Rear solder mask aperture bridges items with different nets",
+        "items": [
+          {
+            "description": "Via [AP_WAKE_BT] on F.Cu - B.Cu",
+            "pos": {
+              "x": 129.0936,
+              "y": 102.7136
+            },
+            "uuid": "d7ccdb4b-f196-44d8-ab53-01f4ed306f06"
+          },
+          {
+            "description": "Pad 2 [+0V9_VDD_CPU] of LP2 on B.Cu",
+            "pos": {
+              "x": 129.714999,
+              "y": 103.305
+            },
+            "uuid": "20d61e63-dfdf-439f-b808-b62edc55fbe9"
+          }
+        ],
+        "severity": "error",
+        "type": "solder_mask_bridge"
+      },
+      {
+        "description": "Rear solder mask aperture bridges items with different nets",
+        "items": [
+          {
+            "description": "Via [GND] on F.Cu - B.Cu",
+            "pos": {
+              "x": 130.175,
+              "y": 102.71
+            },
+            "uuid": "2921e2bc-3a45-4e46-9ca6-14d3ac4522d1"
+          },
+          {
+            "description": "Pad 2 [+0V9_VDD_CPU] of LP2 on B.Cu",
+            "pos": {
+              "x": 129.714999,
+              "y": 103.305
+            },
+            "uuid": "20d61e63-dfdf-439f-b808-b62edc55fbe9"
+          }
+        ],
+        "severity": "error",
+        "type": "solder_mask_bridge"
+      },
+      {
+        "description": "Clearance violation (rule 'bga_neckdown' clearance 0.0900 mm; actual 0.0067 mm)",
+        "items": [
+          {
+            "description": "Pad 2 [+0V9_VDD_CPU] of LP2 on B.Cu",
+            "pos": {
+              "x": 129.714999,
+              "y": 103.305
+            },
+            "uuid": "20d61e63-dfdf-439f-b808-b62edc55fbe9"
+          },
+          {
+            "description": "Track [AP_WAKE_BT] on B.Cu, length 1.0389 mm",
+            "pos": {
+              "x": 129.1083,
+              "y": 101.66
+            },
+            "uuid": "a2033197-a76d-408e-b0b5-7ac2b6ee9aff"
+          }
+        ],
+        "severity": "error",
+        "type": "clearance"
+      },
+      {
+        "description": "Clearance violation (rule 'bga_neckdown' clearance 0.0900 mm; actual 0.0067 mm)",
+        "items": [
+          {
+            "description": "Pad 2 [+0V9_VDD_CPU] of LP2 on B.Cu",
+            "pos": {
+              "x": 129.714999,
+              "y": 103.305
+            },
+            "uuid": "20d61e63-dfdf-439f-b808-b62edc55fbe9"
+          },
+          {
+            "description": "Track [AP_WAKE_BT] on B.Cu, length 0.0208 mm",
+            "pos": {
+              "x": 129.1083,
+              "y": 102.6989
+            },
+            "uuid": "4df82d70-f64b-443b-8bd5-2b89412b65b8"
+          }
+        ],
+        "severity": "error",
+        "type": "clearance"
+      },
+      {
+        "description": "Items shorting two nets (nets +0V9_VDD_CPU and AP_WAKE_BT)",
+        "items": [
+          {
+            "description": "Pad 2 [+0V9_VDD_CPU] of LP2 on B.Cu",
+            "pos": {
+              "x": 129.714999,
+              "y": 103.305
+            },
+            "uuid": "20d61e63-dfdf-439f-b808-b62edc55fbe9"
+          },
+          {
+            "description": "Via [AP_WAKE_BT] on F.Cu - B.Cu",
+            "pos": {
+              "x": 129.0936,
+              "y": 102.7136
+            },
+            "uuid": "d7ccdb4b-f196-44d8-ab53-01f4ed306f06"
+          }
+        ],
+        "severity": "error",
+        "type": "shorting_items"
+      },
+      {
+        "description": "Items shorting two nets (nets PMU_SCK and Net-(U2-LX2))",
+        "items": [
+          {
+            "description": "Track [PMU_SCK] on B.Cu, length 3.4648 mm",
+            "pos": {
+              "x": 129.93,
+              "y": 100.8775
+            },
+            "uuid": "1cb5e7cd-1719-44d9-bf3a-22b967f2e977"
+          },
+          {
+            "description": "Pad 1 [Net-(U2-LX2)] of LP2 on B.Cu",
+            "pos": {
+              "x": 131.614999,
+              "y": 103.305
+            },
+            "uuid": "870581f0-517c-4657-9d56-15fa8857fd96"
+          }
+        ],
+        "severity": "error",
+        "type": "shorting_items"
+      },
+      {
+        "description": "Clearance violation (rule 'bga_neckdown' clearance 0.0900 mm; actual 0.0150 mm)",
+        "items": [
+          {
+            "description": "Via [PMU_SCK] on F.Cu - B.Cu",
+            "pos": {
+              "x": 132.38,
+              "y": 103.9775
+            },
+            "uuid": "449d36ad-9893-438a-861b-b60b9bb3b0b7"
+          },
+          {
+            "description": "Pad 1 [Net-(U2-LX2)] of LP2 on B.Cu",
+            "pos": {
+              "x": 131.614999,
+              "y": 103.305
+            },
+            "uuid": "870581f0-517c-4657-9d56-15fa8857fd96"
+          }
+        ],
+        "severity": "error",
+        "type": "clearance"
+      },
+      {
+        "description": "Items shorting two nets (nets +0V9_VDD_CPU and GND)",
+        "items": [
+          {
+            "description": "Pad 2 [+0V9_VDD_CPU] of LP2 on B.Cu",
+            "pos": {
+              "x": 129.714999,
+              "y": 103.305
+            },
+            "uuid": "20d61e63-dfdf-439f-b808-b62edc55fbe9"
+          },
+          {
+            "description": "Track [GND] on B.Cu, length 1.0548 mm",
+            "pos": {
+              "x": 130.075,
+              "y": 101.66
+            },
+            "uuid": "c187f4a9-f9ae-4198-8971-14b6a8d8420a"
+          }
+        ],
+        "severity": "error",
+        "type": "shorting_items"
+      },
+      {
+        "description": "Items shorting two nets (nets +0V9_VDD_CPU and GND)",
+        "items": [
+          {
+            "description": "Pad 2 [+0V9_VDD_CPU] of LP2 on B.Cu",
+            "pos": {
+              "x": 129.714999,
+              "y": 103.305
+            },
+            "uuid": "20d61e63-dfdf-439f-b808-b62edc55fbe9"
+          },
+          {
+            "description": "Via [GND] on F.Cu - B.Cu",
+            "pos": {
+              "x": 130.175,
+              "y": 102.71
+            },
+            "uuid": "2921e2bc-3a45-4e46-9ca6-14d3ac4522d1"
+          }
+        ],
+        "severity": "error",
+        "type": "shorting_items"
+      },
+      {
+        "description": "Hole clearance violation (board setup constraints hole clearance 0.2000 mm; actual 0.1150 mm)",
+        "items": [
+          {
+            "description": "Pad 1 [Net-(U2-LX2)] of LP2 on B.Cu",
+            "pos": {
+              "x": 131.614999,
+              "y": 103.305
+            },
+            "uuid": "870581f0-517c-4657-9d56-15fa8857fd96"
+          },
+          {
+            "description": "Via [PMU_SCK] on F.Cu - B.Cu",
+            "pos": {
+              "x": 132.38,
+              "y": 103.9775
+            },
+            "uuid": "449d36ad-9893-438a-861b-b60b9bb3b0b7"
+          }
+        ],
+        "severity": "error",
+        "type": "hole_clearance"
+      },
+      {
+        "description": "Hole clearance violation (board setup constraints hole clearance 0.2000 mm; actual 0.0000 mm)",
+        "items": [
+          {
+            "description": "Pad 2 [+0V9_VDD_CPU] of LP2 on B.Cu",
+            "pos": {
+              "x": 129.714999,
+              "y": 103.305
+            },
+            "uuid": "20d61e63-dfdf-439f-b808-b62edc55fbe9"
+          },
+          {
+            "description": "Via [AP_WAKE_BT] on F.Cu - B.Cu",
+            "pos": {
+              "x": 129.0936,
+              "y": 102.7136
+            },
+            "uuid": "d7ccdb4b-f196-44d8-ab53-01f4ed306f06"
+          }
+        ],
+        "severity": "error",
+        "type": "hole_clearance"
+      },
+      {
+        "description": "Hole clearance violation (board setup constraints hole clearance 0.2000 mm; actual 0.0000 mm)",
+        "items": [
+          {
+            "description": "Pad 2 [+0V9_VDD_CPU] of LP2 on B.Cu",
+            "pos": {
+              "x": 129.714999,
+              "y": 103.305
+            },
+            "uuid": "20d61e63-dfdf-439f-b808-b62edc55fbe9"
+          },
+          {
+            "description": "Via [GND] on F.Cu - B.Cu",
+            "pos": {
+              "x": 130.175,
+              "y": 102.71
+            },
+            "uuid": "2921e2bc-3a45-4e46-9ca6-14d3ac4522d1"
+          }
+        ],
+        "severity": "error",
+        "type": "hole_clearance"
+      }
+    ],
+    "warnings": {
+      "via_dangling": 80,
+      "track_dangling": 10,
+      "track_not_centered_on_via": 29,
+      "isolated_copper": 7
+    }
+  },
+  "back": {
+    "opens": 162,
+    "parity": 0,
+    "errors": [
+      {
+        "description": "Rear solder mask aperture bridges items with different nets",
+        "items": [
+          {
+            "description": "Track [GND] on B.Cu, length 1.0548 mm",
+            "pos": {
+              "x": 130.075,
+              "y": 101.66
+            },
+            "uuid": "c187f4a9-f9ae-4198-8971-14b6a8d8420a"
+          },
+          {
+            "description": "Pad 1 [Net-(U2-LX2)] of LP2 on B.Cu",
+            "pos": {
+              "x": 129.714999,
+              "y": 103.305
+            },
+            "uuid": "870581f0-517c-4657-9d56-15fa8857fd96"
+          }
+        ],
+        "severity": "error",
+        "type": "solder_mask_bridge"
+      },
+      {
+        "description": "Rear solder mask aperture bridges items with different nets",
+        "items": [
+          {
+            "description": "Via [GND] on F.Cu - B.Cu",
+            "pos": {
+              "x": 130.175,
+              "y": 102.71
+            },
+            "uuid": "2921e2bc-3a45-4e46-9ca6-14d3ac4522d1"
+          },
+          {
+            "description": "Pad 1 [Net-(U2-LX2)] of LP2 on B.Cu",
+            "pos": {
+              "x": 129.714999,
+              "y": 103.305
+            },
+            "uuid": "870581f0-517c-4657-9d56-15fa8857fd96"
+          }
+        ],
+        "severity": "error",
+        "type": "solder_mask_bridge"
+      },
+      {
+        "description": "Rear solder mask aperture bridges items with different nets",
+        "items": [
+          {
+            "description": "Track [PMU_SCK] on B.Cu, length 3.4648 mm",
+            "pos": {
+              "x": 129.93,
+              "y": 100.8775
+            },
+            "uuid": "1cb5e7cd-1719-44d9-bf3a-22b967f2e977"
+          },
+          {
+            "description": "Pad 2 [+0V9_VDD_CPU] of LP2 on B.Cu",
+            "pos": {
+              "x": 131.614999,
+              "y": 103.305
+            },
+            "uuid": "20d61e63-dfdf-439f-b808-b62edc55fbe9"
+          }
+        ],
+        "severity": "error",
+        "type": "solder_mask_bridge"
+      },
+      {
+        "description": "Rear solder mask aperture bridges items with different nets",
+        "items": [
+          {
+            "description": "Via [AP_WAKE_BT] on F.Cu - B.Cu",
+            "pos": {
+              "x": 129.0936,
+              "y": 102.7136
+            },
+            "uuid": "d7ccdb4b-f196-44d8-ab53-01f4ed306f06"
+          },
+          {
+            "description": "Pad 1 [Net-(U2-LX2)] of LP2 on B.Cu",
+            "pos": {
+              "x": 129.714999,
+              "y": 103.305
+            },
+            "uuid": "870581f0-517c-4657-9d56-15fa8857fd96"
+          }
+        ],
+        "severity": "error",
+        "type": "solder_mask_bridge"
+      },
+      {
+        "description": "Clearance violation (rule 'bga_neckdown' clearance 0.0900 mm; actual 0.0067 mm)",
+        "items": [
+          {
+            "description": "Track [AP_WAKE_BT] on B.Cu, length 0.0208 mm",
+            "pos": {
+              "x": 129.1083,
+              "y": 102.6989
+            },
+            "uuid": "4df82d70-f64b-443b-8bd5-2b89412b65b8"
+          },
+          {
+            "description": "Pad 1 [Net-(U2-LX2)] of LP2 on B.Cu",
+            "pos": {
+              "x": 129.714999,
+              "y": 103.305
+            },
+            "uuid": "870581f0-517c-4657-9d56-15fa8857fd96"
+          }
+        ],
+        "severity": "error",
+        "type": "clearance"
+      },
+      {
+        "description": "Items shorting two nets (nets Net-(U2-LX2) and AP_WAKE_BT)",
+        "items": [
+          {
+            "description": "Pad 1 [Net-(U2-LX2)] of LP2 on B.Cu",
+            "pos": {
+              "x": 129.714999,
+              "y": 103.305
+            },
+            "uuid": "870581f0-517c-4657-9d56-15fa8857fd96"
+          },
+          {
+            "description": "Via [AP_WAKE_BT] on F.Cu - B.Cu",
+            "pos": {
+              "x": 129.0936,
+              "y": 102.7136
+            },
+            "uuid": "d7ccdb4b-f196-44d8-ab53-01f4ed306f06"
+          }
+        ],
+        "severity": "error",
+        "type": "shorting_items"
+      },
+      {
+        "description": "Clearance violation (rule 'bga_neckdown' clearance 0.0900 mm; actual 0.0067 mm)",
+        "items": [
+          {
+            "description": "Pad 1 [Net-(U2-LX2)] of LP2 on B.Cu",
+            "pos": {
+              "x": 129.714999,
+              "y": 103.305
+            },
+            "uuid": "870581f0-517c-4657-9d56-15fa8857fd96"
+          },
+          {
+            "description": "Track [AP_WAKE_BT] on B.Cu, length 1.0389 mm",
+            "pos": {
+              "x": 129.1083,
+              "y": 101.66
+            },
+            "uuid": "a2033197-a76d-408e-b0b5-7ac2b6ee9aff"
+          }
+        ],
+        "severity": "error",
+        "type": "clearance"
+      },
+      {
+        "description": "Items shorting two nets (nets PMU_SCK and +0V9_VDD_CPU)",
+        "items": [
+          {
+            "description": "Track [PMU_SCK] on B.Cu, length 3.4648 mm",
+            "pos": {
+              "x": 129.93,
+              "y": 100.8775
+            },
+            "uuid": "1cb5e7cd-1719-44d9-bf3a-22b967f2e977"
+          },
+          {
+            "description": "Pad 2 [+0V9_VDD_CPU] of LP2 on B.Cu",
+            "pos": {
+              "x": 131.614999,
+              "y": 103.305
+            },
+            "uuid": "20d61e63-dfdf-439f-b808-b62edc55fbe9"
+          }
+        ],
+        "severity": "error",
+        "type": "shorting_items"
+      },
+      {
+        "description": "Clearance violation (rule 'bga_neckdown' clearance 0.0900 mm; actual 0.0150 mm)",
+        "items": [
+          {
+            "description": "Pad 2 [+0V9_VDD_CPU] of LP2 on B.Cu",
+            "pos": {
+              "x": 131.614999,
+              "y": 103.305
+            },
+            "uuid": "20d61e63-dfdf-439f-b808-b62edc55fbe9"
+          },
+          {
+            "description": "Via [PMU_SCK] on F.Cu - B.Cu",
+            "pos": {
+              "x": 132.38,
+              "y": 103.9775
+            },
+            "uuid": "449d36ad-9893-438a-861b-b60b9bb3b0b7"
+          }
+        ],
+        "severity": "error",
+        "type": "clearance"
+      },
+      {
+        "description": "Items shorting two nets (nets Net-(U2-LX2) and GND)",
+        "items": [
+          {
+            "description": "Pad 1 [Net-(U2-LX2)] of LP2 on B.Cu",
+            "pos": {
+              "x": 129.714999,
+              "y": 103.305
+            },
+            "uuid": "870581f0-517c-4657-9d56-15fa8857fd96"
+          },
+          {
+            "description": "Track [GND] on B.Cu, length 1.0548 mm",
+            "pos": {
+              "x": 130.075,
+              "y": 101.66
+            },
+            "uuid": "c187f4a9-f9ae-4198-8971-14b6a8d8420a"
+          }
+        ],
+        "severity": "error",
+        "type": "shorting_items"
+      },
+      {
+        "description": "Items shorting two nets (nets GND and Net-(U2-LX2))",
+        "items": [
+          {
+            "description": "Via [GND] on F.Cu - B.Cu",
+            "pos": {
+              "x": 130.175,
+              "y": 102.71
+            },
+            "uuid": "2921e2bc-3a45-4e46-9ca6-14d3ac4522d1"
+          },
+          {
+            "description": "Pad 1 [Net-(U2-LX2)] of LP2 on B.Cu",
+            "pos": {
+              "x": 129.714999,
+              "y": 103.305
+            },
+            "uuid": "870581f0-517c-4657-9d56-15fa8857fd96"
+          }
+        ],
+        "severity": "error",
+        "type": "shorting_items"
+      },
+      {
+        "description": "Hole clearance violation (board setup constraints hole clearance 0.2000 mm; actual 0.0000 mm)",
+        "items": [
+          {
+            "description": "Pad 1 [Net-(U2-LX2)] of LP2 on B.Cu",
+            "pos": {
+              "x": 129.714999,
+              "y": 103.305
+            },
+            "uuid": "870581f0-517c-4657-9d56-15fa8857fd96"
+          },
+          {
+            "description": "Via [AP_WAKE_BT] on F.Cu - B.Cu",
+            "pos": {
+              "x": 129.0936,
+              "y": 102.7136
+            },
+            "uuid": "d7ccdb4b-f196-44d8-ab53-01f4ed306f06"
+          }
+        ],
+        "severity": "error",
+        "type": "hole_clearance"
+      },
+      {
+        "description": "Hole clearance violation (board setup constraints hole clearance 0.2000 mm; actual 0.0000 mm)",
+        "items": [
+          {
+            "description": "Pad 1 [Net-(U2-LX2)] of LP2 on B.Cu",
+            "pos": {
+              "x": 129.714999,
+              "y": 103.305
+            },
+            "uuid": "870581f0-517c-4657-9d56-15fa8857fd96"
+          },
+          {
+            "description": "Via [GND] on F.Cu - B.Cu",
+            "pos": {
+              "x": 130.175,
+              "y": 102.71
+            },
+            "uuid": "2921e2bc-3a45-4e46-9ca6-14d3ac4522d1"
+          }
+        ],
+        "severity": "error",
+        "type": "hole_clearance"
+      },
+      {
+        "description": "Hole clearance violation (board setup constraints hole clearance 0.2000 mm; actual 0.1150 mm)",
+        "items": [
+          {
+            "description": "Pad 2 [+0V9_VDD_CPU] of LP2 on B.Cu",
+            "pos": {
+              "x": 131.614999,
+              "y": 103.305
+            },
+            "uuid": "20d61e63-dfdf-439f-b808-b62edc55fbe9"
+          },
+          {
+            "description": "Via [PMU_SCK] on F.Cu - B.Cu",
+            "pos": {
+              "x": 132.38,
+              "y": 103.9775
+            },
+            "uuid": "449d36ad-9893-438a-861b-b60b9bb3b0b7"
+          }
+        ],
+        "severity": "error",
+        "type": "hole_clearance"
+      }
+    ],
+    "warnings": {
+      "via_dangling": 80,
+      "track_dangling": 10,
+      "track_not_centered_on_via": 29,
+      "isolated_copper": 7
+    }
+  }
+}

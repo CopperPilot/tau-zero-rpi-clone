@@ -15,7 +15,9 @@ def test_physical_current_path():
     ] == model.model_dump(mode="json")
     c = model.cases[0]
     assert (
-        c.role == "required" and c.copper_C == 85 and c.currents_A["+5V"]["U4.B1"] == 0.5055
+        c.role == "required"
+        and c.copper_C == 85
+        and c.currents_A["+5V"]["U4.B1"] == 0.5055
     )
     assert c.currents_A["+5V"]["U5.B1"] == 0.0605
     assert abs(c.currents_A["+5V"]["U6.6"] + 1.896) < 1e-9
@@ -39,13 +41,37 @@ def test_physical_current_path():
     assert 0 < sum(host["path_mV"].values()) < 210
     assert m["budgets"]["CYW RF F7"]["margin_mV"] > 0
     from rea_hardware import kicad
-    from rea_hardware.gates import critical, feedback
+    from rea_hardware.gates import critical, feedback, protection, mlcc
 
     cfg = critical.Design.model_validate_json((root / "rea/critical.json").read_bytes())
     assert set(cfg.feedback) == {"U3"}
     f = GateResult("feedback", "electrical", "Regulated supplies")
     f.metrics["dc_drop"] = r.metrics["dc_drop"]
     feedback.check(board, kicad.load_board(board.path).footprints, cfg.feedback, f)
+    protection.check(
+        board,
+        kicad.load_board(board.path).footprints,
+        cfg.protection,
+        model,
+        f,
+        cfg.supply,
+    )
+    paths = f.metrics["protection"]
+    assert set(paths["devices"]) == {"U4", "U5", "U6"}
+    assert 2.18 < paths["devices"]["U6"]["min_A"] < 2.19
+    assert paths["devices"]["U5"]["max_A"] < 0.5
+    assert paths["devices"]["U5"]["local"]["U5.B1"]["nominal_uF"] == 10
+    usb = paths["paths"][c.name]["USB host 500 mA"]
+    assert 0.039 < usb["headroom_A"]["U4"] < 0.040
+    assert 0 < usb["extra_source_mohm"] < 100
+    assert abs(usb["extra_source_mohm"] * 1.896 - host["margin_mV"]) < 1e-7
+    caps = GateResult("mlcc", "electrical", "Fitted bias screen")
+    mlcc.check(board, kicad.load_board(board.path).footprints, cfg.mlcc, caps)
+    assert caps.status == "PASS"
+    scenarios = caps.metrics["mlcc"]["CC7"]["conditions"]
+    assert (
+        scenarios["bounded"]["effective_uF"] > 1 > scenarios["stress"]["effective_uF"]
+    )
     assert not f.findings
     loads = f.metrics["feedback"]["U3"]["cases"][c.name]
     assert set(loads) == {

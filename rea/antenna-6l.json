@@ -1,0 +1,75 @@
+{
+  "source": "Johanson 2450AT07A0100001T Rev 4.1 p3. Nominal board window and assigned launch envelopes. 45 degree bend screen and full width projection are engineering choices.",
+  "sha256": "a674145a8f7ff6bb5fa144655aa2afd716e1a80f1dd172ce9a3c344b40e906ab",
+  "antenna": "ANT1",
+  "window_mm": [
+    145.5,
+    90,
+    150.5,
+    93
+  ],
+  "terminals": {
+    "1": [
+      "/Wi-Fi BT AP6212/ANT_FEED",
+      [
+        146.625,
+        91.15
+      ]
+    ],
+    "2": [
+      "GND",
+      [
+        146.625,
+        90.55
+      ]
+    ],
+    "3": [
+      "GND",
+      [
+        146.275,
+        90.55
+      ]
+    ],
+    "4": [
+      "/Wi-Fi BT AP6212/ANT_FEED",
+      [
+        146.275,
+        91.15
+      ]
+    ]
+  },
+  "launch_mm": {
+    "GND": [
+      145.5,
+      90.39,
+      146.8,
+      90.71
+    ],
+    "/Wi-Fi BT AP6212/ANT_FEED": [
+      145.5,
+      90.988,
+      146.8,
+      91.93
+    ]
+  },
+  "line": "/Wi-Fi BT AP6212/RF_LINE",
+  "endpoints": [
+    "UW1.2",
+    "R10.1"
+  ],
+  "width_mm": 0.155,
+  "reference": "In1.Cu",
+  "ground": "GND",
+  "max_bend_deg": 45.0,
+  "isolation": {
+    "basis": "Engineering screen for F.Cu switching neighbours using the RF50 clearance. Measure exposure within 0.50 mm separately. No interference limit inferred.",
+    "nets": [
+      "Net-(U2-LX1)",
+      "Net-(U2-LX2)",
+      "Net-(U2-LX3)",
+      "/Wi-Fi BT AP6212/WL_BUCK_LX"
+    ],
+    "minimum_mm": 0.15,
+    "review_mm": 0.5
+  }
+}

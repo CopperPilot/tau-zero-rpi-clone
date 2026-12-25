@@ -1,0 +1,199 @@
+{
+  "input_pin": "TYPEC1.A4B9",
+  "return_pin": "TYPEC1.A1B12",
+  "connector": {
+    "lcsc": "C165948",
+    "mpn": "TYPE-C-31-M-12"
+  },
+  "supply_V": 5,
+  "ground_net": "GND",
+  "switches": {
+    "U6": {
+      "lcsc": "C3662799",
+      "mpn": "TPS259470ARPWR",
+      "source": "TI SLVSFC9C sections 6.5, 7.3.5.3, Eq 7",
+      "assumptions": "Use 11% between 750 and 1650 ohm test points plus independent 1% and 200 ppm/K resistor allowances. Use 3 A RON bound at lower currents. Require DC limit below supply rating. Check ITIMER, peak and foldback separately.",
+      "vin": "U6.5",
+      "vout": "U6.6",
+      "control": {
+        "U6.1": "EF_EN",
+        "U6.2": "EF_OVLO"
+      },
+      "unused": [
+        "U6.3",
+        "U6.4",
+        "U6.7",
+        "U6.10"
+      ],
+      "ground": "U6.8",
+      "ilim": "U6.9",
+      "resistor": {
+        "lcsc": "C166360",
+        "mpn": "RTT011331FTH",
+        "junction": "RE2.1",
+        "outside": "RE2.2",
+        "ohm": 1330,
+        "tolerance": 0.01,
+        "tcr_ppm_K": 200
+      },
+      "delta_K": 60,
+      "gain_A": 3.334,
+      "exponent": 1,
+      "error_fraction": 0.11,
+      "domain_kohm": [
+        0.75,
+        1.65
+      ],
+      "ron_mohm": 45,
+      "max_track_mm": 2.1,
+      "max_vias": 2,
+      "ceiling_A": 3
+    },
+    "U4": {
+      "lcsc": "C3230039",
+      "mpn": "TPS22950YBHR",
+      "source": "TI SLVSFJ2B sections 7.5 and 9.3.3 Eq 1, 10.3, 10.4",
+      "assumptions": "Use \u00b127% as an engineering envelope around the fit at intermediate resistor values. Apply the 5 V 200 mA 125 C maximum at the allocated branch current. Bypass thresholds are nominal design targets. Check derating separately.",
+      "vin": "U4.B1",
+      "vout": "U4.B2",
+      "ground": "U4.C1",
+      "control": {
+        "U4.A1": "/Dual USB-C Power and Data, Status LEDs/USB1_VBUS_EN"
+      },
+      "unused": [
+        "U4.A2"
+      ],
+      "ilim": "U4.C2",
+      "resistor": {
+        "lcsc": "C155737",
+        "mpn": "RC0201FR-071K5L",
+        "junction": "R45.1",
+        "outside": "R45.2",
+        "ohm": 1500,
+        "tolerance": 0.01,
+        "tcr_ppm_K": 200
+      },
+      "delta_K": 60,
+      "gain_A": 1.18,
+      "exponent": 1.072,
+      "error_fraction": 0.27,
+      "domain_kohm": [
+        0.61,
+        19.2
+      ],
+      "ron_mohm": 54,
+      "max_track_mm": 1.1,
+      "max_vias": 0,
+      "local": {
+        "U4.B1": {
+          "lcsc": "C15525",
+          "mpn": "CL05A106MQ5NUNC",
+          "hot": "CU4.1",
+          "cold": "CU4.2",
+          "min_nominal_uF": 1,
+          "max_mm": 2.5
+        },
+        "U4.B2": {
+          "lcsc": "C85923",
+          "mpn": "GRM033C71C104KE14D",
+          "hot": "CP27.1",
+          "cold": "CP27.2",
+          "min_nominal_uF": 0.1,
+          "max_mm": 2
+        }
+      }
+    },
+    "U5": {
+      "lcsc": "C3230039",
+      "mpn": "TPS22950YBHR",
+      "source": "TI SLVSFJ2B sections 7.5 and 9.3.3 Eq 1, 10.3, 10.4",
+      "assumptions": "Use \u00b134% as an engineering envelope around the fit at intermediate resistor values. Apply the 5 V 200 mA 125 C maximum at the allocated branch current. Bypass thresholds are nominal design targets. Check derating separately.",
+      "vin": "U5.B1",
+      "vout": "U5.B2",
+      "ground": "U5.C1",
+      "control": {
+        "U5.A1": "+3V3_VCC_IO"
+      },
+      "unused": [
+        "U5.A2"
+      ],
+      "ilim": "U5.C2",
+      "resistor": {
+        "lcsc": "C138135",
+        "mpn": "RC0201FR-074K7L",
+        "junction": "RH12.1",
+        "outside": "RH12.2",
+        "ohm": 4700,
+        "tolerance": 0.01,
+        "tcr_ppm_K": 200
+      },
+      "delta_K": 60,
+      "gain_A": 1.18,
+      "exponent": 1.072,
+      "error_fraction": 0.34,
+      "domain_kohm": [
+        0.61,
+        19.2
+      ],
+      "ron_mohm": 54,
+      "max_track_mm": 1.1,
+      "max_vias": 0,
+      "local": {
+        "U5.B1": {
+          "lcsc": "C15525",
+          "mpn": "CL05A106MQ5NUNC",
+          "hot": "CC7.1",
+          "cold": "CC7.2",
+          "min_nominal_uF": 1,
+          "max_mm": 2.5
+        },
+        "U5.B2": {
+          "lcsc": "C85923",
+          "mpn": "GRM033C71C104KE14D",
+          "hot": "CC8.1",
+          "cold": "CC8.2",
+          "min_nominal_uF": 0.1,
+          "max_mm": 2
+        }
+      },
+      "ceiling_A": 0.5
+    }
+  },
+  "paths": {
+    "USB host 500 mA": {
+      "chain": [
+        "U6",
+        "U4"
+      ],
+      "output_pin": "TYPEC2.A4B9",
+      "return_pin": "TYPEC2.A1B12",
+      "loads_A": {
+        "TYPEC2.A4B9": 0.5,
+        "R49.1": 0.0055
+      },
+      "min_V": 4.75,
+      "connector": {
+        "lcsc": "C165948",
+        "mpn": "TYPE-C-31-M-12"
+      }
+    },
+    "HDMI 55 mA": {
+      "chain": [
+        "U6",
+        "U5"
+      ],
+      "output_pin": "HDMI1.18",
+      "return_pin": "HDMI1.7",
+      "loads_A": {
+        "HDMI1.18": 0.055,
+        "RH2.1": 0.00275,
+        "RH4.1": 0.00275
+      },
+      "min_V": 4.8,
+      "connector": {
+        "lcsc": "C2682170",
+        "mpn": "A71-05H4-111N1"
+      }
+    }
+  }
+}

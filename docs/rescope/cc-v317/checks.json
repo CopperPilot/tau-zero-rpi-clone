@@ -1,0 +1,39 @@
+{
+  "sha256": "75094f340705c492f6635df4566b626d80db83ec1908f0d802f380d8f2a845ab",
+  "previous": "59bbe475c53fcf75d9d4eeb82c67153a22fc7cd720b0b8466301f5bcee73b496",
+  "kicad": "10.0.4",
+  "erc": 0,
+  "saved": {
+    "errors": 0,
+    "warnings": 0,
+    "types": {},
+    "opens": 90,
+    "parity": 0
+  },
+  "refill": {
+    "errors": 0,
+    "warnings": 0,
+    "types": {},
+    "opens": 90,
+    "parity": 0
+  },
+  "assigned_pads": 1062,
+  "pad_groups": 395,
+  "refill_stable": true,
+  "changes": {
+    "saved": {
+      "groups_before": 395,
+      "groups_after": 395,
+      "net_changes": [],
+      "splits": []
+    },
+    "refill": {
+      "groups_before": 395,
+      "groups_after": 395,
+      "net_changes": [],
+      "splits": []
+    }
+  },
+  "consistent": true,
+  "kicad_clean": false
+}

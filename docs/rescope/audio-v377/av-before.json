@@ -1,0 +1,109 @@
+{
+ "board_sha256": "0bf71e9669646155af19b52517cd72250d80749ec03e4fabb4c5b0719564756c",
+ "gap_mm": 0.3,
+ "pairs": {
+  "LINEOUTL,TV_OUT": {
+   "mm": 7.759562,
+   "minimum_mm": 0.1177,
+   "longest_mm": 7.6081
+  },
+  "LINEOUTL,LINEOUTR": {
+   "mm": 2.275045,
+   "minimum_mm": 0.122738636,
+   "longest_mm": 2.275045358
+  },
+  "LINEOUTR,TV_OUT": {
+   "mm": 2.0241,
+   "minimum_mm": 0.139,
+   "longest_mm": 1.84
+  }
+ },
+ "parallel": [
+  {
+   "layer": "In2.Cu",
+   "nets": [
+    "LINEOUTL",
+    "TV_OUT"
+   ],
+   "start_mm": [
+    118.65115,
+    101.146
+   ],
+   "end_mm": [
+    118.65115,
+    108.7541
+   ],
+   "length_mm": 7.6081,
+   "min_gap_mm": 0.1177
+  },
+  {
+   "layer": "In2.Cu",
+   "nets": [
+    "LINEOUTL",
+    "LINEOUTR"
+   ],
+   "start_mm": [
+    119.44705,
+    100.61645
+   ],
+   "end_mm": [
+    121.05575,
+    99.00775
+   ],
+   "length_mm": 2.275045358,
+   "min_gap_mm": 0.122738636
+  },
+  {
+   "layer": "In2.Cu",
+   "nets": [
+    "LINEOUTR",
+    "TV_OUT"
+   ],
+   "start_mm": [
+    125.505,
+    94.08455
+   ],
+   "end_mm": [
+    127.345,
+    94.08455
+   ],
+   "length_mm": 1.84,
+   "min_gap_mm": 0.139
+  },
+  {
+   "layer": "In2.Cu",
+   "nets": [
+    "LINEOUTR",
+    "TV_OUT"
+   ],
+   "start_mm": [
+    138.46,
+    97.1359
+   ],
+   "end_mm": [
+    138.46,
+    97.32
+   ],
+   "length_mm": 0.1841,
+   "min_gap_mm": 0.26
+  },
+  {
+   "layer": "In2.Cu",
+   "nets": [
+    "LINEOUTL",
+    "TV_OUT"
+   ],
+   "start_mm": [
+    118.6792,
+    108.9471
+   ],
+   "end_mm": [
+    118.7863,
+    109.0542
+   ],
+   "length_mm": 0.151462273,
+   "min_gap_mm": 0.287211673
+  }
+ ],
+ "scope": "Same-layer parallel projection with gap below 0.300 mm on audio L/R and video. Excludes package, nonparallel and field coupling."
+}

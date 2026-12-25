@@ -1,0 +1,113 @@
+{
+  "sha256": "ad1e57178063ee572d4037a05781e80dab74c34b2119cbb76d147c65a9c36673",
+  "previous": "8945f1491362df323cb66141956fac957ecf818eafd44d65fab3ee5eaa77c689",
+  "kicad": "10.0.4",
+  "erc": 0,
+  "saved": {
+    "errors": 0,
+    "warnings": 0,
+    "types": {},
+    "opens": 79,
+    "parity": 0
+  },
+  "refill": {
+    "errors": 0,
+    "warnings": 0,
+    "types": {},
+    "opens": 79,
+    "parity": 0
+  },
+  "assigned_pads": 1064,
+  "pad_groups": 384,
+  "refill_stable": true,
+  "changes": {
+    "saved": {
+      "groups_before": 390,
+      "groups_after": 384,
+      "net_changes": [
+        {
+          "net": "/Wi-Fi BT AP6212/RF_LINE",
+          "before": 2,
+          "after": 1,
+          "pad_state": "complete"
+        },
+        {
+          "net": "Net-(U1C-AC_VRA1)",
+          "before": 2,
+          "after": 1,
+          "pad_state": "complete"
+        },
+        {
+          "net": "Net-(U1C-DXLDO_OUT)",
+          "before": 2,
+          "after": 1,
+          "pad_state": "complete"
+        },
+        {
+          "net": "Net-(U1C-EPHY_RTX)",
+          "before": 2,
+          "after": 1,
+          "pad_state": "complete"
+        },
+        {
+          "net": "Net-(U1C-VRA1)",
+          "before": 2,
+          "after": 1,
+          "pad_state": "complete"
+        },
+        {
+          "net": "Net-(U1C-VRA2)",
+          "before": 2,
+          "after": 1,
+          "pad_state": "complete"
+        }
+      ],
+      "splits": []
+    },
+    "refill": {
+      "groups_before": 390,
+      "groups_after": 384,
+      "net_changes": [
+        {
+          "net": "/Wi-Fi BT AP6212/RF_LINE",
+          "before": 2,
+          "after": 1,
+          "pad_state": "complete"
+        },
+        {
+          "net": "Net-(U1C-AC_VRA1)",
+          "before": 2,
+          "after": 1,
+          "pad_state": "complete"
+        },
+        {
+          "net": "Net-(U1C-DXLDO_OUT)",
+          "before": 2,
+          "after": 1,
+          "pad_state": "complete"
+        },
+        {
+          "net": "Net-(U1C-EPHY_RTX)",
+          "before": 2,
+          "after": 1,
+          "pad_state": "complete"
+        },
+        {
+          "net": "Net-(U1C-VRA1)",
+          "before": 2,
+          "after": 1,
+          "pad_state": "complete"
+        },
+        {
+          "net": "Net-(U1C-VRA2)",
+          "before": 2,
+          "after": 1,
+          "pad_state": "complete"
+        }
+      ],
+      "splits": []
+    }
+  },
+  "consistent": true,
+  "kicad_clean": false
+}

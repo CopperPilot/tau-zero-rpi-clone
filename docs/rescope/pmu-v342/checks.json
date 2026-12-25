@@ -1,0 +1,65 @@
+{
+  "sha256": "83929421bc16f7426cc142c4f209472f7e7165b5f09a0739f6a99e2223fe586b",
+  "previous": "0da3a287fba85a8573b1af02538c4b365b10a930da6a309085488f75f38f2b7f",
+  "kicad": "10.0.4",
+  "erc": 0,
+  "saved": {
+    "errors": 0,
+    "warnings": 0,
+    "types": {},
+    "opens": 54,
+    "parity": 0
+  },
+  "refill": {
+    "errors": 0,
+    "warnings": 0,
+    "types": {},
+    "opens": 54,
+    "parity": 0
+  },
+  "assigned_pads": 1064,
+  "pad_groups": 359,
+  "refill_stable": true,
+  "changes": {
+    "saved": {
+      "groups_before": 362,
+      "groups_after": 359,
+      "net_changes": [
+        {
+          "net": "+3V3_VCC_IO",
+          "before": 3,
+          "after": 2,
+          "pad_state": "partial"
+        },
+        {
+          "net": "PMU_SDA",
+          "before": 3,
+          "after": 1,
+          "pad_state": "complete"
+        }
+      ],
+      "splits": []
+    },
+    "refill": {
+      "groups_before": 362,
+      "groups_after": 359,
+      "net_changes": [
+        {
+          "net": "+3V3_VCC_IO",
+          "before": 3,
+          "after": 2,
+          "pad_state": "partial"
+        },
+        {
+          "net": "PMU_SDA",
+          "before": 3,
+          "after": 1,
+          "pad_state": "complete"
+        }
+      ],
+      "splits": []
+    }
+  },
+  "consistent": true,
+  "kicad_clean": false
+}

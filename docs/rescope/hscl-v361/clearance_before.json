@@ -1,0 +1,38 @@
+{
+ "board_sha256": "7414a70f80a9bfa29eb16a4347806b3cac7a95303583ef457bb5492c91744a52",
+ "fill359": {
+  "width_mm": 0.1,
+  "gap_mm": 0.1,
+  "fill_gap_mm": 0.1,
+  "saved_fill_polygons": {
+   "In1.Cu": 1,
+   "In3.Cu": 1,
+   "In4.Cu": 384
+  },
+  "counts": {
+   "pad": 22,
+   "segment": 46,
+   "via": 11,
+   "width": 792
+  }
+ },
+ "fill359h": {
+  "width_mm": 0.1,
+  "gap_mm": 0.1,
+  "fill_gap_mm": 0.12,
+  "saved_fill_polygons": {
+   "In1.Cu": 1,
+   "In3.Cu": 1,
+   "In4.Cu": 384
+  },
+  "counts": {
+   "pad": 22,
+   "segment": 46,
+   "via": 11,
+   "width": 792,
+   "pad_fill": 17,
+   "via_fill": 469,
+   "segment_fill": 53
+  }
+ }
+}

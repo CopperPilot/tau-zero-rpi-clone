@@ -1,0 +1,19 @@
+{
+  "mode": "saved",
+  "connections": [
+    {
+      "pads": [
+        "U6.6",
+        "U5.B1"
+      ],
+      "missing": [],
+      "connected": true
+    }
+  ],
+  "pads": 1062,
+  "groups_before": 462,
+  "net_changes": [],
+  "joins": [],
+  "groups_after": 462,
+  "splits": []
+}

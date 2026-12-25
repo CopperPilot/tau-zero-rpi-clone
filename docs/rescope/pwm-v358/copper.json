@@ -1,0 +1,56 @@
+{
+  "added": {
+    "GPIO_PI15": {
+      "mm": 3.442521,
+      "tracks": 4,
+      "vias": 1,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "B.Cu",
+        "F.Cu"
+      ]
+    },
+    "PWM4_PI14": {
+      "mm": 17.807667,
+      "tracks": 16,
+      "vias": 2,
+      "widths": [
+        0.1,
+        0.102
+      ],
+      "layers": [
+        "F.Cu",
+        "In4.Cu"
+      ]
+    }
+  },
+  "removed": {
+    "GPIO_PI15": {
+      "mm": 3.48486,
+      "tracks": 3,
+      "vias": 1,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "B.Cu",
+        "F.Cu"
+      ]
+    }
+  },
+  "placements": {},
+  "hashes": {
+    "before": {
+      "tau-zero-rpi-clone-bom.csv": "9be8d3077b3f9c1fc502f6f9a51e40a0e37a9cc051a1c614b9021e392fc196ec",
+      "tau-zero-rpi-clone-cpl.csv": "209785000de4532ca8c7489d3156efd111c683141b9bb7138bd9c6599c703e43",
+      "tau-zero-rpi-clone-gerbers.zip": "162ec97b61ebed619bc20c06a17d86b7788e5c569843b7308888d5c4ce6113e6"
+    },
+    "after": {
+      "tau-zero-rpi-clone-bom.csv": "9be8d3077b3f9c1fc502f6f9a51e40a0e37a9cc051a1c614b9021e392fc196ec",
+      "tau-zero-rpi-clone-cpl.csv": "209785000de4532ca8c7489d3156efd111c683141b9bb7138bd9c6599c703e43",
+      "tau-zero-rpi-clone-gerbers.zip": "105af0acd3142aea83cdaaec4b32c2ff1a2e99bfa003ff6cfb95d52bf2368fae"
+    }
+  }
+}

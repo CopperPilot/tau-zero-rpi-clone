@@ -1,0 +1,322 @@
+{
+  "added": {
+    "+3V3": {
+      "mm": 0.686406,
+      "tracks": 2,
+      "vias": 0,
+      "widths": [
+        0.15
+      ],
+      "layers": [
+        "B.Cu"
+      ]
+    },
+    "AP_WAKE_BT": {
+      "mm": 3.953989,
+      "tracks": 3,
+      "vias": 0,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "B.Cu"
+      ]
+    },
+    "FPC_GPIO_PC16": {
+      "mm": 8.31612,
+      "tracks": 8,
+      "vias": 0,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "B.Cu"
+      ]
+    },
+    "GND": {
+      "mm": 0.661,
+      "tracks": 1,
+      "vias": 1,
+      "widths": [
+        0.16
+      ],
+      "layers": [
+        "B.Cu"
+      ]
+    },
+    "GPIO_PH4": {
+      "mm": 8.24587,
+      "tracks": 5,
+      "vias": 0,
+      "widths": [
+        0.105
+      ],
+      "layers": [
+        "In2.Cu"
+      ]
+    },
+    "GPIO_PI15": {
+      "mm": 6.680863,
+      "tracks": 7,
+      "vias": 0,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "B.Cu"
+      ]
+    },
+    "I2C2_SCL_PI9": {
+      "mm": 6.025813,
+      "tracks": 5,
+      "vias": 0,
+      "widths": [
+        0.13
+      ],
+      "layers": [
+        "In2.Cu"
+      ]
+    },
+    "Net-(D1-A)": {
+      "mm": 0.895619,
+      "tracks": 3,
+      "vias": 1,
+      "widths": [
+        0.115
+      ],
+      "layers": [
+        "B.Cu",
+        "F.Cu"
+      ]
+    },
+    "Net-(U1B-PC5)": {
+      "mm": 1.090787,
+      "tracks": 3,
+      "vias": 1,
+      "widths": [
+        0.1,
+        0.128
+      ],
+      "layers": [
+        "B.Cu",
+        "F.Cu"
+      ]
+    },
+    "Net-(U1B-PC6)": {
+      "mm": 2.996016,
+      "tracks": 3,
+      "vias": 0,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "F.Cu"
+      ]
+    },
+    "Net-(U1B-PF2)": {
+      "mm": 4.589371,
+      "tracks": 4,
+      "vias": 0,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "B.Cu"
+      ]
+    },
+    "PMU_IRQ_N": {
+      "mm": 3.510518,
+      "tracks": 5,
+      "vias": 1,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "B.Cu",
+        "F.Cu"
+      ]
+    },
+    "SPI1_MOSI": {
+      "mm": 5.663143,
+      "tracks": 5,
+      "vias": 0,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "In2.Cu"
+      ]
+    }
+  },
+  "removed": {
+    "+3V3": {
+      "mm": 0.717701,
+      "tracks": 2,
+      "vias": 0,
+      "widths": [
+        0.15
+      ],
+      "layers": [
+        "B.Cu"
+      ]
+    },
+    "AP_WAKE_BT": {
+      "mm": 3.847867,
+      "tracks": 3,
+      "vias": 0,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "B.Cu"
+      ]
+    },
+    "FPC_GPIO_PC16": {
+      "mm": 7.776064,
+      "tracks": 6,
+      "vias": 0,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "B.Cu"
+      ]
+    },
+    "GND": {
+      "mm": 3.358467,
+      "tracks": 3,
+      "vias": 0,
+      "widths": [
+        0.25
+      ],
+      "layers": [
+        "B.Cu"
+      ]
+    },
+    "GPIO_PH4": {
+      "mm": 8.202691,
+      "tracks": 5,
+      "vias": 0,
+      "widths": [
+        0.105
+      ],
+      "layers": [
+        "In2.Cu"
+      ]
+    },
+    "GPIO_PI15": {
+      "mm": 6.159534,
+      "tracks": 3,
+      "vias": 0,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "B.Cu"
+      ]
+    },
+    "I2C2_SCL_PI9": {
+      "mm": 5.741707,
+      "tracks": 1,
+      "vias": 0,
+      "widths": [
+        0.13
+      ],
+      "layers": [
+        "In2.Cu"
+      ]
+    },
+    "Net-(D1-A)": {
+      "mm": 1.513038,
+      "tracks": 4,
+      "vias": 1,
+      "widths": [
+        0.115
+      ],
+      "layers": [
+        "B.Cu",
+        "F.Cu"
+      ]
+    },
+    "Net-(U1B-PC6)": {
+      "mm": 3.461722,
+      "tracks": 11,
+      "vias": 0,
+      "widths": [
+        0.09,
+        0.1
+      ],
+      "layers": [
+        "F.Cu"
+      ]
+    },
+    "Net-(U1B-PF2)": {
+      "mm": 4.853557,
+      "tracks": 3,
+      "vias": 0,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "B.Cu"
+      ]
+    },
+    "SPI1_MOSI": {
+      "mm": 5.513768,
+      "tracks": 4,
+      "vias": 0,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "In2.Cu"
+      ]
+    }
+  },
+  "placements": {
+    "R19": [
+      {
+        "Designator": "R19",
+        "Mid X": "121.2075mm",
+        "Mid Y": "-115.1425mm",
+        "Layer": "Bottom",
+        "Rotation": "270.0"
+      },
+      {
+        "Designator": "R19",
+        "Mid X": "140.0890mm",
+        "Mid Y": "-109.8570mm",
+        "Layer": "Bottom",
+        "Rotation": "180.0"
+      }
+    ],
+    "R4": [
+      {
+        "Designator": "R4",
+        "Mid X": "140.4350mm",
+        "Mid Y": "-112.0250mm",
+        "Layer": "Bottom",
+        "Rotation": "0.0"
+      },
+      {
+        "Designator": "R4",
+        "Mid X": "140.5550mm",
+        "Mid Y": "-112.1060mm",
+        "Layer": "Bottom",
+        "Rotation": "0.0"
+      }
+    ]
+  },
+  "hashes": {
+    "before": {
+      "tau-zero-rpi-clone-bom.csv": "9be8d3077b3f9c1fc502f6f9a51e40a0e37a9cc051a1c614b9021e392fc196ec",
+      "tau-zero-rpi-clone-cpl.csv": "1f0fcaa13e4f55681e13202a43f6f061df9b47a5de529e7f2a431c418f320dea",
+      "tau-zero-rpi-clone-gerbers.zip": "ebef47b4a730d833e9a85109e29e8e5bc126d35c5261cc4eceb7a128e63429ac"
+    },
+    "after": {
+      "tau-zero-rpi-clone-bom.csv": "9be8d3077b3f9c1fc502f6f9a51e40a0e37a9cc051a1c614b9021e392fc196ec",
+      "tau-zero-rpi-clone-cpl.csv": "fc32c982586f613d18c7878f248e37e6fe599ebd37b5490c54eec3460120a35b",
+      "tau-zero-rpi-clone-gerbers.zip": "f304995b137902b3c0e44938e7547eaa3c4cc2ca39074e2604614f1e2f43c1e9"
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "sha256": "4e84d9cf378a13d8e2fdcf98ab482f9fa5908892addf3b3a00bdf349a33aa441",
+  "previous": "acd0e8d37e9e3fdb84f0d4ee7a6c1ade38ece18aacae6f397178d68efe59ddc6",
+  "kicad": "10.0.4",
+  "erc": 0,
+  "saved": {
+    "errors": 0,
+    "warnings": 0,
+    "types": {},
+    "opens": 27,
+    "parity": 0
+  },
+  "refill": {
+    "errors": 0,
+    "warnings": 0,
+    "types": {},
+    "opens": 27,
+    "parity": 0
+  },
+  "assigned_pads": 1064,
+  "pad_groups": 332,
+  "refill_stable": true,
+  "changes": {
+    "saved": {
+      "groups_before": 333,
+      "groups_after": 332,
+      "net_changes": [
+        {
+          "net": "PWM1_PI11",
+          "before": 2,
+          "after": 1,
+          "pad_state": "complete"
+        }
+      ],
+      "splits": []
+    },
+    "refill": {
+      "groups_before": 333,
+      "groups_after": 332,
+      "net_changes": [
+        {
+          "net": "PWM1_PI11",
+          "before": 2,
+          "after": 1,
+          "pad_state": "complete"
+        }
+      ],
+      "splits": []
+    }
+  },
+  "consistent": true,
+  "kicad_clean": false
+}

@@ -1,0 +1,18 @@
+{
+ "DDR_A10": [
+  "DDR_A10 is about 62 ohm on F.Cu at 0.0975 mm; target 50.0 ohm +-10% (CA, Allwinner H616 hardware design guide v1.0 s2.4: 50 ohm SE / 100 ohm diff, 2W/4W spacing, <= 2 vias, <= 4000 mil; DDR3 x16 point-to-point (K4B4G1646E), H616 DDR3 remap per two working boards (tools/rescope/ddr3_map.py)). 22.547 mm outside the nominal band across 2 width/layer groups",
+  "DDR_A10 is about 62 ohm on F.Cu at 0.0975 mm; target 50.0 ohm +-10% (CA, Allwinner H616 hardware design guide v1.0 s2.4: 50 ohm SE / 100 ohm diff, 2W/4W spacing, <= 2 vias, <= 4000 mil; DDR3 x16 point-to-point (K4B4G1646E), H616 DDR3 remap per two working boards (tools/rescope/ddr3_map.py)). 22.546 mm outside the nominal band across 2 width/layer groups"
+ ],
+ "DDR_A2": [
+  "DDR_A2 is about 61 ohm on B.Cu at 0.1 mm; target 50.0 ohm +-10% (CA, Allwinner H616 hardware design guide v1.0 s2.4: 50 ohm SE / 100 ohm diff, 2W/4W spacing, <= 2 vias, <= 4000 mil; DDR3 x16 point-to-point (K4B4G1646E), H616 DDR3 remap per two working boards (tools/rescope/ddr3_map.py)). 21.019 mm outside the nominal band across 4 width/layer groups",
+  "DDR_A2 is about 61 ohm on B.Cu at 0.1 mm; target 50.0 ohm +-10% (CA, Allwinner H616 hardware design guide v1.0 s2.4: 50 ohm SE / 100 ohm diff, 2W/4W spacing, <= 2 vias, <= 4000 mil; DDR3 x16 point-to-point (K4B4G1646E), H616 DDR3 remap per two working boards (tools/rescope/ddr3_map.py)). 21.020 mm outside the nominal band across 4 width/layer groups"
+ ],
+ "DDR_A12": [
+  "DDR_A12 is about 62 ohm on F.Cu at 0.0975 mm; target 50.0 ohm +-10% (CA, Allwinner H616 hardware design guide v1.0 s2.4: 50 ohm SE / 100 ohm diff, 2W/4W spacing, <= 2 vias, <= 4000 mil; DDR3 x16 point-to-point (K4B4G1646E), H616 DDR3 remap per two working boards (tools/rescope/ddr3_map.py)). 23.314 mm outside the nominal band across 2 width/layer groups",
+  "DDR_A12 is about 62 ohm on F.Cu at 0.0975 mm; target 50.0 ohm +-10% (CA, Allwinner H616 hardware design guide v1.0 s2.4: 50 ohm SE / 100 ohm diff, 2W/4W spacing, <= 2 vias, <= 4000 mil; DDR3 x16 point-to-point (K4B4G1646E), H616 DDR3 remap per two working boards (tools/rescope/ddr3_map.py)). 23.315 mm outside the nominal band across 2 width/layer groups"
+ ],
+ "DDR_DQ14": [
+  "DDR_DQ14 is about 61 ohm on F.Cu at 0.1 mm; target 50.0 ohm +-10% (DQ, Allwinner H616 hardware design guide v1.0 s2.4: 50 ohm SE / 100 ohm diff, 2W/4W spacing, <= 2 vias, <= 4000 mil; DDR3 x16 point-to-point (K4B4G1646E), H616 DDR3 remap per two working boards (tools/rescope/ddr3_map.py)). 15.323 mm outside the nominal band across 2 width/layer groups",
+  "DDR_DQ14 is about 61 ohm on F.Cu at 0.1 mm; target 50.0 ohm +-10% (DQ, Allwinner H616 hardware design guide v1.0 s2.4: 50 ohm SE / 100 ohm diff, 2W/4W spacing, <= 2 vias, <= 4000 mil; DDR3 x16 point-to-point (K4B4G1646E), H616 DDR3 remap per two working boards (tools/rescope/ddr3_map.py)). 15.333 mm outside the nominal band across 2 width/layer groups"
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "sha256": "a21933284b6e21f023baf7c9d21d64fd23905ccf694e6b5d0f75340bf7c909fe",
+ "previous": "a7bd82421e78de532b2a3b1dcb743e3438eeb6ecbe648909a57531da2dd4aec9",
+ "kicad": "10.0.4",
+ "erc": 0,
+ "saved": {
+  "errors": 0,
+  "warnings": 0,
+  "types": {},
+  "opens": 36,
+  "parity": 0
+ },
+ "refill": {
+  "errors": 0,
+  "warnings": 0,
+  "types": {},
+  "opens": 36,
+  "parity": 0
+ },
+ "assigned_pads": 1064,
+ "pad_groups": 341,
+ "refill_stable": true,
+ "changes": {
+  "saved": {
+   "groups_before": 342,
+   "groups_after": 341,
+   "net_changes": [
+    {
+     "net": "PWM4_PI14",
+     "before": 2,
+     "after": 1,
+     "pad_state": "complete"
+    }
+   ],
+   "splits": []
+  },
+  "refill": {
+   "groups_before": 342,
+   "groups_after": 341,
+   "net_changes": [
+    {
+     "net": "PWM4_PI14",
+     "before": 2,
+     "after": 1,
+     "pad_state": "complete"
+    }
+   ],
+   "splits": []
+  }
+ },
+ "consistent": true,
+ "kicad_clean": false
+}

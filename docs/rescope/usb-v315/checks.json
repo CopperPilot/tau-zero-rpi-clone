@@ -1,0 +1,181 @@
+{
+  "sha256": "59bbe475c53fcf75d9d4eeb82c67153a22fc7cd720b0b8466301f5bcee73b496",
+  "previous": "9a0c9af4bd2e43fc857012e92d8cd5de20eaab914e3b46ac6064e8559b53a85f",
+  "kicad": "10.0.4",
+  "erc": 0,
+  "saved": {
+    "errors": 0,
+    "warnings": 0,
+    "types": {},
+    "opens": 90,
+    "parity": 0
+  },
+  "refill": {
+    "errors": 0,
+    "warnings": 0,
+    "types": {},
+    "opens": 90,
+    "parity": 0
+  },
+  "assigned_pads": 1062,
+  "pad_groups": 395,
+  "refill_stable": true,
+  "changes": {
+    "saved": {
+      "groups_before": 403,
+      "groups_after": 395,
+      "net_changes": [
+        {
+          "net": "USB1_DM",
+          "before": 5,
+          "after": 1,
+          "pad_state": "complete"
+        },
+        {
+          "net": "USB1_DP",
+          "before": 5,
+          "after": 1,
+          "pad_state": "complete"
+        }
+      ],
+      "splits": [],
+      "permutation": [
+        {
+          "source": "ED11.1",
+          "source_uuid": "d0ab4bd3-4fa8-4faa-b0e7-2301f446f8d2",
+          "destination": "ED11.3",
+          "destination_uuid": "c57a3e53-a516-4bcd-b76a-5036081b894b",
+          "net": "USB0_DP"
+        },
+        {
+          "source": "ED11.3",
+          "source_uuid": "c57a3e53-a516-4bcd-b76a-5036081b894b",
+          "destination": "ED11.1",
+          "destination_uuid": "d0ab4bd3-4fa8-4faa-b0e7-2301f446f8d2",
+          "net": "USB0_DM"
+        },
+        {
+          "source": "ED11.4",
+          "source_uuid": "39670a51-34da-4332-94d5-4aa8f7cc3110",
+          "destination": "ED11.6",
+          "destination_uuid": "f882af6b-4d4a-4da6-9458-f4078ea785c1",
+          "net": "USB0_DM"
+        },
+        {
+          "source": "ED11.6",
+          "source_uuid": "f882af6b-4d4a-4da6-9458-f4078ea785c1",
+          "destination": "ED11.4",
+          "destination_uuid": "39670a51-34da-4332-94d5-4aa8f7cc3110",
+          "net": "USB0_DP"
+        },
+        {
+          "source": "ED12.1",
+          "source_uuid": "b4522b89-7b3c-45bf-9600-e23d12355dfc",
+          "destination": "ED12.4",
+          "destination_uuid": "10d8dcf3-0b68-417c-8f60-ba0a43343b88",
+          "net": "USB1_DP"
+        },
+        {
+          "source": "ED12.3",
+          "source_uuid": "68d36e9e-b320-4702-a659-fdb6e0a26db5",
+          "destination": "ED12.6",
+          "destination_uuid": "13466503-1233-4422-bfed-43a3ede1f6a9",
+          "net": "USB1_DM"
+        },
+        {
+          "source": "ED12.4",
+          "source_uuid": "10d8dcf3-0b68-417c-8f60-ba0a43343b88",
+          "destination": "ED12.1",
+          "destination_uuid": "b4522b89-7b3c-45bf-9600-e23d12355dfc",
+          "net": "USB1_DM"
+        },
+        {
+          "source": "ED12.6",
+          "source_uuid": "13466503-1233-4422-bfed-43a3ede1f6a9",
+          "destination": "ED12.3",
+          "destination_uuid": "68d36e9e-b320-4702-a659-fdb6e0a26db5",
+          "net": "USB1_DP"
+        }
+      ]
+    },
+    "refill": {
+      "groups_before": 403,
+      "groups_after": 395,
+      "net_changes": [
+        {
+          "net": "USB1_DM",
+          "before": 5,
+          "after": 1,
+          "pad_state": "complete"
+        },
+        {
+          "net": "USB1_DP",
+          "before": 5,
+          "after": 1,
+          "pad_state": "complete"
+        }
+      ],
+      "splits": [],
+      "permutation": [
+        {
+          "source": "ED11.1",
+          "source_uuid": "d0ab4bd3-4fa8-4faa-b0e7-2301f446f8d2",
+          "destination": "ED11.3",
+          "destination_uuid": "c57a3e53-a516-4bcd-b76a-5036081b894b",
+          "net": "USB0_DP"
+        },
+        {
+          "source": "ED11.3",
+          "source_uuid": "c57a3e53-a516-4bcd-b76a-5036081b894b",
+          "destination": "ED11.1",
+          "destination_uuid": "d0ab4bd3-4fa8-4faa-b0e7-2301f446f8d2",
+          "net": "USB0_DM"
+        },
+        {
+          "source": "ED11.4",
+          "source_uuid": "39670a51-34da-4332-94d5-4aa8f7cc3110",
+          "destination": "ED11.6",
+          "destination_uuid": "f882af6b-4d4a-4da6-9458-f4078ea785c1",
+          "net": "USB0_DM"
+        },
+        {
+          "source": "ED11.6",
+          "source_uuid": "f882af6b-4d4a-4da6-9458-f4078ea785c1",
+          "destination": "ED11.4",
+          "destination_uuid": "39670a51-34da-4332-94d5-4aa8f7cc3110",
+          "net": "USB0_DP"
+        },
+        {
+          "source": "ED12.1",
+          "source_uuid": "b4522b89-7b3c-45bf-9600-e23d12355dfc",
+          "destination": "ED12.4",
+          "destination_uuid": "10d8dcf3-0b68-417c-8f60-ba0a43343b88",
+          "net": "USB1_DP"
+        },
+        {
+          "source": "ED12.3",
+          "source_uuid": "68d36e9e-b320-4702-a659-fdb6e0a26db5",
+          "destination": "ED12.6",
+          "destination_uuid": "13466503-1233-4422-bfed-43a3ede1f6a9",
+          "net": "USB1_DM"
+        },
+        {
+          "source": "ED12.4",
+          "source_uuid": "10d8dcf3-0b68-417c-8f60-ba0a43343b88",
+          "destination": "ED12.1",
+          "destination_uuid": "b4522b89-7b3c-45bf-9600-e23d12355dfc",
+          "net": "USB1_DM"
+        },
+        {
+          "source": "ED12.6",
+          "source_uuid": "13466503-1233-4422-bfed-43a3ede1f6a9",
+          "destination": "ED12.3",
+          "destination_uuid": "68d36e9e-b320-4702-a659-fdb6e0a26db5",
+          "net": "USB1_DP"
+        }
+      ]
+    }
+  },
+  "consistent": true,
+  "kicad_clean": false
+}

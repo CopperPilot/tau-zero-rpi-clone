@@ -1,0 +1,42 @@
+{
+  "orig.pcb": {
+    "p": "USB0_DP",
+    "n": "USB0_DM",
+    "layers_p": [
+      "B.Cu",
+      "F.Cu",
+      "In2.Cu"
+    ],
+    "layers_n": [
+      "B.Cu",
+      "F.Cu",
+      "In2.Cu"
+    ],
+    "skew_mm": 4.405,
+    "coupled": 0.646,
+    "length_p_mm": 25.000069,
+    "length_n_mm": 20.594662,
+    "min_track_gap_mm": 0.104071,
+    "vias": 8
+  },
+  "final.pcb": {
+    "p": "USB0_DP",
+    "n": "USB0_DM",
+    "layers_p": [
+      "B.Cu",
+      "F.Cu",
+      "In2.Cu"
+    ],
+    "layers_n": [
+      "B.Cu",
+      "F.Cu",
+      "In2.Cu"
+    ],
+    "skew_mm": 4.405,
+    "coupled": 0.646,
+    "length_p_mm": 25.000069,
+    "length_n_mm": 20.594662,
+    "min_track_gap_mm": 0.104071,
+    "vias": 8
+  }
+}

@@ -1,0 +1,1394 @@
+[
+  {
+    "pad": [
+      0.04999999999999716,
+      "TYPEC2.4",
+      "GND"
+    ],
+    "layer": "B.Cu",
+    "number": 4,
+    "value": "0.1mm",
+    "xy": [
+      143.92,
+      96.44
+    ],
+    "nearest_tracks": [
+      [
+        0.050899999999996906,
+        "+1V8"
+      ],
+      [
+        1.0199169150440568,
+        "+1V8"
+      ]
+    ]
+  },
+  {
+    "pad": [
+      0.04999999999999716,
+      "CS1.2",
+      "GND"
+    ],
+    "layer": "B.Cu",
+    "number": 5,
+    "value": "0.1mm",
+    "xy": [
+      135.6,
+      106.75
+    ],
+    "nearest_tracks": [
+      [
+        0.05209999999999296,
+        "/Allwinner H616 SoC Core, 24MHz Clock & SPI0 NOR Boot Flash/DXOUT"
+      ],
+      [
+        0.13552202025635096,
+        "/Allwinner H616 SoC Core, 24MHz Clock & SPI0 NOR Boot Flash/DXOUT"
+      ]
+    ]
+  },
+  {
+    "pad": [
+      0.051999999999964075,
+      "CS3.2",
+      "GND"
+    ],
+    "layer": "B.Cu",
+    "number": 6,
+    "value": "0.1mm",
+    "xy": [
+      135.99,
+      98.19
+    ],
+    "nearest_tracks": [
+      [
+        0.05009999999999763,
+        "Net-(U1C-~{RESET})"
+      ],
+      [
+        0.1840158446284125,
+        "GND"
+      ]
+    ]
+  },
+  {
+    "pad": [
+      0.0020000000000095497,
+      "C11.2",
+      "GND"
+    ],
+    "layer": "B.Cu",
+    "number": 7,
+    "value": "0.11mm",
+    "xy": [
+      127.77,
+      110.24
+    ],
+    "nearest_tracks": [
+      [
+        0.048853528009881644,
+        "/Wi-Fi BT AP6212/WL_LPO_OSC"
+      ],
+      [
+        0.21952291182755296,
+        "/Wi-Fi BT AP6212/WL_LPO_OSC"
+      ]
+    ]
+  },
+  {
+    "pad": [
+      0.05249999999996646,
+      "CS6.1",
+      "+0V9_VDD_SYS"
+    ],
+    "layer": "B.Cu",
+    "number": 8,
+    "value": "0.11mm",
+    "xy": [
+      134.35,
+      108.8
+    ],
+    "nearest_tracks": [
+      [
+        0.05309999999999773,
+        "WL_SDIO_D0"
+      ],
+      [
+        0.15233739150239406,
+        "WL_SDIO_D0"
+      ]
+    ]
+  },
+  {
+    "pad": [
+      0.05249999999999489,
+      "CP5.1",
+      "+0V9_VDD_SYS"
+    ],
+    "layer": "B.Cu",
+    "number": 9,
+    "value": "0.11mm",
+    "xy": [
+      135.45,
+      108.8
+    ],
+    "nearest_tracks": [
+      [
+        0.05309999999999773,
+        "WL_SDIO_D0"
+      ],
+      [
+        0.19499999999999323,
+        "+0V9_VDD_SYS"
+      ]
+    ]
+  },
+  {
+    "pad": [
+      0.0,
+      "C11.1",
+      "+3V3"
+    ],
+    "layer": "B.Cu",
+    "number": 10,
+    "value": "0.11mm",
+    "xy": [
+      128.43,
+      110.67
+    ],
+    "nearest_tracks": [
+      [
+        0.05507606768431683,
+        "/Wi-Fi BT AP6212/WL_LPO_OSC"
+      ],
+      [
+        0.11745942792209375,
+        "/Wi-Fi BT AP6212/WL_LPO_OSC"
+      ]
+    ]
+  },
+  {
+    "pad": [
+      0.04000000000000625,
+      "CS2.2",
+      "GND"
+    ],
+    "layer": "B.Cu",
+    "number": 11,
+    "value": "0.11mm",
+    "xy": [
+      134.13,
+      102.01
+    ],
+    "nearest_tracks": [
+      [
+        0.19386391408268297,
+        "GND"
+      ],
+      [
+        0.8473441824384439,
+        "GND"
+      ]
+    ]
+  },
+  {
+    "pad": [
+      0.011429559090385068,
+      "CD5.1",
+      "+1V35_VCC_DRAM"
+    ],
+    "layer": "B.Cu",
+    "number": 12,
+    "value": "0.11mm",
+    "xy": [
+      146.45,
+      105.04
+    ],
+    "nearest_tracks": [
+      [
+        0.1306817930687893,
+        "+1V35_VCC_DRAM"
+      ],
+      [
+        0.2409816766839687,
+        "+1V35_VCC_DRAM"
+      ]
+    ]
+  },
+  {
+    "pad": [
+      0.060000000000002274,
+      "TYPEC2.1",
+      "GND"
+    ],
+    "layer": "B.Cu",
+    "number": 13,
+    "value": "0.11mm",
+    "xy": [
+      134.67,
+      95.44
+    ],
+    "nearest_tracks": [
+      [
+        0.6884494452638118,
+        "/Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS"
+      ],
+      [
+        0.7249999999999944,
+        "/Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS"
+      ]
+    ]
+  },
+  {
+    "pad": [
+      0.0,
+      "CW25.2",
+      "GND"
+    ],
+    "layer": "B.Cu",
+    "number": 14,
+    "value": "0.11mm",
+    "xy": [
+      125.23,
+      112.79
+    ],
+    "nearest_tracks": [
+      [
+        0.0598843937963896,
+        "/Wi-Fi BT AP6212/WL_BUCK_OUT"
+      ],
+      [
+        0.40279056968978616,
+        "/Wi-Fi BT AP6212/WL_BUCK_OUT"
+      ]
+    ]
+  },
+  {
+    "pad": [
+      0.060000000000002274,
+      "TYPEC1.4",
+      "GND"
+    ],
+    "layer": "B.Cu",
+    "number": 15,
+    "value": "0.11mm",
+    "xy": [
+      131.73,
+      96.45
+    ],
+    "nearest_tracks": [
+      [
+        0.05249999999999204,
+        "PMU_SCK"
+      ],
+      [
+        0.8603254656625435,
+        "GND"
+      ]
+    ]
+  },
+  {
+    "pad": [
+      0.057999999999992724,
+      "C11.1",
+      "+3V3"
+    ],
+    "layer": "B.Cu",
+    "number": 16,
+    "value": "0.11mm",
+    "xy": [
+      128.49,
+      111.07
+    ],
+    "nearest_tracks": [
+      [
+        0.05649999999998272,
+        "/Wi-Fi BT AP6212/WL_LPO_OSC"
+      ],
+      [
+        0.14554603038670155,
+        "/Wi-Fi BT AP6212/WL_LPO_OSC"
+      ]
+    ]
+  },
+  {
+    "pad": [
+      0.058661159318406396,
+      "U61.6",
+      "/Allwinner H616 SoC Core, 24MHz Clock & SPI0 NOR Boot Flash/SPI0_CLK"
+    ],
+    "layer": "B.Cu",
+    "number": 17,
+    "value": "0.12mm",
+    "xy": [
+      132.29,
+      113.3
+    ],
+    "nearest_tracks": [
+      [
+        1.1018280774490503,
+        "FPC_GPIO_PC16"
+      ],
+      [
+        1.5485463293459327,
+        "+3V3"
+      ]
+    ]
+  },
+  {
+    "pad": [
+      0.022360679775015692,
+      "CP15.1",
+      "+1V35_VCC_DRAM"
+    ],
+    "layer": "B.Cu",
+    "number": 18,
+    "value": "0.12mm",
+    "xy": [
+      136.46,
+      100.22
+    ],
+    "nearest_tracks": [
+      [
+        0.05718332922027547,
+        "GND"
+      ],
+      [
+        0.17649655434629527,
+        "+1V35_VCC_DRAM"
+      ]
+    ]
+  },
+  {
+    "pad": [
+      0.060000000000002274,
+      "CW25.2",
+      "GND"
+    ],
+    "layer": "B.Cu",
+    "number": 19,
+    "value": "0.12mm",
+    "xy": [
+      124.3,
+      113.54
+    ],
+    "nearest_tracks": [
+      [
+        0.15513167722221066,
+        "/Wi-Fi BT AP6212/WL_BUCK_OUT"
+      ],
+      [
+        0.29926056654772415,
+        "GND"
+      ]
+    ]
+  },
+  {
+    "pad": [
+      0.060000000000002274,
+      "CP13.2",
+      "GND"
+    ],
+    "layer": "B.Cu",
+    "number": 20,
+    "value": "0.12mm",
+    "xy": [
+      123.01,
+      103.1
+    ],
+    "nearest_tracks": [
+      [
+        0.06359999999999102,
+        "/Wi-Fi BT AP6212/WL_XTAL_X2"
+      ],
+      [
+        0.11728658045402497,
+        "/Wi-Fi BT AP6212/WL_XTAL_X2"
+      ]
+    ]
+  },
+  {
+    "pad": [
+      0.058000000000006935,
+      "CW25.2",
+      "GND"
+    ],
+    "layer": "B.Cu",
+    "number": 21,
+    "value": "0.12mm",
+    "xy": [
+      124.58,
+      113.77
+    ],
+    "nearest_tracks": [
+      [
+        0.0669000000000011,
+        "/Wi-Fi BT AP6212/WL_BUCK_OUT"
+      ],
+      [
+        0.20196001666930496,
+        "/Wi-Fi BT AP6212/WL_BUCK_OUT"
+      ]
+    ]
+  },
+  {
+    "pad": [
+      0.06550000000001432,
+      "C11.1",
+      "+3V3"
+    ],
+    "layer": "B.Cu",
+    "number": 22,
+    "value": "0.13mm",
+    "xy": [
+      128.3,
+      110.6
+    ],
+    "nearest_tracks": [
+      [
+        0.06279999999999292,
+        "/Wi-Fi BT AP6212/WL_LPO_OSC"
+      ],
+      [
+        0.09750247455550624,
+        "/Wi-Fi BT AP6212/WL_LPO_OSC"
+      ]
+    ]
+  },
+  {
+    "pad": [
+      0.0630000000000166,
+      "C5.2",
+      "GND"
+    ],
+    "layer": "B.Cu",
+    "number": 23,
+    "value": "0.13mm",
+    "xy": [
+      129.15,
+      93.85
+    ],
+    "nearest_tracks": [
+      [
+        0.06999999999999884,
+        "/Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS"
+      ],
+      [
+        0.6634923601042059,
+        "/Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS"
+      ]
+    ]
+  },
+  {
+    "pad": [
+      0.02000000000001023,
+      "CP6.2",
+      "GND"
+    ],
+    "layer": "B.Cu",
+    "number": 24,
+    "value": "0.13mm",
+    "xy": [
+      131.34,
+      100.02
+    ],
+    "nearest_tracks": [
+      [
+        0.1665426795093163,
+        "+1V8"
+      ],
+      [
+        0.3747726750741242,
+        "+0V9_VDD_SYS"
+      ]
+    ]
+  },
+  {
+    "pad": [
+      0.06999999999999318,
+      "HDMI1.20",
+      "GND"
+    ],
+    "layer": "B.Cu",
+    "number": 25,
+    "value": "0.13mm",
+    "xy": [
+      169.54,
+      95.4
+    ],
+    "nearest_tracks": [
+      [
+        0.9497901829884156,
+        "/Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/HDMI_HPD"
+      ],
+      [
+        0.9497901829884156,
+        "/Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/HDMI_HPD"
+      ]
+    ]
+  },
+  {
+    "pad": [
+      0.06499999999999773,
+      "CP2.1",
+      "+1V8"
+    ],
+    "layer": "B.Cu",
+    "number": 26,
+    "value": "0.14mm",
+    "xy": [
+      130.05,
+      100.32
+    ],
+    "nearest_tracks": [
+      [
+        0.07000000000000456,
+        "PMU_SCK"
+      ],
+      [
+        0.19840742742517864,
+        "PMU_SCK"
+      ]
+    ]
+  },
+  {
+    "pad": [
+      0.07249999999996248,
+      "CS6.2",
+      "GND"
+    ],
+    "layer": "B.Cu",
+    "number": 27,
+    "value": "0.14mm",
+    "xy": [
+      134.75,
+      107.18
+    ],
+    "nearest_tracks": [
+      [
+        0.06500000000000908,
+        "BT_PCM_DIN"
+      ],
+      [
+        0.2149999999999892,
+        "GND"
+      ]
+    ]
+  },
+  {
+    "pad": [
+      0.0724999999999909,
+      "CP5.2",
+      "GND"
+    ],
+    "layer": "B.Cu",
+    "number": 28,
+    "value": "0.14mm",
+    "xy": [
+      135.85,
+      107.18
+    ],
+    "nearest_tracks": [
+      [
+        0.06500000000000908,
+        "BT_PCM_DIN"
+      ],
+      [
+        0.2694616584663053,
+        "GND"
+      ]
+    ]
+  },
+  {
+    "pad": [
+      0.024839484696736035,
+      "CW21.2",
+      "GND"
+    ],
+    "layer": "B.Cu",
+    "number": 29,
+    "value": "0.14mm",
+    "xy": [
+      124.8,
+      100.74
+    ],
+    "nearest_tracks": [
+      [
+        0.07374368670764381,
+        "/Wi-Fi BT AP6212/WL_XTAL_X2"
+      ],
+      [
+        0.09053227387330252,
+        "/Wi-Fi BT AP6212/WL_XTAL_X2"
+      ]
+    ]
+  },
+  {
+    "pad": [
+      0.03047950130827226,
+      "CS1.2",
+      "GND"
+    ],
+    "layer": "B.Cu",
+    "number": 30,
+    "value": "0.14mm",
+    "xy": [
+      135.48,
+      106.72
+    ],
+    "nearest_tracks": [
+      [
+        0.06808683245814588,
+        "/Allwinner H616 SoC Core, 24MHz Clock & SPI0 NOR Boot Flash/DXOUT"
+      ],
+      [
+        0.08209999999999408,
+        "/Allwinner H616 SoC Core, 24MHz Clock & SPI0 NOR Boot Flash/DXOUT"
+      ]
+    ]
+  },
+  {
+    "pad": [
+      0.029068883707472782,
+      "CS3.2",
+      "GND"
+    ],
+    "layer": "B.Cu",
+    "number": 31,
+    "value": "0.14mm",
+    "xy": [
+      136.02,
+      98.57
+    ],
+    "nearest_tracks": [
+      [
+        0.06950104602053571,
+        "Net-(U1C-~{RESET})"
+      ],
+      [
+        0.08009999999999877,
+        "Net-(U1C-~{RESET})"
+      ]
+    ]
+  },
+  {
+    "pad": [
+      0.03124099870361385,
+      "RW20.1",
+      "/Wi-Fi BT AP6212/WL_XTAL_X2"
+    ],
+    "layer": "B.Cu",
+    "number": 32,
+    "value": "0.14mm",
+    "xy": [
+      126.17,
+      100.18
+    ],
+    "nearest_tracks": [
+      [
+        0.06737972567696465,
+        "/Wi-Fi BT AP6212/WL_XTAL_OUT"
+      ],
+      [
+        0.28602976058677004,
+        "/Wi-Fi BT AP6212/WL_XTAL_X2"
+      ]
+    ]
+  },
+  {
+    "pad": [
+      0.06499999999996929,
+      "CP11.1",
+      "Net-(U2-RTCLDO)"
+    ],
+    "layer": "B.Cu",
+    "number": 33,
+    "value": "0.14mm",
+    "xy": [
+      134.6,
+      98.1
+    ],
+    "nearest_tracks": [
+      [
+        0.1899999999999949,
+        "Net-(U2-RTCLDO)"
+      ],
+      [
+        0.3526448683393227,
+        "Net-(U2-RTCLDO)"
+      ]
+    ]
+  },
+  {
+    "pad": [
+      0.07593356415062114,
+      "U61.4",
+      "GND"
+    ],
+    "layer": "B.Cu",
+    "number": 34,
+    "value": "0.14mm",
+    "xy": [
+      133.59,
+      107.26
+    ],
+    "nearest_tracks": [
+      [
+        0.21655205870523697,
+        "BT_PCM_DIN"
+      ],
+      [
+        0.4365999999999957,
+        "WL_SDIO_CMD"
+      ]
+    ]
+  },
+  {
+    "pad": [
+      0.059089000000000176,
+      "CD5.2",
+      "GND"
+    ],
+    "layer": "B.Cu",
+    "number": 35,
+    "value": "0.14mm",
+    "xy": [
+      147.52,
+      105.09
+    ],
+    "nearest_tracks": [
+      [
+        0.13089999999999974,
+        "GND"
+      ],
+      [
+        0.19814148603979626,
+        "GND"
+      ]
+    ]
+  },
+  {
+    "pad": [
+      0.07000000000000738,
+      "CW25.1",
+      "+3V3"
+    ],
+    "layer": "B.Cu",
+    "number": 36,
+    "value": "0.14mm",
+    "xy": [
+      123.78,
+      113.54
+    ],
+    "nearest_tracks": [
+      [
+        0.21967804879151642,
+        "/Wi-Fi BT AP6212/WL_BUCK_OUT"
+      ],
+      [
+        0.6230808643840651,
+        "/Wi-Fi BT AP6212/WL_BUCK_OUT"
+      ]
+    ]
+  },
+  {
+    "pad": [
+      0.012419742348342557,
+      "C11.1",
+      "+3V3"
+    ],
+    "layer": "B.Cu",
+    "number": 37,
+    "value": "0.15mm",
+    "xy": [
+      128.44,
+      111.21
+    ],
+    "nearest_tracks": [
+      [
+        0.07763277400417114,
+        "/Wi-Fi BT AP6212/WL_LPO_OSC"
+      ],
+      [
+        0.10649999999999406,
+        "/Wi-Fi BT AP6212/WL_LPO_OSC"
+      ]
+    ]
+  },
+  {
+    "pad": [
+      0.06999999999999318,
+      "CP7.1",
+      "+0V9_VDD_CPU"
+    ],
+    "layer": "B.Cu",
+    "number": 38,
+    "value": "0.15mm",
+    "xy": [
+      144.88,
+      113.36
+    ],
+    "nearest_tracks": [
+      [
+        0.2750000000000057,
+        "+0V9_VDD_CPU"
+      ],
+      [
+        0.6099999999999965,
+        "SDC0_CLK"
+      ]
+    ]
+  },
+  {
+    "pad": [
+      0.01600781059357422,
+      "CS6.1",
+      "+0V9_VDD_SYS"
+    ],
+    "layer": "B.Cu",
+    "number": 39,
+    "value": "0.15mm",
+    "xy": [
+      134.21,
+      108.76
+    ],
+    "nearest_tracks": [
+      [
+        0.07529932162624885,
+        "WL_SDIO_D0"
+      ],
+      [
+        0.09309999999998979,
+        "WL_SDIO_D0"
+      ]
+    ]
+  },
+  {
+    "pad": [
+      0.07400000000001228,
+      "C16.2",
+      "GND"
+    ],
+    "layer": "B.Cu",
+    "number": 40,
+    "value": "0.15mm",
+    "xy": [
+      128.63,
+      99.85
+    ],
+    "nearest_tracks": [
+      [
+        0.32564304293622004,
+        "GND"
+      ],
+      [
+        0.6906943532929017,
+        "PMU_SCK"
+      ]
+    ]
+  },
+  {
+    "pad": [
+      0.0759999999999934,
+      "CW21.2",
+      "GND"
+    ],
+    "layer": "B.Cu",
+    "number": 41,
+    "value": "0.15mm",
+    "xy": [
+      124.92,
+      100.8
+    ],
+    "nearest_tracks": [
+      [
+        0.07400000000000945,
+        "/Wi-Fi BT AP6212/WL_XTAL_X2"
+      ],
+      [
+        0.11617009357884699,
+        "/Wi-Fi BT AP6212/WL_XTAL_X2"
+      ]
+    ]
+  },
+  {
+    "pad": [
+      0.04200000000000159,
+      "CP3.2",
+      "GND"
+    ],
+    "layer": "B.Cu",
+    "number": 42,
+    "value": "0.15mm",
+    "xy": [
+      131.83,
+      97.13
+    ],
+    "nearest_tracks": [
+      [
+        0.34324372527990776,
+        "GND"
+      ],
+      [
+        0.5275000000000005,
+        "PMU_SCK"
+      ]
+    ]
+  },
+  {
+    "pad": [
+      0.07692543613588466,
+      "U61.5",
+      "/Allwinner H616 SoC Core, 24MHz Clock & SPI0 NOR Boot Flash/SPI0_MOSI"
+    ],
+    "layer": "B.Cu",
+    "number": 43,
+    "value": "0.15mm",
+    "xy": [
+      132.91,
+      112.31
+    ],
+    "nearest_tracks": [
+      [
+        0.20314422766478696,
+        "FPC_GPIO_PC16"
+      ],
+      [
+        0.6554422159184917,
+        "FPC_GPIO_PC16"
+      ]
+    ]
+  },
+  {
+    "pad": [
+      0.04999999999998295,
+      "HDMI1.21",
+      "GND"
+    ],
+    "layer": "F.Cu",
+    "number": 1,
+    "value": "0.1mm",
+    "xy": [
+      158.68,
+      95.32
+    ],
+    "nearest_tracks": [
+      [
+        0.051249999999994314,
+        "DDR_A3"
+      ],
+      [
+        0.490601462406472,
+        "DDR_A3"
+      ]
+    ]
+  },
+  {
+    "pad": [
+      0.0,
+      "C43.2",
+      "GND"
+    ],
+    "layer": "F.Cu",
+    "number": 2,
+    "value": "0.1mm",
+    "xy": [
+      142.6,
+      113.09
+    ],
+    "nearest_tracks": [
+      [
+        0.046095811563250766,
+        "GPIO_PC12"
+      ],
+      [
+        0.17575652814481918,
+        "GPIO_PC12"
+      ]
+    ]
+  },
+  {
+    "pad": [
+      0.05811183182044412,
+      "HDMI1.21",
+      "GND"
+    ],
+    "layer": "F.Cu",
+    "number": 3,
+    "value": "0.11mm",
+    "xy": [
+      157.65,
+      96.65
+    ],
+    "nearest_tracks": [
+      [
+        0.0503135387238796,
+        "DDR_A5"
+      ],
+      [
+        0.24928207324128732,
+        "DDR_A7"
+      ]
+    ]
+  },
+  {
+    "pad": [
+      0.0024999999999977263,
+      "CC1.2",
+      "GND"
+    ],
+    "layer": "F.Cu",
+    "number": 4,
+    "value": "0.11mm",
+    "xy": [
+      167.8,
+      98.65
+    ],
+    "nearest_tracks": [
+      [
+        0.05156456326228509,
+        "/Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/HDMI_5V"
+      ],
+      [
+        0.1277178070496714,
+        "/Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/HDMI_5V"
+      ]
+    ]
+  },
+  {
+    "pad": [
+      0.0024999999999693046,
+      "CP8.2",
+      "GND"
+    ],
+    "layer": "F.Cu",
+    "number": 5,
+    "value": "0.11mm",
+    "xy": [
+      137.34,
+      113.71
+    ],
+    "nearest_tracks": [
+      [
+        0.052530483272056644,
+        "WL_SDIO_CLK"
+      ],
+      [
+        0.16982947936981302,
+        "WL_SDIO_CLK"
+      ]
+    ]
+  },
+  {
+    "pad": [
+      0.05492399999999975,
+      "U6.7",
+      "unconnected-(U6-DVDT-Pad7)"
+    ],
+    "layer": "F.Cu",
+    "number": 6,
+    "value": "0.12mm",
+    "xy": [
+      134.81,
+      93.84
+    ],
+    "nearest_tracks": [
+      [
+        0.13264568158048023,
+        "EF_OVLO"
+      ],
+      [
+        0.5350000000000051,
+        "GND"
+      ]
+    ]
+  },
+  {
+    "pad": [
+      0.0024999999999977263,
+      "CP8.1",
+      "+0V9_VDD_CPU"
+    ],
+    "layer": "F.Cu",
+    "number": 7,
+    "value": "0.12mm",
+    "xy": [
+      137.76,
+      113.05
+    ],
+    "nearest_tracks": [
+      [
+        0.06334921702419363,
+        "WL_SDIO_CLK"
+      ],
+      [
+        0.13697884907122398,
+        "WL_SDIO_CLK"
+      ]
+    ]
+  },
+  {
+    "pad": [
+      0.060000000000002274,
+      "HDMI1.21",
+      "GND"
+    ],
+    "layer": "F.Cu",
+    "number": 8,
+    "value": "0.12mm",
+    "xy": [
+      158.08,
+      94.71
+    ],
+    "nearest_tracks": [
+      [
+        0.061249999999999444,
+        "DDR_A3"
+      ],
+      [
+        0.6512499999999887,
+        "DDR_A3"
+      ]
+    ]
+  },
+  {
+    "pad": [
+      0.0075000000000216,
+      "C41.1",
+      "+3V3"
+    ],
+    "layer": "F.Cu",
+    "number": 9,
+    "value": "0.12mm",
+    "xy": [
+      171.37,
+      93.92
+    ],
+    "nearest_tracks": [
+      [
+        0.15459999999999924,
+        "SDC0_D1"
+      ],
+      [
+        0.9123997714047908,
+        "SDC0_D1"
+      ]
+    ]
+  },
+  {
+    "pad": [
+      0.05991213673371744,
+      "TYPEC2.B1A12",
+      "GND"
+    ],
+    "layer": "F.Cu",
+    "number": 10,
+    "value": "0.13mm",
+    "xy": [
+      136.09,
+      96.91
+    ],
+    "nearest_tracks": [
+      [
+        0.0675000000000068,
+        "PMU_SCK"
+      ],
+      [
+        0.13700892835244205,
+        "PMU_SCK"
+      ]
+    ]
+  },
+  {
+    "pad": [
+      0.06000000000000227,
+      "CC1.2",
+      "GND"
+    ],
+    "layer": "F.Cu",
+    "number": 11,
+    "value": "0.13mm",
+    "xy": [
+      167.94,
+      98.71
+    ],
+    "nearest_tracks": [
+      [
+        0.06770000000000209,
+        "/Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/HDMI_5V"
+      ],
+      [
+        0.10813310575720678,
+        "/Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/HDMI_5V"
+      ]
+    ]
+  },
+  {
+    "pad": [
+      0.06000000000000227,
+      "CC1.1",
+      "+3V3"
+    ],
+    "layer": "F.Cu",
+    "number": 12,
+    "value": "0.13mm",
+    "xy": [
+      168.9,
+      98.71
+    ],
+    "nearest_tracks": [
+      [
+        0.06770000000000209,
+        "/Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/HDMI_5V"
+      ],
+      [
+        0.988796341347923,
+        "/Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/HDMI_5V"
+      ]
+    ]
+  },
+  {
+    "pad": [
+      0.07011835246886201,
+      "U6.7",
+      "unconnected-(U6-DVDT-Pad7)"
+    ],
+    "layer": "F.Cu",
+    "number": 13,
+    "value": "0.13mm",
+    "xy": [
+      134.79,
+      93.96
+    ],
+    "nearest_tracks": [
+      [
+        0.06193500346184,
+        "EF_OVLO"
+      ],
+      [
+        0.6549999999999956,
+        "GND"
+      ]
+    ]
+  },
+  {
+    "pad": [
+      0.0699120000000022,
+      "TYPEC2.B1A12",
+      "GND"
+    ],
+    "layer": "F.Cu",
+    "number": 14,
+    "value": "0.13mm",
+    "xy": [
+      136.69,
+      96.92
+    ],
+    "nearest_tracks": [
+      [
+        0.06250000000000172,
+        "PMU_SCK"
+      ],
+      [
+        0.4233679858207417,
+        "PMU_SCK"
+      ]
+    ]
+  },
+  {
+    "pad": [
+      0.06991211717578227,
+      "TYPEC2.B4A9",
+      "/Dual USB-C Power and Data, Status LEDs/USB1_VBUS"
+    ],
+    "layer": "F.Cu",
+    "number": 15,
+    "value": "0.13mm",
+    "xy": [
+      136.89,
+      96.92
+    ],
+    "nearest_tracks": [
+      [
+        0.06250000000000172,
+        "PMU_SCK"
+      ],
+      [
+        0.33550131405818695,
+        "PMU_SCK"
+      ]
+    ]
+  },
+  {
+    "pad": [
+      0.0,
+      "C43.2",
+      "GND"
+    ],
+    "layer": "F.Cu",
+    "number": 16,
+    "value": "0.13mm",
+    "xy": [
+      142.61,
+      112.18
+    ],
+    "nearest_tracks": [
+      [
+        0.06242997820865438,
+        "GPIO_PC12"
+      ],
+      [
+        0.15700077294539838,
+        "GPIO_PC12"
+      ]
+    ]
+  },
+  {
+    "pad": [
+      0.06999999999999318,
+      "HDMI1.20",
+      "GND"
+    ],
+    "layer": "F.Cu",
+    "number": 17,
+    "value": "0.13mm",
+    "xy": [
+      169.54,
+      95.4
+    ],
+    "nearest_tracks": [
+      [
+        0.16494311511055043,
+        "/Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/HDMI_5V"
+      ],
+      [
+        0.30832884741268063,
+        "/Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/HDMI_5V"
+      ]
+    ]
+  },
+  {
+    "pad": [
+      0.06499999999999773,
+      "C43.2",
+      "GND"
+    ],
+    "layer": "F.Cu",
+    "number": 18,
+    "value": "0.14mm",
+    "xy": [
+      142.69,
+      112.89
+    ],
+    "nearest_tracks": [
+      [
+        0.07239999999999892,
+        "GPIO_PC12"
+      ],
+      [
+        0.12387929721504505,
+        "GPIO_PC12"
+      ]
+    ]
+  }
+]

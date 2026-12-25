@@ -1,0 +1,57 @@
+{
+ "board_sha256": "983d1f3645c1cad6a4c001e138f634589604e03fcf4ff7a156fa1494c729b911",
+ "parent_sha256": "7bf9007b72928eefa41769519e49bdba8b66ccc34d0d552a873ba7082d482086",
+ "kicad": "10.0.4 kicad-cli pcb drc --refill-zones --save-board",
+ "drc": {
+  "errors": 0,
+  "warnings": 85,
+  "opens": 131,
+  "parity": 0
+ },
+ "drc_parent": {
+  "errors": 0,
+  "warnings": 85,
+  "opens": 137
+ },
+ "erc": 0,
+ "tracks": {
+  "segments": 4395,
+  "under_0p10_before": 2748,
+  "under_0p10_after": 759,
+  "widened": {
+   "0.09->0.1": 314,
+   "0.0975->0.1": 1598,
+   "0.093->0.1": 77
+  },
+  "new_segments": 48,
+  "new_vias": 6
+ },
+ "gap_probe_kicad": {
+  "rule": "track clearance min 0.1051 mm (JLCDFM shows 0.10 mm as danger)",
+  "parent": 333,
+  "board": 339
+ },
+ "pad_groups": {
+  "before": 442,
+  "after": 436,
+  "splits": 0,
+  "joins": 6
+ },
+ "ddr_gate": {
+  "before": 79,
+  "after": 78
+ },
+ "jlcdfm": {
+  "parent": {
+   "danger": 891,
+   "warning": 878
+  },
+  "board": {
+   "danger": 900,
+   "warning": 881,
+   "checks": 34,
+   "unanalyzed": 0
+  },
+  "url": "jlcdfm.com viewer pcbUploadFileId=657822372691922946"
+ }
+}

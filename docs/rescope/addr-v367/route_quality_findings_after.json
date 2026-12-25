@@ -1,0 +1,194 @@
+[
+ {
+  "severity": "error",
+  "message": "DDR_DQS1_N: 1 hairpins (the track turns back on itself outside a serpentine) (picture: build/rea/routing/DDR_DQS1.png)",
+  "where": "DDR_DQS1",
+  "fix": "rip it up (`rea-hw unroute --nets`) and route it again"
+ },
+ {
+  "severity": "warning",
+  "message": "DDR_DQS1_N: routed length is 2.012x the shortest octilinear path (meanders excluded)",
+  "where": "DDR_DQS1",
+  "fix": ""
+ },
+ {
+  "severity": "warning",
+  "message": "DDR_DQS1_P: routed length is 1.999x the shortest octilinear path (meanders excluded)",
+  "where": "DDR_DQS1",
+  "fix": ""
+ },
+ {
+  "severity": "error",
+  "message": "DDR_DQS1_P/DDR_DQS1_N: the halves run side by side for only 0% of their length outside the ball field (at least 50%) (picture: build/rea/routing/DDR_DQS1.png)",
+  "where": "DDR_DQS1",
+  "fix": "route the pair together with `rea-hw hs-route`"
+ },
+ {
+  "severity": "error",
+  "message": "DDR_A10: 1 acute bends (sharper than 90 degrees) (picture: build/rea/routing/DDR_CA.png)",
+  "where": "DDR_CA",
+  "fix": "re-route with two 45-degree bends or an arc instead"
+ },
+ {
+  "severity": "warning",
+  "message": "DDR_A10: 1 staircase runs (3+ short segments turning left/right/left)",
+  "where": "DDR_CA",
+  "fix": ""
+ },
+ {
+  "severity": "error",
+  "message": "DDR_A10: routed length is 3.352x the shortest octilinear path (meanders excluded; at most 2.5): it loops or wanders (picture: build/rea/routing/DDR_CA.png)",
+  "where": "DDR_CA",
+  "fix": "rip it up and route it on its planned layer along the direct corridor"
+ },
+ {
+  "severity": "warning",
+  "message": "DDR_A11: 3 staircase runs (3+ short segments turning left/right/left)",
+  "where": "DDR_CA",
+  "fix": ""
+ },
+ {
+  "severity": "error",
+  "message": "DDR_A11: routed length is 3.215x the shortest octilinear path (meanders excluded; at most 2.5): it loops or wanders (picture: build/rea/routing/DDR_CA.png)",
+  "where": "DDR_CA",
+  "fix": "rip it up and route it on its planned layer along the direct corridor"
+ },
+ {
+  "severity": "warning",
+  "message": "DDR_A12: 1 staircase runs (3+ short segments turning left/right/left)",
+  "where": "DDR_CA",
+  "fix": ""
+ },
+ {
+  "severity": "error",
+  "message": "DDR_A12: routed length is 3.232x the shortest octilinear path (meanders excluded; at most 2.5): it loops or wanders (picture: build/rea/routing/DDR_CA.png)",
+  "where": "DDR_CA",
+  "fix": "rip it up and route it on its planned layer along the direct corridor"
+ },
+ {
+  "severity": "error",
+  "message": "DDR_A13: 0.8 mm in 15 segments at angles other than 0/45/90 degrees (picture: build/rea/routing/DDR_CA.png)",
+  "where": "DDR_CA",
+  "fix": "re-route it with `rea-hw hs-route` (octilinear; arcs are fine) or straighten the run"
+ },
+ {
+  "severity": "warning",
+  "message": "DDR_A14: 1 staircase runs (3+ short segments turning left/right/left)",
+  "where": "DDR_CA",
+  "fix": ""
+ },
+ {
+  "severity": "warning",
+  "message": "DDR_A14: routed length is 2.43x the shortest octilinear path (meanders excluded)",
+  "where": "DDR_CA",
+  "fix": ""
+ },
+ {
+  "severity": "warning",
+  "message": "DDR_A3: routed length is 2.167x the shortest octilinear path (meanders excluded)",
+  "where": "DDR_CA",
+  "fix": ""
+ },
+ {
+  "severity": "warning",
+  "message": "DDR_A5: routed length is 1.673x the shortest octilinear path (meanders excluded)",
+  "where": "DDR_CA",
+  "fix": ""
+ },
+ {
+  "severity": "warning",
+  "message": "DDR_A7: routed length is 1.971x the shortest octilinear path (meanders excluded)",
+  "where": "DDR_CA",
+  "fix": ""
+ },
+ {
+  "severity": "warning",
+  "message": "DDR_A8: 1 staircase runs (3+ short segments turning left/right/left)",
+  "where": "DDR_CA",
+  "fix": ""
+ },
+ {
+  "severity": "warning",
+  "message": "DDR_A8: routed length is 1.728x the shortest octilinear path (meanders excluded)",
+  "where": "DDR_CA",
+  "fix": ""
+ },
+ {
+  "severity": "error",
+  "message": "DDR_BA1: routed length is 3.735x the shortest octilinear path (meanders excluded; at most 2.5): it loops or wanders (picture: build/rea/routing/DDR_CA.png)",
+  "where": "DDR_CA",
+  "fix": "rip it up and route it on its planned layer along the direct corridor"
+ },
+ {
+  "severity": "error",
+  "message": "via counts differ by 2 inside the group: every net of a lane takes the same layer changes (picture: build/rea/routing/DDR_CA.png)",
+  "where": "DDR_CA",
+  "fix": "route the lane's nets the same way (same layers, same via count)"
+ },
+ {
+  "severity": "error",
+  "message": "only 64% of the group's copper is on its main layer F.Cu (a byte lane or bus runs on one layer, apart from its breakout) (picture: build/rea/routing/DDR_CA.png)",
+  "where": "DDR_CA",
+  "fix": "rip up the nets that left the layer and route them on it"
+ },
+ {
+  "severity": "error",
+  "message": "via counts differ by 2 inside the group: every net of a lane takes the same layer changes (picture: build/rea/routing/DDR_BYTE1.png)",
+  "where": "DDR_BYTE1",
+  "fix": "route the lane's nets the same way (same layers, same via count)"
+ },
+ {
+  "severity": "error",
+  "message": "DDR_VREF: 0.3 mm in 1 segments at angles other than 0/45/90 degrees (picture: build/rea/routing/DDR_CTRL.png)",
+  "where": "DDR_CTRL",
+  "fix": "re-route it with `rea-hw hs-route` (octilinear; arcs are fine) or straighten the run"
+ },
+ {
+  "severity": "error",
+  "message": "DDR_VREF: 2 acute bends (sharper than 90 degrees) (picture: build/rea/routing/DDR_CTRL.png)",
+  "where": "DDR_CTRL",
+  "fix": "re-route with two 45-degree bends or an arc instead"
+ },
+ {
+  "severity": "error",
+  "message": "HTX2_P: 1 acute bends (sharper than 90 degrees) (picture: build/rea/routing/HDMI_TMDS.png)",
+  "where": "HDMI_TMDS",
+  "fix": "re-route with two 45-degree bends or an arc instead"
+ },
+ {
+  "severity": "warning",
+  "message": "USB0_DM: 2 staircase runs (3+ short segments turning left/right/left)",
+  "where": "USB_DIFF",
+  "fix": ""
+ },
+ {
+  "severity": "warning",
+  "message": "USB0_DP: 1 staircase runs (3+ short segments turning left/right/left)",
+  "where": "USB_DIFF",
+  "fix": ""
+ },
+ {
+  "severity": "warning",
+  "message": "USB1_DM: 1 staircase runs (3+ short segments turning left/right/left)",
+  "where": "USB_DIFF",
+  "fix": ""
+ },
+ {
+  "severity": "warning",
+  "message": "USB1_DP: 1 staircase runs (3+ short segments turning left/right/left)",
+  "where": "USB_DIFF",
+  "fix": ""
+ },
+ {
+  "severity": "error",
+  "message": "via counts differ by 3 inside the group: every net of a lane takes the same layer changes (picture: build/rea/routing/USB_DIFF.png)",
+  "where": "USB_DIFF",
+  "fix": "route the lane's nets the same way (same layers, same via count)"
+ },
+ {
+  "severity": "warning",
+  "message": "USB1_DP/USB1_DM: the halves run side by side for 55% of their length",
+  "where": "USB_DIFF",
+  "fix": ""
+ }
+]

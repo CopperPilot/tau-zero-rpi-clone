@@ -1,0 +1,108 @@
+{
+  "scope": "U7 trial 1ac18a8b, selected viewer locations only. Coordinates use the JLC viewer Y convention.",
+  "opening": [
+    {
+      "layer": "Top soldermask",
+      "level": "Danger",
+      "reported": "0.07mm",
+      "viewer_xy": {
+        "x_mm": 154.79,
+        "y_mm": -92.36
+      }
+    }
+  ],
+  "viapad": [
+    {
+      "layer": "Top copper",
+      "level": "Danger",
+      "reported": "0.05mm",
+      "viewer_xy": {
+        "x_mm": 155.67,
+        "y_mm": -91.41
+      }
+    },
+    {
+      "layer": "Top copper",
+      "level": "Danger",
+      "reported": "0.05mm",
+      "viewer_xy": {
+        "x_mm": 155.15,
+        "y_mm": -91.41
+      }
+    }
+  ],
+  "bridge": [
+    {
+      "layer": "Top soldermask",
+      "level": "Warning",
+      "reported": "0.14mm",
+      "viewer_xy": {
+        "x_mm": 156.17,
+        "y_mm": -92.43
+      }
+    },
+    {
+      "layer": "Top soldermask",
+      "level": "Warning",
+      "reported": "0.14mm",
+      "viewer_xy": {
+        "x_mm": 155.42,
+        "y_mm": -91.48
+      }
+    },
+    {
+      "layer": "Top soldermask",
+      "level": "Warning",
+      "reported": "0.14mm",
+      "viewer_xy": {
+        "x_mm": 155.82,
+        "y_mm": -91.48
+      }
+    },
+    {
+      "layer": "Top soldermask",
+      "level": "Warning",
+      "reported": "0.14mm",
+      "viewer_xy": {
+        "x_mm": 154.87,
+        "y_mm": -92.43
+      }
+    },
+    {
+      "layer": "Top soldermask",
+      "level": "Warning",
+      "reported": "0.14mm",
+      "viewer_xy": {
+        "x_mm": 156.22,
+        "y_mm": -92.98
+      }
+    },
+    {
+      "layer": "Top soldermask",
+      "level": "Warning",
+      "reported": "0.14mm",
+      "viewer_xy": {
+        "x_mm": 155.42,
+        "y_mm": -92.98
+      }
+    },
+    {
+      "layer": "Top soldermask",
+      "level": "Warning",
+      "reported": "0.14mm",
+      "viewer_xy": {
+        "x_mm": 155.82,
+        "y_mm": -92.98
+      }
+    },
+    {
+      "layer": "Top soldermask",
+      "level": "Warning",
+      "reported": "0.14mm",
+      "viewer_xy": {
+        "x_mm": 156.22,
+        "y_mm": -91.48
+      }
+    }
+  ]
+}

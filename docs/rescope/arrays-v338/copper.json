@@ -1,0 +1,41 @@
+{
+  "added": {
+    "/Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/HDMI_SDA": {
+      "mm": 3.489569,
+      "tracks": 5,
+      "vias": 0,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "F.Cu"
+      ]
+    }
+  },
+  "removed": {
+    "/Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/HDMI_SDA": {
+      "mm": 3.442554,
+      "tracks": 4,
+      "vias": 0,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "F.Cu"
+      ]
+    }
+  },
+  "placements": {},
+  "hashes": {
+    "before": {
+      "tau-zero-rpi-clone-bom.csv": "813d94c3e8b3a330177361c54515f42ea58d25511ad4b9aee6b3631c58b622e0",
+      "tau-zero-rpi-clone-cpl.csv": "2db5926878a027c0a690ccab765e1cb5984a4cf11d3dcb9beb0ca1a15bef2883",
+      "tau-zero-rpi-clone-gerbers.zip": "7eb95c449b187384a5686d39b49c6870e9747c168ed68b9828c5769db2b6e740"
+    },
+    "after": {
+      "tau-zero-rpi-clone-bom.csv": "9be8d3077b3f9c1fc502f6f9a51e40a0e37a9cc051a1c614b9021e392fc196ec",
+      "tau-zero-rpi-clone-cpl.csv": "2db5926878a027c0a690ccab765e1cb5984a4cf11d3dcb9beb0ca1a15bef2883",
+      "tau-zero-rpi-clone-gerbers.zip": "df4634764917cb1e7051da23148dfd05b136b58a0df8be69354b54189cc720fc"
+    }
+  }
+}

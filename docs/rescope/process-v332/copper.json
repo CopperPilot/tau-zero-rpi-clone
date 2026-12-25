@@ -1,0 +1,169 @@
+{
+  "added": {
+    "+1V35_VCC_DRAM": {
+      "mm": 0,
+      "tracks": 0,
+      "vias": 1,
+      "widths": [],
+      "layers": []
+    },
+    "DDR_A0": {
+      "mm": 7.948843,
+      "tracks": 5,
+      "vias": 0,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "In2.Cu"
+      ]
+    },
+    "DDR_BA2": {
+      "mm": 2.319098,
+      "tracks": 4,
+      "vias": 0,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "B.Cu"
+      ]
+    },
+    "DDR_ODT": {
+      "mm": 4.004594,
+      "tracks": 4,
+      "vias": 0,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "In2.Cu"
+      ]
+    },
+    "GND": {
+      "mm": 1.584218,
+      "tracks": 5,
+      "vias": 2,
+      "widths": [
+        0.13,
+        0.15
+      ],
+      "layers": [
+        "B.Cu",
+        "F.Cu"
+      ]
+    },
+    "SDC0_CMD": {
+      "mm": 2.044805,
+      "tracks": 3,
+      "vias": 1,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "F.Cu",
+        "In2.Cu"
+      ]
+    }
+  },
+  "removed": {
+    "+1V35_VCC_DRAM": {
+      "mm": 0.3,
+      "tracks": 1,
+      "vias": 1,
+      "widths": [
+        0.14
+      ],
+      "layers": [
+        "B.Cu"
+      ]
+    },
+    "DDR_A0": {
+      "mm": 7.683,
+      "tracks": 7,
+      "vias": 0,
+      "widths": [
+        0.09,
+        0.1
+      ],
+      "layers": [
+        "In2.Cu"
+      ]
+    },
+    "DDR_BA2": {
+      "mm": 2.25643,
+      "tracks": 3,
+      "vias": 0,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "B.Cu"
+      ]
+    },
+    "DDR_ODT": {
+      "mm": 4.004594,
+      "tracks": 2,
+      "vias": 0,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "In2.Cu"
+      ]
+    },
+    "GND": {
+      "mm": 0.681194,
+      "tracks": 2,
+      "vias": 2,
+      "widths": [
+        0.15
+      ],
+      "layers": [
+        "B.Cu"
+      ]
+    },
+    "SDC0_CMD": {
+      "mm": 1.822409,
+      "tracks": 2,
+      "vias": 1,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "In2.Cu"
+      ]
+    }
+  },
+  "placements": {
+    "RD6": [
+      {
+        "Designator": "RD6",
+        "Mid X": "148.5900mm",
+        "Mid Y": "-97.3250mm",
+        "Layer": "Bottom",
+        "Rotation": "270.0"
+      },
+      {
+        "Designator": "RD6",
+        "Mid X": "148.6450mm",
+        "Mid Y": "-97.2325mm",
+        "Layer": "Bottom",
+        "Rotation": "270.0"
+      }
+    ]
+  },
+  "bom_delta": [],
+  "hashes": {
+    "before": {
+      "tau-zero-rpi-clone-bom.csv": "e64104898c2432f9fa068b5a23a2c92a1a8e1a05b14468ca620f0139155ddde9",
+      "tau-zero-rpi-clone-cpl.csv": "8c885848dfe2ff3e6ea02c3e2241466876b7c9d13a0d61b61e12fee2726cba3e",
+      "tau-zero-rpi-clone-gerbers.zip": "0fa13f25201324bf67804a30b414f77cbb37e7d9d73374ffaf23b06e5729a41f"
+    },
+    "after": {
+      "tau-zero-rpi-clone-bom.csv": "e64104898c2432f9fa068b5a23a2c92a1a8e1a05b14468ca620f0139155ddde9",
+      "tau-zero-rpi-clone-cpl.csv": "187c90841a244fe53601aa5c5fa056e5127275b004290ab20f3ad2ebf79c3cc0",
+      "tau-zero-rpi-clone-gerbers.zip": "fb88d36fd5281f6537b1d90a67fb08762f1593d681a6781990874935bfba613d"
+    }
+  }
+}

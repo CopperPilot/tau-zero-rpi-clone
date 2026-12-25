@@ -1,0 +1,241 @@
+{
+  "passes": false,
+  "window_clear": true,
+  "stable": true,
+  "saved": {
+    "id": "antenna",
+    "stage": "electrical",
+    "title": "AP6212 launch and feed",
+    "status": "FAIL",
+    "findings": [
+      {
+        "severity": "error",
+        "message": "[RF] RF line branches or lacks two endpoints",
+        "where": "ANT1",
+        "fix": ""
+      }
+    ],
+    "metrics": {
+      "rf_path": {
+        "profile": {
+          "source": "Johanson 2450AT07A0100001T Rev 4.1 p3. Nominal board window and assigned launch envelopes. 45 degree bend screen and full width projection are engineering choices.",
+          "sha256": "a674145a8f7ff6bb5fa144655aa2afd716e1a80f1dd172ce9a3c344b40e906ab",
+          "antenna": "ANT1",
+          "window_mm": [
+            145.5,
+            90.0,
+            150.5,
+            93.0
+          ],
+          "terminals": {
+            "1": [
+              "/Wi-Fi BT AP6212/ANT_FEED",
+              [
+                146.625,
+                91.15
+              ]
+            ],
+            "2": [
+              "GND",
+              [
+                146.625,
+                90.55
+              ]
+            ],
+            "3": [
+              "GND",
+              [
+                146.275,
+                90.55
+              ]
+            ],
+            "4": [
+              "/Wi-Fi BT AP6212/ANT_FEED",
+              [
+                146.275,
+                91.15
+              ]
+            ]
+          },
+          "launch_mm": {
+            "GND": [
+              145.5,
+              90.39,
+              146.8,
+              90.71
+            ],
+            "/Wi-Fi BT AP6212/ANT_FEED": [
+              145.5,
+              90.988,
+              146.8,
+              91.93
+            ]
+          },
+          "line": "/Wi-Fi BT AP6212/RF_LINE",
+          "endpoints": [
+            "UW1.2",
+            "R10.1"
+          ],
+          "width_mm": 0.155,
+          "reference": "In1.Cu",
+          "ground": "GND",
+          "max_bend_deg": 45.0
+        },
+        "aperture": {
+          "F.Cu": {
+            "complete": true,
+            "unexpected_mm2": 0.0,
+            "conflicts": []
+          },
+          "In1.Cu": {
+            "complete": true,
+            "unexpected_mm2": 0.0,
+            "conflicts": []
+          },
+          "In2.Cu": {
+            "complete": true,
+            "unexpected_mm2": 0.0,
+            "conflicts": []
+          },
+          "In3.Cu": {
+            "complete": true,
+            "unexpected_mm2": 0.0,
+            "conflicts": []
+          },
+          "In4.Cu": {
+            "complete": true,
+            "unexpected_mm2": 0.0,
+            "conflicts": []
+          },
+          "B.Cu": {
+            "complete": true,
+            "unexpected_mm2": 0.0,
+            "conflicts": []
+          }
+        }
+      }
+    },
+    "evidence": [],
+    "seconds": 0.0,
+    "board_sha256": "54b99607bc9496c9e95ea2c273727ddaf0de21a27a4e7217c9cfabcbcad96a67",
+    "window_clear": true
+  },
+  "refill": {
+    "id": "antenna",
+    "stage": "electrical",
+    "title": "AP6212 launch and feed",
+    "status": "FAIL",
+    "findings": [
+      {
+        "severity": "error",
+        "message": "[RF] RF line branches or lacks two endpoints",
+        "where": "ANT1",
+        "fix": ""
+      }
+    ],
+    "metrics": {
+      "rf_path": {
+        "profile": {
+          "source": "Johanson 2450AT07A0100001T Rev 4.1 p3. Nominal board window and assigned launch envelopes. 45 degree bend screen and full width projection are engineering choices.",
+          "sha256": "a674145a8f7ff6bb5fa144655aa2afd716e1a80f1dd172ce9a3c344b40e906ab",
+          "antenna": "ANT1",
+          "window_mm": [
+            145.5,
+            90.0,
+            150.5,
+            93.0
+          ],
+          "terminals": {
+            "1": [
+              "/Wi-Fi BT AP6212/ANT_FEED",
+              [
+                146.625,
+                91.15
+              ]
+            ],
+            "2": [
+              "GND",
+              [
+                146.625,
+                90.55
+              ]
+            ],
+            "3": [
+              "GND",
+              [
+                146.275,
+                90.55
+              ]
+            ],
+            "4": [
+              "/Wi-Fi BT AP6212/ANT_FEED",
+              [
+                146.275,
+                91.15
+              ]
+            ]
+          },
+          "launch_mm": {
+            "GND": [
+              145.5,
+              90.39,
+              146.8,
+              90.71
+            ],
+            "/Wi-Fi BT AP6212/ANT_FEED": [
+              145.5,
+              90.988,
+              146.8,
+              91.93
+            ]
+          },
+          "line": "/Wi-Fi BT AP6212/RF_LINE",
+          "endpoints": [
+            "UW1.2",
+            "R10.1"
+          ],
+          "width_mm": 0.155,
+          "reference": "In1.Cu",
+          "ground": "GND",
+          "max_bend_deg": 45.0
+        },
+        "aperture": {
+          "F.Cu": {
+            "complete": true,
+            "unexpected_mm2": 0.0,
+            "conflicts": []
+          },
+          "In1.Cu": {
+            "complete": true,
+            "unexpected_mm2": 0.0,
+            "conflicts": []
+          },
+          "In2.Cu": {
+            "complete": true,
+            "unexpected_mm2": 0.0,
+            "conflicts": []
+          },
+          "In3.Cu": {
+            "complete": true,
+            "unexpected_mm2": 0.0,
+            "conflicts": []
+          },
+          "In4.Cu": {
+            "complete": true,
+            "unexpected_mm2": 0.0,
+            "conflicts": []
+          },
+          "B.Cu": {
+            "complete": true,
+            "unexpected_mm2": 0.0,
+            "conflicts": []
+          }
+        }
+      }
+    },
+    "evidence": [],
+    "seconds": 0.0,
+    "board_sha256": "54b99607bc9496c9e95ea2c273727ddaf0de21a27a4e7217c9cfabcbcad96a67",
+    "window_clear": true
+  }
+}

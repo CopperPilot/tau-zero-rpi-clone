@@ -1,0 +1,24 @@
+(version 1)
+# JLC06161H-3313, standard 6-layer process: through vias only, 0.15 mm drill minimum,
+# POFV (filled and capped) via-in-pad allowed. No blind, buried or micro vias.
+(rule "no_hdi_vias"
+  (condition "A.Type == 'Via' && A.Via_Type != 'Through'")
+  (constraint disallow via))
+(rule "via_annular_ring"
+  (condition "A.Type == 'Via'")
+  (constraint annular_width (min 0.075mm)))
+# 0.09 mm neck-down only inside the BGA fields
+(rule "bga_neckdown"
+  (condition "A.intersectsArea('neck_U1') || A.intersectsArea('neck_UD1') || A.intersectsArea('neck_UW1')")
+  (constraint track_width (min 0.09mm))
+  (constraint clearance (min 0.09mm)))
+# inner pairs: 0.10/0.20 is 100 ohm on In2.Cu
+(rule "inner_100R_pairs"
+  (layer "In2.Cu")
+  (condition "A.hasNetclass('HS_DDR_CK') || A.hasNetclass('HS_DDR_DQS0') || A.hasNetclass('HS_DDR_DQS1') || A.hasNetclass('HS_HDMI_TMDS')")
+  (constraint diff_pair_gap (min 0.15mm) (opt 0.2mm)))
+
+# Retain wider plane clearances outside the existing escape areas.
+(rule "escape_pour_spacing"
+  (condition "(A.Type == 'Track' || A.Type == 'Pad') && B.Type == 'Zone' && (A.intersectsArea('neck_U1') || A.intersectsArea('neck_UD1') || A.intersectsArea('neck_UW1'))")
+  (constraint clearance (min 0.102mm)))

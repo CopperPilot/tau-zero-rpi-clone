@@ -1,0 +1,984 @@
+[
+ {
+  "board_sha256": "8ca57e65bf72861b2e4b7a2e2546d0abe7f174f023879c024f02a0c048158f12",
+  "refill_stable": true,
+  "paths": [
+   {
+    "pads": [
+     "U1.U2",
+     "UD1.F3"
+    ],
+    "legs": [
+     {
+      "pads": [
+       "U1.U2",
+       "UD1.F3"
+      ],
+      "net": "DDR_DQS0_P",
+      "saved": true,
+      "refilled": true,
+      "measured": true,
+      "mm": 13.900506064202307,
+      "ps": 94.64021219067882,
+      "transitions": [
+       {
+        "xy_mm": [
+         149.6394,
+         110.6109
+        ],
+        "start": "F.Cu",
+        "end": "In2.Cu"
+       },
+       {
+        "xy_mm": [
+         155.679429,
+         106.53591
+        ],
+        "start": "In2.Cu",
+        "end": "F.Cu"
+       }
+      ]
+     }
+    ],
+    "complete": true,
+    "board_mm": 13.900506064202307,
+    "board_ps": 94.64021219067882,
+    "transitions": 2
+   },
+   {
+    "pads": [
+     "U1.V2",
+     "UD1.G3"
+    ],
+    "legs": [
+     {
+      "pads": [
+       "U1.V2",
+       "UD1.G3"
+      ],
+      "net": "DDR_DQS0_N",
+      "saved": true,
+      "refilled": true,
+      "measured": true,
+      "mm": 13.675332215571915,
+      "ps": 94.6303446718055,
+      "transitions": [
+       {
+        "xy_mm": [
+         149.1894,
+         110.6859
+        ],
+        "start": "F.Cu",
+        "end": "In2.Cu"
+       },
+       {
+        "xy_mm": [
+         155.679429,
+         105.98591
+        ],
+        "start": "In2.Cu",
+        "end": "F.Cu"
+       }
+      ]
+     }
+    ],
+    "complete": true,
+    "board_mm": 13.675332215571915,
+    "board_ps": 94.6303446718055,
+    "transitions": 2
+   },
+   {
+    "pads": [
+     "U1.R3",
+     "UD1.E7"
+    ],
+    "legs": [
+     {
+      "pads": [
+       "U1.R3",
+       "UD1.E7"
+      ],
+      "net": "DDR_DM0",
+      "saved": true,
+      "refilled": true,
+      "measured": true,
+      "mm": 12.291525375300498,
+      "ps": 74.71081268747272,
+      "transitions": [
+       {
+        "xy_mm": [
+         146.329429,
+         109.22091
+        ],
+        "start": "F.Cu",
+        "end": "B.Cu"
+       },
+       {
+        "xy_mm": [
+         153.609429,
+         107.85091
+        ],
+        "start": "B.Cu",
+        "end": "F.Cu"
+       }
+      ]
+     }
+    ],
+    "complete": true,
+    "board_mm": 12.291525375300498,
+    "board_ps": 74.71081268747272,
+    "transitions": 2
+   },
+   {
+    "pads": [
+     "U1.V3",
+     "UD1.E3"
+    ],
+    "legs": [
+     {
+      "pads": [
+       "U1.V3",
+       "UD1.E3"
+      ],
+      "net": "DDR_DQ0",
+      "saved": true,
+      "refilled": true,
+      "measured": true,
+      "mm": 14.706260594828395,
+      "ps": 88.6453042020102,
+      "transitions": [
+       {
+        "xy_mm": [
+         149.759429,
+         109.56091
+        ],
+        "start": "F.Cu",
+        "end": "B.Cu"
+       },
+       {
+        "xy_mm": [
+         155.859429,
+         107.88091
+        ],
+        "start": "B.Cu",
+        "end": "F.Cu"
+       }
+      ]
+     }
+    ],
+    "complete": true,
+    "board_mm": 14.706260594828395,
+    "board_ps": 88.6453042020102,
+    "transitions": 2
+   },
+   {
+    "pads": [
+     "U1.P6",
+     "UD1.F7"
+    ],
+    "legs": [
+     {
+      "pads": [
+       "U1.P6",
+       "UD1.F7"
+      ],
+      "net": "DDR_DQ1",
+      "saved": true,
+      "refilled": true,
+      "measured": true,
+      "mm": 15.769419025453477,
+      "ps": 94.75767660903321,
+      "transitions": [
+       {
+        "xy_mm": [
+         145.654428,
+         107.240455
+        ],
+        "start": "F.Cu",
+        "end": "B.Cu"
+       },
+       {
+        "xy_mm": [
+         152.789429,
+         106.26091
+        ],
+        "start": "B.Cu",
+        "end": "F.Cu"
+       }
+      ]
+     }
+    ],
+    "complete": true,
+    "board_mm": 15.769419025453477,
+    "board_ps": 94.75767660903321,
+    "transitions": 2
+   },
+   {
+    "pads": [
+     "U1.R4",
+     "UD1.F2"
+    ],
+    "legs": [
+     {
+      "pads": [
+       "U1.R4",
+       "UD1.F2"
+      ],
+      "net": "DDR_DQ2",
+      "saved": true,
+      "refilled": true,
+      "measured": true,
+      "mm": 15.704805531841416,
+      "ps": 94.36095713330403,
+      "transitions": [
+       {
+        "xy_mm": [
+         146.954563,
+         109.210523
+        ],
+        "start": "F.Cu",
+        "end": "B.Cu"
+       },
+       {
+        "xy_mm": [
+         156.839429,
+         107.04091
+        ],
+        "start": "B.Cu",
+        "end": "F.Cu"
+       }
+      ]
+     }
+    ],
+    "complete": true,
+    "board_mm": 15.704805531841416,
+    "board_ps": 94.36095713330403,
+    "transitions": 2
+   },
+   {
+    "pads": [
+     "U1.R6",
+     "UD1.F8"
+    ],
+    "legs": [
+     {
+      "pads": [
+       "U1.R6",
+       "UD1.F8"
+      ],
+      "net": "DDR_DQ3",
+      "saved": true,
+      "refilled": true,
+      "measured": true,
+      "mm": 13.904310039544024,
+      "ps": 84.01376836505729,
+      "transitions": [
+       {
+        "xy_mm": [
+         146.339429,
+         107.24091
+        ],
+        "start": "F.Cu",
+        "end": "B.Cu"
+       },
+       {
+        "xy_mm": [
+         151.969429,
+         106.29091
+        ],
+        "start": "B.Cu",
+        "end": "F.Cu"
+       }
+      ]
+     }
+    ],
+    "complete": true,
+    "board_mm": 13.904310039544024,
+    "board_ps": 84.01376836505729,
+    "transitions": 2
+   },
+   {
+    "pads": [
+     "U1.N4",
+     "UD1.H3"
+    ],
+    "legs": [
+     {
+      "pads": [
+       "U1.N4",
+       "UD1.H3"
+      ],
+      "net": "DDR_DQ4",
+      "saved": true,
+      "refilled": true,
+      "measured": true,
+      "mm": 18.789653260971384,
+      "ps": 112.15993743524479,
+      "transitions": [
+       {
+        "xy_mm": [
+         145.647275,
+         108.538756
+        ],
+        "start": "F.Cu",
+        "end": "B.Cu"
+       },
+       {
+        "xy_mm": [
+         155.819429,
+         105.45091
+        ],
+        "start": "B.Cu",
+        "end": "F.Cu"
+       }
+      ]
+     }
+    ],
+    "complete": true,
+    "board_mm": 18.789653260971384,
+    "board_ps": 112.15993743524479,
+    "transitions": 2
+   },
+   {
+    "pads": [
+     "U1.P5",
+     "UD1.H8"
+    ],
+    "legs": [
+     {
+      "pads": [
+       "U1.P5",
+       "UD1.H8"
+      ],
+      "net": "DDR_DQ5",
+      "saved": true,
+      "refilled": true,
+      "measured": true,
+      "mm": 14.806462799123937,
+      "ps": 89.2000927347436,
+      "transitions": [
+       {
+        "xy_mm": [
+         145.662034,
+         107.918542
+        ],
+        "start": "F.Cu",
+        "end": "B.Cu"
+       },
+       {
+        "xy_mm": [
+         152.019429,
+         105.44091
+        ],
+        "start": "B.Cu",
+        "end": "F.Cu"
+       }
+      ]
+     }
+    ],
+    "complete": true,
+    "board_mm": 14.806462799123937,
+    "board_ps": 89.2000927347436,
+    "transitions": 2
+   },
+   {
+    "pads": [
+     "U1.P4",
+     "UD1.G2"
+    ],
+    "legs": [
+     {
+      "pads": [
+       "U1.P4",
+       "UD1.G2"
+      ],
+      "net": "DDR_DQ6",
+      "saved": true,
+      "refilled": true,
+      "measured": true,
+      "mm": 17.289095504037906,
+      "ps": 103.48051503579993,
+      "transitions": [
+       {
+        "xy_mm": [
+         145.654428,
+         109.210383
+        ],
+        "start": "F.Cu",
+        "end": "B.Cu"
+       },
+       {
+        "xy_mm": [
+         156.81042,
+         106.269989
+        ],
+        "start": "B.Cu",
+        "end": "F.Cu"
+       }
+      ]
+     }
+    ],
+    "complete": true,
+    "board_mm": 17.289095504037906,
+    "board_ps": 103.48051503579993,
+    "transitions": 2
+   },
+   {
+    "pads": [
+     "U1.N5",
+     "UD1.H7"
+    ],
+    "legs": [
+     {
+      "pads": [
+       "U1.N5",
+       "UD1.H7"
+      ],
+      "net": "DDR_DQ7",
+      "saved": true,
+      "refilled": true,
+      "measured": true,
+      "mm": 16.753456202853446,
+      "ps": 100.42260633032156,
+      "transitions": [
+       {
+        "xy_mm": [
+         144.959429,
+         108.56091
+        ],
+        "start": "F.Cu",
+        "end": "B.Cu"
+       },
+       {
+        "xy_mm": [
+         152.789429,
+         105.47091
+        ],
+        "start": "B.Cu",
+        "end": "F.Cu"
+       }
+      ]
+     }
+    ],
+    "complete": true,
+    "board_mm": 16.753456202853446,
+    "board_ps": 100.42260633032156,
+    "transitions": 2
+   }
+  ],
+  "scope": "board copper only",
+  "passed": true,
+  "relative_flight": {
+   "reference": [
+    "U1.U2",
+    "UD1.F3"
+   ],
+   "offsets": [
+    {
+     "pads": [
+      "U1.R3",
+      "UD1.E7"
+     ],
+     "delta_ps": -19.924465743769446
+    },
+    {
+     "pads": [
+      "U1.V3",
+      "UD1.E3"
+     ],
+     "delta_ps": -5.989974229231976
+    },
+    {
+     "pads": [
+      "U1.P6",
+      "UD1.F7"
+     ],
+     "delta_ps": 0.12239817779104101
+    },
+    {
+     "pads": [
+      "U1.R4",
+      "UD1.F2"
+     ],
+     "delta_ps": -0.27432129793814397
+    },
+    {
+     "pads": [
+      "U1.R6",
+      "UD1.F8"
+     ],
+     "delta_ps": -10.621510066184882
+    },
+    {
+     "pads": [
+      "U1.N4",
+      "UD1.H3"
+     ],
+     "delta_ps": 17.524659004002615
+    },
+    {
+     "pads": [
+      "U1.P5",
+      "UD1.H8"
+     ],
+     "delta_ps": -5.435185696498564
+    },
+    {
+     "pads": [
+      "U1.P4",
+      "UD1.G2"
+     ],
+     "delta_ps": 8.845236604557755
+    },
+    {
+     "pads": [
+      "U1.N5",
+      "UD1.H7"
+     ],
+     "delta_ps": 5.787327899079386
+    }
+   ],
+   "complete": true,
+   "max_abs_delta_ps": 19.924465743769446,
+   "span_ps": 37.44912474777206,
+   "pair": {
+    "mate": [
+     "U1.V2",
+     "UD1.G3"
+    ],
+    "mean_ps": 94.63527843124217,
+    "skew_ps": 0.009867518873321046,
+    "complete": true,
+    "max_skew_ps": 1,
+    "margin_ps": 0.990132481126679,
+    "within_limit": true
+   },
+   "max_skew_ps": 22,
+   "margin_ps": 2.0755342562305543,
+   "within_limit": true
+  }
+ },
+ {
+  "board_sha256": "8ca57e65bf72861b2e4b7a2e2546d0abe7f174f023879c024f02a0c048158f12",
+  "refill_stable": true,
+  "paths": [
+   {
+    "pads": [
+     "U1.R2",
+     "UD1.C7"
+    ],
+    "legs": [
+     {
+      "pads": [
+       "U1.R2",
+       "UD1.C7"
+      ],
+      "net": "DDR_DQS1_P",
+      "saved": true,
+      "refilled": true,
+      "measured": true,
+      "mm": 17.03763981981877,
+      "ps": 102.07232383934735,
+      "transitions": [
+       {
+        "xy_mm": [
+         146.185165,
+         112.236232
+        ],
+        "start": "F.Cu",
+        "end": "B.Cu"
+       },
+       {
+        "xy_mm": [
+         153.919429,
+         109.18591
+        ],
+        "start": "B.Cu",
+        "end": "F.Cu"
+       }
+      ]
+     }
+    ],
+    "complete": true,
+    "board_mm": 17.03763981981877,
+    "board_ps": 102.07232383934735,
+    "transitions": 2
+   },
+   {
+    "pads": [
+     "U1.R1",
+     "UD1.B7"
+    ],
+    "legs": [
+     {
+      "pads": [
+       "U1.R1",
+       "UD1.B7"
+      ],
+      "net": "DDR_DQS1_N",
+      "saved": true,
+      "refilled": true,
+      "measured": true,
+      "mm": 17.00628640004639,
+      "ps": 101.89175133596869,
+      "transitions": [
+       {
+        "xy_mm": [
+         146.185165,
+         111.686232
+        ],
+        "start": "F.Cu",
+        "end": "B.Cu"
+       },
+       {
+        "xy_mm": [
+         153.919429,
+         109.73591
+        ],
+        "start": "B.Cu",
+        "end": "F.Cu"
+       }
+      ]
+     }
+    ],
+    "complete": true,
+    "board_mm": 17.00628640004639,
+    "board_ps": 101.89175133596869,
+    "transitions": 2
+   },
+   {
+    "pads": [
+     "U1.U1",
+     "UD1.D3"
+    ],
+    "legs": [
+     {
+      "pads": [
+       "U1.U1",
+       "UD1.D3"
+      ],
+      "net": "DDR_DM1",
+      "saved": true,
+      "refilled": true,
+      "measured": true,
+      "mm": 13.373808124557694,
+      "ps": 80.96254952736558,
+      "transitions": [
+       {
+        "xy_mm": [
+         148.266836,
+         110.493923
+        ],
+        "start": "F.Cu",
+        "end": "B.Cu"
+       },
+       {
+        "xy_mm": [
+         155.849429,
+         108.60091
+        ],
+        "start": "B.Cu",
+        "end": "F.Cu"
+       }
+      ]
+     }
+    ],
+    "complete": true,
+    "board_mm": 13.373808124557694,
+    "board_ps": 80.96254952736558,
+    "transitions": 2
+   },
+   {
+    "pads": [
+     "U1.T4",
+     "UD1.D7"
+    ],
+    "legs": [
+     {
+      "pads": [
+       "U1.T4",
+       "UD1.D7"
+      ],
+      "net": "DDR_DQ8",
+      "saved": true,
+      "refilled": true,
+      "measured": true,
+      "mm": 15.804042059512607,
+      "ps": 91.01534335799045,
+      "transitions": []
+     }
+    ],
+    "complete": true,
+    "board_mm": 15.804042059512607,
+    "board_ps": 91.01534335799045,
+    "transitions": 0
+   },
+   {
+    "pads": [
+     "U1.P1",
+     "UD1.C3"
+    ],
+    "legs": [
+     {
+      "pads": [
+       "U1.P1",
+       "UD1.C3"
+      ],
+      "net": "DDR_DQ9",
+      "saved": true,
+      "refilled": true,
+      "measured": true,
+      "mm": 15.199823787491656,
+      "ps": 87.52327702731141,
+      "transitions": []
+     }
+    ],
+    "complete": true,
+    "board_mm": 15.199823787491656,
+    "board_ps": 87.52327702731141,
+    "transitions": 0
+   },
+   {
+    "pads": [
+     "U1.U4",
+     "UD1.C8"
+    ],
+    "legs": [
+     {
+      "pads": [
+       "U1.U4",
+       "UD1.C8"
+      ],
+      "net": "DDR_DQ10",
+      "saved": true,
+      "refilled": true,
+      "measured": true,
+      "mm": 15.573384017420418,
+      "ps": 89.669346207836,
+      "transitions": []
+     }
+    ],
+    "complete": true,
+    "board_mm": 15.573384017420418,
+    "board_ps": 89.669346207836,
+    "transitions": 0
+   },
+   {
+    "pads": [
+     "U1.P2",
+     "UD1.C2"
+    ],
+    "legs": [
+     {
+      "pads": [
+       "U1.P2",
+       "UD1.C2"
+      ],
+      "net": "DDR_DQ11",
+      "saved": true,
+      "refilled": true,
+      "measured": true,
+      "mm": 15.916197180226442,
+      "ps": 91.61035152362366,
+      "transitions": []
+     }
+    ],
+    "complete": true,
+    "board_mm": 15.916197180226442,
+    "board_ps": 91.61035152362366,
+    "transitions": 0
+   },
+   {
+    "pads": [
+     "U1.T2",
+     "UD1.A7"
+    ],
+    "legs": [
+     {
+      "pads": [
+       "U1.T2",
+       "UD1.A7"
+      ],
+      "net": "DDR_DQ12",
+      "saved": true,
+      "refilled": true,
+      "measured": true,
+      "mm": 15.188457574248643,
+      "ps": 87.47427956991447,
+      "transitions": []
+     }
+    ],
+    "complete": true,
+    "board_mm": 15.188457574248643,
+    "board_ps": 87.47427956991447,
+    "transitions": 0
+   },
+   {
+    "pads": [
+     "U1.N3",
+     "UD1.A2"
+    ],
+    "legs": [
+     {
+      "pads": [
+       "U1.N3",
+       "UD1.A2"
+      ],
+      "net": "DDR_DQ13",
+      "saved": true,
+      "refilled": true,
+      "measured": true,
+      "mm": 16.785872086216283,
+      "ps": 96.62893406922508,
+      "transitions": []
+     }
+    ],
+    "complete": true,
+    "board_mm": 16.785872086216283,
+    "board_ps": 96.62893406922508,
+    "transitions": 0
+   },
+   {
+    "pads": [
+     "U1.U3",
+     "UD1.B8"
+    ],
+    "legs": [
+     {
+      "pads": [
+       "U1.U3",
+       "UD1.B8"
+      ],
+      "net": "DDR_DQ14",
+      "saved": true,
+      "refilled": true,
+      "measured": true,
+      "mm": 15.332954410814516,
+      "ps": 88.27726588826197,
+      "transitions": []
+     }
+    ],
+    "complete": true,
+    "board_mm": 15.332954410814516,
+    "board_ps": 88.27726588826197,
+    "transitions": 0
+   },
+   {
+    "pads": [
+     "U1.N2",
+     "UD1.A3"
+    ],
+    "legs": [
+     {
+      "pads": [
+       "U1.N2",
+       "UD1.A3"
+      ],
+      "net": "DDR_DQ15",
+      "saved": true,
+      "refilled": true,
+      "measured": true,
+      "mm": 15.068550622970262,
+      "ps": 86.72911735561044,
+      "transitions": []
+     }
+    ],
+    "complete": true,
+    "board_mm": 15.068550622970262,
+    "board_ps": 86.72911735561044,
+    "transitions": 0
+   }
+  ],
+  "scope": "board copper only",
+  "passed": true,
+  "relative_flight": {
+   "reference": [
+    "U1.R2",
+    "UD1.C7"
+   ],
+   "offsets": [
+    {
+     "pads": [
+      "U1.U1",
+      "UD1.D3"
+     ],
+     "delta_ps": -21.019488060292446
+    },
+    {
+     "pads": [
+      "U1.T4",
+      "UD1.D7"
+     ],
+     "delta_ps": -10.966694229667581
+    },
+    {
+     "pads": [
+      "U1.P1",
+      "UD1.C3"
+     ],
+     "delta_ps": -14.458760560346619
+    },
+    {
+     "pads": [
+      "U1.U4",
+      "UD1.C8"
+     ],
+     "delta_ps": -12.312691379822027
+    },
+    {
+     "pads": [
+      "U1.P2",
+      "UD1.C2"
+     ],
+     "delta_ps": -10.371686064034364
+    },
+    {
+     "pads": [
+      "U1.T2",
+      "UD1.A7"
+     ],
+     "delta_ps": -14.507758017743555
+    },
+    {
+     "pads": [
+      "U1.N3",
+      "UD1.A2"
+     ],
+     "delta_ps": -5.353103518432945
+    },
+    {
+     "pads": [
+      "U1.U3",
+      "UD1.B8"
+     ],
+     "delta_ps": -13.704771699396062
+    },
+    {
+     "pads": [
+      "U1.N2",
+      "UD1.A3"
+     ],
+     "delta_ps": -15.252920232047586
+    }
+   ],
+   "complete": true,
+   "max_abs_delta_ps": 21.019488060292446,
+   "span_ps": 21.109774311981766,
+   "pair": {
+    "mate": [
+     "U1.R1",
+     "UD1.B7"
+    ],
+    "mean_ps": 101.98203758765803,
+    "skew_ps": 0.18057250337865582,
+    "complete": true,
+    "max_skew_ps": 1,
+    "margin_ps": 0.8194274966213442,
+    "within_limit": true
+   },
+   "max_skew_ps": 22,
+   "margin_ps": 0.9805119397075543,
+   "within_limit": true
+  }
+ }
+]

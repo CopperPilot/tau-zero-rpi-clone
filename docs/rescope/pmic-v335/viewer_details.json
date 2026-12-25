@@ -1,0 +1,235 @@
+{
+  "e546df35": [
+    {
+      "check": "Routing layer analysis > Plated through-hole to trace clearance",
+      "thresholds": "0.18mm 0.23mm",
+      "layers": [
+        {
+          "file": "tau-zero-rpi-clone-In2_Cu.g2",
+          "layer": "Inner layers",
+          "danger": 0,
+          "warning": 50,
+          "good": 0,
+          "visible_values": {},
+          "viewer_points": []
+        },
+        {
+          "file": "tau-zero-rpi-clone-F_Cu.gtl",
+          "layer": "Top copper",
+          "danger": 0,
+          "warning": 50,
+          "good": 0,
+          "visible_values": {},
+          "viewer_points": []
+        },
+        {
+          "file": "tau-zero-rpi-clone-B_Cu.gbl",
+          "layer": "Bottom copper",
+          "danger": 1,
+          "warning": 49,
+          "good": 0,
+          "visible_values": {
+            "0.16mm": 1
+          },
+          "viewer_points": [
+            {
+              "x_mm": 134.41,
+              "y_mm": -100.53
+            }
+          ]
+        },
+        {
+          "file": "tau-zero-rpi-clone-In4_Cu.g4",
+          "layer": "Inner layers",
+          "danger": 0,
+          "warning": 19,
+          "good": 31,
+          "visible_values": {},
+          "viewer_points": []
+        }
+      ]
+    }
+  ],
+  "2e0a5a35": [
+    {
+      "check": "Silkscreen layer analysis > Silkscreen line width",
+      "thresholds": "0.1mm 0.15mm",
+      "layers": [
+        {
+          "file": "tau-zero-rpi-clone-F_Silkscreen.gto",
+          "layer": "Top silkscreen",
+          "danger": 0,
+          "warning": 0,
+          "good": 1,
+          "visible_values": {},
+          "viewer_points": []
+        },
+        {
+          "file": "tau-zero-rpi-clone-B_Silkscreen.gbo",
+          "layer": "Bottom silkscreen",
+          "danger": 0,
+          "warning": 1,
+          "good": 3,
+          "visible_values": {
+            "0.12mm": 1
+          },
+          "viewer_points": [
+            {
+              "x_mm": 134.24,
+              "y_mm": -99.85
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "check": "Routing layer analysis > Trace width",
+      "thresholds": "0.1mm 0.13mm",
+      "layers": [
+        {
+          "file": "tau-zero-rpi-clone-In2_Cu.g2",
+          "layer": "Inner layers",
+          "danger": 50,
+          "warning": 0,
+          "good": 0,
+          "visible_values": {
+            "0.09mm": 44,
+            "0.1mm": 6
+          },
+          "viewer_points": []
+        },
+        {
+          "file": "tau-zero-rpi-clone-In4_Cu.g4",
+          "layer": "Inner layers",
+          "danger": 4,
+          "warning": 0,
+          "good": 16,
+          "visible_values": {
+            "0.09mm": 44,
+            "0.1mm": 6
+          },
+          "viewer_points": []
+        },
+        {
+          "file": "tau-zero-rpi-clone-F_Cu.gtl",
+          "layer": "Top copper",
+          "danger": 50,
+          "warning": 0,
+          "good": 0,
+          "visible_values": {
+            "0.09mm": 15,
+            "0.1mm": 35
+          },
+          "viewer_points": []
+        },
+        {
+          "file": "tau-zero-rpi-clone-B_Cu.gbl",
+          "layer": "Bottom copper",
+          "danger": 50,
+          "warning": 0,
+          "good": 0,
+          "visible_values": {
+            "0.09mm": 29,
+            "0.1mm": 21
+          },
+          "viewer_points": []
+        }
+      ]
+    },
+    {
+      "check": "Routing layer analysis > Pad spacing",
+      "thresholds": "0.1mm 0.15mm",
+      "layers": [
+        {
+          "file": "tau-zero-rpi-clone-In1_Cu.g1",
+          "layer": "Inner layers",
+          "danger": 6,
+          "warning": 24,
+          "good": 20,
+          "visible_values": {
+            "0mm": 3,
+            "0.03mm": 1,
+            "0.04mm": 1,
+            "0.06mm": 1
+          },
+          "viewer_points": []
+        },
+        {
+          "file": "tau-zero-rpi-clone-In2_Cu.g2",
+          "layer": "Inner layers",
+          "danger": 10,
+          "warning": 32,
+          "good": 8,
+          "visible_values": {
+            "0mm": 3,
+            "0.03mm": 1,
+            "0.04mm": 1,
+            "0.06mm": 1
+          },
+          "viewer_points": []
+        },
+        {
+          "file": "tau-zero-rpi-clone-In3_Cu.g3",
+          "layer": "Inner layers",
+          "danger": 6,
+          "warning": 24,
+          "good": 20,
+          "visible_values": {
+            "0mm": 3,
+            "0.03mm": 1,
+            "0.04mm": 1,
+            "0.06mm": 1
+          },
+          "viewer_points": []
+        },
+        {
+          "file": "tau-zero-rpi-clone-In4_Cu.g4",
+          "layer": "Inner layers",
+          "danger": 4,
+          "warning": 29,
+          "good": 17,
+          "visible_values": {
+            "0mm": 3,
+            "0.03mm": 1,
+            "0.04mm": 1,
+            "0.06mm": 1
+          },
+          "viewer_points": []
+        },
+        {
+          "file": "tau-zero-rpi-clone-F_Cu.gtl",
+          "layer": "Top copper",
+          "danger": 12,
+          "warning": 38,
+          "good": 0,
+          "visible_values": {
+            "0mm": 1,
+            "0.02mm": 1,
+            "0.04mm": 1,
+            "0.06mm": 3,
+            "0.07mm": 1,
+            "0.09mm": 2,
+            "0.1mm": 3
+          },
+          "viewer_points": []
+        },
+        {
+          "file": "tau-zero-rpi-clone-B_Cu.gbl",
+          "layer": "Bottom copper",
+          "danger": 8,
+          "warning": 42,
+          "good": 0,
+          "visible_values": {
+            "0mm": 3,
+            "0.02mm": 1,
+            "0.04mm": 1,
+            "0.07mm": 1,
+            "0.09mm": 1,
+            "0.1mm": 1
+          },
+          "viewer_points": []
+        }
+      ]
+    }
+  ]
+}

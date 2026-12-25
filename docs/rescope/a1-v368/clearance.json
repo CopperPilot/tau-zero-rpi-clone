@@ -1,0 +1,15 @@
+{
+ "board_sha256": "738b4db5d6a4a456285c05f6e1c1a312f744168b57b738d731e5b5d0186d6cbd",
+ "width_mm": 0.1,
+ "gap_mm": 0.1,
+ "fill_gap_mm": 0.12,
+ "counts": {
+  "pad": 22,
+  "segment": 46,
+  "via": 11,
+  "width": 782,
+  "pad_fill": 17,
+  "via_fill": 471,
+  "segment_fill": 60
+ }
+}

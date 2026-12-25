@@ -1,0 +1,123 @@
+{
+  "added": {
+    "+3V3_VCC_IO": {
+      "mm": 2.06652,
+      "tracks": 3,
+      "vias": 0,
+      "widths": [
+        0.17
+      ],
+      "layers": [
+        "B.Cu"
+      ]
+    },
+    "EF_OVLO": {
+      "mm": 5.463228,
+      "tracks": 4,
+      "vias": 1,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "F.Cu",
+        "In2.Cu"
+      ]
+    },
+    "HSCL": {
+      "mm": 2.594296,
+      "tracks": 4,
+      "vias": 1,
+      "widths": [
+        0.102
+      ],
+      "layers": [
+        "B.Cu",
+        "F.Cu"
+      ]
+    },
+    "LINEOUTL": {
+      "mm": 26.371126,
+      "tracks": 17,
+      "vias": 1,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "F.Cu",
+        "In2.Cu"
+      ]
+    },
+    "TV_OUT": {
+      "mm": 39.03507,
+      "tracks": 11,
+      "vias": 0,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "In2.Cu"
+      ]
+    }
+  },
+  "removed": {
+    "+3V3_VCC_IO": {
+      "mm": 2.06652,
+      "tracks": 2,
+      "vias": 0,
+      "widths": [
+        0.17
+      ],
+      "layers": [
+        "B.Cu"
+      ]
+    },
+    "EF_OVLO": {
+      "mm": 5.33084,
+      "tracks": 3,
+      "vias": 1,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "F.Cu",
+        "In2.Cu"
+      ]
+    },
+    "HSCL": {
+      "mm": 2.3234,
+      "tracks": 3,
+      "vias": 1,
+      "widths": [
+        0.102
+      ],
+      "layers": [
+        "B.Cu",
+        "F.Cu"
+      ]
+    },
+    "TV_OUT": {
+      "mm": 38.809425,
+      "tracks": 14,
+      "vias": 0,
+      "widths": [
+        0.1
+      ],
+      "layers": [
+        "In2.Cu"
+      ]
+    }
+  },
+  "placements": {},
+  "hashes": {
+    "before": {
+      "tau-zero-rpi-clone-bom.csv": "9be8d3077b3f9c1fc502f6f9a51e40a0e37a9cc051a1c614b9021e392fc196ec",
+      "tau-zero-rpi-clone-cpl.csv": "8b6f9132c66548f7da1a5ce6f0ea187e954d667367052589fd799cb897ec19c3",
+      "tau-zero-rpi-clone-gerbers.zip": "bd588024615102c0c49baff46e3360108573f8cf0be84973173fbfb997a61a77"
+    },
+    "after": {
+      "tau-zero-rpi-clone-bom.csv": "9be8d3077b3f9c1fc502f6f9a51e40a0e37a9cc051a1c614b9021e392fc196ec",
+      "tau-zero-rpi-clone-cpl.csv": "8b6f9132c66548f7da1a5ce6f0ea187e954d667367052589fd799cb897ec19c3",
+      "tau-zero-rpi-clone-gerbers.zip": "f57a96d3d6634752ecb94c5a1f5d6fb3a78c0189a5f4de533e9e91ef70bfb376"
+    }
+  }
+}
