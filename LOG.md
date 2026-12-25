@@ -22,3 +22,6 @@ REA v304-v306 (#169-#171): spacing gate orients two-pad bodies (36 -> 31 pairs; 
 
 ## 2026-12-26 (4) — LPO tap spacing (84fc3205, REA v400)
 [Evidence](docs/rescope/lpo-tcxo/README.md#follow-up-tap-spacing-board-84fc3205-rea-v400). JLCDFM on c16de468 found 17 new Pad spacing dangers: +3V3 taps 0.05 mm apart. REA v400 (#265) keeps same-net via lands 0.15 mm apart and saves fills after plane-taps. Re-tapped: JLCDFM dangers 918 → 902 (Pad spacing 19 → 3), DRC 0/0 saved and refilled, 22 opens, ERC 0, gates identical. Hold.
+
+## 2026-12-26 (5) — JLC 0.15 mm via option confirmed on the quote page (84fc3205)
+[Evidence](docs/rescope/jlc-drill/README.md). JLC's quote page offers 0.15mm/(0.25/0.3mm) vias for this board: +$33.57, with the Kelvin test and TG155 forced. 5 bare PCBs come to $85.70 (7–8 days) with the 3313 stack and epoxy filled and capped vias. Quote only, nothing saved. R1.05 closed. The 0.07 mm inner rings in JLCDFM are that via class. Open: 90 vias within 0.10 mm of an SMD pad edge. Hold.

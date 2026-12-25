@@ -20,7 +20,7 @@ Legend: [x] done · [~] partial or carried evidence · [ ] open · (H) needs a h
 - [x] R1.02 [REA jlc-6l-std](https://github.com/CopperPilot/rea-hardware/pull/195) active, POFV through-only, no array bores on lands.
 - [~] R1.03 [Minimum track, drill and annular ring checked](process-v332/process_after.json). [Zero nominal drill-to-track gaps below 0.200 mm](pwm1-v384/drill-gap.json). [159 gaps below 0.201 mm](pwm1-v384/sensitivity-drill.json). Reconcile registration, spacing and mask rules with live findings.
 - [ ] R1.04 Net classes: DDR 50 Ω SE / 100 Ω diff (or the stack's achievable values), USB 90 Ω, HDMI 100 Ω
-- [~] R1.05 (H) Confirm JLC accepts 0.15 mm drill in BGA fields, or design to 0.20 mm — published 6L minimum is 0.15/0.25 (surcharge tier); 0.20 does not fit the 0.65 mm fields; aspect ratio 10.7:1 and 0.075 mm ring to confirm on the quote/JLCDFM run. See `jlc-drill/`
+- [x] R1.05 (H) 0.15 mm drill / 0.30 mm via (0.075 mm ring): JLC's quote page on board 84fc3205 offers "Min via hole size/diameter 0.15mm/(0.25/0.3mm)" for this 6L 1.6 mm board (+$33.57, forced Kelvin test $16.67 and TG155; 5 bare PCBs $85.70, 7–8 days). [Evidence](jlc-drill/README.md#26-dec-jlcs-quote-page-on-board-84fc3205-quote-only-nothing-saved-or-ordered). Outer-layer via-in-pad edge margins still open (172 vias, 90 under 0.10 mm).
 - [x] R1.06 [Process profile](https://github.com/CopperPilot/rea-hardware/pull/195), [bore reserve](https://github.com/CopperPilot/rea-hardware/pull/196), [saved DDR fill](https://github.com/CopperPilot/rea-hardware/pull/197). Each has version, experiment and regression tests.
 
 ## R2 Feasibility spike (A and B)
