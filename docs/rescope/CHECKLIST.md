@@ -48,7 +48,7 @@ Legend: [x] done · [~] partial or carried evidence · [ ] open · (H) needs a h
 ## R5 Boot and sequencing (carry 04.x)
 - [~] R5.01 [152 contacts including PWM1, audio, video, the status LED, PI0, PI16, PI1, HSCL, PI3, PWM4, Bluetooth RX, CTS and all six SDIO lines](pwm1-v384/controls_after.json) pass. [SD clock at 34.772 mm](pwm1-v384/group_after.json), worst clock offset 113.103 ps. Reset timing, oscillator and startup verification open.
 - [~] R5.02 [Mainline `SUNXI_DRAM_H616_DDR3_1333`, Chameleon (H618 + AXP313A + DDR3) reference, draft defconfig](boot-v385/README.md). Device tree and DRAM tuning at bring-up.
-- [ ] R5.03 Wi-Fi LPO before enable, FEL and recovery. [Fitted Y3 totals ±43 ppm against AP6212 ±30 ppm; Epson TG-3541CE (C1987384) ≈ ±10.4 ppm chosen, WL_REG_ON/BT_REG_ON held low ≥ 1 s (3 s worst case) for its start-up](boot-v385/README.md). Part swap goes in with the placement work. [23 control connections including WL_REG_ON pass](enable-v312/cap2-radio.json).
+- [ ] R5.03 Wi-Fi LPO before enable, FEL and recovery. [Fitted Y3 totals ±43 ppm against AP6212 ±30 ppm; Epson TG-3541CE (C1987384) ≈ ±10.4 ppm chosen, WL_REG_ON/BT_REG_ON held low ≥ 1 s (3 s worst case) for its start-up](boot-v385/README.md). [Fitted on board c16de468 with CW27 100 nF; pin audit, DRC/ERC/parity 0](lpo-tcxo/README.md). [23 control connections including WL_REG_ON pass](enable-v312/cap2-radio.json).
 
 ## R6 Layout and signal integrity
 - [ ] R6.01 Placement matches the Pi Zero / Orange Pi Zero connector positions. [I²C2 reaches DP40.27/28](gpio-v322/header.json).

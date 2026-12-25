@@ -16,3 +16,6 @@ REA v304-v306 (#169-#171): spacing gate orients two-pad bodies (36 -> 31 pairs; 
 
 ## 2026-12-26 (2) — DDR/DFM widening (4e700e7f)
 [Evidence](docs/rescope/widen-v399/README.md). 22 opens, DRC 0/0 saved and refilled, ERC 0, parity 0. board.ddr 74 → 73, DDR length in band 23.5 → 111.7 mm, high_speed 12 → 11, ≤ 0.10 mm track length 2492 → 1096 mm. JLCDFM same-day 893/930 → 908/1068 (capped samples; annular ring 300 is a new JLC check, cbfc9b15 too). REA v399 #264. Hold.
+
+## 2026-12-26 (3) — Wi-Fi LPO TCXO fitted (c16de468)
+[Evidence](docs/rescope/lpo-tcxo/README.md). Y3 is now the Epson TG-3541CE (C1987384, ≈ ±10.4 ppm, was ±43 ppm against the AP6212's ±30 ppm), plus CW27 100 nF. 22 opens, DRC 0/0 saved and refilled, ERC 0, parity 0. Gates identical (ddr 76, high_speed 11), no rail splits or joins, RF untouched. Firmware holds WL_REG_ON low ≥ 1 s for the TCXO's start-up. Hold.
