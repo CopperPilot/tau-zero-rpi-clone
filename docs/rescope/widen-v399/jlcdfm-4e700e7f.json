@@ -1,0 +1,145 @@
+{
+  "ok": true,
+  "status": "ok",
+  "command": "dfm-summary",
+  "site": "jlcpcb",
+  "url": "https://jlcdfm.com/viewer?pcbUploadFileId=659282031550201858",
+  "title": "JLCDFM Viewer - Free Online PCB DFM Tool",
+  "data": {
+    "totals": {
+      "danger": 908,
+      "warning": 1068,
+      "checks": 33,
+      "unanalyzed": 0
+    },
+    "problems": [
+      {
+        "section": "Routing layer analysis",
+        "check": "Annular ring",
+        "danger": 300,
+        "warning": 0,
+        "good": 0
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "Trace width",
+        "danger": 179,
+        "warning": 13,
+        "good": 58
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "",
+        "danger": 150,
+        "warning": 0,
+        "good": 0
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "",
+        "danger": 94,
+        "warning": 156,
+        "good": 0
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "tht to smd",
+        "danger": 78,
+        "warning": 22,
+        "good": 0
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "Trace spacing",
+        "danger": 62,
+        "warning": 72,
+        "good": 22
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "Trace spacing",
+        "danger": 41,
+        "warning": 2,
+        "good": 4
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "Pad spacing",
+        "danger": 2,
+        "warning": 245,
+        "good": 53
+      },
+      {
+        "section": "Soldermask layer analysis",
+        "check": "Soldermask bridge",
+        "danger": 2,
+        "warning": 13,
+        "good": 74
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "Plated through-hole to trace clearance",
+        "danger": 0,
+        "warning": 242,
+        "good": 8
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "",
+        "danger": 0,
+        "warning": 100,
+        "good": 0
+      },
+      {
+        "section": "Soldermask layer analysis",
+        "check": "Solder mask opening exposing trace",
+        "danger": 0,
+        "warning": 70,
+        "good": 13
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "Via placed within a pad",
+        "danger": 0,
+        "warning": 56,
+        "good": 0
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "BGA pad",
+        "danger": 0,
+        "warning": 50,
+        "good": 0
+      },
+      {
+        "section": "Drill layer analysis",
+        "check": "Slot width check",
+        "danger": 0,
+        "warning": 12,
+        "good": 0
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "Via to pad",
+        "danger": 0,
+        "warning": 10,
+        "good": 20
+      },
+      {
+        "section": "Routing layer analysis",
+        "check": "Sharp trace corner",
+        "danger": 0,
+        "warning": 3,
+        "good": 0
+      },
+      {
+        "section": "Silkscreen layer analysis",
+        "check": "Silkscreen line width",
+        "danger": 0,
+        "warning": 2,
+        "good": 5
+      }
+    ]
+  },
+  "elapsed_sec": 0.39
+}

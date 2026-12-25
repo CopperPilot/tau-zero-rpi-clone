@@ -13,3 +13,6 @@ REA v304-v306 (#169-#171): spacing gate orients two-pad bodies (36 -> 31 pairs; 
 
 ## 2026-12-26 — In3 low-speed channels, 22 opens (b623370f)
 [Evidence](docs/rescope/in3-v398/README.md). From cbfc9b15: opens 26 → 22, DRC 0 errors and 0 warnings (saved and refilled), parity 0, no new high-speed problems, 0 plane misses, RF untouched. REA v395–v398 (#260–#263). Hold.
+
+## 2026-12-26 (2) — DDR/DFM widening (4e700e7f)
+[Evidence](docs/rescope/widen-v399/README.md). 22 opens, DRC 0/0 saved and refilled, ERC 0, parity 0. board.ddr 74 → 73, DDR length in band 23.5 → 111.7 mm, high_speed 12 → 11, ≤ 0.10 mm track length 2492 → 1096 mm. JLCDFM same-day 893/930 → 908/1068 (capped samples; annular ring 300 is a new JLC check, cbfc9b15 too). REA v399 #264. Hold.
