@@ -10,3 +10,6 @@ REA v304-v306 (#169-#171): spacing gate orients two-pad bodies (36 -> 31 pairs; 
 
 ## 2026-12-23 — Fitted pin audit and AP6212 geometry (7db88c03)
 [Evidence](docs/rescope/parts-v310/README.md). Corrected 10 symbol issues and verified the 143 memory and radio pins. 105 opens, 59 dangling vias. JLCDFM 802 dangers and 860 warnings. Hold.
+
+## 2026-12-26 — In3 low-speed channels, 22 opens (b623370f)
+[Evidence](docs/rescope/in3-v398/README.md). From cbfc9b15: opens 26 → 22, DRC 0 errors and 0 warnings (saved and refilled), parity 0, no new high-speed problems, 0 plane misses, RF untouched. REA v395–v398 (#260–#263). Hold.
