@@ -54,3 +54,25 @@ The 76 `board.ddr` findings are from the gate on current REA main; 4e700e7f give
 REA has no part-swap command. The swap was done by hand with scripts: symbol (keeping the pin anchors), footprint
 (keeping the path and side) and nets, and the footprint's own silk needed cleaning after placement. That's a
 candidate `swap-part` tool. The fabrication hold stays.
+
+## Follow-up: tap spacing (board 84fc3205, REA v400)
+
+JLCDFM on c16de468 ([json](jlcdfm-c16de468.json)) gave 918 dangers / 1070 warnings; 4e700e7f gave 908 / 1068. The
+whole change was "Pad spacing", with dangers 2 → 19. They came from three +3V3 taps by Y3 pads 1/2 and CW27 pad 1,
+0.45 mm vias 0.05 mm apart edge to edge. KiCad has no same-net rule for them. REA v400 (#265) keeps same-net via
+lands 0.15 mm apart and saves fills after `plane-taps`. Those taps and the pad-3 tap were removed, then
+`plane-taps --nets '+3V3'` re-run: 4 placed, 0 refused.
+
+| Check | c16de468 | 84fc3205 |
+|---|---|---|
+| Same-net via pairs < 0.10 mm land gap | 3 | 0 |
+| DRC saved / refilled ([json](drc-refill-84fc3205.json)) | 0 / 0 | 0 / 0 |
+| Opens / parity / ERC | 22 / 0 / 0 | 22 / 0 / 0 |
+| `board.ddr` / `board.high_speed` | 76 / 11 | 76 / 11 |
+| Rail islands (saved) | — | 0 splits, 0 joins |
+| RF tracks | — | identical |
+| JLCDFM danger / warning ([json](jlcdfm-84fc3205.json)) | 918 / 1070 | **902** / 1084 |
+| JLCDFM Pad spacing danger | 19 | 3 |
+
+The warning total rises by 14 because the 16 Pad spacing pairs moved from danger to the 0.10–0.15 mm warning band.
+The other 17 checks are unchanged. JLCDFM totals are capped samples, so the per-check counts are what to compare.

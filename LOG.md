@@ -19,3 +19,6 @@ REA v304-v306 (#169-#171): spacing gate orients two-pad bodies (36 -> 31 pairs; 
 
 ## 2026-12-26 (3) — Wi-Fi LPO TCXO fitted (c16de468)
 [Evidence](docs/rescope/lpo-tcxo/README.md). Y3 is now the Epson TG-3541CE (C1987384, ≈ ±10.4 ppm, was ±43 ppm against the AP6212's ±30 ppm), plus CW27 100 nF. 22 opens, DRC 0/0 saved and refilled, ERC 0, parity 0. Gates identical (ddr 76, high_speed 11), no rail splits or joins, RF untouched. Firmware holds WL_REG_ON low ≥ 1 s for the TCXO's start-up. Hold.
+
+## 2026-12-26 (4) — LPO tap spacing (84fc3205, REA v400)
+[Evidence](docs/rescope/lpo-tcxo/README.md#follow-up-tap-spacing-board-84fc3205-rea-v400). JLCDFM on c16de468 found 17 new Pad spacing dangers: +3V3 taps 0.05 mm apart. REA v400 (#265) keeps same-net via lands 0.15 mm apart and saves fills after plane-taps. Re-tapped: JLCDFM dangers 918 → 902 (Pad spacing 19 → 3), DRC 0/0 saved and refilled, 22 opens, ERC 0, gates identical. Hold.
