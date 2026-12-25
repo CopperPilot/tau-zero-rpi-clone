@@ -37,3 +37,40 @@ Renders: `p4-top.png`, `p4-bottom.png`.
 - XS1 (24 MHz crystal), flash and other U1 satellites still sit where U1 used to be: move in phase 4.
 - Power distribution zones on In4 ("DDR3L distribution", "CPU distribution") are drawn for the old
   placement: redraw before routing power.
+
+## Checkpoint 2: HDMI routed, DRAM rotated to rot 0 (board 53f1f5ff)
+
+DRC 0 errors (refilled), ERC 0, schematic parity 0, 400 opens (everything except HDMI is unrouted by design).
+
+**Net classes were the ~60 ohm root cause.** On JLC06161H-3313, 50 ohm needs 0.15 mm on F.Cu/B.Cu and 0.13 mm on
+In2. 100 ohm differential is 0.12 / 0.15 mm. The old DDR classes were 0.12 mm (56 ohm outer) with 0.09 mm neck-downs
+(61-64 ohm). The classes are now DDR single-ended 0.13 mm and pairs 0.12 / 0.15 mm; no limit changed. REA v401
+(#266) now flags such classes before routing.
+
+**HDMI gate half: PASS** (hand-drawn, `scripts/hdmi_draw.py`, view `hdmi-zoom.png`)
+| Pair | P mm | N mm | skew mm | layer | Zdiff |
+|---|---|---|---|---|---|
+| HTX2 | 8.173 | 8.141 | 0.032 | F.Cu, 0.12 | 107 ohm |
+| HTX1 | 9.444 | 9.408 | 0.036 | F.Cu, 0.12 | 107 ohm |
+| HTX0 | 11.911 | 11.884 | 0.028 | F.Cu, 0.12 | 107 ohm |
+| HTXC | 13.087 | 13.051 | 0.036 | F.Cu, 0.12 | 107 ohm |
+Limits: skew <= 0.15 mm, 100 ohm +-10%. No vias, F.Cu over solid In1 GND.
+- All eight balls exit east at a 0.325 mm pitch; the pairs are nested L-shapes into the connector pins.
+- The TPESD clamps ED20-ED27 sit beside each line, with their GND pad on the connector's own GND-pin line (both
+  0.4 mm pitch). A GND via fence at y 98.85 runs between the pairs. The four DRAM corner vias moved inward to keep
+  the band free.
+
+**DRAM orientation.** UD1 is now rot 0 (bytes at its south end, beside U1's south-west bytes; CA at its north end,
+beside U1's CA). With rot 180, every byte crossed CA and hs-route stalled.
+
+**DDR (in progress, not on this board).** Best automatic result so far: 34 of 49 DDR nets with 0 DRC errors.
+The seal guard rolls back routes that cut off other pads. Fixes so far:
+- plane taps before routing;
+- every DDR ball and every U1 east-edge ball (USB, TV_OUT, HSDA, LINEOUT, REXT, SZQ) fanned out to a via;
+- DDR_CTRL routed first;
+- REA v402 (#267) removes the zero-length tap stubs.
+
+Still open: B0/B1 lanes into UD1's south half (the top decap strip's tap vias fill UD1's depopulated escape
+channel), and four CA balls in U1's south-east corner. Next: hand-planned byte lanes, as for HDMI.
+
+**R40** is now 45.3k (C26980, 1%), on the schematic and the PCB: 3V3 buck 3.42 -> 3.318 V (SY8089 Vfb 0.6 V, R41 10k).
