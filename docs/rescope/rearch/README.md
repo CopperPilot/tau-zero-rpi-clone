@@ -112,3 +112,8 @@ x 157.1) is 12.2 mm, and U1 is 14.9 mm. A top-side DRAM east of U1 would have ab
 Placements tried: P1-P3 (DRAM stacked under U1: fan-out blocked by the 40-pin header pins and overlapping
 ball fields), P4 (beside U1 on B.Cu: CA unroutable as above), and both-on-top (does not fit). This meets
 the goal's three-placement stop rule.
+
+Follow-up (option A probe, same night): USB1/USB2 escapes (U1.M19/M20/K20) also sealed by CA and were joined outside
+the DDR field first (s16-usb, 369 opens, DRC 0). CA routed by destination side, east columns first (13 nets: 8 kept),
+then west columns (14 nets: 1 kept). The U1-UD1 strip has to carry the 27 CA nets plus the USB1/2/3 escapes, and
+no automatic order gets past about 10-19 CA nets. Option A is now hand routing only.
