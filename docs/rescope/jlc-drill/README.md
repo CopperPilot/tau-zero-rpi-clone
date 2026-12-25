@@ -57,3 +57,36 @@ field has to stay on 0.30/0.15.
 
 The quote form shows items 1 and 3 when the drill option is selected. JLCDFM flags item 2 if it is a problem. Neither
 needs a message to JLC before the quote run.
+
+## 26 Dec: JLC's quote page on board 84fc3205 (quote only, nothing saved or ordered)
+
+Uploading the 84fc3205 Gerbers detects a 6-layer, 30 × 65 mm board. The quote page offers
+**Min via hole size/diameter = 0.15mm/(0.25/0.3mm)** as an enabled option. Only 0.1mm/(0.2/0.25mm) is disabled.
+That is exactly the board's 0.30 / 0.15 mm via (0.075 mm ring). With it selected, alongside JLC06161H-3313,
+Epoxy Filled & Capped and 1.6 mm ([screenshot](quote-0p15-via-84fc3205.png), [options and price](quote-84fc3205.json)):
+
+| Line | 5 boards |
+|---|---|
+| Special offer | $32.00 |
+| Material FR4 TG155 (forced by the via option) | $3.36 |
+| Min via hole size/diameter 0.15/(0.25/0.3) | $33.57 |
+| 4-Wire Kelvin Test (forced by the via option) | $16.67 |
+| Deburring | $0.10 |
+| **Calculated price, 7–8 days** | **$85.70** (shipping estimate $9.50) |
+
+JLC's note on the option: "High-precision PCBs with 0.15mm/(0.25/0.3mm) Via are much more difficult to produce.
+To ensure the board quality, '4-Wire Kelvin Test' and 'FR4 Tg155' options are automatically selected." The 3313
+stack is 1.538 mm actual (±10%), not 1.6 mm. JLC asks for an acknowledgement; this is the stack the impedance
+numbers use.
+
+JLCDFM "Annular ring" ([details](jlcdfm-annular-84fc3205.json); 486 results, 50 shown per layer, thresholds
+0.10 / 0.15 mm, with the note "the software may misidentify vias as through-holes, so via violations can be
+ignored"):
+
+- Inner layers: all 0.07 mm on 0.15 mm drills. That is the 0.30 / 0.15 via JLC sells above, so it is within JLC limits.
+- Outer layers: 0.01–0.05 mm on vias drilled into small SMD pads (via-in-pad under Epoxy Filled & Capped).
+  Board-side count: 172 via holes touch SMD pads, all on their own net. 6 break out of the pad edge, 84 sit
+  0–0.10 mm from it, 67 are ≥ 0.10 mm in. These are the candidates for a centring or off-pad pass.
+
+R1.05 is settled by the vendor's own option, so no JLC message is needed. Production-file confirmation
+("Confirm Production file = Yes") is an order-time choice for the owner.
