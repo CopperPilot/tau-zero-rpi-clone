@@ -74,3 +74,41 @@ Still open: B0/B1 lanes into UD1's south half (the top decap strip's tap vias fi
 channel), and four CA balls in U1's south-east corner. Next: hand-planned byte lanes, as for HDMI.
 
 **R40** is now 45.3k (C26980, 1%), on the schematic and the PCB: 3V3 buck 3.42 -> 3.318 V (SY8089 Vfb 0.6 V, R41 10k).
+
+## DDR gate, 25 Dec (evening): placement P4 fails command/address
+
+Scratch boards: `/media/NG/hs-routing-2026-12-04/rearch-scratch/rc/` (s6-esc = start, DRC 0, 381 opens).
+
+Changes made before routing (all DRC 0):
+- Strip decaps CD2/4/5/6/7/8/10/11/12 moved onto UD1's existing outer-column +1V35/GND via pairs; the 24 vias in
+  UD1's depopulated middle channel are gone (`scripts/chanfree.py`).
+- RD6 (RST_N pull-down) moved to B.Cu just north of UD1, tied to balls T2/T1 (`scripts/rd6.py`); its old F.Cu
+  trace ran diagonally over UD1 through the byte lanes.
+- Open escapes that the seal guard protected were connected outside the DDR field: DDR_RST_N, REXT, TV_OUT, +1V8,
+  USB3_DP/DM (USB3 needs its pair width and skew redone in phase 4).
+
+| Run | Bytes (22) | CA+CK+CTRL (27) |
+|---|---|---|
+| all groups, one run (CA routed first) | 6 | 14 kept |
+| bytes first, In2 only | 8 | - |
+| bytes first, all layers | 20 | 2 |
+| bytes first, kept off the CA area | 18 | 10 |
+| CA first, kept out of the byte corridor | - | 14 |
+
+Command/address alone, with no bytes on the board, does not route. The H616 and DRAM CA ball orders do not match:
+181 of 378 CA pairs cross as straight lines (B.Cu rot 0). The other orientations: B.Cu rot 180 gives 112, top
+rot 0 gives 157, top rot 180 gives 233. An annealed split over three layers still leaves 29 same-layer crossings.
+
+The pin mapping is verified: all 50 H616-to-DRAM connections (DQ and CA, including the scrambled SA* names)
+are identical to Kononenko's H616_DDR3 board (CERN-OHL-P, 4 layers, through vias 0.35/0.15). The only
+differences are his rank-2 signals SCS1/SODT1/SCKE1 to DRAM NC balls L1/J1/J9. So the standard DDR3 PHY
+table applies.
+
+Both chips on top (Kononenko's arrangement, DRAM on U1's DDR side) does not fit. The DRAM would sit south of U1
+and needs U1 moved about 5.2 mm north. The top band between the fixed TYPEC2 (ends x 144.9) and HDMI1 (starts
+x 157.1) is 12.2 mm, and U1 is 14.9 mm. A top-side DRAM east of U1 would have about 8.4 mm before TF1, for a
+9 mm part.
+
+Placements tried: P1-P3 (DRAM stacked under U1: fan-out blocked by the 40-pin header pins and overlapping
+ball fields), P4 (beside U1 on B.Cu: CA unroutable as above), and both-on-top (does not fit). This meets
+the goal's three-placement stop rule.
