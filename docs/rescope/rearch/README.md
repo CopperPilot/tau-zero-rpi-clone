@@ -172,3 +172,29 @@ end. The DRAM is 12-25 mm east under TF1. Every DDR net has to go south and then
 between U1's last row (y 109.2) and the GPIO header (y 113.85). It shares that strip with the SD and USB escapes.
 Byte 0 sits innermost at both chips (inside byte 1 on U1, in rows E-H of UD1), and fails even on an empty field.
 Images: `p5/rd2-{F,In2,B}.Cu.png`.
+
+## P6: H616 back at KiCad 90, DRAM still under the microSD socket, 26 Dec 2026
+
+Scratch only (`rearch-scratch/re`); the real board is unchanged.
+
+- U1 and its 19 bottom-side parts turned back to KiCad 90 about U1's centre (`p6/p6.py`): the DDR balls face east
+  toward UD1 (DQ x 153.6-156.8 / y 106.1-109.3, CA y 96.3-101.5), and the HDMI balls face north in lane order HTX2,
+  HTX1, HTX0, HTXC from west to east (the same order as HDMI1's pads). CS12 moved off U1's corner. DRC 0.
+- UD1 rotation by straight-line crossings (`p6/ud1cross.py`): rot 0 has 238 crossings, all inside a group (no
+  byte line crosses a CA line); rot 270 has 347, rot 90 has 558, rot 180 has 899. Kept rot 0.
+- Fan-out: U1 175 vias, UD1 63 vias, no ball blocked. The two UD1 vias in TF1's `long` keep-out were removed and
+  re-linked on B.Cu. 205 plane taps. DRC 0.
+
+| run (v404 unless noted) | DDR nets connected | notes |
+|---|---|---|
+| DDR only, `--no-verify` | 40 / 49 | 10 DRC clearances (DQS0 via pair, CK/CA near HDMI1) |
+| DDR only, v403, `--no-verify` | 41 / 49 | 24 `items_not_allowed` in TF1 keep-outs: fixed in REA v404 |
+| SD + USB + DDR together, `--no-verify` | about 30 / 49 | 46 nets routed, 21 failed (19 DDR, SD D0/D2, USB3), 4 DRC |
+| SD + USB + DDR together, verified | 11 kept | 35 rolled back (26 for sealing open escapes) |
+| SD + USB joined first, then DDR | 3 | SD took the channel |
+
+Where it jams: the SD support parts ED9, ED10, RC1, RC3 and CC2 sit on B.Cu at x 165.15, y 101.5-109.3. That is
+the only way into UD1's west columns on B.Cu (F.Cu there is walled off by TF1's contacts at x 164.64). The SD lines
+run from U1's south-centre balls to those parts and to TF1, so they cross the whole DDR fan on In2 and B.Cu
+(`p6/rf9-B.Cu.png`, `p6/sdusb.png`). With SD left out, DDR alone reaches 40/49.
+Images: `p6/rf6-*.png` (DDR only), `p6/rf9-*.png` (all together).
