@@ -148,3 +148,27 @@ U1's south-east CA rows and enter UD1's CA half, one track per channel between t
 demand is the same for any ball-to-signal assignment; a remap only removes crossings. The plot shows CA alone
 filling the corridor south of U1 and winding through UD1's byte half. The schematic is unchanged, and no U-Boot
 table check was added, because the remap was not adopted.
+
+## P5: DRAM on the bottom under the microSD socket (MangoPi MQ-Quad style), 26 Dec 2026
+
+Scratch only (`/media/NG/hs-routing-2026-12-04/rearch-scratch/rd`); the real board is unchanged.
+
+- UD1 on B.Cu, rot 0, at (170.4, 105.5), 10.6 mm from the east edge instead of 9 mm: at 9 mm its vias land in TF1's
+  `cross` rule area (F.Cu: no vias, tracks or fill); at 170.4 the DRAM's empty middle columns sit under that strip.
+- U1 moved 3 mm east, along with its bottom-side parts. HDMI1 at the Pi Zero position (12.4 mm from the edge) runs into the bottom-side buck
+  (U3/L2, C40/C41, RH2/3/14, ED8, RC4), so HDMI1 stays where it is; the DDR result doesn't depend on it.
+- Decoupling, SD and misc parts moved by a placer (`p5/place.py`), DDR fan-out on both chips, plane taps: DRC 0.
+- Yuzuki Chameleon (CERN-OHL-S) was used as a reference only: 6 layers with signals on all four inner layers. Our
+  JLC06161H stackup has three layers fit for controlled-impedance signals (F, In2, B).
+
+| run | routed |
+|---|---|
+| all DDR groups together, seal guard on | 37 nets rolled back (seals of SD escapes + DRC) |
+| all DDR groups together, seal guard off, no verify | 28 / 48 (byte 0: 0/9 + DQS0, CA: 10 failed) |
+| bytes first, then CA (separate runs) | byte0 5/11, byte1 8/10, CK+CA 9/26 |
+
+Why: with U1 turned a quarter turn (HDMI balls east), all 50 DDR balls face south (y 105-108.4), bytes at the west
+end. The DRAM is 12-25 mm east under TF1. Every DDR net has to go south and then east through the 4.5 mm strip
+between U1's last row (y 109.2) and the GPIO header (y 113.85). It shares that strip with the SD and USB escapes.
+Byte 0 sits innermost at both chips (inside byte 1 on U1, in rows E-H of UD1), and fails even on an empty field.
+Images: `p5/rd2-{F,In2,B}.Cu.png`.
