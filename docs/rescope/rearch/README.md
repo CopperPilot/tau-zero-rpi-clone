@@ -117,3 +117,34 @@ Follow-up (option A probe, same night): USB1/USB2 escapes (U1.M19/M20/K20) also 
 the DDR field first (s16-usb, 369 opens, DRC 0). CA routed by destination side, east columns first (13 nets: 8 kept),
 then west columns (14 nets: 1 kept). The U1-UD1 strip has to carry the 27 CA nets plus the USB1/2/3 escapes, and
 no automatic order gets past about 10-19 CA nets. Option A is now hand routing only.
+
+## Custom CA map in U-Boot (26 Dec): tried on scratch, does not pass
+
+**What the H616 driver allows.** In mainline U-Boot `arch/arm/mach-sunxi/dram_sun50i_h616.c`, `mctl_phy_init()`
+writes the 27-byte `phy_init[]` to PHY registers 0xc0 + 4*i. Kconfig offers only `DRAM_SUNXI_PHY_ADDR_MAP_0`
+(H313/H616/H618/A133) and `_1` (H700). Decoding map 0 (DDR3) against our verified wiring shows a full crossbar:
+physical CA pin i carries logical signal `phy_init[i]`. Fourteen checks agree, for example SA0 (i=0) -> 0x07 = A7,
+SA1 -> 0x0b = A11, SA4 -> 0x0d = A13, SA10 -> 0x03 = A3, SA13 -> 0x0c = A12, SA15 -> 0x06 = A6, SA16 -> 0x0f = A15.
+The decode also pins SACT=22, SBA1=19, SCS0=23, SODT0=24 and SCS1=25. The logical codes it gives: A0-A15 =
+0-15, WE=16, BA1=19, BA2=20, CAS=21, RAS=22.
+- Safely remappable: A0-A15, BA1, BA2, RAS, CAS, WE over the 21 balls SA0-6, SA8-16, SACT, SBA1, SCS0, SODT0,
+  SCS1.
+- Kept fixed: BA0 (SBG0) and CS/ODT (SBG1/SODT1), whose PHY index the decode cannot pin down, plus CK, CKE and
+  RST, which are not in the table.
+- Cost: a U-Boot patch with a board-specific table, and Allwinner/vendor boot0 images could no longer bring up
+  the DRAM.
+
+**Trial.** `ca-remap/opt.py` annealed the 21-signal assignment from 171 straight-line crossings (including
+crossings with the fixed signals) and 172 mm to 58 crossings and 166 mm (`assign.json`). `apply.py` re-netted the
+U1 balls and their escape copper on scratch board s16-usb, giving r0-remap (DRC 0, 369 opens).
+
+| CA run (26 nets) | original map | remapped |
+|---|---|---|
+| kept out of the byte corridor | 14 | 13 |
+| south side open (bytes not routed) | 19 | 19 |
+
+The DDR gate does not pass with the remap. Its limit is escape capacity, not crossings: about 27 nets must leave
+U1's south-east CA rows and enter UD1's CA half, one track per channel between through vias on F/In2/B. The channel
+demand is the same for any ball-to-signal assignment; a remap only removes crossings. The plot shows CA alone
+filling the corridor south of U1 and winding through UD1's byte half. The schematic is unchanged, and no U-Boot
+table check was added, because the remap was not adopted.

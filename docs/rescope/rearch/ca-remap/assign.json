@@ -1,0 +1,23 @@
+{
+ "DDR_A0": "U15",
+ "DDR_A1": "T18",
+ "DDR_A2": "P18",
+ "DDR_A3": "T16",
+ "DDR_A4": "U17",
+ "DDR_A5": "P16",
+ "DDR_A6": "R20",
+ "DDR_A7": "N16",
+ "DDR_A8": "R18",
+ "DDR_A9": "P15",
+ "DDR_A10": "U20",
+ "DDR_A11": "R19",
+ "DDR_A12": "T20",
+ "DDR_A13": "N13",
+ "DDR_A14": "R15",
+ "DDR_A15": "U19",
+ "DDR_BA1": "T21",
+ "DDR_BA2": "U16",
+ "DDR_RAS_N": "V20",
+ "DDR_CAS_N": "V17",
+ "DDR_WE_N": "U18"
+}
