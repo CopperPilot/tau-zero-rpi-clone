@@ -198,3 +198,25 @@ the only way into UD1's west columns on B.Cu (F.Cu there is walled off by TF1's 
 run from U1's south-centre balls to those parts and to TF1, so they cross the whole DDR fan on In2 and B.Cu
 (`p6/rf9-B.Cu.png`, `p6/sdusb.png`). With SD left out, DDR alone reaches 40/49.
 Images: `p6/rf6-*.png` (DDR only), `p6/rf9-*.png` (all together).
+
+### P6b: SD parts on top, DDR alone (26 Dec, scratch)
+
+ED9, ED10, RC1, RC3 and CC2 moved to the top side between U1 and TF1's contacts (ED9/ED10 at x 162.9, y 109.4 / 106.3;
+DRC 0); nothing else moved. That frees B.Cu at UD1's west entry.
+
+| run | DDR nets (of 49) | DRC errors |
+|---|---|---|
+| DDR group, REA v404 | 44 | 9 (3 = neck-down outside `neck_UD1`, fixed in REA v405) |
+| DDR group, REA v405 | 41 | 0 |
+| with SD lane + HDMI corridor reserved on F/In2 | 36 | 3 |
+| the 13 failed nets first, then the group | 32 | |
+| rip-up loop (router's fence diagnosis: unroute 3 fencers, route net, reroute fencers) | no gain | the fencers never come back |
+| nets to UD1's east columns first / west columns first | 35 / 36 | (each half alone: 23/24 and 26/26) |
+| west nets on B+F, east nets on In2+F | 27 / 29 | |
+
+What blocks the last nets: 24 of the 49 nets end on UD1's east ball columns (x 172.0-173.6). On F.Cu they are barred
+by the microSD keep-out strip over UD1's empty middle (`cross`), so they reach those balls through the 2.8 mm middle
+channel on In2/B, or round the ends of UD1. The other 25 end on the west columns, and every one of them crosses
+x 164.6-166.6 on In2/B (TF1's contacts wall off F.Cu there). Each half routes alone (23/24, 26/26); together they
+need the same In2/B crossing, and with DDR 3W spacing and the 2-via budget per byte net the sequential router fills
+it in an order that blocks the other half. Images: `p6/rh1-{F,In2,B}.Cu.png` (41/49, 0 DRC).
