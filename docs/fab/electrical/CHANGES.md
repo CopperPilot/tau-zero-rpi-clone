@@ -63,10 +63,22 @@ B4 is the only blocker that a schematic edit alone does not close.
 | Stronger VBUS TVS at ED2 | Not selected | - | Present part is rated 1 A |
 | Lower-resistance LP1-LP3 (<= 30 mOhm) | None found in 2520 | - | Guidance only |
 
+## Follow-up after the check rebuild, 27 Dec 2026
+Parts below are in JLC assembly stock on 27 Dec 2026. The layout must be synced with `tools/rescope/sync_board.py`.
+
+### Y3 supply rise: new RW22, CW27 100 nF -> 1 uF
+- Requirement: Epson TG-3541CE rev 3.0 p6 section 10.1, tR1 = 1 ms/V minimum and 10 ms/V maximum from GND to 1.6 V. The unit is time per volt, so 1 ms/V is the **fastest** rise allowed: 1.6 to 16 ms to reach 1.6 V. Epson writes that tR1 "is needed for a proper power-on reset".
+- Before: Y3.1-.3 sat on +3V3 from U3. SY8089 has a fixed 1.2 ms typical soft start to 3.32 V, so 0.36 ms/V, 2.8 times too fast. There is no soft-start pin to change.
+- Change: +3V3 -> **RW22 10k** (RC0201FR-0710KL, C106225, stock 2357599) -> new net WL_LPO_VCC with Y3.1/.2/.3 and **CW27 1 uF** 10 V 0201 (CL03A105MP3NSNC, C170153, stock 450463). Both part numbers are already on the BOM. One extra 0201 part.
+- Rise with the Samsung DC bias curve: 3.9 ms/V nominal, 2.3 to 6.2 ms/V over tolerance, temperature, ageing and a 0.3 to 3 ms soft start. The slope at any instant below 1.6 V stays within 1.9 to 6.1 ms/V.
+- Supply drop: about 46 uA into the RW9/RW10 divider and Y3 itself give 0.45 to 0.47 V, so Y3 runs at 2.80 to 2.92 V. The 95 uA, 0.7 ms compensation peak (p5) dips it to 2.55 V. Epson allows 1.5 to 5.5 V (p4), 1 ppm/V.
+- LPO at UW1.24: 2.04 to 2.13 V pk-pk against 0.4 to 3.3 V (A p15). Start-up: 1.6 V comes about 5 ms later, against the 3 s start-up time.
+- Remaining condition: Epson asks for VCC = GND for 10 s after power-off (p6). A quick off and on can still miss the reset.
+
 ## Conditions, not schematic changes
 - Supply: a 5 V / 3 A USB-C source. Never feed the header or FPC +5V while relying on board protection.
 - Heat: unthrottled full load fails in the model (about 130 C at 25 C air). Use a heatsink or frequency cap, and measure SoC power.
-- Firmware: wait >= 1 s after +3V3 before enabling Wi-Fi. Use the Armbian or LibreELEC display patches for HDMI.
+- Firmware: wait >= 1 s after +3V3 before enabling Wi-Fi (Y3 can need 3 s at the temperature limits, O p5). Use the Armbian or LibreELEC display patches for HDMI.
 
 ## Corrections to existing evidence
 - `docs/rescope/thermal-v385` assumed 8 C/W junction-board and said no data was available. The H616 datasheet p57 gives 15.4.

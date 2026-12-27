@@ -151,7 +151,8 @@ Typical values from S; no tolerance or temperature derating applied.
 | 26 MHz load | YW1, CW20, CW21 22 pF | CL 16 pF | 11 + 2-5 = 13-16 pF | -3/0 pF | PASS; measure |
 | **26 MHz tolerance** | YW1 X322526MQB4SI | +/-20 ppm total (C p15) | +/-10 initial +/-20 temperature = **+/-30 ppm** | **-10 ppm** | **FAIL** |
 | LPO accuracy | Y3.4 | +/-30 ppm (A p15) | 3.4 + 1 + 3 + 3 = +/-10.4 ppm (O p5) | 19.6 ppm | PASS |
-| LPO level | Y3.4, 10k/27k divider | 400-3300 mV pk-pk (A p15) | 2.50 V | 0.8 V | PASS |
+| LPO level | Y3.4, 10k/27k divider | 400-3300 mV pk-pk (A p15) | 2.04-2.13 V with RW22 | 1.2 V | PASS |
+| LPO supply rise | Y3.2, RW22 10k, CW27 1 uF | 1-10 ms/V up to 1.6 V (O p6) | 2.3-6.2 ms/V (0.36 without RW22) | 1.3 ms/V | PASS |
 | LPO duty | Y3 | 30-70 % (A p15) | 40-60 % (O) | 10 % | PASS |
 
 ## 5. SoC temperature at full load

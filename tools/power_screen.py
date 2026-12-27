@@ -23,7 +23,7 @@ expected = {
     "+0V9_VDD_CPU": "LP2.2 U2.1", "+0V9_VDD_SYS": "LP1.2 U2.16",
     "+1V35_VCC_DRAM": "LP3.2 U2.4 U1.L10 UD1.B2", "+1V8": "U2.15 U1.D12 RP5.1 RP7.1 RS7.1",
     "+3V3_VCC_IO": "U2.12 R39.1 R42.2 RS9.1 U5.A1",
-    "+3V3": "L2.2 UW1.9 UW1.22 U1.D7 R5.1 R6.1 RW1.1 RW2.1 RW3.1 RW4.1 RW5.1 J1.9 C11.1 C12.1 Y3.1 Y3.2 Y3.3 CW27.1", "USB1_VBUS": "U4.B2", "HDMI_5V": "U5.B2",
+    "+3V3": "L2.2 UW1.9 UW1.22 U1.D7 R5.1 R6.1 RW1.1 RW2.1 RW3.1 RW4.1 RW5.1 J1.9 C11.1 C12.1 RW22.1", "WL_LPO_VCC": "RW22.2 CW27.1 Y3.1 Y3.2 Y3.3", "USB1_VBUS": "U4.B2", "HDMI_5V": "U5.B2",
     "ILIM": "U6.9 RE2.1", "EF_DVDT": "U6.7 CE1.1",
     "Net-(U3-EN)": "R39.2 R46.1 U3.1",
     "GND": "RE2.2 R46.2 Y3.5 Y3.7 Y3.8 Y3.9 RW10.2 CP12.2 U6.8 U4.C1 U5.C1 U2.21 U2.9 U3.2",
@@ -42,7 +42,7 @@ for name, required in expected.items():
 values = {p.get("ref"):p.findtext("value") for p in xml.findall(".//comp")}
 for ref, value in {"R39":"10k","R46":"100k","RE2":"1.33k","R42":"4.7k","CP12":"1uF","RP5":"2.2k","RP7":"2.2k",
                    "R40":"45.3k","R41":"10k","R45":"1.5k","RH12":"4.7k","R49":"1k","RH2":"1.8k","RH4":"1.8k","RH13":"10k","RH14":"10k","C40":"10uF","C44":"10uF","CE1":"3.3nF",
-                   "R10":"0R"}.items():
+                   "R10":"0R","RW22":"10k","CW27":"1uF"}.items():
     if values.get(ref) != value:
         raise SystemExit(f"Check {ref}, expected {value}")
 AUX = 5.5 / 1000 + 2 * 5.5 / 1800  # R49 bleeder and the RH2/RH4 DDC pulls

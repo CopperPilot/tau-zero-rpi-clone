@@ -653,8 +653,7 @@
       "CS7",
       "CU7",
       "CW24",
-      "CW26",
-      "CW27"
+      "CW26"
     ],
     "footprint": "lcsc:C_Murata_GRM033_KE14",
     "source": "EasyEDA via easyeda2kicad C85923 C0201.kicad_mod sha256 1455074f816701bfcd0ad54076877e1c1208db9ebfda9b5dd151b0fd64c81b80",
@@ -694,8 +693,7 @@
       "CS7",
       "CU7",
       "CW24",
-      "CW26",
-      "CW27"
+      "CW26"
     ]
   },
   "C130719": {

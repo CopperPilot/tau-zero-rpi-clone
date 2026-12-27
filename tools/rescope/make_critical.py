@@ -139,7 +139,8 @@ def startup():
         "R46.2": "GND", **dict.fromkeys(["U3.4", "U2.2", "U2.17", "U2.20"], "+5V"),
         "U3.3": "Net-(U3-LX)", "L2.1": "Net-(U3-LX)",
         **dict.fromkeys(["L2.2", "U1.D7", "UW1.9", "UW1.22", "R5.1", "R6.1", "RW1.1", "RW2.1", "RW3.1", "RW4.1", "RW5.1",
-                         "C11.1", "C12.1", "Y3.1", "Y3.2", "Y3.3"], "+3V3"),
+                         "C11.1", "C12.1", "RW22.1"], "+3V3"),
+        **dict.fromkeys(["RW22.2", "CW27.1", "Y3.1", "Y3.2", "Y3.3"], RADIO + "WL_LPO_VCC"),
         **dict.fromkeys(["U2.15", "U1.D12", "U1.L14", "RS7.1", "RP5.1", "RP7.1"], "+1V8"),
         **dict.fromkeys(["UW1.17", "R33.1"], "WL_SDIO_CLK"),
         **dict.fromkeys(["UW1.12", "U1.A2", "R15.1"], "WL_REG_ON"), **dict.fromkeys(["UW1.34", "U1.B2", "RW21.1"], "BT_REG_ON"),
@@ -186,8 +187,9 @@ def startup():
         ("lpo-before-bt", "requirement", "Y3.2@full", "UW1.34@high", 3000 * ms, None, lpo),
         ("tcxo-ramp", "requirement", "Y3.2@start", "Y3.2@at_1v6", 1_600_000, 16 * ms,
          "Epson TG-3541CE rev 3.0 section 10.1, supply rise 1 to 10 ms/V from 0 to 1.6 V"),
-        ("tcxo-soft-start", "dependency", "Y3.2@start", "Y3.2@at_1v6", 0, 580_000,
-         "SY8089 0.9A soft start, 1.2 ms typical to the 3.32 V output, so 1.6 V after 0.58 ms"),
+        ("tcxo-rc", "dependency", "Y3.2@start", "Y3.2@at_1v6", 3_600_000, 10 * ms,
+         "RW22 10k into CW27 1 uF, integrated with the Samsung CL03A105MP3NSN DC bias curve. Short end: +3V3 at 3.39 V in "
+         "0.3 ms, capacitor -20 % tolerance, -15 % temperature, -5 % ageing. Long end: 3.246 V in 3 ms, +20 %, +15 %"),
         ("ddr3-ramp", "requirement", "UD1.B2@at_300mv", "UD1.B2@valid", 0, 200 * ms, w),
         ("ddr3-reset-low", "requirement", "UD1.B2@valid", "UD1.T2@release", 200_000, None, w),
         ("ddr3-cke-low", "requirement", "UD1.K9@low", "UD1.T2@release", 10, None, w),
@@ -222,7 +224,7 @@ def dc_drop(design, protection, feedback):
         USBC + "USB1_VBUS": {"U4.B2": -sum(usb.values()), **usb},
         HDMI_5V: {"U5.B2": -sum(hdmi.values()), **hdmi},
         # Radio transmit maximum 0.32 A (C p79), SD card 0.2 A, flash 0.025 A (write). The headers carry no load here.
-        "+3V3": {"UW1.9": .32, "UW1.22": .01, "TF1.4": .2, "U61.8": .025, "U1.D7": .01, "Y3.2": .00025, "R40.1": 6e-5,
+        "+3V3": {"UW1.9": .32, "UW1.22": .01, "TF1.4": .2, "U61.8": .025, "U1.D7": .01, "RW22.1": .00025, "R40.1": 6e-5,
                  "U7.12": .00025},
         # H p35 gives no SoC currents. The planning loads of the ten-layer profile are kept.
         SYS: spread("U1", SYS, 1.1), CPU: spread("U1", CPU, 1.65), IO: spread("U1", IO, .06),
@@ -299,6 +301,9 @@ def feedback(old):
     kept = {k: v for k, v in old["U3"]["loads"].items() if k in ("SD", "flash", "enable", "PG", "LPO")}
     if len(kept) != 5:
         raise ValueError("Changed U3 loads")
+    kept["LPO"] = dict(lcsc="C106225", contacts=["RW22.1", "Y3.9"], limits_V=[2.35, 5.5], reserve_mV=30,
+                       source="At RW22: 1.6 V at Y3 (Epson TG-3541CE rev 3.0 p4) plus 0.75 V in RW22 at 46 uA load and the "
+                              "95 uA compensation peak")
     radio = {
         "Radio VBAT": dict(lcsc="C2798300", contacts=["UW1.9", "UW1.3"], limits_V=[3.2, 3.8], reserve_mV=30,
                            source="Low: CYW43438 rev M footnote 1, optimal RF (the module itself accepts 3.0 V). "
@@ -312,14 +317,15 @@ CLOCK = {"WL_LPO": dict(
     source="Epson TG-3541CE rev 3.0 pp 3-5 and AMPAK AP6212 v2.3 p15",
     assumptions="First year, monotone source, no overshoot, full load at receiver, 0.18 pF/mm plus 0.45 pF/via and 1 pF "
                 "pads. The sources give no period jitter: AMPAK asks for less than 1 Hz integrated from 300 Hz to 15 kHz. "
-                "Epson gives no edge time: 100 ns is 30 pF charged through 3 V at the 1 mA of VOH2.",
+                "Epson gives no edge time: 100 ns is 30 pF charged through 3 V at the 1 mA of VOH2. "
+                "Low supply: 3.246 V less 0.45 V in RW22 and 0.24 V compensation peak (95 uA for 0.7 ms, Epson p5).",
     output="Y3.4", receiver="UW1.24", ground="GND",
-    supplies={"Y3.1": "+3V3", "Y3.2": "+3V3", "Y3.3": "+3V3", "Y3.5": "GND", "Y3.7": "GND", "Y3.8": "GND", "Y3.9": "GND",
+    supplies={**dict.fromkeys(["Y3.1", "Y3.2", "Y3.3"], RADIO + "WL_LPO_VCC"), "RW22.1": "+3V3", "Y3.5": "GND", "Y3.7": "GND", "Y3.8": "GND", "Y3.9": "GND",
               "UW1.9": "+3V3", "UW1.22": "+3V3"},
     parts={"Y3": "C1987384", "UW1": "C2798300", "RW9": "C106225", "RW10": "C273283"},
     divider=dict(series="RW9", shunt="RW10", series_ohm=10000, shunt_ohm=27000, tolerance=.01),
     oscillator_Hz=32768, target_Hz=32768, error_ppm={"stability": 3.4, "supply_and_load": 1, "age": 3, "reflow": 3},
-    max_error_ppm=30, supply_V=[3, 3.63], source_supply_V=[1.5, 5.5], high_fraction=.9, low_fraction=.1,
+    max_error_ppm=30, supply_V=[2.5, 3.63], source_supply_V=[1.5, 5.5], high_fraction=.9, low_fraction=.1,
     source_duty=[.4, .6], source_edge_ns=100, source_load_pF=30, receiver_min_ohm=100000, receiver_max_pF=5,
     parasitic_pF_per_mm=.18, parasitic_pF_per_via=.45, other_pF=1, receiver_Vpp=[.4, 3.3], receiver_duty=[.3, .7],
     max_jitter_ppm=10000, bounded_jitter_ppm=None)}
