@@ -50,8 +50,11 @@ def _probe(board, fill, pin, window, width):
     return (round(near.x, 6), round(near.y, 6))
 
 
-def corridors(pcb):
-    """The two required plane paths at the pins of this board."""
+def corridors(pcb, probe=True):
+    """The two required plane paths at the pins of this board.
+
+    ``probe=False`` ends the 1.8 V path at the lands themselves, for a board whose supply vias or fill are still missing.
+    """
     board, plane = routing.load(pcb), layer("In4.Cu")
     pins = {f"{p.ref}.{p.num}": (p.x, p.y) for p in board.pads}
     start, end = ([sum(v) / 2 for v in zip(*(pins[p] for p in pair), strict=True)] for pair in BYPASS_ENDS)
@@ -59,10 +62,12 @@ def corridors(pcb):
                                  start_mm=start, end_mm=end, min_width_mm=BYPASS_MM)
     xs, ys = zip(*(pins[p] for p in TAPS), strict=True)
     window = (min(xs) - TAPS_MARGIN, min(ys) - TAPS_MARGIN, max(xs) + TAPS_MARGIN, max(ys) + TAPS_MARGIN)
-    fill = filled_planes(sexpr.load(pcb), "+1V8", [plane]).get(plane)
-    if fill is None:
-        raise ValueError(f"No +1V8 fill on {plane}")
-    ends = [_probe(board, fill, p, window, TAPS_MM) for p in TAPS]
+    ends = [pins[p] for p in TAPS]
+    if probe:
+        fill = filled_planes(sexpr.load(pcb), "+1V8", [plane]).get(plane)
+        if fill is None:
+            raise ValueError(f"No +1V8 fill on {plane}")
+        ends = [_probe(board, fill, p, window, TAPS_MM) for p in TAPS]
     taps = plane_path.Corridor(net="+1V8", layer=plane, window_mm=window, start_mm=ends[0], end_mm=ends[1],
                                min_width_mm=TAPS_MM)
     return {"DP40_15_16": header, "CS13_1V8": taps}
