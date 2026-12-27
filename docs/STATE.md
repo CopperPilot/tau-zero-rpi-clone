@@ -26,6 +26,8 @@ Fallback tag: `fallback-84fc3205` (board A).
 | S1 | stackup | 1080 outer prepreg gives ~50 ohm | research + field solve ([report](fab/stackup/REPORT.md)) | no JLC standard 6L listing | **works on paper**: 0.098 mm outer 61.8 -> 55.0 ohm, 0.11 -> 52.3, 0.122 -> 50; JLC06161H-1080A/B are listed for 6L 1.6 mm. Outer 100 ohm pairs need ~0.093/0.15, RF line 0.122. Solver +-3 ohm. OPEN: JLC page lists 0.2 mm min via for impedance-controlled boards against our 0.15 option; extra cost unknown: check both on the quote page |
 | S2 | limits | Kononenko board (boots) supports DDR limits | measure the same parameters | - | running |
 | F1 | firmware | boot image builds from source | U-Boot v2026.10 + TF-A v2.14 + DT, `firmware/` | - | **builds, repeatable; pin check passes against the netlist, 19/19 mutations rejected**; never run on hardware; needs re-run after the schematic changes below |
+| W1 | electrical | tables per brief | netlist + datasheets ([tables](fab/electrical/TABLES.md)) | - | 5 blockers: 1.8 V pins pulled to 3.3 V (RESET, PMIC I2C), U7 stock 4, 26 MHz crystal +-30 ppm, AXP313A power-on defaults, bring-up access |
+| SCH1 | schematic | apply all of it at once | branch in `/media/NG/tau-fab/sch` | - | running |
 
 ## Schematic change set (apply once, on the winning layout)
 - R40 47k -> 45.3k C26980 (+3V3 = 3.42 V today if V_FB is 0.6 V; confirm in the SY8089 datasheet).
@@ -33,5 +35,9 @@ Fallback tag: `fallback-84fc3205` (board A).
 - Bring-up access (firmware/BRINGUP.md CR-1..CR-6): UART0 pads, FEL jumper, reset switch/pads, PWRON pads, rail test points. CR-5 (DRAM rail isolation pad): decide with the DCDC3 power-on default.
 - USB0 on TYPEC1 stays device + power input (as Pi Zero power port cannot source VBUS); USB1 on TYPEC2 is the host port.
 
+- All blockers and recommendations in [electrical/CHANGES.md](fab/electrical/CHANGES.md).
+- Firmware caps the CPU (OPP/thermal trips): unthrottled full load models at ~130 C.
+
 ## Open facts
-- No upstream HDMI driver/node for H616 in U-Boot 2026.10 or Linux 7.4: a picture needs a vendor or patched kernel (F1's finding, to be re-checked). Hardware HDMI still has to pass its gates.
+- H616 HDMI: not in mainline Linux 7.4 or U-Boot; Armbian and LibreELEC carry patches for current kernels (read, not built). BRINGUP.md section 7 needs that correction.
+- AP6212 stock 698, ANT1 43, U7 replaced by C2836598. Re-check on the order date.
