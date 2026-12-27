@@ -14,3 +14,10 @@ Rule: docs/BRIEF.md, "Changing an engineering limit". Nothing here covers connec
 | 9 | Vias on a USB line (`tools/test_usb_6l.py`) | exactly 2 on USB0 and USB1 | at most 2, equal on P and N, **now on all four ports** | Allwinner H616 Hardware Design Guide V1.0 s2.6, PDF p18: at most two | m1 4/4, 4/4, 2/2, 2/2: **USB0 and USB1 fail**. d1 3/2, 3/4, 3/3, 6/4: **all fail** | None: fewer vias are better |
 
 The earlier "~61 ohm DDR impedance accepted" note is **not** a waiver under this rule until its source and measurement are listed here.
+
+## Drafts, NOT applied
+No check uses these lines. They need a decision first.
+
+| Draft | Limit | Old | New | Source supporting the new value | Our calculated value | Risk at bring-up |
+|---|---|---|---|---|---|---|
+| D1 | Lowest +5V in the case "5 W at 150 mOhm" | 4.75 V (USB 2.0 high-power port) from a 5.0 V source | 4.75 V from a source with at least 5.07 V at its plug at 2.1 A | **None yet.** Raspberry Pi 15W USB-C Power Supply, product brief April 2024 p3: +5.1 V, 3.0 A, load regulation +/-5 %, line regulation +/-2 %. Its low end is below 5.07 V | All loads at peak, CPU at 1008 MHz: 4.79 V at 5.1 V nominal, but **4.52 V at -5 % and 4.41 V at -7 %**: fails | A 500 mA device on TYPEC2 and the HDMI sink may see too little at full load. The input stays at or under 2.20 A, below the lowest eFuse limit of 2.30 A |
