@@ -6,7 +6,7 @@ Fallback tag: `fallback-84fc3205` (board A).
 | Board | Open | DRC errors | Notes |
 |---|---|---|---|
 | D `d1/best` 23:11 | **14** (other 13, HDMI 1) | 0 | old schematic, 3313 stackup; about 9 are dropped-feature balls (agent's count); board.ddr 57 at 18 open (agent) |
-| M `m1/best2` 21:32 | 48 (all low-speed) | 0 | **new schematic**, 1080A widths; DDR, HDMI, USB, SD and power all connected; real gate failures listed under M2 |
+| M `m1/best2` 23:15 | 35 (power 5, SD 3, HDMI 1 = SCL, other 26) | 0 | rebuilt base, 1080A widths; antenna window clear, CPU neck fixed; board.ddr 10 (agent); 640e13b schematic not synced yet. The earlier 48-open save, with all critical nets closed, is in `m1/best2/prev_48open` |
 | A 84fc3205 | 22 | 0 | table below |
 
 M work in progress `m1/work/n6` (g3, agent's notes, not scored by the orchestrator): re-routed base, 380 open, DRC 0, antenna rebuilt with the right hand and window clear on 6 layers, CPU rail neck opened, **board.ddr 7 errors, 0 plane findings** (57 before).
@@ -61,6 +61,8 @@ Applied on branch fab/schematic. List and reasons: [electrical/CHANGES.md](fab/e
 
 - 27 Dec: DDR spacing to other groups stays 5 track widths; the 3w source (Allwinner H616 guide v1.0 s2.4) could not be opened. A7 (13.3 mm) and A13 (12.8 mm against 12.7) get fixed in copper.
 - 27 Dec: silkscreen clearance back to 0.10 mm; the project's 0.05 (9286ee6) had no waiver. To do on the winning board.
+
+- 27 Dec: **waiver 1 accepted**: DDR CA length spread 2.5 -> 10.0 mm, ps limit kept (docs/WAIVERS.md). BYTE0 (6.50 mm; reference 3.12 on that byte, 6.22 on its worst) and BYTE1 (1.72 of 1.25) are **not** waived: one time-limited copper attempt first.
 
 ## Schematic findings
 - Applied on fab/checks, under verification: Y3 supply slowed with RW22 10k + CW27 1 uF on net WL_LPO_VCC (Epson fastest rise 1 ms/V, +3V3 gives 0.36); CW23 -> 22 uF 10 V C86295; Y3 and RE2 maker lands. Boards must re-sync these.
