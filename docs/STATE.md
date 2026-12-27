@@ -2,12 +2,14 @@
 Orchestrator workspace: `/media/NG/tau-fab/` (AGENT.md = sub-agent context, one directory per experiment, `rea/` = pinned pipeline worktree).
 Fallback tag: `fallback-84fc3205` (board A).
 
-## Current best (27 Dec 22:19, opens and DRC only; scored by the orchestrator on copies)
+## Current best (27 Dec 23:11, opens and DRC only; scored by the orchestrator on copies)
 | Board | Open | DRC errors | Notes |
 |---|---|---|---|
-| D `d1/best` 22:13 | **18** (other 17, HDMI 1) | 0 | old schematic, 3313 stackup; about 9 are dropped-feature balls (agent's count); gates not run |
+| D `d1/best` 23:11 | **14** (other 13, HDMI 1) | 0 | old schematic, 3313 stackup; about 9 are dropped-feature balls (agent's count); board.ddr 57 at 18 open (agent) |
 | M `m1/best2` 21:32 | 48 (all low-speed) | 0 | **new schematic**, 1080A widths; DDR, HDMI, USB, SD and power all connected; real gate failures listed under M2 |
 | A 84fc3205 | 22 | 0 | table below |
+
+M work in progress `m1/work/n6` (g3, agent's notes, not scored by the orchestrator): re-routed base, 380 open, DRC 0, antenna rebuilt with the right hand and window clear on 6 layers, CPU rail neck opened, **board.ddr 7 errors, 0 plane findings** (57 before).
 
 Neither D nor M passes DDR + HDMI + SD + USB gates yet, so both stay alive.
 
@@ -46,7 +48,7 @@ Neither D nor M passes DDR + HDMI + SD + USB gates yet, so both stay alive.
 | W1 | electrical | tables per brief | netlist + datasheets ([tables](fab/electrical/TABLES.md)) | - | 5 blockers: 1.8 V pins pulled to 3.3 V (RESET, PMIC I2C), U7 stock 4, 26 MHz crystal +-30 ppm, AXP313A power-on defaults, bring-up access |
 | SCH1 | schematic | apply all of it at once | branch fab/schematic in `/media/NG/tau-fab/sch` | - | **applied**: ERC 0; firmware rebuilt with full DRAM training, pin check and 21/21 mutations pass; `sync_board.py` tested on a copy (parity 0). Board not synced |
 
-| T2 | checks | layout checks still describe the old schematic and front-side parts | branch fab/checks (17df474, 0e35e18), tests follow pins and faces | - | written; **reviewed: 01c2258 may merge, 0e35e18 and e26b8f3 need fixes first; nothing merged**. Review: e26b8f3 loosened DDR_CTRL tolerance 15 -> 50 mm, CK pair 0.75 -> 2.0 ps, DQS pair 1.5 -> 2.0 ps, group spacing 5w -> 3w with no waiver (being restored); the generator read limits from the file it verifies, took expected supply balls from the schematic and re-approved edited checklists; slot-ring, drill-edge and BGA land-to-track checks were lost; antenna check accepts ANT1 turned 180 degrees and a 6 mm CW29 stub. Error counts for critical.json below are therefore provisional. Synced unrouted scratch board: 13 failed / 35 passed. Findings for the layout: CS9.2 0.047 mm from a track (needs 0.10), five control routes 0.004-0.05 mm over budget and SD spread 136.05 of 136 ps on 1080A, In2 USB pair ~100 ohm (needs ~0.12 mm tracks). rea/critical.json rebuilt for this board by `tools/rescope/make_critical.py` (e26b8f3, not yet reviewed; 517 -> 426 errors on the scratch board, 287 on a copy of m1/best2: 167 real, 94 missing evidence, 26 the gate cannot judge). 13 older ten-layer tests still need rewriting or retiring |
+| T2 | checks | layout checks still describe the old schematic and front-side parts | branch fab/checks (17df474, 0e35e18), tests follow pins and faces | - | written; **reviewed; fixes pushed as e26b8f3..640e13b and now being verified by the reviewer; nothing merged**. First review: e26b8f3 loosened DDR_CTRL tolerance 15 -> 50 mm, CK pair 0.75 -> 2.0 ps, DQS pair 1.5 -> 2.0 ps, group spacing 5w -> 3w with no waiver (being restored); the generator read limits from the file it verifies, took expected supply balls from the schematic and re-approved edited checklists; slot-ring, drill-edge and BGA land-to-track checks were lost; antenna check accepts ANT1 turned 180 degrees and a 6 mm CW29 stub. Error counts for critical.json below are therefore provisional. Synced unrouted scratch board: 13 failed / 35 passed. Findings for the layout: CS9.2 0.047 mm from a track (needs 0.10), five control routes 0.004-0.05 mm over budget and SD spread 136.05 of 136 ps on 1080A, In2 USB pair ~100 ohm (needs ~0.12 mm tracks). rea/critical.json rebuilt for this board by `tools/rescope/make_critical.py` (e26b8f3, not yet reviewed; 517 -> 426 errors on the scratch board, 287 on a copy of m1/best2: 167 real, 94 missing evidence, 26 the gate cannot judge). 13 older ten-layer tests still need rewriting or retiring |
 
 ## Decisions
 - 27 Dec: RE2 back to 1.33k (C166360). 1.21k allowed 3.127 A worst case against the 3 A ceiling; 1.33k tops out at 2.845 A in power_screen (2.76 A in TABLES.md counts only the +/-10 % limit accuracy). The ceiling is unchanged. Done in 01c2258 on fab/checks; ERC 0 there.
@@ -57,10 +59,12 @@ Applied on branch fab/schematic. List and reasons: [electrical/CHANGES.md](fab/e
 - USB0 on TYPEC1 stays device + power input; USB1 on TYPEC2 is the host port.
 - Firmware should cap the CPU (OPP/thermal trips): unthrottled full load models at ~130 C.
 
-## Open schematic findings (from T2, to decide)
-- +3V3 rises at about 0.36 ms/V; Epson asks 1-10 ms/V for Y3 (TG-3541CE).
-- CW23 is rated 6.3 V against a 10 V requirement. Y3's land differs from Epson's. RE2's land differs from RALEC's.
-- The 5 W load case has no headroom at the input limit.
+- 27 Dec: DDR spacing to other groups stays 5 track widths; the 3w source (Allwinner H616 guide v1.0 s2.4) could not be opened. A7 (13.3 mm) and A13 (12.8 mm against 12.7) get fixed in copper.
+- 27 Dec: silkscreen clearance back to 0.10 mm; the project's 0.05 (9286ee6) had no waiver. To do on the winning board.
+
+## Schematic findings
+- Applied on fab/checks, under verification: Y3 supply slowed with RW22 10k + CW27 1 uF on net WL_LPO_VCC (Epson fastest rise 1 ms/V, +3V3 gives 0.36); CW23 -> 22 uF 10 V C86295; Y3 and RE2 maker lands. Boards must re-sync these.
+- OPEN: 5 W load case fails at 150 mOhm (4.716 V against 4.75 V). A 1008 MHz / 0.95 V CPU cap passes by about 4 mV, but not with every load at peak. Needs a firmware cap (not implemented) and a decision on simultaneous loads.
 
 ## Open facts
 - H616 HDMI: not in mainline Linux 7.4 or U-Boot; Armbian and LibreELEC carry patches for current kernels (read, not built).
