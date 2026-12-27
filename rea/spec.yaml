@@ -87,8 +87,7 @@ fidelity:
     implement: pcb
     source: photo
     confidence: high
-    notes: Top edge (+Y) center-left USB-C receptacle (USB1 Host 5V VBUS source via SY6280AAC + Q2/Q3); edge cutout faces
-      +Y
+    notes: Top edge (+Y) center-left USB-C receptacle (USB1 Host 5V VBUS source via U4 TPS22950); edge cutout faces +Y
   - id: F_MINI_HDMI
     name: Mini-HDMI Type-C video port (HDMI1)
     kind: port
@@ -131,8 +130,8 @@ fidelity:
     source: photo
     confidence: high
     notes: Left edge (-X) 24-pin 0.5mm pitch FPC connector; edge cutout faces -X
-  - id: F_UFL_ANT
-    name: IPEX / U.FL RF antenna receptacle (ANT1)
+  - id: F_ANT
+    name: 2.4 GHz chip antenna (ANT1)
     kind: other
     view: front
     center_mm:
@@ -144,7 +143,8 @@ fidelity:
     implement: pcb
     source: photo
     confidence: high
-    notes: Upper-left vertical snap-on U.FL coaxial antenna receptacle (+Z top face access)
+    notes: Johanson 2450AT07A0100001T on the top edge, in place of the coaxial receptacle of the photo. Position and size
+      here are those of the photo
   - id: F_GPIO40
     name: 40-pin 2x20 2.54mm GPIO header (DP40)
     kind: port
@@ -181,41 +181,39 @@ fab:
 electrical:
   ddr_rules: micron-tn4113-ddr3
   mcu: Allwinner H616 (TFBGA-284 14x12 mm 0.65 mm pitch, LCSC C5365289; H618 pin-compatible)
-  power: 'USB-C 5V power input on TYPEC1 (USB0 OTG/FEL, dual 5.1k Rd pull-downs) -> AXP313A PMIC (U2, QFN-20, LCSC C5365290:
-    DCDC1 0.9V VDD-GPU/SYS, DCDC2 0.9-1.1V VDD-CPU, DCDC3 1.1V LPDDR4 power rail +1V1_VCC_DRAM [strictly a power net, never
-    assigned a DDR signal role; group/name as power so board.ddr does not flag it], ALDO1 1.8V VDD18-LPDDR/AVCC/PLL/WIFI-IO,
-    DLDO1 3.3V VCC-IO/USB/EPHY) + SY8089AAC 2A synchronous buck (U3, SOT-23-5, LCSC C5187495: 3.3V VDD33 for Wi-Fi/MicroSD/40-pin
-    GPIO) + SY6280AAC CC-attach gated USB1 Host 5V VBUS source switch on TYPEC2 (U4, SOT-23-5, LCSC C55136 with AO3401A P-MOSFETs
-    Q2/Q3, LCSC C15127).'
+  power: 'USB-C 5V power input on TYPEC1 (USB0 OTG/FEL, dual 5.1k Rd pull-downs) -> TPS259470 eFuse (U6, 2.51 A nominal limit,
+    RE2 1.33k) -> +5V. AXP313A PMIC (U2): DCDC1 0.9V VDD-GPU/SYS, DCDC2 0.9-1.1V VDD-CPU, DCDC3 1.35V DDR3L rail +1V35_VCC_DRAM
+    (a power net, never a DDR signal role), ALDO1 1.8V AVCC/PLL, DLDO1 3.3V VCC-IO/USB/EPHY. SY8089AAC buck (U3): 3.32V +3V3
+    for Wi-Fi, MicroSD, flash and the headers. TPS22950 switches: U4 for USB1 host VBUS on TYPEC2, enabled by U7 (TUSB320LI)
+    through Q2, and U5 for HDMI 5V.'
   blocks:
   - id: power_pmic
-    purpose: 5V power distribution, AXP313A triple buck + dual LDO PMIC (U2) with 3x 1.0uH 2520 power inductors (LP1..LP3)
-      on PL0/PL1 S-TWI, and SY8089AAC 3.3V 2A auxiliary buck regulator (U3) with 2.2uH inductor (L2) and 232K/49.9K feedback.
+    purpose: 5V input limit (U6), AXP313A triple buck + dual LDO PMIC (U2) with three 1.0uH 2520 inductors (LP1..LP3) on PL0/PL1
+      S-TWI, and SY8089AAC 3.3V 2A buck (U3) with 2.2uH inductor (L2) and 45.3k/10k 0.1 % feedback.
     key_parts:
     - U2
     - U3
+    - U6
     - LP1
     - LP2
     - LP3
     - L2
+    - R40
+    - R41
     reference: reference-schematic.pdf Sheet 4 (power_pmic.kicad_sch)
   - id: soc_core_clock_flash
     purpose: Allwinner H616/H618 TFBGA-284 SoC core (U1, LCSC C5365289), 24MHz 12pF 2016 crystal oscillator (XS1), AP-RESET
-      RC delay, HDMI 150K 1% / SZQ 240R 1% reference resistors, and 16MB W25Q128JVSIQ SPI0 NOR boot flash
-      (U61) on PC0/PC2/PC3/PC4.
+      RC delay, HDMI 150K 1% / SZQ 240R 1% reference resistors, and 16MB W25Q128JVSIQ SPI0 NOR boot flash (U61) on PC0/PC2/PC3/PC4.
     key_parts:
     - U1
     - XS1
     - U61
     - RD5
     reference: reference-schematic.pdf Sheets 1-2 (soc_core_clock_flash.kicad_sch)
-  - id: lpddr4_memory
-    purpose: 32-bit 1 GB LPDDR4 SDRAM subsystem (Micron MT53E256M32D2DS-053 WT:B VFBGA-200, UD1) wired to H616/H618 SDRAM
-      controller with 240R 1% ZQ calibration resistors (RD3, RD4), 2x 100K ODT_CA pull-ups (RD1, RD2), and high-density under-BGA
-      decoupling between via rows. Both U1 and UD1 escape via dog-bone fan-out with 0.09 mm neck-down inside the BGA ball
-      fields only (widening to class width at the field edge) across F.Cu, In2.Cu, In3.Cu, and B.Cu, using POFV via-in-pad
-      only where no dog-bone fits. The 1.1V supply rail (+1V1_VCC_DRAM) is strictly a power rail routed with power-layer zones
-      and short stubs (never assigned a DDR signal role; fix group/naming so board.ddr treats it as power).
+  - id: ddr3_memory
+    purpose: 16-bit 512 MB DDR3L SDRAM (Samsung K4B4G1646E-BYMA, FBGA-96, UD1), one device, point to point from U1. 240R 1%
+      ZQ resistor (RD1), 1k/1k VREF divider (RD2, RD3), 100R clock termination (RD4), 10k reset pull-down (RD6). U1 has its
+      own 240R ZQ (RD5). Rail +1V35_VCC_DRAM on In4.Cu. The ball swap follows two working H616 DDR3 boards (tools/rescope/ddr3_map.py).
     key_parts:
     - U1
     - UD1
@@ -223,48 +221,60 @@ electrical:
     - RD2
     - RD3
     - RD4
-    reference: reference-schematic.pdf Sheet 3 (lpddr4_memory.kicad_sch)
+    - RD5
+    - RD6
+    reference: hardware/ddr3_memory.kicad_sch, docs/rescope
   - id: hdmi_sd_gpio_fpc
-    purpose: Mini-HDMI Type-C transmitter interface (HDMI1, A71-05H4-111N1) with B5819WS DDC/5V backdrive protection (D16,
-      D17), MicroSD card slot (TF1) with 2SK3018 card-detect reset (Q1), 40-pin 2x20 2.54mm GPIO header (DP40), and 24-pin
+    purpose: Mini-HDMI Type-C transmitter interface (HDMI1, A71-05H4-111N1) with its own 5V switch (U5), 2SK3018 DDC level
+      shifters (Q4, Q5) and a B5819WS on CEC (D17), MicroSD card slot (TF1), 40-pin 2x20 2.54mm GPIO header (DP40), and 24-pin
       0.5mm FPC expansion connector (J1) carrying USB2/3, LRADC, PWRON, CIR-RX, +5V, +3V3 and GND.
     key_parts:
     - HDMI1
+    - U5
     - TF1
-    - Q1
     - DP40
     - J1
-    - D16
+    - Q4
+    - Q5
     - D17
     reference: reference-schematic.pdf Sheet 5 (hdmi_sd_gpio_fpc.kicad_sch)
   - id: usbc_leds_wifi
-    purpose: Dual USB-C receptacles (TYPEC1 USB0 OTG with 5.1K CC1/CC2 pull-downs, AZ5825-01F VBUS ESD ED2, and PESD24VF1BLYL
-      CC ESD ED3/ED4; TYPEC2 USB1 Host with 36K CC pull-ups and CC-attach gated SY6280AAC VBUS switch U4 + Q2/Q3), status
-      LEDs (D1 red, D2 green), and AP6256 Wi-Fi 5 + BT 5.0 SDIO/UART/PCM module (U60) with U.FL antenna connector (ANT1).
+    purpose: Dual USB-C receptacles (TYPEC1 USB0 OTG with 5.1K CC1/CC2 pull-downs and PESD24VF1BLYL clamps ED2..ED4; TYPEC2
+      USB1 host with the TUSB320LI CC controller U7 and VBUS switch U4), and status LEDs (D1 red, D2 green).
     key_parts:
     - TYPEC1
     - TYPEC2
     - U4
+    - U7
     - Q2
-    - Q3
     - ED2
     - ED3
     - ED4
     - D1
     - D2
-    - U60
-    - ANT1
-    - LW1
     reference: reference-schematic.pdf Sheets 6-7 (usbc_leds_wifi.kicad_sch)
+  - id: wifi_ap6212
+    purpose: AMPAK AP6212 Wi-Fi 4 + BT 4.1 module (UW1) on SDIO and UART, 26MHz crystal (YW1), 32.768kHz oscillator (Y3) with
+      a supply filter (RW22, CW27), core buck inductor (LW1), and the chip antenna (ANT1) behind R10.
+    key_parts:
+    - UW1
+    - YW1
+    - Y3
+    - RW22
+    - CW27
+    - LW1
+    - R10
+    - ANT1
+    reference: hardware/wifi_ap6212.kicad_sch
   nets_must_connect:
-  - - U1.T20
-    - UD1.G2
-  - - U1.T21
-    - UD1.H2
   - - U1.T14
-    - UD1.J8
+    - UD1.J7
   - - U1.U14
-    - UD1.J9
+    - UD1.K7
+  - - U1.P18
+    - UD1.N3
+  - - U1.V15
+    - UD1.K9
   - - U1.D1
     - U61.1
   - - U1.B1
@@ -397,8 +407,8 @@ electrical:
     kind: length_match
     tolerance_mm: 15.0
     max_vias: 2
-    source: 'RESET is static and VREF is a DC reference (H616 guide: VREF 4W from other nets). No matching needed. 15 mm is the
-      limit of the ten-layer board for its slow control nets, kept so that they stay short'
+    source: 'RESET is static and VREF is a DC reference (H616 guide: VREF 4W from other nets). No matching needed. 15 mm is
+      the limit of the ten-layer board for its slow control nets, kept so that they stay short'
   - name: HDMI_TMDS
     board: main
     nets:
@@ -459,7 +469,7 @@ board:
     min_copper_edge_clearance_mm: 0.3
     bga_fanout_style: dogbone
     bga_via_in_pad_pofv: false
-    bga_min_bore_clearance_mm: 0.10
+    bga_min_bore_clearance_mm: 0.1
     pofv_via_drill_mm: 0.15
     pofv_via_diameter_mm: 0.35
     refill_zones_before_drc: true
@@ -559,15 +569,15 @@ board:
     mates: -x
     mates_source: 05A20L24P 24P 0.5mm FPC datasheet (LCSC C5362158)
   - ref: ANT1
-    role: IPEX / U.FL RF Coaxial Receptacle
+    role: 2.4 GHz chip antenna
     side: top
     x_mm: 2.8
     y_mm: 7.61
     rot_deg: 180.0
     tolerance_mm: 1.5
-    feature: F_UFL_ANT
+    feature: F_ANT
     mates: up
-    mates_source: Hirose U.FL-R-SMT-1 / IPEX datasheet (LCSC C88374)
+    mates_source: Johanson 2450AT07A0100001T data sheet (LCSC C17531353)
   - ref: DP40
     role: 40-Pin 2x20 2.54mm GPIO Header
     side: top
@@ -586,7 +596,7 @@ board:
     rot_deg: 90.0
     tolerance_mm: 2.0
   - ref: UD1
-    role: Micron 1GB LPDDR4 SDRAM (VFBGA-200)
+    role: Samsung 512MB DDR3L SDRAM (FBGA-96)
     side: top
     x_mm: 43.0
     y_mm: 15.0
@@ -606,8 +616,8 @@ board:
     y_mm: 5.8
     rot_deg: 0.0
     tolerance_mm: 2.0
-  - ref: U60
-    role: AMPAK AP6256 Wi-Fi 5 + BT 5.0 Module
+  - ref: UW1
+    role: AMPAK AP6212 Wi-Fi 4 + BT 4.1 Module
     side: top
     x_mm: 11.15
     y_mm: 16.55
@@ -621,7 +631,7 @@ board:
     rot_deg: 90.0
     tolerance_mm: 2.0
   - ref: U61
-    role: Winbond W25Q128JVSIQ 16MB SPI0 NOR Flash (relocated on B.Cu out from under UD1 DRAM ball field, near U1 SPI0 balls)
+    role: Winbond W25Q128JVPIQ 16MB SPI0 NOR Flash, near the SPI0 balls of U1
     side: bottom
     x_mm: 18.5
     y_mm: 20.0
@@ -636,11 +646,144 @@ bom:
   description: Allwinner H616 TFBGA-284 0.65mm pitch SoC (drop-in pin-compatible with H618)
 - refs:
   - UD1
-  role: 1GB LPDDR4 SDRAM (256Mx32, VFBGA-200)
-  mpn: MT53E256M32D2DS-053 WT:B
-  lcsc: C2838451
-  footprint: lcsc:FBGA-200_L14.5-W10.0_RS512M32LM4D2BDS-53BT
-  description: Micron 1GB (8Gb, 256Mx32) dual-channel LPDDR4 SDRAM VFBGA-200 0.65mm pitch
+  role: 512MB DDR3L SDRAM (256Mx16, FBGA-96)
+  mpn: K4B4G1646E-BYMA
+  lcsc: C2940213
+  footprint: lcsc:TFBGA-96_L13.0-W7.5-R16-C6-P0.80-TL
+  description: Samsung 4Gb x16 DDR3L-1866, 1.35V, 0.8mm pitch
+- refs:
+  - U3
+  role: 3.3V 2A Synchronous Buck Regulator
+  mpn: SY8089AAC
+  lcsc: C5187495
+  footprint: lcsc:Silergy_SY8089AAC
+  description: Silergy 5.5V 2A synchronous step-down converter
+- refs:
+  - U4
+  - U5
+  role: 'Current-limited 5V switches: USB1 host VBUS and HDMI 5V'
+  mpn: TPS22950YBHR
+  lcsc: C3230039
+  footprint: lcsc:TI_YBH0006_C02
+  description: TI TPS22950, limits set by R45 and RH12
+- refs:
+  - U6
+  role: 5V input eFuse
+  mpn: TPS259470ARPWR
+  lcsc: C3662799
+  footprint: lcsc:VQFN-10_L2.0-W2.0-P0.45-TL
+  description: TI TPS259470, limit set by RE2
+- refs:
+  - RE2
+  role: Input current limit resistor
+  mpn: RTT011331FTH
+  lcsc: C166360
+  footprint: lcsc:R_Yageo_RC0201
+  description: RALEC 1.33k 1% 0201
+- refs:
+  - U7
+  role: USB-C CC controller for the host port
+  mpn: TUSB320LIRWBR
+  lcsc: C2836598
+  footprint: tau_zero:TUSB320LAI_RWB0012A_TI
+  description: TI TUSB320LI, DFP by strap
+- refs:
+  - U61
+  role: 16MB SPI NOR Boot Flash
+  mpn: W25Q128JVPIQ
+  lcsc: C190862
+  footprint: lcsc:WSON-8_L6.0-W5.0-P1.27-BL-EP
+  description: Winbond 128Mbit (16MB) 3.3V Serial NOR Flash WSON-8
+- refs:
+  - UW1
+  role: Wi-Fi 4 (802.11n 2.4 GHz) + Bluetooth 4.1 Module
+  mpn: AP6212
+  lcsc: C2798300
+  footprint: tau_zero:AP6212_12x12_P0.90_AMPAK
+  description: AMPAK AP6212 12x12mm SDIO/UART module
+- refs:
+  - Y3
+  role: 32.768kHz clock of the radio
+  mpn: TG-3541CE 32.7680KXA3
+  lcsc: C1987384
+  footprint: lcsc:OSC_Epson_TG-3541CE
+  description: Epson TCXO, 3.2x2.5mm
+- refs:
+  - YW1
+  role: 26MHz 16pF Crystal of the radio
+  mpn: X3S026000BG1S-HU
+  lcsc: C136078
+  footprint: lcsc:CRYSTAL-SMD_4P-L3.2-W2.5-BL
+  description: 3225 26MHz 16pF +-10ppm
+- refs:
+  - LP1
+  - LP2
+  - LP3
+  role: 1.0uH 2520 Power Inductor
+  mpn: DFE252012F-1R0M=P2
+  lcsc: C435392
+  footprint: lcsc:Murata_DFE252012F_2520
+  description: Murata 1.0uH 2520 inductor for AXP313A DCDC1..3
+- refs:
+  - L2
+  role: 2.2uH 2520 Power Inductor
+  mpn: HEI252012A-2R2M-Q8
+  lcsc: C412888
+  footprint: lcsc:Chilisin_HEI252012A
+  description: Chilisin 2.2uH inductor for the 3.3V buck
+- refs:
+  - LW1
+  role: 4.7uH 2520 Power Inductor
+  mpn: PNLS252010-4R7M
+  lcsc: C2849424
+  footprint: lcsc:IND-SMD_L2.5-W2.0-B
+  description: 4.7uH inductor for the core buck of the radio
+- refs:
+  - TYPEC1
+  - TYPEC2
+  role: USB Type-C 16-Pin SMD Receptacle
+  mpn: TYPE-C-31-M-12
+  lcsc: C165948
+  footprint: tau_zero:HRO_TYPE-C-31-M-12
+  description: Korean Hroparts 16-pin USB 2.0 Type-C right-angle SMD receptacle
+- refs:
+  - ANT1
+  role: 2.4 GHz chip antenna
+  mpn: 2450AT07A0100001T
+  lcsc: C17531353
+  footprint: lcsc:ANT-SMD_4P-L1.0-W0.5_2450AT07A0100001T
+  description: Johanson 1.0x0.5mm chip antenna
+- refs:
+  - ED2
+  - ED3
+  - ED4
+  role: 24V ESD diode on VBUS and the CC lines of TYPEC1
+  mpn: PESD24VF1BLYL
+  lcsc: C2443373
+  footprint: tau_zero:PESD24VF1BL_SOD882_Nexperia
+  description: Nexperia 24V 0.3pF ground-referenced ESD diode
+- refs:
+  - D17
+  role: 40V 1A SOD-323 Schottky Barrier Diode
+  mpn: B5819WS
+  lcsc: C22624
+  footprint: lcsc:SOD-323_L1.8-W1.3-LS2.5-RD
+  description: Schottky diode in the CEC pull-up
+- refs:
+  - Q4
+  - Q5
+  role: N-Channel MOSFET (SOT-323)
+  mpn: 2SK3018T106
+  lcsc: C113315
+  footprint: lcsc:SOT-323_L2.0-W1.3-P1.30-LS2.1-TR
+  description: ROHM 2SK3018T106 30V 100mA, HDMI DDC level shifters
+- refs:
+  - Q2
+  role: P-Channel MOSFET (SOT-23)
+  mpn: AO3401A
+  lcsc: C15127
+  footprint: lcsc:SOT-23_L2.9-W1.3-P1.90-LS2.4-BR
+  description: AO3401A 30V, inverts ID of U7 for U4
 - refs:
   - U2
   role: Power Management IC (QFN-20)
@@ -649,65 +792,12 @@ bom:
   footprint: lcsc:QFN-20_L3.0-W3.0-P0.40-BL-EP1.7
   description: X-Powers AXP313A triple buck + dual LDO PMIC for H616/H618
 - refs:
-  - U3
-  role: 3.3V 2A Synchronous Buck Regulator
-  mpn: SY8089AAC
-  lcsc: C5187495
-  footprint: lcsc:SOT-23-5_L2.9-W1.6-P0.95-LS2.8-BL
-  description: Silergy 5.5V 2A 1.5MHz synchronous step-down converter
-- refs:
-  - U4
-  role: USB1 Host 5V Current-Limited Power Switch
-  mpn: SY6280AAC
-  lcsc: C55136
-  footprint: lcsc:SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BL
-  description: Silergy 5.5V 2A current-limited high-side VBUS load switch for TYPEC2 USB1 host
-- refs:
-  - U61
-  role: 16MB SPI NOR Boot Flash
-  mpn: W25Q128JVSIQ
-  lcsc: C97521
-  footprint: lcsc:SOIC-8_L5.3-W5.3-P1.27-LS8.0-BL
-  description: Winbond 128Mbit (16MB) 3.3V Serial NOR Flash SOIC-8 208mil (JLCPCB Basic)
-- refs:
-  - U60
-  role: Wi-Fi 5 (802.11ac) + Bluetooth 5.0 Module
-  mpn: AP6256
-  lcsc: C5248079
-  footprint: lcsc:QFN-44_L12.0-W12.0-P0.90-TL_AP6256
-  description: AMPAK AP6256 / AW859A footprint-compatible 44-pin 12x12mm SDIO/UART Wi-Fi+BT module
-- refs:
   - XS1
   role: 24MHz 12pF 10ppm SMD Crystal
   mpn: X201624MOB4SI
   lcsc: C5210655
   footprint: lcsc:CRYSTAL-SMD_4P-L2.0-W1.6-BL
   description: YXC 24MHz 12pF +-10ppm 2016 4-pad SMD crystal oscillator
-- refs:
-  - LP1
-  - LP2
-  - LP3
-  role: 1.0uH 2520 Power Inductor
-  mpn: WPN252012H1R0MT
-  lcsc: C98348
-  footprint: lcsc:IND-SMD_L2.5-W2.0_WPN252012H
-  description: Sunlord 1.0uH 20% 3A 2520 power inductor for AXP313A DCDC1..3
-- refs:
-  - L2
-  - LW1
-  role: 2.2uH 2520 Power Inductor
-  mpn: WPN252012H2R2MT
-  lcsc: C98350
-  footprint: lcsc:IND-SMD_L2.5-W2.0_WPN252012H
-  description: Sunlord 2.2uH 20% 2520 power inductor for SY8089AAC 3.3V buck and AP6256 LPO buck
-- refs:
-  - TYPEC1
-  - TYPEC2
-  role: USB Type-C 16-Pin SMD Receptacle
-  mpn: TYPE-C-31-M-12
-  lcsc: C165948
-  footprint: lcsc:USB-C_SMD-TYPE-C-31-M-12_1
-  description: Korean Hroparts 16-pin USB 2.0 Type-C right-angle SMD receptacle
 - refs:
   - HDMI1
   role: Mini-HDMI Type-C 19-Pin SMD Receptacle
@@ -730,57 +820,12 @@ bom:
   footprint: lcsc:FPC-SMD_24P-P0.50_05A20L24P
   description: 24-pin 0.5mm pitch bottom-contact horizontal FPC connector
 - refs:
-  - ANT1
-  role: IPEX / U.FL Coaxial RF Receptacle
-  mpn: U.FL-R-SMT-1(80)
-  lcsc: C88374
-  footprint: lcsc:RF-SMD_FRF05002-JSS103M
-  description: Hirose 50 ohm SMD U.FL / IPEX Generation-1 coaxial antenna receptacle
-- refs:
   - DP40
   role: 40-Pin 2x20 2.54mm GPIO Pin Header
   mpn: 2.54mm 2*20PStraight Pin Header
   lcsc: C50980
   footprint: lcsc:HDR-TH_40P-P2.54-V-M-R2-C20-S2.54
   description: BOOMELE 2x20 2.54mm pitch vertical through-hole male pin header
-- refs:
-  - ED2
-  role: 5V VBUS Bidirectional ESD Protection Diode
-  mpn: AZ5825-01F
-  lcsc: C2905641
-  footprint: lcsc:DFN-2L_L1.0-W0.6-P0.65-BI
-  description: 5V DFN1006-2 bidirectional ESD suppressor on VBUS
-- refs:
-  - ED3
-  - ED4
-  role: 24V CC-Line Low-Capacitance ESD Protection Diode
-  mpn: PESD24VF1BLYL
-  lcsc: C2443373
-  footprint: lcsc:DFN1006-2L_L1.0-W0.6-P0.60-BI
-  description: Nexperia 24V 0.3pF DFN1006-2 ground-referenced ESD diode on TYPEC1 CC1/CC2
-- refs:
-  - D16
-  - D17
-  role: 40V 1A SOD-323 Schottky Barrier Diode
-  mpn: B5819WS
-  lcsc: C22624
-  footprint: lcsc:SOD-323_L1.8-W1.3-LS2.5-RD
-  description: Changjiang Electronics B5819WS SOD-323 Schottky diode for HDMI 5V/DDC isolation
-- refs:
-  - Q1
-  role: N-Channel MOSFET (SOT-323)
-  mpn: 2SK3018T106
-  lcsc: C113315
-  footprint: lcsc:SOT-323_L2.0-W1.3-P1.30-LS2.1-TR
-  description: ROHM 2SK3018T106 30V 100mA N-channel MOSFET for MicroSD card-detect reset
-- refs:
-  - Q2
-  - Q3
-  role: P-Channel MOSFET (SOT-23)
-  mpn: AO3401A
-  lcsc: C15127
-  footprint: lcsc:SOT-23_L2.9-W1.3-P1.90-LS2.4-BR
-  description: Alpha & Omega AO3401A 30V P-channel MOSFETs for TYPEC2 CC-attach detection (JLCPCB Basic)
 - refs:
   - D1
   role: Red Status LED (0402)
@@ -867,49 +912,31 @@ requirements:
   quantity: 65.0 x 30.0 mm, R=3.0 mm, hardware/ single source of truth
 - id: R2_SCHEMATIC_TOPOLOGY
   text: Match public reference schematic PDF so mainline Linux (sun50i-h618 Zero 2W DTS) and U-Boot run unmodified
-  how_met: 'Complete hierarchical schematic in hardware/ (hardware/tau-zero-rpi-clone.kicad_sch + 5 sub-sheets: power_pmic,
-    soc_core_clock_flash, lpddr4_memory, hdmi_sd_gpio_fpc, usbc_leds_wifi) preserving exact Allwinner H616/H618 ball assignments,
-    AXP313A PL0/PL1 I2C and rail tree, 32-bit LPDDR4 mapping, SPI0 NOR flash, SDIO1 Wi-Fi, Mini-HDMI, USB0 FEL OTG / USB1
-    Host, and 24-pin/40-pin I/O, with unused wrong-SoC reference files removed.'
-  quantity: Top sheet + 5 hierarchical sub-sheets, 152 components, 0 ERC errors
+  how_met: 'Complete hierarchical schematic in hardware/ (hardware/tau-zero-rpi-clone.kicad_sch + 6 sub-sheets: power_pmic,
+    soc_core_clock_flash, ddr3_memory, hdmi_sd_gpio_fpc, usbc_leds_wifi, wifi_ap6212): Allwinner H616/H618 ball assignments,
+    AXP313A PL0/PL1 I2C and rail tree, 16-bit DDR3L mapping, SPI0 NOR flash, SDIO1 Wi-Fi, Mini-HDMI, USB0 FEL OTG / USB1 Host,
+    and 24-pin/40-pin I/O. Memory and radio differ from the reference: firmware/BRINGUP.md lists the changes.'
+  quantity: Top sheet + 6 hierarchical sub-sheets, 0 ERC errors
 - id: R3_6LAYER_IMPEDANCE_POFV
   text: 6-layer PCB with controlled impedance, JLCPCB 0.09 mm / 0.20 mm rules, dog-bone/POFV BGA escape, and senior-grade
     high-speed routing
-  how_met: Configured JLCPCB 6-layer stackup JLC06161H-1080A (1.6 mm, 0.0764 mm 1080 outer prepregs) with L2 (In1.Cu) and L5
-    (In4.Cu) planes, project min_clearance = 0.09 mm, min_track_width = 0.09 mm, and min_hole_clearance = 0.20 mm in hardware/tau-zero-rpi-clone.kicad_pro
-    with no silenced DRC rules. Routing continues from the current hardware/tau-zero-rpi-clone.kicad_pcb and rea/routing-plan.yaml
-    on rea-hardware v175 (plan, planes, and fanout are complete; DDR_CK, DDR_CA, DDR_CKE, DDR_CTRL, and DDR_DQS0..3 are already
-    routed and must be kept; next step is critical) following .copperpilot/skills/hs-routing/SKILL.md in strict order (plan
-    -> planes -> fanout -> critical -> tune -> rest -> pours -> review). Both U1 (H616) and UD1 (LPDDR4) escape on F.Cu +
-    In2.Cu + In3.Cu + B.Cu using dog-bone fan-out with neck-down to 0.09 mm inside BGA ball fields only (widening to class
-    width at the field edge) and POFV via-in-pad only where no dog-bone fits, after moving U61 on B.Cu out from under UD1's
-    ball field to near U1's SPI0 balls. Before running byte-lane routing, plan the UD1 DRAM breakout as a whole (assigning
-    each remaining DQ/DM ball's escape channel and layer from the ball map and rea-hw escape so no lane walls in another),
-    then route each lane and rip up (rea-hw unroute --nets) only nets that block a ball; if a lane cannot escape on its planned
-    layer, move it to the other planned byte-lane layer and document the reason in rea/routing-plan.yaml. Move or rotate ESD
-    parts ED5 and ED15 at their connectors so each HDMI_TMDS and USB_DIFF pair flows straight through its ESD pads to the
-    connector without being walled in by ESD pads or U1 breakout, then route HDMI_TMDS and USB_DIFF. Leave HS net-class widths
-    for impedance unchanged (hs-route necks them down near the BGAs). Run rea-hw hs-route at the default 0.025 mm grid (never
-    coarser --res 0.05/0.1, never autorouted, no staircases); hs-route writes each group as soon as it is routed and stops
-    cleanly after --max-seconds (default 600, so rerun to continue and never wrap in a short timeout). Never restore hardware/*.pre-hsroute.kicad_pcb
-    or *.pre-unroute.kicad_pcb. Mark step 'critical' done only when every high-speed net is routed and board.route_quality
-    has no errors; then tune only after topology is final, then route remaining slow nets with rea-hw route (FreeRouting leaves
-    HS_* classes untouched) followed by zone refill, GND stitching vias, and full DRC/route_quality/routing_plan verification.
-    +1V1_VCC_DRAM remains strictly a power rail. Spec 50 ohm SE DDR impedance target is retained (report board.ddr 40 ohm
-    impedance findings in README.md as a known deviation; do not widen tracks inside the ball field).
-  quantity: 6 copper layers, 0.09 mm track/space, 0.20 mm hole clearance, dog-bone + POFV fallback, 0 DRC & route_quality
-    errors
+  how_met: JLCPCB 6-layer stackup JLC06161H-1080A (1.6 mm, 0.0764 mm 1080 outer prepregs), through vias only. In1.Cu and In3.Cu
+    carry GND, In4.Cu carries power, F.Cu, In2.Cu and B.Cu carry signals. Project min_clearance = 0.09 mm, min_track_width
+    = 0.09 mm and min_hole_clearance = 0.20 mm in hardware/tau-zero-rpi-clone.kicad_pro with no silenced DRC rules. DDR3L
+    is 50 ohm single-ended and 100 ohm differential.
+  quantity: 6 copper layers, 0.09 mm track/space, 0.20 mm hole clearance, 0 DRC & route_quality errors
 - id: R4_JLCPCB_SOURCING
   text: 100% live-stocked JLCPCB / LCSC components with real footprints/3D models and non-empty fab deliverables from hardware/
-  how_met: Every placed part uses a live in-stock LCSC part and its exact lcsc:* footprint and STEP model (Allwinner H616
-    C5365289, Micron 1GB LPDDR4 C2838451, AXP313A C5365290, SY8089AAC C5187495, SY6280AAC C55136, W25Q128JVSIQ C97521, AP6256
-    C5248079, A71-05H4-111N1 C2682170, X201624MOB4SI C5210655, DP40 C50980), with Gerbers, drill, BOM, and CPL regenerated
-    into fab/ from the DRC-clean hardware/tau-zero-rpi-clone.kicad_pcb (hardware/ is the single source of truth; delete the
-    stale workspace-root tau-zero-rpi-clone.kicad_pcb copy only if nothing reads it).
-  quantity: 100% live LCSC stock >= 10 units, full 152-part BOM/CPL and 6-layer Gerbers
+  how_met: Every placed part has an in-stock LCSC number and a footprint in hardware/ (table bom above and docs/fab/electrical/CHANGES.md).
+    Gerbers, drill, BOM and CPL are written to fab/ from hardware/tau-zero-rpi-clone.kicad_pcb.
+  quantity: LCSC stock for 5 boards with JLCPCB loss allowance, 6-layer Gerbers
 decisions:
-- question: Deliverable scope and LCSC sourcing for 0-stock MPNs (H618, K4F8E304HB-MGCJ, AW859A)
-  choice: Bare SBC PCBA + in-stock LCSC drop-ins (Allwinner H616 C5365289, Micron 1GB LPDDR4 C2838451, AP6256 C5248079)
+- question: Memory, radio and process of the six-layer board
+  choice: One Samsung K4B4G1646E-BYMA 512 MB DDR3L, AMPAK AP6212 with a chip antenna, JLC06161H-1080A with through vias. No
+    HDI
+  reason: JLCPCB standard 6-layer assembly. The entries for the 1 GB LPDDR4 ten-layer HDI board were removed here.
+- question: Deliverable scope and LCSC sourcing for 0-stock MPNs
+  choice: Bare SBC PCBA with in-stock LCSC parts (H616 C5365289 for H618)
   reason: Guarantees 100% live JLCPCB assembly stock while maintaining pin and software compatibility with H618.
 - question: Passive package size under BGA vs general board area
   choice: 0402 (1005Metric) JLCPCB Basic parts with 0402 decoupling array on B.Cu under U1 and UD1
@@ -931,47 +958,21 @@ decisions:
     when booted into FEL, requiring direct unhubbed USB0 data lines and 5V VBUS supply via AXP313A/SY8089AAC.
 - question: Project DRC clearance rules and BGA fanout via technology for JLCPCB 6-layer fabrication
   choice: Enforce min_clearance >= 0.09 mm and min_track_width >= 0.09 mm in tau-zero-rpi-clone.kicad_pro with zero silenced
-    DRC rules, and use 0.15 mm drill / 0.27 mm pad epoxy-filled capped POFV via-in-pad under U1 and UD1
-  reason: Meets JLCPCB 6-layer minimum copper clearance/width (0.09 mm) and hole clearance (0.20 mm) without suppressing DRC
-    checks, while POFV via-in-pad cleanly fans out the 0.65 mm pitch TFBGA-284 and VFBGA-200 arrays.
-- question: LPDDR4 single-ended and differential target impedances on JLCPCB JLC06161H-3313 stackup
-  choice: 50 ohm single-ended (DDR_CA, DDR_CKE, DDR_BYTE0..3) and 90 ohm differential (DDR_CK, DDR_DQS0..3) over 0.0994 mm
-    3313 prepreg reference planes
-  reason: Matches JEDEC JESD209-4 R_ZQ/5 (48 ohm) termination and yields ~0.155 mm SE / ~0.11 mm diff trace widths on JLC06161H-3313
-    that escape 0.65 mm pitch BGA channels cleanly while respecting min_track_width >= 0.09 mm and min_clearance >= 0.09 mm.
-- question: Component MPNs, lcsc:* footprints, and connector rotations in spec vs populated 152-part design
-  choice: Align spec BOM and placement rotations to verified in-stock LCSC parts (HDMI1 A71-05H4-111N1 C2682170, XS1 X201624MOB4SI
-    C5210655, DP40 C50980 at rot 180 deg for inner-right Pin 1, J1 at rot 270 deg, ANT1 at rot 180 deg, UD1 at rot 270 deg,
-    U4 SY6280AAC C55136, Q2/Q3 AO3401A C15127, ED3/ED4 PESD24VF1BLYL C2443373)
-  reason: Verified live LCSC stock (all >= 10 units) via rea_hardware parts search/check and matched exact EasyEDA footprint
-    orientations and edge-clearance tolerances.
-- question: Staged routing-only execution order and zone-refill DRC invariant
-  choice: 'Remaining work is routing only (271 unconnected pads; board.contract, port facing, mating, and sourcing already
-    pass). Execute one task per round, save at the end of each, abandon any step past 25 min, and ALWAYS refill all zones
-    (pcbnew.ZONE_FILLER(board).Fill(board.Zones()) + SaveBoard, or kicad-cli pcb drc --refill-zones) after every track change
-    before judging DRC — keep a routing run only if DRC remains at 0 errors after refill: (a) power rails (+1V1_VCC_DRAM,
-    +3V3, +1V8, +3V3_VCC_IO, VDD18_LPDDR) via zones on the inner power layers plus short stubs; (b) autoroute the DDR class
-    alone with net-class clearance >= 0.13 mm and min track >= 0.10 mm (router rules satisfying the 0.20 mm copper-to-hole
-    rule), refill zones, and verify 0 DRC errors; (c) length-match DDR pairs and lanes (DQS_P/N skew <= 0.15 mm from current
-    2.7-3.7 mm, CK skew <= 0.15 mm from 0.24 mm, and each byte lane against its DQS); (d) route remaining signal classes (USB,
-    HDMI, SD, GPIO, FPC), one class per autorouter run; (e) regenerate Gerbers, drill, BOM, CPL, and renders, then re-run
-    schematic.review, review.design, and fidelity.judge.'
-  reason: Stale zone fills caused 237 clearance and 132 hole_clearance DRC errors until refilled; enforcing zone refill before
-    DRC and class-by-class routing closes all remaining unconnected pads and R3/high_speed/ddr/review/judge gates cleanly.
-- question: Board origin coordinate lock and +1V1_VCC_DRAM power-rail classification
-  choice: Lock the 65.0 x 30.0 mm board outline origin at (0, 0) (already shifted by (-116, -90) mm to satisfy board.contract;
-    do not move again), and strictly classify +1V1_VCC_DRAM as a power net (fix its net group/naming so board.ddr stops trying
-    to assign it a DDR signal role).
-  reason: Prevents regressions in board.contract and eliminates the board.ddr warning on the 1.1V LPDDR4 supply rail.
+    DRC rules
+  reason: JLCPCB 6-layer minimum copper clearance and width (0.09 mm) and hole clearance (0.20 mm) without suppressing DRC
+    checks.
+- question: Board origin coordinate lock and +1V35_VCC_DRAM power-rail classification
+  choice: Lock the 65.0 x 30.0 mm board outline origin at (0, 0), and classify +1V35_VCC_DRAM as a power net.
+  reason: Prevents regressions in board.contract and board.ddr.
 - question: Workspace hygiene and brand.clean compliance
   choice: Do not create archive directories (such as .copperpilot-archive/) inside the workspace, and keep third-party vendor/brand
     names out of every workspace file.
   reason: Previous workspace archives held third-party brand names and caused brand.clean failures.
 - question: Edge port opening directions for board.port_facing and integration.mating
   choice: Set fidelity.must_match views for edge receptacles to their board-edge normals (view=top / +Y for F_USBC_OTG, F_USBC_HOST,
-    F_MINI_HDMI; view=right / +X for F_TF_SLOT; view=left / -X for F_FPC24) with edge-frame center_mm/size_mm, set F_UFL_ANT
-    to kind=other on view=front (vertical snap-on coax stud without recessed plug cavity), keep F_GPIO40 on view=front (+Z),
-    and keep all connector placements unrotated.
+    F_MINI_HDMI; view=right / +X for F_TF_SLOT; view=left / -X for F_FPC24) with edge-frame center_mm/size_mm, set F_ANT to
+    kind=other on view=front (chip antenna without a port), keep F_GPIO40 on view=front (+Z), and keep all connector placements
+    unrotated.
   reason: Owner review confirmed connectors are correctly placed on board edges per reference photos; open-frame edge cutouts
     align the case openings to the connector mouths rather than +Z.
 - question: Single source of truth for KiCad project files (4 Dec owner override)
@@ -980,19 +981,12 @@ decisions:
     decision.'
   reason: Owner cleared all tracks and vias from hardware/tau-zero-rpi-clone.kicad_pcb for the routing restart and confirmed
     hardware/ is the canonical source of truth.
-- question: Withdrawal of 25 Nov routing infeasibility conclusion, stackup, rules, and BGA escape strategy (4 Dec owner override)
-  choice: Withdraw the 25 Nov "routing is infeasible" conclusion; keep the 6-layer JLC06161H-3313 stackup and JLCPCB rules
-    (0.09 mm min track and clearance, 0.20 mm via hole-to-copper clearance). Escape both U1 and UD1 on F.Cu + In2.Cu + In3.Cu
-    + B.Cu using rea-hw escape and dog-bone fan-out with neck-down to 0.09 mm inside BGA ball fields only (widening to class
-    width at the field edge), using POFV via-in-pad only where no dog-bone fits.
-  reason: rea-hw escape confirms both 0.65 mm pitch BGAs escape cleanly on 6 layers with dog-bone fan-out and 0.09 mm in-field
-    neck-down under JLCPCB's real 0.20 mm hole-to-copper rule.
 - question: Relocation of U61 (W25Q128JVSIQ SPI NOR flash) on B.Cu for DRAM fan-out clearance (4 Dec owner override)
   choice: Move U61 on B.Cu out from under UD1's DRAM ball field (previously at x=47.20, y=18.80 mm) to near U1's SPI0 balls
     (target x=18.50, y=20.00 mm, tolerance 5.0 mm, B.Cu, orientation free for clean breakout). Leave all other placements
     and under-BGA decoupling capacitors between via rows unchanged unless routing specifically requires a move.
-  reason: U61's SOIC-8 pads under UD1 blocked ~13 LPDDR4 fan-out vias (DQ5-7, CA5, etc.); relocating U61 near U1's SPI0 balls
-    frees the DRAM fan-out grid and shortens SPI0 routing.
+  reason: U61's SOIC-8 pads under UD1 blocked ~13 DRAM fan-out vias; relocating U61 near U1's SPI0 balls frees the DRAM fan-out
+    grid and shortens SPI0 routing.
 - question: High-speed routing workflow, layer plan, and tool split (4 Dec owner override)
   choice: Follow .copperpilot/skills/hs-routing/SKILL.md in strict order (plan -> planes -> fanout -> critical -> tune ->
     rest -> pours -> review) and track step completion in rea/routing-plan.yaml (seeded from rea-hw routing-plan --write and
@@ -1003,38 +997,3 @@ decisions:
     ignores HS_* classes) only after tune is done. Supersedes earlier autoroute-DDR decision.
   reason: Previous autorouted high-speed tracks had staircases, split-layer pairs, and serpentines on wandering tracks; rea-hardware
     v170 enforces hs-routing order via board.routing_plan and board.route_quality.
-- question: DDR single-ended impedance target (50 ohm) vs board.ddr 40 ohm check (4 Dec owner override)
-  choice: Retain the spec's 50 ohm single-ended LPDDR4 impedance target on JLC06161H-3313 and document board.ddr's 40 ohm
-    impedance findings in README.md as a known deviation; do not widen tracks inside the BGA ball field to chase 40 ohm.
-  reason: 50 ohm and 40 ohm cannot both be satisfied on this 6-layer stackup, and widening tracks inside the 0.65 mm BGA ball
-    field would break escape channels.
-- question: Routing restart continuation on rea-hardware v173 and hs-route execution rules (4 Dec owner review)
-  choice: Carry on from the current hardware/tau-zero-rpi-clone.kicad_pcb and rea/routing-plan.yaml at step 'critical' without
-    restarting from scratch; keep the already routed, DRC-clean DDR_CK, DDR_CA, and DDR_CKE groups. Run `rea-hw hs-route hardware/tau-zero-rpi-clone.kicad_pcb
-    --group <group>` one group at a time in plan order at the default 0.025 mm grid (never coarser --res 0.05 or 0.1). Never
-    restore hardware/*.pre-hsroute.kicad_pcb or *.pre-unroute.kicad_pcb over the board; rip up individual nets with `rea-hw
-    unroute --nets` instead. When hs-route reports a part walling a ball in, free it (move the part or give the ball its fan-out
-    via) and route again; change a group's layer in rea/routing-plan.yaml only with a documented reason. Mark steps done only
-    when exit criteria hold, and run FreeRouting only after 'tune' (leaving HS_* classes untouched). All standing architecture
-    and part decisions remain unchanged (6 layers, JLCPCB rules, U61 off the DRAM fan-out, and 50 ohm SE DDR spec with board.ddr's
-    40 ohm check noted as a known deviation).
-  reason: Build was restarted solely to adopt rea-hardware v173 (~10x faster hs-route, immediate walled-in blocker reporting,
-    and escape-cost reach to off-plan pads such as RD1 on B.Cu); preserving already routed DDR groups and enforcing the 0.025
-    mm grid avoids regressions and lets traces pass the 0.10 mm BGA fan-out via channels.
-- question: Routing continuation on rea-hardware v175, holistic UD1 DRAM breakout, ED5/ED15 ESD flow-through orientation,
-    preserved HS net-class widths, and critical exit gate (5 Dec owner review)
-  choice: Continue on rea-hardware v175 while keeping all already-routed high-speed groups (DDR_CK, DDR_CA, DDR_CKE, DDR_CTRL,
-    and DDR_DQS0..3). Run `rea-hw hs-route` without a short `timeout` (it writes each group immediately when routed and stops
-    cleanly after `--max-seconds`, default 600; rerun to continue). Plan the UD1 LPDDR4 breakout as a whole before byte-lane
-    runs by assigning an escape channel and layer for each remaining DQ/DM ball from the ball map and `rea-hw escape` so no
-    lane walls in another; rip up (`rea-hw unroute --nets`) only nets that block a ball, and if a lane cannot escape on its
-    planned layer, move it to the other planned byte-lane layer and record the reason in `rea/routing-plan.yaml`. Move or
-    rotate existing flow-through ESD arrays ED5 and ED15 (both already RCLAMP0524P in DFN2510-10; no BOM part change needed)
-    at their connectors so HDMI_TMDS and USB_DIFF pairs flow straight through the ESD pads to the connectors without being
-    walled in by ESD pads or U1 breakout, then route HDMI_TMDS and USB_DIFF. Leave HS net-class widths for impedance unchanged
-    (the router necks them down near the BGAs). Mark `critical` done in `rea/routing-plan.yaml` only when every high-speed
-    net is routed and `board.route_quality` has no errors, then proceed to `tune` and `rest`.
-  reason: The previous run showed byte-lane failures were caused by per-lane routing claiming single-track UD1 via channels
-    needed by inner balls, and 5 of 8 HDMI/USB differential pairs failed due to ED5/ED15 and U1 breakout pad walling; v175
-    routes differential pairs side-by-side in seconds and saves progress per group, so holistic UD1 breakout planning and
-    flow-through ESD orientation unblock critical routing without changing parts or impedance widths.

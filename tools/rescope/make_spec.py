@@ -1,5 +1,6 @@
-"""Write rea/spec.yaml for the 6-layer DDR3L re-scope from the archived workspace spec."""
+"""Write rea/spec.yaml for the 6-layer DDR3L re-scope from the archived workspace spec, or from rea/spec.yaml itself."""
 import sys
+
 import yaml
 
 src = sys.argv[1]
@@ -52,5 +53,146 @@ dr.pop("ddr_impedance_deviation_note", None)
 dr["hs_layer_plan"] = dict(ddr="F.Cu over In1 GND, In2.Cu between In1 and In3 GND, B.Cu over In4 +1V35_VCC_DRAM",
                            hdmi_usb="F.Cu over In1 GND", rf="0.122 mm outer feed over the adjacent GND plane from UW1 through R10 to ANT1")
 b["max_component_height_mm"]["bottom"] = 2.0
+# The text and tables of the memory, radio and switches of this board. test_spec_6l.py compares them with the schematic.
+IDS = {"U60": "UW1", "F_UFL_ANT": "F_ANT", "lpddr4_memory": "ddr3_memory"}
+
+
+def named(v):
+    if isinstance(v, dict):
+        return {k: named(x) for k, x in v.items()}
+    if isinstance(v, list):
+        return [named(x) for x in v]
+    return IDS.get(v, v) if isinstance(v, str) else v
+
+
+d = named(d)
+e, b = d["electrical"], d["board"]
+for row in d["fidelity"]["must_match"]:
+    if row["id"] == "F_USBC_HOST":
+        row["notes"] = "Top edge (+Y) center-left USB-C receptacle (USB1 Host 5V VBUS source via U4 TPS22950); edge cutout faces +Y"
+    if row["id"] == "F_ANT":
+        row.update(name="2.4 GHz chip antenna (ANT1)", notes="Johanson 2450AT07A0100001T on the top edge, in place of the coaxial "
+                   "receptacle of the photo. Position and size here are those of the photo")
+e["power"] = ("USB-C 5V power input on TYPEC1 (USB0 OTG/FEL, dual 5.1k Rd pull-downs) -> TPS259470 eFuse (U6, 2.51 A nominal limit, "
+              "RE2 1.33k) -> +5V. AXP313A PMIC (U2): DCDC1 0.9V VDD-GPU/SYS, DCDC2 0.9-1.1V VDD-CPU, DCDC3 1.35V DDR3L rail "
+              "+1V35_VCC_DRAM (a power net, never a DDR signal role), ALDO1 1.8V AVCC/PLL, DLDO1 3.3V VCC-IO/USB/EPHY. SY8089AAC "
+              "buck (U3): 3.32V +3V3 for Wi-Fi, MicroSD, flash and the headers. TPS22950 switches: U4 for USB1 host VBUS on TYPEC2, "
+              "enabled by U7 (TUSB320LI) through Q2, and U5 for HDMI 5V.")
+BLOCKS = {
+    "power_pmic": dict(
+        purpose="5V input limit (U6), AXP313A triple buck + dual LDO PMIC (U2) with three 1.0uH 2520 inductors (LP1..LP3) on "
+                "PL0/PL1 S-TWI, and SY8089AAC 3.3V 2A buck (U3) with 2.2uH inductor (L2) and 45.3k/10k 0.1 % feedback.",
+        key_parts=["U2", "U3", "U6", "LP1", "LP2", "LP3", "L2", "R40", "R41"]),
+    "ddr3_memory": dict(
+        purpose="16-bit 512 MB DDR3L SDRAM (Samsung K4B4G1646E-BYMA, FBGA-96, UD1), one device, point to point from U1. 240R 1% ZQ "
+                "resistor (RD1), 1k/1k VREF divider (RD2, RD3), 100R clock termination (RD4), 10k reset pull-down (RD6). U1 has its "
+                "own 240R ZQ (RD5). Rail +1V35_VCC_DRAM on In4.Cu. The ball swap follows two working H616 DDR3 boards "
+                "(tools/rescope/ddr3_map.py).",
+        key_parts=["U1", "UD1", "RD1", "RD2", "RD3", "RD4", "RD5", "RD6"], reference="hardware/ddr3_memory.kicad_sch, docs/rescope"),
+    "hdmi_sd_gpio_fpc": dict(
+        purpose="Mini-HDMI Type-C transmitter interface (HDMI1, A71-05H4-111N1) with its own 5V switch (U5), 2SK3018 DDC level "
+                "shifters (Q4, Q5) and a B5819WS on CEC (D17), MicroSD card slot (TF1), 40-pin 2x20 2.54mm GPIO header (DP40), and "
+                "24-pin 0.5mm FPC expansion connector (J1) carrying USB2/3, LRADC, PWRON, CIR-RX, +5V, +3V3 and GND.",
+        key_parts=["HDMI1", "U5", "TF1", "DP40", "J1", "Q4", "Q5", "D17"]),
+    "usbc_leds_wifi": dict(
+        purpose="Dual USB-C receptacles (TYPEC1 USB0 OTG with 5.1K CC1/CC2 pull-downs and PESD24VF1BLYL clamps ED2..ED4; TYPEC2 USB1 "
+                "host with the TUSB320LI CC controller U7 and VBUS switch U4), and status LEDs (D1 red, D2 green).",
+        key_parts=["TYPEC1", "TYPEC2", "U4", "U7", "Q2", "ED2", "ED3", "ED4", "D1", "D2"]),
+}
+radio = dict(id="wifi_ap6212",
+             purpose="AMPAK AP6212 Wi-Fi 4 + BT 4.1 module (UW1) on SDIO and UART, 26MHz crystal (YW1), 32.768kHz oscillator (Y3) with a "
+                     "supply filter (RW22, CW27), core buck inductor (LW1), and the chip antenna (ANT1) behind R10.",
+             key_parts=["UW1", "YW1", "Y3", "RW22", "CW27", "LW1", "R10", "ANT1"], reference="hardware/wifi_ap6212.kicad_sch")
+e["blocks"] = [row | BLOCKS.get(row["id"], {}) for row in e["blocks"] if row["id"] != radio["id"]] + [radio]
+# One ball pair of each DRAM group. The old four pairs were LPDDR4 balls.
+spi = [p for p in e["nets_must_connect"] if not any(q.startswith("UD1.") for q in p)]
+e["nets_must_connect"] = [["U1.T14", "UD1.J7"], ["U1.U14", "UD1.K7"], ["U1.P18", "UD1.N3"], ["U1.V15", "UD1.K9"]] + spi
+ROLES = {"UD1": dict(role="Samsung 512MB DDR3L SDRAM (FBGA-96)"), "UW1": dict(role="AMPAK AP6212 Wi-Fi 4 + BT 4.1 Module"),
+         "ANT1": dict(role="2.4 GHz chip antenna", mates_source="Johanson 2450AT07A0100001T data sheet (LCSC C17531353)"),
+         "U61": dict(role="Winbond W25Q128JVPIQ 16MB SPI0 NOR Flash, near the SPI0 balls of U1")}
+for row in b["placement"]:
+    row.update(ROLES.get(row["ref"], {}))
+
+
+def part(refs, role, mpn, lcsc, footprint, description):
+    return dict(refs=refs.split(), role=role, mpn=mpn, lcsc=lcsc, footprint=footprint, description=description)
+
+
+SWITCH, FET = ("TPS22950YBHR", "C3230039", "lcsc:TI_YBH0006_C02"), ("2SK3018T106", "C113315", "lcsc:SOT-323_L2.0-W1.3-P1.30-LS2.1-TR")
+FIXED = [
+    part("UD1", "512MB DDR3L SDRAM (256Mx16, FBGA-96)", "K4B4G1646E-BYMA", "C2940213", "lcsc:TFBGA-96_L13.0-W7.5-R16-C6-P0.80-TL",
+         "Samsung 4Gb x16 DDR3L-1866, 1.35V, 0.8mm pitch"),
+    part("U3", "3.3V 2A Synchronous Buck Regulator", "SY8089AAC", "C5187495", "lcsc:Silergy_SY8089AAC",
+         "Silergy 5.5V 2A synchronous step-down converter"),
+    part("U4 U5", "Current-limited 5V switches: USB1 host VBUS and HDMI 5V", *SWITCH, "TI TPS22950, limits set by R45 and RH12"),
+    part("U6", "5V input eFuse", "TPS259470ARPWR", "C3662799", "lcsc:VQFN-10_L2.0-W2.0-P0.45-TL", "TI TPS259470, limit set by RE2"),
+    part("RE2", "Input current limit resistor", "RTT011331FTH", "C166360", "lcsc:R_Yageo_RC0201", "RALEC 1.33k 1% 0201"),
+    part("U7", "USB-C CC controller for the host port", "TUSB320LIRWBR", "C2836598", "tau_zero:TUSB320LAI_RWB0012A_TI", "TI TUSB320LI, DFP by strap"),
+    part("U61", "16MB SPI NOR Boot Flash", "W25Q128JVPIQ", "C190862", "lcsc:WSON-8_L6.0-W5.0-P1.27-BL-EP",
+         "Winbond 128Mbit (16MB) 3.3V Serial NOR Flash WSON-8"),
+    part("UW1", "Wi-Fi 4 (802.11n 2.4 GHz) + Bluetooth 4.1 Module", "AP6212", "C2798300", "tau_zero:AP6212_12x12_P0.90_AMPAK",
+         "AMPAK AP6212 12x12mm SDIO/UART module"),
+    part("Y3", "32.768kHz clock of the radio", "TG-3541CE 32.7680KXA3", "C1987384", "lcsc:OSC_Epson_TG-3541CE", "Epson TCXO, 3.2x2.5mm"),
+    part("YW1", "26MHz 16pF Crystal of the radio", "X3S026000BG1S-HU", "C136078", "lcsc:CRYSTAL-SMD_4P-L3.2-W2.5-BL", "3225 26MHz 16pF +-10ppm"),
+    part("LP1 LP2 LP3", "1.0uH 2520 Power Inductor", "DFE252012F-1R0M=P2", "C435392", "lcsc:Murata_DFE252012F_2520",
+         "Murata 1.0uH 2520 inductor for AXP313A DCDC1..3"),
+    part("L2", "2.2uH 2520 Power Inductor", "HEI252012A-2R2M-Q8", "C412888", "lcsc:Chilisin_HEI252012A", "Chilisin 2.2uH inductor for the 3.3V buck"),
+    part("LW1", "4.7uH 2520 Power Inductor", "PNLS252010-4R7M", "C2849424", "lcsc:IND-SMD_L2.5-W2.0-B", "4.7uH inductor for the core buck of the radio"),
+    part("TYPEC1 TYPEC2", "USB Type-C 16-Pin SMD Receptacle", "TYPE-C-31-M-12", "C165948", "tau_zero:HRO_TYPE-C-31-M-12",
+         "Korean Hroparts 16-pin USB 2.0 Type-C right-angle SMD receptacle"),
+    part("ANT1", "2.4 GHz chip antenna", "2450AT07A0100001T", "C17531353", "lcsc:ANT-SMD_4P-L1.0-W0.5_2450AT07A0100001T", "Johanson 1.0x0.5mm chip antenna"),
+    part("ED2 ED3 ED4", "24V ESD diode on VBUS and the CC lines of TYPEC1", "PESD24VF1BLYL", "C2443373", "tau_zero:PESD24VF1BL_SOD882_Nexperia",
+         "Nexperia 24V 0.3pF ground-referenced ESD diode"),
+    part("D17", "40V 1A SOD-323 Schottky Barrier Diode", "B5819WS", "C22624", "lcsc:SOD-323_L1.8-W1.3-LS2.5-RD", "Schottky diode in the CEC pull-up"),
+    part("Q4 Q5", "N-Channel MOSFET (SOT-323)", *FET, "ROHM 2SK3018T106 30V 100mA, HDMI DDC level shifters"),
+    part("Q2", "P-Channel MOSFET (SOT-23)", "AO3401A", "C15127", "lcsc:SOT-23_L2.9-W1.3-P1.90-LS2.4-BR", "AO3401A 30V, inverts ID of U7 for U4"),
+]
+taken = {r for row in FIXED for r in row["refs"]}
+gone = {"D16", "Q1", "Q3"}
+kept = [row for row in d["bom"] if not taken & set(row["refs"]) and not gone & set(row["refs"])]
+d["bom"] = kept[:1] + FIXED + kept[1:]
+need = {row["id"]: row for row in d["requirements"]}
+need["R2_SCHEMATIC_TOPOLOGY"].update(
+    how_met="Complete hierarchical schematic in hardware/ (hardware/tau-zero-rpi-clone.kicad_sch + 6 sub-sheets: power_pmic, "
+            "soc_core_clock_flash, ddr3_memory, hdmi_sd_gpio_fpc, usbc_leds_wifi, wifi_ap6212): Allwinner H616/H618 ball assignments, AXP313A "
+            "PL0/PL1 I2C and rail tree, 16-bit DDR3L mapping, SPI0 NOR flash, SDIO1 Wi-Fi, Mini-HDMI, USB0 FEL OTG / USB1 Host, and "
+            "24-pin/40-pin I/O. Memory and radio differ from the reference: firmware/BRINGUP.md lists the changes.",
+    quantity="Top sheet + 6 hierarchical sub-sheets, 0 ERC errors")
+need["R3_6LAYER_IMPEDANCE_POFV"].update(
+    how_met="JLCPCB 6-layer stackup JLC06161H-1080A (1.6 mm, 0.0764 mm 1080 outer prepregs), through vias only. In1.Cu and In3.Cu carry "
+            "GND, In4.Cu carries power, F.Cu, In2.Cu and B.Cu carry signals. Project min_clearance = 0.09 mm, min_track_width = 0.09 mm and "
+            "min_hole_clearance = 0.20 mm in hardware/tau-zero-rpi-clone.kicad_pro with no silenced DRC rules. DDR3L is 50 ohm single-ended "
+            "and 100 ohm differential.",
+    quantity="6 copper layers, 0.09 mm track/space, 0.20 mm hole clearance, 0 DRC & route_quality errors")
+need["R4_JLCPCB_SOURCING"].update(
+    how_met="Every placed part has an in-stock LCSC number and a footprint in hardware/ (table bom above and docs/fab/electrical/CHANGES.md). "
+            "Gerbers, drill, BOM and CPL are written to fab/ from hardware/tau-zero-rpi-clone.kicad_pcb.",
+    quantity="LCSC stock for 5 boards with JLCPCB loss allowance, 6-layer Gerbers")
+# Work orders and choices for the LPDDR4 board. They stay in the history of this file and in docs/.
+STALE = ("LPDDR4 single-ended", "Staged routing-only execution", "DDR single-ended impedance target", "Routing restart continuation",
+         "Routing continuation on", "Component MPNs, ", "Withdrawal of 25 Nov")
+rows = [row for row in d["decisions"] if not row["question"].startswith(STALE)]
+FIRST = "Memory, radio and process of the six-layer board"
+for row in rows:
+    q = row["question"]
+    if q.startswith("Deliverable scope"):
+        row.update(question="Deliverable scope and LCSC sourcing for 0-stock MPNs", choice="Bare SBC PCBA with in-stock LCSC parts (H616 C5365289 for H618)")
+    elif q.startswith("Project DRC clearance rules"):
+        row.update(choice="Enforce min_clearance >= 0.09 mm and min_track_width >= 0.09 mm in tau-zero-rpi-clone.kicad_pro with zero silenced DRC rules",
+                   reason="JLCPCB 6-layer minimum copper clearance and width (0.09 mm) and hole clearance (0.20 mm) without suppressing DRC checks.")
+    elif q.startswith("Board origin coordinate lock"):
+        row.update(question="Board origin coordinate lock and +1V35_VCC_DRAM power-rail classification",
+                   choice="Lock the 65.0 x 30.0 mm board outline origin at (0, 0), and classify +1V35_VCC_DRAM as a power net.",
+                   reason="Prevents regressions in board.contract and board.ddr.")
+    elif q.startswith("Edge port opening"):
+        row.update(choice=row["choice"].replace("F_UFL_ANT\n", "F_ANT ").replace("F_UFL_ANT", "F_ANT").replace(
+            "vertical snap-on coax stud without recessed plug cavity", "chip antenna without a port"))
+    elif q.startswith("Relocation of U61"):
+        row.update(reason=row["reason"].replace("LPDDR4 fan-out vias (DQ5-7, CA5, etc.)", "DRAM fan-out vias"))
+if not any(row["question"] == FIRST for row in rows):
+    rows.insert(0, dict(question=FIRST, choice="One Samsung K4B4G1646E-BYMA 512 MB DDR3L, AMPAK AP6212 with a chip antenna, JLC06161H-1080A with through "
+                                               "vias. No HDI",
+                        reason="JLCPCB standard 6-layer assembly. The entries for the 1 GB LPDDR4 ten-layer HDI board were removed here."))
+d["decisions"] = rows
 yaml.safe_dump(d, open("rea/spec.yaml", "w"), sort_keys=False, width=120, allow_unicode=True)
 print("wrote rea/spec.yaml")
