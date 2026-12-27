@@ -67,13 +67,13 @@ def test_lands_of_the_oscillator_and_the_input_limit_resistor(tmp_path):
     """Y3 and RE2 used the EasyEDA lands. No Y3 land can fit both EasyEDA (within 25 um) and Epson, so Epson's is used."""
     rows = json.loads((ROOT / "rea/critical.json").read_text())["land_patterns"]
     epson = lands.Drawing.model_validate(rows["Epson TG-3541CE"])
-    ralec = lands.Drawing.model_validate(rows["RALEC RTT01 0201"])
-    assert (epson.basis, ralec.basis) == ("recommendation",) * 2
-    for drawing, name, old in ((epson, "OSC_Epson_TG-3541CE", None), (ralec, "R_Yageo_RC0201", "R_0201_EasyEDA")):
+    yageo = lands.Drawing.model_validate(rows["Yageo RC0201"] | {"parts": {"RE2": rows["Yageo RC0201"]["parts"]["RE2"]}})
+    assert (epson.basis, yageo.basis) == ("recommendation",) * 2
+    for drawing, name, old in ((epson, "OSC_Epson_TG-3541CE", None), (yageo, "R_Yageo_RC0201", "R_0201_EasyEDA")):
         assert not check_library(name, drawing, tmp_path).findings
         assert old is None or check_library(name, drawing, tmp_path, old).findings
     supplier = json.loads((ROOT / "rea/tau-zero-rpi-clone.jlc-pads.json").read_text())
-    assert not {"C1987384", "C166360"} & supplier.keys()
+    assert not {"C1987384", "C851667"} & supplier.keys()
     # The placement angle needs no correction: the packages agree at zero degrees and at no other quarter turn.
     assert quarter_turns(EASYEDA_Y3, epson) == [0]
     turned = {str((int(n) + 4) % 10 + 1): xy for n, xy in EASYEDA_Y3.items()}

@@ -2705,5 +2705,9 @@
  "dc_drop.DRAM UD1.R9.available_mV": {
   "value": 33.0,
   "sense": "max"
+ },
+ "bodies.C851667.RE2.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
  }
 }
