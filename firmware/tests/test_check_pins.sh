@@ -58,6 +58,7 @@ defcase() { # name sed needle
 defcase "defconfig DCDC3 back to 1100 mV"   's/CONFIG_AXP_DCDC3_VOLT=1360/CONFIG_AXP_DCDC3_VOLT=1100/' "DCDC3"
 defcase "defconfig DCDC3 1350 (no such step)" 's/CONFIG_AXP_DCDC3_VOLT=1360/CONFIG_AXP_DCDC3_VOLT=1350/' "exact AXP313A step"
 defcase "defconfig DRAM not DDR3"           's/CONFIG_SUNXI_DRAM_H616_DDR3_1333=y/CONFIG_SUNXI_DRAM_H616_LPDDR4=y/' "not DDR3"
+defcase "defconfig DRAM training off"        's/CONFIG_DRAM_SUNXI_TPR10=0xf83438/CONFIG_DRAM_SUNXI_TPR10=0x002f0006/' "DRAM training must be fully on"
 
 netcase() { # name python-expr needle
     python3 -I - "$W/net.xml" "$W/mnet.xml" "$2" <<'PY'
@@ -84,4 +85,5 @@ netcase "DDR_A3/DDR_A4 swapped at the SoC"  "swapu1:DDR_A3:DDR_A4" "ddr:"
 netcase "SDIO CMD and D0 swapped at the SoC" "swapu1:WL_SDIO_CMD:WL_SDIO_D0" "PG1"
 netcase "WL_REG_ON pin moved to BT_REG_ON net" "swapu1:WL_REG_ON:BT_REG_ON" "PG18"
 netcase "UW1 VBAT moved off +3V3"            "move:UW1.9:+3V3_VCC_IO" "vbat-supply"
+netcase "FPC +5V contact 23 on GND"          "move:J1.23:GND" "J1.23"
 echo; echo "$pass passed, $failn failed"; [ "$failn" = 0 ]

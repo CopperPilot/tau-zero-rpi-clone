@@ -8,8 +8,8 @@
  * firmware/check_pins.py (it fails on any mismatch). Reference design for the
  * H616 + AXP313A + DDR3 pieces: upstream sun50i-h618-yuzukihd-chameleon.dts.
  *
- * Dropped on this board, so not described here: Ethernet (EPHY pins are only
- * routed to the FPC), line audio codec, composite video (TV_OUT).
+ * Not on this board, so not described here: Ethernet (EPHY), line audio codec
+ * and composite video (TV_OUT). Their pins are left open.
  */
 
 /dts-v1/;
@@ -385,7 +385,7 @@
 
 &usbphy {
 	usb1_vbus-supply = <&reg_usb1_vbus>;
-	usb2_vbus-supply = <&reg_vcc5v>;	/* FPC pin 1 is +5V, not switched */
+	usb2_vbus-supply = <&reg_vcc5v>;	/* FPC pins 1, 12, 23: +5V, not switched */
 	usb3_vbus-supply = <&reg_vcc5v>;
 	status = "okay";
 };

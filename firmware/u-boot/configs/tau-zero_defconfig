@@ -1,6 +1,6 @@
 # U-Boot defconfig for Tau Zero: H616 + AXP313A + 512 MB DDR3L (Samsung K4B4G1646E-BYMA, x16).
 # Based on mainline configs/yuzukihd-chameleon_defconfig (H618 + AXP313A + DDR3), v2026.10.
-# DRAM values are that board's; they must be re-tuned on the first boards (see BRINGUP.md).
+# DRAM ODT/drive values are that board's; delays are trained at every boot (see BRINGUP.md section 5).
 # Dropped from Chameleon: eMMC (MMC_SUNXI_SLOT_EXTRA, SUPPORT_EMMC_BOOT). Added: SPI NOR.
 CONFIG_ARM=y
 CONFIG_ARCH_SUNXI=y
@@ -14,9 +14,9 @@ CONFIG_DRAM_SUNXI_DX_ODT=0x03030303
 CONFIG_DRAM_SUNXI_DX_DRI=0x0e0e0e0e
 CONFIG_DRAM_SUNXI_CA_DRI=0x1c12
 CONFIG_DRAM_SUNXI_TPR6=0x33808080
-CONFIG_DRAM_SUNXI_TPR10=0x002f0006
-CONFIG_DRAM_SUNXI_TPR11=0xddddcccc
-CONFIG_DRAM_SUNXI_TPR12=0xeddc7564
+# TPR10 bits 20-23 = write levelling, read calibration, read training, write training: all on.
+# Bits 16-18 (fixed CA and per-bit DX delays) are off, so TPR11/TPR12 are unused and stay at 0.
+CONFIG_DRAM_SUNXI_TPR10=0xf83438
 # PMIC AXP313A on R_I2C (PL0 SCK = U1 C18 PMU_SCK, PL1 SDA = U1 B18 PMU_SDA)
 CONFIG_R_I2C_ENABLE=y
 CONFIG_SPL_I2C=y

@@ -23,7 +23,7 @@ JOBS=${JOBS:-$(nproc)}
 SRC=$BUILD/src
 DL=$BUILD/dl
 export TMPDIR=${TMPDIR:-$BUILD/tmp}
-mkdir -p "$SRC" "$DL" "$TMPDIR" "$OUT" "$FW/logs"
+mkdir -p "$SRC" "$DL" "$TMPDIR" "$BUILD/tmp" "$OUT" "$FW/logs"
 
 LOG=$FW/logs/build.log
 exec > >(tee "$LOG") 2>&1
