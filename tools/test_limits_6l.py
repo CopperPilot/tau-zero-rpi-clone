@@ -16,19 +16,62 @@ OLD = json.loads(limits.BASELINE.read_text())
 
 
 def test_no_limit_is_looser_without_a_waiver():
-    loose = [r for r in limits.compare(OLD, limits.current()) if r[3] == "looser" and r[0] not in limits.waived()]
-    assert not loose, loose
+    assert not limits.failures(OLD, limits.current())
 
 
 @pytest.mark.parametrize("name, value", [
     ("groups.DDR_CTRL.tolerance_mm", 50.), ("ddr.ck_pn", 2.), ("ddr.dqs_pn", 2.), ("ddr.space_other", 3.), ("ddr.ck_leads_dqs", 0.),
-    ("ddr.supply_ref_ok", 1.), ("dc_drop.DRAM.available_mV", 36.), ("reference.max_gap_mm", 5.), ("supply.bus_floor_V", 3.),
+    ("ddr.supply_ref_ok", 1.), ("dc_drop.DRAM UD1.B2.available_mV", 36.), ("reference.max_gap_mm", 5.), ("supply.bus_floor_V", 3.),
     ("usb.USB1.min_coupling", .01), ("sections.tolerance", .4), ("mlcc.vbat.minimum_uF", .067), ("process.slot_ring_mm", .1),
-    ("bodies.C85923.minimum_gap_mm", .01), ("feedback.SD.limits_V", [1, 9]), ("startup.oscillator.min_ns", 0)])
+    ("bodies.C85923.CS13.minimum_gap_mm", .01), ("feedback.SD.limits_V", [1, 9]), ("startup.oscillator.min_ns", 0)])
 def test_a_loosened_limit_is_seen(name, value):
     now = limits.current()
     now[name] = {**now[name], "value": value}
-    assert [r[0] for r in limits.compare(OLD, now) if r[3] == "looser"] == [name]
+    assert limits.failures(OLD, now) == [(name, OLD[name]["value"], value, "looser")]
+
+
+def profile_with(edit):
+    changed = json.loads(json.dumps(CFG))
+    edit(changed)
+    assert changed != CFG
+    return [(r[0], r[3]) for r in limits.failures(OLD, limits.current(changed))]
+
+
+@pytest.mark.parametrize("edit, gone", [
+    (lambda d: d["usb"].pop(2), "usb.USB2."), (lambda d: d["evidence"].remove("usb1-eye"), "evidence.usb1-eye"),
+    (lambda d: d["supply"]["cases"].pop(1), "supply.3 W at 150 mOhm."), (lambda d: d["mlcc"]["requirements"].pop("CU4"), "mlcc.CU4."),
+    (lambda d: d["dc_drop"]["cases"][0]["budgets"].pop(6), "dc_drop.CPU U1.H8."), (lambda d: d["startup"]["relations"].pop(3), "startup."),
+    (lambda d: d["groups"].pop(2), "groups.DDR_DQS1.")])
+def test_a_removed_limit_fails(edit, gone):
+    found = profile_with(edit)
+    assert found and all(kind == "gone" and name.startswith(gone) for name, kind in found)
+
+
+def test_one_loosened_row_among_equals_is_seen():
+    """Rows with the same name used to overwrite each other, so only the last ball or part counted."""
+    def ball(d):
+        next(b for b in d["dc_drop"]["cases"][0]["budgets"] if b["name"] == "CPU U1.H8")["available_mV"] = 60.
+    assert profile_with(ball) == [("dc_drop.CPU U1.H8.available_mV", "looser")]
+    assert profile_with(lambda d: d["bodies"]["C12"].update(minimum_gap_mm=.05)) == [("bodies.C85923.C12.minimum_gap_mm", "looser")]
+    assert profile_with(lambda d: d["groups"][3]["nets"].remove("DDR_A7")) == [("groups.DDR_CA.DDR_A7", "gone")]
+    with pytest.raises(ValueError, match="twice"):
+        profile_with(lambda d: d["usb"].append(d["usb"][0]))
+
+
+def test_a_new_ball_or_part_is_held_to_its_family():
+    now = limits.current()
+    now["bodies.C85923.C999.minimum_gap_mm"] = dict(value=.05, sense="min")
+    now["dc_drop.CPU U1.Z9.available_mV"] = dict(value=60., sense="max")
+    assert {(r[0], r[3]) for r in limits.failures(OLD, now)} == {
+        ("bodies.C85923.C999.minimum_gap_mm", "looser"), ("dc_drop.CPU U1.Z9.available_mV", "looser")}
+
+
+def test_removal_list_names_only_what_is_gone():
+    names = limits.removed()
+    assert len(names) >= 30 and not names & limits.current().keys() and names <= OLD.keys()
+    # An entry for a limit that is still there would let it go later without a word.
+    assert ("usb.USB0.skew_ps", OLD["usb.USB0.skew_ps"]["value"], OLD["usb.USB0.skew_ps"]["value"], "listed as removed") in \
+        limits.failures(OLD, limits.current(), names | {"usb.USB0.skew_ps"})
 
 
 @pytest.fixture(scope="module")
