@@ -1,0 +1,1129 @@
+{
+ "ddr.space_same": {
+  "value": 3.0,
+  "sense": "min"
+ },
+ "ddr.space_other": {
+  "value": 5.0,
+  "sense": "min"
+ },
+ "ddr.space_min": {
+  "value": 2.0,
+  "sense": "min"
+ },
+ "ddr.dq_dqs": {
+  "value": 49.0,
+  "sense": "max"
+ },
+ "ddr.dq_lo": {
+  "value": 49.0,
+  "sense": "max"
+ },
+ "ddr.lane_spread": {
+  "value": 150.0,
+  "sense": "max"
+ },
+ "ddr.ca_ck": {
+  "value": 312.5,
+  "sense": "max"
+ },
+ "ddr.dqs_pn": {
+  "value": 1.5,
+  "sense": "max"
+ },
+ "ddr.ck_pn": {
+  "value": 0.75,
+  "sense": "max"
+ },
+ "ddr.dqs_ck": {
+  "value": 1875.0,
+  "sense": "max"
+ },
+ "ddr.data_via_diff": {
+  "value": 0.0,
+  "sense": "max"
+ },
+ "ddr.ca_via_diff": {
+  "value": 1.0,
+  "sense": "max"
+ },
+ "ddr.space_relax_mm": {
+  "value": 12.7,
+  "sense": "max"
+ },
+ "ddr.return_via_mm": {
+  "value": 6.35,
+  "sense": "max"
+ },
+ "ddr.ck_leads_dqs": {
+  "value": 1.0,
+  "sense": "min"
+ },
+ "ddr.supply_ref_ok": {
+  "value": 0.0,
+  "sense": "max"
+ },
+ "process.slot_ring_mm": {
+  "value": 0.15,
+  "sense": "min"
+ },
+ "process.slot_ring_target_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "process.bga_trace_gap_mm": {
+  "value": 0.1,
+  "sense": "min"
+ },
+ "groups.DDR_CK.tolerance_mm": {
+  "value": 0.1,
+  "sense": "max"
+ },
+ "groups.DDR_CK.max_vias": {
+  "value": 2,
+  "sense": "max"
+ },
+ "groups.DDR_CK.diff_impedance_ohm": {
+  "value": 100.0,
+  "sense": "equal"
+ },
+ "groups.DDR_DQS0.tolerance_mm": {
+  "value": 0.2,
+  "sense": "max"
+ },
+ "groups.DDR_DQS0.max_vias": {
+  "value": 2,
+  "sense": "max"
+ },
+ "groups.DDR_DQS0.diff_impedance_ohm": {
+  "value": 100.0,
+  "sense": "equal"
+ },
+ "groups.DDR_DQS1.tolerance_mm": {
+  "value": 0.2,
+  "sense": "max"
+ },
+ "groups.DDR_DQS1.max_vias": {
+  "value": 2,
+  "sense": "max"
+ },
+ "groups.DDR_DQS1.diff_impedance_ohm": {
+  "value": 100.0,
+  "sense": "equal"
+ },
+ "groups.DDR_DQS2.tolerance_mm": {
+  "value": 0.2,
+  "sense": "max"
+ },
+ "groups.DDR_DQS2.max_vias": {
+  "value": 2,
+  "sense": "max"
+ },
+ "groups.DDR_DQS2.diff_impedance_ohm": {
+  "value": 100.0,
+  "sense": "equal"
+ },
+ "groups.DDR_DQS3.tolerance_mm": {
+  "value": 0.2,
+  "sense": "max"
+ },
+ "groups.DDR_DQS3.max_vias": {
+  "value": 2,
+  "sense": "max"
+ },
+ "groups.DDR_DQS3.diff_impedance_ohm": {
+  "value": 100.0,
+  "sense": "equal"
+ },
+ "groups.DDR_CA.tolerance_mm": {
+  "value": 44.0,
+  "sense": "max"
+ },
+ "groups.DDR_CA.max_vias": {
+  "value": 2,
+  "sense": "max"
+ },
+ "groups.DDR_CA.impedance_ohm": {
+  "value": 50.0,
+  "sense": "equal"
+ },
+ "groups.DDR_CKE.tolerance_mm": {
+  "value": 44.0,
+  "sense": "max"
+ },
+ "groups.DDR_CKE.max_vias": {
+  "value": 2,
+  "sense": "max"
+ },
+ "groups.DDR_CKE.impedance_ohm": {
+  "value": 50.0,
+  "sense": "equal"
+ },
+ "groups.DDR_CTRL.tolerance_mm": {
+  "value": 15.0,
+  "sense": "max"
+ },
+ "groups.DDR_CTRL.max_vias": {
+  "value": 2,
+  "sense": "max"
+ },
+ "groups.DDR_BYTE0.tolerance_mm": {
+  "value": 21.0,
+  "sense": "max"
+ },
+ "groups.DDR_BYTE0.max_vias": {
+  "value": 2,
+  "sense": "max"
+ },
+ "groups.DDR_BYTE0.impedance_ohm": {
+  "value": 50.0,
+  "sense": "equal"
+ },
+ "groups.DDR_BYTE1.tolerance_mm": {
+  "value": 21.0,
+  "sense": "max"
+ },
+ "groups.DDR_BYTE1.max_vias": {
+  "value": 2,
+  "sense": "max"
+ },
+ "groups.DDR_BYTE1.impedance_ohm": {
+  "value": 50.0,
+  "sense": "equal"
+ },
+ "groups.DDR_BYTE2.tolerance_mm": {
+  "value": 21.0,
+  "sense": "max"
+ },
+ "groups.DDR_BYTE2.max_vias": {
+  "value": 2,
+  "sense": "max"
+ },
+ "groups.DDR_BYTE2.impedance_ohm": {
+  "value": 50.0,
+  "sense": "equal"
+ },
+ "groups.DDR_BYTE3.tolerance_mm": {
+  "value": 21.0,
+  "sense": "max"
+ },
+ "groups.DDR_BYTE3.max_vias": {
+  "value": 2,
+  "sense": "max"
+ },
+ "groups.DDR_BYTE3.impedance_ohm": {
+  "value": 50.0,
+  "sense": "equal"
+ },
+ "groups.HDMI_TMDS.tolerance_mm": {
+  "value": 0.15,
+  "sense": "max"
+ },
+ "groups.HDMI_TMDS.diff_impedance_ohm": {
+  "value": 100.0,
+  "sense": "equal"
+ },
+ "groups.USB_DIFF.tolerance_mm": {
+  "value": 0.25,
+  "sense": "max"
+ },
+ "groups.USB_DIFF.diff_impedance_ohm": {
+  "value": 90.0,
+  "sense": "equal"
+ },
+ "usb.USB0.skew_mm": {
+  "value": 0.25,
+  "sense": "max"
+ },
+ "usb.USB0.skew_ps": {
+  "value": 2.0,
+  "sense": "max"
+ },
+ "usb.USB0.branch_mm": {
+  "value": 2.0,
+  "sense": "max"
+ },
+ "usb.USB0.min_coupling": {
+  "value": 0.5,
+  "sense": "min"
+ },
+ "usb.USB1.skew_mm": {
+  "value": 0.25,
+  "sense": "max"
+ },
+ "usb.USB1.skew_ps": {
+  "value": 2.0,
+  "sense": "max"
+ },
+ "usb.USB1.branch_mm": {
+  "value": 2.0,
+  "sense": "max"
+ },
+ "usb.USB1.min_coupling": {
+  "value": 0.5,
+  "sense": "min"
+ },
+ "usb.USB2.skew_mm": {
+  "value": 0.25,
+  "sense": "max"
+ },
+ "usb.USB2.skew_ps": {
+  "value": 2.0,
+  "sense": "max"
+ },
+ "usb.USB2.branch_mm": {
+  "value": 2.0,
+  "sense": "max"
+ },
+ "usb.USB2.min_coupling": {
+  "value": 0.5,
+  "sense": "min"
+ },
+ "usb.USB3.skew_mm": {
+  "value": 0.25,
+  "sense": "max"
+ },
+ "usb.USB3.skew_ps": {
+  "value": 2.0,
+  "sense": "max"
+ },
+ "usb.USB3.branch_mm": {
+  "value": 2.0,
+  "sense": "max"
+ },
+ "usb.USB3.min_coupling": {
+  "value": 0.5,
+  "sense": "min"
+ },
+ "supply.source_A": {
+  "value": 3,
+  "sense": "max"
+ },
+ "supply.limit_tolerance": {
+  "value": 0.11,
+  "sense": "min"
+ },
+ "supply.external_A": {
+  "value": 0.56662,
+  "sense": "min"
+ },
+ "supply.resistor_tolerance": {
+  "value": 0.02212,
+  "sense": "min"
+ },
+ "supply.bus_floor_V": {
+  "value": 4.75,
+  "sense": "min"
+ },
+ "supply.3 W at 100 mOhm.required": {
+  "value": [
+   3,
+   0.8,
+   0.1
+  ],
+  "sense": "equal"
+ },
+ "supply.3 W at 150 mOhm.required": {
+  "value": [
+   3,
+   0.8,
+   0.15
+  ],
+  "sense": "equal"
+ },
+ "supply.3 W at 250 mOhm.sensitivity": {
+  "value": [
+   3,
+   0.8,
+   0.25
+  ],
+  "sense": "equal"
+ },
+ "supply.5 W at 100 mOhm.required": {
+  "value": [
+   5,
+   0.8,
+   0.1
+  ],
+  "sense": "equal"
+ },
+ "supply.5 W at 150 mOhm.required": {
+  "value": [
+   5,
+   0.8,
+   0.15
+  ],
+  "sense": "equal"
+ },
+ "supply.5 W at 250 mOhm.sensitivity": {
+  "value": [
+   5,
+   0.8,
+   0.25
+  ],
+  "sense": "equal"
+ },
+ "supply.7 W at 100 mOhm.sensitivity": {
+  "value": [
+   7,
+   0.8,
+   0.1
+  ],
+  "sense": "equal"
+ },
+ "supply.7 W at 150 mOhm.sensitivity": {
+  "value": [
+   7,
+   0.8,
+   0.15
+  ],
+  "sense": "equal"
+ },
+ "supply.7 W at 250 mOhm.sensitivity": {
+  "value": [
+   7,
+   0.8,
+   0.25
+  ],
+  "sense": "equal"
+ },
+ "reference.max_gap_mm": {
+  "value": 0.5,
+  "sense": "max"
+ },
+ "reference.via_exit_mm": {
+  "value": 0.3,
+  "sense": "max"
+ },
+ "reference.coplanar_widths": {
+  "value": 3,
+  "sense": "min"
+ },
+ "reference.adjacent_mm": {
+  "value": 0.1,
+  "sense": "equal"
+ },
+ "sections.tolerance": {
+  "value": 0.1,
+  "sense": "max"
+ },
+ "sections.report_length_mm": {
+  "value": 1.0,
+  "sense": "max"
+ },
+ "sections.mask_mm": {
+  "value": 0.01524,
+  "sense": "equal"
+ },
+ "sections.mask_base_mm": {
+  "value": 0.03048,
+  "sense": "equal"
+ },
+ "sections.mask_dk": {
+  "value": 3.8,
+  "sense": "equal"
+ },
+ "mlcc.vbat.minimum_rating_V": {
+  "value": 10,
+  "sense": "min"
+ },
+ "mlcc.vbat.minimum_uF": {
+  "value": 0.67,
+  "sense": "min"
+ },
+ "mlcc.vbat.bias_V": {
+  "value": 3.6,
+  "sense": "min"
+ },
+ "mlcc.vbat.max_tolerance": {
+  "value": 0.2,
+  "sense": "max"
+ },
+ "mlcc.vbat.bounded.thermal": {
+  "value": 0.15,
+  "sense": "min"
+ },
+ "mlcc.vbat.bounded.aging": {
+  "value": 0.05,
+  "sense": "min"
+ },
+ "mlcc.vbat.bounded.signal": {
+  "value": 0.35,
+  "sense": "min"
+ },
+ "mlcc.vbat.stress.thermal": {
+  "value": 0.15,
+  "sense": "min"
+ },
+ "mlcc.vbat.stress.aging": {
+  "value": 0.1,
+  "sense": "min"
+ },
+ "mlcc.vbat.stress.signal": {
+  "value": 0.45,
+  "sense": "min"
+ },
+ "mlcc.buck.minimum_rating_V": {
+  "value": 10,
+  "sense": "min"
+ },
+ "mlcc.buck.minimum_uF": {
+  "value": 2.0,
+  "sense": "min"
+ },
+ "mlcc.buck.bias_V": {
+  "value": 1.45,
+  "sense": "min"
+ },
+ "mlcc.buck.max_tolerance": {
+  "value": 0.2,
+  "sense": "max"
+ },
+ "mlcc.buck.bounded.thermal": {
+  "value": 0.15,
+  "sense": "min"
+ },
+ "mlcc.buck.bounded.aging": {
+  "value": 0.05,
+  "sense": "min"
+ },
+ "mlcc.buck.bounded.signal": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "mlcc.buck.stress.thermal": {
+  "value": 0.15,
+  "sense": "min"
+ },
+ "mlcc.buck.stress.aging": {
+  "value": 0.1,
+  "sense": "min"
+ },
+ "mlcc.buck.stress.signal": {
+  "value": 0.3,
+  "sense": "min"
+ },
+ "mlcc.switch.minimum_rating_V": {
+  "value": 6.3,
+  "sense": "min"
+ },
+ "mlcc.switch.minimum_uF": {
+  "value": 1.0,
+  "sense": "min"
+ },
+ "mlcc.switch.bias_V": {
+  "value": 5.3,
+  "sense": "min"
+ },
+ "mlcc.switch.max_tolerance": {
+  "value": 0.2,
+  "sense": "max"
+ },
+ "mlcc.switch.bounded.thermal": {
+  "value": 0.15,
+  "sense": "min"
+ },
+ "mlcc.switch.bounded.aging": {
+  "value": 0.05,
+  "sense": "min"
+ },
+ "mlcc.switch.bounded.signal": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "mlcc.switch.stress.thermal": {
+  "value": 0.15,
+  "sense": "min"
+ },
+ "mlcc.switch.stress.aging": {
+  "value": 0.1,
+  "sense": "min"
+ },
+ "mlcc.switch.stress.signal": {
+  "value": 0.3,
+  "sense": "min"
+ },
+ "feedback.Radio VBAT.limits_V": {
+  "value": [
+   3.2,
+   4.8
+  ],
+  "sense": "inside"
+ },
+ "feedback.Radio VBAT.reserve_mV": {
+  "value": 30,
+  "sense": "min"
+ },
+ "feedback.Radio IO.limits_V": {
+  "value": [
+   1.71,
+   3.63
+  ],
+  "sense": "inside"
+ },
+ "feedback.Radio IO.reserve_mV": {
+  "value": 30,
+  "sense": "min"
+ },
+ "feedback.SD.limits_V": {
+  "value": [
+   2.7,
+   3.6
+  ],
+  "sense": "inside"
+ },
+ "feedback.SD.reserve_mV": {
+  "value": 30,
+  "sense": "min"
+ },
+ "feedback.flash.limits_V": {
+  "value": [
+   2.7,
+   3.6
+  ],
+  "sense": "inside"
+ },
+ "feedback.flash.reserve_mV": {
+  "value": 30,
+  "sense": "min"
+ },
+ "feedback.enable.limits_V": {
+  "value": [
+   2.7,
+   5.0
+  ],
+  "sense": "inside"
+ },
+ "feedback.enable.reserve_mV": {
+  "value": 30,
+  "sense": "min"
+ },
+ "feedback.PG.limits_V": {
+  "value": [
+   2.97,
+   3.63
+  ],
+  "sense": "inside"
+ },
+ "feedback.PG.reserve_mV": {
+  "value": 30,
+  "sense": "min"
+ },
+ "feedback.LPO.limits_V": {
+  "value": [
+   1.5,
+   5.5
+  ],
+  "sense": "inside"
+ },
+ "feedback.LPO.reserve_mV": {
+  "value": 30,
+  "sense": "min"
+ },
+ "bodies.C2912103.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "bodies.C50980.minimum_gap_mm": {
+  "value": 0,
+  "sense": "min"
+ },
+ "bodies.C970028.minimum_gap_mm": {
+  "value": 0,
+  "sense": "min"
+ },
+ "bodies.C15525.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "bodies.C170153.minimum_gap_mm": {
+  "value": 0,
+  "sense": "min"
+ },
+ "bodies.C85923.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "bodies.C5365289.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "bodies.C5210655.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "bodies.C190862.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "bodies.C1987384.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "bodies.C106225.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "bodies.C273283.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "bodies.C106224.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "bodies.C852795.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "bodies.C106226.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "bodies.C106227.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "bodies.C138135.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "bodies.C138163.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "bodies.C138165.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "bodies.C142018.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "bodies.C155745.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "bodies.C274341.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "bodies.C274346.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "bodies.C155737.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "bodies.C295780.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "bodies.C295786.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "bodies.C295802.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "bodies.C327390.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "bodies.C327392.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "bodies.C295785.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "bodies.C852211.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "bodies.C57784.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "bodies.C77623.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "bodies.C5187495.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "bodies.C412888.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "bodies.C2951523.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "bodies.C368809.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "bodies.C1705.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "bodies.C365953.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "bodies.C96446.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "bodies.C17531353.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "bodies.C3230039.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "bodies.C326573.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "bodies.C76932.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "bodies.C76993.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "bodies.C273264.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "startup.divider.min_ns": {
+  "value": 0,
+  "sense": "min"
+ },
+ "startup.buck.min_ns": {
+  "value": 0,
+  "sense": "min"
+ },
+ "startup.io-pll.min_ns": {
+  "value": 0,
+  "sense": "min"
+ },
+ "startup.io-pll.max_ns": {
+  "value": 0,
+  "sense": "max"
+ },
+ "startup.dram-stable.min_ns": {
+  "value": 0,
+  "sense": "min"
+ },
+ "startup.system-rise.min_ns": {
+  "value": 8000000,
+  "sense": "min"
+ },
+ "startup.reset-pll.min_ns": {
+  "value": 8000000,
+  "sense": "min"
+ },
+ "startup.reset-io.min_ns": {
+  "value": 8000000,
+  "sense": "min"
+ },
+ "startup.reset-sys.min_ns": {
+  "value": 8000000,
+  "sense": "min"
+ },
+ "startup.reset-cpu.min_ns": {
+  "value": 8000000,
+  "sense": "min"
+ },
+ "startup.reset-dram.min_ns": {
+  "value": 8000000,
+  "sense": "min"
+ },
+ "startup.oscillator.min_ns": {
+  "value": 4000000,
+  "sense": "min"
+ },
+ "startup.radio-start.min_ns": {
+  "value": 0,
+  "sense": "min"
+ },
+ "startup.radio-up.min_ns": {
+  "value": 0,
+  "sense": "min"
+ },
+ "startup.ramp-vbat.min_ns": {
+  "value": 40000,
+  "sense": "min"
+ },
+ "startup.ramp-io.min_ns": {
+  "value": 40000,
+  "sense": "min"
+ },
+ "startup.sdio-core.min_ns": {
+  "value": 150000000,
+  "sense": "min"
+ },
+ "startup.sdio-io.min_ns": {
+  "value": 150000000,
+  "sense": "min"
+ },
+ "startup.radio-restart.min_ns": {
+  "value": 10000000,
+  "sense": "min"
+ },
+ "startup.dram-vdd1.min_ns": {
+  "value": 0,
+  "sense": "min"
+ },
+ "startup.dram-vdd2.min_ns": {
+  "value": 0,
+  "sense": "min"
+ },
+ "startup.tinit0.min_ns": {
+  "value": 0,
+  "sense": "min"
+ },
+ "startup.tinit0.max_ns": {
+  "value": 20000000,
+  "sense": "max"
+ },
+ "startup.tinit1.min_ns": {
+  "value": 200000,
+  "sense": "min"
+ },
+ "startup.tinit2.min_ns": {
+  "value": 10,
+  "sense": "min"
+ },
+ "startup.tinit3.min_ns": {
+  "value": 2000000,
+  "sense": "min"
+ },
+ "startup.tinit4.min_ns": {
+  "value": 0,
+  "sense": "min"
+ },
+ "startup.tinit5.min_ns": {
+  "value": 2000,
+  "sense": "min"
+ },
+ "startup.lpo-before-wl.min_ns": {
+  "value": 5000000,
+  "sense": "min"
+ },
+ "startup.lpo-before-bt.min_ns": {
+  "value": 5000000,
+  "sense": "min"
+ },
+ "dc_drop.copper_C": {
+  "value": 85.0,
+  "sense": "min"
+ },
+ "dc_drop.wall_um": {
+  "value": 20.0,
+  "sense": "max"
+ },
+ "dc_drop.USB host 500 mA.available_mV": {
+  "value": 250.0,
+  "sense": "max"
+ },
+ "dc_drop.HDMI 55 mA.available_mV": {
+  "value": 200.0,
+  "sense": "max"
+ },
+ "dc_drop.Radio VBAT.available_mV": {
+  "value": 135.472,
+  "sense": "max"
+ },
+ "dc_drop.PG.available_mV": {
+  "value": 365.472,
+  "sense": "max"
+ },
+ "dc_drop.Radio IO.available_mV": {
+  "value": 1625.472,
+  "sense": "max"
+ },
+ "dc_drop.LPO.available_mV": {
+  "value": 1715.472,
+  "sense": "max"
+ },
+ "dc_drop.CPU.available_mV": {
+  "value": 27.0,
+  "sense": "max"
+ },
+ "dc_drop.SYS.available_mV": {
+  "value": 27.0,
+  "sense": "max"
+ },
+ "dc_drop.DRAM.available_mV": {
+  "value": 33.0,
+  "sense": "max"
+ },
+ "dc_drop.IO.available_mV": {
+  "value": 99.0,
+  "sense": "max"
+ },
+ "dc_drop.ALDO.available_mV": {
+  "value": 54.0,
+  "sense": "max"
+ },
+ "dc_drop.VDD1.available_mV": {
+  "value": 54.0,
+  "sense": "max"
+ },
+ "clock.max_error_ppm": {
+  "value": 200,
+  "sense": "max"
+ },
+ "clock.max_jitter_ppm": {
+  "value": 10000,
+  "sense": "max"
+ },
+ "clock.high_fraction": {
+  "value": 0.9,
+  "sense": "min"
+ },
+ "clock.low_fraction": {
+  "value": 0.1,
+  "sense": "max"
+ },
+ "clock.receiver_Vpp": {
+  "value": [
+   0.2,
+   3.3
+  ],
+  "sense": "inside"
+ },
+ "clock.receiver_duty": {
+  "value": [
+   0.3,
+   0.7
+  ],
+  "sense": "inside"
+ },
+ "protection.U6.ceiling_A": {
+  "value": 3,
+  "sense": "max"
+ },
+ "protection.U6.error_fraction": {
+  "value": 0.11,
+  "sense": "min"
+ },
+ "protection.U6.ron_mohm": {
+  "value": 45,
+  "sense": "min"
+ },
+ "protection.U6.delta_K": {
+  "value": 60,
+  "sense": "min"
+ },
+ "protection.U6.max_track_mm": {
+  "value": 2.1,
+  "sense": "max"
+ },
+ "protection.U6.max_vias": {
+  "value": 2,
+  "sense": "max"
+ },
+ "protection.U4.error_fraction": {
+  "value": 0.27,
+  "sense": "min"
+ },
+ "protection.U4.ron_mohm": {
+  "value": 54,
+  "sense": "min"
+ },
+ "protection.U4.delta_K": {
+  "value": 60,
+  "sense": "min"
+ },
+ "protection.U4.max_track_mm": {
+  "value": 1.1,
+  "sense": "max"
+ },
+ "protection.U4.max_vias": {
+  "value": 0,
+  "sense": "max"
+ },
+ "protection.U4.B1.max_mm": {
+  "value": 2.5,
+  "sense": "max"
+ },
+ "protection.U4.B1.min_nominal_uF": {
+  "value": 1,
+  "sense": "min"
+ },
+ "protection.U4.B2.max_mm": {
+  "value": 2,
+  "sense": "max"
+ },
+ "protection.U4.B2.min_nominal_uF": {
+  "value": 0.1,
+  "sense": "min"
+ },
+ "protection.U5.ceiling_A": {
+  "value": 0.5,
+  "sense": "max"
+ },
+ "protection.U5.error_fraction": {
+  "value": 0.34,
+  "sense": "min"
+ },
+ "protection.U5.ron_mohm": {
+  "value": 54,
+  "sense": "min"
+ },
+ "protection.U5.delta_K": {
+  "value": 60,
+  "sense": "min"
+ },
+ "protection.U5.max_track_mm": {
+  "value": 1.1,
+  "sense": "max"
+ },
+ "protection.U5.max_vias": {
+  "value": 0,
+  "sense": "max"
+ },
+ "protection.U5.B1.max_mm": {
+  "value": 2.5,
+  "sense": "max"
+ },
+ "protection.U5.B1.min_nominal_uF": {
+  "value": 1,
+  "sense": "min"
+ },
+ "protection.U5.B2.max_mm": {
+  "value": 2,
+  "sense": "max"
+ },
+ "protection.U5.B2.min_nominal_uF": {
+  "value": 0.1,
+  "sense": "min"
+ },
+ "protection.USB host 500 mA.min_V": {
+  "value": 4.75,
+  "sense": "min"
+ },
+ "protection.HDMI 55 mA.min_V": {
+  "value": 4.8,
+  "sense": "min"
+ },
+ "rf.window_mm2": {
+  "value": 15.0,
+  "sense": "min"
+ },
+ "rf.max_bend_deg": {
+  "value": 45.0,
+  "sense": "max"
+ }
+}

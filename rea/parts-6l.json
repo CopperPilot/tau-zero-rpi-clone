@@ -898,10 +898,10 @@
       }
     },
     "U7": {
-      "source": "TI TUSB320LAI SLLSEQ8D Pin Functions (GPIO mode), RWB0012A layout and stencil examples, pages 36–37. https://www.ti.com/lit/ds/symlink/tusb320lai.pdf",
-      "sha256": "62f7b3f65338e25ebd6fd46ef04474ba806b06b1cc04bc0b3d7b8191b01ca87d",
-      "lcsc": "C132554",
-      "mpn": "TUSB320LAIRWBR",
+      "source": "TI TUSB320LI SLLSEP2D Pin Functions (TUSB320L, GPIO mode), RWB0012A layout and stencil examples, pages 35-36. https://www.ti.com/lit/ds/symlink/tusb320li.pdf",
+      "sha256": "6e570c562b3bc9ee0c822353f3abebfad692ab27bfd862ff1c07da57e8c0ff81",
+      "lcsc": "C2836598",
+      "mpn": "TUSB320LIRWBR",
       "pins": {
         "1": {
           "name": "CC1",
@@ -1718,64 +1718,6 @@
         }
       }
     },
-    "ED16": {
-      "source": "TECH PUBLIC RCLAMP0524P p1, top view. Both GND pins bonded to the common land. 6, 7, 9 and 10 are NC. https://datasheet.lcsc.com/datasheet/pdf/255871e3104154bf4ada2e8976236f76.pdf?productCode=C907837#page=1",
-      "sha256": "898ca23e2a35c0b282dd3b06861c15f89c1887e194cbd0cdc0a7d52b80f095c8",
-      "mpn": "RCLAMP0524P",
-      "lcsc": "C907837",
-      "pins": {
-        "1": {
-          "name": "I/O1",
-          "kind": "passive",
-          "net": "EPHY_RXN"
-        },
-        "2": {
-          "name": "I/O2",
-          "kind": "passive",
-          "net": "EPHY_RXP"
-        },
-        "3": {
-          "name": "GND",
-          "kind": "passive",
-          "net": "GND"
-        },
-        "4": {
-          "name": "I/O3",
-          "kind": "passive",
-          "net": "EPHY_TXN"
-        },
-        "5": {
-          "name": "I/O4",
-          "kind": "passive",
-          "net": "EPHY_TXP"
-        },
-        "6": {
-          "name": "NC",
-          "kind": "passive",
-          "net": null
-        },
-        "7": {
-          "name": "NC",
-          "kind": "passive",
-          "net": null
-        },
-        "8": {
-          "name": "GND",
-          "kind": "passive",
-          "net": "GND"
-        },
-        "9": {
-          "name": "NC",
-          "kind": "passive",
-          "net": null
-        },
-        "10": {
-          "name": "NC",
-          "kind": "passive",
-          "net": null
-        }
-      }
-    },
     "ED17": {
       "source": "TECH PUBLIC RCLAMP0524P p1, top view. Both GND pins bonded to the common land. 6, 7, 9 and 10 are NC. https://datasheet.lcsc.com/datasheet/pdf/255871e3104154bf4ada2e8976236f76.pdf?productCode=C907837#page=1",
       "sha256": "898ca23e2a35c0b282dd3b06861c15f89c1887e194cbd0cdc0a7d52b80f095c8",
@@ -1800,12 +1742,12 @@
         "4": {
           "name": "I/O3",
           "kind": "passive",
-          "net": "LINEOUTL"
+          "net": null
         },
         "5": {
           "name": "I/O4",
           "kind": "passive",
-          "net": "LINEOUTR"
+          "net": null
         },
         "6": {
           "name": "NC",
@@ -2900,7 +2842,8 @@
           ],
           "shape": "circle"
         }
-      }
+      },
+      "bottom_refs": "any"
     },
     "AMPAK AP6212": {
       "source": "AMPAK AP6212 v2.3, §9.2 p14 (PDF p16), top view. https://atta.szlcsc.com/upload/public/pdf/source/20211112/AA78F03D5C0D0696D3667FAF5868FDF6.pdf#page=16",
@@ -3383,7 +3326,8 @@
           ],
           "shape": "circle"
         }
-      }
+      },
+      "bottom_refs": "any"
     },
     "ST USBLC6-2P6": {
       "source": "ST USBLC6-2 DS4260 Rev 7 p15. SOT-666 recommended land pattern rotated a quarter turn to the library axes. https://www.st.com/resource/en/datasheet/usblc6-2.pdf#page=15",
@@ -3393,10 +3337,7 @@
         "ED11": "C15999",
         "ED12": "C15999"
       },
-      "bottom_refs": [
-        "ED11",
-        "ED12"
-      ],
+      "bottom_refs": "any",
       "lands": {
         "1": {
           "at": [
@@ -3471,12 +3412,7 @@
         "ED13": "C2443373",
         "ED14": "C2443373"
       },
-      "bottom_refs": [
-        "ED3",
-        "ED4",
-        "ED13",
-        "ED14"
-      ],
+      "bottom_refs": "any",
       "lands": {
         "1": {
           "at": [
@@ -3530,11 +3466,11 @@
         }
       }
     },
-    "TI TUSB320LAI RWB0012A": {
-      "source": "TI TUSB320LAI SLLSEQ8D Pin Functions (GPIO mode), RWB0012A layout and stencil examples, pages 36–37. https://www.ti.com/lit/ds/symlink/tusb320lai.pdf",
-      "sha256": "62f7b3f65338e25ebd6fd46ef04474ba806b06b1cc04bc0b3d7b8191b01ca87d",
+    "TI TUSB320LI RWB0012A": {
+      "source": "TI TUSB320LI SLLSEP2D Pin Functions (TUSB320L, GPIO mode), RWB0012A layout and stencil examples, pages 35-36. https://www.ti.com/lit/ds/symlink/tusb320li.pdf",
+      "sha256": "6e570c562b3bc9ee0c822353f3abebfad692ab27bfd862ff1c07da57e8c0ff81",
       "parts": {
-        "U7": "C132554"
+        "U7": "C2836598"
       },
       "basis": "recommendation",
       "lands": {
@@ -3842,7 +3778,8 @@
           "shape": "roundrect",
           "corner_ratio": 0.25
         }
-      }
+      },
+      "bottom_refs": "any"
     },
     "KEMET T490 B 3528-21 density B": {
       "source": "KEMET T2004 T490 pp5-6 case B, p8 polarity stripe and Table 2 density B. Board assigns positive pin 1. https://content.kemet.com/datasheets/KEM_T2004_T490.pdf#page=8",
@@ -3851,7 +3788,7 @@
       "parts": {
         "CP26": "C696794"
       },
-      "bottom_refs": [],
+      "bottom_refs": "any",
       "lands": {
         "1": {
           "at": [
@@ -4093,7 +4030,8 @@
           "shape": "circle"
         }
       ],
-      "placement_keepout": "MATING"
+      "placement_keepout": "MATING",
+      "bottom_refs": "any"
     },
     "CJ B5819WS SOD-323": {
       "source": "Jiangsu Changjiang Electronics Technology B5817WS–B5819WS Rev E Mar 2015 p1 polarity and p3 body and suggested pad layout. Cathode stripe corresponds to library pad 1 (K). https://datasheet.lcsc.com/datasheet/pdf/4be659a7eb08489faf3506e39e4b2342.pdf?productCode=C22624#page=3",
@@ -4102,9 +4040,7 @@
       "parts": {
         "D17": "C22624"
       },
-      "bottom_refs": [
-        "D17"
-      ],
+      "bottom_refs": "any",
       "lands": {
         "1": {
           "at": [
@@ -4158,7 +4094,8 @@
             2
           ]
         }
-      }
+      },
+      "bottom_refs": "any"
     },
     "Hirose DM3AT-SF-PEJM5": {
       "source": "Hirose EDC-325165-00-00 rev 1, 02 Sep 2024, sheet 1, note 3 and recommended mounting side artwork. https://s3.amazonaws.com/snapeda/datasheet/DM3AT-SF-PEJM5_Hirose.pdf#page=1 The project uses rectangular shell pads. Pin 13 uses the primary rectangle without the small adjoining chamfered toe. This is a review choice.",
@@ -4309,7 +4246,8 @@
             1.2
           ]
         }
-      }
+      },
+      "bottom_refs": "any"
     },
     "Nationstar NCD0402R1": {
       "source": "Nationstar NCD0402R1, p2, polarity, cathode mark and recommended pads. https://datasheet.lcsc.com/datasheet/pdf/173b863487fbc96058d97a8db0e2fbb3.pdf?productCode=C130719#page=2 1.10 mm span and 0.40 mm gap, ±0.10 mm drawing tolerance. Limit registration to 0.005 mm per land.",
@@ -4340,7 +4278,8 @@
             0.5
           ]
         }
-      }
+      },
+      "bottom_refs": "any"
     },
     "Nationstar NCD0402G1": {
       "source": "Nationstar NCD0402G1, p2, polarity, cathode mark and recommended pads. https://datasheet.lcsc.com/datasheet/pdf/3ef27e1d06d585dc1d40cc88a660fdcb.pdf?productCode=C130723#page=2 1.10 mm span and 0.40 mm gap, ±0.10 mm drawing tolerance. Limit registration to 0.005 mm per land.",
@@ -4371,7 +4310,8 @@
             0.5
           ]
         }
-      }
+      },
+      "bottom_refs": "any"
     },
     "TECH PUBLIC RCLAMP0524P DFN2510-10": {
       "source": "TECH PUBLIC RCLAMP0524P p5 DFN2510-10, pins 3 and 8 share one coincident X1 by Y1 land. https://datasheet.lcsc.com/datasheet/pdf/255871e3104154bf4ada2e8976236f76.pdf?productCode=C907837#page=5",
@@ -4382,16 +4322,9 @@
         "ED9": "C907837",
         "ED10": "C907837",
         "ED15": "C907837",
-        "ED16": "C907837",
         "ED17": "C907837"
       },
-      "bottom_refs": [
-        "ED9",
-        "ED10",
-        "ED15",
-        "ED16",
-        "ED17"
-      ],
+      "bottom_refs": "any",
       "lands": {
         "1": {
           "at": [

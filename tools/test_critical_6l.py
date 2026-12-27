@@ -1,0 +1,67 @@
+"""rea/critical.json must be the generated profile of this board, not a leftover of the ten-layer LPDDR4 design."""
+import json
+import re
+
+from rescope import make_critical
+from rescope.split_critical import Splitter
+
+PCB = make_critical.ROOT / f"hardware/{make_critical.STEM}.kicad_pcb"
+CFG = json.loads(make_critical.OUT.read_text())
+
+
+def test_profile_is_current():
+    new = make_critical.build(PCB)
+    assert not [k for k in new.keys() | CFG.keys() if new.get(k) != CFG.get(k)]
+
+
+def test_no_item_of_the_old_board_is_left():
+    text = json.dumps(CFG)
+    assert not re.search(r"\bU60\b|VDD18_LPDDR|DDR_DQS[23]|DDR_CKE1|DDR_CS1|In[5-8]\.Cu|lpddr4", text)
+    assert "jlc_hdi" not in CFG and set(CFG["package_keepouts"]) == {"TF1"}
+
+
+def test_checklist_describes_this_board():
+    """07.02 and 07.03 still asked for 307 laser holes and 0.25 mm in-pad vias."""
+    items = {i["id"]: i for i in json.loads(make_critical.CHECKLIST.read_text())}
+    text = json.dumps(list(items.values()), ensure_ascii=False)
+    assert not re.search(r"L1–L2|\b(HDI|U60|FL1|LPDDR4|307|0\.25 via)\b|laser (?:hole|fill)|top-only", text)
+    assert all(w in items["07.02"]["criteria"] for w in ("F.Cu to B.Cu", "no blind, buried or laser", "0.15 mm minimum ring"))
+    assert all(w in items["07.03"]["criteria"] for w in ("POFV", "0.30 mm via copper", "JLC06161H-1080A", "process_checks.py"))
+
+
+def test_no_other_section_is_dropped():
+    assert set(CFG) == {
+        "supply", "checklist_sha256", "controller_family", "ddr_rules", "groups", "usb", "evidence", "bodies", "startup",
+        "filled_reference", "dc_drop", "clock_paths", "land_patterns", "pin_tables", "package_keepouts", "mlcc", "rf_path",
+        "line_sections", "feedback", "protection", "local_routes", "clamps", "plane_paths"}
+    assert CFG["ddr_rules"] == "micron-tn4113-ddr3"
+    assert all(row["source"].strip() for row in CFG["startup"]["relations"])
+    assert {b["name"] for b in CFG["dc_drop"]["cases"][0]["budgets"]} >= {"USB host 500 mA", "HDMI 55 mA", "Radio VBAT"}
+
+
+def test_split_hides_nothing():
+    """Unknown errors count as real. A named open net is the only way to "unrouted"."""
+    judge = object.__new__(Splitter)
+    judge.cfg, judge.nets, judge.pads, judge.parked, judge.power = CFG, set(), set(), set(), set()
+    judge.net_of, judge.groups = {"U1.A1": "+1V8"}, {}
+    assert judge("U1", "something new")[0] == "real"
+    assert judge("x", "[dc] required voltage margin on +1V8")[0] == "real"
+    judge.nets = {"+1V8"}
+    assert judge("x", "[dc] required voltage margin on +1V8")[0] == "unrouted"
+    assert judge("x", "+1V8 is about 40 ohm")[0] == "real"
+
+
+def test_split_clears_only_what_another_check_measured():
+    """A lost feed pad used to be labelled a tool fault."""
+    judge = object.__new__(Splitter)
+    judge.cfg, judge.nets, judge.pads, judge.parked, judge.power = CFG, set(), set(), set(), {"In4.Cu"}
+    judge.net_of, judge.groups, judge.rf = {}, {}, []
+    judge.gaps, judge.max_gap = {("DDR_A0", "B.Cu"): .5, ("DDR_A1", "B.Cu"): .51}, .5
+    feed = ("ANT1", "[RF] RF terminal inventory differs")
+    assert judge(*feed)[0] == "cleared"
+    judge.rf = [("UW1.2", "[RF] Feed does not reach its pads")]
+    assert judge(*feed)[0] == "real"
+    judge.nets = {"/Wi-Fi BT AP6212/RF_LINE"}
+    assert judge(*feed)[0] == "unrouted"
+    kinds = [judge(f"{net} on B.Cu over In4.Cu at [1, 2]", "[reference] 9 mm projected GND gap")[0] for net in ("DDR_A0", "DDR_A1", "DDR_A2")]
+    assert kinds == ["cleared", "real", "real"]

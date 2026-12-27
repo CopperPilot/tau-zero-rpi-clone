@@ -1,0 +1,166 @@
+"""Limits come from a sourced file, none is looser than on the ten-layer board, and the checks that hold them see planted faults."""
+from dataclasses import replace
+import json
+import math
+
+import pytest
+
+from rea_hardware import routing
+from rea_hardware.gates import ddr
+
+from rescope import ddr_limits, limits, make_critical, process_checks
+
+PCB = make_critical.ROOT / f"hardware/{make_critical.STEM}.kicad_pcb"
+CFG = json.loads(make_critical.OUT.read_text())
+OLD = json.loads(limits.BASELINE.read_text())
+
+
+def test_no_limit_is_looser_without_a_waiver():
+    loose = [r for r in limits.compare(OLD, limits.current()) if r[3] == "looser" and r[0] not in limits.waived()]
+    assert not loose, loose
+
+
+@pytest.mark.parametrize("name, value", [
+    ("groups.DDR_CTRL.tolerance_mm", 50.), ("ddr.ck_pn", 2.), ("ddr.dqs_pn", 2.), ("ddr.space_other", 3.), ("ddr.ck_leads_dqs", 0.),
+    ("ddr.supply_ref_ok", 1.), ("dc_drop.DRAM.available_mV", 36.), ("reference.max_gap_mm", 5.), ("supply.bus_floor_V", 3.),
+    ("usb.USB1.min_coupling", .01), ("sections.tolerance", .4), ("mlcc.vbat.minimum_uF", .067), ("process.slot_ring_mm", .1),
+    ("bodies.C85923.minimum_gap_mm", .01), ("feedback.SD.limits_V", [1, 9]), ("startup.oscillator.min_ns", 0)])
+def test_a_loosened_limit_is_seen(name, value):
+    now = limits.current()
+    now[name] = {**now[name], "value": value}
+    assert [r[0] for r in limits.compare(OLD, now) if r[3] == "looser"] == [name]
+
+
+@pytest.fixture(scope="module")
+def board():
+    return ddr.load(PCB)
+
+
+def errors(result, text):
+    return {f.where for f in result.findings if f.severity == "error" and text in f.message}
+
+
+def test_pair_skew_keeps_the_old_limits(board, monkeypatch):
+    """1 ps on CK and 1.8 ps on DQS0 pass the pipeline's 2 ps and must fail here."""
+    rules = ddr_limits.rules()[0]
+    assert (rules["ck_pn"], rules["dqs_pn"], rules["dq_dqs"], rules["ca_ck"]) == (.75, 1.5, 22., 44.)
+    assert not errors(ddr_limits.screen(board), "P/N skew")
+    real, shift = ddr.measure, {"DDR_CK": 1., "DDR_DQS0": 1.8}
+
+    def measure(b, net):
+        found = real(b, net)
+        if net.endswith("_N") and net[:-2] in shift:
+            found = replace(found, ps=real(b, net[:-1] + "P").ps + shift[net[:-2]])
+        return found
+
+    monkeypatch.setattr(ddr, "measure", measure)
+    assert len(errors(ddr_limits.screen(board), "P/N skew")) == 2
+
+
+def test_spacing_to_other_groups_keeps_five_widths(board):
+    """A foreign track at 4 w beside all of one address net passes 3 w and must fail here."""
+    extra = []
+    for s in board.segs:
+        if s.net == "DDR_A1" and s.length > 0:
+            nx, ny = (-(s.b[1] - s.a[1]) / s.length * 4 * s.width, (s.b[0] - s.a[0]) / s.length * 4 * s.width)
+            extra.append(replace(s, net="PLANTED", a=(s.a[0] + nx, s.a[1] + ny), b=(s.b[0] + nx, s.b[1] + ny)))
+    assert sum(s.length for s in extra) > 12.7
+    text = "of track closer than"
+    new = errors(ddr_limits.screen(replace(board, segs=board.segs + extra)), text) - errors(ddr_limits.screen(board), text)
+    assert "DDR_A1" in new  # a neighbour of the planted track may be hit too
+
+
+@pytest.mark.parametrize("edit", [
+    lambda d: d["filled_reference"].update(max_gap_mm=5), lambda d: d["line_sections"].update(tolerance=.4),
+    lambda d: d["usb"][0].update(min_coupling=.01), lambda d: d["supply"].update(bus_floor_V=3.), lambda d: d["evidence"].pop(),
+    lambda d: d["bodies"]["CS13"].update(minimum_gap_mm=.01), lambda d: d["mlcc"]["requirements"]["CC7"].update(minimum_uF=.1),
+    lambda d: d["feedback"]["U3"]["loads"]["SD"].update(limits_V=[1, 9]), lambda d: d["land_patterns"]["Yageo RC0201"].update(basis="x")])
+def test_an_edited_profile_is_stale(edit, fresh):
+    changed = json.loads(json.dumps(CFG))
+    edit(changed)
+    assert changed != CFG and fresh != changed
+
+
+@pytest.fixture(scope="module")
+def fresh():
+    """The profile does not depend on the file it replaces."""
+    patch = pytest.MonkeyPatch()
+    patch.setattr(make_critical, "OUT", make_critical.ROOT / "rea/absent.json")
+    try:
+        return make_critical.build(PCB)
+    finally:
+        patch.undo()
+
+
+def test_every_limit_has_a_reference(tmp_path, monkeypatch):
+    raw = json.loads(make_critical.LIMITS.read_text())
+    raw["supply"]["reference"] = " "
+    monkeypatch.setattr(make_critical, "LIMITS", tmp_path / "limits.json")
+    make_critical.LIMITS.write_text(json.dumps(raw))
+    with pytest.raises(ValueError, match="without a reference.*supply"):
+        make_critical.limits()
+
+
+@pytest.mark.parametrize("pin", ["U1.F5", "U1.H8", "UD1.R9", "U1.H18", "UW1.33"])
+def test_a_supply_ball_off_its_rail_stops_the_build(pin, monkeypatch):
+    class Lost(make_critical.Design):
+        def __init__(self, sch):
+            super().__init__(sch)
+            self.net[pin] = "unconnected-(planted)"
+
+    monkeypatch.setattr(make_critical, "Design", Lost)
+    with pytest.raises(ValueError, match=rf"missing \['{pin}'\]"):
+        make_critical.build(PCB)
+
+
+def test_only_the_approval_step_accepts_a_changed_checklist(tmp_path, monkeypatch, capsys):
+    approved = json.loads(make_critical.APPROVAL.read_text())["sha256"]
+    assert make_critical.checklist_hash() == approved == CFG["checklist_sha256"] and not capsys.readouterr().err
+    text = make_critical.CHECKLIST.read_text()
+    for name in ("CHECKLIST", "APPROVAL"):
+        monkeypatch.setattr(make_critical, name, tmp_path / name)
+    make_critical.APPROVAL.write_text(json.dumps(dict(sha256=approved)))
+    make_critical.CHECKLIST.write_text(text.replace("Freeze one candidate", "Skip this"))
+    assert make_critical.checklist_hash() == approved and "Review it" in capsys.readouterr().err
+    with pytest.raises(ValueError):
+        make_critical.approve(" ")
+    make_critical.approve("test")
+    assert make_critical.checklist_hash() != approved and not capsys.readouterr().err
+
+
+@pytest.fixture(scope="module")
+def copper():
+    return routing.load(PCB)
+
+
+def process(board):
+    return process_checks.check(board, process_checks.limits())
+
+
+def test_slot_ring_of_hdmi_tab(copper):
+    """HDMI1.20 cut to a 0.09 mm ring."""
+    assert not errors(process(copper), "slot ring")
+    cut = [replace(p, w=(p.drill if p.slot_axis == "y" else p.slot_length) + .18, h=(p.slot_length if p.slot_axis == "y" else p.drill) + .18)
+           if (p.ref, p.num) == ("HDMI1", "20") else p for p in copper.pads]
+    assert errors(process(replace(copper, pads=cut)), "slot ring") == {"HDMI1.20"}
+
+
+def test_drill_edge_and_ball_gap(copper):
+    """A via on the edge of C40.1 and a track 0.05 mm from ball U1.H8."""
+    before = process(copper).metrics
+    pad, = [p for p in copper.pads if (p.ref, p.num) == ("C40", "1")]
+    ball, = [p for p in copper.pads if (p.ref, p.num) == ("U1", "H8")]
+    via = replace(copper.vias[0], x=pad.x + (pad.w / 2 if pad.rot % 180 == 0 else pad.h / 2), y=pad.y, net=pad.net, uuid="planted")
+    face = "F.Cu" if ball.on("F.Cu") else "B.Cu"
+    y = ball.y + ball.w / 2 + .05 + .045
+    track = replace(copper.tracks[0], a=(ball.x - .05, y), b=(ball.x + .05, y), w=.09, layer=face, net="PLANTED")
+    found = process(replace(copper, vias=[*copper.vias, via], tracks=[*copper.tracks, track])).metrics
+    new = [r["pad"] for r in found["drill_edge_crossings"] if r["via"] == "planted"]
+    assert "C40.1" in new
+    assert set(found["bga_trace_gap_mm"]) - set(before["bga_trace_gap_mm"]) == {"U1.H8"}
+    assert math.isclose(found["bga_trace_gap_mm"]["U1.H8"], .05, abs_tol=1e-6)
+
+
+def test_process_of_this_board(copper):
+    result = process(copper)
+    assert result.status in ("PASS", "WARN"), result.findings

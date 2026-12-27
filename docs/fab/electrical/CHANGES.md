@@ -13,7 +13,7 @@ JLC assembly stock checked 27 Dec 2026. Evidence is in `TABLES.md`, which descri
 | B5 | SW1 RESET, SW2 FEL, TP2-TP16 |
 | R1-R7 | All applied. New references: C44, CS16-CS19, CE1, CW28/CW29 (not fitted) |
 | R8 | J1 has +5V on 1, 12, 23 (1.2 A rated) and nine GND contacts; +3V3 moved from 13 to 9. Table in `firmware/BRINGUP.md`. No switch on this board |
-| Nice to have | RH2/RH4 1.8k and RE2 1.21k applied. Extra VDD_CPU bulk, larger VBUS TVS and lower-resistance inductors not applied |
+| Nice to have | RH2/RH4 1.8k applied. RE2 1.21k was applied, then **reverted to 1.33k** (3 A ceiling kept). Extra VDD_CPU bulk, larger VBUS TVS and lower-resistance inductors not applied |
 | Scope | Ethernet, line audio, composite video removed: ED16, ED18, RS2 gone; unused U1 pins left open as on the Kononenko board. VCC_EPHY, VCC_TV and AC_AVCC stay powered |
 
 DDC with these values: 4.6 V / 1.8k + 2.9 V / 10k = 2.85 mA nominal against the 3 mA I2C sink; about 3.0 mA at 5.25 V and 1 %.
@@ -59,14 +59,46 @@ B4 is the only blocker that a schematic edit alone does not close.
 |---|---|---|---|
 | One more bulk capacitor on VDD_CPU | 10 uF 0402, or 22 uF 0603 | C15525 / C59461 (already on BOM) | Closer to the reference boards |
 | RH2, RH4 -> 1.8k | 0201 1 % | Not checked | Puts DDC inside 1.5-2.0k. Total becomes about 3.3 mA with R2 applied, so R2 comes first |
-| RE2 -> 1.21k | RC0201FR-071K21L | C273264 (4429) | Limit 2.76 A, but up to 3.03 A at tolerance, just above a 3 A source |
+| RE2 -> 1.21k: **rejected**, RE2 stays 1.33k | RTT011331FTH | C166360 (48264) | 1.21k gives 2.76 A nominal but up to 3.13 A (11 % eFuse error, 1 % and 200 ppm/K resistor), above a 3 A source. 1.33k gives 2.51 A nominal, 2.85 A at most |
 | Stronger VBUS TVS at ED2 | Not selected | - | Present part is rated 1 A |
 | Lower-resistance LP1-LP3 (<= 30 mOhm) | None found in 2520 | - | Guidance only |
+
+## Follow-up after the check rebuild, 27 Dec 2026
+Parts below are in JLC assembly stock on 27 Dec 2026. The layout must be synced with `tools/rescope/sync_board.py`.
+
+### Y3 supply rise: new RW22, CW27 100 nF -> 1 uF
+- Requirement: Epson TG-3541CE rev 3.0 p6 section 10.1, tR1 = 1 ms/V minimum and 10 ms/V maximum from GND to 1.6 V. The unit is time per volt, so 1 ms/V is the **fastest** rise allowed: 1.6 to 16 ms to reach 1.6 V. Epson writes that tR1 "is needed for a proper power-on reset".
+- Before: Y3.1-.3 sat on +3V3 from U3. SY8089 has a fixed 1.2 ms typical soft start to 3.32 V, so 0.36 ms/V, 2.8 times too fast. There is no soft-start pin to change.
+- Change: +3V3 -> **RW22 10k** (RC0201FR-0710KL, C106225, stock 2357599) -> new net WL_LPO_VCC with Y3.1/.2/.3 and **CW27 1 uF** 10 V 0201 (CL03A105MP3NSNC, C170153, stock 450463). Both part numbers are already on the BOM. One extra 0201 part.
+- Rise with the Samsung DC bias curve: 3.9 ms/V nominal, 2.3 to 6.2 ms/V over tolerance, temperature, ageing and a 0.3 to 3 ms soft start. The slope at any instant below 1.6 V stays within 1.9 to 6.1 ms/V.
+- Supply drop: about 46 uA into the RW9/RW10 divider and Y3 itself give 0.45 to 0.47 V, so Y3 runs at 2.80 to 2.92 V. The 95 uA, 0.7 ms compensation peak (p5) dips it to 2.55 V. Epson allows 1.5 to 5.5 V (p4), 1 ppm/V.
+- LPO at UW1.24: 2.04 to 2.13 V pk-pk against 0.4 to 3.3 V (A p15). Start-up: 1.6 V comes about 5 ms later, against the 3 s start-up time.
+- Remaining condition: Epson asks for VCC = GND for 10 s after power-off (p6). A quick off and on can still miss the reset.
+
+### CW23: 22 uF 6.3 V -> 22 uF 10 V, same 0603 land
+- The 10 V is in Cypress CYW43438 002-14796 Rev O p74 Table 35 (core buck, SR_VDDBATP5V pin): "ceramic, X5R, 0603, ESR < 30 mOhm at 4 MHz, 4.7 uF +/-20 %, 10V", with at least 0.672 uF left after bias, temperature and ageing. AP6212 pin 9 (VBAT) feeds that pin, and AMPAK gives no rating of its own, so it stands.
+- The old part was not overstressed (3.39 V on 6.3 V). It only missed the specified rating.
+- Change: **CW23 = CL10A226MP8NUNE, C86295** (stock 693193), 22 uF 10 V X5R 0603. 9.6 uF nominal at 3.6 V (was 9.0). C41, C43 and CW25 keep C59461: they are not that capacitor.
+
+### Lands: Y3 and RE2 use the makers' drawings
+- Y3: new footprint `lcsc:OSC_Epson_TG-3541CE` from Epson TG-3541CE rev 3.0 p3. End lands 0.7 x 0.9 mm at x +/-1.55 mm, the rest 0.4 x 0.9 mm, rows at y +/-1.0 mm. The EasyEDA land had all lands 0.4 x 1.0 mm, end lands at +/-1.40 mm and rows at +/-1.13 mm. The two disagree by 0.13 to 0.20 mm, so no land can follow both.
+- RE2: `lcsc:R_Yageo_RC0201`, which has the lands RALEC gives for RTT01 0201 (gap 0.3, span 1.0, width 0.4 mm). The EasyEDA land had centres at +/-0.24 mm instead of +/-0.325 mm.
+- Assembly: every EasyEDA pad centre of Y3 falls inside the Epson land with the same number at 0 degrees and at no other quarter turn, so the JLC placement angle does not change. `tools/test_lands_6l.py` checks this and both footprints.
+
+### 5 W load case: no headroom at 150 mOhm
+Nothing changed on the schematic and the case still fails in the supply gate.
+- Case: a 5.0 V source, 150 mOhm from source to +5V, 5 W used by the board at 80 % converter efficiency (6.25 W), and 0.567 A of external load (USB host port 0.5 A, HDMI 5 V 0.055 A, bleeders). The load, efficiency and path are engineering cases, not measurements.
+- Result: 1.892 A and 4.716 V on +5V, **34 mV under** the 4.75 V that USB 2.0 asks of a high-power host port. Current is not the problem: the eFuse limit is 2.18 A at worst. At 100 mOhm the case passes with 63 mV.
+- Limits: the path must stay below 0.133 Ohm for 5 W, or the board below 4.18 W at 150 mOhm. The eFuse alone is 28 to 45 mOhm, so cable and connector get about 88 mOhm.
+- Can the loads occur together? Yes. The budgets in `rea/critical.json` add up to 5.9 W: CPU 1.8, +3V3 1.9 (Wi-Fi transmit 0.32 A, SD 0.2 A), SYS and GPU 1.0, DRAM 0.95, IO and +1V8 0.3 W. A download to the SD card with the display on and a USB device attached uses all of them. The Wi-Fi and SD figures are peaks. The H616 figures are assumed, because Allwinner publishes none (data sheet p35).
+- CPU cap: scaling the CPU budget with frequency and voltage squared from 1512 MHz at 1.1 V, **1008 MHz** at 0.95 V saves about 0.9 W. The 5 W case then becomes 4.1 W and passes with a few mV. 1104 MHz saves 0.7 W and does not pass. Speed grade 4 needs 1.02 V at 1008 MHz and saves 0.8 W, which is not enough either. The voltages are from the mainline Linux file sun50i-h616-cpu-opp.dtsi.
+- With every load at its peak the cap alone is not enough (about 5.0 W). Use a short, thick cable or a source set to 5.1 V, and measure +5V at TP2 under load on the first board.
+- The cap is a proposal. It is not in the firmware.
 
 ## Conditions, not schematic changes
 - Supply: a 5 V / 3 A USB-C source. Never feed the header or FPC +5V while relying on board protection.
 - Heat: unthrottled full load fails in the model (about 130 C at 25 C air). Use a heatsink or frequency cap, and measure SoC power.
-- Firmware: wait >= 1 s after +3V3 before enabling Wi-Fi. Use the Armbian or LibreELEC display patches for HDMI.
+- Firmware: wait >= 1 s after +3V3 before enabling Wi-Fi (Y3 can need 3 s at the temperature limits, O p5). Use the Armbian or LibreELEC display patches for HDMI.
 
 ## Corrections to existing evidence
 - `docs/rescope/thermal-v385` assumed 8 C/W junction-board and said no data was available. The H616 datasheet p57 gives 15.4.

@@ -1,7 +1,9 @@
 """Lock down both ends of moved resistors and the routed SD and startup paths."""
 import argparse
 from hashlib import sha256
+from itertools import permutations
 import json
+from math import dist
 from pathlib import Path
 
 from rea_hardware import rail_islands, route_paths, routing
@@ -12,25 +14,58 @@ BOARD = Path(__file__).resolve().parents[2] / "hardware/tau-zero-rpi-clone.kicad
 # Pin pairs are physical contacts. A good pull-up branch does not excuse
 # a missing receiver. The entire board must still reach zero opens.
 CONTACTS = {
-    "L2.2": ["R20.1", "R4.1", "R5.1", "R6.1", "R23.1", "RC1.1", "U61.3", "R38.1", "TF1.4", "CC6.1", "Q2.2"],
-    "U2.12": ["RS7.1", "RP5.1", "RP7.1", "RH13.1", "R42.2", "RC3.1"],
+    "L2.2": ["R20.1", "R4.1", "R5.1", "R6.1", "R23.1", "RC1.1", "U61.3", "R38.1", "TF1.4", "CC6.1", "Q2.2", "J1.9", "TP3.1"],
+    "U2.12": ["RH13.1", "RH14.1", "R42.2", "RC3.1", "CS16.1", "CS17.1", "CS18.1", "CS19.1", "TP4.1"],
+    # U1.A16, B18 and C18 are 1.8 V pins: reset and PMIC I2C pull up to ALDO1, not VCC_IO.
+    "U2.15": ["RS7.1", "RP5.1", "RP7.1", "TP5.1"],
     "U1.K14": ["U1.K15", "RD5.2", "R49.2", "DP40.6", "D2.1", "CC5.2", "CC6.2", "C3.2", "RH15.2",
-               "R19.1", "ED9.3", "ED9.8"],
+               "R19.1", "ED9.3", "ED9.8", "J1.8", "J1.13", "J1.22", "CE1.2", "C44.2", "SW1.2", "SW2.2",
+               "CS16.2", "CS17.2", "CS18.2", "CS19.2", "TP10.1", "TP11.1", "TP12.1", "TP16.1"],
     "DP40.2": ["C3.1"],
+    "U6.6": ["J1.1", "J1.12", "J1.23", "C40.1", "C44.1", "U3.4", "TP2.1"],
+    "U6.7": ["CE1.1"],
+    "U1.A16": ["SW1.1"],
+    "U1.B17": ["SW2.1"],
+    "U2.14": ["TP13.1"],
+    "LP1.2": ["TP8.1"],
+    "LP2.2": ["TP7.1"],
+    "LP3.2": ["TP6.1"],
+    "DP40.8": ["TP14.1"],
+    "DP40.10": ["TP15.1"],
+    "UD1.M8": ["TP9.1"],
     "U1.K3": ["ED10.2"],
     "TF1.9": ["U1.K2", "ED10.4", "RC3.2"],
-    "RS9.1": ["RS7.1"],
     "U1.B7": ["RW5.2"],
 }
+# A capacitor on the right net can still sit anywhere on the board. Centre to centre of its land and the pin it serves.
+# 3 mm is the limit of board.decoupling for a high-frequency capacitor (rea_hardware.decap). No datasheet gives a number.
+NEAR_MM = 3.
+NEAR = {
+    "VCC_USB, VCC_PC, VCC_PI and VCC_EPHY, one 100 nF each": (("U1.M18", "U1.F5", "U1.J6", "U1.E18"),
+                                                              ("CS16.1", "CS17.1", "CS18.1", "CS19.1")),
+    "second input capacitor of U3": (("U3.4",), ("C44.1",)),
+    "eFuse slew rate capacitor": (("U6.7",), ("CE1.1",)),
+    "sleep clock supply after RW22": (("Y3.2",), ("CW27.1",)),
+}
+# Rail assignments of the schematic change set. A pull-up on 3.3 V would overdrive the 1.8 V pins.
+RAILS = {
+    "+1V8": {"RS7.1", "RP5.1", "RP7.1", "U2.15"},
+    "+3V3_VCC_IO": {"RS9.1", "R42.2", "U1.D10", "U1.E18", "U1.F5", "U1.J6", "U1.M18", "U2.12"},
+    "+5V": {"J1.1", "J1.12", "J1.23"},
+    "+3V3": {"J1.9"},
+    "GND": {f"J1.{n}" for n in (2, 7, 8, 10, 13, 19, 21, 22, 24)},
+}
+# Ethernet, line audio and composite video are dropped. Their pins and the freed contacts stay open.
+UNUSED = {"U1.A19", "U1.A20", "U1.B19", "U1.B20", "U1.B21", "U1.G19", "U1.G20", "U1.J21", "J1.11", "J1.20",
+          "ED17.4", "ED17.5"}
 # Branch-length budgets in mm for regression screening on this layout.
 # They include the traversed barrel, and do not imply timing signoff.
 THROUGH = {("U1.D1", "R38.2"): "U61.1", ("U1.F19", "RH13.2"): "Q4.2"}
-# REA v380 resolves ED18 and the eFuse enable polygon lands. Keep all
+# REA v380 resolves the eFuse enable polygon lands. Keep all
 # three contacts on each flex signal in the refill and length checks.
 SIGNAL_PATHS = {
     ("U1.L18", "ED17.2"): 39., ("U1.L18", "J1.14"): 49., ("ED17.2", "J1.14"): 11.,
     ("U6.1", "RE1.1"): 9.,
-    ("U1.J21", "J1.20"): 46.5, ("U1.J21", "ED18.1"): 52., ("ED18.1", "J1.20"): 8.5,
 }
 ROUTES = [
     # Status drive path, both clocks in the escape,
@@ -49,10 +84,7 @@ ROUTES = [
     # Clamp segments on the flex connector. Full SoC paths remain
     # separate gates even when these local segments pass.
     ("J1.3", "ED15.1", 8.5), ("J1.4", "ED15.2", 8.5),
-    # The stereo signals must reach both the flex and the protection array.
-    ("U1.G19", "ED17.4", 29.5), ("U1.G19", "J1.22", 42.),
-    ("U1.G20", "ED17.5", 26.5), ("U1.G20", "J1.23", 42.),
-    ("J1.22", "ED17.4", 17.), ("ED17.1", "J1.18", 12.),
+    ("ED17.1", "J1.18", 12.),
     # PC5 pulls low, PC6 pulls high. The local IRQ leg stops at the pull-up.
     # U2.11 is still required for the net to pass the full-board checks.
     ("U1.D3", "R19.2", 3.), ("U1.E2", "R20.2", 3.3), ("U1.F1", "R42.1", 5.5),
@@ -117,13 +149,23 @@ ROUTES = [
     # Measure both sides of the series reset resistor independently too.
     ("U1.B17", "RS9.2", 6.), ("U1.B17", "TP1.1", 7.),
     ("RS9.2", "TP1.1", 2.),
-    # Independent I/O feeds. Check both taps and retain the cross-plane
-    # RS9 to RS7 connectivity assertion after a fresh refill.
+    # Independent feeds: the 1.8 V reset and I2C pull-ups share a tap, and the FEL pull-up stays on VCC_IO.
     ("RS7.1", "RP7.1", 1.2), ("RS9.1", "U1.E18", 5.5), ("RS9.1", "U2.12", 21.),
     ("U2.13", "RS1.2", 7.), ("RS1.1", "CS3.1", 1.),
     ("U1.A16", "RS1.1", 9.), ("U1.A16", "CS3.1", 8.),
     ("U2.14", "CP13.1", 19.), ("U2.14", "CP14.1", 21.5),
 ]
+
+
+def near(pads):
+    """Give every pin its own capacitor, whichever way round makes the longest distance shortest."""
+    at = {f"{p.ref}.{p.num}": (p.x, p.y) for p in pads}
+    rows = {}
+    for what, (pins, caps) in NEAR.items():
+        worst, best = min((max(dist(at[a], at[b]) for a, b in zip(pins, order, strict=True)), order) for order in permutations(caps))
+        rows[what] = dict(pairs={a: [b, round(dist(at[a], at[b]), 3)] for a, b in zip(pins, best, strict=True)},
+                          max_mm=NEAR_MM, passed=worst <= NEAR_MM)
+    return rows
 
 
 def inspect(path=BOARD):
@@ -137,14 +179,20 @@ def inspect(path=BOARD):
         "LRADC": {"U1.L18", "ED17.2", "J1.14"},
         "EF_EN": {"U6.1", "RE1.1"},
         "PWM1_PI11": {"U1.K4", "DP40.32"},
-        "LINEOUTL": {"U1.G19", "J1.22", "ED17.4"},
-        "LINEOUTR": {"U1.G20", "J1.23", "ED17.5"},
-        "TV_OUT": {"U1.J21", "J1.20", "ED18.1"},
+        "AP_RESET_N": {"U2.13", "RS1.2"},
+        "Net-(U1C-~{RESET})": {"U1.A16", "CS3.1", "RS1.1", "RS7.2", "SW1.1"},
+        "Net-(U1C-FEL)": {"U1.B17", "RS9.2", "TP1.1", "SW2.1"},
+        "/Dual USB-C Power and Data, Status LEDs/EF_DVDT": {"U6.7", "CE1.1"},
     }.items():
         if {p for p, assigned in pins.items() if assigned == net} != expected:
             raise ValueError(f"Unexpected endpoints on {net}")
+    for net, expected in RAILS.items():
+        if wrong := {p for p in expected if pins.get(p) != net}:
+            raise ValueError(f"Expected {net} at {sorted(wrong)}")
+    if used := {p for p in UNUSED if pins.get(p) and not pins[p].startswith("unconnected-(")}:
+        raise ValueError(f"Removed function still connected at {sorted(used)}")
     power_on = {p for p, net in pins.items() if net == "PWRON"}
-    if power_on != {"U2.14", "J1.18", "ED17.1", "CP13.1", "CP14.1"}:
+    if power_on != {"U2.14", "J1.18", "ED17.1", "CP13.1", "CP14.1", "TP13.1"}:
         raise ValueError("Power-on signal endpoints changed")
     pairs = [(a, b) for a, ends in CONTACTS.items() for b in ends]
     lengths = {}
@@ -182,8 +230,9 @@ def inspect(path=BOARD):
     report = rail_islands.check_refill(path, required=pairs)
     complete = (report["stable"] and len(report["connections"]) == len(pairs)
                 and all(row["connected"] for row in report["connections"]))
-    return dict(board_sha256=sha256(path.read_bytes()).hexdigest(), refill=report, routes=lengths,
-                passed=complete and measured_paths["passed"] and all(row["passed"] for row in lengths.values()))
+    placed = near(copper.pads)
+    return dict(board_sha256=sha256(path.read_bytes()).hexdigest(), refill=report, routes=lengths, near=placed,
+                passed=complete and all(row["passed"] for row in placed.values()) and measured_paths["passed"] and all(row["passed"] for row in lengths.values()))
 
 
 if __name__ == "__main__":

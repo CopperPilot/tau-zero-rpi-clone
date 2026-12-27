@@ -7,11 +7,17 @@ from pathlib import Path
 from rea_hardware import routing
 from rea_hardware.gates import GateResult, clamps, ddr
 
+if __package__:
+    from .frame import layer
+else:
+    from frame import layer
+
 ROOT = Path(__file__).resolve().parents[2]
 
 
 def measure(pcb, root=ROOT):
     cfg = clamps.Profile.model_validate_json((root / "rea/clamps-sd-6l.json").read_bytes())
+    cfg = cfg.model_copy(update={"planes": [layer(name) for name in cfg.planes]})
     expected = {f"SDC0_D{i}": (f"TF1.{pin}", f"ED9.{diode}", "ED9.3", f"U1.{load}")
                 for i, (pin, diode, load) in enumerate(((7, 1, "J3"), (8, 2, "J2"),
                                                         (1, 4, "L3"), (2, 5, "L2")))}

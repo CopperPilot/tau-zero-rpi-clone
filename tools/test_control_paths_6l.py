@@ -2,15 +2,17 @@
 from pathlib import Path
 
 from rea_hardware.gates import run_gates
-from rescope.control_paths import inspect
+from rescope.control_paths import CONTACTS, ROUTES, SIGNAL_PATHS, inspect
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_controls_survive_refill_and_have_explicit_copper_paths():
     report = inspect()
-    assert len(report["refill"]["connections"]) == 157
-    assert len(report["routes"]) == 121
+    # 121 routes less the five LINEOUT and three TV_OUT legs. The contacts gained the new parts and FPC pins.
+    assert len(report["routes"]) == len(ROUTES) + len(SIGNAL_PATHS) == 113
+    assert sum(map(len, CONTACTS.values())) == 76
+    assert len(report["refill"]["connections"]) == 113 + 76
     assert {"U1.C5-UW1.14", "U1.C5-RW4.2", "UW1.14-RW4.2"} <= report["routes"].keys()
     assert {"U1.A6-R33.2", "R33.1-UW1.17", "U1.A8-UW1.13",
             "U1.C7-UW1.16", "U1.C6-UW1.18"} <= report["routes"].keys()
@@ -28,18 +30,14 @@ def test_controls_survive_refill_and_have_explicit_copper_paths():
     assert ("L2.2", "R5.1") in pairs
     assert {"U1.B3-UW1.41", "U1.B3-R5.2", "UW1.41-R5.2", "U1.B5-UW1.19", "U1.A2-UW1.12",
             "U1.B10-UW1.26", "U1.B14-DP40.24", "U1.A12-DP40.26", "J1.3-ED15.1", "J1.4-ED15.2",
-            "J1.22-ED17.4", "ED17.1-J1.18"} <= report["routes"].keys()
+            "ED17.1-J1.18"} <= report["routes"].keys()
     assert {"U1.B4-UW1.42", "U1.B8-UW1.7", "U1.B5-RW3.2"} <= report["routes"].keys()
-    assert {("U1.J21", "J1.20"), ("U1.J21", "ED18.1")} <= set(pairs)
-    for source, pad, flex, limit in [("U1.G19", "ED17.4", "J1.22", 29.5),
-                                     ("U1.G20", "ED17.5", "J1.23", 26.5)]:
-        assert (source, pad) in pairs and (source, flex) in pairs
-        assert report["routes"][source + "-" + pad]["max_mm"] == limit
-        assert report["routes"][source + "-" + flex]["max_mm"] == 42.
+    # The 1.8 V pins must see 1.8 V pull-ups, and the FEL strap must stay on VCC_IO.
+    assert {("U2.15", "RS7.1"), ("U2.15", "RP5.1"), ("U2.15", "RP7.1"), ("RS9.1", "U2.12")} <= set(pairs)
+    assert {("U6.6", "J1.1"), ("U6.6", "J1.12"), ("U6.6", "J1.23"), ("L2.2", "J1.9")} <= set(pairs)
+    assert {("U1.A16", "SW1.1"), ("U1.B17", "SW2.1"), ("U6.7", "CE1.1")} <= set(pairs)
     for start, end, budget in [("U1.L18", "ED17.2", 39.), ("U1.L18", "J1.14", 49.),
-                               ("ED17.2", "J1.14", 11.), ("U6.1", "RE1.1", 9.),
-                               ("U1.J21", "J1.20", 46.5), ("U1.J21", "ED18.1", 52.),
-                               ("ED18.1", "J1.20", 8.5)]:
+                               ("ED17.2", "J1.14", 11.), ("U6.1", "RE1.1", 9.)]:
         assert (start, end) in pairs
         path = report["routes"][start + "-" + end]
         assert path["passed"] and path["max_mm"] == budget and 0 < path["mm"] <= budget
@@ -70,6 +68,40 @@ def test_controls_survive_refill_and_have_explicit_copper_paths():
     assert report["routes"]["U1.G18-RH3.1"]["max_mm"] == 73.
     assert len(set(map(frozenset, pairs))) == len(pairs)
     assert report["passed"], report
+
+
+def test_capacitors_stay_next_to_the_pin_they_serve():
+    """Their nets were checked, their places were not. Every capacitor is moved away once, and one onto another."""
+    from dataclasses import replace
+
+    from rea_hardware import routing
+    from rescope.control_paths import BOARD, NEAR, near
+
+    real = routing.load(BOARD).pads
+    at = {f"{p.ref}.{p.num}": p for p in real}
+    spots = {cap: pin for pins, caps in NEAR.values() for pin, cap in zip(pins, caps, strict=True)}
+    assert set(spots) == {"CS16.1", "CS17.1", "CS18.1", "CS19.1", "C44.1", "CE1.1", "CW27.1"}
+
+    def failed(places):
+        named = ((p, places.get(f"{p.ref}.{p.num}")) for p in real)
+        moved = [replace(p, x=spot[0], y=spot[1]) if spot else p for p, spot in named]
+        return [k for k, row in near(moved).items() if not row["passed"]]
+
+    good = {cap: (at[pin].x + 1, at[pin].y) for cap, pin in spots.items()}
+    assert not failed(good)
+    for cap, pin in spots.items():
+        group, = [k for k, (_, caps) in NEAR.items() if cap in caps]
+        assert failed({**good, cap: (at[pin].x + 30, at[pin].y)}) == [group]
+    assert failed({**good, "CS16.1": good["CS17.1"]}) == [next(iter(NEAR))]
+    assert ("UD1.M8", "TP9.1") in [(a, b) for a, ends in CONTACTS.items() for b in ends]
+
+
+def test_capacitors_of_this_board():
+    from rea_hardware import routing
+    from rescope.control_paths import BOARD, near
+
+    rows = near(routing.load(BOARD).pads)
+    assert all(row["passed"] for row in rows.values()), rows
 
 
 def test_moved_resistors_keep_clear_of_plated_lands():

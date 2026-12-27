@@ -16,7 +16,7 @@
   {
     "id": "01.03",
     "title": "Resolve specification conflicts",
-    "criteria": "Reconcile historical six-layer text with ten-layer copper, H616 with H618 references, external 1 GB LPDDR4, 2.4 GHz radio, top-only assembly and 65 × 30 mm outline. Verify connector functions and advertised compatibility.",
+    "criteria": "Reconcile historical ten-layer text with the six-layer JLC06161H-1080A copper, H616 with H618 references, external 512 MB DDR3L, 2.4 GHz radio, assembly on both faces and 65 × 30 mm outline. Verify connector functions and advertised compatibility.",
     "evidence": "Controlled spec and exception list",
     "stage": "design"
   },
@@ -86,7 +86,7 @@
   {
     "id": "02.07",
     "title": "Inspect directional exceptions",
-    "criteria": "Verify D1 and D2 cathodes and current paths, D17 CEC polarity, CP26 positive end, Q2/Q4/Q5 body diodes, each ED clamp channel and return, FL1 ports, ANT1 feed, crystal cases and IC thermal pads. Treat bidirectionality separately from pad numbering.",
+    "criteria": "Verify D1 and D2 cathodes and current paths, D17 CEC polarity, CP26 positive end, Q2/Q4/Q5 body diodes, each ED clamp channel and return, ANT1 feed, crystal cases and IC thermal pads. Treat bidirectionality separately from pad numbering.",
     "evidence": "Annotated assembly drawing and independent review",
     "stage": "design"
   },
@@ -114,7 +114,7 @@
   {
     "id": "03.03",
     "title": "Check conversion paths",
-    "criteria": "Verify U2 defaults, LP1 system, LP2 CPU, LP3 DRAM, U2 LDOs, U3/L2 +3V3, and RD6 to VDD18_LPDDR. Distinguish +3V3 from +3V3_VCC_IO. Check feedback values, ripple, stability and start into biased loads.",
+    "criteria": "Verify U2 defaults, LP1 system, LP2 CPU, LP3 DRAM, U2 LDOs, U3/L2 +3V3, and the 1.35 V setting of LP3 for the DDR3L. Distinguish +3V3 from +3V3_VCC_IO. Check feedback values, ripple, stability and start into biased loads.",
     "evidence": "Min/nominal/max regulator analysis and pin limits",
     "stage": "design"
   },
@@ -184,14 +184,14 @@
   {
     "id": "04.05",
     "title": "Verify memory organization",
-    "criteria": "Independently map U1 to every UD1 H9HCNNN8KUMLHR-NME ball. Verify two x16 channels, capacity, rank, DQ/DQS byte association, DM, CA, CK, CKE, CS, reset, ZQ, ODT, reference rails and restricted ball treatment.",
+    "criteria": "Independently map U1 to every UD1 K4B4G1646E ball. Verify one x16 rank, capacity, DQ/DQS byte association, DM, address, bank and command, CK, CKE, CS, reset, ZQ, ODT, reference rails and restricted ball treatment.",
     "evidence": "Ball-level map and exact controller configuration",
     "stage": "design"
   },
   {
     "id": "04.06",
-    "title": "Sequence LPDDR4",
-    "criteria": "Verify VDD1, VDD2 and VDDQ assignments, ramp ordering, reset/CKE timing, initial clock and waits, mode register writes, ZQ calibration, command training, write leveling, read/write training and transition to operating rate.",
+    "title": "Sequence DDR3L",
+    "criteria": "Verify VDD, VDDQ, VREFCA and VREFDQ assignments, ramp ordering, reset/CKE timing, initial clock and waits, mode register writes, ZQ calibration, write leveling, read/write training and transition to operating rate.",
     "evidence": "Part-specific timing ledger and bootloader register trace plan",
     "stage": "design"
   },
@@ -246,8 +246,8 @@
   },
   {
     "id": "05.07",
-    "title": "Verify Ethernet and expansion",
-    "criteria": "Trace both EPHY pairs including ED16 TXN branch through J1 to the intended external magnetics. Verify polarity, terminations and return. Check LINEOUT, TV_OUT, LRADC, IR, PWRON and FPC cable orientation and downstream loading.",
+    "title": "Verify expansion connector",
+    "criteria": "Trace USB2 and USB3 through ED15 and J1. Verify polarity, terminations and return. Check the J1 +5V contacts 1, 12 and 23, +3V3 contact 9, the GND contacts, LRADC, IR, PWRON and FPC cable orientation and downstream loading.",
     "evidence": "End-to-end companion pinout and channel models",
     "stage": "design"
   },
@@ -268,7 +268,7 @@
   {
     "id": "06.01",
     "title": "Build a heat-source model",
-    "criteria": "Use the electrical load cases to assign dissipation to U1, UD1, U2–U6, U60, inductors, switches, ports and copper. Include switching, conduction and conversion losses. Reconcile input power against heat and exported power.",
+    "criteria": "Use the electrical load cases to assign dissipation to U1, UD1, U2–U6, UW1, inductors, switches, ports and copper. Include switching, conduction and conversion losses. Reconcile input power against heat and exported power.",
     "evidence": "Energy balance by device for idle, typical and peak loads",
     "stage": "design"
   },
@@ -289,7 +289,7 @@
   {
     "id": "06.04",
     "title": "Check radio reference circuit",
-    "criteria": "Verify U60 CYW43438 package, power filtering, regulator configuration, WL_REG_ON, BT_ENABLE, wake lines, SDIO, UART, clock and firmware calibration data. Compare FL1, L3/L4, FB1 and matching components to the exact radio design.",
+    "criteria": "Verify UW1 AP6212 module (CYW43438 inside) package, power filtering, regulator configuration, WL_REG_ON, BT_REG_ON, wake lines, SDIO, UART, clock and firmware calibration data. Compare LW1, the supply and buck capacitors and the matching components to the exact module design.",
     "evidence": "Reference-circuit comparison and radio startup timeline",
     "stage": "design"
   },
@@ -303,7 +303,7 @@
   {
     "id": "06.06",
     "title": "Simulate RF performance",
-    "criteria": "Extract the U60 RF network through FL1, R10 and ANT_FEED. Model matching losses, impedance, return loss, bandwidth, radiation efficiency, gain and patterns across supported 2.4 GHz channels. Sweep component and enclosure tolerances.",
+    "criteria": "Extract the RF network from UW1.2 through R10 and ANT_FEED. Model matching losses, impedance, return loss, bandwidth, radiation efficiency, gain and patterns across supported 2.4 GHz channels. Sweep component and enclosure tolerances.",
     "evidence": "Predefined link budget, channel margins, S-parameters and radiation plots",
     "stage": "design"
   },
@@ -324,28 +324,28 @@
   {
     "id": "07.02",
     "title": "Resolve drill classification",
-    "criteria": "Match Excellon file functions and coordinates to tooling, plated through and L1–L2 blind holes. Confirm NPTH remains unplated and all 307 laser holes stop on L2. Check slots, annuli, finished holes and aspect ratios.",
+    "criteria": "Match Excellon file functions and coordinates to tooling and plated through holes. Confirm that every plated drill spans F.Cu to B.Cu and that the archive holds no blind, buried or laser drill. Confirm NPTH remains unplated. Check slots with their 0.15 mm minimum ring, annuli, finished holes and the 10.7 to 1 aspect ratio of a 0.15 mm bore in 1.6 mm.",
     "evidence": "Reviewed drill map, span counts and CAM confirmation",
     "stage": "design"
   },
   {
     "id": "07.03",
     "title": "Verify via-in-pad construction",
-    "criteria": "Resolve the 0.15 drill with 0.25 via copper against filled-via guidance. Review 301 flagged locations and 35 host-supported cases, partial overlaps, all layers, drill registration, mask, fill, cap, planarity and solder wicking. Check laser fill separately.",
+    "criteria": "Confirm that the order states epoxy filled and capped vias (POFV) and that JLCPCB accepts the 0.15 mm drill in 0.30 mm via copper on the 1.6 mm JLC06161H-1080A build. Review every via that lies in or touches an SMD land, as listed by board.via_lands and tools/rescope/process_checks.py: partial overlaps, both faces, drill registration, mask, fill, cap, planarity and solder wicking.",
     "evidence": "Per-location land analysis and supplier process evidence",
     "stage": "design"
   },
   {
     "id": "07.04",
     "title": "Verify etched copper",
-    "criteria": "Audit actual widths and gaps, annular rings, hole-to-track and hole-to-hole distances, acid traps, slivers, edge distance and copper balance against selected HDI limits. Explain discrepancies with generic DFM presets.",
+    "criteria": "Audit actual widths and gaps, annular rings, hole-to-track and hole-to-hole distances, acid traps, slivers, edge distance and copper balance against the selected JLC six-layer limits. Explain discrepancies with generic DFM presets.",
     "evidence": "Minimum-distance report on production plots and CAM review",
     "stage": "design"
   },
   {
     "id": "07.05",
     "title": "Check solderability",
-    "criteria": "Inspect U1 lead overlap reported at 0.64, UD1 and U60 ball lands, edge pins, thermal pads, exposed copper, mask webs and registration. Validate paste aperture release, area ratios, stencil thickness, paste reduction and thermal pad voiding.",
+    "criteria": "Inspect U1 lead overlap reported at 0.64, UD1 ball lands and UW1 lands, edge pins, thermal pads, exposed copper, mask webs and registration. Validate paste aperture release, area ratios, stencil thickness, paste reduction and thermal pad voiding.",
     "evidence": "Mask/paste overlays, assembly process and inspection limits",
     "stage": "design"
   },
@@ -359,7 +359,7 @@
   {
     "id": "07.07",
     "title": "Check mechanics",
-    "criteria": "Verify 65 × 30 mm, mounting holes, radii, top-only fit, height, connector mating, cable bend, microSD removal, FPC latch, shell overhang, screw and enclosure tolerances. Recheck underside solder joints and header tails.",
+    "criteria": "Verify 65 × 30 mm, mounting holes, radii, fit on both faces, height, connector mating, cable bend, microSD removal, FPC latch, shell overhang, screw and enclosure tolerances. Recheck underside solder joints and header tails.",
     "evidence": "STEP interference and dimensioned fit review",
     "stage": "design"
   },
@@ -380,21 +380,21 @@
   {
     "id": "08.01",
     "title": "Reconcile BOM and sourcing",
-    "criteria": "Compare all fitted and omitted references, quantities, suffixes, package, ratings and lifecycle. Recheck 73 BOM rows aggregated to 72 codes including C106224. Refresh JLCPCB and LCSC availability including attrition. Revalidate any alternate.",
+    "criteria": "Compare all fitted and omitted references, quantities, suffixes, package, ratings and lifecycle. Recheck every BOM row and supplier code. Refresh JLCPCB and LCSC availability including attrition. Revalidate any alternate.",
     "evidence": "Dated stock and price evidence, no unapproved substitutions",
     "stage": "design"
   },
   {
     "id": "08.02",
     "title": "Verify CPL and factory preview",
-    "criteria": "Re-export from the candidate. Compare every XY, side and rotation against absolute Gerber origin, not an older offset. Check 201 unique placements and correct BOM assignment. Inspect numbered-pin overlays for all directional parts.",
+    "criteria": "Re-export from the candidate. Compare every XY, side and rotation against absolute Gerber origin, not an older offset. Check that every placement is unique and has the correct BOM assignment. Inspect numbered-pin overlays for all directional parts.",
     "evidence": "Supplier preview and signed reference-by-reference CPL diff",
     "stage": "design"
   },
   {
     "id": "08.03",
     "title": "Verify fabrication archive",
-    "criteria": "Regenerate plots from a clean checkout, compare saved and refilled results, inspect all 17 plots and three drill files including units, polarity, paste, mask, board profile and plated slots. Compare extracted connectivity with source netlist.",
+    "criteria": "Regenerate plots from a clean checkout, compare saved and refilled results, inspect every plot and drill file including units, polarity, paste, mask, board profile and plated slots. Compare extracted connectivity with source netlist.",
     "evidence": "Independent CAM viewer review, normalized plot comparison and hashes",
     "stage": "design"
   },
@@ -408,7 +408,7 @@
   {
     "id": "08.05",
     "title": "Confirm cost and order settings",
-    "criteria": "Reconcile board quantity, panel yield, layers, HDI cycles, via construction, finish, impedance, components, attrition, tooling, stencil, setup, inspection, freight, tax and lead time. Keep estimates and supplier quote separate.",
+    "criteria": "Reconcile board quantity, panel yield, layers, via construction, finish, impedance, components, attrition, tooling, stencil, setup, inspection, freight, tax and lead time. Keep estimates and supplier quote separate.",
     "evidence": "Itemized supplier quote for the exact package and budget approval",
     "stage": "design"
   },
@@ -450,7 +450,7 @@
   {
     "id": "09.04",
     "title": "Validate interfaces and power",
-    "criteria": "Check all Type-C orientations and roles, USB eyes, HDMI display modes, Ethernet, FPC, GPIO, storage, audio and sleep/wake. Compare measured PDN noise, droop and peripheral power against budgets.",
+    "criteria": "Check all Type-C orientations and roles, USB eyes, HDMI display modes and audio, FPC, GPIO, storage and sleep/wake. Compare measured PDN noise, droop and peripheral power against budgets.",
     "evidence": "Functional matrix and SI/PI evidence",
     "stage": "physical"
   },

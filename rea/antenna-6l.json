@@ -1,55 +1,66 @@
 {
-  "source": "Johanson 2450AT07A0100001T Rev 4.1 p3. Nominal board window and assigned launch envelopes. 45 degree bend screen and full width projection are engineering choices.",
+  "source": "Johanson 2450AT07A0100001T Rev 4.1 p3. Window and launches in the ANT1 land pattern frame (front, unrotated, Y down), nominal board window and assigned launch envelopes. 45 degree bend screen and full width projection are engineering choices.",
   "sha256": "a674145a8f7ff6bb5fa144655aa2afd716e1a80f1dd172ce9a3c344b40e906ab",
   "antenna": "ANT1",
   "window_mm": [
-    145.5,
-    90,
-    150.5,
-    93
+    -0.85,
+    -4.05,
+    2.15,
+    0.95
   ],
+  "board_edge": {
+    "source": "Johanson 2450AT07A0100001T Rev 4.1 p2 and p3 test board: pads 2 and 3 (GND) lie next to the board edge, centres 0.55 mm from it, pads 1 and 4 (feed) 1.15 mm. Pads 1 and 2 face the 4.0 mm side of the clearance, pads 3 and 4 the feed line side.",
+    "line_mm": [
+      -0.85,
+      -4.05,
+      -0.85,
+      0.95
+    ],
+    "ground_mm": 0.55,
+    "feed_mm": 1.15
+  },
   "terminals": {
     "1": [
       "/Wi-Fi BT AP6212/ANT_FEED",
       [
-        146.625,
-        91.15
+        0.3,
+        -0.175
       ]
     ],
     "2": [
       "GND",
       [
-        146.625,
-        90.55
+        -0.3,
+        -0.175
       ]
     ],
     "3": [
       "GND",
       [
-        146.275,
-        90.55
+        -0.3,
+        0.175
       ]
     ],
     "4": [
       "/Wi-Fi BT AP6212/ANT_FEED",
       [
-        146.275,
-        91.15
+        0.3,
+        0.175
       ]
     ]
   },
   "launch_mm": {
     "GND": [
-      145.5,
-      90.39,
-      146.8,
-      90.71
+      -0.46,
+      -0.35,
+      -0.14,
+      0.95
     ],
     "/Wi-Fi BT AP6212/ANT_FEED": [
-      145.5,
-      90.988,
-      146.8,
-      91.93
+      0.138,
+      -0.35,
+      1.08,
+      0.95
     ]
   },
   "line": "/Wi-Fi BT AP6212/RF_LINE",
@@ -57,7 +68,11 @@
     "UW1.2",
     "R10.1"
   ],
-  "width_mm": 0.155,
+  "shunts": {
+    "CW28.1": "/Wi-Fi BT AP6212/RF_LINE",
+    "CW29.1": "/Wi-Fi BT AP6212/ANT_FEED"
+  },
+  "width_mm": 0.122,
   "reference": "In1.Cu",
   "ground": "GND",
   "max_bend_deg": 45.0,

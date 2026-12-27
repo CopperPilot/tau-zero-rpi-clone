@@ -95,6 +95,8 @@ def main(net_xml):
         f.SetField("Datasheet", ds)
         f.SetDNP(fields["_dnp"])
         f.SetExcludedFromBOM(fields["_nobom"])
+        if fields.get("LCSC") and f.HasField("LCSC Part"):  # older alias on the board, must not keep the old code
+            f.SetField("LCSC Part", fields["LCSC"])
         for key in FIELDS:
             if fields.get(key):
                 new_field = not f.HasField(key)

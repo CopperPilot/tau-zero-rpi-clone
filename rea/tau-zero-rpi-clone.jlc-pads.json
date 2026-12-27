@@ -643,13 +643,14 @@
       "CH1",
       "CP14",
       "CP27",
-      "CS10",
       "CS13",
       "CS15",
+      "CS16",
+      "CS17",
+      "CS18",
+      "CS19",
       "CS5",
       "CS7",
-      "CS8",
-      "CS9",
       "CU7",
       "CW24",
       "CW26"
@@ -687,12 +688,9 @@
       "CH1",
       "CP14",
       "CP27",
-      "CS10",
       "CS15",
       "CS5",
       "CS7",
-      "CS8",
-      "CS9",
       "CU7",
       "CW24",
       "CW26"
@@ -909,7 +907,6 @@
     "refs": [
       "ED10",
       "ED15",
-      "ED16",
       "ED17",
       "ED7",
       "ED9"
@@ -958,22 +955,20 @@
         -0.43
       ]
     },
-    "bottom_refs": [
-      "ED10",
-      "ED15",
-      "ED16",
-      "ED17",
-      "ED9"
-    ],
     "land_reference": {
       "file": "parts-6l.json",
       "drawing": "TECH PUBLIC RCLAMP0524P DFN2510-10"
-    }
+    },
+    "bottom_refs": [
+      "ED10",
+      "ED15",
+      "ED17",
+      "ED9"
+    ]
   },
   "C2905641": {
     "lcsc": "C2905641",
     "refs": [
-      "ED18",
       "ED8"
     ],
     "footprint": "lcsc:DFN-2L_L1.0-W0.6-P0.65-BI",
@@ -989,7 +984,6 @@
       ]
     },
     "bottom_refs": [
-      "ED18",
       "ED8"
     ]
   },
@@ -1177,27 +1171,6 @@
     },
     "bottom_refs": [
       "Q4"
-    ]
-  },
-  "C166360": {
-    "lcsc": "C166360",
-    "refs": [
-      "RE2"
-    ],
-    "footprint": "lcsc:R_0201_EasyEDA",
-    "source": "EasyEDA via easyeda2kicad C166360 R0201.kicad_mod sha256 b5fe203f318ed8a79d851bfcae140027d2c6b19338f0619ca125c8543472c98f",
-    "pads": {
-      "2": [
-        0.24,
-        0.0
-      ],
-      "1": [
-        -0.24,
-        0.0
-      ]
-    },
-    "bottom_refs": [
-      "RE2"
     ]
   },
   "C114218": {
@@ -2634,13 +2607,13 @@
       "XS1"
     ]
   },
-  "C70573": {
-    "lcsc": "C70573",
+  "C136078": {
+    "lcsc": "C136078",
     "refs": [
       "YW1"
     ],
     "footprint": "lcsc:CRYSTAL-SMD_4P-L3.2-W2.5-BL",
-    "source": "EasyEDA via easyeda2kicad C70573 CRYSTAL-SMD_4P-L3.2-W2.5-BL.kicad_mod sha256 0c27207d513fe1ec2e3ccf98dbe95e4021202de7d71533497c6627e649106a9d",
+    "source": "EasyEDA via easyeda2kicad C136078 CRYSTAL-SMD_4P-L3.2-W2.5-BL.kicad_mod sha256 bbeb085485b858d7007acde4331fb98c797705239159ea91734a87824e208f1e",
     "pads": {
       "1": [
         -1.1,
@@ -2662,5 +2635,24 @@
     "bottom_refs": [
       "YW1"
     ]
+  },
+  "C231329": {
+    "lcsc": "C231329",
+    "refs": [
+      "SW1",
+      "SW2"
+    ],
+    "footprint": "lcsc:SW_SPST_B3U-1000P",
+    "source": "EasyEDA via easyeda2kicad C231329 KEY-SMD_B3U-1000PM.kicad_mod sha256 e6e3fb39d9c846bd8de1a5f4135e90db076b834f6b58022e60ac974ae2f618b8",
+    "pads": {
+      "1": [
+        -1.7,
+        0.0
+      ],
+      "2": [
+        1.7,
+        0.0
+      ]
+    }
   }
 }

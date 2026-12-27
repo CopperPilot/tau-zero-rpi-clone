@@ -3,12 +3,35 @@
 import json
 import hashlib
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 NAME = "tau-zero-rpi-clone"
+
+
+# JLCPCB six-layer minimums, mm, as in rea/spec.yaml fab. A custom rule may ask for more, never for less.
+CUSTOM_MIN = {"annular_width": .075, "track_width": .09, "clearance": .09, "diff_pair_gap": .09}
+
+
+def custom_rules(text):
+    """Every custom rule must be a prohibition or a minimum at or above the process minimum. Returns the rule names."""
+    text = re.sub(r"(?m)^\s*#.*$", "", text)
+    names = re.findall(r'\(rule "([^"]+)"', text)
+    if re.search(r"\(severity\b", text) or len(re.findall(r"\(rule\b", text)) != len(names):
+        raise SystemExit("Custom rule with its own severity or without a name")
+    rows = re.findall(r"\(constraint\s+(\w+)((?:\s+\([^()]*\))*)\s*(\w*)\)", text)
+    if len(rows) != len(re.findall(r"\(constraint\b", text)):
+        raise SystemExit("Unread custom constraint")
+    for kind, limits, word in rows:
+        least = re.search(r"\(min\s+([\d.]+)mm\)", limits)
+        if kind == "disallow" and word and not limits:
+            continue
+        if kind not in CUSTOM_MIN or not least or float(least[1]) < CUSTOM_MIN[kind]:
+            raise SystemExit(f"Custom {kind} rule below the process minimum: {limits.strip()}")
+    return names
 
 
 def review_rules(config):
@@ -44,9 +67,9 @@ def main():
         config = json.loads((project / f"{NAME}.kicad_pro").read_text())
         out = ROOT / "build/rea/kicad"
         out.mkdir(parents=True, exist_ok=True)
-        if list(project.glob("*.kicad_dru")):
-            raise SystemExit("Custom rules need an independent check")
-        (out / "settings.json").write_text(json.dumps(review_rules(config), indent=2) + "\n")
+        rules = review_rules(config)
+        rules["custom_rules"] = [name for path in sorted(project.glob("*.kicad_dru")) for name in custom_rules(path.read_text())]
+        (out / "settings.json").write_text(json.dumps(rules, indent=2) + "\n")
         for key, args, ext in [
             ("erc", ["sch", "erc"], "sch"),
             ("saved", ["pcb", "drc", "--schematic-parity"], "pcb"),
@@ -70,8 +93,8 @@ def main():
             data = json.loads(report.read_text())
             findings = list(data["ignored_checks"])
             if key == "erc":
-                if len(data["sheets"]) != 6:
-                    raise SystemExit("Expected root and five child sheets")
+                if len(data["sheets"]) != 7:
+                    raise SystemExit("Expected root and six child sheets")
                 for sheet in data["sheets"]:
                     findings.extend(sheet["violations"])
             else:

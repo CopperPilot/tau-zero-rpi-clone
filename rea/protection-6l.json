@@ -17,12 +17,12 @@
       "vout": "U6.6",
       "control": {
         "U6.1": "EF_EN",
-        "U6.2": "EF_OVLO"
+        "U6.2": "EF_OVLO",
+        "U6.7": "/Dual USB-C Power and Data, Status LEDs/EF_DVDT"
       },
       "unused": [
         "U6.3",
         "U6.4",
-        "U6.7",
         "U6.10"
       ],
       "ground": "U6.8",
@@ -186,8 +186,8 @@
       "return_pin": "HDMI1.7",
       "loads_A": {
         "HDMI1.18": 0.055,
-        "RH2.1": 0.00275,
-        "RH4.1": 0.00275
+        "RH2.1": 0.00306,
+        "RH4.1": 0.00306
       },
       "min_V": 4.8,
       "connector": {

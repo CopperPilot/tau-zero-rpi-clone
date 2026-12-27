@@ -1,9 +1,12 @@
 """Board-level DDR3L flight screens. Package and receiver margins need separate evidence."""
+import math
 from pathlib import Path
 
 import yaml
 
 from rea_hardware.gates import ddr
+
+from rescope import ddr_limits
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -13,7 +16,7 @@ def test_memory_clock_and_address_flight():
     b = ddr.load(ROOT / "hardware/tau-zero-rpi-clone.kicad_pcb")
     spec = yaml.safe_load((ROOT / "rea/spec.yaml").read_text())["electrical"]
     assert spec["ddr_rules"] == "micron-tn4113-ddr3"
-    _, budget = ddr.rules_for(b, spec["ddr_rules"])
+    budget = ddr_limits.rules()[0]
     groups = {g["name"]: g for g in spec["high_speed"]}
     clock = groups["DDR_CK"]
     assert set(clock["nets"]) == {"DDR_CK_P", "DDR_CK_N"}
@@ -31,7 +34,7 @@ def test_memory_clock_and_address_flight():
     p, n = (path(net) for net in clock["nets"])
     assert len(p.vias) == len(n.vias) <= clock["max_vias"]
     assert abs(p.mm - n.mm) <= clock["tolerance_mm"]
-    assert abs(p.ps - n.ps) <= budget["ck_pn"] <= 2
+    assert abs(p.ps - n.ps) <= budget["ck_pn"] <= .75
     reference = (p.ps + n.ps) / 2
     ca = groups["DDR_CA"]["nets"]
     assert len(set(ca)) == len(ca) == 25
@@ -40,6 +43,12 @@ def test_memory_clock_and_address_flight():
     assert "DDR_A15" in ca
     for net in ca:
         assert abs(path(net).ps - reference) <= budget["ca_ck"] <= 44, net
+
+
+def test_kept_limits_on_this_board():
+    """The rows of the ten-layer rule set that are stricter than the DDR3 set of board.ddr."""
+    result = ddr_limits.screen(ddr.load(ROOT / "hardware/tau-zero-rpi-clone.kicad_pcb"))
+    assert result.status in ("PASS", "WARN"), [(f.where, f.message[:120]) for f in result.findings if f.severity == "error"]
 
 
 def test_repaired_memory_tuning_gaps():
@@ -58,14 +67,17 @@ def test_repaired_memory_tuning_gaps():
 
 def test_memory_address_clearance_at_t17():
     """Retain the measured margin of the escape flagged by the eef33e34 DFM trial."""
-    from rea_hardware import route_gaps
+    from rea_hardware import route_gaps, routing
 
     report = route_gaps.inspect(ROOT / "hardware/tau-zero-rpi-clone.kicad_pcb",
                                 width_mm=.09, gap_mm=.102)
+    # Look around the ball itself on every layer. The radius covers the whole window used before.
+    board = routing.load(ROOT / "hardware/tau-zero-rpi-clone.kicad_pcb")
+    ball, = [p for p in board.pads if (p.ref, p.num) == ("U1", "T17")]
     hits = [row for row in report["findings"]
-            if row["layer"] == "F.Cu" and row["category"] == "segment"
+            if row["category"] == "segment"
             and {row["net"], row["other_net"]} in ({"GND", "DDR_A14"}, {"GND", "DDR_A2"})
-            and 146 <= row["xy_mm"][0] <= 148 and 100 <= row["xy_mm"][1] <= 101]
+            and math.dist(row["xy_mm"], (ball.x, ball.y)) <= 1.41]
     assert not hits, hits
 
 
@@ -85,6 +97,6 @@ def test_dq7_retune_and_escape():
     assert dq7.mm <= 16.
     report = route_gaps.inspect(board, width_mm=.1, gap_mm=.102, same_net_gap_mm=.102)
     hits = [row for row in report["findings"]
-            if row["layer"] == "B.Cu" and "DDR_DQ7" in (row["net"], row.get("other_net"))
+            if "DDR_DQ7" in (row["net"], row.get("other_net"))
             and row["category"] in ("width", "segment", "same_net_parallel")]
     assert not hits, hits

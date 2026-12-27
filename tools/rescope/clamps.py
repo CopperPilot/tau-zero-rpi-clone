@@ -7,11 +7,17 @@ from pathlib import Path
 from rea_hardware import routing
 from rea_hardware.gates import GateResult, clamps, ddr
 
+if __package__:
+    from .frame import layer
+else:
+    from frame import layer
+
 ROOT = Path(__file__).resolve().parents[2]
 
 
 def measure(pcb, root=ROOT):
     cfg = clamps.Profile.model_validate_json((root / "rea/clamps-6l.json").read_bytes())
+    cfg = cfg.model_copy(update={"planes": [layer(name) for name in cfg.planes]})
     ports = {(f"TYPEC{i}.{pin}5", f"ED{diode}.1", f"ED{diode}.2", load)
              for i, pin, diode, load in ((1, "A", 3, "RP1.1"), (1, "B", 4, "RP2.1"),
                                          (2, "A", 13, "U7.1"), (2, "B", 14, "U7.2"))}
