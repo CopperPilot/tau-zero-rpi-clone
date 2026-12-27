@@ -11,6 +11,11 @@ Fallback tag: `fallback-84fc3205` (board A).
 | HDMI / USB gate | open / USB2 skew 8.9 mm, impedance | not measured | n/a |
 | Waivers | 0 | 0 | 0 |
 
+## Resume notes
+- 27 Dec 13:32: out-of-memory crash killed all runs; no files lost. Everything heavy now runs through `/media/NG/tau-fab/cap.sh` (12 GB each, 24 GB in total); at most 2 layout experiments at once; nothing in /dev/shm.
+- Score any board with `python3 /media/NG/tau-fab/count.py BOARD.kicad_pcb`.
+- Running after the crash: M2 (m1/), D1 (d1/), T1 (tool1/, v406 zone fix and v407 stackup table committed there, PRs pending).
+
 ## Lines
 - **D (cluster shift)**: move U1+UD1 and their DDR copper rigidly south 1.0-1.5 mm so the four TMDS pairs fit between TYPEC2 and the H616 (F+In2), keep the DDR transplant and the SD channels.
 - **M (mirrored cluster on the back)**: U1+UD1 mirrored to B.Cu puts the HDMI balls beside HDMI1 and the DDR transplant stays valid; radio then belongs on the east side.
@@ -20,7 +25,7 @@ Fallback tag: `fallback-84fc3205` (board A).
 ## Ledger
 | # | Line | Hypothesis | Change | Limit / kill | Result |
 |---|---|---|---|---|---|
-| D1 | D | see above | shift + HDMI on In2/F | kill if DDR loses >4 nets that cannot be restored, or <3 pairs fit | running |
+| D1 | D | see above | shift + HDMI on In2/F | kill if DDR loses >4 nets that cannot be restored, or <3 pairs fit | running; survivor of the 27 Dec crash `d1/work/B-cur`: 64 open (DDR 0, SD 0, USB 2, HDMI 9, power 13, other 40), DRC 0 errors |
 | M1 | M | capacity study then placement | mirror cluster to B.Cu, radio on B under TF1, PMIC between TYPEC2 and HDMI1 ([notes](fab/mirror-m1/NOTES.md)) | kill if a cut needs >90 % of its lanes | **pass**: DDR 49/49, HDMI 8/8 (1 via per line, skew <=0.08 mm), DRC 0, ball escape 87/87 (board A 67/85); board.ddr 73 (same as A); 505 opens because nothing else is routed. Board: m1/best |
 | M2 | M | critical nets + power fit together | decouplers over the ball field, power, RF, USB, SD, radio | a critical group that cannot be closed | running |
 | S1 | stackup | 1080 outer prepreg gives ~50 ohm | research + field solve ([report](fab/stackup/REPORT.md)) | no JLC standard 6L listing | **works on paper**: 0.098 mm outer 61.8 -> 55.0 ohm, 0.11 -> 52.3, 0.122 -> 50; JLC06161H-1080A/B are listed for 6L 1.6 mm. Outer 100 ohm pairs need ~0.093/0.15, RF line 0.122. Solver +-3 ohm. OPEN: JLC page lists 0.2 mm min via for impedance-controlled boards against our 0.15 option; extra cost unknown: check both on the quote page |
