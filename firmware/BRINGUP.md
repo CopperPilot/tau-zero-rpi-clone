@@ -5,8 +5,21 @@ Nothing in this file has been run on hardware yet. "Expected" values come from t
 the AXP313A/AP6212/K4B4G1646E datasheet figures quoted in `docs/rescope/boot-v385/README.md`, and the
 pinned U-Boot/TF-A sources. Where a value is a guess it says so.
 
-Probe locations below are pads of existing parts, because the board has **no rail test points**
-(see "Hardware access that is missing"). Coordinates are KiCad board mm; B = bottom side.
+The schematic now has 1.0 mm test pads for every rail, UART0, PWRON and GND, and RESET and FEL buttons (SW1, SW2):
+
+| Pad | Net | Pad | Net |
+|---|---|---|---|
+| TP1 | FEL (U1.B17) | TP9 VREF | DDR_VREF |
+| TP2 +5V | +5V | TP10, TP11, TP12 GND | GND |
+| TP3 +3V3 | +3V3 | TP13 PWRON | PWRON |
+| TP4 +3V3_VCC_IO | +3V3_VCC_IO | TP14 UART0_TX | DP40.8 side of R8 |
+| TP5 +1V8 | +1V8 | TP15 UART0_RX | DP40.10 side of R9 |
+| TP6 +1V35 | +1V35_VCC_DRAM | TP16 UART_GND | GND |
+| TP7 0V9_CPU | +0V9_VDD_CPU | SW1 RESET | U1.A16 to GND |
+| TP8 0V9_SYS | +0V9_VDD_SYS | SW2 FEL | U1.B17 to GND |
+
+Coordinates below (KiCad board mm, B = bottom side) are pads of existing parts on layout 84fc3205. They change with the new
+layout; take the test-pad positions from the released board.
 
 ## 0. What you need
 
@@ -29,20 +42,21 @@ stop (remove power) at the first "stop" condition.
 | Step | Net | Probe pad | Expected before SPL | Stop if |
 |---|---|---|---|---|
 | 1 | TYPEC1_VBUS | TYPEC1 A4B9, or C5.1 | 4.75 to 5.25 V | outside, or supply current limit trips |
-| 2 | +5V (after eFuse U6) | CP1.1 (B, 133.5, 99.3) | within 0.1 V of VBUS | 0 V (eFuse U6 TPS259470A: EN divider RE1 374k to VBUS, OVLO R47/R48) |
-| 3 | +1V35_VCC_DRAM | CP15.1 (B, 136.2, 100.5); LP3.2 (F, 135.6, 97.9) | OTP default, unknown. Expect 1.0 to 1.5 V | **above 1.45 V**, or above 1.575 V in any case |
-| 4 | +3V3_VCC_IO (DLDO1) | CP3.1 (B, 131.4, 98.4) | 3.3 V +/-3 % | 0 V (this rail also enables the +3V3 buck) or above 3.45 V |
-| 5 | +3V3 (SY8089 buck U3) | L2.2 (B, 164.8, 95.2) | 3.3 V nominal. The FB divider is 47k/10k: with a 0.6 V reference that is 3.42 V, so accept 3.25 to 3.45 V (see CR-9) | above 3.6 V |
-| 6 | +1V8 (ALDO1) | CP2.1 (B, 130.4, 100.5) | 1.8 V +/-3 % | above 1.9 V |
-| 7 | +0V9_VDD_SYS (DCDC1) | CP4.1 (B, 129.4, 98.2) | about 0.9 V (OTP; SPL does not set DCDC1 on AXP313, a build warning says so) | above 1.0 V |
-| 8 | +0V9_VDD_CPU (DCDC2) | LP2.2 (F, 126.9, 98.2) | OTP default, about 0.9 V | above 1.1 V |
-| 9 | DDR_VREF | CD14.1 (B, 158.0, 106.4) | half of +1V35 (RD2/RD3 1k/1k divider): 0.5 x step-3 value | not equal to half of step 3 within 3 % |
-| 10 | AP_RESET_N (PMIC PWROK) | RS1.2 (B, 135.6, 97.7) | goes high only after the rails are up | stays low: SoC is held in reset |
-| 11 | PMU_IRQ_N | R42.1 (B, 141.8, 108.2) | high (4.7 k to +3V3_VCC_IO) | |
+| 2 | +5V (after eFuse U6) | **TP2**; CP1.1 (B, 133.5, 99.3) | within 0.1 V of VBUS | 0 V (eFuse U6 TPS259470A: EN divider RE1 374k to VBUS, OVLO R47/R48) |
+| 3 | +1V35_VCC_DRAM | **TP6**; CP15.1 (B, 136.2, 100.5); LP3.2 (F, 135.6, 97.9) | OTP default, unknown. Expect 1.0 to 1.5 V (reasoning: `docs/fab/electrical/DCDC3.md`) | **above 1.45 V**, or above 1.575 V in any case |
+| 4 | +3V3_VCC_IO (DLDO1) | **TP4**; CP3.1 (B, 131.4, 98.4) | 3.3 V +/-3 % | 0 V (this rail also enables the +3V3 buck) or above 3.45 V |
+| 5 | +3V3 (SY8089 buck U3) | **TP3**; L2.2 (B, 164.8, 95.2) | 3.32 V nominal, 3.25 to 3.39 V (R40 45.3k, R41 10k, 0.6 V +/-2 % reference) | above 3.45 V |
+| 6 | +1V8 (ALDO1) | **TP5**; CP2.1 (B, 130.4, 100.5) | 1.8 V +/-3 % | above 1.9 V |
+| 7 | +0V9_VDD_SYS (DCDC1) | **TP8**; CP4.1 (B, 129.4, 98.2) | about 0.9 V (OTP; SPL does not set DCDC1 on AXP313, a build warning says so) | above 1.0 V |
+| 8 | +0V9_VDD_CPU (DCDC2) | **TP7**; LP2.2 (F, 126.9, 98.2) | OTP default, about 0.9 V | above 1.1 V |
+| 9 | DDR_VREF | **TP9**; CD14.1 (B, 158.0, 106.4) | half of +1V35 (RD2/RD3 1k/1k divider): 0.5 x step-3 value | not equal to half of step 3 within 3 % |
+| 10 | AP_RESET_N (PMIC PWROK) | RS1.2 (B, 135.6, 97.7) | goes to **1.8 V** (RS7 to +1V8) only after the rails are up | above 2.0 V; stays low: SoC is held in reset |
+| 11 | PMU_IRQ_N | R42.1 (B, 141.8, 108.2) | high, 3.3 V (4.7 k to +3V3_VCC_IO; PC9 is a 3.3 V pin) | |
+| 12 | PMU_SCK, PMU_SDA | RP5.2, RP7.2 | high at **1.8 V** (pull-ups to +1V8; U1 PL0/PL1 are 1.8 V pins) | above 2.0 V |
 
 If the board does not power up at all after VBUS (no +3V3_VCC_IO), the AXP313A may need a PWRON event:
 the PWRON net (U2.14, FPC J1.18) has only 1 nF + 100 nF and an ESD diode, no pull and no button.
-Momentarily tie J1.18 to GND (see CR-3). The power-on source is OTP-defined and not published.
+Momentarily tie TP13 to a GND pad. The power-on source is OTP-defined and not published.
 
 Idle current with SPL not running should be a few tens of mA. A hot AXP313A, U6 or U3 is a stop.
 
@@ -62,8 +76,8 @@ UART0 is H616 PH0 (TX, ball D16) and PH1 (RX, ball D15). Each has a 470 ohm seri
 | 8 | 165.01, 117.76 | UART0_TX (SoC out) | RX |
 | 10 | 162.47, 117.76 | UART0_RX (SoC in) | TX |
 
-115200 8N1, 3.3 V logic (PH bank is on +3V3_VCC_IO). The header is the only console access; if the
-header is left off, solder to the through-holes (CR-1 asks for dedicated pads).
+115200 8N1, 3.3 V logic (PH bank is on +3V3_VCC_IO). Without the
+header use TP14 (TX), TP15 (RX) and TP16 (GND); they are on the header side of R8/R9, so the 470 ohm still protects the SoC.
 
 ## 3. FEL recovery over USB0
 
@@ -72,9 +86,8 @@ to a PC gives power and FEL. USB0 is device-only on this board (fixed CC pull-do
 the SoC), which is what FEL needs.
 
 1. Enter FEL. With no SD card and a blank SPI NOR the boot ROM falls through to FEL by itself. To force it
-   with media present, hold the FEL pin low during reset/power-up: net `Net-(U1C-FEL)` (U1 B17), pulled up by
-   RS9 10 k to +3V3_VCC_IO, only brought out at test point **TP1** (B side, 137.08, 103.88, 1 mm pad). The
-   nearest GND pad is a capacitor pad 1.7 mm away (CP10.2); see CR-2.
+   with media present, hold **SW2 (FEL)**, press and release **SW1 (RESET)**, then release SW2. Holding SW2 while
+   plugging in works too. SW2 grounds `Net-(U1C-FEL)` (U1 B17, RS9 10 k to +3V3_VCC_IO), also on TP1.
 2. Check: `out/sunxi-fel ver` should print `AWUSBFEX soc=00001823(H616)`.
 3. Run the image from RAM without writing anything: `out/sunxi-fel -v uboot out/u-boot-sunxi-with-spl.bin`
    (UART shows SPL, then U-Boot).
@@ -130,12 +143,29 @@ Then `boot.scr` drives WL_REG_ON/BT_REG_ON low, sleeps 1 s and boots `/Image` wi
    `sunxi-fel spl out/u-boot-sunxi-with-spl.bin`, then loop: `head -c 67108864 /dev/urandom > p; sunxi-fel write 0x40000000 p;
    sunxi-fel read 0x40000000 67108864 q; cmp p q` for offsets 0x40000000 + n x 64 MiB up to 0x5fffffff.
 3. In Linux: `memtester 400M 5`, plus a CPU+GPU+USB load while watching the +1V35 rail with the scope.
-4. Tuning knobs, in this order (all in the defconfig, source `arch/arm/mach-sunxi/dram_sun50i_h616.c`):
-   - Failures at 648 MHz but not 480: drop `CONFIG_DRAM_CLK` (multiples of 24 MHz) to isolate timing from SI.
-   - `CONFIG_DRAM_SUNXI_DX_ODT` (0x03030303) and `DX_DRI` (0x0e0e0e0e) per byte lane, `CA_DRI` (0x1c12) for address lines.
-   - `TPR6` 0x33808080, `TPR10` 0x002f0006 (which training steps run), `TPR11` 0xddddcccc, `TPR12` 0xeddc7564
-     (per-lane delay trims). These and the clock are the Yuzuki Chameleon values, tuned for a different board and chip.
-   - Rail: 1360 mV vs 1500 mV (DCDC3).
+4. Training. `CONFIG_DRAM_SUNXI_TPR10=0xf83438` makes SPL run all four steps at every boot. Bits, from
+   `arch/arm/include/asm/arch-sunxi/dram_sun50i_h616.h`:
+
+   | Bit | Step | 0xf83438 | Old 0x002f0006 |
+   |---|---|---|---|
+   | 16 | fixed CA delays (TPR10 low nibbles) | off | on |
+   | 17, 18 | fixed per-bit DX delays (TPR12, TPR11) | off | on |
+   | 20 | write levelling | **on** | off |
+   | 21 | read calibration | on | on |
+   | 22 | read training | **on** | off |
+   | 23 | write training | **on** | off |
+
+   With bits 17 and 18 off the driver never reads TPR11/TPR12, so they are left at the Kconfig default 0. The old values were the
+   Yuzuki Chameleon's delays for its own copper. 0xf83438 is what mainline uses for the Orange Pi Zero 2 (DDR3, 720 MHz), the
+   configuration the Kononenko reference board runs. Each step retries five times. If a step still fails in every rank/width
+   combination, SPL prints `DRAM:This DRAM setup is currently not supported.` and resets or hangs. Address and command delays are not trained by any setting.
+   Tuning knobs, in this order (source `arch/arm/mach-sunxi/dram_sun50i_h616.c`):
+   - Lower `CONFIG_DRAM_CLK` first (648, then 480; multiples of 24 MHz) to separate timing from signal integrity.
+   - ODT and drive: `DX_ODT` 0x03030303, `DX_DRI` 0x0e0e0e0e and `CA_DRI` 0x1c12 are still the Chameleon's. The alternative is the
+     Orange Pi Zero 2 / Kononenko set, `DX_ODT` 0x08080808 and `CA_DRI` 0x0e0e. Our DDR copper is copied from the Kononenko
+     board, so try that set early if training fails or memtester reports errors.
+   - `TPR6` 0x33808080 (same value in both references).
+   - Rail: 1360 mV or 1500 mV (DCDC3).
 5. Settings in this build: DDR3 mode (`SUNXI_DRAM_H616_DDR3_1333`), 648 MHz = DDR3-1296 (the 4 Gb Samsung DDR3L bin is
    rated well above that), PHY address map 0 (H616/H618), single rank, x16, A15 not connected on the DRAM (M7 is NC on the
    4 Gb die; the trace to U1 U18 is a reserved option for an 8 Gb part).
@@ -163,13 +193,13 @@ Software checks:
 
 ## 7. HDMI
 
-Upstream Linux v7.4 and U-Boot v2026.10 have no H616 HDMI or display-engine driver or device-tree node, so
-the device tree only describes the connector and its 5 V switch. Until that exists, HDMI can only be verified
-electrically:
+Mainline Linux v7.4 and U-Boot v2026.10 have no H616 HDMI or display-engine driver, so this device tree only describes the
+connector and its 5 V switch, and this image shows no picture. **Armbian and LibreELEC both carry H616 display-engine and
+HDMI patches for current kernels**: use one of their kernels, with this board's device tree plus the display nodes from their
+patches, for the first picture. Those patches were read, not built or run here. Electrical checks need no driver:
 - HDMI_5V at HDMI1.18 = 5 V (U5 TPS22950 is enabled by +3V3_VCC_IO).
 - With a display attached the sink drives HPD: HHPD (U1 G18) is divided 10k/18k from the connector, 5 V in gives about 3.2 V.
-  CEC and DDC idle high (RH13/RH14 2 k to +3V3_VCC_IO on the SoC side of the Q4/Q5 level shifters, pull-ups to HDMI_5V on the connector side).
-- A picture needs a vendor BSP kernel (linux-sunxi H616 BSP) or newer upstream; test with that when needed.
+  CEC and DDC idle high (RH13/RH14 10 k to +3V3_VCC_IO on the SoC side of the Q4/Q5 level shifters, RH2/RH4 1.8 k to HDMI_5V on the connector side).
 
 ## 8. USB
 
@@ -177,29 +207,50 @@ electrically:
 - USB1 (TYPEC2, host, DFP forced by TUSB320 PORT strapped high): VBUS (net USB1_VBUS, probe CP27.1 or R49.1) must be 0 V with
   nothing attached and 5 V within about 0.2 s of attaching a device (TUSB320 ID goes low, Q2 turns on, U4 TPS22950 switches).
   U-Boot: `usb start; usb tree`. Linux: `lsusb`, `dmesg`. Both plug orientations (CC1/CC2) must work.
-- USB2 and USB3 (24-pin FPC J1 pins 3/4 and 5/6, 5 V on pin 1 unswitched): needs an FPC breakout; same tests.
+- USB3 (FPC J1 pins 3/4) and USB2 (pins 5/6): 5 V on pins 1, 12 and 23, unswitched. Needs an FPC breakout with a 500 mA switch per port; same tests.
 - Current limits: U4 ILIM R45 1.5 k, U5 ILIM; verify a 0.5 A load on USB1 does not brown out +5V.
 
 ## 9. Automatic checks
 
 - `build.sh` runs `check_pins.py` against the schematic netlist (kicad-cli export) and fails the build on any mismatch.
-- `tests/test_check_pins.sh` mutates the device tree, defconfig and netlist (19 cases) and requires each to be rejected.
+- `tests/test_check_pins.sh` mutates the device tree, defconfig and netlist (21 cases) and requires each to be rejected.
 
-## Hardware access that is missing (schematic change requests)
+## FPC connector J1 (24 contacts, 0.5 mm, 0.4 A per contact)
 
-Found by reading the netlist and the placed board (65.05 x 30.05 mm, 4 mounting holes).
+| Pin | Net | Pin | Net | Pin | Net |
+|---|---|---|---|---|---|
+| 1 | **+5V** | 9 | **+3V3** | 17 | IR_RX (PH10) |
+| 2 | GND | 10 | GND | 18 | PWRON |
+| 3 | USB3_DM | 11 | NC | 19 | GND |
+| 4 | USB3_DP | 12 | **+5V** | 20 | NC |
+| 5 | USB2_DM | 13 | GND | 21 | GND |
+| 6 | USB2_DP | 14 | LRADC | 22 | GND |
+| 7 | GND | 15 | PC15 | 23 | **+5V** |
+| 8 | GND | 16 | PC16 | 24 | GND |
 
-| ID | Missing | Evidence | Request |
-|---|---|---|---|
-| CR-1 | Dedicated UART0 pads | UART0 exists only as DP40 pins 6/8/10 through R8/R9 (470 R). Fine if the header is fitted, no access if it is left off for a case | Add three SMD pads (or a 1x3 1.27 mm footprint) at the board edge: UART0_TX (after R8), UART0_RX (after R9), GND, no extra parts |
-| CR-2 | FEL button / jumper | Only TP1: 1 mm pad on B at (137.08, 103.88) on `Net-(U1C-FEL)`; nearest GND pad is CP10.2, 1.7 mm away, under the SoC | Replace TP1 by a 2-pad FEL jumper or a tact switch from `Net-(U1C-FEL)` to GND at a board edge (keep RS9 10 k pull-up), plus a nearby GND pad. USB0 on TYPEC1 already carries FEL data and power |
-| CR-3 | Reset and power buttons | No switch anywhere. SoC reset is `Net-(U1C-~{RESET})`, driven from PMIC PWROK (`AP_RESET_N`) through RS1 100 R, pulled up by RS7 10 k, CS3 1 nF. PWRON (U2.14) is only reachable on FPC J1.18 | Add SW_RST between `Net-(U1C-~{RESET})` (SoC side of RS1, so the PMIC output is not shorted) and GND; add a PWRON pad pair or switch to GND next to it, or at least test pads |
-| CR-4 | Rail test points | Only TP1 exists. All rail probing today uses capacitor pads, mostly on B (table in section 1) | Add 1.0 mm test pads (same footprint as TP1) with silk names on: +5V, +3V3, +3V3_VCC_IO, +1V8, +0V9_VDD_SYS, +0V9_VDD_CPU, +1V35_VCC_DRAM, DDR_VREF, AP_RESET_N, WL_REG_ON, WL_LPO, PMU_SDA, PMU_SCK, TYPEC1_VBUS, USB1_VBUS, HDMI_5V, and three GND pads |
-| CR-5 | Way to isolate the DRAM rail before SPL | DCDC3 OTP default is unpublished (R4.02); it feeds DRAM and U1 VCC_DRAM directly via LP3 and the +1V35 pour | Add a 0 R/solder-bridge pad in series with the DCDC3 output (LP3.2 to the +1V35 pour) so the PMIC rail can be measured unloaded on the first power-up. Optional, but it is the only first-power-up risk without a mitigation |
-| CR-6 | Clear power-on path | PWRON has no pull or button and AXP313A power-on source is OTP (unknown) | Footprint for a pull-down/strap on PWRON (DNP 0 R to GND) so the board can be forced on without the FPC |
-| CR-7 | Dropped features still wired | EPHY (J1 pins 8 to 12), TV_OUT (J1.20), LINEOUTL/R (J1.22/23) are still routed to the FPC though the brief drops them; the device tree leaves them out | Decide: remove the nets and ESD, or keep them as unused FPC pins. Not needed for boot |
-| CR-8 | USB0 is device-only | TYPEC1 has fixed 5.1 k CC pull-downs (RP1/RP2), VBUS goes into eFuse U6, no ID/VBUS-detect line reaches U1. `dr_mode = "peripheral"` | The brief says USB0 OTG. OTG/host on TYPEC1 would need a CC controller and a VBUS source on the power-input port; not recommended. Confirm device-only is acceptable |
-| CR-9 | +3V3 level | U3 SY8089 FB divider R40 47 k / R41 10 k. With V_FB = 0.6 V (check the datasheet) +3V3 is 3.42 V, not 3.30 V | If V_FB is 0.6 V and 3.3 V is wanted, R40 = 45.3 k (E96). Within H616/AP6212 ratings either way, so not a boot blocker |
+Tabs 25 and 26 are GND.
+- Power: three +5V contacts carry 1.2 A rated, against 1.0 A for two USB 2.0 ports at 0.5 A. Nine GND contacts return it.
+  +3V3 has one contact: 0.4 A at most.
+- No signal contact touches a supply contact. The neighbours of 1, 9, 12 and 23 are only GND or NC, so a solder bridge,
+  a bent contact or a cable seated one pitch off cannot put 5 V or 3.3 V on a signal. LRADC is the
+  sensitive one (1.8 V analog domain); +3V3 used to sit next to it on pin 13 and moved to pin 9 for that reason.
+- A cable of the wrong type reverses the order (n to 25-n). +5V then meets GND only (1-24, 12-13, 23-2) and U6 limits the current.
+  +3V3 meets PC16, a 3.3 V pin.
+- +5V has no switch or per-port limit on this board. The adapter must have one.
+
+## Hardware change requests
+
+| ID | Request | Status |
+|---|---|---|
+| CR-1 | UART0 pads | Done: TP14, TP15, TP16 |
+| CR-2 | FEL button | Done: SW2 (B3U-1000P), TP1 kept |
+| CR-3 | Reset and power buttons | Done: SW1 on the SoC side of RS1; PWRON pad TP13 |
+| CR-4 | Rail test points | Done: TP2 to TP12. Not added: AP_RESET_N, PMU_SCK/SDA, WL_REG_ON, WL_LPO, TYPEC1_VBUS, USB1_VBUS, HDMI_5V (probe their resistors or capacitors) |
+| CR-5 | Way to isolate the DRAM rail before SPL | Not added, see `docs/fab/electrical/DCDC3.md`. Measure TP6 first |
+| CR-6 | Strap on PWRON to force power-on | Not added. TP13 to GND does it by hand; add a strap if the first board does not start by itself |
+| CR-7 | Dropped features still wired | Done: Ethernet, line audio and composite video removed |
+| CR-8 | USB0 is device-only | Unchanged. TYPEC1 is the power input and cannot source VBUS |
+| CR-9 | +3V3 was 3.42 V | Done: R40 45.3 k, 3.32 V |
 
 Not requested: JTAG (U1 JTAG_SEL unconnected; H616 JTAG shares SDC0 pins), TUSB320 I2C (not connected; PORT strap and ID output
 are enough for host-only).

@@ -28,19 +28,16 @@ Fallback tag: `fallback-84fc3205` (board A).
 | T1 | tooling | false plane findings; jlc_6l accepts only 3313 | independent review, then PRs | - | running |
 | F1 | firmware | boot image builds from source | U-Boot v2026.10 + TF-A v2.14 + DT, `firmware/` | - | **builds, repeatable; pin check passes against the netlist, 19/19 mutations rejected**; never run on hardware; needs re-run after the schematic changes below |
 | W1 | electrical | tables per brief | netlist + datasheets ([tables](fab/electrical/TABLES.md)) | - | 5 blockers: 1.8 V pins pulled to 3.3 V (RESET, PMIC I2C), U7 stock 4, 26 MHz crystal +-30 ppm, AXP313A power-on defaults, bring-up access |
-| SCH1 | schematic | apply all of it at once | branch in `/media/NG/tau-fab/sch` | - | running |
+| SCH1 | schematic | apply all of it at once | branch fab/schematic in `/media/NG/tau-fab/sch` | - | **applied**: ERC 0; firmware rebuilt with full DRAM training, pin check and 21/21 mutations pass; `sync_board.py` tested on a copy (parity 0). Board not synced |
 
-## Schematic change set (apply once, on the winning layout)
-- R40 47k -> 45.3k C26980 (+3V3 = 3.42 V today if V_FB is 0.6 V; confirm in the SY8089 datasheet).
-- Remove EPHY, line audio and composite video nets and parts if the winning layout needs the room (default: remove).
-- Bring-up access (firmware/BRINGUP.md CR-1..CR-6): UART0 pads, FEL jumper, reset switch/pads, PWRON pads, rail test points. CR-5 (DRAM rail isolation pad): decide with the DCDC3 power-on default.
-- USB0 on TYPEC1 stays device + power input (as Pi Zero power port cannot source VBUS); USB1 on TYPEC2 is the host port.
-
-- All blockers and recommendations in [electrical/CHANGES.md](fab/electrical/CHANGES.md).
-- Firmware caps the CPU (OPP/thermal trips): unthrottled full load models at ~130 C.
+## Schematic change set
+Applied on branch fab/schematic. List and reasons: [electrical/CHANGES.md](fab/electrical/CHANGES.md); DRAM rail decision: [electrical/DCDC3.md](fab/electrical/DCDC3.md).
+- Next: run `tools/rescope/sync_board.py` on the winning layout, then place the new parts. Layout checks that still name EPHY, LINEOUT, TV_OUT, ED16, ED18, RS2 or J1.13/.20/.22/.23 need those entries removed (`tools/rescope/control_paths.py`, `tools/test_*_6l.py`, `tools/check_pinmaps.py`, `tools/power_screen.py`).
+- USB0 on TYPEC1 stays device + power input; USB1 on TYPEC2 is the host port.
+- Firmware should cap the CPU (OPP/thermal trips): unthrottled full load models at ~130 C.
 
 ## Open facts
-- H616 HDMI: not in mainline Linux 7.4 or U-Boot; Armbian and LibreELEC carry patches for current kernels (read, not built). BRINGUP.md section 7 needs that correction.
+- H616 HDMI: not in mainline Linux 7.4 or U-Boot; Armbian and LibreELEC carry patches for current kernels (read, not built).
 - AP6212 stock 698, ANT1 43, U7 replaced by C2836598. Re-check on the order date.
 - Stackup decision: JLC06161H-1080A, subject to price and the min-via question on the quote page.
 - Firmware must train (TPR10 0xf83438) instead of using Chameleon's fixed delays; design clock 648 MHz (DDR3-1296).

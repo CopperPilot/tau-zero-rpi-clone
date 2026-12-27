@@ -15,7 +15,11 @@ import xml.etree.ElementTree as ET
 import pcbnew
 
 PCB = "hardware/tau-zero-rpi-clone.kicad_pcb"
-LIBS = {"lcsc": "hardware/lcsc.pretty"}
+LIBS = {
+    "lcsc": "hardware/lcsc.pretty",
+    "tau_zero": "hardware/libs/tau_zero.pretty",
+    "TestPoint": "/usr/share/kicad/footprints/TestPoint.pretty",
+}
 FIELDS = ("LCSC", "MPN", "Manufacturer", "Alternate")
 
 
@@ -31,6 +35,8 @@ def netlist(path):
     comps = {}
     for c in t.iter("comp"):
         f = {x.get("name"): (x.text or "") for x in c.iter("field")}
+        props = {x.get("name") for x in c.iter("property")}  # KiCad writes dnp / exclude_from_bom as bare properties
+        f["_dnp"], f["_nobom"] = "dnp" in props, "exclude_from_bom" in props
         comps[c.get("ref")] = (c.findtext("value") or "", c.findtext("footprint") or "", c.findtext("datasheet") or "", f)
     pads = {}
     for n in t.iter("net"):
@@ -57,13 +63,14 @@ def main(net_xml):
             lib, name = want[1].split(":", 1)
             new = pcbnew.FootprintLoad(LIBS[lib], name)
             new.SetFPID(pcbnew.LIB_ID(lib, name))
-            new.SetPosition(f.GetPosition())
-            new.SetOrientation(f.GetOrientation())
-            if f.IsFlipped():
-                new.Flip(new.GetPosition(), pcbnew.FLIP_DIRECTION_LEFT_RIGHT)
+            pos, angle, flipped = f.GetPosition(), f.GetOrientation(), f.IsFlipped()
             new.SetReference(ref)
             b.Remove(f)
-            b.Add(new)
+            b.Add(new)  # Flip() needs the board's layer stack: calling it on a parentless footprint segfaults
+            new.SetPosition(pos)
+            if flipped:
+                new.Flip(pos, pcbnew.FLIP_DIRECTION_LEFT_RIGHT)
+            new.SetOrientation(angle)
             fps[ref] = new
             replaced.append(ref)
     k = 0
@@ -86,22 +93,30 @@ def main(net_xml):
         value, fpid, ds, fields = comps[ref]
         f.SetValue(value)
         f.SetField("Datasheet", ds)
+        f.SetDNP(fields["_dnp"])
+        f.SetExcludedFromBOM(fields["_nobom"])
         for key in FIELDS:
             if fields.get(key):
+                new_field = not f.HasField(key)
                 f.SetField(key, fields[key])
+                if new_field:
+                    fld = f.GetField(key)
+                    fld.SetVisible(False)
+                    fld.SetLayer(pcbnew.B_Fab if f.IsFlipped() else pcbnew.F_Fab)
+                    fld.SetMirrored(f.IsFlipped())
     # nets: in-place renames first
     moves = collections.defaultdict(set)
     for ref, f in fps.items():
         for p in f.Pads():
             want = pads.get((ref, p.GetNumber()))
-            if want is not None and p.GetNetname() and p.GetNetname() != want:
-                moves[p.GetNetname()].add(want)
+            if want is not None and p.GetNetname():
+                moves[p.GetNetname()].add(want)  # pads that stay count too, or a split net would be renamed whole
     existing = {str(n) for n in b.GetNetsByName().keys()}
     renamed = 0
     for old, news in moves.items():
         if len(news) == 1:
             new = next(iter(news))
-            if new not in existing:
+            if new != old and new not in existing:
                 ni = b.FindNet(old)
                 ni.SetNetname(new)
                 renamed += 1

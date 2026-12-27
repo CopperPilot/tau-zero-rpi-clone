@@ -13,9 +13,11 @@ PASS  spi1 dropped from device tree (rejected: has no device-tree binding)
 PASS  defconfig DCDC3 back to 1100 mV (rejected: DCDC3)
 PASS  defconfig DCDC3 1350 (no such step) (rejected: exact AXP313A step)
 PASS  defconfig DRAM not DDR3 (rejected: not DDR3)
+PASS  defconfig DRAM training off (rejected: DRAM training must be fully on)
 PASS  DDR_A3/DDR_A4 swapped at the SoC (rejected: ddr:)
 PASS  SDIO CMD and D0 swapped at the SoC (rejected: PG1)
 PASS  WL_REG_ON pin moved to BT_REG_ON net (rejected: PG18)
 PASS  UW1 VBAT moved off +3V3 (rejected: vbat-supply)
+PASS  FPC +5V contact 23 on GND (rejected: J1.23)
 
-19 passed, 0 failed
+21 passed, 0 failed

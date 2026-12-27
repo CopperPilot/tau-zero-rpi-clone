@@ -649,8 +649,8 @@ def check_dt(nl, dt, label, funcs):
     supply(r"/bluetooth$", "vbat-supply", "UW1", [("9", "VBAT")], "AP6212 BT")
     supply(r"/bluetooth$", "vddio-supply", "UW1", [("22", "VDDIO")], "AP6212 BT")
     supply(r"phy@5100400$", "usb1_vbus-supply", "TYPEC2", [("A4B9", "VBUS"), ("B4A9", "VBUS")], "USB1")
-    supply(r"phy@5100400$", "usb2_vbus-supply", "J1", [("1", "+5V")], "USB2 (FPC)")
-    supply(r"phy@5100400$", "usb3_vbus-supply", "J1", [("1", "+5V")], "USB3 (FPC)")
+    supply(r"phy@5100400$", "usb2_vbus-supply", "J1", [("1", "+5V"), ("12", "+5V"), ("23", "+5V")], "USB2 (FPC)")
+    supply(r"phy@5100400$", "usb3_vbus-supply", "J1", [("1", "+5V"), ("12", "+5V"), ("23", "+5V")], "USB3 (FPC)")
     supply(r"hdmi-connector$", "hdmi-pwr-supply", "HDMI1", [("18", "+5V")], "HDMI")
     return bound
 
@@ -813,6 +813,13 @@ def check_defconfig(nl, defconfig, dotconfig, axp_spl):
     clk = int(full.get("CONFIG_DRAM_CLK", "0"))
     if clk % 24 or not 240 <= clk <= 792:
         fail("CONFIG_DRAM_CLK=%d must be a multiple of 24 in 240..792" % clk)
+    # dram_sun50i_h616.h: bits 20-23 enable write levelling, read calibration, read and write training;
+    # bits 16-18 apply fixed delays from TPR10/11/12, which would belong to another board's copper
+    tpr10 = int(full.get("CONFIG_DRAM_SUNXI_TPR10", "0"), 0)
+    if (tpr10 >> 20) & 0xf != 0xf or (tpr10 >> 16) & 0x7:
+        fail("CONFIG_DRAM_SUNXI_TPR10=%#x: DRAM training must be fully on and fixed delays off" % tpr10)
+    else:
+        ok("defconfig DRAM training: TPR10=%#x, all four steps on, no fixed delays" % tpr10)
     # console
     if full.get("CONFIG_CONS_INDEX") == "1" and full.get("CONFIG_UART0_PORT_F") != "y":
         for pin, sig, hdr in (("PH0", "TX", "8"), ("PH1", "RX", "10")):
