@@ -10,6 +10,8 @@ PASS  DRAM rail range off (1.50 V) (rejected: vdd-dram)
 PASS  pin bank PG on the wrong rail (rejected: vcc-pg-supply)
 PASS  uart5 function typo (uart6) (rejected: no function)
 PASS  spi1 dropped from device tree (rejected: has no device-tree binding)
+PASS  CPU cap removed (rejected: highest CPU clock)
+PASS  critical trip back at 110 C (rejected: critical trip)
 PASS  defconfig DCDC3 back to 1100 mV (rejected: DCDC3)
 PASS  defconfig DCDC3 1350 (no such step) (rejected: exact AXP313A step)
 PASS  defconfig DRAM not DDR3 (rejected: not DDR3)
@@ -20,4 +22,4 @@ PASS  WL_REG_ON pin moved to BT_REG_ON net (rejected: PG18)
 PASS  UW1 VBAT moved off +3V3 (rejected: vbat-supply)
 PASS  FPC +5V contact 23 on GND (rejected: J1.23)
 
-21 passed, 0 failed
+23 passed, 0 failed

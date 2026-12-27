@@ -147,8 +147,8 @@
 
 /*
  * 1008 MHz cap, the highest clock that every speed grade has. With all loads
- * at their peak, 1200 MHz and more take the input past 2.18 A, the lowest
- * eFuse (U6) limit. Numbers: docs/fab/electrical/CHANGES.md.
+ * at their peak it draws 2.1 A from 5.0 V. 1416 MHz and more pass 2.30 A, the
+ * lowest eFuse (U6) limit. Numbers: docs/fab/electrical/CHANGES.md.
  */
 &cpu_opp_table {
 	/delete-node/ opp-1032000000;
@@ -182,6 +182,7 @@
 /*
  * GPU off: Allwinner gives 1.6 A for SYS plus GPU and DCDC1 has 1.5 A. The
  * H616 has no display driver upstream, so nothing on screen is lost.
+ * Measure before enabling it: firmware/BRINGUP.md, section 9.
  */
 &gpu {
 	mali-supply = <&reg_dcdc1>;
