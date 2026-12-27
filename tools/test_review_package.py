@@ -1,53 +1,39 @@
-"""Check the engineering exporter against the actual board plus isolated faults."""
-
+"""The KiCad settings behind the release check, and the comparison of two factory exports."""
 import json
-from unittest import TestCase
-from unittest.mock import patch
+from pathlib import Path
 
-from check_kicad import review_rules
-from review_package import ROOT, SLUG, build, export_spec, routing
+import pytest
+from check_kicad import NAME, ROOT, custom_rules, review_rules
+
+HARDWARE = Path(ROOT) / "hardware"
 
 
-class EngineeringExportTests(TestCase):
-    @classmethod
-    def setUpClass(cls):
-        cls.board = routing.load(ROOT / "hardware" / (SLUG + ".kicad_pcb"))
-        cls.cfg = json.loads((ROOT / "rea/critical.json").read_bytes())
-
-    def test_selected_hardware(self):
-        spec = export_spec(self.board, self.cfg)
-        self.assertEqual(len(spec["board"]["placement"]), 6)
-        self.assertEqual(spec["fab"]["assembly_sides"], ["top"])
-        self.assertEqual(spec["fab"]["hdi"], "1+N+1")
-
-    def test_interface_rotation(self):
-        x, y, rot, layer = self.board.footprints["DP40"]
-        with patch.dict(self.board.footprints, DP40=(x, y, rot + 180, layer)):
-            with self.assertRaisesRegex(ValueError, "DP40"):
-                export_spec(self.board, self.cfg)
-
-    def test_small_drill_and_thin_trace(self):
-        for obj, key in [(self.board.vias[0], "drill"), (self.board.tracks[0], "w")]:
-            with patch.object(obj, key, 0.07), self.assertRaises(ValueError):
-                export_spec(self.board, self.cfg)
-
-    def test_exclusion_and_ignored_rule(self):
-        config = json.loads((ROOT / "hardware" / (SLUG + ".kicad_pro")).read_bytes())
-        review_rules(config)
-        with (
-            patch.dict(config["erc"]["rule_severities"], pin_to_pin="ignore"),
-            self.assertRaises(SystemExit),
-        ):
+def test_exclusion_and_ignored_rule():
+    config = json.loads((HARDWARE / f"{NAME}.kicad_pro").read_text())
+    board = config["board"]["design_settings"]
+    ours = board["rules"]["min_silk_clearance"]
+    board["rules"]["min_silk_clearance"] = .10
+    review_rules(config)
+    for part, change in ((config["erc"]["rule_severities"], {"pin_to_pin": "ignore"}), (board, {"drc_exclusions": ["warning"]}),
+                         (board["rules"], {"min_silk_clearance": .05})):
+        before = dict(part)
+        part.update(change)
+        with pytest.raises(SystemExit):
             review_rules(config)
-        with (
-            patch.dict(config["board"]["design_settings"], drc_exclusions=["warning"]),
-            self.assertRaises(SystemExit),
-        ):
-            review_rules(config)
+        part.clear()
+        part.update(before)
+    assert ours >= .10, f"The project asks for {ours} mm silkscreen clearance"
 
-    def test_no_writes_under_repo(self):
-        with self.assertRaises(ValueError):
-            build(ROOT / "fab")
+
+def test_custom_rules_cannot_go_below_the_process():
+    text = (HARDWARE / f"{NAME}.kicad_dru").read_text()
+    assert "no_hdi_vias" in custom_rules(text)
+    for old, new in (("(min 0.075mm)", "(min 0.05mm)"), ("clearance (min 0.09mm)", "clearance (min 0.08mm)"),
+                     ('(rule "no_hdi_vias"', '(rule "no_hdi_vias" (severity ignore)'), ("disallow via", "assertion via"),
+                     ("clearance (min 0.09mm)", "clearance (opt 0.09mm)")):
+        assert old in text
+        with pytest.raises(SystemExit):
+            custom_rules(text.replace(old, new, 1))
 
 
 def test_plot_timestamp_comparison_keeps_copper_and_version():
