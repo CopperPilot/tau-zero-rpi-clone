@@ -1658,13 +1658,13 @@
   }
  },
  "ddr": {
-  "reference": "TI SPRAD06C (AM62x) Table 3-6 LP4_ACRS3 (CK pair 0.75 ps), Table 3-7 LP4_DRS4 (DQS pair 1.5 ps), LP4_ACRS10-14 and LP4_DRS10-13 (5 w to other groups), DRS3 (CK leads DQS). supply_ref_ok false: a DDR net over the DRAM supply plane only is reported, RK3588 hardware design guide 3.4.3.2 item 4. They held for the ten-layer board and are stricter than the pipeline set micron-tn4113-ddr3, which board.critical can only select by name. tools/rescope/ddr_limits.py applies the stricter of both",
+  "reference": "TI SPRAD06C (AM62x) Table 3-6 LP4_ACRS3 (CK pair 0.75 ps), Table 3-7 LP4_DRS4 (DQS pair 1.5 ps), LP4_ACRS10-14 and LP4_DRS10-13 (5 w to other groups), DRS3 (CK leads DQS). supply_ref_ok true: an unbroken +1V35 plane may be the reference, waiver 2 in docs/WAIVERS.md, Allwinner H616 guide V1.0 s2.4. The other rows held for the ten-layer board and are stricter than the pipeline set micron-tn4113-ddr3, which board.critical can only select by name. tools/rescope/ddr_limits.py applies the stricter of both",
   "values": {
    "ck_pn": 0.75,
    "dqs_pn": 1.5,
    "space_other": 5.0,
    "ck_leads_dqs": true,
-   "supply_ref_ok": false
+   "supply_ref_ok": true
   }
  },
  "process": {

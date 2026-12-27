@@ -2,10 +2,12 @@
 from dataclasses import replace
 import json
 import math
+import shutil
 
 import pytest
+from shapely import LineString
 
-from rea_hardware import routing
+from rea_hardware import pours, routing
 from rea_hardware.gates import ddr
 
 from rescope import ddr_limits, limits, make_critical, process_checks
@@ -21,7 +23,7 @@ def test_no_limit_is_looser_without_a_waiver():
 
 @pytest.mark.parametrize("name, value", [
     ("groups.DDR_CTRL.tolerance_mm", 50.), ("ddr.ck_pn", 2.), ("ddr.dqs_pn", 2.), ("ddr.space_other", 3.), ("ddr.ck_leads_dqs", 0.),
-    ("ddr.supply_ref_ok", 1.), ("dc_drop.DRAM UD1.B2.available_mV", 36.), ("reference.max_gap_mm", 5.), ("supply.bus_floor_V", 3.),
+    ("dc_drop.DRAM UD1.B2.available_mV", 36.), ("reference.max_gap_mm", 5.), ("supply.bus_floor_V", 3.),
     ("usb.USB1.min_coupling", .01), ("sections.tolerance", .4), ("mlcc.vbat.minimum_uF", .067), ("process.slot_ring_mm", .1),
     ("bodies.C85923.CS13.minimum_gap_mm", .01), ("feedback.SD.limits_V", [1, 9]), ("startup.oscillator.min_ns", 0)])
 def test_a_loosened_limit_is_seen(name, value):
@@ -207,3 +209,45 @@ def test_drill_edge_and_ball_gap(copper):
 def test_process_of_this_board(copper):
     result = process(copper)
     assert result.status in ("PASS", "WARN"), result.findings
+
+
+def rect(x0, y0, x1, y1):
+    points = " ".join(f"(xy {x:.4f} {y:.4f})" for x, y in ((x0, y0), (x1, y0), (x1, y1), (x0, y1)))
+    return ('(zone (net 0) (net_name "") (layers "In4.Cu") (hatch edge 0.5) (connect_pads (clearance 0)) (min_thickness 0.1) '
+            '(keepout (tracks allowed) (vias allowed) (pads allowed) (copperpour not_allowed) (footprints allowed)) '
+            f'(fill (thermal_gap 0.5) (thermal_bridge_width 0.5)) (polygon (pts {points})))')
+
+
+@pytest.fixture(scope="module")
+def supply_track(board):
+    """The longest DDR track that has only the +1V35 plane next to it, and no plane error. Reset is static and not judged."""
+    copper = pours.load(PCB)
+    plane = copper.reference("In4.Cu", frozenset({"+1V35_VCC_DRAM"}), None, True).buffer(-.4)
+    faults = {f.where for f in ddr_limits.screen(board).findings if f.severity == "error" and ("plane" in f.message or "antipad" in f.message)}
+    return max((s for s in board.segs if s.layer == "B.Cu" and s.net.startswith("DDR_") and s.net not in {"DDR_RST_N", *faults}
+                and s.length and plane.covers(LineString([s.a, s.b]))), key=lambda s: s.length)
+
+
+@pytest.mark.parametrize("fault, message", [
+    ("none", None), ("gap", "no solid GND"), ("slot", "no solid GND"), ("split", "no solid GND"), ("joined antipads", "joined antipads")])
+def test_supply_plane_must_be_unbroken(supply_track, tmp_path, fault, message):
+    """Waiver 2: +1V35 may be the reference, but a break in it under the track fails. KiCad refills each planted board."""
+    s = supply_track
+    x, y = (s.a[0] + s.b[0]) / 2, (s.a[1] + s.b[1]) / 2
+    via = '(via (at {:.4f} {:.4f}) (size 0.35) (drill 0.2) (layers "F.Cu" "B.Cu") (net "GND"))'
+    planted = {"none": "", "gap": rect(x - .3, y - .3, x + .3, y + .3), "slot": rect(x - .08, y - 1.5, x + .08, y + 1.5),
+               "split": rect(x - .08, y - 40, x + .08, y + 40),
+               "joined antipads": "\n".join(via.format(x, y + d) for d in (-.42, 0, .42))}[fault]
+    pcb = tmp_path / PCB.name
+    pcb.write_text(PCB.read_text().rstrip().removesuffix(")") + planted + "\n)\n")
+    for suffix in (".kicad_pro", ".kicad_dru"):
+        shutil.copy(PCB.with_suffix(suffix), tmp_path)
+    found = [f.message for f in ddr_limits.screen(ddr.load(pcb), pcb).findings if f.severity == "error" and f.where == s.net
+             and ("plane" in f.message or "antipad" in f.message)]
+    assert not found if message is None else any(message in m for m in found), found
+
+
+def test_only_the_dram_rail_may_replace_gnd(board):
+    zone = next(z for z in board.zones if z[1] == "+1V35_VCC_DRAM")
+    other = replace(board, zones=[*board.zones, (zone[0], "+1V5_VCC_DDR", *zone[2:])])
+    assert "+1V5_VCC_DDR" in errors(ddr_limits.screen(other), "Waiver 2 is for")
