@@ -2,7 +2,16 @@
 Orchestrator workspace: `/media/NG/tau-fab/` (AGENT.md = sub-agent context, one directory per experiment, `rea/` = pinned pipeline worktree).
 Fallback tag: `fallback-84fc3205` (board A).
 
-## Current best: A, board 84fc3205 (branch fab/tau-6l)
+## Current best (27 Dec 22:19, opens and DRC only; scored by the orchestrator on copies)
+| Board | Open | DRC errors | Notes |
+|---|---|---|---|
+| D `d1/best` 22:13 | **18** (other 17, HDMI 1) | 0 | old schematic, 3313 stackup; about 9 are dropped-feature balls (agent's count); gates not run |
+| M `m1/best2` 21:32 | 48 (all low-speed) | 0 | **new schematic**, 1080A widths; DDR, HDMI, USB, SD and power all connected; real gate failures listed under M2 |
+| A 84fc3205 | 22 | 0 | table below |
+
+Neither D nor M passes DDR + HDMI + SD + USB gates yet, so both stay alive.
+
+### Board A, 84fc3205 (on branch fab/tau-6l)
 | Metric | A 84fc3205 | B-lite usb-58 | C P6 |
 |---|---|---|---|
 | Unconnected DDR / HDMI / USB / SD / power / other | 0 / 8 / 2 / 0 / 0 / 12 = 22 | 58 total, DDR 0, HDMI signals 0 | DDR 8 of 49 open; rest not routed |
@@ -29,7 +38,7 @@ Fallback tag: `fallback-84fc3205` (board A).
 |---|---|---|---|---|---|
 | D1 | D | see above | shift + HDMI on In2/F | kill if DDR loses >4 nets that cannot be restored, or <3 pairs fit | running; 64 -> 50 -> 42 -> **32 open** (power 5, other 24, HDMI 2, USB 1; DDR 0, SD 0), DRC 0 errors, `d1/best`. By its notes 9 of the 32 are balls of dropped features. Gates not measured; still on the old schematic and has pin swaps to check |
 | M1 | M | capacity study then placement | mirror cluster to B.Cu, radio on B under TF1, PMIC between TYPEC2 and HDMI1 ([notes](fab/mirror-m1/NOTES.md)) | kill if a cut needs >90 % of its lanes | **pass**: DDR 49/49, HDMI 8/8 (1 via per line, skew <=0.08 mm), DRC 0, ball escape 87/87 (board A 67/85); board.ddr 73 (same as A); 505 opens because nothing else is routed. Board: m1/best |
-| M2 | M | critical nets + power fit together | decouplers over the ball field, power, RF, USB, SD, radio | a critical group that cannot be closed | running; `m1/best2` (new schematic, 1080A widths): 483 open, DRC 0 errors, HDMI and USB0-3 pairs drawn. Own router leaves 39 open by its own count, not yet written to a board or DRC-checked |
+| M2 | M | critical nets + power fit together | decouplers over the ball field, power, RF, USB, SD, radio | a critical group that cannot be closed | running; `m1/best2` (new schematic, 1080A widths): 483 open, DRC 0 errors, HDMI and USB0-3 pairs drawn. Later at 21:32: **48 open, all low-speed, 0 DRC errors**. Gate run on a copy (T2 agent): antenna keep-out/feed reported mirror-imaged with copper in the window; DDR length spread CA 9.72 (limit 2.5), BYTE0 6.50, BYTE1 3.34 mm (1.25); CPU rail -91 mV, SYS -5, radio VBAT -6.5; USB0_DP/USB1_DM vias touch pads only by their rings; WL_LPO 14.7 mm without GND; copper in TF1 exclusion. Sent back to be fixed |
 | S1 | stackup | 1080 outer prepreg gives ~50 ohm | research + field solve ([report](fab/stackup/REPORT.md)) | no JLC standard 6L listing | **works on paper**: 0.098 mm outer 61.8 -> 55.0 ohm, 0.11 -> 52.3, 0.122 -> 50; JLC06161H-1080A/B are listed for 6L 1.6 mm. Outer 100 ohm pairs need ~0.093/0.15, RF line 0.122. Solver +-3 ohm. OPEN: JLC page lists 0.2 mm min via for impedance-controlled boards against our 0.15 option; extra cost unknown: check both on the quote page |
 | S2 | limits | Kononenko board (boots) supports DDR limits | measure the same parameters ([report](fab/ddr-limits/REPORT.md)) | - | **Impedance is a real problem, no waiver** (we 56-62 ohm, reference 52-54). 1080A + widening on A: board.ddr 73 -> 30 on v405 (re-measure on v408; the draft patch that gave 8 was rejected), DRC 0. Reference evidence is thin: author says it boots at 720 MHz, no memory stress; use it sparingly |
 | T1 | tooling | false plane findings; jlc_6l accepts only 3313 | independent review, then PRs | - | **merged**: rea-hardware v406 (#271, planes measured on refilled copper: board.ddr 73 -> 57 on A and M; the draft patch was rejected because it hid real gaps), v407 (#272, 19 published stackups by name), v408 (#273, SoC/DRAM on the back). Pinned `rea/` moved to c575ffd. v409 (#274) adds bottom-side parts to the package, antenna, land and ball-gap checks and lets board.critical continue past a stale profile |
@@ -37,16 +46,21 @@ Fallback tag: `fallback-84fc3205` (board A).
 | W1 | electrical | tables per brief | netlist + datasheets ([tables](fab/electrical/TABLES.md)) | - | 5 blockers: 1.8 V pins pulled to 3.3 V (RESET, PMIC I2C), U7 stock 4, 26 MHz crystal +-30 ppm, AXP313A power-on defaults, bring-up access |
 | SCH1 | schematic | apply all of it at once | branch fab/schematic in `/media/NG/tau-fab/sch` | - | **applied**: ERC 0; firmware rebuilt with full DRAM training, pin check and 21/21 mutations pass; `sync_board.py` tested on a copy (parity 0). Board not synced |
 
-| T2 | checks | layout checks still describe the old schematic and front-side parts | branch fab/checks (17df474, 0e35e18), tests follow pins and faces | - | written, **under independent review, not merged**. Synced unrouted scratch board: 13 failed / 35 passed. Findings for the layout: CS9.2 0.047 mm from a track (needs 0.10), five control routes 0.004-0.05 mm over budget and SD spread 136.05 of 136 ps on 1080A, In2 USB pair ~100 ohm (needs ~0.12 mm tracks). rea/critical.json still ten-layer: being rebuilt |
+| T2 | checks | layout checks still describe the old schematic and front-side parts | branch fab/checks (17df474, 0e35e18), tests follow pins and faces | - | written, **under independent review, not merged**. Synced unrouted scratch board: 13 failed / 35 passed. Findings for the layout: CS9.2 0.047 mm from a track (needs 0.10), five control routes 0.004-0.05 mm over budget and SD spread 136.05 of 136 ps on 1080A, In2 USB pair ~100 ohm (needs ~0.12 mm tracks). rea/critical.json rebuilt for this board by `tools/rescope/make_critical.py` (e26b8f3, not yet reviewed; 517 -> 426 errors on the scratch board, 287 on a copy of m1/best2: 167 real, 94 missing evidence, 26 the gate cannot judge). 13 older ten-layer tests still need rewriting or retiring |
 
 ## Decisions
-- 27 Dec: RE2 back to 1.33k (C166360). 1.21k allowed 3.127 A worst case against the 3 A ceiling; 1.33k tops out at 2.76 A. The ceiling is unchanged. Revert in progress on fab/checks.
+- 27 Dec: RE2 back to 1.33k (C166360). 1.21k allowed 3.127 A worst case against the 3 A ceiling; 1.33k tops out at 2.845 A in power_screen (2.76 A in TABLES.md counts only the +/-10 % limit accuracy). The ceiling is unchanged. Done in 01c2258 on fab/checks; ERC 0 there.
 
 ## Schematic change set
 Applied on branch fab/schematic. List and reasons: [electrical/CHANGES.md](fab/electrical/CHANGES.md); DRAM rail decision: [electrical/DCDC3.md](fab/electrical/DCDC3.md).
 - Next: run `tools/rescope/sync_board.py` on the winning layout, then place the new parts. Layout checks that still name EPHY, LINEOUT, TV_OUT, ED16, ED18, RS2 or J1.13/.20/.22/.23 need those entries removed (`tools/rescope/control_paths.py`, `tools/test_*_6l.py`, `tools/check_pinmaps.py`, `tools/power_screen.py`).
 - USB0 on TYPEC1 stays device + power input; USB1 on TYPEC2 is the host port.
 - Firmware should cap the CPU (OPP/thermal trips): unthrottled full load models at ~130 C.
+
+## Open schematic findings (from T2, to decide)
+- +3V3 rises at about 0.36 ms/V; Epson asks 1-10 ms/V for Y3 (TG-3541CE).
+- CW23 is rated 6.3 V against a 10 V requirement. Y3's land differs from Epson's. RE2's land differs from RALEC's.
+- The 5 W load case has no headroom at the input limit.
 
 ## Open facts
 - H616 HDMI: not in mainline Linux 7.4 or U-Boot; Armbian and LibreELEC carry patches for current kernels (read, not built).
