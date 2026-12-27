@@ -103,6 +103,17 @@ Nothing changed on the schematic and the case still fails in the supply gate.
 | 480 MHz, 0.90 V (lowest) | 5.05 W | 4.714 V | 1.91 A | 4.812 V | 132 mOhm |
 
 - **No CPU cap holds 4.75 V at 150 mOhm.** Even at 480 MHz it needs SYS below 0.63 W (0.67 A), and no source gives SYS without the GPU. The path must be 120 mOhm or less. The eFuse takes 28 to 45 mOhm, so cable and connectors get 75 mOhm. Or the source must be set to 5.1 V.
+- **A 5.1 V supply passes at its nominal voltage and fails at the low end of its tolerance.** Published source: Raspberry Pi 15W USB-C Power Supply, product brief of April 2024, p3 (https://datasheets.raspberrypi.com/power-supply/15w-usb-c-power-supply-product-brief.pdf): +5.1 V, 3.0 A, load regulation +/-5 %, line regulation +/-2 %. All loads at peak, cap on, 150 mOhm from the plug to +5V:
+
+| Supply voltage at the plug | +5V, 5.62 W (0.95 V CPU) | +5V, 5.77 W (speed grade 4) | Input current | Path that still gives 4.75 V |
+|---|---|---|---|---|
+| 5.1 V, nominal | 4.795 V | 4.789 V | 2.03 / 2.07 A | 168 mOhm |
+| 5.06 V | 4.753 V | 4.747 V | 2.04 / 2.09 A | 149 mOhm |
+| 4.845 V, load regulation -5 % | **4.527 V** | **4.521 V** | 2.12 / 2.16 A | 46 mOhm |
+| 4.743 V, load and line regulation -7 % | **4.420 V** | **4.413 V** | 2.16 / 2.20 A | none |
+
+- So the brief does not support a 4.75 V floor, and **no waiver is applied**. The case still fails. The brief does not say whether its tolerance holds at the plug or before the 1.5 m cable. The input current stays under the lowest eFuse limit in every row. The 1.50 W for SYS and GPU is counted in full although the GPU is off, because no source gives SYS alone.
+- What would settle it: a supply specified at 5.07 V or more at its plug at 2.1 A, or the measured SYS current of `firmware/BRINGUP.md` section 9 and a measured path.
 - With the guide's 1 A for DRAM and 0.3 A for the 1.8 V and IO supplies as well, the input is about 2.4 A and no cap keeps it under 2.30 A. That table is for boards with more memory. Measure +5V at TP2 and the input current on the first board.
 - Temperature, model of TABLES.md section 5: the SoC may use 1.92 W at 25 C air and 1.48 W at 40 C for 110 C. The 60 and 70 C trips slow the CPU to 480 MHz (0.42 W). With about 0.53 W for the DRAM interface that leaves 0.97 W and 0.53 W for SYS and GPU. At the 1.50 W of the guide the junction would pass 110 C even then (128 C and 143 C), so the critical trip shuts the board down. It is now 105 C: 110 C less the +/-5 C sensor error above 100 C (data sheet).
 
