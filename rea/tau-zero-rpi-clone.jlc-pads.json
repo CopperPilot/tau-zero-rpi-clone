@@ -1173,27 +1173,6 @@
       "Q4"
     ]
   },
-  "C166360": {
-    "lcsc": "C166360",
-    "refs": [
-      "RE2"
-    ],
-    "footprint": "lcsc:R_0201_EasyEDA",
-    "source": "EasyEDA via easyeda2kicad C166360 R0201.kicad_mod sha256 b5fe203f318ed8a79d851bfcae140027d2c6b19338f0619ca125c8543472c98f",
-    "pads": {
-      "2": [
-        0.24,
-        0.0
-      ],
-      "1": [
-        -0.24,
-        0.0
-      ]
-    },
-    "bottom_refs": [
-      "RE2"
-    ]
-  },
   "C114218": {
     "lcsc": "C114218",
     "refs": [

@@ -486,7 +486,7 @@
 (symbol (lib_id "Device:R") (at 163.83 86.36 90) (unit 1) (in_bom yes) (on_board yes) (uuid "0e4a73aa-161b-40c6-9335-7683a3f716e9")
 (property "Reference" "RE2" (at 163.83 81.36 90) (effects (font (size 1 1))))
 (property "Value" "1.33k" (at 163.83 83.16 90) (effects (font (size 1 1))))
-(property "Footprint" "lcsc:R_0201_EasyEDA" (at 163.83 84.96 90) (effects (font (size 1 1)) hide))
+(property "Footprint" "lcsc:R_Yageo_RC0201" (at 163.83 84.96 90) (effects (font (size 1 1)) hide))
 (property "Datasheet" "https://www.lcsc.com/product-detail/C166360.html" (at 163.83 86.76 90) (effects (font (size 1 1)) hide))
 (property "MPN" "RTT011331FTH" (at 163.83 88.56 90) (effects (font (size 1 1)) hide))
 (property "LCSC" "C166360" (at 163.83 90.36 90) (effects (font (size 1 1)) hide)) (pin "1" (uuid "d8bec9d9-dbfb-43d4-ba34-99123c146159")) (pin "2" (uuid "59c4aa5a-66f2-4c1e-b946-f5f75105cb2a")) (instances (project "tau-zero-rpi-clone" (path "/b51f3e47-8da8-4bdc-8a25-33dc6673dfe6/b4a26677-b9dc-482c-a943-5b1fd0a71d65" (reference "RE2") (unit 1))))) (label "TYPEC1_VBUS" (at 219.71 74.93 180) (effects (font (size 1 1)) (justify right)) (uuid "ff6fa55e-4ff8-477d-a506-440f65e40e6c")) (global_label "EF_OVLO" (shape bidirectional) (at 227.33 74.93 0) (effects (font (size 1 1)) (justify left)) (uuid "4836a885-aba1-466b-91ad-562e0e8d367b"))
