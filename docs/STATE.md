@@ -21,7 +21,8 @@ Fallback tag: `fallback-84fc3205` (board A).
 | # | Line | Hypothesis | Change | Limit / kill | Result |
 |---|---|---|---|---|---|
 | D1 | D | see above | shift + HDMI on In2/F | kill if DDR loses >4 nets that cannot be restored, or <3 pairs fit | running |
-| M1 | M | capacity study then placement | mirror cluster, radio east | kill if a cut needs >90 % of its lanes | running |
+| M1 | M | capacity study then placement | mirror cluster to B.Cu, radio on B under TF1, PMIC between TYPEC2 and HDMI1 ([notes](fab/mirror-m1/NOTES.md)) | kill if a cut needs >90 % of its lanes | **pass**: DDR 49/49, HDMI 8/8 (1 via per line, skew <=0.08 mm), DRC 0, ball escape 87/87 (board A 67/85); board.ddr 73 (same as A); 505 opens because nothing else is routed. Board: m1/best |
+| M2 | M | critical nets + power fit together | decouplers over the ball field, power, RF, USB, SD, radio | a critical group that cannot be closed | running |
 | S1 | stackup | 1080 outer prepreg gives ~50 ohm | research + field solve ([report](fab/stackup/REPORT.md)) | no JLC standard 6L listing | **works on paper**: 0.098 mm outer 61.8 -> 55.0 ohm, 0.11 -> 52.3, 0.122 -> 50; JLC06161H-1080A/B are listed for 6L 1.6 mm. Outer 100 ohm pairs need ~0.093/0.15, RF line 0.122. Solver +-3 ohm. OPEN: JLC page lists 0.2 mm min via for impedance-controlled boards against our 0.15 option; extra cost unknown: check both on the quote page |
 | S2 | limits | Kononenko board (boots) supports DDR limits | measure the same parameters | - | running |
 | F1 | firmware | boot image builds from source | U-Boot v2026.10 + TF-A v2.14 + DT, `firmware/` | - | **builds, repeatable; pin check passes against the netlist, 19/19 mutations rejected**; never run on hardware; needs re-run after the schematic changes below |
