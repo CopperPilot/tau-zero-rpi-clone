@@ -7,7 +7,7 @@ JLC assembly stock checked 27 Dec 2026. Evidence is in `TABLES.md`, which descri
 | Item | Applied as |
 |---|---|
 | B1 | RS7, RP5, RP7 on +1V8. PMU_IRQ_N (R42) and FEL (RS9) stay at 3.3 V: PC9 and FEL are VCC_IO pins |
-| B2 | U7 = TUSB320LIRWBR. Same pins, straps (PORT high = DFP, ADDR open = GPIO mode, EN_N to GND) and ID output. The LAI adds debug-accessory handling only |
+| B2 | U7 = TUSB320LIRWBR. Same pins, straps (PORT high = DFP, ADDR open = GPIO mode, EN_N to GND) and ID output. The datasheets differ only in debug-accessory reporting, which needs I2C and is not used here |
 | B3 | YW1 = X3S026000BG1S-HU. CW20/CW21 = **24 pF** (C541209, 7262 in stock), not 22: 2 x (16 pF - 4 pF stray). See "26 MHz crystal" below |
 | B4 | No isolation link: [DCDC3.md](DCDC3.md). Measure TP6 on the first board |
 | B5 | SW1 RESET, SW2 FEL, TP2-TP16 |
