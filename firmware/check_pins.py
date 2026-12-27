@@ -655,6 +655,30 @@ def check_dt(nl, dt, label, funcs):
     return bound
 
 
+CPU_MAX_HZ = 1008000000     # above it the board can pass the lowest eFuse limit, docs/fab/electrical/CHANGES.md
+CRITICAL_MAX_MC = 105000    # 110 C recommended maximum less the 5 C sensor error above 100 C (H616 datasheet)
+
+
+def check_power(dt, label):
+    """The CPU cap and the shutdown temperatures of this board, not those of the included files."""
+    opps = [cells(n.props["opp-hz"])[-1] for n in dt.nodes
+            if "opp-hz" in n.props and "operating-points" in " ".join(strings(n.parent.props.get("compatible", "")))]
+    if not opps or max(opps) != CPU_MAX_HZ:
+        fail("%s: highest CPU clock is %s, expected %d Hz" % (label, max(opps, default=None), CPU_MAX_HZ))
+    else:
+        ok("%s: %d CPU clocks, none above %d MHz" % (label, len(opps), CPU_MAX_HZ // 1000000))
+    zones = [n for n in dt.nodes if n.parent and n.parent.path.endswith("/thermal-zones")]
+    for z in zones:
+        trips = [cells(n.props["temperature"])[0] for n in dt.nodes
+                 if n.path.startswith(z.path + "/") and strings(n.props.get("type", "")) == ["critical"]]
+        if len(trips) != 1 or trips[0] > CRITICAL_MAX_MC:
+            fail("%s: %s critical trip %s above %d" % (label, z.path, trips, CRITICAL_MAX_MC))
+        else:
+            ok("%s: %s shuts down at %d C" % (label, z.path, trips[0] // 1000))
+    if len(zones) < 4:
+        fail("%s: only %d thermal zones" % (label, len(zones)))
+
+
 def check_dedicated(nl):
     print("\n--- dedicated pads (USB, HDMI)")
     for pad, peers, series, fets in DEDICATED:
@@ -873,7 +897,9 @@ def main():
     funcs = parse_pinctrl(a.pinctrl)
     print("pinctrl driver: %d pins with functions" % len(funcs))
     for dtb in a.dtb:
-        check_dt(nl, DT(dtb, a.dtc), os.path.basename(dtb), funcs)
+        dt = DT(dtb, a.dtc)
+        check_dt(nl, dt, os.path.basename(dtb), funcs)
+        check_power(dt, os.path.basename(dtb))
     check_dedicated(nl)
     check_ddr(nl, a.reference_ddr, None)
     check_defconfig(nl, a.defconfig, a.dot_config or a.defconfig, a.axp_spl)

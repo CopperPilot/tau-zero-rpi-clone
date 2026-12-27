@@ -90,10 +90,21 @@ Nothing changed on the schematic and the case still fails in the supply gate.
 - Case: a 5.0 V source, 150 mOhm from source to +5V, 5 W used by the board at 80 % converter efficiency (6.25 W), and 0.567 A of external load (USB host port 0.5 A, HDMI 5 V 0.055 A, bleeders). The load, efficiency and path are engineering cases, not measurements.
 - Result: 1.892 A and 4.716 V on +5V, **34 mV under** the 4.75 V that USB 2.0 asks of a high-power host port. Current is not the problem: the eFuse limit is 2.18 A at worst. At 100 mOhm the case passes with 63 mV.
 - Limits: the path must stay below 0.133 Ohm for 5 W, or the board below 4.18 W at 150 mOhm. The eFuse alone is 28 to 45 mOhm, so cable and connector get about 88 mOhm.
-- Can the loads occur together? Yes. The budgets in `rea/critical.json` add up to 5.9 W: CPU 1.8, +3V3 1.9 (Wi-Fi transmit 0.32 A, SD 0.2 A), SYS and GPU 1.0, DRAM 0.95, IO and +1V8 0.3 W. A download to the SD card with the display on and a USB device attached uses all of them. The Wi-Fi and SD figures are peaks. The H616 figures are assumed, because Allwinner publishes none (data sheet p35).
-- CPU cap: scaling the CPU budget with frequency and voltage squared from 1512 MHz at 1.1 V, **1008 MHz** at 0.95 V saves about 0.9 W. The 5 W case then becomes 4.1 W and passes with a few mV. 1104 MHz saves 0.7 W and does not pass. Speed grade 4 needs 1.02 V at 1008 MHz and saves 0.8 W, which is not enough either. The voltages are from the mainline Linux file sun50i-h616-cpu-opp.dtsi.
-- With every load at its peak the cap alone is not enough (about 5.0 W). Use a short, thick cable or a source set to 5.1 V, and measure +5V at TP2 under load on the first board.
-- The cap is a proposal. It is not in the firmware.
+- Can the loads occur together? Yes, and nothing on the board or in the firmware separates them.
+- Loads used: the Allwinner H616 Hardware Design Guide V1.0 section 1.4.2 (PDF p9) gives 1.8 A for the CPU and 1.6 A at 0.94 V for SYS plus GPU. The CPU current is taken at 1.1 V, 1512 MHz: 1.98 W, scaled with frequency and voltage squared. SYS and GPU 1.50 W, +3V3 1.88 W (Wi-Fi transmit 0.32 A, SD 0.2 A), DRAM 0.95 W and IO plus +1V8 0.3 W (both assumed). USB 0.5 A and HDMI as above, 80 % efficiency.
+- **CPU cap 1008 MHz** in the board device tree. The voltages are from sun50i-h616-cpu-opp.dtsi.
+
+| Highest CPU clock | Useful load | +5V at 150 mOhm | Input current | +5V at 100 mOhm | Path that still gives 4.75 V |
+|---|---|---|---|---|---|
+| 1512 MHz, 1.10 V | 6.61 W | 4.648 V | 2.35 A, **above** the lowest eFuse limit of 2.18 A | 4.770 V | 108 mOhm |
+| 1200 MHz, 1.05 V | 6.07 W | 4.672 V | 2.19 A, above it | 4.785 V | 116 mOhm |
+| 1008 MHz, 0.95 V | 5.62 W | 4.690 V | 2.06 A | 4.797 V | 122 mOhm |
+| 1008 MHz, 1.02 V (speed grade 4) | 5.77 W | 4.684 V | 2.11 A | 4.793 V | 120 mOhm |
+| 480 MHz, 0.90 V (lowest) | 5.05 W | 4.714 V | 1.91 A | 4.812 V | 132 mOhm |
+
+- **No CPU cap holds 4.75 V at 150 mOhm.** Even at 480 MHz it needs SYS below 0.63 W (0.67 A), and no source gives SYS without the GPU. The path must be 120 mOhm or less. The eFuse takes 28 to 45 mOhm, so cable and connectors get 75 mOhm. Or the source must be set to 5.1 V.
+- With the guide's 1 A for DRAM and 0.3 A for the 1.8 V and IO supplies as well, the input is about 2.4 A and no cap keeps it under 2.18 A. That table is for boards with more memory. Measure +5V at TP2 and the input current on the first board.
+- Temperature, model of TABLES.md section 5: the SoC may use 1.92 W at 25 C air and 1.48 W at 40 C for 110 C. The 60 and 70 C trips slow the CPU to 480 MHz (0.42 W). With about 0.53 W for the DRAM interface that leaves 0.97 W and 0.53 W for SYS and GPU. At the 1.50 W of the guide the junction would pass 110 C even then (128 C and 143 C), so the critical trip shuts the board down. It is now 105 C: 110 C less the +/-5 C sensor error above 100 C (data sheet).
 
 ## Conditions, not schematic changes
 - Supply: a 5 V / 3 A USB-C source. Never feed the header or FPC +5V while relying on board protection.

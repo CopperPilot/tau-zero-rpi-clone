@@ -49,6 +49,8 @@ dts_case "DRAM rail range off (1.50 V)"     's/regulator-(min|max)-microvolt = <
 dts_case "pin bank PG on the wrong rail"    's/vcc-pg-supply = <&reg_vcc3v3>/vcc-pg-supply = <\&reg_dldo1>/' "vcc-pg-supply"
 dts_case "uart5 function typo (uart6)"      's/function = "uart5"/function = "uart6"/' "no function"
 dts_case "spi1 dropped from device tree"    '/^&spi1 \{/,/^\};/ s/status = "okay"/status = "disabled"/' "has no device-tree binding"
+dts_case "CPU cap removed"                  '/delete-node\/ opp-1512000000/d' "highest CPU clock"
+dts_case "critical trip back at 110 C"      '/^&cpu_critical/,/^\};/ s/<105000>/<110000>/' "critical trip"
 
 defcase() { # name sed needle
     sed -E "$2" "$DEF" > "$W/m.defconfig"; cmp -s "$DEF" "$W/m.defconfig" && { echo "FAIL  $1 (sed no-op)"; failn=$((failn+1)); return; }

@@ -145,6 +145,40 @@
 	cpu-supply = <&reg_dcdc2>;
 };
 
+/*
+ * 1008 MHz cap, the highest clock that every speed grade has. With all loads
+ * at their peak, 1200 MHz and more take the input past 2.18 A, the lowest
+ * eFuse (U6) limit. Numbers: docs/fab/electrical/CHANGES.md.
+ */
+&cpu_opp_table {
+	/delete-node/ opp-1032000000;
+	/delete-node/ opp-1104000000;
+	/delete-node/ opp-1200000000;
+	/delete-node/ opp-1320000000;
+	/delete-node/ opp-1416000000;
+	/delete-node/ opp-1512000000;
+};
+
+/*
+ * Shut down at 105 C. The H616 allows 110 C and its sensor is +/-5 C above
+ * 100 C. The passive trips at 60 and 70 C are the ones of sun50i-h616.dtsi.
+ */
+&cpu_critical {
+	temperature = <105000>;
+};
+
+&gpu_temp_critical {
+	temperature = <105000>;
+};
+
+&ve_temp_critical {
+	temperature = <105000>;
+};
+
+&ddr_temp_critical {
+	temperature = <105000>;
+};
+
 &gpu {
 	mali-supply = <&reg_dcdc1>;
 	status = "okay";
