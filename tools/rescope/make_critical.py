@@ -1,12 +1,15 @@
 """Write rea/critical.json, the profile of board.critical, for the six-layer DDR3L board.
 
     PYTHONPATH=<rea-hardware>/src python tools/rescope/make_critical.py [--check]
+    PYTHONPATH=<rea-hardware>/src python tools/rescope/make_critical.py --approve-checklist "who and why"
 
 Parts and nets come from the schematic, the plane order from rea/spec.yaml, and positions (antenna window, plane
 corridors) from the board. Run it again after a change to any of them. --check only compares.
 
-Carried over from the file itself, unchanged: supply, usb, evidence for USB and PDN, land drawings, body sizes by
-supplier code, capacitor curves, U3 feedback, cross-section tolerances and reference-gap limits.
+Limits, land drawings, body sizes and capacitor curves come from rea/critical-limits.json, each with its reference.
+Nothing is read back from critical.json. tools/rescope/limits.py compares every limit with the ten-layer board.
+Supply balls come from the fixed lists below, taken from the datasheets. The approved checklist hash comes from
+rea/checklist-approval.json, which only --approve-checklist writes.
 Taken from the six-layer profiles: groups (spec.yaml), protection, local_routes, clamps, pin_tables, package_keepouts,
 rf_path (antenna-6l.json), plane_paths (supply_crossing.py), drawing assignments (lands-6l.json).
 Sources for the rest are in the ``source`` fields and next to the numbers below. Letters are document pages:
@@ -16,7 +19,8 @@ Sources for the rest are in the ``source`` fields and next to the numbers below.
   E  Epson TG-3541CE rev 3.0        B  Silergy SY8089 0.9A
 
 Removed from the ten-layer LPDDR4 profile, because the item is not on this board:
-  jlc_hdi              No HDI stack. The six-layer stack, drills and lands are judged by board.jlc_6l and via_lands.
+  jlc_hdi              No HDI stack. The six-layer stack, drills and lands are judged by board.jlc_6l and via_lands, slot
+                       rings, drill edges and BGA land gaps by tools/rescope/process_checks.py.
                        Its "manufacturing" review goes with it. Checklist items 07.x and 08.x ask for the same evidence.
   package_keepouts U60 The CYW43438 is inside the AP6212, whose datasheet gives no keep-out. TF1 takes its place.
   groups DQS2/3, BYTE2/3, CKE1, CS1    The DDR3L part is one x16 rank.
@@ -49,12 +53,28 @@ else:
 ROOT = Path(__file__).resolve().parents[2]
 STEM = "tau-zero-rpi-clone"
 OUT = ROOT / "rea/critical.json"
+LIMITS = ROOT / "rea/critical-limits.json"
+CHECKLIST = ROOT / "rea/checklist.json"
+APPROVAL = ROOT / "rea/checklist-approval.json"
 USBC = "/Dual USB-C Power and Data, Status LEDs/"
 RADIO = "/Wi-Fi BT AP6212/"
 HDMI_5V = "/Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/HDMI_5V"
 DXIN = "/Allwinner H616 SoC Core, 24MHz Clock & SPI0 NOR Boot Flash/DXIN"
 DRAM, SYS, CPU, IO = "+1V35_VCC_DRAM", "+0V9_VDD_SYS", "+0V9_VDD_CPU", "+3V3_VCC_IO"
 
+
+# Supply balls by rail. H pp 21-26, ball table: VDD_SYS with VDD_GPU and VDD_GPUFB, VDD_CPU with VDD_CPUFB, VCC_IO/PC/PI/EPHY/
+# USB on 3.3 V, VCC_DCXO/PLL/HDMI/TV, AVCC, AC_AVCC and VDD18_DRAM on 1.8 V. AGND H18 and the GND balls on GND.
+# D p6 to p8, ball table: VDD and VDDQ, VSS and VSSQ. A pin table: GND pins of the module.
+BALLS = {
+    "U1": {SYS: "F8 F9 F10 F11 F12 F13 G8 G9 G10 G11 G12", CPU: "H8 H9 J8 J9 J10 J11 L8", IO: "D10 E18 F5 J6 M18",
+           "+1V8": "D11 D12 D18 F18 H17 H20 L14", DRAM: "L9 L10 L11 L12 L13",
+           "GND": "A1 A10 A18 A21 B6 B16 D19 F14 F15 G13 G14 G15 H10 H11 H12 H13 H14 H15 H18 H19 J12 J13 J14 J15 K8 K9 K10 K11 "
+                  "K12 K13 K14 K15 L21 M1 M2 M3 N6 N9 N12 N15 N18 P3 R5 R21 T1 T3 T8 T10 T15 T17 U6 U13 V1 V5 V12 V19 V21"},
+    "UD1": {DRAM: "A1 A8 B2 C1 C9 D2 D9 E9 F1 G7 H2 H9 K2 K8 N1 N9 R1 R9",
+            "GND": "A9 B1 B3 B9 D1 D8 E1 E2 E8 F9 G1 G8 G9 J2 J8 M1 M9 P1 P9 T1 T9"},
+    "UW1": {"GND": "1 3 20 31 33 36"},
+}
 
 class Design:
     """Fitted parts and nets of the schematic. The board is checked against this, so it is not read from the board."""
@@ -78,14 +98,18 @@ class Design:
         return sorted(r for r, c in self.code.items() if c == code)
 
     def balls(self, ref, net):
-        pins = sorted(p for p, n in self.net.items() if n == net and p.split(".")[0] == ref)
-        if not pins:
-            raise ValueError(f"No {net} pin on {ref}")
-        return pins
+        """The datasheet's supply balls. The schematic must put exactly these on the net."""
+        want = {f"{ref}.{p}" for p in BALLS[ref][net].split()}
+        found = {p for p, n in self.net.items() if n == net and p.split(".")[0] == ref}
+        if want != found:
+            raise ValueError(f"{net} on {ref}: datasheet balls missing {sorted(want - found)}, unexpected {sorted(found - want)}")
+        return sorted(want)
 
 
 # Bodies that the ten-layer profile did not have. The maximum stands for both sizes where only that was recorded.
 BODIES = {
+    "C166360": dict(size_mm=[.6, .3], max_size_mm=[.63, .33], spacing_class='0201',
+                    source="RALEC RTT01 0201 outline, 0.60 ±0.03 x 0.30 ±0.03 mm"),
     "C2940213": dict(size_mm=[7.5, 13.3], max_size_mm=[7.6, 13.4], spacing_class="BGA",
                      source="Samsung K4B4G1646E Rev 1.1 p6, 7.50 x 13.30 +/-0.10 mm"),
     "C2798300": dict(size_mm=[12, 12], max_size_mm=[12.1, 12.1], spacing_class="QFN",
@@ -102,14 +126,13 @@ BODIES = {
 }
 
 
-def bodies(old, design):
-    table = {code: {"lcsc": code, "minimum_gap_mm": .2, **row} for code, row in BODIES.items()}
-    table |= {row["lcsc"]: row for row in old.values()}  # one drawing per code, whatever the reference is now
+def bodies(known, design):
+    table = {code: {"lcsc": code, "minimum_gap_mm": .2, **row} for code, row in BODIES.items()} | known
     return {ref: table[code] for ref, code in sorted(design.code.items()) if code in table}
 
 
-def drawings(old, design):
-    out = {name: {**old[name], **row} for name, row in json.loads((ROOT / "rea/lands-6l.json").read_text()).items()}
+def drawings(known, design):
+    out = {name: {**known[name], **row} for name, row in json.loads((ROOT / "rea/lands-6l.json").read_text()).items()}
     out["RALEC RTT01 0201"] = dict(
         source="RALEC RTT01 recommended land pattern, 0201: gap 0.3, span 1.0, width 0.4 mm. "
                "https://datasheet.lcsc.com/datasheet/pdf/3d470e0637e571efd399bafc5121c254.pdf",
@@ -282,9 +305,10 @@ def dc_drop(design, protection, feedback):
         low = critical.divider.interval(cfg, load, flat["supply"], flat["ground"])["min_V"]
         budget(name, round(1000 * (low - load.limits_V[0]), 6),
                {"+3V3": ["R40.1", load.contacts[0]], "GND": [load.contacts[1], "R41.2"]})
-    # PMIC rails: 3 % of nominal, from the PMIC sense land. DRAM: 1.36 V setting less 3 % (X), 1.283 V minimum (D p10).
+    # PMIC rails: 3 % of nominal, from the PMIC sense land. DRAM: 1.36 V setting less 3 % (X) leaves
+    # 36 mV above the 1.283 V minimum (D p10). The 33 mV of the ten-layer board stays.
     for name, net, sense, avail, ref, cold in (("CPU", CPU, "U2.1", 27., "U1", "U1.J12"), ("SYS", SYS, "U2.16", 27., "U1", "U1.J12"),
-                                               ("DRAM", DRAM, "U2.4", 36., "UD1", "UD1.G1"), ("IO", IO, "U2.12", 99., "U1", "U1.J12"),
+                                               ("DRAM", DRAM, "U2.4", 33., "UD1", "UD1.G1"), ("IO", IO, "U2.12", 99., "U1", "U1.J12"),
                                                ("ALDO", "+1V8", "U2.15", 54., "U1", "U1.J12")):
         for pin in design.balls(ref, net):
             budget(f"{name} {pin}", avail, {net: [sense, pin], "GND": [cold, "U2.9"]})
@@ -296,11 +320,9 @@ def dc_drop(design, protection, feedback):
                             budgets=budgets)])
 
 
-def feedback(old):
-    """U3 as before, with the AP6212 in place of the bare radio chip. Load names follow the old order."""
-    kept = {k: v for k, v in old["U3"]["loads"].items() if k in ("SD", "flash", "enable", "PG", "LPO")}
-    if len(kept) != 5:
-        raise ValueError("Changed U3 loads")
+def feedback(base):
+    """The regulator and its shared loads, with the AP6212 and the RC-fed sleep clock of this board."""
+    kept = dict(base["loads"])
     kept["LPO"] = dict(lcsc="C106225", contacts=["RW22.1", "Y3.9"], limits_V=[2.35, 5.5], reserve_mV=30,
                        source="At RW22: 1.6 V at Y3 (Epson TG-3541CE rev 3.0 p4) plus 0.75 V in RW22 at 46 uA load and the "
                               "95 uA compensation peak")
@@ -310,7 +332,7 @@ def feedback(old):
                                   "High: AMPAK AP6212 v2.3 p6"),
         "Radio IO": dict(lcsc="C2798300", contacts=["UW1.22", "UW1.20"], limits_V=[1.71, 3.6], reserve_mV=30,
                          source="Low: CYW43438 rev M VDDIO (AMPAK 1.7 V). High: AMPAK AP6212 v2.3 p6")}
-    return {"U3": {**old["U3"], "loads": radio | kept}}
+    return {"U3": {**base, "loads": radio | kept}}
 
 
 CLOCK = {"WL_LPO": dict(
@@ -331,12 +353,9 @@ CLOCK = {"WL_LPO": dict(
     max_jitter_ppm=10000, bounded_jitter_ppm=None)}
 
 
-def mlcc(old):
+def mlcc(limits):
     """The limits of the bare chip apply to the module pins that lead to the same chip pins."""
-    req, parts = old["requirements"], dict(old["parts"])
-    buck = next(r for r in (req.get("CW22"), req.get("CW3")) if r)
-    vbat = next(r for r in (req.get("CW23"), req.get("CW2")) if r)
-    cu = req["CC7"]
+    buck, vbat, switch, parts = limits["buck"], limits["vbat"], limits["switch"], dict(limits["parts"])
     parts["C86295"] = dict(
         source="Samsung CL10A226MP8NUNE typical DC bias data, product.samsungsem.com/mlcc/CL10A226MP8NUN.do, 0.5 Vrms at "
                "120 Hz. Retention rounded down.", basis="typical",
@@ -345,8 +364,9 @@ def mlcc(old):
                                            [5, .31], [6, .25], [8, .175], [10, .13]])
     rows = {
         "CW22": {**buck, "nets": [RADIO + "WL_BUCK_OUT", "GND"], "anchors": ["UW1.23", "UW1.20"]},
-        "CW23": {**vbat, "lcsc": "C86295", "nominal_uF": 22, "anchors": ["UW1.9", "UW1.3"]},
-        "CC7": cu, "CU4": {**cu, "anchors": ["U4.B1", "U4.C1"]}}
+        "CW23": {**vbat, "lcsc": "C86295", "nominal_uF": 22, "nets": ["+3V3", "GND"], "anchors": ["UW1.9", "UW1.3"]},
+        "CC7": {**switch, "nets": ["+5V", "GND"], "anchors": ["U5.B1", "U5.C1"]},
+        "CU4": {**switch, "nets": ["+5V", "GND"], "anchors": ["U4.B1", "U4.C1"]}}
     return dict(parts={r["lcsc"]: parts[r["lcsc"]] for r in rows.values()}, requirements=rows)
 
 
@@ -369,8 +389,30 @@ def corridors(pcb):
     return {k: v.model_dump(mode="json") for k, v in found.items()}
 
 
+def limits():
+    """Every section needs a reference. An empty one is refused."""
+    raw = json.loads(LIMITS.read_text())
+    if bare := [k for k, row in raw.items() if not row.get("reference", "").strip()]:
+        raise ValueError(f"Limits without a reference: {bare}")
+    return {k: row["values"] for k, row in raw.items()}
+
+
+def checklist_hash():
+    """The approved hash, not the one of the present file. board.critical fails while they differ."""
+    approved = json.loads(APPROVAL.read_text())["sha256"]
+    if approved != sha256(CHECKLIST.read_bytes()).hexdigest():
+        print("checklist.json changed after its approval. Review it, then run --approve-checklist", file=sys.stderr)
+    return approved
+
+
+def approve(note):
+    if not note.strip():
+        raise ValueError("Say who approves the checklist and why")
+    APPROVAL.write_text(json.dumps(dict(sha256=sha256(CHECKLIST.read_bytes()).hexdigest(), note=note.strip()), indent=2) + "\n")
+
+
 def build(pcb):
-    old = json.loads(OUT.read_text())
+    old = limits()
     design = Design(pcb.with_suffix(".kicad_sch"))
     load = lambda name: json.loads((ROOT / f"rea/{name}-6l.json").read_text())  # noqa: E731
     fitted, guard = load("parts"), load("protection")
@@ -384,14 +426,13 @@ def build(pcb):
     clamps["planes"] = [layer(name) for name in clamps["planes"]]
     fb = feedback(old["feedback"])
     profile = dict(
-        supply=old["supply"], checklist_sha256=sha256((ROOT / "rea/checklist.json").read_bytes()).hexdigest(),
+        supply=old["supply"], checklist_sha256=checklist_hash(),
         controller_family="h616", ddr_rules=rules, groups=nets, usb=old["usb"],
-        evidence=[f"ddr3l-{k}" for k in ("read-setup", "read-hold", "write-setup", "write-hold", "ca-setup", "ca-hold")]
-        + ["usb0-eye", "usb1-eye", "usb2-eye", "usb3-eye", "pdn-impedance"],
+        evidence=old["evidence"],
         bodies=bodies(old["bodies"], design), startup=startup(),
         filled_reference={**old["filled_reference"], "layers": dict(REFS.layers),
                           "extra_nets": [RADIO + "RF_LINE", "WL_SDIO_CLK", RADIO + "WL_LPO"]},
-        dc_drop=dc_drop(design, guard, fb["U3"]), clock_paths=CLOCK, land_patterns=drawings(old["land_patterns"], design),
+        dc_drop=dc_drop(design, guard, fb["U3"]), clock_paths=CLOCK, land_patterns=drawings(old["lands"], design),
         pin_tables=fitted["pin_tables"], package_keepouts=fitted["package_keepouts"], mlcc=mlcc(old["mlcc"]),
         rf_path=antenna.profile(pcb).model_dump(mode="json"), line_sections=lines, feedback=fb, protection=guard,
         local_routes=load("local-routes"), clamps=clamps, plane_paths=corridors(pcb))
@@ -405,11 +446,17 @@ def build(pcb):
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     cli.add_argument("--check", action="store_true", help="compare with rea/critical.json, write nothing")
+    cli.add_argument("--approve-checklist", metavar="NOTE", help="record the present checklist as approved, write nothing else")
     args = cli.parse_args()
+    if args.approve_checklist is not None:
+        approve(args.approve_checklist)
+        raise SystemExit(0)
     new = build(ROOT / f"hardware/{STEM}.kicad_pcb")
     if args.check:
         now = json.loads(OUT.read_text())
         stale = sorted(k for k in now.keys() | new.keys() if now.get(k) != new.get(k))
+        if new["checklist_sha256"] != sha256(CHECKLIST.read_bytes()).hexdigest():
+            stale.append("checklist (changed, not approved)")
         print("stale: " + ", ".join(stale) if stale else "rea/critical.json is current")
         raise SystemExit(bool(stale))
     OUT.write_text(json.dumps(new, indent=2) + "\n")

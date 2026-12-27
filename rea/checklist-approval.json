@@ -1,0 +1,4 @@
+{
+  "sha256": "f29c3cb7321ea8794eb471c4a42c8aac5f44028b252afa6abee8eab9470ad127",
+  "note": "07.02, 07.03 and 08.03 rewritten for through vias on JLC06161H-1080A, 07.07, 08.01 and 08.02 without ten-layer counts. Asked for by the independent review of e26b8f3, item B. Still to be confirmed by the reviewer."
+}

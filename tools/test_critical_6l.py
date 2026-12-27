@@ -20,6 +20,15 @@ def test_no_item_of_the_old_board_is_left():
     assert "jlc_hdi" not in CFG and set(CFG["package_keepouts"]) == {"TF1"}
 
 
+def test_checklist_describes_this_board():
+    """07.02 and 07.03 still asked for 307 laser holes and 0.25 mm in-pad vias."""
+    items = {i["id"]: i for i in json.loads(make_critical.CHECKLIST.read_text())}
+    text = json.dumps(list(items.values()), ensure_ascii=False)
+    assert not re.search(r"L1–L2|\b(HDI|U60|FL1|LPDDR4|307|0\.25 via)\b|laser (?:hole|fill)|top-only", text)
+    assert all(w in items["07.02"]["criteria"] for w in ("F.Cu to B.Cu", "no blind, buried or laser", "0.15 mm minimum ring"))
+    assert all(w in items["07.03"]["criteria"] for w in ("POFV", "0.30 mm via copper", "JLC06161H-1080A", "process_checks.py"))
+
+
 def test_no_other_section_is_dropped():
     assert set(CFG) == {
         "supply", "checklist_sha256", "controller_family", "ddr_rules", "groups", "usb", "evidence", "bodies", "startup",

@@ -395,9 +395,10 @@ electrical:
     - DDR_RST_N
     - DDR_VREF
     kind: length_match
-    tolerance_mm: 50.0
+    tolerance_mm: 15.0
     max_vias: 2
-    source: 'RESET is static and VREF is a DC reference (H616 guide: VREF 4W from other nets)'
+    source: 'RESET is static and VREF is a DC reference (H616 guide: VREF 4W from other nets). No matching needed. 15 mm is the
+      limit of the ten-layer board for its slow control nets, kept so that they stay short'
   - name: HDMI_TMDS
     board: main
     nets:

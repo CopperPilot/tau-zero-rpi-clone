@@ -73,7 +73,7 @@
       }
     ]
   },
-  "checklist_sha256": "cb1a78fc01da000a3a7a9c08a146f8b2205b4a3a7bfd2665fe70288ba95522c1",
+  "checklist_sha256": "f29c3cb7321ea8794eb471c4a42c8aac5f44028b252afa6abee8eab9470ad127",
   "controller_family": "h616",
   "ddr_rules": "micron-tn4113-ddr3",
   "groups": [
@@ -193,9 +193,9 @@
         "DDR_VREF"
       ],
       "kind": "length_match",
-      "tolerance_mm": 50.0,
+      "tolerance_mm": 15.0,
       "max_vias": 2,
-      "source": "RESET is static and VREF is a DC reference (H616 guide: VREF 4W from other nets)"
+      "source": "RESET is static and VREF is a DC reference (H616 guide: VREF 4W from other nets). No matching needed. 15 mm is the limit of the ten-layer board for its slow control nets, kept so that they stay short"
     },
     {
       "name": "HDMI_TMDS",
@@ -2077,6 +2077,7 @@
     },
     "RE2": {
       "lcsc": "C166360",
+      "minimum_gap_mm": 0.2,
       "size_mm": [
         0.6,
         0.3
@@ -2085,9 +2086,8 @@
         0.63,
         0.33
       ],
-      "minimum_gap_mm": 0.2,
-      "source": "RALEC RTT01 0201 outline, 0.60 \u00b10.03 x 0.30 \u00b10.03 mm",
-      "spacing_class": "0201"
+      "spacing_class": "0201",
+      "source": "RALEC RTT01 0201 outline, 0.60 \u00b10.03 x 0.30 \u00b10.03 mm"
     },
     "RH12": {
       "lcsc": "C138135",
@@ -2997,24 +2997,24 @@
     ]
   },
   "filled_reference": {
+    "net": "GND",
+    "via_exit_mm": 0.3,
+    "max_gap_mm": 0.5,
+    "local_pours": {
+      "coplanar_widths": 3,
+      "adjacent_mm": 0.1
+    },
     "layers": {
       "F.Cu": "In1.Cu",
       "In2.Cu": "In3.Cu",
       "B.Cu": "In4.Cu",
       "In4.Cu": "In3.Cu"
     },
-    "net": "GND",
     "extra_nets": [
       "/Wi-Fi BT AP6212/RF_LINE",
       "WL_SDIO_CLK",
       "/Wi-Fi BT AP6212/WL_LPO"
-    ],
-    "via_exit_mm": 0.3,
-    "max_gap_mm": 0.5,
-    "local_pours": {
-      "coplanar_widths": 3,
-      "adjacent_mm": 0.1
-    }
+    ]
   },
   "dc_drop": {
     "rails": {
@@ -3669,7 +3669,7 @@
           },
           {
             "name": "DRAM UD1.A1",
-            "available_mV": 36.0,
+            "available_mV": 33.0,
             "fixed_mV": 0.0,
             "path": {
               "+1V35_VCC_DRAM": [
@@ -3684,7 +3684,7 @@
           },
           {
             "name": "DRAM UD1.A8",
-            "available_mV": 36.0,
+            "available_mV": 33.0,
             "fixed_mV": 0.0,
             "path": {
               "+1V35_VCC_DRAM": [
@@ -3699,7 +3699,7 @@
           },
           {
             "name": "DRAM UD1.B2",
-            "available_mV": 36.0,
+            "available_mV": 33.0,
             "fixed_mV": 0.0,
             "path": {
               "+1V35_VCC_DRAM": [
@@ -3714,7 +3714,7 @@
           },
           {
             "name": "DRAM UD1.C1",
-            "available_mV": 36.0,
+            "available_mV": 33.0,
             "fixed_mV": 0.0,
             "path": {
               "+1V35_VCC_DRAM": [
@@ -3729,7 +3729,7 @@
           },
           {
             "name": "DRAM UD1.C9",
-            "available_mV": 36.0,
+            "available_mV": 33.0,
             "fixed_mV": 0.0,
             "path": {
               "+1V35_VCC_DRAM": [
@@ -3744,7 +3744,7 @@
           },
           {
             "name": "DRAM UD1.D2",
-            "available_mV": 36.0,
+            "available_mV": 33.0,
             "fixed_mV": 0.0,
             "path": {
               "+1V35_VCC_DRAM": [
@@ -3759,7 +3759,7 @@
           },
           {
             "name": "DRAM UD1.D9",
-            "available_mV": 36.0,
+            "available_mV": 33.0,
             "fixed_mV": 0.0,
             "path": {
               "+1V35_VCC_DRAM": [
@@ -3774,7 +3774,7 @@
           },
           {
             "name": "DRAM UD1.E9",
-            "available_mV": 36.0,
+            "available_mV": 33.0,
             "fixed_mV": 0.0,
             "path": {
               "+1V35_VCC_DRAM": [
@@ -3789,7 +3789,7 @@
           },
           {
             "name": "DRAM UD1.F1",
-            "available_mV": 36.0,
+            "available_mV": 33.0,
             "fixed_mV": 0.0,
             "path": {
               "+1V35_VCC_DRAM": [
@@ -3804,7 +3804,7 @@
           },
           {
             "name": "DRAM UD1.G7",
-            "available_mV": 36.0,
+            "available_mV": 33.0,
             "fixed_mV": 0.0,
             "path": {
               "+1V35_VCC_DRAM": [
@@ -3819,7 +3819,7 @@
           },
           {
             "name": "DRAM UD1.H2",
-            "available_mV": 36.0,
+            "available_mV": 33.0,
             "fixed_mV": 0.0,
             "path": {
               "+1V35_VCC_DRAM": [
@@ -3834,7 +3834,7 @@
           },
           {
             "name": "DRAM UD1.H9",
-            "available_mV": 36.0,
+            "available_mV": 33.0,
             "fixed_mV": 0.0,
             "path": {
               "+1V35_VCC_DRAM": [
@@ -3849,7 +3849,7 @@
           },
           {
             "name": "DRAM UD1.K2",
-            "available_mV": 36.0,
+            "available_mV": 33.0,
             "fixed_mV": 0.0,
             "path": {
               "+1V35_VCC_DRAM": [
@@ -3864,7 +3864,7 @@
           },
           {
             "name": "DRAM UD1.K8",
-            "available_mV": 36.0,
+            "available_mV": 33.0,
             "fixed_mV": 0.0,
             "path": {
               "+1V35_VCC_DRAM": [
@@ -3879,7 +3879,7 @@
           },
           {
             "name": "DRAM UD1.N1",
-            "available_mV": 36.0,
+            "available_mV": 33.0,
             "fixed_mV": 0.0,
             "path": {
               "+1V35_VCC_DRAM": [
@@ -3894,7 +3894,7 @@
           },
           {
             "name": "DRAM UD1.N9",
-            "available_mV": 36.0,
+            "available_mV": 33.0,
             "fixed_mV": 0.0,
             "path": {
               "+1V35_VCC_DRAM": [
@@ -3909,7 +3909,7 @@
           },
           {
             "name": "DRAM UD1.R1",
-            "available_mV": 36.0,
+            "available_mV": 33.0,
             "fixed_mV": 0.0,
             "path": {
               "+1V35_VCC_DRAM": [
@@ -3924,7 +3924,7 @@
           },
           {
             "name": "DRAM UD1.R9",
-            "available_mV": 36.0,
+            "available_mV": 33.0,
             "fixed_mV": 0.0,
             "path": {
               "+1V35_VCC_DRAM": [
@@ -4200,9 +4200,6 @@
       "source": "Chilisin HEI p27, recommended land gap 1.2, span 2.8, width 2.3 mm",
       "sha256": "28af44397025b2bcd05e878c23eab0933c32f6ac932d79d5d4289196395717ae",
       "basis": "recommendation",
-      "parts": {
-        "L2": "C412888"
-      },
       "lands": {
         "1": {
           "at": [
@@ -4225,15 +4222,15 @@
           ]
         }
       },
-      "bottom_refs": "any"
+      "bottom_refs": "any",
+      "parts": {
+        "L2": "C412888"
+      }
     },
     "Johanson 2450AT07": {
       "basis": "recommendation",
       "source": "Johanson 2450AT07A0100001T Rev 4.1 p3, numbered lands 0.25 by 0.30 mm with 0.10 and 0.30 gaps. Local frame at zero rotation.",
       "sha256": "a674145a8f7ff6bb5fa144655aa2afd716e1a80f1dd172ce9a3c344b40e906ab",
-      "parts": {
-        "ANT1": "C17531353"
-      },
       "lands": {
         "1": {
           "at": [
@@ -4276,12 +4273,38 @@
           ]
         }
       },
-      "bottom_refs": "any"
+      "bottom_refs": "any",
+      "parts": {
+        "ANT1": "C17531353"
+      }
     },
     "Murata GRM033C71C104KE14": {
       "source": "Murata GRM033C71C104KE14-01A pp.1,25, reflow \u00b10.03 mm row",
       "sha256": "6f8977642b0ab8bbf3399206abcb461a0813e444ffb3e508131f1d88d54226d8",
       "basis": "recommendation",
+      "lands": {
+        "1": {
+          "at": [
+            -0.27,
+            0
+          ],
+          "size": [
+            0.3,
+            0.35
+          ]
+        },
+        "2": {
+          "at": [
+            0.27,
+            0
+          ],
+          "size": [
+            0.3,
+            0.35
+          ]
+        }
+      },
+      "bottom_refs": "any",
       "parts": {
         "C12": "C85923",
         "C42": "C85923",
@@ -4314,38 +4337,12 @@
         "CU7": "C85923",
         "CW24": "C85923",
         "CW26": "C85923"
-      },
-      "lands": {
-        "1": {
-          "at": [
-            -0.27,
-            0
-          ],
-          "size": [
-            0.3,
-            0.35
-          ]
-        },
-        "2": {
-          "at": [
-            0.27,
-            0
-          ],
-          "size": [
-            0.3,
-            0.35
-          ]
-        }
-      },
-      "bottom_refs": "any"
+      }
     },
     "Samsung CL05 015": {
       "basis": "recommendation",
       "source": "Samsung CL05A475KP5NRN p34 reflow table 1005 \u00b10.15, nominal 1.00 \u00d7 0.50 mm",
       "sha256": "ab19449e422226eace0c86ec4a84325030bd9d33c31c2d56801149ea636ee351",
-      "parts": {
-        "CW22": "C368809"
-      },
       "lands": {
         "1": {
           "at": [
@@ -4368,31 +4365,15 @@
           ]
         }
       },
-      "bottom_refs": "any"
+      "bottom_refs": "any",
+      "parts": {
+        "CW22": "C368809"
+      }
     },
     "Samsung CL05 020 10u": {
       "source": "Samsung CL05A106MQ5NUNC p33, reflow \u00b10.20 mm",
       "sha256": "af768783712071dd7108c21fa94233bb31d22df14c1945bb806f97d5d5dfad73",
       "basis": "recommendation",
-      "parts": {
-        "C11": "C15525",
-        "C16": "C15525",
-        "C17": "C15525",
-        "CC1": "C15525",
-        "CC7": "C15525",
-        "CD1": "C15525",
-        "CH2": "C15525",
-        "CP10": "C15525",
-        "CP2": "C15525",
-        "CP3": "C15525",
-        "CP4": "C15525",
-        "CP5": "C15525",
-        "CP7": "C15525",
-        "CP8": "C15525",
-        "CS4": "C15525",
-        "CS6": "C15525",
-        "CU4": "C15525"
-      },
       "lands": {
         "1": {
           "at": [
@@ -4419,20 +4400,31 @@
           "corner_ratio": 0.25
         }
       },
-      "bottom_refs": "any"
+      "bottom_refs": "any",
+      "parts": {
+        "C11": "C15525",
+        "C16": "C15525",
+        "C17": "C15525",
+        "CC1": "C15525",
+        "CC7": "C15525",
+        "CD1": "C15525",
+        "CH2": "C15525",
+        "CP10": "C15525",
+        "CP2": "C15525",
+        "CP3": "C15525",
+        "CP4": "C15525",
+        "CP5": "C15525",
+        "CP7": "C15525",
+        "CP8": "C15525",
+        "CS4": "C15525",
+        "CS6": "C15525",
+        "CU4": "C15525"
+      }
     },
     "Samsung CL10 020 10u": {
       "basis": "recommendation",
       "source": "Samsung CL10A106MA8NRN p33 reflow table 1608 \u00b10.20, board selected 25% corner radius",
       "sha256": "58c0dd5bc062977f460dbbee0e849b67df385ba0a81127b1c2858c4885fba105",
-      "parts": {
-        "C40": "C96446",
-        "C44": "C96446",
-        "C5": "C96446",
-        "CP1": "C96446",
-        "CP6": "C96446",
-        "CP9": "C96446"
-      },
       "lands": {
         "1": {
           "at": [
@@ -4459,15 +4451,20 @@
           "corner_ratio": 0.25
         }
       },
-      "bottom_refs": "any"
+      "bottom_refs": "any",
+      "parts": {
+        "C40": "C96446",
+        "C44": "C96446",
+        "C5": "C96446",
+        "CP1": "C96446",
+        "CP6": "C96446",
+        "CP9": "C96446"
+      }
     },
     "Silergy SY8089AAC": {
       "source": "Silergy SY8089/A Rev 0.9A p9, SOT23-5",
       "sha256": "9865cb2aa2ee42cf0a78a64047c6a998f528b217e4fbf830b0a2aba523a49ccc",
       "basis": "recommendation",
-      "parts": {
-        "U3": "C5187495"
-      },
       "lands": {
         "1": {
           "at": [
@@ -4520,16 +4517,15 @@
           ]
         }
       },
-      "bottom_refs": "any"
+      "bottom_refs": "any",
+      "parts": {
+        "U3": "C5187495"
+      }
     },
     "TI YBH0006-C02": {
       "source": "TI TPS22950 SLVSFJ2B pp 4, 21-23. YBH0006-C02 A1 bottom left, NSMD and 75 um stencil",
       "sha256": "e0f4f5766ba30309af96287e20345b34b38986da59bb0e644bf5401e009c0c66",
       "basis": "recommendation",
-      "parts": {
-        "U4": "C3230039",
-        "U5": "C3230039"
-      },
       "lands": {
         "A1": {
           "at": [
@@ -4680,12 +4676,39 @@
         "C1": 0.025,
         "C2": 0.025
       },
-      "bottom_refs": "any"
+      "bottom_refs": "any",
+      "parts": {
+        "U4": "C3230039",
+        "U5": "C3230039"
+      }
     },
     "Yageo RC0201": {
       "source": "Yageo surface mount resistor mounting guide V10, p4 Table 1, 0201 reflow",
       "sha256": "591634ace247f61e9c6a263ca1ac98d7672fc163f5e87334c3460956f5c68b7b",
       "basis": "recommendation",
+      "lands": {
+        "1": {
+          "at": [
+            -0.325,
+            0
+          ],
+          "size": [
+            0.35,
+            0.4
+          ]
+        },
+        "2": {
+          "at": [
+            0.325,
+            0
+          ],
+          "size": [
+            0.35,
+            0.4
+          ]
+        }
+      },
+      "bottom_refs": "any",
       "parts": {
         "R10": "C106227",
         "R15": "C106224",
@@ -4751,38 +4774,12 @@
         "RW4": "C106225",
         "RW5": "C106225",
         "RW9": "C106225"
-      },
-      "lands": {
-        "1": {
-          "at": [
-            -0.325,
-            0
-          ],
-          "size": [
-            0.35,
-            0.4
-          ]
-        },
-        "2": {
-          "at": [
-            0.325,
-            0
-          ],
-          "size": [
-            0.35,
-            0.4
-          ]
-        }
-      },
-      "bottom_refs": "any"
+      }
     },
     "Yageo RT0201": {
       "source": "Yageo surface mount resistor mounting guide V10, p4 Table 1, 0201 reflow",
       "sha256": "591634ace247f61e9c6a263ca1ac98d7672fc163f5e87334c3460956f5c68b7b",
       "basis": "recommendation",
-      "parts": {
-        "R41": "C852211"
-      },
       "lands": {
         "1": {
           "at": [
@@ -4805,15 +4802,15 @@
           ]
         }
       },
-      "bottom_refs": "any"
+      "bottom_refs": "any",
+      "parts": {
+        "R41": "C852211"
+      }
     },
     "Yageo RT0402": {
       "source": "Yageo chip resistor mounting V10 p4 table 1, 0402 reflow",
       "sha256": "591634ace247f61e9c6a263ca1ac98d7672fc163f5e87334c3460956f5c68b7b",
       "basis": "recommendation",
-      "parts": {
-        "R40": "C852795"
-      },
       "lands": {
         "1": {
           "at": [
@@ -4836,15 +4833,15 @@
           ]
         }
       },
-      "bottom_refs": "any"
+      "bottom_refs": "any",
+      "parts": {
+        "R40": "C852795"
+      }
     },
     "Epson TG-3541CE": {
       "source": "Epson TG-3541CE rev 3.0 p3 recommended footprint. https://download.epsondevice.com/td/pdf/app/TG-3541CE_en.pdf",
       "sha256": "b91135dedeb584d7c4be31c090b6e85f8ea3bbff24f10ec528bd4a79f604b4b6",
       "basis": "recommendation",
-      "parts": {
-        "Y3": "C1987384"
-      },
       "lands": {
         "1": {
           "at": [
@@ -4947,7 +4944,10 @@
           ]
         }
       },
-      "bottom_refs": "any"
+      "bottom_refs": "any",
+      "parts": {
+        "Y3": "C1987384"
+      }
     },
     "RALEC RTT01 0201": {
       "source": "RALEC RTT01 recommended land pattern, 0201: gap 0.3, span 1.0, width 0.4 mm. https://datasheet.lcsc.com/datasheet/pdf/3d470e0637e571efd399bafc5121c254.pdf",
@@ -9747,14 +9747,6 @@
           "1",
           "2"
         ],
-        "nets": [
-          "/Wi-Fi BT AP6212/WL_BUCK_OUT",
-          "GND"
-        ],
-        "anchors": [
-          "UW1.23",
-          "UW1.20"
-        ],
         "minimum_rating_V": 10,
         "max_tolerance": 0.2,
         "nominal_uF": 4.7,
@@ -9776,7 +9768,15 @@
             "signal": 0.3,
             "notes": "Stress extra aging and lower excitation. No vendor lower bound."
           }
-        }
+        },
+        "nets": [
+          "/Wi-Fi BT AP6212/WL_BUCK_OUT",
+          "GND"
+        ],
+        "anchors": [
+          "UW1.23",
+          "UW1.20"
+        ]
       },
       "CW23": {
         "source": "CYW43438 002-14796 Table 35, component selection and residual capacitance, conservative engineering operating point",
@@ -9784,14 +9784,6 @@
         "electrodes": [
           "1",
           "2"
-        ],
-        "nets": [
-          "+3V3",
-          "GND"
-        ],
-        "anchors": [
-          "UW1.9",
-          "UW1.3"
         ],
         "minimum_rating_V": 10,
         "max_tolerance": 0.2,
@@ -9814,7 +9806,15 @@
             "signal": 0.45,
             "notes": "Stress extra aging and lower excitation. No vendor lower bound."
           }
-        }
+        },
+        "nets": [
+          "+3V3",
+          "GND"
+        ],
+        "anchors": [
+          "UW1.9",
+          "UW1.3"
+        ]
       },
       "CC7": {
         "source": "Local target from TI SLVSFJ2B 10.3 typical 1 uF input example. Screen after estimated bias loss.",
@@ -9823,14 +9823,6 @@
           "1",
           "2"
         ],
-        "nets": [
-          "+5V",
-          "GND"
-        ],
-        "anchors": [
-          "U5.B1",
-          "U5.C1"
-        ],
         "minimum_rating_V": 6.3,
         "max_tolerance": 0.2,
         "nominal_uF": 10,
@@ -9851,7 +9843,15 @@
             "signal": 0.3,
             "notes": "Stress extra aging and lower excitation. No vendor lower bound."
           }
-        }
+        },
+        "nets": [
+          "+5V",
+          "GND"
+        ],
+        "anchors": [
+          "U5.B1",
+          "U5.C1"
+        ]
       },
       "CU4": {
         "source": "Local target from TI SLVSFJ2B 10.3 typical 1 uF input example. Screen after estimated bias loss.",
@@ -9860,14 +9860,6 @@
           "1",
           "2"
         ],
-        "nets": [
-          "+5V",
-          "GND"
-        ],
-        "anchors": [
-          "U4.B1",
-          "U4.C1"
-        ],
         "minimum_rating_V": 6.3,
         "max_tolerance": 0.2,
         "nominal_uF": 10,
@@ -9888,7 +9880,15 @@
             "signal": 0.3,
             "notes": "Stress extra aging and lower excitation. No vendor lower bound."
           }
-        }
+        },
+        "nets": [
+          "+5V",
+          "GND"
+        ],
+        "anchors": [
+          "U4.B1",
+          "U4.C1"
+        ]
       }
     }
   },
@@ -9968,7 +9968,12 @@
     }
   },
   "line_sections": {
-    "basis": "Quasi-TEM engineering screen of uniform straight sections with continuous ideal reference planes. Three-width parallel window and tolerance are heuristic. No evidence credit for absent geometry. Mask dimensions and Dk are general JLCPCB values, assumed for JLC06161H-1080A.",
+    "tolerance": 0.1,
+    "report_length_mm": 1.0,
+    "mask_mm": 0.01524,
+    "mask_base_mm": 0.03048,
+    "mask_dk": 3.8,
+    "resolution": 32,
     "groups": [
       "DDR_CK",
       "DDR_DQS0",
@@ -9982,12 +9987,7 @@
     "extra_ohm": {
       "/Wi-Fi BT AP6212/RF_LINE": 50
     },
-    "tolerance": 0.1,
-    "report_length_mm": 1.0,
-    "mask_mm": 0.01524,
-    "mask_base_mm": 0.03048,
-    "mask_dk": 3.8,
-    "resolution": 32
+    "basis": "Quasi-TEM engineering screen of uniform straight sections with continuous ideal reference planes. Three-width parallel window and tolerance are heuristic. No evidence credit for absent geometry. Mask dimensions and Dk are general JLCPCB values, assumed for JLC06161H-1080A."
   },
   "feedback": {
     "U3": {

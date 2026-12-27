@@ -1,0 +1,1682 @@
+{
+ "supply": {
+  "reference": "source_V, source_A: the 5 V 3 A USB-C source this board requires (docs/fab/electrical/TABLES.md, Stated source). limit_A = 3.334/1.33 kohm, limit_tolerance 11 %: TI SLVSFC9C (TPS25947) section 6.5 and Eq 7. resistor_tolerance: 1 % plus 200 ppm/K over 60 K, RALEC RTT01. external_A: USB 2.0 host port 0.5 A, HDMI +5V 0.055 A and their bleeders. bus_floor_V: 4.75 V, the USB 2.0 minimum at a high-power port. Path 100 to 250 mohm and 80 % efficiency are engineering cases",
+  "values": {
+   "source_V": 5,
+   "source_A": 3,
+   "limit_A": 2.506766917293233,
+   "limit_tolerance": 0.11,
+   "resistor_tolerance": 0.02212,
+   "external_A": 0.56662,
+   "bus_floor_V": 4.75,
+   "cases": [
+    {
+     "name": "3 W at 100 mOhm",
+     "role": "required",
+     "useful_W": 3,
+     "efficiency": 0.8,
+     "path_ohm": 0.1
+    },
+    {
+     "name": "3 W at 150 mOhm",
+     "role": "required",
+     "useful_W": 3,
+     "efficiency": 0.8,
+     "path_ohm": 0.15
+    },
+    {
+     "name": "3 W at 250 mOhm",
+     "role": "sensitivity",
+     "useful_W": 3,
+     "efficiency": 0.8,
+     "path_ohm": 0.25
+    },
+    {
+     "name": "5 W at 100 mOhm",
+     "role": "required",
+     "useful_W": 5,
+     "efficiency": 0.8,
+     "path_ohm": 0.1
+    },
+    {
+     "name": "5 W at 150 mOhm",
+     "role": "required",
+     "useful_W": 5,
+     "efficiency": 0.8,
+     "path_ohm": 0.15
+    },
+    {
+     "name": "5 W at 250 mOhm",
+     "role": "sensitivity",
+     "useful_W": 5,
+     "efficiency": 0.8,
+     "path_ohm": 0.25
+    },
+    {
+     "name": "7 W at 100 mOhm",
+     "role": "sensitivity",
+     "useful_W": 7,
+     "efficiency": 0.8,
+     "path_ohm": 0.1
+    },
+    {
+     "name": "7 W at 150 mOhm",
+     "role": "sensitivity",
+     "useful_W": 7,
+     "efficiency": 0.8,
+     "path_ohm": 0.15
+    },
+    {
+     "name": "7 W at 250 mOhm",
+     "role": "sensitivity",
+     "useful_W": 7,
+     "efficiency": 0.8,
+     "path_ohm": 0.25
+    }
+   ]
+  }
+ },
+ "usb": {
+  "reference": "Engineering screens set for the ten-layer board (critical.json at 0e35e18), kept unchanged. No standard gives them",
+  "values": [
+   {
+    "controller": "U1",
+    "connector": "TYPEC1",
+    "protector": "ED11",
+    "nets": [
+     "USB0_DP",
+     "USB0_DM"
+    ],
+    "contacts": [
+     [
+      "A6",
+      "A7"
+     ],
+     [
+      "B6",
+      "B7"
+     ]
+    ],
+    "skew_mm": 0.25,
+    "skew_ps": 2.0,
+    "branch_mm": 2.0,
+    "min_coupling": 0.5
+   },
+   {
+    "controller": "U1",
+    "connector": "TYPEC2",
+    "protector": "ED12",
+    "nets": [
+     "USB1_DP",
+     "USB1_DM"
+    ],
+    "contacts": [
+     [
+      "A6",
+      "A7"
+     ],
+     [
+      "B6",
+      "B7"
+     ]
+    ],
+    "skew_mm": 0.25,
+    "skew_ps": 2.0,
+    "branch_mm": 2.0,
+    "min_coupling": 0.5
+   },
+   {
+    "controller": "U1",
+    "connector": "J1",
+    "protector": "ED15",
+    "nets": [
+     "USB2_DP",
+     "USB2_DM"
+    ],
+    "contacts": [
+     [
+      "6",
+      "5"
+     ]
+    ],
+    "skew_mm": 0.25,
+    "skew_ps": 2.0,
+    "branch_mm": 2.0,
+    "min_coupling": 0.5
+   },
+   {
+    "controller": "U1",
+    "connector": "J1",
+    "protector": "ED15",
+    "nets": [
+     "USB3_DP",
+     "USB3_DM"
+    ],
+    "contacts": [
+     [
+      "4",
+      "3"
+     ]
+    ],
+    "skew_mm": 0.25,
+    "skew_ps": 2.0,
+    "branch_mm": 2.0,
+    "min_coupling": 0.5
+   }
+  ]
+ },
+ "evidence": {
+  "reference": "One simulation or measurement per interface. DDR3L setup and hold replace the six LPDDR4 cases one for one",
+  "values": [
+   "ddr3l-read-setup",
+   "ddr3l-read-hold",
+   "ddr3l-write-setup",
+   "ddr3l-write-hold",
+   "ddr3l-ca-setup",
+   "ddr3l-ca-hold",
+   "usb0-eye",
+   "usb1-eye",
+   "usb2-eye",
+   "usb3-eye",
+   "pdn-impedance"
+  ]
+ },
+ "filled_reference": {
+  "reference": "Engineering screen set for the ten-layer board (0e35e18), kept unchanged: uncovered length at most 0.5 mm, 0.3 mm at a via exit, coplanar window of three widths",
+  "values": {
+   "net": "GND",
+   "via_exit_mm": 0.3,
+   "max_gap_mm": 0.5,
+   "local_pours": {
+    "coplanar_widths": 3,
+    "adjacent_mm": 0.1
+   }
+  }
+ },
+ "line_sections": {
+  "reference": "tolerance: 10 % engineering screen around the targets of the Allwinner H616 hardware design guide v1.0, 2.4 and 2.6 (0e35e18, kept). Mask 0.6 mil over copper, 1.2 mil over base, Dk 3.8: https://jlcpcb.com/impedance",
+  "values": {
+   "tolerance": 0.1,
+   "report_length_mm": 1.0,
+   "mask_mm": 0.01524,
+   "mask_base_mm": 0.03048,
+   "mask_dk": 3.8,
+   "resolution": 32
+  }
+ },
+ "mlcc": {
+  "reference": "CYW43438 002-14796 Table 35 (buck, vbat). TI SLVSFJ2B 10.3 (switch). Losses: X5R class, engineering cases. Own source in each row",
+  "values": {
+   "buck": {
+    "source": "CYW43438 002-14796 Table 35, component selection and residual capacitance, conservative engineering operating point",
+    "lcsc": "C368809",
+    "electrodes": [
+     "1",
+     "2"
+    ],
+    "minimum_rating_V": 10,
+    "max_tolerance": 0.2,
+    "nominal_uF": 4.7,
+    "bias_V": 1.45,
+    "minimum_uF": 2.0,
+    "max_zero_bias_uF": 10.0,
+    "conditions": {
+     "bounded": {
+      "role": "required",
+      "thermal": 0.15,
+      "aging": 0.05,
+      "signal": 0.2,
+      "notes": "Illustrative independent losses for X5R, aging and low ripple amplitude. Typical curves only."
+     },
+     "stress": {
+      "role": "sensitivity",
+      "thermal": 0.15,
+      "aging": 0.1,
+      "signal": 0.3,
+      "notes": "Stress extra aging and lower excitation. No vendor lower bound."
+     }
+    }
+   },
+   "vbat": {
+    "source": "CYW43438 002-14796 Table 35, component selection and residual capacitance, conservative engineering operating point",
+    "lcsc": "C1705",
+    "electrodes": [
+     "1",
+     "2"
+    ],
+    "minimum_rating_V": 10,
+    "max_tolerance": 0.2,
+    "nominal_uF": 4.7,
+    "bias_V": 3.6,
+    "minimum_uF": 0.67,
+    "max_zero_bias_uF": null,
+    "conditions": {
+     "bounded": {
+      "role": "required",
+      "thermal": 0.15,
+      "aging": 0.05,
+      "signal": 0.35,
+      "notes": "Illustrative independent losses for X5R, aging and low ripple amplitude. Typical curves only."
+     },
+     "stress": {
+      "role": "sensitivity",
+      "thermal": 0.15,
+      "aging": 0.1,
+      "signal": 0.45,
+      "notes": "Stress extra aging and lower excitation. No vendor lower bound."
+     }
+    }
+   },
+   "switch": {
+    "source": "Local target from TI SLVSFJ2B 10.3 typical 1 uF input example. Screen after estimated bias loss.",
+    "lcsc": "C15525",
+    "electrodes": [
+     "1",
+     "2"
+    ],
+    "minimum_rating_V": 6.3,
+    "max_tolerance": 0.2,
+    "nominal_uF": 10,
+    "bias_V": 5.3,
+    "minimum_uF": 1.0,
+    "conditions": {
+     "bounded": {
+      "role": "required",
+      "thermal": 0.15,
+      "aging": 0.05,
+      "signal": 0.2,
+      "notes": "Illustrative independent losses for X5R, aging and low ripple amplitude. Typical curves only."
+     },
+     "stress": {
+      "role": "sensitivity",
+      "thermal": 0.15,
+      "aging": 0.1,
+      "signal": 0.3,
+      "notes": "Stress extra aging and lower excitation. No vendor lower bound."
+     }
+    }
+   },
+   "parts": {
+    "C368809": {
+     "source": "Samsung CL05A475KP5NRNC characteristics chart 3 at 1 kHz, 0.5 Vrms. Approximate retention rounded down for the screen.",
+     "basis": "typical",
+     "sha256": "6b1d75503fd8f557ed030d8ec11f2ceaa3fbd5f4098b0cbf52698d5d47210c15",
+     "mpn": "CL05A475KP5NRNC",
+     "rated_V": 10,
+     "nominal_uF": 4.7,
+     "tolerance": 0.1,
+     "bias": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       0.855
+      ],
+      [
+       1.35,
+       0.77
+      ],
+      [
+       1.45,
+       0.745
+      ],
+      [
+       1.5,
+       0.735
+      ],
+      [
+       2,
+       0.61
+      ],
+      [
+       3,
+       0.435
+      ],
+      [
+       3.3,
+       0.395
+      ],
+      [
+       3.5,
+       0.375
+      ],
+      [
+       3.6,
+       0.365
+      ],
+      [
+       4,
+       0.32
+      ]
+     ]
+    },
+    "C15525": {
+     "source": "Samsung CL05A106MQ5NUNC chart 3 at 1 kHz and 0.5 Vrms. Retentions approximated down from the plotted curve.",
+     "basis": "typical",
+     "mpn": "CL05A106MQ5NUNC",
+     "sha256": "b0b18958cb9ba2629b0f2dd2b963846d96fcfb94a36f9ba5e5c107d906156210",
+     "rated_V": 6.3,
+     "nominal_uF": 10,
+     "tolerance": 0.2,
+     "bias": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       0.855
+      ],
+      [
+       2,
+       0.6
+      ],
+      [
+       3,
+       0.43
+      ],
+      [
+       4,
+       0.32
+      ],
+      [
+       5,
+       0.245
+      ],
+      [
+       5.3,
+       0.22
+      ],
+      [
+       6,
+       0.19
+      ],
+      [
+       6.3,
+       0.18
+      ]
+     ]
+    }
+   }
+  }
+ },
+ "feedback": {
+  "reference": "Silergy AN_SY8089 0.9A pp 3 and 7. Load limits carry their own source",
+  "values": {
+   "source": "Silergy AN_SY8089/SY8089A Rev 0.9A pp 3,7 and resistor family data sheets in the comparison record",
+   "assumptions": "Apply the 25 C reference endpoints over a +/-60 K resistor scenario, IFB spec at VFB=VIN extrapolated to regulation. Assume 30 mV extra headroom including ripple and modeling error at either limit. DC only. Flat copper and simultaneous load are separate. Temperature, aging, transient response and RF switching require validation.",
+   "regulator_lcsc": "C5187495",
+   "regulator_mpn": "SY8089AAC",
+   "fb": "U3.5",
+   "ground": "U3.2",
+   "output_net": "+3V3",
+   "ground_net": "GND",
+   "reference_V": [
+    0.588,
+    0.612
+   ],
+   "bias_nA": [
+    -50,
+    50
+   ],
+   "max_delta_K": 60,
+   "upper": {
+    "lcsc": "C852795",
+    "mpn": "RT0402BRD0745K3L",
+    "ohm": 45300,
+    "tolerance": 0.001,
+    "tcr_ppm_K": 25,
+    "outside": "R40.1",
+    "junction": "R40.2"
+   },
+   "lower": {
+    "lcsc": "C852211",
+    "mpn": "RT0201BRD0710KL",
+    "ohm": 10000,
+    "tolerance": 0.001,
+    "tcr_ppm_K": 25,
+    "outside": "R41.2",
+    "junction": "R41.1"
+   },
+   "loads": {
+    "SD": {
+     "lcsc": "C114218",
+     "contacts": [
+      "TF1.4",
+      "TF1.6"
+     ],
+     "limits_V": [
+      2.7,
+      3.6
+     ],
+     "reserve_mV": 30,
+     "source": "SD 3.3 V card supply range, prototype media constraint"
+    },
+    "flash": {
+     "lcsc": "C190862",
+     "contacts": [
+      "U61.8",
+      "U61.4"
+     ],
+     "limits_V": [
+      2.7,
+      3.6
+     ],
+     "reserve_mV": 30,
+     "source": "W25Q128JV single supply"
+    },
+    "enable": {
+     "lcsc": "C2836598",
+     "contacts": [
+      "U7.12",
+      "U7.10"
+     ],
+     "limits_V": [
+      2.7,
+      5.0
+     ],
+     "reserve_mV": 30,
+     "source": "TUSB320LI recommended VDD range"
+    },
+    "PG": {
+     "lcsc": "C5365289",
+     "contacts": [
+      "U1.D7",
+      "U1.J12"
+     ],
+     "limits_V": [
+      2.97,
+      3.63
+     ],
+     "reserve_mV": 30,
+     "source": "H616 VCC_PG 3.3 V option"
+    }
+   }
+  }
+ },
+ "bodies": {
+  "reference": "minimum_gap_mm 0.2: project assembly screen of the ten-layer board (0e35e18, kept). Each size carries its own source",
+  "values": {
+   "C106224": {
+    "lcsc": "C106224",
+    "size_mm": [
+     0.6,
+     0.3
+    ],
+    "max_size_mm": [
+     0.63,
+     0.33
+    ],
+    "minimum_gap_mm": 0.2,
+    "source": "Yageo RC0201 body table",
+    "spacing_class": "0201"
+   },
+   "C106225": {
+    "lcsc": "C106225",
+    "size_mm": [
+     0.6,
+     0.3
+    ],
+    "max_size_mm": [
+     0.63,
+     0.33
+    ],
+    "minimum_gap_mm": 0.2,
+    "source": "Yageo RC0201 body table",
+    "spacing_class": "0201"
+   },
+   "C106226": {
+    "lcsc": "C106226",
+    "size_mm": [
+     0.6,
+     0.3
+    ],
+    "max_size_mm": [
+     0.63,
+     0.33
+    ],
+    "minimum_gap_mm": 0.2,
+    "source": "Yageo RC0201 body table",
+    "spacing_class": "0201"
+   },
+   "C106227": {
+    "lcsc": "C106227",
+    "size_mm": [
+     0.6,
+     0.3
+    ],
+    "max_size_mm": [
+     0.63,
+     0.33
+    ],
+    "minimum_gap_mm": 0.2,
+    "source": "Yageo RC0201 body table",
+    "spacing_class": "0201"
+   },
+   "C138135": {
+    "lcsc": "C138135",
+    "size_mm": [
+     0.6,
+     0.3
+    ],
+    "max_size_mm": [
+     0.63,
+     0.33
+    ],
+    "minimum_gap_mm": 0.2,
+    "source": "Yageo RC0201 body table",
+    "spacing_class": "0201"
+   },
+   "C138163": {
+    "lcsc": "C138163",
+    "size_mm": [
+     0.6,
+     0.3
+    ],
+    "max_size_mm": [
+     0.63,
+     0.33
+    ],
+    "minimum_gap_mm": 0.2,
+    "source": "Yageo RC0201 body table",
+    "spacing_class": "0201"
+   },
+   "C138165": {
+    "lcsc": "C138165",
+    "size_mm": [
+     0.6,
+     0.3
+    ],
+    "max_size_mm": [
+     0.63,
+     0.33
+    ],
+    "minimum_gap_mm": 0.2,
+    "source": "Yageo RC0201 body table",
+    "spacing_class": "0201"
+   },
+   "C142018": {
+    "lcsc": "C142018",
+    "size_mm": [
+     0.6,
+     0.3
+    ],
+    "max_size_mm": [
+     0.63,
+     0.33
+    ],
+    "minimum_gap_mm": 0.2,
+    "source": "Yageo RC0201 body table",
+    "spacing_class": "0201"
+   },
+   "C15525": {
+    "lcsc": "C15525",
+    "size_mm": [
+     1.0,
+     0.5
+    ],
+    "max_size_mm": [
+     1.2,
+     0.7
+    ],
+    "minimum_gap_mm": 0.2,
+    "source": "Samsung CL05A106MQ5NUNC p33, reflow ±0.20 mm",
+    "spacing_class": "0402"
+   },
+   "C155737": {
+    "lcsc": "C155737",
+    "size_mm": [
+     0.6,
+     0.3
+    ],
+    "max_size_mm": [
+     0.63,
+     0.33
+    ],
+    "minimum_gap_mm": 0.2,
+    "source": "Yageo RC0201 body table",
+    "spacing_class": "0201"
+   },
+   "C155745": {
+    "lcsc": "C155745",
+    "size_mm": [
+     0.6,
+     0.3
+    ],
+    "max_size_mm": [
+     0.63,
+     0.33
+    ],
+    "minimum_gap_mm": 0.2,
+    "source": "Yageo RC0201 body table",
+    "spacing_class": "0201"
+   },
+   "C170153": {
+    "lcsc": "C170153",
+    "size_mm": [
+     0.6,
+     0.3
+    ],
+    "source": "Samsung CL03A105MP3NSNC reference sheet A, 0.60 and 0.30 ±0.05 mm",
+    "max_size_mm": [
+     0.65,
+     0.35
+    ]
+   },
+   "C17531353": {
+    "lcsc": "C17531353",
+    "size_mm": [
+     1,
+     0.5
+    ],
+    "max_size_mm": [
+     1.1,
+     0.6
+    ],
+    "minimum_gap_mm": 0.2,
+    "source": "Johanson 2450AT07A0100001T Rev 4.1 p2, 0.37 mm maximum height",
+    "spacing_class": "0402"
+   },
+   "C190862": {
+    "lcsc": "C190862",
+    "size_mm": [
+     5,
+     6
+    ],
+    "max_size_mm": [
+     5.1,
+     6.1
+    ],
+    "minimum_gap_mm": 0.2,
+    "source": "Winbond W25Q128JV p69 §10.3 WSON-P, E along local X"
+   },
+   "C1987384": {
+    "lcsc": "C1987384",
+    "size_mm": [
+     3.2,
+     2.5
+    ],
+    "max_size_mm": [
+     3.4,
+     2.7
+    ],
+    "minimum_gap_mm": 0.2,
+    "source": "Epson TG-3541CE rev 3.0 p3 outline"
+   },
+   "C273283": {
+    "lcsc": "C273283",
+    "size_mm": [
+     0.6,
+     0.3
+    ],
+    "max_size_mm": [
+     0.63,
+     0.33
+    ],
+    "minimum_gap_mm": 0.2,
+    "source": "Yageo RC0201 body table",
+    "spacing_class": "0201"
+   },
+   "C274341": {
+    "lcsc": "C274341",
+    "size_mm": [
+     0.6,
+     0.3
+    ],
+    "max_size_mm": [
+     0.63,
+     0.33
+    ],
+    "minimum_gap_mm": 0.2,
+    "source": "Yageo RC0201 body table",
+    "spacing_class": "0201"
+   },
+   "C274346": {
+    "lcsc": "C274346",
+    "size_mm": [
+     0.6,
+     0.3
+    ],
+    "max_size_mm": [
+     0.63,
+     0.33
+    ],
+    "minimum_gap_mm": 0.2,
+    "source": "Yageo RC0201 body table",
+    "spacing_class": "0201"
+   },
+   "C295780": {
+    "lcsc": "C295780",
+    "size_mm": [
+     0.6,
+     0.3
+    ],
+    "max_size_mm": [
+     0.63,
+     0.33
+    ],
+    "minimum_gap_mm": 0.2,
+    "source": "Yageo RC0201 body table",
+    "spacing_class": "0201"
+   },
+   "C295785": {
+    "lcsc": "C295785",
+    "size_mm": [
+     0.6,
+     0.3
+    ],
+    "max_size_mm": [
+     0.63,
+     0.33
+    ],
+    "minimum_gap_mm": 0.2,
+    "source": "Yageo RC0201 body table",
+    "spacing_class": "0201"
+   },
+   "C295786": {
+    "lcsc": "C295786",
+    "size_mm": [
+     0.6,
+     0.3
+    ],
+    "max_size_mm": [
+     0.63,
+     0.33
+    ],
+    "minimum_gap_mm": 0.2,
+    "source": "Yageo RC0201 body table",
+    "spacing_class": "0201"
+   },
+   "C295802": {
+    "lcsc": "C295802",
+    "size_mm": [
+     0.6,
+     0.3
+    ],
+    "max_size_mm": [
+     0.63,
+     0.33
+    ],
+    "minimum_gap_mm": 0.2,
+    "source": "Yageo RC0201 body table",
+    "spacing_class": "0201"
+   },
+   "C3230039": {
+    "size_mm": [
+     1.106,
+     0.706
+    ],
+    "max_size_mm": [
+     1.126,
+     0.726
+    ],
+    "minimum_gap_mm": 0.2,
+    "spacing_class": "BGA",
+    "source": "TI TPS22950 SLVSFJ2B pp 4, 21-23. YBH0006-C02 A1 bottom left, NSMD and 75 um stencil",
+    "lcsc": "C3230039"
+   },
+   "C326573": {
+    "lcsc": "C326573",
+    "size_mm": [
+     0.6,
+     0.3
+    ],
+    "max_size_mm": [
+     0.63,
+     0.33
+    ],
+    "minimum_gap_mm": 0.2,
+    "source": "Yageo CC0201 tables 2 and 3, 470 nF X5R 6.3 V, dimension code BA",
+    "spacing_class": "0201"
+   },
+   "C327390": {
+    "lcsc": "C327390",
+    "size_mm": [
+     0.6,
+     0.3
+    ],
+    "max_size_mm": [
+     0.63,
+     0.33
+    ],
+    "minimum_gap_mm": 0.2,
+    "source": "Yageo RC0201 body table",
+    "spacing_class": "0201"
+   },
+   "C327392": {
+    "lcsc": "C327392",
+    "size_mm": [
+     0.6,
+     0.3
+    ],
+    "max_size_mm": [
+     0.63,
+     0.33
+    ],
+    "minimum_gap_mm": 0.2,
+    "source": "Yageo RC0201 body table",
+    "spacing_class": "0201"
+   },
+   "C368809": {
+    "lcsc": "C368809",
+    "size_mm": [
+     1,
+     0.5
+    ],
+    "max_size_mm": [
+     1.15,
+     0.65
+    ],
+    "minimum_gap_mm": 0.2,
+    "source": "CL05A475KP5NRNC section B",
+    "spacing_class": "0402"
+   },
+   "C412888": {
+    "lcsc": "C412888",
+    "size_mm": [
+     2.5,
+     2.0
+    ],
+    "max_size_mm": [
+     2.8,
+     2.3
+    ],
+    "minimum_gap_mm": 0.2,
+    "source": "Chilisin HEI p27"
+   },
+   "C50980": {
+    "lcsc": "C50980",
+    "size_mm": [
+     50.8,
+     5
+    ],
+    "source": "C50980 2.54-2*NP drawing 2026-01-16 p1, n=20 columns, 5.0 ±0.1 width",
+    "max_size_mm": [
+     51.3,
+     5.1
+    ]
+   },
+   "C5187495": {
+    "lcsc": "C5187495",
+    "size_mm": [
+     2.95,
+     1.6
+    ],
+    "max_size_mm": [
+     3.1,
+     1.7
+    ],
+    "minimum_gap_mm": 0.2,
+    "source": "Silergy SY8089/A Rev 0.9A p9, moulded body",
+    "spacing_class": "SOT"
+   },
+   "C5210655": {
+    "lcsc": "C5210655",
+    "size_mm": [
+     2,
+     1.6
+    ],
+    "max_size_mm": [
+     2.1,
+     1.7
+    ],
+    "minimum_gap_mm": 0.2,
+    "source": "YXC YSX211SL 2.0 x 1.6 ±0.1 mm package drawing"
+   },
+   "C5365289": {
+    "lcsc": "C5365289",
+    "size_mm": [
+     14,
+     12
+    ],
+    "max_size_mm": [
+     14.1,
+     12.1
+    ],
+    "minimum_gap_mm": 0.2,
+    "source": "Allwinner H616 rev 1.0 p59 fig 7-2, local axes"
+   },
+   "C57784": {
+    "lcsc": "C57784",
+    "size_mm": [
+     0.6,
+     0.3
+    ],
+    "max_size_mm": [
+     0.63,
+     0.33
+    ],
+    "minimum_gap_mm": 0.2,
+    "source": "Yageo RC0201 body table",
+    "spacing_class": "0201"
+   },
+   "C76932": {
+    "lcsc": "C76932",
+    "size_mm": [
+     0.6,
+     0.3
+    ],
+    "max_size_mm": [
+     0.63,
+     0.33
+    ],
+    "minimum_gap_mm": 0.2,
+    "source": "Murata GRM033R60J224ME15 dimensions",
+    "spacing_class": "0201"
+   },
+   "C77623": {
+    "lcsc": "C77623",
+    "size_mm": [
+     0.6,
+     0.3
+    ],
+    "max_size_mm": [
+     0.63,
+     0.33
+    ],
+    "minimum_gap_mm": 0.2,
+    "source": "Yageo RC0201 body table",
+    "spacing_class": "0201"
+   },
+   "C852211": {
+    "lcsc": "C852211",
+    "size_mm": [
+     0.6,
+     0.3
+    ],
+    "max_size_mm": [
+     0.63,
+     0.33
+    ],
+    "minimum_gap_mm": 0.2,
+    "source": "Yageo RT0201 dimensions and ordering pp 2,5",
+    "spacing_class": "0201"
+   },
+   "C852795": {
+    "lcsc": "C852795",
+    "size_mm": [
+     1,
+     0.5
+    ],
+    "max_size_mm": [
+     1.1,
+     0.55
+    ],
+    "minimum_gap_mm": 0.2,
+    "source": "Yageo RT0402 dimensions and ordering pp 2,5",
+    "spacing_class": "0402"
+   },
+   "C85923": {
+    "lcsc": "C85923",
+    "size_mm": [
+     0.6,
+     0.3
+    ],
+    "max_size_mm": [
+     0.63,
+     0.33
+    ],
+    "minimum_gap_mm": 0.2,
+    "source": "Murata GRM033C71C104KE14-01A pp.1,25, reflow ±0.03 mm row",
+    "spacing_class": "0201"
+   },
+   "C96446": {
+    "lcsc": "C96446",
+    "size_mm": [
+     1.6,
+     0.8
+    ],
+    "max_size_mm": [
+     1.8,
+     1
+    ],
+    "minimum_gap_mm": 0.2,
+    "source": "Samsung CL10A106MA8NRN section B",
+    "spacing_class": "0603"
+   },
+   "C970028": {
+    "lcsc": "C970028",
+    "size_mm": [
+     0.3,
+     0.6
+    ],
+    "source": "Tech Public TPESD0P2RF-02LS p4, long axis vertical",
+    "max_size_mm": [
+     0.35,
+     0.65
+    ]
+   }
+  }
+ },
+ "lands": {
+  "reference": "Maker land patterns. Each carries its own source and sha256",
+  "values": {
+   "Chilisin HEI252012A": {
+    "source": "Chilisin HEI p27, recommended land gap 1.2, span 2.8, width 2.3 mm",
+    "sha256": "28af44397025b2bcd05e878c23eab0933c32f6ac932d79d5d4289196395717ae",
+    "basis": "recommendation",
+    "lands": {
+     "1": {
+      "at": [
+       -1,
+       0
+      ],
+      "size": [
+       0.8,
+       2.3
+      ]
+     },
+     "2": {
+      "at": [
+       1,
+       0
+      ],
+      "size": [
+       0.8,
+       2.3
+      ]
+     }
+    },
+    "bottom_refs": "any"
+   },
+   "Johanson 2450AT07": {
+    "basis": "recommendation",
+    "source": "Johanson 2450AT07A0100001T Rev 4.1 p3, numbered lands 0.25 by 0.30 mm with 0.10 and 0.30 gaps. Local frame at zero rotation.",
+    "sha256": "a674145a8f7ff6bb5fa144655aa2afd716e1a80f1dd172ce9a3c344b40e906ab",
+    "lands": {
+     "1": {
+      "at": [
+       0.3,
+       -0.175
+      ],
+      "size": [
+       0.3,
+       0.25
+      ]
+     },
+     "2": {
+      "at": [
+       -0.3,
+       -0.175
+      ],
+      "size": [
+       0.3,
+       0.25
+      ]
+     },
+     "3": {
+      "at": [
+       -0.3,
+       0.175
+      ],
+      "size": [
+       0.3,
+       0.25
+      ]
+     },
+     "4": {
+      "at": [
+       0.3,
+       0.175
+      ],
+      "size": [
+       0.3,
+       0.25
+      ]
+     }
+    },
+    "bottom_refs": "any"
+   },
+   "Murata GRM033C71C104KE14": {
+    "source": "Murata GRM033C71C104KE14-01A pp.1,25, reflow ±0.03 mm row",
+    "sha256": "6f8977642b0ab8bbf3399206abcb461a0813e444ffb3e508131f1d88d54226d8",
+    "basis": "recommendation",
+    "lands": {
+     "1": {
+      "at": [
+       -0.27,
+       0
+      ],
+      "size": [
+       0.3,
+       0.35
+      ]
+     },
+     "2": {
+      "at": [
+       0.27,
+       0
+      ],
+      "size": [
+       0.3,
+       0.35
+      ]
+     }
+    },
+    "bottom_refs": "any"
+   },
+   "Samsung CL05 015": {
+    "basis": "recommendation",
+    "source": "Samsung CL05A475KP5NRN p34 reflow table 1005 ±0.15, nominal 1.00 × 0.50 mm",
+    "sha256": "ab19449e422226eace0c86ec4a84325030bd9d33c31c2d56801149ea636ee351",
+    "lands": {
+     "1": {
+      "at": [
+       -0.46,
+       0
+      ],
+      "size": [
+       0.52,
+       0.62
+      ]
+     },
+     "2": {
+      "at": [
+       0.46,
+       0
+      ],
+      "size": [
+       0.52,
+       0.62
+      ]
+     }
+    },
+    "bottom_refs": "any"
+   },
+   "Samsung CL05 020 10u": {
+    "source": "Samsung CL05A106MQ5NUNC p33, reflow ±0.20 mm",
+    "sha256": "af768783712071dd7108c21fa94233bb31d22df14c1945bb806f97d5d5dfad73",
+    "basis": "recommendation",
+    "lands": {
+     "1": {
+      "at": [
+       -0.48,
+       0
+      ],
+      "size": [
+       0.535,
+       0.66
+      ],
+      "shape": "roundrect",
+      "corner_ratio": 0.25
+     },
+     "2": {
+      "at": [
+       0.48,
+       0
+      ],
+      "size": [
+       0.535,
+       0.66
+      ],
+      "shape": "roundrect",
+      "corner_ratio": 0.25
+     }
+    },
+    "bottom_refs": "any"
+   },
+   "Samsung CL10 020 10u": {
+    "basis": "recommendation",
+    "source": "Samsung CL10A106MA8NRN p33 reflow table 1608 ±0.20, board selected 25% corner radius",
+    "sha256": "58c0dd5bc062977f460dbbee0e849b67df385ba0a81127b1c2858c4885fba105",
+    "lands": {
+     "1": {
+      "at": [
+       -0.775,
+       0
+      ],
+      "size": [
+       0.825,
+       0.95
+      ],
+      "shape": "roundrect",
+      "corner_ratio": 0.25
+     },
+     "2": {
+      "at": [
+       0.775,
+       0
+      ],
+      "size": [
+       0.825,
+       0.95
+      ],
+      "shape": "roundrect",
+      "corner_ratio": 0.25
+     }
+    },
+    "bottom_refs": "any"
+   },
+   "Silergy SY8089AAC": {
+    "source": "Silergy SY8089/A Rev 0.9A p9, SOT23-5",
+    "sha256": "9865cb2aa2ee42cf0a78a64047c6a998f528b217e4fbf830b0a2aba523a49ccc",
+    "basis": "recommendation",
+    "lands": {
+     "1": {
+      "at": [
+       -0.95,
+       1.2
+      ],
+      "size": [
+       0.55,
+       0.8
+      ]
+     },
+     "2": {
+      "at": [
+       0,
+       1.2
+      ],
+      "size": [
+       0.55,
+       0.8
+      ]
+     },
+     "3": {
+      "at": [
+       0.95,
+       1.2
+      ],
+      "size": [
+       0.55,
+       0.8
+      ]
+     },
+     "4": {
+      "at": [
+       0.95,
+       -1.2
+      ],
+      "size": [
+       0.55,
+       0.8
+      ]
+     },
+     "5": {
+      "at": [
+       -0.95,
+       -1.2
+      ],
+      "size": [
+       0.55,
+       0.8
+      ]
+     }
+    },
+    "bottom_refs": "any"
+   },
+   "TI YBH0006-C02": {
+    "source": "TI TPS22950 SLVSFJ2B pp 4, 21-23. YBH0006-C02 A1 bottom left, NSMD and 75 um stencil",
+    "sha256": "e0f4f5766ba30309af96287e20345b34b38986da59bb0e644bf5401e009c0c66",
+    "basis": "recommendation",
+    "lands": {
+     "A1": {
+      "at": [
+       -0.4,
+       0.2
+      ],
+      "size": [
+       0.2,
+       0.2
+      ],
+      "shape": "circle"
+     },
+     "A2": {
+      "at": [
+       -0.4,
+       -0.2
+      ],
+      "size": [
+       0.2,
+       0.2
+      ],
+      "shape": "circle"
+     },
+     "B1": {
+      "at": [
+       0,
+       0.2
+      ],
+      "size": [
+       0.2,
+       0.2
+      ],
+      "shape": "circle"
+     },
+     "B2": {
+      "at": [
+       0,
+       -0.2
+      ],
+      "size": [
+       0.2,
+       0.2
+      ],
+      "shape": "circle"
+     },
+     "C1": {
+      "at": [
+       0.4,
+       0.2
+      ],
+      "size": [
+       0.2,
+       0.2
+      ],
+      "shape": "circle"
+     },
+     "C2": {
+      "at": [
+       0.4,
+       -0.2
+      ],
+      "size": [
+       0.2,
+       0.2
+      ],
+      "shape": "circle"
+     }
+    },
+    "separate_paste": {
+     "A1": {
+      "at": [
+       -0.4,
+       0.2
+      ],
+      "size": [
+       0.21,
+       0.21
+      ],
+      "shape": "roundrect",
+      "corner_ratio": 0.2380952381
+     },
+     "A2": {
+      "at": [
+       -0.4,
+       -0.2
+      ],
+      "size": [
+       0.21,
+       0.21
+      ],
+      "shape": "roundrect",
+      "corner_ratio": 0.2380952381
+     },
+     "B1": {
+      "at": [
+       0,
+       0.2
+      ],
+      "size": [
+       0.21,
+       0.21
+      ],
+      "shape": "roundrect",
+      "corner_ratio": 0.2380952381
+     },
+     "B2": {
+      "at": [
+       0,
+       -0.2
+      ],
+      "size": [
+       0.21,
+       0.21
+      ],
+      "shape": "roundrect",
+      "corner_ratio": 0.2380952381
+     },
+     "C1": {
+      "at": [
+       0.4,
+       0.2
+      ],
+      "size": [
+       0.21,
+       0.21
+      ],
+      "shape": "roundrect",
+      "corner_ratio": 0.2380952381
+     },
+     "C2": {
+      "at": [
+       0.4,
+       -0.2
+      ],
+      "size": [
+       0.21,
+       0.21
+      ],
+      "shape": "roundrect",
+      "corner_ratio": 0.2380952381
+     }
+    },
+    "mask_margin_mm": {
+     "A1": 0.025,
+     "A2": 0.025,
+     "B1": 0.025,
+     "B2": 0.025,
+     "C1": 0.025,
+     "C2": 0.025
+    },
+    "bottom_refs": "any"
+   },
+   "Yageo RC0201": {
+    "source": "Yageo surface mount resistor mounting guide V10, p4 Table 1, 0201 reflow",
+    "sha256": "591634ace247f61e9c6a263ca1ac98d7672fc163f5e87334c3460956f5c68b7b",
+    "basis": "recommendation",
+    "lands": {
+     "1": {
+      "at": [
+       -0.325,
+       0
+      ],
+      "size": [
+       0.35,
+       0.4
+      ]
+     },
+     "2": {
+      "at": [
+       0.325,
+       0
+      ],
+      "size": [
+       0.35,
+       0.4
+      ]
+     }
+    },
+    "bottom_refs": "any"
+   },
+   "Yageo RT0201": {
+    "source": "Yageo surface mount resistor mounting guide V10, p4 Table 1, 0201 reflow",
+    "sha256": "591634ace247f61e9c6a263ca1ac98d7672fc163f5e87334c3460956f5c68b7b",
+    "basis": "recommendation",
+    "lands": {
+     "1": {
+      "at": [
+       -0.325,
+       0
+      ],
+      "size": [
+       0.35,
+       0.4
+      ]
+     },
+     "2": {
+      "at": [
+       0.325,
+       0
+      ],
+      "size": [
+       0.35,
+       0.4
+      ]
+     }
+    },
+    "bottom_refs": "any"
+   },
+   "Yageo RT0402": {
+    "source": "Yageo chip resistor mounting V10 p4 table 1, 0402 reflow",
+    "sha256": "591634ace247f61e9c6a263ca1ac98d7672fc163f5e87334c3460956f5c68b7b",
+    "basis": "recommendation",
+    "lands": {
+     "1": {
+      "at": [
+       -0.5,
+       0
+      ],
+      "size": [
+       0.5,
+       0.6
+      ]
+     },
+     "2": {
+      "at": [
+       0.5,
+       0
+      ],
+      "size": [
+       0.5,
+       0.6
+      ]
+     }
+    },
+    "bottom_refs": "any"
+   },
+   "Epson TG-3541CE": {
+    "source": "Epson TG-3541CE rev 3.0 p3 recommended footprint. https://download.epsondevice.com/td/pdf/app/TG-3541CE_en.pdf",
+    "sha256": "b91135dedeb584d7c4be31c090b6e85f8ea3bbff24f10ec528bd4a79f604b4b6",
+    "basis": "recommendation",
+    "lands": {
+     "1": {
+      "at": [
+       -1.55,
+       1.0
+      ],
+      "size": [
+       0.7,
+       0.9
+      ]
+     },
+     "2": {
+      "at": [
+       -0.7,
+       1.0
+      ],
+      "size": [
+       0.4,
+       0.9
+      ]
+     },
+     "3": {
+      "at": [
+       0,
+       1.0
+      ],
+      "size": [
+       0.4,
+       0.9
+      ]
+     },
+     "4": {
+      "at": [
+       0.7,
+       1.0
+      ],
+      "size": [
+       0.4,
+       0.9
+      ]
+     },
+     "5": {
+      "at": [
+       1.55,
+       1.0
+      ],
+      "size": [
+       0.7,
+       0.9
+      ]
+     },
+     "10": {
+      "at": [
+       -1.55,
+       -1.0
+      ],
+      "size": [
+       0.7,
+       0.9
+      ]
+     },
+     "9": {
+      "at": [
+       -0.7,
+       -1.0
+      ],
+      "size": [
+       0.4,
+       0.9
+      ]
+     },
+     "8": {
+      "at": [
+       0,
+       -1.0
+      ],
+      "size": [
+       0.4,
+       0.9
+      ]
+     },
+     "7": {
+      "at": [
+       0.7,
+       -1.0
+      ],
+      "size": [
+       0.4,
+       0.9
+      ]
+     },
+     "6": {
+      "at": [
+       1.55,
+       -1.0
+      ],
+      "size": [
+       0.7,
+       0.9
+      ]
+     }
+    },
+    "bottom_refs": "any"
+   }
+  }
+ },
+ "ddr": {
+  "reference": "TI SPRAD06C (AM62x) Table 3-6 LP4_ACRS3 (CK pair 0.75 ps), Table 3-7 LP4_DRS4 (DQS pair 1.5 ps), LP4_ACRS10-14 and LP4_DRS10-13 (5 w to other groups), DRS3 (CK leads DQS). supply_ref_ok false: a DDR net over the DRAM supply plane only is reported, RK3588 hardware design guide 3.4.3.2 item 4. They held for the ten-layer board and are stricter than the pipeline set micron-tn4113-ddr3, which board.critical can only select by name. tools/rescope/ddr_limits.py applies the stricter of both",
+  "values": {
+   "ck_pn": 0.75,
+   "dqs_pn": 1.5,
+   "space_other": 5.0,
+   "ck_leads_dqs": true,
+   "supply_ref_ok": false
+  }
+ },
+ "process": {
+  "reference": "slot_ring_mm: JLCPCB multilayer 1 oz PTH annular ring 0.15 mm minimum, 0.20 mm recommended, https://jlcpcb.com/capabilities/Capabilities?type=1. bga_trace_gap_mm: project heuristic of the ten-layer board. drill_edge: no drill circle may cross the edge of an SMD land",
+  "values": {
+   "slot_ring_mm": 0.15,
+   "slot_ring_target_mm": 0.2,
+   "bga_trace_gap_mm": 0.1,
+   "bgas": {
+    "U1": 284,
+    "UD1": 96
+   }
+  }
+ }
+}

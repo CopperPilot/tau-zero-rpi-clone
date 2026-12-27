@@ -6,6 +6,8 @@ import yaml
 
 from rea_hardware.gates import ddr
 
+from rescope import ddr_limits
+
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -14,7 +16,7 @@ def test_memory_clock_and_address_flight():
     b = ddr.load(ROOT / "hardware/tau-zero-rpi-clone.kicad_pcb")
     spec = yaml.safe_load((ROOT / "rea/spec.yaml").read_text())["electrical"]
     assert spec["ddr_rules"] == "micron-tn4113-ddr3"
-    _, budget = ddr.rules_for(b, spec["ddr_rules"])
+    budget = ddr_limits.rules()[0]
     groups = {g["name"]: g for g in spec["high_speed"]}
     clock = groups["DDR_CK"]
     assert set(clock["nets"]) == {"DDR_CK_P", "DDR_CK_N"}
@@ -32,7 +34,7 @@ def test_memory_clock_and_address_flight():
     p, n = (path(net) for net in clock["nets"])
     assert len(p.vias) == len(n.vias) <= clock["max_vias"]
     assert abs(p.mm - n.mm) <= clock["tolerance_mm"]
-    assert abs(p.ps - n.ps) <= budget["ck_pn"] <= 2
+    assert abs(p.ps - n.ps) <= budget["ck_pn"] <= .75
     reference = (p.ps + n.ps) / 2
     ca = groups["DDR_CA"]["nets"]
     assert len(set(ca)) == len(ca) == 25
@@ -41,6 +43,12 @@ def test_memory_clock_and_address_flight():
     assert "DDR_A15" in ca
     for net in ca:
         assert abs(path(net).ps - reference) <= budget["ca_ck"] <= 44, net
+
+
+def test_kept_limits_on_this_board():
+    """The rows of the ten-layer rule set that are stricter than the DDR3 set of board.ddr."""
+    result = ddr_limits.screen(ddr.load(ROOT / "hardware/tau-zero-rpi-clone.kicad_pcb"))
+    assert result.status in ("PASS", "WARN"), [(f.where, f.message[:120]) for f in result.findings if f.severity == "error"]
 
 
 def test_repaired_memory_tuning_gaps():

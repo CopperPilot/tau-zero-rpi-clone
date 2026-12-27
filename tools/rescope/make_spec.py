@@ -36,8 +36,9 @@ hs = [
     dict(name="DDR_BYTE1", board="main", nets=[f"DDR_DQ{i}" for i in range(8, 16)] + ["DDR_DM1"],
          kind="length_match", tolerance_mm=1.25, impedance_ohm=50.0, max_vias=2, source=src_ddr),
 ]
-hs.append(dict(name="DDR_CTRL", board="main", nets=["DDR_RST_N", "DDR_VREF"], kind="length_match", tolerance_mm=50.0,
-               max_vias=2, source="RESET is static and VREF is a DC reference (H616 guide: VREF 4W from other nets)"))
+hs.append(dict(name="DDR_CTRL", board="main", nets=["DDR_RST_N", "DDR_VREF"], kind="length_match", tolerance_mm=15.0,
+               max_vias=2, source="RESET is static and VREF is a DC reference (H616 guide: VREF 4W from other nets). No matching needed. "
+                                 "15 mm is the limit of the ten-layer board for its slow control nets, kept so that they stay short"))
 keep = [g for g in e["high_speed"] if g["name"] in ("HDMI_TMDS", "USB_DIFF")]
 e["high_speed"] = hs + keep
 b = d["board"]
