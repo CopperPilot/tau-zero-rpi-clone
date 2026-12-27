@@ -1,0 +1,21 @@
+PASS  unmodified inputs
+PASS  WL_REG_ON moved PG18->PG19 (rejected: PG19)
+PASS  SD card detect PF6->PF5 (rejected: cd-gpios)
+PASS  Wi-Fi host-wake PG15->PG14 (rejected: PG14)
+PASS  BT UART RTS/CTS group dropped (rejected: does not mux it)
+PASS  status LED PC13->PC12 (rejected: PC12)
+PASS  PMIC IRQ PC9->PC8 (rejected: PC8)
+PASS  i2c1 on PI7/PI9 (rejected: PI9)
+PASS  DRAM rail range off (1.50 V) (rejected: vdd-dram)
+PASS  pin bank PG on the wrong rail (rejected: vcc-pg-supply)
+PASS  uart5 function typo (uart6) (rejected: no function)
+PASS  spi1 dropped from device tree (rejected: has no device-tree binding)
+PASS  defconfig DCDC3 back to 1100 mV (rejected: DCDC3)
+PASS  defconfig DCDC3 1350 (no such step) (rejected: exact AXP313A step)
+PASS  defconfig DRAM not DDR3 (rejected: not DDR3)
+PASS  DDR_A3/DDR_A4 swapped at the SoC (rejected: ddr:)
+PASS  SDIO CMD and D0 swapped at the SoC (rejected: PG1)
+PASS  WL_REG_ON pin moved to BT_REG_ON net (rejected: PG18)
+PASS  UW1 VBAT moved off +3V3 (rejected: vbat-supply)
+
+19 passed, 0 failed

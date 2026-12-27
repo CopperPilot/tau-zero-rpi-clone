@@ -1,0 +1,391 @@
+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+/*
+ * Tau Zero: Allwinner H616, 512 MB DDR3L (K4B4G1646E, x16), AXP313A on R_I2C,
+ * microSD on SDC0, W25Q128 on SPI0, AP6212 (BCM43438) on SDIO1 + UART1,
+ * Mini-HDMI, USB0 (Type-C, device only), USB1 (Type-C host), USB2/USB3 (24-pin FPC).
+ *
+ * Every pin below is checked against the schematic netlist by
+ * firmware/check_pins.py (it fails on any mismatch). Reference design for the
+ * H616 + AXP313A + DDR3 pieces: upstream sun50i-h618-yuzukihd-chameleon.dts.
+ *
+ * Dropped on this board, so not described here: Ethernet (EPHY pins are only
+ * routed to the FPC), line audio codec, composite video (TV_OUT).
+ */
+
+/dts-v1/;
+
+#include "sun50i-h616.dtsi"
+#include "sun50i-h616-cpu-opp.dtsi"
+
+#include <dt-bindings/gpio/gpio.h>
+#include <dt-bindings/interrupt-controller/arm-gic.h>
+#include <dt-bindings/leds/common.h>
+
+/ {
+	model = "Tau Zero";
+	compatible = "tau,zero", "allwinner,sun50i-h616";
+
+	aliases {
+		mmc0 = &mmc0;
+		mmc1 = &mmc1;
+		serial0 = &uart0;
+		serial1 = &uart1;
+		serial5 = &uart5;
+		i2c0 = &i2c0;
+		i2c1 = &i2c1;
+		i2c2 = &i2c2;
+		spi0 = &spi0;
+		spi1 = &spi1;
+	};
+
+	chosen {
+		stdout-path = "serial0:115200n8";
+	};
+
+	/* +5V: USB-C VBUS of TYPEC1 through the TPS259470A eFuse (U6). */
+	reg_vcc5v: vcc5v {
+		compatible = "regulator-fixed";
+		regulator-name = "vcc-5v";
+		regulator-min-microvolt = <5000000>;
+		regulator-max-microvolt = <5000000>;
+		regulator-always-on;
+	};
+
+	/*
+	 * +3V3: SY8089 buck (U3) from +5V. Its EN pin is pulled up from
+	 * +3V3_VCC_IO (PMIC DLDO1), so DLDO1 must come up first. It feeds the
+	 * SD card, AP6212, SPI NOR and the PG pin bank (VCC_PG).
+	 */
+	reg_vcc3v3: vcc3v3 {
+		compatible = "regulator-fixed";
+		regulator-name = "vcc-3v3";
+		regulator-min-microvolt = <3300000>;
+		regulator-max-microvolt = <3300000>;
+		vin-supply = <&reg_vcc5v>;
+		regulator-always-on;
+	};
+
+	/*
+	 * USB1_VBUS: TPS22950 (U4) from +5V. Its ON pin is not a GPIO: it is
+	 * driven by the TUSB320 ID output through PMOS Q2, so VBUS appears
+	 * only when a device is attached to the Type-C port (TUSB320 PORT
+	 * strapped DFP). Software cannot switch it; described as always-on.
+	 */
+	reg_usb1_vbus: usb1-vbus {
+		compatible = "regulator-fixed";
+		regulator-name = "usb1-vbus";
+		regulator-min-microvolt = <5000000>;
+		regulator-max-microvolt = <5000000>;
+		vin-supply = <&reg_vcc5v>;
+		regulator-always-on;
+	};
+
+	/* HDMI_5V: TPS22950 (U5), ON tied to +3V3_VCC_IO, so on whenever the PMIC is up. */
+	reg_hdmi_5v: hdmi-5v {
+		compatible = "regulator-fixed";
+		regulator-name = "hdmi-5v";
+		regulator-min-microvolt = <5000000>;
+		regulator-max-microvolt = <5000000>;
+		vin-supply = <&reg_vcc5v>;
+		regulator-always-on;
+	};
+
+	/*
+	 * Wi-Fi power sequence. WL_REG_ON (PG18) has a 100k pull-down (R15), so
+	 * the chip is held in reset from power-up. The 32.768 kHz low-power
+	 * clock comes from an external TCXO (Y3, TG-3541CE), not from the SoC,
+	 * so there is no clock in this node. The TCXO needs up to 1 s to start
+	 * (3 s over temperature): the reset line is released only after that
+	 * and the driver then waits another 1000 ms (post-power-on-delay).
+	 */
+	wifi_pwrseq: pwrseq {
+		compatible = "mmc-pwrseq-simple";
+		reset-gpios = <&pio 6 18 GPIO_ACTIVE_LOW>; /* PG18 WL_REG_ON */
+		post-power-on-delay-ms = <1000>;
+	};
+
+	leds {
+		compatible = "gpio-leds";
+
+		/* D2 green through R7 2k. D1 (red) is hard-wired power-on, no GPIO. */
+		led-0 {
+			function = LED_FUNCTION_STATUS;
+			color = <LED_COLOR_ID_GREEN>;
+			gpios = <&pio 2 13 GPIO_ACTIVE_HIGH>; /* PC13 STATUS_LED */
+		};
+	};
+
+	/*
+	 * Mini-HDMI (HDMI1). The H616 HDMI controller and display engine have
+	 * no upstream device tree node or driver yet (U-Boot v2026.10, Linux
+	 * v7.4), so only the connector and its supply can be described. The
+	 * TMDS lanes, DDC (HSCL/HSDA behind Q4/Q5 level shifters), CEC and HPD
+	 * are dedicated U1 pads, not muxable GPIOs.
+	 */
+	hdmi-connector {
+		compatible = "hdmi-connector";
+		type = "c";
+		hdmi-pwr-supply = <&reg_hdmi_5v>;
+	};
+};
+
+&cpu0 {
+	cpu-supply = <&reg_dcdc2>;
+};
+
+&cpu1 {
+	cpu-supply = <&reg_dcdc2>;
+};
+
+&cpu2 {
+	cpu-supply = <&reg_dcdc2>;
+};
+
+&cpu3 {
+	cpu-supply = <&reg_dcdc2>;
+};
+
+&gpu {
+	mali-supply = <&reg_dcdc1>;
+	status = "okay";
+};
+
+/* Header I2C0 (40-pin header 15/22). */
+&i2c0 {
+	status = "okay";
+};
+
+/* Header I2C1 (40-pin header 5/3). */
+&i2c1 {
+	pinctrl-names = "default";
+	pinctrl-0 = <&i2c1_pins>;
+	status = "okay";
+};
+
+/* Header I2C2 (40-pin header 28/27). */
+&i2c2 {
+	pinctrl-names = "default";
+	pinctrl-0 = <&i2c2_pins>;
+	status = "okay";
+};
+
+/* IR receiver input on PH10, brought out on FPC pin 17. */
+&ir {
+	status = "okay";
+};
+
+&mmc0 {
+	bus-width = <4>;
+	cd-gpios = <&pio 5 6 GPIO_ACTIVE_LOW>; /* PF6 SDC0_DET_N, switch to GND */
+	disable-wp;
+	/* Card VDD is +3V3 and cannot be switched to 1.8 V: 3.3 V signalling only. */
+	vmmc-supply = <&reg_vcc3v3>;
+	no-1-8-v;
+	status = "okay";
+};
+
+&mmc1 {
+	bus-width = <4>;
+	mmc-pwrseq = <&wifi_pwrseq>;
+	non-removable;
+	vmmc-supply = <&reg_vcc3v3>;
+	vqmmc-supply = <&reg_vcc3v3>;
+	status = "okay";
+
+	sdio_wifi: wifi@1 {
+		reg = <1>;
+		compatible = "brcm,bcm4329-fmac";
+		interrupt-parent = <&pio>;
+		interrupts = <6 15 IRQ_TYPE_LEVEL_LOW>; /* PG15 WL_WAKE_AP */
+		interrupt-names = "host-wake";
+	};
+};
+
+&pio {
+	vcc-pc-supply = <&reg_dldo1>;	/* VCC_PC <- +3V3_VCC_IO */
+	vcc-pf-supply = <&reg_dldo1>;	/* PF: via VCC_IO */
+	vcc-pg-supply = <&reg_vcc3v3>;	/* VCC_PG <- +3V3 (U1 D7) */
+	vcc-ph-supply = <&reg_dldo1>;	/* PH: via VCC_IO */
+	vcc-pi-supply = <&reg_dldo1>;	/* VCC_PI <- +3V3_VCC_IO */
+
+	i2c1_pins: i2c1-pins {
+		pins = "PI7", "PI8";
+		function = "i2c1";
+	};
+
+	i2c2_pins: i2c2-pins {
+		pins = "PI9", "PI10";
+		function = "i2c2";
+	};
+
+	spi1_cs1_pin: spi1-cs1-pin {
+		pins = "PH9";
+		function = "spi1";
+	};
+
+	uart5_ph_pins: uart5-ph-pins {
+		pins = "PH2", "PH3";
+		function = "uart5";
+	};
+};
+
+/* PMIC AXP313A on R_I2C (PL0 SCK, PL1 SDA). */
+&r_i2c {
+	status = "okay";
+
+	axp313: pmic@36 {
+		compatible = "x-powers,axp313a";
+		reg = <0x36>;
+		#interrupt-cells = <1>;
+		interrupt-controller;
+		interrupt-parent = <&pio>;
+		interrupts = <2 9 IRQ_TYPE_LEVEL_LOW>; /* PC9 PMU_IRQ_N */
+
+		vin1-supply = <&reg_vcc5v>;
+		vin2-supply = <&reg_vcc5v>;
+		vin3-supply = <&reg_vcc5v>;
+
+		regulators {
+			/* +1V8: VCC_PLL, AVCC, HDMI, DRAM PHY 1.8 V. Always on. */
+			reg_aldo1: aldo1 {
+				regulator-always-on;
+				regulator-min-microvolt = <1800000>;
+				regulator-max-microvolt = <1800000>;
+				regulator-name = "vcc1v8";
+			};
+
+			/* +3V3_VCC_IO: pin banks PC/PF/PH/PI, USB, also enables the +3V3 buck. */
+			reg_dldo1: dldo1 {
+				regulator-always-on;
+				regulator-min-microvolt = <3300000>;
+				regulator-max-microvolt = <3300000>;
+				regulator-name = "vcc3v3-io";
+			};
+
+			/* +0V9_VDD_SYS (also VDD_GPU). */
+			reg_dcdc1: dcdc1 {
+				regulator-always-on;
+				regulator-min-microvolt = <810000>;
+				regulator-max-microvolt = <990000>;
+				regulator-name = "vdd-gpu-sys";
+			};
+
+			/* +0V9_VDD_CPU, scaled by the OPP table (0.9 V and up). */
+			reg_dcdc2: dcdc2 {
+				regulator-always-on;
+				regulator-min-microvolt = <810000>;
+				regulator-max-microvolt = <1100000>;
+				regulator-name = "vdd-cpu";
+			};
+
+			/*
+			 * +1V35_VCC_DRAM for the DDR3L chip. The AXP313A DCDC3
+			 * steps are 10 mV up to 1.20 V and 20 mV above, so 1.35 V
+			 * itself does not exist: 1.36 V is the nearest step and
+			 * is inside the DDR3L window (1.283..1.45 V).
+			 */
+			reg_dcdc3: dcdc3 {
+				regulator-always-on;
+				regulator-min-microvolt = <1360000>;
+				regulator-max-microvolt = <1360000>;
+				regulator-name = "vdd-dram";
+			};
+		};
+	};
+};
+
+/* W25Q128JV on SPI0 (PC0 CLK, PC2 MOSI, PC3 CS0, PC4 MISO). WP and HOLD are tied to +3V3. */
+&spi0 {
+	pinctrl-names = "default";
+	pinctrl-0 = <&spi0_pins>, <&spi0_cs0_pin>;
+	status = "okay";
+
+	flash@0 {
+		compatible = "jedec,spi-nor";
+		reg = <0>;
+		spi-max-frequency = <40000000>;
+	};
+};
+
+/* Header SPI1 (40-pin header 23/19/21, CS0 24, CS1 26). */
+&spi1 {
+	pinctrl-names = "default";
+	pinctrl-0 = <&spi1_pins>, <&spi1_cs0_pin>, <&spi1_cs1_pin>;
+	status = "okay";
+};
+
+/* UART0 console: PH0 TX / PH1 RX, 470R series, on 40-pin header pins 8 / 10. */
+&uart0 {
+	pinctrl-names = "default";
+	pinctrl-0 = <&uart0_ph_pins>;
+	status = "okay";
+};
+
+/* AP6212 Bluetooth UART with flow control. */
+&uart1 {
+	pinctrl-names = "default";
+	pinctrl-0 = <&uart1_pins>, <&uart1_rts_cts_pins>;
+	uart-has-rtscts;
+	status = "okay";
+
+	bluetooth {
+		compatible = "brcm,bcm43438-bt";
+		vbat-supply = <&reg_vcc3v3>;
+		vddio-supply = <&reg_vcc3v3>;
+		/* no "lpo" clock: the 32.768 kHz comes from the external TCXO Y3 */
+		shutdown-gpios = <&pio 6 19 GPIO_ACTIVE_HIGH>;		/* PG19 BT_REG_ON */
+		device-wakeup-gpios = <&pio 6 17 GPIO_ACTIVE_HIGH>;	/* PG17 AP_WAKE_BT */
+		host-wakeup-gpios = <&pio 6 16 GPIO_ACTIVE_HIGH>;	/* PG16 BT_WAKE_AP */
+		max-speed = <1500000>;
+	};
+};
+
+/* Header UART5 (40-pin header 11 TX / 13 RX). */
+&uart5 {
+	pinctrl-names = "default";
+	pinctrl-0 = <&uart5_ph_pins>;
+	status = "okay";
+};
+
+/* USB1 (TYPEC2, host), USB2 and USB3 (24-pin FPC, host). USB0 is device only. */
+&ehci1 {
+	status = "okay";
+};
+
+&ehci2 {
+	status = "okay";
+};
+
+&ehci3 {
+	status = "okay";
+};
+
+&ohci1 {
+	status = "okay";
+};
+
+&ohci2 {
+	status = "okay";
+};
+
+&ohci3 {
+	status = "okay";
+};
+
+/*
+ * USB0 is on TYPEC1, which is also the board power input: both CC pins have
+ * 5.1k pull-downs (RP1/RP2, sink only), VBUS goes into the eFuse, and no ID
+ * or VBUS-detect line reaches the SoC. Role switching is therefore not
+ * possible: fixed peripheral mode (also the FEL port).
+ */
+&usbotg {
+	dr_mode = "peripheral";
+	status = "okay";
+};
+
+&usbphy {
+	usb1_vbus-supply = <&reg_usb1_vbus>;
+	usb2_vbus-supply = <&reg_vcc5v>;	/* FPC pin 1 is +5V, not switched */
+	usb3_vbus-supply = <&reg_vcc5v>;
+	status = "okay";
+};

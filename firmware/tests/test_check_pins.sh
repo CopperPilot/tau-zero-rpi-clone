@@ -1,0 +1,87 @@
+#!/usr/bin/env bash
+# Mutation tests for check_pins.py: each case breaks one thing (device tree, defconfig or netlist)
+# and the checker must exit non-zero with the expected message. The unmodified inputs must pass.
+# Usage: tests/test_check_pins.sh   (after build.sh: uses the build dir, the kicad netlist export and out/)
+set -uo pipefail
+FW=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
+BUILD=${TAU_BUILD_DIR:-$FW/../build}; BUILD=$(cd "$BUILD" && pwd)
+TAU_SCH=${TAU_SCH:-$FW/../hardware/tau-zero-rpi-clone.kicad_sch}
+HT=$BUILD/hosttools/bin; [ -d "$HT" ] && PATH=$HT:$PATH
+DTC=$BUILD/obj/u-boot/scripts/dtc/dtc; [ -x "$DTC" ] || DTC=$(command -v dtc)
+W=$BUILD/tmp/mut; rm -rf "$W"; mkdir -p "$W"
+LDTS=$BUILD/src/linux/arch/arm64/boot/dts/allwinner
+PINCTRL=(--pinctrl "$BUILD/src/linux/drivers/pinctrl/sunxi/pinctrl-sun50i-h616.c" --pinctrl "$BUILD/src/linux/drivers/pinctrl/sunxi/pinctrl-sun50i-h616-r.c")
+kicad-cli sch export netlist --format kicadxml -o "$W/net.xml" "$TAU_SCH" >/dev/null 2>&1 || { echo "kicad-cli failed"; exit 2; }
+
+build_dtb() { # in.dts out.dtb
+    cpp -nostdinc -undef -D__DTS__ -x assembler-with-cpp -I "$LDTS" -I "$BUILD/src/linux/include" -o "$W/pp.dts" "$1" 2>/dev/null &&
+    "$DTC" -I dts -O dtb -qq -o "$2" "$W/pp.dts"
+}
+run() { # dtb defconfig netlist [dot-config]
+    python3 -I "$FW/check_pins.py" --netlist "$3" --dtb "$1" --dtc "$DTC" --defconfig "$2" --dot-config "${4:-$FW/out/u-boot.config}" \
+        "${PINCTRL[@]}" --reference-ddr "$FW/data/ref_h616_ddr3_map.csv" 2>&1
+}
+pass=0; failn=0
+expect() { # name expected-substring exit-expected output
+    local name=$1 sub=$2 want=$3 out=$4 rc=$5
+    if [ "$want" = 0 ] && [ "$rc" = 0 ]; then echo "PASS  $name"; pass=$((pass+1)); return; fi
+    if [ "$want" = 1 ] && [ "$rc" != 0 ] && grep -qF -- "$sub" <<<"$out"; then echo "PASS  $name (rejected: $sub)"; pass=$((pass+1)); return; fi
+    echo "FAIL  $name (exit $rc, wanted $want, needle '$sub')"; grep -E "^FAIL" <<<"$out" | head -3; failn=$((failn+1))
+}
+DTS=$FW/u-boot/dts/sun50i-h616-tau-zero.dts; DEF=$FW/u-boot/configs/tau-zero_defconfig
+cp "$DTS" "$W/base.dts"; build_dtb "$W/base.dts" "$W/base.dtb" || { echo "dts build failed"; exit 2; }
+
+out=$(run "$W/base.dtb" "$DEF" "$W/net.xml"); expect "unmodified inputs" "" 0 "$out" $?
+
+dts_case() { # name sed-expr needle
+    sed -E "$2" "$DTS" > "$W/m.dts"; cmp -s "$DTS" "$W/m.dts" && { echo "FAIL  $1 (sed did not change the dts)"; failn=$((failn+1)); return; }
+    if ! build_dtb "$W/m.dts" "$W/m.dtb"; then echo "FAIL  $1 (mutated dts does not compile)"; failn=$((failn+1)); return; fi
+    out=$(run "$W/m.dtb" "$DEF" "$W/net.xml"); expect "$1" "$3" 1 "$out" $?
+}
+dts_case "WL_REG_ON moved PG18->PG19"       's/<&pio 6 18 GPIO_ACTIVE_LOW>/<\&pio 6 19 GPIO_ACTIVE_LOW>/' "PG19"
+dts_case "SD card detect PF6->PF5"          's/cd-gpios = <&pio 5 6/cd-gpios = <\&pio 5 5/' "cd-gpios"
+dts_case "Wi-Fi host-wake PG15->PG14"       's/interrupts = <6 15 /interrupts = <6 14 /' "PG14"
+dts_case "BT UART RTS/CTS group dropped"    's/, <&uart1_rts_cts_pins>//' "does not mux it"
+dts_case "status LED PC13->PC12"            's/gpios = <&pio 2 13 /gpios = <\&pio 2 12 /' "PC12"
+dts_case "PMIC IRQ PC9->PC8"                's/interrupts = <2 9 /interrupts = <2 8 /' "PC8"
+dts_case "i2c1 on PI7/PI9"                  's/pins = "PI7", "PI8";/pins = "PI7", "PI9";/' "PI9"
+dts_case "DRAM rail range off (1.50 V)"     's/regulator-(min|max)-microvolt = <1360000>/regulator-\1-microvolt = <1500000>/' "vdd-dram"
+dts_case "pin bank PG on the wrong rail"    's/vcc-pg-supply = <&reg_vcc3v3>/vcc-pg-supply = <\&reg_dldo1>/' "vcc-pg-supply"
+dts_case "uart5 function typo (uart6)"      's/function = "uart5"/function = "uart6"/' "no function"
+dts_case "spi1 dropped from device tree"    '/^&spi1 \{/,/^\};/ s/status = "okay"/status = "disabled"/' "has no device-tree binding"
+
+defcase() { # name sed needle
+    sed -E "$2" "$DEF" > "$W/m.defconfig"; cmp -s "$DEF" "$W/m.defconfig" && { echo "FAIL  $1 (sed no-op)"; failn=$((failn+1)); return; }
+    sed -E "$2" "$FW/out/u-boot.config" > "$W/m.config"   # same edit in the resolved .config
+    out=$(run "$W/base.dtb" "$W/m.defconfig" "$W/net.xml" "$W/m.config"); expect "$1" "$3" 1 "$out" $?
+}
+defcase "defconfig DCDC3 back to 1100 mV"   's/CONFIG_AXP_DCDC3_VOLT=1360/CONFIG_AXP_DCDC3_VOLT=1100/' "DCDC3"
+defcase "defconfig DCDC3 1350 (no such step)" 's/CONFIG_AXP_DCDC3_VOLT=1360/CONFIG_AXP_DCDC3_VOLT=1350/' "exact AXP313A step"
+defcase "defconfig DRAM not DDR3"           's/CONFIG_SUNXI_DRAM_H616_DDR3_1333=y/CONFIG_SUNXI_DRAM_H616_LPDDR4=y/' "not DDR3"
+
+netcase() { # name python-expr needle
+    python3 -I - "$W/net.xml" "$W/mnet.xml" "$2" <<'PY'
+import sys, xml.etree.ElementTree as ET
+src, dst, spec = sys.argv[1:4]
+t = ET.parse(src); root = t.getroot()
+kind, a, b = spec.split(":")
+nets = {n.get("name"): n for n in root.find("nets")}
+if kind == "swapu1":      # swap the U1 pin membership of two nets
+    na, nb = nets[a], nets[b]
+    pa = [x for x in na if x.get("ref") == "U1"][0]; pb = [x for x in nb if x.get("ref") == "U1"][0]
+    na.remove(pa); nb.remove(pb); na.append(pb); nb.append(pa)
+elif kind == "move":      # move ref.pin from its net to net b   (a = ref.pin)
+    ref, pin = a.split(".")
+    for n in root.find("nets"):
+        for x in list(n):
+            if x.get("ref") == ref and x.get("pin") == pin:
+                n.remove(x); nets[b].append(x)
+t.write(dst)
+PY
+    out=$(run "$W/base.dtb" "$DEF" "$W/mnet.xml"); expect "$1" "$3" 1 "$out" $?
+}
+netcase "DDR_A3/DDR_A4 swapped at the SoC"  "swapu1:DDR_A3:DDR_A4" "ddr:"
+netcase "SDIO CMD and D0 swapped at the SoC" "swapu1:WL_SDIO_CMD:WL_SDIO_D0" "PG1"
+netcase "WL_REG_ON pin moved to BT_REG_ON net" "swapu1:WL_REG_ON:BT_REG_ON" "PG18"
+netcase "UW1 VBAT moved off +3V3"            "move:UW1.9:+3V3_VCC_IO" "vbat-supply"
+echo; echo "$pass passed, $failn failed"; [ "$failn" = 0 ]
