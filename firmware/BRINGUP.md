@@ -142,7 +142,7 @@ Then `boot.scr` drives WL_REG_ON/BT_REG_ON low, sleeps 1 s and boots `/Image` wi
 2. Stress from FEL, no OS needed (DRAM is initialised by the SPL only): 
    `sunxi-fel spl out/u-boot-sunxi-with-spl.bin`, then loop: `head -c 67108864 /dev/urandom > p; sunxi-fel write 0x40000000 p;
    sunxi-fel read 0x40000000 67108864 q; cmp p q` for offsets 0x40000000 + n x 64 MiB up to 0x5fffffff.
-3. In Linux: `memtester 400M 5`, plus a CPU+GPU+USB load while watching the +1V35 rail with the scope.
+3. In Linux: `memtester 400M 5`, plus a CPU+USB load while watching the +1V35 rail with the scope.
 4. Training. `CONFIG_DRAM_SUNXI_TPR10=0xf83438` makes SPL run all four steps at every boot. Bits, from
    `arch/arm/include/asm/arch-sunxi/dram_sun50i_h616.h`:
 

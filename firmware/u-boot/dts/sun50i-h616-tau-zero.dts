@@ -179,9 +179,13 @@
 	temperature = <105000>;
 };
 
+/*
+ * GPU off: Allwinner gives 1.6 A for SYS plus GPU and DCDC1 has 1.5 A. The
+ * H616 has no display driver upstream, so nothing on screen is lost.
+ */
 &gpu {
 	mali-supply = <&reg_dcdc1>;
-	status = "okay";
+	status = "disabled";
 };
 
 /* Header I2C0 (40-pin header 15/22). */
