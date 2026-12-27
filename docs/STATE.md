@@ -6,6 +6,7 @@ Fallback tag: `fallback-84fc3205` (board A).
 | Board | Open | DRC errors | Notes |
 |---|---|---|---|
 | D `d1/best` 23:11 | **14** (other 13, HDMI 1) | 0 | old schematic, 3313 stackup; about 9 are dropped-feature balls (agent's count); board.ddr 57 at 18 open (agent) |
+| D synced `d1/best_sync` | 57 (power 36, other 19, HDMI 1 = HHPD, DDR 1 = VREF test pad) | 0 | **new schematic + 1080A**; TMDS, DDR signals, USB, SD connected. Agent's gates: board.ddr 14 (6 plane, 6 spacing, 2 via count), board.high_speed 10 (USB 100-114 ohm). C44 and CW29 still off-board; header pin swaps need schematic + firmware edits and a boot-pin check (PC1/PC10/PC14) |
 | M `m1/best2` 23:15 | 35 (power 5, SD 3, HDMI 1 = SCL, other 26) | 0 | rebuilt base, 1080A widths; antenna window clear, CPU neck fixed; board.ddr 10 (agent); 640e13b schematic not synced yet. The earlier 48-open save, with all critical nets closed, is in `m1/best2/prev_48open` |
 | A 84fc3205 | 22 | 0 | table below |
 
