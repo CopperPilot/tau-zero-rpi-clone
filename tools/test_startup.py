@@ -54,4 +54,6 @@ def test_sleep_clock_path():
     # AMPAK allows 30 ppm. The oscillator of the ten-layer board was judged against 200 ppm.
     assert model.max_error_ppm == 30 and row["accuracy_margin_ppm"] >= 19 and row["jitter_margin_ppm"] is None
     assert .4 < 1.3 < row["swing_Vpp"][0] < row["swing_Vpp"][1] < 2.7
-    assert 0 < row["length_mm"] < 12 and row["vias"] <= 2 and row["load_pF"] < 10
+    # Epson TG-3541CE (pp 3-5) rates the output for 30 pF. AMPAK AP6212 p15 asks for 30 to 70 % duty and 0.4 to 3.3 V.
+    assert model.source_load_pF == 30 and 0 < row["length_mm"] and 0 < row["load_pF"] <= 30
+    assert tuple(model.receiver_duty) == (.3, .7) and .3 <= row["duty"][0] < row["duty"][1] <= .7

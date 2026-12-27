@@ -68,7 +68,7 @@ def test_memory_address_clearance_at_t17():
 
 
 def test_dq7_retune_and_escape():
-    """Protect flight and spacing gained at N5. This is a layout regression limit. rescope/same_net.py holds the folds."""
+    """The DQ to DQS budget of the byte (Micron TN-41-13), and no thin or close copper. tools/rescope/same_net.py holds the folds."""
     from rea_hardware import route_gaps
 
     board = ROOT / "hardware/tau-zero-rpi-clone.kicad_pcb"
@@ -79,7 +79,7 @@ def test_dq7_retune_and_escape():
     assert not model.land_errors
     assert all(item and len(item.paths) == 1 for item in (dq7, strobe_p, strobe_n))
     assert len(dq7.vias) <= 2
-    assert abs(dq7.ps - (strobe_p.ps + strobe_n.ps) / 2) <= .5
+    assert abs(dq7.ps - (strobe_p.ps + strobe_n.ps) / 2) <= ddr_limits.rules()[0]["dq_dqs"] <= 22
     assert dq7.mm <= 16.
     report = route_gaps.inspect(board, width_mm=.1, gap_mm=.102)
     hits = [row for row in report["findings"]

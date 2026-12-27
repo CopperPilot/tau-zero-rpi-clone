@@ -28,7 +28,12 @@ def test_local_bypass_and_phy_land_escapes():
         side = "B.Cu" if part.on("B.Cu") else "F.Cu"
         assert by_number[ref + ".2"].net == "GND"
         traces = [s for s in board.tracks if s.net == part.net]
-        assert traces and sum(math.dist(s.a, s.b) for s in traces) < .51
+        length = sum(math.dist(s.a, s.b) for s in traces)
+        if ref in ("CS9", "CS10"):
+            # Allwinner H616 Hardware Design Guide V1.0 section 2.7 (PDF p18): VRA1 and VRA2 at most 300 mil long and 10 mil wide or more.
+            assert 0 < length <= 7.62 and min(s.w for s in traces) >= .25, (ref, length, {s.w for s in traces})
+        else:  # the guide names no limit for AC_VRA1 and DXLDO_OUT
+            assert 0 < length < .51, (ref, length)
         # One via in the land behind the ball. A part on the face of the SoC needs none.
         vias = [v for v in board.vias if v.net == part.net]
         assert len(vias) == (0 if ball.on(side) else 1), ref

@@ -1,0 +1,29 @@
+{
+ "reference": "JLCPCB, Minimum Spacing Requirements for SMD Components, updated 9 Sep 2026, https://jlcpcb.com/help/article/minimum-spacing-for-smd-components. The table gives recommended minimums for assembly, inspection and rework. A pair below it fails unless it is listed here. A listed pair still has to keep minimum_mm, which is another value of the same table",
+ "groups": [
+  {
+   "minimum_mm": 0.25,
+   "minimum_from": "chip 1206 to a smaller chip",
+   "reason": "Switching loop or output capacitor of a buck converter. The 1.0 mm row would add at least 0.7 mm to the loop. Price: no rework nozzle fits round the converter without heating these parts",
+   "pairs": [["LP1", "U2"], ["LP2", "U2"], ["LP3", "U2"], ["LW1", "UW1"], ["CW22", "UW1"]]
+  },
+  {
+   "minimum_mm": 0.25,
+   "minimum_from": "chip 1206 to a smaller chip",
+   "reason": "Bypass capacitor of the part it stands next to. The 1.0 mm row would add loop inductance. Price: it has to be removed before the part can be reworked",
+   "pairs": [["CU4", "U4"], ["CP27", "U4"], ["CC8", "U5"], ["CW25", "UW1"], ["CS4", "U1"], ["CP8", "U1"]]
+  },
+  {
+   "minimum_mm": 0.25,
+   "minimum_from": "chip 1206 to a smaller chip",
+   "reason": "Crystal load or series part of the radio module's 26 MHz oscillator. Its track has to stay short. Price: as for the bypass capacitors",
+   "pairs": [["CW20", "UW1"], ["CW21", "UW1"], ["RW20", "UW1"]]
+  },
+  {
+   "minimum_mm": 1.5,
+   "minimum_from": "BGA to QFN",
+   "reason": "SoC and DRAM. The routed memory cluster fixes their distance, 1.985 mm against 2.0. Price: 0.015 mm less room for a rework nozzle",
+   "pairs": [["U1", "UD1"]]
+  }
+ ]
+}

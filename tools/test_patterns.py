@@ -38,7 +38,22 @@ def test_classified_assembly_coverage():
     assert len(set(spacing["evaluated_refs"])) == spacing["checked"] >= 162
     assert set(cfg.land_patterns["Yageo RC0201"].parts) <= set(spacing["evaluated_refs"])
     assert "U3" in spacing["evaluated_refs"]
-    assert len(spacing["pairs"]) <= 39
+    assert not unreviewed(spacing["pairs"])
+
+
+def unreviewed(pairs):
+    """Pairs under the JLCPCB table that rea/assembly-pairs.json does not list, or lists with a larger minimum."""
+    root = Path(__file__).resolve().parents[1]
+    groups = json.loads((root / "rea/assembly-pairs.json").read_text())["groups"]
+    listed = {tuple(sorted(pair)): g["minimum_mm"] for g in groups for pair in g["pairs"]}
+    assert len(listed) == sum(len(g["pairs"]) for g in groups) and all(g["reason"] and g["minimum_mm"] >= .25 for g in groups)
+    return [(*p["refs"], p["gap_mm"], p["recommended_mm"]) for p in pairs if p["gap_mm"] < listed.get(tuple(p["refs"]), 9)]
+
+
+def test_only_reviewed_pairs_may_be_under_the_table():
+    row = dict(refs=["LP1", "U2"], gap_mm=.3, recommended_mm=1.0)
+    assert not unreviewed([row])
+    assert unreviewed([row | {"gap_mm": .24}]) and unreviewed([row | {"refs": ["R44", "U4"]}])
 
 
 def test_typec_retention_slots_and_mask_spacing():

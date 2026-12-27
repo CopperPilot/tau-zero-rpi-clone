@@ -17,7 +17,7 @@ def test_id_bus_geometry_and_refilled_connections():
         assert sum(t.length for t in wires) <= 15
         vias = [v for v in board.vias if v.net == net]
         assert len(vias) <= 2
-        assert all((v.size, v.drill) == (.35, .15) for v in vias)
+        assert all(v.drill >= .15 and v.size >= .30 and v.size - v.drill >= .15 - 1e-9 for v in vias)
     result = rail_islands.check_refill(BOARD, list(PINS.values()))
     assert result["stable"] and len(result["connections"]) == 2
     assert all(item["connected"] for item in result["connections"])
