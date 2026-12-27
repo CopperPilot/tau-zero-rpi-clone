@@ -337,15 +337,15 @@ def mlcc(old):
     buck = next(r for r in (req.get("CW22"), req.get("CW3")) if r)
     vbat = next(r for r in (req.get("CW23"), req.get("CW2")) if r)
     cu = req["CC7"]
-    parts["C59461"] = dict(
-        source="Samsung CL10A226MQ8NRNC typical DC bias data, product.samsungsem.com/mlcc/CL10A226MQ8NRN.do, 0.5 Vrms at "
+    parts["C86295"] = dict(
+        source="Samsung CL10A226MP8NUNE typical DC bias data, product.samsungsem.com/mlcc/CL10A226MP8NUN.do, 0.5 Vrms at "
                "120 Hz. Retention rounded down.", basis="typical",
-        sha256="9850d80e26268b1a5ef43c6527c3f5569f4c96223a63762a9e2822d767e1ee58", mpn="CL10A226MQ8NRNC", rated_V=6.3,
-        nominal_uF=22, tolerance=.2, bias=[[0, 1], [1, .89], [2, .66], [3, .48], [3.3, .435], [3.6, .405], [4, .365],
-                                           [5, .285], [6, .23], [6.3, .215]])
+        sha256="d96a7650f85c21dc1da4ba6af0b04cd1d6afc973ae482e2f7e0be3a148a75ed2", mpn="CL10A226MP8NUNE", rated_V=10,
+        nominal_uF=22, tolerance=.2, bias=[[0, 1], [1, .91], [2, .695], [3, .52], [3.3, .475], [3.6, .435], [4, .395],
+                                           [5, .31], [6, .25], [8, .175], [10, .13]])
     rows = {
         "CW22": {**buck, "nets": [RADIO + "WL_BUCK_OUT", "GND"], "anchors": ["UW1.23", "UW1.20"]},
-        "CW23": {**vbat, "lcsc": "C59461", "nominal_uF": 22, "anchors": ["UW1.9", "UW1.3"]},
+        "CW23": {**vbat, "lcsc": "C86295", "nominal_uF": 22, "anchors": ["UW1.9", "UW1.3"]},
         "CC7": cu, "CU4": {**cu, "anchors": ["U4.B1", "U4.C1"]}}
     return dict(parts={r["lcsc"]: parts[r["lcsc"]] for r in rows.values()}, requirements=rows)
 

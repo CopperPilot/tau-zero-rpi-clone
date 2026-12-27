@@ -9636,12 +9636,12 @@
           ]
         ]
       },
-      "C59461": {
-        "source": "Samsung CL10A226MQ8NRNC typical DC bias data, product.samsungsem.com/mlcc/CL10A226MQ8NRN.do, 0.5 Vrms at 120 Hz. Retention rounded down.",
+      "C86295": {
+        "source": "Samsung CL10A226MP8NUNE typical DC bias data, product.samsungsem.com/mlcc/CL10A226MP8NUN.do, 0.5 Vrms at 120 Hz. Retention rounded down.",
         "basis": "typical",
-        "sha256": "9850d80e26268b1a5ef43c6527c3f5569f4c96223a63762a9e2822d767e1ee58",
-        "mpn": "CL10A226MQ8NRNC",
-        "rated_V": 6.3,
+        "sha256": "d96a7650f85c21dc1da4ba6af0b04cd1d6afc973ae482e2f7e0be3a148a75ed2",
+        "mpn": "CL10A226MP8NUNE",
+        "rated_V": 10,
         "nominal_uF": 22,
         "tolerance": 0.2,
         "bias": [
@@ -9651,39 +9651,43 @@
           ],
           [
             1,
-            0.89
+            0.91
           ],
           [
             2,
-            0.66
+            0.695
           ],
           [
             3,
-            0.48
+            0.52
           ],
           [
             3.3,
-            0.435
+            0.475
           ],
           [
             3.6,
-            0.405
+            0.435
           ],
           [
             4,
-            0.365
+            0.395
           ],
           [
             5,
-            0.285
+            0.31
           ],
           [
             6,
-            0.23
+            0.25
           ],
           [
-            6.3,
-            0.215
+            8,
+            0.175
+          ],
+          [
+            10,
+            0.13
           ]
         ]
       },
@@ -9776,7 +9780,7 @@
       },
       "CW23": {
         "source": "CYW43438 002-14796 Table 35, component selection and residual capacitance, conservative engineering operating point",
-        "lcsc": "C59461",
+        "lcsc": "C86295",
         "electrodes": [
           "1",
           "2"

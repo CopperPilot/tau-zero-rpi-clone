@@ -75,6 +75,11 @@ Parts below are in JLC assembly stock on 27 Dec 2026. The layout must be synced 
 - LPO at UW1.24: 2.04 to 2.13 V pk-pk against 0.4 to 3.3 V (A p15). Start-up: 1.6 V comes about 5 ms later, against the 3 s start-up time.
 - Remaining condition: Epson asks for VCC = GND for 10 s after power-off (p6). A quick off and on can still miss the reset.
 
+### CW23: 22 uF 6.3 V -> 22 uF 10 V, same 0603 land
+- The 10 V is in Cypress CYW43438 002-14796 Rev O p74 Table 35 (core buck, SR_VDDBATP5V pin): "ceramic, X5R, 0603, ESR < 30 mOhm at 4 MHz, 4.7 uF +/-20 %, 10V", with at least 0.672 uF left after bias, temperature and ageing. AP6212 pin 9 (VBAT) feeds that pin, and AMPAK gives no rating of its own, so it stands.
+- The old part was not overstressed (3.39 V on 6.3 V). It only missed the specified rating.
+- Change: **CW23 = CL10A226MP8NUNE, C86295** (stock 693193), 22 uF 10 V X5R 0603. 9.6 uF nominal at 3.6 V (was 9.0). C41, C43 and CW25 keep C59461: they are not that capacitor.
+
 ## Conditions, not schematic changes
 - Supply: a 5 V / 3 A USB-C source. Never feed the header or FPC +5V while relying on board protection.
 - Heat: unthrottled full load fails in the model (about 130 C at 25 C air). Use a heatsink or frequency cap, and measure SoC power.
