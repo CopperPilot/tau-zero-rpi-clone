@@ -6,7 +6,7 @@ Fallback tag: `fallback-84fc3205` (board A).
 | Board | Open | DRC errors | Notes |
 |---|---|---|---|
 | D `d1/best` 23:11 | **14** (other 13, HDMI 1) | 0 | old schematic, 3313 stackup; about 9 are dropped-feature balls (agent's count); board.ddr 57 at 18 open (agent) |
-| D synced `d1/best_sync` | 57 (power 36, other 19, HDMI 1 = HHPD, DDR 1 = VREF test pad) | 0 | **new schematic + 1080A**; TMDS, DDR signals, USB, SD connected. Agent's gates: board.ddr 14 (6 plane, 6 spacing, 2 via count), board.high_speed 10 (USB 100-114 ohm). C44 and CW29 still off-board; header pin swaps need schematic + firmware edits and a boot-pin check (PC1/PC10/PC14) |
+| D synced `d1/best_sync` 01:06 | 47 (power 7, HDMI 2, USB 1, DDR 1, other 36) | 0 | **new schematic + 1080A**, all parts on the board (agent). Earlier gates: board.ddr 14, board.high_speed 10. USB vias 3-6 per line (limit 2). Header pin swaps need schematic + firmware edits and a boot-pin check (PC1/PC10/PC14) |
 | M `m1/best2` 23:15 | 35 (power 5, SD 3, HDMI 1 = SCL, other 26) | 0 | rebuilt base, 1080A widths; antenna window clear, CPU neck fixed; board.ddr 10 (agent); 640e13b schematic not synced yet. The earlier 48-open save, with all critical nets closed, is in `m1/best2/prev_48open` |
 | A 84fc3205 | 22 | 0 | table below |
 
@@ -70,6 +70,9 @@ Applied on branch fab/schematic. List and reasons: [electrical/CHANGES.md](fab/e
 - 28 Dec: **waiver 2 accepted**: DDR may be referenced to an unbroken +1V35 plane (Allwinner guide s2.4 p16). The guide is at `/media/NG/hs-routing-2026-12-04/r11/guide.pdf`; copyrighted, do not commit it.
 - 28 Dec: limits frozen from the old layout: sourced replacements agreed in principle; each looser one needs its own line in WAIVERS.md before use. First settle JLC's "same-net track spacing 0.25 mm" entry: a JLC limit is never waived, and it could affect meanders.
 - 28 Dec: firmware CPU cap 1008 MHz, 105 C shutdown and GPU off by default agreed (fab/checks2, not reviewed or merged). With every load at its peak +5V is still 4.690 V at 150 mOhm, so the supply is to be specified as 5.1 V / 3 A; needs a source and a waiver line. RE2 1.27k under study for more headroom at the input limit within the 3 A ceiling.
+
+- 28 Dec: **JLC same-net track spacing 0.25 mm is binding** (capability page, "Traces", no condition; read by two agents). DDR meanders inherited from the reference break it: M 179 parallel runs / 44.6 mm / 19 nets, D 181 / 45.5 mm / 22 nets. Plan: drop meanders where the working reference's looser matching allows (its worst DQ-DQS 43.1 ps, CA-CK 80.1 ps, 720 MHz), redraw the rest at 0.25 mm. Planning ceilings 35 ps and 70 ps; waiver lines only from the final measured values. M plans it, D copies it. Until then "board.ddr 2 errors" on M does not count this fault.
+- 28 Dec: RE2 1.27k 0.5 % (C851667), 2.30-2.96 A, on fab/checks2 (under review, not merged). 5 V floor OPEN: 4.52 V at the low end (-5 %) of a Raspberry Pi 15 W supply against 4.75 V; path model and per-user floors being recomputed.
 
 ## Schematic findings
 - Applied and merged: Y3 supply slowed with RW22 10k + CW27 1 uF on net WL_LPO_VCC (Epson fastest rise 1 ms/V, +3V3 gives 0.36); CW23 -> 22 uF 10 V C86295; Y3 and RE2 maker lands. Boards must re-sync these.
