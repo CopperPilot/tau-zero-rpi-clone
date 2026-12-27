@@ -37,6 +37,11 @@ Fallback tag: `fallback-84fc3205` (board A).
 | W1 | electrical | tables per brief | netlist + datasheets ([tables](fab/electrical/TABLES.md)) | - | 5 blockers: 1.8 V pins pulled to 3.3 V (RESET, PMIC I2C), U7 stock 4, 26 MHz crystal +-30 ppm, AXP313A power-on defaults, bring-up access |
 | SCH1 | schematic | apply all of it at once | branch fab/schematic in `/media/NG/tau-fab/sch` | - | **applied**: ERC 0; firmware rebuilt with full DRAM training, pin check and 21/21 mutations pass; `sync_board.py` tested on a copy (parity 0). Board not synced |
 
+| T2 | checks | layout checks still describe the old schematic and front-side parts | branch fab/checks (17df474, 0e35e18), tests follow pins and faces | - | written, **under independent review, not merged**. Synced unrouted scratch board: 13 failed / 35 passed. Findings for the layout: CS9.2 0.047 mm from a track (needs 0.10), five control routes 0.004-0.05 mm over budget and SD spread 136.05 of 136 ps on 1080A, In2 USB pair ~100 ohm (needs ~0.12 mm tracks). rea/critical.json still ten-layer: being rebuilt |
+
+## Decisions
+- 27 Dec: RE2 back to 1.33k (C166360). 1.21k allowed 3.127 A worst case against the 3 A ceiling; 1.33k tops out at 2.76 A. The ceiling is unchanged. Revert in progress on fab/checks.
+
 ## Schematic change set
 Applied on branch fab/schematic. List and reasons: [electrical/CHANGES.md](fab/electrical/CHANGES.md); DRAM rail decision: [electrical/DCDC3.md](fab/electrical/DCDC3.md).
 - Next: run `tools/rescope/sync_board.py` on the winning layout, then place the new parts. Layout checks that still name EPHY, LINEOUT, TV_OUT, ED16, ED18, RS2 or J1.13/.20/.22/.23 need those entries removed (`tools/rescope/control_paths.py`, `tools/test_*_6l.py`, `tools/check_pinmaps.py`, `tools/power_screen.py`).
