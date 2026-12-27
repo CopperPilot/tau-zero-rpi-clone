@@ -1,0 +1,20 @@
+{
+ "0": {
+  "DDR_DQ1": "DDR_DQ4",
+  "DDR_DQ2": "DDR_DQ3",
+  "DDR_DQ3": "DDR_DQ7",
+  "DDR_DQ4": "DDR_DQ2",
+  "DDR_DQ5": "DDR_DQ6",
+  "DDR_DQ6": "DDR_DQ1",
+  "DDR_DQ7": "DDR_DQ5"
+ },
+ "1": {
+  "DDR_DQ9": "DDR_DQ13",
+  "DDR_DQ10": "DDR_DQ10",
+  "DDR_DQ11": "DDR_DQ12",
+  "DDR_DQ12": "DDR_DQ14",
+  "DDR_DQ13": "DDR_DQ11",
+  "DDR_DQ14": "DDR_DQ9",
+  "DDR_DQ15": "DDR_DQ15"
+ }
+}

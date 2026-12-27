@@ -220,3 +220,23 @@ channel on In2/B, or round the ends of UD1. The other 25 end on the west columns
 x 164.6-166.6 on In2/B (TF1's contacts wall off F.Cu there). Each half routes alone (23/24, 26/26); together they
 need the same In2/B crossing, and with DDR 3W spacing and the 2-via budget per byte net the sequential router fills
 it in an order that blocks the other half. Images: `p6/rh1-{F,In2,B}.Cu.png` (41/49, 0 DRC).
+
+### P6c: DQ swaps within bytes, then CA remap (27 Dec, scratch)
+
+Driver check (U-Boot `drivers/ram/sunxi/dram_sun50i_h616.c`): read calibration uses the DRAM's MPR pattern (on
+every DQ), read/write training and per-bit deskew run per physical PHY bit, and there is no DQ map register, so a
+swap within a byte is invisible to them. Write leveling is reported only on DDR3's prime DQs (DQ0 lower, DQ8
+upper), so those two stay in place; DQS and DM are untouched.
+
+| step | ordering measure | DDR alone (of 49) |
+|---|---|---|
+| none (v405) | straight-line crossings 238 (bytes 58) | 41, DRC 0 |
+| 1a: DQ swaps chosen for fewest crossings (`swaps/dq-swaps-crossings.json`) | 221 (bytes 41; within byte 19 to 9 and 25 to 13) | 39 |
+| 1b: DQ swaps chosen for gap order (`swaps/dq-swaps-order.json`) | 225 (bytes 45) | 41 |
+| 2: + CA remap through U-Boot (21 signals, `swaps/ca-remap-assign.json`) | CA 174 to 47 | 35 |
+| 2, bytes routed before CA | | 39 (remap) / 37 (no remap) |
+
+WE_N, BA2, A9 and A10 fail in every run without the remap. With it, CA routes almost entirely (BA0 and ODT, which
+the crossbar cannot move, fail) but its straighter routes fill UD1's surroundings down to row H on In2 and F.Cu
+(`p6/rx1-ca.png`), and byte 0 then has no way in. Neither step reaches 49/49. The schematic, U-Boot and the real
+board are unchanged.
