@@ -65,6 +65,8 @@ Applied on branch fab/schematic. List and reasons: [electrical/CHANGES.md](fab/e
 
 - 27 Dec: **waiver 1 accepted**: DDR CA length spread 2.5 -> 10.0 mm, ps limit kept (docs/WAIVERS.md). BYTE0 (6.50 mm; reference 3.12 on that byte, 6.22 on its worst) and BYTE1 (1.72 of 1.25) are **not** waived: one time-limited copper attempt first.
 
+- 28 Dec 00:07: firmware built from merged commit 5f2d3a3 in a scratch copy (cached sources and toolchain): exit 0, check_pins.py passed, 0 errors, 1 warning (DCDC1 / +0V9_VDD_SYS runs at the PMIC default; measure before first boot).
+
 ## Schematic findings
 - Applied and merged: Y3 supply slowed with RW22 10k + CW27 1 uF on net WL_LPO_VCC (Epson fastest rise 1 ms/V, +3V3 gives 0.36); CW23 -> 22 uF 10 V C86295; Y3 and RE2 maker lands. Boards must re-sync these.
 - OPEN: 5 W load case fails at 150 mOhm (4.716 V against 4.75 V). A 1008 MHz / 0.95 V CPU cap passes by about 4 mV, but not with every load at peak. Needs a firmware cap (not implemented) and a decision on simultaneous loads.
