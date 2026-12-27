@@ -5,10 +5,11 @@ from pathlib import Path
 
 from rea_hardware import rail_islands
 
+# Y3 is the Epson TG-3541CE: 1 OE, 2 VCC and 3 TEST on +3V3, 5, 7, 8 TEST and 9 GND on GND, 4 OUT.
 REQUIRED = {
-    "L2.2": ["UW1.9", "UW1.22", "Y3.1", "Y3.4", "U1.D7", "C12.1", "R5.1", "RW4.1", "RW5.1"],
-    "Y3.2": ["RW10.2", "RW21.2", "R15.2", "C12.2"],
-    "Y3.3": ["RW9.1"],
+    "L2.2": ["UW1.9", "UW1.22", "Y3.1", "Y3.2", "Y3.3", "CW27.1", "U1.D7", "C12.1", "R5.1", "RW4.1", "RW5.1"],
+    "Y3.9": ["Y3.5", "Y3.7", "Y3.8", "CW27.2", "RW10.2", "RW21.2", "R15.2", "C12.2"],
+    "Y3.4": ["RW9.1"],
     "RW9.2": ["UW1.24", "RW10.1"],
     "U1.A2": ["UW1.12", "R15.1"],
     "U1.B2": ["UW1.34", "RW21.1"],

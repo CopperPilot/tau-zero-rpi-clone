@@ -246,8 +246,8 @@
   },
   {
     "id": "05.07",
-    "title": "Verify Ethernet and expansion",
-    "criteria": "Trace both EPHY pairs including ED16 TXN branch through J1 to the intended external magnetics. Verify polarity, terminations and return. Check LINEOUT, TV_OUT, LRADC, IR, PWRON and FPC cable orientation and downstream loading.",
+    "title": "Verify expansion connector",
+    "criteria": "Trace USB2 and USB3 through ED15 and J1. Verify polarity, terminations and return. Check the J1 +5V contacts 1, 12 and 23, +3V3 contact 9, the GND contacts, LRADC, IR, PWRON and FPC cable orientation and downstream loading.",
     "evidence": "End-to-end companion pinout and channel models",
     "stage": "design"
   },
@@ -450,7 +450,7 @@
   {
     "id": "09.04",
     "title": "Validate interfaces and power",
-    "criteria": "Check all Type-C orientations and roles, USB eyes, HDMI display modes, Ethernet, FPC, GPIO, storage, audio and sleep/wake. Compare measured PDN noise, droop and peripheral power against budgets.",
+    "criteria": "Check all Type-C orientations and roles, USB eyes, HDMI display modes and audio, FPC, GPIO, storage and sleep/wake. Compare measured PDN noise, droop and peripheral power against budgets.",
     "evidence": "Functional matrix and SI/PI evidence",
     "stage": "physical"
   },

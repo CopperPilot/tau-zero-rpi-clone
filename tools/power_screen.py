@@ -17,45 +17,47 @@ for net in xml.findall(".//net"):
     name = net.get("name").split("/")[-1]
     nodes.setdefault(name, []).append(sorted(c.get("ref")+"."+c.get("pin") for c in net))
 expected = {
-    "TYPEC1_VBUS": "TYPEC1.A4B9 TYPEC1.B4A9 U6.5", "+5V": "DP40.2 DP40.4 J1.1 U6.6 U4.B1 U5.B1 U2.17 U2.2 U2.20 U3.4",
+    "TYPEC1_VBUS": "TYPEC1.A4B9 TYPEC1.B4A9 U6.5", "+5V": "DP40.2 DP40.4 J1.1 J1.12 J1.23 C40.1 C44.1 U6.6 U4.B1 U5.B1 U2.17 U2.2 U2.20 U3.4",
     "Net-(U2-LX1)": "U2.18 LP1.1", "Net-(U2-LX2)": "U2.19 LP2.1",
     "Net-(U2-LX3)": "U2.3 LP3.1", "Net-(U3-LX)": "U3.3 L2.1",
     "+0V9_VDD_CPU": "LP2.2 U2.1", "+0V9_VDD_SYS": "LP1.2 U2.16",
-    "+1V1_VCC_DRAM": "LP3.2 U2.4", "+1V8": "U2.15 U1.D12 RD6.2",
-    "VDD18_LPDDR": "RD6.1", "+3V3_VCC_IO": "U2.12 R39.1 R42.2 RP5.1 RP7.1 RS7.1 RS9.1 U5.A1",
-    "+3V3": "L2.2 U60.F7 U60.B7 U60.F6 U1.D7 R5.1 R6.1 RW1.2 RW2.2 RW3.2 RW4.2 RW5.2 C11.1 C12.1 Y3.1 Y3.4", "USB1_VBUS": "U4.B2", "HDMI_5V": "U5.B2",
-    "ILIM": "U6.9 RE2.1",
+    "+1V35_VCC_DRAM": "LP3.2 U2.4 U1.L10 UD1.B2", "+1V8": "U2.15 U1.D12 RP5.1 RP7.1 RS7.1",
+    "+3V3_VCC_IO": "U2.12 R39.1 R42.2 RS9.1 U5.A1",
+    "+3V3": "L2.2 UW1.9 UW1.22 U1.D7 R5.1 R6.1 J1.9 C11.1 C12.1 Y3.1 Y3.2 Y3.3 CW27.1", "USB1_VBUS": "U4.B2", "HDMI_5V": "U5.B2",
+    "ILIM": "U6.9 RE2.1", "EF_DVDT": "U6.7 CE1.1",
     "Net-(U3-EN)": "R39.2 R46.1 U3.1",
-    "GND": "RE2.2 R46.2 Y3.2 RW10.2 CP12.2 U6.8 U4.C1 U5.C1 U2.21 U2.9 U3.2",
+    "GND": "RE2.2 R46.2 Y3.5 Y3.7 Y3.8 Y3.9 RW10.2 CP12.2 U6.8 U4.C1 U5.C1 U2.21 U2.9 U3.2",
     "USB1_VBUS_EN": "U4.A1 Q2.3 R44.1", "Net-(U4-ILIM)": "U4.C2 R45.1",
     "Net-(U5-ILIM)": "U5.C2 RH12.1",
-    "WL_LPO": "RW9.2 RW10.1 U60.F5", "XO_LPO": "Y3.3 RW9.1",
+    "WL_LPO": "RW9.2 RW10.1 UW1.24", "WL_LPO_OSC": "Y3.4 RW9.1",
     "PMU_IRQ_N": "U2.11 U1.F1 R42.1", "PMU_SDA": "U2.5 RP7.2 U1.B18",
     "PMU_SCK": "U2.6 RP5.2 U1.C18", "Net-(U2-VREF)": "U2.8 CP12.1",
-    "AP_RESET_N": "U2.13 RS1.2", "Net-(U1C-~{RESET})": "U1.A16 CS3.1 RS1.1 RS7.2",
-    "Net-(U1C-FEL)": "RS9.2 TP1.1 U1.B17",
+    "AP_RESET_N": "U2.13 RS1.2", "Net-(U1C-~{RESET})": "U1.A16 CS3.1 RS1.1 RS7.2 SW1.1",
+    "Net-(U1C-FEL)": "RS9.2 TP1.1 U1.B17 SW2.1",
 }
 for name, required in expected.items():
     pins, = nodes[name]
     if missing := set(required.split()) - set(pins):
         raise SystemExit(f"{name} missing {missing}")
 values = {p.get("ref"):p.findtext("value") for p in xml.findall(".//comp")}
-for ref, value in {"R39":"10k","R46":"100k","RE2":"1.33k","R42":"4.7k","CP12":"1uF","RP5":"2.2k","RP7":"2.2k",
-                   "R40":"47k","R41":"10k","R45":"1.5k","RH12":"4.7k","R49":"1k","RH2":"2k","RH4":"2k",
+for ref, value in {"R39":"10k","R46":"100k","RE2":"1.21k","R42":"4.7k","CP12":"1uF","RP5":"2.2k","RP7":"2.2k",
+                   "R40":"45.3k","R41":"10k","R45":"1.5k","RH12":"4.7k","R49":"1k","RH2":"1.8k","RH4":"1.8k","RH13":"10k","RH14":"10k","C40":"10uF","C44":"10uF","CE1":"3.3nF",
                    "R10":"0R","CW12":"10pF","CW13":"10pF","L4":"4.7nH"}.items():
     if values.get(ref) != value:
         raise SystemExit(f"Check {ref}, expected {value}")
+AUX = 5.5 / 1000 + 2 * 5.5 / 1800  # R49 bleeder and the RH2/RH4 DDC pulls
+LIMIT = 3.334 / 1.21  # TPS25947 Eq 7 with RE2
 cases = []
 # Hypothetical lumped scenarios only. V is at the protected bus. External
 # loads leave the board. All regulator input power becomes local heat.
 for v, host, local, eta, ambient, theta in itertools.product(
         [4.75, 5], [.5, 1.18 * 1.5**-1.072], [3, 7], [.8, .92], [25, 45], [8, 18]):
-    external = host + .055 + .011  # sink plus bleeder and both DDC pulls
+    external = host + .055 + AUX  # sink plus bleeder and both DDC pulls
     heat = local / eta
     current = external + heat / v
-    cases.append(dict(bus_V=v, host_A=host, hdmi_A=.055, auxiliary_A=.011, rail_load_W=local, efficiency=eta,
+    cases.append(dict(bus_V=v, host_A=host, hdmi_A=.055, auxiliary_A=AUX, rail_load_W=local, efficiency=eta,
                       ambient_C=ambient, assumed_board_K_W=theta, bus_A=current,
-                      headroom_to_nominal_2p5_A=2.5-current, local_W=heat,
+                      headroom_to_nominal_limit_A=LIMIT-current, local_W=heat,
                       lumped_C=ambient+theta*heat))
 print(json.dumps({"scope": "Assumed corners only, excludes wiring, switch losses and local hotspots",
                   "pins": {n:nodes[n][0] for n in expected}, "cases": cases}, indent=2))

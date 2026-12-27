@@ -4,6 +4,7 @@ import json
 import pytest
 
 from rescope import local_power
+from rescope.frame import layer, parts
 
 
 def test_power_contacts_and_efuse():
@@ -29,7 +30,7 @@ def test_power_contacts_and_efuse():
     assert sw["U4"]["local"]["U4.B1"]["nominal_uF"] == pytest.approx(10)
     u6 = sw["U6"]
     assert 0 < u6["track_mm"] <= u6["max_track_mm"] == 2.1 and u6["vias"] <= 2
-    assert u6["nominal_A"] == pytest.approx(2.507, abs=.001) and u6["max_A"] < 3
+    assert u6["nominal_A"] == pytest.approx(2.755, abs=.001) and u6["max_A"] < 3, u6
 
 
 def test_u7_port_strap_and_controller_lands():
@@ -39,7 +40,7 @@ def test_u7_port_strap_and_controller_lands():
     assert pins["11"]["net"] == pins["10"]["net"] == "GND"
     assert pins["12"]["net"] == "+3V3" and pins["9"]["net"].endswith("/HOST_ID")
     assert {int(k) for k, row in pins.items() if row["net"] is None} == {4, 5, 6, 7, 8}
-    drawing = db["land_patterns"]["TI TUSB320LAI RWB0012A"]
+    drawing = db["land_patterns"]["TI TUSB320LI RWB0012A"]
     for k in pins:
         side = int(k) in (1, 2, 7, 8)
         assert drawing["lands"][k]["size"] == ([.70, .20] if side else [.20, .50])
@@ -54,7 +55,7 @@ def test_straight_buck_switch_path():
     lx = "Net-(U3-LX)"
     assert not [v for v in copper.vias if v.net == lx]
     tracks = [t for t in copper.tracks if t.net == lx]
-    assert tracks and all(t.layer == "B.Cu" and t.w >= .50 for t in tracks)
+    assert tracks and all(t.layer == parts(local_power.BOARD)["U3"].layer and t.w >= .50 for t in tracks)
     assert sum(t.length for t in tracks) <= 3.25
 
 
@@ -68,7 +69,7 @@ def test_3v3_plane_path_at_header_survives_refill():
         assert upper["connected"] and upper["clear_width_mm"] >= .25
         bypass = result[mode]["metrics"]["plane_paths"]["DP40_15_16"]
         assert bypass["connected"] and bypass["clear_width_mm"] >= .30
-        assert bypass["profile"]["layer"] == "In4.Cu"
+        assert bypass["profile"]["layer"] == layer("In4.Cu")
         assert bypass["profile"]["net"] == "+3V3"
 
 

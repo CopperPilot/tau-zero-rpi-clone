@@ -4,6 +4,7 @@ from pathlib import Path
 
 import pytest
 
+from rescope.frame import layer
 from rescope.sd_protection import measure
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -14,7 +15,7 @@ def test_sd_protection_leads_and_return():
     result = measure(BOARD)
     assert result.status == "PASS", result.findings
     cfg = result.metrics["profile"]
-    assert cfg["ground_net"] == "GND" and set(cfg["planes"]) == {"In1.Cu", "In3.Cu"}
+    assert cfg["ground_net"] == "GND" and set(cfg["planes"]) == {layer("In1.Cu"), layer("In3.Cu")}
     assert cfg["max_contact_transitions"] == 1
     assert cfg["max_contact_mm"] <= 8 and cfg["max_return_mm"] <= .25
     for row in result.metrics["clamps"].values():

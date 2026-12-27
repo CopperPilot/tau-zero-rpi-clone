@@ -2,19 +2,6 @@
   "minimum_radius_mm": 0.15,
   "marks": [
     {
-      "ref": "ED16.1",
-      "layer": "B",
-      "xy": [
-        121.125,
-        101.145
-      ],
-      "pad": [
-        121.6,
-        101.1625
-      ],
-      "uuid": "88c23e04-871a-4e1e-aa27-98986cff9ec7"
-    },
-    {
       "ref": "ED17.1",
       "layer": "B",
       "xy": [

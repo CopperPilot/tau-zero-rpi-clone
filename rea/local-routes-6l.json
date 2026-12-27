@@ -5,7 +5,7 @@
       "CU7.1"
     ],
     "net": "+3V3",
-    "basis": "TI TUSB320LAI section 10.1 recommends 100 nF at VDD. Engineering budget includes one board crossing.",
+    "basis": "TI TUSB320LI section 10 recommends 100 nF at VDD. Engineering budget includes one board crossing.",
     "max_mm": 2.25
   },
   "U7.10-CU7.2": {
@@ -14,7 +14,7 @@
       "CU7.2"
     ],
     "net": "GND",
-    "basis": "Engineering return budget for the TUSB320LAI 100 nF bypass with one board crossing.",
+    "basis": "Engineering return budget for the TUSB320LI 100 nF bypass with one board crossing.",
     "max_mm": 2.6
   },
   "U6.9-RE2.1": {

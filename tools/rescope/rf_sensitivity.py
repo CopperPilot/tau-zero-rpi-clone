@@ -28,10 +28,14 @@ def transform(ohm, phase, load, reference=50.0):
 def section(pcb, feed):
     stack = sx.child(sx.child(sx.load(pcb), "setup"), "stackup")
     layers = list(sx.children(stack, "layer"))
-    start = next(i for i, item in enumerate(layers) if sx.value(item) == "F.Cu")
+    reference = feed["profile"]["reference"]
+    if reference == "In4.Cu":  # the antenna face is B.Cu, read the stack from below
+        layers.reverse()
+    face = "B" if reference == "In4.Cu" else "F"
+    start = next(i for i, item in enumerate(layers) if sx.value(item) == face + ".Cu")
     mask, signal, dielectric, ground = layers[start-1:start+3]
-    if sx.value(mask) != "F.Mask" or sx.value(ground) != feed["profile"]["reference"]:
-        raise ValueError("Expected a front microstrip with adjacent return copper")
+    if sx.value(mask) != face + ".Mask" or sx.value(ground) != reference:
+        raise ValueError("Expected an outer microstrip with adjacent return copper")
     return Section(width=feed["profile"]["width_mm"], thickness=sx.num(sx.child(signal, "thickness")),
                    height=sx.num(sx.child(dielectric, "thickness")),
                    dk=sx.num(sx.child(dielectric, "epsilon_r")),

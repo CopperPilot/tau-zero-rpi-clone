@@ -37,7 +37,9 @@ def test_board_level_pin_one_marks():
 
 
 def test_fixed_antenna_window_and_its_contacts():
+    import pytest
     from rescope import antenna
+    from rescope.frame import Frame
 
     report = antenna.measure()
     assert report["passes"] and report["stable"] and report["window_clear"], report
@@ -45,9 +47,12 @@ def test_fixed_antenna_window_and_its_contacts():
         metrics = report[mode]["metrics"]["rf_path"]
         assert set(metrics["aperture"]) == {"F.Cu", "In1.Cu", "In2.Cu", "In3.Cu", "In4.Cu", "B.Cu"}
         profile = metrics["profile"]
-        assert tuple(profile["window_mm"]) == (145.5, 90, 150.5, 93)
+        x, y, u, v = profile["window_mm"]
+        assert sorted((u - x, v - y)) == pytest.approx([3, 5])
+        frame = Frame.of(antenna.BOARD, "ANT1")
+        assert (x, y, u, v) == pytest.approx(frame.box((-.85, -4.05, 2.15, .95)))
         assert tuple(profile["endpoints"]) == ("UW1.2", "R10.1")
-        assert profile["reference"] == "In1.Cu" and profile["width_mm"] == .155
+        assert profile["reference"] == {"F.Cu": "In1.Cu", "B.Cu": "In4.Cu"}[frame.layer] and profile["width_mm"] == .122
         for pin, (net, _) in profile["terminals"].items():
             assert net == ("GND" if pin in ("2", "3") else "/Wi-Fi BT AP6212/ANT_FEED")
         assert not report[mode]["findings"]

@@ -1,5 +1,6 @@
 """Guard the two routed reversible connectors without claiming full channel validation."""
 from rescope import usb
+from rescope.frame import layer
 
 
 def test_usb_c_physical_paths_and_sections():
@@ -16,7 +17,7 @@ def test_usb_c_physical_paths_and_sections():
         assert data["impedance"]["outside_mm"] == 0
         for leg in pair.split("/"):
             assert len(data[leg]["returns"]) == 2
-            assert any("In4.Cu" in r["layers"] for r in data[leg]["returns"])
+            assert any(layer("In4.Cu") in r["layers"] for r in data[leg]["returns"])
     # J1 to ED15 can pass before the controller end of USB port 3.
     # Retain these screens when the complete path becomes available.
     pair = "USB3_DP/USB3_DM"
@@ -26,7 +27,7 @@ def test_usb_c_physical_paths_and_sections():
     assert data["impedance"]["outside_mm"] == 0
     for leg in pair.split("/"):
         assert data[leg]["longest_gap_mm"] <= 0.1
-        assert any("In4.Cu" in r["layers"] for r in data[leg]["returns"])
+        assert any(layer("In4.Cu") in r["layers"] for r in data[leg]["returns"])
         assert all(r["distance_mm"] <= usb.RETURN_MM for r in data[leg]["returns"])
     paths = data[pair]
     if paths.get("scope") == "partial":

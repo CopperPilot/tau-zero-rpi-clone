@@ -14,11 +14,17 @@ from shapely import LineString, Point, Polygon
 from rea_hardware import routing, sexpr
 from rea_hardware.gates import GateResult, critical, ddr, line_sections, reference
 
+if __package__:
+    from .frame import layer
+else:
+    from frame import layer
+
 ROOT = Path(__file__).resolve().parents[2]
 TARGET_OHM = 90
 RETURN_MM = 1.0  # Local engineering screen. See the separate H616 and USB requirements.
-REFS = reference.Profile(layers={"F.Cu": "In1.Cu", "In2.Cu": "In3.Cu",
-                                 "B.Cu": "In4.Cu", "In4.Cu": "In3.Cu"},
+# Written for GND on In1 and In3. layer() turns the roles over with the mirrored plane order.
+REFS = reference.Profile(layers={layer(a): layer(b) for a, b in {
+                                     "F.Cu": "In1.Cu", "In2.Cu": "In3.Cu", "B.Cu": "In4.Cu", "In4.Cu": "In3.Cu"}.items()},
                          via_exit_mm=0.3, max_gap_mm=0.5)
 
 
@@ -40,11 +46,11 @@ def returns(board, net, planes, result):
     for v in (v for v in board.vias if v.net == net):
         # Require a ground via touching both solid planes, even for a
         # front-to-back escape. Rear traces also need the local In4 fill.
-        need = {"In1.Cu", "In3.Cu"}
-        if any(t.net == net and t.layer == "B.Cu" and
+        need = {layer("In1.Cu"), layer("In3.Cu")}
+        if any(t.net == net and t.layer == layer("B.Cu") and
                LineString((t.a, t.b)).distance(Point(v.x, v.y)) < (t.w + v.size) / 2
                for t in board.tracks):
-            need.add("In4.Cu")
+            need.add(layer("In4.Cu"))
         candidates = [g for g in board.vias if g.net == "GND" and need <= set(board.span(g))
                       and all(planes[layer].intersects(Point(g.x, g.y).buffer(g.size / 2))
                               for layer in need)]

@@ -17,22 +17,22 @@
       "vout": "U6.6",
       "control": {
         "U6.1": "EF_EN",
-        "U6.2": "EF_OVLO"
+        "U6.2": "EF_OVLO",
+        "U6.7": "/Dual USB-C Power and Data, Status LEDs/EF_DVDT"
       },
       "unused": [
         "U6.3",
         "U6.4",
-        "U6.7",
         "U6.10"
       ],
       "ground": "U6.8",
       "ilim": "U6.9",
       "resistor": {
-        "lcsc": "C166360",
-        "mpn": "RTT011331FTH",
+        "lcsc": "C273264",
+        "mpn": "RC0201FR-071K21L",
         "junction": "RE2.1",
         "outside": "RE2.2",
-        "ohm": 1330,
+        "ohm": 1210,
         "tolerance": 0.01,
         "tcr_ppm_K": 200
       },
@@ -186,8 +186,8 @@
       "return_pin": "HDMI1.7",
       "loads_A": {
         "HDMI1.18": 0.055,
-        "RH2.1": 0.00275,
-        "RH4.1": 0.00275
+        "RH2.1": 0.00306,
+        "RH4.1": 0.00306
       },
       "min_V": 4.8,
       "connector": {

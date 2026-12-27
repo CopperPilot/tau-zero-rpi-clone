@@ -1,4 +1,5 @@
 """Board-level DDR3L flight screens. Package and receiver margins need separate evidence."""
+import math
 from pathlib import Path
 
 import yaml
@@ -62,10 +63,12 @@ def test_memory_address_clearance_at_t17():
 
     report = route_gaps.inspect(ROOT / "hardware/tau-zero-rpi-clone.kicad_pcb",
                                 width_mm=.09, gap_mm=.102)
+    # Look around the ball itself on every layer. The radius covers the whole window used before.
+    ball, = [p for p in ddr.load(ROOT / "hardware/tau-zero-rpi-clone.kicad_pcb").pads if (p.ref, p.num) == ("U1", "T17")]
     hits = [row for row in report["findings"]
-            if row["layer"] == "F.Cu" and row["category"] == "segment"
+            if row["category"] == "segment"
             and {row["net"], row["other_net"]} in ({"GND", "DDR_A14"}, {"GND", "DDR_A2"})
-            and 146 <= row["xy_mm"][0] <= 148 and 100 <= row["xy_mm"][1] <= 101]
+            and math.dist(row["xy_mm"], (ball.x, ball.y)) <= 1.41]
     assert not hits, hits
 
 
@@ -85,6 +88,6 @@ def test_dq7_retune_and_escape():
     assert dq7.mm <= 16.
     report = route_gaps.inspect(board, width_mm=.1, gap_mm=.102, same_net_gap_mm=.102)
     hits = [row for row in report["findings"]
-            if row["layer"] == "B.Cu" and "DDR_DQ7" in (row["net"], row.get("other_net"))
+            if "DDR_DQ7" in (row["net"], row.get("other_net"))
             and row["category"] in ("width", "segment", "same_net_parallel")]
     assert not hits, hits

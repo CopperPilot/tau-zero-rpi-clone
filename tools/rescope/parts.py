@@ -12,7 +12,7 @@ from rea_hardware.gates import GateResult, lands, package_keepout, pin_table
 ROOT = Path(__file__).resolve().parents[2]
 SHUNTS = ("ED2", "ED3", "ED4", "ED13", "ED14")
 PMIC_INDUCTORS = ("LP1", "LP2", "LP3")
-CLAMPS = ("ED7", "ED9", "ED10", "ED15", "ED16", "ED17")
+CLAMPS = ("ED7", "ED9", "ED10", "ED15", "ED17")
 STEM = "tau-zero-rpi-clone"
 
 
@@ -31,7 +31,7 @@ def audit(root=ROOT, tables=ROOT / "rea/parts-6l.json"):
         drawings[name] = lands.Drawing.model_validate({**drawing, **assignment})
     expected = {"TF1": 14, "D1": 2, "D2": 2, "D17": 2, "CP26": 2, "U3": 5, "L2": 2, "U4": 6, "U5": 6, "U7": 12, "UD1": 96, "UW1": 47, "ED11": 6, "ED12": 6, "TYPEC1": 16, "TYPEC2": 16, **dict.fromkeys(SHUNTS, 2), **dict.fromkeys(PMIC_INDUCTORS, 2), **dict.fromkeys(CLAMPS, 10)}
     if {ref: len(t.pins) for ref, t in specs.items()} != expected:
-        raise ValueError("Require microSD socket, both LEDs, CEC diode, polarized bulk capacitor, regulator, four power inductors, switches, controller, Samsung, AMPAK, both ST arrays, six TECH PUBLIC arrays, five Nexperia protectors and both HRO ports")
+        raise ValueError("Require microSD socket, both LEDs, CEC diode, polarized bulk capacitor, regulator, four power inductors, switches, controller, Samsung, AMPAK, both ST arrays, five TECH PUBLIC arrays, five Nexperia protectors and both HRO ports")
     registered = {ref: (code, set(d.lands)) for d in drawings.values() for ref, code in d.parts.items()}
     if sum(len(d.parts) for d in drawings.values()) != len(registered):
         raise ValueError("Duplicate drawing assignment")

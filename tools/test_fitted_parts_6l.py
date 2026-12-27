@@ -4,6 +4,14 @@ from pathlib import Path
 
 from rea_hardware import fab, kicad
 from rescope import parts
+from rescope.frame import Frame, layer
+from rescope.frame import parts as fitted
+
+PCB = parts.ROOT / "hardware" / (parts.STEM + ".kicad_pcb")
+
+
+def face(ref):
+    return fitted(PCB)[ref].layer[0]
 
 
 def test_fitted_pin_and_land_tables():
@@ -13,7 +21,7 @@ def test_fitted_pin_and_land_tables():
     assert {k: row["matched"] for k, row in result.metrics["pin_tables"].items()} == {
         "D17": 2, "CP26": 2, "U3": 5, "L2": 2, "U4": 6, "U5": 6, "U7": 12, "UD1": 96, "UW1": 47, "ED11": 6, "ED12": 6, "TYPEC1": 16, "TYPEC2": 16, **dict.fromkeys(diodes, 2),
         "LP1": 2, "LP2": 2, "LP3": 2, "TF1": 14, "D1": 2, "D2": 2,
-        "ED7": 10, "ED9": 10, "ED10": 10, "ED15": 10, "ED16": 10, "ED17": 10}
+        "ED7": 10, "ED9": 10, "ED10": 10, "ED15": 10, "ED17": 10}
     socket = result.metrics["package_keepouts"]["TF1"]
     assert socket["pins"] == 14 and socket["registration_mm"] == 0
     assert socket["basis"] == "dimensions" and socket["margin_mm"] >= 0.1
@@ -41,14 +49,11 @@ def test_jlc_6l_placement_axes():
     pcb = Path(parts.ROOT) / "hardware" / (parts.STEM + ".kicad_pcb")
     placements = fab._rows_for_bom(kicad.load_board(pcb))
     angles = fab.jlc_rotations(parts.ROOT, parts.STEM, placements, pcb)
-    assert angles["UW1"] == 270 and angles["UD1"] == 180
-    assert angles["CS5"] == 0
-    sides = {f.ref: f.side for f in placements}
+    # These library footprints keep the supplier's orientation, so the angle is the fitted one on either face.
+    for ref in ("UW1", "UD1", "CS5"):
+        assert angles[ref] == round(fitted(PCB)[ref].rot) % 360, ref
     drawings = json.loads((parts.ROOT / "rea/lands-6l.json").read_text())
-    assert sides["CS5"] == "bottom"
-    for drawing in drawings.values():
-        for ref in drawing["parts"]:
-            assert sides[ref] == ("bottom" if ref in drawing["bottom_refs"] else "top"), ref
+    assert {ref for d in drawings.values() for ref in d["parts"]} <= {f.ref for f in placements}
 
 
 def test_lot_prices_and_failing_retail_inventory():
@@ -88,7 +93,7 @@ def test_st_dual_clamp_polarity_and_net_assignment():
         assert pins["5"]["name"] == "VBUS"
         assert pins["5"]["net"] == ("+5V" if not i else "/Dual USB-C Power and Data, Status LEDs/USB1_VBUS")
     drawing = data["land_patterns"]["ST USBLC6-2P6"]
-    assert drawing["bottom_refs"] == ["ED11", "ED12"]
+    assert drawing["parts"] == {"ED11": "C15999", "ED12": "C15999"} and drawing["bottom_refs"] == "any"
     assert drawing["lands"]["1"] == dict(at=[0.805, 0.5], size=[0.99, 0.30])
 
 
@@ -97,7 +102,7 @@ def test_cc_diodes_and_ground_returns():
 
     result = clamps.measure(parts.ROOT / "hardware" / (parts.STEM + ".kicad_pcb"))
     assert result.status == "PASS", result.findings
-    assert set(result.metrics["profile"]["planes"]) == {"In1.Cu", "In3.Cu", "In4.Cu"}
+    assert set(result.metrics["profile"]["planes"]) == {layer(p) for p in ("In1.Cu", "In3.Cu", "In4.Cu")}
     assert len(result.metrics["clamps"]) == 4
     for row in result.metrics["clamps"].values():
         assert 0 < row["contact_mm"] <= 5 and 0 <= row["return_mm"] <= 1
@@ -105,14 +110,14 @@ def test_cc_diodes_and_ground_returns():
     data = json.loads((parts.ROOT / "rea/parts-6l.json").read_text())
     drawing = data["land_patterns"]["Nexperia PESD24VF1BL SOD882"]
     assert drawing["parts"] == dict.fromkeys(["ED2", "ED3", "ED4", "ED13", "ED14"], "C2443373")
-    assert set(drawing["bottom_refs"]) == {"ED3", "ED4", "ED13", "ED14"}
+    assert drawing["bottom_refs"] == "any"
     for i, x in (("1", -.35), ("2", .35)):
         assert drawing["lands"][i] == dict(at=[x, 0], size=[.4, .7], shape="roundrect", corner_ratio=.125)
         assert drawing["mask_margin_mm"][i] == .05
         assert drawing["separate_paste"][i] == dict(at=[x, 0], size=[.3, .6])
 
 
-def test_bottom_switches_and_silergy_map():
+def test_switches_and_silergy_map():
     import subprocess
     import sys
 
@@ -145,11 +150,11 @@ def test_kemet_bulk_positive_stripe_and_density_b():
     root = sx.load(parts.ROOT / "hardware" / (parts.STEM + ".kicad_pcb"))
     fp, = [f for f in sx.children(root, "footprint") if sx.value(f).endswith("KEMET_T490_B_3528_21_DensityB")]
     ends = {tuple(sx.num(sx.child(line, k), i) for i in (1, 2))
-            for line in sx.children(fp, "fp_line") if sx.value(sx.child(line, "layer")) == "F.CrtYd"
+            for line in sx.children(fp, "fp_line") if sx.value(sx.child(line, "layer")) == face("CP26") + ".CrtYd"
             for k in ("start", "end")}
     assert ends == {(x, y) for x in (-2.61, 2.61) for y in (-1.75, 1.75)}
     legend = json.loads((parts.ROOT / "rea" / (parts.STEM + ".legend.json")).read_text())
-    assert [m["layer"] for m in legend["marks"] if m["ref"].startswith("CP26.")] == ["F"]
+    assert [m["layer"] for m in legend["marks"] if m["ref"].startswith("CP26.")] == [face("CP26")]
     assert any(m["ref"] == "CP26.1" for m in legend["marks"])
 
 
@@ -183,11 +188,17 @@ def test_supplier_orientation_maps_cover_mixed_sides():
     pcb = parts.ROOT / "hardware" / (parts.STEM + ".kicad_pcb")
     placements = fab._rows_for_bom(kicad.load_board(pcb))
     angles = fab.jlc_rotations(parts.ROOT, parts.STEM, placements, pcb)
-    rear = {p.ref for p in placements if p.side == "bottom" and p.ref in angles}
-    assert len(angles) >= 64 and len(rear) >= 42
-    assert {"Q2", "Q4", "U61", "XS1", "YW1"} <= rear
-    assert angles["Q4"] == angles["Q5"] == 180
-    assert angles["U1"] == angles["U2"] == angles["XS1"] == 90
+    assert len(angles) >= 66
+    assert {"Q2", "Q4", "Q5", "U1", "U2", "U61", "XS1", "YW1", "Y3"} <= angles.keys()
+    for ref in ("Q4", "Q5", "U1", "U2", "XS1", "YW1", "Y3"):
+        assert angles[ref] == round(fitted(PCB)[ref].rot) % 360, ref
+
+
+def test_manifest_faces_and_dots_follow_the_board():
+    from rescope import sync_profiles
+
+    stale = [name for name, (old, new) in sync_profiles.update().items() if old != new]
+    assert not stale, f"run tools/rescope/sync_profiles.py: {stale}"
 
 
 def test_cec_bias_pin_identity_and_placement_mark():
@@ -196,7 +207,7 @@ def test_cec_bias_pin_identity_and_placement_mark():
     assert cathode["name"] == "K" and cathode["net"].endswith("/HDMI_CEC")
     assert data["pin_tables"]["D17"]["pins"]["2"]["name"] == "A"
     marks = json.loads((parts.ROOT / "rea" / (parts.STEM + ".legend.json")).read_text())["marks"]
-    assert [m["layer"] for m in marks if m["ref"] == "D17.1"] == ["B"]
+    assert [m["layer"] for m in marks if m["ref"] == "D17.1"] == [face("D17")]
 
 
 def test_axp_buck_inductor_patterns_and_connections():
@@ -215,7 +226,7 @@ def test_axp_buck_inductor_patterns_and_connections():
         assert row["pins"]["2"]["net"] == rail
 
 
-def test_socket_hatches_align_with_native_front_copper_rules():
+def test_socket_hatches_align_with_native_copper_rules():
     from rea_hardware import sexpr as sx
 
     data = json.loads((parts.ROOT / "rea/parts-6l.json").read_text())
@@ -228,16 +239,21 @@ def test_socket_hatches_align_with_native_front_copper_rules():
         if not name.startswith(prefix):
             continue
         area = name[len(prefix):]
-        assert area not in actual and sx.value(sx.child(zone, "layer")) == "F.Cu"
+        assert area not in actual and sx.value(sx.child(zone, "layer")) == fitted(PCB)["TF1"].layer
         block = sx.child(zone, "keepout")
         for kind in ("tracks", "vias", "copperpour"):
             assert sx.value(sx.child(block, kind)) == "not_allowed"
         pts = sx.child(sx.child(zone, "polygon"), "pts")
         actual[area] = [(sx.num(p), sx.num(p, 2)) for p in sx.children(pts, "xy")]
-    # The connector faces the board end. Express the drawing in board coordinates.
-    expected = {key: [(round(165.24 + y, 6), round(103.3 - x, 6)) for x, y in corners]
+    # Register the drawing on contact 1 in the land frame, then project it through the fitted part.
+    frame, land = Frame.of(PCB, "TF1"), data["land_patterns"]["Hirose DM3AT-SF-PEJM5"]["lands"]["1"]["at"]
+    dx, dy = (a - b for a, b in zip(land, profile["grid"]["1"], strict=True))
+    expected = {key: [frame.board((x + dx, y + dy)) for x, y in corners]
                 for key, corners in profile["regions"].items()}
-    assert actual == expected
+    assert actual.keys() == expected.keys()
+    for key, corners in expected.items():
+        assert max(max(abs(a - c), abs(b - d)) for (a, b), (c, d)
+                   in zip(actual[key], corners, strict=True)) <= 1e-5, key
     assert profile["shared_edges_mm"] == {"side_start": {"10": .75}, "side_middle": {"10": .75}}
     pins = data["pin_tables"]["TF1"]["pins"]
     assert [pins[str(i)]["net"] for i in range(1, 10)] == [
@@ -254,7 +270,7 @@ def test_nationstar_cathode_and_independent_drawings():
         assert spec["mpn"] == mpn
         assert spec["pins"]["1"] == dict(name="K", kind="passive", net="GND")
         assert spec["pins"]["2"] == dict(name="A", kind="passive", net=f"Net-({ref}-A)")
-        assert [a["layer"] for a in marks if a["ref"] == ref + ".1"] == ["F"]
+        assert [a["layer"] for a in marks if a["ref"] == ref + ".1"] == [face(ref)]
         drawing = data["land_patterns"]["Nationstar " + mpn]
         assert drawing["sha256"] == spec["sha256"] and drawing["tolerance_mm"] <= .005
         assert drawing["lands"]["1"] == {"at": [-.375, 0], "size": [.35, .5]}
@@ -264,12 +280,12 @@ def test_nationstar_cathode_and_independent_drawings():
 def test_tech_public_array_pinout_and_single_reference_land():
     from rea_hardware.gates.mask_web import Profile
 
-    expected = {"ED7", "ED9", "ED10", "ED15", "ED16", "ED17"}
+    expected = {"ED7", "ED9", "ED10", "ED15", "ED17"}
     data = json.loads((parts.ROOT / "rea/parts-6l.json").read_text())
     drawing = data["land_patterns"]["TECH PUBLIC RCLAMP0524P DFN2510-10"]
     assert drawing["basis"] == "recommendation"
     assert drawing["parts"] == dict.fromkeys(expected, "C907837")
-    assert set(drawing["bottom_refs"]) == expected - {"ED7"}
+    assert drawing["bottom_refs"] == "any"
     assert drawing["coincident_pins"] == {"8": "3"}
     path = parts.ROOT / "rea/tau-zero-rpi-clone.mask-web.json"
     profile = Profile.model_validate_json(path.read_bytes())
@@ -277,11 +293,13 @@ def test_tech_public_array_pinout_and_single_reference_land():
     for ref, common in profile.common_lands.items():
         table = data["pin_tables"][ref]
         assert table["sha256"] == drawing["sha256"] == common.sha256
-        assert common.side == ("F" if ref == "ED7" else "B")
+        assert common.side == face(ref)
         assert common.size_mm == (.40, 1.55)
         assert common.net == "GND" and set(common.pins) == {"3", "8"}
         pins = table["pins"]
-        assert {n for n, p in pins.items() if p["net"] is None} == {"6", "7", "9", "10"}
+        # Channels 3 and 4 of ED17 protected line audio, which is dropped.
+        spare = {"4", "5"} if ref == "ED17" else set()
+        assert {n for n, p in pins.items() if p["net"] is None} == {"6", "7", "9", "10"} | spare
         assert {n for n, p in pins.items() if p["net"] == "GND"} == {"3", "8"}
         assert [pins[n]["name"] for n in "1245"] == ["I/O1", "I/O2", "I/O3", "I/O4"]
     lands = drawing["lands"]

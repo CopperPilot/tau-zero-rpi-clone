@@ -1,4 +1,8 @@
-"""Test every layer of the ANT1 window and the AP6212 RF feed as separate requirements."""
+"""Test every layer of the ANT1 window and the AP6212 RF feed as separate requirements.
+
+The profile holds the Johanson window in the ANT1 land frame. It is projected through the fitted part, so the same
+requirement applies wherever the antenna goes, on either face.
+"""
 import argparse
 from dataclasses import asdict
 from hashlib import sha256
@@ -10,12 +14,30 @@ from tempfile import TemporaryDirectory
 from rea_hardware import kicad, routing, sexpr
 from rea_hardware.gates import GateResult, rf_path
 
+if __package__:
+    from .frame import Frame
+else:
+    from frame import Frame
+
 ROOT = Path(__file__).resolve().parents[2]
 BOARD = ROOT / "hardware/tau-zero-rpi-clone.kicad_pcb"
 
 
+def profile(pcb):
+    raw = json.loads((ROOT / "rea/antenna-6l.json").read_text())
+    frame = Frame.of(pcb, raw["antenna"])
+    if raw["reference"] != "In1.Cu":
+        raise ValueError("Expected the ground plane next to the antenna face")
+    # The adjacent plane must be ground on either face. A power plane there leaves uncovered feed area and fails.
+    raw.update(window_mm=frame.box(raw["window_mm"]),
+               launch_mm={net: frame.box(area) for net, area in raw["launch_mm"].items()},
+               terminals={pin: (net, frame.board(xy)) for pin, (net, xy) in raw["terminals"].items()},
+               reference="In1.Cu" if frame.layer == "F.Cu" else "In4.Cu")
+    return rf_path.Profile.model_validate(raw)
+
+
 def screen(pcb):
-    cfg = rf_path.Profile.model_validate_json((ROOT / "rea/antenna-6l.json").read_bytes())
+    cfg = profile(pcb)
     board = routing.load(pcb)
     result = GateResult("antenna", "electrical", "AP6212 launch and feed")
     rf_path.check(board, sexpr.load(pcb), cfg, result)

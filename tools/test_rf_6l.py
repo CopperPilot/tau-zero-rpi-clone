@@ -9,8 +9,9 @@ from rescope import rf_sensitivity as rf
 
 def test_analogue_escape_and_rf_connections():
     pairs = [("UW1.2", "R10.1"), ("R10.2", "ANT1.1"), ("U1.J18", "CS9.1"),
-             ("U1.K18", "RS8.1"), ("CS9.2", "U1.A21"), ("RS8.2", "U1.A18")]
-    close = {"J18": "CS9", "J17": "CS10", "C17": "CS11", "D13": "CS8", "B19": "RS2"}
+             ("U1.K18", "RS8.1"), ("CS9.2", "U1.A21"), ("RS8.2", "U1.A18"),
+             ("R10.1", "CW28.1"), ("R10.2", "CW29.1")]
+    close = {"J18": "CS9", "J17": "CS10", "C17": "CS11", "D13": "CS8"}
     pairs.extend(("U1." + ball, ref + ".1") for ball, ref in close.items() if ref != "CS9")
     pairs.extend(("U1.A21", ref + ".2") for ref in close.values() if ref != "CS9")
     result = rail_islands.check_refill(rf.BOARD, required=pairs)
@@ -21,17 +22,22 @@ def test_analogue_escape_and_rf_connections():
 def test_local_bypass_and_phy_land_escapes():
     board = routing.load(rf.BOARD)
     by_number = {f"{p.ref}.{p.num}": p for p in board.pads}
-    for ref in ("CS9", "CS10", "CS11", "CS8", "RS2"):
+    for ref in ("CS9", "CS10", "CS11", "CS8"):
         part = by_number[ref + ".1"]
-        assert part.on("B.Cu") and by_number[ref + ".2"].net == "GND"
+        ball, = [p for p in board.pads if p.ref == "U1" and p.net == part.net]
+        side = "B.Cu" if part.on("B.Cu") else "F.Cu"
+        assert by_number[ref + ".2"].net == "GND"
         traces = [s for s in board.tracks if s.net == part.net]
         assert traces and sum(math.dist(s.a, s.b) for s in traces) < .51
-        via, = [v for v in board.vias if v.net == part.net]
-        assert via.drill == .15 and via.size == .30
-        assert part.geom().covers(Point(via.x, via.y).buffer(via.drill / 2 + .07))
+        # One via in the land behind the ball. A part on the face of the SoC needs none.
+        vias = [v for v in board.vias if v.net == part.net]
+        assert len(vias) == (0 if ball.on(side) else 1), ref
+        for via in vias:
+            assert via.drill == .15 and via.size == .30
+            assert part.geom().covers(Point(via.x, via.y).buffer(via.drill / 2 + .07))
         for land in (part, by_number[ref + ".2"]):
             gap = min(land.geom().distance(LineString([t.a, t.b])) - t.w / 2
-                      for t in board.tracks if t.layer == "B.Cu" and t.net != land.net)
+                      for t in board.tracks if t.layer == side and t.net != land.net)
             assert gap >= .10 - 1e-6, (ref, land.num, gap)
         ground = by_number[ref + ".2"].geom()
         for other in board.vias:
@@ -53,4 +59,4 @@ def test_lossless_transform_and_fitted_stack():
         a, b = [r for r in trial["rows"] if r["geometry"]["guard_gap"] == gap and
                 r["case"] in ("nominal", "mesh")]
         assert abs(a["ohm"] - b["ohm"]) < .15 and 49 < b["ohm"] < 52
-        assert a["geometry"]["height"] == .0994 and a["geometry"]["width"] == .155
+        assert a["geometry"]["height"] == .0764 and a["geometry"]["width"] == .122
