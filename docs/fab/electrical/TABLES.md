@@ -54,8 +54,9 @@ LCSC part-datasheet pages (inductors, crystals, ESD parts) are at `https://www.l
 ### 1c. Input current
 | Check | Netlist | Datasheet number (source) | Our value | Margin | Result |
 |---|---|---|---|---|---|
-| Input limit | U6.9, RE2 1.33k | ILIM = 3334/R (E p20) | 2.51 A nominal, 2.26-2.76 A at +/-10 % | - | - |
+| Input limit | U6.9, RE2 1.33k | ILIM = 3334/R (E p20) | 2.51 A nominal, **2.18-2.85 A worst case** (11 % eFuse error, E section 6.5; resistor 1 % and 200 ppm/K over 60 K). Upper value 2.845 A | 0.155 A below a 3 A source | PASS |
 | Realistic full load, USB2/3 and headers empty | All +5V loads | Estimate: core 1.0 A (assumed) + Wi-Fi 0.23 + SD 0.15 + USB1 0.5 + HDMI 0.055 A | 1.9-2.2 A including losses and allowance | 0.06-0.36 A below the lowest limit | UNKNOWN until measured |
+| 5 W board load, USB1 and HDMI loaded | TYPEC1 -> U6 -> +5V | 4.75 V at a USB 2.0 high-power port | 4.716 V and 1.89 A with 150 mOhm from a 5.0 V source; 4.813 V with 100 mOhm. See CHANGES.md | -34 mV; 0.29 A below the lowest limit | FAIL at 150 mOhm, PASS at 100 mOhm |
 | Same plus USB2/USB3 at 500 mA each | J1.1 | as above | 2.9-3.2 A | -0.6 to -0.9 A | FAIL |
 | FPC 5 V contact | J1.1, one contact | 400 mA per contact (05A20L24P datasheet) | 1 A for two USB ports | -0.6 A | FAIL |
 | FPC 3.3 V contact | J1.13 | 400 mA | Load not defined by us | - | State the limit |

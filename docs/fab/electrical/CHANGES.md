@@ -80,6 +80,21 @@ Parts below are in JLC assembly stock on 27 Dec 2026. The layout must be synced 
 - The old part was not overstressed (3.39 V on 6.3 V). It only missed the specified rating.
 - Change: **CW23 = CL10A226MP8NUNE, C86295** (stock 693193), 22 uF 10 V X5R 0603. 9.6 uF nominal at 3.6 V (was 9.0). C41, C43 and CW25 keep C59461: they are not that capacitor.
 
+### Lands: Y3 and RE2 use the makers' drawings
+- Y3: new footprint `lcsc:OSC_Epson_TG-3541CE` from Epson TG-3541CE rev 3.0 p3. End lands 0.7 x 0.9 mm at x +/-1.55 mm, the rest 0.4 x 0.9 mm, rows at y +/-1.0 mm. The EasyEDA land had all lands 0.4 x 1.0 mm, end lands at +/-1.40 mm and rows at +/-1.13 mm. The two disagree by 0.13 to 0.20 mm, so no land can follow both.
+- RE2: `lcsc:R_Yageo_RC0201`, which has the lands RALEC gives for RTT01 0201 (gap 0.3, span 1.0, width 0.4 mm). The EasyEDA land had centres at +/-0.24 mm instead of +/-0.325 mm.
+- Assembly: every EasyEDA pad centre of Y3 falls inside the Epson land with the same number at 0 degrees and at no other quarter turn, so the JLC placement angle does not change. `tools/test_lands_6l.py` checks this and both footprints.
+
+### 5 W load case: no headroom at 150 mOhm
+Nothing changed on the schematic and the case still fails in the supply gate.
+- Case: a 5.0 V source, 150 mOhm from source to +5V, 5 W used by the board at 80 % converter efficiency (6.25 W), and 0.567 A of external load (USB host port 0.5 A, HDMI 5 V 0.055 A, bleeders). The load, efficiency and path are engineering cases, not measurements.
+- Result: 1.892 A and 4.716 V on +5V, **34 mV under** the 4.75 V that USB 2.0 asks of a high-power host port. Current is not the problem: the eFuse limit is 2.18 A at worst. At 100 mOhm the case passes with 63 mV.
+- Limits: the path must stay below 0.133 Ohm for 5 W, or the board below 4.18 W at 150 mOhm. The eFuse alone is 28 to 45 mOhm, so cable and connector get about 88 mOhm.
+- Can the loads occur together? Yes. The budgets in `rea/critical.json` add up to 5.9 W: CPU 1.8, +3V3 1.9 (Wi-Fi transmit 0.32 A, SD 0.2 A), SYS and GPU 1.0, DRAM 0.95, IO and +1V8 0.3 W. A download to the SD card with the display on and a USB device attached uses all of them. The Wi-Fi and SD figures are peaks. The H616 figures are assumed, because Allwinner publishes none (data sheet p35).
+- CPU cap: scaling the CPU budget with frequency and voltage squared from 1512 MHz at 1.1 V, **1008 MHz** at 0.95 V saves about 0.9 W. The 5 W case then becomes 4.1 W and passes with a few mV. 1104 MHz saves 0.7 W and does not pass. Speed grade 4 needs 1.02 V at 1008 MHz and saves 0.8 W, which is not enough either. The voltages are from the mainline Linux file sun50i-h616-cpu-opp.dtsi.
+- With every load at its peak the cap alone is not enough (about 5.0 W). Use a short, thick cable or a source set to 5.1 V, and measure +5V at TP2 under load on the first board.
+- The cap is a proposal. It is not in the firmware.
+
 ## Conditions, not schematic changes
 - Supply: a 5 V / 3 A USB-C source. Never feed the header or FPC +5V while relying on board protection.
 - Heat: unthrottled full load fails in the model (about 130 C at 25 C air). Use a heatsink or frequency cap, and measure SoC power.
