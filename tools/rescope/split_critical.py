@@ -6,9 +6,12 @@
              finding depends on, or the part is still parked outside the outline
   real       wrong on the copper, parts or schematic that exist now
   evidence   needs a review, a measurement or a datasheet value, not a layout change
-  tool       the check cannot judge this case. The gate that does is named
+  cleared    board.critical cannot judge this case on this board, and a measurement made here that can passes. It is named.
+             Two cases exist: the RF feed with its unfitted tuning pads, and DDR tracks over the DRAM supply plane.
+             When that check fails, or was not run, the error is not cleared
 
 Nothing is hidden: every error lands in one class, and "real" is the default. This is a report. It changes no result.
+check_design.py accepts board.critical when every error is cleared.
 """
 import argparse
 from collections import Counter
@@ -22,8 +25,14 @@ from shapely import Point
 
 import yaml
 
-from rea_hardware import kicad, routing
-from rea_hardware.gates import run_gates
+from rea_hardware import kicad, routing, sexpr
+from rea_hardware.gates import GateResult, ddr, reference, run_gates
+from rea_hardware.spec import DDRFill, HighSpeedGroup
+
+if __package__:
+    from . import antenna
+else:
+    import antenna
 
 ROOT = Path(__file__).resolve().parents[2]
 PAD = re.compile(r"[Pp]ad (\S+) \[([^\]]*)\] of (\S+)")
@@ -63,6 +72,18 @@ class Splitter:
         self.groups = {g["name"]: g["nets"] for g in self.cfg["groups"]}
         planes = yaml.safe_load((root / "rea/spec.yaml").read_text())["board"]["ddr_fill"]["planes"]
         self.power = {name for name, net in planes.items() if net != "GND"}
+        self.rf = [(f["where"], f["message"]) for f in antenna.screen(pcb)["findings"] if f["severity"] in ("error", "warning")]
+        self.gaps = self.ddr_gaps(root, pcb)
+        self.max_gap = self.cfg["filled_reference"]["max_gap_mm"]
+
+    @staticmethod
+    def ddr_gaps(root, pcb):
+        """Longest uncovered length per DDR net and layer, with both kinds of reference plane. Empty when it did not run."""
+        spec = yaml.safe_load((root / "rea/spec.yaml").read_text())
+        board, result = ddr.load(pcb), GateResult("fill", "electrical", "DDR fill")
+        signals, _ = ddr.ddr_nets(board, [HighSpeedGroup.model_validate(g) for g in spec["electrical"]["high_speed"]])
+        reference.check_ddr(sexpr.load(pcb), board.st, board.segs, signals, DDRFill.model_validate(spec["board"]["ddr_fill"]), result)
+        return {(row["net"], row["layer"]): row["longest_mm"] for row in result.metrics["ddr_fill"]["rows"]}
 
     def nets_in(self, text):
         """Known nets named in the text, longest first so that a name inside another one does not count."""
@@ -101,9 +122,19 @@ class Splitter:
         if refs & self.parked:
             return "unrouted", f"parked {', '.join(sorted(refs & self.parked))}"
         if message == "[RF] RF terminal inventory differs":
-            return "tool", "the gate takes no unfitted shunt pads on the feed: tools/rescope/antenna.py judges it"
+            # The gate wants exactly two pads on the feed. antenna.py takes off the unfitted tuning pads, nothing else.
+            if not self.rf:
+                return "cleared", "the feed has only its unfitted tuning pads more: tools/rescope/antenna.py passes"
+            gaps = {net for net in antenna.config()["shunts"].values() if net in self.nets}
+            if gaps:
+                return "unrouted", f"open {', '.join(sorted(gaps))}"
+            return "real", f"tools/rescope/antenna.py: {self.rf[0][1]} {self.rf[0][0]}"
         if message.startswith("[reference]") and where.startswith("DDR_") and any(f"over {p} " in where for p in self.power):
-            return "tool", "this section takes one reference net. DDR also uses its supply plane: board.ddr_fill judges it"
+            net, layer = where.split(" over ")[0].split(" on ")
+            gap = self.gaps.get((net, layer))
+            if gap is not None and gap <= self.max_gap:  # the limit of this section, not the wider one of board.ddr_fill
+                return "cleared", f"DDR also uses its supply plane. Over both planes the longest gap is {gap} mm, limit {self.max_gap}"
+            return "real", f"longest gap over both planes: {gap} mm"
         if message.startswith("[decoupling]"):
             # Distance is placement. A missing via matters only once the pad is connected.
             pads = {p for p in self.pads if p.split(".")[0] == where}
@@ -145,6 +176,6 @@ if __name__ == "__main__":
     if args.json:
         args.json.write_text(json.dumps(report, indent=1))
     print({k: v for k, v in report.items() if k != "rows"})
-    for kind in ("real", "tool", "unrouted", "evidence"):
+    for kind in ("real", "cleared", "unrouted", "evidence"):
         sections = Counter(re.match(r"\[?([\w -]+?)[\]:. ]", r["message"] + " ")[1] for r in report["rows"] if r["kind"] == kind)
         print(f"{kind}: {dict(sections.most_common())}")

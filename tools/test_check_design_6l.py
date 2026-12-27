@@ -34,6 +34,18 @@ def test_every_audit_exists_and_the_ten_layer_ones_are_gone():
     assert {"rescope/process_checks.py", "rescope/ddr_limits.py", "rescope/limits.py", "rescope/make_critical.py"} <= set(names)
 
 
+def test_only_cleared_errors_are_passed_over():
+    kinds = {"feed": "cleared", "short": "real", "gap": "unrouted", "review": "evidence"}
+
+    def left(status, *names, **metrics):
+        result = dict(status=status, metrics=metrics, findings=[dict(severity="error", where=n, message=n) for n in names])
+        return [w for w, _ in check_design.uncleared(result, lambda where, _: (kinds[where], ""))]
+
+    assert left("PASS") == left("FAIL", "feed") == []
+    assert left("FAIL", *kinds) == ["short", "gap", "review"]
+    assert left("FAIL") and left("ERROR", "feed") and left("WARN") and left("FAIL", "feed", could_not_run={"dc": "x"})
+
+
 def test_hdmi_clamp_lands():
     pcb, = (check_design.ROOT / "hardware").glob("*.kicad_pcb")
     assert len(audit(pcb)) == 8

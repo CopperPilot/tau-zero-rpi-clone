@@ -49,3 +49,19 @@ def test_split_hides_nothing():
     judge.nets = {"+1V8"}
     assert judge("x", "[dc] required voltage margin on +1V8")[0] == "unrouted"
     assert judge("x", "+1V8 is about 40 ohm")[0] == "real"
+
+
+def test_split_clears_only_what_another_check_measured():
+    """A lost feed pad used to be labelled a tool fault."""
+    judge = object.__new__(Splitter)
+    judge.cfg, judge.nets, judge.pads, judge.parked, judge.power = CFG, set(), set(), set(), {"In4.Cu"}
+    judge.net_of, judge.groups, judge.rf = {}, {}, []
+    judge.gaps, judge.max_gap = {("DDR_A0", "B.Cu"): .5, ("DDR_A1", "B.Cu"): .51}, .5
+    feed = ("ANT1", "[RF] RF terminal inventory differs")
+    assert judge(*feed)[0] == "cleared"
+    judge.rf = [("UW1.2", "[RF] Feed does not reach its pads")]
+    assert judge(*feed)[0] == "real"
+    judge.nets = {"/Wi-Fi BT AP6212/RF_LINE"}
+    assert judge(*feed)[0] == "unrouted"
+    kinds = [judge(f"{net} on B.Cu over In4.Cu at [1, 2]", "[reference] 9 mm projected GND gap")[0] for net in ("DDR_A0", "DDR_A1", "DDR_A2")]
+    assert kinds == ["cleared", "real", "real"]
