@@ -51,20 +51,6 @@ def test_kept_limits_on_this_board():
     assert result.status in ("PASS", "WARN"), [(f.where, f.message[:120]) for f in result.findings if f.severity == "error"]
 
 
-def test_repaired_memory_tuning_gaps():
-    """Keep the repaired folds clear of the spacing sites found on c30870c8 and dfcab2de."""
-    from rea_hardware import route_gaps
-
-    report = route_gaps.inspect(ROOT / "hardware/tau-zero-rpi-clone.kicad_pcb",
-                                width_mm=.10, gap_mm=.10, same_net_gap_mm=.102)
-    spans = report["same_net_parallel"]["spans"]
-    assert not [s for s in spans if {"DDR_A1", "DDR_A15"}.intersection(s["nets"])]
-    # Keep the other two legacy close pairs visible while protecting the
-    # three widened DQ14 tuning gaps without tying the test to segment IDs.
-    dq14 = [s for s in spans if "DDR_DQ14" in s["nets"]]
-    assert len(dq14) <= 2, dq14
-
-
 def test_memory_address_clearance_at_t17():
     """Retain the measured margin of the escape flagged by the eef33e34 DFM trial."""
     from rea_hardware import route_gaps, routing
@@ -82,7 +68,7 @@ def test_memory_address_clearance_at_t17():
 
 
 def test_dq7_retune_and_escape():
-    """Protect flight and spacing gained at N5. This is a layout regression limit."""
+    """Protect flight and spacing gained at N5. This is a layout regression limit. rescope/same_net.py holds the folds."""
     from rea_hardware import route_gaps
 
     board = ROOT / "hardware/tau-zero-rpi-clone.kicad_pcb"
@@ -95,8 +81,8 @@ def test_dq7_retune_and_escape():
     assert len(dq7.vias) <= 2
     assert abs(dq7.ps - (strobe_p.ps + strobe_n.ps) / 2) <= .5
     assert dq7.mm <= 16.
-    report = route_gaps.inspect(board, width_mm=.1, gap_mm=.102, same_net_gap_mm=.102)
+    report = route_gaps.inspect(board, width_mm=.1, gap_mm=.102)
     hits = [row for row in report["findings"]
             if "DDR_DQ7" in (row["net"], row.get("other_net"))
-            and row["category"] in ("width", "segment", "same_net_parallel")]
+            and row["category"] in ("width", "segment")]
     assert not hits, hits

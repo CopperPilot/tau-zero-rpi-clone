@@ -11,8 +11,9 @@ from rescope.split_critical import Splitter
 ROOT = Path(__file__).resolve().parents[1]
 # Each must exit 0. make_critical.py --check shows a stale profile, limits.py a looser limit. process_checks.py holds the slot
 # rings, drill edges and ball gaps that jlc_hdi measured on the ten-layer board, ddr_limits.py its stricter DDR limits.
+# same_net.py holds JLCPCB's spacing between two runs of one net.
 AUDITS = [["power_screen.py"], ["check_pinmaps.py"], ["check_hdmi_lands.py", "hardware"], ["rescope/make_critical.py", "--check"],
-          ["rescope/limits.py"], ["rescope/process_checks.py"], ["rescope/ddr_limits.py"], ["rescope/antenna.py"]]
+          ["rescope/limits.py"], ["rescope/process_checks.py"], ["rescope/ddr_limits.py"], ["rescope/same_net.py"], ["rescope/antenna.py"]]
 MEASURED = {"inputs_sha256", "filled_reference", "dc_drop", "feedback", "protection", "land_patterns", "package_keepouts", "mlcc",
             "line_sections", "rf_path", "clock_paths", "startup", "load_line", "spacing", "ddr", "decoupling", "usb", "high_speed",
             "h616", "packages", "pin_tables", "plane_paths", "local_power", "clamps", "checklist"}
