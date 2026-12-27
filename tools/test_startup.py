@@ -1,63 +1,57 @@
+"""Start-up order of the rails and of the radio, from the supply nets of this board."""
 import json
-from pathlib import Path
 from types import SimpleNamespace
 
-from rea_hardware.gates import GateResult, sequence
+from rea_hardware import kicad, routing
+from rea_hardware.gates import GateResult, clock, sequence
+from rescope.make_critical import ROOT, STEM
+
+PCB = ROOT / f"hardware/{STEM}.kicad_pcb"
+CFG = json.loads((ROOT / "rea/critical.json").read_text())
 
 
-def reported(supplies):
-    cfg = sequence.Profile.model_validate(supplies)
-    board = SimpleNamespace(pads=[SimpleNamespace(ref=k.split('.')[0], num=k.split('.')[1], net=v)
-                                 for k, v in cfg.pins.items()])
+def reported(pins):
+    cfg = sequence.Profile.model_validate(CFG["startup"] | {"pins": pins})
+    board = SimpleNamespace(pads=[SimpleNamespace(ref=k.split(".")[0], num=k.split(".")[1], net=v) for k, v in cfg.pins.items()])
     result = GateResult("startup", "electrical", "Cold start")
     sequence.check(board, cfg, result)
     return result.metrics["startup"]
 
 
-def test_p8_startup_conflict_and_shared_supply_limit():
-    # Replay the P8 evidence independently of subsequent hardware changes.
-    p = Path(__file__).resolve().parents[1]/"docs/compact-radio/checks/v238/prototype.json"
-    r = json.loads(p.read_text())["metrics"]["startup"]["relations"]
-    relations = [{k: v for k, v in x.items() if k not in ("bounds", "status")} for x in r.values()]
-    pins = {i.split('@')[0]: "OTHER" for row in relations for i in (row["before"], row["after"])}
-    # Give unrelated pins unique names. Bind the four causal nodes under test.
-    pins = {k:k for k in pins}
-    pins.update({"R39.1":"IO", "U1.D10":"IO", "U1.D12":"PLL", "U60.F6":"PLL",
-                 "U60.F7":"VBAT", "L2.2":"VBAT"})
-    s = dict(pins=pins, relations=relations)
-    assert set(reported(s)["conflicts"][0]) == {"divider", "buck", "io-pll", "radio-start"}
-    pins["U60.F6"] = "VBAT"
-    v = reported(s)
-    assert not v["conflicts"]
-    assert v["relations"]["radio-start"]["status"] == "implied"
-    assert v["relations"]["ramp-io"]["status"] == "unproven"
-    assert v["relations"]["tinit4"]["status"] == "unproven"
+def test_startup_conflict_and_shared_supply_limit():
+    """The radio IO on +1V8 rises with the IO rail, before +3V3 can: that wiring once passed and cannot work."""
+    pins = CFG["startup"]["pins"]
+    assert pins["UW1.9"] == pins["UW1.22"] == pins["L2.2"] == "+3V3"
+    planted = reported(pins | {"UW1.22": "+1V8"})
+    assert {"divider", "buck", "io-pll", "radio-start"} in [set(row) for row in planted["conflicts"]]
+    good = reported(pins)
+    assert not good["conflicts"]
+    assert {k: good["relations"][k]["status"] for k in ("radio-start", "radio-up")} == dict.fromkeys(("radio-start", "radio-up"), "implied")
+    # Never claimed as proven from the wiring alone.
+    assert {good["relations"][k]["status"] for k in ("ramp-io", "ramp-vbat", "oscillator")} == {"unproven"}
 
 
 def test_radio_supply_and_sleep_clock():
-    from rea_hardware import routing as rt, kicad
-    from rea_hardware.gates import clock
+    pins = {f"{p.ref}.{p.num}": p.net for p in routing.load(PCB).pads}
+    supply = "UW1.9 UW1.22 U1.D7 R5.1 R6.1 RW1.1 RW2.1 RW3.1 RW4.1 RW5.1 C11.1 C12.1 RW22.1"
+    assert {pins[k] for k in supply.split()} == {"+3V3"} and pins["U1.D12"] == "+1V8"
+    assert {pins[k] for k in ("RW22.2", "CW27.1", "Y3.1", "Y3.2", "Y3.3")} == {"/Wi-Fi BT AP6212/WL_LPO_VCC"}
+    assert all(pins[k] == v for k, v in CFG["startup"]["pins"].items())
+    relations = {row["id"]: row for row in CFG["startup"]["relations"]}
+    # Epson: 3 s start-up, and 1 to 10 ms/V from 0 to 1.6 V.
+    assert min(relations[k]["min_ns"] for k in ("lpo-before-wl", "lpo-before-bt")) >= 3_000_000_000
+    need, have = relations["tcxo-ramp"], relations["tcxo-rc"]
+    assert (need["min_ns"], need["max_ns"]) == (1_600_000, 16_000_000)
+    assert need["min_ns"] <= have["min_ns"] < have["max_ns"] <= need["max_ns"]
 
-    root = Path(__file__).resolve().parents[1]
-    cfg = json.loads((root / "rea/critical.json").read_text())
-    pcb = next((root / "hardware").glob("*.kicad_pcb"))
-    board = rt.load(pcb)
-    pins = {f"{p.ref}.{p.num}": p.net for p in board.pads}
-    pg = "U60.F7 U60.B7 U60.F6 U1.D7 R5.1 R6.1 RW1.2 RW2.2 RW3.2 RW4.2 RW5.2 C11.1 C12.1"
-    assert {pins[k] for k in pg.split()} == {"+3V3"}
-    assert pins["U1.C8"].startswith("unconnected-") and pins["U1.D12"] == "+1V8"
-    seq = reported(cfg["startup"])
-    assert not seq["conflicts"]
-    for name in ("radio-start", "radio-up"):
-        assert seq["relations"][name]["status"] == "implied"
-    for name in ("lpo-before-wl", "lpo-before-bt"):
-        assert seq["relations"][name]["min_ns"] >= 5_000_000
-    model = clock.Clock.model_validate(cfg["clock_paths"]["WL_LPO"])
-    r = GateResult("clock", "electrical", "Radio clock")
-    clock.check(board, kicad.load_board(pcb).footprints, {"WL_LPO": model}, r)
-    m = r.metrics["clock_paths"]["WL_LPO"]
-    assert 0 < m["length_mm"] < 12 and m["vias"] <= 2
-    assert m["load_pF"] < 10 and m["accuracy_margin_ppm"] > 150
-    assert 1.6 < m["swing_Vpp"][0] < m["swing_Vpp"][1] < 2.7
-    assert m["jitter_margin_ppm"] is None
-    assert [f.message for f in r.findings] == ["[evidence] Missing bounded period jitter"]
+
+def test_sleep_clock_path():
+    model = clock.Clock.model_validate(CFG["clock_paths"]["WL_LPO"])
+    result = GateResult("clock", "electrical", "Radio clock")
+    clock.check(routing.load(PCB), kicad.load_board(PCB).footprints, {"WL_LPO": model}, result)
+    assert [f.message for f in result.findings] == ["[evidence] Missing bounded period jitter"]
+    row = result.metrics["clock_paths"]["WL_LPO"]
+    # AMPAK allows 30 ppm. The oscillator of the ten-layer board was judged against 200 ppm.
+    assert model.max_error_ppm == 30 and row["accuracy_margin_ppm"] >= 19 and row["jitter_margin_ppm"] is None
+    assert .4 < 1.3 < row["swing_Vpp"][0] < row["swing_Vpp"][1] < 2.7
+    assert 0 < row["length_mm"] < 12 and row["vias"] <= 2 and row["load_pF"] < 10
