@@ -1,7 +1,9 @@
 """Lock down both ends of moved resistors and the routed SD and startup paths."""
 import argparse
 from hashlib import sha256
+from itertools import permutations
 import json
+from math import dist
 from pathlib import Path
 
 from rea_hardware import rail_islands, route_paths, routing
@@ -30,9 +32,20 @@ CONTACTS = {
     "LP3.2": ["TP6.1"],
     "DP40.8": ["TP14.1"],
     "DP40.10": ["TP15.1"],
+    "UD1.M8": ["TP9.1"],
     "U1.K3": ["ED10.2"],
     "TF1.9": ["U1.K2", "ED10.4", "RC3.2"],
     "U1.B7": ["RW5.2"],
+}
+# A capacitor on the right net can still sit anywhere on the board. Centre to centre of its land and the pin it serves.
+# 3 mm is the limit of board.decoupling for a high-frequency capacitor (rea_hardware.decap). No datasheet gives a number.
+NEAR_MM = 3.
+NEAR = {
+    "VCC_USB, VCC_PC, VCC_PI and VCC_EPHY, one 100 nF each": (("U1.M18", "U1.F5", "U1.J6", "U1.E18"),
+                                                              ("CS16.1", "CS17.1", "CS18.1", "CS19.1")),
+    "second input capacitor of U3": (("U3.4",), ("C44.1",)),
+    "eFuse slew rate capacitor": (("U6.7",), ("CE1.1",)),
+    "sleep clock supply after RW22": (("Y3.2",), ("CW27.1",)),
 }
 # Rail assignments of the schematic change set. A pull-up on 3.3 V would overdrive the 1.8 V pins.
 RAILS = {
@@ -144,6 +157,17 @@ ROUTES = [
 ]
 
 
+def near(pads):
+    """Give every pin its own capacitor, whichever way round makes the longest distance shortest."""
+    at = {f"{p.ref}.{p.num}": (p.x, p.y) for p in pads}
+    rows = {}
+    for what, (pins, caps) in NEAR.items():
+        worst, best = min((max(dist(at[a], at[b]) for a, b in zip(pins, order, strict=True)), order) for order in permutations(caps))
+        rows[what] = dict(pairs={a: [b, round(dist(at[a], at[b]), 3)] for a, b in zip(pins, best, strict=True)},
+                          max_mm=NEAR_MM, passed=worst <= NEAR_MM)
+    return rows
+
+
 def inspect(path=BOARD):
     board, copper = ddr.load(path), routing.load(path)
     pins = {f"{p.ref}.{p.num}": p.net for p in copper.pads}
@@ -206,8 +230,9 @@ def inspect(path=BOARD):
     report = rail_islands.check_refill(path, required=pairs)
     complete = (report["stable"] and len(report["connections"]) == len(pairs)
                 and all(row["connected"] for row in report["connections"]))
-    return dict(board_sha256=sha256(path.read_bytes()).hexdigest(), refill=report, routes=lengths,
-                passed=complete and measured_paths["passed"] and all(row["passed"] for row in lengths.values()))
+    placed = near(copper.pads)
+    return dict(board_sha256=sha256(path.read_bytes()).hexdigest(), refill=report, routes=lengths, near=placed,
+                passed=complete and all(row["passed"] for row in placed.values()) and measured_paths["passed"] and all(row["passed"] for row in lengths.values()))
 
 
 if __name__ == "__main__":
