@@ -1,5 +1,5 @@
 # Tau Zero pre-fab checklist: standard 6L re-scope · 19 December 2026
-[cbfc9b15 engineering checkpoint](flex-v387/README.md) · 26 opens, zero warnings and zero other rule errors saved and refilled. ERC and parity zero. Fabrication hold.
+Updated 27 December 2026 for [BRIEF.md](../BRIEF.md). Best board: 84fc3205, 22 opens (8 HDMI, 2 USB3, 12 other), DRC/ERC/parity 0. Live status: [STATE.md](../STATE.md), limit changes: [WAIVERS.md](../WAIVERS.md). Evidence below that names an older board must be re-run on the release commit. Fabrication hold.
 
 
 Replaces the HDI-specific items of [the v253 register](../compact-radio/CHECKLIST.md).
@@ -37,6 +37,8 @@ Legend: [x] done · [~] partial or carried evidence · [ ] open · (H) needs a h
 - [~] R3.03 [427 shared pins and 124 of 198 registered land checks including 98 on the rear](hdmi-v308/README.md).
   - [Independent Samsung and AMPAK audit](parts-v310/README.md) matched another 143 functions. [ST protection audit](usb-v315/parts.json) checks another twelve pins and lands. [Five Nexperia diodes](cc-v317/parts.json) bring land coverage to 133/198. [CC signal and ground paths](cc-v317/contact.json) pass the engineering budget. [U7 adds 12 checked pins and a TI land pattern](power-v320/parts.json). [U3, L2, U4 and U5 add 19 checks](switches-v321/parts.json). [CP26 adds two polarity checks and a corrected land pattern](bulk-v326/README.md). [HRO ports add 32 pins and four locating holes](typec-v327/README.md). [D17 adds two pins and a corrected footprint](cec-v334/README.md). [Three Murata inductors add six pins and corrected pads](pmic-v335/README.md). [DM3AT, red and green LEDs add 18 pins and a no-copper check](socket-v336/README.md). [Six TECH PUBLIC protection arrays](arrays-v338/README.md) add 60 pin and land checks. Registered land coverage reaches 151/199. Full assembly review open.
 - [ ] R3.04 Every BOM line is an LCSC part with JLC assembly stock for 5 + attrition. [JLC 69/69 with catalog allowance, LCSC retail 66/69](catalog-v349/README.md).
+- [ ] R3.06 Every symbol, footprint and pin checked against its datasheet, all parts (extends R3.03 to 100 %)
+- [ ] R3.07 Dropped optional features (Ethernet, line audio, composite video if dropped) removed from the schematic, not left open
 - [~] R3.05 [ERC and parity clean on db985286](pwm1-v384/checks.json). Repeat on the release board.
 
 ## R4 Power (carry 03.x)
@@ -44,11 +46,17 @@ Legend: [x] done · [~] partial or carried evidence · [ ] open · (H) needs a h
 - [~] R4.02 Rail renamed `+1V35_VCC_DRAM`. [AXP313A datasheet: DCDC3 0.5–1.84 V, power-on default is customer OTP and not published](boot-v385/README.md). SPL sets DCDC3 before DRAM init; AXP313 Kconfig default is 1100 mV, so the defconfig sets 1500 (first boot, the DRAM is also 1.5 V rated) then 1360. Measure the rail before loading SPL at bring-up.
 - [ ] R4.03 [Lower 3.3 V path restored](plane-v324/README.md). [Antenna window increases 500 mA loss from 21.160 to 36.791 mV](antenna-v325/rail_after.json). [VCC_PG now supplied, 30 decoupling findings](enable-v312/README.md). Earlier [19 of 19 +5V pads reachable and 37 decoupling findings](feeds-v288/README.md). [CPU and SYS drop reduced under 1 A sensitivity loads](pmic-v335/README.md). [Socket bypass reduces decoupling findings from 33 to 32](socket-v336/README.md). [Forward drop on six rails](vias-v337/README.md). Verify decoupling within one via of each U1/UD1 rail ball and DC drop per rail. [1.8 V reaches 11 of 11, SYS loss increased at 1 A](rail-v294/README.md).
 - [ ] R4.04 Startup and fault simulation. [DC sensitivities](pwm1-v384/rails_after.json) exclude startup and fault behavior.
+- [ ] R4.05 Pass/fail table: rail current against regulator rating, with sources
+- [ ] R4.06 Pass/fail table: USB-C CC, input current limit, ESD, back-feed between the two ports and the header 5 V
+- [ ] R4.07 Decoupling per rail against the H616/DDR3L/AP6212/AXP313A guidance
 
 ## R5 Boot and sequencing (carry 04.x)
 - [~] R5.01 [152 contacts including PWM1, audio, video, the status LED, PI0, PI16, PI1, HSCL, PI3, PWM4, Bluetooth RX, CTS and all six SDIO lines](pwm1-v384/controls_after.json) pass. [SD clock at 34.772 mm](pwm1-v384/group_after.json), worst clock offset 113.103 ps. Reset timing, oscillator and startup verification open.
 - [~] R5.02 [Mainline `SUNXI_DRAM_H616_DDR3_1333`, Chameleon (H618 + AXP313A + DDR3) reference, draft defconfig](boot-v385/README.md). Device tree and DRAM tuning at bring-up.
 - [ ] R5.03 Wi-Fi LPO before enable, FEL and recovery. [Fitted Y3 totals ±43 ppm against AP6212 ±30 ppm; Epson TG-3541CE (C1987384) ≈ ±10.4 ppm chosen, WL_REG_ON/BT_REG_ON held low ≥ 1 s (3 s worst case) for its start-up](boot-v385/README.md). [Fitted on board c16de468 with CW27 100 nF; pin audit, DRC/ERC/parity 0](lpo-tcxo/README.md). [23 control connections including WL_REG_ON pass](enable-v312/cap2-radio.json).
+- [ ] R5.04 Clocks, reset and boot straps table with sources
+- [ ] R5.05 Boot image builds from committed source (DRAM, PMIC, pin map, device tree, Wi-Fi/BT); pin check script passes against the netlist
+- [ ] R5.06 Bring-up access: UART console, FEL over USB, reset, rail test points; written bring-up procedure
 
 ## R6 Layout and signal integrity
 - [ ] R6.01 Placement matches the Pi Zero / Orange Pi Zero connector positions. [I²C2 reaches DP40.27/28](gpio-v322/header.json).
@@ -60,10 +68,14 @@ Legend: [x] done · [~] partial or carried evidence · [ ] open · (H) needs a h
 - [~] R6.07 [Six-layer window clear, UW1.2 to R10.1 routed on front copper](rf-v328/aperture.json). Measure return loss and interference.
 - [ ] R6.08 REA board.prototype and board.critical pass (automatic checks)
 - [~] R6.09 [Separate left audio and composite video](audio-v377/README.md). Verify the custom ED18.1 video path and loading.
+- [ ] R6.10 0 unconnected, DRC 0 errors and no unexplained warnings after save and refill, parity 0, from a clean checkout with committed copper
+- [ ] R6.11 DDR, HDMI, USB and reference-plane gates pass on one board; design DRAM clock stated, timing including package delays holds at it
+- [ ] R6.12 3D check: heights both sides, connector overhang and plug clearance, SD insertion, FPC latch, Pi Zero positions, case fit statement
 
 ## R7 Thermal and RF (carry 06.x)
 - [~] R7.01 [Still-air estimate](thermal-v385/README.md): θBA ≈ 19 °C/W. At 25 °C ambient, SoC Tj is 43 °C idle, 68 °C typical and 112 °C at 3.5 W full load, so sustained full load relies on mainline throttling (60/70 °C trips) or a heatsink on U1. Power and θJB are assumptions; measure at bring-up.
 - [~] R7.02 [Uniform feed sweep](rf-v328/sensitivity.json) spans 44.21–58.79 Ω. Check the launch, matching and sensitivity under load.
+- [ ] R7.03 Antenna keep-out per the antenna and AP6212 datasheets
 
 ## R8 Factory DFM, assembly and package (carry 07.x/08.x)
 - [~] R8.01 [JLCDFM](flex-v387/factory.json) cbfc9b15, 593 dangers and 950 warnings across 33 completed rows (db985286: 585/919; the difference is trace width on the new LRADC copper, partly widened by REA v383). Earlier site detail: [pwm1-v384](pwm1-v384/factory.json).
@@ -73,6 +85,12 @@ Legend: [x] done · [~] partial or carried evidence · [ ] open · (H) needs a h
 - [~] R8.05 [Five-board parts estimate $216.84 fitted, $229.29 with allowance](catalog-v349/README.md). Board and assembly estimates remain open.
 - [ ] R8.06 (H) JLC quote and engineering confirmation
 - [ ] R8.07 Checklist reviews recorded against the new board fingerprint
+- [ ] R8.08 JLCDFM on the release board: nothing outside JLC's published 6-layer capability, every remaining finding explained
+- [ ] R8.09 Rotation and polarity checked in JLC's assembly preview, screenshots saved
+- [ ] R8.10 5-board PCB + assembly quote saved in the repo (no cart, no order)
+- [ ] R8.11 fab/ and README describe this board; gerbers, drill, BOM, CPL regenerate identically
+- [ ] R8.12 WAIVERS.md complete: every changed limit has source, measured value and bring-up risk
+- [ ] R8.13 Fresh sub-agent reruns everything on the release commit and passes every item
 
 ## R9 Order and bring-up (carry 09.x)
 - [ ] R9.01 (H) Prototype authorization and order
