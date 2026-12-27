@@ -22,7 +22,7 @@ Fallback tag: `fallback-84fc3205` (board A).
 |---|---|---|---|---|---|
 | D1 | D | see above | shift + HDMI on In2/F | kill if DDR loses >4 nets that cannot be restored, or <3 pairs fit | running |
 | M1 | M | capacity study then placement | mirror cluster, radio east | kill if a cut needs >90 % of its lanes | running |
-| S1 | stackup | 1080 outer prepreg gives ~50 ohm | research + field solve | no JLC standard 6L listing | running |
+| S1 | stackup | 1080 outer prepreg gives ~50 ohm | research + field solve ([report](fab/stackup/REPORT.md)) | no JLC standard 6L listing | **works on paper**: 0.098 mm outer 61.8 -> 55.0 ohm, 0.11 -> 52.3, 0.122 -> 50; JLC06161H-1080A/B are listed for 6L 1.6 mm. Outer 100 ohm pairs need ~0.093/0.15, RF line 0.122. Solver +-3 ohm. OPEN: JLC page lists 0.2 mm min via for impedance-controlled boards against our 0.15 option; extra cost unknown: check both on the quote page |
 | S2 | limits | Kononenko board (boots) supports DDR limits | measure the same parameters | - | running |
 | F1 | firmware | boot image builds from source | U-Boot v2026.10 + TF-A v2.14 + DT, `firmware/` | - | **builds, repeatable; pin check passes against the netlist, 19/19 mutations rejected**; never run on hardware; needs re-run after the schematic changes below |
 
