@@ -67,6 +67,10 @@ Applied on branch fab/schematic. List and reasons: [electrical/CHANGES.md](fab/e
 
 - 28 Dec 00:07: firmware built from merged commit 5f2d3a3 in a scratch copy (cached sources and toolchain): exit 0, check_pins.py passed, 0 errors, 1 warning (DCDC1 / +0V9_VDD_SYS runs at the PMIC default; measure before first boot).
 
+- 28 Dec: **waiver 2 accepted**: DDR may be referenced to an unbroken +1V35 plane (Allwinner guide s2.4 p16). The guide is at `/media/NG/hs-routing-2026-12-04/r11/guide.pdf`; copyrighted, do not commit it.
+- 28 Dec: limits frozen from the old layout: sourced replacements agreed in principle; each looser one needs its own line in WAIVERS.md before use. First settle JLC's "same-net track spacing 0.25 mm" entry: a JLC limit is never waived, and it could affect meanders.
+- 28 Dec: firmware CPU cap 1008 MHz, 105 C shutdown and GPU off by default agreed (fab/checks2, not reviewed or merged). With every load at its peak +5V is still 4.690 V at 150 mOhm, so the supply is to be specified as 5.1 V / 3 A; needs a source and a waiver line. RE2 1.27k under study for more headroom at the input limit within the 3 A ceiling.
+
 ## Schematic findings
 - Applied and merged: Y3 supply slowed with RW22 10k + CW27 1 uF on net WL_LPO_VCC (Epson fastest rise 1 ms/V, +3V3 gives 0.36); CW23 -> 22 uF 10 V C86295; Y3 and RE2 maker lands. Boards must re-sync these.
 - OPEN: 5 W load case fails at 150 mOhm (4.716 V against 4.75 V). A 1008 MHz / 0.95 V CPU cap passes by about 4 mV, but not with every load at peak. Needs a firmware cap (not implemented) and a decision on simultaneous loads.
