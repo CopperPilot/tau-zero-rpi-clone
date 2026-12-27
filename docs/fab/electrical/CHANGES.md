@@ -1,6 +1,35 @@
 # W1: schematic changes needed
 
-JLC assembly stock checked 27 Dec 2026. The real design was not edited. Evidence is in `TABLES.md`.
+JLC assembly stock checked 27 Dec 2026. Evidence is in `TABLES.md`, which describes the schematic **before** these changes.
+
+**Status: applied to the schematic on branch fab/schematic, 27 Dec 2026** (ERC 0, netlist diff reviewed, firmware pin check passes). The board is not synced yet.
+
+| Item | Applied as |
+|---|---|
+| B1 | RS7, RP5, RP7 on +1V8. PMU_IRQ_N (R42) and FEL (RS9) stay at 3.3 V: PC9 and FEL are VCC_IO pins |
+| B2 | U7 = TUSB320LIRWBR. Same pins, straps (PORT high = DFP, ADDR open = GPIO mode, EN_N to GND) and ID output. The LAI adds debug-accessory handling only |
+| B3 | YW1 = X3S026000BG1S-HU. CW20/CW21 = **24 pF** (C541209, 7262 in stock), not 22: 2 x (16 pF - 4 pF stray). See "26 MHz crystal" below |
+| B4 | No isolation link: [DCDC3.md](DCDC3.md). Measure TP6 on the first board |
+| B5 | SW1 RESET, SW2 FEL, TP2-TP16 |
+| R1-R7 | All applied. New references: C44, CS16-CS19, CE1, CW28/CW29 (not fitted) |
+| R8 | J1 has +5V on 1, 12, 23 (1.2 A rated) and nine GND contacts; +3V3 moved from 13 to 9. Table in `firmware/BRINGUP.md`. No switch on this board |
+| Nice to have | RH2/RH4 1.8k and RE2 1.21k applied. Extra VDD_CPU bulk, larger VBUS TVS and lower-resistance inductors not applied |
+| Scope | Ethernet, line audio, composite video removed: ED16, ED18, RS2 gone; unused U1 pins left open as on the Kononenko board. VCC_EPHY, VCC_TV and AC_AVCC stay powered |
+
+DDC with these values: 4.6 V / 1.8k + 2.9 V / 10k = 2.85 mA nominal against the 3 mA I2C sink; about 3.0 mA at 5.25 V and 1 %.
+
+### 26 MHz crystal
+No 26 MHz 3225 part in JLC stock documents real margin against +/-20 ppm.
+| Part | At 25 C | Over temperature | Ageing | CL | Stock |
+|---|---|---|---|---|---|
+| **X3S026000BG1S-HU C136078** (used) | 10 | 10, -20..70 C | 3 / year | 16 pF | 3038 |
+| TZ0311B C337670 | 10 | 9, -20..75 C | 1 / year | 9 pF | 2755 |
+| Epson TSX-3225 X1E0000210147 C255922 | 10 | 10, -20..75 C | 1 / year | 9 pF | 4788 |
+| TXC 7M26000017 C337561 | 10 | 10 | 1 first year | 9 pF | 1225 |
+| TXC 7M26002003 C5203629 | 7 | not stated for this part | - | 15 pF | 2294 |
+| TKD SX32Y026000M31T002 C20612973 | 7 | not stated for this part (series 10) | 3 / year | 10.5 pF | 2888 |
+
+The 9 pF parts are 1 ppm better on paper but pull about 15-16 ppm per pF of load error. A 16 pF part pulls roughly half that, so stray-capacitance error costs less. Worst case is 20 ppm new and 23 ppm after a year; the three terms added as squares give 14.5 ppm. Measure the carrier offset on the first article and trim CW20/CW21.
 
 ## Blockers
 | # | Change | Part / value | LCSC (JLC stock) | Why |
