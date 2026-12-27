@@ -30,7 +30,7 @@ def test_power_contacts_and_efuse():
     assert sw["U4"]["local"]["U4.B1"]["nominal_uF"] == pytest.approx(10)
     u6 = sw["U6"]
     assert 0 < u6["track_mm"] <= u6["max_track_mm"] == 2.1 and u6["vias"] <= 2
-    assert u6["nominal_A"] == pytest.approx(2.755, abs=.001) and u6["max_A"] < 3, u6
+    assert u6["nominal_A"] == pytest.approx(2.507, abs=.001) and u6["max_A"] < 3, u6
 
 
 def test_u7_port_strap_and_controller_lands():

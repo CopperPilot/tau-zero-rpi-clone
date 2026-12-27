@@ -13,7 +13,7 @@ JLC assembly stock checked 27 Dec 2026. Evidence is in `TABLES.md`, which descri
 | B5 | SW1 RESET, SW2 FEL, TP2-TP16 |
 | R1-R7 | All applied. New references: C44, CS16-CS19, CE1, CW28/CW29 (not fitted) |
 | R8 | J1 has +5V on 1, 12, 23 (1.2 A rated) and nine GND contacts; +3V3 moved from 13 to 9. Table in `firmware/BRINGUP.md`. No switch on this board |
-| Nice to have | RH2/RH4 1.8k and RE2 1.21k applied. Extra VDD_CPU bulk, larger VBUS TVS and lower-resistance inductors not applied |
+| Nice to have | RH2/RH4 1.8k applied. RE2 1.21k was applied, then **reverted to 1.33k** (3 A ceiling kept). Extra VDD_CPU bulk, larger VBUS TVS and lower-resistance inductors not applied |
 | Scope | Ethernet, line audio, composite video removed: ED16, ED18, RS2 gone; unused U1 pins left open as on the Kononenko board. VCC_EPHY, VCC_TV and AC_AVCC stay powered |
 
 DDC with these values: 4.6 V / 1.8k + 2.9 V / 10k = 2.85 mA nominal against the 3 mA I2C sink; about 3.0 mA at 5.25 V and 1 %.
@@ -59,7 +59,7 @@ B4 is the only blocker that a schematic edit alone does not close.
 |---|---|---|---|
 | One more bulk capacitor on VDD_CPU | 10 uF 0402, or 22 uF 0603 | C15525 / C59461 (already on BOM) | Closer to the reference boards |
 | RH2, RH4 -> 1.8k | 0201 1 % | Not checked | Puts DDC inside 1.5-2.0k. Total becomes about 3.3 mA with R2 applied, so R2 comes first |
-| RE2 -> 1.21k | RC0201FR-071K21L | C273264 (4429) | Limit 2.76 A, but up to 3.03 A at tolerance, just above a 3 A source |
+| RE2 -> 1.21k: **rejected**, RE2 stays 1.33k | RTT011331FTH | C166360 (48264) | 1.21k gives 2.76 A nominal but up to 3.13 A (11 % eFuse error, 1 % and 200 ppm/K resistor), above a 3 A source. 1.33k gives 2.51 A nominal, 2.85 A at most |
 | Stronger VBUS TVS at ED2 | Not selected | - | Present part is rated 1 A |
 | Lower-resistance LP1-LP3 (<= 30 mOhm) | None found in 2520 | - | Guidance only |
 

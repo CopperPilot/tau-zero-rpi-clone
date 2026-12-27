@@ -28,11 +28,11 @@
       "ground": "U6.8",
       "ilim": "U6.9",
       "resistor": {
-        "lcsc": "C273264",
-        "mpn": "RC0201FR-071K21L",
+        "lcsc": "C166360",
+        "mpn": "RTT011331FTH",
         "junction": "RE2.1",
         "outside": "RE2.2",
-        "ohm": 1210,
+        "ohm": 1330,
         "tolerance": 0.01,
         "tcr_ppm_K": 200
       },

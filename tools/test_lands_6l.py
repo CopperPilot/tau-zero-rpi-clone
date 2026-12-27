@@ -28,7 +28,7 @@ def audit():
 def test_6l_registered_lands():
     result, specs = audit()
     assert result.status == "PASS", result.findings
-    assert sum(len(s.parts) for s in specs.values()) >= 128
+    assert sum(len(s.parts) for s in specs.values()) >= 127
     assert all(s.bottom_refs == "any" for s in specs.values())  # judged on the face each part is fitted to
     assert specs["Epson TG-3541CE"].parts == {"Y3": "C1987384"}
     assert "R33" in specs["Yageo RC0201"].parts
