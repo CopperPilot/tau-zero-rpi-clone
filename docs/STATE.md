@@ -24,7 +24,8 @@ Fallback tag: `fallback-84fc3205` (board A).
 | M1 | M | capacity study then placement | mirror cluster to B.Cu, radio on B under TF1, PMIC between TYPEC2 and HDMI1 ([notes](fab/mirror-m1/NOTES.md)) | kill if a cut needs >90 % of its lanes | **pass**: DDR 49/49, HDMI 8/8 (1 via per line, skew <=0.08 mm), DRC 0, ball escape 87/87 (board A 67/85); board.ddr 73 (same as A); 505 opens because nothing else is routed. Board: m1/best |
 | M2 | M | critical nets + power fit together | decouplers over the ball field, power, RF, USB, SD, radio | a critical group that cannot be closed | running |
 | S1 | stackup | 1080 outer prepreg gives ~50 ohm | research + field solve ([report](fab/stackup/REPORT.md)) | no JLC standard 6L listing | **works on paper**: 0.098 mm outer 61.8 -> 55.0 ohm, 0.11 -> 52.3, 0.122 -> 50; JLC06161H-1080A/B are listed for 6L 1.6 mm. Outer 100 ohm pairs need ~0.093/0.15, RF line 0.122. Solver +-3 ohm. OPEN: JLC page lists 0.2 mm min via for impedance-controlled boards against our 0.15 option; extra cost unknown: check both on the quote page |
-| S2 | limits | Kononenko board (boots) supports DDR limits | measure the same parameters | - | running |
+| S2 | limits | Kononenko board (boots) supports DDR limits | measure the same parameters ([report](fab/ddr-limits/REPORT.md)) | - | **Impedance is a real problem, no waiver** (we 56-62 ohm, reference 52-54). 1080A + widening on A: board.ddr 73 -> 30 (8 if the zone-priority checker fix passes review), DRC 0. Reference evidence is thin: author says it boots at 720 MHz, no memory stress; use it sparingly |
+| T1 | tooling | false plane findings; jlc_6l accepts only 3313 | independent review, then PRs | - | running |
 | F1 | firmware | boot image builds from source | U-Boot v2026.10 + TF-A v2.14 + DT, `firmware/` | - | **builds, repeatable; pin check passes against the netlist, 19/19 mutations rejected**; never run on hardware; needs re-run after the schematic changes below |
 | W1 | electrical | tables per brief | netlist + datasheets ([tables](fab/electrical/TABLES.md)) | - | 5 blockers: 1.8 V pins pulled to 3.3 V (RESET, PMIC I2C), U7 stock 4, 26 MHz crystal +-30 ppm, AXP313A power-on defaults, bring-up access |
 | SCH1 | schematic | apply all of it at once | branch in `/media/NG/tau-fab/sch` | - | running |
@@ -41,3 +42,6 @@ Fallback tag: `fallback-84fc3205` (board A).
 ## Open facts
 - H616 HDMI: not in mainline Linux 7.4 or U-Boot; Armbian and LibreELEC carry patches for current kernels (read, not built). BRINGUP.md section 7 needs that correction.
 - AP6212 stock 698, ANT1 43, U7 replaced by C2836598. Re-check on the order date.
+- Stackup decision: JLC06161H-1080A, subject to price and the min-via question on the quote page.
+- Firmware must train (TPR10 0xf83438) instead of using Chameleon's fixed delays; design clock 648 MHz (DDR3-1296).
+- Prefer copper fixes over the 7 draft DDR waivers (spacing 5, via count 2).
