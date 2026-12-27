@@ -169,8 +169,8 @@ fab:
   assembly_sides:
   - top
   - bottom
-  stackup: 'JLC06161H-3313, 1.6 mm: F.Cu (sig) / 3313 0.0994 / In1 GND / core 0.55 / In2 sig / 2116 0.1088 / In3 GND / core
-    0.55 / In4 power / 3313 0.0994 / B.Cu (sig). Saved exactly in Board Setup.'
+  stackup: 'JLC06161H-1080A, 1.6 mm: F.Cu (sig) / 1080 0.0764 / In1 GND / core 0.6 / In2 sig / 3313 0.0918 / In3 GND / core
+    0.6 / In4 power / 1080 0.0764 / B.Cu (sig). Saved exactly in Board Setup.'
   via_process: POFV_epoxy_filled_capped
   min_clearance_mm: 0.09
   min_track_mm: 0.09
@@ -201,7 +201,7 @@ electrical:
     reference: reference-schematic.pdf Sheet 4 (power_pmic.kicad_sch)
   - id: soc_core_clock_flash
     purpose: Allwinner H616/H618 TFBGA-284 SoC core (U1, LCSC C5365289), 24MHz 12pF 2016 crystal oscillator (XS1), AP-RESET
-      RC delay, EPHY 6.04K 1% / HDMI 150K 1% / SZQ 240R 1% reference resistors, and 16MB W25Q128JVSIQ SPI0 NOR boot flash
+      RC delay, HDMI 150K 1% / SZQ 240R 1% reference resistors, and 16MB W25Q128JVSIQ SPI0 NOR boot flash
       (U61) on PC0/PC2/PC3/PC4.
     key_parts:
     - U1
@@ -227,7 +227,7 @@ electrical:
   - id: hdmi_sd_gpio_fpc
     purpose: Mini-HDMI Type-C transmitter interface (HDMI1, A71-05H4-111N1) with B5819WS DDC/5V backdrive protection (D16,
       D17), MicroSD card slot (TF1) with 2SK3018 card-detect reset (Q1), 40-pin 2x20 2.54mm GPIO header (DP40), and 24-pin
-      0.5mm FPC expansion connector (J1) carrying USB2/3, Ethernet PHY, audio line-out, TV-out, LRADC, and CIR-RX.
+      0.5mm FPC expansion connector (J1) carrying USB2/3, LRADC, PWRON, CIR-RX, +5V, +3V3 and GND.
     key_parts:
     - HDMI1
     - TF1
@@ -485,7 +485,7 @@ board:
     hs_layer_plan:
       ddr: F.Cu over In1 GND, In2.Cu between In1 and In3 GND, B.Cu over In4 +1V35_VCC_DRAM
       hdmi_usb: F.Cu over In1 GND
-      rf: F.Cu 0.155 mm feed over In1.Cu GND from UW1 through R10 to ANT1
+      rf: 0.122 mm outer feed over the adjacent GND plane from UW1 through R10 to ANT1
   max_component_height_mm:
     top: 8.5
     bottom: 2.0
@@ -874,7 +874,7 @@ requirements:
 - id: R3_6LAYER_IMPEDANCE_POFV
   text: 6-layer PCB with controlled impedance, JLCPCB 0.09 mm / 0.20 mm rules, dog-bone/POFV BGA escape, and senior-grade
     high-speed routing
-  how_met: Configured JLCPCB 6-layer stackup JLC06161H-3313 (1.6 mm, 0.0994 mm 3313 outer prepregs) with L2 (In1.Cu) and L5
+  how_met: Configured JLCPCB 6-layer stackup JLC06161H-1080A (1.6 mm, 0.0764 mm 1080 outer prepregs) with L2 (In1.Cu) and L5
     (In4.Cu) planes, project min_clearance = 0.09 mm, min_track_width = 0.09 mm, and min_hole_clearance = 0.20 mm in hardware/tau-zero-rpi-clone.kicad_pro
     with no silenced DRC rules. Routing continues from the current hardware/tau-zero-rpi-clone.kicad_pcb and rea/routing-plan.yaml
     on rea-hardware v175 (plan, planes, and fanout are complete; DDR_CK, DDR_CA, DDR_CKE, DDR_CTRL, and DDR_DQS0..3 are already

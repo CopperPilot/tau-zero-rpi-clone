@@ -66,3 +66,31 @@ def test_fixed_antenna_window_and_its_contacts():
         # budgets on this layout, independent of the actual receiver noise floor.
         assert min(a["gap_mm"] for a in nearby.values()) >= .26
         assert sum(a["nearby_length_mm"] for a in nearby.values()) <= 2.23
+
+
+def test_tuning_pad_must_sit_on_the_feed(monkeypatch):
+    """CW28 is the only extra RF_LINE land, and only while it is unfitted and has no stub."""
+    from dataclasses import replace
+
+    from rea_hardware import routing
+    from rea_hardware.gates import GateResult
+    from rescope import antenna
+
+    cfg, board = antenna.profile(antenna.BOARD), routing.load(antenna.BOARD)
+    pad, = [p for p in board.pads if f"{p.ref}.{p.num}" == "CW28.1"]
+    track = next(t for t in board.tracks if t.net == cfg.line and t.a != t.b)
+
+    def messages(moved):
+        result = GateResult("rf", "electrical", "shunt")
+        rest = [p for p in board.pads if p is not pad]
+        out = antenna.without_shunts(replace(board, pads=[*rest, moved]), antenna.BOARD, cfg, result)
+        assert out.pads == rest
+        return [f.message for f in result.findings]
+
+    layer = antenna.parts(antenna.BOARD)["ANT1"].layer
+    on = replace(pad, x=track.a[0], y=track.a[1], layers=[layer])
+    assert not messages(on)
+    assert messages(replace(on, x=track.a[0] + 50)) and messages(replace(on, net="GND"))
+    fitted = {ref: replace(f, attrs=[], fields={}) if ref == "CW28" else f for ref, f in antenna.parts(antenna.BOARD).items()}
+    monkeypatch.setattr(antenna, "parts", lambda pcb: fitted)
+    assert messages(on)

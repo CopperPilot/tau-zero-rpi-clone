@@ -5,7 +5,7 @@
     "limit_A": 2.506766917293233,
     "limit_tolerance": 0.11,
     "resistor_tolerance": 0.02212,
-    "external_A": 0.566,
+    "external_A": 0.56662,
     "bus_floor_V": 4.75,
     "cases": [
       {
@@ -4708,7 +4708,8 @@
             0.4
           ]
         }
-      }
+      },
+      "bottom_refs": "any"
     },
     "Chilisin HEI252012A": {
       "source": "Chilisin HEI p27, recommended land gap 1.2, span 2.8, width 2.3 mm",
@@ -4738,7 +4739,8 @@
             2.3
           ]
         }
-      }
+      },
+      "bottom_refs": "any"
     },
     "Silergy SY8089AAC": {
       "source": "Silergy SY8089/A Rev 0.9A p9, SOT23-5",
@@ -4798,7 +4800,8 @@
             0.8
           ]
         }
-      }
+      },
+      "bottom_refs": "any"
     },
     "Samsung CL05 015": {
       "basis": "recommendation",
@@ -4829,7 +4832,8 @@
             0.62
           ]
         }
-      }
+      },
+      "bottom_refs": "any"
     },
     "Samsung CL10 010": {
       "basis": "recommendation",
@@ -4859,7 +4863,8 @@
             0.84
           ]
         }
-      }
+      },
+      "bottom_refs": "any"
     },
     "Chilisin CPY160808T": {
       "basis": "recommendation",
@@ -4889,7 +4894,8 @@
             0.78
           ]
         }
-      }
+      },
+      "bottom_refs": "any"
     },
     "Samsung CL10 020 10u": {
       "basis": "recommendation",
@@ -4928,7 +4934,8 @@
           "shape": "roundrect",
           "corner_ratio": 0.25
         }
-      }
+      },
+      "bottom_refs": "any"
     },
     "Johanson 2450AT07": {
       "basis": "recommendation",
@@ -4978,7 +4985,8 @@
             0.25
           ]
         }
-      }
+      },
+      "bottom_refs": "any"
     },
     "Yageo RT0402": {
       "source": "Yageo chip resistor mounting V10 p4 table 1, 0402 reflow",
@@ -5008,7 +5016,8 @@
             0.6
           ]
         }
-      }
+      },
+      "bottom_refs": "any"
     },
     "Yageo RT0201": {
       "source": "Yageo surface mount resistor mounting guide V10, p4 Table 1, 0201 reflow",
@@ -5038,7 +5047,8 @@
             0.4
           ]
         }
-      }
+      },
+      "bottom_refs": "any"
     },
     "TI YBH0006-C02": {
       "source": "TI TPS22950 SLVSFJ2B pp 4, 21-23. YBH0006-C02 A1 bottom left, NSMD and 75 um stencil",
@@ -5197,7 +5207,8 @@
         "B2": 0.025,
         "C1": 0.025,
         "C2": 0.025
-      }
+      },
+      "bottom_refs": "any"
     },
     "Murata GRM033C71C104KE14": {
       "source": "Murata GRM033C71C104KE14-01A pp.1,25, reflow ±0.03 mm row",
@@ -5252,7 +5263,8 @@
             0.35
           ]
         }
-      }
+      },
+      "bottom_refs": "any"
     },
     "Samsung CL05 020 10u": {
       "source": "Samsung CL05A106MQ5NUNC p33, reflow ±0.20 mm",
@@ -5302,7 +5314,8 @@
           "shape": "roundrect",
           "corner_ratio": 0.25
         }
-      }
+      },
+      "bottom_refs": "any"
     },
     "Murata GRM155R60J225ME15": {
       "source": "Murata GRM155R60J225ME15 pp. 1,25 Table 2 GRM15 within ±0.10 mm",
@@ -5333,7 +5346,8 @@
             0.6
           ]
         }
-      }
+      },
+      "bottom_refs": "any"
     },
     "Epson TG-3541CE": {
       "source": "Epson TG-3541CE rev 3.0 p3 recommended footprint. https://download.epsondevice.com/td/pdf/app/TG-3541CE_en.pdf",
@@ -5443,7 +5457,8 @@
             0.9
           ]
         }
-      }
+      },
+      "bottom_refs": "any"
     }
   },
   "package_keepouts": {

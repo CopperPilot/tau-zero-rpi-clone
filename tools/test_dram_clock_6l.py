@@ -59,12 +59,13 @@ def test_repaired_memory_tuning_gaps():
 
 def test_memory_address_clearance_at_t17():
     """Retain the measured margin of the escape flagged by the eef33e34 DFM trial."""
-    from rea_hardware import route_gaps
+    from rea_hardware import route_gaps, routing
 
     report = route_gaps.inspect(ROOT / "hardware/tau-zero-rpi-clone.kicad_pcb",
                                 width_mm=.09, gap_mm=.102)
     # Look around the ball itself on every layer. The radius covers the whole window used before.
-    ball, = [p for p in ddr.load(ROOT / "hardware/tau-zero-rpi-clone.kicad_pcb").pads if (p.ref, p.num) == ("U1", "T17")]
+    board = routing.load(ROOT / "hardware/tau-zero-rpi-clone.kicad_pcb")
+    ball, = [p for p in board.pads if (p.ref, p.num) == ("U1", "T17")]
     hits = [row for row in report["findings"]
             if row["category"] == "segment"
             and {row["net"], row["other_net"]} in ({"GND", "DDR_A14"}, {"GND", "DDR_A2"})

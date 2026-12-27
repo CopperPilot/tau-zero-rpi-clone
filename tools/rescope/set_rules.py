@@ -1,7 +1,8 @@
-"""Net classes, rules and DRU for the 6-layer JLC06161H-3313 board (DDR3L x16).
+"""Net classes, rules and DRU for the 6-layer JLC06161H-1080A board (DDR3L x16).
 
-Widths come from rea_hardware.quasitem on the saved stack (19 Dec 2026):
-  F.Cu microstrip (h 0.0994, Dk 4.1, mask):   0.12 -> 55.9 ohm, 0.155 -> ~50 ohm
+RF50 comes from rea_hardware.quasitem on 1080A (27 Dec 2026):
+  outer microstrip (h 0.0764, Dk 3.91, mask): 0.12 -> 51.1 ohm, 0.122 -> 50.7 ohm, 0.155 -> 44.9 ohm
+The In2.Cu and pair values below are from the 3313 stack. docs/fab/stackup/REPORT.md has them for 1080A:
   In2.Cu stripline (0.1088 to In3, 0.55 to In1): 0.12 -> 52.0 ohm, 0.13 -> ~50 ohm
   pair 0.10/0.15: F.Cu 100.7, In2.Cu 94.8 ohm;  pair 0.10/0.10: F.Cu 90.3, In2.Cu 86.4 ohm
 Run from the repository root.
@@ -23,7 +24,7 @@ def cls(name, track, clearance=0.1, via=(0.4, 0.2), dp=(0.1, 0.15), prio=0):
 CLASSES = [
     cls("Default", 0.1, clearance=0.09, prio=2147483647),
     cls("Power", 0.25, via=(0.45, 0.25), prio=1),
-    cls("RF50", 0.155, clearance=0.15, prio=2),
+    cls("RF50", 0.122, clearance=0.15, prio=2),
     cls("HS_DDR_CA", 0.12, clearance=0.09, via=(0.3, 0.15), prio=3),
     cls("HS_DDR_CK", 0.1, clearance=0.09, via=(0.3, 0.15), dp=(0.1, 0.15), prio=4),
     cls("HS_DDR_BYTE0", 0.12, clearance=0.09, via=(0.3, 0.15), prio=5),
@@ -58,7 +59,7 @@ RULES = {
 }
 
 DRU_TEXT = """(version 1)
-# JLC06161H-3313, standard 6-layer process: through vias only, 0.15 mm drill minimum,
+# JLC06161H-1080A, standard 6-layer process: through vias only, 0.15 mm drill minimum,
 # POFV (filled and capped) via-in-pad allowed. No blind, buried or micro vias.
 (rule "no_hdi_vias"
   (condition "A.Type == 'Via' && A.Via_Type != 'Through'")
@@ -85,7 +86,7 @@ def main():
     d["net_settings"]["netclass_patterns"] = [{"netclass": c, "pattern": p} for c, p in PATTERNS]
     bd = d["board"]["design_settings"]
     bd["rules"].update(RULES)
-    bd["track_widths"] = [0.0, 0.09, 0.1, 0.12, 0.155, 0.2, 0.25, 0.4, 0.6]
+    bd["track_widths"] = [0.0, 0.09, 0.1, 0.12, 0.122, 0.2, 0.25, 0.4, 0.6]
     bd["via_dimensions"] = [{"diameter": 0.0, "drill": 0.0}, {"diameter": 0.3, "drill": 0.15},
                             {"diameter": 0.4, "drill": 0.2}, {"diameter": 0.45, "drill": 0.25},
                             {"diameter": 0.6, "drill": 0.3}]

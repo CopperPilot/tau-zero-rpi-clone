@@ -40,7 +40,7 @@ for refs, names in [
     ("U6","EN/UVLO OVLO AUXOFF FLT IN OUT DVDT GND ILM ITIMER"),
     ("U7","CC1 CC2 PORT VBUS_DET ADDR INT_N/OUT3 SDA/OUT1 SCL/OUT2 ID GND EN_N VDD"),
     ("U61","CS DO/IO1 WP/IO2 GND DI/IO0 CLK HOLD/IO3 VCC"),
-    ("FL1","IN GND OUT GND"), ("ANT1","Feed GND GND Feed"),
+    ("ANT1","Feed GND GND Feed"),
     ("ED11 ED12","IO1 GND IO2 IO2 VBUS IO1"), ("Q2 Q4 Q5","G S D"),
     ("ED7 ED9 ED10 ED15 ED17","I/O1 I/O2 GND I/O3 I/O4 NC NC GND NC NC"),
     ("ED2 ED3 ED4 ED13 ED14","K1 K2"), ("ED8","C A"),
@@ -108,8 +108,8 @@ for ref, count, pitch in [("J1",24,.50),("HDMI1",19,.40),("DP40",40,2.54)]:
     first = frame.local((pads["1"].x, pads["1"].y))
     for i in range(count):
         at = frame.local((pads[str(i+1)].x, pads[str(i+1)].y))
-        expected = {"J1":(0,i*pitch), "HDMI1":(i*pitch,0),
-                    "DP40":(-(i//2)*pitch,(i%2)*pitch)}[ref]
+        expected = {"J1":(i*pitch,0), "HDMI1":(-i*pitch,0),
+                    "DP40":((i//2)*pitch,-(i%2)*pitch)}[ref]
         if dist((at[0]-first[0],at[1]-first[1]), expected) > .001:
             raise SystemExit(f"{ref}.{i+1} pitch")
     if ref=="DP40":

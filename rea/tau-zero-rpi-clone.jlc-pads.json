@@ -694,7 +694,8 @@
       "CS7",
       "CU7",
       "CW24",
-      "CW26"
+      "CW26",
+      "CW27"
     ]
   },
   "C130719": {
@@ -956,16 +957,16 @@
         -0.43
       ]
     },
+    "land_reference": {
+      "file": "parts-6l.json",
+      "drawing": "TECH PUBLIC RCLAMP0524P DFN2510-10"
+    },
     "bottom_refs": [
       "ED10",
       "ED15",
       "ED17",
       "ED9"
-    ],
-    "land_reference": {
-      "file": "parts-6l.json",
-      "drawing": "TECH PUBLIC RCLAMP0524P DFN2510-10"
-    }
+    ]
   },
   "C2905641": {
     "lcsc": "C2905641",

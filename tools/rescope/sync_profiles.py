@@ -40,7 +40,7 @@ def update(root=ROOT):
     for mark in manifest("legend")["marks"]:
         ref, pin = mark["ref"].rsplit(".", 1)
         center = sx.child(dots[mark["uuid"]], "center")
-        mark.update(layer=side[ref], xy=[sx.num(center, 1), sx.num(center, 2)],
+        mark.update(layer=side[ref], xy=[round(sx.num(center, i), 6) for i in (1, 2)],
                     pad=[round(v, 6) for v in fitted[ref].pad_xy[pin]])
     return result
 

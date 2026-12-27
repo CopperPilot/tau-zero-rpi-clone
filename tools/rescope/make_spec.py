@@ -12,8 +12,8 @@ f = d["fab"]
 f.update(process_variant="jlc-6l-std", layers=6, thickness_mm=1.6, jlc_lcsc_stock_boards=5, assembly_sides=["top", "bottom"], via_process="POFV_epoxy_filled_capped",
          min_clearance_mm=0.09, min_track_mm=0.09, min_via_drill_mm=0.15, min_via_diameter_mm=0.3,
          min_hole_clearance_mm=0.2, min_copper_to_edge_mm=0.3,
-         stackup=("JLC06161H-3313, 1.6 mm: F.Cu (sig) / 3313 0.0994 / In1 GND / core 0.55 / In2 sig / 2116 0.1088 / "
-                  "In3 GND / core 0.55 / In4 power / 3313 0.0994 / B.Cu (sig). Saved exactly in Board Setup."))
+         stackup=("JLC06161H-1080A, 1.6 mm: F.Cu (sig) / 1080 0.0764 / In1 GND / core 0.6 / In2 sig / 3313 0.0918 / "
+                  "In3 GND / core 0.6 / In4 power / 1080 0.0764 / B.Cu (sig). Saved exactly in Board Setup."))
 f.pop("hdi", None)
 e = d["electrical"]
 e["ddr_rules"] = "micron-tn4113-ddr3"
@@ -49,7 +49,7 @@ dr.update(min_via_diameter_mm=0.3, min_via_annular_width_mm=0.075, bga_fanout_st
           hs_route_preserve_routed_groups=["DDR_CK", "DDR_CA", "DDR_DQS0", "DDR_DQS1"])
 dr.pop("ddr_impedance_deviation_note", None)
 dr["hs_layer_plan"] = dict(ddr="F.Cu over In1 GND, In2.Cu between In1 and In3 GND, B.Cu over In4 +1V35_VCC_DRAM",
-                           hdmi_usb="F.Cu over In1 GND", rf="F.Cu 0.155 mm feed over In1.Cu GND from UW1 through R10 to ANT1")
+                           hdmi_usb="F.Cu over In1 GND", rf="0.122 mm outer feed over the adjacent GND plane from UW1 through R10 to ANT1")
 b["max_component_height_mm"]["bottom"] = 2.0
 yaml.safe_dump(d, open("rea/spec.yaml", "w"), sort_keys=False, width=120, allow_unicode=True)
 print("wrote rea/spec.yaml")
