@@ -210,7 +210,7 @@ def test_no_firmware_directory_fails(rel):
     r.firmware(rel, rel.out, False, None)
     assert rel.failed[1:] == ["Firmware is the recorded one"]
     r.firmware(rel, rel.out, False, rel.out)
-    assert len(rel.failed) == 4
+    assert len(rel.failed) == 5 and "Firmware limits in the built image" in rel.failed
 
 
 # Tools a Proof line names that are no check of the finished board
