@@ -38,7 +38,7 @@ def test_the_gates_own_function_finds_a_line_at_one_width(net):
     critical._h616(res, b, {})
     assert not res.metrics["h616"]["track_neighbors"] and not any("[vendor]" in f.message for f in res.findings)
     assert cs.gate(b) == {net: ["SDC0_CLK"]} and b.tracks[0].net == net        # a copy is renamed, not the board
-    assert cs.check(b, {})[1] and not cs.check(b, {"h616.single_gap_widths": .99})[1]
+    assert cs.check(b, {})[1] and not cs.check(b, {"h616.command_gap_widths": .99})[1]
 
 
 def test_the_gate_and_the_measurement_agree_on_this_board():
@@ -102,10 +102,19 @@ def test_a_board_without_command_lines_is_no_pass():
 
 def test_only_the_accepted_row_answers_and_never_beside_vref():
     b = board("DDR_A9", .15, "+3V3")
-    for waived, ok in (({}, False), ({"h616.single_gap_widths": 1.4}, True), ({"h616.single_gap_widths": 1.6}, False), ({"h616.pair_gap_widths": .5}, False), ({"ddr.ca_via_diff": .5}, False)):
+    for waived, ok in (({}, False), ({"h616.command_gap_widths": 1.4}, True), ({"h616.command_gap_widths": 1.6}, False), ({"h616.single_gap_widths": 1.}, False), ({"h616.pair_gap_widths": .5}, False), ({"ddr.ca_via_diff": .5}, False)):
         assert (not cs.check(b, waived)[1]) is ok
-    assert cs.check(board("DDR_ODT", .15, "DDR_VREF"), {"h616.single_gap_widths": 1.})[1]
-    assert "h616.single_gap_widths" not in limits.waived()
+    assert cs.check(board("DDR_ODT", .15, "DDR_VREF"), {"h616.command_gap_widths": 1., "h616.single_gap_widths": 1.})[1]
+    assert not {"h616.single_gap_widths", "h616.command_gap_widths"} & set(limits.waived())
+
+
+@pytest.mark.parametrize("net", ["DDR_DQ3", "DDR_DM0", "DDR_RST_N", "DDR_DQS0_P"])
+def test_the_row_of_the_command_lines_answers_no_other_line(net):
+    b, text = board(net, .15, "+3V3"), "H616 DDR 2W single / 4W pair edge spacing screen flags 1 neighbors"
+    for name in ("h616.command_gap_widths", "h616.single_gap_widths", "h616.pair_gap_widths"):
+        answer = an.Answers(an.ROOT, waived={name: 1.})
+        answer.board = b
+        assert bool(answer("board.critical", net, f"[vendor] {text}")) is (name == ("h616.pair_gap_widths" if net.endswith("_P") else "h616.single_gap_widths"))
 
 
 def test_the_three_runners_have_it_and_read_its_findings(capsys, monkeypatch):

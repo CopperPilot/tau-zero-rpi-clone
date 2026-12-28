@@ -10,9 +10,9 @@ TABLES, BRINGUP, CHECKLIST, README, WAIVERS = ((ROOT / p).read_text() for p in (
     "docs/fab/electrical/TABLES.md", "firmware/BRINGUP.md", "docs/rescope/CHECKLIST.md", "README.md", "docs/WAIVERS.md"))
 # docs/BRIEF.md, owner decision 4: these rows and no other
 MOVED = {"2": "11.2", "3": "11.3", "6a": "11.4", "8": "11.5", "8a": "11.6", "9": "11.7", "11": "11.8", "12": "11.9", "15": "11.10", "16": "11.11"}
-STEPS = {**MOVED, "U8 spikes": "11.1", "3.3 V at the header": "11.14"}
+STEPS = {**MOVED, "U8 spikes": "11.1", "3.3 V at the header": "11.15"}
 MARK = "**R9, first board**"
-NUMBER = r"\d+(\.\d+)? ?(V|mV|A|ppm|C|dB|ms|kOhm)\b"
+NUMBER = r"\d+(\.\d+)? ?(V|mV|A|ppm|C|dB|ms|kOhm|errors)\b"
 
 
 def heading(step):
@@ -49,8 +49,8 @@ def test_a_moved_row_links_to_its_step(row, step):
     assert link in rows_of_section_8()[row] and f"TABLES section 8 row {row}." in step_text(step)
 
 
-# Steps that no R9 item names yet: 11.12 for C54, 11.13 is a question to the owner (TABLES.md section 8)
-@pytest.mark.parametrize("step", [*STEPS.values(), "11.12", "11.13"])
+# Steps that no R9 item names yet: 11.12 for C54, 11.13 is a question to the owner (TABLES.md section 8), 11.14 for the drafts at DDR_VREF
+@pytest.mark.parametrize("step", [*STEPS.values(), "11.12", "11.13", "11.14"])
 def test_a_step_has_method_instrument_limit_and_source(step):
     text = step_text(step)
     for name in ("Instrument", "Method", "Source"):
@@ -79,7 +79,7 @@ def test_the_header_step_has_the_numbers_of_the_calculation():
     """The 30 mV reserve of U3 is not in its data sheet. Only this step proves it."""
     head = json.loads((ROOT / "rea/supply-paths-6l.json").read_text())["header"]
     reserve, = {load["reserve_mV"] for load in json.loads((ROOT / "rea/critical.json").read_text())["feedback"]["U3"]["loads"].values()}
-    text = step_text("11.14")
+    text = step_text("11.15")
     assert f"at least **{head['min_V']} V** at DP40.17 and at DP40.1" in text and f"**{head['load_A']} A**" in text and f"more than {reserve:.0f} mV" in text
 
 
@@ -136,3 +136,9 @@ def test_the_questions_for_the_owner_are_open_and_link_to_a_step():
         assert f"BRINGUP.md {step}](../../../firmware/BRINGUP.md#{anchor(step)})" in text
     assert f"BRINGUP.md 11.12](../../../firmware/BRINGUP.md#{anchor('11.12')})" in TABLES
     assert not re.search(r"R9\.\d+ .*11\.1[23]\]", CHECKLIST)
+
+
+def test_the_step_for_vref_has_the_limits_of_the_data_sheet_and_the_drafts_point_to_it():
+    text, drafts = step_text("11.14"), (ROOT / "docs/fab/COMMON_ROWS.md").read_text()
+    assert all(n in text for n in ("0.490 to 0.510", "1.0 %", "13.5 mV", "0 errors", "K4B4G1646E", "Table 7", "TP6", "CD14", "CD15"))
+    assert f"BRINGUP.md 11.14](../../firmware/BRINGUP.md#{anchor('11.14')})" in drafts

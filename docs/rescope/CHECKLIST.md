@@ -220,7 +220,7 @@ Moved here by owner decision 4 of 28 Dec. These do not block R1 to R8. Each link
 - [ ] R9.13 (H) Voltage spikes at U8 pins 10 and 6: -0.3 to 6.0 V (waivers 19 and 20).
   - Proof: [BRINGUP.md 11.1](../../firmware/BRINGUP.md#111-voltage-spikes-at-u8), from owner decision 1, reading written down | Who: owner | Today: **needs the first board**
 - [ ] R9.14 (H) 3.3 V at DP40.17 and DP40.1 with 0.17 A drawn there: at least 3.135 V.
-  - Proof: [BRINGUP.md 11.14](../../firmware/BRINGUP.md#1114-33-v-at-the-header-under-its-whole-budget), reading written down | Who: owner | Today: **needs the first board**
+  - Proof: [BRINGUP.md 11.15](../../firmware/BRINGUP.md#1115-33-v-at-the-header-under-its-whole-budget), reading written down | Who: owner | Today: **needs the first board**
 
 ## Files of old boards in `fab/`
 All six files are from 16 and 17 December 2026 and describe the ten-layer LPDDR4 board. Nothing has been deleted. None may be sent to a factory.
