@@ -9,41 +9,48 @@ def test_no_net_runs_closer_to_itself_than_jlcpcb_allows():
     assert not found, (len(found), found[:20])
 
 
-def planted(tmp_path, *paths, layer="F.Cu"):
-    """Runs found among 0.1 mm tracks of one net, given as corner points, on empty laminate."""
-    pcb = tmp_path / same_net.BOARD.name
-    pcb.write_text(same_net.BOARD.read_text().rstrip().removesuffix(")") + "".join(
-        f'(segment (start {a[0]} {a[1]}) (end {b[0]} {b[1]}) (width 0.1) (layer "{layer}") (net "DDR_A1"))'
-        for path in paths for a, b in zip(path, path[1:])) + "\n)\n")
+MEANDER = "legs {} mm apart, one leaning by {} mm"
+CASES = {  # name: (expected gap or None, layer, paths). All in 0.1 mm tracks of one net.
+    **{MEANDER.format(gap, lean): (gap if caught else None, "F.Cu", [[(0, 0), (0, 2), (gap + .1, 2), (gap + .1 + lean, 0)]])
+       for gap, lean, caught in ((.24, 0, True), (.25, 0, False), (.2, .05, True), (.08, 0, True), (.1, 1.0, True))},
+    **{f"two tracks on {layer}": (.1, layer, [[(0, 0), (0, 2)], [(.2, 0), (.2, 2)]])
+       for layer in ("F.Cu", "In1.Cu", "In2.Cu", "In3.Cu", "In4.Cu", "B.Cu")},
+    "end facing the side of another track": (.2, "F.Cu", [[(0, 0), (0, 2)], [(.3, 1), (2, 1)]]),
+    "end facing an end": (.2, "F.Cu", [[(0, 0), (1, 0)], [(1.3, 0), (2, 0)]]),
+    "one short fold": (.15, "F.Cu", [[(0, 0), (1, 0), (1, .5), (1.25, .5), (1.25, 0), (2.25, 0)]]),
+    "turning back over a short piece": (.1, "F.Cu", [[(0, 0), (2, 0), (2, .2), (0, 1)]]),
+    "right angle": (None, "F.Cu", [[(0, 0), (1, 0), (1, 1)]]),
+    "sharp corner, directly joined": (None, "F.Cu", [[(0, 0), (2, 0), (0, 1)]]),
+    "the same corner with one leg in two pieces": (None, "F.Cu", [[(0, 0), (1.8, 0), (2, 0), (0, 1)]]),
+    "chamfered right angle": (None, "F.Cu", [[(0, 0), (1, 0), (1.1, .1), (1.1, 1)]]),
+    "longer chamfer": (None, "F.Cu", [[(0, 0), (1, 0), (1.2, .2), (1.2, 1)]]),
+    "small sideways step": (None, "F.Cu", [[(0, 0), (1, 0), (1.1, .1), (2, .1)]]),
+    "square sideways step": (None, "F.Cu", [[(0, 0), (1, 0), (1, .2), (2, .2)]]),
+    "branch": (None, "F.Cu", [[(0, 0), (2, 0)], [(1, 0), (1, 1)]]),
+    "chamfered branch": (None, "F.Cu", [[(0, 0), (2, 0)], [(.9, 0), (1, .1), (1, 1)]])}
+
+
+@pytest.fixture(scope="module")
+def planted(tmp_path_factory):
+    """All cases on one copy of the board, 5 mm apart on empty laminate. Net DDR_A1 has no other copper there."""
+    text = ""
+    for k, (_, layer, paths) in enumerate(CASES.values()):
+        for path in paths:
+            for (x0, y0), (x1, y1) in zip(path, path[1:]):
+                text += (f'(segment (start {20 + x0:.4f} {5 * k + y0:.4f}) (end {20 + x1:.4f} {5 * k + y1:.4f}) (width 0.1) '
+                         f'(layer "{layer}") (net "DDR_A1"))')
+    pcb = tmp_path_factory.mktemp("planted") / same_net.BOARD.name
+    pcb.write_text(same_net.BOARD.read_text().rstrip().removesuffix(")") + text + "\n)\n")
     return [r for r in same_net.measure(pcb)[0] if r["at"][0] < 30]
 
 
-@pytest.mark.parametrize("gap, lean, caught", [(.24, 0, True), (.25, 0, False), (.20, .05, True), (.08, 0, True), (.10, 1.0, True)])
-def test_planted_meander(tmp_path, gap, lean, caught):
-    """Two legs, 2 mm long, joined at one end. The last one opens to 27 degrees and is still too close at its root."""
-    x = 20 + gap + .1
-    runs = planted(tmp_path, [(20, 20), (20, 22), (x, 22), (x + lean, 20)])
-    assert bool(runs) == caught, runs
-    assert not caught or (runs[0]["net"], round(min(r["gap_mm"] for r in runs), 2)) == ("DDR_A1", gap)
-
-
-@pytest.mark.parametrize("layer", ["F.Cu", "In1.Cu", "In2.Cu", "In3.Cu", "In4.Cu", "B.Cu"])
-def test_every_copper_layer(tmp_path, layer):
-    assert planted(tmp_path, [(20, 20), (20, 22)], [(20.2, 20), (20.2, 22)], layer=layer)
-
-
-@pytest.mark.parametrize("name, caught, paths", [
-    ("end facing the side of another track", True, [[(20, 20), (20, 22)], [(20.3, 21), (22, 21)]]),
-    ("end facing an end", True, [[(20, 20), (21, 20)], [(21.3, 20), (22, 20)]]),
-    ("right angle", False, [[(20, 20), (21, 20), (21, 21)]]),
-    ("sharp corner, directly joined", False, [[(20, 20), (22, 20), (20, 21)]]),
-    ("the same corner with one leg in two pieces", False, [[(20, 20), (21.8, 20), (22, 20), (20, 21)]]),
-    ("chamfered right angle", False, [[(20, 20), (21, 20), (21.1, 20.1), (21.1, 21)]]),
-    ("longer chamfer", False, [[(20, 20), (21, 20), (21.2, 20.2), (21.2, 21)]]),
-    ("small sideways step", False, [[(20, 20), (21, 20), (21.1, 20.1), (22, 20.1)]]),
-    ("branch", False, [[(20, 20), (22, 20)], [(21, 20), (21, 21)]])])
-def test_what_counts_as_joined(tmp_path, name, caught, paths):
-    assert bool(planted(tmp_path, *paths)) == caught, name
+@pytest.mark.parametrize("name", CASES)
+def test_planted_tracks(planted, name):
+    k, (gap, layer, _) = list(CASES).index(name), CASES[name]
+    runs = [r for r in planted if 5 * k - 1 < r["at"][1] < 5 * k + 3]
+    assert bool(runs) == (gap is not None), runs
+    if runs:
+        assert {r["layer"] for r in runs} == {layer} and gap - 1e-4 <= min(r["gap_mm"] for r in runs) < gap + .05
 
 
 def test_a_track_near_its_own_land():
