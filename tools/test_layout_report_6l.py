@@ -49,6 +49,9 @@ def state():
     ("C5 GND pad has no via contacting refilled copper within 0.7 mm (nearest 0.73 mm)", "fault"),
     ("Missing reference copper, +1V8 fill leaves 0.1922 mm clearance", "unclear"),     # two things in one text
     ("+1V8 not connected (first U1.A1)", "unclear"), ("Missing copper of FEED and 3 more", "unclear"), ("Missing copper of FEED ... U2", "unclear"),
+    # Found in review: a missing plane was open because some pad of the net was
+    ("[plane] +1V8 on In4.Cu has no local path C5.1", "unclear"), ("+1V8 on In4.Cu has no local path C5.1", "unclear"),
+    ("[reference] Missing saved reference copper +1V8", "unclear"), ("[plane] Missing copper of +1V8", "unclear"),
     (lr.WHOLE + "failure: AssertionError: Missing +1V8", "unclear"),
     ("[checklist] missing record", "other")])
 def test_cause(state, text, kind):
@@ -98,7 +101,7 @@ def test_missing(): raise ValueError("Missing +1V8")
     found = lr.pytest_findings(tmp_path / "x.xml")
     assert found["test_a::test_good"] == [] and found["test_a::test_finding"] == ["Missing or open power connection U1.A1"]
     kinds = {name.split("::")[1]: [state.cause(t) for t in texts] for name, texts in found.items()}
-    assert kinds["test_clock"] == (["fault", "open"] if more == ["-vv"] else ["unclear"])      # shortened by pytest: not readable
+    assert kinds["test_clock"] == (["fault", "unclear"] if more == ["-vv"] else ["unclear"])      # shortened by pytest: not readable
     assert kinds["test_finding"] == kinds["test_dicts"] == ["open"]
     for name in ("bad", "skip", "other_reason", "mixed", "connected", "missing"):
         assert kinds[f"test_{name}"] == ["unclear"], name
@@ -111,6 +114,13 @@ def check(name, **count):
         for i in range(n):
             c.add(kind, f"{kind}{i}")
     return c
+
+
+def test_all_findings_are_kept_in_full():
+    c = lr.Check("a")
+    for i in range(5):
+        c.add("fault", f"{i}" * 300)
+    assert len(c.first["fault"]) == 3 and c.all["fault"] == [f"{i}" * 300 for i in range(5)] and c.count["fault"] == 5
 
 
 def test_report_and_code():
