@@ -7,8 +7,8 @@ of every group with an impedance, and the name of the stackup. The RF feed has n
 impedance figure, come from section line_sections of rea/critical.json. No width or spacing is typed in here.
 
 A row needs at least one net with report_length_mm (rea/critical.json) in that geometry. Shorter sections are named below the table, not
-dropped. A net without tracks stops the tool. A net with a gap in
-its route is not seen here: use the tool after DRC reports no open connection. --draft writes the table anyway, marked as a draft, and never into a zip.
+dropped. A controlled net without tracks, or with any land that KiCad's connectivity does not reach, stops the tool. Other nets are not looked at,
+so DRC still has to report no open connection before an order. --draft writes the table anyway, marked as a draft, and never into a zip.
 Our calculated impedance goes to the terminal only, so that JLCPCB adjusts to the target and not to our estimate.
 """
 import argparse
@@ -22,7 +22,7 @@ import zipfile
 
 import yaml
 
-from rea_hardware import hispeed, routing, sexpr
+from rea_hardware import hispeed, rail_islands, routing, sexpr
 from rea_hardware.gates import line_sections as ls
 from rea_hardware.gates.reference import filled_planes
 from shapely import LineString
@@ -62,6 +62,23 @@ def ground_gap(board, fills, nets, layer, width):
     return min(gaps, default=None)
 
 
+def open_nets(board, nets):
+    """["net: lands"] of every net whose lands are not all joined by copper, by KiCad's own connectivity."""
+    lands = {n: sorted({f"{p.ref}.{p.num}" for p in board.pads if p.net == n and p.num}) for n in nets}
+    out = [f"{n}: fewer than two lands on this net" for n, pins in lands.items() if len(pins) < 2]
+    pairs = {(pins[0], pin): n for n, pins in lands.items() for pin in pins[1:]}
+    if pairs:
+        rows = rail_islands.check_refill(Path(board.path), required=list(pairs))["connections"]
+        if {tuple(row["pads"]) for row in rows} != pairs.keys():
+            raise ValueError("Connectivity is not known for every controlled net")
+        lost = defaultdict(list)
+        for row in rows:
+            if not row["connected"]:
+                lost[pairs[tuple(row["pads"])]].append(row["pads"])
+        out += [f"{n}: {bad[0][0]} does not reach {', '.join(b for _, b in bad)}" for n, bad in lost.items()]
+    return sorted(out)
+
+
 def measure(pcb, spec, profile):
     board = routing.load(pcb)
     want = [float(v) for v in re.findall(r"(?:1080|3313|core) ([\d.]+)", spec["fab"]["stackup"])]
@@ -94,7 +111,8 @@ def measure(pcb, spec, profile):
             near = ground_gap(board, fills, nets, s["layer"], g["width"])
             if near is not None and near <= cfg.parallel_widths * g["width"]:
                 row["ground"] = min(near, row["ground"] or near)
-    return SimpleNamespace(board=board, rows=dict(sorted(rows.items())), short=dict(sorted(short.items())), missing=missing, apart=apart, cfg=cfg)
+    return SimpleNamespace(board=board, rows=dict(sorted(rows.items())), short=dict(sorted(short.items())), missing=missing, apart=apart, cfg=cfg,
+                           open=open_nets(board, sorted({n for nets, _ in lines for n in nets})))
 
 
 def text(m, spec, draft):
@@ -126,6 +144,8 @@ def text(m, spec, draft):
     out += ["", "Stack in the board file, top to bottom (copper / dielectric thickness, Dk):"]
     for i, name in enumerate(names):
         out.append(f"  {say(name)} {st.cu_t[name]:g}" + (f" / {st.gaps[i][0]:g}, {st.gaps[i][1]:g}" if i < len(st.gaps) else ""))
+    if m.open:
+        out += ["", "OPEN connections on controlled nets:"] + [f"  {row}" for row in m.open]
     if m.missing:
         out += ["", "MISSING, not routed yet:"] + [f"  {row}" for row in m.missing]
     return "\n".join(out) + "\n"
@@ -135,6 +155,8 @@ def write(pcb, out, spec, profile, archive=None, draft=False):
     m = measure(pcb, spec, profile)
     if m.missing and not draft:
         raise ValueError(f"{len(m.missing)} nets have no measured section, first: {m.missing[0]}")
+    if m.open and not draft:
+        raise ValueError(f"{len(m.open)} controlled nets with an open connection: {'; '.join(m.open)}")
     if archive and draft:
         raise ValueError("A draft does not go into a Gerber zip")
     body = text(m, spec, draft)
@@ -164,4 +186,4 @@ if __name__ == "__main__":
     for i, ((kind, ohm, _, w, gap), r) in enumerate(found.rows.items(), 1):
         far = abs(r["ohm"] / ohm - 1) > found.cfg.tolerance
         print(f"{i:>3} {r['layer']:7} {kind} {w:.4f} / {gap or '-'}: about {r['ohm']:.1f} ohm calculated, target {ohm:g}" + (", OUTSIDE the tolerance" if far else ""))
-    print(f"{args.out}: {len(found.rows)} rows, {len(found.missing)} nets missing")
+    print(f"{args.out}: {len(found.rows)} rows, {len(found.missing)} nets missing, {len(found.open)} with an open connection")
