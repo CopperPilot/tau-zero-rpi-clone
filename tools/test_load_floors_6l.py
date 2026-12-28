@@ -15,7 +15,8 @@ def found(net=None, edit=None, volts=None):
     table = copy.deepcopy(TABLE)
     if edit:
         edit(table)
-    return lf.problems({**SCH.net, **(net or {})}, table, volts or lf.voltages())
+    net = {**SCH.net, **(net or {})}
+    return lf.problems(net, table, {**lf.voltages(net), **(volts or {})}, SCH.capacitors)
 
 
 def test_the_board_passes():
@@ -30,7 +31,7 @@ def test_ports_and_parts_have_their_own_minimum():
     assert rows["U4.B1"] == rows["U5.B1"] == 1.8
     # The enable divider decides, not the 1.8 V start-up input of the data sheet.
     assert rows["U8.10"] >= lf.five_volt.enable()[0][1] > 1.8
-    assert {rows[p] for p in ("J1.1", "J1.12", "J1.23", "DP40.2", "DP40.4")} == {4.5}
+    assert {rows[p] for p in ("J1.1", "J1.12", "J1.23", "DP40.2", "DP40.4")} == {4.4}
 
 
 @pytest.mark.parametrize("net, edit, volts, where, text", [
@@ -47,22 +48,41 @@ def test_ports_and_parts_have_their_own_minimum():
     ({"U3.4": "GND"}, None, None, "U3.4", "not on a 5 V net"),
     ({"HDMI1.18": "+5V"}, None, None, "HDMI1.18", "below"),
     ({"TYPEC2.A4B9": "+5V"}, None, None, "TYPEC2.A4B9", "below"),
-    (None, None, {"+5V": (4.49, 5.5)}, "J1.1", "below"),
+    # The port follows the input of its switch.
+    ({"U4.B1": "+5V"}, None, None, "TYPEC2.A4B9", "below"),
+    ({"U5.B1": "+5V"}, None, None, "HDMI1.18", "below"),
+    ({"U4.B1": "GND"}, None, None, lf.USB1, "no voltage"),
+    ({"U4.B2": "+5V1"}, None, None, lf.USB1, "no voltage"),
+    ({"U8.6": "+5V"}, None, None, "+5V1", "no voltage"),
+    # A connector or an IC whose reference starts with C is not a capacitor.
+    ({"CN1.1": "+5V"}, None, None, "CN1.1", "no sourced minimum"),
+    ({"C99.1": "+5V"}, None, None, "C99.1", "no sourced minimum"),
+    (None, None, {"+5V": (4.39, 5.5)}, "J1.1", "below"),
     (None, None, {"+5V": (4.3, 5.5)}, "U8.10", "below"),
     (None, None, {lf.HDMI: (4.79, 5.2)}, "HDMI1.18", "below"),
     (None, None, {lf.HDMI: (4.9, 5.31)}, "HDMI1.18", "above"),
     (None, None, {lf.USB1: (4.9, 5.26)}, "TYPEC2.B4A9", "above")])
 def test_a_planted_fault_is_found(net, edit, volts, where, text):
-    rows = found(net, edit, volts and {**lf.voltages(), **volts})
+    rows = found(net, edit, volts)
     assert any(w == where and text in message for w, message in rows), rows
 
 
 def test_the_load_line_uses_the_strictest_load_that_is_on_the_rail():
     """A port moved back to +5V takes its 4.75 V with it. That is why no waiver is needed."""
-    assert 4.5 < lf.rail_floor(SCH.net) < 4.6
+    assert 4.4 < lf.rail_floor(SCH.net) < 4.5
     assert lf.rail_floor({**SCH.net, "TYPEC2.A4B9": "+5V"}) >= 4.75
     assert lf.rail_floor({**SCH.net, "HDMI1.18": "+5V"}) >= 4.8
+    # The same if the input of the switch moves back, with the loss in the switch on top.
+    assert lf.rail_floor({**SCH.net, "U4.B1": "+5V"}) >= 4.75 + lf.five_volt.USB_A * lf.five_volt.SWITCH_OHM
+    assert lf.rail_floor({**SCH.net, "U5.B1": "+5V"}) >= 4.8 + lf.five_volt.HDMI_A * lf.five_volt.SWITCH_OHM
     assert json.loads((ROOT / "rea/critical.json").read_text())["supply"]["bus_floor_V"] == lf.rail_floor(SCH.net)
+
+
+def test_the_minimum_of_the_5v_pins_is_quoted_from_usb():
+    """USB 2.0 section 7.2.2, printed p175. Nothing is added to it."""
+    for pin in ("J1.1", "J1.12", "J1.23", "DP40.2", "DP40.4"):
+        text = TABLE["loads"][pin]["source"]
+        assert "7.2.2" in text and "p175" in text and "Only low-power functions" in text and "0.10" not in text
 
 
 def test_the_layout_is_judged_at_each_pin():
@@ -78,4 +98,4 @@ def test_the_supply_requirement_is_written_down():
     assert "at least 4.845 V at the TYPEC1 plug" in text and "4 mA" in text
     assert lf.PLUG_V == 4.845
     for name in ("firmware/BRINGUP.md", "docs/fab/electrical/TABLES.md"):
-        assert "4.50 V" in (ROOT / name).read_text(), name
+        assert "4.40 V" in (ROOT / name).read_text(), name
