@@ -43,14 +43,14 @@ from rea_hardware.gates import critical
 if __package__:
     from . import antenna, five_volt, load_floors, supply_crossing
     from .frame import layer
-    from .usb import REFS
+    from .usb import refs
 else:
     import antenna
     import five_volt
     import load_floors
     import supply_crossing
     from frame import layer
-    from usb import REFS
+    from usb import refs
 
 ROOT = Path(__file__).resolve().parents[2]
 STEM = "tau-zero-rpi-clone"
@@ -511,7 +511,7 @@ def build(pcb):
                       "Three-width parallel window and tolerance are heuristic. No evidence credit for absent geometry. "
                       "Mask dimensions and Dk are general JLCPCB values, assumed for JLC06161H-1080A."}
     clamps = load("clamps")
-    clamps["planes"] = [layer(name) for name in clamps["planes"]]
+    clamps["planes"] = [layer(name, pcb) for name in clamps["planes"]]
     fb = feedback(old["feedback"])
     # The floor of +5V follows the loads that are on it. external_A is the input current of U8 in dc_drop() or, if that is
     # more, what it takes at the floor.
@@ -524,7 +524,7 @@ def build(pcb):
         controller_family="h616", ddr_rules=rules, groups=nets, usb=old["usb"],
         evidence=old["evidence"],
         bodies=bodies(old["bodies"], design), startup=startup(),
-        filled_reference={**old["filled_reference"], "layers": dict(REFS.layers),
+        filled_reference={**old["filled_reference"], "layers": dict(refs(pcb).layers),
                           "extra_nets": [RADIO + "RF_LINE", "WL_SDIO_CLK", RADIO + "WL_LPO"]},
         dc_drop=drop, clock_paths=CLOCK, land_patterns=drawings(old["lands"], design),
         pin_tables=fitted["pin_tables"], package_keepouts=fitted["package_keepouts"], mlcc=mlcc(old["mlcc"]),

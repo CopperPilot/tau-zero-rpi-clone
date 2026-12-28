@@ -20,11 +20,13 @@ from rea_hardware.gates import ddr
 
 if __package__:
     from . import assembly, ddr_limits, five_volt, rail_case
+    from .frame import layer
 else:
     import assembly
     import ddr_limits
     import five_volt
     import rail_case
+    from frame import layer
 
 ROOT = Path(__file__).resolve().parents[2]
 BASELINE = ROOT / "rea/critical-baseline.json"
@@ -165,7 +167,8 @@ def watched(out, profile):
     c = profile["clamps"]
     for k, sense in (("max_contact_mm", "max"), ("max_return_mm", "max"), ("planes", "equal"), ("ground_net", "equal")):
         if k in c:
-            out.add(f"clamps.{k}", c[k], sense)
+            # The baseline names the planes of a SoC on the front. On the back the order is turned over, the planes are the same three.
+            out.add(f"clamps.{k}", sorted(map(layer, c[k])) if k == "planes" else c[k], sense)
     for net, branch in c.get("branches", {}).items():
         out.add(f"clamps.{net}", branch, "equal")
     for ref, row in profile["bodies"].items():

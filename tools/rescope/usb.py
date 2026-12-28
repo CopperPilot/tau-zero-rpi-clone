@@ -22,10 +22,12 @@ else:
 ROOT = Path(__file__).resolve().parents[2]
 TARGET_OHM = 90
 RETURN_MM = 1.0  # Local engineering screen. See the separate H616 and USB requirements.
-# Written for GND on In1 and In3. layer() turns the roles over with the mirrored plane order.
-REFS = reference.Profile(layers={layer(a): layer(b) for a, b in {
-                                     "F.Cu": "In1.Cu", "In2.Cu": "In3.Cu", "B.Cu": "In4.Cu", "In4.Cu": "In3.Cu"}.items()},
-                         via_exit_mm=0.3, max_gap_mm=0.5)
+
+
+def refs(pcb):
+    """Written for a SoC on the front, with GND on In1 and In3. layer() turns the roles over for one on the back."""
+    pairs = {"F.Cu": "In1.Cu", "In2.Cu": "In3.Cu", "B.Cu": "In4.Cu", "In4.Cu": "In3.Cu"}
+    return reference.Profile(layers={layer(a, pcb): layer(b, pcb) for a, b in pairs.items()}, via_exit_mm=0.3, max_gap_mm=0.5)
 
 
 def profile(root):
@@ -43,14 +45,15 @@ def profile(root):
 
 def returns(board, net, planes, result):
     rows = []
+    near, middle, far, rear = (layer(name, board.path) for name in ("In1.Cu", "In3.Cu", "In4.Cu", "B.Cu"))
     for v in (v for v in board.vias if v.net == net):
         # Require a ground via touching both solid planes, even for a
-        # front-to-back escape. Rear traces also need the local In4 fill.
-        need = {layer("In1.Cu"), layer("In3.Cu")}
-        if any(t.net == net and t.layer == layer("B.Cu") and
+        # front-to-back escape. Traces on the face away from the SoC also need the local fill next to them.
+        need = {near, middle}
+        if any(t.net == net and t.layer == rear and
                LineString((t.a, t.b)).distance(Point(v.x, v.y)) < (t.w + v.size) / 2
                for t in board.tracks):
-            need.add(layer("In4.Cu"))
+            need.add(far)
         candidates = [g for g in board.vias if g.net == "GND" and need <= set(board.span(g))
                       and all(planes[layer].intersects(Point(g.x, g.y).buffer(g.size / 2))
                               for layer in need)]
@@ -70,13 +73,13 @@ def returns(board, net, planes, result):
 
 
 def measure(pcb: Path, root=ROOT):
-    ports, cfg = profile(root)
+    (ports, cfg), plane_refs = profile(root), refs(pcb)
     stamp = sha256(pcb.read_bytes()).hexdigest()
     raw = sexpr.load(pcb)
     board = routing.load(pcb, pcb.with_suffix(".kicad_pro"))
     timing = ddr.load(pcb)
-    planes = reference.filled_planes(raw, "GND", set(REFS.layers.values()))
-    for layer in REFS.layers.values():
+    planes = reference.filled_planes(raw, "GND", set(plane_refs.layers.values()))
+    for layer in plane_refs.layers.values():
         planes.setdefault(layer, Polygon())
     cache, rows = {}, {}
     for port in ports:
@@ -98,18 +101,18 @@ def measure(pcb: Path, root=ROOT):
             for t in board.tracks:
                 if t.net == net:
                     tracks[t.layer].append(LineString((t.a, t.b)))
-            if not tracks or tracks.keys() - REFS.layers.keys():
+            if not tracks or tracks.keys() - plane_refs.layers.keys():
                 result.error("Missing tracks or unknown reference", net)
                 continue
-            data = reference._measure(board, net, tracks, planes, REFS)
+            data = reference._measure(board, net, tracks, planes, plane_refs)
             data["returns"] = returns(board, net, planes, result)
-            if data["longest_gap_mm"] > REFS.max_gap_mm:
+            if data["longest_gap_mm"] > plane_refs.max_gap_mm:
                 result.error("Adjacent GND gap exceeds the local limit", net)
             result.metrics[net] = data
         rows[name] = asdict(result)
     if sha256(pcb.read_bytes()).hexdigest() != stamp:
         raise RuntimeError("Board changed during verification")
-    return dict(board_sha256=stamp, sections=cfg.model_dump(), reference=REFS.model_dump(),
+    return dict(board_sha256=stamp, sections=cfg.model_dump(), reference=plane_refs.model_dump(),
                 max_return_mm=RETURN_MM, ports=rows,
                 geometry_screen_passed=all(r["status"] == "PASS" for r in rows.values()))
 
