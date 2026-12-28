@@ -145,6 +145,8 @@ Applied on branch fab/schematic. List and reasons: [electrical/CHANGES.md](fab/e
 - 28 Dec: `fab/sch-5v` 04833a4: review items 1-6 of 44ca1aa done by TOOL2 (profile names, solved J1 case, load_floors plants, documents); not re-reviewed yet.
 - 28 Dec: **DP40 decision: pins 2/4 move behind U9, on the same output net as J1.** TOOL2 found no source for any minimum on a header's 5 V pins; the 4.75 V came from USB. Rejected: a 4.63 V floor (Raspberry Pi's warning level, not a requirement; 29 mV left for copper) and a rule of 5.0 V at the plug (a 5.1 V supply at -5 % does not hold it). The floor stays 4.75 V, no waiver, drafts D4/D5 withdrawn, no new part since the 0.52 A accessory budget is shared. **Cost: the board cannot be powered through the 40-pin header, unlike a Raspberry Pi**; to be stated in README and BRINGUP. Owner told; reversible until the layout is final.
 
+- 28 Dec: M's agent reports: converter and J1 limiter placed on the unrouted base `m1/best_base/n6d` (ba53433): DRC 0, parity 0, part gaps 0. U9 -> DP40.2/.4 fits on In1 along the south edge, about 41 mV at 0.52 A of 165 (hand estimate). k12, still without U9: 55 open (power 4, critical 7, low speed 44), 0 DRC errors; not scored by the orchestrator. CC4 moves to the accessory net with C3, so the eastern +5V pour can go.
+
 ## Schematic findings
 - Applied and merged: Y3 supply slowed with RW22 10k + CW27 1 uF on net WL_LPO_VCC (Epson fastest rise 1 ms/V, +3V3 gives 0.36); CW23 -> 22 uF 10 V C86295; Y3 and RE2 maker lands. Boards must re-sync these.
 - OPEN: 5 W load case fails at 150 mOhm (4.716 V against 4.75 V). A 1008 MHz / 0.95 V CPU cap passes by about 4 mV, but not with every load at peak. Needs a firmware cap (not implemented) and a decision on simultaneous loads.
