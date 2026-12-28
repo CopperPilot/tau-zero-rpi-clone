@@ -62,6 +62,12 @@ dts_case "thermal sensor disabled"          '$a \&ths { status = "disabled"; };'
 dts_case "CPU zone without its sensor"      '$a / { thermal-zones { cpu-thermal { \/delete-property\/ thermal-sensors; }; }; };' "its sensor"
 dts_case "CPU thermal zone deleted"         '$a / { thermal-zones { \/delete-node\/ cpu-thermal; }; };' "no cpu-thermal zone"
 
+dts_case "USB2 VBUS back on +5V"             's/usb2_vbus-supply = <&reg_acc_5v>/usb2_vbus-supply = <\&reg_vcc5v>/' "USB2 (FPC)"
+dts_case "USB3 VBUS on +5V1, before the limiter" 's/usb3_vbus-supply = <&reg_acc_5v>/usb3_vbus-supply = <\&reg_vcc5v1>/' "USB3 (FPC)"
+dts_case "HDMI switch fed from +5V"          '/^\treg_hdmi_5v:/,/^\t\};/ s/<&reg_vcc5v1>/<\&reg_vcc5v>/' "regulator hdmi-5v vin-supply"
+dts_case "U9 without a vin-supply"           '/^\treg_acc_5v:/,/^\t\};/ { /vin-supply/d; }' "regulator acc-5v vin-supply"
+dts_case "U8 missing from the device tree"   's/regulator-name = "vcc-5v1"/regulator-name = "vcc-5v2"/' "no regulator named 'vcc-5v1'"
+
 defcase() { # name sed needle
     sed -E "$2" "$DEF" > "$W/m.defconfig"; cmp -s "$DEF" "$W/m.defconfig" && { echo "FAIL  $1 (sed no-op)"; failn=$((failn+1)); return; }
     sed -E "$2" "$FW/out/u-boot.config" > "$W/m.config"   # same edit in the resolved .config
@@ -97,5 +103,9 @@ netcase "DDR_A3/DDR_A4 swapped at the SoC"  "swapu1:DDR_A3:DDR_A4" "ddr:"
 netcase "SDIO CMD and D0 swapped at the SoC" "swapu1:WL_SDIO_CMD:WL_SDIO_D0" "PG1"
 netcase "WL_REG_ON pin moved to BT_REG_ON net" "swapu1:WL_REG_ON:BT_REG_ON" "PG18"
 netcase "UW1 VBAT moved off +3V3"            "move:UW1.9:+3V3_VCC_IO" "vbat-supply"
-netcase "FPC +5V contact 23 on GND"          "move:J1.23:GND" "J1.23"
+netcase "FPC 5 V contact 23 on GND"          "move:J1.23:GND" "J1.23"
+netcase "FPC 5 V contact 12 back on +5V"     "move:J1.12:+5V" "J1.12"
+netcase "header pin 2 back on +5V"           "move:DP40.2:+5V" "DP40.2"
+netcase "header pin 4 on +5V1, past the limiter" "move:DP40.4:+5V1" "DP40.4"
+netcase "limiter U9 fed from +5V"            "move:U9.B1:+5V" "U9.B1"
 echo; echo "$pass passed, $failn failed"; [ "$failn" = 0 ]

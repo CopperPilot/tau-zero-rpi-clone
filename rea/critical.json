@@ -71,7 +71,7 @@
         "path_ohm": 0.25
       }
     ],
-    "bus_floor_V": 4.605
+    "bus_floor_V": 4.634
   },
   "checklist_sha256": "f29c3cb7321ea8794eb471c4a42c8aac5f44028b252afa6abee8eab9470ad127",
   "controller_family": "h616",
