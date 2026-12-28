@@ -8902,5 +8902,31 @@
  "load_floor.U10.6.min_V": {
   "value": 3.0,
   "sense": "min"
+ },
+ "bodies.C106224.R56.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "land_part.R56": {
+  "value": [
+   "Yageo RC0201",
+   "C106224"
+  ],
+  "sense": "equal"
+ },
+ "body.R56": {
+  "value": [
+   "C106224",
+   [
+    0.6,
+    0.3
+   ],
+   [
+    0.63,
+    0.33
+   ],
+   "0201"
+  ],
+  "sense": "equal"
  }
 }

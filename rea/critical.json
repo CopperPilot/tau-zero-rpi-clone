@@ -2062,6 +2062,20 @@
       "source": "Yageo RC0201 body table",
       "spacing_class": "0201"
     },
+    "R56": {
+      "lcsc": "C106224",
+      "size_mm": [
+        0.6,
+        0.3
+      ],
+      "max_size_mm": [
+        0.63,
+        0.33
+      ],
+      "minimum_gap_mm": 0.2,
+      "source": "Yageo RC0201 body table",
+      "spacing_class": "0201"
+    },
     "R6": {
       "lcsc": "C106225",
       "size_mm": [
@@ -5246,7 +5260,8 @@
         "R52": "C273283",
         "R53": "C106225",
         "R54": "C155737",
-        "R55": "C155737"
+        "R55": "C155737",
+        "R56": "C106224"
       }
     },
     "Yageo RT0201": {
