@@ -1,13 +1,13 @@
 # Tau Zero boot script (compiled to boot.scr by build.sh). Runs from U-Boot's distro boot
 # when found on the first partition of the SD card, or on SPI NOR with a second-stage layout.
 
-# Radio reset lines: WL_REG_ON (PG18) and BT_REG_ON (PG19) have 100k pull-downs and are held
-# low from power-up. Drive them low explicitly and hold them for 1 s so the 32.768 kHz TCXO (Y3,
-# 1 s start-up, 3 s worst case over temperature) is running before anything releases them. The
-# kernel's mmc-pwrseq then releases WL_REG_ON and waits another 1000 ms.
+# Radio enables: WL_REG_ON (PG18) and BT_REG_ON (PG19) have 100k pull-downs, so they are low from
+# power-up. Drive them low and wait 3 s, so that the 32.768 kHz oscillator Y3 runs before Linux
+# raises them: it needs up to 1 s at 25 C and up to 3 s over its temperature range. The wait is here
+# because the delay of the kernel's mmc-pwrseq starts only when WL_REG_ON is already high.
 gpio clear PG18
 gpio clear PG19
-sleep 1
+sleep 3
 
 # Kernel messages go to HDMI (tty0) and to the serial port. The initramfs starts the system on the second partition if there is one,
 # otherwise it gives a shell. Without an initramfs the kernel mounts the second partition itself.

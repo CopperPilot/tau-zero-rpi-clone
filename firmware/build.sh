@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Tau Zero boot image build: TF-A BL31 (sun50i_h616) + mainline U-Boot (our defconfig and dts)
+# Tau Zero boot image build: TF-A BL31 (sun50i_h616) + mainline U-Boot (our defconfig, dts and refresh patch)
 # + Linux v7.4 with the H616 HDMI patches + a small bring-up root filesystem with the radio files
 # + boot.scr + SD image. Needs no root and installs nothing system-wide.
 #
@@ -133,24 +133,19 @@ ls -l "$BL31"
 
 # ---------------------------------------------------------------- U-Boot
 step "U-Boot $UBOOT_TAG, tau-zero_defconfig"
-UB_SRC=$SRC/u-boot
+UB_SRC=$BUILD/obj/u-boot-src
 UB_OBJ=$BUILD/obj/u-boot
-rm -rf "$UB_OBJ"; mkdir -p "$UB_OBJ"
-# Our files are copied into the pinned tree (not patched in place); remove them again at the end
-# so the checkout stays pristine and the next run's cleanliness check passes.
-UB_ADDED=(configs/tau-zero_defconfig dts/upstream/src/arm64/allwinner/sun50i-h616-tau-zero.dts)
-cleanup_ub() { for f in "${UB_ADDED[@]}"; do rm -f "$UB_SRC/$f"; done; }
-trap cleanup_ub EXIT
+rm -rf "$UB_OBJ" "$UB_SRC"; mkdir -p "$UB_OBJ" "$UB_SRC"
+# A copy of the pinned tree gets our patches and files; the checkout stays as fetched.
+git -C "$SRC/u-boot" archive "$UBOOT_COMMIT" | tar -x -C "$UB_SRC"
+for p in "$FW"/u-boot/patches/*.patch; do
+    ( cd "$UB_SRC" && GIT_CEILING_DIRECTORIES=$BUILD/obj git apply "$p" ) || die "patch $p does not apply"
+    echo "applied $(basename "$p")"
+done
 cp "$FW/u-boot/configs/tau-zero_defconfig" "$UB_SRC/configs/"
 cp "$FW/u-boot/dts/sun50i-h616-tau-zero.dts" "$UB_SRC/dts/upstream/src/arm64/allwinner/"
-shopt -s nullglob
-for p in "$FW"/u-boot/patches/*.patch; do
-    echo "applying $(basename "$p")"
-    git -C "$UB_SRC" apply "$p"
-    UB_PATCHED=1
-done
-shopt -u nullglob
-[ -z "${UB_PATCHED:-}" ] || die "U-Boot patches would leave the checkout modified; extend cleanup_ub first"
+DRAM_TIMING=arch/arm/mach-sunxi/dram_timings/h616_ddr3_1333.c
+grep -q 'ns_to_t(3900)' "$UB_SRC/$DRAM_TIMING" || die "the U-Boot patches had no effect"
 
 UBMAKE=(make -C "$UB_SRC" O="$UB_OBJ" CROSS_COMPILE="$CROSS" BL31="$BL31" PYTHON="$PYTHON" PYTHON3="$PYTHON")
 "${UBMAKE[@]}" tau-zero_defconfig
@@ -211,6 +206,7 @@ else
         --pinctrl "$SRC/linux/drivers/pinctrl/sunxi/pinctrl-sun50i-h616.c" \
         --pinctrl "$SRC/linux/drivers/pinctrl/sunxi/pinctrl-sun50i-h616-r.c" \
         --reference-ddr "$FW/data/ref_h616_ddr3_map.csv" \
+        --dram-timing "$UB_SRC/$DRAM_TIMING" --boot-cmd "$FW/boot/boot.cmd" \
         --workdir "$BUILD/tmp"
 fi
 
@@ -277,7 +273,7 @@ step "checksums"
   sha256sum tau-zero-sd.first-1MiB.bin >> SHA256SUMS
   cat SHA256SUMS; echo; echo "sizes (bytes):"; stat -c '%s  %n' $(awk '{print $2}' SHA256SUMS) )
 {
-  echo "u-boot $UBOOT_TAG $UBOOT_COMMIT"; echo "tf-a $TFA_TAG $TFA_COMMIT"
+  echo "u-boot $UBOOT_TAG $UBOOT_COMMIT + u-boot/patches"; echo "tf-a $TFA_TAG $TFA_COMMIT"
   echo "linux $LINUX_TAG $LINUX_COMMIT + linux/patches/series"; echo "sunxi-tools $SUNXI_TOOLS_COMMIT"
   echo "toolchain $TOOLCHAIN_NAME sha256 $TOOLCHAIN_SHA256"
   echo "busybox $(basename "$BUSYBOX_URL") sha256 $BUSYBOX_SHA256"; echo "linux-firmware $RADIO_COMMIT"

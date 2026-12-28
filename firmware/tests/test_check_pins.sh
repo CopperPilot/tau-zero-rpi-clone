@@ -10,6 +10,8 @@ HT=$BUILD/hosttools/bin; [ -d "$HT" ] && PATH=$HT:$PATH
 DTC=$BUILD/obj/u-boot/scripts/dtc/dtc; [ -x "$DTC" ] || DTC=$(command -v dtc)
 W=$BUILD/tmp/mut; rm -rf "$W"; mkdir -p "$W"
 LDTS=$BUILD/obj/linux-src/arch/arm64/boot/dts/allwinner
+UBSRC=$BUILD/obj/u-boot-src
+TIMING=$UBSRC/arch/arm/mach-sunxi/dram_timings/h616_ddr3_1333.c; BOOTCMD=$FW/boot/boot.cmd
 PINCTRL=(--pinctrl "$BUILD/src/linux/drivers/pinctrl/sunxi/pinctrl-sun50i-h616.c" --pinctrl "$BUILD/src/linux/drivers/pinctrl/sunxi/pinctrl-sun50i-h616-r.c")
 kicad-cli sch export netlist --format kicadxml -o "$W/net.xml" "$TAU_SCH" >/dev/null 2>&1 || { echo "kicad-cli failed"; exit 2; }
 
@@ -20,7 +22,7 @@ build_dtb() { # in.dts out.dtb
 DTBOPT=--dtb
 run() { # dtb defconfig netlist [dot-config]
     python3 -I "$FW/check_pins.py" --netlist "$3" "$DTBOPT" "$1" --dtc "$DTC" --defconfig "$2" --dot-config "${4:-$FW/out/u-boot.config}" \
-        "${PINCTRL[@]}" --reference-ddr "$FW/data/ref_h616_ddr3_map.csv" 2>&1
+        "${PINCTRL[@]}" --reference-ddr "$FW/data/ref_h616_ddr3_map.csv" --dram-timing "$TIMING" --boot-cmd "$BOOTCMD" 2>&1
 }
 pass=0; failn=0
 expect() { # name expected-substring exit-expected output
@@ -63,6 +65,14 @@ dts_case "thermal sensor disabled"          '$a \&ths { status = "disabled"; };'
 dts_case "CPU zone without its sensor"      '$a / { thermal-zones { cpu-thermal { \/delete-property\/ thermal-sensors; }; }; };' "its sensor"
 dts_case "CPU thermal zone deleted"         '$a / { thermal-zones { \/delete-node\/ cpu-thermal; }; };' "no cpu-thermal zone"
 
+dts_case "no cooling maps"                  '/^\t\t\tcooling-maps \{/,/^\t\t\t\};/d' "no cooling map"
+dts_case "CPU 3 left out of the cooling map" 's/<&cpu2 (.*)>,/<\&cpu2 \1>;/; /<&cpu3 THERMAL/d' "cpu@3"
+dts_case "cooling map on the critical trip" 's/trip = <&cpu_target>/trip = <\&cpu_critical>/' "not a passive trip"
+dts_case "cooling range limited to one step" 's/<&cpu0 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>/<\&cpu0 0 1>/' "full range"
+dts_case "CPU 0 is not a cooling device"    '$a \&cpu0 { \/delete-property\/ #cooling-cells; };' "#cooling-cells"
+dts_case "throttling starts at 95 C"        '$a \&cpu_target { temperature = <95000>; };' "throttling starts at 95 C"
+dts_case "one CPU clock only, nothing to throttle to" '/delete-node\/ opp-1032000000/i \/delete-node\/ opp-480000000; \/delete-node\/ opp-600000000; \/delete-node\/ opp-720000000; \/delete-node\/ opp-792000000; \/delete-node\/ opp-936000000;' "speed grade"
+
 dts_case "USB2 VBUS back on +5V"             's/usb2_vbus-supply = <&reg_acc_5v>/usb2_vbus-supply = <\&reg_vcc5v>/' "USB2 (FPC)"
 dts_case "USB3 VBUS on +5V1, before the limiter" 's/usb3_vbus-supply = <&reg_acc_5v>/usb3_vbus-supply = <\&reg_vcc5v1>/' "USB3 (FPC)"
 dts_case "HDMI switch fed from +5V"          '/^\treg_hdmi_5v:/,/^\t\};/ s/<&reg_vcc5v1>/<\&reg_vcc5v>/' "regulator hdmi-5v vin-supply"
@@ -99,6 +109,25 @@ defcase "defconfig DCDC3 back to 1100 mV"   's/CONFIG_AXP_DCDC3_VOLT=1360/CONFIG
 defcase "defconfig DCDC3 1350 (no such step)" 's/CONFIG_AXP_DCDC3_VOLT=1360/CONFIG_AXP_DCDC3_VOLT=1350/' "exact AXP313A step"
 defcase "defconfig DRAM not DDR3"           's/CONFIG_SUNXI_DRAM_H616_DDR3_1333=y/CONFIG_SUNXI_DRAM_H616_LPDDR4=y/' "not DDR3"
 defcase "defconfig DRAM training off"        's/CONFIG_DRAM_SUNXI_TPR10=0xf83438/CONFIG_DRAM_SUNXI_TPR10=0x002f0006/' "DRAM training must be fully on"
+defcase "U-Boot releases WL_REG_ON itself"   '$a CONFIG_MMC_PWRSEQ=y' "CONFIG_MMC_PWRSEQ"
+
+filecase() { # TIMING|BOOTCMD name sed needle
+    local -n f=$1; local keep=$f
+    sed -E "$3" "$keep" > "$W/m.file"; cmp -s "$keep" "$W/m.file" && { echo "FAIL  $2 (sed no-op)"; failn=$((failn+1)); return; }
+    f=$W/m.file; out=$(run "$W/base.dtb" "$DEF" "$W/net.xml"); local rc=$?; f=$keep
+    expect "$2" "$4" 1 "$out" $rc
+}
+filecase TIMING "DRAM refresh back at 7.8 us" 's/ns_to_t\(3900\)/ns_to_t(7800)/' "refresh interval"
+filecase TIMING "DRAM refresh divider 16, so 7.7 us" 's|ns_to_t\(3900\) / 32|ns_to_t(3900) / 16|' "refresh interval"
+filecase TIMING "tRFC of a 2 Gb chip"        's/ns_to_t\(350\)/ns_to_t(160)/' "tRFC"
+filecase TIMING "tRAS(max) for 7.8 us"       's|trasmax\s*= [^;]*;|trasmax = (para->clk / 2) / 15;|' "tRAS(max)"
+filecase TIMING "refresh register not written" '/rfshtmg/d' "rfshtmg"
+filecase TIMING "refresh changed again before it is written" 's/^(\s*)writel\(\(trefi/\1trefi *= 2; writel((trefi/' "changed again"
+filecase BOOTCMD "LPO wait of 1 s"           's/^sleep 3/sleep 1/' "32.768 kHz"
+filecase BOOTCMD "LPO wait commented out"    's/^sleep 3/# sleep 3/' "32.768 kHz"
+filecase BOOTCMD "LPO wait after the kernel is loaded" '/^sleep 3/d; s/^( *)booti /\1sleep 3; booti /' "32.768 kHz"
+filecase BOOTCMD "BT_REG_ON not held low"    '/^gpio clear PG19/d' "PG19"
+filecase BOOTCMD "WL_REG_ON released during the wait" 's/^sleep 3/gpio set PG18\nsleep 3/' "PG18"
 
 netcase() { # name python-expr needle
     python3 -I - "$W/net.xml" "$W/mnet.xml" "$2" <<'PY'

@@ -44,7 +44,7 @@ stop (remove power) at the first "stop" condition.
 | 1 | TYPEC1_VBUS | TYPEC1 A4B9, or C5.1 | 4.75 to 5.25 V | outside, or supply current limit trips |
 | 2 | +5V (after eFuse U6) | **TP2**; CP1.1 (B, 133.5, 99.3) | within 0.1 V of VBUS | 0 V (eFuse U6 TPS259470A: EN divider RE1 374k to VBUS, OVLO R47/R48) |
 | 2a | +5V1 (buck-boost U8, feeds the switches U4 for USB1, U5 for HDMI and U9 for the 5 V pins of J1 and the header). ACC_5V behind U9 follows it (C52.1, C3.1) | C46.1, C47.1 or CC7.1, no test point | 4.95 to 5.20 V with no load, comes up by itself with +5V | above 5.25 V: do not connect a USB device or a display. 0 V: check U8.1 (EN), 1.35 V at 5.0 V in |
-| 3 | +1V35_VCC_DRAM | **TP6**; CP15.1 (B, 136.2, 100.5); LP3.2 (F, 135.6, 97.9) | OTP default, unknown. Expect 1.0 to 1.5 V (reasoning: `docs/fab/electrical/DCDC3.md`) | **above 1.45 V**, or above 1.575 V in any case |
+| 3 | +1V35_VCC_DRAM | **TP6**; CP15.1 (B, 136.2, 100.5); LP3.2 (F, 135.6, 97.9) | PMIC factory value, about 0.9 V expected before U-Boot's SPL runs; 0.8 to 1.45 V is safe (sources: `docs/fab/electrical/DCDC3.md`) | **above 1.45 V**, or above 1.575 V in any case |
 | 4 | +3V3_VCC_IO (DLDO1) | **TP4**; CP3.1 (B, 131.4, 98.4) | 3.3 V +/-3 % | 0 V (this rail also enables the +3V3 buck) or above 3.45 V |
 | 5 | +3V3 (SY8089 buck U3) | **TP3**; L2.2 (B, 164.8, 95.2) | 3.32 V nominal, 3.25 to 3.39 V (R40 45.3k, R41 10k, 0.6 V +/-2 % reference) | above 3.45 V |
 | 6 | +1V8 (ALDO1) | **TP5**; CP2.1 (B, 130.4, 100.5) | 1.8 V +/-3 % | above 1.9 V |
@@ -130,7 +130,7 @@ Hit any key to stop autoboot
 
 Reading it: `DRAM: 512 MiB` proves rank/width/size auto-detection found the 4 Gb x16 chip. 256 MiB or 1024 MiB means
 a data or address line problem. "Found U-Boot DTB ... model: Tau Zero" proves SPL passed our device tree to BL31.
-Then `boot.scr` drives WL_REG_ON/BT_REG_ON low, sleeps 1 s and starts Linux: `/Image`, `/initramfs.cpio.gz` and
+Then `boot.scr` drives WL_REG_ON/BT_REG_ON low, waits 3 s for the 32.768 kHz oscillator and starts Linux: `/Image`, `/initramfs.cpio.gz` and
 `/dtb/allwinner/sun50i-h616-tau-zero.dtb` from the first partition (ext4). Without `/Image` it says so and stays at the prompt.
 
 The image has no Linux distribution. It has a small bring-up system that runs from memory: a busybox shell, the radio files and
@@ -178,6 +178,9 @@ distribution must not replace it with its own kernel, which would lack the HDMI 
    4 Gb die; the trace to U1 U18 is a reserved option for an 8 Gb part).
    The H616 to DRAM wiring is checked ball by ball against a working reference design by `check_pins.py`.
 
+Refresh: U-Boot is patched (`u-boot/patches`) to refresh every 3.9 us instead of 7.8 us, because DDR3L needs that from 85 to 95 C case temperature
+and nothing holds the case under 85 C. Refresh then takes 9.1 % of the time instead of 4.5 % (calculated at 648 MHz), so a bandwidth test reads up to about 5 % lower.
+
 ## 6. Wi-Fi and Bluetooth (AP6212)
 
 The kernel in the image has `brcmfmac` and `hci_uart` built in. The files for the module come from linux-firmware 20261224 and are listed with hash and licence in
@@ -193,7 +196,7 @@ Electrical first:
 - 32.768 kHz LPO at UW1 pin 24 (net `/Wi-Fi BT AP6212/WL_LPO`, behind the RW9/RW10 divider from TCXO Y3): present within
   1 s of +3V3 (3 s worst case), within +/-30 ppm. Y3 output is at RW9.1 (B).
 - WL_REG_ON (PG18, test pad R15.1 B, 123.5, 103.0) and BT_REG_ON (PG19) low from power-up (100 k pull-downs), still
-  low >= 1 s after +3V3 rises, high only after the kernel mmc pwrseq (extra 1000 ms).
+  low >= 3 s after +3V3 rises (`boot.cmd` waits that long before it starts Linux), then raised by the kernel.
 
 Software checks:
 - `dmesg | grep -i -E 'mmc1|brcmfmac'`: SDIO card found on mmc1, firmware version printed, no timeout.
@@ -238,10 +241,10 @@ Electrical checks need no driver:
 | Limit | Value | Why | Read it on the board |
 |---|---|---|---|
 | CPU clock cap | **1008 MHz** | The highest clock that every speed grade has. With all loads at their peak it draws up to 2.17 A from 5.0 V at the plug. 1416 MHz and more pass 2.30 A, the lowest limit of the input eFuse U6, which then drops +5V. Numbers: `docs/fab/electrical/CHANGES.md` | `cat /sys/devices/system/cpu/cpufreq/policy0/cpuinfo_max_freq` gives 1008000 |
-| Shutdown temperature | **105 C** for CPU, GPU, VE and DDR | The H616 allows 110 C and its sensor is +/-5 C above 100 C. Linux powers off at this trip. The CPU slows down from 60 C on | `grep . /sys/class/thermal/thermal_zone*/trip_point_*_temp` shows 105000 four times and no 110000 |
+| Shutdown temperature | **105 C** for CPU, GPU, VE and DDR | The H616 allows 110 C and its sensor is +/-5 C above 100 C. Linux powers off at this trip. The CPU slows down from 70 C on, in steps down to 480 MHz (`cooling-maps`). Whether that is enough to stay under 105 C is not known: measure it | `grep . /sys/class/thermal/thermal_zone*/trip_point_*_temp` shows 105000 four times and no 110000 |
 | GPU | **off** | SYS and GPU can pass the 1.5 A of DCDC1, next section | `cat /proc/device-tree/soc/gpu@1800000/status` gives `disabled` |
 
-They are in `u-boot/dts/sun50i-h616-tau-zero.dts`. `check_pins.py` fails the build if the cap, a shutdown trip or the GPU disable is
+They are in `u-boot/dts/sun50i-h616-tau-zero.dts`. `check_pins.py` fails the build if the cap, the cooling map of a CPU, a shutdown trip or the GPU disable is
 missing or looser, or if a thermal zone or its sensor is disabled. They hold only while Linux runs with this device tree. Do not raise the clock to make a benchmark pass: read the
 input current first.
 
@@ -275,7 +278,7 @@ There is no lower GPU clock to fall back on: mainline v7.4 has no GPU operating 
 - `build.sh` runs `check_pins.py` against the schematic netlist (kicad-cli export) and fails the build on any mismatch.
 - `tests/test_drivers.py` looks for a built-in driver for every enabled device of the Linux device tree. `tests/test_qemu.sh` starts the kernel and the root file system on a machine of QEMU, which is not an H616.
 - `tests/test_image.sh` reads the finished card image back: SPL, U-Boot, kernel, device tree, root file system, radio files, and every file that `boot.cmd` loads.
-- `tests/test_check_pins.sh` mutates the device trees, defconfig and netlist (70 cases) and requires each to be rejected.
+- `tests/test_check_pins.sh` mutates the device trees, defconfig and netlist (89 cases) and requires each to be rejected.
 
 ## FPC connector J1 (24 contacts, 0.5 mm, 0.4 A per contact)
 
