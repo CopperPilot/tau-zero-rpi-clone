@@ -1,7 +1,7 @@
 import sys, collections
 sys.path.insert(0,'/media/NG/tau-fab/rea/src')
 from rea_hardware import smd_spacing as s, kicad, routing
-for n,x in (('DDR3',{'U2':('BGA',9.1,13.1)[1:],'U3':(7.,7.),'U4':(5.,5.)}),('LPDDR4',{'U2':(10.,14.5),'U4':(5.,5.),'U5':(7.,7.),'U3':(3.,3.),'U6':(6.,8.)})):
+for n,x in (('DDR3',{'U2':(7.5,13.3),'U3':(7.,7.),'U4':(5.,5.)}),('LPDDR4',{'U2':(10.,14.5),'U4':(5.,5.),'U5':(7.,7.),'U3':(3.,3.),'U6':(6.,8.)})):
     p=f'/media/NG/hs-routing-2026-12-04/r11/ref/Hardware/H616_{n}/H616_devboard.kicad_pcb'
     f=[f for f in kicad.load_board(p).footprints if f.ref=='U1'][0]
     P=[q for q in routing.load(p).pads if q.ref=='U1']; xs=[q.x for q in P]; ys=[q.y for q in P]
