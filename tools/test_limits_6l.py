@@ -373,6 +373,24 @@ def test_supply_plane_must_be_unbroken(supply_track, tmp_path, fault, message):
     assert not found if message is None else any(message in m for m in found), found
 
 
+def test_the_kept_limits_use_the_antipad_rule_of_the_spec(board, monkeypatch):
+    """The pipeline picks the DDR3 rule for joined antipads by the name of the limit set. A private name got the LPDDR4 rule, which is not ours."""
+    asked, original = [], pours.Pours.reference
+    monkeypatch.setattr(pours.Pours, "reference", lambda self, layer, nets, own=None, merged=False:
+                        asked.append(merged) or original(self, layer, nets, own, merged))
+    before = json.dumps(ddr.NAMED_RULES, sort_keys=True)
+    kept = ddr_limits.screen(board)
+    assert asked and all(asked)
+    assert json.dumps(ddr.NAMED_RULES, sort_keys=True) == before, "the pipeline's own set must come back"
+    # Our limits tighten board.ddr. They add no plane finding of their own except for +1V35.
+    spec, groups = make_critical.yaml.safe_load((make_critical.ROOT / "rea/spec.yaml").read_text())["electrical"]["ddr_rules"], ddr_limits.rules()[1]
+    plain = ddr.GateResult("board.ddr", "electrical", "as the spec asks")
+    board.refill = PCB
+    assert ddr.check(plain, board, groups, spec)
+    assert errors(kept, "no solid GND/DDR-supply plane") == errors(plain, "no solid GND/DDR-supply plane")
+    assert kept.metrics["ddr_antipad_slots"] == plain.metrics["ddr_antipad_slots"]
+
+
 def test_only_the_dram_rail_may_replace_gnd(board):
     zone = next(z for z in board.zones if z[1] == "+1V35_VCC_DRAM")
     other = replace(board, zones=[*board.zones, (zone[0], "+1V5_VCC_DDR", *zone[2:])])
