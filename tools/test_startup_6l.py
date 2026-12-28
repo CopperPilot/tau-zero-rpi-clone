@@ -59,3 +59,16 @@ def test_a_bulk_capacitor_behind_u4_resets_a_board_at_its_peak(spice):
     assert len(low) == 4
     for name, volt in low.items():
         assert (volt < 3.5) == ("180 uF" in name and "100%" in name), (name, volt)
+
+
+def test_a_start_does_not_depend_on_the_assumed_numbers(spice):
+    """STARTUP.md, row "48 corners"."""
+    rows = sim.sweep(spice)
+    assert len(rows) == 48 and min(r[1] for r in rows) > 4.5 > sim.HOLD_V and min(r[3] for r in rows) > 5.0
+
+
+@pytest.mark.parametrize("percent, holds", [(77, True), (75, False)])
+def test_the_efficiency_that_full_load_needs(spice, percent, holds):
+    peak = dict(sim.PEAK, core=sim.PEAK["core"] * 80 / percent, three=sim.PEAK["three"] * 80 / percent)
+    d = spice.run(sim.deck(**dict(sim.LOW, peak=peak)), ("time", "five"))
+    assert (d["five"][-1] > 4.634) == holds
