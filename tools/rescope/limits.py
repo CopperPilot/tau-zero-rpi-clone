@@ -166,6 +166,9 @@ def watched(out, profile):
     case, = profile["dc_drop"]["cases"]
     for net, pins in case["currents_A"].items():
         out.add(f"dc_load.{net}", round(sum(abs(a) for a in pins.values()), 4), "min")
+    # A coarser mesh can miss a neck in the copper, so the calculated drop is too small.
+    for net, rail in profile["dc_drop"]["rails"].items():
+        out.add(f"dc_pitch.{net}", rail["pitch_mm"], "max")
     for code, part in profile["mlcc"]["parts"].items():
         out.add(f"mlcc_part.{code}", digest(part, "source"), "equal")
     c = profile["clock_paths"]["WL_LPO"]
@@ -210,8 +213,8 @@ def current(profile=None):
 
 
 def family(name):
-    """Balls of one rail and parts with one code share a limit. A new one is held to the strictest of the family."""
-    return re.sub(r"^(bodies\.C\d+)\.\w+|^(dc_drop\.\w+) U[D1]\d*\.\w+", lambda m: m[1] or m[2], name)
+    """Balls of one rail, parts with one code and the meshes of the rails share a limit. A new one is held to the strictest of the family."""
+    return re.sub(r"^(bodies\.C\d+)\.\w+|^(dc_drop\.\w+) U[D1]\d*\.\w+|^(dc_pitch)\..*", lambda m: m[1] or m[2] or m[3], name)
 
 
 def looser(old, new, sense):
@@ -229,7 +232,7 @@ def compare(old, new):
     rows, strict = [], {}
     for name, row in old.items():
         key = family(name)
-        if key != name and (key not in strict or looser(strict[key], row["value"], row["sense"])):
+        if key != name and (key not in strict or looser(row["value"], strict[key], row["sense"])):
             strict[key] = row["value"]
     for name in sorted(old.keys() | new.keys()):
         a, b = old.get(name), new.get(name)

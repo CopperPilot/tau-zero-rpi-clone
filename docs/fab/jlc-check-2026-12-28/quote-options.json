@@ -1,0 +1,92 @@
+{
+ "detected": "Detected 6 layer board of 30x65mm(1.181x2.559 inches).",
+ "options": {
+  "Base Material": "FR-4",
+  "Layers": "6",
+  "Dimensions": [
+   "65",
+   "30",
+   "mm"
+  ],
+  "PCB Qty": "5",
+  "Product Type": "Industrial/Consumer electronics",
+  "Deburring/Edge rounding": "Yes",
+  "Different Design": "1",
+  "Delivery Format": "Single PCB",
+  "PCB Thickness": "1.6mm",
+  "PCB Color": "Green",
+  "Silkscreen": "White",
+  "Material Type": "FR4 TG155",
+  "Surface Finish": "ENIG",
+  "Gold Thickness": "1 U\"",
+  "Outer Copper Weight": "1 oz",
+  "Inner Copper Weight": "0.5 oz",
+  "Specify Layer Sequence": "No",
+  "Specify Stackup": "Yes",
+  "Layer Stackup": "JLC06161H-1080A",
+  "Impedance Control": "±10% (±5Ω if value≤50Ω)",
+  "Impedance Test Report": "No",
+  "Via Covering": "Epoxy Filled & Capped",
+  "Min via hole size/diameter": "0.15mm/(0.25/0.3mm)",
+  "Board Outline Tolerance": "±0.2mm(Regular)",
+  "Confirm Production file": "Yes",
+  "Mark on PCB": "Remove Mark",
+  "Electrical Test": "Flying Probe Fully Test",
+  "Gold Fingers": "No",
+  "Castellated Holes": "No",
+  "Press-Fit Hole": "No",
+  "Edge Plating": "No",
+  "Blind Slots": "No",
+  "UL Marking": "No",
+  "Backdrill": "No",
+  "Humidity Indicator Card": "No"
+ },
+ "items": [
+  {
+   "label": "Special Offer",
+   "amount": "$32.00"
+  },
+  {
+   "label": "Via Covering",
+   "amount": "$0.00"
+  },
+  {
+   "label": "Stackup fee",
+   "amount": "$99.73"
+  },
+  {
+   "label": "Surface Finish",
+   "amount": "$16.80"
+  },
+  {
+   "label": "Material Type",
+   "amount": "$3.36"
+  },
+  {
+   "label": "Deburring/Edge rounding",
+   "amount": "$0.10"
+  },
+  {
+   "label": "ENIG Area Surcharge",
+   "amount": "$0.06"
+  },
+  {
+   "label": "Impedance Control",
+   "amount": "$33.08"
+  },
+  {
+   "label": "Min via hole size/diameter",
+   "amount": "$33.57"
+  },
+  {
+   "label": "4-Wire Kelvin Test",
+   "amount": "$16.67"
+  },
+  {
+   "label": "Confirm Production file",
+   "amount": "$1.05"
+  }
+ ],
+ "price": "$236.42",
+ "build_time": "7-8 days $0.00"
+}
