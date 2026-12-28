@@ -60,7 +60,7 @@ UNUSED = {"U1.A19", "U1.A20", "U1.B19", "U1.B20", "U1.B21", "U1.G19", "U1.G20", 
           "ED17.4", "ED17.5"}
 # Branch-length budgets in mm for regression screening on this layout.
 # They include the traversed barrel, and do not imply timing signoff.
-THROUGH = {("U1.D1", "R38.2"): "U61.1", ("U1.F19", "RH13.2"): "Q4.2"}
+THROUGH = {("U1.D1", "R38.2"): "U61.1", ("U1.F19", "RH13.2"): "Q4.1"}
 # REA v380 resolves the eFuse enable polygon lands. Keep all
 # three contacts on each flex signal in the refill and length checks.
 SIGNAL_PATHS = {
@@ -121,13 +121,13 @@ ROUTES = [
     ("U1.C18", "RP5.2", 4.5), ("U1.A16", "RS7.2", 4.5),
     # SCL must reach the level shifter and its pull-up, even if their
     # short local link is already complete. Keep both hot-plug branches.
-    ("U1.F19", "Q4.2", 18.5), ("U1.F19", "RH13.2", 20.5),
+    ("U1.F19", "Q4.1", 18.5), ("U1.F19", "RH13.2", 20.5),
     ("U1.G18", "RH15.1", 48.), ("U1.G18", "RH3.1", 73.),
     ("RH15.1", "RH3.1", 25.5),
     # Both signal paths and the supply contact at the moved USB switch.
     ("U7.9", "Q2.1", 10.75), ("Q2.1", "RP3.2", 13.75),
     ("Q2.3", "U4.A1", 14.), ("Q2.3", "R44.1", 14.5), ("R44.1", "U4.A1", 1.5),
-    ("Q4.2", "RH13.2", 2.4), ("U1.K3", "RC1.2", 23.0),
+    ("Q4.1", "RH13.2", 2.4), ("U1.K3", "RC1.2", 23.0),
     ("U1.K3", "TF1.3", 29.), ("U1.K1", "RS4.2", 3.5),
     ("RS4.1", "ED10.1", 7.), ("ED10.1", "TF1.5", 25.),
     ("TF1.9", "CC2.1", 6.5),
