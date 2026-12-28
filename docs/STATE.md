@@ -179,6 +179,10 @@ Applied on branch fab/schematic. List and reasons: [electrical/CHANGES.md](fab/e
 - 28 Dec 17:55: parts audit finished on `fab/parts-6l` (pushed, not reviewed): no open part fault. Its L3 finding was stale: the merged footprint has 0.8 x 1.8 pads at +/-0.8, equal to Murata's land (checked by the orchestrator). Not verified: HDMI1 pin table, DP40 numbering, J1 contact side, some passive lands. Stock risk: ESD array C970028 has 154 for 42 needed; ANT1 48.
 - 28 Dec 17:55: M base `n6h` has a VBUS pour on In1 and vias in pads: VBUS 10.5 and 14.7 mV, +5V to U8 17.9 mV (agent's figures on the base, not a routed board). M `work/k16` on it: 7 critical nets still open in its own log (AP_WAKE_BT, +3V3, HHPD, PMU_SDA, PWRON), so not better than k13 yet. Best score unchanged: k13, 50 open.
 
+- 28 Dec 18:15: **fab/sch-5v-followup merged (b26ce0d)** after independent review: allowance is now 61.6 mV to U8.10 and 83.2 mV to U2/U3. On the merge: ERC 0, `limits.py` and `load_floors.py` 0, 260 tests pass, 1 known old-board failure.
+- 28 Dec 18:15: **fab/imp-coupling merged** after review. The reviewer refused HDMI 85-115 ohm (a sink's limit); it is 90-110 now, 45 tests pass, and M's k14 still passes.
+- 28 Dec 18:15: `fab/firmware-6l` 1615fcd repairs the pin-check regression (author: build exit 0, 42 pin-check tests pass, 41 of them planted faults); first in the reviewer's queue, then `fab/docs-6l`, `fab/parts-6l`. After it merges, TOOL2 re-syncs `fab/pinswap` and `fab/sch-5v-gate410`.
+
 ## Schematic findings
 - Applied and merged: Y3 supply slowed with RW22 10k + CW27 1 uF on net WL_LPO_VCC (Epson fastest rise 1 ms/V, +3V3 gives 0.36); CW23 -> 22 uF 10 V C86295; Y3 and RE2 maker lands. Boards must re-sync these.
 - OPEN: 5 W load case fails at 150 mOhm (4.716 V against 4.75 V). A 1008 MHz / 0.95 V CPU cap passes by about 4 mV, but not with every load at peak. Needs a firmware cap (not implemented) and a decision on simultaneous loads.
