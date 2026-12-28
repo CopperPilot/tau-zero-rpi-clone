@@ -44,6 +44,7 @@ PIN = ("v411", "1413b4e6e2b55ada1dc682d3160268146438f42c")
 # Named by the checklist. check_design.AUDITS adds what it has beyond these. Each exits 0 only when it passes.
 AUDITS = ["power_screen.py", "check_pinmaps.py", "check_hdmi_lands.py hardware", "rescope/make_critical.py --check", "rescope/limits.py",
           "rescope/load_floors.py", "rescope/j1_case.py", "rescope/rail_case.py", "rescope/process_checks.py", "rescope/ddr_limits.py",
+          "rescope/data_vias.py", "rescope/ball_vias.py",
           "rescope/same_net.py", "rescope/antenna.py", "rescope/fb_clearance.py", "rescope/bulk_place.py", "rescope/assembly.py",
           "rescope/usb.py", "rescope/control_paths.py", "rescope/local_power.py"]
 STUDIES = ["rescope/rf_sensitivity.py", "rescope/startup_sim.py"]  # figures without a limit: they only have to run
@@ -72,7 +73,7 @@ PROVES = {
     "R1.03": ["process_checks.py"], "R1.04": ["Impedance table"], "R1.08": ["same_net.py"], "R3.05": ["ERC*", "Schematic parity *", "check_kicad.py*"],
     "R4.01": ["local_power.py", "Gate board.critical"], "R4.03": ["Gate board.critical", "Gate board.decoupling"], "R4.09": ["rail_case.py", "j1_case.py"],
     "R5.01": ["control_paths.py"], "R5.05": ["Firmware build", "Firmware pin check*", "Firmware is the recorded one"], "R6.01": ["Hard constraints"],
-    "R6.02": ["DRC *", "Unconnected *", "check_kicad.py*"], "R6.03": ["ddr_limits.py", "Gate board.ddr"], "R6.04": ["usb.py", "Gate board.high_speed", "Test suite"],
+    "R6.02": ["DRC *", "Unconnected *", "check_kicad.py*"], "R6.03": ["ddr_limits.py", "data_vias.py", "Gate board.ddr"], "R6.04": ["usb.py", "Gate board.high_speed", "Test suite"],
     "R6.05": ["check_hdmi_lands.py", "Gate board.high_speed"], "R6.06": ["Impedance table"], "R6.08": ["Gate board.critical", "Gate board.prototype"],
     "R6.10": ["Copper kept*", "DRC *", "Unconnected *", "Schematic parity *", "check_kicad.py*"], "R6.12": ["3D check"], "R6.13": ["Hard constraints"],
     "R6.14": ["assembly.py"], "R8.04": ["Package: *"], "R8.14": ["*"], "R8.15": ["Test suite"], "R8.16": ["rea-hardware is the pinned version", "make_critical.py"],

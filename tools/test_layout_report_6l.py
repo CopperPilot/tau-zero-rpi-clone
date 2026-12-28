@@ -64,6 +64,7 @@ def test_messages_of_every_kind_of_tool():
     assert lr.messages(1, "fine\nERROR one\nFAIL two\n", "") == ["ERROR one", "FAIL two"]
     assert lr.messages(1, "| Outline | 65 | 64 | **FAIL** |\n| Holes | 4 | 4 | PASS |\nFAIL b: Outline\n", "") == ["Outline: 64, wanted 65"]
     assert lr.messages(1, "", "Traceback (most recent call last):\n  x\nValueError: no feed\n") == ["stopped: ValueError: no feed"]
+    assert lr.messages(1, '{"ok": false, "faults": ["layer changes differ"]}', "") == ["layer changes differ"]
     assert lr.messages(1, "", "") == ["exit 1 without a message"] and lr.messages(1, '{"passed": false}', "")
 
 
