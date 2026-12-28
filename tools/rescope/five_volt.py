@@ -110,6 +110,11 @@ def j1_beside_A(plug=4.845):
     return int(1000 * (budget_W(plug) - accessory_W(PORT_A)) / accessory_W(1.)) / 1000
 
 
+def usb_beside_j1_A(plug=4.845):
+    """What the budget leaves TYPEC2 at the lowest plug voltage beside the largest load of J1, rounded down to mA."""
+    return max(0, int(1000 * (budget_W(plug) / accessory_W(1.) - J1_A))) / 1000
+
+
 if __name__ == "__main__":
     low, nominal, high = output()
     print(f"+5V1 {low:.3f} V under load, {nominal:.3f} nominal, {high:.3f} at light load")

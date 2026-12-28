@@ -241,8 +241,9 @@ J1_OWN_V = .1071
 J1_NET_V = .02  # share of J1_OWN_V for the copper of J1_5V
 
 
-def dc_drop(design, protection, feedback):
-    """Simultaneous load. Every net is balanced, and every ground return equals the current of its device."""
+def dc_drop(design, protection, feedback, case_name="Simultaneous load", reserve_V=J1_OWN_V):
+    """Every net is balanced, and every ground return equals the current of its device. The port loads come from the protection profile.
+    Without ``reserve_V`` the case carries the largest load of J1 itself (tools/rescope/j1_case.py)."""
     def spread(ref, net, amps):
         pins = design.balls(ref, net)
         return {p: amps / len(pins) for p in pins}
@@ -310,15 +311,17 @@ def dc_drop(design, protection, feedback):
     # Every load on +5V at its own pin, from the lowest allowed source. This case has less current than the lowest eFuse limit, for which
     # load_floors.py calculates, so the allowance shrinks by the same ratio. The contacts of the plug count as a fixed loss.
     # The part that J1 adds is left out of the ratio, which is the strict side.
-    share = (total - j1_a * boost / u8_a) / load_floors.full_load()["input_A"]
+    share = (total - (j1_a * boost / u8_a if reserve_V else 0.)) / load_floors.full_load()["input_A"]
     returns = {"U2": "U2.21", "U3": "U3.2", "U8": "U8.8", "DP40": "DP40.6"}
     # J1 may take 0.52 A (2.9 W) when TYPEC2 is empty. This case has only the rest beside a full TYPEC2, so what 0.52 A loses in 0.206 ohm
     # stays reserved: 54 mOhm in U9, 38 mOhm in the copper of J1_5V, 114 mOhm in the branch of +5V1 and the return.
     # J1_5V has no other current, so its share is judged here in proportion to the current.
     for pin in ("J1.1", "J1.12", "J1.23"):
-        spare = five_volt.output()[0] - load_floors.table()["loads"][pin]["min_V"] - J1_OWN_V
-        budget(f"5 V {pin}", round(spare * 1000, 6), {"+5V1": ["R50.1", "U9.B1"], "J1_5V": ["U9.B2", pin], "GND": ["J1.2", "R51.2"]})
-        budget(f"J1_5V to {pin}", round(J1_NET_V * 1000 * j1_a / five_volt.J1_A, 6), {"J1_5V": ["U9.B2", pin]})
+        spare = five_volt.output()[0] - load_floors.table()["loads"][pin]["min_V"] - reserve_V
+        budget(f"5 V {pin}", round(spare * 1000, 6), {"+5V1": ["R50.1", "U9.B1"], "J1_5V": ["U9.B2", pin], "GND": ["J1.2", "R51.2"]},
+               0. if reserve_V else j1_a * ron["U9"])
+        if reserve_V:
+            budget(f"J1_5V to {pin}", round(J1_NET_V * 1000 * j1_a / five_volt.J1_A, 6), {"J1_5V": ["U9.B2", pin]})
     for pin, row in load_floors.table()["loads"].items():
         if design.net[pin] == "+5V":
             budget("U8 start" if pin == "U8.10" else f"5 V {pin}", round((load_floors.PLUG_V - row["min_V"]) * share * 1000, 6),
@@ -343,7 +346,7 @@ def dc_drop(design, protection, feedback):
              "GND": [["TYPEC1.A1B12", "TYPEC1.B1A12"], ["TYPEC2.A1B12", "TYPEC2.B1A12"]]}
     pitch = {DRAM: .35, "GND": .5}
     return dict(rails={net: dict(pitch_mm=pitch.get(net, .15), equipotential=pairs.get(net, [])) for net in rails},
-                cases=[dict(name="Simultaneous load", role="required", copper_C=85., wall_um=20., currents_A=rails,
+                cases=[dict(name=case_name, role="required", copper_C=85., wall_um=20., currents_A=rails,
                             budgets=budgets)])
 
 
