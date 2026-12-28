@@ -28,13 +28,13 @@ from shapely import LineString, STRtree
 import yaml
 
 from rea_hardware import decap, hispeed, routing, routing_metrics
-from rea_hardware.gates import critical
 from rea_hardware.spec import HighSpeedGroup
 
 if __package__:
-    from . import assembly, decap_loads, limits
+    from . import assembly, command_space, decap_loads, limits
 else:
     import assembly
+    import command_space
     import decap_loads
     import limits
 
@@ -107,18 +107,18 @@ class Answers:
 
     @cached_property
     def gaps(self):
-        """{DDR net: smallest edge gap to a foreign track, in widths of its own track}, for the tracks the H616 screen looks at.
+        """{DDR net: smallest edge gap to a foreign track, in widths of its own track}, for the lines of the H616 screen and of command_space.py.
         A line that the screen flags beside DDR_VREF has no gap here, so no row answers it: the guide asks 4 W of VREF (vref_space.py)."""
         lines = [LineString((t.a, t.b)) for t in self.board.tracks]
         tree, out, vref = STRtree(lines), {}, set()
         for i, t in enumerate(self.board.tracks):
-            if critical.h616_track_gap(t.net, "", t.w):
+            if command_space.required(t.net, "", t.w):
                 for j in tree.query(lines[i], predicate="dwithin", distance=5 * t.w + 1):
                     q = self.board.tracks[j]
-                    if q.layer == t.layer and critical.h616_track_gap(t.net, q.net, t.w):
+                    if q.layer == t.layer and (need := command_space.required(t.net, q.net, t.w)):
                         gap = (lines[i].distance(lines[j]) - (q.w + t.w) / 2) / t.w
                         out[t.net] = min(gap, out.get(t.net, math.inf))
-                        if hispeed.bare(q.net or "") == "DDR_VREF" and gap * t.w < critical.h616_track_gap(t.net, q.net, t.w):
+                        if hispeed.bare(q.net or "") == "DDR_VREF" and gap * t.w < need:
                             vref.add(t.net)
         return {net: gap for net, gap in out.items() if net not in vref}
 
@@ -148,10 +148,24 @@ class Answers:
                 name = name.get(where) if isinstance(name, dict) else name.format(**m.groupdict())
                 return name and allowed(name, rounded_up(m["value"]), lambda v, most: v <= most)
         if gate == "vendor" and message.startswith("H616 DDR 2W single / 4W pair edge spacing screen flags"):
-            pair = where.endswith(("_P", "_N")) and not where.endswith("RST_N")
+            pair = command_space.required(where, "", 1.) == 4       # by the rule, not the ending: RAS_N and CS_N are single lines
             return where in self.gaps and allowed(f"h616.{'pair' if pair else 'single'}_gap_widths", self.gaps[where], lambda v, least: v >= least)
         if gate == "board.ddr" and re.match(r"\d+ DDR signal vias have no GND via within", message):
             return allowed("ddr.return_via_mm", self.returns, lambda v, most: v <= most)
+        return None
+
+    def vref(self, place):
+        """One place of vref_space.py. Inside the ball fields GND and +1V35_VCC_DRAM have a limit each, in widths, and the signals one to pads and one
+        to all other copper, in mm. Outside every net needs a row with its own name."""
+        net = place["net"]
+        if place["outside"]:
+            name, unit = f"vref.outside.{net}.gap_mm", "mm"
+        elif place["quiet"]:
+            name, unit = f"vref.{net}.gap_widths", "widths"
+        else:
+            name, unit = f"vref.signal_{'pad' if place['kind'] == 'pad' else 'copper'}.gap_mm", "mm"
+        if name in self.waived and place[unit] >= self.waived[name]:
+            return True, f"docs/WAIVERS.md accepts {name} {self.waived[name]:g}, measured {place[unit]:.4g}"
         return None
 
     def wrong(self, gate, message, strict):
