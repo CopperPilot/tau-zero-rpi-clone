@@ -101,6 +101,10 @@ Applied on branch fab/schematic. List and reasons: [electrical/CHANGES.md](fab/e
 - 28 Dec 11:10: **5 V converter drawn** on `fab/sch-5v` 9cb6387 (author's figures, not reviewed, not merged; no layout has it yet): U8 TPS63802 + L3 feed only U4 and U5 on new net +5V1, 10 parts, ERC 0. Calculated +5V1 4.943 to 5.204 V. eFuse margin at 90 % efficiency: 0.004 A at 4.75 V on the plug, 0.053 at 4.845, 0.176 at 5.1; the supply must hold 4.845 V. TYPEC2, FPC and header share 0.55 A at 5 V, not enforced by hardware. Draft D3 rejected: the 4.75 V floor follows the USB port, every other +5V load gets its own datasheet minimum.
 - 28 Dec 11:10: TOOL2 next: those per-load floors, review of D's pin-swap patch, impedance table for the Gerber zip (`fab/impedance-table`). D reports room for the converter on the back at x 170-180, y 91-98.
 
+- 28 Dec 11:15: **M's new base meets JLCPCB's part-gap table with 0 fails** (`m1/best_base/n6` 41d72fa3, checked by the orchestrator with checks3 a2a071d; 376 open, 1 same-net run left). So no gap waiver is needed. D `work/r2`: 17 gap fails, 223 same-net runs.
+- 28 Dec 11:15: `fab/sch-5v` 1c99559 has per-load voltage floors (TYPEC2 166 mV and HDMI 140 mV left for copper at 4.845 V on the plug, calculated); D3 deleted; not reviewed. `fab/impedance-table` 5e538d8 writes JLC's impedance table; its drafts show DDR_CK at 80 of 100 ohm on both boards, D's USB on In2 78 of 90, M's short USB1/2 run on B.Cu 99 of 90. Sent to M and D to check with the solver and fix.
+- 28 Dec 11:15: D's header pin swap independently confirmed as sound on paper; patch rejected for leftover old pin names, being corrected on `fab/pinswap`. It merges only if D wins.
+
 ## Schematic findings
 - Applied and merged: Y3 supply slowed with RW22 10k + CW27 1 uF on net WL_LPO_VCC (Epson fastest rise 1 ms/V, +3V3 gives 0.36); CW23 -> 22 uF 10 V C86295; Y3 and RE2 maker lands. Boards must re-sync these.
 - OPEN: 5 W load case fails at 150 mOhm (4.716 V against 4.75 V). A 1008 MHz / 0.95 V CPU cap passes by about 4 mV, but not with every load at peak. Needs a firmware cap (not implemented) and a decision on simultaneous loads.
