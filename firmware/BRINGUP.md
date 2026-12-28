@@ -252,7 +252,7 @@ Electrical checks need no driver:
 | Limit | Value | Why | Read it on the board |
 |---|---|---|---|
 | CPU clock cap | **1008 MHz** | The highest clock that every speed grade has. With all loads at their peak it draws up to 2.17 A from 5.0 V at the plug. 1416 MHz and more pass 2.30 A, the lowest limit of the input eFuse U6, which then drops +5V. Numbers: `docs/fab/electrical/CHANGES.md` | `cat /sys/devices/system/cpu/cpufreq/policy0/cpuinfo_max_freq` gives 1008000 |
-| Shutdown temperature | **105 C** for CPU, GPU, VE and DDR | The H616 allows 110 C and its sensor is +/-5 C above 100 C. Linux powers off at this trip. The CPU slows down from 70 C on, in steps down to 480 MHz (`cooling-maps`). Whether that is enough to stay under 105 C is not known: measure it | `grep . /sys/class/thermal/thermal_zone*/trip_point_*_temp` shows 105000 four times and no 110000 |
+| Shutdown temperature | **105 C** for CPU, GPU, VE and DDR | The H616 allows 110 C and its sensor is +/-5 C above 100 C. Linux powers off at this trip. The CPU slows down from 70 C on, in steps down to 480 MHz (`cooling-maps`). Whether that is enough to stay under 105 C is not known: measure it, section 11.7 | `grep . /sys/class/thermal/thermal_zone*/trip_point_*_temp` shows 105000 four times and no 110000 |
 | GPU | **off** | SYS and GPU can pass the 1.5 A of DCDC1, next section | `cat /proc/device-tree/soc/gpu@1800000/status` gives `disabled` |
 
 They are in `u-boot/dts/sun50i-h616-tau-zero.dts`. `check_pins.py` fails the build if the cap, the cooling map of a CPU, a shutdown trip or the GPU disable is
@@ -291,6 +291,116 @@ There is no lower GPU clock to fall back on: mainline v7.4 has no GPU operating 
 - `tests/test_image.sh` reads the finished card image back: SPL, U-Boot, kernel, device tree, root file system, radio files, and every file that `boot.cmd` loads.
 - `tests/test_check_pins.sh` mutates the device trees, defconfig and netlist (125 cases) and requires each to be rejected; 2 more runs take the unmodified inputs and must pass.
 
+## 11. First-board measurements (checklist R9)
+
+Owner decision 4 of 28 Dec: these values can only be found on a real board. Each step has a limit. **Write down the reading, the board number, the room temperature and the instrument.**
+Order: step 11.2 is done at the very first power-up, together with section 1. The rest follows sections 1 to 8. A reading outside "Pass" is a finding for the owner, also when the board seems to work. At "Stop" remove the power.
+Source letters (H, X, D, C, K ...) and page numbers are those of `docs/fab/electrical/TABLES.md`. "All loads" is step 2 of section 9: memtester, four CPU loads, Wi-Fi `iperf3`, SD read, USB copy.
+
+### 11.1 Voltage spikes at U8
+
+For waivers 19 and 20 in `docs/WAIVERS.md`: C45 and C46 sit further from U8 than in TI's drawing.
+- **Instrument:** oscilloscope with at least 500 MHz and a 10x probe of the same bandwidth, tip and ground spring only, no ground lead, full bandwidth.
+- **Method:** tip on U8 pin 10 (input, +5V), ground spring on U8 pin 8. Then tip on pin 6 (output, +5V1). At each pin: 100 captures at power-on, and one minute with peak hold under all loads with 0.5 A on TYPEC2. Source 5.1 V.
+- **Pass:** highest peak plus the error of scope and probe at most **6.0 V**, lowest not under **-0.3 V**, at both pins.
+- **Stop:** any peak over 6.0 V or under -0.3 V. Do not run U8 under load again before the cause is mended.
+- **Source:** TI TPS63802 data sheet SLVSEU9D, section 8.1 p5, absolute maximum of VIN and VOUT.
+
+### 11.2 PMIC factory voltages and start order
+
+TABLES section 8 row 2. The first power-up can cost this board: the owner accepts that. Test one board only.
+- **Instrument:** 4-channel oscilloscope, 10x probes, single shot. SD card out, SPI flash blank, bench supply at 300 mA.
+- **Method:** capture 1 at plug-in: TP6 (+1V35), TP5 (+1V8), TP4 (VCC_IO), TP8 (VDD_SYS). Capture 2: TP7 (VDD_CPU) in place of TP4. Start is where a rail passes 10 % of its end value.
+- **Pass, voltages:** TP6 **0.80 to 1.45 V**, TP8 **0.81 to 0.99 V**, TP7 **0.81 to 1.10 V**, TP5 and TP4 as in section 1.
+- **Pass, order:** VDD_SYS starts at least **8 ms** after +1V8 has reached 1.62 V. +1V35 does not reach 90 % before +1V8 has reached 1.62 V (at least **0 ms**).
+- **Stop:** TP6 over **1.45 V**, TP7 over 1.10 V, TP8 over 1.0 V. TP6 over 1.575 V: do not power the other boards.
+- **Record only, no limit:** time between the starts of VCC_IO and +1V8 (VCC_PLL). H p55 wants them "at the same time" and gives no tolerance.
+- **Source:** H p35 (operating ranges), H p55 figure 5-42 (T1 at least 8 ms is "recommended", T4 at least 0), D p10, `docs/fab/electrical/DCDC3.md`.
+
+### 11.3 SYS current with the GPU off
+
+TABLES section 8 row 3.
+- **Instrument:** millivoltmeter with the RC filter across LP1, calibrated, as in section 9.
+- **Method:** section 9, steps 1 and 2: all loads for 30 min, GPU off. Note the highest DCDC1 current and the lowest TP8.
+- **Pass:** DCDC1 at most **1.35 A**, TP8 0.81 to 0.99 V. The GPU needs more room: section 9.
+- **Stop:** over 1.35 A, or TP8 under 0.81 V.
+- **Source:** X p10, 1.5 A for DCDC1, less 10 % for the error of the method. H p35 for the voltage.
+
+### 11.4 Resistance of TYPEC2 VBUS to GND
+
+TABLES section 8 row 6a. TI's sheet contradicts itself on whether U4 discharges its output when it is off.
+- **Instrument:** second bench supply set to 5.0 V, 1.00 kOhm 1 % resistor, voltmeter with 10 MOhm.
+- **Method:** board running, nothing in TYPEC2, USB1_VBUS at 0 V. Feed 5.0 V through the 1 kOhm into R49.1 (or CP27.1), GND to TP10. Read the voltage across the 1 kOhm after 10 s.
+- **Pass:** at most **68 mV**, which is at least 72.4 kOhm.
+- **Stop:** over 68 mV. Take the supply off. State in README that a cable or hub which brings its own 5 V must not be used on TYPEC2.
+- **Source:** USB Type-C R2.5, table 4-2, PDF p152: at least 72.4 kOhm while no device is attached.
+
+### 11.5 26 MHz crystal of the radio
+
+TABLES section 8 row 8. The sum with ageing is 23 ppm against 20 ppm: an accepted shortfall, so the starting error has to be small.
+- **Instrument:** spectrum analyser with a 10 MHz reference of at most 0.5 ppm error, antenna or probe near ANT1. A distribution with BlueZ on the card.
+- **Method:** board at 25 +/-3 C, 10 min after start. `hciconfig hci0 up; hcitool cmd 0x08 0x001e 0x00 0x25 0x02` sends the Bluetooth LE test signal on 2402 MHz. Measure the centre of the signal. `hcitool cmd 0x08 0x001f` ends it.
+- **Pass:** within **+/-7 ppm**, 2402 MHz +/-16.8 kHz.
+- **If not:** 7 to 20 ppm: change CW20 and CW21 together (frequency too high: larger) and repeat. **Stop** over 20 ppm: do not use the radio.
+- **Source:** C p15, +/-20 ppm in total, less 10 ppm over temperature and 3 ppm ageing of the crystal (C136078 p1).
+
+### 11.6 Load capacitors of both crystals
+
+TABLES section 8 row 8a. A probe on a crystal shifts it, so both clocks are measured through what they drive.
+- **Instrument:** for 26 MHz as in 11.5. For 24 MHz a PC with its clock held by NTP, on the UART console.
+- **Method:** 24 MHz: board at 25 +/-3 C with no network. Let the PC store `cat /proc/uptime` with its own time stamp every 10 s for at least 3 h. Error = slope of uptime against PC time, less 1.
+- **Pass:** 24 MHz within **+/-16 ppm** (0.17 s in 3 h). 26 MHz within +/-7 ppm (11.5).
+- **If not:** change CS1 and CS2 together, or CW20 and CW21, and repeat. **Stop** over 20 ppm: no USB or HDMI judgement on this board before it is trimmed.
+- **Source:** H p38 and G p7, +/-20 ppm at 25 C, less 4 ppm for the method (40 ms of time stamp error in 3 h). C p15 for 26 MHz.
+
+### 11.7 SoC and DRAM temperature
+
+TABLES section 8 row 9. Slowing down is fine (owner decision 3). A shutdown is not.
+- **Instrument:** the sensors in the SoC, a thin type K thermocouple glued to UD1, thermometer for the air 10 cm beside the board, power reading at TYPEC1.
+- **Method:** open board, still air, no heatsink, HDMI on, all loads for 60 min. Every minute store `/sys/class/thermal/thermal_zone*/temp`, `scaling_cur_freq`, UD1, air and input power. Corrected value = reading + (40 C - air).
+- **Pass:** no shutdown, every zone corrected under **105 C**, UD1 corrected at most **95 C**.
+- **Stop:** a zone at 105 C (Linux switches off by itself) or UD1 at 95 C. Repeat with the heatsink of README. If that fails too, README needs a lower limit for the air.
+- **Source:** H p35, 110 C, less 5 C of its sensor. D p44, 95 C with refresh every 3.9 us. The readings then replace section 5a of TABLES.
+
+### 11.8 Output of the Wi-Fi buck, LW1
+
+TABLES section 8 row 11. AMPAK gives no value for LW1.
+- **Instrument:** voltmeter, oscilloscope with ground spring at 20 MHz bandwidth.
+- **Method:** at CW22.1 (WL_BUCK_OUT) against its ground pad. First with Wi-Fi idle, then while `iperf3` sends for 5 min.
+- **Pass:** **1.30 to 1.404 V**, ripple at most **20 mV** peak to peak.
+- **Stop:** under 1.30 V or over 1.50 V while sending. Between 1.404 and 1.50 V, or with more ripple: repeat with 2.2 uH, the value of the bare chip (C p10).
+- **Source:** C tables 35, 37 and 38 (p74 on): 1.35 V +/-4 % and the inputs that it feeds.
+
+### 11.9 Antenna matching and channel 13
+
+TABLES section 8 row 12. Only the shortfall on channel 13 is accepted. The antenna layout is checked before the order.
+- **Instrument:** vector network analyser for 2.4 GHz, calibrated at the end of a thin 50 Ohm coaxial cable.
+- **Method:** board off, R10 removed. Cable centre to R10.2, shield to the nearest ground. Board in its final position, nothing within 30 cm. Measure S11 from 2400 to 2480 MHz. If needed fit CW29, then R10 and CW28 from the measured curve. Refit R10.
+- **Pass:** return loss at least **6.0 dB** at every point from 2400 to 2480 MHz.
+- **Stop:** under 6.0 dB after tuning: no radio test and no range statement for this board.
+- **Channel 13:** note the return loss up to 2483.5 MHz, no limit. If it is under 6.0 dB, set a country without channel 13 (`iw reg set US`). `iw phy` must then show 2472 MHz as disabled.
+- **Source:** Johanson 2450AT07A0100001T p1, 2400 to 2480 MHz, and p3.
+
+### 11.10 Reset delay and AVCC order
+
+TABLES section 8 row 15.
+- **Instrument:** 4-channel oscilloscope, 10x probes. Channel 1 always on RESET at the SoC side of RS1 (U1.A16), rising.
+- **Method:** plug-in, three captures: +3V3 (TP3), VCC_IO (TP4), +1V8 (TP5). Then +1V8_AVCC (C57.1), +1V35 (TP6), VDD_SYS (TP8). Then VDD_CPU (TP7), +1V8_AVCC, VDD_SYS. Repeat each ten times and take the worst.
+- **Pass:** RESET passes 0.54 V at least **8 ms** after the last rail has reached 90 %. +1V8_AVCC is at 1.62 V before VDD_SYS starts (at least **0 ms**).
+- **Stop:** under 8 ms, or AVCC later than VDD_SYS. Do not judge boot faults on this board before it is mended. CS3 may not simply be made larger: the PMIC watches this line.
+- **Source:** H p55 figure 5-42 (T2 at least 8 ms, next group only at 90 to 110 %), H p36 (low is up to 0.3 x 1.8 V = 0.54 V).
+
+### 11.11 Input current, +5V, heat of U2 and U8
+
+TABLES section 8 row 16. Waiver 17 is checked here too (voltage at J1).
+- **Instrument:** ammeter at TYPEC1, voltmeter, two thin type K thermocouples glued to U2 and U8, electronic load.
+- **Method:** all loads and HDMI for 30 min. Nothing on TYPEC2, so that the load may take the whole accessory budget: 0.52 A on the 5 V pins of J1, and on its 3.3 V pin 0 A with 4.845 V at the TYPEC1 plug, 0.07 A with 5.0 V, 0.14 A with 5.1 V. Measure at all three plug voltages.
+- **Pass, current:** under **2.29 A** at each of the three.
+- **Pass, voltage:** TP2 at least **4.64 V** (4.845 V at the plug), **4.77 V** (5.0 V), **4.90 V** (5.1 V). J1 pin 1 (or C51.1) at least **4.75 V**.
+- **Pass, heat:** U2 case plus (40 C - air) at most **105 C**. U8 case plus (50 C - air) at most **120 C**.
+- **Stop:** 2.29 A, 105 C at U2, 120 C at U8, or a voltage under its limit. Lower the accessory budget in README and below before anybody uses the board.
+- **Source:** current: lowest limit of U6, 2.299 A (E p9, p30). +5V: waiver 10. J1: USB 2.0 7.2.1. U2: 125 C (X p16) less 12.32 C/W (X p10) x 1.6 W. U8: 125 C (K p5) less 5 C for the junction and the thermocouple.
+
 ## FPC connector J1 (24 contacts, 0.5 mm, 0.4 A per contact)
 
 | Pin | Net | Pin | Net | Pin | Net |
@@ -305,6 +415,7 @@ There is no lower GPU clock to fall back on: mainline v7.4 has no GPU operating 
 | 8 | GND | 16 | PC16 | 24 | GND |
 
 Tabs 25 and 26 are GND.
+- **J1 has its own pin order. It is not compatible with the Orange Pi Zero 2W**, although the connector looks alike. An Orange Pi expansion board would connect our 5 V to its ground.
 - **What the 5 V pins are for**: a small supply for the USB2/USB3 breakout board. It covers low-power devices (100 mA class) or the logic of
   a self-powered hub. They are **not** a supply for two USB 2.0 ports at 500 mA. The earlier 1.0 A allowance is withdrawn: with TYPEC2 loaded the
   input eFuse cannot carry it. Two full ports need a hub with its own supply.

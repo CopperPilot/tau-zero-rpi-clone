@@ -24,6 +24,7 @@ from rea_hardware.spec import HighSpeedGroup
 ROOT = Path(__file__).resolve().parents[2]
 BOARD = ROOT / "hardware/tau-zero-rpi-clone.kicad_pcb"
 SUPPLY = "+1V35_VCC_DRAM"
+KEPT = "stricter TI SPRAD06C rows kept in rea/critical-limits.json"
 
 
 def _spec():
@@ -41,7 +42,7 @@ def rules():
         if (value < now) if key in larger else (value > now):
             raise ValueError(f"{key} {value} is looser than the pipeline value {now}")
     groups = [HighSpeedGroup.model_validate(g) for g in spec["high_speed"]]
-    return base | kept | {"src": f"{base['src']}; stricter TI SPRAD06C rows kept in rea/critical-limits.json"}, groups
+    return base | kept | {"src": f"{base['src']}; {KEPT}"}, groups
 
 
 def supply_faults(board):
@@ -88,6 +89,17 @@ def screen(board, pcb=BOARD):
         ddr.NAMED_RULES[name] = original
     for net, message in supply_faults(board):
         result.error(message, net)
+    # A value that an accepted row of docs/WAIVERS.md allows. answers.py imports this module through limits.py, so it is asked here
+    if __package__:
+        from .answers import Answers
+    else:
+        from answers import Answers
+    accepted = Answers(ROOT, pcb=pcb)
+    for finding in result.findings:
+        if finding.severity == "error" and (said := accepted.waiver("board.ddr", finding.where, finding.message.replace(f"; {KEPT}", ""))):
+            finding.severity, finding.message = "info", f"{finding.message}: {said[1]}"
+    if result.status == "FAIL" and not any(f.severity == "error" for f in result.findings):
+        result.status = "WARN"
     return result
 
 

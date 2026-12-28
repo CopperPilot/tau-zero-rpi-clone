@@ -76,24 +76,26 @@ Run the commands from the repository root with the Python of rea-hardware and `P
 - [~] R4.01 [29 power contacts, 24 routes and three switch placement screens pass](pmic-v335/local_screen_after.json). Check loaded behavior and effective capacitance.
   - Proof: `tools/rescope/local_power.py` and the section local_power of `rea/critical.json`, in `tools/check_design.py` | Who: any agent | Today: **waiting for the layout**
 - [~] R4.02 Rail renamed `+1V35_VCC_DRAM`. [AXP313A datasheet: DCDC3 0.5–1.84 V, power-on default is customer OTP and not published](boot-v385/README.md). SPL sets DCDC3 before DRAM init; AXP313 Kconfig default is 1100 mV, so the defconfig sets 1500 (first boot, the DRAM is also 1.5 V rated) then 1360. Measure the rail before loading SPL at bring-up.
-  - Proof: voltage set by SPL: `firmware/check_pins.py`; power-on default: X-Powers data or a measured part; [DCDC3.md](../fab/electrical/DCDC3.md) | Who: any agent; supplier contact or measurement: owner | Today: **missing** (the setting is proven. X-Powers does not publish the power-on default. Accepted on 28 Dec as a measurement on the first board with a stop rule; it stays a stated risk)
+  - Proof: voltage set by SPL: `firmware/check_pins.py`; power-on default: X-Powers data or a measured part; [DCDC3.md](../fab/electrical/DCDC3.md) | Who: any agent; supplier contact or measurement: owner | Today: **proven, measurement moved to R9.03** (the setting is checked in the built firmware. X-Powers does not publish the power-on default. The owner accepts that finding out could cost one board)
 - [ ] R4.03 [Lower 3.3 V path restored](plane-v324/README.md). [Antenna window increases 500 mA loss from 21.160 to 36.791 mV](antenna-v325/rail_after.json). [VCC_PG now supplied, 30 decoupling findings](enable-v312/README.md). Earlier [19 of 19 +5V pads reachable and 37 decoupling findings](feeds-v288/README.md). [CPU and SYS drop reduced under 1 A sensitivity loads](pmic-v335/README.md). [Socket bypass reduces decoupling findings from 33 to 32](socket-v336/README.md). [Forward drop on six rails](vias-v337/README.md). Verify decoupling within one via of each U1/UD1 rail ball and DC drop per rail. [1.8 V reaches 11 of 11, SYS loss increased at 1 A](rail-v294/README.md).
   - Proof: sections decoupling and dc_drop of `board.critical`, in `tools/check_design.py` | Who: any agent | Today: **waiting for the layout**
   - By eye on the final layout, no tool checks it: the sense track of U10 (U10.2) runs alone and joins +1V8_AVCC at C57, not at U10.1. dc_drop then measures H17, D18 and H20 from that joint, 2 mV each. `control_paths.py` holds C57 to 3 mm from H17 and from D18.
 - [ ] R4.04 Startup and fault simulation. [DC sensitivities](pwm1-v384/rails_after.json) exclude startup and fault behavior.
-  - Proof: [STARTUP.md](../fab/electrical/STARTUP.md), `tools/rescope/startup_sim.py` | Who: any agent | Today: **missing** (the simulation exists: start, full load, short, unplug, attach and hot-plug. It rests on assumed efficiencies and timing, so its results are conditional. A short on J1 resets a busy board: accepted. Closed by the scope on the first board)
+  - Proof: [STARTUP.md](../fab/electrical/STARTUP.md), `tools/rescope/startup_sim.py` | Who: any agent | Today: **missing** (the simulation exists: start, full load, short, unplug, attach and hot-plug. It rests on assumed efficiencies and timing, so its results are conditional. A short on J1 resets a busy board. The owner's list of 28 Dec does not name this item. R9.03, R9.11 and R9.12 measure most of its assumptions)
 - [ ] R4.05 Pass/fail table: rail current against regulator rating, with sources
-  - Proof: [TABLES.md](../fab/electrical/TABLES.md) section 1; `tools/power_screen.py` | Who: any agent | Today: **missing** (redone on the present schematic with the currents of Allwinner's guide. Left: SYS without the GPU, heat of U2 and U8, and the input current, where an efficiency is assumed. All need the first board)
+  - Proof: [TABLES.md](../fab/electrical/TABLES.md) section 1; `tools/power_screen.py` | Who: any agent | Today: **open for the owner** (SYS current, heat of U2 and U8, input current and +5V moved to R9.04 and R9.12, LW1 to R9.09. Left: two USB devices at 0.5 A on J1 are over the budget. README says so, but the owner has not accepted that row)
 - [ ] R4.06 Pass/fail table: USB-C CC, input current limit, ESD, back-feed between the two ports and the header 5 V
-  - Proof: [TABLES.md](../fab/electrical/TABLES.md) section 3; `tools/rescope/load_floors.py` | Who: any agent | Today: **missing** (redone and decided. Left for the first board: whether U4 discharges TYPEC2 when it is off. Stated limits: hot-plug behind a powered adapter, surge above 1 A on TYPEC1)
+  - Proof: [TABLES.md](../fab/electrical/TABLES.md) section 3; `tools/rescope/load_floors.py` | Who: any agent | Today: **open for the owner** (the resistance of TYPEC2 VBUS moved to R9.05. Left, with a stated limit but not in the owner's list: hot-plug behind a powered adapter, surge above 1 A on TYPEC1)
 - [ ] R4.07 Decoupling per rail against the H616/DDR3L/AP6212/AXP313A guidance
-  - Proof: [TABLES.md](../fab/electrical/TABLES.md) section 2b; section mlcc of `rea/critical.json`; `tools/rescope/bulk_place.py` (C53 and C54 at the SoC) | Who: any agent | Today: **missing** (values redone. VDD_SYS has its total but not all of it at the SoC. PMIC inputs 22 uF each, no requirement is published. Distances wait for the layout)
+  - Proof: [TABLES.md](../fab/electrical/TABLES.md) section 2b; section mlcc of `rea/critical.json`; `tools/rescope/bulk_place.py` (C53 and C54 at the SoC) | Who: any agent | Today: **waiting for the layout** (distances. Left as well: VDD_SYS has its total, but 16 uF less than the guide at the SoC. That is for GPU load steps, and the GPU is off. The owner's list does not name it)
 - [ ] R4.08 Pass/fail table for power sequencing of H616, DDR3L and AP6212, with sources (brief: "power sequencing and decoupling").
-  - Proof: [TABLES.md](../fab/electrical/TABLES.md) section 2a | Who: any agent | Today: **missing** (redone. The order and the reset delay of the PMIC are not published, only the first board shows them, also for the new AVCC regulator U10, which follows +1V8. CS3 is 100 nF now. The LPO wait is fixed on fab/firmware-6l, not merged)
+  - Proof: [TABLES.md](../fab/electrical/TABLES.md) section 2a | Who: any agent | Today: **missing, one row** (order, reset delay and AVCC moved to R9.03 and R9.11, the LPO wait is 3 s in the firmware. Left: VCC_IO and VCC_PLL must start "at the same time", and no source gives a tolerance)
 - [ ] R4.09 5 V copper: +5V at every plug voltage (waiver 10), and 0.52 A at J1 and the header.
   - Proof: `tools/rescope/rail_case.py BOARD`, `tools/rescope/j1_case.py BOARD`, in `tools/check_design.py` | Who: any agent | Today: **waiting for the layout**
 - [ ] R4.10 No open blocker, FAIL or UNKNOWN without a decision in any electrical table (brief: "no open blocker").
-  - Proof: [TABLES.md](../fab/electrical/TABLES.md), every row | Who: any agent; accepting a remaining UNKNOWN: owner | Today: **missing** (section 8 of the tables lists 20 blockers with their state: 4 are closed, 7 are decided or accepted with a stated limit, 8 need the first board, 1 the firmware branch. None waits for a decision)
+  - Proof: [TABLES.md](../fab/electrical/TABLES.md), every row | Who: any agent; accepting a remaining UNKNOWN: owner | Today: **missing** (section 8 of the tables: rows 2, 3, 6a, 8, 8a, 9, 11 for LW1, 12, 15 and 16 moved to R9 by the owner. Left: the layout rows, the temperature table for the final copper, three rows without a published number (VCC_IO with VCC_PLL, CEC, keep-out of the AP6212) and rows 5, 6, 7, 13 and 14, which the owner's list does not name)
+- [ ] R4.11 U8 capacitors C45 and C46: copper at least 0.8 mm wide to U8, ground vias at U8 pin 8 and at both capacitors (condition of waivers 19 and 20).
+  - Proof: `tools/rescope/u8_capacitors.py`, in `tools/check_design.py` | Who: any agent | Today: **waiting for the layout** (passes on the unrouted boards M `n6q` and D `base_d10`)
 
 ## R5 Boot and sequencing (carry 04.x)
 - [~] R5.01 [152 contacts including PWM1, audio, video, the status LED, PI0, PI16, PI1, HSCL, PI3, PWM4, Bluetooth RX, CTS and all six SDIO lines](pwm1-v384/controls_after.json) pass. [SD clock at 34.772 mm](pwm1-v384/group_after.json), worst clock offset 113.103 ps. Reset timing, oscillator and startup verification open.
@@ -101,9 +103,9 @@ Run the commands from the repository root with the Python of rea-hardware and `P
 - [~] R5.02 [Mainline `SUNXI_DRAM_H616_DDR3_1333`, Chameleon (H618 + AXP313A + DDR3) reference, draft defconfig](boot-v385/README.md). Device tree and DRAM tuning at bring-up.
   - Proof: `firmware/u-boot/configs/tau-zero_defconfig`, checked by `firmware/check_pins.py` | Who: any agent | Today: **proven** (as source only: 648 MHz, full training. On hardware: R9.02)
 - [ ] R5.03 Wi-Fi LPO before enable, FEL and recovery. [Fitted Y3 totals ±43 ppm against AP6212 ±30 ppm; Epson TG-3541CE (C1987384) ≈ ±10.4 ppm chosen, WL_REG_ON/BT_REG_ON held low ≥ 1 s (3 s worst case) for its start-up](boot-v385/README.md). [Fitted on board c16de468 with CW27 100 nF; pin audit, DRC/ERC/parity 0](lpo-tcxo/README.md). [23 control connections including WL_REG_ON pass](enable-v312/cap2-radio.json).
-  - Proof: `tools/test_startup.py`; `firmware/boot/boot.cmd` waits 1 s; `firmware/BRINGUP.md` section 3 | Who: any agent | Today: **waiting for the layout** (the calculation and the firmware wait exist, the clock copper does not)
+  - Proof: `tools/test_startup.py`; `firmware/boot/boot.cmd` waits 3 s; `firmware/BRINGUP.md` section 3 | Who: any agent | Today: **waiting for the layout** (the calculation and the firmware wait exist, the clock copper does not)
 - [ ] R5.04 Clocks, reset and boot straps table with sources
-  - Proof: [TABLES.md](../fab/electrical/TABLES.md) section 4 | Who: any agent | Today: **missing** (redone. Left: load capacitors of the 24 MHz and 26 MHz crystals, which look too high against two shipping boards, and the ageing of the 26 MHz crystal)
+  - Proof: [TABLES.md](../fab/electrical/TABLES.md) section 4 | Who: any agent | Today: **proven, measurements moved to R9.06 and R9.07** (every row passes except the load capacitors of both crystals and the ageing of the 26 MHz crystal. The owner accepts that shortfall. `tools/test_first_board_6l.py` holds the table to this)
 - [ ] R5.05 Boot image builds from committed source (DRAM, PMIC, pin map, device tree, Wi-Fi/BT); pin check script passes against the netlist
   - Proof: `firmware/build.sh`, exit 0, then `firmware/tests/test_check_pins.sh` | Who: any agent | Today: **missing** (**fails today**: `check_pins.py` reports 4 errors on this schematic, because the device tree and the check still have J1 on +5V instead of ACC_5V. The last good build is from before U8 and U9)
 - [ ] R5.06 Bring-up access: UART console, FEL over USB, reset, rail test points; written bring-up procedure
@@ -145,13 +147,13 @@ Run the commands from the repository root with the Python of rea-hardware and `P
 
 ## R7 Thermal and RF (carry 06.x)
 - [~] R7.01 [Still-air estimate](thermal-v385/README.md): θBA ≈ 19 °C/W. At 25 °C ambient, SoC Tj is 43 °C idle, 68 °C typical and 112 °C at 3.5 W full load, so sustained full load relies on mainline throttling (60/70 °C trips) or a heatsink on U1. Power and θJB are assumptions; measure at bring-up.
-  - Proof: [estimate](thermal-v385/README.md); `rea/`, see R7.04 | Who: any agent | Today: **missing** (redone from a measured board with the same SoC: [TABLES.md](../fab/electrical/TABLES.md) section 5. The estimate named here is outdated. Our own board has to be measured)
+  - Proof: [estimate](thermal-v385/README.md); `rea/`, see R7.04 | Who: any agent | Today: **waiting for the layout** (owner, 28 Dec: passes before the order when three things hold. Firmware limits in the built image: done, `firmware/tests/check_built_limits.py`. Heatsink advice and the conditions over a limit in [README](../../README.md#heat): done, to repeat with the new table. Table for the final copper: **open**, [TABLES.md](../fab/electrical/TABLES.md) section 5d. The estimate named here is outdated. The measurement is R9.08)
 - [~] R7.02 [Uniform feed sweep](rf-v328/sensitivity.json) spans 44.21–58.79 Ω. Check the launch, matching and sensitivity under load.
-  - Proof: `tools/rescope/rf_sensitivity.py` | Who: any agent; measurement: owner | Today: **waiting for the layout**
+  - Proof: `tools/rescope/rf_sensitivity.py` | Who: any agent; measurement: owner | Today: **waiting for the layout** (return loss is measured in R9.10)
 - [ ] R7.03 Antenna keep-out per the antenna and AP6212 datasheets
   - Proof: [TABLES.md](../fab/electrical/TABLES.md) section 6; `tools/rescope/antenna.py` | Who: any agent | Today: **waiting for the layout** (the requirements are listed. AMPAK publishes no keep-out for the module itself)
 - [ ] R7.04 Pass/fail table: SoC and DRAM temperature at full load, at the 1008 MHz cap, with sources.
-  - Proof: [TABLES.md](../fab/electrical/TABLES.md) section 5 | Who: any agent | Today: **missing** (redone with the 1008 MHz cap and sources: 67 to 96 C from a measured similar board, more by the guide's maxima. No row is a PASS before our board is measured)
+  - Proof: [TABLES.md](../fab/electrical/TABLES.md) section 5 | Who: any agent | Today: **waiting for the layout** (same three conditions as R7.01. The present table is calculated from a similar board and from the guide's maxima, not from our copper. The measurement is R9.08)
 
 ## R8 Factory DFM, assembly and package (carry 07.x/08.x)
 - [~] R8.01 [JLCDFM](flex-v387/factory.json) cbfc9b15, 593 dangers and 950 warnings across 33 completed rows (db985286: 585/919; the difference is trace width on the new LRADC copper, partly widened by REA v383). Earlier site detail: [pwm1-v384](pwm1-v384/factory.json).
@@ -192,6 +194,31 @@ Run the commands from the repository root with the Python of rea-hardware and `P
   - Proof: written decision | Who: owner | Today: **waiting for the layout** (after R1 to R8)
 - [ ] R9.02 (H) Bring-up: rails, FEL, DRAM training, boot, HDMI, USB, Wi-Fi, stress test
   - Proof: `firmware/BRINGUP.md`, results written down | Who: owner | Today: **waiting for the layout** (needs boards)
+
+Moved here by owner decision 4 of 28 Dec. These do not block R1 to R8. Each links to its step with method, instrument and limit.
+
+- [ ] R9.03 (H) PMIC factory voltages and start order: +1V35 0.80 to 1.45 V, VDD_SYS 0.81 to 0.99 V, VDD_CPU 0.81 to 1.10 V, VDD_SYS at least 8 ms after +1V8.
+  - Proof: [BRINGUP.md 11.2](../../firmware/BRINGUP.md#112-pmic-factory-voltages-and-start-order), from [TABLES.md](../fab/electrical/TABLES.md) section 8 row 2, reading written down | Who: owner | Today: **needs the first board**
+- [ ] R9.04 (H) SYS current with the GPU off: at most 1.35 A.
+  - Proof: [BRINGUP.md 11.3](../../firmware/BRINGUP.md#113-sys-current-with-the-gpu-off), from [TABLES.md](../fab/electrical/TABLES.md) section 8 row 3, reading written down | Who: owner | Today: **needs the first board**
+- [ ] R9.05 (H) TYPEC2 VBUS to GND while off: at least 72.4 kOhm.
+  - Proof: [BRINGUP.md 11.4](../../firmware/BRINGUP.md#114-resistance-of-typec2-vbus-to-gnd), from [TABLES.md](../fab/electrical/TABLES.md) section 8 row 6a, reading written down | Who: owner | Today: **needs the first board**
+- [ ] R9.06 (H) 26 MHz crystal: within +/-7 ppm at 25 C.
+  - Proof: [BRINGUP.md 11.5](../../firmware/BRINGUP.md#115-26-mhz-crystal-of-the-radio), from [TABLES.md](../fab/electrical/TABLES.md) section 8 row 8, reading written down | Who: owner | Today: **needs the first board**
+- [ ] R9.07 (H) Load capacitors of both crystals: 24 MHz within +/-16 ppm, 26 MHz within +/-7 ppm.
+  - Proof: [BRINGUP.md 11.6](../../firmware/BRINGUP.md#116-load-capacitors-of-both-crystals), from [TABLES.md](../fab/electrical/TABLES.md) section 8 row 8a, reading written down | Who: owner | Today: **needs the first board**
+- [ ] R9.08 (H) Temperature at full load, corrected to 40 C air: SoC under 105 C, DRAM case at most 95 C, no shutdown. Slowing down is fine.
+  - Proof: [BRINGUP.md 11.7](../../firmware/BRINGUP.md#117-soc-and-dram-temperature), from [TABLES.md](../fab/electrical/TABLES.md) section 8 row 9, reading written down | Who: owner | Today: **needs the first board**
+- [ ] R9.09 (H) Wi-Fi buck with LW1: 1.30 to 1.404 V, ripple at most 20 mV.
+  - Proof: [BRINGUP.md 11.8](../../firmware/BRINGUP.md#118-output-of-the-wi-fi-buck-lw1), from [TABLES.md](../fab/electrical/TABLES.md) section 8 row 11, reading written down | Who: owner | Today: **needs the first board**
+- [ ] R9.10 (H) Antenna matching: return loss at least 6.0 dB from 2400 to 2480 MHz. Channel 13 is an accepted shortfall.
+  - Proof: [BRINGUP.md 11.9](../../firmware/BRINGUP.md#119-antenna-matching-and-channel-13), from [TABLES.md](../fab/electrical/TABLES.md) section 8 row 12, reading written down | Who: owner | Today: **needs the first board**
+- [ ] R9.11 (H) RESET at least 8 ms after the last rail, AVCC before VDD_SYS.
+  - Proof: [BRINGUP.md 11.10](../../firmware/BRINGUP.md#1110-reset-delay-and-avcc-order), from [TABLES.md](../fab/electrical/TABLES.md) section 8 row 15, reading written down | Who: owner | Today: **needs the first board**
+- [ ] R9.12 (H) Input current under 2.29 A, +5V at least 4.64, 4.77 and 4.90 V at 4.845, 5.0 and 5.1 V at the plug, U2 case at most 105 C, U8 case at most 120 C.
+  - Proof: [BRINGUP.md 11.11](../../firmware/BRINGUP.md#1111-input-current-5v-heat-of-u2-and-u8), from [TABLES.md](../fab/electrical/TABLES.md) section 8 row 16, reading written down | Who: owner | Today: **needs the first board**
+- [ ] R9.13 (H) Voltage spikes at U8 pins 10 and 6: -0.3 to 6.0 V (waivers 19 and 20).
+  - Proof: [BRINGUP.md 11.1](../../firmware/BRINGUP.md#111-voltage-spikes-at-u8), from owner decision 1, reading written down | Who: owner | Today: **needs the first board**
 
 ## Files of old boards in `fab/`
 All six files are from 16 and 17 December 2026 and describe the ten-layer LPDDR4 board. Nothing has been deleted. None may be sent to a factory.

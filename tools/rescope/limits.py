@@ -265,14 +265,14 @@ def compare(old, new):
     return rows
 
 
-def waived():
-    """{limit: value} of the accepted rows of docs/WAIVERS.md.
+def waived(root=None):
+    """{limit: value} of the accepted rows of docs/WAIVERS.md. The only reader of that file: failures() below and answers.py both ask here.
 
     Only the first table of the file counts, if it stands above every heading but the title, outside comments and code. A row needs
     "<number> ACCEPTED" in its first cell, all seven cells, exactly one backticked limit name in the Limit cell and no word like rejected,
     refused or draft anywhere. Its New cell states the value: a plain number, or JSON in backticks. A row that names more than one limit,
     or says anything else than ACCEPTED beside its number, waives nothing."""
-    text = re.sub(r"<!--.*?(-->|\Z)|^ {0,3}(```|~~~).*?(^ {0,3}\2|\Z)", "\n\n", (ROOT / "docs/WAIVERS.md").read_text(), flags=re.S | re.M)
+    text = re.sub(r"<!--.*?(-->|\Z)|^ {0,3}(```|~~~).*?(^ {0,3}\2|\Z)", "\n\n", ((root or ROOT) / "docs/WAIVERS.md").read_text(), flags=re.S | re.M)
     before, bar, table = text.partition("\n|")
     if not bar or re.search(r"^ {0,3}(#|[-=]{2,}\s*$)", before.partition("\n")[2], flags=re.M):
         return {}

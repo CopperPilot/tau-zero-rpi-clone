@@ -73,22 +73,31 @@ def test_what_it_does_not_judge_is_written_down():
     assert "next layer" in text and "not judged" in text
 
 
-def test_only_the_feedback_limit_of_u8_is_loosened():
-    assert ROUTES["U8.4-R50.2"]["max_mm"] == 1.65
-    for name, want in {"U4.C2-R45.1": 1.1, "U5.C2-RH12.1": 1.1, "U9.C2-R54.1": 1.1, "U8.10-C45.1": 1.5, "U8.6-C46.1": 1.5, "U8.4-R51.1": 3}.items():
-        assert ROUTES[name]["max_mm"] == want, name
-    assert json.loads(make_critical.OUT.read_text())["local_routes"]["U8.4-R50.2"]["max_mm"] == 1.65
+# Waiver 11, and the eight names of owner decision 1 in docs/BRIEF.md: (old limit, new limit)
+LOOSER = {"U8.4-R50.2": (1.5, 1.65), "U4.C2-R45.1": (1.1, 1.4), "U5.C2-RH12.1": (1.1, 1.4), "U9.C2-R54.1": (1.1, 1.4), "U4.C1-CU4.2": (1.5, 1.55),
+          "U9.C1-C50.2": (1.5, 1.55), "U5.C1-RH12.2": (1.5, 1.95), "U8.10-C45.1": (1.5, 2.), "U8.6-C46.1": (1.5, 2.)}
 
 
-def test_the_waiver_covers_exactly_that_limit():
+def test_the_waivers_cover_exactly_these_route_limits():
     allowed = {k: v for k, v in limits.waived().items() if k.startswith("local_routes.")}
-    assert allowed == {"local_routes.U8.4-R50.2.max_mm": 1.65}
+    assert allowed == {f"local_routes.{k}.max_mm": new for k, (_, new) in LOOSER.items()}
     old, new = json.loads(limits.BASELINE.read_text()), limits.current()
-    assert old["local_routes.U8.4-R50.2.max_mm"]["value"] == 1.5 and new["local_routes.U8.4-R50.2.max_mm"]["value"] == 1.65
+    changed = {r[0]: r[1:3] for r in limits.compare(old, new) if r[0].startswith("local_routes.")}
+    assert changed == {f"local_routes.{k}.max_mm": v for k, v in LOOSER.items()}
     assert not limits.failures(old, new)
+    profile = json.loads(make_critical.OUT.read_text())["local_routes"]
+    assert profile == ROUTES and all(ROUTES[k]["max_mm"] == v for k, (_, v) in LOOSER.items())
 
 
-@pytest.mark.parametrize("name, value", [("U8.4-R50.2", 1.7), ("U8.10-C45.1", 2.), ("U8.6-C46.1", 1.8), ("U4.C2-R45.1", 1.4), ("U9.C2-R54.1", 1.4)])
+def test_the_same_tracks_keep_the_limit_of_the_protection_gate():
+    """A question to the owner. His decision names local_routes only."""
+    old, new = json.loads(limits.BASELINE.read_text()), limits.current()
+    for ref in ("U4", "U5", "U9"):
+        name = f"protection.{ref}.max_track_mm"
+        assert old[name]["value"] == new[name]["value"] == 1.1 and name not in limits.waived()
+
+
+@pytest.mark.parametrize("name, value", [*((k, v + .05) for k, (_, v) in LOOSER.items()), ("U8.10-C48.1", 3.1), ("U4.C1-R45.2", 1.55), ("U8.4-R51.1", 3.1)])
 def test_any_other_looser_route_limit_still_fails(name, value):
     old, new = json.loads(limits.BASELINE.read_text()), limits.current()
     new[f"local_routes.{name}.max_mm"] = dict(new[f"local_routes.{name}.max_mm"], value=value)
