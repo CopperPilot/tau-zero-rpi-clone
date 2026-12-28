@@ -32,7 +32,7 @@ Neither D nor M passes DDR + HDMI + SD + USB gates yet, so both stay alive.
 - Running since 21:30: M2 (m1/, continues from best2), D1 (d1/, continues from best), T2 (chk/ branch fab/checks: layout checks for the new schematic).
 - 28 Dec ~01:20 to 07:05: all agents paused by the account usage limit; nothing lost. Resumed 07:05: M (DDR meander plan, then critical nets), D (critical and power nets, USB, pin swaps), reviewer (fab/checks2 d798f77), TOOL2 (fab/checks3 in `chk3/`: same-net check, early JLCDFM, 5 V floors).
 - 28 Dec ~07:54: second power outage (back 09:58). Git clean and pushed, board files parse, best boards unchanged (D 30 open, M 35). Slice cap set again. All four agents were cancelled and re-sent at ~10:05: M, D (part gaps, then critical nets), reviewer (fab/checks3 f75150e), TOOL2 (gap sources, 5 V study).
-- `rea/` is pinned to rea-hardware v409 (1b13803).
+- `rea/` is pinned to rea-hardware v411 (1413b4e) since 28 Dec 18:30.
 
 ## Lines
 - **D (cluster shift)**: move U1+UD1 and their DDR copper rigidly south 1.0-1.5 mm so the four TMDS pairs fit between TYPEC2 and the H616 (F+In2), keep the DDR transplant and the SD channels.
@@ -189,6 +189,8 @@ Applied on branch fab/schematic. List and reasons: [electrical/CHANGES.md](fab/e
 
 - 28 Dec 18:27: M `best_base/k16` md5 73a7f782, scored by the orchestrator: 51 open (power 2, HDMI 1, other 48), 0 DRC errors, 0 part-gap fails, impedance table passes. **+5V copper now passes the tight allowance**: 21.4 mV to U8.10 (61.6 allowed), at most 33.3 mV to U2 (83.2); header 41.9 of 165. 8 gate errors: k13's 7 plus HTX2_N, only 85 % over In2 and In4 (90 needed). k13 stays best by opens (50, power 0); k16 is the base to continue on. k17 is routing on it with more ball escapes fixed.
 - 28 Dec 18:20: `fab/sch-5v-gate410` d5eb8d2 synced to trunk by TOOL2, in review; the reviewer tries the protection gate on M's k14, which carries U8 and U9.
+
+- 28 Dec 18:30: **fab/sch-5v-gate410 merged** after review: 24 of 24 board plants caught; the protection gate resolves all three converter paths on M's k14. Layout faults it shows on k14: limiter resistor tracks too long (U6 2.23 of 2.1 mm; U4 1.25, U5 1.35, U9 1.37 of 1.1), VDD_SYS short by up to 3.1 mV at 11 balls, U3 feedback margin for radio VBAT -12.5 mV. Sent to M. Open tool question: the gate's `local_routes` counts tracks but not pours, so it reports "no local route" at U8-L3 where a pour connects them.
 
 ## Schematic findings
 - Applied and merged: Y3 supply slowed with RW22 10k + CW27 1 uF on net WL_LPO_VCC (Epson fastest rise 1 ms/V, +3V3 gives 0.36); CW23 -> 22 uF 10 V C86295; Y3 and RE2 maker lands. Boards must re-sync these.

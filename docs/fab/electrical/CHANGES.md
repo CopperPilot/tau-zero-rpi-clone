@@ -236,7 +236,7 @@ New net **+5V1** from a TPS63802 buck-boost. It feeds the switches U4 (TYPEC2), 
 | U6 | 2.193 A against 2.297 A | sum of the case "Simultaneous load" against RE2 and the 11 % of TI TPS259470 SLVSFC9C |
 
   This case has only 17 mA on the 5 V pins of J1 and DP40 and is lighter than the full peak load above. The 0.051 A at 4.845 V in the table above still decides the power budget.
-- **Checks still open**: (1) No layout has U8 yet. (2) The load case of dc_drop has only 17 mA on the 5 V pins of J1 and DP40, what the budget leaves beside a full TYPEC2. 0.52 A on J1, on DP40 and half on each, with only the bleeder on TYPEC2, are solved by `tools/rescope/j1_case.py`, a separate audit of check_design.py: the protection gate wants the full load of every port in every case of critical.json. The copper drop on +3V3 with a load on their 3.3 V pins is not checked.
+- **Checks still open**: (1) The protection gate was tried on layout M k14, which has U8 and U9: all three converter paths resolve. (2) The load case of dc_drop has only 17 mA on the 5 V pins of J1 and DP40, what the budget leaves beside a full TYPEC2. 0.52 A on J1, on DP40 and half on each, with only the bleeder on TYPEC2, are solved by `tools/rescope/j1_case.py`, a separate audit of check_design.py: the protection gate wants the full load of every port in every case of critical.json. The copper drop on +3V3 with a load on their 3.3 V pins is not checked.
 
 ## Conditions, not schematic changes
 - Supply: a USB-C source rated 3 A that holds at least 4.845 V at the TYPEC1 plug at 2.3 A. At 4.75 V the calculated eFuse margin at full load is only 1 mA, so 4.75 V is not supported. Never feed 5 V into the header or the FPC: the board cannot be powered there.
