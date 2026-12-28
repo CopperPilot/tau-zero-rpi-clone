@@ -9039,22 +9039,22 @@
         "25": {
           "name": "PCM_OUT",
           "kind": "output",
-          "net": "BT_PCM_DOUT"
+          "net": null
         },
         "26": {
           "name": "PCM_CLK",
           "kind": "bidirectional",
-          "net": "BT_PCM_CLK"
+          "net": null
         },
         "27": {
           "name": "PCM_IN",
           "kind": "input",
-          "net": "BT_PCM_DIN"
+          "net": null
         },
         "28": {
           "name": "PCM_SYNC",
           "kind": "bidirectional",
-          "net": "BT_PCM_SYNC"
+          "net": null
         },
         "29": {
           "name": "NC",

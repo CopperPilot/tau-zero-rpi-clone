@@ -197,18 +197,19 @@ AP_RIGHT = [("17", "SDIO_CLK", "input"), ("16", "SDIO_CMD", "bidirectional"), ("
 AP_RIGHT += [(n, "GND", "power_in") for n in ("1", "3", "20", "31", "33", "36")]
 # Unused functions are real pins. Leave an explicit no-connect on the schematic.
 UNUSED = {"4": ("FM_RX", "input"), "45": ("TP1", "output"), "46": ("TP2", "output"),
-          **{str(n): (f"GPIO{41 - n}", "bidirectional") for n in range(37, 41)}}
+          **{str(n): (f"GPIO{41 - n}", "bidirectional") for n in range(37, 41)},
+          # Voice audio over PCM is not wired. The chip pulls these pins down out of reset (CYW43438 rev *O, table 20).
+          "25": ("PCM_OUT", "output"), "26": ("PCM_CLK", "bidirectional"), "27": ("PCM_IN", "input"), "28": ("PCM_SYNC", "bidirectional")}
 AP_RIGHT += [(n, *UNUSED.get(n, ("NC", "no_connect"))) for n in
              ("4", "5", "8", "29", "30", "32", "35", "37", "38", "39", "40", "45", "46", "47")]
 AP_NET = {"2": "RF_LINE", "10": "WL_XTAL_IN", "11": "WL_XTAL_OUT", "24": "WL_LPO", "12": "WL_REG_ON",
           "13": "WL_WAKE_AP", "34": "BT_REG_ON", "6": "AP_WAKE_BT", "7": "BT_WAKE_AP", "9": "+3V3", "22": "+3V3",
           "21": "WL_BUCK_LX", "23": "WL_BUCK_OUT", "17": "WL_SDIO_CLK", "16": "WL_SDIO_CMD", "18": "WL_SDIO_D0",
           "19": "WL_SDIO_D1", "14": "WL_SDIO_D2", "15": "WL_SDIO_D3", "43": "BT_UART_RX", "42": "BT_UART_TX",
-          "44": "BT_UART_CTS_N", "41": "BT_UART_RTS_N", "26": "BT_PCM_CLK", "28": "BT_PCM_SYNC", "27": "BT_PCM_DIN",
-          "25": "BT_PCM_DOUT"}
+          "44": "BT_UART_CTS_N", "41": "BT_UART_RTS_N"}
 GLOBAL = {"WL_REG_ON", "WL_WAKE_AP", "BT_REG_ON", "AP_WAKE_BT", "BT_WAKE_AP", "WL_SDIO_CLK", "WL_SDIO_CMD",
           "WL_SDIO_D0", "WL_SDIO_D1", "WL_SDIO_D2", "WL_SDIO_D3", "BT_UART_RX", "BT_UART_TX", "BT_UART_CTS_N",
-          "BT_UART_RTS_N", "BT_PCM_CLK", "BT_PCM_SYNC", "BT_PCM_DIN", "BT_PCM_DOUT"}
+          "BT_UART_RTS_N"}
 
 
 def build_new(fields):

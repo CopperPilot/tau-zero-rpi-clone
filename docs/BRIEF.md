@@ -170,3 +170,28 @@ The last 12 experiments did not improve the best score. A fresh sub-agent readin
 untried option inside the constraints that has a concrete reason to beat that score. STOP means the goal
 failed: give the best board, what still fails and why, and the one constraint change most likely to fix it,
 with evidence.
+
+## Owner decisions, 28 Dec
+
+The goal and the rest of the brief stay as they are.
+
+1. Part distances: approved for these eight `local_routes` rows only. For them, the chip maker's evaluation board plus JLC's 1.0 mm part spacing count as support under the waiver rule. New maximums; the final routed length must be within them:
+   - U4.C2-R45.1, U5.C2-RH12.1, U9.C2-R54.1: 1.40 mm
+   - U4.C1-CU4.2, U9.C1-C50.2: 1.55 mm
+   - U5.C1-RH12.2: 1.95 mm
+   - U8.10-C45.1, U8.6-C46.1: 2.00 mm, only if the copper from each capacitor to U8 is at least 0.8 mm wide (a pour counts for width; narrow it only as far as the U8 pad requires; length is still measured on a track) and there are ground vias at U8 pin 8 and at each capacitor
+
+   Record them in docs/WAIVERS.md, and add the U8 voltage-spike measurement to BRINGUP.md. Every other row follows the normal rule.
+
+2. Pi Zero case: a fit is not required. Mini-HDMI stays where it is; say so in the README. The 2.7 mm mounting holes and the 0.31 mm USB-C move are approved.
+
+3. Heat: sustained full speed without a heatsink is not required. Slowing down is fine. R7.01 and R7.04 pass before ordering when:
+   - the built firmware has the 1008 MHz cap, slowdown from 70 °C, 105 °C shutdown and the 3.9 µs DRAM refresh, confirmed by the firmware checks
+   - the temperature table is redone for the final copper, with sources and assumptions, marked "calculated, not measured"
+   - the README gives the heatsink advice and lists any operating condition calculated above a limit; such a condition does not block these two items
+
+4. First-board measurements: accepted. In TABLES.md section 8, rows 2, 3, 6a, 8, 8a, 9, 11 (LW1 only), 12, 15 and 16 can only be closed on a real board. They move to R9 and don't block R1–R8, if each has a BRINGUP.md step with a pass or stop limit. The owner accepts that the PMIC voltage risk (row 2) could cost one board. The shortfalls already stated in rows 2, 8 and 12 (channel 13 only) are accepted. Every other layout or calculation check, including row 12's antenna layout, must still pass before ordering.
+
+5. Keep as designed: no powering the board through the 40-pin header, and our own pin order on ribbon connector J1. Orange Pi compatibility is not required. Keep the warnings and the "NOT ORANGE PI" marking.
+
+No order, cart or payment.

@@ -21,6 +21,7 @@ DRC = dict(unconnected_items=[item("unconnected_items", "Pad 1 [/Radio/FEED] of 
            violations=[item("track_dangling", "Track [+1V8] on F.Cu, length 1 mm"), item("track_dangling", "Track [SDA] on F.Cu, length 1 mm"),
                        item("clearance", "Track [+1V8] on F.Cu", "Pad 1 [SDA] of U3 on F.Cu"), item("silk_overlap", "Segment of U1 on F.Silkscreen")],
            schematic_parity=[item("net_conflict", "Pad 1 [+5V] of R9 on B.Cu", what="Pad net (+5V) doesn't match net given by schematic (ACC_5V)"),
+                             item("net_conflict", "Pad D9 [OLD_IO] of U1 on F.Cu", what="Pad net (OLD_IO) doesn't match net given by schematic (NEW_IO)"),
                              item("missing_footprint", what="Missing footprint R56 (100k)")])
 
 
@@ -40,6 +41,7 @@ def state():
     ("Missing or open connection from FEED to SDA", "fault"),
     ("missing rail or measurement terminal '+5V'", "fault"),               # board and schematic differ on this net
     ("No fitted SMD lands for R56", "fault"),
+    ("missing terminal '+1V8' ALDO U1.A1", "open"),                        # another pad of U1 has a new net, this one does not
     ("Missing something", "unclear"),                                      # names no net
     ("+1V8: track on B.Cu is 0.0861 mm from via at (1, 2)", "fault"),      # an open net does not excuse copper that is there
     ("Local route 1.4354 mm exceeds 1.1 mm U1.A1-C5.1", "fault"),
@@ -49,6 +51,9 @@ def state():
     ("C5 GND pad has no via contacting refilled copper within 0.7 mm (nearest 0.73 mm)", "fault"),
     ("Missing reference copper, +1V8 fill leaves 0.1922 mm clearance", "unclear"),     # two things in one text
     ("+1V8 not connected (first U1.A1)", "unclear"), ("Missing copper of FEED and 3 more", "unclear"), ("Missing copper of FEED ... U2", "unclear"),
+    # Found in review: a missing plane was open because some pad of the net was
+    ("[plane] +1V8 on In4.Cu has no local path C5.1", "unclear"), ("+1V8 on In4.Cu has no local path C5.1", "unclear"),
+    ("[reference] Missing saved reference copper +1V8", "unclear"), ("[plane] Missing copper of +1V8", "unclear"),
     (lr.WHOLE + "failure: AssertionError: Missing +1V8", "unclear"),
     ("[checklist] missing record", "other")])
 def test_cause(state, text, kind):
@@ -57,7 +62,7 @@ def test_cause(state, text, kind):
 
 def test_loose_ends_are_open_only_on_an_open_net(state):
     kinds = [k for k, _ in lr.drc_findings(DRC, state)]
-    assert kinds == ["open"] * 3 + ["open", "fault", "fault", "fault"] + ["fault", "fault"]
+    assert kinds == ["open"] * 3 + ["open", "fault", "fault", "fault"] + ["fault"] * 3
 
 
 def test_messages_of_every_kind_of_tool():
@@ -98,7 +103,7 @@ def test_missing(): raise ValueError("Missing +1V8")
     found = lr.pytest_findings(tmp_path / "x.xml")
     assert found["test_a::test_good"] == [] and found["test_a::test_finding"] == ["Missing or open power connection U1.A1"]
     kinds = {name.split("::")[1]: [state.cause(t) for t in texts] for name, texts in found.items()}
-    assert kinds["test_clock"] == (["fault", "open"] if more == ["-vv"] else ["unclear"])      # shortened by pytest: not readable
+    assert kinds["test_clock"] == (["fault", "unclear"] if more == ["-vv"] else ["unclear"])      # shortened by pytest: not readable
     assert kinds["test_finding"] == kinds["test_dicts"] == ["open"]
     for name in ("bad", "skip", "other_reason", "mixed", "connected", "missing"):
         assert kinds[f"test_{name}"] == ["unclear"], name
@@ -111,6 +116,13 @@ def check(name, **count):
         for i in range(n):
             c.add(kind, f"{kind}{i}")
     return c
+
+
+def test_all_findings_are_kept_in_full():
+    c = lr.Check("a")
+    for i in range(5):
+        c.add("fault", f"{i}" * 300)
+    assert len(c.first["fault"]) == 3 and c.all["fault"] == [f"{i}" * 300 for i in range(5)] and c.count["fault"] == 5
 
 
 def test_report_and_code():
