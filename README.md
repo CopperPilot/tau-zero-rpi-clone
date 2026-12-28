@@ -66,7 +66,7 @@ Examples and reasons: [firmware/BRINGUP.md](firmware/BRINGUP.md), "FPC connector
 ### Heat
 
 Whether the board can run at full load for a long time without a heatsink is not known. The firmware limits the clock to 1008 MHz and shuts down at 105 °C. Slowing down from 70 °C is written but not merged yet.
-A similar board (MangoPi MQ Quad) reaches about 80 °C at 1.0 to 1.2 GHz without cooling in a 24 °C room. For 1008 MHz without slowing down in 40 °C air we calculate a heatsink of at most 24 °C/W, or a fan when radio and HDMI are in use too.
+A similar board (MangoPi MQ Quad) reaches about 80 °C at 1.0 to 1.2 GHz without cooling in a 24 °C room. For 1008 MHz without slowing down in 40 °C air we estimate a heatsink of at most 24 °C/W, or a fan when radio and HDMI are in use too.
 Real temperatures: to be measured.
 
 ## J1, 24-contact ribbon connector

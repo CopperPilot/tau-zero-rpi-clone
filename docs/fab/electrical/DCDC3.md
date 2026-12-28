@@ -30,7 +30,7 @@ A factory value up to 1.74 V keeps the DRAM inside its absolute maximum at +3 %.
 Read without a result: the vendor schematics print no DCDC voltage and no order. A public boot log of a TV box with this PMIC shows only the value its loader sets (1200 mV for LPDDR3). The chat log with a measurement that a mailing-list post refers to (https://lkml.iu.edu/2301.1/02061.html, 860 against 1200 mV) could not be opened. The post is about the voltage steps above 1.2 V, not about the factory value.
 
 ## Our wiring against the boards of the evidence
-| Output | Ours | Zero 2W | Chameleon | MQ-Quad |
+| Output | Ours | Zero 2W (H618) | Chameleon (H616) | MQ-Quad (H616) |
 |---|---|---|---|---|
 | DCDC1 | VDD_SYS, VDD_GPU | same | same | same |
 | DCDC2 | VDD_CPU | same | same | same |
@@ -39,7 +39,7 @@ Read without a result: the vendor schematics print no DCDC voltage and no order.
 | DLDO1 | 3.3 V IO | same | same | same |
 | PWROK | RESET, 1.8 V pull-up | RESET | same | same |
 
-The rails and the SoC are the same, so the factory order that starts those boards starts ours. Ours adds U3, which follows DLDO1, and U8, which follows +5V. Neither feeds a rail of the sequence.
+The Chameleon and the MQ-Quad have the same rails and the same SoC, so the factory order that starts them starts ours. The Zero 2W and Zero 3 (rows 3 and 4 above) have an **H618**: they support this, but they are no H616 precedent. Ours adds U3, which follows DLDO1, and U8, which follows +5V. Neither feeds a rail of the sequence.
 
 ## What happens at 0.9 V until SPL runs
 `board/sunxi/board.c` sets DCDC3 to 1.36 V before `sunxi_dram_init()`. The boot ROM and SPL run from internal SRAM. 0.9 V is under the operating range of the DRAM and far under its absolute maximum: it does not work, and is not damaged. If the I2C write fails, SPL continues and DRAM initialisation fails. That is visible on the console.

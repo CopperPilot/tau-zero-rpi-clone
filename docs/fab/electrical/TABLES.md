@@ -36,7 +36,7 @@ PASS = covered by D or C. "PASS if" = the same, under the condition named. FAIL 
 | SD | Transcend USDC10M-2 microSD data sheet, https://uk.transcend-info.com/products/images/modelpic/585/Product%20Sheet_USDC10M-2.pdf |
 | N1 | Review of the MangoPi MQ Quad (H616, AXP313A, DDR3, 65 x 30 mm): power, https://bret.dk/mangopi-mq-quad-review/, and temperature without cooling, https://bret.dk/?p=2765 |
 | N2 | NanoPi M1 Plus schematic (AP6212), https://wiki.friendlyelec.com/wiki/images/archive/8/85/20170518070417%21NanoPi-M1-Plus-1702-Schematic.pdf |
-| R1 | Orange Pi Zero 2W schematic (H616 family, AXP313A), https://file1.elecfans.com/web2/M00/02/5E/wKgZoma7IIKAQdBFAAjYLi5kaM4604.pdf |
+| R1 | Orange Pi Zero 2W schematic (**H618**, AXP313A). Not an H616 board: it supports a choice, but is no precedent for an H616 limit, https://file1.elecfans.com/web2/M00/02/5E/wKgZoma7IIKAQdBFAAjYLi5kaM4604.pdf |
 | R2 | MangoPi MQ-Quad schematic (H616, DDR3, AXP313A), https://widora.cn/_media/mq-quad-sch-v1p2.pdf |
 | R3 | Yuzuki Chameleon schematic (H616, DDR3, AXP313A), https://cdn.hackaday.io/files/1871668007710144/SCH_Schematic1_2022-08-21.pdf |
 
@@ -57,8 +57,8 @@ Allwinner's data sheet gives no currents ("contact Allwinner FAE", H p35), but i
 | 3.3 V IO rail | U2.12 -> U1.D10,E18,F5,J6,M18 and pull-ups | DLDO1 500 mA (X p12) | 200 mA (G p9) | 300 mA | D | PASS |
 | +3V3, on-board load | U3 -> UW1.9/.22, TF1.4, U61.8, U1.D7, U7.12, Y3 | SY8089 2 A (B p1), 2 A used as the limit | Wi-Fi Tx 0.32 A (C p79), SD 0.2 A at most (SD, high speed mode), flash 0.025 A, rest 0.02 A = 0.57 A | 1.43 A | C | PASS. Some industrial cards take up to 0.4 A: then 1.23 A |
 | +3V3 with accessories | plus J1.9, DP40.1, .17 | as above | + 0.17 A, the limit for the 3.3 V pins (heat, two rows down) | 1.26 A | C | PASS if the limit is kept. Nothing enforces it |
-| SY8089 heat, on-board load | U3 | 170 C/W, Tj 125 C (B p2) | 1.88 W out. About 95.9 % at 0.6 A (typical curve, B p5); 85 % taken: 0.33 W, +57 C | Air up to 68 C | C | PASS |
-| SY8089 heat, accessories on 3.3 V | U3 | as above. At 50 C air: 0.441 W | **0.17 A for the 3.3 V pins of J1 and the header together** (0.73 W of the budget): 0.7375 A at 3.39 V, 2.50 W out, 0.441 W at 85 % | 0 at 85 %; 48 C at the typical 94 % | C | PASS if the limit is kept. The earlier 0.67 A passed only up to 47 C at 90 % |
+| SY8089 heat, on-board load | U3 | 170 C/W, Tj 125 C (B p2) | 1.88 W out. About 95.9 % at 0.6 A (typical curve, B p5); 85 % taken: 0.33 W, +57 C | Air up to 68 C | C | **PASS if the efficiency is at least 85 %**. The sheet gives typical values only |
+| SY8089 heat, accessories on 3.3 V | U3 | as above. At 50 C air: 0.441 W | **0.17 A for the 3.3 V pins of J1 and the header together** (0.73 W of the budget): 0.7375 A at 3.39 V, 2.50 W out, 0.441 W at 85 % | 0 at 85 %; 48 C at the typical 94 % | C | **PASS if the efficiency is at least 85 %** and the limit is kept. The earlier 0.67 A passed only up to 47 C at 90 % |
 | PMIC heat | U2 | 32.6 C/W to air, 6.82 to the board (X p10); warning at 125 C (X p16) | CPU 0.99, SYS 1.5, DRAM 0.95 W at 85 % (assumed) and both LDOs: 0.6 + 0.66 = 1.3 W: +9 C over the board, +41 C over air | Stays under 125 C at 40 C air for any efficiency over 57 % | A | **OPEN**: X gives no efficiency. No part change helps: R1, R2 and R3 use the same PMIC. **Its shutdown at 125 C is off by default** (REG1AH bit 1 = 0, X p22): firmware can switch it on |
 | USB1 VBUS switch | U4.B1/B2, R45 1.5k | 2.7 A max (L p5); ILIM = 1.18 x R^-1.072 (L p14) | Limit 0.764 A, 0.545-0.99 A worst case | +0.045 A over 0.5 A at the lowest limit | C | PASS |
 | J1 and header 5 V switch | U9.B1/B2, R54 1.5k | as USB1 | as above, load at most 0.52 A by the budget | +0.025 A. Under the 1.2 A of three FPC contacts by 0.21 A | C | PASS |
@@ -71,7 +71,7 @@ Allwinner's data sheet gives no currents ("contact Allwinner FAE", H p35), but i
 | Check | Netlist | Requirement (source) | Ours | Margin | Basis | Result |
 |---|---|---|---|---|---|---|
 | PMIC inductor saturation | LP1-LP3 DFE252012F-1R0M | Isat at least 1.3 x load (X p26) | 4.7 A (C435392 p1) against 1.3 x 3 A | 0.8 A | D | PASS |
-| PMIC inductor resistance | LP1-LP3 | At most 30 mOhm (X p26) | 40 mOhm max (C435392 p1) | **-10 mOhm** | D | **FAIL**, efficiency only: 32 mW at 1.8 A. R1 allows 100 mOhm. Our search at JLC (28 Dec) found no 2520 part of 1 uH under 35 mOhm. Draft W-C |
+| PMIC inductor resistance | LP1-LP3 | At most 30 mOhm (X p26) | 40 mOhm max (C435392 p1) | **-10 mOhm** | D | **FAIL**, efficiency only: 32 mW at 1.8 A. R1 allows 100 mOhm. Our search at JLC (28 Dec) found no 2520 part of 1 uH under 35 mOhm. Waiver refused: the parts auditor looks for a lower resistance on the same land |
 | 3.3 V inductor current | L2 HEI252012A-2R2M | Peak 1.25 A + 0.28 A ripple | Isat 3.0 A, 2.5 A thermal (C412888 p34) | 1.4 A | C | PASS |
 | 3.3 V inductor resistance | L2 | Under 50 mOhm (B p8) | 83 mOhm max | **-33 mOhm** | D | **FAIL**, efficiency only: 27 mW on-board, 130 mW with accessories |
 | Wi-Fi buck inductor | LW1 4.7 uH | AP6212 gives no value; the bare chip shows 2.2 uH (C p10), 370 mA max (C p9) | 4.7 uH, 0.95 A, 300 mOhm (C2849424 p10) | - | P | **OPEN**, supported: N2 fits 4.7 uH, 2.5 x 2.0 mm (VLS252012ET-4R7M) at the same pins of the AP6212 |
@@ -96,7 +96,7 @@ Allwinner's data sheet gives no currents ("contact Allwinner FAE", H p35), but i
 | DRAM rail, set to 1.36 V | LP3.2 | 1.283-1.45 V (D p10, H p35) | +/-3 % (X p11): 1.319-1.401 V. With +/-5 % for light-load mode (X01 p12): 1.292-1.428 V | 36 / 49 mV; 9 / 22 mV | D | PASS, ripple not included |
 | VDD_CPU at 1008 MHz | LP2.2 | 0.81-1.1 V (H p35) | 0.95 V (1.02 V for speed grade 4), SPL 1.00 V, +/-3 %: 0.92-1.05 V | 50 mV | D | PASS |
 | VDD_SYS | LP1.2 | 0.81-0.99 V (H p35); guide 0.94 V (G p9) | Factory value, not set before Linux | - | P: five upstream boards run it unprogrammed | **OPEN**: see 1e |
-| **AVCC, AC_AVCC** | U2.15 -> U1.H17,D18 | 1.764-1.836 V (H p35); 1.8 V +/-1 %, never under 1.78 V, else video and temperature sensor accuracy suffer (G p9) | 1.8 V +/-3 % (X p11): 1.746-1.854 V | **-18 mV each side**, -34 mV to 1.78 V | D | **FAIL**. R1, R2 and R3 are wired the same way (P) |
+| **AVCC, AC_AVCC** | U2.15 -> U1.H17,D18 | 1.764-1.836 V (H p35); 1.8 V +/-1 %, never under 1.78 V, else video and temperature sensor accuracy suffer (G p9) | 1.8 V +/-3 % (X p11): 1.746-1.854 V | **-18 mV each side**, -34 mV to 1.78 V | D | **FAIL**. Waiver refused. A 1.8 V +/-1 % regulator for these two pins comes with fab/sch-values |
 | VCC_TV | U2.15 -> U1.H20 | 1.78-1.98 V (H p35) | 1.746-1.854 V | **-34 mV** | D | **FAIL**, but TV-out is not used |
 | Other 1.8 V balls | U2.15 | 1.62-1.98 V, VDD18_DRAM 1.70-1.98 V (H p35) | 1.746-1.854 V | 46 mV | D | PASS |
 | PMIC, U3 and U8 input | U2.2/.17/.20, U3.4, U8.10 | 5.5 V recommended (X p9, B p2, K p5), 6 V absolute for U3 and U8 | At most 5.36 V with a 5.1 V +5 % supply. The cut-off of U6 is at 5.52-5.89 V | 0.14 V; 0.11 V to absolute at the cut-off | C | PASS; between 5.5 and 5.89 V above recommended |
@@ -130,7 +130,7 @@ Requirements: H p55, figure 5-42. No rule for power-off (H p56).
 | RESET held during plug-in | SW1 -> U1.A16, RS1 100R -> U2.13 | The PMIC watches PWROK while it starts (REG1AH bit 5 = 1, X p22) | A held button keeps PWROK low | D | Condition: do not hold SW1 while plugging in |
 | RESET while running | SW1 | PWROK low restarts the PMIC only if REG1AH bit 4 is set, default 0 (X p22) | SoC resets, the rails stay | D | PASS |
 | +3V3 follows VCC_IO | U3.1, R39 10k, R46 100k | EN high 1.5 V (B p4) | 2.91-3.09 V at EN, so on from VCC_IO = 1.65 V | C | PASS |
-| +3V3 in the reset chain | U3 | - | Not watched by PWROK. Soft start 1.2 ms typical (B p4), PWROK comes 8 ms later | C | PASS |
+| +3V3 in the reset chain | U3 | T2 >= 8 ms after the last rail (H p55) | Not watched by PWROK. Soft start 1.2 ms typical (B p4). How long PWROK waits in our lot is not published (8 or 32 ms, a factory option, X p15) | P | **OPEN**. Measure +3V3 against RESET with the RESET row above |
 | AP6212 enables low at power-up | R15 -> UW1.12, RW21 -> UW1.34 | Low until 2 LPO cycles after 90 % supply (A p18-20) | 100k pull-downs | D | PASS |
 | LPO before Wi-Fi enable | Y3.4 | Starts in 1 s, 3 s over temperature (O p5) | `boot.cmd` waits 1 s | D | **FAIL** until the firmware waits 3 s. Done on fab/firmware-6l (0cde2b0), not merged |
 | PMIC IRQ pull-up | R42 | 4.7k (X p26) | 4.7k to VCC_IO | D | PASS |
@@ -226,8 +226,10 @@ From `tools/rescope/thermal.py`. **Not measured on our board, not a simulation.*
 **What the firmware does.** On the trunk: clock cap 1008 MHz and shutdown at 105 C, **nothing between them**. The trips at 60 and 70 C had no cooling map, so they did nothing. fab/firmware-6l (0cde2b0, not merged) slows the CPU from 70 C on, down to 480 MHz.
 
 ### 5a. From a measured board
-N1: MangoPi MQ Quad, the same SoC, PMIC and DRAM type, 65 x 30 mm. 0.97 W idle and 2.21 W with four busy cores at 1.5 GHz. Without cooling in 24.4 C air it settles at about 80 C, at 1.0 to 1.2 GHz.
+**The temperatures and heatsink values in 5a are an estimate, not limits.** N1: MangoPi MQ Quad, the same SoC, PMIC and DRAM type, 65 x 30 mm. 0.97 W idle and 2.21 W with four busy cores at 1.5 GHz. Without cooling in 24.4 C air it settles at about 80 C, at 1.0 to 1.2 GHz.
 That is 25.2 to 33.1 C/W from the SoC to the air for the power of the whole board. The range is there because the power at 80 C was not published.
+Power and temperature come from two separate tests. The review does not say how the board was cooled in the power test.
+**33.1 C/W is not an upper bound.** If that board runs at 0.9 V at the lower clock, it takes about 1.5 W, which gives about 36 C/W. Then the upper ends below are 5 to 7 C higher: 86 and 101 C at 1.68 W, 105 and 120 C at 2.21 W.
 Scaled to 1008 MHz with clock and voltage squared (1.02 V against an assumed 1.1 V) it takes about 1.68 W. The second row stands for radio or HDMI in use as well (assumed).
 
 | Whole board | 25 C air | 40 C air | Against 105 C shutdown |
@@ -235,7 +237,7 @@ Scaled to 1008 MHz with clock and voltage squared (1.02 V against an assumed 1.1
 | 1.68 W, CPU at 1008 MHz for a long time | 67 to 81 C | 82 to 96 C | **OPEN**, inside |
 | 2.21 W | 81 to 98 C | 96 to 113 C | **OPEN**, inside at 25 C, may shut down at 40 C |
 
-**Heatsink for 1008 MHz without slowing down** (70 C, worst value of the range, 1 C/W for the pad assumed, junction to case 13.47 C/W, H p57):
+**Heatsink for 1008 MHz without slowing down**, estimate (70 C, 33.1 C/W beside the sink, 1 C/W for the pad assumed, junction to case 13.47 C/W, H p57):
 
 | Whole board | 25 C air | 40 C air |
 |---|---|---|
@@ -299,8 +301,8 @@ ANT1 stock at JLC: 43.
 | DDC level shift | Q4, Q5: gate VCC_IO, source HSCL/HSDA, drain connector | Standard FET shifter | Correct orientation | - | D | PASS |
 | DDC low-level current | RH2, RH4 1.8k to 5 V; RH13, RH14 10k to 3.3 V | 3 mA, I2C minimum sink | 2.85 mA nominal, about 3.0 mA at 5.25 V and 1 % | 0 | C | PASS, no margin |
 | DDC connector pull-up | RH2, RH4 | 1.5-2.0k (HDMI) | 1.8k 1 % | 0.18k | D | PASS |
-| **DDC and HPD level at the SoC** | U1.F19, G21, G18 | These pins are in the VCC_HDMI domain (H p25), 1.8 V here. No level or tolerance is published for them | 3.3 V pull-ups on DDC, 3.21 V on HPD (RH3 10k, RH15 18k) | - | P | **OPEN**. R1 and R2 are harsher: DDC pulled to 5 V through 1.8k and 100 Ohm, HPD from 5 V through 1k, straight to the same pins. Draft W-B |
-| CEC | RH6 100R, RH7 27k, D17 | 27k with diode isolation | Same as R1, R2 | - | P | OPEN, no published number |
+| **DDC and HPD level at the SoC** | U1.F19, G21, G18 | These pins are in the VCC_HDMI domain (H p25), 1.8 V here. No level or tolerance is published for them | 3.3 V pull-ups on DDC, 3.21 V on HPD (RH3 10k, RH15 18k) | - | P | **Waiver W-B, accepted.** R2 (H616) is harsher: DDC pulled to 5 V through 1.8k and 100 Ohm, HPD from 5 V through 1k, straight to the same pins, read from its schematic. The guide adds that DDC and CEC have a built-in level shifter and may connect to the display directly (G p11); it does not name HPD |
+| CEC | RH6 100R, RH7 27k, D17 | 27k with diode isolation | Same as R2 | - | P | OPEN, no published number |
 | TMDS ESD | ED20-27 TPESD0P2RF | 0.5 pF: TI's HDMI 2.0 part (https://www.ti.com/lit/ds/symlink/tpd4e05u06.pdf) | 0.25 pF max (C970028) | 0.25 pF | D | PASS |
 | 5 V current | U5, RH12 | 55 mA to 0.5 A (HDMI) | 0.164-0.285 A limit | +0.10 / -0.21 A | C | PASS |
 
@@ -319,7 +321,7 @@ Every FAIL and OPEN row above, with what closes it. The brief asks for "no open 
 
 | # | Row | Kind | What closes it | State, 28 Dec |
 |---|---|---|---|---|
-| 1 | 1d AVCC 1.746-1.854 V against 1.764-1.836 V | FAIL | Draft W-A below, or a separate 1.8 V +/-1 % regulator for AVCC | Draft, review |
+| 1 | 1d AVCC 1.746-1.854 V against 1.764-1.836 V | FAIL | A separate 1.8 V +/-1 % regulator for AVCC and AC_AVCC. W-A refused | fab/sch-values |
 | 2 | 1e, 2a PMIC factory voltages and start order | OPEN | Measurement on the first board with stop rules, DCDC3.md | **Accepted as a bring-up measurement. It stays a risk: one board can be lost** |
 | 3 | 1a SYS current without the GPU | OPEN | Measurement. Firmware keeps the GPU off until then | First board |
 | 4 | 1a U3 heat with 3.3 V accessories | closed | 3.3 V pins limited to 0.17 A in README and BRINGUP.md | Done |
@@ -331,8 +333,8 @@ Every FAIL and OPEN row above, with what closes it. The brief asks for "no open 
 | 8a | 4 load capacitors of both crystals | OPEN | CS1, CS2 -> 12 pF before the order, as R1. CW20, CW21 -> 22 pF, then measure | **decision** |
 | 9 | 5 SoC temperature | OPEN | Measured power and temperature, then heatsink or stated limits | First board |
 | 9a | 5 DRAM refresh, cooling map; 2a LPO wait | FAIL | fab/firmware-6l 0cde2b0 | In review |
-| 10 | 7 DDC and HPD level at a 1.8 V domain | OPEN | Draft W-B | Draft, review |
-| 11 | 1b inductor resistance, LW1 value | FAIL, OPEN | Draft W-C; LW1 as N2, and measure the 1.35 V output | Draft, review |
+| 10 | 7 DDC and HPD level at a 1.8 V domain | closed | W-B accepted | Done |
+| 11 | 1b inductor resistance, LW1 value | FAIL, OPEN | A part with less resistance on the same land, W-C refused; LW1 as N2, and measure the 1.35 V output | With the parts auditor |
 | 12 | 6 matching network, channel 13 | layout, FAIL | Measure on the first board; disable channel 13 by the country setting if needed | First board |
 | 13 | 1c two USB devices at 0.5 A on J1 | FAIL | Stated limit in README. The brief does not ask for it | Reported to the owner |
 | 14 | [STARTUP.md](STARTUP.md) a short on J1 or the header while the board is busy | FAIL | Board resets, no part is overloaded | Accepted, stated in README and BRINGUP.md |
@@ -340,13 +342,11 @@ Every FAIL and OPEN row above, with what closes it. The brief asks for "no open 
 | 16 | 1a PMIC and U8 heat, 1c input current, 1d +5V | OPEN, only an efficiency is assumed | No published curve. The rows state how bad it may be. Measure input current and temperature | First board |
 | 17 | 2b PMIC input capacitors | OPEN, no requirement | CP1, CP6, CP9 -> C86295 before the order | **decision** |
 
-### Draft waivers
-**Not accepted until reviewed.** Columns as in [WAIVERS.md](../../WAIVERS.md).
+### Waivers
+Number 11 in [WAIVERS.md](../../WAIVERS.md), with the same columns. W-A (AVCC) and W-C (inductors) were **refused**: rows 1 and 11 are fixed in hardware.
 
 | # | Limit | Old | New | Working H616 board with the same part on the same node | Our value | Risk at bring-up |
 |---|---|---|---|---|---|---|
-| W-A | AVCC and AC_AVCC of the H616 | 1.764-1.836 V (H p35); +/-1 % and never under 1.78 V (G p9) | 1.746-1.854 V | R1, R2 and R3: AVCC on ALDO1 of the AXP313A, the same +/-3 % output as ours. All three are sold or published as working; nobody published their AVCC | 1.8 V +/-3 % (X p11), calculated | Temperature sensor and analog audio less accurate, so the trips at 70 and 105 C may act early or late. Measure TP4 and compare the sensor with a thermometer at idle |
-| W-B | Level on DDC and HPD, VCC_HDMI domain | 1.8 V domain, no maximum published (H p25) | 3.4 V | R1 and R2, higher than ours: DDC to 5 V through 1.8k and 100 Ohm, HPD to 5 V through 1k | 3.3 V through 10k; HPD 3.21 V | No HDMI detection or damaged pins. Ours gives them less voltage and less current than both boards |
-| W-C | Resistance of LP1-LP3 | 30 mOhm (X p26) | 40 mOhm | R1: AXP313A with 1.0 uH 2520 inductors "2A DCR<0.1R". Not the same part, a looser value | 40 mOhm max (C435392 p1) | Up to 32 mW more loss at 1.8 A |
+| W-B, **accepted 28 Dec** | Level on DDC and HPD, VCC_HDMI domain | 1.8 V domain, no maximum published (H p25) | 3.4 V | R2, higher than ours: DDC to 5 V through 1.8k and 100 Ohm, HPD to 5 V through 1k. **Read from its schematic**, not measured. R1 has the same circuit but an H618 | 3.3 V through 10k; HPD 3.21 V | No HDMI detection or damaged pins. Ours gives them less voltage and less current than R2 |
 
-AVCC at R3: the page shows the 1.8 V net of ALDO1. TV-out (1d) is not used and needs no waiver.
+TV-out (1d) is not used and needs no waiver.
