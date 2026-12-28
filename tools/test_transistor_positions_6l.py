@@ -10,7 +10,13 @@ HW = Path(__file__).resolve().parents[1] / "hardware"
 # Seen from above the part, turned so the single lead is on top: (bottom left, bottom right, top).
 # 2SK3018: Rohm, 2SK3018 Rev.B p1, UMT3: (1) source bottom right, (2) gate bottom left, (3) drain.
 # AO3401A: Alpha & Omega, Rev 3.1 p1, SOT23 top view: gate bottom left, source bottom right, drain.
-LEADS = {"Q2": "GSD", "Q4": "GSD", "Q5": "GSD"}
+LEADS = {"C15127": "GSD", "C113315": "GSD"}  # by supplier code: another part needs its own drawing
+NETS = {  # (gate, source, drain)
+    "Q2": ("HOST_ID", "+3V3", "USB1_VBUS_EN"),
+    # DDC shifters: gate on 3.3 V, source on the SoC side, drain on the 5 V side.
+    "Q4": ("+3V3_VCC_IO", "HSCL", "HDMI_SCL"),
+    "Q5": ("+3V3_VCC_IO", "HSDA", "HDMI_SDA"),
+}
 
 
 def by_position(footprint):
@@ -43,19 +49,24 @@ def nodes(netlist, ref):
             for net in netlist.iter("net") for n in net.iter("node") if n.get("ref") == ref}
 
 
-@pytest.mark.parametrize("ref", LEADS)
-def test_every_lead_lands_on_its_own_terminal(netlist, ref):
+def part(netlist, ref):
     comp = next(c for c in netlist.iter("comp") if c.get("ref") == ref)
-    pins = nodes(netlist, ref)
-    assert "".join(pins[p][0] for p in by_position(comp.findtext("footprint"))) == LEADS[ref]
+    code = next(f.text for f in comp.iter("field") if f.get("name") in ("LCSC", "LCSC Part") and f.text)
+    return code, by_position(comp.findtext("footprint"))
 
 
-@pytest.mark.parametrize("ref, low, high", [("Q4", "HSCL", "HDMI_SCL"), ("Q5", "HSDA", "HDMI_SDA")])
-def test_ddc_shifter_gate_sits_on_the_low_side_supply(netlist, ref, low, high):
-    """Gate on 3.3 V, source on the SoC side, drain on the 5 V side."""
-    comp = next(c for c in netlist.iter("comp") if c.get("ref") == ref)
+def test_every_transistor_is_listed(netlist):
+    assert {c.get("ref") for c in netlist.iter("comp") if c.get("ref").startswith("Q")} == set(NETS)
+
+
+@pytest.mark.parametrize("ref", NETS)
+def test_every_lead_lands_on_its_own_net_and_terminal(netlist, ref):
+    """The net counts, so a renamed symbol pin cannot hide a wrong lead."""
+    code, places = part(netlist, ref)
     pins = nodes(netlist, ref)
-    assert [pins[p][1] for p in by_position(comp.findtext("footprint"))] == ["+3V3_VCC_IO", low, high]
+    want = dict(zip("GSD", NETS[ref], strict=True))
+    assert [pins[p][1] for p in places] == [want[t] for t in LEADS[code]]
+    assert "".join(pins[p][0] for p in places) == LEADS[code]
 
 
 def test_the_stock_and_the_project_footprint_are_mirrored():
