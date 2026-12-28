@@ -135,7 +135,7 @@ def test_no_row_for_the_other_lines_changes_the_result():
 
 # ---------------------------------------------------------------- the draft for VREF: what its rows would do. None is accepted
 
-ROWS = {"vref.GND.gap_widths": .656, "vref.+1V35_VCC_DRAM.gap_widths": 1.012, "vref.signal_copper.gap_mm": .14, "vref.signal_pad.gap_mm": .103}
+ROWS = {"vref.GND.gap_widths": .656, "vref.+1V35_VCC_DRAM.gap_widths": 1.012, "vref.signal_copper.gap_mm": .14, "vref.signal_pad.gap_mm": .103, "vref.plane.gap_mm": .254}
 
 
 def test_no_row_for_vref_is_accepted_and_the_draft_names_these():
@@ -145,8 +145,9 @@ def test_no_row_for_vref_is_accepted_and_the_draft_names_these():
 
 
 @pytest.mark.parametrize("name, net, kind, just, less", [
-    ("vref.GND.gap_widths", "GND", "track", .066, .065), ("vref.GND.gap_widths", "GND", "pour", .066, .065), ("vref.+1V35_VCC_DRAM.gap_widths", "+1V35_VCC_DRAM", "track", .102, .1),
-    ("vref.signal_copper.gap_mm", "DDR_A2", "track", .141, .139), ("vref.signal_copper.gap_mm", "+3V3", "pour", .141, .139), ("vref.signal_pad.gap_mm", "DDR_A15", "pad", .104, .102)])
+    ("vref.GND.gap_widths", "GND", "track", .066, .065), ("vref.GND.gap_widths", "GND", "pad", .066, .065), ("vref.+1V35_VCC_DRAM.gap_widths", "+1V35_VCC_DRAM", "track", .102, .1),
+    ("vref.signal_copper.gap_mm", "DDR_A2", "track", .141, .139), ("vref.plane.gap_mm", "GND", "pour", .255, .253), ("vref.plane.gap_mm", "+1V35_VCC_DRAM", "pour", .255, .253), ("vref.plane.gap_mm", "+3V3", "pour", .255, .253),
+    ("vref.signal_pad.gap_mm", "DDR_A15", "pad", .104, .102)])
 def test_a_row_answers_its_own_net_kind_and_value_inside_the_fields(name, net, kind, just, less):
     def bad(gap, rows, field=INSIDE):
         b = board(*([beside(gap, net)] if kind == "track" else []), pads=[land(net, 4, .05 + gap + .1)] if kind == "pad" else [], field=field)
@@ -154,6 +155,17 @@ def test_a_row_answers_its_own_net_kind_and_value_inside_the_fields(name, net, k
     assert not bad(just, {name: ROWS[name]}) and bad(less, {name: ROWS[name]})
     assert bad(just, {k: v for k, v in ROWS.items() if k != name})              # no other row of the draft answers it
     assert bad(just, ROWS, field=None)                                          # and none of them outside the fields
+
+
+def test_the_planes_at_the_via_of_m8_are_not_answered_by_the_rows_of_the_tracks():
+    """0.100 mm is 0.67 widths of the 0.15 mm track there, over the 0.656 of GND."""
+    track = Track("DDR_VREF", "F.Cu", .15, (0, 0), (1, 0))
+    b = board(vref=[track], vias=[Via("DDR_VREF", 0, 0, .35, .15)], field=INSIDE)
+    fills = [("In1.Cu", "GND", box(.275, -1, 2, 1), "")]
+    assert vs.places(b, fills)[0][0]["widths"] > ROWS["vref.GND.gap_widths"]
+    rows = {k: v for k, v in ROWS.items() if k != "vref.plane.gap_mm"}
+    assert problems(b, fills, rows) and problems(b, fills, ROWS)
+    assert not problems(b, [("In1.Cu", "GND", box(.175 + .254, -1, 2, 1), "")], {**ROWS, "vref.plane.gap_mm": .2539})
 
 
 def test_outside_the_fields_only_a_row_with_the_name_of_the_net_answers():

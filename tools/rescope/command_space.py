@@ -10,7 +10,8 @@ except DDR_VREF (4W, vref_space.py) and DDR_ZQ (a resistor at the DRAM, no signa
 The gate's own function (_h616 of board.critical) runs on a copy of the board on which these lines have names that it knows: A, BA, RAS_N, CAS_N,
 WE_N as DDR_CAn, CS_N, CKE and ODT as DDR_CS0, DDR_CKE0 and DDR_ODT0. It looks at tracks on the same layer, edge to edge, in widths of the line
 itself, GND exempt. flagged() adds what it does not say: the gap, the place and the length. Both must name the same neighbours.
-A line is answered by an accepted row h616.single_gap_widths in docs/WAIVERS.md, as in answers.py, but not beside DDR_VREF.
+A line is answered by an accepted row h616.command_gap_widths in docs/WAIVERS.md, read in answers.py, but not beside DDR_VREF. The row of the data
+lines and reset, h616.single_gap_widths, does not count here. Like the gate, this looks at tracks only, not at vias, pads or pours.
 """
 import argparse
 import copy

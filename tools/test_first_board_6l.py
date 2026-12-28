@@ -48,8 +48,8 @@ def test_a_moved_row_links_to_its_step(row, step):
     assert link in rows_of_section_8()[row] and f"TABLES section 8 row {row}." in step_text(step)
 
 
-# Steps that no R9 item names yet: 11.12 for C54, 11.13 is a question to the owner (TABLES.md section 8)
-@pytest.mark.parametrize("step", [*STEPS.values(), "11.12", "11.13"])
+# Steps that no R9 item names yet: 11.12 for C54, 11.13 is a question to the owner (TABLES.md section 8), 11.14 for the drafts at DDR_VREF
+@pytest.mark.parametrize("step", [*STEPS.values(), "11.12", "11.13", "11.14"])
 def test_a_step_has_method_instrument_limit_and_source(step):
     text = step_text(step)
     for name in ("Instrument", "Method", "Source"):
@@ -127,3 +127,9 @@ def test_the_questions_for_the_owner_are_open_and_link_to_a_step():
         assert f"BRINGUP.md {step}](../../../firmware/BRINGUP.md#{anchor(step)})" in text
     assert f"BRINGUP.md 11.12](../../../firmware/BRINGUP.md#{anchor('11.12')})" in TABLES
     assert not re.search(r"R9\.\d+ .*11\.1[23]\]", CHECKLIST)
+
+
+def test_the_step_for_vref_has_the_limits_of_the_data_sheet_and_the_drafts_point_to_it():
+    text, drafts = step_text("11.14"), (ROOT / "docs/fab/COMMON_ROWS.md").read_text()
+    assert all(n in text for n in ("0.490 to 0.510", "1.0 %", "13.5 mV", "0 errors", "K4B4G1646E", "Table 7", "TP6", "CD14", "CD15"))
+    assert f"BRINGUP.md 11.14](../../firmware/BRINGUP.md#{anchor('11.14')})" in drafts

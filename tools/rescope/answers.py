@@ -149,17 +149,21 @@ class Answers:
                 return name and allowed(name, rounded_up(m["value"]), lambda v, most: v <= most)
         if gate == "vendor" and message.startswith("H616 DDR 2W single / 4W pair edge spacing screen flags"):
             pair = command_space.required(where, "", 1.) == 4       # by the rule, not the ending: RAS_N and CS_N are single lines
-            return where in self.gaps and allowed(f"h616.{'pair' if pair else 'single'}_gap_widths", self.gaps[where], lambda v, least: v >= least)
+            kind = "pair" if pair else "command" if command_space.command(where) else "single"      # single: data lines and reset
+            return where in self.gaps and allowed(f"h616.{kind}_gap_widths", self.gaps[where], lambda v, least: v >= least)
         if gate == "board.ddr" and re.match(r"\d+ DDR signal vias have no GND via within", message):
             return allowed("ddr.return_via_mm", self.returns, lambda v, most: v <= most)
         return None
 
     def vref(self, place):
-        """One place of vref_space.py. Inside the ball fields GND and +1V35_VCC_DRAM have a limit each, in widths, and the signals one to pads and one
-        to all other copper, in mm. Outside every net needs a row with its own name."""
+        """One place of vref_space.py. Inside the ball fields every pour has the limit vref.plane.gap_mm. For tracks, vias and pads GND and
+        +1V35_VCC_DRAM have a limit each, in widths, and the signals one to pads and one to tracks and vias, in mm. Outside every net needs a row
+        with its own name."""
         net = place["net"]
         if place["outside"]:
             name, unit = f"vref.outside.{net}.gap_mm", "mm"
+        elif place["kind"] == "pour":
+            name, unit = "vref.plane.gap_mm", "mm"
         elif place["quiet"]:
             name, unit = f"vref.{net}.gap_widths", "widths"
         else:
