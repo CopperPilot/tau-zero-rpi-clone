@@ -183,15 +183,16 @@ electrical:
   mcu: Allwinner H616 (TFBGA-284 14x12 mm 0.65 mm pitch, LCSC C5365289; H618 pin-compatible)
   power: 'USB-C 5V power input on TYPEC1 (USB0 OTG/FEL, dual 5.1k Rd pull-downs) -> TPS259470 eFuse (U6, 2.51 A nominal limit,
     RE2 1.27k) -> +5V. AXP313A PMIC (U2): DCDC1 0.9V VDD-GPU/SYS, DCDC2 0.9-1.1V VDD-CPU, DCDC3 1.35V DDR3L rail +1V35_VCC_DRAM
-    (a power net, never a DDR signal role), ALDO1 1.8V AVCC/PLL, DLDO1 3.3V VCC-IO/USB/EPHY. SY8089AAC buck (U3): 3.32V +3V3
-    for Wi-Fi, MicroSD, flash and the headers. TPS22950 switches: U4 for USB1 host VBUS on TYPEC2, enabled by U7 (TUSB320LI)
-    through Q2, U5 for HDMI 5V and U9 for the 5V pins of J1 and the 40-pin header. All run from +5V1, 5.05V regulated by the
-    TPS63802 buck-boost U8.'
+    (a power net, never a DDR signal role), ALDO1 1.8V PLL/DCXO/HDMI, DLDO1 3.3V VCC-IO/USB/EPHY. SY8089AAC buck (U3): 3.32V
+    +3V3 for Wi-Fi, MicroSD, flash and the headers. TLV76718 (U10): 1.8V +/-1 % +1V8_AVCC from +3V3 for AVCC, AC_AVCC and
+    VCC_TV. TPS22950 switches: U4 for USB1 host VBUS on TYPEC2, enabled by U7 (TUSB320LI) through Q2, U5 for HDMI 5V and U9
+    for the 5V pins of J1 and the 40-pin header. All run from +5V1, 5.05V regulated by the TPS63802 buck-boost U8.'
   blocks:
   - id: power_pmic
     purpose: 5V input limit (U6), AXP313A triple buck + dual LDO PMIC (U2) with three 1.0uH 2520 inductors (LP1..LP3) on PL0/PL1
-      S-TWI, and SY8089AAC 3.3V 2A buck (U3) with 2.2uH inductor (L2) and 45.3k/10k 0.1 % feedback. TPS63802 buck-boost (U8,
-      L3) from +5V to +5V1, 5.05V, for the USB1, HDMI and J1 switches.
+      S-TWI, and SY8089AAC 3.3V 2A buck (U3) with 1.5uH inductor (L2) and 45.3k/10k 0.1 % feedback. TPS63802 buck-boost (U8,
+      L3) from +5V to +5V1, 5.05V, for the USB1, HDMI and J1 switches. TLV76718 1.8V +/-1 % regulator (U10) from +3V3, enabled
+      by +1V8, for AVCC, AC_AVCC and VCC_TV.
     key_parts:
     - U2
     - U3
@@ -204,6 +205,7 @@ electrical:
     - R41
     - U8
     - L3
+    - U10
     reference: reference-schematic.pdf Sheet 4 (power_pmic.kicad_sch)
   - id: soc_core_clock_flash
     purpose: Allwinner H616/H618 TFBGA-284 SoC core (U1, LCSC C5365289), 24MHz 12pF 2016 crystal oscillator (XS1), AP-RESET
@@ -688,6 +690,13 @@ bom:
   footprint: tau_zero:L_Murata_DFE201612E_2016
   description: Murata 0.47uH inductor for U8
 - refs:
+  - U10
+  role: 1.8V +/-1 % regulator for AVCC, AC_AVCC and VCC_TV
+  mpn: TLV76718DRVR
+  lcsc: C2870458
+  footprint: tau_zero:WSON-6-1EP_2x2_P0.65_TI_DRV0006A
+  description: TI TLV767, fixed 1.8V
+- refs:
   - U6
   role: 5V input eFuse
   mpn: TPS259470ARPWR
@@ -741,17 +750,17 @@ bom:
   - LP2
   - LP3
   role: 1.0uH 2520 Power Inductor
-  mpn: DFE252012F-1R0M=P2
-  lcsc: C435392
+  mpn: CMLO252010T1R0MTT
+  lcsc: C5122469
   footprint: lcsc:Murata_DFE252012F_2520
-  description: Murata 1.0uH 2520 inductor for AXP313A DCDC1..3
+  description: Cybermax 1.0uH 2520 inductor for AXP313A DCDC1..3
 - refs:
   - L2
-  role: 2.2uH 2520 Power Inductor
-  mpn: HEI252012A-2R2M-Q8
-  lcsc: C412888
-  footprint: lcsc:Chilisin_HEI252012A
-  description: Chilisin 2.2uH inductor for the 3.3V buck
+  role: 1.5uH 2520 Power Inductor
+  mpn: AOTA-B252010S1R5MT
+  lcsc: C24383011
+  footprint: tau_zero:L_Abracon_AOTA-B252010S
+  description: Abracon 1.5uH inductor for the 3.3V buck
 - refs:
   - LW1
   role: 4.7uH 2520 Power Inductor

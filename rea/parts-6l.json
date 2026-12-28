@@ -999,10 +999,10 @@
       }
     },
     "L2": {
-      "source": "Chilisin molding power inductors HEI252012A p27 footprint and HEI252012A-2R2M-Q8 row. Unpolarized. Pin 1 on LX by design. https://datasheet.lcsc.com/datasheet/pdf/da990aa7bb045a9a3e5896c9529471e6.pdf",
-      "sha256": "28af44397025b2bcd05e878c23eab0933c32f6ac932d79d5d4289196395717ae",
-      "lcsc": "C412888",
-      "mpn": "HEI252012A-2R2M-Q8",
+      "source": "Abracon AOTA-B252010S, release 6/30/2023, pp 1 and 3. Nonpolar inductor. Pin 1 on LX by design. https://datasheet.lcsc.com/datasheet/pdf/17672339dddf18b45034e9fe8f8b0f04.pdf",
+      "sha256": "5fabd9ad1348f012780b6add09c05d83977c15d323cbb412ecb1dca269b2e945",
+      "lcsc": "C24383011",
+      "mpn": "AOTA-B252010S1R5MT",
       "pins": {
         "1": {
           "name": "1",
@@ -1357,10 +1357,10 @@
       }
     },
     "LP1": {
-      "source": "Murata DFE252012F-1R0M=P2 p1. Nonpolar inductor. Pin 1 on LX by design. https://datasheet.lcsc.com/datasheet/pdf/0dc89483a78e98ffcb2e4fafa3d565e2.pdf?productCode=C435392",
-      "sha256": "b08089f3788187292f0d3af38c89d61ac24387b6e163c1b8bae46910b3622f88",
-      "lcsc": "C435392",
-      "mpn": "DFE252012F-1R0M=P2",
+      "source": "Cybermax CMLO252010T series pp 1 and 2, row CMLO252010T1R0MTT. Nonpolar inductor. Pin 1 on LX by design. https://datasheet.lcsc.com/datasheet/pdf/3c27c8d45dfc07b15cc814a4e4d2b0e4.pdf",
+      "sha256": "8becead57c5d32261b6d1a41f6232d88e87b23cbdeb987f83c4aa46696798c52",
+      "lcsc": "C5122469",
+      "mpn": "CMLO252010T1R0MTT",
       "pins": {
         "1": {
           "name": "1",
@@ -1375,10 +1375,10 @@
       }
     },
     "LP2": {
-      "source": "Murata DFE252012F-1R0M=P2 p1. Nonpolar inductor. Pin 1 on LX by design. https://datasheet.lcsc.com/datasheet/pdf/0dc89483a78e98ffcb2e4fafa3d565e2.pdf?productCode=C435392",
-      "sha256": "b08089f3788187292f0d3af38c89d61ac24387b6e163c1b8bae46910b3622f88",
-      "lcsc": "C435392",
-      "mpn": "DFE252012F-1R0M=P2",
+      "source": "Cybermax CMLO252010T series pp 1 and 2, row CMLO252010T1R0MTT. Nonpolar inductor. Pin 1 on LX by design. https://datasheet.lcsc.com/datasheet/pdf/3c27c8d45dfc07b15cc814a4e4d2b0e4.pdf",
+      "sha256": "8becead57c5d32261b6d1a41f6232d88e87b23cbdeb987f83c4aa46696798c52",
+      "lcsc": "C5122469",
+      "mpn": "CMLO252010T1R0MTT",
       "pins": {
         "1": {
           "name": "1",
@@ -1393,10 +1393,10 @@
       }
     },
     "LP3": {
-      "source": "Murata DFE252012F-1R0M=P2 p1. Nonpolar inductor. Pin 1 on LX by design. https://datasheet.lcsc.com/datasheet/pdf/0dc89483a78e98ffcb2e4fafa3d565e2.pdf?productCode=C435392",
-      "sha256": "b08089f3788187292f0d3af38c89d61ac24387b6e163c1b8bae46910b3622f88",
-      "lcsc": "C435392",
-      "mpn": "DFE252012F-1R0M=P2",
+      "source": "Cybermax CMLO252010T series pp 1 and 2, row CMLO252010T1R0MTT. Nonpolar inductor. Pin 1 on LX by design. https://datasheet.lcsc.com/datasheet/pdf/3c27c8d45dfc07b15cc814a4e4d2b0e4.pdf",
+      "sha256": "8becead57c5d32261b6d1a41f6232d88e87b23cbdeb987f83c4aa46696798c52",
+      "lcsc": "C5122469",
+      "mpn": "CMLO252010T1R0MTT",
       "pins": {
         "1": {
           "name": "1",
@@ -1869,6 +1869,49 @@
           "name": "VIN",
           "kind": "power_in",
           "net": "+5V"
+        }
+      }
+    },
+    "U10": {
+      "source": "TI TLV767 SLVSE84D p4 Table 5-1, DRV fixed. https://www.ti.com/lit/ds/symlink/tlv767.pdf",
+      "sha256": "4b6c90cec1ba8e19f68575cfdfeb5666913d6124be1a7a0715dd8064d81823c3",
+      "lcsc": "C2870458",
+      "mpn": "TLV76718DRVR",
+      "pins": {
+        "1": {
+          "name": "OUT",
+          "kind": "power_out",
+          "net": "+1V8_AVCC"
+        },
+        "2": {
+          "name": "SNS",
+          "kind": "input",
+          "net": "+1V8_AVCC"
+        },
+        "3": {
+          "name": "GND",
+          "kind": "power_in",
+          "net": "GND"
+        },
+        "4": {
+          "name": "EN",
+          "kind": "input",
+          "net": "+1V8"
+        },
+        "5": {
+          "name": "GND",
+          "kind": "power_in",
+          "net": "GND"
+        },
+        "6": {
+          "name": "IN",
+          "kind": "power_in",
+          "net": "+3V3"
+        },
+        "7": {
+          "name": "PAD",
+          "kind": "power_in",
+          "net": "GND"
         }
       }
     },
@@ -4179,13 +4222,13 @@
       }
     },
     "Murata DFE252012F": {
-      "source": "Murata DFE252012F series p1 recommended patterns. 2.8 mm span, 1.2 mm gap and 2.0 mm width. https://www.murata.com/~/media/webrenewal/products/inductor/chip/tokoproducts/wirewoundmetalalloychiptype/m_dfe252012f.ashx",
+      "source": "Land of the Murata DFE252012F, kept for the Cybermax CMLO252010T1R0MTT of the same 2.5 x 2.0 mm. Cybermax p1 recommends 1.0 mm gap, 2.8 mm span and 2.1 mm width: 0.1 mm longer inward and 0.05 mm wider on each side. Murata DFE252012F series p1 recommended patterns. 2.8 mm span, 1.2 mm gap and 2.0 mm width. https://www.murata.com/~/media/webrenewal/products/inductor/chip/tokoproducts/wirewoundmetalalloychiptype/m_dfe252012f.ashx",
       "sha256": "6175add0e7dc8af340ee6cb7e0e6740226cc12a5de93c05f8ba1015b0503251f",
-      "basis": "recommendation",
+      "basis": "engineering choice",
       "parts": {
-        "LP1": "C435392",
-        "LP2": "C435392",
-        "LP3": "C435392"
+        "LP1": "C5122469",
+        "LP2": "C5122469",
+        "LP3": "C5122469"
       },
       "lands": {
         "1": {
@@ -4720,11 +4763,148 @@
         }
       },
       "bottom_refs": "any"
+    },
+    "TI TLV767 DRV0006A": {
+      "source": "TI TLV767 SLVSE84D, drawing DRV0006A 4222173: land pattern and stencil examples. Pad 7 has one paste window of the same 88 % area, TI draws two",
+      "sha256": "4b6c90cec1ba8e19f68575cfdfeb5666913d6124be1a7a0715dd8064d81823c3",
+      "basis": "recommendation",
+      "parts": {
+        "U10": "C2870458"
+      },
+      "lands": {
+        "1": {
+          "at": [
+            -0.975,
+            -0.65
+          ],
+          "size": [
+            0.45,
+            0.3
+          ],
+          "shape": "roundrect",
+          "corner_ratio": 0.2
+        },
+        "2": {
+          "at": [
+            -0.975,
+            0.0
+          ],
+          "size": [
+            0.45,
+            0.3
+          ],
+          "shape": "roundrect",
+          "corner_ratio": 0.2
+        },
+        "3": {
+          "at": [
+            -0.975,
+            0.65
+          ],
+          "size": [
+            0.45,
+            0.3
+          ],
+          "shape": "roundrect",
+          "corner_ratio": 0.2
+        },
+        "4": {
+          "at": [
+            0.975,
+            0.65
+          ],
+          "size": [
+            0.45,
+            0.3
+          ],
+          "shape": "roundrect",
+          "corner_ratio": 0.2
+        },
+        "5": {
+          "at": [
+            0.975,
+            0.0
+          ],
+          "size": [
+            0.45,
+            0.3
+          ],
+          "shape": "roundrect",
+          "corner_ratio": 0.2
+        },
+        "6": {
+          "at": [
+            0.975,
+            -0.65
+          ],
+          "size": [
+            0.45,
+            0.3
+          ],
+          "shape": "roundrect",
+          "corner_ratio": 0.2
+        },
+        "7": {
+          "at": [
+            0,
+            0
+          ],
+          "size": [
+            1.0,
+            1.6
+          ]
+        }
+      },
+      "separate_paste": {
+        "7": {
+          "at": [
+            0,
+            0
+          ],
+          "size": [
+            1.0,
+            1.4
+          ],
+          "shape": "roundrect",
+          "corner_ratio": 0.05
+        }
+      },
+      "bottom_refs": "any"
+    },
+    "Abracon AOTA-B252010S": {
+      "source": "Abracon AOTA-B252010S, release 6/30/2023, p3 recommended land pattern: two lands of 1.0 x 2.0 mm, 0.8 mm apart",
+      "sha256": "5fabd9ad1348f012780b6add09c05d83977c15d323cbb412ecb1dca269b2e945",
+      "basis": "recommendation",
+      "parts": {
+        "L2": "C24383011"
+      },
+      "lands": {
+        "1": {
+          "at": [
+            -0.9,
+            0
+          ],
+          "size": [
+            1.0,
+            2.0
+          ]
+        },
+        "2": {
+          "at": [
+            0.9,
+            0
+          ],
+          "size": [
+            1.0,
+            2.0
+          ]
+        }
+      },
+      "bottom_refs": "any"
     }
   },
   "shared_land_patterns": {
     "Silergy SY8089AAC": "9865cb2aa2ee42cf0a78a64047c6a998f528b217e4fbf830b0a2aba523a49ccc",
-    "Chilisin HEI252012A": "28af44397025b2bcd05e878c23eab0933c32f6ac932d79d5d4289196395717ae",
     "TI YBH0006-C02": "e0f4f5766ba30309af96287e20345b34b38986da59bb0e644bf5401e009c0c66"
   },
   "package_keepouts": {

@@ -8,7 +8,7 @@ from rea_hardware import routing
 from rea_hardware.gates.dc_drop import extract
 
 BOARD = Path(__file__).resolve().parents[2] / "hardware/tau-zero-rpi-clone.kicad_pcb"
-SOURCES = {"+3V3": "L2.2", "+0V9_VDD_SYS": "LP1.2", "+0V9_VDD_CPU": "LP2.2", "+1V8": "U2.15",
+SOURCES = {"+3V3": "L2.2", "+0V9_VDD_SYS": "LP1.2", "+0V9_VDD_CPU": "LP2.2", "+1V8": "U2.15", "+1V8_AVCC": "U10.1",
            "+1V35_VCC_DRAM": "LP3.2", "+3V3_VCC_IO": "U2.12"}
 MODULE = {"U7.12": .100, "UW1.9": .200, "UW1.22": .200}
 
@@ -25,7 +25,7 @@ def cases(board, net):
         # Exercise the three revised via sites on the connected island.
         # Diagnostic loads only. Report isolated pull-ups separately.
         return {"20mA_each": {p: .02 for p in pins} | {"Q5.1": .002, "R39.1": .002, "RH14.1": .002}}
-    if net == "+1V8":
+    if net in ("+1V8", "+1V8_AVCC"):
         return {"20mA_each": {p: .02 for p in pins}}
     return {"1A": {p: 1 / len(pins) for p in pins}}
 

@@ -20,12 +20,12 @@ EFFICIENCY = ((4.7, .930), (4.8, .932), (5.0, .934), (5.2, .936))
 # Our planning value. At 3.3 V out the same part loses about one point from 1 A to 0.5 A (Fig 10-7). The rest is for the inductor, 26 mOhm
 # against 7.6 in TI's test, and for heat. TI gives no minimum.
 PLANNING = .90
-PORT_A, BLEEDER_A = .5, .0055             # device on TYPEC2, R49
+PORT_A, BLEEDER_A = .5, .0055             # device on TYPEC2; a reserve. R49 took 5.5 mA as 1k, it is 100k now (0.05 mA)
 USB_A, HDMI_A = PORT_A + BLEEDER_A, .0605 + .00062  # with the DDC pull-ups and the HDMI sink
 # 3.3 V pins of J1 and DP40, through U3 (Silergy AN_SY8089/A Rev 0.9A). 80 % is our planning value, as for the whole board below. p5 shows 94 to
 # 96 % typical for 5 V to 3.3 V. 3.39 V is the highest output with R40/R41 and the 2 % reference.
 BUCK_V, BUCK_ETA = 3.39, .80
-BUCK_A, BOARD_3V3_A = 2., .5656           # p1, continuous. Load of the board itself: +3V3 of dc_drop in rea/critical.json
+BUCK_A, BOARD_3V3_A = 2., .5785           # p1, continuous. Load of the board itself: +3V3 of dc_drop in rea/critical.json
 ACC_A = .52                               # largest load on the 5 V pins of J1 and DP40 together, net ACC_5V: the budget at the lowest plug voltage, under U9's lowest limit
 U8_LIMIT_A = 1.                           # highest load in TI's typical curves at 5.2 V out, p23 and p24. TI guarantees no value at 5 V
 MARGIN_A = .02                            # least margin of the budget to the lowest eFuse limit

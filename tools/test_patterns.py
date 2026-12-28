@@ -12,8 +12,8 @@ def test_pattern_coverage():
     cfg = json.loads((root / "rea/critical.json").read_text())
     drawings = {k: lands.Drawing.model_validate(v) for k, v in cfg["land_patterns"].items()}
     refs = {ref for drawing in drawings.values() for ref in drawing.parts}
-    assert len(refs) >= 150 and {"ANT1", "L2", "R33", "R47", "R48", "RE2", "U3", "U4", "U5", "U7", "UD1", "UW1", "Y3"} <= refs
-    assert drawings["Chilisin HEI252012A"].lands["1"].size == (0.8, 2.3)
+    assert len(refs) >= 150 and {"ANT1", "L2", "R33", "R47", "R48", "RE2", "U3", "U4", "U5", "U7", "U10", "UD1", "UW1", "Y3"} <= refs
+    assert drawings["Abracon AOTA-B252010S"].lands["1"].size == (1.0, 2.0)
     assert drawings["Silergy SY8089AAC"].lands["1"].at == (-0.95, 1.2)
     result = GateResult("lands", "electrical", "Declared land patterns")
     lands.check(sx.load(next((root / "hardware").glob("*.kicad_pcb"))), drawings, result)

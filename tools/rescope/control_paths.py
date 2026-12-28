@@ -14,10 +14,11 @@ BOARD = Path(__file__).resolve().parents[2] / "hardware/tau-zero-rpi-clone.kicad
 # Pin pairs are physical contacts. A good pull-up branch does not excuse
 # a missing receiver. The entire board must still reach zero opens.
 CONTACTS = {
-    "L2.2": ["R20.1", "R4.1", "R5.1", "R6.1", "R23.1", "RC1.1", "U61.3", "R38.1", "TF1.4", "CC6.1", "Q2.2", "J1.9", "TP3.1"],
+    "L2.2": ["R20.1", "R4.1", "R5.1", "R6.1", "R23.1", "RC1.1", "U61.3", "R38.1", "TF1.4", "CC6.1", "Q2.2", "J1.9", "TP3.1", "U10.6"],
     "U2.12": ["RH13.1", "RH14.1", "R42.2", "RC3.1", "CS16.1", "CS17.1", "CS18.1", "CS19.1", "TP4.1"],
     # U1.A16, B18 and C18 are 1.8 V pins: reset and PMIC I2C pull up to ALDO1, not VCC_IO.
-    "U2.15": ["RS7.1", "RP5.1", "RP7.1", "TP5.1"],
+    "U2.15": ["RS7.1", "RP5.1", "RP7.1", "TP5.1", "U10.4"],
+    "U10.1": ["U10.2", "U1.D18", "U1.H17", "U1.H20", "C56.1", "C57.1", "R55.1"],
     "U1.K14": ["U1.K15", "RD5.2", "R49.2", "DP40.6", "D2.1", "CC5.2", "CC6.2", "C3.2", "RH15.2",
                "R19.1", "ED9.3", "ED9.8", "J1.8", "J1.13", "J1.22", "CE1.2", "C44.2", "SW1.2", "SW2.2",
                "CS16.2", "CS17.2", "CS18.2", "CS19.2", "TP10.1", "TP11.1", "TP12.1", "TP16.1"],
@@ -52,7 +53,8 @@ NEAR = {
 }
 # Rail assignments of the schematic change set. A pull-up on 3.3 V would overdrive the 1.8 V pins.
 RAILS = {
-    "+1V8": {"RS7.1", "RP5.1", "RP7.1", "U2.15"},
+    "+1V8": {"RS7.1", "RP5.1", "RP7.1", "U2.15", "U10.4"},
+    "+1V8_AVCC": {"U10.1", "U10.2", "U1.D18", "U1.H17", "U1.H20", "C57.1"},
     "+3V3_VCC_IO": {"RS9.1", "R42.2", "U1.D10", "U1.E18", "U1.F5", "U1.J6", "U1.M18", "U2.12"},
     "+5V1": {"U9.B1", "U9.A1"},
     "ACC_5V": {"U9.B2", "J1.1", "J1.12", "J1.23", "DP40.2", "DP40.4"},

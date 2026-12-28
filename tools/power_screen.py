@@ -22,12 +22,12 @@ expected = {
     "Net-(U2-LX1)": "U2.18 LP1.1", "Net-(U2-LX2)": "U2.19 LP2.1",
     "Net-(U2-LX3)": "U2.3 LP3.1", "Net-(U3-LX)": "U3.3 L2.1",
     "+0V9_VDD_CPU": "LP2.2 U2.1", "+0V9_VDD_SYS": "LP1.2 U2.16",
-    "+1V35_VCC_DRAM": "LP3.2 U2.4 U1.L10 UD1.B2", "+1V8": "U2.15 U1.D12 RP5.1 RP7.1 RS7.1",
+    "+1V35_VCC_DRAM": "LP3.2 U2.4 U1.L10 UD1.B2", "+1V8": "U2.15 U1.D11 U1.D12 U1.F18 U1.L14 U10.4 RP5.1 RP7.1 RS7.1", "+1V8_AVCC": "U10.1 U10.2 U1.D18 U1.H17 U1.H20 C56.1 C57.1 R55.1",
     "+3V3_VCC_IO": "U2.12 R39.1 R42.2 RS9.1 U5.A1",
-    "+3V3": "L2.2 UW1.9 UW1.22 U1.D7 R5.1 R6.1 RW1.1 RW2.1 RW3.1 RW4.1 RW5.1 J1.9 C11.1 C12.1 RW22.1", "WL_LPO_VCC": "RW22.2 CW27.1 Y3.1 Y3.2 Y3.3", "USB1_VBUS": "U4.B2", "HDMI_5V": "U5.B2",
+    "+3V3": "L2.2 U10.6 C55.1 UW1.9 UW1.22 U1.D7 R5.1 R6.1 RW1.1 RW2.1 RW3.1 RW4.1 RW5.1 J1.9 C11.1 C12.1 RW22.1", "WL_LPO_VCC": "RW22.2 CW27.1 Y3.1 Y3.2 Y3.3", "USB1_VBUS": "U4.B2", "HDMI_5V": "U5.B2",
     "ILIM": "U6.9 RE2.1", "EF_DVDT": "U6.7 CE1.1",
     "Net-(U3-EN)": "R39.2 R46.1 U3.1",
-    "GND": "U8.2 U8.3 U8.8 R51.2 R53.2 RE2.2 R46.2 Y3.5 Y3.7 Y3.8 Y3.9 RW10.2 CP12.2 U6.8 U4.C1 U5.C1 U9.C1 R54.2 U2.21 U2.9 U3.2",
+    "GND": "U10.3 U10.5 U10.7 C55.2 C56.2 C57.2 R55.2 U8.2 U8.3 U8.8 R51.2 R53.2 RE2.2 R46.2 Y3.5 Y3.7 Y3.8 Y3.9 RW10.2 CP12.2 U6.8 U4.C1 U5.C1 U9.C1 R54.2 U2.21 U2.9 U3.2",
     "USB1_VBUS_EN": "U4.A1 Q2.3 R44.1", "Net-(U4-ILIM)": "U4.C2 R45.1",
     "Net-(U5-ILIM)": "U5.C2 RH12.1",
     "WL_LPO": "RW9.2 RW10.1 UW1.24", "WL_LPO_OSC": "Y3.4 RW9.1",
@@ -42,11 +42,11 @@ for name, required in expected.items():
         raise SystemExit(f"{name} missing {missing}")
 values = {p.get("ref"):p.findtext("value") for p in xml.findall(".//comp")}
 for ref, value in {"R39":"10k","R46":"100k","RE2":"1.27k","R42":"4.7k","CP12":"1uF","RP5":"2.2k","RP7":"2.2k",
-                   "R40":"45.3k","R41":"10k","R45":"1.5k","R54":"1.5k","RH12":"4.7k","R49":"1k","RH2":"1.8k","RH4":"1.8k","RH13":"10k","RH14":"10k","C40":"10uF","C44":"10uF","CE1":"3.3nF",
-                   "R50":"90.9k","R51":"10k","R52":"27k","R53":"10k","C45":"22uF","C46":"22uF","C47":"22uF","C48":"22uF","C49":"22uF","L3":"0.47uH","R10":"0R","RW22":"10k","CW27":"1uF"}.items():
+                   "R40":"45.3k","R41":"10k","R45":"1.5k","R54":"1.5k","RH12":"4.7k","R49":"100k","RH2":"1.8k","RH4":"1.8k","RH13":"10k","RH14":"10k","C40":"10uF","C44":"10uF","CE1":"3.3nF",
+                   "R50":"90.9k","R51":"10k","R52":"27k","R53":"10k","C45":"22uF","C46":"22uF","C47":"22uF","C48":"22uF","C49":"22uF","L3":"0.47uH","R10":"0R","RW22":"10k","CW27":"1uF","L2":"1.5uH","R55":"1.5k","C55":"2.2uF","C56":"2.2uF","C57":"2.2uF","CP1":"22uF","CP6":"22uF","CP9":"22uF","CS3":"100nF"}.items():
     if values.get(ref) != value:
         raise SystemExit(f"Check {ref}, expected {value}")
-AUX = 5.5 / 1000 + 2 * 5.5 / 1800  # R49 bleeder and the RH2/RH4 DDC pulls
+AUX = 5.5 / 1000 + 2 * 5.5 / 1800  # 5.5 mA stay as a reserve (R49 was 1k, is 100k), and the RH2/RH4 DDC pulls
 LIMIT = 3.334 / 1.27  # TPS25947 Eq 7 with RE2
 # TI SLVSFC9C 6.5: 11 % over 750-1650 ohm. RE2: 0.5 % and 200 ppm/K over 60 K. The source supplies 3 A.
 WORST = LIMIT * 1.11 / (.995 * (1 - 200e-6 * 60))
