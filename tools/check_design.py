@@ -18,11 +18,12 @@ ROOT = Path(__file__).resolve().parents[1]
 # data_vias.py holds DRAM byte 0 at a via difference of 0, also if a waiver raises the one limit that the gate has for both bytes.
 # ball_vias.py stops a via in a ball land. board.critical does not run board.routability, which also sees them.
 # decap_loads.py holds the capacitors of a rail with several loads to their own load, where the gate measures all of them to the SoC.
+# vref_space.py holds the 4 track widths round DDR_VREF of the Allwinner guide. The gates screen only the DDR signals.
 # same_net.py holds JLCPCB's spacing between two runs of one net.
 AUDITS = [["power_screen.py"], ["check_pinmaps.py"], ["check_hdmi_lands.py", "hardware"], ["rescope/make_critical.py", "--check"],
           ["rescope/limits.py"], ["rescope/load_floors.py"], ["rescope/j1_case.py"], ["rescope/rail_case.py"],
           ["rescope/process_checks.py"], ["rescope/ddr_limits.py"], ["rescope/data_vias.py"], ["rescope/ball_vias.py"], ["rescope/same_net.py"], ["rescope/antenna.py"],
-           ["rescope/fb_clearance.py"], ["rescope/u8_capacitors.py"], ["rescope/bulk_place.py"], ["rescope/decap_loads.py"]]
+           ["rescope/fb_clearance.py"], ["rescope/u8_capacitors.py"], ["rescope/bulk_place.py"], ["rescope/decap_loads.py"], ["rescope/vref_space.py"]]
 MEASURED = {"inputs_sha256", "filled_reference", "dc_drop", "feedback", "protection", "land_patterns", "package_keepouts", "mlcc",
             "line_sections", "rf_path", "clock_paths", "startup", "load_line", "spacing", "ddr", "decoupling", "usb", "high_speed",
             "h616", "packages", "pin_tables", "plane_paths", "local_power", "clamps", "checklist"}
