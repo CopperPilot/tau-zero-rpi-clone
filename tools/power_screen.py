@@ -40,15 +40,15 @@ for name, required in expected.items():
     if missing := set(required.split()) - set(pins):
         raise SystemExit(f"{name} missing {missing}")
 values = {p.get("ref"):p.findtext("value") for p in xml.findall(".//comp")}
-for ref, value in {"R39":"10k","R46":"100k","RE2":"1.33k","R42":"4.7k","CP12":"1uF","RP5":"2.2k","RP7":"2.2k",
+for ref, value in {"R39":"10k","R46":"100k","RE2":"1.27k","R42":"4.7k","CP12":"1uF","RP5":"2.2k","RP7":"2.2k",
                    "R40":"45.3k","R41":"10k","R45":"1.5k","RH12":"4.7k","R49":"1k","RH2":"1.8k","RH4":"1.8k","RH13":"10k","RH14":"10k","C40":"10uF","C44":"10uF","CE1":"3.3nF",
                    "R10":"0R","RW22":"10k","CW27":"1uF"}.items():
     if values.get(ref) != value:
         raise SystemExit(f"Check {ref}, expected {value}")
 AUX = 5.5 / 1000 + 2 * 5.5 / 1800  # R49 bleeder and the RH2/RH4 DDC pulls
-LIMIT = 3.334 / 1.33  # TPS25947 Eq 7 with RE2
-# TI SLVSFC9C 6.5: 11 % over 750-1650 ohm. RE2: 1 % and 200 ppm/K over 60 K. The source supplies 3 A.
-WORST = LIMIT * 1.11 / (.99 * (1 - 200e-6 * 60))
+LIMIT = 3.334 / 1.27  # TPS25947 Eq 7 with RE2
+# TI SLVSFC9C 6.5: 11 % over 750-1650 ohm. RE2: 0.5 % and 200 ppm/K over 60 K. The source supplies 3 A.
+WORST = LIMIT * 1.11 / (.995 * (1 - 200e-6 * 60))
 if WORST > 3:
     raise SystemExit(f"eFuse limit reaches {WORST:.3f} A, above the 3 A source")
 cases = []

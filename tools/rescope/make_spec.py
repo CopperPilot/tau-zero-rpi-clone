@@ -74,7 +74,7 @@ for row in d["fidelity"]["must_match"]:
         row.update(name="2.4 GHz chip antenna (ANT1)", notes="Johanson 2450AT07A0100001T on the top edge, in place of the coaxial "
                    "receptacle of the photo. Position and size here are those of the photo")
 e["power"] = ("USB-C 5V power input on TYPEC1 (USB0 OTG/FEL, dual 5.1k Rd pull-downs) -> TPS259470 eFuse (U6, 2.51 A nominal limit, "
-              "RE2 1.33k) -> +5V. AXP313A PMIC (U2): DCDC1 0.9V VDD-GPU/SYS, DCDC2 0.9-1.1V VDD-CPU, DCDC3 1.35V DDR3L rail "
+              "RE2 1.27k) -> +5V. AXP313A PMIC (U2): DCDC1 0.9V VDD-GPU/SYS, DCDC2 0.9-1.1V VDD-CPU, DCDC3 1.35V DDR3L rail "
               "+1V35_VCC_DRAM (a power net, never a DDR signal role), ALDO1 1.8V AVCC/PLL, DLDO1 3.3V VCC-IO/USB/EPHY. SY8089AAC "
               "buck (U3): 3.32V +3V3 for Wi-Fi, MicroSD, flash and the headers. TPS22950 switches: U4 for USB1 host VBUS on TYPEC2, "
               "enabled by U7 (TUSB320LI) through Q2, and U5 for HDMI 5V.")
@@ -126,7 +126,7 @@ FIXED = [
          "Silergy 5.5V 2A synchronous step-down converter"),
     part("U4 U5", "Current-limited 5V switches: USB1 host VBUS and HDMI 5V", *SWITCH, "TI TPS22950, limits set by R45 and RH12"),
     part("U6", "5V input eFuse", "TPS259470ARPWR", "C3662799", "lcsc:VQFN-10_L2.0-W2.0-P0.45-TL", "TI TPS259470, limit set by RE2"),
-    part("RE2", "Input current limit resistor", "RTT011331FTH", "C166360", "lcsc:R_Yageo_RC0201", "RALEC 1.33k 1% 0201"),
+    part("RE2", "Input current limit resistor", "RC0201DR-071K27L", "C851667", "lcsc:R_Yageo_RC0201", "Yageo 1.27k 0.5% 0201"),
     part("U7", "USB-C CC controller for the host port", "TUSB320LIRWBR", "C2836598", "tau_zero:TUSB320LAI_RWB0012A_TI", "TI TUSB320LI, DFP by strap"),
     part("U61", "16MB SPI NOR Boot Flash", "W25Q128JVPIQ", "C190862", "lcsc:WSON-8_L6.0-W5.0-P1.27-BL-EP",
          "Winbond 128Mbit (16MB) 3.3V Serial NOR Flash WSON-8"),

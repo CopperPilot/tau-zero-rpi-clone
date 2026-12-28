@@ -31,7 +31,7 @@ def test_a_dropped_section_is_named(metrics):
 def test_every_audit_exists_and_the_ten_layer_ones_are_gone():
     names = [a[0] for a in check_design.AUDITS]
     assert all((check_design.ROOT / "tools" / n).is_file() for n in names)
-    assert {"rescope/process_checks.py", "rescope/ddr_limits.py", "rescope/limits.py", "rescope/make_critical.py"} <= set(names)
+    assert {"rescope/process_checks.py", "rescope/ddr_limits.py", "rescope/limits.py", "rescope/make_critical.py", "rescope/same_net.py"} <= set(names)
 
 
 def test_only_cleared_errors_are_passed_over():

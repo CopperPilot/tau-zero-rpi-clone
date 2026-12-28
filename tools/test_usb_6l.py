@@ -11,13 +11,15 @@ def test_usb_c_physical_paths_and_sections():
         row = report["ports"][pair]
         assert row["status"] == "PASS", row["findings"]
         data = row["metrics"]
-        assert data["vias"] == [2, 2]
         assert {(q["p"], q["n"]) for q in data[pair]["orientations"]} == {("A6", "A7"), ("B6", "B7")}
         assert data["impedance"]["modeled_mm"] > (9.0 if i == 0 else 3.0)
         assert data["impedance"]["outside_mm"] == 0
         for leg in pair.split("/"):
             assert len(data[leg]["returns"]) == 2
             assert any(layer("In4.Cu") in r["layers"] for r in data[leg]["returns"])
+    # Allwinner H616 Hardware Design Guide V1.0 section 2.6 (PDF p18): at most two vias on a USB line.
+    vias = {pair: row["metrics"]["vias"] for pair, row in report["ports"].items()}
+    assert all(p == n <= 2 for p, n in vias.values()), vias
     # J1 to ED15 can pass before the controller end of USB port 3.
     # Retain these screens when the complete path becomes available.
     pair = "USB3_DP/USB3_DM"

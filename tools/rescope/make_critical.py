@@ -108,8 +108,8 @@ class Design:
 
 # Bodies that the ten-layer profile did not have. The maximum stands for both sizes where only that was recorded.
 BODIES = {
-    "C166360": dict(size_mm=[.6, .3], max_size_mm=[.63, .33], spacing_class='0201',
-                    source="RALEC RTT01 0201 outline, 0.60 ±0.03 x 0.30 ±0.03 mm"),
+    "C851667": dict(size_mm=[.6, .3], max_size_mm=[.63, .33], spacing_class='0201',
+                    source="Yageo RC_L datasheet, RC0201 outline, 0.60 ±0.03 x 0.30 ±0.03 mm"),
     "C2940213": dict(size_mm=[7.5, 13.3], max_size_mm=[7.6, 13.4], spacing_class="BGA",
                      source="Samsung K4B4G1646E Rev 1.1 p6, 7.50 x 13.30 +/-0.10 mm"),
     "C2798300": dict(size_mm=[12, 12], max_size_mm=[12.1, 12.1], spacing_class="QFN",
@@ -133,12 +133,6 @@ def bodies(known, design):
 
 def drawings(known, design):
     out = {name: {**known[name], **row} for name, row in json.loads((ROOT / "rea/lands-6l.json").read_text()).items()}
-    out["RALEC RTT01 0201"] = dict(
-        source="RALEC RTT01 recommended land pattern, 0201: gap 0.3, span 1.0, width 0.4 mm. "
-               "https://datasheet.lcsc.com/datasheet/pdf/3d470e0637e571efd399bafc5121c254.pdf",
-        sha256="82f293e68054df6eb989d5876f6afa13a309b0501d93cf99de0533cf60aae019", basis="recommendation",
-        parts={"RE2": "C166360"}, bottom_refs="any",
-        lands={"1": {"at": [-.325, 0], "size": [.35, .4]}, "2": {"at": [.325, 0], "size": [.35, .4]}})
     fitted = json.loads((ROOT / "rea/parts-6l.json").read_text())["land_patterns"]
     if out.keys() & fitted.keys():
         raise ValueError("Duplicate drawing name")

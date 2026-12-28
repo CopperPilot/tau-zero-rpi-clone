@@ -15,7 +15,8 @@ with dtc, and checks pin by pin:
   5. PMIC rails: AXP313A output pins, device-tree regulator ranges, defconfig voltages (rounded to
      the AXP313A step table), DRAM voltage window, pin-bank supplies;
   6. DDR3 wiring: every H616 DRAM ball goes to the same DRAM ball as in a working reference design;
-  7. defconfig-implied pins (R_I2C PMIC bus, UART0 console, SPL SPI NOR and SD pins).
+  7. defconfig-implied pins (R_I2C PMIC bus, UART0 console, SPL SPI NOR and SD pins);
+  8. the power limits of the device tree: highest CPU clock 1008 MHz, shutdown at 105 C, GPU off.
 
 Exit status 0 only if every check passes. Warnings do not fail the run.
 """
@@ -655,6 +656,47 @@ def check_dt(nl, dt, label, funcs):
     return bound
 
 
+CPU_MAX_HZ = 1008000000     # above it the board can pass the lowest eFuse limit, docs/fab/electrical/CHANGES.md
+GPU_NODE = "gpu@1800000"
+CRITICAL_MAX_MC = 105000    # 110 C recommended maximum less the 5 C sensor error above 100 C (H616 datasheet)
+
+
+def check_power(dt, label):
+    """The CPU cap, the shutdown temperatures and the GPU of this board, not those of the included files."""
+    opps = [cells(n.props["opp-hz"])[-1] for n in dt.nodes
+            if "opp-hz" in n.props and "operating-points" in " ".join(strings(n.parent.props.get("compatible", "")))]
+    if not opps or max(opps) != CPU_MAX_HZ:
+        fail("%s: highest CPU clock is %s, expected %d Hz" % (label, max(opps, default=None), CPU_MAX_HZ))
+    else:
+        ok("%s: %d CPU clocks, none above %d MHz" % (label, len(opps), CPU_MAX_HZ // 1000000))
+    zones = [n for n in dt.nodes if n.parent and n.parent.path.endswith("/thermal-zones")]
+    if not any(z.path.endswith("/cpu-thermal") for z in zones):
+        fail("%s: no cpu-thermal zone, so nothing shuts the board down" % label)
+    for z in zones:
+        name = z.path.rsplit("/", 1)[1]
+        if not dt.enabled(z):
+            fail("%s: %s is disabled, so its trips do nothing" % (label, name))
+        handle = cells(z.props["thermal-sensors"])[0] if "thermal-sensors" in z.props else None
+        sensor = [n for n in dt.nodes if "phandle" in n.props and cells(n.props["phandle"])[0] == handle]
+        if len(sensor) != 1 or not dt.enabled(sensor[0]):
+            fail("%s: %s has no trips that work: its sensor is missing or disabled" % (label, name))
+        trips = [cells(n.props["temperature"])[0] for n in dt.nodes
+                 if n.path.startswith(z.path + "/") and strings(n.props.get("type", "")) == ["critical"]]
+        if len(trips) != 1 or trips[0] > CRITICAL_MAX_MC:
+            fail("%s: %s critical trip %s above %d" % (label, z.path, trips, CRITICAL_MAX_MC))
+        else:
+            ok("%s: %s shuts down at %d C" % (label, z.path, trips[0] // 1000))
+    if len(zones) < 4:
+        fail("%s: only %d thermal zones" % (label, len(zones)))
+    gpus = [n for n in dt.nodes if n.path == "/soc/" + GPU_NODE]
+    if not gpus:
+        fail("%s: no GPU node /soc/%s, so its state is unknown" % (label, GPU_NODE))
+    elif dt.enabled(gpus[0]):
+        fail("%s: the GPU is enabled. SYS and GPU can pass the 1.5 A of DCDC1, see firmware/BRINGUP.md section 9" % label)
+    else:
+        ok("%s: the GPU is off" % label)
+
+
 def check_dedicated(nl):
     print("\n--- dedicated pads (USB, HDMI)")
     for pad, peers, series, fets in DEDICATED:
@@ -873,7 +915,9 @@ def main():
     funcs = parse_pinctrl(a.pinctrl)
     print("pinctrl driver: %d pins with functions" % len(funcs))
     for dtb in a.dtb:
-        check_dt(nl, DT(dtb, a.dtc), os.path.basename(dtb), funcs)
+        dt = DT(dtb, a.dtc)
+        check_dt(nl, dt, os.path.basename(dtb), funcs)
+        check_power(dt, os.path.basename(dtb))
     check_dedicated(nl)
     check_ddr(nl, a.reference_ddr, None)
     check_defconfig(nl, a.defconfig, a.dot_config or a.defconfig, a.axp_spl)

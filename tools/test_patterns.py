@@ -38,7 +38,7 @@ def test_classified_assembly_coverage():
     assert len(set(spacing["evaluated_refs"])) == spacing["checked"] >= 162
     assert set(cfg.land_patterns["Yageo RC0201"].parts) <= set(spacing["evaluated_refs"])
     assert "U3" in spacing["evaluated_refs"]
-    assert len(spacing["pairs"]) <= 39
+    # tools/test_assembly_6l.py judges the pairs.
 
 
 def test_typec_retention_slots_and_mask_spacing():

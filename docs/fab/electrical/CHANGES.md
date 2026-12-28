@@ -13,7 +13,7 @@ JLC assembly stock checked 27 Dec 2026. Evidence is in `TABLES.md`, which descri
 | B5 | SW1 RESET, SW2 FEL, TP2-TP16 |
 | R1-R7 | All applied. New references: C44, CS16-CS19, CE1, CW28/CW29 (not fitted) |
 | R8 | J1 has +5V on 1, 12, 23 (1.2 A rated) and nine GND contacts; +3V3 moved from 13 to 9. Table in `firmware/BRINGUP.md`. No switch on this board |
-| Nice to have | RH2/RH4 1.8k applied. RE2 1.21k was applied, then **reverted to 1.33k** (3 A ceiling kept). Extra VDD_CPU bulk, larger VBUS TVS and lower-resistance inductors not applied |
+| Nice to have | RH2/RH4 1.8k applied. RE2 1.21k was applied, reverted to 1.33k, and is now **1.27k** (3 A ceiling kept). Extra VDD_CPU bulk, larger VBUS TVS and lower-resistance inductors not applied |
 | Scope | Ethernet, line audio, composite video removed: ED16, ED18, RS2 gone; unused U1 pins left open as on the Kononenko board. VCC_EPHY, VCC_TV and AC_AVCC stay powered |
 
 DDC with these values: 4.6 V / 1.8k + 2.9 V / 10k = 2.85 mA nominal against the 3 mA I2C sink; about 3.0 mA at 5.25 V and 1 %.
@@ -59,7 +59,7 @@ B4 is the only blocker that a schematic edit alone does not close.
 |---|---|---|---|
 | One more bulk capacitor on VDD_CPU | 10 uF 0402, or 22 uF 0603 | C15525 / C59461 (already on BOM) | Closer to the reference boards |
 | RH2, RH4 -> 1.8k | 0201 1 % | Not checked | Puts DDC inside 1.5-2.0k. Total becomes about 3.3 mA with R2 applied, so R2 comes first |
-| RE2 -> 1.21k: **rejected**, RE2 stays 1.33k | RTT011331FTH | C166360 (48264) | 1.21k gives 2.76 A nominal but up to 3.13 A (11 % eFuse error, 1 % and 200 ppm/K resistor), above a 3 A source. 1.33k gives 2.51 A nominal, 2.85 A at most |
+| RE2 1.33k -> **1.27k, applied 28 Dec** | RC0201DR-071K27L, Yageo, 0.5 % | C851667 (3929 on 28 Dec) | 2.63 A nominal, 2.30 to 2.96 A (11 % eFuse error, 0.5 % and 200 ppm/K resistor over 60 K). 1.33k gave 2.18 to 2.85 A. 1.21k stays rejected: up to 3.13 A, above a 3 A source. JLC has no 1 % part in this value (9 pieces of C367491, the rest 0), so the 0.5 % part is used. A 1 % part would also stay under the ceiling, at 2.98 A |
 | Stronger VBUS TVS at ED2 | Not selected | - | Present part is rated 1 A |
 | Lower-resistance LP1-LP3 (<= 30 mOhm) | None found in 2520 | - | Guidance only |
 
@@ -82,18 +82,40 @@ Parts below are in JLC assembly stock on 27 Dec 2026. The layout must be synced 
 
 ### Lands: Y3 and RE2 use the makers' drawings
 - Y3: new footprint `lcsc:OSC_Epson_TG-3541CE` from Epson TG-3541CE rev 3.0 p3. End lands 0.7 x 0.9 mm at x +/-1.55 mm, the rest 0.4 x 0.9 mm, rows at y +/-1.0 mm. The EasyEDA land had all lands 0.4 x 1.0 mm, end lands at +/-1.40 mm and rows at +/-1.13 mm. The two disagree by 0.13 to 0.20 mm, so no land can follow both.
-- RE2: `lcsc:R_Yageo_RC0201`, which has the lands RALEC gives for RTT01 0201 (gap 0.3, span 1.0, width 0.4 mm). The EasyEDA land had centres at +/-0.24 mm instead of +/-0.325 mm.
+- RE2: `lcsc:R_Yageo_RC0201`, the land of Yageo's mounting guide. RE2 is a Yageo RC0201 since 28 Dec. The EasyEDA land had centres at +/-0.24 mm instead of +/-0.325 mm.
 - Assembly: every EasyEDA pad centre of Y3 falls inside the Epson land with the same number at 0 degrees and at no other quarter turn, so the JLC placement angle does not change. `tools/test_lands_6l.py` checks this and both footprints.
 
 ### 5 W load case: no headroom at 150 mOhm
 Nothing changed on the schematic and the case still fails in the supply gate.
 - Case: a 5.0 V source, 150 mOhm from source to +5V, 5 W used by the board at 80 % converter efficiency (6.25 W), and 0.567 A of external load (USB host port 0.5 A, HDMI 5 V 0.055 A, bleeders). The load, efficiency and path are engineering cases, not measurements.
-- Result: 1.892 A and 4.716 V on +5V, **34 mV under** the 4.75 V that USB 2.0 asks of a high-power host port. Current is not the problem: the eFuse limit is 2.18 A at worst. At 100 mOhm the case passes with 63 mV.
+- Result: 1.892 A and 4.716 V on +5V, **34 mV under** the 4.75 V that USB 2.0 asks of a high-power host port. Current is not the problem: the eFuse limit is 2.30 A at worst. At 100 mOhm the case passes with 63 mV.
 - Limits: the path must stay below 0.133 Ohm for 5 W, or the board below 4.18 W at 150 mOhm. The eFuse alone is 28 to 45 mOhm, so cable and connector get about 88 mOhm.
-- Can the loads occur together? Yes. The budgets in `rea/critical.json` add up to 5.9 W: CPU 1.8, +3V3 1.9 (Wi-Fi transmit 0.32 A, SD 0.2 A), SYS and GPU 1.0, DRAM 0.95, IO and +1V8 0.3 W. A download to the SD card with the display on and a USB device attached uses all of them. The Wi-Fi and SD figures are peaks. The H616 figures are assumed, because Allwinner publishes none (data sheet p35).
-- CPU cap: scaling the CPU budget with frequency and voltage squared from 1512 MHz at 1.1 V, **1008 MHz** at 0.95 V saves about 0.9 W. The 5 W case then becomes 4.1 W and passes with a few mV. 1104 MHz saves 0.7 W and does not pass. Speed grade 4 needs 1.02 V at 1008 MHz and saves 0.8 W, which is not enough either. The voltages are from the mainline Linux file sun50i-h616-cpu-opp.dtsi.
-- With every load at its peak the cap alone is not enough (about 5.0 W). Use a short, thick cable or a source set to 5.1 V, and measure +5V at TP2 under load on the first board.
-- The cap is a proposal. It is not in the firmware.
+- Can the loads occur together? Yes, and nothing on the board or in the firmware separates them.
+- Loads used: the Allwinner H616 Hardware Design Guide V1.0 section 1.4.2 (PDF p9) gives 1.8 A for the CPU and 1.6 A at 0.94 V for SYS plus GPU. The CPU current is taken at 1.1 V, 1512 MHz: 1.98 W, scaled with frequency and voltage squared. SYS and GPU 1.50 W, +3V3 1.88 W (Wi-Fi transmit 0.32 A, SD 0.2 A), DRAM 0.95 W and IO plus +1V8 0.3 W (both assumed). USB 0.5 A and HDMI as above, 80 % efficiency.
+- **CPU cap 1008 MHz** in the board device tree. The voltages are from sun50i-h616-cpu-opp.dtsi.
+
+| Highest CPU clock | Useful load | +5V at 150 mOhm | Input current | +5V at 100 mOhm | Path that still gives 4.75 V |
+|---|---|---|---|---|---|
+| 1512 MHz, 1.10 V | 6.61 W | 4.648 V | 2.35 A, **above** the lowest eFuse limit of 2.30 A | 4.770 V | 108 mOhm |
+| 1200 MHz, 1.05 V | 6.07 W | 4.672 V | 2.19 A | 4.785 V | 116 mOhm |
+| 1008 MHz, 0.95 V | 5.62 W | 4.690 V | 2.06 A | 4.797 V | 122 mOhm |
+| 1008 MHz, 1.02 V (speed grade 4) | 5.77 W | 4.684 V | 2.11 A | 4.793 V | 120 mOhm |
+| 480 MHz, 0.90 V (lowest) | 5.05 W | 4.714 V | 1.91 A | 4.812 V | 132 mOhm |
+
+- **No CPU cap holds 4.75 V at 150 mOhm.** Even at 480 MHz it needs SYS below 0.63 W (0.67 A), and no source gives SYS without the GPU. The path must be 120 mOhm or less. The eFuse takes 28 to 45 mOhm, so cable and connectors get 75 mOhm. Or the source must be set to 5.1 V.
+- **A 5.1 V supply passes at its nominal voltage and fails at the low end of its tolerance.** Published source: Raspberry Pi 15W USB-C Power Supply, product brief of April 2024, p3 (https://datasheets.raspberrypi.com/power-supply/15w-usb-c-power-supply-product-brief.pdf): +5.1 V, 3.0 A, load regulation +/-5 %, line regulation +/-2 %. All loads at peak, cap on, 150 mOhm from the plug to +5V:
+
+| Supply voltage at the plug | +5V, 5.62 W (0.95 V CPU) | +5V, 5.77 W (speed grade 4) | Input current | Path that still gives 4.75 V |
+|---|---|---|---|---|
+| 5.1 V, nominal | 4.795 V | 4.789 V | 2.03 / 2.07 A | 168 mOhm |
+| 5.06 V | 4.753 V | 4.747 V | 2.04 / 2.09 A | 149 mOhm |
+| 4.845 V, load regulation -5 % | **4.527 V** | **4.521 V** | 2.12 / 2.16 A | 46 mOhm |
+| 4.743 V, load and line regulation -7 % | **4.420 V** | **4.413 V** | 2.16 / 2.20 A | none |
+
+- So the brief does not support a 4.75 V floor, and **no waiver is applied**. The case still fails. The brief does not say whether its tolerance holds at the plug or before the 1.5 m cable. The input current stays under the lowest eFuse limit in every row. The 1.50 W for SYS and GPU is counted in full although the GPU is off, because no source gives SYS alone.
+- What would settle it: a supply specified at 5.07 V or more at its plug at 2.1 A, or the measured SYS current of `firmware/BRINGUP.md` section 9 and a measured path.
+- With the guide's 1 A for DRAM and 0.3 A for the 1.8 V and IO supplies as well, the input is about 2.4 A and no cap keeps it under 2.30 A. That table is for boards with more memory. Measure +5V at TP2 and the input current on the first board.
+- Temperature, model of TABLES.md section 5: the SoC may use 1.92 W at 25 C air and 1.48 W at 40 C for 110 C. The 60 and 70 C trips slow the CPU to 480 MHz (0.42 W). With about 0.53 W for the DRAM interface that leaves 0.97 W and 0.53 W for SYS and GPU. At the 1.50 W of the guide the junction would pass 110 C even then (128 C and 143 C), so the critical trip shuts the board down. It is now 105 C: 110 C less the +/-5 C sensor error above 100 C (data sheet).
 
 ## Conditions, not schematic changes
 - Supply: a 5 V / 3 A USB-C source. Never feed the header or FPC +5V while relying on board protection.

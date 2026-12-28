@@ -142,7 +142,7 @@ Then `boot.scr` drives WL_REG_ON/BT_REG_ON low, sleeps 1 s and boots `/Image` wi
 2. Stress from FEL, no OS needed (DRAM is initialised by the SPL only): 
    `sunxi-fel spl out/u-boot-sunxi-with-spl.bin`, then loop: `head -c 67108864 /dev/urandom > p; sunxi-fel write 0x40000000 p;
    sunxi-fel read 0x40000000 67108864 q; cmp p q` for offsets 0x40000000 + n x 64 MiB up to 0x5fffffff.
-3. In Linux: `memtester 400M 5`, plus a CPU+GPU+USB load while watching the +1V35 rail with the scope.
+3. In Linux: `memtester 400M 5`, plus a CPU+USB load while watching the +1V35 rail with the scope.
 4. Training. `CONFIG_DRAM_SUNXI_TPR10=0xf83438` makes SPL run all four steps at every boot. Bits, from
    `arch/arm/include/asm/arch-sunxi/dram_sun50i_h616.h`:
 
@@ -208,12 +208,49 @@ patches, for the first picture. Those patches were read, not built or run here. 
   nothing attached and 5 V within about 0.2 s of attaching a device (TUSB320 ID goes low, Q2 turns on, U4 TPS22950 switches).
   U-Boot: `usb start; usb tree`. Linux: `lsusb`, `dmesg`. Both plug orientations (CC1/CC2) must work.
 - USB3 (FPC J1 pins 3/4) and USB2 (pins 5/6): 5 V on pins 1, 12 and 23, unswitched. Needs an FPC breakout with a 500 mA switch per port; same tests.
-- Current limits: U4 ILIM R45 1.5 k, U5 ILIM; verify a 0.5 A load on USB1 does not brown out +5V.
+- Current limits: U6 (input) 2.30 to 2.96 A with RE2 1.27 k, U4 ILIM R45 1.5 k, U5 ILIM; verify a 0.5 A load on USB1 does not brown out +5V.
 
-## 9. Automatic checks
+## 9. Power limits in the device tree
+
+| Limit | Value | Why | Read it on the board |
+|---|---|---|---|
+| CPU clock cap | **1008 MHz** | The highest clock that every speed grade has. With all loads at their peak it draws 2.1 A from 5.0 V. 1416 MHz and more pass 2.30 A, the lowest limit of the input eFuse U6, which then drops +5V. Numbers: `docs/fab/electrical/CHANGES.md` | `cat /sys/devices/system/cpu/cpufreq/policy0/cpuinfo_max_freq` gives 1008000 |
+| Shutdown temperature | **105 C** for CPU, GPU, VE and DDR | The H616 allows 110 C and its sensor is +/-5 C above 100 C. Linux powers off at this trip. The CPU slows down from 60 C on | `grep . /sys/class/thermal/thermal_zone*/trip_point_*_temp` shows 105000 four times and no 110000 |
+| GPU | **off** | SYS and GPU can pass the 1.5 A of DCDC1, next section | `cat /proc/device-tree/soc/gpu@1800000/status` gives `disabled` |
+
+They are in `u-boot/dts/sun50i-h616-tau-zero.dts`. `check_pins.py` fails the build if the cap, a shutdown trip or the GPU disable is
+missing or looser, or if a thermal zone or its sensor is disabled. They hold only while Linux runs with this device tree. Do not raise the clock to make a benchmark pass: read the
+input current first.
+
+### GPU: measure, then enable
+
+The device tree keeps the GPU off. Allwinner's guide gives 1.6 A at 0.94 V for SYS and GPU together, and DCDC1 of the AXP313A is
+rated 1.5 A. SYS alone is not published, so it is measured here. The pass limits below are 10 % under the rating because the method
+is only that good. Do sections 1 to 8 first.
+
+Setup:
+- Bench supply at TYPEC1 with a current reading, set so that **TP2 (+5V) reads 5.0 V**. Meters on TP2 and TP8 (VDD_SYS).
+- DCDC1 current from the voltage across its inductor LP1: 10 k from LP1 pad 1 (the switching side) to a 1 uF capacitor whose other
+  end is on TP8. The millivoltmeter across the capacitor then reads the mean drop, current times the resistance of LP1 (40 mOhm at most).
+- Calibrate: note the reading, hang 1.8 ohm 1 W from TP8 to GND (0.5 A at 0.9 V), note it again. Resistance of LP1 = change in V / load current.
+  Repeat with LP1 warm. Copper gains 0.4 % per kelvin.
+
+| Step | Do | Pass | If not |
+|---|---|---|---|
+| 1 | GPU off, CPU idle: DCDC1 current, input current, TP8 | TP8 0.81 to 0.99 V | stop |
+| 2 | GPU off, all at once for 30 min: `memtester`, four CPU loads, Wi-Fi `iperf3`, SD read, USB copy. Note the highest DCDC1 current, **I_SYS** | I_SYS under 1.0 A, so that 0.35 A is left for the GPU | leave the GPU off |
+| 3 | Switch the GPU on for one boot, at the U-Boot prompt: `load mmc 0:1 ${fdt_addr_r} /dtb/allwinner/sun50i-h616-tau-zero.dtb; fdt addr ${fdt_addr_r}; fdt set /soc/gpu@1800000 status okay`, then load `/Image` and `booti` as in `boot.scr` | `dmesg` shows panfrost and no fault | leave it off |
+| 4 | GPU load only, off screen: `glmark2-es2-drm --off-screen` in a loop, 10 min | DCDC1 under **1.35 A**, TP8 at least 0.81 V | leave it off |
+| 5 | Steps 2 and 4 together, 30 min, at the warmest air the product is meant for | DCDC1 under 1.35 A, TP8 at least 0.81 V, input under **2.29 A** (lowest eFuse limit), +5V on TP2 at least 4.75 V with the real supply and cable, every zone in `/sys/class/thermal/thermal_zone*/temp` under 95000 | leave it off |
+
+Then enable it for good. That is a decision with the five readings in `docs/fab/electrical/TABLES.md`: set `status = "okay"` in the `&gpu`
+node of `u-boot/dts/sun50i-h616-tau-zero.dts`, change the GPU rule in `check_power()` of `check_pins.py`, which rejects it until then, and run `build.sh`. One board shows only itself: repeat step 5 on a second one before a batch.
+There is no lower GPU clock to fall back on: mainline v7.4 has no GPU operating points for this chip.
+
+## 10. Automatic checks
 
 - `build.sh` runs `check_pins.py` against the schematic netlist (kicad-cli export) and fails the build on any mismatch.
-- `tests/test_check_pins.sh` mutates the device tree, defconfig and netlist (21 cases) and requires each to be rejected.
+- `tests/test_check_pins.sh` mutates the device tree, defconfig and netlist (32 cases) and requires each to be rejected.
 
 ## FPC connector J1 (24 contacts, 0.5 mm, 0.4 A per contact)
 

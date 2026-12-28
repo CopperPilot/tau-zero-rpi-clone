@@ -39,7 +39,7 @@ def test_switch_limits_and_capacitors():
     protection.check(board, feet, CFG.protection, CFG.dc_drop, result, CFG.supply)
     devices = result.metrics["protection"]["devices"]
     assert set(devices) == {"U4", "U5", "U6"}
-    assert 2.18 < devices["U6"]["min_A"] < 2.19 and 2.84 < devices["U6"]["max_A"] < 2.85 < CFG.supply.source_A
+    assert 2.29 < devices["U6"]["min_A"] < 2.30 and 2.96 < devices["U6"]["max_A"] < 2.97 < CFG.supply.source_A
     assert devices["U4"]["min_A"] > .5055 + .039 and devices["U5"]["max_A"] < .5
     assert devices["U5"]["local"]["U5.B1"]["nominal_uF"] == 10
     caps = GateResult("mlcc", "electrical", "Fitted bias screen")

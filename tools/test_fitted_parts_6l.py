@@ -1,6 +1,9 @@
 """Keep independent source tables separate from schematic generation inputs."""
 import json
+import shutil
 from pathlib import Path
+
+import pytest
 
 from rea_hardware import fab, kicad
 from rescope import parts
@@ -199,6 +202,35 @@ def test_manifest_faces_and_dots_follow_the_board():
 
     stale = [name for name, (old, new) in sync_profiles.update().items() if old != new]
     assert not stale, f"run tools/rescope/sync_profiles.py: {stale}"
+
+
+def rotations(root):
+    pcb = root / "hardware" / (parts.STEM + ".kicad_pcb")
+    return fab.jlc_rotations(root, pcb.stem, kicad.load_board(pcb).footprints, pcb)
+
+
+def test_placement_export_finds_the_angle_of_every_part():
+    """rea-hw fab stopped at UD1 on a layout whose SoC, DRAM and radio had changed face: the pad map still had the old faces."""
+    assert len(rotations(parts.ROOT)) >= 60, "run tools/rescope/sync_profiles.py"
+
+
+def test_a_part_that_changed_face_stops_the_export_until_the_map_is_synced(tmp_path):
+    from rescope import sync_profiles
+
+    shutil.copytree(parts.ROOT / "rea", tmp_path / "rea")
+    shutil.copytree(parts.ROOT / "hardware", tmp_path / "hardware")
+    for name, (_, new) in sync_profiles.update(tmp_path).items():
+        (tmp_path / "rea" / name).write_text(json.dumps(new))
+    good = rotations(tmp_path)
+    path = tmp_path / "rea" / (parts.STEM + ".jlc-pads.json")
+    pads = json.loads(path.read_text())
+    item = next(i for i in pads.values() if "UD1" in i["refs"])
+    item["bottom_refs"] = [] if item.get("bottom_refs") else ["UD1"]
+    path.write_text(json.dumps(pads))
+    with pytest.raises(ValueError, match="UD1"):
+        rotations(tmp_path)
+    path.write_text(json.dumps(sync_profiles.update(tmp_path)[path.name][1]))
+    assert rotations(tmp_path) == good and "UD1" in good
 
 
 def test_cec_bias_pin_identity_and_placement_mark():

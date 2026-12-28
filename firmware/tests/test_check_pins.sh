@@ -49,6 +49,18 @@ dts_case "DRAM rail range off (1.50 V)"     's/regulator-(min|max)-microvolt = <
 dts_case "pin bank PG on the wrong rail"    's/vcc-pg-supply = <&reg_vcc3v3>/vcc-pg-supply = <\&reg_dldo1>/' "vcc-pg-supply"
 dts_case "uart5 function typo (uart6)"      's/function = "uart5"/function = "uart6"/' "no function"
 dts_case "spi1 dropped from device tree"    '/^&spi1 \{/,/^\};/ s/status = "okay"/status = "disabled"/' "has no device-tree binding"
+dts_case "CPU cap removed"                  '/delete-node\/ opp-1512000000/d' "highest CPU clock"
+dts_case "critical trip back at 110 C"      '/^&cpu_critical/,/^\};/ s/<105000>/<110000>/' "critical trip"
+dts_case "CPU table without its 1008 MHz clock" 's/delete-node\/ opp-1032000000/delete-node\/ opp-1008000000/' "highest CPU clock"
+dts_case "critical trips left at the included 110 C" '/^&(cpu|gpu_temp|ve_temp|ddr_temp)_critical \{/,/^\};/d' "critical trip"
+dts_case "GPU enabled"                      '/^&gpu \{/,/^\};/ s/status = "disabled"/status = "okay"/' "the GPU is enabled"
+dts_case "GPU node deleted"                 '/^&gpu \{/,/^\};/d; $a \/delete-node\/ &gpu;' "no GPU node"
+dts_case "GPU without a status, so on by default" '/^&gpu \{/,/^\};/ s/status = "disabled";/\/delete-property\/ status;/' "the GPU is enabled"
+dts_case "CPU thermal zone disabled"       '$a / { thermal-zones { cpu-thermal { status = "disabled"; }; }; };' "cpu-thermal is disabled"
+dts_case "all thermal zones disabled"       '$a / { thermal-zones { status = "disabled"; }; };' "cpu-thermal is disabled"
+dts_case "thermal sensor disabled"          '$a \&ths { status = "disabled"; };' "its sensor"
+dts_case "CPU zone without its sensor"      '$a / { thermal-zones { cpu-thermal { \/delete-property\/ thermal-sensors; }; }; };' "its sensor"
+dts_case "CPU thermal zone deleted"         '$a / { thermal-zones { \/delete-node\/ cpu-thermal; }; };' "no cpu-thermal zone"
 
 defcase() { # name sed needle
     sed -E "$2" "$DEF" > "$W/m.defconfig"; cmp -s "$DEF" "$W/m.defconfig" && { echo "FAIL  $1 (sed no-op)"; failn=$((failn+1)); return; }

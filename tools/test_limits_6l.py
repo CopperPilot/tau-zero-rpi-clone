@@ -2,10 +2,12 @@
 from dataclasses import replace
 import json
 import math
+import shutil
 
 import pytest
+from shapely import LineString
 
-from rea_hardware import routing
+from rea_hardware import hispeed, pours, routing
 from rea_hardware.gates import ddr
 
 from rescope import ddr_limits, limits, make_critical, process_checks
@@ -16,19 +18,135 @@ OLD = json.loads(limits.BASELINE.read_text())
 
 
 def test_no_limit_is_looser_without_a_waiver():
-    loose = [r for r in limits.compare(OLD, limits.current()) if r[3] == "looser" and r[0] not in limits.waived()]
-    assert not loose, loose
+    assert not limits.failures(OLD, limits.current())
 
 
 @pytest.mark.parametrize("name, value", [
     ("groups.DDR_CTRL.tolerance_mm", 50.), ("ddr.ck_pn", 2.), ("ddr.dqs_pn", 2.), ("ddr.space_other", 3.), ("ddr.ck_leads_dqs", 0.),
-    ("ddr.supply_ref_ok", 1.), ("dc_drop.DRAM.available_mV", 36.), ("reference.max_gap_mm", 5.), ("supply.bus_floor_V", 3.),
+    ("dc_drop.DRAM UD1.B2.available_mV", 36.), ("reference.max_gap_mm", 5.), ("supply.bus_floor_V", 3.),
     ("usb.USB1.min_coupling", .01), ("sections.tolerance", .4), ("mlcc.vbat.minimum_uF", .067), ("process.slot_ring_mm", .1),
-    ("bodies.C85923.minimum_gap_mm", .01), ("feedback.SD.limits_V", [1, 9]), ("startup.oscillator.min_ns", 0)])
+    ("bodies.C85923.CS13.minimum_gap_mm", .01), ("feedback.SD.limits_V", [1, 9]), ("startup.oscillator.min_ns", 0)])
 def test_a_loosened_limit_is_seen(name, value):
     now = limits.current()
     now[name] = {**now[name], "value": value}
-    assert [r[0] for r in limits.compare(OLD, now) if r[3] == "looser"] == [name]
+    assert limits.failures(OLD, now) == [(name, OLD[name]["value"], value, "looser")]
+
+
+HEAD = "| # | Limit | Old | New | Source | Measured | Risk |\n|---|---|---|---|---|---|---|\n"
+ROW = "| 10 | The floor (`supply.bus_floor_V`) | 4.75 | 4.4 | a source | 4.5 V | a risk |\n"
+DOC = "# Title\nIntro.\n\n"
+
+
+@pytest.mark.parametrize("name, text, waives", [
+    ("accepted", DOC + HEAD + ROW, True),
+    ("value in backticks", DOC + HEAD + ROW.replace("| 4.4 |", "| at least `4.4` V |"), True),
+    ("states a tighter value", DOC + HEAD + ROW.replace("| 4.4 |", "| 4.5 |"), False),
+    ("states no value", DOC + HEAD + ROW.replace("| 4.4 |", "| lower |"), False),
+    ("no source", DOC + HEAD + ROW.replace("a source", " "), False),
+    ("too few cells", DOC + HEAD + "| 10 | `supply.bus_floor_V` |\n", False),
+    ("draft number", DOC + HEAD + ROW.replace("| 10 |", "| D2 |"), False),
+    ("superscript number", DOC + HEAD + ROW.replace("| 10 |", "| \u00b2 |"), False),
+    ("name in another column", DOC + HEAD + ROW.replace("(`supply.bus_floor_V`)", "").replace("a source", "`supply.bus_floor_V`"), False),
+    ("escaped pipe shifts the columns", DOC + HEAD + ROW.replace("The floor (`supply.bus_floor_V`)", "a \\| b").replace("4.75", "`supply.bus_floor_V`"), False),
+    ("wildcard", DOC + HEAD + ROW.replace("supply.bus_floor_V", "supply.*"), False),
+    ("rejected", DOC + HEAD + ROW.replace("The floor", "REJECTED. The floor"), False),
+    ("rejected in the risk column", DOC + HEAD + ROW.replace("a risk", "Rejected 28 Dec"), False),
+    ("after the table", DOC + HEAD + "\nText\n" + ROW, False),
+    ("second table", DOC + HEAD + "\nProposals, NOT applied\n\n" + HEAD + ROW, False),
+    ("drafts, heading 1", DOC + "# Drafts, NOT applied\n" + HEAD + ROW, False),
+    ("drafts, heading 2", DOC + HEAD + "\n## Drafts, NOT applied\n" + HEAD + ROW, False),
+    ("drafts, heading 3", DOC + "### Drafts, NOT applied\n" + HEAD + ROW, False),
+    ("drafts, indented heading", DOC + " ## Drafts, NOT applied\n" + HEAD + ROW, False),
+    ("drafts, underlined heading", DOC + "Drafts, NOT applied\n---\n" + HEAD + ROW, False),
+    ("comment", DOC + HEAD + "<!--\n" + ROW + "-->\n", False),
+    ("whole table in a comment", DOC + "<!--\n" + HEAD + ROW + "-->\n", False),
+    ("open comment", DOC + "<!--\n" + HEAD + ROW, False),
+    ("code", DOC + "```\n" + HEAD + ROW + "```\n", False)])
+def test_only_an_accepted_row_waives_and_only_its_own_value(name, text, waives, tmp_path, monkeypatch):
+    now = limits.current()
+    now["supply.bus_floor_V"] = {**now["supply.bus_floor_V"], "value": 4.4}
+    (tmp_path / "docs").mkdir()
+    (tmp_path / "docs/WAIVERS.md").write_text(text)
+    monkeypatch.setattr(limits, "ROOT", tmp_path)
+    assert ("supply.bus_floor_V" not in {r[0] for r in limits.failures(OLD, now)}) == waives
+
+
+def test_the_waivers_of_this_board():
+    assert limits.waived() == {"ddr.supply_ref_ok": 1.0}
+
+
+def profile_with(edit):
+    changed = json.loads(json.dumps(CFG))
+    edit(changed)
+    assert changed != CFG
+    return [(r[0], r[3]) for r in limits.failures(OLD, limits.current(changed))]
+
+
+@pytest.mark.parametrize("edit, gone", [
+    (lambda d: d["usb"].pop(2), "usb.USB2."), (lambda d: d["evidence"].remove("usb1-eye"), "evidence.usb1-eye"),
+    (lambda d: d["supply"]["cases"].pop(1), "supply.3 W at 150 mOhm."), (lambda d: d["mlcc"]["requirements"].pop("CU4"), "mlcc.CU4."),
+    (lambda d: d["dc_drop"]["cases"][0]["budgets"].pop(6), "dc_drop.CPU U1.H8."), (lambda d: d["startup"]["relations"].pop(3), "startup."),
+    (lambda d: d["groups"].pop(2), "groups.DDR_DQS1.")])
+def test_a_removed_limit_fails(edit, gone):
+    found = profile_with(edit)
+    assert found and all(kind == "gone" and name.startswith(gone) for name, kind in found)
+
+
+def test_one_loosened_row_among_equals_is_seen():
+    """Rows with the same name used to overwrite each other, so only the last ball or part counted."""
+    def ball(d):
+        next(b for b in d["dc_drop"]["cases"][0]["budgets"] if b["name"] == "CPU U1.H8")["available_mV"] = 60.
+    assert profile_with(ball) == [("dc_drop.CPU U1.H8.available_mV", "looser")]
+    assert profile_with(lambda d: d["bodies"]["C12"].update(minimum_gap_mm=.05)) == [("bodies.C85923.C12.minimum_gap_mm", "looser")]
+    assert profile_with(lambda d: d["groups"][3]["nets"].remove("DDR_A7")) == [("groups.DDR_CA.DDR_A7", "gone")]
+    with pytest.raises(ValueError, match="twice"):
+        profile_with(lambda d: d["usb"].append(d["usb"][0]))
+
+
+@pytest.mark.parametrize("edit, row", [
+    (lambda d: d["supply"].update(limit_A=9), ("supply.limit_A", "looser")),
+    (lambda d: d["supply"].update(source_V=6), ("supply.source_V", "looser")),
+    (lambda d: d["land_patterns"].pop("Epson TG-3541CE"), ("lands.Epson TG-3541CE", "gone")),
+    (lambda d: d["land_patterns"]["Yageo RC0201"]["lands"]["1"].update(size=[.2, .2]), ("lands.Yageo RC0201", "looser")),
+    (lambda d: d["land_patterns"]["Yageo RC0201"].update(tolerance_mm=.025), ("lands.Yageo RC0201", "looser")),
+    (lambda d: d["land_patterns"]["Yageo RC0201"]["parts"].pop("RE2"), ("land_part.RE2", "gone")),
+    (lambda d: d["local_routes"]["U4.C2-R45.1"].update(max_mm=11.), ("local_routes.U4.C2-R45.1.max_mm", "looser")),
+    (lambda d: d["local_routes"].pop("U4.C2-R45.1"), ("local_routes.U4.C2-R45.1.max_mm", "gone")),
+    (lambda d: d["clamps"].update(max_contact_mm=50.), ("clamps.max_contact_mm", "looser")),
+    (lambda d: d["clamps"].update(max_return_mm=10.), ("clamps.max_return_mm", "looser")),
+    (lambda d: d["clamps"]["branches"].popitem(), ("clamps./Dual USB-C Power and Data, Status LEDs/TYPEC2_CC2", "gone")),
+    (lambda d: d.update(clamps={}), ("clamps.max_contact_mm", "gone")),
+    (lambda d: d["plane_paths"]["DP40_15_16"].update(min_width_mm=.03), ("plane_paths.DP40_15_16.min_width_mm", "looser")),
+    (lambda d: d["plane_paths"]["DP40_15_16"].update(net="GND"), ("plane_paths.DP40_15_16.net", "looser")),
+    (lambda d: d.update(plane_paths={}), ("plane_paths.CS13_1V8.min_width_mm", "gone")),
+    (lambda d: d["protection"]["switches"]["U6"].update(gain_A=33.), ("protection_model.U6", "looser")),
+    (lambda d: d["package_keepouts"].pop("TF1"), ("package_keepouts.TF1", "gone")),
+    (lambda d: d["bodies"]["C12"].update(size_mm=[.1, .1]), ("body.C12", "looser")),
+    (lambda d: d["dc_drop"]["cases"][0]["currents_A"]["+5V"].update({"U4.B1": .1}), ("dc_load.+5V", "looser")),
+    (lambda d: d["mlcc"]["parts"]["C15525"].update(rated_V=63), ("mlcc_part.C15525", "looser")),
+    (lambda d: d["clock_paths"]["WL_LPO"]["error_ppm"].update(stability=0), ("clock.model", "looser")),
+    (lambda d: d["protection"]["paths"]["USB host 500 mA"]["loads_A"].update({"TYPEC2.A4B9": .1}), ("protection.USB host 500 mA.load_A", "looser")),
+    (lambda d: d["feedback"]["U3"].update(max_delta_K=6), ("feedback_model.U3", "looser")),
+    (lambda d: d["pin_tables"].popitem(), None)])
+def test_every_section_of_the_profile_is_watched(edit, row):
+    found = profile_with(edit)
+    assert found if row is None else row in found, found
+
+
+def test_a_new_ball_or_part_is_held_to_its_family():
+    now = limits.current()
+    now["bodies.C85923.C999.minimum_gap_mm"] = dict(value=.05, sense="min")
+    now["dc_drop.CPU U1.Z9.available_mV"] = dict(value=60., sense="max")
+    assert {(r[0], r[3]) for r in limits.failures(OLD, now)} == {
+        ("bodies.C85923.C999.minimum_gap_mm", "looser"), ("dc_drop.CPU U1.Z9.available_mV", "looser")}
+
+
+def test_removal_list_names_only_what_is_gone():
+    names = limits.removed()
+    assert len(names) >= 30 and not names & limits.current().keys() and names <= OLD.keys()
+    # An entry for a limit that is still there would let it go later without a word.
+    assert ("usb.USB0.skew_ps", OLD["usb.USB0.skew_ps"]["value"], OLD["usb.USB0.skew_ps"]["value"], "listed as removed") in \
+        limits.failures(OLD, limits.current(), names | {"usb.USB0.skew_ps"})
 
 
 @pytest.fixture(scope="module")
@@ -164,3 +282,50 @@ def test_drill_edge_and_ball_gap(copper):
 def test_process_of_this_board(copper):
     result = process(copper)
     assert result.status in ("PASS", "WARN"), result.findings
+
+
+def rect(layer, x0, y0, x1, y1):
+    points = " ".join(f"(xy {x:.4f} {y:.4f})" for x, y in ((x0, y0), (x1, y0), (x1, y1), (x0, y1)))
+    return (f'(zone (net 0) (net_name "") (layers "{layer}") (hatch edge 0.5) (connect_pads (clearance 0)) (min_thickness 0.1) '
+            '(keepout (tracks allowed) (vias allowed) (pads allowed) (copperpour not_allowed) (footprints allowed)) '
+            f'(fill (thermal_gap 0.5) (thermal_bridge_width 0.5)) (polygon (pts {points})))')
+
+
+@pytest.fixture(scope="module")
+def supply_track(board):
+    """The longest DDR track that has only a +1V35 plane next to it and no plane error, with the layer of that plane. Reset is
+    static and not judged. The planes differ between the layouts, so nothing here names a layer."""
+    copper = pours.load(PCB)
+    faults = {f.where for f in ddr_limits.screen(board).findings if f.severity == "error" and ("plane" in f.message or "antipad" in f.message)}
+    found = []
+    for side in ("F.Cu", "B.Cu"):
+        layer, = hispeed.reference_layers(board.st, side)
+        plane = copper.reference(layer, frozenset({"+1V35_VCC_DRAM"}), None, True).buffer(-.4)
+        found += [(s, layer) for s in board.segs if s.layer == side and s.net.startswith("DDR_") and s.net not in {"DDR_RST_N", *faults}
+                  and s.length and plane.covers(LineString([s.a, s.b]))]
+    return max(found, key=lambda row: row[0].length)
+
+
+@pytest.mark.parametrize("fault, message", [
+    ("none", None), ("gap", "no solid GND"), ("slot", "no solid GND"), ("split", "no solid GND"), ("joined antipads", "joined antipads")])
+def test_supply_plane_must_be_unbroken(supply_track, tmp_path, fault, message):
+    """Waiver 2: +1V35 may be the reference, but a break in it under the track fails. KiCad refills each planted board."""
+    s, layer = supply_track
+    x, y = (s.a[0] + s.b[0]) / 2, (s.a[1] + s.b[1]) / 2
+    via = '(via (at {:.4f} {:.4f}) (size 0.35) (drill 0.2) (layers "F.Cu" "B.Cu") (net "GND"))'
+    planted = {"none": "", "gap": rect(layer, x - .3, y - .3, x + .3, y + .3), "slot": rect(layer, x - .08, y - 1.5, x + .08, y + 1.5),
+               "split": rect(layer, x - .08, y - 40, x + .08, y + 40),
+               "joined antipads": "\n".join(via.format(x, y + d) for d in (-.42, 0, .42))}[fault]
+    pcb = tmp_path / PCB.name
+    pcb.write_text(PCB.read_text().rstrip().removesuffix(")") + planted + "\n)\n")
+    for suffix in (".kicad_pro", ".kicad_dru"):
+        shutil.copy(PCB.with_suffix(suffix), tmp_path)
+    found = [f.message for f in ddr_limits.screen(ddr.load(pcb), pcb).findings if f.severity == "error" and f.where == s.net
+             and ("plane" in f.message or "antipad" in f.message)]
+    assert not found if message is None else any(message in m for m in found), found
+
+
+def test_only_the_dram_rail_may_replace_gnd(board):
+    zone = next(z for z in board.zones if z[1] == "+1V35_VCC_DRAM")
+    other = replace(board, zones=[*board.zones, (zone[0], "+1V5_VCC_DDR", *zone[2:])])
+    assert "+1V5_VCC_DDR" in errors(ddr_limits.screen(other), "Waiver 2 is for")

@@ -1,0 +1,195 @@
+[
+ {
+  "reason": "The memory is the DDR3L K4B4G1646E. These are balls of the LPDDR4 package H9HCNNN8KUMLHR. The DDR3L supply balls have their own rows.",
+  "names": [
+   "bodies.C2912103.UD1.minimum_gap_mm",
+   "dc_drop.DRAM UD1.A4.available_mV",
+   "dc_drop.DRAM UD1.A9.available_mV",
+   "dc_drop.DRAM UD1.AA10.available_mV",
+   "dc_drop.DRAM UD1.AA3.available_mV",
+   "dc_drop.DRAM UD1.AA5.available_mV",
+   "dc_drop.DRAM UD1.AA8.available_mV",
+   "dc_drop.DRAM UD1.AB4.available_mV",
+   "dc_drop.DRAM UD1.AB9.available_mV",
+   "dc_drop.DRAM UD1.B10.available_mV",
+   "dc_drop.DRAM UD1.B3.available_mV",
+   "dc_drop.DRAM UD1.B5.available_mV",
+   "dc_drop.DRAM UD1.B8.available_mV",
+   "dc_drop.DRAM UD1.D1.available_mV",
+   "dc_drop.DRAM UD1.D12.available_mV",
+   "dc_drop.DRAM UD1.D5.available_mV",
+   "dc_drop.DRAM UD1.D8.available_mV",
+   "dc_drop.DRAM UD1.F10.available_mV",
+   "dc_drop.DRAM UD1.F3.available_mV",
+   "dc_drop.DRAM UD1.F5.available_mV",
+   "dc_drop.DRAM UD1.F8.available_mV",
+   "dc_drop.DRAM UD1.H1.available_mV",
+   "dc_drop.DRAM UD1.H12.available_mV",
+   "dc_drop.DRAM UD1.H5.available_mV",
+   "dc_drop.DRAM UD1.H8.available_mV",
+   "dc_drop.DRAM UD1.K1.available_mV",
+   "dc_drop.DRAM UD1.K10.available_mV",
+   "dc_drop.DRAM UD1.K12.available_mV",
+   "dc_drop.DRAM UD1.K3.available_mV",
+   "dc_drop.DRAM UD1.N10.available_mV",
+   "dc_drop.DRAM UD1.N12.available_mV",
+   "dc_drop.DRAM UD1.N3.available_mV",
+   "dc_drop.DRAM UD1.R12.available_mV",
+   "dc_drop.DRAM UD1.R5.available_mV",
+   "dc_drop.DRAM UD1.R8.available_mV",
+   "dc_drop.DRAM UD1.U10.available_mV",
+   "dc_drop.DRAM UD1.U3.available_mV",
+   "dc_drop.DRAM UD1.U5.available_mV",
+   "dc_drop.DRAM UD1.U8.available_mV",
+   "dc_drop.DRAM UD1.W1.available_mV",
+   "dc_drop.DRAM UD1.W12.available_mV",
+   "dc_drop.DRAM UD1.W5.available_mV",
+   "dc_drop.DRAM UD1.W8.available_mV"
+  ]
+ },
+ {
+  "reason": "DDR3L has no 1.8 V core supply, so VDD1 is not on the board.",
+  "names": [
+   "dc_drop.VDD1 UD1.F1.available_mV",
+   "dc_drop.VDD1 UD1.F12.available_mV",
+   "dc_drop.VDD1 UD1.G4.available_mV",
+   "dc_drop.VDD1 UD1.G9.available_mV",
+   "dc_drop.VDD1 UD1.T4.available_mV",
+   "dc_drop.VDD1 UD1.T9.available_mV",
+   "dc_drop.VDD1 UD1.U1.available_mV",
+   "dc_drop.VDD1 UD1.U12.available_mV",
+   "startup.dram-vdd1.min_ns",
+   "startup.dram-vdd2.min_ns"
+  ]
+ },
+ {
+  "reason": "Power-up steps of LPDDR4. The ddr3-* rows hold the DDR3L steps.",
+  "names": [
+   "startup.tinit0.max_ns",
+   "startup.tinit0.min_ns",
+   "startup.tinit1.min_ns",
+   "startup.tinit2.min_ns",
+   "startup.tinit3.min_ns",
+   "startup.tinit4.min_ns",
+   "startup.tinit5.min_ns"
+  ]
+ },
+ {
+  "reason": "Eye checks of LPDDR4. The six evidence.ddr3l-* rows ask for the same six on DDR3L.",
+  "names": [
+   "evidence.lpddr4-ca-hold",
+   "evidence.lpddr4-ca-setup",
+   "evidence.lpddr4-read-hold",
+   "evidence.lpddr4-read-setup",
+   "evidence.lpddr4-write-hold",
+   "evidence.lpddr4-write-setup"
+  ]
+ },
+ {
+  "reason": "The bus is 16 bits wide. Bytes 2 and 3 and their strobes are not connected.",
+  "names": [
+   "groups.DDR_BYTE2.DDR_DM2",
+   "groups.DDR_BYTE2.DDR_DQ16",
+   "groups.DDR_BYTE2.DDR_DQ17",
+   "groups.DDR_BYTE2.DDR_DQ18",
+   "groups.DDR_BYTE2.DDR_DQ19",
+   "groups.DDR_BYTE2.DDR_DQ20",
+   "groups.DDR_BYTE2.DDR_DQ21",
+   "groups.DDR_BYTE2.DDR_DQ22",
+   "groups.DDR_BYTE2.DDR_DQ23",
+   "groups.DDR_BYTE2.impedance_ohm",
+   "groups.DDR_BYTE2.max_vias",
+   "groups.DDR_BYTE2.tolerance_mm",
+   "groups.DDR_BYTE3.DDR_DM3",
+   "groups.DDR_BYTE3.DDR_DQ24",
+   "groups.DDR_BYTE3.DDR_DQ25",
+   "groups.DDR_BYTE3.DDR_DQ26",
+   "groups.DDR_BYTE3.DDR_DQ27",
+   "groups.DDR_BYTE3.DDR_DQ28",
+   "groups.DDR_BYTE3.DDR_DQ29",
+   "groups.DDR_BYTE3.DDR_DQ30",
+   "groups.DDR_BYTE3.DDR_DQ31",
+   "groups.DDR_BYTE3.impedance_ohm",
+   "groups.DDR_BYTE3.max_vias",
+   "groups.DDR_BYTE3.tolerance_mm",
+   "groups.DDR_DQS2.DDR_DQS2_N",
+   "groups.DDR_DQS2.DDR_DQS2_P",
+   "groups.DDR_DQS2.diff_impedance_ohm",
+   "groups.DDR_DQS2.max_vias",
+   "groups.DDR_DQS2.tolerance_mm",
+   "groups.DDR_DQS3.DDR_DQS3_N",
+   "groups.DDR_DQS3.DDR_DQS3_P",
+   "groups.DDR_DQS3.diff_impedance_ohm",
+   "groups.DDR_DQS3.max_vias",
+   "groups.DDR_DQS3.tolerance_mm"
+  ]
+ },
+ {
+  "reason": "LPDDR4 command nets. DDR3L has separate address and command nets, and all of them are in DDR_CA or DDR_CTRL. CKE is one net in DDR_CA.",
+  "names": [
+   "groups.DDR_CA.DDR_CA0",
+   "groups.DDR_CA.DDR_CA1",
+   "groups.DDR_CA.DDR_CA2",
+   "groups.DDR_CA.DDR_CA3",
+   "groups.DDR_CA.DDR_CA4",
+   "groups.DDR_CA.DDR_CA5",
+   "groups.DDR_CA.DDR_CS0",
+   "groups.DDR_CA.DDR_CS1",
+   "groups.DDR_CKE.DDR_CKE0",
+   "groups.DDR_CKE.DDR_CKE1",
+   "groups.DDR_CKE.impedance_ohm",
+   "groups.DDR_CKE.max_vias",
+   "groups.DDR_CKE.tolerance_mm",
+   "groups.DDR_CTRL.DDR_ODT0",
+   "groups.DDR_CTRL.DDR_ODT1"
+  ]
+ },
+ {
+  "reason": "U60, the bare CYW43438, was replaced by the module AP6212 (UW1). Its core supply, sleep clock buffer and local capacitors are inside the module.",
+  "names": [
+   "bodies.C106225.RW6.minimum_gap_mm",
+   "bodies.C106227.RW8.minimum_gap_mm",
+   "bodies.C1705.CW2.minimum_gap_mm",
+   "bodies.C2951523.U60.minimum_gap_mm",
+   "bodies.C365953.L3.minimum_gap_mm",
+   "bodies.C368809.CW3.minimum_gap_mm",
+   "bodies.C368809.CW6.minimum_gap_mm",
+   "bodies.C76993.CW4.minimum_gap_mm",
+   "bodies.C76993.CW5.minimum_gap_mm",
+   "bodies.C85923.CW7.minimum_gap_mm",
+   "mlcc.CW6.bias_V",
+   "mlcc.CW6.bounded.aging",
+   "mlcc.CW6.bounded.signal",
+   "mlcc.CW6.bounded.thermal",
+   "mlcc.CW6.max_tolerance",
+   "mlcc.CW6.minimum_rating_V",
+   "mlcc.CW6.minimum_uF",
+   "mlcc.CW6.stress.aging",
+   "mlcc.CW6.stress.signal",
+   "mlcc.CW6.stress.thermal",
+   "startup.sdio-core.min_ns"
+  ]
+ },
+ {
+  "reason": "R18 was the 0 ohm link from BT_ENABLE to the BT_REG_ON ball of U60. It went with U60.",
+  "names": [
+   "bodies.C106227.R18.minimum_gap_mm"
+  ]
+ },
+ {
+  "reason": "The same reference now has another part number. The new row is held to the gap that the old board set for that part number, where it had that number.",
+  "names": [
+   "bodies.C106224.RD1.minimum_gap_mm",
+   "bodies.C106224.RD2.minimum_gap_mm",
+   "bodies.C106227.RD6.minimum_gap_mm",
+   "bodies.C15525.CD2.minimum_gap_mm",
+   "bodies.C155745.RD3.minimum_gap_mm",
+   "bodies.C155745.RD4.minimum_gap_mm",
+   "bodies.C170153.CD11.minimum_gap_mm",
+   "bodies.C170153.CD6.minimum_gap_mm",
+   "bodies.C166360.RE2.minimum_gap_mm",
+   "bodies.C273264.RE2.minimum_gap_mm",
+   "bodies.C85923.CW27.minimum_gap_mm"
+  ]
+ }
+]

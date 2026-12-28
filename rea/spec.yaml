@@ -182,7 +182,7 @@ electrical:
   ddr_rules: micron-tn4113-ddr3
   mcu: Allwinner H616 (TFBGA-284 14x12 mm 0.65 mm pitch, LCSC C5365289; H618 pin-compatible)
   power: 'USB-C 5V power input on TYPEC1 (USB0 OTG/FEL, dual 5.1k Rd pull-downs) -> TPS259470 eFuse (U6, 2.51 A nominal limit,
-    RE2 1.33k) -> +5V. AXP313A PMIC (U2): DCDC1 0.9V VDD-GPU/SYS, DCDC2 0.9-1.1V VDD-CPU, DCDC3 1.35V DDR3L rail +1V35_VCC_DRAM
+    RE2 1.27k) -> +5V. AXP313A PMIC (U2): DCDC1 0.9V VDD-GPU/SYS, DCDC2 0.9-1.1V VDD-CPU, DCDC3 1.35V DDR3L rail +1V35_VCC_DRAM
     (a power net, never a DDR signal role), ALDO1 1.8V AVCC/PLL, DLDO1 3.3V VCC-IO/USB/EPHY. SY8089AAC buck (U3): 3.32V +3V3
     for Wi-Fi, MicroSD, flash and the headers. TPS22950 switches: U4 for USB1 host VBUS on TYPEC2, enabled by U7 (TUSB320LI)
     through Q2, and U5 for HDMI 5V.'
@@ -676,10 +676,10 @@ bom:
 - refs:
   - RE2
   role: Input current limit resistor
-  mpn: RTT011331FTH
-  lcsc: C166360
+  mpn: RC0201DR-071K27L
+  lcsc: C851667
   footprint: lcsc:R_Yageo_RC0201
-  description: RALEC 1.33k 1% 0201
+  description: Yageo 1.27k 0.5% 0201
 - refs:
   - U7
   role: USB-C CC controller for the host port

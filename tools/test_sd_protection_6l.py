@@ -34,7 +34,7 @@ def test_sd_protection_requires_exact_assignment(tmp_path):
 
 
 def test_sd_board_flight_includes_both_clock_legs_and_all_card_data():
-    """Project regression limits only. These omit the card, drivers and series R delay."""
+    """Project limits, 120 ps to the clock and 35 mm of clock. These omit the card, drivers and series R delay."""
     from rea_hardware import route_paths
 
     ref = ("U1.K1", "RS4.2", "RS4.1", "TF1.5")
@@ -43,4 +43,18 @@ def test_sd_board_flight_includes_both_clock_legs_and_all_card_data():
     timing = route_paths.measure(BOARD, group, reference_path=ref, max_skew_ps=120., max_mm={ref: 35.})
     assert timing["passed"], timing
     assert timing["paths"][0]["transitions"] <= 2
-    assert timing["relative_flight"]["span_ps"] <= 136.
+
+
+def test_sd_lengths_of_the_soc_layout_guide():
+    """Allwinner H616 Hardware Design Guide V1.0 section 2.9 (PDF p18): D0-D3 within 500 mil of CLK, and at most
+    300 mil from the CLK ball to its series resistor. CMD has no limit there, the 120 ps above holds it."""
+    from rea_hardware import route_paths, routing
+
+    ref = ("U1.K1", "RS4.2", "RS4.1", "TF1.5")
+    data = [("U1.J3", "TF1.7"), ("U1.J2", "TF1.8"), ("U1.L3", "TF1.1"), ("U1.L2", "TF1.2")]
+    clock, *rows = route_paths.measure(BOARD, [ref, *data], reference_path=ref, max_skew_ps=1e4, max_mm={ref: 1e3})["paths"]
+    off = {pads: round(row["board_mm"] - clock["board_mm"], 2) for pads, row in zip(data, rows, strict=True)}
+    assert max(map(abs, off.values())) < 12.7, off
+    board = routing.load(BOARD)
+    net = next(p.net for p in board.pads if (p.ref, p.num) == ("U1", "K1"))
+    assert sum(t.length for t in board.tracks if t.net == net) <= 7.62
