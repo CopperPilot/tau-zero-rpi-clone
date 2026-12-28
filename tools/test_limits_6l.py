@@ -122,16 +122,12 @@ def test_one_loosened_row_among_equals_is_seen():
     (lambda d: d["protection"]["switches"]["U6"].update(gain_A=33.), ("protection_model.U6", "looser")),
     (lambda d: d["package_keepouts"].pop("TF1"), ("package_keepouts.TF1", "gone")),
     (lambda d: d["bodies"]["C12"].update(size_mm=[.1, .1]), ("body.C12", "looser")),
-<<<<<<< HEAD
     (lambda d: d["dc_drop"]["cases"][0]["currents_A"]["+5V1"].update({"U4.B1": .1}), ("dc_load.+5V1", "looser")),
     (lambda d: d["dc_drop"]["cases"][0]["currents_A"]["+5V"].update({"U8.10": .1}), ("dc_load.+5V", "looser")),
-=======
-    (lambda d: d["dc_drop"]["cases"][0]["currents_A"]["+5V"].update({"U4.B1": .1}), ("dc_load.+5V", "looser")),
     (lambda d: d["dc_drop"]["rails"]["GND"].update(pitch_mm=1.), ("dc_pitch.GND", "looser")),
     (lambda d: d["dc_drop"]["rails"]["+5V"].update(pitch_mm=.151), ("dc_pitch.+5V", "looser")),
     (lambda d: d["dc_drop"]["rails"].pop("+3V3"), ("dc_pitch.+3V3", "gone")),
     (lambda d: d["dc_drop"]["rails"].update({"+5V9": {"pitch_mm": .5, "equipotential": []}}), ("dc_pitch.+5V9", "looser")),
->>>>>>> origin/fab/tau-6l
     (lambda d: d["mlcc"]["parts"]["C15525"].update(rated_V=63), ("mlcc_part.C15525", "looser")),
     (lambda d: d["clock_paths"]["WL_LPO"]["error_ppm"].update(stability=0), ("clock.model", "looser")),
     (lambda d: d["protection"]["paths"]["USB host 500 mA"]["loads_A"].update({"TYPEC2.A4B9": .1}), ("protection.USB host 500 mA.load_A", "looser")),
