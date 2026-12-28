@@ -25,7 +25,7 @@ def test_limit_is_unchanged():
     def groups(node):
         if isinstance(node, dict):
             if "tolerance_mm" in node:
-                yield node["name"], node["tolerance_mm"]
+                yield node.get("name"), node["tolerance_mm"]
             node = list(node.values())
         for item in node if isinstance(node, list) else ():
             yield from groups(item)
