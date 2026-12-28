@@ -18,8 +18,9 @@ and constant-power loads. At full load it gives 4.665 V on +5V, the separate DC 
 | Start, nominal | up in 8.7 ms, then dips to 4.72 V while U8 and U3 charge their outputs | 0.15 A while +5V rises, then at the limit of U6 for 0.1 ms | inside, if 1, 2 |
 | Start, fastest ramp, 5.355 V, capacitors +20 % | up in 4.9 ms, dips to 5.05 V | 0.35 A, then at the limit for 0.1 ms | inside, if 1, 2 |
 | Start, slowest ramp | up in 25.9 ms, dips to 4.72 V | 0.05 A, then at the limit for 0.1 ms | inside, if 1, 2 |
+| **Start, 48 corners of the assumed numbers**, 4.845 V, lowest limit of U6: efficiency 75 to 95 %, first PMIC rail after 0 to 64 ms, U8 1.7 to 4 A, load idle or half the peak | once up, never under 4.50 V. U8 needs 3.94 V to stay on, U3 3.69 V, the PMIC 3.0 V. +5V1 ends at 5.04 V | at the limit of U6 for a moment | **inside, without 1, 2, 3** |
 | Start with a 100 uF, 0.52 A accessory on J1 | dips to 4.65 V, ends at 4.88 V. ACC_5V ends at 5.01 V | same as nominal | inside, if 1, 2 |
-| All loads to their peak, 4.845 V at the plug, lowest limit of U6 | dips to 4.61 V, ends at 4.665 V | 2.25 A, under the 2.299 A limit | inside by 0.05 A, if 1 |
+| All loads to their peak, 4.845 V at the plug, lowest limit of U6 | dips to 4.61 V, ends at 4.665 V | 2.25 A, under the 2.299 A limit | inside by 0.05 A, if 1. **It holds down to 77 % for the board as a whole; at 76 % U6 limits** |
 | Device attached to TYPEC2 at 60 % / 100 % of the peak, 4.845 V | dips to 4.70 / 4.65 V. +5V1 stays over 5.0 V | under the limit | inside, if 1 |
 | Short on J1, board idle | dips to 4.63 V. +5V1 is back over 4.75 V after 0.07 ms | at the limit for a moment | inside, if 1, 3 |
 | Short on J1, board busy | **falls to about 3.4 V. U8 stops, TYPEC2 and HDMI lose their 5 V. +3V3 leaves regulation** | at the limit | **FAIL**, see below |
@@ -48,10 +49,21 @@ in one 3 A input feeding everything, and a lower U9 limit would cut the 0.52 A a
 |---|---|---|
 | Short on +5V | U6 limits the current, heats up, switches off, and tries again 110 ms after it has cooled (TI TPS259470, SLVSFC9C May 2026, p11, p33, p36) | Repeats until the short is gone. Source sees at most 2.96 A |
 | Short that stays on J1, DP40, TYPEC2 or HDMI | U9, U4, U5 limit after 5 us (TI TPS22950 p6). If they get hot they switch off and on again (p13) | Recovers by itself. Heat of the part and of the copper around it is not calculated |
-| Short on +3V3 | The SY8089 switches off for good, "Short Circuit Protection Latch Off" (p4), when the output is under 40 % after soft start (p6) | **Expected: stays off until the cable is pulled.** Not tested |
+| Short on +3V3, also at J1.9, DP40.1 or .17, which have no switch | U3 is C5187495, SY8089AAC. That is the SY8089, not the SY8089A (SY8089AAAC, p1). After soft start, when the output is under 40 %, it turns both switches off until IN or EN is recycled (p7; p4 "Short Circuit Protection Latch Off"). EN comes from VCC_IO, which stays on | **Stays off until the cable is pulled**, SW1 does not help. Wi-Fi, SD card, flash, VCC_PG and the TYPEC2 control have no supply until then. From the sheet, not tested. Option, not applied: the SY8089A (SY8089AAAC, C78988, same pins, 10041 at JLC on 29 Dec) retries by itself, "Hic-cup mode protection" (p1) |
 | Short or overload on a PMIC rail | AXP313A switches off on undervoltage of an output (register 1DH, on by default) | **Expected: needs the cable pulled.** How it restarts is not published |
 | PMIC too hot | Shutdown is off by default (register 1AH bit 1) | No protection until firmware sets it |
 | Output of U8 held low | U8 has no published hiccup time at our settings. Its peak current limit is 4 to 5.75 A in boost (TI TPS63802 p6) | The model limits it to 2.6 A at the output, an estimate |
+
+## What is missing for R4.04 before the order
+| Missing | Can a calculation close it? |
+|---|---|
+| Start does not depend on assumed numbers | **Done 29 Dec**: 48 corners, table above |
+| Full load at 4.845 V: 77 % efficiency for PMIC and U3 together | No. X-Powers publishes no efficiency. SY8089 gives typical values only. **Question for the owner: move to R9?** Input current on the first board under 2.29 A, BRINGUP.md 11.11 |
+| Copper of the final layout in the model | Yes, when the layout is final. **Stays before the order** |
+| How the PMIC restarts after an undervoltage or a slow plug | No, not published. **Question for the owner: move to R9?** 60 of 60 starts after a short loss of power, BRINGUP.md 11.13 |
+| Short on J1 | Decided 29 Dec: the board may reset (TABLES.md section 8 row 14) |
+
+So R4.04 can pass before the order only if the owner moves the second and the fourth line to R9, as for the ten rows of 28 Dec.
 
 ## Open
 
@@ -60,6 +72,6 @@ in one 3 A input feeding everything, and a lower U9 limit would cut the 0.52 A a
 | Order and delay of the AXP313A rails, and U2.4 (DCDC3) at first power | Not published, so nothing before the order can close it. Measure all rails at first power, [DCDC3.md](DCDC3.md) |
 | +5V, +5V1 and the plug current at start, with and without 100 uF on J1 | Oscilloscope on the first board. The efficiency of the AXP313A is not published |
 | Short on J1 at idle and at full load, with the SD card mounted | Test on the first board |
-| Restart after an undervoltage, slow or dirty plug contact | Test. No published timing for the AXP313A |
+| Restart after an undervoltage, slow or dirty plug contact | BRINGUP.md 11.13. No published timing for the AXP313A |
 | Supplies that need longer than our ramp or cut off at a short overload of 0.1 ms | Try several USB-C supplies |
 | Copper of the final layout | The model uses 36 mOhm from the draft layout. Repeat with the final one |

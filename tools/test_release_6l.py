@@ -158,16 +158,22 @@ def commit(folder, **files):
     return sh(folder, "rev-parse", "HEAD")
 
 
-def test_the_pipeline_pin(tmp_path, monkeypatch):
+@pytest.mark.parametrize("bytecode", [True, False])
+def test_the_pipeline_pin(bytecode, tmp_path, monkeypatch):
+    monkeypatch.delenv("PYTHONPYCACHEPREFIX", raising=False)
+    monkeypatch.delenv("PYTHONDONTWRITEBYTECODE", raising=False) if bytecode else monkeypatch.setenv("PYTHONDONTWRITEBYTECODE", "1")
     rea = tmp_path / "rea"
     rea.mkdir()
     sh(rea, "init", "-q")
     (rea / "src/rea_hardware").mkdir(parents=True)
     (rea / "src/rea_hardware/__init__.py").write_text("")
     (rea / "EXPERIMENTS.md").write_text("## v410 x\n## v411 y\n")
+    (rea / ".gitignore").write_text("__pycache__/\n*.pyc\n")       # as in the real one: pipeline() imports the package, which may write bytecode
     head = commit(rea)
     assert ["cannot pass" in p for p in r.pipeline(rea, "v411", head)] == [True]      # another commit than the project's pin
     monkeypatch.setattr(r, "PIN", ("v411", head))
+    assert not list(r.pipeline(rea, "v411", head))
+    assert (rea / "src/rea_hardware/__pycache__").exists() is bytecode
     assert not list(r.pipeline(rea, "v411", head))
     (rea / "part").mkdir()
     assert "not a git checkout" in list(r.pipeline(rea / "part", "v411", head))[0]    # inside another checkout is not one
@@ -176,6 +182,11 @@ def test_the_pipeline_pin(tmp_path, monkeypatch):
     assert any("v410" in p for p in r.pipeline(rea, "v410", head))
     (rea / "src/rea_hardware/new.py").write_text("")
     assert any("local changes" in p for p in r.pipeline(rea, "v411", head))
+    (rea / "src/rea_hardware/new.py").unlink()
+    (rea / "src/rea_hardware/__init__.py").write_text("x = 1\n")
+    assert any("local changes" in p for p in r.pipeline(rea, "v411", head))
+    sh(rea, "checkout", "-q", "--", "src")
+    assert not list(r.pipeline(rea, "v411", head))
     assert list(r.pipeline(tmp_path, "v411", head)) == [f"{tmp_path} is not a git checkout"]
 
 

@@ -83,9 +83,18 @@ class Answers:
         return out
 
     def outside(self, net):
-        """mm of track that is not fully inside a ball field. The pipeline looks at the middle of a segment only."""
-        zone = routing.neck_zone(routing.arrays(self.board))
-        return sum(t.length for t in self.board.tracks if t.net == net and not (zone(*t.a) and zone(*t.b)))
+        """mm of track outside the ball fields. The pipeline looks at the middle of a segment only. Here each segment is cut where it can cross
+        an edge of a field: the fields are boxes round the arrays, so between two cuts it is inside or outside as a whole."""
+        arrays = routing.arrays(self.board)
+        zone, m = routing.neck_zone(arrays), routing.NECK_ZONE_MARGIN
+        edges = [[e for a in arrays for e in (a.bbox[i] - m, a.bbox[i + 2] + m)] for i in (0, 1)]
+        total = 0.
+        for t in self.board.tracks:
+            if t.net == net:
+                way = [q - p for p, q in zip(t.a, t.b)]
+                cuts = sorted({0., 1.} | {c for i in (0, 1) if way[i] for e in edges[i] if 0 < (c := (e - t.a[i]) / way[i]) < 1})
+                total += t.length * sum(v - u for u, v in zip(cuts, cuts[1:]) if not zone(*(p + (u + v) / 2 * d for p, d in zip(t.a, way))))
+        return total
 
     def nets(self, name):
         return [n for n in self.board.nets() if n and hispeed.bare(n) == name]
@@ -153,7 +162,7 @@ class Answers:
             if m := re.match(r"(\w+/\w+): the halves run side by side for only 0% of their length outside the ball field", message):
                 halves = self.pairs.get(m[1], ())
                 seen = [share for mm, share in halves if share is not None]
-                if len(halves) == 2 and len(seen) == 1 and seen[0] >= routing.PAIR_MIN_COUPLED:
+                if len(halves) == 2 and len(seen) == 1 and all(share is not None or not mm for mm, share in halves) and seen[0] >= routing.PAIR_MIN_COUPLED:
                     return True, f"only one half has copper outside the ball fields. {seen[0]:.0%} of it runs beside the other, at least {routing.PAIR_MIN_COUPLED:.0%}"
         if gate == "spacing":
             kinds, good = self.assembled
