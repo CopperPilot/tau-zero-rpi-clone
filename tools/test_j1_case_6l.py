@@ -61,6 +61,7 @@ def strips(tmp_path, width, last=None):
             out.append(f'(segment (start {a} {10 * k}) (end {b} {10 * k}) (width {mm}) (layer "F.Cu") (net "{net}"))')
     path = tmp_path / "strips.kicad_pcb"
     path.write_text("\n".join(out) + "\n)\n")
+    strips.cfg = cfg
     return j1_case.check(routing.load(path), cfg)
 
 
@@ -77,6 +78,19 @@ def test_half_an_ohm_in_the_branch_of_u9_fails(tmp_path):
     result = strips(tmp_path, {}, {"+5V1": mm})
     rows = result.metrics["dc_drop"][j1_case.NAME]["budgets"]
     assert not result.ok and all(230 < r["path_mV"]["+5V1"] < 300 and r["margin_mV"] < -80 for r in rows.values()), rows
+
+
+def test_an_unmeasured_row_fails(tmp_path):
+    """A return this thin makes the solver give up. No result is not a pass."""
+    result = strips(tmp_path, {"GND": .5})
+    assert any("unstable" in f.message for f in result.findings) and not result.metrics["dc_drop"][j1_case.NAME]["budgets"]
+    assert j1_case.verdict(result, profile()) == 1
+    # Neither is a row that is missing without a finding.
+    result = strips(tmp_path, {})
+    cfg = strips.cfg
+    assert j1_case.verdict(result, cfg) == 0
+    del result.metrics["dc_drop"][j1_case.NAME]["budgets"]["5 V J1.12"]
+    assert result.ok and j1_case.verdict(result, cfg) == 1
 
 
 @pytest.mark.parametrize("net, mm", [("J1_5V", .02), ("+5V1", .015)])

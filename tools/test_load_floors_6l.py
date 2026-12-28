@@ -105,6 +105,13 @@ OPEN = "unconnected-(U9-ON-PadA1)"
     (dict(net={"R54.2": "+5V1"}), "R54", "ground"),
     (dict(net={"R54.1": "GND"}), "U9.C2", "only"),
     (dict(net={"R55.1": "Net-(U9-ILIM)"}), "U9.C2", "only"),
+    (dict(net={"U9.C1": "unconnected-(U9-GND-PadC1)"}), "U9.C1", "not on ground"),
+    (dict(net={"U9.A2": "GND"}), "U9.A2", "must be open"),
+    (dict(net={"C51.2": "+5V1"}), "C51", "around"),
+    (dict(net={"R99.1": "+5V1", "R99.2": "J1_5V"}), "R99", "around"),
+    (dict(net={"C50.1": "+3V3"}), "C50.1", "expected +5V1"),
+    (dict(net={"C51.2": "+3V3"}), "C51.2", "not on ground"),
+    (dict(code={"C50": "C15525"}), "C50", "expected C315248"),  # 10 uF 6.3 V
     (dict(edit=lambda s: s.pop("U9")), "U9", "protection"),
     # A resistor that fits in the profile and on the board, but gives the wrong limit.
     (dict(value={"R54": "2k"}, edit=lambda s: s["U9"]["resistor"].update(ohm=2000)), "U9", "below its load"),

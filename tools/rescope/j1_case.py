@@ -60,13 +60,20 @@ def check(board, cfg):
     return result
 
 
+def verdict(result, cfg):
+    """Exit code: 0 only if every row was solved and holds. An unstable solve or a missing row is a failure."""
+    rows = result.metrics["dc_drop"][NAME]["budgets"]
+    return int(not result.ok or any(b.name not in rows or not rows[b.name]["margin_mV"] > 0 for b in cfg.cases[0].budgets))
+
+
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     cli.add_argument("pcb", nargs="?", type=Path, default=BOARD)
     pcb = cli.parse_args().pcb
-    found = check(routing.load(pcb, pcb.with_suffix(".kicad_pro")), current_profile())
+    cfg = current_profile()
+    found = check(routing.load(pcb, pcb.with_suffix(".kicad_pro")), cfg)
     for name, row in found.metrics["dc_drop"][NAME]["budgets"].items():
         print(f"{name:24} {row['margin_mV']:8.1f} mV left of {row['available_mV'] - row['fixed_mV']:.1f}, copper {sum(row['path_mV'].values()):.1f}")
     for f in found.findings:
         print(f"{f.severity.upper()} {f.where}: {f.message}")
-    raise SystemExit(not found.ok)
+    raise SystemExit(verdict(found, cfg))

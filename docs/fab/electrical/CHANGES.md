@@ -174,7 +174,7 @@ New net **+5V1** from a TPS63802 buck-boost. It feeds the switches U4 (TYPEC2), 
 | Load of U8, whole budget on TYPEC2 and J1, HDMI on | 0.584 A at 2.9 W, 0.691 A at 3.5 W, against 1.0 A. 0.5 A on both ports is 1.07 A and 5.6 W, far over the budget | five_volt.py |
 | Heat | 0.33 to 0.39 W in U8 and L3 together. All of it in U8: 32 K over still air (81 K/W), 9 K over the board (23.5 K/W). Limit 125 C | TI p5 |
 | L3 | peak 1.39 A at 4.32 V in, against 5.5 A for -30 % and 4.5 A for +40 K | TI p18 Eq 1 and 2, Murata DFE201612E p1 |
-| eFuse | budget unchanged at 2.9 / 3.2 / 3.5 W. 1 A on J1 now counts 5.7 W, not 5.0, so J1 alone gets 0.52 A at 4.845 V, not 0.58. With U8 1.6 % high the margin is still 0.018 / 0.028 / 0.012 A | five_volt.py |
+| eFuse | budget unchanged at 2.9 / 3.2 / 3.5 W. 1 A on J1 now counts 5.7 W, not 5.0, so J1 alone gets 0.52 A at 4.845 V, not 0.58. Worst margin of the three rows: 0.024 A at 5.1 V, and 0.012 A there with U8 1.6 % high | five_volt.py |
 | Ribbon plugged with power on | +5V1 has only the capacitors behind U8, CP26 (150 uF) is on +5V: 25 uF typical, 10.5 uF in the low corner. 10 uF at the far end: 3.8 V, low corner 2.9 V. TYPEC2 allows 166 mV and HDMI 140 mV of dip, which 0.3 uF uses up in the low corner. U8 refills it in an estimated 0.03 ms. **Fails, so it is forbidden in BRINGUP.md** | charge balance over the bias curves, no help from U8 |
 | Short on J1 | U8 limits the inductor to 4 to 5.75 A in boost, 3.8 A typical in buck: three times the 1.2 A of the contacts. TYPEC2 and HDMI go down with it. At 3.8 A the switches alone lose an estimated 1.2 W, so thermal shutdown at 150 C with a restart 20 K lower is expected. TI describes no other short-circuit mode | TI p6, p12, p16 |
 | Way back into +5V | none: MODE is low, so U8 takes no current back, and with EN low the output is disconnected | TI p6, p13 |
@@ -196,10 +196,12 @@ New net **+5V1** from a TPS63802 buck-boost. It feeds the switches U4 (TYPEC2), 
   - **Power-up with an accessory fitted**: the output rises in 600 us (p7, typical, 1 uF load), so 10 uF take about 0.07 A. 100 uF take about 0.7 A or the limit, for less than 1 ms. U4 and U5 come on later, so U8 has
     1.05 A at most. It can give an estimated 2.6 A in boost at 4.32 V in, so TYPEC2 and HDMI stay over their minimum. TI guarantees no rise time. These are typical figures.
   - **Plugging with power on is still forbidden**: the limit acts after 5 us (p6), 10 uF through 54 mOhm are full in an estimated 2 us.
-  - **Short on J1**: 0.54 to 0.99 A and up to 5 W in U9, which cycles between 170 and 150 C (p7, p12). TYPEC2 and HDMI stay up. If the rest of the board is at its peak, the 5 W are over the 2.9 W budget and U6 can still trip.
-  - **Voltage pushed into J1**: with +5V1 off at most 38 uA pass (p7). With +5V1 on, blocking starts at VOUT 44 mV over VIN or about 0.9 A (p7, p14). Below that the current **does reach +5V1**, TYPEC2 and HDMI,
-    but not +5V. Accessories must not feed J1.
-  - **Checks**: `load_floors.py` now also fails if a pin of J1, TYPEC2, HDMI1, DP40 or a switch input is on the wrong 5 V net, if a switch has the wrong resistor, an open enable, a limit at or below its load, or U9 a limit over 1.2 A.
+  - **Short on J1**: 0.54 to 0.99 A and up to 5 W in U9, which cycles between 170 and 150 C (p7, p12). A hard short can collapse +5V1, so TYPEC2 and HDMI, for about 5 us before U9 reacts (p6).
+    If the rest of the board is at its peak, the 5 W are over the 2.9 W budget: U6 can trip, the whole board loses power, and U6 tries again every 110 ms (SLVSFC9C, tRST) until the short is removed.
+  - **Voltage pushed into J1**: blocking starts at VOUT 44 mV over VIN or about 0.9 A (p7, p14). Below that the current **does reach +5V1**, TYPEC2 and HDMI,
+    but not +5V. TI's 38 uA (p7) hold for a switch that is off. Here ON is tied to VIN: if the
+    board loses power while J1 is fed, U9 can stay on and hold +5V1 up. Up to 5.25 V breaks no limit, above that TYPEC2 is out of specification, above 6 V parts can be damaged. Accessories must not feed J1.
+  - **Checks**: `load_floors.py` now also fails if a pin of J1, TYPEC2, HDMI1, DP40 or a switch input is on the wrong 5 V net, if a switch has the wrong resistor, an open enable or ground, FLT not open, the wrong capacitor (a 6.3 V part has another code), a part around the switch, a limit at or below its load, or U9 a limit over 1.2 A.
 - **Each load has its own minimum at its own pin** (`tools/rescope/load_floors.py`, sources in `rea/critical-limits.json`, section load_floors). A load without a sourced minimum fails.
   Decision of 28 Dec: 4.75 V is a USB port limit, so it follows the port to +5V1. No waiver. If TYPEC2 is ever put on +5V again, 4.75 V applies there again.
 

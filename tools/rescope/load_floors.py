@@ -97,7 +97,8 @@ def problems(net, tab, volts, capacitors):
 
 
 def switch_faults(net, code, value, guard):
-    """[(pin or part, message)] for each port switch: its part, its limit resistor, its enable, and its limit against its load.
+    """[(pin or part, message)] for each port switch: its part, its limit resistor, its enable, its ground, its open FLT, its capacitors, a part around
+    it, and its limit against its load. A part code stands for its value and rating, so a 6.3 V capacitor at the input fails here.
     ``net`` {pin: net}, ``code`` and ``value`` {ref: text} come from the schematic, ``guard`` is rea/protection-6l.json."""
     out = []
     pins = lambda name: {p for p, n in net.items() if n == name}  # noqa: E731
@@ -121,6 +122,21 @@ def switch_faults(net, code, value, guard):
                 out.append((pin, f"enable on {net.get(pin)}, expected {name}"))
             if name.startswith("unconnected-") or len(pins(name)) < 2:
                 out.append((pin, "enable is open"))
+        for pin in sw.unused:
+            if len(pins(net.get(pin))) != 1:
+                out.append((pin, f"on {net.get(pin)}, must be open"))
+        colds = [cap.cold for cap in sw.local.values()]
+        for pin in [sw.ground, *colds]:
+            if net.get(pin) != "GND":
+                out.append((pin, f"on {net.get(pin)}, not on ground"))
+        for pin, cap in sw.local.items():
+            part = cap.hot.split(".")[0]
+            if net.get(cap.hot) != net.get(pin):
+                out.append((cap.hot, f"on {net.get(cap.hot)}, expected {net.get(pin)}"))
+            if code.get(part) != cap.lcsc:
+                out.append((part, f"{code.get(part)} fitted, expected {cap.lcsc}"))
+        for part in sorted({p.split(".")[0] for p in pins(net.get(sw.vin))} & {p.split(".")[0] for p in pins(net.get(sw.vout))} - {ref}):
+            out.append((part, f"leads around {ref}, from {net.get(sw.vin)} to {net.get(sw.vout)}"))
         if limit["min_A"] <= load:
             out.append((ref, f"lowest limit {limit['min_A']:.3f} A is at or below its load of {load:.3f} A"))
         if ref in CONTACTS_A:

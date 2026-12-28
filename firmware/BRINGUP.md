@@ -295,15 +295,19 @@ Tabs 25 and 26 are GND.
 - **Nothing on the board enforces this budget.** Above it U6 may reach its limit (2.30 to 2.96 A, by part). It then holds the current, +5V falls, U6 heats up,
   switches off and tries again after about 0.1 s (TI SLVSFC9C). The whole board loses power and resets, and a write to the SD card may be lost.
 - The 3.3 V pins also have limits of their own: J1 pin 9 carries at most 0.4 A, and U3 has 1.4 A left of its 2 A. The power budget ends first, at 0.67 A.
-  Calculated with `tools/rescope/five_volt.py` (margin to the lowest eFuse limit at least 0.02 A), not measured.
+  Calculated with `tools/rescope/five_volt.py` not measured. The margin to the lowest eFuse limit is 0.024 A at the worst row, 5.1 V, and 0.012 A there if U8 regulates 1.6 % high.
+  Between two rows use the lower one.
 - **Voltage at pins 1, 12 and 23: at least 4.75 V** (USB 2.0 7.2.1, host port). They run from +5V1, the output of U8, through the switch U9: 4.91 to 5.20 V before the copper.
 - **Current limiter U9** (TPS22950, R54 1.5 k), for the three 5 V pins together: 0.76 A nominal, 0.54 to 0.99 A over parts and temperature. That is over the 0.52 A that J1 may take and under the
   1.2 A of its three contacts. It is on whenever +5V1 is present and has no control from software. On a short it limits, heats up, switches off at about 170 C and tries again by itself.
-  With the rest of the board at full load a short on J1 can still trip U6 and reset the board. Do not test a short on purpose.
+  A hard short can still pull +5V1 down, and with it TYPEC2 and HDMI, for the 5 us or so that U9 needs. With the rest of the board at full load it can trip U6. The whole board then loses power, and U6 tries again
+  about every 110 ms until the short is removed. Do not test a short on purpose.
 - **Never plug the ribbon, or anything on it, with power on.** U9 needs about 5 us to react, and a 10 uF capacitor on the other side is full before that. It pulls +5V1 to about 3.8 V, and TYPEC2 and HDMI with it.
-  Switch the board off first. An accessory that is fitted before power-on may have up to 100 uF on the 5 V pins. USB devices may be plugged behind the breakout if it has a current-limited switch with a soft start per port.
+  Switch the board off first. An accessory that is fitted before power-on may have up to 100 uF on the 5 V pins. The 120 uF that
+  USB 2.0 section 7.2.4.1 asks of a hub at its downstream ports belong behind the port switches of the breakout, not directly on J1. USB devices may be plugged behind the breakout if it has a current-limited switch with a soft start per port.
 - **Never feed 5 V into J1.** U9 blocks reverse current only from about 44 mV, or 0.9 A. Below that a voltage pushed into J1 reaches +5V1, and with it TYPEC2 and HDMI. It does not reach +5V:
-  U8 passes nothing back with MODE low. More than 6 V destroys U9. With the board off, U9 lets at most 38 uA through.
+  U8 passes nothing back with MODE low. If the board loses power while J1 is fed, U9 can stay on, because its enable is tied to its input, and hold +5V1 up. Up to 5.25 V breaks no limit of a part.
+  Above that TYPEC2 is out of its specification, and above 6 V parts can be damaged.
 - **Voltage at DP40 pins 2 and 4: at least 4.40 V** (open, draft D4 of `docs/WAIVERS.md`), with the plug at 4.845 V or more and the budget kept. They carry +5V behind the eFuse and are not
   regulated: about 4.66 V when the plug is at 4.845 V, less the copper. An accessory that needs 4.75 V must not run from them.
 - The three J1 contacts are rated 1.2 A, so the contacts do not set the budget. Nine GND contacts return it.
