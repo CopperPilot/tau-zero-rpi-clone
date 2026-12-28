@@ -336,3 +336,79 @@ def test_short_uncoupled_pieces_of_a_loose_pair_add_up(tmp_path):
             tracks.append(segment(net, "In2.Cu", round(.06 + i / 1000, 3), (round(x, 3), y), (round(x + .9, 3), y)))
         x += .9
     assert "U_DP / U_DM" in it.refusal(it.write(board(tmp_path, tracks=tracks), tmp_path / "t.txt", SPEC, PROFILE, draft=True))
+
+
+def apart(width, mm=8., good=14.):
+    """The reviewer's pair: ``good`` mm at the right gap, then ``mm`` on each leg alone at ``width``, on both sides."""
+    x = 10 + good
+    tracks = usb([(10, 10), (x, 10)], [(10, 10.27), (x, 10.27)])
+    for net, y0, y1 in (("U_DP", 10, 8), ("U_DM", 10.27, 12.27)):
+        tracks += [segment(net, "In2.Cu", width, (x, y0), (x, y1)), segment(net, "In2.Cu", width, (x, y1), (round(x + mm - 2, 3), y1))]
+    return tracks
+
+
+def group(name, ohm=90.):
+    spec = copy.deepcopy(SPEC)
+    spec["electrical"]["high_speed"][0].update(name=name, diff_impedance_ohm=ohm)
+    return spec, {**PROFILE, "groups": [name, "BYTE"]}
+
+
+def split(tmp_path, tracks, name="USB_DIFF", ohm=90.):
+    m = it.write(board(tmp_path, tracks=tracks), tmp_path / "t.txt", *group(name, ohm), draft=True)
+    return m, (tmp_path / "t.txt").read_text()
+
+
+@pytest.mark.parametrize("name", ["USB_DIFF", "HDMI_TMDS", "DDR_CK", "OTHER"])
+@pytest.mark.parametrize("width", [.05, .30])
+def test_uncoupled_pieces_of_a_mostly_coupled_pair_far_off_are_refused(tmp_path, name, width):
+    """64 % good coupling, then 8 mm per leg at about 134 or 60 ohm. It passed as "keep as drawn"."""
+    m, _ = split(tmp_path, apart(width), name)
+    said = it.refusal(m)
+    assert not m.loose and "U_DP / U_DM" in said and any("alone" in s and f"{width:.4f}" in s for s in m.stray)
+    with pytest.raises(ValueError, match="U_DP / U_DM"):
+        it.write(board(tmp_path, tracks=apart(width)), tmp_path / "x.txt", *group(name))
+    assert not (tmp_path / "x.txt").exists()
+
+
+def test_uncoupled_pieces_near_the_target_pass_and_are_listed_with_their_ohm(tmp_path, monkeypatch, capsys):
+    m, text = split(tmp_path, apart(.12))
+    assert not it.refusal(m)
+    line, = re.findall(r"^  L3 \(In2.Cu\), 90 ohm, width 0.1200.* mm.*$", text[text.index("do not run side by side"):], re.M)
+    assert "U_DP 7.8" in line and "U_DM 7.8" in line and " 96" not in line  # the first .21 mm of each leg are near
+    row, = [s for s in it.summary(m) if "alone" in s]
+    assert "In2.Cu" in row and "0.1200" in row and "about 96.5 ohm" in row and "70 to 110" in row
+
+
+def test_every_width_of_the_uncoupled_pieces_is_named(tmp_path):
+    tracks = apart(.12) + [segment("U_DP", "In2.Cu", .05, (30, 8), (30.6, 8))]
+    m, text = split(tmp_path, tracks)
+    assert re.search(r"width 0.0500: U_DP 0\.6 mm", text) and re.search(r"width 0.1200: U_DP 7\.8 mm, U_DM", text)
+    assert not it.refusal(m)  # under report_length_mm in all
+
+
+def test_uncoupled_pieces_out_of_range_add_up(tmp_path):
+    tracks = apart(.12) + [segment("U_DP", "In2.Cu", .05, (30, 8), (30.6, 8)), segment("U_DP", "In2.Cu", .06, (30.6, 8), (31.2, 8))]
+    assert "1.2 mm" in it.refusal(split(tmp_path, tracks)[0])
+
+
+def test_the_limits_are_those_of_the_sources():
+    """USB 2.0 7.1.6.2 printed p144, HDMI 1.3 Table 4-20, Samsung K4B4G1646E Tables 19 and 23. A change needs another source."""
+    assert it.ALONE["USB"][:2] == (70., 110.) and it.ALONE["HDMI"][:2] == (85., 115.)
+    assert it.DDR_EDGE_PS == pytest.approx(.4 * 1.35 / 12 * 1000)
+    spec = yaml.safe_load((it.ROOT / "rea/spec.yaml").read_text())
+    pairs = [g["name"] for g in spec["electrical"]["high_speed"] if g.get("diff_impedance_ohm")]
+    assert pairs and all(it.interface(n) for n in pairs) and it.interface("OTHER") is None
+
+
+@pytest.mark.parametrize("mm, passes", [(.6, True), (4, False)])
+def test_a_dram_pair_is_judged_by_its_electrical_length(tmp_path, mm, passes):
+    """0.05 mm wide. Short against 45 ps it reflects less than a long line that is 10 % off, which the table allows."""
+    tracks = apart(.11) + [segment("U_DP", "In2.Cu", .05, (30, 8), (30 + mm, 8))]
+    stray = split(tmp_path, tracks, "DDR_CK", 100.)[0].stray
+    assert (stray == []) if passes else ("45 ps edge" in stray[0])
+
+
+def test_an_unknown_interface_has_the_tolerance_of_the_table(tmp_path):
+    """0.105 mm: about 103 ohm for 90. Inside the range of USB, outside +/-10 %."""
+    assert not it.refusal(split(tmp_path, apart(.105))[0])
+    assert "+/-10 %" in it.refusal(split(tmp_path, apart(.105), "OTHER")[0])

@@ -14,6 +14,10 @@ Two tracks of a pair count as coupled wherever they are within three widths (lin
 one spacing for the table, so they are named below it. The impedance is judged step by step at the local spacing, and all pieces outside the
 tolerance are added up per line, however short: report_length_mm of them stops the tool.
 
+Where a pair is coupled over at least half of its length, its pieces that run alone are named below the table by layer, width and length. They have
+the limits of ALONE, which come from the interface and not from the order. The specifications allow more on a short way than JLCPCB's +/-10 %.
+The calculated value is compared, without the tolerance of the factory.
+
 A pair that is coupled over less than half of its length also gets rows for its two tracks alone, and is listed with its share. Two lines that
 do not couple are two single lines of half the target. A row whose calculated impedance is outside the tolerance of line_sections stops the tool too. --draft writes the table anyway, marked as a draft, and never into a zip.
 A draft with a row outside the tolerance still ends with an error.
@@ -40,6 +44,15 @@ ROOT = Path(__file__).resolve().parents[2]
 NAME = "impedance-table.txt"
 HALF = "single-ended, half of a pair"
 STEP_MM = .05
+# Differential impedance of a pair where its two tracks run alone: lowest, highest, source.
+ALONE = {
+    "USB": (70., 110., "USB 2.0 7.1.6.2 p144, through impedance of a high-speed port at a 400 ps edge"),
+    # A source has no limit of its own. This is the one of a sink, for the same line behind the same connector.
+    "HDMI": (85., 115., "HDMI 1.3 Table 4-20 p47, through connection of a sink"),
+}
+# DDR3 states no range. Fastest differential edge of the DRAM (Samsung K4B4G1646E, Tables 19 and 23): 12 V/ns from -0.2 to +0.2 VDDQ at 1.35 V.
+# No figure for the edges of the H616 is known.
+DDR_EDGE_PS = .4 * 1.35 / 12 * 1000
 
 
 def targets(spec, profile):
@@ -127,6 +140,30 @@ def judge(board, cfg, ohm, steps, solve):
     return {k: [max(r[3].values()), r[1], r[2]] for k, r in rough.items()}, out, worst[1]
 
 
+def interface(name):
+    """Interface whose limits a group has, by the first part of its name in rea/spec.yaml."""
+    return next((k for k in (*ALONE, "DDR") if name.split("_")[0] == k), None)
+
+
+def judge_alone(kind, cfg, ohm, pieces):
+    """What is wrong with the uncoupled ``pieces`` [(layer, width, mm, differential ohm, ps/mm)] of one net, or None.
+
+    DDR: a piece whose way there and back is shorter than the edge reflects only that share of it. All pieces outside the tolerance together may
+    reflect no more than a long line at the edge of the tolerance, which the table accepts."""
+    low, high, _ = ALONE.get(kind, (ohm * (1 - cfg.tolerance), ohm * (1 + cfg.tolerance), ""))
+    bad = [p for p in pieces if not low <= p[3] <= high]
+    if not bad:
+        return None
+    layer, w, _, z, _ = max(bad, key=lambda p: abs(p[3] / ohm - 1))
+    mm, worst = sum(p[2] for p in bad), f"worst {layer} {w:.4f}, {z:.1f} for {ohm:g} ohm"
+    if kind == "DDR":
+        back = sum(abs(z - ohm) / (z + ohm) * min(1, 2 * mm * ps / DDR_EDGE_PS) for _, _, mm, z, ps in bad)
+        most = cfg.tolerance / (2 + cfg.tolerance)
+        return f"{mm:.1f} mm alone reflect {100 * back:.1f} % of a {DDR_EDGE_PS:.0f} ps edge, at most {100 * most:.1f} %, {worst}" if back > most else None
+    limit = f"{low:g} to {high:g} ohm" if kind else f"+/-{100 * cfg.tolerance:g} %"
+    return f"{mm:.1f} mm alone outside {limit}, {worst}" if mm >= cfg.report_length_mm else None
+
+
 def ground_gap(board, fills, nets, layer, width):
     """Smallest distance from a run of this width to a ground pour on its own layer."""
     pour = fills.get(layer)
@@ -159,8 +196,9 @@ def measure(pcb, spec, profile):
         raise ValueError(f"Dielectric of the board {[h for h, _ in board.stack.gaps]} differs from rea/spec.yaml {want}")
     fills = filled_planes(sexpr.parse(Path(pcb).read_text()), "GND")
     lines, cfg = targets(spec, profile)
-    rows, short, missing, apart, cache = {}, defaultdict(float), [], 0., {}
-    rough, loose, far = {}, {}, {}
+    rows, short, missing, cache = {}, defaultdict(float), [], {}
+    rough, loose, far, apart, stray = {}, {}, {}, {}, []
+    kinds = {n: interface(g["name"]) for g in spec["electrical"]["high_speed"] if g.get("diff_impedance_ohm") for n in g["nets"]}
 
     def solve(layer, w, gap, mode):
         s = ls.section(board.stack, layer, w, gap, cfg)
@@ -206,7 +244,12 @@ def measure(pcb, spec, profile):
                         bad[nets.index(net)] += mm
                         worst = worst or (layer, w, None, z)
             else:
-                apart += sum(r[3] for r in single)
+                kind, pieces = kinds.get(nets[0]), {n: [] for n in nets}
+                for net, layer, w, mm, _ in single:
+                    z = 2 * solve(layer, w, None, "single")
+                    pieces[net].append((layer, w, mm, z, cache[ls.section(board.stack, layer, w, None, cfg)]["delay_ps_mm"]))
+                    apart.setdefault((board.copper.index(layer), ohm, w), dict(ohm=z, kind=kind, nets=[]))["nets"].append((net, mm))
+                stray += [f"{name}: {n.rsplit('/', 1)[-1]} {said}" for n in nets if (said := judge_alone(kind, cfg, ohm, pieces[n]))]
         else:
             worst = max(((s["layer"], s["geometry"]["width"], None, s["ohm"]) for s in path["sections"]), key=lambda r: abs(r[3] / ohm - 1))
         if max(bad) >= cfg.report_length_mm:
@@ -216,7 +259,7 @@ def measure(pcb, spec, profile):
             g = s["geometry"]
             key = ("differential" if len(nets) == 2 else "single-ended", ohm, board.copper.index(s["layer"]), g["width"], g["pair_gap"])
             add(key, nets, s["length_mm"], s["layer"], s["reference"], s["ohm"], runs[s["layer"], g["width"], g["pair_gap"]])
-    return SimpleNamespace(board=board, rows=dict(sorted(rows.items())), short=dict(sorted(short.items())), missing=missing, apart=apart, cfg=cfg,
+    return SimpleNamespace(board=board, rows=dict(sorted(rows.items())), short=dict(sorted(short.items())), missing=missing, apart=dict(sorted(apart.items())), stray=stray, cfg=cfg,
                            rough=dict(sorted(rough.items())), loose=loose, far=far,
                            open=open_nets(board, sorted({n for nets, _ in lines for n in nets})))
 
@@ -261,7 +304,10 @@ def text(m, spec, draft):
         out += ["", "Pairs coupled over less than half of their length, in the table as two single lines as well:"]
         out += [f"  {' / '.join(n.rsplit('/', 1)[-1] for n in name.split(' / '))}: {100 * share:.0f} % of its length" for name, share in m.loose.items()]
     if m.apart:
-        out += ["", f"Pair tracks that do not run side by side (escapes, length tuning): {m.apart:.1f} mm over both tracks. Keep as drawn."]
+        total = sum(mm for r in m.apart.values() for _, mm in r["nets"])
+        out += ["", f"Pair tracks that do not run side by side (escapes, length tuning): {total:.1f} mm over both tracks. Keep as drawn."]
+        for (c, ohm, w), r in m.apart.items():
+            out.append(f"  {say(names[c])}, {ohm:g} ohm, width {w:.4f}: " + ", ".join(f"{n.rsplit('/', 1)[-1]} {mm:.1f} mm" for n, mm in r["nets"]))
     out += ["", "Stack in the board file, top to bottom (copper / dielectric thickness, Dk):"]
     for i, name in enumerate(names):
         out.append(f"  {say(name)} {st.cu_t[name]:g}" + (f" / {st.gaps[i][0]:g}, {st.gaps[i][1]:g}" if i < len(st.gaps) else ""))
@@ -280,14 +326,18 @@ def outside(m):
 def summary(m):
     far = outside(m)
     return [f"{i:>3} {r['layer']:7} {key[0]} {key[3]:.4f} / {key[4] or '-'}: about {r['ohm']:.1f} ohm calculated, target {key[1]:g}"
-            + (", OUTSIDE the tolerance" if key in far else "") for i, (key, r) in enumerate(m.rows.items(), 1)]
+            + (", OUTSIDE the tolerance" if key in far else "") for i, (key, r) in enumerate(m.rows.items(), 1)] + [
+        f"    {m.board.copper[c]:7} pair alone {w:.4f}: about {r['ohm']:.1f} ohm calculated, target {ohm:g}, "
+        + (f"allowed {ALONE[r['kind']][0]:g} to {ALONE[r['kind']][1]:g}" if r["kind"] in ALONE else "by electrical length" if r["kind"] else
+           f"+/-{100 * m.cfg.tolerance:g} %") + ": " + ", ".join(f"{n.rsplit('/', 1)[-1]} {mm:.1f} mm" for n, mm in r["nets"])
+        for (c, ohm, w), r in m.apart.items()]
 
 
 def refusal(m):
     far = outside(m)
     lines = [f"{name}: {mm:.1f} mm in all outside +/-{100 * m.cfg.tolerance:g} %, worst {w[0]} {w[1]:.4f} / {'-' if w[2] is None else w[2]}, "
              f"{w[3]:.1f} for {ohm / (2 if w[2] is None and ' / ' in name else 1):g} ohm" for name, (mm, ohm, w) in m.far.items()]
-    return "; ".join(([rows] if far and (rows := row_refusal(m, far)) else []) + lines)
+    return "; ".join(([rows] if far and (rows := row_refusal(m, far)) else []) + lines + m.stray)
 
 
 def row_refusal(m, far):
