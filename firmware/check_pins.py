@@ -17,7 +17,8 @@ with dtc, and checks pin by pin:
   6. DDR3 wiring: every H616 DRAM ball goes to the same DRAM ball as in a working reference design;
   7. defconfig-implied pins (R_I2C PMIC bus, UART0 console, SPL SPI NOR and SD pins);
   8. the 5 V tree: every fixed regulator has the input its chip has on the board, and the accessory
-     pins of J1 and the 40-pin header are on the output of their limiter U9;
+     pins of J1 and the 40-pin header are on the output of their limiter U9. Every supply and ground contact
+     of both connectors, the voltages, enable pins, current limit resistors and feedback dividers;
   9. the power limits of the device tree: highest CPU clock 1008 MHz, shutdown at 105 C, GPU off.
 
 Exit status 0 only if every check passes. Warnings do not fail the run.
@@ -457,8 +458,21 @@ REG_CHIPS = {
     "usb1-vbus": ("U4", ("B1", "VIN"), ("B2", "VOUT")),
     "hdmi-5v": ("U5", ("B1", "VIN"), ("B2", "VOUT")),
 }
-# Every 5 V contact for accessories, all behind the limiter U9
-ACC_PINS = [("J1", "1"), ("J1", "12"), ("J1", "23"), ("DP40", "2"), ("DP40", "4")]
+# DT regulator-name -> volts it must have, exactly, as minimum and maximum
+REG_VOLTS = {"vcc-5v": 5.0, "vcc-5v1": 5.05, "acc-5v": 5.0, "vcc-3v3": 3.3, "usb1-vbus": 5.0, "hdmi-5v": 5.0}
+# Feedback divider of the adjustable converters: DT regulator, feedback pin, reference voltage, output net
+FEEDBACK = [("vcc-5v1", ("U8", "4"), 0.5, "+5V1"), ("vcc-3v3", ("U3", "5"), 0.6, "+3V3")]
+# Enable pins that no software controls: directly on a net, or on a divider (net above, ohms up, ohms to GND).
+# U4 waits for the USB-C controller U7, see check_dedicated().
+ENABLES = [("U9", "A1", "+5V1"), ("U5", "A1", "+3V3_VCC_IO"),
+           ("U8", "1", ("+5V", 27e3, 10e3)), ("U3", "1", ("+3V3_VCC_IO", 10e3, 100e3))]
+# Current limits: resistor from the ILIM pin to GND
+CURRENT_LIMITS = [("U9", "C2", 1500), ("U5", "C2", 4700), ("U4", "C2", 1500), ("U6", "9", 1270)]
+# Supply and ground contacts of the accessory connectors. Every other contact is a signal or open.
+CONNECTOR_POWER = {
+    "J1": {"ACC_5V": "1 12 23", "+3V3": "9", "GND": "2 7 8 10 13 19 21 22 24 25 26"},
+    "DP40": {"ACC_5V": "2 4", "+3V3": "1 17", "GND": "6 9 14 20 25 30 34 39"},
+}
 # PMIC output pin -> DT regulator node name -> net
 PMIC_OUT = {"DCDC1": ("dcdc1", "+0V9_VDD_SYS"), "DCDC2": ("dcdc2", "+0V9_VDD_CPU"),
             "DCDC3": ("dcdc3", "+1V35_VCC_DRAM"), "ALDO1": ("aldo1", "+1V8"), "DLDO1": ("dldo1", "+3V3_VCC_IO")}
@@ -634,6 +648,13 @@ def check_dt(nl, dt, label, funcs):
                 label, name, what, reg, REG_NETS.get(reg), ref, pn, fn, nl.pins.get((ref, pn), ("nothing",))[0]))
         if not bad:
             ok("%s: regulator %s = %s, input net %s" % (label, name, ref, REG_NETS[src]))
+    for name, volts in REG_VOLTS.items():
+        if name in regs:
+            lo, hi = [(regs[name][k] or 0) / 1e6 for k in ("min", "max")]
+            if lo != hi or abs(lo - volts) > 1e-6:
+                fail("%s: regulator %s is %s V, expected %.3f V" % (label, name, "%.3f" % lo if lo == hi else "%.3f..%.3f" % (lo, hi), volts))
+            else:
+                ok("%s: regulator %s is %.3f V" % (label, name, lo))
     # pin-bank supplies
     pio = [n for n in dt.nodes if n.props.get("compatible") and "sun50i-h616-pinctrl" in " ".join(strings(n.props["compatible"]))]
     bank_pin = {"pc": "VCC_PC", "pf": "VCC_IO", "pg": "VCC_PG", "ph": "VCC_IO", "pi": "VCC_PI"}
@@ -725,13 +746,51 @@ def check_power(dt, label):
         ok("%s: the GPU is off" % label)
 
 
-def check_accessory_5v(nl):
-    """J1 and the header may only have 5 V from the limiter U9, never from +5V or +5V1 directly."""
-    print("\n--- 5 V pins for accessories")
-    net = REG_NETS["acc-5v"]
-    for ref, pin in ACC_PINS:
-        got = nl.pins.get((ref, pin), ("nothing", ""))[0]
-        (ok if got == net else fail)("accessory 5 V: %s.%s is on %s%s" % (ref, pin, got, "" if got == net else ", expected %s" % net))
+def check_power_wiring(nl):
+    """Connector supply pins, enable pins, current limits and feedback dividers of the netlist."""
+    print("\n--- accessory connectors, enables, current limits")
+    supplies = set(REG_NETS.values()) | {"GND", "/Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS"}
+    for ref, table in CONNECTOR_POWER.items():
+        want = {pin: net for net, pins in table.items() for pin in pins.split()}
+        have = {pin: net for (r, pin), (net, _) in nl.pins.items() if r == ref}
+        bad = 0
+        for pin in sorted(set(want) | set(have), key=int):
+            got = have.get(pin, "nothing")
+            if pin in want and got != want[pin]:
+                fail("connector supply: %s.%s is on %s, expected %s" % (ref, pin, got, want[pin]))
+                bad += 1
+            elif pin not in want and got in supplies:
+                fail("connector supply: %s.%s is on %s, expected a signal or nothing" % (ref, pin, got))
+                bad += 1
+        if not bad:
+            ok("connector supply: %s has %s, and no supply on its other pins" % (
+                ref, ", ".join("%s on %s" % (net, pins.replace(" ", "/")) for net, pins in table.items())))
+
+    def on(ref, pin):
+        return nl.pins.get((ref, pin), ("nothing", ""))[0]
+
+    def resistor(net, other, ohm):
+        return nl.resistor_between(net, lambda n: n == other, ohm * .99, ohm * 1.01)
+    for ref, pin, how in ENABLES:
+        net = on(ref, pin)
+        if isinstance(how, str):
+            good, text = net == how, how
+        else:
+            up, r_up, r_down = how
+            good = net not in supplies and resistor(net, up, r_up) and resistor(net, "GND", r_down)
+            text = "%g ohm to %s and %g ohm to GND" % (r_up, up, r_down)
+        (ok if good else fail)("enable: %s.%s is on %s, wanted %s" % (ref, pin, net, text))
+    for ref, pin, ohm in CURRENT_LIMITS:
+        net = on(ref, pin)
+        good = net not in supplies and resistor(net, "GND", ohm)
+        (ok if good else fail)("current limit: %s.%s on net %s, wanted %d ohm to GND" % (ref, pin, net, ohm))
+    for reg, (ref, pin), vref, out in FEEDBACK:
+        net = on(ref, pin)
+        up = nl.resistor_between(net, lambda n: n == out, 1, 1e6)
+        down = nl.resistor_between(net, lambda n: n == "GND", 1, 1e6)
+        volts = vref * (1 + up[1] / down[1]) if up and down else 0
+        (ok if abs(volts / REG_VOLTS[reg] - 1) <= .01 else fail)("feedback: %s.%s sets %.3f V on %s, device tree %.2f V" % (
+            ref, pin, volts, out, REG_VOLTS[reg]))
 
 
 def check_dedicated(nl):
@@ -955,7 +1014,7 @@ def main():
         dt = DT(dtb, a.dtc)
         check_dt(nl, dt, os.path.basename(dtb), funcs)
         check_power(dt, os.path.basename(dtb))
-    check_accessory_5v(nl)
+    check_power_wiring(nl)
     check_dedicated(nl)
     check_ddr(nl, a.reference_ddr, None)
     check_defconfig(nl, a.defconfig, a.dot_config or a.defconfig, a.axp_spl)

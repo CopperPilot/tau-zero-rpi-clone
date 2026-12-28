@@ -68,6 +68,10 @@ dts_case "HDMI switch fed from +5V"          '/^\treg_hdmi_5v:/,/^\t\};/ s/<&reg
 dts_case "U9 without a vin-supply"           '/^\treg_acc_5v:/,/^\t\};/ { /vin-supply/d; }' "regulator acc-5v vin-supply"
 dts_case "U8 missing from the device tree"   's/regulator-name = "vcc-5v1"/regulator-name = "vcc-5v2"/' "no regulator named 'vcc-5v1'"
 
+dts_case "+5V1 described as 3.3 V"           's/<5050000>/<3300000>/' "regulator vcc-5v1 is 3.300 V"
+dts_case "ACC_5V described as 12 V"          '/^\treg_acc_5v:/,/^\t\};/ s/<5000000>/<12000000>/' "regulator acc-5v is 12.000 V"
+dts_case "ACC_5V with a range up to 12 V"    '/^\treg_acc_5v:/,/^\t\};/ s/max-microvolt = <5000000>/max-microvolt = <12000000>/' "regulator acc-5v is 5.000..12.000 V"
+
 defcase() { # name sed needle
     sed -E "$2" "$DEF" > "$W/m.defconfig"; cmp -s "$DEF" "$W/m.defconfig" && { echo "FAIL  $1 (sed no-op)"; failn=$((failn+1)); return; }
     sed -E "$2" "$FW/out/u-boot.config" > "$W/m.config"   # same edit in the resolved .config
@@ -94,7 +98,13 @@ elif kind == "move":      # move ref.pin from its net to net b   (a = ref.pin)
     for n in root.find("nets"):
         for x in list(n):
             if x.get("ref") == ref and x.get("pin") == pin:
-                n.remove(x); nets[b].append(x)
+                n.remove(x)
+                if b != "-":        # "-": leave the pin open
+                    nets[b].append(x)
+elif kind == "value":     # change the value of part a to b
+    for c in root.find("components"):
+        if c.get("ref") == a:
+            c.find("value").text = b
 t.write(dst)
 PY
     out=$(run "$W/base.dtb" "$DEF" "$W/mnet.xml"); expect "$1" "$3" 1 "$out" $?
@@ -108,4 +118,24 @@ netcase "FPC 5 V contact 12 back on +5V"     "move:J1.12:+5V" "J1.12"
 netcase "header pin 2 back on +5V"           "move:DP40.2:+5V" "DP40.2"
 netcase "header pin 4 on +5V1, past the limiter" "move:DP40.4:+5V1" "DP40.4"
 netcase "limiter U9 fed from +5V"            "move:U9.B1:+5V" "U9.B1"
+netcase "FPC 3.3 V contact on ACC_5V"        "move:J1.9:ACC_5V" "J1.9"
+netcase "header 3.3 V pin 1 on ACC_5V"       "move:DP40.1:ACC_5V" "DP40.1"
+netcase "header 3.3 V pin 17 on ACC_5V"      "move:DP40.17:ACC_5V" "DP40.17"
+netcase "header 3.3 V pin 17 on +5V"         "move:DP40.17:+5V" "DP40.17"
+netcase "header 3.3 V pin 1 open"            "move:DP40.1:-" "DP40.1"
+netcase "header ground pin 6 on +3V3"        "move:DP40.6:+3V3" "DP40.6"
+netcase "FPC signal PC16 on ACC_5V"          "move:J1.16:ACC_5V" "J1.16"
+netcase "header signal pin 29 on +5V1"       "move:DP40.29:+5V1" "DP40.29"
+netcase "FPC unused contact 11 on ACC_5V"    "move:J1.11:ACC_5V" "J1.11"
+netcase "U5 (HDMI) enable on GND"            "move:U5.A1:GND" "U5.A1"
+netcase "U8 (+5V1) enable on GND"            "move:U8.1:GND" "U8.1"
+netcase "U8 enable divider without R52"      "move:R52.1:-" "U8.1"
+netcase "U9 (ACC_5V) enable on GND"          "move:U9.A1:GND" "U9.A1"
+netcase "U3 (+3V3) enable on GND"            "move:U3.1:GND" "U3.1"
+netcase "U9 ILIM open"                       "move:U9.C2:-" "U9.C2"
+netcase "R54 not on U9 ILIM"                 "move:R54.1:-" "U9.C2"
+netcase "R54 470 ohm, higher limit"          "value:R54:470" "U9.C2"
+netcase "U6 input limit resistor open"       "move:RE2.1:-" "U6.9"
+netcase "+5V1 feedback divider changed"      "value:R50:150k" "U8.4"
+netcase "+3V3 feedback divider changed"      "value:R40:68k" "U3.5"
 echo; echo "$pass passed, $failn failed"; [ "$failn" = 0 ]
