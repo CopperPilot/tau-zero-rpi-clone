@@ -85,6 +85,8 @@ Applied on branch fab/schematic. List and reasons: [electrical/CHANGES.md](fab/e
 
 - 28 Dec: checks2 review fixes pushed on fab/checks3 (9ab63f1), re-review running, NOT merged. Close-pair exceptions cut to 8; author's count of failing pairs: 42 of 50 on m1, 30 of 32 on d1. Limits baseline 662 -> 1162. Question put to the reviewer: is `limit_A` 2.507 -> 2.625 A (RE2 1.27k) a loosened limit?
 
+- 28 Dec: **part gaps** (replaces the eight close-pair exceptions and the 0.25 mm floor, which has no source). Orchestrator's measurement on the working H616 reference with our own check: chip-BGA 0.45, chip-QFN 0.49, SoC-DRAM 1.21 mm ([report](fab/assembly-gaps/README.md)). Layout target: chip (inductors included) at least 0.50 mm from BGA and QFN bodies, SoC-DRAM 1.985 as is; every other package pair keeps JLCPCB's table. Waiver line only after review and with final measured values. Pairs under JLCPCB's table now: m1/best2 47, d1/best_sync 32 (rea v409 screen).
+
 ## Schematic findings
 - Applied and merged: Y3 supply slowed with RW22 10k + CW27 1 uF on net WL_LPO_VCC (Epson fastest rise 1 ms/V, +3V3 gives 0.36); CW23 -> 22 uF 10 V C86295; Y3 and RE2 maker lands. Boards must re-sync these.
 - OPEN: 5 W load case fails at 150 mOhm (4.716 V against 4.75 V). A 1008 MHz / 0.95 V CPU cap passes by about 4 mV, but not with every load at peak. Needs a firmware cap (not implemented) and a decision on simultaneous loads.
