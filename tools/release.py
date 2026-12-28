@@ -45,7 +45,7 @@ PIN = ("v411", "1413b4e6e2b55ada1dc682d3160268146438f42c")
 AUDITS = ["power_screen.py", "check_pinmaps.py", "check_hdmi_lands.py hardware", "rescope/make_critical.py --check", "rescope/limits.py",
           "rescope/load_floors.py", "rescope/j1_case.py", "rescope/rail_case.py", "rescope/process_checks.py", "rescope/ddr_limits.py",
           "rescope/data_vias.py", "rescope/ball_vias.py",
-          "rescope/same_net.py", "rescope/antenna.py", "rescope/fb_clearance.py", "rescope/supply_crossing.py", "rescope/u8_capacitors.py", "rescope/bulk_place.py", "rescope/decap_loads.py", "rescope/vref_space.py", "rescope/assembly.py",
+          "rescope/same_net.py", "rescope/antenna.py", "rescope/fb_clearance.py", "rescope/supply_crossing.py", "rescope/u8_capacitors.py", "rescope/bulk_place.py", "rescope/decap_loads.py", "rescope/vref_space.py", "rescope/command_space.py", "rescope/assembly.py",
           "rescope/usb.py", "rescope/control_paths.py", "rescope/local_power.py"]
 STUDIES = ["rescope/rf_sensitivity.py", "rescope/startup_sim.py"]  # figures without a limit: they only have to run
 SILENT = {"check_pinmaps.py"}                                      # prints only what is wrong
@@ -85,7 +85,7 @@ PROVES = {
     "R5.05": ("ec97833479", ["Firmware build", "Firmware pin check*", "Firmware is the recorded one"]),
     "R6.01": ("72b3b9df1f", ["Hard constraints"]),
     "R6.02": ("05d370a657", ["DRC *", "Unconnected *", "check_kicad.py*"]),
-    "R6.03": ("ac6667bcf6", ["ddr_limits.py", "data_vias.py", "vref_space.py", "Gate board.ddr"]),
+    "R6.03": ("ac6667bcf6", ["ddr_limits.py", "data_vias.py", "vref_space.py", "command_space.py", "Gate board.ddr"]),
     "R6.04": ("23de8773cd", ["usb.py", "Gate board.high_speed", "Test suite"]),
     "R6.05": ("6368e48b2b", ["check_hdmi_lands.py", "Gate board.high_speed"]),
     "R6.06": ("b49027b4ae", ["Impedance table"]),

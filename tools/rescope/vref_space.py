@@ -6,29 +6,29 @@ Allwinner H616 Hardware Design Guide V1.0, section 2.4, page 16 of the PDF (prin
     "Vref 走线与其他网络的间距大于 4W": spacing between the Vref trace and other nets greater than 4W. W is the trace width ("W 为线宽", the line above).
 What the guide says and what it leaves open:
 - "Other nets" has no exception. GND and the DRAM supply count like a signal. They are listed apart, because they do not switch.
-- No exception for a ball field or a layer. The length below the limit is given inside and outside the ball fields.
-- It speaks of the trace, not of a pin. So the tracks and vias of DDR_VREF are judged. Its lands (both VREF balls of the DRAM, the divider, its
-  capacitors, the test pad) are measured to the same neighbours and shown, but not judged. The H616 has no VREF pin.
-- Whose width is not said. It is that of the VREF track itself, of each segment. A via counts with the widest VREF track that meets it.
-Neighbours are tracks on the same layer and vias. Foreign lands and pours are not measured: a capacitor has its own GND land beside its VREF land.
+- No exception for a ball field or a layer. A piece of VREF that leaves the ball fields is cut there, each part is judged by itself.
+- It speaks of the trace, not of a pin. So the tracks and vias of DDR_VREF are judged, and its small pours (teardrops). Its lands (both VREF balls of
+  the DRAM, the divider, its capacitors, the test pad) are measured and shown, but not judged. The H616 has no VREF pin.
+- Whose width is not said. It is that of the VREF track itself, of each segment. Anything else counts with the widest VREF track that meets it.
+Neighbours are the tracks, lands and refilled pours of every other net on the same layer, and the vias.
+
+A smaller gap passes only by an accepted row of docs/WAIVERS.md, read in answers.py (Answers.vref). No such row exists. The draft is in
+docs/fab/COMMON_ROWS.md.
 """
 import argparse
 from collections import defaultdict
 from pathlib import Path
-import re
 
-from shapely import LineString, Point, box, shortest_line, unary_union
+from shapely import LineString, Point, STRtree, box, shortest_line, unary_union
 
 from rea_hardware import hispeed, routing
 
 ROOT = Path(__file__).resolve().parents[2]
 BOARD = ROOT / "hardware/tau-zero-rpi-clone.kicad_pcb"
 NET, WIDTHS = "DDR_VREF", 4.0       # the guide's 4W. No softer number of our own
+QUIET = {"GND", "+1V35_VCC_DRAM"}   # the two that do not switch. Every other net, also another supply, is a signal here
 EPS = 1e-4                          # mm. "Greater than": a gap of exactly 4 W does not pass
-
-
-def static(net):
-    return bool(re.search(r"^GND$|^\+|VCC_DRAM$", hispeed.bare(net)))
+OPEN = 1e-6                         # mm2. Smaller remains of a cut are nothing
 
 
 def field(board):
@@ -37,69 +37,98 @@ def field(board):
     return unary_union(boxes).buffer(1, join_style="mitre").buffer(-1, join_style="mitre")
 
 
-def measure(board):
-    """(the nearest place of each neighbour net, the same for the lands, mm of VREF track that is too near). Nearest is in widths."""
-    ours = lambda x: bool(x.net) and hispeed.bare(x.net) == NET  # noqa: E731
-    line = lambda t: LineString((t.a, t.b)) if t.a != t.b else Point(t.a)  # noqa: E731
-    tracks = [t for t in board.tracks if ours(t)]
-    pieces = [("track", line(t).buffer(t.w / 2, quad_segs=32), t.w, {t.layer}) for t in tracks]
-
-    def width(shape, layers):
-        return max((w for _, g, w, on in pieces[:len(tracks)] if on & layers and g.intersects(shape)), default=max((t.w for t in tracks), default=0))
-
+def shapes(board, fills):
+    """(net, kind, name, shape, layers, track width or None) of all copper."""
+    for t in board.tracks:
+        yield t.net, "track", "track", (LineString((t.a, t.b)) if t.a != t.b else Point(t.a)).buffer(t.w / 2, quad_segs=32), {t.layer}, t.w
     for v in board.vias:
-        if ours(v):
-            shape, layers = Point(v.x, v.y).buffer(v.size / 2, quad_segs=32), set(board.span(v))
-            pieces.append(("via", shape, width(shape, layers), layers))
+        yield v.net, "via", "via", Point(v.x, v.y).buffer(v.size / 2, quad_segs=32), set(board.span(v)), None
     for p in board.pads:
-        if ours(p):
-            layers = {n for n in board.copper if p.on(n)}
-            pieces.append((f"{p.ref}.{p.num}", p.geom(), width(p.geom(), layers), layers))
-    others = [(t.net, "track", line(t).buffer(t.w / 2, quad_segs=32), {t.layer}) for t in board.tracks if not ours(t)]
-    others += [(v.net, "via", Point(v.x, v.y).buffer(v.size / 2, quad_segs=32), set(board.span(v))) for v in board.vias if not ours(v)]
-    near, lands, low = {}, {}, defaultdict(list)
-    for kind, shape, w, layers in pieces:
-        for net, what, other, on in others:
-            if w and layers & on and (gap := shape.distance(other)) <= WIDTHS * w + EPS:
-                name, out = hispeed.bare(net or "no net"), near if kind in ("track", "via") else lands
-                if name not in out or gap / w < out[name]["widths"]:
-                    at = Point(shortest_line(shape, other).coords[0])
-                    out[name] = dict(widths=gap / w, mm=gap, width_mm=w, own=kind, other=what, layer=min(layers & on, key=board.copper.index),
-                                     at=(round(at.x, 2), round(at.y, 2)), static=static(net or ""))
-    for t in tracks:
-        close = [(net, other) for net, _, other, on in others if t.layer in on and line(t).distance(other) <= (WIDTHS + .5) * t.w + EPS]
-        for key, some in (("supply", [g for n, g in close if static(n or "")]), ("signal", [g for n, g in close if not static(n or "")]), ("all", [g for _, g in close])):
-            low[key, t.layer].append(line(t).intersection(unary_union(some).buffer((WIDTHS + .5) * t.w, quad_segs=32)) if some else Point())
-        low["total", t.layer].append(line(t))
-    zone, length = field(board), {}
+        yield p.net, "pad", f"pad {p.ref}.{p.num}", p.geom(), {n for n in board.copper if p.on(n)}, None
+    for layer, net, shape, *_ in fills:
+        yield net, "pour", "pour", shape, {layer}, None
+
+
+def places(board, fills, quiet=QUIET):
+    """(every place with 4 widths or less between a piece of VREF and one of another net, {kind of neighbour: mm of VREF track in and outside the fields})."""
+    ours, others = [], []
+    for net, *rest in shapes(board, fills):
+        name = hispeed.bare(net or "no net")
+        (ours if name == NET else others).append((name, *rest))
+    tracks = [(g, w, on) for _, kind, _, g, on, w in ours if kind == "track"]
+    tree, zone, out = STRtree([o[3] for o in others]), field(board), []
+    for _, kind, own, shape, layers, w in ours:
+        w = w or max((v for g, v, on in tracks if on & layers and g.intersects(shape)), default=max((v for _, v, _ in tracks), default=0))
+        for outside, part in ((False, shape.intersection(zone)), (True, shape.difference(zone))):
+            if part.area <= OPEN:
+                continue
+            for j in tree.query(part, predicate="dwithin", distance=WIDTHS * w + EPS):
+                net, what, name, other, on, _ = others[j]
+                if both := layers & on:
+                    gap = part.distance(other)
+                    x, y = shortest_line(part, other).coords[0]
+                    out.append(dict(net=net, own=own, other=name, kind=what, land=kind == "pad", outside=outside, mm=gap, widths=gap / w, width_mm=w,
+                                    layer=min(both, key=board.copper.index), at=(round(x, 2), round(y, 2)), quiet=net in quiet))
+    low, length = defaultdict(list), {}
+    for t in board.tracks:
+        if hispeed.bare(t.net or "") == NET:
+            line, reach = LineString((t.a, t.b)), WIDTHS * t.w + t.w / 2
+            close = [others[j] for j in tree.query(line, predicate="dwithin", distance=reach) if t.layer in others[j][4]]
+            for key, some in (("total", None), ("all", close), ("signal", [o for o in close if o[0] not in quiet]), ("quiet", [o for o in close if o[0] in quiet])):
+                low[key, t.layer].append(line if some is None else line.intersection(unary_union([o[3].buffer(reach, quad_segs=32) for o in some])))
     for (key, _), parts in low.items():                 # tracks that lie on each other count once
-        whole = unary_union(parts)
-        a, b = length.get(key, (0., 0.))
+        whole, (a, b) = unary_union(parts), length.get(key, (0., 0.))
         length[key] = (a + whole.intersection(zone).length, b + whole.difference(zone).length)
-    return near, lands, length
+    return out, length
 
 
-def check(board):
-    near, lands, length = measure(board)
+def text(p):
+    return (f"{NET} to {p['net']}: {p['mm']:.3f} mm = {p['widths']:.3f} widths of its {p['width_mm']:g} mm track, {p['own']} to {p['other']} on {p['layer']} near {p['at']}, "
+            f"{'outside' if p['outside'] else 'in'} the ball fields ({'does not switch' if p['quiet'] else 'signal'})")
+
+
+def worst(rows):
+    """The nearest of each neighbour net, in and outside the fields, to its pads and to its other copper. By widths, and by mm where that is another place."""
+    best = {}
+    for p in rows:
+        for unit in ("widths", "mm"):
+            key = p["net"], p["outside"], p["kind"] == "pad", unit
+            if key not in best or p[unit] < best[key][unit]:
+                best[key] = p
+    seen = {id(p): p for p in best.values()}
+    return sorted(seen.values(), key=lambda p: p["widths"])
+
+
+def check(board, fills, waived=None):
+    """(all places, lengths, problems, places that an accepted row answers)."""
+    if __package__:
+        from .answers import Answers
+    else:
+        from answers import Answers
+    rows, length = places(board, fills)
     if not length:
-        return near, lands, length, [f"{NET} has no track on this board, nothing to measure"]
-    bad = [f"{NET} to {net}: {r['mm']:.3f} mm = {r['widths']:.3f} widths of its {r['width_mm']:g} mm track, {r['own']} to {r['other']} on {r['layer']} near {r['at']}. "
-           f"The H616 guide asks more than {WIDTHS:g} ({'does not switch' if r['static'] else 'signal'})" for net, r in sorted(near.items(), key=lambda x: x[1]["widths"])]
-    return near, lands, length, bad
+        return rows, length, [f"{NET} has no track on this board, nothing to measure"], []
+    bad = ["the zones of this board have no filled copper, pours are not measured"] if not fills and any(not z[3] for z in getattr(board, "zones", [])) else []
+    answers = Answers(ROOT, waived=waived)
+    said = [(p, answers.vref(p)) for p in rows if not p["land"]]
+    bad += [f"{text(p)}. The H616 guide asks more than {WIDTHS:g}" for p in worst(p for p, a in said if not (a and a[0]))]
+    return rows, length, bad, [f"{text(p)}: {a[1]}" for p, a in said if a and a[0]]
 
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     cli.add_argument("pcb", nargs="?", type=Path, default=BOARD)
     pcb = cli.parse_args().pcb
-    near, lands, length, bad = check(routing.load(pcb, pcb.with_suffix(".kicad_pro")))
+    rows, length, bad, answered = check(routing.load(pcb, pcb.with_suffix(".kicad_pro")), routing.filled_zones(pcb))
     if length:
-        for key, text in (("total", "track of DDR_VREF"), ("all", "of it at 4 widths or less from a net"), ("signal", "from a signal"), ("supply", "from GND or a supply")):
-            print(f"{sum(length[key]):6.2f} mm {text}: {length[key][0]:.2f} in the ball fields, {length[key][1]:.2f} outside")
-    for net, r in sorted(lands.items(), key=lambda x: x[1]["widths"]):
-        print(f"not judged, land {r['own']}: {net} {r['mm']:.3f} mm, {r['widths']:.3f} widths")
-    for text in bad:
-        print("ERROR", text)
+        for key, what in (("total", "track of DDR_VREF"), ("all", "of it at 4 widths or less from a net"), ("signal", "from a signal"), ("quiet", "from GND or +1V35_VCC_DRAM")):
+            print(f"{sum(length[key]):6.2f} mm {what}: {length[key][0]:.2f} in the ball fields, {length[key][1]:.2f} outside")
+    for p in worst(p for p in rows if p["land"]):
+        print("not judged, a land of VREF:", text(p))
+    for line in answered:
+        print("answered:", line)
+    for line in bad:
+        print("ERROR", line)
     raise SystemExit(bool(bad))
 
 
