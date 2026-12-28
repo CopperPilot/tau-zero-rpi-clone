@@ -101,12 +101,14 @@ def test_one_loosened_row_among_equals_is_seen():
     (lambda d: d["plane_paths"]["DP40_15_16"].update(min_width_mm=.03), ("plane_paths.DP40_15_16.min_width_mm", "looser")),
     (lambda d: d["plane_paths"]["DP40_15_16"].update(net="GND"), ("plane_paths.DP40_15_16.net", "looser")),
     (lambda d: d.update(plane_paths={}), ("plane_paths.CS13_1V8.min_width_mm", "gone")),
-    (lambda d: d["protection"]["switches"]["U6"].update(gain_A=33.), ("protection.U6.gain_A", "looser")),
+    (lambda d: d["protection"]["switches"]["U6"].update(gain_A=33.), ("protection_model.U6", "looser")),
     (lambda d: d["package_keepouts"].pop("TF1"), ("package_keepouts.TF1", "gone")),
     (lambda d: d["bodies"]["C12"].update(size_mm=[.1, .1]), ("body.C12", "looser")),
     (lambda d: d["dc_drop"]["cases"][0]["currents_A"]["+5V"].update({"U4.B1": .1}), ("dc_load.+5V", "looser")),
     (lambda d: d["mlcc"]["parts"]["C15525"].update(rated_V=63), ("mlcc_part.C15525", "looser")),
     (lambda d: d["clock_paths"]["WL_LPO"]["error_ppm"].update(stability=0), ("clock.model", "looser")),
+    (lambda d: d["protection"]["paths"]["USB host 500 mA"]["loads_A"].update({"TYPEC2.A4B9": .1}), ("protection.USB host 500 mA.load_A", "looser")),
+    (lambda d: d["feedback"]["U3"].update(max_delta_K=6), ("feedback_model.U3", "looser")),
     (lambda d: d["pin_tables"].popitem(), None)])
 def test_every_section_of_the_profile_is_watched(edit, row):
     found = profile_with(edit)

@@ -15,7 +15,8 @@ with dtc, and checks pin by pin:
   5. PMIC rails: AXP313A output pins, device-tree regulator ranges, defconfig voltages (rounded to
      the AXP313A step table), DRAM voltage window, pin-bank supplies;
   6. DDR3 wiring: every H616 DRAM ball goes to the same DRAM ball as in a working reference design;
-  7. defconfig-implied pins (R_I2C PMIC bus, UART0 console, SPL SPI NOR and SD pins).
+  7. defconfig-implied pins (R_I2C PMIC bus, UART0 console, SPL SPI NOR and SD pins);
+  8. the power limits of the device tree: highest CPU clock 1008 MHz, shutdown at 105 C, GPU off.
 
 Exit status 0 only if every check passes. Warnings do not fail the run.
 """
@@ -656,11 +657,12 @@ def check_dt(nl, dt, label, funcs):
 
 
 CPU_MAX_HZ = 1008000000     # above it the board can pass the lowest eFuse limit, docs/fab/electrical/CHANGES.md
+GPU_NODE = "gpu@1800000"
 CRITICAL_MAX_MC = 105000    # 110 C recommended maximum less the 5 C sensor error above 100 C (H616 datasheet)
 
 
 def check_power(dt, label):
-    """The CPU cap and the shutdown temperatures of this board, not those of the included files."""
+    """The CPU cap, the shutdown temperatures and the GPU of this board, not those of the included files."""
     opps = [cells(n.props["opp-hz"])[-1] for n in dt.nodes
             if "opp-hz" in n.props and "operating-points" in " ".join(strings(n.parent.props.get("compatible", "")))]
     if not opps or max(opps) != CPU_MAX_HZ:
@@ -677,6 +679,13 @@ def check_power(dt, label):
             ok("%s: %s shuts down at %d C" % (label, z.path, trips[0] // 1000))
     if len(zones) < 4:
         fail("%s: only %d thermal zones" % (label, len(zones)))
+    gpus = [n for n in dt.nodes if n.path == "/soc/" + GPU_NODE]
+    if not gpus:
+        fail("%s: no GPU node /soc/%s, so its state is unknown" % (label, GPU_NODE))
+    elif dt.enabled(gpus[0]):
+        fail("%s: the GPU is enabled. SYS and GPU can pass the 1.5 A of DCDC1, see firmware/BRINGUP.md section 9" % label)
+    else:
+        ok("%s: the GPU is off" % label)
 
 
 def check_dedicated(nl):

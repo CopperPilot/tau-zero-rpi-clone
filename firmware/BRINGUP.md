@@ -210,7 +210,19 @@ patches, for the first picture. Those patches were read, not built or run here. 
 - USB3 (FPC J1 pins 3/4) and USB2 (pins 5/6): 5 V on pins 1, 12 and 23, unswitched. Needs an FPC breakout with a 500 mA switch per port; same tests.
 - Current limits: U6 (input) 2.30 to 2.96 A with RE2 1.27 k, U4 ILIM R45 1.5 k, U5 ILIM; verify a 0.5 A load on USB1 does not brown out +5V.
 
-## 9. GPU: measure, then enable
+## 9. Power limits in the device tree
+
+| Limit | Value | Why | Read it on the board |
+|---|---|---|---|
+| CPU clock cap | **1008 MHz** | The highest clock that every speed grade has. With all loads at their peak it draws 2.1 A from 5.0 V. 1416 MHz and more pass 2.30 A, the lowest limit of the input eFuse U6, which then drops +5V. Numbers: `docs/fab/electrical/CHANGES.md` | `cat /sys/devices/system/cpu/cpufreq/policy0/cpuinfo_max_freq` gives 1008000 |
+| Shutdown temperature | **105 C** for CPU, GPU, VE and DDR | The H616 allows 110 C and its sensor is +/-5 C above 100 C. Linux powers off at this trip. The CPU slows down from 60 C on | `grep . /sys/class/thermal/thermal_zone*/trip_point_*_temp` shows 105000 four times and no 110000 |
+| GPU | **off** | SYS and GPU can pass the 1.5 A of DCDC1, next section | `cat /proc/device-tree/soc/gpu@1800000/status` gives `disabled` |
+
+They are in `u-boot/dts/sun50i-h616-tau-zero.dts`. `check_pins.py` fails the build if the cap, a shutdown trip or the GPU disable is
+missing or looser. They hold only while Linux runs with this device tree. Do not raise the clock to make a benchmark pass: read the
+input current first.
+
+### GPU: measure, then enable
 
 The device tree keeps the GPU off. Allwinner's guide gives 1.6 A at 0.94 V for SYS and GPU together, and DCDC1 of the AXP313A is
 rated 1.5 A. SYS alone is not published, so it is measured here. The pass limits below are 10 % under the rating because the method
@@ -231,14 +243,14 @@ Setup:
 | 4 | GPU load only, off screen: `glmark2-es2-drm --off-screen` in a loop, 10 min | DCDC1 under **1.35 A**, TP8 at least 0.81 V | leave it off |
 | 5 | Steps 2 and 4 together, 30 min, at the warmest air the product is meant for | DCDC1 under 1.35 A, TP8 at least 0.81 V, input under **2.29 A** (lowest eFuse limit), +5V on TP2 at least 4.75 V with the real supply and cable, every zone in `/sys/class/thermal/thermal_zone*/temp` under 95000 | leave it off |
 
-Then enable it for good: `status = "okay"` in the `&gpu` node of `u-boot/dts/sun50i-h616-tau-zero.dts`, run `build.sh`, and write the five
-readings into `docs/fab/electrical/TABLES.md`. One board shows only itself: repeat step 5 on a second one before a batch.
+Then enable it for good. That is a decision with the five readings in `docs/fab/electrical/TABLES.md`: set `status = "okay"` in the `&gpu`
+node of `u-boot/dts/sun50i-h616-tau-zero.dts`, change the GPU rule in `check_power()` of `check_pins.py`, which rejects it until then, and run `build.sh`. One board shows only itself: repeat step 5 on a second one before a batch.
 There is no lower GPU clock to fall back on: mainline v7.4 has no GPU operating points for this chip.
 
 ## 10. Automatic checks
 
 - `build.sh` runs `check_pins.py` against the schematic netlist (kicad-cli export) and fails the build on any mismatch.
-- `tests/test_check_pins.sh` mutates the device tree, defconfig and netlist (23 cases) and requires each to be rejected.
+- `tests/test_check_pins.sh` mutates the device tree, defconfig and netlist (27 cases) and requires each to be rejected.
 
 ## FPC connector J1 (24 contacts, 0.5 mm, 0.4 A per contact)
 

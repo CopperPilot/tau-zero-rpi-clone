@@ -6,10 +6,12 @@
 rea/critical-baseline.json holds the limits of the ten-layer profile (rea/critical.json at 0e35e18). Senses:
   max     a larger value is looser                  min     a smaller value is looser
   inside  a window reaching outside is looser       equal   any change counts as looser, it needs a decision
-A looser limit passes only when docs/WAIVERS.md has a row with its name in backticks. A limit that is gone also needs that, or its
-full name with a reason in rea/critical-removed.json. --accept-new adds the limits this board brought to the baseline.
+A looser limit passes only when an accepted row of docs/WAIVERS.md has its name in backticks in the Limit column. A limit that is
+gone also needs that, or its full name with a reason in rea/critical-removed.json. --accept-new adds the limits this board
+brought to the baseline.
 """
 import argparse
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -75,7 +77,8 @@ def flatten(profile, process, ddr_rules, old=False):
     for name in profile["evidence"]:
         out.add(f"evidence.{name}", "required", "equal")
     s = profile["supply"]
-    for k, sense in (("source_A", "max"), ("limit_tolerance", "min"), ("external_A", "min"), ("resistor_tolerance", "min"), ("bus_floor_V", "min")):
+    # The ten-layer board had 2.507 A. RE2 at 1.27 k sets 2.625 A by decision, and the baseline holds that.
+    for k, sense in (("source_V", "equal"), ("limit_A", "equal"), ("source_A", "max"), ("limit_tolerance", "min"), ("external_A", "min"), ("resistor_tolerance", "min"), ("bus_floor_V", "min")):
         out.add(f"supply.{k}", s[k], sense)
     for c in s["cases"]:
         out.add(f"supply.{c['name']}.{c['role']}", [c["useful_W"], c["efficiency"], c["path_ohm"]], "equal")
@@ -129,7 +132,61 @@ def flatten(profile, process, ddr_rules, old=False):
     x, y, u, v = r["window_mm"]
     out.add("rf.window_mm2", round((u - x) * (v - y), 6), "min")
     out.add("rf.max_bend_deg", r["max_bend_deg"], "max")
+    if not old:
+        watched(out, profile)
     return dict(out)
+
+
+def digest(record, *without):
+    """Short stand-in for a drawing or data table. git diff rea/critical.json shows what changed in it."""
+    text = json.dumps({k: v for k, v in record.items() if k not in without}, sort_keys=True)
+    return hashlib.sha256(text.encode()).hexdigest()[:16]
+
+
+def watched(out, profile):
+    """Sections that the ten-layer profile lacked or that no limit was read from. --accept-new brought them into the baseline."""
+    for name, d in profile["land_patterns"].items():
+        out.add(f"lands.{name}", digest(d, "source", "parts"), "equal")
+        for ref, lcsc in d["parts"].items():
+            out.add(f"land_part.{ref}", [name, lcsc], "equal")
+    for name, r in profile["local_routes"].items():
+        out.add(f"local_routes.{name}.max_mm", r["max_mm"], "max")
+        out.add(f"local_routes.{name}.path", [r["net"], *r["pads"]], "equal")
+    c = profile["clamps"]
+    for k, sense in (("max_contact_mm", "max"), ("max_return_mm", "max"), ("planes", "equal"), ("ground_net", "equal")):
+        if k in c:
+            out.add(f"clamps.{k}", c[k], sense)
+    for net, branch in c.get("branches", {}).items():
+        out.add(f"clamps.{net}", branch, "equal")
+    for ref, row in profile["bodies"].items():
+        out.add(f"body.{ref}", [row["lcsc"], row["size_mm"], row.get("max_size_mm"), row.get("spacing_class")], "equal")
+    case, = profile["dc_drop"]["cases"]
+    for net, pins in case["currents_A"].items():
+        out.add(f"dc_load.{net}", round(sum(abs(a) for a in pins.values()), 4), "min")
+    for code, part in profile["mlcc"]["parts"].items():
+        out.add(f"mlcc_part.{code}", digest(part, "source"), "equal")
+    c = profile["clock_paths"]["WL_LPO"]
+    out.add("clock.model", digest({k: v for k, v in c.items() if f"clock.{k}" not in out}, "source"), "equal")
+    out.add("rf.isolation_mm", profile["rf_path"]["isolation"]["minimum_mm"], "min")
+    for ref, s in profile["protection"]["switches"].items():
+        judged = ("ceiling_A", "error_fraction", "ron_mohm", "delta_K", "max_track_mm", "max_vias", "local")
+        out.add(f"protection_model.{ref}", digest(s, "source", "assumptions", *judged), "equal")
+    for name, r in profile["protection"]["paths"].items():
+        out.add(f"protection.{name}.load_A", round(sum(r["loads_A"].values()), 5), "min")
+    for ref, r in profile["feedback"].items():
+        out.add(f"feedback_model.{ref}", digest(r, "source", "loads"), "equal")
+    for ref, r in profile["mlcc"]["requirements"].items():
+        out.add(f"mlcc.{ROLES.get(ref, ref)}.nominal_uF", [r["nominal_uF"], r.get("max_zero_bias_uF")], "equal")
+    for r in profile["startup"]["relations"]:
+        out.add(f"startup.{r['id']}.strict", bool(r.get("strict_min")), "min")
+    # Window, ends and layer of a plane path come from the layout.
+    for name, r in profile["plane_paths"].items():
+        out.add(f"plane_paths.{name}.min_width_mm", r["min_width_mm"], "min")
+        out.add(f"plane_paths.{name}.net", r["net"], "equal")
+    for ref, r in profile["package_keepouts"].items():
+        out.add(f"package_keepouts.{ref}", digest(r, "source"), "equal")
+    for ref, r in profile["pin_tables"].items():
+        out.add(f"pins.{ref}", [r["lcsc"], digest({pin: [v["name"], v["kind"]] for pin, v in r["pins"].items()})], "equal")
 
 
 def current(profile=None):
@@ -174,9 +231,10 @@ def compare(old, new):
 
 
 def waived():
-    """Backticked names in the rows of the waiver table."""
-    rows = [line for line in (ROOT / "docs/WAIVERS.md").read_text().splitlines() if line.startswith("|")]
-    return {name for row in rows for name in re.findall(r"`([^`]+)`", row)}
+    """Backticked names in the Limit column of the accepted table: numbered rows above the first heading, so no drafts."""
+    accepted = re.split(r"^## ", (ROOT / "docs/WAIVERS.md").read_text(), flags=re.M)[0]
+    cells = [line.split("|") for line in accepted.splitlines() if line.startswith("|")]
+    return {name for row in cells if row[1].strip().isdigit() for name in re.findall(r"`([^`]+)`", row[2])}
 
 
 def removed():

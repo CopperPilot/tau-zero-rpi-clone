@@ -55,7 +55,7 @@ dts_case "CPU table without its 1008 MHz clock" 's/delete-node\/ opp-1032000000/
 dts_case "critical trips left at the included 110 C" '/^&(cpu|gpu_temp|ve_temp|ddr_temp)_critical \{/,/^\};/d' "critical trip"
 dts_case "GPU enabled"                      '/^&gpu \{/,/^\};/ s/status = "disabled"/status = "okay"/' "the GPU is enabled"
 dts_case "GPU node deleted"                 '/^&gpu \{/,/^\};/d; $a \/delete-node\/ &gpu;' "no GPU node"
-dts_case "GPU disable dropped, on by default" '/^&gpu \{/,/^\};/ s/status = "disabled";//' "the GPU is enabled"
+dts_case "GPU without a status, so on by default" '/^&gpu \{/,/^\};/ s/status = "disabled";/\/delete-property\/ status;/' "the GPU is enabled"
 
 defcase() { # name sed needle
     sed -E "$2" "$DEF" > "$W/m.defconfig"; cmp -s "$DEF" "$W/m.defconfig" && { echo "FAIL  $1 (sed no-op)"; failn=$((failn+1)); return; }
