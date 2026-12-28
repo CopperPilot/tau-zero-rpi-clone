@@ -136,6 +136,8 @@ def flatten(profile, process, ddr_rules, old=False):
             out.add(f"protection.{pin}.min_nominal_uF", local["min_nominal_uF"], "min")
     for name, p in profile["protection"]["paths"].items():
         out.add(f"protection.{name}.min_V", p["min_V"], "min")
+        if p.get("max_V") is not None:
+            out.add(f"protection.{name}.max_V", p["max_V"], "max")
     r = profile["rf_path"]
     x, y, u, v = r["window_mm"]
     out.add("rf.window_mm2", round((u - x) * (v - y), 6), "min")
@@ -182,6 +184,10 @@ def watched(out, profile):
     for ref, s in profile["protection"]["switches"].items():
         judged = ("ceiling_A", "error_fraction", "ron_mohm", "delta_K", "max_track_mm", "max_vias", "local")
         out.add(f"protection_model.{ref}", digest(s, "source", "assumptions", *judged), "equal")
+    for ref, c in profile["protection"].get("converters", {}).items():
+        for key in ("limit_A", "efficiency", "input_V"):
+            out.add(f"protection.{ref}.{key}", c[key], "max")
+        out.add(f"protection_model.{ref}", digest(c, "source", "assumptions", "limit_A", "efficiency", "input_V"), "equal")
     for name, r in profile["protection"]["paths"].items():
         out.add(f"protection.{name}.load_A", round(sum(r["loads_A"].values()), 5), "min")
     for ref, r in profile["feedback"].items():

@@ -214,10 +214,32 @@
       "ceiling_A": 1.2
     }
   },
+  "converters": {
+    "U8": {
+      "lcsc": "C2845237",
+      "mpn": "TPS63802DLAR",
+      "source": "TI SLVSEU9D pp 1, 6, 7, 18, 23, 24",
+      "assumptions": "input_V is 5 V less the budget 'U8 start'. output_V is the range of tools/rescope/five_volt.py. Efficiency 0.90 is our planning value, TI's typical curve gives 0.93 (Fig 10-10). limit_A is not guaranteed by TI: 1.0 A is the highest output current of its typical curves at 5.2 V out (Figs 10-10, 10-13, 10-14). Eq 1 and 2 with the 4 A minimum peak current in boost give at least 2.6 A.",
+      "vin": "U8.10",
+      "vout": "U8.6",
+      "ground": "U8.8",
+      "sense": "R50.1",
+      "sense_return": "R51.2",
+      "input_V": 4.533037,
+      "input_budget": "U8 start",
+      "output_V": [
+        4.943152,
+        5.204464
+      ],
+      "efficiency": 0.9,
+      "limit_A": 1.0
+    }
+  },
   "paths": {
     "USB host 500 mA": {
       "chain": [
         "U6",
+        "U8",
         "U4"
       ],
       "output_pin": "TYPEC2.A4B9",
@@ -227,6 +249,7 @@
         "R49.1": 0.0055
       },
       "min_V": 4.75,
+      "max_V": 5.25,
       "connector": {
         "lcsc": "C165948",
         "mpn": "TYPE-C-31-M-12"
@@ -235,6 +258,7 @@
     "HDMI 55 mA": {
       "chain": [
         "U6",
+        "U8",
         "U5"
       ],
       "output_pin": "HDMI1.18",
@@ -245,6 +269,7 @@
         "RH4.1": 0.00306
       },
       "min_V": 4.8,
+      "max_V": 5.3,
       "connector": {
         "lcsc": "C2682170",
         "mpn": "A71-05H4-111N1"
@@ -253,6 +278,7 @@
     "ACC_5V beside TYPEC2": {
       "chain": [
         "U6",
+        "U8",
         "U9"
       ],
       "output_pin": "J1.1",
@@ -265,6 +291,7 @@
         "DP40.4": 0.0033
       },
       "min_V": 4.75,
+      "max_V": 5.25,
       "connector": {
         "lcsc": "C5362158",
         "mpn": "05A20L24P"
