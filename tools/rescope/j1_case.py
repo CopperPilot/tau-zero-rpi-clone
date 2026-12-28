@@ -58,7 +58,7 @@ def profile(design, guard, feedback):
 def current_profile():
     design = make_critical.Design(ROOT / f"hardware/{make_critical.STEM}.kicad_sch")
     return profile(design, json.loads((ROOT / "rea/protection-6l.json").read_text()),
-                   json.loads((ROOT / "rea/critical.json").read_text())["feedback"]["U3"])
+                   json.loads((ROOT / "rea/critical.json").read_text())["feedback"])
 
 
 def check(board, cfg):

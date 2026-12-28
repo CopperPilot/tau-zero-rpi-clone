@@ -79,7 +79,7 @@ def case(design, guard, feedback, plug, row, pins_3V3):
 def current_profile():
     design = make_critical.Design(ROOT / f"hardware/{make_critical.STEM}.kicad_sch")
     guard = json.loads((ROOT / "rea/protection-6l.json").read_text())
-    feedback = json.loads((ROOT / "rea/critical.json").read_text())["feedback"]["U3"]
+    feedback = json.loads((ROOT / "rea/critical.json").read_text())["feedback"]
     rows = [case(design, guard, feedback, plug, row, pins) for plug, row in allowances().items() for pins in (False, True)]
     return dc_drop.Profile(rails=rows[0][0], cases=[c for _, c in rows])
 

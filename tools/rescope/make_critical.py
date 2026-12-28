@@ -273,9 +273,25 @@ def dc_drop(design, protection, feedback, case_name="Simultaneous load", reserve
     usb_a, hdmi_a, acc_a = (sum(p.values()) for p in (usb, hdmi, flex))
     header_A = sum(a for p, a in flex.items() if p.startswith("DP40."))
     j1_a = acc_a - header_A
-    # U8 feeds the three switches. Its input is taken at 5 V and the planning efficiency, tools/rescope/five_volt.py.
-    u8_a = usb_a + hdmi_a + acc_a
-    boost = u8_a * five_volt.output()[1] / (PATH_V * five_volt.PLANNING)
+    # U8 feeds the three switches. The protection gate takes its input current at the highest output voltage and at the lowest input voltage that
+    # the budget "U8 start" allows. That budget keeps the size it has with U8 at 5 V in and the nominal output (tools/rescope/five_volt.py): this
+    # case has less current than the lowest eFuse limit, for which load_floors.py calculates, so each allowance on +5V shrinks by the ratio of the two.
+    # The part that J1 and DP40 add is left out of the ratio, which is the strict side.
+    u8, u8_a = protection["converters"]["U8"], usb_a + hdmi_a + acc_a
+    at_5V = sum(pmic.values()) + buck + (u8_a - (acc_a if reserve_V else 0.)) * five_volt.output()[1] / (PATH_V * u8["efficiency"])
+    share = at_5V / load_floors.full_load()["input_A"]
+    floors = load_floors.table()["loads"]
+    allowed = {pin: round((load_floors.PLUG_V - row["min_V"]) * share * 1000, 6) for pin, row in floors.items() if design.net[pin] == "+5V"}
+    if reserve_V:  # the case of rea/critical.json, which proves the converter. Other cases have more on the ports.
+        # The wider of two calculations: five_volt.py and the divider of the feedback section, which the gate compares it with.
+        cfg, flat = critical.divider.Divider.model_validate(feedback["U8"]), dict.fromkeys(design.net, 0.)
+        ends = [critical.divider.interval(cfg, load, flat, flat) for load in cfg.loads.values()]
+        low, _, high = five_volt.output()
+        want = dict(input_V=round(protection["supply_V"] - allowed["U8.10"] / 1000 - 5e-7, 6),
+                    output_V=[round(min(low, *(e["min_V"] for e in ends)) - 5e-7, 6), round(max(high, *(e["max_V"] for e in ends)) + 5e-7, 6)])
+        if want != {k: u8[k] for k in want}:
+            raise ValueError(f"rea/protection-6l.json, converter U8 is stale. It must have {json.dumps(want)}")
+    boost = u8_a * u8["output_V"][1] / (u8["efficiency"] * u8["input_V"])
     rail5 = {**pmic, "U3.4": buck, "U8.10": boost}
     rails["+5V1"] = {"U8.6": -u8_a, "U4.B1": usb_a, "U5.B1": hdmi_a, "U9.B1": acc_a}
     total = sum(rail5.values())
@@ -308,28 +324,24 @@ def dc_drop(design, protection, feedback, case_name="Simultaneous load", reserve
     for name, switch, amps, net in (("USB host 500 mA", "U4", usb_a, USBC + "USB1_VBUS"),
                                     ("HDMI 55 mA", "U5", hdmi_a, HDMI_5V), ("ACC_5V beside TYPEC2", "U9", acc_a, "ACC_5V")):
         row = protection["paths"][name]
-        budget(name, round((five_volt.output()[0] - row["min_V"]) * 1000, 6),
+        budget(name, round((u8["output_V"][0] - row["min_V"]) * 1000, 6),
                {"+5V1": ["R50.1", f"{switch}.B1"], net: [f"{switch}.B2", row["output_pin"]], "GND": [row["return_pin"], "R51.2"]}, amps * ron[switch])
-    # Every load on +5V at its own pin, from the lowest allowed source. This case has less current than the lowest eFuse limit, for which
-    # load_floors.py calculates, so the allowance shrinks by the same ratio. The contacts of the plug count as a fixed loss.
-    # The part that J1 and DP40 add is left out of the ratio, which is the strict side.
-    share = (total - (acc_a * boost / u8_a if reserve_V else 0.)) / load_floors.full_load()["input_A"]
     returns = {"U2": "U2.21", "U3": "U3.2", "U8": "U8.8"}
     # J1 and DP40 together may take 0.52 A (2.9 W) when TYPEC2 is empty. This case has only the rest beside a full TYPEC2, so what 0.52 A loses in 0.206 ohm
     # stays reserved: 54 mOhm in U9 and 152 mOhm in the copper of ACC_5V, of the branch of +5V1 and of the return.
     # tools/rescope/j1_case.py solves the full load itself, on the copper of the layout, for J1, for DP40 and for half on each.
     for pin in flex:
         cold = "DP40.6" if pin.startswith("DP40.") else "J1.2"
-        spare = five_volt.output()[0] - load_floors.table()["loads"][pin]["min_V"] - reserve_V
+        spare = five_volt.output()[0] - floors[pin]["min_V"] - reserve_V
         budget(f"5 V {pin}", round(spare * 1000, 6), {"+5V1": ["R50.1", "U9.B1"], "ACC_5V": ["U9.B2", pin], "GND": [cold, "R51.2"]},
                0. if reserve_V else acc_a * ron["U9"])
-    for pin, row in load_floors.table()["loads"].items():
-        if design.net[pin] == "+5V":
-            budget("U8 start" if pin == "U8.10" else f"5 V {pin}", round((load_floors.PLUG_V - row["min_V"]) * share * 1000, 6),
-                   {USBC + "TYPEC1_VBUS": ["TYPEC1.A4B9", "U6.5"], "+5V": ["U6.6", pin], "GND": [returns[pin.split(".")[0]], "TYPEC1.A1B12"]},
-                   total * (ron["U6"] + five_volt.CONTACT_OHM * 1000))
+    # Every load on +5V at its own pin, from the lowest allowed source. The contacts of the plug count as a fixed loss.
+    for pin, available in allowed.items():
+        budget("U8 start" if pin == "U8.10" else f"5 V {pin}", available,
+               {USBC + "TYPEC1_VBUS": ["TYPEC1.A4B9", "U6.5"], "+5V": ["U6.6", pin], "GND": [returns[pin.split(".")[0]], "TYPEC1.A1B12"]},
+               total * (ron["U6"] + five_volt.CONTACT_OHM * 1000))
     # +3V3: lowest output of the R40/R41 divider at no load, less the lowest voltage each load accepts.
-    cfg = critical.divider.Divider.model_validate(feedback)
+    cfg = critical.divider.Divider.model_validate(feedback["U3"])
     flat = {"supply": dict.fromkeys(design.net, 0.), "ground": dict.fromkeys(design.net, 0.)}
     for name in ("Radio VBAT", "Radio IO", "PG", "LPO"):
         load = cfg.loads[name]
@@ -485,9 +497,12 @@ def build(pcb):
     clamps = load("clamps")
     clamps["planes"] = [layer(name) for name in clamps["planes"]]
     fb = feedback(old["feedback"])
-    # The floor of +5V follows the loads that are on it. external_A is what U8 takes there, instead of the bare port currents.
+    # The floor of +5V follows the loads that are on it. external_A is the input current of U8 in dc_drop() or, if that is
+    # more, what it takes at the floor.
     floor = load_floors.rail_floor(design.net)
-    supply = {**old["supply"], "external_A": round(five_volt.u8_input(floor, five_volt.PLANNING, usb=five_volt.USB_A + five_volt.acc_beside_A()), 5), "bus_floor_V": floor}
+    drop = dc_drop(design, guard, fb)
+    u8_A = max(five_volt.u8_input(floor, five_volt.PLANNING, usb=five_volt.USB_A + five_volt.acc_beside_A()), drop["cases"][0]["currents_A"]["+5V"]["U8.10"])
+    supply = {**old["supply"], "external_A": round(u8_A + 5e-6, 5), "bus_floor_V": floor}
     profile = dict(
         supply=supply, checklist_sha256=checklist_hash(),
         controller_family="h616", ddr_rules=rules, groups=nets, usb=old["usb"],
@@ -495,7 +510,7 @@ def build(pcb):
         bodies=bodies(old["bodies"], design), startup=startup(),
         filled_reference={**old["filled_reference"], "layers": dict(REFS.layers),
                           "extra_nets": [RADIO + "RF_LINE", "WL_SDIO_CLK", RADIO + "WL_LPO"]},
-        dc_drop=dc_drop(design, guard, fb["U3"]), clock_paths=CLOCK, land_patterns=drawings(old["lands"], design),
+        dc_drop=drop, clock_paths=CLOCK, land_patterns=drawings(old["lands"], design),
         pin_tables=fitted["pin_tables"], package_keepouts=fitted["package_keepouts"], mlcc=mlcc(old["mlcc"]),
         rf_path=antenna.profile(pcb).model_dump(mode="json"), line_sections=lines, feedback=fb, protection=guard,
         local_routes=load("local-routes"), clamps=clamps, plane_paths=corridors(pcb))

@@ -184,7 +184,7 @@ Run the commands from the repository root with the Python of rea-hardware and `P
 - [ ] R8.15 The whole test suite passes.
   - Proof: `python -m pytest tools`, 0 failed | Who: any agent | Today: **waiting for the layout** (46 failed, 421 passed on 28 Dec on fab/sch-5v-followup. The failures come from the old board file)
 - [ ] R8.16 One pinned rea-hardware version, and check profiles that match it.
-  - Proof: version in `tools/check_design.py`; `tools/rescope/make_critical.py --check` | Who: any agent | Today: **missing** (pinned to v409. The profile for v410 and newer is on fab/sch-5v-gate410, not merged)
+  - Proof: version in `tools/check_design.py`; `tools/rescope/make_critical.py --check` | Who: any agent | Today: **pinned to v411, profile matches it** (`make_critical.py --check` exits 0). The pipeline does not enforce the version yet: it is only stated in the file
 
 ## R9 Order and bring-up (carry 09.x)
 - [ ] R9.01 (H) Prototype authorization and order

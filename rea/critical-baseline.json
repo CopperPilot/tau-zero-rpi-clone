@@ -8615,5 +8615,33 @@
  "rail_case.5.1 V.PMIC_mohm": {
   "value": 36.19,
   "sense": "max"
+ },
+ "protection.U8.limit_A": {
+  "value": 1.0,
+  "sense": "max"
+ },
+ "protection.U8.efficiency": {
+  "value": 0.9,
+  "sense": "max"
+ },
+ "protection.U8.input_V": {
+  "value": 4.533037,
+  "sense": "max"
+ },
+ "protection_model.U8": {
+  "value": "8808e502ec2361a8",
+  "sense": "equal"
+ },
+ "protection.USB host 500 mA.max_V": {
+  "value": 5.25,
+  "sense": "max"
+ },
+ "protection.HDMI 55 mA.max_V": {
+  "value": 5.3,
+  "sense": "max"
+ },
+ "protection.ACC_5V beside TYPEC2.max_V": {
+  "value": 5.25,
+  "sense": "max"
  }
 }
