@@ -45,7 +45,7 @@ PIN = ("v411", "1413b4e6e2b55ada1dc682d3160268146438f42c")
 AUDITS = ["power_screen.py", "check_pinmaps.py", "check_hdmi_lands.py hardware", "rescope/make_critical.py --check", "rescope/limits.py",
           "rescope/load_floors.py", "rescope/j1_case.py", "rescope/rail_case.py", "rescope/process_checks.py", "rescope/ddr_limits.py",
           "rescope/data_vias.py", "rescope/ball_vias.py",
-          "rescope/same_net.py", "rescope/antenna.py", "rescope/fb_clearance.py", "rescope/u8_capacitors.py", "rescope/bulk_place.py", "rescope/decap_loads.py", "rescope/vref_space.py", "rescope/command_space.py", "rescope/assembly.py",
+          "rescope/same_net.py", "rescope/antenna.py", "rescope/fb_clearance.py", "rescope/supply_crossing.py", "rescope/u8_capacitors.py", "rescope/bulk_place.py", "rescope/decap_loads.py", "rescope/vref_space.py", "rescope/command_space.py", "rescope/assembly.py",
           "rescope/usb.py", "rescope/control_paths.py", "rescope/local_power.py"]
 STUDIES = ["rescope/rf_sensitivity.py", "rescope/startup_sim.py"]  # figures without a limit: they only have to run
 SILENT = {"check_pinmaps.py"}                                      # prints only what is wrong
@@ -77,7 +77,7 @@ PROVES = {
     "R3.05": ("c690bc1a58", ["ERC*", "Schematic parity *", "check_kicad.py*"]),
     "R4.01": ("61f54ff4fc", ["local_power.py", "Gate board.critical"]),
     "R4.02": ("6ad95f512e", ["Firmware pin check*", "Firmware is the recorded one", "Test suite"]),  # the measurement is R9.03
-    "R4.03": ("db21392c27", ["Gate board.critical", "Gate board.decoupling"]),
+    "R4.03": ("db21392c27", ["Gate board.critical", "Gate board.decoupling", "supply_crossing.py"]),
     "R4.09": ("f054842553", ["rail_case.py", "j1_case.py"]),
     "R4.11": ("a35a147f07", ["u8_capacitors.py"]),
     "R5.01": ("3c03be6b60", ["control_paths.py"]),

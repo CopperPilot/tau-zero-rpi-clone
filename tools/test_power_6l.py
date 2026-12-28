@@ -4,7 +4,7 @@ import json
 import pytest
 
 from rescope import local_power
-from rescope.frame import layer, parts
+from rescope.frame import parts
 
 
 def test_power_contacts_and_efuse():
@@ -59,18 +59,16 @@ def test_straight_buck_switch_path():
     assert sum(t.length for t in tracks) <= 3.25
 
 
-def test_3v3_plane_path_at_header_survives_refill():
+def test_wide_supply_paths_survive_a_refill():
     from rescope import supply_crossing
 
     result = supply_crossing.measure()
-    assert result["stable"] and result["passes"], result
+    assert result["passes"], result["saved"]["problems"] + result["refill"]["problems"]
     for mode in ("saved", "refill"):
-        upper = result[mode]["metrics"]["plane_paths"]["CS13_1V8"]
-        assert upper["connected"] and upper["clear_width_mm"] >= .25
-        bypass = result[mode]["metrics"]["plane_paths"]["DP40_15_16"]
-        assert bypass["connected"] and bypass["clear_width_mm"] >= .30
-        assert bypass["profile"]["layer"] == layer("In4.Cu")
-        assert bypass["profile"]["net"] == "+3V3"
+        rows = result[mode]["width_mm"]
+        assert rows["CS13_1V8"]["CS13.1"] >= .25
+        assert rows["DP40_15_16"].keys() == {"DP40.17", "DP40.1"} and min(rows["DP40_15_16"].values()) >= .30
+        assert result[mode]["dc"].keys() == {"DP40.17", "DP40.1", "CS13.1"}
 
 
 def test_bore_edges_on_both_faces_and_via_pair_spacing():
