@@ -21,6 +21,7 @@ DRC = dict(unconnected_items=[item("unconnected_items", "Pad 1 [/Radio/FEED] of 
            violations=[item("track_dangling", "Track [+1V8] on F.Cu, length 1 mm"), item("track_dangling", "Track [SDA] on F.Cu, length 1 mm"),
                        item("clearance", "Track [+1V8] on F.Cu", "Pad 1 [SDA] of U3 on F.Cu"), item("silk_overlap", "Segment of U1 on F.Silkscreen")],
            schematic_parity=[item("net_conflict", "Pad 1 [+5V] of R9 on B.Cu", what="Pad net (+5V) doesn't match net given by schematic (ACC_5V)"),
+                             item("net_conflict", "Pad D9 [OLD_IO] of U1 on F.Cu", what="Pad net (OLD_IO) doesn't match net given by schematic (NEW_IO)"),
                              item("missing_footprint", what="Missing footprint R56 (100k)")])
 
 
@@ -40,6 +41,7 @@ def state():
     ("Missing or open connection from FEED to SDA", "fault"),
     ("missing rail or measurement terminal '+5V'", "fault"),               # board and schematic differ on this net
     ("No fitted SMD lands for R56", "fault"),
+    ("missing terminal '+1V8' ALDO U1.A1", "open"),                        # another pad of U1 has a new net, this one does not
     ("Missing something", "unclear"),                                      # names no net
     ("+1V8: track on B.Cu is 0.0861 mm from via at (1, 2)", "fault"),      # an open net does not excuse copper that is there
     ("Local route 1.4354 mm exceeds 1.1 mm U1.A1-C5.1", "fault"),
@@ -60,7 +62,7 @@ def test_cause(state, text, kind):
 
 def test_loose_ends_are_open_only_on_an_open_net(state):
     kinds = [k for k, _ in lr.drc_findings(DRC, state)]
-    assert kinds == ["open"] * 3 + ["open", "fault", "fault", "fault"] + ["fault", "fault"]
+    assert kinds == ["open"] * 3 + ["open", "fault", "fault", "fault"] + ["fault"] * 3
 
 
 def test_messages_of_every_kind_of_tool():

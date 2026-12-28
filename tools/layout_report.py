@@ -79,10 +79,10 @@ class State:
         # Parts and nets on which board and schematic differ. A finding there comes from that, not from a missing track
         self.old_refs, self.old_nets = set(), set()
         for v in drc["schematic_parity"]:
-            text = " ".join([v["description"], *(i["description"] for i in v["items"])])
-            self.old_refs |= set(REF.findall(text))
-            if v["type"] == "net_conflict":
+            if v["type"] == "net_conflict":  # one pad on another net says nothing about the other pads of U1
                 self.old_nets |= set(re.findall(r"\(([^()]*(?:\([^()]*\))?[^()]*)\)", v["description"]))
+            else:
+                self.old_refs |= set(REF.findall(" ".join([v["description"], *(i["description"] for i in v["items"])])))
         names = {}
         for n in set(self.net.values()) | self.open:
             for text in {n, n.rsplit("/", 1)[-1]}:
