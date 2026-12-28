@@ -6,6 +6,7 @@ Coordinates in mm from the corner at the top left, with the USB and HDMI edge at
 drawing is turned by 180 degrees to match. A connector position is the centre of its opening.
 
 Movement is counted from the board of tag `fallback-84fc3205`. It is pass or fail, limit 3 mm. The offset from the Pi Zero is a separate row, for information.
+The final board has the footprint `MountingHole_2.7mm_M2.5`. A board with 3.0 mm holes is an old state and fails.
 
 ## Layout M (n6l, unrouted base)
 
@@ -21,7 +22,7 @@ Board file md5 `aa93bf4dffd40b1fe456507390933744`.
 | Via size | at least 0.30 mm, drill 0.15 mm, ring 0.075 mm | smallest 0.30/0.15 mm, 0 below | PASS |
 | Part holes | drill at least 0.15 mm | 62, 0 below | PASS |
 | Mounting hole centres | 3.5 mm from both edges, 58 x 23 mm apart [Z] | 4 holes, largest offset 0.00 mm | PASS |
-| Mounting hole diameter | Pi Zero: 2.75 +/-0.05 mm [Z] | 3.00 mm (+0.25 mm) | for information |
+| Mounting hole diameter | 2.75 +/-0.05 mm, as the Pi Zero [Z] | 3.00 mm (+0.25 mm) | **FAIL** |
 | 40-pin header | centre 32.50, 26.50, pin 1 at 56.63, 25.23 [Z, 2W] | centre 32.50, 26.49, pin 1 at 56.63, 25.22, largest pin offset 0.01 mm | PASS |
 | Face of the header | F.Cu | F.Cu | PASS |
 | HDMI1, mini-HDMI: movement along the edge | at most 3 mm from 47.50 (x, fallback-84fc3205) | 47.50, moved +0.00 mm | PASS |
@@ -51,7 +52,7 @@ Board file md5 `f7e66bb0c975ae223da4577943d84600`.
 | Via size | at least 0.30 mm, drill 0.15 mm, ring 0.075 mm | smallest 0.30/0.15 mm, 0 below | PASS |
 | Part holes | drill at least 0.15 mm | 62, 0 below | PASS |
 | Mounting hole centres | 3.5 mm from both edges, 58 x 23 mm apart [Z] | 4 holes, largest offset 0.00 mm | PASS |
-| Mounting hole diameter | Pi Zero: 2.75 +/-0.05 mm [Z] | 3.00 mm (+0.25 mm) | for information |
+| Mounting hole diameter | 2.75 +/-0.05 mm, as the Pi Zero [Z] | 3.00 mm (+0.25 mm) | **FAIL** |
 | 40-pin header | centre 32.50, 26.50, pin 1 at 56.63, 25.23 [Z, 2W] | centre 32.50, 26.49, pin 1 at 56.63, 25.22, largest pin offset 0.01 mm | PASS |
 | Face of the header | F.Cu | F.Cu | PASS |
 | HDMI1, mini-HDMI: movement along the edge | at most 3 mm from 47.50 (x, fallback-84fc3205) | 47.50, moved +0.00 mm | PASS |

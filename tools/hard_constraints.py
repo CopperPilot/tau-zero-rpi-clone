@@ -143,7 +143,8 @@ def fixed_rows(seen):
     yield Row("Mounting hole centres", "3.5 mm from both edges, 58 x 23 mm apart [Z]",
               f"{len(at)} holes, " + (f"largest offset {max(off):.2f} mm" if at else "none found"), len(at) == 4 and max(off) <= TOL)
     size = sorted({p.drill for p in found.values()})
-    yield Row("Mounting hole diameter", "Pi Zero: 2.75 +/-0.05 mm [Z]", ", ".join(f"{d:.2f} mm" for d in size) + (f" ({size[-1] - PI_HOLE:+.2f} mm)" if size else ""), None)
+    yield Row("Mounting hole diameter", "2.75 +/-0.05 mm, as the Pi Zero [Z]", (", ".join(f"{d:.2f} mm ({d - PI_HOLE:+.2f} mm)" for d in size)) or "none found",
+              bool(size) and all(abs(d - PI_HOLE) <= .05 + 1e-6 for d in size))
     pins = {p.num: (p.x - seen.x0, p.y - seen.y0) for p in pads if p.ref == "DP40"}
     if set(pins) != {str(n) for n in range(1, 41)}:
         yield Row("40-pin header", "40 pins", f"{len(pins)} pins of DP40", False)
@@ -207,7 +208,8 @@ def document(boards, sources=SOURCES):
              "Written by `tools/hard_constraints.py`, do not edit. Checklist item R6.13.", "",
              "Coordinates in mm from the corner at the top left, with the USB and HDMI edge at the top and the header at the bottom. The Pi Zero",
              "drawing is turned by 180 degrees to match. A connector position is the centre of its opening.", "",
-             f"Movement is counted from the board of tag `{TAG}`. It is pass or fail, limit {MOVE_LIMIT:.0f} mm. The offset from the Pi Zero is a separate row, for information.", ""]
+             f"Movement is counted from the board of tag `{TAG}`. It is pass or fail, limit {MOVE_LIMIT:.0f} mm. The offset from the Pi Zero is a separate row, for information.",
+             "The final board has the footprint `MountingHole_2.7mm_M2.5`. A board with 3.0 mm holes is an old state and fails.", ""]
     for name, (digest, rows) in boards.items():
         lines += [f"## {name}", "", f"Board file md5 `{digest}`.", "", *table(rows), ""]
         far = [r for r in rows if r.ok is None and "HDMI1" in r.item and not re.search(r"[+-][0]\.\d\d mm$", r.have)]

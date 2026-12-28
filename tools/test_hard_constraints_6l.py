@@ -8,8 +8,15 @@ import hard_constraints as hc
 
 
 @pytest.fixture(scope="module")
-def text():
+def as_built():
     return subprocess.run(["git", "-C", str(hc.ROOT), "show", f"{hc.TAG}:{hc.PCB}"], capture_output=True, text=True, check=True).stdout
+
+
+@pytest.fixture(scope="module")
+def text(as_built):
+    """The fallback board with the mounting holes of the final board."""
+    assert as_built.count("(drill 3)") == 4
+    return as_built.replace("(drill 3)", "(drill 2.7)")
 
 
 @pytest.fixture(scope="module")
@@ -36,8 +43,13 @@ def failed(tmp_path, base):
     return run
 
 
-def test_the_fallback_board_passes(text, failed):
+def test_the_fallback_board_passes_with_the_new_holes(text, failed):
     assert failed(text) == []
+
+
+@pytest.mark.parametrize("drill,ok", [("3", False), ("2.81", False), ("2.69", False), ("2.8", True)])
+def test_hole_diameter(as_built, failed, drill, ok):
+    assert failed(as_built.replace("(drill 3)", "(drill 2.7)", 3).replace("(drill 3)", f"(drill {drill})")) == ([] if ok else ["Mounting hole diameter"])
 
 
 @pytest.mark.parametrize("ref,dx,dy,item", [
