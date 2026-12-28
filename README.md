@@ -14,7 +14,7 @@ Values marked **TBF** depend on the final layout. They are *to be filled from th
 | Memory | 512 MB DDR3L, 16 bits wide: one Samsung K4B4G1646E-BYMA (4 Gbit, 256M × 16). Design clock 648 MHz (DDR3-1296). Timing on the final copper: TBF |
 | Power | USB-C input with an input eFuse, X-Powers AXP313A PMIC, SY8089 buck for 3.3 V, TPS63802 buck-boost for the regulated 5 V of the ports |
 | Wireless | AMPAK AP6212 module: Wi-Fi 802.11 b/g/n, 2.4 GHz only, and Bluetooth 4.1. Chip antenna on the board, no antenna connector. Radio range and tuning: TBF, then measured |
-| Display | Mini-HDMI. Mainline Linux and U-Boot have no HDMI driver for the H616 yet, see [Software](#software) |
+| Display | Mini-HDMI. U-Boot shows nothing on it. Linux needs patches that are in our image, never run on this board, see [Software](#software) |
 | USB | Two USB-C connectors, and two more USB 2.0 ports on J1 |
 | Storage | microSD socket and 16 MB SPI flash (Winbond W25Q128JV) |
 | Expansion | 40-pin header (pinout differs in part from a Raspberry Pi, see below) and J1, a 24-contact 0.5 mm ribbon connector |
@@ -57,7 +57,9 @@ TYPEC2, J1 and the header share one budget, 5 V and 3.3 V pins together. It is *
 - **The board does not enforce this budget.** Above it the input eFuse can trip: the whole board resets, and a write to the SD card may be lost.
 - **The 3.3 V pins of J1 and the header together: at most 0.17 A** (0.73 W of the budget), in air up to 50 °C. More can overheat the 3.3 V converter. Calculated, not measured.
 - **A short on an accessory can reset the board** while it is busy. No part of the board is overloaded by it, but a write to the SD card may be lost.
+- **A short on a 3.3 V pin of J1 or the header stops the board** (Wi-Fi, SD card and more lose their supply), and a write to the SD card may be lost. It stays that way until you remove the short and pull the power plug. The RESET button does not help. These pins have no current limit of their own.
 - A USB device that is plugged in behind an adapter which is already on TYPEC2 can interrupt the 5 V of HDMI, J1 and the header for some 10 µs. Plug the device into the adapter first.
+- The input is protected against static discharge, not against a surge of more than 1 A, for example from lightning on the mains or a faulty supply.
 - J1 cannot supply two USB ports at 500 mA each. Use a hub with its own supply, which must not feed power back.
 - The budget assumes copper losses that the final layout has to meet. Confirmed on the final copper: TBF.
 
@@ -142,12 +144,13 @@ software overlays do not apply. All signals are 3.3 V, none tolerates 5 V.
 
 ## Software
 
-[`firmware/`](firmware/) builds a boot image from pinned sources: Trusted Firmware-A, mainline U-Boot and a device tree for this board. It contains no Linux kernel.
+[`firmware/`](firmware/) builds a boot image from pinned sources: Trusted Firmware-A, mainline U-Boot, Linux v7.4 and a device tree for this board. It starts a small bring-up system, not a Linux distribution. Built twice with identical files ([build record](firmware/logs/BUILD-RECORD.md)).
 
 - The image has never been started on hardware. Memory settings, PMIC voltages and the expected boot log come from data sheets and source code.
-- **HDMI:** the image shows no picture. Armbian and LibreELEC carry H616 display patches for current kernels. They have not been built or tried for this board.
-- **Wi-Fi and Bluetooth** need a kernel with the `brcmfmac` and `hci_uart` drivers and firmware files that are not in this repository. Bluetooth is wired over UART, and music (A2DP) goes over it. The hardware path for voice calls (SCO over PCM) is not wired. Voice over the UART (HCI) is unproven.
+- **HDMI:** the kernel carries 17 display patches for the H616, because Linux v7.4 has no driver for it ([list](firmware/linux/patches/series)). They build. Nobody has seen a picture from this board. U-Boot has no display driver: the screen stays dark until Linux starts. No sound over HDMI.
+- **Wi-Fi and Bluetooth** have their drivers (`brcmfmac`, `hci_uart`) in the kernel. The build downloads the Wi-Fi files ([sources](firmware/radio/files.txt)), they are not in this repository. There is no Bluetooth patch file with a clear licence, so Bluetooth starts without one. Bluetooth is wired over UART, and music (A2DP) goes over it. The hardware path for voice calls (SCO over PCM) is not wired. Voice over the UART (HCI) is unproven.
 - The GPU is switched off in the device tree until the current of its supply has been measured.
+- The bring-up system opens a root shell without a password on the UART and on HDMI. Do not connect such a card to a network.
 - First power-up, recovery over USB and tests: [firmware/BRINGUP.md](firmware/BRINGUP.md).
 
 ## Repository

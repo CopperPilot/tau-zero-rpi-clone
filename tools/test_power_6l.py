@@ -65,9 +65,10 @@ def test_wide_supply_paths_survive_a_refill():
     result = supply_crossing.measure()
     assert result["passes"], result["saved"]["problems"] + result["refill"]["problems"]
     for mode in ("saved", "refill"):
-        rows = result[mode]["rows"]
-        assert rows["CS13_1V8"]["CS13.1"]["width_mm"] >= .25
-        assert rows["DP40_15_16"].keys() == {"DP40.17", "DP40.1"} and all(row["width_mm"] >= .30 for row in rows["DP40_15_16"].values())
+        rows = result[mode]["width_mm"]
+        assert rows["CS13_1V8"]["CS13.1"] >= .25
+        assert rows["DP40_15_16"].keys() == {"DP40.17", "DP40.1"} and min(rows["DP40_15_16"].values()) >= .30
+        assert result[mode]["dc"].keys() == {"DP40.17", "DP40.1", "CS13.1"}
 
 
 def test_bore_edges_on_both_faces_and_via_pair_spacing():

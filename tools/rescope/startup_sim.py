@@ -8,6 +8,7 @@ current do in the millisecond range. It does not show ringing, loop stability or
 import argparse
 import ctypes
 import ctypes.util
+import itertools
 import json
 
 PARTS = {
@@ -69,8 +70,8 @@ class Spice:
 
 
 def deck(volt=5.0, path=.105, slew=.55, limit=2.63, ron=.0282, c=NOMINAL, load=IDLE, accessory_uF=0, accessory_A=0, u8_start=4.32,
-         peak=None, peak_ms=20, short_ms=None, u9_limit=.764, u8_max=2.6, unplug_ms=None, end_ms=40, extra=""):
-    """All loads are drawn only while the supply of their converter is high enough."""
+         peak=None, peak_ms=20, short_ms=None, u9_limit=.764, u8_max=2.6, unplug_ms=None, end_ms=40, extra="", eff=.9, pmic_ms=2):
+    """All loads are drawn only while the supply of their converter is high enough. eff: U8 and U3. pmic_ms: from 3.5 V on +5V to the first rail."""
     fault = short_ms if short_ms is not None else end_ms * 10
     peak = peak or load
     step = {k: f"({load[k]}+v(w)*{peak[k] - load[k]})" for k in load}
@@ -92,17 +93,17 @@ Rleak five 0 100k
 * PMIC and U3: state ramps, then constant power
 * w: 0 with the SoC in reset, 1 with every load at its peak
 Vw w 0 pwl(0 0 {peak_ms}m 0 {peak_ms + 1}m 1)
-Bt 0 t I=(v(five)>3.5 && v(t)<4)?1000*1u:((v(five)<2.6 && v(t)>0.01)?-0.1:0)
+Bt 0 t I=(v(five)>3.5 && v(t)<{pmic_ms + 2})?1000*1u:((v(five)<2.6 && v(t)>0.01)?-0.1:0)
 Ct t 0 1u ic=0
 Rt t 0 1g
-Bcore five 0 I=(v(five)>2.6)?min(1,max(0,v(t)-2))*{step['core']}/max(v(five),2.6):0
-Bthree five 0 I=(v(five)>2.7)?(min(1,max(0,(v(t)-2.5)/1.2))*{step['three']}+((v(t)>2.5 && v(t)<3.7)?{c['u3']}*3.318*3.318/1.2m*min(1,max(0,(v(t)-2.5)/1.2))/0.9:0))/max(v(five),2.7):0
+Bcore five 0 I=(v(five)>2.6)?min(1,max(0,v(t)-{pmic_ms}))*{step['core']}/max(v(five),2.6):0
+Bthree five 0 I=(v(five)>2.7)?(min(1,max(0,(v(t)-{pmic_ms + .5})/1.2))*{step['three']}+((v(t)>{pmic_ms + .5} && v(t)<{pmic_ms + 1.7})?{c['u3']}*3.318*3.318/1.2m*min(1,max(0,(v(t)-{pmic_ms + .5})/1.2))/{eff}:0))/max(v(five),2.7):0
 * U8
 Bs8 0 s8 I=((v(five)>{u8_start} || (v(s8)>0.02 && v(five)>3.47)) && v(s8)<1)?1/224u*1u:((v(five)<3.47 && v(s8)>0.001)?-0.1:0)
 Cs8 s8 0 1u ic=0
 Rs8 s8 0 1g
 B8 0 eight I=(v(s8)>0.001)?min({u8_max}*v(s8),max(0,(5.045-v(eight))*40)):0
-B8in five 0 I=(v(s8)>0.001)?min({u8_max}*v(s8),max(0,(5.045-v(eight))*40))*max(v(eight),0.3)/0.9/max(v(five),3.47):0
+B8in five 0 I=(v(s8)>0.001)?min({u8_max}*v(s8),max(0,(5.045-v(eight))*40))*max(v(eight),0.3)/{eff}/max(v(five),3.47):0
 C8 eight 0 {c['u8']} ic=0
 Bload eight 0 I=(v(eight)>4)?{step['u8_load']}:0
 * U9 and what hangs on J1 and DP40. The limit is off for 5 us after the short
@@ -212,6 +213,24 @@ CASES = {
 }
 
 
+# The assumed numbers that a start depends on, from one end to the other.
+# PMIC: 3 start steps at most 32 ms apart (AXP313A v1.0 p18), so its first rail may come at once or late. u8_max: an estimate, 2.6 A, and well to both sides of it.
+# load: idle, or half of the peak at 70 % efficiency from the first moment, more than a SoC in reset takes.
+SWEEP = dict(eff=(.75, .95), pmic_ms=(0, 2, 6, 64), u8_max=(1.7, 2.6, 4), load=("idle", "half of the peak"))
+HOLD_V = 3.94          # U8 stays on (TPS63802 EN through R52, R53, docs/WAIVERS.md). U3 needs 3.69 V, the PMIC 3.0 V
+
+
+def sweep(spice, volt=4.845):
+    """[(corner, lowest +5V after it has come up, +5V and +5V1 at the end)] of a start at the lowest plug voltage and the lowest limit of U6."""
+    rows = []
+    for eff, pmic, most, load in itertools.product(*SWEEP.values()):
+        watt = {k: v * .8 / .7 for k, v in part(.5).items()} if load != "idle" else IDLE
+        d = spice.run(deck(**dict(LOW, volt=volt, eff=eff, pmic_ms=pmic, u8_max=most, load=watt, end_ms=90 if pmic > 10 else 40)), ("time", "five", "eight"))
+        up = next(t for t, v in zip(d["time"], d["five"]) if v > .93 * volt)
+        rows.append((dict(eff=eff, pmic_ms=pmic, u8_max=most, load=load), min(v for t, v in zip(d["time"], d["five"]) if t > up), d["five"][-1], d["eight"][-1]))
+    return rows
+
+
 DROOP = {"as it is": {}, "120 uF, 35 mOhm on +5V1": dict(bulk_uF=120), "120 uF, 35 mOhm behind U4": dict(bulk_uF=120, at_port=True)}
 
 
@@ -249,6 +268,10 @@ def main():
         for name, kw in DROOP.items():
             got = [droop(spice, cable, lag, **kw) for lag in (2e-6, 4e-6)]
             print(f"USB hot-plug, {cable}, {name}: dip {got[0][0]} to {got[1][0]} V, over 330 mV for {got[0][1]} to {got[1][1]} us")
+    rows = sweep(spice)
+    worst = min(rows, key=lambda r: r[1])
+    print(f"start, {len(rows)} corners of the assumed numbers, 4.845 V, lowest limit: +5V never under {worst[1]:.2f} V once up ({worst[0]}), {HOLD_V} V needed; "
+          f"+5V1 ends at {min(r[3] for r in rows):.2f} V or more")
     if args.json:
         with open(args.json, "w") as f:
             json.dump(dict(parts=PARTS, cases=result), f, indent=1)

@@ -268,6 +268,39 @@ def test_a_half_without_copper_outside_is_not_0_percent():
     assert an.Answers(ROOT)("board.route_quality", "DDR_DQS1", COUPLED.replace("only 0%", "only 12%")) is None
 
 
+def test_a_track_between_two_ball_fields_is_outside_where_it_crosses_open_board():
+    """Both ends of one segment inside, in the fields of U1 and UD1: its middle part still counts. UD1 is moved away, on this board its field joins U1's."""
+    def apart(bd):
+        for p in bd.pads:
+            if p.ref == "UD1":
+                p.x += 6
+    answer = with_tracks(apart)
+    zone = routing.neck_zone(routing.arrays(answer.board))
+    at = {a.ref: ((a.bbox[0] + a.bbox[2]) / 2, (a.bbox[1] + a.bbox[3]) / 2) for a in routing.arrays(answer.board)}
+    a, b = at["U1"], at["UD1"]
+    steps = 20000
+    open_mm = sum(not zone(*(p + (q - p) * (i + .5) / steps for p, q in zip(a, b))) for i in range(steps)) / steps * math.dist(a, b)
+    assert zone(*a) and zone(*b) and open_mm > 3
+    across = with_tracks(lambda bd: (apart(bd), add(bd, "DDR_DQS1_N", a, b)))
+    assert across.outside("DDR_DQS1_N") - answer.outside("DDR_DQS1_N") == pytest.approx(open_mm, abs=.01)
+    inside = [t for t in across.board.tracks if t.net != "DDR_DQS1_N"] + across.board.tracks[-1:]
+    across.board.tracks[:] = inside
+    assert across("board.route_quality", "DDR_DQS1", HAIRPIN) is None
+    within = with_tracks(lambda bd: add(bd, "DDR_DQS1_N", a, (a[0] + 1, a[1])))
+    at_u1 = within.board.tracks[-1:]
+    within.board.tracks[:] = [t for t in within.board.tracks if t.net != "DDR_DQS1_N"] + at_u1
+    assert within.outside("DDR_DQS1_N") == 0 and within("board.route_quality", "DDR_DQS1", HAIRPIN)[0]
+
+
+def test_a_half_that_crosses_open_board_is_not_a_half_without_copper_there():
+    """The pipeline looks at the middle of a segment. With the middle in a field it measures no share, though both ends are in the open."""
+    box = next(a.bbox for a in routing.arrays(an.Answers(ROOT).board) if a.ref == "UD1")
+    x, y, half = (box[0] + box[2]) / 2, (box[1] + box[3]) / 2, (box[3] - box[1]) / 2 + 2.5
+    across = with_tracks(lambda bd: add(bd, "DDR_DQS1_N", (x, y - half), (x, y + half)))
+    assert across.pairs["DDR_DQS1_P/DDR_DQS1_N"][1][1] is None and across.outside("DDR_DQS1_N") == pytest.approx(3.)
+    assert across("board.route_quality", "DDR_DQS1", COUPLED) is None
+
+
 def test_spacing_needs_every_body_and_every_gap():
     texts = ["[spacing] 4 pairs below JLCPCB recommended spacing among 217 packages", "[spacing] Spacing unverified for 28 unclassified SMD footprints"]
     for good in (True, False):

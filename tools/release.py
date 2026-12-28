@@ -591,6 +591,23 @@ def mirror(spec):
     return spec.replace("@In", "In")
 
 
+def fit_profiles(rel, lost):
+    """Bring the records that follow from the placement in line with the board: faces, pin 1 dots, and what rea/critical.json takes from the
+    board (plane order, antenna window, plane paths). The committed ones belong to the committed board, so on the other layout the gates
+    looked for ground on the signal layer. Limits do not come from the board, and limits.py judges the new file. Returns what was stale."""
+    was = []
+    for script in ("sync_profiles.py", "make_critical.py"):
+        path = ROOT / "tools/rescope" / script
+        code, out, err = rel.launch(f"{script} check", [sys.executable, path, "--check"])
+        if code == 0:
+            continue
+        was += re.findall(r"^stale: (.+)$", out, re.M)
+        code, out, err = rel.launch(f"{script} write", [sys.executable, path])
+        if code != 0:
+            lost[f"Records of this board, {script}"] = tail(err) or f"exit {code}"
+    return was
+
+
 def base(args):
     """Check an unfinished layout. Run by the script of the clone, which already has the board."""
     import layout_report as lr
@@ -619,6 +636,8 @@ def base(args):
            if subprocess.run(["git", "-C", str(ROOT), "diff", "--quiet", "--", f"hardware/{SLUG}.{e}"]).returncode]
     head = [f"Board `{args.board.name}`, md5 `{digest}`, layout {args.layout.upper()}, checked with commit `{git(ROOT, 'rev-parse', 'HEAD')[:12]}`.",
             f"Zones refilled: {changed}." + (f" Rules: {'; '.join(own)}." if own else "")]
+    if was := fit_profiles(rel, lost):
+        head.append(f"**The records in rea/ belong to another placement and were written anew in the copy only:** {'; '.join(was)}. Commit them with the layout.")
 
     drc_file = rel.out / "drc.json"
     code, _, err = rel.launch("DRC", ["kicad-cli", "pcb", "drc", "--schematic-parity", "--severity-all", "--format", "json", "-o", drc_file, pcb])
