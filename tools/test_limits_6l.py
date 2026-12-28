@@ -85,7 +85,7 @@ def profile_with(edit):
 @pytest.mark.parametrize("edit, gone", [
     (lambda d: d["usb"].pop(2), "usb.USB2."), (lambda d: d["evidence"].remove("usb1-eye"), "evidence.usb1-eye"),
     (lambda d: d["supply"]["cases"].pop(1), "supply.3 W at 150 mOhm."), (lambda d: d["mlcc"]["requirements"].pop("CU4"), "mlcc.CU4."),
-    (lambda d: d["dc_drop"]["cases"][0]["budgets"].pop(6), "dc_drop.CPU U1.H8."), (lambda d: d["startup"]["relations"].pop(3), "startup."),
+    (lambda d: d["dc_drop"]["cases"][0]["budgets"].pop(7), "dc_drop.CPU U1.H8."), (lambda d: d["startup"]["relations"].pop(3), "startup."),
     (lambda d: d["groups"].pop(2), "groups.DDR_DQS1.")])
 def test_a_removed_limit_fails(edit, gone):
     found = profile_with(edit)
@@ -122,7 +122,8 @@ def test_one_loosened_row_among_equals_is_seen():
     (lambda d: d["protection"]["switches"]["U6"].update(gain_A=33.), ("protection_model.U6", "looser")),
     (lambda d: d["package_keepouts"].pop("TF1"), ("package_keepouts.TF1", "gone")),
     (lambda d: d["bodies"]["C12"].update(size_mm=[.1, .1]), ("body.C12", "looser")),
-    (lambda d: d["dc_drop"]["cases"][0]["currents_A"]["+5V"].update({"U4.B1": .1}), ("dc_load.+5V", "looser")),
+    (lambda d: d["dc_drop"]["cases"][0]["currents_A"]["+5V1"].update({"U4.B1": .1}), ("dc_load.+5V1", "looser")),
+    (lambda d: d["dc_drop"]["cases"][0]["currents_A"]["+5V"].update({"U8.10": .1}), ("dc_load.+5V", "looser")),
     (lambda d: d["mlcc"]["parts"]["C15525"].update(rated_V=63), ("mlcc_part.C15525", "looser")),
     (lambda d: d["clock_paths"]["WL_LPO"]["error_ppm"].update(stability=0), ("clock.model", "looser")),
     (lambda d: d["protection"]["paths"]["USB host 500 mA"]["loads_A"].update({"TYPEC2.A4B9": .1}), ("protection.USB host 500 mA.load_A", "looser")),

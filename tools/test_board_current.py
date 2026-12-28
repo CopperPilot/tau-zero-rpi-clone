@@ -16,10 +16,11 @@ def test_physical_current_path():
     case, = [c for c in CFG.dc_drop.cases if c.role == "required"]
     assert case.name == "Simultaneous load" and case.copper_C == 85
     amps = case.currents_A
-    assert len(CFG.dc_drop.rails) == len(amps) == 11
+    assert len(CFG.dc_drop.rails) == len(amps) == 12
     assert all(abs(sum(rail.values())) < 1e-9 for rail in amps.values())
     five = amps["+5V"]
-    assert five["U4.B1"] == .5055 and five["U5.B1"] >= .0605 and amps["GND"]["R49.2"] == -.0055
+    boost = amps["+5V1"]
+    assert boost["U4.B1"] == .5055 and boost["U5.B1"] >= .0605 and five["U8.10"] > -boost["U8.6"] and amps["GND"]["R49.2"] == -.0055
     assert -five["U6.6"] >= 1.896  # the ten-layer board took 1.896 A
     budgets = {b.name: b for b in case.budgets}
     # One budget per supply ball, and one per load that names its own limit.
@@ -27,8 +28,9 @@ def test_physical_current_path():
     assert {name.split()[1] for name in budgets if name.startswith("DRAM ")} == {b for b in balls if b not in ("UD1.M8",)}
     assert len(budgets) >= 54
     host, hdmi = budgets["USB host 500 mA"], budgets["HDMI 55 mA"]
-    assert host.available_mV == 250 and host.fixed_mV == pytest.approx(-five["U6.6"] * 45 + .5055 * 54)
-    assert all({"+5V", "GND"} < b.path.keys() for b in (host, hdmi))
+    # From the lowest output of U8 to the 4.75 V of the port.
+    assert 190 < host.available_mV < 195 and host.fixed_mV == pytest.approx(.5055 * 54)
+    assert all({"+5V1", "GND"} < b.path.keys() for b in (host, hdmi)) and "+5V" in budgets["U8 start"].path
 
 
 def test_switch_limits_and_capacitors():

@@ -17,7 +17,8 @@ for net in xml.findall(".//net"):
     name = net.get("name").split("/")[-1]
     nodes.setdefault(name, []).append(sorted(c.get("ref")+"."+c.get("pin") for c in net))
 expected = {
-    "TYPEC1_VBUS": "TYPEC1.A4B9 TYPEC1.B4A9 U6.5", "+5V": "DP40.2 DP40.4 J1.1 J1.12 J1.23 C40.1 C44.1 U6.6 U4.B1 U5.B1 U2.17 U2.2 U2.20 U3.4",
+    "TYPEC1_VBUS": "TYPEC1.A4B9 TYPEC1.B4A9 U6.5", "+5V": "DP40.2 DP40.4 J1.1 J1.12 J1.23 C40.1 C44.1 U6.6 U8.10 R52.1 U2.17 U2.2 U2.20 U3.4",
+    "+5V1": "U8.6 U4.B1 U5.B1 R50.1", "Net-(U8-FB)": "U8.4 R50.2 R51.1", "Net-(U8-EN)": "U8.1 R52.2 R53.1", "Net-(U8-L1)": "U8.9 L3.1", "Net-(U8-L2)": "U8.7 L3.2",
     "Net-(U2-LX1)": "U2.18 LP1.1", "Net-(U2-LX2)": "U2.19 LP2.1",
     "Net-(U2-LX3)": "U2.3 LP3.1", "Net-(U3-LX)": "U3.3 L2.1",
     "+0V9_VDD_CPU": "LP2.2 U2.1", "+0V9_VDD_SYS": "LP1.2 U2.16",
@@ -26,7 +27,7 @@ expected = {
     "+3V3": "L2.2 UW1.9 UW1.22 U1.D7 R5.1 R6.1 RW1.1 RW2.1 RW3.1 RW4.1 RW5.1 J1.9 C11.1 C12.1 RW22.1", "WL_LPO_VCC": "RW22.2 CW27.1 Y3.1 Y3.2 Y3.3", "USB1_VBUS": "U4.B2", "HDMI_5V": "U5.B2",
     "ILIM": "U6.9 RE2.1", "EF_DVDT": "U6.7 CE1.1",
     "Net-(U3-EN)": "R39.2 R46.1 U3.1",
-    "GND": "RE2.2 R46.2 Y3.5 Y3.7 Y3.8 Y3.9 RW10.2 CP12.2 U6.8 U4.C1 U5.C1 U2.21 U2.9 U3.2",
+    "GND": "U8.2 U8.3 U8.8 R51.2 R53.2 RE2.2 R46.2 Y3.5 Y3.7 Y3.8 Y3.9 RW10.2 CP12.2 U6.8 U4.C1 U5.C1 U2.21 U2.9 U3.2",
     "USB1_VBUS_EN": "U4.A1 Q2.3 R44.1", "Net-(U4-ILIM)": "U4.C2 R45.1",
     "Net-(U5-ILIM)": "U5.C2 RH12.1",
     "WL_LPO": "RW9.2 RW10.1 UW1.24", "WL_LPO_OSC": "Y3.4 RW9.1",
@@ -42,7 +43,7 @@ for name, required in expected.items():
 values = {p.get("ref"):p.findtext("value") for p in xml.findall(".//comp")}
 for ref, value in {"R39":"10k","R46":"100k","RE2":"1.27k","R42":"4.7k","CP12":"1uF","RP5":"2.2k","RP7":"2.2k",
                    "R40":"45.3k","R41":"10k","R45":"1.5k","RH12":"4.7k","R49":"1k","RH2":"1.8k","RH4":"1.8k","RH13":"10k","RH14":"10k","C40":"10uF","C44":"10uF","CE1":"3.3nF",
-                   "R10":"0R","RW22":"10k","CW27":"1uF"}.items():
+                   "R50":"90.9k","R51":"10k","R52":"27k","R53":"10k","C45":"22uF","C46":"22uF","C47":"22uF","C48":"22uF","L3":"0.47uH","R10":"0R","RW22":"10k","CW27":"1uF"}.items():
     if values.get(ref) != value:
         raise SystemExit(f"Check {ref}, expected {value}")
 AUX = 5.5 / 1000 + 2 * 5.5 / 1800  # R49 bleeder and the RH2/RH4 DDC pulls
@@ -56,7 +57,7 @@ cases = []
 # loads leave the board. All regulator input power becomes local heat.
 for v, host, local, eta, ambient, theta in itertools.product(
         [4.75, 5], [.5, 1.18 * 1.5**-1.072], [3, 7], [.8, .92], [25, 45], [8, 18]):
-    external = host + .055 + AUX  # sink plus bleeder and both DDC pulls
+    external = (host + .055 + AUX) * 5.045 / (v * .9)  # sink, bleeder and both DDC pulls through U8, tools/rescope/five_volt.py
     heat = local / eta
     current = external + heat / v
     cases.append(dict(bus_V=v, host_A=host, hdmi_A=.055, auxiliary_A=AUX, rail_load_W=local, efficiency=eta,

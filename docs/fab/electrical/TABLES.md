@@ -39,7 +39,7 @@ LCSC part-datasheet pages (inductors, crystals, ESD parts) are at `https://www.l
 | 3.3 V IO rail | U2.12 -> U1.D10,E18,F5,J6,M18 + pull-ups | DLDO1 500 mA (X p9-12) | Load unpublished; R3 runs all of its 3.3 V from this output | - | UNKNOWN |
 | +3V3 on-board load | U3 -> UW1.9/.22, TF1.4, U61.8, U1.D7, U7.12, Y3 | SY8089 2 A continuous, 3 A peak (B p1, p4) | AP6212 0.32 A Tx max (C p79) + SD 0.2 + flash 0.025 = 0.55-0.65 A | about 1.35 A for DP40.1/.17 and J1.13 | PASS |
 | SY8089 heat | U3 | 170 C/W, 0.6 W at 25 C (B p2) | About 0.2 W at 0.65 A (assumes 90 % efficiency), +34 C | About 0.4 W at 25 C; 2 A continuous is not supported thermally | PASS at board load only |
-| USB1 VBUS switch | U4.B1/B2, R45 1.5k | 2.7 A max (L p5); ILIM = 1.18 x R^-1.072 (L p15) | 0.764 A | +0.26 A over 500 mA advertised | PASS |
+| USB1 VBUS switch | U4.B1/B2, R45 1.5k | 2.7 A max (L p5); ILIM = 1.18 x R^-1.072 (L p15) | 0.764 A | +0.26 A over 500 mA advertised. Fed from +5V1 (U8) since 28 Dec | PASS |
 | HDMI 5 V switch | U5.B1/B2, RH12 4.7k | as above | 0.225 A | +0.17 A over the 55 mA HDMI minimum | PASS |
 | eFuse continuous rating | U6.5 -> U6.6 | 5.5 A, 28.3 mOhm (E p1, p11) | 2.5 A limit, 0.18 W | 3 A | PASS |
 
@@ -57,8 +57,9 @@ LCSC part-datasheet pages (inductors, crystals, ESD parts) are at `https://www.l
 | Input limit | U6.9, RE2 1.27k | ILIM = 3334/R (E p20) | 2.63 A nominal, **2.30-2.96 A worst case** (11 % eFuse error, E section 6.5; resistor 0.5 % and 200 ppm/K over 60 K). 2.98 A with a 1 % part | 0.036 A below a 3 A source | PASS |
 | Realistic full load, USB2/3 and headers empty | All +5V loads | Estimate: core 1.0 A (assumed) + Wi-Fi 0.23 + SD 0.15 + USB1 0.5 + HDMI 0.055 A | 1.9-2.2 A including losses and allowance | 0.10-0.40 A below the lowest limit | UNKNOWN until measured |
 | 5 W board load, USB1 and HDMI loaded | TYPEC1 -> U6 -> +5V | 4.75 V at a USB 2.0 high-power port | 4.716 V and 1.89 A with 150 mOhm from a 5.0 V source; 4.813 V with 100 mOhm. See CHANGES.md | -34 mV; 0.41 A below the lowest limit | FAIL at 150 mOhm, PASS at 100 mOhm |
-| Same plus USB2/USB3 at 500 mA each | J1.1 | as above | 2.9-3.2 A | -0.6 to -0.9 A | FAIL |
-| FPC 5 V contact | J1.1, one contact | 400 mA per contact (05A20L24P datasheet) | 1 A for two USB ports | -0.6 A | FAIL |
+| Same plus USB2/USB3 at 500 mA each | J1.1, .12, .23 | as above | 2.9-3.2 A | -0.6 to -0.9 A | FAIL: **not supported**. Budget 0.55 A shared by TYPEC2, J1 and DP40, see BRINGUP.md |
+| All loads at peak with U8, J1 and DP40 empty | TYPEC1 -> U6 | 2.299 A lowest limit | 2.246 A at 4.845 V, 2.169 A at 5.0 V at the plug (U8 at 90 %) | 0.053 / 0.130 A | PASS from 4.845 V; 4 mA left at 4.75 V |
+| FPC 5 V contacts | J1.1, .12, .23 | 400 mA per contact, 1.2 A (05A20L24P datasheet) | At most the shared budget, 0.55 A | +0.65 A | PASS |
 | FPC 3.3 V contact | J1.13 | 400 mA | Load not defined by us | - | State the limit |
 | Stated source | TYPEC1 | - | A 5 V / 3 A USB-C supply is required. The board cannot tell a 0.5 A source from a 3 A one: nothing reads Rp | - | Documentation condition |
 
@@ -74,7 +75,7 @@ LCSC part-datasheet pages (inductors, crystals, ESD parts) are at `https://www.l
 | AVCC 1.8 V | U2.15 -> U1 AVCC balls | 1.764-1.836 V (H p35) | 1.746-1.854 V at ALDO1 +/-3 % | -18 mV each side; same as R1-R3 | FAIL on paper, precedent |
 | Other 1.8 V balls | U2.15 | 1.62-1.98 V (H p35) | 1.746-1.854 V | 126 mV | PASS |
 | PMIC input | U2.2/.17/.20 | 3.0-5.5 V, 7 V abs (X p9) | +5V, cut off at 5.52-5.89 V by OVLO | Up to 0.39 V above the recommended maximum, 1.1 V below abs max | PASS abs; transient above rec. |
-| HDMI 5 V at connector | U5.B2 | 4.8-5.3 V (HDMI) | Below 4.75 V when the source is at 4.75 V | - | FAIL at minimum source voltage |
+| HDMI 5 V at connector | U8 -> U5.B2 | 4.8-5.3 V (HDMI) | +5V1 4.943-5.204 V, independent of the source | 143 mV at U8 for switch and copper | PASS at U8; copper to be checked on the layout |
 
 ### 1e. PMIC voltages at power-on
 | Check | Netlist | Datasheet number (source) | Our value | Result |
@@ -134,7 +135,7 @@ Typical values from S; no tolerance or temperature derating applied.
 | VBUS surge | ED2 PESD24VF1BL | - | 1 A peak only; U6 input tolerates 28 V | Weak | PASS abs; upgrade advised |
 | USB0/1 data ESD | USBLC6-2P6 | 3.5 pF max (U) | USB 2.0 only | - | PASS |
 | TYPEC1 fed from +5V | U6 | Reverse blocking, <= 10 uA (E p10) | Blocked | - | PASS |
-| TYPEC2 back into +5V | U4 | <= 38 uA off; 44 mV trip when on (L p7) | Blocked | - | PASS |
+| TYPEC2 back into +5V1 | U4, then U8 (PFM, no reverse current) | <= 38 uA off; 44 mV trip when on (L p7) | Blocked | - | PASS |
 | Header and FPC +5V | DP40.2, DP40.4, J1.1 | - | Tied to +5V with **no protection**; bypasses OVLO and the limit | Same as Raspberry Pi | FAIL if fed externally; document |
 
 ## 4. Clocks, reset, boot

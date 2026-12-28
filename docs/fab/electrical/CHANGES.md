@@ -12,7 +12,7 @@ JLC assembly stock checked 27 Dec 2026. Evidence is in `TABLES.md`, which descri
 | B4 | No isolation link: [DCDC3.md](DCDC3.md). Measure TP6 on the first board |
 | B5 | SW1 RESET, SW2 FEL, TP2-TP16 |
 | R1-R7 | All applied. New references: C44, CS16-CS19, CE1, CW28/CW29 (not fitted) |
-| R8 | J1 has +5V on 1, 12, 23 (1.2 A rated) and nine GND contacts; +3V3 moved from 13 to 9. Table in `firmware/BRINGUP.md`. No switch on this board |
+| R8 | J1 has +5V on 1, 12, 23 (1.2 A rated) and nine GND contacts; +3V3 moved from 13 to 9. Table in `firmware/BRINGUP.md`. No switch on this board. Since 28 Dec the pins have a stated budget shared with the header, not 1 A: see "Regulated 5 V" below |
 | Nice to have | RH2/RH4 1.8k applied. RE2 1.21k was applied, reverted to 1.33k, and is now **1.27k** (3 A ceiling kept). Extra VDD_CPU bulk, larger VBUS TVS and lower-resistance inductors not applied |
 | Scope | Ethernet, line audio, composite video removed: ED16, ED18, RS2 gone; unused U1 pins left open as on the Kononenko board. VCC_EPHY, VCC_TV and AC_AVCC stay powered |
 
@@ -116,6 +116,52 @@ Nothing changed on the schematic and the case still fails in the supply gate.
 - What would settle it: a supply specified at 5.07 V or more at its plug at 2.1 A, or the measured SYS current of `firmware/BRINGUP.md` section 9 and a measured path.
 - With the guide's 1 A for DRAM and 0.3 A for the 1.8 V and IO supplies as well, the input is about 2.4 A and no cap keeps it under 2.30 A. That table is for boards with more memory. Measure +5V at TP2 and the input current on the first board.
 - Temperature, model of TABLES.md section 5: the SoC may use 1.92 W at 25 C air and 1.48 W at 40 C for 110 C. The 60 and 70 C trips slow the CPU to 480 MHz (0.42 W). With about 0.53 W for the DRAM interface that leaves 0.97 W and 0.53 W for SYS and GPU. At the 1.50 W of the guide the junction would pass 110 C even then (128 C and 143 C), so the critical trip shuts the board down. It is now 105 C: 110 C less the +/-5 C sensor error above 100 C (data sheet).
+
+## Regulated 5 V for USB1 and HDMI, 28 Dec 2026 (branch fab/sch-5v, for trial)
+The tables above are for the board without U8. This change does not make the 5 W case at 150 mOhm pass: that check looks at +5V, see the end.
+Numbers: `tools/rescope/five_volt.py`. All are calculated for the worst case, none is measured. "p" is TI TPS63802 SLVSEU9D.
+
+New net **+5V1** from a TPS63802 buck-boost. It feeds U4 (TYPEC2) and U5 (HDMI) and nothing else. The FPC and the header stay on +5V.
+
+| Reference | Part | LCSC (JLC stock 28 Dec) |
+|---|---|---|
+| U8 | TPS63802DLAR, VSON-HR-10 2 x 3 mm | C2845237 (17947) |
+| L3 | Murata DFE201612E-R47M=P2, 0.47 uH | C668312 (17017) |
+| C45, C48 in, C46, C47 out | CL10A226MP8NUNE, 22 uF 10 V 0603 | C86295 (673004), already on the BOM |
+| R50 / R51 | 90.9k / 10k, 0.1 % 0402 | C852949 (2619) / C852211 |
+| R52 / R53 | 27k / 10k, 1 % 0201 | C273283 / C106225 |
+
+- Pins: checked against Table 7-1 and the EasyEDA symbol, both agree. Land: TI drawing DLA0010A 4223750/D. Inductor land: Murata's data sheet p1.
+- Output: 5.045 V nominal, 4.943 V lowest under load, 5.204 V highest at light load. USB asks for 4.75 to 5.25 V. 5.1 V nominal was not used: its light-load ceiling passes 5.25 V.
+  Left for copper: 193 mV to 4.75 V at TYPEC2 before the switch, 143 mV to 4.8 V at HDMI.
+- **Efficiency**: TI gives typical curves only and none for 5 V out at 0.57 A. The nearest is p23 Fig 10-10 (5.2 V out, 1 A). 90 % is our planning value, not TI's.
+
+| Voltage at U8 | Fig 10-10 | Input current | Input current at 90 % |
+|---|---|---|---|
+| 4.7 V | 93.0 % | 0.654 A | 0.676 A |
+| 5.0 V | 93.4 % | 0.612 A | 0.635 A |
+| 5.2 V | 93.6 % | 0.587 A | 0.611 A |
+
+- **eFuse margin**, whole board, 5.77 W at 80 %, 0.5 A on TYPEC2, HDMI connected, nothing on J1 and DP40, against the lowest limit of 2.299 A:
+
+| At the TYPEC1 plug | Input at Fig 10-10 / 90 % | Margin at Fig 10-10 / 90 % |
+|---|---|---|
+| 4.75 V | 2.271 / 2.295 A | 0.028 / **0.004 A** |
+| 4.845 V | 2.222 / 2.246 A | 0.077 / 0.053 A |
+| 5.0 V | 2.147 / 2.169 A | 0.152 / 0.130 A |
+| 5.1 V | 2.101 / 2.123 A | 0.198 / 0.176 A |
+
+  At 4.75 V there is no usable margin. The rule is therefore at least 4.845 V at the plug, the low end of a 5.1 V supply with -5 % load regulation.
+- **Enable and sequence**: EN comes from +5V through R52/R53. U8 starts at 3.83 to 4.32 V and stops at 3.47 to 3.94 V. It starts with +5V, before the PMIC rails. U4 still waits
+  for a USB device (U7 and Q2, which need +3V3), U5 for +3V3_VCC_IO. So U8 starts into its own capacitors, CU4 and CC7 only: about 0.1 mC, an estimated 2 A for 0.1 ms.
+- **Back-feed**: MODE is low (PFM), in which U8 does not take current back from its output. With EN low the output is disconnected (at most 0.6 uA into VOUT, given at 3.6 V in; TI does not
+  give a figure for 0 V in). U4 and U5 block reverse current from the ports before that, and U6 blocks towards TYPEC1. 5 V fed into the header or FPC still bypasses U6, as before, and now also runs U8.
+- **Overload**: U4 may pass up to about 0.97 A before it limits. That can push U6 over its lowest limit, as before the change.
+- **Feature loss, for the owner**: the FPC cannot supply two USB 2.0 ports at 500 mA. The 1 A allowance is replaced by a budget of 0.55 A shared by the TYPEC2 device, FPC and header:
+  `firmware/BRINGUP.md`, "FPC connector J1".
+- **Checks still open**: (1) the supply gate keeps its 4.75 V floor on +5V and fails at 150 mOhm: 4.70 V, was 4.72 V, because U8 draws more than the load it replaces. The floor
+  was there for the USB port, which no longer sees +5V. Draft D3 in `docs/WAIVERS.md`, not applied. (2) The protection gate of the pipeline cannot follow a path through a
+  converter, so it reports the USB and HDMI paths. (3) No layout has U8 yet.
 
 ## Conditions, not schematic changes
 - Supply: a 5 V / 3 A USB-C source. Never feed the header or FPC +5V while relying on board protection.

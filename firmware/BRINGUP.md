@@ -43,6 +43,7 @@ stop (remove power) at the first "stop" condition.
 |---|---|---|---|---|
 | 1 | TYPEC1_VBUS | TYPEC1 A4B9, or C5.1 | 4.75 to 5.25 V | outside, or supply current limit trips |
 | 2 | +5V (after eFuse U6) | **TP2**; CP1.1 (B, 133.5, 99.3) | within 0.1 V of VBUS | 0 V (eFuse U6 TPS259470A: EN divider RE1 374k to VBUS, OVLO R47/R48) |
+| 2a | +5V1 (buck-boost U8, feeds only the USB1 and HDMI switches) | C46.1, C47.1 or CC7.1, no test point | 4.95 to 5.20 V with no load, comes up by itself with +5V | above 5.25 V: do not connect a USB device or a display. 0 V: check U8.1 (EN), 1.35 V at 5.0 V in |
 | 3 | +1V35_VCC_DRAM | **TP6**; CP15.1 (B, 136.2, 100.5); LP3.2 (F, 135.6, 97.9) | OTP default, unknown. Expect 1.0 to 1.5 V (reasoning: `docs/fab/electrical/DCDC3.md`) | **above 1.45 V**, or above 1.575 V in any case |
 | 4 | +3V3_VCC_IO (DLDO1) | **TP4**; CP3.1 (B, 131.4, 98.4) | 3.3 V +/-3 % | 0 V (this rail also enables the +3V3 buck) or above 3.45 V |
 | 5 | +3V3 (SY8089 buck U3) | **TP3**; L2.2 (B, 164.8, 95.2) | 3.32 V nominal, 3.25 to 3.39 V (R40 45.3k, R41 10k, 0.6 V +/-2 % reference) | above 3.45 V |
@@ -197,7 +198,7 @@ Mainline Linux v7.4 and U-Boot v2026.10 have no H616 HDMI or display-engine driv
 connector and its 5 V switch, and this image shows no picture. **Armbian and LibreELEC both carry H616 display-engine and
 HDMI patches for current kernels**: use one of their kernels, with this board's device tree plus the display nodes from their
 patches, for the first picture. Those patches were read, not built or run here. Electrical checks need no driver:
-- HDMI_5V at HDMI1.18 = 5 V (U5 TPS22950 is enabled by +3V3_VCC_IO).
+- HDMI_5V at HDMI1.18 = 4.8 to 5.25 V (U5 TPS22950 is enabled by +3V3_VCC_IO and fed by U8, net +5V1).
 - With a display attached the sink drives HPD: HHPD (U1 G18) is divided 10k/18k from the connector, 5 V in gives about 3.2 V.
   CEC and DDC idle high (RH13/RH14 10 k to +3V3_VCC_IO on the SoC side of the Q4/Q5 level shifters, RH2/RH4 1.8 k to HDMI_5V on the connector side).
 
@@ -207,14 +208,17 @@ patches, for the first picture. Those patches were read, not built or run here. 
 - USB1 (TYPEC2, host, DFP forced by TUSB320 PORT strapped high): VBUS (net USB1_VBUS, probe CP27.1 or R49.1) must be 0 V with
   nothing attached and 5 V within about 0.2 s of attaching a device (TUSB320 ID goes low, Q2 turns on, U4 TPS22950 switches).
   U-Boot: `usb start; usb tree`. Linux: `lsusb`, `dmesg`. Both plug orientations (CC1/CC2) must work.
-- USB3 (FPC J1 pins 3/4) and USB2 (pins 5/6): 5 V on pins 1, 12 and 23, unswitched. Needs an FPC breakout with a 500 mA switch per port; same tests.
-- Current limits: U6 (input) 2.30 to 2.96 A with RE2 1.27 k, U4 ILIM R45 1.5 k, U5 ILIM; verify a 0.5 A load on USB1 does not brown out +5V.
+- USB3 (FPC J1 pins 3/4) and USB2 (pins 5/6): the 5 V on pins 1, 12 and 23 is unswitched and has a small shared budget:
+  see "FPC connector J1". Test with a self-powered hub, or with a low-power device behind a breakout with a current-limited switch per port.
+- Current limits: U6 (input) 2.30 to 2.96 A with RE2 1.27 k, U4 ILIM R45 1.5 k, U5 ILIM; verify that a 0.5 A load on USB1
+  leaves TYPEC2 VBUS at 4.75 V or more, with the source at 4.85 V as well as at 5.1 V. U8 regulates it, so it should not follow the source.
+- Measure once at power-on: the current into U8 while +5V1 rises. The estimate is a peak of about 2 A for about 0.1 ms, most of it from the capacitors on +5V.
 
 ## 9. Power limits in the device tree
 
 | Limit | Value | Why | Read it on the board |
 |---|---|---|---|
-| CPU clock cap | **1008 MHz** | The highest clock that every speed grade has. With all loads at their peak it draws 2.1 A from 5.0 V. 1416 MHz and more pass 2.30 A, the lowest limit of the input eFuse U6, which then drops +5V. Numbers: `docs/fab/electrical/CHANGES.md` | `cat /sys/devices/system/cpu/cpufreq/policy0/cpuinfo_max_freq` gives 1008000 |
+| CPU clock cap | **1008 MHz** | The highest clock that every speed grade has. With all loads at their peak it draws up to 2.17 A from 5.0 V at the plug. 1416 MHz and more pass 2.30 A, the lowest limit of the input eFuse U6, which then drops +5V. Numbers: `docs/fab/electrical/CHANGES.md` | `cat /sys/devices/system/cpu/cpufreq/policy0/cpuinfo_max_freq` gives 1008000 |
 | Shutdown temperature | **105 C** for CPU, GPU, VE and DDR | The H616 allows 110 C and its sensor is +/-5 C above 100 C. Linux powers off at this trip. The CPU slows down from 60 C on | `grep . /sys/class/thermal/thermal_zone*/trip_point_*_temp` shows 105000 four times and no 110000 |
 | GPU | **off** | SYS and GPU can pass the 1.5 A of DCDC1, next section | `cat /proc/device-tree/soc/gpu@1800000/status` gives `disabled` |
 
@@ -266,7 +270,23 @@ There is no lower GPU clock to fall back on: mainline v7.4 has no GPU operating 
 | 8 | GND | 16 | PC16 | 24 | GND |
 
 Tabs 25 and 26 are GND.
-- Power: three +5V contacts carry 1.2 A rated, against 1.0 A for two USB 2.0 ports at 0.5 A. Nine GND contacts return it.
+- **What the 5 V pins are for**: a small supply for the USB2/USB3 breakout board. It covers low-power devices (100 mA class) or the logic of
+  a self-powered hub. They are **not** a supply for two USB 2.0 ports at 500 mA. The earlier 1.0 A allowance is withdrawn: with TYPEC2 loaded the
+  input eFuse cannot carry it. Two full ports need a hub with its own supply.
+- **Shared 5 V budget**: the device on TYPEC2, the FPC (pins 1, 12, 23) and the header (DP40 pins 2 and 4) share **0.55 A**, with every
+  board load at its peak and at least 4.845 V at the TYPEC1 plug. When TYPEC2 takes its full 0.5 A, FPC and header have **0.05 A** together.
+  Nothing on the board enforces this. Going over it can trip U6, which drops +5V for the whole board.
+
+  | At the TYPEC1 plug | FPC and header together, 0.5 A on TYPEC2 | Same, nothing on TYPEC2 |
+  |---|---|---|
+  | 4.75 V | 0 A | 0.63 A |
+  | 4.845 V | **0.05 A** | 0.66 A |
+  | 5.0 V | 0.12 A | 0.72 A |
+  | 5.1 V | 0.17 A | 0.75 A |
+
+  Calculated with `tools/rescope/five_volt.py` (lowest eFuse limit 2.299 A, U8 at 90 %), not measured.
+- These pins carry +5V behind the eFuse and are not regulated: about 4.66 V when the plug is at 4.845 V. Only TYPEC2 and HDMI have the regulated 5 V.
+  The three contacts are rated 1.2 A, so the contacts do not set the limit. Nine GND contacts return it.
   +3V3 has one contact: 0.4 A at most.
 - No signal contact touches a supply contact. The neighbours of 1, 9, 12 and 23 are only GND or NC, so a solder bridge,
   a bent contact or a cable seated one pitch off cannot put 5 V or 3.3 V on a signal. LRADC is the

@@ -77,12 +77,13 @@ e["power"] = ("USB-C 5V power input on TYPEC1 (USB0 OTG/FEL, dual 5.1k Rd pull-d
               "RE2 1.27k) -> +5V. AXP313A PMIC (U2): DCDC1 0.9V VDD-GPU/SYS, DCDC2 0.9-1.1V VDD-CPU, DCDC3 1.35V DDR3L rail "
               "+1V35_VCC_DRAM (a power net, never a DDR signal role), ALDO1 1.8V AVCC/PLL, DLDO1 3.3V VCC-IO/USB/EPHY. SY8089AAC "
               "buck (U3): 3.32V +3V3 for Wi-Fi, MicroSD, flash and the headers. TPS22950 switches: U4 for USB1 host VBUS on TYPEC2, "
-              "enabled by U7 (TUSB320LI) through Q2, and U5 for HDMI 5V.")
+              "enabled by U7 (TUSB320LI) through Q2, and U5 for HDMI 5V. Both run from +5V1, 5.05V regulated by the TPS63802 buck-boost U8.")
 BLOCKS = {
     "power_pmic": dict(
         purpose="5V input limit (U6), AXP313A triple buck + dual LDO PMIC (U2) with three 1.0uH 2520 inductors (LP1..LP3) on "
-                "PL0/PL1 S-TWI, and SY8089AAC 3.3V 2A buck (U3) with 2.2uH inductor (L2) and 45.3k/10k 0.1 % feedback.",
-        key_parts=["U2", "U3", "U6", "LP1", "LP2", "LP3", "L2", "R40", "R41"]),
+                "PL0/PL1 S-TWI, and SY8089AAC 3.3V 2A buck (U3) with 2.2uH inductor (L2) and 45.3k/10k 0.1 % feedback. "
+                "TPS63802 buck-boost (U8, L3) from +5V to +5V1, 5.05V, for the USB1 and HDMI switches.",
+        key_parts=["U2", "U3", "U6", "LP1", "LP2", "LP3", "L2", "R40", "R41", "U8", "L3"]),
     "ddr3_memory": dict(
         purpose="16-bit 512 MB DDR3L SDRAM (Samsung K4B4G1646E-BYMA, FBGA-96, UD1), one device, point to point from U1. 240R 1% ZQ "
                 "resistor (RD1), 1k/1k VREF divider (RD2, RD3), 100R clock termination (RD4), 10k reset pull-down (RD6). U1 has its "
@@ -125,6 +126,8 @@ FIXED = [
     part("U3", "3.3V 2A Synchronous Buck Regulator", "SY8089AAC", "C5187495", "lcsc:Silergy_SY8089AAC",
          "Silergy 5.5V 2A synchronous step-down converter"),
     part("U4 U5", "Current-limited 5V switches: USB1 host VBUS and HDMI 5V", *SWITCH, "TI TPS22950, limits set by R45 and RH12"),
+    part("U8", "5.05V buck-boost for the USB1 and HDMI switches", "TPS63802DLAR", "C2845237", "tau_zero:VSON-HR-10_2x3_P0.5_TI_DLA0010A", "TI TPS63802"),
+    part("L3", "0.47uH 2016 Power Inductor", "DFE201612E-R47M=P2", "C668312", "tau_zero:L_Murata_DFE201612E_2016", "Murata 0.47uH inductor for U8"),
     part("U6", "5V input eFuse", "TPS259470ARPWR", "C3662799", "lcsc:VQFN-10_L2.0-W2.0-P0.45-TL", "TI TPS259470, limit set by RE2"),
     part("RE2", "Input current limit resistor", "RC0201DR-071K27L", "C851667", "lcsc:R_Yageo_RC0201", "Yageo 1.27k 0.5% 0201"),
     part("U7", "USB-C CC controller for the host port", "TUSB320LIRWBR", "C2836598", "tau_zero:TUSB320LAI_RWB0012A_TI", "TI TUSB320LI, DFP by strap"),

@@ -98,7 +98,7 @@ def flatten(profile, process, ddr_rules, old=False):
         for name, c in r["conditions"].items():
             for k in ("thermal", "aging", "signal"):
                 out.add(f"mlcc.{role}.{name}.{k}", c[k], "min")
-    for name, load in profile["feedback"]["U3"]["loads"].items():
+    for name, load in [row for divider in profile["feedback"].values() for row in divider["loads"].items()]:
         name = LOADS.get(name, name)
         out.add(f"feedback.{name}.limits_V", load["limits_V"], "inside")
         out.add(f"feedback.{name}.reserve_mV", load["reserve_mV"], "min")
