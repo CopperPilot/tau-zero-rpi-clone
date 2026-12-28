@@ -233,6 +233,7 @@ Applied on branch fab/schematic. List and reasons: [electrical/CHANGES.md](fab/e
 - 28 Dec 19:56: second read of the new parts: U10 right; LP1-LP3 get the maker's land (outer edge unchanged) on `fab/sch-values`, so both layouts need one more small sync.
 
 - 28 Dec 21:15: agents stopped by the account usage limit at about 20:25; no files lost. Found on resuming: two clean firmware builds of 6de7364 (`fw/cleanG`, `fw/second-clean-build-H`) have identical `out/` folders (compared by the orchestrator), branch not reviewed yet. M power routing on its complete base joined all power (`m1/work/p4`, router log, not scored). D's all-signal run on `base5v` reached 22 open in the router's log when its 2400 s ran out (`d1/work/t2`, not scored); D's newer base is `work/a7`. `fab/sch-values` facbe97 (U10 fed from +5V, maker's land for LP1-LP3) waits for a short re-review, then merge; `fab/tables-2` 72e6f44 sits on top of it. New M, D and reviewer agents started.
+- 28 Dec 21:20: release tooling started on `fab/release-tools` (worktree `release/`, from fab/sch-values): 6-layer `review_package.py`, one release script (R8.14), hard-constraint and Pi Zero position check (R6.13), 3D check (R6.12), schematic PDF and BOM export. Correction: D's t2 run saved no board; 22 open is a log figure only.
 
 ## Schematic findings
 - Applied and merged: Y3 supply slowed with RW22 10k + CW27 1 uF on net WL_LPO_VCC (Epson fastest rise 1 ms/V, +3V3 gives 0.36); CW23 -> 22 uF 10 V C86295; Y3 and RE2 maker lands. Boards must re-sync these.
