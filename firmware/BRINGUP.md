@@ -425,6 +425,20 @@ For checklist R4.04. X-Powers does not publish how the AXP313A starts again afte
 - **Stop:** TP6 over 1.45 V, or no start after 10 s without power. No order of more boards before the cause is known.
 - **Source:** H p55 (8 ms), DCDC3.md (1.45 V). 1 s, 10 s, the lengths and the number of the breaks are our choice: U6 tries again after 110 ms (E p11), its ramp takes up to 26 ms (STARTUP.md), the PMIC at most 3 x 32 + 32 ms (X p15, p18).
 
+### 11.14 Noise of DDR_VREF and memory test
+
+For the drafts B1a, B1b and V1 to V4 in `docs/fab/COMMON_ROWS.md`, if they are accepted: DDR_VREF and the DDR lines have less space than Allwinner's guide asks (4 and 2 track widths).
+- **Instrument:** multimeter with 0.1 mV resolution. Oscilloscope with at least 500 MHz and a probe of the same bandwidth, tip and ground spring only. First put the tip on the GND pad of CD14 under the same load: this floor must be under 4 mV peak, otherwise use a better probe.
+- **Method:** three parts.
+  - DC: under all loads, the average over 1 s at the DDR_VREF pads of CD14 (ball H1) and CD15 (ball M8), and of +1V35 at TP6. Divide.
+  - Noise: AC coupled, full bandwidth, tip on the DDR_VREF pad and ground spring on the GND pad of the same capacitor. At CD14, then at CD15: 10 minutes with highest and lowest value held, while `memtester 400M 5` runs under all loads. Do not use TP9, it hangs on a thin track of its own.
+  - Memory: at 648 MHz, once cold and once after 30 minutes under all loads: `mtest` of section 5 step 1, then `memtester 400M 20` under all loads.
+- **Pass, DC:** VREF is **0.490 to 0.510** of +1V35 at both capacitors, 0.662 to 0.688 V at 1.35 V. This is tighter than the 3 % of section 1 step 9.
+- **Pass, noise:** highest and lowest value each at most **1.0 %** of +1V35 from the average, **13.5 mV** at 1.35 V, floor included.
+- **Pass, memory:** **0 errors** in both runs.
+- **Stop:** any memory error, or noise over the limit. Do not order more boards. Repeat at 480 MHz (section 5 step 4) to see whether it depends on the clock. A lower clock is no pass: the drafts then go back to the owner.
+- **Source:** Samsung K4B4G1646E Rev 1.1, Table 7 p11 (commands) and Table 9 p12 (data), note 3 of each (0.49 to 0.51 VDD, peak noise at most +/-1 % VDD) and section 8.2 p13 (average over about 1 s). The floor of 4 mV, the 10 minutes and the 20 rounds are our choice. The balls themselves cannot be reached, so the noise at the ball can be higher.
+
 ## FPC connector J1 (24 contacts, 0.5 mm, 0.4 A per contact)
 
 | Pin | Net | Pin | Net | Pin | Net |

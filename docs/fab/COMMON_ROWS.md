@@ -36,8 +36,9 @@ None of these lines is in force. To accept one, move it into the first table of 
 
 | # | Rows | Limit | Old | New | Source supporting the new value | Ours, D / M | Risk at bring-up |
 |---|---|---|---|---|---|---|---|
-| B1 | 19 | DDR single lines, smallest gap to a foreign track in track widths (`h616.single_gap_widths`) | 2 | `1.0` | Allwinner guide s2.4 asks 2W. Reference: 0.996 (ODT1), data lines 1.026. Command lines: 1.016, see below | **0.804** / 1.026 on `base_d9` / `n6p`. New boards and command lines: below | More crosstalk on short stretches, most of them in the ball fields. Training on, 648 MHz, memory test |
-| B2 | 6 | DDR pairs, the same (`h616.pair_gap_widths`) | 4 | `2.0` | Guide s2.4 asks 4W. Reference: 1.202 (CK_P), 1.827 (DQS1_N) | 2.028 / 2.028 | As B1 |
+| B1a | 19 | DDR data lines and reset, smallest gap to a foreign track in track widths (`h616.single_gap_widths`) | 2 | `1.02` | Allwinner guide s2.4 asks 2W. Reference: 1.026, on 90 of 260 mm | 1.026 / 1.026 on `base_d12` / `n6u` | More crosstalk on short stretches, most of them in the ball fields. Training on, 648 MHz, memory test |
+| B1b | 23 | DDR command lines, the same (`h616.command_gap_widths`) | 2 | `1.016` | As B1a. Reference: 1.0163, A9 beside A13, two lines in use | **0.998** / **1.013**, see below | As B1a, but these lines are not trained. Memory test in [BRINGUP.md 11.14](../../firmware/BRINGUP.md#1114-noise-of-ddr_vref-and-memory-test) |
+| B2 | 6 | DDR pairs, the same (`h616.pair_gap_widths`) | 4 | `2.0` | Guide s2.4 asks 4W. Reference: 1.202 (CK_P), 1.827 (DQS1_N) | 2.028 / 2.028 | As B1a |
 | B3 | 1 | Farthest DDR signal via from a GND via, mm (`ddr.return_via_mm`) | 0.635 | `2.63` | The old value is from the RK3588 guide 3.4.3.2 item 2, another SoC. The H616 guide has no number. Reference: 2.632 (A2), 53 vias over 0.635 | 2.312 / **3.282** | The return current changes planes farther away: more noise when many lines switch. Our barrels are longer than the reference's |
 | B4 | 4 | A10, A11, A12, BA1: track length over the shortest way (`route_quality.DDR_CA.detour`) | 2.5 | `3.74` | The old value is the pipeline's, from LPDDR4 boards. The extra length matches these lines to the clock. Reference: 3.744 (BA1), 3.232 (A12) | 3.720 / 3.722 | None of its own, delay is held at 44 ps |
 | B5 | 1 | Byte 0 length spread, mm (`groups.DDR_BYTE0.tolerance_mm`), 22 ps stays | 1.25 | `3.0` | No source for 1.25 ([TIMING.md](ddr-limits/TIMING.md)). Reference: 3.12 on the same byte | 2.96 / 2.96 | Low with training on |
@@ -46,11 +47,12 @@ None of these lines is in force. To accept one, move it into the first table of 
 | B8 | 1 | The same for the commands (`ddr.ca_via_diff`) | 1 | `2` | As B7. Reference: 2 | 2 / 2 | Commands are not trained |
 | B9 | 2 | CD2, CD10: GND pad of a capacitor to its via, mm (`decoupling.gnd_via_mm`) | 0.7 | `1.5` | The old value is the pipeline's. Guide s2.4 asks one supply and one GND via per capacitor, no distance. Reference: up to 3.05 (C52) | 1.43 / 0.85 | Less effective above some 100 MHz |
 
-- **B1: D is not inside.** DDR_DQ13 runs 0.09 mm beside a +3V3 track on F.Cu at (154.06, 113.96). Move that +3V3 track by 0.03 mm or more. That row stays class C on D until then.
+- **B1a: the +3V3 track beside DDR_DQ13** (0.804 on D `base_d9`) is gone on `base_d12`. Both boards are inside.
 - **B1 and B2 do not cover DDR_VREF.** The guide asks 4 W there, `vref_space.py` holds it, and only rows named `vref.*` can answer it (draft below, none accepted). A line that the gate flags beside DDR_VREF is not answered by B1 or B2 either (`answers.py`, tested).
-- **B1 now also has to carry the command lines**, which it did not count. The gate knows names like DDR_CA0, not our DDR_A0, BA0, RAS_N or ODT. `command_space.py` makes the same screen for them (guide s2.4: every single-ended line 2 W), and the same limit name answers it. Nothing is applied, so each line is a finding:
+- **B1 has two limits with a name each.** The gate knows names like DDR_CA0, not our DDR_A0, BA0, RAS_N or ODT, so it never screened the command lines. `command_space.py` makes the same screen for them (guide s2.4: every single-ended line 2 W). The row of one kind does not answer the other (tested). Nothing is applied, so each line is a finding.
+- **The 2 W screen looks at tracks only, like the gate:** a DDR track against tracks of other nets on the same layer, GND left out. The distance to vias, pads and pours is not measured, neither for the data lines nor for the command lines. So B1a, B1b and B2 say nothing about them. KiCad's clearance rules hold there. Only `vref_space.py` measures all copper.
 
-| B1, measured with `common-rows/single_lines.py` | Reference, without its unused lines ODT1, CS1, CKE1 | D `base_d12` (md5 e6293010) | M `n6u` (md5 89f26ca2) |
+| B1a and B1b, measured with `common-rows/single_lines.py` | Reference, without its unused lines ODT1, CS1, CKE1 | D `base_d12` (md5 e6293010) | M `n6u` (md5 89f26ca2) |
 |---|---|---|---|
 | Command lines under 2 W | 24 of 25 | 23 of 25 | 23 of 25 |
 | Smallest gap in widths (mm) | **1.016** (0.099), A9 beside A13 | **0.998** (0.110), ODT beside DDR_VREF. Then 1.013 (0.099): A2 beside A12, BA2 beside A13 | **1.013** (0.099), A2 beside A12. Then 1.026 |
@@ -59,9 +61,9 @@ None of these lines is in force. To accept one, move it into the first table of 
 | Data lines and reset: under 2 W, smallest gap | 19 of 19, 1.026 | 19 of 19, 1.026 | 19 of 19, 1.026 |
 | Track of them under 2 W | 90 of 260 mm | 82 of 253 mm | 77 of 252 mm |
 
-- **The reviewer's 1.02 for B1 does not hold for the command lines:** 2 of M and 6 of D are under it, and so are 2 of the reference. The lowest working line of the reference is 1.016, ours is 1.013. Either A2 and A12 (on D also A13, BA2, A0) get 0.001 mm more, or the value is decided again.
-- ODT beside DDR_VREF on D is never answered by B1. The track has to move, as on M.
-- Command lines are not trained, unlike the data lines, so for them B1's "Training on" is no help. They run at half the data rate.
+- **B1b: neither board is inside.** M: A2 and A12, 1.013. D: the same two, A13 and BA2, 1.013. They need about 0.0003 mm more each, in practice some um.
+- ODT beside DDR_VREF on D is never answered by B1b. The track has to move, as on M.
+- Command lines are not trained, unlike the data lines, so for them B1a's "Training on" is no help. They run at half the data rate.
 - **B3: M is not inside.** BA1 at (146.9, 102.1) and BA2 at (144.8, 103.0) are 3.28 and 2.87 mm from a GND via. A GND via near them closes it.
 - **B5 changes what TIMING.md decided on 28 Dec** ("no waiver", when the spread was 4.34 mm). The copper now is under 3.0 mm as asked there, but the gate still judges 1.25.
 - **B9: a via is better.** It is one via per capacitor. The draft is for the case that none fits.
@@ -75,7 +77,8 @@ Still not applied. Each needs the measured values of the final board first.
 | Draft | Verdict |
 |---|---|
 | B2, B4, B5, B6, B7, B8 | Acceptable if the final board is inside. B5: the reason for "no waiver" was a spread of 4.34 mm, it is 2.96 now, and the 22 ps limit stays |
-| B1 | Only with **1.02**: the reference's 0.996 is ODT1, an unused line, its lowest working line has 1.015. M is inside (1.026), D is not (0.804) |
+| B1 | Only with **1.02**: the reference's 0.996 is ODT1, an unused line. Later split: **1.02** for data lines and reset (B1a), **1.016** for the command lines (B1b, reference A9 and A13) |
+| V1 to V4, below | Acceptable on the numbers of the final board, in the ball fields only, with the noise of DDR_VREF and a memory test at bring-up ([BRINGUP.md 11.14](../../firmware/BRINGUP.md#1114-noise-of-ddr_vref-and-memory-test)). The planes keep a target of their own |
 | B3 | Only with **2.32**: the reference is 0.55 mm thick, ours 1.6 mm, so its via distances support little. M needs GND vias at BA1 and BA2 |
 | B9 | **Refused.** C52 is a +3.3 V capacitor, not a DRAM one; the farthest DRAM capacitor of the reference is C13, 2.07 mm. The name also covers every capacitor of the board. Add vias |
 
@@ -111,14 +114,17 @@ The reference also has ODT1 at 0.115 mm and ZQ1 at 0.100 mm. They give no suppor
 
 | # | Limit | Old | New | Holds for |
 |---|---|---|---|---|
-| V1 | `vref.GND.gap_widths` | 4 W | `0.656` | GND, all its copper, in the ball fields |
-| V2 | `vref.+1V35_VCC_DRAM.gap_widths` | 4 W | `1.012` | This supply only, all its copper, in the ball fields. 1.013 is the rounded value: the reference and M measure 1.0126 and would fail it |
-| V3 | `vref.signal_copper.gap_mm` | 4 W | `0.14` | Tracks, vias and pours of every other net, in the ball fields. The reference measures 0.1399 |
+| V1 | `vref.GND.gap_widths` | 4 W | `0.656` | GND: tracks, vias and pads, in the ball fields. Not its planes |
+| V2 | `vref.+1V35_VCC_DRAM.gap_widths` | 4 W | `1.012` | This supply only: tracks, vias and pads, in the ball fields. Not its planes. 1.013 is the rounded value: the reference and M measure 1.0126 and would fail it |
+| V3 | `vref.signal_copper.gap_mm` | 4 W | `0.14` | Tracks and vias of every other net, in the ball fields. The reference measures 0.1399 |
 | V4 | `vref.signal_pad.gap_mm` | 4 W | `0.103` | Pads of every other net, in the ball fields. The reference measures 0.1023 |
+| Target | `vref.plane.gap_mm` | 4 W | `0.254` | **What the layout has to reach, not a concession to it:** planes and other pours of any net round VREF, in the ball fields. The reference's value. Under 0.254 mm nothing answers. From there on it also needs an accepted row, because the guide asks 4 W |
 | - | `vref.outside.<net>.gap_mm` | 4 W | no value drafted | Outside the ball fields 4 W stays. An exception needs a row with the name of the net |
 
-**What the draft would leave:**
-- **Both: planes at 0.100 mm round the two VREF vias**, GND and +1V35, 0.402 W and 0.670 W. The draft does not cover them, the reference has 0.254 mm there. More clearance for DDR_VREF vias in the planes closes it: 0.164 mm to GND and 0.253 mm to +1V35 at the via of H1.
+**Conditions of V1 to V4:** in the ball fields only, accepted on the numbers of the final board, and followed by [BRINGUP.md 11.14](../../firmware/BRINGUP.md#1114-noise-of-ddr_vref-and-memory-test): noise of DDR_VREF at most 1 % of +1V35 (data sheet of the DRAM) and a memory test with 0 errors.
+
+**What the draft would leave** (measured on `base_d12` and `n6u`):
+- **Both: the planes at 0.100 mm round the two VREF vias**, GND and +1V35. That is 0.402 W at the via of H1 and 0.670 W at the via of M8, where VREF is 0.15 mm wide. In an earlier version V1 answered GND at M8, because 0.670 is over 0.656. V1 and V2 leave the planes out now (tested). The planes have to go back to 0.254 mm at both vias.
 - **D only:** ODT and the via of BA2, below V3. The GND track (0.104 mm), a GND via (0.129 mm) at the via of H1, below V1. Two +1V35 vias (0.143 and 0.104 mm) and a +1V35 track (0.193 mm) near H1, below V2.
 - **Outside the fields, both:** ODT, GND and +1V35 at the divider. Move them, or name each in a row. The pads of the divider are part of the circuit and cannot reach 4 W of a 0.25 mm track.
 - **4 W cannot be reached between the vias of the DRAM field.** At 0.8 mm pitch with 0.35 mm vias, a 0.1 mm track in the middle has 0.175 mm on each side, 1.75 W. At 0.09 mm, our narrowest, it is 2.0 W.
