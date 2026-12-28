@@ -5,7 +5,9 @@ Fallback tag: `fallback-84fc3205` (board A).
 ## Current best (updated 28 Dec 15:35, opens and DRC only; scored by the orchestrator on copies)
 | Board | Open | DRC errors | Notes |
 |---|---|---|---|
-| **BEST: M `m1/best_base/k13`** 28 Dec (md5 6b17e042) | **50** (HDMI 1, other 49; power, DDR, USB, SD 0) | 0 | full 5 V schematic with U8 and U9; part gaps 0; 7 gate errors, all DDR length or via count; 19 same-net places |
+| **BEST: M `m1/best_base/k17`** 28 Dec 18:42 (md5 b12698c7) | **48** (power 1 = PWRON test pad, other 47; HDMI, DDR, USB, SD 0) | 0 | passes the +5V allowance, header drop, part gaps and impedance table; 7 gate errors, all DDR length or via count; 21 same-net places; low speed not routed |
+| D `d1/work/crit1` 28 Dec 18:05 (md5 c16ae136) | 76 (all other; every critical class 0) | 0 | all critical nets joined together for the first time on D; no 5 V converter yet; 13 gate errors; low speed being routed |
+| M `m1/best_base/k13` 28 Dec (md5 6b17e042) | **50** (HDMI 1, other 49; power, DDR, USB, SD 0) | 0 | full 5 V schematic with U8 and U9; part gaps 0; 7 gate errors, all DDR length or via count; 19 same-net places |
 | M `m1/best_base/k10` 28 Dec 13:11 (md5 83ff68ef) | **53** (power 2, other 51; DDR, HDMI, USB, SD 0) | 0 | meets the part-gap table; Q4/Q5 fixed; low speed not routed yet; 14 gate errors and 19 same-net places to fix; no U8 yet |
 | D `d1/best` 23:11 | **14** (other 13, HDMI 1) | 0 | old schematic, 3313 stackup; about 9 are dropped-feature balls (agent's count); board.ddr 57 at 18 open (agent) |
 | D synced `d1/best_sync` 28 Dec 07:06 (md5 4e69eee9) | **30** (power 3, DDR 1, other 26; HDMI, USB, SD 0) | 0 | new schematic + 1080A. Was 47 at 01:06. By the agent's notes: all USB lines 2 vias; M's DDR redraw copied on a working board, not in this file yet. Part-gap moves and gates still to do |
@@ -202,6 +204,12 @@ Applied on branch fab/schematic. List and reasons: [electrical/CHANGES.md](fab/e
 - 28 Dec 18:37: review of `fab/tables-6l` c9ad1e6: **byte-spread waiver REFUSED for BYTE0** (ours 4.34 mm, working reference 3.12 on the same byte): M and D must reach 3.0 mm in copper. BYTE1 (3.06, reference 6.22) can get a waiver from the final value. The DRAM-side budget covers both, but the H616's own timing and package delays are unpublished, so it cannot support a millimetre value alone. Table values are right, but 10 PASS rows rest on assumptions and become OPEN; the Wi-Fi clock wait (1 s, up to 3 s needed) goes to the firmware.
 
 - 28 Dec 18:40: **firmware fault found by TOOL2: the CPU never throttles.** The device tree has passive trips at 60 and 70 C but no cooling-maps, so only the 105 C shutdown acts. With the firmware agent. Best thermal reference so far (TOOL2, from bret.dk, not yet checked by a second agent): MangoPi MQ Quad, also H616 + AXP313A + DDR3 on 65 x 30 mm: 2.21 W at full load, 0.97 W idle, about 80 C uncooled at 24.4 C while throttling between 1.0 and 1.2 GHz.
+
+- 28 Dec 18:50: **NEW BEST: M k17**, 48 open, scored by the orchestrator with `/media/NG/tau-fab/score.sh BOARD NAME m|d`. D's `crit1` scored too: 76 open, every critical class 0.
+- 28 Dec 18:50: `fab/sch-bulk` merged after review (C53, C54). Not proven by data sheet: X-Powers gives no largest output capacitance; Orange Pi Zero 2W carries about 117 uF on VDD_CPU. Scope both rails on the first board. A placement check for the two is still to be written.
+- 28 Dec 18:50: `fab/route-limits` dac77eb (drafts, in review): TPS22950 ILIM 1.1 -> 1.4 mm and TPS63802 feedback 1.5 -> 1.65 mm have support in TI's own boards. **U8's input and output capacitors at 2.0 mm have none**: TI's sheet and EVM show about 1.65 and 1.8 mm. M looks for a placement that reaches that with JLC's 1.0 mm gap.
+
+- 28 Dec 18:52: review of the track-length drafts: feedback resistor of U8 1.5 -> 1.65 mm **accepted** (data sheet figure), being applied on `fab/route-limits`. U8's capacitors may be at most 1.59 mm (input) and 1.73 mm (output), as TI's sheet shows; M looks for the placement. **ILIM tracks of U4, U5, U9, 1.1 -> 1.4 mm: refused under the waiver rule**, because the only measured support is TI's own evaluation board. 1.1 mm cannot be met with JLC's 1.0 mm gap (minimum 1.33). **QUESTION TO THE OWNER, not blocking**: does the chip maker's evaluation board of the same part count as support? Until answered these three rows fail.
 
 ## Schematic findings
 - Applied and merged: Y3 supply slowed with RW22 10k + CW27 1 uF on net WL_LPO_VCC (Epson fastest rise 1 ms/V, +3V3 gives 0.36); CW23 -> 22 uF 10 V C86295; Y3 and RE2 maker lands. Boards must re-sync these.
