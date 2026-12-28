@@ -149,6 +149,8 @@ Applied on branch fab/schematic. List and reasons: [electrical/CHANGES.md](fab/e
 
 - 28 Dec: `fab/sch-5v` e53fc5e: DP40.2/.4, C3 and CC4 on ACC_5V behind U9 with J1; 4.915 V at the pins before copper (TOOL2, calculated). D4/D5 withdrawn. Decisions: (1) `supply.rail_floor_V` 4.75 -> 4.374 V as a **numbered waiver, conditional** on a data-sheet table of every load left on +5V and on U8 and the eFuse holding full load at that voltage; the 4.75 V came from USB loads that are no longer on +5V. (2) Two 20 mV rows to DP40 dropped (own split, no source, never in the baseline); J1 and DP40 are judged by three solved full-load cases against 4.75 V. M syncs e53fc5e. Next: baseline, independent review, merge.
 
+- 28 Dec: **+5V floor corrected: 4.605 V, not 4.374 V**, accepted as a numbered waiver. The eFuse's lowest limit (2.299 A) sets it at full accessory budget, not the parts' own minimum. Gated at all three plug voltages: need 4.605 / 4.735 / 4.866, calculated 4.661 / 4.817 / 4.916 V at 4.845 / 5.0 / 5.1 V, so **50 mV is the tightest room for board copper** beyond the model's 11 + 19 mOhm. AXP313A's LDO dropout is not in its data sheet (1.2 V available). D1 withdrawn.
+
 ## Schematic findings
 - Applied and merged: Y3 supply slowed with RW22 10k + CW27 1 uF on net WL_LPO_VCC (Epson fastest rise 1 ms/V, +3V3 gives 0.36); CW23 -> 22 uF 10 V C86295; Y3 and RE2 maker lands. Boards must re-sync these.
 - OPEN: 5 W load case fails at 150 mOhm (4.716 V against 4.75 V). A 1008 MHz / 0.95 V CPU cap passes by about 4 mV, but not with every load at peak. Needs a firmware cap (not implemented) and a decision on simultaneous loads.
