@@ -91,7 +91,7 @@ Allwinner's data sheet gives no currents ("contact Allwinner FAE", H p35), but i
 | VCC_IO | U2.12 | 2.97-3.63 V (H p35) | 3.3 V +/-3 %: 3.201-3.399 V | 0.23 V | D | PASS |
 | DRAM rail, set to 1.36 V | LP3.2 | 1.283-1.45 V (D p10, H p35) | +/-3 % (X p11): 1.319-1.401 V. With +/-5 % for light-load mode (X01 p12): 1.292-1.428 V | 36 / 49 mV; 9 / 22 mV | D | PASS, ripple not included |
 | VDD_CPU at 1008 MHz | LP2.2 | 0.81-1.1 V (H p35) | 0.95 V (1.02 V for speed grade 4), SPL 1.00 V, +/-3 %: 0.92-1.05 V | 50 mV | D | PASS |
-| VDD_SYS | LP1.2 | 0.81-0.99 V (H p35); guide 0.94 V (G p9) | Factory value, not set by our firmware before Linux | - | - | **OPEN**: see 1e |
+| VDD_SYS | LP1.2 | 0.81-0.99 V (H p35); guide 0.94 V (G p9) | Factory value, not set before Linux | - | P: five upstream boards run it unprogrammed | **OPEN**: see 1e |
 | **AVCC, AC_AVCC** | U2.15 -> U1.H17,D18 | 1.764-1.836 V (H p35); 1.8 V +/-1 %, never under 1.78 V, else video and temperature sensor accuracy suffer (G p9) | 1.8 V +/-3 % (X p11): 1.746-1.854 V | **-18 mV each side**, -34 mV to 1.78 V | D | **FAIL**. R1, R2 and R3 are wired the same way (P) |
 | VCC_TV | U2.15 -> U1.H20 | 1.78-1.98 V (H p35) | 1.746-1.854 V | **-34 mV** | D | **FAIL**, but TV-out is not used |
 | Other 1.8 V balls | U2.15 | 1.62-1.98 V, VDD18_DRAM 1.70-1.98 V (H p35) | 1.746-1.854 V | 46 mV | D | PASS |
