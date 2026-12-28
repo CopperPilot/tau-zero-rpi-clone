@@ -87,7 +87,7 @@ def test_only_an_accepted_row_waives_and_only_its_own_value(name, text, waives, 
 
 
 def test_the_waivers_of_this_board():
-    assert limits.waived() == {"ddr.supply_ref_ok": 1.0, "supply.rail_floor_V": 4.634}
+    assert limits.waived() == {"ddr.supply_ref_ok": 1.0, "supply.rail_floor_V": 4.634, "local_routes.U8.4-R50.2.max_mm": 1.65}
 
 
 def profile_with(edit):
