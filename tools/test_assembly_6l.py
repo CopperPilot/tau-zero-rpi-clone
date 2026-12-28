@@ -32,7 +32,7 @@ def test_every_part_without_a_table_row_has_its_own_kind():
     kinds = {ref: kind for parts in shapes.values() for ref, kind, _ in parts}
     assert {r: k for r, k in kinds.items() if k in assembly.NO_ROW} == {
         **dict.fromkeys(["HDMI1", "J1", "TF1", "TYPEC1", "TYPEC2"], "connector"), "SW1": "switch", "SW2": "switch",
-        **dict.fromkeys(["XS1", "Y3", "YW1"], "crystal"), **dict.fromkeys(["L2", "LP1", "LP2", "LP3", "LW1"], "inductor"), "CP26": "tantalum"}
+        **dict.fromkeys(["XS1", "Y3", "YW1"], "crystal"), **dict.fromkeys(["L2", "L3", "LP1", "LP2", "LP3", "LW1"], "inductor"), "CP26": "tantalum"}
 
 
 def test_half_a_millimetre_is_counted_and_still_fails():
