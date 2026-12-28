@@ -158,7 +158,7 @@ def commit(folder, **files):
     return sh(folder, "rev-parse", "HEAD")
 
 
-def test_the_pipeline_pin(tmp_path):
+def test_the_pipeline_pin(tmp_path, monkeypatch):
     rea = tmp_path / "rea"
     rea.mkdir()
     sh(rea, "init", "-q")
@@ -166,7 +166,11 @@ def test_the_pipeline_pin(tmp_path):
     (rea / "src/rea_hardware/__init__.py").write_text("")
     (rea / "EXPERIMENTS.md").write_text("## v410 x\n## v411 y\n")
     head = commit(rea)
+    assert ["cannot pass" in p for p in r.pipeline(rea, "v411", head)] == [True]      # another commit than the project's pin
+    monkeypatch.setattr(r, "PIN", ("v411", head))
     assert not list(r.pipeline(rea, "v411", head))
+    (rea / "part").mkdir()
+    assert "not a git checkout" in list(r.pipeline(rea / "part", "v411", head))[0]    # inside another checkout is not one
     assert any("pinned is" in p for p in r.pipeline(rea, "v411", "0" * 40))
     assert any("full commit" in p for p in r.pipeline(rea, "v411", head[:7]))
     assert any("v410" in p for p in r.pipeline(rea, "v410", head))
@@ -210,7 +214,7 @@ def test_no_firmware_directory_fails(rel):
 
 
 # Tools a Proof line names that are no check of the finished board
-NOT_A_CHECK = {"tools/check_design.py": "its audits, its gate and its judge are run one by one", "tools/rescope/availability.py": "needs the JLCPCB login, listed in ELSEWHERE",
+NOT_A_CHECK = {"tools/check_design.py": "its audits, its gate and its judge are run one by one", "tools/rescope/availability.py": "needs the JLCPCB login",
                "tools/rescope/ddr3_map.py": "a table", "tools/rescope/gen_ddr3_sheet.py": "wrote the sheet once", "tools/release.py": "itself"}
 
 
@@ -233,11 +237,48 @@ def test_every_named_script_exists_and_every_gate_left_out_has_a_reason():
     assert all(r.NOT_OURS.values())
 
 
+NOISE = "\x1b[31;1m**** ERR StepReaderData : Unresolved Reference    ****\n\x1b[0m\n"
+
+
 def test_a_table_tool_needs_its_verdict(rel):
-    assert r.verdict(0, "| a |\nPASS\n") == (True, "PASS")
-    assert not r.verdict(0, "| a |\n")[0] and not r.verdict(1, "PASS")[0] and r.verdict(1, "x\nFAIL A: b") == (False, "FAIL A: b")
+    assert r.verdict(0, "| a |\nPASS\n") == (True, "PASS") == r.verdict(0, NOISE + "| a |\nPASS\n" + NOISE)
+    assert r.verdict(1, "x\nFAIL A: b\n" + NOISE) == (False, "FAIL A: b")
+    for code, text in ((0, "| a |\n" + NOISE), (0, ""), (1, "PASS"), (-11, "PASS\n" + NOISE), (0, "FAIL A: b"), (0, "PASS\nPASS"), (0, "FAIL a: b\nPASS"), (0, "| x | PASS |"),
+                       (0, "3 of 4 PASS")):
+        assert not r.verdict(code, text)[0], (code, text)
     rel.run("X", [sys.executable, "-c", ""], judge=r.verdict)
     assert rel.failed == ["X"]
+
+
+# Found in review: open items nobody mentioned
+REVIEWED = "R1.05 R1.07 R3.06 R4.02 R4.04 R4.05 R4.06 R4.07 R4.08 R4.10 R5.04 R5.07 R6.15 R7.01 R7.02 R7.03 R7.04 R8.13 R9.01 R9.02".split()
+
+
+def test_every_open_item_is_proven_or_named(rel):
+    text = (r.ROOT / "docs/rescope/CHECKLIST.md").read_text()
+    items = {i: box for box, i, _ in r.ITEM.findall(text)}
+    assert not set(r.PROVES) - set(items) and not set(r.PROVES) & set(REVIEWED)
+    r.checklist(rel, text)
+    assert not rel.failed and set(rel.open) == {i for i, box in items.items() if box != "x"} and set(REVIEWED) <= set(rel.open)
+    rel.add("a", "c", 0, True, "good")
+    rel.write([])
+    written = (rel.out / "RELEASE.md").read_text()
+    assert "Not ready to order" in written and all(f"- {i} " in written for i in REVIEWED)
+
+
+@pytest.mark.parametrize("ok,result,where", [(True, "good", "proven"), (False, "bad", "fail"), (None, "not asked for", "open")])
+def test_an_item_is_proven_only_by_passed_rows(rel, ok, result, where):
+    rel.add("assembly.py", "c", 0, ok, result)
+    r.checklist(rel, "- [ ] R6.14 gaps\n- [ ] R99.01 new item\n- [x] R0.01 done\n")
+    lines = "\n".join(rel.checklist)
+    assert ("- R6.14 gaps" in lines, "Proven by rows of this run: R6.14" in lines, "Their rows fail: R6.14" in lines) == (where == "open", where == "proven", where == "fail")
+    assert "R99.01" in rel.open and "R0.01" not in rel.open
+
+
+@pytest.mark.parametrize("text", ["", "- [ ] R1.01 a\n- [ ] R1.01 b\n", "- [ ] R1.01 a\n- [ ] an item without number\n"])
+def test_a_checklist_that_cannot_be_read_fails(rel, text):
+    r.checklist(rel, text)
+    assert rel.failed == ["Checklist read"]
 
 
 def test_last_lines_of_a_log():

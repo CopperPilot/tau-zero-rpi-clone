@@ -8,7 +8,9 @@ uncommitted takes part. The committed copper stays: zones are refilled, and a bo
 RELEASE.md and release.json (one row per check: item, command, exit code, result), logs/ and package/fab. No step stops the ones after it.
 
 A check that is missing, crashes, runs out of time, prints nothing or does not report what it should is a FAIL. The exit code is 0 only when no
-row fails. --rea-version and --rea-commit are the pinned pipeline. The checkout must be at that commit without local changes.
+row fails. That is not the end of the checklist: RELEASE.md names every open item of docs/rescope/CHECKLIST.md that no row proves.
+--rea-version and --rea-commit are the pinned pipeline. The checkout must be at that commit without local changes. Other values than those of
+the project are for trying a new pipeline, and the run then fails.
 --firmware-build is the build directory of firmware/build.sh, with the pinned sources. --firmware builds the boot image there (some 20 minutes,
 needs the network once), compares it with the committed checksums and runs the mutation tests of the pin check. Without it --firmware-out names
 the outputs of an earlier build. They count only when their checksums are the committed ones and no firmware source is newer than those.
@@ -24,6 +26,7 @@ only open tracks cause (tools/layout_report.py). The exit code is 1 with faults,
 """
 import argparse
 from dataclasses import asdict, dataclass
+from fnmatch import fnmatch
 import hashlib
 import json
 import os
@@ -63,10 +66,20 @@ NOT_ASKED = "neither docs/BRIEF.md nor docs/rescope/CHECKLIST.md asks for it"
 INFORMATION = {"brand.clean": f"our documents name other boards as measured references; {NOT_ASKED}", "schematic.plan": f"drawing style; {NOT_ASKED}",
                "schematic.drawing": f"drawing style; {NOT_ASKED}", "board.routing_plan": f"order of the routing steps; {NOT_ASKED}"}
 ONLINE = {"sourcing.bom", "kicad.parts"}
-ELSEWHERE = ["JLCDFM report (R8.01, R8.08)", "JLC assembly preview, rotation and polarity (R8.03, R8.09)", "assembly stock with the login (R3.04)",
-             "quote (R8.05, R8.06, R8.10)", "checklist reviews (R8.07)", "reading README, WAIVERS.md and the tables against the board (R8.11, R8.12)"]
+# Open checklist items that rows of this script prove, all of them together. A trailing * stands for any ending. Every other open item is
+# listed in RELEASE.md as not proven here, so an item that nobody entered anywhere is seen
+PROVES = {
+    "R1.03": ["process_checks.py"], "R1.04": ["Impedance table"], "R1.08": ["same_net.py"], "R3.05": ["ERC*", "Schematic parity *", "check_kicad.py*"],
+    "R4.01": ["local_power.py", "Gate board.critical"], "R4.03": ["Gate board.critical", "Gate board.decoupling"], "R4.09": ["rail_case.py", "j1_case.py"],
+    "R5.01": ["control_paths.py"], "R5.05": ["Firmware build", "Firmware pin check*", "Firmware is the recorded one"], "R6.01": ["Hard constraints"],
+    "R6.02": ["DRC *", "Unconnected *", "check_kicad.py*"], "R6.03": ["ddr_limits.py", "Gate board.ddr"], "R6.04": ["usb.py", "Gate board.high_speed", "Test suite"],
+    "R6.05": ["check_hdmi_lands.py", "Gate board.high_speed"], "R6.06": ["Impedance table"], "R6.08": ["Gate board.critical", "Gate board.prototype"],
+    "R6.10": ["Copper kept*", "DRC *", "Unconnected *", "Schematic parity *", "check_kicad.py*"], "R6.12": ["3D check"], "R6.13": ["Hard constraints"],
+    "R6.14": ["assembly.py"], "R8.04": ["Package: *"], "R8.14": ["*"], "R8.15": ["Test suite"], "R8.16": ["rea-hardware is the pinned version", "make_critical.py"],
+}
+ITEM = re.compile(r"^- \[(.)\] (R\d+\.\d+)\b(.*)$", re.M)
 SHEETS = 7
-PACKAGE_ROWS = 12
+PACKAGE_ROWS = 14
 
 
 @dataclass
@@ -84,6 +97,7 @@ class Release:
         self.root, self.out, self.rows = Path(root), Path(out), []
         self.logs = self.out / "logs"
         self.logs.mkdir(parents=True, exist_ok=True)
+        self.checklist, self.open = [], []
         self.hide = [(str(rea), "<rea>"), (str(self.out / "clone"), "."), (str(self.out), "<out>"), (sys.executable, "python"), *hide]
 
     def clean(self, text):
@@ -148,6 +162,7 @@ class Release:
         mark = {True: "PASS", False: "**FAIL**", None: "not in scope"}
         ok = bool(self.rows) and not self.failed
         lines = ["# Release check", "", *head, "", f"**{'PASS' if ok else 'FAIL'}: {len(self.failed)} of {sum(r.ok is not None for r in self.rows)} rows fail.**", "",
+                 *([f"**Not ready to order: {len(self.open)} open items of the checklist are not proven by this script. They are listed at the end.**", ""] if self.open else []),
                  "| Item | Command | Exit code | Result | Detail |", "|---|---|---|---|---|"]
         def cells(*row):
             return "| " + " | ".join(str(c).replace("|", "/") for c in row) + " |"
@@ -156,10 +171,35 @@ class Release:
         if shown:
             lines += ["", "## For information, not part of the result", "", "| Item | Real result | Why it does not count |", "|---|---|---|",
                       *(cells(r.item, r.result, r.why) for r in shown)]
-        lines += ["", "Not covered by this script: " + "; ".join(ELSEWHERE) + ".", ""]
+        lines += ["", *self.checklist, ""]
         (self.out / "RELEASE.md").write_text("\n".join(lines))
-        (self.out / "release.json").write_text(json.dumps(dict(passed=ok, failed=self.failed, rows=[asdict(r) for r in self.rows]), indent=1) + "\n")
+        (self.out / "release.json").write_text(json.dumps(dict(passed=ok, failed=self.failed, open_items=self.open, rows=[asdict(r) for r in self.rows]), indent=1) + "\n")
         return ok
+
+
+def checklist(rel, text):
+    """Sort every item of the checklist: ticked by hand, proven or failed by rows of this run, or open. Fails when it cannot be read."""
+    items = ITEM.findall(text)
+    ids = [i for _, i, _ in items]
+    boxes = len(re.findall(r"^\s*[-*] \[.\]", text, re.M))
+    if not items or len(set(ids)) != len(ids) or boxes != len(items):
+        rel.add("Checklist read", "docs/rescope/CHECKLIST.md", "-", False, f"{len(items)} items, {boxes} boxes, twice: {', '.join(sorted({i for i in ids if ids.count(i) > 1})) or 'none'}")
+    proven, failed, left = [], [], []
+    for box, item, words in items:
+        if box == "x":
+            continue
+        rows = [[r for r in rel.rows if fnmatch(r.item, pattern)] for pattern in PROVES.get(item, [])]
+        if rows and all(rows) and all(r.ok or r.why or r.ok is None and "not asked" not in r.result for group in rows for r in group):
+            proven.append(item)
+        elif rows and any(r.ok is False for group in rows for r in group):
+            failed.append(item)
+        else:
+            words = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", words).strip()
+            left.append((item, words[:150] + (" ..." if len(words) > 150 else "")))
+    rel.open = [i for i, _ in left]
+    rel.checklist = ["## Checklist", "", f"Ticked in docs/rescope/CHECKLIST.md, not repeated here: {sum(b == 'x' for b, *_ in items)} items.",
+                     f"Proven by rows of this run: {', '.join(proven) or 'none'}.", f"Their rows fail: {', '.join(failed) or 'none'}.", "",
+                     f"**Open, not proven by this script: {len(left)} items**", "", *(f"- {i} {words}" for i, words in left)]
 
 
 def tail(text, n=3):
@@ -246,18 +286,24 @@ def packaged(code, text):
 
 
 def verdict(code, text):
-    """Tools that end with a line PASS or FAIL and the names of the failed rows."""
-    last = text.strip().splitlines()[-1]
-    return code == 0 and last == "PASS", last
+    """Tools that print one line PASS or FAIL with the failed rows. OpenCASCADE may write its own messages after it, so the line is looked for.
+    Exit 0 and exactly one PASS are both needed: a tool that stops early has printed none."""
+    said = [line for line in text.splitlines() if line == "PASS" or line.startswith("FAIL ")]
+    if len(said) != 1:
+        return False, f"{len(said)} verdict lines, exit {code}. {tail(text)}"
+    return code == 0 and said[0] == "PASS", said[0] if (code == 0) == (said[0] == "PASS") else f"exit {code} does not fit the line {said[0][:200]}"
 
 
 # ---------------------------------------------------------------- steps
 
 def pipeline(rea, version, commit):
     """Problems of the rea-hardware checkout. Its PIPELINE_VERSION is not bumped with every release, so the commit is what counts."""
+    if (version, commit) != PIN:
+        yield f"asked for {version} {commit[:12]}, the project is pinned to {PIN[0]} {PIN[1][:12]}. This run cannot pass"
     git = ["git", "-C", str(rea)]
     head = subprocess.run([*git, "rev-parse", "HEAD"], capture_output=True, text=True)
-    if head.returncode:
+    top = subprocess.run([*git, "rev-parse", "--show-toplevel"], capture_output=True, text=True)
+    if head.returncode or Path(top.stdout.strip()).resolve() != Path(rea).resolve():
         yield f"{rea} is not a git checkout"
         return
     if head.stdout.strip() != commit:
@@ -489,7 +535,13 @@ def inside(args):
     head = [f"Commit `{head}`. Board sha256 after the refill `{digest}`.", f"Pipeline {args.rea_version} `{args.rea_commit[:12]}`, KiCad {version}."]
     if not args.firmware:
         head.append("The firmware was not built in this run.")
-    return 0 if rel.write(head) else 1
+    try:
+        checklist(rel, (ROOT / "docs/rescope/CHECKLIST.md").read_text())
+    except OSError as exc:
+        rel.add("Checklist read", "docs/rescope/CHECKLIST.md", "missing", False, exc)
+    passed = rel.write(head)
+    print(f"{len(rel.open)} open checklist items are not proven by this script: {', '.join(rel.open)}")
+    return 0 if passed else 1
 
 
 def mirror(spec):
