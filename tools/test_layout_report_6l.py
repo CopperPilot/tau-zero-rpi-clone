@@ -34,6 +34,8 @@ def state():
     ("Missing or open power connection U1.A1 to C5.1", "open"),
     ("No explicit local route found within the 4 mm search radius R7.1-U2.3", "open"),
     ("FEED has no path to the antenna", "open"),
+    ("No measured route to U2.3 /Radio/FEED R7.1 to U2.3", "open"),
+    ("No measured route to U3.1 SDA", "fault"),
     ("Missing or open power connection U3.1", "fault"),                    # SDA has no open connection: the finding is another one
     ("Missing or open connection from FEED to SDA", "fault"),
     ("missing rail or measurement terminal '+5V'", "fault"),               # board and schematic differ on this net

@@ -39,7 +39,7 @@ TESTS_NOT = ["test_check_design_6l.py", "test_checkpoint_6l.py", "test_ddr_timin
 OTHER = {"Gate board.contract", "Gate kicad.models", "check_kicad.py", "make_critical.py"}
 OPEN_DRC = {"unconnected_items", "track_dangling", "via_dangling", "isolated_copper"}
 
-ABSENT = re.compile(r"missing|unconnected|not connected|disconnected|\bopen\b|unrouted|not routed|no explicit|no (?:copper |direct |local )?(?:path|route|track)|no tracks", re.I)
+ABSENT = re.compile(r"missing|unconnected|not connected|disconnected|\bopen\b|unrouted|not routed|no explicit|no (?:copper |direct |local |measured )?(?:path|route|track)|no tracks", re.I)
 NO_VIA = re.compile(r"has no via contacting", re.I)
 UNFINISHED = re.compile(r"length|spread|skew|delay|via counts|\bmV\b|unexpected endpoints|incomplete|unsupported|terminal", re.I)
 PAD = re.compile(r"\b([A-Z]+\d+)\.([A-Z]{0,2}\d+)\b")
