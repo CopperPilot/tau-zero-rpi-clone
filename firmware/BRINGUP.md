@@ -30,6 +30,8 @@ layout; take the test-pad positions from the released board.
   (built by `build.sh`; USB access to device `1f3a:efe8` needs a udev rule or root once).
 - Do **not** insert the SD card for step 1.
 
+Do not use a surge generator or a supply that can overshoot: the clamp ED2 at TYPEC1 is rated for ESD and for a surge of 1 A (8/20 us), no more.
+
 ## 1. Rail checks before SPL runs
 
 The AXP313A comes up with its factory (OTP) defaults; they are not in the public datasheet
