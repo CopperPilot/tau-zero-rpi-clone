@@ -1992,6 +1992,20 @@
       "source": "Yageo RC0201 body table",
       "spacing_class": "0201"
     },
+    "R50": {
+      "lcsc": "C852949",
+      "minimum_gap_mm": 0.2,
+      "size_mm": [
+        1,
+        0.5
+      ],
+      "max_size_mm": [
+        1.1,
+        0.55
+      ],
+      "spacing_class": "0402",
+      "source": "Yageo RT0402 dimensions and ordering pp 2,5, as C852795"
+    },
     "R51": {
       "lcsc": "C852211",
       "size_mm": [
