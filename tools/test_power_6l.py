@@ -98,5 +98,5 @@ def test_dram_and_io_dc_sensitivity_loads():
     assert sum(p.startswith("UD1.") for p in dram) == 18
     io = rail_study.cases(board, "+3V3_VCC_IO")["20mA_each"]
     assert sum(io.values()) == pytest.approx(.106)
-    for ref in ("R39.1", "RH14.1", "Q5.1"):
+    for ref in ("R39.1", "RH14.1", "Q5.2"):
         assert io[ref] == .002
