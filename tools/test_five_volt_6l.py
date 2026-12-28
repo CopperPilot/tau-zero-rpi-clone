@@ -15,7 +15,7 @@ def on(net):
 
 
 def test_u8_feeds_the_two_switches_and_nothing_else():
-    assert on("+5V1") == {"U8.6", "U4.B1", "U5.B1", "R50.1", "C46.1", "C47.1", "CU4.1", "CC7.1"}
+    assert on("+5V1") == {"U8.6", "U4.B1", "U5.B1", "R50.1", "C46.1", "C47.1", "C49.1", "CU4.1", "CC7.1"}
     assert {p for p in on("+5V") if p.split(".")[0] in ("U4", "U5", "U8")} == {"U8.10"}
 
 
@@ -40,17 +40,72 @@ def test_u8_stays_on_over_the_whole_input_range():
     assert off_v[1] < on_v[1] < fv.solve(4.75)["u8_V"]
 
 
-@pytest.mark.parametrize("plug,margin,spare", [(4.75, .004, 0.), (4.845, .053, .05), (5., .13, .12), (5.1, .176, .17)])
-def test_efuse_margin(plug, margin, spare):
-    assert fv.solve(plug)["margin_A"] == pytest.approx(margin, abs=.001) and fv.spare(plug) == pytest.approx(spare, abs=.01)
+@pytest.mark.parametrize("plug,margin", [(4.75, .001), (4.845, .051), (5., .127), (5.1, .174)])
+def test_efuse_margin(plug, margin):
+    assert fv.solve(plug)["margin_A"] == pytest.approx(margin, abs=.001)
 
 
-def test_shared_budget():
-    """The TYPEC2 device, J1 and DP40 together: 0.55 A from a source of 4.845 V, however it is divided."""
+def test_3v3_accessories_reach_the_efuse():
+    """0.1 A from a 3.3 V pin is over 0.07 A at the input. It was left out before, and next to a full TYPEC2 it takes the whole margin at 4.845 V."""
+    alone, both = fv.solve(4.845, fv.accessory_W(usb=.5)), fv.solve(4.845, fv.accessory_W(usb=.5, pins_3V3=.1))
+    assert alone["margin_A"] - both["margin_A"] > .07 and both["margin_A"] < 0
+    assert fv.accessory_W(pins_3V3=.1) >= .1 * 3.39 / .96  # the best typical efficiency of the SY8089
+
+
+@pytest.mark.parametrize("plug", [4.845, 5., 5.1])
+def test_accessory_budget(plug):
+    """One budget in watts at +5V for TYPEC2, J1 and DP40. However it is divided, U6 keeps a margin and every converter its rating."""
+    watts = fv.budget_W(plug)
+    assert 2.5 < watts < 5 and fv.solve(plug, watts)["margin_A"] >= fv.MARGIN_A > 0
+    assert fv.solve(plug, watts + .1)["margin_A"] < fv.MARGIN_A
+    amps_3V3 = watts / fv.accessory_W(pins_3V3=1.)
+    assert amps_3V3 < fv.BUCK_A - fv.BOARD_3V3_A
+
+
+def test_budget_grows_with_the_plug_and_covers_a_full_port():
+    low, mid, high = map(fv.budget_W, (4.845, 5., 5.1))
+    assert fv.accessory_W(usb=.5) < low < mid < high
+
+
+def test_the_documents_state_the_budget():
     text = " ".join((ROOT / "firmware/BRINGUP.md").read_text().split())
-    assert "share **0.55 A**" in text and "**0.05 A**" in text
-    for usb in (0., .1, .25, .5):
-        assert fv.solve(4.845, .55 - usb, usb=usb + .0055)["margin_A"] > 0
+    for plug in (4.845, 5., 5.1):
+        assert f"{fv.budget_W(plug):.1f} W" in text
+    for amps, factor in ((dict(usb=1.), 5.7), (dict(pins_5V=1.), 5.), (dict(pins_3V3=1.), 4.3)):
+        assert fv.accessory_W(**amps) <= factor and f"{factor:.1f} W" in text, factor
+    assert "Nothing on the board enforces" in text and "0.55 A" not in text
+    readme = " ".join((ROOT / "README.md").read_text().split())
+    assert f"**{fv.budget_W(4.845):.1f} W**" in readme and "4.845 V" in readme
+
+
+def test_the_3v3_load_of_the_board_is_the_one_of_the_dc_model():
+    case, = json.loads(Path(ROOT / "rea/critical.json").read_text())["dc_drop"]["cases"]
+    assert fv.BOARD_3V3_A == pytest.approx(-case["currents_A"]["+3V3"]["L2.2"], abs=.001)
+
+
+def test_u8_has_its_capacitance_without_the_switch_capacitors():
+    """TI SLVSEU9D p5: 7 uF effective at VOUT, 4 uF at VIN. CU4 and CC7 stand at the switches and do not count."""
+    need = json.loads(Path(ROOT / "rea/critical.json").read_text())["mlcc"]["requirements"]
+    for net, pin, least in (("+5V1", "U8.6", 7.), ("+5V", "U8.10", 4.)):
+        rows = [r for r in need.values() if r["nets"][0] == net and r["anchors"][0] == pin]
+        assert sum(r["minimum_uF"] for r in rows) >= least and all(r["minimum_rating_V"] >= 10 for r in rows)
+
+
+def test_no_6v3_capacitor_on_a_5_v_net():
+    """+5V reaches 5.36 V from a 5.1 V supply at +5 %."""
+    five = {"+5V", "+5V1", fv_net("HDMI_5V"), fv_net("USB1_VBUS"), fv_net("TYPEC1_VBUS")}
+    parts = {SCH.code[p.split(".")[0]] for p, n in SCH.net.items() if n in five and p.split(".")[0] in SCH.capacitors}
+    assert not parts & {"C15525", "C335103"}, parts
+
+
+def test_l3_lands_are_those_of_murata():
+    """Murata J(E)TE243A-0006D-01 p5: 0.8 mm gap, 2.4 mm overall, 1.8 mm wide."""
+    lands = json.loads(Path(ROOT / "rea/critical.json").read_text())["land_patterns"]["Murata DFE201612E"]["lands"]
+    assert [(r["at"], r["size"]) for r in lands.values()] == [([-.8, 0], [.8, 1.8]), ([.8, 0], [.8, 1.8])]
+
+
+def fv_net(end):
+    return next(n for n in set(SCH.net.values()) if n.endswith("/" + end))
 
 
 def test_profile_uses_these_numbers():

@@ -40,6 +40,12 @@
 
 The 65 × 30 mm, ten-layer design uses 201 top-side placements, a 2.4 GHz CYW43438 radio with Bluetooth, an onboard antenna, a 2.5 A input eFuse and a default-current USB-C host with a nominal 0.83 A limit. Assembly spacing, high-speed routing, H616 timing, RF and power validation remain open. No fabrication, assembly or bring-up has taken place.
 
+## Power
+
+Use a USB-C supply rated 3 A that holds at least 4.845 V at the TYPEC1 plug under load. The USB host port, the FPC and the 40-pin header share **2.9 W**, 5 V and
+3.3 V pins together. 1 A counts as 5.7 W on the USB port, 5.0 W on a 5 V pin and 4.3 W on a 3.3 V pin. A 500 mA USB device uses all of it. The board does not enforce
+this: above it the input eFuse can trip and the whole board resets. Table and examples: [firmware/BRINGUP.md](firmware/BRINGUP.md), "FPC connector J1". Calculated, not measured.
+
 ## Historical design and routing study
 
 The following images, BOM, measurements and cost estimate describe the earlier two-sided design. The [current routing log](docs/compact-radio/README.md) tracks the first-order HDI revision.

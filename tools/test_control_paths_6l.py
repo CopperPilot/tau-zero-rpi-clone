@@ -61,10 +61,10 @@ def test_controls_survive_refill_and_have_explicit_copper_paths():
         assert pair in pairs
         assert report["routes"]["-".join(pair)]["max_mm"] == budget
     assert ("L2.2", "Q2.2") in pairs
-    assert {"U1.F19-Q4.2", "Q4.2-RH13.2", "U1.G18-RH3.1", "U1.G18-RH15.1",
+    assert {"U1.F19-Q4.1", "Q4.1-RH13.2", "U1.G18-RH3.1", "U1.G18-RH15.1",
             "RH15.1-RH3.1", "U7.9-Q2.1", "Q2.1-RP3.2", "Q2.3-U4.A1",
             "Q2.3-R44.1", "R44.1-U4.A1"} <= report["routes"].keys()
-    assert report["routes"]["U1.F19-RH13.2"]["through_pad"] == "Q4.2"
+    assert report["routes"]["U1.F19-RH13.2"]["through_pad"] == "Q4.1"
     assert report["routes"]["U1.G18-RH3.1"]["max_mm"] == 73.
     assert len(set(map(frozenset, pairs))) == len(pairs)
     assert report["passed"], report

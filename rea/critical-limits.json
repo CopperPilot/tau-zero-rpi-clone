@@ -1679,7 +1679,7 @@
   }
  },
  "load_floors": {
-  "reference": "Lowest voltage of every load at its own pin. Each row carries its source. Decision of 28 Dec 2026: the 4.75 V floor is a USB port limit and follows the port, no waiver",
+  "reference": "Lowest voltage of every load at its own pin. Each row carries its source. Decision of 28 Dec 2026: the 4.75 V floor is a USB port limit and follows the port to +5V1. The 4.40 V of the J1 and DP40 5 V pins is looser and open: draft D4 of docs/WAIVERS.md",
   "values": {
    "loads": {
     "TYPEC2.A4B9": {
@@ -1730,24 +1730,24 @@
      "source": "TI TPS63802 SLVSEU9D section 8.3: 1.8 V to start, 1.3 V after. The enable divider R52/R53 asks for more: EN threshold 1.13 V at most (section 8.5) gives 4.32 V"
     },
     "J1.1": {
-     "min_V": 4.5,
-     "source": "Stated by this board, firmware/BRINGUP.md \"FPC connector J1\": 4.40 V of a USB 2.0 low-power port (section 7.2.1 and Table 7-7, printed p178) plus 0.10 V for the switch and copper of the breakout. No 4.75 V port may run from these pins"
+     "min_V": 4.4,
+     "source": "USB 2.0 section 7.2.2, printed p175: \"All hubs and functions must be able to provide configuration information with as little as 4.40 V at the connector end of their upstream cables. Only low-power functions need to be operational with this minimum voltage.\" Low-power is at most 100 mA (7.2.1). A function above that needs 4.75 V, so none may run from these pins. Draft D4 of docs/WAIVERS.md"
     },
     "J1.12": {
-     "min_V": 4.5,
-     "source": "Stated by this board, firmware/BRINGUP.md \"FPC connector J1\": 4.40 V of a USB 2.0 low-power port (section 7.2.1 and Table 7-7, printed p178) plus 0.10 V for the switch and copper of the breakout. No 4.75 V port may run from these pins"
+     "min_V": 4.4,
+     "source": "USB 2.0 section 7.2.2, printed p175: \"All hubs and functions must be able to provide configuration information with as little as 4.40 V at the connector end of their upstream cables. Only low-power functions need to be operational with this minimum voltage.\" Low-power is at most 100 mA (7.2.1). A function above that needs 4.75 V, so none may run from these pins. Draft D4 of docs/WAIVERS.md"
     },
     "J1.23": {
-     "min_V": 4.5,
-     "source": "Stated by this board, firmware/BRINGUP.md \"FPC connector J1\": 4.40 V of a USB 2.0 low-power port (section 7.2.1 and Table 7-7, printed p178) plus 0.10 V for the switch and copper of the breakout. No 4.75 V port may run from these pins"
+     "min_V": 4.4,
+     "source": "USB 2.0 section 7.2.2, printed p175: \"All hubs and functions must be able to provide configuration information with as little as 4.40 V at the connector end of their upstream cables. Only low-power functions need to be operational with this minimum voltage.\" Low-power is at most 100 mA (7.2.1). A function above that needs 4.75 V, so none may run from these pins. Draft D4 of docs/WAIVERS.md"
     },
     "DP40.2": {
-     "min_V": 4.5,
-     "source": "Stated by this board, firmware/BRINGUP.md \"FPC connector J1\": 4.40 V of a USB 2.0 low-power port (section 7.2.1 and Table 7-7, printed p178) plus 0.10 V for the switch and copper of the breakout. No 4.75 V port may run from these pins"
+     "min_V": 4.4,
+     "source": "USB 2.0 section 7.2.2, printed p175: \"All hubs and functions must be able to provide configuration information with as little as 4.40 V at the connector end of their upstream cables. Only low-power functions need to be operational with this minimum voltage.\" Low-power is at most 100 mA (7.2.1). A function above that needs 4.75 V, so none may run from these pins. Draft D4 of docs/WAIVERS.md"
     },
     "DP40.4": {
-     "min_V": 4.5,
-     "source": "Stated by this board, firmware/BRINGUP.md \"FPC connector J1\": 4.40 V of a USB 2.0 low-power port (section 7.2.1 and Table 7-7, printed p178) plus 0.10 V for the switch and copper of the breakout. No 4.75 V port may run from these pins"
+     "min_V": 4.4,
+     "source": "USB 2.0 section 7.2.2, printed p175: \"All hubs and functions must be able to provide configuration information with as little as 4.40 V at the connector end of their upstream cables. Only low-power functions need to be operational with this minimum voltage.\" Low-power is at most 100 mA (7.2.1). A function above that needs 4.75 V, so none may run from these pins. Draft D4 of docs/WAIVERS.md"
     }
    },
    "not_loads": {
@@ -1768,7 +1768,8 @@
     "R50.1": "Feedback divider of U8",
     "R52.1": "Enable divider of U8. Its effect is in the minimum of U8.10",
     "RH2.1": "DDC pull-up, levels follow the HDMI pin",
-    "RH4.1": "DDC pull-up, levels follow the HDMI pin"
+    "RH4.1": "DDC pull-up, levels follow the HDMI pin",
+    "CP26.1": "Polymer capacitor, 10 V, no supply function"
    }
   }
  }

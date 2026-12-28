@@ -193,9 +193,18 @@
   ]
  },
  {
-  "reason": "Decision of 28 Dec 2026, no waiver: 4.75 V is the limit of a USB 2.0 high-power port. TYPEC2 left +5V for +5V1, so the same 4.75 V stands in load_floor.TYPEC2.A4B9.min_V and protection.USB host 500 mA.min_V. +5V has supply.rail_floor_V from the loads still on it, and it returns to 4.75 V if the port returns.",
+  "reason": "Renamed to supply.rail_floor_V, which keeps the 4.75 V in the baseline. 4.75 V is the limit of a USB 2.0 high-power port, and TYPEC2 left +5V for +5V1. It stands in load_floor.TYPEC2.A4B9.min_V and protection.USB host 500 mA.min_V. load_floors.py follows each port through its switch, so the floor of +5V rises above 4.75 V again if TYPEC2 or the input of U4 returns to +5V. The lower floor of today is open: draft D4 of docs/WAIVERS.md.",
   "names": [
    "supply.bus_floor_V"
+  ]
+ },
+ {
+  "reason": "CU4, CC7 and CH2 are 10 V parts now (C315248), with the same body and gap: bodies.C315248.*. Both ratings are in mlcc.*.minimum_rating_V, and the new part is in mlcc_part.C315248.",
+  "names": [
+   "bodies.C15525.CC7.minimum_gap_mm",
+   "bodies.C15525.CH2.minimum_gap_mm",
+   "bodies.C15525.CU4.minimum_gap_mm",
+   "mlcc_part.C15525"
   ]
  }
 ]
