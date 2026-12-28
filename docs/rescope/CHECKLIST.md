@@ -135,9 +135,9 @@ Run the commands from the repository root with the Python of rea-hardware and `P
 - [ ] R6.11 DDR, HDMI, USB and reference-plane gates pass on one board; design DRAM clock stated, timing including package delays holds at it
   - Proof: `tools/rescope/ddr_limits.py`, `tools/check_design.py`; timing budget in [ddr-limits](../fab/ddr-limits/REPORT.md) | Who: any agent | Today: **waiting for the layout** (design clock 648 MHz. The budget uses a sibling Samsung part and has no H616 package delays: both can be worked on now)
 - [ ] R6.12 3D check: heights both sides, connector overhang and plug clearance, SD insertion, FPC latch, Pi Zero positions, case fit statement
-  - Proof: `kicad-cli pcb export step`, then measured in the model; `rea-hw mating-zones BOARD` | Who: any agent | Today: **waiting for the layout** (3D models of U8, L3 and ED20-ED27 are missing and can be made now)
+  - Proof: `tools/mechanical_check.py`, table in [mechanical.md](../fab/mechanical.md) | Who: any agent | Today: **waiting for the layout** (on the unrouted boards of 28 Dec: USB ports 12.19 mm apart, parts under screw heads at H2 on layout M and at H3 and H4 on layout D, some parts without a model on the board)
 - [ ] R6.13 Hard constraints: outline 65 x 30 mm, 6 layers, through vias only, header and holes not moved, other connectors moved by at most 3 mm along their edge. List every move against the Pi Zero drawing.
-  - Proof: script that compares the board with those numbers, to be written; result in `docs/fab/` | Who: any agent | Today: **waiting for the layout** (the script and the table of Pi Zero positions can be made now)
+  - Proof: `tools/hard_constraints.py`, table in [hard-constraints.md](../fab/hard-constraints.md) | Who: any agent | Today: **waiting for the layout** (on the unrouted boards of 28 Dec only the hole diameter fails, 3.0 mm)
 - [ ] R6.14 Part gaps meet JLCPCB's table on both faces.
   - Proof: `tools/rescope/assembly.py BOARD` | Who: any agent | Today: **waiting for the layout**
 - [ ] R6.15 Marks on the silkscreen: polarity of D17 and CP26, and "1 +5V", "24 GND", "NOT ORANGE PI" at J1.
@@ -161,7 +161,7 @@ Run the commands from the repository root with the Python of rea-hardware and `P
 - [~] R8.03 [64 supplier angle matches including 43 rear](pwm1-v384/package.json). Check all 199 in the JLC assembly preview.
   - Proof: `tools/test_fitted_parts_6l.py`; JLC assembly preview | Who: agent with the approved JLC login | Today: **waiting for the layout**
 - [~] R8.04 [db985286 engineering package](pwm1-v384/package.json) matched all 15 machine files, BOM and CPL on clean regeneration. Repeat at release.
-  - Proof: `tools/review_package.py NEW_DIR` | Who: any agent | Today: **missing** (the script refuses this board: it expects 10 layers, blind vias, LPDDR4 and all parts on top. It can be rewritten now)
+  - Proof: `tools/review_package.py NEW_DIR` | Who: any agent | Today: **waiting for the layout** (rewritten for this board. Two exports of the unrouted layout M were identical)
 - [~] R8.05 [Five-board parts estimate $216.84 fitted, $229.29 with allowance](catalog-v349/README.md). Board and assembly estimates remain open.
   - Proof: `tools/rescope/availability.py`; quote R8.10 | Who: agent with the approved JLC login | Today: **waiting for the layout**
 - [ ] R8.06 (H) JLC quote and engineering confirmation
@@ -181,7 +181,7 @@ Run the commands from the repository root with the Python of rea-hardware and `P
 - [ ] R8.13 Fresh sub-agent reruns everything on the release commit and passes every item
   - Proof: report of a fresh agent with only the commit and the brief | Who: agent that did none of the work | Today: **waiting for the layout**
 - [ ] R8.14 All of it on one commit: from a clean checkout keep the copper, refill zones, rerun every check, export every fab file again.
-  - Proof: one script that runs all commands of this list and stops at the first failure, to be written | Who: any agent | Today: **missing** (`tools/check_design.py` covers the design gates, not the impedance table, part gaps, tests, firmware build or export)
+  - Proof: `tools/release.py --rea CHECKOUT --out NEW_DIR --firmware-build DIR --firmware --online`, table in NEW_DIR/RELEASE.md. It runs all rows and does not stop at the first failure | Who: any agent | Today: **waiting for the layout**
 - [ ] R8.15 The whole test suite passes.
   - Proof: `python -m pytest tools`, 0 failed | Who: any agent | Today: **waiting for the layout** (46 failed, 421 passed on 28 Dec on fab/sch-5v-followup. The failures come from the old board file)
 - [ ] R8.16 One pinned rea-hardware version, and check profiles that match it.
