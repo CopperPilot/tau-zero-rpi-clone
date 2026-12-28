@@ -5,7 +5,9 @@
 TI TPS63802 SLVSEU9D 12.1 point 4: keep the FB sense trace away from the L1 and L2 nodes. The number is in rea/fb-clearance-6l.json and
 comes from TI's own Fig 12-1 (p28). Tracks and vias of the FB net are measured edge to edge to tracks, vias, pads and pours of the two
 node nets, layer by layer; a via counts on every layer it spans. The FB pad itself is left out (it is part of the land pattern).
-A board with no FB or no node copper is an error: an unmeasured result is a failure.
+FB copper is its tracks, vias and pours. Copper of both L1 and L2 is required: a board that lacks either one is an error, an unmeasured
+result is a failure. What is not judged: L1 or L2 copper directly under the FB track on the next layer is only seen where it is on the same layer
+as FB or reached by a via; a plane or pour on another layer under the track is not judged (next layer coupling stays with the plane gates).
 """
 import json
 from pathlib import Path
@@ -24,7 +26,7 @@ def _layers(board, via):
     return span(via) if span and getattr(board, "copper", None) else ["F.Cu", "B.Cu", "*"]
 
 
-def copper(board, nets, tracks_only=False):
+def copper(board, nets, tracks_only=False, pours=True):
     """{layer: geometry} of the copper of the given nets."""
     out = {}
 
@@ -37,23 +39,31 @@ def copper(board, nets, tracks_only=False):
         if v.net in nets:
             for layer in _layers(board, v):
                 put(layer, Point(v.x, v.y).buffer(v.size / 2, 16))
+    if pours:
+        for layer, net, poly, *_ in board.zones:
+            if net in nets:
+                put(layer, poly)
     if not tracks_only:
         for p in board.pads:
             if p.net in nets:
                 for layer in (getattr(board, "copper", None) or ["F.Cu", "B.Cu"]):
                     if p.on(layer):
                         put(layer, p.geom())
-        for layer, net, poly, *_ in board.zones:
-            if net in nets:
-                put(layer, poly)
     return {k: unary_union(v) for k, v in out.items()}
 
 
 def measure(board, spec=None):
     spec = spec or json.loads(SPEC.read_text())
-    fb, near = copper(board, {spec["fb_net"]}, tracks_only=True), copper(board, set(spec["near"]))
-    if not fb or not near:
-        raise ValueError(f"no copper to measure: {spec['fb_net']} has {sorted(fb)}, {spec['near']} have {sorted(near)}")
+    fb = copper(board, {spec["fb_net"]}, tracks_only=True)
+    if not fb:
+        raise ValueError(f"no copper to measure: {spec['fb_net']} has none")
+    nodes = {net: copper(board, {net}) for net in spec["near"]}
+    if lacking := [net for net, g in nodes.items() if not g]:
+        raise ValueError(f"no copper to measure: {lacking} have none")
+    near = {}
+    for g in nodes.values():
+        for layer, geom in g.items():
+            near[layer] = unary_union([near[layer], geom]) if layer in near else geom
     worst = None
     for layer, g in fb.items():
         for other, h in near.items():

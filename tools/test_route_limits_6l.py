@@ -19,6 +19,7 @@ def board(*tracks, vias=()):
 
 
 FB, L1, L2 = "Net-(U8-FB)", "Net-(U8-L1)", "Net-(U8-L2)"
+FAR = (L2, "F.Cu", (9, 0), (9, 2))  # the other node, out of the way
 
 
 def test_the_value_is_the_one_read_from_the_ti_figure():
@@ -33,23 +34,43 @@ def test_a_track_far_from_l1_and_l2_passes():
 
 
 def test_a_track_beside_l1_fails():
-    got = fb_clearance.measure(board((FB, "F.Cu", (0, 0), (0, 2)), (L1, "F.Cu", (.7, 0), (.7, 2))))
+    got = fb_clearance.measure(board((FB, "F.Cu", (0, 0), (0, 2)), (L1, "F.Cu", (.7, 0), (.7, 2)), FAR))
     assert got["min_mm"] == pytest.approx(.6, abs=.01) and not got["ok"]
 
 
 def test_a_via_of_l2_under_the_track_fails():
-    got = fb_clearance.measure(board((FB, "F.Cu", (0, 0), (0, 2)), vias=[(L2, .5, 1.)]))
+    got = fb_clearance.measure(board((FB, "F.Cu", (0, 0), (0, 2)), (L1, "F.Cu", (9, 0), (9, 2)), vias=[(L2, .5, 1.)]))
     assert not got["ok"]
 
 
 def test_copper_on_another_layer_does_not_count_except_through_a_via():
-    assert fb_clearance.measure(board((FB, "F.Cu", (0, 0), (0, 2)), (L1, "B.Cu", (.3, 0), (.3, 2))))["ok"]
-    assert not fb_clearance.measure(board((FB, "F.Cu", (0, 0), (0, 2)), (L1, "B.Cu", (.3, 0), (.3, 2)), vias=[(L1, .3, 1.)]))["ok"]
+    assert fb_clearance.measure(board((FB, "F.Cu", (0, 0), (0, 2)), (L1, "B.Cu", (.3, 0), (.3, 2)), FAR))["ok"]
+    assert not fb_clearance.measure(board((FB, "F.Cu", (0, 0), (0, 2)), (L1, "B.Cu", (.3, 0), (.3, 2)), FAR, vias=[(L1, .3, 1.)]))["ok"]
 
 
 def test_a_board_without_the_nets_is_a_failure_not_a_pass():
     with pytest.raises(ValueError, match="no copper"):
         fb_clearance.measure(board((L1, "F.Cu", (0, 0), (0, 2))))
+
+
+@pytest.mark.parametrize("missing", [L1, L2])
+def test_copper_on_both_nodes_is_required(missing):
+    both = {L1: (L1, "F.Cu", (1.5, 0), (1.5, 2)), L2: (L2, "F.Cu", (-2, 0), (-2, 2))}
+    with pytest.raises(ValueError, match=missing.replace("(", r"\(").replace(")", r"\)")):
+        fb_clearance.measure(board((FB, "F.Cu", (0, 0), (0, 2)), *[v for k, v in both.items() if k != missing]))
+
+
+def test_an_fb_pour_counts_as_fb_copper():
+    from shapely.geometry import box
+    b = board((L1, "F.Cu", (.5, 0), (.5, 2)), (L2, "F.Cu", (5, 0), (5, 2)))
+    b.zones = [("F.Cu", FB, box(-1, 0, 0, 2), None)]
+    got = fb_clearance.measure(b)
+    assert got["min_mm"] == pytest.approx(.45, abs=.01) and not got["ok"]
+
+
+def test_what_it_does_not_judge_is_written_down():
+    text = fb_clearance.__doc__
+    assert "next layer" in text and "not judged" in text
 
 
 def test_only_the_feedback_limit_of_u8_is_loosened():
