@@ -168,7 +168,8 @@ def test_a_mostly_uncoupled_pair_gets_a_row_per_track(tmp_path):
     text, rows = table(board(tmp_path, tracks=pair(.5)), tmp_path)
     row = rows["single-ended, half of a pair L3 (In2.Cu)"]
     assert row[2] == "L2 (In1.Cu) + L4 (In3.Cu)" and row[4:6] == ["0.1200", "-"] and row[7] == "45 ohm"
-    assert row[8] == "20.250, -10.000" and row[9] == "41.7"  # 19.5 on U_DP, 2.73 + 19.5 on U_DM
+    # 19.5 on U_DP and 2.73 + 19.5 on U_DM, less the ends within three widths of the other track: sqrt(.48^2 - .27^2) = .40 and .48 - .27 = .21
+    assert row[8] == "20.250, -13.000" and row[9] == "41.1"
     assert not any("differential" in k for k in rows) and re.search(rf"^ +{row[0]}  U_DP, U_DM$", text, re.M)
     assert "Half of a pair: " in text and "do not run side by side" not in text
 
@@ -183,12 +184,12 @@ def test_each_width_of_an_uncoupled_pair_has_its_own_row(tmp_path):
 def test_a_mostly_coupled_pair_keeps_its_differential_row_only(tmp_path):
     text, rows = table(board(tmp_path, tracks=pair(15)), tmp_path)
     assert rows["differential L3 (In2.Cu)"][9] == "15.0" and not any("half" in k for k in rows)
-    assert "do not run side by side (escapes, length tuning): 12.7 mm" in text
+    assert "do not run side by side (escapes, length tuning): 12.1 mm" in text  # 12.73 less .61 near the corner
 
 
 def test_a_mostly_uncoupled_pair_still_shows_its_coupled_part(tmp_path):
     _, rows = table(board(tmp_path, tracks=pair(6)), tmp_path)
-    assert rows["differential L3 (In2.Cu)"][9] == "6.0" and rows["single-ended, half of a pair L3 (In2.Cu)"][9] == "30.7"
+    assert rows["differential L3 (In2.Cu)"][9] == "6.0" and rows["single-ended, half of a pair L3 (In2.Cu)"][9] == "30.1"  # 30.73 less .61 near the corner
 
 
 def run(monkeypatch, capsys, path, out, *more, profile=PROFILE):
@@ -258,3 +259,157 @@ def test_the_real_spec_names_every_controlled_group():
     lines, _ = it.targets(spec, json.loads((it.ROOT / "rea/critical.json").read_text())["line_sections"])
     nets = {n for pair, _ in lines for n in pair}
     assert {o for _, o in lines} == {50, 90., 100.} and {"DDR_CK_P", "HTXC_N", "USB3_DM", "DDR_DQ15"} <= nets and any(n.endswith("RF_LINE") for n in nets)
+
+
+def usb(dp, dm, w=.12):
+    """U_DP and U_DM through these corners on In2.Cu, the other nets as usual."""
+    lines = [segment(net, "In2.Cu", w, a, b) for net, pts in (("U_DP", dp), ("U_DM", dm)) for a, b in zip(pts, pts[1:])]
+    return lines + [segment("/radio/RF", "F.Cu", .122, (40, 5), (40, 9)), segment("DQ0", "B.Cu", .1, (10, 20), (16, 20))]
+
+
+def steps(gaps, w=.12, long=.8, first=1., good=.15):
+    """Corners of U_DM beside a straight U_DP on y = 10: ``first`` mm at the good gap, then ``long`` mm at each gap, with a jog in between."""
+    x, pts = 10., [(10., 10 + w + good), (10. + first, 10 + w + good)]
+    x += first
+    for g in gaps:
+        pts += [(round(x + .05, 4), round(10 + w + g, 4)), (round(x + .05 + long, 4), round(10 + w + g, 4))]
+        x += .05 + long
+    return pts
+
+
+# One millimetre at the right gap, then 20 mm much too close and slightly out of parallel. It came out as an uncoupled pair that passes.
+TILTED = usb([(10, 10), (31, 10)], [(10, 10.27), (11, 10.27), (11.1, 10.17), (31, 10.19)])
+# 19 mm at bad gaps, no piece as long as 1 mm. It gave no row at all.
+STEPPED = usb([(10, 10), (30.55, 10)], steps([.05, .06, .055, .065] * 6)[:-2])
+
+
+@pytest.mark.parametrize("tracks", [TILTED, STEPPED], ids=["tilted", "in steps"])
+def test_a_pair_at_a_bad_gap_fails_even_if_no_piece_is_long_and_parallel(tmp_path, monkeypatch, capsys, tracks):
+    out = tmp_path / "t.txt"
+    code, _ = run(monkeypatch, capsys, board(tmp_path, tracks=tracks), out)
+    assert code and "U_DP / U_DM" in code and "for 90 ohm" in code and not out.exists()
+    code, _ = run(monkeypatch, capsys, board(tmp_path, tracks=tracks), out, "--draft")
+    assert code and "U_DP / U_DM" in code and "single-ended, half of a pair L3" not in out.read_text()
+
+
+def test_short_bad_pieces_add_up_only_over_the_limit(tmp_path):
+    """Under 1 mm in all, as at the lands of a connector, is no fault."""
+    m = it.write(board(tmp_path, tracks=usb([(10, 10), (30, 10)], [(10, 10.27), (29, 10.27), (29.05, 10.175), (29.55, 10.175), (29.6, 10.27), (30, 10.27)])),
+                 tmp_path / "t.txt", SPEC, PROFILE)
+    assert not it.refusal(m)
+
+
+def test_a_tilted_pair_at_a_good_gap_is_named_with_its_spacing(tmp_path):
+    text, rows = table(board(tmp_path, tracks=usb([(10, 10), (31, 10)], [(10, 10.27), (12, 10.27), (31, 10.29)])), tmp_path)
+    assert rows["differential L3 (In2.Cu)"][9] == "2.0" and not any("half" in k for k in rows)
+    line, = re.findall(r"^  L3 \(In2.Cu\), 90 ohm.*$", text, re.M)
+    assert "width 0.1200" in line and "spacing 0.150 to 0.170" in line and "19.0 mm" in line and "U_DP, U_DM" in line
+    assert "do not run side by side" not in text
+
+
+@pytest.mark.parametrize("w, coupled", [(.15, True), (.12, False)])
+def test_three_widths_decide_whether_a_wide_gap_is_coupled(tmp_path, w, coupled):
+    """0.5 mm at the right gap, then 0.40 to 0.45 mm. Within three widths that is a differential run at the wrong spacing. Outside it is an
+    uncoupled pair, which stands in the table with its coupled share. It is never dropped without a word."""
+    y = 10 + w
+    m = it.write(board(tmp_path, tracks=usb([(10, 10), (31, 10)], [(10, y + .15), (10.5, y + .15), (10.8, y + .4), (31, y + .4499)], w)),
+                 tmp_path / "t.txt", SPEC, PROFILE, draft=True)
+    text = (tmp_path / "t.txt").read_text()
+    assert ("spacing 0." in text and "to 0.450" in text) == coupled
+    listed = re.findall(r"U_DP / U_DM: (\d+) % of its length", text)
+    assert (listed == []) if coupled else (int(listed[0]) < 10 and any(k[0] == it.HALF for k in m.rows))
+
+
+def test_the_short_pieces_of_unequal_width_count_as_well(tmp_path):
+    """The model of the pipeline skips a mate of another width. Both widths are tried, and the worse one counts."""
+    tracks = usb([(10, 10), (31, 10)], [(10, 10.27), (12, 10.27)])
+    tracks += [segment("U_DM", "In2.Cu", .13, (12, 10.27), (12.1, 10.18)), segment("U_DM", "In2.Cu", .13, (12.1, 10.18), (31, 10.18))]
+    assert "U_DP / U_DM" in it.refusal(it.write(board(tmp_path, tracks=tracks), tmp_path / "t.txt", SPEC, PROFILE, draft=True))
+
+
+def test_short_uncoupled_pieces_of_a_loose_pair_add_up(tmp_path):
+    """Six widths far too thin, each piece under 1 mm, on a pair that hardly couples."""
+    x, tracks = 10.5, usb([(10, 10), (10.5, 10)], [(10, 10.27), (10.5, 10.27)])
+    tracks += [segment("U_DP", "In2.Cu", .12, (10.5, 10), (10.5, 8)), segment("U_DM", "In2.Cu", .12, (10.5, 10.27), (10.5, 13))]
+    for i in range(6):
+        for net, y in (("U_DP", 8), ("U_DM", 13)):
+            tracks.append(segment(net, "In2.Cu", round(.06 + i / 1000, 3), (round(x, 3), y), (round(x + .9, 3), y)))
+        x += .9
+    assert "U_DP / U_DM" in it.refusal(it.write(board(tmp_path, tracks=tracks), tmp_path / "t.txt", SPEC, PROFILE, draft=True))
+
+
+def apart(width, mm=8., good=14.):
+    """The reviewer's pair: ``good`` mm at the right gap, then ``mm`` on each leg alone at ``width``, on both sides."""
+    x = 10 + good
+    tracks = usb([(10, 10), (x, 10)], [(10, 10.27), (x, 10.27)])
+    for net, y0, y1 in (("U_DP", 10, 8), ("U_DM", 10.27, 12.27)):
+        tracks += [segment(net, "In2.Cu", width, (x, y0), (x, y1)), segment(net, "In2.Cu", width, (x, y1), (round(x + mm - 2, 3), y1))]
+    return tracks
+
+
+def group(name, ohm=90.):
+    spec = copy.deepcopy(SPEC)
+    spec["electrical"]["high_speed"][0].update(name=name, diff_impedance_ohm=ohm)
+    return spec, {**PROFILE, "groups": [name, "BYTE"]}
+
+
+def split(tmp_path, tracks, name="USB_DIFF", ohm=90.):
+    m = it.write(board(tmp_path, tracks=tracks), tmp_path / "t.txt", *group(name, ohm), draft=True)
+    return m, (tmp_path / "t.txt").read_text()
+
+
+@pytest.mark.parametrize("name", ["USB_DIFF", "HDMI_TMDS", "DDR_CK", "OTHER"])
+@pytest.mark.parametrize("width", [.05, .30])
+def test_uncoupled_pieces_of_a_mostly_coupled_pair_far_off_are_refused(tmp_path, name, width):
+    """64 % good coupling, then 8 mm per leg at about 134 or 60 ohm. It passed as "keep as drawn"."""
+    m, _ = split(tmp_path, apart(width), name)
+    said = it.refusal(m)
+    assert not m.loose and "U_DP / U_DM" in said and any("alone" in s and f"{width:.4f}" in s for s in m.stray)
+    with pytest.raises(ValueError, match="U_DP / U_DM"):
+        it.write(board(tmp_path, tracks=apart(width)), tmp_path / "x.txt", *group(name))
+    assert not (tmp_path / "x.txt").exists()
+
+
+def test_uncoupled_pieces_near_the_target_pass_and_are_listed_with_their_ohm(tmp_path, monkeypatch, capsys):
+    m, text = split(tmp_path, apart(.12))
+    assert not it.refusal(m)
+    line, = re.findall(r"^  L3 \(In2.Cu\), 90 ohm, width 0.1200.* mm.*$", text[text.index("do not run side by side"):], re.M)
+    assert "U_DP 7.8" in line and "U_DM 7.8" in line and " 96" not in line  # the first .21 mm of each leg are near
+    row, = [s for s in it.summary(m) if "alone" in s]
+    assert "In2.Cu" in row and "0.1200" in row and "about 96.5 ohm" in row and "70 to 110" in row
+
+
+def test_every_width_of_the_uncoupled_pieces_is_named(tmp_path):
+    tracks = apart(.12) + [segment("U_DP", "In2.Cu", .05, (30, 8), (30.6, 8))]
+    m, text = split(tmp_path, tracks)
+    assert re.search(r"width 0.0500: U_DP 0\.6 mm", text) and re.search(r"width 0.1200: U_DP 7\.8 mm, U_DM", text)
+    assert not it.refusal(m)  # under report_length_mm in all
+
+
+def test_uncoupled_pieces_out_of_range_add_up(tmp_path):
+    tracks = apart(.12) + [segment("U_DP", "In2.Cu", .05, (30, 8), (30.6, 8)), segment("U_DP", "In2.Cu", .06, (30.6, 8), (31.2, 8))]
+    assert "1.2 mm" in it.refusal(split(tmp_path, tracks)[0])
+
+
+def test_the_limits_are_those_of_the_sources():
+    """USB 2.0 7.1.6.2 printed p144, Samsung K4B4G1646E Tables 19 and 23. A change needs another source.
+    HDMI keeps the +/-10 % of the table: 85 to 115 ohm in HDMI 1.3 Table 4-20 is for a sink, and this board is a source."""
+    assert it.ALONE["USB"][:2] == (70., 110.) and it.ALONE["HDMI"][:2] == (90., 110.)
+    assert it.DDR_EDGE_PS == pytest.approx(.4 * 1.35 / 12 * 1000)
+    spec = yaml.safe_load((it.ROOT / "rea/spec.yaml").read_text())
+    pairs = [g["name"] for g in spec["electrical"]["high_speed"] if g.get("diff_impedance_ohm")]
+    assert pairs and all(it.interface(n) for n in pairs) and it.interface("OTHER") is None
+
+
+@pytest.mark.parametrize("mm, passes", [(.6, True), (4, False)])
+def test_a_dram_pair_is_judged_by_its_electrical_length(tmp_path, mm, passes):
+    """0.05 mm wide. Short against 45 ps it reflects less than a long line that is 10 % off, which the table allows."""
+    tracks = apart(.11) + [segment("U_DP", "In2.Cu", .05, (30, 8), (30 + mm, 8))]
+    stray = split(tmp_path, tracks, "DDR_CK", 100.)[0].stray
+    assert (stray == []) if passes else ("45 ps edge" in stray[0])
+
+
+def test_an_unknown_interface_has_the_tolerance_of_the_table(tmp_path):
+    """0.105 mm: about 103 ohm for 90. Inside the range of USB, outside +/-10 %."""
+    assert not it.refusal(split(tmp_path, apart(.105))[0])
+    assert "+/-10 %" in it.refusal(split(tmp_path, apart(.105), "OTHER")[0])
