@@ -2,11 +2,11 @@
 Orchestrator workspace: `/media/NG/tau-fab/` (AGENT.md = sub-agent context, one directory per experiment, `rea/` = pinned pipeline worktree).
 Fallback tag: `fallback-84fc3205` (board A).
 
-## Current best (27 Dec 23:11, opens and DRC only; scored by the orchestrator on copies)
+## Current best (updated 28 Dec 07:45, opens and DRC only; scored by the orchestrator on copies)
 | Board | Open | DRC errors | Notes |
 |---|---|---|---|
 | D `d1/best` 23:11 | **14** (other 13, HDMI 1) | 0 | old schematic, 3313 stackup; about 9 are dropped-feature balls (agent's count); board.ddr 57 at 18 open (agent) |
-| D synced `d1/best_sync` | 57 (power 36, other 19, HDMI 1 = HHPD, DDR 1 = VREF test pad) | 0 | **new schematic + 1080A**; TMDS, DDR signals, USB, SD connected. Agent's gates: board.ddr 14 (6 plane, 6 spacing, 2 via count), board.high_speed 10 (USB 100-114 ohm). C44 and CW29 still off-board; header pin swaps need schematic + firmware edits and a boot-pin check (PC1/PC10/PC14) |
+| D synced `d1/best_sync` 28 Dec 07:06 (md5 4e69eee9) | **30** (power 3, DDR 1, other 26; HDMI, USB, SD 0) | 0 | new schematic + 1080A. Was 47 at 01:06. By the agent's notes: all USB lines 2 vias; M's DDR redraw copied on a working board, not in this file yet. Part-gap moves and gates still to do |
 | M `m1/best2` 23:15 | 35 (power 5, SD 3, HDMI 1 = SCL, other 26) | 0 | rebuilt base, 1080A widths; antenna window clear, CPU neck fixed; board.ddr 10 (agent); 640e13b schematic not synced yet. The earlier 48-open save, with all critical nets closed, is in `m1/best2/prev_48open` |
 | A 84fc3205 | 22 | 0 | table below |
 
@@ -28,6 +28,7 @@ Neither D nor M passes DDR + HDMI + SD + USB gates yet, so both stay alive.
 - Score any board with `python3 /media/NG/tau-fab/count.py BOARD.kicad_pcb`.
 - 27 Dec ~17:06: power outage killed all runs; no corrupt files found. After any reboot, first run `systemctl --user set-property --runtime taufab.slice MemoryMax=24G` (the cap resets to infinity).
 - Running since 21:30: M2 (m1/, continues from best2), D1 (d1/, continues from best), T2 (chk/ branch fab/checks: layout checks for the new schematic).
+- 28 Dec ~01:20 to 07:05: all agents paused by the account usage limit; nothing lost. Resumed 07:05: M (DDR meander plan, then critical nets), D (critical and power nets, USB, pin swaps), reviewer (fab/checks2 d798f77), TOOL2 (fab/checks3 in `chk3/`: same-net check, early JLCDFM, 5 V floors).
 - `rea/` is pinned to rea-hardware v409 (1b13803).
 
 ## Lines
@@ -70,6 +71,23 @@ Applied on branch fab/schematic. List and reasons: [electrical/CHANGES.md](fab/e
 - 28 Dec: **waiver 2 accepted**: DDR may be referenced to an unbroken +1V35 plane (Allwinner guide s2.4 p16). The guide is at `/media/NG/hs-routing-2026-12-04/r11/guide.pdf`; copyrighted, do not commit it.
 - 28 Dec: limits frozen from the old layout: sourced replacements agreed in principle; each looser one needs its own line in WAIVERS.md before use. First settle JLC's "same-net track spacing 0.25 mm" entry: a JLC limit is never waived, and it could affect meanders.
 - 28 Dec: firmware CPU cap 1008 MHz, 105 C shutdown and GPU off by default agreed (fab/checks2, not reviewed or merged). With every load at its peak +5V is still 4.690 V at 150 mOhm, so the supply is to be specified as 5.1 V / 3 A; needs a source and a waiver line. RE2 1.27k under study for more headroom at the input limit within the 3 A ceiling.
+
+- 28 Dec: **JLC same-net track spacing 0.25 mm is binding** (capability page, "Traces", no condition; read by two agents). DDR meanders inherited from the reference break it: M 179 parallel runs / 44.6 mm / 19 nets, D 181 / 45.5 mm / 22 nets. Plan: drop meanders where the working reference's looser matching allows (its worst DQ-DQS 43.1 ps, CA-CK 80.1 ps, 720 MHz), redraw the rest at 0.25 mm. Planning ceilings 35 ps and 70 ps; waiver lines only from the final measured values. M plans it, D copies it. Until then "board.ddr 2 errors" on M does not count this fault.
+- 28 Dec: RE2 1.27k 0.5 % (C851667), 2.30-2.96 A, on fab/checks2 (under review, not merged). 5 V floor OPEN: 4.52 V at the low end (-5 %) of a Raspberry Pi 15 W supply against 4.75 V; path model and per-user floors being recomputed.
+
+- 28 Dec: **M DDR redraw for the 0.25 mm same-net rule** (agent's figures on the unrouted base `m1/work/n6`; not in best2, not checked by the orchestrator): 0 same-net runs under 0.25 mm; worst DQ-DQS 24.0 ps, CA-CK 33.4 ps; spreads BYTE0 4.35, BYTE1 3.08 (was 1.72), CA 9.91 mm (waiver 1 allows 10.0). DQ12 clearance to a 1V35 via still being fixed. Working ceilings tightened to 25 ps, 44 ps, 4.5 mm bytes, 10.0 mm CA. Byte-spread waiver NOT granted; decide on the final board. D is copying the geometry.
+
+- 28 Dec: **BLOCKED ON OWNER: JLCDFM, assembly preview and JLC quote**. The CopperPilot jlcpcb-order runner needs `consent.json`, which only `install_fab_order_skill` may write after asking the user (skill rule: never write it by hand; the one on this machine belongs to another project). Needs purpose `dfm` for the DFM run and `order` for quote/preview. Nothing uploaded. Early DFM zip ready: `/media/NG/tau-fab/tool2-work/dfmout/m1-best2-dfm.zip`. All layout work continues.
+- 28 Dec: same-net 0.25 mm check written on fab/checks3 (90b8c03, 25 tests pass by its author, not reviewed). It covers non-parallel tracks and all nets, so it finds more than the earlier count: m1/best2 ~283 places, d1 ~327.
+- 28 Dec: **5 V floor still open** (TOOL2's model, copper of m1/best2, about 2.1 A, cable no longer counted twice, starts at the plug): 5.0 V at the plug gives USB 4.776 (floor 4.75) and HDMI 4.792 (floor 4.80, fails by 8 mV); 5.1 V passes both; 5.1 V -5 % gives 4.616 / 4.632, both fail; 5.1 V +5 % exceeds HDMI's 5.3 V at light load. FPC and header loads not included. Options under study: whole-rail buck-boost TPS63802, HDMI-only 5 V converter, lower-resistance eFuse.
+
+- 28 Dec: **fab/checks2 (d798f77) reviewed: DO NOT MERGE**. Blockers: 0.25 mm assembly-pair floor is a chip-to-1206 value used for QFN/BGA (CS4, CP8, CW21 must move; CU4, CP27, CC8, LP1 must move unless a JLC source is found; LP2, LP3, LW1, CW22, CW25, CW20, RW20 accepted; U1-UD1 floor 1.98 mm); `limits.py` accepts waivers from the drafts table. Also `check_pins.py` passes with the GPU enabled and `limits.py` does not see some limit types. Sound: waiver 2, sources for rows 3-6, 8 and 9, the removed list (148 names), RE2 1.27k (2.30-2.96 A), firmware cap present in both built device trees. TOOL2 fixes these on fab/checks3, which merges as one branch after re-review; moves sent to M and D.
+
+- 28 Dec: checks2 review fixes pushed on fab/checks3 (9ab63f1), re-review running, NOT merged. Close-pair exceptions cut to 8; author's count of failing pairs: 42 of 50 on m1, 30 of 32 on d1. Limits baseline 662 -> 1162. Question put to the reviewer: is `limit_A` 2.507 -> 2.625 A (RE2 1.27k) a loosened limit?
+
+- 28 Dec: **part gaps** (replaces the eight close-pair exceptions and the 0.25 mm floor, which has no source). Orchestrator's measurement on the working H616 reference with our own check: chip-BGA 0.45, chip-QFN 0.49, SoC-DRAM 1.21 mm ([report](fab/assembly-gaps/README.md)). Layout target: chip (inductors included) at least 0.50 mm from BGA and QFN bodies, SoC-DRAM 1.985 as is; every other package pair keeps JLCPCB's table. Waiver line only after review and with final measured values. Pairs under JLCPCB's table now: m1/best2 47, d1/best_sync 32 (rea v409 screen).
+
+- 28 Dec 07:45: M's agent notes (not checked by the orchestrator): DDR geometry final on the unrouted base `m1/work/n6`, 0 same-net runs under 0.25 mm on all nets, USB0-3 redrawn with 2 vias per line, skew under 2 ps and 90 ohm sections in band; best2 itself unchanged (35 open). D's notes: header pin-swap patch in `d1/pinswap/` passes ERC and `check_pins.py`; the H616 manual shows PC1/PC10/PC14 are not driven or read in our boot strap mode. The patch is not reviewed or merged.
 
 ## Schematic findings
 - Applied and merged: Y3 supply slowed with RW22 10k + CW27 1 uF on net WL_LPO_VCC (Epson fastest rise 1 ms/V, +3V3 gives 0.36); CW23 -> 22 uF 10 V C86295; Y3 and RE2 maker lands. Boards must re-sync these.
