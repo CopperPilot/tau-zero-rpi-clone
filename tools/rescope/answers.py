@@ -50,8 +50,6 @@ LIMITS = [
     ("board.route_quality", r"via counts differ by (?P<value>\d+) inside the group: .*", {"DDR_BYTE1": DATA, "DDR_CA": CA}),
     ("board.route_quality", r"DDR_\w+: routed length is (?P<value>[\d.]+)x the shortest octilinear path .*", {"DDR_CA": "route_quality.DDR_CA.detour"}),
     ("board.decoupling", r"\w+ GND pad has no via contacting refilled copper within [\d.]+ mm \(nearest (?P<value>[\d.]+) mm\)", "decoupling.gnd_via_mm"),
-    # board.critical makes an error of the warning above 3 mm. On a rail with other loads decap_loads.py says what the distance is, below
-    ("board.decoupling", r"\w+ \([^)]*\) is (?P<value>[\d.]+) mm from \S+, the nearest ball of its rail \(bulk cap\)", "decoupling.critical_bulk_mm"),
 ]
 
 
@@ -146,7 +144,7 @@ class Answers:
 
     def wrong(self, gate, message, strict):
         if gate == "board.decoupling":
-            return self.loads.answer(message, self.waived.get("decoupling.critical_bulk_mm", decap.LIMIT_MM) if strict else math.inf)
+            return self.loads.answer(message, decap.LIMIT_MM if strict else math.inf)
         if gate == "board.route_quality":
             if m := re.match(r"(\w+): \d+ hairpins \(the track turns back on itself outside a serpentine\)", message):
                 nets = self.nets(m[1])

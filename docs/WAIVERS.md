@@ -67,6 +67,8 @@ Everything else on the net is a capacitor.
 No check uses these lines. They need a decision first. Row 7 of the table above and the later draft D2 (part gaps under JLCPCB's table) were
 withdrawn on 28 Dec: the reference board has 2.01 mm from SoC to DRAM, not 1.21, and JLCPCB's table holds for chips too.
 
+Nine more drafts, B1 to B9 (DDR spacing, GND vias, detours, spreads, via counts, capacitor vias), are in [COMMON_ROWS.md](fab/COMMON_ROWS.md) with their measurements.
+
 D6 and D7 (28 Dec, route-limits, from the `rea/critical.json` `local_routes` entries). Nothing here is read by a checker.
 Cause: JLCPCB's 1.0 mm gap from a QFN/BGA body to a part is not negotiable, so the shortest possible centre-to-centre track is longer than three limits.
 TI documents are cited, not copied (copyrighted). Measurements are from the figures as printed, with two scale rulers each: the pad pitch of the same figure (0.5 mm for DLA0010A) and a 2.54 mm header pitch or 5 mm terminal pitch.

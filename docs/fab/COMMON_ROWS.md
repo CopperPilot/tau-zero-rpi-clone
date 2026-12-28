@@ -1,0 +1,86 @@
+# Rows that fail on both layouts
+
+29 Dec 2026. Boards: D `base_d9` (md5 2df50623) and M `n6p` (md5 0c6ddb28), both checked with `release.py --base`. A row here is a finding that both have. Each has one of three answers:
+
+| Class | Meaning | Rows |
+|---|---|---|
+| **A** | The checker is demonstrably wrong. Fixed, with tests that failed before | **8** |
+| **B** | The limit has no source, or is stricter than its source, and a working H616 board measured with the same tool supports a new value. **Drafted, nothing applied** | **36**, in 9 draft lines |
+| - | Waiver 1, accepted before (DDR command spread). It reaches the gates now | 1 |
+| **C** | A real fault, or a limit that nothing supports changing. The fix is named | **15** |
+
+Left out: the eight `local_routes` rows of the owner's decision (docs/BRIEF.md, last section), applied on `fab/owner-decisions`. Rows that wait for something else are at the end.
+
+**Reference board:** H616_DDR3 of Kononenko-K, boots Linux at 720 MHz [by its author's report](https://github.com/Kononenko-K/Allwinner_H616_Devboard/issues/2). No memory stress test is known. It has 4 layers and is 0.6 mm thick, ours has 6 and 1.6 mm.
+Measured with `docs/fab/common-rows/measure.py`, which calls the gates' own functions. Preparation of the file: [ddr-limits](ddr-limits/REPORT.md). No other open H616 board counts: for the LPDDR4 board of the same author no boot report was found, the Nebula board is in development.
+
+## A: the checker was wrong
+
+The pipeline is pinned and stays as it is. `tools/rescope/answers.py` answers its finding with a measurement, and `RELEASE.md` or `LAYOUT.md` shows both.
+
+| Rows | What the gate said | What is true | Now |
+|---|---|---|---|
+| 4: C4, C41, C43, CC1 | 7.5 to 35.6 mm "from U1.D7, the nearest ball of its rail" | +3V3 has five supply pins besides U1.D7 (flash, SD card, USB-C controller, two of the radio) and three pins of the header and ribbon. The gate only knows BGA balls | `decap_loads.py` takes the loads from the schematic netlist, no list of capacitors. All four pass `board.decoupling` (12 mm above 1 uF). C41, C43 and CC1 stay in class C for `board.critical` |
+| 1: DQS1_N "1 hairpins" | A turn outside the ball field | The net has 0 mm of track outside the ball fields. The pipeline defines hairpins as outside only (`routing_metrics.py`, NetMetrics) but does not test it | Holds only while the net has no copper outside |
+| 1: DQS1 pair "side by side for only 0 %" | Limit 50 % of the length outside the ball field | Only DQS1_P has copper there, 1.5 mm, and 94 % of it runs beside DQS1_N. A half without copper there was counted as 0 % | The half that can be measured must reach the same 50 % |
+| 1: "4 pairs below JLCPCB recommended spacing" | LP3/U2 and others, 1.0 mm | The gate treats inductors as chips. JLCPCB's table has no row for inductors, see [assembly.py](../../tools/rescope/assembly.py): 0.64 mm to a QFN, from the reference board | Answered only when `assembly.py` passes completely |
+| 1: "Spacing unverified for 28 unclassified footprints" | No body known | `assembly.py` has the maker's body for each, test points are bare copper | Same |
+
+**The gate's judgement of C42, CC6 and CS15 also named the wrong pin.** They fail against their own load as well, so they are in class C.
+
+**The new check is stricter in one place:** every supply pin of a chip, module or card socket on such a rail needs a capacitor up to 1 uF within 3 mm. Otherwise a capacitor could leave its load and pass at another one. It finds U61.8 on both layouts and UW1.22 on M (8.42 mm).
+
+## B: drafts, not applied
+
+None of these lines is in force. To accept one, move it into the first table of [WAIVERS.md](../WAIVERS.md) with a number, `ACCEPTED` and the name in backticks. The gates then follow by themselves. **Read "ours" again from the final board first.**
+
+| # | Rows | Limit | Old | New | Source supporting the new value | Ours, D / M | Risk at bring-up |
+|---|---|---|---|---|---|---|---|
+| B1 | 19 | DDR single lines, smallest gap to a foreign track in track widths (`h616.single_gap_widths`) | 2 | `1.0` | Allwinner guide s2.4 asks 2W. Reference: 0.996 (ODT1), data lines 1.026, below 2W on 106 mm of track | **0.804** / 1.026, on 82 / 79 mm | More crosstalk on short stretches, most of them in the ball fields. Training on, 648 MHz, memory test |
+| B2 | 6 | DDR pairs, the same (`h616.pair_gap_widths`) | 4 | `2.0` | Guide s2.4 asks 4W. Reference: 1.202 (CK_P), 1.827 (DQS1_N) | 2.028 / 2.028 | As B1 |
+| B3 | 1 | Farthest DDR signal via from a GND via, mm (`ddr.return_via_mm`) | 0.635 | `2.63` | The old value is from the RK3588 guide 3.4.3.2 item 2, another SoC. The H616 guide has no number. Reference: 2.632 (A2), 53 vias over 0.635 | 2.312 / **3.282** | The return current changes planes farther away: more noise when many lines switch. Our barrels are longer than the reference's |
+| B4 | 4 | A10, A11, A12, BA1: track length over the shortest way (`route_quality.DDR_CA.detour`) | 2.5 | `3.74` | The old value is the pipeline's, from LPDDR4 boards. The extra length matches these lines to the clock. Reference: 3.744 (BA1), 3.232 (A12) | 3.720 / 3.722 | None of its own, delay is held at 44 ps |
+| B5 | 1 | Byte 0 length spread, mm (`groups.DDR_BYTE0.tolerance_mm`), 22 ps stays | 1.25 | `3.0` | No source for 1.25 ([TIMING.md](ddr-limits/TIMING.md)). Reference: 3.12 on the same byte | 2.96 / 2.96 | Low with training on |
+| B6 | 1 | Byte 1 length spread, mm (`groups.DDR_BYTE1.tolerance_mm`), 22 ps stays | 1.25 | `3.0` | As B5. Reference: 6.22 | 2.74 / 2.74 | Low with training on |
+| B7 | 1 | Difference of via counts in a data byte (`ddr.data_via_diff`). Byte 0 stays at 0 by `data_vias.py` | 0 | `2` | TI's rule for another SoC. Micron TN-41-13 has no count, 20 ps per via at most. Reference: 2, the same lines | 2 / 2 | See TIMING.md: up to 18 ps not counted |
+| B8 | 1 | The same for the commands (`ddr.ca_via_diff`) | 1 | `2` | As B7. Reference: 2 | 2 / 2 | Commands are not trained |
+| B9 | 2 | CD2, CD10: GND pad of a capacitor to its via, mm (`decoupling.gnd_via_mm`) | 0.7 | `1.5` | The old value is the pipeline's. Guide s2.4 asks one supply and one GND via per capacitor, no distance. Reference: up to 3.05 (C52) | 1.43 / 0.85 | Less effective above some 100 MHz |
+
+- **B1: D is not inside.** DDR_DQ13 runs 0.09 mm beside a +3V3 track on F.Cu at (154.06, 113.96). Move that +3V3 track by 0.03 mm or more. That row stays class C on D until then.
+- **B3: M is not inside.** BA1 at (146.9, 102.1) and BA2 at (144.8, 103.0) are 3.28 and 2.87 mm from a GND via. A GND via near them closes it.
+- **B5 changes what TIMING.md decided on 28 Dec** ("no waiver", when the spread was 4.34 mm). The copper now is under 3.0 mm as asked there, but the gate still judges 1.25.
+- **B9: a via is better.** It is one via per capacitor. The draft is for the case that none fits.
+- The gate prints the number of neighbours for B1 and B2. The number is no measure of crosstalk, so the smallest gap is judged. The reference has 28 flagged lines with up to 6 neighbours, ours 25 with up to 5.
+- B7 and B8 also cover the repeated rows "via counts differ by 2 inside the group" of `board.route_quality`, and all of them the repeats in `board.critical`, `ddr_limits.py` and `test_dram_clock_6l.py`.
+
+## C: to be fixed
+
+| Rows | Fault, D / M | Fix |
+|---|---|---|
+| 1: CS15 | 100 nF, 4.4 / 4.1 mm from U61.8, the supply pin of the flash. No other small one is nearer than 4.0 | To 3 mm of U61.8. The reference has no support: its farthest 100 nF is at 3.55 mm |
+| 1: C42 | 100 nF, 3.3 mm from UW1.22 / 4.2 from U61.8 | To 3 mm of either. On M to UW1.22, which has none |
+| 1: CC6 | 100 nF, 4.4 / 3.1 mm from DP40.1 | To 3 mm of a +3V3 pin of the header |
+| 3: C41, C43, CC1 | 22, 22 and 10 uF. 7.2, 7.8, 6.1 / 3.5, 8.4, 6.8 mm from the nearest load. `board.critical` allows no warning, so 3 mm | C41 to the output of L2, C43 and CC1 to a load. No waiver: the reference's 10 uF capacitors stand at most 2.9 mm from the part they serve. Its C51 is 18.7 mm from the SoC but feeds another circuit through R10 |
+| 1: CS6, GND pad | No GND via that its copper reaches within 0.7 mm: nearest 1.98 / none | A GND via at the pad. Also outside B9 |
+| 1: DDR_CA "only 59 % on its main layer" | 58.9 / 59.0 %, limit 70 % | **No waiver possible:** the reference has 65.9 %. 46 mm of 414 mm have to move to the main layer for 70 %, 29 mm for the reference's value. No standard asks for this. If the DDR block is not routed again, it is a question for the owner |
+| 1: ED13.2 | D: GND via at 1.09 mm, 1.0 allowed. M: via at 0.74 mm, but the profile asks for GND on In1 and In3, which M has on In2 and In4 | D: via 0.1 mm nearer. M: planes in `rea/critical.json`, on `fab/back-soc` |
+| 1: CU4 | 0.31 / 0.40 mm from the board edge, 1.0 asked. Own rule against cracked parts (STATE.md, 29 Dec), no waiver | Move it inwards |
+| 1: silkscreen | A line of U6 lies on pad 1 of TYPEC2 | Shorten the line |
+| 1: track ends beside the via centre | KiCad warnings on GND, +5V, +5V1, +1V35 and DDR_CK_P | Snap the ends to the centres. The release needs a DRC without warnings |
+| 3: `[protection]` ILIM of U4, U5, U9 | Track 1.36 to 1.44 mm, `max_track_mm` 1.1 | **No fix inside the constraints:** JLCPCB's 1.0 mm gap makes 1.33 mm the shortest. The owner's decision covers `local_routes` only. Open question in STATE.md |
+
+## Accepted waivers reach the gates
+
+- **One reader:** `limits.waived()` in `tools/rescope/limits.py` reads the first table of WAIVERS.md, as before. Two places ask it: `limits.py` for values in the profile, `answers.py` for findings of the gates. `answers.py` serves `board.critical` (`check_design.py`, `split_critical.py`), `board.high_speed`, `board.ddr`, `board.decoupling`, `board.route_quality` (`release.py`, `--base`) and `ddr_limits.py`.
+- **The limits stay strict in `rea/spec.yaml` and in the pipeline.** `rea-hw gates` alone still says FAIL with 2.5 mm. The waived value stands only in WAIVERS.md, so without the row the finding is back.
+- **Tested with planted files:** row missing, not accepted, refused, draft, under Drafts, in a comment, name missing, another group, wildcard, tighter value, no value. In each the finding stands. A measured 10.00 stands too, because it can be 10.004.
+- **Waiver 1** got the name of its limit in backticks, its value did not change. D and M have 9.93 mm.
+- **Hole closed:** `rea/critical-baseline.json` had 44 and 21 mm for the DDR spreads and 0.2 mm for the strobes, from the ten-layer board. So 44 mm in `rea/spec.yaml` would have passed `limits.py`. It holds 2.5, 1.25 and 0.1 now, the values in force.
+
+## Same on both, but not a matter of layout
+
+| Rows | Waits for |
+|---|---|
+| 24 power sequence steps, channel evidence, about 60 checklist reviews | Reviews and measurements |
+| Spec positions of ANT1, UD1, U2, U3, UW1, XS1 and TYPEC1, pin-1 mark of ED17, `jlc-pads.json` and `legend.json`, footprint of DP40 against the library | The final placement, then the sync scripts |
+| ID bus, SD lengths, sleep clock (3 tests) | Open tracks |
