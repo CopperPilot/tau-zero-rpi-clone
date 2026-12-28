@@ -88,11 +88,17 @@ def test_capacitors_stay_next_to_the_pin_they_serve():
         moved = [replace(p, x=spot[0], y=spot[1]) if spot else p for p, spot in named]
         return [k for k, row in near(moved).items() if not row["passed"]]
 
-    good = {cap: (at[pin].x + 1, at[pin].y) for cap, pin in spots.items()}
+    # C57 serves two balls. Between them it is near enough to both.
+    a, b = at["U1.H17"], at["U1.D18"]
+    good = {cap: (at[pin].x + 1, at[pin].y) for cap, pin in spots.items()} | {"C57.1": ((a.x + b.x) / 2, (a.y + b.y) / 2)}
     assert not failed(good)
     for cap, pin in spots.items():
-        group, = [k for k, (_, caps) in NEAR.items() if cap in caps]
-        assert failed({**good, cap: (at[pin].x + 30, at[pin].y)}) == [group]
+        groups = [k for k, (_, caps) in NEAR.items() if cap in caps]
+        assert len(groups) == (2 if cap == "C57.1" else 1)
+        assert failed({**good, cap: (at[pin].x + 30, at[pin].y)}) == groups
+    # At one ball, but too far from the other.
+    assert failed({**good, "C57.1": (a.x + (a.x - b.x), a.y + (a.y - b.y))}) == ["AVCC capacitor at U1.D18"]
+    assert failed({**good, "C57.1": (b.x + (b.x - a.x), b.y + (b.y - a.y))}) == ["AVCC capacitor at U1.H17"]
     assert failed({**good, "CS16.1": good["CS17.1"]}) == [next(iter(NEAR))]
     assert ("UD1.M8", "TP9.1") in [(a, b) for a, ends in CONTACTS.items() for b in ends]
 

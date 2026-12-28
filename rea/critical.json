@@ -3360,7 +3360,7 @@
             "DP40.4": 0.0033
           },
           "+3V3": {
-            "L2.2": -0.5784171428571429,
+            "L2.2": -0.5655600000000001,
             "UW1.9": 0.32,
             "UW1.22": 0.01,
             "TF1.4": 0.2,
@@ -3368,8 +3368,7 @@
             "U1.D7": 0.01,
             "RW22.1": 0.00025,
             "R40.1": 6e-05,
-            "U7.12": 0.00025,
-            "U10.6": 0.012857142857142857
+            "U7.12": 0.00025
           },
           "+0V9_VDD_SYS": {
             "LP1.2": -1.1,
@@ -3449,25 +3448,26 @@
             "U9.B1": 0.0165
           },
           "+5V": {
-            "U6.6": -2.2040873129223564,
+            "U6.6": -2.206048027208071,
             "U2.2": 0.24,
             "U2.17": 0.37,
             "U2.20": 0.36,
-            "U3.4": 0.4902085285714286,
-            "U8.10": 0.7438787843509278
+            "U3.4": 0.4793121000000001,
+            "U8.10": 0.7438787843509278,
+            "U10.6": 0.012857142857142857
           },
           "/Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS": {
-            "TYPEC1.A4B9": -2.2040873129223564,
-            "U6.5": 2.2040873129223564
+            "TYPEC1.A4B9": -2.206048027208071,
+            "U6.5": 2.206048027208071
           },
           "GND": {
-            "TYPEC1.A1B12": 2.2040873129223564,
+            "TYPEC1.A1B12": 2.206048027208071,
             "TYPEC2.A1B12": -0.5,
             "R49.2": -0.0055,
             "HDMI1.7": -0.06112,
             "J1.2": -0.0099,
             "U2.21": 2.5857142857142854,
-            "U3.2": 0.08820861428571425,
+            "U3.2": 0.08624789999999999,
             "U8.8": -0.16075878435092794,
             "U10.3": 0.08714285714285715,
             "U1.A1": -0.05553884711779449,
@@ -3725,7 +3725,7 @@
           {
             "name": "5 V U2.2",
             "available_mV": 1672.903855,
-            "fixed_mV": 154.28611190456493,
+            "fixed_mV": 154.42336190456496,
             "path": {
               "/Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS": [
                 "TYPEC1.A4B9",
@@ -3744,7 +3744,7 @@
           {
             "name": "5 V U2.17",
             "available_mV": 1672.903855,
-            "fixed_mV": 154.28611190456493,
+            "fixed_mV": 154.42336190456496,
             "path": {
               "/Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS": [
                 "TYPEC1.A4B9",
@@ -3763,7 +3763,7 @@
           {
             "name": "5 V U2.20",
             "available_mV": 1672.903855,
-            "fixed_mV": 154.28611190456493,
+            "fixed_mV": 154.42336190456496,
             "path": {
               "/Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS": [
                 "TYPEC1.A4B9",
@@ -3782,7 +3782,7 @@
           {
             "name": "5 V U3.4",
             "available_mV": 1944.920742,
-            "fixed_mV": 154.28611190456493,
+            "fixed_mV": 154.42336190456496,
             "path": {
               "/Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS": [
                 "TYPEC1.A4B9",
@@ -3799,9 +3799,28 @@
             }
           },
           {
+            "name": "5 V U10.6",
+            "available_mV": 1672.903855,
+            "fixed_mV": 154.42336190456496,
+            "path": {
+              "/Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS": [
+                "TYPEC1.A4B9",
+                "U6.5"
+              ],
+              "+5V": [
+                "U6.6",
+                "U10.6"
+              ],
+              "GND": [
+                "U10.3",
+                "TYPEC1.A1B12"
+              ]
+            }
+          },
+          {
             "name": "U8 start",
             "available_mV": 466.962323,
-            "fixed_mV": 154.28611190456493,
+            "fixed_mV": 154.42336190456496,
             "path": {
               "/Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS": [
                 "TYPEC1.A4B9",
@@ -4554,7 +4573,7 @@
           },
           {
             "name": "AVCC U1.D18",
-            "available_mV": 18.0,
+            "available_mV": 2.0,
             "fixed_mV": 0.0,
             "path": {
               "+1V8_AVCC": [
@@ -4569,7 +4588,7 @@
           },
           {
             "name": "AVCC U1.H17",
-            "available_mV": 18.0,
+            "available_mV": 2.0,
             "fixed_mV": 0.0,
             "path": {
               "+1V8_AVCC": [
@@ -7691,10 +7710,10 @@
         }
       }
     },
-    "Murata DFE252012F": {
-      "source": "Land of the Murata DFE252012F, kept for the Cybermax CMLO252010T1R0MTT of the same 2.5 x 2.0 mm. Cybermax p1 recommends 1.0 mm gap, 2.8 mm span and 2.1 mm width: 0.1 mm longer inward and 0.05 mm wider on each side. Murata DFE252012F series p1 recommended patterns. 2.8 mm span, 1.2 mm gap and 2.0 mm width. https://www.murata.com/~/media/webrenewal/products/inductor/chip/tokoproducts/wirewoundmetalalloychiptype/m_dfe252012f.ashx",
-      "sha256": "6175add0e7dc8af340ee6cb7e0e6740226cc12a5de93c05f8ba1015b0503251f",
-      "basis": "engineering choice",
+    "Cybermax CMLO252010T": {
+      "source": "Cybermax CMLO252010T series p1, recommended land pattern: A 1.0 mm between the lands, B 2.8 mm overall, E 2.1 mm wide. https://datasheet.lcsc.com/datasheet/pdf/3c27c8d45dfc07b15cc814a4e4d2b0e4.pdf",
+      "sha256": "8becead57c5d32261b6d1a41f6232d88e87b23cbdeb987f83c4aa46696798c52",
+      "basis": "recommendation",
       "parts": {
         "LP1": "C5122469",
         "LP2": "C5122469",
@@ -7703,22 +7722,22 @@
       "lands": {
         "1": {
           "at": [
-            -1,
+            -0.95,
             0
           ],
           "size": [
-            0.8,
-            2
+            0.9,
+            2.1
           ]
         },
         "2": {
           "at": [
-            1,
+            0.95,
             0
           ],
           "size": [
-            0.8,
-            2
+            0.9,
+            2.1
           ]
         }
       },
@@ -10280,7 +10299,7 @@
         "6": {
           "name": "IN",
           "kind": "power_in",
-          "net": "+3V3"
+          "net": "+5V"
         },
         "7": {
           "name": "PAD",

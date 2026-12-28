@@ -14,7 +14,7 @@ BOARD = Path(__file__).resolve().parents[2] / "hardware/tau-zero-rpi-clone.kicad
 # Pin pairs are physical contacts. A good pull-up branch does not excuse
 # a missing receiver. The entire board must still reach zero opens.
 CONTACTS = {
-    "L2.2": ["R20.1", "R4.1", "R5.1", "R6.1", "R23.1", "RC1.1", "U61.3", "R38.1", "TF1.4", "CC6.1", "Q2.2", "J1.9", "TP3.1", "U10.6"],
+    "L2.2": ["R20.1", "R4.1", "R5.1", "R6.1", "R23.1", "RC1.1", "U61.3", "R38.1", "TF1.4", "CC6.1", "Q2.2", "J1.9", "TP3.1"],
     "U2.12": ["RH13.1", "RH14.1", "R42.2", "RC3.1", "CS16.1", "CS17.1", "CS18.1", "CS19.1", "TP4.1"],
     # U1.A16, B18 and C18 are 1.8 V pins: reset and PMIC I2C pull up to ALDO1, not VCC_IO.
     "U2.15": ["RS7.1", "RP5.1", "RP7.1", "TP5.1", "U10.4"],
@@ -25,7 +25,7 @@ CONTACTS = {
     "DP40.2": ["C3.1"],
     "U8.6": ["U9.B1", "U9.A1"],
     "U9.B2": ["J1.1", "J1.12", "J1.23", "C52.1", "DP40.2", "DP40.4", "C3.1"],
-    "U6.6": ["C40.1", "C44.1", "U3.4", "TP2.1"],
+    "U6.6": ["C40.1", "C44.1", "U3.4", "TP2.1", "U10.6"],
     "U6.7": ["CE1.1"],
     "U1.A16": ["SW1.1"],
     "U1.B17": ["SW2.1"],
@@ -52,12 +52,15 @@ NEAR = {
     "sleep clock supply after RW22": (("Y3.2",), ("CW27.1",)),
     "input capacitor of U10": (("U10.6",), ("C55.1",)),
     "output capacitor of U10": (("U10.1",), ("C56.1",)),
-    "AVCC capacitor at the SoC": (("U1.H17",), ("C57.1",)),
+    # One capacitor for both balls, so each has its own row.
+    "AVCC capacitor at U1.H17": (("U1.H17",), ("C57.1",)),
+    "AVCC capacitor at U1.D18": (("U1.D18",), ("C57.1",)),
 }
 # Rail assignments of the schematic change set. A pull-up on 3.3 V would overdrive the 1.8 V pins.
 RAILS = {
     "+1V8": {"RS7.1", "RP5.1", "RP7.1", "U2.15", "U10.4"},
     "+1V8_AVCC": {"U10.1", "U10.2", "U1.D18", "U1.H17", "U1.H20", "C57.1"},
+    "+5V": {"U10.6", "C55.1"},
     "+3V3_VCC_IO": {"RS9.1", "R42.2", "U1.D10", "U1.E18", "U1.F5", "U1.J6", "U1.M18", "U2.12"},
     "+5V1": {"U9.B1", "U9.A1"},
     "ACC_5V": {"U9.B2", "J1.1", "J1.12", "J1.23", "DP40.2", "DP40.4"},

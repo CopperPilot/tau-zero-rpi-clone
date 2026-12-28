@@ -223,7 +223,7 @@ New net **+5V1** from a TPS63802 buck-boost. It feeds the switches U4 (TYPEC2), 
     not the HAT+ specification, not the Orange Pi Zero 2W schematic. The nearest is the low-voltage warning of the Raspberry Pi at 4.63 V, "except the Zero range". A lower floor was therefore rejected and 4.75 V stays.
   - No second limiter: the budget is one, so 0.52 A for J1 and DP40 together is under U9's lowest limit of 0.545 A. The header had 0.58 A before.
   - **Feature loss, for the owner**: the board can no longer be powered through the header, as a Raspberry Pi can. HATs that feed 5 V back (UPS, battery, PoE) are not supported.
-- **Protection gate**: rea-hardware v410 and newer follow a path through a converter. The numbers below were regenerated with v411 on 28 Dec and did not change. All three port paths (USB, HDMI, ACC_5V) go through U6 and U8. `rea/protection-6l.json` describes U8 to it, and v409 refuses that file. Least headroom of the lowest limit: U6 0.093 A (0.104 before U10).
+- **Protection gate**: rea-hardware v410 and newer follow a path through a converter. The numbers below were regenerated with v411 on 28 Dec and did not change. All three port paths (USB, HDMI, ACC_5V) go through U6 and U8. `rea/protection-6l.json` describes U8 to it, and v409 refuses that file. Least headroom of the lowest limit: U6 0.091 A (0.104 before U10).
 
 | Number | Value | Source |
 |---|---|---|
@@ -233,7 +233,7 @@ New net **+5V1** from a TPS63802 buck-boost. It feeds the switches U4 (TYPEC2), 
 | Lowest input | 4.533 V | 5 V less the 467 mV of the budget "U8 start" (4.845 V at the plug, 4.33 V highest start voltage) |
 | Input current | 0.744 A | 0.583 A at 5.204 V out, 90 %, 4.533 V in. Before: 0.654 A, at 5 V in and 5.045 V out |
 | Output limit | 1.0 A | highest output current of TI's typical curves at 5.2 V out (p23, p24 Figs 10-10, 10-13, 10-14). TI guarantees none at 5 V: 2 A on p1 is for 3.3 V out. Eq 1 and 2 (p18) with the 4 A minimum peak current in boost (p6) give at least 2.6 A |
-| U6 | 2.204 A against 2.297 A | sum of the case "Simultaneous load" against RE2 and the 11 % of TI TPS259470 SLVSFC9C |
+| U6 | 2.206 A against 2.297 A | sum of the case "Simultaneous load" against RE2 and the 11 % of TI TPS259470 SLVSFC9C |
 
   This case has only 17 mA on the 5 V pins of J1 and DP40 and is lighter than the full peak load above. The 0.051 A at 4.845 V in the table above still decides the power budget.
 - **Checks still open**: (1) The protection gate was tried on layout M k14, which has U8 and U9: all three converter paths resolve. (2) The load case of dc_drop has only 17 mA on the 5 V pins of J1 and DP40, what the budget leaves beside a full TYPEC2. 0.52 A on J1, on DP40 and half on each, with only the bleeder on TYPEC2, are solved by `tools/rescope/j1_case.py`, a separate audit of check_design.py: the protection gate wants the full load of every port in every case of critical.json. The copper drop on +3V3 with a load on their 3.3 V pins is not checked.
@@ -243,20 +243,22 @@ Reasons and limits: [TABLES.md](TABLES.md). Both layouts must be synced with `to
 
 | Reference | Change | LCSC (JLC stock 28 Dec) |
 |---|---|---|
-| U10, new | TLV76718DRVR, 1.8 V +/-1 % LDO, WSON-6 2 x 2 mm: +3V3 in, enabled by +1V8, out on the new net **+1V8_AVCC** | C2870458 (**216**). Second source with the same pins and land: TLV75718PDRVR, C2861386 (3784), +/-1 % only up to 85 C, +/-1.5 % to 125 C |
+| U10, new | TLV76718DRVR, 1.8 V +/-1 % LDO, WSON-6 2 x 2 mm: +5V in, enabled by +1V8, out on the new net **+1V8_AVCC** | C2870458 (**216**). Second source: TLV75718PDRVR, C2861386 (3784): same package and land; pins 2 and 5 are no-connect and there is no SNS, so our SNS on OUT and pin 5 on GND are harmless; +/-1 % only to 85 C, +/-1.5 % to 125 C |
 | U1.H17, D18, H20 | From +1V8 to +1V8_AVCC | - |
 | C55 / C56 / C57, new | 2.2 uF 16 V 0201: input of U10, output of U10, at U1.H17/D18. U10 senses at C57 | C6204143 |
-| R55, new | 1.5k from +1V8_AVCC to GND: 1.2 mA, over the 1 mA from which TI states the 1 % | C155737 (361156) |
+| R55, new | 1.5k from +1V8_AVCC to GND: 1.2 mA, over the 1 mA from which TI states the 1 %. It gives this load alone, whatever AVCC draws | C155737 (361156) |
 | L2 | 2.2 uH 83 mOhm -> 1.5 uH 42 mOhm at most, AOTA-B252010S1R5MT. **New land** `tau_zero:L_Abracon_AOTA-B252010S`, two pads 1.0 x 2.0 mm at +/-0.9 mm | C24383011 (856) |
-| LP1-LP3 | 40 -> 30 mOhm at most, CMLO252010T1R0MTT, land unchanged | C5122469 (1840) |
+| LP1-LP3 | 40 -> 30 mOhm at most, CMLO252010T1R0MTT. **New land** `tau_zero:L_Cybermax_CMLO252010T`, two pads 0.9 x 2.1 mm at +/-0.95 mm: the outer ends stay, the gap goes from 1.2 to 1.0 mm | C5122469 (1840) |
 | CP1, CP6, CP9 | 10 -> 22 uF 10 V, same 0603 land | C86295 (609060), already on the BOM |
 | CS3 | 1 -> 100 nF, reset delay | C190183 (1958680) |
 | R49 | 1k -> 100k, TYPEC2 VBUS to GND | C106224, already on the BOM |
 
 - **Not changed, decided:** CS1, CS2 18 pF; CW20, CW21 24 pF; ED2; no 150 uF at TYPEC2.
-- **Load of U10:** 0.013 A is planned on +3V3, the share of three balls. It takes 0.011 A from the margin of U6 in the protection gate. The useful load of 5.77 W and the budget of 2.9 / 3.2 / 3.5 W were not changed.
-- **Heat of U3** with 0.17 A on the 3.3 V pins at 50 C air now needs an efficiency of 85.2 % instead of 85.0 % (86.6 % if AVCC takes the 0.1 A that the guide gives for all 1.8 V pins). Typical: 94 %.
-- **Start:** 36 uF more on +5V. The plug current during the ramp is 0.15 A nominal and 0.35 A at most, was 0.13 and 0.31 A.
+- **Load of U10:** 0.013 A is planned on +5V, the share of three balls, 0.1 A at most. The 0.013 A take the same from the margin of U6 in the protection gate. The useful load of 5.77 W and the budget of 2.9 / 3.2 / 3.5 W were not changed.
+- **Input of U10 on +5V, not +3V3:** figure 5-42 of the H616 sheet (p55) has AVCC in the first group with VCC_PLL. With +5V already there, AVCC follows +1V8 by about 1.2 ms (typical values). From +3V3 it came about 2 ms after VCC_IO, after two soft starts. EN on +1V8 and the pull-down inside U10 keep AVCC off as long as VCC_PLL is off, so the SoC never gets it alone. U10 takes up to 16 V. It loses more: 0.36 W at 0.1 A. +3V3_VCC_IO as input would also save the soft start of U3, but heats the PMIC and hangs on its order.
+- **Copper of AVCC:** 2 mV for each of H17, D18 and H20, supply and ground together. That is the guide's 1.78 V, not only the 1.764 V of the H616 sheet.
+- **Heat of U3** is as before U10: 0.17 A on the 3.3 V pins at 50 C air needs an efficiency of 85 %. Typical: 94 %.
+- **Start:** 36 uF more on +5V, and 2.2 uF of C55, which the model leaves out (under 1 %). The plug current during the ramp is 0.15 A nominal and 0.35 A at most, was 0.13 and 0.31 A.
 - **Output ripple of U3** is about 47 % higher with the smaller L2. It is not calculated further.
 
 ## Conditions, not schematic changes

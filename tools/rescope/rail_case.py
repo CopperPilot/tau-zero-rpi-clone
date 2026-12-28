@@ -42,7 +42,7 @@ def allowances():
 
 
 def case(design, guard, feedback, plug, row, pins_3V3):
-    """The load case of the pipeline with the accessories of this budget, and with the input currents of U2, U3 and U8 at the floor."""
+    """The load case of the pipeline with the accessories of this budget, and with the input currents of U2, U3, U8 and U10 at the floor."""
     watts, floor = row["budget_W"], row["floor_V"]
     amps = fv.rail_input_A(floor, watts)
     at_u8, at_pmic = floor - amps * fv.TO_U8_OHM, floor - amps * fv.TO_PMIC_OHM
@@ -52,12 +52,12 @@ def case(design, guard, feedback, plug, row, pins_3V3):
     base = make_critical.dc_drop(design, j1_case.loads(guard, usb, acc, 0.), feedback, case_name=name, reserve_V=0.)
     old, = base["cases"]
     five, ground = old["currents_A"]["+5V"], dict(old["currents_A"]["GND"])
-    board = {p: a for p, a in five.items() if p.startswith(("U2.", "U3."))}
+    board = {p: a for p, a in five.items() if p.startswith(("U2.", "U3.", "U10."))}
     new = {p: a / sum(board.values()) * fv.BOARD_W / at_pmic for p, a in board.items()}
     high = fv.high_under_load()  # counted for the 3.3 V pins too, where it is not needed, so that every case has the full limit
     new["U8.10"] = fv.u8_input(at_u8, fv.PLANNING, high, fv.BLEEDER_A)
     new["U3.4" if pins_3V3 else "U8.10"] += watts * high / fv.output()[1] / at_pmic
-    for pin, cold in (("U2.", "U2.21"), ("U3.", "U3.2"), ("U8.", "U8.8")):
+    for pin, cold in (("U2.", "U2.21"), ("U3.", "U3.2"), ("U8.", "U8.8"), ("U10.", "U10.3")):
         ground[cold] -= sum(a for p, a in new.items() if p.startswith(pin)) - sum(a for p, a in five.items() if p.startswith(pin))
     if pins_3V3:  # J1 pin 9 carries 0.4 A at most, the header has the rest
         out = watts / fv.accessory_W(pins_3V3=1.)
@@ -69,7 +69,7 @@ def case(design, guard, feedback, plug, row, pins_3V3):
     currents = {VBUS: {"TYPEC1.A4B9": -total, "U6.5": total}, "+5V": {"U6.6": -total, **new}, "GND": ground}
     if any(abs(sum(rail.values())) > 1e-9 for rail in currents.values()):
         raise ValueError(f"Unbalanced load case {name}")
-    returns = {"U2": "U2.21", "U3": "U3.2", "U8": "U8.8"}
+    returns = {"U2": "U2.21", "U3": "U3.2", "U8": "U8.8", "U10": "U10.3"}
     budgets = [dict(name=pin, available_mV=round(row["U8_mV" if pin == "U8.10" else "PMIC_mV"] + 1000 * total * FIXED_OHM, 6),
                     fixed_mV=1000 * total * FIXED_OHM,
                     path={VBUS: ["TYPEC1.A4B9", "U6.5"], "+5V": ["U6.6", pin], "GND": [returns[pin.split(".")[0]], "TYPEC1.A1B12"]}) for pin in new]
@@ -96,7 +96,7 @@ if __name__ == "__main__":
     pcb = cli.parse_args().pcb
     for plug, r in allowances().items():
         print(f"plug {plug} V: budget {r['budget_W']} W, +5V at least {r['floor_V']} V. Copper from the plug and back at {fv.EFUSE_MIN_A} A: "
-              f"{r['U8_mV']} mV ({r['U8_mohm']} mOhm) to U8, {r['PMIC_mV']} mV ({r['PMIC_mohm']} mOhm) to U2 and U3")
+              f"{r['U8_mV']} mV ({r['U8_mohm']} mOhm) to U8, {r['PMIC_mV']} mV ({r['PMIC_mohm']} mOhm) to U2, U3 and U10")
     cfg = current_profile()
     found = check(routing.load(pcb, pcb.with_suffix(".kicad_pro")), cfg)
     for name, report in found.metrics["dc_drop"].items():

@@ -260,7 +260,7 @@ def dc_drop(design, protection, feedback, case_name="Simultaneous load", reserve
         "ACC_5V": {"U9.B2": -sum(flex.values()), **flex},
         # Radio transmit maximum 0.32 A (C p79), SD card 0.2 A, flash 0.025 A (write). The headers carry no load here.
         "+3V3": {"UW1.9": .32, "UW1.22": .01, "TF1.4": .2, "U61.8": .025, "U1.D7": .01, "RW22.1": .00025, "R40.1": 6e-5,
-                 "U7.12": .00025, "U10.6": .03 * 3 / 7},  # U10: the share of its three balls in the planning load of 30 mA, which U2 carried before
+                 "U7.12": .00025},
         # H p35 gives no SoC currents. The planning loads of the ten-layer profile are kept.
         SYS: spread("U1", SYS, 1.1), CPU: spread("U1", CPU, 1.65), IO: spread("U1", IO, .06),
         # 0.7 A kept from the ten-layer profile. The DDR3L device itself takes at most 0.31 A (D p41).
@@ -276,7 +276,8 @@ def dc_drop(design, protection, feedback, case_name="Simultaneous load", reserve
         rails[net] = {pin: -out[net], **rails[net]}
     # U3 input at 80 % efficiency and the highest output voltage. PMIC inputs also carry the two LDO loads.
     buck = out["+3V3"] * 3.39 / (PATH_V * .8)
-    at_buck = (out["+3V3"] - rails["+3V3"]["U10.6"]) * 3.39 / (PATH_V * .8)
+    # U10 is a linear regulator: its input current is its load, the share of its three balls in the planning load of 30 mA, which U2 carried before.
+    avcc_in = .03 * 3 / 7
     pmic = {"U2.2": .24, "U2.17": .37, "U2.20": .36}
     usb_a, hdmi_a, acc_a = (sum(p.values()) for p in (usb, hdmi, flex))
     header_A = sum(a for p, a in flex.items() if p.startswith("DP40."))
@@ -286,7 +287,7 @@ def dc_drop(design, protection, feedback, case_name="Simultaneous load", reserve
     # case has less current than the lowest eFuse limit, for which load_floors.py calculates, so each allowance on +5V shrinks by the ratio of the two.
     # The parts that J1, DP40 and U10 add are left out of the ratio, which is the strict side.
     u8, u8_a = protection["converters"]["U8"], usb_a + hdmi_a + acc_a
-    at_5V = sum(pmic.values()) + at_buck + (u8_a - (acc_a if reserve_V else 0.)) * five_volt.output()[1] / (PATH_V * u8["efficiency"])
+    at_5V = sum(pmic.values()) + buck + (u8_a - (acc_a if reserve_V else 0.)) * five_volt.output()[1] / (PATH_V * u8["efficiency"])
     share = at_5V / load_floors.full_load()["input_A"]
     floors = load_floors.table()["loads"]
     allowed = {pin: round((load_floors.PLUG_V - row["min_V"]) * share * 1000, 6) for pin, row in floors.items() if design.net[pin] == "+5V"}
@@ -300,7 +301,7 @@ def dc_drop(design, protection, feedback, case_name="Simultaneous load", reserve
         if want != {k: u8[k] for k in want}:
             raise ValueError(f"rea/protection-6l.json, converter U8 is stale. It must have {json.dumps(want)}")
     boost = u8_a * u8["output_V"][1] / (u8["efficiency"] * u8["input_V"])
-    rail5 = {**pmic, "U3.4": buck, "U8.10": boost}
+    rail5 = {**pmic, "U3.4": buck, "U8.10": boost, "U10.6": avcc_in}
     rails["+5V1"] = {"U8.6": -u8_a, "U4.B1": usb_a, "U5.B1": hdmi_a, "U9.B1": acc_a}
     total = sum(rail5.values())
     rails["+5V"] = {"U6.6": -total, **rail5}
@@ -313,7 +314,7 @@ def dc_drop(design, protection, feedback, case_name="Simultaneous load", reserve
     pmic_out = sum(out[n] for n in (SYS, CPU, IO, DRAM, "+1V8"))
     rails["GND"] = {
         "TYPEC1.A1B12": total, "TYPEC2.A1B12": -usb["TYPEC2.A4B9"], "R49.2": -usb["R49.1"], "HDMI1.7": -hdmi_a, "J1.2": -j1_a,
-        "U2.21": pmic_out - sum(pmic.values()), "U3.2": out["+3V3"] - buck, "U8.8": u8_a - boost, "U10.3": out[AVCC] - rails["+3V3"]["U10.6"],
+        "U2.21": pmic_out - sum(pmic.values()), "U3.2": out["+3V3"] - buck, "U8.8": u8_a - boost, "U10.3": out[AVCC] - avcc_in,
         **back("U1", sum(soc.values())), **back("UD1", .5), **back("UW1", .33),
         **({f"DP40.{n}": -header_A / 8 for n in (6, 9, 14, 20, 25, 30, 34, 39)} if header_A else {}),
         "TF1.6": -.2, "U61.4": -.025, "Y3.5": -.00025, "R41.2": -6e-5, "U7.10": -.00025}
@@ -334,7 +335,7 @@ def dc_drop(design, protection, feedback, case_name="Simultaneous load", reserve
         row = protection["paths"][name]
         budget(name, round((u8["output_V"][0] - row["min_V"]) * 1000, 6),
                {"+5V1": ["R50.1", f"{switch}.B1"], net: [f"{switch}.B2", row["output_pin"]], "GND": [row["return_pin"], "R51.2"]}, amps * ron[switch])
-    returns = {"U2": "U2.21", "U3": "U3.2", "U8": "U8.8"}
+    returns = {"U2": "U2.21", "U3": "U3.2", "U8": "U8.8", "U10": "U10.3"}
     # J1 and DP40 together may take 0.52 A (2.9 W) when TYPEC2 is empty. This case has only the rest beside a full TYPEC2, so what 0.52 A loses in 0.206 ohm
     # stays reserved: 54 mOhm in U9 and 152 mOhm in the copper of ACC_5V, of the branch of +5V1 and of the return.
     # tools/rescope/j1_case.py solves the full load itself, on the copper of the layout, for J1, for DP40 and for half on each.
@@ -364,9 +365,10 @@ def dc_drop(design, protection, feedback, case_name="Simultaneous load", reserve
         for pin in design.balls(ref, net):
             budget(f"{name} {pin}", avail, {net: [sense, pin], "GND": [cold, "U2.9"]})
     # U10 gives 1.782 V at least at its SNS pin (TI TLV767 SLVSE84D 6.5: 1 % over load, line and temperature). H p35: AVCC and AC_AVCC 1.764 V, VCC_TV 1.78 V.
-    # The guide p9 asks 1.78 V of AVCC too, for the accuracy of video and temperature sensor. That is a recommendation, and the report shows the drop.
+    # The guide p9 asks 1.78 V of AVCC too, for the accuracy of video and temperature sensor, so all three balls are held to it. U10.2 carries no current:
+    # its voltage is that of the place where the sense track joins, so a sense track that joins too early shows here as copper in the way.
     for pin in design.balls("U1", AVCC):
-        budget(f"AVCC {pin}", 2. if pin == "U1.H20" else 18., {AVCC: ["U10.2", pin], "GND": ["U1.H18", "U10.3"]})
+        budget(f"AVCC {pin}", 2., {AVCC: ["U10.2", pin], "GND": ["U1.H18", "U10.3"]})
     pairs = {USBC + "TYPEC1_VBUS": [["TYPEC1.A4B9", "TYPEC1.B4A9"]], USBC + "USB1_VBUS": [["TYPEC2.A4B9", "TYPEC2.B4A9"]],
              "GND": [["TYPEC1.A1B12", "TYPEC1.B1A12"], ["TYPEC2.A1B12", "TYPEC2.B1A12"]]}
     pitch = {DRAM: .35, "GND": .5}
