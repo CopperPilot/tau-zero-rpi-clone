@@ -68,15 +68,33 @@ INFORMATION = {"brand.clean": f"our documents name other boards as measured refe
                "schematic.drawing": f"drawing style; {NOT_ASKED}", "board.routing_plan": f"order of the routing steps; {NOT_ASKED}"}
 ONLINE = {"sourcing.bom", "kicad.parts"}
 # Open checklist items that rows of this script prove, all of them together. A trailing * stands for any ending. Every other open item is
-# listed in RELEASE.md as not proven here, so an item that nobody entered anywhere is seen
+# listed in RELEASE.md as not proven here, so an item that nobody entered anywhere is seen. The first entry is text_sum() of the item's line when
+# somebody last read it against these rows. After a new wording the item is open, until its rows are confirmed and the new sum is entered here
 PROVES = {
-    "R1.03": ["process_checks.py"], "R1.04": ["Impedance table"], "R1.08": ["same_net.py"], "R3.05": ["ERC*", "Schematic parity *", "check_kicad.py*"],
-    "R4.01": ["local_power.py", "Gate board.critical"], "R4.03": ["Gate board.critical", "Gate board.decoupling"], "R4.09": ["rail_case.py", "j1_case.py"],
-    "R5.01": ["control_paths.py"], "R5.05": ["Firmware build", "Firmware pin check*", "Firmware is the recorded one"], "R6.01": ["Hard constraints"],
-    "R6.02": ["DRC *", "Unconnected *", "check_kicad.py*"], "R6.03": ["ddr_limits.py", "data_vias.py", "Gate board.ddr"], "R6.04": ["usb.py", "Gate board.high_speed", "Test suite"],
-    "R6.05": ["check_hdmi_lands.py", "Gate board.high_speed"], "R6.06": ["Impedance table"], "R6.08": ["Gate board.critical", "Gate board.prototype"],
-    "R6.10": ["Copper kept*", "DRC *", "Unconnected *", "Schematic parity *", "check_kicad.py*"], "R6.12": ["3D check"], "R6.13": ["Hard constraints"],
-    "R6.14": ["assembly.py"], "R8.04": ["Package: *"], "R8.14": ["*"], "R8.15": ["Test suite"], "R8.16": ["rea-hardware is the pinned version", "make_critical.py"],
+    "R1.03": ("fefc8ab3d9", ["process_checks.py"]),
+    "R1.04": ("c3a45cbcb4", ["Impedance table"]),
+    "R1.08": ("afe4bcda49", ["same_net.py"]),
+    "R3.05": ("c690bc1a58", ["ERC*", "Schematic parity *", "check_kicad.py*"]),
+    "R4.01": ("61f54ff4fc", ["local_power.py", "Gate board.critical"]),
+    "R4.03": ("db21392c27", ["Gate board.critical", "Gate board.decoupling"]),
+    "R4.09": ("f054842553", ["rail_case.py", "j1_case.py"]),
+    "R5.01": ("3c03be6b60", ["control_paths.py"]),
+    "R5.05": ("ec97833479", ["Firmware build", "Firmware pin check*", "Firmware is the recorded one"]),
+    "R6.01": ("72b3b9df1f", ["Hard constraints"]),
+    "R6.02": ("05d370a657", ["DRC *", "Unconnected *", "check_kicad.py*"]),
+    "R6.03": ("ac6667bcf6", ["ddr_limits.py", "data_vias.py", "Gate board.ddr"]),
+    "R6.04": ("23de8773cd", ["usb.py", "Gate board.high_speed", "Test suite"]),
+    "R6.05": ("6368e48b2b", ["check_hdmi_lands.py", "Gate board.high_speed"]),
+    "R6.06": ("b49027b4ae", ["Impedance table"]),
+    "R6.08": ("37c30a3d24", ["Gate board.critical", "Gate board.prototype"]),
+    "R6.10": ("b51c7d74a9", ["Copper kept*", "DRC *", "Unconnected *", "Schematic parity *", "check_kicad.py*"]),
+    "R6.12": ("28337401e2", ["3D check"]),
+    "R6.13": ("27e1156f2e", ["Hard constraints"]),
+    "R6.14": ("9b8f3eb200", ["assembly.py"]),
+    "R8.04": ("c69383d61a", ["Package: *"]),
+    "R8.14": ("2bbfa9c87f", ["*"]),
+    "R8.15": ("b169a7f971", ["Test suite"]),
+    "R8.16": ("44f0b7cb66", ["rea-hardware is the pinned version", "make_critical.py"]),
 }
 ITEM = re.compile(r"^- \[(.)\] (R\d+\.\d+)\b(.*)$", re.M)
 SHEETS = 7
@@ -178,6 +196,11 @@ class Release:
         return ok
 
 
+def text_sum(words):
+    """Checksum of an item's wording. The box and the spacing do not count."""
+    return hashlib.sha256(" ".join(words.split()).encode()).hexdigest()[:10]
+
+
 def checklist(rel, text):
     """Sort every item of the checklist: ticked by hand, proven or failed by rows of this run, or open. Fails when it cannot be read."""
     items = ITEM.findall(text)
@@ -189,8 +212,11 @@ def checklist(rel, text):
     for box, item, words in items:
         if box == "x":
             continue
-        rows = [[r for r in rel.rows if fnmatch(r.item, pattern)] for pattern in PROVES.get(item, [])]
-        if rows and all(rows) and all(r.ok or r.why or r.ok is None and "not asked" not in r.result for group in rows for r in group):
+        known, patterns = PROVES.get(item, ("", []))
+        rows = [[r for r in rel.rows if fnmatch(r.item, pattern)] for pattern in patterns]
+        if known and known != text_sum(words):
+            left.append((item, f"**proof to be confirmed**: the text changed since its rows were chosen ({', '.join(patterns)}), its sum is now {text_sum(words)}"))
+        elif rows and all(rows) and all(r.ok or r.why or r.ok is None and "not asked" not in r.result for group in rows for r in group):
             proven.append(item)
         elif rows and any(r.ok is False for group in rows for r in group):
             failed.append(item)
