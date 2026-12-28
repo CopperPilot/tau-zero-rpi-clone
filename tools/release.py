@@ -507,8 +507,6 @@ def inside(args):
     rel = Release(ROOT, args.out, args.rea)
     rel.hide.insert(0, (str(args.source), "<source>"))
     head = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
-    from rescope.answers import Answers
-
     problems = list(pipeline(args.rea, args.rea_version, args.rea_commit))
     rel.add("rea-hardware is the pinned version", f"git rev-parse HEAD, want {args.rea_version} {args.rea_commit[:7]}", "-", not problems, "; ".join(problems) or "at the pin, no local changes")
     version = subprocess.run(["kicad-cli", "version"], capture_output=True, text=True).stdout.strip() if shutil.which("kicad-cli") else "missing"
@@ -537,6 +535,7 @@ def inside(args):
     rel.tool("tools/hard_constraints.py", ["--write", reports / "hard-constraints.md"], item="Hard constraints", judge=verdict)
     rel.tool("tools/mechanical_check.py", ["--write", reports / "mechanical.md"], item="3D check", judge=verdict)
 
+    from rescope.answers import Answers
     listing = "from rea_hardware.gates import select; print(*select())"
     known = subprocess.run([sys.executable, "-c", listing], capture_output=True, text=True).stdout.split()
     rel.run("Gates", [sys.executable, "-m", "rea_hardware", "gates", "--offline", "--json", "--only", ",".join(g for g in known if g not in {*ONLINE, *JUDGED, *NOT_OURS}), "."],
@@ -592,7 +591,6 @@ def base(args):
     import layout_report as lr
     import review_package
     from rea_hardware import kicad, routing
-    from rescope.answers import Answers, left
 
     print(lr.NOT_PROOF, flush=True)
     rel = Release(ROOT, args.out, args.rea, [(str(args.source), "<source>")])
@@ -665,6 +663,7 @@ def base(args):
         seen = {g["id"]: g for g in json.loads(out)["results"]}
     except (ValueError, KeyError):
         seen = {}
+    from rescope.answers import Answers, left  # not at the top: it needs the pinned pipeline, and the lines above say when it is another one
     answers, answered = Answers(ROOT), []
     for gate in wanted or ["board"]:
         g = seen.get(gate)
