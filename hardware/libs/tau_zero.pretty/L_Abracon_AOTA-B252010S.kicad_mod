@@ -18,4 +18,9 @@
 	(pad "1" smd rect (at -0.9 0) (size 1 2) (layers "F.Cu" "F.Mask" "F.Paste") (uuid "c74cd071-37d3-56fa-8895-c0d36785fac5"))
 	(pad "2" smd rect (at 0.9 0) (size 1 2) (layers "F.Cu" "F.Mask" "F.Paste") (uuid "bb242533-a60d-5c44-aea6-e5ec053a20c0"))
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/libs/tau_zero.3dshapes/L_Abracon_AOTA-B252010S.step"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
 )

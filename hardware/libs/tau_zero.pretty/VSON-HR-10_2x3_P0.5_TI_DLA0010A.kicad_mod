@@ -28,4 +28,9 @@
 	(pad "7" smd roundrect (at 0.75 0.5) (size 0.9 0.25) (layers "F.Cu" "F.Mask" "F.Paste") (roundrect_rratio 0.2) (uuid "a5043033-8fd2-57e9-8a58-1b7bb4f04792"))
 	(pad "6" smd roundrect (at 0.75 1) (size 0.9 0.25) (layers "F.Cu" "F.Mask" "F.Paste") (roundrect_rratio 0.2) (uuid "90e29128-8d3f-510b-a693-d620f0b2a716"))
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/libs/tau_zero.3dshapes/VSON-HR-10_2x3_P0.5_TI_DLA0010A.step"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
 )

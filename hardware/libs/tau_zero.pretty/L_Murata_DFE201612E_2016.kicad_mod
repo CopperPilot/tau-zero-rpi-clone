@@ -18,4 +18,9 @@
 	(pad "1" smd rect (at -0.8 0) (size 0.8 1.8) (layers "F.Cu" "F.Mask" "F.Paste") (uuid "72d3103d-9e1a-5b69-b3fd-b589238a12b1"))
 	(pad "2" smd rect (at 0.8 0) (size 0.8 1.8) (layers "F.Cu" "F.Mask" "F.Paste") (uuid "24aca898-676f-56a9-a7c9-8b8303598e16"))
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/libs/tau_zero.3dshapes/L_Murata_DFE201612E_2016.step"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
 )

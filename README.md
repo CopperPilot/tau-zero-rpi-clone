@@ -20,7 +20,7 @@ Values marked **TBF** depend on the final layout. They are *to be filled from th
 | Expansion | 40-pin header (pinout differs in part from a Raspberry Pi, see below) and J1, a 24-contact 0.5 mm ribbon connector |
 | Service | RESET and FEL buttons, 16 test pads (rails, UART, power-on, ground) |
 | Placement count, side of each part, part heights, pad positions | TBF |
-| Fit in a Raspberry Pi Zero case | TBF |
+| Fit in a Raspberry Pi Zero case | **A standard Pi Zero case does not fit:** the mini-HDMI connector sits 5.10 mm from the Pi Zero position ([table](docs/fab/hard-constraints.md)). Mounting holes and 40-pin header are at the Pi Zero positions. The holes are 2.7 mm, for M2.5 screws. The USB openings of that case are made for micro USB, and it leaves about 1.7 mm under the board including its own floor, where our back has parts up to 1.5 mm high ([3D check](docs/fab/mechanical.md)) |
 
 ### The two USB-C connectors
 

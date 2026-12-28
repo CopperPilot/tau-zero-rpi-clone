@@ -37,7 +37,7 @@ def test_custom_rules_cannot_go_below_the_process():
 
 
 def test_plot_timestamp_comparison_keeps_copper_and_version():
-    from compare_review import STAMP
+    from review_package import STAMP
 
     data = (b"%TF.CreationDate,2026-12-18T12:58:55+05:30*%\n"
             b"G04 Created by KiCad (PCBNEW 10.0) date 2026-12-18 12:58:55*\n"

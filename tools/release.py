@@ -1,0 +1,729 @@
+"""Release check of one commit (R8.14): clean clone, zones refilled, every check, every fabrication file, one table.
+
+    python tools/release.py --rea <rea-hardware checkout> --out NEW_DIR --firmware-build DIR
+                             (--firmware | --firmware-out DIR) [--online] [--commit HEAD]
+
+Run it with the Python of rea-hardware, KiCad 10 and kicad-cli. It clones COMMIT into NEW_DIR/clone and runs the tools of that clone, so nothing
+uncommitted takes part. The committed copper stays: zones are refilled, and a board whose saved fills change by that fails. NEW_DIR gets
+RELEASE.md and release.json (one row per check: item, command, exit code, result), logs/ and package/fab. No step stops the ones after it.
+
+A check that is missing, crashes, runs out of time, prints nothing or does not report what it should is a FAIL. The exit code is 0 only when no
+row fails. That is not the end of the checklist: RELEASE.md names every open item of docs/rescope/CHECKLIST.md that no row proves.
+--rea-version and --rea-commit are the pinned pipeline. The checkout must be at that commit without local changes. Other values than those of
+the project are for trying a new pipeline, and the run then fails.
+--firmware-build is the build directory of firmware/build.sh, with the pinned sources. --firmware builds the boot image there (some 20 minutes,
+needs the network once), compares it with the committed checksums and runs the mutation tests of the pin check. Without it --firmware-out names
+the outputs of an earlier build. They count only when their checksums are the committed ones and no firmware source is newer than those.
+--online also asks LCSC and JLCPCB's public parts search for the BOM. Without it that row fails as not measured.
+
+An unfinished layout, in place of the committed board and never a release proof:
+
+    python tools/release.py --base --board FILE --layout m|d --rea <rea-hardware checkout> --out NEW_DIR [--no-tests]
+
+FILE's own .kicad_pro and .kicad_dru are used when they lie beside it. Layout m has SoC and DRAM on the back and its plane layers mirrored.
+Zones are refilled in the copy. Nothing is exported. NEW_DIR gets LAYOUT.md and layout.json, with the findings sorted into faults and what
+only open tracks cause (tools/layout_report.py). The exit code is 1 with faults, 3 without, never 0.
+"""
+import argparse
+from dataclasses import asdict, dataclass
+from fnmatch import fnmatch
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+import time
+
+ROOT = Path(__file__).resolve().parents[1]
+SLUG = "tau-zero-rpi-clone"
+PCB, SCH = f"hardware/{SLUG}.kicad_pcb", f"hardware/{SLUG}.kicad_sch"
+PIN = ("v411", "1413b4e6e2b55ada1dc682d3160268146438f42c")
+# Named by the checklist. check_design.AUDITS adds what it has beyond these. Each exits 0 only when it passes.
+AUDITS = ["power_screen.py", "check_pinmaps.py", "check_hdmi_lands.py hardware", "rescope/make_critical.py --check", "rescope/limits.py",
+          "rescope/load_floors.py", "rescope/j1_case.py", "rescope/rail_case.py", "rescope/process_checks.py", "rescope/ddr_limits.py",
+          "rescope/data_vias.py", "rescope/ball_vias.py",
+          "rescope/same_net.py", "rescope/antenna.py", "rescope/fb_clearance.py", "rescope/bulk_place.py", "rescope/assembly.py",
+          "rescope/usb.py", "rescope/control_paths.py", "rescope/local_power.py"]
+STUDIES = ["rescope/rf_sensitivity.py", "rescope/startup_sim.py"]  # figures without a limit: they only have to run
+SILENT = {"check_pinmaps.py"}                                      # prints only what is wrong
+JUDGED = {"board.critical", "board.prototype"}                     # through check_design.py, which knows the cleared findings
+ENCLOSURE = "enclosure and film are out of scope, rea/spec.yaml fidelity.out_of_scope"
+MODULES = "one board, no module system"
+NOT_OURS = {
+    **{g: ENCLOSURE for g in ("mech.meshes", "mech.openings", "mech.assembly", "mech.dfm", "integration.assembly", "integration.cables",
+                              "integration.actuators", "integration.ports", "integration.mating", "integration.band", "integration.retention",
+                              "integration.rf", "integration.battery_fill", "integration.camera_view", "integration.containment",
+                              "fidelity.dims", "fidelity.judge", "video.build", "film.motion", "film.review", "board.fit")},
+    **{g: MODULES for g in ("system.valid", "system.modules", "system.assembly", "system.cables", "system.film")},
+    "inputs.present": "the reference pictures are not in the repository", "tests.integrity": "the generated test suite of the pipeline is not used",
+    "spec.locked": "the scope lock of the pipeline is not used, docs/BRIEF.md is the contract",
+    "fab.package": "runs inside review_package.py on the new export", "fab.mask_web": "runs inside review_package.py on the new export",
+}
+# Run and shown with their real result, but no pass or fail of the release: neither docs/BRIEF.md nor docs/rescope/CHECKLIST.md asks for them
+NOT_ASKED = "neither docs/BRIEF.md nor docs/rescope/CHECKLIST.md asks for it"
+INFORMATION = {"brand.clean": f"our documents name other boards as measured references; {NOT_ASKED}", "schematic.plan": f"drawing style; {NOT_ASKED}",
+               "schematic.drawing": f"drawing style; {NOT_ASKED}", "board.routing_plan": f"order of the routing steps; {NOT_ASKED}"}
+ONLINE = {"sourcing.bom", "kicad.parts"}
+# Open checklist items that rows of this script prove, all of them together. A trailing * stands for any ending. Every other open item is
+# listed in RELEASE.md as not proven here, so an item that nobody entered anywhere is seen
+PROVES = {
+    "R1.03": ["process_checks.py"], "R1.04": ["Impedance table"], "R1.08": ["same_net.py"], "R3.05": ["ERC*", "Schematic parity *", "check_kicad.py*"],
+    "R4.01": ["local_power.py", "Gate board.critical"], "R4.03": ["Gate board.critical", "Gate board.decoupling"], "R4.09": ["rail_case.py", "j1_case.py"],
+    "R5.01": ["control_paths.py"], "R5.05": ["Firmware build", "Firmware pin check*", "Firmware is the recorded one"], "R6.01": ["Hard constraints"],
+    "R6.02": ["DRC *", "Unconnected *", "check_kicad.py*"], "R6.03": ["ddr_limits.py", "data_vias.py", "Gate board.ddr"], "R6.04": ["usb.py", "Gate board.high_speed", "Test suite"],
+    "R6.05": ["check_hdmi_lands.py", "Gate board.high_speed"], "R6.06": ["Impedance table"], "R6.08": ["Gate board.critical", "Gate board.prototype"],
+    "R6.10": ["Copper kept*", "DRC *", "Unconnected *", "Schematic parity *", "check_kicad.py*"], "R6.12": ["3D check"], "R6.13": ["Hard constraints"],
+    "R6.14": ["assembly.py"], "R8.04": ["Package: *"], "R8.14": ["*"], "R8.15": ["Test suite"], "R8.16": ["rea-hardware is the pinned version", "make_critical.py"],
+}
+ITEM = re.compile(r"^- \[(.)\] (R\d+\.\d+)\b(.*)$", re.M)
+SHEETS = 7
+PACKAGE_ROWS = 14
+
+
+@dataclass
+class Row:
+    item: str
+    command: str
+    code: int | str
+    ok: bool | None      # None: not in scope, or not asked for
+    result: str
+    why: str = ""        # why the row is for information only
+
+
+class Release:
+    def __init__(self, root, out, rea, hide=()):
+        self.root, self.out, self.rows = Path(root), Path(out), []
+        self.logs = self.out / "logs"
+        self.logs.mkdir(parents=True, exist_ok=True)
+        self.checklist, self.open = [], []
+        self.hide = [(str(rea), "<rea>"), (str(self.out / "clone"), "."), (str(self.out), "<out>"), (sys.executable, "python"), *hide]
+
+    def clean(self, text):
+        for path, name in self.hide:
+            text = text.replace(path, name)
+        return text
+
+    def add(self, item, command, code, ok, result, why=""):
+        result = " ".join(self.clean(str(result)).split())
+        self.rows.append(Row(item, self.clean(command), code, ok, result[:700] + (" ..." if len(result) > 700 else ""), why))
+        print(f"{'info' if why else {True: 'PASS', False: 'FAIL', None: 'n/a '}[ok]}  {item}: {self.rows[-1].result[:200]}", flush=True)
+
+    def launch(self, item, cmd, timeout=1800, env=None):
+        """Run a command in the clone and keep its log. Returns (exit code, or why there is none; stdout; stderr)."""
+        cmd = [str(c) for c in cmd]
+        start = time.monotonic()
+        try:
+            run = subprocess.run(cmd, cwd=self.root, capture_output=True, text=True, errors="replace", timeout=timeout, env={**os.environ, **(env or {})})
+            code, out, err = run.returncode, run.stdout, run.stderr
+        except subprocess.TimeoutExpired:
+            code, out, err = "timeout", "", f"stopped after {timeout} s"
+        except OSError as exc:
+            code, out, err = "missing", "", str(exc)
+        name = f"{len(list(self.logs.iterdir())):02d}-{re.sub(r'[^a-z0-9]+', '-', item.lower()).strip('-')[:60]}.log"
+        (self.logs / name).write_text(self.clean(f"$ {' '.join(cmd)}\nexit {code}, {time.monotonic() - start:.0f} s\n\n{out}" + (f"\n--- stderr\n{err}" if err.strip() else "") + "\n"))
+        return code, out, err
+
+    def run(self, item, cmd, judge=None, silent=False, timeout=1800, env=None):
+        """Run one check. judge(code, text) -> (ok, result) replaces the rule 'exit 0 and some output'. Returns the output."""
+        shown = " ".join(str(c) for c in cmd)
+        code, text, err = self.launch(item, cmd, timeout, env)
+        whole = text + (f"\n--- stderr\n{err}" if err.strip() else "")
+        if not isinstance(code, int):
+            self.add(item, shown, code, False, whole)
+            return ""
+        try:
+            if judge:
+                verdict = judge(code, text)
+            elif not text.strip() and not silent and code == 0:
+                verdict = False, "no output, so nothing is known to have been measured"
+            else:
+                verdict = code == 0, tail(whole if code else text) or ("no findings" if code == 0 else "no output")
+            for one in verdict if isinstance(verdict, list) else [(item, *verdict)]:
+                self.add(one[0], shown, code, *one[1:])
+        except Exception as exc:  # noqa: BLE001 - output that cannot be read is no result
+            self.add(item, shown, code, False, f"unreadable output, {type(exc).__name__}: {exc}. {tail(whole)}")
+        return text
+
+    def tool(self, path, args=(), item=None, **kw):
+        script = self.root / path
+        item = item or Path(path).name
+        if not script.is_file():
+            self.add(item, f"python {path}", "missing", False, f"{path} is not in the commit")
+            return ""
+        return self.run(item, [sys.executable, script, *args], **kw)
+
+    @property
+    def failed(self):
+        return [r.item for r in self.rows if r.ok is False]
+
+    def write(self, head):
+        mark = {True: "PASS", False: "**FAIL**", None: "not in scope"}
+        ok = bool(self.rows) and not self.failed
+        lines = ["# Release check", "", *head, "", f"**{'PASS' if ok else 'FAIL'}: {len(self.failed)} of {sum(r.ok is not None for r in self.rows)} rows fail.**", "",
+                 *([f"**Not ready to order: {len(self.open)} open items of the checklist are not proven by this script. They are listed at the end.**", ""] if self.open else []),
+                 "| Item | Command | Exit code | Result | Detail |", "|---|---|---|---|---|"]
+        def cells(*row):
+            return "| " + " | ".join(str(c).replace("|", "/") for c in row) + " |"
+        lines += [cells(r.item, f"`{r.command}`", r.code, mark[r.ok], r.result) for r in self.rows if not r.why]
+        shown = [r for r in self.rows if r.why]
+        if shown:
+            lines += ["", "## For information, not part of the result", "", "| Item | Real result | Why it does not count |", "|---|---|---|",
+                      *(cells(r.item, r.result, r.why) for r in shown)]
+        lines += ["", *self.checklist, ""]
+        (self.out / "RELEASE.md").write_text("\n".join(lines))
+        (self.out / "release.json").write_text(json.dumps(dict(passed=ok, failed=self.failed, open_items=self.open, rows=[asdict(r) for r in self.rows]), indent=1) + "\n")
+        return ok
+
+
+def checklist(rel, text):
+    """Sort every item of the checklist: ticked by hand, proven or failed by rows of this run, or open. Fails when it cannot be read."""
+    items = ITEM.findall(text)
+    ids = [i for _, i, _ in items]
+    boxes = len(re.findall(r"^\s*[-*] \[.\]", text, re.M))
+    if not items or len(set(ids)) != len(ids) or boxes != len(items):
+        rel.add("Checklist read", "docs/rescope/CHECKLIST.md", "-", False, f"{len(items)} items, {boxes} boxes, twice: {', '.join(sorted({i for i in ids if ids.count(i) > 1})) or 'none'}")
+    proven, failed, left = [], [], []
+    for box, item, words in items:
+        if box == "x":
+            continue
+        rows = [[r for r in rel.rows if fnmatch(r.item, pattern)] for pattern in PROVES.get(item, [])]
+        if rows and all(rows) and all(r.ok or r.why or r.ok is None and "not asked" not in r.result for group in rows for r in group):
+            proven.append(item)
+        elif rows and any(r.ok is False for group in rows for r in group):
+            failed.append(item)
+        else:
+            words = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", words).strip()
+            left.append((item, words[:150] + (" ..." if len(words) > 150 else "")))
+    rel.open = [i for i, _ in left]
+    rel.checklist = ["## Checklist", "", f"Ticked in docs/rescope/CHECKLIST.md, not repeated here: {sum(b == 'x' for b, *_ in items)} items.",
+                     f"Proven by rows of this run: {', '.join(proven) or 'none'}.", f"Their rows fail: {', '.join(failed) or 'none'}.", "",
+                     f"**Open, not proven by this script: {len(left)} items**", "", *(f"- {i} {words}" for i, words in left)]
+
+
+def tail(text, n=3):
+    """The first lines marked FAIL and the last ones that say something. Of a JSON report, its verdict fields."""
+    try:
+        data = json.loads(text)
+        if isinstance(data, dict):
+            flat = {k: v for k, v in data.items() if isinstance(v, (str, int, float, bool)) and "sha" not in k}
+            return ", ".join(f"{k} {v}" for k, v in flat.items())[:400] or f"{len(text)} characters of JSON"
+    except ValueError:
+        pass
+    lines = [line.strip() for line in text.splitlines() if re.search(r"\w", line)]
+    bad = [line for line in lines[:-n] if re.match(r"(FAIL|ERROR)\b", line)]
+    return " / ".join(bad[:n] + lines[-n:])
+
+
+# ---------------------------------------------------------------- readers of reports
+
+def erc(path):
+    def judge(code, _):
+        data = json.loads(path.read_text())
+        found = [v for s in data["sheets"] for v in s["violations"]]
+        return [("ERC", code == 0 and not found and len(data["sheets"]) == SHEETS, f"{len(found)} findings on {len(data['sheets'])} of {SHEETS} sheets"),
+                ("ERC: no check switched off", code == 0 and not data["ignored_checks"], names(data["ignored_checks"], "key"))]
+    return judge
+
+
+def names(rows, key="type"):
+    count = {}
+    for r in rows:
+        count[r.get(key, "?")] = count.get(r.get(key, "?"), 0) + 1
+    return f"{len(rows)}" + (": " + ", ".join(f"{k} {n}" for k, n in sorted(count.items())) if rows else "")
+
+
+def drc(path, label):
+    def judge(code, _):
+        data = json.loads(path.read_text())
+        return [(f"DRC {label}, all severities", code == 0 and not data["violations"], names(data["violations"])),
+                (f"Schematic parity {label}", code == 0 and not data["schematic_parity"], names(data["schematic_parity"])),
+                (f"Unconnected {label}", code == 0 and not data["unconnected_items"], names(data["unconnected_items"])),
+                (f"DRC {label}: no check switched off", code == 0 and not data["ignored_checks"], names(data["ignored_checks"], "key"))]
+    return judge
+
+
+def gates(expected, online):
+    """One row per gate of the registry. A gate that did not run, was skipped or crashed has not passed."""
+    def judge(_, text):
+        seen = {r["id"]: r for r in json.loads(text)["results"]}
+        rows = []
+        for gate in sorted(set(expected) | set(seen)):
+            if gate in JUDGED or gate in ONLINE and gate not in seen:
+                continue
+            if gate in NOT_OURS:
+                rows.append((f"Gate {gate}", None, NOT_OURS[gate]))
+            elif gate not in seen:
+                rows.append((f"Gate {gate}", False, "did not run"))
+            else:
+                r = seen[gate]
+                bad = [f["message"] for f in r["findings"] if f["severity"] == "error"]
+                note = [f["message"] for f in r["findings"] if f["severity"] != "error"]
+                text = f"{r['status']}, {len(bad)} errors. " + "; ".join((bad or note)[:3])
+                if gate in INFORMATION and r["status"] != "ERROR":  # a gate that crashed gives no result to show
+                    rows.append((f"Gate {gate}", None, text.replace("PASS, 0 errors.", "nothing found."), INFORMATION[gate]))
+                else:
+                    rows.append((f"Gate {gate}", r["status"] in ("PASS", "WARN") and not bad, text))
+        return rows or [("Gates", False, "no gate ran")]
+    return judge
+
+
+def suite(_, text):
+    """pytest: a test that fails, breaks or is skipped has not passed."""
+    last = next((line for line in reversed(text.splitlines()) if re.search(r"\d+ (passed|failed|error)", line)), "")
+    count = {k.rstrip("s"): int(n) for n, k in re.findall(r"(\d+) (passed|failed|errors?|skipped|xfailed|xpassed|deselected)", last)}
+    failing = re.findall(r"^(?:FAILED|ERROR) (\S+)", text, re.M)
+    ok = count.get("passed", 0) > 0 and set(count) == {"passed"} and _ == 0
+    return ok, last.strip("= ") + (". " + ", ".join(failing[:15]) if failing else "") if last else "no test result"
+
+
+def packaged(code, text):
+    rows = [(f"Package: {m[2]}", m[1] == "PASS", m[3]) for m in re.finditer(r"^(PASS|FAIL)  ([^:]+): (.*)$", text, re.M)]
+    if len(rows) < PACKAGE_ROWS or code != int(any(not ok for _, ok, _ in rows)):
+        rows.append(("Package: complete report", False, f"{len(rows)} checks reported, exit {code}"))
+    return rows
+
+
+def verdict(code, text):
+    """Tools that print one line PASS or FAIL with the failed rows. OpenCASCADE may write its own messages after it, so the line is looked for.
+    Exit 0 and exactly one PASS are both needed: a tool that stops early has printed none."""
+    said = [line for line in text.splitlines() if line == "PASS" or line.startswith("FAIL ")]
+    if len(said) != 1:
+        return False, f"{len(said)} verdict lines, exit {code}. {tail(text)}"
+    return code == 0 and said[0] == "PASS", said[0] if (code == 0) == (said[0] == "PASS") else f"exit {code} does not fit the line {said[0][:200]}"
+
+
+# ---------------------------------------------------------------- steps
+
+def pipeline(rea, version, commit):
+    """Problems of the rea-hardware checkout. Its PIPELINE_VERSION is not bumped with every release, so the commit is what counts."""
+    if (version, commit) != PIN:
+        yield f"asked for {version} {commit[:12]}, the project is pinned to {PIN[0]} {PIN[1][:12]}. This run cannot pass"
+    git = ["git", "-C", str(rea)]
+    head = subprocess.run([*git, "rev-parse", "HEAD"], capture_output=True, text=True)
+    top = subprocess.run([*git, "rev-parse", "--show-toplevel"], capture_output=True, text=True)
+    if head.returncode or Path(top.stdout.strip()).resolve() != Path(rea).resolve():
+        yield f"{rea} is not a git checkout"
+        return
+    if head.stdout.strip() != commit:
+        yield f"at commit {head.stdout.strip()[:12]}, pinned is {commit[:12]}"
+    if len(commit) != 40:
+        yield "give the full commit"
+    dirty = subprocess.run([*git, "status", "--porcelain", "--", "src"], capture_output=True, text=True).stdout.strip()
+    if dirty:
+        yield f"local changes: {', '.join(dirty.split()[1::2][:5])}"
+    try:
+        found = re.findall(r"^## (v\d+)\b", (Path(rea) / "EXPERIMENTS.md").read_text(), re.M)
+    except OSError:
+        found = []
+    last = max(found, key=lambda v: int(v[1:]), default="none")
+    if last != version:
+        yield f"newest version in EXPERIMENTS.md is {last}, pinned is {version}"
+    code = "import rea_hardware, sys; print(rea_hardware.__file__)"
+    run = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, env={**os.environ, "PYTHONPATH": f"{rea}/src"}, cwd="/")
+    if not run.stdout.startswith(f"{rea}/src/"):
+        yield f"Python imports rea_hardware from {run.stdout.strip() or 'nowhere'}"
+
+
+RECORD = ["SHA256SUMS", "check_pins.py", "logs", "tests", "BRINGUP.md", "README.md"]   # firmware files that do not go into the image
+HOST_TOOL = "sunxi-fel"                                                                     # runs on the build computer
+UBOOT_FILES = ["drivers/power/axp_spl.c", "arch/arm/mach-sunxi/dram_timings/h616_ddr3_1333.c"]
+PINCTRL = ["drivers/pinctrl/sunxi/pinctrl-sun50i-h616.c", "drivers/pinctrl/sunxi/pinctrl-sun50i-h616-r.c"]
+
+
+def git(folder, *args):
+    run = subprocess.run(["git", "-C", str(folder), *args], capture_output=True, text=True)
+    if run.returncode:
+        raise ValueError(f"git {args[0]}: {(run.stderr.strip().splitlines() or ['failed'])[-1]}")
+    return run.stdout
+
+
+def sums(path):
+    """{file: sha256} of a SHA256SUMS file."""
+    rows = dict(reversed(line.split()) for line in Path(path).read_text().splitlines() if line.strip())
+    if not rows:
+        raise ValueError(f"{Path(path).name} is empty")
+    return rows
+
+
+def other_image(root, out):
+    """What keeps the outputs of a build from being the image of this commit."""
+    want = sums(root / "firmware/SHA256SUMS")
+    for name, digest in want.items():
+        path = out / name
+        if name == HOST_TOOL:
+            continue
+        if not path.is_file():
+            yield f"{name} is missing"
+        elif hashlib.sha256(path.read_bytes()).hexdigest() != digest:
+            yield f"{name} is not the recorded one"
+    # The record has to be made after the last change of a source
+    source = git(root, "log", "-1", "--format=%H", "--", "firmware", *(f":!firmware/{n}" for n in RECORD)).strip()
+    record = git(root, "log", "-1", "--format=%H", "--", "firmware/SHA256SUMS").strip()
+    if not source or not record or subprocess.run(["git", "-C", str(root), "merge-base", "--is-ancestor", source, record]).returncode:
+        yield f"firmware sources changed in {source[:12] or 'no commit'}, after firmware/SHA256SUMS ({record[:12] or 'no commit'})"
+
+
+def pinned_sources(root, build, to):
+    """The upstream files the pin check reads, taken from the pinned commits, U-Boot with our patches."""
+    pins = dict(line.split("=", 1) for line in (root / "firmware/versions.env").read_text().splitlines() if re.match(r"[A-Z_]+=", line))
+    for name, files in (("u-boot", UBOOT_FILES), ("linux", PINCTRL)):
+        commit = pins["UBOOT_COMMIT" if name == "u-boot" else "LINUX_COMMIT"]
+        for file in files:
+            path = to / name / file
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(git(build / "src" / name, "show", f"{commit}:{file}"))
+    for patch in sorted((root / "firmware/u-boot/patches").glob("*.patch")):
+        only = [f"--include={f}" for f in UBOOT_FILES]
+        subprocess.run(["git", "apply", *only, str(patch)], cwd=to / "u-boot", check=True, capture_output=True, env={**os.environ, "GIT_CEILING_DIRECTORIES": str(to)})
+
+
+def firmware(rel, build, full, out):
+    root, fw = rel.root, rel.root / "firmware"
+    if not build:
+        rel.add("Firmware pin check", "python firmware/check_pins.py", "missing", False, "needs --firmware-build")
+        return
+    build = Path(build).resolve()
+    rel.hide.append((str(build), "<fw>"))
+    if full:
+        rel.run("Firmware build", ["bash", fw / "build.sh"], timeout=7200, env={"TAU_BUILD_DIR": str(build)})
+        rel.run("Firmware pin check, mutation tests", ["bash", fw / "tests/test_check_pins.sh"], timeout=3600, env={"TAU_BUILD_DIR": str(build)})
+        out = fw / "out"
+    else:
+        rel.add("Firmware build", "bash firmware/build.sh", "-", None, "not asked for (--firmware)")
+    if not out:
+        rel.add("Firmware is the recorded one", "compare firmware/SHA256SUMS", "missing", False, "needs --firmware or --firmware-out")
+        return
+    out = Path(out).resolve()
+    rel.hide.append((str(out), "<fw-out>"))
+    try:
+        other = list(other_image(root, out))
+    except (OSError, ValueError, TypeError) as exc:
+        other = [str(exc)]
+    rel.add("Firmware is the recorded one", "compare firmware/SHA256SUMS", "-", not other, "; ".join(other) or "same checksums, no source changed since")
+    to = rel.out / "firmware-check"
+    try:
+        dtc = next((p for p in (build / "obj/u-boot/scripts/dtc/dtc", build / "hosttools/bin/dtc", Path(shutil.which("dtc") or "/none")) if p.is_file()), None)
+        if not dtc:
+            raise ValueError("no dtc in the firmware build directory or on the PATH")
+        pinned_sources(root, build, to)
+    except (OSError, ValueError, KeyError, subprocess.CalledProcessError) as exc:
+        rel.add("Firmware pin check", "python firmware/check_pins.py", "missing", False, f"no pinned sources: {exc}")
+        return
+    rel.tool("firmware/check_pins.py", ["--sch", root / SCH, "--dtb", out / "sun50i-h616-tau-zero.uboot.dtb", "--linux-dtb", out / "sun50i-h616-tau-zero.linux.dtb",
+                                        "--dtc", dtc, "--defconfig", fw / "u-boot/configs/tau-zero_defconfig", "--dot-config", out / "u-boot.config",
+                                        "--axp-spl", to / "u-boot" / UBOOT_FILES[0], "--dram-timing", to / "u-boot" / UBOOT_FILES[1],
+                                        *(a for f in PINCTRL for a in ("--pinctrl", to / "linux" / f)), "--boot-cmd", fw / "boot/boot.cmd",
+                                        "--reference-ddr", fw / "data/ref_h616_ddr3_map.csv", "--workdir", to],
+             item="Firmware pin check", judge=lambda code, text: (code == 0 and "check_pins.py: PASSED" in text, tail(text)))
+
+
+def published(root, fab):
+    """Is fab/ in the commit the package just made? Yields what differs. The STEP file may be published outside git."""
+    made = sums(fab / "SHA256SUMS")
+    ours = root / "fab"
+    if not (ours / "SHA256SUMS").is_file() or (ours / "SHA256SUMS").read_bytes() != (fab / "SHA256SUMS").read_bytes():
+        yield "fab/SHA256SUMS is not that of this export"
+    for name, digest in made.items():
+        path = ours / name
+        if not path.is_file():
+            if path.suffix != ".step":
+                yield f"fab/{name} is missing"
+        elif hashlib.sha256(path.read_bytes()).hexdigest() != digest:
+            yield f"fab/{name} is another file"
+    for path in sorted(ours.iterdir()):
+        if path.suffix in (".zip", ".csv", ".step", ".pdf") and path.name not in made:
+            yield f"fab/{path.name} does not belong to this export"
+
+
+GATE = """import sys, check_design as c
+from rea_hardware.gates import format_report, run_gates
+report = run_gates(c.ROOT, only=[sys.argv[1]], offline=True)
+print(format_report(report))
+result, = report["results"]
+gone, left = c.missing(result["metrics"]), c.uncleared(result, c.Splitter(c.ROOT))
+print(f"{len(left)} open errors, {len(gone)} measurements missing" + (f": {gone}" if gone else "") + (f". First: {left[0]}" if left else ""))
+sys.exit(bool(gone or left))
+"""
+
+
+LEFT = """import json, check_design as c
+from rea_hardware.gates import run_gates
+result, = run_gates(c.ROOT, only=["board.critical"], offline=True)["results"]
+print(json.dumps(dict(missing=c.missing(result["metrics"]), left=c.uncleared(result, c.Splitter(c.ROOT)))))
+"""
+
+
+def refill(rel, base):
+    """Refill the zones of the clone, keep everything else. The other checks then see the board that is plotted."""
+    import review_package
+    from rea_hardware import kicad
+
+    kept = rel.out / "committed.kicad_pcb"
+    shutil.copy2(rel.root / PCB, kept)
+    try:
+        kicad.refill_zones(kicad.find_project(rel.root))
+        bad = list(review_package.refill_changes(kept, rel.root / PCB))
+    except Exception as exc:  # noqa: BLE001 - a refill that breaks is a failed row
+        bad = [f"{type(exc).__name__}: {exc}"]
+    rel.add("Copper kept, zones refilled", "kicad-cli pcb drc --refill-zones --save-board", "-", not bad, "; ".join(bad) or f"{base}, and the refill changed nothing")
+
+
+def inside(args):
+    """All checks, run by the script of the clone."""
+    sys.path.insert(0, str(ROOT / "tools"))
+    rel = Release(ROOT, args.out, args.rea)
+    rel.hide.insert(0, (str(args.source), "<source>"))
+    head = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+    problems = list(pipeline(args.rea, args.rea_version, args.rea_commit))
+    rel.add("rea-hardware is the pinned version", f"git rev-parse HEAD, want {args.rea_version} {args.rea_commit[:7]}", "-", not problems, "; ".join(problems) or "at the pin, no local changes")
+    version = subprocess.run(["kicad-cli", "version"], capture_output=True, text=True).stdout.strip() if shutil.which("kicad-cli") else "missing"
+    rel.add("KiCad 10", "kicad-cli version", "-", version.startswith("10."), version)
+    refill(rel, f"commit {head[:12]}")
+    digest = hashlib.sha256((ROOT / PCB).read_bytes()).hexdigest()
+
+    reports = rel.out / "reports"
+    reports.mkdir()
+    full = ["--severity-all", "--format", "json", "-o"]
+    rel.run("ERC", ["kicad-cli", "sch", "erc", *full, reports / "erc.json", ROOT / SCH], erc(reports / "erc.json"))
+    for label, extra in (("saved", []), ("refilled", ["--refill-zones"])):
+        rel.run(f"DRC {label}", ["kicad-cli", "pcb", "drc", "--schematic-parity", *extra, *full, reports / f"{label}.json", ROOT / PCB], drc(reports / f"{label}.json", label))
+    rel.tool("tools/check_kicad.py", item="check_kicad.py: rules, exclusions and severities", silent=True)
+
+    try:
+        import check_design
+        extra = [" ".join(a) for a in check_design.AUDITS if " ".join(a) not in AUDITS]
+    except Exception as exc:  # noqa: BLE001
+        extra = []
+        rel.add("List of audits in check_design.py", "import check_design", "missing", False, exc)
+    for line in AUDITS + extra + STUDIES:
+        script, *rest = line.split()
+        rel.tool(f"tools/{script}", rest, silent=script in SILENT)
+    rel.tool("tools/rescope/impedance_table.py", [ROOT / PCB, reports / "impedance-table.txt"], item="Impedance table")
+    rel.tool("tools/hard_constraints.py", ["--write", reports / "hard-constraints.md"], item="Hard constraints", judge=verdict)
+    rel.tool("tools/mechanical_check.py", ["--write", reports / "mechanical.md"], item="3D check", judge=verdict)
+
+    listing = "from rea_hardware.gates import select; print(*select())"
+    known = subprocess.run([sys.executable, "-c", listing], capture_output=True, text=True).stdout.split()
+    rel.run("Gates", [sys.executable, "-m", "rea_hardware", "gates", "--offline", "--json", "--only", ",".join(g for g in known if g not in {*ONLINE, *JUDGED, *NOT_OURS}), "."],
+            gates(known, args.online))
+    for gate in sorted(JUDGED):
+        rel.run(f"Gate {gate}", [sys.executable, "-c", GATE, gate], silent=False)
+        rel.rows[-1].command = f"tools/check_design.py, gate {gate}"
+    if args.online:
+        rel.run("Gates online", [sys.executable, "-m", "rea_hardware", "gates", "--json", "--only", ",".join(sorted(ONLINE)), "."],
+                lambda c, t: gates(ONLINE, True)(c, t))
+    else:
+        for gate in sorted(ONLINE):
+            rel.add(f"Gate {gate}", "rea-hw gates --only " + gate, "missing", False, "not measured, needs --online")
+    firmware(rel, args.firmware_build, args.firmware, args.firmware_out)
+    rel.run("Test suite", [sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", "tools"], suite, timeout=7200)
+
+    rel.tool("tools/review_package.py", [rel.out / "package"], item="Package", judge=packaged)
+    fab = rel.out / "package/fab"
+    try:
+        other = list(published(ROOT, fab))
+    except OSError as exc:
+        other = [f"no package: {exc.strerror}"]
+    rel.add("fab/ in the commit is this export", "compare SHA256SUMS", "-", not other, "; ".join(other) or "same checksums")
+    dirty = subprocess.run(["git", "-C", str(ROOT), "status", "--porcelain"], capture_output=True, text=True).stdout.split("\n")
+    dirty = [d[3:] for d in dirty if d.strip() and d[3:] != PCB]
+    if hashlib.sha256((ROOT / PCB).read_bytes()).hexdigest() != digest:
+        dirty.append(PCB)
+    rel.add("No check changed a file of the commit", "git status", "-", not dirty, ", ".join(dirty) or "clean")
+    head = [f"Commit `{head}`. Board sha256 after the refill `{digest}`.", f"Pipeline {args.rea_version} `{args.rea_commit[:12]}`, KiCad {version}."]
+    if not args.firmware:
+        head.append("The firmware was not built in this run.")
+    try:
+        checklist(rel, (ROOT / "docs/rescope/CHECKLIST.md").read_text())
+    except OSError as exc:
+        rel.add("Checklist read", "docs/rescope/CHECKLIST.md", "missing", False, exc)
+    passed = rel.write(head)
+    print(f"{len(rel.open)} open checklist items are not proven by this script: {', '.join(rel.open)}")
+    return 0 if passed else 1
+
+
+def mirror(spec):
+    """Layout M: GND on In2 and In4, DRAM supply on In1. The committed spec has them the other way round."""
+    planes = {"In1.Cu: GND": "In4.Cu: GND", "In3.Cu: GND": "In2.Cu: GND", "In4.Cu: +1V35_VCC_DRAM": "In1.Cu: +1V35_VCC_DRAM"}
+    for old, new in planes.items():
+        spec, n = re.subn(rf"^( +){re.escape(old)}$", lambda m: f"{m[1]}@{new}", spec, flags=re.M)
+        if n != 1:
+            raise SystemExit(f"rea/spec.yaml has {n} lines '{old}', wanted 1: --layout m does not know this spec")
+    return spec.replace("@In", "In")
+
+
+def base(args):
+    """Check an unfinished layout. Run by the script of the clone, which already has the board."""
+    import layout_report as lr
+    import review_package
+    from rea_hardware import kicad, routing
+
+    print(lr.NOT_PROOF, flush=True)
+    rel = Release(ROOT, args.out, args.rea, [(str(args.source), "<source>")])
+    checks, lost, pcb = [], {}, ROOT / PCB
+    note = list(pipeline(args.rea, args.rea_version, args.rea_commit))
+    if note:
+        lost["rea-hardware is the pinned version"] = "; ".join(note)
+    digest = hashlib.md5(pcb.read_bytes()).hexdigest()
+    if args.layout == "m":
+        spec = ROOT / "rea/spec.yaml"
+        spec.write_text(mirror(spec.read_text()))
+    kept = rel.out / "given.kicad_pcb"
+    shutil.copy2(pcb, kept)
+    try:
+        kicad.refill_zones(kicad.find_project(ROOT))
+        changed = "; ".join(review_package.refill_changes(kept, pcb)) or "the saved fills were current"
+    except Exception as exc:  # noqa: BLE001
+        changed = "failed"
+        lost["Refill of the zones"] = f"{type(exc).__name__}: {exc}"
+    own = [f"{e}: the board's own, not the committed one" for e in ("kicad_pro", "kicad_dru")
+           if subprocess.run(["git", "-C", str(ROOT), "diff", "--quiet", "--", f"hardware/{SLUG}.{e}"]).returncode]
+    head = [f"Board `{args.board.name}`, md5 `{digest}`, layout {args.layout.upper()}, checked with commit `{git(ROOT, 'rev-parse', 'HEAD')[:12]}`.",
+            f"Zones refilled: {changed}." + (f" Rules: {'; '.join(own)}." if own else "")]
+
+    drc_file = rel.out / "drc.json"
+    code, _, err = rel.launch("DRC", ["kicad-cli", "pcb", "drc", "--schematic-parity", "--severity-all", "--format", "json", "-o", drc_file, pcb])
+    if code != 0 or not drc_file.is_file():
+        raise SystemExit(f"No DRC report, nothing can be sorted: {tail(err)}")
+    data = json.loads(drc_file.read_text())
+    state = lr.State(data, routing.load(pcb).pads)
+
+    def note_check(name, texts, kinds=None):
+        check = lr.Check(name)
+        for text in texts:
+            kind, text = text if kinds else ("other" if name in lr.OTHER else state.cause(text), text)
+            check.add(kind, rel.clean(text))
+        checks.append(check)
+        print(f"{name}: " + (", ".join(f"{n} {k}" for k, n in check.count.items() if n) or "no findings"), flush=True)
+
+    note_check("DRC and parity", lr.drc_findings(data, state), kinds=True)
+    if data["schematic_parity"]:
+        head.append(f"**Board and schematic differ in {len(data['schematic_parity'])} places. Update the board from the schematic first:** findings on the nets and parts "
+                    f"concerned count as faults, open track or not ({', '.join(sorted(state.old_nets)) or 'no nets'}; {', '.join(sorted(state.old_refs)[:12]) or 'no parts'}).")
+    if data["ignored_checks"]:
+        lost["DRC checks switched off"] = names(data["ignored_checks"], "key")
+    for line in lr.TOOLS:
+        script, *rest = line.split()
+        item, path = Path(script).name, ROOT / "tools" / script
+        if not path.is_file():
+            lost[item] = "not in the commit"
+            continue
+        code, out, err = rel.launch(item, [sys.executable, path, *rest])
+        if not isinstance(code, int) or code < 0 or (code == 0 and not out.strip() and script not in {*SILENT, "check_kicad.py"}):
+            lost[item] = tail(err) or f"exit {code}, no output"
+        else:
+            note_check(item, lr.messages(code, out, err))
+    table = rel.out / "impedance-table.txt"
+    code, out, err = rel.launch("Impedance table", [sys.executable, ROOT / "tools/rescope/impedance_table.py", pcb, table, "--draft"])
+    if not (found := re.search(r"(\d+) rows, (\d+) nets missing, (\d+) with an open connection", out)):
+        lost["Impedance table"] = tail(err) or f"exit {code}, no table"
+    else:
+        note_check("Impedance table", [("open", f"{found[2]} controlled nets without track, {found[3]} with an open connection")] * (found[2] != "0" or found[3] != "0")
+                   + [("fault", m) for m in lr.messages(code, "", err)], kinds=True)
+
+    listing = "from rea_hardware.gates import select; print(*select())"
+    known = subprocess.run([sys.executable, "-c", listing], capture_output=True, text=True).stdout.split()
+    wanted = [g for g in known if (g.startswith("board.") or g in lr.GATES_TOO) and g not in lr.GATES_NOT]
+    code, out, err = rel.launch("Gates", [sys.executable, "-m", "rea_hardware", "gates", "--offline", "--json", "--only", ",".join(wanted), "."])
+    try:
+        seen = {g["id"]: g for g in json.loads(out)["results"]}
+    except (ValueError, KeyError):
+        seen = {}
+    for gate in wanted or ["board"]:
+        g = seen.get(gate)
+        if not g or g["status"] in ("ERROR", "SKIP"):
+            lost[f"Gate {gate}"] = "did not run" if not g else f"{g['status']}: " + "; ".join(f["message"] for f in g["findings"])[:200]
+        else:
+            note_check(f"Gate {gate}", [f"{f['message']} {f.get('where') or ''}".strip() for f in g["findings"] if f["severity"] == "error"])
+    code, out, err = rel.launch("Gate board.critical", [sys.executable, "-c", LEFT])
+    try:
+        rows = json.loads(out.splitlines()[-1])
+        if rows["missing"]:
+            lost["Gate board.critical, measurements"] = ", ".join(rows["missing"])
+        note_check("Gate board.critical", [f"{message} {where}".strip() for where, message in rows["left"]])
+    except (ValueError, KeyError, IndexError):
+        lost["Gate board.critical"] = tail(err) or f"exit {code}, no output"
+    if args.no_tests:
+        head.append("The layout tests of pytest were left out (--no-tests).")
+    else:
+        xml = rel.out / "tests.xml"
+        code, out, err = rel.launch("Layout tests", [sys.executable, "-m", "pytest", "-vv", "-p", "no:cacheprovider", "--tb=short", f"--junitxml={xml}",
+                                                     *(ROOT / "tools" / t for t in lr.TESTS)], timeout=7200)
+        try:
+            cases = lr.pytest_findings(xml)
+        except (OSError, ValueError, SyntaxError):  # ElementTree's ParseError is a SyntaxError
+            cases = {}
+        if not cases or code not in (0, 1):
+            lost["Layout tests"] = tail(out) or f"exit {code}, no report"
+        for name, texts in cases.items():
+            if texts:
+                note_check(name, texts)
+        head.append(f"{len(cases)} layout tests of pytest, {sum(not t for t in cases.values())} without a finding.")
+    text, total = lr.report(checks, lost, head)
+    text = rel.clean(text)
+    (rel.out / "LAYOUT.md").write_text(text)
+    (rel.out / "layout.json").write_text(json.dumps(dict(release_proof=False, board_md5=digest, layout=args.layout, total=total, lost=lost,
+                                                         checks=[asdict(c) for c in checks]), indent=1) + "\n")
+    print("\n" + text + "\n" + lr.NOT_PROOF)
+    return lr.code_of(total, lost)
+
+
+def main():
+    cli = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    cli.add_argument("--rea", type=Path, required=True, help="rea-hardware checkout")
+    cli.add_argument("--rea-version", default=PIN[0])
+    cli.add_argument("--rea-commit", default=PIN[1])
+    cli.add_argument("--out", type=Path, required=True, help="new directory outside the repository")
+    cli.add_argument("--commit", default="HEAD")
+    cli.add_argument("--firmware-build", type=Path, help="build directory of firmware/build.sh")
+    cli.add_argument("--firmware", action="store_true", help="build the boot image too")
+    cli.add_argument("--firmware-out", type=Path, help="outputs of an earlier build of the same firmware sources")
+    cli.add_argument("--online", action="store_true", help="ask the public parts search for every BOM line")
+    cli.add_argument("--base", action="store_true", help="check an unfinished layout, never a release proof")
+    cli.add_argument("--board", type=Path, help="with --base: the .kicad_pcb file")
+    cli.add_argument("--layout", choices=("m", "d"), help="with --base: m has mirrored plane layers")
+    cli.add_argument("--no-tests", action="store_true", help="with --base: leave out the tests of pytest")
+    cli.add_argument("--inside", action="store_true", help=argparse.SUPPRESS)
+    cli.add_argument("--source", type=Path, default=ROOT, help=argparse.SUPPRESS)
+    args = cli.parse_args()
+    args.rea, args.out = args.rea.resolve(), args.out.resolve()
+    if args.base != bool(args.board) or args.base != bool(args.layout) or args.no_tests and not args.base:
+        cli.error("--base, --board and --layout belong together, and --no-tests to them")
+    if args.base and (args.firmware or args.online or args.firmware_out):
+        cli.error("--base builds and asks nothing")
+    if args.inside:
+        return base(args) if args.base else inside(args)
+    if args.base and not args.board.is_file():
+        cli.error(f"{args.board} is not there")
+    if args.out.is_relative_to(ROOT):
+        cli.error("--out must be outside the repository")
+    args.out.mkdir(parents=True, exist_ok=False)
+    commit = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "--verify", f"{args.commit}^{{commit}}"], capture_output=True, text=True, check=True).stdout.strip()
+    clone = args.out / "clone"
+    subprocess.run(["git", "clone", "-q", "--no-checkout", str(ROOT), str(clone)], check=True)
+    subprocess.run(["git", "-C", str(clone), "checkout", "-q", "--detach", commit], check=True)
+    if not (clone / "tools/release.py").is_file():
+        raise SystemExit(f"{commit[:12]} has no tools/release.py")
+    if args.base:
+        for ext in ("kicad_pcb", "kicad_pro", "kicad_dru"):
+            if (own := args.board.with_suffix(f".{ext}")).is_file():
+                shutil.copyfile(own, clone / f"hardware/{SLUG}.{ext}")
+    env = {**os.environ, "PYTHONPATH": f"{args.rea}/src:{clone}/tools", "PYTHONDONTWRITEBYTECODE": "1"}
+    passed = [a for a in sys.argv[1:]]
+    run = subprocess.run([sys.executable, str(clone / "tools/release.py"), *passed, "--inside", "--source", str(ROOT)], env=env)
+    if args.base:  # an unfinished layout never ends with 0, whatever happens inside
+        done = (args.out / "LAYOUT.md").is_file() and run.returncode in (1, 3)
+        print(f"{args.out / 'LAYOUT.md'}" if done else f"The check itself stopped, exit {run.returncode}")
+        return run.returncode if done else 2
+    if run.returncode not in (0, 1) or not (args.out / "RELEASE.md").is_file():
+        print(f"FAIL  the release check itself stopped, exit {run.returncode}")
+        return 2
+    print(f"{'PASS' if run.returncode == 0 else 'FAIL'}: {args.out / 'RELEASE.md'}")
+    return run.returncode
+
+
+if __name__ == "__main__":
+    sys.exit(main())
