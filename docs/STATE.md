@@ -252,6 +252,7 @@ Applied on branch fab/schematic. List and reasons: [electrical/CHANGES.md](fab/e
 - 28 Dec 23:00: `ddr_limits.py` applies the LPDDR4 antipad rule to our DDR3L because its private rule name lacks "ddr3" (D: 31 errors, 12 real); fix with failing test on `fab/ddr-name`. HS_USB_DIFF may be set to the drawn 90 ohm geometry, no clearance lowered.
 - 28 Dec 23:05: **fab/avcc-hold f74211d merged** after review: `check_pins.py` covers U10 (119 cases pass), `tools/rescope/data_vias.py` holds DDR byte 0 at a via difference of 0, contact count 93. Full suite: 533 pass, 45 fail, all explained in `hold-work/FAILING.md`. Follow-ups on `fab/ddr-name`: check the voltage version in U10's value; case count in BRINGUP.md and test log (119).
 - 28 Dec 22:57: router logs: M 26 open (nearly stalled, new base in work), D 18 open but on a base with the forbidden vias at U1.
+- 28 Dec 23:20: `fab/release-tools` 7f9ec0f reviewed: **DO NOT MERGE yet**. Blockers: rotation of bottom parts is checked against our own rule only (KiKit and kicad-jlcpcb-tools use 180 - K; affects UD1 on M), the 3D verdict cannot be read as PASS, open checklist items not named. Otherwise good: 10 of 10 release plants and 8 of 8 mechanical plants caught. Bottom rotation gets settled early in JLC's assembly preview with the unfinished bases (quote and preview only, no cart).
 
 ## Schematic findings
 - Applied and merged: Y3 supply slowed with RW22 10k + CW27 1 uF on net WL_LPO_VCC (Epson fastest rise 1 ms/V, +3V3 gives 0.36); CW23 -> 22 uF 10 V C86295; Y3 and RE2 maker lands. Boards must re-sync these.
