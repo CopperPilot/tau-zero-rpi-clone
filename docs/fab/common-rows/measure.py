@@ -12,7 +12,7 @@ import yaml
 
 from rea_hardware import decap, hispeed, routing
 from rea_hardware.spec import HighSpeedGroup
-from rescope import decap_loads
+from rescope import command_space, decap_loads
 from rescope.answers import ROOT, Answers
 
 pcb, a = Path(sys.argv[1]), Answers(pcb=sys.argv[1])
@@ -28,7 +28,7 @@ if len(sys.argv) > 2:
 for x in [*a.board.tracks, *a.board.vias, *a.board.pads]:
     if x.net and hispeed.bare(x.net).startswith("DDR_"):
         x.net = hispeed.bare(x.net)
-pairs = {n: g for n, g in a.gaps.items() if n.endswith(("_P", "_N")) and not n.endswith("RST_N")}
+pairs = {n: g for n, g in a.gaps.items() if command_space.required(n, "", 1.) == 4}
 for name, rows in (("single", {n: g for n, g in a.gaps.items() if n not in pairs}), ("pair", pairs)):
     print(f"smallest gap, {name}, in track widths:", [(n, round(g, 3)) for n, g in sorted(rows.items(), key=lambda r: r[1])[:4]])
 print(f"farthest signal via to a GND via: {a.returns:.3f} mm")

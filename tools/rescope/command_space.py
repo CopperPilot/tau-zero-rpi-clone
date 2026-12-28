@@ -7,10 +7,13 @@ Allwinner H616 Hardware Design Guide V1.0, section 2.4, page 16 of the PDF (prin
 it leaves out our DDR_A0 to A15, BA0 to BA2, RAS_N, CAS_N, WE_N, CS_N, CKE and ODT. This tool takes every DDR_ line that the pipeline leaves out,
 except DDR_VREF (4W, vref_space.py) and DDR_ZQ (a resistor at the DRAM, no signal line). DDR_RST_N and the data lines are with the pipeline.
 
-The rule is the pipeline's own function: tracks on the same layer, edge to edge, in widths of the line itself, GND exempt.
+The gate's own function (_h616 of board.critical) runs on a copy of the board on which these lines have names that it knows: A, BA, RAS_N, CAS_N,
+WE_N as DDR_CAn, CS_N, CKE and ODT as DDR_CS0, DDR_CKE0 and DDR_ODT0. It looks at tracks on the same layer, edge to edge, in widths of the line
+itself, GND exempt. flagged() adds what it does not say: the gap, the place and the length. Both must name the same neighbours.
 A line is answered by an accepted row h616.single_gap_widths in docs/WAIVERS.md, as in answers.py, but not beside DDR_VREF.
 """
 import argparse
+import copy
 from collections import defaultdict
 import math
 from pathlib import Path
@@ -18,7 +21,7 @@ from pathlib import Path
 from shapely import LineString, STRtree, unary_union
 
 from rea_hardware import hispeed, routing
-from rea_hardware.gates import critical
+from rea_hardware.gates import GateResult, critical
 
 ROOT = Path(__file__).resolve().parents[2]
 BOARD = ROOT / "hardware/tau-zero-rpi-clone.kicad_pcb"
@@ -35,6 +38,32 @@ def required(net, other, width):
     """Edge gap that the guide asks between a track of net and one of another net. 0 when it asks nothing."""
     name, near = hispeed.bare(net or ""), hispeed.bare(other or "")
     return 0. if name == near else critical.h616_track_gap(SINGLE if command(name) else name, near, width)
+
+
+def names(nets):
+    """{our command line: a name that the gate knows}. A line that nobody listed gets the next free DDR_CAn."""
+    lines = sorted({hispeed.bare(n) for n in nets if command(n)})
+    order = [f"DDR_A{i}" for i in range(16)] + [f"DDR_BA{i}" for i in range(3)] + ["DDR_RAS_N", "DDR_CAS_N", "DDR_WE_N"]
+    out = {"DDR_CS_N": "DDR_CS0", "DDR_CKE": "DDR_CKE0", "DDR_ODT": "DDR_ODT0"}
+    order += [n for n in lines if n not in order and n not in out]
+    out |= {n: f"DDR_CA{i}" for i, n in enumerate(order)}
+    out = {n: out[n] for n in lines}
+    if taken := {hispeed.bare(n) for n in nets if n} & set(out.values()):
+        raise ValueError(f"net names of the board that this tool needs: {', '.join(sorted(taken))}")
+    return out
+
+
+def gate(board):
+    """{command line: neighbours}, as the gate finds them on a copy with its own names."""
+    new = names({t.net for t in board.tracks})
+    old, twin = {v: k for k, v in new.items()}, copy.copy(board)
+    twin.tracks = [copy.copy(t) for t in board.tracks]
+    for t in twin.tracks:
+        name = hispeed.bare(t.net or "no net")
+        t.net = new.get(name, name)
+    res = GateResult("board.critical", "electrical", "H616 screen of the command lines")
+    critical._h616(res, twin, {})
+    return {old[n]: sorted(old.get(q, q) for q in near) for n, near in res.metrics["h616"]["track_neighbors"].items() if n in old}
 
 
 def flagged(board, wanted=command, skip=()):
@@ -78,8 +107,10 @@ def check(board, waived=None):
     rows = flagged(board)
     if not rows:
         return rows, ["no DDR command line has a track on this board, nothing to measure"]
-    answers, bad = Answers(ROOT, waived=waived), []
+    answers, found = Answers(ROOT, waived=waived), gate(board)
     answers.board = board
+    bad = [f"the gate and the measurement disagree on the neighbours of {n}: {found.get(n)} and {r['neighbours']}"
+           for n, r in rows.items() if found.get(n, []) != r["neighbours"]]
     for net, r in sorted(rows.items(), key=lambda x: x[1]["widths"] or math.inf):
         if r["neighbours"]:
             said = answers.waiver("vendor", net, f"H616 DDR 2W single / 4W pair edge spacing screen flags {len(r['neighbours'])} neighbors")

@@ -3,7 +3,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from rea_hardware.gates import critical
+from rea_hardware.gates import GateResult, critical
 from rea_hardware.routing import Track
 import check_design
 import layout_report
@@ -28,6 +28,35 @@ def test_every_command_line_is_screened(net):
     for gap, ok in ((.12, False), (.199, False), (.2, True)):
         found = [r for r in cs.check(board(net, gap, "SDC0_CLK"), {})[1] if net in r]
         assert (not found) is ok
+
+
+@pytest.mark.parametrize("net", ["DDR_A0", "DDR_BA2", "DDR_RAS_N", "DDR_CS_N", "DDR_CKE", "DDR_ODT"])
+def test_the_gates_own_function_finds_a_line_at_one_width(net):
+    """The gate itself passes the same board. With the names mapped it is found, and the answer goes through the waiver path."""
+    b = board(net, .1, "SDC0_CLK")
+    res = GateResult("x", "x", "x")
+    critical._h616(res, b, {})
+    assert not res.metrics["h616"]["track_neighbors"] and not any("[vendor]" in f.message for f in res.findings)
+    assert cs.gate(b) == {net: ["SDC0_CLK"]} and b.tracks[0].net == net        # a copy is renamed, not the board
+    assert cs.check(b, {})[1] and not cs.check(b, {"h616.single_gap_widths": .99})[1]
+
+
+def test_the_gate_and_the_measurement_agree_on_this_board():
+    b = an.Answers(an.ROOT).board
+    assert cs.gate(b) == {n: r["neighbours"] for n, r in cs.flagged(b).items() if r["neighbours"]}
+
+
+def test_every_line_gets_its_own_name_of_the_gate():
+    named = cs.names(LINES + ["DDR_BG0", "DDR_VREF", "DDR_ZQ", "DDR_DQ0"])
+    assert len(set(named.values())) == len(named) == len(LINES) + 1 and all(critical.h616_track_gap(n, "", 1.) == 2 for n in named.values())
+    assert (named["DDR_A0"], named["DDR_CS_N"], named["DDR_CKE"], named["DDR_ODT"]) == ("DDR_CA0", "DDR_CS0", "DDR_CKE0", "DDR_ODT0")
+    with pytest.raises(ValueError):
+        cs.names(["DDR_A0", "DDR_CA0"])
+
+
+def test_a_gate_that_disagrees_with_the_measurement_is_said(monkeypatch):
+    monkeypatch.setattr(cs, "gate", lambda b: {"DDR_A9": ["+1V8"]})
+    assert "disagree" in cs.check(board("DDR_A9", .1, "+3V3"), {})[1][0]
 
 
 def test_the_lines_of_this_board_are_the_ones_that_the_pipeline_leaves_out():
