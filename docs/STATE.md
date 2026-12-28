@@ -243,6 +243,7 @@ Applied on branch fab/schematic. List and reasons: [electrical/CHANGES.md](fab/e
 - 28 Dec: **mounting holes 3.0 -> 2.7 mm (MountingHole_2.7mm_M2.5), centres unchanged**, on both layouts. The 3.0 mm footprint's courtyard blocked the TYPEC1 move (line D's DRC trial); 2.7 is inside the Pi Zero drawing's 2.75 +/-0.05 mm, 3.0 was not. TYPEC1 moves exactly 0.31 mm.
 - 28 Dec: full `pytest tools` on the merge 8936c27: 500 passed, 46 failed, the count the reviewer found before the merge. Each failure is being explained in `hold-work/FAILING.md`; all must pass on the release commit.
 - 28 Dec: **new pass/fail check: no part within 2.5 mm of a mounting hole centre, both faces** (M2.5 pan head, ISO 7045; target 2.95). Fails today, by the release agent's figures: M D17 1.57 and CW21 2.27 mm at H2; D R9 1.87 at H3 and C4 1.85 at H4. Both lines move them in the base rebuild with TYPEC1, the 2.7 mm holes and R56.
+- 28 Dec: **R56 merged** (d54913b: 100k C106224 in 0201, +1V8 to GND). Checked by the orchestrator: netlist diff is this one part, ERC 0, `limits.py`, `load_floors.py`, `make_critical.py --check`, `power_screen.py` 0; `check_pins.py` by its author. No firmware source change, so the image stays valid. Both layouts sync it in the base rebuild.
 
 ## Schematic findings
 - Applied and merged: Y3 supply slowed with RW22 10k + CW27 1 uF on net WL_LPO_VCC (Epson fastest rise 1 ms/V, +3V3 gives 0.36); CW23 -> 22 uF 10 V C86295; Y3 and RE2 maker lands. Boards must re-sync these.
