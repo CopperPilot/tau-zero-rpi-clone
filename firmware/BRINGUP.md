@@ -1,6 +1,6 @@
 # Tau Zero bring-up
 
-Image sources, versions and checksums: `build.sh`, `versions.env`, `out/SHA256SUMS`, `out/VERSIONS.txt`. How it was built and what was checked: `logs/BUILD-RECORD.md`.
+Image sources, versions and checksums: `build.sh`, `versions.env`, `SHA256SUMS`, `out/VERSIONS.txt`. How it was built and what was checked: `logs/BUILD-RECORD.md`.
 **This firmware has never run on a Tau Zero board, and no board exists yet.** It builds, and its pins are checked against the schematic. That is all that is proven. "Expected" values come from the schematic netlist,
 the AXP313A/AP6212/K4B4G1646E datasheet figures quoted in `docs/rescope/boot-v385/README.md`, and the
 pinned U-Boot/TF-A sources. Where a value is a guess it says so.
