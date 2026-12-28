@@ -125,6 +125,10 @@ def test_one_loosened_row_among_equals_is_seen():
     (lambda d: d["dc_drop"]["cases"][0]["currents_A"]["+5V"].update({"U4.B1": .1}), ("dc_load.+5V", "looser")),
     (lambda d: d["dc_drop"]["rails"]["GND"].update(pitch_mm=1.), ("dc_pitch.GND", "looser")),
     (lambda d: d["dc_drop"]["rails"]["+5V"].update(pitch_mm=.151), ("dc_pitch.+5V", "looser")),
+    (lambda d: d["dc_drop"]["rails"]["GND"]["equipotential"].append(["U1.A1", "UD1.A9"]), ("dc_drop.equipotential", "looser")),
+    (lambda d: d["dc_drop"]["rails"]["GND"]["equipotential"][0].append("U1.A1"), ("dc_drop.equipotential", "looser")),
+    (lambda d: d["dc_drop"]["rails"]["+3V3"].update(equipotential=[["L2.2", "UW1.9"]]), ("dc_drop.equipotential", "looser")),
+    (lambda d: d["dc_drop"]["rails"].update({"+5V9": {"pitch_mm": .15, "equipotential": [["X1.1", "X2.1"]]}}), ("dc_drop.equipotential", "looser")),
     (lambda d: d["dc_drop"]["rails"].pop("+3V3"), ("dc_pitch.+3V3", "gone")),
     (lambda d: d["dc_drop"]["rails"].update({"+5V9": {"pitch_mm": .5, "equipotential": []}}), ("dc_pitch.+5V9", "looser")),
     (lambda d: d["mlcc"]["parts"]["C15525"].update(rated_V=63), ("mlcc_part.C15525", "looser")),
@@ -149,6 +153,10 @@ def test_a_finer_mesh_of_the_dc_model_is_fine():
     """The pitch sets how well the DC model sees a neck. The ten-layer board had the same pitch on every rail that both boards have."""
     assert not profile_with(lambda d: [r.update(pitch_mm=.1) for r in d["dc_drop"]["rails"].values()])
     assert not profile_with(lambda d: d["dc_drop"]["rails"].update({"+5V9": {"pitch_mm": .15, "equipotential": []}}))
+
+
+def test_the_order_of_the_tied_contacts_does_not_matter():
+    assert not profile_with(lambda d: [(r["equipotential"].reverse(), [g.reverse() for g in r["equipotential"]]) for r in d["dc_drop"]["rails"].values()])
 
 
 def test_removal_list_names_only_what_is_gone():

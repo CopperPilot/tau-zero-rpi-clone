@@ -8,7 +8,11 @@ impedance figure, come from section line_sections of rea/critical.json. No width
 
 A row needs at least one net with report_length_mm (rea/critical.json) in that geometry. Shorter sections are named below the table, not
 dropped. A controlled net without tracks, or with any land that KiCad's connectivity does not reach, stops the tool. Other nets are not looked at,
-so DRC still has to report no open connection before an order. --draft writes the table anyway, marked as a draft, and never into a zip.
+so DRC still has to report no open connection before an order.
+
+A pair that runs apart for more than half of its length also gets rows for its two tracks alone. Two lines that do not couple are two single
+lines of half the target. A row whose calculated impedance is outside the tolerance of line_sections stops the tool too. --draft writes the table anyway, marked as a draft, and never into a zip.
+A draft with a row outside the tolerance still ends with an error.
 Our calculated impedance goes to the terminal only, so that JLCPCB adjusts to the target and not to our estimate.
 """
 import argparse
@@ -22,13 +26,14 @@ import zipfile
 
 import yaml
 
-from rea_hardware import hispeed, rail_islands, routing, sexpr
+from rea_hardware import hispeed, quasitem, rail_islands, routing, sexpr
 from rea_hardware.gates import line_sections as ls
 from rea_hardware.gates.reference import filled_planes
 from shapely import LineString
 
 ROOT = Path(__file__).resolve().parents[2]
 NAME = "impedance-table.txt"
+HALF = "single-ended, half of a pair"
 
 
 def targets(spec, profile):
@@ -51,6 +56,25 @@ def longest(board, cfg, nets):
             at = (a + b) / 2 / t.length
             spot = tuple(p + at * (q - p) for p, q in zip(t.a, t.b))
             out[t.layer, t.w, gap] = max(out.get((t.layer, t.w, gap), (0., None)), (b - a, spot))
+    return out
+
+
+def alone(board, cfg, nets, sections):
+    """[(net, layer, width, length, (longest run, its centre))] of the parts of a pair that do not run beside the other track."""
+    legs, out = [[t for t in board.tracks if t.net == n and t.length > 0] for n in nets], []
+    for net, leg, mates in zip(nets, legs, legs[::-1]):
+        mm, run = defaultdict(float), {}
+        for t in leg:
+            key = t.layer, t.w
+            mm[key] += t.length
+            at = 0.
+            for a, b in [(a, b) for a, b, *_ in ls._parallel(t, mates, cfg.parallel_widths)] + [(t.length, t.length)]:
+                mid = (at + a) / 2 / t.length
+                run[key] = max(run.get(key, (0., None)), (a - at, tuple(p + mid * (q - p) for p, q in zip(t.a, t.b))), key=lambda r: r[0])
+                at = b
+        for s in sections:
+            mm[s["layer"], s["geometry"]["width"]] -= s["length_mm"]
+        out += [(net, *key, left, run[key]) for key, left in mm.items() if left > 1e-6]
     return out
 
 
@@ -87,6 +111,19 @@ def measure(pcb, spec, profile):
     fills = filled_planes(sexpr.parse(Path(pcb).read_text()), "GND")
     lines, cfg = targets(spec, profile)
     rows, short, missing, apart, cache = {}, defaultdict(float), [], 0., {}
+
+    def add(key, nets, mm, layer, reference, ohm, run):
+        if mm < cfg.report_length_mm:
+            short[key] += mm
+            return
+        row = rows.setdefault(key, dict(layer=layer, reference=reference, nets=[], mm=0., ohm=ohm, run=(0., None), ground=None))
+        row["nets"] += nets
+        row["mm"] += mm
+        row["run"] = max(row["run"], run, key=lambda r: r[0])
+        near = ground_gap(board, fills, nets, layer, key[3])
+        if near is not None and near <= cfg.parallel_widths * key[3]:
+            row["ground"] = min(near, row["ground"] or near)
+
     for nets, ohm in lines:
         try:
             path = ls._paths(board, cfg, nets, ohm, cache)
@@ -96,21 +133,19 @@ def measure(pcb, spec, profile):
         if not path["sections"]:
             missing.append(f"{' / '.join(nets)}: no parallel section")
             continue
-        apart += sum(path["unmodeled_mm"])
+        halves = alone(board, cfg, nets, path["sections"]) if len(nets) == 2 and max(path["unmodeled_mm"]) > path["modeled_mm"] else []
+        apart += 0. if halves else sum(path["unmodeled_mm"])
+        for net, layer, w, mm, run in halves:
+            s = ls.section(board.stack, layer, w, None, cfg)
+            if s not in cache:
+                cache[s] = quasitem.solve(s, "single", resolution=cfg.resolution)
+            add((HALF, ohm / 2, board.copper.index(layer), w, None), [net], mm, layer, hispeed.reference_layers(board.stack, layer),
+                cache[s]["modal_ohm"], run)
         runs = longest(board, cfg, nets)
         for s in path["sections"]:
             g = s["geometry"]
             key = ("differential" if len(nets) == 2 else "single-ended", ohm, board.copper.index(s["layer"]), g["width"], g["pair_gap"])
-            if s["length_mm"] < cfg.report_length_mm:
-                short[key] += s["length_mm"]
-                continue
-            row = rows.setdefault(key, dict(layer=s["layer"], reference=s["reference"], nets=[], mm=0., ohm=s["ohm"], run=(0., None), ground=None))
-            row["nets"] += nets
-            row["mm"] += s["length_mm"]
-            row["run"] = max(row["run"], runs[s["layer"], g["width"], g["pair_gap"]])
-            near = ground_gap(board, fills, nets, s["layer"], g["width"])
-            if near is not None and near <= cfg.parallel_widths * g["width"]:
-                row["ground"] = min(near, row["ground"] or near)
+            add(key, nets, s["length_mm"], s["layer"], s["reference"], s["ohm"], runs[s["layer"], g["width"], g["pair_gap"]])
     return SimpleNamespace(board=board, rows=dict(sorted(rows.items())), short=dict(sorted(short.items())), missing=missing, apart=apart, cfg=cfg,
                            open=open_nets(board, sorted({n for nets, _ in lines for n in nets})))
 
@@ -129,7 +164,10 @@ def text(m, spec, draft):
                       "-" if gap is None else f"{gap:.3f}", "-" if r["ground"] is None else f"{r['ground']:.3f}", f"{ohm:g} ohm", f"{x:.3f}, {-y:.3f}", f"{r['mm']:.1f}"))
     wide = [max(map(len, col)) for col in zip(*table)]
     out += ["  ".join(c.ljust(n) for c, n in zip(row, wide)).rstrip() for row in table]
-    out += ["", "Width: one track. Spacing: edge to edge inside the pair. GND gap: to ground copper on the same layer, where it is near enough to count.", "", "Nets"]
+    out += ["", "Width: one track. Spacing: edge to edge inside the pair. GND gap: to ground copper on the same layer, where it is near enough to count."]
+    if any(key[0] == HALF for key in m.rows):
+        out.append("Half of a pair: the two tracks of a differential pair where they run apart. Each is a single line of half the pair's target.")
+    out += ["", "Nets"]
     out += [f"{i:>3}  {', '.join(n.rsplit('/', 1)[-1] for n in dict.fromkeys(r['nets']))}" for i, r in enumerate(m.rows.values(), 1)]
     if m.short:
         out += ["", f"Not controlled, keep as drawn: sections under {m.cfg.report_length_mm:g} mm per net, at the lands of the chips and connectors."]
@@ -151,12 +189,31 @@ def text(m, spec, draft):
     return "\n".join(out) + "\n"
 
 
+def outside(m):
+    """Rows whose calculated impedance misses the target by more than the tolerance of line_sections."""
+    return {key: r for key, r in m.rows.items() if abs(r["ohm"] / key[1] - 1) > m.cfg.tolerance}
+
+
+def summary(m):
+    far = outside(m)
+    return [f"{i:>3} {r['layer']:7} {key[0]} {key[3]:.4f} / {key[4] or '-'}: about {r['ohm']:.1f} ohm calculated, target {key[1]:g}"
+            + (", OUTSIDE the tolerance" if key in far else "") for i, (key, r) in enumerate(m.rows.items(), 1)]
+
+
+def refusal(m):
+    far = outside(m)
+    return far and (f"{len(far)} row{'s' * (len(far) > 1)} outside +/-{100 * m.cfg.tolerance:g} %: "
+                    + "; ".join(f"{r['layer']} {key[0]} {key[3]:.4f} / {key[4] or '-'}, {r['ohm']:.1f} for {key[1]:g} ohm" for key, r in far.items()))
+
+
 def write(pcb, out, spec, profile, archive=None, draft=False):
     m = measure(pcb, spec, profile)
     if m.missing and not draft:
         raise ValueError(f"{len(m.missing)} nets have no measured section, first: {m.missing[0]}")
     if m.open and not draft:
         raise ValueError(f"{len(m.open)} controlled nets with an open connection: {'; '.join(m.open)}")
+    if outside(m) and not draft:
+        raise ValueError("\n".join([refusal(m), *summary(m)]))
     if archive and draft:
         raise ValueError("A draft does not go into a Gerber zip")
     body = text(m, spec, draft)
@@ -171,7 +228,7 @@ def write(pcb, out, spec, profile, archive=None, draft=False):
     return m
 
 
-if __name__ == "__main__":
+def main():
     cli = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     cli.add_argument("pcb", type=Path)
     cli.add_argument("out", type=Path)
@@ -183,7 +240,11 @@ if __name__ == "__main__":
                       json.loads((ROOT / "rea/critical.json").read_text())["line_sections"], args.zip, args.draft)
     except ValueError as exc:
         sys.exit(f"No table: {exc}")
-    for i, ((kind, ohm, _, w, gap), r) in enumerate(found.rows.items(), 1):
-        far = abs(r["ohm"] / ohm - 1) > found.cfg.tolerance
-        print(f"{i:>3} {r['layer']:7} {kind} {w:.4f} / {gap or '-'}: about {r['ohm']:.1f} ohm calculated, target {ohm:g}" + (", OUTSIDE the tolerance" if far else ""))
+    print(*summary(found), sep="\n")
     print(f"{args.out}: {len(found.rows)} rows, {len(found.missing)} nets missing, {len(found.open)} with an open connection")
+    if bad := refusal(found):
+        sys.exit(f"The draft does not pass: {bad}")
+
+
+if __name__ == "__main__":
+    main()

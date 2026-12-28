@@ -1736,6 +1736,27 @@
   "value": "required",
   "sense": "equal"
  },
+ "dc_drop.equipotential": {
+  "value": [
+   [
+    "TYPEC1.A1B12",
+    "TYPEC1.B1A12"
+   ],
+   [
+    "TYPEC1.A4B9",
+    "TYPEC1.B4A9"
+   ],
+   [
+    "TYPEC2.A1B12",
+    "TYPEC2.B1A12"
+   ],
+   [
+    "TYPEC2.A4B9",
+    "TYPEC2.B4A9"
+   ]
+  ],
+  "sense": "equal"
+ },
  "dc_drop.USB host 500 mA.available_mV": {
   "value": 250.0,
   "sense": "max"

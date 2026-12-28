@@ -2,6 +2,7 @@
 import copy
 import json
 import re
+import sys
 import uuid
 import zipfile
 
@@ -152,6 +153,79 @@ def test_a_controlled_net_with_one_land_stops_it(tmp_path):
 def test_pair_that_never_couples_stops_it(tmp_path):
     with pytest.raises(ValueError, match="no parallel section"):
         table(board(tmp_path, gap=2.), tmp_path)
+
+
+def pair(coupled, dm=.12):
+    """U_DP and U_DM side by side for ``coupled`` mm from x = 10, then 3 mm apart up to x = 30. The other nets as usual."""
+    a = 10 + coupled
+    return [segment("U_DP", "In2.Cu", .12, (10, 10), (30, 10)), segment("U_DM", "In2.Cu", .12, (10, 10.27), (a, 10.27)),
+            segment("U_DM", "In2.Cu", .12, (a, 10.27), (a, 13)), segment("U_DM", "In2.Cu", dm, (a, 13), (30, 13)),
+            segment("/radio/RF", "F.Cu", .122, (40, 5), (40, 9)), segment("DQ0", "B.Cu", .1, (10, 20), (16, 20))]
+
+
+def test_a_mostly_uncoupled_pair_gets_a_row_per_track(tmp_path):
+    """Two lines that do not couple are two single lines of half the target. The coupled part is too short for a row."""
+    text, rows = table(board(tmp_path, tracks=pair(.5)), tmp_path)
+    row = rows["single-ended, half of a pair L3 (In2.Cu)"]
+    assert row[2] == "L2 (In1.Cu) + L4 (In3.Cu)" and row[4:6] == ["0.1200", "-"] and row[7] == "45 ohm"
+    assert row[8] == "20.250, -10.000" and row[9] == "41.7"  # 19.5 on U_DP, 2.73 + 19.5 on U_DM
+    assert not any("differential" in k for k in rows) and re.search(rf"^ +{row[0]}  U_DP, U_DM$", text, re.M)
+    assert "Half of a pair: " in text and "do not run side by side" not in text
+
+
+def test_each_width_of_an_uncoupled_pair_has_its_own_row(tmp_path):
+    path = board(tmp_path, tracks=pair(.5, dm=.13))
+    it.write(path, tmp_path / "t.txt", SPEC, PROFILE)
+    halves = [line.split("  ") for line in (tmp_path / "t.txt").read_text().splitlines() if "half of a pair  " in line]
+    assert len(halves) == 2 and {w for w in ("0.1200", "0.1300") for h in halves if w in h} == {"0.1200", "0.1300"}
+
+
+def test_a_mostly_coupled_pair_keeps_its_differential_row_only(tmp_path):
+    text, rows = table(board(tmp_path, tracks=pair(15)), tmp_path)
+    assert rows["differential L3 (In2.Cu)"][9] == "15.0" and not any("half" in k for k in rows)
+    assert "do not run side by side (escapes, length tuning): 12.7 mm" in text
+
+
+def test_a_mostly_uncoupled_pair_still_shows_its_coupled_part(tmp_path):
+    _, rows = table(board(tmp_path, tracks=pair(6)), tmp_path)
+    assert rows["differential L3 (In2.Cu)"][9] == "6.0" and rows["single-ended, half of a pair L3 (In2.Cu)"][9] == "30.7"
+
+
+def run(monkeypatch, capsys, path, out, *more, profile=PROFILE):
+    root = out.parent / "root"
+    (root / "rea").mkdir(parents=True, exist_ok=True)
+    (root / "rea/spec.yaml").write_text(yaml.safe_dump(SPEC))
+    (root / "rea/critical.json").write_text(json.dumps({"line_sections": profile}))
+    monkeypatch.setattr(it, "ROOT", root)
+    monkeypatch.setattr(sys, "argv", ["impedance_table.py", str(path), str(out), *more])
+    try:
+        code = it.main()
+    except SystemExit as exc:
+        code = exc.code
+    return code, capsys.readouterr().out
+
+
+def test_a_row_outside_the_tolerance_stops_it(tmp_path, monkeypatch, capsys):
+    good, out, z = board(tmp_path), tmp_path / "t.txt", tmp_path / "g.zip"
+    code, said = run(monkeypatch, capsys, good, out)
+    assert not code and "OUTSIDE" not in said and out.exists()
+    out.unlink()
+    with zipfile.ZipFile(z, "w") as f:
+        f.writestr("b-F_Cu.gtl", "x")
+    bad = board(tmp_path, dq=.2)
+    code, said = run(monkeypatch, capsys, bad, out, "--zip", str(z))
+    assert code and "1 row outside" in code and "B.Cu" in code
+    assert len(re.findall("OUTSIDE the tolerance", code)) == 1 and "about" in code
+    assert not out.exists() and zipfile.ZipFile(z).namelist() == ["b-F_Cu.gtl"]
+    # A draft is written, but it does not pass either.
+    code, said = run(monkeypatch, capsys, bad, out, "--draft")
+    assert code and "DRAFT" in out.read_text() and "OUTSIDE the tolerance" in said
+
+
+def test_an_uncoupled_pair_is_judged_by_half_its_target(tmp_path, monkeypatch, capsys):
+    narrow = [s.replace("(width 0.12)", "(width 0.09)") if "In2.Cu" in s else s for s in pair(.5)]
+    code, _ = run(monkeypatch, capsys, board(tmp_path, tracks=narrow), tmp_path / "t.txt")
+    assert code and re.search(r"In2.Cu +single-ended, half of a pair 0.0900 / -: about .* target 45, OUTSIDE", code)
 
 
 def test_a_stack_other_than_the_spec_stops_it(tmp_path):
