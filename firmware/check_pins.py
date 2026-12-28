@@ -472,6 +472,8 @@ ENABLES = [("U9", "A1", "+5V1"), ("U5", "A1", "+3V3_VCC_IO"),
            ("U8", "1", ("+5V", 27e3, 10e3)), ("U3", "1", ("+3V3_VCC_IO", 10e3, 100e3))]
 # Current limits: resistor from the ILIM pin to GND
 CURRENT_LIMITS = [("U9", "C2", 1500), ("U5", "C2", 4700), ("U4", "C2", 1500), ("U6", "9", 1270)]
+# Fixed-voltage parts: the last two digits are the output voltage. The second one is the second source in docs/fab/parts-audit.md.
+REGULATOR_PARTS = {"U10": ("TLV76718DRVR", "TLV75718PDRVR")}
 # The 1.8 V supplies: U10 (TI TLV767 SLVSE84D, table 5-1) makes +1V8_AVCC out of +5V while +1V8 (VCC_PLL) is up.
 REGULATOR_PINS = {"U10": {"1": "+1V8_AVCC", "2": "+1V8_AVCC", "3": "GND", "4": "+1V8", "5": "GND", "6": "+5V", "7": "GND"}}
 # The 1.8 V supply balls of U1 (H616 datasheet, ball table). No other ball of U1 may be on these nets.
@@ -905,6 +907,9 @@ def farads(value):
 def check_analog_supply(nl):
     """U10 and the 1.8 V balls of U1: a wrong net here damages the SoC or starts AVCC before VCC_PLL."""
     print("\n--- 1.8 V supplies: U10 and U1")
+    for ref, parts in REGULATOR_PARTS.items():
+        value = nl.comps.get(ref, "")
+        (ok if value in parts else fail)("regulator: %s is %s, wanted %s" % (ref, value or "without a value", " or ".join(parts)))
     for ref, table in REGULATOR_PINS.items():
         for pin, want in table.items():
             net = nl.pins.get((ref, pin), ("nothing", ""))[0]
