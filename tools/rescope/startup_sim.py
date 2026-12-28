@@ -128,7 +128,15 @@ def analyse(d, start=0.0, floor_from=None):
                 acc_end_V=round(d["acc"][-1], 3), five_up_ms=round(up * 1e3, 1))
 
 
-LOW = dict(volt=4.845, ron=.045, limit=2.299)
+# 4.845 V is meant at the plug, so only contacts and board copper (36 mOhm) follow. The other cases start at the source, with a 69 mOhm cable.
+LOW = dict(volt=4.845, path=.036, ron=.045, limit=2.299)
+
+
+def part(x):
+    """Loads between idle (0) and the peak (1)."""
+    return {k: IDLE[k] + x * (PEAK[k] - IDLE[k]) for k in PEAK}
+
+
 FAST, SLOW = .61 * 3.82 / 2.21, .5 * .81 / 2.21
 # Name: (arguments of deck, time from which the plug current and the dips are read)
 CASES = {
@@ -141,6 +149,8 @@ CASES = {
     "short on J1, board idle": (dict(short_ms=30, c=BIASED, u9_limit=.99), 30e-3),
     "short on J1, board at its peak, 4.845 V, lowest limit": (dict(LOW, peak=PEAK, short_ms=30, c=BIASED, u9_limit=.99), 30e-3),
     "short on J1, board at its peak, 5.1 V, nominal limits": (dict(volt=5.1, peak=PEAK, short_ms=30, c=BIASED), 30e-3),
+    "short on J1, board at 60 % of its peak, 5.1 V, nominal limits": (dict(volt=5.1, peak=part(.6), short_ms=30, c=BIASED), 30e-3),
+    "short on J1, board at 40 % of its peak, 4.845 V, lowest limit": (dict(LOW, peak=part(.4), short_ms=30, c=BIASED, u9_limit=.99), 30e-3),
     "plug pulled, board at its peak": (dict(peak=PEAK, c=BIASED, unplug_ms=30, end_ms=32), 30e-3),
     "plug pulled, board idle": (dict(c=BIASED, unplug_ms=30, end_ms=36), 30e-3),
 }
@@ -151,6 +161,11 @@ def solve(spice, name):
     d = spice.run(deck(**kwargs), ("time", "five", "eight", "acc", "vplug#branch"))
     if start < 5e-3:
         out = analyse(d, start, floor_from=max(d["time"]) - 2e-3)
+        rows = [(x, v, i) for x, v, i in zip(d["time"], d["five"], d["vplug#branch"]) if x >= start]
+        up = out["five_up_ms"] / 1e3
+        out["ramp_A"] = round(max(i for x, v, i in rows if v < 3.4 and x < up), 3)
+        out["dip_V"] = round(min(v for x, v, i in rows if x > up), 3)
+        out["over_2A_ms"] = round(1e3 * sum(b[0] - a[0] for a, b in zip(rows, rows[1:]) if a[2] > 2), 2)
         out["after_peak_min_V"] = round(min(v for x, v in zip(d["time"], d["five"]) if x > 15e-3), 3) if kwargs.get("peak") else None
         return out
     out = analyse(d, start)

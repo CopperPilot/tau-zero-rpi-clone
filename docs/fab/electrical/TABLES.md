@@ -163,7 +163,7 @@ Effective value: Samsung's typical bias curve at the rail voltage. No tolerance,
 | eFuse enable | U6.1, RE1 374k | At least 350k to VBUS (E p7) | 374k | 24k | D | PASS |
 | Overvoltage cut-off | U6.2, R47 374k, R48 100k | Threshold 1.183-1.223 V (E p8); at most 1.5 V at the pin (E p7) | 5.52 / 5.69 / 5.89 V, 1.2 us (E p10) | 0.02 V above a 5.5 V source | C | PASS |
 | Input survives a wrong supply | U6.5 | 28 V abs max (E p6) | 20 V from a faulty charger; ED2 is a 24 V part | 8 V | D | PASS |
-| Inrush | U6.7, CE1 3.3 nF | SR = 2000/C (E p29), 0.5-0.61 V/ms typical (E p11) | About 0.12-0.15 A into 240 uF nominal, see [STARTUP.md](STARTUP.md) | far under 0.5 A | C | PASS |
+| Inrush | U6.7, CE1 3.3 nF | SR = 2000/C (E p29), 0.5-0.61 V/ms typical (E p11) | 0.13 A nominal, 0.05 to 0.31 A over the spread, calculated in [STARTUP.md](STARTUP.md). Then 0.1 ms at the limit of U6 while U8 and U3 start | at most 0.31 A during the ramp | C | PASS |
 | TYPEC2 role | U7.3, RP4 4.7k to +3V3 | PORT high = DFP, 4.7k (T p5) | 4.7k | - | D | PASS |
 | TYPEC2 controller supply | U7.12 +3V3, U7.11 GND | 2.7-5 V, ramp within 25 ms (T p4) | 3.246-3.390 V, 1.2 ms | 0.5 V | D | PASS |
 | VBUS only after attach | U7.9 -> Q2 -> U4.A1, R44 100k | ID low on attach (T p5) | Off by default | - | D | PASS |
@@ -298,3 +298,4 @@ Every FAIL and OPEN row above, with what closes it. The brief asks for "no open 
 | 11 | 1b inductor resistance, LW1 value | FAIL, OPEN | Acceptance: efficiency only; LW1 by measuring the 1.35 V output | no |
 | 12 | 6 matching network, channel 13 | layout, FAIL | Measure on the first board; disable channel 13 by the country setting if needed | no |
 | 13 | 1c two USB devices at 0.5 A on J1 | FAIL | Feature loss, to be accepted by the owner | **decision** |
+| 14 | [STARTUP.md](STARTUP.md) a short on J1 or the header while the board takes more than about 0.9 A (worst case) or 1.6 A (nominal) | FAIL | Board resets, no part is overloaded. Accept, or a smaller accessory budget | **decision** |
