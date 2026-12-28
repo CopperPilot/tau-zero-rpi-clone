@@ -95,7 +95,8 @@ Pins of two-terminal parts are trivially numbered 1/2. Lands were compared only 
 | CC7, CH2, CU4, C50 (changed/new) | C315248 | CL05A106MP5NUNC | 10uF | lcsc:C_0402_1005Metric_C15525 | PASS: Samsung CL05A106MP5NUNC spec sheet p1: 0402, X5R, 10 uF +-20%, rated 10 V, 1.0x0.5x0.5 mm (+-0.2), terminal 0.25 +-0.10 | NOT VERIFIED vs maker land pattern | 526632 | CC7, CU4, C50 on +5V1 (U8 out), CH2 on HDMI_5V: 50 to 54% of rating, no longer the 79% warning. The DC-bias curve of this MPN was not obtained, so the capacitance at 5 V stays unquantified (the 6.3 V part lost about 76%). |
 | CW22 | C368809 | CL05A475KP5NRNC | 4.7uF | lcsc:C_Samsung_CL05_015 | MATCH (LCSC record: Capacitance=4.7uF; Temperature Coefficient=X5R; Tolerance=±10%; Voltag) | NOT VERIFIED vs maker land pattern | 1309765 |  |
 | C5,C40,C44 | C96446 | CL10A106MA8NRNC | 10uF | lcsc:C_0603_1608Metric_C96446 | MATCH (LCSC record: Capacitance=10uF; Temperature Coefficient=X5R; Tolerance=±20%; Voltage) | NOT VERIFIED vs maker land pattern | 4838924 | 25 V on 5 V ok |
-| C41,C43,C53,C54,CW25 | C59461 | CL10A226MQ8NRNC | 22uF | lcsc:C_0603_1608Metric | MATCH (LCSC record: Capacitance=22uF; Temperature Coefficient=X5R; Tolerance=±20%; Voltage) | NOT VERIFIED vs maker land pattern | 3361570 | 6.3 V on +3V3 ok (52%), C53 and C54 on the core rails |
+| C41,C43,C53,CW25 | C59461 | CL10A226MQ8NRNC | 22uF | lcsc:C_0603_1608Metric | MATCH (LCSC record: Capacitance=22uF; Temperature Coefficient=X5R; Tolerance=±20%; Voltage) | NOT VERIFIED vs maker land pattern | 3361570 | 6.3 V on +3V3 ok (52%), C53 on VDD_CPU |
+| C54 (changed 29 Dec) | C140782 | GRM188R60J476ME15D | 47uF | lcsc:C_0603_1608Metric | PASS: Murata GRM188R60J476ME15-01A p2 (10 Jun 2026): 47 uF, X5R, 6.3 V, +-20%, 1.6 x 0.8 x 0.8 mm (+-0.2), "In production". For consumer equipment only | No recommended land in the sheet. Test board p6: gap 1.0, over all 3.0, width 1.2 mm; ours 0.65, 2.45, 0.95, as for the other 0603 | 195649 | VDD_SYS, at most 0.99 V. 40.1 uF at 0.94 V (typical curve) |
 | C45-C49,CP1,CP6,CP9,CW23 | C86295 | CL10A226MP8NUNE | 22uF | lcsc:C_0603_1608Metric | MATCH (LCSC record: 22uF X5R 10 V) | NOT VERIFIED vs maker land pattern | 611033 | C45-C49, CP1, CP6 and CP9 are on +5V/+5V1 (50% of rating); expect heavy DC-bias loss. U8 needs CI >= 4 uF and CO >= 7 uF effective (ZHCSJ11D p5). |
 | C51 | C85923 | GRM033C71C104KE14D | 100nF | lcsc:C_Murata_GRM033_KE14 | MATCH (same code as the other 100 nF) | NOT VERIFIED | see stock table | on ACC_5V next to C52: 16 V rating on 5 V is fine |
 
@@ -151,7 +152,7 @@ For the previous 6.3 V CL05A106MQ5NUNC the Samsung characteristics sheet showed 
 | Lands without a maker's pattern | LW1 (PNLS spec has none), ANT1 (Johanson p2 drawing is raster), all passives (Yageo points to another document; Murata, Samsung give none). | Maker land for those parts. | Yageo "Chip resistors mounting", Johanson application note for the 2450AT07A0100; or JLC DFM report on the real files, which compares pads to the part body. |
 | D1/D2, D17, CP26 polarity on the board | Data sheet side closed: D1/D2 cathode is terminal (1), D17 bar is the cathode (JCET Rev E p1, p3), CP26 stripe is the anode end (KEMET T491 p4). None has a silkscreen polarity mark. | Whether the assembly orientation is right. | JLC's assembly preview must show: D1/D2 cathode end over pad 1 (GND), D17 bar over HDMI_CEC pad 1, CP26 stripe over the +5V pad 1. U10: pin-1 dot at the top-left pad (OUT, +1V8_AVCC) at rotation 0. |
 
-## Stock table (collected 2026-12-28, 80 distinct LCSC codes, 248 components in the netlist, with R56, TP1-TP16 and the unfitted CW28, CW29)
+## Stock table (collected 2026-12-28, 81 distinct LCSC codes, C140782 on 29 Dec, 248 components in the netlist, with R56, TP1-TP16 and the unfitted CW28, CW29)
 
 Quantity: 5 boards plus a spare allowance chosen by this audit: +20 for 0201/0402 passives, +10 for 0603 passives, +2 for everything else. (The project's own check, `tools/check_supply.py`, uses JLC's recommended quantity; the figures here are simpler and stated so they can be replaced.) Type: JLC "basic" = no extra feeder fee, "extended" otherwise. Risk rule: AT RISK = JLC stock below 5 times the need; WATCH = JLC stock below 10 times the need, or LCSC stock below the need (JLC stock alone then carries the order).
 4 lines are basic, 76 are extended. The lines changed by fab/sch-values were read again the same day. A snapshot only: stock moves in hours (TF1 C114218 fell from 1119 to 444 the same day).
@@ -235,7 +236,8 @@ Quantity: 5 boards plus a spare allowance chosen by this audit: +20 for 0201/040
 | C130723 | NCD0402G1 | D2 | 1 | 7 | 455252 | 431440 | extended | ok |
 | C295786 | RC0201FR-071ML | RS3 | 1 | 25 | 1819827 | 1727000 | extended | ok |
 | C138135 | RC0201FR-074K7L | R42, RH12, RP4 | 3 | 35 | 3982562 | 3664400 | extended | ok |
-| C59461 | CL10A226MQ8NRNC | C41, C43, C53, C54, CW25 | 5 | 35 | 3305798 | 398580 | basic | ok |
+| C140782 | GRM188R60J476ME15D | C54 | 1 | 15 | 195649 | 67075 | extended | ok |
+| C59461 | CL10A226MQ8NRNC | C41, C43, C53, CW25 | 4 | 30 | 3305798 | 398580 | basic | ok |
 | C96446 | CL10A106MA8NRNC | C40, C44, C5 | 3 | 25 | 6250451 | 2578860 | basic | ok |
 | C15127 | AO3401A | Q2 | 1 | 7 | 1464838 | 983320 | basic | ok |
 
@@ -380,6 +382,7 @@ Public LCSC-hosted URLs, as returned by the LCSC product API on 2026-12-28. Revi
 | C5365290 | AXP313A | X-Powers Tech | https://datasheet.lcsc.com/datasheet/pdf/ace17b6ccf0935eec1dd20b25fd5d623.pdf |
 | C541209 | CC0201JRNPO9BN240 | YAGEO | https://datasheet.lcsc.com/datasheet/pdf/4eca2bb4b507f1633db47e922d632b95.pdf |
 | C57784 | RC0201FR-07510RL | YAGEO | https://datasheet.lcsc.com/datasheet/pdf/b426be3ce22c6de3e0c3a2248e49159e.pdf |
+| C140782 | GRM188R60J476ME15D | Murata Electronics | https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM188R60J476ME15-01A-EN_PDF_CERAMICCAPACITORSMD |
 | C59461 | CL10A226MQ8NRNC | Samsung Electro-Mechanics | https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf |
 | C6204143 | GRM035R61C225ME01D | Murata Electronics | https://datasheet.lcsc.com/datasheet/pdf/1fe4e3f6d1dfeeb74d8dd9835f917faa.pdf |
 | C62164 | 0201CG180J500NT | FH (Guangdong Fenghua Advanced Tech) | https://datasheet.lcsc.com/datasheet/pdf/09fe2daf22580a99fa7fea93ccb20fb7.pdf |

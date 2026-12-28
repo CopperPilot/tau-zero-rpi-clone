@@ -1,9 +1,11 @@
 """C53 and C54 must sit at the SoC: a short way in copper to a ball, longer to the inductor, and their own GND via."""
+import json
 from types import SimpleNamespace
 
 import pytest
 from shapely import box
 
+from rea_hardware.gates.mlcc import Characterization
 from rea_hardware.routing import Pad, Track, Via
 from rescope import bulk_place as bp
 
@@ -93,3 +95,15 @@ def test_the_two_parts_of_this_board():
     assert set(bp.PARTS) == {"C53", "C54"}
     for ref, (rail, inductor) in bp.PARTS.items():
         assert net[f"{ref}.1"] == net[inductor] == rail and net[f"{ref}.2"] == "GND"
+
+
+def test_c54_gives_what_the_guide_leaves_to_it():
+    """TABLES.md section 2d. The 22 uF part that was there before is too small."""
+    mlcc = json.loads((bp.ROOT / "rea/critical.json").read_text())["mlcc"]
+    row = mlcc["requirements"]["C54"]
+    part = Characterization.model_validate(mlcc["parts"][row["lcsc"]])
+    c = row["conditions"]["bounded"]
+    left = (1 - part.tolerance) * (1 - c["thermal"]) * (1 - c["aging"]) * (1 - c["signal"])
+    assert row["lcsc"] == "C140782" and part.mpn == "GRM188R60J476ME15D"
+    assert 47 * part.fraction(row["bias_V"]) * left > row["minimum_uF"] > 22 * .92 * left
+    assert row["minimum_uF"] / left == pytest.approx(44.4 - 17.5, abs=.2)
