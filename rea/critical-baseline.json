@@ -2745,8 +2745,8 @@
  },
  "land_part.L2": {
   "value": [
-   "Chilisin HEI252012A",
-   "C412888"
+   "Abracon AOTA-B252010S",
+   "C24383011"
   ],
   "sense": "equal"
  },
@@ -3310,7 +3310,7 @@
  "land_part.R49": {
   "value": [
    "Yageo RC0201",
-   "C138165"
+   "C106224"
   ],
   "sense": "equal"
  },
@@ -3814,27 +3814,27 @@
   "sense": "equal"
  },
  "lands.Murata DFE252012F": {
-  "value": "56db89ae97fe1902",
+  "value": "431a566a9640b196",
   "sense": "equal"
  },
  "land_part.LP1": {
   "value": [
-   "Murata DFE252012F",
-   "C435392"
+   "Cybermax CMLO252010T",
+   "C5122469"
   ],
   "sense": "equal"
  },
  "land_part.LP2": {
   "value": [
-   "Murata DFE252012F",
-   "C435392"
+   "Cybermax CMLO252010T",
+   "C5122469"
   ],
   "sense": "equal"
  },
  "land_part.LP3": {
   "value": [
-   "Murata DFE252012F",
-   "C435392"
+   "Cybermax CMLO252010T",
+   "C5122469"
   ],
   "sense": "equal"
  },
@@ -4751,14 +4751,14 @@
  },
  "body.CP1": {
   "value": [
-   "C96446",
+   "C86295",
    [
     1.6,
     0.8
    ],
    [
     1.8,
-    1
+    1.0
    ],
    "0603"
   ],
@@ -4901,14 +4901,14 @@
  },
  "body.CP6": {
   "value": [
-   "C96446",
+   "C86295",
    [
     1.6,
     0.8
    ],
    [
     1.8,
-    1
+    1.0
    ],
    "0603"
   ],
@@ -4946,14 +4946,14 @@
  },
  "body.CP9": {
   "value": [
-   "C96446",
+   "C86295",
    [
     1.6,
     0.8
    ],
    [
     1.8,
-    1
+    1.0
    ],
    "0603"
   ],
@@ -5582,22 +5582,22 @@
  },
  "body.L2": {
   "value": [
-   "C412888",
+   "C24383011",
    [
     2.5,
     2.0
    ],
    [
-    2.8,
-    2.3
+    2.7,
+    2.2
    ],
-   null
+   "1206"
   ],
   "sense": "equal"
  },
  "body.LP1": {
   "value": [
-   "C435392",
+   "C5122469",
    [
     2.5,
     2.0
@@ -5612,7 +5612,7 @@
  },
  "body.LP2": {
   "value": [
-   "C435392",
+   "C5122469",
    [
     2.5,
     2.0
@@ -5627,7 +5627,7 @@
  },
  "body.LP3": {
   "value": [
-   "C435392",
+   "C5122469",
    [
     2.5,
     2.0
@@ -5927,7 +5927,7 @@
  },
  "body.R49": {
   "value": [
-   "C138165",
+   "C106224",
    [
     0.6,
     0.3
@@ -7146,7 +7146,7 @@
  },
  "pins.L2": {
   "value": [
-   "C412888",
+   "C24383011",
    "f5bf2cd14c7252b1"
   ],
   "sense": "equal"
@@ -7195,21 +7195,21 @@
  },
  "pins.LP1": {
   "value": [
-   "C435392",
+   "C5122469",
    "f5bf2cd14c7252b1"
   ],
   "sense": "equal"
  },
  "pins.LP2": {
   "value": [
-   "C435392",
+   "C5122469",
    "f5bf2cd14c7252b1"
   ],
   "sense": "equal"
  },
  "pins.LP3": {
   "value": [
-   "C435392",
+   "C5122469",
    "f5bf2cd14c7252b1"
   ],
   "sense": "equal"
@@ -8643,5 +8643,264 @@
  "protection.ACC_5V beside TYPEC2.max_V": {
   "value": 5.25,
   "sense": "max"
+ },
+ "bodies.C86295.C45.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "bodies.C86295.C46.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "bodies.C86295.C47.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "bodies.C86295.C48.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "bodies.C86295.C49.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "bodies.C86295.CP1.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "bodies.C86295.CP6.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "bodies.C86295.CP9.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "bodies.C86295.CW23.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "bodies.C24383011.L2.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "bodies.C5122469.LP1.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "bodies.C5122469.LP2.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "bodies.C5122469.LP3.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "bodies.C106224.R49.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "bodies.C155737.R55.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "bodies.C2870458.U10.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "dc_drop.AVCC U1.D18.available_mV": {
+  "value": 2.0,
+  "sense": "max"
+ },
+ "dc_drop.AVCC U1.H17.available_mV": {
+  "value": 2.0,
+  "sense": "max"
+ },
+ "dc_drop.AVCC U1.H20.available_mV": {
+  "value": 2.0,
+  "sense": "max"
+ },
+ "land_part.R55": {
+  "value": [
+   "Yageo RC0201",
+   "C155737"
+  ],
+  "sense": "equal"
+ },
+ "lands.TI TLV767 DRV0006A": {
+  "value": "ef49f7b80e9b2e36",
+  "sense": "equal"
+ },
+ "land_part.U10": {
+  "value": [
+   "TI TLV767 DRV0006A",
+   "C2870458"
+  ],
+  "sense": "equal"
+ },
+ "lands.Abracon AOTA-B252010S": {
+  "value": "2583dbb21ad136ac",
+  "sense": "equal"
+ },
+ "body.C45": {
+  "value": [
+   "C86295",
+   [
+    1.6,
+    0.8
+   ],
+   [
+    1.8,
+    1.0
+   ],
+   "0603"
+  ],
+  "sense": "equal"
+ },
+ "body.C46": {
+  "value": [
+   "C86295",
+   [
+    1.6,
+    0.8
+   ],
+   [
+    1.8,
+    1.0
+   ],
+   "0603"
+  ],
+  "sense": "equal"
+ },
+ "body.C47": {
+  "value": [
+   "C86295",
+   [
+    1.6,
+    0.8
+   ],
+   [
+    1.8,
+    1.0
+   ],
+   "0603"
+  ],
+  "sense": "equal"
+ },
+ "body.C48": {
+  "value": [
+   "C86295",
+   [
+    1.6,
+    0.8
+   ],
+   [
+    1.8,
+    1.0
+   ],
+   "0603"
+  ],
+  "sense": "equal"
+ },
+ "body.C49": {
+  "value": [
+   "C86295",
+   [
+    1.6,
+    0.8
+   ],
+   [
+    1.8,
+    1.0
+   ],
+   "0603"
+  ],
+  "sense": "equal"
+ },
+ "body.CW23": {
+  "value": [
+   "C86295",
+   [
+    1.6,
+    0.8
+   ],
+   [
+    1.8,
+    1.0
+   ],
+   "0603"
+  ],
+  "sense": "equal"
+ },
+ "body.R55": {
+  "value": [
+   "C155737",
+   [
+    0.6,
+    0.3
+   ],
+   [
+    0.63,
+    0.33
+   ],
+   "0201"
+  ],
+  "sense": "equal"
+ },
+ "body.U10": {
+  "value": [
+   "C2870458",
+   [
+    2.0,
+    2.0
+   ],
+   [
+    2.1,
+    2.1
+   ],
+   "QFN"
+  ],
+  "sense": "equal"
+ },
+ "dc_load.+1V8_AVCC": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "dc_pitch.+1V8_AVCC": {
+  "value": 0.15,
+  "sense": "max"
+ },
+ "pins.U10": {
+  "value": [
+   "C2870458",
+   "f985fba5ac73899c"
+  ],
+  "sense": "equal"
+ },
+ "assembly_body.C24383011": {
+  "value": [
+   "inductor",
+   null
+  ],
+  "sense": "equal"
+ },
+ "assembly_body.C5122469": {
+  "value": [
+   "inductor",
+   null
+  ],
+  "sense": "equal"
+ },
+ "lands.Cybermax CMLO252010T": {
+  "value": "7fa83d3983e6cb2e",
+  "sense": "equal"
+ },
+ "dc_drop.5 V U10.6.available_mV": {
+  "value": 1672.904,
+  "sense": "max"
+ },
+ "load_floor.U10.6.min_V": {
+  "value": 3.0,
+  "sense": "min"
  }
 }

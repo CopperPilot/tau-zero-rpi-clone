@@ -62,15 +62,15 @@ USBC = "/Dual USB-C Power and Data, Status LEDs/"
 RADIO = "/Wi-Fi BT AP6212/"
 HDMI_5V = "/Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/HDMI_5V"
 DXIN = "/Allwinner H616 SoC Core, 24MHz Clock & SPI0 NOR Boot Flash/DXIN"
-DRAM, SYS, CPU, IO = "+1V35_VCC_DRAM", "+0V9_VDD_SYS", "+0V9_VDD_CPU", "+3V3_VCC_IO"
+DRAM, SYS, CPU, IO, AVCC = "+1V35_VCC_DRAM", "+0V9_VDD_SYS", "+0V9_VDD_CPU", "+3V3_VCC_IO", "+1V8_AVCC"
 
 
 # Supply balls by rail. H pp 21-26, ball table: VDD_SYS with VDD_GPU and VDD_GPUFB, VDD_CPU with VDD_CPUFB, VCC_IO/PC/PI/EPHY/
-# USB on 3.3 V, VCC_DCXO/PLL/HDMI/TV, AVCC, AC_AVCC and VDD18_DRAM on 1.8 V. AGND H18 and the GND balls on GND.
+# USB on 3.3 V, VCC_DCXO/PLL/HDMI and VDD18_DRAM on +1V8, AVCC, AC_AVCC and VCC_TV on +1V8_AVCC (U10, +/-1 %). AGND H18 and the GND balls on GND.
 # D p6 to p8, ball table: VDD and VDDQ, VSS and VSSQ. A pin table: GND pins of the module.
 BALLS = {
     "U1": {SYS: "F8 F9 F10 F11 F12 F13 G8 G9 G10 G11 G12", CPU: "H8 H9 J8 J9 J10 J11 L8", IO: "D10 E18 F5 J6 M18",
-           "+1V8": "D11 D12 D18 F18 H17 H20 L14", DRAM: "L9 L10 L11 L12 L13",
+           "+1V8": "D11 D12 F18 L14", AVCC: "D18 H17 H20", DRAM: "L9 L10 L11 L12 L13",
            "GND": "A1 A10 A18 A21 B6 B16 D19 F14 F15 G13 G14 G15 H10 H11 H12 H13 H14 H15 H18 H19 J12 J13 J14 J15 K8 K9 K10 K11 "
                   "K12 K13 K14 K15 L21 M1 M2 M3 N6 N9 N12 N15 N18 P3 R5 R21 T1 T3 T8 T10 T15 T17 U6 U13 V1 V5 V12 V19 V21"},
     "UD1": {DRAM: "A1 A8 B2 C1 C9 D2 D9 E9 F1 G7 H2 H9 K2 K8 N1 N9 R1 R9",
@@ -122,11 +122,16 @@ BODIES = {
     "C2836598": dict(size_mm=[1.6, 1.6], spacing_class="QFN", source="TI TUSB320LI RWB0012A, as in parts.py"),
     "C15999": dict(size_mm=[1.3, 1.7], spacing_class="SOT", source="ST DS4260 table 4, maximum body, as in parts.py"),
     "C2443373": dict(size_mm=[1.0, .6], spacing_class="0402", source="Nexperia PESD24VF1BL SOD882, as in parts.py"),
-    "C435392": dict(size_mm=[2.5, 2.0], max_size_mm=[2.7, 2.2], spacing_class="1206",
-                    source="Murata DFE252012F p1, +/-0.2 mm. 1206 spacing row as in parts.py"),
+    "C5122469": dict(size_mm=[2.5, 2.0], max_size_mm=[2.7, 2.2], spacing_class="1206",
+                     source="Cybermax CMLO252010T p1, +/-0.2 mm. 1206 spacing row as in parts.py"),
+    "C24383011": dict(size_mm=[2.5, 2.0], max_size_mm=[2.7, 2.2], spacing_class="1206",
+                      source="Abracon AOTA-B252010S p3, +/-0.2 mm. 1206 spacing row as for the other inductors"),
+    "C2870458": dict(size_mm=[2.0, 2.0], max_size_mm=[2.1, 2.1], spacing_class="QFN", source="TI TLV767 SLVSE84D drawing DRV0006A, 2.0 +/-0.1 mm"),
     "C907837": dict(size_mm=[2.6, 1.1], spacing_class="QFN", source="TECH PUBLIC RCLAMP0524P p5, maximum body, as in parts.py"),
     "C315248": dict(size_mm=[1.0, .5], max_size_mm=[1.2, .7], spacing_class="0402",
                     source="Samsung CL05A106MP5NUNC product page, 1.00 +/-0.20 x 0.50 +/-0.20 mm"),
+    "C86295": dict(size_mm=[1.6, .8], max_size_mm=[1.8, 1.0], spacing_class="0603",
+                   source="Samsung MLCC catalogue, structure and dimensions, 0603: 1.60 x 0.80 mm. +/-0.20 mm counted, as for C96446"),
     "C2845237": dict(size_mm=[2, 3], max_size_mm=[2.1, 3.1], spacing_class="QFN", source="TI SLVSEU9D drawing DLA0010A, 2.0 x 3.0 +/-0.1 mm"),
     "C668312": dict(size_mm=[2.0, 1.6], max_size_mm=[2.2, 1.8], spacing_class="1206",
                     source="Murata DFE201612E p1, +/-0.2 mm. 1206 spacing row as for the other inductors"),
@@ -260,15 +265,19 @@ def dc_drop(design, protection, feedback, case_name="Simultaneous load", reserve
         SYS: spread("U1", SYS, 1.1), CPU: spread("U1", CPU, 1.65), IO: spread("U1", IO, .06),
         # 0.7 A kept from the ten-layer profile. The DDR3L device itself takes at most 0.31 A (D p41).
         DRAM: spread("U1", DRAM, .2) | spread("UD1", DRAM, .5),
-        # 20 mA on VDD18_DRAM (MangoPi MQ-Quad schematic p2 note), the other balls as before
-        "+1V8": {p: .03 / 7 for p in design.balls("U1", "+1V8")} | {"U1.L14": .02},
+        # 20 mA on VDD18_DRAM (MangoPi MQ-Quad schematic p2 note). The other three balls carry what six had before AVCC left, so the rail is no lighter.
+        "+1V8": {p: .03 * 6 / 7 / 3 for p in design.balls("U1", "+1V8")} | {"U1.L14": .02},
+        # The Allwinner guide p9 gives 100 mA for all 1.8 V pins together and H no value for one. The copper of AVCC carries all of it.
+        AVCC: spread("U1", AVCC, .1),
     }
-    sources = {"+3V3": "L2.2", SYS: "LP1.2", CPU: "LP2.2", IO: "U2.12", DRAM: "LP3.2", "+1V8": "U2.15"}
+    sources = {"+3V3": "L2.2", SYS: "LP1.2", CPU: "LP2.2", IO: "U2.12", DRAM: "LP3.2", "+1V8": "U2.15", AVCC: "U10.1"}
     out = {net: sum(rails[net].values()) for net in sources}
     for net, pin in sources.items():
         rails[net] = {pin: -out[net], **rails[net]}
     # U3 input at 80 % efficiency and the highest output voltage. PMIC inputs also carry the two LDO loads.
     buck = out["+3V3"] * 3.39 / (PATH_V * .8)
+    # U10 is a linear regulator: its input current is its load, the share of its three balls in the planning load of 30 mA, which U2 carried before.
+    avcc_in = .03 * 3 / 7
     pmic = {"U2.2": .24, "U2.17": .37, "U2.20": .36}
     usb_a, hdmi_a, acc_a = (sum(p.values()) for p in (usb, hdmi, flex))
     header_A = sum(a for p, a in flex.items() if p.startswith("DP40."))
@@ -276,7 +285,7 @@ def dc_drop(design, protection, feedback, case_name="Simultaneous load", reserve
     # U8 feeds the three switches. The protection gate takes its input current at the highest output voltage and at the lowest input voltage that
     # the budget "U8 start" allows. That budget keeps the size it has with U8 at 5 V in and the nominal output (tools/rescope/five_volt.py): this
     # case has less current than the lowest eFuse limit, for which load_floors.py calculates, so each allowance on +5V shrinks by the ratio of the two.
-    # The part that J1 and DP40 add is left out of the ratio, which is the strict side.
+    # The parts that J1, DP40 and U10 add are left out of the ratio, which is the strict side.
     u8, u8_a = protection["converters"]["U8"], usb_a + hdmi_a + acc_a
     at_5V = sum(pmic.values()) + buck + (u8_a - (acc_a if reserve_V else 0.)) * five_volt.output()[1] / (PATH_V * u8["efficiency"])
     share = at_5V / load_floors.full_load()["input_A"]
@@ -292,7 +301,7 @@ def dc_drop(design, protection, feedback, case_name="Simultaneous load", reserve
         if want != {k: u8[k] for k in want}:
             raise ValueError(f"rea/protection-6l.json, converter U8 is stale. It must have {json.dumps(want)}")
     boost = u8_a * u8["output_V"][1] / (u8["efficiency"] * u8["input_V"])
-    rail5 = {**pmic, "U3.4": buck, "U8.10": boost}
+    rail5 = {**pmic, "U3.4": buck, "U8.10": boost, "U10.6": avcc_in}
     rails["+5V1"] = {"U8.6": -u8_a, "U4.B1": usb_a, "U5.B1": hdmi_a, "U9.B1": acc_a}
     total = sum(rail5.values())
     rails["+5V"] = {"U6.6": -total, **rail5}
@@ -301,11 +310,11 @@ def dc_drop(design, protection, feedback, case_name="Simultaneous load", reserve
     def back(ref, amps):
         return {p: -a for p, a in spread(ref, "GND", amps).items()}
 
-    soc = {p: a for net in (SYS, CPU, IO, DRAM, "+1V8", "+3V3") for p, a in rails[net].items() if p.startswith("U1.")}
+    soc = {p: a for net in (SYS, CPU, IO, DRAM, "+1V8", AVCC, "+3V3") for p, a in rails[net].items() if p.startswith("U1.")}
     pmic_out = sum(out[n] for n in (SYS, CPU, IO, DRAM, "+1V8"))
     rails["GND"] = {
         "TYPEC1.A1B12": total, "TYPEC2.A1B12": -usb["TYPEC2.A4B9"], "R49.2": -usb["R49.1"], "HDMI1.7": -hdmi_a, "J1.2": -j1_a,
-        "U2.21": pmic_out - sum(pmic.values()), "U3.2": out["+3V3"] - buck, "U8.8": u8_a - boost,
+        "U2.21": pmic_out - sum(pmic.values()), "U3.2": out["+3V3"] - buck, "U8.8": u8_a - boost, "U10.3": out[AVCC] - avcc_in,
         **back("U1", sum(soc.values())), **back("UD1", .5), **back("UW1", .33),
         **({f"DP40.{n}": -header_A / 8 for n in (6, 9, 14, 20, 25, 30, 34, 39)} if header_A else {}),
         "TF1.6": -.2, "U61.4": -.025, "Y3.5": -.00025, "R41.2": -6e-5, "U7.10": -.00025}
@@ -326,7 +335,7 @@ def dc_drop(design, protection, feedback, case_name="Simultaneous load", reserve
         row = protection["paths"][name]
         budget(name, round((u8["output_V"][0] - row["min_V"]) * 1000, 6),
                {"+5V1": ["R50.1", f"{switch}.B1"], net: [f"{switch}.B2", row["output_pin"]], "GND": [row["return_pin"], "R51.2"]}, amps * ron[switch])
-    returns = {"U2": "U2.21", "U3": "U3.2", "U8": "U8.8"}
+    returns = {"U2": "U2.21", "U3": "U3.2", "U8": "U8.8", "U10": "U10.3"}
     # J1 and DP40 together may take 0.52 A (2.9 W) when TYPEC2 is empty. This case has only the rest beside a full TYPEC2, so what 0.52 A loses in 0.206 ohm
     # stays reserved: 54 mOhm in U9 and 152 mOhm in the copper of ACC_5V, of the branch of +5V1 and of the return.
     # tools/rescope/j1_case.py solves the full load itself, on the copper of the layout, for J1, for DP40 and for half on each.
@@ -355,6 +364,11 @@ def dc_drop(design, protection, feedback, case_name="Simultaneous load", reserve
                                                ("ALDO", "+1V8", "U2.15", 54., "U1", "U1.J12")):
         for pin in design.balls(ref, net):
             budget(f"{name} {pin}", avail, {net: [sense, pin], "GND": [cold, "U2.9"]})
+    # U10 gives 1.782 V at least at its SNS pin (TI TLV767 SLVSE84D 6.5: 1 % over load, line and temperature). H p35: AVCC and AC_AVCC 1.764 V, VCC_TV 1.78 V.
+    # The guide p9 asks 1.78 V of AVCC too, for the accuracy of video and temperature sensor, so all three balls are held to it. U10.2 carries no current:
+    # its voltage is that of the place where the sense track joins, so a sense track that joins too early shows here as copper in the way.
+    for pin in design.balls("U1", AVCC):
+        budget(f"AVCC {pin}", 2., {AVCC: ["U10.2", pin], "GND": ["U1.H18", "U10.3"]})
     pairs = {USBC + "TYPEC1_VBUS": [["TYPEC1.A4B9", "TYPEC1.B4A9"]], USBC + "USB1_VBUS": [["TYPEC2.A4B9", "TYPEC2.B4A9"]],
              "GND": [["TYPEC1.A1B12", "TYPEC1.B1A12"], ["TYPEC2.A1B12", "TYPEC2.B1A12"]]}
     pitch = {DRAM: .35, "GND": .5}

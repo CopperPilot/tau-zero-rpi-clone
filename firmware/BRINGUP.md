@@ -48,6 +48,7 @@ stop (remove power) at the first "stop" condition.
 | 4 | +3V3_VCC_IO (DLDO1) | **TP4**; CP3.1 (B, 131.4, 98.4) | 3.3 V +/-3 % | 0 V (this rail also enables the +3V3 buck) or above 3.45 V |
 | 5 | +3V3 (SY8089 buck U3) | **TP3**; L2.2 (B, 164.8, 95.2) | 3.32 V nominal, 3.25 to 3.39 V (R40 45.3k, R41 10k, 0.6 V +/-2 % reference) | above 3.45 V |
 | 6 | +1V8 (ALDO1) | **TP5**; CP2.1 (B, 130.4, 100.5) | 1.8 V +/-3 % | above 1.9 V |
+| 6a | +1V8_AVCC (LDO U10, from +5V, enabled by +1V8) | C57.1 or C56.1, no test point | 1.782 to 1.818 V, about 1 ms after +1V8. Scope it with +1V8, +0V9_VDD_SYS (TP8) and AP_RESET_N (step 10): it must be up before VDD_SYS starts and at least 8 ms before reset ends | above 1.836 V, or under 1.764 V with +5V and +1V8 present |
 | 7 | +0V9_VDD_SYS (DCDC1) | **TP8**; CP4.1 (B, 129.4, 98.2) | about 0.9 V (OTP; SPL does not set DCDC1 on AXP313, a build warning says so) | above 1.0 V |
 | 8 | +0V9_VDD_CPU (DCDC2) | **TP7**; LP2.2 (F, 126.9, 98.2) | OTP default, about 0.9 V | above 1.1 V |
 | 9 | DDR_VREF | **TP9**; CD14.1 (B, 158.0, 106.4) | half of +1V35 (RD2/RD3 1k/1k divider): 0.5 x step-3 value | not equal to half of step 3 within 3 % |
@@ -243,7 +244,7 @@ is only that good. Do sections 1 to 8 first.
 Setup:
 - Bench supply at TYPEC1 with a current reading, set so that **TP2 (+5V) reads 5.0 V**. Meters on TP2 and TP8 (VDD_SYS).
 - DCDC1 current from the voltage across its inductor LP1: 10 k from LP1 pad 1 (the switching side) to a 1 uF capacitor whose other
-  end is on TP8. The millivoltmeter across the capacitor then reads the mean drop, current times the resistance of LP1 (40 mOhm at most).
+  end is on TP8. The millivoltmeter across the capacitor then reads the mean drop, current times the resistance of LP1 (25 mOhm typical, 30 at most).
 - Calibrate: note the reading, hang 1.8 ohm 1 W from TP8 to GND (0.5 A at 0.9 V), note it again. Resistance of LP1 = change in V / load current.
   Repeat with LP1 warm. Copper gains 0.4 % per kelvin.
 
@@ -302,7 +303,7 @@ Tabs 25 and 26 are GND.
 - **Nothing on the board enforces this budget.** Above it U6 may reach its limit (2.30 to 2.96 A, by part). It then holds the current, +5V falls, U6 heats up,
   switches off and tries again after about 0.1 s (TI SLVSFC9C). The whole board loses power and resets, and a write to the SD card may be lost.
 - **3.3 V pins of J1 and DP40 together: at most 0.17 A (0.73 W).** The heat of U3 sets this: 170 C/W and 125 C (Silergy p2) in 50 C air allow 0.441 W of loss, at 85 % efficiency 2.50 W out or 0.74 A, and the board itself
-  takes 0.57 A. Nothing enforces it. The earlier limit of 0.67 A held only up to 47 C. Numbers: `docs/fab/electrical/TABLES.md` section 1a.
+  takes 0.57 A. The typical efficiency is 94 %. Nothing enforces the limit. The earlier limit of 0.67 A held only up to 47 C. Numbers: `docs/fab/electrical/TABLES.md` section 1a.
   Calculated with `tools/rescope/five_volt.py` not measured. The margin to the lowest eFuse limit is 0.024 A at the worst row, 5.1 V, and 0.012 A there if U8 regulates 1.6 % high, 0.007 A at 2.0 %.
   Between two rows use the lower one.
 - **Voltage at pins 1, 12 and 23, and at DP40 pins 2 and 4: at least 4.75 V** (USB 2.0 7.2.1, host port. For the header no source sets a minimum, it keeps the same). They run from +5V1, the output of U8, through the switch U9: 4.91 to 5.20 V before the copper.

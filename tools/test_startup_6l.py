@@ -18,10 +18,10 @@ def run(spice, name):
 
 def test_start(spice):
     row = run(spice, "start, nominal")
-    assert row["five_up_ms"] == pytest.approx(8.7, abs=.2) and row["ramp_A"] == pytest.approx(.134, abs=.01)
+    assert row["five_up_ms"] == pytest.approx(8.7, abs=.2) and row["ramp_A"] == pytest.approx(.154, abs=.01)
     assert row["dip_V"] == pytest.approx(4.72, abs=.02)
     row = run(spice, "start, fastest slew, 5.355 V, capacitors +20 %")
-    assert row["five_up_ms"] == pytest.approx(4.9, abs=.2) and row["ramp_A"] == pytest.approx(.31, abs=.01)
+    assert row["five_up_ms"] == pytest.approx(4.9, abs=.2) and row["ramp_A"] == pytest.approx(.354, abs=.01)
 
 
 def test_full_load_agrees_with_the_dc_budget(spice):

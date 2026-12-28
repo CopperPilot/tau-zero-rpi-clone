@@ -1729,6 +1729,10 @@
      "min_V": 2.7,
      "source": "Silergy AN_SY8089 0.9A p4, input voltage range 2.7 to 5.5 V"
     },
+    "U10.6": {
+     "min_V": 3.0,
+     "source": "TI TLV767 SLVSE84D section 6.5 p6: +/-1 % over temperature and load for VIN of at least 3.0 V. 2.5 V to 16 V to run (section 6.3)"
+    },
     "U8.10": {
      "min_V": 4.33,
      "source": "TI TPS63802 SLVSEU9D section 8.3: 1.8 V to start, 1.3 V after. The enable divider R52/R53 asks for more: EN threshold 1.13 V at most (section 8.5) gives 4.32 V"

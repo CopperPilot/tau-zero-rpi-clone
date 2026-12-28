@@ -80,18 +80,25 @@ def test_capacitors_stay_next_to_the_pin_they_serve():
     real = routing.load(BOARD).pads
     at = {f"{p.ref}.{p.num}": p for p in real}
     spots = {cap: pin for pins, caps in NEAR.values() for pin, cap in zip(pins, caps, strict=True)}
-    assert set(spots) == {"CS16.1", "CS17.1", "CS18.1", "CS19.1", "C44.1", "C52.1", "CE1.1", "CW27.1"}
+    assert set(spots) == {"CS16.1", "CS17.1", "CS18.1", "CS19.1", "C44.1", "C52.1", "CE1.1", "CW27.1",
+                          "C55.1", "C56.1", "C57.1"}
 
     def failed(places):
         named = ((p, places.get(f"{p.ref}.{p.num}")) for p in real)
         moved = [replace(p, x=spot[0], y=spot[1]) if spot else p for p, spot in named]
         return [k for k, row in near(moved).items() if not row["passed"]]
 
-    good = {cap: (at[pin].x + 1, at[pin].y) for cap, pin in spots.items()}
+    # C57 serves two balls. Between them it is near enough to both.
+    a, b = at["U1.H17"], at["U1.D18"]
+    good = {cap: (at[pin].x + 1, at[pin].y) for cap, pin in spots.items()} | {"C57.1": ((a.x + b.x) / 2, (a.y + b.y) / 2)}
     assert not failed(good)
     for cap, pin in spots.items():
-        group, = [k for k, (_, caps) in NEAR.items() if cap in caps]
-        assert failed({**good, cap: (at[pin].x + 30, at[pin].y)}) == [group]
+        groups = [k for k, (_, caps) in NEAR.items() if cap in caps]
+        assert len(groups) == (2 if cap == "C57.1" else 1)
+        assert failed({**good, cap: (at[pin].x + 30, at[pin].y)}) == groups
+    # At one ball, but too far from the other.
+    assert failed({**good, "C57.1": (a.x + (a.x - b.x), a.y + (a.y - b.y))}) == ["AVCC capacitor at U1.D18"]
+    assert failed({**good, "C57.1": (b.x + (b.x - a.x), b.y + (b.y - a.y))}) == ["AVCC capacitor at U1.H17"]
     assert failed({**good, "CS16.1": good["CS17.1"]}) == [next(iter(NEAR))]
     assert ("UD1.M8", "TP9.1") in [(a, b) for a, ends in CONTACTS.items() for b in ends]
 

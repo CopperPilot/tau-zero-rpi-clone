@@ -22,7 +22,7 @@ def test_fitted_pin_and_land_tables():
     assert result.status == "PASS", result.findings
     diodes = {"ED2", "ED3", "ED4", "ED13", "ED14"}
     assert {k: row["matched"] for k, row in result.metrics["pin_tables"].items()} == {
-        "D17": 2, "CP26": 2, "U3": 5, "L2": 2, "U4": 6, "U5": 6, "U9": 6, "U8": 10, "L3": 2, "U7": 12, "UD1": 96, "UW1": 47, "ED11": 6, "ED12": 6, "TYPEC1": 16, "TYPEC2": 16, **dict.fromkeys(diodes, 2),
+        "D17": 2, "CP26": 2, "U3": 5, "L2": 2, "U4": 6, "U5": 6, "U9": 6, "U8": 10, "U10": 7, "L3": 2, "U7": 12, "UD1": 96, "UW1": 47, "ED11": 6, "ED12": 6, "TYPEC1": 16, "TYPEC2": 16, **dict.fromkeys(diodes, 2),
         "LP1": 2, "LP2": 2, "LP3": 2, "TF1": 14, "D1": 2, "D2": 2,
         "ED7": 10, "ED9": 10, "ED10": 10, "ED15": 10, "ED17": 10}
     socket = result.metrics["package_keepouts"]["TF1"]
@@ -244,16 +244,16 @@ def test_cec_bias_pin_identity_and_placement_mark():
 
 def test_axp_buck_inductor_patterns_and_connections():
     data = json.loads((parts.ROOT / "rea/parts-6l.json").read_text())
-    drawing = data["land_patterns"]["Murata DFE252012F"]
+    drawing = data["land_patterns"]["Cybermax CMLO252010T"]
     assert drawing["basis"] == "recommendation"
-    assert drawing["parts"] == dict.fromkeys(("LP1", "LP2", "LP3"), "C435392")
+    assert drawing["parts"] == dict.fromkeys(("LP1", "LP2", "LP3"), "C5122469")
     assert drawing["lands"] == {
-        "1": {"at": [-1, 0], "size": [.8, 2]},
-        "2": {"at": [1, 0], "size": [.8, 2]},
+        "1": {"at": [-.95, 0], "size": [.9, 2.1]},
+        "2": {"at": [.95, 0], "size": [.9, 2.1]},
     }
     for i, rail in enumerate(("+0V9_VDD_SYS", "+0V9_VDD_CPU", "+1V35_VCC_DRAM"), 1):
         row = data["pin_tables"][f"LP{i}"]
-        assert row["mpn"] == "DFE252012F-1R0M=P2"
+        assert row["mpn"] == "CMLO252010T1R0MTT"
         assert row["pins"]["1"]["net"] == f"Net-(U2-LX{i})"
         assert row["pins"]["2"]["net"] == rail
 

@@ -20,7 +20,7 @@ EFFICIENCY = ((4.7, .930), (4.8, .932), (5.0, .934), (5.2, .936))
 # Our planning value. At 3.3 V out the same part loses about one point from 1 A to 0.5 A (Fig 10-7). The rest is for the inductor, 26 mOhm
 # against 7.6 in TI's test, and for heat. TI gives no minimum.
 PLANNING = .90
-PORT_A, BLEEDER_A = .5, .0055             # device on TYPEC2, R49
+PORT_A, BLEEDER_A = .5, .0055             # device on TYPEC2; a reserve. R49 took 5.5 mA as 1k, it is 100k now (0.05 mA)
 USB_A, HDMI_A = PORT_A + BLEEDER_A, .0605 + .00062  # with the DDC pull-ups and the HDMI sink
 # 3.3 V pins of J1 and DP40, through U3 (Silergy AN_SY8089/A Rev 0.9A). 80 % is our planning value, as for the whole board below. p5 shows 94 to
 # 96 % typical for 5 V to 3.3 V. 3.39 V is the highest output with R40/R41 and the 2 % reference.

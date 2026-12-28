@@ -23,7 +23,8 @@ Everything else on the net is a capacitor.
 | Pins | Lowest input voltage | Our load | Data sheet |
 |---|---|---|---|
 | U2.2, .17, .20 AXP313A | 3.0 V. Dropout of its 3.3 V LDO DLDO1 (3.40 V at +3 %): **not specified, 1.2 V available** at 4.634 V | 0.97 A in all | X-Powers AXP313A v1.0 p9 table 6-3 |
-| U3.4 SY8089 | 2.7 V to run. 3.78 V to hold 3.39 V out at 2 A: 100 % duty through 110 mOhm (typical) and 83 mOhm of L2 | 0.57 A out for the board, 2 A at most | Silergy AN_SY8089/A 0.9A p4 |
+| U3.4 SY8089 | 2.7 V to run. 3.69 V to hold 3.39 V out at 2 A: 100 % duty through 110 mOhm (typical) and 42 mOhm of L2 | 0.57 A out for the board, 2 A at most | Silergy AN_SY8089/A 0.9A p4 |
+| U10.6 TLV76718 | 3.0 V for +/-1 %, 2.5 V to run | 0.013 A planned, 0.1 A at most | TI TLV767 SLVSE84D 6.3 and 6.5 |
 | U8.10 TPS63802, enable divider R52.1 | **4.33 V**: highest EN threshold 1.13 V through R52/R53 gives 4.32 V. Once running it stays on down to 3.94 V | 0.584 A out at 4.845 V at the plug, 0.691 A at 5.1 V. At 5 V out U8 gives about 2.9 A or more from 4.3 to 5.3 V in (typical curve) | TI SLVSEU9D p6, p22 Fig 10-2 |
 | ED11.5 USBLC6-2 | none, a clamp: 150 nA at 5.25 V | - | ST USBLC6-2, characteristics table |
 | TP2.1 | none, a test point | - | - |

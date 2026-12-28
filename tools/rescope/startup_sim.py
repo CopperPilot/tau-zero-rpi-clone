@@ -24,8 +24,8 @@ PARTS = {
 }
 
 # Farad. Nominal values for the inrush, bias-corrected ones for the dips (TABLES.md section 2b).
-NOMINAL = dict(bus=10e-6, five=94e-6, bulk=150e-6, u8=96e-6, u3=143e-6)
-BIASED = dict(bus=4.7e-6, five=37.4e-6, bulk=120e-6, u8=25e-6, u3=54e-6)
+NOMINAL = dict(bus=10e-6, five=130e-6, bulk=150e-6, u8=96e-6, u3=145e-6)
+BIASED = dict(bus=4.7e-6, five=44e-6, bulk=120e-6, u8=25e-6, u3=54e-6)
 
 # Watt, at the input of the converters: 5.77 W useful at 80 % (CHANGES.md). A: TYPEC2 0.5 A and HDMI 0.061 A.
 PEAK = dict(core=(5.77 - 1.88) / .8, three=1.88 / .8, u8_load=.561)
