@@ -224,6 +224,8 @@ Applied on branch fab/schematic. List and reasons: [electrical/CHANGES.md](fab/e
 - 28 Dec 19:22: **D r1 scored: 13 open with all signals together** (negotiated router `d1/scripts/nego.py`), 6 DRC errors, old schematic. M's k17 stays "best" because it carries the current 5 V design, but D's router goes to M now. D next syncs the full schematic and shows whether the count survives the added parts.
 - 28 Dec 19:22: parts decided for `fab/sch-values`: LP1-LP3 C5122469 (30 mOhm max, meets X-Powers), L2 C24383011 (1.5 uH, 42 mOhm max, own land), R49 1k -> 100k (USB-C 4.4.2 asks 72.4k; U4's own discharge stays an open row), U10 TLV76718DRVR (1.8 V +/-1 %, stock 216) for H17, D18, H20. Crystal capacitors stay. ED2 stays.
 
+- 28 Dec 19:26: **fab/route-limits and fab/tables-6l merged** after review. Waivers are now 11 rows, format "N ACCEPTED" (11 = U8 feedback track 1.65 mm, 12 = DDC/HPD level). On the merge: ERC 0, `limits.py`, `load_floors.py`, `make_critical.py --check` 0, 287 tests pass, 1 known old-board failure. The release gate now also runs `fb_clearance.py` and `bulk_place.py`. M's C53 is 5.40 mm from its ball and must move (limit 5.0, our own).
+
 ## Schematic findings
 - Applied and merged: Y3 supply slowed with RW22 10k + CW27 1 uF on net WL_LPO_VCC (Epson fastest rise 1 ms/V, +3V3 gives 0.36); CW23 -> 22 uF 10 V C86295; Y3 and RE2 maker lands. Boards must re-sync these.
 - OPEN: 5 W load case fails at 150 mOhm (4.716 V against 4.75 V). A 1008 MHz / 0.95 V CPU cap passes by about 4 mV, but not with every load at peak. Needs a firmware cap (not implemented) and a decision on simultaneous loads.
