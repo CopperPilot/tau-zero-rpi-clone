@@ -128,14 +128,16 @@ def test_the_answers_are_the_same_on_both_faces(both):
 
 
 def test_a_capacitor_away_from_its_ball_is_seen_on_both_faces(side, tmp_path):
-    """C12 serves the only +3V3 ball of the SoC. Away from it the ball has none."""
+    """U1.D7 is the only +3V3 ball of the SoC. When its small capacitors stand at another part, it has none."""
     _, pcb, _ = side
     before, parts = answers.Answers(make_critical.ROOT, waived={}, pcb=pcb), frame.parts(pcb)
+    caps = {ref for ref, (pin, _, limit) in before.loads.caps.items() if pin == "U1.D7" and limit == 3}
     cap = parts["C12"]
+    assert "C12" in caps
     there = next(p for ref, p in sorted(parts.items()) if ref[0] == "U" and p.layer == cap.layer and math.dist((p.x, p.y), (cap.x, cap.y)) > 10)
     root = sexpr.load(pcb)
     for item in sexpr.children(root, "footprint"):
-        if sexpr.prop(item, "Reference") == "C12":
+        if sexpr.prop(item, "Reference") in caps:
             sexpr.child(item, "at")[1:3] = [turned_board.number(there.x), turned_board.number(there.y)]
     planted = tmp_path / "planted.kicad_pcb"
     planted.write_text(turned_board.text(root))
