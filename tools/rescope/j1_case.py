@@ -70,7 +70,7 @@ def check(board, cfg):
 def verdict(result, cfg):
     """Exit code: 0 only if every row was solved and holds. An unstable solve or a missing row is a failure."""
     rows = {(c, b): row["margin_mV"] for c, report in result.metrics["dc_drop"].items() for b, row in report["budgets"].items()}
-    return int(not result.ok or any(not rows.get((c.name, b.name), 0) > 0 for c in cfg.cases for b in c.budgets))
+    return int(not cfg.cases or not result.ok or any(not rows.get((c.name, b.name), 0) > 0 for c in cfg.cases for b in c.budgets))
 
 
 if __name__ == "__main__":

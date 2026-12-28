@@ -147,12 +147,14 @@ def switch_faults(net, code, value, guard):
 
 
 def rail_floor(net, tab=None):
-    """Lowest +5V at U6 for the load line of the pipeline: the strictest load on +5V, directly or behind a switch, plus the copper to it.
+    """Lowest +5V at U6 for the load line of the pipeline. The higher one of two: the strictest load on +5V, directly or behind a switch, plus
+    the copper to it, and the voltage below which the whole board with the accessory budget takes more than the lowest eFuse limit.
 
     The 4.75 V of USB 2.0 belongs to TYPEC2. It comes back here if that port or the input of its switch U4 is on +5V again."""
     loss = {"+5V": 0.} | {net.get(f"{ref}.B2"): amps * five_volt.SWITCH_OHM for ref, amps in SWITCHES.items() if net.get(f"{ref}.B1") == "+5V"}
     floors = [r["min_V"] + loss[net[p]] for p, r in (tab or table())["loads"].items() if net.get(p) in loss]
-    return round(max(floors) + five_volt.EFUSE_MIN_A * five_volt.TO_PMIC_OHM, 3)
+    pins = round(max(floors) + five_volt.EFUSE_MIN_A * five_volt.TO_PMIC_OHM, 3)
+    return max(pins, five_volt.rail_need_V(five_volt.budget_W(PLUG_V)))
 
 
 if __name__ == "__main__":

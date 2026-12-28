@@ -110,6 +110,23 @@ def test_an_unmeasured_row_fails(tmp_path):
     assert result.ok and j1_case.verdict(result, cfg) == 1
 
 
+def test_a_missing_case_or_an_open_track_fails(tmp_path):
+    """check_design.py stops at an exit code other than 0, so each of these must give one."""
+    from check_design import AUDITS
+    assert ["rescope/j1_case.py"] in AUDITS
+    result = strips(tmp_path, {}, k=1, ref="DP40")
+    cfg = strips.cfg
+    assert j1_case.verdict(result, cfg) == 0
+    del result.metrics["dc_drop"][j1_case.HEADER]
+    assert result.ok and j1_case.verdict(result, cfg) == 1
+    assert j1_case.verdict(result, cfg.model_copy(update=dict(cases=cfg.cases[:0]))) == 1
+    path = tmp_path / "strips.kicad_pcb"
+    lines = path.read_text().split("\n")
+    path.write_text("\n".join(line for line in lines if not ("(segment" in line and '"ACC_5V"' in line)))
+    result = j1_case.check(routing.load(path), cfg)
+    assert not result.ok and j1_case.verdict(result, cfg) == 1
+
+
 @pytest.mark.parametrize("net, mm", [("ACC_5V", .02), ("+5V1", .015)])
 def test_a_thin_track_fails(net, mm, tmp_path):
     result = strips(tmp_path, {net: mm})

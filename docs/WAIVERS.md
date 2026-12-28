@@ -20,7 +20,32 @@ withdrawn on 28 Dec: the reference board has 2.01 mm from SoC to DRAM, not 1.21,
 
 | Draft | Limit | Old | New | Source supporting the new value | Our calculated value | Risk at bring-up |
 |---|---|---|---|---|---|---|
-| D1 | Lowest +5V in the case "5 W at 150 mOhm" | 4.75 V (USB 2.0 high-power port) from a 5.0 V source | 4.75 V from a source with at least 5.07 V at its plug at 2.1 A | **None yet.** Raspberry Pi 15W USB-C Power Supply, product brief April 2024 p3: +5.1 V, 3.0 A, load regulation +/-5 %, line regulation +/-2 %. Its low end is below 5.07 V | All loads at peak, CPU at 1008 MHz: 4.79 V at 5.1 V nominal, but **4.52 V at -5 % and 4.41 V at -7 %**: fails | A 500 mA device on TYPEC2 and the HDMI sink may see too little at full load. The input stays at or under 2.20 A, below the lowest eFuse limit of 2.30 A |
+| D6 | Lowest +5V at the output of U6 (`supply.rail_floor_V`) | 4.75 | 4.605 | TI TPS259470 SLVSFC9C 6.5 for the eFuse limit, and the data sheets in the table below. The voltage itself is our calculation (`tools/rescope/five_volt.py`, `rail_need_V`), no source states it | 4.659 V at 4.845 V at the plug and the lowest eFuse limit, 4.694 V in the case "5 W at 150 mOhm". Before further board copper | Below it the input eFuse may reach its limit at full load with the whole accessory budget, and the board resets. The budget is not enforced |
+
+**Loads left on +5V, for D6.** Everything else on the net is a capacitor.
+
+| Pins | Lowest input voltage | Our load | Data sheet |
+|---|---|---|---|
+| U2.2, .17, .20 AXP313A | 3.0 V. Its LDO DLDO1 makes 3.3 V (3.40 V at +3 %) and **the data sheet gives no dropout for it**; that leaves 1.2 V at 4.605 V | 0.97 A in all | X-Powers AXP313A v1.0 p9 table 6-3 |
+| U3.4 SY8089 | 2.7 V to run. 3.78 V to hold 3.39 V out at 2 A: 100 % duty through 110 mOhm (typical) and 83 mOhm of L2 | 0.57 A out for the board, 2 A at most | Silergy AN_SY8089/A 0.9A p4 |
+| U8.10 TPS63802, enable divider R52.1 | **4.33 V**: highest EN threshold 1.13 V through R52/R53 gives 4.32 V. Once running it stays on down to 3.94 V | 0.584 A out at 4.845 V at the plug, 0.691 A at 5.1 V. At 5 V out U8 gives about 2.9 A or more from 4.3 to 5.3 V in (typical curve) | TI SLVSEU9D p6, p22 Fig 10-2 |
+| ED11.5 USBLC6-2 | none, a clamp: 150 nA at 5.25 V | - | ST USBLC6-2, characteristics table |
+| TP2.1 | none, a test point | - | - |
+| Input current of the whole board | **4.605 V**: below it the board at its peak with HDMI and the 2.9 W budget takes more than 2.299 A | 2.25 A at 4.694 V | TI SLVSFC9C 6.5, five_volt.py |
+
+- The pins alone would allow 4.374 V: 4.33 V at U8 plus 44 mV, which 2.299 A lose in 19.2 mOhm of copper from U6 to the PMIC, the longest branch. But less voltage takes more current: at 4.374 V it would be 2.42 A. So the eFuse sets the floor.
+- **It depends on the budget, and so on the plug.** Each row keeps its rail above its own need:
+
+| At the plug | Budget | Out of U8 | +5V needed for the eFuse | +5V at that load | Left for copper beyond the model |
+|---|---|---|---|---|---|
+| 4.845 V | 2.9 W | 0.584 A | 4.605 V | 4.661 V | 56 mV |
+| 5.0 V | 3.2 W | 0.637 A | 4.735 V | 4.817 V | 82 mV |
+| 5.1 V | 3.5 W | 0.691 A | 4.866 V | 4.916 V | 50 mV |
+
+  0.691 A out of U8 at the lowest +5V of 4.69 V would be over the eFuse limit (2.39 A). The budget forbids it there, the board does not.
+  The model already holds 11.0 mOhm from the plug to +5V and 9.8 and 19.2 mOhm to U8 and the PMIC (copper of m1/best2). 56 mV at 2.3 A are another 24 mOhm.
+
+D1 (the case "5 W at 150 mOhm" with 4.75 V on +5V) is **withdrawn** on 28 Dec. It was about TYPEC2 and HDMI, which run from +5V1 now and keep 4.75 and 4.8 V at their own pins. What remains is no waiver but a condition: a supply that holds at least 4.845 V at the plug under load (CHANGES.md).
 
 D4 and D5 (a lower floor for the 5 V pins of DP40, first 4.40 V, then 4.63 V) were **rejected** and removed on 28 Dec: no source sets a minimum for a header, and behind U8 and U9 the pins keep 4.75 V without a waiver.
 An accepted row moves into the first table and gets a number there.

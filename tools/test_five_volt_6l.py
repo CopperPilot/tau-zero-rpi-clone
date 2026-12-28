@@ -78,6 +78,19 @@ def test_u8_carries_the_whole_budget(plug):
     assert fv.solve(plug, fv.budget_W(plug) * high / fv.output()[1])["margin_A"] > .01
 
 
+@pytest.mark.parametrize("plug, least", [(4.845, 4.605), (5., 4.735), (5.1, 4.865)])
+def test_lowest_rail_for_the_efuse(plug, least):
+    """Below this voltage at U6 the board and its budget take more than the lowest limit. Each plug voltage keeps its rail above it."""
+    watts = fv.budget_W(plug)
+    need = fv.rail_need_V(watts)
+    assert need == pytest.approx(least, abs=.001)
+    assert fv.rail_input_A(need, watts) <= fv.EFUSE_MIN_A < fv.rail_input_A(need - .002, watts)
+    assert .04 < fv.solve(plug, watts)["rail_V"] - need < .09
+    # The same model as solve().
+    row = fv.solve(plug, watts)
+    assert fv.rail_input_A(row["rail_V"], watts) == pytest.approx(row["input_A"], abs=1e-4)
+
+
 def test_j1_and_the_header_share_one_limit():
     """1.5k as at U4: the lowest limit is over the largest load of J1 and DP40 together, the highest under its three contacts of 0.4 A."""
     from rea_hardware.gates import protection

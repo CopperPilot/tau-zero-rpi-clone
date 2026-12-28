@@ -238,7 +238,6 @@ def startup():
 
 PATH_V = 5.
 ACC_OWN_V = .1071
-ACC_NET_V = .02  # share of ACC_OWN_V for the copper of ACC_5V
 
 
 def dc_drop(design, protection, feedback, case_name="Simultaneous load", reserve_V=ACC_OWN_V):
@@ -317,16 +316,13 @@ def dc_drop(design, protection, feedback, case_name="Simultaneous load", reserve
     share = (total - (acc_a * boost / u8_a if reserve_V else 0.)) / load_floors.full_load()["input_A"]
     returns = {"U2": "U2.21", "U3": "U3.2", "U8": "U8.8"}
     # J1 and DP40 together may take 0.52 A (2.9 W) when TYPEC2 is empty. This case has only the rest beside a full TYPEC2, so what 0.52 A loses in 0.206 ohm
-    # stays reserved: 54 mOhm in U9, 38 mOhm in the copper of ACC_5V, 114 mOhm in the branch of +5V1 and the return.
-    # ACC_5V has no other current, so its share is judged here in proportion to the current of the connector. That is the strict side
-    # where J1 and DP40 have copper in common.
+    # stays reserved: 54 mOhm in U9 and 152 mOhm in the copper of ACC_5V, of the branch of +5V1 and of the return.
+    # tools/rescope/j1_case.py solves the full load itself, on the copper of the layout, for J1, for DP40 and for half on each.
     for pin in flex:
-        own, cold = (header_A, "DP40.6") if pin.startswith("DP40.") else (j1_a, "J1.2")
+        cold = "DP40.6" if pin.startswith("DP40.") else "J1.2"
         spare = five_volt.output()[0] - load_floors.table()["loads"][pin]["min_V"] - reserve_V
         budget(f"5 V {pin}", round(spare * 1000, 6), {"+5V1": ["R50.1", "U9.B1"], "ACC_5V": ["U9.B2", pin], "GND": [cold, "R51.2"]},
                0. if reserve_V else acc_a * ron["U9"])
-        if reserve_V:
-            budget(f"ACC_5V to {pin}", round(ACC_NET_V * 1000 * own / five_volt.ACC_A, 6), {"ACC_5V": ["U9.B2", pin]})
     for pin, row in load_floors.table()["loads"].items():
         if design.net[pin] == "+5V":
             budget("U8 start" if pin == "U8.10" else f"5 V {pin}", round((load_floors.PLUG_V - row["min_V"]) * share * 1000, 6),

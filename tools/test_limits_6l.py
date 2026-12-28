@@ -17,7 +17,7 @@ CFG = json.loads(make_critical.OUT.read_text())
 OLD = json.loads(limits.BASELINE.read_text())
 
 
-# The last load with 4.75 V has left +5V, so its floor is the start of U8 now. limits.py fails on it until that is decided.
+# The last load with 4.75 V has left +5V, so its floor follows from the eFuse limit now. limits.py fails on it until draft D6 of docs/WAIVERS.md is decided.
 OPEN = {"supply.rail_floor_V"}
 
 

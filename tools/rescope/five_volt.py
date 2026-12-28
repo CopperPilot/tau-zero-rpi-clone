@@ -6,6 +6,7 @@ Sources: TI TPS63802 SLVSEU9D (page numbers below), TI TPS259470 SLVSFC9C, TI TP
 The model is DC with every load at its peak. Nothing here is measured.
 """
 from itertools import product
+from math import ceil
 
 FB_V, FB_ACC = .5, .01                    # p6, 1 % in PWM
 R50, R51, R_TOL = 90.9e3, 10e3, .001 + 25e-6 * 60  # 0.1 %, 25 ppm/K over 60 K
@@ -81,6 +82,23 @@ def solve(plug, watts=None, eta=PLANNING):
             return None
         amps += .5 * (u8_input(at_u8, eta, usb=BLEEDER_A) + (BOARD_W + max(watts, 0)) / at_pmic - amps)
     return dict(input_A=amps, rail_V=rail, u8_V=at_u8, margin_A=EFUSE_MIN_A - amps)
+
+
+def rail_input_A(volts, watts, eta=PLANNING):
+    """Input current as in solve(), for a voltage on +5V at U6."""
+    amps = 2.
+    for _ in range(300):
+        amps += .5 * (u8_input(volts - amps * TO_U8_OHM, eta, usb=BLEEDER_A) + (BOARD_W + watts) / (volts - amps * TO_PMIC_OHM) - amps)
+    return amps
+
+
+def rail_need_V(watts, eta=PLANNING):
+    """Lowest voltage on +5V at U6, rounded up to mV, at which the board and accessories of ``watts`` stay at or under the lowest eFuse limit."""
+    low, high = 4., 5.5
+    while high - low > 1e-5:
+        mid = (low + high) / 2
+        low, high = (low, mid) if rail_input_A(mid, watts, eta) <= EFUSE_MIN_A else (mid, high)
+    return ceil(high * 1000) / 1000
 
 
 def u8_load_A(watts, eta=PLANNING):
