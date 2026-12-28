@@ -5,6 +5,7 @@
 board.routability finds such vias, but the release gate does not run it, and board.via_lands only warns. Two rules:
   - rea/spec.yaml, held by the pipeline's own check: no bore on a ball land and none nearer than bga_min_bore_clearance_mm, while
     bga_via_in_pad_pofv is false.
+    That clearance, 0.1 mm, is our own reserve and not a JLCPCB limit: their hole position tolerance is +/-0.075 mm.
   - JLCPCB's guide https://jlcpcb.com/help/article/via-in-pad-pofv-guide, read on 28 Dec 2026: "the via size must not exceed the pad
     size", pad at least drill + 0.15 mm. It holds whatever the spec allows. A via across the edge of the land is not in it, so it fails too.
 """
