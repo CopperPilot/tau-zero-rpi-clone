@@ -29,7 +29,7 @@ mkdir -p "$SRC" "$DL" "$TMPDIR" "$BUILD/tmp" "$OUT" "$FW/logs"
 
 LOG=$FW/logs/build.log
 # the log is committed to a public repository: no local paths in it
-exec > >(tee >(sed -u "s|$BUILD|<build>|g; s|$FW|<firmware>|g; s|$(dirname "$FW")|<repo>|g; s|$HOME|~|g" > "$LOG")) 2>&1
+exec > >(tee >(sed -u "s|$BUILD|<build>|g; s|$FW|<firmware>|g; s|$(dirname "$FW")|<repo>|g; s|$TMPDIR|<tmp>|g; s|$HOME|~|g; s| $(id -un) $(id -gn) | builder builder |" > "$LOG")) 2>&1
 
 step() { printf '\n==== %s  (%s)\n' "$*" "$(date -u +%H:%M:%S)"; }
 die() { echo "ERROR: $*" >&2; exit 1; }

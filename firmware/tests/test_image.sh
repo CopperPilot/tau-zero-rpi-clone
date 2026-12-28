@@ -25,4 +25,10 @@ t "/initramfs.cpio.gz" get /initramfs.cpio.gz "$OUT/initramfs.cpio.gz"
 ( mkdir "$W/r" && cd "$W/r" && gzip -dc "$OUT/initramfs.cpio.gz" | cpio -idm --quiet --no-absolute-filenames 'lib/*' 'init' 'bin/*' 2>/dev/null )
 while read -r sha _ dest; do t "radio file $dest" sh -c "echo '$sha  $W/r/lib/firmware/$dest' | sha256sum -c --status -"; done < <(grep -E '^[0-9a-f]{64} ' "$FW/radio/files.txt")
 t "no Bluetooth patch file in the released image" sh -c "! ls $W/r/lib/firmware/brcm/*.hcd"
+# the image must not depend on who built it and when: build it again later, with another umask, and as another user ID
+again() { ( umask 077; export SOURCE_DATE_EPOCH; SOURCE_DATE_EPOCH=$(awk '$1 == "SOURCE_DATE_EPOCH" {print $2}' "$OUT/VERSIONS.txt")
+    "$@" "$FW/scripts/make-sd-image.sh" "$W/again.img" "$OUT/u-boot-sunxi-with-spl.bin" "$OUT/boot.scr" \
+        "$OUT/sun50i-h616-tau-zero.linux.dtb" "$OUT/Image" "$OUT/initramfs.cpio.gz" ) && cmp "$W/again.img" "$IMG"; }
+t "same image when built again at another time" again env
+if unshare -r true 2>/dev/null; then t "same image when built by another user" again unshare -r; else echo "SKIP  no user namespaces: image not built as another user"; fi
 echo; echo "$((n-bad)) passed, $bad failed"; [ "$bad" = 0 ]

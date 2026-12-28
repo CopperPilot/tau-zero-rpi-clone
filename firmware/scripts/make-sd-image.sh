@@ -33,15 +33,16 @@ cp "$BOOTSCR" "$work/p1/boot.scr"
 cp "$DTB" "$work/p1/dtb/allwinner/sun50i-h616-tau-zero.dtb"    # the name boot.cmd loads
 if [ -n "$KERNEL" ]; then cp "$KERNEL" "$work/p1/Image"; fi
 if [ -n "$INITRAMFS" ]; then cp "$INITRAMFS" "$work/p1/initramfs.cpio.gz"; fi
-find "$work/p1" -exec touch -h -d "@$EPOCH" {} +
+chmod -R u=rwX,go=rX "$work/p1"; find "$work/p1" -exec touch -h -d "@$EPOCH" {} +
 
 # Filesystem for partition 1 (fixed UUID and time so the image is reproducible)
 rm -f "$work/p1.ext4"
 E2FSPROGS_FAKE_TIME=$EPOCH mke2fs -q -t ext4 -O ^has_journal -L TAUBOOT \
     -U 5a7a0000-7a7a-4a7a-8a7a-7a7a7a7a7a7a -E hash_seed=5a7a0000-7a7a-4a7a-8a7a-7a7a7a7a7a7a,root_owner=0:0 \
     -d "$work/p1" "$work/p1.ext4" "${P1_MIB}M"
-# mke2fs gives every file a random generation number; set them to 0
-{ find "$work/p1" -mindepth 1 -printf 'set_inode_field "/%P" generation 0\n' | LC_ALL=C sort; echo 'set_inode_field / generation 0'; echo 'set_inode_field /lost+found generation 0'; } > "$work/gen.cmd"
+# mke2fs gives every file a random generation number and copies its change time, owner and group from this computer
+{ find "$work/p1" -mindepth 1 -printf '/%P\n' | LC_ALL=C sort; echo /; echo /lost+found; } |
+    while read -r f; do for set in "generation 0" "ctime @$EPOCH" "uid 0" "gid 0"; do echo "set_inode_field $f $set"; done; done > "$work/gen.cmd"
 E2FSPROGS_FAKE_TIME=$EPOCH debugfs -w -f "$work/gen.cmd" "$work/p1.ext4" > /dev/null 2> "$work/gen.err" || true
 if grep -v '^debugfs ' "$work/gen.err"; then echo "debugfs failed" >&2; exit 1; fi
 
