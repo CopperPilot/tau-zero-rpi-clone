@@ -48,12 +48,17 @@ NOT_OURS = {
     **{g: MODULES for g in ("system.valid", "system.modules", "system.assembly", "system.cables", "system.film")},
     "inputs.present": "the reference pictures are not in the repository", "tests.integrity": "the generated test suite of the pipeline is not used",
     "spec.locked": "the scope lock of the pipeline is not used, docs/BRIEF.md is the contract",
-    "fab.package": "runs inside review_package.py on the new export",
+    "fab.package": "runs inside review_package.py on the new export", "fab.mask_web": "runs inside review_package.py on the new export",
 }
+# Run and shown with their real result, but no pass or fail of the release: neither docs/BRIEF.md nor docs/rescope/CHECKLIST.md asks for them
+NOT_ASKED = "neither docs/BRIEF.md nor docs/rescope/CHECKLIST.md asks for it"
+INFORMATION = {"brand.clean": f"our documents name other boards as measured references; {NOT_ASKED}", "schematic.plan": f"drawing style; {NOT_ASKED}",
+               "schematic.drawing": f"drawing style; {NOT_ASKED}", "board.routing_plan": f"order of the routing steps; {NOT_ASKED}"}
 ONLINE = {"sourcing.bom", "kicad.parts"}
 ELSEWHERE = ["JLCDFM report (R8.01, R8.08)", "JLC assembly preview, rotation and polarity (R8.03, R8.09)", "assembly stock with the login (R3.04)",
              "quote (R8.05, R8.06, R8.10)", "checklist reviews (R8.07)", "reading README, WAIVERS.md and the tables against the board (R8.11, R8.12)"]
 SHEETS = 7
+PACKAGE_ROWS = 12
 
 
 @dataclass
@@ -63,6 +68,7 @@ class Row:
     code: int | str
     ok: bool | None      # None: not in scope, or not asked for
     result: str
+    why: str = ""        # why the row is for information only
 
 
 class Release:
@@ -77,10 +83,10 @@ class Release:
             text = text.replace(path, name)
         return text
 
-    def add(self, item, command, code, ok, result):
+    def add(self, item, command, code, ok, result, why=""):
         result = " ".join(self.clean(str(result)).split())
-        self.rows.append(Row(item, self.clean(command), code, ok, result[:700] + (" ..." if len(result) > 700 else "")))
-        print(f"{ {True: 'PASS', False: 'FAIL', None: 'n/a '}[ok]}  {item}: {self.rows[-1].result[:200]}", flush=True)
+        self.rows.append(Row(item, self.clean(command), code, ok, result[:700] + (" ..." if len(result) > 700 else ""), why))
+        print(f"{'info' if why else {True: 'PASS', False: 'FAIL', None: 'n/a '}[ok]}  {item}: {self.rows[-1].result[:200]}", flush=True)
 
     def run(self, item, cmd, judge=None, silent=False, timeout=1800, env=None, stdout=None):
         """Run one check. judge(code, text) -> (ok, result) replaces the rule 'exit 0 and some output'. Returns the output."""
@@ -108,7 +114,7 @@ class Release:
             else:
                 verdict = code == 0, tail(whole if code else text) or ("no findings" if code == 0 else "no output")
             for one in verdict if isinstance(verdict, list) else [(item, *verdict)]:
-                self.add(one[0], shown, code, one[1], one[2])
+                self.add(one[0], shown, code, *one[1:])
         except Exception as exc:  # noqa: BLE001 - output that cannot be read is no result
             self.add(item, shown, code, False, f"unreadable output, {type(exc).__name__}: {exc}. {tail(whole)}")
         return text
@@ -130,7 +136,13 @@ class Release:
         ok = bool(self.rows) and not self.failed
         lines = ["# Release check", "", *head, "", f"**{'PASS' if ok else 'FAIL'}: {len(self.failed)} of {sum(r.ok is not None for r in self.rows)} rows fail.**", "",
                  "| Item | Command | Exit code | Result | Detail |", "|---|---|---|---|---|"]
-        lines += ["| " + " | ".join(str(c).replace("|", "/") for c in (r.item, f"`{r.command}`", r.code, mark[r.ok], r.result)) + " |" for r in self.rows]
+        def cells(*row):
+            return "| " + " | ".join(str(c).replace("|", "/") for c in row) + " |"
+        lines += [cells(r.item, f"`{r.command}`", r.code, mark[r.ok], r.result) for r in self.rows if not r.why]
+        shown = [r for r in self.rows if r.why]
+        if shown:
+            lines += ["", "## For information, not part of the result", "", "| Item | Real result | Why it does not count |", "|---|---|---|",
+                      *(cells(r.item, r.result, r.why) for r in shown)]
         lines += ["", "Not covered by this script: " + "; ".join(ELSEWHERE) + ".", ""]
         (self.out / "RELEASE.md").write_text("\n".join(lines))
         (self.out / "release.json").write_text(json.dumps(dict(passed=ok, failed=self.failed, rows=[asdict(r) for r in self.rows]), indent=1) + "\n")
@@ -195,8 +207,11 @@ def gates(expected, online):
                 r = seen[gate]
                 bad = [f["message"] for f in r["findings"] if f["severity"] == "error"]
                 note = [f["message"] for f in r["findings"] if f["severity"] != "error"]
-                rows.append((f"Gate {gate}", r["status"] in ("PASS", "WARN") and not bad,
-                             f"{r['status']}, {len(bad)} errors. " + "; ".join((bad or note)[:3])))
+                text = f"{r['status']}, {len(bad)} errors. " + "; ".join((bad or note)[:3])
+                if gate in INFORMATION and r["status"] != "ERROR":  # a gate that crashed gives no result to show
+                    rows.append((f"Gate {gate}", None, text.replace("PASS, 0 errors.", "nothing found."), INFORMATION[gate]))
+                else:
+                    rows.append((f"Gate {gate}", r["status"] in ("PASS", "WARN") and not bad, text))
         return rows or [("Gates", False, "no gate ran")]
     return judge
 
@@ -212,7 +227,7 @@ def suite(_, text):
 
 def packaged(code, text):
     rows = [(f"Package: {m[2]}", m[1] == "PASS", m[3]) for m in re.finditer(r"^(PASS|FAIL)  ([^:]+): (.*)$", text, re.M)]
-    if len(rows) < 11 or code != int(any(not ok for _, ok, _ in rows)):
+    if len(rows) < PACKAGE_ROWS or code != int(any(not ok for _, ok, _ in rows)):
         rows.append(("Package: complete report", False, f"{len(rows)} checks reported, exit {code}"))
     return rows
 

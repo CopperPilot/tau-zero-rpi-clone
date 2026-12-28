@@ -84,9 +84,30 @@ def gate(name, status, *errors):
 
 def test_gates():
     seen = [gate("a", "PASS"), gate("b", "FAIL", "x"), gate("c", "SKIP"), gate("d", "ERROR"), gate("e", "PASS", "hidden"), gate("w", "WARN"), gate("mech.dfm", "FAIL", "y")]
-    rows = {name.split()[1]: ok for name, ok, _ in r.gates(["a", "b", "c", "d", "e", "lost", "w", "mech.dfm", "sourcing.bom", "board.critical"], False)(0, json.dumps(dict(results=seen)))}
+    rows = {name.split()[1]: ok for name, ok, *_ in r.gates(["a", "b", "c", "d", "e", "lost", "w", "mech.dfm", "sourcing.bom", "board.critical"], False)(0, json.dumps(dict(results=seen)))}
     assert rows == {"a": True, "b": False, "c": False, "d": False, "e": False, "w": True, "lost": False, "mech.dfm": None}
     assert r.gates([], False)(0, '{"results": []}') == [("Gates", False, "no gate ran")]
+
+
+def test_information_is_shown_apart_and_never_as_a_pass(rel):
+    names = sorted(r.INFORMATION)
+    assert names == ["board.routing_plan", "brand.clean", "schematic.drawing", "schematic.plan"]
+    seen = [gate(names[0], "FAIL", "a", "b"), gate(names[1], "PASS"), gate(names[2], "ERROR"), gate("board.contract", "FAIL", "moved")]
+    (rel.root / "g.py").write_text(f"print({json.dumps(dict(results=seen))!r})")
+    rel.run("Gates", [sys.executable, rel.root / "g.py"], judge=r.gates([*names, "board.contract"], False))
+    assert {x.item[5:]: (x.ok, bool(x.why)) for x in rel.rows} == {names[0]: (None, True), names[1]: (None, True), names[2]: (False, False), names[3]: (False, False),
+                                                                  "board.contract": (False, False)}
+    rel.write([])
+    table, info = (rel.out / "RELEASE.md").read_text().split("## For information")
+    assert names[0] not in table and "| Gate board.routing_plan | FAIL, 2 errors. a; b | order of the routing steps; neither" in info
+    assert "**FAIL: 3 of 3 rows fail.**" in table and "PASS" not in info and "nothing found" in info
+
+
+def test_gates_that_count_are_not_excused():
+    counting = {"board.contract", "board.decoupling", "board.edge_clearance", "board.route_quality", "board.routability", "kicad.models", "review.design",
+                "schematic.review", "kicad.parts", "sourcing.bom", "board.critical"}
+    assert not counting & (set(r.NOT_OURS) | set(r.INFORMATION))
+    assert "fab.mask_web" in (r.ROOT / "tools/review_package.py").read_text()
 
 
 @pytest.mark.parametrize("line,code,ok", [("5 passed in 1s", 0, True), ("5 passed, 1 skipped in 1s", 0, False), ("4 passed, 1 xfailed in 1s", 0, False),
@@ -97,7 +118,7 @@ def test_suite(line, code, ok):
 
 
 def test_package_report_has_to_be_complete():
-    good = "".join(f"PASS  row {i}: fine\n" for i in range(11))
+    good = "".join(f"PASS  row {i}: fine\n" for i in range(r.PACKAGE_ROWS))
     ok = lambda code, text: all(row[1] for row in r.packaged(code, text))  # noqa: E731
     assert ok(0, good) and not ok(1, good) and not ok(0, good[:-20]) and not ok(0, "")
     assert not ok(1, good.replace("PASS  row 3", "FAIL  row 3"))

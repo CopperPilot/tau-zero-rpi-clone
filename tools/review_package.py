@@ -380,8 +380,15 @@ def export(out, when):
         if (seen.get("gerber_copper_layers_checked"), seen.get("gerber_layers_checked"), seen.get("drill_files_checked")) != (6, 13, 2) or seen.get("plot_mismatches"):
             yield f"compared {seen.get('gerber_copper_layers_checked')} copper layers and {seen.get('drill_files_checked')} drill files"
 
+    def mask():
+        """The gate compares the lands of the board with the zip in fab/, so it says something only about a zip of the same board."""
+        result, = run_gates(work, only=["fab.mask_web"], offline=True)["results"]
+        if result["status"] != "PASS" or set(((result["metrics"].get("mask_web") or {}).get("sides")) or {}) != {"F", "B"}:
+            yield from ([f["message"] for f in result["findings"] if f["severity"] == "error"] or [f"gate is {result['status']}"])
+
     # Before the table goes in: the gate takes every file that KiCad did not plot for a stray
     rep.run("Gerbers and drill: a second plot of the board is the same (gate fab.package)", gate, "6 copper layers, 7 others, 2 drill files")
+    rep.run("Solder mask webs of the new plots (gate fab.mask_web)", mask, "both faces")
     set_dates(files, when)
     run = subprocess.run([sys.executable, str(ROOT / "tools/rescope/impedance_table.py"), str(pcb), str(gerbers / TABLE)], capture_output=True, text=True, cwd=ROOT)
     lines = (run.stderr or run.stdout).strip().splitlines()
