@@ -18,7 +18,6 @@ import hashlib
 from html import escape
 import json
 from pathlib import Path
-import re
 import sys
 import tempfile
 from xml.etree import ElementTree
@@ -28,8 +27,27 @@ from rea_hardware import kicad, routing
 ROOT = Path(__file__).resolve().parents[1]
 RECORD = ROOT / "rea/tau-zero-rpi-clone.jlc-preview.json"
 RULES = {"K": lambda k: k % 360, "180-K": lambda k: (180 - k) % 360, "K-180": lambda k: (k - 180) % 360}
-PASSIVE = re.compile(r"^(R|C|L)[A-Z]?\d+$")
-EITHER = ({"K1", "K2"}, {"1", "2"}, {"~"})  # two equal ends: bidirectional clamps, push buttons
+MLCC = "multilayer ceramic, two equal terminations: "
+# LCSC codes of two-pad parts that may be turned by 180 degrees, with the maker's sheet that shows it. Links: docs/fab/parts-audit.md. Read on
+# 28 Dec 2026. A code that is not here counts as polarised, so a new or changed part is listed until somebody has read its sheet.
+SYMMETRIC = {code: source for codes, source in (
+    ("C106224 C106225 C106226 C106227 C138135 C138163 C138165 C142018 C155737 C155745 C273283 C274341 C274346 C295780 C295785 C295786 C295802 "
+     "C327390 C327392 C57784 C77623 C851667", "thick film resistor: YAGEO RC_L series V.12, marking and construction"),
+    ("C852211 C852795 C852949", "thin film resistor: YAGEO RT series V.16, marking and construction"),
+    ("C100162", "thick film resistor: LIZ, Approval Specification for Thick Film Chip Resistors Type CR"),
+    ("C15525", MLCC + "Samsung CL05A106MQ5NUNC reference sheet p1"), ("C315248", MLCC + "Samsung CL05A106MP5NUNC reference sheet p1"),
+    ("C96446", MLCC + "Samsung CL10A106MA8NRNC reference sheet p1"), ("C59461 C86295 C170153 C368809", MLCC + "Samsung MLCC catalogue Nov 2015, CL series"),
+    ("C6204143", MLCC + "Murata GRM035R61C225ME01 sheet"), ("C335103", MLCC + "Murata GRM035R60J475ME15 sheet"), ("C76932", MLCC + "Murata GRM033R60J224ME15 sheet"),
+    ("C85901 C85923", MLCC + "Murata chip MLCC catalogue 2018, GRM series"), ("C62164 C285110", MLCC + "FH General Series MLCC specification"),
+    ("C272854", MLCC + "YAGEO X7R series V.26, fig. 1"), ("C190183 C326573", MLCC + "YAGEO X5R series V.30, fig. 1"), ("C541209", MLCC + "YAGEO NP0 series V.21, fig. 1"),
+    ("C24383011", "inductor without a start mark: Abracon AOTA-B252010S sheet, 'No Marking'"),
+    ("C668312", "inductor without a start mark: Murata J(E)TE243A-0006B-01 p1, 'No Marking'"),
+    ("C5122469", "inductor without a start mark: Cybermax CMLO252010T sheet p1, drawing and picture"),
+    ("C2849424", "inductor without a start mark: DMBJ PNLS specification A2 p3, fig. 1 (larger sizes in fig. 2 have one)"),
+    ("C2443373", "bidirectional clamp with two cathodes: Nexperia PESD24VF1BL, 14 Feb 2014, p2"),
+    ("C231329", "push button, one contact between two equal terminals: Omron B3U sheet A162-CN1-04, drawing of B3U-1000P")) for code in codes.split()}
+# Names of two equal ends in the symbol. With others, as K and A or + and -, a part is listed whatever the table says
+EQUAL = ({"K1", "K2"}, {"1", "2"}, {"~"}, {""})
 
 
 @dataclass
@@ -50,7 +68,7 @@ class Directed:
 
 
 def pin_names(sch):
-    """{ref: (value, {pin number: name})} from the schematic."""
+    """{ref: (value, {pin number: name}, LCSC code or "" when it is missing or not clear)} from the schematic."""
     with tempfile.TemporaryDirectory() as folder:
         xml = Path(folder) / "net.xml"
         run = kicad.run_cli("sch", "export", "netlist", "--format", "kicadxml", "-o", str(xml), str(sch))
@@ -61,15 +79,14 @@ def pin_names(sch):
     out = {}
     for comp in tree.findall("./components/comp"):
         source = comp.find("libsource")
-        out[comp.get("ref")] = comp.findtext("value") or "", parts.get((source.get("lib"), source.get("part")), {})
+        codes = {(f.text or "").strip() for f in comp.findall("./fields/field") if f.get("name") in ("LCSC", "LCSC Part")} - {""}
+        out[comp.get("ref")] = comp.findtext("value") or "", parts.get((source.get("lib"), source.get("part")), {}), codes.pop() if len(codes) == 1 else ""
     return out
 
 
-def symmetric(ref, pins, lands):
-    """May the part be turned by 180 degrees without harm? Only when that is known."""
-    if len(lands) != 2:
-        return False
-    return bool(PASSIVE.match(ref)) or {pins.get(n, "?") for n in lands} in EITHER
+def symmetric(code, pins, lands):
+    """May the part be turned by 180 degrees without harm? Only when its data sheet shows it and its symbol does not say otherwise."""
+    return len(lands) == 2 and code in SYMMETRIC and {pins.get(n, "?") for n in lands} in EQUAL
 
 
 def first_pin(numbers):
@@ -98,12 +115,12 @@ def directed(pcb, cpl, sch):
     out = []
     for row in cpl:
         ref, face = row["Designator"], row["Layer"]
-        value, names = pins.get(ref, ("", {}))
+        value, names, code = pins.get(ref, ("", {}, ""))
         mine = lands.get(ref)
         if not mine:
             raise ValueError(f"{ref} of the CPL has no numbered land on the board")
         numbers = {p.num for p in mine}
-        if symmetric(ref, names, numbers):
+        if symmetric(code, names, numbers):
             continue
         boxes = [p.geom().bounds for p in mine]
         box = [f(b[i] for b in boxes) for i, f in enumerate((min, min, max, max))]
@@ -122,7 +139,8 @@ def directed(pcb, cpl, sch):
 
 def table(parts):
     lines = ["Seen from the face the part sits on. For the bottom the board is turned over left to right: the edge with HDMI and USB stays at the top.",
-             "Pin 1 is given from the middle of the lands, in mm to the right and up. For a diode look for the band: K is the cathode.", ""]
+             "Pin 1 is given from the middle of the lands, in mm to the right and up. For a diode look for the band: K is the cathode. For the",
+             "tantalum capacitor CP26 the stripe on the body is the positive end.", ""]
     for face in ("Bottom", "Top"):
         rows = [p for p in parts if p.face == face]
         lines += [f"### {face}: {len(rows)} parts", ""]

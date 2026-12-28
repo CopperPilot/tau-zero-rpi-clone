@@ -23,14 +23,35 @@ def test_every_part_with_a_direction_is_listed(parts):
     found, cpl = parts
     refs = {p.ref for p in found}
     assert {"U1", "UD1", "UW1", "U61", "D1", "D2", "D17", "ED8", "HDMI1", "J1", "TYPEC1", "XS1", "YW1", "Y3", "ANT1"} <= refs
+    assert {p.ref for p in found if p.pads == 2} == {"CP26", "D1", "D2", "D17", "ED8", *(f"ED{n}" for n in range(20, 28))}
+    assert next(p for p in found if p.ref == "CP26").name == "+"
     left = {r["Designator"] for r in cpl} - refs
-    assert left and all(jp.PASSIVE.match(ref) or ref in {"SW1", "SW2", "ED2", "ED3", "ED4", "ED13", "ED14"} for ref in left), left
+    names = jp.pin_names(PCB.with_suffix(".kicad_sch"))
+    assert left and all(names[ref][2] in jp.SYMMETRIC for ref in left)
 
 
-@pytest.mark.parametrize("ref,names,lands,same", [("R1", {}, 2, True), ("CP26", {}, 2, True), ("D1", {"1": "K", "2": "A"}, 2, False), ("ED3", {"1": "K1", "2": "K2"}, 2, True),
-                                                  ("D9", {}, 2, False), ("L1", {}, 4, False), ("U1", {}, 2, False)])
-def test_symmetric_only_when_known(ref, names, lands, same):
-    assert jp.symmetric(ref, names, {str(n + 1) for n in range(lands)}) is same
+def test_a_new_code_is_listed_until_its_sheet_was_read(parts, monkeypatch):
+    """A tantalum in place of a ceramic capacitor keeps its reference letter."""
+    real = jp.pin_names(PCB.with_suffix(".kicad_sch"))
+    cpl = [r for r in parts[1] if r["Designator"] in ("C41", "R7", "LW1")]
+    for code in ("C696794", "C999", ""):
+        monkeypatch.setattr(jp, "pin_names", lambda sch, code=code: {ref: (v, n, code) for ref, (v, n, _) in real.items()})  # noqa: B023
+        assert {p.ref for p in jp.directed(PCB, cpl, None)} == {"C41", "R7", "LW1"}
+    monkeypatch.setattr(jp, "pin_names", lambda sch: real)
+    assert not jp.directed(PCB, cpl, None)
+
+
+def test_every_symmetric_code_has_a_source_and_is_used():
+    used = {code for _, _, code in jp.pin_names(PCB.with_suffix(".kicad_sch")).values()}
+    assert set(jp.SYMMETRIC) <= used and all(len(source) > 30 for source in jp.SYMMETRIC.values())
+
+
+@pytest.mark.parametrize("code,names,lands,same", [
+    ("C15525", {"1": "~", "2": "~"}, 2, True), ("C15525", {"1": "", "2": ""}, 2, True), ("C2443373", {"1": "K1", "2": "K2"}, 2, True), ("C231329", {"1": "1", "2": "2"}, 2, True),
+    ("C696794", {"1": "~", "2": "~"}, 2, False), ("C22624", {"1": "K", "2": "A"}, 2, False), ("", {"1": "~", "2": "~"}, 2, False),
+    ("C15525", {"1": "+", "2": "-"}, 2, False), ("C15525", {"1": "K", "2": "A"}, 2, False), ("C15525", {}, 2, False), ("C15525", {"1": "~", "2": "~"}, 4, False)])
+def test_symmetric_only_when_known(code, names, lands, same):
+    assert jp.symmetric(code, names, {str(n + 1) for n in range(lands)}) is same
 
 
 def land(num, x, y, ref="U9"):
@@ -43,7 +64,7 @@ def test_the_bottom_is_seen_mirrored(monkeypatch, face, place):
     """Pin 1 nearest to the connector edge and to the left in the board file: on the left seen from the top, on the right from the bottom."""
     board = SimpleNamespace(outline=SimpleNamespace(bounds=(0, 0, 65, 30)), pads=[land("1", 9, 9), land("2", 9, 11), land("3", 11, 11), land("4", 11, 9)])
     monkeypatch.setattr(jp.routing, "load", lambda pcb: board)
-    monkeypatch.setattr(jp, "pin_names", lambda sch: {"U9": ("x", {"1": "IN"})})
+    monkeypatch.setattr(jp, "pin_names", lambda sch: {"U9": ("x", {"1": "IN"}, "C1")})
     p, = jp.directed(None, [dict(Designator="U9", Layer=face, Rotation="0")], None)
     assert p.place == place and p.x == (10 if face == "Top" else 55) and "U9" in jp.table([p]) and 'fill="red"' in jp.picture([p], face, (65, 30))
     with pytest.raises(ValueError):
