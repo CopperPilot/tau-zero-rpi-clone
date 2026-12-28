@@ -178,4 +178,4 @@ def test_exit_code_and_table(good, tmp_path):
         pcb.write_text(text)
         run = subprocess.run([sys.executable, hc.ROOT / "tools/mechanical_check.py", f"X={pcb}", "--write", out], capture_output=True, text=True)
         assert run.returncode == code, run.stdout[-500:] + run.stderr[-500:]
-        assert "A standard Raspberry Pi Zero case does not fit" in out.read_text() and ("**FAIL**" in out.read_text()) == bool(code)
+        assert "a standard Raspberry Pi Zero case does not fit, on either layout. A fit is not required" in out.read_text() and ("**FAIL**" in out.read_text()) == bool(code)

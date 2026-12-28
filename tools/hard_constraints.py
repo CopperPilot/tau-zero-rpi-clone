@@ -4,7 +4,7 @@
 
 Pass or fail: outline, copper layers, through vias only and JLCPCB's smallest sizes, header and mounting holes where the Pi Zero has them,
 and each other connector at most 3 mm along its edge from where the board of tag fallback-84fc3205 has it. The distance of a connector from
-its Pi Zero position is listed for information, the limit does not apply to it.
+its Pi Zero position is listed for information, the limit does not apply to it. A Pi Zero case need not fit (owner decision of 28 Dec).
 
 Pi Zero numbers: Raspberry Pi's mechanical drawings, SOURCES. Our board has the connector edge at the top and the header at the bottom, so
 the drawing is turned by 180 degrees: x = 65 - x of the drawing, y = distance from the connector edge. All coordinates are mm from our top left corner.
@@ -52,6 +52,7 @@ class Port:
     slots: dict            # footprint -> offset of the centre of the opening from the footprint's origin, local x
 
 
+NO_CASE = "A fit is not required, and mini-HDMI stays where it is (owner decision 2, docs/BRIEF.md, 28 Dec)."
 SYMMETRIC = "the lands are symmetric about the opening"
 PORTS = [
     Port("HDMI1", "mini-HDMI", "x", 65 - 12.4, "65 - 12.4 [Z]", {"HDMI-SMD_A71-05H4-111N1": 0.0}),
@@ -143,7 +144,7 @@ def fixed_rows(seen):
     yield Row("Mounting hole centres", "3.5 mm from both edges, 58 x 23 mm apart [Z]",
               f"{len(at)} holes, " + (f"largest offset {max(off):.2f} mm" if at else "none found"), len(at) == 4 and max(off) <= TOL)
     size = sorted({p.drill for p in found.values()})
-    yield Row("Mounting hole diameter", "2.75 +/-0.05 mm, as the Pi Zero [Z]", (", ".join(f"{d:.2f} mm ({d - PI_HOLE:+.2f} mm)" for d in size)) or "none found",
+    yield Row("Mounting hole diameter", "2.7 mm, approved by the owner; Pi Zero 2.75 +/-0.05 mm [Z]", (", ".join(f"{d:.2f} mm ({d - PI_HOLE:+.2f} mm)" for d in size)) or "none found",
               bool(size) and all(abs(d - PI_HOLE) <= .05 + 1e-6 for d in size))
     pins = {p.num: (p.x - seen.x0, p.y - seen.y0) for p in pads if p.ref == "DP40"}
     if set(pins) != {str(n) for n in range(1, 41)}:
@@ -215,7 +216,7 @@ def document(boards, sources=SOURCES):
         far = [r for r in rows if r.ok is None and "HDMI1" in r.item and not re.search(r"[+-][0]\.\d\d mm$", r.have)]
         if far:
             miss = re.search(r"([\d.]+) mm$", far[0].have)[1]
-            lines += [f"**A standard Raspberry Pi Zero case does not fit: the HDMI opening is {miss} mm off.**", ""]
+            lines += [f"For information: a standard Raspberry Pi Zero case does not fit: the HDMI opening is {miss} mm off. {NO_CASE}", ""]
     lines += ["## Sources", "", *(f"- [{key}] {text}" for key, text in sources.items()),
               "- microSD slot centre: Hirose DM3 series 2017.1 p3, 7.35 mm from the right side of the shell. The other openings are at the centre of their lands.",
               "- Via sizes: JLCPCB capability page, option accepted in docs/BRIEF.md. The Pi Zero drawing gives no tolerance for the connectors.", ""]

@@ -117,6 +117,6 @@ def test_the_document_says_that_a_case_does_not_fit(text, tmp_path, base):
     pcb = tmp_path / "b.kicad_pcb"
     pcb.write_text(text)
     out = hc.document({"b": ("0", hc.check(pcb, base))})
-    assert "case does not fit: the HDMI opening is 5.10 mm off" in out
+    assert "case does not fit: the HDMI opening is 5.10 mm off. A fit is not required" in out
     pcb.write_text(moved(text, "HDMI1", 5.1))
     assert "does not fit" not in hc.document({"b": ("0", hc.check(pcb, base))})
