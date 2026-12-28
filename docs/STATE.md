@@ -6,6 +6,7 @@ Fallback tag: `fallback-84fc3205` (board A).
 | Board | Open | DRC errors | Notes |
 |---|---|---|---|
 | **BEST: M `m1/best_base/k17`** 28 Dec 18:42 (md5 b12698c7) | **48** (power 1 = PWRON test pad, other 47; HDMI, DDR, USB, SD 0) | 0 | passes the +5V allowance, header drop, part gaps and impedance table; 7 gate errors, all DDR length or via count; 21 same-net places; low speed not routed |
+| D `d1/work/r1` 28 Dec 19:18 (md5 7ee9fe97) | **13** (USB 1, HDMI 1, other 11) | 6 | lowest count so far with all signals routed, but on the schematic WITHOUT the 5 V converter group, C53/C54 and U10; 13 gate errors (mostly fixed in base p9), 33 same-net places; cannot be ordered as it is |
 | D `d1/work/crit1` 28 Dec 18:05 (md5 c16ae136) | 76 (all other; every critical class 0) | 0 | all critical nets joined together for the first time on D; no 5 V converter yet; 13 gate errors; low speed being routed |
 | M `m1/best_base/k13` 28 Dec (md5 6b17e042) | **50** (HDMI 1, other 49; power, DDR, USB, SD 0) | 0 | full 5 V schematic with U8 and U9; part gaps 0; 7 gate errors, all DDR length or via count; 19 same-net places |
 | M `m1/best_base/k10` 28 Dec 13:11 (md5 83ff68ef) | **53** (power 2, other 51; DDR, HDMI, USB, SD 0) | 0 | meets the part-gap table; Q4/Q5 fixed; low speed not routed yet; 14 gate errors and 19 same-net places to fix; no U8 yet |
@@ -219,6 +220,9 @@ Applied on branch fab/schematic. List and reasons: [electrical/CHANGES.md](fab/e
 - 28 Dec 19:05: decisions: ED2 stays (the 25 A part clamps at 28 to 35 V, over U6's 28 V maximum); no 150 uF on TYPEC2 (a stated limit: a device behind an always-powered adapter dips +5V1 for 10 to 30 us); crystal load capacitors and R49 are being checked on `fab/sch-values`. Temperature estimate from the MangoPi MQ Quad: 67 to 81 C at 25 C air, 82 to 96 C at 40 C, 1008 MHz, no heatsink; open, not passed.
 
 - 28 Dec 19:09: **M unrouted base `best_base/n6k` md5 a70dafe4**, scored by the orchestrator: 0 DRC errors, 0 part-gap fails, **0 same-net places** (k17 has 21), impedance table passes, **byte 0 spread 2.96 mm and byte 1 2.74 mm** (working reference 3.12 and 6.22), DQ12 and DQ14 inside 22 ps. Left in board.ddr: CA spread 9.93 (waiver 1), both byte spreads against 1.25 (waivers from the final board), two via-count rows (DM1, A0), VREF not routed yet. Critical nets are being routed on it. It has C53/C54 and a reserved place for the AVCC regulator. Rows over our own distance limits by the agent's figures: ILIM 1.36, U5 GND leg 1.90, U4.C1-CU4.2 and U9.C1-C50.2 1.54, C45/C46 1.975 mm (owner question).
+
+- 28 Dec 19:22: **D r1 scored: 13 open with all signals together** (negotiated router `d1/scripts/nego.py`), 6 DRC errors, old schematic. M's k17 stays "best" because it carries the current 5 V design, but D's router goes to M now. D next syncs the full schematic and shows whether the count survives the added parts.
+- 28 Dec 19:22: parts decided for `fab/sch-values`: LP1-LP3 C5122469 (30 mOhm max, meets X-Powers), L2 C24383011 (1.5 uH, 42 mOhm max, own land), R49 1k -> 100k (USB-C 4.4.2 asks 72.4k; U4's own discharge stays an open row), U10 TLV76718DRVR (1.8 V +/-1 %, stock 216) for H17, D18, H20. Crystal capacitors stay. ED2 stays.
 
 ## Schematic findings
 - Applied and merged: Y3 supply slowed with RW22 10k + CW27 1 uF on net WL_LPO_VCC (Epson fastest rise 1 ms/V, +3V3 gives 0.36); CW23 -> 22 uF 10 V C86295; Y3 and RE2 maker lands. Boards must re-sync these.
