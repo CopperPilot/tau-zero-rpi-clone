@@ -20,7 +20,7 @@ Values marked **TBF** depend on the final layout. They are *to be filled from th
 | Expansion | 40-pin header (pinout differs in part from a Raspberry Pi, see below) and J1, a 24-contact 0.5 mm ribbon connector |
 | Service | RESET and FEL buttons, 16 test pads (rails, UART, power-on, ground) |
 | Placement count, side of each part, part heights, pad positions | TBF |
-| Fit in a Raspberry Pi Zero case | **A standard Pi Zero case does not fit:** the mini-HDMI connector sits 5.10 mm from the Pi Zero position ([table](docs/fab/hard-constraints.md)). Mounting holes and 40-pin header are at the Pi Zero positions. The holes are 2.7 mm, for M2.5 screws. The USB openings of that case are made for micro USB, and it leaves about 1.7 mm under the board including its own floor, where our back has parts up to 1.5 mm high ([3D check](docs/fab/mechanical.md)) |
+| Fit in a Raspberry Pi Zero case | **Not a target: a standard Pi Zero case does not fit.** The mini-HDMI connector sits 5.10 mm from the Pi Zero position and stays there ([table](docs/fab/hard-constraints.md)). Mounting holes and 40-pin header are at the Pi Zero positions. The holes are 2.7 mm, for M2.5 screws. The USB openings of that case are made for micro USB, and it leaves about 1.7 mm under the board including its own floor, where our back has parts up to 1.5 mm high ([3D check](docs/fab/mechanical.md)) |
 
 ### The two USB-C connectors
 
@@ -65,9 +65,32 @@ Examples and reasons: [firmware/BRINGUP.md](firmware/BRINGUP.md), "FPC connector
 
 ### Heat
 
-Whether the board can run at full load for a long time without a heatsink is not known. The firmware limits the clock to 1008 MHz and shuts down at 105 °C. Slowing down from 70 °C is written but not merged yet.
-A similar board (MangoPi MQ Quad) reaches about 80 °C at 1.0 to 1.2 GHz without cooling in a 24 °C room. For 1008 MHz without slowing down in 40 °C air we estimate a heatsink of at most 24 °C/W, or a fan when radio and HDMI are in use too.
-Real temperatures: to be measured.
+**Expect the board to slow down at full load without a heatsink.** Sustained full speed without one is not a goal. The firmware limits the clock to 1008 MHz, slows the CPU down from 70 °C on (to 480 MHz at the lowest),
+shuts down at 105 °C, and refreshes the memory every 3.9 µs, which DDR3L needs from 85 to 95 °C. Whether slowing down always prevents the shutdown is not known.
+
+**Every number below is calculated, not measured**, for an open board in still air, from a similar board (MangoPi MQ Quad) and from Allwinner's design guide. A closed case is worse. The table for our own copper is still to come: TBF.
+
+**Heatsink on the H616 for 1008 MHz without slowing down** (SoC at 70 °C, estimate):
+
+| Whole board takes | 25 °C air | 40 °C air |
+|---|---|---|
+| 1.68 W, four busy cores | at most 126 °C/W, any small stick-on one | at most 24 °C/W |
+| 2.21 W, with radio and HDMI | at most 39 °C/W | at most 9 °C/W: needs a fan |
+
+Check the height first: in the present layouts the H616 is on the back of the board, together with the memory chip.
+
+**Conditions calculated above a limit**, without a heatsink. Limits: 105 °C at the SoC (shutdown), 95 °C at the case of the memory chip.
+
+| Condition | Calculated | Limit |
+|---|---|---|
+| Four busy cores with radio and HDMI (2.21 W), 40 °C air | SoC 96 to 113 °C, up to 120 °C if the similar board took less power than assumed | 105 °C |
+| 1008 MHz at the maxima of the design guide, 40 °C air, supply SYS at 0 W | SoC 111 °C | 105 °C |
+| The same with SYS at 1.5 W, 25 / 40 °C air | SoC 148 / 163 °C | 105 °C |
+| Slowed down to 480 MHz, SYS at 1.5 W, 25 / 40 °C air | SoC 128 / 143 °C | 105 °C |
+| Whole board over 3.68 W in 25 °C air, or over 2.89 W in 40 °C air | memory case over 95 °C | 95 °C |
+
+The rows with the guide's maxima are pessimistic: 1.5 W on SYS includes the GPU, which is switched off. In these conditions the board may shut down. Use a heatsink, a fan or less load.
+Sources and assumptions: [TABLES.md](docs/fab/electrical/TABLES.md), section 5. The first board is measured in [BRINGUP.md](firmware/BRINGUP.md), section 11.7.
 
 ## J1, 24-contact ribbon connector
 

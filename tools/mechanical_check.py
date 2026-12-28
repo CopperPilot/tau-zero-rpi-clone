@@ -7,8 +7,8 @@ is a failure. Its height is still taken from the model of its library footprint,
 mm from the top left corner, connector edge at the top. Heights count from the face the part sits on.
 
 Pass or fail: a model for every part, the height limits of rea/spec.yaml (to 0.1 mm, as they are written there), mouths of HDMI and USB not
-behind the board edge, room for neighbouring plugs and for the screw heads, nothing in the way of plugs, card or latch. The case is a statement
-and has no pass or fail.
+behind the board edge, room for neighbouring plugs and for the screw heads, nothing in the way of plugs, card or latch. The case is for
+information: a fit is not required (owner decision 2 of 28 Dec, docs/BRIEF.md).
 """
 import argparse
 from dataclasses import dataclass
@@ -304,7 +304,7 @@ def case_rows(seen, parts, legs):
 def document(boards):
     lines = ["# 3D check", "", "Written by `tools/mechanical_check.py`, do not edit. Checklist item R6.12.", "",
              "Measured in the STEP models of the parts, not on hardware. Coordinates and names as in [hard-constraints.md](hard-constraints.md).", "",
-             "**A standard Raspberry Pi Zero case does not fit, on either layout.** The HDMI opening is 5.10 mm off, the USB openings are made for micro USB, and",
+             "For information: a standard Raspberry Pi Zero case does not fit, on either layout. " + hc.NO_CASE, "The HDMI opening is 5.10 mm off, the USB openings are made for micro USB, and",
              "both layouts have parts on the back, where the Pi Zero has none. The rows named Case give the numbers.", ""]
     for name, rows in boards.items():
         lines += [f"## {name}", "", *table(rows), ""]
