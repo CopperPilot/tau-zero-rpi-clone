@@ -48,19 +48,26 @@ def test_a_loosened_limit_is_seen(name, value):
 
 
 HEAD = "| # | Limit | Old | New | Source | Measured | Risk |\n|---|---|---|---|---|---|---|\n"
-ROW = "| 10 | The floor (`supply.rail_floor_V`) | 4.75 | 4.4 | a source | 4.5 V | a risk |\n"
+ROW = "| 10 ACCEPTED | The floor (`supply.rail_floor_V`) | 4.75 | 4.4 | a source | 4.5 V | a risk |\n"
 DOC = "# Title\nIntro.\n\n"
 
 
 @pytest.mark.parametrize("name, text, waives", [
     ("accepted", DOC + HEAD + ROW, True),
+    ("no ACCEPTED", DOC + HEAD + ROW.replace(" ACCEPTED", ""), False),
+    ("accepted in lower case", DOC + HEAD + ROW.replace("ACCEPTED", "accepted"), False),
+    ("REFUSED", DOC + HEAD + ROW.replace("ACCEPTED", "REFUSED"), False),
+    ("NOT ACCEPTED", DOC + HEAD + ROW.replace("10 ACCEPTED", "10 NOT ACCEPTED"), False),
+    ("ACCEPTED and open", DOC + HEAD + ROW.replace("ACCEPTED", "ACCEPTED, open"), False),
+    ("two names", DOC + HEAD + ROW.replace("(`supply.rail_floor_V`)", "(`supply.rail_floor_V`, `ddr.ck_pn`)"), False),
+    ("a second name after not", DOC + HEAD + ROW.replace("(`supply.rail_floor_V`)", "(`supply.rail_floor_V`) but not `ddr.ck_pn`"), False),
     ("value in backticks", DOC + HEAD + ROW.replace("| 4.4 |", "| at least `4.4` V |"), True),
     ("states a tighter value", DOC + HEAD + ROW.replace("| 4.4 |", "| 4.5 |"), False),
     ("states no value", DOC + HEAD + ROW.replace("| 4.4 |", "| lower |"), False),
     ("no source", DOC + HEAD + ROW.replace("a source", " "), False),
     ("too few cells", DOC + HEAD + "| 10 | `supply.rail_floor_V` |\n", False),
-    ("draft number", DOC + HEAD + ROW.replace("| 10 |", "| D2 |"), False),
-    ("superscript number", DOC + HEAD + ROW.replace("| 10 |", "| \u00b2 |"), False),
+    ("draft number", DOC + HEAD + ROW.replace("| 10 ACCEPTED |", "| D2 |"), False),
+    ("superscript number", DOC + HEAD + ROW.replace("| 10 ACCEPTED |", "| \u00b2 |"), False),
     ("name in another column", DOC + HEAD + ROW.replace("(`supply.rail_floor_V`)", "").replace("a source", "`supply.rail_floor_V`"), False),
     ("escaped pipe shifts the columns", DOC + HEAD + ROW.replace("The floor (`supply.rail_floor_V`)", "a \\| b").replace("4.75", "`supply.rail_floor_V`"), False),
     ("wildcard", DOC + HEAD + ROW.replace("supply.rail_floor_V", "supply.*"), False),
@@ -86,8 +93,14 @@ def test_only_an_accepted_row_waives_and_only_its_own_value(name, text, waives, 
     assert ("supply.rail_floor_V" not in {r[0] for r in limits.failures(OLD, now)}) == waives
 
 
+def test_no_name_is_waived_by_accident_in_the_real_file():
+    rows = [line for line in (limits.ROOT / "docs/WAIVERS.md").read_text().split("\n\n")[1].splitlines()[2:] if line.startswith("|")]
+    accepted = [r for r in rows if r.split("|")[1].strip().endswith("ACCEPTED")]
+    assert len(accepted) >= 3 and all(r.split("|")[1].strip().split()[0].isdigit() for r in accepted)
+
+
 def test_the_waivers_of_this_board():
-    assert limits.waived() == {"ddr.supply_ref_ok": 1.0, "supply.rail_floor_V": 4.634}
+    assert limits.waived() == {"ddr.supply_ref_ok": 1.0, "supply.rail_floor_V": 4.634, "local_routes.U8.4-R50.2.max_mm": 1.65}
 
 
 def profile_with(edit):

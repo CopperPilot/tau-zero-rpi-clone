@@ -1,0 +1,7 @@
+{
+ "fb_net": "Net-(U8-FB)",
+ "near": ["Net-(U8-L1)", "Net-(U8-L2)"],
+ "min_mm": 0.8,
+ "source": "TI TPS63802 SLVSEU9D (ZHCSJ11D) 12.1 point 4 asks for the FB trace away from L1 and L2 and gives no number. The value is read from Fig 12-1 p28: the nearest L1/L2 copper to the FB pad is the other pad row, 0.81 mm away (125 px at 155 px/mm, scale from the 0.5 mm pad pitch of the same figure, +-0.03 mm), and the FB track leaves that pad away from it. 0.8 mm is therefore what TI's layout keeps; it is not a data sheet limit.",
+ "applies_to": "tracks and vias of the FB net, not the FB pad"
+}
