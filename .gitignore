@@ -69,3 +69,6 @@ Thumbs.db
 hardware/*.pre-*.kicad_pcb
 hardware/*.pre-*.kicad_pro
 build/
+
+# Firmware build outputs (hashes are committed in firmware/SHA256SUMS)
+firmware/out/
