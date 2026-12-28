@@ -239,6 +239,7 @@ Applied on branch fab/schematic. List and reasons: [electrical/CHANGES.md](fab/e
 - Reviewer's judgement of the drafts: via-count difference 2 for byte 1 and for commands acceptable (reference board also 2), row only with final-board counts and byte 0 held at 0 by its own check. U8's capacitors at 1.975 mm refused (TI: 1.59 / 1.73): owner question.
 - **ECO R56**: 100k from +1V8 to GND, because U10's EN has a 400 nA pull-up and would otherwise rely on leakage to keep AVCC off with the PMIC off. Branch `fab/avcc-hold`.
 - Bases on facbe97 (agents' figures): M `best_base/n6m` 11dd5c41 and D `best5v/base_c7` d76a60dc, both DRC 0, parity 0, gaps 0, same-net 0. D wrote router `nego2` (saves as it goes, warm start).
+- 28 Dec 21:55: **TYPEC1 moves 0.31 to 0.35 mm west on both layouts** at their next base rebuild: port spacing is 12.19 mm on both bases (measured by the orchestrator), USB-C allows plugs 12.35 mm wide (release agent's reading of USB Type-C R2.0 figure 3-11). Target at least 12.50; the recommended 12.85 would put the shell inside a 6 mm screw area at H1. Plug clearance becomes pass/fail in the 3D check. Router logs at 21:50, all signals on complete bases: M 34 and 36 open, D 28 and 28, still running.
 
 ## Schematic findings
 - Applied and merged: Y3 supply slowed with RW22 10k + CW27 1 uF on net WL_LPO_VCC (Epson fastest rise 1 ms/V, +3V3 gives 0.36); CW23 -> 22 uF 10 V C86295; Y3 and RE2 maker lands. Boards must re-sync these.
