@@ -17,8 +17,11 @@ with dtc, and checks pin by pin:
   6. DDR3 wiring: every H616 DRAM ball goes to the same DRAM ball as in a working reference design;
   7. defconfig-implied pins (R_I2C PMIC bus, UART0 console, SPL SPI NOR and SD pins);
   8. the 5 V tree: every fixed regulator has the input its chip has on the board, and the accessory
-     pins of J1 and the 40-pin header are on the output of their limiter U9;
-  9. the power limits of the device tree: highest CPU clock 1008 MHz, shutdown at 105 C, GPU off.
+     pins of J1 and the 40-pin header are on the output of their limiter U9. Every supply and ground contact
+     of both connectors, the voltages, enable pins, current limit resistors and feedback dividers;
+  9. the power limits of the device tree: highest CPU clock 1008 MHz, shutdown at 105 C, GPU off;
+ 10. HDMI in the Linux device tree (--linux-dtb): the whole path from the display engine to the connector
+     HDMI1 is switched on and linked, and the HDMI supply is the net on U1 VCC_HDMI.
 
 Exit status 0 only if every check passes. Warnings do not fail the run.
 """
@@ -457,8 +460,21 @@ REG_CHIPS = {
     "usb1-vbus": ("U4", ("B1", "VIN"), ("B2", "VOUT")),
     "hdmi-5v": ("U5", ("B1", "VIN"), ("B2", "VOUT")),
 }
-# Every 5 V contact for accessories, all behind the limiter U9
-ACC_PINS = [("J1", "1"), ("J1", "12"), ("J1", "23"), ("DP40", "2"), ("DP40", "4")]
+# DT regulator-name -> volts it must have, exactly, as minimum and maximum
+REG_VOLTS = {"vcc-5v": 5.0, "vcc-5v1": 5.05, "acc-5v": 5.0, "vcc-3v3": 3.3, "usb1-vbus": 5.0, "hdmi-5v": 5.0}
+# Feedback divider of the adjustable converters: DT regulator, feedback pin, reference voltage, output net
+FEEDBACK = [("vcc-5v1", ("U8", "4"), 0.5, "+5V1"), ("vcc-3v3", ("U3", "5"), 0.6, "+3V3")]
+# Enable pins that no software controls: directly on a net, or on a divider (net above, ohms up, ohms to GND).
+# U4 waits for the USB-C controller U7, see check_dedicated().
+ENABLES = [("U9", "A1", "+5V1"), ("U5", "A1", "+3V3_VCC_IO"),
+           ("U8", "1", ("+5V", 27e3, 10e3)), ("U3", "1", ("+3V3_VCC_IO", 10e3, 100e3))]
+# Current limits: resistor from the ILIM pin to GND
+CURRENT_LIMITS = [("U9", "C2", 1500), ("U5", "C2", 4700), ("U4", "C2", 1500), ("U6", "9", 1270)]
+# Supply and ground contacts of the accessory connectors. Every other contact is a signal or open.
+CONNECTOR_POWER = {
+    "J1": {"ACC_5V": "1 12 23", "+3V3": "9", "GND": "2 7 8 10 13 19 21 22 24 25 26"},
+    "DP40": {"ACC_5V": "2 4", "+3V3": "1 17", "GND": "6 9 14 20 25 30 34 39"},
+}
 # PMIC output pin -> DT regulator node name -> net
 PMIC_OUT = {"DCDC1": ("dcdc1", "+0V9_VDD_SYS"), "DCDC2": ("dcdc2", "+0V9_VDD_CPU"),
             "DCDC3": ("dcdc3", "+1V35_VCC_DRAM"), "ALDO1": ("aldo1", "+1V8"), "DLDO1": ("dldo1", "+3V3_VCC_IO")}
@@ -634,6 +650,13 @@ def check_dt(nl, dt, label, funcs):
                 label, name, what, reg, REG_NETS.get(reg), ref, pn, fn, nl.pins.get((ref, pn), ("nothing",))[0]))
         if not bad:
             ok("%s: regulator %s = %s, input net %s" % (label, name, ref, REG_NETS[src]))
+    for name, volts in REG_VOLTS.items():
+        if name in regs:
+            lo, hi = [(regs[name][k] or 0) / 1e6 for k in ("min", "max")]
+            if lo != hi or abs(lo - volts) > 1e-6:
+                fail("%s: regulator %s is %s V, expected %.3f V" % (label, name, "%.3f" % lo if lo == hi else "%.3f..%.3f" % (lo, hi), volts))
+            else:
+                ok("%s: regulator %s is %.3f V" % (label, name, lo))
     # pin-bank supplies
     pio = [n for n in dt.nodes if n.props.get("compatible") and "sun50i-h616-pinctrl" in " ".join(strings(n.props["compatible"]))]
     bank_pin = {"pc": "VCC_PC", "pf": "VCC_IO", "pg": "VCC_PG", "ph": "VCC_IO", "pi": "VCC_PI"}
@@ -689,6 +712,60 @@ GPU_NODE = "gpu@1800000"
 CRITICAL_MAX_MC = 105000    # 110 C recommended maximum less the 5 C sensor error above 100 C (H616 datasheet)
 
 
+THROTTLE_MAX_MC = 75000     # the CPU must slow down well before the 105 C shutdown; sun50i-h616.dtsi has 70 C
+NO_LIMIT = 0xffffffff       # THERMAL_NO_LIMIT
+
+
+def check_cooling(dt, label):
+    """The passive trip does nothing by itself: a cooling map must tie it to every CPU, with something to slow down to."""
+    handles = {cells(n.props["phandle"])[0]: n for n in dt.nodes if "phandle" in n.props}
+    cpus = [n for n in dt.nodes if re.search(r"/cpus/cpu@\d+$", n.path)]
+    before = len(errors)
+    covered = {}
+    maps = [n for n in dt.nodes if re.search(r"/thermal-zones/cpu-thermal/cooling-maps/[^/]+$", n.path)]
+    if not maps:
+        fail("%s: no cooling map in cpu-thermal: nothing slows the CPU down before the shutdown" % label)
+        return
+    for m in maps:
+        trip = handles.get(cells(m.props["trip"])[0]) if "trip" in m.props else None
+        if trip is None or strings(trip.props.get("type", "")) != ["passive"] or not trip.path.startswith("/thermal-zones/cpu-thermal/trips/"):
+            fail("%s: %s: %s is not a passive trip of cpu-thermal" % (label, m.path, trip.path if trip else "its trip"))
+            continue
+        temp = cells(trip.props["temperature"])[0]
+        dev = cells(m.props.get("cooling-device", b""))
+        for i in range(0, len(dev) - 2, 3):
+            cpu = handles.get(dev[i])
+            if (dev[i + 1], dev[i + 2]) != (NO_LIMIT, NO_LIMIT):
+                fail("%s: %s: cooling states %s of %s, expected the full range" % (label, m.path, dev[i + 1:i + 3], cpu.path if cpu else dev[i]))
+            elif cpu is not None:
+                covered[cpu.path] = min(temp, covered.get(cpu.path, temp))
+    for c in cpus:
+        if "#cooling-cells" not in c.props or cells(c.props["#cooling-cells"]) != [2]:
+            fail("%s: %s has no #cooling-cells = <2>, so it is not a cooling device" % (label, c.path))
+        if c.path not in covered:
+            fail("%s: %s is in no usable cooling map" % (label, c.path))
+        elif covered[c.path] > THROTTLE_MAX_MC:
+            fail("%s: %s: throttling starts at %d C, above %d C" % (label, c.path, covered[c.path] // 1000, THROTTLE_MAX_MC // 1000))
+    if len(cpus) != 4:
+        fail("%s: %d CPUs, expected 4" % (label, len(cpus)))
+    # opp-supported-hw is a mask of speed grades (sun50i-cpufreq-nvmem.c): each grade needs a slower clock to go to
+    grades = {}
+    for n in dt.nodes:
+        if "opp-hz" in n.props and "opp-supported-hw" in n.props:
+            mask = cells(n.props["opp-supported-hw"])[0]
+            for bit in range(32):
+                if mask >> bit & 1:
+                    grades.setdefault(bit, []).append(cells(n.props["opp-hz"])[-1])
+    for bit, hz in sorted(grades.items()):
+        if len(hz) < 2:
+            fail("%s: speed grade %d has only %s Hz: nothing to throttle to" % (label, bit, hz))
+    if not grades:
+        fail("%s: no speed grade in the CPU clock table" % label)
+    if len(errors) == before:
+        ok("%s: CPUs 0 to 3 slow down from %d C, %d speed grades, each down to %d MHz or less" % (
+            label, max(covered.values()) // 1000, len(grades), max(min(h) for h in grades.values()) // 1000000))
+
+
 def check_power(dt, label):
     """The CPU cap, the shutdown temperatures and the GPU of this board, not those of the included files."""
     opps = [cells(n.props["opp-hz"])[-1] for n in dt.nodes
@@ -725,13 +802,89 @@ def check_power(dt, label):
         ok("%s: the GPU is off" % label)
 
 
-def check_accessory_5v(nl):
-    """J1 and the header may only have 5 V from the limiter U9, never from +5V or +5V1 directly."""
-    print("\n--- 5 V pins for accessories")
-    net = REG_NETS["acc-5v"]
-    for ref, pin in ACC_PINS:
-        got = nl.pins.get((ref, pin), ("nothing", ""))[0]
-        (ok if got == net else fail)("accessory 5 V: %s.%s is on %s%s" % (ref, pin, got, "" if got == net else ", expected %s" % net))
+# Every link of the picture's way out, as node path patterns that must be enabled
+DISPLAY_NODES = [r"/display-engine$", r"/mixer@280000$", r"/tcon-top@6510000$", r"/lcd-controller@6515000$",
+                 r"/hdmi@6000000$", r"/hdmi-phy@6010000$", r"/hdmi-connector$"]
+
+
+def check_display(nl, dt, label):
+    """HDMI of the Linux device tree. Without one of these nodes or links the board starts with a dark screen."""
+    found = {}
+    for pat in DISPLAY_NODES:
+        n = dt.find(lambda x: re.search(pat, x.path))
+        if len(n) != 1 or not dt.enabled(n[0]):
+            fail("%s: display node %s is missing or disabled" % (label, pat))
+        else:
+            found[pat] = n[0]
+    if len(found) != len(DISPLAY_NODES):
+        return
+
+    def linked(a, b):
+        """An endpoint below a points to an endpoint below b and back."""
+        for e in dt.nodes:
+            if e.path.startswith(a.path + "/") and "remote-endpoint" in e.props:
+                r = dt.ph.get(cells(e.props["remote-endpoint"])[0])
+                if r is not None and r.path.startswith(b.path + "/") and \
+                        dt.ph.get((cells(r.props.get("remote-endpoint", "")) or [None])[0]) is e:
+                    return True
+        return False
+    _, mixer, top, tcon, hdmi, phy, con = [found[p] for p in DISPLAY_NODES]
+    for a, b in ((mixer, top), (top, tcon), (tcon, top), (top, hdmi), (hdmi, con)):
+        (ok if linked(a, b) else fail)("%s: display link %s to %s" % (label, a.path, b.path))
+    if dt.ph.get((cells(hdmi.props.get("phys", "")) or [None])[0]) is not phy:
+        fail("%s: the HDMI controller does not use the HDMI PHY" % label)
+    regs = {id(v["node"]): k for k, v in dt.regulators().items()}
+    tgt = dt.ph.get((cells(hdmi.props.get("hvcc-supply", "")) or [None])[0])
+    net = REG_NETS.get(regs.get(id(tgt)))
+    want = {n for (r, p), (n, fn) in nl.pins.items() if r == "U1" and fn.startswith("VCC_HDMI")}
+    (ok if want == {net} else fail)("%s: HDMI hvcc-supply is on net %s, U1 VCC_HDMI on %s" % (label, net, sorted(want)))
+
+
+def check_power_wiring(nl):
+    """Connector supply pins, enable pins, current limits and feedback dividers of the netlist."""
+    print("\n--- accessory connectors, enables, current limits")
+    supplies = set(REG_NETS.values()) | {"GND", "/Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS"}
+    for ref, table in CONNECTOR_POWER.items():
+        want = {pin: net for net, pins in table.items() for pin in pins.split()}
+        have = {pin: net for (r, pin), (net, _) in nl.pins.items() if r == ref}
+        bad = 0
+        for pin in sorted(set(want) | set(have), key=int):
+            got = have.get(pin, "nothing")
+            if pin in want and got != want[pin]:
+                fail("connector supply: %s.%s is on %s, expected %s" % (ref, pin, got, want[pin]))
+                bad += 1
+            elif pin not in want and got in supplies:
+                fail("connector supply: %s.%s is on %s, expected a signal or nothing" % (ref, pin, got))
+                bad += 1
+        if not bad:
+            ok("connector supply: %s has %s, and no supply on its other pins" % (
+                ref, ", ".join("%s on %s" % (net, pins.replace(" ", "/")) for net, pins in table.items())))
+
+    def on(ref, pin):
+        return nl.pins.get((ref, pin), ("nothing", ""))[0]
+
+    def resistor(net, other, ohm):
+        return nl.resistor_between(net, lambda n: n == other, ohm * .99, ohm * 1.01)
+    for ref, pin, how in ENABLES:
+        net = on(ref, pin)
+        if isinstance(how, str):
+            good, text = net == how, how
+        else:
+            up, r_up, r_down = how
+            good = net not in supplies and resistor(net, up, r_up) and resistor(net, "GND", r_down)
+            text = "%g ohm to %s and %g ohm to GND" % (r_up, up, r_down)
+        (ok if good else fail)("enable: %s.%s is on %s, wanted %s" % (ref, pin, net, text))
+    for ref, pin, ohm in CURRENT_LIMITS:
+        net = on(ref, pin)
+        good = net not in supplies and resistor(net, "GND", ohm)
+        (ok if good else fail)("current limit: %s.%s on net %s, wanted %d ohm to GND" % (ref, pin, net, ohm))
+    for reg, (ref, pin), vref, out in FEEDBACK:
+        net = on(ref, pin)
+        up = nl.resistor_between(net, lambda n: n == out, 1, 1e6)
+        down = nl.resistor_between(net, lambda n: n == "GND", 1, 1e6)
+        volts = vref * (1 + up[1] / down[1]) if up and down else 0
+        (ok if abs(volts / REG_VOLTS[reg] - 1) <= .01 else fail)("feedback: %s.%s sets %.3f V on %s, device tree %.2f V" % (
+            ref, pin, volts, out, REG_VOLTS[reg]))
 
 
 def check_dedicated(nl):
@@ -820,6 +973,83 @@ def check_ddr(nl, ref_csv, cfg):
         ok("ddr: U1 VDD18_DRAM on +1V8 (AXP313A ALDO1)")
     else:
         fail("ddr: U1 VDD18_DRAM is on %s, expected +1V8" % a18)
+
+
+TREFI_MAX_NS = 3900         # DDR3L between 85 and 95 C case (JESD79-3); 7800 ns holds up to 85 C only
+TRFC_MIN_NS = 260           # 4 Gb DDR3
+
+
+def check_refresh(path, clk):
+    """Refresh timing from the U-Boot source that is compiled, computed as the driver computes it."""
+    print("\n--- DRAM refresh")
+    src = re.sub(r"/\*.*?\*/|//[^\n]*", "", open(path).read(), flags=re.S)
+    ctrl = clk // 2                                 # MHz, ns_to_t() in dram_sun50i_h616.h
+    ns_to_t = lambda ns: -(-ctrl * ns // 1000)
+    refi = re.findall(r"\btrefi\s*=\s*ns_to_t\((\d+)\)\s*/\s*(\d+)\s*;", src)
+    rfc = re.findall(r"\btrfc\s*=\s*ns_to_t\((\d+)\)\s*;", src)
+    ras = re.findall(r"\btrasmax\s*=\s*([^;]+);", src)
+    if len(refi) != 1 or len(rfc) != 1 or len(ras) != 1:
+        fail("%s: cannot read trefi, trfc and trasmax" % path)
+        return
+    for name in ("trefi", "trfc", "trasmax"):
+        if len(re.findall(r"\b%s\s*(?:[-+*/|&^]|<<|>>)?=(?!=)|\b%s\s*(?:\+\+|--)" % (name, name), src)) != 1:
+            fail("%s: %s is changed again after its definition" % (path, name))
+    if not re.search(r"writel\(\(trefi << 16\) \| trfc, &mctl_ctl->rfshtmg\);", src):
+        fail("%s: trefi and trfc are not written to rfshtmg" % path)
+    if not re.search(r"\(trasmax << 8\).*?&mctl_ctl->dramtmg\[0\]\);", src, re.S):
+        fail("%s: trasmax is not written to dramtmg[0]" % path)
+    trefi, trfc = ns_to_t(int(refi[0][0])) // int(refi[0][1]), ns_to_t(int(rfc[0]))
+    refi_ns, rfc_ns = trefi * 32 * 1000 / ctrl, trfc * 1000 / ctrl      # rfshtmg counts trefi in 32 controller clocks
+    expr = re.sub(r"\s+", " ", ras[0].strip())
+    rules = {"(trefi * 9) / 32": trefi * 9 // 32, "(para->clk / 2) / 15": ctrl // 15}
+    if expr not in rules:
+        fail("%s: unknown rule for tRAS(max): %s" % (path, expr))
+        return
+    ras_ns = rules[expr] * 1024 * 1000 / ctrl       # dramtmg[0] counts tRAS(max) in 1024 controller clocks
+    txt = "refresh interval %.0f ns, tRFC %.0f ns, tRAS(max) %.0f ns at %d MHz" % (refi_ns, rfc_ns, ras_ns, clk)
+    before = len(errors)
+    if not 0 < refi_ns <= TREFI_MAX_NS:
+        fail("%s: refresh interval above %d ns, too long over 85 C case" % (txt, TREFI_MAX_NS))
+    if rfc_ns < TRFC_MIN_NS:
+        fail("%s: tRFC under %d ns of the 4 Gb part" % (txt, TRFC_MIN_NS))
+    if not 0 < ras_ns <= 9 * TREFI_MAX_NS:
+        fail("%s: tRAS(max) above 9 x tREFI" % txt)
+    if len(errors) == before:
+        ok("%s; refresh takes %.1f %% of the time" % (txt, 100 * rfc_ns / refi_ns))
+
+
+LPO_START_S = 3             # TG-3541CE: 1 s at 25 C, 3 s over its temperature range
+
+
+def check_radio_hold(path, cfg):
+    """WL_REG_ON and BT_REG_ON must stay low until the 32.768 kHz oscillator runs. The mmc-pwrseq delay is counted from
+    the release of WL_REG_ON and does not concern BT_REG_ON, so the wait is in the boot script, before the kernel starts."""
+    print("\n--- radio enables")
+    before = len(errors)
+    low, waited = set(), 0
+    for line in open(path):
+        w = line.split("#")[0].split()
+        if w[:2] in (["gpio", "set"], ["gpio", "toggle"], ["gpio", "input"]) and w[2] in ("PG18", "PG19"):
+            fail("boot script: '%s' releases %s before the 32.768 kHz clock is sure to run" % (line.strip(), w[2]))
+    for line in open(path):
+        w = line.split("#")[0].split()
+        if w[:1] in (["if"], ["load"], ["booti"]):
+            break                       # only what runs every time, before the kernel
+        if w[:2] == ["gpio", "clear"]:
+            low.add(w[2])
+        elif w[:1] == ["sleep"] and {"PG18", "PG19"} <= low:
+            waited += int(w[1])
+    for pin, name in (("PG18", "WL_REG_ON"), ("PG19", "BT_REG_ON")):
+        if pin not in low:
+            fail("boot script does not drive %s (%s) low" % (pin, name))
+    if waited < LPO_START_S:
+        fail("boot script holds the radio enables low for %d s; the 32.768 kHz clock needs up to %d s" % (waited, LPO_START_S))
+    if cfg.get("CONFIG_MMC_PWRSEQ") == "y":
+        fail("CONFIG_MMC_PWRSEQ: U-Boot could release WL_REG_ON before the wait")
+    if cfg.get("CONFIG_CMD_GPIO") != "y" or cfg.get("CONFIG_CMD_SLEEP") != "y":
+        fail("U-Boot has no gpio or no sleep command, so the boot script cannot hold the radio enables")
+    if len(errors) == before:
+        ok("boot script holds PG18 and PG19 low for %d s before the kernel starts" % waited)
 
 
 def check_defconfig(nl, defconfig, dotconfig, axp_spl):
@@ -934,13 +1164,16 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--sch", help="KiCad root schematic (exported with kicad-cli)")
     ap.add_argument("--netlist", help="use an already exported kicadxml netlist instead of --sch")
-    ap.add_argument("--dtb", action="append", required=True, help="compiled device tree (repeatable)")
+    ap.add_argument("--dtb", action="append", default=[], help="compiled device tree (repeatable)")
+    ap.add_argument("--linux-dtb", action="append", default=[], help="compiled device tree for Linux: also checked for HDMI")
     ap.add_argument("--dtc", default="dtc")
     ap.add_argument("--defconfig", required=True)
     ap.add_argument("--dot-config", help="U-Boot build .config (checked against the defconfig)")
     ap.add_argument("--pinctrl", action="append", required=True, help="Linux pinctrl-sun50i-h616*.c (repeatable)")
     ap.add_argument("--axp-spl", help="U-Boot drivers/power/axp_spl.c, to confirm the AXP313 step table")
     ap.add_argument("--reference-ddr", required=True)
+    ap.add_argument("--dram-timing", required=True, help="the h616_ddr3_1333.c that is compiled (with u-boot/patches)")
+    ap.add_argument("--boot-cmd", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "boot", "boot.cmd"))
     ap.add_argument("--workdir", default=tempfile.gettempdir())
     a = ap.parse_args()
 
@@ -951,14 +1184,21 @@ def main():
     print("netlist: %d components, %d nets, U1 pins named: %d" % (len(nl.comps), len(nl.nets), len(nl.soc)))
     funcs = parse_pinctrl(a.pinctrl)
     print("pinctrl driver: %d pins with functions" % len(funcs))
-    for dtb in a.dtb:
+    if not a.dtb + a.linux_dtb:
+        ap.error("need --dtb or --linux-dtb")
+    for dtb in a.dtb + a.linux_dtb:
         dt = DT(dtb, a.dtc)
         check_dt(nl, dt, os.path.basename(dtb), funcs)
         check_power(dt, os.path.basename(dtb))
-    check_accessory_5v(nl)
+        check_cooling(dt, os.path.basename(dtb))
+        if dtb in a.linux_dtb:
+            check_display(nl, dt, os.path.basename(dtb))
+    check_power_wiring(nl)
     check_dedicated(nl)
     check_ddr(nl, a.reference_ddr, None)
-    check_defconfig(nl, a.defconfig, a.dot_config or a.defconfig, a.axp_spl)
+    cfg = check_defconfig(nl, a.defconfig, a.dot_config or a.defconfig, a.axp_spl)
+    check_refresh(a.dram_timing, int(cfg.get("CONFIG_DRAM_CLK", "0")))
+    check_radio_hold(a.boot_cmd, cfg)
 
     print("\n%d error(s), %d warning(s)" % (len(errors), len(warnings)))
     for w in warnings:
