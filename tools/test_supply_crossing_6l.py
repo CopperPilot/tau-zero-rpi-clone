@@ -42,13 +42,15 @@ def judge(head, tmp_path, request):
         shape = "".join(f"(xy {x} {y})" for x, y in points)
         return f'(zone (net "{net}") (layer "{on(layer)}") (connect_pads (clearance 0)) (min_thickness 0.1) (polygon (pts {shape})) (filled_polygon (layer "{on(layer)}") (pts {shape})))'
 
-    def run(*copper, width=.30, most=None):
+    def run(*copper, width=.30, most=None, longest=None):
         parts = (f'(footprint "a" (layer "{on("F.Cu")}") (at 0 0) (property "Reference" "A1") (pad "1" smd rect (at 0 0) (size 1 1) (layers "{on("F.Cu")}") (net "{NET}")))'
                  f'(footprint "d" (layer "{on("F.Cu")}") (at 10 0) (property "Reference" "DP1") (pad "1" thru_hole circle (at 0 0) (size 1.7 1.7) (drill 1) (layers "*.Cu") (net "{NET}")))')
         pcb = tmp_path / "x.kicad_pcb"
         pcb.write_text(f'(kicad_pcb {head} {parts} {" ".join(item(k, *a, **dict(*kw)) for k, a, *kw in copper)})')
         cfg = dict(paths=dict(x=dict(net=NET, start="A1.1", min_width_mm=width, ends={"DP1.1": "-"})))
-        rows, bad = sc.widths(routing.load(pcb), sx.load(pcb), cfg, 20.)
+        if longest:
+            cfg["paths"]["x"]["max_length_mm"] = longest
+        rows, _, bad = sc.widths(routing.load(pcb), sx.load(pcb), cfg, 20.)
         if most:
             case = dict(name="c", role="required", copper_C=85., wall_um=20., currents_A={NET: {"A1.1": -1., "DP1.1": 1.}},
                         budgets=[dict(name="DP1.1", available_mV=most, fixed_mV=0., path={NET: ["A1.1", "DP1.1"]})])
@@ -109,6 +111,29 @@ def test_a_wide_detour_fails_on_voltage(judge):
     straight, detour = (judge(track("F.Cu", .30, *way), most=60.) for way in ((A, D), (A, (0, 15), (10, 15), D)))
     assert not straight[1] and 15 < straight[2]["DP1.1"]["path_mV"][NET] < 21
     assert detour[0]["x"]["DP1.1"] >= .30 and "voltage margin" in detour[1][0]
+
+
+@pytest.mark.parametrize("copper,length", [
+    ([track("F.Cu", .30, A, D)], 10.),                                             # exactly the width: the centre of the disc has no room at all
+    ([track("F.Cu", .5, A, (0, 3), (10, 3), D)], 16.),                             # a little less, the disc cuts the corners
+    ([track("F.Cu", .30, A, (0, 100), (10, 100), D)], 210.),
+    ([track("F.Cu", .5, A, B), via(4, 0), track("In3.Cu", .5, B, D)], 10.),
+    ([track("F.Cu", 1, A, B), via(4, 0, .3, .15), via(4.4, 0, .3, .15), track("F.Cu", 1, B, (4.4, 0)), track("In3.Cu", 1, B, D)], 10.),
+    ([track("F.Cu", .5, A, (0, 5)), via(0, 5), track("In3.Cu", .5, (0, 5), (10, 5), D)], 20.),
+    ([track("F.Cu", .5, A, (2, 0)), via(2, 0), neck("In4.Cu", .30)], 10.),
+    ([track("F.Cu", .5, A, D), track("F.Cu", .5, A, (0, 50), (10, 50), D)], 10.),  # the shorter of two ways
+    ([track("F.Cu", .29, A, D), track("F.Cu", .5, A, (0, 5), (10, 5), D)], 20.),   # the short way is too narrow and does not count
+], ids=str)
+def test_a_detour_is_too_long(judge, copper, length):
+    assert not judge(*copper, longest=length + .05)[1]
+    bad = judge(*copper, longest=length - .75)[1]
+    assert len(bad) == 1 and "mm long" in bad[0], bad
+
+
+def test_the_way_from_cs12_to_cs13_has_a_largest_length():
+    """The way at the edge of the window that the check had before: 2.26 mm between the lands on layout M, and out and back by 0.665 mm."""
+    row = sc.profile()["paths"]["CS13_1V8"]
+    assert row["max_length_mm"] == pytest.approx(2.26 + 2 * .665)
 
 
 def test_a_cut_has_no_voltage_and_fails(judge):

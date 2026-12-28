@@ -425,6 +425,16 @@ For checklist R4.04. X-Powers does not publish how the AXP313A starts again afte
 - **Stop:** TP6 over 1.45 V, or no start after 10 s without power. No order of more boards before the cause is known.
 - **Source:** H p55 (8 ms), DCDC3.md (1.45 V). 1 s, 10 s, the lengths and the number of the breaks are our choice: U6 tries again after 110 ms (E p11), its ramp takes up to 26 ms (STARTUP.md), the PMIC at most 3 x 32 + 32 ms (X p15, p18).
 
+### 11.14 3.3 V at the header under its whole budget
+
+`tools/rescope/supply_crossing.py` calculates 71.1 mV for the copper to DP40. That sum holds 30 mV of our own for the load and line regulation of U3: the SY8089 data sheet gives none, so nothing proves them before this step.
+- **Instrument:** electronic load, multimeter with 1 mV resolution at each contact itself, not at the clips of the load.
+- **Method:** 5.0 V at the TYPEC1 plug, all loads, nothing else on J1, DP40 and TYPEC2. Draw **0.17 A**, the whole budget of the 3.3 V pins, from DP40.17 to DP40.20 for 5 min and measure there. Then from DP40.1 to DP40.6 and measure there. In both cases also measure L2.2 to the GND of U3, with the 0.17 A and without. Repeat with 4.845 and 5.1 V at the plug, 1 min each.
+- **Pass:** at least **3.135 V** at DP40.17 and at DP40.1, at each of the three plug voltages.
+- **Finding, not a failure:** U3 itself falls by more than 30 mV between without and with the load, or between the plug voltages. Then the reserve is too small for a part with the lowest reference: put the reading into the calculation and run it again.
+- **Stop:** under 3.135 V. Lower the 3.3 V budget in README and below before anybody uses the header.
+- **Source:** 3.135 V is 3.3 V - 5 %, Raspberry Pi Compute Module 5 data sheet, pin table p 19. That it holds for the header is our choice, no document found gives a value. 0.17 A: README.
+
 ## FPC connector J1 (24 contacts, 0.5 mm, 0.4 A per contact)
 
 | Pin | Net | Pin | Net | Pin | Net |

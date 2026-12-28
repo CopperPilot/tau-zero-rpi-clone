@@ -20,6 +20,8 @@
    "net": "+1V8",
    "start": "CS12.1",
    "min_width_mm": 0.25,
+   "max_length_mm": 3.59,
+   "max_length_source": "Our choice, from the window of the old check: the box of both lands plus 0.665 mm on each side, the smallest margin of the first layout. This is the way along its edge, out 0.665, 2.26 mm between the middles of the lands on layout M and back 0.665. On D the lands are 2.14 mm apart (2.105 and 0.406 mm), the same way has 3.84 mm; the smaller one holds for both.",
    "ends": {
     "CS13.1": "U1.J12"
    }

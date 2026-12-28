@@ -7059,6 +7059,10 @@
   "value": 0.25,
   "sense": "min"
  },
+ "plane_paths.CS13_1V8.max_length_mm": {
+  "value": 3.59,
+  "sense": "max"
+ },
  "plane_paths.CS13_1V8.net": {
   "value": "+1V8",
   "sense": "equal"

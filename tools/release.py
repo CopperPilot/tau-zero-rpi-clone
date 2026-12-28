@@ -77,7 +77,7 @@ PROVES = {
     "R3.05": ("c690bc1a58", ["ERC*", "Schematic parity *", "check_kicad.py*"]),
     "R4.01": ("61f54ff4fc", ["local_power.py", "Gate board.critical"]),
     "R4.02": ("6ad95f512e", ["Firmware pin check*", "Firmware is the recorded one", "Test suite"]),  # the measurement is R9.03
-    "R4.03": ("db21392c27", ["Gate board.critical", "Gate board.decoupling"]),
+    "R4.03": ("db21392c27", ["Gate board.critical", "Gate board.decoupling", "supply_crossing.py"]),
     "R4.09": ("f054842553", ["rail_case.py", "j1_case.py"]),
     "R4.11": ("a35a147f07", ["u8_capacitors.py"]),
     "R5.01": ("3c03be6b60", ["control_paths.py"]),

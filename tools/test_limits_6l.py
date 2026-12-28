@@ -220,6 +220,8 @@ def test_a_new_ball_or_part_is_held_to_its_family():
     (lambda d: d["paths"]["DP40_15_16"].update(start="DP40.1"), "DP40_15_16.start", "looser"),
     (lambda d: d["paths"]["DP40_15_16"]["ends"].pop("DP40.17"), "DP40_15_16.DP40.17", "gone"),
     (lambda d: d["paths"].pop("CS13_1V8"), "CS13_1V8.min_width_mm", "gone"),
+    (lambda d: d["paths"]["CS13_1V8"].update(max_length_mm=3.6), "CS13_1V8.max_length_mm", "looser"),
+    (lambda d: d["paths"]["CS13_1V8"].pop("max_length_mm"), "CS13_1V8.max_length_mm", "gone"),
     (lambda d: d["header"].update(load_A=.1), "header.load_A", "looser"),
     (lambda d: d["header"].update(min_V=3.0), "header.min_V", "looser")])
 def test_the_supply_paths_keep_their_limits(edit, name, kind, monkeypatch):

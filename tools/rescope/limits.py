@@ -213,6 +213,8 @@ def supply_paths(cfg):
     out = {"plane_paths.header.load_A": dict(value=cfg["header"]["load_A"], sense="min"), "plane_paths.header.min_V": dict(value=cfg["header"]["min_V"], sense="min")}
     for name, r in cfg["paths"].items():
         out[f"plane_paths.{name}.min_width_mm"] = dict(value=r["min_width_mm"], sense="min")
+        if "max_length_mm" in r:
+            out[f"plane_paths.{name}.max_length_mm"] = dict(value=r["max_length_mm"], sense="max")
         for key in ("net", "start"):
             out[f"plane_paths.{name}.{key}"] = dict(value=r[key], sense="equal")
         for end, back in r["ends"].items():
