@@ -48,6 +48,11 @@ def output():
             divider(FB_V * (1 + FB_ACC), R50, R51, R_TOL, FB_A, 1) * (1 + PFM))
 
 
+def high_under_load():
+    """Highest +5V1 in PWM. The direction of the line and load regulation is not given, so it counts here as it does in the lowest value."""
+    return divider(FB_V * (1 + FB_ACC), R50, R51, R_TOL, FB_A, 1) * (1 + REGULATION)
+
+
 def enable():
     """((lowest, highest) start, (lowest, highest) stop) on +5V."""
     return tuple(tuple(divider(v, R52, R53, EN_TOL, EN_A, s) for v, s in zip(pair, (-1, 1))) for pair in (EN_ON, EN_OFF))
@@ -85,10 +90,12 @@ def solve(plug, watts=None, eta=PLANNING):
 
 
 def rail_input_A(volts, watts, eta=PLANNING):
-    """Input current as in solve(), for a voltage on +5V at U6."""
-    amps = 2.
+    """Input current for a voltage on +5V at U6. Unlike solve() it has U8 at its highest output: a budget counted in ampere at the nominal
+    output then takes more power, as HDMI does."""
+    amps, high = 2., high_under_load()
+    watts *= high / output()[1]
     for _ in range(300):
-        amps += .5 * (u8_input(volts - amps * TO_U8_OHM, eta, usb=BLEEDER_A) + (BOARD_W + watts) / (volts - amps * TO_PMIC_OHM) - amps)
+        amps += .5 * (u8_input(volts - amps * TO_U8_OHM, eta, high, BLEEDER_A) + (BOARD_W + watts) / (volts - amps * TO_PMIC_OHM) - amps)
     return amps
 
 

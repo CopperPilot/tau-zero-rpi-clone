@@ -54,8 +54,9 @@ def case(design, guard, feedback, plug, row, pins_3V3):
     five, ground = old["currents_A"]["+5V"], dict(old["currents_A"]["GND"])
     board = {p: a for p, a in five.items() if p.startswith(("U2.", "U3."))}
     new = {p: a / sum(board.values()) * fv.BOARD_W / at_pmic for p, a in board.items()}
-    new["U8.10"] = fv.u8_input(at_u8, fv.PLANNING, usb=fv.BLEEDER_A)
-    new["U3.4" if pins_3V3 else "U8.10"] += watts / at_pmic
+    high = fv.high_under_load()  # counted for the 3.3 V pins too, where it is not needed, so that every case has the full limit
+    new["U8.10"] = fv.u8_input(at_u8, fv.PLANNING, high, fv.BLEEDER_A)
+    new["U3.4" if pins_3V3 else "U8.10"] += watts * high / fv.output()[1] / at_pmic
     for pin, cold in (("U2.", "U2.21"), ("U3.", "U3.2"), ("U8.", "U8.8")):
         ground[cold] -= sum(a for p, a in new.items() if p.startswith(pin)) - sum(a for p, a in five.items() if p.startswith(pin))
     if pins_3V3:  # J1 pin 9 carries 0.4 A at most, the header has the rest
@@ -78,7 +79,7 @@ def case(design, guard, feedback, plug, row, pins_3V3):
 def current_profile():
     design = make_critical.Design(ROOT / f"hardware/{make_critical.STEM}.kicad_sch")
     guard = json.loads((ROOT / "rea/protection-6l.json").read_text())
-    feedback = json.loads((ROOT / "rea/critical.json").read_text())["feedback"]["U3"]
+    feedback = json.loads((ROOT / "rea/critical.json").read_text())["feedback"]
     rows = [case(design, guard, feedback, plug, row, pins) for plug, row in allowances().items() for pins in (False, True)]
     return dc_drop.Profile(rails=rows[0][0], cases=[c for _, c in rows])
 

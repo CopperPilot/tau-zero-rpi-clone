@@ -208,9 +208,9 @@ patches, for the first picture. Those patches were read, not built or run here. 
 - USB1 (TYPEC2, host, DFP forced by TUSB320 PORT strapped high): VBUS (net USB1_VBUS, probe CP27.1 or R49.1) must be 0 V with
   nothing attached and 5 V within about 0.2 s of attaching a device (TUSB320 ID goes low, Q2 turns on, U4 TPS22950 switches).
   U-Boot: `usb start; usb tree`. Linux: `lsusb`, `dmesg`. Both plug orientations (CC1/CC2) must work.
-- USB3 (FPC J1 pins 3/4) and USB2 (pins 5/6): the 5 V on pins 1, 12 and 23 is regulated, comes through one current limiter (U9) for all of J1, and has a small shared budget:
+- USB3 (FPC J1 pins 3/4) and USB2 (pins 5/6): the 5 V on pins 1, 12 and 23 is regulated, comes through one current limiter (U9), which J1 shares with the 5 V pins of the header, and has a small shared budget:
   see "FPC connector J1". Test with a self-powered hub, or with a low-power device behind a breakout with a current-limited switch per port.
-- Current limits: U6 (input) 2.30 to 2.96 A with RE2 1.27 k, U4 ILIM R45 1.5 k, U9 (J1) ILIM R54 1.5 k, U5 ILIM; verify that a 0.5 A load on USB1
+- Current limits: U6 (input) 2.30 to 2.96 A with RE2 1.27 k, U4 ILIM R45 1.5 k, U9 (J1 and the 5 V pins of the header together) ILIM R54 1.5 k, U5 ILIM; verify that a 0.5 A load on USB1
   leaves TYPEC2 VBUS at 4.75 V or more, with the source at 4.85 V as well as at 5.1 V. U8 regulates it, so it should not follow the source.
 - Measure once at power-on: the current into U8 while +5V1 rises. The estimate is a peak of about 2 A for about 0.1 ms, most of it from the capacitors on +5V.
 
@@ -245,7 +245,7 @@ Setup:
 | 2 | GPU off, all at once for 30 min: `memtester`, four CPU loads, Wi-Fi `iperf3`, SD read, USB copy. Note the highest DCDC1 current, **I_SYS** | I_SYS under 1.0 A, so that 0.35 A is left for the GPU | leave the GPU off |
 | 3 | Switch the GPU on for one boot, at the U-Boot prompt: `load mmc 0:1 ${fdt_addr_r} /dtb/allwinner/sun50i-h616-tau-zero.dtb; fdt addr ${fdt_addr_r}; fdt set /soc/gpu@1800000 status okay`, then load `/Image` and `booti` as in `boot.scr` | `dmesg` shows panfrost and no fault | leave it off |
 | 4 | GPU load only, off screen: `glmark2-es2-drm --off-screen` in a loop, 10 min | DCDC1 under **1.35 A**, TP8 at least 0.81 V | leave it off |
-| 5 | Steps 2 and 4 together, 30 min, at the warmest air the product is meant for | DCDC1 under 1.35 A, TP8 at least 0.81 V, input under **2.29 A** (lowest eFuse limit), +5V on TP2 at least 4.75 V with the real supply and cable, every zone in `/sys/class/thermal/thermal_zone*/temp` under 95000 | leave it off |
+| 5 | Steps 2 and 4 together, 30 min, at the warmest air the product is meant for | DCDC1 under 1.35 A, TP8 at least 0.81 V, input under **2.29 A** (lowest eFuse limit), +5V on TP2 with the real supply and cable at least 4.64 V with 4.845 V at the TYPEC1 plug, 4.77 V with 5.0 V, 4.90 V with 5.1 V (the floors of waiver 10 in `docs/WAIVERS.md`, rounded up. TYPEC2, HDMI, J1 and the header keep their 4.75 V behind U8), every zone in `/sys/class/thermal/thermal_zone*/temp` under 95000 | leave it off |
 
 Then enable it for good. That is a decision with the five readings in `docs/fab/electrical/TABLES.md`: set `status = "okay"` in the `&gpu`
 node of `u-boot/dts/sun50i-h616-tau-zero.dts`, change the GPU rule in `check_power()` of `check_pins.py`, which rejects it until then, and run `build.sh`. One board shows only itself: repeat step 5 on a second one before a batch.
@@ -254,7 +254,7 @@ There is no lower GPU clock to fall back on: mainline v7.4 has no GPU operating 
 ## 10. Automatic checks
 
 - `build.sh` runs `check_pins.py` against the schematic netlist (kicad-cli export) and fails the build on any mismatch.
-- `tests/test_check_pins.sh` mutates the device tree, defconfig and netlist (32 cases) and requires each to be rejected.
+- `tests/test_check_pins.sh` mutates the device tree, defconfig and netlist (41 cases) and requires each to be rejected.
 
 ## FPC connector J1 (24 contacts, 0.5 mm, 0.4 A per contact)
 
@@ -294,7 +294,7 @@ Tabs 25 and 26 are GND.
 - **Nothing on the board enforces this budget.** Above it U6 may reach its limit (2.30 to 2.96 A, by part). It then holds the current, +5V falls, U6 heats up,
   switches off and tries again after about 0.1 s (TI SLVSFC9C). The whole board loses power and resets, and a write to the SD card may be lost.
 - The 3.3 V pins also have limits of their own: J1 pin 9 carries at most 0.4 A, and U3 has 1.4 A left of its 2 A. The power budget ends first, at 0.67 A.
-  Calculated with `tools/rescope/five_volt.py` not measured. The margin to the lowest eFuse limit is 0.024 A at the worst row, 5.1 V, and 0.012 A there if U8 regulates 1.6 % high.
+  Calculated with `tools/rescope/five_volt.py` not measured. The margin to the lowest eFuse limit is 0.024 A at the worst row, 5.1 V, and 0.012 A there if U8 regulates 1.6 % high, 0.007 A at 2.0 %.
   Between two rows use the lower one.
 - **Voltage at pins 1, 12 and 23, and at DP40 pins 2 and 4: at least 4.75 V** (USB 2.0 7.2.1, host port. For the header no source sets a minimum, it keeps the same). They run from +5V1, the output of U8, through the switch U9: 4.91 to 5.20 V before the copper.
 - **Current limiter U9** (TPS22950, R54 1.5 k), for the 5 V pins of J1 and DP40 together: 0.76 A nominal, 0.54 to 0.99 A over parts and temperature. That is over the 0.52 A that they may take and under the

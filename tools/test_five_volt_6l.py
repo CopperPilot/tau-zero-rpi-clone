@@ -78,17 +78,33 @@ def test_u8_carries_the_whole_budget(plug):
     assert fv.solve(plug, fv.budget_W(plug) * high / fv.output()[1])["margin_A"] > .01
 
 
-@pytest.mark.parametrize("plug, least", [(4.845, 4.605), (5., 4.735), (5.1, 4.865)])
+@pytest.mark.parametrize("plug, least", [(4.845, 4.634), (5., 4.767), (5.1, 4.900)])
 def test_lowest_rail_for_the_efuse(plug, least):
     """Below this voltage at U6 the board and its budget take more than the lowest limit. Each plug voltage keeps its rail above it."""
     watts = fv.budget_W(plug)
     need = fv.rail_need_V(watts)
     assert need == pytest.approx(least, abs=.001)
     assert fv.rail_input_A(need, watts) <= fv.EFUSE_MIN_A < fv.rail_input_A(need - .002, watts)
-    assert .04 < fv.solve(plug, watts)["rail_V"] - need < .09
-    # The same model as solve().
     row = fv.solve(plug, watts)
-    assert fv.rail_input_A(row["rail_V"], watts) == pytest.approx(row["input_A"], abs=1e-4)
+    assert .015 < row["rail_V"] - need < .06
+    # The same model as solve(), but with U8 at its highest output.
+    assert .01 < fv.rail_input_A(row["rail_V"], watts) - row["input_A"] < .02
+
+
+@pytest.mark.parametrize("plug", [4.845, 5., 5.1])
+def test_the_floor_holds_with_u8_at_its_highest_output(plug):
+    """At the floor for the nominal output, a U8 that is 1.6 to 2.0 % high drew 2.313 A or more against 2.299 A."""
+    high, watts = fv.high_under_load(), fv.budget_W(plug)
+    assert high / fv.output()[1] == pytest.approx(1.0204, abs=.0001) and fv.output()[1] < high < fv.output()[2]
+
+    def draws(volts, out):
+        amps = 2.
+        for _ in range(300):
+            at_u8, at_pmic = volts - amps * fv.TO_U8_OHM, volts - amps * fv.TO_PMIC_OHM
+            amps += .5 * (fv.u8_input(at_u8, fv.PLANNING, out, fv.BLEEDER_A) + (fv.BOARD_W + watts * out / fv.output()[1]) / at_pmic - amps)
+        return amps
+
+    assert draws(fv.rail_need_V(watts), high) <= fv.EFUSE_MIN_A < draws(fv.rail_need_V(watts) - .025, high)
 
 
 def test_j1_and_the_header_share_one_limit():
@@ -175,6 +191,26 @@ def fv_net(end):
 def test_profile_uses_these_numbers():
     d = json.loads(Path(ROOT / "rea/critical.json").read_text())
     five, = [c["currents_A"]["+5V"] for c in d["dc_drop"]["cases"]]
-    assert five["U8.10"] == pytest.approx(fv.u8_input(5., fv.PLANNING, usb=fv.USB_A + fv.acc_beside_A()), rel=.002)
-    assert d["supply"]["external_A"] == pytest.approx(
-        fv.u8_input(d["supply"]["bus_floor_V"], fv.PLANNING, usb=fv.USB_A + fv.acc_beside_A()), abs=1e-4)
+    u8 = d["protection"]["converters"]["U8"]
+    assert u8["efficiency"] == fv.PLANNING and u8["output_V"][0] <= fv.output()[0] and u8["output_V"][1] >= fv.output()[2]
+    load = fv.USB_A + fv.acc_beside_A()
+    # Highest output at the lowest input: more than at 5 V, and at least what the load line takes at its floor.
+    assert five["U8.10"] == pytest.approx(fv.u8_input(u8["input_V"], u8["efficiency"], u8["output_V"][1], load), rel=.002)
+    assert five["U8.10"] > fv.u8_input(5., fv.PLANNING, usb=load)
+    assert d["supply"]["external_A"] >= max(five["U8.10"], fv.u8_input(d["supply"]["bus_floor_V"], fv.PLANNING, usb=load) - 1e-4)
+
+
+def test_gate_model_of_u8():
+    """The converter of the protection gate: its input voltage is proven by its own budget, and U6 keeps 0.104 A."""
+    from rea_hardware.gates.protection import Profile
+    d = json.loads(Path(ROOT / "rea/critical.json").read_text())
+    guard, (case,) = Profile.model_validate(d["protection"]), d["dc_drop"]["cases"]
+    u8, budgets = guard.converters["U8"], {b["name"]: b for b in case["budgets"]}
+    assert all(p.chain[0] == "U6" and p.chain[1] == "U8" for p in guard.paths.values())
+    assert u8.input_V <= guard.supply_V - budgets[u8.input_budget]["available_mV"] / 1000 < u8.input_V + 1e-5
+    for name, path in guard.paths.items():
+        assert budgets[name]["available_mV"] == pytest.approx((u8.output_V[0] - path.min_V) * 1000)
+    rail = case["currents_A"]["+5V"]
+    assert guard.external_A() == pytest.approx(rail["U8.10"], abs=1e-9)
+    assert guard.switches["U6"].limits()["min_A"] + rail["U6.6"] == pytest.approx(.104, abs=.0005)
+    assert u8.limit_A == 1. and -case["currents_A"]["+5V1"]["U8.6"] < .59

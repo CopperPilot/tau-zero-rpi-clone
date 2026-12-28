@@ -8549,15 +8549,15 @@
   "sense": "min"
  },
  "rail_case.4.845 V.floor_V": {
-  "value": 4.605,
+  "value": 4.634,
   "sense": "min"
  },
  "rail_case.4.845 V.U8_mV": {
-  "value": 101.6,
+  "value": 72.6,
   "sense": "max"
  },
  "rail_case.4.845 V.PMIC_mV": {
-  "value": 123.21,
+  "value": 94.21,
   "sense": "max"
  },
  "rail_case.5.0 V.budget_W": {
@@ -8565,15 +8565,15 @@
   "sense": "min"
  },
  "rail_case.5.0 V.floor_V": {
-  "value": 4.735,
+  "value": 4.767,
   "sense": "min"
  },
  "rail_case.5.0 V.U8_mV": {
-  "value": 126.6,
+  "value": 94.6,
   "sense": "max"
  },
  "rail_case.5.0 V.PMIC_mV": {
-  "value": 148.21,
+  "value": 116.21,
   "sense": "max"
  },
  "rail_case.5.1 V.budget_W": {
@@ -8581,39 +8581,67 @@
   "sense": "min"
  },
  "rail_case.5.1 V.floor_V": {
-  "value": 4.866,
+  "value": 4.9,
   "sense": "min"
  },
  "rail_case.5.1 V.U8_mV": {
-  "value": 95.6,
+  "value": 61.6,
   "sense": "max"
  },
  "rail_case.5.1 V.PMIC_mV": {
-  "value": 117.21,
+  "value": 83.21,
   "sense": "max"
  },
  "rail_case.4.845 V.U8_mohm": {
-  "value": 44.19,
+  "value": 31.58,
   "sense": "max"
  },
  "rail_case.4.845 V.PMIC_mohm": {
-  "value": 53.59,
+  "value": 40.98,
   "sense": "max"
  },
  "rail_case.5.0 V.U8_mohm": {
-  "value": 55.07,
+  "value": 41.15,
   "sense": "max"
  },
  "rail_case.5.0 V.PMIC_mohm": {
-  "value": 64.47,
+  "value": 50.55,
   "sense": "max"
  },
  "rail_case.5.1 V.U8_mohm": {
-  "value": 41.58,
+  "value": 26.79,
   "sense": "max"
  },
  "rail_case.5.1 V.PMIC_mohm": {
-  "value": 50.98,
+  "value": 36.19,
+  "sense": "max"
+ },
+ "protection.U8.limit_A": {
+  "value": 1.0,
+  "sense": "max"
+ },
+ "protection.U8.efficiency": {
+  "value": 0.9,
+  "sense": "max"
+ },
+ "protection.U8.input_V": {
+  "value": 4.533037,
+  "sense": "max"
+ },
+ "protection_model.U8": {
+  "value": "8808e502ec2361a8",
+  "sense": "equal"
+ },
+ "protection.USB host 500 mA.max_V": {
+  "value": 5.25,
+  "sense": "max"
+ },
+ "protection.HDMI 55 mA.max_V": {
+  "value": 5.3,
+  "sense": "max"
+ },
+ "protection.ACC_5V beside TYPEC2.max_V": {
+  "value": 5.25,
   "sense": "max"
  }
 }

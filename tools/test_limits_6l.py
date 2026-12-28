@@ -87,7 +87,7 @@ def test_only_an_accepted_row_waives_and_only_its_own_value(name, text, waives, 
 
 
 def test_the_waivers_of_this_board():
-    assert limits.waived() == {"ddr.supply_ref_ok": 1.0, "supply.rail_floor_V": 4.605}
+    assert limits.waived() == {"ddr.supply_ref_ok": 1.0, "supply.rail_floor_V": 4.634}
 
 
 def profile_with(edit):
@@ -139,6 +139,7 @@ def test_one_loosened_row_among_equals_is_seen():
     (lambda d: d["bodies"]["C12"].update(size_mm=[.1, .1]), ("body.C12", "looser")),
     (lambda d: d["dc_drop"]["cases"][0]["currents_A"]["+5V1"].update({"U4.B1": .1}), ("dc_load.+5V1", "looser")),
     (lambda d: d["dc_drop"]["cases"][0]["currents_A"]["+5V"].update({"U8.10": .1}), ("dc_load.+5V", "looser")),
+    (lambda d: d["protection"]["paths"]["USB host 500 mA"].update(max_V=9.), ("protection.USB host 500 mA.max_V", "looser")),
     (lambda d: d["dc_drop"]["rails"]["GND"].update(pitch_mm=1.), ("dc_pitch.GND", "looser")),
     (lambda d: d["dc_drop"]["rails"]["+5V"].update(pitch_mm=.151), ("dc_pitch.+5V", "looser")),
     (lambda d: d["dc_drop"]["rails"]["GND"]["equipotential"].append(["U1.A1", "UD1.A9"]), ("dc_drop.equipotential", "looser")),
