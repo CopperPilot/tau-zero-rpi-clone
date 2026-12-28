@@ -15,7 +15,7 @@ one spacing for the table, so they are named below it. The impedance is judged s
 tolerance are added up per line, however short: report_length_mm of them stops the tool.
 
 Where a pair is coupled over at least half of its length, its pieces that run alone are named below the table by layer, width and length. They have
-the limits of ALONE, which come from the interface and not from the order. The specifications allow more on a short way than JLCPCB's +/-10 %.
+the limits of ALONE. For USB and DDR they come from the interface and not from the order, HDMI keeps the +/-10 % of the table.
 The calculated value is compared, without the tolerance of the factory.
 
 A pair that is coupled over less than half of its length also gets rows for its two tracks alone, and is listed with its share. Two lines that
@@ -47,8 +47,8 @@ STEP_MM = .05
 # Differential impedance of a pair where its two tracks run alone: lowest, highest, source.
 ALONE = {
     "USB": (70., 110., "USB 2.0 7.1.6.2 p144, through impedance of a high-speed port at a 400 ps edge"),
-    # A source has no limit of its own. This is the one of a sink, for the same line behind the same connector.
-    "HDMI": (85., 115., "HDMI 1.3 Table 4-20 p47, through connection of a sink"),
+    # HDMI 1.3 has no limit for the lines of a source. The 85 to 115 ohm of its Table 4-20 are for a sink and are not used.
+    "HDMI": (90., 110., "+/-10 % of the target, as in the table"),
 }
 # DDR3 states no range. Fastest differential edge of the DRAM (Samsung K4B4G1646E, Tables 19 and 23): 12 V/ns from -0.2 to +0.2 VDDQ at 1.35 V.
 # No figure for the edges of the H616 is known.

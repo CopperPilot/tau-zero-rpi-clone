@@ -392,8 +392,9 @@ def test_uncoupled_pieces_out_of_range_add_up(tmp_path):
 
 
 def test_the_limits_are_those_of_the_sources():
-    """USB 2.0 7.1.6.2 printed p144, HDMI 1.3 Table 4-20, Samsung K4B4G1646E Tables 19 and 23. A change needs another source."""
-    assert it.ALONE["USB"][:2] == (70., 110.) and it.ALONE["HDMI"][:2] == (85., 115.)
+    """USB 2.0 7.1.6.2 printed p144, Samsung K4B4G1646E Tables 19 and 23. A change needs another source.
+    HDMI keeps the +/-10 % of the table: 85 to 115 ohm in HDMI 1.3 Table 4-20 is for a sink, and this board is a source."""
+    assert it.ALONE["USB"][:2] == (70., 110.) and it.ALONE["HDMI"][:2] == (90., 110.)
     assert it.DDR_EDGE_PS == pytest.approx(.4 * 1.35 / 12 * 1000)
     spec = yaml.safe_load((it.ROOT / "rea/spec.yaml").read_text())
     pairs = [g["name"] for g in spec["electrical"]["high_speed"] if g.get("diff_impedance_ohm")]
