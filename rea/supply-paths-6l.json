@@ -1,0 +1,25 @@
+{
+ "basis": "Need: 4a69e83 and docs/rescope/plane-v324 (+3V3 past the header field), 4f7d8c6 and docs/rescope/process-v332 (+1V8 from CS12 to CS13). The widths are ours: twice the 0.15 mm minimum fill width, and 0.25 mm of the 0.270 mm that was there.",
+ "max_mohm_source": "Our own old ten-layer board, not a data sheet: resistance between the same pins over all copper of the net, 85 C, 20 um plating, 0.15 mm mesh, solved with tools/rescope/supply_crossing.py on hardware/tau-zero-rpi-clone.kicad_pcb at the commit that brought each rule. +3V3 at 4a69e83: 33.40 and 10.53 mOhm. +1V8 at 4f7d8c6: 8.74 mOhm.",
+ "wall_um": 20.0,
+ "copper_C": 85.0,
+ "paths": {
+  "DP40_15_16": {
+   "net": "+3V3",
+   "start": "L2.2",
+   "min_width_mm": 0.3,
+   "max_mohm": {
+    "DP40.17": 33.4,
+    "DP40.1": 10.53
+   }
+  },
+  "CS13_1V8": {
+   "net": "+1V8",
+   "start": "CS12.1",
+   "min_width_mm": 0.25,
+   "max_mohm": {
+    "CS13.1": 8.74
+   }
+  }
+ }
+}

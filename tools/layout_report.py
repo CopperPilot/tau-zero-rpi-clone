@@ -19,7 +19,7 @@ from xml.etree import ElementTree
 # Checks of the schematic or of exported files are left out, and so are the ones that need the network
 TOOLS = ["check_kicad.py", "check_pinmaps.py", "check_hdmi_lands.py hardware", "rescope/make_critical.py --check", "rescope/limits.py", "rescope/j1_case.py",
          "rescope/rail_case.py", "rescope/process_checks.py", "rescope/ddr_limits.py", "rescope/data_vias.py", "rescope/ball_vias.py",
-         "rescope/same_net.py", "rescope/antenna.py", "rescope/fb_clearance.py", "rescope/u8_capacitors.py", "rescope/bulk_place.py", "rescope/decap_loads.py", "rescope/assembly.py", "rescope/usb.py", "rescope/control_paths.py", "rescope/local_power.py", "rescope/rf_sensitivity.py",
+         "rescope/same_net.py", "rescope/antenna.py", "rescope/fb_clearance.py", "rescope/supply_crossing.py", "rescope/u8_capacitors.py", "rescope/bulk_place.py", "rescope/decap_loads.py", "rescope/assembly.py", "rescope/usb.py", "rescope/control_paths.py", "rescope/local_power.py", "rescope/rf_sensitivity.py",
          "hard_constraints.py", "mechanical_check.py"]
 SCHEMATIC_ONLY = ["power_screen.py", "rescope/load_floors.py", "rescope/startup_sim.py"]
 GATES_TOO = ["kicad.models", "kicad.rules", "kicad.refs"]
@@ -36,7 +36,7 @@ TESTS = ["test_assembly_6l.py", "test_board_current.py", "test_bulk_place_6l.py"
 TESTS_NOT = ["test_answers_6l.py", "test_ball_vias_6l.py", "test_check_design_6l.py", "test_checkpoint_6l.py", "test_data_vias_6l.py", "test_ddr_timing_6l.py", "test_five_volt_6l.py", "test_hard_constraints_6l.py",
          "test_impedance_table_6l.py", "test_jlc_preview_6l.py", "test_j1_case_6l.py", "test_layout_report_6l.py", "test_load_floors_6l.py", "test_mechanical_check_6l.py",
          "test_package_checks_6l.py", "test_profile_names_6l.py", "test_rail_case_6l.py", "test_release_6l.py", "test_review_package.py",
-         "test_route_limits_6l.py", "test_simple_models_6l.py", "test_startup_6l.py", "test_supply.py", "test_thermal_6l.py",
+         "test_route_limits_6l.py", "test_simple_models_6l.py", "test_startup_6l.py", "test_supply.py", "test_supply_crossing_6l.py", "test_thermal_6l.py",
          "test_built_limits_6l.py", "test_first_board_6l.py", "test_u8_capacitors_6l.py"]
 # Not about copper: the spec's positions, the model library, project settings, recorded profiles
 OTHER = {"Gate board.contract", "Gate kicad.models", "check_kicad.py", "make_critical.py"}

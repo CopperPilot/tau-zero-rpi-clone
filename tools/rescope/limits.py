@@ -19,12 +19,13 @@ import re
 from rea_hardware.gates import ddr
 
 if __package__:
-    from . import assembly, ddr_limits, five_volt, rail_case
+    from . import assembly, ddr_limits, five_volt, rail_case, supply_crossing
 else:
     import assembly
     import ddr_limits
     import five_volt
     import rail_case
+    import supply_crossing
 
 ROOT = Path(__file__).resolve().parents[2]
 BASELINE = ROOT / "rea/critical-baseline.json"
@@ -196,14 +197,22 @@ def watched(out, profile):
         out.add(f"mlcc.{ROLES.get(ref, ref)}.nominal_uF", [r["nominal_uF"], r.get("max_zero_bias_uF")], "equal")
     for r in profile["startup"]["relations"]:
         out.add(f"startup.{r['id']}.strict", bool(r.get("strict_min")), "min")
-    # Window, ends and layer of a plane path come from the layout.
-    for name, r in profile["plane_paths"].items():
-        out.add(f"plane_paths.{name}.min_width_mm", r["min_width_mm"], "min")
-        out.add(f"plane_paths.{name}.net", r["net"], "equal")
     for ref, r in profile["package_keepouts"].items():
         out.add(f"package_keepouts.{ref}", digest(r, "source"), "equal")
     for ref, r in profile["pin_tables"].items():
         out.add(f"pins.{ref}", [r["lcsc"], digest({pin: [v["name"], v["kind"]] for pin, v in r["pins"].items()})], "equal")
+
+
+def supply_paths(cfg):
+    """The limits of supply_crossing.py. The name plane_paths is that of the baseline, from when the way had to lie in one plane."""
+    out = {"plane_paths.wall_um": dict(value=cfg["wall_um"], sense="max"), "plane_paths.copper_C": dict(value=cfg["copper_C"], sense="min")}
+    for name, r in cfg["paths"].items():
+        out[f"plane_paths.{name}.min_width_mm"] = dict(value=r["min_width_mm"], sense="min")
+        for key in ("net", "start"):
+            out[f"plane_paths.{name}.{key}"] = dict(value=r[key], sense="equal")
+        for end, most in r["max_mohm"].items():
+            out[f"plane_paths.{name}.{end}.max_mohm"] = dict(value=most, sense="max")
+    return out
 
 
 def current(profile=None):
@@ -220,6 +229,7 @@ def current(profile=None):
     for plug, row in rail_case.allowances().items():
         for k, v in row.items():
             out[f"rail_case.{plug} V.{k}"] = dict(value=v, sense="min" if k in ("budget_W", "floor_V") else "max")
+    out |= supply_paths(supply_crossing.profile())
     for k in ("NO_ROW_MM", "INDUCTOR_QFN_MM"):
         out[f"assembly.{k.lower()}"] = dict(value=getattr(assembly, k), sense="min")
     for code, row in assembly.bodies().items():

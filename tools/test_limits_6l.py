@@ -146,9 +146,6 @@ def test_one_loosened_row_among_equals_is_seen():
     (lambda d: d["clamps"].update(max_return_mm=10.), ("clamps.max_return_mm", "looser")),
     (lambda d: d["clamps"]["branches"].popitem(), ("clamps./Dual USB-C Power and Data, Status LEDs/TYPEC2_CC2", "gone")),
     (lambda d: d.update(clamps={}), ("clamps.max_contact_mm", "gone")),
-    (lambda d: d["plane_paths"]["DP40_15_16"].update(min_width_mm=.03), ("plane_paths.DP40_15_16.min_width_mm", "looser")),
-    (lambda d: d["plane_paths"]["DP40_15_16"].update(net="GND"), ("plane_paths.DP40_15_16.net", "looser")),
-    (lambda d: d.update(plane_paths={}), ("plane_paths.CS13_1V8.min_width_mm", "gone")),
     (lambda d: d["protection"]["switches"]["U6"].update(gain_A=33.), ("protection_model.U6", "looser")),
     (lambda d: d["package_keepouts"].pop("TF1"), ("package_keepouts.TF1", "gone")),
     (lambda d: d["bodies"]["C12"].update(size_mm=[.1, .1]), ("body.C12", "looser")),
@@ -179,6 +176,22 @@ def test_a_new_ball_or_part_is_held_to_its_family():
     now["dc_drop.CPU U1.Z9.available_mV"] = dict(value=60., sense="max")
     assert {(r[0], r[3]) for r in failing(now)} == {
         ("bodies.C85923.C999.minimum_gap_mm", "looser"), ("dc_drop.CPU U1.Z9.available_mV", "looser")}
+
+
+@pytest.mark.parametrize("edit,name,kind", [
+    (lambda d: d["paths"]["DP40_15_16"].update(min_width_mm=.29), "DP40_15_16.min_width_mm", "looser"),
+    (lambda d: d["paths"]["DP40_15_16"].update(net="GND"), "DP40_15_16.net", "looser"),
+    (lambda d: d["paths"]["DP40_15_16"].update(start="DP40.1"), "DP40_15_16.start", "looser"),
+    (lambda d: d["paths"]["DP40_15_16"]["max_mohm"].update({"DP40.17": 900.}), "DP40_15_16.DP40.17.max_mohm", "looser"),
+    (lambda d: d["paths"]["DP40_15_16"]["max_mohm"].pop("DP40.17"), "DP40_15_16.DP40.17.max_mohm", "gone"),
+    (lambda d: d["paths"].pop("CS13_1V8"), "CS13_1V8.min_width_mm", "gone"),
+    (lambda d: d.update(wall_um=25.), "wall_um", "looser"),
+    (lambda d: d.update(copper_C=25.), "copper_C", "looser")])
+def test_the_supply_paths_keep_their_limits(edit, name, kind, monkeypatch):
+    cfg = limits.supply_crossing.profile()
+    edit(cfg)
+    monkeypatch.setattr(limits.supply_crossing, "profile", lambda: cfg)
+    assert (f"plane_paths.{name}", kind) in {(r[0], r[3]) for r in failing(limits.current())}
 
 
 def test_a_finer_mesh_of_the_dc_model_is_fine():
