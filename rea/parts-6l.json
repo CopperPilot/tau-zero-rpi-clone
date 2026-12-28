@@ -1906,7 +1906,7 @@
         "6": {
           "name": "IN",
           "kind": "power_in",
-          "net": "+3V3"
+          "net": "+5V"
         },
         "7": {
           "name": "PAD",
@@ -4221,10 +4221,10 @@
         }
       }
     },
-    "Murata DFE252012F": {
-      "source": "Land of the Murata DFE252012F, kept for the Cybermax CMLO252010T1R0MTT of the same 2.5 x 2.0 mm. Cybermax p1 recommends 1.0 mm gap, 2.8 mm span and 2.1 mm width: 0.1 mm longer inward and 0.05 mm wider on each side. Murata DFE252012F series p1 recommended patterns. 2.8 mm span, 1.2 mm gap and 2.0 mm width. https://www.murata.com/~/media/webrenewal/products/inductor/chip/tokoproducts/wirewoundmetalalloychiptype/m_dfe252012f.ashx",
-      "sha256": "6175add0e7dc8af340ee6cb7e0e6740226cc12a5de93c05f8ba1015b0503251f",
-      "basis": "engineering choice",
+    "Cybermax CMLO252010T": {
+      "source": "Cybermax CMLO252010T series p1, recommended land pattern: A 1.0 mm between the lands, B 2.8 mm overall, E 2.1 mm wide. https://datasheet.lcsc.com/datasheet/pdf/3c27c8d45dfc07b15cc814a4e4d2b0e4.pdf",
+      "sha256": "8becead57c5d32261b6d1a41f6232d88e87b23cbdeb987f83c4aa46696798c52",
+      "basis": "recommendation",
       "parts": {
         "LP1": "C5122469",
         "LP2": "C5122469",
@@ -4233,22 +4233,22 @@
       "lands": {
         "1": {
           "at": [
-            -1,
+            -0.95,
             0
           ],
           "size": [
-            0.8,
-            2
+            0.9,
+            2.1
           ]
         },
         "2": {
           "at": [
-            1,
+            0.95,
             0
           ],
           "size": [
-            0.8,
-            2
+            0.9,
+            2.1
           ]
         }
       },

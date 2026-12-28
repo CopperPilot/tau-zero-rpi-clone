@@ -36,18 +36,18 @@ def test_the_cases_carry_the_lowest_efuse_limit():
         amps = case.currents_A
         assert case.role == "required" and case.copper_C == 85 and all(abs(sum(rail.values())) < 1e-9 for rail in amps.values())
         assert -amps["+5V"]["U6.6"] == amps["GND"]["TYPEC1.A1B12"] == pytest.approx(fv.EFUSE_MIN_A, abs=.002)
-        assert {next(iter(set(b.path["+5V"]) - {"U6.6"})) for b in case.budgets} == {"U8.10", "U2.2", "U2.17", "U2.20", "U3.4"}
+        assert {next(iter(set(b.path["+5V"]) - {"U6.6"})) for b in case.budgets} == {"U8.10", "U2.2", "U2.17", "U2.20", "U3.4", "U10.6"}
         assert all(b.path["GND"][1] == "TYPEC1.A1B12" for b in case.budgets)
     full, buck = (c.currents_A["+5V"] for c in cases[-2:])
     assert full["U8.10"] > buck["U8.10"] + .6 and buck["U3.4"] > full["U3.4"] + .6
 
 
 def simple():
-    """The cases on a test board: ground carries only what comes back from U2, U3 and U8, and the plug is one contact."""
+    """The cases on a test board: ground carries only what comes back from U2, U3, U8 and U10, and the plug is one contact."""
     cases = []
     for case in profile().cases:
         five = case.currents_A["+5V"]
-        back = {cold: -sum(a for p, a in five.items() if p.startswith(ref)) for ref, cold in (("U2.", "U2.21"), ("U3.", "U3.2"), ("U8.", "U8.8"))}
+        back = {cold: -sum(a for p, a in five.items() if p.startswith(ref)) for ref, cold in (("U2.", "U2.21"), ("U3.", "U3.2"), ("U8.", "U8.8"), ("U10.", "U10.3"))}
         cases.append(case.model_copy(update=dict(currents_A={**case.currents_A, "GND": {**back, "TYPEC1.A1B12": -five["U6.6"]}})).model_dump())
     rails = {n: r.model_copy(update=dict(equipotential=[])) for n, r in profile().rails.items()}
     return dc_drop.Profile(rails=rails, cases=cases)

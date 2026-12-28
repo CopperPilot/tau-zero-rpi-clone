@@ -244,12 +244,12 @@ def test_cec_bias_pin_identity_and_placement_mark():
 
 def test_axp_buck_inductor_patterns_and_connections():
     data = json.loads((parts.ROOT / "rea/parts-6l.json").read_text())
-    drawing = data["land_patterns"]["Murata DFE252012F"]
-    assert drawing["basis"] == "engineering choice"  # the land of the Murata part, kept for the Cybermax one
+    drawing = data["land_patterns"]["Cybermax CMLO252010T"]
+    assert drawing["basis"] == "recommendation"
     assert drawing["parts"] == dict.fromkeys(("LP1", "LP2", "LP3"), "C5122469")
     assert drawing["lands"] == {
-        "1": {"at": [-1, 0], "size": [.8, 2]},
-        "2": {"at": [1, 0], "size": [.8, 2]},
+        "1": {"at": [-.95, 0], "size": [.9, 2.1]},
+        "2": {"at": [.95, 0], "size": [.9, 2.1]},
     }
     for i, rail in enumerate(("+0V9_VDD_SYS", "+0V9_VDD_CPU", "+1V35_VCC_DRAM"), 1):
         row = data["pin_tables"][f"LP{i}"]

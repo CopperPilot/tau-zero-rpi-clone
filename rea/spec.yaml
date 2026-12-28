@@ -184,14 +184,14 @@ electrical:
   power: 'USB-C 5V power input on TYPEC1 (USB0 OTG/FEL, dual 5.1k Rd pull-downs) -> TPS259470 eFuse (U6, 2.51 A nominal limit,
     RE2 1.27k) -> +5V. AXP313A PMIC (U2): DCDC1 0.9V VDD-GPU/SYS, DCDC2 0.9-1.1V VDD-CPU, DCDC3 1.35V DDR3L rail +1V35_VCC_DRAM
     (a power net, never a DDR signal role), ALDO1 1.8V PLL/DCXO/HDMI, DLDO1 3.3V VCC-IO/USB/EPHY. SY8089AAC buck (U3): 3.32V
-    +3V3 for Wi-Fi, MicroSD, flash and the headers. TLV76718 (U10): 1.8V +/-1 % +1V8_AVCC from +3V3 for AVCC, AC_AVCC and
-    VCC_TV. TPS22950 switches: U4 for USB1 host VBUS on TYPEC2, enabled by U7 (TUSB320LI) through Q2, U5 for HDMI 5V and U9
-    for the 5V pins of J1 and the 40-pin header. All run from +5V1, 5.05V regulated by the TPS63802 buck-boost U8.'
+    +3V3 for Wi-Fi, MicroSD, flash and the headers. TLV76718 (U10): 1.8V +/-1 % +1V8_AVCC from +5V for AVCC, AC_AVCC and VCC_TV.
+    TPS22950 switches: U4 for USB1 host VBUS on TYPEC2, enabled by U7 (TUSB320LI) through Q2, U5 for HDMI 5V and U9 for the
+    5V pins of J1 and the 40-pin header. All run from +5V1, 5.05V regulated by the TPS63802 buck-boost U8.'
   blocks:
   - id: power_pmic
     purpose: 5V input limit (U6), AXP313A triple buck + dual LDO PMIC (U2) with three 1.0uH 2520 inductors (LP1..LP3) on PL0/PL1
       S-TWI, and SY8089AAC 3.3V 2A buck (U3) with 1.5uH inductor (L2) and 45.3k/10k 0.1 % feedback. TPS63802 buck-boost (U8,
-      L3) from +5V to +5V1, 5.05V, for the USB1, HDMI and J1 switches. TLV76718 1.8V +/-1 % regulator (U10) from +3V3, enabled
+      L3) from +5V to +5V1, 5.05V, for the USB1, HDMI and J1 switches. TLV76718 1.8V +/-1 % regulator (U10) from +5V, enabled
       by +1V8, for AVCC, AC_AVCC and VCC_TV.
     key_parts:
     - U2
@@ -752,7 +752,7 @@ bom:
   role: 1.0uH 2520 Power Inductor
   mpn: CMLO252010T1R0MTT
   lcsc: C5122469
-  footprint: lcsc:Murata_DFE252012F_2520
+  footprint: tau_zero:L_Cybermax_CMLO252010T
   description: Cybermax 1.0uH 2520 inductor for AXP313A DCDC1..3
 - refs:
   - L2

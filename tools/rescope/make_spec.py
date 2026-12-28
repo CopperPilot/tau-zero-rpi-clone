@@ -76,14 +76,14 @@ for row in d["fidelity"]["must_match"]:
 e["power"] = ("USB-C 5V power input on TYPEC1 (USB0 OTG/FEL, dual 5.1k Rd pull-downs) -> TPS259470 eFuse (U6, 2.51 A nominal limit, "
               "RE2 1.27k) -> +5V. AXP313A PMIC (U2): DCDC1 0.9V VDD-GPU/SYS, DCDC2 0.9-1.1V VDD-CPU, DCDC3 1.35V DDR3L rail "
               "+1V35_VCC_DRAM (a power net, never a DDR signal role), ALDO1 1.8V PLL/DCXO/HDMI, DLDO1 3.3V VCC-IO/USB/EPHY. SY8089AAC "
-              "buck (U3): 3.32V +3V3 for Wi-Fi, MicroSD, flash and the headers. TLV76718 (U10): 1.8V +/-1 % +1V8_AVCC from +3V3 for AVCC, AC_AVCC and VCC_TV. TPS22950 switches: U4 for USB1 host VBUS on TYPEC2, "
+              "buck (U3): 3.32V +3V3 for Wi-Fi, MicroSD, flash and the headers. TLV76718 (U10): 1.8V +/-1 % +1V8_AVCC from +5V for AVCC, AC_AVCC and VCC_TV. TPS22950 switches: U4 for USB1 host VBUS on TYPEC2, "
               "enabled by U7 (TUSB320LI) through Q2, U5 for HDMI 5V and U9 for the 5V pins of J1 and the 40-pin header. All run from +5V1, 5.05V regulated by the TPS63802 buck-boost U8.")
 BLOCKS = {
     "power_pmic": dict(
         purpose="5V input limit (U6), AXP313A triple buck + dual LDO PMIC (U2) with three 1.0uH 2520 inductors (LP1..LP3) on "
                 "PL0/PL1 S-TWI, and SY8089AAC 3.3V 2A buck (U3) with 1.5uH inductor (L2) and 45.3k/10k 0.1 % feedback. "
                 "TPS63802 buck-boost (U8, L3) from +5V to +5V1, 5.05V, for the USB1, HDMI and J1 switches. "
-                "TLV76718 1.8V +/-1 % regulator (U10) from +3V3, enabled by +1V8, for AVCC, AC_AVCC and VCC_TV.",
+                "TLV76718 1.8V +/-1 % regulator (U10) from +5V, enabled by +1V8, for AVCC, AC_AVCC and VCC_TV.",
         key_parts=["U2", "U3", "U6", "LP1", "LP2", "LP3", "L2", "R40", "R41", "U8", "L3", "U10"]),
     "ddr3_memory": dict(
         purpose="16-bit 512 MB DDR3L SDRAM (Samsung K4B4G1646E-BYMA, FBGA-96, UD1), one device, point to point from U1. 240R 1% ZQ "
@@ -139,7 +139,7 @@ FIXED = [
          "AMPAK AP6212 12x12mm SDIO/UART module"),
     part("Y3", "32.768kHz clock of the radio", "TG-3541CE 32.7680KXA3", "C1987384", "lcsc:OSC_Epson_TG-3541CE", "Epson TCXO, 3.2x2.5mm"),
     part("YW1", "26MHz 16pF Crystal of the radio", "X3S026000BG1S-HU", "C136078", "lcsc:CRYSTAL-SMD_4P-L3.2-W2.5-BL", "3225 26MHz 16pF +-10ppm"),
-    part("LP1 LP2 LP3", "1.0uH 2520 Power Inductor", "CMLO252010T1R0MTT", "C5122469", "lcsc:Murata_DFE252012F_2520",
+    part("LP1 LP2 LP3", "1.0uH 2520 Power Inductor", "CMLO252010T1R0MTT", "C5122469", "tau_zero:L_Cybermax_CMLO252010T",
          "Cybermax 1.0uH 2520 inductor for AXP313A DCDC1..3"),
     part("L2", "1.5uH 2520 Power Inductor", "AOTA-B252010S1R5MT", "C24383011", "tau_zero:L_Abracon_AOTA-B252010S", "Abracon 1.5uH inductor for the 3.3V buck"),
     part("LW1", "4.7uH 2520 Power Inductor", "PNLS252010-4R7M", "C2849424", "lcsc:IND-SMD_L2.5-W2.0-B", "4.7uH inductor for the core buck of the radio"),

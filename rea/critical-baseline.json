@@ -3819,21 +3819,21 @@
  },
  "land_part.LP1": {
   "value": [
-   "Murata DFE252012F",
+   "Cybermax CMLO252010T",
    "C5122469"
   ],
   "sense": "equal"
  },
  "land_part.LP2": {
   "value": [
-   "Murata DFE252012F",
+   "Cybermax CMLO252010T",
    "C5122469"
   ],
   "sense": "equal"
  },
  "land_part.LP3": {
   "value": [
-   "Murata DFE252012F",
+   "Cybermax CMLO252010T",
    "C5122469"
   ],
   "sense": "equal"
@@ -8709,11 +8709,11 @@
   "sense": "min"
  },
  "dc_drop.AVCC U1.D18.available_mV": {
-  "value": 18.0,
+  "value": 2.0,
   "sense": "max"
  },
  "dc_drop.AVCC U1.H17.available_mV": {
-  "value": 18.0,
+  "value": 2.0,
   "sense": "max"
  },
  "dc_drop.AVCC U1.H20.available_mV": {
@@ -8890,5 +8890,17 @@
    null
   ],
   "sense": "equal"
+ },
+ "lands.Cybermax CMLO252010T": {
+  "value": "7fa83d3983e6cb2e",
+  "sense": "equal"
+ },
+ "dc_drop.5 V U10.6.available_mV": {
+  "value": 1672.904,
+  "sense": "max"
+ },
+ "load_floor.U10.6.min_V": {
+  "value": 3.0,
+  "sense": "min"
  }
 }

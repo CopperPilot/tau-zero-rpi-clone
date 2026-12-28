@@ -25,7 +25,7 @@ USB_A, HDMI_A = PORT_A + BLEEDER_A, .0605 + .00062  # with the DDC pull-ups and 
 # 3.3 V pins of J1 and DP40, through U3 (Silergy AN_SY8089/A Rev 0.9A). 80 % is our planning value, as for the whole board below. p5 shows 94 to
 # 96 % typical for 5 V to 3.3 V. 3.39 V is the highest output with R40/R41 and the 2 % reference.
 BUCK_V, BUCK_ETA = 3.39, .80
-BUCK_A, BOARD_3V3_A = 2., .5785           # p1, continuous. Load of the board itself: +3V3 of dc_drop in rea/critical.json
+BUCK_A, BOARD_3V3_A = 2., .5656           # p1, continuous. Load of the board itself: +3V3 of dc_drop in rea/critical.json
 ACC_A = .52                               # largest load on the 5 V pins of J1 and DP40 together, net ACC_5V: the budget at the lowest plug voltage, under U9's lowest limit
 U8_LIMIT_A = 1.                           # highest load in TI's typical curves at 5.2 V out, p23 and p24. TI guarantees no value at 5 V
 MARGIN_A = .02                            # least margin of the budget to the lowest eFuse limit

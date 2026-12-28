@@ -208,7 +208,7 @@
   ]
  },
  {
-  "reason": "CP1, CP6 and CP9 are 22 uF now (C86295, X-Powers AXP313A p26 asks 22 uF at the output of each phase), on the same lands. Body and gap have rows under the new code. The new part has no land drawing here, like C45 to C49 and CW23, which use it already.",
+  "reason": "CP1, CP6 and CP9 are 22 uF now (C86295), on the same lands. They are input capacitors of the PMIC: X-Powers publishes no value for them, 22 uF follows the reference board R1. Body and gap have rows under the new code. The new part has no land drawing here, like C45 to C49 and CW23, which use it already.",
   "names": [
    "bodies.C96446.CP1.minimum_gap_mm",
    "bodies.C96446.CP6.minimum_gap_mm",
@@ -219,7 +219,7 @@
   ]
  },
  {
-  "reason": "Other part codes. L2 is C24383011 and LP1 to LP3 are C5122469, with 42 and 30 mOhm at most in place of 83 and 40. R49 is 100k (C106224). Their gaps, bodies and lands have rows under the new codes.",
+  "reason": "Other part codes. L2 is C24383011 and LP1 to LP3 are C5122469, with 42 and 30 mOhm at most in place of 83 and 40. R49 is 100k (C106224). Their gaps, bodies and lands have rows under the new codes, LP1 to LP3 with the land of the Cybermax sheet.",
   "names": [
    "assembly_body.C412888",
    "assembly_body.C435392",
@@ -228,11 +228,12 @@
    "bodies.C435392.LP1.minimum_gap_mm",
    "bodies.C435392.LP2.minimum_gap_mm",
    "bodies.C435392.LP3.minimum_gap_mm",
-   "lands.Chilisin HEI252012A"
+   "lands.Chilisin HEI252012A",
+   "lands.Murata DFE252012F"
   ]
  },
  {
-  "reason": "AVCC, AC_AVCC and VCC_TV left +1V8 for the +/-1 % regulator U10. dc_drop.AVCC U1.* holds them to 18, 18 and 2 mV instead of 54.",
+  "reason": "AVCC, AC_AVCC and VCC_TV left +1V8 for the +/-1 % regulator U10. dc_drop.AVCC U1.* holds each to 2 mV instead of 54.",
   "names": [
    "dc_drop.ALDO U1.D18.available_mV",
    "dc_drop.ALDO U1.H17.available_mV",
