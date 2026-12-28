@@ -183,6 +183,8 @@ Applied on branch fab/schematic. List and reasons: [electrical/CHANGES.md](fab/e
 - 28 Dec 18:15: **fab/imp-coupling merged** after review. The reviewer refused HDMI 85-115 ohm (a sink's limit); it is 90-110 now, 45 tests pass, and M's k14 still passes.
 - 28 Dec 18:15: `fab/firmware-6l` 1615fcd repairs the pin-check regression (author: build exit 0, 42 pin-check tests pass, 41 of them planted faults); first in the reviewer's queue, then `fab/docs-6l`, `fab/parts-6l`. After it merges, TOOL2 re-syncs `fab/pinswap` and `fab/sch-5v-gate410`.
 
+- 28 Dec 18:35: after independent review **merged firmware 1615fcd** (pin-check regression closed: 0 errors) and **fab/docs-6l** (README and 80-item checklist; R1.05 set back to partly done, via-in-pad margins are open). `fab/parts-6l` refused: its J1 section describes the old 5 V design and some PASS rows have no source; back with the auditor. Follow-up with the firmware agent: the pin check does not notice 5 V on a 3.3 V accessory pin (J1.9, DP40.1), wrong regulator voltages, or enables tied to GND.
+
 ## Schematic findings
 - Applied and merged: Y3 supply slowed with RW22 10k + CW27 1 uF on net WL_LPO_VCC (Epson fastest rise 1 ms/V, +3V3 gives 0.36); CW23 -> 22 uF 10 V C86295; Y3 and RE2 maker lands. Boards must re-sync these.
 - OPEN: 5 W load case fails at 150 mOhm (4.716 V against 4.75 V). A 1008 MHz / 0.95 V CPU cap passes by about 4 mV, but not with every load at peak. Needs a firmware cap (not implemented) and a decision on simultaneous loads.
