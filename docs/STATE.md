@@ -29,6 +29,7 @@ Neither D nor M passes DDR + HDMI + SD + USB gates yet, so both stay alive.
 - 27 Dec ~17:06: power outage killed all runs; no corrupt files found. After any reboot, first run `systemctl --user set-property --runtime taufab.slice MemoryMax=24G` (the cap resets to infinity).
 - Running since 21:30: M2 (m1/, continues from best2), D1 (d1/, continues from best), T2 (chk/ branch fab/checks: layout checks for the new schematic).
 - 28 Dec ~01:20 to 07:05: all agents paused by the account usage limit; nothing lost. Resumed 07:05: M (DDR meander plan, then critical nets), D (critical and power nets, USB, pin swaps), reviewer (fab/checks2 d798f77), TOOL2 (fab/checks3 in `chk3/`: same-net check, early JLCDFM, 5 V floors).
+- 28 Dec ~07:54: second power outage (back 09:58). Git clean and pushed, board files parse, best boards unchanged (D 30 open, M 35). Slice cap set again. All four agents were cancelled and re-sent at ~10:05: M, D (part gaps, then critical nets), reviewer (fab/checks3 f75150e), TOOL2 (gap sources, 5 V study).
 - `rea/` is pinned to rea-hardware v409 (1b13803).
 
 ## Lines
