@@ -5,7 +5,7 @@
     "limit_A": 2.6251968503937007,
     "limit_tolerance": 0.11,
     "resistor_tolerance": 0.02212,
-    "external_A": 0.71043,
+    "external_A": 0.70598,
     "cases": [
       {
         "name": "3 W at 100 mOhm",
@@ -71,7 +71,7 @@
         "path_ohm": 0.25
       }
     ],
-    "bus_floor_V": 4.605
+    "bus_floor_V": 4.634
   },
   "checklist_sha256": "f29c3cb7321ea8794eb471c4a42c8aac5f44028b252afa6abee8eab9470ad127",
   "controller_family": "h616",
