@@ -211,6 +211,8 @@ Applied on branch fab/schematic. List and reasons: [electrical/CHANGES.md](fab/e
 
 - 28 Dec 18:52: review of the track-length drafts: feedback resistor of U8 1.5 -> 1.65 mm **accepted** (data sheet figure), being applied on `fab/route-limits`. U8's capacitors may be at most 1.59 mm (input) and 1.73 mm (output), as TI's sheet shows; M looks for the placement. **ILIM tracks of U4, U5, U9, 1.1 -> 1.4 mm: refused under the waiver rule**, because the only measured support is TI's own evaluation board. 1.1 mm cannot be met with JLC's 1.0 mm gap (minimum 1.33). **QUESTION TO THE OWNER, not blocking**: does the chip maker's evaluation board of the same part count as support? Until answered these three rows fail.
 
+- 28 Dec 18:55: M base `n6k` (agent's figures): DRC 0, part gaps 0, **same-net places 0**, C53/C54 and side-on ILIM resistors in, byte 0 at 3.13 mm and still being cut. U8's capacitors cannot reach TI's 1.59 / 1.73 mm at JLC's 1.0 mm gap with any capacitor size in question (0402: 1.77; 0603: 1.90 to 1.975). They stay at 1.975 mm and **fail**. The owner question is now wider: where a data sheet only says "as close as possible", may the limit be the shortest distance JLC's gap allows? It covers ILIM of U4, U5, U9 and C45/C46 of U8. TOOL2 calculates the electrical cost for U8.
+
 ## Schematic findings
 - Applied and merged: Y3 supply slowed with RW22 10k + CW27 1 uF on net WL_LPO_VCC (Epson fastest rise 1 ms/V, +3V3 gives 0.36); CW23 -> 22 uF 10 V C86295; Y3 and RE2 maker lands. Boards must re-sync these.
 - OPEN: 5 W load case fails at 150 mOhm (4.716 V against 4.75 V). A 1008 MHz / 0.95 V CPU cap passes by about 4 mV, but not with every load at peak. Needs a firmware cap (not implemented) and a decision on simultaneous loads.
