@@ -28,13 +28,13 @@ from shapely import LineString, STRtree
 import yaml
 
 from rea_hardware import decap, hispeed, routing, routing_metrics
-from rea_hardware.gates import critical
 from rea_hardware.spec import HighSpeedGroup
 
 if __package__:
-    from . import assembly, decap_loads, limits
+    from . import assembly, command_space, decap_loads, limits
 else:
     import assembly
+    import command_space
     import decap_loads
     import limits
 
@@ -107,18 +107,18 @@ class Answers:
 
     @cached_property
     def gaps(self):
-        """{DDR net: smallest edge gap to a foreign track, in widths of its own track}, for the tracks the H616 screen looks at.
+        """{DDR net: smallest edge gap to a foreign track, in widths of its own track}, for the lines of the H616 screen and of command_space.py.
         A line that the screen flags beside DDR_VREF has no gap here, so no row answers it: the guide asks 4 W of VREF (vref_space.py)."""
         lines = [LineString((t.a, t.b)) for t in self.board.tracks]
         tree, out, vref = STRtree(lines), {}, set()
         for i, t in enumerate(self.board.tracks):
-            if critical.h616_track_gap(t.net, "", t.w):
+            if command_space.required(t.net, "", t.w):
                 for j in tree.query(lines[i], predicate="dwithin", distance=5 * t.w + 1):
                     q = self.board.tracks[j]
-                    if q.layer == t.layer and critical.h616_track_gap(t.net, q.net, t.w):
+                    if q.layer == t.layer and (need := command_space.required(t.net, q.net, t.w)):
                         gap = (lines[i].distance(lines[j]) - (q.w + t.w) / 2) / t.w
                         out[t.net] = min(gap, out.get(t.net, math.inf))
-                        if hispeed.bare(q.net or "") == "DDR_VREF" and gap * t.w < critical.h616_track_gap(t.net, q.net, t.w):
+                        if hispeed.bare(q.net or "") == "DDR_VREF" and gap * t.w < need:
                             vref.add(t.net)
         return {net: gap for net, gap in out.items() if net not in vref}
 
