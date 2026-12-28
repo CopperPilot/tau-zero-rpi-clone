@@ -26,7 +26,7 @@ def test_controls_survive_refill_and_have_explicit_copper_paths():
     assert ("U1.K14", "R19.1") in pairs and ("L2.2", "R20.1") in pairs
     assert {"U1.D3-R19.2", "U1.E2-R20.2", "U1.F1-R42.1", "U1.K1-RS4.2",
             "RS4.1-ED10.1", "ED10.1-TF1.5",
-            "U1.H3-J1.16", "U1.L4-DP40.31", "U1.B12-DP40.19", "U1.D5-DP40.28"} <= report["routes"].keys()
+            "U1.C2-J1.16", "U1.F2-DP40.31", "U1.B12-DP40.19", "U1.D5-DP40.28"} <= report["routes"].keys()
     assert ("L2.2", "R5.1") in pairs
     assert {"U1.B3-UW1.41", "U1.B3-R5.2", "UW1.41-R5.2", "U1.B5-UW1.19", "U1.A2-UW1.12",
             "U1.B10-UW1.26", "U1.B14-DP40.24", "U1.A12-DP40.26", "J1.3-ED15.1", "J1.4-ED15.2",
@@ -45,9 +45,9 @@ def test_controls_survive_refill_and_have_explicit_copper_paths():
     for source, limit in [("U1.C4", 10.), ("R6.2", 11.)]:
         assert (source, "UW1.44") in pairs
         assert report["routes"][source + "-UW1.44"]["max_mm"] == limit
-    for pair, budget in [(("U1.L6", "DP40.16"), 21.), (("U1.L4", "DP40.31"), 16.5),
-                         (("U1.H6", "DP40.29"), 20.5), (("U1.K6", "DP40.37"), 26.5),
-                         (("U1.L5", "DP40.27"), 16.), (("U1.K4", "DP40.32"), 21.5),
+    for pair, budget in [(("U1.L6", "DP40.16"), 21.), (("U1.F2", "DP40.31"), 16.5),
+                         (("U1.K6", "DP40.29"), 20.5), (("U1.A14", "DP40.37"), 26.5),
+                         (("U1.L5", "DP40.27"), 16.), (("U1.E5", "DP40.32"), 21.5), (("U1.K4", "DP40.7"), 39.),
                          (("U1.E4", "DP40.40"), 25.), (("U1.D4", "DP40.12"), 36.)]:
         assert pair in pairs
         leg = report["routes"]["-".join(pair)]
