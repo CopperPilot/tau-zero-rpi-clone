@@ -1,5 +1,7 @@
 """tools/layout_report.py and release.py --base: what is sorted as open, and that nothing of it can pass for a release."""
 import json
+import os
+import shutil
 import subprocess
 import sys
 from types import SimpleNamespace as Pad
@@ -143,6 +145,43 @@ def test_layout_m_mirrors_the_planes_of_the_committed_spec():
     assert changed == [("In1.Cu: GND", "In4.Cu: GND"), ("In3.Cu: GND", "In2.Cu: GND"), ("In4.Cu: +1V35_VCC_DRAM", "In1.Cu: +1V35_VCC_DRAM")]
     with pytest.raises(SystemExit):
         r.mirror(new)
+
+
+def test_the_records_follow_the_board_on_the_other_face(tmp_path, monkeypatch):
+    """The committed critical.json names the planes of the committed board. On the other layout limits.py called them looser and the gates
+    looked for ground on the signal layer."""
+    import turned_board
+    from rescope import frame, make_critical
+
+    clone, out = tmp_path / "clone", tmp_path / "out"
+    subprocess.run(["git", "clone", "-qs", str(r.ROOT), str(clone)], check=True)
+    for name in ("tools", "rea"):  # as they are here, committed or not
+        shutil.copytree(r.ROOT / name, clone / name, dirs_exist_ok=True, ignore=shutil.ignore_patterns("__pycache__"))
+    monkeypatch.setenv("PYTHONPATH", os.pathsep.join([str(clone / "tools"), *(p for p in os.environ["PYTHONPATH"].split(os.pathsep) if p.startswith("/"))]))
+    turned_board.write(make_critical.ROOT / r.PCB, clone / r.PCB)
+    (clone / "rea/spec.yaml").write_text(turned_board.spec(frame.SPEC.read_text()))
+    monkeypatch.setattr(r, "ROOT", clone)
+    out.mkdir()
+    rel, lost = r.Release(clone, out, tmp_path), {}
+
+    def limits():
+        code, text, _ = rel.launch("limits", [sys.executable, clone / "tools/rescope/limits.py"])
+        return code, "FAIL     clamps.planes" in text
+    assert limits() == (1, True)
+    was = r.fit_profiles(rel, lost)
+    # The committed board may miss new parts of the schematic. sync_profiles.py then says so, and that is no silent pass
+    assert not any("make_critical" in k for k in lost) and any("clamps" in w and "filled_reference" in w for w in was)
+    assert limits() == (0, False)
+    soc = frame.parts(clone / r.PCB)["U1"].layer
+    planes = json.loads((clone / "rea/critical.json").read_text())["clamps"]["planes"]
+    assert planes == {"F.Cu": ["In1.Cu", "In3.Cu", "In4.Cu"], "B.Cu": ["In4.Cu", "In2.Cu", "In1.Cu"]}[soc]
+    # A plane order that is really worse fails on this face too
+    path = clone / "rea/critical.json"
+    text = json.loads(path.read_text())
+    text["clamps"]["planes"] = planes[:2]
+    path.write_text(json.dumps(text))
+    assert limits() == (1, True)
+    assert not r.fit_profiles(rel, lost) == [] and limits() == (0, False)
 
 
 def run(*args):
