@@ -212,6 +212,13 @@ def test_every_named_script_exists_and_every_gate_left_out_has_a_reason():
     assert all(r.NOT_OURS.values())
 
 
+def test_a_table_tool_needs_its_verdict(rel):
+    assert r.verdict(0, "| a |\nPASS\n") == (True, "PASS")
+    assert not r.verdict(0, "| a |\n")[0] and not r.verdict(1, "PASS")[0] and r.verdict(1, "x\nFAIL A: b") == (False, "FAIL A: b")
+    rel.run("X", [sys.executable, "-c", ""], judge=r.verdict)
+    assert rel.failed == ["X"]
+
+
 def test_last_lines_of_a_log():
     assert r.tail("FAIL  one\nok\n{\n}\nx\ny\nz\n]") == "FAIL  one / x / y / z"
     assert r.tail('{"passed": false, "inputs_sha": "a", "rows": []}') == "passed False"

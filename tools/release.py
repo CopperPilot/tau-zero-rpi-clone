@@ -217,6 +217,12 @@ def packaged(code, text):
     return rows
 
 
+def verdict(code, text):
+    """Tools that end with a line PASS or FAIL and the names of the failed rows."""
+    last = text.strip().splitlines()[-1]
+    return code == 0 and last == "PASS", last
+
+
 # ---------------------------------------------------------------- steps
 
 def pipeline(rea, version, commit):
@@ -414,8 +420,8 @@ def inside(args):
         script, *rest = line.split()
         rel.tool(f"tools/{script}", rest, silent=script in SILENT)
     rel.tool("tools/rescope/impedance_table.py", [ROOT / PCB, reports / "impedance-table.txt"], item="Impedance table")
-    rel.tool("tools/hard_constraints.py", ["--write", reports / "hard-constraints.md"], item="Hard constraints")
-    rel.tool("tools/mechanical_check.py", ["--write", reports / "mechanical.md"], item="3D check")
+    rel.tool("tools/hard_constraints.py", ["--write", reports / "hard-constraints.md"], item="Hard constraints", judge=verdict)
+    rel.tool("tools/mechanical_check.py", ["--write", reports / "mechanical.md"], item="3D check", judge=verdict)
 
     listing = "from rea_hardware.gates import select; print(*select())"
     known = subprocess.run([sys.executable, "-c", listing], capture_output=True, text=True).stdout.split()
