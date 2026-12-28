@@ -180,6 +180,7 @@ distribution must not replace it with its own kernel, which would lack the HDMI 
 
 Refresh: U-Boot is patched (`u-boot/patches`) to refresh every 3.9 us instead of 7.8 us, because DDR3L needs that from 85 to 95 C case temperature
 and nothing holds the case under 85 C. Refresh then takes 9.1 % of the time instead of 4.5 % (calculated at 648 MHz), so a bandwidth test reads up to about 5 % lower.
+Refresh is also on while the DRAM is trained, so it runs twice as often there: no effect expected, untested.
 
 ## 6. Wi-Fi and Bluetooth (AP6212)
 

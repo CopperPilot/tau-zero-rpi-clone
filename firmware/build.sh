@@ -28,7 +28,8 @@ export TMPDIR=${TMPDIR:-$BUILD/tmp}
 mkdir -p "$SRC" "$DL" "$TMPDIR" "$BUILD/tmp" "$OUT" "$FW/logs"
 
 LOG=$FW/logs/build.log
-exec > >(tee "$LOG") 2>&1
+# the log is committed to a public repository: no local paths in it
+exec > >(tee >(sed -u "s|$BUILD|<build>|g; s|$FW|<firmware>|g; s|$(dirname "$FW")|<repo>|g; s|$HOME|~|g" > "$LOG")) 2>&1
 
 step() { printf '\n==== %s  (%s)\n' "$*" "$(date -u +%H:%M:%S)"; }
 die() { echo "ERROR: $*" >&2; exit 1; }
@@ -108,7 +109,7 @@ step "cross toolchain"
 TC=$BUILD/tc/$TOOLCHAIN_NAME
 if [ ! -x "$TC/bin/aarch64-none-linux-gnu-gcc" ]; then
     tarball=$DL/$(basename "$TOOLCHAIN_URL")
-    [ -f "$tarball" ] || curl -fL --retry 3 -o "$tarball" "$TOOLCHAIN_URL"
+    [ -f "$tarball" ] || curl -fsSL --retry 3 -o "$tarball" "$TOOLCHAIN_URL"
     echo "$TOOLCHAIN_SHA256  $tarball" | sha256sum -c - || die "toolchain checksum mismatch"
     mkdir -p "$BUILD/tc" && tar -xf "$tarball" -C "$BUILD/tc"
 else
@@ -257,7 +258,8 @@ cp "$UB_OBJ/u-boot-sunxi-with-spl.bin" "$UB_OBJ/spl/sunxi-spl.bin" "$UB_OBJ/u-bo
 step "sunxi-fel (FEL recovery tool)"
 if [ -x "$HOSTTOOLS/bin/pkg-config" ] || pkg-config --exists libusb-1.0 2>/dev/null; then
     rm -rf "$BUILD/obj/sunxi-tools"; cp -a "$SRC/sunxi-tools" "$BUILD/obj/sunxi-tools"
-    ( export PKG_CONFIG_PATH=${HOSTTOOLS}/lib/pkgconfig; export CFLAGS="-I$HOSTTOOLS/include" LDFLAGS="-L$HOSTTOOLS/lib -Wl,-rpath,$HOSTTOOLS/lib"
+    # library path relative to the program, so that the result does not depend on the folder of the build
+    ( rel=$(realpath --relative-to="$OUT" "$HOSTTOOLS/lib"); export PKG_CONFIG_PATH=${HOSTTOOLS}/lib/pkgconfig; export CFLAGS="-I$HOSTTOOLS/include" LDFLAGS="-L$HOSTTOOLS/lib -Wl,-rpath,'\$\$ORIGIN/$rel'"
       make -C "$BUILD/obj/sunxi-tools" -j"$JOBS" sunxi-fel ) && cp "$BUILD/obj/sunxi-tools/sunxi-fel" "$OUT/" || echo "sunxi-fel build failed (non-fatal; use a distro package)"
 else
     echo "libusb-1.0 not available; skipping sunxi-fel"
@@ -273,6 +275,7 @@ step "checksums"
   sha256sum tau-zero-sd.first-1MiB.bin >> SHA256SUMS
   cat SHA256SUMS; echo; echo "sizes (bytes):"; stat -c '%s  %n' $(awk '{print $2}' SHA256SUMS) )
 {
+  echo "firmware commit $(git -C "$FW" rev-parse HEAD 2>/dev/null || echo unknown)$([ -z "$(git -C "$FW" status --porcelain -- . ":!logs" ":!SHA256SUMS" 2>/dev/null)" ] || echo ", with uncommitted changes")"
   echo "u-boot $UBOOT_TAG $UBOOT_COMMIT + u-boot/patches"; echo "tf-a $TFA_TAG $TFA_COMMIT"
   echo "linux $LINUX_TAG $LINUX_COMMIT + linux/patches/series"; echo "sunxi-tools $SUNXI_TOOLS_COMMIT"
   echo "toolchain $TOOLCHAIN_NAME sha256 $TOOLCHAIN_SHA256"
