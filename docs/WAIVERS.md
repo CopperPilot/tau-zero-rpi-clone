@@ -11,22 +11,16 @@ Rule: docs/BRIEF.md, "Changing an engineering limit". Nothing here covers connec
 | 6 | Vias of the header's ID bus, I2C2 (`tools/test_header_6l.py`) | exactly 0.35/0.15 mm | at least 0.30/0.15 mm, ring at least 0.075 mm | JLCPCB capability page: minimum via 0.15/0.25 mm. The project's own ring rule stays | d1 0.30/0.15 mm. Not routed on m1 | None beyond the other 0.30/0.15 vias of the board |
 | 8 | Spread of the SD lines (`tools/test_sd_protection_6l.py`) | 136 ps between the earliest and the latest (value of the ten-layer layout) | no spread limit. Each line within 120 ps of the clock as before, and **new: D0-D3 within 12.7 mm of CLK, U1 to RS4 at most 7.62 mm** | Allwinner H616 Hardware Design Guide V1.0 s2.9, PDF p18: 500 mil and 300 mil. It has no limit between data lines | m1 spread 172 ps, D1 14.14 mm off and U1 to RS4 17.3 mm: **both new limits fail**. Old layout on the new schematic: 136.05 ps, passes | The card samples each line against the clock, so the spread does not matter by itself. Start at 25 MHz, then 50 MHz |
 | 9 | Vias on a USB line (`tools/test_usb_6l.py`) | exactly 2 on USB0 and USB1 | at most 2, equal on P and N, **now on all four ports** | Allwinner H616 Hardware Design Guide V1.0 s2.6, PDF p18: at most two | m1 4/4, 4/4, 2/2, 2/2: **USB0 and USB1 fail**. d1 3/2, 3/4, 3/3, 6/4: **all fail** | None: fewer vias are better |
+| 10 | Lowest +5V at the output of U6 (`supply.rail_floor_V`), with 4.845 V at the plug and the 2.9 W accessory budget | 4.75 | 4.605 | Lowest limit of the input eFuse: 2.299 A, TI TPS259470 SLVSFC9C 6.5 with RE2 1.27k. The loads left on +5V need less, table below. The voltage is our calculation from that limit (`rail_need_V` in `tools/rescope/five_volt.py`) | 4.661 V at that load, 4.694 V in the case "5 W at 150 mOhm". At 5.0 and 5.1 V at the plug the floor is 4.735 and 4.866 V; `tools/rescope/rail_case.py` holds the copper of a layout to all three | The budget is **not enforced by hardware**. Above it U6 reaches its limit, +5V falls, U6 switches off and tries again after about 0.11 s: the whole board resets, and a write to the SD card may be lost |
 
 The earlier "~61 ohm DDR impedance accepted" note is **not** a waiver under this rule until its source and measurement are listed here.
 
-## Drafts, NOT applied
-No check uses these lines. They need a decision first. Row 7 of the table above and the later draft D2 (part gaps under JLCPCB's table) were
-withdrawn on 28 Dec: the reference board has 2.01 mm from SoC to DRAM, not 1.21, and JLCPCB's table holds for chips too.
-
-| Draft | Limit | Old | New | Source supporting the new value | Our calculated value | Risk at bring-up |
-|---|---|---|---|---|---|---|
-| D6 | Lowest +5V at the output of U6 (`supply.rail_floor_V`) | 4.75 | 4.605 | TI TPS259470 SLVSFC9C 6.5 for the eFuse limit, and the data sheets in the table below. The voltage itself is our calculation (`tools/rescope/five_volt.py`, `rail_need_V`), no source states it | 4.659 V at 4.845 V at the plug and the lowest eFuse limit, 4.694 V in the case "5 W at 150 mOhm". Before further board copper | Below it the input eFuse may reach its limit at full load with the whole accessory budget, and the board resets. The budget is not enforced |
-
-**Loads left on +5V, for D6.** Everything else on the net is a capacitor.
+## Loads left on +5V (waiver 10)
+Everything else on the net is a capacitor.
 
 | Pins | Lowest input voltage | Our load | Data sheet |
 |---|---|---|---|
-| U2.2, .17, .20 AXP313A | 3.0 V. Its LDO DLDO1 makes 3.3 V (3.40 V at +3 %) and **the data sheet gives no dropout for it**; that leaves 1.2 V at 4.605 V | 0.97 A in all | X-Powers AXP313A v1.0 p9 table 6-3 |
+| U2.2, .17, .20 AXP313A | 3.0 V. Dropout of its 3.3 V LDO DLDO1 (3.40 V at +3 %): **not specified, 1.2 V available** at 4.605 V | 0.97 A in all | X-Powers AXP313A v1.0 p9 table 6-3 |
 | U3.4 SY8089 | 2.7 V to run. 3.78 V to hold 3.39 V out at 2 A: 100 % duty through 110 mOhm (typical) and 83 mOhm of L2 | 0.57 A out for the board, 2 A at most | Silergy AN_SY8089/A 0.9A p4 |
 | U8.10 TPS63802, enable divider R52.1 | **4.33 V**: highest EN threshold 1.13 V through R52/R53 gives 4.32 V. Once running it stays on down to 3.94 V | 0.584 A out at 4.845 V at the plug, 0.691 A at 5.1 V. At 5 V out U8 gives about 2.9 A or more from 4.3 to 5.3 V in (typical curve) | TI SLVSEU9D p6, p22 Fig 10-2 |
 | ED11.5 USBLC6-2 | none, a clamp: 150 nA at 5.25 V | - | ST USBLC6-2, characteristics table |
@@ -43,7 +37,21 @@ withdrawn on 28 Dec: the reference board has 2.01 mm from SoC to DRAM, not 1.21,
 | 5.1 V | 3.5 W | 0.691 A | 4.866 V | 4.916 V | 50 mV |
 
   0.691 A out of U8 at the lowest +5V of 4.69 V would be over the eFuse limit (2.39 A). The budget forbids it there, the board does not.
+  **Copper a layout may use**, from the plug lands through U6 and back through GND, at 2.299 A, without the 25 mOhm of the plug contacts and the 45 mOhm of U6 (`rail_case.py`, and in `rea/critical-baseline.json` as `rail_case.*`):
+
+| At the plug | To U8.10 | To U2.2, .17, .20 and U3.4 |
+|---|---|---|
+| 4.845 V | 101.6 mV, 44.2 mOhm | 123.2 mV, 53.6 mOhm |
+| 5.0 V | 126.6 mV, 55.1 mOhm | 148.2 mV, 64.5 mOhm |
+| 5.1 V, **decides** | **95.6 mV, 41.6 mOhm** | **117.2 mV, 51.0 mOhm** |
+
   The model already holds 11.0 mOhm from the plug to +5V and 9.8 and 19.2 mOhm to U8 and the PMIC (copper of m1/best2). 56 mV at 2.3 A are another 24 mOhm.
+
+## Drafts, NOT applied
+No check uses these lines. They need a decision first. Row 7 of the table above and the later draft D2 (part gaps under JLCPCB's table) were
+withdrawn on 28 Dec: the reference board has 2.01 mm from SoC to DRAM, not 1.21, and JLCPCB's table holds for chips too.
+
+No draft is open.
 
 D1 (the case "5 W at 150 mOhm" with 4.75 V on +5V) is **withdrawn** on 28 Dec. It was about TYPEC2 and HDMI, which run from +5V1 now and keep 4.75 and 4.8 V at their own pins. What remains is no waiver but a condition: a supply that holds at least 4.845 V at the plug under load (CHANGES.md).
 

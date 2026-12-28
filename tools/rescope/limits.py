@@ -19,11 +19,12 @@ import re
 from rea_hardware.gates import ddr
 
 if __package__:
-    from . import assembly, ddr_limits, five_volt
+    from . import assembly, ddr_limits, five_volt, rail_case
 else:
     import assembly
     import ddr_limits
     import five_volt
+    import rail_case
 
 ROOT = Path(__file__).resolve().parents[2]
 BASELINE = ROOT / "rea/critical-baseline.json"
@@ -207,6 +208,9 @@ def current(profile=None):
     for pin in limits["load_floors"]["values"]["not_loads"]:
         out[f"load_floor.{pin}.not_a_load"] = dict(value=True, sense="equal")
     out["j1_case.ACC_A"] = dict(value=five_volt.ACC_A, sense="min")
+    for plug, row in rail_case.allowances().items():
+        for k, v in row.items():
+            out[f"rail_case.{plug} V.{k}"] = dict(value=v, sense="min" if k in ("budget_W", "floor_V") else "max")
     for k in ("NO_ROW_MM", "INDUCTOR_QFN_MM"):
         out[f"assembly.{k.lower()}"] = dict(value=getattr(assembly, k), sense="min")
     for code, row in assembly.bodies().items():

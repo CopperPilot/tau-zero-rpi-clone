@@ -58,13 +58,8 @@ def test_the_case_of_the_pipeline_keeps_its_values():
 STACK = (ROOT / f"hardware/{j1_case.BOARD.name}").read_text()
 
 
-def strips(tmp_path, width, last=None, k=0, ref="J1"):
-    """A board with one straight track per net along the contacts of J1's rows, 10 mm apart. ``width`` {net: mm}, 5 mm where not given.
-    ``last`` {net: mm} is the width of the last 10 mm alone: from U8.6 to U9.B1 on +5V1."""
-    cfg = profile()
-    case = cfg.cases[k].model_copy(update=dict(budgets=[b for b in cfg.cases[k].budgets if b.name.startswith(f"5 V {ref}.")],
-                                               currents_A={n: cfg.cases[k].currents_A[n] for n in ("+5V1", "ACC_5V", "GND")}))
-    cfg = dc_drop.Profile(rails={n: cfg.rails[n].model_copy(update=dict(equipotential=[])) for n in case.currents_A}, cases=[case.model_dump()])
+def layout(tmp_path, case, width, last=None):
+    """One straight track per net of the case along its contacts, 10 mm apart."""
     setup = STACK[STACK.index("\t(general"):STACK.index("\t(footprint")]
     out = ['(kicad_pcb (version 20260206) (generator "test")\n' + setup]
     for k, (net, amps) in enumerate(case.currents_A.items()):
@@ -78,8 +73,18 @@ def strips(tmp_path, width, last=None, k=0, ref="J1"):
             out.append(f'(segment (start {a} {10 * k}) (end {b} {10 * k}) (width {mm}) (layer "F.Cu") (net "{net}"))')
     path = tmp_path / "strips.kicad_pcb"
     path.write_text("\n".join(out) + "\n)\n")
+    return path
+
+
+def strips(tmp_path, width, last=None, k=0, ref="J1"):
+    """A board with one straight track per net along the contacts of J1's rows, 10 mm apart. ``width`` {net: mm}, 5 mm where not given.
+    ``last`` {net: mm} is the width of the last 10 mm alone: from U8.6 to U9.B1 on +5V1."""
+    cfg = profile()
+    case = cfg.cases[k].model_copy(update=dict(budgets=[b for b in cfg.cases[k].budgets if b.name.startswith(f"5 V {ref}.")],
+                                               currents_A={n: cfg.cases[k].currents_A[n] for n in ("+5V1", "ACC_5V", "GND")}))
+    cfg = dc_drop.Profile(rails={n: cfg.rails[n].model_copy(update=dict(equipotential=[])) for n in case.currents_A}, cases=[case.model_dump()])
     strips.cfg = cfg
-    return j1_case.check(routing.load(path), cfg)
+    return j1_case.check(routing.load(layout(tmp_path, case, width, last)), cfg)
 
 
 def test_wide_copper_passes(tmp_path):

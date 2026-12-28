@@ -193,7 +193,7 @@
   ]
  },
  {
-  "reason": "Renamed to supply.rail_floor_V, which keeps the 4.75 V in the baseline. 4.75 V is the limit of a USB 2.0 high-power port, and TYPEC2 left +5V for +5V1. It stands in load_floor.TYPEC2.A4B9.min_V and protection.USB host 500 mA.min_V. load_floors.py follows each port through its switch, so the floor of +5V rises above 4.75 V again if TYPEC2 or the input of U4 returns to +5V. The lower floor of today, 4.605 V from the eFuse limit, is draft D6 of docs/WAIVERS.md.",
+  "reason": "Renamed to supply.rail_floor_V, which keeps the 4.75 V in the baseline. 4.75 V is the limit of a USB 2.0 high-power port, and TYPEC2 left +5V for +5V1. It stands in load_floor.TYPEC2.A4B9.min_V and protection.USB host 500 mA.min_V. load_floors.py follows each port through its switch, so the floor of +5V rises above 4.75 V again if TYPEC2 or the input of U4 returns to +5V. The lower floor of today, 4.605 V from the eFuse limit, is waiver 10 of docs/WAIVERS.md.",
   "names": [
    "supply.bus_floor_V"
   ]

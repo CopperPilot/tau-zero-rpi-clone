@@ -17,18 +17,13 @@ CFG = json.loads(make_critical.OUT.read_text())
 OLD = json.loads(limits.BASELINE.read_text())
 
 
-# The last load with 4.75 V has left +5V, so its floor follows from the eFuse limit now. limits.py fails on it until draft D6 of docs/WAIVERS.md is decided.
-OPEN = {"supply.rail_floor_V"}
-
-
 def failing(now, *gone):
-    """What an edit adds to the open rows above."""
-    known = limits.failures(OLD, limits.current())
-    return [r for r in limits.failures(OLD, now, *gone) if r not in known]
+    """What an edit breaks. The board itself has no open row."""
+    return limits.failures(OLD, now, *gone)
 
 
 def test_no_limit_is_looser_without_a_waiver():
-    assert {r[0] for r in limits.failures(OLD, limits.current())} == OPEN - limits.waived().keys()
+    assert not limits.failures(OLD, limits.current())
 
 
 def test_the_old_limit_of_the_5v_pins_is_in_the_baseline():
@@ -92,7 +87,7 @@ def test_only_an_accepted_row_waives_and_only_its_own_value(name, text, waives, 
 
 
 def test_the_waivers_of_this_board():
-    assert limits.waived() == {"ddr.supply_ref_ok": 1.0}
+    assert limits.waived() == {"ddr.supply_ref_ok": 1.0, "supply.rail_floor_V": 4.605}
 
 
 def profile_with(edit):
