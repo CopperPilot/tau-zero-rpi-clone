@@ -170,6 +170,8 @@ Applied on branch fab/schematic. List and reasons: [electrical/CHANGES.md](fab/e
 
 - 28 Dec: M `best_base/k14` md5 acb6a1bd (agent's figures, not scored by the orchestrator): 50 open, 0 DRC errors, DQS0 gap fixed (0.20 / 0.18 mm, impedance table without refusal on its base). The +5V drop is mostly TYPEC1 to U6, 70 to 91 mV, where one via carries all 2.3 A; being fixed with a VBUS pour on In1 and more vias (hand estimate about 30 mV to U8 against 61.6 allowed). Critical opens left: AP_WAKE_BT (2), BT_UART_TX, HCEC, LRADC, PWRON to TP13.
 
+- 28 Dec: in review: `fab/sch-5v-followup` 7e6d192 (tighter +5V allowance, stale texts, netlist identical by its author) and `fab/imp-coupling` a54d002 (uncoupled pieces listed and limited). Fallback if the copper cannot reach the allowance: 0.023 W of accessory budget per 10 mV, so 3.5 -> 3.4 W and 2.9 -> 2.8 W for k13's 91/108 mV. `fab/pinswap` 02cea67 and `fab/sch-5v-gate410` 9070c41 are synced to trunk but need another sync after the follow-up merges. README.md still describes the old ten-layer board; TOOL2 is rewriting it on `fab/docs-6l` and mapping checklist items to evidence.
+
 ## Schematic findings
 - Applied and merged: Y3 supply slowed with RW22 10k + CW27 1 uF on net WL_LPO_VCC (Epson fastest rise 1 ms/V, +3V3 gives 0.36); CW23 -> 22 uF 10 V C86295; Y3 and RE2 maker lands. Boards must re-sync these.
 - OPEN: 5 W load case fails at 150 mOhm (4.716 V against 4.75 V). A 1008 MHz / 0.95 V CPU cap passes by about 4 mV, but not with every load at peak. Needs a firmware cap (not implemented) and a decision on simultaneous loads.
