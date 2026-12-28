@@ -3,10 +3,11 @@
 Orchestrator workspace: `/media/NG/tau-fab/` (AGENT.md = sub-agent context, one directory per experiment, `rea/` = pinned pipeline worktree).
 Fallback tag: `fallback-84fc3205` (board A).
 
-## Current best (updated 28 Dec 15:35, opens and DRC only; scored by the orchestrator on copies)
+## Current best (updated 29 Dec 02:45, opens and DRC only; scored by the orchestrator on copies)
 | Board | Open | DRC errors | Notes |
 |---|---|---|---|
 | **BEST: D `d1/best5v/r7`** 29 Dec 00:25 (md5 5639e97f) | **24** (power 3, other 21; DDR, HDMI, USB, SD 0) | 0 | final netlist plus D's pin swap, all signals routed together, part gaps 0, impedance passes; 7 gate errors; NOT passing: ACC_5V to J1 395 mV of 165, U8.10 -0.4 mV, 37 same-net places, DDR_DQ7 0.7 mm without plane |
+| M `m1/best_base/r4a` 29 Dec 02:42 (md5 f230ad1d) | **26** (power 6, all +3V3_VCC_IO, other 20; DDR, HDMI, USB, SD 0) | 3 (one via) | final netlist without BT_PCM; ACC_5V and +5V pass at every plug voltage (39.9 mV left), part gaps, impedance, data_vias, ball_vias pass; 8 gate errors, all DDR (3 spreads, 2 via counts, DQ13/DQ5/DQ7 without plane for 0.4 to 1.9 mm); 35 same-net places, 50 vias on top of others |
 | M `m1/best_base/k17` 28 Dec 18:42 (md5 b12698c7) | **48** (power 1 = PWRON test pad, other 47; HDMI, DDR, USB, SD 0) | 0 | passes the +5V allowance, header drop, part gaps and impedance table; 7 gate errors, all DDR length or via count; 21 same-net places; low speed not routed |
 | D `d1/work/r1` 28 Dec 19:18 (md5 7ee9fe97) | **13** (USB 1, HDMI 1, other 11) | 6 | lowest count so far with all signals routed, but on the schematic WITHOUT the 5 V converter group, C53/C54 and U10; 13 gate errors (mostly fixed in base p9), 33 same-net places; cannot be ordered as it is |
 | D `d1/work/crit1` 28 Dec 18:05 (md5 c16ae136) | 76 (all other; every critical class 0) | 0 | all critical nets joined together for the first time on D; no 5 V converter yet; 13 gate errors; low speed being routed |
@@ -285,6 +286,9 @@ Applied on branch fab/schematic. List and reasons: [electrical/CHANGES.md](fab/e
 - Bases (agents' figures): **D base_d12** (e6293010): DRC 0, 155 open, rail margin 7.8 mV; CC7 0.675 mm from the edge is left, and CD10.2's GND via. **M n6u** (89f26ca2): DRC 0, parity, gaps, same-net 0; ODT and BA2 clear of VREF, CD10 has its GND via (0.69 mm), BA1's GND via 2.27 mm, C54 4.77 mm. Router best so far: D cost 27, M 28 open, both running, no routed board newer than r7.
 - Decisions: C54 becomes 47 uF Murata GRM188R60J476ME15D (`fab/c54-47u`, in work). CC7 stays 10 uF 0402 (no 0201 keeps 1 uF at 5 V). Row 6 (USB dip): the inductor idea overstresses U4 (7 to 10 V, maximum 6), so the owner is asked to accept the limit.
 - 29 Dec: `fab/tables-3` merged (282d0f5), reviewed. Rows 7, 14 and CEC closed (waiver 21). U3 stays the latching SY8089: the SY8089A would push about 1 A on average into a lasting short through J1 contacts rated 0.4 A. The reviewer agrees that row 6 has no sound fix. For the owner stay: rows 6, 13, 18, and the move to R9 of VCC_IO with VCC_PLL, PMIC efficiency and PMIC restart. BRINGUP 11.13 still needs "the U-Boot console answers after every break". The 40.1 uF of the Murata C54 are not confirmed by the reviewer; 27 uF would do.
+- 29 Dec: `fab/vref-check` merged (68a641b), reviewed. The guide (p15) asks more than 4 widths around DDR_VREF; no board has it. Smallest gap to a working signal / GND / +1V35 in widths: reference 1.399 / 0.656 / 1.013, M n6u 1.438 / 0.656 / 1.013, D base_d11 0.845 / 0.416 / 0.571. Foreign pads are not measured yet: with them M is 0.141 mm (A15 pad), the reference 0.103 mm. Reviewer: a waiver is supportable for GND and +1V35 at the reference's values, for signals only in mm (0.140 to tracks and vias, 0.103 to pads), 4 widths kept outside the ball fields. Nothing waived. The row fails until then.
+- **Gap in the pipeline's 2 W screen:** it sees only 1 of our 26 command lines because of their names. Own audit in work (`fab/ca-spacing`); draft B1 is incomplete until then. M and D have 1.013 widths at A2/A12, the reference 1.016: widen by some um.
+- Routing stalls at cost 27 (D base_d12) and 27 open (M): both layouts now list the cause per open net and try pin swaps on a scratch netlist.
 
 ## Schematic findings
 - Applied and merged: Y3 supply slowed with RW22 10k + CW27 1 uF on net WL_LPO_VCC (Epson fastest rise 1 ms/V, +3V3 gives 0.36); CW23 -> 22 uF 10 V C86295; Y3 and RE2 maker lands. Boards must re-sync these.

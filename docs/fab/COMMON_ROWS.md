@@ -47,6 +47,8 @@ None of these lines is in force. To accept one, move it into the first table of 
 | B9 | 2 | CD2, CD10: GND pad of a capacitor to its via, mm (`decoupling.gnd_via_mm`) | 0.7 | `1.5` | The old value is the pipeline's. Guide s2.4 asks one supply and one GND via per capacitor, no distance. Reference: up to 3.05 (C52) | 1.43 / 0.85 | Less effective above some 100 MHz |
 
 - **B1: D is not inside.** DDR_DQ13 runs 0.09 mm beside a +3V3 track on F.Cu at (154.06, 113.96). Move that +3V3 track by 0.03 mm or more. That row stays class C on D until then.
+- **B1 and B2 do not cover DDR_VREF.** The guide asks 4 W there, `vref_space.py` holds it and reads no waiver. A line that the gate flags beside DDR_VREF is not answered by B1 or B2 either (`answers.py`, tested).
+- **The gate's 2 W screen does not see our command lines.** It knows names like DDR_CA0, not DDR_A0, DDR_BA0, DDR_ODT. By the same measure 23 of 25 are under 2 W on D `base_d11` and M `n6u`, down to 1.0, and 25 of 25 on the reference. No row of this table shows that.
 - **B3: M is not inside.** BA1 at (146.9, 102.1) and BA2 at (144.8, 103.0) are 3.28 and 2.87 mm from a GND via. A GND via near them closes it.
 - **B5 changes what TIMING.md decided on 28 Dec** ("no waiver", when the spread was 4.34 mm). The copper now is under 3.0 mm as asked there, but the gate still judges 1.25.
 - **B9: a via is better.** It is one via per capacitor. The draft is for the case that none fits.
@@ -66,6 +68,25 @@ Still not applied. Each needs the measured values of the final board first.
 
 The reference's 4 layers and thinner board also weaken B7 and B8 (barrel delay) and B1 and B2 on the inner layers.
 The rule of 3 mm to every supply pin is the pipeline's own number: the text of the W25Q128JV and AP6212 datasheets gives no distance. It stays as a target.
+
+## Space round DDR_VREF: facts for a waiver draft, nothing decided
+
+Allwinner H616 Hardware Design Guide V1.0 s2.4, PDF p16 (printed 15): "Vref 走线与其他网络的间距大于 4W", spacing between the Vref trace and other nets greater than 4 W, W the trace width.
+It has no exception for GND, supplies, layers or ball fields, and does not say whose width. `tools/rescope/vref_space.py` takes the VREF track's own width and judges tracks and vias. The H616 has no VREF pin: the net joins balls H1 and M8 of the DRAM, the divider, two capacitors and our test pad.
+
+| Smallest gap in VREF widths (mm) | Reference | D `base_d11` | M `n6u` (md5 89f26ca2) |
+|---|---|---|---|
+| Working signal | 1.399 (0.140), via of BA2 | **0.845** (0.110), ODT, 3.49 mm of it in the ball field. Then 0.960 (0.125), via of BA2 | 1.438 (0.216), via of CAS_N |
+| GND | 0.656 (0.164) | **0.416** (0.104) | 0.656 (0.164) |
+| +1V35 | 1.013 (0.253) | **0.571** (0.143) | 1.013 (0.253) |
+| Track at 4 W or less from any net, of all | 9.6 of 17.8 mm | 12.5 of 18.3 mm | 11.2 of 15.4 mm |
+| The same from signals only: in the ball fields, outside | 7.90, 1.54 mm | 6.65, 0.63 mm | 5.07, 0.63 mm |
+
+- The reference's lower values, 0.460 at ODT1 and 0.995 at ZQ1, are to lines that do not switch: ODT1 is not used, ZQ1 goes to a resistor.
+- **4 W cannot be reached between the vias of the DRAM field.** At 0.8 mm pitch with 0.35 mm vias, a 0.1 mm track in the middle has 0.175 mm on each side, 1.75 W. At 0.09 mm, our narrowest, it is 2.0 W.
+- Outside the ball fields 0.63 mm is left on both boards, between the divider and the via of ODT (M: 1.743 W of the 0.25 mm track). There the limits of the field do not apply.
+- M `n6u` is not under the reference in any class. D is, in all three: ODT, the via of BA2, and the GND track and +1V35 via at the VREF via of ball H1.
+- Supports little: 4 layers and 0.55 mm, and "runs at 720 MHz" is its author's report. The reference shows that such a board works, not how much VREF noise it has.
 
 ## C: to be fixed
 

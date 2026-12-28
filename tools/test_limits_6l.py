@@ -110,6 +110,21 @@ def test_a_value_that_is_none_waives_nothing_and_says_so(name, stated, value, tm
     limits.failures(OLD, now)      # does not crash
 
 
+@pytest.mark.parametrize("name", [k for k, v in OLD.items() if "/" in k and type(v["value"]) is float][:2] + ["clamps./No such sheet/X", "tools/rescope/usb.py.max"])
+def test_a_limit_with_a_slash_in_its_name_is_read_like_any_other(name, tmp_path, capsys):
+    (tmp_path / "docs").mkdir()
+    for stated, value in (("4.4", {name: 4.4}), ("10-20", {})):
+        (tmp_path / "docs/WAIVERS.md").write_text(DOC + HEAD + ROW.replace("supply.rail_floor_V", name).replace("| 4.4 |", f"| {stated} |"))
+        assert limits.waived(tmp_path) == value
+        assert (f"row 10 waives nothing: {name}" in capsys.readouterr().err) is (not value)
+
+
+def test_a_limit_written_in_a_test_is_passed_over_silently(tmp_path, capsys):
+    (tmp_path / "docs").mkdir()
+    (tmp_path / "docs/WAIVERS.md").write_text(DOC + HEAD + ROW.replace("supply.rail_floor_V", "tools/test_usb_6l.py"))
+    assert not limits.waived(tmp_path) and not capsys.readouterr().err
+
+
 def test_every_row_of_the_real_file_is_understood(capsys):
     assert limits.waived() and not capsys.readouterr().err
 
