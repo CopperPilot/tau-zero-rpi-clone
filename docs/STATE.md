@@ -215,6 +215,9 @@ Applied on branch fab/schematic. List and reasons: [electrical/CHANGES.md](fab/e
 
 - 28 Dec 18:58: D run `work/r1` (all signals together, negotiated router, base p7): **12 open in the router's own log** and still running; not saved or scored. It has no 5 V converter and old USB widths; D is already preparing base p9 with the gate fixes. In review: `fab/route-limits` 13ed2c7 (waiver 11, feedback clearance check). Firmware 0cde2b0 adds CPU throttling from 70 C, 3.9 us DRAM refresh and the 3 s radio wait (author's report pending, not reviewed).
 
+- 28 Dec 19:05: reviews. `fab/route-limits` 13ed2c7: not yet (the feedback check is not in the release gate; it passes with one coil net missing; the waiver parser can waive by accident). `fab/tables-6l` b20b751: documents may merge after small edits. Waivers: DDC/HPD level **accepted** (MQ Quad schematic); AVCC +/-3 % and inductor resistance **refused**. So AVCC gets its own 1 % regulator (`fab/sch-values`) and lower-resistance inductors are searched. `fab/firmware-6l` 0cde2b0: source good, not merged until two clean builds agree.
+- 28 Dec 19:05: decisions: ED2 stays (the 25 A part clamps at 28 to 35 V, over U6's 28 V maximum); no 150 uF on TYPEC2 (a stated limit: a device behind an always-powered adapter dips +5V1 for 10 to 30 us); crystal load capacitors and R49 are being checked on `fab/sch-values`. Temperature estimate from the MangoPi MQ Quad: 67 to 81 C at 25 C air, 82 to 96 C at 40 C, 1008 MHz, no heatsink; open, not passed.
+
 ## Schematic findings
 - Applied and merged: Y3 supply slowed with RW22 10k + CW27 1 uF on net WL_LPO_VCC (Epson fastest rise 1 ms/V, +3V3 gives 0.36); CW23 -> 22 uF 10 V C86295; Y3 and RE2 maker lands. Boards must re-sync these.
 - OPEN: 5 W load case fails at 150 mOhm (4.716 V against 4.75 V). A 1008 MHz / 0.95 V CPU cap passes by about 4 mV, but not with every load at peak. Needs a firmware cap (not implemented) and a decision on simultaneous loads.
