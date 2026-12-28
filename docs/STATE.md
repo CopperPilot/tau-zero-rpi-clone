@@ -1,4 +1,5 @@
 # Tau Zero state (resume here; read docs/BRIEF.md first)
+**Read docs/BRIEF.md, not only the original in /home/aditya/tau-zero-goal: its last section holds the owner decisions of 28 Dec.**
 Orchestrator workspace: `/media/NG/tau-fab/` (AGENT.md = sub-agent context, one directory per experiment, `rea/` = pinned pipeline worktree).
 Fallback tag: `fallback-84fc3205` (board A).
 
