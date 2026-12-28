@@ -13,7 +13,7 @@ JLC assembly stock checked 27 Dec 2026. Evidence is in `TABLES.md`, which descri
 | B5 | SW1 RESET, SW2 FEL, TP2-TP16 |
 | R1-R7 | All applied. New references: C44, CS16-CS19, CE1, CW28/CW29 (not fitted) |
 | R8 | J1 has ACC_5V (+5V before 28 Dec) on 1, 12, 23 (1.2 A rated) and nine GND contacts; +3V3 moved from 13 to 9. Table in `firmware/BRINGUP.md`. No switch on this board. Since 28 Dec the pins have a stated budget shared with the header, not 1 A: see "Regulated 5 V" below |
-| Nice to have | RH2/RH4 1.8k applied. RE2 1.21k was applied, reverted to 1.33k, and is now **1.27k** (3 A ceiling kept). Extra VDD_CPU bulk, larger VBUS TVS and lower-resistance inductors not applied |
+| Nice to have | RH2/RH4 1.8k applied. RE2 1.21k was applied, reverted to 1.33k, and is now **1.27k** (3 A ceiling kept). Extra VDD_CPU bulk and lower-resistance inductors applied 28 Dec. Larger VBUS TVS rejected |
 | Scope | Ethernet, line audio, composite video removed: ED16, ED18, RS2 gone; unused U1 pins left open as on the Kononenko board. VCC_EPHY, VCC_TV and AC_AVCC stay powered |
 
 DDC with these values: 4.6 V / 1.8k + 2.9 V / 10k = 2.85 mA nominal against the 3 mA I2C sink; about 3.0 mA at 5.25 V and 1 %.
@@ -26,8 +26,8 @@ No 26 MHz 3225 part in JLC stock documents real margin against +/-20 ppm.
 | TZ0311B C337670 | 10 | 9, -20..75 C | 1 / year | 9 pF | 2755 |
 | Epson TSX-3225 X1E0000210147 C255922 | 10 | 10, -20..75 C | 1 / year | 9 pF | 4788 |
 | TXC 7M26000017 C337561 | 10 | 10 | 1 first year | 9 pF | 1225 |
-| TXC 7M26002003 C5203629 | 7 | not stated for this part | - | 15 pF | 2294 |
-| TKD SX32Y026000M31T002 C20612973 | 7 | not stated for this part (series 10) | 3 / year | 10.5 pF | 2888 |
+| TXC 7M26002003 C5203629 | 7 by the listing, **10 by its sheet** | not stated for this part | - | 15 pF | 2294 |
+| TKD SX32Y026000M31T002 C20612973 | 7 by the listing, **10 by its sheet** | not stated for this part (series 10) | 3 / year | 10.5 pF | 2888 |
 
 The 9 pF parts are 1 ppm better on paper but pull about 15-16 ppm per pF of load error. A 16 pF part pulls roughly half that, so stray-capacitance error costs less. Worst case is 20 ppm new and 23 ppm after a year; the three terms added as squares give 14.5 ppm. Measure the carrier offset on the first article and trim CW20/CW21.
 
@@ -57,11 +57,11 @@ B4 is the only blocker that a schematic edit alone does not close.
 ## Nice to have
 | Change | Part / value | LCSC (JLC stock) | Why |
 |---|---|---|---|
-| Bulk capacitor on VDD_CPU and on VDD_SYS, **applied 28 Dec: C53, C54** | 22 uF 6.3 V 0603 each, at the SoC end | C59461, as C41 and C43 | 52 uF nominal per rail. Allwinner's guide (p9) adds up to 50.6 uF for VDD_CPU and 48.4 uF for VDD_SYS. Before: 30 uF. No rule checks where they sit: see it on the layout |
+| Bulk capacitor on VDD_CPU and on VDD_SYS, **applied 28 Dec: C53, C54** | 22 uF 6.3 V 0603 each, at the SoC end | C59461, as C41 and C43 | 52 uF nominal per rail. Allwinner's guide (p9) adds up to 50.6 uF for VDD_CPU and 48.4 uF for VDD_SYS. Before: 30 uF. **For VDD_SYS this closes the total only.** The guide wants all of its 48.4 uF "close to the pins"; about 32 uF sit there (CS6, C54, CS7), the other 20 uF (CP4, CP5) are at the PMIC. `tools/rescope/bulk_place.py` checks where C53 and C54 sit |
 | RH2, RH4 -> 1.8k | 0201 1 % | Not checked | Puts DDC inside 1.5-2.0k. Total becomes about 3.3 mA with R2 applied, so R2 comes first |
 | RE2 1.33k -> **1.27k, applied 28 Dec** | RC0201DR-071K27L, Yageo, 0.5 % | C851667 (3929 on 28 Dec) | 2.63 A nominal, 2.30 to 2.96 A (11 % eFuse error, 0.5 % and 200 ppm/K resistor over 60 K). 1.33k gave 2.18 to 2.85 A. 1.21k stays rejected: up to 3.13 A, above a 3 A source. JLC has no 1 % part in this value (9 pieces of C367491, the rest 0), so the 0.5 % part is used. A 1 % part would also stay under the ceiling, at 2.98 A |
-| Stronger VBUS TVS at ED2 | Not selected | - | Present part is rated 1 A |
-| Lower-resistance LP1-LP3 (<= 30 mOhm) | None found in 2520 | - | Guidance only |
+| Stronger VBUS TVS at ED2, **rejected 28 Dec** | ME24VZ1UABH | C53069235 | Rated 25 A, but it clamps at 28 to 35 V, over the 28 V of U6. The present part holds 17 V at its rated 1 A |
+| Lower-resistance LP1-LP3 (<= 30 mOhm), **applied 28 Dec** | CMLO252010T1R0MTT | C5122469 (1840) | 30 mOhm at most, was 40 |
 
 ## Follow-up after the check rebuild, 27 Dec 2026
 Parts below are in JLC assembly stock on 27 Dec 2026. The layout must be synced with `tools/rescope/sync_board.py`.
@@ -223,7 +223,7 @@ New net **+5V1** from a TPS63802 buck-boost. It feeds the switches U4 (TYPEC2), 
     not the HAT+ specification, not the Orange Pi Zero 2W schematic. The nearest is the low-voltage warning of the Raspberry Pi at 4.63 V, "except the Zero range". A lower floor was therefore rejected and 4.75 V stays.
   - No second limiter: the budget is one, so 0.52 A for J1 and DP40 together is under U9's lowest limit of 0.545 A. The header had 0.58 A before.
   - **Feature loss, for the owner**: the board can no longer be powered through the header, as a Raspberry Pi can. HATs that feed 5 V back (UPS, battery, PoE) are not supported.
-- **Protection gate**: rea-hardware v410 and newer follow a path through a converter. The numbers below were regenerated with v411 on 28 Dec and did not change. All three port paths (USB, HDMI, ACC_5V) go through U6 and U8. `rea/protection-6l.json` describes U8 to it, and v409 refuses that file. Least headroom of the lowest limit: U6 0.104 A.
+- **Protection gate**: rea-hardware v410 and newer follow a path through a converter. The numbers below were regenerated with v411 on 28 Dec and did not change. All three port paths (USB, HDMI, ACC_5V) go through U6 and U8. `rea/protection-6l.json` describes U8 to it, and v409 refuses that file. Least headroom of the lowest limit: U6 0.093 A (0.104 before U10).
 
 | Number | Value | Source |
 |---|---|---|
@@ -233,10 +233,31 @@ New net **+5V1** from a TPS63802 buck-boost. It feeds the switches U4 (TYPEC2), 
 | Lowest input | 4.533 V | 5 V less the 467 mV of the budget "U8 start" (4.845 V at the plug, 4.33 V highest start voltage) |
 | Input current | 0.744 A | 0.583 A at 5.204 V out, 90 %, 4.533 V in. Before: 0.654 A, at 5 V in and 5.045 V out |
 | Output limit | 1.0 A | highest output current of TI's typical curves at 5.2 V out (p23, p24 Figs 10-10, 10-13, 10-14). TI guarantees none at 5 V: 2 A on p1 is for 3.3 V out. Eq 1 and 2 (p18) with the 4 A minimum peak current in boost (p6) give at least 2.6 A |
-| U6 | 2.193 A against 2.297 A | sum of the case "Simultaneous load" against RE2 and the 11 % of TI TPS259470 SLVSFC9C |
+| U6 | 2.204 A against 2.297 A | sum of the case "Simultaneous load" against RE2 and the 11 % of TI TPS259470 SLVSFC9C |
 
   This case has only 17 mA on the 5 V pins of J1 and DP40 and is lighter than the full peak load above. The 0.051 A at 4.845 V in the table above still decides the power budget.
 - **Checks still open**: (1) The protection gate was tried on layout M k14, which has U8 and U9: all three converter paths resolve. (2) The load case of dc_drop has only 17 mA on the 5 V pins of J1 and DP40, what the budget leaves beside a full TYPEC2. 0.52 A on J1, on DP40 and half on each, with only the bleeder on TYPEC2, are solved by `tools/rescope/j1_case.py`, a separate audit of check_design.py: the protection gate wants the full load of every port in every case of critical.json. The copper drop on +3V3 with a load on their 3.3 V pins is not checked.
+
+## AVCC regulator, inductors, small values, 28 Dec 2026 (branch fab/sch-values)
+Reasons and limits: [TABLES.md](TABLES.md). Both layouts must be synced with `tools/rescope/sync_board.py`.
+
+| Reference | Change | LCSC (JLC stock 28 Dec) |
+|---|---|---|
+| U10, new | TLV76718DRVR, 1.8 V +/-1 % LDO, WSON-6 2 x 2 mm: +3V3 in, enabled by +1V8, out on the new net **+1V8_AVCC** | C2870458 (**216**). Second source with the same pins and land: TLV75718PDRVR, C2861386 (3784), +/-1 % only up to 85 C, +/-1.5 % to 125 C |
+| U1.H17, D18, H20 | From +1V8 to +1V8_AVCC | - |
+| C55 / C56 / C57, new | 2.2 uF 16 V 0201: input of U10, output of U10, at U1.H17/D18. U10 senses at C57 | C6204143 |
+| R55, new | 1.5k from +1V8_AVCC to GND: 1.2 mA, over the 1 mA from which TI states the 1 % | C155737 (361156) |
+| L2 | 2.2 uH 83 mOhm -> 1.5 uH 42 mOhm at most, AOTA-B252010S1R5MT. **New land** `tau_zero:L_Abracon_AOTA-B252010S`, two pads 1.0 x 2.0 mm at +/-0.9 mm | C24383011 (856) |
+| LP1-LP3 | 40 -> 30 mOhm at most, CMLO252010T1R0MTT, land unchanged | C5122469 (1840) |
+| CP1, CP6, CP9 | 10 -> 22 uF 10 V, same 0603 land | C86295 (609060), already on the BOM |
+| CS3 | 1 -> 100 nF, reset delay | C190183 (1958680) |
+| R49 | 1k -> 100k, TYPEC2 VBUS to GND | C106224, already on the BOM |
+
+- **Not changed, decided:** CS1, CS2 18 pF; CW20, CW21 24 pF; ED2; no 150 uF at TYPEC2.
+- **Load of U10:** 0.013 A is planned on +3V3, the share of three balls. It takes 0.011 A from the margin of U6 in the protection gate. The useful load of 5.77 W and the budget of 2.9 / 3.2 / 3.5 W were not changed.
+- **Heat of U3** with 0.17 A on the 3.3 V pins at 50 C air now needs an efficiency of 85.2 % instead of 85.0 % (86.6 % if AVCC takes the 0.1 A that the guide gives for all 1.8 V pins). Typical: 94 %.
+- **Start:** 36 uF more on +5V. The plug current during the ramp is 0.15 A nominal and 0.35 A at most, was 0.13 and 0.31 A.
+- **Output ripple of U3** is about 47 % higher with the smaller L2. It is not calculated further.
 
 ## Conditions, not schematic changes
 - Supply: a USB-C source rated 3 A that holds at least 4.845 V at the TYPEC1 plug at 2.3 A. At 4.75 V the calculated eFuse margin at full load is only 1 mA, so 4.75 V is not supported. Never feed 5 V into the header or the FPC: the board cannot be powered there.
@@ -248,4 +269,4 @@ New net **+5V1** from a TPS63802 buck-boost. It feeds the switches U4 (TYPEC2), 
 - `firmware/BRINGUP.md` section 7 says HDMI needs a vendor BSP kernel. Armbian and LibreELEC carry it on current kernels.
 
 ## Stock to watch (JLC)
-ANT1 C17531353: 43. TMDS ESD C970028: 154, and 5 boards use 40. H616 C5365289: 272. AP6212 C2798300: 698. Apart from C132554, every coded BOM line covers 5 boards.
+U10 C2870458: 216, second source above. L2 C24383011: 856. LP1-LP3 C5122469: 1840. ANT1 C17531353: 43. TMDS ESD C970028: 154, and 5 boards use 40. H616 C5365289: 272. AP6212 C2798300: 698. Apart from C132554, every coded BOM line covers 5 boards.

@@ -16,7 +16,7 @@ def test_physical_current_path():
     case, = [c for c in CFG.dc_drop.cases if c.role == "required"]
     assert case.name == "Simultaneous load" and case.copper_C == 85
     amps = case.currents_A
-    assert len(CFG.dc_drop.rails) == len(amps) == 13
+    assert len(CFG.dc_drop.rails) == len(amps) == 14
     assert all(abs(sum(rail.values())) < 1e-9 for rail in amps.values())
     five = amps["+5V"]
     boost = amps["+5V1"]

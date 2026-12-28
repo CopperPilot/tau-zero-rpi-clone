@@ -11913,8 +11913,8 @@
         "R50.2"
       ],
       "net": "Net-(U8-FB)",
-      "basis": "Engineering limit on explicit copper including barrels, as at U3. TI SLVSEU9D section 12.1 calls for input and output capacitors as close as possible and short tracks.",
-      "max_mm": 1.5
+      "basis": "Engineering limit on explicit copper including barrels. 1.65 mm under waiver 11: TI TPS63802 SLVSEU9D Fig 12-1 p28 has FB to R1 (this resistor, VOUT to FB) at 3.4 mm straight and about 4.3 mm of track. Condition: clearance of the FB track to L1/L2 copper, rea/fb-clearance-6l.json.",
+      "max_mm": 1.65
     },
     "U8.4-R51.1": {
       "pads": [

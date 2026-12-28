@@ -265,8 +265,10 @@ def compare(old, new):
 def waived():
     """{limit: value} of the accepted rows of docs/WAIVERS.md.
 
-    Only the first table of the file counts, if it stands above every heading but the title, outside comments and code. A row needs an
-    ASCII number, all seven cells and no word like rejected or draft. Its New cell states the value: a plain number, or JSON in backticks."""
+    Only the first table of the file counts, if it stands above every heading but the title, outside comments and code. A row needs
+    "<number> ACCEPTED" in its first cell, all seven cells, exactly one backticked limit name in the Limit cell and no word like rejected,
+    refused or draft anywhere. Its New cell states the value: a plain number, or JSON in backticks. A row that names more than one limit,
+    or says anything else than ACCEPTED beside its number, waives nothing."""
     text = re.sub(r"<!--.*?(-->|\Z)|^ {0,3}(```|~~~).*?(^ {0,3}\2|\Z)", "\n\n", (ROOT / "docs/WAIVERS.md").read_text(), flags=re.S | re.M)
     before, bar, table = text.partition("\n|")
     if not bar or re.search(r"^ {0,3}(#|[-=]{2,}\s*$)", before.partition("\n")[2], flags=re.M):
@@ -276,11 +278,13 @@ def waived():
         if not line.startswith("|"):
             break
         cells = [c.strip() for c in re.split(r"(?<!\\)\|", line)[1:-1]]
-        if len(cells) != 7 or not all(cells) or not re.fullmatch(r"[0-9]+", cells[0]) or re.search(r"\b(reject|draft|withdr|propos)", line, re.I):
+        if (len(cells) != 7 or not all(cells) or not re.fullmatch(r"[0-9]+ ACCEPTED", cells[0])
+                or re.search(r"\b(reject|refus|draft|withdr|propos)", line, re.I)):
             continue
         stated = [json.loads(v) for v in re.findall(r"`([^`]+)`|^([-+.\d]+)$", cells[3]) for v in v if re.fullmatch(r"[-+.\d]+|\[.*\]", v)]
-        if len(stated) == 1:
-            out |= {name: stated[0] for name in re.findall(r"`([^`]+)`", cells[1])}
+        names = re.findall(r"`([^`]+)`", cells[1])
+        if len(stated) == 1 and len(names) == 1:
+            out[names[0]] = stated[0]
     return out
 
 

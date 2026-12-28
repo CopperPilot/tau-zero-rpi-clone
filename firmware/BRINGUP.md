@@ -48,6 +48,7 @@ stop (remove power) at the first "stop" condition.
 | 4 | +3V3_VCC_IO (DLDO1) | **TP4**; CP3.1 (B, 131.4, 98.4) | 3.3 V +/-3 % | 0 V (this rail also enables the +3V3 buck) or above 3.45 V |
 | 5 | +3V3 (SY8089 buck U3) | **TP3**; L2.2 (B, 164.8, 95.2) | 3.32 V nominal, 3.25 to 3.39 V (R40 45.3k, R41 10k, 0.6 V +/-2 % reference) | above 3.45 V |
 | 6 | +1V8 (ALDO1) | **TP5**; CP2.1 (B, 130.4, 100.5) | 1.8 V +/-3 % | above 1.9 V |
+| 6a | +1V8_AVCC (LDO U10, from +3V3, enabled by +1V8) | C57.1 or C56.1, no test point | 1.782 to 1.818 V, after +3V3. Scope it against AP_RESET_N (step 10): it must be up at least 8 ms earlier | above 1.836 V, or under 1.764 V with +3V3 and +1V8 present |
 | 7 | +0V9_VDD_SYS (DCDC1) | **TP8**; CP4.1 (B, 129.4, 98.2) | about 0.9 V (OTP; SPL does not set DCDC1 on AXP313, a build warning says so) | above 1.0 V |
 | 8 | +0V9_VDD_CPU (DCDC2) | **TP7**; LP2.2 (F, 126.9, 98.2) | OTP default, about 0.9 V | above 1.1 V |
 | 9 | DDR_VREF | **TP9**; CD14.1 (B, 158.0, 106.4) | half of +1V35 (RD2/RD3 1k/1k divider): 0.5 x step-3 value | not equal to half of step 3 within 3 % |
@@ -60,6 +61,14 @@ the PWRON net (U2.14, FPC J1.18) has only 1 nF + 100 nF and an ESD diode, no pul
 Momentarily tie TP13 to a GND pad. The power-on source is OTP-defined and not published.
 
 Idle current with SPL not running should be a few tens of mA. A hot AXP313A, U6 or U3 is a stop.
+
+**Scope VDD_CPU and VDD_SYS**, because X-Powers publishes no largest output capacitance and each rail has 52 uF nominal (C53 and C54 included). AC coupling off, 20 MHz bandwidth, ground spring, at C53 and C54:
+
+| When | Look for | Stop |
+|---|---|---|
+| Plug-in, at the factory voltage | One smooth rise. No restart, no steps back, no ringing that stays | The rail starts again and again: the PMIC sees an overload. Take C53 or C54 off and repeat |
+| First SPL run | Overshoot when the voltage changes | VDD_CPU over 1.1 V or VDD_SYS over 0.99 V (H616 data sheet p35) |
+| Load step: under Linux start and stop four busy loops together (`for i in 1 2 3 4; do while :; do :; done & done`, then `kill $(jobs -p)`) | Dip, overshoot, and that it settles | VDD_CPU or VDD_SYS under 0.81 V, or an oscillation that does not die out |
 
 After the first SPL run (section 5) repeat steps 3, 6, 7, 8: DCDC3 must read 1.36 V (1.32 to 1.40 V),
 DCDC2 1.00 V. For the very first power-up with SD card in, set `CONFIG_AXP_DCDC3_VOLT=1500` in
@@ -235,7 +244,7 @@ is only that good. Do sections 1 to 8 first.
 Setup:
 - Bench supply at TYPEC1 with a current reading, set so that **TP2 (+5V) reads 5.0 V**. Meters on TP2 and TP8 (VDD_SYS).
 - DCDC1 current from the voltage across its inductor LP1: 10 k from LP1 pad 1 (the switching side) to a 1 uF capacitor whose other
-  end is on TP8. The millivoltmeter across the capacitor then reads the mean drop, current times the resistance of LP1 (40 mOhm at most).
+  end is on TP8. The millivoltmeter across the capacitor then reads the mean drop, current times the resistance of LP1 (25 mOhm typical, 30 at most).
 - Calibrate: note the reading, hang 1.8 ohm 1 W from TP8 to GND (0.5 A at 0.9 V), note it again. Resistance of LP1 = change in V / load current.
   Repeat with LP1 warm. Copper gains 0.4 % per kelvin.
 
@@ -289,18 +298,19 @@ Tabs 25 and 26 are GND.
   | 1 A on the 5 V pins of J1 and DP40 (pins 2 and 4), at most 0.52 A for both together at any plug voltage | 5.7 W | the same |
   | 1 A on a 3.3 V pin of J1 or DP40 | 4.3 W | up to 3.39 V through U3 at 80 % |
 
-  Examples: 0.5 A on TYPEC2 is 2.85 W, so nothing else at 4.845 V. 0.1 A on TYPEC2, 0.25 A from the 5 V pins of J1 or DP40 and 0.2 A from 3.3 V pins are 2.9 W: allowed.
+  Examples: 0.5 A on TYPEC2 is 2.85 W, so nothing else at 4.845 V. 0.1 A on TYPEC2, 0.28 A from the 5 V pins of J1 or DP40 and 0.17 A from 3.3 V pins are 2.9 W: allowed.
   0.5 A on TYPEC2 and 0.1 A from a 3.3 V pin are 3.3 W: only with 5.1 V at the plug.
 - **Nothing on the board enforces this budget.** Above it U6 may reach its limit (2.30 to 2.96 A, by part). It then holds the current, +5V falls, U6 heats up,
   switches off and tries again after about 0.1 s (TI SLVSFC9C). The whole board loses power and resets, and a write to the SD card may be lost.
-- The 3.3 V pins also have limits of their own: J1 pin 9 carries at most 0.4 A, and U3 has 1.4 A left of its 2 A. The power budget ends first, at 0.67 A.
+- **3.3 V pins of J1 and DP40 together: at most 0.17 A (0.73 W).** The heat of U3 sets this: 170 C/W and 125 C (Silergy p2) in 50 C air allow 0.441 W of loss, at 85.2 % efficiency 2.54 W out or 0.75 A, and the board itself
+  takes 0.58 A. The typical efficiency is 94 %. Nothing enforces the limit. The earlier limit of 0.67 A held only up to 47 C. Numbers: `docs/fab/electrical/TABLES.md` section 1a.
   Calculated with `tools/rescope/five_volt.py` not measured. The margin to the lowest eFuse limit is 0.024 A at the worst row, 5.1 V, and 0.012 A there if U8 regulates 1.6 % high, 0.007 A at 2.0 %.
   Between two rows use the lower one.
 - **Voltage at pins 1, 12 and 23, and at DP40 pins 2 and 4: at least 4.75 V** (USB 2.0 7.2.1, host port. For the header no source sets a minimum, it keeps the same). They run from +5V1, the output of U8, through the switch U9: 4.91 to 5.20 V before the copper.
 - **Current limiter U9** (TPS22950, R54 1.5 k), for the 5 V pins of J1 and DP40 together: 0.76 A nominal, 0.54 to 0.99 A over parts and temperature. That is over the 0.52 A that they may take and under the
   1.2 A of its three contacts. It is on whenever +5V1 is present and has no control from software. On a short it limits, heats up, switches off at about 170 C and tries again by itself.
   A hard short can still pull +5V1 down, and with it TYPEC2 and HDMI, for the 5 us or so that U9 needs. With the rest of the board at full load it can trip U6. The whole board then loses power, and U6 tries again
-  about every 110 ms until the short is removed. Do not test a short on purpose.
+  about every 110 ms until the short is removed. **This is accepted: the parts are protected, the board does not keep running** (from about 0.9 A of board current in the worst case, `docs/fab/electrical/STARTUP.md`). Do not test a short on purpose.
 - **Never plug the ribbon, a HAT, or anything on them, with power on.** U9 needs about 5 us to react, and a 10 uF capacitor on the other side is full before that. It pulls +5V1 to about 3.8 V, and TYPEC2 and HDMI with it.
   Switch the board off first. Accessories that are fitted before power-on may have up to 100 uF on the 5 V pins, J1 and DP40 added up. The 120 uF that
   USB 2.0 section 7.2.4.1 asks of a hub at its downstream ports belong behind the port switches of the breakout, not directly on J1. USB devices may be plugged behind the breakout if it has a current-limited switch with a soft start per port.

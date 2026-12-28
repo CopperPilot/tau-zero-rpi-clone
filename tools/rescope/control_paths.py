@@ -50,6 +50,9 @@ NEAR = {
     "eFuse slew rate capacitor": (("U6.7",), ("CE1.1",)),
     "output capacitor at J1": (("J1.1",), ("C52.1",)),
     "sleep clock supply after RW22": (("Y3.2",), ("CW27.1",)),
+    "input capacitor of U10": (("U10.6",), ("C55.1",)),
+    "output capacitor of U10": (("U10.1",), ("C56.1",)),
+    "AVCC capacitor at the SoC": (("U1.H17",), ("C57.1",)),
 }
 # Rail assignments of the schematic change set. A pull-up on 3.3 V would overdrive the 1.8 V pins.
 RAILS = {
