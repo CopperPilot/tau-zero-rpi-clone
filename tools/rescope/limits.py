@@ -19,10 +19,12 @@ import re
 from rea_hardware.gates import ddr
 
 if __package__:
-    from . import assembly, ddr_limits
+    from . import assembly, ddr_limits, five_volt, rail_case
 else:
     import assembly
     import ddr_limits
+    import five_volt
+    import rail_case
 
 ROOT = Path(__file__).resolve().parents[2]
 BASELINE = ROOT / "rea/critical-baseline.json"
@@ -115,6 +117,9 @@ def flatten(profile, process, ddr_rules, old=False):
     out.add("dc_drop.copper_C", case["copper_C"], "min")
     out.add("dc_drop.wall_um", case["wall_um"], "max")
     out.add("dc_drop.role", case["role"], "equal")
+    # Contacts that the DC model joins without copper. One row for the board: a tie on any rail hides the drop between its pins.
+    ties = [sorted(group) for rail in profile["dc_drop"]["rails"].values() for group in rail.get("equipotential", [])]
+    out.add("dc_drop.equipotential", sorted(ties), "equal")
     for b in case["budgets"]:
         out.add(f"dc_drop.{LOADS.get(b['name'], b['name'])}.available_mV", round(b["available_mV"], 3), "max")
     c = profile["clock_paths"]["WL_LPO"]
@@ -205,6 +210,10 @@ def current(profile=None):
             out[f"load_floor.{pin}.max_V"] = dict(value=row["max_V"], sense="max")
     for pin in limits["load_floors"]["values"]["not_loads"]:
         out[f"load_floor.{pin}.not_a_load"] = dict(value=True, sense="equal")
+    out["j1_case.ACC_A"] = dict(value=five_volt.ACC_A, sense="min")
+    for plug, row in rail_case.allowances().items():
+        for k, v in row.items():
+            out[f"rail_case.{plug} V.{k}"] = dict(value=v, sense="min" if k in ("budget_W", "floor_V") else "max")
     for k in ("NO_ROW_MM", "INDUCTOR_QFN_MM"):
         out[f"assembly.{k.lower()}"] = dict(value=getattr(assembly, k), sense="min")
     for code, row in assembly.bodies().items():

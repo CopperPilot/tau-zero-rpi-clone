@@ -17,25 +17,21 @@ CFG = json.loads(make_critical.OUT.read_text())
 OLD = json.loads(limits.BASELINE.read_text())
 
 
-# Draft rows D4 and D5 of docs/WAIVERS.md. limits.py fails on them until they stand as numbered rows in the first table.
-OPEN = {f"load_floor.{p}.min_V" for p in ("J1.1", "J1.12", "J1.23", "DP40.2", "DP40.4")} | {"supply.rail_floor_V"} | {
-    f"dc_drop.5 V {p}.available_mV" for p in ("J1.1", "J1.12", "J1.23", "DP40.2", "DP40.4")}
-
-
 def failing(now, *gone):
-    """What an edit adds to the open rows above."""
-    known = limits.failures(OLD, limits.current())
-    return [r for r in limits.failures(OLD, now, *gone) if r not in known]
+    """What an edit breaks. The board itself has no open row."""
+    return limits.failures(OLD, now, *gone)
 
 
 def test_no_limit_is_looser_without_a_waiver():
-    assert {r[0] for r in limits.failures(OLD, limits.current())} == OPEN - limits.waived().keys()
+    assert not limits.failures(OLD, limits.current())
 
 
 def test_the_old_limit_of_the_5v_pins_is_in_the_baseline():
     assert OLD["supply.rail_floor_V"]["value"] == 4.75
-    assert all(OLD[n]["value"] == 4.75 for n in OPEN if n.startswith("load_floor."))
     now = limits.current()
+    for pin in ("DP40.2", "DP40.4"):
+        assert OLD[f"load_floor.{pin}.min_V"]["value"] == now[f"load_floor.{pin}.min_V"]["value"] == 4.75
+        assert now[f"dc_drop.5 V {pin}.available_mV"]["value"] <= OLD[f"dc_drop.5 V {pin}.available_mV"]["value"]
     # A rail is recorded at the value it has, so that it cannot grow back unseen.
     assert OLD["dc_drop.U8 start.available_mV"]["value"] == now["dc_drop.U8 start.available_mV"]["value"]
 
@@ -91,7 +87,7 @@ def test_only_an_accepted_row_waives_and_only_its_own_value(name, text, waives, 
 
 
 def test_the_waivers_of_this_board():
-    assert limits.waived() == {"ddr.supply_ref_ok": 1.0}
+    assert limits.waived() == {"ddr.supply_ref_ok": 1.0, "supply.rail_floor_V": 4.605}
 
 
 def profile_with(edit):
@@ -145,6 +141,10 @@ def test_one_loosened_row_among_equals_is_seen():
     (lambda d: d["dc_drop"]["cases"][0]["currents_A"]["+5V"].update({"U8.10": .1}), ("dc_load.+5V", "looser")),
     (lambda d: d["dc_drop"]["rails"]["GND"].update(pitch_mm=1.), ("dc_pitch.GND", "looser")),
     (lambda d: d["dc_drop"]["rails"]["+5V"].update(pitch_mm=.151), ("dc_pitch.+5V", "looser")),
+    (lambda d: d["dc_drop"]["rails"]["GND"]["equipotential"].append(["U1.A1", "UD1.A9"]), ("dc_drop.equipotential", "looser")),
+    (lambda d: d["dc_drop"]["rails"]["GND"]["equipotential"][0].append("U1.A1"), ("dc_drop.equipotential", "looser")),
+    (lambda d: d["dc_drop"]["rails"]["+3V3"].update(equipotential=[["L2.2", "UW1.9"]]), ("dc_drop.equipotential", "looser")),
+    (lambda d: d["dc_drop"]["rails"].update({"+5V9": {"pitch_mm": .15, "equipotential": [["X1.1", "X2.1"]]}}), ("dc_drop.equipotential", "looser")),
     (lambda d: d["dc_drop"]["rails"].pop("+3V3"), ("dc_pitch.+3V3", "gone")),
     (lambda d: d["dc_drop"]["rails"].update({"+5V9": {"pitch_mm": .5, "equipotential": []}}), ("dc_pitch.+5V9", "looser")),
     (lambda d: d["mlcc"]["parts"]["C315248"].update(rated_V=63), ("mlcc_part.C315248", "looser")),
@@ -169,6 +169,10 @@ def test_a_finer_mesh_of_the_dc_model_is_fine():
     """The pitch sets how well the DC model sees a neck. The ten-layer board had the same pitch on every rail that both boards have."""
     assert not profile_with(lambda d: [r.update(pitch_mm=.1) for r in d["dc_drop"]["rails"].values()])
     assert not profile_with(lambda d: d["dc_drop"]["rails"].update({"+5V9": {"pitch_mm": .15, "equipotential": []}}))
+
+
+def test_the_order_of_the_tied_contacts_does_not_matter():
+    assert not profile_with(lambda d: [(r["equipotential"].reverse(), [g.reverse() for g in r["equipotential"]]) for r in d["dc_drop"]["rails"].values()])
 
 
 def test_removal_list_names_only_what_is_gone():

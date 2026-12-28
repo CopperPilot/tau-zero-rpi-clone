@@ -91,7 +91,7 @@ def test_a_track_near_its_own_land():
     assert not same_net.failures([], [entry])
     assert same_net.failures([], [entry | {"gap_mm": .0999}])
     assert same_net.failures([], [entry | {"gap_mm": .095, "land": "via at (1.00, 2.00)"}])
-    for ref in ("U1.A1", "UD1.B2", "U4.C2", "U5.C2"):
+    for ref in ("U1.A1", "UD1.B2", "U4.C2", "U5.C2", "U9.C2"):
         assert not same_net.failures([], [entry | {"gap_mm": .09, "land": ref}])
         assert same_net.failures([], [entry | {"gap_mm": .089, "land": ref}])
     assert same_net.failures([], [entry | {"gap_mm": .095, "land": "U61.1"}])
@@ -99,9 +99,13 @@ def test_a_track_near_its_own_land():
 
 def test_the_bga_parts_are_those_of_the_part_screen():
     from rescope import assembly
+    from rescope.make_critical import ROOT, STEM, Design
 
+    # By part code, so that a part of the schematic counts before a layout has it.
+    code = Design(ROOT / f"hardware/{STEM}.kicad_sch").code
     shapes, _ = assembly.shapes(assembly.BOARD)
-    assert same_net.BGA == {ref for parts in shapes.values() for ref, kind, _ in parts if kind == "BGA"}
+    bga = {code[ref] for parts in shapes.values() for ref, kind, _ in parts if kind == "BGA"}
+    assert same_net.BGA == {ref for ref, c in code.items() if c in bga}
 
 
 @pytest.mark.parametrize("paths, angles", [

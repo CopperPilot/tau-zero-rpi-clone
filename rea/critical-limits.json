@@ -1679,7 +1679,7 @@
   }
  },
  "load_floors": {
-  "reference": "Lowest voltage of every load at its own pin. Each row carries its source. Decision of 28 Dec 2026: the 4.75 V floor is a USB port limit and follows the port to +5V1. The 4.40 V of the J1 and DP40 5 V pins is looser and open: draft D4 of docs/WAIVERS.md",
+  "reference": "Lowest voltage of every load at its own pin. Each row carries its source. Decision of 28 Dec 2026: the 4.75 V floor is a USB port limit and follows the port to +5V1. J1 carries two USB host ports, so its 5 V pins are on +5V1 too and keep 4.75 V. The 5 V pins of DP40 are on the same net ACC_5V and keep 4.75 V as well",
   "values": {
    "loads": {
     "TYPEC2.A4B9": {
@@ -1702,6 +1702,10 @@
      "source": "TI TPS22950 SLVSFJ2B section 7.3, VIN 1.8 to 5.5 V"
     },
     "U5.B1": {
+     "min_V": 1.8,
+     "source": "TI TPS22950 SLVSFJ2B section 7.3, VIN 1.8 to 5.5 V"
+    },
+    "U9.B1": {
      "min_V": 1.8,
      "source": "TI TPS22950 SLVSFJ2B section 7.3, VIN 1.8 to 5.5 V"
     },
@@ -1730,24 +1734,27 @@
      "source": "TI TPS63802 SLVSEU9D section 8.3: 1.8 V to start, 1.3 V after. The enable divider R52/R53 asks for more: EN threshold 1.13 V at most (section 8.5) gives 4.32 V"
     },
     "J1.1": {
-     "min_V": 4.4,
-     "source": "USB 2.0 section 7.2.2, printed p175: \"All hubs and functions must be able to provide configuration information with as little as 4.40 V at the connector end of their upstream cables. Only low-power functions need to be operational with this minimum voltage.\" Low-power is at most 100 mA (7.2.1). A function above that needs 4.75 V, so none may run from these pins. Draft D4 of docs/WAIVERS.md"
+     "min_V": 4.75,
+     "max_V": 5.25,
+     "source": "USB 2.0 section 7.2.1 and Table 7-7, printed p178: high-power port 4.75 V. J1 carries USB2 and USB3 as host ports"
     },
     "J1.12": {
-     "min_V": 4.4,
-     "source": "USB 2.0 section 7.2.2, printed p175: \"All hubs and functions must be able to provide configuration information with as little as 4.40 V at the connector end of their upstream cables. Only low-power functions need to be operational with this minimum voltage.\" Low-power is at most 100 mA (7.2.1). A function above that needs 4.75 V, so none may run from these pins. Draft D4 of docs/WAIVERS.md"
+     "min_V": 4.75,
+     "max_V": 5.25,
+     "source": "USB 2.0 section 7.2.1 and Table 7-7, printed p178: high-power port 4.75 V. J1 carries USB2 and USB3 as host ports"
     },
     "J1.23": {
-     "min_V": 4.4,
-     "source": "USB 2.0 section 7.2.2, printed p175: \"All hubs and functions must be able to provide configuration information with as little as 4.40 V at the connector end of their upstream cables. Only low-power functions need to be operational with this minimum voltage.\" Low-power is at most 100 mA (7.2.1). A function above that needs 4.75 V, so none may run from these pins. Draft D4 of docs/WAIVERS.md"
+     "min_V": 4.75,
+     "max_V": 5.25,
+     "source": "USB 2.0 section 7.2.1 and Table 7-7, printed p178: high-power port 4.75 V. J1 carries USB2 and USB3 as host ports"
     },
     "DP40.2": {
-     "min_V": 4.4,
-     "source": "USB 2.0 section 7.2.2, printed p175: \"All hubs and functions must be able to provide configuration information with as little as 4.40 V at the connector end of their upstream cables. Only low-power functions need to be operational with this minimum voltage.\" Low-power is at most 100 mA (7.2.1). A function above that needs 4.75 V, so none may run from these pins. Draft D4 of docs/WAIVERS.md"
+     "min_V": 4.75,
+     "source": "No source sets a minimum for the 5 V pins of a Pi-type header. 4.75 V is kept, decision of 28 Dec 2026: it is the floor these pins had, and that of the host ports on J1, which share the net (USB 2.0 Table 7-7, printed p178)"
     },
     "DP40.4": {
-     "min_V": 4.4,
-     "source": "USB 2.0 section 7.2.2, printed p175: \"All hubs and functions must be able to provide configuration information with as little as 4.40 V at the connector end of their upstream cables. Only low-power functions need to be operational with this minimum voltage.\" Low-power is at most 100 mA (7.2.1). A function above that needs 4.75 V, so none may run from these pins. Draft D4 of docs/WAIVERS.md"
+     "min_V": 4.75,
+     "source": "No source sets a minimum for the 5 V pins of a Pi-type header. 4.75 V is kept, decision of 28 Dec 2026: it is the floor these pins had, and that of the host ports on J1, which share the net (USB 2.0 Table 7-7, printed p178)"
     }
    },
    "not_loads": {
@@ -1757,6 +1764,8 @@
     "U8.6": "Source of +5V1",
     "U4.B2": "Source of USB1_VBUS",
     "U5.B2": "Source of HDMI_5V",
+    "U9.B2": "Source of ACC_5V",
+    "U9.A1": "Enable of U9, tied to its VIN. TI TPS22950 SLVSFJ2B section 7.3: high from 1 V, at most 5.5 V",
     "ED2.1": "Clamp, no supply function. Its stand-off voltage is a maximum",
     "ED8.1": "Clamp, no supply function. Its stand-off voltage is a maximum",
     "ED11.5": "Clamp, no supply function. Its stand-off voltage is a maximum",
