@@ -147,6 +147,8 @@ Applied on branch fab/schematic. List and reasons: [electrical/CHANGES.md](fab/e
 
 - 28 Dec: M's agent reports: converter and J1 limiter placed on the unrouted base `m1/best_base/n6d` (ba53433): DRC 0, parity 0, part gaps 0. U9 -> DP40.2/.4 fits on In1 along the south edge, about 41 mV at 0.52 A of 165 (hand estimate). k12, still without U9: 55 open (power 4, critical 7, low speed 44), 0 DRC errors; not scored by the orchestrator. CC4 moves to the accessory net with C3, so the eastern +5V pour can go.
 
+- 28 Dec: `fab/sch-5v` e53fc5e: DP40.2/.4, C3 and CC4 on ACC_5V behind U9 with J1; 4.915 V at the pins before copper (TOOL2, calculated). D4/D5 withdrawn. Decisions: (1) `supply.rail_floor_V` 4.75 -> 4.374 V as a **numbered waiver, conditional** on a data-sheet table of every load left on +5V and on U8 and the eFuse holding full load at that voltage; the 4.75 V came from USB loads that are no longer on +5V. (2) Two 20 mV rows to DP40 dropped (own split, no source, never in the baseline); J1 and DP40 are judged by three solved full-load cases against 4.75 V. M syncs e53fc5e. Next: baseline, independent review, merge.
+
 ## Schematic findings
 - Applied and merged: Y3 supply slowed with RW22 10k + CW27 1 uF on net WL_LPO_VCC (Epson fastest rise 1 ms/V, +3V3 gives 0.36); CW23 -> 22 uF 10 V C86295; Y3 and RE2 maker lands. Boards must re-sync these.
 - OPEN: 5 W load case fails at 150 mOhm (4.716 V against 4.75 V). A 1008 MHz / 0.95 V CPU cap passes by about 4 mV, but not with every load at peak. Needs a firmware cap (not implemented) and a decision on simultaneous loads.
