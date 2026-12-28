@@ -185,6 +185,8 @@ Applied on branch fab/schematic. List and reasons: [electrical/CHANGES.md](fab/e
 
 - 28 Dec 18:35: after independent review **merged firmware 1615fcd** (pin-check regression closed: 0 errors) and **fab/docs-6l** (README and 80-item checklist; R1.05 set back to partly done, via-in-pad margins are open). `fab/parts-6l` refused: its J1 section describes the old 5 V design and some PASS rows have no source; back with the auditor. Follow-up with the firmware agent: the pin check does not notice 5 V on a 3.3 V accessory pin (J1.9, DP40.1), wrong regulator voltages, or enables tied to GND.
 
+- 28 Dec 19:00: **fab/parts-6l merged** after two reviews: no open part fault. HDMI1 pin functions closed (HDMI 1.3a Table 4-3, 19 of 19). Still to close in the assembly preview: J1 contact side and pin-1 end, DP40 numbering, polarity of D1, D2, D17, CP26. Q4/Q5 2SK3018 is stamped "Not Recommended for New Designs" but 54791 are in stock; kept for this build.
+
 ## Schematic findings
 - Applied and merged: Y3 supply slowed with RW22 10k + CW27 1 uF on net WL_LPO_VCC (Epson fastest rise 1 ms/V, +3V3 gives 0.36); CW23 -> 22 uF 10 V C86295; Y3 and RE2 maker lands. Boards must re-sync these.
 - OPEN: 5 W load case fails at 150 mOhm (4.716 V against 4.75 V). A 1008 MHz / 0.95 V CPU cap passes by about 4 mV, but not with every load at peak. Needs a firmware cap (not implemented) and a decision on simultaneous loads.
