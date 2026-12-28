@@ -69,7 +69,7 @@ Idle current with SPL not running should be a few tens of mA. A hot AXP313A, U6 
 
 | When | Look for | Stop |
 |---|---|---|
-| Plug-in, at the factory voltage | One smooth rise. No restart, no steps back, no ringing that stays | The rail starts again and again: the PMIC sees an overload. Take C53 or C54 off and repeat |
+| Plug-in, at the factory voltage | One smooth rise. No restart, no steps back, no ringing that stays | The rail starts again and again: the PMIC sees an overload. Take C53 or C54 off and repeat. With limits for VDD_SYS: 11.12 |
 | First SPL run | Overshoot when the voltage changes | VDD_CPU over 1.1 V or VDD_SYS over 0.99 V (H616 data sheet p35) |
 | Load step: under Linux start and stop four busy loops together (`for i in 1 2 3 4; do while :; do :; done & done`, then `kill $(jobs -p)`) | Dip, overshoot, and that it settles | VDD_CPU or VDD_SYS under 0.81 V, or an oscillation that does not die out |
 
@@ -403,6 +403,26 @@ TABLES section 8 row 16. Waiver 17 is checked here too (voltage at J1).
 - **Stop:** 2.29 A, 105 C at U2, 120 C at U8, or a voltage under its limit. Lower the accessory budget in README and below before anybody uses the board.
 - **Source:** current: lowest limit of U6, 2.299 A (E p9, p30). +5V: waiver 10. J1: USB 2.0 7.2.1. U2: 125 C (X p16) less 12.32 C/W (X p10) x 1.6 W. U8: 125 C (K p5) less 5 C for the junction and the thermocouple.
 
+### 11.12 Start and load step of VDD_SYS with C54
+
+TABLES section 2d. X-Powers gives no largest capacitance and no soft-start time. Do it with the C54 that is fitted, 22 or 47 uF.
+- **Instrument:** oscilloscope at 20 MHz bandwidth, 10x probe, ground spring, at C54. Channel 2 on +5V (TP2).
+- **Method:** start: 20 plug-ins, single shot, 100 ms. Load step: under Linux, GPU off, start and stop `memtester 200M` and four busy loops together (section 1) 100 times, 1 s on and 1 s off, DC coupled, lowest and highest value held. Ripple: AC coupled, all loads.
+- **Pass, start:** 20 of 20 starts rise once, without a step back, from 10 to 90 % in at most **2 ms**, overshoot under **0.99 V**.
+- **Pass, load:** always **0.81 to 0.99 V**, ripple at most **90 mV** peak to peak.
+- **Stop:** the rail falls and starts again, or leaves 0.81 to 0.99 V. Fit the 22 uF part (C59461) at C54 and repeat. The GPU stays off with it.
+- **Source:** H p35 for the voltage, G p9 for the ripple. 2 ms is our choice: the shortest start step of the PMIC (X p18), so the rail is up before the next one starts. X p26 names only the lowest capacitance, 10 uF.
+
+### 11.13 Restart after a short loss of power
+
+For checklist R4.04. X-Powers does not publish how the AXP313A starts again after an undervoltage or a bad plug contact.
+- **Instrument:** bench supply, 5.0 V and 3 A, with a MOSFET switch in the positive lead driven by a pulse generator. 4-channel oscilloscope.
+- **Method:** SD card out, board idle in the U-Boot console. Channels: +5V (TP2), VDD_SYS (TP8), +3V3 (TP3), RESET (RS1.2); once more with +1V35 (TP6) and +1V8 (TP5). Break the supply for **1, 10, 30, 100, 300 and 1000 ms**, 10 times each. Then let it rise from 0 to 5 V in 1 s, 10 times.
+- **Pass:** 60 of 60 breaks and 10 of 10 slow rises: within **1 s** after the supply is back every rail is inside section 1 and RESET is high, or the board never stopped. If it stopped, RESET rises at least **8 ms** after the last rail. TP6 never over **1.45 V**.
+- **If not:** pull the plug for 10 s and start again, 10 of 10. If that works, README must say so: "after a loss of power wait 10 s".
+- **Stop:** TP6 over 1.45 V, or no start after 10 s without power. No order of more boards before the cause is known.
+- **Source:** H p55 (8 ms), DCDC3.md (1.45 V). 1 s and the lengths of the breaks are our choice: U6 tries again after 110 ms (E p11), its ramp takes up to 26 ms (STARTUP.md), the PMIC at most 3 x 32 + 32 ms (X p15, p18).
+
 ## FPC connector J1 (24 contacts, 0.5 mm, 0.4 A per contact)
 
 | Pin | Net | Pin | Net | Pin | Net |
@@ -442,7 +462,8 @@ Tabs 25 and 26 are GND.
 - **Nothing on the board enforces this budget.** Above it U6 may reach its limit (2.30 to 2.96 A, by part). It then holds the current, +5V falls, U6 heats up,
   switches off and tries again after about 0.1 s (TI SLVSFC9C). The whole board loses power and resets, and a write to the SD card may be lost.
 - **3.3 V pins of J1 and DP40 together: at most 0.17 A (0.73 W).** The heat of U3 sets this: 170 C/W and 125 C (Silergy p2) in 50 C air allow 0.441 W of loss, at 85 % efficiency 2.50 W out or 0.74 A, and the board itself
-  takes 0.57 A. The typical efficiency is 94 %. Nothing enforces the limit. The earlier limit of 0.67 A held only up to 47 C. Numbers: `docs/fab/electrical/TABLES.md` section 1a.
+  takes 0.57 A. The typical efficiency is 94 %. Nothing enforces the limit, these pins have no switch. **A short on one of them turns U3 off for good** (SY8089, latch-off under 40 % of the output, Silergy p7): Wi-Fi, SD card, flash and the TYPEC2 control lose their supply, a write to the SD card may be lost.
+  Remove the short and pull the plug at TYPEC1; SW1 does not bring U3 back. An overload that is no short is not stopped either: U3 can give over 3.5 A (p4), the contact J1.9 carries 0.4 A. The earlier limit of 0.67 A held only up to 47 C. Numbers: `docs/fab/electrical/TABLES.md` section 1a.
   Calculated with `tools/rescope/five_volt.py` not measured. The margin to the lowest eFuse limit is 0.024 A at the worst row, 5.1 V, and 0.012 A there if U8 regulates 1.6 % high, 0.007 A at 2.0 %.
   Between two rows use the lower one.
 - **Voltage at pins 1, 12 and 23, and at DP40 pins 2 and 4: at least 4.75 V** (USB 2.0 7.2.1, host port. For the header no source sets a minimum, it keeps the same). They run from +5V1, the output of U8, through the switch U9: 4.91 to 5.20 V before the copper.

@@ -57,6 +57,7 @@ TYPEC2, J1 and the header share one budget, 5 V and 3.3 V pins together. It is *
 - **The board does not enforce this budget.** Above it the input eFuse can trip: the whole board resets, and a write to the SD card may be lost.
 - **The 3.3 V pins of J1 and the header together: at most 0.17 A** (0.73 W of the budget), in air up to 50 °C. More can overheat the 3.3 V converter. Calculated, not measured.
 - **A short on an accessory can reset the board** while it is busy. No part of the board is overloaded by it, but a write to the SD card may be lost.
+- **A short on a 3.3 V pin of J1 or the header stops the board** (Wi-Fi, SD card and more lose their supply), and a write to the SD card may be lost. It stays that way until you remove the short and pull the power plug. The RESET button does not help. These pins have no current limit of their own.
 - A USB device that is plugged in behind an adapter which is already on TYPEC2 can interrupt the 5 V of HDMI, J1 and the header for some 10 µs. Plug the device into the adapter first.
 - The input is protected against static discharge, not against a surge of more than 1 A, for example from lightning on the mains or a faulty supply.
 - J1 cannot supply two USB ports at 500 mA each. Use a hub with its own supply, which must not feed power back.

@@ -48,7 +48,8 @@ def test_a_moved_row_links_to_its_step(row, step):
     assert link in rows_of_section_8()[row] and f"TABLES section 8 row {row}." in step_text(step)
 
 
-@pytest.mark.parametrize("step", STEPS.values())
+# Steps that no R9 item names yet: 11.12 for C54, 11.13 is a question to the owner (TABLES.md section 8)
+@pytest.mark.parametrize("step", [*STEPS.values(), "11.12", "11.13"])
 def test_a_step_has_method_instrument_limit_and_source(step):
     text = step_text(step)
     for name in ("Instrument", "Method", "Source"):
@@ -118,3 +119,11 @@ def test_the_waivers_point_to_steps_that_exist():
     for step in set(re.findall(r"BRINGUP\.md section (11\.\d+)", WAIVERS)):
         assert heading(step), step
     assert "BRINGUP.md section 11.1)" in WAIVERS or "BRINGUP.md section 11.1 " in WAIVERS
+
+
+def test_the_questions_for_the_owner_are_open_and_link_to_a_step():
+    text = TABLES[TABLES.index("**Asked of the owner: move to R9?**"):TABLES.index("### Waivers")]
+    for step in ("11.2", "11.11", "11.13"):
+        assert f"BRINGUP.md {step}](../../../firmware/BRINGUP.md#{anchor(step)})" in text
+    assert f"BRINGUP.md 11.12](../../../firmware/BRINGUP.md#{anchor('11.12')})" in TABLES
+    assert not re.search(r"R9\.\d+ .*11\.1[23]\]", CHECKLIST)
