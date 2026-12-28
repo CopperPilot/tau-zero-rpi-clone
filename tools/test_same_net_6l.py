@@ -1,4 +1,6 @@
 """JLCPCB's 0.25 mm between parallel runs of one net, on this board and on planted runs."""
+import math
+
 import pytest
 
 from rescope import same_net
@@ -19,6 +21,15 @@ CASES = {  # name: (expected gap or None, layer, paths). All in 0.1 mm tracks of
     "end facing an end": (.2, "F.Cu", [[(0, 0), (1, 0)], [(1.3, 0), (2, 0)]]),
     "one short fold": (.15, "F.Cu", [[(0, 0), (1, 0), (1, .5), (1.25, .5), (1.25, 0), (2.25, 0)]]),
     "turning back over a short piece": (.1, "F.Cu", [[(0, 0), (2, 0), (2, .2), (0, 1)]]),
+    # Runs cut into pieces of 0.04 mm, shorter than the shortest piece the first version looked at.
+    "two tracks in short pieces": (.2, "F.Cu", [[(0, .04 * k) for k in range(51)], [(.3, .04 * k) for k in range(51)]]),
+    "a meander leg in short pieces": (.2, "B.Cu", [[*((0, .04 * k) for k in range(51)), *((.3, 2 - .04 * k) for k in range(51))]]),
+    "short pieces that wave by 2 um": (.2, "F.Cu", [[(.002 * (k % 2), .04 * k) for k in range(51)], [(.3 + .002 * (k % 2), .04 * k) for k in range(51)]]),
+    "a long track beside short pieces": (.15, "In2.Cu", [[(0, 0), (0, 2)], [(.25, .04 * k) for k in range(51)]]),
+    "pieces with one of zero length": (.2, "F.Cu", [[(0, 0), (0, 1), (0, 1), (0, 2)], [(.3, 0), (.3, 1), (.3, 1), (.3, 2)]]),
+    "half circle of short pieces": (.2, "F.Cu", [[(0, 0), (0, 1), *((.15 - .15 * math.cos(math.pi * k / 12), 1 + .15 * math.sin(math.pi * k / 12)) for k in range(1, 12)), (.3, 1), (.3, 0)]]),
+    "straight track in short pieces": (None, "F.Cu", [[(.04 * k, 0) for k in range(51)]]),
+    "right angle in short pieces": (None, "F.Cu", [[*((.04 * k, 0) for k in range(26)), *((1, .04 * k) for k in range(1, 26))]]),
     "right angle": (None, "F.Cu", [[(0, 0), (1, 0), (1, 1)]]),
     "sharp corner, directly joined": (None, "F.Cu", [[(0, 0), (2, 0), (0, 1)]]),
     "the same corner with one leg in two pieces": (None, "F.Cu", [[(0, 0), (1.8, 0), (2, 0), (0, 1)]]),
@@ -50,7 +61,7 @@ def test_planted_tracks(planted, name):
     runs = [r for r in planted if 5 * k - 1 < r["at"][1] < 5 * k + 3]
     assert bool(runs) == (gap is not None), runs
     if runs:
-        assert {r["layer"] for r in runs} == {layer} and gap - 1e-4 <= min(r["gap_mm"] for r in runs) < gap + .05
+        assert {r["layer"] for r in runs} == {layer} and gap - .002 <= min(r["gap_mm"] for r in runs) < gap + .05
 
 
 def test_a_track_near_its_own_land():

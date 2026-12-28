@@ -32,6 +32,31 @@ def test_a_loosened_limit_is_seen(name, value):
     assert limits.failures(OLD, now) == [(name, OLD[name]["value"], value, "looser")]
 
 
+def test_only_accepted_rows_waive(tmp_path, monkeypatch):
+    """A draft, a row without a number and a name outside the Limit column used to count as a waiver."""
+    text = (limits.ROOT / "docs/WAIVERS.md").read_text()
+    name = "supply.bus_floor_V"
+    now = limits.current()
+    now[name] = {**now[name], "value": 4.4}
+    accepted, drafts = text.split("## Drafts, NOT applied")
+    last = accepted.rstrip().split("\n\n")
+    table = next(k for k, block in enumerate(last) if block.startswith("| # |"))
+    row = "| {} | %s | 4.75 | 4.4 | {} | x | x |" % "{}"
+
+    def planted(accepted_row="", draft_row=""):
+        blocks = [*last[:table], last[table] + accepted_row, *last[table + 1:]]
+        (tmp_path / "docs").mkdir(exist_ok=True)
+        (tmp_path / "docs/WAIVERS.md").write_text("\n\n".join(blocks) + "\n\n## Drafts, NOT applied" + drafts.rstrip() + draft_row + "\n")
+        return [r[0] for r in limits.failures(OLD, now)]
+
+    monkeypatch.setattr(limits, "ROOT", tmp_path)
+    assert planted(draft_row="\n" + row.format("D2", f"`{name}`", "x")) == [name]
+    assert planted(draft_row="\n" + row.format("10", f"`{name}`", "x")) == [name]
+    assert planted(accepted_row="\n" + row.format("D2", f"`{name}`", "x")) == [name]
+    assert planted(accepted_row="\n" + row.format("10", "Something else", f"`{name}`")) == [name]
+    assert planted(accepted_row="\n" + row.format("10", f"The floor (`{name}`)", "x")) == []
+
+
 def profile_with(edit):
     changed = json.loads(json.dumps(CFG))
     edit(changed)
@@ -58,6 +83,34 @@ def test_one_loosened_row_among_equals_is_seen():
     assert profile_with(lambda d: d["groups"][3]["nets"].remove("DDR_A7")) == [("groups.DDR_CA.DDR_A7", "gone")]
     with pytest.raises(ValueError, match="twice"):
         profile_with(lambda d: d["usb"].append(d["usb"][0]))
+
+
+@pytest.mark.parametrize("edit, row", [
+    (lambda d: d["supply"].update(limit_A=9), ("supply.limit_A", "looser")),
+    (lambda d: d["supply"].update(source_V=6), ("supply.source_V", "looser")),
+    (lambda d: d["land_patterns"].pop("Epson TG-3541CE"), ("lands.Epson TG-3541CE", "gone")),
+    (lambda d: d["land_patterns"]["Yageo RC0201"]["lands"]["1"].update(size=[.2, .2]), ("lands.Yageo RC0201", "looser")),
+    (lambda d: d["land_patterns"]["Yageo RC0201"].update(tolerance_mm=.025), ("lands.Yageo RC0201", "looser")),
+    (lambda d: d["land_patterns"]["Yageo RC0201"]["parts"].pop("RE2"), ("land_part.RE2", "gone")),
+    (lambda d: d["local_routes"]["U4.C2-R45.1"].update(max_mm=11.), ("local_routes.U4.C2-R45.1.max_mm", "looser")),
+    (lambda d: d["local_routes"].pop("U4.C2-R45.1"), ("local_routes.U4.C2-R45.1.max_mm", "gone")),
+    (lambda d: d["clamps"].update(max_contact_mm=50.), ("clamps.max_contact_mm", "looser")),
+    (lambda d: d["clamps"].update(max_return_mm=10.), ("clamps.max_return_mm", "looser")),
+    (lambda d: d["clamps"]["branches"].popitem(), ("clamps./Dual USB-C Power and Data, Status LEDs/TYPEC2_CC2", "gone")),
+    (lambda d: d.update(clamps={}), ("clamps.max_contact_mm", "gone")),
+    (lambda d: d["plane_paths"]["DP40_15_16"].update(min_width_mm=.03), ("plane_paths.DP40_15_16.min_width_mm", "looser")),
+    (lambda d: d["plane_paths"]["DP40_15_16"].update(net="GND"), ("plane_paths.DP40_15_16.net", "looser")),
+    (lambda d: d.update(plane_paths={}), ("plane_paths.CS13_1V8.min_width_mm", "gone")),
+    (lambda d: d["protection"]["switches"]["U6"].update(gain_A=33.), ("protection.U6.gain_A", "looser")),
+    (lambda d: d["package_keepouts"].pop("TF1"), ("package_keepouts.TF1", "gone")),
+    (lambda d: d["bodies"]["C12"].update(size_mm=[.1, .1]), ("body.C12", "looser")),
+    (lambda d: d["dc_drop"]["cases"][0]["currents_A"]["+5V"].update({"U4.B1": .1}), ("dc_load.+5V", "looser")),
+    (lambda d: d["mlcc"]["parts"]["C15525"].update(rated_V=63), ("mlcc_part.C15525", "looser")),
+    (lambda d: d["clock_paths"]["WL_LPO"]["error_ppm"].update(stability=0), ("clock.model", "looser")),
+    (lambda d: d["pin_tables"].popitem(), None)])
+def test_every_section_of_the_profile_is_watched(edit, row):
+    found = profile_with(edit)
+    assert found if row is None else row in found, found
 
 
 def test_a_new_ball_or_part_is_held_to_its_family():

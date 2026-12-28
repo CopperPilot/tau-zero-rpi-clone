@@ -51,9 +51,31 @@ def unreviewed(pairs):
 
 
 def test_only_reviewed_pairs_may_be_under_the_table():
-    row = dict(refs=["LP1", "U2"], gap_mm=.3, recommended_mm=1.0)
+    row = dict(refs=["LP2", "U2"], gap_mm=.3, recommended_mm=1.0)
     assert not unreviewed([row])
     assert unreviewed([row | {"gap_mm": .24}]) and unreviewed([row | {"refs": ["R44", "U4"]}])
+    cluster = dict(refs=["U1", "UD1"], gap_mm=1.985, recommended_mm=2.0)
+    assert not unreviewed([cluster]) and unreviewed([cluster | {"gap_mm": 1.97}])
+
+
+def test_listed_pairs_quote_the_row_of_their_own_packages():
+    """0.25 mm, chip 1206 to a smaller chip, used to stand as JLCPCB's figure for chips beside a QFN or BGA."""
+    from rea_hardware import smd_spacing
+    from rea_hardware.gates import critical
+
+    root = Path(__file__).resolve().parents[1]
+    cfg = critical.Design.model_validate_json((root / "rea/critical.json").read_text())
+    sides, _ = smd_spacing.body_shapes(next((root / "hardware").glob("*.kicad_pcb")), sizes={k: v.size_mm for k, v in cfg.bodies.items()},
+                                       classes={k: v.spacing_class for k, v in cfg.bodies.items() if v.spacing_class}, problems=[])
+    package = {ref: kind for parts in sides.values() for ref, kind, _ in parts}
+    groups = json.loads((root / "rea/assembly-pairs.json").read_text())["groups"]
+    for g in groups:
+        for a, b in g["pairs"]:
+            assert g["jlcpcb_recommends_mm"] == smd_spacing._minimum(package[a], package[b]) > g["minimum_mm"], (a, b)
+    # Independent review, 28 Dec 2026: only these. Every other pair moves apart.
+    assert {tuple(p): g["minimum_mm"] for g in groups for p in g["pairs"]} == {
+        **dict.fromkeys([("LP2", "U2"), ("LP3", "U2"), ("LW1", "UW1"), ("CW22", "UW1"), ("CW25", "UW1"), ("CW20", "UW1"), ("RW20", "UW1")], .25),
+        ("U1", "UD1"): 1.98}
 
 
 def test_typec_retention_slots_and_mask_spacing():
