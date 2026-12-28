@@ -93,6 +93,27 @@ def test_only_an_accepted_row_waives_and_only_its_own_value(name, text, waives, 
     assert ("supply.rail_floor_V" not in {r[0] for r in limits.failures(OLD, now)}) == waives
 
 
+@pytest.mark.parametrize("name, stated, value", [
+    ("supply.rail_floor_V", "`[10]`", None), ("supply.rail_floor_V", "10-20", None), ("supply.rail_floor_V", "`10-20`", None), ("supply.rail_floor_V", "`[4.4`", None),
+    ("supply.rail_floor_V", "`[4.4, ]`", None), ("supply.rail_floor_V", ".5", None), ("supply.rail_floor_V", "-", None), ("supply.rail_floor_V", "4.4 to 4.5", None),
+    ("supply.rail_floor_V", "`4.4` or `4.5`", None), ("supply.rail_floor_V", "9" * 400, None), ("h616.single_gap_widths", "`[1, 2]`", None), ("supply.rail_floor_V", "4.4", 4.4),
+    ("INSIDE", "`[1, 2]`", [1, 2]), ("INSIDE", "`[1]`", None), ("INSIDE", "1", None), ("INSIDE", "`[NaN, NaN]`", None), ("INSIDE", '`["1", "2"]`', None)])
+def test_a_value_that_is_none_waives_nothing_and_says_so(name, stated, value, tmp_path, monkeypatch, capsys):
+    name = next(k for k, v in OLD.items() if v["sense"] == "inside") if name == "INSIDE" else name
+    now = limits.current()
+    (tmp_path / "docs").mkdir()
+    (tmp_path / "docs/WAIVERS.md").write_text(DOC + HEAD + ROW.replace("supply.rail_floor_V", name).replace("| 4.4 |", f"| {stated} |"))
+    monkeypatch.setattr(limits, "ROOT", tmp_path)
+    assert limits.waived() == ({} if value is None else {name: value})
+    said = capsys.readouterr().err
+    assert (f"row 10 waives nothing: {name}" in said) is (value is None) and bool(said) is (value is None)
+    limits.failures(OLD, now)      # does not crash
+
+
+def test_every_row_of_the_real_file_is_understood(capsys):
+    assert limits.waived() and not capsys.readouterr().err
+
+
 def test_no_name_is_waived_by_accident_in_the_real_file():
     rows = [line for line in (limits.ROOT / "docs/WAIVERS.md").read_text().split("\n\n")[1].splitlines()[2:] if line.startswith("|")]
     accepted = [r for r in rows if r.split("|")[1].strip().endswith("ACCEPTED")]
