@@ -152,6 +152,10 @@ elif kind == "value":     # change the value of part a to b
     for c in root.find("components"):
         if c.get("ref") == a:
             c.find("value").text = b
+elif kind == "dnp":       # part a is on the schematic but not fitted
+    for c in root.find("components"):
+        if c.get("ref") == a:
+            ET.SubElement(c, "property", name="dnp")
 t.write(dst)
 PY
     out=$(run "$W/base.dtb" "$DEF" "$W/mnet.xml"); expect "$1" "$3" 1 "$out" $?
@@ -185,4 +189,32 @@ netcase "R54 470 ohm, higher limit"          "value:R54:470" "U9.C2"
 netcase "U6 input limit resistor open"       "move:RE2.1:-" "U6.9"
 netcase "+5V1 feedback divider changed"      "value:R50:150k" "U8.4"
 netcase "+3V3 feedback divider changed"      "value:R40:68k" "U3.5"
+netcase "U10 (AVCC) enable on GND"           "move:U10.4:GND" "U10.4"
+netcase "U10 enable on +5V, before VCC_PLL"   "move:U10.4:+5V" "U10.4"
+netcase "U10 enable open, its pull-up starts it" "move:U10.4:-" "U10.4"
+netcase "U10 input on GND"                   "move:U10.6:GND" "U10.6"
+netcase "U10 input back on +3V3"             "move:U10.6:+3V3" "U10.6"
+netcase "U10 output on GND"                  "move:U10.1:GND" "U10.1"
+netcase "U10 output back on +1V8"            "move:U10.1:+1V8" "U10.1"
+netcase "U10 sense on +1V8"                  "move:U10.2:+1V8" "U10.2"
+netcase "U10 ground open"                    "move:U10.3:-" "U10.3"
+netcase "AVCC ball H17 on +3V3"              "move:U1.H17:+3V3" "U1.H17"
+netcase "AC_AVCC ball D18 on +5V"            "move:U1.D18:+5V" "U1.D18"
+netcase "VCC_TV ball H20 on GND"             "move:U1.H20:GND" "U1.H20"
+netcase "AVCC ball H17 back on +1V8"         "move:U1.H17:+1V8" "U1.H17"
+netcase "VCC_PLL ball D11 on +3V3"           "move:U1.D11:+3V3" "U1.D11"
+netcase "VCC_PLL ball D12 open"              "move:U1.D12:-" "U1.D12"
+netcase "VCC_HDMI ball F18 on +3V3"          "move:U1.F18:+3V3" "U1.F18"
+netcase "VDD18_DRAM ball L14 on +1V8_AVCC"   "move:U1.L14:+1V8_AVCC" "U1.L14"
+netcase "I/O supply ball M18 on +1V8"        "move:U1.M18:+1V8" "U1.M18"
+netcase "R55 15 ohm on U10"                  "value:R55:15" "1500 ohm"
+netcase "R55 (base load of U10) open"        "move:R55.1:-" "1500 ohm"
+netcase "R55 not fitted"                     "dnp:R55:-" "1500 ohm"
+netcase "R56 (holds U10 off) open"           "move:R56.1:-" "100000 ohm"
+netcase "R56 to +3V3, a pull-up"             "move:R56.2:+3V3" "100000 ohm"
+netcase "R56 1M, too weak"                   "value:R56:1M" "100000 ohm"
+netcase "R56 not fitted"                     "dnp:R56:-" "100000 ohm"
+netcase "U10 without its output capacitors"  "value:C56:100nF" "capacitor at"
+netcase "U10 output capacitor not fitted"    "dnp:C56:-" "capacitor at"
+netcase "U10 without its input capacitor"    "move:C55.1:-" "capacitor at"
 echo; echo "$pass passed, $failn failed"; [ "$failn" = 0 ]
