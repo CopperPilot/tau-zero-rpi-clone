@@ -157,6 +157,8 @@ Applied on branch fab/schematic. List and reasons: [electrical/CHANGES.md](fab/e
 
 - 28 Dec: `fab/imp-coupling` 217103e (TOOL2) closes the escape in `impedance_table.py`; in review, not merged. By its author it refuses M's k11 and k13b for DDR_DQS0: 2.6 mm outside +/-10 %, worst about 81 ohm for 100. M told, also that TP9 is open on k13b.
 
+- 28 Dec: rea-hardware `fix/ddr-vref-test-point` 92c88a8 (TOOL2): test pad on VREF is no longer a second driver; author's suite 1121 pass, 1 known failure. Third in the reviewer's queue after `fab/sch-5v` 9a83597 and `fab/imp-coupling` 217103e. No PR yet. TOOL2 is idle; `fab/pinswap` and `fab/sch-5v-gate410` get synced after the 5 V review.
+
 ## Schematic findings
 - Applied and merged: Y3 supply slowed with RW22 10k + CW27 1 uF on net WL_LPO_VCC (Epson fastest rise 1 ms/V, +3V3 gives 0.36); CW23 -> 22 uF 10 V C86295; Y3 and RE2 maker lands. Boards must re-sync these.
 - OPEN: 5 W load case fails at 150 mOhm (4.716 V against 4.75 V). A 1008 MHz / 0.95 V CPU cap passes by about 4 mV, but not with every load at peak. Needs a firmware cap (not implemented) and a decision on simultaneous loads.
