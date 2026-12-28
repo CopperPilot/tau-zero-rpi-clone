@@ -1,160 +1,149 @@
-# Tau Zero: a 65 × 30 mm quad-core SBC with 32-bit LPDDR4, routed by CopperPilot
+# Tau Zero: a 65 × 30 mm single-board computer with Allwinner H616 and 512 MB DDR3L
 
-**[Actual trace impedances and 720 layer orders](docs/compact-radio/checks/v251/README.md)** · REA v251 · Fabrication and assembly hold
+> **Status: design in progress. Neither this board nor its firmware has ever run on hardware.** No board has been made, assembled or powered on.
+> Every electrical figure on this page is calculated from data sheets, not measured. The layout is not finished: do not order from this repository.
 
-**[H19 antenna window, RF return and JLCDFM recheck](docs/compact-radio/checks/v249/README.md)** · REA v249 · Fabrication and assembly hold
-
-**[G20 radio regulator components, copper and residual capacitance](docs/compact-radio/checks/v248/README.md)** · REA v248 · Fabrication and assembly hold
-
-**[F5 CYW43438 package exclusions and factory recheck](docs/compact-radio/checks/v247/README.md)** · REA v247 · Fabrication and assembly hold
-
-**[M19 land patterns, bypass, USB shell gaps and factory results](docs/compact-radio/checks/v246/README.md)** · REA v246 · Fabrication and assembly hold
-
-**[Previous A11 common Wi-Fi supply, sleep clock and engineering checks](docs/compact-radio/checks/v243/README.md)** · REA v243 · Fabrication and assembly hold
-
-**[Previous D16 power copper, electrical margins and factory checks](docs/compact-radio/checks/v242/README.md)** · REA v242 · Fabrication and assembly hold
-
-**[Voltage at the load, copper losses and cable allowance](docs/compact-radio/checks/v240/README.md)** · REA v240 · Fabrication and assembly hold
-
-**[Previous E1 HDMI clock, reference coverage and factory checks](docs/compact-radio/checks/v239/README.md)** · REA v239 · Fabrication and assembly hold
-
-**[Power sequencing and the Wi-Fi startup conflict](docs/compact-radio/checks/v238/README.md)** · REA v238
-
-**[Previous P8 escape and verification](docs/compact-radio/checks/v237/README.md)** · [Previous T0 placement](docs/compact-radio/checks/v235/README.md) · Fabrication and assembly hold
-
-**[Memory escape and parts estimate for five boards](docs/compact-radio/checks/v234/README.md)** · [Maximum package dimensions and clock clearance](docs/compact-radio/checks/v233/README.md) · Engineering trials
-
-**[REA v232 · drill, HDMI protection and factory trials](docs/compact-radio/checks/v232/README.md)** · Engineering hold
-
-**[Current engineering queue and power analysis](docs/compact-radio/checks/v231/README.md)** · REA v231 · Fabrication hold
-
-**[Release checklist and measured findings](docs/compact-radio/CHECKLIST.md)** · Engineering hold · REA v230 · [Previous evidence and open risks](docs/compact-radio/checks/v230/REVIEW.md)
-
-**Current HDI review.** [Placement and stack experiments](docs/compact-radio/HDI.md) supersede the earlier spacing counts.
-
-**Engineering hold.** Open the [current KiCad 10 project](hardware/tau-zero-rpi-clone.kicad_pro) with its [local libraries](hardware/). The files under `fab/` belong to the [historical design](https://github.com/CopperPilot/tau-zero-rpi-clone/tree/a1e55ef4dfc4a1b7d664b38bb2c01ec2f909c97d/hardware). Do not order them against this revision.
-
-**Preliminary factory-tool review.** See the [JLCDFM results](docs/compact-radio/JLCDFM.md) for the corrected CPL origin, rotation trial and remaining CAM questions. The earlier outline-relative CPL is superseded.
-
-**Prototype and production blocked.** The [memory escape review](docs/compact-radio/ESCAPE.md) shows how the Hynix package now clears the fixed GPIO header. KiCad and the local package comparison pass. Assembly spacing, signal integrity and power checks remain open. Run `python tools/check_memory_body.py` and both REA v238 reviews before considering release.
-
-The 65 × 30 mm, ten-layer design uses 201 top-side placements, a 2.4 GHz CYW43438 radio with Bluetooth, an onboard antenna, a 2.5 A input eFuse and a default-current USB-C host with a nominal 0.83 A limit. Assembly spacing, high-speed routing, H616 timing, RF and power validation remain open. No fabrication, assembly or bring-up has taken place.
-
-## Power
-
-Use a USB-C supply rated 3 A that holds at least 4.845 V at the TYPEC1 plug under load. The USB host port, the FPC and the 40-pin header share **2.9 W**, 5 V and
-3.3 V pins together. 1 A counts as 5.7 W on the USB port or a 5 V pin of the FPC or the header, and 4.3 W on a 3.3 V pin. A 500 mA USB device uses all of it. The board does not enforce
-this: above it the input eFuse can trip and the whole board resets. The 5 V pins of the FPC and the header share a current limiter (U9) and take at most 0.52 A together, at any plug voltage.
-
-**The board can NOT be powered through the 40-pin header.** This differs from a Raspberry Pi. The 5 V pins are outputs only. HATs that feed 5 V back (UPS, battery, PoE) are not supported: they do not start the board, and push current into its USB and HDMI supply.
-
-**Never plug a cable, a HAT or an accessory into J1 or the header while the board has power**: the limiter is too slow for that, and USB and HDMI lose their 5 V. Table and examples: [firmware/BRINGUP.md](firmware/BRINGUP.md), "FPC connector J1". Calculated, not measured.
-
-## Historical design and routing study
-
-The following images, BOM, measurements and cost estimate describe the earlier two-sided design. The [current routing log](docs/compact-radio/README.md) tracks the first-order HDI revision.
-
-![Tau Zero, 3D view](docs/images/render_iso.png)
-
-Tau Zero is a Raspberry Pi Zero-sized single-board computer: an Allwinner H616 quad-core Cortex-A53 SoC with 1 GB of
-32-bit LPDDR4 on a 65 × 30 mm, 10-layer HDI board. [CopperPilot](https://copperpilot.ai)'s agents designed it in KiCad
-10, from the schematic to the last routed net. The routing of the LPDDR4 interface is the point of this repository; the
-story is in the blog post
-[How CopperPilot routes LPDDR4, and how it knows good routing from bad](https://copperpilot.ai/blog/lpddr4-routing-pi-zero-sized-board-ai-agent).
+Values marked **TBF** depend on the final layout. They are *to be filled from the final board*.
 
 ## What is on the board
 
 | | |
 |---|---|
-| SoC | Allwinner H616, quad-core Cortex-A53 (TFBGA-284, 0.65 mm pitch; pin-compatible with H618) |
-| Memory | 1 GB LPDDR4, 32-bit (SK hynix H9HCNNN8KUMLHR-NME, FBGA-200, LCSC C2912103) |
-| Power | X-Powers AXP313A PMIC, SY8089 3.3 V buck |
-| Boot | 16 MB SPI NOR (Winbond W25Q128JV) and microSD |
-| Wireless | AP6256 Wi-Fi 5 + Bluetooth 5.0 module, U.FL antenna connector |
-| I/O | mini-HDMI, two USB-C, 40-pin GPIO header, 24-pin expansion FPC |
-| Board | 65 × 30 mm, 10 copper layers, 1.6 mm, parts on both sides |
-| Parts | 181 footprints, 176 placements (31 top, 145 bottom), 59 BOM lines, three direct LCSC availability exceptions |
+| Board | 65 × 30 mm, 6 copper layers, through vias only, JLCPCB stackup JLC06161H-1080A, nominal 1.6 mm, parts on both sides |
+| SoC | Allwinner H616, four Cortex-A53 cores. The device tree limits the clock to 1008 MHz |
+| Memory | 512 MB DDR3L, 16 bits wide: one Samsung K4B4G1646E-BYMA (4 Gbit, 256M × 16). Design clock 648 MHz (DDR3-1296). Timing on the final copper: TBF |
+| Power | USB-C input with an input eFuse, X-Powers AXP313A PMIC, SY8089 buck for 3.3 V, TPS63802 buck-boost for the regulated 5 V of the ports |
+| Wireless | AMPAK AP6212 module: Wi-Fi 802.11 b/g/n, 2.4 GHz only, and Bluetooth 4.1. Chip antenna on the board, no antenna connector. Radio range and tuning: TBF, then measured |
+| Display | Mini-HDMI. Mainline Linux and U-Boot have no HDMI driver for the H616 yet, see [Software](#software) |
+| USB | Two USB-C connectors, and two more USB 2.0 ports on J1 |
+| Storage | microSD socket and 16 MB SPI flash (Winbond W25Q128JV) |
+| Expansion | 40-pin header (pinout differs in part from a Raspberry Pi, see below) and J1, a 24-contact 0.5 mm ribbon connector |
+| Service | RESET and FEL buttons, 16 test pads (rails, UART, power-on, ground) |
+| Placement count, side of each part, part heights, pad positions | TBF |
+| Fit in a Raspberry Pi Zero case | TBF |
 
-![Top](docs/images/render_top.png)
-![Bottom](docs/images/render_bottom.png)
+### The two USB-C connectors
 
-## The LPDDR4 routing
+| | TYPEC1 | TYPEC2 |
+|---|---|---|
+| Use | **Power input**, and USB 2.0 device (USB0) | USB 2.0 host (USB1) |
+| Power | 5 V in. It has no USB Power Delivery and never supplies power | 5 V out, up to 0.5 A, within the shared budget below. Switched on only when a device is attached |
+| Good for | Supply, recovery from a PC (FEL mode), USB gadget functions | Keyboard, storage, a hub |
+| Not possible | Host mode | Powering the board, USB 3, video |
 
-All 61 DDR nets (four byte lanes of DQ/DM/DQS, the CK pair and the command/address/control group) are routed, together
-with the HDMI and USB pairs and the rest of the board.
+## Power
 
-![Before and after](docs/images/ddr_before_after.jpg)
+**Supply:** a USB-C supply rated 5.1 V and 3 A, which must hold **at least 4.845 V at the TYPEC1 plug under load** (up to 2.3 A). A 5.0 V supply works if it holds that
+voltage. Use a short cable with thick conductors. The board cannot tell a weak supply from a strong one: with a weak one it resets under load.
 
-Left: the same placement routed by FreeRouting on 6 layers; 24 of the 61 DDR nets were connected. Right: this board.
+**The board can NOT be powered through the 40-pin header.** This differs from a Raspberry Pi. The 5 V pins of the header and of J1 are outputs only.
 
-How the layers are used:
+**Do not use HATs or accessories that feed 5 V into the board** (UPS, battery, PoE, powered hubs without back-feed protection). They do not start the board, and they push current into its USB and HDMI supply. Above 6 V parts can be damaged.
 
-| Layer | Role |
-|---|---|
-| F.Cu | dog-bone fan-out under the SoC and the DRAM, short escapes |
-| In1, In4, In8 | solid GND reference planes |
-| In2 | DDR byte 3 and part of byte 0 |
-| In3 | DDR bytes 0 and 2 |
-| In5 | split power planes (1.1 V DRAM, 0.9 V core, 0.9 V system, 3.3 V) |
-| In6 | DDR byte 2 and byte 3 breakout |
-| In7 | DDR command/address bus with the CK pair coupled in the middle |
-| B.Cu | DDR byte 1, decoupling |
+**Never plug a cable, a HAT or an accessory into J1 or the header while the board has power.** The current limiter is too slow for that, and USB and HDMI lose their 5 V. Switch the board off first.
 
-![Stackup](docs/images/stackup.png)
+### Accessory budget
 
-Vias: 895 in total; 544 through, 319 blind (F.Cu–In1/In2/In3, In6/In7/In8–B.Cu), 32 buried (In3–In6), 78 inside SMD
-pads (to be filled and capped). A blind or buried via blocks only the layers it crosses, which is what freed the
-channels under the two BGAs.
+TYPEC2, J1 and the header share one budget, 5 V and 3.3 V pins together. It is **2.9 W** unless you have measured a higher voltage at the plug under load:
 
-Per-layer pictures of the DDR groups are in [`docs/images/`](docs/images/) (`layer_*.jpg`).
+| At the TYPEC1 plug, under load | Budget for all accessories | Of it at most on the 5 V pins of J1 and the header together |
+|---|---|---|
+| under 4.845 V | not supported | not supported |
+| 4.845 V | 2.9 W | 0.52 A (2.9 W) |
+| 5.0 V | 3.2 W | 0.52 A (2.9 W) |
+| 5.1 V | 3.5 W | 0.52 A (2.9 W) |
 
-## How the routing was judged
+- 1 A counts as 5.7 W on TYPEC2 or on a 5 V pin, and as 4.3 W on a 3.3 V pin. A 0.5 A USB device on TYPEC2 therefore uses the whole 2.9 W.
+- **The board does not enforce this budget.** Above it the input eFuse can trip: the whole board resets, and a write to the SD card may be lost.
+- J1 cannot supply two USB ports at 500 mA each. Use a hub with its own supply, which must not feed power back.
+- The budget assumes copper losses that the final layout has to meet. Confirmed on the final copper: TBF.
 
-CopperPilot's route-quality check measures what DDR routing should look like, with thresholds calibrated on open-source
-DDR boards that route well:
+Examples and reasons: [firmware/BRINGUP.md](firmware/BRINGUP.md), "FPC connector J1".
 
-- each byte lane runs as a ribbon on one layer (at least 70% of its copper outside the ball field);
-- every net in a lane takes the same number of vias, and no more than its ends need;
-- differential pairs stay on one layer and side by side (each half beside its partner for at least half its length);
-- no copper at angles other than 0/45/90° (at most 2% of a net), no loops or detours (a warning above 1.6× the
-  shortest octilinear path, an error above 2.5×);
-- at most two width changes along a net: neck down inside the ball field, widen once at its edge;
-- length matched with tidy meanders in a tuning zone, against the SoC vendor's delay limits.
+### Heat
 
-On this board the check still reports 39 findings (it reported 52 on the FreeRouting board, where only 24 DDR nets were
-routed at all): some lanes have less than 70% of their copper on their main layer (byte 0 is split between In2 and In3,
-byte 2 between In3 and In6), a few nets take more vias than their ends need, and 15 nets are longer than 1.6× their
-shortest path (2 of them above 2.5×). They are listed by `rea-hw route-quality`.
+By our model a sustained full load is not possible in still air without a heatsink on the SoC. The firmware slows the CPU from 60 °C and shuts down at 105 °C. Real temperatures: to be measured.
 
-## Historical limitations
+## J1, 24-contact ribbon connector
 
-See [REVIEW.md](REVIEW.md) for the review findings and the re-route's progress.
+**J1 is not compatible with the Orange Pi Zero 2W, although the connector looks alike.** Only contacts 15 to 19, 21 and 24 can carry the same signal. An Orange Pi expansion board on J1
+would connect our 5 V to its ground. Use only accessories wired to this table.
 
-- **Not built.** No board has been fabricated, assembled or powered on.
-- **No length tuning yet.** The DDR nets are routed but not length-matched: DQ-to-DQS and CA-to-CK mismatches are
-  several millimetres, far outside the LPDDR4 delay limits. Tuning is the next step.
-- **HDI fab.** The board needs stacked blind and buried vias (3+N+3-style HDI) and filled, capped via-in-pad. Not every
-  low-cost fab offers this; it costs noticeably more than a through-via 10-layer board. Estimated cost at JLCPCB:
-  [fab/QUOTE.md](fab/QUOTE.md).
-- **Impedance and decoupling.** DDR pairs are at the default width (98 to 109 ohm differential) and several decoupling
-  capacitors are too far from their balls; both are fixed in the re-route (see [REVIEW.md](REVIEW.md)).
-- **Silkscreen.** Reference designators are hidden on this dense board; use the BOM and placement file for assembly.
-- **Software.** No device tree or bring-up has been done. The H616/H618 is supported by mainline U-Boot and Linux.
-- **Historical DRC** recorded 342 warnings including tracks not centred on vias, library footprint mismatches, 17 dangling vias,
-  13 same-net vias closer than the hole-to-hole rule, 4 co-located holes (stacked blind/buried vias), 16 silk-over-copper.
+| Pin | Signal | Pin | Signal | Pin | Signal |
+|---|---|---|---|---|---|
+| 1 | **5 V out** | 9 | **3.3 V out** | 17 | PH10, infrared receiver |
+| 2 | GND | 10 | GND | 18 | PWRON |
+| 3 | USB3 D− | 11 | not connected | 19 | GND |
+| 4 | USB3 D+ | 12 | **5 V out** | 20 | not connected |
+| 5 | USB2 D− | 13 | GND | 21 | GND |
+| 6 | USB2 D+ | 14 | LRADC (1.8 V analog input) | 22 | GND |
+| 7 | GND | 15 | PC15 | 23 | **5 V out** |
+| 8 | GND | 16 | PC16 (may change: TBF) | 24 | GND |
 
-## Files and revisions
+Each contact is rated 0.4 A. Logic level of PC15, PC16 and PH10 is 3.3 V. Contact side, cable type and the pin 1 mark on the board: TBF. Check pin 1 before you plug in a cable.
+
+## 40-pin header
+
+Power, ground, the console UART and the two usual I²C and SPI positions sit where a Raspberry Pi has them. Other functions differ, and Raspberry Pi GPIO numbers and
+software overlays do not apply. All signals are 3.3 V, none tolerates 5 V.
+
+| Signal | Pin | Pin | Signal |
+|---|---|---|---|
+| 3.3 V out | 1 | 2 | 5 V out |
+| I2C1 SDA (PI8) | 3 | 4 | 5 V out |
+| I2C1 SCL (PI7) | 5 | 6 | GND |
+| PWM3 (PI13) † | 7 | 8 | UART0 TX, console |
+| GND | 9 | 10 | UART0 RX, console |
+| UART5 TX (PH2) | 11 | 12 | PI1 |
+| UART5 RX (PH3) | 13 | 14 | GND |
+| I2C0 SCL (PI5) | 15 | 16 | PWM4 (PI14) |
+| 3.3 V out | 17 | 18 | PH4 † |
+| SPI1 MOSI | 19 | 20 | GND |
+| SPI1 MISO | 21 | 22 | I2C0 SDA (PI6) |
+| SPI1 CLK | 23 | 24 | SPI1 CS0 |
+| GND | 25 | 26 | SPI1 CS1 |
+| I2C2 SDA (PI10) | 27 | 28 | I2C2 SCL (PI9) |
+| PI0 † | 29 | 30 | GND |
+| PI15 † | 31 | 32 | PWM1 (PI11) † |
+| PWM2 (PI12) | 33 | 34 | GND |
+| PI2 | 35 | 36 | PC12 |
+| PI16 † | 37 | 38 | PI4 |
+| GND | 39 | 40 | PI3 |
+
+† This signal may still change place for the routing: TBF.
+
+## Software
+
+[`firmware/`](firmware/) builds a boot image from pinned sources: Trusted Firmware-A, mainline U-Boot and a device tree for this board. It contains no Linux kernel.
+
+- The image has never been started on hardware. Memory settings, PMIC voltages and the expected boot log come from data sheets and source code.
+- **HDMI:** the image shows no picture. Armbian and LibreELEC carry H616 display patches for current kernels. They have not been built or tried for this board.
+- **Wi-Fi and Bluetooth** need a kernel with the `brcmfmac` and `hci_uart` drivers and firmware files that are not in this repository.
+- The GPU is switched off in the device tree until the current of its supply has been measured.
+- First power-up, recovery over USB and tests: [firmware/BRINGUP.md](firmware/BRINGUP.md).
+
+## Repository
 
 | Path | What |
 |---|---|
-| `hardware/` | Current top-side KiCad project with all six sheets, libraries and 3D models |
-| Historical `fab/tau-zero-rpi-clone-gerbers.zip` | Gerbers and drill files for all 10 layers, one drill file per blind/buried span |
-| Historical `fab/tau-zero-rpi-clone-bom.csv`, `-cpl.csv` | BOM with LCSC part numbers and pick-and-place (JLCPCB format) |
-| Historical `fab/tau-zero-rpi-clone.step` | 3D model of the assembled board |
-| Historical `fab/QUOTE.md` | cost estimate for 5 assembled boards at JLCPCB, line by line |
-| `REVIEW.md` | first external review: findings, fixes, measurements |
-| Historical `fab/tau-zero-rpi-clone-schematic.pdf` | schematic as PDF |
-| `docs/images/` | renders, routing pictures, charts |
+| [`hardware/`](hardware/) | KiCad 10 project. The schematic is current. **The board file is an older, unfinished layout that does not match the schematic**, until the final one replaces it: TBF |
+| [`firmware/`](firmware/) | Boot image sources, build script, pin check against the schematic, bring-up procedure |
+| [`fab/`](fab/) | **Files of the earlier ten-layer LPDDR4 board. Do not order from them.** Production files of this board: TBF |
+| [`docs/rescope/CHECKLIST.md`](docs/rescope/CHECKLIST.md) | What must be proven before an order, how, and its state |
+| [`docs/WAIVERS.md`](docs/WAIVERS.md) | Design limits that were changed, with sources and risks |
+| [`docs/fab/electrical/`](docs/fab/electrical/) | Electrical tables, changes and sources |
+| [`docs/STATE.md`](docs/STATE.md) | Work log |
+| [`rea/`](rea/), [`tools/`](tools/) | Limits and scripts of the design checks |
+
+Pictures of the board, routing figures, cost of five assembled boards: TBF.
+
+## The earlier board
+
+Until December 2026 this repository described a ten-layer board with 1 GB of LPDDR4 and blind and buried vias. It was never built either. Its
+[files](https://github.com/CopperPilot/tau-zero-rpi-clone/tree/a1e55ef4dfc4a1b7d664b38bb2c01ec2f909c97d), its [review](REVIEW.md), its
+[later engineering log](docs/compact-radio/README.md) and the pictures in `docs/images/` do not apply to this board. The article
+[How CopperPilot routes LPDDR4, and how it knows good routing from bad](https://copperpilot.ai/blog/lpddr4-routing-pi-zero-sized-board-ai-agent) is about that board.
+The change to six layers and DDR3L is explained in [docs/rescope/PLAN.md](docs/rescope/PLAN.md).
 
 ## License
 
