@@ -173,7 +173,7 @@ Effective value: Samsung's typical bias curve at the rail voltage. No tolerance,
 | **VBUS surge, TYPEC1** | ED2 PESD24VF1BL | No limit set by us | 1 A peak; U6 takes 28 V | - | - | **OPEN**: a stronger clamp was advised, not fitted |
 | USB0/1 data ESD | ED11, ED12 USBLC6-2P6 | USB 2.0 high speed | 3.5 pF max | - | D | PASS |
 | +5V back into TYPEC1 | U6 | Blocks from 22-36 mV, 10.1 uA leakage (E p9) | Blocked | - | D | PASS |
-| TYPEC2 back into +5V1 | U4 | At most 38 uA off; blocks from 44 mV or about 0.9 A on (L p7, p14) | Reaches +5V1, not +5V: U8 passes nothing back with MODE low (K p4, p13) | - | D | PASS for +5V |
+| TYPEC2 back into +5V1 | U4 | At most 38 uA off; blocks from 44 mV or about 0.9 A on (L p7, p15) | Reaches +5V1, not +5V: U8 passes nothing back with MODE low (K p4, p13) | - | D | PASS for +5V |
 | 5 V fed into J1 or the header | DP40.2, .4, J1.1, .12, .23 -> U9 -> U8.6 | as TYPEC2 | Reaches +5V1, TYPEC2 and HDMI. **Does not reach +5V and does not start the board** | Unlike a Raspberry Pi | D | Forbidden, BRINGUP.md |
 
 ## 4. Clocks, reset, boot (R5.04)
@@ -197,20 +197,45 @@ Effective value: Samsung's typical bias curve at the rail voltage. No tolerance,
 | LPO supply rise | Y3, RW22 10k, CW27 1 uF | 1-10 ms/V up to 1.6 V (O p7) | 2.3-6.2 ms/V | 1.3 ms/V | C | PASS |
 | LPO duty | Y3 | 30-70 % (A p17) | 40-60 % (O) | 10 % | D | PASS |
 
-## 5. SoC temperature at full load
-Source assumed: 5 V / 3 A USB-C into TYPEC1. H616: 27.26 C/W junction-ambient, 15.4 junction-board, 13.47 junction-case (H p57). Limit 110 C recommended, 125 C absolute (H p34-35).
-Model: SoC 2.5 W and 1.0 W elsewhere (both **assumed**), board-to-air 19 C/W (range 14-29, estimated). No measured power exists.
+## 5. SoC temperature at full load, 1008 MHz cap (R7.01, R7.04)
+Estimate from `tools/rescope/thermal.py`. **Not a simulation, not measured.** Two resistances in series: junction to board 15.4 C/W (H p57, JEDEC board), board to still air 19 C/W (14 to 29, **assumed**, `docs/rescope/thermal-v385`).
 
-| Check | Ours | Limit | Margin | Result |
-|---|---|---|---|---|
-| Junction, 25 C air, no throttling | 130 C (112-165) | 110 C | -20 C | **FAIL** |
-| Junction, 40 C air, no throttling | 145 C (128-180) | 110 C | -35 C | **FAIL** |
-| DRAM, 25 / 40 C air | Board 92 / 106 C | 85 C at normal refresh, 95 C at 2x refresh (D) | -7 / -21 C to 85 C | FAIL |
-| SoC power that holds the 70 C trip | 0.76 W at 25 C, 0.32 W at 40 C | 2.5 W assumed | - | Sustained load will throttle |
-| SoC power that holds 110 C | 1.92 W at 25 C, 1.48 W at 40 C | 2.5 W assumed | - | - |
-| Throttling configured | `cpu-supply` and the CPU OPP table are in the tau device tree; mainline has passive trips at 60/70 C and critical at 110 C | - | - | Present, untested |
+| Power | Value | Where from |
+|---|---|---|
+| CPU, four cores at 1008 MHz, 0.95 V | 0.98 W (1.13 W at 1.02 V, speed grade 4) | **Calculated**: 1.8 A of G p9 taken at 1.1 V and 1512 MHz, scaled with clock and voltage squared |
+| CPU at 480 MHz, the lowest clock | 0.42 W | as above |
+| SYS | 0 to 1.50 W | **Not published alone.** G p9 gives 1.6 A at 0.94 V with the GPU |
+| DRAM interface in the SoC | 0.53 W | **Assumed** |
+| Everything else on the board | 1.0 W, 3.0 W with radio, SD card and converters at their peak | **Assumed** |
 
-What must be true: throttling works on the first article; a heatsink or lower CPU frequency cap is used for sustained load; DRAM refresh is doubled above 85 C; SoC power is measured.
+Board / junction, radio idle, nominal case:
+
+| Case | 25 C air | 40 C air | Against 110 C (H p35) |
+|---|---|---|---|
+| 1008 MHz, SYS 0 W: the lowest possible | 73 / 96 C | 88 / 111 C | PASS at 25 C, FAIL at 40 C |
+| 1008 MHz, SYS 1.5 W: guide maximum | 101 / 148 C | 116 / 163 C | **FAIL** |
+| 480 MHz, SYS 0 W | 62 / 77 C | 77 / 92 C | PASS |
+| 480 MHz, SYS 1.5 W | 91 / 128 C | 106 / 143 C | **FAIL**: slowing the CPU would not save it |
+
+SoC power that holds a limit:
+
+| Limit | 25 C air | 40 C air |
+|---|---|---|
+| 70 C, passive trip of Linux | 0.76 W | 0.32 W |
+| 105 C, shutdown in our device tree | 1.77 W | 1.34 W |
+| 110 C, data sheet | 1.92 W | 1.48 W |
+
+| Check | Ours | Limit (source) | Result |
+|---|---|---|---|
+| Full load at 1008 MHz for a long time, no heatsink | Needs 1.5 W plus SYS. 105 C allows 1.77 W at 25 C air: SYS up to 0.26 W | 110 C (H p35) | **FAIL** for any likely SYS power. The CPU slows down from 60 C on |
+| Slowest clock still under 105 C | SYS up to 0.82 W at 25 C, 0.39 W at 40 C | 105 C | **OPEN** until SYS is measured. Above that Linux shuts the board down |
+| DRAM case temperature | Board at most 3.16 W in total at 25 C air, 2.37 W at 40 C for 85 C | 85 C with 7.8 us refresh, 95 C with 3.9 us (D p44) | **FAIL** with radio and SD at their peak |
+| **DRAM refresh** | U-Boot sets 7.8 us always (`h616_ddr3_1333.c`) and nothing on the board limits the DRAM temperature. The 105 C trip of the DDR sensor is above both limits | as above | **FAIL** above 85 C: firmware must set 3.9 us, or the DDR trip must be lower. Given to the firmware branch |
+
+**Assumptions**: still air, open board, both faces free, one board temperature, no heat through the top of the SoC, no case. A closed case is worse.
+
+**What needs the final copper**: board to air (copper coverage of the outer layers, planes under U1), junction to board (number of thermal vias at the ground balls of U1; 15.4 holds for the JEDEC board only), the hot spot between U1 and UD1, which are both on the back in the present layouts, and the distance to U2, U3 and UW1. With the final board a 2-D copper model can replace the one board temperature.
+**What needs a measurement**: SYS current (BRINGUP.md section 9), then this table is redone. A heatsink on U1 needs its own height check, because the back faces the carrier or case.
 
 ## 6. Antenna and AP6212
 Fitted: ANT1 Johanson 2450AT07A0100001T, 1.0 x 0.5 x 0.37 mm. Path: UW1.2 -> RF_LINE -> R10 0R -> ANT1.1/.4; ANT1.2/.3 GND.
@@ -267,7 +292,8 @@ Every FAIL and OPEN row above, with what closes it. The brief asks for "no open 
 | 6 | 2b 120 uF on TYPEC2 | FAIL against the hub rule | Acceptance, or a bulk capacitor behind U4 (its inrush must then fit U4's lowest limit) | **decision** |
 | 7 | 3 VBUS surge clamp ED2 | OPEN | Stronger clamp, or acceptance | decision |
 | 8 | 4 26 MHz crystal after ageing | FAIL by sum | Trim and measure on the first board; no stocked part is better | no |
-| 9 | 5 SoC temperature | FAIL without throttling | Section 5 | **decision**: heatsink or limits in the manual |
+| 9 | 5 SoC temperature | FAIL without throttling | Measured SYS current, then heatsink or stated limits | **decision** |
+| 9a | 5 DRAM refresh stays at 7.8 us above 85 C | FAIL | Firmware: 3.9 us refresh, or a lower trip of the DDR sensor | yes, firmware only |
 | 10 | 7 DDC and HPD level at a 1.8 V domain | OPEN | No published number; precedent only | decision |
 | 11 | 1b inductor resistance, LW1 value | FAIL, OPEN | Acceptance: efficiency only; LW1 by measuring the 1.35 V output | no |
 | 12 | 6 matching network, channel 13 | layout, FAIL | Measure on the first board; disable channel 13 by the country setting if needed | no |
