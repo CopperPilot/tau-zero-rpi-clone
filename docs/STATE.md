@@ -2,9 +2,10 @@
 Orchestrator workspace: `/media/NG/tau-fab/` (AGENT.md = sub-agent context, one directory per experiment, `rea/` = pinned pipeline worktree).
 Fallback tag: `fallback-84fc3205` (board A).
 
-## Current best (updated 28 Dec 07:45, opens and DRC only; scored by the orchestrator on copies)
+## Current best (updated 28 Dec 13:20, opens and DRC only; scored by the orchestrator on copies)
 | Board | Open | DRC errors | Notes |
 |---|---|---|---|
+| **BEST: M `m1/best_base/k10`** 28 Dec 13:11 (md5 83ff68ef) | **53** (power 2, other 51; DDR, HDMI, USB, SD 0) | 0 | meets the part-gap table; Q4/Q5 fixed; low speed not routed yet; 14 gate errors and 19 same-net places to fix; no U8 yet |
 | D `d1/best` 23:11 | **14** (other 13, HDMI 1) | 0 | old schematic, 3313 stackup; about 9 are dropped-feature balls (agent's count); board.ddr 57 at 18 open (agent) |
 | D synced `d1/best_sync` 28 Dec 07:06 (md5 4e69eee9) | **30** (power 3, DDR 1, other 26; HDMI, USB, SD 0) | 0 | new schematic + 1080A. Was 47 at 01:06. By the agent's notes: all USB lines 2 vias; M's DDR redraw copied on a working board, not in this file yet. Part-gap moves and gates still to do |
 | M `m1/best2` 23:15 | 35 (power 5, SD 3, HDMI 1 = SCL, other 26) | 0 | rebuilt base, 1080A widths; antenna window clear, CPU neck fixed; board.ddr 10 (agent); 640e13b schematic not synced yet. The earlier 48-open save, with all critical nets closed, is in `m1/best2/prev_48open` |
