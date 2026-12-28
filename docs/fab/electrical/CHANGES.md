@@ -57,7 +57,7 @@ B4 is the only blocker that a schematic edit alone does not close.
 ## Nice to have
 | Change | Part / value | LCSC (JLC stock) | Why |
 |---|---|---|---|
-| One more bulk capacitor on VDD_CPU | 10 uF 0402, or 22 uF 0603 | C15525 / C59461 (already on BOM) | Closer to the reference boards |
+| Bulk capacitor on VDD_CPU and on VDD_SYS, **applied 28 Dec: C53, C54** | 22 uF 6.3 V 0603 each, at the SoC end | C59461, as C41 and C43 | 52 uF nominal per rail. Allwinner's guide (p9) adds up to 50.6 uF for VDD_CPU and 48.4 uF for VDD_SYS. Before: 30 uF. No rule checks where they sit: see it on the layout |
 | RH2, RH4 -> 1.8k | 0201 1 % | Not checked | Puts DDC inside 1.5-2.0k. Total becomes about 3.3 mA with R2 applied, so R2 comes first |
 | RE2 1.33k -> **1.27k, applied 28 Dec** | RC0201DR-071K27L, Yageo, 0.5 % | C851667 (3929 on 28 Dec) | 2.63 A nominal, 2.30 to 2.96 A (11 % eFuse error, 0.5 % and 200 ppm/K resistor over 60 K). 1.33k gave 2.18 to 2.85 A. 1.21k stays rejected: up to 3.13 A, above a 3 A source. JLC has no 1 % part in this value (9 pieces of C367491, the rest 0), so the 0.5 % part is used. A 1 % part would also stay under the ceiling, at 2.98 A |
 | Stronger VBUS TVS at ED2 | Not selected | - | Present part is rated 1 A |
