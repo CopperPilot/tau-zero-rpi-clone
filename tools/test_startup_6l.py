@@ -72,3 +72,13 @@ def test_the_efficiency_that_full_load_needs(spice, percent, holds):
     peak = dict(sim.PEAK, core=sim.PEAK["core"] * 80 / percent, three=sim.PEAK["three"] * 80 / percent)
     d = spice.run(sim.deck(**dict(sim.LOW, peak=peak)), ("time", "five"))
     assert (d["five"][-1] > 4.634) == holds
+
+
+def test_an_inductor_before_u4_needs_a_diode():
+    """TABLES.md section 2c, the option of 29 Dec. TI SLVSFJ2B p5: 6 V at VIN."""
+    from rescope.choke_option import CABLE, solve
+    for cable in (*CABLE, None):
+        kw = dict(cable=cable, load_A=0 if cable else .5, dt=1e-9)
+        assert solve(**kw)["vin_V"] > 6.5 and solve(**kw, diode=True)["vin_V"] < 5.7
+    worst = solve("plugged in directly", 29, sat_A=2.2, henry=8e-6, diode=True, dt=1e-9)
+    assert .33 < worst["dip_V"] < .4 and solve("plugged in directly", 29, lag=2e-6, diode=True, dt=1e-9)["dip_V"] < .33
