@@ -107,6 +107,9 @@ Applied on branch fab/schematic. List and reasons: [electrical/CHANGES.md](fab/e
 
 - 28 Dec 11:35: **fab/checks3 a2a071d merged into fab/tau-6l** after independent re-review (includes checks2: RE2 1.27k, firmware CPU cap). On the merge: ERC 0, `limits.py` exit 0; in the limits, assembly and same-net tests 172 pass, 7 fail, the same 7 as before the merge: the board file in the repo is still old board A. Follow-ups: `dc_drop` pitch must be watched by `limits.py` (1.0 mm understates CPU drop by 10 %); sharp own-net joints are only listed and need a look on the final board; places, not runs, is the unit to report for same-net spacing. Reviewer next: fab/sch-5v and fab/impedance-table.
 
+- 28 Dec (after checks3 merge): `fab/pinswap` 85b4975 corrected, ERC 0, pin check passes (author; review pending; merges only if D wins). `fab/impedance-table` 202fcfb refuses boards with an unrouted controlled net. rea-hardware `engineering/protection-converter-410` (be9e474): v409's protection gate wrongly rejects ports fed through a converter; fixed with planted faults, not reviewed, no PR yet. With it U6's headroom is 0.125 A and U4's 0.039 A (calculated).
+- 28 Dec: part, footprint and pin audit against datasheets started with a fresh agent on 85b4975: worktree `/media/NG/tau-fab/audit`, results in `/media/NG/tau-fab/audit-work/PARTS_AUDIT.md`.
+
 ## Schematic findings
 - Applied and merged: Y3 supply slowed with RW22 10k + CW27 1 uF on net WL_LPO_VCC (Epson fastest rise 1 ms/V, +3V3 gives 0.36); CW23 -> 22 uF 10 V C86295; Y3 and RE2 maker lands. Boards must re-sync these.
 - OPEN: 5 W load case fails at 150 mOhm (4.716 V against 4.75 V). A 1008 MHz / 0.95 V CPU cap passes by about 4 mV, but not with every load at peak. Needs a firmware cap (not implemented) and a decision on simultaneous loads.
