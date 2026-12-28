@@ -123,7 +123,7 @@ software overlays do not apply. All signals are 3.3 V, none tolerates 5 V.
 
 - The image has never been started on hardware. Memory settings, PMIC voltages and the expected boot log come from data sheets and source code.
 - **HDMI:** the image shows no picture. Armbian and LibreELEC carry H616 display patches for current kernels. They have not been built or tried for this board.
-- **Wi-Fi and Bluetooth** need a kernel with the `brcmfmac` and `hci_uart` drivers and firmware files that are not in this repository.
+- **Wi-Fi and Bluetooth** need a kernel with the `brcmfmac` and `hci_uart` drivers and firmware files that are not in this repository. Bluetooth is wired over UART, and music (A2DP) goes over it. The hardware path for voice calls (SCO over PCM) is not wired. Voice over the UART (HCI) is unproven.
 - The GPU is switched off in the device tree until the current of its supply has been measured.
 - First power-up, recovery over USB and tests: [firmware/BRINGUP.md](firmware/BRINGUP.md).
 

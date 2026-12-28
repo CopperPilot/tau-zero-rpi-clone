@@ -264,6 +264,21 @@ Reasons and limits: [TABLES.md](TABLES.md). Both layouts must be synced with `to
 - **Start:** 36 uF more on +5V, and 2.2 uF of C55, which the model leaves out (under 1 %). The plug current during the ramp is 0.15 A nominal and 0.35 A at most, was 0.13 and 0.31 A.
 - **Output ripple of U3** is about 47 % higher with the smaller L2. It is not calculated further.
 
+## Bluetooth PCM dropped, 29 Dec 2026 (branch fab/no-bt-pcm)
+The nets BT_PCM_CLK, BT_PCM_SYNC, BT_PCM_DIN and BT_PCM_DOUT are gone. They were not used by the device tree or the kernel, and their tracks were needed for other signals. All eight pins carry a no-connect flag.
+
+| Net | U1 ball | H616 function (user manual p707) | UW1 pin (AP6212 sheet, PDF p14) |
+|---|---|---|---|
+| BT_PCM_CLK | B10, PG11 | H_I2S2_BCLK | 26 PCM_CLK |
+| BT_PCM_SYNC | C9, PG12 | H_I2S2_LRCK | 28 PCM_SYNC |
+| BT_PCM_DIN | C10, PG13 | H_I2S2_DOUT0 | 27 PCM_IN |
+| BT_PCM_DOUT | B9, PG14 | H_I2S2_DIN0 | 25 PCM_OUT |
+
+- **Safe open:** PG11 to PG14 reset to high impedance (H616 data sheet p23) and to "IO disable" (user manual p707, 0x7). The CYW43438 in the module pulls its PCM pins down out of reset and has a keeper (002-14796 rev *O, table 20, p58).
+- **Lost:** hardware voice audio (SCO over PCM). Music (A2DP) goes over the UART. Voice over HCI is unproven. The UART, wake and enable lines stay.
+- **Limits:** none of `rea/critical-baseline.json` named these nets, so `rea/critical-removed.json` has no row for them. The one check that goes is the 23 mm length budget of U1.B10 to UW1.26 in `tools/rescope/control_paths.py`, with its connection in `radio_connections.py`.
+- `firmware/check_pins.py` no longer excuses PG11 to PG14: wiring one of them without a device tree binding fails. Nothing in the image sources changed.
+
 ## Conditions, not schematic changes
 - Supply: a USB-C source rated 3 A that holds at least 4.845 V at the TYPEC1 plug at 2.3 A. At 4.75 V the calculated eFuse margin at full load is only 1 mA, so 4.75 V is not supported. Never feed 5 V into the header or the FPC: the board cannot be powered there.
 - Heat: unthrottled full load fails in the model (about 130 C at 25 C air). Use a heatsink or frequency cap, and measure SoC power.
