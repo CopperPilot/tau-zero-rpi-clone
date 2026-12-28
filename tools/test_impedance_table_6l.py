@@ -2,6 +2,7 @@
 import copy
 import json
 import re
+import uuid
 import zipfile
 
 import pytest
@@ -22,16 +23,31 @@ NETS = ["", "GND", "U_DP", "U_DM", "DQ0", "/radio/RF", "RST"]
 
 def segment(net, layer, w, a, b):
     return (f'(segment (start {a[0]} {a[1]}) (end {b[0]} {b[1]}) (width {w}) (layer "{layer}") (net {NETS.index(net)}) '
-            f'(uuid "{abs(hash((net, layer, w, a, b))):032x}"))')
+            f'(uuid "{uuid.uuid5(uuid.NAMESPACE_OID, repr((net, layer, w, a, b)))}"))')
+
+
+def lands(lines, also=()):
+    """One footprint per end of every routed net. ``also`` holds lands that no track reaches."""
+    ends = {}
+    for line in lines:
+        x0, y0, x1, y1 = map(float, re.search(r"start (\S+) (\S+)\) \(end (\S+) (\S+)\)", line).groups())
+        layer, net = re.search(r'layer "([^"]+)"\) \(net (\d+)', line).groups()
+        for spot in ((x0, y0), (x1, y1)):
+            ends[spot, layer, int(net)] = ends.get((spot, layer, int(net)), 0) + 1
+    # An end that two tracks share is a joint, not a land.
+    spots = [k for k, n in ends.items() if n == 1] + [((x, y), layer, NETS.index(net)) for net, layer, x, y in also]
+    return "".join(f'(footprint "x:P" (layer "F.Cu") (uuid "{i:08x}-0000-4000-8000-000000000001") (at {x} {y}) (property "Reference" "P{i}" (at 0 0) '
+                   f'(layer "F.SilkS") (uuid "{i:08x}-0000-4000-8000-000000000002")) (pad "1" smd rect (at 0 0) (size 0.08 0.08) (layers "{layer}") '
+                   f'(net {net} "{NETS[net]}") (uuid "{i:08x}-0000-4000-8000-000000000003")))' for i, ((x, y), layer, net) in enumerate(spots, 1))
 
 
 def zone(layer, x0, y0, x1, y1):
     pts = f"(pts (xy {x0} {y0}) (xy {x1} {y0}) (xy {x1} {y1}) (xy {x0} {y1}))"
-    return (f'(zone (net 1) (net_name "GND") (layer "{layer}") (uuid "{layer}{x0}{y0}") (hatch edge 0.5) (connect_pads (clearance 0.1)) (min_thickness 0.1) '
+    return (f'(zone (net 1) (net_name "GND") (layer "{layer}") (uuid "{uuid.uuid5(uuid.NAMESPACE_OID, repr((layer, x0, y0)))}") (hatch edge 0.5) (connect_pads (clearance 0.1)) (min_thickness 0.1) '
             f'(fill yes) (polygon {pts}) (filled_polygon (layer "{layer}") {pts}))')
 
 
-def board(tmp_path, usb=.12, gap=.15, dq=.1, rf_layer="F.Cu", tracks=None, prepreg=.0764, extra=""):
+def board(tmp_path, usb=.12, gap=.15, dq=.1, rf_layer="F.Cu", tracks=None, prepreg=.0764, extra="", also=()):
     step = usb + gap
     lines = tracks or [segment("U_DP", "In2.Cu", usb, (10, 10), (30, 10)), segment("U_DM", "In2.Cu", usb, (10, 10 + step), (30, 10 + step)),
                        segment("DQ0", "B.Cu", dq, (10, 20), (16, 20)), segment("DQ0", "B.Cu", .09, (16, 20), (16.4, 20)),
@@ -46,10 +62,10 @@ def board(tmp_path, usb=.12, gap=.15, dq=.1, rf_layer="F.Cu", tracks=None, prepr
     layers = "".join(f'({ids[n]} "{n}" {"power" if n in ("In1.Cu", "In3.Cu", "In4.Cu") else "signal"})' for n in COPPER) + '(25 "Edge.Cuts" user)'
     nets = "".join(f'(net {i} "{n}")' for i, n in enumerate(NETS))
     planes = "".join(zone(n, 0, 0, 50, 30) for n in ("In1.Cu", "In3.Cu", "In4.Cu"))
-    edge = '(gr_rect (start 0 0) (end 50 30) (stroke (width 0.05) (type default)) (fill no) (layer "Edge.Cuts") (uuid "e"))'
+    edge = '(gr_rect (start 0 0) (end 50 30) (stroke (width 0.05) (type default)) (fill no) (layer "Edge.Cuts") (uuid "00000000-0000-4000-8000-00000000000e"))'
     path = tmp_path / "b.kicad_pcb"
     path.write_text(f'(kicad_pcb (version 20241229) (generator "test") (general (thickness 1.6)) (paper "A4") (layers {layers}) (setup (stackup {stack})) '
-                    f'{nets} {edge} {" ".join(lines)} {planes} {extra})')
+                    f'{nets} {edge} {" ".join(lines)} {lands(lines, also)} {planes} {extra})')
     return path
 
 
@@ -95,6 +111,42 @@ def test_an_unrouted_net_stops_it(tmp_path):
         table(path, tmp_path)
     text, rows = table(path, tmp_path, draft=True)
     assert "DRAFT" in text and "MISSING" in text and "U_DP / U_DM" in text and len(rows) == 2
+
+
+GAP = [segment("U_DP", "In2.Cu", .12, (10, 10), (30, 10)), segment("U_DM", "In2.Cu", .12, (10, 10.27), (30, 10.27)),
+       segment("/radio/RF", "F.Cu", .122, (40, 5), (40, 9)), segment("DQ0", "B.Cu", .1, (10, 20), (16, 20)), segment("DQ0", "B.Cu", .1, (17, 20), (20, 20))]
+
+
+@pytest.mark.parametrize("change, net", [
+    (dict(tracks=GAP), "DQ0"),                                 # a gap in the middle, every section measured
+    (dict(also=[("DQ0", "B.Cu", 20, 20)]), "DQ0"),             # one land of a branch not reached
+    (dict(also=[("U_DM", "F.Cu", 30, 10.27)]), "U_DM"),        # track end under a land of another layer, no via
+    (dict(also=[("/radio/RF", "F.Cu", 44, 9)]), "/radio/RF"),
+])
+def test_an_open_connection_on_a_controlled_net_stops_it(tmp_path, change, net):
+    path, z = board(tmp_path, **change), tmp_path / "g.zip"
+    with zipfile.ZipFile(z, "w") as f:
+        f.writestr("b-F_Cu.gtl", "x")
+    with pytest.raises(ValueError, match=f"open connection.*{net}"):
+        table(path, tmp_path, archive=z)
+    assert not (tmp_path / "t.txt").exists() and zipfile.ZipFile(z).namelist() == ["b-F_Cu.gtl"]
+    text, _ = table(path, tmp_path, draft=True)
+    assert "DRAFT" in text and re.search(rf"OPEN.*\n.*{net}", text)
+
+
+def test_an_open_connection_elsewhere_does_not_stop_it(tmp_path):
+    text, rows = table(board(tmp_path, also=[("RST", "F.Cu", 20, 1)]), tmp_path)
+    assert len(rows) == 3 and "OPEN" not in text
+
+
+def test_a_controlled_net_with_one_land_stops_it(tmp_path):
+    """Nothing to be open against, so nothing is proven: the connectivity needs at least two lands."""
+    path = board(tmp_path)
+    data = path.read_text()
+    last = re.findall(r'\(footprint "x:P".*?\(net 4 "DQ0"\) \(uuid "[^"]+"\)\)\)', data)[-1]
+    path.write_text(data.replace(last[last.rindex('(footprint "x:P"'):], ""))
+    with pytest.raises(ValueError, match="DQ0"):
+        table(path, tmp_path)
 
 
 def test_pair_that_never_couples_stops_it(tmp_path):
