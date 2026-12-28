@@ -547,6 +547,9 @@ def base(args):
         print(f"{name}: " + (", ".join(f"{n} {k}" for k, n in check.count.items() if n) or "no findings"), flush=True)
 
     note_check("DRC and parity", lr.drc_findings(data, state), kinds=True)
+    if data["schematic_parity"]:
+        head.append(f"**Board and schematic differ in {len(data['schematic_parity'])} places. Update the board from the schematic first:** findings on the nets and parts "
+                    f"concerned count as faults, open track or not ({', '.join(sorted(state.old_nets)) or 'no nets'}; {', '.join(sorted(state.old_refs)[:12]) or 'no parts'}).")
     if data["ignored_checks"]:
         lost["DRC checks switched off"] = names(data["ignored_checks"], "key")
     for line in lr.TOOLS:

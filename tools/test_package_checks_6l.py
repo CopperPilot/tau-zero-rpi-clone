@@ -3,11 +3,13 @@ import copy
 from datetime import datetime, timezone
 import json
 from pathlib import Path
+import shutil
 import zipfile
 
 import pytest
 
 import review_package as rp
+from test_hard_constraints_6l import moved
 
 SCH = rp.ROOT / "hardware" / f"{rp.SLUG}.kicad_sch"
 WHEN = datetime(2026, 12, 28, 10, 0, tzinfo=timezone.utc)
@@ -209,3 +211,27 @@ def test_the_order_of_step_colours_does_not_matter_but_their_content_does():
     for broken in (step(faces).replace("ENDSEC", "garbage\nENDSEC"), step(faces).replace("MECHANICAL", "OTHER")):
         with pytest.raises(ValueError):
             rp.sort_step_styles(broken)
+
+
+def test_mask_webs_are_judged_on_the_zip_of_the_same_board(tmp_path):
+    """With plots of the same board the gate passes. A part that moved after the plot is what it reported for the old zip in fab/."""
+    for name in ("hardware", "rea"):
+        shutil.copytree(rp.ROOT / name, tmp_path / name)
+    pcb, plots = tmp_path / f"hardware/{rp.SLUG}.kicad_pcb", tmp_path / "plots"
+    done = rp.kicad.run_cli("pcb", "export", "gerbers", "--layers", "F.Mask,B.Mask,F.Paste,B.Paste", "-o", f"{plots}/", str(pcb))
+    assert done.returncode == 0, done.stderr
+    (tmp_path / "fab").mkdir()
+    with zipfile.ZipFile(tmp_path / f"fab/{rp.SLUG}-gerbers.zip", "w") as z:
+        for path in plots.glob("*.g*"):
+            z.write(path, path.name)
+    assert list(rp.mask_errors(tmp_path)) == []
+    pcb.write_text(moved(pcb.read_text(), "ED7", .05))
+    assert any("ED7 mask differs" in e for e in rp.mask_errors(tmp_path))
+    next((tmp_path / "fab").glob("*-gerbers.zip")).unlink()
+    assert list(rp.mask_errors(tmp_path))
+
+
+def test_a_mask_gate_that_measured_nothing_is_no_pass(tmp_path, monkeypatch):
+    for status, sides in (("SKIP", {}), ("PASS", {}), ("PASS", {"F": 1})):
+        monkeypatch.setattr(rp, "run_gates", lambda *a, **k: dict(results=[dict(status=status, findings=[], metrics=dict(mask_web=dict(sides=sides)))]))
+        assert list(rp.mask_errors(tmp_path))
