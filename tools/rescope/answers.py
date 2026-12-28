@@ -1,0 +1,183 @@
+"""The one place where a finding of a pipeline gate can be answered: by an accepted waiver, or by a measurement that shows the gate to be wrong.
+
+    PYTHONPATH=<rea-hardware>/src python tools/rescope/answers.py [workspace]        list what is in force
+
+The gates run with their own limits, and their result is shown as it is. Answers(root)(gate, where, message) says about one finding:
+    (True, why)     it does not stand
+    (False, why)    it stands, and why says what is really wrong
+    None            not judged here, it stands as the gate says
+split_critical.py asks for board.critical, release.py for GATES. A finding that no rule below knows always stands.
+
+1. Accepted waivers. limits.waived() is the only reader of docs/WAIVERS.md. LIMITS says which limit a message is about. The value that was measured
+   is compared with the value of the accepted row. Without that row, with another name or number, or as a draft, the finding stands. No waived
+   value is written in this file, in rea/spec.yaml or in the pipeline.
+2. Wrong results, each with a measurement of its own:
+   - a capacitor judged by the wrong load: decap_loads.py
+   - a hairpin "outside the ball field" of a net that has no copper outside it
+   - "0 % side by side outside the ball field" of a pair of which one half has no copper there
+   - inductors judged as chips, and parts without a package class: assembly.py has both, from the maker's bodies
+"""
+import argparse
+from functools import cached_property
+import json
+import math
+from pathlib import Path
+import re
+
+from shapely import LineString, STRtree
+import yaml
+
+from rea_hardware import decap, hispeed, routing, routing_metrics
+from rea_hardware.gates import critical
+from rea_hardware.spec import HighSpeedGroup
+
+if __package__:
+    from . import assembly, decap_loads, limits
+else:
+    import assembly
+    import decap_loads
+    import limits
+
+ROOT = Path(__file__).resolve().parents[2]
+GATES = {"board.high_speed", "board.ddr", "board.decoupling", "board.route_quality"}
+SECTION = {"[high_speed] ": "board.high_speed", "[ddr] ": "board.ddr", "[decoupling] ": "board.decoupling", "[spacing] ": "spacing", "[vendor] ": "vendor"}
+DATA, CA = "ddr.data_via_diff", "ddr.ca_via_diff"
+# (gate, message with the measured value, name of the limit). The last digit of a printed value counts against it: 10.00 mm may be 10.004
+LIMITS = [
+    ("board.high_speed", r"(?P<group>\w+): lengths spread (?P<value>[\d.]+) mm \(.*\); allowed [\d.]+ mm", "groups.{group}.tolerance_mm"),
+    ("board.ddr", r"via counts in byte - byte 1 differ by (?P<value>\d+) \(.*\)", DATA),
+    ("board.ddr", r"via counts in the CA group differ by (?P<value>\d+) \(.*\)", CA),
+    ("board.route_quality", r"via counts differ by (?P<value>\d+) inside the group: .*", {"DDR_BYTE1": DATA, "DDR_CA": CA}),
+    ("board.route_quality", r"DDR_\w+: routed length is (?P<value>[\d.]+)x the shortest octilinear path .*", {"DDR_CA": "route_quality.DDR_CA.detour"}),
+    ("board.decoupling", r"\w+ GND pad has no via contacting refilled copper within [\d.]+ mm \(nearest (?P<value>[\d.]+) mm\)", "decoupling.gnd_via_mm"),
+]
+
+
+def rounded_up(text):
+    return float(text) + (.5 * 10 ** -len(text.partition(".")[2]) if "." in text else 0)
+
+
+class Answers:
+    def __init__(self, root=ROOT, waived=None, pcb=None):
+        self.root = Path(root)
+        self.pcb = Path(pcb) if pcb else next((self.root / "hardware").glob("*.kicad_pcb"))
+        self.waived = limits.waived(self.root) if waived is None else waived
+
+    @cached_property
+    def board(self):
+        return routing.load(self.pcb, self.pcb.with_suffix(".kicad_pro"))
+
+    @cached_property
+    def loads(self):
+        return decap_loads.Loads(self.board, decap.values(self.pcb), decap_loads.netlist(next((self.root / "hardware").glob("tau-zero*.kicad_sch"))))
+
+    @cached_property
+    def pairs(self):
+        """{"P/N": (length of P and N outside the ball fields, share of it beside the other half)} with the pipeline's own functions."""
+        spec = yaml.safe_load((self.root / "rea/spec.yaml").read_text())["electrical"]["high_speed"]
+        zone, out = routing.neck_zone(routing.arrays(self.board)), {}
+        for g in map(HighSpeedGroup.model_validate, spec):
+            for pair in hispeed.pairs(hispeed.match(sorted(self.board.nets()), g.nets))[0]:
+                share = routing_metrics.spacing(self.board, list(pair), zone)
+                out["/".join(map(hispeed.bare, pair))] = [(self.outside(n), share.get(n, {}).get("share_mate_3w")) for n in pair]
+        return out
+
+    def outside(self, net):
+        """mm of track that is not fully inside a ball field. The pipeline looks at the middle of a segment only."""
+        zone = routing.neck_zone(routing.arrays(self.board))
+        return sum(t.length for t in self.board.tracks if t.net == net and not (zone(*t.a) and zone(*t.b)))
+
+    def nets(self, name):
+        return [n for n in self.board.nets() if n and hispeed.bare(n) == name]
+
+    @cached_property
+    def assembled(self):
+        """(kind of each part, True when assembly.py finds every body and no gap under its limits)"""
+        sides, missing = assembly.shapes(self.pcb)
+        return {ref: kind for parts in sides.values() for ref, kind, _ in parts}, not missing and not assembly.pairs(sides)
+
+    @cached_property
+    def gaps(self):
+        """{DDR net: smallest edge gap to a foreign track, in widths of its own track}, for the tracks the H616 screen looks at."""
+        lines = [LineString((t.a, t.b)) for t in self.board.tracks]
+        tree, out = STRtree(lines), {}
+        for i, t in enumerate(self.board.tracks):
+            if critical.h616_track_gap(t.net, "", t.w):
+                for j in tree.query(lines[i], predicate="dwithin", distance=5 * t.w + 1):
+                    q = self.board.tracks[j]
+                    if q.layer == t.layer and critical.h616_track_gap(t.net, q.net, t.w):
+                        gap = (lines[i].distance(lines[j]) - (q.w + t.w) / 2) / t.w
+                        out[t.net] = min(gap, out.get(t.net, math.inf))
+        return out
+
+    @cached_property
+    def returns(self):
+        """Largest distance from a via of a DDR net to the nearest GND via."""
+        ground = [(v.x, v.y) for v in self.board.vias if v.net == "GND"]
+        vias = [(v.x, v.y) for v in self.board.vias if v.net and hispeed.bare(v.net).startswith("DDR_")]
+        return max((min((math.dist(v, g) for g in ground), default=math.inf) for v in vias), default=math.inf)
+
+    def __call__(self, gate, where, message):
+        strict = gate == "board.critical"
+        if strict:
+            for tag, section in SECTION.items():
+                if message.startswith(tag):
+                    gate, message = section, message.removeprefix(tag)
+        return self.waiver(gate, where, message) or self.wrong(gate, message, strict)
+
+    def waiver(self, gate, where, message):
+        def allowed(name, value, ok):
+            if name in self.waived and ok(value, self.waived[name]):
+                return True, f"docs/WAIVERS.md accepts {name} {self.waived[name]:g}, measured {value:.4g}"
+
+        for on, text, name in LIMITS:
+            m = re.fullmatch(text, message)
+            if on == gate and m:
+                name = name.get(where) if isinstance(name, dict) else name.format(**m.groupdict())
+                return name and allowed(name, rounded_up(m["value"]), lambda v, most: v <= most)
+        if gate == "vendor" and message.startswith("H616 DDR 2W single / 4W pair edge spacing screen flags"):
+            pair = where.endswith(("_P", "_N")) and not where.endswith("RST_N")
+            return where in self.gaps and allowed(f"h616.{'pair' if pair else 'single'}_gap_widths", self.gaps[where], lambda v, least: v >= least)
+        if gate == "board.ddr" and re.match(r"\d+ DDR signal vias have no GND via within", message):
+            return allowed("ddr.return_via_mm", self.returns, lambda v, most: v <= most)
+        return None
+
+    def wrong(self, gate, message, strict):
+        if gate == "board.decoupling":
+            return self.loads.answer(message, decap.LIMIT_MM if strict else math.inf)
+        if gate == "board.route_quality":
+            if m := re.match(r"(\w+): \d+ hairpins \(the track turns back on itself outside a serpentine\)", message):
+                nets = self.nets(m[1])
+                if len(nets) == 1 and any(t.net == nets[0] for t in self.board.tracks) and not self.outside(nets[0]):
+                    return True, f"{m[1]} has no copper outside the ball fields, and the pipeline counts hairpins only there (routing_metrics.py, NetMetrics)"
+            if m := re.match(r"(\w+/\w+): the halves run side by side for only 0% of their length outside the ball field", message):
+                halves = self.pairs.get(m[1], ())
+                seen = [share for mm, share in halves if share is not None]
+                if len(halves) == 2 and len(seen) == 1 and seen[0] >= routing.PAIR_MIN_COUPLED:
+                    return True, f"only one half has copper outside the ball fields. {seen[0]:.0%} of it runs beside the other, at least {routing.PAIR_MIN_COUPLED:.0%}"
+        if gate == "spacing":
+            kinds, good = self.assembled
+            if m := re.match(r"Spacing unverified for \d+ unclassified SMD footprints", message):
+                return (True, "assembly.py has a body for every fitted part, and every gap passes") if good else None
+            if re.match(r"\d+ pairs below JLCPCB recommended spacing among \d+ packages", message):
+                return (True, "assembly.py passes: every pair of JLCPCB's table and the inductors, for which the table has no row") if good else None
+        return None
+
+
+def left(gate, findings, answers):
+    """(errors that stand, reasons of the others) of the findings of one gate."""
+    stand, gone = [], []
+    for f in findings:
+        if f["severity"] == "error":
+            said = answers(gate, f.get("where") or "", f["message"]) if gate in GATES else None
+            if said and said[0]:
+                gone.append(f"{f['message'][:60]}: {said[1]}")
+            else:
+                stand.append({**f, "message": f"{f['message']} ({said[1]})"} if said else f)
+    return stand, gone
+
+
+if __name__ == "__main__":
+    cli = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    cli.add_argument("workspace", nargs="?", type=Path, default=ROOT)
+    print(json.dumps(limits.waived(cli.parse_args().workspace), indent=1))

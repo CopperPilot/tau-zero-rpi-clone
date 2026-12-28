@@ -45,7 +45,7 @@ PIN = ("v411", "1413b4e6e2b55ada1dc682d3160268146438f42c")
 AUDITS = ["power_screen.py", "check_pinmaps.py", "check_hdmi_lands.py hardware", "rescope/make_critical.py --check", "rescope/limits.py",
           "rescope/load_floors.py", "rescope/j1_case.py", "rescope/rail_case.py", "rescope/process_checks.py", "rescope/ddr_limits.py",
           "rescope/data_vias.py", "rescope/ball_vias.py",
-          "rescope/same_net.py", "rescope/antenna.py", "rescope/fb_clearance.py", "rescope/u8_capacitors.py", "rescope/bulk_place.py", "rescope/assembly.py",
+          "rescope/same_net.py", "rescope/antenna.py", "rescope/fb_clearance.py", "rescope/u8_capacitors.py", "rescope/bulk_place.py", "rescope/decap_loads.py", "rescope/assembly.py",
           "rescope/usb.py", "rescope/control_paths.py", "rescope/local_power.py"]
 STUDIES = ["rescope/rf_sensitivity.py", "rescope/startup_sim.py"]  # figures without a limit: they only have to run
 SILENT = {"check_pinmaps.py"}                                      # prints only what is wrong
@@ -275,8 +275,11 @@ def drc(path, label):
     return judge
 
 
-def gates(expected, online):
-    """One row per gate of the registry. A gate that did not run, was skipped or crashed has not passed."""
+def gates(expected, online, answers=None):
+    """One row per gate of the registry. A gate that did not run, was skipped or crashed has not passed.
+    answers: rescope/answers.py, which knows the accepted waivers and the demonstrated wrong results. What it answers is counted in the row."""
+    from rescope.answers import left
+
     def judge(_, text):
         seen = {r["id"]: r for r in json.loads(text)["results"]}
         rows = []
@@ -289,13 +292,14 @@ def gates(expected, online):
                 rows.append((f"Gate {gate}", False, "did not run"))
             else:
                 r = seen[gate]
-                bad = [f["message"] for f in r["findings"] if f["severity"] == "error"]
+                stand, gone = left(gate, r["findings"], answers or (lambda *_: None))
+                bad = [f["message"] for f in stand]
                 note = [f["message"] for f in r["findings"] if f["severity"] != "error"]
-                text = f"{r['status']}, {len(bad)} errors. " + "; ".join((bad or note)[:3])
+                text = f"{r['status']}, {len(bad)} errors" + (f" left, {len(gone)} answered ({'; '.join(gone)})" if gone else "") + ". " + "; ".join((bad or note)[:3])
                 if gate in INFORMATION and r["status"] != "ERROR":  # a gate that crashed gives no result to show
                     rows.append((f"Gate {gate}", None, text.replace("PASS, 0 errors.", "nothing found."), INFORMATION[gate]))
                 else:
-                    rows.append((f"Gate {gate}", r["status"] in ("PASS", "WARN") and not bad, text))
+                    rows.append((f"Gate {gate}", (r["status"] in ("PASS", "WARN") or r["status"] == "FAIL" and bool(gone)) and not bad, text))
         return rows or [("Gates", False, "no gate ran")]
     return judge
 
@@ -536,10 +540,11 @@ def inside(args):
     rel.tool("tools/hard_constraints.py", ["--write", reports / "hard-constraints.md"], item="Hard constraints", judge=verdict)
     rel.tool("tools/mechanical_check.py", ["--write", reports / "mechanical.md"], item="3D check", judge=verdict)
 
+    from rescope.answers import Answers
     listing = "from rea_hardware.gates import select; print(*select())"
     known = subprocess.run([sys.executable, "-c", listing], capture_output=True, text=True).stdout.split()
     rel.run("Gates", [sys.executable, "-m", "rea_hardware", "gates", "--offline", "--json", "--only", ",".join(g for g in known if g not in {*ONLINE, *JUDGED, *NOT_OURS}), "."],
-            gates(known, args.online))
+            gates(known, args.online, Answers(ROOT)))
     for gate in sorted(JUDGED):
         rel.run(f"Gate {gate}", [sys.executable, "-c", GATE, gate], silent=False)
         rel.rows[-1].command = f"tools/check_design.py, gate {gate}"
@@ -663,12 +668,18 @@ def base(args):
         seen = {g["id"]: g for g in json.loads(out)["results"]}
     except (ValueError, KeyError):
         seen = {}
+    from rescope.answers import Answers, left  # not at the top: it needs the pinned pipeline, and the lines above say when it is another one
+    answers, answered = Answers(ROOT), []
     for gate in wanted or ["board"]:
         g = seen.get(gate)
         if not g or g["status"] in ("ERROR", "SKIP"):
             lost[f"Gate {gate}"] = "did not run" if not g else f"{g['status']}: " + "; ".join(f["message"] for f in g["findings"])[:200]
         else:
-            note_check(f"Gate {gate}", [f"{f['message']} {f.get('where') or ''}".strip() for f in g["findings"] if f["severity"] == "error"])
+            stand, gone = left(gate, g["findings"], answers)
+            answered += [f"{gate}: {text}" for text in gone]
+            note_check(f"Gate {gate}", [f"{f['message']} {f.get('where') or ''}".strip() for f in stand])
+    if answered:
+        head.append(f"{len(answered)} findings of the gates do not stand, by tools/rescope/answers.py: {'; '.join(answered)}.")
     code, out, err = rel.launch("Gate board.critical", [sys.executable, "-c", LEFT])
     try:
         rows = json.loads(out.splitlines()[-1])

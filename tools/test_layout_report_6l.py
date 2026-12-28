@@ -22,6 +22,8 @@ DRC = dict(unconnected_items=[item("unconnected_items", "Pad 1 [/Radio/FEED] of 
                        item("clearance", "Track [+1V8] on F.Cu", "Pad 1 [SDA] of U3 on F.Cu"), item("silk_overlap", "Segment of U1 on F.Silkscreen")],
            schematic_parity=[item("net_conflict", "Pad 1 [+5V] of R9 on B.Cu", what="Pad net (+5V) doesn't match net given by schematic (ACC_5V)"),
                              item("net_conflict", "Pad D9 [OLD_IO] of U1 on F.Cu", what="Pad net (OLD_IO) doesn't match net given by schematic (NEW_IO)"),
+                             item("net_conflict", "Pad E9 [<no net>] of U1 on F.Cu", what="Pad missing net given by schematic (NEW_PWR)"),
+                             item("net_conflict", "PTH pad E8 [<no net>] of U1", what="No corresponding pin found in schematic"),
                              item("missing_footprint", what="Missing footprint R56 (100k)")])
 
 
@@ -35,6 +37,8 @@ def state():
     ("Missing or open power connection U1.A1 to C5.1", "open"),
     ("No explicit local route found within the 4 mm search radius R7.1-U2.3", "open"),
     ("FEED has no path to the antenna", "open"),
+    ("Missing or open power connection U1.E9 to C5.1", "fault"),        # the pad has no net on the board, the schematic gives it one
+    ("Missing or open power connection U1.E8 to C5.1", "fault"),        # the schematic does not know the pad
     ("No measured route to U2.3 /Radio/FEED R7.1 to U2.3", "open"),
     ("No measured route to U3.1 SDA", "fault"),
     ("Missing or open power connection U3.1", "fault"),                    # SDA has no open connection: the finding is another one
@@ -62,7 +66,7 @@ def test_cause(state, text, kind):
 
 def test_loose_ends_are_open_only_on_an_open_net(state):
     kinds = [k for k, _ in lr.drc_findings(DRC, state)]
-    assert kinds == ["open"] * 3 + ["open", "fault", "fault", "fault"] + ["fault"] * 3
+    assert kinds == ["open"] * 3 + ["open", "fault", "fault", "fault"] + ["fault"] * 5
 
 
 def test_messages_of_every_kind_of_tool():

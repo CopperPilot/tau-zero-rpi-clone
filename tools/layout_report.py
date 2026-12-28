@@ -19,7 +19,7 @@ from xml.etree import ElementTree
 # Checks of the schematic or of exported files are left out, and so are the ones that need the network
 TOOLS = ["check_kicad.py", "check_pinmaps.py", "check_hdmi_lands.py hardware", "rescope/make_critical.py --check", "rescope/limits.py", "rescope/j1_case.py",
          "rescope/rail_case.py", "rescope/process_checks.py", "rescope/ddr_limits.py", "rescope/data_vias.py", "rescope/ball_vias.py",
-         "rescope/same_net.py", "rescope/antenna.py", "rescope/fb_clearance.py", "rescope/u8_capacitors.py", "rescope/bulk_place.py", "rescope/assembly.py", "rescope/usb.py", "rescope/control_paths.py", "rescope/local_power.py", "rescope/rf_sensitivity.py",
+         "rescope/same_net.py", "rescope/antenna.py", "rescope/fb_clearance.py", "rescope/u8_capacitors.py", "rescope/bulk_place.py", "rescope/decap_loads.py", "rescope/assembly.py", "rescope/usb.py", "rescope/control_paths.py", "rescope/local_power.py", "rescope/rf_sensitivity.py",
          "hard_constraints.py", "mechanical_check.py"]
 SCHEMATIC_ONLY = ["power_screen.py", "rescope/load_floors.py", "rescope/startup_sim.py"]
 GATES_TOO = ["kicad.models", "kicad.rules", "kicad.refs"]
@@ -33,7 +33,7 @@ TESTS = ["test_assembly_6l.py", "test_board_current.py", "test_bulk_place_6l.py"
          "test_reference.py", "test_rf_6l.py", "test_same_net_6l.py", "test_sd_protection_6l.py", "test_sections.py", "test_spec_6l.py",
          "test_startup.py", "test_stencil_6l.py", "test_transistor_positions_6l.py", "test_usb_6l.py",
          *(f"test_limits_6l.py::{t}" for t in LIMITS)]
-TESTS_NOT = ["test_ball_vias_6l.py", "test_check_design_6l.py", "test_checkpoint_6l.py", "test_data_vias_6l.py", "test_ddr_timing_6l.py", "test_five_volt_6l.py", "test_hard_constraints_6l.py",
+TESTS_NOT = ["test_answers_6l.py", "test_ball_vias_6l.py", "test_check_design_6l.py", "test_checkpoint_6l.py", "test_data_vias_6l.py", "test_ddr_timing_6l.py", "test_five_volt_6l.py", "test_hard_constraints_6l.py",
          "test_impedance_table_6l.py", "test_jlc_preview_6l.py", "test_j1_case_6l.py", "test_layout_report_6l.py", "test_load_floors_6l.py", "test_mechanical_check_6l.py",
          "test_package_checks_6l.py", "test_profile_names_6l.py", "test_rail_case_6l.py", "test_release_6l.py", "test_review_package.py",
          "test_route_limits_6l.py", "test_simple_models_6l.py", "test_startup_6l.py", "test_supply.py", "test_thermal_6l.py",
@@ -78,10 +78,12 @@ class State:
         self.open = {n for t in texts for n in re.findall(r"\[([^\]]+)\]", t)}
         self.ends = {(m[2], m[1]) for t in texts if (m := re.search(r"\[([^\]]+)\] of (\S+)", t))}
         # Parts and nets on which board and schematic differ. A finding there comes from that, not from a missing track
-        self.old_refs, self.old_nets = set(), set()
+        self.old_refs, self.old_nets, self.old_pads = set(), set(), set()
         for v in drc["schematic_parity"]:
             if v["type"] == "net_conflict":  # one pad on another net says nothing about the other pads of U1
                 self.old_nets |= set(re.findall(r"\(([^()]*(?:\([^()]*\))?[^()]*)\)", v["description"]))
+                # Also a pad without a net here, or without a pin there: no net of it could be found below
+                self.old_pads |= {f"{m[2]}.{m[1]}" for i in v["items"] if (m := re.search(r"\bpad (\S+) \[.*\] of (\S+)", i["description"], re.I))}
             else:
                 self.old_refs |= set(REF.findall(" ".join([v["description"], *(i["description"] for i in v["items"])])))
         names = {}
@@ -102,7 +104,7 @@ class State:
         if text.startswith(WHOLE):
             return "unclear"
         nets, refs = self.nets(text), set(REF.findall(text))
-        if nets & self.old_nets or refs & self.old_refs:
+        if nets & self.old_nets or refs & self.old_refs or {f"{r}.{p}" for r, p in PAD.findall(text)} & self.old_pads:
             return "fault"
         if ABSENT.search(text):
             return "unclear" if not nets or nets <= self.open and MORE.search(text) else "open" if nets <= self.open else "fault"

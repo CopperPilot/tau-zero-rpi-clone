@@ -100,7 +100,7 @@ def test_no_name_is_waived_by_accident_in_the_real_file():
 
 
 def test_the_waivers_of_this_board():
-    assert limits.waived() == {"ddr.supply_ref_ok": 1.0, "supply.rail_floor_V": 4.634} | {
+    assert limits.waived() == {"groups.DDR_CA.tolerance_mm": 10., "ddr.supply_ref_ok": 1.0, "supply.rail_floor_V": 4.634} | {
         f"local_routes.{k}.max_mm": v for k, v in {"U8.4-R50.2": 1.65, "U4.C2-R45.1": 1.4, "U5.C2-RH12.1": 1.4, "U9.C2-R54.1": 1.4, "U4.C1-CU4.2": 1.55,
                                                    "U9.C1-C50.2": 1.55, "U5.C1-RH12.2": 1.95, "U8.10-C45.1": 2.0, "U8.6-C46.1": 2.0}.items()}
 
