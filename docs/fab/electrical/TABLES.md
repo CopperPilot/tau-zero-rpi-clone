@@ -94,7 +94,7 @@ Allwinner's data sheet gives no currents ("contact Allwinner FAE", H p35), but i
 ### 1d. Voltages
 | Check | Netlist | Limits (source) | Ours | Margin | Basis | Result |
 |---|---|---|---|---|---|---|
-| +3V3 | U3.5, R40 45.3k, R41 10k | VCC_PG 2.97-3.63 V (H p35), AP6212 VDDIO up to 3.6 V (A p8), VFB 0.588-0.612 V (B p4) | 3.246 / 3.318 / 3.390 V | 0.21 V | C | PASS |
+| +3V3 | U3.5, R40 45.3k, R41 10k | VCC_PG 2.97-3.63 V (H p35), AP6212 VDDIO up to 3.6 V (A p8), flash U61 W25Q128JVPIQ (C190862) up to 3.6 V, 4.6 V absolute (Winbond rev F, 9.1 and 9.2, PDF p61), VFB 0.588-0.612 V (B p4) | 3.246 / 3.318 / 3.390 V | 0.21 V | C | PASS |
 | Flash output into PC pins | U61 (+3V3) -> U1 (VCC_IO) | VIH max VCC + 0.3 V (H p36) | 3.390 V against 3.501 V with VCC_IO at 3.201 V | 0.111 V | C | PASS |
 | VCC_IO | U2.12 | 2.97-3.63 V (H p35) | 3.3 V +/-3 %: 3.201-3.399 V | 0.23 V | D | PASS |
 | DRAM rail, set to 1.36 V | LP3.2 | 1.283-1.45 V (D p10, H p35) | +/-3 % (X p11): 1.319-1.401 V. With +/-5 % for light-load mode (X01 p12): 1.292-1.428 V | 36 / 49 mV; 9 / 22 mV | D | PASS, ripple not included |
@@ -124,14 +124,14 @@ Requirements: H p55, figure 5-42. No rule for power-off (H p56).
 
 | Check | Netlist | Requirement (source) | Ours | Basis | Result |
 |---|---|---|---|---|---|
-| VCC_IO together with VCC_PLL | U2.12, U2.15 | Start at the same time (H p55) | Start step of each output is fixed in the part, not published. Steps are 2, 4, 16 or 32 ms apart (X p18) | - | **OPEN** |
+| VCC_IO together with VCC_PLL | U2.12, U2.15 | "Start to ramp up at the same time to avoid the electric leakage between 1.8 V and 3.3 V" (H p55, G p10). **No tolerance is given** | Same PMIC, 3 start steps 2, 4, 16 or 32 ms apart (X p18): 0 to 64 ms apart, either one first. Leakage outside the SoC while VCC_IO is on alone, all pull-ups into the 1.8 V domain of HDMI: 2 x 0.34 + 0.13 = at most 0.81 mA. No other part joins the two rails. Inside the SoC it is not published | P | **OPEN, a question for the owner**: move it to R9, read in BRINGUP.md 11.2. A waiver "at most 64 ms" was refused on 29 Dec, no source supports the number. R2 has it further apart: its VCC_IO comes from a buck on the 5 V input, not from the PMIC |
 | VCC_DRAM not before VDD18_DRAM | U2.4, U2.15 | T4 >= 0 (H p55) | as above | - | **OPEN** |
 | VDD_SYS after VCC_PLL | U2.16, U2.15 | T1 >= 8 ms, "recommended" (H p55) | as above. Two steps of at most 32 ms can give it | - | **OPEN** |
 | RESET after all rails | U2.13 -> RS1 -> U1.A16, CS3 100 nF | T2 >= 8 ms (H p55) | PWROK follows the last output by 8 or 32 ms, a factory option (X p15, figure 6-2), without a tolerance. CS3 with RS7 10k adds about 1.2 ms up to 0.7 x 1.8 V | P | **OPEN**: 1.2 ms of margin with the 8 ms option. CS3 is 100 nF as in R2 and R3 since 28 Dec. Not more: the PMIC watches this line while it starts, and for how long is not published |
 | AVCC, order | U10.4 on +1V8, U10.6 on +5V | In the first group, with VCC_PLL, before VDD_SYS. The next step may start only when it is inside 90 to 110 % (H p55, figure 5-42). T2 >= 8 ms before RESET | About 1.2 ms after +1V8, calculated from typical values: U10 turns on where EN passes about 0.85 V (1.2 V at most, V p6), is at 90 % 1.0 ms and settled 1.2 ms later (V figure 7-21, 3.3 V version; soft start 0.5 ms typical, p1). It cannot come before +1V8. T1 of at least 8 ms would cover it | P | **OPEN**: the PMIC steps are not published, and V gives no longest start time. PWROK does not watch AVCC. Scope +1V8_AVCC (C57) with +1V8, +0V9_VDD_SYS and RESET. Until 28 Dec the input was +3V3: about 2 ms after VCC_IO |
 | AVCC off while the PMIC is off | U10.4, R56 100k to GND | EN at most 0.4 V; EN has a pull-up of 400 nA typical, no maximum (V p6) | 0.04 V typical, 0.055 V at the highest curve of figure 7-30. 0.4 V is reached at 3.8 uA | P | PASS by calculation, 7 to 10 times the typical current. Current from a display into VCC_HDMI (on +1V8) is not known: measure, BRINGUP.md step 6b |
 | 24 MHz clock after RESET | XS1 | T3 >= 4 ms (H p55) | Made inside the SoC ("controlled internally", G p10) | D | PASS |
-| Order of the three rails, precedent | - | - | R1, R2 and R3 connect the same outputs to the same rails with no other sequencing | P | Supports, does not pass |
+| Order of the three rails, precedent | - | - | R1 and R3 connect the same outputs to the same rails with no other sequencing. **R2 does so for all but VCC_IO**, which its SY8008 makes from the 5 V input; its DLDO1 feeds only a capacitor (R2 sheet 3, corrected 29 Dec) | P | Supports, does not pass |
 | Automatic power-on at plug-in | U2.14, CP13, CP14 | VIN rising edge, "can be customised" (X p15) | R3 leaves PWRON open and has no button, so its part starts by itself | P | **OPEN** |
 | RESET held during plug-in | SW1 -> U1.A16, RS1 100R -> U2.13 | The PMIC watches PWROK while it starts (REG1AH bit 5 = 1, X p22) | A held button keeps PWROK low | D | Condition: do not hold SW1 while plugging in |
 | RESET while running | SW1 | PWROK low restarts the PMIC only if REG1AH bit 4 is set, default 0 (X p22) | SoC resets, the rails stay | D | PASS |
@@ -149,7 +149,7 @@ Effective value: Samsung's typical bias curve at the rail voltage. No tolerance,
 | VDD_CPU | CP7, CP8, CS4 10 uF, C53 22 uF, CS5 100 nF | PMIC: 10 uF (X p26). **X gives no largest value** | 52 nominal, 25.5 uF effective without C53 | C | PASS for the lowest value. Start and load step: scope, BRINGUP.md section 1 |
 | VDD_CPU | as above | SoC: 22 uF at the DCDC **and** 22 + 3 x 2.2 uF at the SoC (G p9) = 50.6 uF | 52 uF nominal | D | PASS for the total. Placement is checked on the layout |
 | VDD_SYS + GPU | CP4, CP5, CS6 10 uF, C54 22 uF, CS7 100 nF | PMIC: 10 uF (X p26). No largest value | 52 nominal, 26 uF effective without C54 | C | PASS, as above |
-| VDD_SYS + GPU | as above | SoC: 2 x 22 + 2 x 2.2 uF **close to the pins** (G p9) = 48.4 uF, for the load steps of the GPU | 52 uF nominal, but only about 32 uF of it at the SoC (CS6, C54, CS7); CP4 and CP5 sit at the PMIC | D | **FAIL** by about 16 uF at the pins; the total is met. The GPU stays off |
+| VDD_SYS + GPU | CS6, CP5 10 uF, C54 22 uF, CS7 100 nF at the SoC; CP4 10 uF at the PMIC | SoC: 2 x 22 + 2 x 2.2 uF **close to the pins** (G p9) = 48.4 uF nominal, about 44 uF at 0.94 V. For the load steps when the GPU switches its cores | 42.1 uF nominal at the SoC, 37.5 uF at 0.94 V. Both current layouts have CP5 at the SoC, not at the PMIC | D | **FAIL** by 6.3 uF nominal, 6.9 uF at the bias. It was 16 uF while CP5 counted at the PMIC. The GPU stays off. Proposal: section 2d |
 | +1V35 | CP10, CD1 10 uF; CD2-5, CP15 1 uF; CD6-13 100 nF | 10 uF at the PMIC (X p26), 10 uF at the SoC (G p9) | 25.8 -> 19.6 uF | C | PASS |
 | +1V8 | CP2 10 uF, CS12 1 uF, CS13 100 nF | 1 uF (X p26); 100 nF at VCC-PLL and at VCC-EFUSE (G p9) | 11.1 -> 7.1 uF; one 100 nF for four balls | C | PASS for X; one of the 100 nF parts of G is missing |
 | +1V8_AVCC | C56 at U10.1, C57 at U1.H17/D18, 2.2 uF 16 V each | 1 to 220 uF nominal, 0.5 uF effective (V p5; the nominal value allows for a loss of 50 %, V section 9.1) | 4.4 uF nominal at 1.8 V | D | PASS. The bias curve of the part was not obtained. V also asks for 2 to 500 mOhm ESR: not in the sheet of the capacitor |
@@ -165,7 +165,7 @@ Effective value: Samsung's typical bias curve at the rail voltage. No tolerance,
 | VRA1, VRA2 | CS9, CS10 | 470 nF (G p11) | 470 nF | D | PASS |
 | DXLDO_OUT | CS8 | 220 nF (G p7) | 220 nF | D | PASS |
 | PMIC VREF | CP12 | 1 uF (X p7) | 1 uF | D | PASS |
-| **TYPEC2 VBUS** | CP27 100 nF behind U4 | At most 330 mV droop when a load of 10 uF and 44 Ohm is plugged in at the end of a cable; 120 uF for a hub (U PDF p205, p207) | 0.1 uF. +5V1 dips 1.7 to 2.0 V for about 12 us with a 1 m cable, 2.7 V without: section 2c | A | **FAIL**, only for a device plugged in behind an adapter that is already powered |
+| **TYPEC2 VBUS** | CP27 100 nF behind U4 | At most 330 mV droop when a load of 10 uF and 44 Ohm is plugged in at the end of a cable; 120 uF for a hub (U PDF p205, p207) | 0.1 uF. +5V1 dips 1.7 to 2.0 V for about 12 us with a 1 m cable, 2.7 V without: section 2c | A | **FAIL**, only for a device plugged in behind an adapter that is already powered. The guide draws 100 nF, 10 uF and 220 uF at VBUS of both ports (G p13, section 1.11, printed 12) |
 
 ### 2c. USB hot-plug on TYPEC2
 Simulated with `tools/rescope/startup_sim.py`, worst case: 8.2 uF left on +5V1, U4 passes everything for 5 us and then 0.99 A. Assumed: the response of U8 (set to TI's plot, K p25), 60 mOhm of contacts, 0.46 Ohm and 1 uH for the cable.
@@ -179,11 +179,65 @@ Simulated with `tools/rescope/startup_sim.py`, worst case: 8.2 uF left on +5V1, 
 | The same, plugged in directly | 1.0 V | 3 to 5 us |
 
 - **What the dip does:** HDMI 5 V and the 5 V of J1 and the header share +5V1. They fall below their limits (4.8 V and 4.75 V) for 10 to 30 us, and a device there can restart. +5V, the SoC and the SD card do not see it. +5V1 stays at about 2.2 V or more, over the 1.8 V that U5 and U9 need. What C52, C3 and CH2 hold up behind the switches was not simulated.
-- **The references:** R1 has 10 uF (C5) directly on its 5 V input, R2 47 uF (C79) on the input shared with the board. Neither has a switch. R3 has no capacitor at the port. None has 120 uF.
+- **The references:** R1 has 10 uF (C5) directly on its 5 V input, R2 47 uF (C79) on the input shared with the board. Neither has a switch. R3 has no capacitor at the port. None has 120 uF. **Allwinner's guide has more:** 100 nF, 10 uF and an electrolytic of 220 uF at VBUS of each port, behind the switch SY6280 (G p13, section 1.11, printed 12). That is the case "behind U4" below.
 - **What a capacitor would do:** KEMET T520B157M006ATE035, 150 uF, 6.3 V, 35 mOhm, 3528 (C212682), on USB1_VBUS beside TYPEC2. It meets the rule for a load behind a cable, with nothing to spare.
   It needs 3.5 x 2.8 mm. Its price: U4 then charges up to 180 uF at each attach. With the board at its absolute peak and 4.845 V at the plug, **+5V falls to 3.4 V and the board resets**; at 60 % of the peak it holds.
   On +5V1 it works as well, but a short on J1 then resets the board at 60 % load, where it survives now. TC allows it (up to 3000 uF, table 4-2).
 - **Decided 28 Dec: not fitted.** The rule protects the neighbours on a hub. Here a short dip on HDMI and J1 would be traded for a reset of the whole board. The limit is stated in README: plug the device into the adapter first, then the adapter into the board.
+
+**Option of the reviewer, 29 Dec: an inductor before U4 and more ceramic on +5V1. Result: as drawn it does not work. With a freewheel diode only a board can tell.** On paper only, no schematic change.
+Calculated with `tools/rescope/choke_option.py`: 10 uH with 20 Ohm across it, 0.2 Ohm, 8 to 10 uH, saturation at 2.2 to 3 A, CU4 (1.3 uF left) stays at U4.VIN, U8 with the two responses of above. The plug-in cases were repeated in ngspice and agree within 0.1 V.
+
+| Case | Dip of +5V1, 4 x 47 uF (+23 uF) | 5 x 47 uF (+29 uF) | U4.VIN without a diode | with a diode |
+|---|---|---|---|---|
+| Plugged in directly | 0.31 to 0.55 V | 0.28 to 0.48 V | **7.7 to 8.2 V** | 5.5 V |
+| 1 m cable | 0.27 to 0.46 V | 0.24 to 0.40 V | **7.0 to 7.4 V** | 5.5 V |
+| Short at TYPEC2, 0.5 A before | 0.36 to 0.70 V | - | **9.8 to 10.6 V** | 5.4 V |
+
+- **What breaks it:** the inductor carries 2 to 6 A when the device is full or U4 begins to limit, and that current has to go somewhere. U4 allows 6 V at VIN (L p5). A Schottky from U4.VIN back to +5V1 takes it. The model gives the diode 0.3 V + 0.1 Ohm; a small one has 0.9 V at 3 A (B5819WS, C64886), so U4.VIN comes to about 6 V again. It needs a larger diode.
+- **The limit of 0.33 V:** met for the fast response of U8 with 29 uF, missed by up to 0.05 V for the slow one, with a diode. The 0.18 to 0.32 V of the reviewer assume that U8 answers stronger in proportion to the added capacitance. TI does not say so. U4.VIN also falls to about 1.1 V, under the 1.8 V that U4 needs: whether it then starts anew is not published.
+- **Inductor at the limit of U4:** 0.99 A is no problem for ZETC303015D-100MT-LF (C49009100, 3 x 3 x 1.5 mm, 10 uH, 185 mOhm, 2.2 A / 3 A, 3004 at JLC). In the 5 us before U4 limits it saturates: 3.7 to 5.9 A.
+- **TYPEC2 under 0.5 A:** 4.916 - 0.10 = 4.81 V, inside 4.75 V. For copper 66 mV are left instead of 165.
+- **Start of U8 and stability:** 188 uF nominal more. TI: "There is no upper limit for the output capacitance value" (K p19), a longer soft start (K p11). Its table of tried filters ends at 100 uF (K table 10-1, p17). In the simulation every start holds, +5V dips no deeper, U6 is over 2 A for 0.25 instead of 0.09 ms.
+- **New harm:** a short on J1 at 60 % load and 5.1 V resets the board. Today it survives that.
+- **Parts and area:** GRM21BR61A476ME15L (C124129, 47 uF 10 V 0805, 202575 at JLC, -70.6 % at 5.25 V, 5.8 uF each after all losses). Five of them, the inductor and a diode with JLC's part gaps take about 42 mm2, estimated from land sizes. Neither layout has kept that free.
+
+### 2d. VDD_SYS bulk: proposal, not applied (row 5)
+**What the guide asks** (G p9, section 1.4.1, text and figure): SYS and GPU share one supply, and the GPU draws a large current for a moment when it switches cores. So two 22 uF go "as close as possible to the pins". The figure draws C11, C12 22 uF 0603 and C14, C16 2.2 uF 0402, marked "Close to SOC". It gives no distance and no value under bias.
+Value at 0.94 V from the makers' typical curves (25 C, 120 Hz, 0.5 Vrms for both makers; Samsung's points interpolated, Murata's read off its graph to about +/-0.5 uF). No tolerance or ageing taken off. Ripple is far below 0.5 Vrms, so all of them have less in use. The two 2.2 uF of the guide are counted in full.
+
+| At the SoC | Nominal | At 0.94 V |
+|---|---|---|
+| Guide | 48.4 uF | 2 x 20.0 + 4.4 = 44.4 uF |
+| Ours: C54 22, CS6 10, CP5 10, CS7 0.1 uF | 42.1 uF | 20.0 + 8.7 + 8.7 + 0.1 = 37.5 uF |
+| **Proposed: C54 = 47 uF of Murata, rest as it is** | **67.1 uF** | 40.1 + 8.7 + 8.7 + 0.1 = **57.6 uF** |
+| The same with 47 uF of Samsung | 67.1 uF | 29.0 + 8.7 + 8.7 + 0.1 = 46.5 uF |
+| If CP5 has to go back to the PMIC: C54 47 uF of Murata, CS6 as it is | 57.1 uF | 40.1 + 8.7 + 0.1 = 48.9 uF, still enough |
+
+| 47 uF 6.3 V X5R 0603 | At 0.94 V | State at the maker | JLC, 29 Dec | Body |
+|---|---|---|---|---|
+| **GRM188R60J476ME15D**, Murata, C140782 | -14.6 % = **40.1 uF** | **In production** (product page) | 195713, $0.156 | 1.6 x 0.8 x 0.8, each +/-0.2 mm |
+| CL10A476MQ8QRNC, Samsung, C730416 | -38.4 % = 29.0 uF | **NRND, "not recommended for new designs"**. Its successor CL10A476MQ8I3W keeps 38.2 uF, but JLC does not list it | 143422, $0.14 | the same |
+
+- **Change:** C54 from CL10A226MQ8NRNC (C59461) to **GRM188R60J476ME15D, C140782**. It is the better one: 11 uF more, and still in production. TI names the same part for U8 (K table 10-3). Same land, same body. No other schematic change, no part moves. C53 stays.
+- **Condition for the layouts:** CP5 and CS6 stay at the SoC, CP4 stays at the PMIC, which needs 10 uF (X p26). Way through copper from the pad to the nearest ball, 29 Dec: M n6q CS6 0.54, CP5 1.19, **C54 5.26 mm** (over our 5 mm of `bulk_place.py`). D base_d10 C54 4.47, **CP5 5.54, CS6 6.04 mm**, CS6 without a GND via of its own. On D r7 C54 is not joined yet.
+- **More for the PMIC to charge:** 77 instead of 52 uF nominal on DCDC1, about 66 instead of 46 uF at 0.94 V. X p26 asks for at least 10 uF. It gives **no largest value, no soft-start time and no current limit** of a DCDC, so no calculation can show that it starts. Measured on the first board with limits: [BRINGUP.md 11.12](../../../firmware/BRINGUP.md#1112-start-and-load-step-of-vdd_sys-with-c54).
+- **Second source:** the Samsung part, 46.5 uF in all, still over the 44.4 uF of the guide. Only for boards built from stock.
+- Working boards have less: R2 14.5 uF at the SoC and 20 uF at the PMIC, R3 44.3 uF in all. Both read from their schematics.
+
+### 2e. CC7 as an 0201: proposal, not applied
+CC7 stands at U5.B1 (10 uF 0402, C315248). If the board edge needs the room:
+
+| 0201 | JLC, 29 Dec | Typical at 5.25 V | After our losses / harsher case |
+|---|---|---|---|
+| **GRM035R61C225ME01D, 2.2 uF 16 V, C6204143**, already fitted as C3 | 22540, $0.17, extended | -73.4 % = **0.59 uF** (Murata's curve, 1 Vrms) | 0.25 / 0.20 uF |
+| CL03A225MP3CRNC, 2.2 uF 10 V, C318539 | 319069, $0.013, extended | -81.1 % = 0.42 uF | 0.18 / 0.14 uF |
+| CL03A105MO3NRNH, 1 uF 16 V, C307385 | 498734, $0.010, extended | -66.4 % = 0.34 uF | 0.14 / 0.11 uF |
+
+- **At U5:** TI names 1 uF as sufficient "in most situations" and does not say whether nominal or effective (L 10.3, p17). 2.2 uF nominal meets it as a nominal value. As an effective value no 0201 meets it, and **our own check asks for 1.0 uF effective** (`make_critical.py`, CC7, a target of ours): it would have to be changed, which is a decision.
+  U5 passes at most 0.285 A and rises in 0.6 ms, so 0.20 uF with 40 nH of track (assumed) dips about 0.13 V: U5 accepts 1.8 V.
+- **At U8:** 7 uF are needed (K p5). Our check counts C46, C47 and C49 alone: **8.2 uF, met without CC7.** In the harsher case these three have 6.6 uF (6.5 in CHANGES.md), so 0.4 to 0.5 uF are missing. CU4 has 0.76 uF there: **7.3 uF, met by 0.3 uF.** C50, the same part, gives as much again: 8.0 uF.
+- **Condition:** CU4 is 39 mm from U8 on D (base_d11), 11 mm on M (n6r); C50 is 8 and 11 mm away. About 40 nH is 0.05 Ohm at 200 kHz against 1 Ohm of CU4, so it counts for the control loop, not for the switching spikes. CL05A106MP5NUNC (CU4, C50) is NRND at Samsung.
 
 ## 3. USB-C (R4.06)
 | Check | Netlist | Requirement (source) | Ours | Margin | Basis | Result |
@@ -200,7 +254,9 @@ Simulated with `tools/rescope/startup_sim.py`, worst case: 8.2 uF left on +5V1, 
 | TYPEC2 advertised current | U7 | 500 mA default (T p11) | U4 0.545 A at the lowest | +0.045 A | C | PASS |
 | TYPEC2 data, both orientations | A and B contacts tied | USB 2.0 through USB-C | Tied | - | D | PASS |
 | CC ESD | ED3, ED4, ED13, ED14 PESD24VF1BL | Low capacitance | 0.45 pF max | - | D | PASS |
-| **VBUS surge, TYPEC1** | ED2 PESD24VF1BL | No surge level set: the brief asks for an ESD table only, and the USB Type-C text (TC) has no surge test. U6 takes 28 V (E p7) | 1 A at 8/20 us, at most 17 V there (C2443373). About 19 V at 10 A of a TLP pulse. It breaks down at 24.5-31.5 V and then falls back | ESD is inside its rating | - | **OPEN**: a surge over 1 A is not covered by a rating. **ED2 stays, decided 28 Dec**: the larger ME24VZ1UABH clamps at about 28 V near 1 A and 30 to 35 V at 25 A, over the 28 V of U6 |
+| **VBUS surge, TYPEC1** | ED2 PESD24VF1BL | **None published:** USB Type-C R2.5 and USB 2.0 have no surge test or level (full text searched, 29 Dec), and the brief asks for an ESD table only. U6 takes 28 V (E p7) | ESD: 10 kV by IEC 61000-4-2 (C2443373 p1). Surge: 1 A at 8/20 us, at most 17 V there; over 1 A not rated. What the board makes itself (E p61, eq. 24): U6 cuts 2.96 A off with 1 uH of cable (assumed) and 4.7 uF: 5.36 + 1.4 = 6.8 V. A cable that rings at plug-in: at most twice 5.5 V | 21 V to U6 | C | PASS: no published requirement is broken. **Stated limit: a surge over 1 A is not covered.** ED2 stays, decided 28 Dec: the larger ME24VZ1UABH clamps at 28 to 35 V, over the 28 V of U6 |
+| **Over-current on J1 and TYPEC2** | U9, U4 | "The host and all self-powered hubs must implement over-current protection", resettable without user action (U PDF p201) | U9 and U4 limit after 5 us and try again by themselves (L p12) | - | D | PASS |
+| **Over-current report to the software** | U4.A2, U9.A2 (FLT) | "The hub must have a way to detect the over-current condition and report it to the USB software" (U PDF p201) | FLT of U4 and U9 is not connected. **It would not help much:** FLT stays open while the current is limited, also at a short. It goes low only at thermal shutdown or reverse current (L table 9-1, p15) | - | D | **FAIL**, found 29 Dec: Linux does not learn of an overload. Row 18 |
 | USB0/1 data ESD | ED11, ED12 USBLC6-2P6 | USB 2.0 high speed | 3.5 pF max | - | D | PASS |
 | **Resistance VBUS to GND, TYPEC2 off** | R49 100k; output discharge of U4 | At least 72.4k while no device is attached (TC table 4-2, PDF p152) | R49 alone 100k, was 1k. U4: L contradicts itself. p1, p7 and p11 give a discharge of 150 Ohm when off, the function table on p15 says high impedance | 27.6k for R49 | D | R49: PASS. U4: **OPEN**, measure the resistance on the first board. If U4 discharges, it is far under 72.4k. That matters only for a cable that brings its own 5 V: 38 mA flow, 0.17 W in U4. If it does not, R49 empties CP27 in about 20 ms, against 650 ms allowed (TC tVBUSOFF) |
 | +5V back into TYPEC1 | U6 | Blocks from 22-36 mV, 10.1 uA leakage (E p10) | Blocked | - | D | PASS |
@@ -323,7 +379,7 @@ ANT1 stock at JLC: 43.
 | DDC low-level current | RH2, RH4 1.8k to 5 V; RH13, RH14 10k to 3.3 V | 3 mA, I2C minimum sink | 2.85 mA nominal, about 3.0 mA at 5.25 V and 1 % | 0 | C | PASS, no margin |
 | DDC connector pull-up | RH2, RH4 | 1.5-2.0k (HDMI) | 1.8k 1 % | 0.18k | D | PASS |
 | **DDC and HPD level at the SoC** | U1.F19, G21, G18 | These pins are in the VCC_HDMI domain (H p25), 1.8 V here. No level or tolerance is published for them | 3.3 V pull-ups on DDC, 3.21 V on HPD (RH3 10k, RH15 18k) | - | P | **Waiver W-B, accepted.** R2 (H616) is harsher: DDC pulled to 5 V through 1.8k and 100 Ohm, HPD from 5 V through 1k, straight to the same pins, read from its schematic. The guide adds that DDC and CEC have a built-in level shifter and may connect to the display directly (G p11); it does not name HPD |
-| CEC | RH6 100R, RH7 27k, D17 | 27k with diode isolation | Same as R2 | - | P | OPEN, no published number |
+| CEC | RH6 100R, RH7 27k, D17 | U1.G17 is in the VCC_HDMI domain (H p25), 1.8 V here. No level or tolerance is published | At most 3.40 V through 27k and a diode, 100 Ohm to the pin. R2 is the same: 3.3 V, diode, 27k, 100 Ohm (R2 sheets 1 and 3, checked 29 Dec). G p11: CEC has a built-in level shifter and may connect to the display directly | - | P | **Waiver 21, accepted 29 Dec** |
 | TMDS ESD | ED20-27 TPESD0P2RF | 0.5 pF: TI's HDMI 2.0 part (https://www.ti.com/lit/ds/symlink/tpd4e05u06.pdf) | 0.25 pF max (C970028) | 0.25 pF | D | PASS |
 | 5 V current | U5, RH12 | 55 mA to 0.5 A (HDMI) | 0.164-0.285 A limit | +0.10 / -0.21 A | C | PASS |
 
@@ -335,15 +391,17 @@ ANT1 stock at JLC: 43.
 | LibreELEC (commit b6fa79282f44) | **Yes**, with audio | `projects/Allwinner/patches/linux/` 0209, 0211-0213, 0700, 0701, 0704, 0705, 0726. https://github.com/LibreELEC/LibreELEC.tv |
 | Upstream progress | Partly posted | DE33 v2, May 2026: https://lkml.iu.edu/2605.1/02532.html. PHY and TCON are to follow: https://lkml.iu.edu/2510.3/12482.html |
 
-These patches were read, not built or run for tau. HDMI output in U-Boot was not checked.
+The image of 28 Dec builds Linux v7.4 with 17 patches of the same author (`firmware/linux/patches/series`). They have never run on this board. U-Boot v2026.10 has no H616 display driver, so it shows nothing.
 
 ## 8. Open blockers (R4.10)
 Every FAIL and OPEN row above, with what closes it. Owner decision 4 of 28 Dec ([BRIEF.md](../../BRIEF.md)): rows 2, 3, 6a, 8, 8a, 9, 11 (LW1 only), 12, 15 and 16 are closed on a real board. They moved to R9 and do not block R1 to R8. The shortfalls stated in rows 2, 8 and 12 (channel 13 only) are accepted.
 **Still open before the order**, so R4.10 is **not** met:
 - the layout conditions of rows 1 and 12, the antenna layout among them;
 - the temperature table for the final copper, section 5d;
-- three rows without a published number, which the owner's list does not name: VCC_IO together with VCC_PLL (2a: 11.2 records it, but no source gives a tolerance), CEC (7), and a keep-out for the AP6212 (6);
-- rows 5, 6, 7 and 14, decided by the coordinator with a stated limit, and row 13, reported to the owner. The owner's list does not name them, and it says that every other check must still pass.
+- a keep-out for the AP6212 (6), without a published number;
+- three questions for the owner, all "move to R9?": facts below the table;
+- row 5: a fix is proposed in section 2d, not applied;
+- rows 6, 13 and 18, for the owner. Facts below the table.
 
 | # | Row | Kind | What closes it | State, 28 Dec |
 |---|---|---|---|---|
@@ -351,10 +409,10 @@ Every FAIL and OPEN row above, with what closes it. Owner decision 4 of 28 Dec (
 | 2 | 1e, 2a PMIC factory voltages and start order | OPEN | Measurement on the first board with stop rules, DCDC3.md | **R9, first board**: [BRINGUP.md 11.2](../../../firmware/BRINGUP.md#112-pmic-factory-voltages-and-start-order). The owner accepts that it could cost one board |
 | 3 | 1a SYS current without the GPU | OPEN | Measurement. Firmware keeps the GPU off until then | **R9, first board**: [BRINGUP.md 11.3](../../../firmware/BRINGUP.md#113-sys-current-with-the-gpu-off) |
 | 4 | 1a U3 heat with 3.3 V accessories | closed | 3.3 V pins limited to 0.17 A in README and BRINGUP.md | Done |
-| 5 | 2b VDD_SYS bulk close to the pins | FAIL by 16 uF | C53 and C54 close the total. The rest is for GPU load steps, and the GPU is off | Done as decided; needed again before the GPU is enabled |
-| 6 | 2c USB droop on TYPEC2 | FAIL behind an adapter | Stated limit in README. No 150 uF: it would trade the dip for a reset of the board | **Decided** |
+| 5 | 2b VDD_SYS bulk close to the pins | FAIL by 6.3 uF nominal (42.1 of 48.4) | C54 = 47 uF of Murata on the same land closes it, section 2d | **Proposed, not applied.** Both layouts are routing |
+| 6 | 2c USB droop on TYPEC2 | FAIL behind an adapter | Stated limit in README. No 150 uF: it would trade the dip for a reset of the board | **Open for the owner** |
 | 6a | 3 VBUS to GND under 72.4k | OPEN | R49 is 100k. TI's sheet contradicts itself on the discharge of U4: measure it | **R9, first board**: [BRINGUP.md 11.4](../../../firmware/BRINGUP.md#114-resistance-of-typec2-vbus-to-gnd). The switch stays |
-| 7 | 3 VBUS surge clamp ED2 | OPEN | ED2 stays. A stronger clamp exceeds the 28 V of U6. ESD is covered, surge over 1 A is not | **Decided** |
+| 7 | 3 VBUS surge clamp ED2 | closed | No USB document sets a surge level, the brief asks for ESD, and ED2 is rated for ESD (section 3). Limit: a surge over 1 A is not covered | Closed by the coordinator, 29 Dec. Limit stated in README and BRINGUP.md |
 | 8 | 4 26 MHz crystal after ageing | FAIL by sum | Trim and measure on the first board; no better part in stock | **R9, first board**: [BRINGUP.md 11.5](../../../firmware/BRINGUP.md#115-26-mhz-crystal-of-the-radio). The shortfall of 3 ppm is accepted |
 | 8a | 4 load capacitors of both crystals | OPEN | 18 pF and 24 pF stay, sums in section 4. Measure both clocks and trim | **R9, first board**: [BRINGUP.md 11.6](../../../firmware/BRINGUP.md#116-load-capacitors-of-both-crystals) |
 | 9 | 5 SoC temperature | OPEN | Measured power and temperature, then heatsink or stated limits | **R9, first board**: [BRINGUP.md 11.7](../../../firmware/BRINGUP.md#117-soc-and-dram-temperature). The table for the final copper (5d) stays before the order |
@@ -362,14 +420,39 @@ Every FAIL and OPEN row above, with what closes it. Owner decision 4 of 28 Dec (
 | 10 | 7 DDC and HPD level at a 1.8 V domain | closed | W-B accepted | Done |
 | 11 | 1b inductor resistance, LW1 value | closed; OPEN | LP1-LP3 at 30 mOhm and L2 at 42 mOhm are inside. W-C refused. LW1 as N2: measure the 1.35 V output | LW1: **R9, first board**: [BRINGUP.md 11.8](../../../firmware/BRINGUP.md#118-output-of-the-wi-fi-buck-lw1) |
 | 12 | 6 matching network, channel 13 | layout, FAIL | Measure on the first board; disable channel 13 by the country setting if needed | **R9, first board**: [BRINGUP.md 11.9](../../../firmware/BRINGUP.md#119-antenna-matching-and-channel-13). The shortfall on channel 13 is accepted. **The antenna layout (section 6) must pass before the order** |
-| 13 | 1c two USB devices at 0.5 A on J1 | FAIL | Stated limit in README. The brief does not ask for it | Reported to the owner |
-| 14 | [STARTUP.md](STARTUP.md) a short on J1 or the header while the board is busy | FAIL | Board resets, no part is overloaded | Accepted, stated in README and BRINGUP.md |
+| 13 | 1c two USB devices at 0.5 A on J1 | FAIL | Stated limit in README. The brief does not ask for it | **Open for the owner** |
+| 14 | [STARTUP.md](STARTUP.md) a short on J1 or the header while the board is busy | closed | **5 V pins:** the board resets, no part is overloaded: U9 limits at 0.99 A (L), three contacts carry 1.2 A, U6 limits at 2.96 A. USB 2.0 asks for a limiter, and says that after an over-current "subsequent operation of the USB is not guaranteed" until the bus starts again "as would be done upon power-up" (U PDF p201). No source asks that the host keeps running. For the header no source sets a rule. **3.3 V pins** (J1.9, DP40.1, .17): no switch, they are +3V3 itself. U3 is C5187495, SY8089AAC, so the SY8089 and not the SY8089A (order code SY8089AAAC, B p1). At a short its output falls under 40 % and it **stays off until IN or EN is recycled** (B p7). EN follows VCC_IO, so SW1 does not bring it back: pull the plug. Until then Wi-Fi, SD card, flash, VCC_PG and U7 have no supply. An overload that is no short is not held: U3 gives 3.5 A or more (B p4), the contact of J1.9 carries 0.4 A | Closed by the coordinator, 29 Dec. Limits stated in README and BRINGUP.md |
 | 15 | 2a RESET delay, AVCC order | OPEN | CS3 is 100 nF. RESET against every rail and against +1V8_AVCC on the scope | **R9, first board**: [BRINGUP.md 11.10](../../../firmware/BRINGUP.md#1110-reset-delay-and-avcc-order) |
 | 16 | 1a PMIC and U8 heat, 1c input current, 1d +5V | OPEN, only an efficiency is assumed | No published curve. The rows state how bad it may be. Measure input current and temperature | **R9, first board**: [BRINGUP.md 11.11](../../../firmware/BRINGUP.md#1111-input-current-5v-heat-of-u2-and-u8) |
 | 17 | 2b PMIC input capacitors | closed, no requirement published | CP1, CP6, CP9 are 22 uF 10 V, as R1 | Done |
+| 18 | 3 over-current report of U4 and U9 | FAIL | Accept: the hardware protects, the software is not told. FLT on a GPIO would only be a late heat alarm | **Open for the owner**, found 29 Dec. Acceptance recommended |
+
+**Row 6, a device plugged in behind an adapter that already has power on TYPEC2**
+- Fails: +5V1 dips by 1.7 to 2.8 V for 11 to 30 us. USB 2.0 allows 0.33 V (U PDF p207). Simulated.
+- The user notices: the HDMI picture may drop out, or a device on J1 or the header may restart. The board and the SD card go on. Plugging the device into the adapter first avoids it.
+- A fix: 150 uF (C212682, 3.5 x 2.8 mm) cures it behind a cable, not for a stick plugged in directly (1.0 V for 3 to 5 us remains). At the port, plugging in at the highest load then resets the board; on +5V1, a short on J1 does so at 60 % load. It costs area at TYPEC2 or U8.
+
+**Row 13, two USB devices at 0.5 A each on J1**
+- Fails: they take 5.6 W, the budget is 2.9 W, so 2.7 W too much. U9 may also limit from 0.545 A on.
+- The user notices: devices on J1 drop out or do not start. With the board busy it can reset, and a write to the SD card may be lost. One device at 0.5 A works, if nothing is on TYPEC2.
+- A fix: about 0.58 A more input, so 2.85 A for the lowest U6. With its spread the highest is then 3.7 A, over a 3 A USB-C supply. So it needs USB Power Delivery with a higher voltage and a new input stage. Without a change: a hub with its own supply.
+
+**Row 18, over-current report**
+- Fails: one sentence of USB 2.0 (U PDF p201). A yes or no rule, no number.
+- The user notices: at an overload the port goes dead or flickers, and Linux gives no reason.
+- No full fix with this switch: its FLT pin does not report the limit, only thermal shutdown and reverse current (L table 9-1, p15). At a lasting short U4 or U9 gets hot, so a GPIO would hear of it late, and of a mild overload never. Cost: one GPIO, two tracks, the pull-up inside the SoC would do. A real report needs another switch.
+- **Recommended: accept.** Allwinner's own USB circuit for this SoC has a current-limited switch (SY6280) without any fault line (G p13, section 1.11, printed 12).
+
+**Asked of the owner: move to R9?** Like the ten rows of 28 Dec, no calculation before the order can close them.
+
+| Question | Why it cannot be closed now | Measured by |
+|---|---|---|
+| VCC_IO starts with VCC_PLL (2a) | H p55 says "at the same time" and gives no tolerance. X gives the steps, not the order | [BRINGUP.md 11.2](../../../firmware/BRINGUP.md#112-pmic-factory-voltages-and-start-order). A reading without a limit |
+| PMIC and U3 together at least 77 % efficient at full load (R4.04) | X publishes no efficiency, B only typical curves | [BRINGUP.md 11.11](../../../firmware/BRINGUP.md#1111-input-current-5v-heat-of-u2-and-u8): input current under 2.29 A |
+| PMIC starts again after a short loss of power (R4.04) | X does not publish it | [BRINGUP.md 11.13](../../../firmware/BRINGUP.md#1113-restart-after-a-short-loss-of-power): 60 of 60 starts |
 
 ### Waivers
-Number 12 in [WAIVERS.md](../../WAIVERS.md), with the same columns. W-A (AVCC) and W-C (inductors) were **refused** and are fixed in hardware: U10, L2, LP1-LP3 (rows 1 and 11).
+Numbers 12 and 21 in [WAIVERS.md](../../WAIVERS.md), with the same columns. W-A (AVCC) and W-C (inductors) were **refused** and are fixed in hardware: U10, L2, LP1-LP3 (rows 1 and 11).
 
 | # | Limit | Old | New | Working H616 board with the same part on the same node | Our value | Risk at bring-up |
 |---|---|---|---|---|---|---|

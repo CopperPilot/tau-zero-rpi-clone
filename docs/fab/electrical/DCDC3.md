@@ -24,7 +24,7 @@ A factory value up to 1.74 V keeps the DRAM inside its absolute maximum at +3 %.
 | 2 | Patch 2/3 of the same series: "the DRAM rail is often not setup correctly at reset time" | Same. "Often" leaves room for parts with another setting | Strong |
 | 3 | Orange Pi Zero 3 and Zero 2W: DCDC3 feeds LPDDR4 VDD2 and VDDQ directly (vendor schematic of the Zero 2W, sheet 4). LPDDR4 absolute maximum is 1.5 V (Micron MT53E1G32D2FW, table 150) | A factory value over 1.5 V would overstress each of these boards at every start | Medium: an inference |
 | 4 | Upstream U-Boot v2026.10 has five boards with this PMIC: Orange Pi Zero 3, Zero 2W, Tanix TX1, Transpeed 8K618-T, YuzukiHD Chameleon. For this PMIC it can set only DCDC2 and DCDC3 (`drivers/power/Kconfig`: DCDC1 and the LDOs are not offered) | DCDC1 (SYS), ALDO1 (1.8 V) and DLDO1 (3.3 V) work at their **factory values** on all five, up to Linux | Strong for these three rails |
-| 5 | Same five boards, and the MangoPi MQ-Quad schematic: 1.8 V printed at ALDO1, 3.3 V at DLDO1 | Same | Medium |
+| 5 | Same five boards, and the MangoPi MQ-Quad schematic: 1.8 V printed at ALDO1, 3.3 V at DLDO1 (there only on a capacitor) | Same | Medium |
 | 6 | Chameleon schematic: PWRON is open, there is no power button | The part starts by itself when the input rises | Medium |
 
 Read without a result: the vendor schematics print no DCDC voltage and no order. A public boot log of a TV box with this PMIC shows only the value its loader sets (1200 mV for LPDDR3). The chat log with a measurement that a mailing-list post refers to (https://lkml.iu.edu/2301.1/02061.html, 860 against 1200 mV) could not be opened. The post is about the voltage steps above 1.2 V, not about the factory value.
@@ -36,10 +36,10 @@ Read without a result: the vendor schematics print no DCDC voltage and no order.
 | DCDC2 | VDD_CPU | same | same | same |
 | DCDC3 | VCC_DRAM and **DDR3L** | VCC_DRAM and LPDDR4 | VCC_DRAM and DDR3 | VCC_DRAM and DDR3 |
 | ALDO1 | all 1.8 V balls | same | same | same |
-| DLDO1 | 3.3 V IO | same | same | same |
+| DLDO1 | 3.3 V IO | same | same | **not used**: 3.3 V IO comes from an SY8008 on the 5 V input |
 | PWROK | RESET, 1.8 V pull-up | RESET | same | same |
 
-The Chameleon and the MQ-Quad have the same rails and the same SoC, so the factory order that starts them starts ours. The Zero 2W and Zero 3 (rows 3 and 4 above) have an **H618**: they support this, but they are no H616 precedent. Ours adds U3, which follows DLDO1, and U8, which follows +5V. Neither feeds a rail of the sequence.
+The Chameleon has the same rails, so the factory order that starts it starts ours. Its schematic says H616, upstream's device tree H618. The MQ-Quad (H616) has the same rails except VCC_IO, which there does not follow the PMIC (corrected 29 Dec). The Zero 2W and Zero 3 (rows 3 and 4 above) have an **H618**: they support this, but they are no H616 precedent. Ours adds U3, which follows DLDO1, and U8, which follows +5V. Neither feeds a rail of the sequence.
 
 ## What happens at 0.9 V until SPL runs
 `board/sunxi/board.c` sets DCDC3 to 1.36 V before `sunxi_dram_init()`. The boot ROM and SPL run from internal SRAM. 0.9 V is under the operating range of the DRAM and far under its absolute maximum: it does not work, and is not damaged. If the I2C write fails, SPL continues and DRAM initialisation fails. That is visible on the console.
