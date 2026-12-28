@@ -4,7 +4,7 @@ Source commit 6de736477a811698e42d35d55c797629f2d2bc73, built twice on 28 Decemb
 
 - Checksums of all output files: [`../SHA256SUMS`](../SHA256SUMS)
 - Log of the first run: [`build.log`](build.log)
-- Pin check with planted faults: [`test_check_pins.log`](test_check_pins.log)
+- Pin check with planted faults: [`test_check_pins.log`](test_check_pins.log), run again later on 28 December with the newer `check_pins.py`, test script and schematic, on the output files of this build (same checksums)
 
 The image has never run on a Tau Zero board. Both builds ran on the same computer, one after the other.
 

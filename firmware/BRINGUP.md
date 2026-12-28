@@ -289,7 +289,7 @@ There is no lower GPU clock to fall back on: mainline v7.4 has no GPU operating 
 - `build.sh` runs `check_pins.py` against the schematic netlist (kicad-cli export) and fails the build on any mismatch.
 - `tests/test_drivers.py` looks for a built-in driver for every enabled device of the Linux device tree. `tests/test_qemu.sh` starts the kernel and the root file system on a machine of QEMU, which is not an H616.
 - `tests/test_image.sh` reads the finished card image back: SPL, U-Boot, kernel, device tree, root file system, radio files, and every file that `boot.cmd` loads.
-- `tests/test_check_pins.sh` mutates the device trees, defconfig and netlist (89 cases) and requires each to be rejected.
+- `tests/test_check_pins.sh` mutates the device trees, defconfig and netlist (121 cases) and requires each to be rejected; 2 more runs take the unmodified inputs and must pass.
 
 ## FPC connector J1 (24 contacts, 0.5 mm, 0.4 A per contact)
 

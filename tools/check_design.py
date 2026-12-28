@@ -15,10 +15,11 @@ ROOT = Path(__file__).resolve().parents[1]
 # rail_case.py +5V with the whole budget at each plug voltage.
 # fb_clearance.py holds waiver 11: the FB track of U8 keeps its distance to L1 and L2.
 # data_vias.py holds DRAM byte 0 at a via difference of 0, also if a waiver raises the one limit that the gate has for both bytes.
+# ball_vias.py stops a via in a ball land. board.critical does not run board.routability, which also sees them.
 # same_net.py holds JLCPCB's spacing between two runs of one net.
 AUDITS = [["power_screen.py"], ["check_pinmaps.py"], ["check_hdmi_lands.py", "hardware"], ["rescope/make_critical.py", "--check"],
           ["rescope/limits.py"], ["rescope/load_floors.py"], ["rescope/j1_case.py"], ["rescope/rail_case.py"],
-          ["rescope/process_checks.py"], ["rescope/ddr_limits.py"], ["rescope/data_vias.py"], ["rescope/same_net.py"], ["rescope/antenna.py"],
+          ["rescope/process_checks.py"], ["rescope/ddr_limits.py"], ["rescope/data_vias.py"], ["rescope/ball_vias.py"], ["rescope/same_net.py"], ["rescope/antenna.py"],
            ["rescope/fb_clearance.py"], ["rescope/bulk_place.py"]]
 MEASURED = {"inputs_sha256", "filled_reference", "dc_drop", "feedback", "protection", "land_patterns", "package_keepouts", "mlcc",
             "line_sections", "rf_path", "clock_paths", "startup", "load_line", "spacing", "ddr", "decoupling", "usb", "high_speed",

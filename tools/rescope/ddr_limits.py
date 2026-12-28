@@ -23,13 +23,16 @@ from rea_hardware.spec import HighSpeedGroup
 
 ROOT = Path(__file__).resolve().parents[2]
 BOARD = ROOT / "hardware/tau-zero-rpi-clone.kicad_pcb"
-NAME = "tau-zero-6l"
 SUPPLY = "+1V35_VCC_DRAM"
+
+
+def _spec():
+    return yaml.safe_load((ROOT / "rea/spec.yaml").read_text())["electrical"]
 
 
 def rules():
     """The pipeline set the board selects, tightened. A kept limit that would loosen it is an error."""
-    spec = yaml.safe_load((ROOT / "rea/spec.yaml").read_text())["electrical"]
+    spec = _spec()
     base = dict(ddr.NAMED_RULES[spec["ddr_rules"]])
     kept = json.loads((ROOT / "rea/critical-limits.json").read_text())["ddr"]["values"]
     larger = {"space_other", "ck_leads_dqs"}  # the larger value is the stricter one
@@ -74,12 +77,15 @@ def screen(board, pcb=BOARD):
     limits, groups = rules()
     board.refill = Path(pcb)
     result = GateResult("board.ddr", "electrical", "DDR3L with the kept limits")
-    ddr.NAMED_RULES[NAME] = limits  # only for this call
+    # The pipeline also switches rules by the name of the set: "ddr3" in it selects the rule for joined antipads. So ours stands in
+    # for the set of the spec under the same name, only for this call.
+    name = _spec()["ddr_rules"]
+    original, ddr.NAMED_RULES[name] = ddr.NAMED_RULES[name], limits
     try:
-        if not ddr.check(result, board, groups, NAME):
+        if not ddr.check(result, board, groups, name):
             result.error("Required DRAM interface missing")
     finally:
-        del ddr.NAMED_RULES[NAME]
+        ddr.NAMED_RULES[name] = original
     for net, message in supply_faults(board):
         result.error(message, net)
     return result
