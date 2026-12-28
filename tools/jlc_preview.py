@@ -6,10 +6,11 @@ JLCPCB publishes no rule for the angle of parts on the bottom. Our CPL has KiCad
 users report K - 180 as well. So the bottom angles are open until somebody has looked at the preview and saved the record
 rea/tau-zero-rpi-clone.jlc-preview.json:
 
-    {"cpl_sha256": "...", "date": "2026-12-31", "rule": "K", "pictures": {"docs/fab/preview-bottom.png": "sha256"}, "correct": ["U1", "UD1", ...]}
+    {"cpl_sha256": "...", "bom_sha256": "...", "date": "2026-12-31", "rule": "K", "pictures": {"docs/fab/preview-bottom.png": "sha256"}, "correct": ["U1", "UD1", ...]}
 
 "rule" is K, 180-K or K-180: what the bottom angles of that CPL were made with. "correct" names every part of the table that was seen with
-pin 1 in its place. The record counts only for the CPL with that checksum.
+pin 1 in its place. The record counts only for the CPL and the BOM with these checksums:
+with another BOM another part can lie on the same land.
 """
 import argparse
 import csv
@@ -168,7 +169,7 @@ def picture(parts, face, size):
     return "\n".join([*out, "</svg>", ""])
 
 
-def open_points(parts, cpl_path, record=None, root=ROOT):
+def open_points(parts, cpl_path, bom_path, record=None, root=ROOT):
     """(rule of the bottom angles, what keeps them from being proven). Without a record everything on the bottom is open."""
     record = record or RECORD
     bottom = [p.ref for p in parts if p.face == "Bottom"]
@@ -178,8 +179,8 @@ def open_points(parts, cpl_path, record=None, root=ROOT):
     rule, lost = seen.get("rule"), []
     if rule not in RULES:
         raise ValueError(f"{record.name}: unknown rule {rule}")
-    if seen.get("cpl_sha256") != hashlib.sha256(Path(cpl_path).read_bytes()).hexdigest():
-        lost.append("OPEN: the preview record is of another CPL")
+    lost += [f"OPEN: the preview record is of another {name.upper()}" for name, path in (("cpl", cpl_path), ("bom", bom_path))
+             if seen.get(f"{name}_sha256") != hashlib.sha256(Path(path).read_bytes()).hexdigest()]
     if missing := sorted({p.ref for p in parts} - set(seen.get("correct") or [])):
         lost.append(f"OPEN: not confirmed in the preview: {', '.join(missing)}")
     pictures = seen.get("pictures") or {}
