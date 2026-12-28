@@ -3,10 +3,11 @@
 Orchestrator workspace: `/media/NG/tau-fab/` (AGENT.md = sub-agent context, one directory per experiment, `rea/` = pinned pipeline worktree).
 Fallback tag: `fallback-84fc3205` (board A).
 
-## Current best (updated 28 Dec 15:35, opens and DRC only; scored by the orchestrator on copies)
+## Current best (updated 29 Dec 02:45, opens and DRC only; scored by the orchestrator on copies)
 | Board | Open | DRC errors | Notes |
 |---|---|---|---|
 | **BEST: D `d1/best5v/r7`** 29 Dec 00:25 (md5 5639e97f) | **24** (power 3, other 21; DDR, HDMI, USB, SD 0) | 0 | final netlist plus D's pin swap, all signals routed together, part gaps 0, impedance passes; 7 gate errors; NOT passing: ACC_5V to J1 395 mV of 165, U8.10 -0.4 mV, 37 same-net places, DDR_DQ7 0.7 mm without plane |
+| M `m1/best_base/r4a` 29 Dec 02:42 (md5 f230ad1d) | **26** (power 6, all +3V3_VCC_IO, other 20; DDR, HDMI, USB, SD 0) | 3 (one via) | final netlist without BT_PCM; ACC_5V and +5V pass at every plug voltage (39.9 mV left), part gaps, impedance, data_vias, ball_vias pass; 8 gate errors, all DDR (3 spreads, 2 via counts, DQ13/DQ5/DQ7 without plane for 0.4 to 1.9 mm); 35 same-net places, 50 vias on top of others |
 | M `m1/best_base/k17` 28 Dec 18:42 (md5 b12698c7) | **48** (power 1 = PWRON test pad, other 47; HDMI, DDR, USB, SD 0) | 0 | passes the +5V allowance, header drop, part gaps and impedance table; 7 gate errors, all DDR length or via count; 21 same-net places; low speed not routed |
 | D `d1/work/r1` 28 Dec 19:18 (md5 7ee9fe97) | **13** (USB 1, HDMI 1, other 11) | 6 | lowest count so far with all signals routed, but on the schematic WITHOUT the 5 V converter group, C53/C54 and U10; 13 gate errors (mostly fixed in base p9), 33 same-net places; cannot be ordered as it is |
 | D `d1/work/crit1` 28 Dec 18:05 (md5 c16ae136) | 76 (all other; every critical class 0) | 0 | all critical nets joined together for the first time on D; no 5 V converter yet; 13 gate errors; low speed being routed |
