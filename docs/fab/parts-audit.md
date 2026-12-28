@@ -1,0 +1,390 @@
+# Tau Zero parts audit (symbol, footprint and pin position against the maker's data sheet)
+
+Audited head: `fab/tau-6l` at 25ec58f. Date of the audit and of the stock figures: 2026-12-28 (UTC).
+Nothing in this file is a copy of a data sheet or a drawing. Documents are cited by title, revision and page; the link table at the end gives the public URL of each. Data sheets are copyrighted and are kept out of git.
+Verdict words: PASS = checked against a cited page; FAIL = contradicts the data sheet; NOT VERIFIED = document missing, silent or ambiguous, so no pass is claimed.
+"Position checked" means the pin was located physically (data sheet view, then rotation into the footprint frame), not by number alone. Footprints come from the schematic assignments and the libraries, not from the board file.
+Stock figures come from the public LCSC product API and the public JLCPCB parts search (J = JLC assembly stock, L = LCSC stock); no login, cart or order was used.
+
+## Summary
+
+- New or changed on `fab/tau-6l` since the last audit: U8 TPS63802 and L3, U9 TPS22950, C45-C52, R50-R54, and changed codes for C3, CC7, CH2, CU4 (new C50, C52, C49).
+- Q4 and Q5: fixed. The 6l netlist has pad 1 = S, pad 2 = G (+3V3_VCC_IO), pad 3 = D for both, which matches Rohm 2SK3018 Rev.B p1 by position. This was the only symbol-to-footprint fault found.
+- The 6.3 V capacitors on 5 V nets (CU4, CC7, CH2) are replaced by 10 V CL05A106MP5NUNC. C3 is now a 16 V part. The earlier derating warning is closed for those refs.
+- Open faults: L3 pads are smaller than Murata's recommended land (low). Everything else is PASS or NOT VERIFIED as listed.
+- Parts with the pin function table or lands NOT VERIFIED: HDMI1 (function table), J1 (contact side and pin-1 end), DP40 (numbering), ANT1 lands, LP1-3, LW1, all passive lands. See "Open points".
+- Stock: one line AT RISK (ED20-ED27 ESD, C970028) and three WATCH lines (ANT1, TF1, R33/RS4). See the stock table.
+
+## Faults and notes
+
+| # | Ref | Severity | Finding | Evidence |
+|---|---|---|---|---|
+| 1 | L3 (DFE201612E-R47M=P2, C668312) | LOW, open | Footprint pads smaller than the recommended land. | Murata J(E)TE243A-0006B-01 p5: recommended gap 0.8, overall 2.4, height 1.8. Footprint `L_Murata_DFE201612E_2016` has 0.55x1.6 pads at +-0.725 (gap 0.9, overall 2.0, height 1.6). Rating is fine (0.47 uH, Isat 5.5 A, Itemp 4.5 A, DCR 26 mohm). |
+| 2 | Q4, Q5 | CLOSED | Symbol had G on pin 1 and S on pin 2. Now S=1, G=2, D=3, confirmed in the 6l netlist. | Rohm 2SK3018 Rev.B p1; footprint `lcsc:SOT-323_L2.0-W1.3-P1.30-LS2.1-TR` is the mirror of KiCad's stock SOT-323 and follows Rohm numbering. |
+| 3 | U9 ILIM | NOTE | R54 1.5k sets about 0.75 A (interpolated, +-25%), ON is tied to VIN. | TPS22950 ZHCSMW7A electrical table (RILIM 1.15k to 1.0 A, 2.21k to 0.5 A). Confirm the ACC_5V load stays below this. |
+| 4 | C3, C52 (C6204143) | NOTE | Murata marks the part "for only mobile devices". DC-bias curve not obtained. | Murata GRM035R61C225ME01D sheet, rated-value table. |
+| 5 | CC7, CH2, CU4, C50 (C315248) | NOTE | 10 V part on 5 V rails: voltage margin is fine, effective capacitance at 5 V not quantified for this MPN. | Samsung CL05A106MP5NUNC spec sheet (10 V, 0402). The old 6.3 V part lost about 76% at 5.0 V. |
+| 6 | U1 | NOTE | H616 data sheet Rev 1.0 is inconsistent: Table 4-2 lists AC_VRA1 at D17, pin map Fig 7-1 shows C17. The schematic uses C17; the Kononenko H616 reference design also uses C17 and leaves D17 unconnected. | H616 data sheet Rev 1.0 p20-25, p58. |
+| 7 | Cosmetic | NOTE | UW1 symbol names pins 37/38 GPIO4/GPIO3 where the data sheet says NC. D1 symbol library name differs from the part. U7 footprint is named LAI. Y3 has no MPN field. | AMPAK AP6212 spec REV 2.3. |
+
+## Active parts, connectors, discretes, magnetics
+
+| Refs | LCSC | MPN | Symbol / footprint | Verdict | Source (doc, rev, page) | Notes | Position checked |
+|---|---|---|---|---|---|---|---|
+| U1 | C5365289 | H616 | H616 / BGA-284 14.0x12.0 P0.65 | code ok (J272 L272); pins PASS 284/284; lands PASS | Allwinner H616 Datasheet Rev 1.0 Table 4-2 p20-25, power/ground p25-26, pin map Fig 7-1 p58, package p59 | DDR3 function mapping of SA*/SBG*/SCS*/SODT* names is not in the datasheet: NOT VERIFIED (net assignment only). AC_VRA1 C17 vs D17 inconsistency in the datasheet. | PASS. View: p59 TOP VIEW (A1 top-left, cols 1-21 left to right, rows A-V down; BOTTOM VIEW on the same page is mirrored 21..1). Fig 7-1 pin map is unlabelled but has the TOP VIEW orientation. Fp A1 (-6.5,-5.525), A21 (+6.5,-5.525), V1 (-6.5,+5.525). |
+| U2 | C5365290 | AXP313A | AXP313A / QFN-20 3x3 P0.4 EP1.7 | PASS (J2172 L2091) | AXP313A datasheet Table 4-1 p7-8, package p29 | Pin 1 in fp is the datasheet view rotated 90 deg CCW. | PASS (moderate). Pin Map p7 is unlabelled; the package marking is drawn upright so it is a top view. Pin 1 left edge top, CCW. Fp is CCW with pin 1 bottom-left = datasheet rotated 90 deg CCW, no mirror. |
+| U3 | C5187495 | SY8089AAC | SY8089 / SOT-23-5 | PASS (J7714 L7470) | AN_SY8089/A Rev 0.9A p2, p9 | Divider R40 45.3k / R41 10k gives 3.32 V (Vout = 0.6 (1+R1/R2)). | PASS. "Pinout (top view)" pin 1 bottom-left, CCW. Fp pads 1-3 bottom row left to right, 4-5 top row right to left. No rotation. |
+| U4, U5, U9 | C3230039 | TPS22950YBHR | TPS22950 / TI_YBH0006 | PASS (J4966 L4966) | TI TPS22950 ZHCSMW7A Table 6-1 p4, land p23-24 | Footprint is the datasheet view rotated 90 deg CCW, no mirroring. JLC may need a rotation entry. | PASS (moderate). Fig 6-1 "WCSP-6 Top View", A1 corner; fp = that view rotated 90 deg CCW, no mirror (land pattern p23-24). |
+| U9 (new) | C3230039 | TPS22950YBHR | TPS22950 / TI_YBH0006 | PASS pins by name on the 6l netlist (J4966 L4966) | TI TPS22950 ZHCSMW7A (Dec 2020, rev Jun 2022) pin table p4 (ON A1, FLT A2, VIN B1, VOUT B2, GND C1, ILIM C2) | ON A1 and VIN B1 on +5V1, VOUT B2 on ACC_5V, GND C1, ILIM C2 to GND through R54 1.5k, FLT A2 unconnected. ILIM interpolated from the sheet points 1.15k to 1.0 A and 2.21k to 0.5 A (+-25%): about 0.75 A typ at 1.5k, not a tabulated value. Check that 0.75 A suits the ACC_5V load. ON tied to VIN means the switch is always on. | Same part and footprint as U4/U5, which were checked by position. |
+| U6 | C3662799 | TPS259470ARPWR | TPS259470A / VQFN-10 2x2 | PASS (J13684 L13605) | TI TPS25947 ZHCSL91B Table 6-1 p4-5, land RPW0010A p69-70 | Pad deviations at most 0.03 mm (EasyEDA footprint). | PASS. Fig 6-1 RPW "Top View": 1-4 left top to bottom, 7-10 right bottom to top; fp same, no rotation. |
+| U7 | C2836598 | TUSB320LIRWBR | TUSB320LI / RWB0012A | PASS (J1348 L1348) | TI TUSB320HI/LI ZHCSE04D pin table p3-4, land p36 | Footprint name says LAI (cosmetic). | PASS. "TUSB320L Top View" pin 1 upper left, CCW; fp pin 1 (-0.65,-0.2) upper left, CCW. |
+| U8 | C2845237 | TPS63802DLAR | TPS63802 / VSON-HR-10 DLA0010A | PASS (J17930 L17247) | TI TPS63802 ZHCSJ11D Table 7-1 p4, land p36 | R50 90.9k / R51 10k gives 5.05 V (VFB 0.5 V, p5). EN divider R52 27k / R53 10k gives 1.35 V at 5 V against VIH 1.2 V. | PASS. Fig 7-1 "DLA Package (Top View)" pin 1 top-left, 1-5 down the left; fp same, 6-10 bottom to top on right.  Re-read on the 6l netlist: pin 1 EN (R52/R53 divider), 2 MODE and 3 AGND to GND, 4 FB (R50 90.9k/R51 10k), 5 PG unconnected, 6 VOUT +5V1, 7 L2 and 9 L1 to L3, 8 GND, 10 VIN +5V. Same as the checked pin table. |
+| U61 | C190862 | W25Q128JVPIQ | W25Q128JV / WSON-8 6x5 EP | pins PASS; lands PASS-note (J18534 L18534) | Winbond W25Q128JV Rev F s3.2-3.3 p5, package p69 | Exposed pad floating (datasheet allows). No recommended land in the datasheet, checked only against the outline. | PASS. Datasheet "Top View" (WSON 8); fp pin 1 bottom-left, CCW = datasheet rotated 90 deg CCW (fp body is portrait). |
+| UD1 | C2940213 | K4B4G1646E-BYMA | K4B4G1646E / TFBGA-96 | PASS 96/96 (J1448 L1448) | Samsung K4B4G1646E Rev 1.1 Jun 2016 p6-7 | Pad 0.35 vs ball 0.5. | PASS. "Package Pinout (Top view)... see the balls through the package", A1 top-left, columns 1-9 left to right, rows A-T down. Fp A1 (-3.2,-6.0), A9 (+3.2,-6.0), T1 (-3.2,+6.0). |
+| UW1 | C2798300 | AP6212 | AP6212 / AP6212_12x12 | PASS 47/47 (J681 L681) | AMPAK AP6212 spec REV 2.3 s8.1-8.2 p11-12, layout s9.2 p14 | Pins 21/23 buck nets only verifiable as "internal buck generation pin". | PASS. "TOP VIEW" pin 1 top-left, CCW 1-11 left, 12-22 bottom, 23-33 right, 34-44 top; fp pin 1 (-5.69,-4.5) top-left, CCW. |
+| TYPEC1, TYPEC2 | C165948 | TYPE-C-31-M-12 | USB-C / HRO_TYPE-C-31-M-12 | PASS (J174025 L150485) | HRO drawing sheet 1/1 REV A 2020.12.08 (image-only, read visually) | Positioning hole 1.68 vs 1.64 (within tolerance). Overhang and placement not checked (stale board). | PASS. Recommended PCB layout is "COMPONENT SIDE" view. Left to right: A1/B12, A4/B9, B8, A5, B7, A6, A7, B6, A8, B5, B4/A9, B1/A12 = fp x -3.2, -2.4, -1.75, -1.25, -0.75, -0.25, +0.25, +0.75, +1.25, +1.75, +2.4, +3.2, each pad name matches. Mouth toward the PCB edge (+y in fp). |
+| HDMI1 | C2682170 | A71-05H4-111N1 | HDMI / HDMI-SMD_A71 | pins NOT VERIFIED; lands PASS (J7617 L7228) | XKB drawing REV A0 (no pin table) | Numbering agrees only with secondary sources (pinouts.ru, radio-electronics). Pad 1 at +x resolved by view reasoning (moderate confidence). Pad width 0.20 vs 0.23. | Lands PASS (moderate): the PCB layout view shares columns with the top view above it, where PIN 1 is at the right and PIN 19 at the left; fp pad 1 at +x. Pin function table NOT VERIFIED (no table in the drawing). |
+| TF1 | C114218 | DM3AT-SF-PEJM5 | microSD / SD-SMD_DM3AT | PASS (J1119 L661) | Hirose DM3 catalogue May 1 2017 p3 | Switch pad A/B assigned to fp pads by position only. Offsets to slot centreline not re-derived. | PASS. Recommended mounting pattern is a TOP VIEW with #1 rightmost; fp pad 1 at the right end. |
+| J1 | C5362158 | 05A20L24P | FPC 24P 0.5 | pins NOT VERIFIED; lands PASS (J3387 L3380) | HanElectricity drawing A 2015/5/3 | The drawing has no pin-1 mark or contact side, so pin-1 end and mirroring cannot be verified. | NOT VERIFIED: no pin-1 mark and no statement of contact side; fp pad 1 at x -5.75 (left) is unconfirmed. |
+| DP40 | C50980 | 2x20 header | 2.54 mm 2x20 | pins NOT VERIFIED; lands PASS (J1091 L830) | BOOMELE drawing | No pin numbering on the drawing, only the usual odd/even convention. Drawing hole 1.0 vs fp drill 1.1. | NOT VERIFIED from the datasheet (no numbering). Secondary: Pi layout (pin 1 square pad, odd pins inner row, even pins board-edge row). Board placement (stale file): rot 180 deg, pin 1 at the SD end, odd row inner, consistent with a Pi Zero turned 180 deg. |
+| SW1, SW2 | C231329 | B3U-1000P | SW_Push / SW_SPST_B3U-1000P | PASS | Omron B3U catalogue A-241 p2 | Pads 0.9x1.7 at +-1.7 vs example 0.8x1.7 (outer 4.2, inner 2.6): 0.05 mm. Two-terminal, 1/2 interchangeable. | N/A: two-terminal, interchangeable. |
+| ANT1 | C17531353 | 2450AT07A0100001T | ANT / ANT-SMD_4P L1.0 W0.5 | pins PASS; lands NOT VERIFIED (J48 L0) | Johanson 2450AT07A0100 Ver 3.1 10/12/2020 p1 (1 Feed, 2 GND, 3 GND, 4 Feed), p2 mounting | Feed on 1,4 and GND on 2,3 match. The fp numbering is the p1 figure, which is the p2 top view rotated 90 deg CW (same chirality). p2 is a raster without pad dimensions. Keep-out (no-ground 4.0 x 1.2 area) and placement not checked. LCSC stock 0, JLC 48. | PASS. p2 "Test Board-Top View" land numbering 3 2 / 4 1 (feed 4,1 bottom row; GND 3,2 top row); fp is that view rotated 90 deg CCW (2 1 / 3 4, feed in the right column), same chirality. Pad dimensions NOT VERIFIED. |
+| XS1 | C5210655 | X201624MOB4SI | crystal / CRYSTAL-SMD_4P 2.0x1.6 | pins PASS, lands PASS (J4928 L915) | YXC YSX211SL p1 (CL options 8, 9, 12 pF or specify) | MPN decode (24 MHz, CL) not in the datasheet: NOT VERIFIED. CS1/CS2 18 pF gives 9 pF plus stray, so about 12 pF: fits a 12 pF part, not a 16 pF one. | PASS. p1 "Top View": #1 bottom-left, #2 bottom-right, #3 top-right, #4 top-left; crystal connection on #1/#3, GND on #2/#4; fp 1 (-0.7,+0.55) bottom-left, 2 bottom-right, 3 top-right, 4 top-left. |
+| YW1 | C136078 | X3S026000BG1S-HU | crystal / CRYSTAL-SMD_4P 3.2x2.5 | PASS (J3038 L3035) | Harmony HSX321S spec 2016.09.29 p1 (26 MHz, CL 16 pF) | CW20/CW21 24 pF plausible. | PASS. "TOP VIEW" #1 bottom-left, CCW, crystal on 1/3, GND on 2/4; fp 1 (-1.1,+0.85) bottom-left, CCW. |
+| Y3 | C1987384 | TG-3541CE | OSC_Epson_TG-3541CE | PASS (J1120 L903) | Epson TG-3541CE/CEA rev 1.0 p1, p3 | Frequency suffix KXA3 not decoded. | PASS (moderate). p3 land pattern top view, #1 bottom-left; fp 1 (-1.55,+1.0) bottom-left, 1-5 along the bottom, 6-10 back along the top. |
+| Q2 | C15127 | AO3401A | PMOS / SOT-23 | PASS conditional (J1477502, base) | AOS AO3401A Rev 3.1 Dec 2023 p1 | Datasheet has no package drawing or pin numbers; numbering follows JEDEC TO-236. No land pattern, pad size not verified. | PASS. AOS p1 "Top View": D top, G bottom-left, S bottom-right. Fp pad 3 left, pad 1 (1.15,+0.95), pad 2 (1.15,-0.95); turn pad 3 to the top (90 deg CW) and pad 1 is bottom-left (G), pad 2 bottom-right (S). Symbol 1=G, 2=S: correct. |
+| Q4, Q5 | C113315 | 2SK3018T106 | NMOS / SOT-323 | PASS after fix: pad 1 = S (HSCL/HSDA), pad 2 = G (+3V3_VCC_IO), pad 3 = D (HDMI_SCL/SDA) in the 6l netlist; lands PASS (J54791 L42210) | Rohm 2SK3018 Rev.B p1 | The symbol was wrong earlier (G on 1, S on 2); fixed on the merged branch. | PASS. Rohm p1 drawing (view unlabelled, read as top view): D top, G bottom-left, S bottom-right. Project footprint `lcsc:SOT-323_L2.0-W1.3-P1.30-LS2.1-TR` is the mirror of KiCad stock SOT-323 and follows Rohm numbering: pad 3 (-0.8,0), pad 1 (+0.8,-0.65), pad 2 (+0.8,+0.65); turning pad 3 to the top (90 deg clockwise) puts pad 1 bottom-right (source) and pad 2 bottom-left (gate). |
+| D1, D2 | C130719, C130723 | NCD0402R1, NCD0402G1 | LED / LED 1005 | PASS (J280122, J455212) | NationStar chip LED sheet p2 | (1) is the cathode, matches the schematic. Land view is a bottom view. D2 assumed to share the drawing. | Datasheet side CLOSED, placement side needs the preview. NationStar FGH/BD-0053.01-21B p2: terminal (1) is the cathode (polarity drawing "-" on (1)); outline top view (emitting centre visible) has (1) at the left end at rotation 0; the green T cathode mark is on the underside next to (1). Lands on pad 1 (-0.37), net GND. JLC pad map (rea/tau-zero-rpi-clone.jlc-pads.json, C130719) holds the same pad 1 at (-0.37,0), so the CPL rotation is the geometric match to JLC pad numbering. |
+| D17 | C22624 | B5819WS | Schottky / SOD-323 | PASS conditional (J309841) | JCET B5817WS-5819WS Rev E p1, p3 | Bar is the cathode. The datasheet has no pad numbers, so bar-to-pad mapping relies on the KiCad K=1 convention. VRRM 40 V, 1 A. | Datasheet side CLOSED: JCET B5819WS Rev E p3 top view: "+" left, "-" right, black bar at the RIGHT end at rotation 0 (cathode). Fp pad 1 (K, HDMI_CEC) is LEFT, so at rotation 0 the bar would sit on pad 2 (anode net): the part must go on rotated 180 deg from the datasheet drawing. C22624 is NOT in the project pad map, so no rotation check exists for it. Fp has no silkscreen polarity mark. Preview must settle it. |
+| ED2, ED3, ED4, ED13, ED14 | C2443373 | PESD24VF1BLYL | TVS / SOD-882 | PASS (J455628) | Nexperia PESD24VF1BL 14 Feb 2014 p2, Fig 9 p10 | Bidirectional, VRWM 24 V. | N/A: bidirectional, two pins interchangeable. |
+| ED7, ED9, ED10, ED15, ED17 | C907837 | RCLAMP0524P | TVS array / DFN2510-10 | PASS (J326134) | Tech Public RCLAMP0524P p1, p5 | Pins 3 and 8 share a centre pad. Moisture level 3. | PASS. Datasheet drawing: pins 1-5 along the bottom left to right, 6-10 along the top right to left, GND centre; fp identical orientation (pin 1 (-1.0,+0.44) bottom-left). View is unlabelled but a mirror only swaps equivalent clamp channels (1<->5, 2<->4), so it cannot change function. |
+| ED8 | C2905641 | AZ5825-01F | TVS / DFN1006-2 | PASS-note (J15919) | Tech Public AZ5825-01F p1, p4 | Pads smaller than suggested (overall 1.04 vs 1.30). Bidirectional. | N/A: bidirectional single line. |
+| ED11, ED12 | C15999 | USBLC6-2P6 | TVS / SOT-666 | PASS (J35551) | ST Doc ID 11265 Rev 5 Oct 2011 Fig 1 p1, Fig 20 | Pin 1 is the datasheet view rotated 180 deg. | PASS. Fig 1 "top view": pin 1 top-left, 1-3 down the left, 6-4 down the right, GND pin 2 left-middle, VBUS pin 5 right-middle. Fp is that rotated 180 deg: 1 (+0.8,+0.5), 2 (+0.8,0), 3 (+0.8,-0.5), 4 (-0.8,-0.5), 5 (-0.8,0), 6 (-0.8,+0.5). |
+| ED20-ED27 | C970028 (field `LCSC Part`) | TPESD0P2RF-02LS | TVS / DFN0603-2 | PASS (J154 L150) | Tech Public TPESD0P2RF-02LS p1, p4 | On HDMI TMDS lines HTX0-2 and HTXC, pin 1 signal, pin 2 GND. VRWM 5 V, Cj 0.2 typ / 0.25 max pF. Low stock, see the stock table. | N/A: bidirectional. |
+| L2 | C412888 | HEI252012A-2R2M-Q8 | inductor / Chilisin_HEI252012A | PASS (J22419 L19910) | Chilisin HEI series catalogue | 2.2 uH, Isat 3.0 A, Irms 2.5 A. Pads 0.8x2.3 at +-1.0 match recommended. Isat equals the SY8089 peak limit. | N/A: two-terminal. |
+| L3 | C668312 | DFE201612E-R47M=P2 | inductor / L_Murata_DFE201612E_2016 | rating PASS; lands FAIL low (J17029 L17030) | Murata J(E)TE243A-0006B-01 p2, p5 | See fault 2. | N/A |
+| LP1, LP2, LP3 | C435392 | DFE252012F-1R0M=P2 | inductor / Murata_DFE252012F_2520 | rating PASS; lands NOT VERIFIED (J56796 L56795) | Murata datasheet updated 2019/09/15 p1 | 1.0 uH, Isat 4.7 A, Itemp 3.3 A, DCR 40 mohm. The 2-page sheet has no land pattern. Pads 0.8x2.0 at +-1.0 vs body 2.5x2.0 plausible. | N/A |
+| LW1 | C2849424 | PNLS252010-4R7M | inductor / IND-SMD_L2.5-W2.0-B | value PASS; lands NOT VERIFIED (J1957 L1950) | PNLS spec Appendix A | 4.7 uH, DCR 300 mohm, Isat 0.95 A. No recommended pattern in the document. Fp pads 1.1x2.2 at +-0.9. | N/A |
+| CP26 | C696794 | T490B157M010ATE500 | tantalum / KEMET_T490_B_3528_21_DensityB | PASS conditional (J3608 L3527) | KEMET T2005_T491 2/17/2020 Table 2 land dimensions, dimension table p4, reverse-voltage section | The LCSC datasheet is the T491 series, not T490: body and land for case B 3528-21 are shared but T490 ratings and ESR are NOT VERIFIED. Land Density B (L 1.80, S 1.12, W 2.23) equals the fp. Symbol pin 1 is "+" on +5V. Silkscreen stripe side not checked. 10 V on 5 V is a 50% derate. | Datasheet side CLOSED: KEMET T491 p4 sheet "Polarity Stripe (+)" on the anode end; positive terminal identified by the stripe. Fp pad 1 (+, +5V) at x=-1.46 and the fp Fab layer draws the stripe at the left, so stripe end = pad 1. Not in the project pad map and no silkscreen. Preview must show the stripe over the pad on +5V. |
+| TP1-TP16 | none | test points | TestPoint_Pad_D1.0mm | no datasheet | n/a | Plain 1.0 mm pad. | N/A |
+
+## Passives
+
+Pins of two-terminal parts are trivially numbered 1/2. Lands were compared only with the body size, not with a manufacturer pattern. Yageo points to a separate "Chip resistors mounting" document; Murata and Samsung give no land patterns in the sheets above.
+
+### Capacitors
+
+| Refs | LCSC | MPN | Value | Footprint | Code/value/rating | Lands | JLC stock | Note |
+|---|---|---|---|---|---|---|---|---|
+| C4,CP11 | C335103 | GRM035R60J475ME15D | 4.7uF | lcsc:C_0201_0603Metric_C335103 | PASS (LCSC record: 4.7uF X5R 6.3 V) | NOT VERIFIED vs maker land pattern | 275088 | on rails below 4 V only (check the net before reuse) |
+| C3, C52 (changed/new) | C6204143 | GRM035R61C225ME01D | 2.2uF | lcsc:C_0201_0603Metric_C335103 | PASS: Murata sheet gives 0603M (0201) 0.6x0.3x0.5 mm, X5R, DC 16 V, 2.2 uF +-20%, -55 to 85 C, "Limited application: for only mobile devices" | NOT VERIFIED vs maker land pattern (footprint shares the 4.7uF pad set, 0.35x0.4 at +-0.32) | 8574 | on ACC_5V and +5V (31% of rating). DC-bias curve not in the sheet; capacitance at 5 V not quantified. The "mobile devices only" limitation is a Murata application note: flag for a product that is not mobile equipment. |
+| CD2-CD5,CP12,CP15,CS11,CS12,CS14,CW27 | C170153 | CL03A105MP3NSNC | 1uF | lcsc:C_0201_0603Metric | PASS (LCSC record: Capacitance=1uF; Temperature Coefficient=X5R; Tolerance=±20%; Voltage ) | NOT VERIFIED vs maker land pattern | 450195 |  |
+| CD16 | C85901 | GRM0335C1H2R2CA01D | 2.2pF | lcsc:C_0201_0603Metric | PASS (LCSC record: Capacitance=2.2pF; Temperature Coefficient=C0G; Voltage Rating=50V) | NOT VERIFIED vs maker land pattern | 17906 |  |
+| CE1 | C285110 | 0201B332K500NT | 3.3nF | lcsc:C_0201_0603Metric | PASS (LCSC record: Capacitance=3.3nF; Temperature Coefficient=X7R; Tolerance=±10%; Voltag) | NOT VERIFIED vs maker land pattern | 25106 | dV/dt cap of U6, 3.3n 50 V ok |
+| CP13,CS3 | C272854 | CC0201KRX7R8BB102 | 1nF | lcsc:C_0201_0603Metric | PASS (LCSC record: Capacitance=1nF; Temperature Coefficient=X7R; Tolerance=±10%; Voltage ) | NOT VERIFIED vs maker land pattern | 155320 |  |
+| CS1,CS2 | C62164 | 0201CG180J500NT | 18pF | lcsc:C_0201_0603Metric | PASS (LCSC record: Capacitance=18pF; Temperature Coefficient=C0G; Tolerance=±5%; Voltage ) | NOT VERIFIED vs maker land pattern | 1206288 | xtal load for XS1 (YSX211SL CL options 8/9/12 pF): 9 pF + stray, fits 12 pF, actual CL of X201624MOB4SI not decoded |
+| CS8 | C76932 | GRM033R60J224ME15D | 220nF | lcsc:C_0201_0603Metric | PASS (LCSC record: Capacitance=220nF; Temperature Coefficient=X5R; Tolerance=±20%; Voltag) | NOT VERIFIED vs maker land pattern | 276966 |  |
+| CS9,CS10 | C326573 | CC0201KRX5R5BB474 | 470nF | lcsc:C_0201_0603Metric | PASS (LCSC record: Capacitance=470nF; Temperature Coefficient=X5R; Tolerance=±10%; Voltag) | NOT VERIFIED vs maker land pattern | 75064 |  |
+| CW20,CW21 | C541209 | CC0201JRNPO9BN240 | 24pF | lcsc:C_0201_0603Metric | PASS (LCSC record: Capacitance=24pF; Temperature Coefficient=NP0; Tolerance=±5%; Voltage ) | NOT VERIFIED vs maker land pattern | 7262 | xtal load for YW1 (CL 16 pF per HSX321S p1): 24p+stray, plausible, not measured |
+| C12,C42,CC2,CC4-CC6,CC8,CD6-CD15,CH1,CP14,CP27,CS5,CS7,CS13,CS15-CS19,CU7,CW24,CW26 | C85923 | GRM033C71C104KE14D | 100nF | lcsc:C_Murata_GRM033_KE14 | PASS (LCSC record: Capacitance=100nF; Temperature Coefficient=X7S; Tolerance=±10%; Voltag) | NOT VERIFIED vs maker land pattern | 1405135 | 16 V ok on all nets (max 5 V) |
+| C11,C16,C17,CC1,CD1,CP2-CP5,CP7,CP8,CP10,CS4,CS6 | C15525 | CL05A106MQ5NUNC | 10uF | lcsc:C_0402_1005Metric_C15525 | PASS (LCSC record: 10uF X5R 6.3 V) | NOT VERIFIED vs maker land pattern | see stock table | rails below 4 V only |
+| CC7, CH2, CU4, C50 (changed/new) | C315248 | CL05A106MP5NUNC | 10uF | lcsc:C_0402_1005Metric_C15525 | PASS: Samsung spec sheet: 0402, X5R, 10 uF +-20%, rated 10 V, 1.0x0.5x0.5 mm (+-0.2), terminal 0.25 +-0.10 | NOT VERIFIED vs maker land pattern | 526632 | CC7, CU4, C50 on +5V1 (U8 out), CH2 on HDMI_5V: 50 to 54% of rating, no longer the 79% warning. The DC-bias curve of this MPN was not obtained, so the capacitance at 5 V stays unquantified (the 6.3 V part lost about 76%). |
+| CW22 | C368809 | CL05A475KP5NRNC | 4.7uF | lcsc:C_Samsung_CL05_015 | PASS (LCSC record: Capacitance=4.7uF; Temperature Coefficient=X5R; Tolerance=±10%; Voltag) | NOT VERIFIED vs maker land pattern | 1309765 |  |
+| C5,C40,C44,CP1,CP6,CP9 | C96446 | CL10A106MA8NRNC | 10uF | lcsc:C_0603_1608Metric_C96446 | PASS (LCSC record: Capacitance=10uF; Temperature Coefficient=X5R; Tolerance=±20%; Voltage) | NOT VERIFIED vs maker land pattern | 4838924 | 25 V on 5 V ok |
+| C41,C43,CW25 | C59461 | CL10A226MQ8NRNC | 22uF | lcsc:C_0603_1608Metric | PASS (LCSC record: Capacitance=22uF; Temperature Coefficient=X5R; Tolerance=±20%; Voltage) | NOT VERIFIED vs maker land pattern | 3361570 | 6.3 V on +3V3 ok (52%) |
+| C45-C49,CW23 | C86295 | CL10A226MP8NUNE | 22uF | lcsc:C_0603_1608Metric | PASS (LCSC record: 22uF X5R 10 V) | NOT VERIFIED vs maker land pattern | 611033 | C45-C48 and the new C49 are on +5V/+5V1 (50% of rating); expect heavy DC-bias loss. U8 needs CI >= 4 uF and CO >= 7 uF effective (ZHCSJ11D p5). |
+| C51 | C85923 | GRM033C71C104KE14D | 100nF | lcsc:C_Murata_GRM033_KE14 | PASS (same code as the other 100 nF) | NOT VERIFIED | see stock table | on ACC_5V next to C52: 16 V rating on 5 V is fine |
+
+### Resistors
+
+| Refs | LCSC | MPN | Value | Footprint | Code/value | Lands | JLC stock | Note |
+|---|---|---|---|---|---|---|---|---|
+| RW20 | C100162 | CR0201JH0220G | 22R | lcsc:R_0201_0603Metric | PASS | NOT VERIFIED vs maker land pattern | 807 | UniOhm CR0201, uses the Yageo-named footprint (same 0201 pads) |
+| R15,R32,R44,R46,R48,RC1,RC3,RW21 | C106224 | RC0201FR-07100KL | 100k | lcsc:R_Yageo_RC0201 | PASS | NOT VERIFIED vs maker land pattern | 827709 |  |
+| R5,R6,R19,R20,R23,R38,R39,R53,RC4,RC5,RD6,RH3,RH13,RH14,RS7,RS9,RW1-RW5,RW9,RW22 | C106225 | RC0201FR-0710KL | 10k | lcsc:R_Yageo_RC0201 | PASS | NOT VERIFIED vs maker land pattern | 2347550 |  |
+| R33,RS4 | C106226 | RC0201FR-0710RL | 10R | lcsc:R_Yageo_RC0201 | PASS | NOT VERIFIED vs maker land pattern | 95757 |  |
+| R10 | C106227 | RC0201FR-070RL | 0R | lcsc:R_Yageo_RC0201 | PASS | NOT VERIFIED vs maker land pattern | 1156806 | R10 has empty MPN field in schematic; LCSC MPN RC0201FR-070RL |
+| R42,RH12,RP4 | C138135 | RC0201FR-074K7L | 4.7k | lcsc:R_Yageo_RC0201 | PASS | NOT VERIFIED vs maker land pattern | 4049903 |  |
+| RP3 | C138163 | RC0201FR-07200KL | 200k | lcsc:R_Yageo_RC0201 | PASS | NOT VERIFIED vs maker land pattern | 560611 |  |
+| R49,RD2,RD3 | C138165 | RC0201FR-071KL | 1k | lcsc:R_Yageo_RC0201 | PASS | NOT VERIFIED vs maker land pattern | 1401924 |  |
+| RP5,RP7 | C142018 | RC0201FR-072K2L | 2.2k | lcsc:R_Yageo_RC0201 | PASS | NOT VERIFIED vs maker land pattern | 969712 |  |
+| R45, R54 | C155737 | RC0201FR-071K5L | 1.5k | lcsc:R_Yageo_RC0201 | PASS | NOT VERIFIED vs maker land pattern | see stock table | R54 is the U9 ILIM resistor, see U9 |  |
+| RD1,RD5 | C155745 | RC0201FR-07240RL | 240R | lcsc:R_Yageo_RC0201 | PASS | NOT VERIFIED vs maker land pattern | 276930 |  |
+| R52,RH7,RW10 | C273283 | RC0201FR-0727KL | 27k | lcsc:R_Yageo_RC0201 | PASS | NOT VERIFIED vs maker land pattern | 61714 | R52 27k/R53 10k EN divider on +5V -> 1.35 V vs EN VIH 1.2 V (TPS63802 p5) |
+| R4,RP1,RP2 | C274341 | RC0201FR-075K1L | 5.1k | lcsc:R_Yageo_RC0201 | PASS | NOT VERIFIED vs maker land pattern | 96802 |  |
+| RS8 | C274346 | RC0201FR-07150KL | 150k | lcsc:R_Yageo_RC0201 | PASS | NOT VERIFIED vs maker land pattern | 42824 |  |
+| RH15 | C295780 | RC0201FR-0718KL | 18k | lcsc:R_Yageo_RC0201 | PASS | NOT VERIFIED vs maker land pattern | 29878 |  |
+| RH2,RH4 | C295785 | RC0201FR-071K8L | 1.8k | lcsc:R_Yageo_RC0201 | PASS | NOT VERIFIED vs maker land pattern | 6190 |  |
+| RS3 | C295786 | RC0201FR-071ML | 1M | lcsc:R_Yageo_RC0201 | PASS | NOT VERIFIED vs maker land pattern | 1821961 |  |
+| R8,R9 | C295802 | RC0201FR-07470RL | 470R | lcsc:R_Yageo_RC0201 | PASS | NOT VERIFIED vs maker land pattern | 180625 |  |
+| R47,RE1 | C327390 | RC0201FR-07374KL | 374k | lcsc:R_Yageo_RC0201 | PASS | NOT VERIFIED vs maker land pattern | 7271 |  |
+| R7 | C327392 | RC0201FR-072KL | 2k | lcsc:R_Yageo_RC0201 | PASS | NOT VERIFIED vs maker land pattern | 166894 |  |
+| RP6 | C57784 | RC0201FR-07510RL | 510R | lcsc:R_Yageo_RC0201 | PASS | NOT VERIFIED vs maker land pattern | 462953 |  |
+| RD4,RH6,RS1 | C77623 | RC0201FR-07100RL | 100R | lcsc:R_Yageo_RC0201 | PASS | NOT VERIFIED vs maker land pattern | 1237694 |  |
+| RE2 | C851667 | RC0201DR-071K27L | 1.27k | lcsc:R_Yageo_RC0201 | PASS | NOT VERIFIED vs maker land pattern | 3929 |  |
+| R41,R51 | C852211 | RT0201BRD0710KL | 10k | lcsc:R_Yageo_RT0201 | PASS | NOT VERIFIED vs maker land pattern | see stock table | R51 10k thin film; second 10k code (RC0201 C106225) used elsewhere, both fine |
+| R40 | C852795 | RT0402BRD0745K3L | 45.3k | lcsc:R_Yageo_RT0402 | PASS | NOT VERIFIED vs maker land pattern | 10632 | divider for U8 (R50 90.9k/R51 10k -> 5.05 V, VFB 0.5 V TPS63802 p5) / U3 (R40 45.3k/R41 10k -> 3.32 V, Vout=0.6(1+R1/R2) AN_SY8089/A Rev 0.9A application section) |
+| R50 | C852949 | RT0402BRD0790K9L | 90.9k | lcsc:R_Yageo_RT0402 | PASS | NOT VERIFIED vs maker land pattern | 2619 | divider for U8 (R50 90.9k/R51 10k -> 5.05 V, VFB 0.5 V TPS63802 p5) / U3 (R40 45.3k/R41 10k -> 3.32 V, Vout=0.6(1+R1/R2) AN_SY8089/A Rev 0.9A application section) |
+
+## Capacitors on 5 V nets (updated)
+
+| Cap | Net | Part | Rating use at 5.0 V | Status |
+|---|---|---|---|---|
+| CU4, CC7, C50 | +5V1 (U8 output, U4/U5/U9 VIN) | CL05A106MP5NUNC 10 V | 50% (54% at 5.36 V) | PASS on voltage. Capacitance at bias: curve for this MPN not obtained. |
+| CH2 | HDMI_5V | same | 50% (HDMI 5.25 V max: 53%) | same |
+| C3, C52 | +5V, ACC_5V | GRM035R61C225ME01D 16 V | 31% | PASS on voltage. Murata "mobile devices only" application limit. |
+| C45-C49 | +5V, +5V1 | CL10A226MP8NUNE 10 V | 50% | U8 needs CI >= 4 uF and CO >= 7 uF effective (TPS63802 ZHCSJ11D p5); at -75% bias loss two 22 uF still give about 11 uF. |
+
+For the previous 6.3 V CL05A106MQ5NUNC the Samsung characteristics sheet showed about -76% at 5.0 V and -78% at 5.36 V.
+
+## Open points: what was found, what stays open, and the check that closes it
+
+| Item | Found | Stays open | Check that closes it |
+|---|---|---|---|
+| HDMI1 pin function table (C2682170, XKB A71-05H4-111N1) | The XKB drawing (REV A0) has no function table; lands and pad 1 end (right in the top view) are PASS. Secondary lists exist (pinoutguide.com, Wuerth WR-COM 685119136923 is named as the Type C reference by aestechno.com) and disagree with each other on CEC and DDC pins. The Wuerth sheet URL returned an HTML page, not a PDF, so it was not read. | The Type C contact assignment from a primary document. | Read the HDMI Licensing specification (Type C contact table) or the Wuerth 685119136923 sheet from we-online.com in a browser, and compare pins 1 to 19 to the netlist (HTX*, HDMI_SCL/SDA, CEC, HPD, 5V). A loose-part continuity check from the plug side also closes it. |
+| DP40 numbering (C50980, BOOMELE 2x20 header) | Drawing shows lands and the 1.0 mm hole only (fp drill 1.1). No search result gave a primary Raspberry Pi mechanical or numbering page; secondary sites agree on odd pins in one row, pin 1 3V3, pin 2 5V. | Primary numbering document. | The header is plain 2.54 mm, so numbering is the board's own: close by a view of the JLC assembly preview with the square pad at pin 1 and by checking +3V3 on pin 1 and +5V on pin 2 against the Raspberry Pi 40-pin documentation on raspberrypi.com. |
+| J1 contact side and pin-1 end (C5362158, Han 05A20L24P) | LCSC and JLC list the part as bottom contact; the Han drawing (A, 2015/5/3) does not state the side and has no pin-1 mark. Pin 24 versus pin 1 end follows the pad numbering, which is plain. | Contact side as drawn by the maker. | Measure a loose part: with the flap hinged toward the viewer, see which side the contacts are on, then continuity from pad 1 to the contact nearest the board edge. Or JLC's assembly preview showing contacts toward the interior (see below). |
+| Lands without a maker's pattern | LP1-3 (Murata sheet has no land), LW1 (PNLS spec has none), ANT1 (Johanson p2 drawing is raster), all passives (Yageo points to another document; Murata, Samsung give none). | Maker land for those parts. | Murata land-pattern PDFs for DFE252012F and Yageo "Chip resistors mounting", Johanson application note for the 2450AT07A0100; or JLC DFM report on the real files, which compares pads to the part body. |
+| D1/D2, D17, CP26 polarity on the board | Data sheet side closed: D1/D2 cathode is terminal (1), D17 bar is the cathode (JCET Rev E p1, p3), CP26 stripe is the anode end (KEMET T491 p4). None has a silkscreen polarity mark. | Whether the assembly orientation is right. | JLC's assembly preview must show: D1/D2 cathode end over pad 1 (GND), D17 bar over HDMI_CEC pad 1, CP26 stripe over the +5V pad 1. |
+
+## Stock table (collected 2026-12-28, 78 distinct LCSC codes, 240 components in the netlist)
+
+Quantity: 5 boards plus a spare allowance chosen by this audit: +20 for 0201/0402 passives, +10 for 0603 passives, +2 for everything else. (The project's own check, `tools/check_supply.py`, uses JLC's recommended quantity; the figures here are simpler and stated so they can be replaced.) Type: JLC "basic" = no extra feeder fee, "extended" otherwise. Risk rule: AT RISK = JLC stock below 5 times the need; WATCH = JLC stock below 10 times the need, or LCSC stock below the need (JLC stock alone then carries the order).
+4 lines are basic, 74 are extended. A snapshot only: stock moves in hours (TF1 C114218 fell from 1119 to 444 the same day).
+
+| LCSC | MPN | Refs | Per board | Need (5 boards + spare) | JLC stock | LCSC stock | Type | Risk |
+|---|---|---|---|---|---|---|---|---|
+| C970028 | TPESD0P2RF-02LS | ED20..ED27 (8) | 8 | 42 | 154 | 150 | extended | AT RISK |
+| C17531353 | 2450AT07A0100001T | ANT1 | 1 | 7 | 48 | 0 | extended | WATCH |
+| C114218 | DM3AT-SF-PEJM5 | TF1 | 1 | 7 | 444 | 0 | extended | WATCH |
+| C106226 | RC0201FR-0710RL | R33, RS4 | 2 | 30 | 95757 | 0 | extended | WATCH |
+| C100162 | CR0201JH0220G | RW20 | 1 | 25 | 807 | 800 | extended | ok |
+| C5365289 | H616 | U1 | 1 | 7 | 272 | 272 | extended | ok |
+| C2798300 | AP6212 | UW1 | 1 | 7 | 691 | 691 | extended | ok |
+| C852949 | RT0402BRD0790K9L | R50 | 1 | 25 | 2619 | 2600 | extended | ok |
+| C50980 | 2.54mm 2*20PStraight Pin Header | DP40 | 1 | 7 | 1091 | 830 | extended | ok |
+| C851667 | RC0201DR-071K27L | RE2 | 1 | 25 | 3929 | 3900 | extended | ok |
+| C1987384 | TG-3541CE 32.7680KXA3 | Y3 | 1 | 7 | 1120 | 903 | extended | ok |
+| C2836598 | TUSB320LIRWBR | U7 | 1 | 7 | 1295 | 1295 | extended | ok |
+| C295785 | RC0201FR-071K8L | RH2, RH4 | 2 | 30 | 5930 | 5900 | extended | ok |
+| C2940213 | K4B4G1646E-BYMA | UD1 | 1 | 7 | 1448 | 1448 | extended | ok |
+| C541209 | CC0201JRNPO9BN240 | CW20, CW21 | 2 | 30 | 7262 | 7200 | extended | ok |
+| C327390 | RC0201FR-07374KL | R47, RE1 | 2 | 30 | 7271 | 7200 | extended | ok |
+| C2849424 | PNLS252010-4R7M 4.7UH | LW1 | 1 | 7 | 1957 | 1950 | extended | ok |
+| C6204143 | GRM035R61C225ME01D | C3, C52 | 2 | 30 | 8574 | 4590 | extended | ok |
+| C3230039 | TPS22950YBHR | U4, U5, U9 | 3 | 17 | 4966 | 4966 | extended | ok |
+| C5365290 | AXP313A | U2 | 1 | 7 | 2172 | 2091 | extended | ok |
+| C852795 | RT0402BRD0745K3L | R40 | 1 | 25 | 10572 | 10560 | extended | ok |
+| C136078 | X3S026000BG1S-HU | YW1 | 1 | 7 | 3038 | 3035 | extended | ok |
+| C5362158 | 05A20L24P | J1 | 1 | 7 | 3382 | 3380 | extended | ok |
+| C5210655 | X201624MOB4SI | XS1 | 1 | 7 | 3422 | 915 | extended | ok |
+| C696794 | T490B157M010ATE500 | CP26 | 1 | 7 | 3608 | 3527 | extended | ok |
+| C85901 | GRM0335C1H2R2CA01D | CD16 | 1 | 25 | 17886 | 17800 | extended | ok |
+| C285110 | 0201B332K500NT | CE1 | 1 | 25 | 24906 | 24900 | extended | ok |
+| C2682170 | A71-05H4-111N1 | HDMI1 | 1 | 7 | 7607 | 7228 | extended | ok |
+| C5187495 | SY8089AAC | U3 | 1 | 7 | 7654 | 7480 | extended | ok |
+| C852211 | RT0201BRD0710KL | R41, R51 | 2 | 30 | 33150 | 21700 | extended | ok |
+| C295780 | RC0201FR-0718KL | RH15 | 1 | 25 | 29878 | 29800 | extended | ok |
+| C2905641 | AZ5825-01F | ED8 | 1 | 7 | 11816 | 11800 | extended | ok |
+| C274346 | RC0201FR-07150KL | RS8 | 1 | 25 | 42634 | 32500 | extended | ok |
+| C273283 | RC0201FR-0727KL | R52, RH7, RW10 | 3 | 35 | 60714 | 60600 | extended | ok |
+| C3662799 | TPS259470ARPWR | U6 | 1 | 7 | 13516 | 13518 | extended | ok |
+| C2845237 | TPS63802DLAR | U8 | 1 | 7 | 14731 | 14735 | extended | ok |
+| C231329 | B3U-1000P | SW1, SW2 | 2 | 12 | 28392 | 28395 | extended | ok |
+| C668312 | DFE201612E-R47M=P2 | L3 | 1 | 7 | 16896 | 16900 | extended | ok |
+| C326573 | CC0201KRX5R5BB474 | CS10, CS9 | 2 | 30 | 75064 | 75000 | extended | ok |
+| C190862 | W25Q128JVPIQ | U61 | 1 | 7 | 18497 | 18497 | extended | ok |
+| C274341 | RC0201FR-075K1L | R4, RP1, RP2 | 3 | 35 | 96786 | 41300 | extended | ok |
+| C435392 | DFE252012F-1R0M=P2 | LP1, LP2, LP3 | 3 | 17 | 49179 | 49175 | extended | ok |
+| C15999 | USBLC6-2P6 | ED11, ED12 | 2 | 12 | 35490 | 33950 | extended | ok |
+| C412888 | HEI252012A-2R2M-Q8 | L2 | 1 | 7 | 22410 | 19910 | extended | ok |
+| C113315 | 2SK3018T106 | Q4, Q5 | 2 | 12 | 53753 | 42210 | extended | ok |
+| C272854 | CC0201KRX7R8BB102 | CP13, CS3 | 2 | 30 | 155320 | 148700 | extended | ok |
+| C295802 | RC0201FR-07470RL | R8, R9 | 2 | 30 | 180355 | 101400 | extended | ok |
+| C170153 | CL03A105MP3NSNC | CD2..CW27 (10) | 10 | 70 | 446205 | 386400 | extended | ok |
+| C327392 | RC0201FR-072KL | R7 | 1 | 25 | 163150 | 12100 | extended | ok |
+| C85923 | GRM033C71C104KE14D | C12..CW26 (32) | 32 | 180 | 1403293 | 1304700 | extended | ok |
+| C335103 | GRM035R60J475ME15D | C4, CP11 | 2 | 30 | 269348 | 150130 | extended | ok |
+| C155745 | RC0201FR-07240RL | RD1, RD5 | 2 | 30 | 274251 | 245400 | extended | ok |
+| C76932 | GRM033R60J224ME15D | CS8 | 1 | 25 | 277706 | 267700 | extended | ok |
+| C155737 | RC0201FR-071K5L | R45, R54 | 2 | 30 | 361176 | 267100 | extended | ok |
+| C907837 | RCLAMP0524P | ED10..ED9 (5) | 5 | 27 | 326645 | 319720 | extended | ok |
+| C315248 | CL05A106MP5NUNC | C50, CC7, CH2, CU4 | 4 | 40 | 526632 | 283240 | extended | ok |
+| C106224 | RC0201FR-07100KL | R15..RW21 (8) | 8 | 60 | 816743 | 493900 | extended | ok |
+| C165948 | TYPE-C-31-M-12 | TYPEC1, TYPEC2 | 2 | 12 | 172584 | 150310 | extended | ok |
+| C86295 | CL10A226MP8NUNE | C45..CW23 (6) | 6 | 40 | 611033 | 166290 | extended | ok |
+| C2443373 | PESD24VF1BLYL | ED13..ED4 (5) | 5 | 27 | 455534 | 455520 | extended | ok |
+| C106225 | RC0201FR-0710KL | R19..RW9 (23) | 23 | 135 | 2285281 | 1295400 | extended | ok |
+| C57784 | RC0201FR-07510RL | RP6 | 1 | 25 | 452939 | 438000 | extended | ok |
+| C138163 | RC0201FR-07200KL | RP3 | 1 | 25 | 550588 | 505200 | extended | ok |
+| C142018 | RC0201FR-072K2L | RP5, RP7 | 2 | 30 | 952224 | 870100 | extended | ok |
+| C77623 | RC0201FR-07100RL | RD4, RH6, RS1 | 3 | 35 | 1214034 | 846800 | extended | ok |
+| C130719 | NCD0402R1 | D1 | 1 | 7 | 274599 | 224100 | extended | ok |
+| C138165 | RC0201FR-071KL | R49, RD2, RD3 | 3 | 35 | 1385370 | 604200 | extended | ok |
+| C62164 | 0201CG180J500NT | CS1, CS2 | 2 | 30 | 1203810 | 1010600 | extended | ok |
+| C22624 | B5819WS | D17 | 1 | 7 | 305135 | 294700 | extended | ok |
+| C106227 | RC0201FR-070RL | R10 | 1 | 25 | 1108994 | 748800 | extended | ok |
+| C368809 | CL05A475KP5NRNC | CW22 | 1 | 25 | 1294384 | 855900 | extended | ok |
+| C15525 | CL05A106MQ5NUNC | C11..CS6 (14) | 14 | 90 | 5652559 | 961200 | basic | ok |
+| C130723 | NCD0402G1 | D2 | 1 | 7 | 455252 | 431440 | extended | ok |
+| C295786 | RC0201FR-071ML | RS3 | 1 | 25 | 1819827 | 1727000 | extended | ok |
+| C138135 | RC0201FR-074K7L | R42, RH12, RP4 | 3 | 35 | 3982562 | 3664400 | extended | ok |
+| C59461 | CL10A226MQ8NRNC | C41, C43, CW25 | 3 | 25 | 3305798 | 398580 | basic | ok |
+| C96446 | CL10A106MA8NRNC | C40..CP9 (6) | 6 | 40 | 6250451 | 2578860 | basic | ok |
+| C15127 | AO3401A | Q2 | 1 | 7 | 1464838 | 983320 | basic | ok |
+
+
+### Lines at risk and checked equivalents (nothing is changed in the schematic)
+
+- **ED20-ED27, ESD, C970028 TPESD0P2RF-02LS** (J154, L150, need 42): equivalent BORN BESD0P2RF-02LS, C5148486 (J2697, L2680, extended), data sheet Rev 2022-Jan-1-A pp 1-5 read: DFN0603-2L, body 0.60 x 0.30 mm (same as the original DFN0603-2), bidirectional, VRWM 5.0 V max, Cj 0.35 pF typ / 0.50 max at 0 V (original 0.2 typ / 0.25 max), clamping 18 V at 4 A. Electrically compatible on voltage; the capacitance is higher, and these sit on HDMI TMDS lines, so the 0.15 pF extra must be accepted by the designer. Pin 1/2 are interchangeable (bidirectional). The BORN sheet has no recommended land pattern, so pad compatibility rests on the same package outline. Other candidate seen, not read: Leiditech ESD0P2RF-02LS C5120676 (stock 4).
+- **ANT1, Johanson 2450AT07A0100001T C17531353** (J48, L0, need 7): enough for one order at 6.9 times the need, but a single supplier with LCSC at zero. No in-stock equivalent was found: C3049585 (2450AT07A0100T, 0 stock), C9900098127 and C9900098128 (0, JLCPCB assembly parts), Sagrad SG901-1066 C7080094 (0 stock, not an equivalent). Action open: buy the part before the order, or consign it.
+- **Q4, Q5 2SK3018T106 C113315** (J54791, L42210): no stock risk. Equivalent with the same positions (D top, G bottom-left, S bottom-right per its Top View) is Diodes BSS138W-7-F C24553 (J319, VGS(th) 0.5 to 1.5 V); higher stock LRC LBSS138WT1G C383201 (J14619, numbering 1 G, 2 S, 3 D, position not dimensioned in its sheet). Both would work with the present symbol (S=1, G=2) only if the vendor numbering is mapped to the same positions: confirmed for BSS138W by the top-view drawing, not for LBSS138WT1G.
+- **UW1 AP6212 C2798300** (J691, L691, need 7): no stock risk now. Only AP6212A (AMPAK) C5289091 is a candidate and has 0 stock; its pin-compatibility was not verified, so it is not a checked equivalent.
+- **TF1 Hirose DM3AT-SF-PEJM5 C114218** (J444, L0, need 7): enough for one order. Same-family listings DM3AT-SF-PEJM5(40) C597971 (J128) and a variant C49260564 (J2463, package field "-"): the variant suffix meaning was not checked, so they are not verified equivalents.
+- **U1 H616 C5365289** (J272, L272, need 7): single source, adequate for one order.
+- **R33, RS4 C106226 RC0201FR-0710RL** (J95757, L0): JLC alone; not a quantity risk.
+
+## Project BOM check
+
+The project's export (`rea_hardware.fab`, `lcsc_of`) accepts the field names `LCSC` and `LCSC Part`. ED20-ED27 store C970028 in `LCSC Part`, so they are in the order BOM. On the earlier head the export gave 216 fitted placements and 76 codes with none blank; CW28/CW29 are DNP and TP1-16, H1-H4 are excluded by the project's rules. On the 6l head the netlist has 78 distinct codes.
+
+## J1 and HDMI1 pad 1 on the board (board file may be stale)
+
+- HDMI1: rot 180, mouth to the top edge (north). Pad 1 at x 43.9, pad 19 at x 51.1, so pad 1 is the WEST end seen from above, and the right-hand end for someone looking into the mouth from outside. This is the XKB top view (PIN 1 right, mouth down) turned 180 deg, no mirror. The body is symmetric, so the preview only shows it through "Top layer, mouth outward"; a mirrored placement would show the part upside down.
+- J1: rot -90, left edge, contacts toward the board interior (east), shield tabs and cable entry toward the edge. Pad 1 at (4.15, 9.28) = NORTH end, pad 24 south. LCSC and JLC list 05A20L24P as "Bottom Contact" (JLC name: flip-top, lower contact); the Han drawing itself does not state the side. The repo documents no cable type: the sheet only says "24-Pin 0.5mm Expansion FPC" and that a reversed cable (n to 25-n) puts +5V on GND only. So "pin 1 meets pin 1" cannot be confirmed: a bottom-contact socket takes the cable with contacts facing the board; n to n holds only for a cable and mating board with the same contact orientation and no twist, otherwise it is n to 25-n.
+- Preview must show: J1 on Top, tails (contacts) toward the interior, hinge flap open toward the left edge, and the CPL rotation that corresponds to these placements.
+
+
+## Polarity by position (D1, D2, D17, CP26)
+
+See the Position column. What the JLC preview must show: D1, D2: the cathode end (underside green T mark, the end of terminal (1)) over pad 1 whose net is GND. D17: the black bar over the pad on net HDMI_CEC (pad 1), the other end on Net-(D17-A). CP26: the stripe end over the pad on +5V (pad 1).
+
+
+## Same trap elsewhere: number-to-function disagreements between check_pinmaps table, our symbol and the supplier symbol
+
+Method: netlist pin functions (branch), `check_pinmaps.py` expectations (including `h616.map`), and every matching symbol in `hardware/lcsc.kicad_sym`, names normalised, compared pin by pin for 30 parts.
+- U1 (284 balls) matches the map exactly.
+- Only genuine disagreement: UD1 supplier symbol F7 DML, F8 VSSQ, F9 VDDQ against ours F7 DQL1, F8 DQL3, F9 VSSQ. Ours matches the Samsung ball table (Rev 1.1 p6); the supplier symbol is wrong there (harmless while it is not used).
+- Name-only differences: U2 pin 21 EPAD/PGND, XS1 pins 2 and 4 G/GND, UW1 SDIO names, UW1 pin 8 NC vs CLK_REQ and pin 47 NC vs TP3(NC) (datasheet check showed NC), DP40 Pin_n.
+- Q4 and Q5 (before the fix) were the only number-to-function conflicts between our symbol and the supplier symbol.
+
+
+## J1 against the Orange Pi Zero 2W 24-pin connector
+
+Primary: Orange Pi Zero 2W User Manual (PDF dated 2023-10-13, read from a mirror at curtocircuito.com.br, printed pp 64-65, section 3.7): the board's J1 "CON24" schematic excerpt and the expansion-board photo (Pin 1 at the right, Pin 24 at the left). Not obtained: the full Zero 2W schematic, the expansion-board schematic V1.0, the connector part number, any cable specification. Secondary: search-result summaries of the feature list.
+
+| Pin | Orange Pi | Ours | Pin | Orange Pi | Ours |
+|---|---|---|---|---|---|
+| 1 | GND | +5V | 13 | LRADC | GND |
+| 2 | USB3-DM | GND | 14 | VDD33 | LRADC |
+| 3 | USB3-DP | USB3_DM | 15 | PC15 | PC15 (same) |
+| 4 | USB2-DM | USB3_DP | 16 | PC16 | PC1 (ball C2; BRINGUP.md says PC16, netlist says PC1) |
+| 5 | USB2-DP | USB2_DM | 17 | PH10/IR_RX | same |
+| 6 | GND | USB2_DP | 18 | PWRON | same |
+| 7 | EPHY-RXN | GND | 19 | GND | same |
+| 8 | EPHY-RXP | GND | 20 | TV-OUT | NC |
+| 9 | VCC-5V | +3V3 | 21 | GND | same |
+| 10 | EPHY-TXN | GND | 22 | LINEOUTL | GND |
+| 11 | EPHY-TXP | NC | 23 | LINEOUTR | +5V |
+| 12 | GND | +5V | 24 | GND | same |
+
+Only 6 of 24 pins agree (15, 17, 18, 19, 21, 24); 18 differ. Ethernet (7, 8, 10, 11), TV-OUT (20) and line audio (22, 23) are dropped; the USB pairs sit one pin later; +5V is on 1, 12, 23 against Orange Pi's single 5 V on 9; +3V3 is on 9 against Orange Pi's 14.
+Cable: the manual says only "pay attention to the forward and reverse directions of the cable and do not plug it in backwards"; no contact side or cable type is given, and the photo shows both connectors on the top side. Which cable that system uses is therefore NOT established from what I could read. With the same numbering, a straight Orange Pi expansion board on J1 would put our +5V on its GND at pins 1 and 12 and on its LINEOUTR at 23, our +3V3 on its 5 V at 9, and its USB3-DM on our GND; reversed (n to 25-n), 3 pins agree (1, 6, 12) and +5V meets USB3-DM (2), PC16/PC1 area (9), LRADC (13) and GND (24).
+U6 (TPS259470A, RILM 1.27 k, so about 2.6 A from the ILIM table, ITIMER open, auto-retry): a hard +5V to GND short at the connector is limited and retried, so the supply survives, but the current and the blanking time exceed the connector's 0.4 A per contact (three +5V contacts, 1.2 A) before it trips. Protection is for the rail, not for the connector or cable.
+Suggested README sentence: "J1 is not the Orange Pi Zero 2W 24-pin pinout (only pins 15, 17, 18, 19, 21 and 24 match); use it only with an adapter wired to the table in firmware/BRINGUP.md, and check pin 1 (+5V) against the board mark before plugging in a cable of unknown contact side."
+Silkscreen: a triangle at the pin 1 end of J1 with "1 +5V", "24 GND" at the other end, and the text "NOT ORANGE PI 24P".
+
+
+## Not verified, and why
+
+- U1 DDR3 function names (SA*, SBG*, SCS*, SODT*): not in the H616 data sheet.
+- AXP313A pin map and H616 Fig 7-1 are unlabelled views: orientation inferred from the package drawing.
+- Capacitor DC-bias curves for CL05A106MP5NUNC, CL10A226MP8NUNE and GRM035R61C225ME01D.
+- CP26 T490 ratings (only the T491 sheet was available); XS1 and Y3 frequency decode.
+- Anything about placement, overhang, keep-outs and silkscreen, which needs the board file (the repo board is behind the schematic).
+- EasyEDA/JLC footprints were not compared (the EasyEDA API returned non-JSON), so no independent land comparison exists beyond maker drawings.
+
+## Data sheet links
+
+Public LCSC-hosted URLs, as returned by the LCSC product API on 2026-12-28. Revisions and pages are cited in the rows above. Other documents cited: Allwinner H616 Datasheet Rev 1.0; X-Powers AXP313A datasheet; Silergy AN_SY8089/A Rev 0.9A; TI TPS22950 ZHCSMW7A, TPS25947 ZHCSL91B, TUSB320 ZHCSE04D, TPS63802 ZHCSJ11D; Winbond W25Q128JV Rev F; Samsung K4B4G1646E Rev 1.1; AMPAK AP6212 REV 2.3; Orange Pi Zero 2W User Manual (2023-10-13).
+
+| LCSC code | MPN | Maker | Datasheet (public link, not stored in this repo) |
+|---|---|---|---|
+| C100162 | CR0201JH0220G | LIZ Elec | https://datasheet.lcsc.com/datasheet/pdf/9e8a3de28bca79ed9edccad98b0b4a43.pdf |
+| C106224 | RC0201FR-07100KL | YAGEO | https://datasheet.lcsc.com/datasheet/pdf/b426be3ce22c6de3e0c3a2248e49159e.pdf |
+| C106225 | RC0201FR-0710KL | YAGEO | https://datasheet.lcsc.com/datasheet/pdf/b426be3ce22c6de3e0c3a2248e49159e.pdf |
+| C106226 | RC0201FR-0710RL | YAGEO | https://datasheet.lcsc.com/datasheet/pdf/b426be3ce22c6de3e0c3a2248e49159e.pdf |
+| C106227 | RC0201FR-070RL | YAGEO | https://datasheet.lcsc.com/datasheet/pdf/b426be3ce22c6de3e0c3a2248e49159e.pdf |
+| C113315 | 2SK3018T106 | ROHM Semicon | https://datasheet.lcsc.com/datasheet/pdf/de32e43db7984a3d9a4276d0f8070a83.pdf |
+| C114218 | DM3AT-SF-PEJM5 | HRS(Hirose) | https://datasheet.lcsc.com/datasheet/pdf/ed7c38214cbd45158a701879217600e9.pdf |
+| C130719 | NCD0402R1 | Foshan NationStar Optoelectronics | https://datasheet.lcsc.com/datasheet/pdf/173b863487fbc96058d97a8db0e2fbb3.pdf |
+| C130723 | NCD0402G1 | Foshan NationStar Optoelectronics | https://datasheet.lcsc.com/datasheet/pdf/3ef27e1d06d585dc1d40cc88a660fdcb.pdf |
+| C136078 | X3S026000BG1S-HU | HELE(Harmony Elec) | https://datasheet.lcsc.com/datasheet/pdf/045f59c711764d5788645b4a51d319c1.pdf |
+| C138135 | RC0201FR-074K7L | YAGEO | https://datasheet.lcsc.com/datasheet/pdf/b426be3ce22c6de3e0c3a2248e49159e.pdf |
+| C138163 | RC0201FR-07200KL | YAGEO | https://datasheet.lcsc.com/datasheet/pdf/b426be3ce22c6de3e0c3a2248e49159e.pdf |
+| C138165 | RC0201FR-071KL | YAGEO | https://datasheet.lcsc.com/datasheet/pdf/b426be3ce22c6de3e0c3a2248e49159e.pdf |
+| C142018 | RC0201FR-072K2L | YAGEO | https://datasheet.lcsc.com/datasheet/pdf/b426be3ce22c6de3e0c3a2248e49159e.pdf |
+| C15127 | AO3401A | Alpha & Omega Semicon | https://datasheet.lcsc.com/datasheet/pdf/fee353dd1e9e0bc90b295f14f381aa4c.pdf |
+| C15525 | CL05A106MQ5NUNC | Samsung Electro-Mechanics | https://datasheet.lcsc.com/datasheet/pdf/65bc266350d348ca20afaa6e412e395a.pdf |
+| C155737 | RC0201FR-071K5L | YAGEO | https://datasheet.lcsc.com/datasheet/pdf/b426be3ce22c6de3e0c3a2248e49159e.pdf |
+| C155745 | RC0201FR-07240RL | YAGEO | https://datasheet.lcsc.com/datasheet/pdf/b426be3ce22c6de3e0c3a2248e49159e.pdf |
+| C15999 | USBLC6-2P6 | STMicroelectronics | https://datasheet.lcsc.com/datasheet/pdf/0d3a2ab954b34651a0695e7ccf534db0.pdf |
+| C165948 | TYPE-C-31-M-12 | Korean Hroparts Elec | https://datasheet.lcsc.com/datasheet/pdf/9e56b777c022540fcce7c7f67825f55e.pdf |
+| C170153 | CL03A105MP3NSNC | Samsung Electro-Mechanics | https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf |
+| C17531353 | 2450AT07A0100001T | Johanson Dielectrics | https://datasheet.lcsc.com/datasheet/pdf/0fd736d5d6873cf37e062fd6fe3fbbcc.pdf |
+| C190862 | W25Q128JVPIQ | Winbond Elec | https://datasheet.lcsc.com/datasheet/pdf/29be038ba9c4afd78f5b33186e84a099.pdf |
+| C1987384 | TG-3541CE 32.7680KXA3 | Seiko Epson | https://datasheet.lcsc.com/datasheet/pdf/391c12fab7204846864d990dea0b1cdb.pdf |
+| C22624 | B5819WS | Jiangsu Changjing Electronics Technology Co., Ltd. | https://datasheet.lcsc.com/datasheet/pdf/4be659a7eb08489faf3506e39e4b2342.pdf |
+| C231329 | B3U-1000P | Omron Electronics | https://datasheet.lcsc.com/datasheet/pdf/5613ec928e7c35b77f993ac0df056a32.pdf |
+| C2443373 | PESD24VF1BLYL | Nexperia | https://datasheet.lcsc.com/datasheet/pdf/a0a13a37652c10ad2f9b1e7a586598b3.pdf |
+| C2682170 | A71-05H4-111N1 | XKB Connection | https://datasheet.lcsc.com/datasheet/pdf/bd43451fd87f09aff62eab19cf636df7.pdf |
+| C272854 | CC0201KRX7R8BB102 | YAGEO | https://datasheet.lcsc.com/datasheet/pdf/23ccee80ee542e7cf156a772bb589942.pdf |
+| C273283 | RC0201FR-0727KL | YAGEO | https://datasheet.lcsc.com/datasheet/pdf/b426be3ce22c6de3e0c3a2248e49159e.pdf |
+| C274341 | RC0201FR-075K1L | YAGEO | https://datasheet.lcsc.com/datasheet/pdf/b426be3ce22c6de3e0c3a2248e49159e.pdf |
+| C274346 | RC0201FR-07150KL | YAGEO | https://datasheet.lcsc.com/datasheet/pdf/b426be3ce22c6de3e0c3a2248e49159e.pdf |
+| C2798300 | AP6212 | AMPAK Tech | https://datasheet.lcsc.com/datasheet/pdf/69794937cdd235c4db9e8e9c630bb070.pdf |
+| C2836598 | TUSB320LIRWBR | Texas Instruments | https://datasheet.lcsc.com/datasheet/pdf/fb51e25c096b7b6feefd453f72328b66.pdf |
+| C2845237 | TPS63802DLAR | Texas Instruments | https://datasheet.lcsc.com/datasheet/pdf/2a27fbb45178e18f91bd01b649448a49.pdf |
+| C2849424 | PNLS252010-4R7M 4.7UH | DMBJ | https://datasheet.lcsc.com/datasheet/pdf/8d2aa281a51950e122ff328a438c7e90.pdf |
+| C285110 | 0201B332K500NT | FH (Guangdong Fenghua Advanced Tech) | https://datasheet.lcsc.com/datasheet/pdf/09fe2daf22580a99fa7fea93ccb20fb7.pdf |
+| C2905641 | AZ5825-01F | TECH PUBLIC | https://datasheet.lcsc.com/datasheet/pdf/baedf84606828d05d8e1fd0dbf230451.pdf |
+| C2940213 | K4B4G1646E-BYMA | Samsung | https://datasheet.lcsc.com/datasheet/pdf/93e08929cb6df02951a3e8ade9d17a70.pdf |
+| C295780 | RC0201FR-0718KL | YAGEO | https://datasheet.lcsc.com/datasheet/pdf/b426be3ce22c6de3e0c3a2248e49159e.pdf |
+| C295785 | RC0201FR-071K8L | YAGEO | https://datasheet.lcsc.com/datasheet/pdf/b426be3ce22c6de3e0c3a2248e49159e.pdf |
+| C295786 | RC0201FR-071ML | YAGEO | https://datasheet.lcsc.com/datasheet/pdf/b426be3ce22c6de3e0c3a2248e49159e.pdf |
+| C295802 | RC0201FR-07470RL | YAGEO | https://datasheet.lcsc.com/datasheet/pdf/b426be3ce22c6de3e0c3a2248e49159e.pdf |
+| C315248 | CL05A106MP5NUNC | Samsung Electro-Mechanics | https://datasheet.lcsc.com/datasheet/pdf/c508c8c9fb74608de8f27609d6b601ea.pdf |
+| C3230039 | TPS22950YBHR | Texas Instruments | https://datasheet.lcsc.com/datasheet/pdf/eb871c8af28c95869f3839e6a7db8572.pdf |
+| C326573 | CC0201KRX5R5BB474 | YAGEO | https://datasheet.lcsc.com/datasheet/pdf/5b3aae1e7925073bc9bd92db48d7aba2.pdf |
+| C327390 | RC0201FR-07374KL | YAGEO | https://datasheet.lcsc.com/datasheet/pdf/b426be3ce22c6de3e0c3a2248e49159e.pdf |
+| C327392 | RC0201FR-072KL | YAGEO | https://datasheet.lcsc.com/datasheet/pdf/b426be3ce22c6de3e0c3a2248e49159e.pdf |
+| C335103 | GRM035R60J475ME15D | Murata Electronics | https://datasheet.lcsc.com/datasheet/pdf/2bbd713cfdb33e935ed1f757f154909b.pdf |
+| C3662799 | TPS259470ARPWR | Texas Instruments | https://datasheet.lcsc.com/datasheet/pdf/dc28fcce6a78e4691de43e12b02a38e4.pdf |
+| C368809 | CL05A475KP5NRNC | Samsung Electro-Mechanics | https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf |
+| C412888 | HEI252012A-2R2M-Q8 | Chilisin Elec | https://datasheet.lcsc.com/datasheet/pdf/da990aa7bb045a9a3e5896c9529471e6.pdf |
+| C435392 | DFE252012F-1R0M=P2 | Murata Electronics | https://datasheet.lcsc.com/datasheet/pdf/0dc89483a78e98ffcb2e4fafa3d565e2.pdf |
+| C50980 | 2.54mm 2*20PStraight Pin Header | BOOMELE(Boom Precision Elec) | https://datasheet.lcsc.com/datasheet/pdf/da58a1682b6e28e45de5939b2153e5b6.pdf |
+| C5187495 | SY8089AAC | Silergy Corp | https://datasheet.lcsc.com/datasheet/pdf/b89d9965f449d2e3580efdbdb3cc709b.pdf |
+| C5210655 | X201624MOB4SI | YXC Crystal Oscillators | https://datasheet.lcsc.com/datasheet/pdf/03f32cc3dfdcdfc9fffa8449db791193.pdf |
+| C5362158 | 05A20L24P | HanElectricity | https://datasheet.lcsc.com/datasheet/pdf/22499564b16bad7b6e06b2ae47b080d4.pdf |
+| C5365289 | H616 | Allwinner Tech | https://datasheet.lcsc.com/datasheet/pdf/70d494d8126b37af902c2f2e0228af6d.pdf |
+| C5365290 | AXP313A | X-Powers Tech | https://datasheet.lcsc.com/datasheet/pdf/ace17b6ccf0935eec1dd20b25fd5d623.pdf |
+| C541209 | CC0201JRNPO9BN240 | YAGEO | https://datasheet.lcsc.com/datasheet/pdf/4eca2bb4b507f1633db47e922d632b95.pdf |
+| C57784 | RC0201FR-07510RL | YAGEO | https://datasheet.lcsc.com/datasheet/pdf/b426be3ce22c6de3e0c3a2248e49159e.pdf |
+| C59461 | CL10A226MQ8NRNC | Samsung Electro-Mechanics | https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf |
+| C6204143 | GRM035R61C225ME01D | Murata Electronics | https://datasheet.lcsc.com/datasheet/pdf/1fe4e3f6d1dfeeb74d8dd9835f917faa.pdf |
+| C62164 | 0201CG180J500NT | FH (Guangdong Fenghua Advanced Tech) | https://datasheet.lcsc.com/datasheet/pdf/09fe2daf22580a99fa7fea93ccb20fb7.pdf |
+| C668312 | DFE201612E-R47M=P2 | Murata Electronics | https://datasheet.lcsc.com/datasheet/pdf/b8f89bf2cd49b99b92d10b430994df40.pdf |
+| C696794 | T490B157M010ATE500 | KEMET | https://datasheet.lcsc.com/datasheet/pdf/89cbb722ebc41e096de12c1950532177.pdf |
+| C76932 | GRM033R60J224ME15D | Murata Electronics | https://datasheet.lcsc.com/datasheet/pdf/2424606db5be4f5aa61b328c0495fb2d.pdf |
+| C77623 | RC0201FR-07100RL | YAGEO | https://datasheet.lcsc.com/datasheet/pdf/b426be3ce22c6de3e0c3a2248e49159e.pdf |
+| C851667 | RC0201DR-071K27L | YAGEO | https://datasheet.lcsc.com/datasheet/pdf/b426be3ce22c6de3e0c3a2248e49159e.pdf |
+| C852211 | RT0201BRD0710KL | YAGEO | https://datasheet.lcsc.com/datasheet/pdf/46d7760c582640714d605308a25a220a.pdf |
+| C852795 | RT0402BRD0745K3L | YAGEO | https://datasheet.lcsc.com/datasheet/pdf/46d7760c582640714d605308a25a220a.pdf |
+| C852949 | RT0402BRD0790K9L | YAGEO | https://datasheet.lcsc.com/datasheet/pdf/46d7760c582640714d605308a25a220a.pdf |
+| C85901 | GRM0335C1H2R2CA01D | Murata Electronics | https://datasheet.lcsc.com/datasheet/pdf/a4d1e2744bd5d44ba57842651a3fd598.pdf |
+| C85923 | GRM033C71C104KE14D | Murata Electronics | https://datasheet.lcsc.com/datasheet/pdf/a4d1e2744bd5d44ba57842651a3fd598.pdf |
+| C86295 | CL10A226MP8NUNE | Samsung Electro-Mechanics | https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf |
+| C907837 | RCLAMP0524P | TECH PUBLIC | https://datasheet.lcsc.com/datasheet/pdf/255871e3104154bf4ada2e8976236f76.pdf |
+| C96446 | CL10A106MA8NRNC | Samsung Electro-Mechanics | https://datasheet.lcsc.com/datasheet/pdf/24d8eb2e4bec5cc4dad0f294a4a8fd8e.pdf |
+| C970028 | TPESD0P2RF-02LS | TECH PUBLIC | https://datasheet.lcsc.com/datasheet/pdf/6e009a9dfa60e7bdcb587106b454bef3.pdf |
