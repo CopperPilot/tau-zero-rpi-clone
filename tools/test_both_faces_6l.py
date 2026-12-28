@@ -4,12 +4,13 @@ Each case runs on the board in hardware/ and on the same board turned over (turn
 """
 from dataclasses import replace
 import json
+import math
 
 import pytest
 
 from rea_hardware import routing, sexpr
 from rea_hardware.gates import GateResult, rf_path
-from rescope import antenna, frame, limits, make_critical
+from rescope import answers, antenna, frame, limits, make_critical
 import turned_board
 
 PCB = make_critical.ROOT / f"hardware/{make_critical.STEM}.kicad_pcb"
@@ -113,3 +114,32 @@ def test_the_profile_takes_only_the_neighbours_beside_the_feed(side):
     _, pcb, _ = side
     nets, face = antenna.config()["isolation"]["nets"], frame.parts(pcb)["ANT1"].layer
     assert set(antenna.profile(pcb).isolation.nets) == set(antenna.beside(pcb, nets, face)) and "/Wi-Fi BT AP6212/WL_BUCK_LX" in nets
+
+
+def test_the_answers_are_the_same_on_both_faces(both):
+    front, back = (answers.Answers(make_critical.ROOT, waived={}, pcb=both[face][0]) for face in ("F.Cu", "B.Cu"))
+    assert list(front.loads.failures()) == list(back.loads.failures())
+    assert front.returns == pytest.approx(back.returns, abs=1e-4)
+    assert front.gaps and front.gaps == pytest.approx(back.gaps, abs=1e-3)
+    assert front.pairs.keys() == back.pairs.keys() and front.pairs
+    for name, halves in front.pairs.items():
+        for half, other in zip(halves, back.pairs[name], strict=True):
+            assert half == pytest.approx(other, abs=1e-3), name
+
+
+def test_a_capacitor_away_from_its_ball_is_seen_on_both_faces(side, tmp_path):
+    """C12 serves the only +3V3 ball of the SoC. Away from it the ball has none."""
+    _, pcb, _ = side
+    before, parts = answers.Answers(make_critical.ROOT, waived={}, pcb=pcb), frame.parts(pcb)
+    cap = parts["C12"]
+    there = next(p for ref, p in sorted(parts.items()) if ref[0] == "U" and p.layer == cap.layer and math.dist((p.x, p.y), (cap.x, cap.y)) > 10)
+    root = sexpr.load(pcb)
+    for item in sexpr.children(root, "footprint"):
+        if sexpr.prop(item, "Reference") == "C12":
+            sexpr.child(item, "at")[1:3] = [turned_board.number(there.x), turned_board.number(there.y)]
+    planted = tmp_path / "planted.kicad_pcb"
+    planted.write_text(turned_board.text(root))
+    planted.with_suffix(".kicad_pro").write_text(pcb.with_suffix(".kicad_pro").read_text())
+    after = answers.Answers(make_critical.ROOT, waived={}, pcb=planted)
+    lost = [f for f in after.loads.failures() if f not in list(before.loads.failures())]
+    assert any(f.startswith("U1 has no +3V3 capacitor") for f in lost)

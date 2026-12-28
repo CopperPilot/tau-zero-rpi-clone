@@ -61,6 +61,8 @@ def write(pcb, out):
     for item in root[1:]:
         if sx.head(item) not in ("layers", "setup", "general", "paper", "title_block"):
             turn(item, axis)
+        if sx.head(item) == "via":  # KiCad names the front end first
+            sx.child(item, "layers")[1:] = sx.child(item, "layers")[:0:-1]
     out.write_text(text(root) + "\n")
     for suffix in (".kicad_pro", ".kicad_dru"):
         rules = pcb.with_suffix(suffix)
