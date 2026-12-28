@@ -219,7 +219,7 @@ patches, for the first picture. Those patches were read, not built or run here. 
 | GPU | **off** | SYS and GPU can pass the 1.5 A of DCDC1, next section | `cat /proc/device-tree/soc/gpu@1800000/status` gives `disabled` |
 
 They are in `u-boot/dts/sun50i-h616-tau-zero.dts`. `check_pins.py` fails the build if the cap, a shutdown trip or the GPU disable is
-missing or looser. They hold only while Linux runs with this device tree. Do not raise the clock to make a benchmark pass: read the
+missing or looser, or if a thermal zone or its sensor is disabled. They hold only while Linux runs with this device tree. Do not raise the clock to make a benchmark pass: read the
 input current first.
 
 ### GPU: measure, then enable
@@ -250,7 +250,7 @@ There is no lower GPU clock to fall back on: mainline v7.4 has no GPU operating 
 ## 10. Automatic checks
 
 - `build.sh` runs `check_pins.py` against the schematic netlist (kicad-cli export) and fails the build on any mismatch.
-- `tests/test_check_pins.sh` mutates the device tree, defconfig and netlist (27 cases) and requires each to be rejected.
+- `tests/test_check_pins.sh` mutates the device tree, defconfig and netlist (32 cases) and requires each to be rejected.
 
 ## FPC connector J1 (24 contacts, 0.5 mm, 0.4 A per contact)
 

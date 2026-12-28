@@ -670,7 +670,16 @@ def check_power(dt, label):
     else:
         ok("%s: %d CPU clocks, none above %d MHz" % (label, len(opps), CPU_MAX_HZ // 1000000))
     zones = [n for n in dt.nodes if n.parent and n.parent.path.endswith("/thermal-zones")]
+    if not any(z.path.endswith("/cpu-thermal") for z in zones):
+        fail("%s: no cpu-thermal zone, so nothing shuts the board down" % label)
     for z in zones:
+        name = z.path.rsplit("/", 1)[1]
+        if not dt.enabled(z):
+            fail("%s: %s is disabled, so its trips do nothing" % (label, name))
+        handle = cells(z.props["thermal-sensors"])[0] if "thermal-sensors" in z.props else None
+        sensor = [n for n in dt.nodes if "phandle" in n.props and cells(n.props["phandle"])[0] == handle]
+        if len(sensor) != 1 or not dt.enabled(sensor[0]):
+            fail("%s: %s has no trips that work: its sensor is missing or disabled" % (label, name))
         trips = [cells(n.props["temperature"])[0] for n in dt.nodes
                  if n.path.startswith(z.path + "/") and strings(n.props.get("type", "")) == ["critical"]]
         if len(trips) != 1 or trips[0] > CRITICAL_MAX_MC:

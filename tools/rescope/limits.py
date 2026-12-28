@@ -6,9 +6,9 @@
 rea/critical-baseline.json holds the limits of the ten-layer profile (rea/critical.json at 0e35e18). Senses:
   max     a larger value is looser                  min     a smaller value is looser
   inside  a window reaching outside is looser       equal   any change counts as looser, it needs a decision
-A looser limit passes only when an accepted row of docs/WAIVERS.md has its name in backticks in the Limit column. A limit that is
-gone also needs that, or its full name with a reason in rea/critical-removed.json. --accept-new adds the limits this board
-brought to the baseline.
+A looser limit passes only when an accepted row of docs/WAIVERS.md names it in backticks in the Limit column, and only up to the value
+in the New column of that row. A limit that is gone needs its full name with a reason in rea/critical-removed.json. --accept-new adds
+the limits this board brought to the baseline.
 """
 import argparse
 import hashlib
@@ -194,11 +194,10 @@ def current(profile=None):
     limits = json.loads((ROOT / "rea/critical-limits.json").read_text())
     profile = profile or json.loads((ROOT / "rea/critical.json").read_text())
     out = flatten(profile, limits["process"]["values"], ddr_limits.rules()[0])
-    # The baseline of the first three is JLCPCB's table, so they need an accepted waiver.
-    for k in ("CHIP_BGA_MM", "CHIP_QFN_MM", "BGA_BGA_MM"):
+    for k in ("NO_ROW_MM", "INDUCTOR_QFN_MM"):
         out[f"assembly.{k.lower()}"] = dict(value=getattr(assembly, k), sense="min")
     for code, row in assembly.bodies().items():
-        out[f"assembly_body.{code}"] = dict(value=[row["spacing_class"], row["body_mm"]], sense="equal")
+        out[f"assembly_body.{code}"] = dict(value=[row["kind"], row.get("body_mm")], sense="equal")
     return out
 
 
@@ -238,10 +237,25 @@ def compare(old, new):
 
 
 def waived():
-    """Backticked names in the Limit column of the accepted table: numbered rows above the first heading, so no drafts."""
-    accepted = re.split(r"^## ", (ROOT / "docs/WAIVERS.md").read_text(), flags=re.M)[0]
-    cells = [line.split("|") for line in accepted.splitlines() if line.startswith("|")]
-    return {name for row in cells if row[1].strip().isdigit() for name in re.findall(r"`([^`]+)`", row[2])}
+    """{limit: value} of the accepted rows of docs/WAIVERS.md.
+
+    Only the first table of the file counts, if it stands above every heading but the title, outside comments and code. A row needs an
+    ASCII number, all seven cells and no word like rejected or draft. Its New cell states the value: a plain number, or JSON in backticks."""
+    text = re.sub(r"<!--.*?(-->|\Z)|^ {0,3}(```|~~~).*?(^ {0,3}\2|\Z)", "\n\n", (ROOT / "docs/WAIVERS.md").read_text(), flags=re.S | re.M)
+    before, bar, table = text.partition("\n|")
+    if not bar or re.search(r"^ {0,3}(#|[-=]{2,}\s*$)", before.partition("\n")[2], flags=re.M):
+        return {}
+    out = {}
+    for line in (bar[1:] + table).splitlines():
+        if not line.startswith("|"):
+            break
+        cells = [c.strip() for c in re.split(r"(?<!\\)\|", line)[1:-1]]
+        if len(cells) != 7 or not all(cells) or not re.fullmatch(r"[0-9]+", cells[0]) or re.search(r"\b(reject|draft|withdr|propos)", line, re.I):
+            continue
+        stated = [json.loads(v) for v in re.findall(r"`([^`]+)`|^([-+.\d]+)$", cells[3]) for v in v if re.fullmatch(r"[-+.\d]+|\[.*\]", v)]
+        if len(stated) == 1:
+            out |= {name: stated[0] for name in re.findall(r"`([^`]+)`", cells[1])}
+    return out
 
 
 def removed():
@@ -258,7 +272,11 @@ def removed():
 def failures(old, new, gone=None):
     """What stops the check: a looser limit without a waiver, a lost one without a reason, a reason for one that is still there."""
     gone, allowed = removed() if gone is None else gone, waived()
-    bad = [r for r in compare(old, new) if r[0] not in allowed and (r[3] == "looser" or r[3] == "gone" and r[0] not in gone)]
+
+    def excused(name, value):
+        return value is not None and name in allowed and not looser(allowed[name], value, new[name]["sense"])
+
+    bad = [r for r in compare(old, new) if r[3] == "looser" and not excused(r[0], r[2]) or r[3] == "gone" and r[0] not in gone]
     return bad + [(n, old.get(n, {}).get("value"), new[n]["value"], "listed as removed") for n in sorted(gone & new.keys())]
 
 
