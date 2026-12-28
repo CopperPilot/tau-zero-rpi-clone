@@ -11218,7 +11218,7 @@
     "ground": "GND",
     "max_bend_deg": 45.0,
     "isolation": {
-      "basis": "Engineering screen for F.Cu switching neighbours using the RF50 clearance. Measure exposure within 0.50 mm separately. No interference limit inferred.",
+      "basis": "Engineering screen for the switching neighbours on the face of the antenna, using the RF50 clearance. Measure exposure within 0.50 mm separately. No interference limit inferred.",
       "nets": [
         "Net-(U2-LX1)",
         "Net-(U2-LX2)",

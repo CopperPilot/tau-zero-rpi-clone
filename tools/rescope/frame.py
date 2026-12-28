@@ -11,6 +11,8 @@ import yaml
 from rea_hardware import kicad
 
 ROOT = Path(__file__).resolve().parents[2]
+SPEC = ROOT / "rea/spec.yaml"
+BOARD = ROOT / "hardware/tau-zero-rpi-clone.kicad_pcb"
 COPPER = ("F.Cu", "In1.Cu", "In2.Cu", "In3.Cu", "In4.Cu", "B.Cu")
 
 
@@ -53,15 +55,19 @@ def parts(pcb):
     return _parts(pcb, pcb.stat().st_mtime_ns)
 
 
-def layer(nominal, root=ROOT):
-    """The layer that has the role ``nominal`` has with GND on In1 and In3.
+def layer(nominal, pcb=None):
+    """The layer on PCB that has the role ``nominal`` has with the SoC on the front.
 
-    The mirrored placement turns the plane order over. ``board.ddr_fill.planes`` in the spec says which order is used.
+    GND is next to the face of the SoC, so its side decides: GND on In1 and In3 under a SoC on the front, the whole order turned over
+    under one on the back. ``board.ddr_fill.planes`` in the spec must say the same, and board.ddr_fill then needs the fills on those layers.
+    A spec that belongs to the other layout stops here instead of judging the wrong planes.
     """
-    planes = yaml.safe_load((root / "rea/spec.yaml").read_text())["board"]["ddr_fill"]["planes"]
+    pcb = pcb or BOARD
+    soc = parts(pcb).get("U1")
+    if soc is None:
+        raise ValueError(f"No U1 on {Path(pcb).name}, so its plane order is unknown")
+    planes = yaml.safe_load(SPEC.read_text())["board"]["ddr_fill"]["planes"]
     ground = {name for name, net in planes.items() if net == "GND"}
-    if ground == {"In1.Cu", "In3.Cu"}:
-        return nominal
-    if ground == {"In4.Cu", "In2.Cu"}:
-        return COPPER[-1 - COPPER.index(nominal)]
-    raise ValueError(f"Unknown ground plane order {sorted(ground)}")
+    if ground != {"F.Cu": {"In1.Cu", "In3.Cu"}, "B.Cu": {"In4.Cu", "In2.Cu"}}[soc.layer]:
+        raise ValueError(f"U1 is on {soc.layer} of {Path(pcb).name}, but the spec has its ground planes on {sorted(ground)}")
+    return nominal if soc.layer == "F.Cu" else COPPER[-1 - COPPER.index(nominal)]

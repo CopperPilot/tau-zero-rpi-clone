@@ -79,6 +79,20 @@ def straight_feed(board, net, face, width, shunts, result):
             result.error(f"[RF] Tuning pad is not on the {net} feed", pin)
 
 
+def beside(pcb, nets, face):
+    """The switching nets that can have a gap to the feed: those with copper on its face.
+
+    rf_path measures gaps on the face of the antenna and calls a net without copper there an error, so that a renamed net does not go
+    unseen. A net whose pads, tracks, vias and fills are all on the other outer face has the ground planes between it and the feed. A net
+    that is not on the board at all stays in the list and fails there.
+    """
+    board = routing.load(pcb)
+    known = {p.net for p in board.pads}
+    here = {t.net for t in board.tracks if t.layer == face} | {p.net for p in board.pads if p.on(face)}
+    here |= {v.net for v in board.vias if face in board.span(v)} | {net for layer, net, _, rule in board.zones if layer == face and not rule}
+    return [net for net in nets if net in here or net not in known]
+
+
 def profile(pcb):
     raw = config()
     raw.pop("shunts")
@@ -86,6 +100,7 @@ def profile(pcb):
     frame = Frame.of(pcb, raw["antenna"])
     if raw["reference"] != "In1.Cu":
         raise ValueError("Expected the ground plane next to the antenna face")
+    raw["isolation"]["nets"] = beside(pcb, raw["isolation"]["nets"], frame.layer)
     # The adjacent plane must be ground on either face. A power plane there leaves uncovered feed area and fails.
     raw.update(window_mm=frame.box(raw["window_mm"]),
                launch_mm={net: frame.box(area) for net, area in raw["launch_mm"].items()},

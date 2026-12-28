@@ -55,7 +55,7 @@ def corridors(pcb, probe=True):
 
     ``probe=False`` ends the 1.8 V path at the lands themselves, for a board whose supply vias or fill are still missing.
     """
-    board, plane = routing.load(pcb), layer("In4.Cu")
+    board, plane = routing.load(pcb), layer("In4.Cu", pcb)
     pins = {f"{p.ref}.{p.num}": (p.x, p.y) for p in board.pads}
     start, end = ([sum(v) / 2 for v in zip(*(pins[p] for p in pair), strict=True)] for pair in BYPASS_ENDS)
     header = plane_path.Corridor(net="+3V3", layer=plane, window_mm=Frame.of(pcb, "DP40").box(BYPASS_WINDOW),
