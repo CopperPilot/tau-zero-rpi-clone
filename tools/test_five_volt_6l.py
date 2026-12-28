@@ -115,6 +115,28 @@ def test_u8_has_its_capacitance_without_the_switch_capacitors():
         assert sum(r["minimum_uF"] for r in rows) >= least and all(r["minimum_rating_V"] >= 10 for r in rows)
 
 
+def test_every_capacitor_of_u8_has_a_route_limit():
+    """Its capacitance only counts near the pin. local_power.py refuses to run without one of these rows."""
+    routes = json.loads((ROOT / "rea/local-routes-6l.json").read_text())
+    need = json.loads(Path(ROOT / "rea/critical.json").read_text())["mlcc"]["requirements"]
+    for ref, row in need.items():
+        if row["anchors"][0].startswith("U8."):
+            limit = routes[f"{row['anchors'][0]}-{ref}.1"]
+            assert limit["net"] == row["nets"][0] and limit["max_mm"] == {"C45": 1.5, "C46": 1.5, "C47": 3., "C48": 3., "C49": 4.5}[ref]
+
+
+@pytest.mark.parametrize("name", ["U8.6-C47.1", "U8.10-C48.1", "U8.6-C49.1", "U9.B1-C50.1"])
+def test_local_power_refuses_a_missing_route(name, tmp_path):
+    from rescope import local_power
+    (tmp_path / "rea").mkdir()
+    routes = json.loads((ROOT / "rea/local-routes-6l.json").read_text())
+    del routes[name]
+    (tmp_path / "rea/local-routes-6l.json").write_text(json.dumps(routes))
+    (tmp_path / "rea/protection-6l.json").write_text((ROOT / "rea/protection-6l.json").read_text())
+    with pytest.raises(ValueError, match="Missing or changed"):
+        local_power.measure(root=tmp_path)
+
+
 def test_no_6v3_capacitor_on_a_5_v_net():
     """+5V reaches 5.36 V from a 5.1 V supply at +5 %."""
     five = {"+5V", "+5V1", "J1_5V", fv_net("HDMI_5V"), fv_net("USB1_VBUS"), fv_net("TYPEC1_VBUS")}

@@ -1679,7 +1679,7 @@
   }
  },
  "load_floors": {
-  "reference": "Lowest voltage of every load at its own pin. Each row carries its source. Decision of 28 Dec 2026: the 4.75 V floor is a USB port limit and follows the port to +5V1. J1 carries two USB host ports, so its 5 V pins are on +5V1 too and keep 4.75 V. The 4.40 V of the DP40 5 V pins is open: draft D4 of docs/WAIVERS.md was rejected as written",
+  "reference": "Lowest voltage of every load at its own pin. Each row carries its source. Decision of 28 Dec 2026: the 4.75 V floor is a USB port limit and follows the port to +5V1. J1 carries two USB host ports, so its 5 V pins are on +5V1 too and keep 4.75 V. The 4.63 V of the DP40 5 V pins is a proposal, draft D4 of docs/WAIVERS.md. The first one, 4.40 V, was rejected",
   "values": {
    "loads": {
     "TYPEC2.A4B9": {
@@ -1749,12 +1749,12 @@
      "source": "USB 2.0 section 7.2.1 and Table 7-7, printed p178: high-power port 4.75 V. J1 carries USB2 and USB3 as host ports"
     },
     "DP40.2": {
-     "min_V": 4.4,
-     "source": "USB 2.0 section 7.2.2, printed p175: \"All hubs and functions must be able to provide configuration information with as little as 4.40 V at the connector end of their upstream cables. Only low-power functions need to be operational with this minimum voltage.\" Low-power is at most 100 mA (7.2.1). A function above that needs 4.75 V, so none may run from these pins. Draft D4 of docs/WAIVERS.md"
+     "min_V": 4.63,
+     "source": "No source sets a minimum for the 5 V pins of a Pi-type header. Nearest: Raspberry Pi documentation, power-supplies.adoc, \"Power supply warnings\": \"On all models of Raspberry Pi since the Raspberry Pi B+ (2014) except the Zero range, there is low-voltage detection circuitry that will detect if the supply voltage drops below 4.63 V (±5%).\" The header pins are on that 5 V net (HAT design guide, Back Powering). Its tolerance is not used. Draft D4 of docs/WAIVERS.md"
     },
     "DP40.4": {
-     "min_V": 4.4,
-     "source": "USB 2.0 section 7.2.2, printed p175: \"All hubs and functions must be able to provide configuration information with as little as 4.40 V at the connector end of their upstream cables. Only low-power functions need to be operational with this minimum voltage.\" Low-power is at most 100 mA (7.2.1). A function above that needs 4.75 V, so none may run from these pins. Draft D4 of docs/WAIVERS.md"
+     "min_V": 4.63,
+     "source": "No source sets a minimum for the 5 V pins of a Pi-type header. Nearest: Raspberry Pi documentation, power-supplies.adoc, \"Power supply warnings\": \"On all models of Raspberry Pi since the Raspberry Pi B+ (2014) except the Zero range, there is low-voltage detection circuitry that will detect if the supply voltage drops below 4.63 V (±5%).\" The header pins are on that 5 V net (HAT design guide, Back Powering). Its tolerance is not used. Draft D4 of docs/WAIVERS.md"
     }
    },
    "not_loads": {

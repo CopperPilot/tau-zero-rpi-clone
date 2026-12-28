@@ -5,7 +5,7 @@
     "limit_A": 2.6251968503937007,
     "limit_tolerance": 0.11,
     "resistor_tolerance": 0.02212,
-    "external_A": 0.73616,
+    "external_A": 0.69994,
     "cases": [
       {
         "name": "3 W at 100 mOhm",
@@ -71,7 +71,7 @@
         "path_ohm": 0.25
       }
     ],
-    "bus_floor_V": 4.444
+    "bus_floor_V": 4.674
   },
   "checklist_sha256": "f29c3cb7321ea8794eb471c4a42c8aac5f44028b252afa6abee8eab9470ad127",
   "controller_family": "h616",
@@ -3682,7 +3682,7 @@
           },
           {
             "name": "5 V DP40.2",
-            "available_mV": 403.491716,
+            "available_mV": 194.945436,
             "fixed_mV": 147.21380877777779,
             "path": {
               "/Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS": [
@@ -3701,7 +3701,7 @@
           },
           {
             "name": "5 V DP40.4",
-            "available_mV": 403.491716,
+            "available_mV": 194.945436,
             "fixed_mV": 147.21380877777779,
             "path": {
               "/Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS": [
@@ -11585,6 +11585,33 @@
       "net": "+5V1",
       "basis": "Engineering limit on explicit copper including barrels, as at U3. TI SLVSEU9D section 12.1 calls for input and output capacitors as close as possible and short tracks.",
       "max_mm": 1.5
+    },
+    "U8.10-C48.1": {
+      "pads": [
+        "U8.10",
+        "C48.1"
+      ],
+      "net": "+5V",
+      "basis": "Engineering limit on explicit copper including barrels: 1.5 mm as for the first capacitor of the rail, and 1.5 mm, the width of an 0603 courtyard, for each capacitor nearer to the pin. TI SLVSEU9D section 12.1 asks for as close as possible and gives no number.",
+      "max_mm": 3.0
+    },
+    "U8.6-C47.1": {
+      "pads": [
+        "U8.6",
+        "C47.1"
+      ],
+      "net": "+5V1",
+      "basis": "Engineering limit on explicit copper including barrels: 1.5 mm as for the first capacitor of the rail, and 1.5 mm, the width of an 0603 courtyard, for each capacitor nearer to the pin. TI SLVSEU9D section 12.1 asks for as close as possible and gives no number.",
+      "max_mm": 3.0
+    },
+    "U8.6-C49.1": {
+      "pads": [
+        "U8.6",
+        "C49.1"
+      ],
+      "net": "+5V1",
+      "basis": "Engineering limit on explicit copper including barrels: 1.5 mm as for the first capacitor of the rail, and 1.5 mm, the width of an 0603 courtyard, for each capacitor nearer to the pin. TI SLVSEU9D section 12.1 asks for as close as possible and gives no number.",
+      "max_mm": 4.5
     },
     "U8.9-L3.1": {
       "pads": [

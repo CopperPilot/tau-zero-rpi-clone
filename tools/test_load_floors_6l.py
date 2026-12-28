@@ -33,7 +33,7 @@ def test_ports_and_parts_have_their_own_minimum():
     assert rows["U8.10"] >= lf.five_volt.enable()[0][1] > 1.8
     # J1 carries the host ports USB2 and USB3.
     assert {(rows[p], TABLE["loads"][p]["max_V"]) for p in ("J1.1", "J1.12", "J1.23")} == {(4.75, 5.25)}
-    assert {rows[p] for p in ("DP40.2", "DP40.4")} == {4.4}
+    assert {rows[p] for p in ("DP40.2", "DP40.4")} == {4.63}
 
 
 @pytest.mark.parametrize("net, edit, volts, where, text", [
@@ -71,7 +71,7 @@ def test_ports_and_parts_have_their_own_minimum():
     ({"C99.1": "+5V"}, None, None, "C99.1", "no sourced minimum"),
     ({"J1.12": "+5V"}, None, None, "J1.12", "below"),
     ({"U9.B2": "+5V1"}, None, None, "J1_5V", "no voltage"),
-    (None, None, {"+5V": (4.39, 5.5)}, "DP40.2", "below"),
+    (None, None, {"+5V": (4.62, 5.5)}, "DP40.2", "below"),
     (None, None, {"+5V": (4.3, 5.5)}, "U8.10", "below"),
     (None, None, {lf.HDMI: (4.79, 5.2)}, "HDMI1.18", "below"),
     (None, None, {lf.HDMI: (4.9, 5.31)}, "HDMI1.18", "above"),
@@ -124,7 +124,7 @@ def test_a_planted_switch_fault_is_found(args, where, text):
 
 def test_the_load_line_uses_the_strictest_load_that_is_on_the_rail():
     """A port moved back to +5V takes its 4.75 V with it. That is why no waiver is needed."""
-    assert 4.4 < lf.rail_floor(SCH.net) < 4.5
+    assert 4.67 < lf.rail_floor(SCH.net) < 4.68
     assert lf.rail_floor({**SCH.net, "TYPEC2.A4B9": "+5V"}) >= 4.75
     assert lf.rail_floor({**SCH.net, "HDMI1.18": "+5V"}) >= 4.8
     # The same if the input of the switch moves back, with the loss in the switch on top.
@@ -145,11 +145,11 @@ def test_j1_runs_from_u8_and_keeps_the_limit_of_a_usb_port():
     assert all(1000 * (low - 4.75) - b["available_mV"] > 200 * fv.budget_W(4.845) / fv.accessory_W(1.) for b in rows)
 
 
-def test_the_minimum_of_the_5v_pins_is_quoted_from_usb():
-    """USB 2.0 section 7.2.2, printed p175. Nothing is added to it."""
+def test_the_minimum_of_the_header_says_where_it_comes_from():
+    """The warning level of the Raspberry Pi, without the use of its tolerance. The text says that it is no rule for these pins."""
     for pin in ("DP40.2", "DP40.4"):
         text = TABLE["loads"][pin]["source"]
-        assert "7.2.2" in text and "p175" in text and "Only low-power functions" in text and "0.10" not in text
+        assert "drops below 4.63 V (±5%)" in text and "No source sets a minimum" in text and "Draft D4" in text
 
 
 def test_the_layout_is_judged_at_each_pin():
@@ -165,4 +165,4 @@ def test_the_supply_requirement_is_written_down():
     assert "at least 4.845 V at the TYPEC1 plug" in text and "only 1 mA" in text
     assert lf.PLUG_V == 4.845
     for name in ("firmware/BRINGUP.md", "docs/fab/electrical/TABLES.md"):
-        assert "4.40 V" in (ROOT / name).read_text(), name
+        assert "4.63 V" in (ROOT / name).read_text(), name

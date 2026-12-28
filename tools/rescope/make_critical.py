@@ -241,9 +241,10 @@ J1_OWN_V = .1071
 J1_NET_V = .02  # share of J1_OWN_V for the copper of J1_5V
 
 
-def dc_drop(design, protection, feedback, case_name="Simultaneous load", reserve_V=J1_OWN_V):
+def dc_drop(design, protection, feedback, case_name="Simultaneous load", reserve_V=J1_OWN_V, header_A=0.):
     """Every net is balanced, and every ground return equals the current of its device. The port loads come from the protection profile.
-    Without ``reserve_V`` the case carries the largest load of J1 itself (tools/rescope/j1_case.py)."""
+    Without ``reserve_V`` the case carries the largest load of J1 itself (tools/rescope/j1_case.py).
+    ``header_A`` is drawn from the 5 V pins of DP40 and comes back through its ground pins."""
     def spread(ref, net, amps):
         pins = design.balls(ref, net)
         return {p: amps / len(pins) for p in pins}
@@ -277,6 +278,8 @@ def dc_drop(design, protection, feedback, case_name="Simultaneous load", reserve
     boost = u8_a * five_volt.output()[1] / (PATH_V * five_volt.PLANNING)
     rail5 = {**pmic, "U3.4": buck, "U8.10": boost}
     rails["+5V1"] = {"U8.6": -u8_a, "U4.B1": usb_a, "U5.B1": hdmi_a, "U9.B1": j1_a}
+    if header_A:
+        rail5 |= {"DP40.2": header_A / 2, "DP40.4": header_A / 2}
     total = sum(rail5.values())
     rails["+5V"] = {"U6.6": -total, **rail5}
     rails[USBC + "TYPEC1_VBUS"] = {"TYPEC1.A4B9": -total, "U6.5": total}
@@ -290,6 +293,7 @@ def dc_drop(design, protection, feedback, case_name="Simultaneous load", reserve
         "TYPEC1.A1B12": total, "TYPEC2.A1B12": -usb["TYPEC2.A4B9"], "R49.2": -usb["R49.1"], "HDMI1.7": -hdmi_a, "J1.2": -j1_a,
         "U2.21": pmic_out - sum(pmic.values()), "U3.2": out["+3V3"] - buck, "U8.8": u8_a - boost,
         **back("U1", sum(soc.values())), **back("UD1", .5), **back("UW1", .33),
+        **({f"DP40.{n}": -header_A / 8 for n in (6, 9, 14, 20, 25, 30, 34, 39)} if header_A else {}),
         "TF1.6": -.2, "U61.4": -.025, "Y3.5": -.00025, "R41.2": -6e-5, "U7.10": -.00025}
     for net, loads in rails.items():
         if abs(sum(loads.values())) > 1e-9 or any(design.net.get(p) != net for p in loads):

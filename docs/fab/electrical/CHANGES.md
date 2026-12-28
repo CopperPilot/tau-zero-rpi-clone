@@ -211,13 +211,23 @@ New net **+5V1** from a TPS63802 buck-boost. It feeds the switches U4 (TYPEC2), 
 | HDMI 5 V, pin 18 | 4.8 V, HDMI 1.3 (at most 5.3 V) | 4.940 V | 140 mV |
 | U8 | 4.33 V, highest start voltage set by R52/R53 | 4.659 V | 329 mV |
 | J1 5 V pins | 4.75 V, host ports USB2 and USB3, USB 2.0 Table 7-7 p178 (at most 5.25 V) | 4.915 V | 165 mV |
-| DP40 5 V pins | **4.40 V**, USB 2.0 section 7.2.2 p175, low-power functions only. **Open**: looser than the old 4.75 V, drafts D4 and D5 of `docs/WAIVERS.md`. limits.py fails until this is decided | 4.659 V | 259 mV |
+| DP40 5 V pins | **4.63 V**, the level at which a Raspberry Pi warns. **Open**: looser than the old 4.75 V, drafts D4 and D5 of `docs/WAIVERS.md`. limits.py fails until this is decided | 4.659 V | 29 mV |
 | U2 (AXP313A) / U3 (SY8089) | 3.0 V / 2.7 V, data sheets | 4.659 V | over 1.6 V |
 | U4, U5, U9 / U6 | 1.8 V / 2.7 V, data sheets | 4.943 V / 4.788 V | over 2 V |
 
-  The load line case 5 W at 150 mOhm gives 4.70 V on +5V. Its floor there is now 4.444 V: the 4.40 V of DP40 plus 19 mOhm of copper. The case passes for that reason, and TYPEC2 and HDMI are judged
-  behind U8. The copper of a layout is judged at each pin by section dc_drop of `rea/critical.json`.
-- **Checks still open**: (1) The protection gate of the pipeline cannot follow a path through a converter, so it is expected to report the USB and HDMI paths. (2) No layout has U8 yet. (3) The load case of dc_drop has only 17 mA on the 5 V pins of J1, what the budget leaves beside a full TYPEC2, and nothing on DP40. J1 at 0.52 A, with only the bleeder on TYPEC2, is solved by `tools/rescope/j1_case.py`, a separate audit of check_design.py: the protection gate wants the full load of every port in every case of critical.json. The other the copper drop on +3V3 with a load on their 3.3 V pins is not checked.
+  The load line case 5 W at 150 mOhm gives 4.70 V on +5V. Its floor there is now 4.674 V: the 4.63 V of DP40 plus 19 mOhm of copper. TYPEC2 and HDMI are judged behind U8. The copper of a layout is judged at each pin by
+  section dc_drop of `rea/critical.json`, and with the whole budget on J1 or on DP40 by `tools/rescope/j1_case.py`.
+- **DP40 pins 2 and 4 stay on +5V.** Where the old 4.75 V came from: commit 1542c19 names it "the USB 2.0 minimum at a high-power port". It was never sourced for a header.
+  What the sources say about these pins:
+  - Raspberry Pi HAT design guide, "Back Powering": "It is possible to power the Pi by supplying 5V through the GPIO header pins 2,4 and GND. The acceptable input voltage range is 5V ±5%." A rule for the supply that feeds the Pi, not for what the pins deliver.
+  - Raspberry Pi documentation, `power-supplies.adoc`: low-voltage detection "if the supply voltage drops below 4.63 V (±5%)", on all models since the B+ "except the Zero range". The same 5 V net as the header pins. A warning, not a limit for accessories.
+  - HAT+ specification: a Power HAT+ "must only source current". No minimum for a HAT that is fed. Orange Pi Zero 2W schematic v1.0 p5 and p6: pins 2 and 4 on VCC-5V, joined to both USB-C plugs without a switch, no voltage given.
+  - So **no source sets a minimum** for a Pi-type header. 4.63 V is the nearest published figure, taken without its tolerance.
+  - What it asks of a layout: 0.58 A, the whole budget on DP40, must lose at most 29 mV on the way there and back: under 50 mOhm, less what the other loads drop on the shared part. Not shown on any layout yet: m1 k11 has these pins open, an older d1 board has 211 mOhm from U6 to them, 3 mOhm in the return.
+  - Cost of +5V1 for these pins instead: at least 4.91 V, and no waiver. But then a supply on the pins can no longer power the board (U8 passes nothing back), they need a limiter of their own, five more parts as for J1, and a voltage
+    fed in by habit would reach U8's output, TYPEC2 and HDMI. The budget falls from 0.58 to 0.52 A. U8 stays under 0.6 A at 4.845 V.
+  - A third way: ask for 5.0 V at the plug when DP40 feeds an accessory. That gives 4.814 V, 64 mV over the old 4.75 V, and needs no lower floor. A 5.1 V supply at its -5 % end does not meet it.
+- **Checks still open**: (1) The protection gate of the pipeline cannot follow a path through a converter, so it is expected to report the USB and HDMI paths. (2) No layout has U8 yet. (3) The load case of dc_drop has only 17 mA on the 5 V pins of J1, what the budget leaves beside a full TYPEC2, and nothing on DP40. J1 at 0.52 A with only the bleeder on TYPEC2, and DP40 at 0.58 A alone, are solved by `tools/rescope/j1_case.py`, a separate audit of check_design.py: the protection gate wants the full load of every port in every case of critical.json. The copper drop on +3V3 with a load on their 3.3 V pins is not checked.
 
 ## Conditions, not schematic changes
 - Supply: a USB-C source rated 3 A that holds at least 4.845 V at the TYPEC1 plug at 2.3 A. At 4.75 V the calculated eFuse margin at full load is only 1 mA, so 4.75 V is not supported. Never feed the header or FPC +5V while relying on board protection.

@@ -16,7 +16,7 @@ def profile():
 
 
 def test_the_loads_are_the_largest_of_j1_and_the_rest_of_the_budget():
-    case, = profile().cases
+    case = profile().cases[0]
     amps = case.currents_A
     assert case.role == "required" and case.copper_C == 85
     assert sum(amps["J1_5V"][p] for p in ("J1.1", "J1.12", "J1.23")) == pytest.approx(fv.J1_A) == amps["+5V1"]["U9.B1"]
@@ -30,6 +30,18 @@ def test_the_loads_are_the_largest_of_j1_and_the_rest_of_the_budget():
         assert row.available_mV == pytest.approx(193.166, abs=.001) and row.fixed_mV == pytest.approx(28.08)
         assert row.path == {"+5V1": ("R50.1", "U9.B1"), "J1_5V": ("U9.B2", pin), "GND": ("J1.2", "R51.2")}
     assert {"HDMI 55 mA", "USB host 500 mA", "U8 start", "5 V DP40.2"} <= rows.keys()
+
+
+def test_the_whole_budget_on_the_header():
+    case = profile().cases[1]
+    amps = case.currents_A
+    assert case.role == "required" and all(abs(sum(rail.values())) < 1e-9 for rail in amps.values())
+    assert fv.accessory_W(pins_5V=fv.DP40_A) == pytest.approx(fv.budget_W(4.845)) and "J1_5V" not in amps
+    assert amps["+5V"]["DP40.2"] + amps["+5V"]["DP40.4"] == pytest.approx(fv.DP40_A) == -sum(a for p, a in amps["GND"].items() if p.startswith("DP40."))
+    assert -amps["+5V"]["U6.6"] < fv.EFUSE_MIN_A
+    row = {b.name: b for b in case.budgets}["5 V DP40.2"]
+    # What is left for the copper between the plug and the pins, both ways.
+    assert 40 < row.available_mV - row.fixed_mV < 60
 
 
 def test_the_case_of_the_pipeline_keeps_its_values():

@@ -26,6 +26,7 @@ USB_A, HDMI_A = PORT_A + BLEEDER_A, .0605 + .00062  # with the DDC pull-ups and 
 BUCK_V, BUCK_ETA = 3.39, .80
 BUCK_A, BOARD_3V3_A = 2., .5656           # p1, continuous. Load of the board itself: +3V3 of dc_drop in rea/critical.json
 J1_A = .52                                # largest load on J1, one contact pair or all three: the budget at the lowest plug voltage, under U9's lowest limit
+DP40_A = .58                              # largest load on the 5 V pins of DP40 at the lowest plug voltage: the whole budget
 U8_LIMIT_A = 1.                           # highest load in TI's typical curves at 5.2 V out, p23 and p24. TI guarantees no value at 5 V
 RAIL_V = 5.                               # highest +5V for which a load on the 5 V pins is counted
 MARGIN_A = .02                            # least margin of the budget to the lowest eFuse limit

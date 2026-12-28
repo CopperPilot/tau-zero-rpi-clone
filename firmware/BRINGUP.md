@@ -308,8 +308,11 @@ Tabs 25 and 26 are GND.
 - **Never feed 5 V into J1.** U9 blocks reverse current only from about 44 mV, or 0.9 A. Below that a voltage pushed into J1 reaches +5V1, and with it TYPEC2 and HDMI. It does not reach +5V:
   U8 passes nothing back with MODE low. If the board loses power while J1 is fed, U9 can stay on, because its enable is tied to its input, and hold +5V1 up. Up to 5.25 V breaks no limit of a part.
   Above that TYPEC2 is out of its specification, and above 6 V parts can be damaged.
-- **Voltage at DP40 pins 2 and 4: at least 4.40 V** (open, draft D4 of `docs/WAIVERS.md`), with the plug at 4.845 V or more and the budget kept. They carry +5V behind the eFuse and are not
-  regulated: about 4.66 V when the plug is at 4.845 V, less the copper. An accessory that needs 4.75 V must not run from them.
+- **Voltage at DP40 pins 2 and 4: at least 4.63 V** (a proposal, draft D4 of `docs/WAIVERS.md`), with the plug at 4.845 V or more and the budget kept. That is the level at which a Raspberry Pi warns of low voltage.
+  They carry +5V behind the eFuse and are not regulated: about 4.66 V when the plug is at 4.845 V, 4.81 V at 5.0 V, less the copper. An accessory that needs 4.75 V needs at least 5.0 V at the plug.
+- **5 V fed into DP40 pins 2 and 4 powers the whole board**: they are +5V itself, behind the eFuse U6. PMIC, 3.3 V and U8 run from it, and so do TYPEC2, HDMI and J1. Allowed: 4.75 to 5.25 V, 3 A, and **nothing in
+  TYPEC1 at the same time**. U6 passes no current back to the TYPEC1 plug beyond leakage (10 uA class). But its limit and its overvoltage cut-off do not work in this direction: a short or too high a voltage from that supply meets the
+  parts directly. If both are connected and the plug is the higher one, U6 pushes current into the other supply.
 - The three J1 contacts are rated 1.2 A, so the contacts do not set the budget. Nine GND contacts return it.
 - No signal contact touches a supply contact. The neighbours of 1, 9, 12 and 23 are only GND or NC, so a solder bridge,
   a bent contact or a cable seated one pitch off cannot put 5 V or 3.3 V on a signal. LRADC is the
