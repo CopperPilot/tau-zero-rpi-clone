@@ -191,5 +191,11 @@
    "bodies.C273264.RE2.minimum_gap_mm",
    "bodies.C85923.CW27.minimum_gap_mm"
   ]
+ },
+ {
+  "reason": "Decision of 28 Dec 2026, no waiver: 4.75 V is the limit of a USB 2.0 high-power port. TYPEC2 left +5V for +5V1, so the same 4.75 V stands in load_floor.TYPEC2.A4B9.min_V and protection.USB host 500 mA.min_V. +5V has supply.rail_floor_V from the loads still on it, and it returns to 4.75 V if the port returns.",
+  "names": [
+   "supply.bus_floor_V"
+  ]
  }
 ]

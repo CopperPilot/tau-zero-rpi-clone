@@ -1,6 +1,6 @@
 {
  "supply": {
-  "reference": "source_V, source_A: the 5 V 3 A USB-C source this board requires (docs/fab/electrical/TABLES.md, Stated source). limit_A = 3.334/1.27 kohm, limit_tolerance 11 %: TI SLVSFC9C (TPS25947) section 6.5 and Eq 7. resistor_tolerance: 1 % plus 200 ppm/K over 60 K. The fitted Yageo RC0201 has 0.5 %, the row also covers a 1 % part. external_A: USB 2.0 host port 0.5 A, HDMI +5V 0.055 A and their bleeders. bus_floor_V: 4.75 V, the USB 2.0 minimum at a high-power port. Path 100 to 250 mohm and 80 % efficiency are engineering cases",
+  "reference": "source_V, source_A: the 5 V 3 A USB-C source this board requires (docs/fab/electrical/TABLES.md, Stated source). limit_A = 3.334/1.27 kohm, limit_tolerance 11 %: TI SLVSFC9C (TPS25947) section 6.5 and Eq 7. resistor_tolerance: 1 % plus 200 ppm/K over 60 K. The fitted Yageo RC0201 has 0.5 %, the row also covers a 1 % part. external_A: USB 2.0 host port 0.5 A, HDMI +5V 0.055 A and their bleeders, make_critical.py turns it into the input current of U8. The floor of +5V is not a number here: it follows the loads, see load_floors. Path 100 to 250 mohm and 80 % efficiency are engineering cases",
   "values": {
    "source_V": 5,
    "source_A": 3,
@@ -8,7 +8,6 @@
    "limit_tolerance": 0.11,
    "resistor_tolerance": 0.02212,
    "external_A": 0.56662,
-   "bus_floor_V": 4.75,
    "cases": [
     {
      "name": "3 W at 100 mOhm",
@@ -1676,6 +1675,100 @@
    "bgas": {
     "U1": 284,
     "UD1": 96
+   }
+  }
+ },
+ "load_floors": {
+  "reference": "Lowest voltage of every load at its own pin. Each row carries its source. Decision of 28 Dec 2026: the 4.75 V floor is a USB port limit and follows the port, no waiver",
+  "values": {
+   "loads": {
+    "TYPEC2.A4B9": {
+     "min_V": 4.75,
+     "max_V": 5.25,
+     "source": "USB 2.0 section 7.2.1 and Table 7-7, printed p178: high-power port 4.75 V"
+    },
+    "TYPEC2.B4A9": {
+     "min_V": 4.75,
+     "max_V": 5.25,
+     "source": "USB 2.0 section 7.2.1 and Table 7-7, printed p178: high-power port 4.75 V"
+    },
+    "HDMI1.18": {
+     "min_V": 4.8,
+     "max_V": 5.3,
+     "source": "HDMI 1.3 specification, +5V Power signal at TP1, PDF p68: 4.8 to 5.3 V"
+    },
+    "U4.B1": {
+     "min_V": 1.8,
+     "source": "TI TPS22950 SLVSFJ2B section 7.3, VIN 1.8 to 5.5 V"
+    },
+    "U5.B1": {
+     "min_V": 1.8,
+     "source": "TI TPS22950 SLVSFJ2B section 7.3, VIN 1.8 to 5.5 V"
+    },
+    "U6.5": {
+     "min_V": 2.7,
+     "source": "TI TPS25947 SLVSFC9C section 6.3, VIN at least 2.7 V"
+    },
+    "U2.2": {
+     "min_V": 3.0,
+     "source": "X-Powers AXP313A v1.0 p9 table 6-3, VIN 3.0 to 5.5 V"
+    },
+    "U2.17": {
+     "min_V": 3.0,
+     "source": "X-Powers AXP313A v1.0 p9 table 6-3, VIN 3.0 to 5.5 V"
+    },
+    "U2.20": {
+     "min_V": 3.0,
+     "source": "X-Powers AXP313A v1.0 p9 table 6-3, VIN 3.0 to 5.5 V"
+    },
+    "U3.4": {
+     "min_V": 2.7,
+     "source": "Silergy AN_SY8089 0.9A p4, input voltage range 2.7 to 5.5 V"
+    },
+    "U8.10": {
+     "min_V": 4.33,
+     "source": "TI TPS63802 SLVSEU9D section 8.3: 1.8 V to start, 1.3 V after. The enable divider R52/R53 asks for more: EN threshold 1.13 V at most (section 8.5) gives 4.32 V"
+    },
+    "J1.1": {
+     "min_V": 4.5,
+     "source": "Stated by this board, firmware/BRINGUP.md \"FPC connector J1\": 4.40 V of a USB 2.0 low-power port (section 7.2.1 and Table 7-7, printed p178) plus 0.10 V for the switch and copper of the breakout. No 4.75 V port may run from these pins"
+    },
+    "J1.12": {
+     "min_V": 4.5,
+     "source": "Stated by this board, firmware/BRINGUP.md \"FPC connector J1\": 4.40 V of a USB 2.0 low-power port (section 7.2.1 and Table 7-7, printed p178) plus 0.10 V for the switch and copper of the breakout. No 4.75 V port may run from these pins"
+    },
+    "J1.23": {
+     "min_V": 4.5,
+     "source": "Stated by this board, firmware/BRINGUP.md \"FPC connector J1\": 4.40 V of a USB 2.0 low-power port (section 7.2.1 and Table 7-7, printed p178) plus 0.10 V for the switch and copper of the breakout. No 4.75 V port may run from these pins"
+    },
+    "DP40.2": {
+     "min_V": 4.5,
+     "source": "Stated by this board, firmware/BRINGUP.md \"FPC connector J1\": 4.40 V of a USB 2.0 low-power port (section 7.2.1 and Table 7-7, printed p178) plus 0.10 V for the switch and copper of the breakout. No 4.75 V port may run from these pins"
+    },
+    "DP40.4": {
+     "min_V": 4.5,
+     "source": "Stated by this board, firmware/BRINGUP.md \"FPC connector J1\": 4.40 V of a USB 2.0 low-power port (section 7.2.1 and Table 7-7, printed p178) plus 0.10 V for the switch and copper of the breakout. No 4.75 V port may run from these pins"
+    }
+   },
+   "not_loads": {
+    "TYPEC1.A4B9": "Input of the board",
+    "TYPEC1.B4A9": "Input of the board",
+    "U6.6": "Source of +5V",
+    "U8.6": "Source of +5V1",
+    "U4.B2": "Source of USB1_VBUS",
+    "U5.B2": "Source of HDMI_5V",
+    "ED2.1": "Clamp, no supply function. Its stand-off voltage is a maximum",
+    "ED8.1": "Clamp, no supply function. Its stand-off voltage is a maximum",
+    "ED11.5": "Clamp, no supply function. Its stand-off voltage is a maximum",
+    "ED12.5": "Clamp, no supply function. Its stand-off voltage is a maximum",
+    "TP2.1": "Test point",
+    "R47.1": "Overvoltage divider of U6",
+    "RE1.2": "Enable pull-up of U6. The threshold of 1.2 V class is far below",
+    "R49.1": "Bleeder",
+    "R50.1": "Feedback divider of U8",
+    "R52.1": "Enable divider of U8. Its effect is in the minimum of U8.10",
+    "RH2.1": "DDC pull-up, levels follow the HDMI pin",
+    "RH4.1": "DDC pull-up, levels follow the HDMI pin"
    }
   }
  }

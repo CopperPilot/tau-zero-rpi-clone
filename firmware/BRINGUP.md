@@ -285,7 +285,8 @@ Tabs 25 and 26 are GND.
   | 5.1 V | 0.17 A | 0.75 A |
 
   Calculated with `tools/rescope/five_volt.py` (lowest eFuse limit 2.299 A, U8 at 90 %), not measured.
-- These pins carry +5V behind the eFuse and are not regulated: about 4.66 V when the plug is at 4.845 V. Only TYPEC2 and HDMI have the regulated 5 V.
+- **Voltage at pins 1, 12, 23 and at DP40 pins 2 and 4: at least 4.50 V**, with the plug at 4.845 V or more and the budget kept. That is enough for a USB 2.0 low-power
+  port (4.40 V) and too low for a 500 mA port (4.75 V). They carry +5V behind the eFuse and are not regulated: about 4.66 V when the plug is at 4.845 V. Only TYPEC2 and HDMI have the regulated 5 V.
   The three contacts are rated 1.2 A, so the contacts do not set the limit. Nine GND contacts return it.
   +3V3 has one contact: 0.4 A at most.
 - No signal contact touches a supply contact. The neighbours of 1, 9, 12 and 23 are only GND or NC, so a solder bridge,

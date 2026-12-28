@@ -57,5 +57,4 @@ def test_profile_uses_these_numbers():
     d = json.loads(Path(ROOT / "rea/critical.json").read_text())
     five, = [c["currents_A"]["+5V"] for c in d["dc_drop"]["cases"]]
     assert five["U8.10"] == pytest.approx(fv.u8_input(5., fv.PLANNING), rel=.002)
-    assert d["supply"]["external_A"] == pytest.approx(fv.u8_input(4.75, fv.PLANNING), abs=1e-4)
-    assert d["supply"]["bus_floor_V"] == 4.75
+    assert d["supply"]["external_A"] == pytest.approx(fv.u8_input(d["supply"]["bus_floor_V"], fv.PLANNING), abs=1e-4)

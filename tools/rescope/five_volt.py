@@ -24,7 +24,8 @@ EFUSE_MIN_A, EFUSE_OHM = 2.299, .045
 SWITCH_OHM = .054
 BOARD_W = 5.77 / .8                       # 1008 MHz, every load at its peak, docs/fab/electrical/CHANGES.md
 # Copper of m1/best2 of 28 Dec at 85 C, plus 25 mOhm of contacts: plug to +5V, +5V to U4, +5V to the PMIC. U8 is taken at U4.
-PATH_OHM, TO_U8_OHM, TO_PMIC_OHM = .0250 + .0110, .0098, .0192
+CONTACT_OHM, COPPER_OHM, TO_U8_OHM, TO_PMIC_OHM = .0250, .0110, .0098, .0192
+PATH_OHM = CONTACT_OHM + COPPER_OHM
 
 
 def divider(low, ohm_top, ohm_bottom, tol, amps, sign):

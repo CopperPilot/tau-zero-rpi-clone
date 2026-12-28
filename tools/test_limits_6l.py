@@ -23,7 +23,7 @@ def test_no_limit_is_looser_without_a_waiver():
 
 @pytest.mark.parametrize("name, value", [
     ("groups.DDR_CTRL.tolerance_mm", 50.), ("ddr.ck_pn", 2.), ("ddr.dqs_pn", 2.), ("ddr.space_other", 3.), ("ddr.ck_leads_dqs", 0.),
-    ("dc_drop.DRAM UD1.B2.available_mV", 36.), ("reference.max_gap_mm", 5.), ("supply.bus_floor_V", 3.),
+    ("dc_drop.DRAM UD1.B2.available_mV", 36.), ("reference.max_gap_mm", 5.), ("supply.rail_floor_V", 3.),
     ("usb.USB1.min_coupling", .01), ("sections.tolerance", .4), ("mlcc.vbat.minimum_uF", .067), ("process.slot_ring_mm", .1),
     ("bodies.C85923.CS13.minimum_gap_mm", .01), ("feedback.SD.limits_V", [1, 9]), ("startup.oscillator.min_ns", 0)])
 def test_a_loosened_limit_is_seen(name, value):
@@ -33,7 +33,7 @@ def test_a_loosened_limit_is_seen(name, value):
 
 
 HEAD = "| # | Limit | Old | New | Source | Measured | Risk |\n|---|---|---|---|---|---|---|\n"
-ROW = "| 10 | The floor (`supply.bus_floor_V`) | 4.75 | 4.4 | a source | 4.5 V | a risk |\n"
+ROW = "| 10 | The floor (`supply.rail_floor_V`) | 4.75 | 4.4 | a source | 4.5 V | a risk |\n"
 DOC = "# Title\nIntro.\n\n"
 
 
@@ -43,12 +43,12 @@ DOC = "# Title\nIntro.\n\n"
     ("states a tighter value", DOC + HEAD + ROW.replace("| 4.4 |", "| 4.5 |"), False),
     ("states no value", DOC + HEAD + ROW.replace("| 4.4 |", "| lower |"), False),
     ("no source", DOC + HEAD + ROW.replace("a source", " "), False),
-    ("too few cells", DOC + HEAD + "| 10 | `supply.bus_floor_V` |\n", False),
+    ("too few cells", DOC + HEAD + "| 10 | `supply.rail_floor_V` |\n", False),
     ("draft number", DOC + HEAD + ROW.replace("| 10 |", "| D2 |"), False),
     ("superscript number", DOC + HEAD + ROW.replace("| 10 |", "| \u00b2 |"), False),
-    ("name in another column", DOC + HEAD + ROW.replace("(`supply.bus_floor_V`)", "").replace("a source", "`supply.bus_floor_V`"), False),
-    ("escaped pipe shifts the columns", DOC + HEAD + ROW.replace("The floor (`supply.bus_floor_V`)", "a \\| b").replace("4.75", "`supply.bus_floor_V`"), False),
-    ("wildcard", DOC + HEAD + ROW.replace("supply.bus_floor_V", "supply.*"), False),
+    ("name in another column", DOC + HEAD + ROW.replace("(`supply.rail_floor_V`)", "").replace("a source", "`supply.rail_floor_V`"), False),
+    ("escaped pipe shifts the columns", DOC + HEAD + ROW.replace("The floor (`supply.rail_floor_V`)", "a \\| b").replace("4.75", "`supply.rail_floor_V`"), False),
+    ("wildcard", DOC + HEAD + ROW.replace("supply.rail_floor_V", "supply.*"), False),
     ("rejected", DOC + HEAD + ROW.replace("The floor", "REJECTED. The floor"), False),
     ("rejected in the risk column", DOC + HEAD + ROW.replace("a risk", "Rejected 28 Dec"), False),
     ("after the table", DOC + HEAD + "\nText\n" + ROW, False),
@@ -64,11 +64,11 @@ DOC = "# Title\nIntro.\n\n"
     ("code", DOC + "```\n" + HEAD + ROW + "```\n", False)])
 def test_only_an_accepted_row_waives_and_only_its_own_value(name, text, waives, tmp_path, monkeypatch):
     now = limits.current()
-    now["supply.bus_floor_V"] = {**now["supply.bus_floor_V"], "value": 4.4}
+    now["supply.rail_floor_V"] = {**now["supply.rail_floor_V"], "value": 4.4}
     (tmp_path / "docs").mkdir()
     (tmp_path / "docs/WAIVERS.md").write_text(text)
     monkeypatch.setattr(limits, "ROOT", tmp_path)
-    assert ("supply.bus_floor_V" not in {r[0] for r in limits.failures(OLD, now)}) == waives
+    assert ("supply.rail_floor_V" not in {r[0] for r in limits.failures(OLD, now)}) == waives
 
 
 def test_the_waivers_of_this_board():
@@ -85,7 +85,7 @@ def profile_with(edit):
 @pytest.mark.parametrize("edit, gone", [
     (lambda d: d["usb"].pop(2), "usb.USB2."), (lambda d: d["evidence"].remove("usb1-eye"), "evidence.usb1-eye"),
     (lambda d: d["supply"]["cases"].pop(1), "supply.3 W at 150 mOhm."), (lambda d: d["mlcc"]["requirements"].pop("CU4"), "mlcc.CU4."),
-    (lambda d: d["dc_drop"]["cases"][0]["budgets"].pop(7), "dc_drop.CPU U1.H8."), (lambda d: d["startup"]["relations"].pop(3), "startup."),
+    (lambda d: d["dc_drop"]["cases"][0]["budgets"].remove(next(b for b in d["dc_drop"]["cases"][0]["budgets"] if b["name"] == "CPU U1.H8")), "dc_drop.CPU U1.H8."), (lambda d: d["startup"]["relations"].pop(3), "startup."),
     (lambda d: d["groups"].pop(2), "groups.DDR_DQS1.")])
 def test_a_removed_limit_fails(edit, gone):
     found = profile_with(edit)

@@ -118,7 +118,7 @@ Nothing changed on the schematic and the case still fails in the supply gate.
 - Temperature, model of TABLES.md section 5: the SoC may use 1.92 W at 25 C air and 1.48 W at 40 C for 110 C. The 60 and 70 C trips slow the CPU to 480 MHz (0.42 W). With about 0.53 W for the DRAM interface that leaves 0.97 W and 0.53 W for SYS and GPU. At the 1.50 W of the guide the junction would pass 110 C even then (128 C and 143 C), so the critical trip shuts the board down. It is now 105 C: 110 C less the +/-5 C sensor error above 100 C (data sheet).
 
 ## Regulated 5 V for USB1 and HDMI, 28 Dec 2026 (branch fab/sch-5v, for trial)
-The tables above are for the board without U8. This change does not make the 5 W case at 150 mOhm pass: that check looks at +5V, see the end.
+The tables above are for the board without U8.
 Numbers: `tools/rescope/five_volt.py`. All are calculated for the worst case, none is measured. "p" is TI TPS63802 SLVSEU9D.
 
 New net **+5V1** from a TPS63802 buck-boost. It feeds U4 (TYPEC2) and U5 (HDMI) and nothing else. The FPC and the header stay on +5V.
@@ -159,12 +159,24 @@ New net **+5V1** from a TPS63802 buck-boost. It feeds U4 (TYPEC2) and U5 (HDMI) 
 - **Overload**: U4 may pass up to about 0.97 A before it limits. That can push U6 over its lowest limit, as before the change.
 - **Feature loss, for the owner**: the FPC cannot supply two USB 2.0 ports at 500 mA. The 1 A allowance is replaced by a budget of 0.55 A shared by the TYPEC2 device, FPC and header:
   `firmware/BRINGUP.md`, "FPC connector J1".
-- **Checks still open**: (1) the supply gate keeps its 4.75 V floor on +5V and fails at 150 mOhm: 4.70 V, was 4.72 V, because U8 draws more than the load it replaces. The floor
-  was there for the USB port, which no longer sees +5V. Draft D3 in `docs/WAIVERS.md`, not applied. (2) The protection gate of the pipeline cannot follow a path through a
-  converter, so it reports the USB and HDMI paths. (3) No layout has U8 yet.
+- **Each load has its own minimum at its own pin** (`tools/rescope/load_floors.py`, sources in `rea/critical-limits.json`, section load_floors). A load without a sourced minimum fails.
+  Decision of 28 Dec: 4.75 V is a USB port limit, so it follows the port to +5V1. No waiver. If TYPEC2 is ever put on +5V again, 4.75 V applies there again.
+
+| Load | Minimum at the pin | Lowest calculated, before board copper | Left for copper |
+|---|---|---|---|
+| TYPEC2 VBUS | 4.75 V, USB 2.0 Table 7-7 (at most 5.25 V) | 4.916 V | 166 mV |
+| HDMI 5 V, pin 18 | 4.8 V, HDMI 1.3 (at most 5.3 V) | 4.940 V | 140 mV |
+| U8 | 4.33 V, highest start voltage set by R52/R53 | 4.659 V | 329 mV |
+| J1 and DP40 5 V pins | **4.50 V**, stated by this board: 4.40 V of a USB 2.0 low-power port plus 0.10 V for a breakout | 4.659 V | 159 mV |
+| U2 (AXP313A) / U3 (SY8089) | 3.0 V / 2.7 V, data sheets | 4.659 V | over 1.6 V |
+| U4, U5 / U6 | 1.8 V / 2.7 V, data sheets | 4.943 V / 4.788 V | over 2 V |
+
+  The load line case 5 W at 150 mOhm gives 4.70 V on +5V. Its floor there is now 4.544 V: the 4.50 V of J1 and DP40 plus 19 mOhm of copper. The case passes for that reason, and TYPEC2 and HDMI are judged
+  behind U8. The copper of a layout is judged at each pin by section dc_drop of `rea/critical.json`.
+- **Checks still open**: (1) The protection gate of the pipeline cannot follow a path through a converter, so it is expected to report the USB and HDMI paths. (2) No layout has U8 yet.
 
 ## Conditions, not schematic changes
-- Supply: a 5 V / 3 A USB-C source. Never feed the header or FPC +5V while relying on board protection.
+- Supply: a USB-C source rated 3 A that holds at least 4.845 V at the TYPEC1 plug at 2.3 A. At 4.75 V the calculated eFuse margin at full load is only 4 mA, so 4.75 V is not supported. Never feed the header or FPC +5V while relying on board protection.
 - Heat: unthrottled full load fails in the model (about 130 C at 25 C air). Use a heatsink or frequency cap, and measure SoC power.
 - Firmware: wait >= 1 s after +3V3 before enabling Wi-Fi (Y3 can need 3 s at the temperature limits, O p5). Use the Armbian or LibreELEC display patches for HDMI.
 

@@ -41,12 +41,13 @@ import yaml
 from rea_hardware.gates import critical
 
 if __package__:
-    from . import antenna, five_volt, supply_crossing
+    from . import antenna, five_volt, load_floors, supply_crossing
     from .frame import layer
     from .usb import REFS
 else:
     import antenna
     import five_volt
+    import load_floors
     import supply_crossing
     from frame import layer
     from usb import REFS
@@ -297,8 +298,15 @@ def dc_drop(design, protection, feedback):
         row = protection["paths"][name]
         budget(name, round((five_volt.output()[0] - row["min_V"]) * 1000, 6),
                {"+5V1": ["R50.1", f"{switch}.B1"], net: [f"{switch}.B2", row["output_pin"]], "GND": [row["return_pin"], "R51.2"]}, amps * ron[switch])
-    budget("U8 start", round((PATH_V - five_volt.enable()[0][1]) * 1000, 6),
-           {USBC + "TYPEC1_VBUS": ["TYPEC1.A4B9", "U6.5"], "+5V": ["U6.6", "U8.10"], "GND": ["U8.8", "TYPEC1.A1B12"]}, total * ron["U6"])
+    # Every load on +5V at its own pin, from the lowest allowed source. This case has less current than the full peak load of
+    # five_volt.py, so the allowance shrinks by the same ratio. The contacts of the plug count as a fixed loss.
+    share = total / load_floors.full_load()["input_A"]
+    returns = {"U2": "U2.21", "U3": "U3.2", "U8": "U8.8", "J1": "J1.2", "DP40": "DP40.6"}
+    for pin, row in load_floors.table()["loads"].items():
+        if design.net[pin] == "+5V":
+            budget("U8 start" if pin == "U8.10" else f"5 V {pin}", round((load_floors.PLUG_V - row["min_V"]) * share * 1000, 6),
+                   {USBC + "TYPEC1_VBUS": ["TYPEC1.A4B9", "U6.5"], "+5V": ["U6.6", pin], "GND": [returns[pin.split(".")[0]], "TYPEC1.A1B12"]},
+                   total * (ron["U6"] + five_volt.CONTACT_OHM * 1000))
     # +3V3: lowest output of the R40/R41 divider at no load, less the lowest voltage each load accepts.
     cfg = critical.divider.Divider.model_validate(feedback)
     flat = {"supply": dict.fromkeys(design.net, 0.), "ground": dict.fromkeys(design.net, 0.)}
@@ -443,8 +451,9 @@ def build(pcb):
     clamps = load("clamps")
     clamps["planes"] = [layer(name) for name in clamps["planes"]]
     fb = feedback(old["feedback"])
-    # What U8 takes from +5V at the 4.75 V floor of the load line, instead of the bare port currents.
-    supply = {**old["supply"], "external_A": round(five_volt.u8_input(old["supply"]["bus_floor_V"], five_volt.PLANNING), 5)}
+    # The floor of +5V follows the loads that are on it. external_A is what U8 takes there, instead of the bare port currents.
+    floor = load_floors.rail_floor(design.net)
+    supply = {**old["supply"], "external_A": round(five_volt.u8_input(floor, five_volt.PLANNING), 5), "bus_floor_V": floor}
     profile = dict(
         supply=supply, checklist_sha256=checklist_hash(),
         controller_family="h616", ddr_rules=rules, groups=nets, usb=old["usb"],

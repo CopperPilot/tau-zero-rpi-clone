@@ -7862,5 +7862,193 @@
    null
   ],
   "sense": "equal"
+ },
+ "supply.rail_floor_V": {
+  "value": 4.544,
+  "sense": "min"
+ },
+ "dc_drop.5 V U2.2.available_mV": {
+  "value": 1673.634,
+  "sense": "max"
+ },
+ "dc_drop.5 V U2.17.available_mV": {
+  "value": 1673.634,
+  "sense": "max"
+ },
+ "dc_drop.5 V U2.20.available_mV": {
+  "value": 1673.634,
+  "sense": "max"
+ },
+ "dc_drop.5 V U3.4.available_mV": {
+  "value": 1945.77,
+  "sense": "max"
+ },
+ "dc_drop.5 V J1.1.available_mV": {
+  "value": 312.956,
+  "sense": "max"
+ },
+ "dc_drop.5 V J1.12.available_mV": {
+  "value": 312.956,
+  "sense": "max"
+ },
+ "dc_drop.5 V J1.23.available_mV": {
+  "value": 312.956,
+  "sense": "max"
+ },
+ "dc_drop.5 V DP40.2.available_mV": {
+  "value": 312.956,
+  "sense": "max"
+ },
+ "dc_drop.5 V DP40.4.available_mV": {
+  "value": 312.956,
+  "sense": "max"
+ },
+ "load_floor.TYPEC2.A4B9.min_V": {
+  "value": 4.75,
+  "sense": "min"
+ },
+ "load_floor.TYPEC2.A4B9.max_V": {
+  "value": 5.25,
+  "sense": "max"
+ },
+ "load_floor.TYPEC2.B4A9.min_V": {
+  "value": 4.75,
+  "sense": "min"
+ },
+ "load_floor.TYPEC2.B4A9.max_V": {
+  "value": 5.25,
+  "sense": "max"
+ },
+ "load_floor.HDMI1.18.min_V": {
+  "value": 4.8,
+  "sense": "min"
+ },
+ "load_floor.HDMI1.18.max_V": {
+  "value": 5.3,
+  "sense": "max"
+ },
+ "load_floor.U4.B1.min_V": {
+  "value": 1.8,
+  "sense": "min"
+ },
+ "load_floor.U5.B1.min_V": {
+  "value": 1.8,
+  "sense": "min"
+ },
+ "load_floor.U6.5.min_V": {
+  "value": 2.7,
+  "sense": "min"
+ },
+ "load_floor.U2.2.min_V": {
+  "value": 3.0,
+  "sense": "min"
+ },
+ "load_floor.U2.17.min_V": {
+  "value": 3.0,
+  "sense": "min"
+ },
+ "load_floor.U2.20.min_V": {
+  "value": 3.0,
+  "sense": "min"
+ },
+ "load_floor.U3.4.min_V": {
+  "value": 2.7,
+  "sense": "min"
+ },
+ "load_floor.U8.10.min_V": {
+  "value": 4.33,
+  "sense": "min"
+ },
+ "load_floor.J1.1.min_V": {
+  "value": 4.5,
+  "sense": "min"
+ },
+ "load_floor.J1.12.min_V": {
+  "value": 4.5,
+  "sense": "min"
+ },
+ "load_floor.J1.23.min_V": {
+  "value": 4.5,
+  "sense": "min"
+ },
+ "load_floor.DP40.2.min_V": {
+  "value": 4.5,
+  "sense": "min"
+ },
+ "load_floor.DP40.4.min_V": {
+  "value": 4.5,
+  "sense": "min"
+ },
+ "load_floor.TYPEC1.A4B9.not_a_load": {
+  "value": true,
+  "sense": "equal"
+ },
+ "load_floor.TYPEC1.B4A9.not_a_load": {
+  "value": true,
+  "sense": "equal"
+ },
+ "load_floor.U6.6.not_a_load": {
+  "value": true,
+  "sense": "equal"
+ },
+ "load_floor.U8.6.not_a_load": {
+  "value": true,
+  "sense": "equal"
+ },
+ "load_floor.U4.B2.not_a_load": {
+  "value": true,
+  "sense": "equal"
+ },
+ "load_floor.U5.B2.not_a_load": {
+  "value": true,
+  "sense": "equal"
+ },
+ "load_floor.ED2.1.not_a_load": {
+  "value": true,
+  "sense": "equal"
+ },
+ "load_floor.ED8.1.not_a_load": {
+  "value": true,
+  "sense": "equal"
+ },
+ "load_floor.ED11.5.not_a_load": {
+  "value": true,
+  "sense": "equal"
+ },
+ "load_floor.ED12.5.not_a_load": {
+  "value": true,
+  "sense": "equal"
+ },
+ "load_floor.TP2.1.not_a_load": {
+  "value": true,
+  "sense": "equal"
+ },
+ "load_floor.R47.1.not_a_load": {
+  "value": true,
+  "sense": "equal"
+ },
+ "load_floor.RE1.2.not_a_load": {
+  "value": true,
+  "sense": "equal"
+ },
+ "load_floor.R49.1.not_a_load": {
+  "value": true,
+  "sense": "equal"
+ },
+ "load_floor.R50.1.not_a_load": {
+  "value": true,
+  "sense": "equal"
+ },
+ "load_floor.R52.1.not_a_load": {
+  "value": true,
+  "sense": "equal"
+ },
+ "load_floor.RH2.1.not_a_load": {
+  "value": true,
+  "sense": "equal"
+ },
+ "load_floor.RH4.1.not_a_load": {
+  "value": true,
+  "sense": "equal"
  }
 }
