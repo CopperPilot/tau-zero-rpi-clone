@@ -28,6 +28,7 @@ Neither D nor M passes DDR + HDMI + SD + USB gates yet, so both stay alive.
 - Score any board with `python3 /media/NG/tau-fab/count.py BOARD.kicad_pcb`.
 - 27 Dec ~17:06: power outage killed all runs; no corrupt files found. After any reboot, first run `systemctl --user set-property --runtime taufab.slice MemoryMax=24G` (the cap resets to infinity).
 - Running since 21:30: M2 (m1/, continues from best2), D1 (d1/, continues from best), T2 (chk/ branch fab/checks: layout checks for the new schematic).
+- 28 Dec ~01:20 to 07:05: all agents paused by the account usage limit; nothing lost. Resumed 07:05: M (DDR meander plan, then critical nets), D (critical and power nets, USB, pin swaps), reviewer (fab/checks2 d798f77), TOOL2 (fab/checks3 in `chk3/`: same-net check, early JLCDFM, 5 V floors).
 - `rea/` is pinned to rea-hardware v409 (1b13803).
 
 ## Lines
