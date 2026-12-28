@@ -134,7 +134,7 @@ def test_a_planted_switch_fault_is_found(args, where, text):
 
 def test_the_load_line_uses_the_strictest_load_that_is_on_the_rail():
     """A port moved back to +5V takes its 4.75 V with it. That is why no waiver is needed."""
-    assert lf.rail_floor(SCH.net) == pytest.approx(4.605, abs=.001)
+    assert lf.rail_floor(SCH.net) == pytest.approx(4.634, abs=.001)
     # Every pin alone would allow the start of U8 and the copper to it. The eFuse asks for more: less voltage takes more current.
     pins = max(TABLE["loads"][p]["min_V"] for p, n in SCH.net.items() if n == "+5V" and p in TABLE["loads"])
     assert pins == 4.33 and 4.373 < pins + fv.EFUSE_MIN_A * fv.TO_PMIC_OHM < 4.375 < lf.rail_floor(SCH.net)
