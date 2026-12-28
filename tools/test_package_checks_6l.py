@@ -235,3 +235,28 @@ def test_a_mask_gate_that_measured_nothing_is_no_pass(tmp_path, monkeypatch):
     for status, sides in (("SKIP", {}), ("PASS", {}), ("PASS", {"F": 1})):
         monkeypatch.setattr(rp, "run_gates", lambda *a, **k: dict(results=[dict(status=status, findings=[], metrics=dict(mask_web=dict(sides=sides)))]))
         assert list(rp.mask_errors(tmp_path))
+
+
+def test_bottom_angles_follow_the_rule_of_the_record(tmp_path):
+    path = tmp_path / "c.csv"
+    path.write_text("Designator,Mid X,Mid Y,Layer,Rotation\nU1,1mm,1mm,Bottom,90\nUD1,1mm,1mm,Bottom,0\nU2,1mm,1mm,Top,0\n")
+    before = path.read_text()
+    for rule, want in {"180-K": ["90", "180", "0"], "K-180": ["270", "180", "0"]}.items():
+        path.write_text(before)
+        rp.bottom_rule(path, rule)
+        rows = rp.table(path)
+        assert [x["Rotation"] for x in rows] == want
+        places = {"U1": (1, 1, 90, "Bottom"), "UD1": (1, 1, 0, "Bottom"), "U2": (1, 1, 0, "Top")}
+        assert not list(rp.cpl_errors(rows, dict.fromkeys(places), places, {}, rule)) and list(rp.cpl_errors(rows, dict.fromkeys(places), places, {}))
+
+
+def test_a_supplier_record_turned_by_180_degrees_is_found():
+    """The good angles are those of the records on layout M (ED20 on top) and D (ED21 on the bottom)."""
+    places = {"UD1": (0, 0, 180, "Bottom"), "ED20": (0, 0, 0, "Top"), "ED21": (0, 0, 180, "Bottom")}
+    codes = {"UD1": "C2940213", "ED20": "C970028", "ED21": "C970028"}
+    good = {"UD1": 180, "ED20": 270, "ED21": 270}
+    assert not list(rp.turn_errors(good, places, codes))
+    for ref, angle in good.items():
+        for turn in (90, 180, 270):
+            assert [e.split(":")[0] for e in rp.turn_errors(good | {ref: (angle + turn) % 360}, places, codes)] == [ref]
+    assert list(rp.turn_errors({"U9": 0}, places, codes))

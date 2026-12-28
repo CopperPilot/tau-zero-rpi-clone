@@ -32,7 +32,7 @@ TESTS = ["test_assembly_6l.py", "test_board_current.py", "test_bulk_place_6l.py"
          "test_startup.py", "test_stencil_6l.py", "test_transistor_positions_6l.py", "test_usb_6l.py",
          *(f"test_limits_6l.py::{t}" for t in LIMITS)]
 TESTS_NOT = ["test_check_design_6l.py", "test_checkpoint_6l.py", "test_ddr_timing_6l.py", "test_five_volt_6l.py", "test_hard_constraints_6l.py",
-         "test_impedance_table_6l.py", "test_j1_case_6l.py", "test_layout_report_6l.py", "test_load_floors_6l.py", "test_mechanical_check_6l.py",
+         "test_impedance_table_6l.py", "test_jlc_preview_6l.py", "test_j1_case_6l.py", "test_layout_report_6l.py", "test_load_floors_6l.py", "test_mechanical_check_6l.py",
          "test_package_checks_6l.py", "test_profile_names_6l.py", "test_rail_case_6l.py", "test_release_6l.py", "test_review_package.py",
          "test_route_limits_6l.py", "test_simple_models_6l.py", "test_startup_6l.py", "test_supply.py", "test_thermal_6l.py"]
 # Not about copper: the spec's positions, the model library, project settings, recorded profiles
