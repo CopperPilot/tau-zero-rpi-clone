@@ -153,6 +153,8 @@ Applied on branch fab/schematic. List and reasons: [electrical/CHANGES.md](fab/e
 
 - 28 Dec: `fab/sch-5v` 9a83597 in **final review** (not merged): +5V floor 4.605 V is waiver 10 there; 83 new baseline rows; `limits.py` exits 0 (author). A layout must keep plug lands -> U6 -> pin, GND return included, within 41.6 mOhm to U8.10 and 51.0 mOhm to U2/U3 at 2.299 A; measured by `rail_case.py`, accessory paths by `j1_case.py`. No layout has been measured with either.
 
+- 28 Dec 14:51, agents' notes, not scored by the orchestrator: M base `n6f` synced to e53fc5e (DRC 0, parity 0, part gaps 0), ACC_5V solved at 53 mV to DP40 and 7.5 mV to J1 at 0.52 A (positive side only), k13 routing. D wrote a negotiated-congestion router (`d1/scripts/nego.py`, `nego.cpp`): all signals at once 93 -> 31 open in 16 minutes; the PMIC copper was redrawn after the loops had left LX1 as a 17 mm, 0.1 mm track. M is asked to try that router on a copy.
+
 ## Schematic findings
 - Applied and merged: Y3 supply slowed with RW22 10k + CW27 1 uF on net WL_LPO_VCC (Epson fastest rise 1 ms/V, +3V3 gives 0.36); CW23 -> 22 uF 10 V C86295; Y3 and RE2 maker lands. Boards must re-sync these.
 - OPEN: 5 W load case fails at 150 mOhm (4.716 V against 4.75 V). A 1008 MHz / 0.95 V CPU cap passes by about 4 mV, but not with every load at peak. Needs a firmware cap (not implemented) and a decision on simultaneous loads.
