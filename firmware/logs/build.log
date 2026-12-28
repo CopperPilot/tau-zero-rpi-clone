@@ -1,32 +1,32 @@
-Tau Zero firmware build, 2026-12-27T19:07:43Z, host Linux 6.8.0-163-generic x86_64
-firmware dir /media/NG/tau-fab/chk/firmware
-build dir    /media/NG/tau-fab/tool2-work/fwb
+Tau Zero firmware build, 2026-12-28T12:20:22Z, host Linux 6.8.0-163-generic x86_64
+firmware dir /media/NG/tau-fab/fw/repo/firmware
+build dir    /media/NG/tau-fab/fw/build
 
-==== host tools  (19:07:43)
-bison  /media/NG/tau-fab/tool2-work/fwb/hosttools/bin/bison
-flex   /media/NG/tau-fab/tool2-work/fwb/hosttools/bin/flex
-swig   /media/NG/tau-fab/tool2-work/fwb/hosttools/bin/swig
-dtc    /media/NG/tau-fab/tool2-work/fwb/hosttools/bin/dtc
-make   /media/NG/tau-fab/tool2-work/fwb/hosttools/bin/make
+==== host tools  (12:20:22)
+bison  /media/NG/tau-fab/fw/build/hosttools/bin/bison
+flex   /media/NG/tau-fab/fw/build/hosttools/bin/flex
+swig   /media/NG/tau-fab/fw/build/hosttools/bin/swig
+dtc    /media/NG/tau-fab/fw/build/hosttools/bin/dtc
+make   /media/NG/tau-fab/fw/build/hosttools/bin/make
 Python 3.11.18
 
-==== fetch sources  (19:07:43)
+==== fetch sources  (12:20:22)
 u-boot  5508406582f6f7120dce0c4b3059819a41788db2
 tf-a  1d5aa939bc8d3d892e2ed9945fa50e36a1a924cc
 linux  87b69755cfd30f028f8f8822a7f1ea88036f7d88
 sunxi-tools  2549daa189bb3559470a667bddfa6e3afbc428bc
 
-==== cross toolchain  (19:07:45)
-/media/NG/tau-fab/tool2-work/fwb/dl/arm-gnu-toolchain-13.3.rel1-x86_64-aarch64-none-linux-gnu.tar.xz: OK
+==== cross toolchain  (12:20:22)
+/media/NG/tau-fab/fw/build/dl/arm-gnu-toolchain-13.3.rel1-x86_64-aarch64-none-linux-gnu.tar.xz: OK
 aarch64-none-linux-gnu-gcc (Arm GNU Toolchain 13.3.Rel1 (Build arm-13.24)) 13.3.1 20240614
 
-==== TF-A v2.14.0 BL31 for sun50i_h616  (19:07:45)
-make: Entering directory '/media/NG/tau-fab/tool2-work/fwb/src/tf-a'
-  MD      /media/NG/tau-fab/tool2-work/fwb/obj/tf-a/sun50i_h616/release/bl31
-  MD      /media/NG/tau-fab/tool2-work/fwb/obj/tf-a/sun50i_h616/release/bl31/bl31
-  MD      /media/NG/tau-fab/tool2-work/fwb/obj/tf-a/sun50i_h616/release/libfdt
-  MD      /media/NG/tau-fab/tool2-work/fwb/obj/tf-a/sun50i_h616/release/lib
-  MD      /media/NG/tau-fab/tool2-work/fwb/obj/tf-a/sun50i_h616/release/libc
+==== TF-A v2.14.0 BL31 for sun50i_h616  (12:20:23)
+make: Entering directory '/media/NG/tau-fab/fw/build/src/tf-a'
+  MD      /media/NG/tau-fab/fw/build/obj/tf-a/sun50i_h616/release/bl31
+  MD      /media/NG/tau-fab/fw/build/obj/tf-a/sun50i_h616/release/bl31/bl31
+  MD      /media/NG/tau-fab/fw/build/obj/tf-a/sun50i_h616/release/libfdt
+  MD      /media/NG/tau-fab/fw/build/obj/tf-a/sun50i_h616/release/lib
+  MD      /media/NG/tau-fab/fw/build/obj/tf-a/sun50i_h616/release/libc
   CC      bl31/bl31_context_mgmt.c
   CC      bl31/bl31_main.c
   CC      bl31/bl31_traps.c
@@ -95,8 +95,8 @@ make: Entering directory '/media/NG/tau-fab/tool2-work/fwb/src/tf-a'
   AS      lib/aarch64/misc_helpers.S
   AS      lib/cpus/aarch64/cortex_a53.S
   AS      lib/cpus/aarch64/cpu_helpers.S
-  AS      lib/locks/exclusive/aarch64/spinlock.S
   AS      lib/el3_runtime/aarch64/context.S
+  AS      lib/locks/exclusive/aarch64/spinlock.S
   AS      lib/per_cpu/aarch64/per_cpu_asm.S
   AS      lib/psci/aarch64/psci_helpers.S
   AS      lib/xlat_tables_v2/aarch64/enable_mmu.S
@@ -145,19 +145,19 @@ make: Entering directory '/media/NG/tau-fab/tool2-work/fwb/src/tf-a'
   CC      lib/libc/strtol.c
   CC      lib/libc/memset.c
   AS      lib/libc/aarch64/setjmp.S
-  AR      /media/NG/tau-fab/tool2-work/fwb/obj/tf-a/sun50i_h616/release/lib/libfdt.a
-  AR      /media/NG/tau-fab/tool2-work/fwb/obj/tf-a/sun50i_h616/release/lib/libc.a
-  LD      /media/NG/tau-fab/tool2-work/fwb/obj/tf-a/sun50i_h616/release/bl31/bl31.elf
-  BIN     /media/NG/tau-fab/tool2-work/fwb/obj/tf-a/sun50i_h616/release/bl31.bin
-  OD      /media/NG/tau-fab/tool2-work/fwb/obj/tf-a/sun50i_h616/release/bl31/bl31.dump
+  AR      /media/NG/tau-fab/fw/build/obj/tf-a/sun50i_h616/release/lib/libfdt.a
+  AR      /media/NG/tau-fab/fw/build/obj/tf-a/sun50i_h616/release/lib/libc.a
+  LD      /media/NG/tau-fab/fw/build/obj/tf-a/sun50i_h616/release/bl31/bl31.elf
+  BIN     /media/NG/tau-fab/fw/build/obj/tf-a/sun50i_h616/release/bl31.bin
+  OD      /media/NG/tau-fab/fw/build/obj/tf-a/sun50i_h616/release/bl31/bl31.dump
 
-Built /media/NG/tau-fab/tool2-work/fwb/obj/tf-a/sun50i_h616/release/bl31.bin successfully
+Built /media/NG/tau-fab/fw/build/obj/tf-a/sun50i_h616/release/bl31.bin successfully
 
-make: Leaving directory '/media/NG/tau-fab/tool2-work/fwb/src/tf-a'
--rwxrwxr-x 1 aditya aditya 45164 Dec 27 19:07 /media/NG/tau-fab/tool2-work/fwb/obj/tf-a/sun50i_h616/release/bl31.bin
+make: Leaving directory '/media/NG/tau-fab/fw/build/src/tf-a'
+-rwxrwxr-x 1 aditya aditya 45164 Dec 28 12:20 /media/NG/tau-fab/fw/build/obj/tf-a/sun50i_h616/release/bl31.bin
 
-==== U-Boot v2026.10, tau-zero_defconfig  (19:07:47)
-make: Entering directory '/media/NG/tau-fab/tool2-work/fwb/src/u-boot'
+==== U-Boot v2026.10, tau-zero_defconfig  (12:20:25)
+make: Entering directory '/media/NG/tau-fab/fw/build/src/u-boot'
   HOSTCC  scripts/basic/fixdep
   GEN     Makefile
   HOSTCC  scripts/kconfig/conf.o
@@ -168,8 +168,8 @@ make: Entering directory '/media/NG/tau-fab/tool2-work/fwb/src/u-boot'
 #
 # configuration written to .config
 #
-make: Leaving directory '/media/NG/tau-fab/tool2-work/fwb/src/u-boot'
-make: Entering directory '/media/NG/tau-fab/tool2-work/fwb/src/u-boot'
+make: Leaving directory '/media/NG/tau-fab/fw/build/src/u-boot'
+make: Entering directory '/media/NG/tau-fab/fw/build/src/u-boot'
   GEN     Makefile
 scripts/kconfig/conf  --syncconfig Kconfig
   UPD     include/config.h
@@ -180,21 +180,21 @@ scripts/kconfig/conf  --syncconfig Kconfig
   GEN     spl/include/autoconf.mk
   GEN     Makefile
   UPD     include/generated/timestamp_autogenerated.h
-  UPD     include/generated/dt.h
   UPD     include/config/uboot.release
+  UPD     include/generated/dt.h
   ENVC    include/generated/env.txt
-  Using /media/NG/tau-fab/tool2-work/fwb/src/u-boot as source for U-Boot
+  Using /media/NG/tau-fab/fw/build/src/u-boot as source for U-Boot
   UPD     include/generated/version_autogenerated.h
   ENVP    include/generated/env.in
-  HOSTCC  scripts/dtc/dtc.o
   HOSTCC  scripts/dtc/flattree.o
+  HOSTCC  scripts/dtc/dtc.o
+  COPY    scripts/dtc/pylibfdt/libfdt.i
+  ENVT    include/generated/environment.h
+  PYMOD   rebuild
   HOSTCC  scripts/dtc/fstree.o
   HOSTCC  scripts/dtc/data.o
   HOSTCC  scripts/dtc/livetree.o
-  ENVT    include/generated/environment.h
-  COPY    scripts/dtc/pylibfdt/libfdt.i
   HOSTCC  scripts/dtc/treesource.o
-  PYMOD   rebuild
   HOSTCC  scripts/dtc/srcpos.o
   HOSTCC  scripts/dtc/checks.o
   HOSTCC  scripts/dtc/util.o
@@ -217,8 +217,8 @@ scripts/kconfig/conf  --syncconfig Kconfig
   HOSTLD  scripts/dtc/dtc
   CC      lib/asm-offsets.s
   CC      arch/arm/lib/asm-offsets.s
-  UPD     include/generated/generic-asm-offsets.h
   UPD     include/generated/asm-offsets.h
+  UPD     include/generated/generic-asm-offsets.h
   LDS     u-boot.lds
   AR      tools/built-in.a
   HOSTCC  tools/envcrc.o
@@ -244,8 +244,8 @@ scripts/kconfig/conf  --syncconfig Kconfig
   WRAP    tools/generated/boot/image-cipher.c
   WRAP    tools/generated/boot/fdt_region.c
   WRAP    tools/generated/boot/bootm.c
-  WRAP    tools/generated/lib/fdtdec_common.c
   HOSTCC  tools/default_image.o
+  WRAP    tools/generated/lib/fdtdec_common.c
   WRAP    tools/generated/lib/fdtdec.c
   WRAP    tools/generated/boot/image.c
   WRAP    tools/generated/boot/image-host.c
@@ -352,9 +352,9 @@ scripts/kconfig/conf  --syncconfig Kconfig
   HOSTCC  tools/generated/boot/image-pre-load.o
   HOSTCC  tools/generated/lib/bch.o
   HOSTCC  tools/generated/lib/abuf.o
+  HOSTLD  tools/fdtgrep
   HOSTLD  tools/envcrc
   HOSTLD  tools/gen_ethaddr_crc
-  HOSTLD  tools/fdtgrep
   HOSTLD  tools/preload_check_sign
   HOSTLD  tools/proftool
   HOSTLD  tools/sunxi-spl-image-builder
@@ -362,643 +362,643 @@ scripts/kconfig/conf  --syncconfig Kconfig
   AS      arch/arm/cpu/armv8/start.o
   CC      arch/arm/cpu/armv8/cpu.o
   CC      arch/arm/cpu/armv8/generic_timer.o
-  CC      arch/arm/cpu/armv8/cache_v8.o
-  AS      arch/arm/cpu/armv8/cache.o
-  AS      arch/arm/cpu/armv8/exceptions.o
-  CC      arch/arm/cpu/armv8/exception_level.o
   AR      arch/arm/lib/lib.a
   CC      arch/arm/lib/image.o
-  AS      arch/arm/cpu/armv8/tlb.o
-  AS      arch/arm/cpu/armv8/transition.o
   CC      arch/arm/mach-sunxi/board.o
-  CC      arch/arm/cpu/armv8/fwcall.o
-  CC      arch/arm/lib/bootm.o
-  AS      arch/arm/lib/crt0_64.o
-  AS      arch/arm/lib/setjmp_aarch64.o
+  CC      arch/arm/cpu/armv8/cache_v8.o
   CC      board/sunxi/board.o
-  AS      arch/arm/lib/relocate_64.o
+  CC      arch/arm/lib/bootm.o
   CC      arch/arm/mach-sunxi/cpu_info.o
-  CC      boot/bootm.o
-  AR      cmd/arm/built-in.a
-  CC      boot/bootm_os.o
-  CC      cmd/boot.o
-  CC      boot/pxe_utils.o
-  CC      arch/arm/lib/bootm-fdt.o
+  AS      arch/arm/lib/crt0_64.o
   CC      arch/arm/mach-sunxi/dram_helpers.o
-  CC      cmd/bootm.o
-  CC      arch/arm/mach-sunxi/pmic_bus.o
-  CC      arch/arm/lib/bdinfo.o
-  CC      arch/arm/mach-sunxi/clock_sun50i_h6.o
-  CC      arch/arm/lib/sections.o
-  CC      arch/arm/cpu/armv8/cpu-dt.o
+  AS      arch/arm/lib/setjmp_aarch64.o
   AR      board/sunxi/built-in.a
-  AS      arch/arm/cpu/armv8/smccc-call.o
+  CC      arch/arm/mach-sunxi/pmic_bus.o
+  AS      arch/arm/lib/relocate_64.o
+  CC      arch/arm/lib/bootm-fdt.o
+  CC      boot/bootm.o
+  CC      arch/arm/mach-sunxi/clock_sun50i_h6.o
+  CC      arch/arm/lib/bdinfo.o
+  AS      arch/arm/cpu/armv8/cache.o
   AR      arch/arm/mach-sunxi/built-in.a
-  CC      common/init/board_init.o
+  CC      arch/arm/lib/sections.o
+  AS      arch/arm/cpu/armv8/exceptions.o
+  CC      arch/arm/cpu/armv8/exception_level.o
+  AR      cmd/arm/built-in.a
   CC      arch/arm/lib/stack.o
-  CC      cmd/help.o
+  CC      cmd/boot.o
   CC      arch/arm/lib/interrupts_64.o
-  AR      arch/arm/cpu/armv8/built-in.a
-  CC      disk/part.o
+  AS      arch/arm/cpu/armv8/tlb.o
+  CC      cmd/bootm.o
+  AS      arch/arm/cpu/armv8/transition.o
+  CC      boot/bootm_os.o
+  CC      arch/arm/cpu/armv8/fwcall.o
+  CC      arch/arm/cpu/armv8/cpu-dt.o
   CC      arch/arm/lib/cache.o
-  CC      common/main.o
+  CC      cmd/help.o
+  AS      arch/arm/cpu/armv8/smccc-call.o
   CC      cmd/panic.o
-  AR      common/init/built-in.a
-  CC      boot/image.o
-  CC      disk/disk-uclass.o
-  CC      cmd/version.o
-  CC      common/memtop.o
-  CC      common/exports.o
   CC      arch/arm/lib/psci-dt.o
-  CC      cmd/blk_common.o
-  CC      common/cli_getch.o
-  CC      boot/image-board.o
+  AR      arch/arm/cpu/armv8/built-in.a
+  CC      boot/pxe_utils.o
+  CC      boot/image.o
+  CC      cmd/version.o
   AR      arch/arm/lib/built-in.a
+  CC      cmd/blk_common.o
+  CC      boot/image-board.o
   CC      cmd/bootflow.o
-  CC      drivers/block/blk-uclass.o
-  CC      drivers/block/blkcache.o
-  CC      disk/part_dos.o
-  CC      disk/part_iso.o
-  CC      common/cli_simple.o
   CC      cmd/source.o
-  CC      disk/part_efi.o
-  CC      common/cli_readline.o
-  CC      cmd/bdinfo.o
-  AR      drivers/usb/cdns3/built-in.a
-  AR      drivers/clk/adi/built-in.a
-  AR      drivers/clk/airoha/built-in.a
-  CC      drivers/core/device.o
-  AR      drivers/clk/analogbits/built-in.a
   CC      boot/image-android.o
-  AR      drivers/block/built-in.a
-  AR      drivers/clk/tegra/built-in.a
-  CC      common/cli_hush.o
-  CC      drivers/gpio/gpio-uclass.o
-  AR      drivers/clk/ti/built-in.a
-  CC      drivers/clk/sunxi/clk_sunxi.o
-  CC      drivers/gpio/sunxi_gpio.o
+  CC      common/init/board_init.o
+  CC      cmd/bdinfo.o
+  AR      common/init/built-in.a
+  CC      common/main.o
+  CC      common/memtop.o
   CC      cmd/bind.o
-  AR      disk/built-in.a
-  CC      drivers/clk/clk-uclass.o
-  CC      drivers/clk/sunxi/clk_sun6i_rtc.o
-  CC      cmd/blkcache.o
-  CC      drivers/clk/clk_fixed_rate.o
   CC      boot/image-android-dt.o
-  CC      drivers/clk/sunxi/clk_h6_r.o
-  AR      drivers/gpio/built-in.a
-  CC      drivers/core/fdtaddr.o
-  CC      drivers/core/lists.o
+  CC      common/exports.o
+  CC      cmd/blkcache.o
+  CC      disk/part.o
+  CC      common/cli_getch.o
   CC      boot/bootdev-uclass.o
   CC      cmd/bootefi.o
-  CC      drivers/clk/sunxi/clk_h616.o
-  CC      boot/bootflow.o
-  CC      boot/bootmeth-uclass.o
-  CC      common/autoboot.o
+  CC      common/cli_simple.o
   CC      cmd/booti.o
-  CC      drivers/core/root.o
-  CC      drivers/usb/common/common.o
+  CC      common/cli_readline.o
+  CC      disk/disk-uclass.o
   CC      cmd/console.o
-  AR      drivers/clk/sunxi/built-in.a
-  CC      drivers/clk/clk_fixed_factor.o
-  CC      common/version.o
-  CC      drivers/usb/common/usb_urb.o
+  CC      disk/part_dos.o
   CC      cmd/dm.o
-  CC      common/board_f.o
-  AR      drivers/usb/dwc3/built-in.a
+  CC      boot/bootflow.o
   CC      cmd/cyclic.o
-  AR      drivers/clk/built-in.a
+  CC      common/cli_hush.o
+  CC      disk/part_iso.o
   CC      cmd/echo.o
-  CC      drivers/core/uclass.o
-  CC      drivers/core/util.o
-  CC      boot/bootstd-uclass.o
-  AR      drivers/usb/common/built-in.a
-  CC      drivers/core/tag.o
   CC      cmd/eficonfig.o
-  CC      drivers/sysreset/sysreset-uclass.o
-  AR      drivers/usb/emul/built-in.a
-  CC      drivers/firmware/firmware-uclass.o
-  CC      drivers/i2c/i2c-uclass.o
-  CC      cmd/elf.o
-  CC      drivers/firmware/psci.o
-  CC      common/board_r.o
-  CC      drivers/sysreset/sysreset_watchdog.o
+  CC      disk/part_efi.o
+  CC      boot/bootmeth-uclass.o
+  CC      boot/bootstd-uclass.o
+  CC      common/autoboot.o
   CC      boot/bootmeth_extlinux.o
-  CC      drivers/core/devres.o
-  AR      drivers/firmware/built-in.a
-  CC      drivers/i2c/mvtwsi.o
-  CC      drivers/core/device-remove.o
-  AR      drivers/sysreset/built-in.a
-  CC      cmd/exit.o
+  CC      common/version.o
+  AR      disk/built-in.a
   CC      boot/bootmeth_pxe.o
-  CC      common/board_info.o
-  AR      drivers/usb/eth/built-in.a
-  CC      common/miiphyutil.o
-  CC      drivers/input/key_matrix.o
-  CC      common/usb.o
-  CC      drivers/core/simple-bus.o
-  CC      drivers/input/input.o
-  AR      drivers/i2c/built-in.a
+  CC      common/board_f.o
+  CC      cmd/elf.o
+  CC      cmd/exit.o
   CC      boot/bootmeth_efi.o
-  CC      common/usb_hub.o
-  CC      drivers/core/dump.o
   CC      cmd/ext4.o
-  CC      drivers/usb/gadget/epautoconf.o
-  CC      drivers/mmc/mmc.o
-  CC      boot/bootmeth_efi_mgr.o
-  CC      drivers/input/keyboard-uclass.o
+  CC      common/board_r.o
   CC      cmd/ext2.o
-  CC      boot/fdt_support.o
-  CC      drivers/usb/gadget/config.o
   CC      cmd/fat.o
-  CC      common/usb_storage.o
-  AR      drivers/input/built-in.a
-  CC      drivers/core/of_extra.o
-  CC      common/splash.o
-  CC      drivers/mmc/mmc-uclass.o
-  CC      drivers/usb/gadget/usbstring.o
+  CC      boot/bootmeth_efi_mgr.o
   CC      cmd/fdt.o
-  CC      drivers/mmc/mmc_bootdev.o
-  CC      drivers/usb/gadget/ether.o
-  CC      drivers/core/ofnode.o
+  CC      boot/fdt_support.o
+  CC      common/board_info.o
   CC      boot/image-fdt.o
-  CC      drivers/usb/gadget/udc/udc-uclass.o
-  CC      common/menu.o
-  AR      drivers/usb/gadget/udc/built-in.a
-  CC      drivers/mmc/mmc_write.o
-  CC      common/usb_kbd.o
-  CC      drivers/core/read_extra.o
+  CC      common/miiphyutil.o
+  CC      drivers/block/blk-uclass.o
+  CC      common/usb.o
   CC      cmd/fs.o
-  CC      drivers/usb/gadget/rndis.o
   CC      cmd/gpio.o
-  CC      drivers/mmc/sunxi_mmc.o
-  CC      drivers/core/ofnode_graph.o
+  CC      cmd/i2c.o
+  CC      drivers/block/blkcache.o
   CC      boot/image-fit.o
+  CC      common/usb_hub.o
+  AR      drivers/block/built-in.a
+  AR      drivers/clk/adi/built-in.a
+  AR      drivers/clk/airoha/built-in.a
+  AR      drivers/clk/analogbits/built-in.a
+  AR      drivers/clk/tegra/built-in.a
+  AR      drivers/clk/ti/built-in.a
+  CC      drivers/clk/sunxi/clk_sunxi.o
+  CC      cmd/itest.o
+  CC      common/usb_storage.o
+  CC      drivers/clk/sunxi/clk_sun6i_rtc.o
+  CC      cmd/load.o
+  CC      drivers/clk/sunxi/clk_h6_r.o
+  CC      drivers/clk/sunxi/clk_h616.o
+  CC      boot/vbe.o
+  AR      drivers/clk/sunxi/built-in.a
+  CC      drivers/clk/clk-uclass.o
+  CC      common/splash.o
+  CC      cmd/mem.o
+  CC      boot/vbe_request.o
+  CC      common/menu.o
+  CC      boot/vbe_simple.o
+  CC      common/usb_kbd.o
+  CC      drivers/clk/clk_fixed_rate.o
+  CC      cmd/mii.o
+  CC      boot/vbe_common.o
+  CC      drivers/clk/clk_fixed_factor.o
+  CC      common/console.o
+  CC      cmd/sleep.o
+  AR      drivers/clk/built-in.a
+  CC      drivers/core/device.o
+  CC      boot/vbe_simple_os.o
+  CC      cmd/mmc.o
+  AR      boot/built-in.a
+  CC      drivers/core/fdtaddr.o
+  CC      common/dlmalloc.o
+  AR      drivers/usb/cdns3/built-in.a
+  CC      drivers/gpio/gpio-uclass.o
+  CC      cmd/legacy-mtd-utils.o
+  CC      drivers/core/lists.o
+  CC      cmd/net.o
+  CC      drivers/core/root.o
+  CC      common/malloc_simple.o
+  CC      cmd/net-common.o
+  CC      common/cyclic.o
+  CC      drivers/core/uclass.o
+  CC      cmd/nvedit.o
+  CC      common/event.o
+  CC      drivers/gpio/sunxi_gpio.o
+  CC      common/hash.o
+  AR      drivers/gpio/built-in.a
+  CC      cmd/part.o
+  CC      drivers/sysreset/sysreset-uclass.o
+  CC      drivers/core/util.o
+  CC      common/memsize.o
+  CC      cmd/pinmux.o
+  CC      drivers/sysreset/sysreset_watchdog.o
+  CC      drivers/core/tag.o
+  CC      common/stdio.o
+  CC      cmd/pxe.o
+  AR      drivers/sysreset/built-in.a
+  CC      drivers/usb/common/common.o
+  CC      drivers/core/devres.o
+  CC      cmd/sf.o
+  CC      common/cli.o
+  CC      drivers/usb/common/usb_urb.o
+  CC      drivers/core/device-remove.o
+  CC      common/command.o
+  AR      drivers/usb/common/built-in.a
+  CC      drivers/firmware/firmware-uclass.o
+  CC      cmd/setexpr.o
+  CC      drivers/core/simple-bus.o
+  CC      drivers/firmware/psci.o
+  CC      drivers/core/dump.o
+  CC      cmd/sysboot.o
+  CC      common/s_record.o
+  AR      drivers/firmware/built-in.a
+  CC      common/xyzModem.o
+  CC      cmd/test.o
+  CC      drivers/i2c/i2c-uclass.o
+  CC      drivers/core/of_extra.o
+  CC      cmd/unlz4.o
+  AR      common/built-in.a
+  CC      drivers/core/ofnode.o
+  CC      cmd/unzip.o
+  CC      cmd/lzmadec.o
+  CC      drivers/i2c/mvtwsi.o
+  CC      drivers/core/read_extra.o
+  CC      cmd/usb.o
+  CC      drivers/core/ofnode_graph.o
+  CC      cmd/disk.o
+  AR      drivers/i2c/built-in.a
+  CC      cmd/fastboot.o
+  AR      drivers/usb/dwc3/built-in.a
+  CC      cmd/usb_mass_storage.o
+  AR      drivers/usb/emul/built-in.a
+  CC      drivers/input/key_matrix.o
+  CC      cmd/ximg.o
+  CC      drivers/input/input.o
+  AR      drivers/core/built-in.a
+  CC      drivers/input/keyboard-uclass.o
+  CC      cmd/gpt.o
+  AR      drivers/usb/eth/built-in.a
+  CC      drivers/mmc/mmc.o
   AR      drivers/mtd/nand/built-in.a
   AR      drivers/mtd/onenand/built-in.a
   CC      drivers/mtd/spi/sf-uclass.o
-  CC      cmd/i2c.o
-  CC      common/console.o
-  CC      drivers/mtd/mtdcore.o
-  AR      drivers/core/built-in.a
-  CC      drivers/usb/gadget/g_dnl.o
-  AR      drivers/mmc/built-in.a
-  CC      common/dlmalloc.o
-  CC      cmd/itest.o
+  AR      drivers/input/built-in.a
+  CC      drivers/usb/gadget/epautoconf.o
   CC      drivers/mtd/spi/sf_probe.o
-  CC      boot/vbe.o
-  CC      drivers/usb/gadget/f_mass_storage.o
+  AR      cmd/built-in.a
+  CC      drivers/mmc/mmc-uclass.o
+  CC      drivers/usb/gadget/config.o
   CC      drivers/mtd/spi/spi-nor-ids.o
-  CC      cmd/load.o
+  CC      drivers/usb/gadget/usbstring.o
+  CC      drivers/mtd/spi/spi-nor-core.o
+  CC      drivers/usb/gadget/ether.o
+  CC      drivers/usb/gadget/udc/udc-uclass.o
+  CC      drivers/mmc/mmc_bootdev.o
+  AR      drivers/usb/gadget/udc/built-in.a
+  CC      drivers/mmc/mmc_write.o
+  CC      drivers/mtd/mtdcore.o
+  CC      drivers/mmc/sunxi_mmc.o
+  CC      drivers/usb/gadget/rndis.o
+  AR      drivers/mtd/spi/built-in.a
   AR      drivers/net/airoha/built-in.a
   AR      drivers/net/mscc_eswitch/built-in.a
-  CC      drivers/mtd/spi/spi-nor-core.o
+  AR      drivers/mmc/built-in.a
   AR      drivers/net/phy/mediatek/built-in.a
-  CC      drivers/phy/allwinner/phy-sun4i-usb.o
   AR      drivers/net/phy/airoha/built-in.a
   AR      drivers/net/phy/built-in.a
+  CC      drivers/phy/allwinner/phy-sun4i-usb.o
   AR      drivers/net/qe/built-in.a
-  CC      common/malloc_simple.o
+  CC      drivers/mtd/mtd_uboot.o
   AR      drivers/net/ti/built-in.a
   AR      drivers/net/built-in.a
   AR      drivers/pinctrl/broadcom/built-in.a
   AR      drivers/pinctrl/nxp/built-in.a
-  CC      boot/vbe_request.o
   CC      drivers/pinctrl/sunxi/pinctrl-sunxi.o
-  CC      drivers/usb/host/usb-uclass.o
-  CC      common/cyclic.o
-  CC      cmd/mem.o
+  AR      drivers/mtd/built-in.a
+  CC      drivers/pinctrl/pinctrl-uclass.o
+  CC      drivers/usb/gadget/g_dnl.o
+  AR      drivers/pinctrl/sunxi/built-in.a
+  CC      drivers/usb/gadget/f_mass_storage.o
   AR      drivers/phy/allwinner/built-in.a
   AR      drivers/phy/marvell/built-in.a
   AR      drivers/phy/rockchip/built-in.a
-  AR      drivers/pinctrl/sunxi/built-in.a
   AR      drivers/phy/socionext/built-in.a
-  CC      common/event.o
-  CC      boot/vbe_simple.o
-  CC      drivers/pinctrl/pinctrl-uclass.o
   AR      drivers/phy/cadence/built-in.a
   AR      drivers/phy/ti/built-in.a
+  CC      drivers/pinctrl/pinctrl-generic.o
   AR      drivers/phy/qcom/built-in.a
   AR      drivers/phy/renesas/built-in.a
   AR      drivers/phy/starfive/built-in.a
   CC      drivers/phy/phy-uclass.o
-  CC      common/hash.o
-  CC      cmd/mii.o
-  CC      boot/vbe_common.o
-  CC      drivers/pinctrl/pinctrl-generic.o
-  AR      drivers/mtd/spi/built-in.a
-  CC      drivers/mtd/mtd_uboot.o
-  CC      drivers/usb/host/usb_bootdev.o
-  CC      drivers/usb/gadget/f_fastboot.o
-  AR      drivers/mtd/built-in.a
-  CC      boot/vbe_simple_os.o
-  CC      drivers/usb/host/ohci-hcd.o
-  CC      common/memsize.o
-  CC      cmd/sleep.o
-  CC      common/stdio.o
-  AR      drivers/phy/built-in.a
   AR      drivers/pinctrl/built-in.a
-  CC      drivers/usb/host/ohci-generic.o
   CC      drivers/power/pmic/pmic-uclass.o
-  CC      cmd/mmc.o
-  AR      boot/built-in.a
+  AR      drivers/phy/built-in.a
   CC      drivers/power/pmic/axp.o
   CC      drivers/serial/serial-uclass.o
-  AR      drivers/usb/gadget/built-in.a
-  CC      drivers/power/regulator/regulator-uclass.o
-  CC      common/cli.o
-  CC      drivers/power/regulator/regulator_common.o
-  CC      cmd/legacy-mtd-utils.o
+  CC      drivers/usb/host/usb-uclass.o
   AR      drivers/power/pmic/built-in.a
-  CC      drivers/power/regulator/fixed.o
-  CC      common/command.o
+  CC      drivers/power/regulator/regulator-uclass.o
   CC      drivers/serial/ns16550.o
-  CC      drivers/usb/host/ehci-hcd.o
-  CC      cmd/net.o
-  CC      drivers/usb/host/ehci-generic.o
+  CC      drivers/usb/gadget/f_fastboot.o
+  CC      drivers/power/regulator/regulator_common.o
+  CC      drivers/usb/host/usb_bootdev.o
+  AR      drivers/serial/built-in.a
+  CC      drivers/power/regulator/fixed.o
+  CC      drivers/usb/host/ohci-hcd.o
   AR      drivers/usb/isp1760/built-in.a
-  AR      drivers/usb/mtu3/built-in.a
-  CC      cmd/net-common.o
+  CC      drivers/spi/spi-uclass.o
+  AR      drivers/usb/gadget/built-in.a
+  AR      drivers/bus/built-in.a
+  AR      drivers/ata/built-in.a
+  CC      drivers/spi/spi-mem.o
   AR      drivers/power/regulator/built-in.a
   AR      drivers/power/built-in.a
-  CC      drivers/spi/spi-uclass.o
-  AR      drivers/serial/built-in.a
-  AR      drivers/bus/built-in.a
-  CC      common/s_record.o
-  CC      drivers/spi/spi-mem.o
-  CC      cmd/nvedit.o
-  AR      drivers/usb/phy/built-in.a
   CC      drivers/spi/spi-sunxi.o
-  CC      drivers/usb/musb-new/musb_gadget.o
-  CC      drivers/usb/musb-new/musb_gadget_ep0.o
-  CC      common/xyzModem.o
-  AR      drivers/usb/tcpm/built-in.a
-  AR      drivers/ata/built-in.a
-  CC      drivers/usb/musb-new/musb_core.o
-  CC      cmd/part.o
-  AR      drivers/usb/ulpi/built-in.a
+  CC      drivers/usb/host/ohci-generic.o
+  AR      drivers/usb/mtu3/built-in.a
+  CC      drivers/usb/host/ehci-hcd.o
   AR      drivers/spi/built-in.a
-  AR      drivers/usb/host/built-in.a
-  CC      drivers/usb/musb-new/musb_uboot.o
-  CC      drivers/usb/musb-new/sunxi.o
   AR      drivers/cache/built-in.a
-  AR      common/built-in.a
   AR      drivers/crypto/aes/built-in.a
-  CC      drivers/fastboot/fb_common.o
   AR      drivers/crypto/rsa_mod_exp/built-in.a
   CC      drivers/crypto/fsl/sec.o
-  CC      env/common.o
-  CC      cmd/pinmux.o
-  CC      cmd/pxe.o
+  CC      drivers/usb/host/ehci-generic.o
   AR      drivers/crypto/fsl/built-in.a
-  CC      drivers/fastboot/fb_getvar.o
   AR      drivers/crypto/hash/built-in.a
   AR      drivers/crypto/aspeed/built-in.a
   AR      drivers/crypto/nuvoton/built-in.a
-  AR      drivers/misc/built-in.a
   AR      drivers/crypto/tegra/built-in.a
   AR      drivers/crypto/built-in.a
-  CC      cmd/sf.o
-  CC      fs/ext4/ext4fs.o
-  AR      drivers/usb/musb-new/built-in.a
-  CC      cmd/setexpr.o
-  CC      lib/efi_driver/efi_uclass.o
-  CC      lib/efi_driver/efi_block_device.o
-  CC      fs/ext4/ext4_common.o
+  CC      drivers/fastboot/fb_common.o
+  CC      drivers/usb/musb-new/musb_gadget.o
+  CC      drivers/usb/musb-new/musb_gadget_ep0.o
+  CC      drivers/fastboot/fb_getvar.o
+  AR      drivers/usb/host/built-in.a
+  AR      drivers/usb/phy/built-in.a
+  CC      drivers/usb/musb-new/musb_core.o
   CC      drivers/fastboot/fb_command.o
-  CC      env/env.o
-  CC      env/attr.o
-  CC      cmd/sysboot.o
-  AR      lib/efi_driver/built-in.a
-  AR      drivers/dfu/built-in.a
-  CC      lib/lzma/LzmaDec.o
-  CC      lib/efi_loader/efi_freestanding.o
   CC      drivers/fastboot/fb_block.o
-  CC      fs/fat/fat_write.o
-  CC      drivers/fastboot/fb_mmc.o
-  CC      lib/efi_loader/efi_bootmgr.o
-  CC      env/flags.o
-  CC      cmd/test.o
-  CC      fs/ext4/dev.o
-  CC      env/callback.o
-  CC      cmd/unlz4.o
-  AR      fs/ext4/built-in.a
-  AR      drivers/fastboot/built-in.a
-  CC      cmd/unzip.o
+  AR      drivers/misc/built-in.a
+  AR      drivers/dfu/built-in.a
+  AR      drivers/usb/tcpm/built-in.a
   AR      drivers/rtc/built-in.a
+  CC      drivers/fastboot/fb_mmc.o
+  AR      drivers/usb/ulpi/built-in.a
+  CC      drivers/usb/musb-new/musb_uboot.o
+  CC      drivers/usb/musb-new/sunxi.o
+  CC      env/common.o
+  AR      drivers/fastboot/built-in.a
   AR      drivers/scsi/built-in.a
-  CC      fs/fs.o
-  CC      env/fat.o
+  CC      fs/ext4/ext4fs.o
   AR      drivers/sound/built-in.a
   AR      drivers/spmi/built-in.a
-  CC      env/sf.o
   CC      drivers/watchdog/wdt-uclass.o
-  CC      cmd/lzmadec.o
-  CC      cmd/usb.o
-  CC      lib/lzma/LzmaTools.o
-  CC      lib/efi_loader/efi_bootbin.o
-  AR      env/built-in.a
+  AR      drivers/usb/musb-new/built-in.a
   CC      drivers/watchdog/sunxi_wdt.o
-  CC      lib/libfdt/fdt.o
-  CC      lib/libfdt/fdt_check.o
+  CC      fs/ext4/ext4_common.o
+  CC      env/env.o
+  CC      fs/ext4/dev.o
   AR      drivers/watchdog/built-in.a
   AR      drivers/mailbox/built-in.a
-  CC      lib/efi_loader/efi_boottime.o
-  AR      lib/lzma/built-in.a
   AR      drivers/memory/built-in.a
   AR      drivers/mfd/built-in.a
-  CC      lib/libfdt/fdt_ro.o
   AR      drivers/pwm/built-in.a
-  AR      lib/crypto/built-in.a
-  CC      net/arp.o
-  CC      cmd/disk.o
-  CC      net/bootp.o
   CC      drivers/reset/reset-uclass.o
+  CC      fs/fat/fat_write.o
+  CC      env/attr.o
+  CC      env/flags.o
+  AR      fs/ext4/built-in.a
   AR      drivers/iommu/built-in.a
-  AR      drivers/smem/built-in.a
-  CC      lib/efi_loader/efi_helper.o
-  CC      cmd/fastboot.o
   CC      drivers/reset/reset-sunxi.o
-  AR      fs/fat/built-in.a
-  CC      net/net.o
-  CC      cmd/usb_mass_storage.o
-  CC      fs/fs_internal.o
-  CC      lib/libfdt/fdt_wip.o
-  AR      drivers/reset/built-in.a
-  CC      net/ping.o
+  AR      drivers/smem/built-in.a
   AR      drivers/thermal/built-in.a
+  CC      env/callback.o
+  AR      drivers/reset/built-in.a
+  CC      env/fat.o
   AR      drivers/axi/built-in.a
   AR      drivers/ufs/built-in.a
-  AR      fs/built-in.a
-  CC      lib/efi_loader/efi_console.o
   AR      drivers/soc/built-in.a
-  CC      lib/libfdt/fdt_strerror.o
-  AR      spl/./built-in.a
   AR      drivers/built-in.a
-  CC      cmd/ximg.o
-  CC      spl/./lib/asm-offsets.s
-  LDS     spl/u-boot-spl.lds
+  CC      lib/efi_driver/efi_uclass.o
+  CC      lib/efi_driver/efi_block_device.o
+  CC      env/sf.o
+  CC      lib/efi_loader/efi_freestanding.o
+  AR      lib/efi_driver/built-in.a
+  CC      fs/fs.o
+  AR      env/built-in.a
+  CC      fs/fs_internal.o
+  CC      lib/efi_loader/efi_bootmgr.o
+  CC      lib/efi_loader/efi_bootbin.o
+  CC      lib/lzma/LzmaDec.o
+  AR      fs/fat/built-in.a
+  CC      lib/lzma/LzmaTools.o
+  AR      fs/built-in.a
+  CC      lib/libfdt/fdt.o
+  CC      lib/efi_loader/efi_boottime.o
+  CC      lib/efi_loader/efi_helper.o
+  CC      lib/libfdt/fdt_check.o
+  CC      lib/libfdt/fdt_ro.o
+  CC      net/arp.o
+  CC      net/bootp.o
+  AR      lib/lzma/built-in.a
+  AR      lib/crypto/built-in.a
+  CC      lib/libfdt/fdt_wip.o
+  CC      lib/efi_loader/efi_console.o
+  CC      lib/libfdt/fdt_strerror.o
+  CC      net/net.o
   CC      lib/libfdt/fdt_sw.o
-  CC      cmd/gpt.o
-  CC      spl/./arch/arm/lib/asm-offsets.s
-  CC      lib/zlib/zlib.o
-  UPD     spl/./include/generated/generic-asm-offsets.h
-  UPD     spl/./include/generated/asm-offsets.h
-  CC      spl/arch/arm/mach-sunxi/dram_timings/h616_ddr3_1333.o
-  CC      spl/arch/arm/mach-sunxi/board.o
-  CC      net/tftp.o
-  AR      spl/arch/arm/mach-sunxi/dram_timings/built-in.a
-  CC      net/eth-uclass.o
   CC      lib/libfdt/fdt_rw.o
-  CC      spl/arch/arm/mach-sunxi/cpu_info.o
-  AR      cmd/built-in.a
-  CC      lib/libfdt/fdt_empty_tree.o
-  CC      lib/libfdt/fdt_addresses.o
   CC      lib/efi_loader/efi_device_path.o
-  CC      spl/arch/arm/mach-sunxi/dram_helpers.o
-  CC      lib/binman.o
-  AS      spl/arch/arm/cpu/armv8/start.o
-  CC      lib/efi_loader/efi_device_path_to_text.o
-  CC      spl/arch/arm/cpu/armv8/cpu.o
-  CC      spl/arch/arm/mach-sunxi/pmic_bus.o
-  CC      net/eth_bootdev.o
+  CC      net/ping.o
+  CC      lib/libfdt/fdt_empty_tree.o
+  CC      net/tftp.o
+  AR      spl/./built-in.a
+  CC      spl/./lib/asm-offsets.s
+  CC      lib/libfdt/fdt_addresses.o
+  CC      spl/./arch/arm/lib/asm-offsets.s
+  UPD     spl/./include/generated/generic-asm-offsets.h
   CC      lib/libfdt/fdt_overlay.o
+  UPD     spl/./include/generated/asm-offsets.h
+  LDS     spl/u-boot-spl.lds
+  CC      lib/efi_loader/efi_device_path_to_text.o
+  CC      spl/arch/arm/mach-sunxi/dram_timings/h616_ddr3_1333.o
+  CC      net/eth-uclass.o
+  AR      spl/arch/arm/mach-sunxi/dram_timings/built-in.a
+  CC      spl/arch/arm/mach-sunxi/board.o
+  AR      lib/libfdt/built-in.a
+  CC      lib/efi_loader/efi_device_path_utilities.o
+  CC      lib/efi_loader/efi_dt_fixup.o
+  CC      spl/arch/arm/mach-sunxi/cpu_info.o
+  CC      net/eth_bootdev.o
+  AS      spl/arch/arm/cpu/armv8/start.o
+  CC      spl/arch/arm/mach-sunxi/dram_helpers.o
+  CC      spl/arch/arm/cpu/armv8/cpu.o
   CC      net/eth_common.o
   CC      spl/arch/arm/cpu/armv8/generic_timer.o
-  CC      spl/arch/arm/mach-sunxi/clock_sun50i_h6.o
-  CC      spl/arch/arm/cpu/armv8/cache_v8.o
-  CC      spl/arch/arm/mach-sunxi/clock.o
-  AR      spl/arch/arm/cpu/built-in.a
-  CC      net/net-common.o
-  CC      spl/arch/arm/mach-sunxi/spl_spi_sunxi.o
-  AR      lib/zlib/built-in.a
-  CC      lib/efi_loader/efi_device_path_utilities.o
-  CC      lib/charset.o
-  CC      lib/crc8.o
-  AR      net/built-in.a
-  AS      spl/arch/arm/cpu/armv8/cache.o
-  AR      lib/libfdt/built-in.a
-  AR      spl/arch/arm/lib/lib.a
-  CC      spl/board/sunxi/board.o
-  AS      spl/arch/arm/lib/crt0_64.o
-  CC      spl/arch/arm/mach-sunxi/dram_sun50i_h616.o
-  CC      lib/fdtdec_common.o
-  CC      lib/efi_loader/efi_dt_fixup.o
   CC      lib/efi_loader/efi_fdt.o
-  AS      spl/arch/arm/lib/setjmp_aarch64.o
-  CC      spl/arch/arm/lib/spl.o
-  CC      spl/common/spl/spl.o
+  CC      spl/arch/arm/mach-sunxi/pmic_bus.o
+  CC      net/net-common.o
+  CC      spl/arch/arm/cpu/armv8/cache_v8.o
+  CC      lib/efi_loader/efi_file.o
+  CC      spl/arch/arm/mach-sunxi/clock_sun50i_h6.o
+  AR      net/built-in.a
+  CC      lib/efi_loader/efi_hii.o
+  CC      spl/arch/arm/mach-sunxi/clock.o
+  CC      spl/arch/arm/mach-sunxi/spl_spi_sunxi.o
+  CC      spl/arch/arm/mach-sunxi/dram_sun50i_h616.o
+  AR      spl/arch/arm/cpu/built-in.a
+  CC      lib/zlib/zlib.o
+  AS      spl/arch/arm/cpu/armv8/cache.o
   AS      spl/arch/arm/cpu/armv8/tlb.o
   AS      spl/arch/arm/cpu/armv8/transition.o
-  CC      spl/common/spl/spl_fit.o
-  CC      lib/efi_loader/efi_file.o
   CC      spl/arch/arm/cpu/armv8/fwcall.o
   CC      spl/arch/arm/mach-sunxi/dram_dw_helpers.o
-  CC      spl/arch/arm/lib/bootm-fdt.o
-  AR      spl/board/sunxi/built-in.a
   CC      spl/arch/arm/cpu/armv8/cpu-dt.o
-  CC      spl/arch/arm/lib/bdinfo.o
-  CC      spl/common/spl/spl_mmc.o
   AS      spl/arch/arm/cpu/armv8/smccc-call.o
-  CC      lib/smbios.o
-  CC      lib/image-sparse.o
-  CC      spl/arch/arm/lib/sections.o
-  AS      spl/arch/arm/cpu/armv8/fel_utils.o
   AR      spl/arch/arm/mach-sunxi/built-in.a
-  CC      lib/efi_loader/efi_hii.o
-  CC      spl/common/init/board_init.o
-  CC      spl/arch/arm/lib/stack.o
+  AS      spl/arch/arm/cpu/armv8/fel_utils.o
+  CC      lib/binman.o
   AR      spl/arch/arm/cpu/armv8/built-in.a
   CC      lib/efi_loader/efi_hii_config.o
-  AR      spl/common/init/built-in.a
-  AR      spl/common/spl/built-in.a
-  CC      spl/arch/arm/lib/interrupts_64.o
-  CC      spl/boot/image.o
-  CC      spl/arch/arm/lib/reset.o
+  AR      spl/arch/arm/lib/lib.a
+  AS      spl/arch/arm/lib/crt0_64.o
+  AR      lib/zlib/built-in.a
+  CC      spl/board/sunxi/board.o
+  AS      spl/arch/arm/lib/setjmp_aarch64.o
+  CC      spl/common/spl/spl.o
   CC      lib/efi_loader/efi_image_loader.o
+  CC      spl/arch/arm/lib/spl.o
+  CC      spl/arch/arm/lib/bootm-fdt.o
+  AR      spl/board/sunxi/built-in.a
+  CC      spl/common/spl/spl_fit.o
   CC      lib/efi_loader/efi_load_options.o
+  CC      spl/common/init/board_init.o
+  CC      spl/arch/arm/lib/bdinfo.o
+  AR      spl/common/init/built-in.a
+  CC      lib/efi_loader/efi_memory.o
+  CC      lib/charset.o
+  CC      spl/arch/arm/lib/sections.o
+  CC      spl/common/spl/spl_mmc.o
+  CC      spl/arch/arm/lib/stack.o
+  CC      spl/arch/arm/lib/interrupts_64.o
+  AR      spl/common/spl/built-in.a
+  CC      lib/efi_loader/efi_root_node.o
+  CC      spl/boot/image.o
+  CC      spl/boot/image-board.o
+  CC      spl/arch/arm/lib/reset.o
+  CC      spl/arch/arm/lib/cache.o
+  CC      lib/efi_loader/efi_runtime.o
+  CC      spl/arch/arm/lib/psci-dt.o
+  CC      lib/crc8.o
+  CC      spl/boot/image-android.o
+  AR      spl/arch/arm/lib/built-in.a
   CC      spl/common/console.o
+  CC      lib/efi_loader/efi_setup.o
+  CC      lib/fdtdec_common.o
+  CC      lib/efi_loader/efi_string.o
   CC      spl/common/dlmalloc.o
   CC      spl/common/malloc_simple.o
-  CC      spl/boot/image-board.o
-  CC      spl/arch/arm/lib/cache.o
-  AR      spl/cmd/built-in.a
-  CC      spl/boot/image-android.o
-  AR      spl/env/built-in.a
-  CC      lib/efi_loader/efi_memory.o
-  AR      spl/lib/crypto/built-in.a
-  CC      spl/lib/libfdt/fdt.o
-  CC      lib/ldiv.o
-  AR      spl/disk/built-in.a
-  CC      spl/arch/arm/lib/psci-dt.o
   CC      spl/boot/image-android-dt.o
-  CC      spl/common/cyclic.o
-  AR      spl/arch/arm/lib/built-in.a
-  CC      lib/efi_loader/efi_root_node.o
-  CC      spl/common/hash.o
-  CC      spl/common/memsize.o
-  CC      spl/lib/libfdt/fdt_check.o
-  CC      spl/lib/libfdt/fdt_ro.o
-  CC      spl/lib/crc8.o
-  CC      lib/net_utils.o
   CC      spl/boot/fdt_support.o
-  CC      lib/efi_loader/efi_runtime.o
-  CC      lib/efi_loader/efi_setup.o
-  CC      lib/efi_loader/efi_string.o
-  CC      spl/drivers/gpio/sunxi_gpio.o
-  CC      spl/common/stdio.o
-  CC      lib/rc4.o
-  CC      spl/common/cli.o
   CC      lib/efi_loader/efi_unicode_collation.o
   CC      spl/boot/image-fdt.o
-  AR      spl/drivers/gpio/built-in.a
   CC      lib/efi_loader/efi_var_common.o
-  CC      spl/drivers/i2c/i2c_core.o
-  CC      spl/lib/libfdt/fdt_wip.o
-  CC      spl/common/command.o
-  CC      spl/lib/libfdt/fdt_strerror.o
-  CC      lib/list_sort.o
-  AR      spl/dts/built-in.a
-  CC      spl/lib/libfdt/fdt_sw.o
-  CC      spl/boot/image-fit.o
-  CC      spl/drivers/i2c/mvtwsi.o
   CC      lib/efi_loader/efi_var_mem.o
+  CC      spl/common/cyclic.o
+  AR      spl/cmd/built-in.a
+  CC      lib/smbios.o
+  CC      spl/common/hash.o
   CC      lib/efi_loader/efi_variable.o
-  CC      spl/lib/hash-checksum.o
-  CC      spl/lib/libfdt/fdt_rw.o
-  CC      spl/drivers/mmc/mmc.o
-  CC      spl/common/s_record.o
-  AR      spl/drivers/i2c/built-in.a
-  CC      spl/drivers/mmc/mmc_legacy.o
-  CC      spl/lib/libfdt/fdt_empty_tree.o
+  CC      spl/boot/image-fit.o
   CC      lib/efi_loader/efi_var_file.o
-  CC      spl/common/xyzModem.o
+  CC      spl/common/memsize.o
+  CC      lib/image-sparse.o
   CC      lib/efi_loader/efi_watchdog.o
-  CC      spl/boot/common_fit.o
-  CC      spl/fs/fs_internal.o
-  AR      spl/drivers/mtd/built-in.a
-  CC      spl/lib/sha1.o
-  CC      spl/lib/libfdt/fdt_addresses.o
+  CC      spl/common/stdio.o
   CC      lib/efi_loader/efi_disk.o
-  CC      lib/crc16.o
-  AR      spl/boot/built-in.a
-  AR      spl/fs/built-in.a
-  AR      spl/common/built-in.a
+  CC      spl/boot/common_fit.o
+  CC      spl/common/cli.o
   CC      lib/efi_loader/efi_net.o
-  CC      spl/drivers/mmc/sunxi_mmc.o
-  CC      lib/crc16-ccitt.o
+  CC      spl/common/command.o
+  CC      lib/ldiv.o
+  AR      spl/boot/built-in.a
+  AR      spl/env/built-in.a
+  CC      spl/common/s_record.o
+  AR      spl/lib/crypto/built-in.a
+  CC      spl/lib/libfdt/fdt.o
+  AR      spl/disk/built-in.a
+  CC      spl/drivers/gpio/sunxi_gpio.o
+  CC      spl/common/xyzModem.o
+  CC      spl/lib/libfdt/fdt_check.o
   CC      lib/efi_loader/efi_smbios.o
-  CC      spl/lib/libfdt/fdt_overlay.o
-  AR      spl/drivers/power/pmic/built-in.a
-  AR      spl/drivers/power/regulator/built-in.a
-  CC      spl/drivers/power/axp_spl.o
-  CC      spl/drivers/serial/serial.o
-  CC      spl/lib/sha256_common.o
-  CC      spl/lib/sha256.o
-  AR      spl/drivers/mmc/built-in.a
-  CC      spl/drivers/serial/serial_ns16550.o
-  AR      spl/drivers/power/built-in.a
-  CC      lib/hash-checksum.o
-  CC      lib/md5.o
+  AR      spl/drivers/gpio/built-in.a
+  CC      spl/lib/libfdt/fdt_ro.o
+  CC      spl/drivers/i2c/i2c_core.o
   CC      lib/efi_loader/efi_load_initrd.o
-  CC      lib/sha1.o
-  AR      spl/lib/libfdt/built-in.a
-  AR      spl/drivers/bus/built-in.a
-  CC      spl/drivers/block/blk_legacy.o
-  CC      spl/drivers/serial/ns16550.o
-  CC      spl/lib/crc16-ccitt.o
+  AR      spl/common/built-in.a
   CC      lib/efi_loader/efi_conformance.o
-  CC      spl/lib/net_utils.o
-  AR      spl/drivers/soc/built-in.a
-  CC      lib/sha256_common.o
-  CC      spl/lib/qsort.o
-  AR      spl/drivers/block/built-in.a
+  CC      spl/lib/crc8.o
+  CC      spl/drivers/i2c/mvtwsi.o
+  CC      lib/net_utils.o
   CC      lib/efi_loader/efi_debug_support.o
-  AR      spl/drivers/serial/built-in.a
-  CC      spl/lib/hashtable.o
-  CC      lib/sha256.o
-  AR      spl/drivers/built-in.a
-  CC      spl/lib/errno.o
-  CC      spl/lib/display_options.o
+  CC      spl/lib/libfdt/fdt_wip.o
   CC      lib/efi_loader/helloworld.o
-  CC      spl/lib/ctype.o
-  CC      spl/lib/div64.o
-  CC      spl/lib/fdtdec.o
-  CC      lib/gunzip.o
-  CC      spl/lib/fdtdec_common.o
+  CC      spl/drivers/mmc/mmc.o
+  AR      spl/drivers/i2c/built-in.a
+  AR      spl/dts/built-in.a
+  CC      spl/lib/hash-checksum.o
+  CC      spl/lib/libfdt/fdt_strerror.o
+  CC      spl/lib/libfdt/fdt_sw.o
   AS      lib/efi_loader/efi_crt0.o
-  CC      lib/lz4_wrapper.o
+  CC      spl/lib/libfdt/fdt_rw.o
   CC      lib/efi_loader/efi_reloc.o
-  CC      lib/fdtdec.o
-  CC      lib/qsort.o
-  CC      spl/lib/hang.o
   CC      lib/efi_loader/smbiosdump.o
+  CC      lib/rc4.o
+  CC      spl/lib/libfdt/fdt_empty_tree.o
+  CC      spl/drivers/mmc/mmc_legacy.o
+  CC      spl/lib/libfdt/fdt_addresses.o
   CC      lib/efi_loader/initrddump.o
   CC      lib/efi_loader/dtbdump.o
+  CC      spl/drivers/mmc/sunxi_mmc.o
+  CC      spl/lib/libfdt/fdt_overlay.o
+  CC      spl/lib/sha1.o
+  AR      spl/drivers/mmc/built-in.a
+  AR      spl/drivers/mtd/built-in.a
+  AR      spl/drivers/power/pmic/built-in.a
+  AR      spl/lib/libfdt/built-in.a
+  AR      spl/drivers/power/regulator/built-in.a
+  CC      spl/drivers/power/axp_spl.o
+  CC      spl/fs/fs_internal.o
   CC      lib/efi_loader/testapp.o
-  CC      lib/hashtable.o
-  CC      spl/lib/linux_compat.o
-  CC      lib/errno.o
-  CC      lib/display_options.o
+  AR      spl/drivers/power/built-in.a
+  CC      spl/drivers/serial/serial.o
   CC      lib/efi_loader/dbginfodump.o
-  CC      spl/lib/linux_string.o
-  CC      lib/crc32.o
-  CC      lib/ctype.o
+  AR      spl/fs/built-in.a
+  CC      spl/drivers/serial/serial_ns16550.o
+  CC      spl/drivers/serial/ns16550.o
   AR      lib/efi_loader/built-in.a
-  CC      lib/div64.o
+  CC      spl/lib/sha256_common.o
   LD      lib/efi_loader/helloworld_efi.so
-  CC      spl/lib/membuf.o
-  CC      lib/hang.o
-  CC      lib/linux_compat.o
-  CC      lib/linux_string.o
   LD      lib/efi_loader/smbiosdump_efi.so
   LD      lib/efi_loader/initrddump_efi.so
   LD      lib/efi_loader/dtbdump_efi.so
   LD      lib/efi_loader/testapp_efi.so
-  CC      spl/lib/slre.o
-  CC      lib/lmb.o
+  CC      spl/lib/sha256.o
   LD      lib/efi_loader/dbginfodump_efi.so
   OBJCOPY lib/efi_loader/helloworld.efi
   OBJCOPY lib/efi_loader/smbiosdump.efi
   OBJCOPY lib/efi_loader/initrddump.efi
   OBJCOPY lib/efi_loader/dtbdump.efi
-  CC      spl/lib/string.o
   OBJCOPY lib/efi_loader/testapp.efi
+  CC      spl/lib/crc16-ccitt.o
   OBJCOPY lib/efi_loader/dbginfodump.efi
+  CC      lib/list_sort.o
+  CC      spl/lib/net_utils.o
+  AR      spl/drivers/serial/built-in.a
+  AR      spl/drivers/bus/built-in.a
+  CC      lib/crc16.o
+  CC      spl/drivers/block/blk_legacy.o
+  CC      lib/crc16-ccitt.o
+  CC      spl/lib/qsort.o
+  AR      spl/drivers/block/built-in.a
+  CC      lib/hash-checksum.o
+  CC      spl/lib/hashtable.o
+  AR      spl/drivers/soc/built-in.a
+  AR      spl/drivers/built-in.a
+  CC      spl/lib/errno.o
+  CC      lib/md5.o
+  CC      spl/lib/display_options.o
+  CC      lib/sha1.o
+  CC      lib/sha256_common.o
+  CC      lib/sha256.o
+  CC      spl/lib/ctype.o
+  CC      lib/gunzip.o
+  CC      spl/lib/div64.o
+  CC      spl/lib/fdtdec.o
+  CC      lib/lz4_wrapper.o
+  CC      lib/fdtdec.o
+  CC      lib/qsort.o
+  CC      lib/hashtable.o
+  CC      spl/lib/fdtdec_common.o
+  CC      spl/lib/hang.o
+  CC      lib/errno.o
+  CC      spl/lib/linux_compat.o
+  CC      lib/display_options.o
+  CC      lib/crc32.o
+  CC      spl/lib/linux_string.o
+  CC      lib/ctype.o
+  CC      spl/lib/membuf.o
+  CC      lib/div64.o
+  CC      spl/lib/slre.o
+  CC      spl/lib/string.o
+  CC      lib/hang.o
   CC      spl/lib/tables_csum.o
+  CC      lib/linux_compat.o
   CC      spl/lib/time.o
-  CC      lib/membuf.o
-  CC      lib/slre.o
-  CC      lib/string.o
-  CC      lib/tables_csum.o
+  CC      lib/linux_string.o
   CC      spl/lib/hexdump.o
-  CC      lib/time.o
-  CC      lib/hexdump.o
   CC      spl/lib/uuid.o
+  CC      lib/lmb.o
   CC      spl/lib/rand.o
-  CC      lib/uuid.o
-  CC      lib/rand.o
+  CC      lib/membuf.o
   CC      spl/lib/panic.o
   CC      spl/lib/tiny-printf.o
   CC      spl/lib/strto.o
-  CC      lib/panic.o
+  CC      lib/slre.o
+  CC      lib/string.o
   CC      spl/lib/abuf.o
+  CC      lib/tables_csum.o
+  CC      lib/time.o
+  CC      spl/lib/alist.o
+  CC      spl/lib/date.o
+  CC      lib/hexdump.o
+  CC      lib/uuid.o
+  CC      lib/rand.o
+  CC      spl/lib/rtc-lib.o
+  CC      lib/panic.o
+  CC      spl/lib/elf.o
   CC      lib/vsprintf.o
   CC      lib/strto.o
   CC      lib/abuf.o
-  CC      spl/lib/alist.o
-  CC      lib/alist.o
-  CC      spl/lib/date.o
-  CC      lib/date.o
-  CC      lib/rtc-lib.o
-  CC      lib/elf.o
-  CC      spl/lib/rtc-lib.o
-  CC      spl/lib/elf.o
   AR      spl/lib/built-in.a
+  CC      lib/alist.o
   LD      spl/u-boot-spl
+  CC      lib/date.o
   OBJCOPY spl/u-boot-spl-nodtb.bin
   SYM     spl/u-boot-spl.sym
   COPY    spl/u-boot-spl.bin
   MKIMAGE spl/sunxi-spl.bin
+  CC      lib/rtc-lib.o
+  CC      lib/elf.o
   AR      lib/built-in.a
   AR      examples/built-in.a
   LD      u-boot
@@ -1015,12 +1015,12 @@ scripts/kconfig/conf  --syncconfig Kconfig
   COPY    u-boot.bin
   BINMAN  .binman_stamp
   OFCHK   .config
-make: Leaving directory '/media/NG/tau-fab/tool2-work/fwb/src/u-boot'
--rw-rw-r-- 1 aditya aditya 894721 Dec 27 19:08 /media/NG/tau-fab/tool2-work/fwb/obj/u-boot/u-boot-sunxi-with-spl.bin
--rw-rw-r-- 1 aditya aditya 40960 Dec 27 19:08 /media/NG/tau-fab/tool2-work/fwb/obj/u-boot/spl/sunxi-spl.bin
--rw-rw-r-- 1 aditya aditya 806624 Dec 27 19:08 /media/NG/tau-fab/tool2-work/fwb/obj/u-boot/u-boot.bin
+make: Leaving directory '/media/NG/tau-fab/fw/build/src/u-boot'
+-rw-rw-r-- 1 aditya aditya 895065 Dec 28 12:20 /media/NG/tau-fab/fw/build/obj/u-boot/u-boot-sunxi-with-spl.bin
+-rw-rw-r-- 1 aditya aditya 40960 Dec 28 12:20 /media/NG/tau-fab/fw/build/obj/u-boot/spl/sunxi-spl.bin
+-rw-rw-r-- 1 aditya aditya 806968 Dec 28 12:20 /media/NG/tau-fab/fw/build/obj/u-boot/u-boot.bin
 
-==== boot.scr  (19:08:05)
+==== boot.scr  (12:20:53)
 Image Name:   Tau Zero boot
 Created:      Mon Oct  5 21:35:33 2026
 Image Type:   AArch64 Linux Script (uncompressed)
@@ -1030,12 +1030,12 @@ Entry Point:  00000000
 Contents:
    Image 0: 1009 Bytes = 0.99 KiB = 0.00 MiB
 
-==== Linux dtb against v7.4 includes  (19:08:05)
--rw-rw-r-- 1 aditya aditya 31154 Dec 27 19:08 /media/NG/tau-fab/chk/firmware/out/sun50i-h616-tau-zero.linux.dtb
--rw-rw-r-- 1 aditya aditya 35496 Dec 27 19:08 /media/NG/tau-fab/chk/firmware/out/sun50i-h616-tau-zero.uboot.dtb
+==== Linux dtb against v7.4 includes  (12:20:53)
+-rw-rw-r-- 1 aditya aditya 31496 Dec 28 12:20 /media/NG/tau-fab/fw/repo/firmware/out/sun50i-h616-tau-zero.linux.dtb
+-rw-rw-r-- 1 aditya aditya 35840 Dec 28 12:20 /media/NG/tau-fab/fw/repo/firmware/out/sun50i-h616-tau-zero.uboot.dtb
 
-==== check_pins.py (device tree + defconfig vs schematic netlist)  (19:08:05)
-netlist: 224 components, 308 nets, U1 pins named: 212
+==== check_pins.py (device tree + defconfig vs schematic netlist)  (12:20:53)
+netlist: 240 components, 317 nets, U1 pins named: 212
 pinctrl driver: 139 pins with functions
 
 --- device tree: sun50i-h616-tau-zero.uboot.dtb
@@ -1090,6 +1090,11 @@ ok    sun50i-h616-tau-zero.uboot.dtb: PMIC DCDC2 -> net +0V9_VDD_CPU (nominal 0.
 ok    sun50i-h616-tau-zero.uboot.dtb: PMIC DCDC3 -> net +1V35_VCC_DRAM (nominal 1.35 V) DT range 1.36..1.36 V
 ok    sun50i-h616-tau-zero.uboot.dtb: PMIC ALDO1 -> net +1V8 (nominal 1.80 V) DT range 1.80..1.80 V
 ok    sun50i-h616-tau-zero.uboot.dtb: PMIC DLDO1 -> net +3V3_VCC_IO (nominal 3.30 V) DT range 3.30..3.30 V
+ok    sun50i-h616-tau-zero.uboot.dtb: regulator vcc-3v3 = U3, input net +5V
+ok    sun50i-h616-tau-zero.uboot.dtb: regulator vcc-5v1 = U8, input net +5V
+ok    sun50i-h616-tau-zero.uboot.dtb: regulator acc-5v = U9, input net +5V1
+ok    sun50i-h616-tau-zero.uboot.dtb: regulator usb1-vbus = U4, input net +5V1
+ok    sun50i-h616-tau-zero.uboot.dtb: regulator hdmi-5v = U5, input net +5V1
 ok    sun50i-h616-tau-zero.uboot.dtb: pio vcc-pc-supply -> vcc3v3-io == U1 VCC_PC net +3V3_VCC_IO
 ok    sun50i-h616-tau-zero.uboot.dtb: pio vcc-pf-supply -> vcc3v3-io == U1 VCC_IO net +3V3_VCC_IO
 ok    sun50i-h616-tau-zero.uboot.dtb: pio vcc-pg-supply -> vcc-3v3 == U1 VCC_PG net +3V3
@@ -1101,14 +1106,15 @@ ok    sun50i-h616-tau-zero.uboot.dtb: AP6212 vqmmc-supply -> vcc-3v3 == +3V3
 ok    sun50i-h616-tau-zero.uboot.dtb: AP6212 BT vbat-supply -> vcc-3v3 == +3V3
 ok    sun50i-h616-tau-zero.uboot.dtb: AP6212 BT vddio-supply -> vcc-3v3 == +3V3
 ok    sun50i-h616-tau-zero.uboot.dtb: USB1 usb1_vbus-supply -> usb1-vbus == /Dual USB-C Power and Data, Status LEDs/USB1_VBUS
-ok    sun50i-h616-tau-zero.uboot.dtb: USB2 (FPC) usb2_vbus-supply -> vcc-5v == +5V
-ok    sun50i-h616-tau-zero.uboot.dtb: USB3 (FPC) usb3_vbus-supply -> vcc-5v == +5V
+ok    sun50i-h616-tau-zero.uboot.dtb: USB2 (FPC) usb2_vbus-supply -> acc-5v == ACC_5V
+ok    sun50i-h616-tau-zero.uboot.dtb: USB3 (FPC) usb3_vbus-supply -> acc-5v == ACC_5V
 ok    sun50i-h616-tau-zero.uboot.dtb: HDMI hdmi-pwr-supply -> hdmi-5v == /Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/HDMI_5V
 ok    sun50i-h616-tau-zero.uboot.dtb: 6 CPU clocks, none above 1008 MHz
 ok    sun50i-h616-tau-zero.uboot.dtb: /thermal-zones/cpu-thermal shuts down at 105 C
 ok    sun50i-h616-tau-zero.uboot.dtb: /thermal-zones/gpu-thermal shuts down at 105 C
 ok    sun50i-h616-tau-zero.uboot.dtb: /thermal-zones/ve-thermal shuts down at 105 C
 ok    sun50i-h616-tau-zero.uboot.dtb: /thermal-zones/ddr-thermal shuts down at 105 C
+ok    sun50i-h616-tau-zero.uboot.dtb: the GPU is off
 
 --- device tree: sun50i-h616-tau-zero.linux.dtb
 ok    sun50i-h616-tau-zero.linux.dtb mux i2c0: PI5 (ball H4) net I2C0_SCL_PI5 -> DP40.15(Pin_15)
@@ -1162,6 +1168,11 @@ ok    sun50i-h616-tau-zero.linux.dtb: PMIC DCDC2 -> net +0V9_VDD_CPU (nominal 0.
 ok    sun50i-h616-tau-zero.linux.dtb: PMIC DCDC3 -> net +1V35_VCC_DRAM (nominal 1.35 V) DT range 1.36..1.36 V
 ok    sun50i-h616-tau-zero.linux.dtb: PMIC ALDO1 -> net +1V8 (nominal 1.80 V) DT range 1.80..1.80 V
 ok    sun50i-h616-tau-zero.linux.dtb: PMIC DLDO1 -> net +3V3_VCC_IO (nominal 3.30 V) DT range 3.30..3.30 V
+ok    sun50i-h616-tau-zero.linux.dtb: regulator vcc-3v3 = U3, input net +5V
+ok    sun50i-h616-tau-zero.linux.dtb: regulator vcc-5v1 = U8, input net +5V
+ok    sun50i-h616-tau-zero.linux.dtb: regulator acc-5v = U9, input net +5V1
+ok    sun50i-h616-tau-zero.linux.dtb: regulator usb1-vbus = U4, input net +5V1
+ok    sun50i-h616-tau-zero.linux.dtb: regulator hdmi-5v = U5, input net +5V1
 ok    sun50i-h616-tau-zero.linux.dtb: pio vcc-pc-supply -> vcc3v3-io == U1 VCC_PC net +3V3_VCC_IO
 ok    sun50i-h616-tau-zero.linux.dtb: pio vcc-pf-supply -> vcc3v3-io == U1 VCC_IO net +3V3_VCC_IO
 ok    sun50i-h616-tau-zero.linux.dtb: pio vcc-pg-supply -> vcc-3v3 == U1 VCC_PG net +3V3
@@ -1173,14 +1184,22 @@ ok    sun50i-h616-tau-zero.linux.dtb: AP6212 vqmmc-supply -> vcc-3v3 == +3V3
 ok    sun50i-h616-tau-zero.linux.dtb: AP6212 BT vbat-supply -> vcc-3v3 == +3V3
 ok    sun50i-h616-tau-zero.linux.dtb: AP6212 BT vddio-supply -> vcc-3v3 == +3V3
 ok    sun50i-h616-tau-zero.linux.dtb: USB1 usb1_vbus-supply -> usb1-vbus == /Dual USB-C Power and Data, Status LEDs/USB1_VBUS
-ok    sun50i-h616-tau-zero.linux.dtb: USB2 (FPC) usb2_vbus-supply -> vcc-5v == +5V
-ok    sun50i-h616-tau-zero.linux.dtb: USB3 (FPC) usb3_vbus-supply -> vcc-5v == +5V
+ok    sun50i-h616-tau-zero.linux.dtb: USB2 (FPC) usb2_vbus-supply -> acc-5v == ACC_5V
+ok    sun50i-h616-tau-zero.linux.dtb: USB3 (FPC) usb3_vbus-supply -> acc-5v == ACC_5V
 ok    sun50i-h616-tau-zero.linux.dtb: HDMI hdmi-pwr-supply -> hdmi-5v == /Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/HDMI_5V
 ok    sun50i-h616-tau-zero.linux.dtb: 6 CPU clocks, none above 1008 MHz
 ok    sun50i-h616-tau-zero.linux.dtb: /thermal-zones/cpu-thermal shuts down at 105 C
 ok    sun50i-h616-tau-zero.linux.dtb: /thermal-zones/gpu-thermal shuts down at 105 C
 ok    sun50i-h616-tau-zero.linux.dtb: /thermal-zones/ve-thermal shuts down at 105 C
 ok    sun50i-h616-tau-zero.linux.dtb: /thermal-zones/ddr-thermal shuts down at 105 C
+ok    sun50i-h616-tau-zero.linux.dtb: the GPU is off
+
+--- 5 V pins for accessories
+ok    accessory 5 V: J1.1 is on ACC_5V
+ok    accessory 5 V: J1.12 is on ACC_5V
+ok    accessory 5 V: J1.23 is on ACC_5V
+ok    accessory 5 V: DP40.2 is on ACC_5V
+ok    accessory 5 V: DP40.4 is on ACC_5V
 
 --- dedicated pads (USB, HDMI)
 ok    dedicated: U1 USB0_DM (ball J19) net USB0_DM -> TYPEC1.A7, TYPEC1.B7
@@ -1245,42 +1264,42 @@ ok    SPL SD boot (fixed PF0-PF5): PF5 -> TF1 DAT2
   warning: DCDC1 (+0V9_VDD_SYS) is not set by SPL (Kconfig has no AXP313 option): it runs at the PMIC OTP default; measure it before the first boot
 check_pins.py: PASSED
 
-==== artifacts  (19:08:06)
-Creating regular file /media/NG/tau-fab/tool2-work/fwb/tmp/tau-sd.acUlp3/p1.ext4
-wrote /media/NG/tau-fab/chk/firmware/out/tau-zero-sd.img (67108864 bytes): u-boot 894721 bytes at sector 16, partition 1 at sector 2048
+==== artifacts  (12:20:54)
+Creating regular file /media/NG/tau-fab/fw/tmp/tau-sd.N7XTdy/p1.ext4
+wrote /media/NG/tau-fab/fw/repo/firmware/out/tau-zero-sd.img (67108864 bytes): u-boot 895065 bytes at sector 16, partition 1 at sector 2048
 
-==== sunxi-fel (FEL recovery tool)  (19:08:06)
-make: Entering directory '/media/NG/tau-fab/tool2-work/fwb/obj/sunxi-tools'
+==== sunxi-fel (FEL recovery tool)  (12:20:55)
+make: Entering directory '/media/NG/tau-fab/fw/build/obj/sunxi-tools'
 Setting version information: 2549daa
 
-cc -std=c99 -Wall -Wextra -Wno-unused-result -D_POSIX_C_SOURCE=200112L -D_BSD_SOURCE -D_DEFAULT_SOURCE -Iinclude/ -I/media/NG/tau-fab/tool2-work/fwb/hosttools/include `pkg-config --cflags libusb-1.0` `pkg-config --cflags zlib` `pkg-config --cflags libfdt` -L/media/NG/tau-fab/tool2-work/fwb/hosttools/lib -Wl,-rpath,/media/NG/tau-fab/tool2-work/fwb/hosttools/lib -o sunxi-fel \
+cc -std=c99 -Wall -Wextra -Wno-unused-result -D_POSIX_C_SOURCE=200112L -D_BSD_SOURCE -D_DEFAULT_SOURCE -Iinclude/ -I/media/NG/tau-fab/fw/build/hosttools/include `pkg-config --cflags libusb-1.0` `pkg-config --cflags zlib` `pkg-config --cflags libfdt` -L/media/NG/tau-fab/fw/build/hosttools/lib -Wl,-rpath,/media/NG/tau-fab/fw/build/hosttools/lib -o sunxi-fel \
 	fel.c fit_image.c progress.c soc_info.c fel_lib.c fel-spiflash.c  `pkg-config --libs libusb-1.0` `pkg-config --libs zlib` `pkg-config --libs libfdt`
-make: Leaving directory '/media/NG/tau-fab/tool2-work/fwb/obj/sunxi-tools'
+make: Leaving directory '/media/NG/tau-fab/fw/build/obj/sunxi-tools'
 
-==== checksums  (19:08:07)
-658980f12c9f2a3381685b9d6f3d5adeb074dab2fd80779751d562914cf0d91b  u-boot-sunxi-with-spl.bin
-526ba5f4a17e228bc804e575dcadf2d7321db2768167c9c51796afe6f725af8a  sunxi-spl.bin
-7c191261470c31938fd2279bf50cd88dcad25b351f6ebae797ccda29d62372df  u-boot.bin
-2836cee4a6649bdc3de8da6eba19b3069065a3c9416b65ac2ac7f2147a558e4e  bl31.bin
+==== checksums  (12:20:55)
+29baf575d13387aa63c9874b3320345c43137cec2fe14a79db4e2b00bd2e199e  u-boot-sunxi-with-spl.bin
+6a8c11b71678515f74ae0727467ee791a082860b237a1eec98e3f7f276f80d11  sunxi-spl.bin
+8c19a687e9b443a3c69d4bfb66b142cdf3cba638e7f8909fb2a8747b28cba65d  u-boot.bin
+58e86e20c435c7101c587bfa2883272eef15222e2830224f926216bc9b14d825  bl31.bin
 8288393882ab7c280ce050815ccd320d7671be5e126095357df9adfb5103a89c  boot.scr
-2df8c33c742005f6e636452673cbd6342cafc5ddeae36efe92665d55dda11a0b  sun50i-h616-tau-zero.uboot.dtb
-c4afae456496dc4a7c5a9208b118621fc3906f8e8d5a8fb2d579fa15e291af9e  sun50i-h616-tau-zero.linux.dtb
+936ddc0558fc887a031e1783a04a8b1b3ee59e8fe9f33e3ea779b9c462fe4159  sun50i-h616-tau-zero.uboot.dtb
+fd9e643dcc172a4c7fae322e1f944ebb0988d763f083b234b7dd5b8d9529cb85  sun50i-h616-tau-zero.linux.dtb
 1042cdeac1f74aece94bdd57a5f4bd90f76f6953aec066e79ac47d6d9efcbc61  u-boot.config
-82b016f733d14b828b03733f963520140bb5eef352825c217c57e5a911f871d9  tau-zero-sd.img
-927dcf930c7d41690d47e4b9615055713968f7982ff6b638f0648a3deedaa692  sunxi-fel
-47793e1c0c23b12d32e79d6fb21c9aa5b6918b7b035435332ff5bcbe01bf52bd  tau-zero-sd.first-1MiB.bin
+1ab70338048f42f58f46294e2814eedfcfb6dec5810b837c8495a7ff62fa3c0c  tau-zero-sd.img
+04cbc6dc79aae0c3f5ae5925e7e7df61e1a022d505359ac9be03373823762ba2  sunxi-fel
+59d54cbf616477904bae1d6ddcc2a7b764de6652b11c87d32743ab8a7d877cda  tau-zero-sd.first-1MiB.bin
 
 sizes (bytes):
-894721  u-boot-sunxi-with-spl.bin
+895065  u-boot-sunxi-with-spl.bin
 40960  sunxi-spl.bin
-806624  u-boot.bin
+806968  u-boot.bin
 45164  bl31.bin
 1081  boot.scr
-35496  sun50i-h616-tau-zero.uboot.dtb
-31154  sun50i-h616-tau-zero.linux.dtb
+35840  sun50i-h616-tau-zero.uboot.dtb
+31496  sun50i-h616-tau-zero.linux.dtb
 57817  u-boot.config
 67108864  tau-zero-sd.img
 88312  sunxi-fel
 1048576  tau-zero-sd.first-1MiB.bin
 
-==== done  (19:08:07)
+==== done  (12:20:55)

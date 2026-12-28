@@ -78,17 +78,33 @@ def test_u8_carries_the_whole_budget(plug):
     assert fv.solve(plug, fv.budget_W(plug) * high / fv.output()[1])["margin_A"] > .01
 
 
-@pytest.mark.parametrize("plug, least", [(4.845, 4.605), (5., 4.735), (5.1, 4.865)])
+@pytest.mark.parametrize("plug, least", [(4.845, 4.634), (5., 4.767), (5.1, 4.900)])
 def test_lowest_rail_for_the_efuse(plug, least):
     """Below this voltage at U6 the board and its budget take more than the lowest limit. Each plug voltage keeps its rail above it."""
     watts = fv.budget_W(plug)
     need = fv.rail_need_V(watts)
     assert need == pytest.approx(least, abs=.001)
     assert fv.rail_input_A(need, watts) <= fv.EFUSE_MIN_A < fv.rail_input_A(need - .002, watts)
-    assert .04 < fv.solve(plug, watts)["rail_V"] - need < .09
-    # The same model as solve().
     row = fv.solve(plug, watts)
-    assert fv.rail_input_A(row["rail_V"], watts) == pytest.approx(row["input_A"], abs=1e-4)
+    assert .015 < row["rail_V"] - need < .06
+    # The same model as solve(), but with U8 at its highest output.
+    assert .01 < fv.rail_input_A(row["rail_V"], watts) - row["input_A"] < .02
+
+
+@pytest.mark.parametrize("plug", [4.845, 5., 5.1])
+def test_the_floor_holds_with_u8_at_its_highest_output(plug):
+    """At the floor for the nominal output, a U8 that is 1.6 to 2.0 % high drew 2.313 A or more against 2.299 A."""
+    high, watts = fv.high_under_load(), fv.budget_W(plug)
+    assert high / fv.output()[1] == pytest.approx(1.0204, abs=.0001) and fv.output()[1] < high < fv.output()[2]
+
+    def draws(volts, out):
+        amps = 2.
+        for _ in range(300):
+            at_u8, at_pmic = volts - amps * fv.TO_U8_OHM, volts - amps * fv.TO_PMIC_OHM
+            amps += .5 * (fv.u8_input(at_u8, fv.PLANNING, out, fv.BLEEDER_A) + (fv.BOARD_W + watts * out / fv.output()[1]) / at_pmic - amps)
+        return amps
+
+    assert draws(fv.rail_need_V(watts), high) <= fv.EFUSE_MIN_A < draws(fv.rail_need_V(watts) - .025, high)
 
 
 def test_j1_and_the_header_share_one_limit():

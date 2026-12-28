@@ -1,5 +1,5 @@
 # Tau Zero pre-fab checklist: standard 6L re-scope · 19 December 2026
-Updated 27 December 2026 for [BRIEF.md](../BRIEF.md). Best board: 84fc3205, 22 opens (8 HDMI, 2 USB3, 12 other), DRC/ERC/parity 0. Live status: [STATE.md](../STATE.md), limit changes: [WAIVERS.md](../WAIVERS.md). Evidence below that names an older board must be re-run on the release commit. Fabrication hold.
+Updated 28 December 2026 for [BRIEF.md](../BRIEF.md): every item now says how it is proven, by whom, and its state today. Best board and live status: [STATE.md](../STATE.md). Limit changes: [WAIVERS.md](../WAIVERS.md). The board file in this repository (84fc3205) is an older layout. Evidence below that names an older board must be re-run on the release commit. Fabrication hold.
 
 
 Replaces the HDI-specific items of [the v253 register](../compact-radio/CHECKLIST.md).
@@ -8,90 +8,200 @@ Fabrication hold stays until every item in R1–R8 passes and you authorize R9.
 
 Legend: [x] done · [~] partial or carried evidence · [ ] open · (H) needs a human or supplier
 
+Under each item: **proven** = the named proof exists and holds for the present schematic; **waiting for the layout** = it can only be closed on the final board; **missing** = work that is not done and does not need the final board to start.
+Run the commands from the repository root with the Python of rea-hardware and `PYTHONPATH=<rea-hardware>/src:tools`, KiCad 10 and `kicad-cli`. BOARD is `hardware/tau-zero-rpi-clone.kicad_pcb`. Commands without a board argument use that file. Nothing has been measured on hardware.
+
 ## R0 Decision and scope
 - [x] R0.01 Study open H616 designs (Kononenko 4L, Bogdan 8L, tatakimon 6L, Yuzuki 6L) — [PLAN](PLAN.md)
+  - Proof: [PLAN.md](PLAN.md) | Who: any agent | Today: **proven**
 - [x] R0.02 (H) Direction approved 19 Dec 2026: **option B, H616 + DDR3L x16**, standard JLC 6L (no A/B spike)
+  - Proof: [PLAN.md](PLAN.md) | Who: owner | Today: **proven**
 - [x] R0.03 (H) 512 MB–1 GB accepted
+  - Proof: [BRIEF.md](../BRIEF.md), hard constraint 4 | Who: owner | Today: **proven**
 - [x] R0.04 (H) Bottom-side decoupling allowed if needed; thickness left to us → **1.6 mm** (JLC's standard 6L impedance stacks; same mechanical as before)
+  - Proof: [BRIEF.md](../BRIEF.md), hard constraint 2 | Who: owner | Today: **proven** (the 1080A stackup is 1.54 mm by the quote page, inside the 1.6 mm option)
 - [x] R0.05 v254 AD5 banked: commit ee81f5e on `engineering/ports254`, tag `hdi-final` (not for release)
+  - Proof: `git show hdi-final` | Who: any agent | Today: **proven**
 
 ## R1 Process and rules (REA pipeline)
-- [x] R1.01 [JLC06161H-3313 selected and matched](process-v332/process_after.json). Order-specific acceptance remains at R8.
+- [~] R1.01 [JLC06161H-3313 selected and matched](process-v332/process_after.json). Order-specific acceptance remains at R8.
+  - Proof: `grep material hardware/tau-zero-rpi-clone.kicad_pcb`; [quote page](../fab/jlc-check-2026-12-28/README.md) | Who: any agent | Today: **waiting for the layout** (the stackup is now **JLC06161H-1080A**, orderable by the quote page of 28 Dec. The board file in the repository still says 3313)
 - [x] R1.02 [REA jlc-6l-std](https://github.com/CopperPilot/rea-hardware/pull/195) active, POFV through-only, no array bores on lands.
+  - Proof: `rea/spec.yaml`, profile jlc-6l-std | Who: any agent | Today: **proven**
 - [~] R1.03 [Minimum track, drill and annular ring checked](process-v332/process_after.json). [Zero nominal drill-to-track gaps below 0.200 mm](pwm1-v384/drill-gap.json). [159 gaps below 0.201 mm](pwm1-v384/sensitivity-drill.json). Reconcile registration, spacing and mask rules with live findings.
+  - Proof: `tools/rescope/process_checks.py`, in `tools/check_design.py` | Who: any agent | Today: **waiting for the layout**
 - [ ] R1.04 Net classes: DDR 50 Ω SE / 100 Ω diff (or the stack's achievable values), USB 90 Ω, HDMI 100 Ω
-- [x] R1.05 (H) 0.15 mm drill / 0.30 mm via (0.075 mm ring): JLC's quote page on board 84fc3205 offers "Min via hole size/diameter 0.15mm/(0.25/0.3mm)" for this 6L 1.6 mm board (+$33.57, forced Kelvin test $16.67 and TG155; 5 bare PCBs $85.70, 7–8 days). [Evidence](jlc-drill/README.md#26-dec-jlcs-quote-page-on-board-84fc3205-quote-only-nothing-saved-or-ordered). Outer-layer via-in-pad edge margins still open (172 vias, 90 under 0.10 mm).
+  - Proof: net classes in `hardware/*.kicad_pro`, then `tools/rescope/impedance_table.py BOARD OUT` | Who: any agent | Today: **waiting for the layout** (widths for 1080A are in [stackup](../fab/stackup/REPORT.md))
+- [~] R1.05 (H) 0.15 mm drill / 0.30 mm via (0.075 mm ring): JLC's quote page on board 84fc3205 offers "Min via hole size/diameter 0.15mm/(0.25/0.3mm)" for this 6L 1.6 mm board (+$33.57, forced Kelvin test $16.67 and TG155; 5 bare PCBs $85.70, 7–8 days). [Evidence](jlc-drill/README.md#26-dec-jlcs-quote-page-on-board-84fc3205-quote-only-nothing-saved-or-ordered). Outer-layer via-in-pad edge margins still open (172 vias, 90 under 0.10 mm).
+  - Proof: [quote page](../fab/jlc-check-2026-12-28/README.md); margins: `tools/rescope/process_checks.py` | Who: any agent | Today: **waiting for the layout** (the option itself is proven, the pad margins are not)
 - [x] R1.06 [Process profile](https://github.com/CopperPilot/rea-hardware/pull/195), [bore reserve](https://github.com/CopperPilot/rea-hardware/pull/196), [saved DDR fill](https://github.com/CopperPilot/rea-hardware/pull/197). Each has version, experiment and regression tests.
+  - Proof: the three linked PRs and their tests | Who: any agent | Today: **proven**
+- [ ] R1.07 Impedance table for JLC in the Gerber zip, one row per controlled line, every row inside its tolerance.
+  - Proof: `tools/rescope/impedance_table.py BOARD OUT --zip ZIP` | Who: any agent | Today: **waiting for the layout** (JLC has not confirmed the format)
+- [ ] R1.08 JLC same-net spacing: at least 0.25 mm between two runs of one net.
+  - Proof: `tools/rescope/same_net.py BOARD`, in `tools/check_design.py` | Who: any agent | Today: **waiting for the layout**
 
 ## R2 Feasibility spike (A and B)
 - [x] R2.01 Spike dropped: B chosen directly
+  - Proof: [PLAN.md](PLAN.md) | Who: any agent | Today: **proven**
 - [x] R2.02 Option A not pursued
+  - Proof: [PLAN.md](PLAN.md) | Who: any agent | Today: **proven**
 - [x] R2.03 Fitted: Samsung K4B4G1646E-BYMA 512 MB (C2940213, 1,877 in stock, $13.53). Unqualified 1 GB candidate: Micron MT41K512M16VRP-107 IT:P (C2831669, 243, $57.42). M7 is NC on Samsung. The external address trace is reserved.
+  - Proof: LCSC code of UD1 in the netlist; Samsung K4B4G1646E Rev 1.1 table 1: 256M x 16 = 512 MB | Who: any agent | Today: **proven** (stock is R3.04)
 - [ ] R2.04 Record the metrics: opens, DRC, DDR match, vias per DDR net, impedance, decoupling distance, bottom count, JLC online price
+  - Proof: scorecard in [STATE.md](../STATE.md), repeated on the final board | Who: any agent | Today: **waiting for the layout**
 - [x] R2.05 Decision recorded in PLAN.md
+  - Proof: [PLAN.md](PLAN.md) | Who: any agent | Today: **proven**
 
 ## R3 Schematic and parts (carry 02.x)
 - [x] R3.00 Radio: the CYW43438 WLBGA-63 (0.4 mm pitch) cannot be fanned out without HDI (`rea-hw escape`: no 0.3/0.15 via fits; JLC POFV needs ≥0.35 mm pads). Replaced by AMPAK AP6212 (BCM43438, same Broadcom family and brcmfmac driver; C2798300, 744 in stock, $4.95), as on Banana Pi M2 Zero / Orange Pi Zero Plus2. `wifi_ap6212.kicad_sch` from the AMPAK spec rev 1.1 + AP6XXX reference: 26 MHz 16 pF ±10 ppm crystal (C70573), 2× 22 pF, 22R, 4.7 µH buck (C2849424), 22 µF + 100 nF on VBAT/VDDIO, BT_RST_N pull-down. 26 CYW parts removed. Antenna, LPO oscillator and pull-ups kept
+  - Proof: `hardware/wifi_ap6212.kicad_sch`; [pin audit](parts-v310/README.md) | Who: any agent | Today: **proven**
 - [~] R3.01 Freeze the interface list (USB-C ×2, mini-HDMI, FPC-24, 40-pin, microSD, Wi-Fi, antenna)
+  - Proof: J1 and DP40 in the netlist against [README](../../README.md) and `firmware/BRINGUP.md` | Who: any agent | Today: **waiting for the layout** (Ethernet, audio and composite video are dropped. Up to seven header and J1 signals may still swap (branch fab/pinswap))
 - [x] R3.02 `ddr3_memory.kicad_sch` generated by `tools/rescope/gen_ddr3_sheet.py`. H616 DDR3 command/address remap from two working boards (Kononenko H616_DDR3 and the commercial YuzukiChameleon agree ball for ball), `tools/rescope/ddr3_map.py`. VREF 1k/1k, ZQ 240R, CK 100R, RESET 10k pull-down, 13 decoupling caps
+  - Proof: `firmware/check_pins.py`, DDR3 section | Who: any agent | Today: **proven** (run on 28 Dec on this schematic: no DDR error)
 - [~] R3.03 [427 shared pins and 124 of 198 registered land checks including 98 on the rear](hdmi-v308/README.md).
   - [Independent Samsung and AMPAK audit](parts-v310/README.md) matched another 143 functions. [ST protection audit](usb-v315/parts.json) checks another twelve pins and lands. [Five Nexperia diodes](cc-v317/parts.json) bring land coverage to 133/198. [CC signal and ground paths](cc-v317/contact.json) pass the engineering budget. [U7 adds 12 checked pins and a TI land pattern](power-v320/parts.json). [U3, L2, U4 and U5 add 19 checks](switches-v321/parts.json). [CP26 adds two polarity checks and a corrected land pattern](bulk-v326/README.md). [HRO ports add 32 pins and four locating holes](typec-v327/README.md). [D17 adds two pins and a corrected footprint](cec-v334/README.md). [Three Murata inductors add six pins and corrected pads](pmic-v335/README.md). [DM3AT, red and green LEDs add 18 pins and a no-copper check](socket-v336/README.md). [Six TECH PUBLIC protection arrays](arrays-v338/README.md) add 60 pin and land checks. Registered land coverage reaches 151/199. Full assembly review open.
+  - Proof: parts audit, see R3.06 | Who: any agent | Today: **missing** (needs R3.06, then a repeat of `tools/check_pinmaps.py` on the final board)
 - [ ] R3.04 Every BOM line is an LCSC part with JLC assembly stock for 5 + attrition. [JLC 69/69 with catalog allowance, LCSC retail 66/69](catalog-v349/README.md).
+  - Proof: `tools/rescope/availability.py BOM.csv`, saved with its date | Who: agent with the approved JLC login | Today: **missing** (the last full table is from 23 Dec and an older BOM. The BOM can be exported from the schematic now, repeat on the order date)
 - [ ] R3.06 Every symbol, footprint and pin checked against its datasheet, all parts (extends R3.03 to 100 %)
-- [ ] R3.07 Dropped optional features (Ethernet, line audio, composite video if dropped) removed from the schematic, not left open
+  - Proof: audit table, one row per part, with source and page; `tools/check_pinmaps.py` | Who: any agent | Today: **missing** (an audit of 28 Dec exists outside the repository. Still without a primary source: pin tables of HDMI1 and DP40, contact side of J1, lands of ANT1, LP1-LP3, LW1 and the passives)
+- [x] R3.07 Dropped optional features (Ethernet, line audio, composite video if dropped) removed from the schematic, not left open
+  - Proof: netlist export: no net or part of the three features; `kicad-cli sch erc` | Who: any agent | Today: **proven** (repeated on 28 Dec: ED16, ED18, RS2 and their nets are gone, ERC 0)
 - [~] R3.05 [ERC and parity clean on db985286](pwm1-v384/checks.json). Repeat on the release board.
+  - Proof: `tools/check_kicad.py` | Who: any agent | Today: **waiting for the layout** (ERC is 0 on this schematic (28 Dec). Parity needs the final board)
 
 ## R4 Power (carry 03.x)
 - [~] R4.01 [29 power contacts, 24 routes and three switch placement screens pass](pmic-v335/local_screen_after.json). Check loaded behavior and effective capacitance.
+  - Proof: `tools/rescope/local_power.py` and the section local_power of `rea/critical.json`, in `tools/check_design.py` | Who: any agent | Today: **waiting for the layout**
 - [~] R4.02 Rail renamed `+1V35_VCC_DRAM`. [AXP313A datasheet: DCDC3 0.5–1.84 V, power-on default is customer OTP and not published](boot-v385/README.md). SPL sets DCDC3 before DRAM init; AXP313 Kconfig default is 1100 mV, so the defconfig sets 1500 (first boot, the DRAM is also 1.5 V rated) then 1360. Measure the rail before loading SPL at bring-up.
+  - Proof: voltage set by SPL: `firmware/check_pins.py`; power-on default: X-Powers data or a measured part; [DCDC3.md](../fab/electrical/DCDC3.md) | Who: any agent; supplier contact or measurement: owner | Today: **missing** (the setting is proven, the power-on default is not published)
 - [ ] R4.03 [Lower 3.3 V path restored](plane-v324/README.md). [Antenna window increases 500 mA loss from 21.160 to 36.791 mV](antenna-v325/rail_after.json). [VCC_PG now supplied, 30 decoupling findings](enable-v312/README.md). Earlier [19 of 19 +5V pads reachable and 37 decoupling findings](feeds-v288/README.md). [CPU and SYS drop reduced under 1 A sensitivity loads](pmic-v335/README.md). [Socket bypass reduces decoupling findings from 33 to 32](socket-v336/README.md). [Forward drop on six rails](vias-v337/README.md). Verify decoupling within one via of each U1/UD1 rail ball and DC drop per rail. [1.8 V reaches 11 of 11, SYS loss increased at 1 A](rail-v294/README.md).
+  - Proof: sections decoupling and dc_drop of `board.critical`, in `tools/check_design.py` | Who: any agent | Today: **waiting for the layout**
 - [ ] R4.04 Startup and fault simulation. [DC sensitivities](pwm1-v384/rails_after.json) exclude startup and fault behavior.
+  - Proof: `tools/startup_screen.py` covers one case without part models. A simulation of start, short and overload is to be written | Who: any agent | Today: **missing** (ngspice is not installed on the present machine)
 - [ ] R4.05 Pass/fail table: rail current against regulator rating, with sources
+  - Proof: [TABLES.md](../fab/electrical/TABLES.md) section 1; `tools/power_screen.py` | Who: any agent | Today: **missing** (the table was made before the schematic changes. H616 rail currents are UNKNOWN: Allwinner publishes none)
 - [ ] R4.06 Pass/fail table: USB-C CC, input current limit, ESD, back-feed between the two ports and the header 5 V
+  - Proof: [TABLES.md](../fab/electrical/TABLES.md) section 3; `tools/rescope/load_floors.py` | Who: any agent | Today: **missing** (the load floors pass. The table still has FAIL rows of parts that have been replaced since)
 - [ ] R4.07 Decoupling per rail against the H616/DDR3L/AP6212/AXP313A guidance
+  - Proof: [TABLES.md](../fab/electrical/TABLES.md) section 2b; section mlcc of `rea/critical.json` | Who: any agent | Today: **missing** (values must be redone for the present parts. Distances wait for the layout)
+- [ ] R4.08 Pass/fail table for power sequencing of H616, DDR3L and AP6212, with sources (brief: "power sequencing and decoupling").
+  - Proof: [TABLES.md](../fab/electrical/TABLES.md) section 2a | Who: any agent | Today: **missing** (the PMIC order is UNKNOWN: it is fixed in the part and not published, see R4.02)
+- [ ] R4.09 5 V copper: +5V at every plug voltage (waiver 10), and 0.52 A at J1 and the header.
+  - Proof: `tools/rescope/rail_case.py BOARD`, `tools/rescope/j1_case.py BOARD`, in `tools/check_design.py` | Who: any agent | Today: **waiting for the layout**
+- [ ] R4.10 No open blocker, FAIL or UNKNOWN without a decision in any electrical table (brief: "no open blocker").
+  - Proof: [TABLES.md](../fab/electrical/TABLES.md), every row | Who: any agent; accepting a remaining UNKNOWN: owner | Today: **missing** (the tables describe the schematic before the changes of 27 and 28 Dec)
 
 ## R5 Boot and sequencing (carry 04.x)
 - [~] R5.01 [152 contacts including PWM1, audio, video, the status LED, PI0, PI16, PI1, HSCL, PI3, PWM4, Bluetooth RX, CTS and all six SDIO lines](pwm1-v384/controls_after.json) pass. [SD clock at 34.772 mm](pwm1-v384/group_after.json), worst clock offset 113.103 ps. Reset timing, oscillator and startup verification open.
+  - Proof: `tools/rescope/control_paths.py`, in `tools/check_design.py` | Who: any agent | Today: **waiting for the layout**
 - [~] R5.02 [Mainline `SUNXI_DRAM_H616_DDR3_1333`, Chameleon (H618 + AXP313A + DDR3) reference, draft defconfig](boot-v385/README.md). Device tree and DRAM tuning at bring-up.
+  - Proof: `firmware/u-boot/configs/tau-zero_defconfig`, checked by `firmware/check_pins.py` | Who: any agent | Today: **proven** (as source only: 648 MHz, full training. On hardware: R9.02)
 - [ ] R5.03 Wi-Fi LPO before enable, FEL and recovery. [Fitted Y3 totals ±43 ppm against AP6212 ±30 ppm; Epson TG-3541CE (C1987384) ≈ ±10.4 ppm chosen, WL_REG_ON/BT_REG_ON held low ≥ 1 s (3 s worst case) for its start-up](boot-v385/README.md). [Fitted on board c16de468 with CW27 100 nF; pin audit, DRC/ERC/parity 0](lpo-tcxo/README.md). [23 control connections including WL_REG_ON pass](enable-v312/cap2-radio.json).
+  - Proof: `tools/test_startup.py`; `firmware/boot/boot.cmd` waits 1 s; `firmware/BRINGUP.md` section 3 | Who: any agent | Today: **waiting for the layout** (the calculation and the firmware wait exist, the clock copper does not)
 - [ ] R5.04 Clocks, reset and boot straps table with sources
+  - Proof: [TABLES.md](../fab/electrical/TABLES.md) section 4 | Who: any agent | Today: **missing** (the table still shows the RESET, I2C and crystal faults that have been fixed. Redo it on the present netlist)
 - [ ] R5.05 Boot image builds from committed source (DRAM, PMIC, pin map, device tree, Wi-Fi/BT); pin check script passes against the netlist
+  - Proof: `firmware/build.sh`, exit 0, then `firmware/tests/test_check_pins.sh` | Who: any agent | Today: **missing** (**fails today**: `check_pins.py` reports 4 errors on this schematic, because the device tree and the check still have J1 on +5V instead of ACC_5V. The last good build is from before U8 and U9)
 - [ ] R5.06 Bring-up access: UART console, FEL over USB, reset, rail test points; written bring-up procedure
+  - Proof: `firmware/BRINGUP.md`; TP1-TP16, SW1, SW2 in the netlist | Who: any agent | Today: **waiting for the layout** (access and procedure exist. Pad positions wait for the layout)
+- [ ] R5.07 Working HDMI, both USB ports, SD, FPC and radio need an operating system (brief, hard constraint 4). A kernel with H616 display patches builds with this device tree, and the radio firmware files are named with their source.
+  - Proof: kernel build script in `firmware/`, to be written | Who: any agent | Today: **missing** (the image has no kernel. The Armbian and LibreELEC patches were read, not built)
 
 ## R6 Layout and signal integrity
 - [ ] R6.01 Placement matches the Pi Zero / Orange Pi Zero connector positions. [I²C2 reaches DP40.27/28](gpio-v322/header.json).
+  - Proof: connector positions of the final board against the Pi Zero drawing, see R6.13 | Who: any agent | Today: **waiting for the layout**
 - [ ] R6.02 [Saved and refilled](flex-v387/checks.json) 26 opens, zero warnings and zero other rule errors. Require zero of each.
+  - Proof: `tools/check_kicad.py` | Who: any agent | Today: **waiting for the layout**
 - [~] R6.03 [DDR](pwm1-v384/ddr_after.json) longest projected gap 0.551 mm, zero runs above one DRAM pitch. Clock skew 0.192 ps. All 25 CA reservations inside the board flight screen. 74 errors remain including impedance, spacing and return-path screens.
+  - Proof: `tools/rescope/ddr_limits.py`; gate `board.ddr` | Who: any agent | Today: **waiting for the layout**
 - [~] R6.04 [USB0 and USB1 pass both orientations](pwm1-v384/compare_after.json). USB2 fails skew and branch limits. [USB3 reaches ED15](pwm1-v384/usb_after.json). Both controller pins are open.
+  - Proof: `tools/rescope/usb.py`, `tools/test_usb_6l.py`; gate `board.high_speed` | Who: any agent | Today: **waiting for the layout**
 - [~] R6.05 [Eight HDMI connector-to-clamp legs joined](hdmi-v308/hdmi.svg). U1 to clamp routing and full channel checks open. [Routing alone cannot close it](hdmi-v384/README.md): the U1 corner (TYPEC2, RF_LINE) and the clamp GND via row seal both ends; option A tested the same day: the fan-out and clamp vias work and each pair routes alone, but HDMI lane order reverses over the only channel, so the pairs need an S path through DDR CA/SD copper. That makes it about as big as B (re-place U1/DDR): owner decision. [Placement study](hdmi-v384/README.md#placement-study-smallest-change-that-makes-hdmi-planar-24-dec-2026): moving UD1 2.4 mm south (B-lite) opens a corridor where the lane order is kept. [B-lite trial](b-lite-v385/README.md): DRAM 2 mm south reroutes DDR 49/49 at 0 errors; HDMI reaches 3 of 4 pairs in lane order without DDR; the U1 ball escape is the limit.
+  - Proof: `tools/check_hdmi_lands.py hardware`; gate `board.high_speed` | Who: any agent | Today: **waiting for the layout**
 - [ ] R6.06 Impedance check of every controlled section against the saved JLC stack. [First feed sensitivity study](rf-v328/README.md).
+  - Proof: `tools/rescope/impedance_table.py BOARD OUT`, exit 0 | Who: any agent | Today: **waiting for the layout**
 - [~] R6.07 [Six-layer window clear, UW1.2 to R10.1 routed on front copper](rf-v328/aperture.json). Measure return loss and interference.
+  - Proof: `tools/rescope/antenna.py` | Who: any agent; return loss: owner | Today: **waiting for the layout**
 - [ ] R6.08 REA board.prototype and board.critical pass (automatic checks)
-- [~] R6.09 [Separate left audio and composite video](audio-v377/README.md). Verify the custom ED18.1 video path and loading.
+  - Proof: `tools/check_design.py --prototype` and `tools/check_design.py` | Who: any agent | Today: **waiting for the layout**
+- [x] R6.09 [Separate left audio and composite video](audio-v377/README.md). Verify the custom ED18.1 video path and loading.
+  - Proof: netlist export | Who: any agent | Today: **proven** (closed by removal: audio, composite video and ED18 are no longer in the schematic (R3.07))
 - [ ] R6.10 0 unconnected, DRC 0 errors and no unexplained warnings after save and refill, parity 0, from a clean checkout with committed copper
+  - Proof: `git clone`, then `tools/check_kicad.py` | Who: any agent | Today: **waiting for the layout**
 - [ ] R6.11 DDR, HDMI, USB and reference-plane gates pass on one board; design DRAM clock stated, timing including package delays holds at it
+  - Proof: `tools/rescope/ddr_limits.py`, `tools/check_design.py`; timing budget in [ddr-limits](../fab/ddr-limits/REPORT.md) | Who: any agent | Today: **waiting for the layout** (design clock 648 MHz. The budget uses a sibling Samsung part and has no H616 package delays: both can be worked on now)
 - [ ] R6.12 3D check: heights both sides, connector overhang and plug clearance, SD insertion, FPC latch, Pi Zero positions, case fit statement
+  - Proof: `kicad-cli pcb export step`, then measured in the model; `rea-hw mating-zones BOARD` | Who: any agent | Today: **waiting for the layout** (3D models of U8, L3 and ED20-ED27 are missing and can be made now)
+- [ ] R6.13 Hard constraints: outline 65 x 30 mm, 6 layers, through vias only, header and holes not moved, other connectors moved by at most 3 mm along their edge. List every move against the Pi Zero drawing.
+  - Proof: script that compares the board with those numbers, to be written; result in `docs/fab/` | Who: any agent | Today: **waiting for the layout** (the script and the table of Pi Zero positions can be made now)
+- [ ] R6.14 Part gaps meet JLCPCB's table on both faces.
+  - Proof: `tools/rescope/assembly.py BOARD` | Who: any agent | Today: **waiting for the layout**
+- [ ] R6.15 Marks on the silkscreen: polarity of D17 and CP26, and "1 +5V", "24 GND", "NOT ORANGE PI" at J1.
+  - Proof: `tools/test_orientation_6l.py`; picture of the final board | Who: any agent | Today: **waiting for the layout**
 
 ## R7 Thermal and RF (carry 06.x)
 - [~] R7.01 [Still-air estimate](thermal-v385/README.md): θBA ≈ 19 °C/W. At 25 °C ambient, SoC Tj is 43 °C idle, 68 °C typical and 112 °C at 3.5 W full load, so sustained full load relies on mainline throttling (60/70 °C trips) or a heatsink on U1. Power and θJB are assumptions; measure at bring-up.
+  - Proof: [estimate](thermal-v385/README.md); `rea/`, see R7.04 | Who: any agent | Today: **missing** (uses 8 C/W where the data sheet gives 15.4, and not the 1008 MHz cap)
 - [~] R7.02 [Uniform feed sweep](rf-v328/sensitivity.json) spans 44.21–58.79 Ω. Check the launch, matching and sensitivity under load.
+  - Proof: `tools/rescope/rf_sensitivity.py` | Who: any agent; measurement: owner | Today: **waiting for the layout**
 - [ ] R7.03 Antenna keep-out per the antenna and AP6212 datasheets
+  - Proof: [TABLES.md](../fab/electrical/TABLES.md) section 6; `tools/rescope/antenna.py` | Who: any agent | Today: **waiting for the layout** (the requirements are listed. AMPAK publishes no keep-out for the module itself)
+- [ ] R7.04 Pass/fail table: SoC and DRAM temperature at full load, at the 1008 MHz cap, with sources.
+  - Proof: [TABLES.md](../fab/electrical/TABLES.md) section 5 | Who: any agent | Today: **missing** (the present table has no cap and shows FAIL. H616 power is an assumption until measured)
 
 ## R8 Factory DFM, assembly and package (carry 07.x/08.x)
 - [~] R8.01 [JLCDFM](flex-v387/factory.json) cbfc9b15, 593 dangers and 950 warnings across 33 completed rows (db985286: 585/919; the difference is trace width on the new LRADC copper, partly widened by REA v383). Earlier site detail: [pwm1-v384](pwm1-v384/factory.json).
+  - Proof: JLCDFM report, `rea-hw check-jlcdfm REPORT` | Who: agent with the approved JLC login | Today: **waiting for the layout**
 - [~] R8.02 [696 through vias on one span](pwm1-v384/local.json). No array bore intersections. [Zero partial bore contacts, 142 distinct contained land contacts](pwm1-v384/bore335_after.json). Four additional pin labels share those same bores. Check tolerances. [55 matched viewer sites and 87 local-only faces](pwm1-v384/via-after.json). Confirm fill, plating and order eligibility.
+  - Proof: `tools/rescope/process_checks.py`; order options on the quote page | Who: any agent | Today: **waiting for the layout**
 - [~] R8.03 [64 supplier angle matches including 43 rear](pwm1-v384/package.json). Check all 199 in the JLC assembly preview.
+  - Proof: `tools/test_fitted_parts_6l.py`; JLC assembly preview | Who: agent with the approved JLC login | Today: **waiting for the layout**
 - [~] R8.04 [db985286 engineering package](pwm1-v384/package.json) matched all 15 machine files, BOM and CPL on clean regeneration. Repeat at release.
+  - Proof: `tools/review_package.py NEW_DIR` | Who: any agent | Today: **missing** (the script refuses this board: it expects 10 layers, blind vias, LPDDR4 and all parts on top. It can be rewritten now)
 - [~] R8.05 [Five-board parts estimate $216.84 fitted, $229.29 with allowance](catalog-v349/README.md). Board and assembly estimates remain open.
+  - Proof: `tools/rescope/availability.py`; quote R8.10 | Who: agent with the approved JLC login | Today: **waiting for the layout**
 - [ ] R8.06 (H) JLC quote and engineering confirmation
+  - Proof: quote and engineering answer from JLC | Who: owner | Today: **waiting for the layout**
 - [ ] R8.07 Checklist reviews recorded against the new board fingerprint
+  - Proof: `tools/rescope/make_critical.py --approve-checklist NOTE`; `rea/reviews/` | Who: any agent | Today: **waiting for the layout**
 - [ ] R8.08 JLCDFM on the release board: nothing outside JLC's published 6-layer capability, every remaining finding explained
+  - Proof: JLCDFM report with one explanation per finding | Who: agent with the approved JLC login | Today: **waiting for the layout**
 - [ ] R8.09 Rotation and polarity checked in JLC's assembly preview, screenshots saved
+  - Proof: screenshots of the assembly preview in `docs/fab/` | Who: agent with the approved JLC login | Today: **waiting for the layout** (watch HDMI1, J1, D17, CP26, D1 and D2)
 - [ ] R8.10 5-board PCB + assembly quote saved in the repo (no cart, no order)
+  - Proof: saved quote page in `docs/fab/` | Who: agent with the approved JLC login | Today: **waiting for the layout** (a trial for bare boards only is in [jlc-check](../fab/jlc-check-2026-12-28/README.md))
 - [ ] R8.11 fab/ and README describe this board; gerbers, drill, BOM, CPL regenerate identically
+  - Proof: two exports with identical checksums, see R8.04; read README against the board | Who: any agent | Today: **waiting for the layout** (README is rewritten, with its layout values marked TBF. Every file in `fab/` is of the old board: list at the end)
 - [ ] R8.12 WAIVERS.md complete: every changed limit has source, measured value and bring-up risk
+  - Proof: [WAIVERS.md](../WAIVERS.md); `tools/rescope/limits.py` | Who: any agent | Today: **waiting for the layout** (`limits.py` passes. The measured values must be taken again on the final board)
 - [ ] R8.13 Fresh sub-agent reruns everything on the release commit and passes every item
+  - Proof: report of a fresh agent with only the commit and the brief | Who: agent that did none of the work | Today: **waiting for the layout**
+- [ ] R8.14 All of it on one commit: from a clean checkout keep the copper, refill zones, rerun every check, export every fab file again.
+  - Proof: one script that runs all commands of this list and stops at the first failure, to be written | Who: any agent | Today: **missing** (`tools/check_design.py` covers the design gates, not the impedance table, part gaps, tests, firmware build or export)
+- [ ] R8.15 The whole test suite passes.
+  - Proof: `python -m pytest tools`, 0 failed | Who: any agent | Today: **waiting for the layout** (46 failed, 421 passed on 28 Dec on fab/sch-5v-followup. The failures come from the old board file)
+- [ ] R8.16 One pinned rea-hardware version, and check profiles that match it.
+  - Proof: version in `tools/check_design.py`; `tools/rescope/make_critical.py --check` | Who: any agent | Today: **missing** (pinned to v409. The profile for v410 and newer is on fab/sch-5v-gate410, not merged)
 
 ## R9 Order and bring-up (carry 09.x)
 - [ ] R9.01 (H) Prototype authorization and order
+  - Proof: written decision | Who: owner | Today: **waiting for the layout** (after R1 to R8)
 - [ ] R9.02 (H) Bring-up: rails, FEL, DRAM training, boot, HDMI, USB, Wi-Fi, stress test
+  - Proof: `firmware/BRINGUP.md`, results written down | Who: owner | Today: **waiting for the layout** (needs boards)
+
+## Files of old boards in `fab/`
+All six files are from 16 and 17 December 2026 and describe the ten-layer LPDDR4 board. Nothing has been deleted. None may be sent to a factory.
+
+| File | What it describes | To do |
+|---|---|---|
+| `tau-zero-rpi-clone-gerbers.zip` | 10 copper layers, 8 drill spans with blind and buried vias | Regenerate from the final board, with the impedance table (R1.07) |
+| `tau-zero-rpi-clone-bom.csv` | 59 lines with H9HCNNN8KUMLHR (LPDDR4), AP6256, SY6280 | Regenerate |
+| `tau-zero-rpi-clone-cpl.csv` | 176 placements of the old layout | Regenerate |
+| `tau-zero-rpi-clone.step` | 3D model of the old board, 32 MB | Regenerate, or publish it outside git |
+| `tau-zero-rpi-clone-schematic.pdf` | Old schematic with LPDDR4 and AP6256 | Regenerate. Possible now, since the schematic is current, and again if pins swap |
+| `QUOTE.md` | Estimate for a 10-layer HDI board, $704.07 for five | Remove, and replace it by the quote of R8.10 |
+
+Outside `fab/`: the pictures in `docs/images/` and `REVIEW.md` are of the old board too. README says so.

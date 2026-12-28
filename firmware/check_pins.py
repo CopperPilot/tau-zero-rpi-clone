@@ -16,7 +16,9 @@ with dtc, and checks pin by pin:
      the AXP313A step table), DRAM voltage window, pin-bank supplies;
   6. DDR3 wiring: every H616 DRAM ball goes to the same DRAM ball as in a working reference design;
   7. defconfig-implied pins (R_I2C PMIC bus, UART0 console, SPL SPI NOR and SD pins);
-  8. the power limits of the device tree: highest CPU clock 1008 MHz, shutdown at 105 C, GPU off.
+  8. the 5 V tree: every fixed regulator has the input its chip has on the board, and the accessory
+     pins of J1 and the 40-pin header are on the output of their limiter U9;
+  9. the power limits of the device tree: highest CPU clock 1008 MHz, shutdown at 105 C, GPU off.
 
 Exit status 0 only if every check passes. Warnings do not fail the run.
 """
@@ -443,11 +445,21 @@ DEDICATED = [
 
 # DT regulator-name -> schematic net it drives
 REG_NETS = {
-    "vcc-5v": "+5V", "vcc-3v3": "+3V3", "vcc3v3-io": "+3V3_VCC_IO", "vcc1v8": "+1V8",
+    "vcc-5v": "+5V", "vcc-5v1": "+5V1", "acc-5v": "ACC_5V", "vcc-3v3": "+3V3", "vcc3v3-io": "+3V3_VCC_IO", "vcc1v8": "+1V8",
     "vdd-gpu-sys": "+0V9_VDD_SYS", "vdd-cpu": "+0V9_VDD_CPU", "vdd-dram": "+1V35_VCC_DRAM",
     "usb1-vbus": "/Dual USB-C Power and Data, Status LEDs/USB1_VBUS",
     "hdmi-5v": "/Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/HDMI_5V",
 }
+# DT regulator-name -> chip, its input pin, its output pin (None: the output is behind an inductor)
+REG_CHIPS = {
+    "vcc-3v3": ("U3", ("4", "IN"), None),
+    "vcc-5v1": ("U8", ("10", "VIN"), ("6", "VOUT")),
+    "acc-5v": ("U9", ("B1", "VIN"), ("B2", "VOUT")),
+    "usb1-vbus": ("U4", ("B1", "VIN"), ("B2", "VOUT")),
+    "hdmi-5v": ("U5", ("B1", "VIN"), ("B2", "VOUT")),
+}
+# Every 5 V contact for accessories, all behind the limiter U9
+ACC_PINS = [("J1", "1"), ("J1", "12"), ("J1", "23"), ("DP40", "2"), ("DP40", "4")]
 # PMIC output pin -> DT regulator node name -> net
 PMIC_OUT = {"DCDC1": ("dcdc1", "+0V9_VDD_SYS"), "DCDC2": ("dcdc2", "+0V9_VDD_CPU"),
             "DCDC3": ("dcdc3", "+1V35_VCC_DRAM"), "ALDO1": ("aldo1", "+1V8"), "DLDO1": ("dldo1", "+3V3_VCC_IO")}
@@ -608,6 +620,21 @@ def check_dt(nl, dt, label, funcs):
             strings(r["node"].parent.parent.props.get("compatible", "")))
         if not parent_ok:
             fail("%s: regulator %r is not under the x-powers,axp313a node" % (label, nm))
+    # fixed regulators: same input and output net as the chip on the board
+    byid = {id(v["node"]): k for k, v in regs.items()}
+    for name, (ref, vin, vout) in REG_CHIPS.items():
+        if name not in regs:
+            continue    # already reported above
+        tgt = dt.ph.get((cells(regs[name]["node"].props.get("vin-supply", "")) or [None])[0])
+        src = byid.get(id(tgt)) if tgt is not None else None
+        ends = [("vin-supply", src, vin)] + ([("output", name, vout)] if vout else [])
+        bad = [(what, reg, pn, fn) for what, reg, (pn, fn) in ends
+               if reg is None or not nl.pin_on({REG_NETS.get(reg)}, ref, pn, fn)]
+        for what, reg, pn, fn in bad:
+            fail("%s: regulator %s %s is %s (net %s) but %s.%s (%s) is on %s" % (
+                label, name, what, reg, REG_NETS.get(reg), ref, pn, fn, nl.pins.get((ref, pn), ("nothing",))[0]))
+        if not bad:
+            ok("%s: regulator %s = %s, input net %s" % (label, name, ref, REG_NETS[src]))
     # pin-bank supplies
     pio = [n for n in dt.nodes if n.props.get("compatible") and "sun50i-h616-pinctrl" in " ".join(strings(n.props["compatible"]))]
     bank_pin = {"pc": "VCC_PC", "pf": "VCC_IO", "pg": "VCC_PG", "ph": "VCC_IO", "pi": "VCC_PI"}
@@ -651,6 +678,7 @@ def check_dt(nl, dt, label, funcs):
     supply(r"/bluetooth$", "vbat-supply", "UW1", [("9", "VBAT")], "AP6212 BT")
     supply(r"/bluetooth$", "vddio-supply", "UW1", [("22", "VDDIO")], "AP6212 BT")
     supply(r"phy@5100400$", "usb1_vbus-supply", "TYPEC2", [("A4B9", "VBUS"), ("B4A9", "VBUS")], "USB1")
+    # the netlist's pin name is "+5V"; the net is ACC_5V
     supply(r"phy@5100400$", "usb2_vbus-supply", "J1", [("1", "+5V"), ("12", "+5V"), ("23", "+5V")], "USB2 (FPC)")
     supply(r"phy@5100400$", "usb3_vbus-supply", "J1", [("1", "+5V"), ("12", "+5V"), ("23", "+5V")], "USB3 (FPC)")
     supply(r"hdmi-connector$", "hdmi-pwr-supply", "HDMI1", [("18", "+5V")], "HDMI")
@@ -696,6 +724,15 @@ def check_power(dt, label):
         fail("%s: the GPU is enabled. SYS and GPU can pass the 1.5 A of DCDC1, see firmware/BRINGUP.md section 9" % label)
     else:
         ok("%s: the GPU is off" % label)
+
+
+def check_accessory_5v(nl):
+    """J1 and the header may only have 5 V from the limiter U9, never from +5V or +5V1 directly."""
+    print("\n--- 5 V pins for accessories")
+    net = REG_NETS["acc-5v"]
+    for ref, pin in ACC_PINS:
+        got = nl.pins.get((ref, pin), ("nothing", ""))[0]
+        (ok if got == net else fail)("accessory 5 V: %s.%s is on %s%s" % (ref, pin, got, "" if got == net else ", expected %s" % net))
 
 
 def check_dedicated(nl):
@@ -919,6 +956,7 @@ def main():
         dt = DT(dtb, a.dtc)
         check_dt(nl, dt, os.path.basename(dtb), funcs)
         check_power(dt, os.path.basename(dtb))
+    check_accessory_5v(nl)
     check_dedicated(nl)
     check_ddr(nl, a.reference_ddr, None)
     check_defconfig(nl, a.defconfig, a.dot_config or a.defconfig, a.axp_spl)
