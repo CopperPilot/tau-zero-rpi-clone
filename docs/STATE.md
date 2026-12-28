@@ -83,6 +83,8 @@ Applied on branch fab/schematic. List and reasons: [electrical/CHANGES.md](fab/e
 
 - 28 Dec: **fab/checks2 (d798f77) reviewed: DO NOT MERGE**. Blockers: 0.25 mm assembly-pair floor is a chip-to-1206 value used for QFN/BGA (CS4, CP8, CW21 must move; CU4, CP27, CC8, LP1 must move unless a JLC source is found; LP2, LP3, LW1, CW22, CW25, CW20, RW20 accepted; U1-UD1 floor 1.98 mm); `limits.py` accepts waivers from the drafts table. Also `check_pins.py` passes with the GPU enabled and `limits.py` does not see some limit types. Sound: waiver 2, sources for rows 3-6, 8 and 9, the removed list (148 names), RE2 1.27k (2.30-2.96 A), firmware cap present in both built device trees. TOOL2 fixes these on fab/checks3, which merges as one branch after re-review; moves sent to M and D.
 
+- 28 Dec: checks2 review fixes pushed on fab/checks3 (9ab63f1), re-review running, NOT merged. Close-pair exceptions cut to 8; author's count of failing pairs: 42 of 50 on m1, 30 of 32 on d1. Limits baseline 662 -> 1162. Question put to the reviewer: is `limit_A` 2.507 -> 2.625 A (RE2 1.27k) a loosened limit?
+
 ## Schematic findings
 - Applied and merged: Y3 supply slowed with RW22 10k + CW27 1 uF on net WL_LPO_VCC (Epson fastest rise 1 ms/V, +3V3 gives 0.36); CW23 -> 22 uF 10 V C86295; Y3 and RE2 maker lands. Boards must re-sync these.
 - OPEN: 5 W load case fails at 150 mOhm (4.716 V against 4.75 V). A 1008 MHz / 0.95 V CPU cap passes by about 4 mV, but not with every load at peak. Needs a firmware cap (not implemented) and a decision on simultaneous loads.
