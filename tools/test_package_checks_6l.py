@@ -1,0 +1,211 @@
+"""tools/review_package.py: every check of an export must find a planted fault. No export is made here."""
+import copy
+from datetime import datetime, timezone
+import json
+from pathlib import Path
+import zipfile
+
+import pytest
+
+import review_package as rp
+
+SCH = rp.ROOT / "hardware" / f"{rp.SLUG}.kicad_sch"
+WHEN = datetime(2026, 12, 28, 10, 0, tzinfo=timezone.utc)
+PARTS = {"C1": ("100nF", "C_0201", "C1"), "C2": ("100nF", "C_0201", "C1"), "U1": ("H616", "BGA", "C9")}
+BOM = [{"Comment": "100nF", "Designator": "C1,C2", "Footprint": "C_0201", "LCSC Part #": "C1"},
+       {"Comment": "H616", "Designator": "U1", "Footprint": "BGA", "LCSC Part #": "C9"}]
+PLACES = {"C1": (120.0, -100.0, 90.0, "Top"), "C2": (121.0, -100.0, 0.0, "Bottom"), "U1": (140.0, -105.0, 270.0, "Top"), "TP1": (1.0, -1.0, 0.0, "Top")}
+
+
+def cpl():
+    return [{"Designator": r, "Mid X": f"{x:.4f}mm", "Mid Y": f"{y:.4f}mm", "Layer": f, "Rotation": f"{a:.1f}"}
+            for r, (x, y, a, f) in PLACES.items() if r != "TP1"]
+
+
+def test_bom_faults():
+    assert list(rp.bom_errors(BOM, PARTS)) == []
+
+    def bad(row, key, value):
+        rows = copy.deepcopy(BOM)
+        rows[row][key] = value
+        return list(rp.bom_errors(rows, PARTS))
+
+    assert "C2 is missing" in bad(0, "Designator", "C1")[0]
+    assert "C1 is 2 times" in bad(1, "Designator", "U1,C1")[-1]
+    assert "TP1 is not a fitted" in bad(1, "Designator", "U1,TP1")[0]
+    for key in ("LCSC Part #", "Footprint", "Comment"):
+        assert len(bad(1, key, "other")) == 1 and bad(1, key, "")
+    assert list(rp.bom_errors(BOM, {**PARTS, "U1": ("H616", "BGA", "")}))  # no code in the schematic is no match
+
+
+def test_cpl_faults():
+    assert list(rp.cpl_errors(cpl(), PARTS, PLACES, {})) == []
+    for key, value in {"Mid X": "120.0100mm", "Mid Y": "100.0000mm", "Layer": "Bottom", "Rotation": "270.0", "Designator": "TP1"}.items():
+        rows = cpl()
+        rows[0][key] = value
+        assert list(rp.cpl_errors(rows, PARTS, PLACES, {})), key
+    assert "missing" in next(rp.cpl_errors(cpl()[1:], PARTS, PLACES, {}))
+    assert "2 times" in next(rp.cpl_errors([*cpl(), cpl()[0]], PARTS, PLACES, {}))
+    assert list(rp.cpl_errors(cpl(), PARTS, PLACES, {"U1": 0}))  # the supplier's angle goes before that of KiCad
+
+
+def test_schematic_parts_are_those_to_fit():
+    parts = rp.schematic_parts(SCH)
+    assert len(parts) > 200 and parts["U1"][2] == "C5365289" and all(code for _, _, code in parts.values())
+    assert not [r for r in parts if r.startswith("TP")] and not {"CW28", "CW29"} & set(parts)
+
+
+def test_a_part_that_changed_its_face_or_is_unknown(tmp_path):
+    """The record is for one layout. The face comes from the board, any other difference stays an error."""
+    (tmp_path / "rea").mkdir()
+    pcb = rp.ROOT / "hardware" / f"{rp.SLUG}.kicad_pcb"
+    record = tmp_path / "rea" / f"{rp.SLUG}.jlc-pads.json"
+    item = json.loads((rp.ROOT / "rea" / record.name).read_text())["C190862"]
+    good = {"C190862": item}
+    record.write_text(json.dumps({"C190862": {**item, "bottom_refs": []}}))
+    angles, problems = rp.supplier_angles(tmp_path, pcb)
+    assert set(angles) == {"U61"} and not problems
+    for change in ({"lcsc": "C1"}, {"refs": ["U61", "U99"]}, {"pads": {**item["pads"], "1": [9.0, 9.0]}}):
+        record.write_text(json.dumps({"C190862": {**good["C190862"], **change}}))
+        angles, problems = rp.supplier_angles(tmp_path, pcb)
+        assert not angles and len(problems) == 1
+
+
+GERBER = b"%TF.CreationDate,2026-12-18T12:58:55+05:30*%\nG04 Created by KiCad (PCBNEW 10.0) date 2026-12-18 12:58:55*\nX1232026Y442020D01*\n" + b"X1Y1D02*\n" * 9
+DRILL = b"; DRILL file KiCad 10.0 date 2026-12-28T21:24:37\n; #@! TF.CreationDate,2026-12-28T21:24:37+05:30\n; #@! TF.FileFunction,Plated,1,6,PTH\n"
+
+
+@pytest.fixture
+def package(tmp_path):
+    gerbers = tmp_path / "gerbers"
+    gerbers.mkdir()
+    for name in rp.PLOTS:
+        (gerbers / name).write_bytes(DRILL.replace(b"PTH", b"NPTH") if "NPTH" in name else DRILL if name.endswith("drl") else GERBER)
+    rp.set_dates(gerbers, WHEN)
+    (gerbers / rp.TABLE).write_text("Layer Width Impedance\n" * 5)
+    archive = tmp_path / "a.zip"
+    rp.pack(archive, gerbers.iterdir(), WHEN)
+    return gerbers, archive
+
+
+def test_zip_faults(package):
+    gerbers, archive = package
+    assert list(rp.zip_errors(archive, gerbers)) == []
+
+    def bad(change):
+        files = {p.name: p.read_bytes() for p in gerbers.iterdir()}
+        change(files)
+        with zipfile.ZipFile(archive, "w") as z:
+            for name, data in files.items():
+                z.writestr(name, data)
+        return list(rp.zip_errors(archive, gerbers))
+
+    name = f"{rp.SLUG}-In2_Cu.g2"
+    assert "missing" in bad(lambda f: f.pop(name))[0]
+    assert "missing" in bad(lambda f: f.pop(rp.TABLE))[0]
+    assert "belong" in bad(lambda f: f.update({f"{rp.SLUG}-In5_Cu.g5": b"x" * 99}))[0]
+    assert "differs" in bad(lambda f: f.update({name: f[name] + b"X"}))[0]
+    drill = f"{rp.SLUG}-PTH.drl"
+    (gerbers / drill).write_bytes((gerbers / drill).read_bytes().replace(b"1,6,PTH", b"1,2,PTH"))
+    assert "through" in bad(lambda f: None)[0]
+    (gerbers / name).write_bytes(b"")
+    assert any("empty" in e for e in bad(lambda f: None))
+
+
+def test_only_dates_are_changed(package, tmp_path):
+    gerbers, _ = package
+    text = (gerbers / f"{rp.SLUG}-F_Cu.gtl").read_bytes()
+    assert text == GERBER.replace(b"2026-12-18T12:58:55+05:30", b"2026-12-28T10:00:00Z").replace(b"2026-12-18 12:58:55", b"2026-12-28T10:00:00Z")
+    lone = tmp_path / "lone"
+    lone.mkdir()
+    (lone / "x.gtl").write_bytes(b"X1Y1D01*")
+    with pytest.raises(ValueError):
+        rp.set_dates(lone, WHEN)
+
+
+def test_zips_do_not_depend_on_time_or_order(package, tmp_path):
+    gerbers, archive = package
+    (gerbers / f"{rp.SLUG}-F_Cu.gtl").touch()
+    rp.pack(tmp_path / "b.zip", reversed(sorted(gerbers.iterdir())), WHEN)
+    assert rp.sha(archive) == rp.sha(tmp_path / "b.zip")
+
+
+def test_different_exports_are_named(tmp_path):
+    for name in "ab":
+        (tmp_path / name).mkdir()
+        (tmp_path / name / "x.step").write_text("1")
+    assert rp.differences(tmp_path / "a", tmp_path / "b") == []
+    (tmp_path / "b/x.step").write_text("2")
+    (tmp_path / "b/y").write_text("2")
+    assert rp.differences(tmp_path / "a", tmp_path / "b") == ["x.step differs", "y differs"]
+
+
+def test_names_and_paths_are_found(tmp_path):
+    folder = tmp_path / "fab"
+    folder.mkdir()
+    (folder / "bom.csv").write_text("Comment\n100nF\n")
+    assert list(rp.privacy_errors(folder, {"jane.doe"})) == []
+    for text in ("by Jane.Doe", "/home/x/board", "see /media/disk/a", "C:\\Users\\x", "x.y@example.com"):
+        (folder / "bom.csv").write_text(text)
+        assert list(rp.privacy_errors(folder, {"jane.doe"})), text
+        (folder / "bom.csv").write_text("")
+        with zipfile.ZipFile(folder / "g.zip", "w") as z:
+            z.writestr("a.gbr", text)
+        assert list(rp.privacy_errors(folder, {"jane.doe"})), text
+        (folder / "g.zip").unlink()
+    words = rp.private_words()
+    assert words and all(len(w) > 3 for w in words)
+
+
+def test_a_stale_fill_and_moved_copper_are_told_apart(tmp_path):
+    text = '(kicad_pcb (segment (width {w})) (zone (net 1) (filled_polygon (layer "F.Cu") (pts (xy 0 {y})))))'
+    a, b = tmp_path / "a", tmp_path / "b"
+    a.write_text(text.format(w=1, y=1))
+    for w, y, want in ((1, 1, 0), (1, 2, 1), (2, 1, 1), (2, 2, 2)):
+        b.write_text(text.format(w=w, y=y))
+        assert len(list(rp.refill_changes(a, b))) == want
+
+
+def test_a_crash_or_a_failure_is_no_pass():
+    rep = rp.Report()
+    rep.run("fine", list)
+    rep.run("crash", lambda: 1 / 0)
+    rep.run("late crash", lambda: (1 // n for n in (1, 0)))
+    rep.add("found", ["x"])
+    assert rep.failed == ["crash", "late crash", "found"]
+
+
+def test_the_output_may_not_go_into_the_repository(tmp_path):
+    with pytest.raises(ValueError):
+        rp.build(rp.ROOT / "fab")
+    with pytest.raises(FileExistsError):
+        rp.build(tmp_path)
+
+
+STEP = """#1 = PRODUCT('a;#9','','',());
+#9 = MECHANICAL_DESIGN_GEOMETRIC_PRESENTATION_REPRESENTATION('',({items}),#2);
+{records}ENDSEC;
+END-ISO-10303-21;
+"""
+
+
+def step(faces, start=10):
+    """Colour records for {face: colour} in the order given, numbered as KiCad does."""
+    items, records, n = [], "", start
+    for face, colour in faces:
+        items.append(f"#{n}")
+        records += f"#{n} = STYLED_ITEM('color',\n  (#{n + 1}),#{face});\n#{n + 1} = COLOUR_RGB('',{colour});\n"
+        n += 2
+    return STEP.format(items=",".join(items), records=records)
+
+
+def test_the_order_of_step_colours_does_not_matter_but_their_content_does():
+    faces = [(3, "1.,0.,0."), (4, "0.,1.,0."), (5, "1.,0.,0.")]
+    one = rp.sort_step_styles(step(faces))
+    assert one == rp.sort_step_styles(step(faces[::-1])) == rp.sort_step_styles(one)
+    assert one.count("STYLED_ITEM(") == 3 and one.count("COLOUR_RGB(") == 2 and one.startswith("#1 = PRODUCT('a;#9'")
+    assert one != rp.sort_step_styles(step([(3, "1.,0.,0."), (4, "0.,1.,0."), (5, "0.,1.,0.")]))
+    assert one != rp.sort_step_styles(step([(3, "1.,0.,0."), (4, "0.,1.,0."), (6, "1.,0.,0.")]))
+    for broken in (step(faces).replace("ENDSEC", "garbage\nENDSEC"), step(faces).replace("MECHANICAL", "OTHER")):
+        with pytest.raises(ValueError):
+            rp.sort_step_styles(broken)
