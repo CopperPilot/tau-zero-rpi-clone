@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 AUDITS = [["power_screen.py"], ["check_pinmaps.py"], ["check_hdmi_lands.py", "hardware"], ["rescope/make_critical.py", "--check"],
           ["rescope/limits.py"], ["rescope/load_floors.py"], ["rescope/j1_case.py"], ["rescope/rail_case.py"],
           ["rescope/process_checks.py"], ["rescope/ddr_limits.py"], ["rescope/same_net.py"], ["rescope/antenna.py"],
-          ["rescope/fb_clearance.py"]]
+           ["rescope/fb_clearance.py"], ["rescope/bulk_place.py"]]
 MEASURED = {"inputs_sha256", "filled_reference", "dc_drop", "feedback", "protection", "land_patterns", "package_keepouts", "mlcc",
             "line_sections", "rf_path", "clock_paths", "startup", "load_line", "spacing", "ddr", "decoupling", "usb", "high_speed",
             "h616", "packages", "pin_tables", "plane_paths", "local_power", "clamps", "checklist"}

@@ -1,0 +1,258 @@
+"""Start-up and fault behaviour of the 5 V tree, simulated with the ngspice library that KiCad installs.
+
+No maker's models: each part is a behavioural source built from data sheet numbers (listed in PARTS). It answers what the rails and the plug
+current do in the millisecond range. It does not show ringing, loop stability or anything inside the SoC. The result is a calculation, not a measurement.
+
+    python3 tools/rescope/startup_sim.py [--library /path/to/libngspice.so.0] [--json out.json]
+"""
+import argparse
+import ctypes
+import ctypes.util
+import json
+
+PARTS = {
+    "U6 slew": "TPS25947 (SLVSFC9C, May 2026) p12 0.5 V/ms (2.7 V in) and 0.61 (12 V) with 3.3 nF, typical; p11 dVdt current 0.81/2.21/3.82 uA for the spread",
+    "U6 limit": "2.299 A lowest, 2.964 highest (tools/rescope/five_volt.py); on-resistance 28.2 typical, 45 mOhm highest (p9). Foldback under 1.9 V out is left out",
+    "U8": "TPS63802 p6: starts at 3.83 to 4.32 V on +5V, limit rises in 224 us; 2.6 A out at 4.3 V in is an estimate; 90 % efficiency assumed",
+    "U9": "TPS22950 p6, p7: 34 mOhm typical, limit 0.545 to 0.99 A after 5 us, 600 us rise",
+    "U3": "SY8089 p4: 1.2 ms soft start; 90 % assumed",
+    "PMIC": "Constant power from the time the rails are up. Order and time are not published: 2 ms after 3.5 V on +5V, rising in 1 ms, assumed",
+    "CP26": "150 uF, 0.5 Ohm (T490B157M010ATE500)",
+    "U4": "the same part as U9, on when a cable is attached (TPS22950 SLVSFJ2B p6, p7)",
+    "Droop": "Load: 10 uF beside 44 Ohm, USB 2.0 7.2.4.1. Lag of U8 2 us, set so that a step of 0.1 to 1 A dips 0.2 V as in TPS63802 p25; 4 us as the bad case. "
+             "Two contacts of 30 mOhm and 20 nH, or a 1 m cable with 0.46 Ohm and 1 uH more: assumed",
+}
+
+# Farad. Nominal values for the inrush, bias-corrected ones for the dips (TABLES.md section 2b).
+NOMINAL = dict(bus=10e-6, five=94e-6, bulk=150e-6, u8=96e-6, u3=143e-6)
+BIASED = dict(bus=4.7e-6, five=37.4e-6, bulk=120e-6, u8=25e-6, u3=54e-6)
+
+# Watt, at the input of the converters: 5.77 W useful at 80 % (CHANGES.md). A: TYPEC2 0.5 A and HDMI 0.061 A.
+PEAK = dict(core=(5.77 - 1.88) / .8, three=1.88 / .8, u8_load=.561)
+IDLE = dict(core=1.0, three=.3, u8_load=.0055)
+
+
+class Complex(ctypes.Structure):
+    _fields_ = [("re", ctypes.c_double), ("im", ctypes.c_double)]
+
+
+class Vector(ctypes.Structure):
+    _fields_ = [("name", ctypes.c_char_p), ("type", ctypes.c_int), ("flags", ctypes.c_short), ("real", ctypes.POINTER(ctypes.c_double)),
+                ("comp", ctypes.POINTER(Complex)), ("length", ctypes.c_int)]
+
+
+class Spice:
+    def __init__(self, library=None):
+        self.lib = ctypes.CDLL(library or ctypes.util.find_library("ngspice") or "libngspice.so.0")
+        self.lib.ngGet_Vec_Info.restype = ctypes.POINTER(Vector)
+        text = ctypes.CFUNCTYPE(ctypes.c_int, ctypes.c_char_p, ctypes.c_int, ctypes.c_void_p)
+        leave = ctypes.CFUNCTYPE(ctypes.c_int, ctypes.c_int, ctypes.c_bool, ctypes.c_bool, ctypes.c_int, ctypes.c_void_p)
+        self.log = []
+        self.keep = (text(lambda s, i, p: self.log.append(s.decode(errors="replace")) or 0), text(lambda s, i, p: 0), leave(lambda *a: 0))
+        self.lib.ngSpice_Init(self.keep[0], self.keep[1], self.keep[2], None, None, None, None)
+
+    def run(self, deck, names):
+        self.log.clear()
+        lines = [x.encode() for x in deck.strip().splitlines()]
+        array = (ctypes.c_char_p * (len(lines) + 1))(*lines, None)
+        if self.lib.ngSpice_Circ(array) or self.lib.ngSpice_Command(b"run"):
+            raise RuntimeError("\n".join(self.log[-15:]))
+        out = {}
+        for name in names:
+            v = self.lib.ngGet_Vec_Info(name.encode())
+            if not v or not v.contents.length:
+                raise RuntimeError(f"{name}: " + "\n".join(self.log[-15:]))
+            out[name] = v.contents.real[:v.contents.length]
+        self.lib.ngSpice_Command(b"destroy all")
+        self.lib.ngSpice_Command(b"remcirc")
+        return out
+
+
+def deck(volt=5.0, path=.105, slew=.55, limit=2.63, ron=.0282, c=NOMINAL, load=IDLE, accessory_uF=0, accessory_A=0, u8_start=4.32,
+         peak=None, peak_ms=20, short_ms=None, u9_limit=.764, u8_max=2.6, unplug_ms=None, end_ms=40, extra=""):
+    """All loads are drawn only while the supply of their converter is high enough."""
+    fault = short_ms if short_ms is not None else end_ms * 10
+    peak = peak or load
+    step = {k: f"({load[k]}+v(w)*{peak[k] - load[k]})" for k in load}
+    source = f"pwl(0 0 0.1m 0 0.11m {volt} {unplug_ms}m {volt} {unplug_ms + .001}m 0)" if unplug_ms else f"pwl(0 0 0.1m 0 0.11m {volt})"
+    return f"""* 5 V tree
+Vs s 0 {source}
+Bplug s p I=max(0,min(50,(v(s)-v(p))/{path}))
+Vplug p bus 0
+C5 bus 0 {c['bus']} ic=0
+* U6. Node g is the slew-limited reference. The switch blocks reverse current
+Bg 0 g I=(v(bus)>2.64 && v(g)<v(bus)+0.3)?{slew * 1e3}*1u:0
+Cg g 0 1u ic=0
+Rg g 0 1g
+Bef bus five I=min({limit},max(0,(min(v(g),v(bus))-v(five))/{ron}))
+Cfive five 0 {c['five']} ic=0
+Rbulk five bulk 0.5
+Cbulk bulk 0 {c['bulk']} ic=0
+Rleak five 0 100k
+* PMIC and U3: state ramps, then constant power
+* w: 0 with the SoC in reset, 1 with every load at its peak
+Vw w 0 pwl(0 0 {peak_ms}m 0 {peak_ms + 1}m 1)
+Bt 0 t I=(v(five)>3.5 && v(t)<4)?1000*1u:((v(five)<2.6 && v(t)>0.01)?-0.1:0)
+Ct t 0 1u ic=0
+Rt t 0 1g
+Bcore five 0 I=(v(five)>2.6)?min(1,max(0,v(t)-2))*{step['core']}/max(v(five),2.6):0
+Bthree five 0 I=(v(five)>2.7)?(min(1,max(0,(v(t)-2.5)/1.2))*{step['three']}+((v(t)>2.5 && v(t)<3.7)?{c['u3']}*3.318*3.318/1.2m*min(1,max(0,(v(t)-2.5)/1.2))/0.9:0))/max(v(five),2.7):0
+* U8
+Bs8 0 s8 I=((v(five)>{u8_start} || (v(s8)>0.02 && v(five)>3.47)) && v(s8)<1)?1/224u*1u:((v(five)<3.47 && v(s8)>0.001)?-0.1:0)
+Cs8 s8 0 1u ic=0
+Rs8 s8 0 1g
+B8 0 eight I=(v(s8)>0.001)?min({u8_max}*v(s8),max(0,(5.045-v(eight))*40)):0
+B8in five 0 I=(v(s8)>0.001)?min({u8_max}*v(s8),max(0,(5.045-v(eight))*40))*max(v(eight),0.3)/0.9/max(v(five),3.47):0
+C8 eight 0 {c['u8']} ic=0
+Bload eight 0 I=(v(eight)>4)?{step['u8_load']}:0
+* U9 and what hangs on J1 and DP40. The limit is off for 5 us after the short
+Bs9 0 s9 I=(v(eight)>1.8 && v(s9)<1)?1/600u*1u:0
+Cs9 s9 0 1u ic=0
+Rs9 s9 0 1g
+Vf f 0 pwl(0 0 {fault}m 0 {fault + .0001}m 1)
+Vh h 0 pwl(0 0 {fault}m 0 {fault + .0001}m 1 {fault + .005}m 1 {fault + .0051}m 0)
+B9 eight acc I=min((v(h)>0.5)?200:{u9_limit},max(0,(min(v(eight),5.2*v(s9))-v(acc))/0.034))
+Cacc acc 0 {4.6e-6 + accessory_uF * 1e-6} ic=0
+Bacc acc 0 I=(v(acc)>1)?{accessory_A}:0
+Bshort acc 0 I=(v(f)>0.5)?v(acc)/0.02:0
+{extra}
+.options reltol=1e-3 abstol=1e-7 method=gear
+.tran 2u {end_ms}m 0 5u uic
+.end"""
+
+
+def attach(limit=.99, port_uF=0, device_uF=10, device_A=.5):
+    """U4 turns on at 30 ms, with a capacitor behind it and a device that starts at 4 V. For the argument extra of deck()."""
+    return f"""Vat at 0 pwl(0 0 30m 0 30.001m 1)
+Bs4 0 s4 I=(v(at)>0.5 && v(s4)<1)?1/600u*1u:0
+Cs4 s4 0 1u ic=0
+Rs4 s4 0 1g
+B4 eight usb I=min({limit},max(0,(min(v(eight),5.2*v(s4))-v(usb))/0.034))
+Cusb usb 0 {(.1 + port_uF + device_uF) * 1e-6} ic=0
+Bdev usb 0 I=(v(usb)>4)?{device_A}:0
+Rdev usb 0 1k"""
+
+
+CABLE = {"plugged in directly": (.06, 20e-9), "1 m cable": (.524, 1e-6)}
+
+
+def droop(spice, cable, lag=4e-6, bulk_uF=0, esr=.035, at_port=False, load="usb"):
+    """The test load of USB 2.0 7.2.4.1 on TYPEC2 while VBUS is already on. Returns (dip of +5V1 in V, time in us that it is over 330 mV).
+    +5V1 has 8.2 uF left of its ceramics. U4 passes everything for 5 us and holds its highest limit then. load="step": U8 alone, 0.1 to 1 A."""
+    volt, c, idle = 4.95, 8.2e-6, .061 if load == "usb" else .1
+    ohm, henry = CABLE[cable]
+    bulk = f"Rb {'u' if at_port else 'e'} b {esr}\nCb b 0 {bulk_uF * 1e-6} ic={volt}" if bulk_uF else ""
+    device = (f"Bd u x I=v(s)*(v(u)-v(x))/0.001\nRx x y {ohm}\nLx y d {henry} ic=0\nCd d 0 10u ic=0\nRd d 0 44\nRo x 0 1meg"
+              if load == "usb" else "Bd e 0 I=v(s)*0.9")
+    gain = c / lag
+    d = spice.run(f"""* droop of +5V1
+* U8: proportional and integral part, one lag, 2.6 A at most
+Bi 0 i I=(v(ic)<2.6 || v(e)>{volt})?{gain / (4 * lag)}*({volt}-v(e))*1e-3:0
+Ci i 0 1m ic={idle}
+Ri i 0 1g
+Bc 0 ic I=min(2.6,max(0,v(i)+({volt}-v(e))*{gain}))
+Rc ic 0 1
+Cl ic 0 {lag / 2} ic={idle}
+B8 0 e I=v(ic)
+C8 e 0 {c} ic={volt}
+Bb e 0 I={idle}
+{bulk}
+Vh h 0 pwl(0 0 0.02m 0 0.0201m 1 0.025m 1 0.0251m 0)
+B4 e u I=min((v(h)>0.5)?200:0.99,max(0,(v(e)-v(u))/0.034))
+Cu u 0 0.1u ic={volt}
+Ru u 0 1meg
+Vs s 0 pwl(0 0 0.02m 0 0.02001m 1)
+{device}
+.options reltol=1e-3 method=gear
+.tran 0.02u 0.4m 0 0.02u uic
+.end""", ("time", "e"))
+    rows = [(t, v) for t, v in zip(d["time"], d["e"]) if t > 19e-6]
+    return round(volt - min(v for t, v in rows), 2), round(1e6 * sum(b[0] - a[0] for a, b in zip(rows, rows[1:]) if a[1] < volt - .33), 1)
+
+
+def analyse(d, start=0.0, floor_from=None):
+    t = d["time"]
+    inside = [i for i, x in enumerate(t) if x >= start]
+    floor = [i for i, x in enumerate(t) if x >= (floor_from if floor_from is not None else start)]
+    up = next((t[i] for i in range(len(t)) if d["five"][i] >= .95 * max(d["five"])), None)
+    return dict(plug_peak_A=round(max(d["vplug#branch"][i] for i in inside), 3), five_min_V=round(min(d["five"][i] for i in floor), 3),
+                five_end_V=round(d["five"][-1], 3), eight_min_V=round(min(d["eight"][i] for i in floor), 3), eight_end_V=round(d["eight"][-1], 3),
+                acc_end_V=round(d["acc"][-1], 3), five_up_ms=round(up * 1e3, 1))
+
+
+# 4.845 V is meant at the plug, so only contacts and board copper (36 mOhm) follow. The other cases start at the source, with a 69 mOhm cable.
+LOW = dict(volt=4.845, path=.036, ron=.045, limit=2.299)
+
+
+def part(x):
+    """Loads between idle (0) and the peak (1)."""
+    return {k: IDLE[k] + x * (PEAK[k] - IDLE[k]) for k in PEAK}
+
+
+FAST, SLOW = .61 * 3.82 / 2.21, .5 * .81 / 2.21
+# Name: (arguments of deck, time from which the plug current and the dips are read)
+CASES = {
+    "start, nominal": (dict(), 1e-3),
+    "start, fastest slew, 5.355 V, capacitors +20 %": (dict(volt=5.355, slew=FAST, c={k: v * 1.2 for k, v in NOMINAL.items()}, u8_start=3.83), 1e-3),
+    "start, slowest slew": (dict(slew=SLOW, end_ms=60), 1e-3),
+    "start, accessory with 100 uF and 0.52 A": (dict(accessory_uF=100, accessory_A=.52, u9_limit=.545), 1e-3),
+    "start, then every load to its peak at 20 ms, 4.845 V, lowest limit": (dict(LOW, peak=PEAK), 1e-3),
+    "start with every load at its peak from the first moment, 4.845 V, lowest limit (cannot happen: the SoC is in reset)": (dict(LOW, load=PEAK), 1e-3),
+    "short on J1, board idle": (dict(short_ms=30, c=BIASED, u9_limit=.99), 30e-3),
+    "short on J1, board at its peak, 4.845 V, lowest limit": (dict(LOW, peak=PEAK, short_ms=30, c=BIASED, u9_limit=.99), 30e-3),
+    "short on J1, board at its peak, 5.1 V, nominal limits": (dict(volt=5.1, peak=PEAK, short_ms=30, c=BIASED), 30e-3),
+    "short on J1, board at 60 % of its peak, 5.1 V, nominal limits": (dict(volt=5.1, peak=part(.6), short_ms=30, c=BIASED), 30e-3),
+    "short on J1, board at 40 % of its peak, 4.845 V, lowest limit": (dict(LOW, peak=part(.4), short_ms=30, c=BIASED, u9_limit=.99), 30e-3),
+    # C212682 is 150 uF +/-20 %. The loads before it are those of the board without the 0.5 A of TYPEC2
+    **{f"device attached to TYPEC2, {k}, board at {x:.0%} of its peak, 4.845 V, lowest limit": (
+        dict(LOW, peak=dict(part(x), u8_load=.061), c=BIASED, extra=attach(port_uF=uF)), 30e-3)
+       for k, uF in (("as it is", 0), ("180 uF behind U4", 180)) for x in (.6, 1)},
+    "plug pulled, board at its peak": (dict(peak=PEAK, c=BIASED, unplug_ms=30, end_ms=32), 30e-3),
+    "plug pulled, board idle": (dict(c=BIASED, unplug_ms=30, end_ms=36), 30e-3),
+}
+
+
+DROOP = {"as it is": {}, "120 uF, 35 mOhm on +5V1": dict(bulk_uF=120), "120 uF, 35 mOhm behind U4": dict(bulk_uF=120, at_port=True)}
+
+
+def solve(spice, name):
+    kwargs, start = CASES[name]
+    d = spice.run(deck(**kwargs), ("time", "five", "eight", "acc", "vplug#branch"))
+    if start < 5e-3:
+        out = analyse(d, start, floor_from=max(d["time"]) - 2e-3)
+        rows = [(x, v, i) for x, v, i in zip(d["time"], d["five"], d["vplug#branch"]) if x >= start]
+        up = out["five_up_ms"] / 1e3
+        out["ramp_A"] = round(max(i for x, v, i in rows if v < 3.4 and x < up), 3)
+        out["dip_V"] = round(min(v for x, v, i in rows if x > up), 3)
+        out["over_2A_ms"] = round(1e3 * sum(b[0] - a[0] for a, b in zip(rows, rows[1:]) if a[2] > 2), 2)
+        out["after_peak_min_V"] = round(min(v for x, v in zip(d["time"], d["five"]) if x > 15e-3), 3) if kwargs.get("peak") else None
+        return out
+    out = analyse(d, start)
+    out["below_3V47_after_ms"] = next((round((x - start) * 1e3, 2) for x, v in zip(d["time"], d["five"]) if x >= start and v < 3.47), None)
+    out["eight_back_ms"] = None
+    low = [x for x, v in zip(d["time"], d["eight"]) if x >= start and v < 4.75]
+    if low:
+        out["eight_back_ms"] = round((low[-1] - start) * 1e3, 2) if d["eight"][-1] >= 4.75 else "never"
+    return out
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--library")
+    parser.add_argument("--json")
+    args = parser.parse_args()
+    spice = Spice(args.library)
+    result = {name: solve(spice, name) for name in CASES}
+    for name, row in result.items():
+        print(name + ": " + ", ".join(f"{k} {v}" for k, v in row.items()))
+    for cable in CABLE:
+        for name, kw in DROOP.items():
+            got = [droop(spice, cable, lag, **kw) for lag in (2e-6, 4e-6)]
+            print(f"USB hot-plug, {cable}, {name}: dip {got[0][0]} to {got[1][0]} V, over 330 mV for {got[0][1]} to {got[1][1]} us")
+    if args.json:
+        with open(args.json, "w") as f:
+            json.dump(dict(parts=PARTS, cases=result), f, indent=1)
+
+
+if __name__ == "__main__":
+    main()

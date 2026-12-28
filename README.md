@@ -55,6 +55,9 @@ TYPEC2, J1 and the header share one budget, 5 V and 3.3 V pins together. It is *
 
 - 1 A counts as 5.7 W on TYPEC2 or on a 5 V pin, and as 4.3 W on a 3.3 V pin. A 0.5 A USB device on TYPEC2 therefore uses the whole 2.9 W.
 - **The board does not enforce this budget.** Above it the input eFuse can trip: the whole board resets, and a write to the SD card may be lost.
+- **The 3.3 V pins of J1 and the header together: at most 0.17 A** (0.73 W of the budget), in air up to 50 °C. More can overheat the 3.3 V converter. Calculated, not measured.
+- **A short on an accessory can reset the board** while it is busy. No part of the board is overloaded by it, but a write to the SD card may be lost.
+- A USB device that is plugged in behind an adapter which is already on TYPEC2 can interrupt the 5 V of HDMI, J1 and the header for some 10 µs. Plug the device into the adapter first.
 - J1 cannot supply two USB ports at 500 mA each. Use a hub with its own supply, which must not feed power back.
 - The budget assumes copper losses that the final layout has to meet. Confirmed on the final copper: TBF.
 
@@ -62,7 +65,9 @@ Examples and reasons: [firmware/BRINGUP.md](firmware/BRINGUP.md), "FPC connector
 
 ### Heat
 
-By our model a sustained full load is not possible in still air without a heatsink on the SoC. The firmware slows the CPU from 60 °C and shuts down at 105 °C. Real temperatures: to be measured.
+Whether the board can run at full load for a long time without a heatsink is not known. The firmware limits the clock to 1008 MHz and shuts down at 105 °C. Slowing down from 70 °C is written but not merged yet.
+A similar board (MangoPi MQ Quad) reaches about 80 °C at 1.0 to 1.2 GHz without cooling in a 24 °C room. For 1008 MHz without slowing down in 40 °C air we estimate a heatsink of at most 24 °C/W, or a fan when radio and HDMI are in use too.
+Real temperatures: to be measured.
 
 ## J1, 24-contact ribbon connector
 

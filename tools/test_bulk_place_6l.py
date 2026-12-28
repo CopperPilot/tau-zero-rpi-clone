@@ -1,0 +1,95 @@
+"""C53 and C54 must sit at the SoC: a short way in copper to a ball, longer to the inductor, and their own GND via."""
+from types import SimpleNamespace
+
+import pytest
+from shapely import box
+
+from rea_hardware.routing import Pad, Track, Via
+from rescope import bulk_place as bp
+
+NET, LAYERS = "+0V9_VDD_CPU", ["F.Cu", "In1.Cu", "B.Cu"]
+
+
+def pad(ref, num, net, x, y, size=.8):
+    return Pad(ref, num, net, x, y, size, size, 0, "rect", "smd", ["B.Cu"])
+
+
+def board(cap_x=3., ground=((3., 2.6),), extra=(), tracks=()):
+    """Ball at x = 0, inductor at x = 12. The capacitor between them on the same pour."""
+    pads = [pad("U1", "H8", NET, 0, 0, .4), pad("LP2", "2", NET, 12, 0), pad("C53", "1", NET, cap_x, 0), pad("C53", "2", "GND", cap_x, 1.6), *extra]
+    return SimpleNamespace(pads=pads, tracks=list(tracks), vias=[Via("GND", x, y, .35, .15) for x, y in ground], copper=LAYERS,
+                           span=lambda v: LAYERS)
+
+
+WHOLE = [("B.Cu", NET, box(-1, -1, 13, 1), ""), ("B.Cu", "GND", box(-1, 1.1, 13, 4), "")]
+
+
+def problems(b, fills=WHOLE):
+    return bp.check(b, fills, {"C53": (NET, "LP2.2")})[1]
+
+
+def test_a_near_capacitor_passes():
+    rows, bad = bp.check(board(), WHOLE, {"C53": (NET, "LP2.2")})
+    assert not bad and rows["C53"]["ball"] == "U1.H8"
+    assert rows["C53"]["ball_mm"] == pytest.approx(3, rel=.03) and rows["C53"]["inductor_mm"] == pytest.approx(9, rel=.03)
+    assert rows["C53"]["via_mm"] == pytest.approx(1)
+
+
+@pytest.mark.parametrize("x, words", [(5.4, "over 5.0 mm"), (7., "not nearer to the SoC")])
+def test_too_far(x, words):
+    assert any(words in p for p in problems(board(x, ground=((x, 2.5),))))
+
+
+def test_a_detour_counts_as_it_runs():
+    """A slot between ball and capacitor: 3 mm as the crow flies, more in copper."""
+    cut = WHOLE[0][2].difference(box(1.4, -1, 1.6, .8))
+    wide = cut.union(box(-1, .9, 13, 1.05))
+    straight = bp.check(board(), WHOLE, {"C53": (NET, "LP2.2")})[0]["C53"]["ball_mm"]
+    assert bp.check(board(), [("B.Cu", NET, wide, "")] + WHOLE[1:], {"C53": (NET, "LP2.2")})[0]["C53"]["ball_mm"] > straight + .3
+
+
+def test_islands_are_not_joined():
+    split = [("B.Cu", NET, box(-1, -1, 1.4, 1), ""), ("B.Cu", NET, box(1.6, -1, 13, 1), ""), WHOLE[1]]
+    assert any("no copper" in p for p in problems(board(), split))
+    # a track over the gap joins them again
+    assert not problems(board(tracks=[Track(NET, "B.Cu", .3, (1, 0), (2, 0))]), split)
+
+
+def test_another_net_does_not_join():
+    split = [("B.Cu", NET, box(-1, -1, 1.4, 1), ""), ("B.Cu", "GND", box(1.4, -1, 1.6, 1), ""), ("B.Cu", NET, box(1.6, -1, 13, 1), ""), WHOLE[1]]
+    assert any("no copper" in p for p in problems(board(), split))
+
+
+def test_the_way_may_change_the_layer_only_at_a_via():
+    split = [("B.Cu", NET, box(-1, -1, 1.4, 1), ""), ("B.Cu", NET, box(1.6, -1, 13, 1), ""), ("In1.Cu", NET, box(-1, -1, 13, 1), ""), WHOLE[1]]
+    assert any("no copper" in p for p in problems(board(), split))
+    b = board()
+    b.vias += [Via(NET, 1, 0, .35, .15), Via(NET, 2, 0, .35, .15)]
+    assert not problems(b, split)
+
+
+@pytest.mark.parametrize("ground", [(), ((3., 2.75),)])
+def test_the_ground_via_is_missing_or_far(ground):
+    assert any("GND via" in p for p in problems(board(ground=ground)))
+
+
+def test_the_ground_via_of_another_part_does_not_count():
+    other = pad("C9", "2", "GND", 3., 3.1)
+    assert any("GND via" in p for p in problems(board(extra=(other,))))
+
+
+def test_a_missing_part_or_a_wrong_net_fails():
+    b = board()
+    b.pads = [p for p in b.pads if p.ref != "C53"]
+    assert any("C53" in p for p in problems(b))
+    b = board()
+    b.pads[2].net = "+1V8"
+    assert problems(b)
+
+
+def test_the_two_parts_of_this_board():
+    from rescope.make_critical import ROOT, STEM, Design
+    net = Design(ROOT / f"hardware/{STEM}.kicad_sch").net
+    assert set(bp.PARTS) == {"C53", "C54"}
+    for ref, (rail, inductor) in bp.PARTS.items():
+        assert net[f"{ref}.1"] == net[inductor] == rail and net[f"{ref}.2"] == "GND"
