@@ -170,7 +170,7 @@ def test_a_mostly_uncoupled_pair_gets_a_row_per_track(tmp_path):
     assert row[2] == "L2 (In1.Cu) + L4 (In3.Cu)" and row[4:6] == ["0.1200", "-"] and row[7] == "45 ohm"
     assert row[8] == "20.250, -10.000" and row[9] == "41.7"  # 19.5 on U_DP, 2.73 + 19.5 on U_DM
     assert not any("differential" in k for k in rows) and re.search(rf"^ +{row[0]}  U_DP, U_DM$", text, re.M)
-    assert "half of a pair: " in text and "do not run side by side" not in text
+    assert "Half of a pair: " in text and "do not run side by side" not in text
 
 
 def test_each_width_of_an_uncoupled_pair_has_its_own_row(tmp_path):
@@ -215,7 +215,7 @@ def test_a_row_outside_the_tolerance_stops_it(tmp_path, monkeypatch, capsys):
     bad = board(tmp_path, dq=.2)
     code, said = run(monkeypatch, capsys, bad, out, "--zip", str(z))
     assert code and "1 row outside" in code and "B.Cu" in code
-    assert len(re.findall("OUTSIDE the tolerance", said)) == 1 and "about" in said
+    assert len(re.findall("OUTSIDE the tolerance", code)) == 1 and "about" in code
     assert not out.exists() and zipfile.ZipFile(z).namelist() == ["b-F_Cu.gtl"]
     # A draft is written, but it does not pass either.
     code, said = run(monkeypatch, capsys, bad, out, "--draft")
@@ -223,9 +223,9 @@ def test_a_row_outside_the_tolerance_stops_it(tmp_path, monkeypatch, capsys):
 
 
 def test_an_uncoupled_pair_is_judged_by_half_its_target(tmp_path, monkeypatch, capsys):
-    narrow = [s.replace("(width 0.12)", "(width 0.06)") if "In2.Cu" in s else s for s in pair(.5)]
-    code, said = run(monkeypatch, capsys, board(tmp_path, tracks=narrow), tmp_path / "t.txt")
-    assert code and re.search(r"In2.Cu +single-ended, half of a pair 0.0600 / -: about .* target 45, OUTSIDE", said)
+    narrow = [s.replace("(width 0.12)", "(width 0.09)") if "In2.Cu" in s else s for s in pair(.5)]
+    code, _ = run(monkeypatch, capsys, board(tmp_path, tracks=narrow), tmp_path / "t.txt")
+    assert code and re.search(r"In2.Cu +single-ended, half of a pair 0.0900 / -: about .* target 45, OUTSIDE", code)
 
 
 def test_a_stack_other_than_the_spec_stops_it(tmp_path):

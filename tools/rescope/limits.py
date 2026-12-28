@@ -113,6 +113,9 @@ def flatten(profile, process, ddr_rules, old=False):
     out.add("dc_drop.copper_C", case["copper_C"], "min")
     out.add("dc_drop.wall_um", case["wall_um"], "max")
     out.add("dc_drop.role", case["role"], "equal")
+    # Contacts that the DC model joins without copper. One row for the board: a tie on any rail hides the drop between its pins.
+    ties = [sorted(group) for rail in profile["dc_drop"]["rails"].values() for group in rail.get("equipotential", [])]
+    out.add("dc_drop.equipotential", sorted(ties), "equal")
     for b in case["budgets"]:
         out.add(f"dc_drop.{LOADS.get(b['name'], b['name'])}.available_mV", round(b["available_mV"], 3), "max")
     c = profile["clock_paths"]["WL_LPO"]
