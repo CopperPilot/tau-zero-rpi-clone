@@ -2,11 +2,11 @@
 Orchestrator workspace: `/media/NG/tau-fab/` (AGENT.md = sub-agent context, one directory per experiment, `rea/` = pinned pipeline worktree).
 Fallback tag: `fallback-84fc3205` (board A).
 
-## Current best (27 Dec 23:11, opens and DRC only; scored by the orchestrator on copies)
+## Current best (updated 28 Dec 07:45, opens and DRC only; scored by the orchestrator on copies)
 | Board | Open | DRC errors | Notes |
 |---|---|---|---|
 | D `d1/best` 23:11 | **14** (other 13, HDMI 1) | 0 | old schematic, 3313 stackup; about 9 are dropped-feature balls (agent's count); board.ddr 57 at 18 open (agent) |
-| D synced `d1/best_sync` 01:06 | 47 (power 7, HDMI 2, USB 1, DDR 1, other 36) | 0 | **new schematic + 1080A**, all parts on the board (agent). Earlier gates: board.ddr 14, board.high_speed 10. USB vias 3-6 per line (limit 2). Header pin swaps need schematic + firmware edits and a boot-pin check (PC1/PC10/PC14) |
+| D synced `d1/best_sync` 28 Dec 07:06 (md5 4e69eee9) | **30** (power 3, DDR 1, other 26; HDMI, USB, SD 0) | 0 | new schematic + 1080A. Was 47 at 01:06. By the agent's notes: all USB lines 2 vias; M's DDR redraw copied on a working board, not in this file yet. Part-gap moves and gates still to do |
 | M `m1/best2` 23:15 | 35 (power 5, SD 3, HDMI 1 = SCL, other 26) | 0 | rebuilt base, 1080A widths; antenna window clear, CPU neck fixed; board.ddr 10 (agent); 640e13b schematic not synced yet. The earlier 48-open save, with all critical nets closed, is in `m1/best2/prev_48open` |
 | A 84fc3205 | 22 | 0 | table below |
 
@@ -86,6 +86,8 @@ Applied on branch fab/schematic. List and reasons: [electrical/CHANGES.md](fab/e
 - 28 Dec: checks2 review fixes pushed on fab/checks3 (9ab63f1), re-review running, NOT merged. Close-pair exceptions cut to 8; author's count of failing pairs: 42 of 50 on m1, 30 of 32 on d1. Limits baseline 662 -> 1162. Question put to the reviewer: is `limit_A` 2.507 -> 2.625 A (RE2 1.27k) a loosened limit?
 
 - 28 Dec: **part gaps** (replaces the eight close-pair exceptions and the 0.25 mm floor, which has no source). Orchestrator's measurement on the working H616 reference with our own check: chip-BGA 0.45, chip-QFN 0.49, SoC-DRAM 1.21 mm ([report](fab/assembly-gaps/README.md)). Layout target: chip (inductors included) at least 0.50 mm from BGA and QFN bodies, SoC-DRAM 1.985 as is; every other package pair keeps JLCPCB's table. Waiver line only after review and with final measured values. Pairs under JLCPCB's table now: m1/best2 47, d1/best_sync 32 (rea v409 screen).
+
+- 28 Dec 07:45: M's agent notes (not checked by the orchestrator): DDR geometry final on the unrouted base `m1/work/n6`, 0 same-net runs under 0.25 mm on all nets, USB0-3 redrawn with 2 vias per line, skew under 2 ps and 90 ohm sections in band; best2 itself unchanged (35 open). D's notes: header pin-swap patch in `d1/pinswap/` passes ERC and `check_pins.py`; the H616 manual shows PC1/PC10/PC14 are not driven or read in our boot strap mode. The patch is not reviewed or merged.
 
 ## Schematic findings
 - Applied and merged: Y3 supply slowed with RW22 10k + CW27 1 uF on net WL_LPO_VCC (Epson fastest rise 1 ms/V, +3V3 gives 0.36); CW23 -> 22 uF 10 V C86295; Y3 and RE2 maker lands. Boards must re-sync these.
