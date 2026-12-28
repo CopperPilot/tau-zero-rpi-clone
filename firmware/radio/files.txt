@@ -1,0 +1,32 @@
+# Radio files that build.sh downloads, checks by SHA-256 and puts into the image. None of them is committed here.
+#
+# The AP6212 holds a BCM43438 ("43430" in Linux). Two silicon versions exist; the driver reads the version and asks for
+#   43430A0: brcmfmac43430a0-sdio.*      43430A1: brcmfmac43430-sdio.*
+# AMPAK's own file names pair the AP6212 with A0 and the AP6212A with A1. Which one a delivered module has is only known when dmesg
+# shows it, so both are installed, with the same AP6212 calibration file (NVRAM), under the name of this board ("tau,zero").
+#
+# Licences:
+#   LICENCE.cypress and LICENCE.broadcom-bcm43xx: binary only, may be passed on, only for use with these chips.
+#     Whoever passes the image on passes on these two licence texts too; they are in the image beside the files.
+#   GPL-2.0+: the NVRAM text, (C) 2018 Linaro Ltd.
+#
+# NOT included: a Bluetooth patch file (brcm/BCM43430A0.hcd or BCM43430A1.hcd). Bluetooth starts from the ROM of the chip without it.
+#   - The only one with a clear licence, BCM43430A1.hcd of RPi-Distro/bluez-firmware (LICENCE.cypress), calls itself
+#     "BCM43438A1 37.4MHz Raspberry Pi 3". This module runs from 26 MHz. Do not use it here.
+#   - AMPAK's 26 MHz files are in armbian/firmware 0fd4fb898218bca0624868aedefa4c1ed87570d3, ap6212/, without a licence, so they are
+#     not fetched by the build and must not be put into this public repository:
+#       bcm43438a0.hcd  1def57524187c3de9d3c5116c60c9a4847cea5a2b5f51a6bee8491995b144113  "BCM4343A0 26MHz AP6212_CL1-0061"
+#       bcm43438a1.hcd  d396912aa4efa7e0ea93dc6b63b1088619b59676ab53404d14fe79f5c71a5da0  "BCM43438A1 26MHz AP6212A1_CL1"
+#     Ask AMPAK or the module's seller for the file and its terms. To build with one: RADIO_EXTRA_DIR=/dir ./build.sh, with the
+#     file in /dir/brcm/BCM43430A0.hcd or BCM43430A1.hcd (the name that dmesg asks for).
+#
+# base URL  https://gitlab.com/kernel-firmware/linux-firmware/-/raw/<commit>/   (tag 20261224)
+commit 6569e83cfaab540272bc7ae4a28957a00e9f8d1a
+# sha256                                                          path in linux-firmware              installed as (under /lib/firmware)
+93f3c40c94340c29a40714cb04e3e89974870fcae42a844b8a4544750159f40d  cypress/cyfmac43430-sdio.bin        brcm/brcmfmac43430-sdio.bin
+3376b9c9b32d16bf762e21c7fafb665365070ae240d092498d0d1987c22022aa  cypress/cyfmac43430-sdio.clm_blob   brcm/brcmfmac43430-sdio.clm_blob
+ad85074b7919517d7e1a7e463e0176d46e7b312216bd7aa372e4aee2bfe8e07a  brcm/brcmfmac43430a0-sdio.bin       brcm/brcmfmac43430a0-sdio.bin
+fdef0603345dd023ad28c0eff2d5167915c617bee2d6944da9a6da1c4ac87ca5  brcm/brcmfmac43430-sdio.AP6212.txt  brcm/brcmfmac43430-sdio.tau,zero.txt
+fdef0603345dd023ad28c0eff2d5167915c617bee2d6944da9a6da1c4ac87ca5  brcm/brcmfmac43430-sdio.AP6212.txt  brcm/brcmfmac43430a0-sdio.tau,zero.txt
+ae0db6cc4db33941148df0f67de53e76a77b1b5a46b3165edb7040aa2750015f  LICENSES/LICENCE.cypress            LICENCE.cypress
+b16056fc91b82a0e3e8de8f86c2dac98201aa9dc3cbd33e8d38f1b087fcec30d  LICENSES/LICENCE.broadcom-bcm43xx   LICENCE.broadcom-bcm43xx

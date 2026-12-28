@@ -1,7 +1,7 @@
 # Tau Zero bring-up
 
-Image sources, versions and checksums: `build.sh`, `versions.env`, `out/SHA256SUMS`, `out/VERSIONS.txt`.
-Nothing in this file has been run on hardware yet. "Expected" values come from the schematic netlist,
+Image sources, versions and checksums: `build.sh`, `versions.env`, `SHA256SUMS`, `out/VERSIONS.txt`. How it was built and what was checked: `logs/BUILD-RECORD.md`.
+**This firmware has never run on a Tau Zero board, and no board exists yet.** It builds, and its pins are checked against the schematic. That is all that is proven. "Expected" values come from the schematic netlist,
 the AXP313A/AP6212/K4B4G1646E datasheet figures quoted in `docs/rescope/boot-v385/README.md`, and the
 pinned U-Boot/TF-A sources. Where a value is a guess it says so.
 
@@ -44,11 +44,12 @@ stop (remove power) at the first "stop" condition.
 | 1 | TYPEC1_VBUS | TYPEC1 A4B9, or C5.1 | 4.75 to 5.25 V | outside, or supply current limit trips |
 | 2 | +5V (after eFuse U6) | **TP2**; CP1.1 (B, 133.5, 99.3) | within 0.1 V of VBUS | 0 V (eFuse U6 TPS259470A: EN divider RE1 374k to VBUS, OVLO R47/R48) |
 | 2a | +5V1 (buck-boost U8, feeds the switches U4 for USB1, U5 for HDMI and U9 for the 5 V pins of J1 and the header). ACC_5V behind U9 follows it (C52.1, C3.1) | C46.1, C47.1 or CC7.1, no test point | 4.95 to 5.20 V with no load, comes up by itself with +5V | above 5.25 V: do not connect a USB device or a display. 0 V: check U8.1 (EN), 1.35 V at 5.0 V in |
-| 3 | +1V35_VCC_DRAM | **TP6**; CP15.1 (B, 136.2, 100.5); LP3.2 (F, 135.6, 97.9) | OTP default, unknown. Expect 1.0 to 1.5 V (reasoning: `docs/fab/electrical/DCDC3.md`) | **above 1.45 V**, or above 1.575 V in any case |
+| 3 | +1V35_VCC_DRAM | **TP6**; CP15.1 (B, 136.2, 100.5); LP3.2 (F, 135.6, 97.9) | PMIC factory value, about 0.9 V expected before U-Boot's SPL runs; 0.8 to 1.45 V is safe (sources: `docs/fab/electrical/DCDC3.md`) | **above 1.45 V**, or above 1.575 V in any case |
 | 4 | +3V3_VCC_IO (DLDO1) | **TP4**; CP3.1 (B, 131.4, 98.4) | 3.3 V +/-3 % | 0 V (this rail also enables the +3V3 buck) or above 3.45 V |
 | 5 | +3V3 (SY8089 buck U3) | **TP3**; L2.2 (B, 164.8, 95.2) | 3.32 V nominal, 3.25 to 3.39 V (R40 45.3k, R41 10k, 0.6 V +/-2 % reference) | above 3.45 V |
 | 6 | +1V8 (ALDO1) | **TP5**; CP2.1 (B, 130.4, 100.5) | 1.8 V +/-3 % | above 1.9 V |
 | 6a | +1V8_AVCC (LDO U10, from +5V, enabled by +1V8) | C57.1 or C56.1, no test point | 1.782 to 1.818 V, about 1 ms after +1V8. Scope it with +1V8, +0V9_VDD_SYS (TP8) and AP_RESET_N (step 10): it must be up before VDD_SYS starts and at least 8 ms before reset ends | above 1.836 V, or under 1.764 V with +5V and +1V8 present |
+| 6b | +1V8 and +1V8_AVCC with +5V on and the PMIC off (before it starts, or after a power-off if +3V3_VCC_IO is then at 0 V). First without, then with a running HDMI display | TP5; C57.1 or C56.1 | +1V8 under 0.1 V (R56 100k against the pull-up in U10), AVCC 0 V | +1V8 above 0.4 V, or any voltage on AVCC. With the display only: note both values, the display feeds +1V8 through U1 |
 | 7 | +0V9_VDD_SYS (DCDC1) | **TP8**; CP4.1 (B, 129.4, 98.2) | about 0.9 V (OTP; SPL does not set DCDC1 on AXP313, a build warning says so) | above 1.0 V |
 | 8 | +0V9_VDD_CPU (DCDC2) | **TP7**; LP2.2 (F, 126.9, 98.2) | OTP default, about 0.9 V | above 1.1 V |
 | 9 | DDR_VREF | **TP9**; CD14.1 (B, 158.0, 106.4) | half of +1V35 (RD2/RD3 1k/1k divider): 0.5 x step-3 value | not equal to half of step 3 within 3 % |
@@ -104,7 +105,7 @@ the SoC), which is what FEL needs.
 4. Write the SPI NOR (W25Q128, 16 MiB): `out/sunxi-fel -p spiflash-write 0 out/u-boot-sunxi-with-spl.bin`.
    The boot ROM reads SPL from offset 0 and SPL loads U-Boot from 0x8000 (`SYS_SPI_U_BOOT_OFFS`).
 5. Write an SD card: `dd if=out/tau-zero-sd.img of=/dev/sdX bs=1M conv=fsync` (as a user who owns the device),
-   or build your own with `scripts/make-sd-image.sh OUT.img out/u-boot-sunxi-with-spl.bin out/boot.scr out/sun50i-h616-tau-zero.linux.dtb [Image]`.
+   or build your own with `scripts/make-sd-image.sh OUT.img out/u-boot-sunxi-with-spl.bin out/boot.scr out/sun50i-h616-tau-zero.linux.dtb out/Image out/initramfs.cpio.gz`.
 6. Or expose the card over USB0 from U-Boot: `ums 0 mmc 0` and write it from the PC.
 
 Boot order of the H616 ROM: SD card (SDC0), eMMC/SDC2 (PC5 CLK has R19 pull-down, PC6 CMD has R20 pull-up, so
@@ -139,8 +140,14 @@ Hit any key to stop autoboot
 
 Reading it: `DRAM: 512 MiB` proves rank/width/size auto-detection found the 4 Gb x16 chip. 256 MiB or 1024 MiB means
 a data or address line problem. "Found U-Boot DTB ... model: Tau Zero" proves SPL passed our device tree to BL31.
-Then `boot.scr` drives WL_REG_ON/BT_REG_ON low, sleeps 1 s and boots `/Image` with
+Then `boot.scr` drives WL_REG_ON/BT_REG_ON low, waits 3 s for the 32.768 kHz oscillator and starts Linux: `/Image`, `/initramfs.cpio.gz` and
 `/dtb/allwinner/sun50i-h616-tau-zero.dtb` from the first partition (ext4). Without `/Image` it says so and stays at the prompt.
+
+The image has no Linux distribution. It has a small bring-up system that runs from memory: a busybox shell, the radio files and
+`tau-check`, which prints what the kernel found (clock cap, trips, regulators, display, SD, USB, radio, flash). It runs once at start-up. The shell is
+open on UART0 and on HDMI **as root without a password: do not connect such a card to a network**. To use a distribution, make a second partition on
+the card and unpack an arm64 root file system into it: if it has `/sbin/init`, the bring-up system starts that instead. The kernel has no modules, and the
+distribution must not replace it with its own kernel, which would lack the HDMI patches.
 
 ## 5. DRAM test
 
@@ -181,32 +188,49 @@ Then `boot.scr` drives WL_REG_ON/BT_REG_ON low, sleeps 1 s and boots `/Image` wi
    4 Gb die; the trace to U1 U18 is a reserved option for an 8 Gb part).
    The H616 to DRAM wiring is checked ball by ball against a working reference design by `check_pins.py`.
 
+Refresh: U-Boot is patched (`u-boot/patches`) to refresh every 3.9 us instead of 7.8 us, because DDR3L needs that from 85 to 95 C case temperature
+and nothing holds the case under 85 C. Refresh then takes 9.1 % of the time instead of 4.5 % (calculated at 648 MHz), so a bandwidth test reads up to about 5 % lower.
+Refresh is also on while the DRAM is trained, so it runs twice as often there: no effect expected, untested.
+
 ## 6. Wi-Fi and Bluetooth (AP6212)
 
-Needs a kernel with `brcmfmac` and `hci_uart` and the firmware files from linux-firmware:
-`brcm/brcmfmac43430-sdio.bin`, `brcm/brcmfmac43430-sdio.clm_blob`, an AP6212 NVRAM text as
-`brcm/brcmfmac43430-sdio.tau,zero.txt` (from AMPAK), and `brcm/BCM43430A1.hcd` for Bluetooth.
+The kernel in the image has `brcmfmac` and `hci_uart` built in. The files for the module come from linux-firmware 20261224 and are listed with hash and licence in
+`radio/files.txt`. The build downloads them; they are not in this repository.
+
+| Part | In the image | Remark |
+|---|---|---|
+| Wi-Fi firmware | `brcmfmac43430-sdio.bin` + `.clm_blob` (silicon A1), `brcmfmac43430a0-sdio.bin` (silicon A0) | `dmesg` shows which one is asked for. AMPAK's names pair the AP6212 with A0 |
+| Calibration (NVRAM) | the AP6212 file of linux-firmware, for both | It is for AMPAK's module, not measured on this board. Its fixed MAC address is replaced: U-Boot makes one from the chip ID (alias `ethernet0`) |
+| Bluetooth patch file | **none** | No file with a clear licence fits. The free one (Raspberry Pi) is for a 37.4 MHz crystal, this module has 26 MHz: **do not use it**. AMPAK's own file has no licence text, see `radio/files.txt`. Bluetooth should start from ROM without it, with the faults that the patch would mend |
 
 Electrical first:
 - 32.768 kHz LPO at UW1 pin 24 (net `/Wi-Fi BT AP6212/WL_LPO`, behind the RW9/RW10 divider from TCXO Y3): present within
   1 s of +3V3 (3 s worst case), within +/-30 ppm. Y3 output is at RW9.1 (B).
 - WL_REG_ON (PG18, test pad R15.1 B, 123.5, 103.0) and BT_REG_ON (PG19) low from power-up (100 k pull-downs), still
-  low >= 1 s after +3V3 rises, high only after the kernel mmc pwrseq (extra 1000 ms).
+  low >= 3 s after +3V3 rises (`boot.cmd` waits that long before it starts Linux), then raised by the kernel.
 
 Software checks:
 - `dmesg | grep -i -E 'mmc1|brcmfmac'`: SDIO card found on mmc1, firmware version printed, no timeout.
-- `ip link` shows wlan0; `iw dev wlan0 scan | head`.
-- Bluetooth: `dmesg | grep -i bluetooth`, `btmgmt info` or `bluetoothctl show`: controller present, `hciconfig -a` shows
+- `ip link` shows wlan0, with a MAC address that starts with 02. Two boards must show different ones. A scan needs a distribution: `iw dev wlan0 scan | head`.
+- Bluetooth: `dmesg | grep -i bluetooth` shows a `BCM43430..` name and that the patch file was not found, which is expected. `ls /sys/class/bluetooth` shows hci0. With a distribution `btmgmt info` or `bluetoothctl show`: controller present, `hciconfig -a` shows
   the BCM43438/AP6212. If the HCI never appears, check the UART lines (uart1 on PG6..PG9) with the scope and the
   `shutdown-gpios` level on BT_REG_ON.
 - Wake lines: WL_WAKE_AP (PG15), BT_WAKE_AP (PG16), AP_WAKE_BT (PG17) are in the device tree; `cat /proc/interrupts` lists the host-wake IRQ.
 
 ## 7. HDMI
 
-Mainline Linux v7.4 and U-Boot v2026.10 have no H616 HDMI or display-engine driver, so this device tree only describes the
-connector and its 5 V switch, and this image shows no picture. **Armbian and LibreELEC both carry H616 display-engine and
-HDMI patches for current kernels**: use one of their kernels, with this board's device tree plus the display nodes from their
-patches, for the first picture. Those patches were read, not built or run here. Electrical checks need no driver:
+- **U-Boot shows nothing on HDMI.** U-Boot v2026.10 has no H616 display driver (its display driver knows A64, H3 and H5). A dark screen until Linux starts is
+  normal, so use the UART to follow SPL and U-Boot.
+- **Linux v7.4 alone has no H616 HDMI either.** The image carries 17 patches by the author of the Allwinner display driver: 7 are in mainline Linux for v7.5, 10 come from his
+  branch for submission and are not merged yet. Commits and licence: `linux/patches/series`.
+- What to expect, if the drivers work on this board: soon after U-Boot starts Linux, four penguins and the kernel text, then the `tau-check` report and a shell (USB keyboard on TYPEC2).
+- Not in the image: sound over HDMI (no driver for the H616 audio hub in v7.4 or in these patches), 3D (GPU off, section 9), hardware video scaling of odd sizes.
+- `boot.cmd` sets 1080p60 (148.5 MHz) with `video=HDMI-A-1:1920x1080@60`. Without it a 4K display would ask for 594 MHz, for which the lines of this board are not checked.
+  If the picture flickers or stays dark, try `1280x720@60` (74.25 MHz) there.
+- `tau-check` or `cat /sys/class/drm/card*-HDMI-A-1/status`: `connected` proves HPD, a list in `.../modes` proves DDC (Q4/Q5), a picture proves the TMDS lanes. No card at all:
+  `dmesg | grep -iE 'sun4i|hdmi|mixer|tcon'`, `cat /sys/kernel/debug/devices_deferred`.
+
+Electrical checks need no driver:
 - HDMI_5V at HDMI1.18 = 4.8 to 5.25 V (U5 TPS22950 is enabled by +3V3_VCC_IO and fed by U8, net +5V1).
 - With a display attached the sink drives HPD: HHPD (U1 G18) is divided 10k/18k from the connector, 5 V in gives about 3.2 V.
   CEC and DDC idle high (RH13/RH14 10 k to +3V3_VCC_IO on the SoC side of the Q4/Q5 level shifters, RH2/RH4 1.8 k to HDMI_5V on the connector side).
@@ -228,10 +252,10 @@ patches, for the first picture. Those patches were read, not built or run here. 
 | Limit | Value | Why | Read it on the board |
 |---|---|---|---|
 | CPU clock cap | **1008 MHz** | The highest clock that every speed grade has. With all loads at their peak it draws up to 2.17 A from 5.0 V at the plug. 1416 MHz and more pass 2.30 A, the lowest limit of the input eFuse U6, which then drops +5V. Numbers: `docs/fab/electrical/CHANGES.md` | `cat /sys/devices/system/cpu/cpufreq/policy0/cpuinfo_max_freq` gives 1008000 |
-| Shutdown temperature | **105 C** for CPU, GPU, VE and DDR | The H616 allows 110 C and its sensor is +/-5 C above 100 C. Linux powers off at this trip. The CPU slows down from 60 C on | `grep . /sys/class/thermal/thermal_zone*/trip_point_*_temp` shows 105000 four times and no 110000 |
+| Shutdown temperature | **105 C** for CPU, GPU, VE and DDR | The H616 allows 110 C and its sensor is +/-5 C above 100 C. Linux powers off at this trip. The CPU slows down from 70 C on, in steps down to 480 MHz (`cooling-maps`). Whether that is enough to stay under 105 C is not known: measure it | `grep . /sys/class/thermal/thermal_zone*/trip_point_*_temp` shows 105000 four times and no 110000 |
 | GPU | **off** | SYS and GPU can pass the 1.5 A of DCDC1, next section | `cat /proc/device-tree/soc/gpu@1800000/status` gives `disabled` |
 
-They are in `u-boot/dts/sun50i-h616-tau-zero.dts`. `check_pins.py` fails the build if the cap, a shutdown trip or the GPU disable is
+They are in `u-boot/dts/sun50i-h616-tau-zero.dts`. `check_pins.py` fails the build if the cap, the cooling map of a CPU, a shutdown trip or the GPU disable is
 missing or looser, or if a thermal zone or its sensor is disabled. They hold only while Linux runs with this device tree. Do not raise the clock to make a benchmark pass: read the
 input current first.
 
@@ -263,7 +287,9 @@ There is no lower GPU clock to fall back on: mainline v7.4 has no GPU operating 
 ## 10. Automatic checks
 
 - `build.sh` runs `check_pins.py` against the schematic netlist (kicad-cli export) and fails the build on any mismatch.
-- `tests/test_check_pins.sh` mutates the device tree, defconfig and netlist (41 cases) and requires each to be rejected.
+- `tests/test_drivers.py` looks for a built-in driver for every enabled device of the Linux device tree. `tests/test_qemu.sh` starts the kernel and the root file system on a machine of QEMU, which is not an H616.
+- `tests/test_image.sh` reads the finished card image back: SPL, U-Boot, kernel, device tree, root file system, radio files, and every file that `boot.cmd` loads.
+- `tests/test_check_pins.sh` mutates the device trees, defconfig and netlist (89 cases) and requires each to be rejected.
 
 ## FPC connector J1 (24 contacts, 0.5 mm, 0.4 A per contact)
 

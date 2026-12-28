@@ -1,0 +1,28 @@
+#!/bin/sh
+# Tau Zero bring-up system. Runs from memory. If the card has a second partition with /sbin/init, it starts that system instead.
+/bin/busybox --install -s
+mount -t devtmpfs dev /dev 2>/dev/null
+mount -t proc proc /proc
+mount -t sysfs sys /sys
+n=0
+while [ ! -b /dev/mmcblk0p2 ] && [ $n -lt 5 ]; do sleep 1; n=$((n+1)); done
+if [ -b /dev/mmcblk0p2 ] && mount -o rw /dev/mmcblk0p2 /mnt 2>/dev/null; then
+    if [ -x /mnt/sbin/init ] || [ -L /mnt/sbin/init ]; then
+        echo "tau: starting the system on /dev/mmcblk0p2"
+        # a root filesystem without radio files gets the ones of this image
+        [ -e /mnt/lib/firmware/brcm/brcmfmac43430-sdio.bin ] || { mkdir -p /mnt/lib/firmware && cp -r /lib/firmware/* /mnt/lib/firmware/; }
+        umount /proc /sys; mount --move /dev /mnt/dev
+        exec switch_root /mnt /sbin/init
+    fi
+    umount /mnt
+fi
+hostname tau-zero
+echo; tau-check 2>&1
+echo "tau: root shell without a password on the serial port and on HDMI. For bring-up only, not for use on a network."
+for t in ttyS0 ttyAMA0 tty1; do
+    [ -c /dev/$t ] || continue
+    # serial port numbers exist without hardware behind them: type 0
+    [ "$(cat /sys/class/tty/$t/type 2>/dev/null)" = 0 ] && continue
+    ( while :; do getty -L -n -l /bin/sh 0 $t linux; sleep 1; done ) &
+done
+while :; do wait; sleep 60; done
