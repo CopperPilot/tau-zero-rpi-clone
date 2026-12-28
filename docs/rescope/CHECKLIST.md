@@ -219,6 +219,8 @@ Moved here by owner decision 4 of 28 Dec. These do not block R1 to R8. Each link
   - Proof: [BRINGUP.md 11.11](../../firmware/BRINGUP.md#1111-input-current-5v-heat-of-u2-and-u8), from [TABLES.md](../fab/electrical/TABLES.md) section 8 row 16, reading written down | Who: owner | Today: **needs the first board**
 - [ ] R9.13 (H) Voltage spikes at U8 pins 10 and 6: -0.3 to 6.0 V (waivers 19 and 20).
   - Proof: [BRINGUP.md 11.1](../../firmware/BRINGUP.md#111-voltage-spikes-at-u8), from owner decision 1, reading written down | Who: owner | Today: **needs the first board**
+- [ ] R9.14 (H) DDR_VREF under all loads: average 0.490 to 0.510 of +1V35, noise at most 13.5 mV from the average at 1.35 V. Memory test with 0 errors.
+  - Proof: [BRINGUP.md 11.14](../../firmware/BRINGUP.md#1114-noise-of-ddr_vref-and-memory-test), for the drafts B1 and V1 to V4 in [COMMON_ROWS.md](../fab/COMMON_ROWS.md), reading written down | Who: owner | Today: **needs the first board**
 
 ## Files of old boards in `fab/`
 All six files are from 16 and 17 December 2026 and describe the ten-layer LPDDR4 board. Nothing has been deleted. None may be sent to a factory.
