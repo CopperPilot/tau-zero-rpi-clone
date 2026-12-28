@@ -108,4 +108,9 @@
 		(uuid "c02f5a92-fb6e-4a8a-8bb4-73dd66a6f1ad")
 	)
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/libs/tau_zero.3dshapes/D_DFN0603-2_TPESD0P2RF.step"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
 )
