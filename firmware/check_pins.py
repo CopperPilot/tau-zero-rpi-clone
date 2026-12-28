@@ -19,6 +19,7 @@ with dtc, and checks pin by pin:
   8. the 5 V tree: every fixed regulator has the input its chip has on the board, and the accessory
      pins of J1 and the 40-pin header are on the output of their limiter U9. Every supply and ground contact
      of both connectors, the voltages, enable pins, current limit resistors and feedback dividers;
+     The 1.8 V supplies: every pin of the AVCC regulator U10, the 1.8 V balls of U1, the load and the pull-down;
   9. the power limits of the device tree: highest CPU clock 1008 MHz, shutdown at 105 C, GPU off;
  10. HDMI in the Linux device tree (--linux-dtb): the whole path from the display engine to the connector
      HDMI1 is switched on and linked, and the HDMI supply is the net on U1 VCC_HDMI.
@@ -58,6 +59,7 @@ class Netlist:
     def __init__(self, xml_path):
         root = ET.parse(xml_path).getroot()
         self.comps = {}
+        self.dnp = {c.get("ref") for c in root.find("components") if any(p.get("name") == "dnp" for p in c.findall("property"))}
         for c in root.find("components"):
             self.comps[c.get("ref")] = c.findtext("value") or ""
         self.pins = {}  # (ref, pin) -> (net, pinfunction)
@@ -126,7 +128,7 @@ class Netlist:
 
     def resistor_between(self, net, other_net_pred, lo, hi):
         for ref, pin, fn in self.nets[net]:
-            if ref[0] == "R" and ref in self.two_pin_parts():
+            if ref[0] == "R" and ref not in self.dnp and ref in self.two_pin_parts():
                 o = self.ohms(self.comps[ref])
                 if o is None or not (lo <= o <= hi):
                     continue
@@ -470,6 +472,16 @@ ENABLES = [("U9", "A1", "+5V1"), ("U5", "A1", "+3V3_VCC_IO"),
            ("U8", "1", ("+5V", 27e3, 10e3)), ("U3", "1", ("+3V3_VCC_IO", 10e3, 100e3))]
 # Current limits: resistor from the ILIM pin to GND
 CURRENT_LIMITS = [("U9", "C2", 1500), ("U5", "C2", 4700), ("U4", "C2", 1500), ("U6", "9", 1270)]
+# Fixed-voltage parts: the last two digits are the output voltage. The second one is the second source in docs/fab/parts-audit.md.
+REGULATOR_PARTS = {"U10": ("TLV76718DRVR", "TLV75718PDRVR")}
+# The 1.8 V supplies: U10 (TI TLV767 SLVSE84D, table 5-1) makes +1V8_AVCC out of +5V while +1V8 (VCC_PLL) is up.
+REGULATOR_PINS = {"U10": {"1": "+1V8_AVCC", "2": "+1V8_AVCC", "3": "GND", "4": "+1V8", "5": "GND", "6": "+5V", "7": "GND"}}
+# The 1.8 V supply balls of U1 (H616 datasheet, ball table). No other ball of U1 may be on these nets.
+SOC_SUPPLY = {"+1V8": "D11 D12 F18 L14", "+1V8_AVCC": "D18 H17 H20"}
+# Resistors to GND: R55 is the 1 mA from which U10 holds 1 %, R56 keeps EN of U10 low against its internal pull-up while the PMIC is off
+PULL_DOWNS = [("+1V8_AVCC", 1500), ("+1V8", 100e3)]
+# Capacitors to GND that U10 needs: net, least nominal uF (TLV767 section 6.3: 1 uF at the output; two of 2.2 uF are fitted)
+REGULATOR_CAPS = [("+5V", 2.2), ("+1V8_AVCC", 4.4)]
 # Supply and ground contacts of the accessory connectors. Every other contact is a signal or open.
 CONNECTOR_POWER = {
     "J1": {"ACC_5V": "1 12 23", "+3V3": "9", "GND": "2 7 8 10 13 19 21 22 24 25 26"},
@@ -887,6 +899,39 @@ def check_power_wiring(nl):
             ref, pin, volts, out, REG_VOLTS[reg]))
 
 
+def farads(value):
+    m = re.fullmatch(r"([0-9.]+)\s*([munp])F?", value.strip())
+    return float(m[1]) * {"m": 1e-3, "u": 1e-6, "n": 1e-9, "p": 1e-12}[m[2]] if m else 0.
+
+
+def check_analog_supply(nl):
+    """U10 and the 1.8 V balls of U1: a wrong net here damages the SoC or starts AVCC before VCC_PLL."""
+    print("\n--- 1.8 V supplies: U10 and U1")
+    for ref, parts in REGULATOR_PARTS.items():
+        value = nl.comps.get(ref, "")
+        (ok if value in parts else fail)("regulator: %s is %s, wanted %s" % (ref, value or "without a value", " or ".join(parts)))
+    for ref, table in REGULATOR_PINS.items():
+        for pin, want in table.items():
+            net = nl.pins.get((ref, pin), ("nothing", ""))[0]
+            (ok if net == want and ref not in nl.dnp else fail)("regulator: %s.%s is on %s, wanted %s" % (ref, pin, net, want))
+    for want, balls in SOC_SUPPLY.items():
+        for ball in balls.split():
+            net = nl.pins.get(("U1", ball), ("nothing", ""))[0]
+            (ok if net == want else fail)("SoC supply: U1.%s is on %s, wanted %s" % (ball, net, want))
+        for ball in sorted({pin for ref, pin, _ in nl.nets[want] if ref == "U1"} - set(balls.split())):
+            fail("SoC supply: U1.%s is on %s, which is not for this ball" % (ball, want))
+    for net, ohm in PULL_DOWNS:
+        good = nl.resistor_between(net, lambda n: n == "GND", ohm * .99, ohm * 1.01)
+        (ok if good else fail)("load: %s wants %d ohm to GND, %s" % (net, ohm, "it is %s" % good[0] if good else "none found"))
+    two = nl.two_pin_parts()
+    for net, least in REGULATOR_CAPS:
+        # On +5V only the capacitor of U10 has this value, the others are larger and stand at other parts.
+        parts = {ref: farads(nl.comps[ref]) * 1e6 for ref, _, _ in nl.nets[net]
+                 if ref[0] == "C" and ref not in nl.dnp and sorted(two.get(ref, [])) == sorted((net, "GND"))}
+        have = sum(uF for uF in parts.values() if net != "+5V" or abs(uF - least) < .01)
+        (ok if have > least - .01 else fail)("capacitor at %s for U10: %.1f uF, wanted %.1f" % (net, have, least))
+
+
 def check_dedicated(nl):
     print("\n--- dedicated pads (USB, HDMI)")
     for pad, peers, series, fets in DEDICATED:
@@ -1194,6 +1239,7 @@ def main():
         if dtb in a.linux_dtb:
             check_display(nl, dt, os.path.basename(dtb))
     check_power_wiring(nl)
+    check_analog_supply(nl)
     check_dedicated(nl)
     check_ddr(nl, a.reference_ddr, None)
     cfg = check_defconfig(nl, a.defconfig, a.dot_config or a.defconfig, a.axp_spl)

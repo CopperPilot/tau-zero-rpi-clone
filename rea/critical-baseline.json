@@ -8928,5 +8928,24 @@
    "0201"
   ],
   "sense": "equal"
+ },
+ "bodies.C852949.R50.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "body.R50": {
+  "value": [
+   "C852949",
+   [
+    1,
+    0.5
+   ],
+   [
+    1.1,
+    0.55
+   ],
+   "0402"
+  ],
+  "sense": "equal"
  }
 }

@@ -24,7 +24,7 @@ def cases(board, net):
     if net == "+3V3_VCC_IO":
         # Exercise the three revised via sites on the connected island.
         # Diagnostic loads only. Report isolated pull-ups separately.
-        return {"20mA_each": {p: .02 for p in pins} | {"Q5.1": .002, "R39.1": .002, "RH14.1": .002}}
+        return {"20mA_each": {p: .02 for p in pins} | {"Q5.2": .002, "R39.1": .002, "RH14.1": .002}}
     if net in ("+1V8", "+1V8_AVCC"):
         return {"20mA_each": {p: .02 for p in pins}}
     return {"1A": {p: 1 / len(pins) for p in pins}}
