@@ -63,6 +63,10 @@ PASS  WL_REG_ON released during the wait (rejected: PG18)
 PASS  DDR_A3/DDR_A4 swapped at the SoC (rejected: ddr:)
 PASS  SDIO CMD and D0 swapped at the SoC (rejected: PG1)
 PASS  WL_REG_ON pin moved to BT_REG_ON net (rejected: PG18)
+PASS  PCM clock ball of U1 wired again (rejected: PG11 (ball B10)
+PASS  PCM sync ball of U1 wired again (rejected: PG12 (ball C9)
+PASS  PCM data ball PG13 wired again (rejected: PG13 (ball C10)
+PASS  PCM data ball PG14 wired again (rejected: PG14 (ball B9)
 PASS  UW1 VBAT moved off +3V3 (rejected: vbat-supply)
 PASS  FPC 5 V contact 23 on GND (rejected: J1.23)
 PASS  FPC 5 V contact 12 back on +5V (rejected: J1.12)
@@ -122,4 +126,4 @@ PASS  U10 without its output capacitors (rejected: capacitor at)
 PASS  U10 output capacitor not fitted (rejected: capacitor at)
 PASS  U10 without its input capacitor (rejected: capacitor at)
 
-123 passed, 0 failed
+127 passed, 0 failed
