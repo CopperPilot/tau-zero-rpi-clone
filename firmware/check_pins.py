@@ -419,8 +419,6 @@ UNBOUND_OK = {
     "PI12": "header PWM2 (pin 33): no PWM node in upstream H616 dtsi, usable as GPIO",
     "PI13": "header PWM3 (pin 7): no PWM node in upstream H616 dtsi, usable as GPIO",
     "PI14": "header PWM4 (pin 16): no PWM node in upstream H616 dtsi, usable as GPIO",
-    "PG11": "BT PCM clock, module PCM not used by Linux (no audio over BT)",
-    "PG12": "BT PCM sync, not used", "PG13": "BT PCM data in, not used", "PG14": "BT PCM data out, not used",
 }
 
 # Dedicated (non-muxable) U1 pads and the connector pin they must reach: (pad, [(ref, pin, fn)], series, fets)
