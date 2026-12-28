@@ -117,6 +117,33 @@ def test_a_via_that_is_not_joined_to_the_land_fails():
     assert len(bad) == 3
 
 
+@pytest.mark.parametrize("width, ok", [(.04, False), (.2, False), (.24, False), (.25, True), (.5, True)])
+def test_the_joint_from_land_to_via_needs_the_width_of_the_net_class(width, ok):
+    """C45.2 (3.445 to 2.495 mm left) has a via 0.85 mm below its centre, on a pour that only a strip joins to the land."""
+    vias = [(.45, .1), (-2.97, -1.65), (3.6, -.8)]
+    pour = ((-3.4, -2, -2.5, -1.45), (-2.97 - width / 2, -1.5, -2.97 + width / 2, -1.2), (2.4, -1.3, 4, -.35), (-.3, -.4, .8, .4))
+    bad = problems(board(vias=vias), fills(ground=pour))
+    assert (not bad) is ok and all("at C45.2," in b and "0.25 mm wide" in b for b in bad)
+
+
+def test_a_track_to_the_via_counts_with_its_own_width():
+    for width, ok in ((.25, True), (.1, False)):
+        track = Track("GND", "B.Cu", width, (-2.97, -.8), (-2.97, -1.65))
+        b = board(vias=[(.45, .1), (-2.97, -1.65), (3.6, -.8)], tracks=[track])
+        assert (not problems(b, fills(ground=((2.4, -1.3, 4, -.35), (-.3, -.4, .8, .4))))) is ok
+
+
+def test_two_thin_strips_are_not_one_wide_one():
+    pour = ((-3.4, -2, -2.5, -1.45), (-3.3, -1.5, -3.15, -1.2), (-2.8, -1.5, -2.65, -1.2), (2.4, -1.3, 4, -.35), (-.3, -.4, .8, .4))
+    assert problems(board(vias=[(.45, .1), (-2.97, -1.65), (3.6, -.8)]), fills(ground=pour))
+
+
+def test_the_joint_width_is_the_ground_net_class():
+    settings = json.loads((limits.ROOT / "hardware/tau-zero-rpi-clone.kicad_pro").read_text())["net_settings"]
+    name, = {p["netclass"] for p in settings["netclass_patterns"] if p["pattern"] == "GND"}
+    assert u8.JOINT_MM == next(c["track_width"] for c in settings["classes"] if c["name"] == name) == .25
+
+
 def test_one_via_for_two_lands_fails():
     """Capacitors turned so that both ground lands are near one via."""
     b = board(vias=[(0, -.6), (.45, .1)])

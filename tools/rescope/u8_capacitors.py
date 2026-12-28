@@ -9,8 +9,8 @@ Width: a disc of 0.8 mm must be able to roll from the land of the capacitor to t
 on. Lands, tracks, vias and the refilled pours count together. Pins 6 and 10 are corner pads, with nothing of U8 beside them on their outer
 side, so 0.8 mm copper can reach them. The pad itself is 0.25 mm wide: the wide copper has to touch it over at least that. A way around, more
 than 0.8 mm outside the straight strip between the two lands, does not count.
-Via: a GND via within MAX_VIA_MM of the land centre, joined to the land by GND copper inside that distance on the same face, and joined to a GND
-pour on an inner layer. Each of the three lands needs its own.
+Via: a GND via within MAX_VIA_MM of the land centre, joined to the land by GND copper on the same face that is JOINT_MM wide all the way, and
+joined to a GND pour on an inner layer. Each of the three lands needs its own.
 
 The length is not judged here. local_power.py measures it on a track. The plated hole of a via inside the wide copper is not taken off its width.
 """
@@ -32,6 +32,9 @@ WIDTH_MM = 0.8                                  # docs/BRIEF.md, owner decision 
 # "At" a pin has no number in the decision. 1.0 mm from land centre to via centre is the project's limit for a ground via at a shunt
 # (clamps.max_return_mm, rea/clamps-6l.json) and at a bulk capacitor (bulk_place.MAX_VIA_MM)
 MAX_VIA_MM = 1.0
+# The decision has no number for the copper from land to via either. 0.25 mm is the track width of GND's net class "Power" in the project file, and
+# pin 8 of U8 is itself 0.25 mm wide, so wider copper cannot be asked at its end. Two thinner strips side by side do not add up
+JOINT_MM = 0.25
 WAYS = {"C45": ("+5V", "U8.10", "C45.1"), "C46": ("+5V1", "U8.6", "C46.1")}
 GROUNDS = ("U8.8", "C45.2", "C46.2")
 EPS = 1e-3
@@ -82,7 +85,8 @@ def widest(copper, chip, cap):
 def ground_vias(board, copper, fills, land, face):
     """The GND vias at one land."""
     near = copper.intersection(Point(land.x, land.y).buffer(MAX_VIA_MM + 1))
-    own = [g for g in pieces(near) if g.intersects(land.geom())]
+    wide = [g.buffer(JOINT_MM / 2, quad_segs=32) for g in pieces(near.buffer(-(JOINT_MM / 2 - EPS), quad_segs=32))]    # where a disc of JOINT_MM can roll
+    own = [g for g in wide if contact(g, land.geom()) >= JOINT_MM - .01]
     planes = [g for layer, net, g, *_ in fills if net == "GND" and layer in board.copper[1:-1]]
     out = []
     for i, v in enumerate(board.vias):
@@ -114,7 +118,7 @@ def check(board, fills):
     for pin, vias in found.items():
         rows[pin] = dict(vias=len(vias), nearest_mm=min((math.dist((board.vias[i].x, board.vias[i].y), (pads[pin].x, pads[pin].y)) for i in vias), default=None))
         if not vias:
-            bad.append(f"GND: no via to an inner GND pour at {pin}, within {MAX_VIA_MM} mm of its centre")
+            bad.append(f"GND: no via to an inner GND pour at {pin}, within {MAX_VIA_MM} mm of its centre and joined to it by copper {JOINT_MM} mm wide")
     if all(found.values()) and not any(len(set(pick)) == len(GROUNDS) for pick in product(*found.values())):
         bad.append(f"GND: {', '.join(GROUNDS)} share a via, each needs its own")
     return rows, bad
