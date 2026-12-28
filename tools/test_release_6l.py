@@ -251,7 +251,7 @@ def test_a_table_tool_needs_its_verdict(rel):
 
 
 # Found in review: open items nobody mentioned
-REVIEWED = "R1.05 R1.07 R3.06 R4.02 R4.04 R4.05 R4.06 R4.07 R4.08 R4.10 R5.04 R5.07 R6.15 R7.01 R7.02 R7.03 R7.04 R8.13 R9.01 R9.02".split()
+REVIEWED = "R1.05 R1.07 R3.06 R4.04 R4.05 R4.06 R4.07 R4.08 R4.10 R5.07 R6.15 R7.01 R7.02 R7.03 R7.04 R8.13 R9.01 R9.02 R9.03 R9.08 R9.12 R9.13".split()
 
 
 def test_every_open_item_is_proven_or_named(rel):

@@ -150,13 +150,13 @@ def test_u8_has_its_capacitance_without_the_switch_capacitors():
 
 
 def test_every_capacitor_of_u8_has_a_route_limit():
-    """Its capacitance only counts near the pin. local_power.py refuses to run without one of these rows."""
+    """Its capacitance only counts near the pin. C45 and C46: waivers 19 and 20. local_power.py refuses to run without one of these rows."""
     routes = json.loads((ROOT / "rea/local-routes-6l.json").read_text())
     need = json.loads(Path(ROOT / "rea/critical.json").read_text())["mlcc"]["requirements"]
     for ref, row in need.items():
         if row["anchors"][0].startswith("U8."):
             limit = routes[f"{row['anchors'][0]}-{ref}.1"]
-            assert limit["net"] == row["nets"][0] and limit["max_mm"] == {"C45": 1.5, "C46": 1.5, "C47": 3., "C48": 3., "C49": 4.5}[ref]
+            assert limit["net"] == row["nets"][0] and limit["max_mm"] == {"C45": 2., "C46": 2., "C47": 3., "C48": 3., "C49": 4.5}[ref]
 
 
 @pytest.mark.parametrize("name", ["U8.6-C47.1", "U8.10-C48.1", "U8.6-C49.1", "U9.B1-C50.1"])

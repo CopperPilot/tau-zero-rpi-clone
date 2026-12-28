@@ -76,9 +76,12 @@ PROVES = {
     "R1.08": ("afe4bcda49", ["same_net.py"]),
     "R3.05": ("c690bc1a58", ["ERC*", "Schematic parity *", "check_kicad.py*"]),
     "R4.01": ("61f54ff4fc", ["local_power.py", "Gate board.critical"]),
+    "R4.02": ("6ad95f512e", ["Firmware pin check*", "Firmware is the recorded one", "Test suite"]),  # the measurement is R9.03
     "R4.03": ("db21392c27", ["Gate board.critical", "Gate board.decoupling"]),
     "R4.09": ("f054842553", ["rail_case.py", "j1_case.py"]),
+    "R4.11": ("a35a147f07", ["u8_capacitors.py"]),
     "R5.01": ("3c03be6b60", ["control_paths.py"]),
+    "R5.04": ("0f90966c62", ["Test suite"]),                 # test_first_board_6l.py: only the rows moved to R9 do not pass
     "R5.05": ("ec97833479", ["Firmware build", "Firmware pin check*", "Firmware is the recorded one"]),
     "R6.01": ("72b3b9df1f", ["Hard constraints"]),
     "R6.02": ("05d370a657", ["DRC *", "Unconnected *", "check_kicad.py*"]),
@@ -181,7 +184,8 @@ class Release:
         mark = {True: "PASS", False: "**FAIL**", None: "not in scope"}
         ok = bool(self.rows) and not self.failed
         lines = ["# Release check", "", *head, "", f"**{'PASS' if ok else 'FAIL'}: {len(self.failed)} of {sum(r.ok is not None for r in self.rows)} rows fail.**", "",
-                 *([f"**Not ready to order: {len(self.open)} open items of the checklist are not proven by this script. They are listed at the end.**", ""] if self.open else []),
+                 *([f"**Not ready to order: {len(self.open)} open items of the checklist are not proven by this script. They are listed at the end.**",
+                    f"{sum(i.startswith('R9.') for i in self.open)} of them are R9: the order itself and the first board. They do not block R1 to R8.", ""] if self.open else []),
                  "| Item | Command | Exit code | Result | Detail |", "|---|---|---|---|---|"]
         def cells(*row):
             return "| " + " | ".join(str(c).replace("|", "/") for c in row) + " |"

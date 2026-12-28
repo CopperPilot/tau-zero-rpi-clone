@@ -10,7 +10,7 @@ Schematic of 28 Dec 2026, branch fab/sch-values: with U8, U9, C53, C54, the AVCC
 | **A** | Our side rests on an assumed number, named in the row |
 | **P** | A shipping board does the same. Supports a decision, does not pass a row |
 
-PASS = covered by D or C. "PASS if" = the same, under the condition named. FAIL = outside a published number. OPEN = no published number, or only P or A. An OPEN row is not passed.
+PASS = covered by D or C. "PASS if" = the same, under the condition named. FAIL = outside a published number. OPEN = no published number, or only P or A. An OPEN row is not passed. **R9, first board** (section 8) = only a real board can close the row. The owner moved it behind the order on 28 Dec, it has a step with a limit in BRINGUP.md, and it does not block R1 to R8. It is not a PASS.
 
 ## Sources
 | Key | Document |
@@ -138,7 +138,7 @@ Requirements: H p55, figure 5-42. No rule for power-off (H p56).
 | +3V3 follows VCC_IO | U3.1, R39 10k, R46 100k | EN high 1.5 V (B p4) | 2.91-3.09 V at EN, so on from VCC_IO = 1.65 V | C | PASS |
 | +3V3 in the reset chain | U3 | T2 >= 8 ms after the last rail (H p55) | Not watched by PWROK. Soft start 1.2 ms typical (B p4). How long PWROK waits in our lot is not published (8 or 32 ms, a factory option, X p15) | P | **OPEN**. Measure +3V3 against RESET with the RESET row above |
 | AP6212 enables low at power-up | R15 -> UW1.12, RW21 -> UW1.34 | Low until 2 LPO cycles after 90 % supply (A p18-20) | 100k pull-downs | D | PASS |
-| LPO before Wi-Fi enable | Y3.4 | Starts in 1 s, 3 s over temperature (O p5) | `boot.cmd` waits 1 s | D | **FAIL** until the firmware waits 3 s. Done on fab/firmware-6l (0cde2b0), not merged |
+| LPO before Wi-Fi enable | Y3.4 | Starts in 1 s, 3 s over temperature (O p5) | `boot.cmd` waits 3 s before Linux raises the enables | D | PASS. The wait starts only after SPL and U-Boot, so it is longer than 3 s after +3V3 |
 | PMIC IRQ pull-up | R42 | 4.7k (X p26) | 4.7k to VCC_IO | D | PASS |
 
 ### 2b. Capacitance (R4.07)
@@ -231,7 +231,8 @@ Simulated with `tools/rescope/startup_sim.py`, worst case: 8.2 uF left on +5V1, 
 ## 5. SoC temperature at full load, 1008 MHz cap (R7.01, R7.04)
 From `tools/rescope/thermal.py`. **Not measured on our board, not a simulation.** Nothing here is a PASS: the best evidence is another board.
 
-**What the firmware does.** On the trunk: clock cap 1008 MHz and shutdown at 105 C, **nothing between them**. The trips at 60 and 70 C had no cooling map, so they did nothing. fab/firmware-6l (0cde2b0, not merged) slows the CPU from 70 C on, down to 480 MHz.
+**What the firmware does.** Clock cap 1008 MHz, slowing down from 70 C on in steps to 480 MHz, shutdown at 105 C, DRAM refresh every 3.9 us. `firmware/tests/check_built_limits.py` confirms these four in the **built** device trees and binaries, and `tools/release.py` runs it.
+**What the owner asks (28 Dec):** sustained full speed without a heatsink is not required, slowing down is fine. A condition that is calculated above a limit does not block R7.01 or R7.04, but README must list it.
 
 ### 5a. From a measured board
 **The temperatures and heatsink values in 5a are an estimate, not limits.** N1: MangoPi MQ Quad, the same SoC, PMIC and DRAM type, 65 x 30 mm. 0.97 W idle and 2.21 W with four busy cores at 1.5 GHz. Without cooling in 24.4 C air it settles at about 80 C, at 1.0 to 1.2 GHz.
@@ -272,15 +273,27 @@ SoC power that holds a limit: 70 C 0.76 W / 0.32 W (25 / 40 C air), 105 C 1.77 W
 | Check | Limit (source) | Ours | Result |
 |---|---|---|---|
 | Full CPU load at 1008 MHz for a long time, no heatsink | 110 C (H p35) | 67 to 96 C by 5a, up to 163 C by 5b | **OPEN** |
-| The same without cooling map, as on the trunk | No unplanned shutdown | Only the 105 C shutdown acts | **FAIL** until fab/firmware-6l is merged |
+| The same with the cooling map | No unplanned shutdown | The CPU slows down from 70 C, to 480 MHz at the lowest | In the firmware, confirmed in the built image. Whether it is enough: next row |
 | Slowest clock still under 105 C | 105 C | 5b: SYS up to 0.82 W at 25 C, 0.39 W at 40 C | **OPEN** until SYS is measured |
 | DRAM case temperature | 85 C with 7.8 us refresh, 95 C with 3.9 us (D p44) | Board at most 3.16 W at 25 C air, 2.37 W at 40 C for 85 C; 3.68 and 2.89 W for 95 C | **OPEN**: 1.68 to 2.21 W stay under it, a board with radio and SD at their peak may not |
-| **DRAM refresh** | as above | U-Boot sets 7.8 us always (`h616_ddr3_1333.c`) and nothing limits the DRAM temperature | **FAIL** above 85 C until the 3.9 us patch of fab/firmware-6l (0cde2b0) is merged |
+| **DRAM refresh** | as above | 3.9 us always (3852 ns at 648 MHz, read back from the built SPL) | Right up to 95 C case temperature. Nothing limits the DRAM temperature itself |
 
 **Assumptions**: still air, open board, no case. A closed case is worse.
 
 **What needs the final copper**: board to air (copper coverage of the outer layers, planes under U1), junction to board (number of thermal vias at the ground balls of U1; 15.4 holds for the JEDEC board only), the hot spot between U1 and UD1, which are both on the back in the present layouts, and the distance to U2, U3 and UW1. With the final board a 2-D copper model can replace the one board temperature.
 **What needs a measurement**: SYS current (BRINGUP.md section 9), then this table is redone. A CPU test with the temperature read every minute replaces 5a. A heatsink on U1 needs its own height check, because the back faces the carrier or case.
+
+### 5d. To do on the final copper (R7.01, R7.04)
+**Waiting for the layout.** 5a and 5b do not know our copper. Before the order they are redone, marked "calculated, not measured", with every source and assumption. Nothing below needs a real board.
+
+| Needed from the final board | How | Replaces |
+|---|---|---|
+| Copper share of F.Cu, B.Cu and the ground planes, after refill | filled zones and tracks of each layer over the 65 x 30 mm | the assumed 14 / 19 / 29 C/W, `BOARD_TO_AIR` in `tools/rescope/thermal.py` |
+| Number, drill and plating of the ground vias under U1, and which planes they reach | vias inside the ball field of U1 | 15.4 C/W of the JEDEC board, `JUNCTION_TO_BOARD` |
+| Side of U1 and UD1, their distance, and that of both to U2, U3, U8 and UW1 | placement | one temperature for the whole board. A 2-D copper model gives the hot spot at U1 and the case of UD1 |
+| Room for a heatsink on U1: free area and height | 3D check | the estimate in 5a, which knows no size |
+
+Stays an assumption until R9: SYS current (BRINGUP.md 11.3), power of the DRAM interface and of the rest of the board. The conditions that come out above 105 C at the SoC or 95 C at the DRAM go into the list in README, "Heat".
 
 ## 6. Antenna and AP6212
 Fitted: ANT1 Johanson 2450AT07A0100001T, 1.0 x 0.5 x 0.37 mm. Path: UW1.2 -> RF_LINE -> R10 0R -> ANT1.1/.4; ANT1.2/.3 GND.
@@ -325,29 +338,34 @@ ANT1 stock at JLC: 43.
 These patches were read, not built or run for tau. HDMI output in U-Boot was not checked.
 
 ## 8. Open blockers (R4.10)
-Every FAIL and OPEN row above, with what closes it. **No row waits for a decision.** 4 are closed, 7 are decided or accepted with a stated limit, 8 need the first board, 1 needs the firmware branch. The brief asks for "no open blocker", so R4.10 is **not** met.
+Every FAIL and OPEN row above, with what closes it. Owner decision 4 of 28 Dec ([BRIEF.md](../../BRIEF.md)): rows 2, 3, 6a, 8, 8a, 9, 11 (LW1 only), 12, 15 and 16 are closed on a real board. They moved to R9 and do not block R1 to R8. The shortfalls stated in rows 2, 8 and 12 (channel 13 only) are accepted.
+**Still open before the order**, so R4.10 is **not** met:
+- the layout conditions of rows 1 and 12, the antenna layout among them;
+- the temperature table for the final copper, section 5d;
+- three rows without a published number, which the owner's list does not name: VCC_IO together with VCC_PLL (2a: 11.2 records it, but no source gives a tolerance), CEC (7), and a keep-out for the AP6212 (6);
+- rows 5, 6, 7 and 14, decided by the coordinator with a stated limit, and row 13, reported to the owner. The owner's list does not name them, and it says that every other check must still pass.
 
 | # | Row | Kind | What closes it | State, 28 Dec |
 |---|---|---|---|---|
 | 1 | 1d AVCC and VCC_TV | closed | U10, a 1.8 V +/-1 % regulator. W-A refused | Done on fab/sch-values, **if the copper holds**: 2 mV each for H17, D18 and H20, checked on the layout. H20 (VCC_TV, unused) is the tightest by the H616 sheet itself |
-| 2 | 1e, 2a PMIC factory voltages and start order | OPEN | Measurement on the first board with stop rules, DCDC3.md | **Accepted as a bring-up measurement. It stays a risk: one board can be lost** |
-| 3 | 1a SYS current without the GPU | OPEN | Measurement. Firmware keeps the GPU off until then | First board |
+| 2 | 1e, 2a PMIC factory voltages and start order | OPEN | Measurement on the first board with stop rules, DCDC3.md | **R9, first board**: [BRINGUP.md 11.2](../../../firmware/BRINGUP.md#112-pmic-factory-voltages-and-start-order). The owner accepts that it could cost one board |
+| 3 | 1a SYS current without the GPU | OPEN | Measurement. Firmware keeps the GPU off until then | **R9, first board**: [BRINGUP.md 11.3](../../../firmware/BRINGUP.md#113-sys-current-with-the-gpu-off) |
 | 4 | 1a U3 heat with 3.3 V accessories | closed | 3.3 V pins limited to 0.17 A in README and BRINGUP.md | Done |
 | 5 | 2b VDD_SYS bulk close to the pins | FAIL by 16 uF | C53 and C54 close the total. The rest is for GPU load steps, and the GPU is off | Done as decided; needed again before the GPU is enabled |
 | 6 | 2c USB droop on TYPEC2 | FAIL behind an adapter | Stated limit in README. No 150 uF: it would trade the dip for a reset of the board | **Decided** |
-| 6a | 3 VBUS to GND under 72.4k | OPEN | R49 is 100k. TI's sheet contradicts itself on the discharge of U4: measure it | **Decided**, the switch stays |
+| 6a | 3 VBUS to GND under 72.4k | OPEN | R49 is 100k. TI's sheet contradicts itself on the discharge of U4: measure it | **R9, first board**: [BRINGUP.md 11.4](../../../firmware/BRINGUP.md#114-resistance-of-typec2-vbus-to-gnd). The switch stays |
 | 7 | 3 VBUS surge clamp ED2 | OPEN | ED2 stays. A stronger clamp exceeds the 28 V of U6. ESD is covered, surge over 1 A is not | **Decided** |
-| 8 | 4 26 MHz crystal after ageing | FAIL by sum | Trim and measure on the first board; no better part in stock | First board |
-| 8a | 4 load capacitors of both crystals | OPEN | 18 pF and 24 pF stay, sums in section 4. Measure both clocks and trim | First board |
-| 9 | 5 SoC temperature | OPEN | Measured power and temperature, then heatsink or stated limits | First board |
-| 9a | 5 DRAM refresh, cooling map; 2a LPO wait | FAIL | fab/firmware-6l 0cde2b0 | In review |
+| 8 | 4 26 MHz crystal after ageing | FAIL by sum | Trim and measure on the first board; no better part in stock | **R9, first board**: [BRINGUP.md 11.5](../../../firmware/BRINGUP.md#115-26-mhz-crystal-of-the-radio). The shortfall of 3 ppm is accepted |
+| 8a | 4 load capacitors of both crystals | OPEN | 18 pF and 24 pF stay, sums in section 4. Measure both clocks and trim | **R9, first board**: [BRINGUP.md 11.6](../../../firmware/BRINGUP.md#116-load-capacitors-of-both-crystals) |
+| 9 | 5 SoC temperature | OPEN | Measured power and temperature, then heatsink or stated limits | **R9, first board**: [BRINGUP.md 11.7](../../../firmware/BRINGUP.md#117-soc-and-dram-temperature). The table for the final copper (5d) stays before the order |
+| 9a | 5 DRAM refresh, cooling map; 2a LPO wait | closed | All three are in the firmware, the first two confirmed in the built image | Done |
 | 10 | 7 DDC and HPD level at a 1.8 V domain | closed | W-B accepted | Done |
-| 11 | 1b inductor resistance, LW1 value | closed; OPEN | LP1-LP3 at 30 mOhm and L2 at 42 mOhm are inside. W-C refused. LW1 as N2: measure the 1.35 V output | LW1: first board |
-| 12 | 6 matching network, channel 13 | layout, FAIL | Measure on the first board; disable channel 13 by the country setting if needed | First board |
+| 11 | 1b inductor resistance, LW1 value | closed; OPEN | LP1-LP3 at 30 mOhm and L2 at 42 mOhm are inside. W-C refused. LW1 as N2: measure the 1.35 V output | LW1: **R9, first board**: [BRINGUP.md 11.8](../../../firmware/BRINGUP.md#118-output-of-the-wi-fi-buck-lw1) |
+| 12 | 6 matching network, channel 13 | layout, FAIL | Measure on the first board; disable channel 13 by the country setting if needed | **R9, first board**: [BRINGUP.md 11.9](../../../firmware/BRINGUP.md#119-antenna-matching-and-channel-13). The shortfall on channel 13 is accepted. **The antenna layout (section 6) must pass before the order** |
 | 13 | 1c two USB devices at 0.5 A on J1 | FAIL | Stated limit in README. The brief does not ask for it | Reported to the owner |
 | 14 | [STARTUP.md](STARTUP.md) a short on J1 or the header while the board is busy | FAIL | Board resets, no part is overloaded | Accepted, stated in README and BRINGUP.md |
-| 15 | 2a RESET delay, AVCC order | OPEN | CS3 is 100 nF. RESET against every rail and against +1V8_AVCC on the scope | First board |
-| 16 | 1a PMIC and U8 heat, 1c input current, 1d +5V | OPEN, only an efficiency is assumed | No published curve. The rows state how bad it may be. Measure input current and temperature | First board |
+| 15 | 2a RESET delay, AVCC order | OPEN | CS3 is 100 nF. RESET against every rail and against +1V8_AVCC on the scope | **R9, first board**: [BRINGUP.md 11.10](../../../firmware/BRINGUP.md#1110-reset-delay-and-avcc-order) |
+| 16 | 1a PMIC and U8 heat, 1c input current, 1d +5V | OPEN, only an efficiency is assumed | No published curve. The rows state how bad it may be. Measure input current and temperature | **R9, first board**: [BRINGUP.md 11.11](../../../firmware/BRINGUP.md#1111-input-current-5v-heat-of-u2-and-u8) |
 | 17 | 2b PMIC input capacitors | closed, no requirement published | CP1, CP6, CP9 are 22 uF 10 V, as R1 | Done |
 
 ### Waivers
