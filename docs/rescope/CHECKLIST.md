@@ -86,7 +86,7 @@ Run the commands from the repository root with the Python of rea-hardware and `P
 - [ ] R4.06 Pass/fail table: USB-C CC, input current limit, ESD, back-feed between the two ports and the header 5 V
   - Proof: [TABLES.md](../fab/electrical/TABLES.md) section 3; `tools/rescope/load_floors.py` | Who: any agent | Today: **missing** (redone. Left for a decision: hot-plug droop behind an adapter, resistance of VBUS to GND on TYPEC2, the surge clamp ED2)
 - [ ] R4.07 Decoupling per rail against the H616/DDR3L/AP6212/AXP313A guidance
-  - Proof: [TABLES.md](../fab/electrical/TABLES.md) section 2b; section mlcc of `rea/critical.json` | Who: any agent | Today: **missing** (values redone. VDD_SYS has its total but not all of it at the SoC. PMIC input: no requirement is published. Distances wait for the layout)
+  - Proof: [TABLES.md](../fab/electrical/TABLES.md) section 2b; section mlcc of `rea/critical.json`; `tools/rescope/bulk_place.py` (C53 and C54 at the SoC) | Who: any agent | Today: **missing** (values redone. VDD_SYS has its total but not all of it at the SoC. PMIC input: no requirement is published. Distances wait for the layout)
 - [ ] R4.08 Pass/fail table for power sequencing of H616, DDR3L and AP6212, with sources (brief: "power sequencing and decoupling").
   - Proof: [TABLES.md](../fab/electrical/TABLES.md) section 2a | Who: any agent | Today: **missing** (redone. The order and the reset delay of the PMIC are not published, only the first board shows them. The LPO wait is fixed on fab/firmware-6l, not merged)
 - [ ] R4.09 5 V copper: +5V at every plug voltage (waiver 10), and 0.52 A at J1 and the header.
