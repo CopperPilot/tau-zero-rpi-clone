@@ -95,7 +95,7 @@ def test_the_layout_is_judged_at_each_pin():
 
 def test_the_supply_requirement_is_written_down():
     text = " ".join((ROOT / "docs/fab/electrical/CHANGES.md").read_text().split())
-    assert "at least 4.845 V at the TYPEC1 plug" in text and "4 mA" in text
+    assert "at least 4.845 V at the TYPEC1 plug" in text and "only 1 mA" in text
     assert lf.PLUG_V == 4.845
     for name in ("firmware/BRINGUP.md", "docs/fab/electrical/TABLES.md"):
         assert "4.40 V" in (ROOT / name).read_text(), name

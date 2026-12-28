@@ -43,7 +43,7 @@ for name, required in expected.items():
 values = {p.get("ref"):p.findtext("value") for p in xml.findall(".//comp")}
 for ref, value in {"R39":"10k","R46":"100k","RE2":"1.27k","R42":"4.7k","CP12":"1uF","RP5":"2.2k","RP7":"2.2k",
                    "R40":"45.3k","R41":"10k","R45":"1.5k","RH12":"4.7k","R49":"1k","RH2":"1.8k","RH4":"1.8k","RH13":"10k","RH14":"10k","C40":"10uF","C44":"10uF","CE1":"3.3nF",
-                   "R50":"90.9k","R51":"10k","R52":"27k","R53":"10k","C45":"22uF","C46":"22uF","C47":"22uF","C48":"22uF","L3":"0.47uH","R10":"0R","RW22":"10k","CW27":"1uF"}.items():
+                   "R50":"90.9k","R51":"10k","R52":"27k","R53":"10k","C45":"22uF","C46":"22uF","C47":"22uF","C48":"22uF","C49":"22uF","L3":"0.47uH","R10":"0R","RW22":"10k","CW27":"1uF"}.items():
     if values.get(ref) != value:
         raise SystemExit(f"Check {ref}, expected {value}")
 AUX = 5.5 / 1000 + 2 * 5.5 / 1800  # R49 bleeder and the RH2/RH4 DDC pulls

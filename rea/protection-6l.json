@@ -86,8 +86,8 @@
       "max_vias": 0,
       "local": {
         "U4.B1": {
-          "lcsc": "C15525",
-          "mpn": "CL05A106MQ5NUNC",
+          "lcsc": "C315248",
+          "mpn": "CL05A106MP5NUNC",
           "hot": "CU4.1",
           "cold": "CU4.2",
           "min_nominal_uF": 1,
@@ -140,8 +140,8 @@
       "max_vias": 0,
       "local": {
         "U5.B1": {
-          "lcsc": "C15525",
-          "mpn": "CL05A106MQ5NUNC",
+          "lcsc": "C315248",
+          "mpn": "CL05A106MP5NUNC",
           "hot": "CC7.1",
           "cold": "CC7.2",
           "min_nominal_uF": 1,

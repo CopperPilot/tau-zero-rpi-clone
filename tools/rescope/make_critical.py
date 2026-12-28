@@ -88,6 +88,7 @@ class Design:
                            check=True, capture_output=True, timeout=120)
             root = ET.parse(path).getroot()
         self.code = {}
+        self.capacitors = {c.get("ref") for c in root.findall("./components/comp") if c.find("libsource").get("part") == "C"}
         for comp in root.findall("./components/comp"):
             fields = {f.get("name"): (f.text or "").strip() for f in comp.findall("./fields/field")}
             code = fields.get("LCSC") or fields.get("LCSC Part")
@@ -123,6 +124,8 @@ BODIES = {
     "C435392": dict(size_mm=[2.5, 2.0], max_size_mm=[2.7, 2.2], spacing_class="1206",
                     source="Murata DFE252012F p1, +/-0.2 mm. 1206 spacing row as in parts.py"),
     "C907837": dict(size_mm=[2.6, 1.1], spacing_class="QFN", source="TECH PUBLIC RCLAMP0524P p5, maximum body, as in parts.py"),
+    "C315248": dict(size_mm=[1.0, .5], max_size_mm=[1.2, .7], spacing_class="0402",
+                    source="Samsung CL05A106MP5NUNC product page, 1.00 +/-0.20 x 0.50 +/-0.20 mm"),
     "C2845237": dict(size_mm=[2, 3], max_size_mm=[2.1, 3.1], spacing_class="QFN", source="TI SLVSEU9D drawing DLA0010A, 2.0 x 3.0 +/-0.1 mm"),
     "C668312": dict(size_mm=[2.0, 1.6], max_size_mm=[2.2, 1.8], spacing_class="1206",
                     source="Murata DFE201612E p1, +/-0.2 mm. 1206 spacing row as for the other inductors"),
@@ -298,8 +301,8 @@ def dc_drop(design, protection, feedback):
         row = protection["paths"][name]
         budget(name, round((five_volt.output()[0] - row["min_V"]) * 1000, 6),
                {"+5V1": ["R50.1", f"{switch}.B1"], net: [f"{switch}.B2", row["output_pin"]], "GND": [row["return_pin"], "R51.2"]}, amps * ron[switch])
-    # Every load on +5V at its own pin, from the lowest allowed source. This case has less current than the full peak load of
-    # five_volt.py, so the allowance shrinks by the same ratio. The contacts of the plug count as a fixed loss.
+    # Every load on +5V at its own pin, from the lowest allowed source. This case has less current than the lowest eFuse limit, for which
+    # load_floors.py calculates, so the allowance shrinks by the same ratio. The contacts of the plug count as a fixed loss.
     share = total / load_floors.full_load()["input_A"]
     returns = {"U2": "U2.21", "U3": "U3.2", "U8": "U8.8", "J1": "J1.2", "DP40": "DP40.6"}
     for pin, row in load_floors.table()["loads"].items():
@@ -384,15 +387,24 @@ def mlcc(limits):
         sha256="d96a7650f85c21dc1da4ba6af0b04cd1d6afc973ae482e2f7e0be3a148a75ed2", mpn="CL10A226MP8NUNE", rated_V=10,
         nominal_uF=22, tolerance=.2, bias=[[0, 1], [1, .91], [2, .695], [3, .52], [3.3, .475], [3.6, .435], [4, .395],
                                            [5, .31], [6, .25], [8, .175], [10, .13]])
+    parts["C315248"] = dict(
+        source="Samsung CL05A106MP5NUNC typical DC bias data, product.samsungsem.com/mlcc/CL05A106MP5NUN.do, 0.5 Vrms at "
+               "1 kHz. Retention rounded down.", basis="typical",
+        sha256="ded4cd0569c1fc6205746731bcb1eba1f67c5d3a3d3c01c7c7c9a2631f771430", mpn="CL05A106MP5NUNC", rated_V=10,
+        nominal_uF=10, tolerance=.2, bias=[[0, 1], [1, .85], [2, .585], [3, .415], [4, .305], [5, .235], [5.3, .22], [6, .19], [8, .13], [10, .095]])
+    # 10 V parts: +5V1 reaches 5.20 V.
+    switch = {**switch, "lcsc": "C315248", "minimum_rating_V": 10}
     rows = {
         "CW22": {**buck, "nets": [RADIO + "WL_BUCK_OUT", "GND"], "anchors": ["UW1.23", "UW1.20"]},
         "CW23": {**vbat, "lcsc": "C86295", "nominal_uF": 22, "nets": ["+3V3", "GND"], "anchors": ["UW1.9", "UW1.3"]},
         "CC7": {**switch, "nets": ["+5V1", "GND"], "anchors": ["U5.B1", "U5.C1"]},
         "CU4": {**switch, "nets": ["+5V1", "GND"], "anchors": ["U4.B1", "U4.C1"]},
-        # TI SLVSEU9D p5: at least 4 uF effective at VIN and 7 uF at VOUT. C45 and C48 share the first. CU4 and CC7 give 2.2 of the second.
+        # TI SLVSEU9D p5: at least 4 uF effective at VIN and 7 uF at VOUT. C45 and C48 share the first. C46, C47 and C49 share the
+        # second without CU4 and CC7, which stand at the switches: 2.7 uF each at 5.25 V with every loss below.
         **{ref: {**vbat, "source": "TI TPS63802 SLVSEU9D p5, effective capacitance, shared by the capacitors of the rail", "lcsc": "C86295", "nominal_uF": 22,
                  "bias_V": 5.25, "minimum_uF": low, "nets": [net, "GND"], "anchors": [pin, "U8.8"]}
-           for ref, low, net, pin in (("C45", 2., "+5V", "U8.10"), ("C48", 2., "+5V", "U8.10"), ("C46", 2.4, "+5V1", "U8.6"), ("C47", 2.4, "+5V1", "U8.6"))}}
+           for ref, low, net, pin in (("C45", 2., "+5V", "U8.10"), ("C48", 2., "+5V", "U8.10"), ("C46", 2.4, "+5V1", "U8.6"), ("C47", 2.4, "+5V1", "U8.6"),
+                                    ("C49", 2.4, "+5V1", "U8.6"))}}
     return dict(parts={r["lcsc"]: parts[r["lcsc"]] for r in rows.values()}, requirements=rows)
 
 

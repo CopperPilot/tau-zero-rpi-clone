@@ -40,7 +40,7 @@ def test_u8_stays_on_over_the_whole_input_range():
     assert off_v[1] < on_v[1] < fv.solve(4.75)["u8_V"]
 
 
-@pytest.mark.parametrize("plug,margin", [(4.75, .004), (4.845, .053), (5., .13), (5.1, .176)])
+@pytest.mark.parametrize("plug,margin", [(4.75, .001), (4.845, .051), (5., .127), (5.1, .174)])
 def test_efuse_margin(plug, margin):
     assert fv.solve(plug)["margin_A"] == pytest.approx(margin, abs=.001)
 

@@ -4653,8 +4653,8 @@
       "bottom_refs": "any"
     },
     "Murata DFE201612E": {
-      "source": "Murata DFE201612E p1 recommended patterns. 2.0 mm span, 0.9 mm gap and 1.6 mm width. https://www.murata.com/~/media/webrenewal/products/inductor/chip/tokoproducts/wirewoundmetalalloychiptype/m_dfe201612e.ashx",
-      "sha256": "940173b5c4ec3103b1e3f9d50586264b608c08e0172314bf48b950e77be9b0ac",
+      "source": "Murata specification J(E)TE243A-0006D-01 p5, recommended PCB pattern: 2.4 mm overall, 0.8 mm gap, 1.8 mm wide. The one-page leaflet m_dfe201612e shows 2.0 / 0.9 / 1.6 mm, which leaves no toe. https://search.murata.co.jp/Ceramy/image/img/P02/J(E)TE243A-0006.pdf",
+      "sha256": "6fbbdccedc9f58904a3e60d7e9c0e33917a03b7dd0d96716821988e89e4fb8ad",
       "basis": "recommendation",
       "parts": {
         "L3": "C668312"
@@ -4662,22 +4662,22 @@
       "lands": {
         "1": {
           "at": [
-            -0.725,
+            -0.8,
             0
           ],
           "size": [
-            0.55,
-            1.6
+            0.8,
+            1.8
           ]
         },
         "2": {
           "at": [
-            0.725,
+            0.8,
             0
           ],
           "size": [
-            0.55,
-            1.6
+            0.8,
+            1.8
           ]
         }
       },

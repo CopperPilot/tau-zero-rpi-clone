@@ -57,12 +57,13 @@ LCSC part-datasheet pages (inductors, crystals, ESD parts) are at `https://www.l
 | Input limit | U6.9, RE2 1.27k | ILIM = 3334/R (E p20) | 2.63 A nominal, **2.30-2.96 A worst case** (11 % eFuse error, E section 6.5; resistor 0.5 % and 200 ppm/K over 60 K). 2.98 A with a 1 % part | 0.036 A below a 3 A source | PASS |
 | Realistic full load, USB2/3 and headers empty | All +5V loads | Estimate: core 1.0 A (assumed) + Wi-Fi 0.23 + SD 0.15 + USB1 0.5 + HDMI 0.055 A | 1.9-2.2 A including losses and allowance | 0.10-0.40 A below the lowest limit | UNKNOWN until measured |
 | 5 W board load, USB1 and HDMI loaded | TYPEC1 -> U6 -> +5V | 4.75 V at a USB 2.0 high-power port | 4.716 V and 1.89 A with 150 mOhm from a 5.0 V source; 4.813 V with 100 mOhm. See CHANGES.md | -34 mV; 0.41 A below the lowest limit | FAIL at 150 mOhm, PASS at 100 mOhm. **Without U8.** With U8 the port has its own regulated supply: +5V 4.70 V, TYPEC2 4.916 V before copper, see CHANGES.md |
-| Same plus USB2/USB3 at 500 mA each | J1.1, .12, .23 | as above | 2.9-3.2 A | -0.6 to -0.9 A | FAIL: **not supported**. Budget 0.55 A shared by TYPEC2, J1 and DP40, see BRINGUP.md |
-| All loads at peak with U8, J1 and DP40 empty | TYPEC1 -> U6 | 2.299 A lowest limit | 2.246 A at 4.845 V, 2.169 A at 5.0 V at the plug (U8 at 90 %) | 0.053 / 0.130 A | PASS from 4.845 V; 4 mA left at 4.75 V |
-| FPC 5 V contacts | J1.1, .12, .23 | 400 mA per contact, 1.2 A (05A20L24P datasheet) | At most the shared budget, 0.55 A | +0.65 A | PASS |
-| FPC and header 5 V, lowest voltage | J1.1, .12, .23, DP40.2, .4 | **4.50 V**, stated by this board (USB 2.0 low-power port 4.40 V plus 0.10 V for a breakout) | 4.659 V behind U6 at 4.845 V at the plug | 159 mV for board copper | PASS; copper to be checked on the layout |
+| Same plus USB2/USB3 at 500 mA each | J1.1, .12, .23 | as above | 2.9-3.2 A | -0.6 to -0.9 A | FAIL: **not supported**. Budget 2.9 W shared by TYPEC2, J1 and DP40, 5 V and 3.3 V pins, see BRINGUP.md |
+| All loads at peak with U8, J1 and DP40 empty | TYPEC1 -> U6 | 2.299 A lowest limit | 2.248 A at 4.845 V, 2.172 A at 5.0 V at the plug (U8 at 90 %) | 0.051 / 0.127 A | PASS from 4.845 V; 1 mA left at 4.75 V |
+| The accessory budget in full use | TYPEC1 -> U6 | 2.299 A lowest limit | 2.9 W at 4.845 V, 3.2 W at 5.0 V, 3.5 W at 5.1 V: 2.271, 2.259, 2.275 A | 0.028 / 0.040 / 0.024 A | PASS. Not enforced by the board |
+| FPC 5 V contacts | J1.1, .12, .23 | 400 mA per contact, 1.2 A (05A20L24P datasheet) | At most the shared budget, 2.9 W or 0.62 A at 4.66 V | +0.58 A | PASS |
+| FPC and header 5 V, lowest voltage | J1.1, .12, .23, DP40.2, .4 | **4.40 V** at a low-power function (USB 2.0 section 7.2.2 p175) | 4.659 V behind U6 at 4.845 V at the plug | 259 mV for board copper | OPEN: looser than the old 4.75 V, draft D4 of WAIVERS.md. Not for a port above 100 mA |
 | FPC 3.3 V contact | J1.13 | 400 mA | Load not defined by us | - | State the limit |
-| Stated source | TYPEC1 | - | A USB-C supply rated 3 A that holds at least 4.845 V at the plug is required. At 4.75 V only 4 mA of eFuse margin is left. The board cannot tell a 0.5 A source from a 3 A one: nothing reads Rp | - | Documentation condition |
+| Stated source | TYPEC1 | - | A USB-C supply rated 3 A that holds at least 4.845 V at the plug is required. At 4.75 V only 1 mA of eFuse margin is left. The board cannot tell a 0.5 A source from a 3 A one: nothing reads Rp | - | Documentation condition |
 
 ### 1d. Voltages
 | Check | Netlist | Datasheet number (source) | Our value | Margin | Result |
