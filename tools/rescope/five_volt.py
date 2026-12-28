@@ -25,6 +25,7 @@ USB_A, HDMI_A = PORT_A + BLEEDER_A, .0605 + .00062  # with the DDC pull-ups and 
 # 96 % typical for 5 V to 3.3 V. 3.39 V is the highest output with R40/R41 and the 2 % reference.
 BUCK_V, BUCK_ETA = 3.39, .80
 BUCK_A, BOARD_3V3_A = 2., .5656           # p1, continuous. Load of the board itself: +3V3 of dc_drop in rea/critical.json
+J1_A = .52                                # largest load on J1, one contact pair or all three: the budget at the lowest plug voltage, under U9's lowest limit
 U8_LIMIT_A = 1.                           # highest load in TI's typical curves at 5.2 V out, p23 and p24. TI guarantees no value at 5 V
 RAIL_V = 5.                               # highest +5V for which a load on the 5 V pins is counted
 MARGIN_A = .02                            # least margin of the budget to the lowest eFuse limit
@@ -102,6 +103,11 @@ def budget_W(plug, eta=PLANNING):
     while (row := solve(plug, (steps + 1) / 10, eta)) and row["margin_A"] >= MARGIN_A:
         steps += 1
     return steps / 10
+
+
+def j1_beside_A(plug=4.845):
+    """What the budget leaves J1 at the lowest plug voltage beside 0.5 A on TYPEC2, rounded down to mA."""
+    return int(1000 * (budget_W(plug) - accessory_W(PORT_A)) / accessory_W(1.)) / 1000
 
 
 if __name__ == "__main__":

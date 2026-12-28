@@ -7,10 +7,12 @@ that the section does not list fails, and so does a row without a source. The vo
 gives before the copper of the board. The voltage of a port is that of the net at the input of its switch, less the loss in the switch. Section dc_drop of rea/critical.json then holds the copper of a layout to what is left at each pin.
 """
 import json
+from math import isclose
 from pathlib import Path
 import re
 
-from rea_hardware.gates import loadline
+from rea_hardware.gates import loadline, protection
+from rea_hardware.gates.sourcing import parse_value
 
 if __package__:
     from . import five_volt
@@ -22,7 +24,13 @@ USBC = "/Dual USB-C Power and Data, Status LEDs/"
 TYPEC1, USB1 = USBC + "TYPEC1_VBUS", USBC + "USB1_VBUS"
 HDMI = "/Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/HDMI_5V"
 PLUG_V = 4.845    # the supply requirement: lowest voltage at the TYPEC1 plug
-SWITCHES = {"U4": five_volt.USB_A, "U5": five_volt.HDMI_A}  # load of each port switch, B1 in and B2 out
+J1 = "J1_5V"
+SWITCHES = {"U4": five_volt.USB_A, "U5": five_volt.HDMI_A, "U9": five_volt.J1_A}  # largest load of each port switch, B1 in and B2 out
+# The net each of these pins belongs on. A pin on another 5 V net can have voltage enough and still miss its switch or its regulator.
+WIRING = {**{f"{ref}.B1": "+5V1" for ref in SWITCHES}, "U9.A1": "+5V1", "U4.B2": USB1, "U5.B2": HDMI, "U9.B2": J1, "U8.10": "+5V", "U8.6": "+5V1",
+          "TYPEC2.A4B9": USB1, "TYPEC2.B4A9": USB1, "HDMI1.18": HDMI, **dict.fromkeys(("J1.1", "J1.12", "J1.23"), J1),
+          **dict.fromkeys(("DP40.2", "DP40.4"), "+5V")}
+CONTACTS_A = {"U9": 1.2}  # J1: three contacts of 0.4 A
 
 
 def table():
@@ -61,6 +69,9 @@ def problems(net, tab, volts, capacitors):
     out, loads, idle = [], tab["loads"], tab["not_loads"]
     for name in sorted({n for n in net.values() if re.search(r"5V|VBUS", n) and not re.search(r"_EN$|^unconnected-", n)} - volts.keys()):
         out.append((name, "5 V net with no voltage in load_floors.py"))
+    for pin, name in WIRING.items():
+        if net.get(pin) != name:
+            out.append((pin, f"on {net.get(pin)}, belongs on {name}"))
     for pin, name in sorted(net.items()):
         if name not in volts or pin.split(".")[0] in capacitors:
             continue
@@ -85,6 +96,41 @@ def problems(net, tab, volts, capacitors):
     return out
 
 
+def switch_faults(net, code, value, guard):
+    """[(pin or part, message)] for each port switch: its part, its limit resistor, its enable, and its limit against its load.
+    ``net`` {pin: net}, ``code`` and ``value`` {ref: text} come from the schematic, ``guard`` is rea/protection-6l.json."""
+    out = []
+    pins = lambda name: {p for p, n in net.items() if n == name}  # noqa: E731
+    for ref, load in SWITCHES.items():
+        if ref not in guard["switches"]:
+            out.append((ref, "not in the protection profile"))
+            continue
+        sw = protection.Switch.model_validate(guard["switches"][ref])
+        r, limit = sw.resistor, sw.limits()
+        for part, want in ((ref, sw.lcsc), (r.ref, r.lcsc)):
+            if code.get(part) != want:
+                out.append((part, f"{code.get(part)} fitted, expected {want}"))
+        if not isclose(parse_value(value.get(r.ref, ""), "R") or 0, r.ohm):
+            out.append((r.ref, f"{value.get(r.ref)} fitted, expected {r.ohm:g} ohm"))
+        if net.get(r.outside) != "GND":
+            out.append((r.ref, f"{r.outside} is on {net.get(r.outside)}, not on ground"))
+        if pins(net.get(sw.ilim)) != {sw.ilim, r.junction}:
+            out.append((sw.ilim, f"only {r.junction} may be on this net, not {sorted(pins(net.get(sw.ilim)))}"))
+        for pin, name in sw.control.items():
+            if net.get(pin) != name:
+                out.append((pin, f"enable on {net.get(pin)}, expected {name}"))
+            if name.startswith("unconnected-") or len(pins(name)) < 2:
+                out.append((pin, "enable is open"))
+        if limit["min_A"] <= load:
+            out.append((ref, f"lowest limit {limit['min_A']:.3f} A is at or below its load of {load:.3f} A"))
+        if ref in CONTACTS_A:
+            if limit["max_A"] >= CONTACTS_A[ref]:
+                out.append((ref, f"highest limit {limit['max_A']:.3f} A is not under, but at or above {CONTACTS_A[ref]} A of the contacts"))
+            if sw.ceiling_A != CONTACTS_A[ref]:
+                out.append((ref, f"ceiling_A is {sw.ceiling_A}, the contacts take {CONTACTS_A[ref]} A"))
+    return out
+
+
 def rail_floor(net, tab=None):
     """Lowest +5V at U6 for the load line of the pipeline: the strictest load on +5V, directly or behind a switch, plus the copper to it.
 
@@ -104,6 +150,7 @@ if __name__ == "__main__":
         print(f"{pin:12} {low:.3f} V lowest, {row['min_V']} V needed, {1000 * (low - row['min_V']):.0f} mV left for copper. {row['source']}")
     print(f"Load line floor on +5V: {rail_floor(design)} V")
     bad = problems(design, tab, volts, sch.capacitors)
+    bad += switch_faults(design, sch.code, sch.value, json.loads((ROOT / "rea/protection-6l.json").read_text()))
     for pin, message in bad:
         print(f"FAIL {pin}: {message}")
     raise SystemExit(bool(bad))

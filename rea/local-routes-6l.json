@@ -268,5 +268,50 @@
     "net": "Net-(U8-FB)",
     "basis": "Engineering limit on explicit copper including barrels, as at U3. TI SLVSEU9D section 12.1 calls for input and output capacitors as close as possible and short tracks.",
     "max_mm": 3
+  },
+  "U9.C2-R54.1": {
+    "pads": [
+      "U9.C2",
+      "R54.1"
+    ],
+    "net": "Net-(U9-ILIM)",
+    "basis": "Engineering limit on explicit copper including barrels. TI TPS22950 sections 10.3 and 10.4 call for short, local connections.",
+    "max_mm": 1.1
+  },
+  "U9.C1-R54.2": {
+    "pads": [
+      "U9.C1",
+      "R54.2"
+    ],
+    "net": "GND",
+    "basis": "Engineering limit on explicit copper including barrels. TI TPS22950 sections 10.3 and 10.4 call for short, local connections.",
+    "max_mm": 1.5
+  },
+  "U9.B1-C50.1": {
+    "pads": [
+      "U9.B1",
+      "C50.1"
+    ],
+    "net": "+5V1",
+    "basis": "Engineering limit on explicit copper including barrels. TI TPS22950 sections 10.3 and 10.4 call for short, local connections.",
+    "max_mm": 1.5
+  },
+  "U9.C1-C50.2": {
+    "pads": [
+      "U9.C1",
+      "C50.2"
+    ],
+    "net": "GND",
+    "basis": "Engineering limit on explicit copper including barrels. TI TPS22950 sections 10.3 and 10.4 call for short, local connections.",
+    "max_mm": 1.5
+  },
+  "U9.B2-C51.1": {
+    "pads": [
+      "U9.B2",
+      "C51.1"
+    ],
+    "net": "J1_5V",
+    "basis": "Engineering limit on explicit copper including barrels. TI TPS22950 sections 10.3 and 10.4 call for short, local connections.",
+    "max_mm": 2
   }
 }

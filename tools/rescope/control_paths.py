@@ -22,7 +22,8 @@ CONTACTS = {
                "R19.1", "ED9.3", "ED9.8", "J1.8", "J1.13", "J1.22", "CE1.2", "C44.2", "SW1.2", "SW2.2",
                "CS16.2", "CS17.2", "CS18.2", "CS19.2", "TP10.1", "TP11.1", "TP12.1", "TP16.1"],
     "DP40.2": ["C3.1"],
-    "U8.6": ["J1.1", "J1.12", "J1.23"],
+    "U8.6": ["U9.B1", "U9.A1"],
+    "U9.B2": ["J1.1", "J1.12", "J1.23", "C52.1"],
     "U6.6": ["C40.1", "C44.1", "U3.4", "TP2.1"],
     "U6.7": ["CE1.1"],
     "U1.A16": ["SW1.1"],
@@ -46,13 +47,15 @@ NEAR = {
                                                               ("CS16.1", "CS17.1", "CS18.1", "CS19.1")),
     "second input capacitor of U3": (("U3.4",), ("C44.1",)),
     "eFuse slew rate capacitor": (("U6.7",), ("CE1.1",)),
+    "output capacitor at J1": (("J1.1",), ("C52.1",)),
     "sleep clock supply after RW22": (("Y3.2",), ("CW27.1",)),
 }
 # Rail assignments of the schematic change set. A pull-up on 3.3 V would overdrive the 1.8 V pins.
 RAILS = {
     "+1V8": {"RS7.1", "RP5.1", "RP7.1", "U2.15"},
     "+3V3_VCC_IO": {"RS9.1", "R42.2", "U1.D10", "U1.E18", "U1.F5", "U1.J6", "U1.M18", "U2.12"},
-    "+5V1": {"J1.1", "J1.12", "J1.23"},
+    "+5V1": {"U9.B1", "U9.A1"},
+    "J1_5V": {"U9.B2", "J1.1", "J1.12", "J1.23"},
     "+3V3": {"J1.9"},
     "GND": {f"J1.{n}" for n in (2, 7, 8, 10, 13, 19, 21, 22, 24)},
 }

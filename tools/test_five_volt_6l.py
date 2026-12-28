@@ -14,9 +14,10 @@ def on(net):
     return {p for p, n in SCH.net.items() if n == net}
 
 
-def test_u8_feeds_the_two_switches_and_nothing_else():
-    assert on("+5V1") == {"U8.6", "U4.B1", "U5.B1", "R50.1", "C46.1", "C47.1", "C49.1", "CU4.1", "CC7.1", "J1.1", "J1.12", "J1.23"}
-    assert {p for p in on("+5V") if p.split(".")[0] in ("U4", "U5", "U8")} == {"U8.10"}
+def test_u8_feeds_the_three_switches_and_nothing_else():
+    assert on("+5V1") == {"U8.6", "U4.B1", "U5.B1", "R50.1", "C46.1", "C47.1", "C49.1", "CU4.1", "CC7.1", "C50.1", "U9.B1", "U9.A1"}
+    assert on("J1_5V") == {"U9.B2", "C51.1", "C52.1", "J1.1", "J1.12", "J1.23"}
+    assert {p for p in on("+5V") if p.split(".")[0] in ("U4", "U5", "U8", "U9")} == {"U8.10"}
 
 
 def test_u8_pins_follow_the_data_sheet():
@@ -74,6 +75,17 @@ def test_u8_carries_the_whole_budget(plug):
     assert fv.solve(plug, fv.budget_W(plug) * high / fv.output()[1])["margin_A"] > .01
 
 
+def test_j1_has_its_own_limit():
+    """1.5k as at U4: the lowest limit is over the largest load of J1, the highest under its three contacts of 0.4 A."""
+    from rea_hardware.gates import protection
+    row = json.loads((ROOT / "rea/protection-6l.json").read_text())["switches"]["U9"]
+    limit = protection.Switch.model_validate(row).limits()
+    assert limit["min_A"] > fv.J1_A == .52 and limit["max_A"] < row["ceiling_A"] == pytest.approx(3 * .4)
+    # The least budget allows no more than that on J1, and beside a full TYPEC2 only the rest.
+    assert fv.budget_W(4.845) / fv.accessory_W(1.) == pytest.approx(fv.J1_A, abs=.005)
+    assert 0 < fv.j1_beside_A() < .03 and fv.accessory_W(fv.PORT_A + fv.j1_beside_A()) <= fv.budget_W(4.845)
+
+
 def test_budget_grows_with_the_plug_and_covers_a_full_port():
     low, mid, high = map(fv.budget_W, (4.845, 5., 5.1))
     assert fv.accessory_W(usb=.5) < low < mid < high
@@ -105,7 +117,7 @@ def test_u8_has_its_capacitance_without_the_switch_capacitors():
 
 def test_no_6v3_capacitor_on_a_5_v_net():
     """+5V reaches 5.36 V from a 5.1 V supply at +5 %."""
-    five = {"+5V", "+5V1", fv_net("HDMI_5V"), fv_net("USB1_VBUS"), fv_net("TYPEC1_VBUS")}
+    five = {"+5V", "+5V1", "J1_5V", fv_net("HDMI_5V"), fv_net("USB1_VBUS"), fv_net("TYPEC1_VBUS")}
     parts = {SCH.code[p.split(".")[0]] for p, n in SCH.net.items() if n in five and p.split(".")[0] in SCH.capacitors}
     assert not parts & {"C15525", "C335103"}, parts
 
@@ -123,5 +135,6 @@ def fv_net(end):
 def test_profile_uses_these_numbers():
     d = json.loads(Path(ROOT / "rea/critical.json").read_text())
     five, = [c["currents_A"]["+5V"] for c in d["dc_drop"]["cases"]]
-    assert five["U8.10"] == pytest.approx(fv.u8_input(5., fv.PLANNING), rel=.002)
-    assert d["supply"]["external_A"] == pytest.approx(fv.u8_input(d["supply"]["bus_floor_V"], fv.PLANNING), abs=1e-4)
+    assert five["U8.10"] == pytest.approx(fv.u8_input(5., fv.PLANNING, usb=fv.USB_A + fv.j1_beside_A()), rel=.002)
+    assert d["supply"]["external_A"] == pytest.approx(
+        fv.u8_input(d["supply"]["bus_floor_V"], fv.PLANNING, usb=fv.USB_A + fv.j1_beside_A()), abs=1e-4)

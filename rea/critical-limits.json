@@ -1705,6 +1705,10 @@
      "min_V": 1.8,
      "source": "TI TPS22950 SLVSFJ2B section 7.3, VIN 1.8 to 5.5 V"
     },
+    "U9.B1": {
+     "min_V": 1.8,
+     "source": "TI TPS22950 SLVSFJ2B section 7.3, VIN 1.8 to 5.5 V"
+    },
     "U6.5": {
      "min_V": 2.7,
      "source": "TI TPS25947 SLVSFC9C section 6.3, VIN at least 2.7 V"
@@ -1760,6 +1764,8 @@
     "U8.6": "Source of +5V1",
     "U4.B2": "Source of USB1_VBUS",
     "U5.B2": "Source of HDMI_5V",
+    "U9.B2": "Source of J1_5V",
+    "U9.A1": "Enable of U9, tied to its VIN. TI TPS22950 SLVSFJ2B section 7.3: high from 1 V, at most 5.5 V",
     "ED2.1": "Clamp, no supply function. Its stand-off voltage is a maximum",
     "ED8.1": "Clamp, no supply function. Its stand-off voltage is a maximum",
     "ED11.5": "Clamp, no supply function. Its stand-off voltage is a maximum",

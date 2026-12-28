@@ -28,7 +28,7 @@ def test_ports_and_parts_have_their_own_minimum():
     assert rows["TYPEC2.A4B9"] == rows["TYPEC2.B4A9"] == 4.75
     assert (rows["HDMI1.18"], TABLE["loads"]["HDMI1.18"]["max_V"]) == (4.8, 5.3)
     assert (rows["U2.2"], rows["U2.17"], rows["U2.20"], rows["U3.4"], rows["U6.5"]) == (3., 3., 3., 2.7, 2.7)
-    assert rows["U4.B1"] == rows["U5.B1"] == 1.8
+    assert rows["U4.B1"] == rows["U5.B1"] == rows["U9.B1"] == 1.8
     # The enable divider decides, not the 1.8 V start-up input of the data sheet.
     assert rows["U8.10"] >= lf.five_volt.enable()[0][1] > 1.8
     # J1 carries the host ports USB2 and USB3.
@@ -53,6 +53,16 @@ def test_ports_and_parts_have_their_own_minimum():
     # The port follows the input of its switch.
     ({"U4.B1": "+5V"}, None, None, "TYPEC2.A4B9", "below"),
     ({"U5.B1": "+5V"}, None, None, "HDMI1.18", "below"),
+    ({"U9.B1": "+5V"}, None, None, "J1.1", "below"),
+    # A pin on the wrong 5 V net fails even where the voltage would do.
+    ({"J1.12": "+5V1"}, None, None, "J1.12", "belongs on J1_5V"),
+    ({"J1.1": "+5V1", "J1.12": "+5V1", "J1.23": "+5V1"}, None, None, "J1.23", "belongs on J1_5V"),
+    ({"J1.12": lf.USB1}, None, None, "J1.12", "belongs on J1_5V"),
+    ({"TYPEC2.B4A9": "+5V1"}, None, None, "TYPEC2.B4A9", "belongs on " + lf.USB1),
+    ({"TYPEC2.A4B9": "J1_5V"}, None, None, "TYPEC2.A4B9", "belongs on " + lf.USB1),
+    ({"U5.B1": lf.USB1}, None, None, "U5.B1", "belongs on +5V1"),
+    ({"DP40.2": "+5V1"}, None, None, "DP40.2", "belongs on +5V"),
+    ({"U9.A1": "+3V3_VCC_IO"}, None, None, "U9.A1", "belongs on +5V1"),
     ({"U4.B1": "GND"}, None, None, lf.USB1, "no voltage"),
     ({"U4.B2": "+5V1"}, None, None, lf.USB1, "no voltage"),
     ({"U8.6": "+5V"}, None, None, "+5V1", "no voltage"),
@@ -60,6 +70,7 @@ def test_ports_and_parts_have_their_own_minimum():
     ({"CN1.1": "+5V"}, None, None, "CN1.1", "no sourced minimum"),
     ({"C99.1": "+5V"}, None, None, "C99.1", "no sourced minimum"),
     ({"J1.12": "+5V"}, None, None, "J1.12", "below"),
+    ({"U9.B2": "+5V1"}, None, None, "J1_5V", "no voltage"),
     (None, None, {"+5V": (4.39, 5.5)}, "DP40.2", "below"),
     (None, None, {"+5V": (4.3, 5.5)}, "U8.10", "below"),
     (None, None, {lf.HDMI: (4.79, 5.2)}, "HDMI1.18", "below"),
@@ -67,6 +78,40 @@ def test_ports_and_parts_have_their_own_minimum():
     (None, None, {lf.USB1: (4.9, 5.26)}, "TYPEC2.B4A9", "above")])
 def test_a_planted_fault_is_found(net, edit, volts, where, text):
     rows = found(net, edit, volts)
+    assert any(w == where and text in message for w, message in rows), rows
+
+
+def switched(net=None, code=None, value=None, edit=None):
+    guard = json.loads((ROOT / "rea/protection-6l.json").read_text())
+    if edit:
+        edit(guard["switches"])
+    return lf.switch_faults({**SCH.net, **(net or {})}, {**SCH.code, **(code or {})}, {**SCH.value, **(value or {})}, guard)
+
+
+def test_the_port_switches_pass():
+    assert not switched()
+
+
+OPEN = "unconnected-(U9-ON-PadA1)"
+
+
+@pytest.mark.parametrize("args, where, text", [
+    (dict(value={"R54": "4.7k"}), "R54", "expected 1500 ohm"),
+    (dict(code={"R54": "C138135"}), "R54", "expected C155737"),
+    (dict(code={"U9": "C55136"}), "U9", "expected C3230039"),
+    (dict(net={"U9.A1": OPEN}), "U9.A1", "expected +5V1"),
+    (dict(net={"U9.A1": OPEN}, edit=lambda s: s["U9"]["control"].update({"U9.A1": OPEN})), "U9.A1", "open"),
+    (dict(net={"U4.A1": "GND"}), "U4.A1", "expected"),
+    (dict(net={"R54.2": "+5V1"}), "R54", "ground"),
+    (dict(net={"R54.1": "GND"}), "U9.C2", "only"),
+    (dict(net={"R55.1": "Net-(U9-ILIM)"}), "U9.C2", "only"),
+    (dict(edit=lambda s: s.pop("U9")), "U9", "protection"),
+    # A resistor that fits in the profile and on the board, but gives the wrong limit.
+    (dict(value={"R54": "2k"}, edit=lambda s: s["U9"]["resistor"].update(ohm=2000)), "U9", "below its load"),
+    (dict(value={"R54": "1k"}, edit=lambda s: s["U9"]["resistor"].update(ohm=1000)), "U9", "at or above 1.2 A"),
+    (dict(edit=lambda s: s["U9"].pop("ceiling_A")), "U9", "contacts")])
+def test_a_planted_switch_fault_is_found(args, where, text):
+    rows = switched(**args)
     assert any(w == where and text in message for w, message in rows), rows
 
 
@@ -83,10 +128,12 @@ def test_the_load_line_uses_the_strictest_load_that_is_on_the_rail():
 
 def test_j1_runs_from_u8_and_keeps_the_limit_of_a_usb_port():
     low, high = lf.voltages(SCH.net)["+5V1"]
-    assert {SCH.net[p] for p in ("J1.1", "J1.12", "J1.23")} == {"+5V1"} and low - 4.75 > .19 and high < 5.25
+    port = lf.voltages(SCH.net)["J1_5V"]
+    assert {SCH.net[p] for p in ("J1.1", "J1.12", "J1.23")} == {"J1_5V"} and SCH.net["U9.B1"] == SCH.net["U9.A1"] == "+5V1"
+    assert port == (pytest.approx(low - fv.J1_A * fv.SWITCH_OHM), high) and port[0] - 4.75 > .16 and high < 5.25
     budgets = json.loads((ROOT / "rea/critical.json").read_text())["dc_drop"]["cases"][0]["budgets"]
     rows = [b for b in budgets if b["name"].startswith("5 V J1.")]
-    assert len(rows) == 3 and all(b["path"]["+5V1"][0] == "R50.1" and "+5V" not in b["path"] for b in rows)
+    assert len(rows) == 3 and all(b["path"]["+5V1"] == ["R50.1", "U9.B1"] and b["path"]["J1_5V"][0] == "U9.B2" and "+5V" not in b["path"] for b in rows)
     # Room for the current of J1 itself, which the load case does not have.
     assert all(1000 * (low - 4.75) - b["available_mV"] > 200 * fv.budget_W(4.845) / fv.accessory_W(1.) for b in rows)
 

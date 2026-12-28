@@ -1092,6 +1092,44 @@
         }
       }
     },
+    "U9": {
+      "source": "TI TPS22950 SLVSFJ2B pp 4, 17 and 21–23 YBH0006-C02. https://www.ti.com/lit/ds/symlink/tps22950.pdf",
+      "sha256": "e0f4f5766ba30309af96287e20345b34b38986da59bb0e644bf5401e009c0c66",
+      "lcsc": "C3230039",
+      "mpn": "TPS22950YBHR",
+      "pins": {
+        "A1": {
+          "name": "ON",
+          "kind": "input",
+          "net": "+5V1"
+        },
+        "A2": {
+          "name": "~{FLT}",
+          "kind": "open_collector",
+          "net": null
+        },
+        "B1": {
+          "name": "VIN",
+          "kind": "power_in",
+          "net": "+5V1"
+        },
+        "B2": {
+          "name": "VOUT",
+          "kind": "power_out",
+          "net": "J1_5V"
+        },
+        "C1": {
+          "name": "GND",
+          "kind": "power_in",
+          "net": "GND"
+        },
+        "C2": {
+          "name": "ILIM",
+          "kind": "passive",
+          "net": "Net-(U9-ILIM)"
+        }
+      }
+    },
     "CP26": {
       "source": "KEMET T2004 T490 pp5-6 case B, p8 polarity stripe and Table 2 density B. Board assigns positive pin 1. https://content.kemet.com/datasheets/KEM_T2004_T490.pdf#page=8",
       "sha256": "02a4c33830115ef8ec77fd70a7a92cda73dc215b04d1501742aead64bec8a167",
