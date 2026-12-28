@@ -11,13 +11,16 @@ import ctypes.util
 import json
 
 PARTS = {
-    "U6 slew": "TPS25947 p11 0.5 V/ms (2.7 V in) and 0.61 (12 V) with 3.3 nF, typical; p10 dVdt current 0.81/2.21/3.82 uA for the spread",
-    "U6 limit": "2.299 A lowest, 2.964 highest (tools/rescope/five_volt.py); on-resistance 28.2 typical, 45 mOhm highest (p8). Foldback under 1.9 V out is left out",
+    "U6 slew": "TPS25947 (SLVSFC9C, May 2026) p12 0.5 V/ms (2.7 V in) and 0.61 (12 V) with 3.3 nF, typical; p11 dVdt current 0.81/2.21/3.82 uA for the spread",
+    "U6 limit": "2.299 A lowest, 2.964 highest (tools/rescope/five_volt.py); on-resistance 28.2 typical, 45 mOhm highest (p9). Foldback under 1.9 V out is left out",
     "U8": "TPS63802 p6: starts at 3.83 to 4.32 V on +5V, limit rises in 224 us; 2.6 A out at 4.3 V in is an estimate; 90 % efficiency assumed",
     "U9": "TPS22950 p6, p7: 34 mOhm typical, limit 0.545 to 0.99 A after 5 us, 600 us rise",
     "U3": "SY8089 p4: 1.2 ms soft start; 90 % assumed",
     "PMIC": "Constant power from the time the rails are up. Order and time are not published: 2 ms after 3.5 V on +5V, rising in 1 ms, assumed",
     "CP26": "150 uF, 0.5 Ohm (T490B157M010ATE500)",
+    "U4": "the same part as U9, on when a cable is attached (TPS22950 SLVSFJ2B p6, p7)",
+    "Droop": "Load: 10 uF beside 44 Ohm, USB 2.0 7.2.4.1. Lag of U8 2 us, set so that a step of 0.1 to 1 A dips 0.2 V as in TPS63802 p25; 4 us as the bad case. "
+             "Two contacts of 30 mOhm and 20 nH, or a 1 m cable with 0.46 Ohm and 1 uH more: assumed",
 }
 
 # Farad. Nominal values for the inrush, bias-corrected ones for the dips (TABLES.md section 2b).
@@ -118,6 +121,55 @@ Bshort acc 0 I=(v(f)>0.5)?v(acc)/0.02:0
 .end"""
 
 
+def attach(limit=.99, port_uF=0, device_uF=10, device_A=.5):
+    """U4 turns on at 30 ms, with a capacitor behind it and a device that starts at 4 V. For the argument extra of deck()."""
+    return f"""Vat at 0 pwl(0 0 30m 0 30.001m 1)
+Bs4 0 s4 I=(v(at)>0.5 && v(s4)<1)?1/600u*1u:0
+Cs4 s4 0 1u ic=0
+Rs4 s4 0 1g
+B4 eight usb I=min({limit},max(0,(min(v(eight),5.2*v(s4))-v(usb))/0.034))
+Cusb usb 0 {(.1 + port_uF + device_uF) * 1e-6} ic=0
+Bdev usb 0 I=(v(usb)>4)?{device_A}:0
+Rdev usb 0 1k"""
+
+
+CABLE = {"plugged in directly": (.06, 20e-9), "1 m cable": (.524, 1e-6)}
+
+
+def droop(spice, cable, lag=4e-6, bulk_uF=0, esr=.035, at_port=False, load="usb"):
+    """The test load of USB 2.0 7.2.4.1 on TYPEC2 while VBUS is already on. Returns (dip of +5V1 in V, time in us that it is over 330 mV).
+    +5V1 has 8.2 uF left of its ceramics. U4 passes everything for 5 us and holds its highest limit then. load="step": U8 alone, 0.1 to 1 A."""
+    volt, c, idle = 4.95, 8.2e-6, .061 if load == "usb" else .1
+    ohm, henry = CABLE[cable]
+    bulk = f"Rb {'u' if at_port else 'e'} b {esr}\nCb b 0 {bulk_uF * 1e-6} ic={volt}" if bulk_uF else ""
+    device = (f"Bd u x I=v(s)*(v(u)-v(x))/0.001\nRx x y {ohm}\nLx y d {henry} ic=0\nCd d 0 10u ic=0\nRd d 0 44\nRo x 0 1meg"
+              if load == "usb" else "Bd e 0 I=v(s)*0.9")
+    gain = c / lag
+    d = spice.run(f"""* droop of +5V1
+* U8: proportional and integral part, one lag, 2.6 A at most
+Bi 0 i I=(v(ic)<2.6 || v(e)>{volt})?{gain / (4 * lag)}*({volt}-v(e))*1e-3:0
+Ci i 0 1m ic={idle}
+Ri i 0 1g
+Bc 0 ic I=min(2.6,max(0,v(i)+({volt}-v(e))*{gain}))
+Rc ic 0 1
+Cl ic 0 {lag / 2} ic={idle}
+B8 0 e I=v(ic)
+C8 e 0 {c} ic={volt}
+Bb e 0 I={idle}
+{bulk}
+Vh h 0 pwl(0 0 0.02m 0 0.0201m 1 0.025m 1 0.0251m 0)
+B4 e u I=min((v(h)>0.5)?200:0.99,max(0,(v(e)-v(u))/0.034))
+Cu u 0 0.1u ic={volt}
+Ru u 0 1meg
+Vs s 0 pwl(0 0 0.02m 0 0.02001m 1)
+{device}
+.options reltol=1e-3 method=gear
+.tran 0.02u 0.4m 0 0.02u uic
+.end""", ("time", "e"))
+    rows = [(t, v) for t, v in zip(d["time"], d["e"]) if t > 19e-6]
+    return round(volt - min(v for t, v in rows), 2), round(1e6 * sum(b[0] - a[0] for a, b in zip(rows, rows[1:]) if a[1] < volt - .33), 1)
+
+
 def analyse(d, start=0.0, floor_from=None):
     t = d["time"]
     inside = [i for i, x in enumerate(t) if x >= start]
@@ -151,9 +203,16 @@ CASES = {
     "short on J1, board at its peak, 5.1 V, nominal limits": (dict(volt=5.1, peak=PEAK, short_ms=30, c=BIASED), 30e-3),
     "short on J1, board at 60 % of its peak, 5.1 V, nominal limits": (dict(volt=5.1, peak=part(.6), short_ms=30, c=BIASED), 30e-3),
     "short on J1, board at 40 % of its peak, 4.845 V, lowest limit": (dict(LOW, peak=part(.4), short_ms=30, c=BIASED, u9_limit=.99), 30e-3),
+    # C212682 is 150 uF +/-20 %. The loads before it are those of the board without the 0.5 A of TYPEC2
+    **{f"device attached to TYPEC2, {k}, board at {x:.0%} of its peak, 4.845 V, lowest limit": (
+        dict(LOW, peak=dict(part(x), u8_load=.061), c=BIASED, extra=attach(port_uF=uF)), 30e-3)
+       for k, uF in (("as it is", 0), ("180 uF behind U4", 180)) for x in (.6, 1)},
     "plug pulled, board at its peak": (dict(peak=PEAK, c=BIASED, unplug_ms=30, end_ms=32), 30e-3),
     "plug pulled, board idle": (dict(c=BIASED, unplug_ms=30, end_ms=36), 30e-3),
 }
+
+
+DROOP = {"as it is": {}, "120 uF, 35 mOhm on +5V1": dict(bulk_uF=120), "120 uF, 35 mOhm behind U4": dict(bulk_uF=120, at_port=True)}
 
 
 def solve(spice, name):
@@ -186,6 +245,10 @@ def main():
     result = {name: solve(spice, name) for name in CASES}
     for name, row in result.items():
         print(name + ": " + ", ".join(f"{k} {v}" for k, v in row.items()))
+    for cable in CABLE:
+        for name, kw in DROOP.items():
+            got = [droop(spice, cable, lag, **kw) for lag in (2e-6, 4e-6)]
+            print(f"USB hot-plug, {cable}, {name}: dip {got[0][0]} to {got[1][0]} V, over 330 mV for {got[0][1]} to {got[1][1]} us")
     if args.json:
         with open(args.json, "w") as f:
             json.dump(dict(parts=PARTS, cases=result), f, indent=1)

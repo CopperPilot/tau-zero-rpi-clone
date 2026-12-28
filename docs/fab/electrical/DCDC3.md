@@ -1,5 +1,7 @@
 # AXP313A voltages and order at power-on (R4.02)
 
+**Decision, 28 Dec 2026 (coordinator): accepted as a measurement at bring-up, with the stop rule below. It stays a stated risk: if the published evidence does not hold for our parts, one board is lost.**
+
 Checked 28 Dec 2026. Nothing has been measured. No supplier was contacted.
 
 **Conclusion.** The published evidence supports ordering the boards with the DRAM rail connected directly, as it is. It does **not** prove the value in our parts, because X-Powers publishes none. R4.02 stays open until TP6 is measured on the first board. If the evidence is wrong, one board is at risk, not the batch, as long as the first-article procedure below is followed.

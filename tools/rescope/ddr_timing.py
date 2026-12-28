@@ -30,8 +30,8 @@ def write(lo, hi):
 
 
 def read(lo, hi):
-    """Window in ps in which all bits of a byte are valid at the controller, one strobe delay for the byte."""
-    return v("tQH") - v("tDQSQ") - (max(hi, 0) - min(lo, 0))
+    """Window in ps in which all bits of a byte are valid at the controller, one strobe delay for the byte. Note g on p53: tQH loses tJIT(per)."""
+    return v("tQH") - v("jitter") - v("tDQSQ") - (max(hi, 0) - min(lo, 0))
 
 
 def command(lo, hi, cycles=1):

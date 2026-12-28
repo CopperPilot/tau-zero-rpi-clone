@@ -41,3 +41,21 @@ def test_load_at_which_the_short_takes_the_board_down(spice, base, holds, falls)
         d = spice.run(sim.deck(**dict(base, peak=sim.part(x), short_ms=30, c=sim.BIASED, end_ms=34)), ("time", "five"))
         return min(v for t, v in zip(d["time"], d["five"]) if t > .03)
     assert low(holds) > 3.6 > 3.5 > low(falls)
+
+
+def test_usb_hot_plug(spice):
+    """TABLES.md section 2c."""
+    step = sim.droop(spice, "1 m cable", 2e-6, load="step")[0]
+    assert step == pytest.approx(.2, abs=.03)     # the plot of TI, TPS63802 p25
+    for lag in (2e-6, 4e-6):
+        assert sim.droop(spice, "1 m cable", lag)[0] > 1.6 and sim.droop(spice, "plugged in directly", lag)[0] > 2.6
+        for at_port in (False, True):
+            assert sim.droop(spice, "1 m cable", lag, bulk_uF=120, at_port=at_port)[0] <= .33
+            assert sim.droop(spice, "plugged in directly", lag, bulk_uF=120, at_port=at_port)[0] > .9
+
+
+def test_a_bulk_capacitor_behind_u4_resets_a_board_at_its_peak(spice):
+    low = {k: run(spice, k)["five_min_V"] for k in sim.CASES if k.startswith("device attached")}
+    assert len(low) == 4
+    for name, volt in low.items():
+        assert (volt < 3.5) == ("180 uF" in name and "100%" in name), (name, volt)

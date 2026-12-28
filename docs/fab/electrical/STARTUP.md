@@ -1,7 +1,7 @@
 # Start-up and faults of the 5 V tree (checklist R4.04)
 
 **Result: calculated, nothing is measured.** A simulation with simple models covers +5V, U8, U9 and the plug current. The rest is read from data sheets.
-Normal start and full load are inside the limits. **A short on J1 or the 40-pin header can take the whole board down when it is busy.** R4.04 stays open until a board is measured.
+Normal start and full load are inside the limits **if the assumed numbers below hold**, so no row is a plain PASS. **A short on J1 or the 40-pin header can take the whole board down when it is busy.** R4.04 stays open until a board is measured.
 
 ## What the simulation is
 
@@ -15,14 +15,19 @@ and constant-power loads. At full load it gives 4.665 V on +5V, the separate DC 
 
 | Case | +5V | Plug | Verdict |
 |---|---|---|---|
-| Start, nominal | up in 8.7 ms, then dips to 4.72 V while U8 and U3 charge their outputs | 0.13 A while +5V rises, then at the limit of U6 for 0.1 ms | PASS |
-| Start, fastest ramp, 5.355 V, capacitors +20 % | up in 4.9 ms, dips to 5.05 V | 0.31 A, then at the limit for 0.1 ms | PASS |
-| Start, slowest ramp | up in 25.9 ms, dips to 4.72 V | 0.05 A, then at the limit for 0.1 ms | PASS |
-| Start with a 100 uF, 0.52 A accessory on J1 | dips to 4.65 V, ends at 4.88 V. ACC_5V ends at 5.01 V | same as nominal | PASS |
-| All loads to their peak, 4.845 V at the plug, lowest limit of U6 | dips to 4.61 V, ends at 4.665 V | 2.25 A, under the 2.299 A limit | PASS, by 0.05 A |
-| Short on J1, board idle | dips to 4.62 V. +5V1 is back over 4.75 V after 0.07 ms | at the limit for a moment | PASS |
+| Start, nominal | up in 8.7 ms, then dips to 4.72 V while U8 and U3 charge their outputs | 0.13 A while +5V rises, then at the limit of U6 for 0.1 ms | inside, if 1, 2 |
+| Start, fastest ramp, 5.355 V, capacitors +20 % | up in 4.9 ms, dips to 5.05 V | 0.31 A, then at the limit for 0.1 ms | inside, if 1, 2 |
+| Start, slowest ramp | up in 25.9 ms, dips to 4.72 V | 0.05 A, then at the limit for 0.1 ms | inside, if 1, 2 |
+| Start with a 100 uF, 0.52 A accessory on J1 | dips to 4.65 V, ends at 4.88 V. ACC_5V ends at 5.01 V | same as nominal | inside, if 1, 2 |
+| All loads to their peak, 4.845 V at the plug, lowest limit of U6 | dips to 4.61 V, ends at 4.665 V | 2.25 A, under the 2.299 A limit | inside by 0.05 A, if 1 |
+| Device attached to TYPEC2 at 60 % / 100 % of the peak, 4.845 V | dips to 4.70 / 4.65 V. +5V1 stays over 5.0 V | under the limit | inside, if 1 |
+| Short on J1, board idle | dips to 4.62 V. +5V1 is back over 4.75 V after 0.07 ms | at the limit for a moment | inside, if 1, 3 |
 | Short on J1, board busy | **falls to about 3.4 V. U8 stops, TYPEC2 and HDMI lose their 5 V. +3V3 leaves regulation** | at the limit | **FAIL**, see below |
 | Cable pulled, board idle / at its peak | under 3.47 V after 0.71 ms / 0.04 ms | | no time to save anything |
+
+Conditions, each an assumption: **1** the converter efficiencies above, **2** the time at which the PMIC loads +5V, **3** 2.6 A from U8 and a response of U9 within 5 us (TI, typical).
+
+A device plugged in **behind an adapter that is already powered** pulls +5V1 down by 1.7 to 2.8 V for some 10 us: [TABLES.md](TABLES.md), section 2c.
 
 The first 1 ms is left out of the plug current: there C5 alone (10 uF, before U6) charges from an ideal source.
 
@@ -35,13 +40,13 @@ board survives while it takes less than:
 | 4.845 V, lowest limit of U6 and highest of U9 | survives at 0.8 A, falls at 1.0 A |
 
 The limits protect the parts. They do not keep the board running. An accessory with a hard short can therefore reset a busy board, with the risk of a damaged SD card file system. This is inherent
-in one 3 A input feeding everything, and a lower U9 limit would cut the 0.52 A accessory budget. **For the owner: accept, or lower the budget.** I changed nothing.
+in one 3 A input feeding everything, and a lower U9 limit would cut the 0.52 A accessory budget. **Accepted by the coordinator on 28 Dec**, because no part is overloaded. It is stated in README and BRINGUP.md.
 
 ## From the data sheets
 
 | Fault | What the sheets say | Result |
 |---|---|---|
-| Short on +5V | U6 limits the current, heats up, switches off, and tries again 110 ms after it has cooled (TI TPS259470 p10, p32, p35) | Repeats until the short is gone. Source sees at most 2.96 A |
+| Short on +5V | U6 limits the current, heats up, switches off, and tries again 110 ms after it has cooled (TI TPS259470, SLVSFC9C May 2026, p11, p33, p36) | Repeats until the short is gone. Source sees at most 2.96 A |
 | Short that stays on J1, DP40, TYPEC2 or HDMI | U9, U4, U5 limit after 5 us (TI TPS22950 p6). If they get hot they switch off and on again (p13) | Recovers by itself. Heat of the part and of the copper around it is not calculated |
 | Short on +3V3 | The SY8089 switches off for good, "Short Circuit Protection Latch Off" (p4), when the output is under 40 % after soft start (p6) | **Expected: stays off until the cable is pulled.** Not tested |
 | Short or overload on a PMIC rail | AXP313A switches off on undervoltage of an output (register 1DH, on by default) | **Expected: needs the cable pulled.** How it restarts is not published |
@@ -52,8 +57,8 @@ in one 3 A input feeding everything, and a lower U9 limit would cut the 0.52 A a
 
 | What | How it closes |
 |---|---|
-| Order and delay of the AXP313A rails, and U2.12 (DCDC3) at first power | Measure all rails at first power, [DCDC3.md](DCDC3.md) |
-| +5V, +5V1 and the plug current at start, with and without 100 uF on J1 | Oscilloscope on the first board |
+| Order and delay of the AXP313A rails, and U2.4 (DCDC3) at first power | Not published, so nothing before the order can close it. Measure all rails at first power, [DCDC3.md](DCDC3.md) |
+| +5V, +5V1 and the plug current at start, with and without 100 uF on J1 | Oscilloscope on the first board. The efficiency of the AXP313A is not published |
 | Short on J1 at idle and at full load, with the SD card mounted | Test on the first board |
 | Restart after an undervoltage, slow or dirty plug contact | Test. No published timing for the AXP313A |
 | Supplies that need longer than our ramp or cut off at a short overload of 0.1 ms | Try several USB-C supplies |

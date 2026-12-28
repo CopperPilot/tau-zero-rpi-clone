@@ -1,6 +1,6 @@
 # Electrical pass/fail tables
 
-Schematic of 28 Dec 2026 (fab/tau-6l 415e3af, with U8 and U9). Pins are written ref.pin. Page numbers are PDF pages.
+Schematic of 28 Dec 2026 (fab/tau-6l 61f6c39, with U8, U9, C53 and C54). Pins are written ref.pin. Page numbers are PDF pages.
 **Nothing here is measured. No board exists.** Checklist items: R4.05 (section 1), R4.07 and R4.08 (section 2), R4.06 (section 3), R5.04 (section 4), R7.01 and R7.04 (section 5), R4.10 (section 8, open blockers).
 
 | Mark | Meaning |
@@ -10,7 +10,7 @@ Schematic of 28 Dec 2026 (fab/tau-6l 415e3af, with U8 and U9). Pins are written 
 | **A** | Our side rests on an assumed number, named in the row |
 | **P** | A shipping board does the same. Supports a decision, does not pass a row |
 
-PASS = covered by D or C. FAIL = outside a published number. OPEN = no published number, or only P or A. An OPEN row is not passed.
+PASS = covered by D or C. "PASS if" = the same, under the condition named. FAIL = outside a published number. OPEN = no published number, or only P or A. An OPEN row is not passed.
 
 ## Sources
 | Key | Document |
@@ -21,8 +21,8 @@ PASS = covered by D or C. FAIL = outside a published number. OPEN = no published
 | X | AXP313A **v1.0**, May 2021, https://datasheet.lcsc.com/datasheet/pdf/ace17b6ccf0935eec1dd20b25fd5d623.pdf?productCode=C5365290 |
 | X01 | AXP313A v0.1, Nov 2020, https://widora.cn/_media/axp313a_datasheet_v0.1-20201105.pdf. Preliminary: used only where v1.0 is silent, and marked |
 | B | SY8089, https://datasheet.lcsc.com/datasheet/pdf/b89d9965f449d2e3580efdbdb3cc709b.pdf?productCode=C5187495 |
-| E | TPS25947 eFuse, https://www.ti.com/lit/ds/symlink/tps25947.pdf |
-| L | TPS22950, https://www.ti.com/lit/ds/symlink/tps22950.pdf |
+| E | TPS25947 eFuse, SLVSFC9C, revised May 2026, https://www.ti.com/lit/ds/symlink/tps25947.pdf |
+| L | TPS22950, SLVSFJ2B, https://www.ti.com/lit/ds/symlink/tps22950.pdf |
 | K | TPS63802, https://www.ti.com/lit/ds/symlink/tps63802.pdf |
 | T | TUSB320LI, https://www.ti.com/lit/ds/symlink/tusb320li.pdf |
 | D | K4B4G1646E Rev 1.1, https://datasheet.lcsc.com/datasheet/pdf/93e08929cb6df02951a3e8ade9d17a70.pdf?productCode=C2940213 |
@@ -32,6 +32,10 @@ PASS = covered by D or C. FAIL = outside a published number. OPEN = no published
 | J | Johanson 2450AT07A0100001T, https://www.johansontechnology.com/docs/4417/Antenna-2450AT07A0100001T.pdf |
 | S | Samsung MLCC DC-bias data, https://product.samsungsem.com/mlcc/<part number>.do (typical curves) |
 | U | USB 2.0 specification, usb.org |
+| TC | USB Type-C specification R2.5, March 2026, usb.org |
+| SD | Transcend USDC10M-2 microSD data sheet, https://uk.transcend-info.com/products/images/modelpic/585/Product%20Sheet_USDC10M-2.pdf |
+| N1 | Review of the MangoPi MQ Quad (H616, AXP313A, DDR3, 65 x 30 mm): power, https://bret.dk/mangopi-mq-quad-review/, and temperature without cooling, https://bret.dk/?p=2765 |
+| N2 | NanoPi M1 Plus schematic (AP6212), https://wiki.friendlyelec.com/wiki/images/archive/8/85/20170518070417%21NanoPi-M1-Plus-1702-Schematic.pdf |
 | R1 | Orange Pi Zero 2W schematic (H616 family, AXP313A), https://file1.elecfans.com/web2/M00/02/5E/wKgZoma7IIKAQdBFAAjYLi5kaM4604.pdf |
 | R2 | MangoPi MQ-Quad schematic (H616, DDR3, AXP313A), https://widora.cn/_media/mq-quad-sch-v1p2.pdf |
 | R3 | Yuzuki Chameleon schematic (H616, DDR3, AXP313A), https://cdn.hackaday.io/files/1871668007710144/SCH_Schematic1_2022-08-21.pdf |
@@ -51,33 +55,33 @@ Allwinner's data sheet gives no currents ("contact Allwinner FAE", H p35), but i
 | DRAM rail | U2.4, LP3 -> UD1, U1.L9-L13 | DCDC3 2 A (X p11) | 1 A at 1.5 V (G p9). Chip alone: IDD5B 210, IDD4R 120 + IDDQ4R 93, IDD7 195 mA (D p41, 1866 column) | 1.0 A | D | PASS |
 | 1.8 V rail | U2.15 -> U1.D11,D12,D18,F18,H17,H20,L14 | ALDO1 300 mA (X p11) | 100 mA (G p9) | 200 mA | D | PASS |
 | 3.3 V IO rail | U2.12 -> U1.D10,E18,F5,J6,M18 and pull-ups | DLDO1 500 mA (X p12) | 200 mA (G p9) | 300 mA | D | PASS |
-| +3V3, on-board load | U3 -> UW1.9/.22, TF1.4, U61.8, U1.D7, U7.12, Y3 | SY8089 2 A (B p1), 2 A used as the limit | Wi-Fi Tx 0.32 A (C p79), SD 0.2 A (assumed), flash 0.025 A, rest 0.02 A = 0.57 A | 1.43 A | A | PASS |
-| +3V3 with accessories | plus J1.9, DP40.1, .17 | as above | + 0.68 A, the whole accessory budget at 4.845 V = 1.25 A | 0.75 A | A | PASS for current; heat is the next rows |
-| SY8089 heat, on-board load | U3 | 170 C/W, Tj 125 C (B p2) | 1.88 W out, 90 % (assumed): 0.21 W, +36 C | Air up to 89 C | A | PASS |
-| **SY8089 heat, accessories on 3.3 V** | U3 | as above; 0.6 W at 25 C | 4.1 W out: 0.46 W at 90 %, 0.30 W at 93 % (assumed), +51 to +78 C | Air at the part up to 47 C at 90 % | A | **OPEN**: full 3.3 V budget at 85 % or warm air is not supported by the data sheet |
-| PMIC heat | U2 | 32.6 C/W to air, 6.82 to the board (X p10); warning at 125 C (X p16) | CPU 0.99, SYS 1.5, DRAM 0.95 W at 85 % (assumed) and both LDOs: 0.6 + 0.66 = 1.3 W: +9 C over the board, +41 C over air | Board up to 116 C | A | PASS. **Its shutdown at 125 C is off by default** (REG1AH bit 1 = 0, X p22) |
-| USB1 VBUS switch | U4.B1/B2, R45 1.5k | 2.7 A max (L p5); ILIM = 1.18 x R^-1.072 (L p15) | Limit 0.764 A, 0.545-0.99 A worst case | +0.045 A over 0.5 A at the lowest limit | C | PASS |
+| +3V3, on-board load | U3 -> UW1.9/.22, TF1.4, U61.8, U1.D7, U7.12, Y3 | SY8089 2 A (B p1), 2 A used as the limit | Wi-Fi Tx 0.32 A (C p79), SD 0.2 A at most (SD, high speed mode), flash 0.025 A, rest 0.02 A = 0.57 A | 1.43 A | C | PASS. Some industrial cards take up to 0.4 A: then 1.23 A |
+| +3V3 with accessories | plus J1.9, DP40.1, .17 | as above | + 0.17 A, the limit for the 3.3 V pins (heat, two rows down) | 1.26 A | C | PASS if the limit is kept. Nothing enforces it |
+| SY8089 heat, on-board load | U3 | 170 C/W, Tj 125 C (B p2) | 1.88 W out. About 95.9 % at 0.6 A (typical curve, B p5); 85 % taken: 0.33 W, +57 C | Air up to 68 C | C | PASS |
+| SY8089 heat, accessories on 3.3 V | U3 | as above. At 50 C air: 0.441 W | **0.17 A for the 3.3 V pins of J1 and the header together** (0.73 W of the budget): 0.7375 A at 3.39 V, 2.50 W out, 0.441 W at 85 % | 0 at 85 %; 48 C at the typical 94 % | C | PASS if the limit is kept. The earlier 0.67 A passed only up to 47 C at 90 % |
+| PMIC heat | U2 | 32.6 C/W to air, 6.82 to the board (X p10); warning at 125 C (X p16) | CPU 0.99, SYS 1.5, DRAM 0.95 W at 85 % (assumed) and both LDOs: 0.6 + 0.66 = 1.3 W: +9 C over the board, +41 C over air | Stays under 125 C at 40 C air for any efficiency over 57 % | A | **OPEN**: X gives no efficiency. No part change helps: R1, R2 and R3 use the same PMIC. **Its shutdown at 125 C is off by default** (REG1AH bit 1 = 0, X p22): firmware can switch it on |
+| USB1 VBUS switch | U4.B1/B2, R45 1.5k | 2.7 A max (L p5); ILIM = 1.18 x R^-1.072 (L p14) | Limit 0.764 A, 0.545-0.99 A worst case | +0.045 A over 0.5 A at the lowest limit | C | PASS |
 | J1 and header 5 V switch | U9.B1/B2, R54 1.5k | as USB1 | as above, load at most 0.52 A by the budget | +0.025 A. Under the 1.2 A of three FPC contacts by 0.21 A | C | PASS |
 | HDMI 5 V switch | U5.B1/B2, RH12 4.7k | as USB1 | Limit 0.225 A, 0.164-0.285 A worst case; load 0.061 A | +0.10 A | C | PASS |
 | 5 V converter | U8, L3 | 2 A class; L3 5.5 A Isat | 0.584 A out at 4.845 V at the plug, 0.691 A at 5.1 V; L3 peak 1.40 A | over 1.3 A | C | PASS |
-| 5 V converter heat | U8 | 81 C/W, Tj 125 C (K p5) | 0.33-0.39 W, +32 C | Air up to 93 C | C | PASS |
-| eFuse continuous rating | U6.5 -> U6.6 | 5.5 A (E p7), 45 mOhm max (E p8) | 2.96 A highest limit, 0.39 W, +16 to +29 C (E p7) | 2.5 A | C | PASS |
+| 5 V converter heat | U8 | 81 C/W, Tj 125 C (K p5) | 0.33-0.39 W at 90 % (assumed; TI suggests this value, K p18), +32 C | Air up to 93 C. At 50 C air it holds for any efficiency over 79 % | A | **OPEN**, wide margin. No curve for 5 V out at our input |
+| eFuse continuous rating | U6.5 -> U6.6 | 5.5 A (E p8), 45 mOhm max (E p9) | 2.96 A highest limit, 0.39 W, +16 to +29 C (E p8) | 2.5 A | C | PASS |
 
 ### 1b. Inductors
 | Check | Netlist | Requirement (source) | Ours | Margin | Basis | Result |
 |---|---|---|---|---|---|---|
 | PMIC inductor saturation | LP1-LP3 DFE252012F-1R0M | Isat at least 1.3 x load (X p26) | 4.7 A (C435392 p1) against 1.3 x 3 A | 0.8 A | D | PASS |
-| PMIC inductor resistance | LP1-LP3 | At most 30 mOhm (X p26) | 40 mOhm max (C435392 p1) | **-10 mOhm** | D | **FAIL**, efficiency only: 32 mW at 1.8 A. R1 asks for under 100 mOhm |
+| PMIC inductor resistance | LP1-LP3 | At most 30 mOhm (X p26) | 40 mOhm max (C435392 p1) | **-10 mOhm** | D | **FAIL**, efficiency only: 32 mW at 1.8 A. R1 allows 100 mOhm. Our search at JLC (28 Dec) found no 2520 part of 1 uH under 35 mOhm. Draft W-C |
 | 3.3 V inductor current | L2 HEI252012A-2R2M | Peak 1.25 A + 0.28 A ripple | Isat 3.0 A, 2.5 A thermal (C412888 p34) | 1.4 A | C | PASS |
 | 3.3 V inductor resistance | L2 | Under 50 mOhm (B p8) | 83 mOhm max | **-33 mOhm** | D | **FAIL**, efficiency only: 27 mW on-board, 130 mW with accessories |
-| Wi-Fi buck inductor | LW1 4.7 uH | AP6212 gives no value; the bare chip shows 2.2 uH (C p10), 370 mA max (C p9) | 4.7 uH, 0.95 A, 300 mOhm (C2849424 p10) | - | - | **OPEN** |
+| Wi-Fi buck inductor | LW1 4.7 uH | AP6212 gives no value; the bare chip shows 2.2 uH (C p10), 370 mA max (C p9) | 4.7 uH, 0.95 A, 300 mOhm (C2849424 p10) | - | P | **OPEN**, supported: N2 fits 4.7 uH, 2.5 x 2.0 mm (VLS252012ET-4R7M) at the same pins of the AP6212 |
 
 ### 1c. Input current
 | Check | Requirement (source) | Ours | Margin | Basis | Result |
 |---|---|---|---|---|---|
-| Input limit, U6.9, RE2 1.27k | ILIM = 3334/R (E p29); 11 % between the test points of E p8 | 2.63 A nominal, 2.299-2.964 A over part, 0.5 % and 200 ppm/K | 0.036 A below a 3 A source | C | PASS |
-| All loads at peak, 1008 MHz, TYPEC2 0.5 A, J1 and DP40 empty | 2.299 A, the lowest limit | 2.248 A at 4.845 V at the plug, 2.172 A at 5.0 V (U8 at 90 %) | 0.051 / 0.127 A | A (loads) | PASS from 4.845 V; 1 mA left at 4.75 V |
-| The accessory budget in full use | as above | 2.271 A (2.9 W at 4.845 V), 2.259 A (3.2 W at 5.0 V), 2.275 A (3.5 W at 5.1 V) | 0.024 A | A (loads) | PASS. The board does not enforce the budget |
+| Input limit, U6.9, RE2 1.27k | ILIM = 3334/R (E p30); 11 % between the test points of E p9 | 2.63 A nominal, 2.299-2.964 A over part, 0.5 % and 200 ppm/K | 0.036 A below a 3 A source | C | PASS |
+| All loads at peak, 1008 MHz, TYPEC2 0.5 A, J1 and DP40 empty | 2.299 A, the lowest limit | 2.248 A at 4.845 V at the plug, 2.172 A at 5.0 V (PMIC and U3 at 80 %, U8 at 90 %) | 0.051 / 0.127 A | A (efficiency) | **OPEN**. Inside from 4.845 V; 1 mA left at 4.75 V. Every load is the maximum of its source, all at once. N1 measured 0.431 A at 5.12 V for a similar board at full CPU load |
+| The accessory budget in full use | as above | 2.271 A (2.9 W at 4.845 V), 2.259 A (3.2 W at 5.0 V), 2.275 A (3.5 W at 5.1 V) | 0.024 A | A (efficiency) | **OPEN**. The board does not enforce the budget |
 | Two USB devices at 0.5 A on J1 | as above | 1.07 A out of U8, 5.6 W | over the budget by 2.7 W | C | **FAIL**: not supported, a feature loss for the owner |
 | FPC 5 V contacts, J1.1, .12, .23 | 0.4 A each, 1.2 A (05A20L24P) | 0.99 A, highest limit of U9 | 0.21 A | C | PASS |
 | FPC 3.3 V contact, J1.9 | 0.4 A | Load is the user's | - | - | Condition in BRINGUP.md |
@@ -96,7 +100,7 @@ Allwinner's data sheet gives no currents ("contact Allwinner FAE", H p35), but i
 | VCC_TV | U2.15 -> U1.H20 | 1.78-1.98 V (H p35) | 1.746-1.854 V | **-34 mV** | D | **FAIL**, but TV-out is not used |
 | Other 1.8 V balls | U2.15 | 1.62-1.98 V, VDD18_DRAM 1.70-1.98 V (H p35) | 1.746-1.854 V | 46 mV | D | PASS |
 | PMIC, U3 and U8 input | U2.2/.17/.20, U3.4, U8.10 | 5.5 V recommended (X p9, B p2, K p5), 6 V absolute for U3 and U8 | At most 5.36 V with a 5.1 V +5 % supply. The cut-off of U6 is at 5.52-5.89 V | 0.14 V; 0.11 V to absolute at the cut-off | C | PASS; between 5.5 and 5.89 V above recommended |
-| +5V, lowest | U6.6 | 4.605 V floor, waiver 10 | 4.659 V at 4.845 V at the plug with the full budget | 54 mV for copper | A | PASS, judged on the layout |
+| +5V, lowest | U6.6 | The floor of waiver 10 (docs/WAIVERS.md) | 4.661 V at 4.845 V at the plug with the full budget | 25 mV for copper | A (efficiency) | **OPEN**: judged on the layout, then measured |
 | TYPEC2, J1 and header 5 V | U4.B2, U9.B2 | 4.75-5.25 V (U p178 printed) | 4.916 / 4.915 V lowest, 5.204 V highest | 165 mV for copper | C | PASS |
 | HDMI 5 V | U5.B2 | 4.8-5.3 V (HDMI 1.3 p68) | 4.940-5.204 V | 140 mV for copper | C | PASS |
 
@@ -119,7 +123,7 @@ Requirements: H p55, figure 5-42. No rule for power-off (H p56).
 | VCC_IO together with VCC_PLL | U2.12, U2.15 | Start at the same time (H p55) | Start step of each output is fixed in the part, not published. Steps are 2, 4, 16 or 32 ms apart (X p18) | - | **OPEN** |
 | VCC_DRAM not before VDD18_DRAM | U2.4, U2.15 | T4 >= 0 (H p55) | as above | - | **OPEN** |
 | VDD_SYS after VCC_PLL | U2.16, U2.15 | T1 >= 8 ms, "recommended" (H p55) | as above. Two steps of at most 32 ms can give it | - | **OPEN** |
-| RESET after all rails | U2.13 -> RS1 -> U1.A16, CS3 1 nF | T2 >= 8 ms (H p55) | PWROK follows the last output by 8 or 32 ms (X p15, figure 6-2). CS3 adds 10 us. No tolerance is given | D | PASS at the nominal value, no margin with the 8 ms option |
+| RESET after all rails | U2.13 -> RS1 -> U1.A16, CS3 1 nF | T2 >= 8 ms (H p55) | PWROK follows the last output by 8 or 32 ms, a factory option (X p15, figure 6-2), without a tolerance. CS3 adds 10 us | P | **OPEN**: no margin with the 8 ms option. R1 has the same 10k, 1 nF and 100R. CS3 of 100 nF as in R2 and R3 would add about 1 ms. Not more: the PMIC watches this line while it starts, and for how long is not published |
 | 24 MHz clock after RESET | XS1 | T3 >= 4 ms (H p55) | Made inside the SoC ("controlled internally", G p10) | D | PASS |
 | Order of the three rails, precedent | - | - | R1, R2 and R3 connect the same outputs to the same rails with no other sequencing | P | Supports, does not pass |
 | Automatic power-on at plug-in | U2.14, CP13, CP14 | VIN rising edge, "can be customised" (X p15) | R3 leaves PWRON open and has no button, so its part starts by itself | P | **OPEN** |
@@ -128,7 +132,7 @@ Requirements: H p55, figure 5-42. No rule for power-off (H p56).
 | +3V3 follows VCC_IO | U3.1, R39 10k, R46 100k | EN high 1.5 V (B p4) | 2.91-3.09 V at EN, so on from VCC_IO = 1.65 V | C | PASS |
 | +3V3 in the reset chain | U3 | - | Not watched by PWROK. Soft start 1.2 ms typical (B p4), PWROK comes 8 ms later | C | PASS |
 | AP6212 enables low at power-up | R15 -> UW1.12, RW21 -> UW1.34 | Low until 2 LPO cycles after 90 % supply (A p18-20) | 100k pull-downs | D | PASS |
-| LPO before Wi-Fi enable | Y3.4 | Starts in 1 s, 3 s over temperature (O p5) | `boot.cmd` waits 1 s | D | PASS at 25 C; at the temperature limits Wi-Fi may need a second start |
+| LPO before Wi-Fi enable | Y3.4 | Starts in 1 s, 3 s over temperature (O p5) | `boot.cmd` waits 1 s | D | **FAIL** until the firmware waits 3 s. Done on fab/firmware-6l (0cde2b0), not merged |
 | PMIC IRQ pull-up | R42 | 4.7k (X p26) | 4.7k to VCC_IO | D | PASS |
 
 ### 2b. Capacitance (R4.07)
@@ -136,44 +140,63 @@ Effective value: Samsung's typical bias curve at the rail voltage. No tolerance,
 
 | Rail | Netlist | Guidance (source) | Ours, nominal -> effective | Basis | Result |
 |---|---|---|---|---|---|
-| VDD_CPU | CP7, CP8, CS4 10 uF, CS5 100 nF | PMIC: 10 uF (X p26) | 30 -> 25.5 uF | C | PASS |
-| VDD_CPU | as above | SoC: 22 uF at the DCDC **and** 22 + 3 x 2.2 uF at the SoC (G p9) = 50.6 uF | 30 uF nominal | D | **FAIL** by 20.6 uF. R2 34.5, R3 44, R1 about 117 uF |
-| VDD_SYS + GPU | CP4, CP5, CS6 10 uF, CS7 100 nF | PMIC: 10 uF (X p26) | 30 -> 26 uF | C | PASS |
-| VDD_SYS + GPU | as above | SoC: 2 x 22 + 2 x 2.2 uF close to the pins (G p9), for the load steps of the GPU | 30 uF nominal | D | **FAIL** by 18.4 uF. The GPU stays off |
+| VDD_CPU | CP7, CP8, CS4 10 uF, C53 22 uF, CS5 100 nF | PMIC: 10 uF (X p26). **X gives no largest value** | 52 nominal, 25.5 uF effective without C53 | C | PASS for the lowest value. Start and load step: scope, BRINGUP.md section 1 |
+| VDD_CPU | as above | SoC: 22 uF at the DCDC **and** 22 + 3 x 2.2 uF at the SoC (G p9) = 50.6 uF | 52 uF nominal | D | PASS for the total. Placement is checked on the layout |
+| VDD_SYS + GPU | CP4, CP5, CS6 10 uF, C54 22 uF, CS7 100 nF | PMIC: 10 uF (X p26). No largest value | 52 nominal, 26 uF effective without C54 | C | PASS, as above |
+| VDD_SYS + GPU | as above | SoC: 2 x 22 + 2 x 2.2 uF **close to the pins** (G p9) = 48.4 uF, for the load steps of the GPU | 52 uF nominal, but only about 32 uF of it at the SoC (CS6, C54, CS7); CP4 and CP5 sit at the PMIC | D | **FAIL** by about 16 uF at the pins; the total is met. The GPU stays off |
 | +1V35 | CP10, CD1 10 uF; CD2-5, CP15 1 uF; CD6-13 100 nF | 10 uF at the PMIC (X p26), 10 uF at the SoC (G p9) | 25.8 -> 19.6 uF | C | PASS |
 | +1V8 | CP2 10 uF, CS12 1 uF, CS13 100 nF | 1 uF (X p26); 100 nF at VCC-PLL and at VCC-EFUSE (G p9) | 11.1 -> 7.1 uF; one 100 nF for seven balls | C | PASS for X; one of the 100 nF parts of G is missing |
 | VCC_IO | CP3 10 uF, CS14 1 uF, CS16-CS19 100 nF | 1 uF (X p26); 100 nF at each supply pin (G p9) | 11.4 -> 4.5 uF, five balls with five small parts | C | PASS |
 | VCC_PG | CS15 100 nF | 100 nF (G p9) | 100 nF | D | PASS |
-| PMIC inputs | CP1, CP6, CP9 10 uF 0603 25 V | None in X. R3 fits 4.7 uF, R1 22 uF | 10 -> 4.7 uF each | P | PASS against R3 |
+| PMIC inputs | CP1, CP6, CP9 10 uF 0603 25 V | None in X | 10 -> 4.7 uF each | P | **OPEN**, no requirement published. R3 fits 4.7 uF, R1 22 uF. Before the order: 22 uF 10 V (C86295, on the BOM, same land) keeps about 6.9 uF |
 | SY8089 input | C40, C44 10 uF 0603 25 V | One 22 uF 6.3 V ceramic (B p6); at least 10 uF (B p2) | 20 -> 9.4 uF, plus 13.8 uF of C45 and C48 on the same net | C | PASS. A 22 uF 6.3 V 0402 part keeps about 2 uF at 5 V |
 | SY8089 output | 3 x 22, 22, 5 x 10, 4.7 uF on +3V3 | Over 22 uF (B p7) | about 54 uF | C | PASS |
 | U8 input | C45, C48 | 4 uF effective (K p5) | 13.8 uF | C | PASS |
-| U8 output | C46, C47, C49 | 7 uF effective (K p5) | 8.2 uF after all losses; 6.5 uF in the harsher case, 8.4 uF with CU4 and CC7 | C | PASS |
+| U8 output | C46, C47, C49 | 7 uF effective (K p5); no upper limit (K p19) | 8.2 uF after all losses; 6.5 uF in the harsher case, 8.4 uF with CU4 and CC7 | C | PASS if CU4 and CC7 count: in the harsher case the three alone do not reach 7 uF. The layout must connect them to U8 closely |
 | AP6212 | CW22-CW26 | Bare chip table 35 (C) | `rea/critical.json`, section mlcc | C | PASS |
 | VRA1, VRA2 | CS9, CS10 | 470 nF (G p11) | 470 nF | D | PASS |
 | DXLDO_OUT | CS8 | 220 nF (G p7) | 220 nF | D | PASS |
 | PMIC VREF | CP12 | 1 uF (X p7) | 1 uF | D | PASS |
-| **TYPEC2 VBUS** | CP27 100 nF behind U4 | 120 uF at a hub's downstream ports (U PDF p205 and p207, Table 7-7) | 0.1 uF; 25 uF effective on +5V1 before U4 | D | **FAIL** against the hub rule. USB 2.0 states it for hubs. U4 limits the inrush of a device |
+| **TYPEC2 VBUS** | CP27 100 nF behind U4 | At most 330 mV droop when a load of 10 uF and 44 Ohm is plugged in at the end of a cable; 120 uF for a hub (U PDF p205, p207) | 0.1 uF. +5V1 dips 1.7 to 2.0 V for about 12 us with a 1 m cable, 2.7 V without: section 2c | A | **FAIL**, only for a device plugged in behind an adapter that is already powered |
+
+### 2c. USB hot-plug on TYPEC2
+Simulated with `tools/rescope/startup_sim.py`, worst case: 8.2 uF left on +5V1, U4 passes everything for 5 us and then 0.99 A. Assumed: the response of U8 (set to TI's plot, K p25), 60 mOhm of contacts, 0.46 Ohm and 1 uH for the cable.
+
+| Case | Dip of +5V1 | Over 330 mV for |
+|---|---|---|
+| Device plugged into TYPEC2 itself. U4 is off until then and rises in 0.6 ms | 0.02 V | 0 |
+| Behind a powered adapter, 1 m cable | 1.7 to 2.0 V | 11 to 13 us |
+| Behind a powered adapter, plugged in directly (memory stick) | 2.7 to 2.8 V | 15 to 30 us |
+| 150 uF, 35 mOhm fitted (C212682, -20 %), 1 m cable | 0.26 to 0.33 V | 0 |
+| The same, plugged in directly | 1.0 V | 3 to 5 us |
+
+- **What the dip does:** HDMI 5 V and the 5 V of J1 and the header share +5V1. A device there can restart. +5V, the SoC and the SD card do not see it.
+- **The references:** R1 has 10 uF (C5) directly on its 5 V input, R2 47 uF (C79) on the input shared with the board. Neither has a switch. R3 has no capacitor at the port. None has 120 uF.
+- **Proposal:** KEMET T520B157M006ATE035, 150 uF, 6.3 V, 35 mOhm, 3528 (C212682, 12651 in stock), on USB1_VBUS beside TYPEC2. It meets the rule for a load behind a cable, with nothing to spare.
+  It needs 3.5 x 2.8 mm. Its price: U4 then charges up to 180 uF at each attach. With the board at its absolute peak and 4.845 V at the plug, **+5V falls to 3.4 V and the board resets**; at 60 % of the peak it holds.
+  On +5V1 it works as well, but a short on J1 then resets the board at 60 % load, where it survives now. TC allows it (up to 3000 uF, table 4-2).
+- **My recommendation: do not fit it.** The rule protects the neighbours on a hub. Here a short dip on HDMI and J1 would be traded for a reset of the whole board. Decision of the coordinator or the owner.
 
 ## 3. USB-C (R4.06)
 | Check | Netlist | Requirement (source) | Ours | Margin | Basis | Result |
 |---|---|---|---|---|---|---|
 | TYPEC1 sink, both orientations | TYPEC1.A5-RP1, TYPEC1.B5-RP2 | Separate 5.1k +/-10 % per CC (USB-C specification) | 5.1k 1 % each | 9 % | D | PASS |
 | TYPEC1 VBUS capacitance | C5 before U6.5 | 1-10 uF (U PDF p207) | 10 uF nominal, 4.7 effective | 0 nominal | C | PASS |
-| eFuse enable | U6.1, RE1 374k | At least 350k to VBUS (E p7) | 374k | 24k | D | PASS |
-| Overvoltage cut-off | U6.2, R47 374k, R48 100k | Threshold 1.183-1.223 V (E p8); at most 1.5 V at the pin (E p7) | 5.52 / 5.69 / 5.89 V, 1.2 us (E p10) | 0.02 V above a 5.5 V source | C | PASS |
-| Input survives a wrong supply | U6.5 | 28 V abs max (E p6) | 20 V from a faulty charger; ED2 is a 24 V part | 8 V | D | PASS |
-| Inrush | U6.7, CE1 3.3 nF | SR = 2000/C (E p29), 0.5-0.61 V/ms typical (E p11) | 0.13 A nominal, 0.05 to 0.31 A over the spread, calculated in [STARTUP.md](STARTUP.md). Then 0.1 ms at the limit of U6 while U8 and U3 start | at most 0.31 A during the ramp | C | PASS |
+| eFuse enable | U6.1, RE1 374k | At least 350k to VBUS (E p8) | 374k | 24k | D | PASS |
+| Overvoltage cut-off | U6.2, R47 374k, R48 100k | Threshold 1.183-1.223 V (E p9); at most 1.5 V at the pin (E p8) | 5.52 / 5.69 / 5.89 V, 1.2 us (E p11) | 0.02 V above a 5.5 V source | C | PASS |
+| Input survives a wrong supply | U6.5 | 28 V abs max (E p7) | 20 V from a faulty charger; ED2 is a 24 V part | 8 V | D | PASS |
+| Inrush | U6.7, CE1 3.3 nF | SR = 2000/C (E p30), 0.5-0.61 V/ms typical (E p12) | 0.13 A nominal, 0.05 to 0.31 A over the spread, calculated in [STARTUP.md](STARTUP.md). Then 0.1 ms at the limit of U6 while U8 and U3 start | at most 0.31 A during the ramp | C | PASS |
 | TYPEC2 role | U7.3, RP4 4.7k to +3V3 | PORT high = DFP, 4.7k (T p5) | 4.7k | - | D | PASS |
 | TYPEC2 controller supply | U7.12 +3V3, U7.11 GND | 2.7-5 V, ramp within 25 ms (T p4) | 3.246-3.390 V, 1.2 ms | 0.5 V | D | PASS |
 | VBUS only after attach | U7.9 -> Q2 -> U4.A1, R44 100k | ID low on attach (T p5) | Off by default | - | D | PASS |
 | TYPEC2 advertised current | U7 | 500 mA default (T p11) | U4 0.545 A at the lowest | +0.045 A | C | PASS |
 | TYPEC2 data, both orientations | A and B contacts tied | USB 2.0 through USB-C | Tied | - | D | PASS |
 | CC ESD | ED3, ED4, ED13, ED14 PESD24VF1BL | Low capacitance | 0.45 pF max | - | D | PASS |
-| **VBUS surge, TYPEC1** | ED2 PESD24VF1BL | No limit set by us | 1 A peak; U6 takes 28 V | - | - | **OPEN**: a stronger clamp was advised, not fitted |
+| **VBUS surge, TYPEC1** | ED2 PESD24VF1BL | No limit set by us; U6 takes 28 V (E p7) | 1 A peak. It breaks down at 24.5-31.5 V and then falls back to 17 V at 1 A (C2443373): a protection for data lines | - | - | **OPEN**. Proposal: ME24VZ1UABH (C53069235, DFN1006, 9732 in stock), 25 A, 35 V at most at 25 A, over 26 V at 1 mA. One direction only: cathode to VBUS; compare its land with ours. Neither holds a surge under the 28 V of U6 |
 | USB0/1 data ESD | ED11, ED12 USBLC6-2P6 | USB 2.0 high speed | 3.5 pF max | - | D | PASS |
-| +5V back into TYPEC1 | U6 | Blocks from 22-36 mV, 10.1 uA leakage (E p9) | Blocked | - | D | PASS |
-| TYPEC2 back into +5V1 | U4 | At most 38 uA off; blocks from 44 mV or about 0.9 A on (L p7, p15) | Reaches +5V1, not +5V: U8 passes nothing back with MODE low (K p4, p13) | - | D | PASS for +5V |
+| **Resistance VBUS to GND, TYPEC2 off** | R49 1k; output discharge of U4 | At least 72.4k while no device is attached (TC table 4-2, PDF p152) | 1k, and 150 Ohm in U4 (185 at most, L p7, p11), which cannot be switched off | far under | D | **FAIL**. Matters only for a cable that brings its own 5 V: 38 mA flow, 0.17 W in U4. R49 is not needed, U4 discharges the pin itself: leaving it out also saves 5.5 mA. The part of U4 stays, a switch without discharge would need a new choice |
+| +5V back into TYPEC1 | U6 | Blocks from 22-36 mV, 10.1 uA leakage (E p10) | Blocked | - | D | PASS |
+| TYPEC2 back into +5V1 | U4 | At most 38 uA off; blocks from 44 mV or about 0.9 A on (L p7, p14) | Reaches +5V1, not +5V: U8 passes nothing back with MODE low (K p4, p13) | - | D | PASS for +5V |
 | 5 V fed into J1 or the header | DP40.2, .4, J1.1, .12, .23 -> U9 -> U8.6 | as TYPEC2 | Reaches +5V1, TYPEC2 and HDMI. **Does not reach +5V and does not start the board** | Unlike a Raspberry Pi | D | Forbidden, BRINGUP.md |
 
 ## 4. Clocks, reset, boot (R5.04)
@@ -187,55 +210,67 @@ Effective value: Samsung's typical bias curve at the rail voltage. No tolerance,
 | Reset button | SW1 | Brief, "Bring-up access" | SW1 | - | D | PASS |
 | Rail test points | TP2-TP8 | Brief | One per rail except +5V1 and ACC_5V (measure at C50, C51). List in BRINGUP.md | - | D | PASS |
 | Debug UART | U1.D16 -> R8 -> DP40.8, TP14; U1.D15 -> R9 -> DP40.10, TP15 | Brief | Header and pads | - | D | PASS |
-| 24 MHz load | XS1 12 pF, CS1, CS2 18 pF | 12 pF (C5210655); 18 pF parts (G p7) | 9 + 2 to 5 pF stray (assumed) = 11-14 pF | -1 / +2 pF | A | PASS; measure |
+| **24 MHz load** | XS1 12 pF, CS1, CS2 18 pF | 12 pF (C5210655). G p7 asks for capacitors plus stray = load of the crystal | **R1 fits 12 pF to the same kind of crystal (24 MHz, 12 pF, 10 ppm, 2016); G fits 18 pF to a 16 pF one.** Both mean about 6 to 7 pF stray. Ours: 9 + 6.5 = 15.5 pF | +3.5 pF | P | **OPEN**, our value looks too high: the clock runs slow. Before the order: CS1, CS2 -> 12 pF (C277478, 0201, 81590 in stock) |
 | 24 MHz tolerance | XS1 | +/-20 ppm at 25 C (H p38, G p7) | +/-10 ppm at 25 C (C5210655) | 10 ppm | D | PASS |
-| 26 MHz load | YW1 16 pF, CW20, CW21 24 pF | 16 pF (C136078) | 12 + 2 to 5 pF (assumed) = 14-17 pF | -2 / +1 pF | A | PASS; trim on the first board |
+| 26 MHz load | YW1 16 pF, CW20, CW21 24 pF | 16 pF (C136078) | N2 fits 12 pF to a 12 pF crystal, so about 6 pF stray. Ours: 12 + 6 = 18 pF | +2 pF | P | **OPEN**. 20 pF would fit better by this; 22 pF (C272881) gives 17 pF. The final value is measured on the first board |
 | 26 MHz tolerance, new | YW1 | +/-20 ppm total (C p15) | +/-10 at 25 C, +/-10 over -20 to 70 C (C136078 p1) = +/-20 ppm | **0** | D | PASS, no margin |
-| **26 MHz tolerance, after a year** | YW1 | as above | + 3 ppm ageing = +/-23 ppm | **-3 ppm** | D | **FAIL** as a plain sum; 14.5 ppm as root sum of squares |
+| **26 MHz tolerance, after a year** | YW1 | as above | + 3 ppm ageing = +/-23 ppm | **-3 ppm** | D | **FAIL** as a plain sum; 14.5 ppm as root sum of squares. N2 has a "26MHz/10ppm/12pF" crystal at its AP6212, the same class. JLC, 28 Dec: no 26 MHz 3225 part with a data sheet better than +/-10 and +/-10 ppm. Two are listed with 7 ppm (C5203629, C20612973); their sheets say 10 |
 | LPO accuracy | Y3.4 | +/-30 ppm (A p17) | 3.4 + 1 + 3 ppm (O p5) = 7.4, 10.4 with load change | 19.6 ppm | D | PASS |
 | LPO level | Y3.4, RW9 10k, RW10 27k | 0.4-3.3 V pk-pk (A p17) | 2.04-2.13 V | 1.2 V | C | PASS |
 | LPO supply rise | Y3, RW22 10k, CW27 1 uF | 1-10 ms/V up to 1.6 V (O p7) | 2.3-6.2 ms/V | 1.3 ms/V | C | PASS |
 | LPO duty | Y3 | 30-70 % (A p17) | 40-60 % (O) | 10 % | D | PASS |
 
 ## 5. SoC temperature at full load, 1008 MHz cap (R7.01, R7.04)
-Estimate from `tools/rescope/thermal.py`. **Not a simulation, not measured.** Two resistances in series: junction to board 15.4 C/W (H p57, JEDEC board), board to still air 19 C/W (14 to 29, **assumed**, `docs/rescope/thermal-v385`).
+From `tools/rescope/thermal.py`. **Not measured on our board, not a simulation.** Nothing here is a PASS: the best evidence is another board.
 
-| Power | Value | Where from |
-|---|---|---|
-| CPU, four cores at 1008 MHz, 0.95 V | 0.98 W (1.13 W at 1.02 V, speed grade 4) | **Calculated**: 1.8 A of G p9 taken at 1.1 V and 1512 MHz, scaled with clock and voltage squared |
-| CPU at 480 MHz, the lowest clock | 0.42 W | as above |
-| SYS | 0 to 1.50 W | **Not published alone.** G p9 gives 1.6 A at 0.94 V with the GPU |
-| DRAM interface in the SoC | 0.53 W | **Assumed** |
-| Everything else on the board | 1.0 W, 3.0 W with radio, SD card and converters at their peak | **Assumed** |
+**What the firmware does.** On the trunk: clock cap 1008 MHz and shutdown at 105 C, **nothing between them**. The trips at 60 and 70 C had no cooling map, so they did nothing. fab/firmware-6l (0cde2b0, not merged) slows the CPU from 70 C on, down to 480 MHz.
 
-Board / junction, radio idle, nominal case:
+### 5a. From a measured board
+N1: MangoPi MQ Quad, the same SoC, PMIC and DRAM type, 65 x 30 mm. 0.97 W idle and 2.21 W with four busy cores at 1.5 GHz. Without cooling in 24.4 C air it settles at about 80 C, at 1.0 to 1.2 GHz.
+That is 25.2 to 33.1 C/W from the SoC to the air for the power of the whole board. The range is there because the power at 80 C was not published.
+Scaled to 1008 MHz with clock and voltage squared (1.02 V against an assumed 1.1 V) it takes about 1.68 W. The second row stands for radio or HDMI in use as well (assumed).
 
-| Case | 25 C air | 40 C air | Against 110 C (H p35) |
+| Whole board | 25 C air | 40 C air | Against 105 C shutdown |
 |---|---|---|---|
-| 1008 MHz, SYS 0 W: the lowest possible | 73 / 96 C | 88 / 111 C | PASS at 25 C, FAIL at 40 C |
-| 1008 MHz, SYS 1.5 W: guide maximum | 101 / 148 C | 116 / 163 C | **FAIL** |
-| 480 MHz, SYS 0 W | 62 / 77 C | 77 / 92 C | PASS |
-| 480 MHz, SYS 1.5 W | 91 / 128 C | 106 / 143 C | **FAIL**: slowing the CPU would not save it |
+| 1.68 W, CPU at 1008 MHz for a long time | 67 to 81 C | 82 to 96 C | **OPEN**, inside |
+| 2.21 W | 81 to 98 C | 96 to 113 C | **OPEN**, inside at 25 C, may shut down at 40 C |
 
-SoC power that holds a limit:
+**Heatsink for 1008 MHz without slowing down** (70 C, worst value of the range, 1 C/W for the pad assumed, junction to case 13.47 C/W, H p57):
 
-| Limit | 25 C air | 40 C air |
+| Whole board | 25 C air | 40 C air |
 |---|---|---|
-| 70 C, passive trip of Linux | 0.76 W | 0.32 W |
-| 105 C, shutdown in our device tree | 1.77 W | 1.34 W |
-| 110 C, data sheet | 1.92 W | 1.48 W |
+| 1.68 W | at most 126 C/W, any small one | at most 24 C/W |
+| 2.21 W | at most 39 C/W | at most 9 C/W: needs moving air |
 
-| Check | Ours | Limit (source) | Result |
+**SYS power:** less than the 0.97 W of that whole board at idle, against 1.5 W of the guide for SYS with the GPU. Under load it is not known.
+
+### 5b. Upper end, from the maxima of the design guide
+Two resistances in series: junction to board 15.4 C/W (H p57, JEDEC board), board to still air 19 C/W (14 to 29, **assumed**, `docs/rescope/thermal-v385`).
+CPU 0.98 W (1.13 W at 1.02 V) at 1008 MHz and 0.42 W at 480 MHz, scaled from 1.8 A at 1.1 V and 1512 MHz (G p9). DRAM interface 0.53 W and the rest of the board 1.0 W: **assumed**. SYS: 0 W, or 1.50 W as in G p9 with the GPU.
+N1 shows that this is pessimistic: its CPU and SYS maxima do not occur together in a CPU test.
+
+| Board / junction | 25 C air | 40 C air |
+|---|---|---|
+| 1008 MHz, SYS 0 W | 73 / 96 C | 88 / 111 C |
+| 1008 MHz, SYS 1.5 W | 101 / 148 C | 116 / 163 C |
+| 480 MHz, SYS 0 W | 62 / 77 C | 77 / 92 C |
+| 480 MHz, SYS 1.5 W | 91 / 128 C | 106 / 143 C |
+
+SoC power that holds a limit: 70 C 0.76 W / 0.32 W (25 / 40 C air), 105 C 1.77 W / 1.34 W, 110 C 1.92 W / 1.48 W.
+
+### 5c. Result
+| Check | Limit (source) | Ours | Result |
 |---|---|---|---|
-| Full load at 1008 MHz for a long time, no heatsink | Needs 1.5 W plus SYS. 105 C allows 1.77 W at 25 C air: SYS up to 0.26 W | 110 C (H p35) | **FAIL** for any likely SYS power. The CPU slows down from 60 C on |
-| Slowest clock still under 105 C | SYS up to 0.82 W at 25 C, 0.39 W at 40 C | 105 C | **OPEN** until SYS is measured. Above that Linux shuts the board down |
-| DRAM case temperature | Board at most 3.16 W in total at 25 C air, 2.37 W at 40 C for 85 C | 85 C with 7.8 us refresh, 95 C with 3.9 us (D p44) | **FAIL** with radio and SD at their peak |
-| **DRAM refresh** | U-Boot sets 7.8 us always (`h616_ddr3_1333.c`) and nothing on the board limits the DRAM temperature. The 105 C trip of the DDR sensor is above both limits | as above | **FAIL** above 85 C: firmware must set 3.9 us, or the DDR trip must be lower. Given to the firmware branch |
+| Full CPU load at 1008 MHz for a long time, no heatsink | 110 C (H p35) | 67 to 96 C by 5a, up to 163 C by 5b | **OPEN** |
+| The same without cooling map, as on the trunk | No unplanned shutdown | Only the 105 C shutdown acts | **FAIL** until fab/firmware-6l is merged |
+| Slowest clock still under 105 C | 105 C | 5b: SYS up to 0.82 W at 25 C, 0.39 W at 40 C | **OPEN** until SYS is measured |
+| DRAM case temperature | 85 C with 7.8 us refresh, 95 C with 3.9 us (D p44) | Board at most 3.16 W at 25 C air, 2.37 W at 40 C for 85 C; 3.68 and 2.89 W for 95 C | **OPEN**: 1.68 to 2.21 W stay under it, a board with radio and SD at their peak may not |
+| **DRAM refresh** | as above | U-Boot sets 7.8 us always (`h616_ddr3_1333.c`) and nothing limits the DRAM temperature | **FAIL** above 85 C until the 3.9 us patch of fab/firmware-6l (0cde2b0) is merged |
 
-**Assumptions**: still air, open board, both faces free, one board temperature, no heat through the top of the SoC, no case. A closed case is worse.
+**Assumptions**: still air, open board, no case. A closed case is worse.
 
 **What needs the final copper**: board to air (copper coverage of the outer layers, planes under U1), junction to board (number of thermal vias at the ground balls of U1; 15.4 holds for the JEDEC board only), the hot spot between U1 and UD1, which are both on the back in the present layouts, and the distance to U2, U3 and UW1. With the final board a 2-D copper model can replace the one board temperature.
-**What needs a measurement**: SYS current (BRINGUP.md section 9), then this table is redone. A heatsink on U1 needs its own height check, because the back faces the carrier or case.
+**What needs a measurement**: SYS current (BRINGUP.md section 9), then this table is redone. A CPU test with the temperature read every minute replaces 5a. A heatsink on U1 needs its own height check, because the back faces the carrier or case.
 
 ## 6. Antenna and AP6212
 Fitted: ANT1 Johanson 2450AT07A0100001T, 1.0 x 0.5 x 0.37 mm. Path: UW1.2 -> RF_LINE -> R10 0R -> ANT1.1/.4; ANT1.2/.3 GND.
@@ -264,7 +299,7 @@ ANT1 stock at JLC: 43.
 | DDC level shift | Q4, Q5: gate VCC_IO, source HSCL/HSDA, drain connector | Standard FET shifter | Correct orientation | - | D | PASS |
 | DDC low-level current | RH2, RH4 1.8k to 5 V; RH13, RH14 10k to 3.3 V | 3 mA, I2C minimum sink | 2.85 mA nominal, about 3.0 mA at 5.25 V and 1 % | 0 | C | PASS, no margin |
 | DDC connector pull-up | RH2, RH4 | 1.5-2.0k (HDMI) | 1.8k 1 % | 0.18k | D | PASS |
-| **DDC and HPD level at the SoC** | U1.F19, G21, G18 | These pins are in the VCC_HDMI domain (H p25), 1.8 V here. No level or tolerance is published for them | 3.3 V pull-ups on DDC, 3.21 V on HPD (RH3 10k, RH15 18k) | - | P | **OPEN**: R1 and R2 also drive HPD from 5 V, through 1k |
+| **DDC and HPD level at the SoC** | U1.F19, G21, G18 | These pins are in the VCC_HDMI domain (H p25), 1.8 V here. No level or tolerance is published for them | 3.3 V pull-ups on DDC, 3.21 V on HPD (RH3 10k, RH15 18k) | - | P | **OPEN**. R1 and R2 are harsher: DDC pulled to 5 V through 1.8k and 100 Ohm, HPD from 5 V through 1k, straight to the same pins. Draft W-B |
 | CEC | RH6 100R, RH7 27k, D17 | 27k with diode isolation | Same as R1, R2 | - | P | OPEN, no published number |
 | TMDS ESD | ED20-27 TPESD0P2RF | 0.5 pF: TI's HDMI 2.0 part (https://www.ti.com/lit/ds/symlink/tpd4e05u06.pdf) | 0.25 pF max (C970028) | 0.25 pF | D | PASS |
 | 5 V current | U5, RH12 | 55 mA to 0.5 A (HDMI) | 0.164-0.285 A limit | +0.10 / -0.21 A | C | PASS |
@@ -282,20 +317,36 @@ These patches were read, not built or run for tau. HDMI output in U-Boot was not
 ## 8. Open blockers (R4.10)
 Every FAIL and OPEN row above, with what closes it. The brief asks for "no open blocker", so R4.10 is **not** met.
 
-| # | Row | Kind | What closes it | Before the order? |
+| # | Row | Kind | What closes it | State, 28 Dec |
 |---|---|---|---|---|
-| 1 | 1d AVCC 1.746-1.854 V against 1.764-1.836 V | FAIL | Owner accepts it on precedent (R1-R3), or a separate 1.8 V +/-1 % regulator for AVCC. Expected effect: temperature sensor and analog accuracy (G p9) | **decision** |
-| 2 | 1e, 2a PMIC factory voltages and start order | OPEN | Measurement on the first board, stop rules in BRINGUP.md. Evidence in DCDC3.md | **decision**: accept the risk of one board |
-| 3 | 1a SYS current without the GPU | OPEN | Measurement. Firmware keeps the GPU off until then | no |
-| 4 | 1a U3 heat with 3.3 V accessories | OPEN | A lower 3.3 V budget in warm air, or a measurement | **decision** |
-| 5 | 2b VDD_CPU and VDD_SYS bulk 20 uF under Allwinner's guide | FAIL | One more 22 uF 0603 on each rail if the layout has room, or acceptance: the CPU is capped at 1008 MHz and the GPU is off | **decision**, a layout question |
-| 6 | 2b 120 uF on TYPEC2 | FAIL against the hub rule | Acceptance, or a bulk capacitor behind U4 (its inrush must then fit U4's lowest limit) | **decision** |
-| 7 | 3 VBUS surge clamp ED2 | OPEN | Stronger clamp, or acceptance | decision |
-| 8 | 4 26 MHz crystal after ageing | FAIL by sum | Trim and measure on the first board; no stocked part is better | no |
-| 9 | 5 SoC temperature | FAIL without throttling | Measured SYS current, then heatsink or stated limits | **decision** |
-| 9a | 5 DRAM refresh stays at 7.8 us above 85 C | FAIL | Firmware: 3.9 us refresh, or a lower trip of the DDR sensor | yes, firmware only |
-| 10 | 7 DDC and HPD level at a 1.8 V domain | OPEN | No published number; precedent only | decision |
-| 11 | 1b inductor resistance, LW1 value | FAIL, OPEN | Acceptance: efficiency only; LW1 by measuring the 1.35 V output | no |
-| 12 | 6 matching network, channel 13 | layout, FAIL | Measure on the first board; disable channel 13 by the country setting if needed | no |
-| 13 | 1c two USB devices at 0.5 A on J1 | FAIL | Feature loss, to be accepted by the owner | **decision** |
-| 14 | [STARTUP.md](STARTUP.md) a short on J1 or the header while the board takes more than about 0.9 A (worst case) or 1.6 A (nominal) | FAIL | Board resets, no part is overloaded. Accept, or a smaller accessory budget | **decision** |
+| 1 | 1d AVCC 1.746-1.854 V against 1.764-1.836 V | FAIL | Draft W-A below, or a separate 1.8 V +/-1 % regulator for AVCC | Draft, review |
+| 2 | 1e, 2a PMIC factory voltages and start order | OPEN | Measurement on the first board with stop rules, DCDC3.md | **Accepted as a bring-up measurement. It stays a risk: one board can be lost** |
+| 3 | 1a SYS current without the GPU | OPEN | Measurement. Firmware keeps the GPU off until then | First board |
+| 4 | 1a U3 heat with 3.3 V accessories | closed | 3.3 V pins limited to 0.17 A in README and BRINGUP.md | Done |
+| 5 | 2b VDD_SYS bulk close to the pins | FAIL by 16 uF | C53 and C54 close the total. The rest is for GPU load steps, and the GPU is off | Done as decided; needed again before the GPU is enabled |
+| 6 | 2c USB droop on TYPEC2 | FAIL behind an adapter | C212682, or acceptance. Recommendation: acceptance | **decision** |
+| 6a | 3 VBUS to GND under 72.4k | FAIL | R49 left out helps, the discharge in U4 stays. Acceptance | **decision** |
+| 7 | 3 VBUS surge clamp ED2 | OPEN | ED2 -> C53069235, land and direction to be checked by the parts auditor | **decision** |
+| 8 | 4 26 MHz crystal after ageing | FAIL by sum | Trim and measure on the first board; no better part in stock | First board |
+| 8a | 4 load capacitors of both crystals | OPEN | CS1, CS2 -> 12 pF before the order, as R1. CW20, CW21 -> 22 pF, then measure | **decision** |
+| 9 | 5 SoC temperature | OPEN | Measured power and temperature, then heatsink or stated limits | First board |
+| 9a | 5 DRAM refresh, cooling map; 2a LPO wait | FAIL | fab/firmware-6l 0cde2b0 | In review |
+| 10 | 7 DDC and HPD level at a 1.8 V domain | OPEN | Draft W-B | Draft, review |
+| 11 | 1b inductor resistance, LW1 value | FAIL, OPEN | Draft W-C; LW1 as N2, and measure the 1.35 V output | Draft, review |
+| 12 | 6 matching network, channel 13 | layout, FAIL | Measure on the first board; disable channel 13 by the country setting if needed | First board |
+| 13 | 1c two USB devices at 0.5 A on J1 | FAIL | Stated limit in README. The brief does not ask for it | Reported to the owner |
+| 14 | [STARTUP.md](STARTUP.md) a short on J1 or the header while the board is busy | FAIL | Board resets, no part is overloaded | Accepted, stated in README and BRINGUP.md |
+| 15 | 2a RESET delay | OPEN | CS3 -> 100 nF before the order, as R2 and R3; PWROK delay on the scope | **decision** |
+| 16 | 1a PMIC and U8 heat, 1c input current, 1d +5V | OPEN, only an efficiency is assumed | No published curve. The rows state how bad it may be. Measure input current and temperature | First board |
+| 17 | 2b PMIC input capacitors | OPEN, no requirement | CP1, CP6, CP9 -> C86295 before the order | **decision** |
+
+### Draft waivers
+**Not accepted until reviewed.** Columns as in [WAIVERS.md](../../WAIVERS.md).
+
+| # | Limit | Old | New | Working H616 board with the same part on the same node | Our value | Risk at bring-up |
+|---|---|---|---|---|---|---|
+| W-A | AVCC and AC_AVCC of the H616 | 1.764-1.836 V (H p35); +/-1 % and never under 1.78 V (G p9) | 1.746-1.854 V | R1, R2 and R3: AVCC on ALDO1 of the AXP313A, the same +/-3 % output as ours. All three are sold or published as working; nobody published their AVCC | 1.8 V +/-3 % (X p11), calculated | Temperature sensor and analog audio less accurate, so the trips at 70 and 105 C may act early or late. Measure TP4 and compare the sensor with a thermometer at idle |
+| W-B | Level on DDC and HPD, VCC_HDMI domain | 1.8 V domain, no maximum published (H p25) | 3.4 V | R1 and R2, higher than ours: DDC to 5 V through 1.8k and 100 Ohm, HPD to 5 V through 1k | 3.3 V through 10k; HPD 3.21 V | No HDMI detection or damaged pins. Ours gives them less voltage and less current than both boards |
+| W-C | Resistance of LP1-LP3 | 30 mOhm (X p26) | 40 mOhm | R1: AXP313A with 1.0 uH 2520 inductors "2A DCR<0.1R". Not the same part, a looser value | 40 mOhm max (C435392 p1) | Up to 32 mW more loss at 1.8 A |
+
+AVCC at R3: the page shows the 1.8 V net of ALDO1. TV-out (1d) is not used and needs no waiver.
