@@ -428,16 +428,17 @@ For checklist R4.04. X-Powers does not publish how the AXP313A starts again afte
 ### 11.14 Noise of DDR_VREF and memory test
 
 For the drafts B1a, B1b and V1 to V4 in `docs/fab/COMMON_ROWS.md`, if they are accepted: DDR_VREF and the DDR lines have less space than Allwinner's guide asks (4 and 2 track widths).
-- **Instrument:** multimeter with 0.1 mV resolution. Oscilloscope with at least 500 MHz and a probe of the same bandwidth, tip and ground spring only. First put the tip on the GND pad of CD14 under the same load: this floor must be under 4 mV peak, otherwise use a better probe.
-- **Method:** three parts.
-  - DC: under all loads, the average over 1 s at the DDR_VREF pads of CD14 (ball H1) and CD15 (ball M8), and of +1V35 at TP6. Divide.
-  - Noise: AC coupled, full bandwidth, tip on the DDR_VREF pad and ground spring on the GND pad of the same capacitor. At CD14, then at CD15: 10 minutes with highest and lowest value held, while `memtester 400M 5` runs under all loads. Do not use TP9, it hangs on a thin track of its own.
+- **Instrument:** two multimeters with 0.1 mV resolution and at least 10 MOhm input. Oscilloscope with at least 500 MHz and a **solder-in probe or a power-rail probe** of the same bandwidth, its tip and ground wires soldered and at most 5 mm long. CD14 and CD15 are 0201 parts with pads of 0.3 x 0.35 mm: a hand-held tip slips and shorts them.
+- **Method:** four parts.
+  - DC: under all loads, the average over 1 s. Read DDR_VREF and +1V35 (TP6) **at the same time** with the two meters, first at CD14 (ball H1), then at CD15 (ball M8). Divide the pairs, because +1V35 moves with the load. Before that both meters on TP6 must agree within 1 mV.
+  - Noise floor: tip and ground both on the GND pad of the capacitor, AC coupled, full bandwidth, all loads, highest and lowest value held for 10 minutes. It must stay under 4 mV on either side, otherwise use a better probe.
+  - Noise: the same settings, the same load and again 10 minutes, tip on the DDR_VREF pad. Floor and noise at CD14, then both at CD15, with `memtester 400M` running all the time. Do not use TP9, it hangs on a thin track of its own.
   - Memory: at 648 MHz, once cold and once after 30 minutes under all loads: `mtest` of section 5 step 1, then `memtester 400M 20` under all loads.
 - **Pass, DC:** VREF is **0.490 to 0.510** of +1V35 at both capacitors, 0.662 to 0.688 V at 1.35 V. This is tighter than the 3 % of section 1 step 9.
 - **Pass, noise:** highest and lowest value each at most **1.0 %** of +1V35 from the average, **13.5 mV** at 1.35 V, floor included.
 - **Pass, memory:** **0 errors** in both runs.
-- **Stop:** any memory error, or noise over the limit. Do not order more boards. Repeat at 480 MHz (section 5 step 4) to see whether it depends on the clock. A lower clock is no pass: the drafts then go back to the owner.
-- **Source:** Samsung K4B4G1646E Rev 1.1, Table 7 p11 (commands) and Table 9 p12 (data), note 3 of each (0.49 to 0.51 VDD, peak noise at most +/-1 % VDD) and section 8.2 p13 (average over about 1 s). The floor of 4 mV, the 10 minutes and the 20 rounds are our choice. The balls themselves cannot be reached, so the noise at the ball can be higher.
+- **Stop:** any memory error, noise over the limit, or a VREF average outside 0.490 to 0.510 of +1V35. For the average check RD2, RD3 and leakage at CD14 and CD15 first. Do not order more boards. Repeat at 480 MHz (section 5 step 4) to see whether it depends on the clock. A lower clock is no pass: the drafts then go back to the owner.
+- **Source:** Samsung K4B4G1646E Rev 1.1, Table 7 p11 (commands) and Table 9 p12 (data), note 3 of each (0.49 to 0.51 VDD, peak noise at most +/-1 % VDD) and section 8.2 p13 (average over about 1 s). The floor of 4 mV, 1 mV between the meters, the 10 minutes and the 20 rounds are our choice. The balls themselves cannot be reached, so the noise at the ball can be higher.
 
 ### 11.15 3.3 V at the header under its whole budget
 

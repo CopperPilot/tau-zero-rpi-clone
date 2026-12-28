@@ -118,13 +118,13 @@ The reference also has ODT1 at 0.115 mm and ZQ1 at 0.100 mm. They give no suppor
 | V2 | `vref.+1V35_VCC_DRAM.gap_widths` | 4 W | `1.012` | This supply only: tracks, vias and pads, in the ball fields. Not its planes. 1.013 is the rounded value: the reference and M measure 1.0126 and would fail it |
 | V3 | `vref.signal_copper.gap_mm` | 4 W | `0.14` | Tracks and vias of every other net, in the ball fields. The reference measures 0.1399 |
 | V4 | `vref.signal_pad.gap_mm` | 4 W | `0.103` | Pads of every other net, in the ball fields. The reference measures 0.1023 |
-| Target | `vref.plane.gap_mm` | 4 W | `0.254` | **What the layout has to reach, not a concession to it:** planes and other pours of any net round VREF, in the ball fields. The reference's value. Under 0.254 mm nothing answers. From there on it also needs an accepted row, because the guide asks 4 W |
+| Target | `vref.plane.gap_mm` | 4 W | `0.254` | **What the layout has to reach, not a concession to it:** planes and other pours of any net round VREF, in the ball fields. The reference's value. **Draw 0.26 mm** at both vias, measured to the flat sides of a polygon and not to its corners, so that rounding does not fail 0.254. Under 0.254 mm nothing answers. From there on it also needs an accepted row, because the guide asks 4 W |
 | - | `vref.outside.<net>.gap_mm` | 4 W | no value drafted | Outside the ball fields 4 W stays. An exception needs a row with the name of the net |
 
 **Conditions of V1 to V4:** in the ball fields only, accepted on the numbers of the final board, and followed by [BRINGUP.md 11.14](../../firmware/BRINGUP.md#1114-noise-of-ddr_vref-and-memory-test): noise of DDR_VREF at most 1 % of +1V35 (data sheet of the DRAM) and a memory test with 0 errors.
 
 **What the draft would leave** (measured on `base_d12` and `n6u`):
-- **Both: the planes at 0.100 mm round the two VREF vias**, GND and +1V35. That is 0.402 W at the via of H1 and 0.670 W at the via of M8, where VREF is 0.15 mm wide. In an earlier version V1 answered GND at M8, because 0.670 is over 0.656. V1 and V2 leave the planes out now (tested). The planes have to go back to 0.254 mm at both vias.
+- **Both: the planes at 0.100 mm round the two VREF vias**, GND and +1V35. That is 0.402 W at the via of H1 and 0.670 W at the via of M8, where VREF is 0.15 mm wide. In an earlier version V1 answered GND at M8, because 0.670 is over 0.656. V1 and V2 leave the planes out now (tested). The planes have to go back at both vias: 0.26 mm drawn, 0.254 mm is the limit.
 - **D only:** ODT and the via of BA2, below V3. The GND track (0.104 mm), a GND via (0.129 mm) at the via of H1, below V1. Two +1V35 vias (0.143 and 0.104 mm) and a +1V35 track (0.193 mm) near H1, below V2.
 - **Outside the fields, both:** ODT, GND and +1V35 at the divider. Move them, or name each in a row. The pads of the divider are part of the circuit and cannot reach 4 W of a 0.25 mm track.
 - **4 W cannot be reached between the vias of the DRAM field.** At 0.8 mm pitch with 0.35 mm vias, a 0.1 mm track in the middle has 0.175 mm on each side, 1.75 W. At 0.09 mm, our narrowest, it is 2.0 W.
