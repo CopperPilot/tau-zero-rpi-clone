@@ -1,4 +1,5 @@
 """Owner decisions of 28 Dec: a row of TABLES.md section 8 may move behind the order only with a BRINGUP.md step that has a limit."""
+import json
 from pathlib import Path
 import re
 
@@ -9,7 +10,7 @@ TABLES, BRINGUP, CHECKLIST, README, WAIVERS = ((ROOT / p).read_text() for p in (
     "docs/fab/electrical/TABLES.md", "firmware/BRINGUP.md", "docs/rescope/CHECKLIST.md", "README.md", "docs/WAIVERS.md"))
 # docs/BRIEF.md, owner decision 4: these rows and no other
 MOVED = {"2": "11.2", "3": "11.3", "6a": "11.4", "8": "11.5", "8a": "11.6", "9": "11.7", "11": "11.8", "12": "11.9", "15": "11.10", "16": "11.11"}
-STEPS = {**MOVED, "U8 spikes": "11.1", "DDR_VREF": "11.14"}
+STEPS = {**MOVED, "U8 spikes": "11.1", "DDR_VREF": "11.14", "3.3 V at the header": "11.15"}
 MARK = "**R9, first board**"
 NUMBER = r"\d+(\.\d+)? ?(V|mV|A|ppm|C|dB|ms|kOhm|errors)\b"
 
@@ -72,6 +73,14 @@ def test_the_limits_of_the_checklist_are_those_of_the_step():
         text = step_text(step)
         for number in re.findall(r"(?<![\w.])-?\d+(?:\.\d+)?(?= |,|\.|$)", re.sub(r"\(waivers.*?\)|^26 MHz crystal", "", words)):
             assert number in text, (step, number)
+
+
+def test_the_header_step_has_the_numbers_of_the_calculation():
+    """The 30 mV reserve of U3 is not in its data sheet. Only this step proves it."""
+    head = json.loads((ROOT / "rea/supply-paths-6l.json").read_text())["header"]
+    reserve, = {load["reserve_mV"] for load in json.loads((ROOT / "rea/critical.json").read_text())["feedback"]["U3"]["loads"].values()}
+    text = step_text("11.15")
+    assert f"at least **{head['min_V']} V** at DP40.17 and at DP40.1" in text and f"**{head['load_A']} A**" in text and f"more than {reserve:.0f} mV" in text
 
 
 def test_only_moved_rows_of_section_4_do_not_pass():

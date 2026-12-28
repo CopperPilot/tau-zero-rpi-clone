@@ -33,7 +33,7 @@ def test_no_other_section_is_dropped():
     assert set(CFG) == {
         "supply", "checklist_sha256", "controller_family", "ddr_rules", "groups", "usb", "evidence", "bodies", "startup",
         "filled_reference", "dc_drop", "clock_paths", "land_patterns", "pin_tables", "package_keepouts", "mlcc", "rf_path",
-        "line_sections", "feedback", "protection", "local_routes", "clamps", "plane_paths"}
+        "line_sections", "feedback", "protection", "local_routes", "clamps"}
     assert CFG["ddr_rules"] == "micron-tn4113-ddr3"
     assert all(row["source"].strip() for row in CFG["startup"]["relations"])
     assert {b["name"] for b in CFG["dc_drop"]["cases"][0]["budgets"]} >= {"USB host 500 mA", "HDMI 55 mA", "Radio VBAT"}

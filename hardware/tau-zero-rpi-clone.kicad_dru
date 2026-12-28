@@ -12,11 +12,16 @@
   (condition "A.intersectsArea('neck_U1') || A.intersectsArea('neck_UD1') || A.intersectsArea('neck_UW1')")
   (constraint track_width (min 0.09mm))
   (constraint clearance (min 0.09mm)))
-# inner pairs: 0.10/0.20 is 100 ohm on In2.Cu
+# inner pairs: 0.10/0.20 is 100 ohm on the inner signal layer, the gap is at least 0.15
+# KiCad 10 judges a whole pair with the rule of its first track, and that is on an outer layer. A rule with an inner (layer ...) is then never used.
+# So the first rule has no layer. The second one takes the outer layers out again: it needs B, which KiCad only gives when it looks at one place.
 (rule "inner_100R_pairs"
-  (layer "In2.Cu")
   (condition "A.hasNetclass('HS_DDR_CK') || A.hasNetclass('HS_DDR_DQS0') || A.hasNetclass('HS_DDR_DQS1') || A.hasNetclass('HS_HDMI_TMDS')")
   (constraint diff_pair_gap (min 0.15mm) (opt 0.2mm)))
+(rule "outer_100R_pairs"
+  (layer outer)
+  (condition "(A.hasNetclass('HS_DDR_CK') || A.hasNetclass('HS_DDR_DQS0') || A.hasNetclass('HS_DDR_DQS1') || A.hasNetclass('HS_HDMI_TMDS')) && B.Type != ''")
+  (constraint diff_pair_gap (min 0.09mm) (opt 0.15mm)))
 
 # Retain wider plane clearances outside the existing escape areas.
 (rule "escape_pour_spacing"

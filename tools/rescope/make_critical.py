@@ -11,7 +11,7 @@ Nothing is read back from critical.json. tools/rescope/limits.py compares every 
 Supply balls come from the fixed lists below, taken from the datasheets. The approved checklist hash comes from
 rea/checklist-approval.json, which only --approve-checklist writes.
 Taken from the six-layer profiles: groups (spec.yaml), protection, local_routes, clamps, pin_tables, package_keepouts,
-rf_path (antenna-6l.json), plane_paths (supply_crossing.py), drawing assignments (lands-6l.json).
+rf_path (antenna-6l.json), drawing assignments (lands-6l.json).
 Sources for the rest are in the ``source`` fields and next to the numbers below. Letters are document pages:
   H  H616 datasheet v1.0            X  AXP313A v1.0 (DCDC 1.5/3/2 A)     A  AMPAK AP6212 v2.3
   C  CYW43438 002-14796, the chip in the AP6212                          D  Samsung K4B4G1646E Rev 1.1
@@ -41,14 +41,13 @@ import yaml
 from rea_hardware.gates import critical
 
 if __package__:
-    from . import antenna, five_volt, load_floors, supply_crossing
+    from . import antenna, five_volt, load_floors
     from .frame import layer
     from .usb import refs
 else:
     import antenna
     import five_volt
     import load_floors
-    import supply_crossing
     from frame import layer
     from usb import refs
 
@@ -474,19 +473,6 @@ def groups():
     return spec["electrical"]["ddr_rules"], rows
 
 
-def corridors(pcb):
-    """The measured corridors, or the plain land positions while a supply via or fill is still missing.
-
-    The gate then fails on that corridor. It is never left out.
-    """
-    try:
-        found = supply_crossing.corridors(pcb)
-    except ValueError as exc:
-        print(f"plane_paths: {exc}. CS13_1V8 uses the land positions", file=sys.stderr)
-        found = supply_crossing.corridors(pcb, probe=False)
-    return {k: v.model_dump(mode="json") for k, v in found.items()}
-
-
 def limits():
     """Every section needs a reference. An empty one is refused."""
     raw = json.loads(LIMITS.read_text())
@@ -539,7 +525,7 @@ def build(pcb):
         dc_drop=drop, clock_paths=CLOCK, land_patterns=drawings(old["lands"], design),
         pin_tables=fitted["pin_tables"], package_keepouts=fitted["package_keepouts"], mlcc=mlcc(old["mlcc"]),
         rf_path=antenna.profile(pcb).model_dump(mode="json"), line_sections=lines, feedback=fb, protection=guard,
-        local_routes=load("local-routes"), clamps=clamps, plane_paths=corridors(pcb))
+        local_routes=load("local-routes"), clamps=clamps)
     wrong = {p: (n, design.net.get(p)) for p, n in profile["startup"]["pins"].items() if design.net.get(p) != n}
     if wrong:
         raise ValueError(f"Startup pins differ from the schematic: {wrong}")

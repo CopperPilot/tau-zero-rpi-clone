@@ -440,6 +440,16 @@ For the drafts B1a, B1b and V1 to V4 in `docs/fab/COMMON_ROWS.md`, if they are a
 - **Stop:** any memory error, noise over the limit, or a VREF average outside 0.490 to 0.510 of +1V35. For the average check RD2, RD3 and leakage at CD14 and CD15 first. Do not order more boards. Repeat at 480 MHz (section 5 step 4) to see whether it depends on the clock. A lower clock is no pass: the drafts then go back to the owner.
 - **Source:** Samsung K4B4G1646E Rev 1.1, Table 7 p11 (commands) and Table 9 p12 (data), note 3 of each (0.49 to 0.51 VDD, peak noise at most +/-1 % VDD) and section 8.2 p13 (average over about 1 s). The floor of 4 mV, 1 mV between the meters, the 10 minutes and the 20 rounds are our choice. The balls themselves cannot be reached, so the noise at the ball can be higher.
 
+### 11.15 3.3 V at the header under its whole budget
+
+`tools/rescope/supply_crossing.py` calculates 71.1 mV for the copper to DP40. That sum holds 30 mV of our own for the load and line regulation of U3: the SY8089 data sheet gives none, so nothing proves them before this step.
+- **Instrument:** electronic load, multimeter with 1 mV resolution at each contact itself, not at the clips of the load.
+- **Method:** 5.0 V at the TYPEC1 plug, all loads, nothing else on J1, DP40 and TYPEC2. Draw **0.17 A**, the whole budget of the 3.3 V pins, from DP40.17 to DP40.20 for 5 min and measure there. Then from DP40.1 to DP40.6 and measure there. In both cases also measure L2.2 to the GND of U3, with the 0.17 A and without. Repeat with 4.845 and 5.1 V at the plug, 1 min each.
+- **Pass:** at least **3.135 V** at DP40.17 and at DP40.1, at each of the three plug voltages.
+- **Finding, not a failure:** U3 itself falls by more than 30 mV between without and with the load, or between the plug voltages. Then the reserve is too small for a part with the lowest reference: put the reading into the calculation and run it again.
+- **Stop:** under 3.135 V. Lower the 3.3 V budget in README and below before anybody uses the header.
+- **Source:** 3.135 V is 3.3 V - 5 %, Raspberry Pi Compute Module 5 data sheet, pin table p 19. That it holds for the header is our choice, no document found gives a value. 0.17 A: README.
+
 ## FPC connector J1 (24 contacts, 0.5 mm, 0.4 A per contact)
 
 | Pin | Net | Pin | Net | Pin | Net |

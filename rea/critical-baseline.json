@@ -7059,6 +7059,10 @@
   "value": 0.25,
   "sense": "min"
  },
+ "plane_paths.CS13_1V8.max_length_mm": {
+  "value": 3.59,
+  "sense": "max"
+ },
  "plane_paths.CS13_1V8.net": {
   "value": "+1V8",
   "sense": "equal"
@@ -9016,6 +9020,34 @@
    47,
    null
   ],
+  "sense": "equal"
+ },
+ "plane_paths.DP40_15_16.start": {
+  "value": "L2.2",
+  "sense": "equal"
+ },
+ "plane_paths.CS13_1V8.start": {
+  "value": "CS12.1",
+  "sense": "equal"
+ },
+ "plane_paths.header.load_A": {
+  "value": 0.17,
+  "sense": "min"
+ },
+ "plane_paths.header.min_V": {
+  "value": 3.135,
+  "sense": "min"
+ },
+ "plane_paths.DP40_15_16.DP40.17": {
+  "value": "DP40.20",
+  "sense": "equal"
+ },
+ "plane_paths.DP40_15_16.DP40.1": {
+  "value": "DP40.6",
+  "sense": "equal"
+ },
+ "plane_paths.CS13_1V8.CS13.1": {
+  "value": "U1.J12",
   "sense": "equal"
  }
 }
