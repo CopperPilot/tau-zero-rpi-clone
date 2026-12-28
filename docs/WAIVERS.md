@@ -99,4 +99,11 @@ D1 (the case "5 W at 150 mOhm" with 4.75 V on +5V) is **withdrawn** on 28 Dec. I
 D4 and D5 (a lower floor for the 5 V pins of DP40, first 4.40 V, then 4.63 V) were **rejected** and removed on 28 Dec: no source sets a minimum for a header, and behind U8 and U9 the pins keep 4.75 V without a waiver.
 An accepted row moves into the first table and gets a number there.
 
+Two drafts of 29 Dec, for decision. No check reads them.
+
+| # | Limit | Old | New | Source supporting the new value | Our value | Risk at bring-up |
+|---|---|---|---|---|---|---|
+| D8 DRAFT | Start of VCC_IO against VCC_PLL | "at the same time", no tolerance (H616 datasheet p55, guide p10) | At most 64 ms apart, either one first | R3, Yuzuki Chameleon: VCC_IO from DLDO1 and VCC_PLL from ALDO1 of an AXP313A, as ours, nothing between. Its schematic says H616, upstream's device tree H618. R2, MangoPi MQ-Quad (H616, runs in a review): VCC_IO from an SY8008 enabled by the 5 V input, VCC_PLL from ALDO1, so VCC_IO first. **Both read from schematics, no time was measured on either.** The factory order of our lot may differ from theirs | 0, 1 or 2 start steps of 2 to 32 ms (AXP313A v1.0 p18). Read on the first board, BRINGUP.md 11.2 | Leakage from 3.3 V into the 1.8 V rail, the reason that Allwinner gives. Outside the SoC at most 0.81 mA; R2 has over 5 mA from its 5 V DDC pull-ups. Inside the SoC not published |
+| D9 DRAFT | Level on CEC at the SoC, U1.G17 (VCC_HDMI domain) | 1.8 V domain, no maximum published (H616 datasheet p25) | 3.40 V | R2, MangoPi MQ-Quad (H616): 3.3 V, diode D1, 27k R45 to the CEC contact, 100 Ohm R63 to G17, with VCC_HDMI on 1.8 V. **Read from its schematic, sheets 1 and 3, not measured.** Allwinner H616 Hardware Design Guide V1.0 p11, 1.8: the I2C and CEC pins of HDMI have a built-in level shifter and may connect to the display directly | Calculated: at most 3.399 V (VCC_IO at +3 %) through D17 and RH7 27k, then RH6 100 Ohm. Same parts and values as R2 | A damaged CEC pin, or no remote control over HDMI. The picture does not need CEC. 27k holds the current of our side under 0.13 mA. A display may pull CEC up itself |
+
 Nine more drafts, B1 to B9 (DDR spacing, GND vias, detours, spreads, via counts, capacitor vias), are in [COMMON_ROWS.md](fab/COMMON_ROWS.md) with their measurements and the reviewer's verdicts.
