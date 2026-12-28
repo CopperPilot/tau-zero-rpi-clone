@@ -43,9 +43,12 @@ The 65 × 30 mm, ten-layer design uses 201 top-side placements, a 2.4 GHz CYW434
 ## Power
 
 Use a USB-C supply rated 3 A that holds at least 4.845 V at the TYPEC1 plug under load. The USB host port, the FPC and the 40-pin header share **2.9 W**, 5 V and
-3.3 V pins together. 1 A counts as 5.7 W on the USB port or the FPC 5 V pins, 5.0 W on a header 5 V pin and 4.3 W on a 3.3 V pin. A 500 mA USB device uses all of it. The board does not enforce
-this: above it the input eFuse can trip and the whole board resets. The FPC 5 V pins have their own current limiter (U9) and take at most 0.52 A.
-**Never plug a cable or an accessory into J1 while the board has power**: the limiter is too slow for that, and USB and HDMI lose their 5 V. Table and examples: [firmware/BRINGUP.md](firmware/BRINGUP.md), "FPC connector J1". Calculated, not measured.
+3.3 V pins together. 1 A counts as 5.7 W on the USB port or a 5 V pin of the FPC or the header, and 4.3 W on a 3.3 V pin. A 500 mA USB device uses all of it. The board does not enforce
+this: above it the input eFuse can trip and the whole board resets. The 5 V pins of the FPC and the header share a current limiter (U9) and take at most 0.52 A together, at any plug voltage.
+
+**The board can NOT be powered through the 40-pin header.** This differs from a Raspberry Pi. The 5 V pins are outputs only. HATs that feed 5 V back (UPS, battery, PoE) are not supported: they do not start the board, and push current into its USB and HDMI supply.
+
+**Never plug a cable, a HAT or an accessory into J1 or the header while the board has power**: the limiter is too slow for that, and USB and HDMI lose their 5 V. Table and examples: [firmware/BRINGUP.md](firmware/BRINGUP.md), "FPC connector J1". Calculated, not measured.
 
 ## Historical design and routing study
 

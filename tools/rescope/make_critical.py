@@ -237,24 +237,23 @@ def startup():
 
 
 PATH_V = 5.
-J1_OWN_V = .1071
-J1_NET_V = .02  # share of J1_OWN_V for the copper of J1_5V
+ACC_OWN_V = .1071
+ACC_NET_V = .02  # share of ACC_OWN_V for the copper of ACC_5V
 
 
-def dc_drop(design, protection, feedback, case_name="Simultaneous load", reserve_V=J1_OWN_V, header_A=0.):
+def dc_drop(design, protection, feedback, case_name="Simultaneous load", reserve_V=ACC_OWN_V):
     """Every net is balanced, and every ground return equals the current of its device. The port loads come from the protection profile.
-    Without ``reserve_V`` the case carries the largest load of J1 itself (tools/rescope/j1_case.py).
-    ``header_A`` is drawn from the 5 V pins of DP40 and comes back through its ground pins."""
+    Without ``reserve_V`` the case carries the largest load of J1 and DP40 itself (tools/rescope/j1_case.py)."""
     def spread(ref, net, amps):
         pins = design.balls(ref, net)
         return {p: amps / len(pins) for p in pins}
 
-    usb, hdmi, flex = (protection["paths"][k]["loads_A"] for k in ("USB host 500 mA", "HDMI 55 mA", "J1 beside TYPEC2"))
+    usb, hdmi, flex = (protection["paths"][k]["loads_A"] for k in ("USB host 500 mA", "HDMI 55 mA", "ACC_5V beside TYPEC2"))
     rails = {
         USBC + "USB1_VBUS": {"U4.B2": -sum(usb.values()), **usb},
         HDMI_5V: {"U5.B2": -sum(hdmi.values()), **hdmi},
-        # The accessory budget is one for TYPEC2 and J1. Beside the full 0.5 A on TYPEC2 it leaves J1 this much.
-        "J1_5V": {"U9.B2": -sum(flex.values()), **flex},
+        # The accessory budget is one for TYPEC2, J1 and DP40. Beside the full 0.5 A on TYPEC2 it leaves the last two this much.
+        "ACC_5V": {"U9.B2": -sum(flex.values()), **flex},
         # Radio transmit maximum 0.32 A (C p79), SD card 0.2 A, flash 0.025 A (write). The headers carry no load here.
         "+3V3": {"UW1.9": .32, "UW1.22": .01, "TF1.4": .2, "U61.8": .025, "U1.D7": .01, "RW22.1": .00025, "R40.1": 6e-5,
                  "U7.12": .00025},
@@ -272,14 +271,14 @@ def dc_drop(design, protection, feedback, case_name="Simultaneous load", reserve
     # U3 input at 80 % efficiency and the highest output voltage. PMIC inputs also carry the two LDO loads.
     buck = out["+3V3"] * 3.39 / (PATH_V * .8)
     pmic = {"U2.2": .24, "U2.17": .37, "U2.20": .36}
-    usb_a, hdmi_a, j1_a = (sum(p.values()) for p in (usb, hdmi, flex))
+    usb_a, hdmi_a, acc_a = (sum(p.values()) for p in (usb, hdmi, flex))
+    header_A = sum(a for p, a in flex.items() if p.startswith("DP40."))
+    j1_a = acc_a - header_A
     # U8 feeds the three switches. Its input is taken at 5 V and the planning efficiency, tools/rescope/five_volt.py.
-    u8_a = usb_a + hdmi_a + j1_a
+    u8_a = usb_a + hdmi_a + acc_a
     boost = u8_a * five_volt.output()[1] / (PATH_V * five_volt.PLANNING)
     rail5 = {**pmic, "U3.4": buck, "U8.10": boost}
-    rails["+5V1"] = {"U8.6": -u8_a, "U4.B1": usb_a, "U5.B1": hdmi_a, "U9.B1": j1_a}
-    if header_A:
-        rail5 |= {"DP40.2": header_A / 2, "DP40.4": header_A / 2}
+    rails["+5V1"] = {"U8.6": -u8_a, "U4.B1": usb_a, "U5.B1": hdmi_a, "U9.B1": acc_a}
     total = sum(rail5.values())
     rails["+5V"] = {"U6.6": -total, **rail5}
     rails[USBC + "TYPEC1_VBUS"] = {"TYPEC1.A4B9": -total, "U6.5": total}
@@ -308,24 +307,26 @@ def dc_drop(design, protection, feedback, case_name="Simultaneous load", reserve
     ron = {k: v["ron_mohm"] for k, v in protection["switches"].items()}
     # The switches run from the lowest output of U8, so the drop from the plug to +5V no longer counts for them.
     for name, switch, amps, net in (("USB host 500 mA", "U4", usb_a, USBC + "USB1_VBUS"),
-                                    ("HDMI 55 mA", "U5", hdmi_a, HDMI_5V), ("J1 beside TYPEC2", "U9", j1_a, "J1_5V")):
+                                    ("HDMI 55 mA", "U5", hdmi_a, HDMI_5V), ("ACC_5V beside TYPEC2", "U9", acc_a, "ACC_5V")):
         row = protection["paths"][name]
         budget(name, round((five_volt.output()[0] - row["min_V"]) * 1000, 6),
                {"+5V1": ["R50.1", f"{switch}.B1"], net: [f"{switch}.B2", row["output_pin"]], "GND": [row["return_pin"], "R51.2"]}, amps * ron[switch])
     # Every load on +5V at its own pin, from the lowest allowed source. This case has less current than the lowest eFuse limit, for which
     # load_floors.py calculates, so the allowance shrinks by the same ratio. The contacts of the plug count as a fixed loss.
-    # The part that J1 adds is left out of the ratio, which is the strict side.
-    share = (total - (j1_a * boost / u8_a if reserve_V else 0.)) / load_floors.full_load()["input_A"]
-    returns = {"U2": "U2.21", "U3": "U3.2", "U8": "U8.8", "DP40": "DP40.6"}
-    # J1 may take 0.52 A (2.9 W) when TYPEC2 is empty. This case has only the rest beside a full TYPEC2, so what 0.52 A loses in 0.206 ohm
-    # stays reserved: 54 mOhm in U9, 38 mOhm in the copper of J1_5V, 114 mOhm in the branch of +5V1 and the return.
-    # J1_5V has no other current, so its share is judged here in proportion to the current.
-    for pin in ("J1.1", "J1.12", "J1.23"):
+    # The part that J1 and DP40 add is left out of the ratio, which is the strict side.
+    share = (total - (acc_a * boost / u8_a if reserve_V else 0.)) / load_floors.full_load()["input_A"]
+    returns = {"U2": "U2.21", "U3": "U3.2", "U8": "U8.8"}
+    # J1 and DP40 together may take 0.52 A (2.9 W) when TYPEC2 is empty. This case has only the rest beside a full TYPEC2, so what 0.52 A loses in 0.206 ohm
+    # stays reserved: 54 mOhm in U9, 38 mOhm in the copper of ACC_5V, 114 mOhm in the branch of +5V1 and the return.
+    # ACC_5V has no other current, so its share is judged here in proportion to the current of the connector. That is the strict side
+    # where J1 and DP40 have copper in common.
+    for pin in flex:
+        own, cold = (header_A, "DP40.6") if pin.startswith("DP40.") else (j1_a, "J1.2")
         spare = five_volt.output()[0] - load_floors.table()["loads"][pin]["min_V"] - reserve_V
-        budget(f"5 V {pin}", round(spare * 1000, 6), {"+5V1": ["R50.1", "U9.B1"], "J1_5V": ["U9.B2", pin], "GND": ["J1.2", "R51.2"]},
-               0. if reserve_V else j1_a * ron["U9"])
+        budget(f"5 V {pin}", round(spare * 1000, 6), {"+5V1": ["R50.1", "U9.B1"], "ACC_5V": ["U9.B2", pin], "GND": [cold, "R51.2"]},
+               0. if reserve_V else acc_a * ron["U9"])
         if reserve_V:
-            budget(f"J1_5V to {pin}", round(J1_NET_V * 1000 * j1_a / five_volt.J1_A, 6), {"J1_5V": ["U9.B2", pin]})
+            budget(f"ACC_5V to {pin}", round(ACC_NET_V * 1000 * own / five_volt.ACC_A, 6), {"ACC_5V": ["U9.B2", pin]})
     for pin, row in load_floors.table()["loads"].items():
         if design.net[pin] == "+5V":
             budget("U8 start" if pin == "U8.10" else f"5 V {pin}", round((load_floors.PLUG_V - row["min_V"]) * share * 1000, 6),
@@ -379,8 +380,8 @@ def feedback(base):
                      "HDMI switch": dict(lcsc="C3230039", contacts=["U5.B1", "U5.C1"], limits_V=[4.804, 5.3], reserve_mV=30,
                                          source=switch + "HDMI 1.3 Table 4-22, 4.8 to 5.3 V"),
                      # 4.75 V and what 0.52 A loses in U9 and in 0.152 ohm of copper.
-                     "J1 switch": dict(lcsc="C3230039", contacts=["U9.B1", "U9.C1"], limits_V=[4.858, 5.25], reserve_mV=30,
-                                       source=switch + "USB 2.0 section 7.2.1, 4.75 to 5.25 V, for the host ports on J1, less the drop of 0.52 A")})
+                     "Accessory switch": dict(lcsc="C3230039", contacts=["U9.B1", "U9.C1"], limits_V=[4.858, 5.25], reserve_mV=30,
+                                       source=switch + "USB 2.0 section 7.2.1, 4.75 to 5.25 V, for the host ports on J1 and the header, less the drop of 0.52 A")})
     return {"U3": {**base, "loads": radio | kept}, "U8": u8}
 
 
@@ -490,7 +491,7 @@ def build(pcb):
     fb = feedback(old["feedback"])
     # The floor of +5V follows the loads that are on it. external_A is what U8 takes there, instead of the bare port currents.
     floor = load_floors.rail_floor(design.net)
-    supply = {**old["supply"], "external_A": round(five_volt.u8_input(floor, five_volt.PLANNING, usb=five_volt.USB_A + five_volt.j1_beside_A()), 5), "bus_floor_V": floor}
+    supply = {**old["supply"], "external_A": round(five_volt.u8_input(floor, five_volt.PLANNING, usb=five_volt.USB_A + five_volt.acc_beside_A()), 5), "bus_floor_V": floor}
     profile = dict(
         supply=supply, checklist_sha256=checklist_hash(),
         controller_family="h616", ddr_rules=rules, groups=nets, usb=old["usb"],

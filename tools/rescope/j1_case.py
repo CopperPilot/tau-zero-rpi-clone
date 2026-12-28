@@ -1,10 +1,10 @@
-"""Solve the DC drop with J1 at its largest load and TYPEC2 at what the accessory budget leaves, and with the whole budget on the 5 V pins of DP40.
+"""Solve the DC drop with the largest load of net ACC_5V on J1, on the 5 V pins of DP40, and half on each. TYPEC2 has what the accessory budget leaves.
 
     PYTHONPATH=<rea-hardware>/src python tools/rescope/j1_case.py [board.kicad_pcb]
 
-The case in rea/critical.json has 0.5 A on TYPEC2 and next to nothing on J1. The protection gate wants the full load of every port in
+The case in rea/critical.json has 0.5 A on TYPEC2 and next to nothing on J1 and DP40. The protection gate wants the full load of every port in
 every case of that file, and both at once are over the budget. So these cases are solved here, with the mesh of the same gate.
-Every row on a 5 V net is judged. J1 has no reserve here: its rows hold the calculated loss in U9 and in the copper.
+Every row on a 5 V net is judged. J1 and DP40 have no reserve here: its rows hold the calculated loss in U9 and in the copper.
 """
 import argparse
 import copy
@@ -25,23 +25,27 @@ ROOT = make_critical.ROOT
 BOARD = ROOT / f"hardware/{make_critical.STEM}.kicad_pcb"
 NAME = "J1 at its largest load"
 HEADER = "DP40 at its largest load"
+SPLIT = "Half on J1, half on DP40"
 
 
-def loads(guard, usb, j1):
+def loads(guard, usb, j1, header):
     """The protection profile with these port loads."""
     guard = copy.deepcopy(guard)
     paths = guard["paths"]
     paths["USB host 500 mA"]["loads_A"]["TYPEC2.A4B9"] = usb
-    flex = paths["J1 beside TYPEC2"]["loads_A"]
-    flex.update(dict.fromkeys(flex, j1 / len(flex)))
+    pins = paths["ACC_5V beside TYPEC2"]["loads_A"]
+    for ref, amps in (("J1.", j1), ("DP40.", header)):
+        own = [p for p in pins if p.startswith(ref)]
+        pins.update(dict.fromkeys(own, amps / len(own)))
     return guard
 
 
 def profile(design, guard, feedback):
-    """dc_drop.Profile of both cases, with the rows on 5 V nets and the nets on their paths."""
+    """dc_drop.Profile of the three cases, with the rows on 5 V nets and the nets on their paths."""
     five, cases = load_floors.voltages(design.net), []
-    for name, usb, j1, header in ((NAME, five_volt.usb_beside_j1_A(), five_volt.J1_A, 0.), (HEADER, 0., 0., five_volt.DP40_A)):
-        row = make_critical.dc_drop(design, loads(guard, usb, j1), feedback, case_name=name, reserve_V=0., header_A=header)
+    usb, most = five_volt.usb_beside_acc_A(), five_volt.ACC_A
+    for name, j1, header in ((NAME, most, 0.), (HEADER, 0., most), (SPLIT, most / 2, most / 2)):
+        row = make_critical.dc_drop(design, loads(guard, usb, j1, header), feedback, case_name=name, reserve_V=0.)
         case, = row["cases"]
         case["budgets"] = [b for b in case["budgets"] if b["path"].keys() & five.keys()]
         nets = {n for b in case["budgets"] for n in b["path"]}

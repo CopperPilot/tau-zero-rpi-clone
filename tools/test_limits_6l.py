@@ -17,9 +17,8 @@ CFG = json.loads(make_critical.OUT.read_text())
 OLD = json.loads(limits.BASELINE.read_text())
 
 
-# Draft rows D4 and D5 of docs/WAIVERS.md. limits.py fails on them until they stand as numbered rows in the first table.
-OPEN = {f"load_floor.{p}.min_V" for p in ("DP40.2", "DP40.4")} | {"supply.rail_floor_V"} | {
-    f"dc_drop.5 V {p}.available_mV" for p in ("DP40.2", "DP40.4")}
+# The last load with 4.75 V has left +5V, so its floor is the start of U8 now. limits.py fails on it until that is decided.
+OPEN = {"supply.rail_floor_V"}
 
 
 def failing(now, *gone):
@@ -34,8 +33,10 @@ def test_no_limit_is_looser_without_a_waiver():
 
 def test_the_old_limit_of_the_5v_pins_is_in_the_baseline():
     assert OLD["supply.rail_floor_V"]["value"] == 4.75
-    assert all(OLD[n]["value"] == 4.75 for n in OPEN if n.startswith("load_floor."))
     now = limits.current()
+    for pin in ("DP40.2", "DP40.4"):
+        assert OLD[f"load_floor.{pin}.min_V"]["value"] == now[f"load_floor.{pin}.min_V"]["value"] == 4.75
+        assert now[f"dc_drop.5 V {pin}.available_mV"]["value"] <= OLD[f"dc_drop.5 V {pin}.available_mV"]["value"]
     # A rail is recorded at the value it has, so that it cannot grow back unseen.
     assert OLD["dc_drop.U8 start.available_mV"]["value"] == now["dc_drop.U8 start.available_mV"]["value"]
 

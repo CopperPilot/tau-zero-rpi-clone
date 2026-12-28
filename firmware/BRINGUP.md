@@ -43,7 +43,7 @@ stop (remove power) at the first "stop" condition.
 |---|---|---|---|---|
 | 1 | TYPEC1_VBUS | TYPEC1 A4B9, or C5.1 | 4.75 to 5.25 V | outside, or supply current limit trips |
 | 2 | +5V (after eFuse U6) | **TP2**; CP1.1 (B, 133.5, 99.3) | within 0.1 V of VBUS | 0 V (eFuse U6 TPS259470A: EN divider RE1 374k to VBUS, OVLO R47/R48) |
-| 2a | +5V1 (buck-boost U8, feeds the switches U4 for USB1, U5 for HDMI and U9 for J1). J1_5V behind U9 follows it (C52.1) | C46.1, C47.1 or CC7.1, no test point | 4.95 to 5.20 V with no load, comes up by itself with +5V | above 5.25 V: do not connect a USB device or a display. 0 V: check U8.1 (EN), 1.35 V at 5.0 V in |
+| 2a | +5V1 (buck-boost U8, feeds the switches U4 for USB1, U5 for HDMI and U9 for the 5 V pins of J1 and the header). ACC_5V behind U9 follows it (C52.1, C3.1) | C46.1, C47.1 or CC7.1, no test point | 4.95 to 5.20 V with no load, comes up by itself with +5V | above 5.25 V: do not connect a USB device or a display. 0 V: check U8.1 (EN), 1.35 V at 5.0 V in |
 | 3 | +1V35_VCC_DRAM | **TP6**; CP15.1 (B, 136.2, 100.5); LP3.2 (F, 135.6, 97.9) | OTP default, unknown. Expect 1.0 to 1.5 V (reasoning: `docs/fab/electrical/DCDC3.md`) | **above 1.45 V**, or above 1.575 V in any case |
 | 4 | +3V3_VCC_IO (DLDO1) | **TP4**; CP3.1 (B, 131.4, 98.4) | 3.3 V +/-3 % | 0 V (this rail also enables the +3V3 buck) or above 3.45 V |
 | 5 | +3V3 (SY8089 buck U3) | **TP3**; L2.2 (B, 164.8, 95.2) | 3.32 V nominal, 3.25 to 3.39 V (R40 45.3k, R41 10k, 0.6 V +/-2 % reference) | above 3.45 V |
@@ -260,13 +260,13 @@ There is no lower GPU clock to fall back on: mainline v7.4 has no GPU operating 
 
 | Pin | Net | Pin | Net | Pin | Net |
 |---|---|---|---|---|---|
-| 1 | **J1_5V** | 9 | **+3V3** | 17 | IR_RX (PH10) |
+| 1 | **ACC_5V** | 9 | **+3V3** | 17 | IR_RX (PH10) |
 | 2 | GND | 10 | GND | 18 | PWRON |
 | 3 | USB3_DM | 11 | NC | 19 | GND |
-| 4 | USB3_DP | 12 | **J1_5V** | 20 | NC |
+| 4 | USB3_DP | 12 | **ACC_5V** | 20 | NC |
 | 5 | USB2_DM | 13 | GND | 21 | GND |
 | 6 | USB2_DP | 14 | LRADC | 22 | GND |
-| 7 | GND | 15 | PC15 | 23 | **J1_5V** |
+| 7 | GND | 15 | PC15 | 23 | **ACC_5V** |
 | 8 | GND | 16 | PC16 | 24 | GND |
 
 Tabs 25 and 26 are GND.
@@ -277,49 +277,49 @@ Tabs 25 and 26 are GND.
   input eFuse U6. It assumes every load of the board at its peak, HDMI connected, and at least 4.845 V at the TYPEC1 plug under load. More is
   allowed only if the plug voltage was measured under load:
 
-  | At the TYPEC1 plug, under load | Budget | Beside 0.5 A on TYPEC2 |
-  |---|---|---|
-  | 4.845 V | **2.9 W** | nothing |
-  | 5.0 V | 3.2 W | 0.35 W: 0.06 A at 5 V or 0.08 A at 3.3 V |
-  | 5.1 V | 3.5 W | 0.65 W: 0.11 A at 5 V or 0.15 A at 3.3 V |
+  | At the TYPEC1 plug, under load | Budget | Of it at most on the 5 V pins of J1 and DP40 together (limiter U9) | Beside 0.5 A on TYPEC2 |
+  |---|---|---|---|
+  | 4.845 V | **2.9 W** | 0.52 A, **2.9 W** | nothing |
+  | 5.0 V | 3.2 W | 0.52 A, **2.9 W**. The other 0.3 W only on TYPEC2 or 3.3 V pins | 0.35 W: 0.06 A at 5 V or 0.08 A at 3.3 V |
+  | 5.1 V | 3.5 W | 0.52 A, **2.9 W**. The other 0.6 W only on TYPEC2 or 3.3 V pins | 0.65 W: 0.11 A at 5 V or 0.15 A at 3.3 V |
 
   | Load | Counts as | Why |
   |---|---|---|
   | 1 A on TYPEC2, at most 0.5 A | 5.7 W | 5.045 V through U8 at 90 % |
-  | 1 A on the 5 V pins of J1, at most 0.52 A at any plug voltage | 5.7 W | the same |
-  | 1 A on a 5 V pin of DP40 | 5.0 W | direct |
+  | 1 A on the 5 V pins of J1 and DP40 (pins 2 and 4), at most 0.52 A for both together at any plug voltage | 5.7 W | the same |
   | 1 A on a 3.3 V pin of J1 or DP40 | 4.3 W | up to 3.39 V through U3 at 80 % |
 
-  Examples: 0.5 A on TYPEC2 is 2.85 W, so nothing else at 4.845 V. 0.1 A on TYPEC2, 0.25 A from the 5 V pins of J1 and 0.2 A from 3.3 V pins are 2.9 W: allowed.
+  Examples: 0.5 A on TYPEC2 is 2.85 W, so nothing else at 4.845 V. 0.1 A on TYPEC2, 0.25 A from the 5 V pins of J1 or DP40 and 0.2 A from 3.3 V pins are 2.9 W: allowed.
   0.5 A on TYPEC2 and 0.1 A from a 3.3 V pin are 3.3 W: only with 5.1 V at the plug.
 - **Nothing on the board enforces this budget.** Above it U6 may reach its limit (2.30 to 2.96 A, by part). It then holds the current, +5V falls, U6 heats up,
   switches off and tries again after about 0.1 s (TI SLVSFC9C). The whole board loses power and resets, and a write to the SD card may be lost.
 - The 3.3 V pins also have limits of their own: J1 pin 9 carries at most 0.4 A, and U3 has 1.4 A left of its 2 A. The power budget ends first, at 0.67 A.
   Calculated with `tools/rescope/five_volt.py` not measured. The margin to the lowest eFuse limit is 0.024 A at the worst row, 5.1 V, and 0.012 A there if U8 regulates 1.6 % high.
   Between two rows use the lower one.
-- **Voltage at pins 1, 12 and 23: at least 4.75 V** (USB 2.0 7.2.1, host port). They run from +5V1, the output of U8, through the switch U9: 4.91 to 5.20 V before the copper.
-- **Current limiter U9** (TPS22950, R54 1.5 k), for the three 5 V pins together: 0.76 A nominal, 0.54 to 0.99 A over parts and temperature. That is over the 0.52 A that J1 may take and under the
+- **Voltage at pins 1, 12 and 23, and at DP40 pins 2 and 4: at least 4.75 V** (USB 2.0 7.2.1, host port. For the header no source sets a minimum, it keeps the same). They run from +5V1, the output of U8, through the switch U9: 4.91 to 5.20 V before the copper.
+- **Current limiter U9** (TPS22950, R54 1.5 k), for the 5 V pins of J1 and DP40 together: 0.76 A nominal, 0.54 to 0.99 A over parts and temperature. That is over the 0.52 A that they may take and under the
   1.2 A of its three contacts. It is on whenever +5V1 is present and has no control from software. On a short it limits, heats up, switches off at about 170 C and tries again by itself.
   A hard short can still pull +5V1 down, and with it TYPEC2 and HDMI, for the 5 us or so that U9 needs. With the rest of the board at full load it can trip U6. The whole board then loses power, and U6 tries again
   about every 110 ms until the short is removed. Do not test a short on purpose.
-- **Never plug the ribbon, or anything on it, with power on.** U9 needs about 5 us to react, and a 10 uF capacitor on the other side is full before that. It pulls +5V1 to about 3.8 V, and TYPEC2 and HDMI with it.
-  Switch the board off first. An accessory that is fitted before power-on may have up to 100 uF on the 5 V pins. The 120 uF that
+- **Never plug the ribbon, a HAT, or anything on them, with power on.** U9 needs about 5 us to react, and a 10 uF capacitor on the other side is full before that. It pulls +5V1 to about 3.8 V, and TYPEC2 and HDMI with it.
+  Switch the board off first. Accessories that are fitted before power-on may have up to 100 uF on the 5 V pins, J1 and DP40 added up. The 120 uF that
   USB 2.0 section 7.2.4.1 asks of a hub at its downstream ports belong behind the port switches of the breakout, not directly on J1. USB devices may be plugged behind the breakout if it has a current-limited switch with a soft start per port.
-- **Never feed 5 V into J1.** U9 blocks reverse current only from about 44 mV, or 0.9 A. Below that a voltage pushed into J1 reaches +5V1, and with it TYPEC2 and HDMI. It does not reach +5V:
-  U8 passes nothing back with MODE low. If the board loses power while J1 is fed, U9 can stay on, because its enable is tied to its input, and hold +5V1 up. Up to 5.25 V breaks no limit of a part.
+- **Never feed 5 V into J1 or DP40.** U9 blocks reverse current only from about 44 mV, or 0.9 A. Below that a voltage pushed in reaches +5V1, and with it TYPEC2 and HDMI. It does not reach +5V:
+  U8 passes nothing back with MODE low. If the board loses power while it is fed, U9 can stay on, because its enable is tied to its input, and hold +5V1 up. Up to 5.25 V breaks no limit of a part.
   Above that TYPEC2 is out of its specification, and above 6 V parts can be damaged.
-- **Voltage at DP40 pins 2 and 4: at least 4.63 V** (a proposal, draft D4 of `docs/WAIVERS.md`), with the plug at 4.845 V or more and the budget kept. That is the level at which a Raspberry Pi warns of low voltage.
-  They carry +5V behind the eFuse and are not regulated: about 4.66 V when the plug is at 4.845 V, 4.81 V at 5.0 V, less the copper. An accessory that needs 4.75 V needs at least 5.0 V at the plug.
-- **5 V fed into DP40 pins 2 and 4 powers the whole board**: they are +5V itself, behind the eFuse U6. PMIC, 3.3 V and U8 run from it, and so do TYPEC2, HDMI and J1. Allowed: 4.75 to 5.25 V, 3 A, and **nothing in
-  TYPEC1 at the same time**. U6 passes no current back to the TYPEC1 plug beyond leakage (10 uA class). But its limit and its overvoltage cut-off do not work in this direction: a short or too high a voltage from that supply meets the
-  parts directly. If both are connected and the plug is the higher one, U6 pushes current into the other supply.
+- **The board can NOT be powered through the 40-pin header.** This differs from a Raspberry Pi. Pins 2 and 4 are outputs behind U9 and U8, and U8 passes nothing back to +5V. Power goes in at TYPEC1 only.
+  HATs that feed 5 V back into the header (UPS, battery and PoE HATs, powered USB hubs) are **not supported**. What a 5 V source on these pins does, from the data sheets, not measured:
+  - *Board off, nothing in TYPEC1*: the board does not start. U9 lets at most 38 uA in (TI SLVSFJ2B p7, switch off). TI does not say where that current goes. If it goes to +5V1 it is enough to turn U9 on, because its enable is tied to its input,
+    and then +5V1 carries the foreign 5 V. TYPEC2 and HDMI stay dark (their enables come from 3.3 V), and +5V stays off (TI gives at most 0.6 uA back through U8 with EN low, for 3.6 V in and not for 0 V).
+  - *Board running from TYPEC1, foreign supply higher than +5V1*: up to about 0.9 A flows back through U9 before it blocks (p14). U8 stops and the foreign supply feeds TYPEC2 and HDMI, past every limit of this board. Over 5.25 V a USB device is out of its specification, over 6 V parts can be damaged.
+  - *Board running, foreign supply lower*: U9 feeds it with up to its limit, 0.54 to 0.99 A. That can push U6 over its limit, and the whole board resets.
 - The three J1 contacts are rated 1.2 A, so the contacts do not set the budget. Nine GND contacts return it.
 - No signal contact touches a supply contact. The neighbours of 1, 9, 12 and 23 are only GND or NC, so a solder bridge,
   a bent contact or a cable seated one pitch off cannot put 5 V or 3.3 V on a signal. LRADC is the
   sensitive one (1.8 V analog domain); +3V3 used to sit next to it on pin 13 and moved to pin 9 for that reason.
-- A cable of the wrong type reverses the order (n to 25-n). J1_5V then meets GND only (1-24, 12-13, 23-2). That is the short above.
+- A cable of the wrong type reverses the order (n to 25-n). ACC_5V then meets GND only (1-24, 12-13, 23-2). That is the short above.
   +3V3 meets PC16, a 3.3 V pin.
-- U9 limits J1 as a whole, not each USB port. The adapter must have a limited switch per port.
+- U9 limits J1 and the header as a whole, not each USB port. The adapter must have a limited switch per port.
 
 ## Hardware change requests
 

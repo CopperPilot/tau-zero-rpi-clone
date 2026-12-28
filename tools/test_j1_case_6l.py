@@ -1,4 +1,4 @@
-"""J1 at 0.52 A on copper. A thin track to J1 must fail, and so must a thin +5V1."""
+"""J1 and the header at 0.52 A on copper, alone and together. A thin track to J1 must fail, and so must a thin +5V1."""
 import functools
 import json
 
@@ -19,46 +19,51 @@ def test_the_loads_are_the_largest_of_j1_and_the_rest_of_the_budget():
     case = profile().cases[0]
     amps = case.currents_A
     assert case.role == "required" and case.copper_C == 85
-    assert sum(amps["J1_5V"][p] for p in ("J1.1", "J1.12", "J1.23")) == pytest.approx(fv.J1_A) == amps["+5V1"]["U9.B1"]
+    assert sum(amps["ACC_5V"][p] for p in ("J1.1", "J1.12", "J1.23")) == pytest.approx(fv.ACC_A) == amps["+5V1"]["U9.B1"]
     # 0.52 A is the whole budget, so TYPEC2 has only its bleeder.
-    assert amps["+5V1"]["U4.B1"] == pytest.approx(fv.usb_beside_j1_A() + fv.BLEEDER_A) == .0055
-    assert -amps["+5V1"]["U8.6"] == pytest.approx(fv.J1_A + fv.BLEEDER_A + fv.HDMI_A, abs=.001) and amps["GND"]["J1.2"] == pytest.approx(-fv.J1_A)
+    assert amps["+5V1"]["U4.B1"] == pytest.approx(fv.usb_beside_acc_A() + fv.BLEEDER_A) == .0055
+    assert -amps["+5V1"]["U8.6"] == pytest.approx(fv.ACC_A + fv.BLEEDER_A + fv.HDMI_A, abs=.001) and amps["GND"]["J1.2"] == pytest.approx(-fv.ACC_A)
     assert all(abs(sum(rail.values())) < 1e-9 for rail in amps.values())
     rows = {b.name: b for b in case.budgets}
     for pin in ("J1.1", "J1.12", "J1.23"):
         row = rows["5 V " + pin]
         assert row.available_mV == pytest.approx(193.166, abs=.001) and row.fixed_mV == pytest.approx(28.08)
-        assert row.path == {"+5V1": ("R50.1", "U9.B1"), "J1_5V": ("U9.B2", pin), "GND": ("J1.2", "R51.2")}
-    assert {"HDMI 55 mA", "USB host 500 mA", "U8 start", "5 V DP40.2"} <= rows.keys()
+        assert row.path == {"+5V1": ("R50.1", "U9.B1"), "ACC_5V": ("U9.B2", pin), "GND": ("J1.2", "R51.2")}
+    assert {"HDMI 55 mA", "USB host 500 mA", "U8 start", "5 V DP40.2", "5 V DP40.4"} <= rows.keys()
 
 
-def test_the_whole_budget_on_the_header():
-    case = profile().cases[1]
-    amps = case.currents_A
-    assert case.role == "required" and all(abs(sum(rail.values())) < 1e-9 for rail in amps.values())
-    assert fv.accessory_W(pins_5V=fv.DP40_A) == pytest.approx(fv.budget_W(4.845)) and "J1_5V" not in amps
-    assert amps["+5V"]["DP40.2"] + amps["+5V"]["DP40.4"] == pytest.approx(fv.DP40_A) == -sum(a for p, a in amps["GND"].items() if p.startswith("DP40."))
-    assert -amps["+5V"]["U6.6"] < fv.EFUSE_MIN_A
-    row = {b.name: b for b in case.budgets}["5 V DP40.2"]
-    # What is left for the copper between the plug and the pins, both ways.
-    assert 40 < row.available_mV - row.fixed_mV < 60
+def test_the_header_and_a_split():
+    """The same 0.52 A at DP40, and half and half. The budget is one, so there is no case with both full."""
+    names = [c.name for c in profile().cases]
+    assert names == [j1_case.NAME, j1_case.HEADER, j1_case.SPLIT]
+    for case, j1, header in zip(profile().cases, (fv.ACC_A, 0., fv.ACC_A / 2), (0., fv.ACC_A, fv.ACC_A / 2)):
+        amps = case.currents_A
+        assert case.role == "required" and all(abs(sum(rail.values())) < 1e-9 for rail in amps.values())
+        assert sum(amps["ACC_5V"][p] for p in ("J1.1", "J1.12", "J1.23")) == pytest.approx(j1)
+        assert amps["ACC_5V"]["DP40.2"] + amps["ACC_5V"]["DP40.4"] == pytest.approx(header) == pytest.approx(
+            -sum(a for p, a in amps["GND"].items() if p.startswith("DP40.")), abs=1e-9)
+        assert not any(p.startswith("DP40.") for p in amps["+5V"]) and -amps["+5V"]["U6.6"] < fv.EFUSE_MIN_A
+        rows = {b.name: b for b in case.budgets}
+        for pin in ("DP40.2", "DP40.4"):
+            row = rows["5 V " + pin]
+            assert row.available_mV == pytest.approx(193.166, abs=.001) and row.fixed_mV == pytest.approx(28.08)
+            assert row.path == {"+5V1": ("R50.1", "U9.B1"), "ACC_5V": ("U9.B2", pin), "GND": ("DP40.6", "R51.2")}
 
 
 def test_the_case_of_the_pipeline_keeps_its_values():
     case, = json.loads((ROOT / "rea/critical.json").read_text())["dc_drop"]["cases"]
-    assert case["name"] == "Simultaneous load" and case["currents_A"]["J1_5V"]["U9.B2"] == pytest.approx(-.0165)
+    assert case["name"] == "Simultaneous load" and case["currents_A"]["ACC_5V"]["U9.B2"] == pytest.approx(-.0165)
 
 
 STACK = (ROOT / f"hardware/{j1_case.BOARD.name}").read_text()
 
 
-def strips(tmp_path, width, last=None):
+def strips(tmp_path, width, last=None, k=0, ref="J1"):
     """A board with one straight track per net along the contacts of J1's rows, 10 mm apart. ``width`` {net: mm}, 5 mm where not given.
     ``last`` {net: mm} is the width of the last 10 mm alone: from U8.6 to U9.B1 on +5V1."""
     cfg = profile()
-    names = ("5 V J1.1", "5 V J1.12", "5 V J1.23")
-    case = cfg.cases[0].model_copy(update=dict(budgets=[b for b in cfg.cases[0].budgets if b.name in names],
-                                               currents_A={n: cfg.cases[0].currents_A[n] for n in ("+5V1", "J1_5V", "GND")}))
+    case = cfg.cases[k].model_copy(update=dict(budgets=[b for b in cfg.cases[k].budgets if b.name.startswith(f"5 V {ref}.")],
+                                               currents_A={n: cfg.cases[k].currents_A[n] for n in ("+5V1", "ACC_5V", "GND")}))
     cfg = dc_drop.Profile(rails={n: cfg.rails[n].model_copy(update=dict(equipotential=[])) for n in case.currents_A}, cases=[case.model_dump()])
     setup = STACK[STACK.index("\t(general"):STACK.index("\t(footprint")]
     out = ['(kicad_pcb (version 20260206) (generator "test")\n' + setup]
@@ -105,7 +110,15 @@ def test_an_unmeasured_row_fails(tmp_path):
     assert result.ok and j1_case.verdict(result, cfg) == 1
 
 
-@pytest.mark.parametrize("net, mm", [("J1_5V", .02), ("+5V1", .015)])
+@pytest.mark.parametrize("net, mm", [("ACC_5V", .02), ("+5V1", .015)])
 def test_a_thin_track_fails(net, mm, tmp_path):
     result = strips(tmp_path, {net: mm})
     assert not result.ok and any("5 V J1" in f.where and "margin" in f.message for f in result.findings), result.findings
+
+
+@pytest.mark.parametrize("k, ref", [(1, "DP40"), (2, "DP40"), (2, "J1")])
+def test_the_header_is_judged_as_well(k, ref, tmp_path):
+    """A branch too thin for 0.52 A at DP40 passes nowhere, also when J1 has none of it."""
+    assert strips(tmp_path, {}, k=k, ref=ref).ok
+    result = strips(tmp_path, {"ACC_5V": .02}, k=k, ref=ref)
+    assert not result.ok and any(f"5 V {ref}" in f.where and "margin" in f.message for f in result.findings), result.findings

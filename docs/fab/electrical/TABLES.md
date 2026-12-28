@@ -40,7 +40,7 @@ LCSC part-datasheet pages (inductors, crystals, ESD parts) are at `https://www.l
 | +3V3 on-board load | U3 -> UW1.9/.22, TF1.4, U61.8, U1.D7, U7.12, Y3 | SY8089 2 A continuous, 3 A peak (B p1, p4) | AP6212 0.32 A Tx max (C p79) + SD 0.2 + flash 0.025 = 0.55-0.65 A | about 1.35 A for DP40.1/.17 and J1.9 | PASS |
 | SY8089 heat | U3 | 170 C/W, 0.6 W at 25 C (B p2) | About 0.2 W at 0.65 A (assumes 90 % efficiency), +34 C | About 0.4 W at 25 C; 2 A continuous is not supported thermally | PASS at board load only |
 | USB1 VBUS switch | U4.B1/B2, R45 1.5k | 2.7 A max (L p5); ILIM = 1.18 x R^-1.072 (L p15) | 0.764 A | +0.26 A over 500 mA advertised. Fed from +5V1 (U8) since 28 Dec | PASS |
-| J1 5 V switch | U9.B1/B2, R54 1.5k | as USB1 | 0.764 A, 0.545-0.99 A worst case | +0.025 A over the 0.52 A of J1, 0.21 A under its contacts | PASS |
+| J1 and header 5 V switch | U9.B1/B2, R54 1.5k | as USB1 | 0.764 A, 0.545-0.99 A worst case | +0.025 A over the 0.52 A of J1 and DP40 together, 0.21 A under its contacts | PASS |
 | HDMI 5 V switch | U5.B1/B2, RH12 4.7k | as above | 0.225 A | +0.17 A over the 55 mA HDMI minimum | PASS |
 | eFuse continuous rating | U6.5 -> U6.6 | 5.5 A, 28.3 mOhm (E p1, p11) | 2.5 A limit, 0.18 W | 3 A | PASS |
 
@@ -61,9 +61,9 @@ LCSC part-datasheet pages (inductors, crystals, ESD parts) are at `https://www.l
 | Same plus USB2/USB3 at 500 mA each | J1.1, .12, .23 | as above | 2.9-3.2 A | -0.6 to -0.9 A | FAIL: **not supported**. Budget 2.9 W shared by TYPEC2, J1 and DP40, 5 V and 3.3 V pins, see BRINGUP.md |
 | All loads at peak with U8, J1 and DP40 empty | TYPEC1 -> U6 | 2.299 A lowest limit | 2.248 A at 4.845 V, 2.172 A at 5.0 V at the plug (U8 at 90 %) | 0.051 / 0.127 A | PASS from 4.845 V; 1 mA left at 4.75 V |
 | The accessory budget in full use | TYPEC1 -> U6 | 2.299 A lowest limit | 2.9 W at 4.845 V, 3.2 W at 5.0 V, 3.5 W at 5.1 V: 2.271, 2.259, 2.275 A | Worst 0.024 A, at 5.1 V. 0.012 A there with U8 1.6 % high | PASS. Not enforced by the board |
-| FPC 5 V contacts | J1.1, .12, .23 | 400 mA per contact, 1.2 A (05A20L24P datasheet) | At most the shared budget: 0.52 A at 2.9 W, never more than 0.52 A at a higher plug voltage. U9 (TPS22950, R54 1.5k) limits at 0.54-0.99 A | +0.21 A | PASS |
+| FPC 5 V contacts | J1.1, .12, .23 | 400 mA per contact, 1.2 A (05A20L24P datasheet) | At most the shared budget: 0.52 A at 2.9 W, with DP40.2 and .4 included, never more than 0.52 A at a higher plug voltage. U9 (TPS22950, R54 1.5k) limits at 0.54-0.99 A | +0.21 A | PASS |
 | FPC 5 V, lowest voltage | J1.1, .12, .23 | 4.75 V, host port (USB 2.0 Table 7-7 p178) | 4.915 V behind U8 and U9 at 0.52 A | 165 mV for board copper | PASS |
-| Header 5 V, lowest voltage | DP40.2, .4 | **4.63 V**, the low-voltage warning level of the Raspberry Pi. No source sets a minimum for these pins | 4.659 V behind U6 at 4.845 V at the plug, 4.814 V at 5.0 V | 29 mV for board copper, 184 mV at 5.0 V | OPEN: looser than the old 4.75 V, draft D4 of WAIVERS.md |
+| Header 5 V, lowest voltage | DP40.2, .4 | 4.75 V, kept. No source sets a minimum for these pins | 4.915 V behind U8 and U9 at 0.52 A | 165 mV for board copper | PASS |
 | FPC 3.3 V contact | J1.9 | 400 mA | Load not defined by us | - | State the limit |
 | Stated source | TYPEC1 | - | A USB-C supply rated 3 A that holds at least 4.845 V at the plug is required. At 4.75 V only 1 mA of eFuse margin is left. The board cannot tell a 0.5 A source from a 3 A one: nothing reads Rp | - | Documentation condition |
 
@@ -140,7 +140,7 @@ Typical values from S; no tolerance or temperature derating applied.
 | USB0/1 data ESD | USBLC6-2P6 | 3.5 pF max (U) | USB 2.0 only | - | PASS |
 | TYPEC1 fed from +5V | U6 | Reverse blocking, <= 10 uA (E p10) | Blocked | - | PASS |
 | TYPEC2 back into +5V1 | U4, then U8 (PFM, no reverse current) | <= 38 uA off; 44 mV trip when on (L p7) | Blocked | - | PASS |
-| Header +5V fed from outside | DP40.2, DP40.4 -> U6.6 | U6 blocks OUT to IN "under all conditions" (SLVSFC9C 7.3.7), leakage 10.1 uA at most when off | Powers the board, TYPEC2, HDMI and J1. **No limit and no OVLO in this direction**. Does not reach the TYPEC1 plug | As on a Raspberry Pi | Allowed with 4.75-5.25 V, 3 A and TYPEC1 empty, see BRINGUP.md |
+| 5 V fed into the header or J1 | DP40.2, .4, J1.1, .12, .23 -> U9 -> U8.6 | U9: at most 38 uA when off, blocks from 44 mV or about 0.9 A when on (SLVSFJ2B p7, p14). U8 takes nothing back in PFM | Reaches +5V1, TYPEC2 and HDMI. **Does not reach +5V and does not start the board** | Unlike a Raspberry Pi | NOT allowed, see BRINGUP.md |
 
 ## 4. Clocks, reset, boot
 | Check | Netlist | Requirement (source) | Ours | Margin | Result |

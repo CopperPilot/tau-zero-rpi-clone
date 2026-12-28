@@ -337,7 +337,7 @@
       "U9.B2",
       "C51.1"
     ],
-    "net": "J1_5V",
+    "net": "ACC_5V",
     "basis": "Engineering limit on explicit copper including barrels. TI TPS22950 sections 10.3 and 10.4 call for short, local connections.",
     "max_mm": 2
   }

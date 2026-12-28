@@ -162,7 +162,7 @@
       "lcsc": "C3230039",
       "mpn": "TPS22950YBHR",
       "source": "TI SLVSFJ2B sections 7.5 and 9.3.3 Eq 1, 10.3, 10.4",
-      "assumptions": "Use \u00b127% as an engineering envelope around the fit at intermediate resistor values. Apply the 5 V 200 mA 125 C maximum at the allocated branch current. Bypass thresholds are nominal design targets. Check derating separately. Ceiling: three contacts of J1 at 0.4 A.",
+      "assumptions": "Use \u00b127% as an engineering envelope around the fit at intermediate resistor values. Apply the 5 V 200 mA 125 C maximum at the allocated branch current. Bypass thresholds are nominal design targets. Check derating separately. Ceiling: three contacts of J1 at 0.4 A. The switch also feeds DP40.2 and DP40.4.",
       "vin": "U9.B1",
       "vout": "U9.B2",
       "ground": "U9.C1",
@@ -250,7 +250,7 @@
         "mpn": "A71-05H4-111N1"
       }
     },
-    "J1 beside TYPEC2": {
+    "ACC_5V beside TYPEC2": {
       "chain": [
         "U6",
         "U9"
@@ -258,9 +258,11 @@
       "output_pin": "J1.1",
       "return_pin": "J1.2",
       "loads_A": {
-        "J1.1": 0.0055,
-        "J1.12": 0.0055,
-        "J1.23": 0.0055
+        "J1.1": 0.0033,
+        "J1.12": 0.0033,
+        "J1.23": 0.0033,
+        "DP40.2": 0.0033,
+        "DP40.4": 0.0033
       },
       "min_V": 4.75,
       "connector": {

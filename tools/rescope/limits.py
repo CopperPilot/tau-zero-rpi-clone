@@ -206,7 +206,7 @@ def current(profile=None):
             out[f"load_floor.{pin}.max_V"] = dict(value=row["max_V"], sense="max")
     for pin in limits["load_floors"]["values"]["not_loads"]:
         out[f"load_floor.{pin}.not_a_load"] = dict(value=True, sense="equal")
-    out["j1_case.J1_A"] = dict(value=five_volt.J1_A, sense="min")
+    out["j1_case.ACC_A"] = dict(value=five_volt.ACC_A, sense="min")
     for k in ("NO_ROW_MM", "INDUCTOR_QFN_MM"):
         out[f"assembly.{k.lower()}"] = dict(value=getattr(assembly, k), sense="min")
     for code, row in assembly.bodies().items():

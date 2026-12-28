@@ -17,8 +17,8 @@ for net in xml.findall(".//net"):
     name = net.get("name").split("/")[-1]
     nodes.setdefault(name, []).append(sorted(c.get("ref")+"."+c.get("pin") for c in net))
 expected = {
-    "TYPEC1_VBUS": "TYPEC1.A4B9 TYPEC1.B4A9 U6.5", "+5V": "DP40.2 DP40.4 C40.1 C44.1 U6.6 U8.10 R52.1 U2.17 U2.2 U2.20 U3.4",
-    "+5V1": "U8.6 U4.B1 U5.B1 U9.B1 U9.A1 C50.1 R50.1", "J1_5V": "U9.B2 C51.1 C52.1 J1.1 J1.12 J1.23", "Net-(U9-ILIM)": "U9.C2 R54.1", "Net-(U8-FB)": "U8.4 R50.2 R51.1", "Net-(U8-EN)": "U8.1 R52.2 R53.1", "Net-(U8-L1)": "U8.9 L3.1", "Net-(U8-L2)": "U8.7 L3.2",
+    "TYPEC1_VBUS": "TYPEC1.A4B9 TYPEC1.B4A9 U6.5", "+5V": "C40.1 C44.1 U6.6 U8.10 R52.1 U2.17 U2.2 U2.20 U3.4",
+    "+5V1": "U8.6 U4.B1 U5.B1 U9.B1 U9.A1 C50.1 R50.1", "ACC_5V": "U9.B2 C51.1 C52.1 C3.1 J1.1 J1.12 J1.23 DP40.2 DP40.4", "Net-(U9-ILIM)": "U9.C2 R54.1", "Net-(U8-FB)": "U8.4 R50.2 R51.1", "Net-(U8-EN)": "U8.1 R52.2 R53.1", "Net-(U8-L1)": "U8.9 L3.1", "Net-(U8-L2)": "U8.7 L3.2",
     "Net-(U2-LX1)": "U2.18 LP1.1", "Net-(U2-LX2)": "U2.19 LP2.1",
     "Net-(U2-LX3)": "U2.3 LP3.1", "Net-(U3-LX)": "U3.3 L2.1",
     "+0V9_VDD_CPU": "LP2.2 U2.1", "+0V9_VDD_SYS": "LP1.2 U2.16",

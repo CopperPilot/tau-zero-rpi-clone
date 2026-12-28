@@ -5,7 +5,7 @@
     "limit_A": 2.6251968503937007,
     "limit_tolerance": 0.11,
     "resistor_tolerance": 0.02212,
-    "external_A": 0.69994,
+    "external_A": 0.74795,
     "cases": [
       {
         "name": "3 W at 100 mOhm",
@@ -71,7 +71,7 @@
         "path_ohm": 0.25
       }
     ],
-    "bus_floor_V": 4.674
+    "bus_floor_V": 4.374
   },
   "checklist_sha256": "f29c3cb7321ea8794eb471c4a42c8aac5f44028b252afa6abee8eab9470ad127",
   "controller_family": "h616",
@@ -3157,7 +3157,7 @@
         "pitch_mm": 0.15,
         "equipotential": []
       },
-      "J1_5V": {
+      "ACC_5V": {
         "pitch_mm": 0.15,
         "equipotential": []
       },
@@ -3234,11 +3234,13 @@
             "RH2.1": 0.00306,
             "RH4.1": 0.00306
           },
-          "J1_5V": {
+          "ACC_5V": {
             "U9.B2": -0.0165,
-            "J1.1": 0.0055,
-            "J1.12": 0.0055,
-            "J1.23": 0.0055
+            "J1.1": 0.0033,
+            "J1.12": 0.0033,
+            "J1.23": 0.0033,
+            "DP40.2": 0.0033,
+            "DP40.4": 0.0033
           },
           "+3V3": {
             "L2.2": -0.5655600000000001,
@@ -3342,7 +3344,7 @@
             "TYPEC2.A1B12": -0.5,
             "R49.2": -0.0055,
             "HDMI1.7": -0.06112,
-            "J1.2": -0.0165,
+            "J1.2": -0.0099,
             "U2.21": 2.5857142857142854,
             "U3.2": 0.08624789999999999,
             "U8.8": -0.07062231111111106,
@@ -3430,6 +3432,14 @@
             "UW1.31": -0.055,
             "UW1.33": -0.055,
             "UW1.36": -0.055,
+            "DP40.6": -0.000825,
+            "DP40.9": -0.000825,
+            "DP40.14": -0.000825,
+            "DP40.20": -0.000825,
+            "DP40.25": -0.000825,
+            "DP40.30": -0.000825,
+            "DP40.34": -0.000825,
+            "DP40.39": -0.000825,
             "TF1.6": -0.2,
             "U61.4": -0.025,
             "Y3.5": -0.00025,
@@ -3477,7 +3487,7 @@
             }
           },
           {
-            "name": "J1 beside TYPEC2",
+            "name": "ACC_5V beside TYPEC2",
             "available_mV": 193.166281,
             "fixed_mV": 0.891,
             "path": {
@@ -3485,7 +3495,7 @@
                 "R50.1",
                 "U9.B1"
               ],
-              "J1_5V": [
+              "ACC_5V": [
                 "U9.B2",
                 "J1.1"
               ],
@@ -3504,7 +3514,7 @@
                 "R50.1",
                 "U9.B1"
               ],
-              "J1_5V": [
+              "ACC_5V": [
                 "U9.B2",
                 "J1.1"
               ],
@@ -3515,11 +3525,11 @@
             }
           },
           {
-            "name": "J1_5V to J1.1",
-            "available_mV": 0.634615,
+            "name": "ACC_5V to J1.1",
+            "available_mV": 0.380769,
             "fixed_mV": 0.0,
             "path": {
-              "J1_5V": [
+              "ACC_5V": [
                 "U9.B2",
                 "J1.1"
               ]
@@ -3534,7 +3544,7 @@
                 "R50.1",
                 "U9.B1"
               ],
-              "J1_5V": [
+              "ACC_5V": [
                 "U9.B2",
                 "J1.12"
               ],
@@ -3545,11 +3555,11 @@
             }
           },
           {
-            "name": "J1_5V to J1.12",
-            "available_mV": 0.634615,
+            "name": "ACC_5V to J1.12",
+            "available_mV": 0.380769,
             "fixed_mV": 0.0,
             "path": {
-              "J1_5V": [
+              "ACC_5V": [
                 "U9.B2",
                 "J1.12"
               ]
@@ -3564,7 +3574,7 @@
                 "R50.1",
                 "U9.B1"
               ],
-              "J1_5V": [
+              "ACC_5V": [
                 "U9.B2",
                 "J1.23"
               ],
@@ -3575,13 +3585,73 @@
             }
           },
           {
-            "name": "J1_5V to J1.23",
-            "available_mV": 0.634615,
+            "name": "ACC_5V to J1.23",
+            "available_mV": 0.380769,
             "fixed_mV": 0.0,
             "path": {
-              "J1_5V": [
+              "ACC_5V": [
                 "U9.B2",
                 "J1.23"
+              ]
+            }
+          },
+          {
+            "name": "5 V DP40.2",
+            "available_mV": 86.066281,
+            "fixed_mV": 0.0,
+            "path": {
+              "+5V1": [
+                "R50.1",
+                "U9.B1"
+              ],
+              "ACC_5V": [
+                "U9.B2",
+                "DP40.2"
+              ],
+              "GND": [
+                "DP40.6",
+                "R51.2"
+              ]
+            }
+          },
+          {
+            "name": "ACC_5V to DP40.2",
+            "available_mV": 0.253846,
+            "fixed_mV": 0.0,
+            "path": {
+              "ACC_5V": [
+                "U9.B2",
+                "DP40.2"
+              ]
+            }
+          },
+          {
+            "name": "5 V DP40.4",
+            "available_mV": 86.066281,
+            "fixed_mV": 0.0,
+            "path": {
+              "+5V1": [
+                "R50.1",
+                "U9.B1"
+              ],
+              "ACC_5V": [
+                "U9.B2",
+                "DP40.4"
+              ],
+              "GND": [
+                "DP40.6",
+                "R51.2"
+              ]
+            }
+          },
+          {
+            "name": "ACC_5V to DP40.4",
+            "available_mV": 0.253846,
+            "fixed_mV": 0.0,
+            "path": {
+              "ACC_5V": [
+                "U9.B2",
+                "DP40.4"
               ]
             }
           },
@@ -3676,44 +3746,6 @@
               ],
               "GND": [
                 "U8.8",
-                "TYPEC1.A1B12"
-              ]
-            }
-          },
-          {
-            "name": "5 V DP40.2",
-            "available_mV": 194.945436,
-            "fixed_mV": 147.21380877777779,
-            "path": {
-              "/Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS": [
-                "TYPEC1.A4B9",
-                "U6.5"
-              ],
-              "+5V": [
-                "U6.6",
-                "DP40.2"
-              ],
-              "GND": [
-                "DP40.6",
-                "TYPEC1.A1B12"
-              ]
-            }
-          },
-          {
-            "name": "5 V DP40.4",
-            "available_mV": 194.945436,
-            "fixed_mV": 147.21380877777779,
-            "path": {
-              "/Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS": [
-                "TYPEC1.A4B9",
-                "U6.5"
-              ],
-              "+5V": [
-                "U6.6",
-                "DP40.4"
-              ],
-              "GND": [
-                "DP40.6",
                 "TYPEC1.A1B12"
               ]
             }
@@ -9286,7 +9318,7 @@
         "B2": {
           "name": "VOUT",
           "kind": "power_out",
-          "net": "J1_5V"
+          "net": "ACC_5V"
         },
         "C1": {
           "name": "GND",
@@ -11063,7 +11095,7 @@
           "reserve_mV": 30,
           "source": "V at the input of the switch: the floor of the port plus 54 mOhm in the switch (TI SLVSFJ2B). HDMI 1.3 Table 4-22, 4.8 to 5.3 V"
         },
-        "J1 switch": {
+        "Accessory switch": {
           "lcsc": "C3230039",
           "contacts": [
             "U9.B1",
@@ -11074,7 +11106,7 @@
             5.25
           ],
           "reserve_mV": 30,
-          "source": "V at the input of the switch: the floor of the port plus 54 mOhm in the switch (TI SLVSFJ2B). USB 2.0 section 7.2.1, 4.75 to 5.25 V, for the host ports on J1, less the drop of 0.52 A"
+          "source": "V at the input of the switch: the floor of the port plus 54 mOhm in the switch (TI SLVSFJ2B). USB 2.0 section 7.2.1, 4.75 to 5.25 V, for the host ports on J1 and the header, less the drop of 0.52 A"
         }
       }
     }
@@ -11243,7 +11275,7 @@
         "lcsc": "C3230039",
         "mpn": "TPS22950YBHR",
         "source": "TI SLVSFJ2B sections 7.5 and 9.3.3 Eq 1, 10.3, 10.4",
-        "assumptions": "Use \u00b127% as an engineering envelope around the fit at intermediate resistor values. Apply the 5 V 200 mA 125 C maximum at the allocated branch current. Bypass thresholds are nominal design targets. Check derating separately. Ceiling: three contacts of J1 at 0.4 A.",
+        "assumptions": "Use \u00b127% as an engineering envelope around the fit at intermediate resistor values. Apply the 5 V 200 mA 125 C maximum at the allocated branch current. Bypass thresholds are nominal design targets. Check derating separately. Ceiling: three contacts of J1 at 0.4 A. The switch also feeds DP40.2 and DP40.4.",
         "vin": "U9.B1",
         "vout": "U9.B2",
         "ground": "U9.C1",
@@ -11331,7 +11363,7 @@
           "mpn": "A71-05H4-111N1"
         }
       },
-      "J1 beside TYPEC2": {
+      "ACC_5V beside TYPEC2": {
         "chain": [
           "U6",
           "U9"
@@ -11339,9 +11371,11 @@
         "output_pin": "J1.1",
         "return_pin": "J1.2",
         "loads_A": {
-          "J1.1": 0.0055,
-          "J1.12": 0.0055,
-          "J1.23": 0.0055
+          "J1.1": 0.0033,
+          "J1.12": 0.0033,
+          "J1.23": 0.0033,
+          "DP40.2": 0.0033,
+          "DP40.4": 0.0033
         },
         "min_V": 4.75,
         "connector": {
@@ -11690,7 +11724,7 @@
         "U9.B2",
         "C51.1"
       ],
-      "net": "J1_5V",
+      "net": "ACC_5V",
       "basis": "Engineering limit on explicit copper including barrels. TI TPS22950 sections 10.3 and 10.4 call for short, local connections.",
       "max_mm": 2
     }

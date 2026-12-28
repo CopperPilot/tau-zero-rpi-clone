@@ -33,7 +33,7 @@ def test_ports_and_parts_have_their_own_minimum():
     assert rows["U8.10"] >= lf.five_volt.enable()[0][1] > 1.8
     # J1 carries the host ports USB2 and USB3.
     assert {(rows[p], TABLE["loads"][p]["max_V"]) for p in ("J1.1", "J1.12", "J1.23")} == {(4.75, 5.25)}
-    assert {rows[p] for p in ("DP40.2", "DP40.4")} == {4.63}
+    assert {rows[p] for p in ("DP40.2", "DP40.4")} == {4.75}
 
 
 @pytest.mark.parametrize("net, edit, volts, where, text", [
@@ -55,13 +55,23 @@ def test_ports_and_parts_have_their_own_minimum():
     ({"U5.B1": "+5V"}, None, None, "HDMI1.18", "below"),
     ({"U9.B1": "+5V"}, None, None, "J1.1", "below"),
     # A pin on the wrong 5 V net fails even where the voltage would do.
-    ({"J1.12": "+5V1"}, None, None, "J1.12", "belongs on J1_5V"),
-    ({"J1.1": "+5V1", "J1.12": "+5V1", "J1.23": "+5V1"}, None, None, "J1.23", "belongs on J1_5V"),
-    ({"J1.12": lf.USB1}, None, None, "J1.12", "belongs on J1_5V"),
+    ({"J1.12": "+5V1"}, None, None, "J1.12", "belongs on ACC_5V"),
+    ({"J1.1": "+5V1", "J1.12": "+5V1", "J1.23": "+5V1"}, None, None, "J1.23", "belongs on ACC_5V"),
+    ({"J1.12": lf.USB1}, None, None, "J1.12", "belongs on ACC_5V"),
     ({"TYPEC2.B4A9": "+5V1"}, None, None, "TYPEC2.B4A9", "belongs on " + lf.USB1),
-    ({"TYPEC2.A4B9": "J1_5V"}, None, None, "TYPEC2.A4B9", "belongs on " + lf.USB1),
+    ({"TYPEC2.A4B9": "ACC_5V"}, None, None, "TYPEC2.A4B9", "belongs on " + lf.USB1),
     ({"U5.B1": lf.USB1}, None, None, "U5.B1", "belongs on +5V1"),
-    ({"DP40.2": "+5V1"}, None, None, "DP40.2", "belongs on +5V"),
+    # The header behind the same switch as J1: not in front of U8, not in front of U9, not behind the switch of TYPEC2.
+    ({"DP40.2": "+5V"}, None, None, "DP40.2", "belongs on ACC_5V"),
+    ({"DP40.2": "+5V"}, None, None, "DP40.2", "below"),
+    ({"DP40.4": "+5V"}, None, None, "DP40.4", "belongs on ACC_5V"),
+    ({"DP40.2": "+5V1"}, None, None, "DP40.2", "belongs on ACC_5V"),
+    ({"DP40.4": "+5V1"}, None, None, "DP40.4", "belongs on ACC_5V"),
+    ({"DP40.2": lf.USB1, "DP40.4": lf.USB1}, None, None, "DP40.2", "belongs on ACC_5V"),
+    ({"DP40.4": lf.USB1}, None, None, "DP40.4", "belongs on ACC_5V"),
+    ({"DP40.4": "GND"}, None, None, "DP40.4", "belongs on ACC_5V"),
+    ({"C3.1": "+5V"}, None, None, "C3.1", "belongs on ACC_5V"),
+    ({"C52.1": "+5V1"}, None, None, "C52.1", "belongs on ACC_5V"),
     ({"U9.A1": "+3V3_VCC_IO"}, None, None, "U9.A1", "belongs on +5V1"),
     ({"U4.B1": "GND"}, None, None, lf.USB1, "no voltage"),
     ({"U4.B2": "+5V1"}, None, None, lf.USB1, "no voltage"),
@@ -70,8 +80,8 @@ def test_ports_and_parts_have_their_own_minimum():
     ({"CN1.1": "+5V"}, None, None, "CN1.1", "no sourced minimum"),
     ({"C99.1": "+5V"}, None, None, "C99.1", "no sourced minimum"),
     ({"J1.12": "+5V"}, None, None, "J1.12", "below"),
-    ({"U9.B2": "+5V1"}, None, None, "J1_5V", "no voltage"),
-    (None, None, {"+5V": (4.62, 5.5)}, "DP40.2", "below"),
+    ({"U9.B2": "+5V1"}, None, None, "ACC_5V", "no voltage"),
+    (None, None, {"ACC_5V": (4.74, 5.2)}, "DP40.2", "below"),
     (None, None, {"+5V": (4.3, 5.5)}, "U8.10", "below"),
     (None, None, {lf.HDMI: (4.79, 5.2)}, "HDMI1.18", "below"),
     (None, None, {lf.HDMI: (4.9, 5.31)}, "HDMI1.18", "above"),
@@ -108,7 +118,7 @@ OPEN = "unconnected-(U9-ON-PadA1)"
     (dict(net={"U9.C1": "unconnected-(U9-GND-PadC1)"}), "U9.C1", "not on ground"),
     (dict(net={"U9.A2": "GND"}), "U9.A2", "must be open"),
     (dict(net={"C51.2": "+5V1"}), "C51", "around"),
-    (dict(net={"R99.1": "+5V1", "R99.2": "J1_5V"}), "R99", "around"),
+    (dict(net={"R99.1": "+5V1", "R99.2": "ACC_5V"}), "R99", "around"),
     (dict(net={"C50.1": "+3V3"}), "C50.1", "expected +5V1"),
     (dict(net={"C51.2": "+3V3"}), "C51.2", "not on ground"),
     (dict(code={"C50": "C15525"}), "C50", "expected C315248"),  # 10 uF 6.3 V
@@ -124,7 +134,8 @@ def test_a_planted_switch_fault_is_found(args, where, text):
 
 def test_the_load_line_uses_the_strictest_load_that_is_on_the_rail():
     """A port moved back to +5V takes its 4.75 V with it. That is why no waiver is needed."""
-    assert 4.67 < lf.rail_floor(SCH.net) < 4.68
+    assert lf.rail_floor(SCH.net) == pytest.approx(4.33 + fv.EFUSE_MIN_A * fv.TO_PMIC_OHM, abs=.001)  # U8 starts
+    assert lf.rail_floor({**SCH.net, "DP40.2": "+5V"}) >= 4.75
     assert lf.rail_floor({**SCH.net, "TYPEC2.A4B9": "+5V"}) >= 4.75
     assert lf.rail_floor({**SCH.net, "HDMI1.18": "+5V"}) >= 4.8
     # The same if the input of the switch moves back, with the loss in the switch on top.
@@ -133,23 +144,23 @@ def test_the_load_line_uses_the_strictest_load_that_is_on_the_rail():
     assert json.loads((ROOT / "rea/critical.json").read_text())["supply"]["bus_floor_V"] == lf.rail_floor(SCH.net)
 
 
-def test_j1_runs_from_u8_and_keeps_the_limit_of_a_usb_port():
+def test_j1_and_the_header_run_from_u8_and_keep_the_limit_of_a_usb_port():
     low, high = lf.voltages(SCH.net)["+5V1"]
-    port = lf.voltages(SCH.net)["J1_5V"]
-    assert {SCH.net[p] for p in ("J1.1", "J1.12", "J1.23")} == {"J1_5V"} and SCH.net["U9.B1"] == SCH.net["U9.A1"] == "+5V1"
-    assert port == (pytest.approx(low - fv.J1_A * fv.SWITCH_OHM), high) and port[0] - 4.75 > .16 and high < 5.25
+    port = lf.voltages(SCH.net)["ACC_5V"]
+    assert {SCH.net[p] for p in ("J1.1", "J1.12", "J1.23", "DP40.2", "DP40.4", "C3.1", "C52.1")} == {"ACC_5V"} and SCH.net["U9.B1"] == SCH.net["U9.A1"] == "+5V1"
+    assert port == (pytest.approx(low - fv.ACC_A * fv.SWITCH_OHM), high) and port[0] - 4.75 > .16 and high < 5.25
     budgets = json.loads((ROOT / "rea/critical.json").read_text())["dc_drop"]["cases"][0]["budgets"]
-    rows = [b for b in budgets if b["name"].startswith("5 V J1.")]
-    assert len(rows) == 3 and all(b["path"]["+5V1"] == ["R50.1", "U9.B1"] and b["path"]["J1_5V"][0] == "U9.B2" and "+5V" not in b["path"] for b in rows)
-    # Room for the current of J1 itself, which the load case does not have.
+    rows = [b for b in budgets if b["name"].startswith(("5 V J1.", "5 V DP40."))]
+    assert len(rows) == 5 and all(b["path"]["+5V1"] == ["R50.1", "U9.B1"] and b["path"]["ACC_5V"][0] == "U9.B2" and "+5V" not in b["path"] for b in rows)
+    # Room for the current of J1 and the header itself, which the load case does not have.
     assert all(1000 * (low - 4.75) - b["available_mV"] > 200 * fv.budget_W(4.845) / fv.accessory_W(1.) for b in rows)
 
 
 def test_the_minimum_of_the_header_says_where_it_comes_from():
-    """The warning level of the Raspberry Pi, without the use of its tolerance. The text says that it is no rule for these pins."""
+    """No source sets one. 4.75 V stays as our own floor, and the text says so."""
     for pin in ("DP40.2", "DP40.4"):
         text = TABLE["loads"][pin]["source"]
-        assert "drops below 4.63 V (±5%)" in text and "No source sets a minimum" in text and "Draft D4" in text
+        assert "No source sets a minimum" in text and "4.75 V is kept" in text and "4.63" not in text
 
 
 def test_the_layout_is_judged_at_each_pin():
@@ -165,4 +176,15 @@ def test_the_supply_requirement_is_written_down():
     assert "at least 4.845 V at the TYPEC1 plug" in text and "only 1 mA" in text
     assert lf.PLUG_V == 4.845
     for name in ("firmware/BRINGUP.md", "docs/fab/electrical/TABLES.md"):
-        assert "4.63 V" in (ROOT / name).read_text(), name
+        assert "4.75 V" in (ROOT / name).read_text() and "4.63" not in (ROOT / name).read_text(), name
+
+
+def test_no_document_allows_power_through_the_header():
+    """The header is behind U9 and U8, which pass nothing on to +5V. A Raspberry Pi can be powered there, this board cannot."""
+    for name in ("firmware/BRINGUP.md", "README.md"):
+        text = " ".join((ROOT / name).read_text().split())
+        assert "can NOT be powered through the 40-pin header" in text and "Raspberry Pi" in text and "UPS" in text and "PoE" in text, name
+    for name in ("firmware/BRINGUP.md", "README.md", "docs/fab/electrical/CHANGES.md", "docs/fab/electrical/TABLES.md", "docs/WAIVERS.md"):
+        text = " ".join((ROOT / name).read_text().split())
+        for old in ("powers the whole board", "Allowed: 4.75 to 5.25 V", "4.75-5.25 V, 3 A", "Powers the board", "stay on +5V.**", "The header stays on +5V"):
+            assert old not in text, (name, old)

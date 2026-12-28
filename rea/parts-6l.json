@@ -1116,7 +1116,7 @@
         "B2": {
           "name": "VOUT",
           "kind": "power_out",
-          "net": "J1_5V"
+          "net": "ACC_5V"
         },
         "C1": {
           "name": "GND",

@@ -16,8 +16,8 @@ def on(net):
 
 def test_u8_feeds_the_three_switches_and_nothing_else():
     assert on("+5V1") == {"U8.6", "U4.B1", "U5.B1", "R50.1", "C46.1", "C47.1", "C49.1", "CU4.1", "CC7.1", "C50.1", "U9.B1", "U9.A1"}
-    assert on("J1_5V") == {"U9.B2", "C51.1", "C52.1", "J1.1", "J1.12", "J1.23"}
-    assert {p for p in on("+5V") if p.split(".")[0] in ("U4", "U5", "U8", "U9")} == {"U8.10"}
+    assert on("ACC_5V") == {"U9.B2", "C51.1", "C52.1", "J1.1", "J1.12", "J1.23", "DP40.2", "DP40.4", "C3.1", "CC4.1"}
+    assert {p for p in on("+5V") if p.split(".")[0] in ("U4", "U5", "U8", "U9", "J1", "DP40", "C3")} == {"U8.10"}
 
 
 def test_u8_pins_follow_the_data_sheet():
@@ -59,13 +59,16 @@ def test_accessory_budget(plug):
     watts = fv.budget_W(plug)
     assert 2.5 < watts < 5 and fv.solve(plug, watts)["margin_A"] >= fv.MARGIN_A > 0
     assert fv.solve(plug, watts + .1)["margin_A"] < fv.MARGIN_A
+    # U9 caps J1 and the 5 V pins of DP40 together, whatever the plug allows. What is over goes to TYPEC2 or the 3.3 V pins.
+    assert fv.accessory_W(fv.ACC_A) <= watts + .02
+    assert fv.acc_5V_A(plug) == pytest.approx({4.845: .517, 5.: .52, 5.1: .52}[plug], abs=.001)
     amps_3V3 = watts / fv.accessory_W(pins_3V3=1.)
     assert amps_3V3 < fv.BUCK_A - fv.BOARD_3V3_A
 
 
 @pytest.mark.parametrize("plug", [4.845, 5., 5.1])
 def test_u8_carries_the_whole_budget(plug):
-    """TYPEC2 and J1 share the budget. All of it through U8, beside HDMI: under 1.0 A, a junction 32 K over still air at most, L3 far from saturation."""
+    """TYPEC2, J1 and DP40 share the budget. All of it through U8, beside HDMI: under 1.0 A, a junction 32 K over still air at most, L3 far from saturation."""
     amps = fv.u8_load_A(fv.budget_W(plug))
     loss, peak = fv.u8_stress(amps, fv.enable()[0][1])
     assert amps <= .7 * fv.U8_LIMIT_A == .7 and 81 * loss < 32  # 81 K/W: SLVSEU9D p5
@@ -75,15 +78,15 @@ def test_u8_carries_the_whole_budget(plug):
     assert fv.solve(plug, fv.budget_W(plug) * high / fv.output()[1])["margin_A"] > .01
 
 
-def test_j1_has_its_own_limit():
-    """1.5k as at U4: the lowest limit is over the largest load of J1, the highest under its three contacts of 0.4 A."""
+def test_j1_and_the_header_share_one_limit():
+    """1.5k as at U4: the lowest limit is over the largest load of J1 and DP40 together, the highest under its three contacts of 0.4 A."""
     from rea_hardware.gates import protection
     row = json.loads((ROOT / "rea/protection-6l.json").read_text())["switches"]["U9"]
     limit = protection.Switch.model_validate(row).limits()
-    assert limit["min_A"] > fv.J1_A == .52 and limit["max_A"] < row["ceiling_A"] == pytest.approx(3 * .4)
+    assert limit["min_A"] > fv.ACC_A == .52 and limit["max_A"] < row["ceiling_A"] == pytest.approx(3 * .4)
     # The least budget allows no more than that on J1, and beside a full TYPEC2 only the rest.
-    assert fv.budget_W(4.845) / fv.accessory_W(1.) == pytest.approx(fv.J1_A, abs=.005)
-    assert 0 < fv.j1_beside_A() < .03 and fv.accessory_W(fv.PORT_A + fv.j1_beside_A()) <= fv.budget_W(4.845)
+    assert fv.budget_W(4.845) / fv.accessory_W(1.) == pytest.approx(fv.ACC_A, abs=.005)
+    assert 0 < fv.acc_beside_A() < .03 and fv.accessory_W(fv.PORT_A + fv.acc_beside_A()) <= fv.budget_W(4.845)
 
 
 def test_budget_grows_with_the_plug_and_covers_a_full_port():
@@ -95,8 +98,10 @@ def test_the_documents_state_the_budget():
     text = " ".join((ROOT / "firmware/BRINGUP.md").read_text().split())
     for plug in (4.845, 5., 5.1):
         assert f"{fv.budget_W(plug):.1f} W" in text
-    for amps, factor in ((dict(usb=1.), 5.7), (dict(pins_5V=1.), 5.), (dict(pins_3V3=1.), 4.3)):
+    for amps, factor in ((dict(usb=1.), 5.7), (dict(pins_3V3=1.), 4.3)):
         assert fv.accessory_W(**amps) <= factor and f"{factor:.1f} W" in text, factor
+    for plug in (5., 5.1):  # the cap of U9 stands in the table
+        assert f"{fv.budget_W(plug):.1f} W | 0.52 A, **{fv.accessory_W(fv.ACC_A):.1f} W**" in text
     assert "Nothing on the board enforces" in text and "0.55 A" not in text
     readme = " ".join((ROOT / "README.md").read_text().split())
     assert f"**{fv.budget_W(4.845):.1f} W**" in readme and "4.845 V" in readme
@@ -139,7 +144,7 @@ def test_local_power_refuses_a_missing_route(name, tmp_path):
 
 def test_no_6v3_capacitor_on_a_5_v_net():
     """+5V reaches 5.36 V from a 5.1 V supply at +5 %."""
-    five = {"+5V", "+5V1", "J1_5V", fv_net("HDMI_5V"), fv_net("USB1_VBUS"), fv_net("TYPEC1_VBUS")}
+    five = {"+5V", "+5V1", "ACC_5V", fv_net("HDMI_5V"), fv_net("USB1_VBUS"), fv_net("TYPEC1_VBUS")}
     parts = {SCH.code[p.split(".")[0]] for p, n in SCH.net.items() if n in five and p.split(".")[0] in SCH.capacitors}
     assert not parts & {"C15525", "C335103"}, parts
 
@@ -157,6 +162,6 @@ def fv_net(end):
 def test_profile_uses_these_numbers():
     d = json.loads(Path(ROOT / "rea/critical.json").read_text())
     five, = [c["currents_A"]["+5V"] for c in d["dc_drop"]["cases"]]
-    assert five["U8.10"] == pytest.approx(fv.u8_input(5., fv.PLANNING, usb=fv.USB_A + fv.j1_beside_A()), rel=.002)
+    assert five["U8.10"] == pytest.approx(fv.u8_input(5., fv.PLANNING, usb=fv.USB_A + fv.acc_beside_A()), rel=.002)
     assert d["supply"]["external_A"] == pytest.approx(
-        fv.u8_input(d["supply"]["bus_floor_V"], fv.PLANNING, usb=fv.USB_A + fv.j1_beside_A()), abs=1e-4)
+        fv.u8_input(d["supply"]["bus_floor_V"], fv.PLANNING, usb=fv.USB_A + fv.acc_beside_A()), abs=1e-4)

@@ -115,11 +115,11 @@ for ref, count, pitch in [("J1",24,.50),("HDMI1",19,.40),("DP40",40,2.54)]:
         if dist((at[0]-first[0],at[1]-first[1]), expected) > .001:
             raise SystemExit(f"{ref}.{i+1} pitch")
     if ref=="DP40":
-        for net, numbers in [("+5V",[2,4]),("+3V3",[1,17]),("GND",[6,9,14,20,25,30,34,39])]:
+        for net, numbers in [("ACC_5V",[2,4]),("+3V3",[1,17]),("GND",[6,9,14,20,25,30,34,39])]:
             if sorted(int(n) for n,p in pads.items() if p.net==net) != numbers:
                 raise SystemExit(f"Header mismatch {net}")
     if ref=="J1":  # table in firmware/BRINGUP.md. 25 and 26 are the shield lands
-        for net, numbers in [("J1_5V",[1,12,23]),("+3V3",[9]),("GND",[2,7,8,10,13,19,21,22,24,25,26])]:
+        for net, numbers in [("ACC_5V",[1,12,23]),("+3V3",[9]),("GND",[2,7,8,10,13,19,21,22,24,25,26])]:
             if sorted(int(n) for n,p in pads.items() if p.net==net) != numbers:
                 raise SystemExit(f"FPC mismatch {net}")
 

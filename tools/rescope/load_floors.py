@@ -24,13 +24,12 @@ USBC = "/Dual USB-C Power and Data, Status LEDs/"
 TYPEC1, USB1 = USBC + "TYPEC1_VBUS", USBC + "USB1_VBUS"
 HDMI = "/Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/HDMI_5V"
 PLUG_V = 4.845    # the supply requirement: lowest voltage at the TYPEC1 plug
-J1 = "J1_5V"
-SWITCHES = {"U4": five_volt.USB_A, "U5": five_volt.HDMI_A, "U9": five_volt.J1_A}  # largest load of each port switch, B1 in and B2 out
+ACC = "ACC_5V"    # the 5 V pins of J1 and DP40, behind U9
+SWITCHES = {"U4": five_volt.USB_A, "U5": five_volt.HDMI_A, "U9": five_volt.ACC_A}  # largest load of each port switch, B1 in and B2 out
 # The net each of these pins belongs on. A pin on another 5 V net can have voltage enough and still miss its switch or its regulator.
-WIRING = {**{f"{ref}.B1": "+5V1" for ref in SWITCHES}, "U9.A1": "+5V1", "U4.B2": USB1, "U5.B2": HDMI, "U9.B2": J1, "U8.10": "+5V", "U8.6": "+5V1",
-          "TYPEC2.A4B9": USB1, "TYPEC2.B4A9": USB1, "HDMI1.18": HDMI, **dict.fromkeys(("J1.1", "J1.12", "J1.23"), J1),
-          **dict.fromkeys(("DP40.2", "DP40.4"), "+5V")}
-CONTACTS_A = {"U9": 1.2}  # J1: three contacts of 0.4 A
+WIRING = {**{f"{ref}.B1": "+5V1" for ref in SWITCHES}, "U9.A1": "+5V1", "U4.B2": USB1, "U5.B2": HDMI, "U9.B2": ACC, "U8.10": "+5V", "U8.6": "+5V1",
+          "TYPEC2.A4B9": USB1, "TYPEC2.B4A9": USB1, "HDMI1.18": HDMI, **dict.fromkeys(("J1.1", "J1.12", "J1.23", "C52.1", "DP40.2", "DP40.4", "C3.1", "CC4.1"), ACC)}
+CONTACTS_A = {"U9": 1.2}  # J1: three contacts of 0.4 A. The two header pins are not weaker
 
 
 def table():
