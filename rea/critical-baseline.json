@@ -104,7 +104,7 @@
   "sense": "equal"
  },
  "groups.DDR_DQS0.tolerance_mm": {
-  "value": 0.2,
+  "value": 0.1,
   "sense": "max"
  },
  "groups.DDR_DQS0.max_vias": {
@@ -124,7 +124,7 @@
   "sense": "equal"
  },
  "groups.DDR_DQS1.tolerance_mm": {
-  "value": 0.2,
+  "value": 0.1,
   "sense": "max"
  },
  "groups.DDR_DQS1.max_vias": {
@@ -208,7 +208,7 @@
   "sense": "equal"
  },
  "groups.DDR_CA.tolerance_mm": {
-  "value": 44.0,
+  "value": 2.5,
   "sense": "max"
  },
  "groups.DDR_CA.max_vias": {
@@ -296,7 +296,7 @@
   "sense": "equal"
  },
  "groups.DDR_BYTE0.tolerance_mm": {
-  "value": 21.0,
+  "value": 1.25,
   "sense": "max"
  },
  "groups.DDR_BYTE0.max_vias": {
@@ -344,7 +344,7 @@
   "sense": "equal"
  },
  "groups.DDR_BYTE1.tolerance_mm": {
-  "value": 21.0,
+  "value": 1.25,
   "sense": "max"
  },
  "groups.DDR_BYTE1.max_vias": {

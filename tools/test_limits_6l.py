@@ -100,7 +100,7 @@ def test_no_name_is_waived_by_accident_in_the_real_file():
 
 
 def test_the_waivers_of_this_board():
-    assert limits.waived() == {"ddr.supply_ref_ok": 1.0, "supply.rail_floor_V": 4.634, "local_routes.U8.4-R50.2.max_mm": 1.65}
+    assert limits.waived() == {"groups.DDR_CA.tolerance_mm": 10., "ddr.supply_ref_ok": 1.0, "supply.rail_floor_V": 4.634, "local_routes.U8.4-R50.2.max_mm": 1.65}
 
 
 def profile_with(edit):

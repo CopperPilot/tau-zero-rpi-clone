@@ -7,7 +7,8 @@
   real       wrong on the copper, parts or schematic that exist now
   evidence   needs a review, a measurement or a datasheet value, not a layout change
   cleared    board.critical cannot judge this case on this board, and a measurement made here that can passes. It is named.
-             Two cases exist: the RF feed with its unfitted tuning pads, and DDR tracks over the DRAM supply plane.
+             Two cases are here: the RF feed with its unfitted tuning pads, and DDR tracks over the DRAM supply plane. The others and the
+             accepted waivers are in answers.py.
              When that check fails, or was not run, the error is not cleared
 
 Nothing is hidden: every error lands in one class, and "real" is the default. This is a report. It changes no result.
@@ -30,8 +31,9 @@ from rea_hardware.gates import GateResult, ddr, reference, run_gates
 from rea_hardware.spec import DDRFill, HighSpeedGroup
 
 if __package__:
-    from . import antenna
+    from . import antenna, answers
 else:
+    import answers
     import antenna
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -60,6 +62,8 @@ def opens(pcb):
 
 
 class Splitter:
+    answers = staticmethod(lambda *_: None)
+
     def __init__(self, root):
         pcb, = (root / "hardware").glob("*.kicad_pcb")
         self.cfg = json.loads((root / "rea/critical.json").read_text())
@@ -75,6 +79,7 @@ class Splitter:
         self.rf = [(f["where"], f["message"]) for f in antenna.screen(pcb)["findings"] if f["severity"] in ("error", "warning")]
         self.gaps = self.ddr_gaps(root, pcb)
         self.max_gap = self.cfg["filled_reference"]["max_gap_mm"]
+        self.answers = answers.Answers(root)
 
     @staticmethod
     def ddr_gaps(root, pcb):
@@ -117,7 +122,8 @@ class Splitter:
 
     def __call__(self, where, message):
         if message.startswith(EVIDENCE):
-            return "evidence", ""
+            said = self.answers("board.critical", where, message) if message.startswith("[spacing]") else None
+            return ("cleared", said[1]) if said and said[0] else ("evidence", "")
         refs = {r for r in re.split(r"[^A-Z0-9a-z]+", where) if r}
         if refs & self.parked:
             return "unrouted", f"parked {', '.join(sorted(refs & self.parked))}"
@@ -135,6 +141,9 @@ class Splitter:
             if gap is not None and gap <= self.max_gap:  # the limit of this section, not the wider one of board.ddr_fill
                 return "cleared", f"DDR also uses its supply plane. Over both planes the longest gap is {gap} mm, limit {self.max_gap}"
             return "real", f"longest gap over both planes: {gap} mm"
+        said = self.answers("board.critical", where, message)
+        if said:
+            return "cleared" if said[0] else "real", said[1]
         if message.startswith("[decoupling]"):
             # Distance is placement. A missing via matters only once the pad is connected.
             pads = {p for p in self.pads if p.split(".")[0] == where}

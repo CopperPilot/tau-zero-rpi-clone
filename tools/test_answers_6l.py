@@ -1,0 +1,291 @@
+"""tools/rescope/answers.py and decap_loads.py: only an accepted waiver or a measurement answers a finding of a gate, on planted boards."""
+import copy
+from dataclasses import asdict
+import json
+import math
+from types import SimpleNamespace
+
+import pytest
+
+from rea_hardware import decap, routing
+from rea_hardware.gates import GateResult
+from rea_hardware.gates import routing as gates
+
+import check_design
+import release
+from rescope import answers as an
+from rescope import decap_loads as dl
+from rescope import limits
+
+ROOT = an.ROOT
+SPREAD = "DDR_CA: lengths spread {} mm (longest DDR_CS_N 23.04, shortest DDR_A4 13.11); allowed 2.5 mm"
+HEAD = "# T\n\n| # | Limit | Old | New | Source | Measured | Risk |\n|---|---|---|---|---|---|---|\n"
+ROW = "| 1 ACCEPTED | Length spread (`groups.DDR_CA.tolerance_mm`) | 2.5 mm | `10.0` mm | a source | 9.93 | a risk |\n"
+FINDING = dict(severity="error", where="DDR_CA", message=SPREAD.format("9.93"))
+
+
+def workspace(tmp_path, text):
+    for name in ("docs", "hardware"):
+        (tmp_path / name).mkdir()
+    (tmp_path / "docs/WAIVERS.md").write_text(text)
+    (tmp_path / "hardware/x.kicad_pcb").write_text("")
+    return tmp_path
+
+
+# ---------------------------------------------------------------- waivers
+
+@pytest.mark.parametrize("name,text,holds", [
+    ("accepted", HEAD + ROW, True),
+    ("no table", "# T\n", False),
+    ("row deleted", HEAD, False),
+    ("not accepted", HEAD + ROW.replace(" ACCEPTED", ""), False),
+    ("draft", HEAD + ROW.replace("1 ACCEPTED", "D8"), False),
+    ("only under Drafts", HEAD + "\n## Drafts, NOT applied\n\n" + HEAD[5:] + ROW, False),
+    ("refused", HEAD + ROW.replace("ACCEPTED", "REFUSED"), False),
+    ("without the name of the limit", HEAD + ROW.replace("(`groups.DDR_CA.tolerance_mm`)", "spec.yaml DDR_CA"), False),
+    ("another group", HEAD + ROW.replace("DDR_CA", "DDR_BYTE1"), False),
+    ("wildcard", HEAD + ROW.replace("groups.DDR_CA.", "groups.*."), False),
+    ("tighter value", HEAD + ROW.replace("`10.0`", "`9.9`"), False),
+    ("no value", HEAD + ROW.replace("`10.0` mm", "wider"), False),
+    ("in a comment", HEAD + "<!--\n" + ROW + "-->\n", False)])
+def test_only_the_accepted_row_reaches_the_gates(name, text, holds, tmp_path):
+    answer = an.Answers(workspace(tmp_path, text))
+    stand, gone = an.left("board.high_speed", [FINDING], answer)
+    critical = answer("board.critical", "DDR_CA", "[high_speed] " + FINDING["message"])
+    assert (not stand and len(gone) == 1 and "docs/WAIVERS.md" in gone[0]) is holds
+    assert bool(critical and critical[0]) is holds
+    row, = release.gates([], False, answer)(0, json.dumps(dict(results=[dict(id="board.high_speed", status="FAIL", findings=[FINDING])])))
+    assert row[1] is holds and ("answered" in row[2]) is holds
+    assert (check_design.uncleared(dict(status="FAIL", metrics={}, findings=[{**FINDING, "message": "[high_speed] " + FINDING["message"]}]),
+                                   lambda *a: ("cleared", "") if (s := answer("board.critical", *a)) and s[0] else ("real", "")) == []) is holds
+
+
+def test_a_row_covers_its_own_value_group_and_gate(tmp_path):
+    answer = an.Answers(workspace(tmp_path, HEAD + ROW))
+    said = lambda gate, where, text: bool((r := answer(gate, where, text)) and r[0])  # noqa: E731
+    assert said("board.high_speed", "DDR_CA", SPREAD.format("9.99")) and not said("board.high_speed", "DDR_CA", SPREAD.format("10.00"))  # can be 10.004
+    assert not said("board.high_speed", "DDR_CA", SPREAD.format("10.11"))
+    assert not said("board.high_speed", "DDR_BYTE0", SPREAD.format("2.96").replace("DDR_CA", "DDR_BYTE0"))
+    assert not said("board.high_speed", "DDR_CA", "DDR_CA: 21 nets miss 50 ohm: ['DDR_A0 58 ohm on In2.Cu at 0.1 mm']")
+    assert not said("board.ddr", "DDR_CA", SPREAD.format("9.93")) and not said("board.contract", "DDR_CA", SPREAD.format("9.93"))
+    assert not said("board.high_speed", "DDR_CA", SPREAD.format("9.93") + " and one more thing")
+
+
+def test_the_row_of_this_board_and_the_strict_limit_beside_it():
+    """The waived value stands in docs/WAIVERS.md only. The spec and the profile keep 2.5, and 2.5 is what limits.py holds them to without the row."""
+    assert limits.waived()["groups.DDR_CA.tolerance_mm"] == 10.
+    for group, most in {"DDR_CA": 2.5, "DDR_BYTE0": 1.25, "DDR_BYTE1": 1.25, "DDR_DQS0": .1, "DDR_DQS1": .1}.items():
+        name = f"groups.{group}.tolerance_mm"
+        assert limits.current()[name]["value"] == most == json.loads(limits.BASELINE.read_text())[name]["value"]
+
+
+@pytest.mark.parametrize("group,value,row,fails", [("DDR_CA", 10., True, False), ("DDR_CA", 10.1, True, True), ("DDR_CA", 10., False, True), ("DDR_BYTE1", 1.3, True, True)])
+def test_a_wider_spread_in_the_profile_needs_the_row(group, value, row, fails, monkeypatch):
+    """The baseline had 44 and 21 mm from the ten-layer board, so 44 mm in rea/spec.yaml passed."""
+    now, name = limits.current(), f"groups.{group}.tolerance_mm"
+    now[name] = {**now[name], "value": value}
+    real = limits.waived()
+    monkeypatch.setattr(limits, "waived", lambda: real if row else {k: v for k, v in real.items() if k != name})
+    assert (name in {r[0] for r in limits.failures(json.loads(limits.BASELINE.read_text()), now)}) is fails
+
+
+def test_a_route_row_works_like_any_other(monkeypatch):
+    """The owner's rows for eight local routes are read the same way: with the row its value holds, a longer one or a missing row fails."""
+    now, name = limits.current(), "local_routes.U9.C2-R54.1.max_mm"
+    now[name] = {**now[name], "value": 1.4}
+    old, real = json.loads(limits.BASELINE.read_text()), {k: v for k, v in limits.waived().items() if k != name}
+    failed = lambda: name in {r[0] for r in limits.failures(old, now)}  # noqa: E731
+    monkeypatch.setattr(limits, "waived", lambda: real)
+    assert failed()
+    monkeypatch.setattr(limits, "waived", lambda: {**real, name: 1.4})
+    assert not failed()
+    now[name]["value"] = 1.41
+    assert failed()
+
+
+@pytest.mark.parametrize("gate,where,text,name,least,most", [
+    ("board.ddr", "DDR_DM1", "via counts in byte - byte 1 differ by 2 (DDR_DM1 2, DDR_DQ10 0; allowed 0, x)", "ddr.data_via_diff", 1, 2),
+    ("board.ddr", "DDR_A0", "via counts in the CA group differ by 2 (DDR_A0 2, DDR_A1 0; allowed 1, x)", "ddr.ca_via_diff", 1, 2),
+    ("board.route_quality", "DDR_BYTE1", "via counts differ by 2 inside the group: every net", "ddr.data_via_diff", 1, 2),
+    ("board.route_quality", "DDR_CA", "DDR_A11: routed length is 3.233x the shortest octilinear path (m)", "route_quality.DDR_CA.detour", 3.233, 3.24),
+    ("board.decoupling", "CD2", "CD2 GND pad has no via contacting refilled copper within 0.7 mm (nearest 0.85 mm)", "decoupling.gnd_via_mm", .85, .86)])
+def test_the_other_limits_wait_for_a_row(gate, where, text, name, least, most, tmp_path):
+    root = workspace(tmp_path, HEAD)
+    ask = lambda **row: bool((r := an.Answers(root, waived=row).waiver(gate, where, text)) and r[0])  # noqa: E731
+    assert name not in limits.waived() and not ask()
+    assert not ask(**{name: least}) and ask(**{name: most})
+
+
+def test_byte_0_has_no_waiver(tmp_path):
+    answer = an.Answers(workspace(tmp_path, HEAD), waived={"ddr.data_via_diff": 2})
+    assert not answer.waiver("board.ddr", "DDR_DM0", "via counts in byte - byte 0 differ by 2 (DDR_DM0 2, DDR_DQ1 0; allowed 0, x)")
+    assert not answer.waiver("board.route_quality", "DDR_BYTE0", "via counts differ by 2 inside the group: every net")
+
+
+# ---------------------------------------------------------------- capacitors
+
+@pytest.fixture(scope="module")
+def board():
+    pcb, = (ROOT / "hardware").glob("*.kicad_pcb")
+    return routing.load(pcb, pcb.with_suffix(".kicad_pro")), decap.values(pcb), dl.netlist(pcb.with_suffix(".kicad_sch"))
+
+
+def moved(board, cap=None, to=None, edit=None):
+    """Loads of a copy of the board with a capacitor put at a point, or 0.5 mm beside a pad, and the capacitors as the gate sees them."""
+    bd, values, nets = copy.deepcopy(board[0]), board[1], copy.deepcopy(board[2])
+    at = {f"{p.ref}.{p.num}": p for p in bd.pads}
+    for name, spot in ((cap, to),) if cap else ():
+        x, y = (at[spot].x + .5, at[spot].y) if isinstance(spot, str) else spot
+        dx, dy = x - at[f"{name}.1"].x, y - at[f"{name}.1"].y
+        for p in bd.pads:
+            if p.ref == name:
+                p.x, p.y = p.x + dx, p.y + dy
+    if edit:
+        edit(bd, nets)
+    return dl.Loads(bd, values, nets), {c.ref: c for c in decap.audit(bd).caps}
+
+
+def message(caps, ref):
+    c = caps[ref]
+    return f"{ref} (100nF, +3V3) is {c.dist:.1f} mm from {c.ball[0]}.{c.ball[1]}, the nearest ball of its rail"
+
+
+def test_the_gate_measures_the_capacitor_of_the_sd_card_to_the_soc():
+    """The demonstration: the gate wants every +3V3 capacitor at U1.D7. On 28 Dec CC5 stood 0.6 mm from the card socket and failed for 25.7 mm."""
+    pcb, = (ROOT / "hardware").glob("*.kicad_pcb")
+    res = GateResult("x", "electrical", "x")
+    gates.check_decoupling(res, "main", SimpleNamespace(pcb=pcb, pro=pcb.with_suffix(".kicad_pro")))
+    loads, found = dl.load(pcb), {f.where for f in res.findings if "mm from U1.D7" in f.message and f.severity == "error"}
+    good = {ref for ref in found if loads.caps[ref][1] <= loads.caps[ref][2]}
+    assert good and any(loads.caps[ref][0] != "U1.D7" for ref in good)
+    stand, gone = an.left("board.decoupling", [asdict(f) for f in res.findings], an.Answers(ROOT))
+    assert {g.split()[0] for g in gone} == good and all("nearest load" in f["message"] for f in stand if f["where"] in found)
+    assert sum(f["severity"] == "error" for f in map(asdict, res.findings)) == len(stand) + len(gone)
+
+
+def test_loads_come_from_the_schematic(board):
+    kinds = board[2]["+3V3"]
+    assert {p for p, k in kinds.items() if k == "load"} == {"U1.D7", "U61.8", "U7.12", "UW1.9", "UW1.22", "TF1.4"}
+    assert {p for p, k in kinds.items() if k == "connector"} == {"DP40.1", "DP40.17", "J1.9"}
+    assert {p for p, k in kinds.items() if k == "source"} == {"L2.2"}
+    assert dl.Loads(board[0], board[1], board[2]).missing.keys() == {"+3V3"}  # the rails of the SoC and DRAM alone stay with the gate
+
+
+def test_a_capacitor_far_from_its_own_load_fails(board):
+    loads, caps = moved(board, "CC5", (118., 118.))
+    ok, why = loads.answer(message(caps, "CC5"), math.inf)
+    assert not ok and "limit 3 mm" in why
+    assert any(line.startswith("TF1.4 has no +3V3 capacitor") for line in loads.failures()) and any(line.startswith("CC5 ") for line in loads.failures())
+
+
+def test_a_capacitor_that_moved_to_another_load_leaves_its_own_one_open(board):
+    loads, caps = moved(board, "CC5", "DP40.1")
+    assert loads.answer(message(caps, "CC5"), math.inf)[0]
+    assert any(line.startswith("TF1.4 has no +3V3 capacitor") for line in loads.failures())
+
+
+def test_the_capacitor_of_the_soc_cannot_leave(board):
+    def away(bd, _):
+        for p in bd.pads:
+            if p.ref in {ref for ref, c in decap_at(bd).items() if c < 4}:
+                p.x, p.y = p.x + 200, p.y
+
+    def decap_at(bd):
+        ball = next(p for p in board[0].pads if (p.ref, p.num) == ("U1", "D7"))
+        return {p.ref: math.dist((p.x, p.y), (ball.x, ball.y)) for p in board[0].pads if p.net == "+3V3" and p.ref.startswith("C")}
+    loads, caps = moved(board, "CC5", "TF1.4", edit=away)
+    assert loads.caps["CC5"][0] == "TF1.4" and loads.caps["CC5"][1] < 3
+    caps["C12"] = SimpleNamespace(dist=200., ball=("U1", "D7"))
+    assert not loads.answer(message(caps, "CC5"), math.inf)[0] and not loads.answer(message(caps, "C12"), math.inf)[0]
+    assert any(line.startswith("U1 has no +3V3 capacitor") for line in loads.failures())
+
+
+def test_a_load_that_is_missing_or_on_another_net_fails(board):
+    def off(bd, _):
+        for p in bd.pads:
+            if (p.ref, p.num) == ("TF1", "4"):
+                p.net = "+1V8"
+    loads, caps = moved(board, edit=off)
+    assert "TF1.4 is not on +3V3 on the board" in list(loads.failures()) and not loads.answer(message(caps, "CC5"), math.inf)[0]
+
+    def new(_, nets):
+        nets["+3V3"]["U99.1"] = "load"
+    assert "U99.1 is not on +3V3 on the board" in list(moved(board, edit=new)[0].failures())
+
+
+def test_small_capacitors_do_not_belong_to_the_source_and_critical_keeps_3_mm(board):
+    loads, caps = moved(board, "CC6", (lambda p: (p.x + 5, p.y))(next(p for p in board[0].pads if (p.ref, p.num) == ("L2", "2"))))
+    assert not loads.answer(message(caps, "CC6"), math.inf)[0]
+    x, y = next((p.x, p.y) for p in board[0].pads if (p.ref, p.num) == ("L2", "2"))
+    loads, caps = moved(board, "C41", (x + 5, y))
+    assert loads.caps["C41"][2] == 12. and loads.caps["C41"][1] <= 5.01
+    loads.caps["C41"] = ("L2.2", 5., 12.)
+    assert loads.answer(message(caps, "C41"), math.inf)[0] and not loads.answer(message(caps, "C41"), 3.)[0]
+
+
+def test_other_messages_are_not_answered(board):
+    loads = moved(board)[0]
+    for text in ("CC5 +3V3 pad has no via contacting refilled copper within 0.7 mm (nearest 1.20 mm)", "U1 +3V3: 1 balls but 0 decoupling caps within 5 mm of them",
+                 "CD11 (100nF, +1V35_VCC_DRAM) is 5.1 mm from UD1.N1, the nearest ball of its rail", "CC5 is far"):
+        assert loads.answer(text, math.inf) is None
+
+
+# ---------------------------------------------------------------- route quality and spacing
+
+HAIRPIN = "DDR_DQS1_N: 1 hairpins (the track turns back on itself outside a serpentine) (picture: x)"
+COUPLED = "DDR_DQS1_P/DDR_DQS1_N: the halves run side by side for only 0% of their length outside the ball field (at least 50%) (picture: x)"
+
+
+def with_tracks(edit):
+    answer = an.Answers(ROOT)
+    answer.board = copy.deepcopy(answer.board)
+    edit(answer.board)
+    return answer
+
+
+def add(bd, net, *points):
+    for a, b in zip(points, points[1:]):
+        t = copy.deepcopy(next(t for t in bd.tracks if t.net == "DDR_DQS1_N"))
+        t.net, t.a, t.b = net, a, b
+        bd.tracks.append(t)
+
+
+def test_a_turn_inside_the_ball_field_is_no_hairpin_and_one_outside_is():
+    assert an.Answers(ROOT)("board.route_quality", "DDR_DQS1", HAIRPIN)[0]
+    out = with_tracks(lambda bd: add(bd, "DDR_DQS1_N", (118., 100.), (121., 100.), (121., 100.3), (118., 100.3)))
+    assert out("board.route_quality", "DDR_DQS1", HAIRPIN) is None
+    gone = with_tracks(lambda bd: bd.tracks.__setitem__(slice(None), [t for t in bd.tracks if t.net != "DDR_DQS1_N"]))
+    assert gone("board.route_quality", "DDR_DQS1", HAIRPIN) is None
+    assert an.Answers(ROOT)("board.route_quality", "DDR_DQS1", HAIRPIN.replace("DQS1_N", "DQS9_N")) is None
+
+
+def test_a_half_without_copper_outside_is_not_0_percent():
+    assert "100%" in an.Answers(ROOT)("board.route_quality", "DDR_DQS1", COUPLED)[1]
+    # Both halves outside and apart, and one half alone but mostly away from the other
+    apart = with_tracks(lambda bd: (add(bd, "DDR_DQS1_N", (118., 100.), (124., 100.)), add(bd, "DDR_DQS1_P", (118., 112.), (124., 112.))))
+    alone = with_tracks(lambda bd: add(bd, "DDR_DQS1_P", (118., 112.), (130., 112.)))
+    assert apart("board.route_quality", "DDR_DQS1", COUPLED) is None and alone("board.route_quality", "DDR_DQS1", COUPLED) is None
+    assert an.Answers(ROOT)("board.route_quality", "DDR_DQS1", COUPLED.replace("only 0%", "only 12%")) is None
+
+
+def test_spacing_needs_every_body_and_every_gap():
+    texts = ["[spacing] 4 pairs below JLCPCB recommended spacing among 217 packages", "[spacing] Spacing unverified for 28 unclassified SMD footprints"]
+    for good in (True, False):
+        answer = an.Answers(ROOT)
+        answer.assembled = ({}, good)
+        assert [bool(answer("board.critical", "LP3/U2", t)) for t in texts] == [good, good]
+        assert not answer("board.critical", "", "[spacing] Stale spacing profile: LP3")
+
+
+def test_the_h616_screen_and_the_return_vias_wait_for_a_row():
+    text = "[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 2 neighbors"
+    answer = an.Answers(ROOT, waived={})
+    assert not answer("board.critical", "DDR_DQ5", text) and not answer("board.critical", "", "[ddr] 55 DDR signal vias have no GND via within 25 mil (0.635 mm)")
+    gap = answer.gaps["DDR_DQ5"]
+    assert 0 < gap < 2
+    for least, ok in ((gap + .01, False), (gap - .01, True)):
+        row = an.Answers(ROOT, waived={"h616.single_gap_widths": least})
+        assert bool(row("board.critical", "DDR_DQ5", text)) is ok and not row("board.critical", "DDR_DQS1_P", text)
+    far = answer.returns
+    for most, ok in ((far - .01, False), (far + .01, True)):
+        assert bool(an.Answers(ROOT, waived={"ddr.return_via_mm": most})("board.critical", "", "[ddr] 55 DDR signal vias have no GND via within 25 mil")) is ok
