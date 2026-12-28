@@ -40,8 +40,9 @@ def test_the_case_of_the_pipeline_keeps_its_values():
 STACK = (ROOT / f"hardware/{j1_case.BOARD.name}").read_text()
 
 
-def strips(tmp_path, width):
-    """A board with one straight track per net along the contacts of J1's rows, 10 mm apart. ``width`` {net: mm}, 5 mm where not given."""
+def strips(tmp_path, width, last=None):
+    """A board with one straight track per net along the contacts of J1's rows, 10 mm apart. ``width`` {net: mm}, 5 mm where not given.
+    ``last`` {net: mm} is the width of the last 10 mm alone: from U8.6 to U9.B1 on +5V1."""
     cfg = profile()
     names = ("5 V J1.1", "5 V J1.12", "5 V J1.23")
     case = cfg.cases[0].model_copy(update=dict(budgets=[b for b in cfg.cases[0].budgets if b.name in names],
@@ -55,7 +56,9 @@ def strips(tmp_path, width):
             ref, number = pin.split(".")
             out.append(f'(footprint "t" (layer "F.Cu") (at {10 * i} {10 * k}) (property "Reference" "{ref}" (at 0 0) (layer "F.SilkS"))'
                        f' (pad "{number}" smd rect (at 0 0) (size 0.05 0.05) (layers "F.Cu") (net "{net}")))')
-        out.append(f'(segment (start 0 {10 * k}) (end {10 * i} {10 * k}) (width {width.get(net, 5)}) (layer "F.Cu") (net "{net}"))')
+        wide = width.get(net, 5)
+        for a, b, mm in ((0, 10 * i - 10, wide), (10 * i - 10, 10 * i, (last or {}).get(net, wide))):
+            out.append(f'(segment (start {a} {10 * k}) (end {b} {10 * k}) (width {mm}) (layer "F.Cu") (net "{net}"))')
     path = tmp_path / "strips.kicad_pcb"
     path.write_text("\n".join(out) + "\n)\n")
     return j1_case.check(routing.load(path), cfg)
@@ -66,6 +69,14 @@ def test_wide_copper_passes(tmp_path):
     rows = result.metrics["dc_drop"][j1_case.NAME]["budgets"]
     assert result.ok, result.findings
     assert len(rows) == 3 and all(80 < r["margin_mV"] < 165 for r in rows.values()), rows
+
+
+def test_half_an_ohm_in_the_branch_of_u9_fails(tmp_path):
+    """The case of critical.json has 17 mA there and passes it, with J1 at 4.64 V. The round end of the wide track covers 2.5 of the 10 mm."""
+    mm = 1.7241e-5 * (1 + .00393 * 65) * 7.5 / (routing.load(j1_case.BOARD).stack.cu_t["F.Cu"] * .5)
+    result = strips(tmp_path, {}, {"+5V1": mm})
+    rows = result.metrics["dc_drop"][j1_case.NAME]["budgets"]
+    assert not result.ok and all(230 < r["path_mV"]["+5V1"] < 300 and r["margin_mV"] < -80 for r in rows.values()), rows
 
 
 @pytest.mark.parametrize("net, mm", [("J1_5V", .02), ("+5V1", .015)])

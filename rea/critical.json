@@ -11278,8 +11278,8 @@
           "U9.B1": {
             "lcsc": "C315248",
             "mpn": "CL05A106MP5NUNC",
-            "hot": "CU9.1",
-            "cold": "CU9.2",
+            "hot": "C50.1",
+            "cold": "C50.2",
             "min_nominal_uF": 1,
             "max_mm": 2.5
           },
