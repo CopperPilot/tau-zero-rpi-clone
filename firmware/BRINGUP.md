@@ -433,7 +433,7 @@ For the drafts B1a, B1b and V1 to V4 in `docs/fab/COMMON_ROWS.md`, if they are a
   - DC: under all loads, the average over 1 s at the DDR_VREF pads of CD14 (ball H1) and CD15 (ball M8), and of +1V35 at TP6. Divide.
   - Noise: AC coupled, full bandwidth, tip on the DDR_VREF pad and ground spring on the GND pad of the same capacitor. At CD14, then at CD15: 10 minutes with highest and lowest value held, while `memtester 400M 5` runs under all loads. Do not use TP9, it hangs on a thin track of its own.
   - Memory: at 648 MHz, once cold and once after 30 minutes under all loads: `mtest` of section 5 step 1, then `memtester 400M 20` under all loads.
-- **Pass, DC:** VREF is **0.490 to 0.510** of +1V35 at both capacitors. This is tighter than the 3 % of section 1 step 9.
+- **Pass, DC:** VREF is **0.490 to 0.510** of +1V35 at both capacitors, 0.662 to 0.688 V at 1.35 V. This is tighter than the 3 % of section 1 step 9.
 - **Pass, noise:** highest and lowest value each at most **1.0 %** of +1V35 from the average, **13.5 mV** at 1.35 V, floor included.
 - **Pass, memory:** **0 errors** in both runs.
 - **Stop:** any memory error, or noise over the limit. Do not order more boards. Repeat at 480 MHz (section 5 step 4) to see whether it depends on the clock. A lower clock is no pass: the drafts then go back to the owner.
