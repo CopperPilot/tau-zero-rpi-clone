@@ -73,18 +73,22 @@ def test_the_bottom_is_seen_mirrored(monkeypatch, face, place):
 
 def test_open_until_the_record_fits(tmp_path):
     parts = [SimpleNamespace(ref="U1", face="Bottom"), SimpleNamespace(ref="U2", face="Top")]
-    cpl, record, shot = tmp_path / "c.csv", tmp_path / "r.json", tmp_path / "shot.png"
+    cpl, bom, record, shot = tmp_path / "c.csv", tmp_path / "b.csv", tmp_path / "r.json", tmp_path / "shot.png"
     cpl.write_text("a")
+    bom.write_text("b")
     shot.write_text("p")
     sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()  # noqa: E731
-    good = dict(cpl_sha256=sha(cpl), date="2026-12-31", rule="180-K", pictures={"shot.png": sha(shot)}, correct=["U1", "U2"])
-    check = lambda: jp.open_points(parts, cpl, record, tmp_path)  # noqa: E731
+    good = dict(cpl_sha256=sha(cpl), bom_sha256=sha(bom), date="2026-12-31", rule="180-K", pictures={"shot.png": sha(shot)}, correct=["U1", "U2"])
+    check = lambda: jp.open_points(parts, cpl, bom, record, tmp_path)  # noqa: E731
     assert check()[0] == "K" and "OPEN" in check()[1][0] and "U1" in check()[1][0]
     record.write_text(json.dumps(good))
     assert check() == ("180-K", [])
-    for change in (dict(cpl_sha256="0"), dict(correct=["U2"]), dict(correct=["U1"]), dict(pictures={}), dict(pictures={"shot.png": "0"}), dict(pictures={"no.png": "0"})):
+    for change in (dict(cpl_sha256="0"), dict(bom_sha256="0"), dict(bom_sha256=None), dict(correct=["U2"]), dict(correct=["U1"]), dict(pictures={}), dict(pictures={"shot.png": "0"}), dict(pictures={"no.png": "0"})):
         record.write_text(json.dumps(good | change))
         assert len(check()[1]) == 1, change
+    record.write_text(json.dumps(good))
+    bom.write_text("another part on the same land")
+    assert check()[1] == ["OPEN: the preview record is of another BOM"]
     record.write_text(json.dumps(good | dict(rule="?")))
     with pytest.raises(ValueError):
         check()

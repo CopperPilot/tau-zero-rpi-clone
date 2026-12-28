@@ -267,12 +267,24 @@ def test_every_open_item_is_proven_or_named(rel):
 
 
 @pytest.mark.parametrize("ok,result,where", [(True, "good", "proven"), (False, "bad", "fail"), (None, "not asked for", "open")])
-def test_an_item_is_proven_only_by_passed_rows(rel, ok, result, where):
+def test_an_item_is_proven_only_by_passed_rows(rel, monkeypatch, ok, result, where):
+    monkeypatch.setitem(r.PROVES, "R6.14", (r.text_sum("gaps"), ["assembly.py"]))
     rel.add("assembly.py", "c", 0, ok, result)
     r.checklist(rel, "- [ ] R6.14 gaps\n- [ ] R99.01 new item\n- [x] R0.01 done\n")
     lines = "\n".join(rel.checklist)
     assert ("- R6.14 gaps" in lines, "Proven by rows of this run: R6.14" in lines, "Their rows fail: R6.14" in lines) == (where == "open", where == "proven", where == "fail")
     assert "R99.01" in rel.open and "R0.01" not in rel.open
+
+
+@pytest.mark.parametrize("old,new,held", [("both faces", "both faces and under every connector", False), ("- [ ] R6.14", "- [~] R6.14", True), ("- [ ] R6.14 ", "- [ ] R6.14  ", True)])
+def test_a_reworded_item_loses_its_proof(rel, old, new, held):
+    """Found in review: R6.14 with another text was still proven."""
+    line = next(x for x in (r.ROOT / "docs/rescope/CHECKLIST.md").read_text().splitlines() if x.startswith("- [ ] R6.14"))
+    assert old in line
+    rel.add("assembly.py", "c", 0, True, "good")
+    r.checklist(rel, line.replace(old, new) + "\n")
+    text = "\n".join(rel.checklist)
+    assert ("Proven by rows of this run: R6.14" in text, "proof to be confirmed" in text, "R6.14" in rel.open) == (held, not held, not held)
 
 
 @pytest.mark.parametrize("text", ["", "- [ ] R1.01 a\n- [ ] R1.01 b\n", "- [ ] R1.01 a\n- [ ] an item without number\n"])
