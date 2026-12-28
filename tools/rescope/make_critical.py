@@ -236,6 +236,7 @@ def startup():
 
 
 PATH_V = 5.
+J1_OWN_V = .1071
 
 
 def dc_drop(design, protection, feedback):
@@ -304,7 +305,11 @@ def dc_drop(design, protection, feedback):
     # Every load on +5V at its own pin, from the lowest allowed source. This case has less current than the lowest eFuse limit, for which
     # load_floors.py calculates, so the allowance shrinks by the same ratio. The contacts of the plug count as a fixed loss.
     share = total / load_floors.full_load()["input_A"]
-    returns = {"U2": "U2.21", "U3": "U3.2", "U8": "U8.8", "J1": "J1.2", "DP40": "DP40.6"}
+    returns = {"U2": "U2.21", "U3": "U3.2", "U8": "U8.8", "DP40": "DP40.6"}
+    # J1 runs from U8 like the switches. This case has no current on J1, so what its own 0.52 A (2.9 W) loses in 0.207 ohm stays reserved.
+    for pin in ("J1.1", "J1.12", "J1.23"):
+        spare = five_volt.output()[0] - load_floors.table()["loads"][pin]["min_V"] - J1_OWN_V
+        budget(f"5 V {pin}", round(spare * 1000, 6), {"+5V1": ["R50.1", pin], "GND": ["J1.2", "R51.2"]})
     for pin, row in load_floors.table()["loads"].items():
         if design.net[pin] == "+5V":
             budget("U8 start" if pin == "U8.10" else f"5 V {pin}", round((load_floors.PLUG_V - row["min_V"]) * share * 1000, 6),

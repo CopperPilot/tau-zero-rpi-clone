@@ -34,7 +34,7 @@ def test_controls_survive_refill_and_have_explicit_copper_paths():
     assert {"U1.B4-UW1.42", "U1.B8-UW1.7", "U1.B5-RW3.2"} <= report["routes"].keys()
     # The 1.8 V pins must see 1.8 V pull-ups, and the FEL strap must stay on VCC_IO.
     assert {("U2.15", "RS7.1"), ("U2.15", "RP5.1"), ("U2.15", "RP7.1"), ("RS9.1", "U2.12")} <= set(pairs)
-    assert {("U6.6", "J1.1"), ("U6.6", "J1.12"), ("U6.6", "J1.23"), ("L2.2", "J1.9")} <= set(pairs)
+    assert {("U8.6", "J1.1"), ("U8.6", "J1.12"), ("U8.6", "J1.23"), ("L2.2", "J1.9")} <= set(pairs)
     assert {("U1.A16", "SW1.1"), ("U1.B17", "SW2.1"), ("U6.7", "CE1.1")} <= set(pairs)
     for start, end, budget in [("U1.L18", "ED17.2", 39.), ("U1.L18", "J1.14", 49.),
                                ("ED17.2", "J1.14", 11.), ("U6.1", "RE1.1", 9.)]:

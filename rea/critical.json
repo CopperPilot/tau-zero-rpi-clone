@@ -3409,6 +3409,51 @@
             }
           },
           {
+            "name": "5 V J1.1",
+            "available_mV": 86.066281,
+            "fixed_mV": 0.0,
+            "path": {
+              "+5V1": [
+                "R50.1",
+                "J1.1"
+              ],
+              "GND": [
+                "J1.2",
+                "R51.2"
+              ]
+            }
+          },
+          {
+            "name": "5 V J1.12",
+            "available_mV": 86.066281,
+            "fixed_mV": 0.0,
+            "path": {
+              "+5V1": [
+                "R50.1",
+                "J1.12"
+              ],
+              "GND": [
+                "J1.2",
+                "R51.2"
+              ]
+            }
+          },
+          {
+            "name": "5 V J1.23",
+            "available_mV": 86.066281,
+            "fixed_mV": 0.0,
+            "path": {
+              "+5V1": [
+                "R50.1",
+                "J1.23"
+              ],
+              "GND": [
+                "J1.2",
+                "R51.2"
+              ]
+            }
+          },
+          {
             "name": "5 V U2.2",
             "available_mV": 1672.903855,
             "fixed_mV": 145.91892544444443,
@@ -3499,63 +3544,6 @@
               ],
               "GND": [
                 "U8.8",
-                "TYPEC1.A1B12"
-              ]
-            }
-          },
-          {
-            "name": "5 V J1.1",
-            "available_mV": 403.491716,
-            "fixed_mV": 145.91892544444443,
-            "path": {
-              "/Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS": [
-                "TYPEC1.A4B9",
-                "U6.5"
-              ],
-              "+5V": [
-                "U6.6",
-                "J1.1"
-              ],
-              "GND": [
-                "J1.2",
-                "TYPEC1.A1B12"
-              ]
-            }
-          },
-          {
-            "name": "5 V J1.12",
-            "available_mV": 403.491716,
-            "fixed_mV": 145.91892544444443,
-            "path": {
-              "/Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS": [
-                "TYPEC1.A4B9",
-                "U6.5"
-              ],
-              "+5V": [
-                "U6.6",
-                "J1.12"
-              ],
-              "GND": [
-                "J1.2",
-                "TYPEC1.A1B12"
-              ]
-            }
-          },
-          {
-            "name": "5 V J1.23",
-            "available_mV": 403.491716,
-            "fixed_mV": 145.91892544444443,
-            "path": {
-              "/Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS": [
-                "TYPEC1.A4B9",
-                "U6.5"
-              ],
-              "+5V": [
-                "U6.6",
-                "J1.23"
-              ],
-              "GND": [
-                "J1.2",
                 "TYPEC1.A1B12"
               ]
             }

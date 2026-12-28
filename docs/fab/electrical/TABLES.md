@@ -60,8 +60,9 @@ LCSC part-datasheet pages (inductors, crystals, ESD parts) are at `https://www.l
 | Same plus USB2/USB3 at 500 mA each | J1.1, .12, .23 | as above | 2.9-3.2 A | -0.6 to -0.9 A | FAIL: **not supported**. Budget 2.9 W shared by TYPEC2, J1 and DP40, 5 V and 3.3 V pins, see BRINGUP.md |
 | All loads at peak with U8, J1 and DP40 empty | TYPEC1 -> U6 | 2.299 A lowest limit | 2.248 A at 4.845 V, 2.172 A at 5.0 V at the plug (U8 at 90 %) | 0.051 / 0.127 A | PASS from 4.845 V; 1 mA left at 4.75 V |
 | The accessory budget in full use | TYPEC1 -> U6 | 2.299 A lowest limit | 2.9 W at 4.845 V, 3.2 W at 5.0 V, 3.5 W at 5.1 V: 2.271, 2.259, 2.275 A | 0.028 / 0.040 / 0.024 A | PASS. Not enforced by the board |
-| FPC 5 V contacts | J1.1, .12, .23 | 400 mA per contact, 1.2 A (05A20L24P datasheet) | At most the shared budget, 2.9 W or 0.62 A at 4.66 V | +0.58 A | PASS |
-| FPC and header 5 V, lowest voltage | J1.1, .12, .23, DP40.2, .4 | **4.40 V** at a low-power function (USB 2.0 section 7.2.2 p175) | 4.659 V behind U6 at 4.845 V at the plug | 259 mV for board copper | OPEN: looser than the old 4.75 V, draft D4 of WAIVERS.md. Not for a port above 100 mA |
+| FPC 5 V contacts | J1.1, .12, .23 | 400 mA per contact, 1.2 A (05A20L24P datasheet) | At most the shared budget: 0.52 A at 2.9 W, 0.62 A at 3.5 W. **Nothing on the board limits it** | +0.58 A | PASS, a short is not covered |
+| FPC 5 V, lowest voltage | J1.1, .12, .23 | 4.75 V, host port (USB 2.0 Table 7-7 p178) | 4.943 V at U8 | 193 mV for board copper | PASS |
+| Header 5 V, lowest voltage | DP40.2, .4 | **4.40 V** at a low-power function (USB 2.0 section 7.2.2 p175) | 4.659 V behind U6 at 4.845 V at the plug | 259 mV for board copper | OPEN: looser than the old 4.75 V, draft D4 of WAIVERS.md |
 | FPC 3.3 V contact | J1.13 | 400 mA | Load not defined by us | - | State the limit |
 | Stated source | TYPEC1 | - | A USB-C supply rated 3 A that holds at least 4.845 V at the plug is required. At 4.75 V only 1 mA of eFuse margin is left. The board cannot tell a 0.5 A source from a 3 A one: nothing reads Rp | - | Documentation condition |
 
@@ -138,7 +139,7 @@ Typical values from S; no tolerance or temperature derating applied.
 | USB0/1 data ESD | USBLC6-2P6 | 3.5 pF max (U) | USB 2.0 only | - | PASS |
 | TYPEC1 fed from +5V | U6 | Reverse blocking, <= 10 uA (E p10) | Blocked | - | PASS |
 | TYPEC2 back into +5V1 | U4, then U8 (PFM, no reverse current) | <= 38 uA off; 44 mV trip when on (L p7) | Blocked | - | PASS |
-| Header and FPC +5V | DP40.2, DP40.4, J1.1 | - | Tied to +5V with **no protection**; bypasses OVLO and the limit | Same as Raspberry Pi | FAIL if fed externally; document |
+| Header +5V | DP40.2, DP40.4 | - | Tied to +5V with **no protection**; bypasses OVLO and the limit | Same as Raspberry Pi | FAIL if fed externally; document |
 
 ## 4. Clocks, reset, boot
 | Check | Netlist | Requirement (source) | Ours | Margin | Result |

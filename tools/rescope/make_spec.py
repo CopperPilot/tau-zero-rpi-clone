@@ -93,7 +93,7 @@ BLOCKS = {
     "hdmi_sd_gpio_fpc": dict(
         purpose="Mini-HDMI Type-C transmitter interface (HDMI1, A71-05H4-111N1) with its own 5V switch (U5), 2SK3018 DDC level "
                 "shifters (Q4, Q5) and a B5819WS on CEC (D17), MicroSD card slot (TF1), 40-pin 2x20 2.54mm GPIO header (DP40), and "
-                "24-pin 0.5mm FPC expansion connector (J1) carrying USB2/3, LRADC, PWRON, CIR-RX, +5V, +3V3 and GND.",
+                "24-pin 0.5mm FPC expansion connector (J1) carrying USB2/3, LRADC, PWRON, CIR-RX, +5V1, +3V3 and GND.",
         key_parts=["HDMI1", "U5", "TF1", "DP40", "J1", "Q4", "Q5", "D17"]),
     "usbc_leds_wifi": dict(
         purpose="Dual USB-C receptacles (TYPEC1 USB0 OTG with 5.1K CC1/CC2 pull-downs and PESD24VF1BLYL clamps ED2..ED4; TYPEC2 USB1 "

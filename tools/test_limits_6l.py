@@ -18,8 +18,8 @@ OLD = json.loads(limits.BASELINE.read_text())
 
 
 # Draft rows D4 and D5 of docs/WAIVERS.md. limits.py fails on them until they stand as numbered rows in the first table.
-OPEN = {f"load_floor.{p}.min_V" for p in ("J1.1", "J1.12", "J1.23", "DP40.2", "DP40.4")} | {"supply.rail_floor_V"} | {
-    f"dc_drop.5 V {p}.available_mV" for p in ("J1.1", "J1.12", "J1.23", "DP40.2", "DP40.4")}
+OPEN = {f"load_floor.{p}.min_V" for p in ("DP40.2", "DP40.4")} | {"supply.rail_floor_V"} | {
+    f"dc_drop.5 V {p}.available_mV" for p in ("DP40.2", "DP40.4")}
 
 
 def failing(now, *gone):

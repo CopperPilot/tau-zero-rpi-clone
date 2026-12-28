@@ -4,7 +4,7 @@ import json
 
 import pytest
 
-from rescope import load_floors as lf
+from rescope import five_volt as fv, load_floors as lf
 from rescope.make_critical import ROOT, STEM, Design
 
 SCH = Design(ROOT / f"hardware/{STEM}.kicad_sch")
@@ -31,7 +31,9 @@ def test_ports_and_parts_have_their_own_minimum():
     assert rows["U4.B1"] == rows["U5.B1"] == 1.8
     # The enable divider decides, not the 1.8 V start-up input of the data sheet.
     assert rows["U8.10"] >= lf.five_volt.enable()[0][1] > 1.8
-    assert {rows[p] for p in ("J1.1", "J1.12", "J1.23", "DP40.2", "DP40.4")} == {4.4}
+    # J1 carries the host ports USB2 and USB3.
+    assert {(rows[p], TABLE["loads"][p]["max_V"]) for p in ("J1.1", "J1.12", "J1.23")} == {(4.75, 5.25)}
+    assert {rows[p] for p in ("DP40.2", "DP40.4")} == {4.4}
 
 
 @pytest.mark.parametrize("net, edit, volts, where, text", [
@@ -57,7 +59,8 @@ def test_ports_and_parts_have_their_own_minimum():
     # A connector or an IC whose reference starts with C is not a capacitor.
     ({"CN1.1": "+5V"}, None, None, "CN1.1", "no sourced minimum"),
     ({"C99.1": "+5V"}, None, None, "C99.1", "no sourced minimum"),
-    (None, None, {"+5V": (4.39, 5.5)}, "J1.1", "below"),
+    ({"J1.12": "+5V"}, None, None, "J1.12", "below"),
+    (None, None, {"+5V": (4.39, 5.5)}, "DP40.2", "below"),
     (None, None, {"+5V": (4.3, 5.5)}, "U8.10", "below"),
     (None, None, {lf.HDMI: (4.79, 5.2)}, "HDMI1.18", "below"),
     (None, None, {lf.HDMI: (4.9, 5.31)}, "HDMI1.18", "above"),
@@ -78,9 +81,19 @@ def test_the_load_line_uses_the_strictest_load_that_is_on_the_rail():
     assert json.loads((ROOT / "rea/critical.json").read_text())["supply"]["bus_floor_V"] == lf.rail_floor(SCH.net)
 
 
+def test_j1_runs_from_u8_and_keeps_the_limit_of_a_usb_port():
+    low, high = lf.voltages(SCH.net)["+5V1"]
+    assert {SCH.net[p] for p in ("J1.1", "J1.12", "J1.23")} == {"+5V1"} and low - 4.75 > .19 and high < 5.25
+    budgets = json.loads((ROOT / "rea/critical.json").read_text())["dc_drop"]["cases"][0]["budgets"]
+    rows = [b for b in budgets if b["name"].startswith("5 V J1.")]
+    assert len(rows) == 3 and all(b["path"]["+5V1"][0] == "R50.1" and "+5V" not in b["path"] for b in rows)
+    # Room for the current of J1 itself, which the load case does not have.
+    assert all(1000 * (low - 4.75) - b["available_mV"] > 200 * fv.budget_W(4.845) / fv.accessory_W(1.) for b in rows)
+
+
 def test_the_minimum_of_the_5v_pins_is_quoted_from_usb():
     """USB 2.0 section 7.2.2, printed p175. Nothing is added to it."""
-    for pin in ("J1.1", "J1.12", "J1.23", "DP40.2", "DP40.4"):
+    for pin in ("DP40.2", "DP40.4"):
         text = TABLE["loads"][pin]["source"]
         assert "7.2.2" in text and "p175" in text and "Only low-power functions" in text and "0.10" not in text
 

@@ -15,7 +15,7 @@ def on(net):
 
 
 def test_u8_feeds_the_two_switches_and_nothing_else():
-    assert on("+5V1") == {"U8.6", "U4.B1", "U5.B1", "R50.1", "C46.1", "C47.1", "C49.1", "CU4.1", "CC7.1"}
+    assert on("+5V1") == {"U8.6", "U4.B1", "U5.B1", "R50.1", "C46.1", "C47.1", "C49.1", "CU4.1", "CC7.1", "J1.1", "J1.12", "J1.23"}
     assert {p for p in on("+5V") if p.split(".")[0] in ("U4", "U5", "U8")} == {"U8.10"}
 
 
@@ -60,6 +60,18 @@ def test_accessory_budget(plug):
     assert fv.solve(plug, watts + .1)["margin_A"] < fv.MARGIN_A
     amps_3V3 = watts / fv.accessory_W(pins_3V3=1.)
     assert amps_3V3 < fv.BUCK_A - fv.BOARD_3V3_A
+
+
+@pytest.mark.parametrize("plug", [4.845, 5., 5.1])
+def test_u8_carries_the_whole_budget(plug):
+    """TYPEC2 and J1 share the budget. All of it through U8, beside HDMI: under 1.0 A, a junction 32 K over still air at most, L3 far from saturation."""
+    amps = fv.u8_load_A(fv.budget_W(plug))
+    loss, peak = fv.u8_stress(amps, fv.enable()[0][1])
+    assert amps <= .7 * fv.U8_LIMIT_A == .7 and 81 * loss < 32  # 81 K/W: SLVSEU9D p5
+    assert 1.2 * peak < 4.5  # p18 asks for 20 %. Murata DFE201612E-R47M: 5.5 A for -30 % L, 4.5 A for +40 K
+    # The output may be 1.6 % higher than nominal. The eFuse still has a margin then.
+    high = fv.divider(fv.FB_V * (1 + fv.FB_ACC), fv.R50, fv.R51, fv.R_TOL, fv.FB_A, 1)
+    assert fv.solve(plug, fv.budget_W(plug) * high / fv.output()[1])["margin_A"] > .01
 
 
 def test_budget_grows_with_the_plug_and_covers_a_full_port():
