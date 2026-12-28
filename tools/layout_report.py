@@ -45,8 +45,8 @@ ABSENT = re.compile(r"missing|unconnected|not connected|disconnected|\bopen\b|un
 NO_VIA = re.compile(r"has no via contacting", re.I)
 UNFINISHED = re.compile(r"length|spread|skew|delay|via counts|\bmV\b|unexpected endpoints|incomplete|unsupported|terminal", re.I)
 PAD = re.compile(r"\b([A-Z]+\d+)\.([A-Z]{0,2}\d+)\b")
-# Words of a finding about copper that is there, or of a text that leaves something out: then it is not only an open track
-MORE = re.compile(r"clearance|overlap|\bshort|exceeds|\bbelow\b|\bleaves\b|\bdiffers?\b|\bfirst\b|\band \d+ (?:more|others?)\b|\.\.\.|\u2026", re.I)
+# Words of a finding about copper that is there, about a plane or reference copper (one open pad of a net does not explain that), or of a text that leaves something out: then it is not only an open track
+MORE = re.compile(r"reference copper|\bplanes?\b|\bon (?:In\d|[FB])\.Cu has no|clearance|overlap|\bshort|exceeds|\bbelow\b|\bleaves\b|\bdiffers?\b|\bfirst\b|\band \d+ (?:more|others?)\b|\.\.\.|\u2026", re.I)
 WHOLE = "not split into findings: "                # what a tool or test said that did not list single findings
 VERDICT = re.compile(r"assert '\w+' (?:==|in) .*'PASS'")
 REF = re.compile(r"\b([A-Z]{1,5}\d+)\b")
@@ -58,9 +58,11 @@ class Check:
     name: str
     count: dict = field(default_factory=lambda: dict(open=0, fault=0, unclear=0, other=0))
     first: dict = field(default_factory=dict)      # kind -> first messages
+    all: dict = field(default_factory=dict)        # kind -> all of them in full, for layout.json
 
     def add(self, kind, text):
         self.count[kind] += 1
+        self.all.setdefault(kind, []).append(text)
         rows = self.first.setdefault(kind, [])
         if len(rows) < 3:
             rows.append(" ".join(text.split())[:220])
@@ -77,10 +79,10 @@ class State:
         # Parts and nets on which board and schematic differ. A finding there comes from that, not from a missing track
         self.old_refs, self.old_nets = set(), set()
         for v in drc["schematic_parity"]:
-            text = " ".join([v["description"], *(i["description"] for i in v["items"])])
-            self.old_refs |= set(REF.findall(text))
-            if v["type"] == "net_conflict":
+            if v["type"] == "net_conflict":  # one pad on another net says nothing about the other pads of U1
                 self.old_nets |= set(re.findall(r"\(([^()]*(?:\([^()]*\))?[^()]*)\)", v["description"]))
+            else:
+                self.old_refs |= set(REF.findall(" ".join([v["description"], *(i["description"] for i in v["items"])])))
         names = {}
         for n in set(self.net.values()) | self.open:
             for text in {n, n.rsplit("/", 1)[-1]}:

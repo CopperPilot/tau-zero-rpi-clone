@@ -11,7 +11,7 @@ order, so they are sorted. Nothing else is altered after KiCad wrote it.
 Rotations: rea/tau-zero-rpi-clone.jlc-pads.json records supplier pads per part. The face of a part is taken from the board, since that file
 was written for another layout. A part without a record keeps KiCad's angle. JLCPCB publishes no rule for angles on the bottom, so NEW_DIR/
 PREVIEW.md lists every part that must not be turned, and the check fails until rea/tau-zero-rpi-clone.jlc-preview.json records that all of
-them were seen right in JLCPCB's assembly preview of exactly this CPL (tools/jlc_preview.py).
+them were seen right in JLCPCB's assembly preview of exactly this CPL and BOM (tools/jlc_preview.py).
 """
 import argparse
 from collections import Counter
@@ -433,7 +433,7 @@ def export(out, when):
         bottom_rule(cpl_path, rule)
     try:
         turned = jlc_preview.write(pcb, cpl_path, sch, out)
-        seen = jlc_preview.open_points(turned, cpl_path)
+        seen = jlc_preview.open_points(turned, cpl_path, files / f"{SLUG}-bom.csv")
     except Exception as exc:  # noqa: BLE001 - the row for the preview then fails
         seen = "K", [f"{type(exc).__name__}: {exc}"]
     parts, bom, cpl = {}, table(files / f"{SLUG}-bom.csv"), table(cpl_path)
