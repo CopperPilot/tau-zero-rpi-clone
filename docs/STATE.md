@@ -192,14 +192,14 @@ Applied on branch fab/schematic. List and reasons: [electrical/CHANGES.md](fab/e
 
 - 28 Dec 18:30: **fab/sch-5v-gate410 merged** after review: 24 of 24 board plants caught; the protection gate resolves all three converter paths on M's k14. Layout faults it shows on k14: limiter resistor tracks too long (U6 2.23 of 2.1 mm; U4 1.25, U5 1.35, U9 1.37 of 1.1), VDD_SYS short by up to 3.1 mV at 11 balls, U3 feedback margin for radio VBAT -12.5 mV. Sent to M. Open tool question: the gate's `local_routes` counts tracks but not pours, so it reports "no local route" at U8-L3 where a pour connects them.
 
-- 28 Dec 18:40: `fab/pinswap` 4fc79c5 synced to trunk (merges only if D wins). `fab/tables-6l` c9ad1e6 pushed, in review: electrical tables, start-up simulation, DDR timing budget. **R4.10 not met: 14 blockers.** Decisions of the orchestrator:
+- 28 Dec 18:33: `fab/pinswap` 4fc79c5 synced to trunk (merges only if D wins). `fab/tables-6l` c9ad1e6 pushed, in review: electrical tables, start-up simulation, DDR timing budget. **R4.10 not met: 14 blockers.** Decisions of the orchestrator:
   - Fix: one more 22 uF on VDD_CPU and on VDD_SYS (30 uF fitted, Allwinner's guide about 50), branch `fab/sch-bulk`, M reserves the room; DRAM refresh for a case above 85 C in firmware; lower the 3.3 V accessory budget to what the SY8089 can cool.
   - Being studied: USB hot-plug droop without 120 uF; SoC power bound from published measurements, throttling and heatsink; 26 MHz crystal ageing (-3 ppm by plain sum); stronger VBUS clamp.
   - Waiver drafts from identical working boards, not accepted: AVCC +/-3 %, DDC/HPD level, PMIC inductor resistance.
   - Stated limits for the owner: two 0.5 A USB devices on the ribbon connector are not supported; a short on the ribbon connector or header resets a busy board (parts are protected); PMIC factory voltages can only be measured on the first board.
   - DDR: 22 ps DQ-DQS limit stays, M lengthens DQ12 and DQ14. Byte-spread proposal 1.25 -> 4.5 mm is with the reviewer, not accepted.
 
-- 28 Dec 18:45: review of `fab/tables-6l` c9ad1e6: **byte-spread waiver REFUSED for BYTE0** (ours 4.34 mm, working reference 3.12 on the same byte): M and D must reach 3.0 mm in copper. BYTE1 (3.06, reference 6.22) can get a waiver from the final value. The DRAM-side budget covers both, but the H616's own timing and package delays are unpublished, so it cannot support a millimetre value alone. Table values are right, but 10 PASS rows rest on assumptions and become OPEN; the Wi-Fi clock wait (1 s, up to 3 s needed) goes to the firmware.
+- 28 Dec 18:37: review of `fab/tables-6l` c9ad1e6: **byte-spread waiver REFUSED for BYTE0** (ours 4.34 mm, working reference 3.12 on the same byte): M and D must reach 3.0 mm in copper. BYTE1 (3.06, reference 6.22) can get a waiver from the final value. The DRAM-side budget covers both, but the H616's own timing and package delays are unpublished, so it cannot support a millimetre value alone. Table values are right, but 10 PASS rows rest on assumptions and become OPEN; the Wi-Fi clock wait (1 s, up to 3 s needed) goes to the firmware.
 
 ## Schematic findings
 - Applied and merged: Y3 supply slowed with RW22 10k + CW27 1 uF on net WL_LPO_VCC (Epson fastest rise 1 ms/V, +3V3 gives 0.36); CW23 -> 22 uF 10 V C86295; Y3 and RE2 maker lands. Boards must re-sync these.
