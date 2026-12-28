@@ -5,8 +5,7 @@
     "limit_A": 2.6251968503937007,
     "limit_tolerance": 0.11,
     "resistor_tolerance": 0.02212,
-    "external_A": 0.56662,
-    "bus_floor_V": 4.75,
+    "external_A": 0.71043,
     "cases": [
       {
         "name": "3 W at 100 mOhm",
@@ -71,7 +70,8 @@
         "efficiency": 0.8,
         "path_ohm": 0.25
       }
-    ]
+    ],
+    "bus_floor_V": 4.605
   },
   "checklist_sha256": "f29c3cb7321ea8794eb471c4a42c8aac5f44028b252afa6abee8eab9470ad127",
   "controller_family": "h616",
@@ -458,6 +458,34 @@
       "source": "Samsung CL10A106MA8NRN section B",
       "spacing_class": "0603"
     },
+    "C50": {
+      "lcsc": "C315248",
+      "minimum_gap_mm": 0.2,
+      "size_mm": [
+        1.0,
+        0.5
+      ],
+      "max_size_mm": [
+        1.2,
+        0.7
+      ],
+      "spacing_class": "0402",
+      "source": "Samsung CL05A106MP5NUNC product page, 1.00 +/-0.20 x 0.50 +/-0.20 mm"
+    },
+    "C51": {
+      "lcsc": "C85923",
+      "size_mm": [
+        0.6,
+        0.3
+      ],
+      "max_size_mm": [
+        0.63,
+        0.33
+      ],
+      "minimum_gap_mm": 0.2,
+      "source": "Murata GRM033C71C104KE14-01A pp.1,25, reflow \u00b10.03 mm row",
+      "spacing_class": "0201"
+    },
     "CC1": {
       "lcsc": "C15525",
       "size_mm": [
@@ -529,7 +557,8 @@
       "spacing_class": "0201"
     },
     "CC7": {
-      "lcsc": "C15525",
+      "lcsc": "C315248",
+      "minimum_gap_mm": 0.2,
       "size_mm": [
         1.0,
         0.5
@@ -538,9 +567,8 @@
         1.2,
         0.7
       ],
-      "minimum_gap_mm": 0.2,
-      "source": "Samsung CL05A106MQ5NUNC p33, reflow \u00b10.20 mm",
-      "spacing_class": "0402"
+      "spacing_class": "0402",
+      "source": "Samsung CL05A106MP5NUNC product page, 1.00 +/-0.20 x 0.50 +/-0.20 mm"
     },
     "CC8": {
       "lcsc": "C85923",
@@ -773,7 +801,8 @@
       "spacing_class": "0201"
     },
     "CH2": {
-      "lcsc": "C15525",
+      "lcsc": "C315248",
+      "minimum_gap_mm": 0.2,
       "size_mm": [
         1.0,
         0.5
@@ -782,9 +811,8 @@
         1.2,
         0.7
       ],
-      "minimum_gap_mm": 0.2,
-      "source": "Samsung CL05A106MQ5NUNC p33, reflow \u00b10.20 mm",
-      "spacing_class": "0402"
+      "spacing_class": "0402",
+      "source": "Samsung CL05A106MP5NUNC product page, 1.00 +/-0.20 x 0.50 +/-0.20 mm"
     },
     "CP1": {
       "lcsc": "C96446",
@@ -1197,7 +1225,8 @@
       "spacing_class": "0201"
     },
     "CU4": {
-      "lcsc": "C15525",
+      "lcsc": "C315248",
+      "minimum_gap_mm": 0.2,
       "size_mm": [
         1.0,
         0.5
@@ -1206,9 +1235,8 @@
         1.2,
         0.7
       ],
-      "minimum_gap_mm": 0.2,
-      "source": "Samsung CL05A106MQ5NUNC p33, reflow \u00b10.20 mm",
-      "spacing_class": "0402"
+      "spacing_class": "0402",
+      "source": "Samsung CL05A106MP5NUNC product page, 1.00 +/-0.20 x 0.50 +/-0.20 mm"
     },
     "CU7": {
       "lcsc": "C85923",
@@ -1528,6 +1556,20 @@
       ],
       "minimum_gap_mm": 0.2,
       "source": "Chilisin HEI p27"
+    },
+    "L3": {
+      "lcsc": "C668312",
+      "minimum_gap_mm": 0.2,
+      "size_mm": [
+        2.0,
+        1.6
+      ],
+      "max_size_mm": [
+        2.2,
+        1.8
+      ],
+      "spacing_class": "1206",
+      "source": "Murata DFE201612E p1, +/-0.2 mm. 1206 spacing row as for the other inductors"
     },
     "LP1": {
       "lcsc": "C435392",
@@ -1853,6 +1895,62 @@
     },
     "R5": {
       "lcsc": "C106225",
+      "size_mm": [
+        0.6,
+        0.3
+      ],
+      "max_size_mm": [
+        0.63,
+        0.33
+      ],
+      "minimum_gap_mm": 0.2,
+      "source": "Yageo RC0201 body table",
+      "spacing_class": "0201"
+    },
+    "R51": {
+      "lcsc": "C852211",
+      "size_mm": [
+        0.6,
+        0.3
+      ],
+      "max_size_mm": [
+        0.63,
+        0.33
+      ],
+      "minimum_gap_mm": 0.2,
+      "source": "Yageo RT0201 dimensions and ordering pp 2,5",
+      "spacing_class": "0201"
+    },
+    "R52": {
+      "lcsc": "C273283",
+      "size_mm": [
+        0.6,
+        0.3
+      ],
+      "max_size_mm": [
+        0.63,
+        0.33
+      ],
+      "minimum_gap_mm": 0.2,
+      "source": "Yageo RC0201 body table",
+      "spacing_class": "0201"
+    },
+    "R53": {
+      "lcsc": "C106225",
+      "size_mm": [
+        0.6,
+        0.3
+      ],
+      "max_size_mm": [
+        0.63,
+        0.33
+      ],
+      "minimum_gap_mm": 0.2,
+      "source": "Yageo RC0201 body table",
+      "spacing_class": "0201"
+    },
+    "R54": {
+      "lcsc": "C155737",
       "size_mm": [
         0.6,
         0.3
@@ -2601,6 +2699,34 @@
       "spacing_class": "QFN",
       "source": "TI TUSB320LI RWB0012A, as in parts.py"
     },
+    "U8": {
+      "lcsc": "C2845237",
+      "minimum_gap_mm": 0.2,
+      "size_mm": [
+        2,
+        3
+      ],
+      "max_size_mm": [
+        2.1,
+        3.1
+      ],
+      "spacing_class": "QFN",
+      "source": "TI SLVSEU9D drawing DLA0010A, 2.0 x 3.0 +/-0.1 mm"
+    },
+    "U9": {
+      "size_mm": [
+        1.106,
+        0.706
+      ],
+      "max_size_mm": [
+        1.126,
+        0.726
+      ],
+      "minimum_gap_mm": 0.2,
+      "spacing_class": "BGA",
+      "source": "TI TPS22950 SLVSFJ2B pp 4, 21-23. YBH0006-C02 A1 bottom left, NSMD and 75 um stencil",
+      "lcsc": "C3230039"
+    },
     "UD1": {
       "lcsc": "C2940213",
       "minimum_gap_mm": 0.2,
@@ -3031,6 +3157,10 @@
         "pitch_mm": 0.15,
         "equipotential": []
       },
+      "ACC_5V": {
+        "pitch_mm": 0.15,
+        "equipotential": []
+      },
       "+3V3": {
         "pitch_mm": 0.15,
         "equipotential": []
@@ -3052,6 +3182,10 @@
         "equipotential": []
       },
       "+1V8": {
+        "pitch_mm": 0.15,
+        "equipotential": []
+      },
+      "+5V1": {
         "pitch_mm": 0.15,
         "equipotential": []
       },
@@ -3099,6 +3233,14 @@
             "HDMI1.18": 0.055,
             "RH2.1": 0.00306,
             "RH4.1": 0.00306
+          },
+          "ACC_5V": {
+            "U9.B2": -0.0165,
+            "J1.1": 0.0033,
+            "J1.12": 0.0033,
+            "J1.23": 0.0033,
+            "DP40.2": 0.0033,
+            "DP40.4": 0.0033
           },
           "+3V3": {
             "L2.2": -0.5655600000000001,
@@ -3179,26 +3321,33 @@
             "U1.H20": 0.004285714285714286,
             "U1.L14": 0.02
           },
+          "+5V1": {
+            "U8.6": -0.5831199999999999,
+            "U4.B1": 0.5055,
+            "U5.B1": 0.06112,
+            "U9.B1": 0.0165
+          },
           "+5V": {
-            "U6.6": -2.0159321,
+            "U6.6": -2.103054411111111,
             "U2.2": 0.24,
             "U2.17": 0.37,
             "U2.20": 0.36,
             "U3.4": 0.4793121000000001,
-            "U4.B1": 0.5055,
-            "U5.B1": 0.06112
+            "U8.10": 0.6537423111111109
           },
           "/Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS": {
-            "TYPEC1.A4B9": -2.0159321,
-            "U6.5": 2.0159321
+            "TYPEC1.A4B9": -2.103054411111111,
+            "U6.5": 2.103054411111111
           },
           "GND": {
-            "TYPEC1.A1B12": 2.0159321,
+            "TYPEC1.A1B12": 2.103054411111111,
             "TYPEC2.A1B12": -0.5,
             "R49.2": -0.0055,
             "HDMI1.7": -0.06112,
+            "J1.2": -0.0099,
             "U2.21": 2.5857142857142854,
             "U3.2": 0.08624789999999999,
+            "U8.8": -0.07062231111111106,
             "U1.A1": -0.053784461152882206,
             "U1.A10": -0.053784461152882206,
             "U1.A18": -0.053784461152882206,
@@ -3283,6 +3432,14 @@
             "UW1.31": -0.055,
             "UW1.33": -0.055,
             "UW1.36": -0.055,
+            "DP40.6": -0.000825,
+            "DP40.9": -0.000825,
+            "DP40.14": -0.000825,
+            "DP40.20": -0.000825,
+            "DP40.25": -0.000825,
+            "DP40.30": -0.000825,
+            "DP40.34": -0.000825,
+            "DP40.39": -0.000825,
             "TF1.6": -0.2,
             "U61.4": -0.025,
             "Y3.5": -0.00025,
@@ -3293,15 +3450,11 @@
         "budgets": [
           {
             "name": "USB host 500 mA",
-            "available_mV": 250.0,
-            "fixed_mV": 118.01394450000001,
+            "available_mV": 193.166281,
+            "fixed_mV": 27.296999999999997,
             "path": {
-              "/Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS": [
-                "TYPEC1.A4B9",
-                "U6.5"
-              ],
-              "+5V": [
-                "U6.6",
+              "+5V1": [
+                "R50.1",
                 "U4.B1"
               ],
               "/Dual USB-C Power and Data, Status LEDs/USB1_VBUS": [
@@ -3310,21 +3463,17 @@
               ],
               "GND": [
                 "TYPEC2.A1B12",
-                "TYPEC1.A1B12"
+                "R51.2"
               ]
             }
           },
           {
             "name": "HDMI 55 mA",
-            "available_mV": 200.00000000000017,
-            "fixed_mV": 94.0174245,
+            "available_mV": 143.166281,
+            "fixed_mV": 3.30048,
             "path": {
-              "/Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS": [
-                "TYPEC1.A4B9",
-                "U6.5"
-              ],
-              "+5V": [
-                "U6.6",
+              "+5V1": [
+                "R50.1",
                 "U5.B1"
               ],
               "/Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/HDMI_5V": [
@@ -3333,6 +3482,215 @@
               ],
               "GND": [
                 "HDMI1.7",
+                "R51.2"
+              ]
+            }
+          },
+          {
+            "name": "ACC_5V beside TYPEC2",
+            "available_mV": 193.166281,
+            "fixed_mV": 0.891,
+            "path": {
+              "+5V1": [
+                "R50.1",
+                "U9.B1"
+              ],
+              "ACC_5V": [
+                "U9.B2",
+                "J1.1"
+              ],
+              "GND": [
+                "J1.2",
+                "R51.2"
+              ]
+            }
+          },
+          {
+            "name": "5 V J1.1",
+            "available_mV": 86.066281,
+            "fixed_mV": 0.0,
+            "path": {
+              "+5V1": [
+                "R50.1",
+                "U9.B1"
+              ],
+              "ACC_5V": [
+                "U9.B2",
+                "J1.1"
+              ],
+              "GND": [
+                "J1.2",
+                "R51.2"
+              ]
+            }
+          },
+          {
+            "name": "5 V J1.12",
+            "available_mV": 86.066281,
+            "fixed_mV": 0.0,
+            "path": {
+              "+5V1": [
+                "R50.1",
+                "U9.B1"
+              ],
+              "ACC_5V": [
+                "U9.B2",
+                "J1.12"
+              ],
+              "GND": [
+                "J1.2",
+                "R51.2"
+              ]
+            }
+          },
+          {
+            "name": "5 V J1.23",
+            "available_mV": 86.066281,
+            "fixed_mV": 0.0,
+            "path": {
+              "+5V1": [
+                "R50.1",
+                "U9.B1"
+              ],
+              "ACC_5V": [
+                "U9.B2",
+                "J1.23"
+              ],
+              "GND": [
+                "J1.2",
+                "R51.2"
+              ]
+            }
+          },
+          {
+            "name": "5 V DP40.2",
+            "available_mV": 86.066281,
+            "fixed_mV": 0.0,
+            "path": {
+              "+5V1": [
+                "R50.1",
+                "U9.B1"
+              ],
+              "ACC_5V": [
+                "U9.B2",
+                "DP40.2"
+              ],
+              "GND": [
+                "DP40.6",
+                "R51.2"
+              ]
+            }
+          },
+          {
+            "name": "5 V DP40.4",
+            "available_mV": 86.066281,
+            "fixed_mV": 0.0,
+            "path": {
+              "+5V1": [
+                "R50.1",
+                "U9.B1"
+              ],
+              "ACC_5V": [
+                "U9.B2",
+                "DP40.4"
+              ],
+              "GND": [
+                "DP40.6",
+                "R51.2"
+              ]
+            }
+          },
+          {
+            "name": "5 V U2.2",
+            "available_mV": 1672.903855,
+            "fixed_mV": 147.21380877777779,
+            "path": {
+              "/Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS": [
+                "TYPEC1.A4B9",
+                "U6.5"
+              ],
+              "+5V": [
+                "U6.6",
+                "U2.2"
+              ],
+              "GND": [
+                "U2.21",
+                "TYPEC1.A1B12"
+              ]
+            }
+          },
+          {
+            "name": "5 V U2.17",
+            "available_mV": 1672.903855,
+            "fixed_mV": 147.21380877777779,
+            "path": {
+              "/Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS": [
+                "TYPEC1.A4B9",
+                "U6.5"
+              ],
+              "+5V": [
+                "U6.6",
+                "U2.17"
+              ],
+              "GND": [
+                "U2.21",
+                "TYPEC1.A1B12"
+              ]
+            }
+          },
+          {
+            "name": "5 V U2.20",
+            "available_mV": 1672.903855,
+            "fixed_mV": 147.21380877777779,
+            "path": {
+              "/Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS": [
+                "TYPEC1.A4B9",
+                "U6.5"
+              ],
+              "+5V": [
+                "U6.6",
+                "U2.20"
+              ],
+              "GND": [
+                "U2.21",
+                "TYPEC1.A1B12"
+              ]
+            }
+          },
+          {
+            "name": "5 V U3.4",
+            "available_mV": 1944.920742,
+            "fixed_mV": 147.21380877777779,
+            "path": {
+              "/Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS": [
+                "TYPEC1.A4B9",
+                "U6.5"
+              ],
+              "+5V": [
+                "U6.6",
+                "U3.4"
+              ],
+              "GND": [
+                "U3.2",
+                "TYPEC1.A1B12"
+              ]
+            }
+          },
+          {
+            "name": "U8 start",
+            "available_mV": 466.962323,
+            "fixed_mV": 147.21380877777779,
+            "path": {
+              "/Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS": [
+                "TYPEC1.A4B9",
+                "U6.5"
+              ],
+              "+5V": [
+                "U6.6",
+                "U8.10"
+              ],
+              "GND": [
+                "U8.8",
                 "TYPEC1.A1B12"
               ]
             }
@@ -4308,6 +4666,7 @@
       "parts": {
         "C12": "C85923",
         "C42": "C85923",
+        "C51": "C85923",
         "CC2": "C85923",
         "CC4": "C85923",
         "CC5": "C85923",
@@ -4405,10 +4764,11 @@
         "C11": "C15525",
         "C16": "C15525",
         "C17": "C15525",
+        "C50": "C315248",
         "CC1": "C15525",
-        "CC7": "C15525",
+        "CC7": "C315248",
         "CD1": "C15525",
-        "CH2": "C15525",
+        "CH2": "C315248",
         "CP10": "C15525",
         "CP2": "C15525",
         "CP3": "C15525",
@@ -4418,7 +4778,7 @@
         "CP8": "C15525",
         "CS4": "C15525",
         "CS6": "C15525",
-        "CU4": "C15525"
+        "CU4": "C315248"
       }
     },
     "Samsung CL10 020 10u": {
@@ -4679,7 +5039,8 @@
       "bottom_refs": "any",
       "parts": {
         "U4": "C3230039",
-        "U5": "C3230039"
+        "U5": "C3230039",
+        "U9": "C3230039"
       }
     },
     "Yageo RC0201": {
@@ -4774,7 +5135,10 @@
         "RW3": "C106225",
         "RW4": "C106225",
         "RW5": "C106225",
-        "RW9": "C106225"
+        "RW9": "C106225",
+        "R52": "C273283",
+        "R53": "C106225",
+        "R54": "C155737"
       }
     },
     "Yageo RT0201": {
@@ -4805,7 +5169,8 @@
       },
       "bottom_refs": "any",
       "parts": {
-        "R41": "C852211"
+        "R41": "C852211",
+        "R51": "C852211"
       }
     },
     "Yageo RT0402": {
@@ -4836,7 +5201,8 @@
       },
       "bottom_refs": "any",
       "parts": {
-        "R40": "C852795"
+        "R40": "C852795",
+        "R50": "C852949"
       }
     },
     "Epson TG-3541CE": {
@@ -7602,6 +7968,182 @@
       "coincident_pins": {
         "8": "3"
       }
+    },
+    "TI TPS63802 DLA0010A": {
+      "source": "TI TPS63802 SLVSEU9D, drawing DLA0010A 4223750/D: land pattern and stencil examples. Pad 8 has one paste window of the same 83 % area, TI draws two",
+      "sha256": "be07deca1231c5493957bc64c2dc1cad5543bff330e49ae41caf3286fd80dca6",
+      "basis": "recommendation",
+      "parts": {
+        "U8": "C2845237"
+      },
+      "lands": {
+        "1": {
+          "at": [
+            -0.9,
+            -1.0
+          ],
+          "size": [
+            0.6,
+            0.25
+          ],
+          "shape": "roundrect",
+          "corner_ratio": 0.2
+        },
+        "2": {
+          "at": [
+            -0.9,
+            -0.5
+          ],
+          "size": [
+            0.6,
+            0.25
+          ],
+          "shape": "roundrect",
+          "corner_ratio": 0.2
+        },
+        "3": {
+          "at": [
+            -0.9,
+            0.0
+          ],
+          "size": [
+            0.6,
+            0.25
+          ],
+          "shape": "roundrect",
+          "corner_ratio": 0.2
+        },
+        "4": {
+          "at": [
+            -0.9,
+            0.5
+          ],
+          "size": [
+            0.6,
+            0.25
+          ],
+          "shape": "roundrect",
+          "corner_ratio": 0.2
+        },
+        "5": {
+          "at": [
+            -0.9,
+            1.0
+          ],
+          "size": [
+            0.6,
+            0.25
+          ],
+          "shape": "roundrect",
+          "corner_ratio": 0.2
+        },
+        "10": {
+          "at": [
+            0.75,
+            -1
+          ],
+          "size": [
+            0.9,
+            0.25
+          ],
+          "shape": "roundrect",
+          "corner_ratio": 0.2
+        },
+        "9": {
+          "at": [
+            0.75,
+            -0.5
+          ],
+          "size": [
+            0.9,
+            0.25
+          ],
+          "shape": "roundrect",
+          "corner_ratio": 0.2
+        },
+        "8": {
+          "at": [
+            0.55,
+            0
+          ],
+          "size": [
+            1.3,
+            0.25
+          ],
+          "shape": "roundrect",
+          "corner_ratio": 0.2
+        },
+        "7": {
+          "at": [
+            0.75,
+            0.5
+          ],
+          "size": [
+            0.9,
+            0.25
+          ],
+          "shape": "roundrect",
+          "corner_ratio": 0.2
+        },
+        "6": {
+          "at": [
+            0.75,
+            1
+          ],
+          "size": [
+            0.9,
+            0.25
+          ],
+          "shape": "roundrect",
+          "corner_ratio": 0.2
+        }
+      },
+      "separate_paste": {
+        "8": {
+          "at": [
+            0.55,
+            0
+          ],
+          "size": [
+            1.08,
+            0.25
+          ],
+          "shape": "roundrect",
+          "corner_ratio": 0.2
+        }
+      },
+      "bottom_refs": "any"
+    },
+    "Murata DFE201612E": {
+      "source": "Murata specification J(E)TE243A-0006D-01 p5, recommended PCB pattern: 2.4 mm overall, 0.8 mm gap, 1.8 mm wide. The one-page leaflet m_dfe201612e shows 2.0 / 0.9 / 1.6 mm, which leaves no toe. https://search.murata.co.jp/Ceramy/image/img/P02/J(E)TE243A-0006.pdf",
+      "sha256": "6fbbdccedc9f58904a3e60d7e9c0e33917a03b7dd0d96716821988e89e4fb8ad",
+      "basis": "recommendation",
+      "parts": {
+        "L3": "C668312"
+      },
+      "lands": {
+        "1": {
+          "at": [
+            -0.8,
+            0
+          ],
+          "size": [
+            0.8,
+            1.8
+          ]
+        },
+        "2": {
+          "at": [
+            0.8,
+            0
+          ],
+          "size": [
+            0.8,
+            1.8
+          ]
+        }
+      },
+      "bottom_refs": "any"
     }
   },
   "pin_tables": {
@@ -8640,7 +9182,7 @@
         "B1": {
           "name": "VIN",
           "kind": "power_in",
-          "net": "+5V"
+          "net": "+5V1"
         },
         "B2": {
           "name": "VOUT",
@@ -8678,7 +9220,7 @@
         "B1": {
           "name": "VIN",
           "kind": "power_in",
-          "net": "+5V"
+          "net": "+5V1"
         },
         "B2": {
           "name": "VOUT",
@@ -8694,6 +9236,44 @@
           "name": "ILIM",
           "kind": "passive",
           "net": "Net-(U5-ILIM)"
+        }
+      }
+    },
+    "U9": {
+      "source": "TI TPS22950 SLVSFJ2B pp 4, 17 and 21\u201323 YBH0006-C02. https://www.ti.com/lit/ds/symlink/tps22950.pdf",
+      "sha256": "e0f4f5766ba30309af96287e20345b34b38986da59bb0e644bf5401e009c0c66",
+      "lcsc": "C3230039",
+      "mpn": "TPS22950YBHR",
+      "pins": {
+        "A1": {
+          "name": "ON",
+          "kind": "input",
+          "net": "+5V1"
+        },
+        "A2": {
+          "name": "~{FLT}",
+          "kind": "open_collector",
+          "net": null
+        },
+        "B1": {
+          "name": "VIN",
+          "kind": "power_in",
+          "net": "+5V1"
+        },
+        "B2": {
+          "name": "VOUT",
+          "kind": "power_out",
+          "net": "ACC_5V"
+        },
+        "C1": {
+          "name": "GND",
+          "kind": "power_in",
+          "net": "GND"
+        },
+        "C2": {
+          "name": "ILIM",
+          "kind": "passive",
+          "net": "Net-(U9-ILIM)"
         }
       }
     },
@@ -9380,6 +9960,82 @@
           "net": null
         }
       }
+    },
+    "U8": {
+      "source": "TI TPS63802 SLVSEU9D p4 Table 7-1. https://www.ti.com/lit/ds/symlink/tps63802.pdf",
+      "sha256": "be07deca1231c5493957bc64c2dc1cad5543bff330e49ae41caf3286fd80dca6",
+      "lcsc": "C2845237",
+      "mpn": "TPS63802DLAR",
+      "pins": {
+        "1": {
+          "name": "EN",
+          "kind": "input",
+          "net": "Net-(U8-EN)"
+        },
+        "2": {
+          "name": "MODE",
+          "kind": "input",
+          "net": "GND"
+        },
+        "3": {
+          "name": "AGND",
+          "kind": "power_in",
+          "net": "GND"
+        },
+        "4": {
+          "name": "FB",
+          "kind": "input",
+          "net": "Net-(U8-FB)"
+        },
+        "5": {
+          "name": "PG",
+          "kind": "open_collector",
+          "net": null
+        },
+        "6": {
+          "name": "VOUT",
+          "kind": "power_out",
+          "net": "+5V1"
+        },
+        "7": {
+          "name": "L2",
+          "kind": "passive",
+          "net": "Net-(U8-L2)"
+        },
+        "8": {
+          "name": "GND",
+          "kind": "power_in",
+          "net": "GND"
+        },
+        "9": {
+          "name": "L1",
+          "kind": "passive",
+          "net": "Net-(U8-L1)"
+        },
+        "10": {
+          "name": "VIN",
+          "kind": "power_in",
+          "net": "+5V"
+        }
+      }
+    },
+    "L3": {
+      "source": "Murata DFE201612E p1. Nonpolar inductor. Pin 1 on L1 by design. https://www.murata.com/~/media/webrenewal/products/inductor/chip/tokoproducts/wirewoundmetalalloychiptype/m_dfe201612e.ashx",
+      "sha256": "940173b5c4ec3103b1e3f9d50586264b608c08e0172314bf48b950e77be9b0ac",
+      "lcsc": "C668312",
+      "mpn": "DFE201612E-R47M=P2",
+      "pins": {
+        "1": {
+          "name": "1",
+          "kind": "passive",
+          "net": "Net-(U8-L1)"
+        },
+        "2": {
+          "name": "2",
+          "kind": "passive",
+          "net": "Net-(U8-L2)"
+        }
+      }
     }
   },
   "package_keepouts": {
@@ -9661,12 +10317,12 @@
           ]
         ]
       },
-      "C15525": {
-        "source": "Samsung CL05A106MQ5NUNC chart 3 at 1 kHz and 0.5 Vrms. Retentions approximated down from the plotted curve.",
+      "C315248": {
+        "source": "Samsung CL05A106MP5NUNC typical DC bias data, product.samsungsem.com/mlcc/CL05A106MP5NUN.do, 0.5 Vrms at 1 kHz. Retention rounded down.",
         "basis": "typical",
-        "mpn": "CL05A106MQ5NUNC",
-        "sha256": "b0b18958cb9ba2629b0f2dd2b963846d96fcfb94a36f9ba5e5c107d906156210",
-        "rated_V": 6.3,
+        "sha256": "ded4cd0569c1fc6205746731bcb1eba1f67c5d3a3d3c01c7c7c9a2631f771430",
+        "mpn": "CL05A106MP5NUNC",
+        "rated_V": 10,
         "nominal_uF": 10,
         "tolerance": 0.2,
         "bias": [
@@ -9676,23 +10332,23 @@
           ],
           [
             1,
-            0.855
+            0.85
           ],
           [
             2,
-            0.6
+            0.585
           ],
           [
             3,
-            0.43
+            0.415
           ],
           [
             4,
-            0.32
+            0.305
           ],
           [
             5,
-            0.245
+            0.235
           ],
           [
             5.3,
@@ -9703,8 +10359,12 @@
             0.19
           ],
           [
-            6.3,
-            0.18
+            8,
+            0.13
+          ],
+          [
+            10,
+            0.095
           ]
         ]
       }
@@ -9788,12 +10448,12 @@
       },
       "CC7": {
         "source": "Local target from TI SLVSFJ2B 10.3 typical 1 uF input example. Screen after estimated bias loss.",
-        "lcsc": "C15525",
+        "lcsc": "C315248",
         "electrodes": [
           "1",
           "2"
         ],
-        "minimum_rating_V": 6.3,
+        "minimum_rating_V": 10,
         "max_tolerance": 0.2,
         "nominal_uF": 10,
         "bias_V": 5.3,
@@ -9815,7 +10475,7 @@
           }
         },
         "nets": [
-          "+5V",
+          "+5V1",
           "GND"
         ],
         "anchors": [
@@ -9823,14 +10483,14 @@
           "U5.C1"
         ]
       },
-      "CU4": {
+      "C50": {
         "source": "Local target from TI SLVSFJ2B 10.3 typical 1 uF input example. Screen after estimated bias loss.",
-        "lcsc": "C15525",
+        "lcsc": "C315248",
         "electrodes": [
           "1",
           "2"
         ],
-        "minimum_rating_V": 6.3,
+        "minimum_rating_V": 10,
         "max_tolerance": 0.2,
         "nominal_uF": 10,
         "bias_V": 5.3,
@@ -9852,12 +10512,239 @@
           }
         },
         "nets": [
-          "+5V",
+          "+5V1",
+          "GND"
+        ],
+        "anchors": [
+          "U9.B1",
+          "U9.C1"
+        ]
+      },
+      "CU4": {
+        "source": "Local target from TI SLVSFJ2B 10.3 typical 1 uF input example. Screen after estimated bias loss.",
+        "lcsc": "C315248",
+        "electrodes": [
+          "1",
+          "2"
+        ],
+        "minimum_rating_V": 10,
+        "max_tolerance": 0.2,
+        "nominal_uF": 10,
+        "bias_V": 5.3,
+        "minimum_uF": 1.0,
+        "conditions": {
+          "bounded": {
+            "role": "required",
+            "thermal": 0.15,
+            "aging": 0.05,
+            "signal": 0.2,
+            "notes": "Illustrative independent losses for X5R, aging and low ripple amplitude. Typical curves only."
+          },
+          "stress": {
+            "role": "sensitivity",
+            "thermal": 0.15,
+            "aging": 0.1,
+            "signal": 0.3,
+            "notes": "Stress extra aging and lower excitation. No vendor lower bound."
+          }
+        },
+        "nets": [
+          "+5V1",
           "GND"
         ],
         "anchors": [
           "U4.B1",
           "U4.C1"
+        ]
+      },
+      "C45": {
+        "source": "TI TPS63802 SLVSEU9D p5, effective capacitance, shared by the capacitors of the rail",
+        "lcsc": "C86295",
+        "electrodes": [
+          "1",
+          "2"
+        ],
+        "minimum_rating_V": 10,
+        "max_tolerance": 0.2,
+        "nominal_uF": 22,
+        "bias_V": 5.25,
+        "minimum_uF": 2.0,
+        "max_zero_bias_uF": null,
+        "conditions": {
+          "bounded": {
+            "role": "required",
+            "thermal": 0.15,
+            "aging": 0.05,
+            "signal": 0.35,
+            "notes": "Illustrative independent losses for X5R, aging and low ripple amplitude. Typical curves only."
+          },
+          "stress": {
+            "role": "sensitivity",
+            "thermal": 0.15,
+            "aging": 0.1,
+            "signal": 0.45,
+            "notes": "Stress extra aging and lower excitation. No vendor lower bound."
+          }
+        },
+        "nets": [
+          "+5V",
+          "GND"
+        ],
+        "anchors": [
+          "U8.10",
+          "U8.8"
+        ]
+      },
+      "C48": {
+        "source": "TI TPS63802 SLVSEU9D p5, effective capacitance, shared by the capacitors of the rail",
+        "lcsc": "C86295",
+        "electrodes": [
+          "1",
+          "2"
+        ],
+        "minimum_rating_V": 10,
+        "max_tolerance": 0.2,
+        "nominal_uF": 22,
+        "bias_V": 5.25,
+        "minimum_uF": 2.0,
+        "max_zero_bias_uF": null,
+        "conditions": {
+          "bounded": {
+            "role": "required",
+            "thermal": 0.15,
+            "aging": 0.05,
+            "signal": 0.35,
+            "notes": "Illustrative independent losses for X5R, aging and low ripple amplitude. Typical curves only."
+          },
+          "stress": {
+            "role": "sensitivity",
+            "thermal": 0.15,
+            "aging": 0.1,
+            "signal": 0.45,
+            "notes": "Stress extra aging and lower excitation. No vendor lower bound."
+          }
+        },
+        "nets": [
+          "+5V",
+          "GND"
+        ],
+        "anchors": [
+          "U8.10",
+          "U8.8"
+        ]
+      },
+      "C46": {
+        "source": "TI TPS63802 SLVSEU9D p5, effective capacitance, shared by the capacitors of the rail",
+        "lcsc": "C86295",
+        "electrodes": [
+          "1",
+          "2"
+        ],
+        "minimum_rating_V": 10,
+        "max_tolerance": 0.2,
+        "nominal_uF": 22,
+        "bias_V": 5.25,
+        "minimum_uF": 2.4,
+        "max_zero_bias_uF": null,
+        "conditions": {
+          "bounded": {
+            "role": "required",
+            "thermal": 0.15,
+            "aging": 0.05,
+            "signal": 0.35,
+            "notes": "Illustrative independent losses for X5R, aging and low ripple amplitude. Typical curves only."
+          },
+          "stress": {
+            "role": "sensitivity",
+            "thermal": 0.15,
+            "aging": 0.1,
+            "signal": 0.45,
+            "notes": "Stress extra aging and lower excitation. No vendor lower bound."
+          }
+        },
+        "nets": [
+          "+5V1",
+          "GND"
+        ],
+        "anchors": [
+          "U8.6",
+          "U8.8"
+        ]
+      },
+      "C47": {
+        "source": "TI TPS63802 SLVSEU9D p5, effective capacitance, shared by the capacitors of the rail",
+        "lcsc": "C86295",
+        "electrodes": [
+          "1",
+          "2"
+        ],
+        "minimum_rating_V": 10,
+        "max_tolerance": 0.2,
+        "nominal_uF": 22,
+        "bias_V": 5.25,
+        "minimum_uF": 2.4,
+        "max_zero_bias_uF": null,
+        "conditions": {
+          "bounded": {
+            "role": "required",
+            "thermal": 0.15,
+            "aging": 0.05,
+            "signal": 0.35,
+            "notes": "Illustrative independent losses for X5R, aging and low ripple amplitude. Typical curves only."
+          },
+          "stress": {
+            "role": "sensitivity",
+            "thermal": 0.15,
+            "aging": 0.1,
+            "signal": 0.45,
+            "notes": "Stress extra aging and lower excitation. No vendor lower bound."
+          }
+        },
+        "nets": [
+          "+5V1",
+          "GND"
+        ],
+        "anchors": [
+          "U8.6",
+          "U8.8"
+        ]
+      },
+      "C49": {
+        "source": "TI TPS63802 SLVSEU9D p5, effective capacitance, shared by the capacitors of the rail",
+        "lcsc": "C86295",
+        "electrodes": [
+          "1",
+          "2"
+        ],
+        "minimum_rating_V": 10,
+        "max_tolerance": 0.2,
+        "nominal_uF": 22,
+        "bias_V": 5.25,
+        "minimum_uF": 2.4,
+        "max_zero_bias_uF": null,
+        "conditions": {
+          "bounded": {
+            "role": "required",
+            "thermal": 0.15,
+            "aging": 0.05,
+            "signal": 0.35,
+            "notes": "Illustrative independent losses for X5R, aging and low ripple amplitude. Typical curves only."
+          },
+          "stress": {
+            "role": "sensitivity",
+            "thermal": 0.15,
+            "aging": 0.1,
+            "signal": 0.45,
+            "notes": "Stress extra aging and lower excitation. No vendor lower bound."
+          }
+        },
+        "nets": [
+          "+5V1",
+          "GND"
+        ],
+        "anchors": [
+          "U8.6",
+          "U8.8"
         ]
       }
     }
@@ -10089,6 +10976,84 @@
           "source": "At RW22: 1.6 V at Y3 (Epson TG-3541CE rev 3.0 p4) plus 0.75 V in RW22 at 46 uA load and the 95 uA compensation peak"
         }
       }
+    },
+    "U8": {
+      "source": "TI TPS63802 SLVSEU9D pp 6, 7 and 23",
+      "regulator_lcsc": "C2845237",
+      "regulator_mpn": "TPS63802DLAR",
+      "fb": "U8.4",
+      "ground": "U8.3",
+      "assumptions": "Reference: 1 % in PWM, less typical line and load regulation at the low end, plus the light-load rise of PFM (Fig 10-12) at the high end. DC only.",
+      "output_net": "+5V1",
+      "ground_net": "GND",
+      "reference_V": [
+        0.49302,
+        0.512575
+      ],
+      "bias_nA": [
+        -100,
+        100
+      ],
+      "max_delta_K": 60,
+      "upper": {
+        "lcsc": "C852949",
+        "mpn": "RT0402BRD0790K9L",
+        "outside": "R50.1",
+        "junction": "R50.2",
+        "ohm": 90900,
+        "tolerance": 0.001,
+        "tcr_ppm_K": 25
+      },
+      "lower": {
+        "lcsc": "C852211",
+        "mpn": "RT0201BRD0710KL",
+        "outside": "R51.2",
+        "junction": "R51.1",
+        "ohm": 10000,
+        "tolerance": 0.001,
+        "tcr_ppm_K": 25
+      },
+      "loads": {
+        "USB switch": {
+          "lcsc": "C3230039",
+          "contacts": [
+            "U4.B1",
+            "U4.C1"
+          ],
+          "limits_V": [
+            4.778,
+            5.25
+          ],
+          "reserve_mV": 30,
+          "source": "V at the input of the switch: the floor of the port plus 54 mOhm in the switch (TI SLVSFJ2B). USB 2.0 section 7.2.1, 4.75 to 5.25 V"
+        },
+        "HDMI switch": {
+          "lcsc": "C3230039",
+          "contacts": [
+            "U5.B1",
+            "U5.C1"
+          ],
+          "limits_V": [
+            4.804,
+            5.3
+          ],
+          "reserve_mV": 30,
+          "source": "V at the input of the switch: the floor of the port plus 54 mOhm in the switch (TI SLVSFJ2B). HDMI 1.3 Table 4-22, 4.8 to 5.3 V"
+        },
+        "Accessory switch": {
+          "lcsc": "C3230039",
+          "contacts": [
+            "U9.B1",
+            "U9.C1"
+          ],
+          "limits_V": [
+            4.858,
+            5.25
+          ],
+          "reserve_mV": 30,
+          "source": "V at the input of the switch: the floor of the port plus 54 mOhm in the switch (TI SLVSFJ2B). USB 2.0 section 7.2.1, 4.75 to 5.25 V, for the host ports on J1 and the header, less the drop of 0.52 A"
+        }
+      }
     }
   },
   "protection": {
@@ -10179,8 +11144,8 @@
         "max_vias": 0,
         "local": {
           "U4.B1": {
-            "lcsc": "C15525",
-            "mpn": "CL05A106MQ5NUNC",
+            "lcsc": "C315248",
+            "mpn": "CL05A106MP5NUNC",
             "hot": "CU4.1",
             "cold": "CU4.2",
             "min_nominal_uF": 1,
@@ -10233,8 +11198,8 @@
         "max_vias": 0,
         "local": {
           "U5.B1": {
-            "lcsc": "C15525",
-            "mpn": "CL05A106MQ5NUNC",
+            "lcsc": "C315248",
+            "mpn": "CL05A106MP5NUNC",
             "hot": "CC7.1",
             "cold": "CC7.2",
             "min_nominal_uF": 1,
@@ -10250,6 +11215,61 @@
           }
         },
         "ceiling_A": 0.5
+      },
+      "U9": {
+        "lcsc": "C3230039",
+        "mpn": "TPS22950YBHR",
+        "source": "TI SLVSFJ2B sections 7.5 and 9.3.3 Eq 1, 10.3, 10.4",
+        "assumptions": "Use \u00b127% as an engineering envelope around the fit at intermediate resistor values. Apply the 5 V 200 mA 125 C maximum at the allocated branch current. Bypass thresholds are nominal design targets. Check derating separately. Ceiling: three contacts of J1 at 0.4 A. The switch also feeds DP40.2 and DP40.4.",
+        "vin": "U9.B1",
+        "vout": "U9.B2",
+        "ground": "U9.C1",
+        "control": {
+          "U9.A1": "+5V1"
+        },
+        "unused": [
+          "U9.A2"
+        ],
+        "ilim": "U9.C2",
+        "resistor": {
+          "lcsc": "C155737",
+          "mpn": "RC0201FR-071K5L",
+          "junction": "R54.1",
+          "outside": "R54.2",
+          "ohm": 1500,
+          "tolerance": 0.01,
+          "tcr_ppm_K": 200
+        },
+        "delta_K": 60,
+        "gain_A": 1.18,
+        "exponent": 1.072,
+        "error_fraction": 0.27,
+        "domain_kohm": [
+          0.61,
+          19.2
+        ],
+        "ron_mohm": 54,
+        "max_track_mm": 1.1,
+        "max_vias": 0,
+        "local": {
+          "U9.B1": {
+            "lcsc": "C315248",
+            "mpn": "CL05A106MP5NUNC",
+            "hot": "C50.1",
+            "cold": "C50.2",
+            "min_nominal_uF": 1,
+            "max_mm": 2.5
+          },
+          "U9.B2": {
+            "lcsc": "C85923",
+            "mpn": "GRM033C71C104KE14D",
+            "hot": "C51.1",
+            "cold": "C51.2",
+            "min_nominal_uF": 0.1,
+            "max_mm": 2
+          }
+        },
+        "ceiling_A": 1.2
       }
     },
     "paths": {
@@ -10286,6 +11306,26 @@
         "connector": {
           "lcsc": "C2682170",
           "mpn": "A71-05H4-111N1"
+        }
+      },
+      "ACC_5V beside TYPEC2": {
+        "chain": [
+          "U6",
+          "U9"
+        ],
+        "output_pin": "J1.1",
+        "return_pin": "J1.2",
+        "loads_A": {
+          "J1.1": 0.0033,
+          "J1.12": 0.0033,
+          "J1.23": 0.0033,
+          "DP40.2": 0.0033,
+          "DP40.4": 0.0033
+        },
+        "min_V": 4.75,
+        "connector": {
+          "lcsc": "C5362158",
+          "mpn": "05A20L24P"
         }
       }
     }
@@ -10377,7 +11417,7 @@
         "U4.B1",
         "CU4.1"
       ],
-      "net": "+5V",
+      "net": "+5V1",
       "basis": "Engineering limit on explicit copper including barrels. TI TPS22950 sections 10.3 and 10.4 call for short, local connections.",
       "max_mm": 1.5
     },
@@ -10506,6 +11546,132 @@
       "net": "+1V35_VCC_DRAM",
       "basis": "AXP313A switch or feedback to Murata inductor. Six-layer routing regression budget including barrels, without an electrical signoff claim.",
       "max_mm": 2.3
+    },
+    "U8.10-C45.1": {
+      "pads": [
+        "U8.10",
+        "C45.1"
+      ],
+      "net": "+5V",
+      "basis": "Engineering limit on explicit copper including barrels, as at U3. TI SLVSEU9D section 12.1 calls for input and output capacitors as close as possible and short tracks.",
+      "max_mm": 1.5
+    },
+    "U8.6-C46.1": {
+      "pads": [
+        "U8.6",
+        "C46.1"
+      ],
+      "net": "+5V1",
+      "basis": "Engineering limit on explicit copper including barrels, as at U3. TI SLVSEU9D section 12.1 calls for input and output capacitors as close as possible and short tracks.",
+      "max_mm": 1.5
+    },
+    "U8.10-C48.1": {
+      "pads": [
+        "U8.10",
+        "C48.1"
+      ],
+      "net": "+5V",
+      "basis": "Engineering limit on explicit copper including barrels: 1.5 mm as for the first capacitor of the rail, and 1.5 mm, the width of an 0603 courtyard, for each capacitor nearer to the pin. TI SLVSEU9D section 12.1 asks for as close as possible and gives no number.",
+      "max_mm": 3.0
+    },
+    "U8.6-C47.1": {
+      "pads": [
+        "U8.6",
+        "C47.1"
+      ],
+      "net": "+5V1",
+      "basis": "Engineering limit on explicit copper including barrels: 1.5 mm as for the first capacitor of the rail, and 1.5 mm, the width of an 0603 courtyard, for each capacitor nearer to the pin. TI SLVSEU9D section 12.1 asks for as close as possible and gives no number.",
+      "max_mm": 3.0
+    },
+    "U8.6-C49.1": {
+      "pads": [
+        "U8.6",
+        "C49.1"
+      ],
+      "net": "+5V1",
+      "basis": "Engineering limit on explicit copper including barrels: 1.5 mm as for the first capacitor of the rail, and 1.5 mm, the width of an 0603 courtyard, for each capacitor nearer to the pin. TI SLVSEU9D section 12.1 asks for as close as possible and gives no number.",
+      "max_mm": 4.5
+    },
+    "U8.9-L3.1": {
+      "pads": [
+        "U8.9",
+        "L3.1"
+      ],
+      "net": "Net-(U8-L1)",
+      "basis": "Engineering limit on explicit copper including barrels, as at U3. TI SLVSEU9D section 12.1 calls for input and output capacitors as close as possible and short tracks.",
+      "max_mm": 3.25
+    },
+    "U8.7-L3.2": {
+      "pads": [
+        "U8.7",
+        "L3.2"
+      ],
+      "net": "Net-(U8-L2)",
+      "basis": "Engineering limit on explicit copper including barrels, as at U3. TI SLVSEU9D section 12.1 calls for input and output capacitors as close as possible and short tracks.",
+      "max_mm": 3.25
+    },
+    "U8.4-R50.2": {
+      "pads": [
+        "U8.4",
+        "R50.2"
+      ],
+      "net": "Net-(U8-FB)",
+      "basis": "Engineering limit on explicit copper including barrels, as at U3. TI SLVSEU9D section 12.1 calls for input and output capacitors as close as possible and short tracks.",
+      "max_mm": 1.5
+    },
+    "U8.4-R51.1": {
+      "pads": [
+        "U8.4",
+        "R51.1"
+      ],
+      "net": "Net-(U8-FB)",
+      "basis": "Engineering limit on explicit copper including barrels, as at U3. TI SLVSEU9D section 12.1 calls for input and output capacitors as close as possible and short tracks.",
+      "max_mm": 3
+    },
+    "U9.C2-R54.1": {
+      "pads": [
+        "U9.C2",
+        "R54.1"
+      ],
+      "net": "Net-(U9-ILIM)",
+      "basis": "Engineering limit on explicit copper including barrels. TI TPS22950 sections 10.3 and 10.4 call for short, local connections.",
+      "max_mm": 1.1
+    },
+    "U9.C1-R54.2": {
+      "pads": [
+        "U9.C1",
+        "R54.2"
+      ],
+      "net": "GND",
+      "basis": "Engineering limit on explicit copper including barrels. TI TPS22950 sections 10.3 and 10.4 call for short, local connections.",
+      "max_mm": 1.5
+    },
+    "U9.B1-C50.1": {
+      "pads": [
+        "U9.B1",
+        "C50.1"
+      ],
+      "net": "+5V1",
+      "basis": "Engineering limit on explicit copper including barrels. TI TPS22950 sections 10.3 and 10.4 call for short, local connections.",
+      "max_mm": 1.5
+    },
+    "U9.C1-C50.2": {
+      "pads": [
+        "U9.C1",
+        "C50.2"
+      ],
+      "net": "GND",
+      "basis": "Engineering limit on explicit copper including barrels. TI TPS22950 sections 10.3 and 10.4 call for short, local connections.",
+      "max_mm": 1.5
+    },
+    "U9.B2-C51.1": {
+      "pads": [
+        "U9.B2",
+        "C51.1"
+      ],
+      "net": "ACC_5V",
+      "basis": "Engineering limit on explicit copper including barrels. TI TPS22950 sections 10.3 and 10.4 call for short, local connections.",
+      "max_mm": 2
     }
   },
   "clamps": {

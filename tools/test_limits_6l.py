@@ -17,23 +17,38 @@ CFG = json.loads(make_critical.OUT.read_text())
 OLD = json.loads(limits.BASELINE.read_text())
 
 
+def failing(now, *gone):
+    """What an edit breaks. The board itself has no open row."""
+    return limits.failures(OLD, now, *gone)
+
+
 def test_no_limit_is_looser_without_a_waiver():
     assert not limits.failures(OLD, limits.current())
 
 
+def test_the_old_limit_of_the_5v_pins_is_in_the_baseline():
+    assert OLD["supply.rail_floor_V"]["value"] == 4.75
+    now = limits.current()
+    for pin in ("DP40.2", "DP40.4"):
+        assert OLD[f"load_floor.{pin}.min_V"]["value"] == now[f"load_floor.{pin}.min_V"]["value"] == 4.75
+        assert now[f"dc_drop.5 V {pin}.available_mV"]["value"] <= OLD[f"dc_drop.5 V {pin}.available_mV"]["value"]
+    # A rail is recorded at the value it has, so that it cannot grow back unseen.
+    assert OLD["dc_drop.U8 start.available_mV"]["value"] == now["dc_drop.U8 start.available_mV"]["value"]
+
+
 @pytest.mark.parametrize("name, value", [
     ("groups.DDR_CTRL.tolerance_mm", 50.), ("ddr.ck_pn", 2.), ("ddr.dqs_pn", 2.), ("ddr.space_other", 3.), ("ddr.ck_leads_dqs", 0.),
-    ("dc_drop.DRAM UD1.B2.available_mV", 36.), ("reference.max_gap_mm", 5.), ("supply.bus_floor_V", 3.),
+    ("dc_drop.DRAM UD1.B2.available_mV", 36.), ("reference.max_gap_mm", 5.), ("supply.rail_floor_V", 3.),
     ("usb.USB1.min_coupling", .01), ("sections.tolerance", .4), ("mlcc.vbat.minimum_uF", .067), ("process.slot_ring_mm", .1),
     ("bodies.C85923.CS13.minimum_gap_mm", .01), ("feedback.SD.limits_V", [1, 9]), ("startup.oscillator.min_ns", 0)])
 def test_a_loosened_limit_is_seen(name, value):
     now = limits.current()
     now[name] = {**now[name], "value": value}
-    assert limits.failures(OLD, now) == [(name, OLD[name]["value"], value, "looser")]
+    assert failing(now) == [(name, OLD[name]["value"], value, "looser")]
 
 
 HEAD = "| # | Limit | Old | New | Source | Measured | Risk |\n|---|---|---|---|---|---|---|\n"
-ROW = "| 10 | The floor (`supply.bus_floor_V`) | 4.75 | 4.4 | a source | 4.5 V | a risk |\n"
+ROW = "| 10 | The floor (`supply.rail_floor_V`) | 4.75 | 4.4 | a source | 4.5 V | a risk |\n"
 DOC = "# Title\nIntro.\n\n"
 
 
@@ -43,12 +58,12 @@ DOC = "# Title\nIntro.\n\n"
     ("states a tighter value", DOC + HEAD + ROW.replace("| 4.4 |", "| 4.5 |"), False),
     ("states no value", DOC + HEAD + ROW.replace("| 4.4 |", "| lower |"), False),
     ("no source", DOC + HEAD + ROW.replace("a source", " "), False),
-    ("too few cells", DOC + HEAD + "| 10 | `supply.bus_floor_V` |\n", False),
+    ("too few cells", DOC + HEAD + "| 10 | `supply.rail_floor_V` |\n", False),
     ("draft number", DOC + HEAD + ROW.replace("| 10 |", "| D2 |"), False),
     ("superscript number", DOC + HEAD + ROW.replace("| 10 |", "| \u00b2 |"), False),
-    ("name in another column", DOC + HEAD + ROW.replace("(`supply.bus_floor_V`)", "").replace("a source", "`supply.bus_floor_V`"), False),
-    ("escaped pipe shifts the columns", DOC + HEAD + ROW.replace("The floor (`supply.bus_floor_V`)", "a \\| b").replace("4.75", "`supply.bus_floor_V`"), False),
-    ("wildcard", DOC + HEAD + ROW.replace("supply.bus_floor_V", "supply.*"), False),
+    ("name in another column", DOC + HEAD + ROW.replace("(`supply.rail_floor_V`)", "").replace("a source", "`supply.rail_floor_V`"), False),
+    ("escaped pipe shifts the columns", DOC + HEAD + ROW.replace("The floor (`supply.rail_floor_V`)", "a \\| b").replace("4.75", "`supply.rail_floor_V`"), False),
+    ("wildcard", DOC + HEAD + ROW.replace("supply.rail_floor_V", "supply.*"), False),
     ("rejected", DOC + HEAD + ROW.replace("The floor", "REJECTED. The floor"), False),
     ("rejected in the risk column", DOC + HEAD + ROW.replace("a risk", "Rejected 28 Dec"), False),
     ("after the table", DOC + HEAD + "\nText\n" + ROW, False),
@@ -64,28 +79,28 @@ DOC = "# Title\nIntro.\n\n"
     ("code", DOC + "```\n" + HEAD + ROW + "```\n", False)])
 def test_only_an_accepted_row_waives_and_only_its_own_value(name, text, waives, tmp_path, monkeypatch):
     now = limits.current()
-    now["supply.bus_floor_V"] = {**now["supply.bus_floor_V"], "value": 4.4}
+    now["supply.rail_floor_V"] = {**now["supply.rail_floor_V"], "value": 4.4}
     (tmp_path / "docs").mkdir()
     (tmp_path / "docs/WAIVERS.md").write_text(text)
     monkeypatch.setattr(limits, "ROOT", tmp_path)
-    assert ("supply.bus_floor_V" not in {r[0] for r in limits.failures(OLD, now)}) == waives
+    assert ("supply.rail_floor_V" not in {r[0] for r in limits.failures(OLD, now)}) == waives
 
 
 def test_the_waivers_of_this_board():
-    assert limits.waived() == {"ddr.supply_ref_ok": 1.0}
+    assert limits.waived() == {"ddr.supply_ref_ok": 1.0, "supply.rail_floor_V": 4.605}
 
 
 def profile_with(edit):
     changed = json.loads(json.dumps(CFG))
     edit(changed)
     assert changed != CFG
-    return [(r[0], r[3]) for r in limits.failures(OLD, limits.current(changed))]
+    return [(r[0], r[3]) for r in failing(limits.current(changed))]
 
 
 @pytest.mark.parametrize("edit, gone", [
     (lambda d: d["usb"].pop(2), "usb.USB2."), (lambda d: d["evidence"].remove("usb1-eye"), "evidence.usb1-eye"),
     (lambda d: d["supply"]["cases"].pop(1), "supply.3 W at 150 mOhm."), (lambda d: d["mlcc"]["requirements"].pop("CU4"), "mlcc.CU4."),
-    (lambda d: d["dc_drop"]["cases"][0]["budgets"].pop(6), "dc_drop.CPU U1.H8."), (lambda d: d["startup"]["relations"].pop(3), "startup."),
+    (lambda d: d["dc_drop"]["cases"][0]["budgets"].remove(next(b for b in d["dc_drop"]["cases"][0]["budgets"] if b["name"] == "CPU U1.H8")), "dc_drop.CPU U1.H8."), (lambda d: d["startup"]["relations"].pop(3), "startup."),
     (lambda d: d["groups"].pop(2), "groups.DDR_DQS1.")])
 def test_a_removed_limit_fails(edit, gone):
     found = profile_with(edit)
@@ -122,7 +137,8 @@ def test_one_loosened_row_among_equals_is_seen():
     (lambda d: d["protection"]["switches"]["U6"].update(gain_A=33.), ("protection_model.U6", "looser")),
     (lambda d: d["package_keepouts"].pop("TF1"), ("package_keepouts.TF1", "gone")),
     (lambda d: d["bodies"]["C12"].update(size_mm=[.1, .1]), ("body.C12", "looser")),
-    (lambda d: d["dc_drop"]["cases"][0]["currents_A"]["+5V"].update({"U4.B1": .1}), ("dc_load.+5V", "looser")),
+    (lambda d: d["dc_drop"]["cases"][0]["currents_A"]["+5V1"].update({"U4.B1": .1}), ("dc_load.+5V1", "looser")),
+    (lambda d: d["dc_drop"]["cases"][0]["currents_A"]["+5V"].update({"U8.10": .1}), ("dc_load.+5V", "looser")),
     (lambda d: d["dc_drop"]["rails"]["GND"].update(pitch_mm=1.), ("dc_pitch.GND", "looser")),
     (lambda d: d["dc_drop"]["rails"]["+5V"].update(pitch_mm=.151), ("dc_pitch.+5V", "looser")),
     (lambda d: d["dc_drop"]["rails"]["GND"]["equipotential"].append(["U1.A1", "UD1.A9"]), ("dc_drop.equipotential", "looser")),
@@ -131,7 +147,7 @@ def test_one_loosened_row_among_equals_is_seen():
     (lambda d: d["dc_drop"]["rails"].update({"+5V9": {"pitch_mm": .15, "equipotential": [["X1.1", "X2.1"]]}}), ("dc_drop.equipotential", "looser")),
     (lambda d: d["dc_drop"]["rails"].pop("+3V3"), ("dc_pitch.+3V3", "gone")),
     (lambda d: d["dc_drop"]["rails"].update({"+5V9": {"pitch_mm": .5, "equipotential": []}}), ("dc_pitch.+5V9", "looser")),
-    (lambda d: d["mlcc"]["parts"]["C15525"].update(rated_V=63), ("mlcc_part.C15525", "looser")),
+    (lambda d: d["mlcc"]["parts"]["C315248"].update(rated_V=63), ("mlcc_part.C315248", "looser")),
     (lambda d: d["clock_paths"]["WL_LPO"]["error_ppm"].update(stability=0), ("clock.model", "looser")),
     (lambda d: d["protection"]["paths"]["USB host 500 mA"]["loads_A"].update({"TYPEC2.A4B9": .1}), ("protection.USB host 500 mA.load_A", "looser")),
     (lambda d: d["feedback"]["U3"].update(max_delta_K=6), ("feedback_model.U3", "looser")),
@@ -145,7 +161,7 @@ def test_a_new_ball_or_part_is_held_to_its_family():
     now = limits.current()
     now["bodies.C85923.C999.minimum_gap_mm"] = dict(value=.05, sense="min")
     now["dc_drop.CPU U1.Z9.available_mV"] = dict(value=60., sense="max")
-    assert {(r[0], r[3]) for r in limits.failures(OLD, now)} == {
+    assert {(r[0], r[3]) for r in failing(now)} == {
         ("bodies.C85923.C999.minimum_gap_mm", "looser"), ("dc_drop.CPU U1.Z9.available_mV", "looser")}
 
 

@@ -19,10 +19,12 @@ import re
 from rea_hardware.gates import ddr
 
 if __package__:
-    from . import assembly, ddr_limits
+    from . import assembly, ddr_limits, five_volt, rail_case
 else:
     import assembly
     import ddr_limits
+    import five_volt
+    import rail_case
 
 ROOT = Path(__file__).resolve().parents[2]
 BASELINE = ROOT / "rea/critical-baseline.json"
@@ -79,8 +81,10 @@ def flatten(profile, process, ddr_rules, old=False):
         out.add(f"evidence.{name}", "required", "equal")
     s = profile["supply"]
     # The ten-layer board had 2.507 A. RE2 at 1.27 k sets 2.625 A by decision, and the baseline holds that.
-    for k, sense in (("source_V", "equal"), ("limit_A", "equal"), ("source_A", "max"), ("limit_tolerance", "min"), ("external_A", "min"), ("resistor_tolerance", "min"), ("bus_floor_V", "min")):
+    for k, sense in (("source_V", "equal"), ("limit_A", "equal"), ("source_A", "max"), ("limit_tolerance", "min"), ("external_A", "min"), ("resistor_tolerance", "min")):
         out.add(f"supply.{k}", s[k], sense)
+    # Named after the rail: the 4.75 V of the old board was the USB port on +5V. Each load has its own row now, see current().
+    out.add("supply.rail_floor_V", s["bus_floor_V"], "min")
     for c in s["cases"]:
         out.add(f"supply.{c['name']}.{c['role']}", [c["useful_W"], c["efficiency"], c["path_ohm"]], "equal")
     f = profile["filled_reference"]
@@ -98,7 +102,7 @@ def flatten(profile, process, ddr_rules, old=False):
         for name, c in r["conditions"].items():
             for k in ("thermal", "aging", "signal"):
                 out.add(f"mlcc.{role}.{name}.{k}", c[k], "min")
-    for name, load in profile["feedback"]["U3"]["loads"].items():
+    for name, load in [row for divider in profile["feedback"].values() for row in divider["loads"].items()]:
         name = LOADS.get(name, name)
         out.add(f"feedback.{name}.limits_V", load["limits_V"], "inside")
         out.add(f"feedback.{name}.reserve_mV", load["reserve_mV"], "min")
@@ -200,6 +204,16 @@ def current(profile=None):
     limits = json.loads((ROOT / "rea/critical-limits.json").read_text())
     profile = profile or json.loads((ROOT / "rea/critical.json").read_text())
     out = flatten(profile, limits["process"]["values"], ddr_limits.rules()[0])
+    for pin, row in limits["load_floors"]["values"]["loads"].items():
+        out[f"load_floor.{pin}.min_V"] = dict(value=row["min_V"], sense="min")
+        if "max_V" in row:
+            out[f"load_floor.{pin}.max_V"] = dict(value=row["max_V"], sense="max")
+    for pin in limits["load_floors"]["values"]["not_loads"]:
+        out[f"load_floor.{pin}.not_a_load"] = dict(value=True, sense="equal")
+    out["j1_case.ACC_A"] = dict(value=five_volt.ACC_A, sense="min")
+    for plug, row in rail_case.allowances().items():
+        for k, v in row.items():
+            out[f"rail_case.{plug} V.{k}"] = dict(value=v, sense="min" if k in ("budget_W", "floor_V") else "max")
     for k in ("NO_ROW_MM", "INDUCTOR_QFN_MM"):
         out[f"assembly.{k.lower()}"] = dict(value=getattr(assembly, k), sense="min")
     for code, row in assembly.bodies().items():

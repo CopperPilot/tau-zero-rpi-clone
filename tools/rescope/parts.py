@@ -29,9 +29,9 @@ def audit(root=ROOT, tables=ROOT / "rea/parts-6l.json"):
                 or assignment["parts"] != drawing["parts"]):
             raise ValueError(f"Changed shared drawing {name}")
         drawings[name] = lands.Drawing.model_validate({**drawing, **assignment})
-    expected = {"TF1": 14, "D1": 2, "D2": 2, "D17": 2, "CP26": 2, "U3": 5, "L2": 2, "U4": 6, "U5": 6, "U7": 12, "UD1": 96, "UW1": 47, "ED11": 6, "ED12": 6, "TYPEC1": 16, "TYPEC2": 16, **dict.fromkeys(SHUNTS, 2), **dict.fromkeys(PMIC_INDUCTORS, 2), **dict.fromkeys(CLAMPS, 10)}
+    expected = {"TF1": 14, "D1": 2, "D2": 2, "D17": 2, "CP26": 2, "U3": 5, "L2": 2, "U4": 6, "U5": 6, "U9": 6, "U8": 10, "L3": 2, "U7": 12, "UD1": 96, "UW1": 47, "ED11": 6, "ED12": 6, "TYPEC1": 16, "TYPEC2": 16, **dict.fromkeys(SHUNTS, 2), **dict.fromkeys(PMIC_INDUCTORS, 2), **dict.fromkeys(CLAMPS, 10)}
     if {ref: len(t.pins) for ref, t in specs.items()} != expected:
-        raise ValueError("Require microSD socket, both LEDs, CEC diode, polarized bulk capacitor, regulator, four power inductors, switches, controller, Samsung, AMPAK, both ST arrays, five TECH PUBLIC arrays, five Nexperia protectors and both HRO ports")
+        raise ValueError("Require microSD socket, both LEDs, CEC diode, polarized bulk capacitor, regulator, five power inductors, switches, boost converter, controller, Samsung, AMPAK, both ST arrays, five TECH PUBLIC arrays, five Nexperia protectors and both HRO ports")
     registered = {ref: (code, set(d.lands)) for d in drawings.values() for ref, code in d.parts.items()}
     if sum(len(d.parts) for d in drawings.values()) != len(registered):
         raise ValueError("Duplicate drawing assignment")

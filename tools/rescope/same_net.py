@@ -36,7 +36,7 @@ from rea_hardware import pours, routing
 ROOT = Path(__file__).resolve().parents[2]
 BOARD = ROOT / "hardware/tau-zero-rpi-clone.kicad_pcb"
 RUN_MM, PAD_MM, BGA_PAD_MM = .25, .1, .09
-BGA = {"U1", "U4", "U5", "UD1"}
+BGA = {"U1", "U4", "U5", "U9", "UD1"}
 SHARP_DEG = 45
 STEP_MM = .02
 DETOUR = 1.5

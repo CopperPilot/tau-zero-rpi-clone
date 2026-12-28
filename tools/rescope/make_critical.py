@@ -41,11 +41,13 @@ import yaml
 from rea_hardware.gates import critical
 
 if __package__:
-    from . import antenna, supply_crossing
+    from . import antenna, five_volt, load_floors, supply_crossing
     from .frame import layer
     from .usb import REFS
 else:
     import antenna
+    import five_volt
+    import load_floors
     import supply_crossing
     from frame import layer
     from usb import REFS
@@ -86,6 +88,8 @@ class Design:
                            check=True, capture_output=True, timeout=120)
             root = ET.parse(path).getroot()
         self.code = {}
+        self.value = {c.get("ref"): c.findtext("value") for c in root.findall("./components/comp")}
+        self.capacitors = {c.get("ref") for c in root.findall("./components/comp") if c.find("libsource").get("part") == "C"}
         for comp in root.findall("./components/comp"):
             fields = {f.get("name"): (f.text or "").strip() for f in comp.findall("./fields/field")}
             code = fields.get("LCSC") or fields.get("LCSC Part")
@@ -121,6 +125,11 @@ BODIES = {
     "C435392": dict(size_mm=[2.5, 2.0], max_size_mm=[2.7, 2.2], spacing_class="1206",
                     source="Murata DFE252012F p1, +/-0.2 mm. 1206 spacing row as in parts.py"),
     "C907837": dict(size_mm=[2.6, 1.1], spacing_class="QFN", source="TECH PUBLIC RCLAMP0524P p5, maximum body, as in parts.py"),
+    "C315248": dict(size_mm=[1.0, .5], max_size_mm=[1.2, .7], spacing_class="0402",
+                    source="Samsung CL05A106MP5NUNC product page, 1.00 +/-0.20 x 0.50 +/-0.20 mm"),
+    "C2845237": dict(size_mm=[2, 3], max_size_mm=[2.1, 3.1], spacing_class="QFN", source="TI SLVSEU9D drawing DLA0010A, 2.0 x 3.0 +/-0.1 mm"),
+    "C668312": dict(size_mm=[2.0, 1.6], max_size_mm=[2.2, 1.8], spacing_class="1206",
+                    source="Murata DFE201612E p1, +/-0.2 mm. 1206 spacing row as for the other inductors"),
     "C2849424": dict(size_mm=[2.5, 2.0], max_size_mm=[2.8, 2.35], spacing_class="1206",
                      source="PNLS252010 dimension table, 2.5 +/-0.3 x 2.0 +/-0.35 mm. 1206 spacing row as for the other inductors"),
 }
@@ -228,18 +237,22 @@ def startup():
 
 
 PATH_V = 5.
+ACC_OWN_V = .1071
 
 
-def dc_drop(design, protection, feedback):
-    """Simultaneous load. Every net is balanced, and every ground return equals the current of its device."""
+def dc_drop(design, protection, feedback, case_name="Simultaneous load", reserve_V=ACC_OWN_V):
+    """Every net is balanced, and every ground return equals the current of its device. The port loads come from the protection profile.
+    Without ``reserve_V`` the case carries the largest load of J1 and DP40 itself (tools/rescope/j1_case.py)."""
     def spread(ref, net, amps):
         pins = design.balls(ref, net)
         return {p: amps / len(pins) for p in pins}
 
-    usb, hdmi = (protection["paths"][k]["loads_A"] for k in ("USB host 500 mA", "HDMI 55 mA"))
+    usb, hdmi, flex = (protection["paths"][k]["loads_A"] for k in ("USB host 500 mA", "HDMI 55 mA", "ACC_5V beside TYPEC2"))
     rails = {
         USBC + "USB1_VBUS": {"U4.B2": -sum(usb.values()), **usb},
         HDMI_5V: {"U5.B2": -sum(hdmi.values()), **hdmi},
+        # The accessory budget is one for TYPEC2, J1 and DP40. Beside the full 0.5 A on TYPEC2 it leaves the last two this much.
+        "ACC_5V": {"U9.B2": -sum(flex.values()), **flex},
         # Radio transmit maximum 0.32 A (C p79), SD card 0.2 A, flash 0.025 A (write). The headers carry no load here.
         "+3V3": {"UW1.9": .32, "UW1.22": .01, "TF1.4": .2, "U61.8": .025, "U1.D7": .01, "RW22.1": .00025, "R40.1": 6e-5,
                  "U7.12": .00025},
@@ -257,8 +270,14 @@ def dc_drop(design, protection, feedback):
     # U3 input at 80 % efficiency and the highest output voltage. PMIC inputs also carry the two LDO loads.
     buck = out["+3V3"] * 3.39 / (PATH_V * .8)
     pmic = {"U2.2": .24, "U2.17": .37, "U2.20": .36}
-    usb_a, hdmi_a = sum(usb.values()), sum(hdmi.values())
-    rail5 = {**pmic, "U3.4": buck, "U4.B1": usb_a, "U5.B1": hdmi_a}
+    usb_a, hdmi_a, acc_a = (sum(p.values()) for p in (usb, hdmi, flex))
+    header_A = sum(a for p, a in flex.items() if p.startswith("DP40."))
+    j1_a = acc_a - header_A
+    # U8 feeds the three switches. Its input is taken at 5 V and the planning efficiency, tools/rescope/five_volt.py.
+    u8_a = usb_a + hdmi_a + acc_a
+    boost = u8_a * five_volt.output()[1] / (PATH_V * five_volt.PLANNING)
+    rail5 = {**pmic, "U3.4": buck, "U8.10": boost}
+    rails["+5V1"] = {"U8.6": -u8_a, "U4.B1": usb_a, "U5.B1": hdmi_a, "U9.B1": acc_a}
     total = sum(rail5.values())
     rails["+5V"] = {"U6.6": -total, **rail5}
     rails[USBC + "TYPEC1_VBUS"] = {"TYPEC1.A4B9": -total, "U6.5": total}
@@ -269,9 +288,10 @@ def dc_drop(design, protection, feedback):
     soc = {p: a for net in (SYS, CPU, IO, DRAM, "+1V8", "+3V3") for p, a in rails[net].items() if p.startswith("U1.")}
     pmic_out = sum(out[n] for n in (SYS, CPU, IO, DRAM, "+1V8"))
     rails["GND"] = {
-        "TYPEC1.A1B12": total, "TYPEC2.A1B12": -usb["TYPEC2.A4B9"], "R49.2": -usb["R49.1"], "HDMI1.7": -hdmi_a,
-        "U2.21": pmic_out - sum(pmic.values()), "U3.2": out["+3V3"] - buck,
+        "TYPEC1.A1B12": total, "TYPEC2.A1B12": -usb["TYPEC2.A4B9"], "R49.2": -usb["R49.1"], "HDMI1.7": -hdmi_a, "J1.2": -j1_a,
+        "U2.21": pmic_out - sum(pmic.values()), "U3.2": out["+3V3"] - buck, "U8.8": u8_a - boost,
         **back("U1", sum(soc.values())), **back("UD1", .5), **back("UW1", .33),
+        **({f"DP40.{n}": -header_A / 8 for n in (6, 9, 14, 20, 25, 30, 34, 39)} if header_A else {}),
         "TF1.6": -.2, "U61.4": -.025, "Y3.5": -.00025, "R41.2": -6e-5, "U7.10": -.00025}
     for net, loads in rails.items():
         if abs(sum(loads.values())) > 1e-9 or any(design.net.get(p) != net for p in loads):
@@ -284,13 +304,30 @@ def dc_drop(design, protection, feedback):
         budgets.append(dict(name=name, available_mV=available, fixed_mV=fixed, path=path))
 
     ron = {k: v["ron_mohm"] for k, v in protection["switches"].items()}
-    feed = {USBC + "TYPEC1_VBUS": ["TYPEC1.A4B9", "U6.5"]}
+    # The switches run from the lowest output of U8, so the drop from the plug to +5V no longer counts for them.
     for name, switch, amps, net in (("USB host 500 mA", "U4", usb_a, USBC + "USB1_VBUS"),
-                                    ("HDMI 55 mA", "U5", hdmi_a, HDMI_5V)):
+                                    ("HDMI 55 mA", "U5", hdmi_a, HDMI_5V), ("ACC_5V beside TYPEC2", "U9", acc_a, "ACC_5V")):
         row = protection["paths"][name]
-        budget(name, (PATH_V - row["min_V"]) * 1000,
-               {**feed, "+5V": ["U6.6", f"{switch}.B1"], net: [f"{switch}.B2", row["output_pin"]],
-                "GND": [row["return_pin"], "TYPEC1.A1B12"]}, total * ron["U6"] + amps * ron[switch])
+        budget(name, round((five_volt.output()[0] - row["min_V"]) * 1000, 6),
+               {"+5V1": ["R50.1", f"{switch}.B1"], net: [f"{switch}.B2", row["output_pin"]], "GND": [row["return_pin"], "R51.2"]}, amps * ron[switch])
+    # Every load on +5V at its own pin, from the lowest allowed source. This case has less current than the lowest eFuse limit, for which
+    # load_floors.py calculates, so the allowance shrinks by the same ratio. The contacts of the plug count as a fixed loss.
+    # The part that J1 and DP40 add is left out of the ratio, which is the strict side.
+    share = (total - (acc_a * boost / u8_a if reserve_V else 0.)) / load_floors.full_load()["input_A"]
+    returns = {"U2": "U2.21", "U3": "U3.2", "U8": "U8.8"}
+    # J1 and DP40 together may take 0.52 A (2.9 W) when TYPEC2 is empty. This case has only the rest beside a full TYPEC2, so what 0.52 A loses in 0.206 ohm
+    # stays reserved: 54 mOhm in U9 and 152 mOhm in the copper of ACC_5V, of the branch of +5V1 and of the return.
+    # tools/rescope/j1_case.py solves the full load itself, on the copper of the layout, for J1, for DP40 and for half on each.
+    for pin in flex:
+        cold = "DP40.6" if pin.startswith("DP40.") else "J1.2"
+        spare = five_volt.output()[0] - load_floors.table()["loads"][pin]["min_V"] - reserve_V
+        budget(f"5 V {pin}", round(spare * 1000, 6), {"+5V1": ["R50.1", "U9.B1"], "ACC_5V": ["U9.B2", pin], "GND": [cold, "R51.2"]},
+               0. if reserve_V else acc_a * ron["U9"])
+    for pin, row in load_floors.table()["loads"].items():
+        if design.net[pin] == "+5V":
+            budget("U8 start" if pin == "U8.10" else f"5 V {pin}", round((load_floors.PLUG_V - row["min_V"]) * share * 1000, 6),
+                   {USBC + "TYPEC1_VBUS": ["TYPEC1.A4B9", "U6.5"], "+5V": ["U6.6", pin], "GND": [returns[pin.split(".")[0]], "TYPEC1.A1B12"]},
+                   total * (ron["U6"] + five_volt.CONTACT_OHM * 1000))
     # +3V3: lowest output of the R40/R41 divider at no load, less the lowest voltage each load accepts.
     cfg = critical.divider.Divider.model_validate(feedback)
     flat = {"supply": dict.fromkeys(design.net, 0.), "ground": dict.fromkeys(design.net, 0.)}
@@ -310,7 +347,7 @@ def dc_drop(design, protection, feedback):
              "GND": [["TYPEC1.A1B12", "TYPEC1.B1A12"], ["TYPEC2.A1B12", "TYPEC2.B1A12"]]}
     pitch = {DRAM: .35, "GND": .5}
     return dict(rails={net: dict(pitch_mm=pitch.get(net, .15), equipotential=pairs.get(net, [])) for net in rails},
-                cases=[dict(name="Simultaneous load", role="required", copper_C=85., wall_um=20., currents_A=rails,
+                cases=[dict(name=case_name, role="required", copper_C=85., wall_um=20., currents_A=rails,
                             budgets=budgets)])
 
 
@@ -326,7 +363,22 @@ def feedback(base):
                                   "High: AMPAK AP6212 v2.3 p6"),
         "Radio IO": dict(lcsc="C2798300", contacts=["UW1.22", "UW1.20"], limits_V=[1.71, 3.6], reserve_mV=30,
                          source="Low: CYW43438 rev M VDDIO (AMPAK 1.7 V). High: AMPAK AP6212 v2.3 p6")}
-    return {"U3": {**base, "loads": radio | kept}}
+    part = lambda ref, code, mpn, ohm: dict(lcsc=code, mpn=mpn, outside=f"{ref}.{2 if ref == 'R51' else 1}", junction=f"{ref}.{1 if ref == 'R51' else 2}",  # noqa: E731
+                                            ohm=ohm, tolerance=.001, tcr_ppm_K=25)
+    fv, switch = five_volt, "V at the input of the switch: the floor of the port plus 54 mOhm in the switch (TI SLVSFJ2B). "
+    u8 = dict(source="TI TPS63802 SLVSEU9D pp 6, 7 and 23", regulator_lcsc="C2845237", regulator_mpn="TPS63802DLAR", fb="U8.4", ground="U8.3",
+              assumptions="Reference: 1 % in PWM, less typical line and load regulation at the low end, plus the light-load rise of PFM (Fig 10-12) at the high end. "
+                          "DC only.", output_net="+5V1", ground_net="GND",
+              reference_V=[round(fv.FB_V * (1 - fv.FB_ACC) * (1 - fv.REGULATION), 6), round(fv.FB_V * (1 + fv.FB_ACC) * (1 + fv.PFM), 6)],
+              bias_nA=[-100, 100], max_delta_K=60, upper=part("R50", "C852949", "RT0402BRD0790K9L", 90900), lower=part("R51", "C852211", "RT0201BRD0710KL", 10000),
+              loads={"USB switch": dict(lcsc="C3230039", contacts=["U4.B1", "U4.C1"], limits_V=[4.778, 5.25], reserve_mV=30,
+                                        source=switch + "USB 2.0 section 7.2.1, 4.75 to 5.25 V"),
+                     "HDMI switch": dict(lcsc="C3230039", contacts=["U5.B1", "U5.C1"], limits_V=[4.804, 5.3], reserve_mV=30,
+                                         source=switch + "HDMI 1.3 Table 4-22, 4.8 to 5.3 V"),
+                     # 4.75 V and what 0.52 A loses in U9 and in 0.152 ohm of copper.
+                     "Accessory switch": dict(lcsc="C3230039", contacts=["U9.B1", "U9.C1"], limits_V=[4.858, 5.25], reserve_mV=30,
+                                       source=switch + "USB 2.0 section 7.2.1, 4.75 to 5.25 V, for the host ports on J1 and the header, less the drop of 0.52 A")})
+    return {"U3": {**base, "loads": radio | kept}, "U8": u8}
 
 
 CLOCK = {"WL_LPO": dict(
@@ -356,11 +408,25 @@ def mlcc(limits):
         sha256="d96a7650f85c21dc1da4ba6af0b04cd1d6afc973ae482e2f7e0be3a148a75ed2", mpn="CL10A226MP8NUNE", rated_V=10,
         nominal_uF=22, tolerance=.2, bias=[[0, 1], [1, .91], [2, .695], [3, .52], [3.3, .475], [3.6, .435], [4, .395],
                                            [5, .31], [6, .25], [8, .175], [10, .13]])
+    parts["C315248"] = dict(
+        source="Samsung CL05A106MP5NUNC typical DC bias data, product.samsungsem.com/mlcc/CL05A106MP5NUN.do, 0.5 Vrms at "
+               "1 kHz. Retention rounded down.", basis="typical",
+        sha256="ded4cd0569c1fc6205746731bcb1eba1f67c5d3a3d3c01c7c7c9a2631f771430", mpn="CL05A106MP5NUNC", rated_V=10,
+        nominal_uF=10, tolerance=.2, bias=[[0, 1], [1, .85], [2, .585], [3, .415], [4, .305], [5, .235], [5.3, .22], [6, .19], [8, .13], [10, .095]])
+    # 10 V parts: +5V1 reaches 5.20 V.
+    switch = {**switch, "lcsc": "C315248", "minimum_rating_V": 10}
     rows = {
         "CW22": {**buck, "nets": [RADIO + "WL_BUCK_OUT", "GND"], "anchors": ["UW1.23", "UW1.20"]},
         "CW23": {**vbat, "lcsc": "C86295", "nominal_uF": 22, "nets": ["+3V3", "GND"], "anchors": ["UW1.9", "UW1.3"]},
-        "CC7": {**switch, "nets": ["+5V", "GND"], "anchors": ["U5.B1", "U5.C1"]},
-        "CU4": {**switch, "nets": ["+5V", "GND"], "anchors": ["U4.B1", "U4.C1"]}}
+        "CC7": {**switch, "nets": ["+5V1", "GND"], "anchors": ["U5.B1", "U5.C1"]},
+        "C50": {**switch, "nets": ["+5V1", "GND"], "anchors": ["U9.B1", "U9.C1"]},
+        "CU4": {**switch, "nets": ["+5V1", "GND"], "anchors": ["U4.B1", "U4.C1"]},
+        # TI SLVSEU9D p5: at least 4 uF effective at VIN and 7 uF at VOUT. C45 and C48 share the first. C46, C47 and C49 share the
+        # second without CU4, CC7 and C50, which stand at the switches: 2.7 uF each at 5.25 V with every loss below.
+        **{ref: {**vbat, "source": "TI TPS63802 SLVSEU9D p5, effective capacitance, shared by the capacitors of the rail", "lcsc": "C86295", "nominal_uF": 22,
+                 "bias_V": 5.25, "minimum_uF": low, "nets": [net, "GND"], "anchors": [pin, "U8.8"]}
+           for ref, low, net, pin in (("C45", 2., "+5V", "U8.10"), ("C48", 2., "+5V", "U8.10"), ("C46", 2.4, "+5V1", "U8.6"), ("C47", 2.4, "+5V1", "U8.6"),
+                                    ("C49", 2.4, "+5V1", "U8.6"))}}
     return dict(parts={r["lcsc"]: parts[r["lcsc"]] for r in rows.values()}, requirements=rows)
 
 
@@ -419,8 +485,11 @@ def build(pcb):
     clamps = load("clamps")
     clamps["planes"] = [layer(name) for name in clamps["planes"]]
     fb = feedback(old["feedback"])
+    # The floor of +5V follows the loads that are on it. external_A is what U8 takes there, instead of the bare port currents.
+    floor = load_floors.rail_floor(design.net)
+    supply = {**old["supply"], "external_A": round(five_volt.u8_input(floor, five_volt.PLANNING, usb=five_volt.USB_A + five_volt.acc_beside_A()), 5), "bus_floor_V": floor}
     profile = dict(
-        supply=old["supply"], checklist_sha256=checklist_hash(),
+        supply=supply, checklist_sha256=checklist_hash(),
         controller_family="h616", ddr_rules=rules, groups=nets, usb=old["usb"],
         evidence=old["evidence"],
         bodies=bodies(old["bodies"], design), startup=startup(),
