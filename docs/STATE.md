@@ -105,6 +105,8 @@ Applied on branch fab/schematic. List and reasons: [electrical/CHANGES.md](fab/e
 - 28 Dec 11:15: `fab/sch-5v` 1c99559 has per-load voltage floors (TYPEC2 166 mV and HDMI 140 mV left for copper at 4.845 V on the plug, calculated); D3 deleted; not reviewed. `fab/impedance-table` 5e538d8 writes JLC's impedance table; its drafts show DDR_CK at 80 of 100 ohm on both boards, D's USB on In2 78 of 90, M's short USB1/2 run on B.Cu 99 of 90. Sent to M and D to check with the solver and fix.
 - 28 Dec 11:15: D's header pin swap independently confirmed as sound on paper; patch rejected for leftover old pin names, being corrected on `fab/pinswap`. It merges only if D wins.
 
+- 28 Dec 11:35: **fab/checks3 a2a071d merged into fab/tau-6l** after independent re-review (includes checks2: RE2 1.27k, firmware CPU cap). On the merge: ERC 0, `limits.py` exit 0; in the limits, assembly and same-net tests 172 pass, 7 fail, the same 7 as before the merge: the board file in the repo is still old board A. Follow-ups: `dc_drop` pitch must be watched by `limits.py` (1.0 mm understates CPU drop by 10 %); sharp own-net joints are only listed and need a look on the final board; places, not runs, is the unit to report for same-net spacing. Reviewer next: fab/sch-5v and fab/impedance-table.
+
 ## Schematic findings
 - Applied and merged: Y3 supply slowed with RW22 10k + CW27 1 uF on net WL_LPO_VCC (Epson fastest rise 1 ms/V, +3V3 gives 0.36); CW23 -> 22 uF 10 V C86295; Y3 and RE2 maker lands. Boards must re-sync these.
 - OPEN: 5 W load case fails at 150 mOhm (4.716 V against 4.75 V). A 1008 MHz / 0.95 V CPU cap passes by about 4 mV, but not with every load at peak. Needs a firmware cap (not implemented) and a decision on simultaneous loads.
