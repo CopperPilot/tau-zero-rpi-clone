@@ -61,7 +61,7 @@ in one 3 A input feeding everything, and a lower U9 limit would cut the 0.52 A a
 | Start does not depend on assumed numbers | **Done 29 Dec**: 48 corners, table above |
 | Full load at 4.845 V: 77 % efficiency for PMIC and U3 together | No. X-Powers publishes no efficiency. SY8089 gives typical values only. **Question for the owner: move to R9?** Input current on the first board under 2.29 A, BRINGUP.md 11.11 |
 | Copper of the final layout in the model | Yes, when the layout is final. **Stays before the order** |
-| How the PMIC restarts after an undervoltage or a slow plug | No, not published. **Question for the owner: move to R9?** 60 of 60 starts after a short loss of power, BRINGUP.md 11.13 |
+| How the PMIC restarts after an undervoltage or a slow plug | No, not published. **Question for the owner: move to R9?** 60 of 60 starts after a short loss of power, each with an answer of the U-Boot console, BRINGUP.md 11.13 |
 | Short on J1 | Decided 29 Dec: the board may reset (TABLES.md section 8 row 14) |
 
 So R4.04 can pass before the order only if the owner moves the second and the fourth line to R9, as for the ten rows of 28 Dec.

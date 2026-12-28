@@ -441,7 +441,7 @@ Every FAIL and OPEN row above, with what closes it. Owner decision 4 of 28 Dec (
 |---|---|---|
 | VCC_IO starts with VCC_PLL (2a) | H p55 says "at the same time" and gives no tolerance. X gives the steps, not the order | [BRINGUP.md 11.2](../../../firmware/BRINGUP.md#112-pmic-factory-voltages-and-start-order). A reading without a limit |
 | PMIC and U3 together at least 77 % efficient at full load (R4.04) | X publishes no efficiency, B only typical curves | [BRINGUP.md 11.11](../../../firmware/BRINGUP.md#1111-input-current-5v-heat-of-u2-and-u8): input current under 2.29 A |
-| PMIC starts again after a short loss of power (R4.04) | X does not publish it | [BRINGUP.md 11.13](../../../firmware/BRINGUP.md#1113-restart-after-a-short-loss-of-power): 60 of 60 starts |
+| PMIC starts again after a short loss of power (R4.04) | X does not publish it | [BRINGUP.md 11.13](../../../firmware/BRINGUP.md#1113-restart-after-a-short-loss-of-power): 60 of 60 starts, the U-Boot console answers after each |
 
 ### Waivers
 Numbers 12 and 21 in [WAIVERS.md](../../WAIVERS.md), with the same columns. W-A (AVCC) and W-C (inductors) were **refused** and are fixed in hardware: U10, L2, LP1-LP3 (rows 1 and 11).
