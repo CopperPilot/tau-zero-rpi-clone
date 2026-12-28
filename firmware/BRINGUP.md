@@ -273,22 +273,32 @@ Tabs 25 and 26 are GND.
 - **What the 5 V pins are for**: a small supply for the USB2/USB3 breakout board. It covers low-power devices (100 mA class) or the logic of
   a self-powered hub. They are **not** a supply for two USB 2.0 ports at 500 mA. The earlier 1.0 A allowance is withdrawn: with TYPEC2 loaded the
   input eFuse cannot carry it. Two full ports need a hub with its own supply.
-- **Shared 5 V budget**: the device on TYPEC2, the FPC (pins 1, 12, 23) and the header (DP40 pins 2 and 4) share **0.55 A**, with every
-  board load at its peak and at least 4.845 V at the TYPEC1 plug. When TYPEC2 takes its full 0.5 A, FPC and header have **0.05 A** together.
-  Nothing on the board enforces this. Going over it can trip U6, which drops +5V for the whole board.
+- **Accessory power budget: 2.9 W.** TYPEC2, J1 and DP40 share one budget, 5 V and 3.3 V pins together, counted at the +5V rail behind the
+  input eFuse U6. It assumes every load of the board at its peak, HDMI connected, and at least 4.845 V at the TYPEC1 plug under load. More is
+  allowed only if the plug voltage was measured under load:
 
-  | At the TYPEC1 plug | FPC and header together, 0.5 A on TYPEC2 | Same, nothing on TYPEC2 |
+  | At the TYPEC1 plug, under load | Budget | Beside 0.5 A on TYPEC2 |
   |---|---|---|
-  | 4.75 V | 0 A | 0.63 A |
-  | 4.845 V | **0.05 A** | 0.66 A |
-  | 5.0 V | 0.12 A | 0.72 A |
-  | 5.1 V | 0.17 A | 0.75 A |
+  | 4.845 V | **2.9 W** | nothing |
+  | 5.0 V | 3.2 W | 0.35 W: 0.07 A at 5 V or 0.08 A at 3.3 V |
+  | 5.1 V | 3.5 W | 0.65 W: 0.13 A at 5 V or 0.15 A at 3.3 V |
 
-  Calculated with `tools/rescope/five_volt.py` (lowest eFuse limit 2.299 A, U8 at 90 %), not measured.
-- **Voltage at pins 1, 12, 23 and at DP40 pins 2 and 4: at least 4.50 V**, with the plug at 4.845 V or more and the budget kept. That is enough for a USB 2.0 low-power
-  port (4.40 V) and too low for a 500 mA port (4.75 V). They carry +5V behind the eFuse and are not regulated: about 4.66 V when the plug is at 4.845 V. Only TYPEC2 and HDMI have the regulated 5 V.
+  | Load | Counts as | Why |
+  |---|---|---|
+  | 1 A on TYPEC2, at most 0.5 A | 5.7 W | 5.045 V through U8 at 90 % |
+  | 1 A on a 5 V pin of J1 or DP40 | 5.0 W | direct |
+  | 1 A on a 3.3 V pin of J1 or DP40 | 4.3 W | up to 3.39 V through U3 at 80 % |
+
+  Examples: 0.5 A on TYPEC2 is 2.85 W, so nothing else at 4.845 V. 0.1 A on TYPEC2, 0.25 A from 5 V pins and 0.2 A from 3.3 V pins are 2.7 W: allowed.
+  0.5 A on TYPEC2 and 0.1 A from a 3.3 V pin are 3.3 W: only with 5.1 V at the plug.
+- **Nothing on the board enforces this budget.** Above it U6 may reach its limit (2.30 to 2.96 A, by part). It then holds the current, +5V falls, U6 heats up,
+  switches off and tries again after about 0.1 s (TI SLVSFC9C). The whole board loses power and resets, and a write to the SD card may be lost.
+- The 3.3 V pins also have limits of their own: J1 pin 9 carries at most 0.4 A, and U3 has 1.4 A left of its 2 A. The power budget ends first, at 0.67 A.
+  Calculated with `tools/rescope/five_volt.py` (margin to the lowest eFuse limit at least 0.02 A), not measured.
+- **Voltage at pins 1, 12, 23 and at DP40 pins 2 and 4: at least 4.40 V** (open, draft D4 of `docs/WAIVERS.md`), with the plug at 4.845 V or more and the budget kept. USB 2.0
+  section 7.2.2 (p175) asks for that at the plug of a low-power function, at most 100 mA. A device or port above 100 mA needs 4.75 V and must not run from these pins.
+  They carry +5V behind the eFuse and are not regulated: about 4.66 V when the plug is at 4.845 V, less the copper. Only TYPEC2 and HDMI have the regulated 5 V.
   The three contacts are rated 1.2 A, so the contacts do not set the limit. Nine GND contacts return it.
-  +3V3 has one contact: 0.4 A at most.
 - No signal contact touches a supply contact. The neighbours of 1, 9, 12 and 23 are only GND or NC, so a solder bridge,
   a bent contact or a cable seated one pitch off cannot put 5 V or 3.3 V on a signal. LRADC is the
   sensitive one (1.8 V analog domain); +3V3 used to sit next to it on pin 13 and moved to pin 9 for that reason.

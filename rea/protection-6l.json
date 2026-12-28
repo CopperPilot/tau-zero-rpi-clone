@@ -86,8 +86,8 @@
       "max_vias": 0,
       "local": {
         "U4.B1": {
-          "lcsc": "C15525",
-          "mpn": "CL05A106MQ5NUNC",
+          "lcsc": "C315248",
+          "mpn": "CL05A106MP5NUNC",
           "hot": "CU4.1",
           "cold": "CU4.2",
           "min_nominal_uF": 1,
@@ -140,8 +140,8 @@
       "max_vias": 0,
       "local": {
         "U5.B1": {
-          "lcsc": "C15525",
-          "mpn": "CL05A106MQ5NUNC",
+          "lcsc": "C315248",
+          "mpn": "CL05A106MP5NUNC",
           "hot": "CC7.1",
           "cold": "CC7.2",
           "min_nominal_uF": 1,
@@ -170,7 +170,7 @@
       "ground": "U8.8",
       "sense": "R50.1",
       "sense_return": "R51.2",
-      "input_V": 4.532833,
+      "input_V": 4.533037,
       "input_budget": "U8 start",
       "output_V": [
         4.943152,
@@ -194,6 +194,7 @@
         "R49.1": 0.0055
       },
       "min_V": 4.75,
+      "max_V": 5.25,
       "connector": {
         "lcsc": "C165948",
         "mpn": "TYPE-C-31-M-12"
@@ -213,6 +214,7 @@
         "RH4.1": 0.00306
       },
       "min_V": 4.8,
+      "max_V": 5.3,
       "connector": {
         "lcsc": "C2682170",
         "mpn": "A71-05H4-111N1"

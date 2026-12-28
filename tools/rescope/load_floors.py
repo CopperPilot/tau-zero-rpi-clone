@@ -4,7 +4,7 @@
 
 The minimums are in section "load_floors" of rea/critical-limits.json. The nets come from the schematic. A pin on one of these nets
 that the section does not list fails, and so does a row without a source. The voltages are the lowest that tools/rescope/five_volt.py
-gives before the copper of the board. Section dc_drop of rea/critical.json then holds the copper of a layout to what is left at each pin.
+gives before the copper of the board. The voltage of a port is that of the net at the input of its switch, less the loss in the switch. Section dc_drop of rea/critical.json then holds the copper of a layout to what is left at each pin.
 """
 import json
 from pathlib import Path
@@ -22,8 +22,7 @@ USBC = "/Dual USB-C Power and Data, Status LEDs/"
 TYPEC1, USB1 = USBC + "TYPEC1_VBUS", USBC + "USB1_VBUS"
 HDMI = "/Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/HDMI_5V"
 PLUG_V = 4.845    # the supply requirement: lowest voltage at the TYPEC1 plug
-SHARED_A = .05    # FPC and header together while TYPEC2 takes 0.5 A
-CAPACITOR = re.compile(r"C[A-Z]?\d+\.\d")  # judged by voltage rating and bias, not by a lowest voltage
+SWITCHES = {"U4": five_volt.USB_A, "U5": five_volt.HDMI_A}  # load of each port switch, B1 in and B2 out
 
 
 def table():
@@ -35,27 +34,35 @@ def supply():
 
 
 def full_load():
-    """Every load at its peak and the shared 5 V budget in use, from the lowest allowed source."""
-    return five_volt.solve(PLUG_V, SHARED_A)
+    """The most that the lowest eFuse limit lets through, from the lowest allowed source. The accessory budget stays just under it."""
+    amps = five_volt.EFUSE_MIN_A
+    return dict(input_A=amps, rail_V=PLUG_V - amps * (five_volt.EFUSE_OHM + five_volt.PATH_OHM))
 
 
-def voltages():
-    """{net: (lowest, highest or None)} without board copper. +5V also covers the required cases of the load line, from a 5 V source."""
+def voltages(net):
+    """{net: (lowest, highest or None)} without board copper, for the nets ``net`` {pin: net} of the schematic.
+    +5V also covers the required cases of the load line, from a 5 V source."""
     low, _, high = five_volt.output()
     row, s = full_load(), supply()
     model = loadline.Supply(**{**s, "external_A": five_volt.u8_input(4.5, five_volt.PLANNING), "bus_floor_V": 1.})
     rail = min([row["rail_V"]] + [loadline.solve(model, c)["bus_V"] for c in model.cases if c.role == "required"])
-    return {TYPEC1: (PLUG_V - row["input_A"] * five_volt.CONTACT_OHM, None), "+5V": (rail, None), "+5V1": (low, high),
-            USB1: (low - five_volt.USB_A * five_volt.SWITCH_OHM, high), HDMI: (low - five_volt.HDMI_A * five_volt.SWITCH_OHM, high)}
+    out = {TYPEC1: (PLUG_V - row["input_A"] * five_volt.CONTACT_OHM, None), "+5V": (rail, None)}
+    if net.get("U8.6") == "+5V1" and net.get("U8.10") == "+5V":
+        out["+5V1"] = (low, high)
+    for ref, amps in SWITCHES.items():
+        feed, port = (net.get(f"{ref}.{pin}") for pin in ("B1", "B2"))
+        if feed in out and port not in out:
+            out[port] = (out[feed][0] - amps * five_volt.SWITCH_OHM, out[feed][1])
+    return out
 
 
-def problems(net, tab, volts):
-    """[(pin, message)]. ``net`` is {pin: net} of the schematic."""
+def problems(net, tab, volts, capacitors):
+    """[(pin, message)]. ``net`` is {pin: net} of the schematic. ``capacitors`` are judged by rating and bias, not by a lowest voltage."""
     out, loads, idle = [], tab["loads"], tab["not_loads"]
     for name in sorted({n for n in net.values() if re.search(r"5V|VBUS", n) and not re.search(r"_EN$|^unconnected-", n)} - volts.keys()):
         out.append((name, "5 V net with no voltage in load_floors.py"))
     for pin, name in sorted(net.items()):
-        if name not in volts or CAPACITOR.fullmatch(pin):
+        if name not in volts or pin.split(".")[0] in capacitors:
             continue
         row = loads.get(pin)
         if row is None:
@@ -79,21 +86,24 @@ def problems(net, tab, volts):
 
 
 def rail_floor(net, tab=None):
-    """Lowest +5V at U6 for the load line of the pipeline: the strictest load that really is on +5V, plus the copper to it.
+    """Lowest +5V at U6 for the load line of the pipeline: the strictest load on +5V, directly or behind a switch, plus the copper to it.
 
-    The 4.75 V of USB 2.0 belongs to TYPEC2. It comes back here by itself if that port is ever put on +5V again."""
-    floors = [r["min_V"] for p, r in (tab or table())["loads"].items() if net.get(p) == "+5V"]
+    The 4.75 V of USB 2.0 belongs to TYPEC2. It comes back here if that port or the input of its switch U4 is on +5V again."""
+    loss = {"+5V": 0.} | {net.get(f"{ref}.B2"): amps * five_volt.SWITCH_OHM for ref, amps in SWITCHES.items() if net.get(f"{ref}.B1") == "+5V"}
+    floors = [r["min_V"] + loss[net[p]] for p, r in (tab or table())["loads"].items() if net.get(p) in loss]
     return round(max(floors) + five_volt.EFUSE_MIN_A * five_volt.TO_PMIC_OHM, 3)
 
 
 if __name__ == "__main__":
     from make_critical import STEM, Design
-    design, tab, volts = Design(ROOT / f"hardware/{STEM}.kicad_sch").net, table(), voltages()
+    sch, tab = Design(ROOT / f"hardware/{STEM}.kicad_sch"), table()
+    design = sch.net
+    volts = voltages(design)
     for pin, row in tab["loads"].items():
-        low = volts[design[pin]][0]
+        low = volts.get(design.get(pin), (0,))[0]
         print(f"{pin:12} {low:.3f} V lowest, {row['min_V']} V needed, {1000 * (low - row['min_V']):.0f} mV left for copper. {row['source']}")
     print(f"Load line floor on +5V: {rail_floor(design)} V")
-    bad = problems(design, tab, volts)
+    bad = problems(design, tab, volts, sch.capacitors)
     for pin, message in bad:
         print(f"FAIL {pin}: {message}")
     raise SystemExit(bool(bad))

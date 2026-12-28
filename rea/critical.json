@@ -5,7 +5,7 @@
     "limit_A": 2.6251968503937007,
     "limit_tolerance": 0.11,
     "resistor_tolerance": 0.02212,
-    "external_A": 0.72287,
+    "external_A": 0.72283,
     "cases": [
       {
         "name": "3 W at 100 mOhm",
@@ -71,7 +71,7 @@
         "path_ohm": 0.25
       }
     ],
-    "bus_floor_V": 4.544
+    "bus_floor_V": 4.444
   },
   "checklist_sha256": "f29c3cb7321ea8794eb471c4a42c8aac5f44028b252afa6abee8eab9470ad127",
   "controller_family": "h616",
@@ -529,7 +529,8 @@
       "spacing_class": "0201"
     },
     "CC7": {
-      "lcsc": "C15525",
+      "lcsc": "C315248",
+      "minimum_gap_mm": 0.2,
       "size_mm": [
         1.0,
         0.5
@@ -538,9 +539,8 @@
         1.2,
         0.7
       ],
-      "minimum_gap_mm": 0.2,
-      "source": "Samsung CL05A106MQ5NUNC p33, reflow \u00b10.20 mm",
-      "spacing_class": "0402"
+      "spacing_class": "0402",
+      "source": "Samsung CL05A106MP5NUNC product page, 1.00 +/-0.20 x 0.50 +/-0.20 mm"
     },
     "CC8": {
       "lcsc": "C85923",
@@ -773,7 +773,8 @@
       "spacing_class": "0201"
     },
     "CH2": {
-      "lcsc": "C15525",
+      "lcsc": "C315248",
+      "minimum_gap_mm": 0.2,
       "size_mm": [
         1.0,
         0.5
@@ -782,9 +783,8 @@
         1.2,
         0.7
       ],
-      "minimum_gap_mm": 0.2,
-      "source": "Samsung CL05A106MQ5NUNC p33, reflow \u00b10.20 mm",
-      "spacing_class": "0402"
+      "spacing_class": "0402",
+      "source": "Samsung CL05A106MP5NUNC product page, 1.00 +/-0.20 x 0.50 +/-0.20 mm"
     },
     "CP1": {
       "lcsc": "C96446",
@@ -1197,7 +1197,8 @@
       "spacing_class": "0201"
     },
     "CU4": {
-      "lcsc": "C15525",
+      "lcsc": "C315248",
+      "minimum_gap_mm": 0.2,
       "size_mm": [
         1.0,
         0.5
@@ -1206,9 +1207,8 @@
         1.2,
         0.7
       ],
-      "minimum_gap_mm": 0.2,
-      "source": "Samsung CL05A106MQ5NUNC p33, reflow \u00b10.20 mm",
-      "spacing_class": "0402"
+      "spacing_class": "0402",
+      "source": "Samsung CL05A106MP5NUNC product page, 1.00 +/-0.20 x 0.50 +/-0.20 mm"
     },
     "CU7": {
       "lcsc": "C85923",
@@ -3259,25 +3259,25 @@
             "U5.B1": 0.06112
           },
           "+5V": {
-            "U6.6": -2.172174574669692,
+            "U6.6": -2.172142043731861,
             "U2.2": 0.24,
             "U2.17": 0.37,
             "U2.20": 0.36,
             "U3.4": 0.4793121000000001,
-            "U8.10": 0.7228624746696919
+            "U8.10": 0.7228299437318609
           },
           "/Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS": {
-            "TYPEC1.A4B9": -2.172174574669692,
-            "U6.5": 2.172174574669692
+            "TYPEC1.A4B9": -2.172142043731861,
+            "U6.5": 2.172142043731861
           },
           "GND": {
-            "TYPEC1.A1B12": 2.172174574669692,
+            "TYPEC1.A1B12": 2.172142043731861,
             "TYPEC2.A1B12": -0.5,
             "R49.2": -0.0055,
             "HDMI1.7": -0.06112,
             "U2.21": 2.5857142857142854,
             "U3.2": 0.08624789999999999,
-            "U8.8": -0.156242474669692,
+            "U8.8": -0.15620994373186103,
             "U1.A1": -0.053784461152882206,
             "U1.A10": -0.053784461152882206,
             "U1.A18": -0.053784461152882206,
@@ -3410,8 +3410,8 @@
           },
           {
             "name": "5 V U2.2",
-            "available_mV": 1673.634301,
-            "fixed_mV": 152.05222022687843,
+            "available_mV": 1672.903855,
+            "fixed_mV": 152.04994306123027,
             "path": {
               "/Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS": [
                 "TYPEC1.A4B9",
@@ -3429,8 +3429,8 @@
           },
           {
             "name": "5 V U2.17",
-            "available_mV": 1673.634301,
-            "fixed_mV": 152.05222022687843,
+            "available_mV": 1672.903855,
+            "fixed_mV": 152.04994306123027,
             "path": {
               "/Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS": [
                 "TYPEC1.A4B9",
@@ -3448,8 +3448,8 @@
           },
           {
             "name": "5 V U2.20",
-            "available_mV": 1673.634301,
-            "fixed_mV": 152.05222022687843,
+            "available_mV": 1672.903855,
+            "fixed_mV": 152.04994306123027,
             "path": {
               "/Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS": [
                 "TYPEC1.A4B9",
@@ -3467,8 +3467,8 @@
           },
           {
             "name": "5 V U3.4",
-            "available_mV": 1945.76996,
-            "fixed_mV": 152.05222022687843,
+            "available_mV": 1944.920742,
+            "fixed_mV": 152.04994306123027,
             "path": {
               "/Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS": [
                 "TYPEC1.A4B9",
@@ -3486,8 +3486,8 @@
           },
           {
             "name": "U8 start",
-            "available_mV": 467.166214,
-            "fixed_mV": 152.05222022687843,
+            "available_mV": 466.962323,
+            "fixed_mV": 152.04994306123027,
             "path": {
               "/Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS": [
                 "TYPEC1.A4B9",
@@ -3505,8 +3505,8 @@
           },
           {
             "name": "5 V J1.1",
-            "available_mV": 312.956008,
-            "fixed_mV": 152.05222022687843,
+            "available_mV": 403.491716,
+            "fixed_mV": 152.04994306123027,
             "path": {
               "/Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS": [
                 "TYPEC1.A4B9",
@@ -3524,8 +3524,8 @@
           },
           {
             "name": "5 V J1.12",
-            "available_mV": 312.956008,
-            "fixed_mV": 152.05222022687843,
+            "available_mV": 403.491716,
+            "fixed_mV": 152.04994306123027,
             "path": {
               "/Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS": [
                 "TYPEC1.A4B9",
@@ -3543,8 +3543,8 @@
           },
           {
             "name": "5 V J1.23",
-            "available_mV": 312.956008,
-            "fixed_mV": 152.05222022687843,
+            "available_mV": 403.491716,
+            "fixed_mV": 152.04994306123027,
             "path": {
               "/Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS": [
                 "TYPEC1.A4B9",
@@ -3562,8 +3562,8 @@
           },
           {
             "name": "5 V DP40.2",
-            "available_mV": 312.956008,
-            "fixed_mV": 152.05222022687843,
+            "available_mV": 403.491716,
+            "fixed_mV": 152.04994306123027,
             "path": {
               "/Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS": [
                 "TYPEC1.A4B9",
@@ -3581,8 +3581,8 @@
           },
           {
             "name": "5 V DP40.4",
-            "available_mV": 312.956008,
-            "fixed_mV": 152.05222022687843,
+            "available_mV": 403.491716,
+            "fixed_mV": 152.04994306123027,
             "path": {
               "/Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS": [
                 "TYPEC1.A4B9",
@@ -4667,9 +4667,9 @@
         "C16": "C15525",
         "C17": "C15525",
         "CC1": "C15525",
-        "CC7": "C15525",
+        "CC7": "C315248",
         "CD1": "C15525",
-        "CH2": "C15525",
+        "CH2": "C315248",
         "CP10": "C15525",
         "CP2": "C15525",
         "CP3": "C15525",
@@ -4679,7 +4679,7 @@
         "CP8": "C15525",
         "CS4": "C15525",
         "CS6": "C15525",
-        "CU4": "C15525"
+        "CU4": "C315248"
       }
     },
     "Samsung CL10 020 10u": {
@@ -8014,8 +8014,8 @@
       "bottom_refs": "any"
     },
     "Murata DFE201612E": {
-      "source": "Murata DFE201612E p1 recommended patterns. 2.0 mm span, 0.9 mm gap and 1.6 mm width. https://www.murata.com/~/media/webrenewal/products/inductor/chip/tokoproducts/wirewoundmetalalloychiptype/m_dfe201612e.ashx",
-      "sha256": "940173b5c4ec3103b1e3f9d50586264b608c08e0172314bf48b950e77be9b0ac",
+      "source": "Murata specification J(E)TE243A-0006D-01 p5, recommended PCB pattern: 2.4 mm overall, 0.8 mm gap, 1.8 mm wide. The one-page leaflet m_dfe201612e shows 2.0 / 0.9 / 1.6 mm, which leaves no toe. https://search.murata.co.jp/Ceramy/image/img/P02/J(E)TE243A-0006.pdf",
+      "sha256": "6fbbdccedc9f58904a3e60d7e9c0e33917a03b7dd0d96716821988e89e4fb8ad",
       "basis": "recommendation",
       "parts": {
         "L3": "C668312"
@@ -8023,22 +8023,22 @@
       "lands": {
         "1": {
           "at": [
-            -0.725,
+            -0.8,
             0
           ],
           "size": [
-            0.55,
-            1.6
+            0.8,
+            1.8
           ]
         },
         "2": {
           "at": [
-            0.725,
+            0.8,
             0
           ],
           "size": [
-            0.55,
-            1.6
+            0.8,
+            1.8
           ]
         }
       },
@@ -10178,12 +10178,12 @@
           ]
         ]
       },
-      "C15525": {
-        "source": "Samsung CL05A106MQ5NUNC chart 3 at 1 kHz and 0.5 Vrms. Retentions approximated down from the plotted curve.",
+      "C315248": {
+        "source": "Samsung CL05A106MP5NUNC typical DC bias data, product.samsungsem.com/mlcc/CL05A106MP5NUN.do, 0.5 Vrms at 1 kHz. Retention rounded down.",
         "basis": "typical",
-        "mpn": "CL05A106MQ5NUNC",
-        "sha256": "b0b18958cb9ba2629b0f2dd2b963846d96fcfb94a36f9ba5e5c107d906156210",
-        "rated_V": 6.3,
+        "sha256": "ded4cd0569c1fc6205746731bcb1eba1f67c5d3a3d3c01c7c7c9a2631f771430",
+        "mpn": "CL05A106MP5NUNC",
+        "rated_V": 10,
         "nominal_uF": 10,
         "tolerance": 0.2,
         "bias": [
@@ -10193,23 +10193,23 @@
           ],
           [
             1,
-            0.855
+            0.85
           ],
           [
             2,
-            0.6
+            0.585
           ],
           [
             3,
-            0.43
+            0.415
           ],
           [
             4,
-            0.32
+            0.305
           ],
           [
             5,
-            0.245
+            0.235
           ],
           [
             5.3,
@@ -10220,8 +10220,12 @@
             0.19
           ],
           [
-            6.3,
-            0.18
+            8,
+            0.13
+          ],
+          [
+            10,
+            0.095
           ]
         ]
       }
@@ -10305,12 +10309,12 @@
       },
       "CC7": {
         "source": "Local target from TI SLVSFJ2B 10.3 typical 1 uF input example. Screen after estimated bias loss.",
-        "lcsc": "C15525",
+        "lcsc": "C315248",
         "electrodes": [
           "1",
           "2"
         ],
-        "minimum_rating_V": 6.3,
+        "minimum_rating_V": 10,
         "max_tolerance": 0.2,
         "nominal_uF": 10,
         "bias_V": 5.3,
@@ -10342,12 +10346,12 @@
       },
       "CU4": {
         "source": "Local target from TI SLVSFJ2B 10.3 typical 1 uF input example. Screen after estimated bias loss.",
-        "lcsc": "C15525",
+        "lcsc": "C315248",
         "electrodes": [
           "1",
           "2"
         ],
-        "minimum_rating_V": 6.3,
+        "minimum_rating_V": 10,
         "max_tolerance": 0.2,
         "nominal_uF": 10,
         "bias_V": 5.3,
@@ -10492,6 +10496,44 @@
         ]
       },
       "C47": {
+        "source": "TI TPS63802 SLVSEU9D p5, effective capacitance, shared by the capacitors of the rail",
+        "lcsc": "C86295",
+        "electrodes": [
+          "1",
+          "2"
+        ],
+        "minimum_rating_V": 10,
+        "max_tolerance": 0.2,
+        "nominal_uF": 22,
+        "bias_V": 5.25,
+        "minimum_uF": 2.4,
+        "max_zero_bias_uF": null,
+        "conditions": {
+          "bounded": {
+            "role": "required",
+            "thermal": 0.15,
+            "aging": 0.05,
+            "signal": 0.35,
+            "notes": "Illustrative independent losses for X5R, aging and low ripple amplitude. Typical curves only."
+          },
+          "stress": {
+            "role": "sensitivity",
+            "thermal": 0.15,
+            "aging": 0.1,
+            "signal": 0.45,
+            "notes": "Stress extra aging and lower excitation. No vendor lower bound."
+          }
+        },
+        "nets": [
+          "+5V1",
+          "GND"
+        ],
+        "anchors": [
+          "U8.6",
+          "U8.8"
+        ]
+      },
+      "C49": {
         "source": "TI TPS63802 SLVSEU9D p5, effective capacitance, shared by the capacitors of the rail",
         "lcsc": "C86295",
         "electrodes": [
@@ -10913,8 +10955,8 @@
         "max_vias": 0,
         "local": {
           "U4.B1": {
-            "lcsc": "C15525",
-            "mpn": "CL05A106MQ5NUNC",
+            "lcsc": "C315248",
+            "mpn": "CL05A106MP5NUNC",
             "hot": "CU4.1",
             "cold": "CU4.2",
             "min_nominal_uF": 1,
@@ -10967,8 +11009,8 @@
         "max_vias": 0,
         "local": {
           "U5.B1": {
-            "lcsc": "C15525",
-            "mpn": "CL05A106MQ5NUNC",
+            "lcsc": "C315248",
+            "mpn": "CL05A106MP5NUNC",
             "hot": "CC7.1",
             "cold": "CC7.2",
             "min_nominal_uF": 1,
@@ -10997,7 +11039,7 @@
         "ground": "U8.8",
         "sense": "R50.1",
         "sense_return": "R51.2",
-        "input_V": 4.532833,
+        "input_V": 4.533037,
         "input_budget": "U8 start",
         "output_V": [
           4.943152,
@@ -11021,6 +11063,7 @@
           "R49.1": 0.0055
         },
         "min_V": 4.75,
+        "max_V": 5.25,
         "connector": {
           "lcsc": "C165948",
           "mpn": "TYPE-C-31-M-12"
@@ -11040,6 +11083,7 @@
           "RH4.1": 0.00306
         },
         "min_V": 4.8,
+        "max_V": 5.3,
         "connector": {
           "lcsc": "C2682170",
           "mpn": "A71-05H4-111N1"

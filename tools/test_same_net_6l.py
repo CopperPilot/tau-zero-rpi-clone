@@ -41,14 +41,21 @@ CASES = {  # name: (expected gap or None, layer, paths). All in 0.1 mm tracks of
     "chamfered branch": (None, "F.Cu", [[(0, 0), (2, 0)], [(.9, 0), (1, .1), (1, 1)]])}
 
 
+PLACES = {  # name: (places, runs) of the 0.25 mm rule. A run is one pair of straight tracks, legs and end pieces alike, a place is one spot to redraw.
+    "meander of five legs": (1, 12, [[(0, 0), (0, 2), (.3, 2), (.3, 0), (.6, 0), (.6, 2), (.9, 2), (.9, 0), (1.2, 0), (1.2, 2)]]),
+    "two folds on one long track": (2, 8, [[(0, 0), (1, 0), (1, .5), (1.25, .5), (1.25, 0), (3, 0), (3, .5), (3.25, .5), (3.25, 0), (4, 0)]]),
+    "one long track beside two short ones": (2, 2, [[(0, 0), (4, 0)], [(0, .3), (1, .3)], [(3, .3), (4, .3)]])}
+
+
 @pytest.fixture(scope="module")
 def planted(tmp_path_factory):
     """All cases on one copy of the board, 5 mm apart on empty laminate. Net DDR_A1 has no other copper there."""
     text = ""
-    for k, (_, layer, paths) in enumerate(CASES.values()):
+    rows = [(5 * k, layer, paths) for k, (_, layer, paths) in enumerate(CASES.values())]
+    for y, layer, paths in rows + [(-5 * k - 20, "F.Cu", paths) for k, (_, _, paths) in enumerate(PLACES.values())]:
         for path in paths:
             for (x0, y0), (x1, y1) in zip(path, path[1:]):
-                text += (f'(segment (start {20 + x0:.4f} {5 * k + y0:.4f}) (end {20 + x1:.4f} {5 * k + y1:.4f}) (width 0.1) '
+                text += (f'(segment (start {20 + x0:.4f} {y + y0:.4f}) (end {20 + x1:.4f} {y + y1:.4f}) (width 0.1) '
                          f'(layer "{layer}") (net "DDR_A1"))')
     pcb = tmp_path_factory.mktemp("planted") / same_net.BOARD.name
     pcb.write_text(same_net.BOARD.read_text().rstrip().removesuffix(")") + text + "\n)\n")
@@ -62,6 +69,20 @@ def test_planted_tracks(planted, name):
     assert bool(runs) == (gap is not None), runs
     if runs:
         assert {r["layer"] for r in runs} == {layer} and gap - .002 <= min(r["gap_mm"] for r in runs) < gap + .05
+
+
+@pytest.mark.parametrize("name", PLACES)
+def test_runs_at_one_spot_are_one_place(planted, name):
+    k, (want, pairs, _) = list(PLACES).index(name), PLACES[name]
+    runs = [r for r in planted if -5 * k - 21 < r["at"][1] < -5 * k - 17]
+    found = same_net.places(runs)
+    assert (len(found), len(runs)) == (want, pairs)
+    assert sum(p["runs"] for p in found) == len(runs) and sum(p["mm"] for p in found) == pytest.approx(sum(r["mm"] for r in runs))
+    assert all(p["gap_mm"] == min(r["gap_mm"] for r in runs if r["place"] == p["place"]) for p in found)
+
+
+def test_places_keep_nets_and_layers_apart(planted):
+    assert len({r["place"] for r in planted}) == len({(r["place"], r["net"], r["layer"]) for r in planted}) == len(same_net.places(planted))
 
 
 def test_a_track_near_its_own_land():

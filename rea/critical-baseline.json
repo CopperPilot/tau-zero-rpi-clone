@@ -3007,7 +3007,7 @@
  "land_part.CC7": {
   "value": [
    "Samsung CL05 020 10u",
-   "C15525"
+   "C315248"
   ],
   "sense": "equal"
  },
@@ -3021,7 +3021,7 @@
  "land_part.CH2": {
   "value": [
    "Samsung CL05 020 10u",
-   "C15525"
+   "C315248"
   ],
   "sense": "equal"
  },
@@ -3091,7 +3091,7 @@
  "land_part.CU4": {
   "value": [
    "Samsung CL05 020 10u",
-   "C15525"
+   "C315248"
   ],
   "sense": "equal"
  },
@@ -4445,7 +4445,7 @@
  },
  "body.CC7": {
   "value": [
-   "C15525",
+   "C315248",
    [
     1.0,
     0.5
@@ -4715,7 +4715,7 @@
  },
  "body.CH2": {
   "value": [
-   "C15525",
+   "C315248",
    [
     1.0,
     0.5
@@ -5180,7 +5180,7 @@
  },
  "body.CU4": {
   "value": [
-   "C15525",
+   "C315248",
    [
     1.0,
     0.5
@@ -7606,7 +7606,7 @@
   "sense": "min"
  },
  "dc_drop.U8 start.available_mV": {
-  "value": 676.336,
+  "value": 466.962,
   "sense": "max"
  },
  "land_part.R52": {
@@ -7649,7 +7649,7 @@
   "sense": "equal"
  },
  "lands.Murata DFE201612E": {
-  "value": "12431eedd3e6e281",
+  "value": "c03c733372d0fb8f",
   "sense": "equal"
  },
  "land_part.L3": {
@@ -7864,43 +7864,43 @@
   "sense": "equal"
  },
  "supply.rail_floor_V": {
-  "value": 4.544,
+  "value": 4.75,
   "sense": "min"
  },
  "dc_drop.5 V U2.2.available_mV": {
-  "value": 1673.634,
+  "value": 1672.904,
   "sense": "max"
  },
  "dc_drop.5 V U2.17.available_mV": {
-  "value": 1673.634,
+  "value": 1672.904,
   "sense": "max"
  },
  "dc_drop.5 V U2.20.available_mV": {
-  "value": 1673.634,
+  "value": 1672.904,
   "sense": "max"
  },
  "dc_drop.5 V U3.4.available_mV": {
-  "value": 1945.77,
+  "value": 1944.921,
   "sense": "max"
  },
  "dc_drop.5 V J1.1.available_mV": {
-  "value": 312.956,
+  "value": 86.139,
   "sense": "max"
  },
  "dc_drop.5 V J1.12.available_mV": {
-  "value": 312.956,
+  "value": 86.139,
   "sense": "max"
  },
  "dc_drop.5 V J1.23.available_mV": {
-  "value": 312.956,
+  "value": 86.139,
   "sense": "max"
  },
  "dc_drop.5 V DP40.2.available_mV": {
-  "value": 312.956,
+  "value": 86.139,
   "sense": "max"
  },
  "dc_drop.5 V DP40.4.available_mV": {
-  "value": 312.956,
+  "value": 86.139,
   "sense": "max"
  },
  "load_floor.TYPEC2.A4B9.min_V": {
@@ -7960,23 +7960,23 @@
   "sense": "min"
  },
  "load_floor.J1.1.min_V": {
-  "value": 4.5,
+  "value": 4.75,
   "sense": "min"
  },
  "load_floor.J1.12.min_V": {
-  "value": 4.5,
+  "value": 4.75,
   "sense": "min"
  },
  "load_floor.J1.23.min_V": {
-  "value": 4.5,
+  "value": 4.75,
   "sense": "min"
  },
  "load_floor.DP40.2.min_V": {
-  "value": 4.5,
+  "value": 4.75,
   "sense": "min"
  },
  "load_floor.DP40.4.min_V": {
-  "value": 4.5,
+  "value": 4.75,
   "sense": "min"
  },
  "load_floor.TYPEC1.A4B9.not_a_load": {
@@ -8051,6 +8051,121 @@
   "value": true,
   "sense": "equal"
  },
+ "dc_pitch./Dual USB-C Power and Data, Status LEDs/USB1_VBUS": {
+  "value": 0.15,
+  "sense": "max"
+ },
+ "dc_pitch./Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/HDMI_5V": {
+  "value": 0.15,
+  "sense": "max"
+ },
+ "dc_pitch.+3V3": {
+  "value": 0.15,
+  "sense": "max"
+ },
+ "dc_pitch.+0V9_VDD_SYS": {
+  "value": 0.15,
+  "sense": "max"
+ },
+ "dc_pitch.+0V9_VDD_CPU": {
+  "value": 0.15,
+  "sense": "max"
+ },
+ "dc_pitch.+3V3_VCC_IO": {
+  "value": 0.15,
+  "sense": "max"
+ },
+ "dc_pitch.+1V35_VCC_DRAM": {
+  "value": 0.35,
+  "sense": "max"
+ },
+ "dc_pitch.+1V8": {
+  "value": 0.15,
+  "sense": "max"
+ },
+ "dc_pitch.+5V": {
+  "value": 0.15,
+  "sense": "max"
+ },
+ "dc_pitch./Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS": {
+  "value": 0.15,
+  "sense": "max"
+ },
+ "dc_pitch.GND": {
+  "value": 0.5,
+  "sense": "max"
+ },
+ "mlcc.C49.minimum_rating_V": {
+  "value": 10,
+  "sense": "min"
+ },
+ "mlcc.C49.minimum_uF": {
+  "value": 2.4,
+  "sense": "min"
+ },
+ "mlcc.C49.bias_V": {
+  "value": 5.25,
+  "sense": "min"
+ },
+ "mlcc.C49.max_tolerance": {
+  "value": 0.2,
+  "sense": "max"
+ },
+ "mlcc.C49.bounded.thermal": {
+  "value": 0.15,
+  "sense": "min"
+ },
+ "mlcc.C49.bounded.aging": {
+  "value": 0.05,
+  "sense": "min"
+ },
+ "mlcc.C49.bounded.signal": {
+  "value": 0.35,
+  "sense": "min"
+ },
+ "mlcc.C49.stress.thermal": {
+  "value": 0.15,
+  "sense": "min"
+ },
+ "mlcc.C49.stress.aging": {
+  "value": 0.1,
+  "sense": "min"
+ },
+ "mlcc.C49.stress.signal": {
+  "value": 0.45,
+  "sense": "min"
+ },
+ "bodies.C315248.CC7.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "bodies.C315248.CH2.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "bodies.C315248.CU4.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "dc_pitch.+5V1": {
+  "value": 0.15,
+  "sense": "max"
+ },
+ "mlcc_part.C315248": {
+  "value": "b648aed623e9cad2",
+  "sense": "equal"
+ },
+ "mlcc.C49.nominal_uF": {
+  "value": [
+   22,
+   null
+  ],
+  "sense": "equal"
+ },
+ "load_floor.CP26.1.not_a_load": {
+  "value": true,
+  "sense": "equal"
+ },
  "protection.U8.limit_A": {
   "value": 1.0,
   "sense": "max"
@@ -8060,11 +8175,19 @@
   "sense": "max"
  },
  "protection.U8.input_V": {
-  "value": 4.532833,
+  "value": 4.533037,
   "sense": "max"
  },
  "protection_model.U8": {
   "value": "8808e502ec2361a8",
   "sense": "equal"
+ },
+ "protection.USB host 500 mA.max_V": {
+  "value": 5.25,
+  "sense": "max"
+ },
+ "protection.HDMI 55 mA.max_V": {
+  "value": 5.3,
+  "sense": "max"
  }
 }
