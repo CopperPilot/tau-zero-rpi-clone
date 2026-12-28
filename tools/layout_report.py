@@ -77,10 +77,12 @@ class State:
         self.open = {n for t in texts for n in re.findall(r"\[([^\]]+)\]", t)}
         self.ends = {(m[2], m[1]) for t in texts if (m := re.search(r"\[([^\]]+)\] of (\S+)", t))}
         # Parts and nets on which board and schematic differ. A finding there comes from that, not from a missing track
-        self.old_refs, self.old_nets = set(), set()
+        self.old_refs, self.old_nets, self.old_pads = set(), set(), set()
         for v in drc["schematic_parity"]:
             if v["type"] == "net_conflict":  # one pad on another net says nothing about the other pads of U1
                 self.old_nets |= set(re.findall(r"\(([^()]*(?:\([^()]*\))?[^()]*)\)", v["description"]))
+                # Also a pad without a net here, or without a pin there: no net of it could be found below
+                self.old_pads |= {f"{m[2]}.{m[1]}" for i in v["items"] if (m := re.search(r"\bpad (\S+) \[.*\] of (\S+)", i["description"], re.I))}
             else:
                 self.old_refs |= set(REF.findall(" ".join([v["description"], *(i["description"] for i in v["items"])])))
         names = {}
@@ -101,7 +103,7 @@ class State:
         if text.startswith(WHOLE):
             return "unclear"
         nets, refs = self.nets(text), set(REF.findall(text))
-        if nets & self.old_nets or refs & self.old_refs:
+        if nets & self.old_nets or refs & self.old_refs or {f"{r}.{p}" for r, p in PAD.findall(text)} & self.old_pads:
             return "fault"
         if ABSENT.search(text):
             return "unclear" if not nets or nets <= self.open and MORE.search(text) else "open" if nets <= self.open else "fault"
