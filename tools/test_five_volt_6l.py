@@ -56,5 +56,25 @@ def test_shared_budget():
 def test_profile_uses_these_numbers():
     d = json.loads(Path(ROOT / "rea/critical.json").read_text())
     five, = [c["currents_A"]["+5V"] for c in d["dc_drop"]["cases"]]
-    assert five["U8.10"] == pytest.approx(fv.u8_input(5., fv.PLANNING), rel=.002)
-    assert d["supply"]["external_A"] == pytest.approx(fv.u8_input(d["supply"]["bus_floor_V"], fv.PLANNING), abs=1e-4)
+    u8 = d["protection"]["converters"]["U8"]
+    assert u8["efficiency"] == fv.PLANNING and u8["output_V"][0] <= fv.output()[0] and u8["output_V"][1] >= fv.output()[2]
+    # Highest output at the lowest input: more than at 5 V, and at least what the load line takes at its floor.
+    assert five["U8.10"] == pytest.approx(fv.u8_input(u8["input_V"], u8["efficiency"], u8["output_V"][1]), abs=1e-4)
+    assert five["U8.10"] > fv.u8_input(5., fv.PLANNING)
+    assert d["supply"]["external_A"] >= max(five["U8.10"], fv.u8_input(d["supply"]["bus_floor_V"], fv.PLANNING))
+
+
+def test_gate_model_of_u8():
+    """The converter of the protection gate: its input voltage is proven by its own budget, and U6 keeps 0.125 A."""
+    from rea_hardware.gates.protection import Profile
+    d = json.loads(Path(ROOT / "rea/critical.json").read_text())
+    guard, (case,) = Profile.model_validate(d["protection"]), d["dc_drop"]["cases"]
+    u8, budgets = guard.converters["U8"], {b["name"]: b for b in case["budgets"]}
+    assert all(p.chain[0] == "U6" and p.chain[1] == "U8" for p in guard.paths.values())
+    assert u8.input_V <= guard.supply_V - budgets[u8.input_budget]["available_mV"] / 1000 < u8.input_V + 1e-5
+    for name, path in guard.paths.items():
+        assert budgets[name]["available_mV"] == pytest.approx((u8.output_V[0] - path.min_V) * 1000)
+    rail = case["currents_A"]["+5V"]
+    assert guard.external_A() == pytest.approx(rail["U8.10"], abs=1e-9)
+    assert guard.switches["U6"].limits()["min_A"] + rail["U6.6"] == pytest.approx(.125, abs=.0005)
+    assert u8.limit_A == 1. and -case["currents_A"]["+5V1"]["U8.6"] < .57

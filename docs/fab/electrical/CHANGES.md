@@ -173,7 +173,19 @@ New net **+5V1** from a TPS63802 buck-boost. It feeds U4 (TYPEC2) and U5 (HDMI) 
 
   The load line case 5 W at 150 mOhm gives 4.70 V on +5V. Its floor there is now 4.544 V: the 4.50 V of J1 and DP40 plus 19 mOhm of copper. The case passes for that reason, and TYPEC2 and HDMI are judged
   behind U8. The copper of a layout is judged at each pin by section dc_drop of `rea/critical.json`.
-- **Checks still open**: (1) The protection gate of the pipeline cannot follow a path through a converter, so it is expected to report the USB and HDMI paths. (2) No layout has U8 yet.
+- **Protection gate**: rea-hardware v410 follows a path through a converter. `rea/protection-6l.json` describes U8 to it, and v409 refuses that file. Least headroom of the lowest limit: U6 0.125 A.
+
+| Number | Value | Source |
+|---|---|---|
+| Output | 4.943 to 5.204 V | five_volt.py and the feedback section, the wider of the two |
+| Efficiency | 90 % | our planning value, TI's typical curve gives 93 % (p23 Fig 10-10) |
+| Lowest input | 4.533 V | 5 V less the 467 mV of the budget "U8 start" (4.845 V at the plug, 4.33 V highest start voltage) |
+| Input current | 0.723 A | 0.567 A at 5.204 V out, 90 %, 4.533 V in. Before: 0.635 A, at 5 V in and 5.045 V out |
+| Output limit | 1.0 A | highest output current of TI's typical curves at 5.2 V out (p23, p24 Figs 10-10, 10-13, 10-14). TI guarantees none at 5 V: 2 A on p1 is for 3.3 V out. Eq 1 and 2 (p18) with the 4 A minimum peak current in boost (p6) give at least 2.6 A |
+| U6 | 2.172 A against 2.297 A | sum of the case "Simultaneous load" against RE2 and the 11 % of TI TPS259470 SLVSFC9C |
+
+  This case leaves J1 and DP40 empty and is lighter than the full peak load above. The 0.053 A at 4.845 V in the table above still decides the power budget.
+- **Checks still open**: no layout has U8 yet.
 
 ## Conditions, not schematic changes
 - Supply: a USB-C source rated 3 A that holds at least 4.845 V at the TYPEC1 plug at 2.3 A. At 4.75 V the calculated eFuse margin at full load is only 4 mA, so 4.75 V is not supported. Never feed the header or FPC +5V while relying on board protection.

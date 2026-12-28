@@ -8050,5 +8050,21 @@
  "load_floor.RH4.1.not_a_load": {
   "value": true,
   "sense": "equal"
+ },
+ "protection.U8.limit_A": {
+  "value": 1.0,
+  "sense": "max"
+ },
+ "protection.U8.efficiency": {
+  "value": 0.9,
+  "sense": "max"
+ },
+ "protection.U8.input_V": {
+  "value": 4.532833,
+  "sense": "max"
+ },
+ "protection_model.U8": {
+  "value": "8808e502ec2361a8",
+  "sense": "equal"
  }
 }

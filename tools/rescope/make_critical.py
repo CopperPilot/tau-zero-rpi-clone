@@ -263,8 +263,23 @@ def dc_drop(design, protection, feedback):
     buck = out["+3V3"] * 3.39 / (PATH_V * .8)
     pmic = {"U2.2": .24, "U2.17": .37, "U2.20": .36}
     usb_a, hdmi_a = sum(usb.values()), sum(hdmi.values())
-    # U8 feeds both switches. Its input is taken at 5 V and the planning efficiency, tools/rescope/five_volt.py.
-    boost = (usb_a + hdmi_a) * five_volt.output()[1] / (PATH_V * five_volt.PLANNING)
+    # U8 feeds both switches. The protection gate takes its input current at the highest output voltage and at the lowest input voltage that
+    # the budget "U8 start" allows. That budget keeps the size it has with U8 at 5 V in and the nominal output: this case has less current than
+    # the full peak load of five_volt.py, so each allowance on +5V shrinks by the ratio of the two.
+    u8 = protection["converters"]["U8"]
+    floors = load_floors.table()["loads"]
+    at_5V = sum(pmic.values()) + buck + (usb_a + hdmi_a) * five_volt.output()[1] / (PATH_V * u8["efficiency"])
+    share = at_5V / load_floors.full_load()["input_A"]
+    allowed = {pin: round((load_floors.PLUG_V - row["min_V"]) * share * 1000, 6) for pin, row in floors.items() if design.net[pin] == "+5V"}
+    # The wider of two calculations: five_volt.py and the divider of the feedback section, which the gate compares it with.
+    cfg, flat = critical.divider.Divider.model_validate(feedback["U8"]), dict.fromkeys(design.net, 0.)
+    ends = [critical.divider.interval(cfg, load, flat, flat) for load in cfg.loads.values()]
+    low, _, high = five_volt.output()
+    want = dict(input_V=round(protection["supply_V"] - allowed["U8.10"] / 1000 - 5e-7, 6),
+                output_V=[round(min(low, *(e["min_V"] for e in ends)) - 5e-7, 6), round(max(high, *(e["max_V"] for e in ends)) + 5e-7, 6)])
+    if want != {k: u8[k] for k in want}:
+        raise ValueError(f"rea/protection-6l.json, converter U8 is stale. It must have {json.dumps(want)}")
+    boost = (usb_a + hdmi_a) * u8["output_V"][1] / (u8["efficiency"] * u8["input_V"])
     rail5 = {**pmic, "U3.4": buck, "U8.10": boost}
     rails["+5V1"] = {"U8.6": -usb_a - hdmi_a, "U4.B1": usb_a, "U5.B1": hdmi_a}
     total = sum(rail5.values())
@@ -296,19 +311,16 @@ def dc_drop(design, protection, feedback):
     for name, switch, amps, net in (("USB host 500 mA", "U4", usb_a, USBC + "USB1_VBUS"),
                                     ("HDMI 55 mA", "U5", hdmi_a, HDMI_5V)):
         row = protection["paths"][name]
-        budget(name, round((five_volt.output()[0] - row["min_V"]) * 1000, 6),
+        budget(name, round((u8["output_V"][0] - row["min_V"]) * 1000, 6),
                {"+5V1": ["R50.1", f"{switch}.B1"], net: [f"{switch}.B2", row["output_pin"]], "GND": [row["return_pin"], "R51.2"]}, amps * ron[switch])
-    # Every load on +5V at its own pin, from the lowest allowed source. This case has less current than the full peak load of
-    # five_volt.py, so the allowance shrinks by the same ratio. The contacts of the plug count as a fixed loss.
-    share = total / load_floors.full_load()["input_A"]
+    # Every load on +5V at its own pin, from the lowest allowed source. The contacts of the plug count as a fixed loss.
     returns = {"U2": "U2.21", "U3": "U3.2", "U8": "U8.8", "J1": "J1.2", "DP40": "DP40.6"}
-    for pin, row in load_floors.table()["loads"].items():
-        if design.net[pin] == "+5V":
-            budget("U8 start" if pin == "U8.10" else f"5 V {pin}", round((load_floors.PLUG_V - row["min_V"]) * share * 1000, 6),
-                   {USBC + "TYPEC1_VBUS": ["TYPEC1.A4B9", "U6.5"], "+5V": ["U6.6", pin], "GND": [returns[pin.split(".")[0]], "TYPEC1.A1B12"]},
-                   total * (ron["U6"] + five_volt.CONTACT_OHM * 1000))
+    for pin, available in allowed.items():
+        budget("U8 start" if pin == "U8.10" else f"5 V {pin}", available,
+               {USBC + "TYPEC1_VBUS": ["TYPEC1.A4B9", "U6.5"], "+5V": ["U6.6", pin], "GND": [returns[pin.split(".")[0]], "TYPEC1.A1B12"]},
+               total * (ron["U6"] + five_volt.CONTACT_OHM * 1000))
     # +3V3: lowest output of the R40/R41 divider at no load, less the lowest voltage each load accepts.
-    cfg = critical.divider.Divider.model_validate(feedback)
+    cfg = critical.divider.Divider.model_validate(feedback["U3"])
     flat = {"supply": dict.fromkeys(design.net, 0.), "ground": dict.fromkeys(design.net, 0.)}
     for name in ("Radio VBAT", "Radio IO", "PG", "LPO"):
         load = cfg.loads[name]
@@ -451,9 +463,12 @@ def build(pcb):
     clamps = load("clamps")
     clamps["planes"] = [layer(name) for name in clamps["planes"]]
     fb = feedback(old["feedback"])
-    # The floor of +5V follows the loads that are on it. external_A is what U8 takes there, instead of the bare port currents.
+    # The floor of +5V follows the loads that are on it. external_A is the input current of U8 in dc_drop() or, if that is
+    # more, what it takes at the floor.
     floor = load_floors.rail_floor(design.net)
-    supply = {**old["supply"], "external_A": round(five_volt.u8_input(floor, five_volt.PLANNING), 5), "bus_floor_V": floor}
+    drop = dc_drop(design, guard, fb)
+    u8_A = max(five_volt.u8_input(floor, five_volt.PLANNING), drop["cases"][0]["currents_A"]["+5V"]["U8.10"])
+    supply = {**old["supply"], "external_A": round(u8_A + 5e-6, 5), "bus_floor_V": floor}
     profile = dict(
         supply=supply, checklist_sha256=checklist_hash(),
         controller_family="h616", ddr_rules=rules, groups=nets, usb=old["usb"],
@@ -461,7 +476,7 @@ def build(pcb):
         bodies=bodies(old["bodies"], design), startup=startup(),
         filled_reference={**old["filled_reference"], "layers": dict(REFS.layers),
                           "extra_nets": [RADIO + "RF_LINE", "WL_SDIO_CLK", RADIO + "WL_LPO"]},
-        dc_drop=dc_drop(design, guard, fb["U3"]), clock_paths=CLOCK, land_patterns=drawings(old["lands"], design),
+        dc_drop=drop, clock_paths=CLOCK, land_patterns=drawings(old["lands"], design),
         pin_tables=fitted["pin_tables"], package_keepouts=fitted["package_keepouts"], mlcc=mlcc(old["mlcc"]),
         rf_path=antenna.profile(pcb).model_dump(mode="json"), line_sections=lines, feedback=fb, protection=guard,
         local_routes=load("local-routes"), clamps=clamps, plane_paths=corridors(pcb))

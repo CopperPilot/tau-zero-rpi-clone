@@ -5,7 +5,7 @@
     "limit_A": 2.6251968503937007,
     "limit_tolerance": 0.11,
     "resistor_tolerance": 0.02212,
-    "external_A": 0.69899,
+    "external_A": 0.72287,
     "cases": [
       {
         "name": "3 W at 100 mOhm",
@@ -3259,25 +3259,25 @@
             "U5.B1": 0.06112
           },
           "+5V": {
-            "U6.6": -2.0845560777777776,
+            "U6.6": -2.172174574669692,
             "U2.2": 0.24,
             "U2.17": 0.37,
             "U2.20": 0.36,
             "U3.4": 0.4793121000000001,
-            "U8.10": 0.6352439777777776
+            "U8.10": 0.7228624746696919
           },
           "/Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS": {
-            "TYPEC1.A4B9": -2.0845560777777776,
-            "U6.5": 2.0845560777777776
+            "TYPEC1.A4B9": -2.172174574669692,
+            "U6.5": 2.172174574669692
           },
           "GND": {
-            "TYPEC1.A1B12": 2.0845560777777776,
+            "TYPEC1.A1B12": 2.172174574669692,
             "TYPEC2.A1B12": -0.5,
             "R49.2": -0.0055,
             "HDMI1.7": -0.06112,
             "U2.21": 2.5857142857142854,
             "U3.2": 0.08624789999999999,
-            "U8.8": -0.06862397777777773,
+            "U8.8": -0.156242474669692,
             "U1.A1": -0.053784461152882206,
             "U1.A10": -0.053784461152882206,
             "U1.A18": -0.053784461152882206,
@@ -3372,7 +3372,7 @@
         "budgets": [
           {
             "name": "USB host 500 mA",
-            "available_mV": 193.166281,
+            "available_mV": 193.152,
             "fixed_mV": 27.296999999999997,
             "path": {
               "+5V1": [
@@ -3391,7 +3391,7 @@
           },
           {
             "name": "HDMI 55 mA",
-            "available_mV": 143.166281,
+            "available_mV": 143.152,
             "fixed_mV": 3.30048,
             "path": {
               "+5V1": [
@@ -3411,7 +3411,7 @@
           {
             "name": "5 V U2.2",
             "available_mV": 1673.634301,
-            "fixed_mV": 145.91892544444443,
+            "fixed_mV": 152.05222022687843,
             "path": {
               "/Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS": [
                 "TYPEC1.A4B9",
@@ -3430,7 +3430,7 @@
           {
             "name": "5 V U2.17",
             "available_mV": 1673.634301,
-            "fixed_mV": 145.91892544444443,
+            "fixed_mV": 152.05222022687843,
             "path": {
               "/Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS": [
                 "TYPEC1.A4B9",
@@ -3449,7 +3449,7 @@
           {
             "name": "5 V U2.20",
             "available_mV": 1673.634301,
-            "fixed_mV": 145.91892544444443,
+            "fixed_mV": 152.05222022687843,
             "path": {
               "/Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS": [
                 "TYPEC1.A4B9",
@@ -3468,7 +3468,7 @@
           {
             "name": "5 V U3.4",
             "available_mV": 1945.76996,
-            "fixed_mV": 145.91892544444443,
+            "fixed_mV": 152.05222022687843,
             "path": {
               "/Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS": [
                 "TYPEC1.A4B9",
@@ -3487,7 +3487,7 @@
           {
             "name": "U8 start",
             "available_mV": 467.166214,
-            "fixed_mV": 145.91892544444443,
+            "fixed_mV": 152.05222022687843,
             "path": {
               "/Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS": [
                 "TYPEC1.A4B9",
@@ -3506,7 +3506,7 @@
           {
             "name": "5 V J1.1",
             "available_mV": 312.956008,
-            "fixed_mV": 145.91892544444443,
+            "fixed_mV": 152.05222022687843,
             "path": {
               "/Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS": [
                 "TYPEC1.A4B9",
@@ -3525,7 +3525,7 @@
           {
             "name": "5 V J1.12",
             "available_mV": 312.956008,
-            "fixed_mV": 145.91892544444443,
+            "fixed_mV": 152.05222022687843,
             "path": {
               "/Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS": [
                 "TYPEC1.A4B9",
@@ -3544,7 +3544,7 @@
           {
             "name": "5 V J1.23",
             "available_mV": 312.956008,
-            "fixed_mV": 145.91892544444443,
+            "fixed_mV": 152.05222022687843,
             "path": {
               "/Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS": [
                 "TYPEC1.A4B9",
@@ -3563,7 +3563,7 @@
           {
             "name": "5 V DP40.2",
             "available_mV": 312.956008,
-            "fixed_mV": 145.91892544444443,
+            "fixed_mV": 152.05222022687843,
             "path": {
               "/Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS": [
                 "TYPEC1.A4B9",
@@ -3582,7 +3582,7 @@
           {
             "name": "5 V DP40.4",
             "available_mV": 312.956008,
-            "fixed_mV": 145.91892544444443,
+            "fixed_mV": 152.05222022687843,
             "path": {
               "/Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS": [
                 "TYPEC1.A4B9",
@@ -10986,10 +10986,32 @@
         "ceiling_A": 0.5
       }
     },
+    "converters": {
+      "U8": {
+        "lcsc": "C2845237",
+        "mpn": "TPS63802DLAR",
+        "source": "TI SLVSEU9D pp 1, 6, 7, 18, 23, 24",
+        "assumptions": "input_V is 5 V less the budget 'U8 start'. output_V is the range of tools/rescope/five_volt.py. Efficiency 0.90 is our planning value, TI's typical curve gives 0.93 (Fig 10-10). limit_A is not guaranteed by TI: 1.0 A is the highest output current of its typical curves at 5.2 V out (Figs 10-10, 10-13, 10-14). Eq 1 and 2 with the 4 A minimum peak current in boost give at least 2.6 A.",
+        "vin": "U8.10",
+        "vout": "U8.6",
+        "ground": "U8.8",
+        "sense": "R50.1",
+        "sense_return": "R51.2",
+        "input_V": 4.532833,
+        "input_budget": "U8 start",
+        "output_V": [
+          4.943152,
+          5.204464
+        ],
+        "efficiency": 0.9,
+        "limit_A": 1.0
+      }
+    },
     "paths": {
       "USB host 500 mA": {
         "chain": [
           "U6",
+          "U8",
           "U4"
         ],
         "output_pin": "TYPEC2.A4B9",
@@ -11007,6 +11029,7 @@
       "HDMI 55 mA": {
         "chain": [
           "U6",
+          "U8",
           "U5"
         ],
         "output_pin": "HDMI1.18",
