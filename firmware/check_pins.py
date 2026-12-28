@@ -19,7 +19,9 @@ with dtc, and checks pin by pin:
   8. the 5 V tree: every fixed regulator has the input its chip has on the board, and the accessory
      pins of J1 and the 40-pin header are on the output of their limiter U9. Every supply and ground contact
      of both connectors, the voltages, enable pins, current limit resistors and feedback dividers;
-  9. the power limits of the device tree: highest CPU clock 1008 MHz, shutdown at 105 C, GPU off.
+  9. the power limits of the device tree: highest CPU clock 1008 MHz, shutdown at 105 C, GPU off;
+ 10. HDMI in the Linux device tree (--linux-dtb): the whole path from the display engine to the connector
+     HDMI1 is switched on and linked, and the HDMI supply is the net on U1 VCC_HDMI.
 
 Exit status 0 only if every check passes. Warnings do not fail the run.
 """
@@ -746,6 +748,44 @@ def check_power(dt, label):
         ok("%s: the GPU is off" % label)
 
 
+# Every link of the picture's way out, as node path patterns that must be enabled
+DISPLAY_NODES = [r"/display-engine$", r"/mixer@280000$", r"/tcon-top@6510000$", r"/lcd-controller@6515000$",
+                 r"/hdmi@6000000$", r"/hdmi-phy@6010000$", r"/hdmi-connector$"]
+
+
+def check_display(nl, dt, label):
+    """HDMI of the Linux device tree. Without one of these nodes or links the board starts with a dark screen."""
+    found = {}
+    for pat in DISPLAY_NODES:
+        n = dt.find(lambda x: re.search(pat, x.path))
+        if len(n) != 1 or not dt.enabled(n[0]):
+            fail("%s: display node %s is missing or disabled" % (label, pat))
+        else:
+            found[pat] = n[0]
+    if len(found) != len(DISPLAY_NODES):
+        return
+
+    def linked(a, b):
+        """An endpoint below a points to an endpoint below b and back."""
+        for e in dt.nodes:
+            if e.path.startswith(a.path + "/") and "remote-endpoint" in e.props:
+                r = dt.ph.get(cells(e.props["remote-endpoint"])[0])
+                if r is not None and r.path.startswith(b.path + "/") and \
+                        dt.ph.get((cells(r.props.get("remote-endpoint", "")) or [None])[0]) is e:
+                    return True
+        return False
+    _, mixer, top, tcon, hdmi, phy, con = [found[p] for p in DISPLAY_NODES]
+    for a, b in ((mixer, top), (top, tcon), (tcon, top), (top, hdmi), (hdmi, con)):
+        (ok if linked(a, b) else fail)("%s: display link %s to %s" % (label, a.path, b.path))
+    if dt.ph.get((cells(hdmi.props.get("phys", "")) or [None])[0]) is not phy:
+        fail("%s: the HDMI controller does not use the HDMI PHY" % label)
+    regs = {id(v["node"]): k for k, v in dt.regulators().items()}
+    tgt = dt.ph.get((cells(hdmi.props.get("hvcc-supply", "")) or [None])[0])
+    net = REG_NETS.get(regs.get(id(tgt)))
+    want = {n for (r, p), (n, fn) in nl.pins.items() if r == "U1" and fn.startswith("VCC_HDMI")}
+    (ok if want == {net} else fail)("%s: HDMI hvcc-supply is on net %s, U1 VCC_HDMI on %s" % (label, net, sorted(want)))
+
+
 def check_power_wiring(nl):
     """Connector supply pins, enable pins, current limits and feedback dividers of the netlist."""
     print("\n--- accessory connectors, enables, current limits")
@@ -993,7 +1033,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--sch", help="KiCad root schematic (exported with kicad-cli)")
     ap.add_argument("--netlist", help="use an already exported kicadxml netlist instead of --sch")
-    ap.add_argument("--dtb", action="append", required=True, help="compiled device tree (repeatable)")
+    ap.add_argument("--dtb", action="append", default=[], help="compiled device tree (repeatable)")
+    ap.add_argument("--linux-dtb", action="append", default=[], help="compiled device tree for Linux: also checked for HDMI")
     ap.add_argument("--dtc", default="dtc")
     ap.add_argument("--defconfig", required=True)
     ap.add_argument("--dot-config", help="U-Boot build .config (checked against the defconfig)")
@@ -1010,10 +1051,14 @@ def main():
     print("netlist: %d components, %d nets, U1 pins named: %d" % (len(nl.comps), len(nl.nets), len(nl.soc)))
     funcs = parse_pinctrl(a.pinctrl)
     print("pinctrl driver: %d pins with functions" % len(funcs))
-    for dtb in a.dtb:
+    if not a.dtb + a.linux_dtb:
+        ap.error("need --dtb or --linux-dtb")
+    for dtb in a.dtb + a.linux_dtb:
         dt = DT(dtb, a.dtc)
         check_dt(nl, dt, os.path.basename(dtb), funcs)
         check_power(dt, os.path.basename(dtb))
+        if dtb in a.linux_dtb:
+            check_display(nl, dt, os.path.basename(dtb))
     check_power_wiring(nl)
     check_dedicated(nl)
     check_ddr(nl, a.reference_ddr, None)

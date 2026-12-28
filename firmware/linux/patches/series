@@ -1,0 +1,28 @@
+# H616 HDMI output for Linux v7.4: display engine 3.3, TCON TOP, TCON TV and the HDMI PHY.
+# Author of every patch: Jernej Skrabec, author of the DE2/DE3 driver and its reviewer in the MAINTAINERS file of Linux.
+# Licence: that of the files they change (GPL-2.0-or-later or GPL-2.0-only drivers; GPL-2.0-only OR BSD-2-Clause bindings; GPL-2.0+ OR MIT dtsi).
+# The files are unchanged "git format-patch" output of the commits below. build.sh applies them in this order with "git apply", no fuzz.
+#
+# 0001-0007  upstream: https://github.com/torvalds/linux, merged after v7.4 (for v7.5). Signed off by Chen-Yu Tsai, who committed them.
+# 0008-0017  not upstream yet: https://github.com/jernejsk/linux-1 branch h616-display-v1, the author's branch for submission, head
+#            e7aca4b22147e23b72064ba745d1008b327ec641 on linux-next 20261124. The head commit itself (other vendors' boards) is left out;
+#            linux/dts/ does the same for this board. Replace them with the upstream commits when these are merged.
+#
+# file                                                       origin commit
+0001-drm-sun4i-Add-support-for-DE33-CSC.patch                torvalds ea008133ef8078934a0dc2924a8263d645f0ee1c
+0002-drm-sun4i-vi_layer-Limit-formats-for-DE33.patch         torvalds b1ba050890684fc7615fe4c7d523f4f46c1696b1
+0003-drm-sun4i-Reject-fractional-source-coordinates-witho.patch torvalds f240bdee7ea178fe96d6d8510b9a9fac4d50ed88
+0004-dt-bindings-display-allwinner-Add-DE33-planes.patch     torvalds 6fad6c7a66e9584ac60863cb54b9c6c637219d74
+0005-drm-sun4i-Add-DE33-shared-plane-driver.patch            torvalds a1d012f31f6fb0563d122caec24be4f33359083e
+0006-dt-bindings-display-allwinner-Split-H616-DE33-layer-.patch torvalds daefcb60c18cc4e9651c6699077304ed4f2744bf
+0007-drm-sun4i-Switch-DE33-to-split-plane-bindings.patch     torvalds edb16093db0f7262c07155d1bc3467921616a1df
+0008-dt-bindings-display-sun4i-tcon-Add-R40-TCON-LCD.patch   jernejsk 2e11fc876ce0c86ee8ab75b5e96adbf4e09c4e91
+0009-dt-bindings-display-Add-H616-display-engine-compatib.patch jernejsk d62e201a3e26cd4406c8f4bfb40003753c4db96d
+0010-drm-sun4i-Add-support-for-H616-TCON-TOP.patch           jernejsk 172dc15899463ec651cbbe9c3e8a89e04d7de9d8
+0011-drm-sun4i-tcon-Request-LVDS-reset-as-shared.patch       jernejsk 620614c2903af735976e2edbb48787cd5a64af7f
+0012-drm-sun4i-tcon-top-Route-LCD-TCONs-to-the-LCD-pins.patch jernejsk c33942c5a29e8e4234ceb5140a2a949e68041f2c
+0013-drm-sun4i-tcon-Add-support-for-R40-LCD.patch            jernejsk 200d19295bba957edf1867150fd57ae5e01d35bf
+0014-drm-sun4i-Add-H616-TCON-TV-support.patch                jernejsk 93e7003ab6c3ae834756d844c04893dd5485c52a
+0015-drm-sun4i-Add-support-for-H616-HDMI-PHY.patch           jernejsk ed1cd355ac0a1ae6ef1276adfc2f5b5657a8f3a2
+0016-drm-sun4i-Add-compatible-for-H616-display-engine.patch  jernejsk 50b02d5bde2aeae3edeac4820d42caaa39b38983
+0017-arm64-dts-allwinner-h616-Add-display-pipeline.patch     jernejsk c194786587baac11aafa90c761ffd231e5298b8c

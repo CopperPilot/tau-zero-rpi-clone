@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Mutation tests for check_pins.py: each case breaks one thing (device tree, defconfig or netlist)
 # and the checker must exit non-zero with the expected message. The unmodified inputs must pass.
-# Usage: tests/test_check_pins.sh   (after build.sh: uses the build dir, the kicad netlist export and out/)
+# Usage: tests/test_check_pins.sh   (after build.sh: uses the patched Linux in the build dir, the kicad netlist export and out/)
 set -uo pipefail
 FW=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 BUILD=${TAU_BUILD_DIR:-$FW/../build}; BUILD=$(cd "$BUILD" && pwd)
@@ -9,16 +9,17 @@ TAU_SCH=${TAU_SCH:-$FW/../hardware/tau-zero-rpi-clone.kicad_sch}
 HT=$BUILD/hosttools/bin; [ -d "$HT" ] && PATH=$HT:$PATH
 DTC=$BUILD/obj/u-boot/scripts/dtc/dtc; [ -x "$DTC" ] || DTC=$(command -v dtc)
 W=$BUILD/tmp/mut; rm -rf "$W"; mkdir -p "$W"
-LDTS=$BUILD/src/linux/arch/arm64/boot/dts/allwinner
+LDTS=$BUILD/obj/linux-src/arch/arm64/boot/dts/allwinner
 PINCTRL=(--pinctrl "$BUILD/src/linux/drivers/pinctrl/sunxi/pinctrl-sun50i-h616.c" --pinctrl "$BUILD/src/linux/drivers/pinctrl/sunxi/pinctrl-sun50i-h616-r.c")
 kicad-cli sch export netlist --format kicadxml -o "$W/net.xml" "$TAU_SCH" >/dev/null 2>&1 || { echo "kicad-cli failed"; exit 2; }
 
 build_dtb() { # in.dts out.dtb
-    cpp -nostdinc -undef -D__DTS__ -x assembler-with-cpp -I "$LDTS" -I "$BUILD/src/linux/include" -o "$W/pp.dts" "$1" 2>/dev/null &&
+    cpp -nostdinc -undef -D__DTS__ -x assembler-with-cpp -I "$LDTS" -I "$BUILD/obj/linux-src/include" -I "$FW/u-boot/dts" -o "$W/pp.dts" "$1" 2>/dev/null &&
     "$DTC" -I dts -O dtb -qq -o "$2" "$W/pp.dts"
 }
+DTBOPT=--dtb
 run() { # dtb defconfig netlist [dot-config]
-    python3 -I "$FW/check_pins.py" --netlist "$3" --dtb "$1" --dtc "$DTC" --defconfig "$2" --dot-config "${4:-$FW/out/u-boot.config}" \
+    python3 -I "$FW/check_pins.py" --netlist "$3" "$DTBOPT" "$1" --dtc "$DTC" --defconfig "$2" --dot-config "${4:-$FW/out/u-boot.config}" \
         "${PINCTRL[@]}" --reference-ddr "$FW/data/ref_h616_ddr3_map.csv" 2>&1
 }
 pass=0; failn=0
@@ -71,6 +72,23 @@ dts_case "U8 missing from the device tree"   's/regulator-name = "vcc-5v1"/regul
 dts_case "+5V1 described as 3.3 V"           's/<5050000>/<3300000>/' "regulator vcc-5v1 is 3.300 V"
 dts_case "ACC_5V described as 12 V"          '/^\treg_acc_5v:/,/^\t\};/ s/<5000000>/<12000000>/' "regulator acc-5v is 12.000 V"
 dts_case "ACC_5V with a range up to 12 V"    '/^\treg_acc_5v:/,/^\t\};/ s/max-microvolt = <5000000>/max-microvolt = <12000000>/' "regulator acc-5v is 5.000..12.000 V"
+
+LINUXDTS=$FW/linux/dts/sun50i-h616-tau-zero-linux.dts
+linux_case() { # name sed-expr needle    (empty expression: the unmodified file must pass)
+    sed -E "$2" "$LINUXDTS" > "$W/m.dts"
+    [ -z "$2" ] || ! cmp -s "$LINUXDTS" "$W/m.dts" || { echo "FAIL  $1 (sed did not change the dts)"; failn=$((failn+1)); return; }
+    if ! build_dtb "$W/m.dts" "$W/m.dtb"; then echo "FAIL  $1 (does not compile)"; failn=$((failn+1)); return; fi
+    out=$(DTBOPT=--linux-dtb run "$W/m.dtb" "$DEF" "$W/net.xml"); local rc=$? want=1
+    [ -n "$2" ] || want=0
+    expect "$1" "$3" "$want" "$out" "$rc"
+}
+linux_case "unmodified Linux device tree"    '' ""
+linux_case "HDMI controller off"             '/^&hdmi \{/,/^\};/ s/"okay"/"disabled"/' "hdmi@6000000$ is missing or disabled"
+linux_case "display engine off"              '/^&de \{/,/^\};/ s/"okay"/"disabled"/' "display-engine$ is missing or disabled"
+linux_case "TCON TV0 off"                    '/^&tcon_tv0 \{/,/^\};/ s/"okay"/"disabled"/' "lcd-controller@6515000$ is missing or disabled"
+linux_case "HDMI supply on 3.3 V"            's/hvcc-supply = <&reg_aldo1>/hvcc-supply = <\&reg_dldo1>/' "HDMI hvcc-supply"
+linux_case "connector linked to itself"      's/remote-endpoint = <&hdmi_con_in>/remote-endpoint = <\&hdmi_out_con>/' "display link /soc/hdmi@6000000"
+out=$(DTBOPT=--linux-dtb run "$W/base.dtb" "$DEF" "$W/net.xml"); expect "Linux device tree without display nodes" "is missing or disabled" 1 "$out" $?
 
 defcase() { # name sed needle
     sed -E "$2" "$DEF" > "$W/m.defconfig"; cmp -s "$DEF" "$W/m.defconfig" && { echo "FAIL  $1 (sed no-op)"; failn=$((failn+1)); return; }

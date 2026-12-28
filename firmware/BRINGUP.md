@@ -1,7 +1,7 @@
 # Tau Zero bring-up
 
-Image sources, versions and checksums: `build.sh`, `versions.env`, `out/SHA256SUMS`, `out/VERSIONS.txt`.
-Nothing in this file has been run on hardware yet. "Expected" values come from the schematic netlist,
+Image sources, versions and checksums: `build.sh`, `versions.env`, `out/SHA256SUMS`, `out/VERSIONS.txt`. How it was built and what was checked: `logs/BUILD-RECORD.md`.
+**This firmware has never run on a Tau Zero board, and no board exists yet.** It builds, and its pins are checked against the schematic. That is all that is proven. "Expected" values come from the schematic netlist,
 the AXP313A/AP6212/K4B4G1646E datasheet figures quoted in `docs/rescope/boot-v385/README.md`, and the
 pinned U-Boot/TF-A sources. Where a value is a guess it says so.
 
@@ -95,7 +95,7 @@ the SoC), which is what FEL needs.
 4. Write the SPI NOR (W25Q128, 16 MiB): `out/sunxi-fel -p spiflash-write 0 out/u-boot-sunxi-with-spl.bin`.
    The boot ROM reads SPL from offset 0 and SPL loads U-Boot from 0x8000 (`SYS_SPI_U_BOOT_OFFS`).
 5. Write an SD card: `dd if=out/tau-zero-sd.img of=/dev/sdX bs=1M conv=fsync` (as a user who owns the device),
-   or build your own with `scripts/make-sd-image.sh OUT.img out/u-boot-sunxi-with-spl.bin out/boot.scr out/sun50i-h616-tau-zero.linux.dtb [Image]`.
+   or build your own with `scripts/make-sd-image.sh OUT.img out/u-boot-sunxi-with-spl.bin out/boot.scr out/sun50i-h616-tau-zero.linux.dtb out/Image out/initramfs.cpio.gz`.
 6. Or expose the card over USB0 from U-Boot: `ums 0 mmc 0` and write it from the PC.
 
 Boot order of the H616 ROM: SD card (SDC0), eMMC/SDC2 (PC5 CLK has R19 pull-down, PC6 CMD has R20 pull-up, so
@@ -130,8 +130,14 @@ Hit any key to stop autoboot
 
 Reading it: `DRAM: 512 MiB` proves rank/width/size auto-detection found the 4 Gb x16 chip. 256 MiB or 1024 MiB means
 a data or address line problem. "Found U-Boot DTB ... model: Tau Zero" proves SPL passed our device tree to BL31.
-Then `boot.scr` drives WL_REG_ON/BT_REG_ON low, sleeps 1 s and boots `/Image` with
+Then `boot.scr` drives WL_REG_ON/BT_REG_ON low, sleeps 1 s and starts Linux: `/Image`, `/initramfs.cpio.gz` and
 `/dtb/allwinner/sun50i-h616-tau-zero.dtb` from the first partition (ext4). Without `/Image` it says so and stays at the prompt.
+
+The image has no Linux distribution. It has a small bring-up system that runs from memory: a busybox shell, the radio files and
+`tau-check`, which prints what the kernel found (clock cap, trips, regulators, display, SD, USB, radio, flash). It runs once at start-up. The shell is
+open on UART0 and on HDMI **as root without a password: do not connect such a card to a network**. To use a distribution, make a second partition on
+the card and unpack an arm64 root file system into it: if it has `/sbin/init`, the bring-up system starts that instead. The kernel has no modules, and the
+distribution must not replace it with its own kernel, which would lack the HDMI patches.
 
 ## 5. DRAM test
 
@@ -174,9 +180,14 @@ Then `boot.scr` drives WL_REG_ON/BT_REG_ON low, sleeps 1 s and boots `/Image` wi
 
 ## 6. Wi-Fi and Bluetooth (AP6212)
 
-Needs a kernel with `brcmfmac` and `hci_uart` and the firmware files from linux-firmware:
-`brcm/brcmfmac43430-sdio.bin`, `brcm/brcmfmac43430-sdio.clm_blob`, an AP6212 NVRAM text as
-`brcm/brcmfmac43430-sdio.tau,zero.txt` (from AMPAK), and `brcm/BCM43430A1.hcd` for Bluetooth.
+The kernel in the image has `brcmfmac` and `hci_uart` built in. The files for the module come from linux-firmware 20261224 and are listed with hash and licence in
+`radio/files.txt`. The build downloads them; they are not in this repository.
+
+| Part | In the image | Remark |
+|---|---|---|
+| Wi-Fi firmware | `brcmfmac43430-sdio.bin` + `.clm_blob` (silicon A1), `brcmfmac43430a0-sdio.bin` (silicon A0) | `dmesg` shows which one is asked for. AMPAK's names pair the AP6212 with A0 |
+| Calibration (NVRAM) | the AP6212 file of linux-firmware, for both | It is for AMPAK's module, not measured on this board. Its fixed MAC address is replaced: U-Boot makes one from the chip ID (alias `ethernet0`) |
+| Bluetooth patch file | **none** | No file with a clear licence fits. The free one (Raspberry Pi) is for a 37.4 MHz crystal, this module has 26 MHz: **do not use it**. AMPAK's own file has no licence text, see `radio/files.txt`. Bluetooth should start from ROM without it, with the faults that the patch would mend |
 
 Electrical first:
 - 32.768 kHz LPO at UW1 pin 24 (net `/Wi-Fi BT AP6212/WL_LPO`, behind the RW9/RW10 divider from TCXO Y3): present within
@@ -186,18 +197,26 @@ Electrical first:
 
 Software checks:
 - `dmesg | grep -i -E 'mmc1|brcmfmac'`: SDIO card found on mmc1, firmware version printed, no timeout.
-- `ip link` shows wlan0; `iw dev wlan0 scan | head`.
-- Bluetooth: `dmesg | grep -i bluetooth`, `btmgmt info` or `bluetoothctl show`: controller present, `hciconfig -a` shows
+- `ip link` shows wlan0, with a MAC address that starts with 02. Two boards must show different ones. A scan needs a distribution: `iw dev wlan0 scan | head`.
+- Bluetooth: `dmesg | grep -i bluetooth` shows a `BCM43430..` name and that the patch file was not found, which is expected. `ls /sys/class/bluetooth` shows hci0. With a distribution `btmgmt info` or `bluetoothctl show`: controller present, `hciconfig -a` shows
   the BCM43438/AP6212. If the HCI never appears, check the UART lines (uart1 on PG6..PG9) with the scope and the
   `shutdown-gpios` level on BT_REG_ON.
 - Wake lines: WL_WAKE_AP (PG15), BT_WAKE_AP (PG16), AP_WAKE_BT (PG17) are in the device tree; `cat /proc/interrupts` lists the host-wake IRQ.
 
 ## 7. HDMI
 
-Mainline Linux v7.4 and U-Boot v2026.10 have no H616 HDMI or display-engine driver, so this device tree only describes the
-connector and its 5 V switch, and this image shows no picture. **Armbian and LibreELEC both carry H616 display-engine and
-HDMI patches for current kernels**: use one of their kernels, with this board's device tree plus the display nodes from their
-patches, for the first picture. Those patches were read, not built or run here. Electrical checks need no driver:
+- **U-Boot shows nothing on HDMI.** U-Boot v2026.10 has no H616 display driver (its display driver knows A64, H3 and H5). A dark screen until Linux starts is
+  normal, so use the UART to follow SPL and U-Boot.
+- **Linux v7.4 alone has no H616 HDMI either.** The image carries 17 patches by the author of the Allwinner display driver: 7 are in mainline Linux for v7.5, 10 come from his
+  branch for submission and are not merged yet. Commits and licence: `linux/patches/series`.
+- What to expect, if the drivers work on this board: soon after U-Boot starts Linux, four penguins and the kernel text, then the `tau-check` report and a shell (USB keyboard on TYPEC2).
+- Not in the image: sound over HDMI (no driver for the H616 audio hub in v7.4 or in these patches), 3D (GPU off, section 9), hardware video scaling of odd sizes.
+- `boot.cmd` sets 1080p60 (148.5 MHz) with `video=HDMI-A-1:1920x1080@60`. Without it a 4K display would ask for 594 MHz, for which the lines of this board are not checked.
+  If the picture flickers or stays dark, try `1280x720@60` (74.25 MHz) there.
+- `tau-check` or `cat /sys/class/drm/card*-HDMI-A-1/status`: `connected` proves HPD, a list in `.../modes` proves DDC (Q4/Q5), a picture proves the TMDS lanes. No card at all:
+  `dmesg | grep -iE 'sun4i|hdmi|mixer|tcon'`, `cat /sys/kernel/debug/devices_deferred`.
+
+Electrical checks need no driver:
 - HDMI_5V at HDMI1.18 = 4.8 to 5.25 V (U5 TPS22950 is enabled by +3V3_VCC_IO and fed by U8, net +5V1).
 - With a display attached the sink drives HPD: HHPD (U1 G18) is divided 10k/18k from the connector, 5 V in gives about 3.2 V.
   CEC and DDC idle high (RH13/RH14 10 k to +3V3_VCC_IO on the SoC side of the Q4/Q5 level shifters, RH2/RH4 1.8 k to HDMI_5V on the connector side).
@@ -254,7 +273,9 @@ There is no lower GPU clock to fall back on: mainline v7.4 has no GPU operating 
 ## 10. Automatic checks
 
 - `build.sh` runs `check_pins.py` against the schematic netlist (kicad-cli export) and fails the build on any mismatch.
-- `tests/test_check_pins.sh` mutates the device tree, defconfig and netlist (64 cases) and requires each to be rejected.
+- `tests/test_drivers.py` looks for a built-in driver for every enabled device of the Linux device tree. `tests/test_qemu.sh` starts the kernel and the root file system on a machine of QEMU, which is not an H616.
+- `tests/test_image.sh` reads the finished card image back: SPL, U-Boot, kernel, device tree, root file system, radio files, and every file that `boot.cmd` loads.
+- `tests/test_check_pins.sh` mutates the device trees, defconfig and netlist (70 cases) and requires each to be rejected.
 
 ## FPC connector J1 (24 contacts, 0.5 mm, 0.4 A per contact)
 

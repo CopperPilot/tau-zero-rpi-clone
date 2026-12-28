@@ -28,6 +28,7 @@
 	aliases {
 		mmc0 = &mmc0;
 		mmc1 = &mmc1;
+		ethernet0 = &sdio_wifi;	/* U-Boot gives it a MAC address made from the chip ID */
 		serial0 = &uart0;
 		serial1 = &uart1;
 		serial5 = &uart5;
@@ -144,13 +145,13 @@
 	};
 
 	/*
-	 * Mini-HDMI (HDMI1). The H616 HDMI controller and display engine have
-	 * no upstream device tree node or driver yet (U-Boot v2026.10, Linux
-	 * v7.4), so only the connector and its supply can be described. The
-	 * TMDS lanes, DDC (HSCL/HSDA behind Q4/Q5 level shifters), CEC and HPD
-	 * are dedicated U1 pads, not muxable GPIOs.
+	 * Mini-HDMI (HDMI1). Only the connector and its supply are described
+	 * here, because U-Boot has no H616 display driver. For Linux the display
+	 * nodes are added in firmware/linux/dts/sun50i-h616-tau-zero-linux.dts.
+	 * The TMDS lanes, DDC (HSCL/HSDA behind Q4/Q5 level shifters), CEC and
+	 * HPD are dedicated U1 pads, not muxable GPIOs.
 	 */
-	hdmi-connector {
+	hdmi_connector: hdmi-connector {
 		compatible = "hdmi-connector";
 		type = "c";
 		hdmi-pwr-supply = <&reg_hdmi_5v>;
@@ -209,7 +210,8 @@
 
 /*
  * GPU off: Allwinner gives 1.6 A for SYS plus GPU and DCDC1 has 1.5 A. The
- * H616 has no display driver upstream, so nothing on screen is lost.
+ * display engine is a separate block: HDMI works without the GPU, 3D is
+ * drawn by the CPU.
  * Measure before enabling it: firmware/BRINGUP.md, section 9.
  */
 &gpu {

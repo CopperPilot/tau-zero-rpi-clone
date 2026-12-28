@@ -1,0 +1,35 @@
+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+/*
+ * Tau Zero for Linux: the board file that U-Boot uses too, plus what needs the
+ * display patches in firmware/linux/patches (H616 nodes &de, &hdmi, &tcon_tv0).
+ * U-Boot has no driver for them and its sun50i-h616.dtsi has no such nodes.
+ */
+#include "sun50i-h616-tau-zero.dts"
+
+&de {
+	status = "okay";
+};
+
+/* U1 F18 VCC_HDMI is on +1V8, the output ALDO1 of the PMIC. */
+&hdmi {
+	hvcc-supply = <&reg_aldo1>;
+	status = "okay";
+};
+
+&hdmi_out {
+	hdmi_out_con: endpoint {
+		remote-endpoint = <&hdmi_con_in>;
+	};
+};
+
+&hdmi_connector {
+	port {
+		hdmi_con_in: endpoint {
+			remote-endpoint = <&hdmi_out_con>;
+		};
+	};
+};
+
+&tcon_tv0 {
+	status = "okay";
+};
