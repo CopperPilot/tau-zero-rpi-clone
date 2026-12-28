@@ -89,6 +89,8 @@ Applied on branch fab/schematic. List and reasons: [electrical/CHANGES.md](fab/e
 
 - 28 Dec 07:45: M's agent notes (not checked by the orchestrator): DDR geometry final on the unrouted base `m1/work/n6`, 0 same-net runs under 0.25 mm on all nets, USB0-3 redrawn with 2 vias per line, skew under 2 ps and 90 ohm sections in band; best2 itself unchanged (35 open). D's notes: header pin-swap patch in `d1/pinswap/` passes ERC and `check_pins.py`; the H616 manual shows PC1/PC10/PC14 are not driven or read in our boot strap mode. The patch is not reviewed or merged.
 
+- 28 Dec: part-gap rule coded on fab/checks3 (f75150e, `tools/rescope/assembly.py`, under review): chip-BGA 0.45, chip-QFN 0.49, BGA-BGA 1.985, JLC table otherwise, no exceptions. Waiver is draft D2, so `limits.py` fails on purpose until it is accepted. Author's count of failing pairs: m1/best2 with new parts 66, d1/best_sync 45. Of these 23 and 19 involve a connector or switch, for which JLC has no row: the limit used is an assumption, sources being looked for.
+
 ## Schematic findings
 - Applied and merged: Y3 supply slowed with RW22 10k + CW27 1 uF on net WL_LPO_VCC (Epson fastest rise 1 ms/V, +3V3 gives 0.36); CW23 -> 22 uF 10 V C86295; Y3 and RE2 maker lands. Boards must re-sync these.
 - OPEN: 5 W load case fails at 150 mOhm (4.716 V against 4.75 V). A 1008 MHz / 0.95 V CPU cap passes by about 4 mV, but not with every load at peak. Needs a firmware cap (not implemented) and a decision on simultaneous loads.
