@@ -1,0 +1,224 @@
+"""tools/release.py: each way a check can fail to be a pass, planted once."""
+import hashlib
+import json
+from pathlib import Path
+import re
+import subprocess
+import sys
+
+import pytest
+
+import release as r
+
+
+@pytest.fixture
+def rel(tmp_path):
+    (tmp_path / "repo/tools").mkdir(parents=True)
+    return r.Release(tmp_path / "repo", tmp_path / "out", "/some/rea")
+
+
+@pytest.mark.parametrize("body,ok,code", [
+    ("print('fine')", True, 0), ("print('bad'); raise SystemExit(1)", False, 1), ("1/0", False, 1), ("", False, 0),
+    ("import os; print('x', flush=True); os.abort()", False, -6), ("import time; print('x', flush=True); time.sleep(9)", False, "timeout")])
+def test_a_tool_passes_only_with_exit_0_and_output(rel, body, ok, code):
+    (rel.root / "tools/a.py").write_text(body)
+    rel.tool("tools/a.py", timeout=1 if "sleep" in body else 60)
+    row, = rel.rows
+    assert (row.ok, row.code) == (ok, code) and row.result
+
+
+def test_a_missing_tool_or_program_fails(rel):
+    rel.tool("tools/none.py")
+    rel.run("X", ["/no/such/program"])
+    assert [(x.ok, x.code) for x in rel.rows] == [(False, "missing")] * 2
+
+
+def test_a_reader_that_breaks_fails(rel):
+    rel.run("X", [sys.executable, "-c", "print(1)"], judge=lambda c, t: json.loads("{"))
+    rel.run("Y", [sys.executable, "-c", "print(1)"], judge=r.erc(rel.out / "none.json"))
+    assert [x.ok for x in rel.rows] == [False, False]
+
+
+def test_result_file_and_exit(rel):
+    assert not rel.write([])                       # nothing measured
+    rel.add("a", "c", 0, True, "good")
+    rel.add("b", "c", "-", None, "left out")
+    assert rel.write([]) and json.loads((rel.out / "release.json").read_text())["passed"]
+    rel.add("c", f"/some/rea/x {rel.out}/y", 1, False, "a|b")
+    assert not rel.write([])
+    text = (rel.out / "RELEASE.md").read_text()
+    assert "1 of 2 rows fail" in text and "| c | `<rea>/x <out>/y` | 1 | **FAIL** | a/b |" in text
+
+
+DRC = dict(violations=[], schematic_parity=[], unconnected_items=[], ignored_checks=[])
+
+
+@pytest.mark.parametrize("change,code,bad", [
+    ({}, 0, []), ({"violations": [dict(type="clearance", severity="warning")]}, 0, [0]), ({"schematic_parity": [dict(type="missing")]}, 0, [1]),
+    ({"unconnected_items": [dict(type="unconnected_items")]}, 0, [2]), ({"ignored_checks": [dict(key="courtyards_overlap")]}, 0, [3]), ({}, 3, [0, 1, 2, 3])])
+def test_drc_report(tmp_path, change, code, bad):
+    path = tmp_path / "d.json"
+    path.write_text(json.dumps(DRC | change))
+    assert [i for i, row in enumerate(r.drc(path, "x")(code, "")) if not row[1]] == bad
+
+
+def test_drc_and_erc_reports_without_a_section_are_no_result(rel):
+    path = rel.out / "d.json"
+    for gone in DRC:
+        path.write_text(json.dumps({k: v for k, v in DRC.items() if k != gone}))
+        rel.run("DRC", [sys.executable, "-c", "print(1)"], judge=r.drc(path, "x"))
+    assert [x.ok for x in rel.rows] == [False] * 4
+
+
+@pytest.mark.parametrize("sheets,found,ignored,want", [(r.SHEETS, [], [], [True, True]), (r.SHEETS - 1, [], [], [False, True]),
+                                                     (r.SHEETS, [{}], [], [False, True]), (r.SHEETS, [], [dict(key="x")], [True, False])])
+def test_erc_report(tmp_path, sheets, found, ignored, want):
+    path = tmp_path / "e.json"
+    path.write_text(json.dumps(dict(sheets=[dict(violations=found)] + [dict(violations=[])] * (sheets - 1), ignored_checks=ignored)))
+    assert [row[1] for row in r.erc(path)(0, "")] == want
+
+
+def gate(name, status, *errors):
+    return dict(id=name, status=status, findings=[dict(severity="error", message=m) for m in errors])
+
+
+def test_gates():
+    seen = [gate("a", "PASS"), gate("b", "FAIL", "x"), gate("c", "SKIP"), gate("d", "ERROR"), gate("e", "PASS", "hidden"), gate("w", "WARN"), gate("mech.dfm", "FAIL", "y")]
+    rows = {name.split()[1]: ok for name, ok, _ in r.gates(["a", "b", "c", "d", "e", "lost", "w", "mech.dfm", "sourcing.bom", "board.critical"], False)(0, json.dumps(dict(results=seen)))}
+    assert rows == {"a": True, "b": False, "c": False, "d": False, "e": False, "w": True, "lost": False, "mech.dfm": None}
+    assert r.gates([], False)(0, '{"results": []}') == [("Gates", False, "no gate ran")]
+
+
+@pytest.mark.parametrize("line,code,ok", [("5 passed in 1s", 0, True), ("5 passed, 1 skipped in 1s", 0, False), ("4 passed, 1 xfailed in 1s", 0, False),
+                                          ("1 failed, 5 passed in 1s", 1, False), ("5 passed, 1 error in 1s", 1, False), ("5 passed in 1s", 3, False),
+                                          ("no tests ran in 0.1s", 5, False), ("", 0, False)])
+def test_suite(line, code, ok):
+    assert r.suite(code, line)[0] is ok
+
+
+def test_package_report_has_to_be_complete():
+    good = "".join(f"PASS  row {i}: fine\n" for i in range(11))
+    ok = lambda code, text: all(row[1] for row in r.packaged(code, text))  # noqa: E731
+    assert ok(0, good) and not ok(1, good) and not ok(0, good[:-20]) and not ok(0, "")
+    assert not ok(1, good.replace("PASS  row 3", "FAIL  row 3"))
+
+
+def test_only_the_step_file_may_be_published_elsewhere(tmp_path):
+    fab, ours = tmp_path / "new", tmp_path / "repo/fab"
+    for folder in (fab, ours):
+        folder.mkdir(parents=True)
+        for name in ("a.zip", "b.csv", "c.step"):
+            (folder / name).write_text(name)
+        (folder / "SHA256SUMS").write_text("".join(f"{hashlib.sha256(n.encode()).hexdigest()}  {n}\n" for n in ("a.zip", "b.csv", "c.step")))
+    found = lambda: list(r.published(tmp_path / "repo", fab))  # noqa: E731
+    assert not found()
+    (ours / "c.step").unlink()
+    assert not found()
+    (ours / "b.csv").write_text("old")
+    assert found() == ["fab/b.csv is another file"]
+    (ours / "b.csv").unlink()
+    (ours / "x.zip").write_text("")
+    assert len(found()) == 2
+    (ours / "SHA256SUMS").unlink()
+    assert len(found()) == 3
+
+
+def sh(folder, *args):
+    return subprocess.run(["git", "-C", str(folder), "-c", "user.name=t", "-c", "user.email=t@example.com", *args], check=True, capture_output=True, text=True).stdout.strip()
+
+
+def commit(folder, **files):
+    for name, text in files.items():
+        path = folder / name.replace("__", "/")
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text)
+    sh(folder, "add", "-A")
+    sh(folder, "commit", "-qm", "x")
+    return sh(folder, "rev-parse", "HEAD")
+
+
+def test_the_pipeline_pin(tmp_path):
+    rea = tmp_path / "rea"
+    rea.mkdir()
+    sh(rea, "init", "-q")
+    (rea / "src/rea_hardware").mkdir(parents=True)
+    (rea / "src/rea_hardware/__init__.py").write_text("")
+    (rea / "EXPERIMENTS.md").write_text("## v410 x\n## v411 y\n")
+    head = commit(rea)
+    assert not list(r.pipeline(rea, "v411", head))
+    assert any("pinned is" in p for p in r.pipeline(rea, "v411", "0" * 40))
+    assert any("full commit" in p for p in r.pipeline(rea, "v411", head[:7]))
+    assert any("v410" in p for p in r.pipeline(rea, "v410", head))
+    (rea / "src/rea_hardware/new.py").write_text("")
+    assert any("local changes" in p for p in r.pipeline(rea, "v411", head))
+    assert list(r.pipeline(tmp_path, "v411", head)) == [f"{tmp_path} is not a git checkout"]
+
+
+def test_firmware_outputs_have_to_be_the_recorded_ones(tmp_path):
+    repo, out = tmp_path / "repo", tmp_path / "fw"
+    repo.mkdir(), out.mkdir()
+    sh(repo, "init", "-q")
+    (repo / "firmware").mkdir()
+    (repo / "firmware/build.sh").write_text("1")
+    commit(repo)
+    (out / "a.bin").write_text("a")
+    line = f"{hashlib.sha256(b'a').hexdigest()}  a.bin\n{'0' * 64}  sunxi-fel\n"
+    (repo / "firmware/SHA256SUMS").write_text(line)
+    commit(repo)
+    assert not list(r.other_image(repo, out))
+    (out / "a.bin").write_text("b")
+    assert list(r.other_image(repo, out)) == ["a.bin is not the recorded one"]
+    (out / "a.bin").unlink()
+    assert list(r.other_image(repo, out)) == ["a.bin is missing"]
+    (out / "a.bin").write_text("a")
+    (repo / "firmware/check_pins.py").write_text("")     # does not go into the image
+    commit(repo)
+    assert not list(r.other_image(repo, out))
+    (repo / "firmware/build.sh").write_text("2")
+    commit(repo)
+    assert "firmware sources changed" in list(r.other_image(repo, out))[0]
+
+
+def test_no_firmware_directory_fails(rel):
+    r.firmware(rel, None, False, None)
+    assert rel.failed == ["Firmware pin check"]
+    r.firmware(rel, rel.out, False, None)
+    assert rel.failed[1:] == ["Firmware is the recorded one"]
+    r.firmware(rel, rel.out, False, rel.out)
+    assert len(rel.failed) == 4
+
+
+# Tools a Proof line names that are no check of the finished board
+NOT_A_CHECK = {"tools/check_design.py": "its audits, its gate and its judge are run one by one", "tools/rescope/availability.py": "needs the JLCPCB login, listed in ELSEWHERE",
+               "tools/rescope/ddr3_map.py": "a table", "tools/rescope/gen_ddr3_sheet.py": "wrote the sheet once", "tools/release.py": "itself"}
+
+
+def test_every_tool_of_the_checklist_is_run():
+    text = (r.ROOT / "docs/rescope/CHECKLIST.md").read_text()
+    source = Path(r.__file__).read_text()
+    named = {t for t in re.findall(r"tools/[a-z0-9_/]+\.py", text) if not Path(t).name.startswith("test_")}
+    assert len(named) > 15
+    audits = {f"tools/{a.split()[0]}" for a in r.AUDITS + r.STUDIES}
+    assert not [t for t in sorted(named - audits - NOT_A_CHECK.keys()) if f'rel.tool("{t}"' not in source]
+
+
+def test_every_named_script_exists_and_every_gate_left_out_has_a_reason():
+    from rea_hardware.gates import select
+
+    for line in r.AUDITS + r.STUDIES:
+        assert (r.ROOT / "tools" / line.split()[0]).is_file(), line
+    known = set(select())
+    assert not (set(r.NOT_OURS) | r.JUDGED | r.ONLINE) - known
+    assert all(r.NOT_OURS.values())
+
+
+def test_last_lines_of_a_log():
+    assert r.tail("FAIL  one\nok\n{\n}\nx\ny\nz\n]") == "FAIL  one / x / y / z"
+    assert r.tail('{"passed": false, "inputs_sha": "a", "rows": []}') == "passed False"
+
+
+def test_the_output_has_to_be_outside_and_new(tmp_path):
+    def run(out):
+        return subprocess.run([sys.executable, r.__file__, "--rea", str(tmp_path), "--out", str(out)], capture_output=True, text=True).returncode
+    assert run(r.ROOT / "build/x") == 2
+    assert run(tmp_path) not in (0, 2)
