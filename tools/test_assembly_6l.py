@@ -1,4 +1,4 @@
-"""Gaps between fitted parts: the reference board's for chips beside a BGA or QFN, JLCPCB's table for every other pair."""
+"""Gaps between fitted parts: JLCPCB's table, and JLCPCB's general 0.3 mm for the kinds of part that the table lacks."""
 import json
 
 import pytest
@@ -13,15 +13,34 @@ def test_every_fitted_part_is_measured_and_no_pair_is_too_close():
 
 
 @pytest.mark.parametrize("a, b, gap, stops", [
-    ("0201", "BGA", .449, True), ("0201", "BGA", .45, False), ("1206", "BGA", .449, True), ("1206", "BGA", .45, False),
-    ("0402", "QFN", .489, True), ("0402", "QFN", .49, False), ("1206", "QFN", .489, True), ("QFN", "0805", .49, False),
-    ("BGA", "BGA", 1.984, True), ("BGA", "BGA", 1.985, False),
-    # No evidence was found for these, so JLCPCB's table stays.
-    ("BGA", "QFN", 1.49, True), ("BGA", "QFN", 1.5, False), ("QFN", "QFN", .99, True), ("SOT", "BGA", .99, True), ("SOT", "QFN", .99, True),
-    ("QFP", "BGA", 1.49, True), ("QFP", "0201", .49, True), ("QFP", "0201", .5, False), ("0201", "0402", .149, True), ("0201", "0402", .15, False),
-    ("1206", "0201", .249, True), ("SOT", "0603", .199, True)])
+    # JLCPCB's table as it is, without a value of our own.
+    ("0201", "BGA", .99, True), ("0201", "BGA", 1.0, False), ("0402", "QFN", .99, True), ("0402", "QFN", 1.0, False),
+    ("BGA", "BGA", 1.985, True), ("BGA", "BGA", 2.0, False), ("BGA", "QFN", 1.49, True), ("BGA", "QFN", 1.5, False), ("QFN", "QFN", .99, True),
+    ("SOT", "BGA", .99, True), ("0201", "0402", .149, True), ("0201", "0402", .15, False), ("SOT", "0603", .199, True),
+    # Kinds that the table lacks: JLCPCB's general 0.3 mm between bodies.
+    ("connector", "0201", .299, True), ("connector", "0201", .3, False), ("connector", "QFN", .299, True), ("connector", "BGA", .3, False),
+    ("switch", "switch", .299, True), ("switch", "switch", .3, False), ("crystal", "0201", .299, True), ("crystal", "QFN", .3, False),
+    ("tantalum", "0402", .299, True), ("inductor", "0201", .299, True), ("inductor", "BGA", .3, False), ("inductor", "inductor", .3, False),
+    # Stricter: no inductor of the working reference board is closer to a QFN than 0.635 mm.
+    ("inductor", "QFN", .639, True), ("inductor", "QFN", .64, False)])
 def test_smallest_gap_of_a_pair(a, b, gap, stops):
     assert assembly.too_close(a, b, gap) == stops == assembly.too_close(b, a, gap)
+
+
+def test_every_part_without_a_table_row_has_its_own_kind():
+    shapes, _ = assembly.shapes(assembly.BOARD)
+    kinds = {ref: kind for parts in shapes.values() for ref, kind, _ in parts}
+    assert {r: k for r, k in kinds.items() if k in assembly.NO_ROW} == {
+        **dict.fromkeys(["HDMI1", "J1", "TF1", "TYPEC1", "TYPEC2"], "connector"), "SW1": "switch", "SW2": "switch",
+        **dict.fromkeys(["XS1", "Y3", "YW1"], "crystal"), **dict.fromkeys(["L2", "LP1", "LP2", "LP3", "LW1"], "inductor"), "CP26": "tantalum"}
+
+
+def test_half_a_millimetre_is_counted_and_still_fails():
+    rows = assembly.pairs({"top": [square("C1", "0201", 0), square("U2", "QFN", 1.6), square("C3", "0201", 3.0), square("C4", "0201", -1.2)]})
+    assert [(r["refs"], r["gap_mm"]) for r in rows] == [(["C3", "U2"], .4), (["C1", "U2"], .6)]
+    assert assembly.near_misses(rows) == 1
+    rows = assembly.pairs({"top": [square("LP1", "inductor", 0), square("U2", "QFN", 1.6)]})
+    assert len(rows) == 1 and assembly.near_misses(rows) == 0, "not a row of the table"
 
 
 def square(ref, kind, x):
@@ -33,10 +52,10 @@ def square(ref, kind, x):
 def test_no_pair_has_a_name_that_excuses_it():
     """LP2-U2, LW1-UW1 and U1-UD1 were on a list of exceptions with a floor of the project's own."""
     assert not (assembly.ROOT / "rea/assembly-pairs.json").exists()
-    for a, b, kinds, gap in (("LP2", "U2", ("1206", "QFN"), .3), ("LW1", "UW1", ("1206", "QFN"), .4), ("U1", "UD1", ("BGA", "BGA"), 1.98)):
+    for a, b, kinds, gap in (("LP2", "U2", ("inductor", "QFN"), .3), ("LW1", "UW1", ("inductor", "QFN"), .4), ("U1", "UD1", ("BGA", "BGA"), 1.98)):
         row, = assembly.pairs({"top": [square(a, kinds[0], 0), square(b, kinds[1], 1 + gap)]})
         assert row["refs"] == sorted([a, b]) and row["gap_mm"] == pytest.approx(gap)
-    assert not assembly.pairs({"top": [square("LP2", "1206", 0)], "bottom": [square("U2", "QFN", 1.1)]})
+    assert not assembly.pairs({"top": [square("LP2", "inductor", 0)], "bottom": [square("U2", "QFN", 1.1)]})
 
 
 def test_a_part_without_a_body_is_reported(monkeypatch):

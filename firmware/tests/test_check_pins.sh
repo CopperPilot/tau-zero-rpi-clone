@@ -56,6 +56,11 @@ dts_case "critical trips left at the included 110 C" '/^&(cpu|gpu_temp|ve_temp|d
 dts_case "GPU enabled"                      '/^&gpu \{/,/^\};/ s/status = "disabled"/status = "okay"/' "the GPU is enabled"
 dts_case "GPU node deleted"                 '/^&gpu \{/,/^\};/d; $a \/delete-node\/ &gpu;' "no GPU node"
 dts_case "GPU without a status, so on by default" '/^&gpu \{/,/^\};/ s/status = "disabled";/\/delete-property\/ status;/' "the GPU is enabled"
+dts_case "CPU thermal zone disabled"       '$a / { thermal-zones { cpu-thermal { status = "disabled"; }; }; };' "cpu-thermal is disabled"
+dts_case "all thermal zones disabled"       '$a / { thermal-zones { status = "disabled"; }; };' "cpu-thermal is disabled"
+dts_case "thermal sensor disabled"          '$a \&ths { status = "disabled"; };' "its sensor"
+dts_case "CPU zone without its sensor"      '$a / { thermal-zones { cpu-thermal { \/delete-property\/ thermal-sensors; }; }; };' "its sensor"
+dts_case "CPU thermal zone deleted"         '$a / { thermal-zones { \/delete-node\/ cpu-thermal; }; };' "no cpu-thermal zone"
 
 defcase() { # name sed needle
     sed -E "$2" "$DEF" > "$W/m.defconfig"; cmp -s "$DEF" "$W/m.defconfig" && { echo "FAIL  $1 (sed no-op)"; failn=$((failn+1)); return; }

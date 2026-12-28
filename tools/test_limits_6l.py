@@ -17,11 +17,6 @@ CFG = json.loads(make_critical.OUT.read_text())
 OLD = json.loads(limits.BASELINE.read_text())
 
 
-def failures(*args):
-    """Without the part gaps of draft D2, which fail until it is accepted and would hide what a test plants."""
-    return [r for r in limits.failures(*args) if not r[0].startswith("assembly.")]
-
-
 def test_no_limit_is_looser_without_a_waiver():
     assert not limits.failures(OLD, limits.current())
 
@@ -34,39 +29,57 @@ def test_no_limit_is_looser_without_a_waiver():
 def test_a_loosened_limit_is_seen(name, value):
     now = limits.current()
     now[name] = {**now[name], "value": value}
-    assert failures(OLD, now) == [(name, OLD[name]["value"], value, "looser")]
+    assert limits.failures(OLD, now) == [(name, OLD[name]["value"], value, "looser")]
 
 
-def test_only_accepted_rows_waive(tmp_path, monkeypatch):
-    """A draft, a row without a number and a name outside the Limit column used to count as a waiver."""
-    text = (limits.ROOT / "docs/WAIVERS.md").read_text()
-    name = "supply.bus_floor_V"
+HEAD = "| # | Limit | Old | New | Source | Measured | Risk |\n|---|---|---|---|---|---|---|\n"
+ROW = "| 10 | The floor (`supply.bus_floor_V`) | 4.75 | 4.4 | a source | 4.5 V | a risk |\n"
+DOC = "# Title\nIntro.\n\n"
+
+
+@pytest.mark.parametrize("name, text, waives", [
+    ("accepted", DOC + HEAD + ROW, True),
+    ("value in backticks", DOC + HEAD + ROW.replace("| 4.4 |", "| at least `4.4` V |"), True),
+    ("states a tighter value", DOC + HEAD + ROW.replace("| 4.4 |", "| 4.5 |"), False),
+    ("states no value", DOC + HEAD + ROW.replace("| 4.4 |", "| lower |"), False),
+    ("no source", DOC + HEAD + ROW.replace("a source", " "), False),
+    ("too few cells", DOC + HEAD + "| 10 | `supply.bus_floor_V` |\n", False),
+    ("draft number", DOC + HEAD + ROW.replace("| 10 |", "| D2 |"), False),
+    ("superscript number", DOC + HEAD + ROW.replace("| 10 |", "| \u00b2 |"), False),
+    ("name in another column", DOC + HEAD + ROW.replace("(`supply.bus_floor_V`)", "").replace("a source", "`supply.bus_floor_V`"), False),
+    ("escaped pipe shifts the columns", DOC + HEAD + ROW.replace("The floor (`supply.bus_floor_V`)", "a \\| b").replace("4.75", "`supply.bus_floor_V`"), False),
+    ("wildcard", DOC + HEAD + ROW.replace("supply.bus_floor_V", "supply.*"), False),
+    ("rejected", DOC + HEAD + ROW.replace("The floor", "REJECTED. The floor"), False),
+    ("rejected in the risk column", DOC + HEAD + ROW.replace("a risk", "Rejected 28 Dec"), False),
+    ("after the table", DOC + HEAD + "\nText\n" + ROW, False),
+    ("second table", DOC + HEAD + "\nProposals, NOT applied\n\n" + HEAD + ROW, False),
+    ("drafts, heading 1", DOC + "# Drafts, NOT applied\n" + HEAD + ROW, False),
+    ("drafts, heading 2", DOC + HEAD + "\n## Drafts, NOT applied\n" + HEAD + ROW, False),
+    ("drafts, heading 3", DOC + "### Drafts, NOT applied\n" + HEAD + ROW, False),
+    ("drafts, indented heading", DOC + " ## Drafts, NOT applied\n" + HEAD + ROW, False),
+    ("drafts, underlined heading", DOC + "Drafts, NOT applied\n---\n" + HEAD + ROW, False),
+    ("comment", DOC + HEAD + "<!--\n" + ROW + "-->\n", False),
+    ("whole table in a comment", DOC + "<!--\n" + HEAD + ROW + "-->\n", False),
+    ("open comment", DOC + "<!--\n" + HEAD + ROW, False),
+    ("code", DOC + "```\n" + HEAD + ROW + "```\n", False)])
+def test_only_an_accepted_row_waives_and_only_its_own_value(name, text, waives, tmp_path, monkeypatch):
     now = limits.current()
-    now[name] = {**now[name], "value": 4.4}
-    accepted, drafts = text.split("## Drafts, NOT applied")
-    last = accepted.rstrip().split("\n\n")
-    table = next(k for k, block in enumerate(last) if block.startswith("| # |"))
-    row = "| {} | %s | 4.75 | 4.4 | {} | x | x |" % "{}"
-
-    def planted(accepted_row="", draft_row=""):
-        blocks = [*last[:table], last[table] + accepted_row, *last[table + 1:]]
-        (tmp_path / "docs").mkdir(exist_ok=True)
-        (tmp_path / "docs/WAIVERS.md").write_text("\n\n".join(blocks) + "\n\n## Drafts, NOT applied" + drafts.rstrip() + draft_row + "\n")
-        return [r[0] for r in failures(OLD, now)]
-
+    now["supply.bus_floor_V"] = {**now["supply.bus_floor_V"], "value": 4.4}
+    (tmp_path / "docs").mkdir()
+    (tmp_path / "docs/WAIVERS.md").write_text(text)
     monkeypatch.setattr(limits, "ROOT", tmp_path)
-    assert planted(draft_row="\n" + row.format("D2", f"`{name}`", "x")) == [name]
-    assert planted(draft_row="\n" + row.format("10", f"`{name}`", "x")) == [name]
-    assert planted(accepted_row="\n" + row.format("D2", f"`{name}`", "x")) == [name]
-    assert planted(accepted_row="\n" + row.format("10", "Something else", f"`{name}`")) == [name]
-    assert planted(accepted_row="\n" + row.format("10", f"The floor (`{name}`)", "x")) == []
+    assert ("supply.bus_floor_V" not in {r[0] for r in limits.failures(OLD, now)}) == waives
+
+
+def test_the_waivers_of_this_board():
+    assert limits.waived() == {"ddr.supply_ref_ok": 1.0}
 
 
 def profile_with(edit):
     changed = json.loads(json.dumps(CFG))
     edit(changed)
     assert changed != CFG
-    return [(r[0], r[3]) for r in failures(OLD, limits.current(changed))]
+    return [(r[0], r[3]) for r in limits.failures(OLD, limits.current(changed))]
 
 
 @pytest.mark.parametrize("edit, gone", [
@@ -120,19 +133,11 @@ def test_every_section_of_the_profile_is_watched(edit, row):
     assert found if row is None else row in found, found
 
 
-def test_part_gaps_under_the_jlcpcb_table_need_an_accepted_waiver(monkeypatch):
-    names = {"assembly.chip_bga_mm", "assembly.chip_qfn_mm", "assembly.bga_bga_mm"}
-    monkeypatch.setattr(limits, "waived", set)
-    assert {r[0] for r in limits.failures(OLD, limits.current())} >= names
-    monkeypatch.setattr(limits, "waived", lambda: names)
-    assert not {r[0] for r in limits.failures(OLD, limits.current())} & names
-
-
 def test_a_new_ball_or_part_is_held_to_its_family():
     now = limits.current()
     now["bodies.C85923.C999.minimum_gap_mm"] = dict(value=.05, sense="min")
     now["dc_drop.CPU U1.Z9.available_mV"] = dict(value=60., sense="max")
-    assert {(r[0], r[3]) for r in failures(OLD, now)} == {
+    assert {(r[0], r[3]) for r in limits.failures(OLD, now)} == {
         ("bodies.C85923.C999.minimum_gap_mm", "looser"), ("dc_drop.CPU U1.Z9.available_mV", "looser")}
 
 
@@ -141,7 +146,7 @@ def test_removal_list_names_only_what_is_gone():
     assert len(names) >= 30 and not names & limits.current().keys() and names <= OLD.keys()
     # An entry for a limit that is still there would let it go later without a word.
     assert ("usb.USB0.skew_ps", OLD["usb.USB0.skew_ps"]["value"], OLD["usb.USB0.skew_ps"]["value"], "listed as removed") in \
-        failures(OLD, limits.current(), names | {"usb.USB0.skew_ps"})
+        limits.failures(OLD, limits.current(), names | {"usb.USB0.skew_ps"})
 
 
 @pytest.fixture(scope="module")

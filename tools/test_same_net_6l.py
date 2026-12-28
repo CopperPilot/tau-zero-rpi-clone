@@ -65,6 +65,37 @@ def test_planted_tracks(planted, name):
 
 
 def test_a_track_near_its_own_land():
-    entry = dict(net="GND", layer="F.Cu", land="C1.2", gap_mm=.09)
+    """JLCPCB, "Pad to track clearance (1oz)": min. 0.1 mm, 0.09 mm locally for BGA pads. It does not exempt pads of the same net."""
+    entry = dict(net="GND", layer="F.Cu", land="C1.2", gap_mm=.1)
     assert not same_net.failures([], [entry])
-    assert same_net.failures([], [entry | {"gap_mm": .089}])
+    assert same_net.failures([], [entry | {"gap_mm": .0999}])
+    assert same_net.failures([], [entry | {"gap_mm": .095, "land": "via at (1.00, 2.00)"}])
+    for ref in ("U1.A1", "UD1.B2", "U4.C2", "U5.C2"):
+        assert not same_net.failures([], [entry | {"gap_mm": .09, "land": ref}])
+        assert same_net.failures([], [entry | {"gap_mm": .089, "land": ref}])
+    assert same_net.failures([], [entry | {"gap_mm": .095, "land": "U61.1"}])
+
+
+def test_the_bga_parts_are_those_of_the_part_screen():
+    from rescope import assembly
+
+    shapes, _ = assembly.shapes(assembly.BOARD)
+    assert same_net.BGA == {ref for parts in shapes.values() for ref, kind, _ in parts if kind == "BGA"}
+
+
+@pytest.mark.parametrize("paths, angles", [
+    ([[(0, 0), (2, 0)], [(0, 0), (2, 2)]], [45]),
+    ([[(0, 0), (2, 0)], [(0, 0), (2, 1)]], [26.6]),
+    ([[(0, 0), (2, 0), (0, 1)]], [26.6]),
+    ([[(0, 0), (.04, 0), (.08, 0), (2, 0)], [(0, 0), (.04, .02), (2, 1)]], [26.6]),
+    ([[(0, 0), (3, 0)], [(1, 0), (2, .5)]], [26.6]),
+    ([[(0, 0), (2, 0)], [(0, 0), (1, 1.2)]], []),
+    ([[(0, 0), (2, 0), (3, 1)]], []),
+    ([[(0, 0), (2, 0), (2, 2)]], []),
+    ([[(0, 0), (1, 0), (2, 0)]], [])])
+def test_tracks_that_meet_at_a_sharp_angle_are_reported(paths, angles):
+    """They touch, so the gap that opens between them is not compared. 45 degrees or less is listed for a look."""
+    from types import SimpleNamespace
+
+    tracks = [SimpleNamespace(net="X", layer="F.Cu", a=a, b=b, w=.1, length=math.dist(a, b)) for path in paths for a, b in zip(path, path[1:])]
+    assert [round(r["deg"], 1) for r in same_net.sharp(tracks)] == angles
