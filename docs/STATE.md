@@ -159,6 +159,10 @@ Applied on branch fab/schematic. List and reasons: [electrical/CHANGES.md](fab/e
 
 - 28 Dec: rea-hardware `fix/ddr-vref-test-point` 92c88a8 (TOOL2): test pad on VREF is no longer a second driver; author's suite 1121 pass, 1 known failure. Third in the reviewer's queue after `fab/sch-5v` 9a83597 and `fab/imp-coupling` 217103e. No PR yet. TOOL2 is idle; `fab/pinswap` and `fab/sch-5v-gate410` get synced after the 5 V review.
 
+- 28 Dec: **fab/sch-5v 9a83597 merged (ecf87e6)** after final review. On the merge: ERC 0, `limits.py` 0, `load_floors.py` 0, 267 tests pass, 1 known old-board failure. The schematic now has U8 (regulated 5 V), U9 (limiter for J1 and the header), waiver 10 (+5V floor 4.605 V, calculated only until a layout passes `rail_case.py`). Follow-up on `fab/sch-5v-followup`: the copper allowance must count U8's high output (about 27 mV less at a 5.1 V plug), and some stale texts.
+- 28 Dec: **rea-hardware PR #276 (v411) merged**: a test pad on VREF is no longer a second driver. 694 tests pass in four test files.
+- 28 Dec: `fab/imp-coupling` 217103e: DO NOT MERGE yet: uncoupled pieces of a mostly coupled pair are not judged (impedance_table.py:200-209). The reviewer's own solver confirms M's DDR_DQS0 fault (about 82 ohm for 100 over 2.4 to 2.5 mm).
+
 ## Schematic findings
 - Applied and merged: Y3 supply slowed with RW22 10k + CW27 1 uF on net WL_LPO_VCC (Epson fastest rise 1 ms/V, +3V3 gives 0.36); CW23 -> 22 uF 10 V C86295; Y3 and RE2 maker lands. Boards must re-sync these.
 - OPEN: 5 W load case fails at 150 mOhm (4.716 V against 4.75 V). A 1008 MHz / 0.95 V CPU cap passes by about 4 mV, but not with every load at peak. Needs a firmware cap (not implemented) and a decision on simultaneous loads.
