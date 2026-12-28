@@ -19,8 +19,9 @@ import re
 from rea_hardware.gates import ddr
 
 if __package__:
-    from . import ddr_limits
+    from . import assembly, ddr_limits
 else:
+    import assembly
     import ddr_limits
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -192,7 +193,13 @@ def watched(out, profile):
 def current(profile=None):
     limits = json.loads((ROOT / "rea/critical-limits.json").read_text())
     profile = profile or json.loads((ROOT / "rea/critical.json").read_text())
-    return flatten(profile, limits["process"]["values"], ddr_limits.rules()[0])
+    out = flatten(profile, limits["process"]["values"], ddr_limits.rules()[0])
+    # The baseline of the first three is JLCPCB's table, so they need an accepted waiver.
+    for k in ("CHIP_BGA_MM", "CHIP_QFN_MM", "BGA_BGA_MM"):
+        out[f"assembly.{k.lower()}"] = dict(value=getattr(assembly, k), sense="min")
+    for code, row in assembly.bodies().items():
+        out[f"assembly_body.{code}"] = dict(value=[row["spacing_class"], row["body_mm"]], sense="equal")
+    return out
 
 
 def family(name):

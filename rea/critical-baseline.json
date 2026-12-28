@@ -7248,5 +7248,149 @@
    "32f7b791a080c045"
   ],
   "sense": "equal"
+ },
+ "assembly.chip_bga_mm": {
+  "value": 1.0,
+  "sense": "min"
+ },
+ "assembly.chip_qfn_mm": {
+  "value": 1.0,
+  "sense": "min"
+ },
+ "assembly.bga_bga_mm": {
+  "value": 2.0,
+  "sense": "min"
+ },
+ "assembly_body.C696794": {
+  "value": [
+   "1206",
+   [
+    -1.75,
+    -1.4,
+    1.75,
+    1.4
+   ]
+  ],
+  "sense": "equal"
+ },
+ "assembly_body.C412888": {
+  "value": [
+   "1206",
+   [
+    -1.25,
+    -1.0,
+    1.25,
+    1.0
+   ]
+  ],
+  "sense": "equal"
+ },
+ "assembly_body.C190862": {
+  "value": [
+   "QFN",
+   [
+    -2.5,
+    -3.0,
+    2.5,
+    3.0
+   ]
+  ],
+  "sense": "equal"
+ },
+ "assembly_body.C5210655": {
+  "value": [
+   "1206",
+   [
+    -1.0,
+    -0.8,
+    1.0,
+    0.8
+   ]
+  ],
+  "sense": "equal"
+ },
+ "assembly_body.C136078": {
+  "value": [
+   "1206",
+   [
+    -1.6,
+    -1.25,
+    1.6,
+    1.25
+   ]
+  ],
+  "sense": "equal"
+ },
+ "assembly_body.C1987384": {
+  "value": [
+   "1206",
+   [
+    -1.6,
+    -1.25,
+    1.6,
+    1.25
+   ]
+  ],
+  "sense": "equal"
+ },
+ "assembly_body.C231329": {
+  "value": [
+   "QFP",
+   [
+    -2.0,
+    -1.25,
+    2.0,
+    1.25
+   ]
+  ],
+  "sense": "equal"
+ },
+ "assembly_body.C165948": {
+  "value": [
+   "QFP",
+   [
+    -4.47,
+    -2.28,
+    4.47,
+    5.07
+   ]
+  ],
+  "sense": "equal"
+ },
+ "assembly_body.C2682170": {
+  "value": [
+   "QFP",
+   [
+    -5.6,
+    -3.42,
+    5.6,
+    5.28
+   ]
+  ],
+  "sense": "equal"
+ },
+ "assembly_body.C5362158": {
+  "value": [
+   "QFP",
+   [
+    -8.205,
+    -1.785,
+    8.205,
+    4.715
+   ]
+  ],
+  "sense": "equal"
+ },
+ "assembly_body.C114218": {
+  "value": [
+   "QFP",
+   [
+    -6.85,
+    -8.15,
+    7.0,
+    9.0
+   ]
+  ],
+  "sense": "equal"
  }
 }

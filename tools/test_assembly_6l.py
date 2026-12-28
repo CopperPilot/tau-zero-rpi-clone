@@ -57,5 +57,6 @@ def test_connector_bodies_lie_over_their_own_lands():
     for ref in ("HDMI1", "J1", "TF1", "TYPEC1", "TYPEC2", "SW1", "SW2", "CP26"):
         shape = next(g for parts in shapes.values() for r, _, g in parts if r == ref)
         lands = unary_union([p.geom() for p in pads if p.ref == ref and p.on(fitted[ref].layer)])
-        # Copper outside the body is no more than the shell tabs and lead ends.
-        assert shape.contains(lands.buffer(-1e-6)) and shape.area - lands.area > .45 * shape.area, ref
+        x0, y0, x1, y1 = next(row["body_mm"] for row in assembly.bodies().values() if ref in row["refs"])
+        under = (x1 - x0) * (y1 - y0) + lands.area - shape.area
+        assert shape.contains(lands.buffer(-1e-6)) and under > .4 * lands.area, (ref, under / lands.area)

@@ -17,6 +17,11 @@ CFG = json.loads(make_critical.OUT.read_text())
 OLD = json.loads(limits.BASELINE.read_text())
 
 
+def failures(*args):
+    """Without the part gaps of draft D2, which fail until it is accepted and would hide what a test plants."""
+    return [r for r in limits.failures(*args) if not r[0].startswith("assembly.")]
+
+
 def test_no_limit_is_looser_without_a_waiver():
     assert not limits.failures(OLD, limits.current())
 
@@ -29,7 +34,7 @@ def test_no_limit_is_looser_without_a_waiver():
 def test_a_loosened_limit_is_seen(name, value):
     now = limits.current()
     now[name] = {**now[name], "value": value}
-    assert limits.failures(OLD, now) == [(name, OLD[name]["value"], value, "looser")]
+    assert failures(OLD, now) == [(name, OLD[name]["value"], value, "looser")]
 
 
 def test_only_accepted_rows_waive(tmp_path, monkeypatch):
@@ -47,7 +52,7 @@ def test_only_accepted_rows_waive(tmp_path, monkeypatch):
         blocks = [*last[:table], last[table] + accepted_row, *last[table + 1:]]
         (tmp_path / "docs").mkdir(exist_ok=True)
         (tmp_path / "docs/WAIVERS.md").write_text("\n\n".join(blocks) + "\n\n## Drafts, NOT applied" + drafts.rstrip() + draft_row + "\n")
-        return [r[0] for r in limits.failures(OLD, now)]
+        return [r[0] for r in failures(OLD, now)]
 
     monkeypatch.setattr(limits, "ROOT", tmp_path)
     assert planted(draft_row="\n" + row.format("D2", f"`{name}`", "x")) == [name]
@@ -61,7 +66,7 @@ def profile_with(edit):
     changed = json.loads(json.dumps(CFG))
     edit(changed)
     assert changed != CFG
-    return [(r[0], r[3]) for r in limits.failures(OLD, limits.current(changed))]
+    return [(r[0], r[3]) for r in failures(OLD, limits.current(changed))]
 
 
 @pytest.mark.parametrize("edit, gone", [
@@ -115,11 +120,19 @@ def test_every_section_of_the_profile_is_watched(edit, row):
     assert found if row is None else row in found, found
 
 
+def test_part_gaps_under_the_jlcpcb_table_need_an_accepted_waiver(monkeypatch):
+    names = {"assembly.chip_bga_mm", "assembly.chip_qfn_mm", "assembly.bga_bga_mm"}
+    monkeypatch.setattr(limits, "waived", set)
+    assert {r[0] for r in limits.failures(OLD, limits.current())} >= names
+    monkeypatch.setattr(limits, "waived", lambda: names)
+    assert not {r[0] for r in limits.failures(OLD, limits.current())} & names
+
+
 def test_a_new_ball_or_part_is_held_to_its_family():
     now = limits.current()
     now["bodies.C85923.C999.minimum_gap_mm"] = dict(value=.05, sense="min")
     now["dc_drop.CPU U1.Z9.available_mV"] = dict(value=60., sense="max")
-    assert {(r[0], r[3]) for r in limits.failures(OLD, now)} == {
+    assert {(r[0], r[3]) for r in failures(OLD, now)} == {
         ("bodies.C85923.C999.minimum_gap_mm", "looser"), ("dc_drop.CPU U1.Z9.available_mV", "looser")}
 
 
@@ -128,7 +141,7 @@ def test_removal_list_names_only_what_is_gone():
     assert len(names) >= 30 and not names & limits.current().keys() and names <= OLD.keys()
     # An entry for a limit that is still there would let it go later without a word.
     assert ("usb.USB0.skew_ps", OLD["usb.USB0.skew_ps"]["value"], OLD["usb.USB0.skew_ps"]["value"], "listed as removed") in \
-        limits.failures(OLD, limits.current(), names | {"usb.USB0.skew_ps"})
+        failures(OLD, limits.current(), names | {"usb.USB0.skew_ps"})
 
 
 @pytest.fixture(scope="module")
