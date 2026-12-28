@@ -2,10 +2,11 @@
 Orchestrator workspace: `/media/NG/tau-fab/` (AGENT.md = sub-agent context, one directory per experiment, `rea/` = pinned pipeline worktree).
 Fallback tag: `fallback-84fc3205` (board A).
 
-## Current best (updated 28 Dec 13:20, opens and DRC only; scored by the orchestrator on copies)
+## Current best (updated 28 Dec 15:35, opens and DRC only; scored by the orchestrator on copies)
 | Board | Open | DRC errors | Notes |
 |---|---|---|---|
-| **BEST: M `m1/best_base/k10`** 28 Dec 13:11 (md5 83ff68ef) | **53** (power 2, other 51; DDR, HDMI, USB, SD 0) | 0 | meets the part-gap table; Q4/Q5 fixed; low speed not routed yet; 14 gate errors and 19 same-net places to fix; no U8 yet |
+| **BEST: M `m1/best_base/k13`** 28 Dec (md5 6b17e042) | **50** (HDMI 1, other 49; power, DDR, USB, SD 0) | 0 | full 5 V schematic with U8 and U9; part gaps 0; 7 gate errors, all DDR length or via count; 19 same-net places |
+| M `m1/best_base/k10` 28 Dec 13:11 (md5 83ff68ef) | **53** (power 2, other 51; DDR, HDMI, USB, SD 0) | 0 | meets the part-gap table; Q4/Q5 fixed; low speed not routed yet; 14 gate errors and 19 same-net places to fix; no U8 yet |
 | D `d1/best` 23:11 | **14** (other 13, HDMI 1) | 0 | old schematic, 3313 stackup; about 9 are dropped-feature balls (agent's count); board.ddr 57 at 18 open (agent) |
 | D synced `d1/best_sync` 28 Dec 07:06 (md5 4e69eee9) | **30** (power 3, DDR 1, other 26; HDMI, USB, SD 0) | 0 | new schematic + 1080A. Was 47 at 01:06. By the agent's notes: all USB lines 2 vias; M's DDR redraw copied on a working board, not in this file yet. Part-gap moves and gates still to do |
 | M `m1/best2` 23:15 | 35 (power 5, SD 3, HDMI 1 = SCL, other 26) | 0 | rebuilt base, 1080A widths; antenna window clear, CPU neck fixed; board.ddr 10 (agent); 640e13b schematic not synced yet. The earlier 48-open save, with all critical nets closed, is in `m1/best2/prev_48open` |
@@ -162,6 +163,10 @@ Applied on branch fab/schematic. List and reasons: [electrical/CHANGES.md](fab/e
 - 28 Dec: **fab/sch-5v 9a83597 merged (ecf87e6)** after final review. On the merge: ERC 0, `limits.py` 0, `load_floors.py` 0, 267 tests pass, 1 known old-board failure. The schematic now has U8 (regulated 5 V), U9 (limiter for J1 and the header), waiver 10 (+5V floor 4.605 V, calculated only until a layout passes `rail_case.py`). Follow-up on `fab/sch-5v-followup`: the copper allowance must count U8's high output (about 27 mV less at a 5.1 V plug), and some stale texts.
 - 28 Dec: **rea-hardware PR #276 (v411) merged**: a test pad on VREF is no longer a second driver. 694 tests pass in four test files.
 - 28 Dec: `fab/imp-coupling` 217103e: DO NOT MERGE yet: uncoupled pieces of a mostly coupled pair are not judged (impedance_table.py:200-209). The reviewer's own solver confirms M's DDR_DQS0 fault (about 82 ohm for 100 over 2.4 to 2.5 mm).
+
+- 28 Dec 15:35: **NEW BEST: M `m1/best_base/k13` md5 6b17e042**, scored by the orchestrator on a copy against fab/tau-6l with rea v411: 50 open (HDMI 1, other 49), 0 DRC errors, 0 part-gap fails; board.ddr/high_speed/jlc_6l 7 errors (was 14 on k10): CA, BYTE0 and BYTE1 spread, DQ12 and DQ14 at 23.6 and 23.4 ps, two via-count rows. `rail_case.py` and `j1_case.py` pass with the merged limits (header 123 mV left of 165). Still to do: 19 same-net places, DQS0 gap (agent says fixed on base n6g), low speed.
+- 28 Dec 15:35: **k13 will fail the corrected +5V allowance**: 61.6 mV to U8.10 and 83.2 mV to U2/U3 at the 5.1 V plug (TOOL2, not committed yet), against 91 and 108 mV measured. Fix in copper first; fallback is a lower accessory budget at 5.1 V.
+- 28 Dec 15:35: D `work/q2` 45a2a14e: 81 open (power 2, HDMI 1, other 78), 0 DRC errors. An intermediate board of the new router; the 31-open q1 was not scored.
 
 ## Schematic findings
 - Applied and merged: Y3 supply slowed with RW22 10k + CW27 1 uF on net WL_LPO_VCC (Epson fastest rise 1 ms/V, +3V3 gives 0.36); CW23 -> 22 uF 10 V C86295; Y3 and RE2 maker lands. Boards must re-sync these.
