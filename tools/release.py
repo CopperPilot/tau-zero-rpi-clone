@@ -650,7 +650,7 @@ def base(args):
         head.append("The layout tests of pytest were left out (--no-tests).")
     else:
         xml = rel.out / "tests.xml"
-        code, out, err = rel.launch("Layout tests", [sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", "--tb=short", f"--junitxml={xml}",
+        code, out, err = rel.launch("Layout tests", [sys.executable, "-m", "pytest", "-vv", "-p", "no:cacheprovider", "--tb=short", f"--junitxml={xml}",
                                                      *(ROOT / "tools" / t for t in lr.TESTS)], timeout=7200)
         try:
             cases = lr.pytest_findings(xml)

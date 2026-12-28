@@ -4,11 +4,13 @@ Runs the checks that look at the board and sorts each finding:
 
     open     the thing measured is not there, and every net the finding names still has a missing connection in KiCad's DRC
     fault    everything else: it will not go away by routing what is open
-    unclear  names no net, or measures a length or voltage of a net that is not finished. Read it. It stands with the faults
+    unclear  names no net, or measures a length or voltage of a net that is not finished, or cannot be split into single findings, as most failed
+             asserts and every tool that stopped. It has its own section: read it
     other    waits for the spec, the library, project settings or a review
 
 When in doubt a finding is a fault or unclear, never open.
 """
+import ast
 from dataclasses import dataclass, field
 import json
 import re
@@ -43,6 +45,10 @@ ABSENT = re.compile(r"missing|unconnected|not connected|disconnected|\bopen\b|un
 NO_VIA = re.compile(r"has no via contacting", re.I)
 UNFINISHED = re.compile(r"length|spread|skew|delay|via counts|\bmV\b|unexpected endpoints|incomplete|unsupported|terminal", re.I)
 PAD = re.compile(r"\b([A-Z]+\d+)\.([A-Z]{0,2}\d+)\b")
+# Words of a finding about copper that is there, or of a text that leaves something out: then it is not only an open track
+MORE = re.compile(r"clearance|overlap|\bshort|exceeds|\bbelow\b|\bleaves\b|\bdiffers?\b|\bfirst\b|\band \d+ (?:more|others?)\b|\.\.\.|\u2026", re.I)
+WHOLE = "not split into findings: "                # what a tool or test said that did not list single findings
+VERDICT = re.compile(r"assert '\w+' (?:==|in) .*'PASS'")
 REF = re.compile(r"\b([A-Z]{1,5}\d+)\b")
 NOT_PROOF = "NOT A RELEASE PROOF: an unfinished layout was checked, without exports, stock, firmware or reviews. The exit code is never 0."
 
@@ -90,11 +96,13 @@ class State:
     def cause(self, text):
         if text.startswith("[checklist]"):
             return "other"
+        if text.startswith(WHOLE):
+            return "unclear"
         nets, refs = self.nets(text), set(REF.findall(text))
         if nets & self.old_nets or refs & self.old_refs:
             return "fault"
         if ABSENT.search(text):
-            return "unclear" if not nets else "open" if nets <= self.open else "fault"
+            return "unclear" if not nets or nets <= self.open and MORE.search(text) else "open" if nets <= self.open else "fault"
         if NO_VIA.search(text):
             return "open" if any((r, n) in self.ends for r in refs for n in nets) else "fault"
         if UNFINISHED.search(text) and (nets & self.open or not nets):
@@ -144,23 +152,50 @@ def messages(code, out, err):
                 found.append(line)
     last = [line.strip() for line in err.splitlines() if re.search(r"\w", line)]
     if not found and last:
-        found = ["stopped: " + last[-1] if "Traceback" in err else last[-1]]
+        found = [WHOLE + last[-1]]
     if not found:
-        found = [line.strip() for line in out.splitlines() if re.search(r"\w", line)][-1:] or [f"exit {code} without a message"]
+        found = [WHOLE + next((line.strip() for line in reversed(out.splitlines()) if re.search(r"\w", line)), f"exit {code} without a message")]
     return list(dict.fromkeys(found))
 
 
+def split(text):
+    """The error findings of a failed assert, each with its full text, or None when it says anything else. text: what pytest prints after E.
+
+    Only two forms count: a gate result that is not PASS with its findings as the message, and assert not [findings]. pytest must run with -vv,
+    a list it has shortened cannot be read and gives None."""
+    first, *rest = [line for line in text.splitlines() if line.strip()] or [""]
+    first = first.removeprefix("AssertionError: ")
+    if first.startswith("assert not ["):
+        first = first.removeprefix("assert not ")
+    elif not rest or not VERDICT.match(rest[0]):
+        return None
+    if "..." in first:  # pytest's own mark for what it left out, also inside a string
+        return None
+    try:
+        tree = ast.parse(first, mode="eval").body
+        rows = []
+        for item in tree.elts if isinstance(tree, ast.List) else ():
+            if isinstance(item, ast.Call) and item.func.id == "Finding" and not item.args:
+                rows.append({k.arg: ast.literal_eval(k.value) for k in item.keywords})
+            else:
+                rows.append(ast.literal_eval(item))
+        found = [f"{row['message']} {row.get('where') or ''}".strip() for row in rows if row["severity"] == "error"]
+    except (SyntaxError, ValueError, AttributeError, KeyError, TypeError):
+        return None
+    return found or None
+
+
 def pytest_findings(xml):
-    """{test: [messages]} of a pytest report. A test that was skipped or broke is a finding too."""
+    """{test: [messages]} of a pytest report. A test that was skipped or broke is a finding too, and not one of open tracks."""
     found = {}
     for case in ElementTree.parse(xml).iter("testcase"):
         name = f"{case.get('classname', '').rsplit('.', 1)[-1]}::{case.get('name')}"
         found[name] = []
         for kind in ("failure", "error", "skipped"):
             for node in case.findall(kind):
-                text = f"{node.get('message') or ''}\n{node.text or ''}"
-                inner = re.findall(r"""Finding\(severity='error', message=(?:'((?:[^'\\]|\\.)*)'|"((?:[^"\\]|\\.)*)"), where='([^']*)'""", text)
-                found[name] += [f"{a or b} {w}".strip() for a, b, w in inner] or [f"{kind}: {(node.get('message') or 'no message').splitlines()[0]}"]
+                said = "\n".join(line[1:].strip() for line in (node.text or "").splitlines() if re.match(r"E\s", line))
+                whole = WHOLE + f"{kind}: {(said or node.get('message') or 'no message').splitlines()[0]}"
+                found[name] += (kind == "failure" and split(said)) or [whole]
         found[name] = list(dict.fromkeys(found[name]))
     return found
 
@@ -171,21 +206,20 @@ def report(checks, lost, head):
         yield f"| Check | {' | '.join(k.capitalize() for k in kinds)} | First findings |"
         yield "|---" * (len(kinds) + 2) + "|"
         for c in rows:
-            first = next((c.first[k] for k in kinds if k in c.first), [])
+            first = c.first[kinds[0]]
             yield f"| {c.name} | {' | '.join(str(c.count[k]) for k in kinds)} | {'; '.join(first).replace('|', '/')} |"
-    bad = [c for c in checks if c.count["fault"] or c.count["unclear"]]
-    only = [c for c in checks if c not in bad and c.count["open"]]
-    other = [c for c in checks if c.count["other"]]
+    rows = {k: [c for c in checks if c.count[k]] for k in ("fault", "unclear", "open", "other")}
     clean = [c.name for c in checks if not any(c.count.values())]
     total = {k: sum(c.count[k] for c in checks) for k in ("fault", "unclear", "open")}
     lines = ["# Check of an unfinished layout", "", f"**{NOT_PROOF}**", "", *head, "",
              f"{total['fault']} faults, {total['unclear']} unclear, {total['open']} caused only by open tracks, {len(lost)} checks without a result.", ""]
     if lost:
         lines += ["## No result", "", *(f"- {name}: {why}" for name, why in lost.items()), ""]
-    lines += ["## Fault in the copper or placement that exists", "", *(table(bad, ("fault", "unclear", "open")) if bad else ["none"]), "",
-              "## Caused only by open tracks", "", *(table(only, ("open",)) if only else ["none"]), "",
-              "## Waits for the spec, the library, settings or reviews", "", *(table(other, ("other",)) if other else ["none"]), "",
-              f"No findings: {', '.join(clean) or 'none'}.", ""]
+    for kind, title, kinds in (("fault", "Fault in the copper or placement that exists", ("fault", "unclear", "open")),
+                               ("unclear", "Unclear: read these, they can be faults", ("unclear",)),
+                               ("open", "Caused only by open tracks", ("open",)), ("other", "Waits for the spec, the library, settings or reviews", ("other",))):
+        lines += [f"## {title}", "", *(table(rows[kind], kinds) if rows[kind] else ["none"]), ""]
+    lines += [f"No findings: {', '.join(clean) or 'none'}.", ""]
     return "\n".join(lines), total
 
 

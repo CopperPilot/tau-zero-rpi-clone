@@ -47,6 +47,9 @@ def state():
     ("DDR_BYTE0: lengths spread 2.96 mm (longest SDA 16.56)", "fault"),
     ("U1 +1V8 pad has no via contacting refilled copper within 0.7 mm (nearest 0.73 mm)", "open"),
     ("C5 GND pad has no via contacting refilled copper within 0.7 mm (nearest 0.73 mm)", "fault"),
+    ("Missing reference copper, +1V8 fill leaves 0.1922 mm clearance", "unclear"),     # two things in one text
+    ("+1V8 not connected (first U1.A1)", "unclear"), ("Missing copper of FEED and 3 more", "unclear"), ("Missing copper of FEED ... U2", "unclear"),
+    (lr.WHOLE + "failure: AssertionError: Missing +1V8", "unclear"),
     ("[checklist] missing record", "other")])
 def test_cause(state, text, kind):
     assert state.cause(text) == kind
@@ -63,12 +66,14 @@ def test_messages_of_every_kind_of_tool():
     assert lr.messages(1, json.dumps(dict(a=[finding, dict(severity="warning", message="w")], b=finding, failures=["f"])), "") == ["too close C1", "f"]
     assert lr.messages(1, "fine\nERROR one\nFAIL two\n", "") == ["ERROR one", "FAIL two"]
     assert lr.messages(1, "| Outline | 65 | 64 | **FAIL** |\n| Holes | 4 | 4 | PASS |\nFAIL b: Outline\n", "") == ["Outline: 64, wanted 65"]
-    assert lr.messages(1, "", "Traceback (most recent call last):\n  x\nValueError: no feed\n") == ["stopped: ValueError: no feed"]
+    assert lr.messages(1, "", "Traceback (most recent call last):\n  x\nValueError: no feed\n") == [lr.WHOLE + "ValueError: no feed"]
     assert lr.messages(1, '{"ok": false, "faults": ["layer changes differ"]}', "") == ["layer changes differ"]
-    assert lr.messages(1, "", "") == ["exit 1 without a message"] and lr.messages(1, '{"passed": false}', "")
+    assert lr.messages(1, "", "") == [lr.WHOLE + "exit 1 without a message"] and lr.messages(1, '{"passed": false}', "")
 
 
-def test_pytest_report(tmp_path):
+@pytest.mark.parametrize("more", [["-vv"], ["-q"]])
+def test_pytest_report(tmp_path, state, more):
+    """Found in review: a clearance fault and missing copper in one shortened text were counted as an open track."""
     (tmp_path / "test_a.py").write_text("""import pytest
 from dataclasses import dataclass
 @dataclass
@@ -80,11 +85,24 @@ def test_good(): pass
 def test_bad(): assert 1 == 2
 def test_skip(): pytest.skip("x")
 def test_finding(): assert not [Finding(severity='error', message="Missing or open power connection", where='U1.A1')]
+CLOCK = [Finding('error', '[reference] Local +1V8 fill on F.Cu leaves 0.1922 mm projected clearance to a via ' + 'x' * 400, 'F.Cu'),
+         Finding('warning', 'only a warning', ''), Finding('error', "[reference] Missing saved reference copper 'a'", '+1V8')]
+def test_clock(): assert "FAIL" == "PASS", CLOCK
+def test_dicts(): assert "FAIL" in ("PASS", "WARN"), [dict(severity="error", message="Missing copper", where="+1V8")]
+def test_other_reason(): assert 1 > 2, [CLOCK[2]]
+def test_mixed(): assert "FAIL" == "PASS", [CLOCK[2], "+1V8 too close"]
+def test_connected(): assert False, [dict(pads=["U1.A1", "C5.1"], missing=[], connected=False)]
+def test_missing(): raise ValueError("Missing +1V8")
 """)
-    subprocess.run([sys.executable, "-m", "pytest", "-q", f"--junitxml={tmp_path}/x.xml", str(tmp_path / "test_a.py")], capture_output=True, cwd=tmp_path)
+    subprocess.run([sys.executable, "-m", "pytest", *more, f"--junitxml={tmp_path}/x.xml", str(tmp_path / "test_a.py")], capture_output=True, cwd=tmp_path)
     found = lr.pytest_findings(tmp_path / "x.xml")
     assert found["test_a::test_good"] == [] and found["test_a::test_finding"] == ["Missing or open power connection U1.A1"]
-    assert "1 == 2" in found["test_a::test_bad"][0] and found["test_a::test_skip"][0].startswith("skipped")
+    kinds = {name.split("::")[1]: [state.cause(t) for t in texts] for name, texts in found.items()}
+    assert kinds["test_clock"] == (["fault", "open"] if more == ["-vv"] else ["unclear"])      # shortened by pytest: not readable
+    assert kinds["test_finding"] == kinds["test_dicts"] == ["open"]
+    for name in ("bad", "skip", "other_reason", "mixed", "connected", "missing"):
+        assert kinds[f"test_{name}"] == ["unclear"], name
+    assert "1 == 2" in found["test_a::test_bad"][0] and "skipped" in found["test_a::test_skip"][0]
 
 
 def check(name, **count):
@@ -97,9 +115,11 @@ def check(name, **count):
 
 def test_report_and_code():
     text, total = lr.report([check("a", open=2), check("b", open=1, fault=1), check("c"), check("d", other=1), check("e", unclear=1)], {"f": "crashed"}, ["head"])
-    fault, rest = text.split("## Caused only by open tracks")
-    assert "| b | 1 | 0 | 1 |" in fault and "| e | 0 | 1 | 0 |" in fault and "| a |" not in fault and "- f: crashed" in fault
-    assert "| a | 2 | open0; open1 |" in rest and "| d | 1 |" in rest and "No findings: c." in rest
+    fault, rest = text.split("## Unclear")
+    unclear, rest = rest.split("## Caused only by open tracks")
+    assert "| b | 1 | 0 | 1 | fault0 |" in fault and "| e |" not in fault and "| a |" not in fault and "- f: crashed" in fault
+    assert "| e | 1 | unclear0 |" in unclear and "| b |" not in unclear
+    assert "| a | 2 | open0; open1 |" in rest and "| b | 1 | open0 |" in rest and "| d | 1 |" in rest and "No findings: c." in rest
     assert lr.NOT_PROOF in text and total == dict(fault=1, unclear=1, open=3)
     assert [lr.code_of(dict(fault=f, unclear=u, open=9), lost) for f, u, lost in ((0, 0, {}), (1, 0, {}), (0, 1, {}), (0, 0, {"x": ""}))] == [3, 1, 1, 1]
 
