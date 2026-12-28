@@ -199,6 +199,8 @@ Applied on branch fab/schematic. List and reasons: [electrical/CHANGES.md](fab/e
   - Stated limits for the owner: two 0.5 A USB devices on the ribbon connector are not supported; a short on the ribbon connector or header resets a busy board (parts are protected); PMIC factory voltages can only be measured on the first board.
   - DDR: 22 ps DQ-DQS limit stays, M lengthens DQ12 and DQ14. Byte-spread proposal 1.25 -> 4.5 mm is with the reviewer, not accepted.
 
+- 28 Dec 18:45: review of `fab/tables-6l` c9ad1e6: **byte-spread waiver REFUSED for BYTE0** (ours 4.34 mm, working reference 3.12 on the same byte): M and D must reach 3.0 mm in copper. BYTE1 (3.06, reference 6.22) can get a waiver from the final value. The DRAM-side budget covers both, but the H616's own timing and package delays are unpublished, so it cannot support a millimetre value alone. Table values are right, but 10 PASS rows rest on assumptions and become OPEN; the Wi-Fi clock wait (1 s, up to 3 s needed) goes to the firmware.
+
 ## Schematic findings
 - Applied and merged: Y3 supply slowed with RW22 10k + CW27 1 uF on net WL_LPO_VCC (Epson fastest rise 1 ms/V, +3V3 gives 0.36); CW23 -> 22 uF 10 V C86295; Y3 and RE2 maker lands. Boards must re-sync these.
 - OPEN: 5 W load case fails at 150 mOhm (4.716 V against 4.75 V). A 1008 MHz / 0.95 V CPU cap passes by about 4 mV, but not with every load at peak. Needs a firmware cap (not implemented) and a decision on simultaneous loads.
