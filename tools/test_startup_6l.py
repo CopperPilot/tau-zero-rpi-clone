@@ -82,3 +82,11 @@ def test_an_inductor_before_u4_needs_a_diode():
         assert solve(**kw)["vin_V"] > 6.5 and solve(**kw, diode=True)["vin_V"] < 5.7
     worst = solve("plugged in directly", 29, sat_A=2.2, henry=8e-6, diode=True, dt=1e-9)
     assert .33 < worst["dip_V"] < .4 and solve("plugged in directly", 29, lag=2e-6, diode=True, dt=1e-9)["dip_V"] < .33
+
+
+def test_the_start_with_the_larger_c54(spice):
+    """77 uF on VDD_SYS and 52 uF on VDD_CPU. Even a rise in 0.05 ms, a time nobody publishes, stays far from the 3.94 V that U8 needs."""
+    assert sim.NOMINAL["core"] == pytest.approx(129e-6)
+    d = spice.run(sim.deck(**dict(sim.LOW, pmic_ms=6, rail_ms=.05)), ("time", "five"))
+    up = next(t for t, v in zip(d["time"], d["five"]) if v > .93 * 4.845)
+    assert min(v for t, v in zip(d["time"], d["five"]) if t > up) > 4.4

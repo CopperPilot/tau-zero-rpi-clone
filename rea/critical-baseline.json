@@ -8947,5 +8947,75 @@
    "0402"
   ],
   "sense": "equal"
+ },
+ "mlcc.C54.minimum_rating_V": {
+  "value": 6.3,
+  "sense": "min"
+ },
+ "mlcc.C54.minimum_uF": {
+  "value": 11.3,
+  "sense": "min"
+ },
+ "mlcc.C54.bias_V": {
+  "value": 0.99,
+  "sense": "min"
+ },
+ "mlcc.C54.max_tolerance": {
+  "value": 0.2,
+  "sense": "max"
+ },
+ "mlcc.C54.bounded.thermal": {
+  "value": 0.15,
+  "sense": "min"
+ },
+ "mlcc.C54.bounded.aging": {
+  "value": 0.05,
+  "sense": "min"
+ },
+ "mlcc.C54.bounded.signal": {
+  "value": 0.35,
+  "sense": "min"
+ },
+ "mlcc.C54.stress.thermal": {
+  "value": 0.15,
+  "sense": "min"
+ },
+ "mlcc.C54.stress.aging": {
+  "value": 0.1,
+  "sense": "min"
+ },
+ "mlcc.C54.stress.signal": {
+  "value": 0.45,
+  "sense": "min"
+ },
+ "bodies.C140782.C54.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "body.C54": {
+  "value": [
+   "C140782",
+   [
+    1.6,
+    0.8
+   ],
+   [
+    1.8,
+    1.0
+   ],
+   "0603"
+  ],
+  "sense": "equal"
+ },
+ "mlcc_part.C140782": {
+  "value": "66f40f623cda5bab",
+  "sense": "equal"
+ },
+ "mlcc.C54.nominal_uF": {
+  "value": [
+   47,
+   null
+  ],
+  "sense": "equal"
  }
 }
