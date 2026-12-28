@@ -11,8 +11,8 @@ def test_controls_survive_refill_and_have_explicit_copper_paths():
     report = inspect()
     # 121 routes less the five LINEOUT and three TV_OUT legs. The contacts gained the new parts and FPC pins.
     assert len(report["routes"]) == len(ROUTES) + len(SIGNAL_PATHS) == 113
-    assert sum(map(len, CONTACTS.values())) == 76
-    assert len(report["refill"]["connections"]) == 113 + 76
+    assert sum(map(len, CONTACTS.values())) == 93
+    assert len(report["refill"]["connections"]) == 113 + 93
     assert {"U1.C5-UW1.14", "U1.C5-RW4.2", "UW1.14-RW4.2"} <= report["routes"].keys()
     assert {"U1.A6-R33.2", "R33.1-UW1.17", "U1.A8-UW1.13",
             "U1.C7-UW1.16", "U1.C6-UW1.18"} <= report["routes"].keys()
