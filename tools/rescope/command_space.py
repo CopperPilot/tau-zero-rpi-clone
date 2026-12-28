@@ -49,16 +49,18 @@ def flagged(board, wanted=command, skip=()):
         name, limit = hispeed.bare(t.net), required(t.net, "", t.w)
         row = rows.setdefault(name, dict(widths=None, gap_mm=None, at=None, layer=None, neighbours=set(), mm=0., length=0.))
         whole[name, t.layer].append(lines[i])
+        beside = []
         for j in tree.query(lines[i], predicate="dwithin", distance=limit + t.w / 2 + half):
             q = tracks[j]
             if q.layer == t.layer and required(t.net, q.net, t.w):
                 gap = lines[i].distance(lines[j]) - (q.w + t.w) / 2
                 if gap < limit - 1e-5:              # the pipeline's comparison
                     row["neighbours"].add(hispeed.bare(q.net or "no net"))
-                    low[name, t.layer].append(lines[i].intersection(lines[j].buffer(limit + (q.w + t.w) / 2, quad_segs=32)))
+                    beside.append(lines[j].buffer(limit + (q.w + t.w) / 2, quad_segs=32))
                     if gap / t.w < (math.inf if row["widths"] is None else row["widths"]):
                         at = lines[i].interpolate(lines[i].project(lines[j].interpolate(.5, normalized=True)))
                         row.update(widths=gap / t.w, gap_mm=gap, at=(round(at.x, 2), round(at.y, 2)), layer=t.layer, nearest=hispeed.bare(q.net or "no net"))
+        low[name, t.layer].append(lines[i].intersection(unary_union(beside)))
     for out, parts in (("length", whole), ("mm", low)):
         for (name, _), some in parts.items():       # tracks that lie on each other count once
             rows[name][out] += unary_union(some).length

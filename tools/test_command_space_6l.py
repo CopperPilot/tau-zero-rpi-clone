@@ -59,6 +59,14 @@ def test_the_length_below_two_widths():
     assert row["mm"] == pytest.approx(3 + 2 * (.35 ** 2 - .25 ** 2) ** .5, abs=1e-3) and row["length"] == pytest.approx(10) and row["neighbours"] == ["+3V3"]
 
 
+def test_two_neighbours_beside_one_place_count_once():
+    """On a slanted track, where two cut pieces do not lie on exactly the same line."""
+    b = SimpleNamespace(vias=[], pads=[], tracks=[Track("DDR_A9", "In2.Cu", .1, (.013, .007), (9.021, 5.293)), Track("+3V3", "In2.Cu", .1, (-.1, .2), (8.9, 5.481)),
+                                                  Track("SDC0_D0", "In2.Cu", .1, (.1, -.18), (9.1, 5.106)), Track("SDC0_D1", "In2.Cu", .1, (.05, .21), (6.03, 3.72))])
+    row = cs.check(b, {})[0]["DDR_A9"]
+    assert row["neighbours"] == ["+3V3", "SDC0_D0", "SDC0_D1"] and 9 < row["mm"] <= row["length"] + 1e-6
+
+
 def test_a_board_without_command_lines_is_no_pass():
     assert cs.check(board("SDC0_D0", .1, "+3V3"), {})[1]
 

@@ -36,7 +36,7 @@ None of these lines is in force. To accept one, move it into the first table of 
 
 | # | Rows | Limit | Old | New | Source supporting the new value | Ours, D / M | Risk at bring-up |
 |---|---|---|---|---|---|---|---|
-| B1 | 19 | DDR single lines, smallest gap to a foreign track in track widths (`h616.single_gap_widths`) | 2 | `1.0` | Allwinner guide s2.4 asks 2W. Reference: 0.996 (ODT1), data lines 1.026, below 2W on 106 mm of track | **0.804** / 1.026, on 82 / 79 mm | More crosstalk on short stretches, most of them in the ball fields. Training on, 648 MHz, memory test |
+| B1 | 19 | DDR single lines, smallest gap to a foreign track in track widths (`h616.single_gap_widths`) | 2 | `1.0` | Allwinner guide s2.4 asks 2W. Reference: 0.996 (ODT1), data lines 1.026. Command lines: 1.016, see below | **0.804** / 1.026 on `base_d9` / `n6p`. New boards and command lines: below | More crosstalk on short stretches, most of them in the ball fields. Training on, 648 MHz, memory test |
 | B2 | 6 | DDR pairs, the same (`h616.pair_gap_widths`) | 4 | `2.0` | Guide s2.4 asks 4W. Reference: 1.202 (CK_P), 1.827 (DQS1_N) | 2.028 / 2.028 | As B1 |
 | B3 | 1 | Farthest DDR signal via from a GND via, mm (`ddr.return_via_mm`) | 0.635 | `2.63` | The old value is from the RK3588 guide 3.4.3.2 item 2, another SoC. The H616 guide has no number. Reference: 2.632 (A2), 53 vias over 0.635 | 2.312 / **3.282** | The return current changes planes farther away: more noise when many lines switch. Our barrels are longer than the reference's |
 | B4 | 4 | A10, A11, A12, BA1: track length over the shortest way (`route_quality.DDR_CA.detour`) | 2.5 | `3.74` | The old value is the pipeline's, from LPDDR4 boards. The extra length matches these lines to the clock. Reference: 3.744 (BA1), 3.232 (A12) | 3.720 / 3.722 | None of its own, delay is held at 44 ps |
@@ -48,7 +48,20 @@ None of these lines is in force. To accept one, move it into the first table of 
 
 - **B1: D is not inside.** DDR_DQ13 runs 0.09 mm beside a +3V3 track on F.Cu at (154.06, 113.96). Move that +3V3 track by 0.03 mm or more. That row stays class C on D until then.
 - **B1 and B2 do not cover DDR_VREF.** The guide asks 4 W there, `vref_space.py` holds it and reads no waiver. A line that the gate flags beside DDR_VREF is not answered by B1 or B2 either (`answers.py`, tested).
-- **The gate's 2 W screen does not see our command lines.** It knows names like DDR_CA0, not DDR_A0, DDR_BA0, DDR_ODT. By the same measure 23 of 25 are under 2 W on D `base_d11` and M `n6u`, down to 1.0, and 25 of 25 on the reference. No row of this table shows that.
+- **B1 now also has to carry the command lines**, which it did not count. The gate knows names like DDR_CA0, not our DDR_A0, BA0, RAS_N or ODT. `command_space.py` makes the same screen for them (guide s2.4: every single-ended line 2 W), and the same limit name answers it. Nothing is applied, so each line is a finding:
+
+| B1, measured with `common-rows/single_lines.py` | Reference, without its unused lines ODT1, CS1, CKE1 | D `base_d12` (md5 e6293010) | M `n6u` (md5 89f26ca2) |
+|---|---|---|---|
+| Command lines under 2 W | 24 of 25 | 23 of 25 | 23 of 25 |
+| Smallest gap in widths (mm) | **1.016** (0.099), A9 beside A13 | **0.998** (0.110), ODT beside DDR_VREF. Then 1.013 (0.099): A2 beside A12, BA2 beside A13 | **1.013** (0.099), A2 beside A12. Then 1.026 |
+| Track of them under 2 W | 239 of 509 mm | 85 of 414 mm | 92 of 403 mm |
+| Lines under 1.02 | 2 | 6 | 2 |
+| Data lines and reset: under 2 W, smallest gap | 19 of 19, 1.026 | 19 of 19, 1.026 | 19 of 19, 1.026 |
+| Track of them under 2 W | 90 of 260 mm | 82 of 253 mm | 77 of 252 mm |
+
+- **The reviewer's 1.02 for B1 does not hold for the command lines:** 2 of M and 6 of D are under it, and so are 2 of the reference. The lowest working line of the reference is 1.016, ours is 1.013. Either A2 and A12 (on D also A13, BA2, A0) get 0.001 mm more, or the value is decided again.
+- ODT beside DDR_VREF on D is never answered by B1. The track has to move, as on M.
+- Command lines are not trained, unlike the data lines, so for them B1's "Training on" is no help. They run at half the data rate.
 - **B3: M is not inside.** BA1 at (146.9, 102.1) and BA2 at (144.8, 103.0) are 3.28 and 2.87 mm from a GND via. A GND via near them closes it.
 - **B5 changes what TIMING.md decided on 28 Dec** ("no waiver", when the spread was 4.34 mm). The copper now is under 3.0 mm as asked there, but the gate still judges 1.25.
 - **B9: a via is better.** It is one via per capacitor. The draft is for the case that none fits.
