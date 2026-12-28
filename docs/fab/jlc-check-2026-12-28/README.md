@@ -22,7 +22,7 @@ Detected "6 layer board of 30x65mm". Five bare boards, 7-8 days, before shipping
 - This settles the open question whether the 0.15 mm hole can be ordered with impedance control: the page accepts both together.
 - With these options the page shows the product as "Advanced PCB/PCBA". It was not tested which option causes that.
 - The page says the 1080A stackup is 1.5384 mm thick (±10 %), not 1.6 mm.
-- Impedance control needs a table in the Gerber zip: signal layer, reference layer, type, width and spacing, target, and position. To do.
+- Impedance control needs a table in the Gerber zip: signal layer, reference layer, type, width and spacing, target, and position. `tools/rescope/impedance_table.py` writes it from the finished board (`--zip` adds it to the Gerber zip) and refuses a board with an open connection on a controlled net. JLCPCB has not seen or confirmed its format yet.
 
 ## JLCDFM: 857 danger, 865 warning ([summary](jlcdfm-summary.json))
 JLCDFM lists at most 50 results per layer and check, and its thresholds are stricter than JLC's capability page, so totals of two boards cannot be compared.
