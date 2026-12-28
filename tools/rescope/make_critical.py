@@ -133,6 +133,7 @@ BODIES = {
                     source="Samsung CL05A106MP5NUNC product page, 1.00 +/-0.20 x 0.50 +/-0.20 mm"),
     "C86295": dict(size_mm=[1.6, .8], max_size_mm=[1.8, 1.0], spacing_class="0603",
                    source="Samsung MLCC catalogue, structure and dimensions, 0603: 1.60 x 0.80 mm. +/-0.20 mm counted, as for C96446"),
+    "C140782": dict(size_mm=[1.6, .8], max_size_mm=[1.8, 1.0], spacing_class="0603", source="Murata GRM188R60J476ME15-01A p2, 1.6 +/-0.2 x 0.8 +/-0.2 mm"),
     "C2845237": dict(size_mm=[2, 3], max_size_mm=[2.1, 3.1], spacing_class="QFN", source="TI SLVSEU9D drawing DLA0010A, 2.0 x 3.0 +/-0.1 mm"),
     "C668312": dict(size_mm=[2.0, 1.6], max_size_mm=[2.2, 1.8], spacing_class="1206",
                     source="Murata DFE201612E p1, +/-0.2 mm. 1206 spacing row as for the other inductors"),
@@ -440,6 +441,11 @@ def mlcc(limits):
                "1 kHz. Retention rounded down.", basis="typical",
         sha256="ded4cd0569c1fc6205746731bcb1eba1f67c5d3a3d3c01c7c7c9a2631f771430", mpn="CL05A106MP5NUNC", rated_V=10,
         nominal_uF=10, tolerance=.2, bias=[[0, 1], [1, .85], [2, .585], [3, .415], [4, .305], [5, .235], [5.3, .22], [6, .19], [8, .13], [10, .095]])
+    parts["C140782"] = dict(
+        source="Murata GRM188R60J476ME15D typical DC bias graph, pim.murata.com product page, 0.5 Vrms at 25 C, 29 Dec 2026. Read off the graph, "
+               "rounded down. The hash is that of the captured page.", basis="typical",
+        sha256="1b74043b455f5175583537739037cebf8c7cd0551ca4027c38e080521ed2959c", mpn="GRM188R60J476ME15D", rated_V=6.3,
+        nominal_uF=47, tolerance=.2, bias=[[0, 1], [.6, .935], [.94, .85], [1, .83], [2, .555], [3, .37]])
     # 10 V parts: +5V1 reaches 5.20 V.
     switch = {**switch, "lcsc": "C315248", "minimum_rating_V": 10}
     rows = {
@@ -453,7 +459,11 @@ def mlcc(limits):
         **{ref: {**vbat, "source": "TI TPS63802 SLVSEU9D p5, effective capacitance, shared by the capacitors of the rail", "lcsc": "C86295", "nominal_uF": 22,
                  "bias_V": 5.25, "minimum_uF": low, "nets": [net, "GND"], "anchors": [pin, "U8.8"]}
            for ref, low, net, pin in (("C45", 2., "+5V", "U8.10"), ("C48", 2., "+5V", "U8.10"), ("C46", 2.4, "+5V1", "U8.6"), ("C47", 2.4, "+5V1", "U8.6"),
-                                    ("C49", 2.4, "+5V1", "U8.6"))}}
+                                    ("C49", 2.4, "+5V1", "U8.6"))},
+        # Guide p9: 2 x 22 + 2 x 2.2 uF at the SoC, 44.4 uF at 0.94 V. CS6, CP5 and CS7 give 17.5, so C54 has to give 26.9 uF: 11.3 uF after the losses
+        # of this screen, 0.8 x 0.85 x 0.95 x 0.65. TABLES.md section 2d. A 22 uF part fails.
+        "C54": {**vbat, "source": "Allwinner H616 Hardware Design Guide V1.0 p9, VDD_SYS with GPU: 48.4 uF close to the pins", "lcsc": "C140782",
+                "nominal_uF": 47, "minimum_rating_V": 6.3, "bias_V": .99, "minimum_uF": 11.3, "nets": [SYS, "GND"], "anchors": ["U1.G10", "U1.G13"]}}
     return dict(parts={r["lcsc"]: parts[r["lcsc"]] for r in rows.values()}, requirements=rows)
 
 

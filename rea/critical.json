@@ -556,6 +556,20 @@
       "source": "Murata GRM033C71C104KE14-01A pp.1,25, reflow \u00b10.03 mm row",
       "spacing_class": "0201"
     },
+    "C54": {
+      "lcsc": "C140782",
+      "minimum_gap_mm": 0.2,
+      "size_mm": [
+        1.6,
+        0.8
+      ],
+      "max_size_mm": [
+        1.8,
+        1.0
+      ],
+      "spacing_class": "0603",
+      "source": "Murata GRM188R60J476ME15-01A p2, 1.6 +/-0.2 x 0.8 +/-0.2 mm"
+    },
     "CC1": {
       "lcsc": "C15525",
       "size_mm": [
@@ -10685,6 +10699,41 @@
             0.095
           ]
         ]
+      },
+      "C140782": {
+        "source": "Murata GRM188R60J476ME15D typical DC bias graph, pim.murata.com product page, 0.5 Vrms at 25 C, 29 Dec 2026. Read off the graph, rounded down. The hash is that of the captured page.",
+        "basis": "typical",
+        "sha256": "1b74043b455f5175583537739037cebf8c7cd0551ca4027c38e080521ed2959c",
+        "mpn": "GRM188R60J476ME15D",
+        "rated_V": 6.3,
+        "nominal_uF": 47,
+        "tolerance": 0.2,
+        "bias": [
+          [
+            0,
+            1
+          ],
+          [
+            0.6,
+            0.935
+          ],
+          [
+            0.94,
+            0.85
+          ],
+          [
+            1,
+            0.83
+          ],
+          [
+            2,
+            0.555
+          ],
+          [
+            3,
+            0.37
+          ]
+        ]
       }
     },
     "requirements": {
@@ -11063,6 +11112,44 @@
         "anchors": [
           "U8.6",
           "U8.8"
+        ]
+      },
+      "C54": {
+        "source": "Allwinner H616 Hardware Design Guide V1.0 p9, VDD_SYS with GPU: 48.4 uF close to the pins",
+        "lcsc": "C140782",
+        "electrodes": [
+          "1",
+          "2"
+        ],
+        "minimum_rating_V": 6.3,
+        "max_tolerance": 0.2,
+        "nominal_uF": 47,
+        "bias_V": 0.99,
+        "minimum_uF": 11.3,
+        "max_zero_bias_uF": null,
+        "conditions": {
+          "bounded": {
+            "role": "required",
+            "thermal": 0.15,
+            "aging": 0.05,
+            "signal": 0.35,
+            "notes": "Illustrative independent losses for X5R, aging and low ripple amplitude. Typical curves only."
+          },
+          "stress": {
+            "role": "sensitivity",
+            "thermal": 0.15,
+            "aging": 0.1,
+            "signal": 0.45,
+            "notes": "Stress extra aging and lower excitation. No vendor lower bound."
+          }
+        },
+        "nets": [
+          "+0V9_VDD_SYS",
+          "GND"
+        ],
+        "anchors": [
+          "U1.G10",
+          "U1.G13"
         ]
       }
     }

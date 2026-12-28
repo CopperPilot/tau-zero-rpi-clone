@@ -65,7 +65,7 @@ Momentarily tie TP13 to a GND pad. The power-on source is OTP-defined and not pu
 
 Idle current with SPL not running should be a few tens of mA. A hot AXP313A, U6 or U3 is a stop.
 
-**Scope VDD_CPU and VDD_SYS**, because X-Powers publishes no largest output capacitance and each rail has 52 uF nominal (C53 and C54 included). AC coupling off, 20 MHz bandwidth, ground spring, at C53 and C54:
+**Scope VDD_CPU and VDD_SYS**, because X-Powers publishes no largest output capacitance and VDD_CPU has 52 uF and VDD_SYS 77 uF nominal (C53 and C54 included). AC coupling off, 20 MHz bandwidth, ground spring, at C53 and C54:
 
 | When | Look for | Stop |
 |---|---|---|
@@ -405,23 +405,25 @@ TABLES section 8 row 16. Waiver 17 is checked here too (voltage at J1).
 
 ### 11.12 Start and load step of VDD_SYS with C54
 
-TABLES section 2d. X-Powers gives no largest capacitance and no soft-start time. Do it with the C54 that is fitted, 22 or 47 uF.
+TABLES section 2d. X-Powers gives no largest capacitance and no soft-start time. C54 is 47 uF.
 - **Instrument:** oscilloscope at 20 MHz bandwidth, 10x probe, ground spring, at C54. Channel 2 on +5V (TP2).
 - **Method:** start: 20 plug-ins, single shot, 100 ms. Load step: under Linux, GPU off, start and stop `memtester 200M` and four busy loops together (section 1) 100 times, 1 s on and 1 s off, DC coupled, lowest and highest value held. Ripple: AC coupled, all loads.
-- **Pass, start:** 20 of 20 starts rise once, without a step back, from 10 to 90 % in at most **2 ms**, overshoot under **0.99 V**.
+- **Pass, start:** 20 of 20 starts rise once, without a step back, highest value under **0.99 V**.
+- **Finding, not a failure:** a clean rise that takes more than 2 ms from 10 to 90 %. Write the time down and compare it with the start order of 11.2.
 - **Pass, load:** always **0.81 to 0.99 V**, ripple at most **90 mV** peak to peak.
 - **Stop:** the rail falls and starts again, or leaves 0.81 to 0.99 V. Fit the 22 uF part (C59461) at C54 and repeat. The GPU stays off with it.
-- **Source:** H p35 for the voltage, G p9 for the ripple. 2 ms is our choice: the shortest start step of the PMIC (X p18), so the rail is up before the next one starts. X p26 names only the lowest capacitance, 10 uF.
+- **Source:** H p35 for the voltage, G p9 for the ripple. The 20 starts are our own choice, and so are the 100 load steps and the 2 ms: that is the shortest start step of the PMIC (X p18), so a faster rail is up before the next one starts. X p26 names only the lowest capacitance, 10 uF.
 
 ### 11.13 Restart after a short loss of power
 
 For checklist R4.04. X-Powers does not publish how the AXP313A starts again after an undervoltage or a bad plug contact.
 - **Instrument:** bench supply, 5.0 V and 3 A, with a MOSFET switch in the positive lead driven by a pulse generator. 4-channel oscilloscope.
-- **Method:** SD card out, board idle in the U-Boot console. Channels: +5V (TP2), VDD_SYS (TP8), +3V3 (TP3), RESET (RS1.2); once more with +1V35 (TP6) and +1V8 (TP5). Break the supply for **1, 10, 30, 100, 300 and 1000 ms**, 10 times each. Then let it rise from 0 to 5 V in 1 s, 10 times.
-- **Pass:** 60 of 60 breaks and 10 of 10 slow rises: within **1 s** after the supply is back every rail is inside section 1 and RESET is high, or the board never stopped. If it stopped, RESET rises at least **8 ms** after the last rail. TP6 never over **1.45 V**.
+- **Method:** SD card out, serial console connected (section 2), board idle at the U-Boot prompt. After every break press Enter and type `version`. Channels: +5V (TP2), VDD_SYS (TP8), +3V3 (TP3), RESET (RS1.2); once more with +1V35 (TP6) and +1V8 (TP5). Break the supply for **1, 10, 30, 100, 300 and 1000 ms**, 10 times each. Then let it rise from 0 to 5 V in 1 s, 10 times.
+- **Pass:** 60 of 60 breaks and 10 of 10 slow rises: within **1 s** after the supply is back every rail is inside section 1 and RESET is high, or the board never stopped. **And after each of the 70 the U-Boot console answers `version`** within 10 s of the supply coming back. If it stopped, RESET rises at least **8 ms** after the last rail. TP6 never over **1.45 V**.
 - **If not:** pull the plug for 10 s and start again, 10 of 10. If that works, README must say so: "after a loss of power wait 10 s".
+- **Rails and RESET good, but no answer on the console:** not passed. Note what the console printed last and whether SW1 brings it back.
 - **Stop:** TP6 over 1.45 V, or no start after 10 s without power. No order of more boards before the cause is known.
-- **Source:** H p55 (8 ms), DCDC3.md (1.45 V). 1 s and the lengths of the breaks are our choice: U6 tries again after 110 ms (E p11), its ramp takes up to 26 ms (STARTUP.md), the PMIC at most 3 x 32 + 32 ms (X p15, p18).
+- **Source:** H p55 (8 ms), DCDC3.md (1.45 V). 1 s, 10 s, the lengths and the number of the breaks are our choice: U6 tries again after 110 ms (E p11), its ramp takes up to 26 ms (STARTUP.md), the PMIC at most 3 x 32 + 32 ms (X p15, p18).
 
 ## FPC connector J1 (24 contacts, 0.5 mm, 0.4 A per contact)
 

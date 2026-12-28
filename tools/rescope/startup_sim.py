@@ -17,7 +17,7 @@ PARTS = {
     "U8": "TPS63802 p6: starts at 3.83 to 4.32 V on +5V, limit rises in 224 us; 2.6 A out at 4.3 V in is an estimate; 90 % efficiency assumed",
     "U9": "TPS22950 p6, p7: 34 mOhm typical, limit 0.545 to 0.99 A after 5 us, 600 us rise",
     "U3": "SY8089 p4: 1.2 ms soft start; 90 % assumed",
-    "PMIC": "Constant power from the time the rails are up. Order and time are not published: 2 ms after 3.5 V on +5V, rising in 1 ms, assumed",
+    "PMIC": "Constant power from the time the rails are up. Order and time are not published: 2 ms after 3.5 V on +5V, rising in 1 ms, assumed. It also charges the core rails, C x V x dV/dt",
     "CP26": "150 uF, 0.5 Ohm (T490B157M010ATE500)",
     "U4": "the same part as U9, on when a cable is attached (TPS22950 SLVSFJ2B p6, p7)",
     "Droop": "Load: 10 uF beside 44 Ohm, USB 2.0 7.2.4.1. Lag of U8 2 us, set so that a step of 0.1 to 1 A dips 0.2 V as in TPS63802 p25; 4 us as the bad case. "
@@ -25,8 +25,9 @@ PARTS = {
 }
 
 # Farad. Nominal values for the inrush, bias-corrected ones for the dips (TABLES.md section 2b).
-NOMINAL = dict(bus=10e-6, five=130e-6, bulk=150e-6, u8=96e-6, u3=145e-6)
-BIASED = dict(bus=4.7e-6, five=44e-6, bulk=120e-6, u8=25e-6, u3=54e-6)
+# core: VDD_CPU 52 and VDD_SYS 77 uF (C54 = 47 uF), charged to 0.94 V through the PMIC.
+NOMINAL = dict(bus=10e-6, five=130e-6, bulk=150e-6, u8=96e-6, u3=145e-6, core=129e-6)
+BIASED = dict(bus=4.7e-6, five=44e-6, bulk=120e-6, u8=25e-6, u3=54e-6, core=112e-6)
 
 # Watt, at the input of the converters: 5.77 W useful at 80 % (CHANGES.md). A: TYPEC2 0.5 A and HDMI 0.061 A.
 PEAK = dict(core=(5.77 - 1.88) / .8, three=1.88 / .8, u8_load=.561)
@@ -70,8 +71,8 @@ class Spice:
 
 
 def deck(volt=5.0, path=.105, slew=.55, limit=2.63, ron=.0282, c=NOMINAL, load=IDLE, accessory_uF=0, accessory_A=0, u8_start=4.32,
-         peak=None, peak_ms=20, short_ms=None, u9_limit=.764, u8_max=2.6, unplug_ms=None, end_ms=40, extra="", eff=.9, pmic_ms=2):
-    """All loads are drawn only while the supply of their converter is high enough. eff: U8 and U3. pmic_ms: from 3.5 V on +5V to the first rail."""
+         peak=None, peak_ms=20, short_ms=None, u9_limit=.764, u8_max=2.6, unplug_ms=None, end_ms=40, extra="", eff=.9, pmic_ms=2, rail_ms=1):
+    """All loads are drawn only while the supply of their converter is high enough. eff: U8 and U3. pmic_ms: from 3.5 V on +5V to the first rail. rail_ms: rise of the core rails."""
     fault = short_ms if short_ms is not None else end_ms * 10
     peak = peak or load
     step = {k: f"({load[k]}+v(w)*{peak[k] - load[k]})" for k in load}
@@ -96,7 +97,7 @@ Vw w 0 pwl(0 0 {peak_ms}m 0 {peak_ms + 1}m 1)
 Bt 0 t I=(v(five)>3.5 && v(t)<{pmic_ms + 2})?1000*1u:((v(five)<2.6 && v(t)>0.01)?-0.1:0)
 Ct t 0 1u ic=0
 Rt t 0 1g
-Bcore five 0 I=(v(five)>2.6)?min(1,max(0,v(t)-{pmic_ms}))*{step['core']}/max(v(five),2.6):0
+Bcore five 0 I=(v(five)>2.6)?min(1,max(0,v(t)-{pmic_ms}))*{step['core']}/max(v(five),2.6)+((v(t)>{pmic_ms} && v(t)<{pmic_ms + rail_ms})?{c['core']}*.94*.94/{rail_ms}m*(v(t)-{pmic_ms})/{rail_ms}/{eff}/max(v(five),2.6):0):0
 Bthree five 0 I=(v(five)>2.7)?(min(1,max(0,(v(t)-{pmic_ms + .5})/1.2))*{step['three']}+((v(t)>{pmic_ms + .5} && v(t)<{pmic_ms + 1.7})?{c['u3']}*3.318*3.318/1.2m*min(1,max(0,(v(t)-{pmic_ms + .5})/1.2))/{eff}:0))/max(v(five),2.7):0
 * U8
 Bs8 0 s8 I=((v(five)>{u8_start} || (v(s8)>0.02 && v(five)>3.47)) && v(s8)<1)?1/224u*1u:((v(five)<3.47 && v(s8)>0.001)?-0.1:0)

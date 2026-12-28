@@ -305,7 +305,7 @@ def waived(root=None):
                 or re.search(r"\b(reject|refus|draft|withdr|propos)", line, re.I)):
             continue
         names = re.findall(r"`([^`]+)`", cells[1])
-        if len(names) != 1 or "/" in names[0]:      # a file: the row is about a limit written in a test
+        if len(names) != 1 or re.fullmatch(r"tools/test_\w+\.py", names[0]):      # the row is about a limit written in a test
             continue
         stated = [v for v in re.findall(r"`([^`]+)`|^([-+.\d]+)$", cells[3]) for v in v if re.fullmatch(r"[-+.\d]+|\[.*\]", v)]
         try:

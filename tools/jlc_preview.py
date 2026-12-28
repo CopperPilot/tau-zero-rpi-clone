@@ -38,7 +38,7 @@ SYMMETRIC = {code: source for codes, source in (
     ("C100162", "thick film resistor: LIZ, Approval Specification for Thick Film Chip Resistors Type CR"),
     ("C15525", MLCC + "Samsung CL05A106MQ5NUNC reference sheet p1"), ("C315248", MLCC + "Samsung CL05A106MP5NUNC reference sheet p1"),
     ("C96446", MLCC + "Samsung CL10A106MA8NRNC reference sheet p1"), ("C59461 C86295 C170153 C368809", MLCC + "Samsung MLCC catalogue Nov 2015, CL series"),
-    ("C6204143", MLCC + "Murata GRM035R61C225ME01 sheet"), ("C335103", MLCC + "Murata GRM035R60J475ME15 sheet"), ("C76932", MLCC + "Murata GRM033R60J224ME15 sheet"),
+    ("C6204143", MLCC + "Murata GRM035R61C225ME01 sheet"), ("C335103", MLCC + "Murata GRM035R60J475ME15 sheet"), ("C140782", MLCC + "Murata GRM188R60J476ME15-01A sheet p2"), ("C76932", MLCC + "Murata GRM033R60J224ME15 sheet"),
     ("C85901 C85923", MLCC + "Murata chip MLCC catalogue 2018, GRM series"), ("C62164 C285110", MLCC + "FH General Series MLCC specification"),
     ("C272854", MLCC + "YAGEO X7R series V.26, fig. 1"), ("C190183 C326573", MLCC + "YAGEO X5R series V.30, fig. 1"), ("C541209", MLCC + "YAGEO NP0 series V.21, fig. 1"),
     ("C24383011", "inductor without a start mark: Abracon AOTA-B252010S sheet, 'No Marking'"),
