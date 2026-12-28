@@ -11745,8 +11745,8 @@
         "R45.1"
       ],
       "net": "Net-(U4-ILIM)",
-      "basis": "Engineering limit on explicit copper including barrels. TI TPS22950 sections 10.3 and 10.4 call for short, local connections.",
-      "max_mm": 1.1
+      "basis": "Engineering limit on explicit copper including barrels. TI TPS22950 sections 10.3 and 10.4 call for short, local connections. 1.40 mm under waiver 13, owner decision of 28 Dec.",
+      "max_mm": 1.4
     },
     "U4.C1-R45.2": {
       "pads": [
@@ -11772,8 +11772,8 @@
         "CU4.2"
       ],
       "net": "GND",
-      "basis": "Engineering limit on explicit copper including barrels. TI TPS22950 sections 10.3 and 10.4 call for short, local connections.",
-      "max_mm": 1.5
+      "basis": "Engineering limit on explicit copper including barrels. TI TPS22950 sections 10.3 and 10.4 call for short, local connections. 1.55 mm under waiver 16, owner decision of 28 Dec.",
+      "max_mm": 1.55
     },
     "U4.B2-CP27.1": {
       "pads": [
@@ -11790,8 +11790,8 @@
         "RH12.1"
       ],
       "net": "Net-(U5-ILIM)",
-      "basis": "Engineering limit on explicit copper including barrels. TI TPS22950 sections 10.3 and 10.4 call for short, local connections.",
-      "max_mm": 1.1
+      "basis": "Engineering limit on explicit copper including barrels. TI TPS22950 sections 10.3 and 10.4 call for short, local connections. 1.40 mm under waiver 14, owner decision of 28 Dec.",
+      "max_mm": 1.4
     },
     "U5.C1-RH12.2": {
       "pads": [
@@ -11799,8 +11799,8 @@
         "RH12.2"
       ],
       "net": "GND",
-      "basis": "Engineering limit on explicit copper including barrels. TI TPS22950 sections 10.3 and 10.4 call for short, local connections.",
-      "max_mm": 1.5
+      "basis": "Engineering limit on explicit copper including barrels. TI TPS22950 sections 10.3 and 10.4 call for short, local connections. 1.95 mm under waiver 18, owner decision of 28 Dec.",
+      "max_mm": 1.95
     },
     "U3.3-L2.1": {
       "pads": [
@@ -11898,8 +11898,8 @@
         "C45.1"
       ],
       "net": "+5V",
-      "basis": "Engineering limit on explicit copper including barrels, as at U3. TI SLVSEU9D section 12.1 calls for input and output capacitors as close as possible and short tracks.",
-      "max_mm": 1.5
+      "basis": "Engineering limit on explicit copper including barrels, as at U3. TI SLVSEU9D section 12.1 calls for input and output capacitors as close as possible and short tracks. 2.00 mm under waiver 19, owner decision of 28 Dec. Condition: tools/rescope/u8_capacitors.py.",
+      "max_mm": 2.0
     },
     "U8.6-C46.1": {
       "pads": [
@@ -11907,8 +11907,8 @@
         "C46.1"
       ],
       "net": "+5V1",
-      "basis": "Engineering limit on explicit copper including barrels, as at U3. TI SLVSEU9D section 12.1 calls for input and output capacitors as close as possible and short tracks.",
-      "max_mm": 1.5
+      "basis": "Engineering limit on explicit copper including barrels, as at U3. TI SLVSEU9D section 12.1 calls for input and output capacitors as close as possible and short tracks. 2.00 mm under waiver 20, owner decision of 28 Dec. Condition: tools/rescope/u8_capacitors.py.",
+      "max_mm": 2.0
     },
     "U8.10-C48.1": {
       "pads": [
@@ -11979,8 +11979,8 @@
         "R54.1"
       ],
       "net": "Net-(U9-ILIM)",
-      "basis": "Engineering limit on explicit copper including barrels. TI TPS22950 sections 10.3 and 10.4 call for short, local connections.",
-      "max_mm": 1.1
+      "basis": "Engineering limit on explicit copper including barrels. TI TPS22950 sections 10.3 and 10.4 call for short, local connections. 1.40 mm under waiver 15, owner decision of 28 Dec.",
+      "max_mm": 1.4
     },
     "U9.C1-R54.2": {
       "pads": [
@@ -12006,8 +12006,8 @@
         "C50.2"
       ],
       "net": "GND",
-      "basis": "Engineering limit on explicit copper including barrels. TI TPS22950 sections 10.3 and 10.4 call for short, local connections.",
-      "max_mm": 1.5
+      "basis": "Engineering limit on explicit copper including barrels. TI TPS22950 sections 10.3 and 10.4 call for short, local connections. 1.55 mm under waiver 17, owner decision of 28 Dec.",
+      "max_mm": 1.55
     },
     "U9.B2-C51.1": {
       "pads": [
