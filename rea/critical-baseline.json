@@ -7402,5 +7402,49 @@
    null
   ],
   "sense": "equal"
+ },
+ "dc_pitch./Dual USB-C Power and Data, Status LEDs/USB1_VBUS": {
+  "value": 0.15,
+  "sense": "max"
+ },
+ "dc_pitch./Mini-HDMI, MicroSD Slot, 40-Pin GPIO & 24-Pin FPC/HDMI_5V": {
+  "value": 0.15,
+  "sense": "max"
+ },
+ "dc_pitch.+3V3": {
+  "value": 0.15,
+  "sense": "max"
+ },
+ "dc_pitch.+0V9_VDD_SYS": {
+  "value": 0.15,
+  "sense": "max"
+ },
+ "dc_pitch.+0V9_VDD_CPU": {
+  "value": 0.15,
+  "sense": "max"
+ },
+ "dc_pitch.+3V3_VCC_IO": {
+  "value": 0.15,
+  "sense": "max"
+ },
+ "dc_pitch.+1V35_VCC_DRAM": {
+  "value": 0.35,
+  "sense": "max"
+ },
+ "dc_pitch.+1V8": {
+  "value": 0.15,
+  "sense": "max"
+ },
+ "dc_pitch.+5V": {
+  "value": 0.15,
+  "sense": "max"
+ },
+ "dc_pitch./Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS": {
+  "value": 0.15,
+  "sense": "max"
+ },
+ "dc_pitch.GND": {
+  "value": 0.5,
+  "sense": "max"
  }
 }

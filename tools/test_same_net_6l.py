@@ -41,9 +41,9 @@ CASES = {  # name: (expected gap or None, layer, paths). All in 0.1 mm tracks of
     "chamfered branch": (None, "F.Cu", [[(0, 0), (2, 0)], [(.9, 0), (1, .1), (1, 1)]])}
 
 
-PLACES = {  # name: (places, runs) of the 0.25 mm rule. A run is one pair of tracks, a place is one spot to redraw.
-    "meander of five legs": (1, 4, [[(0, 0), (0, 2), (.3, 2), (.3, 0), (.6, 0), (.6, 2), (.9, 2), (.9, 0), (1.2, 0), (1.2, 2)]]),
-    "two folds on one long track": (2, 2, [[(0, 0), (1, 0), (1, .5), (1.25, .5), (1.25, 0), (3, 0), (3, .5), (3.25, .5), (3.25, 0), (4, 0)]]),
+PLACES = {  # name: (places, runs) of the 0.25 mm rule. A run is one pair of straight tracks, legs and end pieces alike, a place is one spot to redraw.
+    "meander of five legs": (1, 12, [[(0, 0), (0, 2), (.3, 2), (.3, 0), (.6, 0), (.6, 2), (.9, 2), (.9, 0), (1.2, 0), (1.2, 2)]]),
+    "two folds on one long track": (2, 8, [[(0, 0), (1, 0), (1, .5), (1.25, .5), (1.25, 0), (3, 0), (3, .5), (3.25, .5), (3.25, 0), (4, 0)]]),
     "one long track beside two short ones": (2, 2, [[(0, 0), (4, 0)], [(0, .3), (1, .3)], [(3, .3), (4, .3)]])}
 
 
