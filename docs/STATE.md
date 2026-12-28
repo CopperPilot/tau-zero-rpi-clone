@@ -226,6 +226,9 @@ Applied on branch fab/schematic. List and reasons: [electrical/CHANGES.md](fab/e
 
 - 28 Dec 19:26: **fab/route-limits and fab/tables-6l merged** after review. Waivers are now 11 rows, format "N ACCEPTED" (11 = U8 feedback track 1.65 mm, 12 = DDC/HPD level). On the merge: ERC 0, `limits.py`, `load_floors.py`, `make_critical.py --check` 0, 287 tests pass, 1 known old-board failure. The release gate now also runs `fb_clearance.py` and `bulk_place.py`. M's C53 is 5.40 mm from its ball and must move (limit 5.0, our own).
 
+- 28 Dec 19:51: D placed base `d1/work/base5v` md5 f7e66bb0 with the full 5 V group, C53/C54 and U10 (stand-ins), scored by the orchestrator: 163 open before routing (power 5), 0 DRC errors, 0 part-gap fails, impedance, rail and header cases pass (lowest rail margin 3.3 mV). To fix: DDR_CS_N 8.9 mm over a cut in In4, 0.0064 mm2 of copper in the antenna window, C54 7.19 mm from its ball (5.0), 34 same-net places. The all-signal run on it shows whether 13 open survives. Without the 5 V parts D's cleaned board `d1/best_sync` md5 fe7a5847 has 13 open and 0 DRC errors (agent's figures).
+- 28 Dec 19:51: `fab/sch-values` afddfba in review (U10 regulator, inductors, R49, CS3, PMIC capacitors). Author: ERC 0, pin check 42 of 42, no limit loosened; AVCC, VCC_TV and inductor rows pass. Of 20 electrical blockers 4 closed, 7 decided, 8 need the first board, 1 the firmware.
+
 ## Schematic findings
 - Applied and merged: Y3 supply slowed with RW22 10k + CW27 1 uF on net WL_LPO_VCC (Epson fastest rise 1 ms/V, +3V3 gives 0.36); CW23 -> 22 uF 10 V C86295; Y3 and RE2 maker lands. Boards must re-sync these.
 - OPEN: 5 W load case fails at 150 mOhm (4.716 V against 4.75 V). A 1008 MHz / 0.95 V CPU cap passes by about 4 mV, but not with every load at peak. Needs a firmware cap (not implemented) and a decision on simultaneous loads.
