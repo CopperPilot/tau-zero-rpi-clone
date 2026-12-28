@@ -142,6 +142,9 @@ Applied on branch fab/schematic. List and reasons: [electrical/CHANGES.md](fab/e
 
 - 28 Dec: `fab/sch-5v` 44ca1aa reviewed: **circuit sound, DO NOT MERGE yet**. Blocker: the protection profile names a part that does not exist (CU9 instead of C50), so the gate would fail every correct layout. Also: J1's copper is judged at 16.5 mA instead of 0.52 A; two wrong statements about back-feed and shorts in BRINGUP/CHANGES; worst eFuse margin is 0.012 A, not 0.018. R54 stays 1.5k (reviewer's interpolation of TI's table: 0.56-0.95 A). Sent back to TOOL2; values and footprints do not change, so M goes on with 44ca1aa.
 
+- 28 Dec: `fab/sch-5v` 04833a4: review items 1-6 of 44ca1aa done by TOOL2 (profile names, solved J1 case, load_floors plants, documents); not re-reviewed yet.
+- 28 Dec: **DP40 decision: pins 2/4 move behind U9, on the same output net as J1.** TOOL2 found no source for any minimum on a header's 5 V pins; the 4.75 V came from USB. Rejected: a 4.63 V floor (Raspberry Pi's warning level, not a requirement; 29 mV left for copper) and a rule of 5.0 V at the plug (a 5.1 V supply at -5 % does not hold it). The floor stays 4.75 V, no waiver, drafts D4/D5 withdrawn, no new part since the 0.52 A accessory budget is shared. **Cost: the board cannot be powered through the 40-pin header, unlike a Raspberry Pi**; to be stated in README and BRINGUP. Owner told; reversible until the layout is final.
+
 ## Schematic findings
 - Applied and merged: Y3 supply slowed with RW22 10k + CW27 1 uF on net WL_LPO_VCC (Epson fastest rise 1 ms/V, +3V3 gives 0.36); CW23 -> 22 uF 10 V C86295; Y3 and RE2 maker lands. Boards must re-sync these.
 - OPEN: 5 W load case fails at 150 mOhm (4.716 V against 4.75 V). A 1008 MHz / 0.95 V CPU cap passes by about 4 mV, but not with every load at peak. Needs a firmware cap (not implemented) and a decision on simultaneous loads.
