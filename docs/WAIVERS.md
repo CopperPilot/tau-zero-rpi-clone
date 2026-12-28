@@ -79,6 +79,22 @@ It must not be applied by `limits.py`: row 11 is the only accepted `local_routes
 Source: TI TPS63802 SLVSEU9D (ZHCSJ11D, Jan 2021) 12.2 Fig 12-1 p28: C1 pad to pin 10 pad 1.59 mm, C2 pad to pin 6 pad 1.73 mm (raster 391 px at 200 ppi, +-0.08 mm). 12.1 p28 gives no number. The EVM (SLVUBH9B Fig 2 p4) reads 1.55 and 1.71 mm, same within 0.04 mm, but is not a source under the rule.
 Not applied: our shortest possible is 1.975 mm, 0.38 mm and 0.25 mm over these. 2.0 mm has no support. To meet 1.59 and 1.73 the placement has to change: TI's 0603 pads face the IC turned 90 degrees from ours, which gives a gap of about 0.9 mm from the IC pad edge to the capacitor pad edge, against JLC's 1.0 mm.
 
+**What the 1.975 mm cost (information for the owner, not a waiver, nothing measured):**
+
+| | Input, C45 to pin 10 (+5V) | Output, C46 to pin 6 (+5V1) |
+|---|---|---|
+| Further away than in TI's figure | 0.385 mm | 0.245 mm |
+| Extra loop inductance over the ground plane 0.0764 mm below, copper 0.8 mm / 0.3 mm wide | 0.05 / 0.12 nH | 0.03 / 0.08 nH |
+| Extra spike at 1.4 A, the normal peak | 0.07 / 0.17 V | 0.04 / 0.11 V |
+| Extra spike at 5.75 A, the highest limit of the part (p6) | 0.27 / 0.71 V | 0.17 / 0.45 V |
+| Highest DC voltage, and room to the absolute maximum of 6 V (p5) | 5.36 V, 0.64 V | 5.204 V, 0.80 V |
+
+- **The spikes assume a current edge of 1 ns. TI publishes no edge time**, and the inductance is L = u0 x height / width, for a flat strip. The table shows only what the longer distance adds. The spike that TI's own layout has comes on top and is not known.
+- Reading: with wide copper the extra spike stays inside the room, even at the current limit. With 0.3 mm copper it does not at the input. So the copper from both capacitors to U8 should be at least 0.8 mm wide, with ground vias at pin 8 and at each capacitor.
+- A 100 nF 0402 in front would sit at about 1.86 mm, also behind JLC's 1.0 mm: 0.12 mm nearer. That gains little.
+- First board: measure pins 10 and 6 against pin 8 with a short ground spring, at start and at full load. Stop if a peak is over 6 V.
+- **The question:** TI says only "as close as possible". May the limit for these two be the shortest distance that JLC's gap allows, 1.975 mm?
+
 D1 (the case "5 W at 150 mOhm" with 4.75 V on +5V) is **withdrawn** on 28 Dec. It was about TYPEC2 and HDMI, which run from +5V1 now and keep 4.75 and 4.8 V at their own pins. What remains is no waiver but a condition: a supply that holds at least 4.845 V at the plug under load (CHANGES.md).
 
 D4 and D5 (a lower floor for the 5 V pins of DP40, first 4.40 V, then 4.63 V) were **rejected** and removed on 28 Dec: no source sets a minimum for a header, and behind U8 and U9 the pins keep 4.75 V without a waiver.
