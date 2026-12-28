@@ -16,7 +16,7 @@ def test_physical_current_path():
     case, = [c for c in CFG.dc_drop.cases if c.role == "required"]
     assert case.name == "Simultaneous load" and case.copper_C == 85
     amps = case.currents_A
-    assert len(CFG.dc_drop.rails) == len(amps) == 12
+    assert len(CFG.dc_drop.rails) == len(amps) == 13
     assert all(abs(sum(rail.values())) < 1e-9 for rail in amps.values())
     five = amps["+5V"]
     boost = amps["+5V1"]
@@ -40,9 +40,10 @@ def test_switch_limits_and_capacitors():
     result.metrics["dc_drop"] = {}
     protection.check(board, feet, CFG.protection, CFG.dc_drop, result, CFG.supply)
     devices = result.metrics["protection"]["devices"]
-    assert set(devices) == {"U4", "U5", "U6"}
+    assert set(devices) == {"U4", "U5", "U6", "U9"}
     assert 2.29 < devices["U6"]["min_A"] < 2.30 and 2.96 < devices["U6"]["max_A"] < 2.97 < CFG.supply.source_A
     assert devices["U4"]["min_A"] > .5055 + .039 and devices["U5"]["max_A"] < .5
+    assert .52 < devices["U9"]["min_A"] < devices["U9"]["max_A"] < 1.2
     assert devices["U5"]["local"]["U5.B1"]["nominal_uF"] == 10
     caps = GateResult("mlcc", "electrical", "Fitted bias screen")
     mlcc.check(board, feet, CFG.mlcc, caps)

@@ -1,4 +1,4 @@
-"""The regulated 5 V of the USB1 and HDMI switches (U8, net +5V1), the margin of the input eFuse, and the power budget of the accessories.
+"""The regulated 5 V of TYPEC2, HDMI, J1 and the header DP40 (U8, net +5V1), the margin of the input eFuse, and the power budget of the accessories.
 
     python tools/rescope/five_volt.py
 
@@ -6,6 +6,7 @@ Sources: TI TPS63802 SLVSEU9D (page numbers below), TI TPS259470 SLVSFC9C, TI TP
 The model is DC with every load at its peak. Nothing here is measured.
 """
 from itertools import product
+from math import ceil
 
 FB_V, FB_ACC = .5, .01                    # p6, 1 % in PWM
 R50, R51, R_TOL = 90.9e3, 10e3, .001 + 25e-6 * 60  # 0.1 %, 25 ppm/K over 60 K
@@ -25,7 +26,8 @@ USB_A, HDMI_A = PORT_A + BLEEDER_A, .0605 + .00062  # with the DDC pull-ups and 
 # 96 % typical for 5 V to 3.3 V. 3.39 V is the highest output with R40/R41 and the 2 % reference.
 BUCK_V, BUCK_ETA = 3.39, .80
 BUCK_A, BOARD_3V3_A = 2., .5656           # p1, continuous. Load of the board itself: +3V3 of dc_drop in rea/critical.json
-RAIL_V = 5.                               # highest +5V for which a load on the 5 V pins is counted
+ACC_A = .52                               # largest load on the 5 V pins of J1 and DP40 together, net ACC_5V: the budget at the lowest plug voltage, under U9's lowest limit
+U8_LIMIT_A = 1.                           # highest load in TI's typical curves at 5.2 V out, p23 and p24. TI guarantees no value at 5 V
 MARGIN_A = .02                            # least margin of the budget to the lowest eFuse limit
 EFUSE_MIN_A, EFUSE_OHM = 2.299, .045
 SWITCH_OHM = .054
@@ -63,9 +65,9 @@ def u8_input(volts, eta=None, out=None, usb=USB_A):
     return (usb + HDMI_A) * (out or output()[1]) / (volts * (eta or efficiency(volts)))
 
 
-def accessory_W(usb=0., pins_5V=0., pins_3V3=0., eta=PLANNING):
-    """Power at +5V for ampere on TYPEC2, on the 5 V pins and on the 3.3 V pins of J1 and DP40."""
-    return usb * output()[1] / eta + pins_5V * RAIL_V + pins_3V3 * BUCK_V / BUCK_ETA
+def accessory_W(usb=0., pins_3V3=0., eta=PLANNING):
+    """Power at +5V for ampere on TYPEC2 and the 5 V pins of J1 and DP40 (all through U8), and on the 3.3 V pins of both."""
+    return usb * output()[1] / eta + pins_3V3 * BUCK_V / BUCK_ETA
 
 
 def solve(plug, watts=None, eta=PLANNING):
@@ -82,12 +84,57 @@ def solve(plug, watts=None, eta=PLANNING):
     return dict(input_A=amps, rail_V=rail, u8_V=at_u8, margin_A=EFUSE_MIN_A - amps)
 
 
+def rail_input_A(volts, watts, eta=PLANNING):
+    """Input current as in solve(), for a voltage on +5V at U6."""
+    amps = 2.
+    for _ in range(300):
+        amps += .5 * (u8_input(volts - amps * TO_U8_OHM, eta, usb=BLEEDER_A) + (BOARD_W + watts) / (volts - amps * TO_PMIC_OHM) - amps)
+    return amps
+
+
+def rail_need_V(watts, eta=PLANNING):
+    """Lowest voltage on +5V at U6, rounded up to mV, at which the board and accessories of ``watts`` stay at or under the lowest eFuse limit."""
+    low, high = 4., 5.5
+    while high - low > 1e-5:
+        mid = (low + high) / 2
+        low, high = (low, mid) if rail_input_A(mid, watts, eta) <= EFUSE_MIN_A else (mid, high)
+    return ceil(high * 1000) / 1000
+
+
+def u8_load_A(watts, eta=PLANNING):
+    """Output current of U8 with the whole budget on its accessories, HDMI connected."""
+    return watts / accessory_W(1., eta=eta) + BLEEDER_A + HDMI_A
+
+
+def u8_stress(amps, volts, eta=PLANNING):
+    """(loss in U8 and L3 in W, peak current of L3 in A) in boost at a voltage on pin 10. Peak: p18 Eq 1 and 2 at the highest output voltage,
+    with 0.37 uH (p5) and 2.1 MHz (p7)."""
+    high = output()[2]
+    duty = max(0., 1 - volts / high)
+    return amps * output()[1] * (1 / eta - 1), amps / (eta * (1 - duty)) + volts * duty / (2 * 2.1e6 * .37e-6)
+
+
 def budget_W(plug, eta=PLANNING):
     """Power at +5V for TYPEC2, J1 and DP40 together, in steps of 0.1 W, that leaves MARGIN_A to the lowest eFuse limit."""
     steps = 0
     while (row := solve(plug, (steps + 1) / 10, eta)) and row["margin_A"] >= MARGIN_A:
         steps += 1
     return steps / 10
+
+
+def acc_5V_A(plug):
+    """Largest load on the 5 V pins of J1 and DP40 together at a plug voltage: the budget, and never more than U9 surely carries."""
+    return min(ACC_A, budget_W(plug) / accessory_W(1.))
+
+
+def acc_beside_A(plug=4.845):
+    """What the budget leaves J1 and DP40 at the lowest plug voltage beside 0.5 A on TYPEC2, rounded down to mA."""
+    return int(1000 * (budget_W(plug) - accessory_W(PORT_A)) / accessory_W(1.)) / 1000
+
+
+def usb_beside_acc_A(plug=4.845):
+    """What the budget leaves TYPEC2 at the lowest plug voltage beside the largest load of J1 and DP40, rounded down to mA."""
+    return max(0, int(1000 * (budget_W(plug) / accessory_W(1.) - ACC_A))) / 1000
 
 
 if __name__ == "__main__":
@@ -101,11 +148,13 @@ if __name__ == "__main__":
         r = solve(v, eta=eta)
         print(f"plug {v:.3f} V, {eta:.0%}, 0.5 A on TYPEC2: {r['input_A']:.3f} A, +5V {r['rail_V']:.3f} V, U8 in {r['u8_V']:.3f} V, "
               f"{r['margin_A']:+.3f} A to the lowest eFuse limit")
-    print(f"1 A is {accessory_W(1):.2f} W on TYPEC2, {accessory_W(pins_5V=1):.2f} W on a 5 V pin, {accessory_W(pins_3V3=1):.2f} W on a 3.3 V pin")
+    print(f"1 A is {accessory_W(1):.2f} W on TYPEC2 or a 5 V pin of J1 or DP40, {accessory_W(pins_3V3=1):.2f} W on a 3.3 V pin")
     for v in (4.75, 4.845, 5., 5.1):
         w = budget_W(v)
         left = max(w - accessory_W(PORT_A), 0)
-        print(f"plug {v:.3f} V: budget {w:.1f} W, margin {solve(v, w)['margin_A']:.3f} A. Alone: {w / accessory_W(1):.2f} A on TYPEC2, "
-              f"{w / accessory_W(pins_5V=1):.2f} A on 5 V pins, {w / accessory_W(pins_3V3=1):.2f} A on 3.3 V pins. Beside 0.5 A on TYPEC2: "
-              f"{left:.2f} W, {left / accessory_W(pins_5V=1):.2f} A at 5 V or {left / accessory_W(pins_3V3=1):.2f} A at 3.3 V")
+        out, (loss, peak) = u8_load_A(w), u8_stress(u8_load_A(w), on[1])
+        print(f"plug {v:.3f} V, all of it through U8: {out:.3f} A out of U8, {loss:.2f} W lost, L3 peak {peak:.2f} A")
+        print(f"plug {v:.3f} V: budget {w:.1f} W, margin {solve(v, w)['margin_A']:.3f} A. Alone: {w / accessory_W(1):.2f} A by the budget and {acc_5V_A(v):.2f} A by U9 on "
+              f"J1 and DP40 5 V together, which leaves {max(0, w - accessory_W(acc_5V_A(v))):.2f} W for TYPEC2 or 3.3 V pins. {w / accessory_W(pins_3V3=1):.2f} A on 3.3 V pins. Beside 0.5 A on TYPEC2: "
+              f"{left:.2f} W, {left / accessory_W(1):.2f} A at J1 or DP40 5 V or {left / accessory_W(pins_3V3=1):.2f} A at 3.3 V")
     print(f"U3 has {BUCK_A - BOARD_3V3_A:.2f} A left for the 3.3 V pins")

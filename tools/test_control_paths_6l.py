@@ -34,7 +34,7 @@ def test_controls_survive_refill_and_have_explicit_copper_paths():
     assert {"U1.B4-UW1.42", "U1.B8-UW1.7", "U1.B5-RW3.2"} <= report["routes"].keys()
     # The 1.8 V pins must see 1.8 V pull-ups, and the FEL strap must stay on VCC_IO.
     assert {("U2.15", "RS7.1"), ("U2.15", "RP5.1"), ("U2.15", "RP7.1"), ("RS9.1", "U2.12")} <= set(pairs)
-    assert {("U6.6", "J1.1"), ("U6.6", "J1.12"), ("U6.6", "J1.23"), ("L2.2", "J1.9")} <= set(pairs)
+    assert {("U8.6", "U9.B1"), ("U9.B2", "J1.1"), ("U9.B2", "J1.12"), ("U9.B2", "J1.23"), ("L2.2", "J1.9")} <= set(pairs)
     assert {("U1.A16", "SW1.1"), ("U1.B17", "SW2.1"), ("U6.7", "CE1.1")} <= set(pairs)
     for start, end, budget in [("U1.L18", "ED17.2", 39.), ("U1.L18", "J1.14", 49.),
                                ("ED17.2", "J1.14", 11.), ("U6.1", "RE1.1", 9.)]:
@@ -80,7 +80,7 @@ def test_capacitors_stay_next_to_the_pin_they_serve():
     real = routing.load(BOARD).pads
     at = {f"{p.ref}.{p.num}": p for p in real}
     spots = {cap: pin for pins, caps in NEAR.values() for pin, cap in zip(pins, caps, strict=True)}
-    assert set(spots) == {"CS16.1", "CS17.1", "CS18.1", "CS19.1", "C44.1", "CE1.1", "CW27.1"}
+    assert set(spots) == {"CS16.1", "CS17.1", "CS18.1", "CS19.1", "C44.1", "C52.1", "CE1.1", "CW27.1"}
 
     def failed(places):
         named = ((p, places.get(f"{p.ref}.{p.num}")) for p in real)

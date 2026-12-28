@@ -22,7 +22,7 @@ def test_fitted_pin_and_land_tables():
     assert result.status == "PASS", result.findings
     diodes = {"ED2", "ED3", "ED4", "ED13", "ED14"}
     assert {k: row["matched"] for k, row in result.metrics["pin_tables"].items()} == {
-        "D17": 2, "CP26": 2, "U3": 5, "L2": 2, "U4": 6, "U5": 6, "U8": 10, "L3": 2, "U7": 12, "UD1": 96, "UW1": 47, "ED11": 6, "ED12": 6, "TYPEC1": 16, "TYPEC2": 16, **dict.fromkeys(diodes, 2),
+        "D17": 2, "CP26": 2, "U3": 5, "L2": 2, "U4": 6, "U5": 6, "U9": 6, "U8": 10, "L3": 2, "U7": 12, "UD1": 96, "UW1": 47, "ED11": 6, "ED12": 6, "TYPEC1": 16, "TYPEC2": 16, **dict.fromkeys(diodes, 2),
         "LP1": 2, "LP2": 2, "LP3": 2, "TF1": 14, "D1": 2, "D2": 2,
         "ED7": 10, "ED9": 10, "ED10": 10, "ED15": 10, "ED17": 10}
     socket = result.metrics["package_keepouts"]["TF1"]
@@ -126,7 +126,7 @@ def test_switches_and_silergy_map():
 
     data = json.loads((parts.ROOT / "rea/parts-6l.json").read_text())
     rows = data["pin_tables"]
-    for ref in ("U4", "U5"):
+    for ref in ("U4", "U5", "U9"):
         pins = rows[ref]["pins"]
         assert pins["C1"]["net"] == "GND" and pins["C2"]["name"] == "ILIM"
         assert pins["B1"]["net"] == "+5V1" and pins["B2"]["kind"] == "power_out"

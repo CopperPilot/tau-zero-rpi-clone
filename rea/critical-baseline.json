@@ -1736,6 +1736,27 @@
   "value": "required",
   "sense": "equal"
  },
+ "dc_drop.equipotential": {
+  "value": [
+   [
+    "TYPEC1.A1B12",
+    "TYPEC1.B1A12"
+   ],
+   [
+    "TYPEC1.A4B9",
+    "TYPEC1.B4A9"
+   ],
+   [
+    "TYPEC2.A1B12",
+    "TYPEC2.B1A12"
+   ],
+   [
+    "TYPEC2.A4B9",
+    "TYPEC2.B4A9"
+   ]
+  ],
+  "sense": "equal"
+ },
  "dc_drop.USB host 500 mA.available_mV": {
   "value": 250.0,
   "sense": "max"
@@ -8166,6 +8187,435 @@
   "value": true,
   "sense": "equal"
  },
+ "mlcc.C50.minimum_rating_V": {
+  "value": 10,
+  "sense": "min"
+ },
+ "mlcc.C50.minimum_uF": {
+  "value": 1.0,
+  "sense": "min"
+ },
+ "mlcc.C50.bias_V": {
+  "value": 5.3,
+  "sense": "min"
+ },
+ "mlcc.C50.max_tolerance": {
+  "value": 0.2,
+  "sense": "max"
+ },
+ "mlcc.C50.bounded.thermal": {
+  "value": 0.15,
+  "sense": "min"
+ },
+ "mlcc.C50.bounded.aging": {
+  "value": 0.05,
+  "sense": "min"
+ },
+ "mlcc.C50.bounded.signal": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "mlcc.C50.stress.thermal": {
+  "value": 0.15,
+  "sense": "min"
+ },
+ "mlcc.C50.stress.aging": {
+  "value": 0.1,
+  "sense": "min"
+ },
+ "mlcc.C50.stress.signal": {
+  "value": 0.3,
+  "sense": "min"
+ },
+ "feedback.Accessory switch.limits_V": {
+  "value": [
+   4.858,
+   5.25
+  ],
+  "sense": "inside"
+ },
+ "feedback.Accessory switch.reserve_mV": {
+  "value": 30,
+  "sense": "min"
+ },
+ "bodies.C315248.C50.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "bodies.C85923.C51.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "bodies.C155737.R54.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "bodies.C3230039.U9.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "dc_drop.ACC_5V beside TYPEC2.available_mV": {
+  "value": 193.166,
+  "sense": "max"
+ },
+ "protection.U9.ceiling_A": {
+  "value": 1.2,
+  "sense": "max"
+ },
+ "protection.U9.error_fraction": {
+  "value": 0.27,
+  "sense": "min"
+ },
+ "protection.U9.ron_mohm": {
+  "value": 54,
+  "sense": "min"
+ },
+ "protection.U9.delta_K": {
+  "value": 60,
+  "sense": "min"
+ },
+ "protection.U9.max_track_mm": {
+  "value": 1.1,
+  "sense": "max"
+ },
+ "protection.U9.max_vias": {
+  "value": 0,
+  "sense": "max"
+ },
+ "protection.U9.B1.max_mm": {
+  "value": 2.5,
+  "sense": "max"
+ },
+ "protection.U9.B1.min_nominal_uF": {
+  "value": 1,
+  "sense": "min"
+ },
+ "protection.U9.B2.max_mm": {
+  "value": 2,
+  "sense": "max"
+ },
+ "protection.U9.B2.min_nominal_uF": {
+  "value": 0.1,
+  "sense": "min"
+ },
+ "protection.ACC_5V beside TYPEC2.min_V": {
+  "value": 4.75,
+  "sense": "min"
+ },
+ "land_part.C51": {
+  "value": [
+   "Murata GRM033C71C104KE14",
+   "C85923"
+  ],
+  "sense": "equal"
+ },
+ "land_part.C50": {
+  "value": [
+   "Samsung CL05 020 10u",
+   "C315248"
+  ],
+  "sense": "equal"
+ },
+ "land_part.U9": {
+  "value": [
+   "TI YBH0006-C02",
+   "C3230039"
+  ],
+  "sense": "equal"
+ },
+ "land_part.R54": {
+  "value": [
+   "Yageo RC0201",
+   "C155737"
+  ],
+  "sense": "equal"
+ },
+ "local_routes.U8.10-C48.1.max_mm": {
+  "value": 3.0,
+  "sense": "max"
+ },
+ "local_routes.U8.10-C48.1.path": {
+  "value": [
+   "+5V",
+   "U8.10",
+   "C48.1"
+  ],
+  "sense": "equal"
+ },
+ "local_routes.U8.6-C47.1.max_mm": {
+  "value": 3.0,
+  "sense": "max"
+ },
+ "local_routes.U8.6-C47.1.path": {
+  "value": [
+   "+5V1",
+   "U8.6",
+   "C47.1"
+  ],
+  "sense": "equal"
+ },
+ "local_routes.U8.6-C49.1.max_mm": {
+  "value": 4.5,
+  "sense": "max"
+ },
+ "local_routes.U8.6-C49.1.path": {
+  "value": [
+   "+5V1",
+   "U8.6",
+   "C49.1"
+  ],
+  "sense": "equal"
+ },
+ "local_routes.U9.C2-R54.1.max_mm": {
+  "value": 1.1,
+  "sense": "max"
+ },
+ "local_routes.U9.C2-R54.1.path": {
+  "value": [
+   "Net-(U9-ILIM)",
+   "U9.C2",
+   "R54.1"
+  ],
+  "sense": "equal"
+ },
+ "local_routes.U9.C1-R54.2.max_mm": {
+  "value": 1.5,
+  "sense": "max"
+ },
+ "local_routes.U9.C1-R54.2.path": {
+  "value": [
+   "GND",
+   "U9.C1",
+   "R54.2"
+  ],
+  "sense": "equal"
+ },
+ "local_routes.U9.B1-C50.1.max_mm": {
+  "value": 1.5,
+  "sense": "max"
+ },
+ "local_routes.U9.B1-C50.1.path": {
+  "value": [
+   "+5V1",
+   "U9.B1",
+   "C50.1"
+  ],
+  "sense": "equal"
+ },
+ "local_routes.U9.C1-C50.2.max_mm": {
+  "value": 1.5,
+  "sense": "max"
+ },
+ "local_routes.U9.C1-C50.2.path": {
+  "value": [
+   "GND",
+   "U9.C1",
+   "C50.2"
+  ],
+  "sense": "equal"
+ },
+ "local_routes.U9.B2-C51.1.max_mm": {
+  "value": 2,
+  "sense": "max"
+ },
+ "local_routes.U9.B2-C51.1.path": {
+  "value": [
+   "ACC_5V",
+   "U9.B2",
+   "C51.1"
+  ],
+  "sense": "equal"
+ },
+ "body.C50": {
+  "value": [
+   "C315248",
+   [
+    1.0,
+    0.5
+   ],
+   [
+    1.2,
+    0.7
+   ],
+   "0402"
+  ],
+  "sense": "equal"
+ },
+ "body.C51": {
+  "value": [
+   "C85923",
+   [
+    0.6,
+    0.3
+   ],
+   [
+    0.63,
+    0.33
+   ],
+   "0201"
+  ],
+  "sense": "equal"
+ },
+ "body.R54": {
+  "value": [
+   "C155737",
+   [
+    0.6,
+    0.3
+   ],
+   [
+    0.63,
+    0.33
+   ],
+   "0201"
+  ],
+  "sense": "equal"
+ },
+ "body.U9": {
+  "value": [
+   "C3230039",
+   [
+    1.106,
+    0.706
+   ],
+   [
+    1.126,
+    0.726
+   ],
+   "BGA"
+  ],
+  "sense": "equal"
+ },
+ "dc_load.ACC_5V": {
+  "value": 0.033,
+  "sense": "min"
+ },
+ "dc_pitch.ACC_5V": {
+  "value": 0.15,
+  "sense": "max"
+ },
+ "protection_model.U9": {
+  "value": "8fdf6d309215c07d",
+  "sense": "equal"
+ },
+ "protection.ACC_5V beside TYPEC2.load_A": {
+  "value": 0.0165,
+  "sense": "min"
+ },
+ "mlcc.C50.nominal_uF": {
+  "value": [
+   10,
+   null
+  ],
+  "sense": "equal"
+ },
+ "pins.U9": {
+  "value": [
+   "C3230039",
+   "dded84b33a1f1b30"
+  ],
+  "sense": "equal"
+ },
+ "load_floor.U9.B1.min_V": {
+  "value": 1.8,
+  "sense": "min"
+ },
+ "load_floor.J1.1.max_V": {
+  "value": 5.25,
+  "sense": "max"
+ },
+ "load_floor.J1.12.max_V": {
+  "value": 5.25,
+  "sense": "max"
+ },
+ "load_floor.J1.23.max_V": {
+  "value": 5.25,
+  "sense": "max"
+ },
+ "load_floor.U9.B2.not_a_load": {
+  "value": true,
+  "sense": "equal"
+ },
+ "load_floor.U9.A1.not_a_load": {
+  "value": true,
+  "sense": "equal"
+ },
+ "j1_case.ACC_A": {
+  "value": 0.52,
+  "sense": "min"
+ },
+ "rail_case.4.845 V.budget_W": {
+  "value": 2.9,
+  "sense": "min"
+ },
+ "rail_case.4.845 V.floor_V": {
+  "value": 4.605,
+  "sense": "min"
+ },
+ "rail_case.4.845 V.U8_mV": {
+  "value": 101.6,
+  "sense": "max"
+ },
+ "rail_case.4.845 V.PMIC_mV": {
+  "value": 123.21,
+  "sense": "max"
+ },
+ "rail_case.5.0 V.budget_W": {
+  "value": 3.2,
+  "sense": "min"
+ },
+ "rail_case.5.0 V.floor_V": {
+  "value": 4.735,
+  "sense": "min"
+ },
+ "rail_case.5.0 V.U8_mV": {
+  "value": 126.6,
+  "sense": "max"
+ },
+ "rail_case.5.0 V.PMIC_mV": {
+  "value": 148.21,
+  "sense": "max"
+ },
+ "rail_case.5.1 V.budget_W": {
+  "value": 3.5,
+  "sense": "min"
+ },
+ "rail_case.5.1 V.floor_V": {
+  "value": 4.866,
+  "sense": "min"
+ },
+ "rail_case.5.1 V.U8_mV": {
+  "value": 95.6,
+  "sense": "max"
+ },
+ "rail_case.5.1 V.PMIC_mV": {
+  "value": 117.21,
+  "sense": "max"
+ },
+ "rail_case.4.845 V.U8_mohm": {
+  "value": 44.19,
+  "sense": "max"
+ },
+ "rail_case.4.845 V.PMIC_mohm": {
+  "value": 53.59,
+  "sense": "max"
+ },
+ "rail_case.5.0 V.U8_mohm": {
+  "value": 55.07,
+  "sense": "max"
+ },
+ "rail_case.5.0 V.PMIC_mohm": {
+  "value": 64.47,
+  "sense": "max"
+ },
+ "rail_case.5.1 V.U8_mohm": {
+  "value": 41.58,
+  "sense": "max"
+ },
+ "rail_case.5.1 V.PMIC_mohm": {
+  "value": 50.98,
+  "sense": "max"
+ },
  "protection.U8.limit_A": {
   "value": 1.0,
   "sense": "max"
@@ -8188,6 +8638,10 @@
  },
  "protection.HDMI 55 mA.max_V": {
   "value": 5.3,
+  "sense": "max"
+ },
+ "protection.ACC_5V beside TYPEC2.max_V": {
+  "value": 5.25,
   "sense": "max"
  }
 }

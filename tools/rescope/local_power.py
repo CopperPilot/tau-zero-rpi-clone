@@ -20,16 +20,18 @@ def measure(pcb=BOARD, root=ROOT):
     required = {"U6.9-RE2.1", "U6.8-RE2.2", "U7.12-CU7.1", "U7.10-CU7.2",
                 "U2.7-CP11.1", "U2.7-RP6.1", "U7.3-RP4.2"}
     required.update({"U4.C2-R45.1", "U4.C1-R45.2", "U4.B1-CU4.1", "U4.C1-CU4.2",
-                     "U4.B2-CP27.1", "U5.C2-RH12.1", "U5.C1-RH12.2",
+                     "U4.B2-CP27.1", "U9.C2-R54.1", "U9.C1-R54.2", "U9.B1-C50.1", "U9.C1-C50.2", "U9.B2-C51.1",
+                     "U8.10-C45.1", "U8.10-C48.1", "U8.6-C46.1", "U8.6-C47.1", "U8.6-C49.1",
+                     "U5.C2-RH12.1", "U5.C1-RH12.2",
                      "U3.3-L2.1", "U3.4-C40.1", "U3.5-R40.2", "U3.5-R41.1"})
     required.update({"U2.18-LP1.1", "U2.16-LP1.2", "U2.19-LP2.1",
                      "U2.1-LP2.2", "U2.3-LP3.1", "U2.4-LP3.2"})
     if not required <= links.keys() or any("-".join(link.pads) != k for k, link in links.items()):
         raise ValueError("Missing or changed power connection target")
-    if (set(profile.switches) != {"U4", "U5", "U6"}
+    if (set(profile.switches) != {"U4", "U5", "U6", "U9"}
             or {p for s in profile.switches.values() for p in s.local}
-            != {"U4.B1", "U4.B2", "U5.B1", "U5.B2"}):
-        raise ValueError("Check all switches and the four input and output bypasses")
+            != {"U4.B1", "U4.B2", "U5.B1", "U5.B2", "U9.B1", "U9.B2"}):
+        raise ValueError("Check all switches and the six input and output bypasses")
     board_hash = sha256(pcb.read_bytes()).hexdigest()
     copper = routing.load(pcb, pcb.with_suffix(".kicad_pro"))
     parts = kicad.load_board(pcb).footprints

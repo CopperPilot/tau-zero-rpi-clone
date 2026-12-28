@@ -185,12 +185,13 @@ electrical:
     RE2 1.27k) -> +5V. AXP313A PMIC (U2): DCDC1 0.9V VDD-GPU/SYS, DCDC2 0.9-1.1V VDD-CPU, DCDC3 1.35V DDR3L rail +1V35_VCC_DRAM
     (a power net, never a DDR signal role), ALDO1 1.8V AVCC/PLL, DLDO1 3.3V VCC-IO/USB/EPHY. SY8089AAC buck (U3): 3.32V +3V3
     for Wi-Fi, MicroSD, flash and the headers. TPS22950 switches: U4 for USB1 host VBUS on TYPEC2, enabled by U7 (TUSB320LI)
-    through Q2, and U5 for HDMI 5V. Both run from +5V1, 5.05V regulated by the TPS63802 buck-boost U8.'
+    through Q2, U5 for HDMI 5V and U9 for the 5V pins of J1 and the 40-pin header. All run from +5V1, 5.05V regulated by the
+    TPS63802 buck-boost U8.'
   blocks:
   - id: power_pmic
     purpose: 5V input limit (U6), AXP313A triple buck + dual LDO PMIC (U2) with three 1.0uH 2520 inductors (LP1..LP3) on PL0/PL1
       S-TWI, and SY8089AAC 3.3V 2A buck (U3) with 2.2uH inductor (L2) and 45.3k/10k 0.1 % feedback. TPS63802 buck-boost (U8,
-      L3) from +5V to +5V1, 5.05V, for the USB1 and HDMI switches.
+      L3) from +5V to +5V1, 5.05V, for the USB1, HDMI and J1 switches.
     key_parts:
     - U2
     - U3
@@ -230,13 +231,15 @@ electrical:
   - id: hdmi_sd_gpio_fpc
     purpose: Mini-HDMI Type-C transmitter interface (HDMI1, A71-05H4-111N1) with its own 5V switch (U5), 2SK3018 DDC level
       shifters (Q4, Q5) and a B5819WS on CEC (D17), MicroSD card slot (TF1), 40-pin 2x20 2.54mm GPIO header (DP40), and 24-pin
-      0.5mm FPC expansion connector (J1) carrying USB2/3, LRADC, PWRON, CIR-RX, +5V, +3V3 and GND.
+      0.5mm FPC expansion connector (J1) carrying USB2/3, LRADC, PWRON, CIR-RX, 5V through a switch shared with DP40 (U9),
+      +3V3 and GND.
     key_parts:
     - HDMI1
     - U5
     - TF1
     - DP40
     - J1
+    - U9
     - Q4
     - Q5
     - D17
@@ -664,14 +667,15 @@ bom:
 - refs:
   - U4
   - U5
-  role: 'Current-limited 5V switches: USB1 host VBUS and HDMI 5V'
+  - U9
+  role: 'Current-limited 5V switches: USB1 host VBUS, HDMI 5V, and 5V of J1 and DP40'
   mpn: TPS22950YBHR
   lcsc: C3230039
   footprint: lcsc:TI_YBH0006_C02
-  description: TI TPS22950, limits set by R45 and RH12
+  description: TI TPS22950, limits set by R45, RH12 and R54
 - refs:
   - U8
-  role: 5.05V buck-boost for the USB1 and HDMI switches
+  role: 5.05V buck-boost for the USB1, HDMI and J1 switches
   mpn: TPS63802DLAR
   lcsc: C2845237
   footprint: tau_zero:VSON-HR-10_2x3_P0.5_TI_DLA0010A

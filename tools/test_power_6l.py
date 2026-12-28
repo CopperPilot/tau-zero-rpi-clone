@@ -23,8 +23,8 @@ def test_power_contacts_and_efuse():
     assert all(row["connected"] for row in measured["refill"]["connections"])
     assert all(0 < row["mm"] <= row["max_mm"] for row in measured["routes"].values())
     sw = out["locations"]["metrics"]["protection"]["devices"]
-    assert sw.keys() == {"U4", "U5", "U6"}
-    for name in ("U4", "U5"):
+    assert sw.keys() == {"U4", "U5", "U6", "U9"}
+    for name in ("U4", "U5", "U9"):
         assert 0 < sw[name]["track_mm"] <= 1.1 and sw[name]["vias"] == 0
     assert sw["U4"]["local"]["U4.B1"]["ref"] == "CU4"
     assert sw["U4"]["local"]["U4.B1"]["nominal_uF"] == pytest.approx(10)

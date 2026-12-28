@@ -12,7 +12,7 @@ JLC assembly stock checked 27 Dec 2026. Evidence is in `TABLES.md`, which descri
 | B4 | No isolation link: [DCDC3.md](DCDC3.md). Measure TP6 on the first board |
 | B5 | SW1 RESET, SW2 FEL, TP2-TP16 |
 | R1-R7 | All applied. New references: C44, CS16-CS19, CE1, CW28/CW29 (not fitted) |
-| R8 | J1 has +5V on 1, 12, 23 (1.2 A rated) and nine GND contacts; +3V3 moved from 13 to 9. Table in `firmware/BRINGUP.md`. No switch on this board. Since 28 Dec the pins have a stated budget shared with the header, not 1 A: see "Regulated 5 V" below |
+| R8 | J1 has ACC_5V (+5V before 28 Dec) on 1, 12, 23 (1.2 A rated) and nine GND contacts; +3V3 moved from 13 to 9. Table in `firmware/BRINGUP.md`. No switch on this board. Since 28 Dec the pins have a stated budget shared with the header, not 1 A: see "Regulated 5 V" below |
 | Nice to have | RH2/RH4 1.8k applied. RE2 1.21k was applied, reverted to 1.33k, and is now **1.27k** (3 A ceiling kept). Extra VDD_CPU bulk, larger VBUS TVS and lower-resistance inductors not applied |
 | Scope | Ethernet, line audio, composite video removed: ED16, ED18, RS2 gone; unused U1 pins left open as on the Kononenko board. VCC_EPHY, VCC_TV and AC_AVCC stay powered |
 
@@ -121,7 +121,7 @@ Nothing changed on the schematic and the case still fails in the supply gate.
 The tables above are for the board without U8.
 Numbers: `tools/rescope/five_volt.py`. All are calculated for the worst case, none is measured. "p" is TI TPS63802 SLVSEU9D.
 
-New net **+5V1** from a TPS63802 buck-boost. It feeds U4 (TYPEC2) and U5 (HDMI) and nothing else. The FPC and the header stay on +5V.
+New net **+5V1** from a TPS63802 buck-boost. It feeds the switches U4 (TYPEC2), U5 (HDMI) and U9 (J1 and the header, net ACC_5V) and nothing else.
 
 | Reference | Part | LCSC (JLC stock 28 Dec) |
 |---|---|---|
@@ -129,7 +129,7 @@ New net **+5V1** from a TPS63802 buck-boost. It feeds U4 (TYPEC2) and U5 (HDMI) 
 | L3 | Murata DFE201612E-R47M=P2, 0.47 uH. Lands 2.4 mm overall, J(E)TE243A-0006D-01 p5 | C668312 (17017) |
 | C45, C48 in, C46, C47, C49 out | CL10A226MP8NUNE, 22 uF 10 V 0603 | C86295 (671654), already on the BOM |
 | CU4, CC7 (+5V1), CH2 (HDMI_5V) | CL05A106MP5NUNC, 10 uF **10 V** 0402, was 6.3 V | C315248 (585767). Samsung marks it as not for new designs |
-| C3 (+5V, beside J1 and DP40) | GRM035R61C225ME01D, 2.2 uF **16 V** 0201, was 4.7 uF 6.3 V | C6204143 (8660) |
+| C3 (ACC_5V, at DP40) | GRM035R61C225ME01D, 2.2 uF **16 V** 0201, was 4.7 uF 6.3 V | C6204143 (8660) |
 | R50 / R51 | 90.9k / 10k, 0.1 % 0402 | C852949 (2619) / C852211 |
 | R52 / R53 | 27k / 10k, 1 % 0201 | C273283 / C106225 |
 
@@ -140,7 +140,7 @@ New net **+5V1** from a TPS63802 buck-boost. It feeds U4 (TYPEC2) and U5 (HDMI) 
   age and 35 % for the small AC signal. In the harsher sensitivity case (10 % and 45 %) they give 6.5 uF, with CU4 and CC7 8.4 uF. C49 adds 4.3 mm2 of courtyard
   (2.96 x 1.46 mm), the larger lands of L3 add 1.4 mm2.
 - **Voltage of the capacitors**: +5V1 and HDMI_5V reach 5.20 V, +5V 5.36 V with a 5.1 V supply at +5 %. The 10 V parts keep about 2.2 uF at 5.3 V, the same as the 6.3 V parts. C3 is
-  only a local part: +5V also has C40, C44, C45, C48 and CP26. No 0201 part with 4.7 uF and 10 V was found in stock.
+  only a local part at the header. No 0201 part with 4.7 uF and 10 V was found in stock.
 - **Efficiency**: TI gives typical curves only and none for 5 V out at 0.57 A. The nearest is p23 Fig 10-10 (5.2 V out, 1 A). 90 % is our planning value, not TI's.
 
 | Voltage at U8 | Fig 10-10 | Input current | Input current at 90 % |
@@ -162,11 +162,47 @@ New net **+5V1** from a TPS63802 buck-boost. It feeds U4 (TYPEC2) and U5 (HDMI) 
 - **Enable and sequence**: EN comes from +5V through R52/R53. U8 starts at 3.83 to 4.32 V and stops at 3.47 to 3.94 V. It starts with +5V, before the PMIC rails. U4 still waits
   for a USB device (U7 and Q2, which need +3V3), U5 for +3V3_VCC_IO. So U8 starts into its own capacitors, CU4 and CC7 only: about 0.1 mC, an estimated 2 A for 0.1 ms.
 - **Back-feed**: MODE is low (PFM), in which U8 does not take current back from its output. With EN low the output is disconnected (at most 0.6 uA into VOUT, given at 3.6 V in; TI does not
-  give a figure for 0 V in). U4 and U5 block reverse current from the ports before that, and U6 blocks towards TYPEC1. 5 V fed into the header or FPC still bypasses U6, as before, and now also runs U8.
+  give a figure for 0 V in). U4, U5 and U9 block reverse current from the ports before that, from about 44 mV on, and U6 blocks towards TYPEC1. 5 V fed into J1 or the header reaches TYPEC2 and HDMI only, and does not start the board.
 - **Overload**: U4 may pass up to about 0.97 A before it limits. That can push U6 over its lowest limit, as before the change.
 - **Feature loss, for the owner**: the FPC cannot supply two USB 2.0 ports at 500 mA. The 1 A allowance is replaced by one budget in watts for the TYPEC2 device, FPC and header,
   5 V and 3.3 V pins together: 2.9 W at 4.845 V at the plug, 3.2 W at 5.0 V, 3.5 W at 5.1 V. A 0.5 A device on TYPEC2 uses all of the first. The 3.3 V pins were left out before.
   Nothing on the board enforces it. Table and examples: `firmware/BRINGUP.md`, "FPC connector J1".
+- **J1 runs from U8** (28 Dec): pins 1, 12 and 23 moved from +5V to +5V1, because J1 carries the host ports USB2 and USB3 and USB asks 4.75 V of them. The table is for that step alone, without U9 and without the header. These stay on +5V: the clamp ED11 (it protects USB0 at TYPEC1), CP26 and TP2.
+
+| Question | Result | Source |
+|---|---|---|
+| Load of U8, whole budget on TYPEC2 and J1, HDMI on | 0.584 A at 2.9 W, 0.691 A at 3.5 W, against 1.0 A. 0.5 A on both ports is 1.07 A and 5.6 W, far over the budget | five_volt.py |
+| Heat | 0.33 to 0.39 W in U8 and L3 together. All of it in U8: 32 K over still air (81 K/W), 9 K over the board (23.5 K/W). Limit 125 C | TI p5 |
+| L3 | peak 1.39 A at 4.32 V in, against 5.5 A for -30 % and 4.5 A for +40 K | TI p18 Eq 1 and 2, Murata DFE201612E p1 |
+| eFuse | budget unchanged at 2.9 / 3.2 / 3.5 W. 1 A on J1 now counts 5.7 W, not 5.0, so J1 alone gets 0.52 A at 4.845 V, not 0.58. Worst margin of the three rows: 0.024 A at 5.1 V, and 0.012 A there with U8 1.6 % high | five_volt.py |
+| Ribbon plugged with power on | +5V1 has only the capacitors behind U8, CP26 (150 uF) is on +5V: 25 uF typical, 10.5 uF in the low corner. 10 uF at the far end: 3.8 V, low corner 2.9 V. TYPEC2 allows 166 mV and HDMI 140 mV of dip, which 0.3 uF uses up in the low corner. U8 refills it in an estimated 0.03 ms. **Fails, so it is forbidden in BRINGUP.md** | charge balance over the bias curves, no help from U8 |
+| Short on J1 | U8 limits the inductor to 4 to 5.75 A in boost, 3.8 A typical in buck: three times the 1.2 A of the contacts. TYPEC2 and HDMI go down with it. At 3.8 A the switches alone lose an estimated 1.2 W, so thermal shutdown at 150 C with a restart 20 K lower is expected. TI describes no other short-circuit mode | TI p6, p12, p16 |
+| Way back into +5V | none: MODE is low, so U8 takes no current back, and with EN low the output is disconnected | TI p6, p13 |
+
+- **J1 and the header share the limiter U9** (28 Dec). +5V1 -> U9 -> new net **ACC_5V** -> J1.1, .12, .23 and DP40.2, .4, with C3 and CC4 at the header. The net was J1_5V while it fed J1 alone. "p" is TI TPS22950 SLVSFJ2B here.
+
+| Reference | Part | LCSC (JLC stock 28 Dec) |
+|---|---|---|
+| U9 | TPS22950YBHR, as U4 and U5 | C3230039 (4966) |
+| R54, ILIM | 1.5k 1 % 0201, RC0201FR-071K5L, as R45 | C155737 (361166) |
+| C50, U9 input | 10 uF 10 V 0402, CL05A106MP5NUNC, as CU4 | C315248 (593078) |
+| C51, U9 output | 100 nF 16 V 0201, GRM033C71C104KE14D, as CP27 | C85923 (1405135) |
+| C52, at J1 | 2.2 uF 16 V 0201, GRM035R61C225ME01D, as C3 | C6204143 (8660) |
+
+  - **Limit**: 1.18 x 1.5^-1.072 = 0.764 A (p14 Eq 1). TI's table (p6) gives +/-25 % at 1.15k (0.75 / 1 / 1.25 A) and -24 / +24 % at 2.21k (0.38 / 0.5 / 0.62 A), and nothing between. With 27 % and the resistor:
+    0.545 to 0.99 A. The largest load of J1 and DP40 together is therefore 0.52 A (2.9 W) at any plug voltage, also where the budget alone would leave 0.57 or 0.62 A. The contacts take 1.2 A.
+  - **Enable**: ON is tied to +5V1, so to VIN. High from 1 V, 5.5 V recommended and 6 V absolute maximum (p5), +5V1 is 5.204 V at most. It cannot float.
+  - **Voltage**: 0.52 A x 54 mOhm = 28 mV. 4.915 V at J1 and DP40 before copper, 165 mV over 4.75 V.
+  - **Power-up with an accessory fitted**: the output rises in 600 us (p7, typical, 1 uF load), so 10 uF take about 0.07 A. The board has 4.6 uF on the net (C52 and C3 2.2 uF each, C51 and CC4), an accessory may have 100 uF, J1 and DP40 added up: 105 uF take about 0.7 A or the limit, for about 1 ms (at the lowest limit, 0.545 A, with no other load).
+    An accessory that also draws its full 0.52 A from the first volt leaves only 25 mA for the capacitors in the low corner: an estimated 20 ms, with up to 2.8 W in U9, which may shut down and try again. Its converter should start after its input has settled. U4 and U5 come on later, so U8 has
+    1.05 A at most. It can give an estimated 2.6 A in boost at 4.32 V in, so TYPEC2 and HDMI stay over their minimum. TI guarantees no rise time. These are typical figures.
+  - **Plugging with power on is still forbidden**: the limit acts after 5 us (p6), 10 uF through 54 mOhm are full in an estimated 2 us.
+  - **Short on J1**: 0.54 to 0.99 A and up to 5 W in U9, which cycles between 170 and 150 C (p7, p12). A hard short can collapse +5V1, so TYPEC2 and HDMI, for about 5 us before U9 reacts (p6).
+    If the rest of the board is at its peak, the 5 W are over the 2.9 W budget: U6 can trip, the whole board loses power, and U6 tries again every 110 ms (SLVSFC9C, tRST) until the short is removed.
+  - **Voltage pushed into J1 or DP40**: blocking starts at VOUT 44 mV over VIN or about 0.9 A (p7, p14). Below that the current **does reach +5V1**, TYPEC2 and HDMI,
+    but not +5V. TI's 38 uA (p7) hold for a switch that is off. Here ON is tied to VIN: if the
+    board loses power while the net is fed, U9 can stay on and hold +5V1 up. Up to 5.25 V breaks no limit, above that TYPEC2 is out of specification, above 6 V parts can be damaged. Accessories must not feed J1 or DP40. The cases "board off" and "board running" stand in `firmware/BRINGUP.md`.
+  - **Checks**: `load_floors.py` now also fails if a pin of J1, TYPEC2, HDMI1, DP40 or a switch input is on the wrong 5 V net, if a switch has the wrong resistor, an open enable or ground, FLT not open, the wrong capacitor (a 6.3 V part has another code), a part around the switch, a limit at or below its load, or U9 a limit over 1.2 A.
 - **Each load has its own minimum at its own pin** (`tools/rescope/load_floors.py`, sources in `rea/critical-limits.json`, section load_floors). A load without a sourced minimum fails.
   Decision of 28 Dec: 4.75 V is a USB port limit, so it follows the port to +5V1. No waiver. If TYPEC2 is ever put on +5V again, 4.75 V applies there again.
 
@@ -175,29 +211,35 @@ New net **+5V1** from a TPS63802 buck-boost. It feeds U4 (TYPEC2) and U5 (HDMI) 
 | TYPEC2 VBUS | 4.75 V, USB 2.0 Table 7-7 (at most 5.25 V) | 4.916 V | 166 mV |
 | HDMI 5 V, pin 18 | 4.8 V, HDMI 1.3 (at most 5.3 V) | 4.940 V | 140 mV |
 | U8 | 4.33 V, highest start voltage set by R52/R53 | 4.659 V | 329 mV |
-| J1 and DP40 5 V pins | **4.40 V**, USB 2.0 section 7.2.2 p175, low-power functions only. **Open**: looser than the old 4.75 V, drafts D4 and D5 of `docs/WAIVERS.md`. limits.py fails until they are accepted | 4.659 V | 259 mV |
+| J1 5 V pins | 4.75 V, host ports USB2 and USB3, USB 2.0 Table 7-7 p178 (at most 5.25 V) | 4.915 V | 165 mV |
+| DP40 5 V pins | 4.75 V, kept. No source sets a minimum for a header | 4.915 V | 165 mV |
 | U2 (AXP313A) / U3 (SY8089) | 3.0 V / 2.7 V, data sheets | 4.659 V | over 1.6 V |
-| U4, U5 / U6 | 1.8 V / 2.7 V, data sheets | 4.943 V / 4.788 V | over 2 V |
+| U4, U5, U9 / U6 | 1.8 V / 2.7 V, data sheets | 4.943 V / 4.788 V | over 2 V |
 
-  The load line case 5 W at 150 mOhm gives 4.70 V on +5V. Its floor there is now 4.444 V: the 4.40 V of J1 and DP40 plus 19 mOhm of copper. The case passes for that reason, and TYPEC2 and HDMI are judged
-  behind U8. The copper of a layout is judged at each pin by section dc_drop of `rea/critical.json`.
-- **Protection gate**: rea-hardware v410 follows a path through a converter. `rea/protection-6l.json` describes U8 to it, and v409 refuses that file. Least headroom of the lowest limit: U6 0.125 A.
+  The load line case 5 W at 150 mOhm gives 4.69 V on +5V. Its floor there is now 4.605 V: below it the board with the 2.9 W budget takes more than the lowest eFuse limit. The pins alone would allow 4.374 V. No load with a 4.75 V minimum is left on +5V. Loads and copper allowance: `docs/WAIVERS.md`, waiver 10. This floor is lower than the 4.75 V in `rea/critical-baseline.json`: waiver 10. `tools/rescope/rail_case.py` solves +5V on the copper of a layout at 4.845, 5.0 and 5.1 V at the plug, each with its budget. TYPEC2, HDMI, J1 and DP40 are judged behind U8. The copper of a layout is judged at each pin by
+  section dc_drop of `rea/critical.json`, and with the whole 0.52 A on J1, on DP40 and half on each by `tools/rescope/j1_case.py`.
+- **DP40 pins 2 and 4 moved from +5V to ACC_5V** (28 Dec), behind U9 together with J1. On +5V they had 4.659 V at 4.845 V at the plug, under the 4.75 V they are held to.
+  - The 4.75 V came from commit 1542c19, "the USB 2.0 minimum at a high-power port". It was never sourced for a header, and no source sets a minimum there: not the Raspberry Pi HAT design guide (5 V +/-5 % is its rule for a supply that feeds the Pi),
+    not the HAT+ specification, not the Orange Pi Zero 2W schematic. The nearest is the low-voltage warning of the Raspberry Pi at 4.63 V, "except the Zero range". A lower floor was therefore rejected and 4.75 V stays.
+  - No second limiter: the budget is one, so 0.52 A for J1 and DP40 together is under U9's lowest limit of 0.545 A. The header had 0.58 A before.
+  - **Feature loss, for the owner**: the board can no longer be powered through the header, as a Raspberry Pi can. HATs that feed 5 V back (UPS, battery, PoE) are not supported.
+- **Protection gate**: rea-hardware v410 follows a path through a converter. All three port paths (USB, HDMI, ACC_5V) go through U6 and U8. `rea/protection-6l.json` describes U8 to it, and v409 refuses that file. Least headroom of the lowest limit: U6 0.104 A.
 
 | Number | Value | Source |
 |---|---|---|
 | Output | 4.943 to 5.204 V | five_volt.py and the feedback section, the wider of the two |
-| Highest voltage at the port | USB 5.25 V, HDMI 5.3 V | USB 2.0 Table 7-7 (p178), HDMI 1.3 (PDF p68) |
+| Highest voltage at the port | USB, J1 and the header 5.25 V, HDMI 5.3 V | USB 2.0 Table 7-7 (p178), HDMI 1.3 (PDF p68) |
 | Efficiency | 90 % | our planning value, TI's typical curve gives 93 % (p23 Fig 10-10) |
 | Lowest input | 4.533 V | 5 V less the 467 mV of the budget "U8 start" (4.845 V at the plug, 4.33 V highest start voltage) |
-| Input current | 0.723 A | 0.567 A at 5.204 V out, 90 %, 4.533 V in. Before: 0.635 A, at 5 V in and 5.045 V out |
+| Input current | 0.744 A | 0.583 A at 5.204 V out, 90 %, 4.533 V in. Before: 0.654 A, at 5 V in and 5.045 V out |
 | Output limit | 1.0 A | highest output current of TI's typical curves at 5.2 V out (p23, p24 Figs 10-10, 10-13, 10-14). TI guarantees none at 5 V: 2 A on p1 is for 3.3 V out. Eq 1 and 2 (p18) with the 4 A minimum peak current in boost (p6) give at least 2.6 A |
-| U6 | 2.172 A against 2.297 A | sum of the case "Simultaneous load" against RE2 and the 11 % of TI TPS259470 SLVSFC9C |
+| U6 | 2.193 A against 2.297 A | sum of the case "Simultaneous load" against RE2 and the 11 % of TI TPS259470 SLVSFC9C |
 
-  This case leaves J1 and DP40 empty and is lighter than the full peak load above. The 0.051 A at 4.845 V in the table above still decides the power budget.
-- **Checks still open**: (1) No layout has U8 yet. (2) The load case of dc_drop has nothing on J1 and DP40, so the copper drop on +3V3 with a load on their 3.3 V pins is not checked.
+  This case has only 17 mA on the 5 V pins of J1 and DP40 and is lighter than the full peak load above. The 0.051 A at 4.845 V in the table above still decides the power budget.
+- **Checks still open**: (1) No layout has U8 yet. (2) The load case of dc_drop has only 17 mA on the 5 V pins of J1 and DP40, what the budget leaves beside a full TYPEC2. 0.52 A on J1, on DP40 and half on each, with only the bleeder on TYPEC2, are solved by `tools/rescope/j1_case.py`, a separate audit of check_design.py: the protection gate wants the full load of every port in every case of critical.json. The copper drop on +3V3 with a load on their 3.3 V pins is not checked.
 
 ## Conditions, not schematic changes
-- Supply: a USB-C source rated 3 A that holds at least 4.845 V at the TYPEC1 plug at 2.3 A. At 4.75 V the calculated eFuse margin at full load is only 1 mA, so 4.75 V is not supported. Never feed the header or FPC +5V while relying on board protection.
+- Supply: a USB-C source rated 3 A that holds at least 4.845 V at the TYPEC1 plug at 2.3 A. At 4.75 V the calculated eFuse margin at full load is only 1 mA, so 4.75 V is not supported. Never feed 5 V into the header or the FPC: the board cannot be powered there.
 - Heat: unthrottled full load fails in the model (about 130 C at 25 C air). Use a heatsink or frequency cap, and measure SoC power.
 - Firmware: wait >= 1 s after +3V3 before enabling Wi-Fi (Y3 can need 3 s at the temperature limits, O p5). Use the Armbian or LibreELEC display patches for HDMI.
 
