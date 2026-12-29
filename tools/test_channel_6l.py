@@ -218,3 +218,11 @@ def test_the_opening_is_the_one_at_the_strobe():
     first, last = ch.opening(t, e, .135, .09, 60.)
     assert 40 <= first <= 41 and 79 <= last <= 80
     assert ch.opening(t, e, .135, .09, 35.) is None
+
+
+def test_the_way_down_from_a_capacitor_is_two_rods_with_opposite_currents():
+    v, q = SimpleNamespace(x=0., y=0., drill=.2), SimpleNamespace(x=.8, y=0., drill=.2)
+    m = -ch.MU0 / (2 * pi) * np.log(np.array([[.1, .8], [.8, .1]]))      # H/mm, partial, logarithm of mm: the unit falls out of the loop
+    loop = m[0, 0] + m[1, 1] - 2 * m[0, 1]
+    assert ch.Returns.descent(v, q, 1.3) == pytest.approx(1.3 * loop, rel=1e-9)
+    assert ch.Returns.descent(v, q, 0.) == 0

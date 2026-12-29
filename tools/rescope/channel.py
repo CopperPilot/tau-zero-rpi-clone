@@ -272,15 +272,22 @@ class Returns:
                 for (ref, net), p in lands.items():
                     q = lands.get((ref, *(pair - {net}))) if net in pair else None
                     if q is not None and net == min(pair):
-                        way = sum(min(hypot(v.x - k.x, v.y - k.y) for v in board.vias if v.net == k.net) for k in (p, q))
+                        down = [min((v for v in board.vias if v.net == k.net), key=lambda v: hypot(v.x - k.x, v.y - k.y)) for k in (p, q)]
+                        way = sum(hypot(v.x - k.x, v.y - k.y) for v, k in zip(down, (p, q)))
+                        face = self.z[next(n for n in (st.copper[0], st.copper[-1]) if n in p.layers)]
                         posts.append(((p.x + q.x) / 2, (p.y + q.y) / 2, .075))
-                        extra.append((self.ESL + self.LAND + self.WAY * way) / high)
+                        extra.append((self.ESL + self.LAND + self.WAY * way + self.descent(*down, min(abs(face - self.z[a]), abs(face - self.z[b])))) / high)
                 m = barrels(x, posts, 60., extra)
             elif len(pair) == 1 and pair != {"GND"}:
                 m = barrels(x, [(v.x, v.y, v.drill / 2) for v in board.vias if v.net in pair])
             self.gaps.append((self.z[a], self.z[b], m))
         if order:
             self.gaps.append((self.z[order[-1]], 99., same))
+
+    @staticmethod
+    def descent(v, q, mm):
+        """H of the two vias of a capacitor, currents opposite, over the mm from its face to the first plane of the gap."""
+        return mm * MU0 / pi * log(max(hypot(v.x - q.x, v.y - q.y), .2) / sqrt(v.drill * q.drill / 4))
 
     def __call__(self, v, a, b, q, c, d):
         """H between barrel v, passed from layer a to b, and barrel q, passed from c to d."""

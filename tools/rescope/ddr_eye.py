@@ -298,7 +298,7 @@ def run(board, only=None, root=None, joined=True):
     return bus, out
 
 
-RETURNS = {"planes": "GND and supply planes taken as one (too good)", "capacitors": "joined by the capacitors of the board alone (too bad)"}
+RETURNS = {"planes": "GND and supply planes taken as one (too good)", "capacitors": "joined by the capacitors of the board alone (too bad: the published H616 board this was compared with has no eye here in most corners at 720 MHz, and its author reports that it boots there)"}
 
 
 def lowest(worst, side):
