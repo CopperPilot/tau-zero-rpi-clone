@@ -210,8 +210,8 @@ Effective value: Samsung's typical bias curve at the rail voltage. No tolerance,
 |---|---|---|---|---|---|
 | VDD_CPU | CP7, CP8, CS4 10 uF, C53 22 uF, CS5 100 nF | PMIC: 10 uF (X p26). **X gives no largest value** | 52 nominal, 25.5 uF effective without C53 | C | PASS for the lowest value. Start and load step: scope, BRINGUP.md section 1 |
 | VDD_CPU | as above | SoC: 22 uF at the DCDC **and** 22 + 3 x 2.2 uF at the SoC (G p9) = 50.6 uF | 52 uF nominal | D | PASS for the total. Placement is checked on the layout |
-| VDD_SYS + GPU | CP4, CP5, CS6 10 uF, C54 47 uF, CS7 100 nF | PMIC: 10 uF (X p26). No largest value | 77 nominal, 26 uF effective without C54 | C | PASS, as above |
-| VDD_SYS + GPU | CS6, CP5 10 uF, C54 47 uF, CS7 100 nF at the SoC; CP4 10 uF at the PMIC | SoC: 2 x 22 + 2 x 2.2 uF **close to the pins** (G p9) = 48.4 uF nominal, about 44 uF at 0.94 V. For the load steps when the GPU switches its cores | 67.1 uF nominal at the SoC, 57.6 uF at 0.94 V, with CP5 at the SoC as on both current layouts | D | **PASS by value** since C54 is 47 uF (29 Dec): section 2d. Distances are checked on the layout. The GPU stays off until it is measured (BRINGUP.md section 9) |
+| VDD_SYS + GPU | CP4, CP5, CS6 10 uF, C54 47 uF, CS7 1 uF | PMIC: 10 uF (X p26). No largest value | 78 nominal, 27 uF effective without C54 | C | PASS, as above |
+| VDD_SYS + GPU | CS6, CP5 10 uF, C54 47 uF, CS7 1 uF at the SoC; CP4 10 uF at the PMIC | SoC: 2 x 22 + 2 x 2.2 uF **close to the pins** (G p9) = 48.4 uF nominal, about 44 uF at 0.94 V. For the load steps when the GPU switches its cores | 68 uF nominal at the SoC, 58.4 uF at 0.94 V, with CP5 at the SoC as on both current layouts | D | **PASS by value** since C54 is 47 uF (29 Dec): section 2d. Distances are checked on the layout. The GPU stays off until it is measured (BRINGUP.md section 9) |
 | +1V35 | CP10, CD1 10 uF; CD2-5, CP15 1 uF; CD6-13 100 nF | 10 uF at the PMIC (X p26), 10 uF at the SoC (G p9) | 25.8 -> 19.6 uF | C | PASS |
 | +1V8 | CP2 10 uF, CS12 1 uF, CS13 100 nF | 1 uF (X p26); 100 nF at VCC-PLL and at VCC-EFUSE (G p9) | 11.1 -> 7.1 uF; one 100 nF for four balls | C | PASS for X; one of the 100 nF parts of G is missing |
 | +1V8_AVCC | C56 at U10.1, C57 at U1.H17/D18, 2.2 uF 16 V each | 1 to 220 uF nominal, 0.5 uF effective (V p5; the nominal value allows for a loss of 50 %, V section 9.1) | 4.4 uF nominal at 1.8 V | D | PASS. The bias curve of the part was not obtained. V also asks for 2 to 500 mOhm ESR: not in the sheet of the capacitor |
@@ -273,9 +273,10 @@ Value at 0.94 V from the makers' typical curves (25 C, 120 Hz, 0.5 Vrms for both
 |---|---|---|
 | Guide | 48.4 uF | 2 x 20.0 + 4.4 = 44.4 uF |
 | Before 29 Dec: C54 22, CS6 10, CP5 10, CS7 0.1 uF | 42.1 uF | 20.0 + 8.7 + 8.7 + 0.1 = 37.5 uF |
-| **Now: C54 = 47 uF of Murata, rest as it is** | **67.1 uF** | 40.1 + 8.7 + 8.7 + 0.1 = **57.6 uF** |
-| The same with 47 uF of Samsung | 67.1 uF | 29.0 + 8.7 + 8.7 + 0.1 = 46.5 uF |
-| If CP5 has to go back to the PMIC: C54 47 uF of Murata, CS6 as it is | 57.1 uF | 40.1 + 8.7 + 0.1 = 48.9 uF, still enough |
+| C54 = 47 uF of Murata, rest as it is | 67.1 uF | 40.1 + 8.7 + 8.7 + 0.1 = 57.6 uF |
+| **Now: CS7 = 1 uF as well** | **68 uF** | 40.1 + 8.7 + 8.7 + 0.9 = **58.4 uF** |
+| The same with 47 uF of Samsung | 68 uF | 29.0 + 8.7 + 8.7 + 0.9 = 47.3 uF |
+| If CP5 has to go back to the PMIC: C54 47 uF of Murata, CS6 and CS7 as they are | 58 uF | 40.1 + 8.7 + 0.9 = 49.7 uF, still enough |
 
 | 47 uF 6.3 V X5R 0603 | At 0.94 V | State at the maker | JLC, 29 Dec | Body |
 |---|---|---|---|---|
@@ -287,9 +288,9 @@ Value at 0.94 V from the makers' typical curves (25 C, 120 Hz, 0.5 Vrms for both
 - **Where the Murata figures come from:** product page https://pim.murata.com/en-us/pim/details/?partNum=GRM188R60J476ME15%23, opened 29 Dec 2026. It needs JavaScript, so a plain download is empty; a headless Chrome showed it. Above the part number it says "In Production".
   The graph "C-DC bias (Cap Change)", 25 C, 0.5 Vrms, was measured in pixels: -5.9 % at 0.6 V, **-14.6 % at 0.94 V**, -16.6 % at 1.0 V, -44.2 % at 2 V, so 47 x 0.854 = 40.1 uF, good to about +/-0.5 uF. SHA-256 of the capture: 1b74043b455f5175583537739037cebf8c7cd0551ca4027c38e080521ed2959c.
   Size, rating and tolerance are in the reference sheet GRM188R60J476ME15-01A, 10 Jun 2026, p2 ([link](../parts-audit.md#data-sheet-links)). It has no bias curve.
-- **Room for error:** CS6, CP5 and CS7 give 17.5 uF, the guide 44.4. So C54 needs 26.9 uF: **27 uF at 0.94 V, 43 % less than nominal, would still meet the guide.**
-- **More for the PMIC to charge:** 77 instead of 52 uF nominal on DCDC1, about 66 instead of 46 uF at 0.94 V. X p26 asks for at least 10 uF. It gives **no largest value, no soft-start time and no current limit** of a DCDC, so no calculation can show that it starts. Measured on the first board with limits: [BRINGUP.md 11.12](../../../firmware/BRINGUP.md#1112-start-and-load-step-of-vdd_sys-with-c54).
-- **Second source:** the Samsung part, 46.5 uF in all, still over the 44.4 uF of the guide. Only for boards built from stock.
+- **Room for error:** CS6, CP5 and CS7 give 18.3 uF, the guide 44.4. So C54 needs 26.1 uF: **27 uF at 0.94 V, 43 % less than nominal, would still meet the guide.**
+- **More for the PMIC to charge:** 78 instead of 52 uF nominal on DCDC1, about 67 instead of 46 uF at 0.94 V. X p26 asks for at least 10 uF. It gives **no largest value, no soft-start time and no current limit** of a DCDC, so no calculation can show that it starts. Measured on the first board with limits: [BRINGUP.md 11.12](../../../firmware/BRINGUP.md#1112-start-and-load-step-of-vdd_sys-with-c54).
+- **Second source:** the Samsung part, 47.3 uF in all, still over the 44.4 uF of the guide. Only for boards built from stock.
 - Working boards have less: R2 14.5 uF at the SoC and 20 uF at the PMIC, R3 44.3 uF in all. Both read from their schematics.
 
 ### 2e. CC7 stays 10 uF 0402
@@ -538,7 +539,7 @@ Owner decisions of 29 Dec: rows 6, 13 and 18 are accepted (decisions 3, 4 and 5)
 | 2 | 1e, 2a PMIC factory voltages and start order | OPEN | Measurement on the first board with stop rules, DCDC3.md | **R9, first board**: [BRINGUP.md 11.2](../../../firmware/BRINGUP.md#112-pmic-factory-voltages-and-start-order). The owner accepts that it could cost one board |
 | 3 | 1a SYS current without the GPU | OPEN | Measurement. Firmware keeps the GPU off until then | **R9, first board**: [BRINGUP.md 11.3](../../../firmware/BRINGUP.md#113-sys-current-with-the-gpu-off) |
 | 4 | 1a U3 heat with 3.3 V accessories | closed | 3.3 V pins limited to 0.17 A in README and BRINGUP.md | Done |
-| 5 | 2b VDD_SYS bulk close to the pins | closed by value | C54 = 47 uF of Murata on the same land: 67.1 uF nominal at the SoC against 48.4, section 2d | Done in the schematic, 29 Dec. The layouts take over the fields of C54; CP5 and CS6 stay at the SoC |
+| 5 | 2b VDD_SYS bulk close to the pins | closed by value | C54 = 47 uF of Murata on the same land: 68 uF nominal at the SoC (CS7 1 uF) against 48.4, section 2d | Done in the schematic, 29 Dec. The layouts take over the fields of C54; CP5 and CS6 stay at the SoC |
 | 6 | 2c USB droop on TYPEC2 | FAIL behind an adapter | Stated limit in README. No 150 uF: it would trade the dip for a reset of the board | **Accepted by the owner, 29 Dec**, at the size calculated in 2c: +5V1 dips by at most **2.8 V** and is over 330 mV low for at most **30 us**. A worse value is a new question. `startup_sim.py` fails then |
 | 6a | 3 VBUS to GND under 72.4k | OPEN | R49 is 100k. TI's sheet contradicts itself on the discharge of U4: measure it | **R9, first board**: [BRINGUP.md 11.4](../../../firmware/BRINGUP.md#114-resistance-of-typec2-vbus-to-gnd). The switch stays |
 | 7 | 3 VBUS surge clamp ED2 | closed | No USB document sets a surge level, the brief asks for ESD, and ED2 is rated for ESD (section 3). Limit: a surge over 1 A is not covered | Closed by the coordinator, 29 Dec. Limit stated in README and BRINGUP.md |

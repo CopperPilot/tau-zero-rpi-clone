@@ -465,7 +465,7 @@ def mlcc(limits):
                  "bias_V": 5.25, "minimum_uF": low, "nets": [net, "GND"], "anchors": [pin, "U8.8"]}
            for ref, low, net, pin in (("C45", 2., "+5V", "U8.10"), ("C48", 2., "+5V", "U8.10"), ("C46", 2.4, "+5V1", "U8.6"), ("C47", 2.4, "+5V1", "U8.6"),
                                     ("C49", 2.4, "+5V1", "U8.6"))},
-        # Guide p9: 2 x 22 + 2 x 2.2 uF at the SoC, 44.4 uF at 0.94 V. CS6, CP5 and CS7 give 17.5, so C54 has to give 26.9 uF: 11.3 uF after the losses
+        # Guide p9: 2 x 22 + 2 x 2.2 uF at the SoC, 44.4 uF at 0.94 V. CS6 and CP5 give 17.4, so C54 has to give 26.9 uF with 100 nF for CS7 (1 uF now, 26.1 uF; the stricter value stays): 11.3 uF after the losses
         # of this screen, 0.8 x 0.85 x 0.95 x 0.65. TABLES.md section 2d. A 22 uF part fails.
         "C54": {**vbat, "source": "Allwinner H616 Hardware Design Guide V1.0 p9, VDD_SYS with GPU: 48.4 uF close to the pins", "lcsc": "C140782",
                 "nominal_uF": 47, "minimum_rating_V": 6.3, "bias_V": .99, "minimum_uF": 11.3, "nets": [SYS, "GND"], "anchors": ["U1.G10", "U1.G13"]}}

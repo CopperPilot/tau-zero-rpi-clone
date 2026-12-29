@@ -1504,8 +1504,8 @@
   "value": 0.2,
   "sense": "min"
  },
- "bodies.C85923.CS7.minimum_gap_mm": {
-  "value": 0.2,
+ "bodies.C170153.CS7.minimum_gap_mm": {
+  "value": 0,
   "sense": "min"
  },
  "bodies.C15525.CP8.minimum_gap_mm": {
@@ -2948,13 +2948,6 @@
   "sense": "equal"
  },
  "land_part.CS5": {
-  "value": [
-   "Murata GRM033C71C104KE14",
-   "C85923"
-  ],
-  "sense": "equal"
- },
- "land_part.CS7": {
   "value": [
    "Murata GRM033C71C104KE14",
    "C85923"
@@ -5156,16 +5149,16 @@
  },
  "body.CS7": {
   "value": [
-   "C85923",
+   "C170153",
    [
     0.6,
     0.3
    ],
    [
-    0.63,
-    0.33
+    0.65,
+    0.35
    ],
-   "0201"
+   null
   ],
   "sense": "equal"
  },

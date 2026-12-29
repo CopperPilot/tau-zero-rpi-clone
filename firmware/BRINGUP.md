@@ -67,7 +67,7 @@ A board that needs this touch does not pass 11.18. It can still be used: the own
 
 Idle current with SPL not running should be a few tens of mA. A hot AXP313A, U6 or U3 is a stop.
 
-**Scope VDD_CPU and VDD_SYS**, because X-Powers publishes no largest output capacitance and VDD_CPU has 52 uF and VDD_SYS 77 uF nominal (C53 and C54 included). AC coupling off, 20 MHz bandwidth, ground spring, at C53 and C54:
+**Scope VDD_CPU and VDD_SYS**, because X-Powers publishes no largest output capacitance and VDD_CPU has 52 uF and VDD_SYS 78 uF nominal (C53 and C54 included). AC coupling off, 20 MHz bandwidth, ground spring, at C53 and C54:
 
 | When | Look for | Stop |
 |---|---|---|
