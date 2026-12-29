@@ -161,14 +161,15 @@ last column says.
 | Trial | Build | Setting | When |
 |---|---|---|---|
 | 1 | `./build.sh` (`DRAM=480-cl8`, the recorded image) | 480 MHz, CL8/CWL6, patch 0002 | First board, first start. This is the setting the board is designed for |
-| 2 | `DRAM=648-cl9 ./build.sh` | 648 MHz, CL9/CWL7 (`TPR2=0x100`, a boot0 setting) | (a) To see the margin: only after trial 1 has **passed the memory test below**. (b) To find a fault: if trial 1 does not start at all |
-| 3 | `DRAM=648-cl13 SKIP_PIN_CHECK=1 ./build.sh` | 648 MHz, CL13/CWL9 (the U-Boot default, image of 28 December) | Only if 1 and 2 both fail to start, to find the fault. **The DRAM data sheet does not allow this pair at 648 MHz**, so both checks refuse the image. Never ship it |
+| 2 | `CONFIG_DRAM_CLK=504` in `u-boot/configs/tau-zero_defconfig`, then `./build.sh` | 504 MHz, CL8/CWL6, patch 0002 | To find a fault: if trial 1 does not start or has errors. It is inside the DRAM data sheet and uses the PHY setting of the other H616 boards, see "Not known" below |
+| 3 | `DRAM=648-cl9 ./build.sh` | 648 MHz, CL9/CWL7 (`TPR2=0x100`, a boot0 setting) | (a) To see the margin: only after trial 1 has **passed the memory test below**. (b) To find a fault: if trials 1 and 2 do not start |
+| 4 | `DRAM=648-cl13 SKIP_PIN_CHECK=1 ./build.sh` | 648 MHz, CL13/CWL9 (the U-Boot default, image of 28 December) | Only if 1 to 3 all fail to start, to find the fault. **The DRAM data sheet does not allow this pair at 648 MHz**, so both checks refuse the image. Never ship it |
 
 - Why 480 MHz: designed for 480 MHz; calculated, assuming slow output edges of the H616, which are unpublished.
-- CL9/CWL7 is allowed only above 533 and up to 667 MHz (Samsung K4B4G1646E Rev 1.1 p47), so 600, 624 and 648 MHz are the clocks for trial 2. At 648 MHz tAA is 13.89 ns: under 13.91 ns, so it uses the
+- CL9/CWL7 is allowed only above 533 and up to 667 MHz (Samsung K4B4G1646E Rev 1.1 p47), so 600, 624 and 648 MHz are the clocks for trial 3. At 648 MHz tAA is 13.89 ns: under 13.91 ns, so it uses the
   down binning to 13.125 ns, which the sheet names for DDR3L-1333 (p4 note 3). With 600 MHz (15.0 ns) it does not.
-- Not known at 480 MHz: at 500 MHz and below the driver sets the H616 PHY differently (0x4800144 bit 7 on, 0x480014c = 0x20). No H616 board in U-Boot runs that slowly. If trial 1 fails and trial 2 starts,
-  suspect this first and build 504 MHz (`CONFIG_DRAM_CLK=504`, still CL8/CWL6).
+- Not known at 480 MHz: at 500 MHz and below the driver sets the H616 PHY differently (0x4800144 bit 7 on, 0x480014c = 0x20). No H616 board in U-Boot runs that slowly. 504 MHz is the
+  lowest step without it. If trial 1 fails and trial 2 passes, this is the first suspect. 504 MHz costs about 50 ps of each bit, 25 ps on either side.
 - **Memory test that decides:** `mtest` of step 1, then `memtester 400M 20` under all loads with **0 errors**, twice: once **cold** (board off for 1 h at room temperature, started within 1 min) and once **warm** (after
   30 min under all loads; write down `/sys/class/thermal/thermal_zone*/temp` and the case of UD1, which must stay under 95 C). Room at 20 to 30 C. On at least two boards. Our choice, no document gives a length.
 - **Only after that pass may the clock go up**: 600 MHz (`DRAM=648-cl9` with `CONFIG_DRAM_CLK=600`), the same test, then 648 MHz, the same test. One failed bit ends it: back to the last clock that passed. A pass at room temperature says nothing
@@ -253,7 +254,9 @@ Software checks:
   `sun8i_drm_hdmi.max_clock=297000` to `bootargs` in `boot.cmd` and make `boot.scr` again (`build.sh` does), or type it at the U-Boot prompt. `cat /sys/module/sun8i_drm_hdmi/parameters/max_clock` shows
   the limit. The board is designed for 1080p60: 2160p30 may work and is not promised, 2160p60 is not supported.
   If the picture flickers or stays dark, try `1280x720@60` (74.25 MHz) there.
-- `tau-check` or `cat /sys/class/drm/card*-HDMI-A-1/status`: `connected` proves HPD, a list in `.../modes` proves DDC (Q4/Q5), a picture proves the TMDS lanes. No card at all:
+- **A small picture (1024x768 or less) means: check DDC.** If Linux cannot read the display's data (EDID), it makes 1920x1080@60 by a formula with 172.8 MHz. That is over the limit, so it takes
+  a small standard mode instead.
+- `tau-check` or `cat /sys/class/drm/card*-HDMI-A-1/status`: `connected` proves HPD, a file `.../edid` that is not empty (`wc -c`) proves DDC (Q4/Q5; a list in `.../modes` alone does not), a picture proves the TMDS lanes. No card at all:
   `dmesg | grep -iE 'sun4i|hdmi|mixer|tcon'`, `cat /sys/kernel/debug/devices_deferred`.
 
 Electrical checks need no driver:
