@@ -82,7 +82,7 @@ If it is by hand, no published figure is broken. If it is the wave or a selectiv
 
 DP40 is the only part with nothing but plated holes. The other three are SMD parts with plated shell tabs. Whether JLCPCB solders those tabs in the reflow oven or afterwards is not published either.
 Earlier JLCDFM runs always rated this check: 95 danger and 5 warning on the board of `edge-v299`, 78 and 22 on `pwm1-v384` and later, 84 and 16 on M of 28 Dec. The two always add up to 100, so the list is cut off there and the true number is higher.
-None of the runs was a refusal by JLCPCB: it is their automatic screen. The Kononenko-K board has no such header with parts near it and is no precedent.
+None of the runs was a refusal by JLCPCB: it is their automatic screen. On the Kononenko-K board 25 parts stand under 2.03 mm, the nearest (0.35 mm) at a test point, which nobody solders. So it is no precedent for a header.
 **Question for JLCPCB, asked by the owner with the order (R8.06):** how DP40 and the shell tabs are soldered when SMD parts stand within 2.5 mm on the solder side.
 
 ## c) Only on the final board
