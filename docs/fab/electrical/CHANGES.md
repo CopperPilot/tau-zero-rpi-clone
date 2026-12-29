@@ -349,3 +349,18 @@ R40 and R41 stay at 45.3k and 10k. Only the calculation changes, no part and no 
 - **Settling:** with the 10 % upper tolerance and 47k in the ladder on the accessory board (our assumption) a key step is within 1/4 LSB in about 0.3 ms, one clock of the ADC is 0.5 ms at the fastest rate.
 - **Place:** on D at (146.03, 103.15), bottom side, found by its layout agent: 3.33 mm from the ball in a straight line, 8.04 mm along the copper. The guide gives no distance and the part works at a few kHz, so `control_paths.py` asks only that it is joined. GND by its own via.
 - **Nothing else changes:** no other part, no other net. The boards need a sync, and fail `control_paths.py` until they have the part.
+
+## Four parts the makers' drawings ask for, 30 Dec 2026 (branch fab/ds-parts)
+| Part | Change | LCSC |
+|---|---|---|
+| CS21 | new, 10 uF 6.3 V X5R 0402, +1V35 to GND at U1.L9 to L13 | C15525, already on the BOM |
+| C58 | new, 100 nF 50 V X7R 0402 CL05B104KB54PNC, TYPEC1_VBUS to GND at U6.5 | **C307331, new line**, JLC basic, stock 24.4 million, 0.0086 USD |
+| C59 | new, 10 uF 10 V X5R 0402, +5V to GND at U6.6 | C315248, already on the BOM |
+| ED16 | new, AZ5825-01F, RESET to GND at SW1 | C2905641, already on the BOM as ED8 |
+
+- **Why:** a fresh comparison of layout `h9` with the makers' drawings. No net and no other part changes.
+- **CS21:** the guide draws 10 uF at VCC-DRAM of the SoC (G p9). The two we had stand at the PMIC and beyond the DRAM.
+- **C58, C59:** TI asks for at least 0.1 uF closest to IN and at least 1 uF close to OUT (SLVSFC9C p60 to p63). C5 is 6.54 mm away and has no legal place nearer. The BOM had no 0402 or 0201 part of 100 nF for more than 16 V, and TI wants twice the input voltage.
+- **ED16:** the guide keeps an ESD part at RESET (G p8). It is on the BOM, stands 5 V on this 1.8 V line and adds 27 pF to 100 nF.
+- **What it costs:** TYPEC1 has 10.1 uF nominal on VBUS, 4.8 uF effective; USB allows 10. +5V rises with 10 uF more behind the ramp of U6: calculated again, STARTUP.md.
+- **Each is held to 3 mm** from its pin, land centre to pin centre (`control_paths.NEAR`). The makers say "close"; 3 mm is our own figure. Nearer is better, above all at U6.
