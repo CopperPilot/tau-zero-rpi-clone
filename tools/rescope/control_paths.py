@@ -59,6 +59,13 @@ NEAR = {
     # One capacitor for both balls, so each has its own row.
     "AVCC capacitor at U1.H17": (("U1.H17",), ("C57.1",)),
     "AVCC capacitor at U1.D18": (("U1.D18",), ("C57.1",)),
+    # H616 design guide V1.0 p9: at least 10 uF "close to the pins" of VCC-DRAM. L11 is the middle one of the five balls L9 to L13, 1.3 mm from the last
+    "10 uF at VCC-DRAM of the SoC": (("U1.L11",), ("CS21.1",)),
+    # TI TPS25947 SLVSFC9C p62: 0.1 uF or more between IN and GND, closest to them. p63: 1 uF or more between OUT and GND, close to the OUT pins
+    "input capacitor of U6": (("U6.5",), ("C58.1",)),
+    "output capacitor of U6": (("U6.6",), ("C59.1",)),
+    # H616 design guide V1.0 p8 draws it at RESET. SW1 is where a finger brings the charge in
+    "clamp at the reset button": (("SW1.1",), ("ED16.1",)),
 }
 # Rail assignments of the schematic change set. A pull-up on 3.3 V would overdrive the 1.8 V pins.
 RAILS = {
@@ -172,10 +179,13 @@ MATCH = {
 
 
 def near(pads):
-    """Give every pin its own capacitor, whichever way round makes the longest distance shortest."""
+    """Give every pin its own capacitor, whichever way round makes the longest distance shortest. A part that is not on the board fails its row."""
     at = {f"{p.ref}.{p.num}": (p.x, p.y) for p in pads}
     rows = {}
     for what, (pins, caps) in NEAR.items():
+        if missing := [pin for pin in (*pins, *caps) if pin not in at]:
+            rows[what] = dict(pairs={}, missing=missing, max_mm=NEAR_MM, passed=False)
+            continue
         worst, best = min((max(dist(at[a], at[b]) for a, b in zip(pins, order, strict=True)), order) for order in permutations(caps))
         rows[what] = dict(pairs={a: [b, round(dist(at[a], at[b]), 3)] for a, b in zip(pins, best, strict=True)},
                           max_mm=NEAR_MM, passed=worst <= NEAR_MM)
@@ -264,7 +274,7 @@ def inspect(path=BOARD):
         "EF_EN": {"U6.1", "RE1.1"},
         "PWM1_PI11": {"U1.K4", "DP40.7"},
         "AP_RESET_N": {"U2.13", "RS1.2"},
-        "Net-(U1C-~{RESET})": {"U1.A16", "CS3.1", "RS1.1", "RS7.2", "SW1.1"},
+        "Net-(U1C-~{RESET})": {"U1.A16", "CS3.1", "RS1.1", "RS7.2", "SW1.1", "ED16.1"},
         "Net-(U1C-FEL)": {"U1.B17", "RS9.2", "TP1.1", "SW2.1"},
         "/Dual USB-C Power and Data, Status LEDs/EF_DVDT": {"U6.7", "CE1.1"},
     }.items():

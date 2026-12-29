@@ -212,7 +212,7 @@ Effective value: Samsung's typical bias curve at the rail voltage. No tolerance,
 | VDD_CPU | as above | 22 uF at the DCDC **and** 22 + 3 x 2.2 = 28.6 uF at the SoC (G p9) | 52 uF nominal, on `h9` 42 of them at the SoC and 0 at the DCDC | D | **The total alone is no pass.** SoC: `bulk_place.py`. DCDC: `converter_caps.py`, **FAIL on `h9`** |
 | VDD_SYS + GPU | CP4, CP5, CS6 10 uF, C54 47 uF, CS7 1 uF | PMIC: 10 uF (X p26). No largest value | 78 nominal, 27 uF effective without C54 | C | PASS: value enough, and CP4 stands 0.89 mm from LP1 on `h9` |
 | VDD_SYS + GPU | CS6, CP5 10 uF, C54 47 uF, CS7 1 uF at the SoC; CP4 10 uF at the PMIC | SoC: 2 x 22 + 2 x 2.2 uF **close to the pins** (G p9) = 48.4 uF nominal, about 44 uF at 0.94 V. For the load steps when the GPU switches its cores | 68 uF nominal at the SoC, 58.4 uF at 0.94 V, with CP5 at the SoC as on both current layouts | D | **PASS by value** since C54 is 47 uF (29 Dec): section 2d. Distances are checked on the layout. The GPU stays off until it is measured (BRINGUP.md section 9) |
-| +1V35 | CP10, CD1 10 uF; CD2-5, CP15 1 uF; CD6-13 100 nF | 10 uF at the PMIC (X p26, p28), 10 uF at the SoC (G p9) | 25.8 -> 19.6 uF | C | Rail: enough. **Place: FAIL on `h9`**: CP10 4.97 mm through the copper from LP3.2, 3 asked (our choice). At the SoC there is no 10 uF, nor on the reference |
+| +1V35 | CP10, CD1, CS21 10 uF; CD2-5, CP15 1 uF; CD6-13 100 nF | 10 uF at the PMIC (X p26, p28), 10 uF at the SoC (G p9) | 35.8 -> 27 uF | C | Rail: enough. **Place: FAIL on `h9`**: CP10 4.97 mm through the copper from LP3.2, 3 asked (our choice). At the SoC `h9` has no 10 uF, nor has the reference: CD1 stands beyond the DRAM. **CS21 is new for this (30 Dec)**, at most 3 mm from U1.L11 (`control_paths.NEAR`, our own figure) |
 | +1V8 | CP2 10 uF, CS12 1 uF, CS13 100 nF | 1 uF (X p26); 100 nF at VCC-PLL and at VCC-EFUSE (G p9) | 11.1 -> 7.1 uF; one 100 nF for four balls | C | PASS for X; one of the 100 nF parts of G is missing |
 | +1V8_AVCC | C56 at U10.1, C57 at U1.H17/D18, 2.2 uF 16 V each | 1 to 220 uF nominal, 0.5 uF effective (V p5; the nominal value allows for a loss of 50 %, V section 9.1) | 4.4 uF nominal at 1.8 V | D | PASS. The bias curve of the part was not obtained. V also asks for 2 to 500 mOhm ESR: not in the sheet of the capacitor |
 | U10 input | C55 2.2 uF 16 V | 1 uF recommended, not needed for stability (V section 9.1) | 2.2 uF nominal, less at 5 V. The bias curve was not obtained | D | PASS, not needed for stability |
@@ -326,7 +326,9 @@ Decided by the coordinator, 29 Dec: CC7 at U5.B1 stays C315248. An 0201 is dropp
 | Check | Netlist | Requirement (source) | Ours | Margin | Basis | Result |
 |---|---|---|---|---|---|---|
 | TYPEC1 sink, both orientations | TYPEC1.A5-RP1, TYPEC1.B5-RP2 | Separate 5.1k +/-10 % per CC (USB-C specification) | 5.1k 1 % each | 9 % | D | PASS |
-| TYPEC1 VBUS capacitance | C5 before U6.5 | 1-10 uF (U PDF p207) | 10 uF nominal, 4.7 effective | 0 nominal | C | PASS |
+| TYPEC1 VBUS capacitance | C5, C58 before U6.5 | 1-10 uF (U PDF p207) | 10.1 uF nominal, 4.8 effective at 5 V | -0.1 nominal, 5.2 effective | C | PASS by the effective value. C58 (100 nF, 30 Dec) puts the nominal sum 1 % over |
+| U6, capacitor at IN | C58 at U6.5 | At least 0.1 uF ceramic, closest to IN and GND; rating at least twice the input (E p60 to p62) | 100 nF, 50 V, at most 3 mm (`control_paths.NEAR`, our own figure) | 50 V is 9 times the 5.36 V of normal use and 2.5 times the 20 V of a faulty charger | D | PASS once a layout has it. On `h9` C5 is 6.54 mm away |
+| U6, capacitor at OUT | C59 at U6.6 | At least 1 uF ceramic, close to the OUT pins (E p61, p63) | 10 uF 10 V, 2.3 uF effective at 5.3 V, at most 3 mm | 1.3 uF | D | PASS once a layout has it |
 | eFuse enable | U6.1, RE1 374k | At least 350k to VBUS (E p8) | 374k | 24k | D | PASS |
 | Overvoltage cut-off | U6.2, R47 374k, R48 100k | Threshold 1.183-1.223 V (E p9); at most 1.5 V at the pin (E p8) | 5.52 / 5.69 / 5.89 V, 1.2 us (E p11) | 0.02 V above a 5.5 V source | C | PASS |
 | Input survives a wrong supply | U6.5 | 28 V abs max (E p7) | 20 V from a faulty charger; ED2 is a 24 V part | 8 V | D | PASS |
@@ -351,6 +353,7 @@ Decided by the coordinator, 29 Dec: CC7 at U5.B1 stays C315248. An 0201 is dropp
 ## 4. Clocks, reset, boot (R5.04)
 | Check | Netlist | Requirement (source) | Ours | Margin | Basis | Result |
 |---|---|---|---|---|---|---|
+| RESET, ESD part | ED16 at SW1 | RC and an ESD part at RESET (G p8, AU0511P1) | AZ5825-01F as at HDMI_5V: stand-off 5 V on a 1.8 V line, 27 pF beside CS3 100 nF, clamps at 8.5 V at 1 A | 3.2 V | D | PASS once a layout has it |
 | RESET level | U1.A16, RS7 10k | VCC_PLL domain, 1.8 V (H p24); max VCC + 0.3 V (H p36); pull-up and 1 nF (G p8) | Pulled to +1V8, CS3 100 nF as R2 and R3 | same supply | D | PASS |
 | PMIC I2C level | U1.C18/B18, RP5, RP7 2.2k | Pull-up to VCC-PLL (G p9) | +1V8 | same supply | D | PASS |
 | PMIC I2C high level | U2.5, U2.6 | 0.7 VCC (X p10) | 1.8 V bus, supply range 1.8-3.3 V (X p10) | - | D | PASS |
@@ -636,8 +639,14 @@ RW1 to RW5 (10k from +3V3 on WL_SDIO_CMD and D0 to D3) are gone since 29 Dec. Th
 | R5, R6, 10k to +3V3 | BT_UART_RTS_N, BT_UART_CTS_N, PG9, PG8 | Yes, if `bias-pull-up` (100 kOhm) is added to `uart1_rts_cts_pins`. Today the device tree sets none, so they stay |
 | R32, 100k to GND | AP_WAKE_BT, PG17 | Yes: the Bluetooth driver drives the line, and R2 leaves this resistor unfitted. R1 fits it |
 | RC1, RC3, 100k | SDC0_CMD, SDC0_DET_N, PF3, PF6 | Yes: 15 kOhm inside (H p36), on from reset (HU p705), and G p12 allows it |
-| R33, 10R in series | WL_SDIO_CLK | Not a pull resistor. Must stay **at U1** |
+| R33, 10R in series | WL_SDIO_CLK | Not a pull resistor. Must stay **at U1**. Value: see below |
 | R8, R9, 470R in series | UART0 on the header | Not pull resistors. Anywhere in the line |
+
+**R33, 10 Ohm against 33 Ohm in the guide.** The guide (G p13, section 1.12) asks for 33 Ohm in series and 5.6 pF to GND on the SDIO clock, both at the SoC (G p19), because this clock can disturb the radio itself.
+- **Where the 10 Ohm come from:** R33 and RS4 are 10 Ohm since the first commit. The Orange Pi Zero 2W (R1 sheet 1) has the same two parts with the same names and value. No reason of our own was written down. R1 carries an H618.
+- **The other two boards have 33 Ohm:** MangoPi MQ-Quad (R2 sheet 1, H616, radio with the pinout of ours) and Yuzuki Chameleon (R3 sheet 3, H616). **None of the three has the 5.6 pF.**
+- **Proposal, not applied: R33 = 33 Ohm, no capacitor.** Same 0201 land, only value and order code change. With 15 pF at the radio (assumed) the clock edge comes about 0.35 ns later than with 10 Ohm, of a period of 20 ns at 50 MHz. The 5.6 pF would need a new place at U1 and no board we can read has it. If the radio is deaf near the clock's harmonics, the first remedy is a weaker drive of PG0 in the device tree.
+- RS4 (SD clock) is not touched: the guide gives no value for it.
 
 ## 7. HDMI
 | Check | Netlist | Requirement (source) | Ours | Margin | Basis | Result |

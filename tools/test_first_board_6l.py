@@ -92,7 +92,7 @@ def test_only_moved_rows_of_section_4_do_not_pass():
     """Proof of R5.04."""
     text = TABLES[TABLES.index("## 4. Clocks"):TABLES.index("## 5. SoC temperature")]
     rows = [line.strip("| ").split(" | ") for line in text.splitlines() if line.startswith("| ") and not line.startswith("| Check")]
-    assert len(rows) == 17
+    assert len(rows) == 18
     assert {r[0].strip("* ") for r in rows if not r[-1].startswith("PASS")} == {"24 MHz load", "26 MHz load", "26 MHz tolerance, after a year"}
 
 
@@ -162,7 +162,7 @@ def test_r4_06_is_ticked_only_while_every_row_of_section_3_is_settled():
     assert re.search(r"^- \[x\] R4\.06 ", CHECKLIST, re.M)
     section = TABLES[TABLES.index("\n## 3."):TABLES.index("\n## 4.")]
     rows = [line.strip("| ").split(" | ") for line in section.splitlines() if line.startswith("| ")][1:]
-    assert len(rows) == 22
+    assert len(rows) == 24
     left = {row[0].strip("*"): row[-1] for row in rows if not row[-1].startswith("PASS")}
     assert set(left) == {"Over-current report to the software", "Resistance VBUS to GND, TYPEC2 off", "5 V fed into J1 or the header", "ED12 pin 5 on USB1_VBUS", "ED11 pin 5, open"}
     # Not in the sheet of this part, so only an accepted row settles it. This fails while the row is a draft

@@ -9074,5 +9074,87 @@
  "lands.Semtech RClamp0502A on the ST SOT-666 land": {
   "value": "8725ff50d7353a9d",
   "sense": "equal"
+ },
+ "bodies.C307331.C58.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "bodies.C315248.C59.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "bodies.C15525.CS21.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "land_part.C59": {
+  "value": [
+   "Samsung CL05 020 10u",
+   "C315248"
+  ],
+  "sense": "equal"
+ },
+ "land_part.CS21": {
+  "value": [
+   "Samsung CL05 020 10u",
+   "C15525"
+  ],
+  "sense": "equal"
+ },
+ "lands.Samsung CL05 005 on the 10 uF land": {
+  "value": "8d44e2a96f9716b8",
+  "sense": "equal"
+ },
+ "land_part.C58": {
+  "value": [
+   "Samsung CL05 005 on the 10 uF land",
+   "C307331"
+  ],
+  "sense": "equal"
+ },
+ "body.C58": {
+  "value": [
+   "C307331",
+   [
+    1.0,
+    0.5
+   ],
+   [
+    1.05,
+    0.55
+   ],
+   "0402"
+  ],
+  "sense": "equal"
+ },
+ "body.C59": {
+  "value": [
+   "C315248",
+   [
+    1.0,
+    0.5
+   ],
+   [
+    1.2,
+    0.7
+   ],
+   "0402"
+  ],
+  "sense": "equal"
+ },
+ "body.CS21": {
+  "value": [
+   "C15525",
+   [
+    1.0,
+    0.5
+   ],
+   [
+    1.2,
+    0.7
+   ],
+   "0402"
+  ],
+  "sense": "equal"
  }
 }

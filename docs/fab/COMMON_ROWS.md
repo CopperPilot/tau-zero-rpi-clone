@@ -249,6 +249,26 @@ Straight line from the pad to the ball, as the gate measures. The same five line
 - **Feedback inputs of U2** (`tools/rescope/sense.py`): the demand for a short track from pins 1, 16 and 4 to the inductors is gone. Guide s2.11 warns of that place. New errors: open, wrong net, two joints, a joint nearer to the inductor than to a capacitor. A joint that is not at the load is a note with the voltage budgets that hold it. **D: U2.4 fails**, it sits in the pour of LP3.2, 0.68 mm from the inductor and 2.85 mm from CP15. U2.1 and U2.16 pass as notes.
 - **100 nF at VCC_PLL, U1.D12** (`control_paths.py`): CS13 within 3 mm. The guide (s1.4.1) says at the pin, the 3 mm are ours as for the others. `base_d24` 2.34 mm, passes.
 
+## Width of the AVCC tracks: DRAFT B18, 30 Dec 2026, not applied
+
+No check holds the width, so nothing fails without this row. It records why we are under a figure of the guide.
+
+| # | Limit | Old | New | Source supporting the new value | Ours, D | Risk at bring-up |
+|---|---|---|---|---|---|---|
+| DRAFT B18 | Width of the +1V8_AVCC tracks, mm (guide G p18, section 2.7, audio: at least 25 mil = 0.635) | none in our checks | no width. The drop decides: 2 mV at H17 and at D18 (`dc_drop` in `rea/critical.json`), which is in force | Reference board Kononenko-K H616_DDR3, runs: AC_AVCC from D18 to its 2.2 uF is 3.56 mm of 0.10 mm track, all of it; +1V8, which feeds H17 and H20, has 8.9 mm at 0.10 and 13.1 mm at 0.20 mm beside its wide parts | `h9`, `h11`: 21.4 mm, 8.0 mm of it 0.09, 2.5 at 0.13, 4.7 at 0.15, 0.8 at 0.20, 5.5 at 0.25 mm. None at 0.635. Drop 0.50 mV under the 2 mV (`h9`, review) | Noise on AVCC: the sensor and video converters in U1 use it. The guide writes for audio, which this board does not have |
+
+- **0.635 mm cannot reach the balls:** their pitch is 0.65 mm.
+- **What helps most is C57 near the balls**, not the width: it is 0.52 mm from H20 and 3.82 mm from the farthest ball on `h9`. TI's U10 senses there.
+- **Request to D, no condition:** where there is room outside the ball field, 0.25 mm instead of 0.09 mm on B.Cu (6.7 mm of track).
+
+## USB-C sockets and the board edge, 30 Dec 2026: found, not decided
+
+HRO's drawing of TYPE-C-31-M-12 has the board edge 5.79 mm in front of the positioning pegs. Ours is 4.89 mm for both sockets, so the shell stands 1.39 mm over the edge instead of 0.49 mm, and the front shell lands end 0.31 mm from it.
+- **It is not the 0.31 mm move the owner approved.** That was TYPEC1 along the edge (127.40 to 127.09), for the room between two plugs. The distance to the edge is y 93.68 in every version since the first commit.
+- **No record says it was meant so.** The 3D check (R6.12) only asks that the mouth is not behind the edge: 1.36 mm, PASS. It never compared with HRO's edge line.
+- **What it costs:** all four legs stand in the board and a plug fits better, not worse. The front lands have 0.01 mm left to our 0.30 mm of copper to edge, and the slots of the front legs leave a web of 0.46 mm.
+- **Two ways:** keep it, as a recorded deviation from a recommended layout; or move both sockets 0.90 mm inwards, with all their tracks and with ED2, ED3 and the parts behind. BRIEF.md frees moves along the edge only, so the second needs the coordinator or the owner. **Our proposal: keep it**, unless JLCPCB objects to the slots at the edge.
+
 ## VCC_PG, U1.D7: one draft for C12 and C43, 29 Dec 2026
 
 Not applied. The limits stay as they are for every other capacitor.
