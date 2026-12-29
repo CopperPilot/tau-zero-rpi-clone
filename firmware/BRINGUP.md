@@ -244,11 +244,14 @@ Software checks:
 
 - **U-Boot shows nothing on HDMI.** U-Boot v2026.10 has no H616 display driver (its display driver knows A64, H3 and H5). A dark screen until Linux starts is
   normal, so use the UART to follow SPL and U-Boot.
-- **Linux v7.4 alone has no H616 HDMI either.** The image carries 17 patches by the author of the Allwinner display driver: 7 are in mainline Linux for v7.5, 10 come from his
-  branch for submission and are not merged yet. Commits and licence: `linux/patches/series`.
+- **Linux v7.4 alone has no H616 HDMI either.** The image carries 18 patches, 17 by the author of the Allwinner display driver: 7 are in mainline Linux for v7.5, 10 come from his
+  branch for submission and are not merged yet. The last one is ours (highest pixel clock, next lines). Commits and licence: `linux/patches/series`.
 - What to expect, if the drivers work on this board: soon after U-Boot starts Linux, four penguins and the kernel text, then the `tau-check` report and a shell (USB keyboard on TYPEC2).
 - Not in the image: sound over HDMI (no driver for the H616 audio hub in v7.4 or in these patches), 3D (GPU off, section 9), hardware video scaling of odd sizes.
-- `boot.cmd` sets 1080p60 (148.5 MHz) with `video=HDMI-A-1:1920x1080@60`. Without it a 4K display would ask for 594 MHz, for which the lines of this board are not checked.
+- `boot.cmd` sets 1080p60 (148.5 MHz) with `video=HDMI-A-1:1920x1080@60`. This is only the first mode of the console.
+- **Highest pixel clock: 148.5 MHz** (patch 0018). A faster mode is not in `.../modes`, and a program that asks for one gets an error. To try 2160p30, add
+  `sun8i_drm_hdmi.max_clock=297000` to `bootargs` in `boot.cmd` and make `boot.scr` again (`build.sh` does), or type it at the U-Boot prompt. `cat /sys/module/sun8i_drm_hdmi/parameters/max_clock` shows
+  the limit. The board is designed for 1080p60: 2160p30 may work and is not promised, 2160p60 is not supported.
   If the picture flickers or stays dark, try `1280x720@60` (74.25 MHz) there.
 - `tau-check` or `cat /sys/class/drm/card*-HDMI-A-1/status`: `connected` proves HPD, a list in `.../modes` proves DDC (Q4/Q5), a picture proves the TMDS lanes. No card at all:
   `dmesg | grep -iE 'sun4i|hdmi|mixer|tcon'`, `cat /sys/kernel/debug/devices_deferred`.

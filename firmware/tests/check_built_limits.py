@@ -13,7 +13,8 @@ OUT_DIR is the output directory of build.sh. Needs nothing but Python. It confir
   4. the kernel has the drivers that act on it built in;
   5. in the machine code of the SPL: the refresh register of the DRAM controller is written once, with at most 3.9 us at the built DRAM clock;
   6. in the machine code of the SPL (spl_dram.py): the CAS latency CL and the CAS write latency CWL sent to the DRAM are a pair that its data sheet
-     allows at the built DRAM clock, the controller and the PHY count with the same pair, and the other DRAM timings are long enough.
+     allows at the built DRAM clock, the controller and the PHY count with the same pair, and the other DRAM timings are long enough;
+  7. in the kernel image: the HDMI driver has the parameter max_clock (linux/patches/0018) with 148.5 MHz, and the boot script does not raise it.
 It does not run the code. Whether the board really slows down in time is measured on the first board (BRINGUP.md section 11).
 Exit status 0 only if everything is confirmed.
 """
@@ -37,8 +38,11 @@ CTL, PHY = spl_dram.CTL, spl_dram.PHY
 KERNEL = ("THERMAL", "THERMAL_OF", "SUN8I_THERMAL", "CPU_THERMAL", "CPU_FREQ_THERMAL", "CPU_FREQ", "CPUFREQ_DT", "ARM_ALLWINNER_SUN50I_CPUFREQ_NVMEM",
           "THERMAL_GOV_STEP_WISE")
 NO_LIMIT = 0xffffffff
+HDMI_KHZ, HDMI_PARAM = 148500, b"sun8i_drm_hdmi.max_clock"                      # 1080p60, what the HDMI lines are designed for
+KERNEL_AT, RELATIVE = 0xffff800080000000, 0x403                                # KIMAGE_VADDR of arm64, R_AARCH64_RELATIVE
 SDIO, SDIO_PULLED = "/soc/mmc@4021000", {"PG1", "PG2", "PG3", "PG4", "PG5"}   # CMD and D0 to D3 of the AP6212. PG0 is the clock
 SPL, BOOT, UBOOT, CARD = "sunxi-spl.bin", "u-boot-sunxi-with-spl.bin", "u-boot.bin", "tau-zero-sd.img"
+IMAGE, SCRIPT = "Image", "boot.scr"
 TREES = {"u-boot": "sun50i-h616-tau-zero.uboot.dtb", "linux": "sun50i-h616-tau-zero.linux.dtb"}
 
 
@@ -245,6 +249,32 @@ def dram_problems(code, cfg):
             yield f"{name} is {2 * value} DRAM clocks ({2 * value * tck:.1f} ns), wanted at least {least[name]:.0f}"
 
 
+# ---------------------------------------------------------------- kernel
+def parameter(image, name):
+    """Built-in value of an unsigned integer parameter of the kernel, None without it. The kernel relocates itself, so the pointers of struct kernel_param
+    (name at 0, address of the variable at 32) are in its table of relocations: place, type, target."""
+    at = image.find(b"\0" + name + b"\0") + 1
+    entry = image.find(struct.pack("<QQ", RELATIVE, KERNEL_AT + at)) - 8 if at else -1
+    if entry < 0:
+        return None
+    place, = struct.unpack_from("<Q", image, entry)
+    entry = image.find(struct.pack("<QQ", place + 32, RELATIVE))
+    if entry < 0:
+        return None
+    target = struct.unpack_from("<Q", image, entry + 16)[0] - KERNEL_AT
+    return struct.unpack_from("<I", image, target)[0] if 0 <= target <= len(image) - 4 else None
+
+
+def hdmi_problems(image, script):
+    khz = parameter(image, HDMI_PARAM)
+    if khz != HDMI_KHZ:
+        yield "the kernel has no limit for the HDMI pixel clock (0018)" if khz is None else f"the kernel allows an HDMI pixel clock of {khz} kHz, wanted {HDMI_KHZ}"
+    else:
+        print(f"Image: HDMI pixel clock at most {khz / 1000} MHz")
+    if any(b"max_clock" in line for line in script.splitlines() if not line.lstrip().startswith(b"#")):
+        yield "the boot script changes the limit of the HDMI pixel clock"
+
+
 # ---------------------------------------------------------------- files
 def config(text):
     return dict(line.split("=", 1) for line in text.splitlines() if line.startswith("CONFIG_"))
@@ -252,7 +282,7 @@ def config(text):
 
 def problems(out, sums):
     rows = dict(reversed(line.split()) for line in Path(sums).read_text().splitlines() if line.strip())
-    need = [SPL, BOOT, UBOOT, CARD, *TREES.values(), "u-boot.config", "linux.config"]
+    need = [SPL, BOOT, UBOOT, CARD, IMAGE, SCRIPT, *TREES.values(), "u-boot.config", "linux.config"]
     data = {}
     for name in need:
         if not (out / name).is_file():
@@ -265,7 +295,8 @@ def problems(out, sums):
         return
     boot, card = data[BOOT], data[CARD]
     for good, words_ in ((boot.startswith(data[SPL]), "the boot file does not start with the SPL"), (card[8192:8192 + len(boot)] == boot, "the card image has another boot file"),
-                         (data[TREES["u-boot"]] in boot, "the boot file has another U-Boot device tree"), (data[TREES["linux"]] in card, "the card image has another Linux device tree")):
+                         (data[TREES["u-boot"]] in boot, "the boot file has another U-Boot device tree"), (data[TREES["linux"]] in card, "the card image has another Linux device tree"),
+                         (data[SCRIPT] in card, "the card image has another boot script")):
         if not good:
             yield words_
     for label, name in TREES.items():
@@ -283,6 +314,7 @@ def problems(out, sums):
     uboot = config(data["u-boot.config"].decode())
     yield from refresh_problems(data[SPL], int(uboot.get("CONFIG_DRAM_CLK", 0)) or 1)
     yield from dram_problems(data[SPL], uboot)
+    yield from hdmi_problems(data[IMAGE], data[SCRIPT])
 
 
 def main():

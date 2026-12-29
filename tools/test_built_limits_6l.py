@@ -98,11 +98,21 @@ def uboot_config(clk):
 GOOD = spl() + dram(AT_480, 480)
 
 
+def kernel_image(khz=148500, name=bl.HDMI_PARAM):
+    """The name at 100, struct kernel_param at 200, the variable at 300, two relocations."""
+    out = bytearray(400)
+    out[100:100 + len(name)], out[300:304] = name, struct.pack("<I", khz)
+    return bytes(out) + struct.pack("<9Q", 0, 0, 0, bl.KERNEL_AT + 200, bl.RELATIVE, bl.KERNEL_AT + 100, bl.KERNEL_AT + 232, bl.RELATIVE, bl.KERNEL_AT + 300)
+
+
+SCRIPT = b"# sun8i_drm_hdmi.max_clock=297000 would raise it\nsetenv bootargs \"console=tty0 video=HDMI-A-1:1920x1080@60\"\n"
+
+
 def build(folder, uboot=None, linux=None, code=None, clk=480, kernel=bl.KERNEL, ram=None, **damage):
     code = (code or spl()) + dram(ram or AT_480, clk)
     one, two = blob(uboot or nodes()), blob(linux or nodes())
     boot = code + b"BL31" + one
-    files = {bl.SPL: code, bl.BOOT: boot, bl.UBOOT: b"x" + one, bl.CARD: bytes(8192) + boot + bytes(100) + two, bl.TREES["u-boot"]: one, bl.TREES["linux"]: two,
+    files = {bl.SPL: code, bl.BOOT: boot, bl.UBOOT: b"x" + one, bl.CARD: bytes(8192) + boot + bytes(100) + two + SCRIPT, bl.IMAGE: kernel_image(), bl.SCRIPT: SCRIPT, bl.TREES["u-boot"]: one, bl.TREES["linux"]: two,
              "u-boot.config": uboot_config(clk).encode(), "linux.config": "".join(f"CONFIG_{k}=y\n" for k in kernel).encode()}
     files |= {k: v for k, v in damage.get("files", {}).items()}
     for name, data in files.items():
@@ -198,7 +208,7 @@ def test_the_model_takes_the_way_the_parameters_give():
 
 
 def test_files_that_are_not_the_recorded_or_not_in_the_image(tmp_path):
-    assert build(tmp_path, files={bl.CARD: bytes(8192) + GOOD + b"BL31" + blob(nodes()) + bytes(9)}) == [] # both trees are the same here
+    assert build(tmp_path, files={bl.CARD: bytes(8192) + GOOD + b"BL31" + blob(nodes()) + bytes(9) + SCRIPT}) == [] # both trees are the same here
     other = blob(nodes(cap=600000000))
     assert build(tmp_path, files={bl.BOOT: GOOD + other})[0].endswith("another boot file")
     assert any("another Linux device tree" in b for b in build(tmp_path, files={bl.CARD: bytes(8192) + GOOD + b"BL31"}))
@@ -211,3 +221,11 @@ def test_files_that_are_not_the_recorded_or_not_in_the_image(tmp_path):
 
 def test_a_kernel_without_the_drivers_fails(tmp_path):
     assert "SUN8I_THERMAL" in build(tmp_path, kernel=[k for k in bl.KERNEL if k != "SUN8I_THERMAL"])[0]
+
+
+def test_the_limit_of_the_hdmi_pixel_clock(tmp_path):
+    assert "no limit for the HDMI" in build(tmp_path, files={bl.IMAGE: kernel_image(name=b"other.max_clock")})[0]
+    assert "no limit for the HDMI" in build(tmp_path, files={bl.IMAGE: kernel_image()[:-24]})[0]
+    assert "clock of 594000 kHz" in build(tmp_path, files={bl.IMAGE: kernel_image(594000)})[0]
+    raised = SCRIPT.replace(b"tty0", b"tty0 sun8i_drm_hdmi.max_clock=297000")
+    assert any("boot script changes" in b for b in build(tmp_path, files={bl.SCRIPT: raised}))
