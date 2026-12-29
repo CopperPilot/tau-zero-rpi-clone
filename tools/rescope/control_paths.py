@@ -69,101 +69,66 @@ RAILS = {
 # Ethernet, line audio and composite video are dropped. Their pins and the freed contacts stay open.
 UNUSED = {"U1.A19", "U1.A20", "U1.B19", "U1.B20", "U1.B21", "U1.G19", "U1.G20", "U1.J21", "J1.11", "J1.20",
           "ED17.4", "ED17.5"}
-# Branch-length budgets in mm for regression screening on this layout.
-# They include the traversed barrel, and do not imply timing signoff.
+# Longest legs in mm, traversed barrels included. Until 29 Dec these were lengths of the 84fc3205 layout. Each now has a requirement, net by net in
+# docs/fab/electrical/BRANCHES.md. Changed ones are drafts there until docs/WAIVERS.md accepts them.
+OUTLINE_MM = 95.   # 65 + 30 mm, two sides of the board: our own stop for a detour. What the sources ask of these nets is NET_PF, and allows more
+RESET_MM = 37.4    # reset net of Kononenko's H616 board, which boots (U1.A16 to its capacitor, pull-up and supervisor)
+STORAGE_MM = 50.8  # Allwinner H616 Hardware Design Guide V1.0 s2.5: 2000 mil for eMMC, the fastest storage bus of U1
+SERIES_MM = 7.62   # the same guide, s2.9: 300 mil from U1 to the resistor in a card clock
 THROUGH = {("U1.D1", "R38.2"): "U61.1", ("U1.F19", "RH13.2"): "Q4.1"}
 # REA v380 resolves the eFuse enable polygon lands. Keep all
 # three contacts on each flex signal in the refill and length checks.
 SIGNAL_PATHS = {
-    ("U1.L18", "ED17.2"): 39., ("U1.L18", "J1.14"): 49., ("ED17.2", "J1.14"): 11.,
+    ("U1.L18", "ED17.2"): OUTLINE_MM, ("U1.L18", "J1.14"): OUTLINE_MM, ("ED17.2", "J1.14"): 11.,
     ("U6.1", "RE1.1"): 9.,
 }
 ROUTES = [
-    # Status drive path, both clocks in the escape,
-    # the separate pull-up leg and the local 3.3 V feed.
-    ("U1.G3", "R7.1", 42.),
-    ("U1.H4", "DP40.15", 19.), ("U1.G4", "DP40.5", 33.5),
-    ("RC4.2", "DP40.5", 32.5),
-    ("C43.1", "U1.D7", 10.), ("U1.D7", "R6.1", 3.5),
-    # Both ends of RTS and its pull-up leg. Protect displaced SDIO,
-    # Wi-Fi enable and header signals independently.
-    ("U1.B3", "UW1.41", 8.), ("U1.B3", "R5.2", 7.), ("UW1.41", "R5.2", 3.),
-    ("U1.B5", "UW1.19", 15.), ("U1.A2", "UW1.12", 24.),
-    ("U1.B14", "DP40.24", 23.), ("U1.A12", "DP40.26", 23.),
-    ("U1.A4", "UW1.43", 10.),
-    ("U1.B4", "UW1.42", 8.), ("U1.B8", "UW1.7", 16.),
-    # Clamp segments on the flex connector. Full SoC paths remain
-    # separate gates even when these local segments pass.
-    ("J1.3", "ED15.1", 8.5), ("J1.4", "ED15.2", 8.5),
-    ("ED17.1", "J1.18", 12.),
-    # PC5 pulls low, PC6 pulls high. The local IRQ leg stops at the pull-up.
-    # U2.11 is still required for the net to pass the full-board checks.
-    ("U1.D3", "R19.2", 3.), ("U1.E2", "R20.2", 3.3), ("U1.F1", "R42.1", 5.5),
-    # Keep the adjacent clock, flex and header routes bounded after moving R19.
-    ("U1.C2", "J1.16", 30.), ("U1.F2", "DP40.31", 16.5),
-    # PWM4 (PI14) to header pin 16.
-    ("U1.L6", "DP40.16", 21.),
-    # Pin swap of 28 Dec: PC1 to J1.16, PC10 to pin 31, PI16 to 29, PH4 to 37, PWM3 (PI13) to 32, PWM1 (PI11) to 7.
-    # The limits belong to the connector pins and are the ones from before the swap.
-    ("U1.K6", "DP40.29", 20.5), ("U1.A14", "DP40.37", 26.5),
-    ("U1.L5", "DP40.27", 16.),
-    ("U1.E5", "DP40.32", 21.5),
-    # PI3 reaches the front header through the rear corridor beside UART0.
-    ("U1.E4", "DP40.40", 25.),
-    # PI1 crosses the CPU pour and returns to the front header face.
-    ("U1.D4", "DP40.12", 36.),
-    ("U1.D5", "DP40.28", 17.5), ("U1.B12", "DP40.19", 27.),
-    # NOR paths include the through-barrel distance for each transition.
-    # Check the two copper runs meeting at U61.1 independently above the
-    # pad-level continuity check between the SoC and the pull-up.
-    ("U1.B1", "U61.6", 16.), ("U1.C1", "U61.5", 9.5),
-    ("U1.D1", "U61.1", 15.5), ("U61.1", "R38.2", 1.6),
-    ("R38.1", "U61.3", 3.8), ("U1.D2", "U61.2", 21.5),
-    ("U1.D1", "R38.2", 17.),
-    ("TF1.7", "ED9.1", 5.), ("TF1.8", "ED9.2", 7.),
-    ("TF1.1", "ED9.4", 8.), ("TF1.2", "ED9.5", 6.),
-    ("TF1.7", "U1.J3", 47.), ("TF1.8", "U1.J2", 27.),
-    ("TF1.1", "U1.L3", 46.), ("TF1.2", "U1.L2", 26.),
-    ("TF1.4", "CC5.1", 2.5), ("D2.1", "TF1.11", 2.5), ("D2.2", "R7.2", 6.),
-    ("D1.2", "R4.2", 3.5), ("U1.C4", "R6.2", 3.0),
-    ("U1.C4", "UW1.44", 10.), ("R6.2", "UW1.44", 11.),
-    ("U61.2", "R23.2", 2.), ("U1.L15", "RD5.1", 2.8),
-    ("U1.C18", "RP5.2", 4.5), ("U1.A16", "RS7.2", 4.5),
-    # SCL must reach the level shifter and its pull-up, even if their
-    # short local link is already complete. Keep both hot-plug branches.
-    ("U1.F19", "Q4.1", 18.5), ("U1.F19", "RH13.2", 20.5),
-    ("U1.G18", "RH15.1", 48.), ("U1.G18", "RH3.1", 73.),
-    ("RH15.1", "RH3.1", 25.5),
-    # Both signal paths and the supply contact at the moved USB switch.
-    ("U7.9", "Q2.1", 10.75), ("Q2.1", "RP3.2", 13.75),
-    ("Q2.3", "U4.A1", 14.), ("Q2.3", "R44.1", 14.5), ("R44.1", "U4.A1", 1.5),
-    ("Q4.1", "RH13.2", 2.4), ("U1.K3", "RC1.2", 23.0),
-    ("U1.K3", "TF1.3", 29.), ("U1.K1", "RS4.2", 3.5),
-    ("RS4.1", "ED10.1", 7.), ("ED10.1", "TF1.5", 25.),
-    ("TF1.9", "CC2.1", 6.5),
-    ("U2.14", "J1.18", 27.), ("U2.14", "ED17.1", 16.),
-    # New links use the next whole millimetre above measured pin-to-pin
-    # length, including via spans and the path up to the front header face.
-    # Require the two UART nets on opposite sides of R8 separately.
-    # Measure the full PMIC bus in addition to each pull-up leg.
-    ("U1.C18", "U2.6", 12.), ("U1.B18", "U2.5", 10.), ("U1.B18", "RP7.2", 7.),
-    ("U1.D16", "R8.2", 26.), ("R8.1", "DP40.8", 52.),
-    ("U1.B7", "UW1.15", 16.), ("U1.H5", "DP40.22", 16.),
-    # SDIO clock split at the series terminator. Count the layer span on each leg.
-    ("U1.A6", "R33.2", 3.), ("R33.1", "UW1.17", 15.),
-    ("U1.A8", "UW1.13", 16.), ("U1.C7", "UW1.16", 20.), ("U1.C6", "UW1.18", 20.),
-    ("U1.C5", "UW1.14", 21.),
-    ("U1.G17", "RH6.1", 23.), ("U1.K4", "DP40.7", 39.),
-    # A local strap-to-probe connection can pass with the CPU ball open.
-    # Measure both sides of the series reset resistor independently too.
-    ("U1.B17", "RS9.2", 6.), ("U1.B17", "TP1.1", 7.),
-    ("RS9.2", "TP1.1", 2.),
-    # Independent feeds: the 1.8 V reset and I2C pull-ups share a tap, and the FEL pull-up stays on VCC_IO.
-    ("RS7.1", "RP7.1", 1.2), ("RS9.1", "U1.E18", 5.5), ("RS9.1", "U2.12", 21.),
-    ("U2.13", "RS1.2", 7.), ("RS1.1", "CS3.1", 1.),
-    ("U1.A16", "RS1.1", 9.), ("U1.A16", "CS3.1", 8.),
-    ("U2.14", "CP13.1", 19.), ("U2.14", "CP14.1", 21.5),
+    # Static, open drain or slow lines
+    ("U1.G3", "R7.1", OUTLINE_MM), ("U1.H4", "DP40.15", OUTLINE_MM), ("U1.G4", "DP40.5", OUTLINE_MM), ("RC4.2", "DP40.5", OUTLINE_MM),
+    ("U1.B3", "UW1.41", OUTLINE_MM), ("U1.B3", "R5.2", OUTLINE_MM), ("UW1.41", "R5.2", OUTLINE_MM), ("U1.A4", "UW1.43", OUTLINE_MM),
+    ("U1.B4", "UW1.42", OUTLINE_MM), ("U1.C4", "R6.2", OUTLINE_MM), ("U1.C4", "UW1.44", OUTLINE_MM), ("R6.2", "UW1.44", OUTLINE_MM),
+    ("U1.A2", "UW1.12", OUTLINE_MM), ("U1.B8", "UW1.7", OUTLINE_MM), ("U1.A8", "UW1.13", OUTLINE_MM), ("U1.B14", "DP40.24", OUTLINE_MM),
+    ("U1.A12", "DP40.26", OUTLINE_MM), ("U1.C2", "J1.16", OUTLINE_MM), ("U1.F2", "DP40.31", OUTLINE_MM), ("U1.L6", "DP40.16", OUTLINE_MM),
+    ("U1.K6", "DP40.29", OUTLINE_MM), ("U1.A14", "DP40.37", OUTLINE_MM), ("U1.L5", "DP40.27", OUTLINE_MM), ("U1.E5", "DP40.32", OUTLINE_MM),
+    ("U1.E4", "DP40.40", OUTLINE_MM), ("U1.D4", "DP40.12", OUTLINE_MM), ("U1.D5", "DP40.28", OUTLINE_MM), ("U1.B12", "DP40.19", OUTLINE_MM),
+    ("U1.K4", "DP40.7", OUTLINE_MM), ("U1.H5", "DP40.22", OUTLINE_MM), ("U1.D3", "R19.2", OUTLINE_MM), ("U1.E2", "R20.2", OUTLINE_MM),
+    ("U1.F1", "R42.1", OUTLINE_MM), ("D2.2", "R7.2", OUTLINE_MM), ("U1.C18", "RP5.2", OUTLINE_MM), ("U1.C18", "U2.6", OUTLINE_MM),
+    ("U1.B18", "U2.5", OUTLINE_MM), ("U1.B18", "RP7.2", OUTLINE_MM), ("U1.F19", "Q4.1", OUTLINE_MM), ("U1.F19", "RH13.2", OUTLINE_MM),
+    ("Q4.1", "RH13.2", OUTLINE_MM), ("U1.G18", "RH15.1", OUTLINE_MM), ("U1.G18", "RH3.1", OUTLINE_MM), ("RH15.1", "RH3.1", OUTLINE_MM),
+    ("U1.G17", "RH6.1", OUTLINE_MM), ("U7.9", "Q2.1", OUTLINE_MM), ("Q2.1", "RP3.2", OUTLINE_MM), ("Q2.3", "U4.A1", OUTLINE_MM),
+    ("Q2.3", "R44.1", OUTLINE_MM), ("R44.1", "U4.A1", OUTLINE_MM), ("TF1.9", "CC2.1", OUTLINE_MM), ("U2.14", "J1.18", OUTLINE_MM),
+    ("U2.14", "ED17.1", OUTLINE_MM), ("U2.14", "CP13.1", OUTLINE_MM), ("U2.14", "CP14.1", OUTLINE_MM), ("U1.D16", "R8.2", OUTLINE_MM),
+    ("R8.1", "DP40.8", OUTLINE_MM), ("U1.B17", "RS9.2", OUTLINE_MM), ("U1.B17", "TP1.1", OUTLINE_MM), ("RS9.2", "TP1.1", OUTLINE_MM),
+    # Reset
+    ("U2.13", "RS1.2", RESET_MM), ("RS1.1", "CS3.1", RESET_MM), ("U1.A16", "RS1.1", RESET_MM), ("U1.A16", "RS7.2", RESET_MM),
+    # SPI NOR, SD card and SDIO
+    ("U1.B1", "U61.6", STORAGE_MM), ("U1.C1", "U61.5", STORAGE_MM), ("U1.D1", "U61.1", STORAGE_MM), ("U1.D2", "U61.2", STORAGE_MM),
+    ("U1.D1", "R38.2", STORAGE_MM), ("U61.1", "R38.2", STORAGE_MM), ("TF1.7", "U1.J3", STORAGE_MM), ("TF1.8", "U1.J2", STORAGE_MM),
+    ("TF1.1", "U1.L3", STORAGE_MM), ("TF1.2", "U1.L2", STORAGE_MM), ("U1.K3", "TF1.3", STORAGE_MM), ("U1.K3", "RC1.2", STORAGE_MM),
+    ("RS4.1", "ED10.1", STORAGE_MM), ("U1.B5", "UW1.19", STORAGE_MM), ("U1.B7", "UW1.15", STORAGE_MM), ("U1.C5", "UW1.14", STORAGE_MM),
+    ("U1.C6", "UW1.18", STORAGE_MM), ("U1.C7", "UW1.16", STORAGE_MM), ("R33.1", "UW1.17", STORAGE_MM),
+    # Series resistor of the SDIO clock
+    ("U1.A6", "R33.2", SERIES_MM),
+    # Clamp of the SD clock beside the slot, as those of the data lines. It was 25 mm when the clamp sat at U1
+    ("ED10.1", "TF1.5", 8.),
+    # Places: a clamp, capacitor or resistor belongs beside its pin, and no source gives a wider distance. These are the old values
+    ("C43.1", "U1.D7", 10.), ("J1.3", "ED15.1", 8.5), ("J1.4", "ED15.2", 8.5), ("ED17.1", "J1.18", 12.), ("TF1.7", "ED9.1", 5.),
+    ("TF1.8", "ED9.2", 7.), ("TF1.1", "ED9.4", 8.), ("TF1.2", "ED9.5", 6.), ("TF1.4", "CC5.1", 2.5), ("D2.1", "TF1.11", 2.5), ("D1.2", "R4.2", 3.5),
+    ("U61.2", "R23.2", 2.), ("U1.L15", "RD5.1", 2.8), ("U1.K1", "RS4.2", 3.5), ("U1.A16", "CS3.1", 8.),
 ]
+# Supply ends of pull-ups and of a write-protect pin. They carry under 1 mA and may take it from a plane. Only the joint is required
+FEEDS = [("U1.D7", "R6.1"), ("R38.1", "U61.3"), ("RS7.1", "RP7.1"), ("RS9.1", "U1.E18"), ("RS9.1", "U2.12")]
+# Largest capacitance of all copper on a net, in pF: what the source allows on the line less the pins on it. BRANCHES.md has the sums.
+PF_PER_MM, PF_PER_VIA = .2, .5  # upper values for this stackup: 0.12 to 0.16 pF/mm at 50 to 37 ohm, 0.3 to 0.4 pF for a 0.3 mm via
+NET_PF = {
+    **dict.fromkeys(["U1.K3", "U1.J3", "U1.J2", "U1.L3", "U1.L2", "RS4.1"], 24.),                            # SD card
+    **dict.fromkeys(["U1.B5", "U1.B7", "U1.C5", "U1.C6", "U1.C7", "R33.1"], 30.),                            # SDIO
+    **dict.fromkeys(["U1.B1", "U1.C1", "U1.D1", "U1.D2"], 25.),                                              # SPI NOR
+    **dict.fromkeys(["U1.A4", "U1.B4", "U1.B3", "U1.C4", "U1.A2", "U1.B8", "U1.A8"], 30.),                   # radio UART and control
+    **dict.fromkeys(["U1.H4", "U1.H5", "U1.G4", "U1.D5", "U1.L5", "U1.B14", "U1.A12", "U1.B12", "U1.F2", "U1.L6", "U1.K6", "U1.A14", "U1.E5",
+                     "U1.E4", "U1.D4", "U1.K4", "U1.C2", "R8.1", "U1.D16"], 15.),                            # header and J1
+    **dict.fromkeys(["U1.C18", "U1.B18"], 146.), "U1.F19": 100., "U1.G17": 200.,                             # PMIC I2C, DDC behind Q4, CEC
+}
 
 
 def near(pads):
@@ -174,6 +139,16 @@ def near(pads):
         worst, best = min((max(dist(at[a], at[b]) for a, b in zip(pins, order, strict=True)), order) for order in permutations(caps))
         rows[what] = dict(pairs={a: [b, round(dist(at[a], at[b]), 3)] for a, b in zip(pins, best, strict=True)},
                           max_mm=NEAR_MM, passed=worst <= NEAR_MM)
+    return rows
+
+
+def capacitance(board, pins):
+    """All track and vias on a net, so no branch or stub is left out. An empty net passes here: the refill check and its legs fail it."""
+    rows = {}
+    for pin, limit in NET_PF.items():
+        net = pins[pin]
+        pf = PF_PER_MM * sum(dist(s.a, s.b) for s in board.segs if s.net == net) + PF_PER_VIA * sum(v.net == net for v in board.vias)
+        rows[pin] = dict(net=net, pf=round(pf, 2), max_pf=limit, passed=pf <= limit)
     return rows
 
 
@@ -203,7 +178,7 @@ def inspect(path=BOARD):
     power_on = {p for p, net in pins.items() if net == "PWRON"}
     if power_on != {"U2.14", "J1.18", "ED17.1", "CP13.1", "CP14.1", "TP13.1"}:
         raise ValueError("Power-on signal endpoints changed")
-    pairs = [(a, b) for a, ends in CONTACTS.items() for b in ends]
+    pairs = [(a, b) for a, ends in CONTACTS.items() for b in ends] + FEEDS
     lengths = {}
     for start, end, limit in ROUTES:
         pairs.append((start, end))
@@ -240,8 +215,14 @@ def inspect(path=BOARD):
     complete = (report["stable"] and len(report["connections"]) == len(pairs)
                 and all(row["connected"] for row in report["connections"]))
     placed = near(copper.pads)
-    return dict(board_sha256=sha256(path.read_bytes()).hexdigest(), refill=report, routes=lengths, near=placed,
-                passed=complete and all(row["passed"] for row in placed.values()) and measured_paths["passed"] and all(row["passed"] for row in lengths.values()))
+    loads = capacitance(board, pins)
+    failures = [f"{' to '.join(row['pads'])} on {pins[row['pads'][0]]} is not connected" for row in report["connections"] if not row["connected"]]
+    failures += [f"{name} on {pins[name.split('-')[0]]}: " + (f"length {row['mm']:.2f} mm, at most {row['max_mm']:g}" if row.get("mm") else row.get("error", "no path"))
+                 for name, row in lengths.items() if not row["passed"]]
+    failures += [f"{what}: capacitor over {NEAR_MM:g} mm away" for what, row in placed.items() if not row["passed"]]
+    failures += [f"copper of {row['net']} {row['pf']} pF, at most {row['max_pf']:g}" for row in loads.values() if not row["passed"]]
+    return dict(failures=failures, board_sha256=sha256(path.read_bytes()).hexdigest(), refill=report, routes=lengths, near=placed, nets=loads,
+                passed=complete and all(row["passed"] for row in [*placed.values(), *loads.values()]) and measured_paths["passed"] and all(row["passed"] for row in lengths.values()))
 
 
 if __name__ == "__main__":
