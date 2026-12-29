@@ -52,6 +52,7 @@ LIMITS = [
     ("board.route_quality", r"via counts differ by (?P<value>\d+) inside the group: .*", {"DDR_BYTE1": DATA, "DDR_CA": CA}),
     ("board.route_quality", r"DDR_\w+: routed length is (?P<value>[\d.]+)x the shortest octilinear path .*", {"DDR_CA": "route_quality.DDR_CA.detour"}),
     ("board.decoupling", r"\w+ GND pad has no via contacting refilled copper within [\d.]+ mm \(nearest (?P<value>[\d.]+) mm\)", "decoupling.gnd_via_mm"),
+    ("board.decoupling", r"(?P<ref>C53|C54|CS6|CP10) \([^)]*\) is (?P<value>[\d.]+) mm from \S+, the nearest ball of its rail \(bulk cap\)", "decoupling.{ref}.ball_mm"),
 ]
 
 

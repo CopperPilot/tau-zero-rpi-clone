@@ -212,6 +212,29 @@ the supply via of its 3.3 V capacitors and 1.8 to 8.9 mm of copper, so the 3.46 
 
 **4. C43: its vias are solved in the copper,** moved by 0.17 mm. Supply via 0.66 mm, GND 0.17 mm, limit 0.7. The missing local route from C43 to U1.D7 is the same matter as C12 and gets one row with it.
 
+**5. DRAFT B17, bulk capacitors of the SoC rails, not applied**
+
+`board.critical` takes every capacitor over 3 mm from the nearest ball as an error, bulk capacitors too. `board.decoupling` warns there and fails over 12 mm. The 3 mm are the pipeline's, without a source.
+Straight line from the pad to the ball, as the gate measures. The same five lines came with rea-hardware v411 on g1, and with the same figures.
+
+| | Limit | Now | Draft | g1 = h8 | Serves | Source for the new value |
+|---|---|---|---|---|---|---|
+| DRAFT B17a | `decoupling.C53.ball_mm` (22 uF, VDD_CPU) | 3 | `5` | 3.4 | SoC | Guide p9: "close to the pins", no distance. 5 mm is our own limit of `bulk_place.py`, there through the copper |
+| DRAFT B17b | `decoupling.C54.ball_mm` (47 uF, VDD_SYS) | 3 | `5` | 4.1 | SoC | as B17a |
+| DRAFT B17c | `decoupling.CS6.ball_mm` (10 uF, VDD_SYS) | 3 | `5` | 3.0 (just over 3) | SoC | as B17a |
+| DRAFT B17d | `decoupling.CP10.ball_mm` (10 uF, +1V35) | 3 | `12` | 9.0 | PMIC, output of LP3 | X p26: 10 uF at least at the output. X p28: near the inductor, not near the SoC. 12 mm is the bulk limit of `board.decoupling` |
+| **no draft** | CP7 (10 uF, VDD_CPU) | 3 | - | 6.0 | neither, see below | **Move it to LP2.2** |
+
+- **Reference** (Kononenko-K H616_DDR3, same function): every 10 uF capacitor of these rails stands at its inductor, 1.5 to 1.9 mm away and **26 to 37 mm from the nearest ball**. At the SoC it has only 2.2 uF parts, at 0.4 to 2.1 mm.
+  So the reference supports B17d. For B17a to B17c it shows only that a board starts without any capacitor over 2.2 uF near the SoC.
+- **What this does not show:** `pdn.py` on h8 says NOT PROVABLE for CPU, SYS and DRAM. At a load step of the whole maximum in 100 ns VDD_CPU holds 1.72 of 1.8 A even with a regulator of 300 kHz, VDD_SYS its 1.6 A only from 300 kHz on.
+  Those steps are upper bounds, no published figures. These rows do not close checklist 03.07. The load steps are measured in BRINGUP.md.
+- **Fault, not a row: VDD_CPU has no capacitor at the output of its converter.** X p28 wants the output capacitor near the inductor, X p26 at least 10 uF, guide p9 22 uF at the DCDC. The nearest one to LP2.2 is CP8, 18.0 mm away in a straight line.
+  VDD_SYS has CP4 at 0.8 mm, +1V35 CP15 (1 uF) and CP10 (10 uF) at about 2.6 and 4.5 mm. The table 2b of TABLES.md says PASS for the total value only.
+  **CP7 within 3 mm of LP2.2 cures both:** the gate then counts it as the converter's own. The SoC keeps C53, CP8 and CS4, 42 uF nominal. The guide asks 28.6 uF there.
+- **CP10:** within 3 mm of LP3.2 (now 4.5) the gate would drop it as well, and B17d would not be needed.
+- **Not covered by these rows:** guide p9 asks 10 uF for the DRAM rail at the SoC. The nearest 10 uF there is CP10 at 9.0 mm; nearer are CD5 (1 uF, 2.7 mm) and CD9 (100 nF, 2.0 mm). The reference has none there either.
+
 **Not drafts, but corrections:**
 - **Feedback inputs of U2** (`tools/rescope/sense.py`): the demand for a short track from pins 1, 16 and 4 to the inductors is gone. Guide s2.11 warns of that place. New errors: open, wrong net, two joints, a joint nearer to the inductor than to a capacitor. A joint that is not at the load is a note with the voltage budgets that hold it. **D: U2.4 fails**, it sits in the pour of LP3.2, 0.68 mm from the inductor and 2.85 mm from CP15. U2.1 and U2.16 pass as notes.
 - **100 nF at VCC_PLL, U1.D12** (`control_paths.py`): CS13 within 3 mm. The guide (s1.4.1) says at the pin, the 3 mm are ours as for the others. `base_d24` 2.34 mm, passes.
