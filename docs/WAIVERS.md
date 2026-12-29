@@ -105,13 +105,4 @@ An accepted row moves into the first table and gets a number there.
 
 D8 (start of VCC_IO against VCC_PLL, at most 64 ms apart) was **refused** and removed on 29 Dec: no source supports 64 ms. The owner moved the measurement to the first board on 29 Dec, [TABLES.md](fab/electrical/TABLES.md) section 8 row 19. It is no waiver. D9 (CEC) became row 21.
 
-### D10, DRAFT: switch nodes of U2 beside the 2.4 GHz feed (D)
-Calculated with `tools/rescope/lx_coupling.py` on D h7 (MD5 33f83c0b, 0.3 mm cores), not measured. No check reads this row.
-
-| # | Limit | Old | New | Source supporting the new value | Our calculated value | Risk at bring-up |
-|---|---|---|---|---|---|---|
-| D10 DRAFT | Feed within 0.5 mm of the switch nodes of U2 (`tools/test_orientation_6l.py`) | 2.23 mm in all (value of an old layout, no source) | Noise from the nodes at UW1.2: at most -102 dBm in 20 MHz. The gap of at least 0.26 mm stays | ITU-R M.1739-0: noise 6 dB under the receiver's own costs a radio LAN about 1 dB. Written for 5 GHz, used here for 2.4 GHz. Its 5 dB noise figure in 20 MHz gives -96 dBm; AMPAK publishes none. **It supports the new limit, not our layout** | 2.87 mm: LX3 1.91 at 0.260 mm, LX2 0.96 at 0.262. Noise with edges of 1 / 2 / 5 ns (assumed): **-96 to -75 / -102 to -81 / -110 to -89 dBm. NOT PROVABLE**: only the low end meets the limit, and only from about 2 ns. The low end counts electric coupling alone, the high end the current of a matched line, all nodes in step and an antenna that returns 6 dB. With 2.23 mm at the same gaps 2.2 dB less: not provable either. At 3 MHz (X p10): 29 uV into 50 ohm, at most 40 mVpp if the feed is open at 3 MHz | Shorter Wi-Fi and Bluetooth range: 0.2 to 21 dB of sensitivity. Ringing of the nodes, the field of the coils LP2 and LP3 and noise over the supply are **not** in these figures. Measure on the first board: lowest signal at 1 and 54 Mbit/s (AP6212 p9: -90 and -71 dBm, +/-2 dB) with the CPU and memory loaded and idle |
-
-Length and gap both count. One node: 2.23 to 2.87 mm adds 2.2 dB; 0.26 to 0.15 mm adds 5 to 7 dB, 0.26 to 0.5 mm takes off 6 to 8 dB, to 1.0 mm 14 to 16 dB.
-
 Nine more drafts, B1 to B9 (DDR spacing, GND vias, detours, spreads, via counts, capacitor vias), are in [COMMON_ROWS.md](fab/COMMON_ROWS.md) with their measurements and the reviewer's verdicts.
