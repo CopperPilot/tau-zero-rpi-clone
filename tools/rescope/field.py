@@ -226,11 +226,14 @@ class Field:
             if ref not in bodies:
                 continue
             face, lands, box = bodies[ref]
-            x, y = np.meshgrid(grid.origin[0] + grid.cell * (np.arange(grid.nx) + .5), grid.origin[1] + grid.cell * (np.arange(grid.ny) + .5))
-            under = ((x > box[0]) & (x < box[2]) & (y > box[1]) & (y < box[3])).ravel()
-            if jc is not None:
-                self.top[ref] = float(share[under].sum()), face, jc
-                self.open[face][under] = 0.
+            x, y = (np.clip(np.minimum(at + grid.cell * np.arange(1, n + 1), high) - np.maximum(at + grid.cell * np.arange(n), low), 0, None) / grid.cell
+                    for at, n, low, high in ((grid.origin[0], grid.nx, box[0], box[2]), (grid.origin[1], grid.ny, box[1], box[3])))
+            under = np.outer(y, x).ravel()      # the part of each cell under the box of the lands: a small part may cover no centre of a cell
+            if not (area := float(share @ under)) > 0:
+                raise ValueError(f"{ref} does not lie on the board")
+            if jc is not None:                  # without a value for the way to the top all heat goes into the board
+                self.top[ref] = area, face, jc
+                self.open[face] -= np.minimum(share * under, self.open[face])
             self.nodes[ref] = node = self.cells + len(self.nodes)
             at, part = np.array([c for c, _ in lands]) + (0 if face == "F" else (grid.layers - 1) * grid.size), np.array([s for _, s in lands])
             link.append((np.full(len(at), node), at, part / jb))
