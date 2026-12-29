@@ -37,6 +37,8 @@ CONTACTS = {
     "DP40.8": ["TP14.1"],
     "DP40.10": ["TP15.1"],
     "UD1.M8": ["TP9.1"],
+    # 1 nF at KEYADC, H616 guide s1.3.2. It gives no distance and the part works at a few kHz: only the joint is checked. Its leg counts in the 95 mm of the net
+    "U1.L18": ["CS20.1"],
     "U1.K3": ["ED10.2"],
     "TF1.9": ["U1.K2", "ED10.4", "RC3.2"],
 }
@@ -75,9 +77,6 @@ UNUSED = {"U1.A19", "U1.A20", "U1.B19", "U1.B20", "U1.B21", "U1.G19", "U1.G20", 
 # Longest legs in mm, traversed barrels included. Until 29 Dec these were lengths of the 84fc3205 layout. Each now has a requirement, net by net in
 # docs/fab/electrical/BRANCHES.md. Changed ones are drafts there until docs/WAIVERS.md accepts them.
 OUTLINE_MM = 95.   # our own cap: 65 + 30 mm, two sides of the board, stops a detour. What the sources ask of these nets is NET_PF, and allows more
-# H616 guide s1.3.2 draws 1 nF at KEYADC and gives no distance. 10 mm of copper is OUR OWN AIM, from no source: the part works against bouncing keys, at a
-# few kHz, where its place does not matter. It is the way along the copper, not the straight line, which said 3.33 mm for 8.04 mm of track on D
-CS20_MM = 10.
 STORAGE_MM = 50.8  # our own cap for SPI NOR, SD and SDIO, 2000 mil. The clock and data track of 50.8 mm take 0.7 ns of the 20 ns of H616 data sheet table 5-11
 SERIES_MM = 7.62   # Allwinner H616 Hardware Design Guide V1.0 s2.9: 300 mil from U1 to the resistor in a card clock
 SDIO_OFF_MM = 12.7 # data and CMD of the radio against its clock: 500 mil, the guide's figure for the card on the same controller. Aim 1.27 mm (s2.10)
@@ -87,7 +86,7 @@ THROUGH = {("U1.D1", "R38.2"): "U61.1", ("U1.F19", "RH13.2"): "Q4.1"}
 # REA v380 resolves the eFuse enable polygon lands. Keep all
 # three contacts on each flex signal in the refill and length checks.
 SIGNAL_PATHS = {
-    ("U1.L18", "ED17.2"): OUTLINE_MM, ("U1.L18", "J1.14"): OUTLINE_MM, ("U1.L18", "CS20.1"): CS20_MM, ("ED17.2", "J1.14"): 11.,
+    ("U1.L18", "ED17.2"): OUTLINE_MM, ("U1.L18", "J1.14"): OUTLINE_MM, ("ED17.2", "J1.14"): 11.,
     ("U6.1", "RE1.1"): 9.,
 }
 ROUTES = [

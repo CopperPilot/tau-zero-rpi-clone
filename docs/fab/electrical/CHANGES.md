@@ -315,5 +315,5 @@ U10 C2870458: 216, second source above. L2 C24383011: 856. LP1-LP3 C5122469: 184
 
 - **Why:** the H616 hardware design guide V1.0 s1.3.2 (PDF p8) draws 1 nF at KEYADC against bouncing keys. We had none.
 - **Settling:** with the 10 % upper tolerance and 47k in the ladder on the accessory board (our assumption) a key step is within 1/4 LSB in about 0.3 ms, one clock of the ADC is 0.5 ms at the fastest rate.
-- **Place:** on D at (146.03, 103.15), bottom side, found by its layout agent: 3.33 mm from the ball in a straight line, 8.04 mm along the copper. The limit is 10 mm of copper, `control_paths.CS20_MM`. The guide gives no distance, the number is our own aim. GND by its own via.
+- **Place:** on D at (146.03, 103.15), bottom side, found by its layout agent: 3.33 mm from the ball in a straight line, 8.04 mm along the copper. The guide gives no distance and the part works at a few kHz, so `control_paths.py` asks only that it is joined. GND by its own via.
 - **Nothing else changes:** no other part, no other net. The boards need a sync, and fail `control_paths.py` until they have the part.

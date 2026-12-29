@@ -5,7 +5,7 @@ import shutil
 from types import SimpleNamespace
 
 from rea_hardware.gates import run_gates
-from rescope.control_paths import (CONTACTS, CS20_MM, FEEDS, MATCH, NET_PF, OUTLINE_MM, ROUTES, SIGNAL_PATHS, STORAGE_MM, capacitance,
+from rescope.control_paths import (CONTACTS, FEEDS, MATCH, NET_PF, OUTLINE_MM, ROUTES, SIGNAL_PATHS, STORAGE_MM, capacitance,
                                    clock_totals, crossed, inspect, matched, track_totals, unlisted)
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -15,10 +15,10 @@ def test_controls_survive_refill_and_have_explicit_copper_paths():
     report = inspect()
     # 121 routes less the five LINEOUT and three TV_OUT legs the PCM clock and the three branches to RW3 and RW4. The contacts gained the new parts and FPC pins, the routes 15 header and J1 legs.
     # Five of them were supply ends of pull-ups: joined is all they need, and they are among the connections as before.
-    assert len(report["routes"]) == len(ROUTES) + len(SIGNAL_PATHS) == 120
+    assert len(report["routes"]) == len(ROUTES) + len(SIGNAL_PATHS) == 119
     assert len(FEEDS) == 5
-    assert sum(map(len, CONTACTS.values())) == 93
-    assert len(report["refill"]["connections"]) == 120 + 5 + 93
+    assert sum(map(len, CONTACTS.values())) == 94
+    assert len(report["refill"]["connections"]) == 119 + 5 + 94
     assert {"U1.C5-UW1.14", "U1.B7-UW1.15"} <= report["routes"].keys()
     assert {"U1.A6-R33.2", "R33.1-UW1.17", "U1.A8-UW1.13",
             "U1.C7-UW1.16", "U1.C6-UW1.18"} <= report["routes"].keys()
@@ -42,7 +42,7 @@ def test_controls_survive_refill_and_have_explicit_copper_paths():
     assert {("U2.15", "RS7.1"), ("U2.15", "RP5.1"), ("U2.15", "RP7.1"), ("RS9.1", "U2.12")} <= set(pairs)
     assert {("U8.6", "U9.B1"), ("U9.B2", "J1.1"), ("U9.B2", "J1.12"), ("U9.B2", "J1.23"), ("L2.2", "J1.9")} <= set(pairs)
     assert {("U1.A16", "SW1.1"), ("U1.B17", "SW2.1"), ("U6.7", "CE1.1")} <= set(pairs)
-    for start, end, budget in [("U1.L18", "ED17.2", OUTLINE_MM), ("U1.L18", "J1.14", OUTLINE_MM), ("U1.L18", "CS20.1", CS20_MM), ("U1.G17", "RH6.1", OUTLINE_MM),
+    for start, end, budget in [("U1.L18", "ED17.2", OUTLINE_MM), ("U1.L18", "J1.14", OUTLINE_MM), ("U1.G17", "RH6.1", OUTLINE_MM),
                                ("ED17.2", "J1.14", 11.), ("U6.1", "RE1.1", 9.)]:
         assert (start, end) in pairs
         path = report["routes"][start + "-" + end]
@@ -282,28 +282,14 @@ def test_lradc_and_hcec_are_held_by_capacitance_and_a_guard_length():
     assert NET_PF["DP40.5"] == 15 and {(a, b): mm for a, b, mm in ROUTES}["U1.G4", "DP40.5"] == OUTLINE_MM
 
 
-def test_a_near_part_on_a_long_path_fails(monkeypatch, tmp_path):
-    """CS20 on D stood 3.33 mm from U1.L18 in a straight line and 8.04 mm along the copper. Only the copper counts."""
-    from math import hypot
+def test_cs20_must_be_joined_to_lradc():
+    """1 nF at KEYADC as the guide draws it. It names no distance, so none is asked: only the net and the joint."""
+    from rescope import control_paths as cp
 
-    from rea_hardware import rail_islands, route_paths
-
-    leg = ("U1.L18", "CS20.1")
-    board = tmp_path / "leg.kicad_pcb"
-    monkeypatch.setattr(rail_islands, "_read_groups", lambda _: [{str(i): ("LRADC", pad, "0") for i, pad in enumerate(leg)} for _ in range(2)])
-
-    def measured(*points):
-        track = "".join(f'(segment (start {a} {b}) (end {c} {d}) (width .1) (layer "F.Cu") (net "LRADC"))' for (a, b), (c, d) in zip(points, points[1:]))
-        board.write_text(f"""(kicad_pcb
-          (setup (stackup (layer "F.Cu" (type "copper") (thickness 0.035)) (layer "dielectric 1" (type "core") (thickness 1) (epsilon_r 4))
-            (layer "B.Cu" (type "copper") (thickness 0.035))))
-          (footprint "U" (at 0 0) (property "Reference" "U1") (pad "L18" smd circle (at 0 0) (size 0.2 0.2) (layers "F.Cu") (net "LRADC")))
-          (footprint "C" (at 3 0) (property "Reference" "CS20") (pad "1" smd rect (at 0 0) (size 0.2 0.3) (layers "F.Cu") (net "LRADC")))
-          {track})""")
-        row, = route_paths.measure(board, [leg], max_mm={leg: SIGNAL_PATHS[leg]})["paths"]
-        return row["board_mm"], row["complete"] and row["within_limit"]
-
-    assert hypot(3, 0) < CS20_MM == 10
-    assert measured((0, 0), (3, 0)) == (3., True)
-    assert measured((0, 0), (0, 3.4), (3, 3.4), (3, 0)) == (9.8, True)
-    assert measured((0, 0), (0, 3.6), (3, 3.6), (3, 0)) == (10.2, False)
+    assert CONTACTS["U1.L18"] == ["CS20.1"] and "CS20.2" in CONTACTS["U1.K14"]
+    assert ("U1.L18", "CS20.1") not in cp.SIGNAL_PATHS and not any("CS20.1" in caps for _, caps in cp.NEAR.values())
+    pairs = [(a, b) for a, b, _ in ROUTES] + list(SIGNAL_PATHS) + FEEDS + [(a, b) for a, ends in CONTACTS.items() for b in ends]
+    pins = {pad: "LRADC" if pad in ("U1.L18", "CS20.1", "ED17.2", "J1.14") else "N" for pair in pairs for pad in pair}
+    assert crossed(pins) == {}
+    assert list(crossed(pins | {"CS20.1": "GND"})) == ["U1.L18-CS20.1"]
+    assert list(crossed({k: v for k, v in pins.items() if k != "CS20.1"})) == ["U1.L18-CS20.1"]
