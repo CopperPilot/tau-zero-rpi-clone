@@ -10,8 +10,9 @@ The ground is a mesh too, all its copper and vias, with the heat of its own retu
 air by the highest resistance of 5b, spread over its area. Its mean is the temperature of the board (5d).
 The current between a converter and its input capacitors, or U8 and its output ones, is added on +5V and +5V1, but not on the way back in the ground.
 The heat of the parts is not in it: it belongs to the temperature of the board. The resistivity is that of 85 C throughout.
-Second, only for the nets that are over the limit so far, each in its worst case: the same heat of all nets in the whole board as a block (block.py), where
-the laminate carries it in all directions and the copper of every net takes part. Those nets are judged by that.
+Second, for the nets over LOOK so far, each in its worst case, and always for the hottest net: the same heat of all nets in the whole board as a block (block.py), where
+the laminate carries it in all directions and the copper of every net takes part. Those nets are judged by that, and so is any other net that the
+block has over the limit in these cases. The mesh is no upper bound: where heated copper of two nets lies above each other, it reads low.
 NET limits what is judged. The heat of all nets is always in the ground."""
 import hashlib
 import json
@@ -41,6 +42,7 @@ COPPER = LORENZ_COPPER * thermal.NECK_END / RHO     # W/(mm K), 0.37
 FR4 = .23e-3                            # W/(mm K) through the laminate. TI SNVA419C, PDF p4; TI SNVA183B p8 has 0.3
 WALL = 20.                              # um of copper in a via, as in dc_drop
 PITCH, GROUND_PITCH = .1, .25           # mm, mesh of a rail and of the ground
+LOOK = 8.                               # K on the mesh from which a net is solved again in the block
 CELL, NEAR, FAR = .05, 1.5, .15         # mm, cells of the block: CELL up to NEAR from each place that is looked at, FAR elsewhere
 PINS_3V3_A = .17                        # README: the 3.3 V pins of J1 and the header together
 CONTACT_A = .4                          # one contact of J1
@@ -498,7 +500,9 @@ def main(path, only, loads=None):
                     under = k if net == "GND" else board_heat.under(base, net, at)
                     top[net] = k, layer, at, under, name, max(map(abs, rows[net].values())), *drop[net]
     shown = [n for n in nets if not only or short(n) in only]
-    over = [n for n in shown if n in top and n not in bad and not top[n][0] <= thermal.NECK_RISE]
+    over = [n for n in shown if n in top and n not in bad and not top[n][0] <= LOOK]
+    if not over and (rest := [n for n in shown if n in top and n not in bad]):
+        over = [max(rest, key=lambda n: top[n][0])]
     quick = {n: top[n][0] for n in over}
     for name in dict.fromkeys(top[n][4] for n in over):
         these = [n for n in over if top[n][4] == name]
