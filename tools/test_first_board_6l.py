@@ -164,7 +164,9 @@ def test_r4_06_is_ticked_only_while_every_row_of_section_3_is_settled():
     rows = [line.strip("| ").split(" | ") for line in section.splitlines() if line.startswith("| ")][1:]
     assert len(rows) == 22
     left = {row[0].strip("*"): row[-1] for row in rows if not row[-1].startswith("PASS")}
-    assert set(left) == {"Over-current report to the software", "Resistance VBUS to GND, TYPEC2 off", "5 V fed into J1 or the header", "ED12 pin 5 on USB1_VBUS"}
+    assert set(left) == {"Over-current report to the software", "Resistance VBUS to GND, TYPEC2 off", "5 V fed into J1 or the header", "ED12 pin 5 on USB1_VBUS", "ED11 pin 5, open"}
+    # Not in the sheet of this part, so only an accepted row settles it. This fails while the row is a draft
+    assert "Not covered by the sheet of this part" in left["ED11 pin 5, open"] and re.search(r"^\| ED11 ACCEPTED \|", (ROOT / "docs/WAIVERS.md").read_text(), re.M)
     # Decided 29 Dec 2026 after review. It must not read as inside the rating
     assert "Intended use, not inside the rating" in left["ED12 pin 5 on USB1_VBUS"] and "above V_RWM 5.0 V" in left["ED12 pin 5 on USB1_VBUS"]
     assert "accepted by the owner" in left["Over-current report to the software"] and "Forbidden" in left["5 V fed into J1 or the header"]
