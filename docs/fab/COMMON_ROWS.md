@@ -245,6 +245,24 @@ Straight line from the pad to the ball, as the gate measures. The same five line
 - **GND vias:** a capacitor counts only with a GND via within 1.0 mm. On h9 CW23, CW24, C48, CP6 and CP9 have none. CW23 or CW24 must get one.
 - **Not covered by these rows:** guide p9 asks 10 uF for the DRAM rail at the SoC. The nearest 10 uF there is CP10 at 9.0 mm; nearer are CD5 (1 uF, 2.7 mm) and CD9 (100 nF, 2.0 mm). The reference has none there either.
 
+### SMD parts beside the holes of DP40: explanation, no draft
+
+`board.tht_smd` and JLCDFM ("tht to smd") call everything under 2.03 mm a danger. On `h9` 19 parts on the solder side are nearer to a pin land of DP40, the nearest CC1 (0.19 mm) and R6 (0.28 mm), and 6 on the component side. **The finding stays visible, nothing is switched off.**
+
+**JLCPCB bills DP40 as manual assembly. That is a price, not a promise of the process.**
+
+| Source | What it says |
+|---|---|
+| Our quote for M, 5 boards, 29 Dec 2026, 17:51 | "Hand-soldering labor fee $3.61", "Manual Assembly $3.30". At $0.0165 a joint that is 200 joints: 40 pins x 5 boards, so only DP40. The same quote has "PCB assembly fixture $16.54"; what it holds or covers is not said |
+| JLCPCB's page of the part, C50980 | Assembly type "Wave Soldering" |
+| JLCPCB, PCB Assembly FAQs, read 30 Dec | Parts marked "wave soldering" in the library "will be assembled manually" |
+| JLCPCB, capabilities page of the assembly, read 30 Dec | Through-hole parts "are assembled using wave soldering" |
+
+- **By hand no published distance is broken:** none was found on JLCPCB's pages. The 2.03 mm are the threshold of their automatic screen.
+- **By wave or selective nozzle** their blog asks 2.5 and 5 mm. 27 and 47 parts on the solder side are nearer than that.
+- **HDMI1, TYPEC1 and TYPEC2** are "SMT Assembly" and not among the 200 joints.
+- **Still recommended: ask JLCPCB with the order (R8.06).** "Is DP40 (C50980) soldered by hand, by wave or by selective nozzle, and are SMD parts from 0.2 mm beside its pins on the solder side acceptable?"
+
 **Not drafts, but corrections:**
 - **Feedback inputs of U2** (`tools/rescope/sense.py`): the demand for a short track from pins 1, 16 and 4 to the inductors is gone. Guide s2.11 warns of that place. New errors: open, wrong net, two joints, a joint nearer to the inductor than to a capacitor. A joint that is not at the load is a note with the voltage budgets that hold it. **D: U2.4 fails**, it sits in the pour of LP3.2, 0.68 mm from the inductor and 2.85 mm from CP15. U2.1 and U2.16 pass as notes.
 - **100 nF at VCC_PLL, U1.D12** (`control_paths.py`): CS13 within 3 mm. The guide (s1.4.1) says at the pin, the 3 mm are ours as for the others. `base_d24` 2.34 mm, passes.
