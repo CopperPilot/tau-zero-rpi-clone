@@ -1,12 +1,13 @@
 """Update the PCB from the schematic netlist without touching copper (like KiCad's Update PCB from Schematic).
 
-python3 tools/rescope/sync_board.py /tmp/net.xml
+python3 tools/rescope/sync_board.py /tmp/net.xml [BOARD]
 
 - adds footprints that are new in the schematic (parked below the board), removes ones the schematic dropped
   (board-only footprints such as mounting holes stay), replaces footprints whose library id changed;
 - renames nets in place when every pad of an old net moves to the same new net (tracks and vias follow);
 - otherwise reassigns pad nets;
-- copies Value, LCSC, MPN, Manufacturer, Datasheet, Description, Alternate from the schematic.
+- copies Value, LCSC, MPN, Manufacturer, Datasheet, Description, Alternate from the schematic;
+- gives a footprint without a 3D model the model of its library footprint.
 """
 import collections
 import sys
@@ -45,9 +46,9 @@ def netlist(path):
     return comps, pads
 
 
-def main(net_xml):
+def main(net_xml, pcb=PCB):
     comps, pads = netlist(net_xml)
-    b = pcbnew.LoadBoard(PCB)
+    b = pcbnew.LoadBoard(pcb)
     fps = {f.GetReference(): f for f in b.GetFootprints()}
     removed, added, replaced = [], [], []
     for ref, f in list(fps.items()):
@@ -107,6 +108,14 @@ def main(net_xml):
                     fld.SetVisible(False)
                     fld.SetLayer(pcbnew.B_Fab if f.IsFlipped() else pcbnew.F_Fab)
                     fld.SetMirrored(f.IsFlipped())
+    modelled = []
+    for ref, f in sorted(fps.items()):
+        if ref not in comps or ":" not in comps[ref][1] or len(f.Models()):
+            continue
+        lib, name = comps[ref][1].split(":", 1)
+        for m in pcbnew.FootprintLoad(LIBS[lib], name).Models():
+            f.Models().push_back(m)
+            modelled.append(ref)
     # nets: in-place renames first
     moves = collections.defaultdict(set)
     for ref, f in fps.items():
@@ -145,9 +154,9 @@ def main(net_xml):
             if p.GetNetname() != want:
                 p.SetNet(nets[want])
                 reassigned += 1
-    pcbnew.SaveBoard(PCB, b)
-    print(f"removed {removed} added {added} replaced {replaced} renamed nets {renamed} reassigned pads {reassigned}")
+    pcbnew.SaveBoard(pcb, b)
+    print(f"removed {removed} added {added} replaced {replaced} renamed nets {renamed} reassigned pads {reassigned} models added {modelled}")
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(*sys.argv[1:3])

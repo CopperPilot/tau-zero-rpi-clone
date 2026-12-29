@@ -7217,6 +7217,17 @@
 			(uuid "814fd154-6546-4182-924a-a7d28126852a")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/libs/tau_zero.3dshapes/L_Cybermax_CMLO252010T.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "lcsc:SW_SPST_B3U-1000P"
 		(layer "F.Cu")
@@ -8113,6 +8124,17 @@
 			(uuid "1d1b9c91-c404-44bc-8b19-714620320549")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/libs/tau_zero.3dshapes/L_Cybermax_CMLO252010T.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "lcsc:C_0201_0603Metric"
 		(layer "F.Cu")
@@ -9141,6 +9163,17 @@
 			(uuid "45748cc8-eb74-49bd-aa94-ea82b858364d")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/libs/tau_zero.3dshapes/L_Cybermax_CMLO252010T.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "lcsc:TestPoint_Pad_D1.0mm"
 		(layer "F.Cu")
@@ -18487,6 +18520,17 @@
 			(uuid "05ac0b45-3821-4dca-8b4f-7b4e490977b1")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/libs/tau_zero.3dshapes/L_Murata_DFE201612E_2016.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "lcsc:C_0201_0603Metric"
 		(layer "B.Cu")
@@ -20932,6 +20976,17 @@
 			(uuid "7cc856db-067a-4fa3-9bdc-34b7a293e5df")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/libs/tau_zero.3dshapes/WSON-6-1EP_2x2_P0.65_TI_DRV0006A.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "lcsc:C_0201_0603Metric"
 		(layer "B.Cu")
@@ -22987,6 +23042,17 @@
 			(uuid "9ee7fa2c-9a4c-4f39-990a-129be8bb551b")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/libs/tau_zero.3dshapes/VSON-HR-10_2x3_P0.5_TI_DLA0010A.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "lcsc:C_0402_1005Metric_C15525"
 		(layer "B.Cu")
@@ -24570,6 +24636,17 @@
 			(uuid "07ee25b2-4b23-45b5-901d-dd89f87f2cbf")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/libs/tau_zero.3dshapes/D_DFN0603-2_TPESD0P2RF.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "lcsc:WSON-8_L6.0-W5.0-P1.27-BL-EP"
 		(layer "B.Cu")
@@ -29806,6 +29883,17 @@
 			(uuid "c02f5a92-fb6e-4a8a-8bb4-73dd66a6f1ad")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/libs/tau_zero.3dshapes/D_DFN0603-2_TPESD0P2RF.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "lcsc:IND-SMD_L2.5-W2.0-B"
 		(layer "B.Cu")
@@ -31707,6 +31795,17 @@
 			(uuid "7aab645f-3c3d-45c6-930f-90fad8c05a75")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/libs/tau_zero.3dshapes/D_DFN0603-2_TPESD0P2RF.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "lcsc:TI_YBH0006_C02"
 		(layer "B.Cu")
@@ -32093,6 +32192,17 @@
 			(uuid "07a8d0bc-3f1c-47d2-8d8a-55517a2202fb")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/libs/tau_zero.3dshapes/L_Abracon_AOTA-B252010S.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "lcsc:C_Murata_GRM033_KE14"
 		(layer "B.Cu")
@@ -32553,6 +32663,17 @@
 			(uuid "54531af5-cb77-48ef-bcfe-e2726f0ff3f9")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/libs/tau_zero.3dshapes/D_DFN0603-2_TPESD0P2RF.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "lcsc:C_0603_1608Metric_C96446"
 		(layer "B.Cu")
@@ -36563,6 +36684,17 @@
 			(uuid "53ab893f-40b8-4949-9221-a95dafcc4315")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/libs/tau_zero.3dshapes/D_DFN0603-2_TPESD0P2RF.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "tau_zero:PESD24VF1BL_SOD882_Nexperia"
 		(layer "B.Cu")
@@ -37306,6 +37438,17 @@
 			(uuid "194ff7c1-84fe-4fea-88bf-3425ad7ea683")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/libs/tau_zero.3dshapes/D_DFN0603-2_TPESD0P2RF.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "lcsc:R_Yageo_RT0402"
 		(layer "B.Cu")
@@ -41216,6 +41359,17 @@
 			(uuid "4cfd4bbd-5b27-4465-a5ab-3083b4f64e1e")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/libs/tau_zero.3dshapes/D_DFN0603-2_TPESD0P2RF.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "lcsc:C_0201_0603Metric_C335103"
 		(layer "B.Cu")
@@ -49852,6 +50006,17 @@
 			(uuid "6f387e31-0fd5-45a4-9cd5-f48ff95e5840")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/libs/tau_zero.3dshapes/D_DFN0603-2_TPESD0P2RF.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "lcsc:C_0402_1005Metric_C15525"
 		(layer "B.Cu")
