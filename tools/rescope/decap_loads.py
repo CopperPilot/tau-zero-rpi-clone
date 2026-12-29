@@ -2,8 +2,9 @@
 
     PYTHONPATH=<rea-hardware>/src python tools/rescope/decap_loads.py [board.kicad_pcb]
 
-board.decoupling measures every capacitor of a rail to the nearest ball of that rail. +3V3 has one ball, U1.D7, and seven other loads: the
-flash, the SD card, the radio, the USB-C controller, the header and the ribbon. So the capacitor of the SD card fails for being 25 mm from the SoC.
+Until rea-hardware v412 board.decoupling measured every capacitor of a rail to the nearest ball of that rail. +3V3 has one ball, U1.D7, and seven other loads: the
+flash, the SD card, the radio, the USB-C controller, the header and the ribbon. So the capacitor of the SD card failed for being 25 mm from the SoC.
+Since v413 the gate reads the supply pins from the schematic itself. Its list and ours differ in detail (the source of bulk capacitors), so this stays.
 
 Here the loads are the supply pins of the net in the schematic: pins named VCC, VDD, VBAT or VIN or typed as power input, and the pins of the
 connectors. A capacitor above 1 uF may also stand at the source, an inductor or an output pin. The limits are those of the gate, unchanged:
@@ -30,7 +31,7 @@ SUPPLY = re.compile(r"(^|_)(A?VDD|A?VCC|VBAT|VIN)", re.I)
 OUTPUT = re.compile(r"(OUT|LDO\d|DCDC\d)", re.I)
 CONNECTOR = re.compile(r"(J|DP)\d")
 CHIP = re.compile(r"(U|UW|UD|TF)\d+")
-FAR = re.compile(r"(\w+) \([^)]*\) is [\d.]+ mm from (\S+)\.(\w+), the nearest ball of its rail(?: \(bulk cap\))?")
+FAR = re.compile(r"(\w+) \([^)]*\) is [\d.]+ mm from (\S+)\.(\w+), the nearest (?:ball|supply pin) of its rail(?: \(bulk cap\))?")
 
 
 def netlist(sch):

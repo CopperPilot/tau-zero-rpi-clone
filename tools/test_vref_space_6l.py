@@ -191,7 +191,7 @@ def test_a_row_in_the_file_is_read_and_a_draft_is_not(tmp_path):
 
 # ---------------------------------------------------------------- the names of the other lines
 
-@pytest.mark.parametrize("net, name", [("DDR_ODT0", "h616.single_gap_widths"), ("DDR_DQS0_P", "h616.pair_gap_widths")])
+@pytest.mark.parametrize("net, name", [("DDR_ODT", "h616.command_gap_widths"), ("DDR_DQ0", "h616.single_gap_widths"), ("DDR_DQS0_P", "h616.pair_gap_widths")])
 def test_the_row_of_a_line_does_not_answer_when_the_near_neighbour_is_vref(net, name, monkeypatch):
     text = "[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 1 neighbors"
 

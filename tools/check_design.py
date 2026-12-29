@@ -19,8 +19,8 @@ ROOT = Path(__file__).resolve().parents[1]
 # data_vias.py holds DRAM byte 0 at a via difference of 0, also if a waiver raises the one limit that the gate has for both bytes.
 # ball_vias.py stops a via in a ball land. board.critical does not run board.routability, which also sees them.
 # decap_loads.py holds the capacitors of a rail with several loads to their own load, where the gate measures all of them to the SoC.
-# vref_space.py holds the 4 track widths round DDR_VREF of the Allwinner guide, command_space.py its 2 widths for the command lines, whose names
-# the gate does not know.
+# vref_space.py holds the 4 track widths round DDR_VREF of the Allwinner guide, command_space.py its 2 widths for the command lines: the
+# gate says how many neighbours are too near, this says where, and it stops at a DDR name that nobody listed.
 # same_net.py holds JLCPCB's spacing between two runs of one net.
 AUDITS = [["power_screen.py"], ["check_pinmaps.py"], ["check_hdmi_lands.py", "hardware"], ["rescope/make_critical.py", "--check"],
           ["rescope/limits.py"], ["rescope/load_floors.py"], ["rescope/j1_case.py"], ["rescope/rail_case.py"],

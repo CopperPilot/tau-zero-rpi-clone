@@ -115,7 +115,7 @@ class Answers:
 
     @cached_property
     def gaps(self):
-        """{DDR net: smallest edge gap to a foreign track, in widths of its own track}, for the lines of the H616 screen and of command_space.py.
+        """{DDR net: smallest edge gap to a foreign track, in widths of its own track}, for the lines of the H616 screen.
         A line that the screen flags beside DDR_VREF has no gap here, so no row answers it: the guide asks 4 W of VREF (vref_space.py)."""
         lines = [LineString((t.a, t.b)) for t in self.board.tracks]
         tree, out, vref = STRtree(lines), {}, set()
@@ -162,9 +162,8 @@ class Answers:
                 name = name.get(where) if isinstance(name, dict) else name.format(**m.groupdict())
                 return name and allowed(name, rounded_up(m["value"]), lambda v, most: v <= most)
         if gate == "vendor" and message.startswith("H616 DDR 2W single / 4W pair edge spacing screen flags"):
-            pair = command_space.required(where, "", 1.) == 4       # by the rule, not the ending: RAS_N and CS_N are single lines
-            kind = "pair" if pair else "command" if command_space.command(where) else "single"      # single: data lines and reset
-            return where in self.gaps and allowed(f"h616.{kind}_gap_widths", self.gaps[where], lambda v, least: v >= least)
+            kind = command_space.kind(where)        # a name that nobody listed has no row
+            return kind and where in self.gaps and allowed(f"h616.{kind}_gap_widths", self.gaps[where], lambda v, least: v >= least)
         if gate == "board.ddr" and re.match(r"\d+ DDR signal vias have no GND via within", message):
             return allowed("ddr.return_via_mm", self.returns, lambda v, most: v <= most)
         return None
