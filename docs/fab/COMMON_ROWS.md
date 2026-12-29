@@ -164,21 +164,23 @@ C12 has its via at 0.30 mm by this method. The gate finds none because that via 
 | DRAFT B10 | Supply pad to via, capacitors up to 1 uF on +3V3, +3V3_VCC_IO and +1V8, mm (`decoupling.io.supply_via_mm`) | 0.7 | `1.75` | The old value is the pipeline's, without a source. Guide s2.4 asks one via per pad and gives no distance. Reference: 1.82 (C62, 100 nF at a 3.3 V ball) | 1.72 (CS18) | Less effective above some 100 MHz. These rails feed slow inputs and outputs |
 | DRAFT B11 | GND pad to via, the same capacitors, mm (`decoupling.io.gnd_via_mm`) | 0.7 | `1.05` | As B10. Reference: 2.35 (C62) | 1.04 (CS17) | As B10 |
 | DRAFT B12 | Supply pad to via, capacitors over 1 uF on the same rails, mm (`decoupling.bulk.supply_via_mm`) | 0.7 | `1.8` | As B10. Reference: 5.03 (C51, 10 uF) | 1.78 (CC1) | None expected: 1 nH more is 6 mOhm at 1 MHz |
-| DRAFT B13 | Reserve of the radio at VBAT, mV (`feedback.Radio VBAT.reserve_mV`) | 30 | `20` | The sum below. 3.2 V is the chip's limit for best radio figures, not for working: the module takes 3.0 V (AMPAK AP6212 v2.3 p6) | 27.9 (3.2279 V at least) | Less transmit power or range. Measure at DP40.17, [BRINGUP.md 11.15](../../firmware/BRINGUP.md) |
+| B13, **withdrawn** 29 Dec | Reserve of the radio at VBAT, mV (`feedback.Radio VBAT.reserve_mV`) | 30 | stays 30 | 20 mV was asked for. The sourced sum below is at least 22 mV | 27.9 (3.2279 V at least), **2.1 mV short** | - |
 
 **CP10 is not on the face of LP3.** It stands on B at (135.13, 102.45), LP3 on F, on D `base_d23`, `base_d24` and `e76` alike. A 0.3 mm track on B, about 3.5 mm long, leads it to CP15 and the nearest vias. So the reason for leaving it out does not hold and it stays a finding. The +1V35 pour on In4 lies under it: one via at the pad would do.
 
-**What the reserve has to cover** (B13):
+**What the reserve has to cover** (B13). Only values read from the SY8089 sheet (Rev. 0.9A) or measured on our netlist, no assumed bandwidth or ESR:
 
 | Part | mV | From |
 |---|---|---|
-| Ripple, low side | 3 | 0.84 A peak to peak (TABLES 1b), 1 MHz (SY8089 p4, typical), 54 uF: 1.9 mV peak to peak, and 2.5 mV for 3 mOhm of ESR (assumed). Half of it is 2.2 |
-| Dip when the radio starts to send | 10 | 0.32 A (CYW43438 p79) / (2 pi x 100 kHz x 54 uF) = 9.4 mV for some 10 us. The loop bandwidth is not in the sheet, a tenth of the clock is assumed |
-| Error of the copper model | 3 | A tenth of the drop, assumed. The model already takes copper at 85 C and 20 um walls |
-| **Sum** | **16** | rounded up to 20 |
-| Load and line regulation of U3 | **not known** | The SY8089 sheet gives none. It is not in the 16 mV, and it was not in the 30 mV with a source either. D leaves 12 mV over the 16 for it, 0.4 % |
+| Dip when the radio starts to send, 0.32 A (CYW43438 p79) | 16 | Load transient plot, p6: 89 mV for 0.2 to 2.0 A, read from the picture to about 5 mV. 89 x 0.32 / 1.8. It includes the load regulation of this step |
+| Load regulation for the other 0.42 A | 4 | Same plot: the output settles about 8 mV lower at 2.0 A than at 0.2 A, 0.47 % of 1.8 V. 0.47 % x 0.42 / 1.8 x 3.3 V = 3.6 |
+| Ripple, low side | 2 | 0.84 A peak to peak (TABLES 1b) at 1 MHz (p4, typical) into 54 uF: 1.9 mV peak to peak, 1 mV below the middle, without ESR; rounded up |
+| **Sum, at least** | **22** | |
 
-So 20 mV rests on two assumptions and leaves one term open. It does not prove 3.2 V. What it rests on in the end is the 3.0 V of the module: 228 mV below our lowest voltage. If B13 is accepted, `test_first_board_6l.py` needs its one-value check of the reserves changed, since the other loads keep 30 mV.
+- **It is a lower bound.** The plot is a typical curve at 1.8 V out. The sheet's circuit (figure 1) has 2 x 22 uF and 22 pF across the upper feedback resistor. **We have no such capacitor across R40**, and at 3.3 V the feedback pin sees 1.8 times less of an error. If the dip grows by that ratio it is 29 mV and the sum 35 mV.
+- **Total tolerance of U3:** the table of the sheet gives no load or line regulation. The only tolerance is VREF 0.588 to 0.612 V, +/-2 %, at 25 C without a stated load (p4). The 3.246 V at which our drop calculation starts already has all of it and the resistors, 72 mV below the nominal 3.318 V. Whether it includes the load is not said, so the 4 mV above are counted again.
+- So the static voltage keeps 3.2 V and the short dip may not. 3.2 V is the chip's limit for its best radio figures (CYW43438), the module takes 3.0 V (AMPAK AP6212 v2.3 p6).
+- **Ways to close it without a waiver**: 2.1 mV less drop in the +3V3 copper to UW1.9 meets the 30 mV. Or R40 from 45.3k to 46.4k (E96): 3.31 V at the low end, 3.46 V at the high end by the same calculation, against 3.6 V for the module, the flash and the card. That covers the 35 mV too. Not decided; the loads on +3V3, U3's heat and the LCSC code would have to be checked first.
 
 **Not drafts, but corrections:**
 - **Feedback inputs of U2** (`tools/rescope/sense.py`): the demand for a short track from pins 1, 16 and 4 to the inductors is gone. Guide s2.11 warns of that place. New errors: open, wrong net, two joints, a joint nearer to the inductor than to a capacitor. A joint that is not at the load is a note with the voltage budgets that hold it. **D: U2.4 fails**, it sits in the pour of LP3.2, 0.68 mm from the inductor and 2.85 mm from CP15. U2.1 and U2.16 pass as notes.
