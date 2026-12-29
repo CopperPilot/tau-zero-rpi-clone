@@ -155,6 +155,26 @@ distribution must not replace it with its own kernel, which would lack the HDMI 
 
 ## 5. DRAM test
 
+**Order of trial.** All DRAM settings are calculated. **None of them has ever run on hardware**, the 480 MHz patch included. Start with the first line. Go on to the next one only as the
+last column says.
+
+| Trial | Build | Setting | When |
+|---|---|---|---|
+| 1 | `./build.sh` (`DRAM=480-cl8`, the recorded image) | 480 MHz, CL8/CWL6, patch 0002 | First board, first start. This is the setting the board is designed for |
+| 2 | `DRAM=648-cl9 ./build.sh` | 648 MHz, CL9/CWL7 (`TPR2=0x100`, a boot0 setting) | (a) To see the margin: only after trial 1 has **passed the memory test below**. (b) To find a fault: if trial 1 does not start at all |
+| 3 | `DRAM=648-cl13 SKIP_PIN_CHECK=1 ./build.sh` | 648 MHz, CL13/CWL9 (the U-Boot default, image of 28 December) | Only if 1 and 2 both fail to start, to find the fault. **The DRAM data sheet does not allow this pair at 648 MHz**, so both checks refuse the image. Never ship it |
+
+- Why 480 MHz: designed for 480 MHz; calculated, assuming slow output edges of the H616, which are unpublished.
+- CL9/CWL7 is allowed only above 533 and up to 667 MHz (Samsung K4B4G1646E Rev 1.1 p47), so 600, 624 and 648 MHz are the clocks for trial 2. At 648 MHz tAA is 13.89 ns: under 13.91 ns, so it uses the
+  down binning to 13.125 ns, which the sheet names for DDR3L-1333 (p4 note 3). With 600 MHz (15.0 ns) it does not.
+- Not known at 480 MHz: at 500 MHz and below the driver sets the H616 PHY differently (0x4800144 bit 7 on, 0x480014c = 0x20). No H616 board in U-Boot runs that slowly. If trial 1 fails and trial 2 starts,
+  suspect this first and build 504 MHz (`CONFIG_DRAM_CLK=504`, still CL8/CWL6).
+- **Memory test that decides:** `mtest` of step 1, then `memtester 400M 20` under all loads with **0 errors**, twice: once **cold** (board off for 1 h at room temperature, started within 1 min) and once **warm** (after
+  30 min under all loads; write down `/sys/class/thermal/thermal_zone*/temp` and the case of UD1, which must stay under 95 C). Room at 20 to 30 C. On at least two boards. Our choice, no document gives a length.
+- **Only after that pass may the clock go up**: 600 MHz (`DRAM=648-cl9` with `CONFIG_DRAM_CLK=600`), the same test, then 648 MHz, the same test. One failed bit ends it: back to the last clock that passed. A pass at room temperature says nothing
+  about 40 C air: the released setting stays 480 MHz until the owner decides.
+- Each start prints `DRAM: 512 MiB`; `tests/check_built_limits.py` shows clock, CL and CWL of an image. `md.l 0x47fb0dc 2` and `md.l 0x4800014 1` in U-Boot show them on the board: 19400004 00080000 and 00000008.
+
 1. Smoke test from U-Boot: BL31 sits at the start of DRAM (0x40000000, 256 KiB, `SUNXI_BL31_IN_DRAM`), U-Boot is
    loaded at 0x4a000000 and relocates near the top, so keep both out of the test window:
    `mtest 0x41000000 0x5c000000 0 5` (start, end, pattern, iterations; see `help mtest`; ~448 MiB).
@@ -181,19 +201,18 @@ distribution must not replace it with its own kernel, which would lack the HDMI 
    configuration the Kononenko reference board runs. Each step retries five times. If a step still fails in every rank/width
    combination, SPL prints `DRAM:This DRAM setup is currently not supported.` and resets or hangs. Address and command delays are not trained by any setting.
    Tuning knobs, in this order (source `arch/arm/mach-sunxi/dram_sun50i_h616.c`):
-   - Lower `CONFIG_DRAM_CLK` first (648, then 480; multiples of 24 MHz) to separate timing from signal integrity.
+   - `CONFIG_DRAM_CLK` between 408 and 528 (multiples of 24 MHz) with CL8/CWL6 separates timing from signal integrity. Under 401 and over 533 MHz the option is not available: other latencies are needed there.
    - ODT and drive: `DX_ODT` 0x03030303, `DX_DRI` 0x0e0e0e0e and `CA_DRI` 0x1c12 are still the Chameleon's. The alternative is the
      Orange Pi Zero 2 / Kononenko set, `DX_ODT` 0x08080808 and `CA_DRI` 0x0e0e. Our DDR copper is copied from the Kononenko
      board, so try that set early if training fails or memtester reports errors.
    - `TPR6` 0x33808080 (same value in both references).
    - Rail: 1360 mV or 1500 mV (DCDC3).
-5. Settings in this build: DDR3 mode (`SUNXI_DRAM_H616_DDR3_1333`), 648 MHz = DDR3-1296 (the 4 Gb Samsung DDR3L bin is
-   rated well above that), PHY address map 0 (H616/H618), single rank, x16, A15 not connected on the DRAM (M7 is NC on the
+5. Settings in this build: DDR3 mode (`SUNXI_DRAM_H616_DDR3_1333`), 480 MHz = DDR3-960 with CL8/CWL6 (`SUNXI_DRAM_H616_DDR3_CL8`, our patch), PHY address map 0 (H616/H618), single rank, x16, A15 not connected on the DRAM (M7 is NC on the
    4 Gb die; the trace to U1 U18 is a reserved option for an 8 Gb part).
    The H616 to DRAM wiring is checked ball by ball against a working reference design by `check_pins.py`.
 
 Refresh: U-Boot is patched (`u-boot/patches`) to refresh every 3.9 us instead of 7.8 us, because DDR3L needs that from 85 to 95 C case temperature
-and nothing holds the case under 85 C. Refresh then takes 9.1 % of the time instead of 4.5 % (calculated at 648 MHz), so a bandwidth test reads up to about 5 % lower.
+and nothing holds the case under 85 C. Refresh then takes 9.1 % of the time instead of 4.5 % (calculated), so a bandwidth test reads up to about 5 % lower.
 Refresh is also on while the DRAM is trained, so it runs twice as often there: no effect expected, untested.
 
 ## 6. Wi-Fi and Bluetooth (AP6212)
@@ -443,11 +462,11 @@ For the drafts B1a, B1b and V1 to V4 in `docs/fab/COMMON_ROWS.md`, if they are a
   - DC: under all loads, the average over 1 s. Read DDR_VREF and +1V35 (TP6) **at the same time** with the two meters, first at CD14 (ball H1), then at CD15 (ball M8). Divide the pairs, because +1V35 moves with the load. Before that both meters on TP6 must agree within 1 mV.
   - Noise floor: tip and ground both on the GND pad of the capacitor, AC coupled, full bandwidth, all loads, highest and lowest value held for 10 minutes. It must stay under 4 mV on either side, otherwise use a better probe.
   - Noise: the same settings, the same load and again 10 minutes, tip on the DDR_VREF pad. Floor and noise at CD14, then both at CD15, with `memtester 400M` running all the time. Do not use TP9, it hangs on a thin track of its own.
-  - Memory: at 648 MHz, once cold and once after 30 minutes under all loads: `mtest` of section 5 step 1, then `memtester 400M 20` under all loads.
+  - Memory: at 480 MHz, the clock of the recorded image, once cold and once after 30 minutes under all loads: `mtest` of section 5 step 1, then `memtester 400M 20` under all loads.
 - **Pass, DC:** VREF is **0.490 to 0.510** of +1V35 at both capacitors, 0.662 to 0.688 V at 1.35 V. This is tighter than the 3 % of section 1 step 9.
 - **Pass, noise:** highest and lowest value each at most **1.0 %** of +1V35 from the average, **13.5 mV** at 1.35 V, floor included.
 - **Pass, memory:** **0 errors** in both runs.
-- **Stop:** any memory error, noise over the limit, or a VREF average outside 0.490 to 0.510 of +1V35. For the average check RD2, RD3 and leakage at CD14 and CD15 first. Do not order more boards. Repeat at 480 MHz (section 5 step 4) to see whether it depends on the clock. A lower clock is no pass: the drafts then go back to the owner.
+- **Stop:** any memory error, noise over the limit, or a VREF average outside 0.490 to 0.510 of +1V35. For the average check RD2, RD3 and leakage at CD14 and CD15 first. Do not order more boards. Repeat at 408 MHz (section 5 step 4) to see whether it depends on the clock. A lower clock is no pass: the drafts then go back to the owner.
 - **Source:** Samsung K4B4G1646E Rev 1.1, Table 7 p11 (commands) and Table 9 p12 (data), note 3 of each (0.49 to 0.51 VDD, peak noise at most +/-1 % VDD) and section 8.2 p13 (average over about 1 s). The floor of 4 mV, 1 mV between the meters, the 10 minutes and the 20 rounds are our choice. The balls themselves cannot be reached, so the noise at the ball can be higher.
 
 ### 11.15 3.3 V at the header under its whole budget

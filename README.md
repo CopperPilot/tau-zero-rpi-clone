@@ -11,7 +11,7 @@ Values marked **TBF** depend on the final layout. They are *to be filled from th
 |---|---|
 | Board | 65 × 30 mm, 6 copper layers, through vias only, JLCPCB stackup JLC06161H-1080A, nominal 1.6 mm, parts on both sides |
 | SoC | Allwinner H616, four Cortex-A53 cores. The device tree limits the clock to 1008 MHz |
-| Memory | 512 MB DDR3L, 16 bits wide: one Samsung K4B4G1646E-BYMA (4 Gbit, 256M × 16). Design clock 648 MHz (DDR3-1296). Timing on the final copper: TBF |
+| Memory | 512 MB DDR3L, 16 bits wide: one Samsung K4B4G1646E-BYMA (4 Gbit, 256M × 16). Designed for 480 MHz (DDR3-960); calculated, assuming slow output edges of the H616, which are unpublished. Timing on the final copper: TBF |
 | Power | USB-C input with an input eFuse, X-Powers AXP313A PMIC, SY8089 buck for 3.3 V, TPS63802 buck-boost for the regulated 5 V of the ports |
 | Wireless | AMPAK AP6212 module: Wi-Fi 802.11 b/g/n, 2.4 GHz only, and Bluetooth 4.1. Chip antenna on the board, no antenna connector. Radio range and tuning: TBF, then measured |
 | Display | Mini-HDMI. U-Boot shows nothing on it. Linux needs patches that are in our image, never run on this board, see [Software](#software) |

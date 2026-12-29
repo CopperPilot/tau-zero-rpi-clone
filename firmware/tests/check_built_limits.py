@@ -11,7 +11,9 @@ OUT_DIR is the output directory of build.sh. Needs nothing but Python. It confir
   3. in both device trees: the pins of the radio's SDIO port (mmc1) have the pull-ups inside U1 on for CMD and D0 to D3. The board has none (RW1 to RW5
      are gone), and D2 low when the radio starts would switch it to gSPI;
   4. the kernel has the drivers that act on it built in;
-  5. in the machine code of the SPL: the refresh register of the DRAM controller is written once, with at most 3.9 us at the built DRAM clock.
+  5. in the machine code of the SPL: the refresh register of the DRAM controller is written once, with at most 3.9 us at the built DRAM clock;
+  6. in the machine code of the SPL (spl_dram.py): the CAS latency CL and the CAS write latency CWL sent to the DRAM are a pair that its data sheet
+     allows at the built DRAM clock, the controller and the PHY count with the same pair, and the other DRAM timings are long enough.
 It does not run the code. Whether the board really slows down in time is measured on the first board (BRINGUP.md section 11).
 Exit status 0 only if everything is confirmed.
 """
@@ -21,9 +23,17 @@ from pathlib import Path
 import struct
 import sys
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import spl_dram                                                                # noqa: E402  (python3 -I does not add this directory)
+
 CPU_HZ, SLOW_MC, STOP_MC = 1008000000, 70000, 105000
 REFRESH_NS, TRFC_NS = 3900, 260                  # DDR3L from 85 to 95 C case, 4 Gb part (K4B4G1646E Rev 1.1 p44)
 RFSHTMG = 0x047fb000 + 0x64                      # SUNXI_DRAM_CTL0_BASE of the H616, struct sunxi_mctl_ctl_reg
+# K4B4G1646E Rev 1.1 p47, table 51 (DDR3-1866 bin), every pair that is not "Reserved": tCK in ns, from, to (below). Note 4: a reserved pair is not allowed
+CL_CWL = {(5, 5): (3.0, 3.3), (6, 5): (2.5, 3.3), (7, 6): (1.875, 2.5), (8, 6): (1.875, 2.5), (9, 7): (1.5, 1.875), (10, 7): (1.5, 1.875), (11, 8): (1.25, 1.5),
+          (13, 9): (1.071, 1.25)}
+TAA_NS, TAA_DOWN_NS, DOWN_BINNED = 13.91, 13.125, (7, 9, 11)                   # same table, note 12: 13.125 ns for the CL of the slower bins; p4 note 3
+CTL, PHY = spl_dram.CTL, spl_dram.PHY
 KERNEL = ("THERMAL", "THERMAL_OF", "SUN8I_THERMAL", "CPU_THERMAL", "CPU_FREQ_THERMAL", "CPU_FREQ", "CPUFREQ_DT", "ARM_ALLWINNER_SUN50I_CPUFREQ_NVMEM",
           "THERMAL_GOV_STEP_WISE")
 NO_LIMIT = 0xffffffff
@@ -184,6 +194,57 @@ def refresh_problems(code, mhz):
         yield f"refresh lasts {takes:.0f} ns, wanted at least {TRFC_NS}"
 
 
+def dram_problems(code, cfg):
+    """CL and CWL against the data sheet, and every place that must agree with them. The controller runs at half the DRAM clock."""
+    try:
+        regs, modes = spl_dram.settings(code, cfg)
+        mr0, mr2 = modes[0], modes[2]
+        part = lambda offset, low, bits: regs[CTL + offset] >> low & (1 << bits) - 1
+        cl = {2: 5, 4: 6, 6: 7, 8: 8, 10: 9, 12: 10, 14: 11, 1: 12, 3: 13, 5: 14}.get(mr0 >> 3 & 14 | mr0 >> 2 & 1, 0)     # DDR3 MR0: A6 A5 A4 A2, 0 is no CL
+        wr, cwl = (16, 5, 6, 7, 8, 10, 12, 14)[mr0 >> 9 & 7], 5 + (mr2 >> 3 & 7)
+        in_ctl = {"tCL": part(0x108, 16, 6), "tCWL": part(0x108, 24, 6), "read data": part(0x190, 16, 7), "write data": part(0x190, 0, 6)}
+        in_phy = [regs[PHY + r] for r in (0x14, 0x35c, 0x368, 0x374, 0x1c, 0x364, 0x370, 0x37c)]
+        first = regs[CTL + 0xdc] >> 16, regs[CTL + 0xe0] >> 16
+        ticks = {"tWR + write": part(0x100, 24, 7), "tFAW": part(0x100, 16, 6), "tRAS": part(0x100, 0, 6), "tRC": part(0x104, 0, 7), "tRTP": part(0x104, 8, 5),
+                 "write to read": part(0x108, 0, 6), "read to write": part(0x108, 8, 6), "tRCD": part(0x110, 24, 5), "tRRD": part(0x110, 8, 4), "tRP": part(0x110, 0, 5),
+                 "tXS": part(0x120, 0, 7) * 32, "tXSDLL": part(0x120, 8, 7) * 32}
+    except KeyError as exc:
+        yield f"the DRAM settings in the SPL cannot be read: register {exc.args[0]:#x} is not set, or not to a known value"
+        return
+    except (spl_dram.Unreadable, TypeError) as exc:
+        yield f"the DRAM settings in the SPL cannot be read: {exc}"
+        return
+    mhz = int(cfg["CONFIG_DRAM_CLK"])
+    tck = 1000 / mhz
+    print(f"SPL: DRAM at {mhz} MHz (tCK {tck:.3f} ns) with CL{cl}, CWL{cwl}, WR{wr}; tAA {cl * tck:.2f} ns")
+    low, high = CL_CWL.get((cl, cwl), (0, 0))
+    if not high:
+        yield f"CL{cl} with CWL{cwl} is reserved in the DRAM data sheet"
+    elif not low <= tck < high:
+        good = [f"CL{a}/CWL{b}" for (a, b), (lo, hi) in CL_CWL.items() if lo <= tck < hi]
+        yield f"CL{cl} with CWL{cwl} is allowed from {1000 / high:.0f} to {1000 / low:.0f} MHz only, the DRAM runs at {mhz} MHz; allowed there: {' or '.join(good) or 'nothing'}"
+    need = TAA_DOWN_NS if cl in DOWN_BINNED else TAA_NS
+    if cl * tck < need:
+        yield f"tAA {cl * tck:.2f} ns, wanted at least {need}"
+    elif cl * tck < TAA_NS:
+        print(f"note: tAA {cl * tck:.2f} ns is below {TAA_NS} ns, so it needs the down binning to {TAA_DOWN_NS} ns (data sheet p4 note 3)")
+    if first != (mr0, mr2):
+        print(f"note: the controller starts the DRAM with MR0 {first[0]:#x} and MR2 {first[1]:#x}, before the SPL sends {mr0:#x} and {mr2:#x}")
+    if in_ctl != (want := {"tCL": -(-cl // 2), "tCWL": -(-cwl // 2), "read data": cl - 4, "write data": cwl - 4}):
+        yield f"the DRAM controller counts with {in_ctl}, CL{cl} and CWL{cwl} need {want}"
+    if in_phy != [cl] * 4 + [cwl] * 4:
+        yield f"the DRAM PHY counts with {in_phy}, wanted four times {cl} and four times {cwl}"
+    clocks = lambda ns, least=0: max(-(-ns * mhz // 1000), least)              # DRAM clocks for a time. All limits: DDR3-1866 columns of tables 51 and 52, x16
+    wtr, fast = clocks(7.5, 4), TAA_DOWN_NS if cl in DOWN_BINNED else TAA_NS
+    if wr < clocks(15):
+        yield f"MR0 gives a write recovery of {wr * tck:.1f} ns, wanted at least 15"
+    least = {"tWR + write": cwl + 4 + wr, "tFAW": clocks(35), "tRAS": clocks(34), "tRC": clocks(34 + fast), "tRTP": clocks(7.5, 4), "write to read": cwl + 4 + wtr,
+             "read to write": cl + 4 + 2 - cwl, "tRCD": clocks(fast), "tRRD": clocks(6, 4), "tRP": clocks(fast), "tXS": clocks(TRFC_NS + 10, 5), "tXSDLL": 512}
+    for name, value in ticks.items():
+        if 2 * value < least[name]:
+            yield f"{name} is {2 * value} DRAM clocks ({2 * value * tck:.1f} ns), wanted at least {least[name]:.0f}"
+
+
 # ---------------------------------------------------------------- files
 def config(text):
     return dict(line.split("=", 1) for line in text.splitlines() if line.startswith("CONFIG_"))
@@ -219,7 +280,9 @@ def problems(out, sums):
     kernel = config(data["linux.config"].decode())
     if lost := [k for k in KERNEL if kernel.get(f"CONFIG_{k}") != "y"]:
         yield f"not built into the kernel: {', '.join(lost)}"
-    yield from refresh_problems(data[SPL], int(config(data["u-boot.config"].decode()).get("CONFIG_DRAM_CLK", 0)) or 1)
+    uboot = config(data["u-boot.config"].decode())
+    yield from refresh_problems(data[SPL], int(uboot.get("CONFIG_DRAM_CLK", 0)) or 1)
+    yield from dram_problems(data[SPL], uboot)
 
 
 def main():

@@ -109,6 +109,10 @@ defcase "defconfig DCDC3 back to 1100 mV"   's/CONFIG_AXP_DCDC3_VOLT=1360/CONFIG
 defcase "defconfig DCDC3 1350 (no such step)" 's/CONFIG_AXP_DCDC3_VOLT=1360/CONFIG_AXP_DCDC3_VOLT=1350/' "exact AXP313A step"
 defcase "defconfig DRAM not DDR3"           's/CONFIG_SUNXI_DRAM_H616_DDR3_1333=y/CONFIG_SUNXI_DRAM_H616_LPDDR4=y/' "not DDR3"
 defcase "defconfig DRAM training off"        's/CONFIG_DRAM_SUNXI_TPR10=0xf83438/CONFIG_DRAM_SUNXI_TPR10=0x002f0006/' "DRAM training must be fully on"
+defcase "DRAM at 648 MHz with CL13/CWL9 (image of 28 December)" 's/CONFIG_DRAM_CLK=480/CONFIG_DRAM_CLK=648/; /DDR3_CL8/d' "DRAM CL13/CWL9 at 648 MHz"
+defcase "DRAM at 480 MHz with CL13/CWL9"     '/DDR3_CL8/d' "DRAM CL13/CWL9 at 480 MHz"
+defcase "DRAM at 480 MHz with CL9/CWL7"      's/CONFIG_SUNXI_DRAM_H616_DDR3_CL8=y/CONFIG_DRAM_SUNXI_TPR2=0x100/' "DRAM CL9/CWL7 at 480 MHz"
+defcase "DRAM at 648 MHz with CL8/CWL6"      's/CONFIG_DRAM_CLK=480/CONFIG_DRAM_CLK=648/' "DRAM CL8/CWL6 at 648 MHz"
 defcase "U-Boot releases WL_REG_ON itself"   '$a CONFIG_MMC_PWRSEQ=y' "CONFIG_MMC_PWRSEQ"
 
 filecase() { # TIMING|BOOTCMD name sed needle
