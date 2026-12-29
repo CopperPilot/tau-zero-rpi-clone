@@ -58,7 +58,7 @@ def test_a_strip_heated_at_one_end_is_the_fin_of_the_textbook(monkeypatch):
 
 def test_warming_up_follows_the_exponential():
     grid = plain(20, 20)
-    f = Fixed(grid, {"U1": ("F", [(i, 1 / grid.size) for i in range(grid.size)], (-1, -1, -1, -1))}, THIN, package={"U1": (.01, None)})
+    f = Fixed(grid, {"U1": ("F", [(i, 1 / grid.size) for i in range(grid.size)], (0, 0, 20, 20))}, THIN, package={"U1": (.01, None)})
     mass = f.mass(connectors=1.).sum()
     loss = 2 * 400 * Fixed.h
     end = f.of(f.steady({"U1": .5}, 25), "U1") - 25
