@@ -1,5 +1,6 @@
 """Lock down both ends of moved resistors and the routed SD and startup paths."""
 import argparse
+from collections import Counter
 from hashlib import sha256
 from itertools import permutations
 import json
@@ -71,10 +72,10 @@ UNUSED = {"U1.A19", "U1.A20", "U1.B19", "U1.B20", "U1.B21", "U1.G19", "U1.G20", 
           "ED17.4", "ED17.5"}
 # Longest legs in mm, traversed barrels included. Until 29 Dec these were lengths of the 84fc3205 layout. Each now has a requirement, net by net in
 # docs/fab/electrical/BRANCHES.md. Changed ones are drafts there until docs/WAIVERS.md accepts them.
-OUTLINE_MM = 95.   # 65 + 30 mm, two sides of the board: our own stop for a detour. What the sources ask of these nets is NET_PF, and allows more
-RESET_MM = 37.4    # reset net of Kononenko's H616 board, which boots (U1.A16 to its capacitor, pull-up and supervisor)
-STORAGE_MM = 50.8  # Allwinner H616 Hardware Design Guide V1.0 s2.5: 2000 mil for eMMC, the fastest storage bus of U1
-SERIES_MM = 7.62   # the same guide, s2.9: 300 mil from U1 to the resistor in a card clock
+OUTLINE_MM = 95.   # our own cap: 65 + 30 mm, two sides of the board, stops a detour. What the sources ask of these nets is NET_PF, and allows more
+STORAGE_MM = 50.8  # our own cap for SPI NOR, SD and SDIO, 2000 mil. The clock and data track of 50.8 mm take 0.7 ns of the 20 ns of H616 data sheet table 5-11
+SERIES_MM = 7.62   # Allwinner H616 Hardware Design Guide V1.0 s2.9: 300 mil from U1 to the resistor in a card clock
+SDIO_OFF_MM = 12.7 # data and CMD of the radio against its clock: 500 mil, the guide's figure for the card on the same controller. Aim 1.27 mm (s2.10)
 THROUGH = {("U1.D1", "R38.2"): "U61.1", ("U1.F19", "RH13.2"): "Q4.1"}
 # REA v380 resolves the eFuse enable polygon lands. Keep all
 # three contacts on each flex signal in the refill and length checks.
@@ -97,10 +98,16 @@ ROUTES = [
     ("Q4.1", "RH13.2", OUTLINE_MM), ("U1.G18", "RH15.1", OUTLINE_MM), ("U1.G18", "RH3.1", OUTLINE_MM), ("RH15.1", "RH3.1", OUTLINE_MM),
     ("U1.G17", "RH6.1", OUTLINE_MM), ("U7.9", "Q2.1", OUTLINE_MM), ("Q2.1", "RP3.2", OUTLINE_MM), ("Q2.3", "U4.A1", OUTLINE_MM),
     ("Q2.3", "R44.1", OUTLINE_MM), ("R44.1", "U4.A1", OUTLINE_MM), ("TF1.9", "CC2.1", OUTLINE_MM), ("U2.14", "J1.18", OUTLINE_MM),
-    ("U2.14", "ED17.1", OUTLINE_MM), ("U2.14", "CP13.1", OUTLINE_MM), ("U2.14", "CP14.1", OUTLINE_MM), ("U1.D16", "R8.2", OUTLINE_MM),
+    ("U2.14", "ED17.1", OUTLINE_MM), ("U1.D16", "R8.2", OUTLINE_MM),
     ("R8.1", "DP40.8", OUTLINE_MM), ("U1.B17", "RS9.2", OUTLINE_MM), ("U1.B17", "TP1.1", OUTLINE_MM), ("RS9.2", "TP1.1", OUTLINE_MM),
-    # Reset
-    ("U2.13", "RS1.2", RESET_MM), ("RS1.1", "CS3.1", RESET_MM), ("U1.A16", "RS1.1", RESET_MM), ("U1.A16", "RS7.2", RESET_MM),
+    # The rest of the header and J1 signals, in no list before 29 Dec. USB2 and USB3 are in the profile of the pairs
+    ("U1.E6", "DP40.3", OUTLINE_MM), ("U1.E6", "RC5.2", OUTLINE_MM), ("U1.D15", "R9.2", OUTLINE_MM), ("R9.1", "DP40.10", OUTLINE_MM),
+    ("U1.B15", "DP40.11", OUTLINE_MM), ("U1.C15", "DP40.13", OUTLINE_MM), ("U1.H1", "DP40.18", OUTLINE_MM), ("U1.C13", "DP40.21", OUTLINE_MM),
+    ("U1.C14", "DP40.23", OUTLINE_MM), ("U1.K5", "DP40.33", OUTLINE_MM), ("U1.G6", "DP40.35", OUTLINE_MM), ("U1.G2", "DP40.36", OUTLINE_MM),
+    ("U1.G5", "DP40.38", OUTLINE_MM), ("U1.H2", "J1.15", OUTLINE_MM), ("U1.B13", "J1.17", OUTLINE_MM),
+    # Reset: the lengths of Kononenko's H616 board, which boots. U1 to the series resistor 37.4, to the pull-up 11.1, resistor to capacitor 30.8 mm.
+    # It has 4.2 mm from the resistor to the PMIC, so the 7 mm stay
+    ("U2.13", "RS1.2", 7.), ("RS1.1", "CS3.1", 30.8), ("U1.A16", "RS1.1", 37.4), ("U1.A16", "RS7.2", 11.1),
     # SPI NOR, SD card and SDIO
     ("U1.B1", "U61.6", STORAGE_MM), ("U1.C1", "U61.5", STORAGE_MM), ("U1.D1", "U61.1", STORAGE_MM), ("U1.D2", "U61.2", STORAGE_MM),
     ("U1.D1", "R38.2", STORAGE_MM), ("U61.1", "R38.2", STORAGE_MM), ("TF1.7", "U1.J3", STORAGE_MM), ("TF1.8", "U1.J2", STORAGE_MM),
@@ -114,6 +121,8 @@ ROUTES = [
     # Places: a clamp, capacitor or resistor belongs beside its pin, and no source gives a wider distance. These are the old values
     ("C43.1", "U1.D7", 10.), ("J1.3", "ED15.1", 8.5), ("J1.4", "ED15.2", 8.5), ("ED17.1", "J1.18", 12.), ("TF1.7", "ED9.1", 5.),
     ("TF1.8", "ED9.2", 7.), ("TF1.1", "ED9.4", 8.), ("TF1.2", "ED9.5", 6.), ("TF1.4", "CC5.1", 2.5), ("D2.1", "TF1.11", 2.5), ("D1.2", "R4.2", 3.5),
+    # The filter of the PMIC key input
+    ("U2.14", "CP13.1", 19.), ("U2.14", "CP14.1", 21.5),
     ("U61.2", "R23.2", 2.), ("U1.L15", "RD5.1", 2.8), ("U1.K1", "RS4.2", 3.5), ("U1.A16", "CS3.1", 8.),
 ]
 # Supply ends of pull-ups and of a write-protect pin. They carry under 1 mA and may take it from a plane. Only the joint is required
@@ -125,10 +134,15 @@ NET_PF = {
     **dict.fromkeys(["U1.B5", "U1.B7", "U1.C5", "U1.C6", "U1.C7", "R33.1"], 30.),                            # SDIO
     **dict.fromkeys(["U1.B1", "U1.C1", "U1.D1", "U1.D2"], 25.),                                              # SPI NOR
     **dict.fromkeys(["U1.A4", "U1.B4", "U1.B3", "U1.C4", "U1.A2", "U1.B8", "U1.A8"], 30.),                   # radio UART and control
-    **dict.fromkeys(["U1.H4", "U1.H5", "U1.G4", "U1.D5", "U1.L5", "U1.B14", "U1.A12", "U1.B12", "U1.F2", "U1.L6", "U1.K6", "U1.A14", "U1.E5",
-                     "U1.E4", "U1.D4", "U1.K4", "U1.C2", "R8.1", "U1.D16"], 15.),                            # header and J1
+    # Header and J1, named by the contact, so a change of the U1 ball keeps the limit
+    **dict.fromkeys([f"DP40.{n}" for n in (3, 5, 7, 8, 10, 11, 12, 13, 15, 16, 18, 19, 21, 22, 23, 24, 26, 27, 28, 29, 31, 32, 33, 35, 36, 37, 38, 40)], 15.),
+    **dict.fromkeys(["J1.15", "J1.16", "J1.17", "U1.D16", "U1.D15"], 15.),
     **dict.fromkeys(["U1.C18", "U1.B18"], 146.), "U1.F19": 100., "U1.G17": 200.,                             # PMIC I2C, DDC behind Q4, CEC
 }
+# Nets with a clock beside them. All their track together, stubs included, stays within STORAGE_MM
+CLOCKED = {"U1.K3", "U1.J3", "U1.J2", "U1.L3", "U1.L2", "RS4.1", "U1.B5", "U1.B7", "U1.C5", "U1.C6", "U1.C7", "R33.1", "U1.B1", "U1.C1", "U1.D1", "U1.D2"}
+SDIO_CLOCK = ["U1.A6-R33.2", "R33.1-UW1.17"]
+SDIO_DATA = ["U1.B5-UW1.19", "U1.B7-UW1.15", "U1.C5-UW1.14", "U1.C6-UW1.18", "U1.C7-UW1.16"]
 
 
 def near(pads):
@@ -142,13 +156,54 @@ def near(pads):
     return rows
 
 
-def capacitance(board, pins):
+def track_mm(copper, net):
+    return sum(dist(t.a, t.b) for t in copper.tracks if t.net == net)
+
+
+def capacitance(copper, pins):
     """All track and vias on a net, so no branch or stub is left out. An empty net passes here: the refill check and its legs fail it."""
     rows = {}
     for pin, limit in NET_PF.items():
         net = pins[pin]
-        pf = PF_PER_MM * sum(dist(s.a, s.b) for s in board.segs if s.net == net) + PF_PER_VIA * sum(v.net == net for v in board.vias)
+        pf = PF_PER_MM * track_mm(copper, net) + PF_PER_VIA * sum(v.net == net for v in copper.vias)
         rows[pin] = dict(net=net, pf=round(pf, 2), max_pf=limit, passed=pf <= limit)
+    return rows
+
+
+def track_totals(copper, pins):
+    """All track of each signal net against one length, which finds a stub on a line whose own legs are short.
+
+    A net with two contacts has no use for more track than its leg may have. The others share OUTLINE_MM or, with a clock, STORAGE_MM.
+    """
+    clocked, contacts, legs = {pins[p] for p in CLOCKED}, Counter(pins.values()), {}
+    for a, _, limit in [*ROUTES, *((*pair, mm) for pair, mm in SIGNAL_PATHS.items())]:
+        if pins[a] not in RAILS:
+            legs[pins[a]] = max(limit, legs.get(pins[a], 0))
+    rows = {}
+    for net, leg in legs.items():
+        limit = STORAGE_MM if net in clocked else leg if contacts[net] == 2 else OUTLINE_MM
+        mm = track_mm(copper, net)
+        rows[net] = dict(mm=round(mm, 2), max_mm=limit, passed=mm <= limit)
+    return rows
+
+
+def unlisted(pins):
+    """Signals from U1 to the header or J1 that no list here covers. The USB pairs have their own profile."""
+    ends, seen = {}, {pins.get(p) for p in [*NET_PF, *(a for a, _, _ in ROUTES), *(a for a, _ in SIGNAL_PATHS)]}
+    for pin, net in pins.items():
+        ends.setdefault(net, set()).add(pin.split(".")[0])
+    return sorted(net for net, refs in ends.items() if net and "U1" in refs and refs & {"DP40", "J1"}
+                  and net not in seen and net not in RAILS and net not in {"USB2_DP", "USB2_DM", "USB3_DP", "USB3_DM"})
+
+
+def sdio_match(lengths):
+    """Each data line and CMD of the radio against its clock, which runs through R33. An open leg cannot pass."""
+    clock = [lengths[leg].get("mm") for leg in SDIO_CLOCK]
+    rows = {}
+    for leg in SDIO_DATA:
+        mm = lengths[leg].get("mm")
+        off = None if mm is None or None in clock else round(mm - sum(clock), 2)
+        rows[leg] = dict(off_mm=off, max_mm=SDIO_OFF_MM, aim_mm=1.27, passed=off is not None and abs(off) <= SDIO_OFF_MM)
     return rows
 
 
@@ -215,14 +270,19 @@ def inspect(path=BOARD):
     complete = (report["stable"] and len(report["connections"]) == len(pairs)
                 and all(row["connected"] for row in report["connections"]))
     placed = near(copper.pads)
-    loads = capacitance(board, pins)
+    loads, totals, match = capacitance(copper, pins), track_totals(copper, pins), sdio_match(lengths)
     failures = [f"{' to '.join(row['pads'])} on {pins[row['pads'][0]]} is not connected" for row in report["connections"] if not row["connected"]]
     failures += [f"{name} on {pins[name.split('-')[0]]}: " + (f"length {row['mm']:.2f} mm, at most {row['max_mm']:g}" if row.get("mm") else row.get("error", "no path"))
                  for name, row in lengths.items() if not row["passed"]]
     failures += [f"{what}: capacitor over {NEAR_MM:g} mm away" for what, row in placed.items() if not row["passed"]]
     failures += [f"copper of {row['net']} {row['pf']} pF, at most {row['max_pf']:g}" for row in loads.values() if not row["passed"]]
-    return dict(failures=failures, board_sha256=sha256(path.read_bytes()).hexdigest(), refill=report, routes=lengths, near=placed, nets=loads,
-                passed=complete and all(row["passed"] for row in [*placed.values(), *loads.values()]) and measured_paths["passed"] and all(row["passed"] for row in lengths.values()))
+    failures += [f"all track of {net} {row['mm']:.2f} mm, at most {row['max_mm']:g}" for net, row in totals.items() if not row["passed"]]
+    failures += [f"SDIO {leg}: " + ("not measured against the clock" if row["off_mm"] is None else f"{row['off_mm']:+.2f} mm off the clock, at most {row['max_mm']:g}")
+                 for leg, row in match.items() if not row["passed"]]
+    missing = unlisted(pins)
+    failures += [f"{net} reaches the header or J1 and has no limit" for net in missing]
+    return dict(failures=failures, board_sha256=sha256(path.read_bytes()).hexdigest(), refill=report, routes=lengths, near=placed, nets=loads, tracks=totals, sdio=match,
+                passed=complete and not missing and all(row["passed"] for row in [*placed.values(), *loads.values(), *totals.values(), *match.values()]) and measured_paths["passed"] and all(row["passed"] for row in lengths.values()))
 
 
 if __name__ == "__main__":

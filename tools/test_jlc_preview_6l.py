@@ -137,3 +137,12 @@ def test_a_cpl_that_does_not_follow_the_rule_is_refused():
         rows[at].angle = rows[at].kicad
         assert [e.split(":")[0] for e in jp.wrong_angles(rows)] == [rows[at].ref]
     assert len(list(jp.wrong_angles([part("U10", "Top", "C2870458", 0, 0)]))) == 1
+
+
+def test_the_table_of_the_parts_without_a_mark_follows_the_rule():
+    text = (jp.ROOT / "docs/fab/jlc-orientation.md").read_text()
+    rows = [line.strip("| ").split(" | ") for line in text.splitlines() if line[:4] in ("| M ", "| D ")]
+    assert {(r[0], ref) for r in rows for ref in r[1].split(", ")} == {(b, ref) for b in "MD" for ref in ("TF1", "DP40", "HDMI1", *(f"ED{n}" for n in range(20, 28)))}
+    for _, _, code, face, k, best, off, other, _ in rows:
+        assert jlc_angles.cpl_angle(int(k), face, code) == int(best) and float(off) < .02 < .2 < float(other)
+    assert "docs/fab/jlc-orientation.md" in jlc_angles.__doc__
