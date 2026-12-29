@@ -51,27 +51,12 @@ The Chameleon has the same rails, so the factory order that starts it starts our
 | DCDC3 between 1.45 and 1.74 V | None under 1.575 V, stress without immediate damage above | TP6 |
 | DCDC1 outside 0.81-0.99 V, or an output off | Board does not boot | TP3-TP8 |
 | Order of VDD18_DRAM, VCC_DRAM, VCC_IO, VCC_PLL and SYS | Leakage between 1.8 and 3.3 V domains, or no start | Scope on TP4, TP5, TP6, TP8 at plug-in |
-| No start at plug-in | Needs a short touch of TP13 to GND, about 1 s, at each start. Over 6 s switches the PMIC off | Rails stay at 0 V |
+| No start at plug-in | Accepted by the owner, 29 Dec: a short touch of TP13 to GND, about 1 s, at each plug-in. Over 6 s switches the PMIC off | Rails stay at 0 V |
 
-## A start pulse on PWRON, on paper
-Asked on 29 Dec: can a small change start the PMIC at each plug-in, whatever its factory setting? **Not guaranteed: two numbers are not published.** Nothing is changed in the schematic.
+## A start pulse on PWRON: not needed
+**Closed by the owner's decision of 29 Dec:** no circuit change. If the board does not start by itself, he accepts a touch of TP13 at each plug-in. The test is BRINGUP.md 11.18.
 
-- **PWRON low is a start source in every setting in which the pin is PWRON.** X p15 marks VIN and IRQ as "can be customised", the key not. But the pin itself is an option, EN or PWRON, "PWRON by default" (X p15).
-- **Not published:** how long it must be low (ONLEVEL); the pull-up inside the pin, its value, tolerance and supply; the switching level of PWRON; the tolerance of the 6 s (REG1EH); whether a pin that is low from the start counts, or only one that falls. Related X-Powers parts let ONLEVEL be 128 ms, 1, 2 or 3 s (Linux, `axp20x-pek.c`). That is no value for this part.
-- **A larger CP14 cannot be shown to work.** The pulse is about 0.7 x R x C for a switching level of half the supply (assumed), and R is not known:
-
-| C | R 10k | R 100k | R 1M |
-|---|---|---|---|
-| 100 nF, today | 0.7 ms | 7 ms | 70 ms |
-| 22 uF | 0.15 s | 1.5 s | **15 s, over 6 s: the PMIC switches off** |
-
-  With R open over a factor of 100, no value stays between 128 ms and 6 s. After a quick unplug and replug the capacitor is still charged, and nothing published says how fast it empties: there may be no pulse at all. A pull-up of our own does not help, it lies in parallel with the unknown one and X gives no voltage for it.
-- **Best circuit found: a supervisor.** TPS3808G33DBVR (C43698, SOT-23-6, 15700 at JLC on 29 Dec, 0.79 USD), supply and SENSE on +5V, open-drain output on PWRON, 470 nF at CT, 100 nF at its supply ([TI SBVS050](https://www.ti.com/lit/ds/symlink/tps3808.pdf)).
-  - Pulse: 0.62 to 1.44 s at 180 nF (p7), so 1.6 to 3.8 s at 470 nF by the formula on p11, 1.4 to 4.2 s with a 10 % capacitor. Under 6 s, with 1.8 s to spare for the unknown tolerance.
-  - It counts from 3.07 V on +5V, so a rise of 5 to 26 ms does not matter. +5V has to fall through 3.07 V before the PMIC goes off at 2.6 V (X p16), so each loss of +5V that switches it off gives a new full pulse, a quick replug too. +5V of at most 5.89 V is inside its 6.5 V (p5).
-  - **It covers an ONLEVEL of up to 1.4 s, not 2 or 3 s.** No capacitor covers 3 s and stays under 6 s: the delay spreads by a factor of 2.3, 2.8 with the capacitor, and only 2 is there.
-  - Risks: three more parts and their area; if the VIN source is on, PWRON stays low for up to 4.2 s after the start, which X allows; if the pin is set as EN, the board starts 1.4 to 4.2 s late, and only if something pulls the pin up; a PMIC that switches off for another reason (DCDC under 85 %, heat) gets no pulse. The button of J1.18 goes on working.
-- **Advice:** measure first (BRINGUP.md 11.2). Its reading of REG00H and one touch of TP13 of known length answer what X leaves open. Fit the supervisor only if the board does not start.
+Short result of the study on paper: no circuit can be guaranteed, because X-Powers publishes neither how long PWRON must be low nor the pull-up inside the pin. A larger CP14 cannot be shown to work and could hold PWRON low for over 6 s, which switches the PMIC off.
 
 ## First-article procedure
 1. Assemble the boards. Power the first with no SD card and a blank NOR, and measure TP6 with a scope from switch-on. Expected: about 0.9 V. A value from 0.8 to 1.45 V is safe.

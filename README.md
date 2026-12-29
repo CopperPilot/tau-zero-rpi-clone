@@ -36,6 +36,8 @@ Values marked **TBF** depend on the final layout. They are *to be filled from th
 **Supply:** a USB-C supply rated 5.1 V and 3 A, which must hold **at least 4.845 V at the TYPEC1 plug under load** (up to 2.3 A). A 5.0 V supply works if it holds that
 voltage. Use a short cable with thick conductors. The board cannot tell a weak supply from a strong one: with a weak one it resets under load.
 
+**Starting:** the board should start by itself as soon as you plug in the supply. That is expected, because similar boards do it, but **not yet tested** on this one. If nothing happens: use a wire to touch test pad **TP13 to a GND pad for about 1 second, then let go**. You may have to do this at each plug-in. Never hold it for 6 seconds or more and never connect TP13 to GND permanently: that switches the board off.
+
 **The board can NOT be powered through the 40-pin header.** This differs from a Raspberry Pi. The 5 V pins of the header and of J1 are outputs only.
 
 **Do not use HATs or accessories that feed 5 V into the board** (UPS, battery, PoE, powered hubs without back-feed protection). They do not start the board, and they push current into its USB and HDMI supply. Above 6 V parts can be damaged.
