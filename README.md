@@ -87,7 +87,7 @@ shuts down at 105 °C, and refreshes the memory every 3.9 µs, which DDR3L needs
 | 1.68 W, four busy cores | at most 126 °C/W, any small stick-on one | at most 24 °C/W |
 | 2.21 W, with radio and HDMI | at most 39 °C/W | at most 9 °C/W: needs a fan |
 
-Check the height first: in the present layouts the H616 is on the back of the board, together with the memory chip.
+The H616 is on the front of the board, beside the memory chip. The 40-pin header on the same side is 8.5 mm high.
 
 **Conditions calculated above a limit**, without a heatsink. Limits: 105 °C at the SoC (shutdown), 95 °C at the case of the memory chip.
 
@@ -116,7 +116,7 @@ would connect our 5 V to its ground. Use only accessories wired to this table.
 | 5 | USB2 D− | 13 | GND | 21 | GND |
 | 6 | USB2 D+ | 14 | LRADC (1.8 V analog input) | 22 | GND |
 | 7 | GND | 15 | PC15 | 23 | **5 V out** |
-| 8 | GND | 16 | PC1 (may change: TBF) | 24 | GND |
+| 8 | GND | 16 | PC1 | 24 | GND |
 
 Each contact is rated 0.4 A. Logic level of PC15, PC1 and PH10 is 3.3 V. Contact side, cable type and the pin 1 mark on the board: TBF. Check pin 1 before you plug in a cable.
 
@@ -148,7 +148,7 @@ software overlays do not apply. All signals are 3.3 V, none tolerates 5 V.
 | PH4 † | 37 | 38 | PI4 |
 | GND | 39 | 40 | PI3 |
 
-† This signal may still change place for the routing: TBF. The header has no I²S master clock, no digital microphone clock and no UART4 RTS
+† Chosen for the routing, so another board may have it elsewhere. The header has no I²S master clock, no digital microphone clock and no UART4 RTS
 ([what the pin swap removed](firmware/BRINGUP.md#pin-swap-on-the-header-and-j1)).
 
 ## Software
@@ -166,7 +166,7 @@ software overlays do not apply. All signals are 3.3 V, none tolerates 5 V.
 
 | Path | What |
 |---|---|
-| [`hardware/`](hardware/) | KiCad 10 project. The schematic is current. **The board file is an older, unfinished layout that does not match the schematic**, until the final one replaces it: TBF |
+| [`hardware/`](hardware/) | KiCad 10 project. The schematic is current. The board file is a rehearsal of the leading layout: it matches the schematic, but 12 connections are open and errors are left. **Do not make it.** The final one replaces it: TBF |
 | [`firmware/`](firmware/) | Boot image sources, build script, pin check against the schematic, bring-up procedure |
 | [`fab/`](fab/) | **Files of the earlier ten-layer LPDDR4 board. Do not order from them.** Production files of this board: TBF |
 | [`docs/rescope/CHECKLIST.md`](docs/rescope/CHECKLIST.md) | What must be proven before an order, how, and its state |
