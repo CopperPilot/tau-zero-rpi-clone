@@ -1,4 +1,4 @@
-"""C53 and C54 must sit at the SoC: a short way in copper to a ball, longer to the inductor, and their own GND via."""
+"""Bulk capacitors of the SoC: a short way in copper to a ball, longer to the inductor, their own GND via, and enough of them."""
 import json
 from types import SimpleNamespace
 
@@ -89,12 +89,26 @@ def test_a_missing_part_or_a_wrong_net_fails():
     assert problems(b)
 
 
-def test_the_two_parts_of_this_board():
+def test_the_sum_at_the_soc_counts_and_not_the_name(monkeypatch):
+    """C53 may go to the inductor when another part takes its place. A part that is far, or at the inductor, does not count."""
+    monkeypatch.setattr(bp, "RAILS", {NET: ("LP2.2", 28.6)})
+    def ask(x, small=20):
+        extra = (pad("CP7", "1", NET, 4., 0), pad("CP7", "2", "GND", 4., 1.6))
+        b = board(x, ground=((x, 2.6), (4., 2.6)), extra=extra)
+        sums, _, out, bad = bp.at_soc(b, WHOLE, {"C53": 22., "CP7": small})
+        return sums[NET][0], set(out), bad
+    assert ask(2.) == (42., set(), [])
+    assert ask(11.)[:2] == (20., {"C53"}) and "C53 22 uF" in ask(11.)[2][0]
+    assert ask(11., 30.) == (30., {"C53"}, [])
+    assert not ask(2., None)[1] and ask(2., None)[2]
+
+
+def test_the_rails_of_this_board():
     from rescope.make_critical import ROOT, STEM, Design
     net = Design(ROOT / f"hardware/{STEM}.kicad_sch").net
-    assert set(bp.PARTS) == {"C53", "C54"}
-    for ref, (rail, inductor) in bp.PARTS.items():
-        assert net[f"{ref}.1"] == net[inductor] == rail and net[f"{ref}.2"] == "GND"
+    assert set(bp.RAILS) == {"+0V9_VDD_CPU", "+0V9_VDD_SYS"}
+    assert all(net[inductor] == rail for rail, (inductor, _) in bp.RAILS.items())
+    assert [round(v, 1) for _, v in bp.RAILS.values()] == [28.6, 48.4]
 
 
 def test_c54_gives_what_the_guide_leaves_to_it():

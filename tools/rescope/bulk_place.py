@@ -1,8 +1,10 @@
-"""Where C53 (VDD_CPU) and C54 (VDD_SYS) sit: at the SoC, not at the PMIC.
+"""The bulk capacitance of VDD_CPU and VDD_SYS stands at the SoC, not at the PMIC, whatever the parts are called.
 
     PYTHONPATH=<rea-hardware>/src python tools/rescope/bulk_place.py [board.kicad_pcb]
 
 Allwinner's guide (p9) wants this capacitance "close to the pins" and gives no distance. MAX_BALL_MM and MAX_VIA_MM are our own choice.
+Counted is every capacitor of the rail that passes check(): near a ball, nearer to it than to the inductor, with a GND via of its own. Together they
+must reach the nominal value that the guide draws at the SoC. The capacitors at the inductor belong to the converter: converter_caps.py.
 Distances run from land centre to land centre through the copper of the net (lands, tracks, refilled pours), from layer to layer only at
 vias, whose height is not counted. They are measured on a grid and may read up to 3 % long.
 """
@@ -16,7 +18,8 @@ from shapely import LineString, Point, contains_xy, unary_union
 
 ROOT = Path(__file__).resolve().parents[2]
 BOARD = ROOT / "hardware/tau-zero-rpi-clone.kicad_pcb"
-PARTS = {"C53": ("+0V9_VDD_CPU", "LP2.2"), "C54": ("+0V9_VDD_SYS", "LP1.2")}
+# rail: (land of its inductor, nominal uF at the SoC, H616 guide V1.0 p9 as in docs/fab/electrical/TABLES.md 2b)
+RAILS = {"+0V9_VDD_CPU": ("LP2.2", 22 + 3 * 2.2), "+0V9_VDD_SYS": ("LP1.2", 2 * 22 + 2 * 2.2)}
 MAX_BALL_MM, MAX_VIA_MM = 5.0, 1.0
 SOC, GRID, REACH = "U1", .05, 25.
 STEPS = [(i, j, math.hypot(i, j) * GRID) for i in range(-2, 3) for j in range(-2, 3) if math.gcd(i, j) == 1]
@@ -88,7 +91,7 @@ def ground_via(board, shapes, land):
     return min(out, default=None)
 
 
-def check(board, fills, parts=PARTS):
+def check(board, fills, parts):
     """(measured rows, problems)."""
     pads, rows, bad = {f"{p.ref}.{p.num}": p for p in board.pads}, {}, []
     for ref, (net, inductor) in parts.items():
@@ -112,14 +115,35 @@ def check(board, fills, parts=PARTS):
     return rows, bad
 
 
+def at_soc(board, fills, uF):
+    """({rail: (uF counted, uF asked)}, rows of check(), {capacitor: why it does not count}, problems). uF: {capacitor: nominal value}."""
+    sums, rows, out, bad = {}, {}, {}, []
+    for net, (inductor, asked) in RAILS.items():
+        grounded = {p.ref for p in board.pads if p.net == "GND"}
+        parts = {p.ref: (net, inductor) for p in board.pads if p.net == net and p.ref in grounded and uF.get(p.ref)}
+        measured, wrong = check(board, fills, parts)
+        rows |= measured
+        why = {ref: "; ".join(w.partition(": ")[2] for w in wrong if w.startswith(f"{ref}:")) for ref in parts}
+        out |= {ref: text for ref, text in why.items() if text}
+        have = sum(uF[ref] for ref in parts if not why[ref])
+        sums[net] = have, asked
+        if have < asked - 1e-9:
+            bad.append(f"{net}: {have:.4g} uF at {SOC}, at least {asked:.4g} asked (H616 guide p9). Not counted: "
+                       + (", ".join(f"{ref} {uF[ref]:g} uF ({out[ref]})" for ref in parts if why[ref]) or "none"))
+    return sums, rows, out, bad
+
+
 def main():
-    from rea_hardware import routing
+    from rea_hardware import decap, routing
     cli = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     cli.add_argument("pcb", nargs="?", type=Path, default=BOARD)
     pcb = cli.parse_args().pcb
-    rows, bad = check(routing.load(pcb, pcb.with_suffix(".kicad_pro")), routing.filled_zones(pcb))
+    values = {ref: decap.microfarads(text) for ref, text in decap.values(pcb).items()}
+    sums, rows, out, bad = at_soc(routing.load(pcb, pcb.with_suffix(".kicad_pro")), routing.filled_zones(pcb), values)
+    for net, (have, asked) in sums.items():
+        print(f"{net}: {have:.4g} uF at {SOC}, {asked:.4g} asked")
     for ref, row in rows.items():
-        print(ref, ", ".join(f"{k} {v:.2f}" if isinstance(v, float) else f"{k} {v}" for k, v in row.items()))
+        print(ref, ", ".join(f"{k} {v:.2f}" if isinstance(v, float) else f"{k} {v}" for k, v in row.items()) + (f". Not counted: {out[ref]}" if ref in out else ""))
     for line in bad:
         print("ERROR", line)
     raise SystemExit(bool(bad))

@@ -223,16 +223,18 @@ Straight line from the pad to the ball, as the gate measures. The same five line
 | DRAFT B17b | `decoupling.C54.ball_mm` (47 uF, VDD_SYS) | 3 | `5` | 4.1 | SoC | as B17a |
 | DRAFT B17c | `decoupling.CS6.ball_mm` (10 uF, VDD_SYS) | 3 | `5` | 3.0 (just over 3) | SoC | as B17a |
 | DRAFT B17d | `decoupling.CP10.ball_mm` (10 uF, +1V35) | 3 | `12` | 9.0 | PMIC, output of LP3 | X p26: 10 uF at least at the output. X p28: near the inductor, not near the SoC. 12 mm is the bulk limit of `board.decoupling` |
-| **no draft** | CP7 (10 uF, VDD_CPU) | 3 | - | 6.0 | neither, see below | **Move it to LP2.2** |
+| **no draft** | CP7 (10 uF, VDD_CPU) | 3 | - | 6.0 | neither, see below | **One of CP7 and C53 goes to LP2.2, see below** |
 
 - **Reference** (Kononenko-K H616_DDR3, same function): every 10 uF capacitor of these rails stands at its inductor, 1.5 to 1.9 mm away and **26 to 37 mm from the nearest ball**. At the SoC it has only 2.2 uF parts, at 0.4 to 2.1 mm.
   So the reference supports B17d. For B17a to B17c it shows only that a board starts without any capacitor over 2.2 uF near the SoC.
 - **What this does not show:** `pdn.py` on h8 says NOT PROVABLE for CPU, SYS and DRAM. At a load step of the whole maximum in 100 ns VDD_CPU holds 1.72 of 1.8 A even with a regulator of 300 kHz, VDD_SYS its 1.6 A only from 300 kHz on.
   Those steps are upper bounds, no published figures. These rows do not close checklist 03.07. The load steps are measured in BRINGUP.md.
 - **Fault, not a row: VDD_CPU has no capacitor at the output of its converter.** X p28 wants the output capacitor near the inductor, X p26 at least 10 uF, guide p9 22 uF at the DCDC. The nearest one to LP2.2 is CP8, 18.0 mm away in a straight line.
-  VDD_SYS has CP4 at 0.8 mm, +1V35 CP15 (1 uF) and CP10 (10 uF) at about 2.6 and 4.5 mm. The table 2b of TABLES.md says PASS for the total value only.
-  **CP7 within 3 mm of LP2.2 cures both:** the gate then counts it as the converter's own. The SoC keeps C53, CP8 and CS4, 42 uF nominal. The guide asks 28.6 uF there.
-- **CP10:** within 3 mm of LP3.2 (now 4.5) the gate would drop it as well, and B17d would not be needed.
+  VDD_SYS has CP4 at 0.8 mm, +1V35 CP15 (1 uF) and CP10 (10 uF) at about 2.6 and 4.5 mm. `tools/rescope/converter_caps.py` finds it now (checklist R4.12), and table 2b of TABLES.md no longer passes on the total.
+  **Ordered for h10: C53 (22 uF, the value of the guide) to LP2.2 and CP7 into its place at the SoC.** The SoC then keeps CP7, CP8 and CS4, 30 uF nominal; the guide asks 28.6 uF there. Second choice: CP7 alone to LP2.2, the SoC keeps 42 uF.
+  With the first, B17a falls away: C53 is the converter's own part, and CP7 needs a row only if it ends over 3 mm from its ball. The final board decides which name the row gets.
+- **CP10** is to move within 3 mm of LP3.2 on h10 (now 4.5 straight, 4.97 through the copper). Then the gate drops it as well. **B17d stands only if CP10 cannot move**, and then `converter_caps.py` fails too.
+- **GND vias:** a capacitor counts only with a GND via within 1.0 mm. On h9 CW23, CW24, C48, CP6 and CP9 have none. CW23 or CW24 must get one.
 - **Not covered by these rows:** guide p9 asks 10 uF for the DRAM rail at the SoC. The nearest 10 uF there is CP10 at 9.0 mm; nearer are CD5 (1 uF, 2.7 mm) and CD9 (100 nF, 2.0 mm). The reference has none there either.
 
 **Not drafts, but corrections:**

@@ -1,5 +1,4 @@
 """Each switching converter has its output capacitance at the inductor and its input capacitance at the chip."""
-from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
@@ -26,12 +25,12 @@ def design(rows, parts=None):
     return cc.Netlist(nets, base | (parts or {}))
 
 
-def board(cap_x=8., via=True):
+def board(cap_x=8., via=.5):
     def pad(ref, num, net, x, y):
         return Pad(ref, num, net, x, y, .5, .5, 0, "rect", "smd", ["B.Cu"])
     pads = [pad("U2", "18", SW, 0, 0), pad("LP1", "1", SW, 4, 0), pad("LP1", "2", OUT, 6, 0), pad("CP4", "1", OUT, cap_x, 0), pad("CP4", "2", "GND", cap_x, 2),
             pad("U2", "17", IN, 0, -5), pad("CP6", "1", IN, 1.5, -5), pad("CP6", "2", "GND", 1.5, -3)]
-    vias = [Via("GND", cap_x, 2.5, .35, .15)] * via + [Via("GND", 1.5, -2.5, .35, .15)]
+    vias = [Via("GND", cap_x, 2 + via, .35, .15)] * bool(via) + [Via("GND", 1.5, -2.5, .35, .15)]
     return SimpleNamespace(pads=pads, tracks=[], vias=vias, copper=LAYERS, span=lambda v: LAYERS)
 
 
@@ -45,13 +44,14 @@ def problems(b, d=None, fills=FILLS):
 def test_a_capacitor_at_the_inductor_passes():
     rows, bad = cc.check(board(), FILLS, design(pins()), {})
     assert not bad
-    assert {(r["converter"], r["side"], r["at"]) for r in rows} == {("LP1 of U2", "out", "LP1.2"), ("LP1 of U2", "in", "U2.17")}
+    assert {(r["converter"], r["side"], r["at"]) for r in rows} == {("LP1 of U2", "out", "LP1.2"), ("U2", "in", "U2.17")}
     assert rows[0]["near"] == [("CP4", pytest.approx(2, rel=.03), 10.)]
 
 
 def test_a_far_capacitor_a_small_one_and_one_without_a_via_fail():
     assert any("LP1.2" in p and "CP4" in p for p in problems(board(cap_x=30.)))
-    assert problems(board(via=False))
+    assert problems(board(via=0)) and any("0.95" not in p and "via 1.05 mm" in p for p in problems(board(via=1.05), fills=[*FILLS[:2], ("B.Cu", "GND", box(-1, 1.5, 40, 4), ""), FILLS[3]]))
+    assert not problems(board(via=.95))
     assert problems(board(), design(pins(), {"CP4": ("1uF", "x")}))
 
 
