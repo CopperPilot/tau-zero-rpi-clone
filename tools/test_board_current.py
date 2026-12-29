@@ -5,6 +5,7 @@ from pathlib import Path
 import pytest
 from rea_hardware import kicad, routing
 from rea_hardware.gates import GateResult, critical, mlcc, protection
+from rescope import five_volt
 from rescope.make_critical import ROOT, STEM
 
 PCB = Path(ROOT) / f"hardware/{STEM}.kicad_pcb"
@@ -74,3 +75,8 @@ def test_shared_supply_timing_uses_fitted_divider():
         out = critical.divider.interval(u3, load, no_drop, no_drop)
         assert (out["min_V"], out["max_V"]) == pytest.approx((3.236, 3.401), abs=.001)  # with bias current and 60 K
         assert load.limits_V[0] < out["min_V"] < out["max_V"] < load.limits_V[1]
+        assert out["max_V"] <= five_volt.BUCK_V + .0005 and out["min_V"] < five_volt.BUCK_NOMINAL_V < out["max_V"]  # the 5 V budget counts the same +3V3
+    # The least copper to the radio: at most 6.1 mV from U3 to UW1.9 and back, or its reserve is gone and board.critical fails
+    radio = u3.loads["Radio VBAT"]
+    low = critical.divider.interval(u3, radio, no_drop, no_drop)["min_V"]
+    assert radio.reserve_mV == 30 and 1000 * (low - radio.limits_V[0]) - radio.reserve_mV == pytest.approx(6.1, abs=.1)

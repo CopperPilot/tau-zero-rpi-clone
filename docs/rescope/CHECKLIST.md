@@ -215,7 +215,7 @@ Moved here by owner decision 4 of 28 Dec. These do not block R1 to R8. Each link
   - Proof: [BRINGUP.md 11.9](../../firmware/BRINGUP.md#119-antenna-matching-and-channel-13), from [TABLES.md](../fab/electrical/TABLES.md) section 8 row 12, reading written down | Who: owner | Today: **needs the first board**
 - [ ] R9.11 (H) RESET at least 8 ms after the last rail, AVCC before VDD_SYS.
   - Proof: [BRINGUP.md 11.10](../../firmware/BRINGUP.md#1110-reset-delay-and-avcc-order), from [TABLES.md](../fab/electrical/TABLES.md) section 8 row 15, reading written down | Who: owner | Today: **needs the first board**
-- [ ] R9.12 (H) Input current under 2.29 A, +5V at least 4.64, 4.77 and 4.90 V at 4.845, 5.0 and 5.1 V at the plug, U2 case at most 105 C, U8 case at most 120 C. Efficiency: PMIC and U3 together at least 77 % at full load, U3 alone at least 85 % at 0.74 A.
+- [ ] R9.12 (H) Input current under 2.29 A, +5V at least 4.64, 4.77 and 4.90 V at 4.845, 5.0 and 5.1 V at the plug, U2 case at most 105 C, U8 case at most 120 C. Efficiency: PMIC and U3 together at least 77 % at full load, U3 alone at least 86 % at 0.74 A.
   - Proof: [BRINGUP.md 11.11](../../firmware/BRINGUP.md#1111-input-current-5v-heat-of-u2-and-u8), from [TABLES.md](../fab/electrical/TABLES.md) section 8 row 16, and section 8 row 20, reading written down | Who: owner | Today: **needs the first board**
 - [ ] R9.13 (H) Voltage spikes at U8 pins 10 and 6: -0.3 to 6.0 V (waivers 19 and 20).
   - Proof: [BRINGUP.md 11.1](../../firmware/BRINGUP.md#111-voltage-spikes-at-u8), from owner decision 1, reading written down | Who: owner | Today: **needs the first board**
