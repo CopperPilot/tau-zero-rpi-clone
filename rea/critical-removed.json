@@ -259,5 +259,11 @@
    "land_part.RW4",
    "land_part.RW5"
   ]
+ },
+ {
+  "reason": "TF1 is ordered as C597971, DM3AT-SF-PEJM5(40), 29 Dec 2026: the same Hirose socket with the same body under another part code. Its body has a row under the new code.",
+  "names": [
+   "assembly_body.C114218"
+  ]
  }
 ]

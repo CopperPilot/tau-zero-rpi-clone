@@ -3845,7 +3845,7 @@
  "land_part.TF1": {
   "value": [
    "Hirose DM3AT-SF-PEJM5",
-   "C114218"
+   "C597971"
   ],
   "sense": "equal"
  },
@@ -7068,7 +7068,7 @@
   "sense": "equal"
  },
  "package_keepouts.TF1": {
-  "value": "76cfabb06724a032",
+  "value": "8d5635a7d7e30c60",
   "sense": "equal"
  },
  "pins.UD1": {
@@ -7220,7 +7220,7 @@
  },
  "pins.TF1": {
   "value": [
-   "C114218",
+   "C597971",
    "4d28b26589a5d74a"
   ],
   "sense": "equal"
@@ -9048,6 +9048,18 @@
  },
  "plane_paths.CS13_1V8.CS13.1": {
   "value": "U1.J12",
+  "sense": "equal"
+ },
+ "assembly_body.C597971": {
+  "value": [
+   "connector",
+   [
+    -6.85,
+    -8.15,
+    7.0,
+    9.0
+   ]
+  ],
   "sense": "equal"
  }
 }

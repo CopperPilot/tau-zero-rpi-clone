@@ -565,7 +565,7 @@ board:
     tolerance_mm: 2.0
     feature: F_TF_SLOT
     mates: +x
-    mates_source: Hirose DM3AT-SF-PEJM5 datasheet (LCSC C114218)
+    mates_source: Hirose DM3AT-SF-PEJM5(40) datasheet (LCSC C597971)
   - ref: J1
     role: 24-Pin 0.5mm FPC Connector
     side: top
@@ -838,10 +838,10 @@ bom:
 - refs:
   - TF1
   role: MicroSD Push-Push Card Slot
-  mpn: DM3AT-SF-PEJM5
-  lcsc: C114218
+  mpn: DM3AT-SF-PEJM5(40)
+  lcsc: C597971
   footprint: lcsc:SD-SMD_DM3AT-SF-PEJM5
-  description: Hirose DM3AT-SF-PEJM5 MicroSD push-push card connector
+  description: Hirose DM3AT-SF-PEJM5(40) MicroSD push-push card connector
 - refs:
   - J1
   role: 24-Pin 0.5mm Pitch FPC Connector
