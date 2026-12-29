@@ -9,7 +9,7 @@
     0.95
   ],
   "board_edge": {
-    "source": "Johanson 2450AT07A0100001T Rev 4.1 p2 and p3 test board: pads 2 and 3 (GND) lie next to the board edge, centres 0.55 mm from it, pads 1 and 4 (feed) 1.15 mm. Pads 1 and 2 face the 4.0 mm side of the clearance, pads 3 and 4 the feed line side.",
+    "source": "Johanson 2450AT07A0100001T Rev 4.1 p2 and p3 test board: pads 2 and 3 (GND) lie next to the board edge, centres 0.65 mm from it, pads 1 and 4 (feed) 1.25 mm. Ours stand 0.1 mm nearer, 0.55 and 1.15 mm (ground_mm, feed_mm). Pads 1 and 2 face the 4.0 mm side of the clearance, pads 3 and 4 the feed line side.",
     "line_mm": [
       -0.85,
       -4.05,
@@ -51,14 +51,14 @@
   },
   "launch_mm": {
     "GND": [
-      -0.46,
-      -0.35,
+      -0.55,
+      -4.05,
       -0.14,
       0.95
     ],
     "/Wi-Fi BT AP6212/ANT_FEED": [
       0.138,
-      -0.35,
+      -0.55,
       1.08,
       0.95
     ]
@@ -86,5 +86,31 @@
     ],
     "minimum_mm": 0.15,
     "review_mm": 0.5
+  },
+  "loop": {
+    "source": "Johanson 2450AT07A0100001T Rev 4.1 p3 (legacy sheet p2) and Abracon AANI-CH-0070 p5. A ground strip runs along the board edge across the whole clear area. A 0.1 mm slit from the edge separates pins 2 and 3: pin 3 joins the ground on the feed side, pin 2 only the long strip, so the antenna is in series in the loop. The feed is a patch under pins 4 and 1, 1.5 x 0.7 mm (Johanson), 0.3 mm from the strip. Strips are 0.7 mm (Johanson) and 0.5 mm wide (Abracon) and end 0.1 mm from the edge or at it; ours are at least 0.4 mm, because our copper ends 0.3 mm from the edge. Two vias and their reach are our choice: both makers draw a via fence.",
+    "pins": {
+      "strip": "2",
+      "near": "3"
+    },
+    "slit_mm": [
+      -0.85,
+      -0.05,
+      -0.15,
+      0.05
+    ],
+    "strip_from_mm": -0.3,
+    "strip_width_mm": 0.4,
+    "strip_vias": 2,
+    "near_vias": 1,
+    "via_reach_mm": 1.0,
+    "patch_mm": [
+      0.15,
+      -0.55,
+      0.85,
+      0.95
+    ],
+    "patch_corner_mm": 0.15,
+    "gap_mm": 0.3
   }
 }
