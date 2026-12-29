@@ -25,7 +25,7 @@ Run the commands from the repository root with the Python of rea-hardware and `P
 
 ## R1 Process and rules (REA pipeline)
 - [~] R1.01 [JLC06161H-3313 selected and matched](process-v332/process_after.json). Order-specific acceptance remains at R8.
-  - Proof: `grep material hardware/tau-zero-rpi-clone.kicad_pcb`; [quote page](../fab/jlc-check-2026-12-28/README.md) | Who: any agent | Today: **waiting for the layout** (the stackup is now **JLC06101H-1080B**, published at https://jlcpcb.com/impedance with thickness 1.0 mm, read 29 Dec. The quote page of 28 Dec was for 1.6 mm. `tools/rescope/set_stackup.py` writes it into a 1080A board)
+  - Proof: `grep material hardware/tau-zero-rpi-clone.kicad_pcb`; [quote page](../fab/jlc-check-2026-12-28/README.md) | Who: any agent | Today: **waiting for the layout** (the stackup is now **JLC06101H-1080B**, published at https://jlcpcb.com/impedance with thickness 1.0 mm, read 29 Dec. The quote page of 28 Dec was for 1.6 mm. The script set_stackup.py writes it into a 1080A board)
 - [x] R1.02 [REA jlc-6l-std](https://github.com/CopperPilot/rea-hardware/pull/195) active, POFV through-only, no array bores on lands.
   - Proof: `rea/spec.yaml`, profile jlc-6l-std | Who: any agent | Today: **proven**
 - [~] R1.03 [Minimum track, drill and annular ring checked](process-v332/process_after.json). [Zero nominal drill-to-track gaps below 0.200 mm](pwm1-v384/drill-gap.json). [159 gaps below 0.201 mm](pwm1-v384/sensitivity-drill.json). Reconcile registration, spacing and mask rules with live findings.

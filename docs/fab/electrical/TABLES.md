@@ -680,4 +680,4 @@ For 1.0 mm it gives about **1550 at 1000 microstrain/s, 1230 at 5000 and 1090 at
 
 - The same force strains the 1.0 mm board 2.3 to 2.6 times as much. The yardstick rises by 1.27 only.
 - Only bending up and down is calculated, not a sideways moment. Real corners of a BGA see more than the mean of a 1 mm cell; the parts on the board make it stiffer.
-- **Spacer:** 16 x 6 mm, the middle 16 mm of the header row, from the board edge inwards. On the back of h4 the parts beside it, on the SoC's side, are CP7 (0.4 mm away), RS4 (1.1 mm) and CD10 (1.9 mm), and at its two ends R19 and RC3 (0.6 mm). Only the header's legs are inside. Check it again on the final layout.
+- **Spacer:** 16 x 6 mm, the middle 16 mm of the header row, from the board edge inwards. On the back of h4 the parts beside it, on the SoC's side, are CP7 (0.4 mm away), RS4 and RC5 (1.1 mm) and CD10 (1.9 mm), and at its two ends R19 and RC3 (0.6 mm). Only the header's legs are inside. Check it again on the final layout.
