@@ -184,7 +184,7 @@ def test_capacitors_stay_next_to_the_pin_they_serve():
     at = {f"{p.ref}.{p.num}": p for p in real}
     spots = {cap: pin for pins, caps in NEAR.values() for pin, cap in zip(pins, caps, strict=True)}
     assert set(spots) == {"CS16.1", "CS17.1", "CS18.1", "CS19.1", "C44.1", "C52.1", "CE1.1", "CW27.1",
-                          "C55.1", "C56.1", "C57.1", "CS13.1", "CS20.1", "C58.1", "C59.1", "ED16.1"}
+                          "C55.1", "C56.1", "C57.1", "CS13.1", "CS21.1", "C58.1", "C59.1", "ED16.1"}
 
     def failed(places):
         named = ((p, places.get(f"{p.ref}.{p.num}")) for p in real)
@@ -235,7 +235,7 @@ def test_parts_that_the_makers_drawings_ask_for(tmp_path):
     nets = {f"{n.get('ref')}.{n.get('pin')}": net.get("name") for net in tree.iter("net") for n in net.iter("node")}
     codes = {c.get("ref"): next((f.text for f in c.iter("field") if f.get("name") == "LCSC"), None) for c in tree.iter("comp")}
     # 10 uF as CP10; 100 nF 50 V, the plug can bring more than the 16 V of the other 100 nF; 10 uF 10 V; the 5 V clamp of HDMI_5V
-    for ref, code, pin in (("CS20", "C15525", "U1.L11"), ("C58", "C307331", "U6.5"), ("C59", "C315248", "U6.6"), ("ED16", "C2905641", "SW1.1")):
+    for ref, code, pin in (("CS21", "C15525", "U1.L11"), ("C58", "C307331", "U6.5"), ("C59", "C315248", "U6.6"), ("ED16", "C2905641", "SW1.1")):
         assert codes.get(ref) == code, ref
         assert nets[f"{ref}.1"] == nets[pin] and nets[f"{ref}.2"] == "GND"
         assert ((pin,), (f"{ref}.1",)) in NEAR.values()

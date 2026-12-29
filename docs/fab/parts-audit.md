@@ -60,7 +60,7 @@ Stock figures come from the public LCSC product API and the public JLCPCB parts 
 | D17 | C22624 | B5819WS | Schottky / SOD-323 | PASS conditional (J309841) | JCET B5817WS-5819WS Rev E p1, p3 | Bar is the cathode. The datasheet has no pad numbers, so bar-to-pad mapping relies on the KiCad K=1 convention. VRRM 40 V, 1 A. | Datasheet side CLOSED: JCET B5819WS Rev E p3 top view: "+" left, "-" right, black bar at the RIGHT end at rotation 0 (cathode). Fp pad 1 (K, HDMI_CEC) is LEFT, so at rotation 0 the bar would sit on pad 2 (anode net): the part must go on rotated 180 deg from the datasheet drawing. C22624 is NOT in the project pad map, so no rotation check exists for it. Fp has no silkscreen polarity mark. Preview must settle it. |
 | ED2, ED3, ED4, ED13, ED14 | C2443373 | PESD24VF1BLYL | TVS / SOD-882 | PASS (J455628) | Nexperia PESD24VF1BL 14 Feb 2014 p2, Fig 9 p10 | Bidirectional, VRWM 24 V. | N/A: bidirectional, two pins interchangeable. |
 | ED7, ED9, ED10, ED15, ED17 | C907837 | RCLAMP0524P | TVS array / DFN2510-10 | PASS (J326134) | Tech Public RCLAMP0524P p1, p5 | Pins 3 and 8 share a centre pad. Moisture level 3. | PASS. Datasheet drawing: pins 1-5 along the bottom left to right, 6-10 along the top right to left, GND centre; fp identical orientation (pin 1 (-1.0,+0.44) bottom-left). View is unlabelled but a mirror only swaps equivalent clamp channels (1<->5, 2<->4), so it cannot change function. |
-| ED8 | C2905641 | AZ5825-01F | TVS / DFN1006-2 | PASS-note (J15919) | Tech Public AZ5825-01F p1, p4 | Pads smaller than suggested (overall 1.04 vs 1.30). Bidirectional. | N/A: bidirectional single line. |
+| ED8, ED16 | C2905641 | AZ5825-01F | TVS / DFN1006-2 | PASS-note (J15919) | Tech Public AZ5825-01F p1, p4 | Pads smaller than suggested (overall 1.04 vs 1.30). Bidirectional. ED16 (30 Dec) on RESET, 1.8 V: stand-off 5 V, 27 pF. | N/A: bidirectional single line. |
 | ED11, ED12 | C117562 | RClamp0502A | TVS / SOT-666 | - (changed 29 Dec) | Semtech RClamp0502A 06/28/2008 p1, p5, p7 | Pin 1 is the datasheet view rotated 180 deg. JLCPCB's drawing is a quarter turn off, see jlc_angles.py. | PASS. p1 "Top View": pin 1 top-left, 1-3 down the left, 6-4 down the right, GND pin 2, Vcc pin 5, as the ST part before. Fp is that rotated 180 deg: 1 (+0.8,+0.5), 2 (+0.8,0), 3 (+0.8,-0.5), 4 (-0.8,-0.5), 5 (-0.8,0), 6 (-0.8,+0.5). **Land: ST's, not Semtech's.** Semtech p7, "for reference purposes only": 0.85 x 0.30 mm, pitch 0.50, gap 0.60, overall 2.30 mm; ours 0.99 x 0.30, 0.50, 0.62, 2.60 mm. The leads (overall 1.55 to 1.70 mm, foot 0.10 to 0.30, width 0.15 to 0.30) stand wholly on both. |
 | ED20-ED27 | C970028 (field `LCSC Part`) | TPESD0P2RF-02LS | TVS / DFN0603-2 | PASS (J154 L150) | Tech Public TPESD0P2RF-02LS p1, p4 | On HDMI TMDS lines HTX0-2 and HTXC, pin 1 signal, pin 2 GND. VRWM 5 V, Cj 0.2 typ / 0.25 max pF. Low stock, see the stock table. | N/A: bidirectional. |
 | L2 (changed 28 Dec) | C24383011 | AOTA-B252010S1R5MT | inductor / tau_zero:L_Abracon_AOTA-B252010S | PASS (J856) | Abracon AOTA-B252010S data sheet | 1.5 uH, Isat 3.7 A, Irms 3.6 A, DCR 42 mohm max. Body 1.0 mm high. Pads 1.0x2.0 at +-0.9, the recommended land. | N/A: two-terminal. |
@@ -91,8 +91,9 @@ Pins of two-terminal parts are trivially numbered 1/2. Lands were compared only 
 | CS9,CS10 | C326573 | CC0201KRX5R5BB474 | 470nF | lcsc:C_0201_0603Metric | MATCH (LCSC record: Capacitance=470nF; Temperature Coefficient=X5R; Tolerance=±10%; Voltag) | NOT VERIFIED vs maker land pattern | 75064 |  |
 | CW20,CW21 | C541209 | CC0201JRNPO9BN240 | 24pF | lcsc:C_0201_0603Metric | MATCH (LCSC record: Capacitance=24pF; Temperature Coefficient=NP0; Tolerance=±5%; Voltage ) | NOT VERIFIED vs maker land pattern | 7262 | xtal load for YW1 (CL 16 pF per HSX321S p1): 24p+stray, plausible, not measured |
 | C12,C42,CC2,CC4-CC6,CC8,CD6-CD15,CH1,CP14,CP27,CS5,CS13,CS15-CS19,CU7,CW24,CW26 | C85923 | GRM033C71C104KE14D | 100nF | lcsc:C_Murata_GRM033_KE14 | MATCH (LCSC record: Capacitance=100nF; Temperature Coefficient=X7S; Tolerance=±10%; Voltag) | NOT VERIFIED vs maker land pattern | 1405135 | 16 V ok on all nets (max 5 V) |
-| C11,C16,C17,CC1,CD1,CP2-CP5,CP7,CP8,CP10,CS4,CS6 | C15525 | CL05A106MQ5NUNC | 10uF | lcsc:C_0402_1005Metric_C15525 | MATCH (LCSC record: 10uF X5R 6.3 V) | NOT VERIFIED vs maker land pattern | see stock table | rails below 4 V only |
-| CC7, CH2, CU4, C50 (changed/new) | C315248 | CL05A106MP5NUNC | 10uF | lcsc:C_0402_1005Metric_C15525 | PASS: Samsung CL05A106MP5NUNC spec sheet p1: 0402, X5R, 10 uF +-20%, rated 10 V, 1.0x0.5x0.5 mm (+-0.2), terminal 0.25 +-0.10 | NOT VERIFIED vs maker land pattern | 526632 | CC7, CU4, C50 on +5V1 (U8 out), CH2 on HDMI_5V: 50 to 54% of rating, no longer the 79% warning. The DC-bias curve is in `tools/rescope/make_critical.py` (the 6.3 V part lost about 76%). |
+| C11,C16,C17,CC1,CD1,CP2-CP5,CP7,CP8,CP10,CS4,CS6,CS21 | C15525 | CL05A106MQ5NUNC | 10uF | lcsc:C_0402_1005Metric_C15525 | MATCH (LCSC record: 10uF X5R 6.3 V) | NOT VERIFIED vs maker land pattern | see stock table | rails below 4 V only |
+| CC7, CH2, CU4, C50, C59 (changed/new) | C315248 | CL05A106MP5NUNC | 10uF | lcsc:C_0402_1005Metric_C15525 | PASS: Samsung CL05A106MP5NUNC spec sheet p1: 0402, X5R, 10 uF +-20%, rated 10 V, 1.0x0.5x0.5 mm (+-0.2), terminal 0.25 +-0.10 | NOT VERIFIED vs maker land pattern | 526632 | CC7, CU4, C50 on +5V1 (U8 out), CH2 on HDMI_5V, C59 on +5V at the output of U6 (30 Dec, 5.36 V at most): 50 to 54% of rating, no longer the 79% warning. The DC-bias curve is in `tools/rescope/make_critical.py` (the 6.3 V part lost about 76%). |
+| C58 (new 30 Dec) | C307331 | CL05B104KB54PNC | 100nF | lcsc:C_0402_1005Metric_C15525 | MATCH (LCSC record: 100nF X7R 50 V) | Land of the 10 uF parts: 0.07 mm wider than Samsung's table for 1005 ±0.05 (CL05A106MQ5NUNC p33), gap and length inside | see stock table | TYPEC1_VBUS at the input pin of U6. TI asks for twice the input voltage (SLVSFC9C p60 to 62); the other 100 nF part is 16 V |
 | CW22 | C368809 | CL05A475KP5NRNC | 4.7uF | lcsc:C_Samsung_CL05_015 | MATCH (LCSC record: Capacitance=4.7uF; Temperature Coefficient=X5R; Tolerance=±10%; Voltag) | NOT VERIFIED vs maker land pattern | 1309765 |  |
 | C5,C40,C44 | C96446 | CL10A106MA8NRNC | 10uF | lcsc:C_0603_1608Metric_C96446 | MATCH (LCSC record: Capacitance=10uF; Temperature Coefficient=X5R; Tolerance=±20%; Voltage) | NOT VERIFIED vs maker land pattern | 4838924 | 25 V on 5 V ok |
 | C41,C43,C53,CW25 | C59461 | CL10A226MQ8NRNC | 22uF | lcsc:C_0603_1608Metric | MATCH (LCSC record: Capacitance=22uF; Temperature Coefficient=X5R; Tolerance=±20%; Voltage) | NOT VERIFIED vs maker land pattern | 3361570 | 6.3 V on +3V3 ok (52%), C53 on VDD_CPU |
@@ -191,7 +192,7 @@ Quantity: 5 boards plus a spare allowance chosen by this audit: +20 for 0201/040
 | C5187495 | SY8089AAC | U3 | 1 | 7 | 7654 | 7480 | extended | ok |
 | C852211 | RT0201BRD0710KL | R41, R51 | 2 | 30 | 33150 | 21700 | extended | ok |
 | C295780 | RC0201FR-0718KL | RH15 | 1 | 25 | 29878 | 29800 | extended | ok |
-| C2905641 | AZ5825-01F | ED8 | 1 | 7 | 11816 | 11800 | extended | ok |
+| C2905641 | AZ5825-01F | ED8, ED16 | 2 | 12 | 11816 | 11800 | extended | ok |
 | C274346 | RC0201FR-07150KL | RS8 | 1 | 25 | 42634 | 32500 | extended | ok |
 | C273283 | RC0201FR-0727KL | R52, RH7, RW10 | 3 | 35 | 60714 | 60600 | extended | ok |
 | C3662799 | TPS259470ARPWR | U6 | 1 | 7 | 13516 | 13518 | extended | ok |
@@ -216,7 +217,7 @@ Quantity: 5 boards plus a spare allowance chosen by this audit: +20 for 0201/040
 | C76932 | GRM033R60J224ME15D | CS8 | 1 | 25 | 277706 | 267700 | extended | ok |
 | C155737 | RC0201FR-071K5L | R45, R54, R55 | 3 | 35 | 361156 | 267100 | extended | ok |
 | C907837 | RCLAMP0524P | ED10..ED9 (5) | 5 | 27 | 326645 | 319720 | extended | ok |
-| C315248 | CL05A106MP5NUNC | C50, CC7, CH2, CU4 | 4 | 40 | 526632 | 283240 | extended | ok |
+| C315248 | CL05A106MP5NUNC | C50, C59, CC7, CH2, CU4 | 5 | 45 | 526632 | 283240 | extended | ok |
 | C106224 | RC0201FR-07100KL | R15..RW21 (9) | 9 | 65 | 816743 | 493900 | extended | ok |
 | C165948 | TYPE-C-31-M-12 | TYPEC1, TYPEC2 | 2 | 12 | 172584 | 150310 | extended | ok |
 | C86295 | CL10A226MP8NUNE | C45..CW23 (9) | 9 | 55 | 609060 | 166290 | extended | ok |
@@ -232,7 +233,8 @@ Quantity: 5 boards plus a spare allowance chosen by this audit: +20 for 0201/040
 | C22624 | B5819WS | D17 | 1 | 7 | 305135 | 294700 | extended | ok |
 | C106227 | RC0201FR-070RL | R10 | 1 | 25 | 1108994 | 748800 | extended | ok |
 | C368809 | CL05A475KP5NRNC | CW22 | 1 | 25 | 1294384 | 855900 | extended | ok |
-| C15525 | CL05A106MQ5NUNC | C11..CS6 (14) | 14 | 90 | 5652559 | 961200 | basic | ok |
+| C307331 | CL05B104KB54PNC | C58 | 1 | 25 | 24407198 | 4641700 | basic | ok |
+| C15525 | CL05A106MQ5NUNC | C11..CS6 (15) | 15 | 95 | 5652559 | 961200 | basic | ok |
 | C130723 | NCD0402G1 | D2 | 1 | 7 | 455252 | 431440 | extended | ok |
 | C295786 | RC0201FR-071ML | RS3 | 1 | 25 | 1819827 | 1727000 | extended | ok |
 | C138135 | RC0201FR-074K7L | R42, RH12, RP4 | 3 | 35 | 3982562 | 3664400 | extended | ok |
@@ -364,6 +366,7 @@ Public LCSC-hosted URLs, as returned by the LCSC product API on 2026-12-28. Revi
 | C295785 | RC0201FR-071K8L | YAGEO | https://datasheet.lcsc.com/datasheet/pdf/b426be3ce22c6de3e0c3a2248e49159e.pdf |
 | C295786 | RC0201FR-071ML | YAGEO | https://datasheet.lcsc.com/datasheet/pdf/b426be3ce22c6de3e0c3a2248e49159e.pdf |
 | C295802 | RC0201FR-07470RL | YAGEO | https://datasheet.lcsc.com/datasheet/pdf/b426be3ce22c6de3e0c3a2248e49159e.pdf |
+| C307331 | CL05B104KB54PNC | Samsung Electro-Mechanics | https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf |
 | C315248 | CL05A106MP5NUNC | Samsung Electro-Mechanics | https://datasheet.lcsc.com/datasheet/pdf/c508c8c9fb74608de8f27609d6b601ea.pdf |
 | C3230039 | TPS22950YBHR | Texas Instruments | https://datasheet.lcsc.com/datasheet/pdf/eb871c8af28c95869f3839e6a7db8572.pdf |
 | C326573 | CC0201KRX5R5BB474 | YAGEO | https://datasheet.lcsc.com/datasheet/pdf/5b3aae1e7925073bc9bd92db48d7aba2.pdf |

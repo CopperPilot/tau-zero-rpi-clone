@@ -570,6 +570,34 @@
       "spacing_class": "0603",
       "source": "Murata GRM188R60J476ME15-01A p2, 1.6 +/-0.2 x 0.8 +/-0.2 mm"
     },
+    "C58": {
+      "lcsc": "C307331",
+      "minimum_gap_mm": 0.2,
+      "size_mm": [
+        1.0,
+        0.5
+      ],
+      "max_size_mm": [
+        1.05,
+        0.55
+      ],
+      "spacing_class": "0402",
+      "source": "Samsung MLCC catalogue, structure and dimensions, 0402 with thickness code 5: 1.00 +/-0.05 x 0.50 +/-0.05 mm"
+    },
+    "C59": {
+      "lcsc": "C315248",
+      "minimum_gap_mm": 0.2,
+      "size_mm": [
+        1.0,
+        0.5
+      ],
+      "max_size_mm": [
+        1.2,
+        0.7
+      ],
+      "spacing_class": "0402",
+      "source": "Samsung CL05A106MP5NUNC product page, 1.00 +/-0.20 x 0.50 +/-0.20 mm"
+    },
     "CC1": {
       "lcsc": "C15525",
       "size_mm": [
@@ -1223,6 +1251,20 @@
       "minimum_gap_mm": 0.2,
       "source": "Murata GRM033C71C104KE14-01A pp.1,25, reflow \u00b10.03 mm row",
       "spacing_class": "0201"
+    },
+    "CS21": {
+      "lcsc": "C15525",
+      "size_mm": [
+        1.0,
+        0.5
+      ],
+      "max_size_mm": [
+        1.2,
+        0.7
+      ],
+      "minimum_gap_mm": 0.2,
+      "source": "Samsung CL05A106MQ5NUNC p33, reflow \u00b10.20 mm",
+      "spacing_class": "0402"
     },
     "CS4": {
       "lcsc": "C15525",
@@ -2941,6 +2983,7 @@
       "RS7.2": "Net-(U1C-~{RESET})",
       "CS3.1": "Net-(U1C-~{RESET})",
       "SW1.1": "Net-(U1C-~{RESET})",
+      "ED16.1": "Net-(U1C-~{RESET})",
       "U1.B11": "/Allwinner H616 SoC Core, 24MHz Clock & SPI0 NOR Boot Flash/DXIN",
       "XS1.1": "/Allwinner H616 SoC Core, 24MHz Clock & SPI0 NOR Boot Flash/DXIN"
     },
@@ -4914,6 +4957,7 @@
         "C16": "C15525",
         "C17": "C15525",
         "C50": "C315248",
+        "C59": "C315248",
         "CC1": "C15525",
         "CC7": "C315248",
         "CD1": "C15525",
@@ -4925,10 +4969,46 @@
         "CP5": "C15525",
         "CP7": "C15525",
         "CP8": "C15525",
+        "CS21": "C15525",
         "CS4": "C15525",
         "CS6": "C15525",
         "CU4": "C315248"
       }
+    },
+    "Samsung CL05 005 on the 10 uF land": {
+      "source": "Land of the 10 uF parts, for a CL05 body of 1.00 \u00b10.05 x 0.50 \u00b10.05 mm. Samsung's reflow table (CL05A106MQ5NUNC p33, 1005 \u00b10.05) asks gap 0.36 to 0.44, length 0.49 to 0.57, width 0.51 to 0.59 mm. Gap 0.425 and length 0.535 are inside, the width of 0.66 is 0.07 mm over it",
+      "sha256": "af768783712071dd7108c21fa94233bb31d22df14c1945bb806f97d5d5dfad73",
+      "basis": "engineering choice",
+      "lands": {
+        "1": {
+          "at": [
+            -0.48,
+            0
+          ],
+          "size": [
+            0.535,
+            0.66
+          ],
+          "shape": "roundrect",
+          "corner_ratio": 0.25
+        },
+        "2": {
+          "at": [
+            0.48,
+            0
+          ],
+          "size": [
+            0.535,
+            0.66
+          ],
+          "shape": "roundrect",
+          "corner_ratio": 0.25
+        }
+      },
+      "parts": {
+        "C58": "C307331"
+      },
+      "bottom_refs": "any"
     },
     "Samsung CL10 020 10u": {
       "basis": "recommendation",

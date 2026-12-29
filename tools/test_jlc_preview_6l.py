@@ -25,8 +25,8 @@ def parts():
 def test_every_part_with_a_direction_is_listed(parts):
     found, cpl = parts
     refs = {p.ref for p in found}
-    assert {"U1", "UD1", "UW1", "U61", "D1", "D2", "D17", "ED8", "HDMI1", "J1", "TYPEC1", "XS1", "YW1", "Y3", "ANT1"} <= refs
-    assert {p.ref for p in found if p.pads == 2} == {"CP26", "D1", "D2", "D17", "ED8", *(f"ED{n}" for n in range(20, 28))}
+    assert {"U1", "UD1", "UW1", "U61", "D1", "D2", "D17", "ED8", "ED16", "HDMI1", "J1", "TYPEC1", "XS1", "YW1", "Y3", "ANT1"} <= refs
+    assert {p.ref for p in found if p.pads == 2} == {"CP26", "D1", "D2", "D17", "ED8", "ED16", *(f"ED{n}" for n in range(20, 28))}
     assert next(p for p in found if p.ref == "CP26").name == "+"
     left = {r["Designator"] for r in cpl} - refs
     names = jp.pin_names(PCB.with_suffix(".kicad_sch"))
