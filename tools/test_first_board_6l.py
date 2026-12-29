@@ -8,13 +8,13 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 TABLES, BRINGUP, CHECKLIST, README, WAIVERS = ((ROOT / p).read_text() for p in (
     "docs/fab/electrical/TABLES.md", "firmware/BRINGUP.md", "docs/rescope/CHECKLIST.md", "README.md", "docs/WAIVERS.md"))
-# docs/BRIEF.md, owner decision 4 of 28 Dec and 6 of 29 Dec: these rows and no other
+# docs/BRIEF.md, owner decision 4 of 28 Dec, 6 of 29 Dec and "Added later on 29 Dec": these rows and no other
 MOVED = {"2": "11.2", "3": "11.3", "6a": "11.4", "8": "11.5", "8a": "11.6", "9": "11.7", "11": "11.8", "12": "11.9", "15": "11.10", "16": "11.11",
-         "19": "11.2", "20": "11.11", "21": "11.13"}
+         "19": "11.2", "20": "11.11", "21": "11.13", "22": "11.18"}
 ACCEPTED = {"6": "2.8 V", "13": "not required", "18": "README"}      # decisions 3, 4 and 5 of 29 Dec
 STEPS = {**MOVED, "U8 spikes": "11.1", "DDR_VREF": "11.14", "3.3 V at the header": "11.15", "SDIO pull-ups": "11.16", "poweroff": "11.17"}
 MARK = "**R9, first board**"
-NUMBER = r"\d+(\.\d+)? ?(V|mV|A|ppm|C|dB|ms|kOhm|errors)\b|\d ?%"
+NUMBER = r"\d+(\.\d+)? ?(V|mV|A|ppm|C|dB|ms|kOhm|errors|plug-ins)\b|\d ?%"
 
 
 def heading(step):
@@ -153,7 +153,7 @@ def test_nothing_waits_for_the_owner_and_the_step_for_c54_is_linked():
 
 def test_what_the_owner_did_not_name_stays_open():
     """His answers close only the points named (docs/BRIEF.md, end)."""
-    for item, words in {"R4.04": "copper of the final layout", "R4.05": "final copper", "R4.08": "Automatic power-on", "R4.10": "keep-out of the AP6212"}.items():
+    for item, words in {"R4.04": "copper of the final layout", "R4.05": "final copper", "R4.08": "AVCC off while the PMIC is off", "R4.10": "keep-out of the AP6212"}.items():
         line = re.search(rf"^- \[ \] {re.escape(item)} .*\n  - Proof: .*$", CHECKLIST, re.M)[0]
         assert words in line and re.search(r"\*\*(waiting for the layout|missing[^*]*)\*\*", line), item
 
@@ -176,6 +176,24 @@ def test_pwron_is_never_strapped_to_ground():
     assert "No strap to GND" in row and "over 6 s" in row and "Never tie PWRON to GND for good" in BRINGUP
 
 
+def test_automatic_power_on_waits_for_the_first_board_and_is_not_a_pass():
+    """Owner decision, end of docs/BRIEF.md: R9, 20 of 20, no strap, no circuit. Only this point closes."""
+    brief = " ".join((ROOT / "docs/BRIEF.md").read_text().split())
+    assert "20 of 20 plug-ins must start the board, without touching TP13" in brief and "This closes only the automatic power-on point" in brief
+    row, = [r for r in rows_of_2a() if r[0] == "Automatic power-on at plug-in"]
+    assert row[-1].startswith("**R9, first board**") and "**not proven**" in row[-1] and "PASS" not in row[-1]
+    assert re.search(r"^- \[ \] R9\.19 .*20 of 20 plug-ins start the board, without touching TP13", CHECKLIST, re.M)
+    text = step_text("11.18")
+    assert all(w in text for w in ("**20 of 20**", "**1 s and let go**", "Never hold it for 6 s or more", "never fit a permanent strap", "**After a fail:**"))
+    start, = [line for line in README.splitlines() if line.startswith("**Starting:**")]
+    assert all(w in start for w in ("not yet tested", "TP13 to a GND pad for about 1 second", "Never hold it for 6 seconds or more", "never connect TP13 to GND permanently"))
+    dcdc3 = (ROOT / "docs/fab/electrical/DCDC3.md").read_text()
+    assert "TPS3808" not in dcdc3 and "not needed" in dcdc3
+    for item in ("R4.08", "R4.10"):
+        line = re.search(rf"^- \[ \] {re.escape(item)} .*\n  - Proof: .*$", CHECKLIST, re.M)[0]
+        assert "AVCC off while the PMIC is off" in line and "DDR3L start" in line, item
+
+
 def rows_of_2a():
     section = TABLES[TABLES.index("### 2a."):TABLES.index("**Automatic power-on, the evidence.**")]
     return [line.strip("| ").split(" | ") for line in section.splitlines() if line.startswith("| ")][1:]
@@ -191,7 +209,7 @@ def test_no_row_of_2a_passes_on_a_precedent_and_open_rows_name_their_step():
             number, = set(re.findall(r"\bR9\.\d+", result)) - {"R9.15"}
             assert re.search(r"BRINGUP\.md (11\.\d+|step 6b)", result) and re.search(rf"^- \[ \] {re.escape(number)} ", CHECKLIST, re.M), name
     left = {name for name, *_, result in rows if "not moved it to R9" in result}
-    assert left == {"Automatic power-on at plug-in", "AVCC off while the PMIC is off", "DDR3L start: supply, RESET, CKE"}
+    assert left == {"AVCC off while the PMIC is off", "DDR3L start: supply, RESET, CKE"}
 
 
 def test_the_ddr3l_row_has_the_numbers_of_critical_json():
@@ -235,3 +253,13 @@ def test_the_sum_of_the_200_ms_is_right():
     assert (round(low, -1), round(high, -1)) == (120, 210)
     assert (round(low - 100 + 153, -1), round(high - 100 + 153, -1)) == (170, 260) and "170 to 260 ms" in text
     assert round(40960 * 8 / 25e6 / 4 * 1e3) == 3 and round(40960 * 8 / 400e3 * 1e3, -1) == 820
+
+
+def test_r56_and_the_room_it_leaves():
+    """EN of U10: 0.4 V at most (TLV767 p6), pull-up 0.4 uA typical, R56 at 1 % and 200 ppm/K over 125 K."""
+    part, = [x for x in (ROOT / "hardware/power_pmic.kicad_sch").read_text().splitlines() if '"Reference" "R56"' in x]
+    assert '"Value" "10k"' in part and '"LCSC" "C106225"' in part
+    room = .4 / (10e3 * 1.01 * 1.025) * 1e6 - .4
+    assert round(room) == 38 and "about 38 uA from a display is enough" in TABLES
+    row, = [r for r in rows_of_2a() if r[0] == "AVCC off while the PMIC is off"]
+    assert "R56 10k" in row[1] and "38 uA" in row[3] and "**OPEN**" in row[-1]

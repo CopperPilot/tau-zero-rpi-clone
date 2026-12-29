@@ -51,7 +51,7 @@ stop (remove power) at the first "stop" condition.
 | 5 | +3V3 (SY8089 buck U3) | **TP3**; L2.2 (B, 164.8, 95.2) | 3.32 V nominal, 3.25 to 3.39 V (R40 45.3k, R41 10k, 0.6 V +/-2 % reference) | above 3.45 V |
 | 6 | +1V8 (ALDO1) | **TP5**; CP2.1 (B, 130.4, 100.5) | 1.8 V +/-3 % | above 1.9 V |
 | 6a | +1V8_AVCC (LDO U10, from +5V, enabled by +1V8) | C57.1 or C56.1, no test point | 1.782 to 1.818 V, about 1 ms after +1V8. Scope it with +1V8, +0V9_VDD_SYS (TP8) and AP_RESET_N (step 10): it must be up before VDD_SYS starts and at least 8 ms before reset ends | above 1.836 V, or under 1.764 V with +5V and +1V8 present |
-| 6b | +1V8 and +1V8_AVCC with +5V on and the PMIC off (before it starts, or after a power-off if +3V3_VCC_IO is then at 0 V). First without, then with a running HDMI display | TP5; C57.1 or C56.1 | +1V8 under 0.1 V (R56 100k against the pull-up in U10), AVCC 0 V | +1V8 above 0.4 V, or any voltage on AVCC. With the display only: note both values, the display feeds +1V8 through U1 |
+| 6b | +1V8 and +1V8_AVCC with +5V on and the PMIC off (before it starts, or after a power-off if +3V3_VCC_IO is then at 0 V). First without, then with a running HDMI display | TP5; C57.1 or C56.1 | +1V8 under 0.1 V (R56 10k against the pull-up in U10), AVCC 0 V | +1V8 above 0.4 V, or any voltage on AVCC. With the display only: note both values, the display feeds +1V8 through U1 |
 | 7 | +0V9_VDD_SYS (DCDC1) | **TP8**; CP4.1 (B, 129.4, 98.2) | about 0.9 V (OTP; SPL does not set DCDC1 on AXP313, a build warning says so) | above 1.0 V |
 | 8 | +0V9_VDD_CPU (DCDC2) | **TP7**; LP2.2 (F, 126.9, 98.2) | OTP default, about 0.9 V | above 1.1 V |
 | 9 | DDR_VREF | **TP9**; CD14.1 (B, 158.0, 106.4) | half of +1V35 (RD2/RD3 1k/1k divider): 0.5 x step-3 value | not equal to half of step 3 within 3 % |
@@ -63,7 +63,7 @@ The board should start by itself at plug-in, as other boards with this PMIC do (
 the PWRON net (U2.14, FPC J1.18) has only 1 nF + 100 nF and an ESD diode, no pull and no button.
 Touch TP13 to a GND pad for about **1 s and let go**. No start: once more for 3 s. The time it needs (ONLEVEL) is not published.
 **Never tie PWRON to GND for good, here or at J1.18.** Held low for over 6 s, the PMIC switches off and does not start again by itself (REG1BH default 06H, REG1EH default 80H, X p16, p23-24).
-A board that needs this touch has failed 11.2.
+A board that needs this touch does not pass 11.18. It can still be used: the owner accepts one touch at each plug-in.
 
 Idle current with SPL not running should be a few tens of mA. A hot AXP313A, U6 or U3 is a stop.
 
@@ -320,10 +320,8 @@ TABLES section 8 row 2. TABLES section 8 row 19. The first power-up can cost thi
 - **Pass, order:** VDD_SYS starts at least **8 ms** after +1V8 has reached 1.62 V. +1V35 does not reach 90 % before +1V8 has reached 1.62 V (at least **0 ms**).
 - **Stop:** TP6 over **1.45 V**, TP7 over 1.10 V, TP8 over 1.0 V. TP6 over 1.575 V: do not power the other boards.
 - **DDR3L supply and RESET (JESD79-3, TABLES.md 2a):** with SPL on the SD card, one capture from plug-in on, TP6 and RD6.1 (DDR_RST_N). TP6 goes from 0.3 V to 1.283 V in at most **200 ms**, the wait at 0.9 V included. RD6.1 stays low for at least **200 us** after that. Outside: write the capture down, no order of more boards, the owner decides with the result of 11.14.
-- **Record, ONLEVEL:** only if the board does not start by itself. Pull TP13 to GND with a transistor for 0.1, 0.2, 0.5, 1, 1.5, 2 and 3 s, from power off each time, and note the shortest pulse that starts it.
-- **Record, the start source:** once, at the U-Boot prompt after a plug-in: `i2c bus`, `i2c dev N` with N of the PMIC's bus, `i2c md 0x36 0 1`. REG00H bit 0: VIN, bit 2: PWRON, bit 3: IRQ low (X p20). Only bit 2 would mean that a hand started it.
 - **Pass, VCC_IO and +1V8 (VCC_PLL):** in **20 of 20** plug-ins U-Boot answers `version`; the starts are at most **64 ms** apart, either one first; and neither rail is over **0.40 V** before its own start.
-- **Stop, VCC_IO and +1V8:** a plug-in that does not boot, or a rail over 0.40 V before its start: current flows through U1 from the rail that is up. Over 64 ms: the PMIC does not do what its sheet says. In each case write the captures down, no order of more boards, the owner decides.
+- **Stop, VCC_IO and +1V8:** rails that come up without a boot (no rails at all: 11.18), or a rail over 0.40 V before its start: current flows through U1 from the rail that is up. Over 64 ms: the PMIC does not do what its sheet says. In each case write the captures down, no order of more boards, the owner decides.
 - **Source:** H p35 (operating ranges), H p55 figure 5-42 (T1 at least 8 ms is "recommended", T4 at least 0), D p10, `docs/fab/electrical/DCDC3.md`.
 - **Our own choice, not Allwinner's:** H p55 wants VCC_IO and VCC_PLL to start "at the same time to avoid the electric leakage" and gives no tolerance. 64 ms is only what the PMIC can do by its sheet, two steps of 32 ms (X p18): it shows that the PMIC works as described, not that 64 ms are harmless. 0.40 V is the level under which U10 is surely off (V p6), taken for both rails. The 20 starts are chosen as in 11.12. A leakage that does no visible harm is not found by this.
 
@@ -484,10 +482,22 @@ TABLES section 6a. RW1 to RW5 are gone, the pull-ups inside U1 hold CMD (PG1) an
 - **Instrument:** oscilloscope or logger on TP4 (VCC_IO), TP8 (VDD_SYS) and TP3 (+3V3), 2 minutes long. Serial console.
 - **Method:** nothing on HDMI, TYPEC2, J1 and DP40. Run `poweroff`, leave the plug in. Three times. Then once with a running HDMI display, and measure step 6b of section 1 as well.
 - **Pass:** each time all three rails are under **0.1 V** within 10 s and stay there for **1 minute**.
-- **They come back:** at the next U-Boot prompt read REG00H as in 11.2. Bit 3: IRQ started it. Then `poweroff` is only a restart on this board: README keeps "pull the plug", and the next board needs R42 on a supply that stays on, or no link from IRQ to a rail that falls. That is a change of the schematic and needs its own check.
+- **They come back:** at the next U-Boot prompt read REG00H as in 11.18. Bit 3: IRQ started it. Then `poweroff` is only a restart on this board: README keeps "pull the plug", and the next board needs R42 on a supply that stays on, or no link from IRQ to a rail that falls. That is a change of the schematic and needs its own check.
 - **They stay between 0.1 V and their value:** something feeds them. Take the display and the serial adapter off and repeat.
 - **Stop:** do not plug anything into J1 or DP40 after `poweroff` before this step has passed, and also then pull the plug first.
 - **Source:** X p15, p16, p20. 0.1 V, 10 s, 1 minute and the three runs are our choice.
+
+### 11.18 Start at plug-in
+
+TABLES section 8 row 22. Boards with the same circuit start by themselves, but the start source is a factory option (X p15) and nobody publishes that of our lot. The owner accepts this risk (29 Dec).
+- **Instrument:** supply of 5.0 V and 3 A, multimeter or oscilloscope on TP4 (VCC_IO), serial console.
+- **Method:** after section 5 has passed, SD card in, nothing on J1 and DP40. Plug in at TYPEC1, wait for the U-Boot prompt, pull the plug, wait 10 s. 20 times. **Never touch TP13, SW1 or J1.18.** The 20 plug-ins of 11.2 count if they were done this way.
+- **Record, the start source:** once, at the U-Boot prompt: `i2c bus`, `i2c dev N` with N of the PMIC's bus, `i2c md 0x36 0 1`. REG00H bit 0: VIN, bit 2: PWRON, bit 3: IRQ low (X p20).
+- **Pass:** **20 of 20** plug-ins start the board: TP4 at 3.2 to 3.4 V and a U-Boot prompt.
+- **No start (+5V at TP2, TP4 stays at 0 V):** touch TP13 to a GND pad for about **1 s and let go**, once more for 3 s if nothing happens. **Never hold it for 6 s or more, and never fit a permanent strap** from PWRON to GND: the PMIC then switches off and stays off. Write down how many of the 20 plug-ins started and how long a touch it took.
+- **After a fail:** R9.19 stays open. If the touch works, the board is usable: README then says "touch TP13 to GND for about 1 s at each plug-in" in place of "expected". Try a second board, as the setting belongs to the lot. The owner decides before more boards are ordered.
+- **Stop:** the touch does not start it either. Then this is not the start source: pull the plug and check +5V at U2, the solder of U2 and a short on each rail (section 1).
+- **Source:** X p15, p16, p20, TABLES.md 2a. 20 plug-ins and the 10 s are our choice, as in 11.2.
 
 ## FPC connector J1 (24 contacts, 0.5 mm, 0.4 A per contact)
 
@@ -566,7 +576,7 @@ Tabs 25 and 26 are GND.
 | CR-3 | Reset and power buttons | Done: SW1 on the SoC side of RS1; PWRON pad TP13 |
 | CR-4 | Rail test points | Done: TP2 to TP12. Not added: AP_RESET_N, PMU_SCK/SDA, WL_REG_ON, WL_LPO, TYPEC1_VBUS, USB1_VBUS, HDMI_5V (probe their resistors or capacitors) |
 | CR-5 | Way to isolate the DRAM rail before SPL | Not added, see `docs/fab/electrical/DCDC3.md`. Measure TP6 first |
-| CR-6 | Start without a hand, if the PMIC does not start at plug-in | Not added. **No strap to GND:** over 6 s low switches the PMIC off, and it stays off. By hand: touch TP13 to GND for about 1 s. If the first board does not start by itself, the next one needs a circuit that gives PWRON one short low pulse at plug-in |
+| CR-6 | Start without a hand, if the PMIC does not start at plug-in | Not added. **No strap to GND:** over 6 s low switches the PMIC off, and it stays off. By hand: touch TP13 to GND for about 1 s. The owner accepts that at each plug-in (29 Dec), so no circuit is planned. Test: 11.18 |
 | CR-7 | Dropped features still wired | Done: Ethernet, line audio and composite video removed |
 | CR-8 | USB0 is device-only | Unchanged. TYPEC1 is the power input and cannot source VBUS |
 | CR-9 | +3V3 was 3.42 V | Done: R40 45.3 k, 3.32 V |
