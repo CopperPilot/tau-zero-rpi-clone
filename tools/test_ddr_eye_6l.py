@@ -72,3 +72,45 @@ def test_another_clock_moves_only_what_counts_in_clocks():
     finally:
         de.set_clock(old[0])
     assert {k: v[0] for k, v in dt.SHEET.items()} == pytest.approx(old[1])
+
+
+class Ringing(Bus):
+    """A neighbour with one glitch 250 ps into the bit. The highest point of the eye jumps over it as the skew falls."""
+
+    def corner(self, kind, c, victims, foreign=None):
+        out = super().corner(kind, c, victims, foreign)
+        w = self.waves[kind]
+        n = np.arange(w.n) * w.ui / w.per
+        x = .3 * np.exp(-((n - DELAY - 250e-12) / 40e-12) ** 2)
+        for k in out:
+            if "DQS" not in k:
+                out[k] = out[k][0], {"DDR_DQ9": x}
+        return out
+
+
+def test_less_skew_is_never_worse(monkeypatch):
+    net, pair = ("DDR_DQ8", ("DDR_DQS1_P", "DDR_DQS1_N"))
+    last = None
+    for ps in (100., 75., 50., 25., 0.):
+        monkeypatch.setattr(de, "TOGETHER_PS", ps)
+        row = de.judge(Ringing(de.UI), "write", dict(rise=RISE * 1e12), [net], pair, de.LEVEL["DQ"])[0][net]
+        if last:
+            assert row["setup"] >= last[0] - 1e-6 and row["hold"] >= last[1] - 1e-6
+        last = row["setup"], row["hold"]
+
+
+def test_the_skew_of_the_memory_counts_once_in_a_read(monkeypatch):
+    """tDQSQ and tQH hold it already, so TOGETHER_PS must not change a read."""
+    rows = []
+    for ps in (0., 100.):
+        monkeypatch.setattr(de, "TOGETHER_PS", ps)
+        rows.append(de.judge(Ringing(de.UI), "read", dict(rise=RISE * 1e12), ["DDR_DQ8"], ("DDR_DQS1_P", "DDR_DQS1_N"), (.05, .05))[0]["DDR_DQ8"])
+    assert rows[0]["setup"] == rows[1]["setup"] and rows[0]["hold"] == rows[1]["hold"]
+
+
+def test_fail_needs_every_setting_in_both_return_cases():
+    def worst(*ps):
+        return {"DDR_DQ1": {side: {(30., float(i)): (p, {}, {}) for i, p in enumerate(ps)} for side in ("setup", "hold")}}
+    assert de.verdict({"planes": worst(5., -9.), "capacitors": worst(-999., -999.)})["setup"].startswith("NOT PROVABLE, some")
+    assert de.verdict({"planes": worst(-5., -9.), "capacitors": worst(-999., -999.)})["hold"].startswith("FAIL")
+    assert de.verdict({"planes": worst(5., 9.), "capacitors": worst(1., 2.)})["hold"].startswith("NOT PROVABLE, time left")

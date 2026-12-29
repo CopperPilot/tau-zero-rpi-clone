@@ -174,3 +174,47 @@ def test_two_barrels_couple_through_their_mutual_inductance():
     m = float(ch.barrels([(20., 0., .075), (20., .6, .075)], [(21., .3, .075)])[0, 1]) * 1.535
     got = np.abs(ch.crosstalk(a, o, fields, a.listen(Z0, 0, 1 / Z0), o.drive(Z0, 0, 1 / Z0)))
     assert m > 1e-10 and got == pytest.approx(2 * pi * f * m / (2 * Z0) / 2, rel=.02)
+
+
+def test_chords_of_an_arc_become_steps_and_the_line_stays_the_same():
+    f, fields = np.linspace(1e8, 5e9, 20), Ideal(0, 0)
+    whole, cut = track("A", 0.), [track("A", 0., x / 50, (x + 1) / 50) for x in range(2000)]
+    b1, b2 = board(whole), board(*cut)
+    b2.pads = b1.pads
+    one, two = (ch.Line(b, "A", "UA.1", "DA.1") for b in (b1, b2))
+    assert len(two.steps) < 700 and two.mm == pytest.approx(one.mm)
+    a, b = (ch.Chain(x, fields, f).drive(30., 0, 1e-3)[0][-1] for x in (one, two))
+    assert np.allclose(a, b, atol=2e-3)
+
+
+def test_barrels_with_their_reaction_are_the_even_and_odd_mode():
+    """Two equal lines with one barrel each, M = L / 2: driving one line is half the even (L + M) and half the odd mode (L - M), exactly."""
+    f, fields = np.array([5e8, 2e9]), Ideal(0, 0)
+    m = .5e-9
+    b = board(track("A", 0.), track("B", .6))
+    line = {n: ch.Line(b, n, f"U{n}.1", f"D{n}.1") for n in "AB"}
+
+    def build(n, henry):
+        c = ch.Chain(line[n], fields, f)
+        c.parts.insert(len(c.parts) // 2, ("series", 2j * pi * f * henry, None))
+        c.via_at = [(len(c.parts) // 2 - 1, None, 1., None, None)]
+        return c
+    ends = 30., 1e-3 + 0j * f, 1 / 60. + 0j * f
+    even, odd = (build("A", 1e-9 + s * m).drive(*ends)[0][-1] for s in (1, -1))
+    both = {n: build(n, 1e-9) for n in "AB"}
+    for c in both.values():                          # via_at holds the shunt before the barrel, the barrel is the part after it
+        k = next(i for i, p in enumerate(c.parts) if p[0] == "series")
+        c.via_at = [(k - 1, None, 1., None, None)]
+    out = ch.barrel_answers(both, {n: c.drive(*ends) for n, c in both.items()}, {n: c.listen(*ends) for n, c in both.items()}, np.array([[0, m], [m, 0]]))
+    own = both["A"].drive(*ends)[0][-1]
+    assert own + out["A", "A"] == pytest.approx((even + odd) / 2, rel=1e-9)
+    assert out["A", "B"] == pytest.approx((even - odd) / 2, rel=1e-9)
+
+
+def test_the_opening_is_the_one_at_the_strobe():
+    """Two humps, the higher one away from the strobe: the time counts from the strobe. No voltage at the strobe is no eye."""
+    t = np.arange(100.)
+    e = np.where((t > 10) & (t < 30), .3, 0) + np.where((t > 40) & (t < 80), .2, 0)
+    first, last = ch.opening(t, e, .135, .09, 60.)
+    assert 40 <= first <= 41 and 79 <= last <= 80
+    assert ch.opening(t, e, .135, .09, 35.) is None

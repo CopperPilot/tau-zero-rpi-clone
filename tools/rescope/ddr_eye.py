@@ -3,9 +3,10 @@
     PYTHONPATH=<rea-hardware>/src python tools/rescope/ddr_eye.py board.kicad_pcb [--json out.json] [--net DDR_DQ3]
 
 Each net is a chain of its real line sections and vias (channel.py). For every net and corner: the answer to one bit, the worst sum over all bit
-patterns (intersymbol interference), and the worst sum over all patterns of every neighbour. Bits of the same byte leave together, within TOGETHER_PS (assumed); all others at their worst phase. That is a bound: the
+patterns (intersymbol interference), and the worst sum over all patterns of every neighbour. Bits of the same byte the H616 sends leave within TOGETHER_PS (assumed), those of the
+memory within its own tDQSQ and tQH; all others come at their worst phase. That is a bound: the
 real eye is never smaller for these corners. Setup is read where the worst one crosses the AC level, hold where it leaves the DC level, as JEDEC
-defines tDS and tDH. Neighbours are all DDR nets within 0.6 mm on the layer. The return current of vias shares all GND vias around.
+defines tDS and tDH. Neighbours are all DDR nets within 0.6 mm on the layer. Vias are solved all together, reactions included; tracks beside each other in first order.
 
 The budget then takes off the memory's own needs (ddr_timing.SHEET), the shortest half clock, VREF and the jitter that crosstalk puts on strobe or clock.
 What is left is for the H616: skew between its outputs, jitter, setup and hold of its receivers, steps of its delay lines, package. None of
@@ -81,8 +82,9 @@ class Bus:
         self.pins = {n: {p.ref: f"{p.ref}.{p.num}" for p in board.pads if p.net == n} for n in nets}
         self.write = {n: ch.Line(board, n, self.pins[n]["U1"], self.pins[n]["UD1"]) for n in nets}
         self.read = {n: ch.Line(board, n, self.pins[n]["UD1"], self.pins[n]["U1"]) for n in nets if role(n)[0] in ("DQ", "DQS")}
+        self.loop, self.matrix = None, {}
         if root is not None:
-            self.fields.returns = ch.Returns(board, root, set(nets), joined)
+            self.loop = self.fields.returns = ch.Returns(board, root, set(nets), joined)
         self.waves = {"write": ch.Wave(UI, bits), "read": ch.Wave(UI, bits), "command": ch.Wave(2 * UI, bits // 2, 128)}
         self.chains, self.beside = {}, {}
         for kind, wave in self.waves.items():
@@ -119,31 +121,32 @@ class Bus:
                 source = lines[n] if n in lines else self.write[n]
                 self.chains[kind, n] = ch.Chain(source, self.fields, wave.f, VIA_PF)
             return self.chains[kind, n]
-        driven, out = {}, {}
+        out, every = {}, {n: chain(n) for n in self.write if not (kind == "read" and "_DM" in n)}
+        ends = {m: self.ends(kind, m, c if m in victims or (role(m)[0] in ("CA", "CK")) == (kind == "command") else (foreign or c), wave.f) for m in every}
+        driven = {m: x.drive(*ends[m]) for m, x in every.items()}
+        heard = {m: x.listen(*ends[m]) for m, x in every.items()}
+        if self.loop:
+            if kind not in self.matrix:
+                self.matrix[kind] = ch.barrel_matrix(every, self.loop)
+            through = ch.barrel_answers(every, driven, heard, self.matrix[kind])
+        else:
+            through = {}
         for n in victims:
-            mine = chain(n)
-            heard = mine.listen(*self.ends(kind, n, c, wave.f))
-            noise = {}
-            for m in self.write:
-                if m == n or kind == "read" and "_DM" in m:
+            mine, noise = every[n], {}
+            for m, other in every.items():
+                if m == n:
                     continue
-                if m in lines:
-                    pairs = self.near(kind, n, m)
-                else:
-                    pairs = self.beside.setdefault((kind, n, m), ch.beside(lines[n], self.write[m]))
-                vias = any(np.hypot(a[1].x - b[1].x, a[1].y - b[1].y) < (12 if hasattr(self.fields, 'returns') else 2) for a in mine.via_at for b in chain(m).via_at)
-                if not pairs and not vias:
-                    continue
-                if m not in driven:
-                    same = (role(m)[0] in ("CA", "CK")) == (kind == "command")
-                    driven[m] = chain(m).drive(*self.ends(kind, m, c if same else (foreign or c), wave.f))
-                noise[m] = amp * wave.pulse(ch.crosstalk(mine, chain(m), self.fields, heard, driven[m], pairs), rise)
+                pairs = self.near(kind, n, m) if m in lines else self.beside.setdefault((kind, n, m), ch.beside(lines[n], self.write[m]))
+                h = through.get((n, m))
+                if pairs or not self.loop:
+                    line = ch.crosstalk(mine, other, self.fields, heard[n], driven[m], pairs, not self.loop)
+                    h = line if h is None else h + line
+                if h is not None:
+                    noise[m] = amp * wave.pulse(h, rise)
             for m in [m for m in noise if m.endswith("_P")]:           # a pair disturbs as one: its lines carry opposite signs
                 if m[:-1] + "N" in noise and n[:-2] != m[:-2]:
                     noise[m[:-2]] = noise.pop(m) - noise.pop(m[:-1] + "N")
-            if n not in driven:
-                driven[n] = mine.drive(*self.ends(kind, n, c, wave.f))
-            out[n] = amp * wave.pulse(driven[n][0][-1], rise), noise
+            out[n] = amp * wave.pulse(driven[n][0][-1] + through.get((n, n), 0), rise), noise
         return out
 
 
@@ -174,13 +177,14 @@ def judge(bus, kind, c, nets, clock, level, found=None):
     else:
         at, jitter = strobe(wave, found, *clock, c["rise"] * 1e-12)
     ac, dc = level
+    together = 0. if kind == "read" else 1e-12 * TOGETHER_PS        # tDQSQ and tQH hold the skew between the bits of the memory already
     for n in nets:
         p, noise = found[n]
         each = {m: wave.worst(x) for m, x in noise.items()}
         total = sum(each.values())
-        curve = VREF_DC + sum((wave.around(x, 1e-12 * TOGETHER_PS if role(m) == role(n) else wave.ui) for m, x in noise.items()), np.zeros(wave.n))
+        curve = VREF_DC + sum((wave.around(x, together if role(m) == role(n) else wave.ui) for m, x in noise.items()), np.zeros(wave.n))
         t, e = ch.eye(wave, p, curve)
-        o = ch.opening(t, e, ac, dc)
+        o = ch.opening(t, e, ac, dc, at + (.5e-12 * dt.TCK if kind == "command" else .5 * wave.ui))
         top = max(each, key=each.get, default=None)
         row = dict(noise_mV=1e3 * total, top=top, top_mV=1e3 * each.get(top, 0), height_mV=1e3 * (float(e.max()) + VREF_DC), 
                    setup=-999., hold=-999., width=0., jitter=jitter * 1e12)
@@ -294,6 +298,39 @@ def run(board, only=None, root=None, joined=True):
     return bus, out
 
 
+RETURNS = {"planes": "GND and supply planes taken as one (too good)", "capacitors": "joined by the capacitors of the board alone (too bad)"}
+
+
+def lowest(worst, side):
+    """{setting of the H616: (ps, corner, row, net)}, the worst net for each."""
+    return {own: min((w[side][own] + (n,) for n, w in worst.items()), key=lambda q: q[0]) for own in next(iter(worst.values()))[side]}
+
+
+def show(bus, name, kind, worst):
+    print(f"\n{kind.upper()}, {name}")
+    for side in ("setup", "hold"):
+        print(f"  {side}")
+        for own, (ps, c, row, n) in sorted(lowest(worst, side).items(), key=lambda q: q[1][0]):
+            who = "terminates" if kind == "read" else "drives"
+            left = f"{ps:5.0f} ps left" if ps > -999 else "no eye at the strobe"
+            print(f"    H616 {who} with {own[0]:g} ohm" + (f", needs {own[1]:g} mV" if kind == "read" else f", edge {own[1]:g} ps")
+                  + f": {left}, {n} (eye {row['width']:.0f} ps, {row['height_mV']:.0f} mV; crosstalk {row['noise_mV']:.0f} mV; jitter {row['jitter']:.0f} ps)")
+    low = {n: {s: min(q[0] for q in w[s].values()) for s in ("setup", "hold")} for n, w in worst.items()}
+    for n in sorted(worst, key=lambda n: min(low[n].values()))[:4]:
+        w = worst[n]
+        total, top, mv = w["noise"]
+        print(f"    {n:10} setup {low[n]['setup']:5.0f}  hold {low[n]['hold']:5.0f}  smallest eye {w['width']:4.0f} ps {w['height']:4.0f} mV  crosstalk {total:4.0f} mV, most from {top} {mv:.0f} mV: {places(bus, kind, n, top) if top else '-'}")
+
+
+def verdict(both):
+    """both: {return case: worst}. FAIL only if every assumed setting of the H616 fails in every return case."""
+    out = {}
+    for side in ("setup", "hold"):
+        ps = [q[0] for worst in both.values() for q in lowest(worst, side).values()]
+        out[side] = "FAIL in every assumed setting" if max(ps) < 0 else "NOT PROVABLE, some settings fail" if min(ps) < 0 else "NOT PROVABLE, time left for the H616 in all settings"
+    return out
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     cli.add_argument("pcb", type=Path)
@@ -301,39 +338,31 @@ def main():
     cli.add_argument("--net", action="append")
     cli.add_argument("--gnd-via", action="append", default=[], metavar="X,Y", help="try the board with a GND via more")
     cli.add_argument("--clock", type=float, default=dt.CLOCK_HZ / 1e6, help="MHz")
-    cli.add_argument("--return", dest="joined", choices=("planes", "capacitors"), default="capacitors",
-                     help="how the return current gets from GND to a supply plane: as if they were one, or by the capacitors of the board alone")
+    cli.add_argument("--return", dest="joined", choices=("both", *RETURNS), default="both", help="how the return current gets from GND to a supply plane, see channel.Returns")
     args = cli.parse_args()
     set_clock(args.clock * 1e6)
-    board = routing.load(args.pcb, args.pcb.with_suffix(".kicad_pro"))
+    board, root = routing.load(args.pcb, args.pcb.with_suffix(".kicad_pro")), sexpr.load(args.pcb)
     like = next(v for v in board.vias if v.net == "GND")
     board.vias.extend(replace(like, x=float(q.split(",")[0]), y=float(q.split(",")[1])) for q in args.gnd_via)
-    bus, out = run(board, args.net, sexpr.load(args.pcb), args.joined == "planes")
-    print(f"Planes at the DDR vias: {bus.fields.returns.planes}. Return between unlike planes: {args.joined}")
     print(f"DDR3L channel of {args.pcb.name} at {dt.CLOCK_HZ / 1e6:g} MHz. Bounds over {len(WRITE)} write, {len(READ)} read and {len(COMMAND)} command corners. H616 drivers and receivers are assumed")
+    found = {}
+    for case in RETURNS if args.joined == "both" else (args.joined,):
+        bus, out = run(board, args.net, root, case == "planes")
+        print(f"\n=== Return {case}: {RETURNS[case]}. Planes at the DDR vias: {bus.fields.returns.planes}")
+        for key, worst in out.items():
+            if worst:
+                show(bus, *key, worst)
+                found.setdefault(key, {})[case] = worst
+    print("\n=== Verdict")
     bad = 0
-    for (name, kind), worst in out.items():
-        if not worst:
-            continue
-        print(f"\n{kind.upper()}, {name}")
-        for side in ("setup", "hold"):
-            settings = {own: min((w[side][own] + (n,) for n, w in worst.items()), key=lambda q: q[0]) for own in next(iter(worst.values()))[side]}
-            best = max(q[0] for q in settings.values())
-            bad += best < 0
-            least = min(q[0] for q in settings.values())
-            print(f"  {side:5} " + ("FAIL for every assumed setting of the H616" if best < 0 else "NOT PROVABLE, the channel is too bad for some settings of the H616" if least < 0 else "NOT PROVABLE, the channel leaves time for the H616 in all corners"))
-            for own, (ps, c, row, n) in sorted(settings.items(), key=lambda q: q[1][0]):
-                name_ = {"write": "H616 drives with", "command": "H616 drives with", "read": "H616 terminates with"}[kind]
-                left = f"{ps:5.0f} ps left" if ps > -999 else "no eye"
-                print(f"    {name_} {own[0]:g} ohm" + (f", needs {own[1]:g} mV" if kind == "read" else f", edge {own[1]:g} ps") + f": {left}, {n} (eye {row['width']:.0f} ps, {row['height_mV']:.0f} mV; crosstalk {row['noise_mV']:.0f} mV; jitter {row['jitter']:.0f} ps)")
-        low = {n: {s: min(q[0] for q in w[s].values()) for s in ("setup", "hold")} for n, w in worst.items()}
-        for n in sorted(worst, key=lambda n: min(low[n].values()))[:4]:
-            w = worst[n]
-            total, top, mv = w["noise"]
-            print(f"    {n:10} setup {low[n]['setup']:5.0f}  hold {low[n]['hold']:5.0f}  smallest eye {w['width']:4.0f} ps {w['height']:4.0f} mV  crosstalk {total:4.0f} mV, most from {top} {mv:.0f} mV: {places(bus, kind, n, top) if top else '-'}")
+    for (name, kind), both in found.items():
+        v = verdict(both)
+        bad += sum(x.startswith("FAIL") for x in v.values())
+        print(f"{kind} {name}: " + "; ".join(f"{side} {x}" for side, x in v.items()))
     if args.json:
-        args.json.write_text(json.dumps({f"{kind} {name}": {n: {s: [dict(ps=q[0], corner=q[1]) for q in w[s].values()] for s in ("setup", "hold")} | dict(noise_mV=w["noise"][0], top=w["noise"][1], height_mV=w["height"], width_ps=w["width"])
-                                                               for n, w in worst.items()} for (name, kind), worst in out.items()}, indent=1))
+        args.json.write_text(json.dumps({f"{kind} {name}, {case}": {n: {s: [dict(ps=q[0], corner=q[1]) for q in w[s].values()] for s in ("setup", "hold")}
+                                                                    | dict(noise_mV=w["noise"][0], top=w["noise"][1], height_mV=w["height"], width_ps=w["width"]) for n, w in worst.items()}
+                                         for (name, kind), both in found.items() for case, worst in both.items()}, indent=1))
     raise SystemExit(bool(bad))
 
 

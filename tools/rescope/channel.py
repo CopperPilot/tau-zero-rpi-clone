@@ -118,8 +118,9 @@ class Line:
         points = [(k, n) for k, n in nodes.items() if not k[0].startswith("pad")]
         for (la, xa, ya), i in points:
             for (lb, xb, yb), j in points:
-                if i < j and la == lb and dist((xa, ya), (xb, yb)) <= .06:
-                    adj[i].append((j, 1e-6, None)), adj[j].append((i, 1e-6, None))
+                gap = dist((xa, ya), (xb, yb))
+                if i < j and la == lb and gap <= .06:                # dearer than a track, so it never replaces one
+                    adj[i].append((j, 2 * gap + 1e-6, None)), adj[j].append((i, 2 * gap + 1e-6, None))
         for v in vias:
             at = [(k[0], n) for k, n in nodes.items() if k[1:] == (round(v.x, 3), round(v.y, 3)) and k[0] in st.copper]
             for a, i in at:
@@ -188,8 +189,26 @@ class Line:
                     rows.append((st.copper.index(layer), w, mm / k, p[0] + c * (q[0] - p[0]), p[1] + c * (q[1] - p[1]), (q[0] - p[0]) / mm, (q[1] - p[1]) / mm))
             tail[to] = len(rows)
         self.hang = [(tail.get(i, 0), mm) for i, mm in self.stubs]
+        rows = self._merge(rows)
         self.steps = np.array(rows, float).reshape(-1, 7)
         self.mm = float(self.steps[:, 2].sum())
+
+    def _merge(self, rows):
+        """Chords of an arc as one step of at most STEP_MM, never over a via or a stub."""
+        stops, out, place = {k for k, *_ in self.vias} | {k for k, _ in self.hang}, [], {0: 0}
+        for k, r in enumerate(rows):
+            last = out[-1] if out else None
+            if last and k not in stops and last[:2] == r[:2] and last[2] + r[2] <= STEP_MM and last[5] * r[5] + last[6] * r[6] > .9:
+                mm = last[2] + r[2]
+                mix = [(p * last[2] + q * r[2]) / mm for p, q in zip(last[3:], r[3:])]
+                size = hypot(mix[2], mix[3])
+                out[-1] = (*r[:2], mm, mix[0], mix[1], mix[2] / size, mix[3] / size)
+            else:
+                out.append(r)
+            place[k + 1] = len(out)
+        self.vias = [(place[k], *v) for k, *v in self.vias]
+        self.hang = [(place[k], mm) for k, mm in self.hang]
+        return out
 
     def layer(self, k):
         return self.board.stack.copper[int(self.steps[k, 0])]
@@ -390,7 +409,44 @@ def beside(victim, other, reach=REACH_MM):
     return out
 
 
-def crosstalk(victim, other, fields, heard, driven, pairs=None):
+def barrel_answers(chains, driven, heard, mutual):
+    """{(victim, driven): V at the receiver of the victim for 1 V in the source of the driven line} through all barrels at once, reactions included.
+    mutual: H between the barrels in the order of the chains, 0 on the diagonal and within a line taken as given. (victim, victim) is the change of its own signal."""
+    where = [(n, i + 1) for n, c in chains.items() for i, *_ in c.via_at]
+    f = next(iter(chains.values())).f
+    nb, nf = len(where), len(f)
+    if not nb:
+        return {}
+    own, answer, green = np.zeros((nf, nb, len(chains)), complex), np.zeros((nf, nb), complex), np.zeros((nf, nb, nb), complex)
+    names = list(chains)
+    for i, (n, p) in enumerate(where):
+        own[:, i, names.index(n)] = driven[n][1][p]
+        (vl, il), (vr, ir) = heard[n], driven[n]
+        w = vr[p] * il[p] - vl[p] * ir[p]                       # the same all along the line
+        answer[:, i] = il[p] * vr[-1] / w                       # receiver for 1 V in series with the barrel
+        for j, (m, q) in enumerate(where):
+            if m == n:
+                green[:, i, j] = il[min(p, q)] * ir[max(p, q)] / w
+    z = -2j * pi * f[:, None, None] * mutual                    # V in series with a barrel for the currents of the others
+    amps = np.linalg.solve(np.eye(nb) - green @ z, own)
+    volts = z @ amps
+    out = {}
+    for v, n in enumerate(names):
+        mine = [i for i, (m, _) in enumerate(where) if m == n]
+        for d, m in enumerate(names):
+            if mine:
+                out[n, m] = sum(answer[:, i] * volts[:, i, d] for i in mine)
+    return out
+
+
+def barrel_matrix(chains, loop):
+    """H between all barrels of the chains by a Returns, 0 on the diagonal (the own loop is in the chain)."""
+    v = [(q, a, b) for c in chains.values() for _, q, _, a, b in c.via_at]
+    m = np.array([[0. if x is y else loop(*x, *y) for y in v] for x in v])
+    return m.reshape(len(v), len(v))
+
+
+def crosstalk(victim, other, fields, heard, driven, pairs=None, barrels_too=True):
     """Voltage at the receiver of the victim for 1 V in the source of the other line. heard, driven: listen() and drive() of the two chains."""
     f = victim.f
     w, out = 2 * pi * f, np.zeros(len(f), complex)
@@ -400,6 +456,8 @@ def crosstalk(victim, other, fields, heard, driven, pairs=None):
         cm, lm = fields.mutual(layer, wide, gap)
         a, b = victim.at[i], other.at[j]
         out += 1j * w * mm * (cm * (vd[b] + vd[b + 1]) / 2 * (vh[a] + vh[a + 1]) / 2 * abs(cos) + lm * cos * (id_[b] + id_[b + 1]) / 2 * (ih[a] + ih[a + 1]) / 2)
+    if not barrels_too:
+        return out
     loop = getattr(fields, "returns", None)
     gnd = None if loop else rods(victim.line.board)
     for a, v, high, *way in victim.via_at:              # barrels side by side, the return shared by all GND vias around
@@ -452,18 +510,21 @@ def eye(wave, p, noise):
     return wave.t, p - isi - noise
 
 
-def opening(t, e, ac, dc):
-    """(first time at the ac level, last time over the dc level) of the main opening, or None."""
-    k = int(np.argmax(e))
-    if e[k] < ac:
+def opening(t, e, ac, dc, at):
+    """(first time over the ac level, last time over the dc level) of the opening that holds the moment `at` of the strobe, or None.
+    Not the highest one: with less noise the top can jump to another hump, and less noise must never cost time."""
+    k = int(np.clip(np.searchsorted(t, at), 0, len(t) - 1))
+    if e[k] < dc:
         return None
     a = b = k
     while a > 0 and e[a - 1] >= dc:
         a -= 1
     while b < len(e) - 1 and e[b + 1] >= dc:
         b += 1
+    first = next((i for i in range(a, b + 1) if e[i] >= ac), None)
+    if first is None:
+        return None
 
     def cross(i, j, level):
         return t[i] + (t[j] - t[i]) * (level - e[i]) / (e[j] - e[i])
-    first = next(i for i in range(a, k + 1) if e[i] >= ac)
     return (cross(first - 1, first, ac) if first else t[0]), (cross(b, b + 1, dc) if b + 1 < len(e) else t[b])
