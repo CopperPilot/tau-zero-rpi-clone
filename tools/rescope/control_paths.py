@@ -179,10 +179,13 @@ MATCH = {
 
 
 def near(pads):
-    """Give every pin its own capacitor, whichever way round makes the longest distance shortest."""
+    """Give every pin its own capacitor, whichever way round makes the longest distance shortest. A part that is not on the board fails its row."""
     at = {f"{p.ref}.{p.num}": (p.x, p.y) for p in pads}
     rows = {}
     for what, (pins, caps) in NEAR.items():
+        if missing := [pin for pin in (*pins, *caps) if pin not in at]:
+            rows[what] = dict(pairs={}, missing=missing, max_mm=NEAR_MM, passed=False)
+            continue
         worst, best = min((max(dist(at[a], at[b]) for a, b in zip(pins, order, strict=True)), order) for order in permutations(caps))
         rows[what] = dict(pairs={a: [b, round(dist(at[a], at[b]), 3)] for a, b in zip(pins, best, strict=True)},
                           max_mm=NEAR_MM, passed=worst <= NEAR_MM)

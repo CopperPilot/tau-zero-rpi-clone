@@ -185,6 +185,9 @@ def test_capacitors_stay_next_to_the_pin_they_serve():
     spots = {cap: pin for pins, caps in NEAR.values() for pin, cap in zip(pins, caps, strict=True)}
     assert set(spots) == {"CS16.1", "CS17.1", "CS18.1", "CS19.1", "C44.1", "C52.1", "CE1.1", "CW27.1",
                           "C55.1", "C56.1", "C57.1", "CS13.1", "CS21.1", "C58.1", "C59.1", "ED16.1"}
+    # A board from before a part was drawn: the row fails. Here the part is put in to test the distances
+    assert not near([p for p in real if p.ref != "C57"])["AVCC capacitor at U1.H17"]["passed"]
+    real += [replace(real[0], ref=(ref := cap.split(".")[0]), num=cap.split(".")[1]) for cap in spots if cap not in at]
 
     def failed(places):
         named = ((p, places.get(f"{p.ref}.{p.num}")) for p in real)
