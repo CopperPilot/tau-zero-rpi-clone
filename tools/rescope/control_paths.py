@@ -205,6 +205,13 @@ def unlisted(pins):
                   and net not in seen and net not in RAILS and net not in {"USB2_DP", "USB2_DM", "USB3_DP", "USB3_DM"})
 
 
+def crossed(pins):
+    """Listed pairs whose ends are not on one net, or not on the board: the list is older than the netlist, as after a pin swap. No length exists for them."""
+    pairs = [(a, b) for a, b, _ in ROUTES] + list(SIGNAL_PATHS) + FEEDS + [(a, b) for a, ends in CONTACTS.items() for b in ends]
+    return {f"{a}-{b}": f"{a} is on {pins.get(a) or 'no net'}, {b} on {pins.get(b) or 'no net'}: the list in control_paths.py does not fit this netlist"
+            for a, b in pairs if not pins.get(a) or pins.get(a) != pins.get(b)}
+
+
 def clock_totals(lengths):
     """Each clock from U1 through its series resistor to the far end, at most STORAGE_MM. Its legs alone could add up to more."""
     rows = {}
@@ -253,6 +260,8 @@ def inspect(path=BOARD):
     power_on = {p for p, net in pins.items() if net == "PWRON"}
     if power_on != {"U2.14", "J1.18", "ED17.1", "CP13.1", "CP14.1", "TP13.1"}:
         raise ValueError("Power-on signal endpoints changed")
+    if wrong := crossed(pins):
+        raise ValueError(f"{len(wrong)} pairs on two nets. " + ". ".join(wrong.values()))
     pairs = [(a, b) for a, ends in CONTACTS.items() for b in ends] + FEEDS
     lengths = {}
     for start, end, limit in ROUTES:

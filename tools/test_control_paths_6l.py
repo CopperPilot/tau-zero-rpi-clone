@@ -6,7 +6,7 @@ from types import SimpleNamespace
 
 from rea_hardware.gates import run_gates
 from rescope.control_paths import (CONTACTS, FEEDS, MATCH, NET_PF, OUTLINE_MM, ROUTES, SIGNAL_PATHS, STORAGE_MM, capacitance,
-                                   clock_totals, inspect, matched, track_totals, unlisted)
+                                   clock_totals, crossed, inspect, matched, track_totals, unlisted)
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -239,3 +239,19 @@ def test_moved_resistors_keep_clear_of_plated_lands():
     close = [r for r in m["rows"] if r["band"] == "below_min"
              and r["smd"].split(".")[0] in refs]
     assert not close, close
+
+
+def test_no_pair_joins_two_nets_and_a_pin_swap_is_an_error(monkeypatch):
+    """After the pin swap seven header legs of the old list started at a ball of another net and counted only as not measured."""
+    import pytest
+    from rea_hardware import routing
+    from rescope import control_paths as cp
+
+    pins = {f"{p.ref}.{p.num}": p.net for p in routing.load(cp.BOARD).pads}
+    assert crossed(pins) == {}
+    old, = crossed(pins | {"U1.C2": pins["U1.H3"], "U1.H3": pins["U1.C2"]}).items()
+    assert old[0] == "U1.C2-J1.16" and pins["U1.C2"] in old[1] and "does not fit this netlist" in old[1]
+    assert "TP1.1 on no net" in crossed({k: v for k, v in pins.items() if k != "TP1.1"})["U1.B17-TP1.1"]
+    monkeypatch.setattr(cp, "ROUTES", [*ROUTES, ("U1.H3", "J1.16", OUTLINE_MM)])
+    with pytest.raises(ValueError, match="1 pairs on two nets. U1.H3 is on .*, J1.16 on "):
+        inspect()
