@@ -173,7 +173,7 @@ Nothing here is accepted. Boards: D `base_d24` (472bb860, refused for another re
 | Dip when the radio starts to send, 0.32 A (CYW43438 p79) | 16 | Load transient plot, p6: 89 mV for 0.2 to 2.0 A, read from the picture to about 5 mV. 89 x 0.32 / 1.8. It includes the load regulation of this step |
 | Load regulation for the other 0.42 A | 4 | Same plot: the output settles about 8 mV lower at 2.0 A than at 0.2 A, 0.47 % of 1.8 V. 0.47 % x 0.42 / 1.8 x 3.3 V = 3.6 |
 | Ripple, low side | 2 | 0.84 A peak to peak (TABLES 1b) at 1 MHz (p4, typical) into 54 uF: 1.9 mV peak to peak, 1 mV below the middle, without ESR; rounded up |
-| **Sum, at least** | **22** | |
+| **Sum, at least** | **22** | A second reading of the plot in review gives a dip of 83 mV and 9 mV at 2.0 A: 21 mV |
 
 - **It is a lower bound.** The plot is a typical curve at 1.8 V out. The sheet's circuit (figure 1) has 2 x 22 uF and 22 pF across the upper feedback resistor. **We have no such capacitor across R40**, and at 3.3 V the feedback pin sees 1.8 times less of an error. If the dip grows by that ratio it is 29 mV and the sum 35 mV.
 - **Total tolerance of U3:** the table of the sheet gives no load or line regulation. The only tolerance is VREF 0.588 to 0.612 V, +/-2 %, at 25 C without a stated load (p4). The 3.246 V at which our drop calculation starts already has all of it and the resistors, 72 mV below the nominal 3.318 V. Whether it includes the load is not said, so the 4 mV above are counted again.
