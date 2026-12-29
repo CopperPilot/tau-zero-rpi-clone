@@ -544,7 +544,7 @@ def inside(args):
     rel.tool("tools/hard_constraints.py", ["--write", reports / "hard-constraints.md"], item="Hard constraints", judge=verdict)
     rel.tool("tools/mechanical_check.py", ["--write", reports / "mechanical.md"], item="3D check", judge=verdict)
 
-    from rescope.answers import Answers
+    from rescope.answers import Answers, jlc_stock
     listing = "from rea_hardware.gates import select; print(*select())"
     known = subprocess.run([sys.executable, "-c", listing], capture_output=True, text=True).stdout.split()
     rel.run("Gates", [sys.executable, "-m", "rea_hardware", "gates", "--offline", "--json", "--only", ",".join(g for g in known if g not in {*ONLINE, *JUDGED, *NOT_OURS}), "."],
@@ -554,7 +554,7 @@ def inside(args):
         rel.rows[-1].command = f"tools/check_design.py, gate {gate}"
     if args.online:
         rel.run("Gates online", [sys.executable, "-m", "rea_hardware", "gates", "--json", "--only", ",".join(sorted(ONLINE)), "."],
-                lambda c, t: gates(ONLINE, True)(c, t))
+                lambda c, t: gates(ONLINE, True, jlc_stock(ROOT / "build/rea/parts.json"))(c, t))
     else:
         for gate in sorted(ONLINE):
             rel.add(f"Gate {gate}", "rea-hw gates --only " + gate, "missing", False, "not measured, needs --online")

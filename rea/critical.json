@@ -3145,7 +3145,7 @@
         "role": "dependency",
         "before": "Y3.2@start",
         "after": "Y3.2@at_1v6",
-        "source": "RW22 10k into CW27 1 uF, integrated with the Samsung CL03A105MP3NSN DC bias curve. Short end: +3V3 at 3.39 V in 0.3 ms, capacitor -20 % tolerance, -15 % temperature, -5 % ageing. Long end: 3.246 V in 3 ms, +20 %, +15 %",
+        "source": "RW22 10k into CW27 1 uF, integrated with the Samsung CL03A105MP3NSN DC bias curve. Short end: +3V3 at 3.40 V in 0.3 ms, capacitor -20 % tolerance, -15 % temperature, -5 % ageing. Long end: 3.236 V in 3 ms, +20 %, +15 %",
         "min_ns": 3600000,
         "max_ns": 10000000
       },
@@ -3413,26 +3413,26 @@
             "U9.B1": 0.0165
           },
           "+5V": {
-            "U6.6": -2.206048027208071,
+            "U6.6": -2.2076033172080707,
             "U2.2": 0.24,
             "U2.17": 0.37,
             "U2.20": 0.36,
-            "U3.4": 0.4793121000000001,
+            "U3.4": 0.48086739,
             "U8.10": 0.7438787843509278,
             "U10.6": 0.012857142857142857
           },
           "/Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS": {
-            "TYPEC1.A4B9": -2.206048027208071,
-            "U6.5": 2.206048027208071
+            "TYPEC1.A4B9": -2.2076033172080707,
+            "U6.5": 2.2076033172080707
           },
           "GND": {
-            "TYPEC1.A1B12": 2.206048027208071,
+            "TYPEC1.A1B12": 2.2076033172080707,
             "TYPEC2.A1B12": -0.5,
             "R49.2": -0.0055,
             "HDMI1.7": -0.06112,
             "J1.2": -0.0099,
             "U2.21": 3.4800000000000004,
-            "U3.2": 0.08624789999999999,
+            "U3.2": 0.08469261000000006,
             "U8.8": -0.16075878435092794,
             "U10.3": 0.08714285714285715,
             "U1.A1": -0.07456140350877193,
@@ -3690,7 +3690,7 @@
           {
             "name": "5 V U2.2",
             "available_mV": 1672.903855,
-            "fixed_mV": 154.42336190456496,
+            "fixed_mV": 154.53223220456493,
             "path": {
               "/Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS": [
                 "TYPEC1.A4B9",
@@ -3709,7 +3709,7 @@
           {
             "name": "5 V U2.17",
             "available_mV": 1672.903855,
-            "fixed_mV": 154.42336190456496,
+            "fixed_mV": 154.53223220456493,
             "path": {
               "/Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS": [
                 "TYPEC1.A4B9",
@@ -3728,7 +3728,7 @@
           {
             "name": "5 V U2.20",
             "available_mV": 1672.903855,
-            "fixed_mV": 154.42336190456496,
+            "fixed_mV": 154.53223220456493,
             "path": {
               "/Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS": [
                 "TYPEC1.A4B9",
@@ -3747,7 +3747,7 @@
           {
             "name": "5 V U3.4",
             "available_mV": 1944.920742,
-            "fixed_mV": 154.42336190456496,
+            "fixed_mV": 154.53223220456493,
             "path": {
               "/Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS": [
                 "TYPEC1.A4B9",
@@ -3766,7 +3766,7 @@
           {
             "name": "5 V U10.6",
             "available_mV": 1672.903855,
-            "fixed_mV": 154.42336190456496,
+            "fixed_mV": 154.53223220456493,
             "path": {
               "/Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS": [
                 "TYPEC1.A4B9",
@@ -3785,7 +3785,7 @@
           {
             "name": "U8 start",
             "available_mV": 466.962323,
-            "fixed_mV": 154.42336190456496,
+            "fixed_mV": 154.53223220456493,
             "path": {
               "/Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS": [
                 "TYPEC1.A4B9",

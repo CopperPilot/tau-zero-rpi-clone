@@ -221,8 +221,8 @@ def startup():
         ("tcxo-ramp", "requirement", "Y3.2@start", "Y3.2@at_1v6", 1_600_000, 16 * ms,
          "Epson TG-3541CE rev 3.0 section 10.1, supply rise 1 to 10 ms/V from 0 to 1.6 V"),
         ("tcxo-rc", "dependency", "Y3.2@start", "Y3.2@at_1v6", 3_600_000, 10 * ms,
-         "RW22 10k into CW27 1 uF, integrated with the Samsung CL03A105MP3NSN DC bias curve. Short end: +3V3 at 3.39 V in "
-         "0.3 ms, capacitor -20 % tolerance, -15 % temperature, -5 % ageing. Long end: 3.246 V in 3 ms, +20 %, +15 %"),
+         "RW22 10k into CW27 1 uF, integrated with the Samsung CL03A105MP3NSN DC bias curve. Short end: +3V3 at 3.40 V in "
+         "0.3 ms, capacitor -20 % tolerance, -15 % temperature, -5 % ageing. Long end: 3.236 V in 3 ms, +20 %, +15 %"),
         ("ddr3-ramp", "requirement", "UD1.B2@at_300mv", "UD1.B2@valid", 0, 200 * ms, w),
         ("ddr3-reset-low", "requirement", "UD1.B2@valid", "UD1.T2@release", 200_000, None, w),
         ("ddr3-cke-low", "requirement", "UD1.K9@low", "UD1.T2@release", 10, None, w),
@@ -278,7 +278,7 @@ def dc_drop(design, protection, feedback, case_name="Simultaneous load", reserve
     for net, pin in sources.items():
         rails[net] = {pin: -out[net], **rails[net]}
     # U3 input at 80 % efficiency and the highest output voltage. PMIC inputs also carry the two LDO loads.
-    buck = out["+3V3"] * 3.39 / (PATH_V * .8)
+    buck = out["+3V3"] * five_volt.BUCK_V / (PATH_V * .8)
     # U10 is a linear regulator: its input current is its load, the share of its three balls in the planning load of 30 mA, which U2 carried before.
     avcc_in = .03 * 3 / 7
     # They are what the rails take together (SYS 1.1, DRAM 0.7, IO 0.06, +1V8 0.046 A). The rails above have each its own maximum, which is another question:
@@ -294,7 +294,8 @@ def dc_drop(design, protection, feedback, case_name="Simultaneous load", reserve
     # case has less current than the lowest eFuse limit, for which load_floors.py calculates, so each allowance on +5V shrinks by the ratio of the two.
     # The parts that J1, DP40 and U10 add are left out of the ratio, which is the strict side.
     u8, u8_a = protection["converters"]["U8"], usb_a + hdmi_a + acc_a
-    at_5V = sum(pmic.values()) + buck + (u8_a - (acc_a if reserve_V else 0.)) * five_volt.output()[1] / (PATH_V * u8["efficiency"])
+    # The share stays with the 3.39 V that was planned for +3V3 before: more current for U3 must not widen an allowance.
+    at_5V = sum(pmic.values()) + buck * min(1., 3.39 / five_volt.BUCK_V) + (u8_a - (acc_a if reserve_V else 0.)) * five_volt.output()[1] / (PATH_V * u8["efficiency"])
     share = at_5V / load_floors.full_load()["input_A"]
     floors = load_floors.table()["loads"]
     allowed = {pin: round((load_floors.PLUG_V - row["min_V"]) * share * 1000, 6) for pin, row in floors.items() if design.net[pin] == "+5V"}
