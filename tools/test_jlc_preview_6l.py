@@ -5,6 +5,7 @@ from types import SimpleNamespace
 
 import pytest
 
+import jlc_angles
 import jlc_preview as jp
 
 PCB = jp.ROOT / "hardware/tau-zero-rpi-clone.kicad_pcb"
@@ -62,7 +63,7 @@ def land(num, x, y, ref="U9"):
 @pytest.mark.parametrize("face,place", [("Top", "upper left"), ("Bottom", "upper right")])
 def test_the_bottom_is_seen_mirrored(monkeypatch, face, place):
     """Pin 1 nearest to the connector edge and to the left in the board file: on the left seen from the top, on the right from the bottom."""
-    board = SimpleNamespace(outline=SimpleNamespace(bounds=(0, 0, 65, 30)), pads=[land("1", 9, 9), land("2", 9, 11), land("3", 11, 11), land("4", 11, 9)])
+    board = SimpleNamespace(footprints={"U9": (0, 0, 0, "")}, outline=SimpleNamespace(bounds=(0, 0, 65, 30)), pads=[land("1", 9, 9), land("2", 9, 11), land("3", 11, 11), land("4", 11, 9)])
     monkeypatch.setattr(jp.routing, "load", lambda pcb: board)
     monkeypatch.setattr(jp, "pin_names", lambda sch: {"U9": ("x", {"1": "IN"}, "C1")})
     p, = jp.directed(None, [dict(Designator="U9", Layer=face, Rotation="0")], None)
@@ -78,21 +79,61 @@ def test_open_until_the_record_fits(tmp_path):
     bom.write_text("b")
     shot.write_text("p")
     sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()  # noqa: E731
-    good = dict(cpl_sha256=sha(cpl), bom_sha256=sha(bom), date="2026-12-31", rule="180-K", pictures={"shot.png": sha(shot)}, correct=["U1", "U2"])
+    good = dict(cpl_sha256=sha(cpl), bom_sha256=sha(bom), date="2026-12-31", pictures={"shot.png": sha(shot)}, correct=["U1", "U2"])
     check = lambda: jp.open_points(parts, cpl, bom, record, tmp_path)  # noqa: E731
-    assert check()[0] == "K" and "OPEN" in check()[1][0] and "U1" in check()[1][0]
+    assert "OPEN" in check()[0] and "U1" in check()[0] and "U2" in check()[0]
     record.write_text(json.dumps(good))
-    assert check() == ("180-K", [])
+    assert check() == []
     for change in (dict(cpl_sha256="0"), dict(bom_sha256="0"), dict(bom_sha256=None), dict(correct=["U2"]), dict(correct=["U1"]), dict(pictures={}), dict(pictures={"shot.png": "0"}), dict(pictures={"no.png": "0"})):
         record.write_text(json.dumps(good | change))
-        assert len(check()[1]) == 1, change
+        assert len(check()) == 1, change
     record.write_text(json.dumps(good))
     bom.write_text("another part on the same land")
-    assert check()[1] == ["OPEN: the preview record is of another BOM"]
-    record.write_text(json.dumps(good | dict(rule="?")))
+    assert check() == ["OPEN: the preview record is of another BOM"]
+
+
+# Seen with pin 1 in its place in JLCPCB's assembly preview of 29 Dec 2026: board, part, code, face, KiCad's angle, angle of the CPL
+SEEN = """M U1 C5365289 Bottom 90 90
+M U8 C2845237 Bottom 270 270
+M Y3 C1987384 Bottom 0 180
+M U61 C190862 Bottom 0 180
+M ED12 C15999 Bottom 180 0
+M U10 C2870458 Bottom 90 0
+D U10 C2870458 Bottom 0 90
+D Q2 C15127 Bottom 0 180
+D Q4 C113315 Bottom 180 0"""
+
+
+@pytest.mark.parametrize("line", SEEN.splitlines())
+def test_the_angles_seen_in_the_preview(line):
+    _, _, code, face, kicad, cpl = line.split()
+    assert jlc_angles.cpl_angle(float(kicad), face, code) == float(cpl)
+
+
+def test_the_rule_of_the_cpl():
+    turns = 0, 90, 180, 270
+    assert [jlc_angles.cpl_angle(k, "Top", "C1") for k in turns] == [0, 90, 180, 270]
+    assert [jlc_angles.cpl_angle(k, "Bottom", "C1") for k in turns] == [180, 90, 0, 270]
+    assert [jlc_angles.cpl_angle(k, "Bottom", "C2870458") for k in turns] == [90, 0, 270, 180]
+    assert jlc_angles.cpl_angle(22.5, "Bottom", "C1") == 157.5
+    for k in turns:  # what the supplier's own drawing must be turned by
+        assert jlc_angles.drawing_angle(jlc_angles.cpl_angle(k, "Bottom", "C1"), "Bottom") == k == jlc_angles.drawing_angle(k, "Top")
+
+
+@pytest.mark.parametrize("face,code", [("Top", "C2870458"), ("bottom", "C1"), ("", "C1"), ("Bottom", ""), ("Bottom", None)])
+def test_no_angle_without_evidence(face, code):
     with pytest.raises(ValueError):
-        check()
+        jlc_angles.cpl_angle(0, face, code)
 
 
-def test_rules():
-    assert [[rule(k) for rule in jp.RULES.values()] for k in (0, 90, 180, 270)] == [[0, 180, 180], [90, 90, 270], [180, 0, 0], [270, 270, 90]]
+def test_a_cpl_that_does_not_follow_the_rule_is_refused():
+    """The files uploaded first had KiCad's angle on the bottom."""
+    part = lambda ref, face, code, kicad, angle: SimpleNamespace(ref=ref, face=face, code=code, kicad=kicad, angle=angle)  # noqa: E731
+    good = [part("U1", "Top", "C1", 90, 90), part("Y3", "Bottom", "C1", 0, 180), part("U10", "Bottom", "C2870458", 0, 90),
+            part("ED20", "Top", "C970028", 0, 270), part("ED21", "Bottom", "C970028", 180, 270)]
+    assert not list(jp.wrong_angles(good))
+    for at in range(1, 5):
+        rows = [SimpleNamespace(**vars(p)) for p in good]
+        rows[at].angle = rows[at].kicad
+        assert [e.split(":")[0] for e in jp.wrong_angles(rows)] == [rows[at].ref]
+    assert len(list(jp.wrong_angles([part("U10", "Top", "C2870458", 0, 0)]))) == 1
