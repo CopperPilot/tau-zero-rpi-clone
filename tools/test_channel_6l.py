@@ -136,3 +136,41 @@ def test_barrels_share_the_return():
     assert ch.barrels([(0, 0, r)], ring)[0, 0] == pytest.approx(coax, rel=1e-6)
     m = ch.barrels([(0, 0, r), (1.6, 0, r)], [(s, 0, r)])
     assert m[0, 1] == pytest.approx(k * log(s * s / (1.6 * r)))
+
+
+def cavity(signal, posts, high, f, dk, extra):
+    """Second method: every barrel between two planes sends an exact cylindrical wave, every post shorts them over its own inductance."""
+    from scipy.special import hankel2
+    a, n, w = np.array(signal + posts, float), len(signal), 2 * pi * f
+    r = np.hypot(a[:, None, 0] - a[None, :, 0], a[:, None, 1] - a[None, :, 1])
+    np.fill_diagonal(r, a[:, 2])
+    z = w * 4e-10 * pi * high / 4 * hankel2(0, w * dk ** .5 / 2.99792458e11 * r)
+    return z[:n, :n] - z[:n, n:] @ np.linalg.solve(z[n:, n:] + np.diag(1j * w * np.asarray(extra)), z[n:, :n])
+
+
+@pytest.mark.parametrize("extra", [0., 1.2e-9])
+def test_barrels_against_waves_between_the_planes(extra):
+    """Spacings of the DDR field: signals 0.65 mm apart, returns 1 to 3 mm away, 1.54 mm high. Within 3 % at 1 GHz with GND vias, 12 % with capacitors."""
+    signal = [(.65 * i, .65 * j, .075) for i in range(3) for j in range(2)]
+    posts = [(1.3 + s * cx, .3 + t * cy, .075) for s, t in ((1, 1), (1, -1), (-1, 1), (-1, -1)) for cx, cy in ((2.2, .6), (.9, 1.5), (2.8, 2.6))]
+    high, f = 1.54, 1e9
+    waves = cavity(signal, posts, high, f, 4.6, [extra] * len(posts)).imag / (2 * pi * f)
+    lines = ch.barrels(signal, posts, extra=[extra / high] * len(posts)) * high
+    assert lines == pytest.approx(waves, rel=.12 if extra else .03)
+
+
+def test_two_barrels_couple_through_their_mutual_inductance():
+    """Matched lines with one via each and no coupling between the tracks: the far end hears j w M I / 2 with I = V / (2 Z0)."""
+    b = board(*(SimpleNamespace(net=n, layer=layer, w=.1, a=(x, y), b=(x + 20., y), length=20.) for n, y in (("A", 0.), ("B", .6)) for layer, x in (("F.Cu", 0.), ("B.Cu", 20.))))
+    b.stack.gaps = [(1.5, 4.)]
+    b.vias = [SimpleNamespace(net=n, x=x, y=y, size=.35, drill=.15) for n, x, y in (("A", 20., 0.), ("B", 20., .6), ("GND", 21., .3))]
+    b.pads = [pad(n, "U" + n, 0., y) for n, y in (("A", 0.), ("B", .6))]
+    for n, y in (("A", 0.), ("B", .6)):
+        p = pad(n, "D" + n, 40., y)
+        p.on = lambda layer: layer == "B.Cu"
+        b.pads.append(p)
+    f, fields = np.array([1e8, 5e8]), Ideal(0, 0)
+    a, o = (ch.Chain(ch.Line(b, n, f"U{n}.1", f"D{n}.1"), fields, f, 0.) for n in "AB")
+    m = float(ch.barrels([(20., 0., .075), (20., .6, .075)], [(21., .3, .075)])[0, 1]) * 1.535
+    got = np.abs(ch.crosstalk(a, o, fields, a.listen(Z0, 0, 1 / Z0), o.drive(Z0, 0, 1 / Z0)))
+    assert m > 1e-10 and got == pytest.approx(2 * pi * f * m / (2 * Z0) / 2, rel=.02)

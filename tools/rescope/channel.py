@@ -17,6 +17,7 @@ import shapely as sh
 
 from rea_hardware import quasitem
 from rea_hardware.gates import dc_drop, line_sections
+from rea_hardware.gates.reference import filled_planes
 
 ROOT = Path(__file__).resolve().parents[2]
 C0, MU0, EPS0 = 2.99792458e11, 4e-7 * pi * 1e-3, 8.854e-15     # mm/s, H/mm, F/mm
@@ -194,17 +195,20 @@ class Line:
         return self.board.stack.copper[int(self.steps[k, 0])]
 
 
-def barrels(signal, ground, reach=6.):
-    """H/mm matrix of signal barrels [(x, y, radius)] whose return shares all GND barrels within reach, by the least energy: the exact two
+def barrels(signal, ground, reach=6., extra=None):
+    """extra: H/mm in series with each ground barrel. H/mm matrix of signal barrels [(x, y, radius)] whose return shares all GND barrels within reach, by the least energy: the exact two
     dimensional answer for long parallel rods. GND planes only carry the current between the rods; what they carry through their capacitance is left out."""
     x = np.array(signal, float).reshape(-1, 3)
     g = np.array(ground, float).reshape(-1, 3)
     far = np.hypot(g[:, None, 0] - x[None, :, 0], g[:, None, 1] - x[None, :, 1]).min(axis=1)
-    g = g[(far <= max(reach, far.min())) & (far > 1e-6)]
+    near = (far <= max(reach, far.min())) & (far > 1e-6)
+    g = g[near]
     a = np.r_[x, g]
     d = np.hypot(a[:, None, 0] - a[None, :, 0], a[:, None, 1] - a[None, :, 1])
     np.fill_diagonal(d, a[:, 2])
     p, n, m = -MU0 / (2 * pi) * np.log(np.maximum(d, np.minimum(a[:, None, 2], a[None, :, 2]))), len(x), len(g)
+    if extra is not None:
+        p[n:, n:] += np.diag(np.asarray(extra, float)[near])
     # ground currents ig: all at one potential u, sum(ig) = -sum(is)
     system = np.block([[p[n:, n:], -np.ones((m, 1))], [np.ones((1, m)), np.zeros((1, 1))]])
     answer = np.linalg.solve(system, np.r_[-p[n:, :n], -np.ones((1, n))])
@@ -215,12 +219,69 @@ def rods(board):
     return [(v.x, v.y, v.drill / 2) for v in board.vias if v.net == "GND" and board.stack.copper[0] in board.span(v) and board.stack.copper[-1] in board.span(v)]
 
 
+class Returns:
+    """Loops of the signal barrels of a board between its planes. Where both planes of a gap are GND, the GND vias carry the return. Where one is a
+    supply, only capacitors join them: joined=False takes those of the board alone (too much coupling), joined=True takes the planes as one
+    (too little). Decoupling inside the chips, not published, puts the truth between the two."""
+    ESL, LAND, WAY = .25e-9, .4e-9, .5e-9          # H, H, H/mm: 0201 on the makers' pages, its lands and the way to its vias over the plane (pdn.mounting gives 0.5 to 1.1 nH)
+
+    def __init__(self, board, root, nets, joined):
+        st, self.at = board.stack, {}
+        self.z, y = {}, 0.
+        for i, name in enumerate(st.copper):
+            self.z[name] = y + st.cu_t[name] / 2
+            y += st.cu_t[name] + (st.gaps[i][0] if i < len(st.gaps) else 0)
+        vias = [v for v in board.vias if v.net in nets]
+        self.at = {(v.net, v.x, v.y): i for i, v in enumerate(vias)}
+        spots = [sh.Point(v.x, v.y) for v in vias]
+        lands = {(p.ref, p.net): p for p in board.pads if p.ref.startswith("C")}
+        fills = {n: filled_planes(root, n) for n in {n for _, n in lands} | {"GND"} if n}
+        self.planes = {}
+        for name in st.copper[1:-1]:
+            count = {n: sum(f[name].distance(q) < .6 for q in spots) for n, f in fills.items() if name in f}
+            if count and max(count.values()) > len(spots) / 2:
+                self.planes[name] = max(count, key=lambda n: (count[n], n == "GND"))
+        ground, x = rods(board), [(v.x, v.y, v.drill / 2) for v in vias]
+        order = list(self.planes)
+        same = barrels(x, ground)
+        self.gaps = [(-1., self.z[order[0]] if order else 9., same)]
+        for a, b in zip(order, order[1:]):
+            m, high = same, self.z[b] - self.z[a]
+            pair = {self.planes[a], self.planes[b]}
+            if len(pair) == 2 and not joined:
+                posts, extra = [], []
+                for (ref, net), p in lands.items():
+                    q = lands.get((ref, *(pair - {net}))) if net in pair else None
+                    if q is not None and net == min(pair):
+                        way = sum(min(hypot(v.x - k.x, v.y - k.y) for v in board.vias if v.net == k.net) for k in (p, q))
+                        posts.append(((p.x + q.x) / 2, (p.y + q.y) / 2, .075))
+                        extra.append((self.ESL + self.LAND + self.WAY * way) / high)
+                m = barrels(x, posts, 60., extra)
+            elif len(pair) == 1 and pair != {"GND"}:
+                m = barrels(x, [(v.x, v.y, v.drill / 2) for v in board.vias if v.net in pair])
+            self.gaps.append((self.z[a], self.z[b], m))
+        if order:
+            self.gaps.append((self.z[order[-1]], 99., same))
+
+    def __call__(self, v, a, b, q, c, d):
+        """H between barrel v, passed from layer a to b, and barrel q, passed from c to d."""
+        i, j = self.at[v.net, v.x, v.y], self.at[q.net, q.x, q.y]
+        (l1, h1), (l2, h2) = sorted((self.z[a], self.z[b])), sorted((self.z[c], self.z[d]))
+        total = sum(max(0., min(h1, h2, hi) - max(l1, l2, lo)) * m[i, j] for lo, hi, m in self.gaps)
+        return float(total) * (1 if (self.z[b] > self.z[a]) == (self.z[d] > self.z[c]) else -1)
+
+
 class Chain:
     """Lumped sections of one line: series Z and shunt Y of every step over the frequencies f."""
 
-    def __init__(self, line, fields, f, via_pF=.5, mates=None):
-        """mates: [gap or None] per step, for the odd mode of a pair (half circuit), else the line alone."""
-        self.line, self.f = line, f
+    def __init__(self, line, fields, f, via_pF=.5, mate=None, caps=()):
+        """mate: the other Line of a pair, for its odd mode (half circuit), else the line alone. caps: [(x, y, farad)] to GND, put at the nearest step."""
+        mates = None
+        if mate is not None:
+            mates = [None] * len(line.steps)
+            for i, _, gap, _ in beside(line, mate):
+                mates[i] = gap
+        self.line, self.f, self.fields, self.caps = line, f, fields, caps
         st, w = line.board.stack, 2 * pi * f
         gnd = rods(line.board)
         z = {}
@@ -233,17 +294,31 @@ class Chain:
         shunt = defaultdict(list)
         for k, mm in line.hang:
             shunt[k].append(mm)
+        lumps = defaultdict(float)
+        for x, y_, farad in caps:
+            k = int(np.hypot(line.steps[:, 3] - x, line.steps[:, 4] - y_).argmin())
+            lumps[k + 1 if k > len(line.steps) / 2 else k] += farad
         vias = defaultdict(list)
         for k, v, a, b in line.vias:
             vias[k].append((v, a, b))
         for k in range(len(line.steps) + 1):
             for v, a, b in vias[k]:
                 height = abs(z[a] - z[b])
-                L = height * float(barrels([(v.x, v.y, v.drill / 2)], gnd)[0, 0]) if height and gnd else 0.
-                self.via_at.append((len(self.parts), v, height))
+                loop = getattr(fields, "returns", None)
+                if loop:
+                    L = loop(v, a, b, v, a, b)
+                else:
+                    L = height * float(barrels([(v.x, v.y, v.drill / 2)], gnd)[0, 0]) if height and gnd else 0.
+                twin = min((q for q in mate.vias), key=lambda q: hypot(q[1].x - v.x, q[1].y - v.y), default=None) if mate is not None else None
+                if L and twin is not None and hypot(twin[1].x - v.x, twin[1].y - v.y) < 2:       # the opposite current in the other barrel
+                    q = twin[1]
+                    L -= loop(v, a, b, *twin[1:]) if loop else height * float(barrels([(v.x, v.y, v.drill / 2), (q.x, q.y, q.drill / 2)], gnd)[0, 1])
+                self.via_at.append((len(self.parts), v, height, a, b))
                 self.parts.append(("shunt", None, 1j * w * via_pF * 1e-12 / 2))
                 self.parts.append(("series", 1j * w * L, None))
                 self.parts.append(("shunt", None, 1j * w * via_pF * 1e-12 / 2))
+            if lumps[k]:
+                self.parts.append(("shunt", None, 1j * w * lumps[k]))
             for mm in shunt[k]:
                 i = min(k, len(line.steps) - 1)
                 self.parts.append(("shunt", None, 1j * w * fields.alone(line.layer(i), line.steps[i, 1])[0] * mm))
@@ -325,11 +400,12 @@ def crosstalk(victim, other, fields, heard, driven, pairs=None):
         cm, lm = fields.mutual(layer, wide, gap)
         a, b = victim.at[i], other.at[j]
         out += 1j * w * mm * (cm * (vd[b] + vd[b + 1]) / 2 * (vh[a] + vh[a + 1]) / 2 * abs(cos) + lm * cos * (id_[b] + id_[b + 1]) / 2 * (ih[a] + ih[a + 1]) / 2)
-    gnd = rods(victim.line.board)
-    for a, v, high in victim.via_at:              # barrels side by side, the return shared by all GND vias around
-        for b, q, high2 in other.via_at:
-            if hypot(v.x - q.x, v.y - q.y) < 3 and gnd and min(high, high2):
-                m = min(high, high2) * float(barrels([(v.x, v.y, v.drill / 2), (q.x, q.y, q.drill / 2)], gnd)[0, 1])
+    loop = getattr(fields, "returns", None)
+    gnd = None if loop else rods(victim.line.board)
+    for a, v, high, *way in victim.via_at:              # barrels side by side, the return shared by all GND vias around
+        for b, q, high2, *way2 in other.via_at:
+            if hypot(v.x - q.x, v.y - q.y) < (12 if loop else 3) and (loop or gnd) and min(high, high2):
+                m = loop(v, *way, q, *way2) if loop else min(high, high2) * float(barrels([(v.x, v.y, v.drill / 2), (q.x, q.y, q.drill / 2)], gnd)[0, 1])
                 out += 1j * w * m * id_[b + 1] * ih[a + 1]
     return out
 

@@ -10,7 +10,8 @@ defines tDS and tDH. Neighbours are all DDR nets within 0.6 mm on the layer. The
 The budget then takes off the memory's own needs (ddr_timing.SHEET), the shortest half clock, VREF and the jitter that crosstalk puts on strobe or clock.
 What is left is for the H616: skew between its outputs, jitter, setup and hold of its receivers, steps of its delay lines, package. None of
 that is published, so a budget that stays positive is "NOT PROVABLE, n ps left", never PASS. A negative one is a FAIL of the channel as such.
-Not in it: noise of the supply when many lines switch, and the way from GND to the supply plane that B.Cu lines run over (In4), which goes through capacitors.
+Where a via leaves a GND plane for a supply plane, only capacitors join them. --return gives both bounds, see channel.Returns.
+Not in it: noise of the supply when many lines switch.
 """
 import argparse
 from collections import defaultdict
@@ -22,7 +23,7 @@ import re
 
 import numpy as np
 
-from rea_hardware import routing
+from rea_hardware import routing, sexpr
 
 if __package__:
     from . import channel as ch, ddr_timing as dt
@@ -74,12 +75,14 @@ def role(net):
 
 
 class Bus:
-    def __init__(self, board, bits=16):
+    def __init__(self, board, bits=16, root=None, joined=True):
         self.board, self.fields = board, ch.Fields(board.stack)
         nets = [n for n in sorted(board.nets()) if role(n)[0]]
         self.pins = {n: {p.ref: f"{p.ref}.{p.num}" for p in board.pads if p.net == n} for n in nets}
         self.write = {n: ch.Line(board, n, self.pins[n]["U1"], self.pins[n]["UD1"]) for n in nets}
         self.read = {n: ch.Line(board, n, self.pins[n]["UD1"], self.pins[n]["U1"]) for n in nets if role(n)[0] in ("DQ", "DQS")}
+        if root is not None:
+            self.fields.returns = ch.Returns(board, root, set(nets), joined)
         self.waves = {"write": ch.Wave(UI, bits), "read": ch.Wave(UI, bits), "command": ch.Wave(2 * UI, bits // 2, 128)}
         self.chains, self.beside = {}, {}
         for kind, wave in self.waves.items():
@@ -128,7 +131,7 @@ class Bus:
                     pairs = self.near(kind, n, m)
                 else:
                     pairs = self.beside.setdefault((kind, n, m), ch.beside(lines[n], self.write[m]))
-                vias = any(np.hypot(a[1].x - b[1].x, a[1].y - b[1].y) < 2 for a in mine.via_at for b in chain(m).via_at)
+                vias = any(np.hypot(a[1].x - b[1].x, a[1].y - b[1].y) < (12 if hasattr(self.fields, 'returns') else 2) for a in mine.via_at for b in chain(m).via_at)
                 if not pairs and not vias:
                     continue
                 if m not in driven:
@@ -264,8 +267,8 @@ def note(worst, rows, own, c):
         w["height"], w["width"] = min(w["height"], row["height_mV"]), min(w["width"], row["width"])
 
 
-def run(board, only=None):
-    bus, out = Bus(board), {}
+def run(board, only=None, root=None, joined=True):
+    bus, out = Bus(board, root=root, joined=joined), {}
     groups = {}
     for n in bus.write:
         kind, byte = role(n)
@@ -298,12 +301,15 @@ def main():
     cli.add_argument("--net", action="append")
     cli.add_argument("--gnd-via", action="append", default=[], metavar="X,Y", help="try the board with a GND via more")
     cli.add_argument("--clock", type=float, default=dt.CLOCK_HZ / 1e6, help="MHz")
+    cli.add_argument("--return", dest="joined", choices=("planes", "capacitors"), default="capacitors",
+                     help="how the return current gets from GND to a supply plane: as if they were one, or by the capacitors of the board alone")
     args = cli.parse_args()
     set_clock(args.clock * 1e6)
     board = routing.load(args.pcb, args.pcb.with_suffix(".kicad_pro"))
     like = next(v for v in board.vias if v.net == "GND")
     board.vias.extend(replace(like, x=float(q.split(",")[0]), y=float(q.split(",")[1])) for q in args.gnd_via)
-    bus, out = run(board, args.net)
+    bus, out = run(board, args.net, sexpr.load(args.pcb), args.joined == "planes")
+    print(f"Planes at the DDR vias: {bus.fields.returns.planes}. Return between unlike planes: {args.joined}")
     print(f"DDR3L channel of {args.pcb.name} at {dt.CLOCK_HZ / 1e6:g} MHz. Bounds over {len(WRITE)} write, {len(READ)} read and {len(COMMAND)} command corners. H616 drivers and receivers are assumed")
     bad = 0
     for (name, kind), worst in out.items():
