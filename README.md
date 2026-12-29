@@ -111,9 +111,10 @@ Check the height first: in the present layouts the H616 is on the back of the bo
 | Power chip | 120 to 122 °C | 163 to 164 °C | 125 °C |
 | Radio | 123 to 138 °C | 146 to 158 °C | 125 °C |
 | 3.3 V converter: **may** exceed its limit, its efficiency is not known | 92 to 131 °C | 103 to 145 °C | 125 °C |
+| 5 V converter | 119 to 125 °C | 133 to 135 °C | 125 °C |
 | SoC with a heatsink of 24 °C/W and a fan (2 m/s along both faces) | 67 to 68 °C | 97 to 99 °C | 105 °C |
 
-You would notice that the board gets slow within seconds and then shuts down. The firmware watches the SoC only. A heatsink without a fan is not enough. With both, every part stays inside its limit in 25 °C air after slowing down, by the middle of our assumptions; in 40 °C air only with SYS at 0 W. In a closed case the SoC gets 15 to 50 °C hotter still.
+You would notice that the board gets slow within seconds and then shuts down. The firmware watches the SoC only. A heatsink without a fan is not enough. With both, all six parts of this table stay inside their limits in 25 °C air after slowing down, by the middle of our assumptions; in 40 °C air only with SYS at 0 W. In a closed case the SoC gets 15 to 50 °C hotter still.
 
 The rows with the guide's maxima are pessimistic: 1.5 W on SYS includes the GPU, which is switched off. In these conditions the board may shut down. Use a heatsink and a fan, or less load.
 Sources and assumptions: [TABLES.md](docs/fab/electrical/TABLES.md), section 5. The first board is measured in [BRINGUP.md](firmware/BRINGUP.md), section 11.7.
