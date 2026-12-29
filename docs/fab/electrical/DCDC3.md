@@ -54,7 +54,7 @@ The Chameleon has the same rails, so the factory order that starts it starts our
 | No start at plug-in | Accepted by the owner, 29 Dec: a short touch of TP13 to GND, about 1 s, at each plug-in. Over 6 s switches the PMIC off | Rails stay at 0 V |
 
 ## A start pulse on PWRON: not needed
-**Closed by the owner's decision of 29 Dec:** no circuit change. If the board does not start by itself, he accepts a touch of TP13 at each plug-in. The test is BRINGUP.md 11.18.
+**Closed by the owner's decision of 29 Dec:** no circuit change. If the board does not start by itself, the owner accepts a touch of TP13 at each plug-in. The test is BRINGUP.md 11.18.
 
 Short result of the study on paper: no circuit can be guaranteed, because X-Powers publishes neither how long PWRON must be low nor the pull-up inside the pin. A larger CP14 cannot be shown to work and could hold PWRON low for over 6 s, which switches the PMIC off.
 
