@@ -422,18 +422,18 @@
    ],
    "max_delta_K": 60,
    "upper": {
-    "lcsc": "C852519",
-    "mpn": "RT0402BRD07137KL",
-    "ohm": 137000,
+    "lcsc": "C851087",
+    "mpn": "AT0402BRD0768K1L",
+    "ohm": 68100,
     "tolerance": 0.001,
     "tcr_ppm_K": 25,
     "outside": "R40.1",
     "junction": "R40.2"
    },
    "lower": {
-    "lcsc": "C6207374",
-    "mpn": "RT0201BRD0730KL",
-    "ohm": 30000,
+    "lcsc": "C852215",
+    "mpn": "RT0201BRD0715KL",
+    "ohm": 15000,
     "tolerance": 0.001,
     "tcr_ppm_K": 25,
     "outside": "R41.2",
@@ -993,8 +993,8 @@
     "source": "Yageo RT0201 dimensions and ordering pp 2,5",
     "spacing_class": "0201"
    },
-   "C6207374": {
-    "lcsc": "C6207374",
+   "C852215": {
+    "lcsc": "C852215",
     "size_mm": [
      0.6,
      0.3
@@ -1007,8 +1007,8 @@
     "source": "Yageo RT0201 dimensions and ordering pp 2,5",
     "spacing_class": "0201"
    },
-   "C852519": {
-    "lcsc": "C852519",
+   "C851087": {
+    "lcsc": "C851087",
     "size_mm": [
      1,
      0.5
@@ -1018,7 +1018,7 @@
      0.55
     ],
     "minimum_gap_mm": 0.2,
-    "source": "Yageo RT0402 dimensions and ordering pp 2,5",
+    "source": "Yageo AT0402 dimensions and ordering pp 2,4",
     "spacing_class": "0402"
    },
    "C85923": {

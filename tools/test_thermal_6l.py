@@ -36,9 +36,9 @@ def test_the_planned_load_and_the_sum_of_the_maxima_are_two_rows(monkeypatch):
     import five_volt
     text = (ROOT / "docs/fab/electrical/TABLES.md").read_text()
     text = text[text.index("### 1c."):text.index("### 1d.")]
-    parts = [float(w) for w in re.findall(r"^\| [^|]+ \| ([\d.]+) W \|", text[text.index("| Part of the 5.78 W"):], re.M)]
-    assert len(parts) == 5 and sum(parts) == pytest.approx(5.78, abs=.02) and five_volt.USEFUL_W == pytest.approx(5.782, abs=.0005)
-    assert "2.252 A at 4.845 V" in text and f"{five_volt.solve(4.845)['input_A']:.3f}" == "2.252"
+    parts = [float(w) for w in re.findall(r"^\| [^|]+ \| ([\d.]+) W \|", text[text.index("| Part of the 5.77 W"):], re.M)]
+    assert len(parts) == 5 and sum(parts) == pytest.approx(5.77, abs=.02) and five_volt.USEFUL_W == pytest.approx(5.773, abs=.0005)
+    assert "2.249 A at 4.845 V" in text and f"{five_volt.solve(4.845)['input_A']:.3f}" == "2.249"
     planned, each = parts[3:], (1.36, 1.5)          # DRAM through a converter, IO and +1V8 through linear regulators at 5 V
     watts = five_volt.BOARD_W + (each[0] - planned[0]) / .8 + each[1] - planned[1] / .8
     monkeypatch.setattr(five_volt, "BOARD_W", watts)

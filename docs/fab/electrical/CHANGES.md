@@ -149,16 +149,16 @@ New net **+5V1** from a TPS63802 buck-boost. It feeds the switches U4 (TYPEC2), 
 | 5.0 V | 93.4 % | 0.612 A | 0.635 A |
 | 5.2 V | 93.6 % | 0.587 A | 0.611 A |
 
-- **eFuse margin**, whole board, 5.78 W at 80 % (5.77 W before R40 and R41 changed), 0.5 A on TYPEC2, HDMI connected, nothing on J1 and DP40, against the lowest limit of 2.299 A:
+- **eFuse margin**, whole board, 5.77 W at 80 %, 0.5 A on TYPEC2, HDMI connected, nothing on J1 and DP40, against the lowest limit of 2.299 A:
 
 | At the TYPEC1 plug | Input at Fig 10-10 / 90 % | Margin at Fig 10-10 / 90 % |
 |---|---|---|
-| 4.75 V | 2.278 / 2.302 A | 0.021 / **-0.003 A** |
-| 4.845 V | 2.229 / 2.252 A | 0.070 / 0.047 A |
-| 5.0 V | 2.153 / 2.175 A | 0.146 / 0.124 A |
-| 5.1 V | 2.107 / 2.129 A | 0.192 / 0.170 A |
+| 4.75 V | 2.275 / 2.299 A | 0.024 / **0.000 A** |
+| 4.845 V | 2.226 / 2.249 A | 0.073 / 0.050 A |
+| 5.0 V | 2.150 / 2.173 A | 0.149 / 0.126 A |
+| 5.1 V | 2.104 / 2.126 A | 0.195 / 0.173 A |
 
-  At 4.75 V the board is 3 mA over the lowest limit. The rule is therefore at least 4.845 V at the plug, the low end of a 5.1 V supply with -5 % load regulation.
+  At 4.75 V the board takes the lowest limit and 0.1 mA more. The rule is therefore at least 4.845 V at the plug, the low end of a 5.1 V supply with -5 % load regulation.
 - **Enable and sequence**: EN comes from +5V through R52/R53. U8 starts at 3.83 to 4.32 V and stops at 3.47 to 3.94 V. It starts with +5V, before the PMIC rails. U4 still waits
   for a USB device (U7 and Q2, which need +3V3), U5 for +3V3_VCC_IO. So U8 starts into its own capacitors, CU4 and CC7 only: about 0.1 mC, an estimated 2 A for 0.1 ms.
 - **Back-feed**: MODE is low (PFM), in which U8 does not take current back from its output. With EN low the output is disconnected (at most 0.6 uA into VOUT, given at 3.6 V in; TI does not
@@ -216,7 +216,7 @@ New net **+5V1** from a TPS63802 buck-boost. It feeds the switches U4 (TYPEC2), 
 | U2 (AXP313A) / U3 (SY8089) | 3.0 V / 2.7 V, data sheets | 4.659 V | over 1.6 V |
 | U4, U5, U9 / U6 | 1.8 V / 2.7 V, data sheets | 4.943 V / 4.788 V | over 2 V |
 
-  The load line case 5 W at 150 mOhm gives 4.69 V on +5V. Its floor there is now 4.641 V: below it the board with the 2.9 W budget takes more than the lowest eFuse limit. The pins alone would allow 4.374 V. No load with a 4.75 V minimum is left on +5V. Loads and copper allowance: `docs/WAIVERS.md`, waiver 10. This floor is lower than the 4.75 V in `rea/critical-baseline.json`: waiver 10. `tools/rescope/rail_case.py` solves +5V on the copper of a layout at 4.845, 5.0 and 5.1 V at the plug, each with its budget. TYPEC2, HDMI, J1 and DP40 are judged behind U8. The copper of a layout is judged at each pin by
+  The load line case 5 W at 150 mOhm gives 4.69 V on +5V. Its floor there is now 4.636 V: below it the board with the 2.9 W budget takes more than the lowest eFuse limit. The pins alone would allow 4.374 V. No load with a 4.75 V minimum is left on +5V. Loads and copper allowance: `docs/WAIVERS.md`, waiver 10. This floor is lower than the 4.75 V in `rea/critical-baseline.json`: waiver 10. `tools/rescope/rail_case.py` solves +5V on the copper of a layout at 4.845, 5.0 and 5.1 V at the plug, each with its budget. TYPEC2, HDMI, J1 and DP40 are judged behind U8. The copper of a layout is judged at each pin by
   section dc_drop of `rea/critical.json`, and with the whole 0.52 A on J1, on DP40 and half on each by `tools/rescope/j1_case.py`.
 - **DP40 pins 2 and 4 moved from +5V to ACC_5V** (28 Dec), behind U9 together with J1. On +5V they had 4.659 V at 4.845 V at the plug, under the 4.75 V they are held to.
   - The 4.75 V came from commit 1542c19, "the USB 2.0 minimum at a high-power port". It was never sourced for a header, and no source sets a minimum there: not the Raspberry Pi HAT design guide (5 V +/-5 % is its rule for a supply that feeds the Pi),
@@ -235,7 +235,7 @@ New net **+5V1** from a TPS63802 buck-boost. It feeds the switches U4 (TYPEC2), 
 | Output limit | 1.0 A | highest output current of TI's typical curves at 5.2 V out (p23, p24 Figs 10-10, 10-13, 10-14). TI guarantees none at 5 V: 2 A on p1 is for 3.3 V out. Eq 1 and 2 (p18) with the 4 A minimum peak current in boost (p6) give at least 2.6 A |
 | U6 | 2.206 A against 2.297 A | sum of the case "Simultaneous load" against RE2 and the 11 % of TI TPS259470 SLVSFC9C |
 
-  This case has only 17 mA on the 5 V pins of J1 and DP40 and is lighter than the full peak load above. The 0.047 A at 4.845 V in the table above still decides the power budget.
+  This case has only 17 mA on the 5 V pins of J1 and DP40 and is lighter than the full peak load above. The 0.050 A at 4.845 V in the table above still decides the power budget.
 - **Checks still open**: (1) The protection gate was tried on layout M k14, which has U8 and U9: all three converter paths resolve. (2) The load case of dc_drop has only 17 mA on the 5 V pins of J1 and DP40, what the budget leaves beside a full TYPEC2. 0.52 A on J1, on DP40 and half on each, with only the bleeder on TYPEC2, are solved by `tools/rescope/j1_case.py`, a separate audit of check_design.py: the protection gate wants the full load of every port in every case of critical.json. The copper drop on +3V3 with a load on their 3.3 V pins is not checked.
 
 ## AVCC regulator, inductors, small values, 28 Dec 2026 (branch fab/sch-values)
@@ -255,12 +255,12 @@ Reasons and limits: [TABLES.md](TABLES.md). Both layouts must be synced with `to
 | R49 | 1k -> 100k, TYPEC2 VBUS to GND | C106224, already on the BOM |
 
 - **Not changed, decided:** CS1, CS2 18 pF; CW20, CW21 24 pF; ED2; no 150 uF at TYPEC2.
-- **Load of U10:** 0.013 A is planned on +5V, the share of three balls, 0.1 A at most. The 0.013 A take the same from the margin of U6 in the protection gate. The useful load (5.77 W then) and the budget of 2.9 / 3.2 / 3.5 W were not changed.
+- **Load of U10:** 0.013 A is planned on +5V, the share of three balls, 0.1 A at most. The 0.013 A take the same from the margin of U6 in the protection gate. The useful load (5.77 W) and the budget of 2.9 / 3.2 / 3.5 W were not changed.
 - **Input of U10 on +5V, not +3V3:** figure 5-42 of the H616 sheet (p55) has AVCC in the first group with VCC_PLL. With +5V already there, AVCC follows +1V8 by about 1.2 ms (typical values). From +3V3 it came about 2 ms after VCC_IO, after two soft starts. EN is on +1V8. TI's sheet gives EN an internal pull-up of 400 nA (typical, no maximum), not a pull-down, so AVCC stays off only while something holds +1V8 below 0.4 V. R56 does this, see the next entry. U10 takes up to 16 V. It loses more: 0.36 W at 0.1 A. +3V3_VCC_IO as input would also save the soft start of U3, but heats the PMIC and hangs on its order.
 - **R56, 100k from +1V8 to GND:** at the typical 400 nA EN sits at 0.04 V. TI's figure 7-30 shows at most about 0.53 uA at 5.9 V in and 150 C, also typical: 0.055 V with R56 at its highest value (104k: 1 %, and 200 ppm/K over 125 K). The limit of 0.4 V is reached at 3.8 uA, 9.6 times the typical current and 7 times the highest curve. TI gives no maximum, so this is margin, not proof. The load is 19 uA at most on the 300 mA of ALDO1, and 1.8 V over 100k is 33 uW. A smaller resistor is not needed. The X-Powers sheet (v1.0) gives ALDO1 its own discharge path when it is off and no limit against a resistor at the output. The H616 sheet asks that VCC_PLL and VCC_IO rise together (p55) and has no rule for power-off (p56): R56 changes neither. The second source of U10, TLV75718P, has no pull-up at EN (10 nA typical).
 - **What R56 cannot hold:** more than 3.8 uA into +1V8 from outside. The one path found is an HDMI display that is on while our board is off: its 3.3 V termination reaches the TMDS balls of U1, which are in the VCC_HDMI domain (H616 sheet p25), and VCC_HDMI is on +1V8. No sheet says how much current gets through. +1V8 itself is then lifted too, so this is not AVCC alone. BRINGUP.md step 6b measures it.
 - **Copper of AVCC:** 2 mV for each of H17, D18 and H20, supply and ground together. That is the guide's 1.78 V, not only the 1.764 V of the H616 sheet.
-- **Heat of U3** is as before U10: 0.17 A on the 3.3 V pins at 50 C air needs an efficiency of 85 %. Typical: 94 %. Since R40 137k: 0.16 A.
+- **Heat of U3** is as before U10: 0.17 A on the 3.3 V pins at 50 C air needs an efficiency of 85 %. Typical: 94 %. Since R40 68.1k: 0.16 A.
 - **Start:** 36 uF more on +5V, and 2.2 uF of C55, which the model leaves out (under 1 %). The plug current during the ramp is 0.15 A nominal and 0.35 A at most, was 0.13 and 0.31 A.
 - **Output ripple of U3** is about 47 % higher with the smaller L2. It is not calculated further.
 
@@ -311,17 +311,25 @@ U10 C2870458: 216, second source above. L2 C24383011: 856. LP1-LP3 C5122469: 184
 ## R40 and R41 for the reserve of the radio, 29 Dec 2026 (branch fab/r40)
 | Part | Change | LCSC (JLC assembly stock, LCSC stock, price) |
 |---|---|---|
-| R40 | 45.3k -> 137k, 0402 0.1 % 25 ppm/K RT0402BRD07137KL, same land | C852519 (995, 980, 0.03 USD) |
-| R41 | 10k -> 30k, 0201 0.1 % 25 ppm/K RT0201BRD0730KL, same land | C6207374 (3719, 1880, 0.07 USD) |
+| R40 | 45.3k -> 68.1k, 0402 0.1 % 25 ppm/K AT0402BRD0768K1L, same land | C851087 (6496, 6490, 0.04 USD) |
+| R41 | 10k -> 15k, 0201 0.1 % 25 ppm/K RT0201BRD0715KL, same land | C852215 (16349, 16340, 0.07 USD) |
 
-- **Why:** the radio on layout D had 28.7 mV of its 30 mV reserve. +3V3 goes from 3.236 / 3.318 / 3.401 V to **3.253 / 3.340 / 3.428 V**: 17 mV more at the low end, so about 45.6 mV with the copper of base_d25.
+- **Why:** the radio on layout D as routed (g1, 2d774d7c) has 29.9 mV of its 30 mV reserve. +3V3 goes from 3.236 / 3.318 / 3.401 V to **3.241 / 3.324 / 3.408 V**: 4.7 mV more at the low end, so 34.6 mV.
+- **A small step on purpose.** 137k and 30k (3.253 / 3.340 / 3.428 V) stood on this branch before. They gave 46.8 mV, but took 7 mV from the copper of +5V to U8, and D as routed was 1.6 mV short there. The check of the device tree
+  refused them too: +3V3 may be 1 % off its 3.30 V, and 3.340 V is 1.2 %.
+- **Least copper a layout must keep, held by checks:** at most **59.6 mV, 25.9 mOhm** from the plug to U8.10 and back at 5.1 V (`rail_case.py`; g1 56.2 mV), and at most **10.8 mV** from U3 to UW1.9 and back in the load case of the board
+  (30 mV reserve in `rea/critical.json`; g1 6.2 mV). `test_rail_case_6l.py` and `test_board_current.py` hold both numbers.
 - **All limits below use the wide range**, with 60 K and the bias current of FB. The 3.246 to 3.390 V in older texts leave both out.
-- **Why not R40 46.4k alone:** 3.300 to 3.468 V. The flash and the SD card drive U1 pins on VCC_IO, which take VCC_IO + 0.3 V, 3.501 V at the lowest VCC_IO. With ripple 32 mV are left, less 9 mV of drop in VCC_IO and up to 29 mV when the radio stops sending: -6 mV. The new pair keeps 34 mV on D and 24 mV on M by the same sum, at the planned 0.06 A of VCC_IO. At 0.2 A, the maximum of that rail, D keeps 15 mV and **M is at -20 mV** until its VCC_IO copper to F5 is wider (TABLES 1d).
-- **Other steps:** no 45.9k and no 9.88k in 0.1 % with stock. 68.1k and 15k give 4.7 mV, 3.4 over the need. 90.9k and 20k: 20k has 50 ppm/K, so 2.5 mV. 54.9k and 12k: 25.8 mV, the 12k has 90 in assembly stock and another maker's land. 37.4k and 8.2k are under the 10k that the SY8089 sheet asks for (p7).
-- **The divider has 25 kOhm at FB instead of 8.2.** The sheet recommends 10k to 1M and calculates with 100k and 50k, 33 kOhm (p7). R40 and R41 stay close to U3.5 as checked in `local_power.py`.
+- **Sheets read:** AT0402 (Yageo AT series V.6, p2, p4): code B is 0.1 %, D is 25 ppm/K, made from 10 Ohm to 100k. RT0201 (Yageo RT series V.16, p2, p5): the same codes, 10 Ohm to 75k. Bodies 1.00 +/-0.10 x 0.50 +/-0.05 and
+  0.60 +/-0.03 x 0.30 +/-0.03 mm, terminals 0.25 +/-0.10 and 0.15 +/-0.05 mm below: the same as the parts before, so the same lands. Neither sheet has a land pattern; both point to another Yageo document.
+- **FB current of U3:** at most 50 nA either way (p4, given with FB at VIN). Through 68.1k that is 3.4 mV, 2.3 mV with 45.3k. It is in the range above. The divider carries 40 uA, 800 times the bias current.
+- **Noise at FB:** the sheet gives no limit for it. It asks for 10k to 1M for both resistors and calculates with 100k and 50k, 33 kOhm at FB (p7). We have 12.3 kOhm (8.2 before), so less than the example. It also asks to keep R40, R41 and
+  the FB track away from LX (p8); `fb_clearance.py` holds that, on g1 1.14 mm against 0.8.
+- **Why not R40 46.4k alone:** 3.300 to 3.468 V. The flash and the SD card drive U1 pins on VCC_IO, which take VCC_IO + 0.3 V, 3.501 V at the lowest VCC_IO: -6 mV on D (TABLES 1d). The new pair keeps 54 mV on D at the planned 0.06 A of VCC_IO
+  and 34 mV at 0.2 A, the maximum of that rail.
 - **Heat of U3:** the 3.3 V pins of J1 and the header go from 0.17 to **0.16 A** together. The checks of the copper stay at 0.17 A.
-- **Input:** the same loads take 5.78 W instead of 5.77 W, U6 3 to 4 mA more: 0.047 A left at 4.845 V, 0.051 before. **At 4.75 V at the plug 3 mA over the lowest limit of U6**; 4.845 V stays our minimum.
-- **Budgets** of 2.9 / 3.2 / 3.5 W and 0.52 A stay: with them 25, 36 and 21 mA are left to the lowest limit, 20 are asked.
-- **Waiver 10 is stricter:** the lowest +5V goes from 4.634 / 4.767 / 4.900 V to 4.641 / 4.774 / 4.907 V, so a layout has 7 mV less for its copper. D uses 54.2 of 54.6 mV to U8 at 5.1 V. The allowances of `rea/critical.json` for the drop on +5V keep their old size.
-- **Start and power off are as before:** U3 follows VCC_IO through R39. +3V3 comes after VCC_IO and may outlast it when the power goes, by the charge of the same 54 uF. 22 mV do not change that.
+- **Input:** the same loads take 3 mW more, U6 1 mA more: 0.050 A left at 4.845 V. **At 4.75 V at the plug nothing is left (0.1 mA over the lowest limit of U6)**; 4.845 V stays our minimum.
+- **Budgets** of 2.9 / 3.2 / 3.5 W and 0.52 A stay: with them 27, 38 and 23 mA are left to the lowest limit, 20 are asked.
+- **Waiver 10 is stricter:** the lowest +5V goes from 4.634 / 4.767 / 4.900 V to 4.636 / 4.769 / 4.902 V, so a layout has 2 mV less for its copper. The allowances of `rea/critical.json` for the drop on +5V keep their old size.
+- **Start and power off are as before:** U3 follows VCC_IO through R39. +3V3 comes after VCC_IO and may outlast it when the power goes, by the charge of the same 54 uF. 6 mV do not change that.
 - **BOM:** one line more, R51 keeps the 10k C852211. In the layouts only value and order code of R40 and R41 change.

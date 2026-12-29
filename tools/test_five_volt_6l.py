@@ -41,7 +41,7 @@ def test_u8_stays_on_over_the_whole_input_range():
     assert off_v[1] < on_v[1] < fv.solve(4.75)["u8_V"]
 
 
-@pytest.mark.parametrize("plug,margin", [(4.75, -.003), (4.845, .047), (5., .124), (5.1, .170)])
+@pytest.mark.parametrize("plug,margin", [(4.75, 0.), (4.845, .050), (5., .126), (5.1, .173)])
 def test_efuse_margin(plug, margin):
     assert fv.solve(plug)["margin_A"] == pytest.approx(margin, abs=.001)
 
@@ -50,7 +50,7 @@ def test_3v3_accessories_reach_the_efuse():
     """0.1 A from a 3.3 V pin is over 0.07 A at the input. It was left out before, and next to a full TYPEC2 it takes the whole margin at 4.845 V."""
     alone, both = fv.solve(4.845, fv.accessory_W(usb=.5)), fv.solve(4.845, fv.accessory_W(usb=.5, pins_3V3=.1))
     assert alone["margin_A"] - both["margin_A"] > .07 and both["margin_A"] < 0
-    assert fv.accessory_W(pins_3V3=.1) >= .1 * 3.43 / .96  # the best typical efficiency of the SY8089
+    assert fv.accessory_W(pins_3V3=.1) >= .1 * 3.41 / .96  # the best typical efficiency of the SY8089
 
 
 @pytest.mark.parametrize("plug", [4.845, 5., 5.1])
@@ -78,7 +78,7 @@ def test_u8_carries_the_whole_budget(plug):
     assert fv.solve(plug, fv.budget_W(plug) * high / fv.output()[1])["margin_A"] > .01
 
 
-@pytest.mark.parametrize("plug, least", [(4.845, 4.641), (5., 4.774), (5.1, 4.907)])
+@pytest.mark.parametrize("plug, least", [(4.845, 4.636), (5., 4.769), (5.1, 4.902)])
 def test_lowest_rail_for_the_efuse(plug, least):
     """Below this voltage at U6 the board and its budget take more than the lowest limit. Each plug voltage keeps its rail above it."""
     watts = fv.budget_W(plug)

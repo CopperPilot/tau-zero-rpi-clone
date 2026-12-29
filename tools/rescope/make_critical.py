@@ -114,7 +114,7 @@ BODIES = {
     "C851667": dict(size_mm=[.6, .3], max_size_mm=[.63, .33], spacing_class='0201',
                     source="Yageo RC_L datasheet, RC0201 outline, 0.60 ±0.03 x 0.30 ±0.03 mm"),
     "C852949": dict(size_mm=[1, .5], max_size_mm=[1.1, .55], spacing_class="0402",
-                    source="Yageo RT0402 dimensions and ordering pp 2,5, as C852519"),
+                    source="Yageo RT0402 dimensions and ordering pp 2,5, as C852795"),
     "C2940213": dict(size_mm=[7.5, 13.3], max_size_mm=[7.6, 13.4], spacing_class="BGA",
                      source="Samsung K4B4G1646E Rev 1.1 p6, 7.50 x 13.30 +/-0.10 mm"),
     "C2798300": dict(size_mm=[12, 12], max_size_mm=[12.1, 12.1], spacing_class="QFN",
@@ -221,8 +221,8 @@ def startup():
         ("tcxo-ramp", "requirement", "Y3.2@start", "Y3.2@at_1v6", 1_600_000, 16 * ms,
          "Epson TG-3541CE rev 3.0 section 10.1, supply rise 1 to 10 ms/V from 0 to 1.6 V"),
         ("tcxo-rc", "dependency", "Y3.2@start", "Y3.2@at_1v6", 3_600_000, 10 * ms,
-         "RW22 10k into CW27 1 uF, integrated with the Samsung CL03A105MP3NSN DC bias curve. Short end: +3V3 at 3.43 V in "
-         "0.3 ms, capacitor -20 % tolerance, -15 % temperature, -5 % ageing. Long end: 3.253 V in 3 ms, +20 %, +15 %"),
+         "RW22 10k into CW27 1 uF, integrated with the Samsung CL03A105MP3NSN DC bias curve. Short end: +3V3 at 3.41 V in "
+         "0.3 ms, capacitor -20 % tolerance, -15 % temperature, -5 % ageing. Long end: 3.241 V in 3 ms, +20 %, +15 %"),
         ("ddr3-ramp", "requirement", "UD1.B2@at_300mv", "UD1.B2@valid", 0, 200 * ms, w),
         ("ddr3-reset-low", "requirement", "UD1.B2@valid", "UD1.T2@release", 200_000, None, w),
         ("ddr3-cke-low", "requirement", "UD1.K9@low", "UD1.T2@release", 10, None, w),
@@ -283,8 +283,8 @@ def dc_drop(design, protection, feedback, case_name="Simultaneous load", reserve
     avcc_in = .03 * 3 / 7
     # They are what the rails take together (SYS 1.1, DRAM 0.7, IO 0.06, +1V8 0.046 A). The rails above have each its own maximum, which is another question:
     # docs/fab/electrical/TABLES.md 1c. necks.py raises the inputs for the heat.
-    # SYS is 1.1 A here and 1.6 A at 0.94 V in the 5.78 W of 1c: this case need not be the full load, because the allowed drops below shrink by the
-    # ratio of its input current to that of the 5.78 W (share). rail_case.py calculates the 5.78 W itself.
+    # SYS is 1.1 A here and 1.6 A at 0.94 V in the 5.77 W of 1c: this case need not be the full load, because the allowed drops below shrink by the
+    # ratio of its input current to that of the 5.77 W (share). rail_case.py calculates the 5.77 W itself.
     pmic = {"U2.2": .24, "U2.17": .37, "U2.20": .36}
     usb_a, hdmi_a, acc_a = (sum(p.values()) for p in (usb, hdmi, flex))
     header_A = sum(a for p, a in flex.items() if p.startswith("DP40."))
@@ -420,7 +420,7 @@ CLOCK = {"WL_LPO": dict(
     assumptions="First year, monotone source, no overshoot, full load at receiver, 0.18 pF/mm plus 0.45 pF/via and 1 pF "
                 "pads. The sources give no period jitter: AMPAK asks for less than 1 Hz integrated from 300 Hz to 15 kHz. "
                 "Epson gives no edge time: 100 ns is 30 pF charged through 3 V at the 1 mA of VOH2. "
-                "Low supply: 3.253 V less 0.45 V in RW22 and 0.24 V compensation peak (95 uA for 0.7 ms, Epson p5).",
+                "Low supply: 3.241 V less 0.45 V in RW22 and 0.24 V compensation peak (95 uA for 0.7 ms, Epson p5).",
     output="Y3.4", receiver="UW1.24", ground="GND",
     supplies={**dict.fromkeys(["Y3.1", "Y3.2", "Y3.3"], RADIO + "WL_LPO_VCC"), "RW22.1": "+3V3", "Y3.5": "GND", "Y3.7": "GND", "Y3.8": "GND", "Y3.9": "GND",
               "UW1.9": "+3V3", "UW1.22": "+3V3"},

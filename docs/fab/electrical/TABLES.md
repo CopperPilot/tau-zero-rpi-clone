@@ -63,8 +63,8 @@ Allwinner's data sheet gives no currents ("contact Allwinner FAE", H p35), but i
 | 3.3 V IO rail | U2.12 -> U1.D10,E18,F5,J6,M18 and pull-ups | DLDO1 500 mA (X p12) | 200 mA (G p9) | 300 mA | D | PASS |
 | +3V3, on-board load | U3 -> UW1.9/.22, TF1.4, U61.8, U1.D7, U7.12, Y3 | SY8089 2 A (B p1), 2 A used as the limit | Wi-Fi Tx 0.32 A (C p79), SD 0.2 A at most (SD, high speed mode), flash 0.025 A, rest 0.02 A = 0.57 A | 1.43 A | C | PASS. Some industrial cards take up to 0.4 A: then 1.23 A |
 | +3V3 with accessories | plus J1.9, DP40.1, .17 | as above | + 0.16 A, the limit for the 3.3 V pins (heat, two rows down) | 1.27 A | C | PASS if the limit is kept. Nothing enforces it |
-| SY8089 heat, on-board load | U3 | 170 C/W, Tj 125 C (B p2) | 1.94 W out. About 95.9 % at 0.6 A (typical curve, B p5); 85 % taken: 0.34 W, +58.2 C | Air up to 66 C | C | **PASS if the efficiency is at least 85 %**. The sheet gives typical values only |
-| SY8089 heat, accessories on 3.3 V | U3 | as above. At 50 C air: 0.441 W | **0.16 A for the 3.3 V pins of J1 and the header together** (0.69 W of the budget): 0.7256 A at 3.43 V, 2.49 W out, 0.439 W at 85 % | 0 at 85 %; the typical value is 94 % | C | **PASS if the efficiency is at least 85 %** and the limit is kept. The earlier 0.67 A passed only up to 47 C at 90 %. U10 is fed from +5V, so AVCC adds nothing here |
+| SY8089 heat, on-board load | U3 | 170 C/W, Tj 125 C (B p2) | 1.93 W out. About 95.9 % at 0.6 A (typical curve, B p5); 85 % taken: 0.34 W, +57.9 C | Air up to 67 C | C | **PASS if the efficiency is at least 85 %**. The sheet gives typical values only |
+| SY8089 heat, accessories on 3.3 V | U3 | as above. At 50 C air: 0.441 W | **0.16 A for the 3.3 V pins of J1 and the header together** (0.68 W of the budget): 0.7256 A at 3.41 V, 2.47 W out, 0.436 W at 85 % | 0 at 85 %; the typical value is 94 % | C | **PASS if the efficiency is at least 85 %** and the limit is kept. The earlier 0.67 A passed only up to 47 C at 90 %. U10 is fed from +5V, so AVCC adds nothing here |
 | PMIC heat | U2 | 32.6 C/W to air, 6.82 to the board (X p10); warning at 125 C (X p16) | CPU 0.99, SYS 1.5, DRAM 1.36 W at 85 % (assumed) and both LDOs: 0.68 + 0.66 = 1.3 W: +9 C over the board, +44 C over air | Stays under 125 C at 40 C air for any efficiency over 66 % (57 % stood here, without the LDOs) | A | **OPEN**: X gives no efficiency. No part change helps: R1, R2 and R3 use the same PMIC. **Its shutdown at 125 C is off by default** (REG1AH bit 1 = 0, X p22): firmware can switch it on |
 | USB1 VBUS switch | U4.B1/B2, R45 1.5k | 2.7 A max (L p5); ILIM = 1.18 x R^-1.072 (L p14) | Limit 0.764 A, 0.545-0.99 A worst case | +0.045 A over 0.5 A at the lowest limit | C | PASS |
 | J1 and header 5 V switch | U9.B1/B2, R54 1.5k | as USB1 | as above, load at most 0.52 A by the budget | +0.025 A. Under the 1.2 A of three FPC contacts by 0.21 A | C | PASS |
@@ -87,31 +87,31 @@ Allwinner's data sheet gives no currents ("contact Allwinner FAE", H p35), but i
 | Check | Requirement (source) | Ours | Margin | Basis | Result |
 |---|---|---|---|---|---|
 | Input limit, U6.9, RE2 1.27k | ILIM = 3334/R (E p30); 11 % between the test points of E p9 | 2.63 A nominal, 2.299-2.964 A over part, 0.5 % and 200 ppm/K | 0.036 A below a 3 A source | C | PASS |
-| Planned full load, 1008 MHz, TYPEC2 0.5 A, J1 and DP40 empty | 2.299 A, the lowest limit | 5.78 W of load, 7.23 W at +5V, made up below: 2.252 A at 4.845 V at the plug, 2.175 A at 5.0 V (PMIC and U3 at 80 %, U8 at 90 %) | 0.047 / 0.124 A | A (efficiency, DRAM, IO) | **OPEN**. Inside from 4.845 V, our stated minimum. **At 4.75 V 3 mA over.** N1 measured 0.431 A at 5.12 V for a similar board at full CPU load. R9.12 closes it |
-| Each rail at its own maximum at once, TYPEC2 0.5 A | as above | 8.87 W at +5V: 2.63 A at 4.845 V, 2.54 A at 5.0 V, 2.48 A at 5.1 V | **-0.33 / -0.24 / -0.18 A** | A (efficiency) | **OPEN**. Not expected: no board measured near it (N1: 2.2 W). U6 may then switch off and the board restarts. R9.12 closes it |
-| The accessory budget in full use | as above | 2.274 A (2.9 W at 4.845 V), 2.263 A (3.2 W at 5.0 V), 2.278 A (3.5 W at 5.1 V) | 0.021 A, 0.020 A is asked | A (efficiency) | **OPEN**. The board does not enforce the budget |
+| Planned full load, 1008 MHz, TYPEC2 0.5 A, J1 and DP40 empty | 2.299 A, the lowest limit | 5.77 W of load, 7.22 W at +5V, made up below: 2.249 A at 4.845 V at the plug, 2.173 A at 5.0 V (PMIC and U3 at 80 %, U8 at 90 %) | 0.050 / 0.126 A | A (efficiency, DRAM, IO) | **OPEN**. Inside from 4.845 V, our stated minimum. **At 4.75 V nothing is left** (0.1 mA over). N1 measured 0.431 A at 5.12 V for a similar board at full CPU load. R9.12 closes it |
+| Each rail at its own maximum at once, TYPEC2 0.5 A | as above | 8.85 W at +5V: 2.62 A at 4.845 V, 2.53 A at 5.0 V, 2.48 A at 5.1 V | **-0.33 / -0.24 / -0.18 A** | A (efficiency) | **OPEN**. Not expected: no board measured near it (N1: 2.2 W). U6 may then switch off and the board restarts. R9.12 closes it |
+| The accessory budget in full use | as above | 2.272 A (2.9 W at 4.845 V), 2.260 A (3.2 W at 5.0 V), 2.276 A (3.5 W at 5.1 V) | 0.023 A, 0.020 A is asked | A (efficiency) | **OPEN**. The board does not enforce the budget |
 | Two USB devices at 0.5 A on J1 | as above | 1.07 A out of U8, 5.6 W | over the budget by 2.7 W | C | **FAIL, accepted by the owner on 29 Dec**: not required, the budget stays. Section 8 row 13 |
 | FPC 5 V contacts, J1.1, .12, .23 | 0.4 A each, 1.2 A (05A20L24P) | 0.99 A, highest limit of U9 | 0.21 A | C | PASS |
 | FPC 3.3 V contact, J1.9 | 0.4 A | Load is the user's | - | - | Condition in BRINGUP.md |
 | Source | - | USB-C supply rated 3 A that holds at least 4.845 V at the plug. The board does not read Rp, so it cannot tell a weaker source | - | - | Condition |
 
-**Two sets of loads, for two questions.** The input current, the accessory budget and the start-up model take what the rails are planned to draw **together**: 5.78 W. Copper, heating (5e) and voltage drops take the maximum of **each rail alone**, as in 1a, because each rail must carry its own.
+**Two sets of loads, for two questions.** The input current, the accessory budget and the start-up model take what the rails are planned to draw **together**: 5.77 W. Copper, heating (5e) and voltage drops take the maximum of **each rail alone**, as in 1a, because each rail must carry its own.
 
-| Part of the 5.78 W | Load | Where it comes from | Against 1a |
+| Part of the 5.77 W | Load | Where it comes from | Against 1a |
 |---|---|---|---|
 | CPU | 1.13 W | 1.8 A at 1.1 V and 1512 MHz (G p9), scaled to 1008 MHz and 1.02 V | Lower than 1.8 A, by our clock cap |
 | SYS with GPU | 1.50 W | 1.6 A at 0.94 V (G p9), in full although the GPU is off | The same |
-| +3V3 | 1.89 W | 0.566 A: radio sending 0.32 (C p79), SD card 0.2, flash 0.025 A and small ones, at 3.340 V nominal | The same |
+| +3V3 | 1.88 W | 0.566 A: radio sending 0.32 (C p79), SD card 0.2, flash 0.025 A and small ones, at 3.324 V nominal | The same |
 | DRAM | 0.95 W | 0.7 A at 1.36 V: **assumed** | **Lower**: 1.0 A, 1.36 W |
 | IO and +1V8 | 0.3 W | **Assumed** | **Lower**: 0.2 and 0.1 A. Both regulators are linear, so 1.5 W at +5V instead of 0.38 W |
 
-It was 5.77 W until 29 Dec, with +3V3 at 3.318 V nominal. The same loads at 3.340 V (R40 137k, R41 30k) take 12 mW more, 16 mW at +5V, and U6 3 to 4 mA more. **At 4.75 V at the plug the board is then 3 mA over the lowest limit of U6** (2.302 A; it was 1 mA under). 4.845 V at the plug stays the least that we ask for.
+Until 29 Dec +3V3 was 3.318 V nominal. The same loads at 3.324 V (R40 68.1k, R41 15k) take 3 mW more, 4 mW at +5V, and U6 1 mA more. **At 4.75 V at the plug the board then takes the lowest limit of U6 and 0.1 mA more** (2.299 A; it was 1 mA under). 4.845 V at the plug stays the least that we ask for.
 
 ### 1d. Voltages
 | Check | Netlist | Limits (source) | Ours | Margin | Basis | Result |
 |---|---|---|---|---|---|---|
-| +3V3 | U3.5, R40 137k, R41 30k | VCC_PG 2.97-3.63 V (H p35), AP6212 VDDIO up to 3.6 V (A p8), flash U61 W25Q128JVPIQ (C190862) up to 3.6 V, 4.6 V absolute (Winbond rev F, 9.1 and 9.2, PDF p61), VFB 0.588-0.612 V (B p4) | 3.253 / 3.340 / 3.428 V, with 0.1 % and 25 ppm/K over 60 K on both and +/-50 nA into FB (B p4). Ripple 1 mV each way, not in it | 0.17 V | C | PASS |
-| Flash and SD card outputs into PC and PF pins | U61, TF1 (+3V3) -> U1 (VCC_IO) | VIH max VCC + 0.3 V (H p36; SD card table: VCCQ + 0.3 V) | 3.429 V with ripple against 3.501 V with VCC_IO at 3.201 V | 0.072 V, less up to 29 mV when the radio stops (0.32 A, plot on B p6, scaled to 3.3 V: an estimate) and less the drop of VCC_IO to ball F5. **At the planned 0.06 A**: D 8.5 mV, 0.034 V left; M 18.9 mV, 0.024 V left. **At 0.2 A, the maximum of the rail** (G p9): D 28.4 mV, 0.015 V left; **M 62.9 mV, -0.020 V**. The 27 mV that R40 and R41 add to the highest +3V3 are in it: with 45.3k and 10k M had 0.007 V. R40 46.4k with R41 10k would have left -6 mV on D at 0.06 A | C | **R40 137k and R41 30k count for D only: PASS at both loads.** M is not built. **If M is ever taken up again, its VCC_IO from U2.12 to F5 must have at most 0.21 Ohm** (43 mV at 0.2 A; it has 0.31), or this row fails |
+| +3V3 | U3.5, R40 68.1k, R41 15k | VCC_PG 2.97-3.63 V (H p35), AP6212 VDDIO up to 3.6 V (A p8), flash U61 W25Q128JVPIQ (C190862) up to 3.6 V, 4.6 V absolute (Winbond rev F, 9.1 and 9.2, PDF p61), VFB 0.588-0.612 V (B p4) | 3.241 / 3.324 / 3.408 V, with 0.1 % and 25 ppm/K over 60 K on both and +/-50 nA into FB (B p4). Ripple 1 mV each way, not in it | 0.17 V | C | PASS |
+| Flash and SD card outputs into PC and PF pins | U61, TF1 (+3V3) -> U1 (VCC_IO) | VIH max VCC + 0.3 V (H p36; SD card table: VCCQ + 0.3 V) | 3.409 V with ripple against 3.501 V with VCC_IO at 3.201 V | 0.092 V, less up to 29 mV when the radio stops (0.32 A, plot on B p6, scaled to 3.3 V: an estimate) and less the drop of VCC_IO to ball F5. **At the planned 0.06 A**: D 8.5 mV, 0.054 V left; M 18.9 mV, 0.044 V left. **At 0.2 A, the maximum of the rail** (G p9): D 28.4 mV, 0.034 V left; **M 62.9 mV, 0.000 V: nothing left**. The 7 mV that R40 and R41 add to the highest +3V3 are in it: with 45.3k and 10k M had 0.007 V. R40 46.4k with R41 10k would have left -6 mV on D at 0.06 A | C | **PASS on D at both loads.** M is not built. **If M is ever taken up again, its VCC_IO from U2.12 to F5 must have less than 0.31 Ohm** (63 mV at 0.2 A), which it has now, so it needs more copper for any margin |
 | VCC_IO | U2.12 | 2.97-3.63 V (H p35) | 3.3 V +/-3 %: 3.201-3.399 V | 0.23 V | D | PASS |
 | DRAM rail, set to 1.36 V | LP3.2 | 1.283-1.45 V (D p10, H p35) | +/-3 % (X p11): 1.319-1.401 V. With +/-5 % for light-load mode (X01 p12): 1.292-1.428 V | 36 / 49 mV; 9 / 22 mV | D | PASS, ripple not included |
 | VDD_CPU at 1008 MHz | LP2.2 | 0.81-1.1 V (H p35) | 0.95 V (1.02 V for speed grade 4), SPL 1.00 V, +/-3 %: 0.92-1.05 V | 50 mV | D | PASS |
@@ -120,7 +120,7 @@ It was 5.77 W until 29 Dec, with +3V3 at 3.318 V nominal. The same loads at 3.34
 | VCC_TV | U10.1 -> U1.H20 | 1.78-1.98 V (H p35) | 1.782-1.818 V | **2 mV** for supply and ground copper together, the tightest row | D | **PASS if the copper holds**. TV-out is not used, so a miss costs no function we need, but the limit stays |
 | Other 1.8 V balls | U2.15 -> U1.D11,D12,F18,L14 | 1.62-1.98 V, VDD18_DRAM 1.70-1.98 V (H p35) | 1.746-1.854 V | 46 mV | D | PASS |
 | PMIC, U3 and U8 input | U2.2/.17/.20, U3.4, U8.10 | 5.5 V recommended (X p9, B p2, K p5), 6 V absolute for U3 and U8 | At most 5.36 V with a 5.1 V +5 % supply. The cut-off of U6 is at 5.52-5.89 V | 0.14 V; 0.11 V to absolute at the cut-off | C | PASS; between 5.5 and 5.89 V above recommended |
-| +5V, lowest | U6.6 | The floor of waiver 10 (docs/WAIVERS.md) | 4.661 V at 4.845 V at the plug with the full budget | 20 mV for copper; 8 mV at 5.1 V, which decides | A (efficiency) | **OPEN**: judged on the layout, then measured |
+| +5V, lowest | U6.6 | The floor of waiver 10 (docs/WAIVERS.md) | 4.661 V at 4.845 V at the plug with the full budget | 25 mV for copper; 13 mV at 5.1 V, which decides | A (efficiency) | **OPEN**: judged on the layout, then measured |
 | TYPEC2, J1 and header 5 V | U4.B2, U9.B2 | 4.75-5.25 V (U p178 printed) | 4.916 / 4.915 V lowest, 5.204 V highest | 165 mV for copper | C | PASS |
 | HDMI 5 V | U5.B2 | 4.8-5.3 V (HDMI 1.3 p68) | 4.940-5.204 V | 140 mV for copper | C | PASS |
 
@@ -307,7 +307,7 @@ Decided by the coordinator, 29 Dec: CC7 at U5.B1 stays C315248. An 0201 is dropp
 | Input survives a wrong supply | U6.5 | 28 V abs max (E p7) | 20 V from a faulty charger; ED2 is a 24 V part | 8 V | D | PASS |
 | Inrush | U6.7, CE1 3.3 nF | SR = 2000/C (E p30), 0.5-0.61 V/ms typical (E p12) | 0.15 A nominal, 0.05 to 0.35 A over the spread, calculated in [STARTUP.md](STARTUP.md). Then 0.1 ms at the limit of U6 while U8 and U3 start | at most 0.35 A during the ramp | C | PASS |
 | TYPEC2 role | U7.3, RP4 4.7k to +3V3 | PORT high = DFP, 4.7k (T p5) | 4.7k | - | D | PASS |
-| TYPEC2 controller supply | U7.12 +3V3, U7.11 GND | 2.7-5 V, ramp within 25 ms (T p4) | 3.253-3.428 V, 1.2 ms | 0.5 V | D | PASS |
+| TYPEC2 controller supply | U7.12 +3V3, U7.11 GND | 2.7-5 V, ramp within 25 ms (T p4) | 3.241-3.408 V, 1.2 ms | 0.5 V | D | PASS |
 | VBUS only after attach | U7.9 -> Q2 -> U4.A1, R44 100k | ID low on attach (T p5) | Off by default | - | D | PASS |
 | TYPEC2 advertised current | U7 | 500 mA default (T p11) | U4 0.545 A at the lowest | +0.045 A | C | PASS |
 | TYPEC2 data, both orientations | A and B contacts tied | USB 2.0 through USB-C | Tied | - | D | PASS |

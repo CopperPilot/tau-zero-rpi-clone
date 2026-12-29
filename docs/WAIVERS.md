@@ -12,7 +12,7 @@ How a row takes effect: `limits.waived()` in `tools/rescope/limits.py` is the on
 | 6 ACCEPTED | Vias of the header's ID bus, I2C2 (`tools/test_header_6l.py`) | exactly 0.35/0.15 mm | at least 0.30/0.15 mm, ring at least 0.075 mm | JLCPCB capability page: minimum via 0.15/0.25 mm. The project's own ring rule stays | d1 0.30/0.15 mm. Not routed on m1 | None beyond the other 0.30/0.15 vias of the board |
 | 8 ACCEPTED | Spread of the SD lines (`tools/test_sd_protection_6l.py`) | 136 ps between the earliest and the latest (value of the ten-layer layout) | no spread limit. Each line within 120 ps of the clock as before, and **new: D0-D3 within 12.7 mm of CLK, U1 to RS4 at most 7.62 mm** | Allwinner H616 Hardware Design Guide V1.0 s2.9, PDF p18: 500 mil and 300 mil. It has no limit between data lines | m1 spread 172 ps, D1 14.14 mm off and U1 to RS4 17.3 mm: **both new limits fail**. Old layout on the new schematic: 136.05 ps, passes | The card samples each line against the clock, so the spread does not matter by itself. Start at 25 MHz, then 50 MHz |
 | 9 ACCEPTED | Vias on a USB line (`tools/test_usb_6l.py`) | exactly 2 on USB0 and USB1 | at most 2, equal on P and N, **now on all four ports** | Allwinner H616 Hardware Design Guide V1.0 s2.6, PDF p18: at most two | m1 4/4, 4/4, 2/2, 2/2: **USB0 and USB1 fail**. d1 3/2, 3/4, 3/3, 6/4: **all fail** | None: fewer vias are better |
-| 10 ACCEPTED | Lowest +5V at the output of U6 (`supply.rail_floor_V`), with 4.845 V at the plug and the 2.9 W accessory budget | 4.75 | 4.641 | Lowest limit of the input eFuse: 2.299 A, TI TPS259470 SLVSFC9C 6.5 with RE2 1.27k. The loads left on +5V need less, table below. The voltage is our calculation from that limit (`rail_need_V` in `tools/rescope/five_volt.py`), with U8 at its highest output under load, 5.148 V | **Raised on 29 Dec from 4.634, which is stricter:** the same loads take 12 mW more since +3V3 is 3.340 V nominal (R40, R41). 4.661 V at that load, 4.694 V in the case "5 W at 150 mOhm". At 5.0 and 5.1 V at the plug the floor is 4.774 and 4.907 V; `tools/rescope/rail_case.py` holds the copper of a layout to all three | The budget is **not enforced by hardware**. Above it U6 reaches its limit, +5V falls, U6 switches off and tries again after about 0.11 s: the whole board resets, and a write to the SD card may be lost |
+| 10 ACCEPTED | Lowest +5V at the output of U6 (`supply.rail_floor_V`), with 4.845 V at the plug and the 2.9 W accessory budget | 4.75 | 4.636 | Lowest limit of the input eFuse: 2.299 A, TI TPS259470 SLVSFC9C 6.5 with RE2 1.27k. The loads left on +5V need less, table below. The voltage is our calculation from that limit (`rail_need_V` in `tools/rescope/five_volt.py`), with U8 at its highest output under load, 5.148 V | **Raised on 29 Dec from 4.634, which is stricter:** the same loads take 3 mW more since +3V3 is 3.324 V nominal (R40, R41). 4.661 V at that load, 4.694 V in the case "5 W at 150 mOhm". At 5.0 and 5.1 V at the plug the floor is 4.769 and 4.902 V; `tools/rescope/rail_case.py` holds the copper of a layout to all three | The budget is **not enforced by hardware**. Above it U6 reaches its limit, +5V falls, U6 switches off and tries again after about 0.11 s: the whole board resets, and a write to the SD card may be lost |
 | 11 ACCEPTED | Track from U8.4 (FB) to R50.2, the upper feedback resistor (`local_routes.U8.4-R50.2.max_mm`, in rea/local-routes-6l.json) | 1.5 mm | 1.65 | TI TPS63802 SLVSEU9D (ZHCSJ11D, Jan 2021) 12.2 Fig 12-1 p28, a layout shown by the maker of this part: FB pin to R1 (our R50, VOUT to FB) 3.4 mm straight and about 4.3 mm of track (raster 391 px at 200 ppi, scale from the 0.5 mm pad pitch of the figure, +-0.1 mm). 12.1 p28 gives no number. 1.65 mm is less than half of it | Shortest possible with JLCPCB's 1.0 mm gap from a QFN body: 1.6 mm. **The routed length goes in this cell when the layout is final.** **Condition:** the FB track keeps at least 0.8 mm to the copper of L1 and L2 (`tools/rescope/fb_clearance.py`, `rea/fb-clearance-6l.json`, value from the same figure: the L pad row is 0.81 mm from the FB pad there); no other route limit moves | FB sees 9.0 k (90.9 k with 10 k); 0.15 mm more track than the old limit; the risk is pick-up from the switching nodes, which the 0.8 mm check bounds. |
 | 12 ACCEPTED | Level on DDC and HPD at the SoC, U1.F19, G21, G18 (VCC_HDMI domain) | 1.8 V domain, no maximum published (H616 datasheet p25) | 3.4 V | R2, MangoPi MQ-Quad (H616): DDC pulled to 5 V through 1.8k and 100 Ohm, HPD from 5 V through 1k, straight to the same pins. **Read from its schematic, not measured.** Allwinner H616 Hardware Design Guide V1.0 p11: DDC and CEC have a built-in level shifter and may connect to the display directly. It does not name HPD | Calculated: DDC 3.3 V through 10k, HPD 3.21 V | No HDMI detection or damaged pins. Ours gives them less voltage and less current than R2 |
 | 13 ACCEPTED | Track from the ILIM ball of U4 to R45 (`local_routes.U4.C2-R45.1.max_mm`, in rea/local-routes-6l.json) | 1.1 mm | 1.40 | Owner decision 1 of 28 Dec ([BRIEF.md](BRIEF.md)): TI's evaluation board and JLCPCB's 1.0 mm between the chip body and a part count as support for this row only. TI TPS22950EVM guide SLVUBZ1 (Dec 2020) Fig 3-1 and 4-1, p2: its ILIM net runs 8.2 mm to the jumper pad JP3.1 and 13.1 mm to R2. Shortest possible with the 1.0 mm gap: 1.33 to 1.36 mm | **The routed length goes in here when the layout is final.** | The track sets a DC current limit. At 1.4 mm it has at most 0.19 pF, 0.29 ns with 1.5 k, against the 5 us of the limiter. None expected |
@@ -38,33 +38,33 @@ Everything else on the net is a capacitor.
 
 | Pins | Lowest input voltage | Our load | Data sheet |
 |---|---|---|---|
-| U2.2, .17, .20 AXP313A | 3.0 V. Dropout of its 3.3 V LDO DLDO1 (3.40 V at +3 %): **not specified, 1.2 V available** at 4.641 V | 0.97 A in all | X-Powers AXP313A v1.0 p9 table 6-3 |
-| U3.4 SY8089 | 2.7 V to run. 3.73 V to hold 3.43 V out at 2 A: 100 % duty through 110 mOhm (typical) and 42 mOhm of L2 | 0.57 A out for the board, 2 A at most | Silergy AN_SY8089/A 0.9A p4 |
+| U2.2, .17, .20 AXP313A | 3.0 V. Dropout of its 3.3 V LDO DLDO1 (3.40 V at +3 %): **not specified, 1.2 V available** at 4.636 V | 0.97 A in all | X-Powers AXP313A v1.0 p9 table 6-3 |
+| U3.4 SY8089 | 2.7 V to run. 3.72 V to hold 3.41 V out at 2 A: 100 % duty through 110 mOhm (typical) and 42 mOhm of L2 | 0.57 A out for the board, 2 A at most | Silergy AN_SY8089/A 0.9A p4 |
 | U10.6 TLV76718 | 3.0 V for +/-1 %, 2.5 V to run | 0.013 A planned, 0.1 A at most | TI TLV767 SLVSE84D 6.3 and 6.5 |
 | U8.10 TPS63802, enable divider R52.1 | **4.33 V**: highest EN threshold 1.13 V through R52/R53 gives 4.32 V. Once running it stays on down to 3.94 V | 0.584 A out at 4.845 V at the plug, 0.691 A at 5.1 V. At 5 V out U8 gives about 2.9 A or more from 4.3 to 5.3 V in (typical curve) | TI SLVSEU9D p6, p22 Fig 10-2 |
 | ED11.5 USBLC6-2 | none, a clamp: 150 nA at 5.25 V | - | ST USBLC6-2, characteristics table |
 | TP2.1 | none, a test point | - | - |
-| Input current of the whole board | **4.641 V**: below it the board at its planned full load with HDMI and the 2.9 W budget takes more than 2.299 A | 2.27 A at 4.694 V | TI SLVSFC9C 6.5, five_volt.py |
+| Input current of the whole board | **4.636 V**: below it the board at its planned full load with HDMI and the 2.9 W budget takes more than 2.299 A | 2.27 A at 4.694 V | TI SLVSFC9C 6.5, five_volt.py |
 
 - The pins alone would allow 4.374 V: 4.33 V at U8 plus 44 mV, which 2.299 A lose in 19.2 mOhm of copper from U6 to the PMIC, the longest branch. But less voltage takes more current: at 4.374 V it would be 2.44 A. So the eFuse sets the floor.
 - **It depends on the budget, and so on the plug.** Each row keeps its rail above its own need:
 
 | At the plug | Budget | Out of U8 | +5V needed for the eFuse | +5V at that load | Left for copper beyond the model |
 |---|---|---|---|---|---|
-| 4.845 V | 2.9 W | 0.584 A | 4.641 V | 4.661 V | 20 mV |
-| 5.0 V | 3.2 W | 0.637 A | 4.774 V | 4.817 V | 43 mV |
-| 5.1 V | 3.5 W | 0.691 A | 4.907 V | 4.915 V | 8 mV |
+| 4.845 V | 2.9 W | 0.584 A | 4.636 V | 4.661 V | 25 mV |
+| 5.0 V | 3.2 W | 0.637 A | 4.769 V | 4.817 V | 47 mV |
+| 5.1 V | 3.5 W | 0.691 A | 4.902 V | 4.915 V | 13 mV |
 
   0.691 A out of U8 at the lowest +5V of 4.69 V would be over the eFuse limit (2.40 A). The budget forbids it there, the board does not.
   **Copper a layout may use**, from the plug lands through U6 and back through GND, at 2.299 A, without the 25 mOhm of the plug contacts and the 45 mOhm of U6 (`rail_case.py`, and in `rea/critical-baseline.json` as `rail_case.*`):
 
 | At the plug | To U8.10 | To U2.2, .17, .20 and U3.4 |
 |---|---|---|
-| 4.845 V | 65.6 mV, 28.5 mOhm | 87.2 mV, 37.9 mOhm |
-| 5.0 V | 87.6 mV, 38.1 mOhm | 109.2 mV, 47.5 mOhm |
-| 5.1 V, **decides** | **54.6 mV, 23.8 mOhm** | **76.2 mV, 33.2 mOhm** |
+| 4.845 V | 70.6 mV, 30.7 mOhm | 92.2 mV, 40.1 mOhm |
+| 5.0 V | 92.6 mV, 40.2 mOhm | 114.2 mV, 49.6 mOhm |
+| 5.1 V, **decides** | **59.6 mV, 25.9 mOhm** | **81.2 mV, 35.3 mOhm** |
 
-  The model already holds 11.0 mOhm from the plug to +5V and 9.8 and 19.2 mOhm to U8 and the PMIC (copper of m1/best2). What it leaves stands in the table above: 8 mV at 5.1 V, another 4 mOhm. **On D (base_d25 and d26b) the way to U8 uses 54.2 of the 54.6 mV at 5.1 V: 0.4 mV left.**
+  The model already holds 11.0 mOhm from the plug to +5V and 9.8 and 19.2 mOhm to U8 and the PMIC (copper of m1/best2). What it leaves stands in the table above: 13 mV at 5.1 V, another 5 mOhm. **On D as routed (g1) the way to U8 uses 56.2 of the 59.6 mV at 5.1 V: 3.4 mV left.** `rail_case.py` stops a layout that has more copper drop than these limits
   U8 counts at 5.148 V, 2.0 % over nominal: 1.6 % for the reference and the divider, 0.4 % for line and load regulation. TI gives no direction for the last two. Budgets are in ampere
   at the nominal output, so a high output takes more power. With the nominal output the allowance was 95.6 and 117.2 mV (before R40 and R41 changed), and U6 could draw 2.313 A or more with all of it used.
 
@@ -72,9 +72,9 @@ Everything else on the net is a capacitor.
 
 | At the plug | Budget now | Budget at which 91 and 108 mV pass | In steps of 0.1 W |
 |---|---|---|---|
-| 4.845 V | 2.9 W | 2.84 W | 2.8 W, which still is 0.5 A on TYPEC2 (2.80 W) |
-| 5.0 V | 3.2 W | 3.19 W | 3.1 W |
-| 5.1 V | 3.5 W | 3.41 W | 3.4 W |
+| 4.845 V | 2.9 W | 2.85 W | 2.8 W, which still is 0.5 A on TYPEC2 (2.80 W) |
+| 5.0 V | 3.2 W | 3.2 W, passes as it is | 3.2 W |
+| 5.1 V | 3.5 W | 3.42 W | 3.4 W |
 
   Not applied: the budgets stay, and k13 fails until its copper improves.
 

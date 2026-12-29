@@ -56,12 +56,16 @@ def test_shared_supply_timing_uses_fitted_divider():
     """+3V3 from the fitted R40 and R41, over tolerance and temperature, inside the limits of every load."""
     u3 = CFG.feedback["U3"]
     fields = {f.ref: f.fields for f in kicad.load_board(PCB).footprints}
-    for ref, row, value in (("R40", u3.upper, 137000), ("R41", u3.lower, 30000)):
+    for ref, row, value in (("R40", u3.upper, 68100), ("R41", u3.lower, 15000)):
         assert (row.ohm, row.lcsc) == (value, fields[ref]["LCSC"]) and row.outside.startswith(ref + ".")
-    assert .6 * (1 + 137000 / 30000) == pytest.approx(3.340)
+    assert .6 * (1 + 68100 / 15000) == pytest.approx(3.324)
     assert {"Radio VBAT", "Radio IO", "PG", "flash", "enable", "SD", "LPO"} == set(u3.loads)
     no_drop = dict.fromkeys((f"{p.ref}.{p.num}" for p in routing.load(PCB).pads), 0.)
     for load in u3.loads.values():
         out = critical.divider.interval(u3, load, no_drop, no_drop)
-        assert (out["min_V"], out["max_V"]) == pytest.approx((3.253, 3.428), abs=.001)  # with bias current and 60 K
+        assert (out["min_V"], out["max_V"]) == pytest.approx((3.241, 3.408), abs=.001)  # with bias current and 60 K
         assert load.limits_V[0] < out["min_V"] < out["max_V"] < load.limits_V[1]
+    # The least copper to the radio: at most 10.8 mV from U3 to UW1.9 and back, or its reserve is gone and board.critical fails
+    radio = u3.loads["Radio VBAT"]
+    low = critical.divider.interval(u3, radio, no_drop, no_drop)["min_V"]
+    assert radio.reserve_mV == 30 and 1000 * (low - radio.limits_V[0]) - radio.reserve_mV == pytest.approx(10.8, abs=.1)

@@ -53,10 +53,10 @@ INPUTS = {"U2.17": 1.65 * .9 / 5 / .8, "U2.2": 1.0 * 1.36 / 5 / .8, "U2.20": 1.5
 
 
 # Pins that take or give their current in pulses: (net, land of the coil at the switch node, share of the time, capacitors that carry the rest).
-# The share is that at 4.64 V on +5V, the lowest under load, where the pulses of a buck are largest. The outputs are 1.02, 0.95, 1.36, 3.43 and 5.1 V
+# The share is that at 4.64 V on +5V, the lowest under load, where the pulses of a buck are largest. The outputs are 1.02, 0.95, 1.36, 3.41 and 5.1 V
 PMIC_CAPS = ("CP1.1", "CP6.1", "CP9.1")
 PULSES = {"U2.17": ("+5V", "LP2.1", 1.02 / 4.64, PMIC_CAPS), "U2.20": ("+5V", "LP1.1", .95 / 4.64, PMIC_CAPS), "U2.2": ("+5V", "LP3.1", 1.36 / 4.64, PMIC_CAPS),
-          "U3.4": ("+5V", "L2.1", 3.43 / 4.64, ("C40.1", "C44.1")), "U8.6": ("+5V1", "U8.7", 4.4 / 5.1, ("C46.1", "C47.1", "C49.1"))}
+          "U3.4": ("+5V", "L2.1", 3.41 / 4.64, ("C40.1", "C44.1")), "U8.6": ("+5V1", "U8.7", 4.4 / 5.1, ("C46.1", "C47.1", "C49.1"))}
 
 
 def facing(mesh, sinks):

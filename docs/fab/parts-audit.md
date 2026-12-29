@@ -35,7 +35,7 @@ Stock figures come from the public LCSC product API and the public JLCPCB parts 
 |---|---|---|---|---|---|---|---|
 | U1 | C5365289 | H616 | H616 / BGA-284 14.0x12.0 P0.65 | code ok (J272 L272); pins PASS 284/284; lands PASS | Allwinner H616 Datasheet Rev 1.0 Table 4-2 p20-25, power/ground p25-26, pin map Fig 7-1 p58, package p59 | DDR3 function mapping of SA*/SBG*/SCS*/SODT* names is not in the datasheet: NOT VERIFIED (net assignment only). AC_VRA1 C17 vs D17 inconsistency in the datasheet. | PASS. View: p59 TOP VIEW (A1 top-left, cols 1-21 left to right, rows A-V down; BOTTOM VIEW on the same page is mirrored 21..1). Fig 7-1 pin map is unlabelled but has the TOP VIEW orientation. Fp A1 (-6.5,-5.525), A21 (+6.5,-5.525), V1 (-6.5,+5.525). |
 | U2 | C5365290 | AXP313A | AXP313A / QFN-20 3x3 P0.4 EP1.7 | PASS (J2172 L2091) | AXP313A datasheet Table 4-1 p7-8, package p29 | Pin 1 in fp is the datasheet view rotated 90 deg CCW. | PASS (moderate). Pin Map p7 is unlabelled; the package marking is drawn upright so it is a top view. Pin 1 left edge top, CCW. Fp is CCW with pin 1 bottom-left = datasheet rotated 90 deg CCW, no mirror. |
-| U3 | C5187495 | SY8089AAC | SY8089 / SOT-23-5 | PASS (J7714 L7470) | AN_SY8089/A Rev 0.9A p2, p9 | Divider R40 137k / R41 30k gives 3.34 V (Vout = 0.6 (1+R1/R2)). | PASS. "Pinout (top view)" pin 1 bottom-left, CCW. Fp pads 1-3 bottom row left to right, 4-5 top row right to left. No rotation. |
+| U3 | C5187495 | SY8089AAC | SY8089 / SOT-23-5 | PASS (J7714 L7470) | AN_SY8089/A Rev 0.9A p2, p9 | Divider R40 68.1k / R41 15k gives 3.32 V (Vout = 0.6 (1+R1/R2)). | PASS. "Pinout (top view)" pin 1 bottom-left, CCW. Fp pads 1-3 bottom row left to right, 4-5 top row right to left. No rotation. |
 | U4, U5, U9 | C3230039 | TPS22950YBHR | TPS22950 / TI_YBH0006 | PASS (J4966 L4966) | TI TPS22950 ZHCSMW7A Table 6-1 p4, land p23-24 | Footprint is the datasheet view rotated 90 deg CCW, no mirroring. JLC may need a rotation entry. | PASS (moderate). Fig 6-1 "WCSP-6 Top View", A1 corner; fp = that view rotated 90 deg CCW, no mirror (land pattern p23-24). |
 | U9 (new) | C3230039 | TPS22950YBHR | TPS22950 / TI_YBH0006 | PASS pins by name on the 6l netlist (J4966 L4966) | TI TPS22950 ZHCSMW7A (Dec 2020, rev Jun 2022) pin table p4 (ON A1, FLT A2, VIN B1, VOUT B2, GND C1, ILIM C2) | ON A1 and VIN B1 on +5V1, VOUT B2 on ACC_5V, GND C1, ILIM C2 to GND through R54 1.5k, FLT A2 unconnected. ILIM interpolated from the sheet points 1.15k to 1.0 A and 2.21k to 0.5 A (+-25%): about 0.75 A typ at 1.5k, not a tabulated value. Check that 0.75 A suits the ACC_5V load. ON tied to VIN means the switch is always on. | Same part and footprint as U4/U5, which were checked by position. |
 | U6 | C3662799 | TPS259470ARPWR | TPS259470A / VQFN-10 2x2 | PASS (J13684 L13605) | TI TPS25947 ZHCSL91B Table 6-1 p4-5, land RPW0010A p69-70 | Pad deviations at most 0.03 mm (EasyEDA footprint). | PASS. Fig 6-1 RPW "Top View": 1-4 left top to bottom, 7-10 right bottom to top; fp same, no rotation. |
@@ -127,10 +127,10 @@ Pins of two-terminal parts are trivially numbered 1/2. Lands were compared only 
 | RP6 | C57784 | RC0201FR-07510RL | 510R | lcsc:R_Yageo_RC0201 | MATCH (LCSC record) | NOT VERIFIED vs maker land pattern | 462953 |  |
 | RD4,RH6,RS1 | C77623 | RC0201FR-07100RL | 100R | lcsc:R_Yageo_RC0201 | MATCH (LCSC record) | NOT VERIFIED vs maker land pattern | 1237694 |  |
 | RE2 | C851667 | RC0201DR-071K27L | 1.27k | lcsc:R_Yageo_RC0201 | MATCH (LCSC record) | NOT VERIFIED vs maker land pattern | 3929 |  |
-| R41 | C6207374 | RT0201BRD0730KL | 30k | lcsc:R_Yageo_RT0201 | MATCH (LCSC record) | NOT VERIFIED vs maker land pattern | see stock table | with R40, row written by the author of the change |
+| R41 | C852215 | RT0201BRD0715KL | 15k | lcsc:R_Yageo_RT0201 | MATCH (LCSC record) | NOT VERIFIED vs maker land pattern | see stock table | with R40, row written by the author of the change |
 | R51 | C852211 | RT0201BRD0710KL | 10k | lcsc:R_Yageo_RT0201 | MATCH (LCSC record) | NOT VERIFIED vs maker land pattern | see stock table | R51 10k thin film; second 10k code (RC0201 C106225) used elsewhere, both fine |
-| R40 | C852519 | RT0402BRD07137KL | 137k | lcsc:R_Yageo_RT0402 | MATCH (LCSC record) | NOT VERIFIED vs maker land pattern | 995 | divider for U8 (R50 90.9k/R51 10k -> 5.05 V, VFB 0.5 V TPS63802 p5) / U3 (R40 137k/R41 30k -> 3.34 V, Vout=0.6(1+R1/R2) AN_SY8089/A Rev 0.9A application section) |
-| R50 | C852949 | RT0402BRD0790K9L | 90.9k | lcsc:R_Yageo_RT0402 | MATCH (LCSC record) | NOT VERIFIED vs maker land pattern | 2619 | divider for U8 (R50 90.9k/R51 10k -> 5.05 V, VFB 0.5 V TPS63802 p5) / U3 (R40 137k/R41 30k -> 3.34 V, Vout=0.6(1+R1/R2) AN_SY8089/A Rev 0.9A application section) |
+| R40 | C851087 | AT0402BRD0768K1L | 68.1k | lcsc:R_Yageo_RT0402 | MATCH (LCSC record) | NOT VERIFIED vs maker land pattern | 6496 | divider for U8 (R50 90.9k/R51 10k -> 5.05 V, VFB 0.5 V TPS63802 p5) / U3 (R40 68.1k/R41 15k -> 3.32 V, Vout=0.6(1+R1/R2) AN_SY8089/A Rev 0.9A application section) |
+| R50 | C852949 | RT0402BRD0790K9L | 90.9k | lcsc:R_Yageo_RT0402 | MATCH (LCSC record) | NOT VERIFIED vs maker land pattern | 2619 | divider for U8 (R50 90.9k/R51 10k -> 5.05 V, VFB 0.5 V TPS63802 p5) / U3 (R40 68.1k/R41 15k -> 3.32 V, Vout=0.6(1+R1/R2) AN_SY8089/A Rev 0.9A application section) |
 
 ## Capacitors on 5 V nets (updated)
 
@@ -153,7 +153,7 @@ For the previous 6.3 V CL05A106MQ5NUNC the Samsung characteristics sheet showed 
 | Lands without a maker's pattern | LW1 (PNLS spec has none), ANT1 (Johanson p2 drawing is raster), all passives (Yageo points to another document; Murata, Samsung give none). | Maker land for those parts. | Yageo "Chip resistors mounting", Johanson application note for the 2450AT07A0100; or JLC DFM report on the real files, which compares pads to the part body. |
 | D1/D2, D17, CP26 polarity on the board | Data sheet side closed: D1/D2 cathode is terminal (1), D17 bar is the cathode (JCET Rev E p1, p3), CP26 stripe is the anode end (KEMET T491 p4). None has a silkscreen polarity mark. | Whether the assembly orientation is right. | JLC's assembly preview must show: D1/D2 cathode end over pad 1 (GND), D17 bar over HDMI_CEC pad 1, CP26 stripe over the +5V pad 1. U10: pin-1 dot at the top-left pad (OUT, +1V8_AVCC) at rotation 0. |
 
-## Stock table (collected 2026-12-28, 82 distinct LCSC codes, C140782, C852519 and C6207374 on 29 Dec, 243 components in the netlist without RW1-RW5, with R56, TP1-TP16 and the unfitted CW28, CW29)
+## Stock table (collected 2026-12-28, 82 distinct LCSC codes, C140782, C851087 and C852215 on 29 Dec, 243 components in the netlist without RW1-RW5, with R56, TP1-TP16 and the unfitted CW28, CW29)
 
 Quantity: 5 boards plus a spare allowance chosen by this audit: +20 for 0201/0402 passives, +10 for 0603 passives, +2 for everything else. (The project's own check, `tools/check_supply.py`, uses JLC's recommended quantity; the figures here are simpler and stated so they can be replaced.) Type: JLC "basic" = no extra feeder fee, "extended" otherwise. Risk rule: AT RISK = JLC stock below 5 times the need; WATCH = JLC stock below 10 times the need, or LCSC stock below the need (JLC stock alone then carries the order).
 4 lines are basic, 76 are extended. The lines changed by fab/sch-values were read again the same day. A snapshot only: stock moves in hours (TF1 C114218 fell from 1119 to 444 the same day).
@@ -181,7 +181,7 @@ Quantity: 5 boards plus a spare allowance chosen by this audit: +20 for 0201/040
 | C6204143 | GRM035R61C225ME01D | C3, C52, C55, C56, C57 | 5 | 45 | 8574 | 4590 | extended | ok |
 | C3230039 | TPS22950YBHR | U4, U5, U9 | 3 | 17 | 4966 | 4966 | extended | ok |
 | C5365290 | AXP313A | U2 | 1 | 7 | 2172 | 2091 | extended | ok |
-| C852519 | RT0402BRD07137KL | R40 | 1 | 25 | 995 | 980 | extended | ok |
+| C851087 | AT0402BRD0768K1L | R40 | 1 | 25 | 6496 | 6490 | extended | ok |
 | C136078 | X3S026000BG1S-HU | YW1 | 1 | 7 | 3038 | 3035 | extended | ok |
 | C5362158 | 05A20L24P | J1 | 1 | 7 | 3382 | 3380 | extended | ok |
 | C5210655 | X201624MOB4SI | XS1 | 1 | 7 | 3422 | 915 | extended | ok |
@@ -191,7 +191,7 @@ Quantity: 5 boards plus a spare allowance chosen by this audit: +20 for 0201/040
 | C2682170 | A71-05H4-111N1 | HDMI1 | 1 | 7 | 7607 | 7228 | extended | ok |
 | C5187495 | SY8089AAC | U3 | 1 | 7 | 7654 | 7480 | extended | ok |
 | C852211 | RT0201BRD0710KL | R51 | 1 | 25 | 33150 | 21700 | extended | ok |
-| C6207374 | RT0201BRD0730KL | R41 | 1 | 25 | 3722 | 1880 | extended | ok |
+| C852215 | RT0201BRD0715KL | R41 | 1 | 25 | 16349 | 16340 | extended | ok |
 | C295780 | RC0201FR-0718KL | RH15 | 1 | 25 | 29878 | 29800 | extended | ok |
 | C2905641 | AZ5825-01F | ED8 | 1 | 7 | 11816 | 11800 | extended | ok |
 | C274346 | RC0201FR-07150KL | RS8 | 1 | 25 | 42634 | 32500 | extended | ok |
@@ -394,8 +394,8 @@ Public LCSC-hosted URLs, as returned by the LCSC product API on 2026-12-28. Revi
 | C77623 | RC0201FR-07100RL | YAGEO | https://datasheet.lcsc.com/datasheet/pdf/b426be3ce22c6de3e0c3a2248e49159e.pdf |
 | C851667 | RC0201DR-071K27L | YAGEO | https://datasheet.lcsc.com/datasheet/pdf/b426be3ce22c6de3e0c3a2248e49159e.pdf |
 | C852211 | RT0201BRD0710KL | YAGEO | https://datasheet.lcsc.com/datasheet/pdf/46d7760c582640714d605308a25a220a.pdf |
-| C6207374 | RT0201BRD0730KL | YAGEO | https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2404190936_YAGEO-RT0201BRD0730KL_C6207374.pdf |
-| C852519 | RT0402BRD07137KL | YAGEO | https://www.lcsc.com/datasheet/lcsc_datasheet_2210190401_YAGEO-RT0402BRD07137KL_C852519.pdf |
+| C852215 | RT0201BRD0715KL | YAGEO | https://datasheet.lcsc.com/datasheet/pdf/46d7760c582640714d605308a25a220a.pdf |
+| C851087 | AT0402BRD0768K1L | YAGEO | https://datasheet.lcsc.com/datasheet/pdf/837b5ba54f8063c3882b949c35751654.pdf |
 | C852949 | RT0402BRD0790K9L | YAGEO | https://datasheet.lcsc.com/datasheet/pdf/46d7760c582640714d605308a25a220a.pdf |
 | C85901 | GRM0335C1H2R2CA01D | Murata Electronics | https://datasheet.lcsc.com/datasheet/pdf/a4d1e2744bd5d44ba57842651a3fd598.pdf |
 | C85923 | GRM033C71C104KE14D | Murata Electronics | https://datasheet.lcsc.com/datasheet/pdf/a4d1e2744bd5d44ba57842651a3fd598.pdf |
