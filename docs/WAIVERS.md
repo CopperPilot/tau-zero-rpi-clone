@@ -42,7 +42,6 @@ Everything else on the net is a capacitor.
 | U3.4 SY8089 | 2.7 V to run. 3.70 V to hold 3.40 V out at 2 A: 100 % duty through 110 mOhm (typical) and 42 mOhm of L2 | 0.57 A out for the board, 2 A at most | Silergy AN_SY8089/A 0.9A p4 |
 | U10.6 TLV76718 | 3.0 V for +/-1 %, 2.5 V to run | 0.013 A planned, 0.1 A at most | TI TLV767 SLVSE84D 6.3 and 6.5 |
 | U8.10 TPS63802, enable divider R52.1 | **4.33 V**: highest EN threshold 1.13 V through R52/R53 gives 4.32 V. Once running it stays on down to 3.94 V | 0.584 A out at 4.845 V at the plug, 0.691 A at 5.1 V. At 5 V out U8 gives about 2.9 A or more from 4.3 to 5.3 V in (typical curve) | TI SLVSEU9D p6, p22 Fig 10-2 |
-| ED11.5 USBLC6-2 | none, a clamp: 150 nA at 5.25 V | - | ST USBLC6-2, characteristics table |
 | TP2.1 | none, a test point | - | - |
 | Input current of the whole board | **4.634 V**: below it the board at its planned full load with HDMI and the 2.9 W budget takes more than 2.299 A | 2.27 A at 4.694 V | TI SLVSFC9C 6.5, five_volt.py |
 
