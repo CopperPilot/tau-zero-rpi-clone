@@ -6820,7 +6820,7 @@
   "sense": "min"
  },
  "dc_load.+0V9_VDD_SYS": {
-  "value": 2.2,
+  "value": 3.0,
   "sense": "min"
  },
  "dc_load.+0V9_VDD_CPU": {
@@ -6828,15 +6828,15 @@
   "sense": "min"
  },
  "dc_load.+3V3_VCC_IO": {
-  "value": 0.12,
+  "value": 0.4,
   "sense": "min"
  },
  "dc_load.+1V35_VCC_DRAM": {
-  "value": 1.4,
+  "value": 2.0,
   "sense": "min"
  },
  "dc_load.+1V8": {
-  "value": 0.0914,
+  "value": 0.2,
   "sense": "min"
  },
  "dc_load.+5V": {
@@ -6848,7 +6848,7 @@
   "sense": "min"
  },
  "dc_load.GND": {
-  "value": 9.3758,
+  "value": 11.7189,
   "sense": "min"
  },
  "mlcc_part.C368809": {

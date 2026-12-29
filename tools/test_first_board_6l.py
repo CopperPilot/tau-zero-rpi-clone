@@ -110,10 +110,10 @@ def test_temperature_items_wait_for_the_final_copper():
 def test_readme_lists_what_is_calculated_over_a_limit():
     heat = README[README.index("### Heat"):README.index("## J1, 24-contact")]
     assert "calculated, not measured" in heat and "not merged" not in heat
-    for text in ("1008 MHz", "70 °C", "105 °C", "3.9 µs", "96 to 113 °C", "111 °C", "148 / 163 °C", "128 / 143 °C", "3.68 W", "2.89 W"):
+    for text in ("1008 MHz", "70 °C", "105 °C", "3.9 µs", "96 to 113 °C", "111 °C", "148 / 163 °C", "128 / 143 °C", "or 110 °C", "or 125 °C", "or 162 / 177 °C", "or 106 °C", "or 142 / 157 °C", "3.68 W", "2.89 W"):
         assert text in heat, text
     # the same numbers in TABLES.md section 5, which test_thermal_6l.py holds to the model
-    for text in ("96 to 113 C", "88 / 111 C", "101 / 148 C", "116 / 163 C", "91 / 128 C", "106 / 143 C", "3.68 and 2.89 W", "105 and 120 C"):
+    for text in ("96 to 113 C", "88 / 111 C", "101 / 148 C", "116 / 163 C", "91 / 128 C", "106 / 143 C", "81 / 110 C", "96 / 125 C", "109 / 162 C", "124 / 177 C", "85 / 106 C", "98 / 142 C", "113 / 157 C", "3.68 and 2.89 W", "105 and 120 C"):
         assert text in TABLES, text
 
 

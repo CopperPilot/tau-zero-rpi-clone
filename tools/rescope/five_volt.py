@@ -31,7 +31,7 @@ U8_LIMIT_A = 1.                           # highest load in TI's typical curves 
 MARGIN_A = .02                            # least margin of the budget to the lowest eFuse limit
 EFUSE_MIN_A, EFUSE_OHM = 2.299, .045
 SWITCH_OHM = .054
-BOARD_W = 5.77 / .8                       # 1008 MHz, every load at its peak, docs/fab/electrical/CHANGES.md
+BOARD_W = 5.77 / .8                       # 1008 MHz, planned for all rails together, TABLES.md 1c. Not the sum of the maxima in 1a
 # Copper of m1/best2 of 28 Dec at 85 C, plus 25 mOhm of contacts: plug to +5V, +5V to U4, +5V to the PMIC. U8 is taken at U4.
 CONTACT_OHM, COPPER_OHM, TO_U8_OHM, TO_PMIC_OHM = .0250, .0110, .0098, .0192
 PATH_OHM = CONTACT_OHM + COPPER_OHM

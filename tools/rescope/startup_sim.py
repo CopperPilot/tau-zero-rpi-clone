@@ -29,7 +29,7 @@ PARTS = {
 NOMINAL = dict(bus=10e-6, five=130e-6, bulk=150e-6, u8=96e-6, u3=145e-6, core=129e-6)
 BIASED = dict(bus=4.7e-6, five=44e-6, bulk=120e-6, u8=25e-6, u3=54e-6, core=112e-6)
 
-# Watt, at the input of the converters: 5.77 W useful at 80 % (CHANGES.md). A: TYPEC2 0.5 A and HDMI 0.061 A.
+# Watt, at the input of the converters: 5.77 W useful at 80 %, planned for all rails together (TABLES.md 1c). A: TYPEC2 0.5 A and HDMI 0.061 A.
 PEAK = dict(core=(5.77 - 1.88) / .8, three=1.88 / .8, u8_load=.561)
 IDLE = dict(core=1.0, three=.3, u8_load=.0055)
 

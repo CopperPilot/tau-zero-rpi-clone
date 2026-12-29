@@ -320,6 +320,6 @@ U10 C2870458: 216, second source above. L2 C24383011: 856. LP1-LP3 C5122469: 184
 - **Other steps:** no 45.9k and no 9.88k in 0.1 % with stock. 68.1k and 15k give 4.7 mV, 3.4 over the need. 90.9k and 20k: 20k has 50 ppm/K, so 2.5 mV. 54.9k and 12k: 25.8 mV, the 12k has 90 in assembly stock and another maker's land. 37.4k and 8.2k are under the 10k that the SY8089 sheet asks for (p7).
 - **The divider has 25 kOhm at FB instead of 8.2.** The sheet recommends 10k to 1M and calculates with 100k and 50k, 33 kOhm (p7). R40 and R41 stay close to U3.5 as checked in `local_power.py`.
 - **Heat of U3:** the 3.3 V pins of J1 and the header go from 0.17 to **0.16 A** together. The checks of the copper stay at 0.17 A.
-- **Input:** 6 mA more at U3.4 at the lowest +5V. The budgets of 2.9 / 3.2 / 3.5 W stay. The allowances for the drop on +5V keep their old size, so the higher current uses up margin.
+- **Input:** 6 mA more at U3.4 at the lowest +5V. At the planned load U6 takes 3 to 4 mA more: 0.047 A left at 4.845 V instead of 0.051 (TABLES 1c). The budgets of 2.9 / 3.2 / 3.5 W stay. The allowances for the drop on +5V keep their old size, so the higher current uses up margin.
 - **Start and power off are as before:** U3 follows VCC_IO through R39. +3V3 comes after VCC_IO and may outlast it when the power goes, by the charge of the same 54 uF. 22 mV do not change that.
 - **BOM:** one line more, R51 keeps the 10k C852211. In the layouts only value and order code of R40 and R41 change.

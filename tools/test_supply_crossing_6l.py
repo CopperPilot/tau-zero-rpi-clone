@@ -156,9 +156,9 @@ def test_the_header_cases_are_the_load_of_the_gate_and_the_whole_budget_at_one_p
             assert abs(sum(amps.values())) < 1e-9, net
         assert {p: a for p, a in case.currents_A["+3V3"].items() if p not in (pin, "L2.2")} == {p: a for p, a in main["+3V3"].items() if p != "L2.2"}
         assert case.currents_A["+3V3"][pin] == .17 and case.currents_A["+3V3"]["L2.2"] == pytest.approx(-.17 - .56556)
-        # 0.588 V reference, 0.1 % resistors over 60 K, 50 nA: 3.2361 V, less 30 mV of reserve and 3.135 V
+        # 0.588 V reference, 0.1 % resistors over 60 K, 50 nA: 3.2530 V, less 30 mV of reserve and 3.135 V
         assert case.budgets[0].available_mV == pytest.approx(88.0, abs=.1) and case.budgets[0].path["+3V3"] == ("R40.1", pin)
-    assert cases["1.8 V at CS13.1"].currents_A["+1V8"]["CS13.1"] == pytest.approx(.0457, abs=1e-4)
+    assert cases["1.8 V at CS13.1"].currents_A["+1V8"]["CS13.1"] == pytest.approx(.1)
     assert cases["1.8 V at CS13.1"].budgets[0].available_mV == 54
 
 
