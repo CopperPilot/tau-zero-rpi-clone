@@ -335,3 +335,13 @@ U10 C2870458: 216, second source above. L2 C24383011: 856. LP1-LP3 C5122469: 184
 - **Settling:** with the 10 % upper tolerance and 47k in the ladder on the accessory board (our assumption) a key step is within 1/4 LSB in about 0.3 ms, one clock of the ADC is 0.5 ms at the fastest rate.
 - **Place:** on D 3.33 mm from the ball, bottom side, at (146.03, 103.15), found by its layout agent. At most 5 mm from the ball, `control_paths.NEAR_OWN`. The guide gives no distance, the number is ours. GND by its own via.
 - **Nothing else changes:** no other part, no other net. The boards need a sync, and fail `control_paths.py` until they have the part.
+
+## CS7 from 100 nF to 1 uF, 29 Dec 2026 (branch fab/cs7-1u)
+| Part | Change | LCSC |
+|---|---|---|
+| CS7 | 100 nF -> 1 uF 10 V X5R 0201 CL03A105MP3NSNC, +0V9_VDD_SYS to GND | C170153, already on the BOM ten times |
+
+- **Why:** the highest impedance of VDD_SYS at the balls on layout D falls from about 493 to 212 mOhm by our analysis (`fab/analysis`, `pdn.py`, 19567d1). The guide draws 2 x 2.2 uF beside the two 22 uF (G p9), so 1 uF is nearer to it than 100 nF.
+- **The land changes:** from `lcsc:C_Murata_GRM033_KE14` to `lcsc:C_0201_0603Metric`, 1.10 x 0.40 mm of copper instead of 0.84 x 0.35. A layout has to be synced, not only relabelled.
+- **Total on VDD_SYS:** 78 uF nominal instead of 77. X p26 asks for at least 10 uF and gives no largest value and no soft-start time, so the start stays a measurement: BRINGUP.md 11.12. The start of the input was calculated again with 130 uF on the core rails.
+- **No 100 nF rule counted CS7:** the guide asks for none on VDD_SYS. The check of the capacitors (`board.decoupling`) treats up to 1 uF as a small part, so the same distances hold.
