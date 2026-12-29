@@ -148,25 +148,23 @@ The reference also has ODT1 at 0.115 mm and ZQ1 at 0.100 mm. They give no suppor
 
 ## Local limits, 29 Dec 2026 (branch fab/local-limits)
 
-Nothing here is accepted. Boards: D `base_d24` (472bb860, refused for another reason, its capacitors are current), reference as above. Both columns come from `tools/rescope/cap_vias.py`: the gate's own function, with a pour on any layer, because no layer of the reference is declared a plane. The gate's message for D names a larger distance, as it only takes pours on In1, In3 and In4.
+Nothing here is accepted. Boards: D `base_d24` (472bb860, refused for another reason, its capacitors are current), reference as above. Both columns come from `tools/rescope/cap_vias.py`: the gate's own function, with a pour on any layer, because no layer of the reference is declared a plane.
+
+**Corrected on 29 Dec after the review of 6041044:** the script took the nearest via of the net even when no copper leads to it. So 1.72 mm for CS18, 4.23 for CS19, 3.86 for CP10 and 5.03 for C51 of the reference were none. Test: `tools/test_cap_vias_6l.py`, on the copper around these pads.
 
 | Kind | Reference, supply / GND via, mm | D over 0.7 mm | Draft |
 |---|---|---|---|
-| CPU, GPU and SYS capacitors | up to 1.69 (C45) / 2.59 (C41) | none on `base_d24`. On the routed `e76` CS7 has 1.32, D moves it | **None. 0.7 mm stays** |
-| DRAM capacitors | up to 1.97 (C4) / 2.07 (C13) | CP10 supply 3.86 | **None.** See below |
-| 3.3 V and 1.8 V, up to 1 uF | up to **1.82** (C62) / **2.35** (C62). Two 1.8 V ones have no supply via within 6 mm (C14, C58): no support for anything | CS18 supply 1.72, CS17 GND 1.04. **Over the reference: CC6 supply 2.00, CS19 4.23, CS12 and CS13 none** | B10, B11 |
-| 3.3 V over 1 uF | **5.03** (C51) / 3.05 (C52) | CC1 supply 1.78, C43 0.82 (1.25 on `e76`) | B12 |
-
-C12 has its via at 0.30 mm by this method. The gate finds none because that via meets +3V3 only on layers that are no planes. B10 would answer it too.
+| CPU, GPU and SYS capacitors | up to 1.69 (C45) / 2.80 (C48) | none on `base_d24` | **None. 0.7 mm stays** |
+| DRAM capacitors | up to 2.48 (C5) / 5.36 (C4) | CP10: no supply via | **None.** D sets a via |
+| 3.3 V and 1.8 V, up to 1 uF | 1.82 (C62), 1.47 (C61), C14 and C58 none / up to **2.35** (C62) | Supply: CC6 2.00, CS12, CS13, CS18, CS19 none. GND: CS17 1.04 | B11 for GND. Supply: none, D sets vias |
+| 3.3 V and 1.8 V over 1 uF | 0.77 (C52), 0.89 (C53), C51 none / up to 3.05 (C52) | CC1 1.78, C43 0.82 | None, D sets vias |
 
 | # | Limit | Old | New | Source supporting the new value | Ours, D | Risk at bring-up |
 |---|---|---|---|---|---|---|
-| DRAFT B10 | Supply pad to via, capacitors up to 1 uF on +3V3, +3V3_VCC_IO and +1V8, mm (`decoupling.io.supply_via_mm`) | 0.7 | `1.75` | The old value is the pipeline's, without a source. Guide s2.4 asks one via per pad and gives no distance. Reference: 1.82 (C62, 100 nF at a 3.3 V ball) | 1.72 (CS18) | Less effective above some 100 MHz. These rails feed slow inputs and outputs |
-| DRAFT B11 | GND pad to via, the same capacitors, mm (`decoupling.io.gnd_via_mm`) | 0.7 | `1.05` | As B10. Reference: 2.35 (C62) | 1.04 (CS17) | As B10 |
-| DRAFT B12 | Supply pad to via, capacitors over 1 uF on the same rails, mm (`decoupling.bulk.supply_via_mm`) | 0.7 | `1.8` | As B10. Reference: 5.03 (C51, 10 uF) | 1.78 (CC1) | None expected: 1 nH more is 6 mOhm at 1 MHz |
-| B13, **withdrawn** 29 Dec | Reserve of the radio at VBAT, mV (`feedback.Radio VBAT.reserve_mV`) | 30 | stays 30 | 20 mV was asked for. The sourced sum below is at least 22 mV | 27.9 (3.2279 V at least), **2.1 mV short** | - |
-
-**CP10 is not on the face of LP3.** It stands on B at (135.13, 102.45), LP3 on F, on D `base_d23`, `base_d24` and `e76` alike. A 0.3 mm track on B, about 3.5 mm long, leads it to CP15 and the nearest vias. So the reason for leaving it out does not hold and it stays a finding. The +1V35 pour on In4 lies under it: one via at the pad would do.
+| B10 | Supply via of small capacitors | 0.7 | **refused** in review, stays 0.7 | CS18 was its only value of D, and false | - | - |
+| DRAFT B11 | GND pad to via, capacitors up to 1 uF on +3V3, +3V3_VCC_IO and +1V8, mm (`decoupling.io.gnd_via_mm`) | 0.7 | `1.05` | The old value is the pipeline's, without a source. Guide s2.4 asks one via per pad and gives no distance. Reference: 2.35 (C62, 100 nF at a 3.3 V ball), joined by copper | 1.04 (CS17), joined by copper | Less effective above some 100 MHz. These rails feed slow inputs and outputs |
+| B12 | Supply via of capacitors over 1 uF | 0.7 | **refused** in review, stays 0.7 | The reference has 0.77 and 0.89 mm, D 1.78 | - | - |
+| B13 | Reserve of the radio at VBAT (`feedback.Radio VBAT.reserve_mV`) | 30 | **refused** and withdrawn, stays 30 | The sourced sum below is at least 22 mV, so 20 is too little | 27.9 (3.2279 V at least), 2.1 mV short: D takes it out of the copper | - |
 
 **What the reserve has to cover** (B13). Only values read from the SY8089 sheet (Rev. 0.9A) or measured on our netlist, no assumed bandwidth or ESR:
 

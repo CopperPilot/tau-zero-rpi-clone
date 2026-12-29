@@ -4,8 +4,9 @@
 
 board.decoupling asks for 0.7 mm to a via that reaches a pour on a plane layer. That limit is the pipeline's own (rea_hardware/decap.py, no source).
 The reference board (docs/fab/COMMON_ROWS.md) has four layers and none declared as a plane, so there the same function takes a pour on any layer. This
-script asks the pipeline's function that second way for every board, or the two columns would not compare. A pad counts only when its copper leads to the
-via without leaving a disk of SEARCH_MM round it. answers.py uses it for the draft limits of capacitors that are not on a core rail or the DRAM rail.
+script asks the function with every copper layer as a plane layer on every board, or the two columns would not compare. (An empty set skips the
+function's check of the copper between pad and via.) A pad counts only when its copper leads to the via without leaving a disk of SEARCH_MM round it.
+answers.py uses it for draft B11.
 """
 import argparse
 from dataclasses import replace
@@ -21,7 +22,7 @@ IO_RAILS = {"+3V3", "+3V3_VCC_IO", "+1V8"}
 
 def measure(board, fills):
     """{(capacitor, net): mm or None}"""
-    found, board = {}, replace(board, power_layers=set())
+    found, board = {}, replace(board, power_layers=set(board.copper))
     with patch.object(decap, "PAD_VIA_MM", SEARCH_MM):
         report = decap.audit(board)
         decap.pad_vias(board, report, fills=fills, evidence=found)
@@ -31,11 +32,9 @@ def measure(board, fills):
 
 
 def limit_name(rail, uF, net):
-    """The limit a pad falls under, None for a capacitor that keeps the 0.7 mm of the gate."""
-    if rail not in IO_RAILS or uF is None:
-        return None
-    kind = "io" if uF <= decap.HF_MAX_UF else "bulk"
-    return f"decoupling.{kind}.{'gnd' if net == 'GND' else 'supply'}_via_mm"
+    """The limit a pad falls under, None where the 0.7 mm of the gate stay. Only the GND side of a small capacitor on a slow rail has one: the reference
+    board gives no support for a longer way on the supply side or at capacitors over 1 uF (docs/fab/COMMON_ROWS.md, B10 and B12 refused)."""
+    return "decoupling.io.gnd_via_mm" if net == "GND" and rail in IO_RAILS and uF is not None and uF <= decap.HF_MAX_UF else None
 
 
 if __name__ == "__main__":
