@@ -31,7 +31,7 @@ EDGE_HDMI = 75. / .6                          # ps, 0 to 100 %: 20 to 80 % in 75
 USB_PORTS = {"USB0": (("U1.J20", "U1.J19"), "ED11", {"A": ("TYPEC1.A6", "TYPEC1.A7"), "B": ("TYPEC1.B6", "TYPEC1.B7")}),
              "USB1": (("U1.M20", "U1.M19"), "ED12", {"A": ("TYPEC2.A6", "TYPEC2.A7"), "B": ("TYPEC2.B6", "TYPEC2.B7")}),
              "USB2": (("U1.K20", "U1.K19"), "ED15", {"-": ("J1.6", "J1.5")}), "USB3": (("U1.L20", "U1.L19"), "ED15", {"-": ("J1.4", "J1.3")})}
-TVS_USB = {"ED11": 3.5e-12, "ED12": 3.5e-12, "ED15": .8e-12}      # to GND, maximum: USBLC6-2 p2; RCLAMP0524P p2 (TABLES.md)
+TVS_USB = {"ED11": .9e-12, "ED12": .9e-12, "ED15": .8e-12}      # to GND, maximum: RClamp0502A p2; RCLAMP0524P p2 (TABLES.md)
 CONTACT = .5e-12                              # assumed: the open contact of the unused side of the receptacle
 SOC_PF_USB = (1., 10.)                        # assumed low end; 10 pF is the most the guideline in USB 7.1.6.2 allows a transceiver
 EDGE_USB = (300., 500.)                       # ps, 10 to 90 %: 500 is the least allowed at the connector, faster ones assumed for the driver
@@ -143,7 +143,7 @@ def usb(board, fields):
             ends = [*zip(nets, balls, pins)]
             caps = {}
             for n in nets:
-                # one diode for each line, on two pads of the USBLC6
+                # one diode for each line, on two pads of the RClamp0502A
                 lands = [p for p in board.pads if p.net == n and p.ref == tvs]
                 caps[n] = [(p.x, p.y, TVS_USB[tvs] / len(lands)) for p in lands]
                 caps[n] += [(p.x, p.y, CONTACT) for k, p in pads.items() if p.net == n and p.ref.startswith("TYPEC") and k not in pins]
