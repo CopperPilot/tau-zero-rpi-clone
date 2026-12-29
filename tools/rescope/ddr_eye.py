@@ -49,6 +49,16 @@ TOGETHER_PS = 100.                                  # assumed: skew between the 
 VIA_PF = .5                                         # 0.3 to 0.7 pF for a 0.30/0.15 land through 1.6 mm
 
 
+def set_clock(hz):
+    """Another clock: every figure of the sheet that counts in clocks moves with it, the rest stays that of the DDR3L-1333 bin."""
+    global UI
+    old = dt.TCK
+    dt.CLOCK_HZ, dt.TCK, dt.UI = hz, 1e12 / hz, .5e12 / hz
+    for k in ("tQH", "half", "tDQSS"):
+        dt.SHEET[k] = (dt.SHEET[k][0] * dt.TCK / old, *dt.SHEET[k][1:])
+    UI = 1e-12 * dt.UI
+
+
 def role(net):
     if m := re.fullmatch(r"DDR_DQ(\d+)", net):
         return "DQ", int(m[1]) // 8
@@ -287,7 +297,9 @@ def main():
     cli.add_argument("--json", type=Path)
     cli.add_argument("--net", action="append")
     cli.add_argument("--gnd-via", action="append", default=[], metavar="X,Y", help="try the board with a GND via more")
+    cli.add_argument("--clock", type=float, default=dt.CLOCK_HZ / 1e6, help="MHz")
     args = cli.parse_args()
+    set_clock(args.clock * 1e6)
     board = routing.load(args.pcb, args.pcb.with_suffix(".kicad_pro"))
     like = next(v for v in board.vias if v.net == "GND")
     board.vias.extend(replace(like, x=float(q.split(",")[0]), y=float(q.split(",")[1])) for q in args.gnd_via)

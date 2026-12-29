@@ -61,3 +61,14 @@ def test_the_phase_window_takes_the_noise_off_the_middle():
     glitch = np.where(np.arange(w.n) < 4, .1, 0.)
     near, free = w.around(glitch, 100e-12), w.around(glitch, de.UI)
     assert near[w.per // 2] == 0 and near[0] == pytest.approx(.1) and free.min() == pytest.approx(.1)
+
+
+def test_another_clock_moves_only_what_counts_in_clocks():
+    old = dt.CLOCK_HZ, {k: v[0] for k, v in dt.SHEET.items()}
+    try:
+        de.set_clock(720e6)
+        assert dt.v("half") == pytest.approx(.43e12 / 720e6) and dt.v("tQH") == pytest.approx(.38e12 / 720e6)
+        assert dt.v("tDS") == old[1]["tDS"] and de.UI == pytest.approx(.5 / 720e6)
+    finally:
+        de.set_clock(old[0])
+    assert {k: v[0] for k, v in dt.SHEET.items()} == pytest.approx(old[1])
