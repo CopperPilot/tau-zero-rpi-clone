@@ -3,8 +3,8 @@ from pathlib import Path
 from types import SimpleNamespace
 
 from rea_hardware.gates import run_gates
-from rescope.control_paths import (CONTACTS, FEEDS, NET_PF, OUTLINE_MM, ROUTES, SDIO_CLOCK, SDIO_DATA, SIGNAL_PATHS, STORAGE_MM, capacitance,
-                                   inspect, sdio_match, track_totals, unlisted)
+from rescope.control_paths import (CONTACTS, FEEDS, MATCH, NET_PF, OUTLINE_MM, ROUTES, SIGNAL_PATHS, STORAGE_MM, capacitance,
+                                   inspect, matched, track_totals, unlisted)
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -69,7 +69,7 @@ def test_controls_survive_refill_and_have_explicit_copper_paths():
     assert report["routes"]["U1.F19-RH13.2"]["through_pad"] == "Q4.1"
     assert report["routes"]["U1.G18-RH3.1"]["max_mm"] == OUTLINE_MM
     assert len(set(map(frozenset, pairs))) == len(pairs)
-    assert set(SDIO_DATA) == report["sdio"].keys()
+    assert {leg for _, data, _ in MATCH.values() for leg in data} == report["matched"].keys()
     assert report["passed"], report["failures"]
 
 
@@ -112,15 +112,18 @@ def test_stubs_are_found_by_the_track_of_the_whole_net():
     assert failed(capacitance(board, pins)) == ["DP40.33"]
 
 
-def test_sdio_lines_stay_within_reach_of_their_clock():
-    good = {SDIO_CLOCK[0]: {"mm": 4.6}, SDIO_CLOCK[1]: {"mm": 15.7}, **{leg: {"mm": 22.} for leg in SDIO_DATA}}
-    assert not failed(sdio_match(good))
-    for leg in SDIO_DATA:
-        for mm in (20.3 + 12.8, 20.3 - 12.8, None):
-            assert failed(sdio_match({**good, leg: {"mm": mm}})) == [leg]
-    for leg in SDIO_CLOCK:  # an open clock proves nothing
-        assert failed(sdio_match({**good, leg: {}})) == SDIO_DATA
-    assert failed(sdio_match({**good, SDIO_CLOCK[1]: {"mm": 38.7}})) == SDIO_DATA
+def test_data_lines_stay_within_reach_of_their_clock():
+    assert {port: limit for port, (_, _, limit) in MATCH.items()} == {"SDIO": 12.7, "SD card": 25.4}
+    good = {leg: {"mm": 50. / len(clock)} for clock, _, _ in MATCH.values() for leg in clock} | {leg: {"mm": 45.} for _, data, _ in MATCH.values() for leg in data}
+    assert not failed(matched(good))
+    for clock, data, limit in MATCH.values():
+        assert len(data) == 5
+        for leg in data:
+            for mm in (50 + limit + .1, 50 - limit - .1, None):
+                assert failed(matched({**good, leg: {"mm": mm}})) == [leg]
+        for leg in clock:  # an open clock proves nothing
+            assert failed(matched({**good, leg: {}})) == data
+            assert failed(matched({**good, leg: {"mm": good[leg]["mm"] + limit}})) == data
 
 
 def test_every_header_and_flex_signal_has_a_limit():
