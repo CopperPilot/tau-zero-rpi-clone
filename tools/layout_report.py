@@ -31,9 +31,9 @@ TESTS = ["test_assembly_6l.py", "test_board_current.py", "test_bulk_place_6l.py"
          "test_critical_6l.py", "test_dram_clock_6l.py", "test_fitted_parts_6l.py", "test_header_6l.py", "test_lands_6l.py",
          "test_orientation_6l.py", "test_patterns.py", "test_power_6l.py", "test_process_6l.py", "test_radio_connections_6l.py",
          "test_reference.py", "test_rf_6l.py", "test_same_net_6l.py", "test_sd_protection_6l.py", "test_sections.py", "test_spec_6l.py",
-         "test_startup.py", "test_stencil_6l.py", "test_transistor_positions_6l.py", "test_usb_6l.py",
+         "test_startup.py", "test_stencil_6l.py", "test_transistor_positions_6l.py", "test_usb_6l.py", "test_vcc_pg_6l.py",
          *(f"test_limits_6l.py::{t}" for t in LIMITS)]
-TESTS_NOT = ["test_answers_6l.py", "test_sync_board_6l.py", "test_ball_vias_6l.py", "test_both_faces_6l.py", "test_check_design_6l.py", "test_checkpoint_6l.py", "test_data_vias_6l.py", "test_ddr_timing_6l.py", "test_five_volt_6l.py", "test_hard_constraints_6l.py",
+TESTS_NOT = ["test_answers_6l.py", "test_antenna_link_6l.py", "test_channel_6l.py", "test_ddr_eye_6l.py", "test_pair_link_6l.py", "test_pdn_6l.py", "test_sync_board_6l.py", "test_ball_vias_6l.py", "test_both_faces_6l.py", "test_check_design_6l.py", "test_checkpoint_6l.py", "test_data_vias_6l.py", "test_ddr_timing_6l.py", "test_five_volt_6l.py", "test_hard_constraints_6l.py",
          "test_impedance_table_6l.py", "test_jlc_preview_6l.py", "test_j1_case_6l.py", "test_layout_report_6l.py", "test_load_floors_6l.py", "test_mechanical_check_6l.py", "test_pair_rules_6l.py",
          "test_package_checks_6l.py", "test_profile_names_6l.py", "test_rail_case_6l.py", "test_release_6l.py", "test_review_package.py",
          "test_route_limits_6l.py", "test_simple_models_6l.py", "test_startup_6l.py", "test_supply.py", "test_supply_crossing_6l.py", "test_thermal_6l.py",
