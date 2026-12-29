@@ -490,13 +490,13 @@ Every net of over 8 K, of 22: the supply nets, the ground, and the nodes between
 |---|---|---|---|
 | VDD_CPU, LX2 | 1.65 A | Planning load of the ten-layer profile. 1a: 1.2 A at our cap | 1.65 A |
 | VDD_SYS, LX1 | **1.5 A** | Limit of DCDC1 (X p10). No source gives the load without the GPU (1a, OPEN) | 1.10 A |
-| +1V35, LX3 | **1.0 A** | 1a (G p9). Divided 0.29 at U1, 0.71 at UD1: assumed, 2 to 5 as before | 0.70 A |
+| +1V35, LX3 | **1.0 A** | 1a (G p9). 0.31 at UD1, the most it takes (D p41), and the other 0.69 at U1 | 0.70 A |
 | +3V3_VCC_IO | **0.2 A** | 1a (G p9) | 0.06 A |
 | +1V8 | **0.1 A** | 1a (G p9), AVCC included | 0.046 A |
 | +1V8_AVCC | 0.1 A | 1a (G p9) | 0.1 A |
 
 - **+5V follows:** the inputs of U2 take the added power at 80 % efficiency, those of the LDOs the added current. +5V and TYPEC1_VBUS then carry up to 2.7 A: over the lowest limit of U6 (2.30 A), under its highest (2.96 A). So all of it at once is only possible with a U6 that limits late.
-- **Voltage drops with these loads: no margin is negative.** Least margin of the rail in mV, before and now. D base_d25: SYS 15.0 to 11.2, DRAM 19.6 to 14.5 (base_d23: 13.3 to 5.5), CPU 9.2 to 8.7, AVCC 0.5; +3V3_VCC_IO and +1V8 are not joined there. M b25: **SYS 8.1 to 1.5**, IO 71.6 to 18.9, CPU 18.2 to 16.5, DRAM 27.5 to 25.3, 1.8 V 39.0 to 17.4, AVCC 1.0 to 0.8. No limit was changed.
+- **Voltage drops with these loads: no margin is negative.** Least margin of the rail in mV, before and now. D base_d25: SYS 15.0 to 11.1, DRAM 19.6 to 15.5 at UD1 and 15.2 at the SoC (VCC_DRAM, a row of its own since 29 Dec), CPU 9.2 to 8.6, AVCC 0.5 to 0.4; +3V3_VCC_IO and +1V8 are not joined there. M b25: **SYS 8.1 to 1.3**, IO 71.6 to 18.7, CPU 18.2 to 16.4, DRAM 27.5 to 25.6 at UD1 and 20.4 at the SoC, 1.8 V 39.0 to 17.3, AVCC 1.0 to 0.7. No limit was changed.
 - **The +5V side of the voltage drops keeps the balance of 28 Dec**, 0.97 A into U2, which is SYS 1.1, DRAM 0.7, IO 0.06 and +1V8 0.046 A. So do the input current, the budget for accessories, and the start-up simulation. That is on purpose, see 1c: loads together and the maximum of each rail alone are two questions.
 - **Switch nodes:** effective current of load and ripple: PMIC 3 MHz (X p11, typical), U3 1 MHz, coils 30 % under their value. For U8 the peak of L3 as if it flowed all the time, 1.35 A. LW1 at 0.37 A (C p9).
 - **Laminate:** JLC06161H-1080A as in the board file: 0.0764 mm between F.Cu and In1 and between In4 and B.Cu, 0.6 mm between In1 and In2 and between In3 and In4, 0.0918 mm between In2 and In3. FR-4 at 0.23 W/(m K) ([TI SNVA419C](https://www.ti.com/lit/an/snva419c/snva419c.pdf) PDF p4), the lower of two values found; [TI SNVA183B](https://www.ti.com/lit/an/snva183b/snva183b.pdf) p8 uses 0.3. JLC gives none for this laminate.

@@ -266,8 +266,8 @@ def dc_drop(design, protection, feedback, case_name="Simultaneous load", reserve
         # Outputs of the PMIC, none under TABLES.md 1a (test_thermal_6l.py). SYS: the limit of DCDC1 (X p10), as no source gives it without the GPU.
         # CPU: planning load of the ten-layer profile, over the 1.2 A of 1a at 1008 MHz. IO: 0.2 A (G p9)
         SYS: spread("U1", SYS, 1.5), CPU: spread("U1", CPU, 1.65), IO: spread("U1", IO, .2),
-        # 1.0 A for the rail (G p9). G does not divide it: SoC and DRAM have the shares 2 to 5 of the ten-layer profile. The DRAM alone takes at most 0.31 A (D p41).
-        DRAM: spread("U1", DRAM, 2 / 7) | spread("UD1", DRAM, 5 / 7),
+        # 1.0 A for the rail (G p9). The DRAM takes at most 0.31 A of it (D p41), the rest goes to the SoC.
+        DRAM: spread("U1", DRAM, .69) | spread("UD1", DRAM, .31),
         # 0.1 A for all 1.8 V pins (G p9). Of it 20 mA on VDD18_DRAM (MangoPi MQ-Quad schematic p2 note), the rest on the other three balls.
         "+1V8": {p: .08 / 3 for p in design.balls("U1", "+1V8") if p != "U1.L14"} | {"U1.L14": .02},
         # The Allwinner guide p9 gives 100 mA for all 1.8 V pins together and H no value for one. The copper of AVCC carries all of it.
@@ -365,9 +365,10 @@ def dc_drop(design, protection, feedback, case_name="Simultaneous load", reserve
         budget(name, round(1000 * (low - load.limits_V[0]), 6),
                {"+3V3": ["R40.1", load.contacts[0]], "GND": [load.contacts[1], "R41.2"]})
     # PMIC rails: 3 % of nominal, from the PMIC sense land. DRAM: 1.36 V setting less 3 % (X) leaves
-    # 36 mV above the 1.283 V minimum (D p10). The 33 mV of the ten-layer board stays.
+    # 36 mV above the 1.283 V minimum of the DRAM (D p10) and of VCC_DRAM of the SoC (1.283 to 1.45 V, H p35). The 33 mV of the ten-layer board stays, for both.
     for name, net, sense, avail, ref, cold in (("CPU", CPU, "U2.1", 27., "U1", "U1.J12"), ("SYS", SYS, "U2.16", 27., "U1", "U1.J12"),
-                                               ("DRAM", DRAM, "U2.4", 33., "UD1", "UD1.G1"), ("IO", IO, "U2.12", 99., "U1", "U1.J12"),
+                                               ("DRAM", DRAM, "U2.4", 33., "UD1", "UD1.G1"),
+                                               ("VCC_DRAM", DRAM, "U2.4", 33., "U1", "U1.J12"), ("IO", IO, "U2.12", 99., "U1", "U1.J12"),
                                                ("ALDO", "+1V8", "U2.15", 54., "U1", "U1.J12")):
         for pin in design.balls(ref, net):
             budget(f"{name} {pin}", avail, {net: [sense, pin], "GND": [cold, "U2.9"]})
