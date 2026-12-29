@@ -6,7 +6,7 @@ python3 tools/rescope/sync_board.py /tmp/net.xml
   (board-only footprints such as mounting holes stay), replaces footprints whose library id changed;
 - renames nets in place when every pad of an old net moves to the same new net (tracks and vias follow);
 - otherwise reassigns pad nets;
-- copies Value, LCSC, MPN, Manufacturer, Datasheet, Alternate from the schematic.
+- copies Value, LCSC, MPN, Manufacturer, Datasheet, Description, Alternate from the schematic.
 """
 import collections
 import sys
@@ -93,6 +93,7 @@ def main(net_xml):
         value, fpid, ds, fields = comps[ref]
         f.SetValue(value)
         f.SetField("Datasheet", ds)
+        f.SetField("Description", fields.get("Description") or "")  # KiCad's parity check compares it too
         f.SetDNP(fields["_dnp"])
         f.SetExcludedFromBOM(fields["_nobom"])
         if fields.get("LCSC") and f.HasField("LCSC Part"):  # older alias on the board, must not keep the old code

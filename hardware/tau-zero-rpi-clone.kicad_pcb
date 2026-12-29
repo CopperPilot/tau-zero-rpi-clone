@@ -50592,7 +50592,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "TI 5.5 V adjustable current-limited load switch, auto-retry, YBH"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
