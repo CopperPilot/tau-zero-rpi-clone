@@ -307,3 +307,13 @@ U10 C2870458: 216, second source above. L2 C24383011: 856. LP1-LP3 C5122469: 184
 
 - **Why:** EN of U10 stays under 0.4 V up to 38 uA into +1V8 from outside, was 3.8 uA. A display that is on while the board is off can feed more than either, so the row in TABLES.md 2a stays open.
 - **Nothing else changes:** no pin, no net, no other part. In the layouts only the value and the order code of R56.
+
+## CS7 from 100 nF to 1 uF, 29 Dec 2026 (branch fab/cs7-1u)
+| Part | Change | LCSC |
+|---|---|---|
+| CS7 | 100 nF -> 1 uF 10 V X5R 0201 CL03A105MP3NSNC, +0V9_VDD_SYS to GND | C170153, already on the BOM ten times |
+
+- **Why:** the highest impedance of VDD_SYS at the balls on layout D falls from about 493 to 212 mOhm by our analysis (`fab/analysis`, `pdn.py`, 19567d1). The guide draws 2 x 2.2 uF beside the two 22 uF (G p9), so 1 uF is nearer to it than 100 nF.
+- **The land changes:** from `lcsc:C_Murata_GRM033_KE14` to `lcsc:C_0201_0603Metric`, 1.10 x 0.40 mm of copper instead of 0.84 x 0.35. A layout has to be synced, not only relabelled.
+- **Total on VDD_SYS:** 78 uF nominal instead of 77. X p26 asks for at least 10 uF and gives no largest value and no soft-start time, so the start stays a measurement: BRINGUP.md 11.12. The start of the input was calculated again with 130 uF on the core rails.
+- **No 100 nF rule counted CS7:** the guide asks for none on VDD_SYS. The check of the capacitors (`board.decoupling`) treats up to 1 uF as a small part, so the same distances hold.

@@ -115,8 +115,8 @@ def test_an_inductor_before_u4_needs_a_diode():
 
 
 def test_the_start_with_the_larger_c54(spice):
-    """77 uF on VDD_SYS and 52 uF on VDD_CPU. Even a rise in 0.05 ms, a time nobody publishes, stays far from the 3.94 V that U8 needs."""
-    assert sim.NOMINAL["core"] == pytest.approx(129e-6)
+    """78 uF on VDD_SYS and 52 uF on VDD_CPU. Even a rise in 0.05 ms, a time nobody publishes, stays far from the 3.94 V that U8 needs."""
+    assert sim.NOMINAL["core"] == pytest.approx(130e-6)
     d = spice.run(sim.deck(**dict(sim.LOW, pmic_ms=6, rail_ms=.05)), ("time", "five"))
     up = next(t for t, v in zip(d["time"], d["five"]) if v > .93 * 4.845)
     assert min(v for t, v in zip(d["time"], d["five"]) if t > up) > 4.4

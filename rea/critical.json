@@ -1267,18 +1267,16 @@
       "spacing_class": "0402"
     },
     "CS7": {
-      "lcsc": "C85923",
+      "lcsc": "C170153",
       "size_mm": [
         0.6,
         0.3
       ],
+      "source": "Samsung CL03A105MP3NSNC reference sheet A, 0.60 and 0.30 \u00b10.05 mm",
       "max_size_mm": [
-        0.63,
-        0.33
-      ],
-      "minimum_gap_mm": 0.2,
-      "source": "Murata GRM033C71C104KE14-01A pp.1,25, reflow \u00b10.03 mm row",
-      "spacing_class": "0201"
+        0.65,
+        0.35
+      ]
     },
     "CS8": {
       "lcsc": "C76932",
@@ -4844,7 +4842,6 @@
         "CS18": "C85923",
         "CS19": "C85923",
         "CS5": "C85923",
-        "CS7": "C85923",
         "CU7": "C85923",
         "CW24": "C85923",
         "CW26": "C85923"
