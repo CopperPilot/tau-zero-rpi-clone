@@ -148,7 +148,7 @@ The reference also has ODT1 at 0.115 mm and ZQ1 at 0.100 mm. They give no suppor
 
 ## Local limits, 29 Dec 2026 (branch fab/local-limits)
 
-Nothing here is accepted. Boards: D `base_d24` (472bb860, refused for another reason, its capacitors are current), reference as above. Both columns come from `tools/rescope/cap_vias.py`: the gate's own function, with a pour on any layer, because no layer of the reference is declared a plane.
+Nothing here is accepted. Boards: D `base_d24` (472bb860, refused for another reason, its capacitors are current), reference as above. Both columns come from `tools/rescope/cap_vias.py`: the gate's own function. The reference declares no plane layer, so there a pour on any layer counts. Ours are measured on In1, In3 and In4, as in the gate (until 29 Dec evening on any layer: C12 then had 0.30 mm to a scrap of 0.1 mm2 on F.Cu; on the planes it has none).
 
 **Corrected on 29 Dec after the review of 6041044:** the script took the nearest via of the net even when no copper leads to it. So 1.72 mm for CS18, 4.23 for CS19, 3.86 for CP10 and 5.03 for C51 of the reference were none. Test: `tools/test_cap_vias_6l.py`, on the copper around these pads.
 
