@@ -12,7 +12,7 @@ TABLES, BRINGUP, CHECKLIST, README, WAIVERS = ((ROOT / p).read_text() for p in (
 MOVED = {"2": "11.2", "3": "11.3", "6a": "11.4", "8": "11.5", "8a": "11.6", "9": "11.7", "11": "11.8", "12": "11.9", "15": "11.10", "16": "11.11",
          "19": "11.2", "20": "11.11", "21": "11.13"}
 ACCEPTED = {"6": "2.8 V", "13": "not required", "18": "README"}      # decisions 3, 4 and 5 of 29 Dec
-STEPS = {**MOVED, "U8 spikes": "11.1", "DDR_VREF": "11.14", "3.3 V at the header": "11.15", "SDIO pull-ups": "11.16"}
+STEPS = {**MOVED, "U8 spikes": "11.1", "DDR_VREF": "11.14", "3.3 V at the header": "11.15", "SDIO pull-ups": "11.16", "poweroff": "11.17"}
 MARK = "**R9, first board**"
 NUMBER = r"\d+(\.\d+)? ?(V|mV|A|ppm|C|dB|ms|kOhm|errors)\b|\d ?%"
 
@@ -155,7 +155,7 @@ def test_what_the_owner_did_not_name_stays_open():
     """His answers close only the points named (docs/BRIEF.md, end)."""
     for item, words in {"R4.04": "copper of the final layout", "R4.05": "final copper", "R4.08": "Automatic power-on", "R4.10": "keep-out of the AP6212"}.items():
         line = re.search(rf"^- \[ \] {re.escape(item)} .*\n  - Proof: .*$", CHECKLIST, re.M)[0]
-        assert words in line and re.search(r"\*\*(waiting for the layout|missing[^*]*|no row left before the order, to be confirmed by a reviewer)\*\*", line), item
+        assert words in line and re.search(r"\*\*(waiting for the layout|missing[^*]*)\*\*", line), item
 
 
 def test_r4_06_is_ticked_only_while_every_row_of_section_3_is_settled():
@@ -176,10 +176,36 @@ def test_pwron_is_never_strapped_to_ground():
     assert "No strap to GND" in row and "over 6 s" in row and "Never tie PWRON to GND for good" in BRINGUP
 
 
-def test_automatic_power_on_passes_by_precedent_and_says_so():
-    row, = [line for line in TABLES.splitlines() if line.startswith("| Automatic power-on at plug-in ")]
-    assert "**PASS by a working board with the same circuit, not measured on ours.**" in row and "20 of 20" in row and "**20 of 20**" in step_text("11.2")
+def rows_of_2a():
+    section = TABLES[TABLES.index("### 2a."):TABLES.index("**Automatic power-on, the evidence.**")]
+    return [line.strip("| ").split(" | ") for line in section.splitlines() if line.startswith("| ")][1:]
 
+
+def test_no_row_of_2a_passes_on_a_precedent_and_open_rows_name_their_step():
+    """Mark P supports a decision and does not pass a row (legend)."""
+    rows = rows_of_2a()
+    assert "One exception" not in TABLES and len(rows) == 17
+    for name, *_, basis, result in rows:
+        assert not (basis == "P" and "PASS" in result), name
+        if "OPEN" in result:
+            number, = set(re.findall(r"\bR9\.\d+", result)) - {"R9.15"}
+            assert re.search(r"BRINGUP\.md (11\.\d+|step 6b)", result) and re.search(rf"^- \[ \] {re.escape(number)} ", CHECKLIST, re.M), name
+    left = {name for name, *_, result in rows if "not moved it to R9" in result}
+    assert left == {"Automatic power-on at plug-in", "AVCC off while the PMIC is off", "DDR3L start: supply, RESET, CKE"}
+
+
+def test_the_ddr3l_row_has_the_numbers_of_critical_json():
+    row, = [r for r in rows_of_2a() if r[0].startswith("DDR3L start")]
+    steps = {s["id"]: s for s in json.loads((ROOT / "rea/critical.json").read_text())["startup"]["relations"] if s["id"].startswith("ddr3-")}
+    assert len(steps) == 6
+    for words in (f"at most {steps['ddr3-ramp']['max_ns'] // 10**6} ms", f"low at least {steps['ddr3-reset-low']['min_ns'] // 1000} us", f"CKE low {steps['ddr3-cke-low']['min_ns']} ns before",
+                  f"{steps['ddr3-cke-active']['min_ns'] // 1000} us after", f"clock stable {steps['ddr3-clock']['min_ns']} ns", f"tXPR {steps['ddr3-txpr']['min_ns']} ns"):
+        assert words in row[2], words
+
+
+def test_the_user_pulls_the_plug_before_plugging_into_j1():
+    line, = [x for x in README.splitlines() if x.startswith("**Never plug a cable, a HAT")]
+    assert "pull the power plug" in line and "`poweroff` alone is not enough" in line and "Switch the board off first" not in README + BRINGUP
 
 def test_the_limits_for_vcc_io_are_marked_as_our_own():
     text = step_text("11.2")

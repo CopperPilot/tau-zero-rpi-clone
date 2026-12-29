@@ -25,7 +25,7 @@ A factory value up to 1.74 V keeps the DRAM inside its absolute maximum at +3 %.
 | 3 | Orange Pi Zero 3 and Zero 2W: DCDC3 feeds LPDDR4 VDD2 and VDDQ directly (vendor schematic of the Zero 2W, sheet 4). LPDDR4 absolute maximum is 1.5 V (Micron MT53E1G32D2FW, table 150) | A factory value over 1.5 V would overstress each of these boards at every start | Medium: an inference |
 | 4 | Upstream U-Boot v2026.10 has five boards with this PMIC: Orange Pi Zero 3, Zero 2W, Tanix TX1, Transpeed 8K618-T, YuzukiHD Chameleon. For this PMIC it can set only DCDC2 and DCDC3 (`drivers/power/Kconfig`: DCDC1 and the LDOs are not offered) | DCDC1 (SYS), ALDO1 (1.8 V) and DLDO1 (3.3 V) work at their **factory values** on all five, up to Linux | Strong for these three rails |
 | 5 | Same five boards, and the MangoPi MQ-Quad schematic: 1.8 V printed at ALDO1, 3.3 V at DLDO1 (there only on a capacitor) | Same | Medium |
-| 6 | Chameleon schematic: PWRON is open, there is no power button. BIGTREETECH CB1 (H616) and Orange Pi Zero 2W (H618): 100 nF at PWRON as ours, and the makers' manuals say that they start with the supply. TABLES.md 2a | The part starts by itself when the input rises | Strong for those boards; the setting of our lot is not published |
+| 6 | Chameleon schematic: PWRON is open, there is no power button. BIGTREETECH CB1 (H616) and Orange Pi Zero 2W (H618): 100 nF at PWRON as ours. The manual of the Zero 2W says that it starts with the supply; for the CB1 it is an inference. TABLES.md 2a | The part starts by itself when the input rises | Medium: the setting of our lot is not published |
 
 Read without a result: the vendor schematics print no DCDC voltage and no order. A public boot log of a TV box with this PMIC shows only the value its loader sets (1200 mV for LPDDR3). The chat log with a measurement that a mailing-list post refers to (https://lkml.iu.edu/2301.1/02061.html, 860 against 1200 mV) could not be opened. The post is about the voltage steps above 1.2 V, not about the factory value.
 
@@ -52,6 +52,26 @@ The Chameleon has the same rails, so the factory order that starts it starts our
 | DCDC1 outside 0.81-0.99 V, or an output off | Board does not boot | TP3-TP8 |
 | Order of VDD18_DRAM, VCC_DRAM, VCC_IO, VCC_PLL and SYS | Leakage between 1.8 and 3.3 V domains, or no start | Scope on TP4, TP5, TP6, TP8 at plug-in |
 | No start at plug-in | Needs a short touch of TP13 to GND, about 1 s, at each start. Over 6 s switches the PMIC off | Rails stay at 0 V |
+
+## A start pulse on PWRON, on paper
+Asked on 29 Dec: can a small change start the PMIC at each plug-in, whatever its factory setting? **Not guaranteed: two numbers are not published.** Nothing is changed in the schematic.
+
+- **PWRON low is a start source in every setting in which the pin is PWRON.** X p15 marks VIN and IRQ as "can be customised", the key not. But the pin itself is an option, EN or PWRON, "PWRON by default" (X p15).
+- **Not published:** how long it must be low (ONLEVEL); the pull-up inside the pin, its value, tolerance and supply; the switching level of PWRON; the tolerance of the 6 s (REG1EH); whether a pin that is low from the start counts, or only one that falls. Related X-Powers parts let ONLEVEL be 128 ms, 1, 2 or 3 s (Linux, `axp20x-pek.c`). That is no value for this part.
+- **A larger CP14 cannot be shown to work.** The pulse is about 0.7 x R x C for a switching level of half the supply (assumed), and R is not known:
+
+| C | R 10k | R 100k | R 1M |
+|---|---|---|---|
+| 100 nF, today | 0.7 ms | 7 ms | 70 ms |
+| 22 uF | 0.15 s | 1.5 s | **15 s, over 6 s: the PMIC switches off** |
+
+  With R open over a factor of 100, no value stays between 128 ms and 6 s. After a quick unplug and replug the capacitor is still charged, and nothing published says how fast it empties: there may be no pulse at all. A pull-up of our own does not help, it lies in parallel with the unknown one and X gives no voltage for it.
+- **Best circuit found: a supervisor.** TPS3808G33DBVR (C43698, SOT-23-6, 15700 at JLC on 29 Dec, 0.79 USD), supply and SENSE on +5V, open-drain output on PWRON, 470 nF at CT, 100 nF at its supply ([TI SBVS050](https://www.ti.com/lit/ds/symlink/tps3808.pdf)).
+  - Pulse: 0.62 to 1.44 s at 180 nF (p7), so 1.6 to 3.8 s at 470 nF by the formula on p11, 1.4 to 4.2 s with a 10 % capacitor. Under 6 s, with 1.8 s to spare for the unknown tolerance.
+  - It counts from 3.07 V on +5V, so a rise of 5 to 26 ms does not matter. +5V has to fall through 3.07 V before the PMIC goes off at 2.6 V (X p16), so each loss of +5V that switches it off gives a new full pulse, a quick replug too. +5V of at most 5.89 V is inside its 6.5 V (p5).
+  - **It covers an ONLEVEL of up to 1.4 s, not 2 or 3 s.** No capacitor covers 3 s and stays under 6 s: the delay spreads by a factor of 2.3, 2.8 with the capacitor, and only 2 is there.
+  - Risks: three more parts and their area; if the VIN source is on, PWRON stays low for up to 4.2 s after the start, which X allows; if the pin is set as EN, the board starts 1.4 to 4.2 s late, and only if something pulls the pin up; a PMIC that switches off for another reason (DCDC under 85 %, heat) gets no pulse. The button of J1.18 goes on working.
+- **Advice:** measure first (BRINGUP.md 11.2). Its reading of REG00H and one touch of TP13 of known length answer what X leaves open. Fit the supervisor only if the board does not start.
 
 ## First-article procedure
 1. Assemble the boards. Power the first with no SD card and a blank NOR, and measure TP6 with a scope from switch-on. Expected: about 0.9 V. A value from 0.8 to 1.45 V is safe.

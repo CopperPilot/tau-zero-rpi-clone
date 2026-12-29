@@ -59,7 +59,7 @@ stop (remove power) at the first "stop" condition.
 | 11 | PMU_IRQ_N | R42.1 (B, 141.8, 108.2) | high, 3.3 V (4.7 k to +3V3_VCC_IO; PC9 is a 3.3 V pin) | |
 | 12 | PMU_SCK, PMU_SDA | RP5.2, RP7.2 | high at **1.8 V** (pull-ups to +1V8; U1 PL0/PL1 are 1.8 V pins) | above 2.0 V |
 
-The board should start by itself at plug-in, as other boards with this PMIC do (TABLES.md 2a). If +5V is there but no +3V3_VCC_IO, the AXP313A may need a PWRON event:
+The board should start by itself at plug-in, as other boards with this PMIC do (TABLES.md 2a), but that is not proven for our PMIC lot. If +5V is there but no +3V3_VCC_IO, the AXP313A may need a PWRON event:
 the PWRON net (U2.14, FPC J1.18) has only 1 nF + 100 nF and an ESD diode, no pull and no button.
 Touch TP13 to a GND pad for about **1 s and let go**. No start: once more for 3 s. The time it needs (ONLEVEL) is not published.
 **Never tie PWRON to GND for good, here or at J1.18.** Held low for over 6 s, the PMIC switches off and does not start again by itself (REG1BH default 06H, REG1EH default 80H, X p16, p23-24).
@@ -319,6 +319,8 @@ TABLES section 8 row 2. TABLES section 8 row 19. The first power-up can cost thi
 - **Pass, voltages:** TP6 **0.80 to 1.45 V**, TP8 **0.81 to 0.99 V**, TP7 **0.81 to 1.10 V**, TP5 and TP4 as in section 1.
 - **Pass, order:** VDD_SYS starts at least **8 ms** after +1V8 has reached 1.62 V. +1V35 does not reach 90 % before +1V8 has reached 1.62 V (at least **0 ms**).
 - **Stop:** TP6 over **1.45 V**, TP7 over 1.10 V, TP8 over 1.0 V. TP6 over 1.575 V: do not power the other boards.
+- **DDR3L supply and RESET (JESD79-3, TABLES.md 2a):** with SPL on the SD card, one capture from plug-in on, TP6 and RD6.1 (DDR_RST_N). TP6 goes from 0.3 V to 1.283 V in at most **200 ms**, the wait at 0.9 V included. RD6.1 stays low for at least **200 us** after that. Outside: write the capture down, no order of more boards, the owner decides with the result of 11.14.
+- **Record, ONLEVEL:** only if the board does not start by itself. Pull TP13 to GND with a transistor for 0.1, 0.2, 0.5, 1, 1.5, 2 and 3 s, from power off each time, and note the shortest pulse that starts it.
 - **Record, the start source:** once, at the U-Boot prompt after a plug-in: `i2c bus`, `i2c dev N` with N of the PMIC's bus, `i2c md 0x36 0 1`. REG00H bit 0: VIN, bit 2: PWRON, bit 3: IRQ low (X p20). Only bit 2 would mean that a hand started it.
 - **Pass, VCC_IO and +1V8 (VCC_PLL):** in **20 of 20** plug-ins U-Boot answers `version`; the starts are at most **64 ms** apart, either one first; and neither rail is over **0.40 V** before its own start.
 - **Stop, VCC_IO and +1V8:** a plug-in that does not boot, or a rail over 0.40 V before its start: current flows through U1 from the rail that is up. Over 64 ms: the PMIC does not do what its sheet says. In each case write the captures down, no order of more boards, the owner decides.
@@ -476,6 +478,17 @@ TABLES section 6a. RW1 to RW5 are gone, the pull-ups inside U1 hold CMD (PG1) an
 - **Stop:** a pull-up outside 10 to 100 kOhm, D2 low at the start, or any error in `dmesg`. Set `max-frequency = <25000000>` in &mmc1 and repeat: if that is clean, the finding for the owner is a slower Wi-Fi, no pass. No order of more boards before.
 - **Source:** C p54 (10 to 100 kOhm), C p57 (D2), C p82 (edges, setup, hold; 0.7 and 0.2 of VDDIO at 3.3 V; at most 40 pF per line, which with 18 kOhm gives the 1.6 us), H p36 (12 to 18 kOhm, 0.7 of VCC_IO). The driver reports a CRC error only as `data error` or as error -110, so all errors count. The 10 minutes are our choice.
 
+### 11.17 Rails after `poweroff`
+
+`poweroff` tells the PMIC to switch off (X p16). VCC_IO then falls, and with it PMU_IRQ_N through R42. "IRQ low for 16 ms" is a start source in some factory settings (X p15), so the board may start again by itself. Needs a Linux system on the SD card.
+- **Instrument:** oscilloscope or logger on TP4 (VCC_IO), TP8 (VDD_SYS) and TP3 (+3V3), 2 minutes long. Serial console.
+- **Method:** nothing on HDMI, TYPEC2, J1 and DP40. Run `poweroff`, leave the plug in. Three times. Then once with a running HDMI display, and measure step 6b of section 1 as well.
+- **Pass:** each time all three rails are under **0.1 V** within 10 s and stay there for **1 minute**.
+- **They come back:** at the next U-Boot prompt read REG00H as in 11.2. Bit 3: IRQ started it. Then `poweroff` is only a restart on this board: README keeps "pull the plug", and the next board needs R42 on a supply that stays on, or no link from IRQ to a rail that falls. That is a change of the schematic and needs its own check.
+- **They stay between 0.1 V and their value:** something feeds them. Take the display and the serial adapter off and repeat.
+- **Stop:** do not plug anything into J1 or DP40 after `poweroff` before this step has passed, and also then pull the plug first.
+- **Source:** X p15, p16, p20. 0.1 V, 10 s, 1 minute and the three runs are our choice.
+
 ## FPC connector J1 (24 contacts, 0.5 mm, 0.4 A per contact)
 
 | Pin | Net | Pin | Net | Pin | Net |
@@ -525,7 +538,7 @@ Tabs 25 and 26 are GND.
   A hard short can still pull +5V1 down, and with it TYPEC2 and HDMI, for the 5 us or so that U9 needs. With the rest of the board at full load it can trip U6. The whole board then loses power, and U6 tries again
   about every 110 ms until the short is removed. **This is accepted: the parts are protected, the board does not keep running** (from about 0.9 A of board current in the worst case, `docs/fab/electrical/STARTUP.md`). Do not test a short on purpose.
 - **Never plug the ribbon, a HAT, or anything on them, with power on.** U9 needs about 5 us to react, and a 10 uF capacitor on the other side is full before that. It pulls +5V1 to about 3.8 V, and TYPEC2 and HDMI with it.
-  Switch the board off first. Accessories that are fitted before power-on may have up to 100 uF on the 5 V pins, J1 and DP40 added up. The 120 uF that
+  Shut Linux down, then pull the plug at TYPEC1. After `poweroff` alone the PMIC may start again by itself (11.17). Accessories that are fitted before power-on may have up to 100 uF on the 5 V pins, J1 and DP40 added up. The 120 uF that
   USB 2.0 section 7.2.4.1 asks of a hub at its downstream ports belong behind the port switches of the breakout, not directly on J1. USB devices may be plugged behind the breakout if it has a current-limited switch with a soft start per port.
 - **Never feed 5 V into J1 or DP40.** U9 blocks reverse current only from about 44 mV, or 0.9 A. Below that a voltage pushed in reaches +5V1, and with it TYPEC2 and HDMI. It does not reach +5V:
   U8 passes nothing back with MODE low. If the board loses power while it is fed, U9 can stay on, because its enable is tied to its input, and hold +5V1 up. Up to 5.25 V breaks no limit of a part.
