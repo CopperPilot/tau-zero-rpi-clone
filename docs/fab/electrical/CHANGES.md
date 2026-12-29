@@ -284,7 +284,7 @@ RW1 (WL_SDIO_CMD), RW2 to RW5 (D0 to D3), 10k each to +3V3, are gone. The five n
 
 - **Why it is allowed:** U1 has 15 kOhm +/-20 % on PG1 to PG5 (H616 data sheet p36), on from reset (user manual p711-713), and the CYW43438 sheet accepts pull-ups inside the host, 10 to 100 kOhm (p54). R15, RW21, RC4, RC5, R5, R6, R32, RC1 and RC3 stay and may stand anywhere on their nets. Table, reasons and what else could go: [TABLES.md section 6a](TABLES.md#6a-sdio-pull-ups-inside-u1-and-the-other-pull-resistors-at-the-radio-and-the-header).
 - **Conditions:** `bias-pull-up` stays in the mmc1 pins of both device trees, and **WL_SDIO_D2 is never pulled low**: the radio would start in gSPI (CYW43438 p57). `check_built_limits.py` and `check_pins.py` hold these two.
-- **Risk:** the boards we know fit external ones (27k to 47k). Ours is measured in BRINGUP.md 11.16.
+- **Risk:** the boards we know fit external ones (27k to 47k). Ours is measured in BRINGUP.md 11.16. Checklist item R9.16 for it was added on 29 Dec with the approval of the orchestrator, not of the owner.
 - **Firmware image:** no change, both built device trees already have the setting.
 - **Checks that went with the parts:** 15 rows about their bodies and lands (`rea/critical-removed.json`), one contact and three branch lengths in `tools/rescope/control_paths.py`, two contacts in `radio_connections.py`. The lengths from U1 to UW1 stay checked.
 
