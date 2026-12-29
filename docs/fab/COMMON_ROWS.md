@@ -49,7 +49,7 @@ None of these lines is in force. To accept one, move it into the first table of 
 
 - **B1a: the +3V3 track beside DDR_DQ13** (0.804 on D `base_d9`) is gone on `base_d12`. Both boards are inside.
 - **B1 and B2 do not cover DDR_VREF.** The guide asks 4 W there, `vref_space.py` holds it, and only rows named `vref.*` can answer it (draft below, none accepted). A line that the gate flags beside DDR_VREF is not answered by B1 or B2 either (`answers.py`, tested).
-- **B1 has two limits with a name each.** The gate knows names like DDR_CA0, not our DDR_A0, BA0, RAS_N or ODT, so it never screened the command lines. `command_space.py` makes the same screen for them (guide s2.4: every single-ended line 2 W). The row of one kind does not answer the other (tested). Nothing is applied, so each line is a finding.
+- **B1 has two limits with a name each.** Until rea-hardware v411 the gate knew names like DDR_CA0, not our DDR_A0, BA0, RAS_N or ODT, and never screened the command lines. Since v412 it does (guide s2.4: every single-ended line 2 W). `command_space.py` names our command lines, adds gap and place, and stops at a DDR name that nobody listed. The row of one kind does not answer the other (tested). Nothing is applied, so each line is a finding.
 - **The 2 W screen looks at tracks only, like the gate:** a DDR track against tracks of other nets on the same layer, GND left out. The distance to vias, pads and pours is not measured, neither for the data lines nor for the command lines. So B1a, B1b and B2 say nothing about them. KiCad's clearance rules hold there. Only `vref_space.py` measures all copper.
 
 | B1a and B1b, measured with `common-rows/single_lines.py` | Reference, without its unused lines ODT1, CS1, CKE1 | D `base_d12` (md5 e6293010) | M `n6u` (md5 89f26ca2) |
@@ -220,9 +220,74 @@ UW1.2 to R10.1 stays at most 20.51 mm (`tools/test_orientation_6l.py`), the leng
 - **B14, 41 mm for 1.0 dB, was refused in review.** No source gives a loss that is allowed. The "0~2 dBi peak gain" of the AP6212 sheet says which antenna to choose, and the 1.0 dBi of ANT1 is typical on the maker's own board.
 - Left: 0.29 mm less track, or a decision of the owner on the 0.007 dB.
 
+**5. DRAFT B17, bulk capacitors of the SoC rails, not applied**
+
+`board.critical` takes every capacitor over 3 mm from the nearest ball as an error, bulk capacitors too. `board.decoupling` warns there and fails over 12 mm. The 3 mm are the pipeline's, without a source.
+Straight line from the pad to the ball, as the gate measures. The same five lines came with rea-hardware v411 on g1, and with the same figures.
+
+| | Limit | Now | Draft | g1 = h8 | Serves | Source for the new value |
+|---|---|---|---|---|---|---|
+| DRAFT B17a | `decoupling.C53.ball_mm` (22 uF, VDD_CPU) | 3 | `5` | 3.4 | SoC | Guide p9: "close to the pins", no distance. 5 mm is our own limit of `bulk_place.py`, there through the copper |
+| DRAFT B17b | `decoupling.C54.ball_mm` (47 uF, VDD_SYS) | 3 | `5` | 4.1 | SoC | as B17a |
+| DRAFT B17c | `decoupling.CS6.ball_mm` (10 uF, VDD_SYS) | 3 | `5` | 3.0 (just over 3) | SoC | as B17a |
+| DRAFT B17d | `decoupling.CP10.ball_mm` (10 uF, +1V35) | 3 | `12` | 9.0 | PMIC, output of LP3 | X p26: 10 uF at least at the output. X p28: near the inductor, not near the SoC. 12 mm is the bulk limit of `board.decoupling` |
+| **no draft** | CP7 (10 uF, VDD_CPU) | 3 | - | 6.0 | neither, see below | **One of CP7 and C53 goes to LP2.2, see below** |
+
+- **Reference** (Kononenko-K H616_DDR3, same function): every 10 uF capacitor of these rails stands at its inductor, 1.5 to 1.9 mm away and **26 to 37 mm from the nearest ball**. At the SoC it has only 2.2 uF parts, at 0.4 to 2.1 mm.
+  So the reference supports B17d. For B17a to B17c it shows only that a board starts without any capacitor over 2.2 uF near the SoC.
+- **What this does not show:** `pdn.py` on h8 says NOT PROVABLE for CPU, SYS and DRAM. At a load step of the whole maximum in 100 ns VDD_CPU holds 1.72 of 1.8 A even with a regulator of 300 kHz, VDD_SYS its 1.6 A only from 300 kHz on.
+  Those steps are upper bounds, no published figures. These rows do not close checklist 03.07. The load steps are measured in BRINGUP.md.
+- **Fault, not a row: VDD_CPU has no capacitor at the output of its converter.** X p28 wants the output capacitor near the inductor, X p26 at least 10 uF, guide p9 22 uF at the DCDC. The nearest one to LP2.2 is CP8, 18.0 mm away in a straight line.
+  VDD_SYS has CP4 at 0.8 mm, +1V35 CP15 (1 uF) and CP10 (10 uF) at about 2.6 and 4.5 mm. `tools/rescope/converter_caps.py` finds it now (checklist R4.12), and table 2b of TABLES.md no longer passes on the total.
+  **Ordered for h10: C53 (22 uF, the value of the guide) to LP2.2 and CP7 into its place at the SoC.** The SoC then keeps CP7, CP8 and CS4, 30 uF nominal; the guide asks 28.6 uF there. Second choice: CP7 alone to LP2.2, the SoC keeps 42 uF.
+  With the first, B17a falls away: C53 is the converter's own part, and CP7 needs a row only if it ends over 3 mm from its ball. The final board decides which name the row gets.
+- **CP10** is to move within 3 mm of LP3.2 on h10 (now 4.5 straight, 4.97 through the copper). Then the gate drops it as well. **B17d stands only if CP10 cannot move**, and then `converter_caps.py` fails too.
+- **GND vias:** a capacitor counts only with a GND via within 1.0 mm. On h9 CW23, CW24, C48, CP6 and CP9 have none. CW23 or CW24 must get one.
+- **Not covered by these rows:** guide p9 asks 10 uF for the DRAM rail at the SoC. The nearest 10 uF there is CP10 at 9.0 mm; nearer are CD5 (1 uF, 2.7 mm) and CD9 (100 nF, 2.0 mm). The reference has none there either.
+
 **Not drafts, but corrections:**
 - **Feedback inputs of U2** (`tools/rescope/sense.py`): the demand for a short track from pins 1, 16 and 4 to the inductors is gone. Guide s2.11 warns of that place. New errors: open, wrong net, two joints, a joint nearer to the inductor than to a capacitor. A joint that is not at the load is a note with the voltage budgets that hold it. **D: U2.4 fails**, it sits in the pour of LP3.2, 0.68 mm from the inductor and 2.85 mm from CP15. U2.1 and U2.16 pass as notes.
 - **100 nF at VCC_PLL, U1.D12** (`control_paths.py`): CS13 within 3 mm. The guide (s1.4.1) says at the pin, the 3 mm are ours as for the others. `base_d24` 2.34 mm, passes.
+
+## VCC_PG, U1.D7: one draft for C12 and C43, 29 Dec 2026
+
+Not applied. The limits stay as they are for every other capacitor.
+
+| | Row | Now | Draft | Measured on g1 |
+|---|---|---|---|---|
+| DRAFT B16a | C12, +3V3: distance of the supply pad to a via on refilled copper, mm (G board.decoupling), this part only | 0.7 | no via asked, as long as `tools/test_vcc_pg_6l.py` passes | 6.24 |
+| DRAFT B16b | C43.1 (22 uF) to U1.D7: local route, mm (`control_paths.py`) | 10 | dropped, as long as `tools/test_vcc_pg_6l.py` passes | none within 11; 24.8 in a straight line |
+
+**Why both fail:** D7 is the only ball of U1 on +3V3 (port PG: SDIO and Bluetooth of the radio). The nearest +3V3 pour is 7.3 mm away and In4 carries VDD_SYS there. So the ball and C12 hang on 4.6 mm of 0.15 mm track, then 0.25 to 0.30 mm track.
+
+**What the guide asks and what holds:** H616 guide V1.0 s1.4.1 asks 100 nF at the pin. C12 stands 0.33 mm from the ball, joined by a 0.30 mm via and 0.4 mm of track, its GND via at 0.69 mm.
+
+**Load:** 6 SDIO lines, 3.4 V. Per line 20 pF: at most 6.1 pF of copper on g1, 5 pF of U1, the rest for the pin of the AP6212 (not published, assumed). Every data line toggling at each bit (25 MHz) and the clock at 50 MHz take 12 mA: the largest mean of this bus at 20 pF, not a typical one. 10 mA were planned.
+- **Drop:** 146 mOhm from L2.2 to D7, 1.8 mV at 12 mA. From 3.236 to 2.97 V there are 266 mV.
+- **Heat:** 12 mA in 0.15 mm of track is under 0.1 mW a millimetre. It does not count.
+
+**Support:** C12 meets the guide's 100 nF at the pin. The missing via and C43 matter only below about 20 MHz, above that C12 alone counts. There the worst value is **2675 mOhm at 6.7 MHz on g1, 3006 at 6.9 MHz on h4**:
+C12 swings with the track to the pour. If all 12 mA swung at just that frequency, it would be **32 mV on g1 and 36 mV on h4 of the 62.5 mV** of ripple one way (guide p9, 125 mV peak to peak).
+**Why 12 mA are enough:** bursts between 0 and 12 mA have an amplitude of at most 2/pi of that, 7.6 mA. On h4 62.5 mV allow 20.8 mA of amplitude, about 33 mA of mean in bursts, or 54 pF per line.
+**The values of the release board go in here at the end.** An earlier text had 539 mOhm and 6.5 mV: that was the value at 10 MHz, beside the peak. The drop takes **1.8 of 266 mV** (H p35).
+
+**Condition, `tools/test_vcc_pg_6l.py` and `pdn.py BOARD --balls`:** they fail when |Z| of D7 is over 5208 mOhm (62.5 mV at 12 mA) anywhere from 1 to 20 MHz, when C12 is not on the net with 100 nF, or when it stands
+over 3 mm from the ball (the figure of board.decoupling). **What this does not show:** the current of the edges is not published, so the ripple itself is not calculated.
+
+For comparison only, no support: the other 3.3 V balls of this board, which has never run. |Z| in mOhm, each ball loaded alone, capacitors at their worst, 1.6 mm board:
+
+| MHz | 1 | 3 | 10 | 20 | 25 | 50 | 100 | 200 |
+|---|---|---|---|---|---|---|---|---|
+| **D7, VCC_PG** | 158 | 406 | **539** | 141 | **282** | **774** | **1527** | 3096 |
+| F5 | 151 | 841 | 81 | 238 | 375 | 869 | 1727 | 3477 |
+| D10 | 122 | 535 | 248 | 318 | 447 | 977 | 1945 | 3905 |
+| J6 | 165 | 936 | 152 | 484 | 655 | 1398 | 2787 | 5591 |
+| E18 | 97 | 290 | 691 | 194 | 343 | 854 | 1692 | 3413 |
+| M18, best at high frequency | 212 | 1164 | 1367 | 83 | 217 | 655 | 1289 | 2622 |
+
+- **Where D7 is worse:** from about 3 to 12 MHz, with the peak above between the columns of this table. The SDIO bus has no line there. Pauses between blocks can excite it.
+- **Not shown:** the ripple at the ball in millivolts. The edge rate of the port and the capacitance in package and chip are not published. That holds for every ball above.
+- **To repeat on the release board**, also because it may become 1.0 mm thick.
 
 ## Accepted waivers reach the gates
 

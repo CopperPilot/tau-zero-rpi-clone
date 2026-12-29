@@ -18,6 +18,13 @@ MODELS = """import sys, pcbnew
 b = pcbnew.LoadBoard(sys.argv[1])
 print(len(b.FindFootprintByReference("LP1").Models()))
 """
+MARKS = """import sys, pcbnew
+f = pcbnew.LoadBoard(sys.argv[1]).FindFootprintByReference("TF1")
+pad = f.FindPadByNumber("1").GetPosition()
+dots = [g.GetPosition() for g in f.GraphicalItems() if g.GetLayer() == pcbnew.F_SilkS and g.GetShapeStr() == "Circle"]
+arrows = sum(g.GetLayer() == pcbnew.F_SilkS and g.GetShapeStr() == "Polygon" for g in f.GraphicalItems())
+print(len(dots), arrows, *(round(pcbnew.ToMM((d - pad).EuclideanNorm()), 3) for d in dots))
+"""
 
 
 def test_every_field_that_parity_compares_is_synced(tmp_path):
@@ -40,3 +47,6 @@ def test_every_field_that_parity_compares_is_synced(tmp_path):
     assert "'LP1'" in python("tools/rescope/sync_board.py", net, board)
     assert not parity()
     assert python("-c", MODELS, board).split()[-1] == "1"
+    assert python("-c", MARKS, board).splitlines()[-1] == "1 1 0.95"  # the dot stands beside pin 1 of the card socket, once
+    python("tools/rescope/sync_board.py", net, board)
+    assert python("-c", MARKS, board).splitlines()[-1] == "1 1 0.95"

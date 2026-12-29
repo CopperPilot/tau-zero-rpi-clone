@@ -7,7 +7,8 @@ python3 tools/rescope/sync_board.py /tmp/net.xml [BOARD]
 - renames nets in place when every pad of an old net moves to the same new net (tracks and vias follow);
 - otherwise reassigns pad nets;
 - copies Value, LCSC, MPN, Manufacturer, Datasheet, Description, Alternate from the schematic;
-- gives a footprint without a 3D model the model of its library footprint.
+- gives a footprint without a 3D model the model of its library footprint;
+- gives a footprint of MARKED without silkscreen shapes the ones of its library footprint.
 """
 import collections
 import sys
@@ -21,6 +22,7 @@ LIBS = {
     "tau_zero": "hardware/libs/tau_zero.pretty",
     "TestPoint": "/usr/share/kicad/footprints/TestPoint.pretty",
 }
+MARKED = {"SD-SMD_DM3AT-SF-PEJM5"}  # pin 1 and card mouth, added to the library after the layouts were placed
 FIELDS = ("LCSC", "MPN", "Manufacturer", "Alternate")
 
 
@@ -44,6 +46,10 @@ def netlist(path):
         for nd in n.iter("node"):
             pads[(nd.get("ref"), nd.get("pin"))] = esc(n.get("name"))
     return comps, pads
+
+
+def silk(footprint):
+    return [g for g in footprint.GraphicalItems() if isinstance(g, pcbnew.PCB_SHAPE) and g.GetLayer() in (pcbnew.F_SilkS, pcbnew.B_SilkS)]
 
 
 def main(net_xml, pcb=PCB):
@@ -116,6 +122,20 @@ def main(net_xml, pcb=PCB):
         for m in pcbnew.FootprintLoad(LIBS[lib], name).Models():
             f.Models().push_back(m)
             modelled.append(ref)
+    marked = []
+    for ref, f in sorted(fps.items()):
+        name = str(f.GetFPID().GetLibItemName())
+        if name in MARKED and not silk(f):
+            f_lib = pcbnew.FootprintLoad(LIBS["lcsc"], name)
+            b.Add(f_lib)
+            f_lib.SetPosition(f.GetPosition())
+            if f.IsFlipped():
+                f_lib.Flip(f.GetPosition(), pcbnew.FLIP_DIRECTION_LEFT_RIGHT)
+            f_lib.SetOrientation(f.GetOrientation())
+            for shape in silk(f_lib):
+                f.Add(shape.Duplicate())
+            b.Remove(f_lib)
+            marked.append(ref)
     # nets: in-place renames first
     moves = collections.defaultdict(set)
     for ref, f in fps.items():
@@ -155,7 +175,7 @@ def main(net_xml, pcb=PCB):
                 p.SetNet(nets[want])
                 reassigned += 1
     pcbnew.SaveBoard(pcb, b)
-    print(f"removed {removed} added {added} replaced {replaced} renamed nets {renamed} reassigned pads {reassigned} models added {modelled}")
+    print(f"removed {removed} added {added} replaced {replaced} renamed nets {renamed} reassigned pads {reassigned} models added {modelled} marks added {marked}")
 
 
 if __name__ == "__main__":

@@ -109,12 +109,24 @@ def test_a_route_row_works_like_any_other(monkeypatch):
     ("board.ddr", "DDR_A0", "via counts in the CA group differ by 2 (DDR_A0 2, DDR_A1 0; allowed 1, x)", "ddr.ca_via_diff", 1, 2),
     ("board.route_quality", "DDR_BYTE1", "via counts differ by 2 inside the group: every net", "ddr.data_via_diff", 1, 2),
     ("board.route_quality", "DDR_CA", "DDR_A11: routed length is 3.233x the shortest octilinear path (m)", "route_quality.DDR_CA.detour", 3.233, 3.24),
-    ("board.decoupling", "CD2", "CD2 GND pad has no via contacting refilled copper within 0.7 mm (nearest 0.85 mm)", "decoupling.gnd_via_mm", .85, .86)])
+    ("board.decoupling", "CD2", "CD2 GND pad has no via contacting refilled copper within 0.7 mm (nearest 0.85 mm)", "decoupling.gnd_via_mm", .85, .86),
+    ("board.decoupling", "C54", "C54 (47uF, +0V9_VDD_SYS) is 4.1 mm from U1.F8, the nearest ball of its rail (bulk cap)", "decoupling.C54.ball_mm", 4.1, 5)])
 def test_the_other_limits_wait_for_a_row(gate, where, text, name, least, most, tmp_path):
     root = workspace(tmp_path, HEAD)
     ask = lambda **row: bool((r := an.Answers(root, waived=row).waiver(gate, where, text)) and r[0])  # noqa: E731
     assert name not in limits.waived() and not ask()
     assert not ask(**{name: least}) and ask(**{name: most})
+
+
+def test_a_bulk_row_covers_its_own_capacitor_only(tmp_path):
+    """Draft B17. CP7 has no row: it belongs to the output of LP2, and a small capacitor or another one is never covered."""
+    answer = an.Answers(workspace(tmp_path, HEAD), waived={"decoupling.C54.ball_mm": 5, "decoupling.CP7.ball_mm": 12, "decoupling.CD9.ball_mm": 12})
+    say = lambda text: answer.waiver("board.decoupling", "", text)  # noqa: E731
+    assert say("C54 (47uF, +0V9_VDD_SYS) is 4.1 mm from U1.F8, the nearest ball of its rail (bulk cap)")
+    for text in ("C53 (22uF, +0V9_VDD_CPU) is 3.4 mm from U1.H8, the nearest ball of its rail (bulk cap)",
+                 "CP7 (10uF, +0V9_VDD_CPU) is 6.0 mm from U1.L8, the nearest ball of its rail (bulk cap)",
+                 "CD9 (100nF, +1V35_VCC_DRAM) is 4.0 mm from U1.L9, the nearest ball of its rail"):
+        assert not say(text)
 
 
 def test_byte_0_has_no_waiver(tmp_path):
@@ -151,19 +163,23 @@ def message(caps, ref):
     return f"{ref} (100nF, +3V3) is {c.dist:.1f} mm from {c.ball[0]}.{c.ball[1]}, the nearest ball of its rail"
 
 
-def test_the_gate_measures_the_capacitor_of_the_sd_card_to_the_soc():
-    """The demonstration: the gate wants every +3V3 capacitor at U1.D7. On 28 Dec CC5 stood 0.6 mm from the card socket and failed for 25.7 mm."""
+def test_the_gate_measures_the_capacitor_of_the_sd_card_to_the_card():
+    """On 28 Dec CC5 stood 0.6 mm from the card socket and failed for 25.7 mm to U1.D7. Since v413 the gate reads the loads from the schematic."""
     pcb, = (ROOT / "hardware").glob("*.kicad_pcb")
     res = GateResult("x", "electrical", "x")
-    gates.check_decoupling(res, "main", SimpleNamespace(pcb=pcb, pro=pcb.with_suffix(".kicad_pro")))
-    loads, found = dl.load(pcb), {f.where for f in res.findings if "mm from U1.D7" in f.message and f.severity == "error"}
-    good = {ref for ref in found if loads.caps[ref][1] <= loads.caps[ref][2]}
-    assert good and any(loads.caps[ref][0] != "U1.D7" for ref in good)
+    gates.check_decoupling(res, "main", SimpleNamespace(pcb=pcb, pro=pcb.with_suffix(".kicad_pro"), sch=pcb.with_suffix(".kicad_sch")))
+    assert res.metrics["decoupling:main"]["loads"] == "schematic"
+    loads = dl.load(pcb)
+    far = {f.where for f in res.findings if f.severity == "error" and "of its rail" in f.message}
+    assert far.isdisjoint(ref for ref, (_, gap, most) in loads.caps.items() if gap <= most) and loads.caps["CC5"][0] == "TF1.4"
     stand, gone = an.left("board.decoupling", [asdict(f) for f in res.findings], an.Answers(ROOT))
-    # Only the distance is answered. A pad without a via, another finding on the same part, stands as it is
-    far = [f for f in stand if f["where"] in found and "mm from U1.D7" in f["message"]]
-    assert {g.split()[0] for g in gone if "mm from U1.D7" in g} == good and {f["where"] for f in far} == found - good and all("nearest load" in f["message"] for f in far)
-    assert sum(f["severity"] == "error" for f in map(asdict, res.findings)) == len(stand) + len(gone)
+    assert sum(f.severity == "error" for f in res.findings) == len(stand) + len(gone)
+
+
+def test_a_distance_to_a_supply_pin_is_read_like_one_to_a_ball(board):
+    loads, caps = moved(board, "CC5", (118., 118.))
+    text = message(caps, "CC5").replace("nearest ball", "nearest supply pin")
+    assert loads.answer(text, math.inf) == loads.answer(message(caps, "CC5"), math.inf) and not loads.answer(text, math.inf)[0]
 
 
 def test_loads_come_from_the_schematic(board):

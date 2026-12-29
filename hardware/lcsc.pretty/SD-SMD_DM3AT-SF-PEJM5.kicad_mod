@@ -140,6 +140,29 @@
 			)
 		)
 	)
+	(fp_circle
+		(center 2.85 -8.5)
+		(end 2.925 -8.5)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "77339a46-3c8c-5453-95ae-521721c3bf14")
+	)
+	(fp_poly
+		(pts
+			(xy -8.5 7.3) (xy -7.7 7.3) (xy -8.1 8.1)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "0e8b7329-0ef8-5177-88fe-cbae83344954")
+	)
 	(pad "1" smd rect
 		(at 2.85 -7.55)
 		(size 0.7 1.2)

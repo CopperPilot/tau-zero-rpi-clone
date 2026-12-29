@@ -23,8 +23,7 @@ def board(net, gap, other="DDR_A3", w=.1, layer="In2.Cu", sheet=""):
 
 @pytest.mark.parametrize("net", LINES)
 def test_every_command_line_is_screened(net):
-    """The pipeline does not see one of them."""
-    assert not critical.h616_track_gap(net, "SDC0_CLK", .1)
+    assert cs.kind(net) == "command" and cs.required(net, "SDC0_CLK", .1) == pytest.approx(.2)
     for gap, ok in ((.12, False), (.199, False), (.2, True)):
         found = [r for r in cs.check(board(net, gap, "SDC0_CLK"), {})[1] if net in r]
         assert (not found) is ok
@@ -32,12 +31,12 @@ def test_every_command_line_is_screened(net):
 
 @pytest.mark.parametrize("net", ["DDR_A0", "DDR_BA2", "DDR_RAS_N", "DDR_CS_N", "DDR_CKE", "DDR_ODT"])
 def test_the_gates_own_function_finds_a_line_at_one_width(net):
-    """The gate itself passes the same board. With the names mapped it is found, and the answer goes through the waiver path."""
+    """board.critical flags the line under its own name, and the answer goes through the waiver path."""
     b = board(net, .1, "SDC0_CLK")
     res = GateResult("x", "x", "x")
     critical._h616(res, b, {})
-    assert not res.metrics["h616"]["track_neighbors"] and not any("[vendor]" in f.message for f in res.findings)
-    assert cs.gate(b) == {net: ["SDC0_CLK"]} and b.tracks[0].net == net        # a copy is renamed, not the board
+    assert res.metrics["h616"]["track_neighbors"] == {net: ["SDC0_CLK"]} and [f.where for f in res.findings if "[vendor]" in f.message] == [net]
+    assert cs.gate(b) == {net: ["SDC0_CLK"]}
     assert cs.check(b, {})[1] and not cs.check(b, {"h616.command_gap_widths": .99})[1]
 
 
@@ -46,29 +45,43 @@ def test_the_gate_and_the_measurement_agree_on_this_board():
     assert cs.gate(b) == {n: r["neighbours"] for n, r in cs.flagged(b).items() if r["neighbours"]}
 
 
-def test_every_line_gets_its_own_name_of_the_gate():
-    named = cs.names(LINES + ["DDR_BG0", "DDR_VREF", "DDR_ZQ", "DDR_DQ0"])
-    assert len(set(named.values())) == len(named) == len(LINES) + 1 and all(critical.h616_track_gap(n, "", 1.) == 2 for n in named.values())
-    assert (named["DDR_A0"], named["DDR_CS_N"], named["DDR_CKE"], named["DDR_ODT"]) == ("DDR_CA0", "DDR_CS0", "DDR_CKE0", "DDR_ODT0")
-    with pytest.raises(ValueError):
-        cs.names(["DDR_A0", "DDR_CA0"])
-
-
 def test_a_gate_that_disagrees_with_the_measurement_is_said(monkeypatch):
     monkeypatch.setattr(cs, "gate", lambda b: {"DDR_A9": ["+1V8"]})
     assert "disagree" in cs.check(board("DDR_A9", .1, "+3V3"), {})[1][0]
 
 
-def test_the_lines_of_this_board_are_the_ones_that_the_pipeline_leaves_out():
-    nets = {n for n in an.Answers(an.ROOT).board.nets() if n and n.startswith("DDR_")}
-    seen = {n for n in nets if critical.h616_track_gap(n, "", .1)}
-    assert {n for n in nets if cs.command(n)} == set(LINES) and nets - seen - set(LINES) == {"DDR_VREF", "DDR_ZQ"}
-    assert "DDR_RST_N" in seen                          # reset is with the pipeline
+def test_every_ddr_net_of_this_board_has_its_kind_and_the_pipeline_screens_it():
+    b = an.Answers(an.ROOT).board
+    nets = {n for n in b.nets() if n and n.startswith("DDR_")}
+    assert {n for n in nets if cs.command(n)} == set(LINES) == cs.COMMANDS and not cs.unknown(b)
+    assert {n for n in nets if not cs.kind(n)} == {"DDR_VREF", "DDR_ZQ"} == {n for n in nets if not critical.h616_track_gap(n, "", .1)}
+    assert cs.kind("DDR_RST_N") == "single" and {n for n in nets if cs.kind(n) == "pair"} == {f"DDR_{n}_{h}" for n in ("CK", "DQS0", "DQS1") for h in "PN"}
 
 
-def test_an_unknown_ddr_name_is_screened_too():
-    assert cs.command("DDR_BG0") and cs.command("/DDR3/DDR_A3")
+def test_the_kind_goes_by_our_list():
+    assert cs.command("/DDR3/DDR_A3")
     assert not any(map(cs.command, ("DDR_DQ3", "DDR_CK_P", "DDR_VREF", "DDR_ZQ", "SDC0_CLK", "GND", "", None)))
+
+
+@pytest.mark.parametrize("net", ["DDR_BG0", "DDR_A16", "DDR_CA0", "DDR_CS1", "DDR_ALERT_N"])
+def test_a_ddr_name_that_nobody_listed_is_an_error_and_no_row_answers_it(net):
+    """Also far from every neighbour, and beside listed lines that pass."""
+    b = board(net, .15, "SDC0_CLK")
+    b.tracks.append(Track("DDR_A9", "In2.Cu", .1, (0, 9), (10, 9)))
+    rows = {"h616.command_gap_widths": .1, "h616.single_gap_widths": .1, "h616.pair_gap_widths": .1}
+    assert [r for r in cs.check(b, rows)[1] if r.startswith(f"{net}: no known kind")]
+    answer = an.Answers(an.ROOT, waived=rows)
+    answer.board = b
+    assert not answer("board.critical", net, "[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 1 neighbors")
+    land = SimpleNamespace(tracks=b.tracks[1:], vias=[], pads=[SimpleNamespace(net=net)])       # not routed yet
+    assert [r for r in cs.check(land, rows)[1] if r.startswith(f"{net}: no known kind")]
+
+
+def test_a_line_that_the_pipeline_does_not_screen_is_an_error(monkeypatch):
+    """rea-hardware before v412 knew no DDR3 names. There this tool must not pass."""
+    old = critical.h616_track_gap
+    monkeypatch.setattr(critical, "h616_track_gap", lambda net, other, width: 0. if net == "DDR_A9" else old(net, other, width))
+    assert any(r.startswith("DDR_A9: the pipeline does not screen it") for r in cs.check(board("DDR_A9", 1., "+3V3"), {})[1])
 
 
 @pytest.mark.parametrize("other, layer, found", [("GND", "In2.Cu", False), ("+1V35_VCC_DRAM", "In2.Cu", True), ("DDR_DQ1", "In2.Cu", True),
@@ -108,13 +121,14 @@ def test_only_the_accepted_row_answers_and_never_beside_vref():
     assert not {"h616.single_gap_widths", "h616.command_gap_widths"} & set(limits.waived())
 
 
-@pytest.mark.parametrize("net", ["DDR_DQ3", "DDR_DM0", "DDR_RST_N", "DDR_DQS0_P"])
-def test_the_row_of_the_command_lines_answers_no_other_line(net):
+@pytest.mark.parametrize("net", ["DDR_DQ3", "DDR_DM0", "DDR_RST_N", "DDR_DQS0_P", "DDR_A9", "DDR_RAS_N", "DDR_ODT"])
+def test_each_kind_of_line_has_its_own_row(net):
     b, text = board(net, .15, "+3V3"), "H616 DDR 2W single / 4W pair edge spacing screen flags 1 neighbors"
+    kind = "pair" if net == "DDR_DQS0_P" else "command" if net in LINES else "single"
     for name in ("h616.command_gap_widths", "h616.single_gap_widths", "h616.pair_gap_widths"):
         answer = an.Answers(an.ROOT, waived={name: 1.})
         answer.board = b
-        assert bool(answer("board.critical", net, f"[vendor] {text}")) is (name == ("h616.pair_gap_widths" if net.endswith("_P") else "h616.single_gap_widths"))
+        assert bool(answer("board.critical", net, f"[vendor] {text}")) is (name == f"h616.{kind}_gap_widths")
 
 
 def test_the_three_runners_have_it_and_read_its_findings(capsys, monkeypatch):

@@ -84,7 +84,7 @@ Pins of two-terminal parts are trivially numbered 1/2. Lands were compared only 
 | CD2-CD5,CP12,CP15,CS7,CS11,CS12,CS14,CW27 | C170153 | CL03A105MP3NSNC | 1uF | lcsc:C_0201_0603Metric | MATCH (LCSC record: Capacitance=1uF; Temperature Coefficient=X5R; Tolerance=±20%; Voltage ) | NOT VERIFIED vs maker land pattern | 450195 |  |
 | CD16 | C85901 | GRM0335C1H2R2CA01D | 2.2pF | lcsc:C_0201_0603Metric | MATCH (LCSC record: Capacitance=2.2pF; Temperature Coefficient=C0G; Voltage Rating=50V) | NOT VERIFIED vs maker land pattern | 17906 |  |
 | CE1 | C285110 | 0201B332K500NT | 3.3nF | lcsc:C_0201_0603Metric | MATCH (LCSC record: Capacitance=3.3nF; Temperature Coefficient=X7R; Tolerance=±10%; Voltag) | NOT VERIFIED vs maker land pattern | 25106 | dV/dt cap of U6, 3.3n 50 V ok |
-| CP13 | C272854 | CC0201KRX7R8BB102 | 1nF | lcsc:C_0201_0603Metric | MATCH (LCSC record: Capacitance=1nF; Temperature Coefficient=X7R; Tolerance=±10%; Voltage ) | NOT VERIFIED vs maker land pattern | 155320 |  |
+| CP13, CS20 (new on fab/lradc-1n) | C272854 | CC0201KRX7R8BB102 | 1nF | lcsc:C_0201_0603Metric | MATCH (LCSC record: Capacitance=1nF; Temperature Coefficient=X7R; Tolerance=±10%; Voltage ) | NOT VERIFIED vs maker land pattern | 155320 |  |
 | CS3 (changed 28 Dec) | C190183 | CC0201KRX5R6BB104 | 100nF | lcsc:C_0201_0603Metric | MATCH (LCSC record: 100nF 10V X5R ±10% 0201) | NOT VERIFIED vs maker land pattern | 1958680 | reset delay, 1.8 V |
 | CS1,CS2 | C62164 | 0201CG180J500NT | 18pF | lcsc:C_0201_0603Metric | MATCH (LCSC record: Capacitance=18pF; Temperature Coefficient=C0G; Tolerance=±5%; Voltage ) | NOT VERIFIED vs maker land pattern | 1206288 | xtal load for XS1 (YSX211SL CL options 8/9/12 pF): 9 pF + stray, fits 12 pF, actual CL of X201624MOB4SI not decoded |
 | CS8 | C76932 | GRM033R60J224ME15D | 220nF | lcsc:C_0201_0603Metric | MATCH (LCSC record: Capacitance=220nF; Temperature Coefficient=X5R; Tolerance=±20%; Voltag) | NOT VERIFIED vs maker land pattern | 276966 |  |
@@ -153,7 +153,7 @@ For the previous 6.3 V CL05A106MQ5NUNC the Samsung characteristics sheet showed 
 | Lands without a maker's pattern | LW1 (PNLS spec has none), all passives (Yageo points to another document; Murata, Samsung give none). | Maker land for those parts. | Yageo "Chip resistors mounting", or JLC DFM report on the real files, which compares pads to the part body. |
 | D1/D2, D17, CP26 polarity on the board | Data sheet side closed: D1/D2 cathode is terminal (1), D17 bar is the cathode (JCET Rev E p1, p3), CP26 stripe is the anode end (KEMET T491 p4). None has a silkscreen polarity mark. | Whether the assembly orientation is right. | JLC's assembly preview must show: D1/D2 cathode end over pad 1 (GND), D17 bar over HDMI_CEC pad 1, CP26 stripe over the +5V pad 1. U10: pin-1 dot at the top-left pad (OUT, +1V8_AVCC) at rotation 0. |
 
-## Stock table (collected 2026-12-28, 81 distinct LCSC codes, C140782 on 29 Dec, 243 components in the netlist without RW1-RW5, with R56, TP1-TP16 and the unfitted CW28, CW29)
+## Stock table (collected 2026-12-28, 81 distinct LCSC codes, C140782 on 29 Dec, 244 components in the netlist without RW1-RW5, with R56, CS20, TP1-TP16 and the unfitted CW28, CW29)
 
 Quantity: 5 boards plus a spare allowance chosen by this audit: +20 for 0201/0402 passives, +10 for 0603 passives, +2 for everything else. (The project's own check, `tools/check_supply.py`, uses JLC's recommended quantity; the figures here are simpler and stated so they can be replaced.) Type: JLC "basic" = no extra feeder fee, "extended" otherwise. Risk rule: AT RISK = JLC stock below 5 times the need; WATCH = JLC stock below 10 times the need, or LCSC stock below the need (JLC stock alone then carries the order).
 4 lines are basic, 76 are extended. The lines changed by fab/sch-values were read again the same day. A snapshot only: stock moves in hours (TF1 C114218 fell from 1119 to 444 the same day).
@@ -208,7 +208,7 @@ Quantity: 5 boards plus a spare allowance chosen by this audit: +20 for 0201/040
 | C117562 | RClamp0502A.TCT | ED11, ED12 | 2 | 12 | 1038 | 1008 | extended | ok (29 Dec 2026) |
 | C24383011 | AOTA-B252010S1R5MT | L2 | 1 | 7 | 856 | not read | extended | ok |
 | C113315 | 2SK3018T106 | Q4, Q5 | 2 | 12 | 53753 | 42210 | extended | ok |
-| C272854 | CC0201KRX7R8BB102 | CP13 | 1 | 25 | 155320 | 148700 | extended | ok |
+| C272854 | CC0201KRX7R8BB102 | CP13, CS20 | 2 | 30 | 154940 | 148700 | extended | ok |
 | C190183 | CC0201KRX5R6BB104 | CS3 | 1 | 25 | 1958680 | not read | extended | ok |
 | C295802 | RC0201FR-07470RL | R8, R9 | 2 | 30 | 180355 | 101400 | extended | ok |
 | C170153 | CL03A105MP3NSNC | CD2..CW27 (11) | 11 | 75 | 446205 | 386400 | extended | ok |

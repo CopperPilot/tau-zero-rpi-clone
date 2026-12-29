@@ -217,7 +217,7 @@
     "max_tolerance": 0.2,
     "nominal_uF": 4.7,
     "bias_V": 1.45,
-    "minimum_uF": 2.0,
+    "minimum_uF": 2.02,
     "max_zero_bias_uF": 10.0,
     "conditions": {
      "bounded": {

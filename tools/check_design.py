@@ -16,16 +16,17 @@ ROOT = Path(__file__).resolve().parents[1]
 # fb_clearance.py holds waiver 11: the FB track of U8 keeps its distance to L1 and L2.
 # supply_crossing.py holds the width and the resistance of +3V3 to the header and of +1V8 to CS13, over all layers.
 # u8_capacitors.py holds the condition of waivers 19 and 20: 0.8 mm copper and ground vias at U8, C45 and C46.
+# converter_caps.py holds the capacitors of every switching converter to its inductor and its chip.
 # data_vias.py holds DRAM byte 0 at a via difference of 0, also if a waiver raises the one limit that the gate has for both bytes.
 # ball_vias.py stops a via in a ball land. board.critical does not run board.routability, which also sees them.
 # decap_loads.py holds the capacitors of a rail with several loads to their own load, where the gate measures all of them to the SoC.
-# vref_space.py holds the 4 track widths round DDR_VREF of the Allwinner guide, command_space.py its 2 widths for the command lines, whose names
-# the gate does not know.
+# vref_space.py holds the 4 track widths round DDR_VREF of the Allwinner guide, command_space.py its 2 widths for the command lines: the
+# gate says how many neighbours are too near, this says where, and it stops at a DDR name that nobody listed.
 # same_net.py holds JLCPCB's spacing between two runs of one net.
 AUDITS = [["power_screen.py"], ["check_pinmaps.py"], ["check_hdmi_lands.py", "hardware"], ["rescope/make_critical.py", "--check"],
           ["rescope/limits.py"], ["rescope/load_floors.py"], ["rescope/j1_case.py"], ["rescope/rail_case.py"],
           ["rescope/process_checks.py"], ["rescope/ddr_limits.py"], ["rescope/data_vias.py"], ["rescope/ball_vias.py"], ["rescope/same_net.py"], ["rescope/antenna.py"],
-           ["rescope/fb_clearance.py"], ["rescope/sense.py"], ["rescope/supply_crossing.py"], ["rescope/u8_capacitors.py"], ["rescope/bulk_place.py"], ["rescope/decap_loads.py"], ["rescope/vref_space.py"], ["rescope/command_space.py"]]
+           ["rescope/fb_clearance.py"], ["rescope/sense.py"], ["rescope/supply_crossing.py"], ["rescope/u8_capacitors.py"], ["rescope/bulk_place.py"], ["rescope/converter_caps.py"], ["rescope/decap_loads.py"], ["rescope/vref_space.py"], ["rescope/command_space.py"]]
 MEASURED = {"inputs_sha256", "filled_reference", "dc_drop", "feedback", "protection", "land_patterns", "package_keepouts", "mlcc",
             "line_sections", "rf_path", "clock_paths", "startup", "load_line", "spacing", "ddr", "decoupling", "usb", "high_speed",
             "h616", "packages", "pin_tables", "local_power", "clamps", "checklist"}
