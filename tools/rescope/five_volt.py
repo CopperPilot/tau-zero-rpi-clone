@@ -31,7 +31,11 @@ U8_LIMIT_A = 1.                           # highest load in TI's typical curves 
 MARGIN_A = .02                            # least margin of the budget to the lowest eFuse limit
 EFUSE_MIN_A, EFUSE_OHM = 2.299, .045
 SWITCH_OHM = .054
-BOARD_W = 5.77 / .8                       # 1008 MHz, planned for all rails together, TABLES.md 1c. Not the sum of the maxima in 1a
+# 1008 MHz, planned for all rails together, TABLES.md 1c. Not the sum of the maxima in 1a. It was 5.77 W with +3V3 at 3.318 V nominal. The same current at
+# the 3.340 V of R40 137k and R41 30k takes 12 mW more
+BUCK_NOMINAL_V = .6 * (1 + 137 / 30)
+USEFUL_W = 5.77 + BOARD_3V3_A * (BUCK_NOMINAL_V - 3.318)
+BOARD_W = USEFUL_W / .8
 # Copper of m1/best2 of 28 Dec at 85 C, plus 25 mOhm of contacts: plug to +5V, +5V to U4, +5V to the PMIC. U8 is taken at U4.
 CONTACT_OHM, COPPER_OHM, TO_U8_OHM, TO_PMIC_OHM = .0250, .0110, .0098, .0192
 PATH_OHM = CONTACT_OHM + COPPER_OHM

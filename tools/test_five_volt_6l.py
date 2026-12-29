@@ -41,7 +41,7 @@ def test_u8_stays_on_over_the_whole_input_range():
     assert off_v[1] < on_v[1] < fv.solve(4.75)["u8_V"]
 
 
-@pytest.mark.parametrize("plug,margin", [(4.75, .001), (4.845, .051), (5., .127), (5.1, .174)])
+@pytest.mark.parametrize("plug,margin", [(4.75, -.003), (4.845, .047), (5., .124), (5.1, .170)])
 def test_efuse_margin(plug, margin):
     assert fv.solve(plug)["margin_A"] == pytest.approx(margin, abs=.001)
 
@@ -78,7 +78,7 @@ def test_u8_carries_the_whole_budget(plug):
     assert fv.solve(plug, fv.budget_W(plug) * high / fv.output()[1])["margin_A"] > .01
 
 
-@pytest.mark.parametrize("plug, least", [(4.845, 4.634), (5., 4.767), (5.1, 4.900)])
+@pytest.mark.parametrize("plug, least", [(4.845, 4.641), (5., 4.774), (5.1, 4.907)])
 def test_lowest_rail_for_the_efuse(plug, least):
     """Below this voltage at U6 the board and its budget take more than the lowest limit. Each plug voltage keeps its rail above it."""
     watts = fv.budget_W(plug)

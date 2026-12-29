@@ -283,8 +283,8 @@ def dc_drop(design, protection, feedback, case_name="Simultaneous load", reserve
     avcc_in = .03 * 3 / 7
     # They are what the rails take together (SYS 1.1, DRAM 0.7, IO 0.06, +1V8 0.046 A). The rails above have each its own maximum, which is another question:
     # docs/fab/electrical/TABLES.md 1c. necks.py raises the inputs for the heat.
-    # SYS is 1.1 A here and 1.6 A at 0.94 V in the 5.77 W of 1c: this case need not be the full load, because the allowed drops below shrink by the
-    # ratio of its input current to that of the 5.77 W (share). rail_case.py calculates the 5.77 W itself.
+    # SYS is 1.1 A here and 1.6 A at 0.94 V in the 5.78 W of 1c: this case need not be the full load, because the allowed drops below shrink by the
+    # ratio of its input current to that of the 5.78 W (share). rail_case.py calculates the 5.78 W itself.
     pmic = {"U2.2": .24, "U2.17": .37, "U2.20": .36}
     usb_a, hdmi_a, acc_a = (sum(p.values()) for p in (usb, hdmi, flex))
     header_A = sum(a for p, a in flex.items() if p.startswith("DP40."))

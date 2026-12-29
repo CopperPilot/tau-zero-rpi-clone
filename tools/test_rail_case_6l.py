@@ -17,9 +17,9 @@ def profile():
 
 def test_every_plug_voltage_has_its_budget_and_floor():
     rows = rail_case.allowances()
-    assert {p: (r["budget_W"], r["floor_V"]) for p, r in rows.items()} == {4.845: (2.9, 4.634), 5.: (3.2, 4.767), 5.1: (3.5, 4.9)}
-    # With U8 at its nominal output these were 95.6 and 117.21 mV.
-    assert (rows[5.1]["U8_mV"], rows[5.1]["PMIC_mV"]) == (61.6, 83.21)
+    assert {p: (r["budget_W"], r["floor_V"]) for p, r in rows.items()} == {4.845: (2.9, 4.641), 5.: (3.2, 4.774), 5.1: (3.5, 4.907)}
+    # With U8 at its nominal output and +3V3 at 3.318 V these were 95.6 and 117.21 mV.
+    assert (rows[5.1]["U8_mV"], rows[5.1]["PMIC_mV"]) == (54.6, 76.21)
     # Copper from the plug to U8 and to the PMIC, both ways: what is left after the contacts of the plug and U6.
     assert min(rows, key=lambda p: rows[p]["U8_mV"]) == min(rows, key=lambda p: rows[p]["PMIC_mV"]) == 5.1
     for plug, r in rows.items():
