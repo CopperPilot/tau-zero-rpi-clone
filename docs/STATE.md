@@ -314,6 +314,8 @@ Applied on branch fab/schematic. List and reasons: [electrical/CHANGES.md](fab/e
 - Bases (agents' figures): **M n6y** (569ce0cd): command/address main-layer share **66.3 %**, over the reference's 65.9, so a waiver can be supported now; smallest gap 1.026 widths, spread 9.65 mm, DRC 0. **D base_d14** (work/c30) has M's DDR block of n6x: DRC 0 with the new rule file, 154 open, 5 gate errors, USB0 to USB3 pass, rail_case +7.7, j1_case +69.2, VDD_CPU +0.88 mV.
 - Experiment on D, fan-out: 1 of 72 balls closed in; with escapes locked to 1 mm outside the field 18 (field closed to others) and 21 open, control 17: no gain. Next there: RW1 to RW5 out (149 open before routing), 0.05 mm grid on the balls.
 - `fab/no-rw-pullups` (d0112b7) in review.
+- 29 Dec: **RW1 to RW5 removed, merged (b4a8668)**, reviewed: 243 parts, only these five and their ten pins gone, ERC 0, image unchanged. With the inner pull-ups they gave about 6 kOhm, below the radio's 10 kOhm minimum. Fallback on a fault: 25 MHz SDIO clock, no spare pads. Both layouts sync. R9.16 follows.
+- **Experiment, finisher (local re-solve of windows round the walled-in ends): works.** M 20 to 13 open, D 17 to 13 (router figures 06:42, no board scored); target under 12, running.
 
 ## Schematic findings
 - Applied and merged: Y3 supply slowed with RW22 10k + CW27 1 uF on net WL_LPO_VCC (Epson fastest rise 1 ms/V, +3V3 gives 0.36); CW23 -> 22 uF 10 V C86295; Y3 and RE2 maker lands. Boards must re-sync these.
