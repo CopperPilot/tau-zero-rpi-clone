@@ -316,6 +316,7 @@ Applied on branch fab/schematic. List and reasons: [electrical/CHANGES.md](fab/e
 - `fab/no-rw-pullups` (d0112b7) in review.
 - 29 Dec: **RW1 to RW5 removed, merged (b4a8668)**, reviewed: 243 parts, only these five and their ten pins gone, ERC 0, image unchanged. With the inner pull-ups they gave about 6 kOhm, below the radio's 10 kOhm minimum. Fallback on a fault: 25 MHz SDIO clock, no spare pads. Both layouts sync. R9.16 follows.
 - **Experiment, finisher (local re-solve of windows round the walled-in ends): works.** M 20 to 13 open, D 17 to 13 (router figures 06:42, no board scored); target under 12, running.
+- 29 Dec: `fab/r9-16` merged (R9.16, approved by the orchestrator as an added item). Firmware: both recorded builds of 6de7364 (`/media/NG/tau-fab/fw/cleanG`, `second-clean-build-H`) match SHA256SUMS, 14 of 14 files, and `check_built_limits.py` runs in full on both with exit 0 (author's figures). Rebuild commands are in BUILD-RECORD.md; not tried on another computer.
 
 ## Schematic findings
 - Applied and merged: Y3 supply slowed with RW22 10k + CW27 1 uF on net WL_LPO_VCC (Epson fastest rise 1 ms/V, +3V3 gives 0.36); CW23 -> 22 uF 10 V C86295; Y3 and RE2 maker lands. Boards must re-sync these.
