@@ -8,52 +8,13 @@ For information: a standard Raspberry Pi Zero case does not fit, on either layou
 The HDMI opening is 5.10 mm off, the USB openings are made for micro USB, and
 both layouts have parts on the back, where the Pi Zero has none. The rows named Case give the numbers.
 
-## Layout M (n6q, unrouted base)
+## tau-zero-rpi-clone
 
 | Item | Limit or Pi Zero value | Board | Result |
 |---|---|---|---|
-| 3D models | one for every fitted part | 230 parts measured. Not on the board, taken from the library: LP1, ED20, LP3, ED23, ED27, ED25, ED24, ED21, L2, LP2, ED22, ED26, U10, U8, L3. Update these footprints from the library | **FAIL** |
-| Heights on the front | at most 8.5 mm | 122 parts, tallest: DP40 8.54, HDMI1 3.25, TYPEC1 3.23, TYPEC2 3.23, J1 2.02 mm | PASS |
-| Heights on the back | at most 2.0 mm | 108 parts, tallest: UW1 1.51, U1 1.25, L3 1.20, UD1 1.11, LW1 1.01 mm | PASS |
-| Legs through the board | listed | DP40 1.40 mm out of the back | for information |
-| HDMI1: mouth beyond the board edge | at least 0 mm, or the plug meets the board | 0.70 mm | PASS |
-| TYPEC1: mouth beyond the board edge | at least 0 mm, or the plug meets the board | 1.36 mm | PASS |
-| TYPEC2: mouth beyond the board edge | at least 0 mm, or the plug meets the board | 1.36 mm | PASS |
-| J1: beyond the board edge | listed | 1.43 mm | for information |
-| TYPEC1: room for a plug of 12.35 x 6.5 mm | no part in it | free | PASS |
-| TYPEC2: room for a plug of 12.35 x 6.5 mm | no part in it | free | PASS |
-| TYPEC1 to TYPEC2: two plugs side by side | more than 12.35 mm, the widest plug USB allows (Figure 3-11) | 12.50 mm, +0.15 mm | PASS |
-| TYPEC1 to TYPEC2: distance USB recommends | 12.85 mm (Figure 3-79, informative) | 12.50 mm, not met, 0.35 mm short | for information |
-| TYPEC2 to HDMI1: two plugs side by side | more than 13.18 mm: USB plug 12.35 mm, mini HDMI plug 14.0 mm (JAE) | 23.91 mm, +10.73 mm | PASS |
-| H1: M2.5 screw head, both faces | no body or land within 2.5 mm of the centre, head 5.0 mm (ISO 7045) | free, nearest land TYPEC1.1 on the back 3.01 mm | PASS |
-| H1: between head and courtyard | 2.5 to 2.95 mm, the courtyard of MountingHole_2.7mm_M2.5 | none | for information |
-| H1: other copper than GND under the head | listed, only solder mask is between it and the screw | none | for information |
-| H2: M2.5 screw head, both faces | no body or land within 2.5 mm of the centre, head 5.0 mm (ISO 7045) | free, nearest land CW29.1 on the back 2.96 mm | PASS |
-| H2: between head and courtyard | 2.5 to 2.95 mm, the courtyard of MountingHole_2.7mm_M2.5 | none | for information |
-| H2: other copper than GND under the head | listed, only solder mask is between it and the screw | none | for information |
-| H3: M2.5 screw head, both faces | no body or land within 2.5 mm of the centre, head 5.0 mm (ISO 7045) | free, nearest land J1.25 on the front 3.07 mm | PASS |
-| H3: between head and courtyard | 2.5 to 2.95 mm, the courtyard of MountingHole_2.7mm_M2.5 | none | for information |
-| H3: other copper than GND under the head | listed, only solder mask is between it and the screw | none | for information |
-| H4: M2.5 screw head, both faces | no body or land within 2.5 mm of the centre, head 5.0 mm (ISO 7045) | free, nearest land TF1.12 on the front 3.12 mm | PASS |
-| H4: between head and courtyard | 2.5 to 2.95 mm, the courtyard of MountingHole_2.7mm_M2.5 | none | for information |
-| H4: other copper than GND under the head | listed, only solder mask is between it and the screw | none | for information |
-| TF1: path of the card | no part in it | free, 11.0 mm wide from the slot to the edge | PASS |
-| TF1: card at its stop | still beyond the board edge, to be pushed by a finger | 0.29 mm beyond the edge, locked 1.09, ejected 5.09 | PASS |
-| J1: latch, 3.52 mm high when open | no part over the housing | free | PASS |
-| Case: HDMI opening | at most 0.46 mm off, opening 12.13 mm wide | 5.10 mm off. **Collides** | for information |
-| Case: USB openings | made for micro USB, 8.8 x 3.8 mm | USB-C shell 8.94 x 3.23 mm, plug body up to 12.35 x 6.5 mm. **Collides** | for information |
-| Case: space under the board | at most 1.7 mm with the floor of the base, so less than that inside. The Pi Zero has no parts there | 108 parts on the back, up to 1.51 mm: UW1 1.51, U1 1.25, L3 1.20, UD1 1.11, LW1 1.01, Y3 1.00, U8 1.00, D17 0.95. **Collide** with a floor thicker than 0.2 mm at the tallest | for information |
-| Case: header | a lid with the header opening | 8.54 mm high, legs 1.40 mm out of the back. The closed lid is for a Pi without header | for information |
-| Case: card and ribbon | Pi Zero positions | card -0.40 mm, ribbon +0.00 mm off. J1 reaches 1.43 mm over the edge, that of the Pi does not | for information |
-| Case: posts | Pi Zero holes 2.75 mm | ours are 2.70 mm at the same centres | for information |
-
-## Layout D (base_d10, unrouted base)
-
-| Item | Limit or Pi Zero value | Board | Result |
-|---|---|---|---|
-| 3D models | one for every fitted part | 230 parts measured. Not on the board, taken from the library: LP3, LP2, LP1, L3, U10, U8, ED20, ED23, ED27, L2, ED25, ED24, ED21, ED22, ED26. Update these footprints from the library | **FAIL** |
-| Heights on the front | at most 8.5 mm | 38 parts, tallest: DP40 8.54, HDMI1 3.25, TYPEC1 3.23, TYPEC2 3.23, J1 2.02 mm | PASS |
-| Heights on the back | at most 2.0 mm | 192 parts, tallest: L3 1.20, Q4 1.18, U3 1.15, Q2 1.06, LW1 1.01 mm | PASS |
+| 3D models | one for every fitted part | 225 parts measured | PASS |
+| Heights on the front | at most 8.5 mm | 36 parts, tallest: DP40 8.54, HDMI1 3.25, TYPEC1 3.23, TYPEC2 3.23, J1 2.02 mm | PASS |
+| Heights on the back | at most 2.0 mm | 189 parts, tallest: L3 1.20, Q4 1.18, U3 1.15, Q2 1.06, LW1 1.01 mm | PASS |
 | Legs through the board | listed | DP40 1.40 mm out of the back | for information |
 | HDMI1: mouth beyond the board edge | at least 0 mm, or the plug meets the board | 0.70 mm | PASS |
 | TYPEC1: mouth beyond the board edge | at least 0 mm, or the plug meets the board | 1.36 mm | PASS |
@@ -69,10 +30,10 @@ both layouts have parts on the back, where the Pi Zero has none. The rows named 
 | H1: other copper than GND under the head | listed, only solder mask is between it and the screw | none | for information |
 | H2: M2.5 screw head, both faces | no body or land within 2.5 mm of the centre, head 5.0 mm (ISO 7045) | free, nearest ED8 on the back 2.95 mm | PASS |
 | H2: between head and courtyard | 2.5 to 2.95 mm, the courtyard of MountingHole_2.7mm_M2.5 | ED8 on the back 2.95 mm | for information |
-| H2: other copper than GND under the head | listed, only solder mask is between it and the screw | none | for information |
+| H2: other copper than GND under the head | listed, only solder mask is between it and the screw | HSDA track on the front 2.35 mm | for information |
 | H3: M2.5 screw head, both faces | no body or land within 2.5 mm of the centre, head 5.0 mm (ISO 7045) | free, nearest land Y3.7 on the back 2.96 mm | PASS |
 | H3: between head and courtyard | 2.5 to 2.95 mm, the courtyard of MountingHole_2.7mm_M2.5 | none | for information |
-| H3: other copper than GND under the head | listed, only solder mask is between it and the screw | none | for information |
+| H3: other copper than GND under the head | listed, only solder mask is between it and the screw | FPC_GPIO_PC15 track on the front 1.79 mm | for information |
 | H4: M2.5 screw head, both faces | no body or land within 2.5 mm of the centre, head 5.0 mm (ISO 7045) | free, nearest land C4.2 on the back 3.05 mm | PASS |
 | H4: between head and courtyard | 2.5 to 2.95 mm, the courtyard of MountingHole_2.7mm_M2.5 | none | for information |
 | H4: other copper than GND under the head | listed, only solder mask is between it and the screw | none | for information |
@@ -81,7 +42,7 @@ both layouts have parts on the back, where the Pi Zero has none. The rows named 
 | J1: latch, 3.52 mm high when open | no part over the housing | free | PASS |
 | Case: HDMI opening | at most 0.46 mm off, opening 12.13 mm wide | 5.10 mm off. **Collides** | for information |
 | Case: USB openings | made for micro USB, 8.8 x 3.8 mm | USB-C shell 8.94 x 3.23 mm, plug body up to 12.35 x 6.5 mm. **Collides** | for information |
-| Case: space under the board | at most 1.7 mm with the floor of the base, so less than that inside. The Pi Zero has no parts there | 192 parts on the back, up to 1.20 mm: L3 1.20, Q4 1.18, U3 1.15, Q2 1.06, LW1 1.01, Y3 1.00, U8 1.00, L2 1.00. **Collide** with a floor thicker than 0.5 mm at the tallest | for information |
+| Case: space under the board | at most 1.7 mm with the floor of the base, so less than that inside. The Pi Zero has no parts there | 189 parts on the back, up to 1.20 mm: L3 1.20, Q4 1.18, U3 1.15, Q2 1.06, LW1 1.01, Y3 1.00, U8 1.00, L2 1.00. **Collide** with a floor thicker than 0.5 mm at the tallest | for information |
 | Case: header | a lid with the header opening | 8.54 mm high, legs 1.40 mm out of the back. The closed lid is for a Pi without header | for information |
 | Case: card and ribbon | Pi Zero positions | card -0.40 mm, ribbon +0.00 mm off. J1 reaches 1.43 mm over the edge, that of the Pi does not | for information |
 | Case: posts | Pi Zero holes 2.75 mm | ours are 2.70 mm at the same centres | for information |

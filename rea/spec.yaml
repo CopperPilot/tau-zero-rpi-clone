@@ -579,9 +579,9 @@ board:
   - ref: ANT1
     role: 2.4 GHz chip antenna
     side: top
-    x_mm: 2.8
-    y_mm: 7.61
-    rot_deg: 180.0
+    x_mm: 30.45
+    y_mm: 0.85
+    rot_deg: 270.0
     tolerance_mm: 1.5
     feature: F_ANT
     mates: up
@@ -606,36 +606,36 @@ board:
   - ref: UD1
     role: Samsung 512MB DDR3L SDRAM (FBGA-96)
     side: top
-    x_mm: 43.0
-    y_mm: 15.0
-    rot_deg: 270.0
+    x_mm: 38.81
+    y_mm: 15.61
+    rot_deg: 180.0
     tolerance_mm: 2.0
   - ref: U2
     role: X-Powers AXP313A PMIC (QFN-20)
     side: top
-    x_mm: 19.8
-    y_mm: 11.2
-    rot_deg: 0.0
+    x_mm: 16.17
+    y_mm: 8.85
+    rot_deg: 90.0
     tolerance_mm: 2.0
   - ref: U3
     role: Silergy SY8089AAC 3.3V Buck (SOT-23-5)
-    side: top
-    x_mm: 33.5
-    y_mm: 5.8
+    side: bottom
+    x_mm: 45.63
+    y_mm: 2.68
     rot_deg: 0.0
     tolerance_mm: 2.0
   - ref: UW1
     role: AMPAK AP6212 Wi-Fi 4 + BT 4.1 Module
     side: top
-    x_mm: 11.15
-    y_mm: 16.55
-    rot_deg: 0.0
+    x_mm: 13.3
+    y_mm: 17.85
+    rot_deg: 270.0
     tolerance_mm: 2.0
   - ref: XS1
     role: 24MHz 12pF 2016 SMD Crystal
-    side: top
-    x_mm: 21.8
-    y_mm: 15.5
+    side: bottom
+    x_mm: 17.89
+    y_mm: 14.48
     rot_deg: 90.0
     tolerance_mm: 2.0
   - ref: U61

@@ -32,6 +32,14 @@ layout; take the test-pad positions from the released board.
 
 Do not use a surge generator or a supply that can overshoot: the clamp ED2 at TYPEC1 is rated for ESD and for a surge of 1 A (8/20 us), no more.
 
+**The board is 1.0 mm thick and bends easily.** Bending can crack the joints under U1 and UD1, and a cracked joint looks like a firmware or DRAM fault.
+
+- HAT: only with an insulating, firm spacer under the middle of the header, against the legs of DP40 on the back (at most 16 x 6 mm, centred on the header, from the board edge inwards, touching no part), or before the board is screwed down. Pull it off straight, with the board held at the header.
+- Do not press on U1, also not with a probe or a heatsink, unless the board is supported from behind.
+- Fix the cables of TYPEC1, TYPEC2 and HDMI1 to the bench before you start, so that nothing levers the plugs.
+
+Figures: `docs/fab/electrical/TABLES.md`, section 10. Our plate model, not measured.
+
 ## 1. Rail checks before SPL runs
 
 The AXP313A comes up with its factory (OTP) defaults; they are not in the public datasheet
@@ -535,7 +543,7 @@ TABLES section 8 row 22. Boards with the same circuit start by themselves, but t
 | 5 | USB2_DM | 13 | GND | 21 | GND |
 | 6 | USB2_DP | 14 | LRADC | 22 | GND |
 | 7 | GND | 15 | PC15 | 23 | **ACC_5V** |
-| 8 | GND | 16 | PC16 | 24 | GND |
+| 8 | GND | 16 | PC1 | 24 | GND |
 
 Tabs 25 and 26 are GND.
 - **J1 has its own pin order. It is not compatible with the Orange Pi Zero 2W**, although the connector looks alike. An Orange Pi expansion board would connect our 5 V to its ground.
@@ -572,6 +580,7 @@ Tabs 25 and 26 are GND.
   1.2 A of its three contacts. It is on whenever +5V1 is present and has no control from software. On a short it limits, heats up, switches off at about 170 C and tries again by itself.
   A hard short can still pull +5V1 down, and with it TYPEC2 and HDMI, for the 5 us or so that U9 needs. With the rest of the board at full load it can trip U6. The whole board then loses power, and U6 tries again
   about every 110 ms until the short is removed. **This is accepted: the parts are protected, the board does not keep running** (from about 0.9 A of board current in the worst case, `docs/fab/electrical/STARTUP.md`). Do not test a short on purpose.
+- **Press a HAT on only with the spacer of section 0 under the header.** The board is thin.
 - **Never plug the ribbon, a HAT, or anything on them, with power on.** U9 needs about 5 us to react, and a 10 uF capacitor on the other side is full before that. It pulls +5V1 to about 3.8 V, and TYPEC2 and HDMI with it.
   Shut Linux down, then pull the plug at TYPEC1. After `poweroff` alone the PMIC may start again by itself (11.17). Accessories that are fitted before power-on may have up to 100 uF on the 5 V pins, J1 and DP40 added up. The 120 uF that
   USB 2.0 section 7.2.4.1 asks of a hub at its downstream ports belong behind the port switches of the breakout, not directly on J1. USB devices may be plugged behind the breakout if it has a current-limited switch with a soft start per port.
@@ -589,8 +598,38 @@ Tabs 25 and 26 are GND.
   a bent contact or a cable seated one pitch off cannot put 5 V or 3.3 V on a signal. LRADC is the
   sensitive one (1.8 V analog domain); +3V3 used to sit next to it on pin 13 and moved to pin 9 for that reason.
 - A cable of the wrong type reverses the order (n to 25-n). ACC_5V then meets GND only (1-24, 12-13, 23-2). That is the short above.
-  +3V3 meets PC16, a 3.3 V pin.
+  +3V3 meets PC1, a 3.3 V pin.
 - U9 limits J1 and the header as a whole, not each USB port. The adapter must have a limited switch per port.
+
+## Pin swap on the header and J1
+
+Seven signals of DP40 and J1 use other balls of the H616 to make them easier to route. Everything a pin can do comes from
+the H616 datasheet 1.0, section "GPIO Multiplex Function" (p25 to p28). No pin of the Raspberry Pi set loses its Pi function: I2C, SPI, UART0, the I2S clock,
+frame and data pins, and PWM on pins 32 and 33 stay where they were.
+
+| Pin | Before | Now | Gone from this pin | New on this pin |
+|---|---|---|---|---|
+| DP40.7 | PI13 | PI11 | PWM3, UART4_TX, TS0_D4, RGMII_CLKIN | PWM1, UART3_RTS, TS0_D2, RGMII_TXCK / RMII_TXCK |
+| DP40.32 | PI11 | PI13 | PWM1, UART3_RTS, TS0_D2, RGMII_TXCK / RMII_TXCK | PWM3, UART4_TX, TS0_D4, RGMII_CLKIN |
+| DP40.18 | PH4 | PC14 | OWA_OUT (S/PDIF), TWI3_SCK | GPIO only (NAND_DQ2, SDC2_D6) |
+| DP40.37 | PI16 | PH4 | UART4_CTS, CLK_FANOUT1, EPHY_25M, TS0_D7 | OWA_OUT (S/PDIF), TWI3_SCK |
+| DP40.29 | PI0 | PI16 | H_I2S0_MCLK, DMIC_CLK, HDMI_SCL, RGMII_RXD3 | UART4_CTS, CLK_FANOUT1, EPHY_25M, TS0_D7 |
+| DP40.31 | PI15 | PC10 | UART4_RTS, CLK_FANOUT0, MDIO, TS0_D6 | GPIO only (NAND_DQ5, SDC2_D0) |
+| J1.16 | PC16 | PC1 | SPI0_HOLD, SDC2_D7, NAND_DQ0 | GPIO only (SDC2_RST, NAND_ALE) |
+
+**Lost on the whole board**, because PI0, PI15 and PC16 no longer reach a connector:
+- I2S master clock (H_I2S0_MCLK). An audio HAT that needs MCLK from the header does not work. HATs that use only BCLK, LRCK and data still do.
+- Digital microphone clock (DMIC_CLK), so no DMIC on the header. The data pins alone are of no use.
+- UART4_RTS and CLK_FANOUT0. UART4 has TX, RX and CTS left, without RTS.
+- MDIO and RGMII_RXD3: no Ethernet PHY management from the header. TS0_D6: no parallel transport stream input.
+- HDMI_SCL as a second copy on pin 29. The HDMI connector does not use it.
+
+**Moved, not lost**: S/PDIF and TWI3_SCK 18 to 37, UART4_CTS and CLK_FANOUT1 37 to 29, PWM3 and UART4_TX 7 to 32, PWM1 and UART3_RTS 32 to 7.
+Software that names a line must use the new one: pin 18 is PC14, 29 is PI16, 31 is PC10, 37 is PH4, 7 is PI11, 32 is PI13, J1.16 is PC1.
+
+**Boot**: PC1, PC10 and PC14 belong to the NAND and eMMC (SDC2) port. They are not strap pins (those are PC3 to PC6), start as high impedance without a pull, and the
+straps R19/R20 select SD card, then SPI flash. A HAT that drives them during reset should therefore not change the boot. This holds while the
+BOOT_MODE eFuse is not burnt. **Not measured**: on the first board, boot from SD and from SPI flash with pins 18 and 31 and J1.16 tied to GND, then to 3.3 V, through 1 k.
 
 ## Hardware change requests
 

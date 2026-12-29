@@ -11,16 +11,28 @@ Values marked **TBF** depend on the final layout. They are *to be filled from th
 |---|---|
 | Board | 65 × 30 mm, 6 copper layers, through vias only, JLCPCB stackup JLC06101H-1080B, nominal 1.0 mm, parts on both sides |
 | SoC | Allwinner H616, four Cortex-A53 cores. The device tree limits the clock to 1008 MHz |
-| Memory | 512 MB DDR3L, 16 bits wide: one Samsung K4B4G1646E-BYMA (4 Gbit, 256M × 16). Designed for 480 MHz (DDR3-960); calculated, assuming slow output edges of the H616, which are unpublished. Timing on the final copper: TBF |
+| Memory | 512 MB DDR3L, 16 bits wide: one Samsung K4B4G1646E-BYMA (4 Gbit, 256M × 16). Designed for 480 MHz (DDR3-960) with CL8 and CWL6; calculated, assuming slow output edges of the H616, which are unpublished. In our calculation, with the 1.0 mm board and one more GND via, it fails only if the H616 drives weakly and with fast edges at the same time ([table](docs/fab/electrical/TABLES.md#9-signal-links-and-supply-on-the-10-mm-board)). Timing on the final copper: TBF |
 | Power | USB-C input with an input eFuse, X-Powers AXP313A PMIC, SY8089 buck for 3.3 V, TPS63802 buck-boost for the regulated 5 V of the ports |
 | Wireless | AMPAK AP6212 module: Wi-Fi 802.11 b/g/n, 2.4 GHz only, and Bluetooth 4.1. Chip antenna on the board, no antenna connector. Radio range and tuning: TBF, then measured |
-| Display | Mini-HDMI. U-Boot shows nothing on it. Linux needs patches that are in our image, never run on this board, see [Software](#software) |
-| USB | Two USB-C connectors, and two more USB 2.0 ports on J1 |
+| Display | Mini-HDMI, designed for up to 1080p60. 2160p30 may work and is not promised. 2160p60 is not supported. Calculated, not measured ([table](docs/fab/electrical/TABLES.md#9-signal-links-and-supply-on-the-10-mm-board)). U-Boot shows nothing on it. Linux needs patches that are in our image, never run on this board, see [Software](#software) |
+| USB | Two USB-C connectors, and two more USB 2.0 ports on J1. High speed (480 Mbit/s) is calculated, not measured ([table](docs/fab/electrical/TABLES.md#9-signal-links-and-supply-on-the-10-mm-board)) |
 | Storage | microSD socket and 16 MB SPI flash (Winbond W25Q128JV) |
 | Expansion | 40-pin header (pinout differs in part from a Raspberry Pi, see below) and J1, a 24-contact 0.5 mm ribbon connector |
 | Service | RESET and FEL buttons, 16 test pads (rails, UART, power-on, ground) |
 | Placement count, side of each part, part heights, pad positions | TBF |
-| Fit in a Raspberry Pi Zero case | **Not a target: a standard Pi Zero case does not fit.** The mini-HDMI connector sits 5.10 mm from the Pi Zero position and stays there ([table](docs/fab/hard-constraints.md)). Mounting holes and 40-pin header are at the Pi Zero positions. The holes are 2.7 mm, for M2.5 screws. The USB openings of that case are made for micro USB, and it leaves about 1.7 mm under the board including its own floor, where our back has parts up to 1.5 mm high ([3D check](docs/fab/mechanical.md)) |
+| Fit in a Raspberry Pi Zero case | **Not a target: a standard Pi Zero case does not fit.** The mini-HDMI connector sits 5.10 mm from the Pi Zero position and stays there ([table](docs/fab/hard-constraints.md)). Mounting holes and 40-pin header are at the Pi Zero positions. The holes are 2.7 mm, for M2.5 screws. The USB openings of that case are made for micro USB, and it leaves about 2.3 mm under the board including its own floor, where our back has parts up to 1.5 mm high and the header's legs stand out by 2.0 mm ([3D check](docs/fab/mechanical.md)) |
+
+### The board is thin: how to handle it
+
+The board is 1.0 mm thick and bends more easily than one of 1.6 mm. Bending can crack the solder joints under the SoC and the memory chip, and you would not see it.
+
+- **Before you press a HAT on, put a spacer under the middle of the 40-pin header**, or press the HAT on before you screw the board down, with the board on a flat, hard, insulating surface. Without support in the middle the calculated strain is too high.
+- The spacer goes against the header's legs on the back. It must not conduct, must be firm, and may be at most 16 mm long and 6 mm wide: centred on the header, from the board edge inwards. It must touch no part. The legs stand out by about 2.0 mm.
+- **To pull a HAT off, hold the board at the header** and pull straight, evenly at both ends. Do not rock it and do not hold the board by the far edge.
+- **Do not press on the SoC**, also not to stick a heatsink on: support the board from behind, without pressing on the parts there.
+- **Do not lever a cable in a USB-C socket or in the HDMI socket, up, down or sideways.** Fix the cables so that they do not pull on the board. A bending load that the USB standard tests plugs with (0.75 Nm) is too much for this board. Plugging in straight is fine.
+
+Calculated with our plate model, not measured: [table](docs/fab/electrical/TABLES.md#10-bending-of-the-10-mm-board).
 
 ### The two USB-C connectors
 
@@ -87,7 +99,7 @@ shuts down at 105 °C, and refreshes the memory every 3.9 µs, which DDR3L needs
 | 1.68 W, four busy cores | at most 126 °C/W, any small stick-on one | at most 24 °C/W |
 | 2.21 W, with radio and HDMI | at most 39 °C/W | at most 9 °C/W: needs a fan |
 
-Check the height first: in the present layouts the H616 is on the back of the board, together with the memory chip.
+The H616 is on the front of the board, beside the memory chip. The 40-pin header on the same side is 8.5 mm high.
 
 **Conditions calculated above a limit**, without a heatsink. Limits: 105 °C at the SoC (shutdown), 95 °C at the case of the memory chip.
 
@@ -121,7 +133,7 @@ Sources and assumptions: [TABLES.md](docs/fab/electrical/TABLES.md), section 5. 
 
 ## J1, 24-contact ribbon connector
 
-**J1 is not compatible with the Orange Pi Zero 2W, although the connector looks alike.** Only contacts 15 to 19, 21 and 24 can carry the same signal. An Orange Pi expansion board on J1
+**J1 is not compatible with the Orange Pi Zero 2W, although the connector looks alike.** Only contacts 15, 17 to 19, 21 and 24 can carry the same signal. An Orange Pi expansion board on J1
 would connect our 5 V to its ground. Use only accessories wired to this table.
 
 | Pin | Signal | Pin | Signal | Pin | Signal |
@@ -133,9 +145,9 @@ would connect our 5 V to its ground. Use only accessories wired to this table.
 | 5 | USB2 D− | 13 | GND | 21 | GND |
 | 6 | USB2 D+ | 14 | LRADC (1.8 V analog input) | 22 | GND |
 | 7 | GND | 15 | PC15 | 23 | **5 V out** |
-| 8 | GND | 16 | PC16 (may change: TBF) | 24 | GND |
+| 8 | GND | 16 | PC1 | 24 | GND |
 
-Each contact is rated 0.4 A. Logic level of PC15, PC16 and PH10 is 3.3 V. Contact side, cable type and the pin 1 mark on the board: TBF. Check pin 1 before you plug in a cable.
+Each contact is rated 0.4 A. Logic level of PC15, PC1 and PH10 is 3.3 V. Contact side, cable type and the pin 1 mark on the board: TBF. Check pin 1 before you plug in a cable.
 
 ## 40-pin header
 
@@ -147,25 +159,26 @@ software overlays do not apply. All signals are 3.3 V, none tolerates 5 V.
 | 3.3 V out | 1 | 2 | 5 V out |
 | I2C1 SDA (PI8) | 3 | 4 | 5 V out |
 | I2C1 SCL (PI7) | 5 | 6 | GND |
-| PWM3 (PI13) † | 7 | 8 | UART0 TX, console |
+| PWM1 (PI11) † | 7 | 8 | UART0 TX, console |
 | GND | 9 | 10 | UART0 RX, console |
 | UART5 TX (PH2) | 11 | 12 | PI1 |
 | UART5 RX (PH3) | 13 | 14 | GND |
 | I2C0 SCL (PI5) | 15 | 16 | PWM4 (PI14) |
-| 3.3 V out | 17 | 18 | PH4 † |
+| 3.3 V out | 17 | 18 | PC14 † |
 | SPI1 MOSI | 19 | 20 | GND |
 | SPI1 MISO | 21 | 22 | I2C0 SDA (PI6) |
 | SPI1 CLK | 23 | 24 | SPI1 CS0 |
 | GND | 25 | 26 | SPI1 CS1 |
 | I2C2 SDA (PI10) | 27 | 28 | I2C2 SCL (PI9) |
-| PI0 † | 29 | 30 | GND |
-| PI15 † | 31 | 32 | PWM1 (PI11) † |
+| PI16 † | 29 | 30 | GND |
+| PC10 † | 31 | 32 | PWM3 (PI13) † |
 | PWM2 (PI12) | 33 | 34 | GND |
 | PI2 | 35 | 36 | PC12 |
-| PI16 † | 37 | 38 | PI4 |
+| PH4 † | 37 | 38 | PI4 |
 | GND | 39 | 40 | PI3 |
 
-† This signal may still change place for the routing: TBF.
+† Chosen for the routing, so another board may have it elsewhere. The header has no I²S master clock, no digital microphone clock and no UART4 RTS
+([what the pin swap removed](firmware/BRINGUP.md#pin-swap-on-the-header-and-j1)).
 
 ## Software
 
@@ -182,7 +195,7 @@ software overlays do not apply. All signals are 3.3 V, none tolerates 5 V.
 
 | Path | What |
 |---|---|
-| [`hardware/`](hardware/) | KiCad 10 project. The schematic is current. **The board file is an older, unfinished layout that does not match the schematic**, until the final one replaces it: TBF |
+| [`hardware/`](hardware/) | KiCad 10 project. The schematic is current. The board file is a rehearsal of the leading layout: it matches the schematic, but 12 connections are open and errors are left. **Do not make it.** The final one replaces it: TBF |
 | [`firmware/`](firmware/) | Boot image sources, build script, pin check against the schematic, bring-up procedure |
 | [`fab/`](fab/) | **Files of the earlier ten-layer LPDDR4 board. Do not order from them.** Production files of this board: TBF |
 | [`docs/rescope/CHECKLIST.md`](docs/rescope/CHECKLIST.md) | What must be proven before an order, how, and its state |

@@ -16,7 +16,7 @@ def u32(*n):
     return struct.pack(f">{len(n)}I", *n)
 
 
-def nodes(cap=1008000000, slow=70000, stop=105000, cpus=4, maps=4, kind=b"passive\0", sensor=b"okay\0", full=bl.NO_LIMIT, sdio=None, group=None):
+def nodes(cap=1008000000, slow=70000, stop=105000, cpus=4, maps=4, kind=b"passive\0", sensor=b"okay\0", full=bl.NO_LIMIT, sdio=None, group=None, card=None, volts=3300000):
     out = {"/": {}, "/cpus": {}, "/opp": {"compatible": b"allwinner,sun50i-h616-operating-points\0"}, "/sensor": {"phandle": u32(9), "status": sensor}, "/thermal-zones": {}}
     for hz in (480000000, cap):
         out[f"/opp/opp-{hz}"] = {"opp-hz": struct.pack(">Q", hz)}
@@ -30,7 +30,9 @@ def nodes(cap=1008000000, slow=70000, stop=105000, cpus=4, maps=4, kind=b"passiv
             f"{base}/cooling-maps/map0": {"trip": u32(30), "cooling-device": b"".join(u32(20 + i, full, full) for i in range(maps))}}
     pins = {"pins": b"".join(f"PG{n}\0".encode() for n in range(6)), "bias-pull-up": b"", "phandle": u32(40)}
     out |= {"/soc": {}, "/soc/pinctrl": {}, "/soc/pinctrl/mmc1-pins": pins if group is None else group, "/soc/pinctrl/bare": {"pins": b"PG4\0", "phandle": u32(41)},
-            bl.SDIO: {"status": b"okay\0", "pinctrl-names": b"default\0", "pinctrl-0": u32(40)} | (sdio or {})}
+            bl.SDIO: {"status": b"okay\0", "pinctrl-names": b"default\0", "pinctrl-0": u32(40), "vqmmc-supply": u32(50)} | (sdio or {}),
+            "/io": {"phandle": u32(50), "regulator-min-microvolt": u32(3300000), "regulator-max-microvolt": u32(volts)},
+            bl.PORTS["card"]: {"status": b"okay\0", "no-1-8-v": b"", "max-frequency": u32(150000000), "mmc-ddr-3_3v": b""} | (card or {})}
     return out
 
 
@@ -135,7 +137,12 @@ def test_a_good_build_passes(tmp_path):
     (dict(group={"pins": ALL.replace(b"PG4\0", b""), "bias-pull-up": b"", "phandle": u32(40)}), "no bias-pull-up on PG4"),
     (dict(sdio={"pinctrl-0": b""}), "no bias-pull-up on PG1"), (dict(sdio={"pinctrl-0": u32(40, 41)}), "no bias-pull-up on PG4"),
     (dict(sdio={"pinctrl-names": b"default\0sleep\0", "pinctrl-1": u32(41)}), "pin state sleep: no bias-pull-up on PG4"),
-    (dict(sdio={"pinctrl-names": b"idle\0"}), "no default pin state"), (dict(sdio={"status": b"disabled\0"}), "missing or off")])
+    (dict(sdio={"pinctrl-names": b"idle\0"}), "no default pin state"), (dict(sdio={"status": b"disabled\0"}), "missing or off"),
+    # the card and radio lines are matched for 50 MHz at 3.3 V only
+    *((dict(card={mode: b""}), f"card: {mode} allows more") for mode in ("sd-uhs-sdr12", "sd-uhs-sdr50", "sd-uhs-sdr104", "sd-uhs-ddr50", "mmc-hs200-1_8v", "mmc-ddr-1_8v")),
+    (dict(sdio={"sd-uhs-sdr104": b""}), "radio: sd-uhs-sdr104 allows more"), (dict(card={"max-sd-hs-hz": u32(75000000)}), "card: High Speed at 75 MHz"),
+    (dict(volts=1800000), "radio: its lines are not tied"), (dict(sdio={"vqmmc-supply": u32(77)}), "radio: its lines are not tied"),
+    (dict(card={"vqmmc-supply": u32(77)}), "card: its lines are not tied"), (dict(card={"status": b"disabled\0"}), "(card) is missing or off")])
 @pytest.mark.parametrize("which", ["uboot", "linux"])
 def test_each_limit_of_the_device_tree(tmp_path, change, words, which):
     bad = build(tmp_path, **{which: nodes(**change)})

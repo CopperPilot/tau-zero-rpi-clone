@@ -642,3 +642,42 @@ Numbers 12 and 21 in [WAIVERS.md](../../WAIVERS.md), with the same columns. W-A 
 | W-B, **accepted 28 Dec** | Level on DDC and HPD, VCC_HDMI domain | 1.8 V domain, no maximum published (H p25) | 3.4 V | R2, higher than ours: DDC to 5 V through 1.8k and 100 Ohm, HPD to 5 V through 1k. **Read from its schematic**, not measured. R1 has the same circuit but an H618 | 3.3 V through 10k; HPD 3.21 V | No HDMI detection or damaged pins. Ours gives them less voltage and less current than R2 |
 
 TV-out (1d) is not used, and its supply is inside its limits since U10.
+
+## 9. Signal links and supply on the 1.0 mm board
+**Calculated, not measured.** For stackup JLC06101H-1080B (1.0 mm) only. Copper: a copy of a routed base layout (`base_d26b`) with both cores set to 0.3 mm. **The run on the final copper replaces these figures.** Limits come from the standards and data sheets named. Allwinner publishes no drive strength, edge, pad capacitance or package data for these pins, so those are assumed and no row can be better than OPEN.
+
+| Link | Limit (source) | Calculated | Assumed | Basis | Result |
+|---|---|---|---|---|---|
+| **DRAM at 480 MHz** (DDR3-960), CL7 or CL8 with CWL6 | Setup and hold of the memory (D). At tCK 1.875 to below 2.5 ns D allows only CL7 or CL8 with CWL6 | Time left for the SoC, least of setup and hold: read 86 ps, write 91 ps, commands 112 ps. **Write has no eye with 60 Ohm drive and 114 ps edges**, if only the capacitors on the board join GND and +1V35 | SoC drive 30 or 60 Ohm, edge 114 or 400 ps, its termination and package, 100 ps skew between its outputs. Noise of many lines switching is left out | A | **OPEN.** Condition: the SoC must not drive with 60 Ohm and fast edges together. Memory test, BRINGUP.md section 5 |
+| **HDMI 720p60, 1080p60** | Eye mask TP1, HDMI 1.3a | 98 mV or more over the mask; skew in a pair at most 3 ps of 101 ps allowed at 1080p60 | Drive, edge, pad capacitance. Connector and coupling between pairs are left out | A | **OPEN**, positive in every assumed case |
+| **HDMI 2160p30** | the same | -6 to +156 mV over the mask. Below 0 only without termination in the SoC | the same | A | **OPEN, not promised** |
+| **HDMI 2160p60** | The 1.3a mask, used beyond its range: HDMI 2.0 text not at hand | HTX1 is 9 mV under the mask in every assumed case; return loss 7.4 to 7.8 dB | the same | A | **Not supported** |
+| **USB 2.0 high speed, sending** | Template 1 at the connector (U 7.1.2.2) | Over the mask at worst: USB0 5 mV, USB1 21 mV, USB2 30 mV, USB3 29 mV | Edge 300 or 500 ps, SoC capacitance 1 to 10 pF | A | **OPEN**, positive in every assumed case |
+| **USB 2.0 high speed, receiving** | 150 mV at the ball: template 6, a recommendation (U 7.1.2.2). The compulsory template 4 applies at the connector. The squelch lifts at 100 to 150 mV | **135 to 137 mV at worst, under the 150 mV**, on all four ports; 154 to 155 mV at best. Starts from the least eye of template 4, 150 mV at the connector | SoC capacitance 1 to 10 pF | A | **OPEN: under the recommended value in the worst case** |
+| **USB 2.0 high speed, impedance from the connector** | Outside 70 to 110 Ohm for at most 800 ps at once (U 7.1.6.2) | With 1 pF in the SoC every port keeps it. With 10 pF: USB2 742 ps, USB3 732 ps, **USB0 1006 ps, USB1 879 ps** | SoC capacitance. The 70 to 110 Ohm and the 800 ps are compulsory; only "at most 10 pF" is a recommendation | A | USB2, USB3: **OPEN**, inside in both cases. USB0, USB1: **OPEN. With the present 3.5 pF ESD part USB0 fails from 5 pF in the SoC (830 ps; 762 at 4 pF), USB1 from 7 pF (801 ps; 762 at 6 pF)**. An ESD part of at most 1.0 pF from each line to GND keeps it (781 ps) |
+| **Wi-Fi antenna** (Johanson) | Return loss at least 6.0 dB, 2400 to 2480 MHz (checklist R9.10) | 6.5 dB at worst at the radio; feed loss 0.40 dB. Two matching parts chosen after a measurement: 14.9 dB or more | The antenna on our ground is as good as on the maker's board (J: 6 dB at least) | A | **R9, first board** |
+| **Supply at the SoC and memory** | Ripple of G p9; memory current steps of D | **+1V8 was not calculated**: this base has no copper from U2.15 to U1.F18, and a missing result counts as a fail. No other rail is outside its limit for certain. VCC_IO is exactly at its step (0.20 of 0.2 A). For AVCC a full 0.1 A step in 100 ns is not covered: 0.05 A is | Loop of the regulators, capacitors at the makers' typical curves | A | **OPEN; +1V8 missing** |
+
+Scripts: `ddr_eye.py --clock 480 --return both`, `pair_link.py hdmi` and `usb`, `antenna_link.py`, `pdn.py`, all in `tools/rescope/`. The DRAM row includes one GND via more than the base, at (144.80, 110.05).
+
+## 10. Bending of the 1.0 mm board
+**Our plate model, not measured.** `tools/rescope/plate.py` on layout D (h4): a plain plate of 65 x 30 mm held under the four screw heads, without parts. Strain on the surface at the lands of U1 or UD1, whichever is larger, in microstrain, from copper at half of each layer to bare laminate.
+
+**The yardstick is weak.** sqrt(2.35 / thickness) x (1900 - 300 log10(strain rate)) comes from an excerpt of a page of HBK that names IPC/JEDEC-9704, a secondary source. We have not read the standard, and its Rev A is said to set no pass or fail values.
+For 1.0 mm it gives about **1550 at 1000 microstrain/s, 1230 at 5000 and 1090 at 10 000**. Pressing by hand is taken as 1000 to 5000, assumed. For 1.6 mm: 1220, 965 and 855.
+
+| Case | 1.6 mm | 1.0 mm | Against the yardstick, 1.0 mm | Result |
+|---|---|---|---|---|
+| Plug pushed in straight: HDMI1 44 N (assumed), TYPEC1 and TYPEC2 20 N | 176 at most | 404 at most | far under | **OPEN**, no published limit |
+| HAT pressed on or pulled off, 52 N (40 contacts at 1.3 N), screws only | 541 to 724 | **1252 to 1889** | **about at the line to over it** | **Not allowed**: README asks for a spacer |
+| The same, 80 N (2.0 N, highest figure found for a contact), screws only | 832 to 1114 | **1925 to 2906** | **over at every speed** | **Not allowed** |
+| 52 N, one point held under the middle of the header | 262 to 351 | 606 to 915 | under | **OPEN** |
+| 80 N, one point held under the middle of the header | 403 to 540 | 933 to 1408 | under at 1000/s, bare laminate over at 5000/s | **OPEN** |
+| 80 N, stiff spacer under the middle 16 mm of the header | 133 to 179 | 309 to 466 | far under. A soft spacer lies between this row and the two above | **OPEN** |
+| Plug in TYPEC2 bent up or down with 0.75 Nm (USB Type-C R2.5, 3.8.1.7) | **1408 to 1886** | **3259 to 4919** | **over, and over at 1.6 mm too** | **A cost of the thinner board**: README asks to relieve the cables |
+| The same at HDMI1 (moment taken from USB) | 900 to 1205 | 2083 to 3145 | over; at 1.6 mm it is at the line | the same |
+| The same at TYPEC1 | 642 to 859 | 1485 to 2241 | over at 5000/s; at 1.6 mm at most at the line | the same |
+
+- The same force strains the 1.0 mm board 2.3 to 2.6 times as much. The yardstick rises by 1.27 only.
+- Only bending up and down is calculated, not a sideways moment. Real corners of a BGA see more than the mean of a 1 mm cell; the parts on the board make it stiffer.
+- **Spacer:** 16 x 6 mm, the middle 16 mm of the header row, from the board edge inwards. On the back of h4 the parts beside it, on the SoC's side, are CP7 (0.4 mm away), RS4 (1.1 mm) and CD10 (1.9 mm), and at its two ends R19 and RC3 (0.6 mm). Only the header's legs are inside. Check it again on the final layout.

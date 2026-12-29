@@ -10,7 +10,8 @@ from rescope import make_critical
 ROOT = make_critical.ROOT
 SPEC = yaml.safe_load((ROOT / "rea/spec.yaml").read_text())
 # Centres and turns the enclosure and the ten-layer board used, mm from the top left corner of the outline, all on top.
-FIXED = {"TYPEC1": (11.4, 3.68, 180), "TYPEC2": (23.59, 3.68, 180), "HDMI1": (47.5, 4.1, 180), "TF1": (56.19, 16.15, 90),
+# TYPEC1: 0.31 mm west of the Pi Zero place since 28 Dec, so that two plugs fit (12.50 mm between the ports, docs/STATE.md)
+FIXED = {"TYPEC1": (11.09, 3.68, 180), "TYPEC2": (23.59, 3.68, 180), "HDMI1": (47.5, 4.1, 180), "TF1": (56.19, 16.15, 90),
          "DP40": (32.5, 26.49, 180), "J1": (2.96, 15.0, -90)}
 
 

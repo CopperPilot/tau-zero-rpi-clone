@@ -492,7 +492,7 @@
       (pin passive line
         (at -12.7 -5.08 0)
         (length 5.08)
-        (name "PC16"
+        (name "PC1"
           (effects
             (font (size 1.0 1.0))
           )

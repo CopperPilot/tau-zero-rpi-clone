@@ -173,7 +173,7 @@ Nothing here is accepted. Boards: D `base_d24` (472bb860, refused for another re
 | Dip when the radio starts to send, 0.32 A (CYW43438 p79) | 16 | Load transient plot, p6: 89 mV for 0.2 to 2.0 A, read from the picture to about 5 mV. 89 x 0.32 / 1.8. It includes the load regulation of this step |
 | Load regulation for the other 0.42 A | 4 | Same plot: the output settles about 8 mV lower at 2.0 A than at 0.2 A, 0.47 % of 1.8 V. 0.47 % x 0.42 / 1.8 x 3.3 V = 3.6 |
 | Ripple, low side | 2 | 0.84 A peak to peak (TABLES 1b) at 1 MHz (p4, typical) into 54 uF: 1.9 mV peak to peak, 1 mV below the middle, without ESR; rounded up |
-| **Sum, at least** | **22** | |
+| **Sum, at least** | **22** | A second reading of the plot in review gives a dip of 83 mV and 9 mV at 2.0 A: 21 mV |
 
 - **It is a lower bound.** The plot is a typical curve at 1.8 V out. The sheet's circuit (figure 1) has 2 x 22 uF and 22 pF across the upper feedback resistor. **We have no such capacitor across R40**, and at 3.3 V the feedback pin sees 1.8 times less of an error. If the dip grows by that ratio it is 29 mV and the sum 35 mV.
 - **Total tolerance of U3:** the table of the sheet gives no load or line regulation. The only tolerance is VREF 0.588 to 0.612 V, +/-2 %, at 25 C without a stated load (p4). The 3.246 V at which our drop calculation starts already has all of it and the resistors, 72 mV below the nominal 3.318 V. Whether it includes the load is not said, so the 4 mV above are counted again.
@@ -209,6 +209,14 @@ the supply via of its 3.3 V capacitors and 1.8 to 8.9 mm of copper, so the 3.46 
 +1V35_VCC_DRAM (2.2 to about 0.9 mm, estimated). That needs the DC margins of the DRAM calculated first. **Until then the finding stands.**
 
 **4. C43: its vias are solved in the copper,** moved by 0.17 mm. Supply via 0.66 mm, GND 0.17 mm, limit 0.7. The missing local route from C43 to U1.D7 is the same matter as C12 and gets one row with it.
+
+### Length of the antenna feed: no draft
+
+UW1.2 to R10.1 stays at most 20.51 mm (`tools/test_orientation_6l.py`), the length of the old layout, from no source. D has 20.80 mm on `d68_1_e71`.
+
+- **Loss** (`tools/rescope/feed_loss.py`): 0.0205 dB/mm nominal, 0.0241 at worst, with Df 0.019 of 1080 prepreg (Nan Ya NP-155FTL/FR/FB sheet, July 2022, p6; JLCPCB names NP-155F). D's feed loses 0.43 to 0.50 dB, 0.007 dB more than 20.51 mm.
+- **B14, 41 mm for 1.0 dB, was refused in review.** No source gives a loss that is allowed. The "0~2 dBi peak gain" of the AP6212 sheet says which antenna to choose, and the 1.0 dBi of ANT1 is typical on the maker's own board.
+- Left: 0.29 mm less track, or a decision of the owner on the 0.007 dB.
 
 **Not drafts, but corrections:**
 - **Feedback inputs of U2** (`tools/rescope/sense.py`): the demand for a short track from pins 1, 16 and 4 to the inductors is gone. Guide s2.11 warns of that place. New errors: open, wrong net, two joints, a joint nearer to the inductor than to a capacitor. A joint that is not at the load is a note with the voltage budgets that hold it. **D: U2.4 fails**, it sits in the pour of LP3.2, 0.68 mm from the inductor and 2.85 mm from CP15. U2.1 and U2.16 pass as notes.
