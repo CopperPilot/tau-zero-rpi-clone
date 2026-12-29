@@ -339,3 +339,13 @@ R40 and R41 stay at 45.3k and 10k. Only the calculation changes, no part and no 
 - **Stricter: U3 needs 86 % efficiency at 0.74 A, not 85 %.** At 3.401 V the 0.17 A of the 3.3 V pins lose 0.4415 W at 85 %, 0.3 mW over what 170 C/W allow at 50 C air. Typical is 94 %.
 - **Least copper a layout must keep, held by tests:** at most **61.6 mV** from the plug to U8.10 and back at 5.1 V (`test_rail_case_6l.py`; g1 56.0 mV, 5.6 left), and at most **6.1 mV** from U3 to UW1.9 and back in the load case of the board, or the
   30 mV reserve of the radio is gone (`test_board_current.py`; g1 6.2 mV, so 0.1 mV too much). No allowance was widened.
+
+## CS20, 1 nF at LRADC, 29 Dec 2026 (only with a layout that has it in place)
+| Part | Change | LCSC |
+|---|---|---|
+| CS20 | new, 1 nF 25 V X7R 0201 from LRADC (U1.L18) to GND | C272854, already on the BOM as CP13. JLC assembly stock 154940, LCSC 148700, 0.003 USD |
+
+- **Why:** the H616 hardware design guide V1.0 s1.3.2 (PDF p8) draws 1 nF at KEYADC against bouncing keys. We had none.
+- **Settling:** with the 10 % upper tolerance and 47k in the ladder on the accessory board (our assumption) a key step is within 1/4 LSB in about 0.3 ms, one clock of the ADC is 0.5 ms at the fastest rate.
+- **Place:** on D at (146.03, 103.15), bottom side, found by its layout agent: 3.33 mm from the ball in a straight line, 8.04 mm along the copper. The guide gives no distance and the part works at a few kHz, so `control_paths.py` asks only that it is joined. GND by its own via.
+- **Nothing else changes:** no other part, no other net. The boards need a sync, and fail `control_paths.py` until they have the part.

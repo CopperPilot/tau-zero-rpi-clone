@@ -32,7 +32,7 @@ def test_six_rows_that_the_table_can_take(report, tmp_path, capsys):
 
 
 @pytest.mark.parametrize("row, where, name, key, value", [
-    ("C1", "routes", "U1.G17-RH6.1", "mm", None), ("C1", "nets", "DP40.3", "pf", 15.1), ("C1", "tracks", "LRADC", "mm", 95.1), ("C2", "routes", "RS1.1-CS3.1", "mm", 30.9),
+    ("C1", "routes", "U1.G17-RH6.1", "mm", None), ("C1", "nets", "DP40.3", "pf", 15.1), ("C1", "tracks", "LRADC", "mm", 95.1), ("C1", "routes", "U1.L18-J1.14", "mm", None), ("C2", "routes", "RS1.1-CS3.1", "mm", 30.9),
     ("C3", "clocks", "U1.K1-TF1.5", "mm", 50.9), ("C3", "tracks", "SDC0_CMD", "mm", 51.), ("C4", "routes", "U1.A6-R33.2", "mm", 7.7),
     *(("C3", "routes", leg, "mm", mm) for leg in ("TF1.7-U1.J3", "TF1.8-U1.J2", "TF1.1-U1.L3", "TF1.2-U1.L2", "U61.1-R38.2") for mm in (60., None)),
     ("C3", "nets", "U1.J3", "pf", 24.1), ("C4", "tracks", "Net-(U1B-PG0)", "mm", 7.7),

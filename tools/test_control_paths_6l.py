@@ -17,8 +17,8 @@ def test_controls_survive_refill_and_have_explicit_copper_paths():
     # Five of them were supply ends of pull-ups: joined is all they need, and they are among the connections as before.
     assert len(report["routes"]) == len(ROUTES) + len(SIGNAL_PATHS) == 119
     assert len(FEEDS) == 5
-    assert sum(map(len, CONTACTS.values())) == 92
-    assert len(report["refill"]["connections"]) == 119 + 5 + 92
+    assert sum(map(len, CONTACTS.values())) == 94
+    assert len(report["refill"]["connections"]) == 119 + 5 + 94
     assert {"U1.C5-UW1.14", "U1.B7-UW1.15"} <= report["routes"].keys()
     assert {"U1.A6-R33.2", "R33.1-UW1.17", "U1.A8-UW1.13",
             "U1.C7-UW1.16", "U1.C6-UW1.18"} <= report["routes"].keys()
@@ -42,7 +42,7 @@ def test_controls_survive_refill_and_have_explicit_copper_paths():
     assert {("U2.15", "RS7.1"), ("U2.15", "RP5.1"), ("U2.15", "RP7.1"), ("RS9.1", "U2.12")} <= set(pairs)
     assert {("U8.6", "U9.B1"), ("U9.B2", "J1.1"), ("U9.B2", "J1.12"), ("U9.B2", "J1.23"), ("L2.2", "J1.9")} <= set(pairs)
     assert {("U1.A16", "SW1.1"), ("U1.B17", "SW2.1"), ("U6.7", "CE1.1")} <= set(pairs)
-    for start, end, budget in [("U1.L18", "ED17.2", OUTLINE_MM), ("U1.L18", "J1.14", OUTLINE_MM),
+    for start, end, budget in [("U1.L18", "ED17.2", OUTLINE_MM), ("U1.L18", "J1.14", OUTLINE_MM), ("U1.G17", "RH6.1", OUTLINE_MM),
                                ("ED17.2", "J1.14", 11.), ("U6.1", "RE1.1", 9.)]:
         assert (start, end) in pairs
         path = report["routes"][start + "-" + end]
@@ -83,7 +83,7 @@ def copper(**tracks):
         nets = [group.get(a, {a}), group.get(b, {b})]
         both = nets[0] | nets[1]
         group.update(dict.fromkeys(both, both))
-    pins = {pin: min(both) for pin, both in group.items()}
+    pins = {pin: min(both) for pin, both in group.items()} | {"RH6.2": "HDMI_CEC"}
     net = {**{pins[p]: 1. for p in pins}, **{pins[p.replace("_", ".")]: mm for p, mm in tracks.items()}}
     return SimpleNamespace(tracks=[SimpleNamespace(net=n, a=(0., 0.), b=(mm, 0.)) for n, mm in net.items()], vias=[]), pins
 
@@ -274,3 +274,41 @@ def test_no_pair_joins_two_nets_and_a_pin_swap_is_an_error(monkeypatch):
     monkeypatch.setattr(cp, "ROUTES", [*ROUTES, ("U1.H3", "J1.16", OUTLINE_MM)])
     with pytest.raises(ValueError, match="1 pairs on two nets. U1.H3 is on .*, J1.16 on "):
         inspect()
+
+
+def test_lradc_and_hcec_are_held_by_capacitance_and_a_guard_length():
+    import pytest
+    from rescope import control_paths as cp
+
+    # 0.5 ms / (47k x ln 256) = 1918 pF, less 1.1 nF, 100 pF and 5.8 pF. A 100k ladder has no room beside the 1 nF within one clock
+    assert NET_PF["U1.L18"] == pytest.approx(712.7, abs=.5) and cp.lradc_pf(ohm=100e3) < 0
+    assert NET_PF["U1.G17"] == pytest.approx(72.2)
+    # Both end at 95 mm, whatever the capacitance would allow
+    for pin in ("U1.L18", "U1.G17"):
+        name, most = pin.replace(".", "_"), NET_PF[pin]
+        board, pins = copper(**{name: 94.9})
+        assert not failed(track_totals(board, pins)) and not failed(capacitance(board, pins))
+        board, pins = copper(**{name: 95.1})
+        assert failed(track_totals(board, pins)) == [pins[pin]]
+        for mm, wrong in ((most / .2 - 1, []), (most / .2 + 1, [pin])):
+            board, pins = copper(**{name: mm})
+            assert failed(capacitance(board, pins)) == wrong
+    # The line behind RH6 belongs to the same device
+    board, pins = copper(U1_G17=100.)
+    board.tracks.append(SimpleNamespace(net="HDMI_CEC", a=(0., 0.), b=(270., 0.)))
+    assert failed(capacitance(board, pins)) == ["U1.G17"]
+    assert {(a, b): mm for a, b, mm in ROUTES}["U1.G17", "RH6.1"] == OUTLINE_MM == 95 and cp.SIGNAL_PATHS["U1.L18", "J1.14"] == 95
+    assert NET_PF["DP40.5"] == 15 and {(a, b): mm for a, b, mm in ROUTES}["U1.G4", "DP40.5"] == OUTLINE_MM
+
+
+def test_cs20_must_be_joined_to_lradc():
+    """1 nF at KEYADC as the guide draws it. It names no distance, so none is asked: only the net and the joint."""
+    from rescope import control_paths as cp
+
+    assert CONTACTS["U1.L18"] == ["CS20.1"] and "CS20.2" in CONTACTS["U1.K14"]
+    assert ("U1.L18", "CS20.1") not in cp.SIGNAL_PATHS and not any("CS20.1" in caps for _, caps in cp.NEAR.values())
+    pairs = [(a, b) for a, b, _ in ROUTES] + list(SIGNAL_PATHS) + FEEDS + [(a, b) for a, ends in CONTACTS.items() for b in ends]
+    pins = {pad: "LRADC" if pad in ("U1.L18", "CS20.1", "ED17.2", "J1.14") else "N" for pair in pairs for pad in pair}
+    assert crossed(pins) == {}
+    assert list(crossed(pins | {"CS20.1": "GND"})) == ["U1.L18-CS20.1"]
+    assert list(crossed({k: v for k, v in pins.items() if k != "CS20.1"})) == ["U1.L18-CS20.1"]

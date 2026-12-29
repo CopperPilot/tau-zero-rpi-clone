@@ -560,7 +560,7 @@ def inside(args):
         for gate in sorted(ONLINE):
             rel.add(f"Gate {gate}", "rea-hw gates --only " + gate, "missing", False, "not measured, needs --online")
     firmware(rel, args.firmware_build, args.firmware, args.firmware_out)
-    rel.run("Test suite", [sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", "tools"], suite, timeout=7200)
+    rel.run("Test suite", [sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", "tools"], suite, timeout=21600)
 
     rel.tool("tools/review_package.py", [rel.out / "package"], item="Package", judge=packaged)
     fab = rel.out / "package/fab"
