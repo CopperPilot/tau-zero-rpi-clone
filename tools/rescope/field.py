@@ -418,7 +418,7 @@ def main():
     others = {f"sink {s:.0f} C/W": Field(grid, bodies, middle, sink=s) for s in SINKS} | {
         "closed case": Field(grid, bodies, middle, case=True), "fan": Field(grid, bodies, middle, sink=SINKS[1], fan=FAN)}
     parts = "U1", "UD1", "U2", "U3", "U8", "UW1"
-    print("| Condition | Heat | Air | U1 junction | " + " | ".join(parts[1:]) + " | Board, mean / highest | U1, sink 126 / 24 C/W | Sink 24 C/W and fan 2 m/s, U1 / UD1 / U2 / U3 / UW1 | U1 / UD1, closed case | From idle to 70 C |\n|"
+    print("| Condition | Heat | Air | U1 junction | " + " | ".join(parts[1:]) + " | Board, mean / highest | U1, sink 126 / 24 C/W | Sink 24 C/W and fan 2 m/s, U1 / UD1 / U2 / U3 / UW1 / U8 | U1 / UD1, closed case | From idle to 70 C |\n|"
           + "---|" * (len(parts) + 8))
     over = []
     for air in (25, 40):
@@ -435,7 +435,7 @@ def main():
             print(f"| {name} | {sum(watts.values()):.2f} W | {air} C | **{value['U1'][1]:.0f}** ({value['U1'][0]:.0f} to {value['U1'][2]:.0f}) | "
                   + " | ".join(f"{value[r][1]:.0f} ({value[r][0]:.0f} to {value[r][2]:.0f})" for r in parts[1:])
                   + " | {:.0f} / {:.0f} C | ".format(*fields["middle"].board(t["middle"])) + " / ".join(f"{f.of(f.steady(watts, air), 'U1'):.0f}" for f in sinks)
-                  + " C | " + " / ".join(f"{blown.of(windy, r):.0f}" for r in ("U1", "UD1", "U2", "U3", "UW1")) + f" C | {shut.of(inside, 'U1'):.0f} / {shut.of(inside, 'UD1'):.0f} C | "
+                  + " C | " + " / ".join(f"{blown.of(windy, r):.0f}" for r in ("U1", "UD1", "U2", "U3", "UW1", "U8")) + f" C | {shut.of(inside, 'U1'):.0f} / {shut.of(inside, 'UD1'):.0f} C | "
                   + ("never" if None in wait else "at once" if not any(wait) else f"{min(wait):.0f} to {math.ceil(max(wait)):.0f} s") + " |", flush=True)
             if high := [f"{r} {v[1]:.0f} ({v[0]:.0f} to {v[2]:.0f}), limit {LIMIT[r]}" for r, v in value.items() if v[2] > LIMIT[r]]:
                 over.append(f"{name}, {air} C air, in C: " + "; ".join(high))
