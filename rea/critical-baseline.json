@@ -3704,15 +3704,15 @@
  },
  "land_part.ED11": {
   "value": [
-   "ST USBLC6-2P6",
-   "C15999"
+   "Semtech RClamp0502A on the ST SOT-666 land",
+   "C117562"
   ],
   "sense": "equal"
  },
  "land_part.ED12": {
   "value": [
-   "ST USBLC6-2P6",
-   "C15999"
+   "Semtech RClamp0502A on the ST SOT-666 land",
+   "C117562"
   ],
   "sense": "equal"
  },
@@ -5323,9 +5323,9 @@
  },
  "body.ED11": {
   "value": [
-   "C15999",
+   "C117562",
    [
-    1.3,
+    1.25,
     1.7
    ],
    null,
@@ -5335,9 +5335,9 @@
  },
  "body.ED12": {
   "value": [
-   "C15999",
+   "C117562",
    [
-    1.3,
+    1.25,
     1.7
    ],
    null,
@@ -6857,7 +6857,7 @@
   "sense": "equal"
  },
  "clock.model": {
-  "value": "2effdb46b00edc88",
+  "value": "6d534840270610aa",
   "sense": "equal"
  },
  "rf.isolation_mm": {
@@ -7080,15 +7080,15 @@
  },
  "pins.ED11": {
   "value": [
-   "C15999",
-   "dc66a585d396cf16"
+   "C117562",
+   "7be3ce038b9c7cbf"
   ],
   "sense": "equal"
  },
  "pins.ED12": {
   "value": [
-   "C15999",
-   "dc66a585d396cf16"
+   "C117562",
+   "7be3ce038b9c7cbf"
   ],
   "sense": "equal"
  },
@@ -9062,5 +9062,17 @@
  "dc_drop.VCC_DRAM U1.L9.available_mV": {
   "value": 33.0,
   "sense": "max"
+ },
+ "bodies.C117562.ED11.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "bodies.C117562.ED12.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "lands.Semtech RClamp0502A on the ST SOT-666 land": {
+  "value": "8725ff50d7353a9d",
+  "sense": "equal"
  }
 }

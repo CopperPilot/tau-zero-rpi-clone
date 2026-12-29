@@ -23,4 +23,6 @@ The best angle is the one of the rule for all 22 placements. TF1 is C114218; the
 ## Check of the method on other parts
 64 placements of 32 more parts with a direction, on both layouts, most of them with a mark that the preview shows: U1, UD1, UW1, U61, U10, U8, ED9, ED10, ED15, ED17, ED7, U2, Q2, Q4, Q5, U3, ED11, ED12, U4, U9, U5, U6, U7, D17, CP26, D1, D2, J1, Y3, XS1, YW1, ANT1. **For all of them the best angle is the one of the rule**, 0.43 mm off at most, where the library uses other pad sizes than ours. U10 (C2870458) shows by itself the extra quarter turn that the preview had shown (`BOTTOM_TURN`): M bottom K 90 fits at 0, D bottom K 0 fits at 90, 0.000 mm off, 1.66 mm at the next best.
 
+**C117562** (RClamp0502A, ED11 and ED12 since 29 Dec, both layouts): the best angle is 270 - K, a quarter turn more than C15999 before it. 0.056 mm off, the other three angles 1.33 mm or more. No preview picture yet.
+
 **On the release board** the angles are checked again in JLCPCB's preview. A changed part number needs a new comparison.
