@@ -403,18 +403,18 @@
       "spacing_class": "0402"
     },
     "C40": {
-      "lcsc": "C96446",
+      "lcsc": "C86295",
+      "minimum_gap_mm": 0.2,
       "size_mm": [
         1.6,
         0.8
       ],
       "max_size_mm": [
         1.8,
-        1
+        1.0
       ],
-      "minimum_gap_mm": 0.2,
-      "source": "Samsung CL10A106MA8NRN section B",
-      "spacing_class": "0603"
+      "spacing_class": "0603",
+      "source": "Samsung MLCC catalogue, structure and dimensions, 0603: 1.60 x 0.80 mm. +/-0.20 mm counted, as for C96446"
     },
     "C42": {
       "lcsc": "C85923",
@@ -5042,7 +5042,6 @@
       },
       "bottom_refs": "any",
       "parts": {
-        "C40": "C96446",
         "C44": "C96446",
         "C5": "C96446"
       }
