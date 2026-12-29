@@ -68,11 +68,11 @@ RAILS = {
                  step=(.1, "bound", "whole 1.8 V maximum, G p9"), dc_A=.1),
     "VCC_IO": dict(net="+3V3_VCC_IO", volt=3.3, ripple_pp=125, low=3.201 - 2.97, low_src="3.3 V -3 % (X p12) to 2.97 V (H p35)", source="U2.12", sense="U2.12", load="U1",
                    step=(.2, "bound", "whole 3.3 V IO maximum, G p9"), dc_A=.2),
-    "+3V3 radio": dict(net="+3V3", volt=3.3, ripple_pp=125, low=3.246 - 3.2, low_src="3.246 V (1d) to 3.2 V of the CYW43438", source="L2.2", sense="R40.1", load="UW1.9",
+    "+3V3 radio": dict(net="+3V3", volt=3.3, ripple_pp=125, low=3.236 - 3.2, low_src="3.236 V (R40, R41 over 60 K) to 3.2 V of the CYW43438", source="L2.2", sense="R40.1", load="UW1.9",
                        step=(.32, "published", "Wi-Fi sending, C p79"), dc_A=.32, crossover=(80e3, 130e3)),
     "VCC_PG": dict(net="+3V3", volt=3.3, ripple_pp=125, low=3.236 - 2.97, low_src="3.236 V (R40, R41 over 60 K) to 2.97 V (H p35)", source="L2.2", sense="R40.1", load="U1.D7",
                    step=(.012, "bound", "SDIO at 50 MHz: 5 lines at 25 MHz and the clock, 20 pF each, 3.4 V. Mean current, not that of one edge"), dc_A=.012, crossover=(80e3, 130e3)),
-    "+3V3 SD card": dict(net="+3V3", volt=3.3, ripple_pp=125, low=3.246 - 2.7, low_src="3.246 V (1d) to 2.7 V (SD)", source="L2.2", sense="R40.1", load="TF1.4",
+    "+3V3 SD card": dict(net="+3V3", volt=3.3, ripple_pp=125, low=3.236 - 2.7, low_src="3.236 V (R40, R41 over 60 K) to 2.7 V (SD)", source="L2.2", sense="R40.1", load="TF1.4",
                          step=(.2, "published", "largest current of the SD high speed mode"), dc_A=.2, crossover=(80e3, 130e3)),
 }
 # SY8089 p6: 89 mV at 1.8 A with 2 x 22 uF at 1.8 V, about 27 uF left at bias: 1/(2 pi f C) = 49 mOhm, f = 120 kHz. AXP313A and TLV767 publish nothing.
