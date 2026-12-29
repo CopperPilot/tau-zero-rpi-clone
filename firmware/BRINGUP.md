@@ -48,7 +48,7 @@ stop (remove power) at the first "stop" condition.
 | 2a | +5V1 (buck-boost U8, feeds the switches U4 for USB1, U5 for HDMI and U9 for the 5 V pins of J1 and the header). ACC_5V behind U9 follows it (C52.1, C3.1) | C46.1, C47.1 or CC7.1, no test point | 4.95 to 5.20 V with no load, comes up by itself with +5V | above 5.25 V: do not connect a USB device or a display. 0 V: check U8.1 (EN), 1.35 V at 5.0 V in |
 | 3 | +1V35_VCC_DRAM | **TP6**; CP15.1 (B, 136.2, 100.5); LP3.2 (F, 135.6, 97.9) | PMIC factory value, about 0.9 V expected before U-Boot's SPL runs; 0.8 to 1.45 V is safe (sources: `docs/fab/electrical/DCDC3.md`) | **above 1.45 V**, or above 1.575 V in any case |
 | 4 | +3V3_VCC_IO (DLDO1) | **TP4**; CP3.1 (B, 131.4, 98.4) | 3.3 V +/-3 % | 0 V (this rail also enables the +3V3 buck) or above 3.45 V |
-| 5 | +3V3 (SY8089 buck U3) | **TP3**; L2.2 (B, 164.8, 95.2) | 3.32 V nominal, 3.25 to 3.39 V (R40 45.3k, R41 10k, 0.6 V +/-2 % reference) | above 3.45 V |
+| 5 | +3V3 (SY8089 buck U3) | **TP3**; L2.2 (B, 164.8, 95.2) | 3.32 V nominal, 3.24 to 3.40 V (R40 45.3k, R41 10k, 0.6 V +/-2 % reference, 60 K, bias current) | above 3.45 V |
 | 6 | +1V8 (ALDO1) | **TP5**; CP2.1 (B, 130.4, 100.5) | 1.8 V +/-3 % | above 1.9 V |
 | 6a | +1V8_AVCC (LDO U10, from +5V, enabled by +1V8) | C57.1 or C56.1, no test point | 1.782 to 1.818 V, about 1 ms after +1V8. Scope it with +1V8, +0V9_VDD_SYS (TP8) and AP_RESET_N (step 10): it must be up before VDD_SYS starts and at least 8 ms before reset ends | above 1.836 V, or under 1.764 V with +5V and +1V8 present |
 | 6b | +1V8 and +1V8_AVCC with +5V on and the PMIC off (before it starts, or after a power-off if +3V3_VCC_IO is then at 0 V). First without, then with a running HDMI display | TP5; C57.1 or C56.1 | +1V8 under 0.1 V (R56 10k against the pull-up in U10), AVCC 0 V | +1V8 above 0.4 V, or any voltage on AVCC. With the display only: note both values, the display feeds +1V8 through U1 |
@@ -155,6 +155,27 @@ distribution must not replace it with its own kernel, which would lack the HDMI 
 
 ## 5. DRAM test
 
+**Order of trial.** All DRAM settings are calculated. **None of them has ever run on hardware**, the 480 MHz patch included. Start with the first line. Go on to the next one only as the
+last column says.
+
+| Trial | Build | Setting | When |
+|---|---|---|---|
+| 1 | `./build.sh` (`DRAM=480-cl8`, the recorded image) | 480 MHz, CL8/CWL6, patch 0002 | First board, first start. This is the setting the board is designed for |
+| 2 | `CONFIG_DRAM_CLK=504` in `u-boot/configs/tau-zero_defconfig`, then `./build.sh` | 504 MHz, CL8/CWL6, patch 0002 | To find a fault: if trial 1 does not start or has errors. It is inside the DRAM data sheet and uses the PHY setting of the other H616 boards, see "Not known" below |
+| 3 | `DRAM=648-cl9 ./build.sh` | 648 MHz, CL9/CWL7 (`TPR2=0x100`, a boot0 setting) | (a) To see the margin: only after trial 1 has **passed the memory test below**. (b) To find a fault: if trials 1 and 2 do not start |
+| 4 | `DRAM=648-cl13 SKIP_PIN_CHECK=1 ./build.sh` | 648 MHz, CL13/CWL9 (the U-Boot default, image of 28 December) | Only if 1 to 3 all fail to start, to find the fault. **The DRAM data sheet does not allow this pair at 648 MHz**, so both checks refuse the image. Never ship it |
+
+- Why 480 MHz: designed for 480 MHz; calculated, assuming slow output edges of the H616, which are unpublished.
+- CL9/CWL7 is allowed only above 533 and up to 667 MHz (Samsung K4B4G1646E Rev 1.1 p47), so 600, 624 and 648 MHz are the clocks for trial 3. At 648 MHz tAA is 13.89 ns: under 13.91 ns, so it uses the
+  down binning to 13.125 ns, which the sheet names for DDR3L-1333 (p4 note 3). With 600 MHz (15.0 ns) it does not.
+- Not known at 480 MHz: at 500 MHz and below the driver sets the H616 PHY differently (0x4800144 bit 7 on, 0x480014c = 0x20). No H616 board in U-Boot runs that slowly. 504 MHz is the
+  lowest step without it. If trial 1 fails and trial 2 passes, this is the first suspect. 504 MHz costs about 50 ps of each bit, 25 ps on either side.
+- **Memory test that decides:** `mtest` of step 1, then `memtester 400M 20` under all loads with **0 errors**, twice: once **cold** (board off for 1 h at room temperature, started within 1 min) and once **warm** (after
+  30 min under all loads; write down `/sys/class/thermal/thermal_zone*/temp` and the case of UD1, which must stay under 95 C). Room at 20 to 30 C. On at least two boards. Our choice, no document gives a length.
+- **Only after that pass may the clock go up**: 600 MHz (`DRAM=648-cl9` with `CONFIG_DRAM_CLK=600`), the same test, then 648 MHz, the same test. One failed bit ends it: back to the last clock that passed. A pass at room temperature says nothing
+  about 40 C air: the released setting stays 480 MHz until the owner decides.
+- Each start prints `DRAM: 512 MiB`; `tests/check_built_limits.py` shows clock, CL and CWL of an image. `md.l 0x47fb0dc 2` and `md.l 0x4800014 1` in U-Boot show them on the board: 19400004 00080000 and 00000008.
+
 1. Smoke test from U-Boot: BL31 sits at the start of DRAM (0x40000000, 256 KiB, `SUNXI_BL31_IN_DRAM`), U-Boot is
    loaded at 0x4a000000 and relocates near the top, so keep both out of the test window:
    `mtest 0x41000000 0x5c000000 0 5` (start, end, pattern, iterations; see `help mtest`; ~448 MiB).
@@ -181,19 +202,18 @@ distribution must not replace it with its own kernel, which would lack the HDMI 
    configuration the Kononenko reference board runs. Each step retries five times. If a step still fails in every rank/width
    combination, SPL prints `DRAM:This DRAM setup is currently not supported.` and resets or hangs. Address and command delays are not trained by any setting.
    Tuning knobs, in this order (source `arch/arm/mach-sunxi/dram_sun50i_h616.c`):
-   - Lower `CONFIG_DRAM_CLK` first (648, then 480; multiples of 24 MHz) to separate timing from signal integrity.
+   - `CONFIG_DRAM_CLK` between 408 and 528 (multiples of 24 MHz) with CL8/CWL6 separates timing from signal integrity. Under 401 and over 533 MHz the option is not available: other latencies are needed there.
    - ODT and drive: `DX_ODT` 0x03030303, `DX_DRI` 0x0e0e0e0e and `CA_DRI` 0x1c12 are still the Chameleon's. The alternative is the
      Orange Pi Zero 2 / Kononenko set, `DX_ODT` 0x08080808 and `CA_DRI` 0x0e0e. Our DDR copper is copied from the Kononenko
      board, so try that set early if training fails or memtester reports errors.
    - `TPR6` 0x33808080 (same value in both references).
    - Rail: 1360 mV or 1500 mV (DCDC3).
-5. Settings in this build: DDR3 mode (`SUNXI_DRAM_H616_DDR3_1333`), 648 MHz = DDR3-1296 (the 4 Gb Samsung DDR3L bin is
-   rated well above that), PHY address map 0 (H616/H618), single rank, x16, A15 not connected on the DRAM (M7 is NC on the
+5. Settings in this build: DDR3 mode (`SUNXI_DRAM_H616_DDR3_1333`), 480 MHz = DDR3-960 with CL8/CWL6 (`SUNXI_DRAM_H616_DDR3_CL8`, our patch), PHY address map 0 (H616/H618), single rank, x16, A15 not connected on the DRAM (M7 is NC on the
    4 Gb die; the trace to U1 U18 is a reserved option for an 8 Gb part).
    The H616 to DRAM wiring is checked ball by ball against a working reference design by `check_pins.py`.
 
 Refresh: U-Boot is patched (`u-boot/patches`) to refresh every 3.9 us instead of 7.8 us, because DDR3L needs that from 85 to 95 C case temperature
-and nothing holds the case under 85 C. Refresh then takes 9.1 % of the time instead of 4.5 % (calculated at 648 MHz), so a bandwidth test reads up to about 5 % lower.
+and nothing holds the case under 85 C. Refresh then takes 9.1 % of the time instead of 4.5 % (calculated), so a bandwidth test reads up to about 5 % lower.
 Refresh is also on while the DRAM is trained, so it runs twice as often there: no effect expected, untested.
 
 ## 6. Wi-Fi and Bluetooth (AP6212)
@@ -225,13 +245,18 @@ Software checks:
 
 - **U-Boot shows nothing on HDMI.** U-Boot v2026.10 has no H616 display driver (its display driver knows A64, H3 and H5). A dark screen until Linux starts is
   normal, so use the UART to follow SPL and U-Boot.
-- **Linux v7.4 alone has no H616 HDMI either.** The image carries 17 patches by the author of the Allwinner display driver: 7 are in mainline Linux for v7.5, 10 come from his
-  branch for submission and are not merged yet. Commits and licence: `linux/patches/series`.
+- **Linux v7.4 alone has no H616 HDMI either.** The image carries 18 patches, 17 by the author of the Allwinner display driver: 7 are in mainline Linux for v7.5, 10 come from his
+  branch for submission and are not merged yet. The last one is ours (highest pixel clock, next lines). Commits and licence: `linux/patches/series`.
 - What to expect, if the drivers work on this board: soon after U-Boot starts Linux, four penguins and the kernel text, then the `tau-check` report and a shell (USB keyboard on TYPEC2).
 - Not in the image: sound over HDMI (no driver for the H616 audio hub in v7.4 or in these patches), 3D (GPU off, section 9), hardware video scaling of odd sizes.
-- `boot.cmd` sets 1080p60 (148.5 MHz) with `video=HDMI-A-1:1920x1080@60`. Without it a 4K display would ask for 594 MHz, for which the lines of this board are not checked.
+- `boot.cmd` sets 1080p60 (148.5 MHz) with `video=HDMI-A-1:1920x1080@60`. This is only the first mode of the console.
+- **Highest pixel clock: 148.5 MHz** (patch 0018). A faster mode is not in `.../modes`, and a program that asks for one gets an error. To try 2160p30, add
+  `sun8i_drm_hdmi.max_clock=297000` to `bootargs` in `boot.cmd` and make `boot.scr` again (`build.sh` does), or type it at the U-Boot prompt. `cat /sys/module/sun8i_drm_hdmi/parameters/max_clock` shows
+  the limit. The board is designed for 1080p60: 2160p30 may work and is not promised, 2160p60 is not supported.
   If the picture flickers or stays dark, try `1280x720@60` (74.25 MHz) there.
-- `tau-check` or `cat /sys/class/drm/card*-HDMI-A-1/status`: `connected` proves HPD, a list in `.../modes` proves DDC (Q4/Q5), a picture proves the TMDS lanes. No card at all:
+- **A small picture (1024x768 or less) means: check DDC.** If Linux cannot read the display's data (EDID), it makes 1920x1080@60 by a formula with 172.8 MHz. That is over the limit, so it takes
+  a small standard mode instead.
+- `tau-check` or `cat /sys/class/drm/card*-HDMI-A-1/status`: `connected` proves HPD, a file `.../edid` that is not empty (`wc -c`) proves DDC (Q4/Q5; a list in `.../modes` alone does not), a picture proves the TMDS lanes. No card at all:
   `dmesg | grep -iE 'sun4i|hdmi|mixer|tcon'`, `cat /sys/kernel/debug/devices_deferred`.
 
 Electrical checks need no driver:
@@ -408,10 +433,10 @@ TABLES section 8 row 16. TABLES section 8 row 20. Waiver 17 is checked here too 
 - **Pass, current:** under **2.29 A** at each of the three.
 - **Pass, voltage:** TP2 at least **4.64 V** (4.845 V at the plug), **4.77 V** (5.0 V), **4.90 V** (5.1 V). J1 pin 1 (or C51.1) at least **4.75 V**.
 - **Pass, heat:** U2 case plus (40 C - air) at most **105 C**. U8 case plus (50 C - air) at most **120 C**.
-- **Pass, efficiency:** PMIC and U3 together at least **77 %**, U3 alone at least **85 %**.
+- **Pass, efficiency:** PMIC and U3 together at least **77 %**, U3 alone at least **86 %**.
 - **Stop:** 2.29 A, 105 C at U2, 120 C at U8, or a voltage under its limit. Lower the accessory budget in README and below before anybody uses the board.
-- **Stop, efficiency:** under 77 % together: at the full load that we planned the input would pass the lowest limit of U6. Lower the budget or the CPU clock cap, also if the current above has passed. Under 85 % for U3: lower the 0.17 A of the 3.3 V pins in README and below. No order of more boards before.
-- **Source:** current: lowest limit of U6, 2.299 A (E p9, p30). +5V: waiver 10. J1: USB 2.0 7.2.1. U2: 125 C (X p16) less 12.32 C/W (X p10) x 1.6 W. U8: 125 C (K p5) less 5 C for the junction and the thermocouple. 77 %: `docs/fab/electrical/STARTUP.md`, 5.77 W of load at 4.845 V; at 76 % U6 limits. 85 % at 0.74 A: heat of U3, TABLES section 1a. The outputs of the two PMIC regulators for 3.3 and 1.8 V are not measured, so the true efficiency is higher than the reading, by about 4 points at the planned 0.3 W. That is meant to cover the error of the method, about 3 points (estimate). The method is our choice.
+- **Stop, efficiency:** under 77 % together: at the full load that we planned the input would pass the lowest limit of U6. Lower the budget or the CPU clock cap, also if the current above has passed. Under 86 % for U3: lower the 0.17 A of the 3.3 V pins in README and below. No order of more boards before.
+- **Source:** current: lowest limit of U6, 2.299 A (E p9, p30). +5V: waiver 10. J1: USB 2.0 7.2.1. U2: 125 C (X p16) less 12.32 C/W (X p10) x 1.6 W. U8: 125 C (K p5) less 5 C for the junction and the thermocouple. 77 %: `docs/fab/electrical/STARTUP.md`, 5.77 W of load at 4.845 V; at 76 % U6 limits. 86 % at 0.74 A and 3.40 V: heat of U3, TABLES section 1a. The outputs of the two PMIC regulators for 3.3 and 1.8 V are not measured, so the true efficiency is higher than the reading, by about 4 points at the planned 0.3 W. That is meant to cover the error of the method, about 3 points (estimate). The method is our choice.
 
 ### 11.12 Start and load step of VDD_SYS with C54
 
@@ -443,11 +468,11 @@ For the drafts B1a, B1b and V1 to V4 in `docs/fab/COMMON_ROWS.md`, if they are a
   - DC: under all loads, the average over 1 s. Read DDR_VREF and +1V35 (TP6) **at the same time** with the two meters, first at CD14 (ball H1), then at CD15 (ball M8). Divide the pairs, because +1V35 moves with the load. Before that both meters on TP6 must agree within 1 mV.
   - Noise floor: tip and ground both on the GND pad of the capacitor, AC coupled, full bandwidth, all loads, highest and lowest value held for 10 minutes. It must stay under 4 mV on either side, otherwise use a better probe.
   - Noise: the same settings, the same load and again 10 minutes, tip on the DDR_VREF pad. Floor and noise at CD14, then both at CD15, with `memtester 400M` running all the time. Do not use TP9, it hangs on a thin track of its own.
-  - Memory: at 648 MHz, once cold and once after 30 minutes under all loads: `mtest` of section 5 step 1, then `memtester 400M 20` under all loads.
+  - Memory: at 480 MHz, the clock of the recorded image, once cold and once after 30 minutes under all loads: `mtest` of section 5 step 1, then `memtester 400M 20` under all loads.
 - **Pass, DC:** VREF is **0.490 to 0.510** of +1V35 at both capacitors, 0.662 to 0.688 V at 1.35 V. This is tighter than the 3 % of section 1 step 9.
 - **Pass, noise:** highest and lowest value each at most **1.0 %** of +1V35 from the average, **13.5 mV** at 1.35 V, floor included.
 - **Pass, memory:** **0 errors** in both runs.
-- **Stop:** any memory error, noise over the limit, or a VREF average outside 0.490 to 0.510 of +1V35. For the average check RD2, RD3 and leakage at CD14 and CD15 first. Do not order more boards. Repeat at 480 MHz (section 5 step 4) to see whether it depends on the clock. A lower clock is no pass: the drafts then go back to the owner.
+- **Stop:** any memory error, noise over the limit, or a VREF average outside 0.490 to 0.510 of +1V35. For the average check RD2, RD3 and leakage at CD14 and CD15 first. Do not order more boards. Repeat at 408 MHz (section 5 step 4) to see whether it depends on the clock. A lower clock is no pass: the drafts then go back to the owner.
 - **Source:** Samsung K4B4G1646E Rev 1.1, Table 7 p11 (commands) and Table 9 p12 (data), note 3 of each (0.49 to 0.51 VDD, peak noise at most +/-1 % VDD) and section 8.2 p13 (average over about 1 s). The floor of 4 mV, 1 mV between the meters, the 10 minutes and the 20 rounds are our choice. The balls themselves cannot be reached, so the noise at the ball can be higher.
 
 ### 11.15 3.3 V at the header under its whole budget
@@ -531,13 +556,13 @@ Tabs 25 and 26 are GND.
   |---|---|---|
   | 1 A on TYPEC2, at most 0.5 A | 5.7 W | 5.045 V through U8 at 90 % |
   | 1 A on the 5 V pins of J1 and DP40 (pins 2 and 4), at most 0.52 A for both together at any plug voltage | 5.7 W | the same |
-  | 1 A on a 3.3 V pin of J1 or DP40 | 4.3 W | up to 3.39 V through U3 at 80 % |
+  | 1 A on a 3.3 V pin of J1 or DP40 | 4.3 W | up to 3.40 V through U3 at 80 % |
 
   Examples: 0.5 A on TYPEC2 is 2.85 W, so nothing else at 4.845 V. 0.1 A on TYPEC2, 0.28 A from the 5 V pins of J1 or DP40 and 0.17 A from 3.3 V pins are 2.9 W: allowed.
   0.5 A on TYPEC2 and 0.1 A from a 3.3 V pin are 3.3 W: only with 5.1 V at the plug.
 - **Nothing on the board enforces this budget.** Above it U6 may reach its limit (2.30 to 2.96 A, by part). It then holds the current, +5V falls, U6 heats up,
   switches off and tries again after about 0.1 s (TI SLVSFC9C). The whole board loses power and resets, and a write to the SD card may be lost.
-- **3.3 V pins of J1 and DP40 together: at most 0.17 A (0.73 W).** The heat of U3 sets this: 170 C/W and 125 C (Silergy p2) in 50 C air allow 0.441 W of loss, at 85 % efficiency 2.50 W out or 0.74 A, and the board itself
+- **3.3 V pins of J1 and DP40 together: at most 0.17 A (0.73 W).** The heat of U3 sets this: 170 C/W and 125 C (Silergy p2) in 50 C air allow 0.441 W of loss, at 86 % efficiency 2.71 W out or 0.79 A, at 85 % just under 0.74 A, and the board itself
   takes 0.57 A. The typical efficiency is 94 %. Nothing enforces the limit, these pins have no switch. **A short on one of them turns U3 off for good** (SY8089, latch-off under 40 % of the output, Silergy p7): Wi-Fi, SD card, flash and the TYPEC2 control lose their supply, a write to the SD card may be lost.
   Remove the short and pull the plug at TYPEC1; SW1 does not bring U3 back. An overload that is no short is not stopped either: U3 can give over 3.5 A (p4), the contact J1.9 carries 0.4 A. The earlier limit of 0.67 A held only up to 47 C. Numbers: `docs/fab/electrical/TABLES.md` section 1a.
   Calculated with `tools/rescope/five_volt.py` not measured. The margin to the lowest eFuse limit is 0.024 A at the worst row, 5.1 V, and 0.012 A there if U8 regulates 1.6 % high, 0.007 A at 2.0 %.

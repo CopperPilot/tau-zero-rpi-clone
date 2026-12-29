@@ -1,12 +1,13 @@
 # H616 HDMI output for Linux v7.4: display engine 3.3, TCON TOP, TCON TV and the HDMI PHY.
-# Author of every patch: Jernej Skrabec, author of the DE2/DE3 driver and its reviewer in the MAINTAINERS file of Linux.
+# Author of 0001 to 0017: Jernej Skrabec, author of the DE2/DE3 driver and its reviewer in the MAINTAINERS file of Linux.
 # Licence: that of the files they change (GPL-2.0-or-later or GPL-2.0-only drivers; GPL-2.0-only OR BSD-2-Clause bindings; GPL-2.0+ OR MIT dtsi).
-# The files are unchanged "git format-patch" output of the commits below. build.sh applies them in this order with "git apply", no fuzz.
+# These 17 files are unchanged "git format-patch" output of the commits below. build.sh applies them in this order with "git apply", no fuzz.
 #
 # 0001-0007  upstream: https://github.com/torvalds/linux, merged after v7.4 (for v7.5). Signed off by Chen-Yu Tsai, who committed them.
 # 0008-0017  not upstream yet: https://github.com/jernejsk/linux-1 branch h616-display-v1, the author's branch for submission, head
 #            e7aca4b22147e23b72064ba745d1008b327ec641 on linux-next 20261124. The head commit itself (other vendors' boards) is left out;
 #            linux/dts/ does the same for this board. Replace them with the upstream commits when these are merged.
+# 0018       our own, for this board only: highest pixel clock 148.5 MHz. Never run on hardware.
 #
 # file                                                       origin commit
 0001-drm-sun4i-Add-support-for-DE33-CSC.patch                torvalds ea008133ef8078934a0dc2924a8263d645f0ee1c
@@ -26,3 +27,4 @@
 0015-drm-sun4i-Add-support-for-H616-HDMI-PHY.patch           jernejsk ed1cd355ac0a1ae6ef1276adfc2f5b5657a8f3a2
 0016-drm-sun4i-Add-compatible-for-H616-display-engine.patch  jernejsk 50b02d5bde2aeae3edeac4820d42caaa39b38983
 0017-arm64-dts-allwinner-h616-Add-display-pipeline.patch     jernejsk c194786587baac11aafa90c761ffd231e5298b8c
+0018-tau-zero-dw-hdmi-limit-pixel-clock.patch                 own

@@ -65,7 +65,7 @@ Per net the reference is longer at <3w on every one of our five: A12 19.040, A11
 
 ## 3. Clock and timing budget
 
-- Clock: our defconfig uses 648 MHz (tCK 1543 ps, UI 772 ps). DDR3-1333 is 667 MHz (UI 750). The reference ran 720 MHz (UI 694).
+- Clock: our defconfig used 648 MHz at the time of this report (tCK 1543 ps, UI 772 ps); since 29 December 480 MHz (2083 ps, 1042 ps). DDR3-1333 is 667 MHz (UI 750). The reference ran 720 MHz (UI 694).
 - **Superseded by [TIMING.md](TIMING.md), which uses the data sheet of the fitted part.** At the time of this report the K4B4G1646E PDF could not be downloaded. Values are from a sibling Samsung part, K4B2G1646F, same JEDEC DDR3L speed bin: 1333 tDS(AC135) 45, tDH(DC90) 75, tDQSQ 125, tIS(AC160) 80, tIH(DC90) 150, tDQSS +-0.25 tCK. **Check against the K4B4G1646E sheet before sign-off.**
 
 | Budget | 667 MHz | 720 MHz | Copper mismatch, board A |
