@@ -14,12 +14,12 @@ T = `python -m pytest tools/...`, G = gate in `release.py`.
 | R1.03 | T `test_process_6l.py::test_nominal_hole_to_trace_clearance` | drill on B.Cu to a WL line, pad to UART5_TX_PH2, more |
 | R1.03, R8.02 | T `test_limits_6l.py::test_process_of_this_board`, `process_checks.py` | 1 drill circles cross individual top SMD land edges |
 | R1.03, R8.02 | T `test_power_6l.py::test_bore_edges_on_both_faces_and_via_pair_spacing`, `test_process_6l.py::test_ddr_fill_after_refill` | 3 nominal via land pairs below 0.10 mm including 3 on one net |
-| R1.02 | T `test_process_6l.py::test_jlc_process_and_array_escape` | FAIL not in PASS, WARN, the U1.L14 bore |
+| R1.02 | T `test_process_6l.py::test_jlc_process_and_array_escape` | board.routability FAIL, the U1.L14 bore again |
 | R3.03 | T `test_fitted_parts_6l.py::test_fitted_pin_and_land_tables` | 3 front copper features inside package exclusion, TF1 area side_middle |
-| R4.01 | T `test_power_6l.py::test_power_contacts_and_efuse`, `local_power.py` | status FAIL |
+| R4.01 | T `test_power_6l.py::test_power_contacts_and_efuse`, `local_power.py` | U7.3 to RP4.2 3.56 mm, 2 allowed; no local track U8.10 to C48.1, U8.6 to C47.1 and C49.1 (U2.1 to LP2.2 is no longer asked for) |
 | R4.06 | T `test_fitted_parts_6l.py::test_cc_diodes_and_ground_returns` | 9 signal vias to a CC clamp, 2 allowed; 146.6 mm to the load |
 | R4.07 | G board.decoupling | supply vias: none joined at CP10, CS12, CS13, CS18, CS19; CC6 2.00, CC1 1.78, C43 0.82 mm of 0.7 (`cap_vias.py` on base_d24) |
-| R4.09 | `rail_case.py`, radio reserve | 27.9 mV of 30 at UW1.9 |
+| R4.09 | `make_critical.py`, radio reserve | 27.9 mV of 30 at UW1.9 (base_d24, not run 1) |
 | R5.01 | T `test_control_paths_6l.py::test_controls_survive_refill_...`, `control_paths.py` | HSCL 166.7 and 138.2 mm of 95; whole SD clock 50.97 of 50.8 |
 | R5.01 | T `test_cec_6l.py` | HDMI1.14 to ED7.4 25.56 mm, 22 allowed |
 | R5.01 | T `test_rf_6l.py::test_local_bypass_and_phy_land_escapes` | CS9.1 gap 0.0948 mm, 0.10 needed |
@@ -28,7 +28,7 @@ T = `python -m pytest tools/...`, G = gate in `release.py`.
 | R6.03 | T `test_dram_clock_6l.py`, `ddr_limits.py`, G board.ddr | DDR_DM1 2 vias, DDR_DQ10 0; DDR_DQ4 over joined antipads at (155.36, 106.03) |
 | R6.03 | T `test_bus.py`, `vref_space.py`, `command_space.py` | pours at DDR_DQ12, DQ14, A3, USB0_DP, HTX0. DDR_VREF 0.159 mm to GND. DDR_RAS_N 0.100 mm to DDR_CAS_N |
 | R6.04 | T `test_usb_6l.py::test_usb_c_physical_paths_and_sections` | longest gap 0.337 mm, 0.1 allowed |
-| R6.06 | T `test_reference.py::test_actual_clock_reference_away_from_vias`, G board.high_speed | +1V8_AVCC fill on F.Cu 0.2255 mm from USB0, 0.300 needed, at (160.7, 98.85) |
+| R6.06 | T `test_reference.py::test_actual_clock_reference_away_from_vias`, G board.high_speed | +1V8_AVCC fill on F.Cu 0.2255 mm from a controlled track (name cut off in the log), 0.3000 needed, at (160.7, 98.85) |
 | R6.07 | T `test_orientation_6l.py::test_fixed_antenna_window_...` | U2 LX3 0.173 mm beside the feed, 0.26 held. Its length: see "To decide" |
 | R6.12 | 3D check | no model on LP1 to LP3, L2, L3, U8, U10, ED20 to ED27: update these footprints from the library |
 | R6.15, R8.09 | T `test_orientation_6l.py::test_board_level_pin_one_marks` | ED12: dot 3.15 mm from pin 1. U4: 2.12 mm, nearest to C1. Same on base_d24 |
