@@ -16,20 +16,19 @@ class Multigrid:
     def __init__(self, a, least=20000):
         self.levels, seed = [], np.random.default_rng(0)
         while a.shape[0] > least:
-            m, into = a, np.arange(a.shape[0])
-            for _ in range(2):          # each node joins its strongest neighbour. A little noise keeps equal neighbours from forming long chains
-                pull = m.tocoo()
-                on = pull.row != pull.col
-                row, col, w = pull.row[on], pull.col[on], -pull.data[on]
-                noise = seed.random(m.shape[0])
-                w = w * (1 + .3 * noise[row] * noise[col])
-                best = np.zeros(m.shape[0])
-                np.maximum.at(best, row, w)
-                top = w >= best[row]
-                count, join = connected_components(coo_matrix((np.ones(top.sum()), (row[top], col[top])), shape=m.shape), directed=False)
-                p = csr_matrix((np.ones(len(join)), join, np.arange(len(join) + 1)), shape=(len(join), count))
-                m, into = (p.T.tocsr() @ (m @ p)).tocsr(), join[into]
-            self.levels.append((a, .6 / a.diagonal(), into))
+            # Each node joins its strongest neighbour. A little noise keeps equal neighbours from forming long chains
+            pull = a.tocoo()
+            on = pull.row != pull.col
+            row, col, w = pull.row[on], pull.col[on], -pull.data[on]
+            noise = seed.random(a.shape[0])
+            w = w * (1 + .3 * noise[row] * noise[col])
+            best = np.zeros(a.shape[0])
+            np.maximum.at(best, row, w)
+            top = w >= best[row]
+            count, into = connected_components(coo_matrix((np.ones(top.sum()), (row[top], col[top])), shape=a.shape), directed=False)
+            p = csr_matrix((np.ones(len(into)), into, np.arange(len(into) + 1)), shape=(len(into), count))
+            m = (p.T.tocsr() @ (a @ p)).tocsr()
+            self.levels.append((a, .8 / a.diagonal(), into))
             if m.shape[0] > .8 * a.shape[0]:
                 raise ValueError("the grid does not coarsen")
             a = m
@@ -40,12 +39,9 @@ class Multigrid:
             return self.last.solve(b)
         a, step, into = self.levels[k]
         x = step * b
-        x += step * (b - a @ x)
         rest = np.bincount(into, b - a @ x)
         x += self.inner(rest, k + 1)[into]
-        for _ in range(2):
-            x += step * (b - a @ x)
-        return x
+        return x + step * (b - a @ x)
 
     def inner(self, b, k):
         """Two steps of conjugate gradients on a coarse level."""
@@ -64,9 +60,12 @@ class Multigrid:
         size = d @ w - cross ** 2 / one
         return (two / one - cross * last / (one * size)) * c + last / size * d
 
-    def solve(self, b, tol=1e-7, steps=400):
+    def solve(self, b, start=None, tol=1e-6, steps=400):
         a = self.levels[0][0] if self.levels else self.a
-        x, rest, p = np.zeros(len(b)), b.copy(), None
+        x, p = np.zeros(len(b)) if start is None else start.copy(), None
+        rest = b - a @ x
+        if np.linalg.norm(rest) < tol * np.linalg.norm(b):
+            return x
         for _ in range(steps):
             z = self.cycle(rest)
             if p is not None:
@@ -120,7 +119,7 @@ class Block:
         out = np.zeros(len(self.live))
         out[:self.size] += air * self.area.ravel()
         out[-self.size:] += air * self.area.ravel()
-        self.out = out[self.live]
+        self.out, self.last = out[self.live], None
         k = coo_matrix((-g, (new[a], new[b])), shape=(n, n)).tocsr()
         k = k + k.T
         self.solver = Multigrid((k + diags(self.out - np.asarray(k.sum(1)).ravel())).tocsr())
@@ -132,7 +131,7 @@ class Block:
             q[at * self.size:][:self.size] = watts.ravel()
         if q[~self.live].any():
             raise ValueError("heat outside the board")
-        x = self.solver.solve(q[self.live])
+        x = self.last = self.solver.solve(q[self.live], self.last)      # the last solution is a good start for a similar load
         if abs(self.out @ x / q.sum() - 1) > 1e-4:
             raise ValueError("heat balance failed")
         t = np.full(len(self.live), np.nan)

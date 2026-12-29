@@ -431,7 +431,7 @@ def test_two_heated_nets_above_each_other_are_not_read_too_low(tmp_path, capsys,
     segment = f'(segment (start 8 12) (end 32 12) (width {wide}) (layer "In1.Cu") (net 3))'
     path.write_text(first.replace('(net 2 "GND") (foot', f'(net 2 "GND") (net 3 "LOWER") {"".join(second)} {segment} (foot', 1))
     loads = {"one": {"RAIL": {"S1.1": -amps, "L1.1": amps}, "LOWER": {"S3.1": -2 ** .5 * amps, "L3.1": 2 ** .5 * amps}, "GND": {"L2.1": -(1 + 2 ** .5) * amps, "S2.1": (1 + 2 ** .5) * amps}}}
-    monkeypatch.setattr(necks, "LOOK", 100.)
+    monkeypatch.setattr(necks, "LOOK", 100.)     # the block must judge even when nothing is high on the mesh
     failed = necks.main(path, [], loads)
     out = capsys.readouterr().out
     k, ground = map(float, re.search(r"^\| RAIL \|.*? ([\d.]+) K \| ([\d.]+) K \|", out, re.M).groups())
