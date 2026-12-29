@@ -127,8 +127,8 @@ def main(pcb):
     cases += [(f"plug in {r} bent up or down, 0.75 Nm", free, tabs(r, 750)) for r in ("HDMI1", "TYPEC1", "TYPEC2")]
     for each in (1.3, 2.):
         cases += [(f"HAT pressed on or pulled off, {40 * each:g} N, {how}", plate, [(x, y, each) for x, y in pins])
-                  for how, plate in (("held by the screws only", free), ("one point held under the middle of the header", propped),
-                                    (f"stiff spacer under the middle {SPACER} mm of the header", carried))]
+                  for how, plate in (("held by the screws only", free), ("one point held at the middle of the header (pulling: held down by hand)", propped),
+                                    (f"stiff spacer under the middle {SPACER} mm of the header (pulling: held down by hand)", carried))]
     print(f"{Path(pcb).name}: {t:.3f} mm. **Our plate model, not measured.** Strain on the surface in microstrain, copper at half of each layer to bare laminate."
           + " Yardstick: " + ", ".join(f"{yardstick(t, r):.0f} at {r:g}/s" for r in RATES) + ".\n")
     print("| Case | U1 | UD1 | Board bends by, mm |\n|---|---|---|---|")
