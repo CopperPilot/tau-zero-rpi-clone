@@ -44,7 +44,7 @@ Everything else on the net is a capacitor.
 | U8.10 TPS63802, enable divider R52.1 | **4.33 V**: highest EN threshold 1.13 V through R52/R53 gives 4.32 V. Once running it stays on down to 3.94 V | 0.584 A out at 4.845 V at the plug, 0.691 A at 5.1 V. At 5 V out U8 gives about 2.9 A or more from 4.3 to 5.3 V in (typical curve) | TI SLVSEU9D p6, p22 Fig 10-2 |
 | ED11.5 USBLC6-2 | none, a clamp: 150 nA at 5.25 V | - | ST USBLC6-2, characteristics table |
 | TP2.1 | none, a test point | - | - |
-| Input current of the whole board | **4.634 V**: below it the board at its peak with HDMI and the 2.9 W budget takes more than 2.299 A | 2.27 A at 4.694 V | TI SLVSFC9C 6.5, five_volt.py |
+| Input current of the whole board | **4.634 V**: below it the board at its planned full load with HDMI and the 2.9 W budget takes more than 2.299 A | 2.27 A at 4.694 V | TI SLVSFC9C 6.5, five_volt.py |
 
 - The pins alone would allow 4.374 V: 4.33 V at U8 plus 44 mV, which 2.299 A lose in 19.2 mOhm of copper from U6 to the PMIC, the longest branch. But less voltage takes more current: at 4.374 V it would be 2.44 A. So the eFuse sets the floor.
 - **It depends on the budget, and so on the plug.** Each row keeps its rail above its own need:

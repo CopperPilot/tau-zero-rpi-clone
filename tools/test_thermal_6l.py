@@ -1,4 +1,6 @@
 """The thermal table of TABLES.md section 5 must follow from the model, and the cap in the model from the device tree."""
+import json
+import math
 from pathlib import Path
 import re
 import sys
@@ -24,8 +26,23 @@ def test_the_table_holds_the_model_numbers():
         for limit in (70, 105, 110):
             assert f"{thermal.soc_power(limit, air):.2f} W" in text, (air, limit)
         for name, sys_w in (("1008 MHz", 0), ("1008 MHz", thermal.SYS_GUIDE), ("480 MHz", 0), ("480 MHz", thermal.SYS_GUIDE)):
-            got = thermal.temperatures(thermal.CPU[name] + thermal.INTERFACE + sys_w, air)
-            assert f"{got[0]:.0f} / {got[1]:.0f} C" in text, (air, name, sys_w)
+            row, = re.findall(rf"^\| {name}, SYS {sys_w:g} W \| (.*) \|$", text, re.M)
+            for k, interface in enumerate((thermal.INTERFACE, thermal.INTERFACE_HIGH)):
+                got = thermal.temperatures(thermal.CPU[name] + interface + sys_w, air)
+                assert row.split(" | ")[2 * k + (air == 40)] == f"{got[0]:.0f} / {got[1]:.0f} C", (air, name, sys_w, interface)
+
+
+def test_the_planned_load_and_the_sum_of_the_maxima_are_two_rows(monkeypatch):
+    import five_volt
+    text = (ROOT / "docs/fab/electrical/TABLES.md").read_text()
+    text = text[text.index("### 1c."):text.index("### 1d.")]
+    parts = [float(w) for w in re.findall(r"^\| [^|]+ \| ([\d.]+) W \|", text[text.index("| Part of the 5.77 W"):], re.M)]
+    assert len(parts) == 5 and sum(parts) == pytest.approx(5.77, abs=.02) and five_volt.BOARD_W == pytest.approx(5.77 / .8)
+    assert "2.248 A at 4.845 V" in text and f"{five_volt.solve(4.845)['input_A']:.3f}" == "2.248"
+    planned, each = parts[3:], (1.36, 1.5)          # DRAM through a converter, IO and +1V8 through linear regulators at 5 V
+    watts = five_volt.BOARD_W + (each[0] - planned[0]) / .8 + each[1] - planned[1] / .8
+    monkeypatch.setattr(five_volt, "BOARD_W", watts)
+    assert f"{watts:.2f} W at +5V: " + ", ".join(f"{five_volt.solve(v)['input_A']:.2f} A at {v} V" for v in (4.845, 5.0, 5.1)) in text
 
 
 def test_the_measured_board_rows_follow_the_model():
@@ -62,10 +79,13 @@ def test_the_neck_table_names_what_is_over_the_limit_and_stays_open():
     text = (ROOT / "docs/fab/electrical/TABLES.md").read_text()
     text = text[text.index("### 5e."):text.index("## 6. Antenna")]
     rows = re.findall(r"^\| ([DM]) \| (\S+)[^|]* \| [\d.]+ A \| [\d.]+ mV \| ([\d.]+) K \| ([\d.]+) K \| \S+ at \([\d., ]+\) \|$", text, re.M)
-    assert len(rows) == 13 and all(float(r[2]) > 8 for r in rows)
+    assert len(rows) == 6 and all(float(r[2]) > 8 for r in rows)
     over = {(board, net) for board, net, rise, _ in rows if float(rise) > thermal.NECK_RISE}
-    assert {("D", "LX2"), ("D", "LX1"), ("D", "+5V"), ("M", "LX2")} <= over
-    assert "**LX2 on D is far over the limit: 79.8 K.**" in text and "**LX2 on M is over the limit: 15.5 K**" in text
+    assert over == {("D", "+5V")}
+    assert "**+5V on D is over the limit: 10.2 K**" in text and "**M passes with 0.3 K to spare at LX1**" in text
+    for net, (amps, _) in necks.LOADS.items():
+        name = net.removeprefix("+0V9_").replace("+1V35_VCC_DRAM", "+1V35")
+        assert re.search(rf"^\| {re.escape(name)}[^|]* \| \**{amps:.4g}(\.0)? A\** \|", text, re.M), net
     assert "0.23 W/(m K)" in text and necks.FR4 == .23e-3 and "2.23e-8" in text and necks.LORENZ_COPPER == 2.23e-8
     assert "**OPEN until" in text and "not the release board" in text and f"{thermal.BOARD_TO_AIR['high']:.0f} C/W" in text
 
@@ -114,7 +134,6 @@ ENDS = ("S.1", "L.1")
 
 def test_a_cooled_strip_follows_the_closed_solution():
     """Bar of width w, its two ends held, loss g per area: q / g (1 - cosh(x / a) / cosh(l / 2a)), a = sqrt(k t / g), q = rho I^2 / (w^2 t)."""
-    import math
     import numpy as np
     import shapely as sh
     from rea_hardware.gates import dc_drop
@@ -208,7 +227,6 @@ def ground_strip(to_air, second=()):
 
 def test_the_ground_warms_like_a_fin_heated_at_one_end():
     """k t w T'' = g T with the heat Q at x = 0: T = Q cosh(m (l - x)) / (k t w m sinh(m l)), less the mean Q / (g l). The heated end is 2 mm of the 60."""
-    import math
     import numpy as np
     to_air = 100.
     earth, rails, both = ground_strip(to_air)
@@ -244,15 +262,78 @@ def test_the_cases_hold_every_full_load_and_the_switch_nodes():
         assert max(rows["+3V3"].get(pin, 0) for rows in loads.values()) == necks.PINS_3V3_A
     assert "at most 0.17 A" in (ROOT / "README.md").read_text()
     assert top("Net-(U2-LX2)") == pytest.approx(1.65, abs=.02) and top("Net-(U3-LX)") > .7356 and top("Net-(U8-L1)") == pytest.approx(1.35, abs=.01)
-    assert top("+5V") == pytest.approx(2.299, abs=.001)
+    assert 2.299 < top("+5V") < 2.96     # over the lowest limit of U6, under its highest
     with pytest.raises(ValueError, match="no coil"):
         necks.switch_nodes({}, loads["all loads"])
+
+
+def below_table_1a(loads):
+    """Nets that no case loads as TABLES.md 1a does."""
+    text = (ROOT / "docs/fab/electrical/TABLES.md").read_text()
+    text = text[text.index("### 1a."):text.index("### 1b.")]
+    rows = {c[0]: c[1:] for c in (line.strip("| ").split(" | ") for line in text.splitlines() if line.startswith("| "))}
+    amps = lambda cell: float(re.search(r"([\d.]+) (m?)A\b", cell)[1]) / (1e3 if re.search(r"([\d.]+) (m?)A\b", cell)[2] else 1)  # noqa: E731
+    want = {"+0V9_VDD_CPU": amps(rows["VDD_CPU"][2]) * 1008 / 1512, "+0V9_VDD_SYS": amps(rows["VDD_SYS, GPU off"][1]), "+1V35_VCC_DRAM": amps(rows["DRAM rail"][2]),
+            "+1V8": amps(rows["1.8 V rail"][2]), "+1V8_AVCC": amps(rows["AVCC regulator, new"][2]), "+3V3_VCC_IO": amps(rows["3.3 V IO rail"][2]),
+            "+3V3": float(re.search(r"= ([\d.]+) A", rows["+3V3, on-board load"][2])[1]) - .005, "+5V1": .583, "ACC_5V": .52}
+    assert (want["+0V9_VDD_SYS"], want["+1V35_VCC_DRAM"], want["+3V3_VCC_IO"], want["+1V8"]) == (1.5, 1., .2, .1)
+    return {net for net, i in want.items() if max(-min(rows[net].values()) for rows in loads.values()) < i - 1e-9}
+
+
+def test_no_load_of_critical_json_is_under_table_1a():
+    """Found in review: SYS at 1.10 and DRAM at 0.70 A came from the ten-layer profile. For the voltage drops and for the heat."""
+    base = json.loads((ROOT / "rea/critical.json").read_text())["dc_drop"]["cases"][0]["currents_A"]
+    limits = json.loads((ROOT / "rea/critical-baseline.json").read_text())
+    ports = {"ACC_5V"}      # 0.52 A there is the case of j1_case.py
+    assert below_table_1a({"": base}) == ports and not below_table_1a(necks.cases())
+    assert all("TABLES.md 1a" in source for _, source in necks.LOADS.values())
+    for net, old in (("+0V9_VDD_SYS", 1.1), ("+1V35_VCC_DRAM", .7), ("+3V3_VCC_IO", .06), ("+1V8", .046)):
+        less = base | {net: {p: a * old / necks.LOADS[net][0] for p, a in base[net].items()}}
+        assert below_table_1a({"": less}) == ports | {net}
+        assert limits[f"dc_load.{net}"]["value"] == pytest.approx(2 * necks.LOADS[net][0])      # both ends, limits.py
+        with pytest.raises(ValueError, match="less than LOADS"):
+            necks.raised(less, base["+5V"])
+
+
+def test_the_loads_arrive_at_the_coils_the_inputs_and_the_ground():
+    loads = necks.cases()["all loads"]
+    base = json.loads((ROOT / "rea/critical.json").read_text())["dc_drop"]["cases"][0]["currents_A"]
+    assert -loads["Net-(U2-LX1)"]["U2.18"] == pytest.approx(1.5, abs=.01) and -loads["Net-(U2-LX3)"]["U2.3"] == pytest.approx(1., abs=.02)
+    assert {pin: loads["+5V"][pin] for pin in necks.INPUTS} == pytest.approx({"U2.17": .371, "U2.2": .34, "U2.20": .6375}, abs=.001)
+    more = loads["+5V"]["U6.6"] - base["+5V"]["U6.6"]
+    assert loads["GND"]["U2.21"] - base["GND"]["U2.21"] == pytest.approx(more) == base["GND"]["TYPEC1.A1B12"] - loads["GND"]["TYPEC1.A1B12"]
+
+
+def test_the_pulses_of_a_converter_heat_only_the_way_to_its_capacitors():
+    """20 mm of a 1 mm strip, two capacitors at 4 mm and 16 mm, the pin at 18 mm: the near one takes all of it, and the steady solution comes back."""
+    import shapely as sh
+    from rea_hardware.gates import dc_drop
+    mesh = dc_drop.Mesh()
+    spots = {"U6.6": .5, "C1.1": 4, "C2.1": 16, "U2.2": 18, "L.1": 19.5}
+    mesh.sheet("In4.Cu", sh.box(0, 0, 20, 1), .0152, {k: sh.box(x - .05, 0, x + .05, 1) for k, x in spots.items()}, .1)
+    rail = necks.Copper(mesh, everywhere(383e-6))
+    mesh.solve({"U6.6": -1., "L.1": 1.}, "U6.6", 85., 20., diagnose_island=True)
+    before, ties = rail.heat().sum(), list(mesh.ties)
+    rail.pulse({"U2.2": (.5, ("C1.1", "C2.1"))})
+    assert rail.heat().sum() - before == pytest.approx(.25 * necks.RHO * 1.9 / .0152, rel=1e-3) and mesh.ties == ties
+    rail.pulse({})
+    assert rail.heat().sum() == pytest.approx(before)
+
+
+def test_the_pulsed_pins_and_their_capacitors_are_those_of_the_schematic():
+    import make_critical
+    from rea_hardware.gates.sourcing import parse_value
+    design, rows = make_critical.Design(ROOT / f"hardware/{make_critical.STEM}.kicad_sch"), necks.cases()["all loads"]
+    for pin, (net, coil, share, caps) in necks.PULSES.items():
+        assert {design.net[p] for p in (pin, *caps)} == {net} and design.net[coil] in rows and 0 < share < 1
+        assert all(parse_value(design.value[c.split(".")[0]], "F") > 9.9e-6 for c in caps), pin
+    got = necks.pulses(rows, "+5V")
+    assert set(got) == {"U2.17", "U2.20", "U2.2", "U3.4"} and got["U2.17"][0] == pytest.approx(1.654 * math.sqrt(.2198 * .7802), rel=.01)
 
 
 def vdd_sys(tmp_path, without=()):
     """VDD_SYS of layout D, base_d17 (md5 19909486): all its copper and pads, nothing else of the board."""
     import gzip
-    import json
     from rea_hardware import routing
     from rea_hardware.gates import dc_drop
     path = tmp_path / "vdd_sys.kicad_pcb"
@@ -271,4 +352,4 @@ def test_fewer_vias_never_look_cooler(tmp_path):
     """Found in review: with five vias of VDD_SYS taken away the whole drop rose, but the drop reported for the neck fell from 3.7 to 0.4 mV."""
     whole, before = vdd_sys(tmp_path)
     less, after = vdd_sys(tmp_path, without=(6, 9, 13, 16, 21))
-    assert whole == pytest.approx(13.2, abs=.05) and less > whole and after >= before > .5
+    assert whole == pytest.approx(18.0, abs=.05) and less > whole and after >= before > .5

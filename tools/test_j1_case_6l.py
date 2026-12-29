@@ -104,7 +104,7 @@ def test_half_an_ohm_in_the_branch_of_u9_fails(tmp_path):
 
 def test_an_unmeasured_row_fails(tmp_path):
     """A return this thin makes the solver give up. No result is not a pass."""
-    result = strips(tmp_path, {"GND": .5})
+    result = strips(tmp_path, {"GND": .2})
     assert any("unstable" in f.message for f in result.findings) and not result.metrics["dc_drop"][j1_case.NAME]["budgets"]
     assert j1_case.verdict(result, profile()) == 1
     # Neither is a row that is missing without a finding.
