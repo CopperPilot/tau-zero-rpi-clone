@@ -20,7 +20,7 @@ RESET = ["U1.A16-RS1.1", "U1.A16-RS7.2", "RS1.1-CS3.1"]
 # limit, old, new, source, risk. The measured value goes between the last two
 ROWS = {
     "C1": (f"Static, slow and open-drain branches, OUTLINE_MM in tools/rescope/control_paths.py ({TEST})", "1.5 to 73 mm, lengths of board 84fc3205",
-           f"at most {cp.OUTLINE_MM:g} mm per branch and for all track of a net, our own cap, from no source. **New: copper on the net at most 15 to 200 pF** (NET_PF)",
+           f"at most {cp.OUTLINE_MM:g} mm per branch and for all track of a net, our own cap, from no source. LRADC and HCEC {cp.QUIET_MM:g} mm (QUIET_MM), our choice too. **New: copper on the net at most 15 to 146 pF, LRADC {cp.NET_PF['U1.L18']:.0f} pF** (NET_PF)",
            "The capacitance is what the sources ask for, not the length: table Sources in [BRANCHES.md](fab/electrical/BRANCHES.md)",
            "Slow edges. Measure PMIC I2C at 400 kHz first"),
     "C2": (f"Reset branches U1 to RS1, U1 to RS7 and RS1 to CS3 ({TEST})", "9, 4.5 and 1 mm", "37.4, 11.1 and 30.8 mm. U2 to RS1 stays 7 mm, CS3 to U1 8 mm",
@@ -52,7 +52,7 @@ def values(report):
 
     joined = {tuple(row["pads"]): row["connected"] for row in report["refill"]["connections"]}
     return {
-        "C1": held(cp.OUTLINE_MM),
+        "C1": held(cp.OUTLINE_MM) + held(cp.QUIET_MM),
         "C1 pF": load(False),
         "C2": [legs[name] for name in RESET],
         "C3 pF": load(True),

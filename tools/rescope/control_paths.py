@@ -4,7 +4,7 @@ from collections import Counter
 from hashlib import sha256
 from itertools import permutations
 import json
-from math import dist
+from math import dist, log
 from pathlib import Path
 
 from rea_hardware import rail_islands, route_paths, routing
@@ -75,6 +75,10 @@ UNUSED = {"U1.A19", "U1.A20", "U1.B19", "U1.B20", "U1.B21", "U1.G19", "U1.G20", 
 # Longest legs in mm, traversed barrels included. Until 29 Dec these were lengths of the 84fc3205 layout. Each now has a requirement, net by net in
 # docs/fab/electrical/BRANCHES.md. Changed ones are drafts there until docs/WAIVERS.md accepts them.
 OUTLINE_MM = 95.   # our own cap: 65 + 30 mm, two sides of the board, stops a detour. What the sources ask of these nets is NET_PF, and allows more
+# LRADC and HCEC are limited by their capacitance (NET_PF). This length only stops a detour and is our own choice, from no source.
+# Under it the copper has 24 pF at 0.2 pF/mm. If a quarter of that couples to one 3.3 V edge, 1 nF at the pin leaves 1 LSB (21 mV) of the LRADC
+QUIET_MM = 120.
+QUIET = {"U1.L18", "U1.G17"}
 STORAGE_MM = 50.8  # our own cap for SPI NOR, SD and SDIO, 2000 mil. The clock and data track of 50.8 mm take 0.7 ns of the 20 ns of H616 data sheet table 5-11
 SERIES_MM = 7.62   # Allwinner H616 Hardware Design Guide V1.0 s2.9: 300 mil from U1 to the resistor in a card clock
 SDIO_OFF_MM = 12.7 # data and CMD of the radio against its clock: 500 mil, the guide's figure for the card on the same controller. Aim 1.27 mm (s2.10)
@@ -84,7 +88,7 @@ THROUGH = {("U1.D1", "R38.2"): "U61.1", ("U1.F19", "RH13.2"): "Q4.1"}
 # REA v380 resolves the eFuse enable polygon lands. Keep all
 # three contacts on each flex signal in the refill and length checks.
 SIGNAL_PATHS = {
-    ("U1.L18", "ED17.2"): OUTLINE_MM, ("U1.L18", "J1.14"): OUTLINE_MM, ("ED17.2", "J1.14"): 11.,
+    ("U1.L18", "ED17.2"): QUIET_MM, ("U1.L18", "J1.14"): QUIET_MM, ("ED17.2", "J1.14"): 11.,
     ("U6.1", "RE1.1"): 9.,
 }
 ROUTES = [
@@ -100,7 +104,7 @@ ROUTES = [
     ("U1.F1", "R42.1", OUTLINE_MM), ("D2.2", "R7.2", OUTLINE_MM), ("U1.C18", "RP5.2", OUTLINE_MM), ("U1.C18", "U2.6", OUTLINE_MM),
     ("U1.B18", "U2.5", OUTLINE_MM), ("U1.B18", "RP7.2", OUTLINE_MM), ("U1.F19", "Q4.1", OUTLINE_MM), ("U1.F19", "RH13.2", OUTLINE_MM),
     ("Q4.1", "RH13.2", OUTLINE_MM), ("U1.G18", "RH15.1", OUTLINE_MM), ("U1.G18", "RH3.1", OUTLINE_MM), ("RH15.1", "RH3.1", OUTLINE_MM),
-    ("U1.G17", "RH6.1", OUTLINE_MM), ("U7.9", "Q2.1", OUTLINE_MM), ("Q2.1", "RP3.2", OUTLINE_MM), ("Q2.3", "U4.A1", OUTLINE_MM),
+    ("U1.G17", "RH6.1", QUIET_MM), ("U7.9", "Q2.1", OUTLINE_MM), ("Q2.1", "RP3.2", OUTLINE_MM), ("Q2.3", "U4.A1", OUTLINE_MM),
     ("Q2.3", "R44.1", OUTLINE_MM), ("R44.1", "U4.A1", OUTLINE_MM), ("TF1.9", "CC2.1", OUTLINE_MM), ("U2.14", "J1.18", OUTLINE_MM),
     ("U2.14", "ED17.1", OUTLINE_MM), ("U1.D16", "R8.2", OUTLINE_MM),
     ("R8.1", "DP40.8", OUTLINE_MM), ("U1.B17", "RS9.2", OUTLINE_MM), ("U1.B17", "TP1.1", OUTLINE_MM), ("RS9.2", "TP1.1", OUTLINE_MM),
@@ -133,6 +137,20 @@ ROUTES = [
 FEEDS = [("U1.D7", "R6.1"), ("R38.1", "U61.3"), ("RS7.1", "RP7.1"), ("RS9.1", "U1.E18"), ("RS9.1", "U2.12")]
 # Largest capacitance of all copper on a net, in pF: what the source allows on the line less the pins on it. BRANCHES.md has the sums.
 PF_PER_MM, PF_PER_VIA = .2, .5  # upper values for this stackup: 0.12 to 0.16 pF/mm at 50 to 37 ohm, 0.3 to 0.4 pF for a 0.3 mm via
+
+
+def lradc_pf(ohm=47e3, settle_s=.5e-3, bits=6, part_lsb=.25, filter_pf=1100., accessory_pf=100., pins_pf=5.8):
+    """Copper on LRADC, so that a key step settles to a quarter LSB within one 2 kHz clock (H616 data sheet table 5-6: 6 bits, 2 kHz).
+
+    47 kOhm is our assumption for the ladder on the accessory board: no maker publishes one, ours has none. The guide (V1.0 s1.3) puts 1 nF at the pin, 10 % more here.
+    100 pF for the cable and the accessory are assumed, 5.8 pF are U1 (table 5-3) and one line of ED17 (0.8 pF at most, RCLAMP0524P p2)."""
+    return settle_s / (ohm * log(2 ** bits / part_lsb)) * 1e12 - filter_pf - accessory_pf - pins_pf
+
+
+# 200 pF for the whole device (HDMI 1.3a, CEC line capacitance), less D17 (B5819WS, at most 120 pF at 4 V, sheet p1), one line of ED7 (at most 0.8), U1 (5)
+# and the contact of HDMI1 (2, assumed). D17 has more at a lower voltage, but 27 kOhm in series: at 100 kHz it then loads the line like 30 pF at most.
+CEC_PF = 200. - 120. - .8 - 5. - 2.
+TOGETHER = {"U1.G17": ["RH6.2"]}  # the other side of a series resistor that counts to the same device
 NET_PF = {
     **dict.fromkeys(["U1.K3", "U1.J3", "U1.J2", "U1.L3", "U1.L2", "RS4.1"], 24.),                            # SD card
     **dict.fromkeys(["U1.B5", "U1.B7", "U1.C5", "U1.C6", "U1.C7", "R33.1"], 30.),                            # SDIO
@@ -141,7 +159,7 @@ NET_PF = {
     # Header and J1, named by the contact, so a change of the U1 ball keeps the limit
     **dict.fromkeys([f"DP40.{n}" for n in (3, 5, 7, 8, 10, 11, 12, 13, 15, 16, 18, 19, 21, 22, 23, 24, 26, 27, 28, 29, 31, 32, 33, 35, 36, 37, 38, 40)], 15.),
     **dict.fromkeys(["J1.15", "J1.16", "J1.17", "U1.D16", "U1.D15"], 15.),
-    **dict.fromkeys(["U1.C18", "U1.B18"], 146.), "U1.F19": 100., "U1.G17": 200.,                             # PMIC I2C, DDC behind Q4, CEC
+    **dict.fromkeys(["U1.C18", "U1.B18"], 146.), "U1.F19": 100., "U1.G17": CEC_PF, "U1.L18": lradc_pf(),      # PMIC I2C, DDC behind Q4, CEC, LRADC
 }
 # Nets with a clock beside them. All their track together, stubs included, stays within STORAGE_MM
 CLOCKED = {"U1.K3", "U1.J3", "U1.J2", "U1.L3", "U1.L2", "RS4.1", "U1.B5", "U1.B7", "U1.C5", "U1.C6", "U1.C7", "R33.1", "U1.B1", "U1.C1", "U1.D1", "U1.D2"}
@@ -174,7 +192,8 @@ def capacitance(copper, pins):
     rows = {}
     for pin, limit in NET_PF.items():
         net = pins[pin]
-        pf = PF_PER_MM * track_mm(copper, net) + PF_PER_VIA * sum(v.net == net for v in copper.vias)
+        nets = {net, *(pins[p] for p in TOGETHER.get(pin, ()))}
+        pf = sum(PF_PER_MM * track_mm(copper, n) + PF_PER_VIA * sum(v.net == n for v in copper.vias) for n in nets)
         rows[pin] = dict(net=net, pf=round(pf, 2), max_pf=limit, passed=pf <= limit)
     return rows
 
@@ -182,15 +201,15 @@ def capacitance(copper, pins):
 def track_totals(copper, pins):
     """All track of each signal net against one length, which finds a stub on a line whose own legs are short.
 
-    A net with two contacts has no use for more track than its leg may have. The others share OUTLINE_MM or, with a clock, STORAGE_MM.
+    A net with two contacts has no use for more track than its leg may have. The others share OUTLINE_MM, LRADC and HCEC QUIET_MM or, with a clock, STORAGE_MM.
     """
-    clocked, contacts, legs = {pins[p] for p in CLOCKED}, Counter(pins.values()), {}
+    clocked, quiet, contacts, legs = {pins[p] for p in CLOCKED}, {pins[p] for p in QUIET}, Counter(pins.values()), {}
     for a, _, limit in [*ROUTES, *((*pair, mm) for pair, mm in SIGNAL_PATHS.items())]:
         if pins[a] not in RAILS:
             legs[pins[a]] = max(limit, legs.get(pins[a], 0))
     rows = {}
     for net, leg in legs.items():
-        limit = STORAGE_MM if net in clocked else leg if contacts[net] == 2 else OUTLINE_MM
+        limit = STORAGE_MM if net in clocked else QUIET_MM if net in quiet else leg if contacts[net] == 2 else OUTLINE_MM
         mm = track_mm(copper, net)
         rows[net] = dict(mm=round(mm, 2), max_mm=limit, passed=mm <= limit)
     return rows
