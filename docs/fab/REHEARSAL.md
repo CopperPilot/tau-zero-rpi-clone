@@ -59,7 +59,7 @@ T1 = `test_control_paths_6l.py`, T2 = `test_fitted_parts_6l.py`, T3 = `test_sd_p
 | R5.01 | T3, 2 tests | SDC0_D2 TF1.1 to ED9.4 changes layer 2 times, 1 allowed; 3 of 2 | **layout** |
 | R4.09 | `test_five_volt_6l.py`, 2 tests at 5.1 V | U8 share 8.2 mV of 10; lowest rail 8.4 mV of 15 | **r40**. With 45.3k/10k about 15.2 and 15.4 mV, calculated: the second has 0.4 mV to spare |
 | R8.12 | `test_first_board_6l.py::test_the_limits_...` | R9.12 says 4.65, 4.64 calculated | **r40** |
-| R5.01 | `test_cec_6l.py` | HDMI1.14 to D17.1 11.08 mm, 5.5 allowed | **done** on fab/cec-usb, not reviewed |
+| R5.01 | `test_cec_6l.py` | HDMI1.14 to D17.1 11.08 mm, 5.5 allowed. Behind it, found later: HDMI1.14 to the clamp ED7.4 26.4 mm, 22 allowed | D17.1 **done** on fab/cec-usb, not reviewed. ED7.4: **layout** |
 | R6.04 | `test_usb_6l.py::test_usb_c_physical_paths_...` | gap 0.337 mm, 0.1 allowed | **layout**, unless row B15 gets a figure from the reference board |
 | R4.07 | T1 `test_controls_survive_refill_...` | C43 to U1.D7 | the row with C12 |
 | R8.06 | T1 `test_moved_resistors_keep_clear_...` | R6, R4, more beside plated holes of DP40 | **decide**, see below |
