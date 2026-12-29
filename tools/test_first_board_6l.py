@@ -155,8 +155,30 @@ def test_what_the_owner_did_not_name_stays_open():
     """His answers close only the points named (docs/BRIEF.md, end)."""
     for item, words in {"R4.04": "copper of the final layout", "R4.05": "final copper", "R4.08": "Automatic power-on", "R4.10": "keep-out of the AP6212"}.items():
         line = re.search(rf"^- \[ \] {re.escape(item)} .*\n  - Proof: .*$", CHECKLIST, re.M)[0]
-        assert words in line and re.search(r"\*\*(waiting for the layout|missing[^*]*)\*\*", line), item
-    assert re.search(r"^- \[ \] R4\.06 ", CHECKLIST, re.M)
+        assert words in line and re.search(r"\*\*(waiting for the layout|missing[^*]*|no row left before the order, to be confirmed by a reviewer)\*\*", line), item
+
+
+def test_r4_06_is_ticked_only_while_every_row_of_section_3_is_settled():
+    assert re.search(r"^- \[x\] R4\.06 ", CHECKLIST, re.M)
+    section = TABLES[TABLES.index("\n## 3."):TABLES.index("\n## 4.")]
+    rows = [line.strip("| ").split(" | ") for line in section.splitlines() if line.startswith("| ")][1:]
+    assert len(rows) == 20
+    left = {row[0].strip("*"): row[-1] for row in rows if not row[-1].startswith("PASS")}
+    assert set(left) == {"Over-current report to the software", "Resistance VBUS to GND, TYPEC2 off", "5 V fed into J1 or the header"}
+    assert "accepted by the owner" in left["Over-current report to the software"] and "Forbidden" in left["5 V fed into J1 or the header"]
+    assert "R9, first board" in rows_of_section_8()["6a"]
+
+
+def test_pwron_is_never_strapped_to_ground():
+    """Over 6 s low switches the AXP313A off, and it stays off (REG1BH default 06H)."""
+    assert not re.search(r"add a strap", BRINGUP + TABLES + README, re.I)
+    row, = [line for line in BRINGUP.splitlines() if line.startswith("| CR-6 ")]
+    assert "No strap to GND" in row and "over 6 s" in row and "Never tie PWRON to GND for good" in BRINGUP
+
+
+def test_automatic_power_on_passes_by_precedent_and_says_so():
+    row, = [line for line in TABLES.splitlines() if line.startswith("| Automatic power-on at plug-in ")]
+    assert "**PASS by a working board with the same circuit, not measured on ours.**" in row and "20 of 20" in row and "**20 of 20**" in step_text("11.2")
 
 
 def test_the_limits_for_vcc_io_are_marked_as_our_own():

@@ -8,9 +8,9 @@ Schematic of 28 Dec 2026, branch fab/sch-values: with U8, U9, C53, C54, the AVCC
 | **D** | Both sides are data sheet numbers |
 | **C** | Our side is calculated from data sheet numbers and the schematic |
 | **A** | Our side rests on an assumed number, named in the row |
-| **P** | A shipping board does the same. Supports a decision, does not pass a row |
+| **P** | A shipping board does the same. Supports a decision, does not pass a row. One exception, on the coordinator's word of 29 Dec: "Automatic power-on at plug-in" (2a) |
 
-PASS = covered by D or C. "PASS if" = the same, under the condition named. FAIL = outside a published number. OPEN = no published number, or only P or A. An OPEN row is not passed. **R9, first board** (section 8) = only a real board can close the row. The owner moved it behind the order on 28 Dec, it has a step with a limit in BRINGUP.md, and it does not block R1 to R8. It is not a PASS.
+PASS = covered by D or C, but for that one row. "PASS if" = the same, under the condition named. FAIL = outside a published number. OPEN = no published number, or only P or A. An OPEN row is not passed. **R9, first board** (section 8) = only a real board can close the row. The owner moved it behind the order on 28 Dec, it has a step with a limit in BRINGUP.md, and it does not block R1 to R8. It is not a PASS.
 
 ## Sources
 | Key | Document |
@@ -40,6 +40,9 @@ PASS = covered by D or C. "PASS if" = the same, under the condition named. FAIL 
 | R1 | Orange Pi Zero 2W schematic (**H618**, AXP313A). Not an H616 board: it supports a choice, but is no precedent for an H616 limit, https://file1.elecfans.com/web2/M00/02/5E/wKgZoma7IIKAQdBFAAjYLi5kaM4604.pdf |
 | R2 | MangoPi MQ-Quad schematic (H616, DDR3, AXP313A), https://widora.cn/_media/mq-quad-sch-v1p2.pdf |
 | R3 | Yuzuki Chameleon schematic (H616, DDR3, AXP313A), https://cdn.hackaday.io/files/1871668007710144/SCH_Schematic1_2022-08-21.pdf |
+| R4 | BIGTREETECH CB1 V2.2 schematic (**H616**, DDR3, AXP313A), dated 12 Aug 2022, https://github.com/bigtreetech/CB1/blob/master/Hardware/BIGTREETECH_CB1_V22_220812_SCH.pdf (sha256 faf2ea99...b44ef) |
+| R4M | Its maker's user manual, covers V2.1 and V2.2, https://github.com/bigtreetech/CB1/blob/master/BIGTREETECH%20CB1%20User%20Manual.pdf (sha256 5a87ccac...d3835) |
+| R1M | User manual v1.1 of the Orange Pi Zero 2W by its maker, Shenzhen Xunlong, 331 pages. Read in a mirror copy, https://www.nikom.biz/pic_info/A704017/OrangePi_Zero2w_H618_User-Manual_v1.1.pdf (sha256 212a5d40...db58) |
 
 LCSC part data sheets (inductors, crystals, ESD parts) are at `https://www.lcsc.com/datasheet/<C-number>.pdf`.
 **Correction:** some documents here used +/-1.5 % for the AXP313A outputs. That number is from the preliminary v0.1. The released v1.0 (p10-12) gives +/-3 % above 1 V and +/-30 mV below 1 V for every output, and these tables use it.
@@ -132,7 +135,7 @@ Requirements: H p55, figure 5-42. No rule for power-off (H p56).
 | AVCC off while the PMIC is off | U10.4, R56 100k to GND | EN at most 0.4 V; EN has a pull-up of 400 nA typical, no maximum (V p6) | 0.04 V typical, 0.055 V at the highest curve of figure 7-30. 0.4 V is reached at 3.8 uA | P | PASS by calculation, 7 to 10 times the typical current. Current from a display into VCC_HDMI (on +1V8) is not known: measure, BRINGUP.md step 6b |
 | 24 MHz clock after RESET | XS1 | T3 >= 4 ms (H p55) | Made inside the SoC ("controlled internally", G p10) | D | PASS |
 | Order of the three rails, precedent | - | - | R1 and R3 connect the same outputs to the same rails with no other sequencing. **R2 does so for all but VCC_IO**, which its SY8008 makes from the 5 V input; its DLDO1 feeds only a capacitor (R2 sheet 3, corrected 29 Dec) | P | Supports, does not pass |
-| Automatic power-on at plug-in | U2.14, CP13, CP14 | VIN rising edge, "can be customised" (X p15) | R3 leaves PWRON open and has no button, so its part starts by itself | P | **OPEN** |
+| Automatic power-on at plug-in | U2.14 PWRON: CP13 1 nF, CP14 100 nF, no pull. U2.11 IRQ: R42 4.7k to VCC_IO, U1.F1 | VIN rising, or IRQ low for 16 ms. Both "can be customised" (X p15) | Ours offers both: +5V rises, and IRQ is low because VCC_IO is still 0 V. **R4 (H616) has the same PWRON circuit, 100 nF and no pull, and its maker says that it starts when power comes on.** Evidence below | P | **PASS by a working board with the same circuit, not measured on ours.** Test: 20 of 20 plug-ins, BRINGUP.md 11.2 |
 | RESET held during plug-in | SW1 -> U1.A16, RS1 100R -> U2.13 | The PMIC watches PWROK while it starts (REG1AH bit 5 = 1, X p22) | A held button keeps PWROK low | D | Condition: do not hold SW1 while plugging in |
 | RESET while running | SW1 | PWROK low restarts the PMIC only if REG1AH bit 4 is set, default 0 (X p22) | SoC resets, the rails stay | D | PASS |
 | +3V3 follows VCC_IO | U3.1, R39 10k, R46 100k | EN high 1.5 V (B p4) | 2.91-3.09 V at EN, so on from VCC_IO = 1.65 V | C | PASS |
@@ -140,6 +143,20 @@ Requirements: H p55, figure 5-42. No rule for power-off (H p56).
 | AP6212 enables low at power-up | R15 -> UW1.12, RW21 -> UW1.34 | Low until 2 LPO cycles after 90 % supply (A p18-20) | 100k pull-downs | D | PASS |
 | LPO before Wi-Fi enable | Y3.4 | Starts in 1 s, 3 s over temperature (O p5) | `boot.cmd` waits 3 s before Linux raises the enables | D | PASS. The wait starts only after SPL and U-Boot, so it is longer than 3 s after +3V3 |
 | PMIC IRQ pull-up | R42 | 4.7k (X p26) | 4.7k to VCC_IO | D | PASS |
+
+**Automatic power-on, the evidence.** Schematics read sheet by sheet, 29 Dec.
+
+| Board | PWRON | IRQ | What its maker says |
+|---|---|---|---|
+| **R4, H616** | 100 nF to GND, 1k to a connector pin, no pull (sheet 5) | Test pad only | Pin 92 PWRON: "Power switch (useless)" (R4M PDF p7). "Insert the MicroSD card to the motherboard, and wait for the system to load after power on" (R4M PDF p19) |
+| R1, **H618** | 100 nF to GND, test pad, connector (sheet 4) | To PC9, as ours, no pull-up seen | "You only need to connect the Type-C power supply" to start the system in the flash (R1M PDF p38). After `poweroff`: "unplug and replug the power supply before it can be turned on" (R1M PDF p251-252) |
+| R2, H616 | Open, no button on the board (sheet 3) | Open | No statement found. N1 ran it, so its part starts from VIN alone: an inference |
+| R3, H616 | Open, no power button (sheet 1) | To the SoC, 0 Ohm | No statement found |
+
+- **Same part?** All four schematics print only "AXP313A", as LCSC does for C5365290 (QFN-20, no suffix). X has no table of order codes, and the marking (X p29) shows the name, lot and date, no setting. The sheet calls the start sources, voltages and steps customer options, so **more than one factory setting can exist under the same name, and neither the order code nor the marking tells them apart.** Whether X-Powers sells such parts to others is not published.
+- **Uncertain:** the setting of our lot. IRQ is not wired as on R4: ours has the 4.7k pull-up X asks for (p26), to a rail that is 0 V before the start. X lists IRQ low only as a way to start, never as a block. Our +5V rises in 5 to 26 ms behind U6, theirs with the plug; X names no slowest edge.
+- **After `poweroff`:** with IRQ low as a start source our board may start again by itself. R1 has IRQ on the same SoC ball and stays off, so its part does not seem to use that source.
+- **If ours does not start:** a short touch of TP13 to GND starts it (key, X p15). BRINGUP.md section 1.
 
 ### 2b. Capacitance (R4.07)
 Effective value: Samsung's typical bias curve at the rail voltage. No tolerance, temperature or ageing taken off. Distances to the balls are checked on the layout.
@@ -354,17 +371,18 @@ Stays an assumption until R9: SYS current (BRINGUP.md 11.3), power of the DRAM i
 - **Limit: 10 K**, the coordinator's own choice, no source. That is a drop of at most **26.6 mV across one neck**, 25.4 mV with 2.23e-8.
 - IPC-2221 is not used: its curves are for a long track alone, not for a neck between wide copper.
 
-Layout D, base_d17, not the release board. Current, drop and loss come from the coordinator and were not calculated again here. The last column puts the whole drop into one neck.
+Layout D, base_d17 (md5 19909486), **an unrouted base, not the release board**. Copper at 85 C. Calculated by the layout side and again with the command below: the same drops.
 
-| Rail | Current | Drop | Loss | Rise if one neck had the whole drop |
-|---|---|---|---|---|
-| VDD_SYS | 1.10 A | 13.2 mV | 14 mW | 2.5 K |
-| VDD_CPU | 1.65 A | 39.9 mV | 65 mW | **22.1 K** |
-| +5V | 2.21 A | 41.2 mV | 75 mW | **23.5 K** |
-| TYPEC1_VBUS | 2.21 A | 6.6 mV | 15 mW | 0.6 K |
+| Rail | Current at the neck | Drop, whole rail | Drop, neck | Copper at the neck | Rise at the neck | Loss, whole rail |
+|---|---|---|---|---|---|---|
+| +0V9_VDD_SYS | 1.09 A | 13.2 mV | 3.7 mV | In4 1.02 mm at (129.6, 100.1) | 0.20 K | 14 mW |
+| +0V9_VDD_CPU | 1.64 A | 39.9 mV | 6.0 mV | In4 0.87 mm at (125.4, 99.9) | 0.51 K | 65 mW |
+| +5V | 2.20 A | 41.2 mV | 2.9 mV | In4 1.27 mm at (134.3, 94.0) | 0.12 K | 75 mW |
+| TYPEC1_VBUS | 2.21 A | 6.6 mV | 2.3 mV | F 0.28 + B 0.25 + In1 0.44 mm at (129.3, 95.0) | 0.08 K | 15 mW |
 
-- **To settle:** the coordinator reports a rise of 0.1 K or less at the neck of every rail. By the formula that needs at most 2.6 mV across the neck, so the drops above cannot be those of the necks. If they belong to the whole rail, both can be right. The drop across each neck itself is missing.
-- **What closes it:** on the refilled release board, for each rail the drop across its worst neck (at most 26.6 mV), the rise and the loss. The losses also go into the 2-D copper model of 5d.
+- **Neck** is the stretch where the mean current density is at least half its maximum, our own definition. Its ends are therefore not quite wide copper at T0. There is room for that: twice the drop gives four times the rise, 2.1 K at the most (VDD_CPU).
+- **Loss** is the sum over the loads of current times own drop. The loads of +5V tap off at different points, so it is less than 41.2 mV x 2.21 A.
+- **What closes it:** `python tools/rescope/necks.py BOARD.kicad_pcb` on the routed release board with its zones filled, in the environment of `tools/check_design.py`. It prints this table and the md5 of the board, for every supply net over 1 A in `rea/critical.json`, and exits 1 over 10 K or when a load is not joined. Put its output here in place of the table. The losses also go into the 2-D copper model of 5d.
 
 ## 6. Antenna and AP6212
 Fitted: ANT1 Johanson 2450AT07A0100001T, 1.0 x 0.5 x 0.37 mm. Path: UW1.2 -> RF_LINE -> R10 0R -> ANT1.1/.4; ANT1.2/.3 GND.
@@ -442,8 +460,7 @@ Owner decisions of 29 Dec: rows 6, 13 and 18 are accepted (decisions 3, 4 and 5)
 - the layout conditions of rows 1, 5 and 12, the antenna layout among them;
 - the temperature table for the final copper, section 5d, and the necks of the power copper, section 5e;
 - a keep-out for the AP6212 (6), without a published number;
-- the final copper in the start-up model ([STARTUP.md](STARTUP.md));
-- "Automatic power-on at plug-in" (2a) says OPEN and has no row below. Found on 29 Dec, no decision names it. If it does not start by itself, TP13 to GND starts it (BRINGUP.md section 1).
+- the final copper in the start-up model ([STARTUP.md](STARTUP.md)).
 
 | # | Row | Kind | What closes it | State, 29 Dec |
 |---|---|---|---|---|

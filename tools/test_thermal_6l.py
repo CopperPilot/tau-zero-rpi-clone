@@ -60,12 +60,44 @@ def test_a_neck_warms_like_a_bar_with_both_ends_held():
 def test_the_neck_table_follows_the_formula_and_stays_open():
     text = (ROOT / "docs/fab/electrical/TABLES.md").read_text()
     text = text[text.index("### 5e."):text.index("## 6. Antenna")]
-    rows = re.findall(r"^\| \S+ \| [\d.]+ A \| ([\d.]+) mV \| \d+ mW \| \**([\d.]+) K\** \|$", text, re.M)
-    assert len(rows) == 4 and all(f"{thermal.neck_rise(float(v) / 1e3):.1f}" == k for v, k in rows)
-    assert f"**{thermal.neck_volt() * 1e3:.1f} mV across one neck**" in text and f"at most {thermal.neck_volt(.1) * 1e3:.1f} mV" in text and "**OPEN until" in text
+    rows = re.findall(r"^\| \S+ \| [\d.]+ A \| ([\d.]+) mV \| ([\d.]+) mV \| .* \| ([\d.]+) K \| \d+ mW \|$", text, re.M)
+    assert len(rows) == 4
+    for whole, neck, rise in rows:
+        assert float(neck) < float(whole) and thermal.neck_rise(float(neck) / 1e3) == pytest.approx(float(rise), abs=.0055) and float(rise) < thermal.NECK_RISE
+    worst = max(float(neck) for _, neck, _ in rows)
+    assert f"{thermal.neck_rise(2 * worst / 1e3):.1f} K at the most" in text
+    assert f"**{thermal.neck_volt() * 1e3:.1f} mV across one neck**" in text and "**OPEN until" in text and "not the release board" in text
 
 
 def test_the_cap_and_the_trip_of_the_model_are_those_of_the_device_tree():
     dts = (ROOT / "firmware/u-boot/dts/sun50i-h616-tau-zero.dts").read_text()
     assert "/delete-node/ opp-1032000000;" in dts and "/delete-node/ opp-1008000000;" not in dts
     assert dts.count(f"temperature = <{thermal.TRIP}000>;") == 4
+
+
+def test_5e_names_the_command_that_closes_it():
+    text = (ROOT / "docs/fab/electrical/TABLES.md").read_text()
+    text = text[text.index("### 5e."):text.index("## 6. Antenna")]
+    assert "`python tools/rescope/necks.py BOARD.kicad_pcb`" in text and (ROOT / "tools/rescope/necks.py").is_file()
+
+
+def test_the_neck_of_a_strip_is_found():
+    """10 mm wide, 1 mm wide for 2 mm, 10 mm wide again, 1 A along x: the neck carries it all and drops I rho l / (w t)."""
+    import numpy as np
+    import types
+    import necks
+    ohm = necks.RHO / .0152
+    edges, volt, corners, index, solution = [(0, 5, 10), (5, 7, 1), (7, 12, 10)], 0., [], [], []
+    for a, b, w in edges:
+        end = volt + ohm * (b - a) / w
+        n = len(solution)
+        solution += [volt, end, end, volt]
+        square = [(a, 0), (b, 0), (b, w), (a, w)]
+        for t in ((0, 1, 2), (0, 2, 3)):
+            corners.append([square[i] for i in t])
+            index.append([n + i for i in t])
+        volt = end
+    mesh = types.SimpleNamespace(elements=[("In4.Cu", np.array(corners, float), np.array(index))], solution=np.array(solution))
+    r = necks.neck(mesh, {"L.1": volt * 1e3}, {"L.1": 1.})
+    assert r["current"] == pytest.approx(1, rel=1e-6) and r["copper"] == "In4 1.00" and 5 <= r["at"][0] <= 7
+    assert r["neck"] == pytest.approx(ohm * 2 * 1e3, rel=.02) and r["rise"] == thermal.neck_rise(r["neck"] / 1e3)

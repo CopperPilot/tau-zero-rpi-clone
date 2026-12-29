@@ -25,7 +25,7 @@ A factory value up to 1.74 V keeps the DRAM inside its absolute maximum at +3 %.
 | 3 | Orange Pi Zero 3 and Zero 2W: DCDC3 feeds LPDDR4 VDD2 and VDDQ directly (vendor schematic of the Zero 2W, sheet 4). LPDDR4 absolute maximum is 1.5 V (Micron MT53E1G32D2FW, table 150) | A factory value over 1.5 V would overstress each of these boards at every start | Medium: an inference |
 | 4 | Upstream U-Boot v2026.10 has five boards with this PMIC: Orange Pi Zero 3, Zero 2W, Tanix TX1, Transpeed 8K618-T, YuzukiHD Chameleon. For this PMIC it can set only DCDC2 and DCDC3 (`drivers/power/Kconfig`: DCDC1 and the LDOs are not offered) | DCDC1 (SYS), ALDO1 (1.8 V) and DLDO1 (3.3 V) work at their **factory values** on all five, up to Linux | Strong for these three rails |
 | 5 | Same five boards, and the MangoPi MQ-Quad schematic: 1.8 V printed at ALDO1, 3.3 V at DLDO1 (there only on a capacitor) | Same | Medium |
-| 6 | Chameleon schematic: PWRON is open, there is no power button | The part starts by itself when the input rises | Medium |
+| 6 | Chameleon schematic: PWRON is open, there is no power button. BIGTREETECH CB1 (H616) and Orange Pi Zero 2W (H618): 100 nF at PWRON as ours, and the makers' manuals say that they start with the supply. TABLES.md 2a | The part starts by itself when the input rises | Strong for those boards; the setting of our lot is not published |
 
 Read without a result: the vendor schematics print no DCDC voltage and no order. A public boot log of a TV box with this PMIC shows only the value its loader sets (1200 mV for LPDDR3). The chat log with a measurement that a mailing-list post refers to (https://lkml.iu.edu/2301.1/02061.html, 860 against 1200 mV) could not be opened. The post is about the voltage steps above 1.2 V, not about the factory value.
 
@@ -51,7 +51,7 @@ The Chameleon has the same rails, so the factory order that starts it starts our
 | DCDC3 between 1.45 and 1.74 V | None under 1.575 V, stress without immediate damage above | TP6 |
 | DCDC1 outside 0.81-0.99 V, or an output off | Board does not boot | TP3-TP8 |
 | Order of VDD18_DRAM, VCC_DRAM, VCC_IO, VCC_PLL and SYS | Leakage between 1.8 and 3.3 V domains, or no start | Scope on TP4, TP5, TP6, TP8 at plug-in |
-| No start at plug-in | Needs TP13 to GND once per start | Rails stay at 0 V |
+| No start at plug-in | Needs a short touch of TP13 to GND, about 1 s, at each start. Over 6 s switches the PMIC off | Rails stay at 0 V |
 
 ## First-article procedure
 1. Assemble the boards. Power the first with no SD card and a blank NOR, and measure TP6 with a scope from switch-on. Expected: about 0.9 V. A value from 0.8 to 1.45 V is safe.

@@ -59,9 +59,11 @@ stop (remove power) at the first "stop" condition.
 | 11 | PMU_IRQ_N | R42.1 (B, 141.8, 108.2) | high, 3.3 V (4.7 k to +3V3_VCC_IO; PC9 is a 3.3 V pin) | |
 | 12 | PMU_SCK, PMU_SDA | RP5.2, RP7.2 | high at **1.8 V** (pull-ups to +1V8; U1 PL0/PL1 are 1.8 V pins) | above 2.0 V |
 
-If the board does not power up at all after VBUS (no +3V3_VCC_IO), the AXP313A may need a PWRON event:
+The board should start by itself at plug-in, as other boards with this PMIC do (TABLES.md 2a). If +5V is there but no +3V3_VCC_IO, the AXP313A may need a PWRON event:
 the PWRON net (U2.14, FPC J1.18) has only 1 nF + 100 nF and an ESD diode, no pull and no button.
-Momentarily tie TP13 to a GND pad. The power-on source is OTP-defined and not published.
+Touch TP13 to a GND pad for about **1 s and let go**. No start: once more for 3 s. The time it needs (ONLEVEL) is not published.
+**Never tie PWRON to GND for good, here or at J1.18.** Held low for over 6 s, the PMIC switches off and does not start again by itself (REG1BH default 06H, REG1EH default 80H, X p16, p23-24).
+A board that needs this touch has failed 11.2.
 
 Idle current with SPL not running should be a few tens of mA. A hot AXP313A, U6 or U3 is a stop.
 
@@ -317,6 +319,7 @@ TABLES section 8 row 2. TABLES section 8 row 19. The first power-up can cost thi
 - **Pass, voltages:** TP6 **0.80 to 1.45 V**, TP8 **0.81 to 0.99 V**, TP7 **0.81 to 1.10 V**, TP5 and TP4 as in section 1.
 - **Pass, order:** VDD_SYS starts at least **8 ms** after +1V8 has reached 1.62 V. +1V35 does not reach 90 % before +1V8 has reached 1.62 V (at least **0 ms**).
 - **Stop:** TP6 over **1.45 V**, TP7 over 1.10 V, TP8 over 1.0 V. TP6 over 1.575 V: do not power the other boards.
+- **Record, the start source:** once, at the U-Boot prompt after a plug-in: `i2c bus`, `i2c dev N` with N of the PMIC's bus, `i2c md 0x36 0 1`. REG00H bit 0: VIN, bit 2: PWRON, bit 3: IRQ low (X p20). Only bit 2 would mean that a hand started it.
 - **Pass, VCC_IO and +1V8 (VCC_PLL):** in **20 of 20** plug-ins U-Boot answers `version`; the starts are at most **64 ms** apart, either one first; and neither rail is over **0.40 V** before its own start.
 - **Stop, VCC_IO and +1V8:** a plug-in that does not boot, or a rail over 0.40 V before its start: current flows through U1 from the rail that is up. Over 64 ms: the PMIC does not do what its sheet says. In each case write the captures down, no order of more boards, the owner decides.
 - **Source:** H p35 (operating ranges), H p55 figure 5-42 (T1 at least 8 ms is "recommended", T4 at least 0), D p10, `docs/fab/electrical/DCDC3.md`.
@@ -550,7 +553,7 @@ Tabs 25 and 26 are GND.
 | CR-3 | Reset and power buttons | Done: SW1 on the SoC side of RS1; PWRON pad TP13 |
 | CR-4 | Rail test points | Done: TP2 to TP12. Not added: AP_RESET_N, PMU_SCK/SDA, WL_REG_ON, WL_LPO, TYPEC1_VBUS, USB1_VBUS, HDMI_5V (probe their resistors or capacitors) |
 | CR-5 | Way to isolate the DRAM rail before SPL | Not added, see `docs/fab/electrical/DCDC3.md`. Measure TP6 first |
-| CR-6 | Strap on PWRON to force power-on | Not added. TP13 to GND does it by hand; add a strap if the first board does not start by itself |
+| CR-6 | Start without a hand, if the PMIC does not start at plug-in | Not added. **No strap to GND:** over 6 s low switches the PMIC off, and it stays off. By hand: touch TP13 to GND for about 1 s. If the first board does not start by itself, the next one needs a circuit that gives PWRON one short low pulse at plug-in |
 | CR-7 | Dropped features still wired | Done: Ethernet, line audio and composite video removed |
 | CR-8 | USB0 is device-only | Unchanged. TYPEC1 is the power input and cannot source VBUS |
 | CR-9 | +3V3 was 3.42 V | Done: R40 45.3 k, 3.32 V |
