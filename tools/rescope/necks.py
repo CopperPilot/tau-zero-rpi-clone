@@ -3,13 +3,15 @@
 Prints the table of TABLES.md 5e. Exit 1 when copper gets more than thermal.NECK_RISE hotter than the mean of the board, or a net cannot be
 calculated. Zones must be filled. Copper at 85 C.
 
-Calculated on the mesh of the voltage: each triangle makes the heat of its current, copper and via barrels conduct it, and it leaves straight through
+Two steps. First, on the mesh of the voltage, quick and too high wherever tracks are narrow: each triangle makes the heat of its current, copper and via barrels conduct it, and it leaves straight through
 the laminate into the first ground copper above and below it. Nothing else takes heat from a rail: not the parts, not the air, not the laminate
 sideways, not other nets.
 The ground is a mesh too, all its copper and vias, with the heat of its own return current and that of every rail at once. It passes the heat to the
 air by the highest resistance of 5b, spread over its area. Its mean is the temperature of the board (5d).
 The current between a converter and its input capacitors, or U8 and its output ones, is added on +5V and +5V1, but not on the way back in the ground.
 The heat of the parts is not in it: it belongs to the temperature of the board. The resistivity is that of 85 C throughout.
+Second, only for the nets that are over the limit so far, each in its worst case: the same heat of all nets in the whole board as a block (block.py), where
+the laminate carries it in all directions and the copper of every net takes part. Those nets are judged by that.
 NET limits what is judged. The heat of all nets is always in the ground."""
 import hashlib
 import json
@@ -18,12 +20,15 @@ from pathlib import Path
 
 import numpy as np
 import shapely as sh
+from scipy.ndimage import distance_transform_edt
 from scipy.sparse import block_diag, coo_matrix, diags
 from scipy.sparse.csgraph import connected_components
 from scipy.sparse.linalg import splu
 from scipy.spatial import cKDTree
 
+import field
 import thermal
+from block import Block
 from rea_hardware import routing
 from rea_hardware import sexpr as sx
 from rea_hardware.gates import dc_drop
@@ -36,6 +41,7 @@ COPPER = LORENZ_COPPER * thermal.NECK_END / RHO     # W/(mm K), 0.37
 FR4 = .23e-3                            # W/(mm K) through the laminate. TI SNVA419C, PDF p4; TI SNVA183B p8 has 0.3
 WALL = 20.                              # um of copper in a via, as in dc_drop
 PITCH, GROUND_PITCH = .1, .25           # mm, mesh of a rail and of the ground
+CELL, NEAR, FAR = .05, 1.5, .15         # mm, cells of the block: CELL up to NEAR from each place that is looked at, FAR elsewhere
 PINS_3V3_A = .17                        # README: the 3.3 V pins of J1 and the header together
 CONTACT_A = .4                          # one contact of J1
 WL_BUCK_A = .37                         # highest load of the buck inside the radio, C p9
@@ -77,7 +83,7 @@ class Copper:
 
     def __init__(self, mesh, sinks=None, held=(), copper=COPPER, wall=WALL):
         self.mesh, n, loss, link, self.sinks = mesh, mesh.size, np.zeros(mesh.size), [], []
-        self.pulsed = 0.        # W at each node besides that of the last solution
+        self.pulsed, self.extra = 0., []        # W at each node besides that of the last solution, and the voltages that make it
         for (a, b, g, _), (layer, corners, index) in zip(mesh.edges, mesh.elements, strict=True):
             link.append((a, b, g, g * copper))
         for row in facing(mesh, sinks or {}):
@@ -116,13 +122,18 @@ class Copper:
     def pulse(self, rows):
         """Adds the heat of the current between a converter pin and its capacitors, {pin: (A effective, capacitors)}. The capacitors are one contact, as
         they are for a fast current, and it divides among them by the resistance of the copper. The converters do not run in step, so their heat adds."""
-        self.pulsed, mesh = 0., self.mesh
+        self.pulsed, self.extra, mesh = 0., [], self.mesh
         steady, ties, heat = mesh.solution, list(mesh.ties), 0.
         for pin, (amps, caps) in rows.items():
             mesh.ties = ties + [(mesh.ports[caps[0]], mesh.ports[c]) for c in caps[1:]]
             mesh.solve({caps[0]: -amps, pin: amps}, caps[0], 85., WALL, diagnose_island=True)
             heat = heat + self.heat()
+            self.extra.append(mesh.solution)
         mesh.solution, mesh.ties, self.pulsed = steady, ties, heat
+
+    @property
+    def solutions(self):
+        return [self.mesh.solution, *self.extra]
 
     def check(self, source):
         if (np.abs(source[~self.cooled]) > 1e-15).any():
@@ -261,6 +272,102 @@ def hottest(mesh, rise):
     return top
 
 
+def edges(low, high, places, cell=CELL):
+    """Edges of the cells along one side of the board."""
+    marks = sorted({low, high, *(min(max(p + d, low), high) for p in places for d in (-NEAR, NEAR))})
+    out = [low]
+    for a, b in zip(marks, marks[1:]):
+        n = int(np.ceil((b - a) / (cell if any(abs((a + b) / 2 - p) < NEAR for p in places) else FAR) - 1e-6))
+        out += list(a + (b - a) * np.arange(1, n + 1) / n)
+    return np.array(out)
+
+
+class Whole:
+    """The whole board as a block, finest around the places."""
+
+    def __init__(self, board, root, places, cell=CELL, laminate=FR4):
+        shapes, barrels = field.drawn(board, root)
+        self.order, stack = board.stack.copper, board.stack
+        x0, y0, x1, y1 = board.outline.bounds
+        self.xs, self.ys = edges(x0, x1, [p[0] for p in places], cell), edges(y0, y1, [p[1] for p in places], cell)
+        self.x, self.y = (self.xs[1:] + self.xs[:-1]) / 2, (self.ys[1:] + self.ys[:-1]) / 2
+        self.shapes, inside = shapes, self.cells([board.outline])
+        inside &= ~self.cells([sh.Point(p.x, p.y).buffer(p.drill / 2, 8) for p in board.pads if p.drill and p.kind != "thru_hole"])
+        self.copper = [self.cells([s for _, s in shapes[n]]) & inside for n in self.order]
+        links, self.hole = [], {}
+        for x, y, drill, first, last in barrels:        # the cells of the hole are copper on every layer it passes
+            rows, cols = (slice(*np.searchsorted(m, (c - drill / 2 - FAR, c + drill / 2 + FAR))) for m, c in ((self.y, y), (self.x, x)))
+            far = np.hypot(self.y[rows, None] - y, self.x[None, cols] - x)
+            i, j = np.nonzero(far <= max(drill / 2, far.min()))
+            i, j = i + rows.start, j + cols.start
+            self.hole[f"{x:g},{y:g}"] = i, j
+            inside[i, j] = True
+            for k in range(first, last + 1):
+                self.copper[k][i, j] = True
+                if k < last:
+                    height = stack.gaps[k][0] + (stack.cu_t[self.order[k]] + stack.cu_t[self.order[k + 1]]) / 2
+                    links.append((k, i, j, COPPER * np.pi * drill * WALL * 1e-3 / height))
+        self.pins = {f"{p.ref}.{p.num}": f"{p.x:g},{p.y:g}" for p in board.pads}
+        air = 1 / thermal.BOARD_TO_AIR["high"] / 2 / float((inside * np.outer(np.diff(self.ys), np.diff(self.xs))).sum())
+        self.block = Block(self.xs, self.ys, self.copper, [stack.cu_t[n] for n in self.order], [g[0] for g in stack.gaps], air, inside, links, COPPER, laminate)
+        self.ground = self.of("GND")
+        self.watts = [np.zeros(inside.shape) for _ in self.order]
+
+    def cells(self, shapes):
+        """The cells whose centre lies in one of the shapes."""
+        out = np.zeros((len(self.y), len(self.x)), bool)
+        for shape in shapes:
+            x0, y0, x1, y1 = shape.bounds
+            rows, cols = slice(*np.searchsorted(self.y, (y0, y1))), slice(*np.searchsorted(self.x, (x0, x1)))
+            sh.prepare(shape)
+            out[rows, cols] |= sh.contains_xy(shape, *np.meshgrid(self.x[cols], self.y[rows]))
+        return out
+
+    def of(self, net):
+        return [self.cells([s for n, s in self.shapes[layer] if n == net]) & mask for layer, mask in zip(self.order, self.copper, strict=True)]
+
+    def add(self, model, scale=6):
+        """Adds the heat of the last solution of a mesh and of its pulses. Each triangle is spread over scale^2 points."""
+        near = {}
+        for solution in model.solutions:
+            volts, mesh = np.nan_to_num(solution), model.mesh
+            for (a, b, g, layer), (_, corners, _) in zip(mesh.edges, mesh.elements, strict=True):
+                k, out = self.order.index(layer), np.zeros(self.copper[0].size)
+                watts = (g / RHO * (volts[a] - volts[b]) ** 2).reshape(-1, 3).sum(1) / scale ** 2
+                for u, v in [((i + d) / scale, (j + d) / scale) for d, n in ((1 / 3, scale), (2 / 3, scale - 1)) for i in range(n) for j in range(n - i)]:
+                    x, y = (corners[:, 0] * (1 - u - v) + corners[:, 1] * u + corners[:, 2] * v).T
+                    out += np.bincount((np.searchsorted(self.ys, y) - 1) * len(self.x) + np.searchsorted(self.xs, x) - 1, watts, len(out))
+                out = out.reshape(self.copper[k].shape)
+                if (off := (out > 0) & ~self.copper[k]).any():      # at an edge between two centres: to the next cell of copper
+                    if k not in near:
+                        near[k] = distance_transform_edt(~self.copper[k], return_distances=False, return_indices=True)
+                    np.add.at(self.watts[k], tuple(n[off] for n in near[k]), out[off])
+                    out[off] = 0
+                self.watts[k] += out
+            for a, b, g, label in mesh.barrels:
+                name, layers = label.rsplit(" ", 1)
+                i, j = self.hole[name.removeprefix("via ") if name.startswith("via ") else self.pins[name]]
+                for layer in layers.split("/"):
+                    self.watts[self.order.index(layer)][i, j] += g * WALL / RHO * (volts[a] - volts[b]) ** 2 / 2 / len(i)
+
+    def rise(self):
+        """K of each cell of each copper layer over the mean of the ground copper."""
+        over, area = self.block.rise(self.watts), self.block.area
+        mean = sum((t[m] * area[m]).sum() for t, m in zip(over, self.ground)) / sum(area[m].sum() for m in self.ground)
+        return [t - mean for t in over]
+
+    def hottest(self, rise, net):
+        """(K, layer, place, K of the nearest ground copper) of the hottest cell of a net."""
+        k, at = max(((float(t[m].max()), k) for k, (t, m) in enumerate(zip(rise, self.of(net))) if m.any()))
+        i, j = np.argwhere(self.of(net)[at] & (rise[at] == k))[0]
+        x, y, best = self.x[j], self.y[i], []
+        for t, m in zip(rise, self.ground):
+            if m.any():
+                far = np.where(m, np.hypot(self.y[:, None] - y, self.x[None] - x), np.inf)
+                best.append((float(far.min()), float(t.flat[far.argmin()])))
+        return k, self.order[at], [round(float(x), 1), round(float(y), 1)], min(best)[1]
+
+
 def rms(amps, volts, supply, henry, hertz):
     """Current of the coil of a buck converter: its load and the triangle on it."""
     return (amps ** 2 + (volts * (1 - volts / supply) / (henry * hertz)) ** 2 / 12) ** .5
@@ -390,14 +497,32 @@ def main(path, only, loads=None):
                 if net not in top or not k <= top[net][0]:
                     under = k if net == "GND" else board_heat.under(base, net, at)
                     top[net] = k, layer, at, under, name, max(map(abs, rows[net].values())), *drop[net]
-    print("| Net | Worst case | Current | Drop, whole net | Highest rise, calculated | Of it the ground | Where | Heat in the net |\n|---|---|---|---|---|---|---|---|")
     shown = [n for n in nets if not only or short(n) in only]
+    over = [n for n in shown if n in top and n not in bad and not top[n][0] <= thermal.NECK_RISE]
+    quick = {n: top[n][0] for n in over}
+    for name in dict.fromkeys(top[n][4] for n in over):
+        these = [n for n in over if top[n][4] == name]
+        drops, whole = {}, Whole(board, root, [top[n][2] for n in these])
+        for net, currents in loads[name].items():
+            drops[net] = solve(meshes[net], currents, pulses(loads[name], net))
+            whole.add(meshes[net])
+        rise = whole.rise()
+        for net in loads[name]:
+            k, layer, at, under = whole.hottest(rise, net)
+            if net in these or (net in shown and net not in over and not k <= thermal.NECK_RISE):     # the mesh is no strict upper bound
+                quick.setdefault(net, top[net][0])
+                rows = loads[name][net]
+                top[net] = k, layer, at, under, name, max(map(abs, rows.values())), *(top[net][6:] if net in these else drops[net])
+        del whole
+    print("| Net | Worst case | Current | Drop, whole net | Highest rise, calculated | Of it the ground | Where | Heat in the net |\n|---|---|---|---|---|---|---|---|")
     for net in sorted((n for n in shown if n in top), key=lambda n: -top[n][0]):
         k, layer, at, under, name, amps, whole, watts = top[net]
         if not k <= thermal.NECK_RISE:
             bad.setdefault(net, f"{k:.1f} K at {layer} ({at[0]}, {at[1]})")
         print(f"| {short(net)} | {name} | {amps:.2f} A | {whole:.1f} mV | {k:.2f} K | {under:.1f} K | "
               f"{layer.removesuffix('.Cu')} at ({at[0]}, {at[1]}) | {watts:.0f} mW |")
+    if quick:
+        print("\nIn the whole board as a block, before that on the mesh: " + ", ".join(f"{short(n)} {k:.2f} K" for n, k in quick.items()))
     # A net without a result fails also when it was not asked for: its heat is missing in the ground
     said = [f"{short(n)}: {why}" for n, why in bad.items() if n in shown or n not in top] + [f"{n}: no such net" for n in set(only) - {short(n) for n in nets}]
     if not top:

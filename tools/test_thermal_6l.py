@@ -395,3 +395,20 @@ def test_a_track_far_from_its_ground_has_the_exact_temperature(tmp_path, capsys)
     text = capsys.readouterr().out
     got = float(re.search(r"^\| RAIL \|.*? ([\d.]+) K \|", text, re.M).group(1))
     assert not failed and got == pytest.approx(rise, rel=.12), text
+
+
+@pytest.mark.parametrize("mils, amps", [(20, 2.), (100, 7.)])
+def test_a_track_alone_in_still_air_follows_the_published_fit(mils, amps):
+    """Brooks and Adam, Signal Integrity Journal, 8 October 2019, eq. 1, their fit to the external tracks of IPC-2152: 215.3 I^2 w^-1.15 t^-1, in mil and K.
+    Board of 63 mil, 10.5 W/(m2 K) and 0.4 to 0.7 W/(m K) are theirs. Assumed: 76 mm of board across the track, 0.5 W/(m K), air at 20 C."""
+    import numpy as np
+    import block
+    wide, thick = mils * .0254, 1.3 * .0254
+    want = 215.3 * amps ** 2 * mils ** -1.15 / 1.3
+    ys = np.concatenate([np.linspace(-38, -wide / 2, 76), np.linspace(-wide / 2, wide / 2, 13)[1:], np.linspace(wide / 2, 38, 76)[1:]])
+    inside = np.ones((len(ys) - 1, 40), bool)
+    track = inside & (abs((ys[1:] + ys[:-1]) / 2) < wide / 2)[:, None]
+    whole = block.Block(np.arange(41.), ys, [track, ~inside], [thick, .001], [1.6], 10.5e-6, inside, laminate=.5e-3)
+    rho = 1.68e-5 * (1 + .0039 * want)
+    got = whole.rise([np.where(track, amps ** 2 * rho / (wide ** 2 * thick) * whole.area, 0), inside * 0.])[0]
+    assert np.nanmax(got) == pytest.approx(want, rel=.1)
