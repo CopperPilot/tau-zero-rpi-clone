@@ -353,3 +353,105 @@ def test_fewer_vias_never_look_cooler(tmp_path):
     whole, before = vdd_sys(tmp_path)
     less, after = vdd_sys(tmp_path, without=(6, 9, 13, 16, 21))
     assert whole == pytest.approx(18.0, abs=.05) and less > whole and after >= before > .5
+
+
+GAP = .6        # mm of laminate between the track and the ground
+
+
+def track_over_ground(path, wide, amps, at=()):
+    """A board of 40 x 24 mm: a track of 36 mm on F.Cu over a thick solid ground on In1.Cu, and pads for the currents of both. Returns its load case."""
+    layers = '(0 "F.Cu" signal) (2 "In1.Cu" signal) (4 "B.Cu" signal) (25 "Edge.Cuts" user)'
+    pad = '(footprint "x" (layer "F.Cu") (at {x} {y}) (property "Reference" "{ref}" (at 0 0) (layer "F.Cu")) (pad "1" {kind} (at 0 0) (size {size} {size}) {rest} (net {net} "{name}")))'
+    smd, hole = 'smd rect', 'thru_hole circle'
+    pads = [pad.format(x=x, y=12, ref=ref, kind=smd, size=wide, rest='(layers "F.Cu")', net=1, name="RAIL") for ref, x in (("S1", 2), ("L1", 38))]
+    pads += [pad.format(x=x, y=2, ref=ref, kind=hole, size=.8, rest='(drill 0.4) (layers "*.Cu")', net=2, name="GND") for ref, x in (("S2", 2), ("L2", 38))]
+    lines = "".join(f'(gr_line (start {a} {b}) (end {c} {d}) (stroke (width 0.05) (type solid)) (layer "Edge.Cuts"))'
+                    for a, b, c, d in ((0, 0, 40, 0), (40, 0, 40, 24), (40, 24, 0, 24), (0, 24, 0, 0)))
+    corners = "(pts (xy 0.5 0.5) (xy 39.5 0.5) (xy 39.5 23.5) (xy 0.5 23.5))"
+    stack = "".join(f'(layer "{n}" (type "copper") (thickness {t})){d}' for n, t, d in (
+        ("F.Cu", .001, f'(layer "d1" (type "core") (thickness {GAP}) (epsilon_r 4.5))'), ("In1.Cu", .3, '(layer "d2" (type "core") (thickness 0.6) (epsilon_r 4.5))'), ("B.Cu", .035, "")))
+    path.write_text(f'''(kicad_pcb (version 20240108) (generator "pcbnew") (general (thickness 1.6)) (layers {layers}) (setup (stackup {stack}))
+(net 0 "") (net 1 "RAIL") (net 2 "GND") {"".join(pads)} {lines}
+(segment (start 2 12) (end 38 12) (width {wide}) (layer "F.Cu") (net 1))
+(zone (net 2) (net_name "GND") (layer "In1.Cu") (hatch edge 0.5) (connect_pads yes (clearance 0.2)) (min_thickness 0.2) (fill yes) (polygon {corners})
+(filled_polygon (layer "In1.Cu") {corners})))''')
+    path.with_suffix(".kicad_pro").write_text("{}")
+    return {"one": {"RAIL": {"S1.1": -amps, "L1.1": amps}, "GND": {"L2.1": -amps, "S2.1": amps}}}
+
+
+def exact_strip(wide, gap):
+    """W/(m K) per W/(m K) of the laminate from a thin strip into an endless ground, nothing leaving upwards: half of a stripline, 2 K(k) / K'(k) with k = tanh(pi w / 4 h)."""
+    from scipy.special import ellipk
+    k = math.tanh(math.pi * wide / 4 / gap) ** 2
+    return 2 * ellipk(k) / ellipk(1 - k)
+
+
+def test_a_track_far_from_its_ground_has_the_exact_temperature(tmp_path, capsys):
+    """Straight down only, the laminate would pass 0.33 instead of 1.15, and the track would fail with 3.5 times its rise."""
+    wide, rise, thin = .2, 8., .001
+    amps = (rise * exact_strip(wide, GAP) * necks.FR4 * wide * thin / necks.RHO) ** .5
+    loads = track_over_ground(tmp_path / "track.kicad_pcb", wide, amps)
+    failed = necks.main(tmp_path / "track.kicad_pcb", [], loads)
+    text = capsys.readouterr().out
+    got = float(re.search(r"^\| RAIL \|.*? ([\d.]+) K \|", text, re.M).group(1))
+    assert not failed and got == pytest.approx(rise, rel=.12), text
+
+
+@pytest.mark.parametrize("mils, amps", [(20, 2.), (100, 7.)])
+def test_a_track_alone_in_still_air_follows_the_published_fit(mils, amps):
+    """Brooks and Adam, Signal Integrity Journal, 8 October 2019, eq. 1, their fit to the external tracks of IPC-2152: 215.3 I^2 w^-1.15 t^-1, in mil and K.
+    Board of 63 mil, 10.5 W/(m2 K) and 0.4 to 0.7 W/(m K) are theirs. Assumed: 76 mm of board across the track, 0.5 W/(m K), air at 20 C."""
+    import numpy as np
+    import block
+    wide, thick = mils * .0254, 1.3 * .0254
+    want = 215.3 * amps ** 2 * mils ** -1.15 / 1.3
+    ys = np.concatenate([np.linspace(-38, -wide / 2, 76), np.linspace(-wide / 2, wide / 2, 13)[1:], np.linspace(wide / 2, 38, 76)[1:]])
+    inside = np.ones((len(ys) - 1, 40), bool)
+    track = inside & (abs((ys[1:] + ys[:-1]) / 2) < wide / 2)[:, None]
+    whole = block.Block(np.arange(41.), ys, [track, ~inside], [thick, .001], [1.6], 10.5e-6, inside, laminate=.5e-3)
+    rho = 1.68e-5 * (1 + .0039 * want)
+    got = whole.rise([np.where(track, amps ** 2 * rho / (wide ** 2 * thick) * whole.area, 0), inside * 0.])[0]
+    assert np.nanmax(got) == pytest.approx(want, rel=.1)
+
+
+def test_two_heated_nets_above_each_other_are_not_read_too_low(tmp_path, capsys, monkeypatch):
+    """Where the mesh reads low: it sends the heat of each net straight to the ground, past the copper of other nets. Wide copper on F.Cu and In1.Cu, the
+    ground on B.Cu, the lower net with twice the heat q of the upper one: the lower laminate carries the heat of both, 3 q, and the mesh gives it 2 q. The mesh passed this board
+    with 8.4 K. Half of all heat leaves evenly through the upper face, p per mm2, and does not pass the laminate: (q - p) + (3 q - p) laminates. No net is
+    over LOOK here, so the hottest one alone must bring in the block."""
+    path, wide, rise, thin = tmp_path / "stacked.kicad_pcb", 14., 12., .001
+    amps = (rise / 4 * necks.FR4 / GAP * wide ** 2 * thin / necks.RHO) ** .5
+    track_over_ground(path, wide, amps)
+    text = path.read_text()
+    text = text.replace('(layer "In1.Cu") (hatch', '(layer "B.Cu") (hatch').replace('(filled_polygon (layer "In1.Cu")', '(filled_polygon (layer "B.Cu")')
+    text = text.replace('(type "copper") (thickness 0.3)', '(type "copper") (thickness 0.001)').replace('(type "copper") (thickness 0.035)', '(type "copper") (thickness 0.3)')
+    second = [f'(footprint "{n}" (layer "F.Cu") (at {x} 12) (property "Reference" "{n}" (at 0 0) (layer "F.Cu")) (pad "1" smd rect (at 0 0) (size {wide} {wide}) (layers "In1.Cu") (net 3 "LOWER")))'
+              for n, x in (("S3", 8), ("L3", 32))]
+    first = text.replace("(at 2 12)", "(at 8 12)").replace("(at 38 12)", "(at 32 12)").replace("(start 2 12) (end 38 12)", "(start 8 12) (end 32 12)")
+    segment = f'(segment (start 8 12) (end 32 12) (width {wide}) (layer "In1.Cu") (net 3))'
+    path.write_text(first.replace('(net 2 "GND") (foot', f'(net 2 "GND") (net 3 "LOWER") {"".join(second)} {segment} (foot', 1))
+    loads = {"one": {"RAIL": {"S1.1": -amps, "L1.1": amps}, "LOWER": {"S3.1": -2 ** .5 * amps, "L3.1": 2 ** .5 * amps}, "GND": {"L2.1": -(1 + 2 ** .5) * amps, "S2.1": (1 + 2 ** .5) * amps}}}
+    monkeypatch.setattr(necks, "LOOK", 100.)     # the block must judge even when nothing is high on the mesh
+    failed = necks.main(path, [], loads)
+    out = capsys.readouterr().out
+    k, ground = map(float, re.search(r"^\| RAIL \|.*? ([\d.]+) K \| ([\d.]+) K \|", out, re.M).groups())
+    every = sum(map(float, re.findall(r" (\d+) mW \|$", out, re.M))) / 1e3
+    q, p = (amps / wide) ** 2 * necks.RHO / thin, every / 2 / (40 * 24)
+    assert failed and "FAIL RAIL" in out and k == pytest.approx((4 * q - 2 * p) * GAP / necks.FR4 + ground, rel=.12), out
+
+
+def test_every_load_case_is_judged_in_the_block(tmp_path, capsys):
+    """Found in review: one net with a narrow and a wide track, each loaded in a case of its own. The mesh has the narrow one hotter, 13.5 to 12.7 K. In truth
+    it has about 4 K and the wide one over 10 K, so a block of the worst case of the mesh alone passes the board."""
+    path, thin = tmp_path / "cases.kicad_pcb", .001
+    amps = lambda rise, wide: (rise * necks.FR4 / GAP * wide ** 2 * thin / necks.RHO) ** .5  # noqa: E731
+    narrow, wide = amps(13.5, .2), amps(12.3, 4.)
+    track_over_ground(path, .2, narrow)
+    lands = "".join(f'(footprint "x" (layer "F.Cu") (at {x} 7) (property "Reference" "{ref}" (at 0 0) (layer "F.Cu")) (pad "1" smd rect (at 0 0) (size 3.8 3.8) (layers "F.Cu") (net 1 "RAIL")))'
+                    for ref, x in (("S3", 3), ("L3", 37)))
+    tracks = '(segment (start 2 7) (end 38 7) (width 4) (layer "F.Cu") (net 1)) (segment (start 2 7) (end 2 12) (width 0.2) (layer "F.Cu") (net 1))'
+    path.write_text(path.read_text().replace("(zone ", f"{lands} {tracks} (zone ", 1))
+    case = lambda a, i: {"RAIL": {f"S{a}.1": -i, f"L{a}.1": i}, "GND": {"L2.1": -i, "S2.1": i}}  # noqa: E731
+    failed = necks.main(path, [], {"narrow": case(1, narrow), "wide": case(3, wide)})
+    out = capsys.readouterr().out
+    assert failed and re.search(r"^\| RAIL \| wide \|", out, re.M), out
