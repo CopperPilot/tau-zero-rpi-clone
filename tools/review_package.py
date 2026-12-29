@@ -35,6 +35,7 @@ import zipfile
 
 import jlc_angles
 import jlc_preview
+import one_thread
 from rea_hardware import fab, kicad
 from rea_hardware import sexpr as sx
 from rea_hardware.gates import run_gates
@@ -517,6 +518,7 @@ def main():
     cli.add_argument("destination", type=Path)
     cli.add_argument("--once", action="store_true", help="skip the second export. The result is then a failure")
     args = cli.parse_args()
+    one_thread.use()
     rep = build(args.destination, args.once)
     for name, ok, detail in rep.rows:
         print(f"{'PASS' if ok else 'FAIL'}  {name}: {detail}")
