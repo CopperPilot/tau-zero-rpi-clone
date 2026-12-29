@@ -48,7 +48,7 @@ MAP = {
     "04.05": ("partly", ["tools/rescope/ddr3_map.py", AUDIT], "python -m pytest tools/test_fitted_parts_6l.py", "The DDR3 names of the U1 balls come from two other boards (tools/rescope/ddr3_map.py), not from Allwinner. Second reader"),
     "04.06": ("partly", [T, BRING], "", "Mode registers and training follow U-Boot's DDR3-1333 set. No trace exists before the first board"),
     "04.07": ("partly", [BRING, "firmware/build.sh"], "bash firmware/build.sh", "Repair of the flash without working DRAM is described, never tried"),
-    "05.01": ("partly", ["docs/fab/stackup/REPORT.md", "docs/fab/jlc-check-2026-12-28/README.md"], "python tools/rescope/impedance_table.py", "The item names the ten-layer stack, ours is JLC06161H-1080A. JLCPCB's confirmation comes with the order"),
+    "05.01": ("partly", ["docs/fab/stackup/REPORT.md", "docs/fab/jlc-check-2026-12-28/README.md"], "python tools/rescope/impedance_table.py", "The item names the ten-layer stack, ours is JLC06101H-1080B, 1.0 mm. JLCPCB's confirmation comes with the order"),
     "05.02": ("partly", ["tools/rescope/data_vias.py"], "python -m rea_hardware gates --only board.high_speed", "Final copper"),
     "05.03": ("partly", ["docs/fab/ddr-limits/REPORT.md", "tools/rescope/ddr_timing.py"], "python tools/rescope/ddr_limits.py; python tools/rescope/ddr_timing.py", "**No eye and no crosstalk simulation exists.** Skew, impedance and planes are judged, and a timing budget at 648 MHz"),
     "05.04": ("partly", ["tools/rescope/usb.py"], "python tools/rescope/usb.py", "**No loss and no eye was calculated.** Length, skew, gap, vias and impedance only"),

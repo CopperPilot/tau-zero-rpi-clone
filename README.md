@@ -9,18 +9,30 @@ Values marked **TBF** depend on the final layout. They are *to be filled from th
 
 | | |
 |---|---|
-| Board | 65 × 30 mm, 6 copper layers, through vias only, JLCPCB stackup JLC06161H-1080A, nominal 1.6 mm, parts on both sides |
+| Board | 65 × 30 mm, 6 copper layers, through vias only, JLCPCB stackup JLC06101H-1080B, nominal 1.0 mm, parts on both sides |
 | SoC | Allwinner H616, four Cortex-A53 cores. The device tree limits the clock to 1008 MHz |
-| Memory | 512 MB DDR3L, 16 bits wide: one Samsung K4B4G1646E-BYMA (4 Gbit, 256M × 16). Designed for 480 MHz (DDR3-960); calculated, assuming slow output edges of the H616, which are unpublished. Timing on the final copper: TBF |
+| Memory | 512 MB DDR3L, 16 bits wide: one Samsung K4B4G1646E-BYMA (4 Gbit, 256M × 16). Designed for 480 MHz (DDR3-960) with CL8 and CWL6; calculated, assuming slow output edges of the H616, which are unpublished. In our calculation, with the 1.0 mm board and one more GND via, it fails only if the H616 drives weakly and with fast edges at the same time ([table](docs/fab/electrical/TABLES.md#9-signal-links-and-supply-on-the-10-mm-board)). Timing on the final copper: TBF |
 | Power | USB-C input with an input eFuse, X-Powers AXP313A PMIC, SY8089 buck for 3.3 V, TPS63802 buck-boost for the regulated 5 V of the ports |
 | Wireless | AMPAK AP6212 module: Wi-Fi 802.11 b/g/n, 2.4 GHz only, and Bluetooth 4.1. Chip antenna on the board, no antenna connector. Radio range and tuning: TBF, then measured |
-| Display | Mini-HDMI. U-Boot shows nothing on it. Linux needs patches that are in our image, never run on this board, see [Software](#software) |
-| USB | Two USB-C connectors, and two more USB 2.0 ports on J1 |
+| Display | Mini-HDMI, designed for up to 1080p60. 2160p30 may work and is not promised. 2160p60 is not supported. Calculated, not measured ([table](docs/fab/electrical/TABLES.md#9-signal-links-and-supply-on-the-10-mm-board)). U-Boot shows nothing on it. Linux needs patches that are in our image, never run on this board, see [Software](#software) |
+| USB | Two USB-C connectors, and two more USB 2.0 ports on J1. High speed (480 Mbit/s) is calculated, not measured ([table](docs/fab/electrical/TABLES.md#9-signal-links-and-supply-on-the-10-mm-board)) |
 | Storage | microSD socket and 16 MB SPI flash (Winbond W25Q128JV) |
 | Expansion | 40-pin header (pinout differs in part from a Raspberry Pi, see below) and J1, a 24-contact 0.5 mm ribbon connector |
 | Service | RESET and FEL buttons, 16 test pads (rails, UART, power-on, ground) |
 | Placement count, side of each part, part heights, pad positions | TBF |
-| Fit in a Raspberry Pi Zero case | **Not a target: a standard Pi Zero case does not fit.** The mini-HDMI connector sits 5.10 mm from the Pi Zero position and stays there ([table](docs/fab/hard-constraints.md)). Mounting holes and 40-pin header are at the Pi Zero positions. The holes are 2.7 mm, for M2.5 screws. The USB openings of that case are made for micro USB, and it leaves about 1.7 mm under the board including its own floor, where our back has parts up to 1.5 mm high ([3D check](docs/fab/mechanical.md)) |
+| Fit in a Raspberry Pi Zero case | **Not a target: a standard Pi Zero case does not fit.** The mini-HDMI connector sits 5.10 mm from the Pi Zero position and stays there ([table](docs/fab/hard-constraints.md)). Mounting holes and 40-pin header are at the Pi Zero positions. The holes are 2.7 mm, for M2.5 screws. The USB openings of that case are made for micro USB, and it leaves about 2.3 mm under the board including its own floor, where our back has parts up to 1.5 mm high and the header's legs stand out by 2.0 mm ([3D check](docs/fab/mechanical.md)) |
+
+### The board is thin: how to handle it
+
+The board is 1.0 mm thick and bends more easily than one of 1.6 mm. Bending can crack the solder joints under the SoC and the memory chip, and you would not see it.
+
+- **Before you press a HAT on, put a spacer under the middle of the 40-pin header**, or press the HAT on before you screw the board down, with the board on a flat, hard, insulating surface. Without support in the middle the calculated strain is too high.
+- The spacer goes against the header's legs on the back. It must not conduct, must be firm, and may be at most 16 mm long and 6 mm wide: centred on the header, from the board edge inwards. It must touch no part. The legs stand out by about 2.0 mm.
+- **To pull a HAT off, hold the board at the header** and pull straight, evenly at both ends. Do not rock it and do not hold the board by the far edge.
+- **Do not press on the SoC**, also not to stick a heatsink on: support the board from behind, without pressing on the parts there.
+- **Do not lever a cable in a USB-C socket or in the HDMI socket, up, down or sideways.** Fix the cables so that they do not pull on the board. A bending load that the USB standard tests plugs with (0.75 Nm) is too much for this board. Plugging in straight is fine.
+
+Calculated with our plate model, not measured: [table](docs/fab/electrical/TABLES.md#10-bending-of-the-10-mm-board).
 
 ### The two USB-C connectors
 

@@ -18,14 +18,14 @@ Run the commands from the repository root with the Python of rea-hardware and `P
   - Proof: [PLAN.md](PLAN.md) | Who: owner | Today: **proven**
 - [x] R0.03 (H) 512 MB–1 GB accepted
   - Proof: [BRIEF.md](../BRIEF.md), hard constraint 4 | Who: owner | Today: **proven**
-- [x] R0.04 (H) Bottom-side decoupling allowed if needed; thickness left to us → **1.6 mm** (JLC's standard 6L impedance stacks; same mechanical as before)
-  - Proof: [BRIEF.md](../BRIEF.md), hard constraint 2 | Who: owner | Today: **proven** (the 1080A stackup is 1.54 mm by the quote page, inside the 1.6 mm option)
+- [x] R0.04 (H) Bottom-side decoupling allowed if needed; thickness left to us → **1.0 mm** (JLC's published stack JLC06101H-1080B, since 29 Dec for the short barrels of DRAM byte 0; it was 1.6 mm)
+  - Proof: [BRIEF.md](../BRIEF.md), hard constraint 2 | Who: owner | Today: **waiting for the layout** (0.9754 mm by JLC's page, tolerance ±10 % of 1.0 mm. The order page has to show the build at 1.0 mm)
 - [x] R0.05 v254 AD5 banked: commit ee81f5e on `engineering/ports254`, tag `hdi-final` (not for release)
   - Proof: `git show hdi-final` | Who: any agent | Today: **proven**
 
 ## R1 Process and rules (REA pipeline)
 - [~] R1.01 [JLC06161H-3313 selected and matched](process-v332/process_after.json). Order-specific acceptance remains at R8.
-  - Proof: `grep material hardware/tau-zero-rpi-clone.kicad_pcb`; [quote page](../fab/jlc-check-2026-12-28/README.md) | Who: any agent | Today: **waiting for the layout** (the stackup is now **JLC06161H-1080A**, orderable by the quote page of 28 Dec. The board file in the repository still says 3313)
+  - Proof: `grep material hardware/tau-zero-rpi-clone.kicad_pcb`; [quote page](../fab/jlc-check-2026-12-28/README.md) | Who: any agent | Today: **waiting for the layout** (the stackup is now **JLC06101H-1080B**, published at https://jlcpcb.com/impedance with thickness 1.0 mm, read 29 Dec. The quote page of 28 Dec was for 1.6 mm. `tools/rescope/set_stackup.py` writes it into a 1080A board)
 - [x] R1.02 [REA jlc-6l-std](https://github.com/CopperPilot/rea-hardware/pull/195) active, POFV through-only, no array bores on lands.
   - Proof: `rea/spec.yaml`, profile jlc-6l-std | Who: any agent | Today: **proven**
 - [~] R1.03 [Minimum track, drill and annular ring checked](process-v332/process_after.json). [Zero nominal drill-to-track gaps below 0.200 mm](pwm1-v384/drill-gap.json). [159 gaps below 0.201 mm](pwm1-v384/sensitivity-drill.json). Reconcile registration, spacing and mask rules with live findings.

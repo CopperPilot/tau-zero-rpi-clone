@@ -32,6 +32,14 @@ layout; take the test-pad positions from the released board.
 
 Do not use a surge generator or a supply that can overshoot: the clamp ED2 at TYPEC1 is rated for ESD and for a surge of 1 A (8/20 us), no more.
 
+**The board is 1.0 mm thick and bends easily.** Bending can crack the joints under U1 and UD1, and a cracked joint looks like a firmware or DRAM fault.
+
+- HAT: only with an insulating, firm spacer under the middle of the header, against the legs of DP40 on the back (at most 16 x 6 mm, centred on the header, from the board edge inwards, touching no part), or before the board is screwed down. Pull it off straight, with the board held at the header.
+- Do not press on U1, also not with a probe or a heatsink, unless the board is supported from behind.
+- Fix the cables of TYPEC1, TYPEC2 and HDMI1 to the bench before you start, so that nothing levers the plugs.
+
+Figures: `docs/fab/electrical/TABLES.md`, section 10. Our plate model, not measured.
+
 ## 1. Rail checks before SPL runs
 
 The AXP313A comes up with its factory (OTP) defaults; they are not in the public datasheet
@@ -572,6 +580,7 @@ Tabs 25 and 26 are GND.
   1.2 A of its three contacts. It is on whenever +5V1 is present and has no control from software. On a short it limits, heats up, switches off at about 170 C and tries again by itself.
   A hard short can still pull +5V1 down, and with it TYPEC2 and HDMI, for the 5 us or so that U9 needs. With the rest of the board at full load it can trip U6. The whole board then loses power, and U6 tries again
   about every 110 ms until the short is removed. **This is accepted: the parts are protected, the board does not keep running** (from about 0.9 A of board current in the worst case, `docs/fab/electrical/STARTUP.md`). Do not test a short on purpose.
+- **Press a HAT on only with the spacer of section 0 under the header.** The board is thin.
 - **Never plug the ribbon, a HAT, or anything on them, with power on.** U9 needs about 5 us to react, and a 10 uF capacitor on the other side is full before that. It pulls +5V1 to about 3.8 V, and TYPEC2 and HDMI with it.
   Shut Linux down, then pull the plug at TYPEC1. After `poweroff` alone the PMIC may start again by itself (11.17). Accessories that are fitted before power-on may have up to 100 uF on the 5 V pins, J1 and DP40 added up. The 120 uF that
   USB 2.0 section 7.2.4.1 asks of a hub at its downstream ports belong behind the port switches of the breakout, not directly on J1. USB devices may be plugged behind the breakout if it has a current-limited switch with a soft start per port.

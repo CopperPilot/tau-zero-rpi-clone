@@ -165,12 +165,12 @@ fab:
   jlc_lcsc_stock_boards: 5
   jlc_assembly_reserve: true
   layers: 6
-  thickness_mm: 1.6
+  thickness_mm: 1.0
   assembly_sides:
   - top
   - bottom
-  stackup: 'JLC06161H-1080A, 1.6 mm: F.Cu (sig) / 1080 0.0764 / In1 GND / core 0.6 / In2 sig / 3313 0.0918 / In3 GND / core
-    0.6 / In4 power / 1080 0.0764 / B.Cu (sig). Saved exactly in Board Setup.'
+  stackup: 'JLC06101H-1080B, 1.0 mm: F.Cu (sig) / 1080 0.0764 / In1 GND / core 0.3 / In2 sig / 3313 0.0918 / In3 GND / core
+    0.3 / In4 power / 1080 0.0764 / B.Cu (sig). Saved exactly in Board Setup.'
   via_process: POFV_epoxy_filled_capped
   min_clearance_mm: 0.09
   min_track_mm: 0.09
@@ -950,7 +950,7 @@ requirements:
 - id: R3_6LAYER_IMPEDANCE_POFV
   text: 6-layer PCB with controlled impedance, JLCPCB 0.09 mm / 0.20 mm rules, dog-bone/POFV BGA escape, and senior-grade
     high-speed routing
-  how_met: JLCPCB 6-layer stackup JLC06161H-1080A (1.6 mm, 0.0764 mm 1080 outer prepregs), through vias only. In1.Cu and In3.Cu
+  how_met: JLCPCB 6-layer stackup JLC06101H-1080B (1.0 mm, 0.0764 mm 1080 outer prepregs), through vias only. In1.Cu and In3.Cu
     carry GND, In4.Cu carries power, F.Cu, In2.Cu and B.Cu carry signals. Project min_clearance = 0.09 mm, min_track_width
     = 0.09 mm and min_hole_clearance = 0.20 mm in hardware/tau-zero-rpi-clone.kicad_pro with no silenced DRC rules. DDR3L
     is 50 ohm single-ended and 100 ohm differential.
@@ -962,7 +962,7 @@ requirements:
   quantity: LCSC stock for 5 boards with JLCPCB loss allowance, 6-layer Gerbers
 decisions:
 - question: Memory, radio and process of the six-layer board
-  choice: One Samsung K4B4G1646E-BYMA 512 MB DDR3L, AMPAK AP6212 with a chip antenna, JLC06161H-1080A with through vias. No
+  choice: One Samsung K4B4G1646E-BYMA 512 MB DDR3L, AMPAK AP6212 with a chip antenna, JLC06101H-1080B with through vias. No
     HDI
   reason: JLCPCB standard 6-layer assembly. The entries for the 1 GB LPDDR4 ten-layer HDI board were removed here.
 - question: Deliverable scope and LCSC sourcing for 0-stock MPNs

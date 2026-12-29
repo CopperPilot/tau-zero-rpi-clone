@@ -64,7 +64,8 @@ Layout M, state p2 of 28 Dec (stackup 1080A, 1.575 mm). The gate wants the same 
 | Byte 1 | DM1 and both DQS1 lines 2, DQ8 to DQ15 none, **difference 2** | the same lines, the same numbers |
 | Commands and clock | 15 lines with 2, 13 with none, **difference 2** | 14 with 2, 14 with none. Only A0 differs: none there, 2 here |
 
-**What a via costs:** F.Cu to B.Cu is 1.54 mm, 10.9 ps. **One pair is 21.8 ps.** In3 to B.Cu is 5.1 ps, a pair 10.2 ps. On the reference, a board of 0.66 mm, a pair is 8.5 ps.
+**What a via costs** on 1080A, 1.6 mm, and in every ps value of this file: F.Cu to B.Cu is 1.54 mm, 10.9 ps. **One pair is 21.8 ps.** In3 to B.Cu is 5.1 ps, a pair 10.2 ps. On the reference, a board of 0.66 mm, a pair is 8.5 ps.
+Since 29 Dec the board is 1.0 mm thick (JLC06101H-1080B): F.Cu to B.Cu is 0.94 mm, by length 6.7 ps, a pair 13.3 ps. The tables of this file have to be made again on the final board.
 **These delays are already in the lengths and the ps of `board.ddr`,** and so in the budget above. The reference covers the counts. It does not cover our longer barrels, but those are counted.
 
 **What is not counted** is the extra delay from inductance and capacitance. Micron TN-41-13, "Vias", wants the same number "in most cases", otherwise the least difference. It gives 20 ps per via as the most to consider, length included.

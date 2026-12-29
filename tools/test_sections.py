@@ -10,8 +10,8 @@ from rescope.make_critical import ROOT, STEM
 def test_measured_lines_distinguish_open_geometry_and_stack_effects():
     cfg = critical.Design.model_validate(json.loads((ROOT / "rea/critical.json").read_text()))
     board = routing.load(ROOT / f"hardware/{STEM}.kicad_pcb")
-    # JLC06161H-1080A: 1080 prepreg outside, 3313 between the second and third inner layer.
-    assert [gap for gap, _ in board.stack.gaps] == pytest.approx([.0764, .6, .0918, .6, .0764])
+    # JLC06101H-1080B: 1080 prepreg outside, 3313 between the second and third inner layer.
+    assert [gap for gap, _ in board.stack.gaps] == pytest.approx([.0764, .3, .0918, .3, .0764])
     result = GateResult("lines", "electrical", "Sections")
     line_sections.check(board, cfg.groups, cfg.line_sections, result)
     paths = result.metrics["line_sections"]["paths"]

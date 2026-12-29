@@ -2,7 +2,7 @@
 
     PYTHONPATH=<rea-hardware>/src python tools/rescope/process_checks.py [board.kicad_pcb]
 
-jlc_hdi accepts only JLC's ten-layer HDI stacks, so it cannot run on JLC06161H-1080A, and neither board.jlc_6l nor
+jlc_hdi accepts only JLC's ten-layer HDI stacks, so it cannot run on JLC06101H-1080B, and neither board.jlc_6l nor
 board.via_lands measures these three. The parts that do not depend on the stack are called from the same pipeline module.
 Limits: section "process" of rea/critical-limits.json.
 """

@@ -10,11 +10,11 @@ d["product"]["summary"] = ("65 x 30 mm 6-layer Allwinner H616/H618 quad-core Cor
                            "16-bit DDR3L, AXP313A PMIC, 16 MB SPI NOR, Wi-Fi 4 + BT 4.1 (AMPAK AP6212), Mini-HDMI, dual "
                            "USB-C, MicroSD, 24-pin FPC and 40-pin GPIO, for JLCPCB standard 6-layer PCBA (no HDI).")
 f = d["fab"]
-f.update(process_variant="jlc-6l-std", layers=6, thickness_mm=1.6, jlc_lcsc_stock_boards=5, assembly_sides=["top", "bottom"], via_process="POFV_epoxy_filled_capped",
+f.update(process_variant="jlc-6l-std", layers=6, thickness_mm=1.0, jlc_lcsc_stock_boards=5, assembly_sides=["top", "bottom"], via_process="POFV_epoxy_filled_capped",
          min_clearance_mm=0.09, min_track_mm=0.09, min_via_drill_mm=0.15, min_via_diameter_mm=0.3,
          min_hole_clearance_mm=0.2, min_copper_to_edge_mm=0.3,
-         stackup=("JLC06161H-1080A, 1.6 mm: F.Cu (sig) / 1080 0.0764 / In1 GND / core 0.6 / In2 sig / 3313 0.0918 / "
-                  "In3 GND / core 0.6 / In4 power / 1080 0.0764 / B.Cu (sig). Saved exactly in Board Setup."))
+         stackup=("JLC06101H-1080B, 1.0 mm: F.Cu (sig) / 1080 0.0764 / In1 GND / core 0.3 / In2 sig / 3313 0.0918 / "
+                  "In3 GND / core 0.3 / In4 power / 1080 0.0764 / B.Cu (sig). Saved exactly in Board Setup."))
 f.pop("hdi", None)
 e = d["electrical"]
 e["ddr_rules"] = "micron-tn4113-ddr3"
@@ -164,7 +164,7 @@ need["R2_SCHEMATIC_TOPOLOGY"].update(
             "24-pin/40-pin I/O. Memory and radio differ from the reference: firmware/BRINGUP.md lists the changes.",
     quantity="Top sheet + 6 hierarchical sub-sheets, 0 ERC errors")
 need["R3_6LAYER_IMPEDANCE_POFV"].update(
-    how_met="JLCPCB 6-layer stackup JLC06161H-1080A (1.6 mm, 0.0764 mm 1080 outer prepregs), through vias only. In1.Cu and In3.Cu carry "
+    how_met="JLCPCB 6-layer stackup JLC06101H-1080B (1.0 mm, 0.0764 mm 1080 outer prepregs), through vias only. In1.Cu and In3.Cu carry "
             "GND, In4.Cu carries power, F.Cu, In2.Cu and B.Cu carry signals. Project min_clearance = 0.09 mm, min_track_width = 0.09 mm and "
             "min_hole_clearance = 0.20 mm in hardware/tau-zero-rpi-clone.kicad_pro with no silenced DRC rules. DDR3L is 50 ohm single-ended "
             "and 100 ohm differential.",
@@ -195,7 +195,7 @@ for row in rows:
     elif q.startswith("Relocation of U61"):
         row.update(reason=row["reason"].replace("LPDDR4 fan-out vias (DQ5-7, CA5, etc.)", "DRAM fan-out vias"))
 if not any(row["question"] == FIRST for row in rows):
-    rows.insert(0, dict(question=FIRST, choice="One Samsung K4B4G1646E-BYMA 512 MB DDR3L, AMPAK AP6212 with a chip antenna, JLC06161H-1080A with through "
+    rows.insert(0, dict(question=FIRST, choice="One Samsung K4B4G1646E-BYMA 512 MB DDR3L, AMPAK AP6212 with a chip antenna, JLC06101H-1080B with through "
                                                "vias. No HDI",
                         reason="JLCPCB standard 6-layer assembly. The entries for the 1 GB LPDDR4 ten-layer HDI board were removed here."))
 d["decisions"] = rows
