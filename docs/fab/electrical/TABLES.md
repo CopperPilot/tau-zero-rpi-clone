@@ -87,12 +87,23 @@ Allwinner's data sheet gives no currents ("contact Allwinner FAE", H p35), but i
 | Check | Requirement (source) | Ours | Margin | Basis | Result |
 |---|---|---|---|---|---|
 | Input limit, U6.9, RE2 1.27k | ILIM = 3334/R (E p30); 11 % between the test points of E p9 | 2.63 A nominal, 2.299-2.964 A over part, 0.5 % and 200 ppm/K | 0.036 A below a 3 A source | C | PASS |
-| All loads at peak, 1008 MHz, TYPEC2 0.5 A, J1 and DP40 empty | 2.299 A, the lowest limit | 2.248 A at 4.845 V at the plug, 2.172 A at 5.0 V (PMIC and U3 at 80 %, U8 at 90 %) | 0.051 / 0.127 A | A (efficiency) | **OPEN**. Inside from 4.845 V; 1 mA left at 4.75 V. Every load is the maximum of its source, all at once. N1 measured 0.431 A at 5.12 V for a similar board at full CPU load |
+| Planned full load, 1008 MHz, TYPEC2 0.5 A, J1 and DP40 empty | 2.299 A, the lowest limit | 5.77 W of load, 7.21 W at +5V, made up below: 2.248 A at 4.845 V at the plug, 2.172 A at 5.0 V (PMIC and U3 at 80 %, U8 at 90 %) | 0.051 / 0.127 A | A (efficiency, DRAM, IO) | **OPEN**. Inside from 4.845 V; 1 mA left at 4.75 V. N1 measured 0.431 A at 5.12 V for a similar board at full CPU load. R9.12 closes it |
+| Each rail at its own maximum at once, TYPEC2 0.5 A | as above | 8.85 W at +5V: 2.62 A at 4.845 V, 2.53 A at 5.0 V, 2.48 A at 5.1 V | **-0.33 / -0.24 / -0.18 A** | A (efficiency) | **OPEN**. Not expected: no board measured near it (N1: 2.2 W). U6 may then switch off and the board restarts. R9.12 closes it |
 | The accessory budget in full use | as above | 2.271 A (2.9 W at 4.845 V), 2.259 A (3.2 W at 5.0 V), 2.275 A (3.5 W at 5.1 V) | 0.024 A | A (efficiency) | **OPEN**. The board does not enforce the budget |
 | Two USB devices at 0.5 A on J1 | as above | 1.07 A out of U8, 5.6 W | over the budget by 2.7 W | C | **FAIL, accepted by the owner on 29 Dec**: not required, the budget stays. Section 8 row 13 |
 | FPC 5 V contacts, J1.1, .12, .23 | 0.4 A each, 1.2 A (05A20L24P) | 0.99 A, highest limit of U9 | 0.21 A | C | PASS |
 | FPC 3.3 V contact, J1.9 | 0.4 A | Load is the user's | - | - | Condition in BRINGUP.md |
 | Source | - | USB-C supply rated 3 A that holds at least 4.845 V at the plug. The board does not read Rp, so it cannot tell a weaker source | - | - | Condition |
+
+**Two sets of loads, for two questions.** The input current, the accessory budget and the start-up model take what the rails are planned to draw **together**: 5.77 W. Copper, heating (5e) and voltage drops take the maximum of **each rail alone**, as in 1a, because each rail must carry its own.
+
+| Part of the 5.77 W | Load | Where it comes from | Against 1a |
+|---|---|---|---|
+| CPU | 1.13 W | 1.8 A at 1.1 V and 1512 MHz (G p9), scaled to 1008 MHz and 1.02 V | Lower than 1.8 A, by our clock cap |
+| SYS with GPU | 1.50 W | 1.6 A at 0.94 V (G p9), in full although the GPU is off | The same |
+| +3V3 | 1.88 W | 0.566 A: radio sending 0.32 (C p79), SD card 0.2, flash 0.025 A and small ones | The same |
+| DRAM | 0.95 W | 0.7 A at 1.36 V: **assumed** | **Lower**: 1.0 A, 1.36 W |
+| IO and +1V8 | 0.3 W | **Assumed** | **Lower**: 0.2 and 0.1 A. Both regulators are linear, so 1.5 W at +5V instead of 0.38 W |
 
 ### 1d. Voltages
 | Check | Netlist | Limits (source) | Ours | Margin | Basis | Result |
@@ -358,24 +369,27 @@ Scaled to 1008 MHz with clock and voltage squared (1.02 V against an assumed 1.1
 
 ### 5b. Upper end, from the maxima of the design guide
 Two resistances in series: junction to board 15.4 C/W (H p57, JEDEC board), board to still air 19 C/W (14 to 29, **assumed**, `docs/rescope/thermal-v385`).
-CPU 0.98 W (1.13 W at 1.02 V) at 1008 MHz and 0.42 W at 480 MHz, scaled from 1.8 A at 1.1 V and 1512 MHz (G p9). DRAM interface 0.53 W and the rest of the board 1.0 W: **assumed**. SYS: 0 W, or 1.50 W as in G p9 with the GPU.
+CPU 0.98 W (1.13 W at 1.02 V) at 1008 MHz and 0.42 W at 480 MHz, scaled from 1.8 A at 1.1 V and 1512 MHz (G p9). The rest of the board 1.0 W: **assumed**. SYS: 0 W, or 1.50 W as in G p9 with the GPU.
+DRAM interface inside the SoC, **assumed**: 0.53 W of the planned 0.95 W, or 0.94 W if the rail takes the 1 A of G p9 (1.36 W). In both the memory chip itself takes the other 0.42 W (0.31 A, D p41).
 N1 shows that this is pessimistic: its CPU and SYS maxima do not occur together in a CPU test.
 
-| Board / junction | 25 C air | 40 C air |
-|---|---|---|
-| 1008 MHz, SYS 0 W | 73 / 96 C | 88 / 111 C |
-| 1008 MHz, SYS 1.5 W | 101 / 148 C | 116 / 163 C |
-| 480 MHz, SYS 0 W | 62 / 77 C | 77 / 92 C |
-| 480 MHz, SYS 1.5 W | 91 / 128 C | 106 / 143 C |
+| Board / junction | 0.53 W, 25 C air | 0.53 W, 40 C air | 0.94 W, 25 C air | 0.94 W, 40 C air |
+|---|---|---|---|---|
+| 1008 MHz, SYS 0 W | 73 / 96 C | 88 / 111 C | 81 / 110 C | 96 / 125 C |
+| 1008 MHz, SYS 1.5 W | 101 / 148 C | 116 / 163 C | 109 / 162 C | 124 / 177 C |
+| 480 MHz, SYS 0 W | 62 / 77 C | 77 / 92 C | 70 / 91 C | 85 / 106 C |
+| 480 MHz, SYS 1.5 W | 91 / 128 C | 106 / 143 C | 98 / 142 C | 113 / 157 C |
+
+With 0.94 W only 480 MHz without SYS at 25 C stays under 105 C. What is above goes into README and does not block (owner, 28 Dec).
 
 SoC power that holds a limit: 70 C 0.76 W / 0.32 W (25 / 40 C air), 105 C 1.77 W / 1.34 W, 110 C 1.92 W / 1.48 W.
 
 ### 5c. Result
 | Check | Limit (source) | Ours | Result |
 |---|---|---|---|
-| Full CPU load at 1008 MHz for a long time, no heatsink | 110 C (H p35) | 67 to 96 C by 5a, up to 163 C by 5b | **OPEN** |
+| Full CPU load at 1008 MHz for a long time, no heatsink | 110 C (H p35) | 67 to 96 C by 5a, up to 177 C by 5b | **OPEN** |
 | The same with the cooling map | No unplanned shutdown | The CPU slows down from 70 C, to 480 MHz at the lowest | In the firmware, confirmed in the built image. Whether it is enough: next row |
-| Slowest clock still under 105 C | 105 C | 5b: SYS up to 0.82 W at 25 C, 0.39 W at 40 C | **OPEN** until SYS is measured |
+| Slowest clock still under 105 C | 105 C | 5b: SYS up to 0.82 W at 25 C, 0.39 W at 40 C. With 0.94 W for the DRAM interface 0.41 W at 25 C, and at 40 C none: 106 C | **OPEN** until SYS is measured |
 | DRAM case temperature | 85 C with 7.8 us refresh, 95 C with 3.9 us (D p44) | Board at most 3.16 W at 25 C air, 2.37 W at 40 C for 85 C; 3.68 and 2.89 W for 95 C | **OPEN**: 1.68 to 2.21 W stay under it, a board with radio and SD at their peak may not |
 | **DRAM refresh** | as above | 3.9 us always (3852 ns at 648 MHz, read back from the built SPL) | Right up to 95 C case temperature. Nothing limits the DRAM temperature itself |
 
@@ -428,7 +442,7 @@ Every net of over 8 K, of 22: the supply nets, the ground, and the nodes between
 
 - **+5V follows:** the inputs of U2 take the added power at 80 % efficiency, those of the LDOs the added current. +5V and TYPEC1_VBUS then carry up to 2.7 A: over the lowest limit of U6 (2.30 A), under its highest (2.96 A). So all of it at once is only possible with a U6 that limits late.
 - **Voltage drops with these loads: no margin is negative.** Least margin of the rail in mV, before and now. D base_d25: SYS 15.0 to 11.2, DRAM 19.6 to 14.5 (base_d23: 13.3 to 5.5), CPU 9.2 to 8.7, AVCC 0.5; +3V3_VCC_IO and +1V8 are not joined there. M b25: **SYS 8.1 to 1.5**, IO 71.6 to 18.9, CPU 18.2 to 16.5, DRAM 27.5 to 25.3, 1.8 V 39.0 to 17.4, AVCC 1.0 to 0.8. No limit was changed.
-- **OPEN: the +5V side of the voltage drops keeps the balance of 28 Dec**, 0.97 A into U2, which is SYS 1.1, DRAM 0.7, IO 0.06 and +1V8 0.046 A. So do the input current, the budget for accessories, the start-up simulation and the temperatures of 5b. With the loads above all at once U6 would limit: a decision of its own.
+- **The +5V side of the voltage drops keeps the balance of 28 Dec**, 0.97 A into U2, which is SYS 1.1, DRAM 0.7, IO 0.06 and +1V8 0.046 A. So do the input current, the budget for accessories, and the start-up simulation. That is on purpose, see 1c: loads together and the maximum of each rail alone are two questions.
 - **Switch nodes:** effective current of load and ripple: PMIC 3 MHz (X p11, typical), U3 1 MHz, coils 30 % under their value. For U8 the peak of L3 as if it flowed all the time, 1.35 A. LW1 at 0.37 A (C p9).
 - **Laminate:** JLC06161H-1080A as in the board file: 0.0764 mm between F.Cu and In1 and between In4 and B.Cu, 0.6 mm between In1 and In2 and between In3 and In4, 0.0918 mm between In2 and In3. FR-4 at 0.23 W/(m K) ([TI SNVA419C](https://www.ti.com/lit/an/snva419c/snva419c.pdf) PDF p4), the lower of two values found; [TI SNVA183B](https://www.ti.com/lit/an/snva183b/snva183b.pdf) p8 uses 0.3. JLC gives none for this laminate.
 - **Left out, makes the result too high:** heat through the parts, from the rails into the air and into other nets. The contact spots of pads and vias pass no heat to the ground, and the current enters a land at a spot of half its width: about 3 K at LX2 on M by the reviewer.

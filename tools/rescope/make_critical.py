@@ -281,8 +281,8 @@ def dc_drop(design, protection, feedback, case_name="Simultaneous load", reserve
     buck = out["+3V3"] * 3.39 / (PATH_V * .8)
     # U10 is a linear regulator: its input current is its load, the share of its three balls in the planning load of 30 mA, which U2 carried before.
     avcc_in = .03 * 3 / 7
-    # They are the balance of 28 Dec (SYS 1.1, DRAM 0.7, IO 0.06, +1V8 0.046 A) and do not follow the rails above: with those the board takes more than the
-    # lowest limit of U6, see docs/fab/electrical/TABLES.md 5e. necks.py raises them for the heat.
+    # They are what the rails take together (SYS 1.1, DRAM 0.7, IO 0.06, +1V8 0.046 A). The rails above have each its own maximum, which is another question:
+    # docs/fab/electrical/TABLES.md 1c. necks.py raises the inputs for the heat.
     pmic = {"U2.2": .24, "U2.17": .37, "U2.20": .36}
     usb_a, hdmi_a, acc_a = (sum(p.values()) for p in (usb, hdmi, flex))
     header_A = sum(a for p, a in flex.items() if p.startswith("DP40."))
