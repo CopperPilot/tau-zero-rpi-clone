@@ -38,6 +38,11 @@ def test_every_part_with_a_direction_has_its_sheet_and_picture(pages):
         row, = [line for line in text.splitlines() if line.startswith(f"| {ref} | C")]
         assert f"| {ref}.png |" in row and row.count("|") == 12
     assert "NCD0402R1 |" in text and "NCD0402G1 |" in text
+    need = text.split("## Need the picture")[1].split("## Parts that may")[0]
+    first = next(line for line in need.splitlines() if line.startswith("U10") or ", U10" in line)
+    assert {"U2", "U4", "U5", "U9", "Y3", "Q4", "Q5", "DP40", "J1"} <= set(first.split(". ")[0].split(", ")) and "Q4 and Q5: a wrong view swaps gate and source" in need
+    assert all(f"ED{n}" in need for n in (7, 9, 10, 15, 17, *range(20, 28))) and "TF1" in need and "Reel orientation" in need and "Top mark" in need
+    assert "stale file" not in text
 
 
 def test_named_files_exist():
