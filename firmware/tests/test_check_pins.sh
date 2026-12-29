@@ -225,4 +225,5 @@ netcase "R56 not fitted"                     "dnp:R56:-" "100000 ohm"
 netcase "U10 without its output capacitors"  "value:C56:100nF" "capacitor at"
 netcase "U10 output capacitor not fitted"    "dnp:C56:-" "capacitor at"
 netcase "U10 without its input capacitor"    "move:C55.1:-" "capacitor at"
+netcase "pull-down on SDIO D2 (radio to gSPI)" "move:R15.1:WL_SDIO_D2" "WL_SDIO_D2 also reaches R15.1"
 echo; echo "$pass passed, $failn failed"; [ "$failn" = 0 ]

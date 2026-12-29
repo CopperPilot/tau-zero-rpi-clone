@@ -279,6 +279,15 @@ The nets BT_PCM_CLK, BT_PCM_SYNC, BT_PCM_DIN and BT_PCM_DOUT are gone. They were
 - **Limits:** none of `rea/critical-baseline.json` named these nets, so `rea/critical-removed.json` has no row for them. The one check that goes is the 23 mm length budget of U1.B10 to UW1.26 in `tools/rescope/control_paths.py`, with its connection in `radio_connections.py`.
 - `firmware/check_pins.py` no longer excuses PG11 to PG14: wiring one of them without a device tree binding fails. Nothing in the image sources changed.
 
+## SDIO pull-ups RW1 to RW5 removed, 29 Dec 2026 (branch fab/no-rw-pullups)
+RW1 (WL_SDIO_CMD), RW2 to RW5 (D0 to D3), 10k each to +3V3, are gone. The five nets keep U1 and UW1. Nothing else changed in the netlist. Both layouts must be synced with `tools/rescope/sync_board.py`.
+
+- **Why it is allowed:** U1 has 15 kOhm +/-20 % on PG1 to PG5 (H616 data sheet p36), on from reset (user manual p711-713), and the CYW43438 sheet accepts pull-ups inside the host, 10 to 100 kOhm (p54). R15, RW21, RC4, RC5, R5, R6, R32, RC1 and RC3 stay and may stand anywhere on their nets. Table, reasons and what else could go: [TABLES.md section 6a](TABLES.md#6a-sdio-pull-ups-inside-u1-and-the-other-pull-resistors-at-the-radio-and-the-header).
+- **Conditions:** `bias-pull-up` stays in the mmc1 pins of both device trees, and **WL_SDIO_D2 is never pulled low**: the radio would start in gSPI (CYW43438 p57). `check_built_limits.py` and `check_pins.py` hold these two.
+- **Risk:** the boards we know fit external ones (27k to 47k). Ours is measured in BRINGUP.md 11.16.
+- **Firmware image:** no change, both built device trees already have the setting.
+- **Checks that went with the parts:** 15 rows about their bodies and lands (`rea/critical-removed.json`), one contact and three branch lengths in `tools/rescope/control_paths.py`, two contacts in `radio_connections.py`. The lengths from U1 to UW1 stay checked.
+
 ## Conditions, not schematic changes
 - Supply: a USB-C source rated 3 A that holds at least 4.845 V at the TYPEC1 plug at 2.3 A. At 4.75 V the calculated eFuse margin at full load is only 1 mA, so 4.75 V is not supported. Never feed 5 V into the header or the FPC: the board cannot be powered there.
 - Heat: unthrottled full load fails in the model (about 130 C at 25 C air). Use a heatsink or frequency cap, and measure SoC power.

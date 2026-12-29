@@ -953,6 +953,11 @@ def check_dedicated(nl):
     ]
     for good, what in chain:
         (ok if good else fail)("USB1 hardware VBUS control: " + what)
+    # Radio: low on SDIO_DATA_2 when WL_REG_ON rises selects gSPI (CYW43438 002-14796 table 18). The pull-ups are inside U1, so nothing else may sit on the line
+    ball, net = nl.soc["PG4"]
+    others = sorted("%s.%s" % (r, p) for r, p, _ in nl.nets[net] if (r, p) not in (("U1", ball), ("UW1", "14")))
+    (fail if others else ok)("radio: WL_SDIO_D2 only joins U1 and UW1, nothing can pull it low" if not others else
+                             "radio: WL_SDIO_D2 also reaches %s; low at start switches the radio to gSPI" % ", ".join(others))
     # USB0 role switch impossible: CC pull-downs only, no ID/VBUS-detect pin on U1
     for cc in ("A5", "B5"):
         cnet = pe("TYPEC1", cc)

@@ -16,7 +16,7 @@ def u32(*n):
     return struct.pack(f">{len(n)}I", *n)
 
 
-def nodes(cap=1008000000, slow=70000, stop=105000, cpus=4, maps=4, kind=b"passive\0", sensor=b"okay\0", full=bl.NO_LIMIT):
+def nodes(cap=1008000000, slow=70000, stop=105000, cpus=4, maps=4, kind=b"passive\0", sensor=b"okay\0", full=bl.NO_LIMIT, sdio=None, group=None):
     out = {"/": {}, "/cpus": {}, "/opp": {"compatible": b"allwinner,sun50i-h616-operating-points\0"}, "/sensor": {"phandle": u32(9), "status": sensor}, "/thermal-zones": {}}
     for hz in (480000000, cap):
         out[f"/opp/opp-{hz}"] = {"opp-hz": struct.pack(">Q", hz)}
@@ -28,7 +28,13 @@ def nodes(cap=1008000000, slow=70000, stop=105000, cpus=4, maps=4, kind=b"passiv
     base = "/thermal-zones/cpu-thermal"
     out |= {f"{base}/trips/alert": {"type": kind, "temperature": u32(slow), "phandle": u32(30)}, f"{base}/cooling-maps": {},
             f"{base}/cooling-maps/map0": {"trip": u32(30), "cooling-device": b"".join(u32(20 + i, full, full) for i in range(maps))}}
+    pins = {"pins": b"".join(f"PG{n}\0".encode() for n in range(6)), "bias-pull-up": b"", "phandle": u32(40)}
+    out |= {"/soc": {}, "/soc/pinctrl": {}, "/soc/pinctrl/mmc1-pins": pins if group is None else group, "/soc/pinctrl/bare": {"pins": b"PG4\0", "phandle": u32(41)},
+            bl.SDIO: {"status": b"okay\0", "pinctrl-names": b"default\0", "pinctrl-0": u32(40)} | (sdio or {})}
     return out
+
+
+ALL = b"PG0\0PG1\0PG2\0PG3\0PG4\0PG5\0"
 
 
 def blob(tree):
@@ -77,7 +83,14 @@ def test_a_good_build_passes(tmp_path):
 @pytest.mark.parametrize("change, words", [
     (dict(cap=1032000000), "highest CPU clock 1032"), (dict(cap=600000000), "highest CPU clock 600"), (dict(slow=75000), "slows down from 75"), (dict(slow=60000), "slows down from 60"),
     (dict(stop=110000), "shuts down at [110]"), (dict(maps=3), "3 of 4 CPUs"), (dict(maps=0), "0 of 4 CPUs"), (dict(kind=b"active\0"), "0 of 4 CPUs"), (dict(full=1), "0 of 4 CPUs"),
-    (dict(sensor=b"disabled\0"), "sensor is off")])
+    (dict(sensor=b"disabled\0"), "sensor is off"),
+    # the SDIO pull-ups inside U1: RW1 to RW5 are gone, so nothing else holds these lines
+    (dict(group={"pins": ALL, "phandle": u32(40)}), "no bias-pull-up on PG1, PG2, PG3, PG4, PG5"), (dict(group={"pins": ALL, "bias-disable": b"", "phandle": u32(40)}), "no bias-pull-up on PG1"),
+    (dict(group={"pins": ALL, "bias-pull-down": b"", "phandle": u32(40)}), "no bias-pull-up on PG1"),
+    (dict(group={"pins": ALL.replace(b"PG4\0", b""), "bias-pull-up": b"", "phandle": u32(40)}), "no bias-pull-up on PG4"),
+    (dict(sdio={"pinctrl-0": b""}), "no bias-pull-up on PG1"), (dict(sdio={"pinctrl-0": u32(40, 41)}), "no bias-pull-up on PG4"),
+    (dict(sdio={"pinctrl-names": b"default\0sleep\0", "pinctrl-1": u32(41)}), "pin state sleep: no bias-pull-up on PG4"),
+    (dict(sdio={"pinctrl-names": b"idle\0"}), "no default pin state"), (dict(sdio={"status": b"disabled\0"}), "missing or off")])
 @pytest.mark.parametrize("which", ["uboot", "linux"])
 def test_each_limit_of_the_device_tree(tmp_path, change, words, which):
     bad = build(tmp_path, **{which: nodes(**change)})

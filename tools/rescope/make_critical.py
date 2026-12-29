@@ -171,7 +171,7 @@ def startup():
         **dict.fromkeys(["U2.12", "U1.D10", "R39.1"], IO), **dict.fromkeys(["R39.2", "R46.1", "U3.1"], "Net-(U3-EN)"),
         "R46.2": "GND", **dict.fromkeys(["U3.4", "U2.2", "U2.17", "U2.20"], "+5V"),
         "U3.3": "Net-(U3-LX)", "L2.1": "Net-(U3-LX)",
-        **dict.fromkeys(["L2.2", "U1.D7", "UW1.9", "UW1.22", "R5.1", "R6.1", "RW1.1", "RW2.1", "RW3.1", "RW4.1", "RW5.1",
+        **dict.fromkeys(["L2.2", "U1.D7", "UW1.9", "UW1.22", "R5.1", "R6.1",
                          "C11.1", "C12.1", "RW22.1"], "+3V3"),
         **dict.fromkeys(["RW22.2", "CW27.1", "Y3.1", "Y3.2", "Y3.3"], RADIO + "WL_LPO_VCC"),
         **dict.fromkeys(["U2.15", "U1.D12", "U1.L14", "RS7.1", "RP5.1", "RP7.1"], "+1V8"),

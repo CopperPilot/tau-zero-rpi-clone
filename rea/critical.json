@@ -2636,36 +2636,8 @@
       "source": "Yageo RC0201 body table",
       "spacing_class": "0201"
     },
-    "RW1": {
-      "lcsc": "C106225",
-      "size_mm": [
-        0.6,
-        0.3
-      ],
-      "max_size_mm": [
-        0.63,
-        0.33
-      ],
-      "minimum_gap_mm": 0.2,
-      "source": "Yageo RC0201 body table",
-      "spacing_class": "0201"
-    },
     "RW10": {
       "lcsc": "C273283",
-      "size_mm": [
-        0.6,
-        0.3
-      ],
-      "max_size_mm": [
-        0.63,
-        0.33
-      ],
-      "minimum_gap_mm": 0.2,
-      "source": "Yageo RC0201 body table",
-      "spacing_class": "0201"
-    },
-    "RW2": {
-      "lcsc": "C106225",
       "size_mm": [
         0.6,
         0.3
@@ -2693,48 +2665,6 @@
       "spacing_class": "0201"
     },
     "RW22": {
-      "lcsc": "C106225",
-      "size_mm": [
-        0.6,
-        0.3
-      ],
-      "max_size_mm": [
-        0.63,
-        0.33
-      ],
-      "minimum_gap_mm": 0.2,
-      "source": "Yageo RC0201 body table",
-      "spacing_class": "0201"
-    },
-    "RW3": {
-      "lcsc": "C106225",
-      "size_mm": [
-        0.6,
-        0.3
-      ],
-      "max_size_mm": [
-        0.63,
-        0.33
-      ],
-      "minimum_gap_mm": 0.2,
-      "source": "Yageo RC0201 body table",
-      "spacing_class": "0201"
-    },
-    "RW4": {
-      "lcsc": "C106225",
-      "size_mm": [
-        0.6,
-        0.3
-      ],
-      "max_size_mm": [
-        0.63,
-        0.33
-      ],
-      "minimum_gap_mm": 0.2,
-      "source": "Yageo RC0201 body table",
-      "spacing_class": "0201"
-    },
-    "RW5": {
       "lcsc": "C106225",
       "size_mm": [
         0.6,
@@ -2958,11 +2888,6 @@
       "UW1.22": "+3V3",
       "R5.1": "+3V3",
       "R6.1": "+3V3",
-      "RW1.1": "+3V3",
-      "RW2.1": "+3V3",
-      "RW3.1": "+3V3",
-      "RW4.1": "+3V3",
-      "RW5.1": "+3V3",
       "C11.1": "+3V3",
       "C12.1": "+3V3",
       "RW22.1": "+3V3",
@@ -5276,14 +5201,9 @@
         "RS7": "C106225",
         "RS8": "C274346",
         "RS9": "C106225",
-        "RW1": "C106225",
         "RW10": "C273283",
-        "RW2": "C106225",
         "RW21": "C106224",
         "RW22": "C106225",
-        "RW3": "C106225",
-        "RW4": "C106225",
-        "RW5": "C106225",
         "RW9": "C106225",
         "R52": "C273283",
         "R53": "C106225",

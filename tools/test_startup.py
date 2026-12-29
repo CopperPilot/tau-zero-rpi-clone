@@ -33,7 +33,7 @@ def test_startup_conflict_and_shared_supply_limit():
 
 def test_radio_supply_and_sleep_clock():
     pins = {f"{p.ref}.{p.num}": p.net for p in routing.load(PCB).pads}
-    supply = "UW1.9 UW1.22 U1.D7 R5.1 R6.1 RW1.1 RW2.1 RW3.1 RW4.1 RW5.1 C11.1 C12.1 RW22.1"
+    supply = "UW1.9 UW1.22 U1.D7 R5.1 R6.1 C11.1 C12.1 RW22.1"
     assert {pins[k] for k in supply.split()} == {"+3V3"} and pins["U1.D12"] == "+1V8"
     assert {pins[k] for k in ("RW22.2", "CW27.1", "Y3.1", "Y3.2", "Y3.3")} == {"/Wi-Fi BT AP6212/WL_LPO_VCC"}
     assert all(pins[k] == v for k, v in CFG["startup"]["pins"].items())

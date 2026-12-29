@@ -239,5 +239,25 @@
    "dc_drop.ALDO U1.H17.available_mV",
    "dc_drop.ALDO U1.H20.available_mV"
   ]
+ },
+ {
+  "reason": "RW1 to RW5 are gone from the schematic, 29 Dec 2026: the SDIO lines of the radio use the pull-ups inside U1 (docs/fab/electrical/TABLES.md section 6a).",
+  "names": [
+   "bodies.C106225.RW1.minimum_gap_mm",
+   "bodies.C106225.RW2.minimum_gap_mm",
+   "bodies.C106225.RW3.minimum_gap_mm",
+   "bodies.C106225.RW4.minimum_gap_mm",
+   "bodies.C106225.RW5.minimum_gap_mm",
+   "body.RW1",
+   "body.RW2",
+   "body.RW3",
+   "body.RW4",
+   "body.RW5",
+   "land_part.RW1",
+   "land_part.RW2",
+   "land_part.RW3",
+   "land_part.RW4",
+   "land_part.RW5"
+  ]
  }
 ]

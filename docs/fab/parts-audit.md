@@ -106,7 +106,7 @@ Pins of two-terminal parts are trivially numbered 1/2. Lands were compared only 
 |---|---|---|---|---|---|---|---|---|
 | RW20 | C100162 | CR0201JH0220G | 22R | lcsc:R_0201_0603Metric | MATCH (LCSC record) | NOT VERIFIED vs maker land pattern | 807 | UniOhm CR0201, uses the Yageo-named footprint (same 0201 pads) |
 | R15,R32,R44,R46,R48,R49,R56,RC1,RC3,RW21 | C106224 | RC0201FR-07100KL | 100k | lcsc:R_Yageo_RC0201 | MATCH (LCSC record) | NOT VERIFIED vs maker land pattern | 827709 | R56 (new on fab/avcc-hold) holds EN of U10 low |
-| R5,R6,R19,R20,R23,R38,R39,R53,RC4,RC5,RD6,RH3,RH13,RH14,RS7,RS9,RW1-RW5,RW9,RW22 | C106225 | RC0201FR-0710KL | 10k | lcsc:R_Yageo_RC0201 | MATCH (LCSC record) | NOT VERIFIED vs maker land pattern | 2347550 |  |
+| R5,R6,R19,R20,R23,R38,R39,R53,RC4,RC5,RD6,RH3,RH13,RH14,RS7,RS9,RW9,RW22 | C106225 | RC0201FR-0710KL | 10k | lcsc:R_Yageo_RC0201 | MATCH (LCSC record) | NOT VERIFIED vs maker land pattern | 2347550 |  |
 | R33,RS4 | C106226 | RC0201FR-0710RL | 10R | lcsc:R_Yageo_RC0201 | MATCH (LCSC record) | NOT VERIFIED vs maker land pattern | 95757 |  |
 | R10 | C106227 | RC0201FR-070RL | 0R | lcsc:R_Yageo_RC0201 | MATCH (LCSC record) | NOT VERIFIED vs maker land pattern | 1156806 | R10 has empty MPN field in schematic; LCSC MPN RC0201FR-070RL |
 | R42,RH12,RP4 | C138135 | RC0201FR-074K7L | 4.7k | lcsc:R_Yageo_RC0201 | MATCH (LCSC record) | NOT VERIFIED vs maker land pattern | 4049903 |  |
@@ -152,7 +152,7 @@ For the previous 6.3 V CL05A106MQ5NUNC the Samsung characteristics sheet showed 
 | Lands without a maker's pattern | LW1 (PNLS spec has none), ANT1 (Johanson p2 drawing is raster), all passives (Yageo points to another document; Murata, Samsung give none). | Maker land for those parts. | Yageo "Chip resistors mounting", Johanson application note for the 2450AT07A0100; or JLC DFM report on the real files, which compares pads to the part body. |
 | D1/D2, D17, CP26 polarity on the board | Data sheet side closed: D1/D2 cathode is terminal (1), D17 bar is the cathode (JCET Rev E p1, p3), CP26 stripe is the anode end (KEMET T491 p4). None has a silkscreen polarity mark. | Whether the assembly orientation is right. | JLC's assembly preview must show: D1/D2 cathode end over pad 1 (GND), D17 bar over HDMI_CEC pad 1, CP26 stripe over the +5V pad 1. U10: pin-1 dot at the top-left pad (OUT, +1V8_AVCC) at rotation 0. |
 
-## Stock table (collected 2026-12-28, 81 distinct LCSC codes, C140782 on 29 Dec, 248 components in the netlist, with R56, TP1-TP16 and the unfitted CW28, CW29)
+## Stock table (collected 2026-12-28, 81 distinct LCSC codes, C140782 on 29 Dec, 243 components in the netlist without RW1-RW5, with R56, TP1-TP16 and the unfitted CW28, CW29)
 
 Quantity: 5 boards plus a spare allowance chosen by this audit: +20 for 0201/0402 passives, +10 for 0603 passives, +2 for everything else. (The project's own check, `tools/check_supply.py`, uses JLC's recommended quantity; the figures here are simpler and stated so they can be replaced.) Type: JLC "basic" = no extra feeder fee, "extended" otherwise. Risk rule: AT RISK = JLC stock below 5 times the need; WATCH = JLC stock below 10 times the need, or LCSC stock below the need (JLC stock alone then carries the order).
 4 lines are basic, 76 are extended. The lines changed by fab/sch-values were read again the same day. A snapshot only: stock moves in hours (TF1 C114218 fell from 1119 to 444 the same day).
@@ -221,7 +221,7 @@ Quantity: 5 boards plus a spare allowance chosen by this audit: +20 for 0201/040
 | C165948 | TYPE-C-31-M-12 | TYPEC1, TYPEC2 | 2 | 12 | 172584 | 150310 | extended | ok |
 | C86295 | CL10A226MP8NUNE | C45..CW23 (9) | 9 | 55 | 609060 | 166290 | extended | ok |
 | C2443373 | PESD24VF1BLYL | ED13..ED4 (5) | 5 | 27 | 455534 | 455520 | extended | ok |
-| C106225 | RC0201FR-0710KL | R19..RW9 (23) | 23 | 135 | 2285281 | 1295400 | extended | ok |
+| C106225 | RC0201FR-0710KL | R19..RW9 (18) | 18 | 110 | 2285281 | 1295400 | extended | ok |
 | C57784 | RC0201FR-07510RL | RP6 | 1 | 25 | 452939 | 438000 | extended | ok |
 | C138163 | RC0201FR-07200KL | RP3 | 1 | 25 | 550588 | 505200 | extended | ok |
 | C142018 | RC0201FR-072K2L | RP5, RP7 | 2 | 30 | 952224 | 870100 | extended | ok |
@@ -255,7 +255,7 @@ Quantity: 5 boards plus a spare allowance chosen by this audit: +20 for 0201/040
 
 ## Project BOM check
 
-The project's export (`rea_hardware.fab`, `lcsc_of`) accepts the field names `LCSC` and `LCSC Part`. ED20-ED27 store C970028 in `LCSC Part`, so they are in the order BOM. On the earlier head the export gave 216 fitted placements and 76 codes with none blank; CW28/CW29 are DNP and TP1-16, H1-H4 are excluded by the project's rules. On fab/avcc-hold the netlist has 80 distinct codes and 230 fitted parts.
+The project's export (`rea_hardware.fab`, `lcsc_of`) accepts the field names `LCSC` and `LCSC Part`. ED20-ED27 store C970028 in `LCSC Part`, so they are in the order BOM. On the earlier head the export gave 216 fitted placements and 76 codes with none blank; CW28/CW29 are DNP and TP1-16, H1-H4 are excluded by the project's rules. On fab/avcc-hold the netlist has 80 distinct codes and 230 fitted parts, before RW1-RW5 were removed.
 
 ## J1 and HDMI1 pad 1 on the board (board file may be stale)
 
