@@ -2,14 +2,13 @@
 
     PYTHONPATH=<rea-hardware>/src:tools python tools/jlc_preview.py BOARD.kicad_pcb CPL.csv NEW_DIR
 
-JLCPCB publishes no rule for the angle of parts on the bottom. Our CPL has KiCad's angle K. KiKit and kicad-jlcpcb-tools write 180 - K, and
-users report K - 180 as well. So the bottom angles are open until somebody has looked at the preview and saved the record
-rea/tau-zero-rpi-clone.jlc-preview.json:
+CPL.csv is the one of the package (tools/review_package.py). Its angles follow tools/jlc_angles.py, and a part whose angle does not is an
+error here. That rule comes from the preview of two trial boards, so the release board stays open until somebody has looked at its own
+preview and saved the record rea/tau-zero-rpi-clone.jlc-preview.json:
 
-    {"cpl_sha256": "...", "bom_sha256": "...", "date": "2026-12-31", "rule": "K", "pictures": {"docs/fab/preview-bottom.png": "sha256"}, "correct": ["U1", "UD1", ...]}
+    {"cpl_sha256": "...", "bom_sha256": "...", "date": "2026-12-31", "pictures": {"docs/fab/preview-bottom.png": "sha256"}, "correct": ["U1", "UD1", ...]}
 
-"rule" is K, 180-K or K-180: what the bottom angles of that CPL were made with. "correct" names every part of the table that was seen with
-pin 1 in its place. The record counts only for the CPL and the BOM with these checksums:
+"correct" names every part of the table that was seen with pin 1 in its place. The record counts only for the CPL and the BOM with these checksums:
 with another BOM another part can lie on the same land.
 """
 import argparse
@@ -23,11 +22,14 @@ import sys
 import tempfile
 from xml.etree import ElementTree
 
+import jlc_angles
 from rea_hardware import kicad, routing
 
 ROOT = Path(__file__).resolve().parents[1]
 RECORD = ROOT / "rea/tau-zero-rpi-clone.jlc-preview.json"
-RULES = {"K": lambda k: k % 360, "180-K": lambda k: (180 - k) % 360, "K-180": lambda k: (k - 180) % 360}
+# LCSC code: the supplier's own footprint lies turned against ours by this angle, seen from its own face. The sign is the other one on the
+# bottom, as KiCad counts from the top. For every other record of supplier pads both are the same, whatever way the part is placed
+SUPPLIER_TURN = {"C970028": 270}
 MLCC = "multilayer ceramic, two equal terminations: "
 # LCSC codes of two-pad parts that may be turned by 180 degrees, with the maker's sheet that shows it. Links: docs/fab/parts-audit.md. Read on
 # 28 Dec 2026. A code that is not here counts as polarised, so a new or changed part is listed until somebody has read its sheet.
@@ -66,6 +68,8 @@ class Directed:
     x: float             # middle of the lands, from the top left corner as seen
     y: float
     size: tuple          # of all lands, as seen
+    code: str            # LCSC
+    kicad: float         # KiCad's angle
 
 
 def pin_names(sch):
@@ -133,9 +137,26 @@ def directed(pcb, cpl, sch):
         dx, dy = flip * (at.x - middle[0]), middle[1] - at.y
         size = box[2] - box[0], box[3] - box[1]
         out.append(Directed(ref, value, face, float(row["Rotation"]) % 360, pin, names.get(pin, ""), where(dx, dy, size), round(dx, 2) + 0.0, round(dy, 2) + 0.0, len(mine),
-                            middle[0] - x0 if flip == 1 else x1 - middle[0], middle[1] - y0, size))
+                            middle[0] - x0 if flip == 1 else x1 - middle[0], middle[1] - y0, size, code, board.footprints[ref][2] % 360))
     return sorted(out, key=lambda d: (d.face == "Top", -d.pads, d.ref))
 
+
+
+def supplier_turn(code, face):
+    """What the pipeline's export adds to KiCad's angle, from the record of the supplier's pads."""
+    return SUPPLIER_TURN.get(code, 0) * (-1 if face == "Bottom" else 1) % 360
+
+
+def wrong_angles(parts):
+    """Parts whose angle in the CPL does not follow the rule."""
+    for p in parts:
+        try:
+            want = jlc_angles.cpl_angle(p.kicad + supplier_turn(p.code, p.face), p.face, p.code)
+        except ValueError as exc:
+            yield f"{p.ref}: {exc}"
+            continue
+        if abs((p.angle - want + 180) % 360 - 180) > .06:
+            yield f"{p.ref}: {p.angle:g} degrees in the CPL, expected {want:g}"
 
 
 def table(parts):
@@ -144,13 +165,8 @@ def table(parts):
              "tantalum capacitor CP26 the stripe on the body is the positive end.", ""]
     for face in ("Bottom", "Top"):
         rows = [p for p in parts if p.face == face]
-        lines += [f"### {face}: {len(rows)} parts", ""]
-        if face == "Bottom":
-            lines += ["| Part | Value | Pads | Angle K in the CPL | 180 - K | K - 180 | Pin | Must appear | Right, up |", "|---" * 9 + "|"]
-            lines += [f"| {p.ref} | {p.value} | {p.pads} | {p.angle:g} | {RULES['180-K'](p.angle):g} | {RULES['K-180'](p.angle):g} | {p.pin} {p.name} | **{p.place}** | {p.dx:+.2f}, {p.dy:+.2f} |" for p in rows]
-        else:
-            lines += ["| Part | Value | Pads | Angle in the CPL | Pin | Must appear | Right, up |", "|---" * 7 + "|"]
-            lines += [f"| {p.ref} | {p.value} | {p.pads} | {p.angle:g} | {p.pin} {p.name} | **{p.place}** | {p.dx:+.2f}, {p.dy:+.2f} |" for p in rows]
+        lines += [f"### {face}: {len(rows)} parts", "", "| Part | Value | Pads | Angle in KiCad | Angle in the CPL | Pin | Must appear | Right, up |", "|---" * 8 + "|"]
+        lines += [f"| {p.ref} | {p.value} | {p.pads} | {p.kicad:g} | {p.angle:g} | {p.pin} {p.name} | **{p.place}** | {p.dx:+.2f}, {p.dy:+.2f} |" for p in rows]
         lines.append("")
     return "\n".join(lines)
 
@@ -170,16 +186,12 @@ def picture(parts, face, size):
 
 
 def open_points(parts, cpl_path, bom_path, record=None, root=ROOT):
-    """(rule of the bottom angles, what keeps them from being proven). Without a record everything on the bottom is open."""
+    """What keeps the angles of this CPL from being proven. Without a record every part is open."""
     record = record or RECORD
-    bottom = [p.ref for p in parts if p.face == "Bottom"]
     if not record.is_file():
-        return "K", [f"OPEN: no preview record. JLCPCB publishes no rule for the bottom, other tools write 180 - K. {len(bottom)} parts to look at, first: {', '.join(bottom[:12])}"]
+        return [f"OPEN: no record of JLCPCB's preview of this CPL. {len(parts)} parts to look at, first: {', '.join(p.ref for p in parts[:12])}"]
     seen = json.loads(record.read_text())
-    rule, lost = seen.get("rule"), []
-    if rule not in RULES:
-        raise ValueError(f"{record.name}: unknown rule {rule}")
-    lost += [f"OPEN: the preview record is of another {name.upper()}" for name, path in (("cpl", cpl_path), ("bom", bom_path))
+    lost = [f"OPEN: the preview record is of another {name.upper()}" for name, path in (("cpl", cpl_path), ("bom", bom_path))
              if seen.get(f"{name}_sha256") != hashlib.sha256(Path(path).read_bytes()).hexdigest()]
     if missing := sorted({p.ref for p in parts} - set(seen.get("correct") or [])):
         lost.append(f"OPEN: not confirmed in the preview: {', '.join(missing)}")
@@ -188,7 +200,7 @@ def open_points(parts, cpl_path, bom_path, record=None, root=ROOT):
         lost.append("OPEN: the preview record has no picture")
     lost += [f"OPEN: picture {name} is missing or another one" for name, digest in pictures.items()
              if not (root / name).is_file() or hashlib.sha256((root / name).read_bytes()).hexdigest() != digest]
-    return rule, lost
+    return lost
 
 
 def write(pcb, cpl_path, sch, out):
@@ -210,6 +222,9 @@ def main():
     parts = write(args.pcb, args.cpl, args.pcb.with_suffix(".kicad_sch"), args.out)
     (args.out / "PREVIEW.md").write_text("# Assembly preview\n\n" + table(parts))
     print(f"{sum(p.face == 'Bottom' for p in parts)} on the bottom, {sum(p.face == 'Top' for p in parts)} on the top")
+    wrong = list(wrong_angles(parts))
+    print("\n".join(wrong) or "All angles follow tools/jlc_angles.py")
+    return bool(wrong)
 
 
 if __name__ == "__main__":

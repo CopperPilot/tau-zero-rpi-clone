@@ -9,8 +9,8 @@ both must have identical checksums (--once skips that and is itself a failure). 
 Dates inside the files are set to the date of the last commit of hardware/ or rea/. KiCad writes the colour records of a STEP file in random
 order, so they are sorted. Nothing else is altered after KiCad wrote it.
 Rotations: rea/tau-zero-rpi-clone.jlc-pads.json records supplier pads per part. The face of a part is taken from the board, since that file
-was written for another layout. A part without a record keeps KiCad's angle. JLCPCB publishes no rule for angles on the bottom, so NEW_DIR/
-PREVIEW.md lists every part that must not be turned, and the check fails until rea/tau-zero-rpi-clone.jlc-preview.json records that all of
+was written for another layout. A part without a record keeps KiCad's angle. tools/jlc_angles.py then turns the angles to those that JLCPCB
+needs, and the export stops where it knows none. JLCPCB publishes no rule for the bottom, so NEW_DIR/PREVIEW.md lists every part that must not be turned, and the check fails until rea/tau-zero-rpi-clone.jlc-preview.json records that all of
 them were seen right in JLCPCB's assembly preview of exactly this CPL and BOM (tools/jlc_preview.py).
 """
 import argparse
@@ -33,6 +33,7 @@ import tempfile
 from xml.etree import ElementTree
 import zipfile
 
+import jlc_angles
 import jlc_preview
 from rea_hardware import fab, kicad
 from rea_hardware import sexpr as sx
@@ -159,8 +160,8 @@ def board_places(pcb):
         return {r["Ref"]: (float(r["PosX"]), float(r["PosY"]), float(r["Rot"]) % 360, r["Side"].capitalize()) for r in table(out)}
 
 
-def cpl_errors(rows, parts, places, angles, rule="K"):
-    """CPL against the schematic and KiCad's own position file. angles: those taken from the supplier's pads. rule: of the bottom angles."""
+def cpl_errors(rows, parts, places, angles):
+    """CPL against the schematic and KiCad's own position file. angles: those taken from the supplier's pads."""
     seen = Counter(r["Designator"] for r in rows)
     yield from (f"{ref} is missing in the CPL" for ref in sorted(set(parts) - set(seen)))
     yield from (f"{ref} is not a fitted part of the schematic" for ref in sorted(set(seen) - set(parts)))
@@ -176,16 +177,13 @@ def cpl_errors(rows, parts, places, angles, rule="K"):
             yield f"{ref}: at {have}, board {x}, {y}"
         if row["Layer"] != face:
             yield f"{ref}: on {row['Layer']}, board {face}"
-        want = angles.get(ref, angle)
-        if face == "Bottom":
-            want = jlc_preview.RULES[rule](want)
+        try:
+            want = jlc_angles.cpl_angle(angles.get(ref, angle), face, parts[ref][2] if ref in parts else "")
+        except ValueError as exc:
+            yield f"{ref}: {exc}"
+            continue
         if abs((float(row["Rotation"]) - want + 180) % 360 - 180) > .06:
             yield f"{ref}: {row['Rotation']} degrees, expected {want:g}"
-
-
-# Supplier's own footprint lies turned against ours by this angle, seen from its own face: the sign is the other one on the bottom, as KiCad
-# counts from the top. For every other record both are the same, whatever way the part is placed
-SUPPLIER_TURN = {"C970028": 270}
 
 
 def turn_errors(angles, places, codes):
@@ -194,18 +192,22 @@ def turn_errors(angles, places, codes):
         if ref not in places or ref not in codes:
             yield f"{ref} is not on the board"
             continue
-        want = SUPPLIER_TURN.get(codes[ref], 0) * (-1 if places[ref][3] == "Bottom" else 1) % 360
+        want = jlc_preview.supplier_turn(codes[ref], places[ref][3])
         have = (angle - places[ref][2]) % 360
         if abs((have - want + 180) % 360 - 180) > .06:
             yield f"{ref}: the supplier record of {codes[ref]} turns it by {have:g} degrees, known is {want}"
 
 
-def bottom_rule(path, rule):
-    """Write the bottom angles of a CPL by the rule of the preview record. The files so far have KiCad's angle K."""
+def jlc_rule(path, bom):
+    """Turn the angles of the pipeline's CPL to JLCPCB's, once. By the code each part is ordered with. When one is unknown, the file is removed."""
+    codes = {ref.strip(): row["LCSC Part #"].strip() for row in bom for ref in row["Designator"].split(",")}
     rows = table(path)
     for row in rows:
-        if row["Layer"] == "Bottom":
-            row["Rotation"] = f"{jlc_preview.RULES[rule](float(row['Rotation'])):g}"
+        try:
+            row["Rotation"] = f"{jlc_angles.cpl_angle(float(row['Rotation']), row['Layer'], codes.get(row['Designator'])):.1f}"
+        except ValueError as exc:
+            path.unlink()
+            raise ValueError(f"{row['Designator']}: {exc}") from exc
     with open(path, "w", newline="") as stream:
         out = csv.DictWriter(stream, rows[0].keys())
         out.writeheader()
@@ -427,15 +429,13 @@ def export(out, when):
     pack(archive, gerbers.iterdir(), when)
     rep.run("Zip: exactly the plotted files and the impedance table", lambda: zip_errors(archive, gerbers), f"{len(PLOTS) + 1} files, all drills through layers 1 to 6")
 
-    cpl_path, places, turned, seen = files / f"{SLUG}-cpl.csv", board_places(pcb), [], ("K", ["the table of parts was not made"])
-    rule = json.loads(jlc_preview.RECORD.read_text()).get("rule", "K") if jlc_preview.RECORD.is_file() else "K"
-    if rule != "K":
-        bottom_rule(cpl_path, rule)
+    cpl_path, places, turned, seen = files / f"{SLUG}-cpl.csv", board_places(pcb), [], ["the table of parts was not made"]
+    jlc_rule(cpl_path, table(files / f"{SLUG}-bom.csv"))  # an unknown angle ends the export: no CPL with a wrong one is left in the package
     try:
         turned = jlc_preview.write(pcb, cpl_path, sch, out)
         seen = jlc_preview.open_points(turned, cpl_path, files / f"{SLUG}-bom.csv")
     except Exception as exc:  # noqa: BLE001 - the row for the preview then fails
-        seen = "K", [f"{type(exc).__name__}: {exc}"]
+        seen = [f"{type(exc).__name__}: {exc}"]
     parts, bom, cpl = {}, table(files / f"{SLUG}-bom.csv"), table(cpl_path)
 
     def bom_check():
@@ -444,10 +444,10 @@ def export(out, when):
 
     rep.run("BOM: matches the schematic part for part", bom_check, f"{len(cpl)} parts on {len(bom)} lines")
     faces = Counter(r["Layer"] for r in cpl)
-    rep.run("CPL: matches the schematic and KiCad's positions", lambda: cpl_errors(cpl, parts, places, angles, rule),
+    rep.run("CPL: matches the schematic and KiCad's positions", lambda: cpl_errors(cpl, parts, places, angles),
             f"{faces['Top']} on top, {faces['Bottom']} on the bottom")
     rep.run("Supplier records turn no part", lambda: turn_errors(angles, places, {r: p[2] for r, p in parts.items()}), f"{len(angles)} parts")
-    rep.run("Pin 1 seen in JLCPCB's preview", lambda: seen[1], "all parts of PREVIEW.md confirmed")
+    rep.run("Pin 1 seen in JLCPCB's preview", lambda: seen, "all parts of PREVIEW.md confirmed")
     rep.run("Privacy: no names, addresses or local paths", lambda: privacy_errors(files, private_words()), "none found")
     shutil.rmtree(gerbers)  # the zip has them
     shutil.move(files, out / "fab")
@@ -492,8 +492,8 @@ def build(out, once=False):
     rep.add("The committed board is unchanged", ["it changed during the export"] if sha(pcb) != digest else [], digest[:16])
     lines = ["# Fabrication package", "", f"Board sha256 `{digest}`.", "", "| Check | Result | Detail |", "|---|---|---|",
              *(f"| {n} | {'PASS' if ok else '**FAIL**'} | {d.replace('|', '/').replace(chr(10), ' ')} |" for n, ok, d in rep.rows), "",
-             f"[PREVIEW.md](PREVIEW.md) lists the {len(turned)} parts that must not be turned, with the place of pin 1. The angle of the parts on the bottom is",
-             "not proven by any check here: JLCPCB publishes no rule for it.", ""]
+             f"[PREVIEW.md](PREVIEW.md) lists the {len(turned)} parts that must not be turned, with the place of pin 1. The angles follow",
+             "tools/jlc_angles.py, a rule read from JLCPCB's preview of two trial boards. Only the preview of this very package proves them.", ""]
     (out / "REPORT.md").write_text("\n".join(lines))
     if rep.failed:
         (out / "HOLD.txt").write_text("Do not order. Failed checks:\n" + "".join(f"- {n}\n" for n in rep.failed))
