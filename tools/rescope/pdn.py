@@ -337,7 +337,7 @@ def verdict(cfg, r):
     elif "crossover" in cfg and kind == "published" and max(row["droop_mV"][sharp]) <= allowed:
         row["result"] = "PASS on typical curves of the makers"
     elif row["needs_kHz"][board] is None:
-        row["result"] = ("FAIL" if kind == "published" else "NOT PROVABLE") + f", holds {best:.2f} of {amps} A in {board:g} ns even with a regulator of {fast / 1e3:g} kHz"
+        row["result"] = ("FAIL" if kind == "published" else "NOT PROVABLE") + f", holds {best:.3g} of {amps} A in {board:g} ns even with a regulator of {fast / 1e3:g} kHz"
     else:
         row["result"] = f"NOT PROVABLE, holds {amps} A in {board:g} ns if the regulator crosses over at {row['needs_kHz'][board]:g} kHz or more"
     row["result"] += f". In {sharp:g} ns " + (f"it holds {hold[sharp][0]:.2f} A in the worst case, the rest has to come from package and chip" if hold[sharp][0] < amps else "too")
