@@ -17,8 +17,8 @@ def test_controls_survive_refill_and_have_explicit_copper_paths():
     # Five of them were supply ends of pull-ups: joined is all they need, and they are among the connections as before.
     assert len(report["routes"]) == len(ROUTES) + len(SIGNAL_PATHS) == 119
     assert len(FEEDS) == 5
-    assert sum(map(len, CONTACTS.values())) == 92
-    assert len(report["refill"]["connections"]) == 119 + 5 + 92
+    assert sum(map(len, CONTACTS.values())) == 94
+    assert len(report["refill"]["connections"]) == 119 + 5 + 94
     assert {"U1.C5-UW1.14", "U1.B7-UW1.15"} <= report["routes"].keys()
     assert {"U1.A6-R33.2", "R33.1-UW1.17", "U1.A8-UW1.13",
             "U1.C7-UW1.16", "U1.C6-UW1.18"} <= report["routes"].keys()
@@ -184,7 +184,7 @@ def test_capacitors_stay_next_to_the_pin_they_serve():
     at = {f"{p.ref}.{p.num}": p for p in real}
     spots = {cap: pin for pins, caps in NEAR.values() for pin, cap in zip(pins, caps, strict=True)}
     assert set(spots) == {"CS16.1", "CS17.1", "CS18.1", "CS19.1", "C44.1", "C52.1", "CE1.1", "CW27.1",
-                          "C55.1", "C56.1", "C57.1", "CS13.1"}
+                          "C55.1", "C56.1", "C57.1", "CS13.1", "CS20.1"}
 
     def failed(places):
         named = ((p, places.get(f"{p.ref}.{p.num}")) for p in real)

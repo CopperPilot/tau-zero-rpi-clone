@@ -22,7 +22,7 @@ CONTACTS = {
     "U10.1": ["U10.2", "U1.D18", "U1.H17", "U1.H20", "C56.1", "C57.1", "R55.1"],
     "U1.K14": ["U1.K15", "RD5.2", "R49.2", "R56.2", "DP40.6", "D2.1", "CC5.2", "CC6.2", "C3.2", "RH15.2",
                "R19.1", "ED9.3", "ED9.8", "J1.8", "J1.13", "J1.22", "CE1.2", "C44.2", "SW1.2", "SW2.2",
-               "CS16.2", "CS17.2", "CS18.2", "CS19.2", "TP10.1", "TP11.1", "TP12.1", "TP16.1"],
+               "CS16.2", "CS17.2", "CS18.2", "CS19.2", "CS20.2", "TP10.1", "TP11.1", "TP12.1", "TP16.1"],
     "DP40.2": ["C3.1"],
     "U8.6": ["U9.B1", "U9.A1"],
     "U9.B2": ["J1.1", "J1.12", "J1.23", "C52.1", "DP40.2", "DP40.4", "C3.1"],
@@ -37,6 +37,7 @@ CONTACTS = {
     "DP40.8": ["TP14.1"],
     "DP40.10": ["TP15.1"],
     "UD1.M8": ["TP9.1"],
+    "U1.L18": ["CS20.1"],
     "U1.K3": ["ED10.2"],
     "TF1.9": ["U1.K2", "ED10.4", "RC3.2"],
 }
@@ -54,10 +55,13 @@ NEAR = {
     "output capacitor of U10": (("U10.1",), ("C56.1",)),
     # H616 design guide V1.0 s1.4.1 asks for 100 nF at the pin of VCC-PLL, without a number. On D it was 9.5 mm away until base_d23
     "100 nF at VCC_PLL": (("U1.D12",), ("CS13.1",)),
+    # Guide s1.3.2 draws 1 nF at KEYADC and gives no distance. It works against bouncing keys and coupling, not at high frequency
+    "1 nF at LRADC": (("U1.L18",), ("CS20.1",)),
     # One capacitor for both balls, so each has its own row.
     "AVCC capacitor at U1.H17": (("U1.H17",), ("C57.1",)),
     "AVCC capacitor at U1.D18": (("U1.D18",), ("C57.1",)),
 }
+NEAR_OWN = {"1 nF at LRADC": 5.}  # our own choice
 # Rail assignments of the schematic change set. A pull-up on 3.3 V would overdrive the 1.8 V pins.
 RAILS = {
     "+1V8": {"RS7.1", "RP5.1", "RP7.1", "U2.15", "U10.4", "R56.1"},
@@ -179,7 +183,7 @@ def near(pads):
     for what, (pins, caps) in NEAR.items():
         worst, best = min((max(dist(at[a], at[b]) for a, b in zip(pins, order, strict=True)), order) for order in permutations(caps))
         rows[what] = dict(pairs={a: [b, round(dist(at[a], at[b]), 3)] for a, b in zip(pins, best, strict=True)},
-                          max_mm=NEAR_MM, passed=worst <= NEAR_MM)
+                          max_mm=NEAR_OWN.get(what, NEAR_MM), passed=worst <= NEAR_OWN.get(what, NEAR_MM))
     return rows
 
 
@@ -261,7 +265,7 @@ def inspect(path=BOARD):
         if pins.get(pin) != expected:
             raise ValueError(f"Unexpected status LED net at {pin}, expected {expected}")
     for net, expected in {
-        "LRADC": {"U1.L18", "ED17.2", "J1.14"},
+        "LRADC": {"U1.L18", "ED17.2", "J1.14", "CS20.1"},
         "EF_EN": {"U6.1", "RE1.1"},
         "PWM1_PI11": {"U1.K4", "DP40.7"},
         "AP_RESET_N": {"U2.13", "RS1.2"},
@@ -322,7 +326,7 @@ def inspect(path=BOARD):
     failures = [f"{' to '.join(row['pads'])} on {pins[row['pads'][0]]} is not connected" for row in report["connections"] if not row["connected"]]
     failures += [f"{name} on {pins[name.split('-')[0]]}: " + (f"length {row['mm']:.2f} mm, at most {row['max_mm']:g}" if row.get("mm") else row.get("error", "no path"))
                  for name, row in lengths.items() if not row["passed"]]
-    failures += [f"{what}: capacitor over {NEAR_MM:g} mm away" for what, row in placed.items() if not row["passed"]]
+    failures += [f"{what}: capacitor over {row['max_mm']:g} mm away" for what, row in placed.items() if not row["passed"]]
     failures += [f"copper of {row['net']} {row['pf']} pF, at most {row['max_pf']:g}" for row in loads.values() if not row["passed"]]
     failures += [f"all track of {net} {row['mm']:.2f} mm, at most {row['max_mm']:g}" for net, row in totals.items() if not row["passed"]]
     failures += [f"{row['port']} {leg}: " + ("not measured against the clock" if row["off_mm"] is None else f"{row['off_mm']:+.2f} mm off the clock, at most {row['max_mm']:g}")
