@@ -146,6 +146,44 @@ The reference also has ODT1 at 0.115 mm and ZQ1 at 0.100 mm. They give no suppor
 | 1: track ends beside the via centre | KiCad warnings on GND, +5V, +5V1, +1V35 and DDR_CK_P | Snap the ends to the centres. The release needs a DRC without warnings |
 | 3: `[protection]` ILIM of U4, U5, U9 | Track 1.36 to 1.44 mm, `max_track_mm` was 1.1 | **1.40 mm since 29 Dec**, owner decision 2, rows 22 to 24 of WAIVERS.md. A track over 1.40 mm still has to be shortened: JLCPCB's 1.0 mm gap makes 1.33 mm the shortest |
 
+## Local limits, 29 Dec 2026 (branch fab/local-limits)
+
+Nothing here is accepted. Boards: D `base_d24` (472bb860, refused for another reason, its capacitors are current), reference as above. Both columns come from `tools/rescope/cap_vias.py`: the gate's own function, with a pour on any layer, because no layer of the reference is declared a plane.
+
+**Corrected on 29 Dec after the review of 6041044:** the script took the nearest via of the net even when no copper leads to it. So 1.72 mm for CS18, 4.23 for CS19, 3.86 for CP10 and 5.03 for C51 of the reference were none. Test: `tools/test_cap_vias_6l.py`, on the copper around these pads.
+
+| Kind | Reference, supply / GND via, mm | D over 0.7 mm | Draft |
+|---|---|---|---|
+| CPU, GPU and SYS capacitors | up to 1.69 (C45) / 2.80 (C48) | none on `base_d24` | **None. 0.7 mm stays** |
+| DRAM capacitors | up to 2.48 (C5) / 5.36 (C4) | CP10: no supply via | **None.** D sets a via |
+| 3.3 V and 1.8 V, up to 1 uF | 1.82 (C62), 1.47 (C61), C14 and C58 none / up to **2.35** (C62) | Supply: CC6 2.00, CS12, CS13, CS18, CS19 none. GND: CS17 1.04 | B11 for GND. Supply: none, D sets vias |
+| 3.3 V and 1.8 V over 1 uF | 0.77 (C52), 0.89 (C53), C51 none / up to 3.05 (C52) | CC1 1.78, C43 0.82 | None, D sets vias |
+
+| # | Limit | Old | New | Source supporting the new value | Ours, D | Risk at bring-up |
+|---|---|---|---|---|---|---|
+| B10 | Supply via of small capacitors | 0.7 | **refused** in review, stays 0.7 | CS18 was its only value of D, and false | - | - |
+| DRAFT B11 | GND pad to via, capacitors up to 1 uF on +3V3, +3V3_VCC_IO and +1V8, mm (`decoupling.io.gnd_via_mm`) | 0.7 | `1.05` | The old value is the pipeline's, without a source. Guide s2.4 asks one via per pad and gives no distance. Reference: 2.35 (C62, 100 nF at a 3.3 V ball), joined by copper | 1.04 (CS17), joined by copper | Less effective above some 100 MHz. These rails feed slow inputs and outputs |
+| B12 | Supply via of capacitors over 1 uF | 0.7 | **refused** in review, stays 0.7 | The reference has 0.77 and 0.89 mm, D 1.78 | - | - |
+| B13 | Reserve of the radio at VBAT (`feedback.Radio VBAT.reserve_mV`) | 30 | **refused** and withdrawn, stays 30 | The sourced sum below is at least 22 mV, so 20 is too little | 27.9 (3.2279 V at least), 2.1 mV short: D takes it out of the copper | - |
+
+**What the reserve has to cover** (B13). Only values read from the SY8089 sheet (Rev. 0.9A) or measured on our netlist, no assumed bandwidth or ESR:
+
+| Part | mV | From |
+|---|---|---|
+| Dip when the radio starts to send, 0.32 A (CYW43438 p79) | 16 | Load transient plot, p6: 89 mV for 0.2 to 2.0 A, read from the picture to about 5 mV. 89 x 0.32 / 1.8. It includes the load regulation of this step |
+| Load regulation for the other 0.42 A | 4 | Same plot: the output settles about 8 mV lower at 2.0 A than at 0.2 A, 0.47 % of 1.8 V. 0.47 % x 0.42 / 1.8 x 3.3 V = 3.6 |
+| Ripple, low side | 2 | 0.84 A peak to peak (TABLES 1b) at 1 MHz (p4, typical) into 54 uF: 1.9 mV peak to peak, 1 mV below the middle, without ESR; rounded up |
+| **Sum, at least** | **22** | A second reading of the plot in review gives a dip of 83 mV and 9 mV at 2.0 A: 21 mV |
+
+- **It is a lower bound.** The plot is a typical curve at 1.8 V out. The sheet's circuit (figure 1) has 2 x 22 uF and 22 pF across the upper feedback resistor. **We have no such capacitor across R40**, and at 3.3 V the feedback pin sees 1.8 times less of an error. If the dip grows by that ratio it is 29 mV and the sum 35 mV.
+- **Total tolerance of U3:** the table of the sheet gives no load or line regulation. The only tolerance is VREF 0.588 to 0.612 V, +/-2 %, at 25 C without a stated load (p4). The 3.246 V at which our drop calculation starts already has all of it and the resistors, 72 mV below the nominal 3.318 V. Whether it includes the load is not said, so the 4 mV above are counted again.
+- So the static voltage keeps 3.2 V and the short dip may not. 3.2 V is the chip's limit for its best radio figures (CYW43438), the module takes 3.0 V (AMPAK AP6212 v2.3 p6).
+- **Ways to close it without a waiver**: 2.1 mV less drop in the +3V3 copper to UW1.9 meets the 30 mV. Or R40 from 45.3k to 46.4k (E96): 3.31 V at the low end, 3.46 V at the high end by the same calculation, against 3.6 V for the module, the flash and the card. That covers the 35 mV too. Not decided; the loads on +3V3, U3's heat and the LCSC code would have to be checked first.
+
+**Not drafts, but corrections:**
+- **Feedback inputs of U2** (`tools/rescope/sense.py`): the demand for a short track from pins 1, 16 and 4 to the inductors is gone. Guide s2.11 warns of that place. New errors: open, wrong net, two joints, a joint nearer to the inductor than to a capacitor. A joint that is not at the load is a note with the voltage budgets that hold it. **D: U2.4 fails**, it sits in the pour of LP3.2, 0.68 mm from the inductor and 2.85 mm from CP15. U2.1 and U2.16 pass as notes.
+- **100 nF at VCC_PLL, U1.D12** (`control_paths.py`): CS13 within 3 mm. The guide (s1.4.1) says at the pin, the 3 mm are ours as for the others. `base_d24` 2.34 mm, passes.
+
 ## Accepted waivers reach the gates
 
 - **One reader:** `limits.waived()` in `tools/rescope/limits.py` reads the first table of WAIVERS.md, as before. Two places ask it: `limits.py` for values in the profile, `answers.py` for findings of the gates. `answers.py` serves `board.critical` (`check_design.py`, `split_critical.py`), `board.high_speed`, `board.ddr`, `board.decoupling`, `board.route_quality` (`release.py`, `--base`) and `ddr_limits.py`.

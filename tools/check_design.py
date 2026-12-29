@@ -25,7 +25,7 @@ ROOT = Path(__file__).resolve().parents[1]
 AUDITS = [["power_screen.py"], ["check_pinmaps.py"], ["check_hdmi_lands.py", "hardware"], ["rescope/make_critical.py", "--check"],
           ["rescope/limits.py"], ["rescope/load_floors.py"], ["rescope/j1_case.py"], ["rescope/rail_case.py"],
           ["rescope/process_checks.py"], ["rescope/ddr_limits.py"], ["rescope/data_vias.py"], ["rescope/ball_vias.py"], ["rescope/same_net.py"], ["rescope/antenna.py"],
-           ["rescope/fb_clearance.py"], ["rescope/supply_crossing.py"], ["rescope/u8_capacitors.py"], ["rescope/bulk_place.py"], ["rescope/decap_loads.py"], ["rescope/vref_space.py"], ["rescope/command_space.py"]]
+           ["rescope/fb_clearance.py"], ["rescope/sense.py"], ["rescope/supply_crossing.py"], ["rescope/u8_capacitors.py"], ["rescope/bulk_place.py"], ["rescope/decap_loads.py"], ["rescope/vref_space.py"], ["rescope/command_space.py"]]
 MEASURED = {"inputs_sha256", "filled_reference", "dc_drop", "feedback", "protection", "land_patterns", "package_keepouts", "mlcc",
             "line_sections", "rf_path", "clock_paths", "startup", "load_line", "spacing", "ddr", "decoupling", "usb", "high_speed",
             "h616", "packages", "pin_tables", "local_power", "clamps", "checklist"}

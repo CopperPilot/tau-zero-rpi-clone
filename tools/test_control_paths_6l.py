@@ -184,7 +184,7 @@ def test_capacitors_stay_next_to_the_pin_they_serve():
     at = {f"{p.ref}.{p.num}": p for p in real}
     spots = {cap: pin for pins, caps in NEAR.values() for pin, cap in zip(pins, caps, strict=True)}
     assert set(spots) == {"CS16.1", "CS17.1", "CS18.1", "CS19.1", "C44.1", "C52.1", "CE1.1", "CW27.1",
-                          "C55.1", "C56.1", "C57.1"}
+                          "C55.1", "C56.1", "C57.1", "CS13.1"}
 
     def failed(places):
         named = ((p, places.get(f"{p.ref}.{p.num}")) for p in real)
@@ -204,6 +204,22 @@ def test_capacitors_stay_next_to_the_pin_they_serve():
     assert failed({**good, "C57.1": (b.x + (b.x - a.x), b.y + (b.y - a.y))}) == ["AVCC capacitor at U1.H17"]
     assert failed({**good, "CS16.1": good["CS17.1"]}) == [next(iter(NEAR))]
     assert ("UD1.M8", "TP9.1") in [(a, b) for a, ends in CONTACTS.items() for b in ends]
+
+
+def test_the_capacitor_at_vcc_pll_is_the_100_nf_one(tmp_path):
+    """The place is measured by near(). This holds what stands there: 100 nF on the net of the PLL ball."""
+    import subprocess
+    from xml.etree import ElementTree
+
+    from rescope.control_paths import BOARD, NEAR
+
+    assert NEAR["100 nF at VCC_PLL"] == (("U1.D12",), ("CS13.1",))
+    out = tmp_path / "net.xml"
+    subprocess.run(["kicad-cli", "sch", "export", "netlist", "--format", "kicadxml", "-o", out, BOARD.with_suffix(".kicad_sch")], check=True, capture_output=True)
+    tree = ElementTree.parse(out)
+    pins = {f"{n.get('ref')}.{n.get('pin')}": (net.get("name"), n.get("pinfunction") or "") for net in tree.iter("net") for n in net.iter("node")}
+    assert pins["U1.D12"][0] == pins["CS13.1"][0] == "+1V8" and "PLL" in pins["U1.D12"][1]
+    assert next(c.findtext("value") for c in tree.iter("comp") if c.get("ref") == "CS13").startswith("100nF")
 
 
 def test_capacitors_of_this_board():
