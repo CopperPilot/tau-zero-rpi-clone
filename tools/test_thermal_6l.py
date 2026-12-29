@@ -1,5 +1,6 @@
 """The thermal table of TABLES.md section 5 must follow from the model, and the cap in the model from the device tree."""
 import json
+import math
 from pathlib import Path
 import re
 import sys
@@ -63,10 +64,13 @@ def test_the_neck_table_names_what_is_over_the_limit_and_stays_open():
     text = (ROOT / "docs/fab/electrical/TABLES.md").read_text()
     text = text[text.index("### 5e."):text.index("## 6. Antenna")]
     rows = re.findall(r"^\| ([DM]) \| (\S+)[^|]* \| [\d.]+ A \| [\d.]+ mV \| ([\d.]+) K \| ([\d.]+) K \| \S+ at \([\d., ]+\) \|$", text, re.M)
-    assert len(rows) == 13 and all(float(r[2]) > 8 for r in rows)
+    assert len(rows) == 6 and all(float(r[2]) > 8 for r in rows)
     over = {(board, net) for board, net, rise, _ in rows if float(rise) > thermal.NECK_RISE}
-    assert {("D", "LX2"), ("D", "LX1"), ("D", "+5V"), ("M", "LX2")} <= over
-    assert "**LX2 on D is far over the limit: 79.8 K.**" in text and "**LX2 on M is over the limit: 15.5 K**" in text
+    assert over == {("D", "+5V"), ("M", "LX1"), ("M", "LX2"), ("M", "LX3")}
+    assert "**+5V on D is over the limit: 11.0 K**" in text and "**All three switch nodes on M are over the limit" in text
+    for net, (amps, _) in necks.LOADS.items():
+        name = net.removeprefix("+0V9_").replace("+1V35_VCC_DRAM", "+1V35")
+        assert re.search(rf"^\| {re.escape(name)}[^|]* \| \**{amps:.4g}(\.0)? A\** \|", text, re.M), net
     assert "0.23 W/(m K)" in text and necks.FR4 == .23e-3 and "2.23e-8" in text and necks.LORENZ_COPPER == 2.23e-8
     assert "**OPEN until" in text and "not the release board" in text and f"{thermal.BOARD_TO_AIR['high']:.0f} C/W" in text
 
@@ -115,7 +119,6 @@ ENDS = ("S.1", "L.1")
 
 def test_a_cooled_strip_follows_the_closed_solution():
     """Bar of width w, its two ends held, loss g per area: q / g (1 - cosh(x / a) / cosh(l / 2a)), a = sqrt(k t / g), q = rho I^2 / (w^2 t)."""
-    import math
     import numpy as np
     import shapely as sh
     from rea_hardware.gates import dc_drop
@@ -209,7 +212,6 @@ def ground_strip(to_air, second=()):
 
 def test_the_ground_warms_like_a_fin_heated_at_one_end():
     """k t w T'' = g T with the heat Q at x = 0: T = Q cosh(m (l - x)) / (k t w m sinh(m l)), less the mean Q / (g l). The heated end is 2 mm of the 60."""
-    import math
     import numpy as np
     to_air = 100.
     earth, rails, both = ground_strip(to_air)
@@ -279,6 +281,33 @@ def test_a_raised_load_arrives_at_the_coil_the_input_and_the_ground():
     more = {pin: loads["+5V"][pin] - base["+5V"][pin] for pin in ("U2.2", "U2.17", "U2.20")}
     assert more == pytest.approx({"U2.2": .3 * .34, "U2.17": 0, "U2.20": .4 * .225 + .14 + .1 - base["+1V8"]["U1.L14"] - 3 * base["+1V8"]["U1.D11"]})
     assert loads["GND"]["U2.21"] > base["GND"]["U2.21"] > 2.5
+
+
+def test_the_pulses_of_a_converter_heat_only_the_way_to_its_capacitors():
+    """20 mm of a 1 mm strip, two capacitors at 4 mm and 16 mm, the pin at 18 mm: the near one takes all of it, and the steady solution comes back."""
+    import shapely as sh
+    from rea_hardware.gates import dc_drop
+    mesh = dc_drop.Mesh()
+    spots = {"U6.6": .5, "C1.1": 4, "C2.1": 16, "U2.2": 18, "L.1": 19.5}
+    mesh.sheet("In4.Cu", sh.box(0, 0, 20, 1), .0152, {k: sh.box(x - .05, 0, x + .05, 1) for k, x in spots.items()}, .1)
+    rail = necks.Copper(mesh, everywhere(383e-6))
+    mesh.solve({"U6.6": -1., "L.1": 1.}, "U6.6", 85., 20., diagnose_island=True)
+    before, ties = rail.heat().sum(), list(mesh.ties)
+    rail.pulse({"U2.2": (.5, ("C1.1", "C2.1"))})
+    assert rail.heat().sum() - before == pytest.approx(.25 * necks.RHO * 1.9 / .0152, rel=1e-3) and mesh.ties == ties
+    rail.pulse({})
+    assert rail.heat().sum() == pytest.approx(before)
+
+
+def test_the_pulsed_pins_and_their_capacitors_are_those_of_the_schematic():
+    import make_critical
+    from rea_hardware.gates.sourcing import parse_value
+    design, rows = make_critical.Design(ROOT / f"hardware/{make_critical.STEM}.kicad_sch"), necks.cases()["all loads"]
+    for pin, (net, coil, share, caps) in necks.PULSES.items():
+        assert {design.net[p] for p in (pin, *caps)} == {net} and design.net[coil] in rows and 0 < share < 1
+        assert all(parse_value(design.value[c.split(".")[0]], "F") > 9.9e-6 for c in caps), pin
+    got = necks.pulses(rows, "+5V")
+    assert set(got) == {"U2.17", "U2.20", "U2.2", "U3.4"} and got["U2.17"][0] == pytest.approx(1.654 * math.sqrt(.2198 * .7802), rel=.01)
 
 
 def vdd_sys(tmp_path, without=()):

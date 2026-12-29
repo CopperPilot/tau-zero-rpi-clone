@@ -8,6 +8,7 @@ the laminate into the first ground copper above and below it. Nothing else takes
 sideways, not other nets.
 The ground is a mesh too, all its copper and vias, with the heat of its own return current and that of every rail at once. It passes the heat to the
 air by the highest resistance of 5b, spread over its area. Its mean is the temperature of the board (5d).
+The current between a converter and its input capacitors, or U8 and its output ones, is added on +5V and +5V1, but not on the way back in the ground.
 The heat of the parts is not in it: it belongs to the temperature of the board. The resistivity is that of 85 C throughout.
 NET limits what is judged. The heat of all nets is always in the ground."""
 import hashlib
@@ -51,6 +52,12 @@ LOADS = {
 INPUT = {"+0V9_VDD_SYS": ("U2.20", .9 / 5 / .8), "+1V35_VCC_DRAM": ("U2.2", 1.36 / 5 / .8), "+3V3_VCC_IO": ("U2.20", 1.), "+1V8": ("U2.20", 1.),
          "+0V9_VDD_CPU": ("U2.17", .9 / 5 / .8)}
 
+# Pins that take or give their current in pulses: (net, land of the coil at the switch node, share of the time, capacitors that carry the rest).
+# The share is that at 4.64 V on +5V, the lowest under load, where the pulses of a buck are largest. The outputs are 1.02, 0.95, 1.36, 3.39 and 5.1 V
+PMIC_CAPS = ("CP1.1", "CP6.1", "CP9.1")
+PULSES = {"U2.17": ("+5V", "LP2.1", 1.02 / 4.64, PMIC_CAPS), "U2.20": ("+5V", "LP1.1", .95 / 4.64, PMIC_CAPS), "U2.2": ("+5V", "LP3.1", 1.36 / 4.64, PMIC_CAPS),
+          "U3.4": ("+5V", "L2.1", 3.39 / 4.64, ("C40.1", "C44.1")), "U8.6": ("+5V1", "U8.7", 4.4 / 5.1, ("C46.1", "C47.1", "C49.1"))}
+
 
 def facing(mesh, sinks):
     """[(layer of the ground, centres, W/K of a third of each triangle, its corners)] for the triangles that have ground copper opposite."""
@@ -70,6 +77,7 @@ class Copper:
 
     def __init__(self, mesh, sinks=None, held=(), copper=COPPER, wall=WALL):
         self.mesh, n, loss, link, self.sinks = mesh, mesh.size, np.zeros(mesh.size), [], []
+        self.pulsed = 0.        # W at each node besides that of the last solution
         for (a, b, g, _), (layer, corners, index) in zip(mesh.edges, mesh.elements, strict=True):
             link.append((a, b, g, g * copper))
         for row in facing(mesh, sinks or {}):
@@ -100,10 +108,21 @@ class Copper:
         self.k = (diags(np.asarray(k.sum(1)).ravel()) - k).tocsr()
 
     def heat(self):
-        """W made at each node by the current of the last solution."""
+        """W made at each node by the current of the last solution, and by the pulses."""
         volts = np.nan_to_num(self.mesh.solution)
         flow = self.g / RHO * (volts[self.a] - volts[self.b]) ** 2 / 2     # half of the heat of an edge to each end
-        return np.bincount(self.group, np.bincount(self.a, flow, self.mesh.size) + np.bincount(self.b, flow, self.mesh.size), self.m)
+        return np.bincount(self.group, np.bincount(self.a, flow, self.mesh.size) + np.bincount(self.b, flow, self.mesh.size), self.m) + self.pulsed
+
+    def pulse(self, rows):
+        """Adds the heat of the current between a converter pin and its capacitors, {pin: (A effective, capacitors)}. The capacitors are one contact, as
+        they are for a fast current, and it divides among them by the resistance of the copper. The converters do not run in step, so their heat adds."""
+        self.pulsed, mesh = 0., self.mesh
+        steady, ties, heat = mesh.solution, list(mesh.ties), 0.
+        for pin, (amps, caps) in rows.items():
+            mesh.ties = ties + [(mesh.ports[caps[0]], mesh.ports[c]) for c in caps[1:]]
+            mesh.solve({caps[0]: -amps, pin: amps}, caps[0], 85., WALL, diagnose_island=True)
+            heat = heat + self.heat()
+        mesh.solution, mesh.ties, self.pulsed = steady, ties, heat
 
     def check(self, source):
         if (np.abs(source[~self.cooled]) > 1e-15).any():
@@ -287,6 +306,12 @@ def raised(rows, loads=None):
     return rows
 
 
+def pulses(rows, net):
+    """{pin: (A effective, capacitors)} on this net: coil current times the root of d (1 - d), the part of a pulse that is not its mean."""
+    coil = {pin: abs(a) for currents in rows.values() for pin, a in currents.items()}
+    return {pin: (coil[at] * (d * (1 - d)) ** .5, caps) for pin, (on, at, d, caps) in PULSES.items() if on == net}
+
+
 def cases():
     """{case: {net: currents}}: all loads with J1 and the header empty, and every full load of J1, the header and TYPEC2 that README allows."""
     import five_volt
@@ -308,6 +333,12 @@ def cases():
         if five:
             out[case.name] = rows
             continue
+        # rail_case.py puts the whole budget on the 3.3 V pins. README allows PINS_3V3_A there, so U3 takes that and U8 the rest of the same current
+        feed = dict(rows["+5V"])
+        own = base["+5V"]["U3.4"] * (1 - PINS_3V3_A / base["+3V3"]["L2.2"]) * plug / (plug - .3)
+        feed["U8.10"] += feed["U3.4"] - own
+        feed["U3.4"] = own
+        rows["+5V"] = feed
         for pin in ("J1.9", "DP40.1", "DP40.17"):       # all of it at one pin
             row = dict(rows["+3V3"])
             row["L2.2"] -= PINS_3V3_A
@@ -334,13 +365,14 @@ def main(path, only, loads=None):
     sinks = ground(board, root, earth.sinks_of(filled_planes(root, "GND")))
     earth.across(sinks, board.stack.copper)
 
-    def solve(model, currents):
+    def solve(model, currents, rows):
         """Largest drop and heat of the net. Leaves the solution in the mesh."""
         source = min(currents, key=currents.get)
         drops = model.mesh.solve(currents, source, 85., 20., diagnose_island=True)["drop_mV"]
         if missing := [p for p in currents if not drops.get(p, np.nan) == drops.get(p, np.nan)]:
             raise ValueError(f"not joined: {', '.join(sorted(missing))}")
-        return max(drops[p] for p in currents) - min(drops[p] for p in currents), sum(i * drops[p] for p, i in currents.items())
+        model.pulse(rows)
+        return max(drops[p] for p in currents) - min(drops[p] for p in currents), float(model.heat().sum()) * 1e3
 
     for net in nets:
         try:
@@ -354,7 +386,7 @@ def main(path, only, loads=None):
             for net, currents in rows.items():
                 if net in meshes:
                     try:
-                        drop[net] = solve(meshes[net], currents)
+                        drop[net] = solve(meshes[net], currents, pulses(rows, net))
                         meshes[net].check(meshes[net].heat())
                     except Exception as e:
                         bad[net] = str(e)[:120]
