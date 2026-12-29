@@ -51,6 +51,8 @@ NEAR = {
     "sleep clock supply after RW22": (("Y3.2",), ("CW27.1",)),
     "input capacitor of U10": (("U10.6",), ("C55.1",)),
     "output capacitor of U10": (("U10.1",), ("C56.1",)),
+    # H616 design guide V1.0 s1.4.1 asks for 100 nF at the pin of VCC-PLL, without a number. On D it was 9.5 mm away until base_d23
+    "100 nF at VCC_PLL": (("U1.D12",), ("CS13.1",)),
     # One capacitor for both balls, so each has its own row.
     "AVCC capacitor at U1.H17": (("U1.H17",), ("C57.1",)),
     "AVCC capacitor at U1.D18": (("U1.D18",), ("C57.1",)),

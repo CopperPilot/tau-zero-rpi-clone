@@ -87,7 +87,9 @@ def test_the_waivers_cover_exactly_these_route_limits():
     assert allowed == {f"local_routes.{k}.max_mm": new for k, (_, new) in LOOSER.items()}
     old, new = json.loads(limits.BASELINE.read_text()), limits.current()
     changed = {r[0]: r[1:3] for r in limits.compare(old, new) if r[0].startswith("local_routes.")}
-    assert changed == {f"local_routes.{k}.max_mm": v for k, v in LOOSER.items()}
+    gone = {name for name, (_, now) in changed.items() if now is None}
+    assert gone == {f"local_routes.{k}.{part}" for k in ("U2.16-LP1.2", "U2.1-LP2.2", "U2.4-LP3.2") for part in ("max_mm", "path")}  # feedback inputs: sense.py
+    assert {k: v for k, v in changed.items() if k not in gone} == {f"local_routes.{k}.max_mm": v for k, v in LOOSER.items()}
     assert not limits.failures(old, new)
     profile = json.loads(make_critical.OUT.read_text())["local_routes"]
     assert profile == ROUTES and all(ROUTES[k]["max_mm"] == v for k, (_, v) in LOOSER.items())

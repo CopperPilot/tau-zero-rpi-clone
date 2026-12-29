@@ -24,8 +24,7 @@ def measure(pcb=BOARD, root=ROOT):
                      "U8.10-C45.1", "U8.10-C48.1", "U8.6-C46.1", "U8.6-C47.1", "U8.6-C49.1",
                      "U5.C2-RH12.1", "U5.C1-RH12.2",
                      "U3.3-L2.1", "U3.4-C40.1", "U3.5-R40.2", "U3.5-R41.1"})
-    required.update({"U2.18-LP1.1", "U2.16-LP1.2", "U2.19-LP2.1",
-                     "U2.1-LP2.2", "U2.3-LP3.1", "U2.4-LP3.2"})
+    required.update({"U2.18-LP1.1", "U2.19-LP2.1", "U2.3-LP3.1"})  # the feedback inputs of U2: sense.py
     if not required <= links.keys() or any("-".join(link.pads) != k for k, link in links.items()):
         raise ValueError("Missing or changed power connection target")
     if (set(profile.switches) != {"U4", "U5", "U6", "U9"}

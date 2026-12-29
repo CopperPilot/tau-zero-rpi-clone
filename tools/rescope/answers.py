@@ -31,9 +31,10 @@ from rea_hardware import decap, hispeed, routing, routing_metrics
 from rea_hardware.spec import HighSpeedGroup
 
 if __package__:
-    from . import assembly, command_space, decap_loads, limits
+    from . import assembly, cap_vias, command_space, decap_loads, limits
 else:
     import assembly
+    import cap_vias
     import command_space
     import decap_loads
     import limits
@@ -70,6 +71,12 @@ class Answers:
     @cached_property
     def loads(self):
         return decap_loads.Loads(self.board, decap.values(self.pcb), decap_loads.netlist(next((self.root / "hardware").glob("tau-zero*.kicad_sch"))))
+
+    @cached_property
+    def vias(self):
+        """({(capacitor, net): mm to its via}, {capacitor: (rail, uF)}), measured as on the reference board: cap_vias.py."""
+        rows, values = cap_vias.measure(self.board, routing.filled_zones(self.pcb)), decap.values(self.pcb)
+        return rows, {ref: (net, decap.microfarads(values.get(ref, ""))) for ref, net in rows if net != "GND"}
 
     @cached_property
     def pairs(self):
@@ -142,6 +149,12 @@ class Answers:
             if name in self.waived and ok(value, self.waived[name]):
                 return True, f"docs/WAIVERS.md accepts {name} {self.waived[name]:g}, measured {value:.4g}"
 
+        if gate == "board.decoupling" and (m := re.match(r"(\w+) (\S+) pad has no .* within [\d.]+ mm \(", message)):
+            rows, parts = self.vias
+            net, = [n for n in {n for r, n in rows if r == m[1]} if hispeed.bare(n) == m[2]] or [None]
+            mm, name = rows.get((m[1], net)), cap_vias.limit_name(*parts.get(m[1], ("", None)), net)
+            if mm is not None and name and (said := allowed(name, mm, lambda v, most: v <= most)):
+                return said
         for on, text, name in LIMITS:
             m = re.fullmatch(text, message)
             if on == gate and m:
