@@ -353,3 +353,45 @@ def test_fewer_vias_never_look_cooler(tmp_path):
     whole, before = vdd_sys(tmp_path)
     less, after = vdd_sys(tmp_path, without=(6, 9, 13, 16, 21))
     assert whole == pytest.approx(18.0, abs=.05) and less > whole and after >= before > .5
+
+
+GAP = .6        # mm of laminate between the track and the ground
+
+
+def track_over_ground(path, wide, amps, at=()):
+    """A board of 40 x 24 mm: a track of 36 mm on F.Cu over a thick solid ground on In1.Cu, and pads for the currents of both. Returns its load case."""
+    layers = '(0 "F.Cu" signal) (2 "In1.Cu" signal) (4 "B.Cu" signal) (25 "Edge.Cuts" user)'
+    pad = '(footprint "x" (layer "F.Cu") (at {x} {y}) (property "Reference" "{ref}" (at 0 0) (layer "F.Cu")) (pad "1" {kind} (at 0 0) (size {size} {size}) {rest} (net {net} "{name}")))'
+    smd, hole = 'smd rect', 'thru_hole circle'
+    pads = [pad.format(x=x, y=12, ref=ref, kind=smd, size=wide, rest='(layers "F.Cu")', net=1, name="RAIL") for ref, x in (("S1", 2), ("L1", 38))]
+    pads += [pad.format(x=x, y=2, ref=ref, kind=hole, size=.8, rest='(drill 0.4) (layers "*.Cu")', net=2, name="GND") for ref, x in (("S2", 2), ("L2", 38))]
+    lines = "".join(f'(gr_line (start {a} {b}) (end {c} {d}) (stroke (width 0.05) (type solid)) (layer "Edge.Cuts"))'
+                    for a, b, c, d in ((0, 0, 40, 0), (40, 0, 40, 24), (40, 24, 0, 24), (0, 24, 0, 0)))
+    corners = "(pts (xy 0.5 0.5) (xy 39.5 0.5) (xy 39.5 23.5) (xy 0.5 23.5))"
+    stack = "".join(f'(layer "{n}" (type "copper") (thickness {t})){d}' for n, t, d in (
+        ("F.Cu", .001, f'(layer "d1" (type "core") (thickness {GAP}) (epsilon_r 4.5))'), ("In1.Cu", .3, '(layer "d2" (type "core") (thickness 0.6) (epsilon_r 4.5))'), ("B.Cu", .035, "")))
+    path.write_text(f'''(kicad_pcb (version 20240108) (generator "pcbnew") (general (thickness 1.6)) (layers {layers}) (setup (stackup {stack}))
+(net 0 "") (net 1 "RAIL") (net 2 "GND") {"".join(pads)} {lines}
+(segment (start 2 12) (end 38 12) (width {wide}) (layer "F.Cu") (net 1))
+(zone (net 2) (net_name "GND") (layer "In1.Cu") (hatch edge 0.5) (connect_pads yes (clearance 0.2)) (min_thickness 0.2) (fill yes) (polygon {corners})
+(filled_polygon (layer "In1.Cu") {corners})))''')
+    path.with_suffix(".kicad_pro").write_text("{}")
+    return {"one": {"RAIL": {"S1.1": -amps, "L1.1": amps}, "GND": {"L2.1": -amps, "S2.1": amps}}}
+
+
+def exact_strip(wide, gap):
+    """W/(m K) per W/(m K) of the laminate from a thin strip into an endless ground, nothing leaving upwards: half of a stripline, 2 K(k) / K'(k) with k = tanh(pi w / 4 h)."""
+    from scipy.special import ellipk
+    k = math.tanh(math.pi * wide / 4 / gap) ** 2
+    return 2 * ellipk(k) / ellipk(1 - k)
+
+
+def test_a_track_far_from_its_ground_has_the_exact_temperature(tmp_path, capsys):
+    """Straight down only, the laminate would pass 0.33 instead of 1.15, and the track would fail with 3.5 times its rise."""
+    wide, rise, thin = .2, 8., .001
+    amps = (rise * exact_strip(wide, GAP) * necks.FR4 * wide * thin / necks.RHO) ** .5
+    loads = track_over_ground(tmp_path / "track.kicad_pcb", wide, amps)
+    failed = necks.main(tmp_path / "track.kicad_pcb", [], loads)
+    text = capsys.readouterr().out
+    got = float(re.search(r"^\| RAIL \|.*? ([\d.]+) K \|", text, re.M).group(1))
+    assert not failed and got == pytest.approx(rise, rel=.12), text
