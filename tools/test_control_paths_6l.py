@@ -6,7 +6,7 @@ from types import SimpleNamespace
 
 from rea_hardware.gates import run_gates
 from rescope.control_paths import (CONTACTS, FEEDS, MATCH, NET_PF, OUTLINE_MM, ROUTES, SIGNAL_PATHS, STORAGE_MM, capacitance,
-                                   inspect, matched, track_totals, unlisted)
+                                   clock_totals, inspect, matched, track_totals, unlisted)
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -140,17 +140,23 @@ def test_stubs_are_found_by_the_track_of_the_whole_net():
 
 
 def test_data_lines_stay_within_reach_of_their_clock():
-    assert {port: limit for port, (_, _, limit) in MATCH.items()} == {"SDIO": 12.7, "SD card": 25.4}
+    assert {port: limit for port, (_, _, limit) in MATCH.items()} == {"SDIO": 12.7, "SD card": 12.7, "SD card CMD": 17.5}
     good = {leg: {"mm": 50. / len(clock)} for clock, _, _ in MATCH.values() for leg in clock} | {leg: {"mm": 45.} for _, data, _ in MATCH.values() for leg in data}
     assert not failed(matched(good))
     for clock, data, limit in MATCH.values():
-        assert len(data) == 5
         for leg in data:
             for mm in (50 + limit + .1, 50 - limit - .1, None):
                 assert failed(matched({**good, leg: {"mm": mm}})) == [leg]
         for leg in clock:  # an open clock proves nothing
-            assert failed(matched({**good, leg: {}})) == data
-            assert failed(matched({**good, leg: {"mm": good[leg]["mm"] + limit}})) == data
+            assert set(data) <= set(failed(matched({**good, leg: {}})))
+            assert set(data) <= set(failed(matched({**good, leg: {"mm": good[leg]["mm"] + limit}})))
+
+
+def test_the_whole_clock_has_a_limit():
+    legs = lambda mm: {leg: {"mm": mm / len(clock)} for clock, _, _ in MATCH.values() for leg in clock}  # noqa: E731
+    assert clock_totals(legs(50.7)).keys() == {"U1.K1-TF1.5", "U1.A6-UW1.17"} and not failed(clock_totals(legs(50.7)))
+    assert len(failed(clock_totals(legs(50.9)))) == 2
+    assert failed(clock_totals({**legs(40.), "ED10.1-TF1.5": {}})) == ["U1.K1-TF1.5"]
 
 
 def test_every_header_and_flex_signal_has_a_limit():

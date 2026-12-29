@@ -76,8 +76,8 @@ OUTLINE_MM = 95.   # our own cap: 65 + 30 mm, two sides of the board, stops a de
 STORAGE_MM = 50.8  # our own cap for SPI NOR, SD and SDIO, 2000 mil. The clock and data track of 50.8 mm take 0.7 ns of the 20 ns of H616 data sheet table 5-11
 SERIES_MM = 7.62   # Allwinner H616 Hardware Design Guide V1.0 s2.9: 300 mil from U1 to the resistor in a card clock
 SDIO_OFF_MM = 12.7 # data and CMD of the radio against its clock: 500 mil, the guide's figure for the card on the same controller. Aim 1.27 mm (s2.10)
-CARD_OFF_MM = 25.4 # the same for the card, aim 12.7 mm (s2.9). Two lines 25.4 mm to either side of the clock are 348 ps apart, under half of the 858 ps
-                   # of table 5-11. Holds up to 50 MHz at 3.3 V only, which firmware/tests/check_built_limits.py reads from the built device trees
+CARD_OFF_MM = 12.7 # D0 to D3 of the card against its clock: s2.9 again, waiver 8
+CMD_OFF_MM = 17.5  # CMD of the card: no figure in the guide, 120 ps of waiver 8 at 6.85 ps/mm. tools/test_sd_protection_6l.py measures both in ps too
 THROUGH = {("U1.D1", "R38.2"): "U61.1", ("U1.F19", "RH13.2"): "Q4.1"}
 # REA v380 resolves the eFuse enable polygon lands. Keep all
 # three contacts on each flex signal in the refill and length checks.
@@ -143,10 +143,12 @@ NET_PF = {
 }
 # Nets with a clock beside them. All their track together, stubs included, stays within STORAGE_MM
 CLOCKED = {"U1.K3", "U1.J3", "U1.J2", "U1.L3", "U1.L2", "RS4.1", "U1.B5", "U1.B7", "U1.C5", "U1.C6", "U1.C7", "R33.1", "U1.B1", "U1.C1", "U1.D1", "U1.D2"}
+CARD_CLOCK = ["U1.K1-RS4.2", "RS4.1-ED10.1", "ED10.1-TF1.5"]
 # Clock legs from U1 to the far end, data and CMD legs, largest difference in mm
 MATCH = {
     "SDIO": (["U1.A6-R33.2", "R33.1-UW1.17"], ["U1.B5-UW1.19", "U1.B7-UW1.15", "U1.C5-UW1.14", "U1.C6-UW1.18", "U1.C7-UW1.16"], SDIO_OFF_MM),
-    "SD card": (["U1.K1-RS4.2", "RS4.1-ED10.1", "ED10.1-TF1.5"], ["TF1.7-U1.J3", "TF1.8-U1.J2", "TF1.1-U1.L3", "TF1.2-U1.L2", "U1.K3-TF1.3"], CARD_OFF_MM),
+    "SD card": (CARD_CLOCK, ["TF1.7-U1.J3", "TF1.8-U1.J2", "TF1.1-U1.L3", "TF1.2-U1.L2"], CARD_OFF_MM),
+    "SD card CMD": (CARD_CLOCK, ["U1.K3-TF1.3"], CMD_OFF_MM),
 }
 
 
@@ -199,6 +201,16 @@ def unlisted(pins):
         ends.setdefault(net, set()).add(pin.split(".")[0])
     return sorted(net for net, refs in ends.items() if net and "U1" in refs and refs & {"DP40", "J1"}
                   and net not in seen and net not in RAILS and net not in {"USB2_DP", "USB2_DM", "USB3_DP", "USB3_DM"})
+
+
+def clock_totals(lengths):
+    """Each clock from U1 through its series resistor to the far end, at most STORAGE_MM. Its legs alone could add up to more."""
+    rows = {}
+    for clock, _, _ in MATCH.values():
+        whole = [lengths[leg].get("mm") for leg in clock]
+        mm = None if None in whole else round(sum(whole), 2)
+        rows["-".join((clock[0].split("-")[0], clock[-1].split("-")[1]))] = dict(mm=mm, max_mm=STORAGE_MM, passed=mm is not None and mm <= STORAGE_MM)
+    return rows
 
 
 def matched(lengths):
@@ -276,7 +288,7 @@ def inspect(path=BOARD):
     complete = (report["stable"] and len(report["connections"]) == len(pairs)
                 and all(row["connected"] for row in report["connections"]))
     placed = near(copper.pads)
-    loads, totals, match = capacitance(copper, pins), track_totals(copper, pins), matched(lengths)
+    loads, totals, match, clocks = capacitance(copper, pins), track_totals(copper, pins), matched(lengths), clock_totals(lengths)
     failures = [f"{' to '.join(row['pads'])} on {pins[row['pads'][0]]} is not connected" for row in report["connections"] if not row["connected"]]
     failures += [f"{name} on {pins[name.split('-')[0]]}: " + (f"length {row['mm']:.2f} mm, at most {row['max_mm']:g}" if row.get("mm") else row.get("error", "no path"))
                  for name, row in lengths.items() if not row["passed"]]
@@ -285,10 +297,11 @@ def inspect(path=BOARD):
     failures += [f"all track of {net} {row['mm']:.2f} mm, at most {row['max_mm']:g}" for net, row in totals.items() if not row["passed"]]
     failures += [f"{row['port']} {leg}: " + ("not measured against the clock" if row["off_mm"] is None else f"{row['off_mm']:+.2f} mm off the clock, at most {row['max_mm']:g}")
                  for leg, row in match.items() if not row["passed"]]
+    failures += [f"whole clock {name}: " + ("not measured" if row["mm"] is None else f"{row['mm']:.2f} mm, at most {row['max_mm']:g}") for name, row in clocks.items() if not row["passed"]]
     missing = unlisted(pins)
     failures += [f"{net} reaches the header or J1 and has no limit" for net in missing]
-    return dict(failures=failures, board_sha256=sha256(path.read_bytes()).hexdigest(), refill=report, routes=lengths, near=placed, nets=loads, tracks=totals, matched=match,
-                passed=complete and not missing and all(row["passed"] for row in [*placed.values(), *loads.values(), *totals.values(), *match.values()]) and measured_paths["passed"] and all(row["passed"] for row in lengths.values()))
+    return dict(failures=failures, board_sha256=sha256(path.read_bytes()).hexdigest(), refill=report, routes=lengths, near=placed, nets=loads, tracks=totals, matched=match, clocks=clocks,
+                passed=complete and not missing and all(row["passed"] for row in [*placed.values(), *loads.values(), *totals.values(), *match.values(), *clocks.values()]) and measured_paths["passed"] and all(row["passed"] for row in lengths.values()))
 
 
 if __name__ == "__main__":
