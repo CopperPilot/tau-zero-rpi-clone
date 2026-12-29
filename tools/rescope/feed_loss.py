@@ -1,4 +1,4 @@
-"""Loss per mm of the antenna feed at 2.4835 GHz on JLC06161H-1080A. Behind the draft row on its length in docs/fab/COMMON_ROWS.md.
+"""Loss per mm of the antenna feed at 2.4835 GHz on JLC06161H-1080A. For its length see docs/fab/COMMON_ROWS.md.
 
     PYTHONPATH=<rea-hardware>/src python tools/rescope/feed_loss.py
 

@@ -55,7 +55,7 @@ Firmware (R5.05): the pin swap needs no new device tree, U-Boot source or image.
 
 ### To decide, nothing changed
 
-**Antenna feed length**, `test_orientation_6l.py::test_fixed_antenna_window_...`: 20.80 mm, 20.51 allowed. Draft B14 in [COMMON_ROWS.md](COMMON_ROWS.md): 41 mm for the whole feed, from 1.0 dB.
+**Antenna feed length**, `test_orientation_6l.py::test_fixed_antenna_window_...`: 20.80 mm, 20.51 allowed. It costs 0.007 dB. A longer limit has no source ([COMMON_ROWS.md](COMMON_ROWS.md)): shorten it by 0.29 mm, or the owner decides.
 
 **SMD lands beside plated holes**, `test_control_paths_6l.py::test_moved_resistors_...`: R6.2 to DP40.35 0.155 mm, RP7.2 to TYPEC2.1, more. 2.03 mm asked.
 
@@ -96,7 +96,7 @@ None of the runs was a refusal by JLCPCB: it is their automatic screen. On the K
 | R8.03, R8.09 | `review_package.py` | OPEN: no record of JLCPCB's preview of this CPL. 46 parts to look at |
 | R8.04, R8.11 | `review_package.py` | fab/SHA256SUMS is not that of this export |
 | R8.04 | G fab.package | Stale side, pad or legend UUID for ED17.1, ED11.1, ED12.1, ED15.1: run again after the profiles are synced |
-| R8.12 | `python tools/rescope/branch_rows.py` | prints waiver rows C1 to C6 with the board's values, or says what is over |
+| R8.12 | `python tools/rescope/branch_rows.py` | prints drafts of waiver rows C1 to C6 with the board's values, or says what is over |
 | R2.04, R8.13, R8.14, R8.15 | full run on the release commit | - |
 
 Drafts of the checklist reviews (R8.07), unsigned: `rea/reviews/*.md`, written by `python tools/review_drafts.py CPL.csv`. Run it again on the final board.

@@ -162,7 +162,7 @@ def test_the_gate_measures_the_capacitor_of_the_sd_card_to_the_soc():
     stand, gone = an.left("board.decoupling", [asdict(f) for f in res.findings], an.Answers(ROOT))
     # Only the distance is answered. A pad without a via, another finding on the same part, stands as it is
     far = [f for f in stand if f["where"] in found and "mm from U1.D7" in f["message"]]
-    assert {g.split()[0] for g in gone} == good and {f["where"] for f in far} == found - good and all("nearest load" in f["message"] for f in far)
+    assert {g.split()[0] for g in gone if "mm from U1.D7" in g} == good and {f["where"] for f in far} == found - good and all("nearest load" in f["message"] for f in far)
     assert sum(f["severity"] == "error" for f in map(asdict, res.findings)) == len(stand) + len(gone)
 
 

@@ -2,7 +2,7 @@
 
     PYTHONPATH=<rea-hardware>/src python tools/rescope/branch_rows.py [BOARD.kicad_pcb] [--first NUMBER]
 
-Prints only, whoever accepts them pastes them. A row that the board does not meet, or cannot be measured on, is not printed: what is over goes to stderr
+Prints drafts only: whoever accepts a row pastes it and writes ACCEPTED for DRAFT. A row that the board does not meet, or cannot be measured on, is not printed: what is over goes to stderr
 and the exit code is 1. Sources and the comparison with the reference board: docs/fab/electrical/BRANCHES.md, C1 to C6.
 """
 import argparse
@@ -42,16 +42,22 @@ ROWS = {
 def values(report):
     """{row: ([(name, value, limit)], unit)}. A value of None was not measured."""
     legs = {name: (name, row.get("mm"), row["max_mm"]) for name, row in report["routes"].items()}
-    storage = {pin for pin in cp.CLOCKED}
-    storage_legs = [v for k, v in legs.items() if k.split("-")[0] in storage and k not in ("U1.A6-R33.2", "U1.K1-RS4.2")]
-    total = lambda mm: [(f"all track of {net}", row["mm"], row["max_mm"]) for net, row in report["tracks"].items() if row["max_mm"] == mm]
+
+    def held(mm):
+        """Every leg and every net total that this limit holds, whatever its first pin."""
+        return [v for v in legs.values() if v[2] == mm] + [(f"all track of {net}", row["mm"], row["max_mm"]) for net, row in report["tracks"].items() if row["max_mm"] == mm]
+
+    def load(clocked):
+        return [(row["net"], row["pf"], row["max_pf"]) for pin, row in report["nets"].items() if (pin in cp.CLOCKED) == clocked]
+
     joined = {tuple(row["pads"]): row["connected"] for row in report["refill"]["connections"]}
     return {
-        "C1": [v for v in legs.values() if v[2] == cp.OUTLINE_MM] + total(cp.OUTLINE_MM),
-        "C1 pF": [(row["net"], row["pf"], row["max_pf"]) for row in report["nets"].values()],
+        "C1": held(cp.OUTLINE_MM),
+        "C1 pF": load(False),
         "C2": [legs[name] for name in RESET],
-        "C3": storage_legs + total(cp.STORAGE_MM) + [(f"clock {name}", row["mm"], row["max_mm"]) for name, row in report["clocks"].items()],
-        "C4": [legs["U1.A6-R33.2"]],
+        "C3 pF": load(True),
+        "C3": held(cp.STORAGE_MM) + [(f"clock {name}", row["mm"], row["max_mm"]) for name, row in report["clocks"].items()],
+        "C4": held(cp.SERIES_MM),
         "C5": [("-".join(pair), 0. if joined.get(pair) else None, 0.) for pair in cp.FEEDS],
         "C6": [(name, None if row["off_mm"] is None else abs(row["off_mm"]), row["max_mm"]) for name, row in report["matched"].items() if row["max_mm"] == cp.SDIO_OFF_MM and row["port"] != "SD card"],
     }
@@ -62,17 +68,19 @@ def over(rows):
 
 
 def measured(row, found):
-    top = max(found[row], key=lambda v: v[1])
+    top, most = max(found[row], key=lambda v: v[1]), ""
+    if f"{row} pF" in found:
+        load = max(found[f"{row} pF"], key=lambda v: v[1] / v[2])
+        most = f"; closest to its load {load[0]}, {load[1]:.1f} of {load[2]:g} pF"
     if row == "C1":
-        load = max(found["C1 pF"], key=lambda v: v[1] / v[2])
-        return f"at most {top[1]:.1f} mm ({top[0]}); closest to its load {load[0]}, {load[1]:.1f} of {load[2]:g} pF"
+        return f"at most {top[1]:.1f} mm ({top[0]}){most}"
     if row == "C2":
         return ", ".join(f"{v[1]:.1f}" for v in found[row]) + " mm"
     if row == "C5":
         return "all five joined on the refilled copper"
     if row == "C3":
         clocks = ", ".join(f"{name} {mm:.1f} mm" for name, mm, _ in found[row] if name.startswith("clock"))
-        return f"at most {top[1]:.1f} mm ({top[0]}); {clocks}"
+        return f"at most {top[1]:.1f} mm ({top[0]}); {clocks}{most}"
     return f"{'at most ' if row == 'C6' else ''}{top[1]:.1f} mm ({top[0]})"
 
 
@@ -80,11 +88,11 @@ def table(report, first):
     """(rows in order of C1 to C6, what keeps the others out)"""
     found, rows, wrong = values(report), [], []
     for i, (row, (limit, old, new, source, risk)) in enumerate(ROWS.items()):
-        faults = over(found[row]) + (over(found["C1 pF"]) if row == "C1" else [])
+        faults = over(found[row]) + over(found.get(f"{row} pF", []))
         if faults:
             wrong += [f"{row}: {fault}" for fault in faults]
         else:
-            rows.append(f"| {first + i} ACCEPTED | {limit} | {old} | {new} | {source} | {measured(row, found)}. Board {report['board_sha256'][:12]} | {risk} |")
+            rows.append(f"| {first + i} DRAFT | {limit} | {old} | {new} | {source} | {measured(row, found)}. Board {report['board_sha256'][:12]} | {risk} |")
     return rows, wrong
 
 
