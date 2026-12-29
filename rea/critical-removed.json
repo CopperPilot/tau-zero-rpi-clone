@@ -259,5 +259,16 @@
    "land_part.RW4",
    "land_part.RW5"
   ]
+ },
+ {
+  "reason": "Pins 16, 1 and 4 of the AXP313A are feedback inputs without load current. A short track to the inductor was the wrong demand: the H616 design guide s2.11 asks for a tap beside a capacitor and recommends the far end. tools/rescope/sense.py checks net, joint, place and the voltage budgets behind it.",
+  "names": [
+   "local_routes.U2.1-LP2.2.max_mm",
+   "local_routes.U2.1-LP2.2.path",
+   "local_routes.U2.16-LP1.2.max_mm",
+   "local_routes.U2.16-LP1.2.path",
+   "local_routes.U2.4-LP3.2.max_mm",
+   "local_routes.U2.4-LP3.2.path"
+  ]
  }
 ]

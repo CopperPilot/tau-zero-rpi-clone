@@ -14,12 +14,11 @@ def test_power_contacts_and_efuse():
     assert c["status"] == "PASS", c["findings"]
     measured = c["metrics"]["local_power"]
     assert measured["refill"]["stable"]
-    assert len(measured["refill"]["connections"]) >= 29
-    assert len(measured["routes"]) >= 24
+    assert len(measured["refill"]["connections"]) >= 26
+    assert len(measured["routes"]) >= 21
     routes = measured["routes"]
-    for i, (lx, fb) in enumerate(((18, 16), (19, 1), (3, 4)), 1):
+    for i, lx in enumerate((18, 19, 3), 1):
         assert routes[f"U2.{lx}-LP{i}.1"]["net"] == f"Net-(U2-LX{i})"
-        assert routes[f"U2.{fb}-LP{i}.2"]["net"] == ("+0V9_VDD_SYS", "+0V9_VDD_CPU", "+1V35_VCC_DRAM")[i - 1]
     assert all(row["connected"] for row in measured["refill"]["connections"])
     assert all(0 < row["mm"] <= row["max_mm"] for row in measured["routes"].values())
     sw = out["locations"]["metrics"]["protection"]["devices"]

@@ -146,6 +146,44 @@ The reference also has ODT1 at 0.115 mm and ZQ1 at 0.100 mm. They give no suppor
 | 1: track ends beside the via centre | KiCad warnings on GND, +5V, +5V1, +1V35 and DDR_CK_P | Snap the ends to the centres. The release needs a DRC without warnings |
 | 3: `[protection]` ILIM of U4, U5, U9 | Track 1.36 to 1.44 mm, `max_track_mm` was 1.1 | **1.40 mm since 29 Dec**, owner decision 2, rows 22 to 24 of WAIVERS.md. A track over 1.40 mm still has to be shortened: JLCPCB's 1.0 mm gap makes 1.33 mm the shortest |
 
+## Local limits, 29 Dec 2026 (branch fab/local-limits)
+
+Nothing here is accepted. Boards: D `base_d24` (472bb860, refused for another reason, its capacitors are current), reference as above. Both columns come from `tools/rescope/cap_vias.py`: the gate's own function, with a pour on any layer, because no layer of the reference is declared a plane. The gate's message for D names a larger distance, as it only takes pours on In1, In3 and In4.
+
+| Kind | Reference, supply / GND via, mm | D over 0.7 mm | Draft |
+|---|---|---|---|
+| CPU, GPU and SYS capacitors | up to 1.69 (C45) / 2.59 (C41) | none on `base_d24`. On the routed `e76` CS7 has 1.32, D moves it | **None. 0.7 mm stays** |
+| DRAM capacitors | up to 1.97 (C4) / 2.07 (C13) | CP10 supply 3.86 | **None.** See below |
+| 3.3 V and 1.8 V, up to 1 uF | up to **1.82** (C62) / **2.35** (C62). Two 1.8 V ones have no supply via within 6 mm (C14, C58): no support for anything | CS18 supply 1.72, CS17 GND 1.04. **Over the reference: CC6 supply 2.00, CS19 4.23, CS12 and CS13 none** | B10, B11 |
+| 3.3 V over 1 uF | **5.03** (C51) / 3.05 (C52) | CC1 supply 1.78, C43 0.82 (1.25 on `e76`) | B12 |
+
+C12 has its via at 0.30 mm by this method. The gate finds none because that via meets +3V3 only on layers that are no planes. B10 would answer it too.
+
+| # | Limit | Old | New | Source supporting the new value | Ours, D | Risk at bring-up |
+|---|---|---|---|---|---|---|
+| DRAFT B10 | Supply pad to via, capacitors up to 1 uF on +3V3, +3V3_VCC_IO and +1V8, mm (`decoupling.io.supply_via_mm`) | 0.7 | `1.75` | The old value is the pipeline's, without a source. Guide s2.4 asks one via per pad and gives no distance. Reference: 1.82 (C62, 100 nF at a 3.3 V ball) | 1.72 (CS18) | Less effective above some 100 MHz. These rails feed slow inputs and outputs |
+| DRAFT B11 | GND pad to via, the same capacitors, mm (`decoupling.io.gnd_via_mm`) | 0.7 | `1.05` | As B10. Reference: 2.35 (C62) | 1.04 (CS17) | As B10 |
+| DRAFT B12 | Supply pad to via, capacitors over 1 uF on the same rails, mm (`decoupling.bulk.supply_via_mm`) | 0.7 | `1.8` | As B10. Reference: 5.03 (C51, 10 uF) | 1.78 (CC1) | None expected: 1 nH more is 6 mOhm at 1 MHz |
+| DRAFT B13 | Reserve of the radio at VBAT, mV (`feedback.Radio VBAT.reserve_mV`) | 30 | `20` | The sum below. 3.2 V is the chip's limit for best radio figures, not for working: the module takes 3.0 V (AMPAK AP6212 v2.3 p6) | 27.9 (3.2279 V at least) | Less transmit power or range. Measure at DP40.17, [BRINGUP.md 11.15](../../firmware/BRINGUP.md) |
+
+**CP10 is not on the face of LP3.** It stands on B at (135.13, 102.45), LP3 on F, on D `base_d23`, `base_d24` and `e76` alike. A 0.3 mm track on B, about 3.5 mm long, leads it to CP15 and the nearest vias. So the reason for leaving it out does not hold and it stays a finding. The +1V35 pour on In4 lies under it: one via at the pad would do.
+
+**What the reserve has to cover** (B13):
+
+| Part | mV | From |
+|---|---|---|
+| Ripple, low side | 3 | 0.84 A peak to peak (TABLES 1b), 1 MHz (SY8089 p4, typical), 54 uF: 1.9 mV peak to peak, and 2.5 mV for 3 mOhm of ESR (assumed). Half of it is 2.2 |
+| Dip when the radio starts to send | 10 | 0.32 A (CYW43438 p79) / (2 pi x 100 kHz x 54 uF) = 9.4 mV for some 10 us. The loop bandwidth is not in the sheet, a tenth of the clock is assumed |
+| Error of the copper model | 3 | A tenth of the drop, assumed. The model already takes copper at 85 C and 20 um walls |
+| **Sum** | **16** | rounded up to 20 |
+| Load and line regulation of U3 | **not known** | The SY8089 sheet gives none. It is not in the 16 mV, and it was not in the 30 mV with a source either. D leaves 12 mV over the 16 for it, 0.4 % |
+
+So 20 mV rests on two assumptions and leaves one term open. It does not prove 3.2 V. What it rests on in the end is the 3.0 V of the module: 228 mV below our lowest voltage. If B13 is accepted, `test_first_board_6l.py` needs its one-value check of the reserves changed, since the other loads keep 30 mV.
+
+**Not drafts, but corrections:**
+- **Feedback inputs of U2** (`tools/rescope/sense.py`): the demand for a short track from pins 1, 16 and 4 to the inductors is gone. Guide s2.11 warns of that place. New errors: open, wrong net, two joints, a joint nearer to the inductor than to a capacitor. A joint that is not at the load is a note with the voltage budgets that hold it. **D: U2.4 fails**, it sits in the pour of LP3.2, 0.68 mm from the inductor and 2.85 mm from CP15. U2.1 and U2.16 pass as notes.
+- **100 nF at VCC_PLL, U1.D12** (`control_paths.py`): CS13 within 3 mm. The guide (s1.4.1) says at the pin, the 3 mm are ours as for the others. `base_d24` 2.34 mm, passes.
+
 ## Accepted waivers reach the gates
 
 - **One reader:** `limits.waived()` in `tools/rescope/limits.py` reads the first table of WAIVERS.md, as before. Two places ask it: `limits.py` for values in the profile, `answers.py` for findings of the gates. `answers.py` serves `board.critical` (`check_design.py`, `split_critical.py`), `board.high_speed`, `board.ddr`, `board.decoupling`, `board.route_quality` (`release.py`, `--base`) and `ddr_limits.py`.
