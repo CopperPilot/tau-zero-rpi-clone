@@ -66,8 +66,8 @@ def test_the_neck_table_names_what_is_over_the_limit_and_stays_open():
     rows = re.findall(r"^\| ([DM]) \| (\S+)[^|]* \| [\d.]+ A \| [\d.]+ mV \| ([\d.]+) K \| ([\d.]+) K \| \S+ at \([\d., ]+\) \|$", text, re.M)
     assert len(rows) == 6 and all(float(r[2]) > 8 for r in rows)
     over = {(board, net) for board, net, rise, _ in rows if float(rise) > thermal.NECK_RISE}
-    assert over == {("D", "+5V"), ("M", "LX1"), ("M", "LX2"), ("M", "LX3")}
-    assert "**+5V on D is over the limit: 11.0 K**" in text and "**All three switch nodes on M are over the limit" in text
+    assert over == {("D", "+5V")}
+    assert "**+5V on D is over the limit: 11.1 K**" in text and "**M passes with 0.03 K to spare at LX1**" in text
     for net, (amps, _) in necks.LOADS.items():
         name = net.removeprefix("+0V9_").replace("+1V35_VCC_DRAM", "+1V35")
         assert re.search(rf"^\| {re.escape(name)}[^|]* \| \**{amps:.4g}(\.0)? A\** \|", text, re.M), net
@@ -265,22 +265,28 @@ def below_table_1a(loads):
     return {net for net, i in want.items() if max(-min(rows[net].values()) for rows in loads.values()) < i - 1e-9}
 
 
-def test_a_load_under_table_1a_fails(monkeypatch):
-    """Found in review: SYS at 1.10 and DRAM at 0.70 A were taken over from the voltage drops, so LX1 and LX3 passed too easily."""
-    assert not below_table_1a(necks.cases())
+def test_no_load_of_critical_json_is_under_table_1a():
+    """Found in review: SYS at 1.10 and DRAM at 0.70 A came from the ten-layer profile. For the voltage drops and for the heat."""
+    base = json.loads((ROOT / "rea/critical.json").read_text())["dc_drop"]["cases"][0]["currents_A"]
+    limits = json.loads((ROOT / "rea/critical-baseline.json").read_text())
+    ports = {"ACC_5V"}      # 0.52 A there is the case of j1_case.py
+    assert below_table_1a({"": base}) == ports and not below_table_1a(necks.cases())
     assert all("TABLES.md 1a" in source for _, source in necks.LOADS.values())
-    for net, old in (("+0V9_VDD_SYS", 1.1), ("+1V35_VCC_DRAM", .7)):
-        monkeypatch.setattr(necks, "LOADS", necks.LOADS | {net: (old, "")})
-        assert net in below_table_1a(necks.cases())
+    for net, old in (("+0V9_VDD_SYS", 1.1), ("+1V35_VCC_DRAM", .7), ("+3V3_VCC_IO", .06), ("+1V8", .046)):
+        less = base | {net: {p: a * old / necks.LOADS[net][0] for p, a in base[net].items()}}
+        assert below_table_1a({"": less}) == ports | {net}
+        assert limits[f"dc_load.{net}"]["value"] == pytest.approx(2 * necks.LOADS[net][0])      # both ends, limits.py
+        with pytest.raises(ValueError, match="less than LOADS"):
+            necks.raised(less, base["+5V"])
 
 
-def test_a_raised_load_arrives_at_the_coil_the_input_and_the_ground():
+def test_the_loads_arrive_at_the_coils_the_inputs_and_the_ground():
     loads = necks.cases()["all loads"]
     base = json.loads((ROOT / "rea/critical.json").read_text())["dc_drop"]["cases"][0]["currents_A"]
     assert -loads["Net-(U2-LX1)"]["U2.18"] == pytest.approx(1.5, abs=.01) and -loads["Net-(U2-LX3)"]["U2.3"] == pytest.approx(1., abs=.02)
-    more = {pin: loads["+5V"][pin] - base["+5V"][pin] for pin in ("U2.2", "U2.17", "U2.20")}
-    assert more == pytest.approx({"U2.2": .3 * .34, "U2.17": 0, "U2.20": .4 * .225 + .14 + .1 - base["+1V8"]["U1.L14"] - 3 * base["+1V8"]["U1.D11"]})
-    assert loads["GND"]["U2.21"] > base["GND"]["U2.21"] > 2.5
+    assert {pin: loads["+5V"][pin] for pin in necks.INPUTS} == pytest.approx({"U2.17": .371, "U2.2": .34, "U2.20": .6375}, abs=.001)
+    more = loads["+5V"]["U6.6"] - base["+5V"]["U6.6"]
+    assert loads["GND"]["U2.21"] - base["GND"]["U2.21"] == pytest.approx(more) == base["GND"]["TYPEC1.A1B12"] - loads["GND"]["TYPEC1.A1B12"]
 
 
 def test_the_pulses_of_a_converter_heat_only_the_way_to_its_capacitors():
@@ -331,4 +337,4 @@ def test_fewer_vias_never_look_cooler(tmp_path):
     """Found in review: with five vias of VDD_SYS taken away the whole drop rose, but the drop reported for the neck fell from 3.7 to 0.4 mV."""
     whole, before = vdd_sys(tmp_path)
     less, after = vdd_sys(tmp_path, without=(6, 9, 13, 16, 21))
-    assert whole == pytest.approx(13.2, abs=.05) and less > whole and after >= before > .5
+    assert whole == pytest.approx(18.0, abs=.05) and less > whole and after >= before > .5
