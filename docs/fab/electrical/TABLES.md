@@ -305,7 +305,7 @@ Decided by the coordinator, 29 Dec: CC7 at U5.B1 stays C315248. An 0201 is dropp
 | Input survives a wrong supply | U6.5 | 28 V abs max (E p7) | 20 V from a faulty charger; ED2 is a 24 V part | 8 V | D | PASS |
 | Inrush | U6.7, CE1 3.3 nF | SR = 2000/C (E p30), 0.5-0.61 V/ms typical (E p12) | 0.15 A nominal, 0.05 to 0.35 A over the spread, calculated in [STARTUP.md](STARTUP.md). Then 0.1 ms at the limit of U6 while U8 and U3 start | at most 0.35 A during the ramp | C | PASS |
 | TYPEC2 role | U7.3, RP4 4.7k to +3V3 | PORT high = DFP, 4.7k (T p5) | 4.7k | - | D | PASS |
-| TYPEC2 controller supply | U7.12 +3V3, U7.11 GND | 2.7-5 V, ramp within 25 ms (T p4) | 3.246-3.390 V, 1.2 ms | 0.5 V | D | PASS |
+| TYPEC2 controller supply | U7.12 +3V3, U7.11 GND | 2.7-5 V, ramp within 25 ms (T p4) | 3.236-3.401 V, 1.2 ms | 0.5 V | D | PASS |
 | VBUS only after attach | U7.9 -> Q2 -> U4.A1, R44 100k | ID low on attach (T p5) | Off by default | - | D | PASS |
 | TYPEC2 advertised current | U7 | 500 mA default (T p11) | U4 0.545 A at the lowest | +0.045 A | C | PASS |
 | TYPEC2 data, both orientations | A and B contacts tied | USB 2.0 through USB-C | Tied | - | D | PASS |

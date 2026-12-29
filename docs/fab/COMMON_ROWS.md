@@ -198,20 +198,21 @@ Not applied. The limits stay as they are for every other capacitor.
 
 | | Row | Now | Draft | Measured on g1 |
 |---|---|---|---|---|
-| DRAFT B16a | C12, +3V3: distance of the supply pad to a via on refilled copper, mm (G board.decoupling), this part only | 0.7 | no via asked, as long as the condition below holds | 6.24 |
-| DRAFT B16b | C43.1 (22 uF) to U1.D7: local route, mm (`control_paths.py`) | 10 | dropped, as long as the condition below holds | none within 11; 24.8 in a straight line |
+| DRAFT B16a | C12, +3V3: distance of the supply pad to a via on refilled copper, mm (G board.decoupling), this part only | 0.7 | no via asked, as long as `tools/test_vcc_pg_6l.py` passes | 6.24 |
+| DRAFT B16b | C43.1 (22 uF) to U1.D7: local route, mm (`control_paths.py`) | 10 | dropped, as long as `tools/test_vcc_pg_6l.py` passes | none within 11; 24.8 in a straight line |
 
 **Why both fail:** D7 is the only ball of U1 on +3V3 (port PG: SDIO and Bluetooth of the radio). The nearest +3V3 pour is 7.3 mm away and In4 carries VDD_SYS there. So the ball and C12 hang on 4.6 mm of 0.15 mm track, then 0.25 to 0.30 mm track.
 
 **What the guide asks and what holds:** H616 guide V1.0 s1.4.1 asks 100 nF at the pin. C12 stands 0.33 mm from the ball, joined by a 0.30 mm via and 0.4 mm of track, its GND via at 0.69 mm.
 
-**Load:** 6 SDIO lines, 3.4 V. Per line 20 pF: at most 6.1 pF of copper on g1, 5 pF of U1, the rest for the pin of the AP6212 (not published, assumed). Five lines at 25 MHz and the clock at 50 MHz take 12 mA on average. 10 mA were planned.
+**Load:** 6 SDIO lines, 3.4 V. Per line 20 pF: at most 6.1 pF of copper on g1, 5 pF of U1, the rest for the pin of the AP6212 (not published, assumed). Every data line toggling at each bit (25 MHz) and the clock at 50 MHz take 12 mA: the largest mean of this bus at 20 pF, not a typical one. 10 mA were planned.
 - **Drop:** 146 mOhm from L2.2 to D7, 1.8 mV at 12 mA. From 3.236 to 2.97 V there are 266 mV.
 - **Heat:** 12 mA in 0.15 mm of track is under 0.1 mW a millimetre. It does not count.
 
 **Support:** C12 meets the guide's 100 nF at the pin. The missing via and C43 matter only below about 20 MHz, above that C12 alone counts. There the worst value is **2675 mOhm at 6.7 MHz on g1, 3006 at 6.9 MHz on h4**:
 C12 swings with the track to the pour. If all 12 mA swung at just that frequency, it would be **32 mV on g1 and 36 mV on h4 of the 62.5 mV** of ripple one way (guide p9, 125 mV peak to peak).
-An earlier text had 539 mOhm and 6.5 mV: that was the value at 10 MHz, beside the peak. The drop takes **1.8 of 266 mV** (H p35).
+**Why 12 mA are enough:** bursts between 0 and 12 mA have an amplitude of at most 2/pi of that, 7.6 mA. On h4 62.5 mV allow 20.8 mA of amplitude, about 33 mA of mean in bursts, or 54 pF per line.
+**The values of the release board go in here at the end.** An earlier text had 539 mOhm and 6.5 mV: that was the value at 10 MHz, beside the peak. The drop takes **1.8 of 266 mV** (H p35).
 
 **Condition, `tools/test_vcc_pg_6l.py` and `pdn.py BOARD --balls`:** they fail when |Z| of D7 is over 5208 mOhm (62.5 mV at 12 mA) anywhere from 1 to 20 MHz, when C12 is not on the net with 100 nF, or when it stands
 over 3 mm from the ball (the figure of board.decoupling). **What this does not show:** the current of the edges is not published, so the ripple itself is not calculated.
