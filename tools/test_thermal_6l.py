@@ -67,7 +67,7 @@ def test_the_neck_table_names_what_is_over_the_limit_and_stays_open():
     assert len(rows) == 6 and all(float(r[2]) > 8 for r in rows)
     over = {(board, net) for board, net, rise, _ in rows if float(rise) > thermal.NECK_RISE}
     assert over == {("D", "+5V")}
-    assert "**+5V on D is over the limit: 11.1 K**" in text and "**M passes with 0.03 K to spare at LX1**" in text
+    assert "**+5V on D is over the limit: 10.2 K**" in text and "**M passes with 0.3 K to spare at LX1**" in text
     for net, (amps, _) in necks.LOADS.items():
         name = net.removeprefix("+0V9_").replace("+1V35_VCC_DRAM", "+1V35")
         assert re.search(rf"^\| {re.escape(name)}[^|]* \| \**{amps:.4g}(\.0)? A\** \|", text, re.M), net

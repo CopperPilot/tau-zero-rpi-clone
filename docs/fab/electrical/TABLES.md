@@ -399,19 +399,19 @@ Stays an assumption until R9: SYS current (BRINGUP.md 11.3), power of the DRAM i
 ### 5e. Narrow power copper
 **OPEN until the routed release board is calculated.** Limit: supply copper at most **10 K** hotter than the board around it, taken as the mean of its ground copper. The coordinator's own choice, no source.
 
-Every net of over 8 K, of 22: the supply nets, the ground, and the nodes between each converter and its coil. Layouts in progress, **not the release board**. Calculated, not measured. D: base_d23 (md5 e372623e), its +1V8 is not joined yet and so not calculated. M: b25 (md5 ed949fa5).
+Every net of over 8 K, of 22: the supply nets, the ground, and the nodes between each converter and its coil. Layouts in progress, **not the release board**. Calculated, not measured. D: base_d25 (md5 fe084bae), its +1V8 is not joined yet and so not calculated. M: b25 (md5 fff88868).
 
 | Layout | Net | Current | Drop, whole net | Highest rise, calculated | Of it the ground | Where |
 |---|---|---|---|---|---|---|
-| D | +5V | 2.71 A | 40.8 mV | 11.10 K | 5.2 K | In2 at (131.6, 100.5) |
-| D | LX2 of U2, U2.19 to LP2 | 1.65 A | 16.3 mV | 9.77 K | 6.0 K | F at (132.7, 100.4) |
-| D | LX1 of U2, U2.18 to LP1 | 1.50 A | 9.0 mV | 8.83 K | 6.0 K | F at (132.1, 100.4) |
-| M | LX1 of U2, U2.18 to LP1 | 1.50 A | 7.1 mV | 9.97 K | 3.7 K | F at (151.6, 92.8) |
-| M | LX2 of U2, U2.19 to LP2 | 1.65 A | 3.3 mV | 9.53 K | 3.8 K | F at (151.6, 92.7) |
-| M | LX3 of U2, U2.3 to LP3 | 1.01 A | 5.5 mV | 8.21 K | 3.8 K | F at (150.1, 91.3) |
+| D | +5V | 2.71 A | 40.8 mV | 10.22 K | 5.6 K | F at (131.8, 100.3) |
+| D | LX2 of U2, U2.19 to LP2 | 1.65 A | 16.3 mV | 9.75 K | 6.0 K | F at (132.7, 100.4) |
+| D | LX1 of U2, U2.18 to LP1 | 1.50 A | 9.0 mV | 8.84 K | 6.0 K | F at (132.1, 100.4) |
+| M | LX1 of U2, U2.18 to LP1 | 1.50 A | 6.9 mV | 9.73 K | 3.8 K | F at (151.7, 92.9) |
+| M | LX2 of U2, U2.19 to LP2 | 1.65 A | 3.3 mV | 9.62 K | 3.8 K | F at (151.7, 92.7) |
+| M | LX3 of U2, U2.3 to LP3 | 1.01 A | 5.5 mV | 8.15 K | 3.8 K | F at (150.1, 91.3) |
 
-- **+5V on D is over the limit: 11.1 K**, at U2 where the input current and the pulses of the PMIC meet. LX1 and LX2 pass narrowly since base_d21 has them on F.Cu without vias. Before, on In4, LX2 came to 79.8 K.
-- **M passes with 0.03 K to spare at LX1**, at the lands of U2, less than the calculation is good for. b24, with narrower copper there, had 16.5 to 18.4 K on all three switch nodes.
+- **+5V on D is over the limit: 10.2 K**, at U2 where the input current and the pulses of the PMIC meet. base_d23 had 11.1 K. LX1 and LX2 pass narrowly since base_d21 has them on F.Cu without vias. Before, on In4, LX2 came to 79.8 K.
+- **M passes with 0.3 K to spare at LX1**, at the lands of U2, less than the calculation is good for. b24, with narrower copper there, had 16.5 to 18.4 K on all three switch nodes.
 - **How:** `tools/rescope/necks.py` solves the heat on the mesh of the voltage. Each triangle makes the heat of its own current; copper and via barrels conduct it; it leaves straight through the laminate into the first ground copper above and below, only where such copper lies opposite. Copper at 85 C, k = 2.23e-8 x 358 K / rho = 369 W/(m K).
 - **The ground is solved with it:** all its copper and vias, warmed by every rail at once and by its own return current. It passes the heat to the air by the highest resistance of 5b, 29 C/W for the board, spread evenly. The mean of the ground is the temperature of the board. With only the four rails over 1 A of base_d17 and 10 W/(m2 K) on both faces the ground at the +5V neck is 2.9 K warm; a separate model of the reviewer gives 1.8 to 3.3 K.
 - **Load cases:** 21. All loads with J1 and the header empty; 0.52 A on J1, on the header and half on each; the whole budget at 4.845, 5.0 and 5.1 V, on the 5 V pins alone and with 0.17 A at each 3.3 V pin; 0.52 A at one 5 V pin of the header, 0.4 A at one contact of J1. The table has the worst for each net, and its largest current at one pin.
@@ -427,7 +427,7 @@ Every net of over 8 K, of 22: the supply nets, the ground, and the nodes between
 | +1V8_AVCC | 0.1 A | 1a (G p9) | 0.1 A |
 
 - **+5V follows:** the inputs of U2 take the added power at 80 % efficiency, those of the LDOs the added current. +5V and TYPEC1_VBUS then carry up to 2.7 A: over the lowest limit of U6 (2.30 A), under its highest (2.96 A). So all of it at once is only possible with a U6 that limits late.
-- **Voltage drops with these loads: no margin is negative.** Least margin of the rail in mV, before and now. D base_d23: SYS 15.3 to 11.5, DRAM 13.3 to 5.5, CPU 9.7 to 9.2, AVCC 0.5; +3V3_VCC_IO and +1V8 are not joined there. M b25: **SYS 8.1 to 1.5, IO 66.5 to 1.8**, CPU 18.2 to 16.5, DRAM 27.5 to 25.2, 1.8 V 37.7 to 18.0, AVCC 1.0 to 0.8. No limit was changed.
+- **Voltage drops with these loads: no margin is negative.** Least margin of the rail in mV, before and now. D base_d25: SYS 15.0 to 11.2, DRAM 19.6 to 14.5 (base_d23: 13.3 to 5.5), CPU 9.2 to 8.7, AVCC 0.5; +3V3_VCC_IO and +1V8 are not joined there. M b25: **SYS 8.1 to 1.5**, IO 71.6 to 18.9, CPU 18.2 to 16.5, DRAM 27.5 to 25.3, 1.8 V 39.0 to 17.4, AVCC 1.0 to 0.8. No limit was changed.
 - **OPEN: the +5V side of the voltage drops keeps the balance of 28 Dec**, 0.97 A into U2, which is SYS 1.1, DRAM 0.7, IO 0.06 and +1V8 0.046 A. So do the input current, the budget for accessories, the start-up simulation and the temperatures of 5b. With the loads above all at once U6 would limit: a decision of its own.
 - **Switch nodes:** effective current of load and ripple: PMIC 3 MHz (X p11, typical), U3 1 MHz, coils 30 % under their value. For U8 the peak of L3 as if it flowed all the time, 1.35 A. LW1 at 0.37 A (C p9).
 - **Laminate:** JLC06161H-1080A as in the board file: 0.0764 mm between F.Cu and In1 and between In4 and B.Cu, 0.6 mm between In1 and In2 and between In3 and In4, 0.0918 mm between In2 and In3. FR-4 at 0.23 W/(m K) ([TI SNVA419C](https://www.ti.com/lit/an/snva419c/snva419c.pdf) PDF p4), the lower of two values found; [TI SNVA183B](https://www.ti.com/lit/an/snva183b/snva183b.pdf) p8 uses 0.3. JLC gives none for this laminate.
