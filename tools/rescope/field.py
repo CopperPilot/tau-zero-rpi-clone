@@ -29,10 +29,12 @@ SIGMA, GRAVITY = 5.670e-14, 9.81                # W/(mm2 K4), m/s2
 LIMIT = {"U1": 105, "UD1": 95, "U2": 125, "U3": 125, "U8": 125, "UW1": 125}    # C. U1: shutdown by the firmware. UD1: its case (D p44)
 
 # C/W from the junction to the board and to the top of the case. H p57, X p10, K p5, L p5, C p85 (the chip alone, not the module), E p8 (RPW without vias
-# under it, no value to the top). B p2 gives only 130 to the case for the SOT-23, used both ways. UD1 and TF1 have no source: LAND, their row is the lands.
+# under it, no value to the top). U3: B p2 gives 170 to the air and 130 to the case, nothing to the board. 45 is that of TI's TLV62568 in the same
+# SOT23-5 (SLVSD89B, 44.5, with 191.6 to the air and 141.4 to the case; TLV62569, SLVSDG1C: 41.2, 188.2, 137.5). UD1 and TF1 have no source: LAND, their row is the lands.
 LAND = .5
 PACKAGE = {"U1": (15.4, 13.47), "U2": (6.82, 12.32), "U8": (23.4, 36.4), "U4": (39.5, 1.4), "UW1": (15.38, 7.16), "U6": (27.6, None),
-           "U3": (130., 130.), "UD1": (LAND, 5.), "TF1": (LAND, None)}
+           "U3": (45., 130.), "UD1": (LAND, 5.), "TF1": (LAND, None)}
+FAN = 2.                                        # m/s, assumed: a small fan close to the board
 PAD = 1.                                        # C/W between case and heatsink, assumed as in 5a
 SINKS = 126., 24.                               # C/W, the two values README advises for 1.68 W
 
@@ -40,7 +42,7 @@ SINKS = 126., 24.                               # C/W, the two values README adv
 CORNERS = {
     "low": dict(film=1.2, emit=.95, spread=1., through=.30e-3, interface=thermal.INTERFACE, gap=3., outer=1.2),
     "middle": dict(film=1., emit=.9, spread=.5, through=.23e-3, interface=thermal.INTERFACE, gap=4., outer=1.),
-    "high": dict(film=.8, emit=.8, spread=0., through=.23e-3, interface=.94, gap=8., outer=.8),
+    "high": dict(film=.8, emit=.8, spread=0., through=.23e-3, interface=thermal.INTERFACE_HIGH, gap=8., outer=.8),
 }
 CASE = 75., 36., 14.                            # mm, a closed plastic case without vents, assumed
 HEAT_FR4, HEAT_COPPER, HEAT_CHIP = 1.9e-3, 3.45e-3, 1.9e-3   # J/(mm3 K)
@@ -85,6 +87,13 @@ def convection(rise, air, length, face):
     ra = GRAVITY / film * rise * (length * 1e-3) ** 3 / nu ** 2 * .707
     c = .27 if face == "down" else .59 if ra < 1e4 else .54
     return c * ra ** .25 * k / (length * 1e-3) * 1e-6
+
+
+def wind(speed, air, length):
+    """W/(mm2 K) of air at ``speed`` m/s along a plate of ``length`` mm, laminar, mean: Nu = 0.664 Re^1/2 Pr^1/3 (textbook). A real fan is rougher and better."""
+    film = (air + 273.15 + 30) / 300
+    k, nu = .0263 * film ** .8, 15.9e-6 * film ** 1.7
+    return .664 * (speed * length * 1e-3 / nu) ** .5 * .707 ** (1 / 3) * k / length * 1e-3
 
 
 def radiation(t, air, emit):
@@ -195,9 +204,11 @@ def read(path, cell):
 
 
 class Field:
-    """Steady and transient temperatures of a Board with its parts for one set of assumptions. ``sink``: C/W on top of U1. ``case``: closed case."""
+    """Steady and transient temperatures of a Board with its parts for one set of assumptions. ``sink``: C/W on top of U1. ``case``: closed case.
+    ``fan``: m/s along the long side, on both faces."""
 
-    def __init__(self, grid, bodies, corner, sink=None, case=False, package=PACKAGE):
+    def __init__(self, grid, bodies, corner, sink=None, case=False, package=PACKAGE, fan=0.):
+        self.fan = fan
         self.grid, self.bodies, self.c, self.sink, self.case, self.package = grid, bodies, corner, sink, case, package
         a, b, g = grid.links(corner["spread"], corner["through"])
         self.cells = grid.layers * grid.size
@@ -255,6 +266,8 @@ class Field:
         for face, start in (("F", 0), ("B", (grid.layers - 1) * grid.size)):
             local = np.where(self.live[start:start + grid.size], t[start:start + grid.size], air)
             h = c["film"] * convection(warm - air, air, length, "up" if face == "F" else "down") if self.shell is None else .028e-3 / c["gap"]
+            if self.fan:
+                h = max(h, wind(self.fan, air, grid.nx * grid.cell))
             both[face] = h + radiation(local, around, c["emit"])
             out[start:start + grid.size] = both[face] * self.open[face] * self.live[start:start + grid.size]
         for ref, (area, face, jc) in self.top.items():
@@ -402,10 +415,11 @@ def main():
     print("Copper share: " + ", ".join(f"{100 * i.sum() / grid.inside.sum():.0f} %" for i in grid.images) + f". Board {grid.area:.0f} mm2, {len(grid.barrels)} barrels\n")
     fields = {name: Field(grid, bodies, c) for name, c in CORNERS.items()}
     middle = CORNERS["middle"]
-    others = {f"sink {s:.0f} C/W": Field(grid, bodies, middle, sink=s) for s in SINKS} | {"closed case": Field(grid, bodies, middle, case=True)}
+    others = {f"sink {s:.0f} C/W": Field(grid, bodies, middle, sink=s) for s in SINKS} | {
+        "closed case": Field(grid, bodies, middle, case=True), "fan": Field(grid, bodies, middle, sink=SINKS[1], fan=FAN)}
     parts = "U1", "UD1", "U2", "U3", "U8", "UW1"
-    print("| Condition | Heat | Air | U1 junction | " + " | ".join(parts[1:]) + " | Board, mean / highest | U1, sink 126 / 24 C/W | U1 / UD1, closed case | From idle to 70 C |\n|"
-          + "---|" * (len(parts) + 7))
+    print("| Condition | Heat | Air | U1 junction | " + " | ".join(parts[1:]) + " | Board, mean / highest | U1, sink 126 / 24 C/W | Sink 24 C/W and fan 2 m/s, U1 / UD1 / U2 / U3 / UW1 | U1 / UD1, closed case | From idle to 70 C |\n|"
+          + "---|" * (len(parts) + 8))
     over = []
     for air in (25, 40):
         idle = fields["middle"].steady(IDLE, air)
@@ -414,13 +428,14 @@ def main():
             watts = scenes(middle["interface"])[name]
             value = {r: [f.of(t[c], r) for c, f in fields.items()] for r in parts}
             sinks = [others[f"sink {s:.0f} C/W"] for s in SINKS]
-            shut = others["closed case"]
+            shut, blown = others["closed case"], others["fan"]
+            windy = blown.steady(watts, air)
             inside = shut.steady(watts, air)
             wait = [fields["middle"].until(idle, watts, air, connectors=j) for j in (0., 2 * CONNECTORS)]
             print(f"| {name} | {sum(watts.values()):.2f} W | {air} C | **{value['U1'][1]:.0f}** ({value['U1'][0]:.0f} to {value['U1'][2]:.0f}) | "
                   + " | ".join(f"{value[r][1]:.0f} ({value[r][0]:.0f} to {value[r][2]:.0f})" for r in parts[1:])
                   + " | {:.0f} / {:.0f} C | ".format(*fields["middle"].board(t["middle"])) + " / ".join(f"{f.of(f.steady(watts, air), 'U1'):.0f}" for f in sinks)
-                  + f" C | {shut.of(inside, 'U1'):.0f} / {shut.of(inside, 'UD1'):.0f} C | "
+                  + " C | " + " / ".join(f"{blown.of(windy, r):.0f}" for r in ("U1", "UD1", "U2", "U3", "UW1")) + f" C | {shut.of(inside, 'U1'):.0f} / {shut.of(inside, 'UD1'):.0f} C | "
                   + ("never" if None in wait else "at once" if not any(wait) else f"{min(wait):.0f} to {math.ceil(max(wait)):.0f} s") + " |", flush=True)
             if high := [f"{r} {v[1]:.0f} ({v[0]:.0f} to {v[2]:.0f}), limit {LIMIT[r]}" for r, v in value.items() if v[2] > LIMIT[r]]:
                 over.append(f"{name}, {air} C air, in C: " + "; ".join(high))

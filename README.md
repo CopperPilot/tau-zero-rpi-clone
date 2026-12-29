@@ -78,7 +78,7 @@ These three stay as they are. They are calculated or read from data sheets, not 
 **Expect the board to slow down at full load without a heatsink.** Sustained full speed without one is not a goal. The firmware limits the clock to 1008 MHz, slows the CPU down from 70 °C on (to 480 MHz at the lowest),
 shuts down at 105 °C, and refreshes the memory every 3.9 µs, which DDR3L needs from 85 to 95 °C. Whether slowing down always prevents the shutdown is not known.
 
-**Every number below is calculated, not measured**, for an open board in still air, from a similar board (MangoPi MQ Quad) and from Allwinner's design guide. A closed case is worse. The table for our own copper is still to come: TBF.
+**Every number below is calculated, not measured**, for an open board in still air, from a similar board (MangoPi MQ Quad) and from Allwinner's design guide. A closed case is worse. The section on everything in use at once is calculated on our own copper, on two layouts in progress. It is redone for the final board.
 
 **Heatsink on the H616 for 1008 MHz without slowing down** (SoC at 70 °C, estimate):
 
@@ -101,10 +101,21 @@ Check the height first: in the present layouts the H616 is on the back of the bo
 | Slowed down to 480 MHz, SYS at 1.5 W, 25 / 40 °C air | SoC 128 / 143 °C, or 142 / 157 °C | 105 °C |
 | Whole board over 3.68 W in 25 °C air, or over 2.89 W in 40 °C air | memory case over 95 °C | 95 °C |
 
-**With everything in use at once and without a pause** (four busy cores, memory, Wi-Fi sending, SD card, HDMI and a 0.5 A USB device), a calculation on the copper of two layouts, **not the final board**, gives a board of about 100 °C on average in 25 °C air, even after slowing down to 480 MHz. The SoC, the memory, the power chip, the 3.3 V converter and the radio then pass their limits.
-You would notice that the board gets slow within seconds and then shuts down. The firmware watches the SoC only. A small heatsink is not enough for this: use a fan or less load. In a closed case the SoC gets 15 to 50 °C hotter still.
+**Do not run CPU, GPU and memory at full load without a pause unless the board has a heatsink and a fan.** With everything in use at once (four busy cores, memory, Wi-Fi sending, SD card, HDMI and a 0.5 A USB device) and slowed down to 480 MHz, the calculation gives for 25 °C air, on the copper of two layouts, **not the final board**:
 
-The rows with the guide's maxima are pessimistic: 1.5 W on SYS includes the GPU, which is switched off. In these conditions the board may shut down. Use a heatsink, a fan or less load.
+| | Supply SYS at 0 W | SYS at the planned 1.5 W | Limit |
+|---|---|---|---|
+| Board, average | 98 °C | 119 °C | - |
+| SoC | 124 to 131 °C | 181 to 189 °C | 105 °C |
+| Memory | 100 to 101 °C | 120 to 125 °C | 95 °C |
+| Power chip | 120 to 122 °C | 163 to 164 °C | 125 °C |
+| Radio | 123 to 138 °C | 146 to 158 °C | 125 °C |
+| 3.3 V converter: **may** exceed its limit, its efficiency is not known | 92 to 131 °C | 103 to 145 °C | 125 °C |
+| SoC with a heatsink of 24 °C/W and a fan (2 m/s along both faces) | 67 to 68 °C | 97 to 99 °C | 105 °C |
+
+You would notice that the board gets slow within seconds and then shuts down. The firmware watches the SoC only. A heatsink without a fan is not enough. With both, every part stays inside its limit in 25 °C air after slowing down, by the middle of our assumptions; in 40 °C air only with SYS at 0 W. In a closed case the SoC gets 15 to 50 °C hotter still.
+
+The rows with the guide's maxima are pessimistic: 1.5 W on SYS includes the GPU, which is switched off. In these conditions the board may shut down. Use a heatsink and a fan, or less load.
 Sources and assumptions: [TABLES.md](docs/fab/electrical/TABLES.md), section 5. The first board is measured in [BRINGUP.md](firmware/BRINGUP.md), section 11.7.
 
 ## J1, 24-contact ribbon connector

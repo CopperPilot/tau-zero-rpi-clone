@@ -151,4 +151,17 @@ def test_the_result_in_the_tables_is_marked_and_is_no_pass():
             assert f"{ref} {board:g} / {case:g}" in text, ref
     heat = (ROOT / "README.md").read_text()
     heat = heat[heat.index("### Heat"):heat.index("## J1, 24-contact")]
-    assert "everything in use at once" in heat and "not the final board" in heat
+    assert "**Do not run CPU, GPU and memory at full load without a pause unless the board has a heatsink and a fan.**" in heat
+    assert "everything in use at once" in heat and "not the final board" in heat and "still to come" not in heat
+    # README repeats the rows at 480 MHz in 25 C air, lowest to highest of the two layouts
+    cells = [[c.strip() for c in l.split("|")[1:-1]] for l in text.splitlines() if l.startswith("| Everything in use, 480 MHz") and "25 C air" in l]
+    assert len(cells) == 4
+    for title, column in (("SoC", 3), ("Memory", 4), ("Power chip", 5), ("Radio", 7)):
+        for sys_w, shown in zip(("0", "1.5"), re.search(rf"^\| {title} \| (.*?) \| (.*?) \|", heat, re.M).groups()):
+            values = sorted(int(c[column].split()[0].strip("*")) for c in cells if f"SYS {sys_w} W" in c[0])
+            assert shown == f"{values[0]} to {values[1]} °C", (title, sys_w)
+
+
+def test_a_fan_takes_more_heat_than_still_air():
+    """0.664 Re^1/2 Pr^1/3 for 2 m/s along 65 mm at 55 C: 21.5 W/(m2 K), natural convection gives 5 to 11."""
+    assert field.wind(2., 25, 65) * 1e6 == pytest.approx(21.5, abs=.2) and field.wind(2., 25, 65) > field.convection(60, 25, 10, "up")

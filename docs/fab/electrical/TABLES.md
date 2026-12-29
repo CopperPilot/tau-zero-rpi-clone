@@ -413,42 +413,54 @@ Stays an assumption until R9: SYS current (BRINGUP.md 11.3), power of the DRAM i
 #### Temperature map of the board
 **Calculated, not measured.** `python tools/rescope/field.py BOARD.kicad_pcb --png MAP.png`, 8 minutes. Layouts in progress, **not the release board**: M b25 (md5 fff88868), D base_d25 (md5 fe084bae). On the release board the output replaces this table.
 
-| Condition | Heat | Layout | SoC junction, C (range) | Memory | PMIC | U3 | Radio | Board, mean | SoC with a heatsink of 126 / 24 C/W | SoC in a closed case | From idle to 70 C |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| Four busy cores, 25 C air | 1.68 W | M | **87** (82 to 94) | 61 | 73 | 63 | 56 | 56 | 75 / 56 | 102 | 12 to 13 s |
-| Four busy cores, 25 C air | 1.68 W | D | **85** (81 to 93) | 58 | 70 | 68 | 57 | 55 | 76 / 56 | 102 | 13 to 15 s |
-| The same with radio and HDMI, 25 C air | 2.21 W | M | **95** (89 to 103) | 67 | 80 | 68 | 80 | 63 | 82 / 60 | 114 | 12 to 13 s |
-| The same with radio and HDMI, 25 C air | 2.21 W | D | **93** (87 to 101) | 64 | 80 | 72 | 77 | 63 | 82 / 60 | 114 | 13 to 14 s |
-| Everything in use, 1008 MHz, SYS 0 W, 25 C air | 5.84 W | M | **159** (148 to 192) | 113 | 141 | 154 | 148 | 108 | 138 / 96 | 200 | 3 to 4 s |
-| Everything in use, 1008 MHz, SYS 0 W, 25 C air | 5.84 W | D | **152** (141 to 184) | 110 | 141 | 167 | 134 | 108 | 136 / 94 | 197 | 4 to 5 s |
-| Everything in use, 1008 MHz, SYS 1.5 W, 25 C air | 7.71 W | M | **215** (201 to 253) | 136 | 184 | 164 | 167 | 128 | 188 / 128 | 263 | 1 to 2 s |
-| Everything in use, 1008 MHz, SYS 1.5 W, 25 C air | 7.71 W | D | **207** (193 to 244) | 130 | 181 | 180 | 156 | 128 | 186 / 127 | 260 | 2 to 3 s |
-| Everything in use, 480 MHz, SYS 0 W, 25 C air | 4.94 W | M | **131** (122 to 162) | 101 | 120 | 148 | 138 | 98 | 114 / 81 | 168 | 8 to 9 s |
-| Everything in use, 480 MHz, SYS 0 W, 25 C air | 4.94 W | D | **124** (116 to 154) | 100 | 122 | 161 | 123 | 98 | 111 / 79 | 164 | 10 to 11 s |
-| Everything in use, 480 MHz, SYS 1.5 W, 25 C air | 6.82 W | M | **189** (176 to 224) | 125 | 164 | 159 | 158 | 119 | 164 / 113 | 234 | 2 to 3 s |
-| Everything in use, 480 MHz, SYS 1.5 W, 25 C air | 6.82 W | D | **181** (169 to 216) | 120 | 163 | 174 | 146 | 119 | 163 / 112 | 230 | 2 to 3 s |
-| Four busy cores, 40 C air | 1.68 W | M | **100** (95 to 107) | 74 | 87 | 76 | 69 | 69 | 89 / 70 | 114 | at once |
-| Four busy cores, 40 C air | 1.68 W | D | **99** (94 to 106) | 72 | 83 | 81 | 70 | 69 | 90 / 70 | 114 | at once |
-| The same with radio and HDMI, 40 C air | 2.21 W | M | **108** (102 to 116) | 80 | 93 | 81 | 93 | 77 | 96 / 74 | 126 | at once |
-| The same with radio and HDMI, 40 C air | 2.21 W | D | **106** (100 to 114) | 77 | 93 | 86 | 91 | 76 | 96 / 74 | 125 | at once |
-| Everything in use, 1008 MHz, SYS 0 W, 40 C air | 5.84 W | M | **170** (160 to 202) | 124 | 152 | 166 | 159 | 120 | 151 / 110 | 208 | at once |
-| Everything in use, 1008 MHz, SYS 0 W, 40 C air | 5.84 W | D | **163** (153 to 194) | 122 | 153 | 179 | 146 | 120 | 148 / 108 | 205 | at once |
-| Everything in use, 1008 MHz, SYS 1.5 W, 40 C air | 7.71 W | M | **226** (212 to 262) | 147 | 194 | 175 | 177 | 139 | 200 / 142 | 270 | at once |
-| Everything in use, 1008 MHz, SYS 1.5 W, 40 C air | 7.71 W | D | **218** (205 to 253) | 141 | 192 | 191 | 167 | 139 | 198 / 140 | 268 | at once |
-| Everything in use, 480 MHz, SYS 0 W, 40 C air | 4.94 W | M | **142** (134 to 173) | 113 | 132 | 161 | 149 | 110 | 127 / 95 | 177 | at once |
-| Everything in use, 480 MHz, SYS 0 W, 40 C air | 4.94 W | D | **136** (128 to 165) | 112 | 133 | 173 | 135 | 110 | 124 / 93 | 173 | at once |
-| Everything in use, 480 MHz, SYS 1.5 W, 40 C air | 6.82 W | M | **199** (187 to 234) | 136 | 175 | 171 | 169 | 130 | 176 / 127 | 242 | at once |
-| Everything in use, 480 MHz, SYS 1.5 W, 40 C air | 6.82 W | D | **192** (181 to 226) | 132 | 174 | 186 | 157 | 130 | 175 / 125 | 238 | at once |
+| Condition | Heat | Layout | SoC junction, C (range) | Memory | PMIC | U3 (range) | Radio | Board, mean | SoC with a heatsink of 126 / 24 C/W | Heatsink 24 C/W and fan: SoC / memory / PMIC / U3 / radio | SoC in a closed case | From idle to 70 C |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Four busy cores, 25 C air | 1.68 W | M | **87** (82 to 94) | 61 | 73 | 56 (53 to 61) | 56 | 56 | 75 / 56 | 50 / 39 / 51 / 41 / 34 | 102 | 12 to 13 s |
+| Four busy cores, 25 C air | 1.68 W | D | **85** (81 to 93) | 58 | 70 | 61 (57 to 66) | 57 | 55 | 76 / 56 | 51 / 38 / 48 / 43 / 36 | 102 | 13 to 15 s |
+| The same with radio and HDMI, 25 C air | 2.21 W | M | **95** (89 to 103) | 67 | 80 | 61 (57 to 67) | 80 | 63 | 82 / 60 | 53 / 42 / 54 / 44 / 52 | 114 | 12 to 13 s |
+| The same with radio and HDMI, 25 C air | 2.21 W | D | **93** (87 to 101) | 64 | 80 | 65 (61 to 71) | 77 | 63 | 82 / 60 | 53 / 40 / 55 / 45 / 53 | 114 | 13 to 15 s |
+| Everything in use, 1008 MHz, SYS 0 W, 25 C air | 5.84 W | M | **159** (148 to 192) | 113 | 141 | 127 (116 to 143) | 148 | 108 | 138 / 96 | 83 / 70 / 97 / 95 / 99 | 200 | 3 to 4 s |
+| Everything in use, 1008 MHz, SYS 0 W, 25 C air | 5.84 W | D | **152** (141 to 184) | 110 | 141 | 138 (127 to 156) | 134 | 108 | 136 / 95 | 81 / 68 / 98 / 100 / 93 | 197 | 4 to 5 s |
+| Everything in use, 1008 MHz, SYS 1.5 W, 25 C air | 7.71 W | M | **215** (201 to 253) | 136 | 184 | 137 (126 to 154) | 167 | 128 | 188 / 128 | 113 / 82 / 129 / 101 / 109 | 263 | 1 to 2 s |
+| Everything in use, 1008 MHz, SYS 1.5 W, 25 C air | 7.71 W | D | **207** (193 to 244) | 130 | 181 | 151 (140 to 170) | 156 | 128 | 186 / 127 | 112 / 78 / 127 / 107 / 106 | 260 | 2 to 3 s |
+| Everything in use, 480 MHz, SYS 0 W, 25 C air | 4.94 W | M | **131** (122 to 162) | 101 | 120 | 121 (111 to 137) | 138 | 99 | 114 / 81 | 68 / 64 / 81 / 93 / 95 | 168 | 8 to 10 s |
+| Everything in use, 480 MHz, SYS 0 W, 25 C air | 4.94 W | D | **124** (116 to 154) | 100 | 122 | 131 (121 to 149) | 123 | 98 | 111 / 79 | 67 / 63 / 84 / 97 / 87 | 164 | 10 to 11 s |
+| Everything in use, 480 MHz, SYS 1.5 W, 25 C air | 6.82 W | M | **189** (176 to 224) | 125 | 164 | 132 (121 to 149) | 158 | 119 | 164 / 113 | 99 / 76 / 114 / 98 / 104 | 234 | 2 to 3 s |
+| Everything in use, 480 MHz, SYS 1.5 W, 25 C air | 6.82 W | D | **181** (169 to 216) | 120 | 163 | 145 (134 to 164) | 146 | 119 | 163 / 112 | 97 / 74 / 113 / 104 / 100 | 231 | 2 to 3 s |
+| Four busy cores, 40 C air | 1.68 W | M | **100** (95 to 107) | 74 | 87 | 70 (67 to 74) | 69 | 69 | 89 / 70 | 65 / 54 / 66 / 56 / 49 | 114 | at once |
+| Four busy cores, 40 C air | 1.68 W | D | **99** (94 to 106) | 72 | 83 | 74 (71 to 79) | 70 | 69 | 90 / 70 | 65 / 52 / 63 / 57 / 51 | 114 | at once |
+| The same with radio and HDMI, 40 C air | 2.21 W | M | **108** (102 to 116) | 80 | 93 | 75 (71 to 80) | 93 | 77 | 96 / 74 | 68 / 57 / 69 / 58 / 67 | 126 | at once |
+| The same with radio and HDMI, 40 C air | 2.21 W | D | **106** (100 to 114) | 77 | 93 | 79 (75 to 84) | 91 | 76 | 96 / 74 | 68 / 55 / 69 / 60 / 67 | 125 | at once |
+| Everything in use, 1008 MHz, SYS 0 W, 40 C air | 5.84 W | M | **170** (160 to 202) | 125 | 153 | 139 (129 to 154) | 159 | 120 | 151 / 110 | 97 / 84 / 110 / 109 / 113 | 209 | at once |
+| Everything in use, 1008 MHz, SYS 0 W, 40 C air | 5.84 W | D | **163** (153 to 195) | 122 | 153 | 150 (140 to 167) | 146 | 120 | 148 / 108 | 95 / 82 / 112 / 114 / 107 | 205 | at once |
+| Everything in use, 1008 MHz, SYS 1.5 W, 40 C air | 7.71 W | M | **226** (212 to 262) | 147 | 195 | 149 (138 to 165) | 177 | 139 | 200 / 142 | 127 / 96 / 142 / 114 / 122 | 270 | at once |
+| Everything in use, 1008 MHz, SYS 1.5 W, 40 C air | 7.71 W | D | **218** (205 to 253) | 141 | 192 | 162 (151 to 181) | 167 | 139 | 198 / 140 | 126 / 92 / 141 / 120 / 119 | 268 | at once |
+| Everything in use, 480 MHz, SYS 0 W, 40 C air | 4.94 W | M | **142** (134 to 173) | 113 | 132 | 133 (124 to 148) | 149 | 110 | 127 / 95 | 83 / 78 / 95 / 107 / 109 | 177 | at once |
+| Everything in use, 480 MHz, SYS 0 W, 40 C air | 4.94 W | D | **136** (128 to 165) | 112 | 133 | 143 (134 to 160) | 135 | 110 | 124 / 93 | 81 / 77 / 98 / 111 / 101 | 173 | at once |
+| Everything in use, 480 MHz, SYS 1.5 W, 40 C air | 6.82 W | M | **199** (187 to 234) | 136 | 175 | 144 (134 to 160) | 169 | 130 | 176 / 127 | 113 / 90 / 127 / 112 / 118 | 242 | at once |
+| Everything in use, 480 MHz, SYS 1.5 W, 40 C air | 6.82 W | D | **192** (181 to 226) | 132 | 174 | 156 (146 to 174) | 157 | 130 | 175 / 125 | 111 / 87 / 127 / 117 / 113 | 238 | at once |
 
 Maps for "everything in use, 1008 MHz, SYS 0 W" in 25 C air: [M](field-m-b25.png), [D](field-d-base_d25.png).
 
-- **Everything in use** is the planned load of 1c without a pause: CPU, DRAM, radio sending, SD card, HDMI and 0.5 A on TYPEC2. **The board itself then gets to 98 to 139 C on average**, and besides the SoC (105 C) also the memory (95 C), the PMIC, U3 and the radio (125 C) pass their limits, also at 480 MHz. The firmware slows down after seconds and shuts down at 105 C at the SoC. The other parts have no guard in the firmware. By their sheets U3 stops itself at 160 C (B) and the radio chip sends less when hot (C p85); the shutdown of the PMIC is off by default (1a), and nothing watches the memory.
+- **Everything in use** is the planned load of 1c without a pause: CPU, DRAM, radio sending, SD card, HDMI and 0.5 A on TYPEC2, SYS at 0 W or at the planned 1.5 W. In 25 C air at 480 MHz the board gets to 98 C on average with SYS at 0 W and to **119 C with 1.5 W**. The SoC (limit 105 C) and the memory (95 C) then pass their limits in both cases. The PMIC (125 C) passes its limit with 1.5 W; the radio (125 C) on M in both cases, on D with 1.5 W.
+- **What guards it:** the firmware slows down after seconds and shuts down at 105 C at the SoC. The other parts have no guard in the firmware. By their sheets U3 stops itself at 160 C (B) and the radio chip sends less when hot (C p85); the shutdown of the PMIC is off by default (1a), and nothing watches the memory.
+- **U3 may exceed 125 C, it is not certain.** Its load is that of 1c: 0.566 A, each part at its maximum at the same time (radio 0.32 A, sending all the time, SD card 0.2 A, flash 0.025 A). The 0.17 A of the 3.3 V pins is not in it, because the 0.5 A on TYPEC2 uses the budget. The efficiency is not known to be better than the 85 % that BRINGUP 11.11 asks; the typical curve gives 94 to 96 %. At 480 MHz, 25 C air:
+
+| U3, junction | D, SYS 0 / 1.5 W | M, SYS 0 / 1.5 W |
+|---|---|---|
+| 45 C/W to the board, 85 % (in the table above) | 132 / 146 C | 123 / 134 C |
+| 45 C/W, 94 % (typical) | 100 / 115 C | 92 / 103 C |
+| 130 C/W, the sheet's value to the case, 85 % | 162 / 175 C | 151 / 161 C |
+| 130 C/W, 94 % | 110 / 124 C | 101 / 112 C |
+| 45 C/W, 85 %, GND pour of 13 to 15 mm2 at pin 2 with 8 (D) or 3 (M) more vias | 126 / 140 C | 115 / 126 C |
+
+  Cells of 0.25 mm, up to 2 K over the table above.
 - **Four busy cores alone** stay at 85 to 87 C in 25 C air. N1 measured about 80 C in 24.4 C air at 1.0 to 1.2 GHz: the model is 5 to 9 K too warm there.
 - **Against the lumped model:** 1.68 W warms the board by 18 K per W on average, 5b takes 19 (14 to 29). The SoC gets hotter than in 5a, because its heat does not spread evenly.
-- **A heatsink of 24 C/W** brings the SoC to 70 C at 40 C air with four busy cores, as 5a says. With everything in use it does not: 94 to 110 C.
+- **A heatsink of 24 C/W** brings the SoC to 70 C at 40 C air with four busy cores, as 5a says. With everything in use at 1008 MHz and SYS 0 W it does not: 95 to 110 C. **With a fan as well** (2 m/s along both faces, assumed) every part stays inside its limit in 25 C air at 480 MHz (middle of the assumptions, no range calculated), also with SYS at 1.5 W: SoC 97 to 99 C. In 40 C air that holds only with SYS at 0 W.
 - **A closed case** makes the SoC about 15 K hotter with four busy cores and 35 to 50 K with everything in use.
 - **How:** copper and laminate of all six layers in cells of 0.5 mm, read from the saved fills, tracks, lands and vias at 0.05 mm, with every plated barrel. The heat that a cell passes on lies between two bounds, and the middle is taken. Natural convection on both faces of a horizontal board (Goldstein, Sparrow and Jones 1973; McAdams) and radiation, each cell at its own temperature.
-- **Package paths**, junction to board / to case in C/W: U1 15.4 / 13.47 (H p57), U2 6.82 / 12.32 (X p10), U8 23.4 / 36.4 (K p5), UW1 15.38 / 7.16 (C p85: the chip alone, not the module), U4 39.5 / 1.4 (L p5), U6 27.6 (E p8). U3 has only 170 to the air and 130 to the case (B p2): 130 is **assumed** for the way to the board too, so its value is weak. Memory: no source, its row is the board at its lands.
+- **Package paths**, junction to board / to case in C/W: U1 15.4 / 13.47 (H p57), U2 6.82 / 12.32 (X p10), U8 23.4 / 36.4 (K p5), UW1 15.38 / 7.16 (C p85: the chip alone, not the module), U4 39.5 / 1.4 (L p5), U6 27.6 (E p8). U3: its sheet gives 170 to the air and 130 to the case (B p2), nothing to the board. 45 is taken from TI's converters in the same SOT23-5: [TLV62568](https://www.ti.com/lit/ds/symlink/tlv62568.pdf) 44.5 (191.6 to the air, 141.4 to the case), [TLV62569](https://www.ti.com/lit/ds/symlink/tlv62569.pdf) 41.2 (188.2, 137.5). Memory: no source, its row is the board at its lands.
 - **Assumed**, with the range in brackets that makes the range of the SoC: convection +/-20 %; emissivity 0.9 (0.8 to 0.95); laminate 0.23 W/(m K) across (to 0.30); DRAM interface 0.53 W (to 0.94); efficiency 80 % for U2, 85 % for U3, 90 % for U8; 0.25 W in the copper; how the 1.68 and 2.21 W of N1 divide among the parts. Time: 0 to 4 J/K of connectors. Case: 75 x 36 x 14 mm of plastic without vents, 4 mm of air on both sides.
 - **Left out:** plugs and cables, which take heat away, and the neighbours of the board. In cells of 0.25 mm the SoC comes out 3 to 4 K hotter and U8 up to 7 K.
 - **Checked** in `tools/test_field_6l.py`: an even board, a strip heated at one end (fin of the textbook), warming up (exponential), laminate and barrels from face to face, cut copper. The SoC on the board of JESD51-7 gives 26.5 to 30.3 C/W to the air; its data sheet says 27.26 (H p57).
