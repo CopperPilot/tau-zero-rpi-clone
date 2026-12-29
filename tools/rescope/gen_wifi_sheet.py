@@ -29,7 +29,7 @@ PROJECT = "tau-zero-rpi-clone"
 NS = uuid.UUID("9a8b7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d")
 
 REMOVE = ["U60", "Y2", "FB1", "FL1", "L3", "L4", "RW6", "RW7", "RW8", "R18"] + [f"CW{i}" for i in range(2, 14)]
-RECREATE = ["Y3", "RW1", "RW2", "RW3", "RW4", "RW5", "RW9", "RW10", "R5", "R6", "R15", "R32", "R10", "ANT1"]
+RECREATE = ["Y3", "RW9", "RW10", "R5", "R6", "R15", "R32", "R10", "ANT1"]
 
 
 def uid(*k):
@@ -362,7 +362,7 @@ def build_new(fields):
                                              ("CW25", "22uF", "C59461", "CL10A226MQ8NRNC", "lcsc:C_0603_1608Metric"),
                                              ("CW26", "100nF", "C85923", "GRM033C71C104KE14D", "lcsc:C_Murata_GRM033_KE14")]):
         two_pin("Device:C", ref, v, x0 + 55.88 + i * 10.16, 81.28, "+3V3", "GND", fp, l, m)
-    # BT_RST_N must not float; keep existing pulls and SDIO/UART pull-ups with their original references
+    # BT_RST_N must not float; keep existing pulls and UART pull-ups with their original references. The SDIO pull-ups are inside U1
     two_pin("Device:R", "RW21", "100k", x0 + 96.52, 81.28, "BT_REG_ON", "GND", R0201, "C106224", "RC0201FR-07100KL")
 
     def recreate(ref, x, y, n1, n2):
@@ -370,13 +370,11 @@ def build_new(fields):
         two_pin("Device:R" if ref[0] == "R" else "Device:C", ref, v, x, y, n1, n2, fp, f.get("LCSC", ""), f.get("MPN", ""))
 
     y1 = 116.84
-    for i, (ref, n1, n2) in enumerate([("RW1", "+3V3", "WL_SDIO_CMD"), ("RW2", "+3V3", "WL_SDIO_D0"),
-                                       ("RW3", "+3V3", "WL_SDIO_D1"), ("RW4", "+3V3", "WL_SDIO_D2"),
-                                       ("RW5", "+3V3", "WL_SDIO_D3"), ("R5", "+3V3", "BT_UART_RTS_N"),
+    for i, (ref, n1, n2) in enumerate([("R5", "+3V3", "BT_UART_RTS_N"),
                                        ("R6", "+3V3", "BT_UART_CTS_N"), ("R15", "WL_REG_ON", "GND"),
                                        ("R32", "AP_WAKE_BT", "GND"), ("RW9", "WL_LPO_OSC", "WL_LPO"),
                                        ("RW10", "WL_LPO", "GND")]):
-        recreate(ref, x0 + i * 10.16, y1, n1, n2)
+        recreate(ref, x0 + (i + 5) * 10.16, y1, n1, n2)
     # 32.768 kHz oscillator Y3 (+3V3 on 1 and 4, GND 2, OUT 3) and the antenna path
     v, fp, f = fields["Y3"]
     old_pins = {"1": "+3V3", "4": "+3V3", "2": "GND", "3": "WL_LPO_OSC"}

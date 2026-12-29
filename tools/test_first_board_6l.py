@@ -49,8 +49,8 @@ def test_a_moved_row_links_to_its_step(row, step):
     assert link in rows_of_section_8()[row] and f"TABLES section 8 row {row}." in step_text(step)
 
 
-# Steps that no R9 item names yet: 11.12 for C54, 11.13 is a question to the owner (TABLES.md section 8)
-@pytest.mark.parametrize("step", [*STEPS.values(), "11.12", "11.13"])
+# Steps that no R9 item names yet: 11.12 for C54, 11.13 is a question to the owner (TABLES.md section 8), 11.16 for the SDIO pull-ups inside U1
+@pytest.mark.parametrize("step", [*STEPS.values(), "11.12", "11.13", "11.16"])
 def test_a_step_has_method_instrument_limit_and_source(step):
     text = step_text(step)
     for name in ("Instrument", "Method", "Source"):

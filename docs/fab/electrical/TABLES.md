@@ -365,6 +365,32 @@ Fitted: ANT1 Johanson 2450AT07A0100001T, 1.0 x 0.5 x 0.37 mm. Path: UW1.2 -> RF_
 
 ANT1 stock at JLC: 43.
 
+### 6a. SDIO pull-ups inside U1, and the other pull resistors at the radio and the header
+RW1 to RW5 (10k from +3V3 on WL_SDIO_CMD and D0 to D3) are gone since 29 Dec. They blocked tracks between U1 and the header.
+
+| Check | Requirement (source) | Ours | Basis | Result |
+|---|---|---|---|---|
+| Pull-up on CMD and D0 to D3 | 10 to 100 kOhm "during all operating states by using external pull-up resistors or properly programming internal SDIO host pull-ups" (C p54, from section 6 of the SDIO specification) | PG1 to PG5: 15 kOhm +/-20 % = 12 to 18 kOhm (H p36) | D | PASS |
+| From reset until the driver runs | as above | On from reset: PG_PULL0 defaults to 0x0000_0554, that is pull-up on PG1 to PG5 (HU p711-713). SPL does not touch port G. R15 holds the radio off until Linux has set the pins | D | PASS |
+| In U-Boot and Linux | as above | `bias-pull-up` in `mmc1_pins` of both device trees. `firmware/tests/check_built_limits.py` reads it in the **built** trees and fails without it | D | PASS |
+| WL_SDIO_D2 when WL_REG_ON rises | High = SDIO, the default. Low = gSPI (C p57, table 18) | High by the pull-up in U1 | D | PASS. **D2 must never be pulled low**: `firmware/check_pins.py` allows only U1 and UW1 on this net |
+| Rise time with the pull-up alone | No limit found. The drivers are push-pull; the pull-up only holds the idle level. Linux uses open drain only for MMC memory, not for SDIO | 15 to 25 pF estimated, 18 kOhm: 0.6 to 1.0 us, 10 to 90 %. With RW1 to RW5 it was 0.2 to 0.3 us | A | Measure, BRINGUP.md 11.16 |
+
+- **Against us:** every board with a radio that we could read fits external ones: Orange Pi Zero 2W 27k (R1), Orange Pi Zero 2 30k (its schematic, p11), MangoPi MQ-Quad 47k (R2) and Yuzuki Chameleon 47k (R3). So no known board shows that the inner ones alone are enough. The data sheets of both chips allow it. The AP6212 sheet (A) says nothing in its text.
+- **What is lost:** no pads for a repair. If step 11.16 fails, only software is left (a lower SDIO clock), or a new board.
+
+**The other resistors.** Nothing else was removed. All of them may stand anywhere on their net, also outside the lane between U1 and the header.
+
+| Part | Net | Could it go? |
+|---|---|---|
+| R15, RW21, 100k to GND | WL_REG_ON, BT_REG_ON | **No.** The radio has only 200 kOhm inside (C p55), which software can turn off (C p58). 10 uA leakage of U1 (H p36) makes 2.0 V across that, and 0.67 V with the 100k. The radio takes up to 0.80 V as low (C p61, "other digital pins", assumed for these two) |
+| RC4, RC5, 10k to +3V3 | I2C1 on the header, PI7, PI8 | **No.** The bus is open drain, the pull-ups in U1 are 100 kOhm (H p36) and off after reset (HU p723) |
+| R5, R6, 10k to +3V3 | BT_UART_RTS_N, BT_UART_CTS_N, PG9, PG8 | Yes, if `bias-pull-up` (100 kOhm) is added to `uart1_rts_cts_pins`. Today the device tree sets none, so they stay |
+| R32, 100k to GND | AP_WAKE_BT, PG17 | Yes: the Bluetooth driver drives the line, and R2 leaves this resistor unfitted. R1 fits it |
+| RC1, RC3, 100k | SDC0_CMD, SDC0_DET_N, PF3, PF6 | Yes: 15 kOhm inside (H p36), on from reset (HU p705), and G p12 allows it |
+| R33, 10R in series | WL_SDIO_CLK | Not a pull resistor. Must stay **at U1** |
+| R8, R9, 470R in series | UART0 on the header | Not pull resistors. Anywhere in the line |
+
 ## 7. HDMI
 | Check | Netlist | Requirement (source) | Ours | Margin | Basis | Result |
 |---|---|---|---|---|---|---|

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Reads the thermal limits back from the BUILT firmware, not from its sources (owner decision 3 in docs/BRIEF.md, checklist R7.01 and R7.04).
+"""Reads the thermal limits and the SDIO pull-ups back from the BUILT firmware, not from its sources (owner decision 3 in docs/BRIEF.md, checklist R7.01
+and R7.04; docs/fab/electrical/TABLES.md section 6a).
 
     python3 firmware/tests/check_built_limits.py [OUT_DIR] [--sums firmware/SHA256SUMS]
 
@@ -7,8 +8,10 @@ OUT_DIR is the output directory of build.sh. Needs nothing but Python. It confir
   1. the files are the recorded ones (SHA256SUMS), and the parts sit in the images: SPL and U-Boot with its device tree in the boot file, the boot
      file at 8 KiB of the card image, the checked Linux device tree in the card image;
   2. in both device trees: highest CPU clock 1008 MHz, all four CPUs slow down from 70 C through a cooling map, every thermal zone shuts down at 105 C;
-  3. the kernel has the drivers that act on it built in;
-  4. in the machine code of the SPL: the refresh register of the DRAM controller is written once, with at most 3.9 us at the built DRAM clock.
+  3. in both device trees: the pins of the radio's SDIO port (mmc1) have the pull-ups inside U1 on for CMD and D0 to D3. The board has none (RW1 to RW5
+     are gone), and D2 low when the radio starts would switch it to gSPI;
+  4. the kernel has the drivers that act on it built in;
+  5. in the machine code of the SPL: the refresh register of the DRAM controller is written once, with at most 3.9 us at the built DRAM clock.
 It does not run the code. Whether the board really slows down in time is measured on the first board (BRINGUP.md section 11).
 Exit status 0 only if everything is confirmed.
 """
@@ -24,6 +27,7 @@ RFSHTMG = 0x047fb000 + 0x64                      # SUNXI_DRAM_CTL0_BASE of the H
 KERNEL = ("THERMAL", "THERMAL_OF", "SUN8I_THERMAL", "CPU_THERMAL", "CPU_FREQ_THERMAL", "CPU_FREQ", "CPUFREQ_DT", "ARM_ALLWINNER_SUN50I_CPUFREQ_NVMEM",
           "THERMAL_GOV_STEP_WISE")
 NO_LIMIT = 0xffffffff
+SDIO, SDIO_PULLED = "/soc/mmc@4021000", {"PG1", "PG2", "PG3", "PG4", "PG5"}   # CMD and D0 to D3 of the AP6212. PG0 is the clock
 SPL, BOOT, UBOOT, CARD = "sunxi-spl.bin", "u-boot-sunxi-with-spl.bin", "u-boot.bin", "tau-zero-sd.img"
 TREES = {"u-boot": "sun50i-h616-tau-zero.uboot.dtb", "linux": "sun50i-h616-tau-zero.linux.dtb"}
 
@@ -104,6 +108,29 @@ def tree_problems(nodes):
             yield f"{zone} or its sensor is off"
 
 
+def pull_problems(nodes):
+    """Every pin state of mmc1 must keep the pull-ups of PG1 to PG5 on, the default state must name all five."""
+    port = nodes.get(SDIO, {})
+    if not port or off(nodes, SDIO):
+        yield f"{SDIO} (radio) is missing or off, so nothing switches the SDIO pull-ups on"
+        return
+    handle = {cells(p["phandle"])[0]: path for path, p in nodes.items() if "phandle" in p}
+    names = words(port.get("pinctrl-names", b"\0"))
+    if "default" not in names:
+        yield "mmc1 has no default pin state"
+    for i, state in enumerate(names):
+        pulled, bare = set(), set()
+        for ref in cells(port.get(f"pinctrl-{i}", b"")):
+            group = nodes.get(handle.get(ref), {})
+            mine = SDIO_PULLED & set(words(group.get("pins", b"\0")))
+            good = "bias-pull-up" in group and not {"bias-disable", "bias-pull-down"} & group.keys()
+            (pulled if good else bare).update(mine)
+        if state == "default":
+            bare |= SDIO_PULLED - pulled
+        if bare:
+            yield f"mmc1, pin state {state}: no bias-pull-up on {', '.join(sorted(bare))}"
+
+
 # ---------------------------------------------------------------- machine code
 def writes(code, address):
     """Values of all 32-bit stores to a fixed address, None for one that is not a constant. Follows constants in straight-line AArch64 code: MOVZ,
@@ -182,11 +209,12 @@ def problems(out, sums):
             yield words_
     for label, name in TREES.items():
         try:
-            bad = list(tree_problems(tree(data[name])))
+            nodes = tree(data[name])
+            bad = [*tree_problems(nodes), *pull_problems(nodes)]
         except (ValueError, KeyError, IndexError, struct.error) as exc:
             bad = [f"cannot be read: {exc}"]
         if not bad:
-            print(f"{name}: CPU at most 1008 MHz, slows down from 70 C, off at 105 C")
+            print(f"{name}: CPU at most 1008 MHz, slows down from 70 C, off at 105 C. SDIO pull-ups of PG1 to PG5 on")
         yield from (f"{label} device tree: {b}" for b in bad)
     kernel = config(data["linux.config"].decode())
     if lost := [k for k in KERNEL if kernel.get(f"CONFIG_{k}") != "y"]:

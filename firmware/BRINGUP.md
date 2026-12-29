@@ -291,7 +291,7 @@ There is no lower GPU clock to fall back on: mainline v7.4 has no GPU operating 
 - `build.sh` runs `check_pins.py` against the schematic netlist (kicad-cli export) and fails the build on any mismatch.
 - `tests/test_drivers.py` looks for a built-in driver for every enabled device of the Linux device tree. `tests/test_qemu.sh` starts the kernel and the root file system on a machine of QEMU, which is not an H616.
 - `tests/test_image.sh` reads the finished card image back: SPL, U-Boot, kernel, device tree, root file system, radio files, and every file that `boot.cmd` loads.
-- `tests/test_check_pins.sh` mutates the device trees, defconfig and netlist (125 cases) and requires each to be rejected; 2 more runs take the unmodified inputs and must pass.
+- `tests/test_check_pins.sh` mutates the device trees, defconfig and netlist (126 cases) and requires each to be rejected; 2 more runs take the unmodified inputs and must pass.
 
 ## 11. First-board measurements (checklist R9)
 
@@ -449,6 +449,21 @@ For the drafts B1a, B1b and V1 to V4 in `docs/fab/COMMON_ROWS.md`, if they are a
 - **Finding, not a failure:** U3 itself falls by more than 30 mV between without and with the load, or between the plug voltages. Then the reserve is too small for a part with the lowest reference: put the reading into the calculation and run it again.
 - **Stop:** under 3.135 V. Lower the 3.3 V budget in README and below before anybody uses the header.
 - **Source:** 3.135 V is 3.3 V - 5 %, Raspberry Pi Compute Module 5 data sheet, pin table p 19. That it holds for the header is our choice, no document found gives a value. 0.17 A: README.
+
+### 11.16 SDIO levels at the radio without external pull-ups
+
+TABLES section 6a. RW1 to RW5 are gone, the pull-ups inside U1 hold CMD (PG1) and D0 to D3 (PG2 to PG5). Lines at UW1: 16 CMD, 18 D0, 19 D1, 14 D2, 15 D3, 17 CLK.
+- **Instrument:** oscilloscope with at least 500 MHz and an active probe of at most 1 pF, ground spring, on the lands of UW1. Multimeter, 10.0 kOhm 1 % resistor. For part 3 a distribution with `iperf3` and a second computer on the same network.
+- **Method:** three parts.
+  1. Pull-ups, at the U-Boot prompt, radio off: `md.l 0x300b0f4 1`. Then `mw.l 0x300b0d8 0` makes PG0 to PG7 inputs. On each of the five lines hold the 10.0k from the line to GND and read V; the pull-up is 10.0 kOhm x (+3V3 / V - 1). Then for each line n = 1 to 5: `gpio clear PGn`, then `mw.l 0x300b0d8 0`, and catch the rise. Do not use `gpio input`: it switches the pull-up off. Reset the board afterwards.
+  2. Start: trigger on the rise of WL_REG_ON (R15.1), watch D2 from 10 ms before to 200 ms after.
+  3. Traffic, under Linux: `cat /sys/kernel/debug/mmc1/ios` must show 50 MHz, 4 bits and high speed. `iperf3` for 10 min in each direction, then `dmesg`. Meanwhile look at CLK, CMD and D0 to D3, at the radio for data that U1 sends.
+- **Pass 1:** the register ends in 0x554 or 0x555. Each pull-up **12 to 18 kOhm**. Idle level at least **2.31 V**. Rise from 10 to 90 % at most **1.6 us**.
+- **Pass 2:** D2 at least **2.31 V** when WL_REG_ON rises, and never low until the first command.
+- **Pass 3:** high at least **2.31 V**, low at most **0.66 V**, clock edges at most **3 ns**, data stable **6 ns** before and **2 ns** after the rising clock edge. `dmesg` has **0 errors** on mmc1: no `data error, sending stop command`, no `sdio error`, no `CMD53 ... failed`, no timeout.
+- **Finding, not a failure:** idle under 3.0 V, or a rise over 1.0 us: more leakage or more capacitance than calculated.
+- **Stop:** a pull-up outside 10 to 100 kOhm, D2 low at the start, or any error in `dmesg`. Set `max-frequency = <25000000>` in &mmc1 and repeat: if that is clean, the finding for the owner is a slower Wi-Fi, no pass. No order of more boards before.
+- **Source:** C p54 (10 to 100 kOhm), C p57 (D2), C p82 (edges, setup, hold; 0.7 and 0.2 of VDDIO at 3.3 V; at most 40 pF per line, which with 18 kOhm gives the 1.6 us), H p36 (12 to 18 kOhm, 0.7 of VCC_IO). The driver reports a CRC error only as `data error` or as error -110, so all errors count. The 10 minutes are our choice.
 
 ## FPC connector J1 (24 contacts, 0.5 mm, 0.4 A per contact)
 

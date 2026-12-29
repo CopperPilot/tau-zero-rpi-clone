@@ -38,7 +38,6 @@ CONTACTS = {
     "UD1.M8": ["TP9.1"],
     "U1.K3": ["ED10.2"],
     "TF1.9": ["U1.K2", "ED10.4", "RC3.2"],
-    "U1.B7": ["RW5.2"],
 }
 # A capacitor on the right net can still sit anywhere on the board. Centre to centre of its land and the pin it serves.
 # 3 mm is the limit of board.decoupling for a high-frequency capacitor (rea_hardware.decap). No datasheet gives a number.
@@ -92,7 +91,7 @@ ROUTES = [
     ("U1.B5", "UW1.19", 15.), ("U1.A2", "UW1.12", 24.),
     ("U1.B14", "DP40.24", 23.), ("U1.A12", "DP40.26", 23.),
     ("U1.A4", "UW1.43", 10.),
-    ("U1.B4", "UW1.42", 8.), ("U1.B8", "UW1.7", 16.), ("U1.B5", "RW3.2", 17.),
+    ("U1.B4", "UW1.42", 8.), ("U1.B8", "UW1.7", 16.),
     # Clamp segments on the flex connector. Full SoC paths remain
     # separate gates even when these local segments pass.
     ("J1.3", "ED15.1", 8.5), ("J1.4", "ED15.2", 8.5),
@@ -154,8 +153,7 @@ ROUTES = [
     # SDIO clock split at the series terminator. Count the layer span on each leg.
     ("U1.A6", "R33.2", 3.), ("R33.1", "UW1.17", 15.),
     ("U1.A8", "UW1.13", 16.), ("U1.C7", "UW1.16", 20.), ("U1.C6", "UW1.18", 20.),
-    # The module leg reaches the underside pull-up via. Verify that branch as well.
-    ("U1.C5", "UW1.14", 21.), ("U1.C5", "RW4.2", 19.), ("UW1.14", "RW4.2", 2.),
+    ("U1.C5", "UW1.14", 21.),
     ("U1.G17", "RH6.1", 23.), ("U1.E5", "DP40.7", 39.),
     # A local strap-to-probe connection can pass with the CPU ball open.
     # Measure both sides of the series reset resistor independently too.
