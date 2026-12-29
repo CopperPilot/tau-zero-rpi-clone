@@ -136,7 +136,7 @@ Requirements: H p55, figure 5-42. No rule for power-off (H p56).
 | 24 MHz clock after RESET | XS1 | T3 >= 4 ms (H p55) | Made inside the SoC ("controlled internally", G p10) | D | PASS |
 | Order of the three rails, precedent | - | - | R1 and R3 connect the same outputs to the same rails with no other sequencing. **R2 does so for all but VCC_IO**, which its SY8008 makes from the 5 V input; its DLDO1 feeds only a capacitor (R2 sheet 3, corrected 29 Dec) | P | Supports, does not pass |
 | Automatic power-on at plug-in | U2.14 PWRON: CP13 1 nF, CP14 100 nF, no pull. U2.11 IRQ: R42 4.7k to VCC_IO, U1.F1 | VIN rising, or IRQ low for 16 ms. Both "can be customised" (X p15) | Ours offers both: +5V rises, and IRQ is low because VCC_IO is still 0 V. Boards with the same PWRON circuit start with the supply, evidence below. Which source our lot has is not published | P | **OPEN**: 20 of 20 plug-ins, R9.03, BRINGUP.md 11.2. The owner has not moved it to R9, so it blocks R4.08 |
-| DDR3L start: supply, RESET, CKE | UD1.B2, UD1.T2 (RD6 to GND), UD1.K9 | JESD79-3, as printed in Winbond W634GU6MB A01 8.2.1: +1V35 from 0.3 V to its minimum (1.283 V) in at most 200 ms; RESET low at least 200 us after that; CKE low 10 ns before RESET rises and 500 us after; clock stable 10 ns or 5 tCK before CKE. tXPR 270 ns (D). The `ddr3-*` steps of `rea/critical.json` | **The supply waits at about 0.9 V until SPL sets 1.36 V**, so the 200 ms include PWROK, the boot ROM and loading SPL. Not calculated. RESET, CKE and clock are made by the DRAM controller. U-Boot (`dram_sun50i_h616.c`) starts its own sequence, but no register of it is documented. Other boards with this PMIC wait at 0.9 V as well ([DCDC3.md](DCDC3.md), row 1) | P | **OPEN**: supply and RESET in BRINGUP.md 11.2 (R9.03). CKE and clock cannot be probed, only the memory test tells: 11.14 (R9.15). The owner has not moved it to R9, so it blocks R4.08 |
+| DDR3L start: supply, RESET, CKE | UD1.B2, UD1.T2 (RD6 to GND), UD1.K9 | JESD79-3, as printed in Winbond W634GU6MB A01 8.2.1: +1V35 from 0.3 V to its minimum (1.283 V) in at most 200 ms; RESET low at least 200 us after that; CKE low 10 ns before RESET rises and 500 us after; clock stable 10 ns or 5 tCK before CKE. tXPR 270 ns (D). The `ddr3-*` steps of `rea/critical.json` | **The supply waits at about 0.9 V until SPL sets 1.36 V**, so the 200 ms include PWROK, the boot ROM and loading SPL. **Calculated below: about 120 to 210 ms from SD, not surely inside.** RESET stays low meanwhile. RESET, CKE and clock are made by the DRAM controller. U-Boot (`dram_sun50i_h616.c`) starts its own sequence, but no register of it is documented. Other boards with this PMIC wait at 0.9 V as well ([DCDC3.md](DCDC3.md), row 1) | P | **OPEN**: supply and RESET in BRINGUP.md 11.2 (R9.03). CKE and clock cannot be probed, only the memory test tells: 11.14 (R9.15). The owner has not moved it to R9, so it blocks R4.08 |
 | RESET held during plug-in | SW1 -> U1.A16, RS1 100R -> U2.13 | The PMIC watches PWROK while it starts (REG1AH bit 5 = 1, X p22) | A held button keeps PWROK low | D | Condition: do not hold SW1 while plugging in |
 | RESET while running | SW1 | PWROK low restarts the PMIC only if REG1AH bit 4 is set, default 0 (X p22) | SoC resets, the rails stay | D | PASS |
 | +3V3 follows VCC_IO | U3.1, R39 10k, R46 100k | EN high 1.5 V (B p4) | 2.91-3.09 V at EN, so on from VCC_IO = 1.65 V | C | PASS |
@@ -164,6 +164,24 @@ Requirements: H p55, figure 5-42. No rule for power-off (H p56).
 - **What helps, without a number:** the PMIC discharges an output that is off (X p18, no resistance given), and RS7 (10k) pulls +1V8 down too while the PMIC holds PWROK low. With RS7 the limit would be about 40 uA.
 - **A smaller R56 does not settle it either:** 1.6 mA needs 250 Ohm, which would take 7 mA all the time.
 - **If it breaks:** U10 puts 1.8 V on the analog supply while the other rails of U1 are off. H p55 does not allow that order. No source gives the damage.
+
+**DDR3L start: the 200 ms.** From 0.3 V on +1V35, through the wait at about 0.9 V, to 1.283 V when SPL has set 1.36 V.
+
+| Part of the time | ms | Source |
+|---|---|---|
+| +1V35 on until the last rail is on | 0 to 64 | At most two steps of 32 ms, factory option (X p18) |
+| Last rail on until PWROK, plus CS3 with RS7 | 9 to 33 | 8 or 32 ms, factory option (X p15), and 1.2 ms |
+| RESET until the loader runs, SD card, 4 lines | about 100 | **Log of another H616 board, support only:** Orange Pi Zero 2, DDR3, boot0 from the SD card, "[100]HELLO! BOOT0 is starting", ["[137]DRAM_VCC set to 1500 mv"](https://forum.armbian.com/topic/21662-pi-zero-2-first-boot-problem). The numbers are ms of its own counter; that it starts at RESET is assumed |
+| Our SPL (40 KiB) until it writes DCDC3 | about 10 | Estimate: one line of text at 115200 baud is up to 7 ms, the I2C write under 1 ms. Allwinner's boot0 needed 37 ms there |
+| **Sum** | **about 120 to 210** | Without the PMIC's options known. Over 200 ms only near the slowest setting |
+
+- **No upper limit can be given.** Allwinner does not publish the clock of the boot ROM. 40 KiB take 3 ms at 25 MHz on 4 lines, but 820 ms at 400 kHz on one. The start time of the card is not known either. A second H616 log, booted from eMMC, has boot0 at 153 ms and the DRAM supply at 189 ms ([log](https://gist.github.com/heitbaum/c6b266a8e32dd14c8824ef7fcf067207)): the same with our SPL gives 170 to 260 ms. From the SPI flash it was not found.
+- **In FEL or without a bootable medium the time has no end.** The supply then stays at 0.9 V until a loader comes over USB.
+- **Does 0.9 V matter?** The text (Winbond W634GU6MB A01 8.2.1, PDF p12, the wording of JESD79-3) asks for at most 200 ms "between 300 mV to VDD min." and gives no reason and no consequence. A wait at 0.9 V counts as ramp by the words. The other conditions of that step are met or start later: VDD and VDDQ are one net, VREF is half of it, there is no slope back, and the 200 us with RESET low count from **stable** power, so after 1.36 V.
+- **RESET is low the whole time.** The ball U1.U21 is high impedance at reset (H p22) and RD6 (10k) pulls it to GND. RESET is asynchronous (D p8), and the DRAM starts its own set-up only when it rises (Winbond 8.2.1 step 2), long after 1.36 V. That speaks for no harm. **It is an argument, not a statement of a maker.**
+- **The Samsung sheet itself (D) has no power-up sequence and no ramp time.** It only says: VDD and VDDQ within 300 mV of each other, VREF at most 0.6 VDDQ, free up to 300 mV while they are under 500 mV (p10); RESET active low (p8). All met. Its separate document "DDR3 device operation" could not be opened.
+- **Every H616 or H618 board with this PMIC that waits at 0.9 V does the same**, and so do boards with another PMIC whose loader sets the DRAM supply, as in the log above. Support, not proof.
+- **What would settle it:** the capture in BRINGUP.md 11.2, and the memory test 11.14.
 
 ### 2b. Capacitance (R4.07)
 Effective value: Samsung's typical bias curve at the rail voltage. No tolerance, temperature or ageing taken off. Distances to the balls are checked on the layout.
@@ -370,29 +388,27 @@ SoC power that holds a limit: 70 C 0.76 W / 0.32 W (25 / 40 C air), 105 C 1.77 W
 Stays an assumption until R9: SYS current (BRINGUP.md 11.3), power of the DRAM interface and of the rest of the board. The conditions that come out above 105 C at the SoC or 95 C at the DRAM go into the list in README, "Heat".
 
 ### 5e. Narrow power copper
-**OPEN until the routed release board is calculated.** A short neck between wide copper: the voltage V across the neck sets the highest rise over the hotter of its two ends, whatever its shape.
+**OPEN until the routed release board is calculated.** Limit: supply copper at most **10 K** hotter than the board around it. The coordinator's own choice, no source.
 
-- **Formula:** dT = sqrt(T0^2 + V^2 / (4 L)) - T0, with T0 = 358 K (85 C, assumed) and L = 2.44e-8 V^2/K^2. It is Kohlrausch's equation with the law of Wiedemann and Franz: Falcon, Castaing, Creyssels, [arXiv cond-mat/0311453v2](https://arxiv.org/abs/cond-mat/0311453), eq. 3 to 5, which cites Holm, Electric Contacts. Read there, not in Holm. For a small rise it becomes the plain bar with both ends held, I^2 R l / (8 k A).
-- **What it assumes:** steady state, heat made only by the current in the neck, and heat leaving only through its two ends, at T0. The board around it takes more heat away, so the rise over T0 is an upper bound. Not covered: heat from parts or other copper at the neck, and **the warming of the whole board**, so the loss is listed too.
-- **L of copper is lower than the theory**, about 2.23e-8 at 0 C (quoted from Kittel, not checked in the book). The rise is then up to 10 % higher.
-- **Limit: 10 K**, the coordinator's own choice, no source. That is a drop of at most **26.6 mV across one neck**, 25.4 mV with 2.23e-8.
-- IPC-2221 is not used: its curves are for a long track alone, not for a neck between wide copper.
+Layout D, base_d17 (md5 19909486), **an unrouted base, not the release board**. Calculated, not measured.
 
-Layout D, base_d17 (md5 19909486), **an unrouted base, not the release board**. Copper at 85 C.
+| Rail | Current | Drop, whole rail | Rise if only the ends cooled it | Highest rise, calculated | Where | Heat in the rail |
+|---|---|---|---|---|---|---|
+| +0V9_VDD_SYS | 1.10 A | 13.2 mV | 2.5 K | 1.15 K | In4 at (136.6, 103.5) | 14 mW |
+| +0V9_VDD_CPU | 1.65 A | 39.9 mV | 22.1 K | 3.19 K | In4 at (125.8, 100.1) | 65 mW |
+| +5V | 2.21 A | 41.2 mV | 23.5 K | 12.30 K | In4 at (133.8, 99.8) | 75 mW |
+| TYPEC1_VBUS | 2.21 A | 6.6 mV | 0.6 K | 1.89 K | F at (129.3, 96.0) | 15 mW |
 
-| Rail | Current | Drop, whole rail | Rise at most, whole rail | Drop, worst stretch | Rise at most, that stretch | Its hottest place | Loss, whole rail |
-|---|---|---|---|---|---|---|---|
-| +0V9_VDD_SYS | 1.10 A | 13.2 mV | 2.5 K | 13.0 mV | 2.4 K | In4 at (132.7, 103.5), 54 A/mm2 | 14 mW |
-| +0V9_VDD_CPU | 1.65 A | 39.9 mV | 22.1 K | 39.9 mV | 22.1 K | In4 at (133.3, 106.1), 48 A/mm2 | 65 mW |
-| +5V | 2.21 A | 41.2 mV | 23.5 K | 39.5 mV | 21.7 K | In4 at (148.9, 95.3), 44 A/mm2 | 75 mW |
-| TYPEC1_VBUS | 2.21 A | 6.6 mV | 0.6 K | 6.6 mV | 0.6 K | In1 at (130.4, 94.2), 42 A/mm2 | 15 mW |
-
-- **The whole-rail column is the bound that counts** until the tool has passed review: VDD_CPU 22.1 K and +5V 23.5 K are over the limit. That does not mean they get that hot, only that it is not ruled out.
-- **Stretch:** copper that hangs together, through vias too, and carries more than 12.9 A/mm2 at each point (0.20 A per mm of width on an inner layer). Up to that density even a bar of 95 mm, the length plus the width of the board, stays within 10 K. Copper below it between two stretches is taken as cool, so this column is an estimate, not a strict bound.
-- **Corrected 29 Dec, found in review:** the earlier table gave 0.08 to 0.51 K. The tool then judged only the densest spot, and a long neck behind it was not seen.
-- **Loss** is the sum over the loads of current times own drop. The loads of +5V tap off at different points, so it is less than 41.2 mV x 2.21 A.
-- **The command:** `python tools/rescope/necks.py BOARD.kicad_pcb` on the routed release board with its zones filled, in the environment of `tools/check_design.py`. It prints this table and the md5 of the board, for every supply net over 1 A in `rea/critical.json`. It exits 1 if a stretch over 10 K cannot be ruled out or a load is not joined, **as it does on base_d17**.
-- **What closes it:** either VDD_CPU and +5V drop at most 26.6 mV each from end to end, or the 2-D copper model of 5d with these losses, which counts the cooling by the board. More vias or wider copper at one spot will not do it: both rails are long.
+- **+5V is over the limit: 12.3 K** (10.5 K with 0.3 W/(m K)). The place is the In4 track at U2 from (133.47, 99.25) to the via at (134.05, 99.99): **0.15 mm wide, 0.6 mm long, 0.97 A**, all of it through that one via. At 0.6 mm wide the rail comes to 7.2 K, at 0.8 mm to 6.5 K. **To be widened in the layout.** base_d18 has the same place and value.
+- **How:** `tools/rescope/necks.py` solves the heat on the mesh of the voltage. Each triangle makes the heat of its own current; copper and via barrels conduct it; it leaves through the laminate into the ground copper on the next layer, only where such copper lies opposite. Copper at 85 C, k = 2.23e-8 x 358 K / rho = 369 W/(m K).
+- **Laminate:** JLC06161H-1080A as in the board file: 0.0764 mm between F.Cu and In1 and between In4 and B.Cu, 0.6 mm between In1 and In2 and between In3 and In4, 0.0918 mm between In2 and In3. FR-4 at 0.23 W/(m K) ([TI SNVA419C](https://www.ti.com/lit/an/snva419c/snva419c.pdf) PDF p4), the lower of two values found; [TI SNVA183B](https://www.ti.com/lit/an/snva183b/snva183b.pdf) p8 uses 0.3. JLC gives none for this laminate.
+- **Left out, makes the result too high:** heat through the parts, the air and the laminate sideways, into other nets and into copper two layers away. The contact spots of pads and vias pass no heat to the ground.
+- **Left out, makes the result too low:** the ground copper is taken at the temperature of the board around it (5d), but it is warmer under a hot rail. Own estimate for the 75 mW of +5V in two ground planes: 0.7 K if spread over a radius of 15 mm, 2.4 K if all of it came from 3 mm. The resistivity stays that of 85 C: 0.3 % more heat per K.
+- **Checked** in `tools/test_thermal_6l.py`: a cooled strip with a closed solution, no loss gives back the column "only the ends", a 1 x 25 mm neck beside a denser spot. With half the mesh size the four rails change by at most 1.8 % (+5V 12.4 K).
+- **"Rise if only the ends cooled it"** is the earlier bound: sqrt(T0^2 + V^2 / (4 L)) - T0 with T0 = 358 K and L = 2.44e-8 V^2/K^2, Kohlrausch's equation with the law of Wiedemann and Franz (Falcon, Castaing, Creyssels, [arXiv cond-mat/0311453v2](https://arxiv.org/abs/cond-mat/0311453), eq. 3 to 5, which cites Holm). It holds the source and the loads at 85 C. The calculation does not, so a short rail with little ground opposite can come out higher, as TYPEC1_VBUS does.
+- **L of copper** is about 2.23e-8 at 0 C (quoted from Kittel, not checked in the book). IPC-2221 is not used: its curves are for a long track alone.
+- **Heat in the rail** is the sum over the loads of current times own drop.
+- **What closes it:** `python tools/rescope/necks.py BOARD.kicad_pcb` on the routed release board with its zones filled, in the environment of `tools/check_design.py`. It prints this table and the md5 of the board, for every supply net over 1 A in `rea/critical.json`, and exits 1 over 10 K, **as it does on base_d17**, or when a load is not joined. Its output replaces the table. The heat also goes into the 2-D copper model of 5d.
 
 ## 6. Antenna and AP6212
 Fitted: ANT1 Johanson 2450AT07A0100001T, 1.0 x 0.5 x 0.37 mm. Path: UW1.2 -> RF_LINE -> R10 0R -> ANT1.1/.4; ANT1.2/.3 GND.

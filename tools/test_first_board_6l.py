@@ -225,3 +225,13 @@ def test_the_step_for_vref_has_the_limits_of_the_data_sheet_and_the_drafts_point
     assert all(w in stop for w in ("outside 0.490 to 0.510", "memory error", "noise over the limit"))
     assert text.count("10 minutes") >= 2 and "at the same time" in text         # the floor is held as long as the noise, VREF and TP6 are read together
     assert f"BRINGUP.md 11.14](../../firmware/BRINGUP.md#{anchor('11.14')})" in drafts
+
+
+def test_the_sum_of_the_200_ms_is_right():
+    text = TABLES[TABLES.index("**DDR3L start: the 200 ms.**"):TABLES.index("### 2b.")]
+    parts = [[float(n) for n in re.findall(r"[\d.]+", row.split("|")[2])] for row in text.splitlines() if row.startswith("| ") and "Part of the time" not in row and "Sum" not in row]
+    assert len(parts) == 4
+    low, high = sum(p[0] for p in parts), sum(p[-1] for p in parts)
+    assert (round(low, -1), round(high, -1)) == (120, 210)
+    assert (round(low - 100 + 153, -1), round(high - 100 + 153, -1)) == (170, 260) and "170 to 260 ms" in text
+    assert round(40960 * 8 / 25e6 / 4 * 1e3) == 3 and round(40960 * 8 / 400e3 * 1e3, -1) == 820

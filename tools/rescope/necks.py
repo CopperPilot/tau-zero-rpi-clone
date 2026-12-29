@@ -1,77 +1,115 @@
-"""Heating of the narrow copper on each supply net that carries over 1 A: python tools/rescope/necks.py BOARD [NET ...]
+"""Temperature of the supply copper, for each net that carries over 1 A: python tools/rescope/necks.py BOARD [NET ...]
 
-Prints the table of TABLES.md 5e. Exit 1 when it cannot show that every stretch stays within thermal.NECK_RISE, or a net cannot be calculated.
-Copper at 85 C, currents from dc_drop in rea/critical.json. Zones must be filled. Ground is left out: it is planes.
+Prints the table of TABLES.md 5e. Exit 1 when the copper of a net gets more than thermal.NECK_RISE hotter than the board around it, or a net
+cannot be calculated. Zones must be filled. Ground is left out: it is planes. Currents from dc_drop in rea/critical.json, copper at 85 C.
 
-Stretch: copper of a net that hangs together, through vias too, and carries more than WIDE at each point. Each one is judged by the voltage
-between its two farthest points, as if its ends were at 85 C and nothing else cooled it. So a denser spot, a via less or a second branch can only
-make a stretch longer, never hide it. The vias are counted as dense, whatever they carry.
-WIDE is the density at which even a bar of the board's length plus its width stays within the limit.
-What this leaves out: thinner copper between two stretches is taken as cool. The strict bound is the drop of the whole rail, printed beside it."""
+Calculated on the mesh of the voltage: each triangle makes the heat of its current, copper and via barrels conduct it, and it leaves through the
+laminate into the ground copper on the next layer above and below, where such copper lies opposite. Nothing else takes heat away: not the parts, not the
+air, not the laminate sideways or without ground opposite, not other nets, not copper two layers away.
+The ground copper is taken at the temperature of the board around it (5d). What that leaves out: ground right under a hot rail is a little warmer than
+the board. The resistivity is that of 85 C throughout."""
 import hashlib
 import json
 import sys
 from pathlib import Path
 
 import numpy as np
-from scipy.sparse import coo_matrix
+import shapely as sh
+from scipy.sparse import coo_matrix, diags
 from scipy.sparse.csgraph import connected_components
+from scipy.sparse.linalg import spsolve
 
 import thermal
 from rea_hardware import routing
+from rea_hardware import sexpr as sx
 from rea_hardware.gates import dc_drop
+from rea_hardware.gates.reference import filled_planes
 
 ROOT = Path(__file__).resolve().parents[2]
 RHO = 1.7241e-5 * (1 + .00393 * 65)     # ohm mm at 85 C
-BOARD = 65 + 30                         # mm
-WIDE = thermal.neck_volt() / (RHO * BOARD)  # A/mm2, 12.9: 0.20 A per mm of width on an inner layer, 0.45 A on an outer one
+LORENZ_COPPER = 2.23e-8                 # V2/K2, copper itself, lower than the theory: TABLES.md 5e
+COPPER = LORENZ_COPPER * thermal.NECK_END / RHO     # W/(mm K), 0.37
+FR4 = .23e-3                            # W/(mm K) through the laminate. TI SNVA419C, PDF p4; TI SNVA183B p8 has 0.3
+WALL = 20.                              # um of copper in a via, as in dc_drop
 
 
-def density(corners, volts):
-    """A/mm2 in each triangle."""
-    ab, ac = corners[:, 1] - corners[:, 0], corners[:, 2] - corners[:, 0]
-    u, v = volts[:, 1] - volts[:, 0], volts[:, 2] - volts[:, 0]
-    return np.hypot(u * ac[:, 1] - v * ab[:, 1], v * ab[:, 0] - u * ac[:, 0]) / np.abs(ab[:, 0] * ac[:, 1] - ab[:, 1] * ac[:, 0]) / RHO
-
-
-def worst(mesh, whole):
-    """The stretch with the highest rise on a solved net, and its hottest place: where the voltage is half way. whole: drop of the rail in mV."""
+def heat(mesh, sinks=None, held=(), copper=COPPER, wall=WALL):
+    """Rise of each node of a solved mesh in K over the ground copper.
+    sinks {layer: [(W/(mm2 K), copper that takes the heat)]}; held: contacts kept at the temperature of the ground copper."""
     volts, n = mesh.solution, mesh.size
-    dense = []
+    link, source, loss = [], np.zeros(n), np.zeros(n)
+    for (a, b, g, _), (layer, corners, index) in zip(mesh.edges, mesh.elements, strict=True):
+        link.append((a, b, g * copper))
+        flow = g / RHO * (volts[a] - volts[b]) ** 2 / 2     # half of the heat of an edge to each end
+        np.add.at(source, a, flow)
+        np.add.at(source, b, flow)
+        ab, ac = corners[:, 1] - corners[:, 0], corners[:, 2] - corners[:, 0]
+        area, centre = np.abs(ab[:, 0] * ac[:, 1] - ab[:, 1] * ac[:, 0]) / 2, sh.points(corners.mean(1))
+        for rate, shape in (sinks or {}).get(layer, ()):
+            sh.prepare(shape)
+            share = np.where(sh.contains(shape, centre), rate * area / 3, 0)
+            for k in range(3):
+                np.add.at(loss, index[:, k], share)
+    if mesh.barrels:
+        a, b = np.array([p[:2] for p in mesh.barrels]).T
+        g = np.array([p[2] for p in mesh.barrels]) * wall
+        link.append((a, b, g * copper))
+        flow = g / RHO * (volts[a] - volts[b]) ** 2 / 2
+        np.add.at(source, a, flow)
+        np.add.at(source, b, flow)
+    group = np.arange(n)
+    if mesh.ties:       # overlapping contacts are one piece of copper
+        i, j = np.array(mesh.ties).T
+        _, group = connected_components(coo_matrix((np.ones(len(i)), (i, j)), shape=(n, n)), directed=False)
+    m = int(group.max()) + 1
+    a, b, g = (np.concatenate(x) for x in zip(*link))
+    k = coo_matrix((g, (group[a], group[b])), shape=(m, m)).tocsr()
+    k = k + k.T
+    k.setdiag(0)
+    k.eliminate_zeros()
+    q, out = np.bincount(group, np.nan_to_num(source), m), np.bincount(group, loss, m)
+    still = np.zeros(m, bool)
+    still[[group[mesh.ports[p]] for p in held]] = True
+    _, island = connected_components(k, directed=False)
+    live = np.isin(island, island[q > 0])
+    cooled = np.isin(island, island[still | (out > 0)])
+    if (live & ~cooled).any():
+        raise ValueError("heated copper without any way out for the heat")
+    free = live & ~still
+    matrix = (diags(np.asarray(k.sum(1)).ravel() + out) - k).tocsr()
+    rise = np.zeros(m)
+    rise[free] = spsolve(matrix[free][:, free], q[free])
+    if held == () and abs(float(out @ rise) / float(q.sum()) - 1) > 1e-6:
+        raise ValueError("heat balance failed")
+    return rise[group]
+
+
+def ground(board, root=None):
+    """Ground copper next to each layer, and what one mm2 of laminate passes to it in W/K."""
+    fills, stack = filled_planes(sx.load(board.path) if root is None else root, "GND"), board.stack.copper
+    gaps = [board.stack.gaps[i][0] for i in range(len(stack) - 1)]
+    sinks = {}
+    for i, layer in enumerate(stack):
+        sinks[layer] = [(FR4 / gaps[min(i, j)], fills[stack[j]]) for j in (i - 1, i + 1) if 0 <= j < len(stack) and stack[j] in fills]
+    return sinks
+
+
+def hottest(mesh, rise):
+    """(K, layer, place) of the hottest copper."""
+    top = None
     for layer, corners, index in mesh.elements:
-        j = density(corners, volts[index])
-        dense += [(layer, corners[j > WIDE].mean(1), index[j > WIDE], j[j > WIDE])]
-    via = np.array([(a, b) for a, b, _, _ in mesh.barrels], int).reshape(-1, 2)
-    via = via[np.isfinite(volts[via]).all(1)]
-    links = np.concatenate([np.concatenate([i[:, :2], i[:, 1:]]) for _, _, i, _ in dense] + [via, np.array(mesh.ties, int).reshape(-1, 2)])
-    _, part = connected_components(coo_matrix((np.ones(len(links)), links.T), shape=(n, n)), directed=False)
-    nodes = np.unique(np.concatenate([i.ravel() for _, _, i, _ in dense] + [via.ravel()]))
-    if not len(nodes):
-        return dict(drop=0., rise=0., layer="-", at=(0., 0.), density=0.)
-    low, high = np.full(n, np.inf), np.full(n, -np.inf)
-    np.minimum.at(low, part[nodes], volts[nodes])
-    np.maximum.at(high, part[nodes], volts[nodes])
-    k = int(np.argmax(high - low))
-    middle, found = (high[k] + low[k]) / 2, None
-    for layer, centre, index, j in dense:
-        mine = part[index[:, 0]] == k
-        if mine.any():
-            off = np.abs(volts[index[mine]].mean(1) - middle)
-            i = int(np.argmin(off))
-            if found is None or off[i] < found[0]:
-                found = off[i], layer, centre[mine][i].round(1).tolist(), float(j[mine][i])
-    drop = float(high[k] - low[k])
-    if not drop * 1e3 <= whole * 1.001 + 1e-6:      # idle copper cannot be over the farthest load
-        raise ValueError(f"stretch of {drop * 1e3:.1f} mV on a rail of {whole:.1f} mV")
-    _, layer, at, j = found or (0, "via", (0., 0.), 0.)
-    return dict(drop=drop * 1e3, rise=thermal.neck_rise(drop), layer=layer, at=at, density=j)
+        i = np.unravel_index(int(np.argmax(rise[index])), index.shape)
+        if top is None or rise[index[i]] > top[0]:
+            top = float(rise[index[i]]), layer, corners[i].round(1).tolist()
+    return top
 
 
 def main(path, only):
     cases = json.loads((ROOT / "rea/critical.json").read_text())["dc_drop"]["cases"][0]["currents_A"]
     board = routing.load(Path(path), Path(path).with_suffix(".kicad_pro"))
     print(f"{path}, md5 {hashlib.md5(Path(path).read_bytes()).hexdigest()[:8]}\n")
-    print("| Rail | Current | Drop, whole rail | Rise at most, whole rail | Drop, worst stretch | Rise at most, that stretch | Its hottest place | Loss, whole rail |\n|---|---|---|---|---|---|---|---|")
+    print("| Rail | Current | Drop, whole rail | Rise if only the ends cooled it | Highest rise, calculated | Where | Heat in the rail |\n|---|---|---|---|---|---|---|")
+    sinks = ground(board)
     bad, seen = [], set()
     for net, currents in cases.items():
         name, source = net.split("/")[-1], min(currents, key=currents.get)
@@ -85,18 +123,19 @@ def main(path, only):
             if missing := loads.keys() - drops.keys():
                 raise ValueError(f"not joined: {', '.join(sorted(missing))}")
             whole = max(drops[p] for p in loads)
-            r = worst(mesh, whole)
+            rise = heat(mesh, sinks)
+            top, layer, at = hottest(mesh, rise)
         except Exception as e:      # a net that cannot be calculated must fail, not vanish
             bad.append(f"{name}: {str(e)[:120]}")
             continue
-        if not r["rise"] <= thermal.NECK_RISE:
-            bad.append(f"{name}: up to {r['rise']:.1f} K cannot be ruled out")
-        print(f"| {name} | {-currents[source]:.2f} A | {whole:.1f} mV | {thermal.neck_rise(whole / 1e3):.1f} K | {r['drop']:.1f} mV | {r['rise']:.1f} K | "
-              f"{r['layer'].removesuffix('.Cu')} at ({r['at'][0]}, {r['at'][1]}), {r['density']:.0f} A/mm2 | {sum(i * drops[p] for p, i in loads.items()):.0f} mW |")
+        if not top <= thermal.NECK_RISE:
+            bad.append(f"{name}: {top:.1f} K at {layer} ({at[0]}, {at[1]})")
+        print(f"| {name} | {-currents[source]:.2f} A | {whole:.1f} mV | {thermal.neck_rise(whole / 1e3):.1f} K | {top:.2f} K | "
+              f"{layer.removesuffix('.Cu')} at ({at[0]}, {at[1]}) | {sum(i * drops[p] for p, i in loads.items()):.0f} mW |")
     bad += [f"{n}: no such net in rea/critical.json" for n in set(only) - seen]
     if not seen:
         bad.append("no net calculated")
-    print("\n" + ("FAIL " + "; ".join(bad) if bad else f"PASS every stretch at most {thermal.NECK_RISE:g} K"))
+    print("\n" + ("FAIL " + "; ".join(bad) if bad else f"PASS all copper at most {thermal.NECK_RISE:g} K"))
     return bool(bad)
 
 
