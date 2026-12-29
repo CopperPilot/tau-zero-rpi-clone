@@ -87,13 +87,17 @@ def feeds():
 
 
 def test_tuning_pads_must_sit_on_the_feed(monkeypatch):
-    """CW28 and CW29 may stay on their feeds only while unfitted and without a stub. A 6 mm stub to CW29 used to pass."""
+    """CW28 (fitted) and CW29 (not fitted) may stay on their feeds only without a stub. A 6 mm stub to CW29 used to pass."""
     from dataclasses import replace
 
     from rea_hardware.gates import GateResult
     from rescope import antenna
 
     cfg, board, face = feeds()
+    real = antenna.parts(antenna.BOARD)
+    empty, placed = replace(real["CW29"], ref="CW28"), replace(real["CW28"], attrs=[], fields={})
+    assert empty.dnp and not placed.dnp
+    monkeypatch.setattr(antenna, "parts", lambda pcb: {**real, "CW28": placed})
 
     def messages(changed):
         result = GateResult("rf", "electrical", "shunt")
@@ -114,9 +118,10 @@ def test_tuning_pads_must_sit_on_the_feed(monkeypatch):
         stub = replace(like, a=(pad.x, pad.y), b=(pad.x - 6, pad.y), layer=face)
         assert any("mm of stub on the feed" in m for m, _ in messages(replace(away, tracks=[*board.tracks, stub]))[0]), pin
         assert messages(with_pad(pin, net="GND"))[0]
-    fitted = {ref: replace(f, attrs=[], fields={}) if ref == "CW29" else f for ref, f in antenna.parts(antenna.BOARD).items()}
-    monkeypatch.setattr(antenna, "parts", lambda pcb: fitted)
-    assert messages(board)[0]
+    for change in ({"CW28": empty}, {"CW28": placed, "CW29": replace(placed, ref="CW29")}):  # the coil left out, the empty place filled
+        monkeypatch.setattr(antenna, "parts", lambda pcb, change=change: {**real, **change})
+        (message, where), = messages(board)[0]
+        assert where == ("CW28.1" if len(change) == 1 else "CW29.1") and "Expected one" in message
 
 
 def test_antenna_turned_by_180_degrees(monkeypatch):

@@ -298,7 +298,7 @@ RW1 (WL_SDIO_CMD), RW2 to RW5 (D0 to D3), 10k each to +3V3, are gone. The five n
 - `firmware/BRINGUP.md` section 7 says HDMI needs a vendor BSP kernel. Armbian and LibreELEC carry it on current kernels.
 
 ## Stock to watch (JLC)
-U10 C2870458: 216, second source above. L2 C24383011: 856. LP1-LP3 C5122469: 1840. ANT1 C17531353: 43. TMDS ESD C970028: 154, and 5 boards use 40. H616 C5365289: 272. AP6212 C2798300: 698. Apart from C132554, every coded BOM line covers 5 boards.
+U10 C2870458: 216, second source above. L2 C24383011: 856. LP1-LP3 C5122469: 1840. ANT1 C50311081: 43 (30 Dec). TMDS ESD C970028: 154, and 5 boards use 40. H616 C5365289: 272. AP6212 C2798300: 698. Apart from C132554, every coded BOM line covers 5 boards.
 
 ## R56 from 100k to 10k, 29 Dec 2026 (branch fab/r56-10k)
 | Part | Change | LCSC |
@@ -339,3 +339,19 @@ R40 and R41 stay at 45.3k and 10k. Only the calculation changes, no part and no 
 - **Stricter: U3 needs 86 % efficiency at 0.74 A, not 85 %.** At 3.401 V the 0.17 A of the 3.3 V pins lose 0.4415 W at 85 %, 0.3 mW over what 170 C/W allow at 50 C air. Typical is 94 %.
 - **Least copper a layout must keep, held by tests:** at most **61.6 mV** from the plug to U8.10 and back at 5.1 V (`test_rail_case_6l.py`; g1 56.0 mV, 5.6 left), and at most **6.1 mV** from U3 to UW1.9 and back in the load case of the board, or the
   30 mV reserve of the radio is gone (`test_board_current.py`; g1 6.2 mV, so 0.1 mV too much). No allowance was widened.
+
+## ANT1 from Johanson to Abracon, with its matching, 30 Dec 2026 (branch fab/ant1-abracon)
+| Part | Change | LCSC |
+|---|---|---|
+| ANT1 | Johanson 2450AT07A0100001T (C17531353) -> Abracon AANI-CH-0070-T, same land, same pins | C50311081, stock 43 on 30 Dec |
+| R10 | 0 Ohm -> **5.1 pF** +/-0.25 pF C0G, Yageo CC0201CRNPO9BN5R1, same land | C541189, stock 12359 |
+| CW28 | empty -> **2.2 nH** +/-0.1 nH, Murata LQP03HQ2N2B02D, same land | C1329438, stock 46362 |
+
+- **Why:** C17531353 had no stock on 29 and 30 Dec, at JLCPCB and at LCSC.
+- **No copper changes and no pad moves.** In the layouts only the values and order codes of the three parts, and CW28 is fitted. The references stay: R10 is now a capacitor, CW28 a coil.
+- **CPL: ANT1 gets half a turn more** (`jlc_angles.HALF_TURN`). JLCPCB's footprint has the feed on the other side than that of C17531353. Seen in the assembly preview of layout D on 30 Dec: pin 1 on our pad 1.
+- **Matching is the maker's, for its own board** (p10: X3 2.2 nH at the radio, X2 5.1 pF, X1 empty). Calculated on the copper of h8 the return loss is **4.7 dB at worst, under the 6.0 dB of R9.10**, 15.2 dB at best. Two parts chosen after a measurement give at least 9.2 dB. The Johanson had 6.5 dB at worst.
+- **Clear ground is 0.5 mm less deep than Abracon asks**, 3.0 mm instead of 3.5 mm, on all six layers. More would need other copper. What it costs is not calculated.
+- **New: CW28 joins the RF pin of the radio to GND for DC.** AMPAK does not say whether the module blocks DC there; the reference circuit of the chip does. Measured first, BRINGUP.md 11.9.
+- **JLCPCB's BOM check, 30 Dec:** 5 boards of layout D with the three new codes, no shortage.
+- **Better:** the sheet covers 2400 to 2500 MHz, so channel 13 is inside.

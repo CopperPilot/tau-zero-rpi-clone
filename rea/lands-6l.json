@@ -1,7 +1,13 @@
 {
-  "Johanson 2450AT07": {
+  "Abracon AANI-CH-0070": {
     "parts": {
-      "ANT1": "C17531353"
+      "ANT1": "C50311081"
+    },
+    "bottom_refs": "any"
+  },
+  "Yageo CC0201 on the RC0201 land": {
+    "parts": {
+      "R10": "C541189"
     },
     "bottom_refs": "any"
   },
@@ -94,7 +100,6 @@
   },
   "Yageo RC0201": {
     "parts": {
-      "R10": "C106227",
       "R15": "C106224",
       "R19": "C106225",
       "R20": "C106225",
