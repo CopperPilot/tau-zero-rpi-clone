@@ -23,7 +23,8 @@ def cpu(mhz, volt):
 
 
 CPU = {"1512 MHz": cpu(1512, 1.10), "1008 MHz": cpu(1008, 0.95), "1008 MHz, speed grade 4": cpu(1008, 1.02), "480 MHz": cpu(480, 0.90)}
-INTERFACE = 0.53    # assumed: DRAM interface inside the SoC, share of the 0.95 W of the rail
+INTERFACE = 0.53    # assumed: DRAM interface inside the SoC, share of the 0.95 W of the rail. The chip has the other 0.42 W, 0.31 A (D p41)
+INTERFACE_HIGH = 0.94   # the same with the 1 A of the guide on the rail, 1.36 W
 SYS_GUIDE = 1.50    # guide p9: SYS and GPU together. No source gives SYS alone
 REST = {"radio idle": 1.0, "radio, SD and converters at peak": 3.0}  # assumed
 
@@ -70,9 +71,9 @@ def main():
                   f"{r:.0f} C/W from the junction, {r - JUNCTION_TO_CASE - 1:.0f} C/W for the sink (1 C/W for the pad, assumed)"))
     print("CPU at full load: " + ", ".join(f"{k} {v:.2f} W" for k, v in CPU.items()))
     for air in (25, 40):
-        for name in ("1008 MHz", "480 MHz"):
-            low, high = CPU[name] + INTERFACE, CPU[name] + INTERFACE + SYS_GUIDE
-            for label, soc in (("SYS 0 W (lower bound)", low), ("SYS 1.5 W (guide)", high)):
+        for name, interface in ((n, i) for i in (INTERFACE, INTERFACE_HIGH) for n in ("1008 MHz", "480 MHz")):
+            low, high = CPU[name] + interface, CPU[name] + interface + SYS_GUIDE
+            for label, soc in ((f"DRAM interface {interface} W, SYS 0 W (lower bound)", low), (f"DRAM interface {interface} W, SYS 1.5 W (guide)", high)):
                 got = {k: temperatures(soc, air, board=k) for k in BOARD_TO_AIR}
                 print(f"{air} C, CPU {name}, {label}: SoC {soc:.2f} W, board {got['nominal'][0]:.0f} C, junction "
                       f"{got['nominal'][1]:.0f} C ({got['low'][1]:.0f} to {got['high'][1]:.0f})")
