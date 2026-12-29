@@ -39,6 +39,18 @@ PINS_3V3_A = .17                        # README: the 3.3 V pins of J1 and the h
 CONTACT_A = .4                          # one contact of J1
 WL_BUCK_A = .37                         # highest load of the buck inside the radio, C p9
 
+# A, least load of each PMIC rail for the heat, with its source. The voltage drops of rea/critical.json have loads of their own.
+LOADS = {
+    "+0V9_VDD_CPU": (1.65, "planning load of rea/critical.json. TABLES.md 1a: 1.8 A at 1.5 GHz (G p9), 1.2 A at our cap"),
+    "+0V9_VDD_SYS": (1.5, "limit of DCDC1 (X p10). TABLES.md 1a: no source gives the load without the GPU"),
+    "+1V35_VCC_DRAM": (1.0, "TABLES.md 1a (G p9)"),
+    "+3V3_VCC_IO": (.2, "TABLES.md 1a (G p9)"),
+    "+1V8": (.1, "TABLES.md 1a (G p9), AVCC included, though that comes from U10"),
+}
+# The input pin of U2 for each of them, and the share of the current that arrives there. 80 % efficiency, as in make_critical.py. LDOs pass it all
+INPUT = {"+0V9_VDD_SYS": ("U2.20", .9 / 5 / .8), "+1V35_VCC_DRAM": ("U2.2", 1.36 / 5 / .8), "+3V3_VCC_IO": ("U2.20", 1.), "+1V8": ("U2.20", 1.),
+         "+0V9_VDD_CPU": ("U2.17", .9 / 5 / .8)}
+
 
 def facing(mesh, sinks):
     """[(layer of the ground, centres, W/K of a third of each triangle, its corners)] for the triangles that have ground copper opposite."""
@@ -248,6 +260,33 @@ def switch_nodes(net, rails):
     return {net[a]: {a: -i, b: i} for a, b, i in rows}
 
 
+def raised(rows, loads=None):
+    """The case with every PMIC rail at least at its load, and with what follows from that on +5V, at the plug and in the ground."""
+    rows = {net: dict(i) for net, i in rows.items()}
+    vbus, = (net for net in rows if net.endswith("TYPEC1_VBUS"))
+    five, ground = rows["+5V"], rows["GND"]
+    for net, (amps, _) in (LOADS if loads is None else loads).items():
+        pins = {p: a for p, a in rows[net].items() if a > 0}
+        more = amps - sum(pins.values())
+        if more <= 0:
+            continue
+        source, = (p for p, a in rows[net].items() if a < 0)
+        for ref in {p.split(".")[0] for p in pins}:
+            part = more * sum(a for p, a in pins.items() if p.split(".")[0] == ref) / sum(pins.values())
+            back = {p: a for p, a in ground.items() if p.split(".")[0] == ref}
+            for p, a in back.items():
+                ground[p] -= part * a / sum(back.values())
+        rows[net] = {p: a * amps / sum(pins.values()) for p, a in pins.items()} | {source: -amps}
+        pin, share = INPUT[net]
+        five[pin] += more * share
+        five["U6.6"] -= more * share
+        rows[vbus]["U6.5"] += more * share
+        rows[vbus]["TYPEC1.A4B9"] -= more * share
+        ground["TYPEC1.A1B12"] += more * share
+        ground["U2.21"] += more * (1 - share)
+    return rows
+
+
 def cases():
     """{case: {net: currents}}: all loads with J1 and the header empty, and every full load of J1, the header and TYPEC2 that README allows."""
     import five_volt
@@ -278,6 +317,7 @@ def cases():
     for pin, amps in (("DP40.2", five_volt.ACC_A), ("DP40.4", five_volt.ACC_A), ("J1.1", CONTACT_A), ("J1.12", CONTACT_A), ("J1.23", CONTACT_A)):
         out[f"{amps} A at {pin}"] = split | {"ACC_5V": {"U9.B2": -amps, pin: amps}}
     for name, rows in out.items():
+        rows = raised(rows)
         out[name] = {n: {p: a for p, a in i.items() if a} for n, i in (rows | switch_nodes(design.net, rows)).items()}
         if bad := [n for n, i in out[name].items() if abs(sum(i.values())) > 1e-9 or any(design.net.get(p) != n for p in i)]:
             raise ValueError(f"{name}: unbalanced or miswired: {', '.join(bad)}")
@@ -325,7 +365,7 @@ def main(path, only, loads=None):
                 k, layer, at = hottest(meshes[net].mesh, hot)
                 if net not in top or not k <= top[net][0]:
                     under = k if net == "GND" else board_heat.under(base, net, at)
-                    top[net] = k, layer, at, under, name, -min(rows[net].values()), *drop[net]
+                    top[net] = k, layer, at, under, name, max(map(abs, rows[net].values())), *drop[net]
     print("| Net | Worst case | Current | Drop, whole net | Highest rise, calculated | Of it the ground | Where | Heat in the net |\n|---|---|---|---|---|---|---|---|")
     shown = [n for n in nets if not only or short(n) in only]
     for net in sorted((n for n in shown if n in top), key=lambda n: -top[n][0]):

@@ -1,4 +1,5 @@
 """The thermal table of TABLES.md section 5 must follow from the model, and the cap in the model from the device tree."""
+import json
 from pathlib import Path
 import re
 import sys
@@ -244,15 +245,45 @@ def test_the_cases_hold_every_full_load_and_the_switch_nodes():
         assert max(rows["+3V3"].get(pin, 0) for rows in loads.values()) == necks.PINS_3V3_A
     assert "at most 0.17 A" in (ROOT / "README.md").read_text()
     assert top("Net-(U2-LX2)") == pytest.approx(1.65, abs=.02) and top("Net-(U3-LX)") > .7356 and top("Net-(U8-L1)") == pytest.approx(1.35, abs=.01)
-    assert top("+5V") == pytest.approx(2.299, abs=.001)
+    assert 2.299 < top("+5V") < 2.96     # over the lowest limit of U6, under its highest
     with pytest.raises(ValueError, match="no coil"):
         necks.switch_nodes({}, loads["all loads"])
+
+
+def below_table_1a(loads):
+    """Nets that no case loads as TABLES.md 1a does."""
+    text = (ROOT / "docs/fab/electrical/TABLES.md").read_text()
+    text = text[text.index("### 1a."):text.index("### 1b.")]
+    rows = {c[0]: c[1:] for c in (line.strip("| ").split(" | ") for line in text.splitlines() if line.startswith("| "))}
+    amps = lambda cell: float(re.search(r"([\d.]+) (m?)A\b", cell)[1]) / (1e3 if re.search(r"([\d.]+) (m?)A\b", cell)[2] else 1)  # noqa: E731
+    want = {"+0V9_VDD_CPU": amps(rows["VDD_CPU"][2]) * 1008 / 1512, "+0V9_VDD_SYS": amps(rows["VDD_SYS, GPU off"][1]), "+1V35_VCC_DRAM": amps(rows["DRAM rail"][2]),
+            "+1V8": amps(rows["1.8 V rail"][2]), "+1V8_AVCC": amps(rows["AVCC regulator, new"][2]), "+3V3_VCC_IO": amps(rows["3.3 V IO rail"][2]),
+            "+3V3": float(re.search(r"= ([\d.]+) A", rows["+3V3, on-board load"][2])[1]) - .005, "+5V1": .583, "ACC_5V": .52}
+    assert (want["+0V9_VDD_SYS"], want["+1V35_VCC_DRAM"], want["+3V3_VCC_IO"], want["+1V8"]) == (1.5, 1., .2, .1)
+    return {net for net, i in want.items() if max(-min(rows[net].values()) for rows in loads.values()) < i - 1e-9}
+
+
+def test_a_load_under_table_1a_fails(monkeypatch):
+    """Found in review: SYS at 1.10 and DRAM at 0.70 A were taken over from the voltage drops, so LX1 and LX3 passed too easily."""
+    assert not below_table_1a(necks.cases())
+    assert all("TABLES.md 1a" in source for _, source in necks.LOADS.values())
+    for net, old in (("+0V9_VDD_SYS", 1.1), ("+1V35_VCC_DRAM", .7)):
+        monkeypatch.setattr(necks, "LOADS", necks.LOADS | {net: (old, "")})
+        assert net in below_table_1a(necks.cases())
+
+
+def test_a_raised_load_arrives_at_the_coil_the_input_and_the_ground():
+    loads = necks.cases()["all loads"]
+    base = json.loads((ROOT / "rea/critical.json").read_text())["dc_drop"]["cases"][0]["currents_A"]
+    assert -loads["Net-(U2-LX1)"]["U2.18"] == pytest.approx(1.5, abs=.01) and -loads["Net-(U2-LX3)"]["U2.3"] == pytest.approx(1., abs=.02)
+    more = {pin: loads["+5V"][pin] - base["+5V"][pin] for pin in ("U2.2", "U2.17", "U2.20")}
+    assert more == pytest.approx({"U2.2": .3 * .34, "U2.17": 0, "U2.20": .4 * .225 + .14 + .1 - base["+1V8"]["U1.L14"] - 3 * base["+1V8"]["U1.D11"]})
+    assert loads["GND"]["U2.21"] > base["GND"]["U2.21"] > 2.5
 
 
 def vdd_sys(tmp_path, without=()):
     """VDD_SYS of layout D, base_d17 (md5 19909486): all its copper and pads, nothing else of the board."""
     import gzip
-    import json
     from rea_hardware import routing
     from rea_hardware.gates import dc_drop
     path = tmp_path / "vdd_sys.kicad_pcb"
