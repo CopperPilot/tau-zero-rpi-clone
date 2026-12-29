@@ -51869,8 +51869,8 @@
 		)
 	)
 	(gr_circle
-		(center 131.923851 92.468173)
-		(end 131.998851 92.468173)
+		(center 132.6 91.53)
+		(end 132.675 91.53)
 		(stroke
 			(width 0.15)
 			(type default)
@@ -51880,8 +51880,8 @@
 		(uuid "590bd00a-0856-4b63-9950-bebcb5b5a4bf")
 	)
 	(gr_circle
-		(center 138.347037 113.668409)
-		(end 138.422037 113.668409)
+		(center 138.27 113.54)
+		(end 138.345 113.54)
 		(stroke
 			(width 0.15)
 			(type default)
@@ -51902,8 +51902,8 @@
 		(uuid "d016d45b-16dc-507f-ab02-1f4a42f7fe51")
 	)
 	(gr_circle
-		(center 154.67 92.12)
-		(end 154.745 92.12)
+		(center 154.65 92.39)
+		(end 154.725 92.39)
 		(stroke
 			(width 0.15)
 			(type default)
@@ -51935,8 +51935,8 @@
 		(uuid "9c6e91b8-6287-498e-b007-0832324d2f03")
 	)
 	(gr_circle
-		(center 174.3975 115.0675)
-		(end 174.4725 115.0675)
+		(center 175.31 114.32)
+		(end 175.385 114.32)
 		(stroke
 			(width 0.15)
 			(type default)
@@ -51968,8 +51968,8 @@
 		(uuid "1591dee9-4468-5233-b38d-6d453e451377")
 	)
 	(gr_circle
-		(center 120.3325 101.985)
-		(end 120.4075 101.985)
+		(center 120.33 102.22)
+		(end 120.405 102.22)
 		(stroke
 			(width 0.15)
 			(type default)
@@ -51979,8 +51979,8 @@
 		(uuid "712854f3-ac30-4823-b6af-a95850726d39")
 	)
 	(gr_circle
-		(center 122.4 98.1625)
-		(end 122.475 98.1625)
+		(center 122.16 98.16)
+		(end 122.235 98.16)
 		(stroke
 			(width 0.15)
 			(type default)
@@ -51990,8 +51990,8 @@
 		(uuid "200b8651-36c6-5f11-9447-4017161a24bd")
 	)
 	(gr_circle
-		(center 127.85 95.125)
-		(end 127.925 95.125)
+		(center 127.25 94.45)
+		(end 127.325 94.45)
 		(stroke
 			(width 0.15)
 			(type default)
@@ -52012,8 +52012,8 @@
 		(uuid "8c259a1a-60e8-5889-947b-6ca3243b4fef")
 	)
 	(gr_circle
-		(center 138.46 94.23)
-		(end 138.535 94.23)
+		(center 138.66 93.36)
+		(end 138.735 93.36)
 		(stroke
 			(width 0.15)
 			(type default)
@@ -52056,8 +52056,8 @@
 		(uuid "6452b8e3-f167-5518-b5df-b5876d8ed729")
 	)
 	(gr_circle
-		(center 163.5375 107.2)
-		(end 163.6125 107.2)
+		(center 164.1 107.2)
+		(end 164.175 107.2)
 		(stroke
 			(width 0.15)
 			(type default)
@@ -52078,8 +52078,8 @@
 		(uuid "28078ee7-56a8-5f71-9a53-2c303c638503")
 	)
 	(gr_circle
-		(center 166.15 93.875)
-		(end 166.225 93.875)
+		(center 166.1 94.21)
+		(end 166.175 94.21)
 		(stroke
 			(width 0.15)
 			(type default)
