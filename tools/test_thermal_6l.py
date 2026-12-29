@@ -412,3 +412,29 @@ def test_a_track_alone_in_still_air_follows_the_published_fit(mils, amps):
     rho = 1.68e-5 * (1 + .0039 * want)
     got = whole.rise([np.where(track, amps ** 2 * rho / (wide ** 2 * thick) * whole.area, 0), inside * 0.])[0]
     assert np.nanmax(got) == pytest.approx(want, rel=.1)
+
+
+def test_two_heated_nets_above_each_other_are_not_read_too_low(tmp_path, capsys, monkeypatch):
+    """Where the mesh reads low: it sends the heat of each net straight to the ground, past the copper of other nets. Wide copper on F.Cu and In1.Cu, the
+    ground on B.Cu, the lower net with twice the heat q of the upper one: the lower laminate carries the heat of both, 3 q, and the mesh gives it 2 q. The mesh passed this board
+    with 8.4 K. Half of all heat leaves evenly through the upper face, p per mm2, and does not pass the laminate: (q - p) + (3 q - p) laminates. No net is
+    over LOOK here, so the hottest one alone must bring in the block."""
+    path, wide, rise, thin = tmp_path / "stacked.kicad_pcb", 14., 12., .001
+    amps = (rise / 4 * necks.FR4 / GAP * wide ** 2 * thin / necks.RHO) ** .5
+    track_over_ground(path, wide, amps)
+    text = path.read_text()
+    text = text.replace('(layer "In1.Cu") (hatch', '(layer "B.Cu") (hatch').replace('(filled_polygon (layer "In1.Cu")', '(filled_polygon (layer "B.Cu")')
+    text = text.replace('(type "copper") (thickness 0.3)', '(type "copper") (thickness 0.001)').replace('(type "copper") (thickness 0.035)', '(type "copper") (thickness 0.3)')
+    second = [f'(footprint "{n}" (layer "F.Cu") (at {x} 12) (property "Reference" "{n}" (at 0 0) (layer "F.Cu")) (pad "1" smd rect (at 0 0) (size {wide} {wide}) (layers "In1.Cu") (net 3 "LOWER")))'
+              for n, x in (("S3", 8), ("L3", 32))]
+    first = text.replace("(at 2 12)", "(at 8 12)").replace("(at 38 12)", "(at 32 12)").replace("(start 2 12) (end 38 12)", "(start 8 12) (end 32 12)")
+    segment = f'(segment (start 8 12) (end 32 12) (width {wide}) (layer "In1.Cu") (net 3))'
+    path.write_text(first.replace('(net 2 "GND") (foot', f'(net 2 "GND") (net 3 "LOWER") {"".join(second)} {segment} (foot', 1))
+    loads = {"one": {"RAIL": {"S1.1": -amps, "L1.1": amps}, "LOWER": {"S3.1": -2 ** .5 * amps, "L3.1": 2 ** .5 * amps}, "GND": {"L2.1": -(1 + 2 ** .5) * amps, "S2.1": (1 + 2 ** .5) * amps}}}
+    monkeypatch.setattr(necks, "LOOK", 100.)
+    failed = necks.main(path, [], loads)
+    out = capsys.readouterr().out
+    k, ground = map(float, re.search(r"^\| RAIL \|.*? ([\d.]+) K \| ([\d.]+) K \|", out, re.M).groups())
+    every = sum(map(float, re.findall(r" (\d+) mW \|$", out, re.M))) / 1e3
+    q, p = (amps / wide) ** 2 * necks.RHO / thin, every / 2 / (40 * 24)
+    assert failed and "FAIL RAIL" in out and k == pytest.approx((4 * q - 2 * p) * GAP / necks.FR4 + ground, rel=.12), out
