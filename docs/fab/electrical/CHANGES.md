@@ -309,10 +309,10 @@ U10 C2870458: 216, second source above. L2 C24383011: 856. LP1-LP3 C5122469: 184
 - **Nothing else changes:** no pin, no net, no other part. In the layouts only the value and the order code of R56.
 
 ## R40 and R41 for the reserve of the radio, 29 Dec 2026 (branch fab/r40)
-| Part | Change | LCSC (assembly stock, price) |
+| Part | Change | LCSC (JLC assembly stock, LCSC stock, price) |
 |---|---|---|
-| R40 | 45.3k -> 137k, 0402 0.1 % 25 ppm/K RT0402BRD07137KL, same land | C852519 (980, 0.026 USD) |
-| R41 | 10k -> 30k, 0201 0.1 % 25 ppm/K RT0201BRD0730KL, same land | C6207374 (1880, 0.063 USD) |
+| R40 | 45.3k -> 137k, 0402 0.1 % 25 ppm/K RT0402BRD07137KL, same land | C852519 (995, 980, 0.03 USD) |
+| R41 | 10k -> 30k, 0201 0.1 % 25 ppm/K RT0201BRD0730KL, same land | C6207374 (3719, 1880, 0.07 USD) |
 
 - **Why:** the radio on layout D had 28.7 mV of its 30 mV reserve. +3V3 goes from 3.236 / 3.318 / 3.401 V to **3.253 / 3.340 / 3.428 V**: 17 mV more at the low end, so about 45.6 mV with the copper of base_d25.
 - **All limits below use the wide range**, with 60 K and the bias current of FB. The 3.246 to 3.390 V in older texts leave both out.
