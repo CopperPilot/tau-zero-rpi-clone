@@ -93,7 +93,7 @@ Run the commands from the repository root with the Python of rea-hardware and `P
 - [ ] R4.09 5 V copper: +5V at every plug voltage (waiver 10), and 0.52 A at J1 and the header.
   - Proof: `tools/rescope/rail_case.py BOARD`, `tools/rescope/j1_case.py BOARD`, in `tools/check_design.py` | Who: any agent | Today: **waiting for the layout**
 - [ ] R4.10 No open blocker, FAIL or UNKNOWN without a decision in any electrical table (brief: "no open blocker").
-  - Proof: [TABLES.md](../fab/electrical/TABLES.md), every row | Who: any agent; accepting a remaining UNKNOWN: owner | Today: **missing** (section 8 of the tables: 13 rows moved to R9 by the owner, rows 7 and 14 closed, rows 6, 13 and 18 accepted by the owner on 29 Dec. Left: the layout rows 1, 5 and 12, the temperature table for the final copper, the keep-out of the AP6212, the final copper in the start-up model, and "Automatic power-on at plug-in" of section 2a)
+  - Proof: [TABLES.md](../fab/electrical/TABLES.md), every row | Who: any agent; accepting a remaining UNKNOWN: owner | Today: **missing** (section 8 of the tables: 13 rows moved to R9 by the owner, rows 7 and 14 closed, rows 6, 13 and 18 accepted by the owner on 29 Dec. Left: the layout rows 1, 5 and 12, the temperature table and the narrow power copper (5d, 5e) on the final copper, the keep-out of the AP6212, the final copper in the start-up model, and "Automatic power-on at plug-in" of section 2a)
 - [ ] R4.11 U8 capacitors C45 and C46: copper at least 0.8 mm wide to U8, ground vias at U8 pin 8 and at both capacitors (condition of waivers 19 and 20).
   - Proof: `tools/rescope/u8_capacitors.py`, in `tools/check_design.py` | Who: any agent | Today: **waiting for the layout** (passes on the unrouted boards M `n6q` and D `base_d10`)
 

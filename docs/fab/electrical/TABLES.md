@@ -345,6 +345,27 @@ SoC power that holds a limit: 70 C 0.76 W / 0.32 W (25 / 40 C air), 105 C 1.77 W
 
 Stays an assumption until R9: SYS current (BRINGUP.md 11.3), power of the DRAM interface and of the rest of the board. The conditions that come out above 105 C at the SoC or 95 C at the DRAM go into the list in README, "Heat".
 
+### 5e. Narrow power copper
+**OPEN until the routed release board is calculated.** A short neck between wide copper: the voltage V across the neck sets the highest rise over the hotter of its two ends, whatever its shape.
+
+- **Formula:** dT = sqrt(T0^2 + V^2 / (4 L)) - T0, with T0 = 358 K (85 C, assumed) and L = 2.44e-8 V^2/K^2. It is Kohlrausch's equation with the law of Wiedemann and Franz: Falcon, Castaing, Creyssels, [arXiv cond-mat/0311453v2](https://arxiv.org/abs/cond-mat/0311453), eq. 3 to 5, which cites Holm, Electric Contacts. Read there, not in Holm. For a small rise it becomes the plain bar with both ends held, I^2 R l / (8 k A).
+- **What it assumes:** steady state, heat made only by the current in the neck, and heat leaving only through its two ends, at T0. The board around it takes more heat away, so the rise over T0 is an upper bound. Not covered: heat from parts or other copper at the neck, and **the warming of the whole board**, so the loss is listed too.
+- **L of copper is lower than the theory**, about 2.23e-8 at 0 C (quoted from Kittel, not checked in the book). The rise is then up to 10 % higher.
+- **Limit: 10 K**, the coordinator's own choice, no source. That is a drop of at most **26.6 mV across one neck**, 25.4 mV with 2.23e-8.
+- IPC-2221 is not used: its curves are for a long track alone, not for a neck between wide copper.
+
+Layout D, base_d17, not the release board. Current, drop and loss come from the coordinator and were not calculated again here. The last column puts the whole drop into one neck.
+
+| Rail | Current | Drop | Loss | Rise if one neck had the whole drop |
+|---|---|---|---|---|
+| VDD_SYS | 1.10 A | 13.2 mV | 14 mW | 2.5 K |
+| VDD_CPU | 1.65 A | 39.9 mV | 65 mW | **22.1 K** |
+| +5V | 2.21 A | 41.2 mV | 75 mW | **23.5 K** |
+| TYPEC1_VBUS | 2.21 A | 6.6 mV | 15 mW | 0.6 K |
+
+- **To settle:** the coordinator reports a rise of 0.1 K or less at the neck of every rail. By the formula that needs at most 2.6 mV across the neck, so the drops above cannot be those of the necks. If they belong to the whole rail, both can be right. The drop across each neck itself is missing.
+- **What closes it:** on the refilled release board, for each rail the drop across its worst neck (at most 26.6 mV), the rise and the loss. The losses also go into the 2-D copper model of 5d.
+
 ## 6. Antenna and AP6212
 Fitted: ANT1 Johanson 2450AT07A0100001T, 1.0 x 0.5 x 0.37 mm. Path: UW1.2 -> RF_LINE -> R10 0R -> ANT1.1/.4; ANT1.2/.3 GND.
 
@@ -419,7 +440,7 @@ Every FAIL and OPEN row above, with what closes it. Owner decision 4 of 28 Dec (
 Owner decisions of 29 Dec: rows 6, 13 and 18 are accepted (decisions 3, 4 and 5), rows 19, 20 and 21 moved to R9 (decision 6). He accepts that a bad result there could cost one board.
 **Still open before the order**, so R4.10 is **not** met:
 - the layout conditions of rows 1, 5 and 12, the antenna layout among them;
-- the temperature table for the final copper, section 5d;
+- the temperature table for the final copper, section 5d, and the necks of the power copper, section 5e;
 - a keep-out for the AP6212 (6), without a published number;
 - the final copper in the start-up model ([STARTUP.md](STARTUP.md));
 - "Automatic power-on at plug-in" (2a) says OPEN and has no row below. Found on 29 Dec, no decision names it. If it does not start by itself, TP13 to GND starts it (BRINGUP.md section 1).

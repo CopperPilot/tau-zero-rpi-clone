@@ -1,5 +1,6 @@
 """The thermal table of TABLES.md section 5 must follow from the model, and the cap in the model from the device tree."""
 from pathlib import Path
+import re
 import sys
 
 import pytest
@@ -47,6 +48,21 @@ def test_no_temperature_row_is_a_pass():
     text = (ROOT / "docs/fab/electrical/TABLES.md").read_text()
     text = text[text.index("### 5a."):text.index("## 6. Antenna")]
     assert "PASS" not in text
+
+
+def test_a_neck_warms_like_a_bar_with_both_ends_held():
+    """Independent of the formula: I^2 R l / (8 k A) of a copper bar, 0.5 x 0.0152 mm, 2 mm long, k and rho tied by Wiedemann-Franz at 85 C."""
+    rho, area, length, amp = 2.16e-8, .5e-3 * 15.2e-6, 2e-3, 1.
+    k, ohm = thermal.LORENZ * thermal.NECK_END / rho, rho * length / area
+    assert thermal.neck_rise(amp * ohm) == pytest.approx(amp ** 2 * ohm * length / (8 * k * area), rel=.01)
+
+
+def test_the_neck_table_follows_the_formula_and_stays_open():
+    text = (ROOT / "docs/fab/electrical/TABLES.md").read_text()
+    text = text[text.index("### 5e."):text.index("## 6. Antenna")]
+    rows = re.findall(r"^\| \S+ \| [\d.]+ A \| ([\d.]+) mV \| \d+ mW \| \**([\d.]+) K\** \|$", text, re.M)
+    assert len(rows) == 4 and all(f"{thermal.neck_rise(float(v) / 1e3):.1f}" == k for v, k in rows)
+    assert f"**{thermal.neck_volt() * 1e3:.1f} mV across one neck**" in text and f"at most {thermal.neck_volt(.1) * 1e3:.1f} mV" in text and "**OPEN until" in text
 
 
 def test_the_cap_and_the_trip_of_the_model_are_those_of_the_device_tree():

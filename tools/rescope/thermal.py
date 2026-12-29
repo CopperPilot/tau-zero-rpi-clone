@@ -86,3 +86,16 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+LORENZ, NECK_END, NECK_RISE = 2.44e-8, 358, 10    # V^2/K^2, K (assumed), K (own choice). TABLES.md section 5e
+
+
+def neck_rise(volt):
+    """Highest rise in K at a neck between wide copper with this drop across it. Kohlrausch and Wiedemann-Franz, heat leaves through the ends only."""
+    return (NECK_END ** 2 + volt ** 2 / (4 * LORENZ)) ** .5 - NECK_END
+
+
+def neck_volt(rise=NECK_RISE):
+    """Drop across a neck that gives this rise."""
+    return (4 * LORENZ * ((NECK_END + rise) ** 2 - NECK_END ** 2)) ** .5
