@@ -141,12 +141,9 @@ class Board:
         return [np.concatenate([np.asarray(r[i]) for r in out]) for i in range(3)]
 
 
-def read(path, cell):
-    """(Board, {ref: (face, [(cell of its lands, share)], (width, height), (x, y))}) of a board file with filled zones."""
-    path = Path(path)
-    board, root = routing.load(path, path.with_suffix(".kicad_pro")), sx.load(path)
-    stack = board.stack
-    shapes = {layer: [] for layer in stack.copper}
+def drawn(board, root):
+    """All copper of a board file: ({layer: [(net, shape)]}, [(x, y, drill, first layer, last layer)] of the plated barrels). Pads and their holes come from ``board``."""
+    shapes, index, barrels = {layer: [] for layer in board.stack.copper}, {n: i for i, n in enumerate(board.stack.copper)}, []
     for zone in sx.children(root, "zone"):
         if sx.child(zone, "keepout") is not None:
             continue
@@ -155,25 +152,34 @@ def read(path, cell):
             raise ValueError(f"unfilled zone on {sx.zone_net(zone)}")
         for fill in fills:
             layer = sx.value(sx.child(fill, "layer"))
-            shapes[layer].append(filled_contour(fill, layer, sx.zone_net(zone)))
+            shapes[layer].append((sx.zone_net(zone), filled_contour(fill, layer, sx.zone_net(zone))))
     for t in board.tracks:
-        shapes[t.layer].append(sh.LineString([t.a, t.b]).buffer(t.w / 2, 4))
-    index, holes, barrels = {n: i for i, n in enumerate(stack.copper)}, [], []
+        shapes[t.layer].append((t.net, sh.LineString([t.a, t.b]).buffer(t.w / 2, 4)))
     for v in board.vias:
         span = [index[n] for n in board.span(v)]
         barrels.append((v.x, v.y, v.drill, min(span), max(span)))
         for k in range(min(span), max(span) + 1):
-            shapes[stack.copper[k]].append(sh.Point(v.x, v.y).buffer(v.size / 2, 4))
+            shapes[board.stack.copper[k]].append((v.net, sh.Point(v.x, v.y).buffer(v.size / 2, 4)))
+    for p in board.pads:
+        for layer in board.stack.copper:
+            if p.on(layer):
+                shapes[layer].append((p.net, p.geom()))
+        if p.kind == "thru_hole":
+            barrels.append((p.x, p.y, p.drill, 0, len(board.stack.copper) - 1))
+    return shapes, barrels
+
+
+def read(path, cell):
+    """(Board, {ref: (face, [(cell of its lands, share)], (width, height), (x, y))}) of a board file with filled zones."""
+    path = Path(path)
+    board, root = routing.load(path, path.with_suffix(".kicad_pro")), sx.load(path)
+    stack, holes = board.stack, []
+    shapes, barrels = drawn(board, root)
     parts = {}
     for p in board.pads:
         land = p.geom()
-        for layer in stack.copper:
-            if p.on(layer):
-                shapes[layer].append(land)
         if p.drill:
             holes.append(sh.Point(p.x, p.y).buffer(p.drill / 2, 8))
-            if p.kind == "thru_hole":
-                barrels.append((p.x, p.y, p.drill, 0, len(stack.copper) - 1))
         parts.setdefault(p.ref, []).append((land, p.on("B.Cu") and not p.on("F.Cu")))
     x0, y0, x1, y1 = board.outline.bounds
     nx, ny = (math.ceil((b - a) / cell - 1e-6) for a, b in ((x0, x1), (y0, y1)))
@@ -183,7 +189,7 @@ def read(path, cell):
     sh.prepare(solid)
     inside, images = sh.contains_xy(solid, gx, gy), []
     for layer in stack.copper:
-        copper = sh.union_all(shapes[layer])
+        copper = sh.union_all([shape for _, shape in shapes[layer]])
         sh.prepare(copper)
         images.append((sh.contains_xy(copper, gx, gy) & inside).astype(float))
     grid = Board(images, [g[0] for g in stack.gaps], [stack.cu_t[n] for n in stack.copper], inside, cell, barrels, (x0, y0))
