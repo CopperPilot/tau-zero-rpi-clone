@@ -3,11 +3,11 @@
 Prints the table of TABLES.md 5e. Exit 1 when copper gets more than thermal.NECK_RISE hotter than the mean of the board, or a net cannot be
 calculated. Zones must be filled. Copper at 85 C.
 
-Calculated on the mesh of the voltage: each triangle makes the heat of its current, copper and via barrels conduct it, and it leaves through the
-laminate into the ground copper on the next layer above and below, where such copper lies opposite. Nothing else takes heat from a rail: not the parts,
-not the air, not the laminate sideways or without ground opposite, not other nets, not copper two layers away.
-The ground is a mesh too, all its copper and vias, with the heat of its own return current and that of every rail at once. It gives the heat off evenly
-over its area, and its mean is the temperature of the board (5d). An air film would take more where it is hotter, so this is the high side.
+Calculated on the mesh of the voltage: each triangle makes the heat of its current, copper and via barrels conduct it, and it leaves straight through
+the laminate into the first ground copper above and below it. Nothing else takes heat from a rail: not the parts, not the air, not the laminate
+sideways, not other nets.
+The ground is a mesh too, all its copper and vias, with the heat of its own return current and that of every rail at once. It passes the heat to the
+air by the highest resistance of 5b, spread over its area. Its mean is the temperature of the board (5d).
 The heat of the parts is not in it: it belongs to the temperature of the board. The resistivity is that of 85 C throughout.
 NET limits what is judged. The heat of all nets is always in the ground."""
 import hashlib
@@ -17,7 +17,7 @@ from pathlib import Path
 
 import numpy as np
 import shapely as sh
-from scipy.sparse import coo_matrix, diags
+from scipy.sparse import block_diag, coo_matrix, diags
 from scipy.sparse.csgraph import connected_components
 from scipy.sparse.linalg import splu
 from scipy.spatial import cKDTree
@@ -40,6 +40,18 @@ CONTACT_A = .4                          # one contact of J1
 WL_BUCK_A = .37                         # highest load of the buck inside the radio, C p9
 
 
+def facing(mesh, sinks):
+    """[(layer of the ground, centres, W/K of a third of each triangle, its corners)] for the triangles that have ground copper opposite."""
+    out = []
+    for layer, corners, index in mesh.elements:
+        for rate, shape, *below in sinks.get(layer, ()):
+            sh.prepare(shape)
+            centre = corners.mean(1)
+            on = sh.contains(shape, sh.points(centre))
+            out.append((below[0] if below else None, centre[on], rate * area(corners)[on] / 3, index[on]))
+    return out
+
+
 class Copper:
     """The heat model of one solved mesh. sinks {layer: [(W/(mm2 K), copper that takes the heat[, its layer])]};
     held: contacts kept at the temperature of the ground copper."""
@@ -48,14 +60,10 @@ class Copper:
         self.mesh, n, loss, link, self.sinks = mesh, mesh.size, np.zeros(mesh.size), [], []
         for (a, b, g, _), (layer, corners, index) in zip(mesh.edges, mesh.elements, strict=True):
             link.append((a, b, g, g * copper))
-            for rate, shape, *below in (sinks or {}).get(layer, ()):
-                sh.prepare(shape)
-                centre = corners.mean(1)
-                on = sh.contains(shape, sh.points(centre))
-                share = rate * area(corners)[on] / 3
-                for k in range(3):
-                    np.add.at(loss, index[on, k], share)
-                self.sinks.append((below[0] if below else None, centre[on], share, index[on]))
+        for row in facing(mesh, sinks or {}):
+            for k in range(3):
+                np.add.at(loss, row[3][:, k], row[2])
+            self.sinks.append(row)
         if mesh.barrels:
             a, b = np.array([p[:2] for p in mesh.barrels]).T
             g = np.array([p[2] for p in mesh.barrels]) * wall
@@ -78,7 +86,6 @@ class Copper:
         self.cooled = np.isin(self.island, self.island[still | (self.loss > 0)])
         self.free = self.cooled & ~still
         self.k = (diags(np.asarray(k.sum(1)).ravel()) - k).tocsr()
-        self.solver = splu((self.k + diags(self.loss)).tocsr()[self.free][:, self.free].tocsc()) if self.free.any() else None
 
     def heat(self):
         """W made at each node by the current of the last solution."""
@@ -86,23 +93,19 @@ class Copper:
         flow = self.g / RHO * (volts[self.a] - volts[self.b]) ** 2 / 2     # half of the heat of an edge to each end
         return np.bincount(self.group, np.bincount(self.a, flow, self.mesh.size) + np.bincount(self.b, flow, self.mesh.size), self.m)
 
-    def rise(self, ground=None):
-        """K of each node over the ground copper, or over the board when ground has the temperature under each sink."""
-        source = self.heat()
+    def check(self, source):
         if (np.abs(source[~self.cooled]) > 1e-15).any():
             raise ValueError("heated copper without any way out for the heat")
-        for (_, _, share, index), warm in zip(self.sinks, ground or ()):
-            for k in range(3):
-                source += np.bincount(self.group[index[:, k]], share * warm, self.m)
+
+    def rise(self):
+        """K of each node over the ground copper, all of that at one temperature."""
+        source, free = self.heat(), self.free
+        self.check(source)
         rise = np.zeros(self.m)
-        rise[self.free] = self.solver.solve(source[self.free])
-        if not self.held and abs(float(self.loss @ rise) - float(source.sum())) > 1e-6 * float(np.abs(source).sum()):
+        rise[free] = splu((self.k + diags(self.loss)).tocsr()[free][:, free].tocsc()).solve(source[free])
+        if not self.held and abs(float(self.loss @ rise) / float(source.sum()) - 1) > 1e-6:
             raise ValueError("heat balance failed")
         return rise[self.group]
-
-    def given(self, rise, ground):
-        """[(layer, places, W)] passed to the ground copper."""
-        return [(layer, centre, share * (rise[index].sum(1) - 3 * warm)) for (layer, centre, share, index), warm in zip(self.sinks, ground, strict=True)]
 
 
 def area(corners):
@@ -116,26 +119,25 @@ def heat(mesh, sinks=None, held=(), copper=COPPER, wall=WALL):
 
 
 class Ground(Copper):
-    """The ground copper: the largest connected piece. It loses its heat evenly over its area. Temperatures are over its mean."""
+    """The ground copper. Its largest connected piece takes the heat of the rails and passes it to the air, evenly per area and K."""
 
-    def __init__(self, mesh):
+    def __init__(self, mesh, to_air=thermal.BOARD_TO_AIR["high"]):
         super().__init__(mesh)
         size = np.zeros(self.m)
         for _, corners, index in mesh.elements:
             for k in range(3):
                 size += np.bincount(self.group[index[:, k]], area(corners) / 3, self.m)
-        main = self.island == np.argmax(np.bincount(self.island, size))
-        self.size, self.free = np.where(main, size, 0) / size[main].sum(), main.copy()
-        self.free[np.argmax(main)] = False      # one node as reference, the mean is taken off afterwards
-        self.solver = splu(self.k[self.free][:, self.free].tocsc())
+        self.main = self.island == np.argmax(np.bincount(self.island, size))
+        self.cooled, self.size = self.main, np.where(self.main, size, 0) / size[self.main].sum()
+        self.loss = self.size / to_air
         self.near = {}
         for layer, corners, index in mesh.elements:
-            on = main[self.group[index[:, 0]]]
+            on = self.main[self.group[index[:, 0]]]
             if on.any():
                 self.near[layer] = cKDTree(corners[on].mean(1)), index[on]
 
     def sinks_of(self, fills):
-        """The parts of the fills that belong to this piece. A loose patch of ground takes no heat."""
+        """The parts of the fills that belong to the largest piece."""
         out = {}
         for layer, fill in fills.items():
             if layer in self.near:
@@ -144,50 +146,77 @@ class Ground(Copper):
                     out[layer] = sh.union_all(parts[hit])
         return out
 
-    def rise(self, given=()):
-        """K of each node over the mean, with the heat [(layer, places, W)] of the rails and the ground's own."""
-        source = np.where(self.size > 0, self.heat(), 0)
-        for layer, places, watts in given:
-            tree, index = self.near[layer]
-            index = index[tree.query(places)[1]]
-            for k in range(3):
-                source += np.bincount(self.group[index[:, k]], watts / 3, self.m)
-        self.total = float(source.sum())
-        source -= self.total * self.size
-        rise = np.zeros(self.m)
+
+    def across(self, sinks, stack):
+        """Lets the ground layers pass heat to each other through the laminate, each pair counted once."""
+        down = {a: [row for row in rows if stack.index(row[2]) > stack.index(a)] for a, rows in sinks.items()}
+        self.sinks = []
+        for layer, places, share, index in facing(self.mesh, down):
+            on = self.main[self.group[index]].all(1)
+            self.sinks.append((layer, places[on], share[on], index[on]))
+
+
+class Together:
+    """The ground and all rails in one system, so that a rail warms the ground and through it every other rail."""
+
+    def __init__(self, ground, rails):
+        self.ground, self.rails, self.start, n, link = ground, rails, {}, ground.m, []
+        for name, rail in {None: ground, **rails}.items():
+            self.start[name] = 0 if name is None else n
+            n += 0 if name is None else rail.m
+            for layer, places, share, index in rail.sinks:
+                tree, below = ground.near[layer]
+                below = ground.group[below[tree.query(places)[1]]] if len(places) else np.zeros((0, 3), int)
+                link += [(self.start[name] + rail.group[index[:, i]], below[:, j], share / 3) for i in range(3) for j in range(3)]
+        a, b, g = (np.concatenate(x) for x in zip(*link)) if link else (np.zeros(0, int), np.zeros(0, int), np.zeros(0))
+        across = coo_matrix((g, (a, b)), shape=(n, n)).tocsr()
+        across = across + across.T
+        out = np.concatenate([ground.loss, np.zeros(n - ground.m)])
+        k = (block_diag([ground.k, *(r.k for r in rails.values())]) + diags(np.asarray(across.sum(1)).ravel() + out) - across).tocsr()
+        self.free = np.concatenate([ground.main, *(r.cooled for r in rails.values())])
+        self.solver = splu(k[self.free][:, self.free].tocsc(), permc_spec="MMD_AT_PLUS_A", diag_pivot_thresh=0., options={"SymmetricMode": True})
+        self.k, self.n = k, n
+
+    def rise(self, names):
+        """(ground, {name: rail}), K of each node over the mean of the ground, with the heat of the last solution of the ground and of these rails."""
+        source = np.zeros(self.n)
+        for name, part in {None: self.ground, **{n: self.rails[n] for n in names}}.items():
+            watts = part.heat()
+            if name is None:
+                watts = np.where(part.main, watts, 0)
+            else:
+                part.check(watts)
+            source[self.start[name]:][:part.m] = watts
+        rise = np.zeros(self.n)
         rise[self.free] = self.solver.solve(source[self.free])
-        rise -= rise @ self.size
-        return np.where(self.size > 0, rise, 0)[self.group]
+        if np.abs(self.k @ rise - source).max() > 1e-6 * np.abs(source).sum():
+            raise ValueError("heat balance failed")
+        rise[self.free] -= rise[:self.ground.m] @ self.ground.size
+        return rise[:self.ground.m][self.ground.group], {n: rise[self.start[n]:][:self.rails[n].m][self.rails[n].group] for n in names}
 
-    def under(self, rise, rail):
-        """Temperature of the ground at each sink of a rail."""
-        out = []
-        for layer, places, _, _ in rail.sinks:
-            tree, index = self.near[layer]
-            out.append(rise[index[tree.query(places)[1]]].mean(1))
-        return out
-
-
-def together(ground, rails, tolerance=.01, most=60):
-    """(rise of the ground, {name: rise of each rail}, {name: ground under each sink}) with the heat passed back and forth until nothing moves."""
-    warm, last = {n: [np.zeros(len(s[1])) for s in r.sinks] for n, r in rails.items()}, None
-    for _ in range(most):
-        rise = {n: r.rise(warm[n]) for n, r in rails.items()}
-        base = ground.rise([row for n, r in rails.items() for row in r.given(rise[n], warm[n])])
-        warm = {n: ground.under(base, r) for n, r in rails.items()}
-        if last is not None and np.abs(base - last).max() < tolerance:
-            return base, {n: r.rise(warm[n]) for n, r in rails.items()}, warm
-        last = base
-    raise ValueError("temperature of the ground does not settle")
+    def under(self, base, name, at):
+        """K of the ground next to a place of a rail."""
+        best = min(((np.hypot(*(places - at).T).min(), layer, places) for layer, places, *_ in self.rails[name].sinks if len(places)), key=lambda x: x[0])
+        tree, index = self.ground.near[best[1]]
+        return float(base[index[tree.query(at)[1]]].mean())
 
 
 def ground(board, root=None, fills=None):
-    """Ground copper next to each layer, and what one mm2 of laminate passes to it in W/K."""
+    """{layer: [(W/K that one mm2 of laminate passes, ground copper, its layer)]}: the first ground above and the first below each spot."""
     fills, stack = filled_planes(sx.load(board.path) if root is None else root, "GND") if fills is None else fills, board.stack.copper
-    gaps = [board.stack.gaps[i][0] for i in range(len(stack) - 1)]
-    sinks = {}
+    gaps, sinks = [board.stack.gaps[i][0] for i in range(len(stack) - 1)], {}
     for i, layer in enumerate(stack):
-        sinks[layer] = [(FR4 / gaps[min(i, j)], fills[stack[j]], stack[j]) for j in (i - 1, i + 1) if 0 <= j < len(stack) and stack[j] in fills]
+        sinks[layer] = []
+        for way in (range(i - 1, -1, -1), range(i + 1, len(stack))):
+            thick, seen = 0., None
+            for j in way:
+                thick += gaps[min(j, j + 1 if j < i else j - 1)]
+                if stack[j] not in fills:
+                    continue
+                new = fills[stack[j]] if seen is None else sh.difference(fills[stack[j]], seen)
+                seen = fills[stack[j]] if seen is None else sh.union(seen, fills[stack[j]])
+                if not new.is_empty:
+                    sinks[layer].append((FR4 / thick, new, stack[j]))
     return sinks
 
 
@@ -263,6 +292,7 @@ def main(path, only, loads=None):
     nets = list(dict.fromkeys(n for rows in loads.values() for n in rows))
     earth = Ground(dc_drop.extract(board, "GND", GROUND_PITCH, root=root))
     sinks = ground(board, root, earth.sinks_of(filled_planes(root, "GND")))
+    earth.across(sinks, board.stack.copper)
 
     def solve(model, currents):
         """Largest drop and heat of the net. Leaves the solution in the mesh."""
@@ -277,35 +307,32 @@ def main(path, only, loads=None):
             meshes[net] = earth if net == "GND" else Copper(dc_drop.extract(board, net, PITCH, root=root), sinks)
         except Exception as e:      # a net that cannot be calculated must fail, not vanish
             bad[net] = str(e)[:120]
-    for name, rows in loads.items():
-        drop, live = {}, {}
-        for net, currents in rows.items():
-            if net in bad:
-                continue
-            try:
-                drop[net] = solve(meshes[net], currents)
-                if net != "GND":
-                    meshes[net].rise()
-                live[net] = meshes[net]
-            except Exception as e:
-                bad[net] = str(e)[:120]
-        if "GND" in bad:
-            break
-        base, rise, warm = together(earth, {n: m for n, m in live.items() if n != "GND"})
-        for net in live:
-            k, layer, at = hottest(meshes[net].mesh, base if net == "GND" else rise[net])
-            if net not in top or not k <= top[net][0]:
-                under = 0.
-                if net != "GND":        # the ground next to the hottest copper
-                    under = max((float(w[np.argmin(((s[1] - at) ** 2).sum(1))]) for s, w in zip(meshes[net].sinks, warm[net]) if len(w)), default=0.)
-                top[net] = k, layer, at, under, name, -min(rows[net].values()), *drop[net]
+    if "GND" not in bad:
+        board_heat = Together(earth, {n: m for n, m in meshes.items() if n != "GND"})
+        for name, rows in loads.items():
+            drop = {}
+            for net, currents in rows.items():
+                if net in meshes:
+                    try:
+                        drop[net] = solve(meshes[net], currents)
+                        meshes[net].check(meshes[net].heat())
+                    except Exception as e:
+                        bad[net] = str(e)[:120]
+            if "GND" not in drop:
+                break
+            base, rise = board_heat.rise([n for n in drop if n != "GND" and n not in bad])
+            for net, hot in {"GND": base, **rise}.items():
+                k, layer, at = hottest(meshes[net].mesh, hot)
+                if net not in top or not k <= top[net][0]:
+                    under = k if net == "GND" else board_heat.under(base, net, at)
+                    top[net] = k, layer, at, under, name, -min(rows[net].values()), *drop[net]
     print("| Net | Worst case | Current | Drop, whole net | Highest rise, calculated | Of it the ground | Where | Heat in the net |\n|---|---|---|---|---|---|---|---|")
     shown = [n for n in nets if not only or short(n) in only]
     for net in sorted((n for n in shown if n in top), key=lambda n: -top[n][0]):
         k, layer, at, under, name, amps, whole, watts = top[net]
         if not k <= thermal.NECK_RISE:
             bad.setdefault(net, f"{k:.1f} K at {layer} ({at[0]}, {at[1]})")
-        print(f"| {short(net)} | {name} | {amps:.2f} A | {whole:.1f} mV | {k:.2f} K | {'all' if net == 'GND' else f'{under:.1f} K'} | "
+        print(f"| {short(net)} | {name} | {amps:.2f} A | {whole:.1f} mV | {k:.2f} K | {under:.1f} K | "
               f"{layer.removesuffix('.Cu')} at ({at[0]}, {at[1]}) | {watts:.0f} mW |")
     # A net without a result fails also when it was not asked for: its heat is missing in the ground
     said = [f"{short(n)}: {why}" for n, why in bad.items() if n in shown or n not in top] + [f"{n}: no such net" for n in set(only) - {short(n) for n in nets}]

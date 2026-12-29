@@ -1,7 +1,9 @@
 """The one place with the rule for JLCPCB's placement angles. tools/review_package.py writes the CPL with it, tools/jlc_preview.py checks it.
 
 JLCPCB publishes no rule for the bottom. This one was read from its assembly preview of 29 Dec 2026, for one board each of layouts M and D:
-pin 1 of the marked parts lay on its land. docs/STATE.md, 29 Dec, names the pictures and the parts whose pin 1 the pictures do not show.
+pin 1 of the marked parts lay on its land. docs/STATE.md, 29 Dec, names the pictures.
+The pictures do not show pin 1 of DP40, HDMI1, ED20-27 and TF1. For these, TF1 as C114218, our pads were laid on the footprint in JLCPCB's own part library:
+the rule fits, and no other angle does. Table: docs/fab/jlc-orientation.md.
 
 K is the angle of the pipeline's export: KiCad's, or the one that lays the supplier's pads of rea/tau-zero-rpi-clone.jlc-pads.json on ours.
 """

@@ -388,27 +388,39 @@ SoC power that holds a limit: 70 C 0.76 W / 0.32 W (25 / 40 C air), 105 C 1.77 W
 Stays an assumption until R9: SYS current (BRINGUP.md 11.3), power of the DRAM interface and of the rest of the board. The conditions that come out above 105 C at the SoC or 95 C at the DRAM go into the list in README, "Heat".
 
 ### 5e. Narrow power copper
-**OPEN until the routed release board is calculated.** Limit: supply copper at most **10 K** hotter than the board around it. The coordinator's own choice, no source.
+**OPEN until the routed release board is calculated.** Limit: supply copper at most **10 K** hotter than the board around it, taken as the mean of its ground copper. The coordinator's own choice, no source.
 
-Layout D, base_d17 (md5 19909486), **an unrouted base, not the release board**. Calculated, not measured.
+Every net of over 8 K, of 22: the supply nets, the ground, and the nodes between each converter and its coil. Layouts in progress, **not the release board**. Calculated, not measured. D: d68_1_e71 (md5 5d2fd909). M: b24 (md5 88818ba6). base_d20 (md5 d9ed0042) has the same LX1 and LX2 as d68_1_e71: 75.5 and 29.1 K, +5V 11.8 K at In4 (133.2, 98.6); its +1V8 is not joined yet, so it is not calculated.
 
-| Rail | Current | Drop, whole rail | Rise if only the ends cooled it | Highest rise, calculated | Where | Heat in the rail |
+| Layout | Net | Current | Drop, whole net | Highest rise, calculated | Of it the ground | Where |
 |---|---|---|---|---|---|---|
-| +0V9_VDD_SYS | 1.10 A | 13.2 mV | 2.5 K | 1.15 K | In4 at (136.6, 103.5) | 14 mW |
-| +0V9_VDD_CPU | 1.65 A | 39.9 mV | 22.1 K | 3.19 K | In4 at (125.8, 100.1) | 65 mW |
-| +5V | 2.21 A | 41.2 mV | 23.5 K | 12.30 K | In4 at (133.8, 99.8) | 75 mW |
-| TYPEC1_VBUS | 2.21 A | 6.6 mV | 0.6 K | 1.89 K | F at (129.3, 96.0) | 15 mW |
+| D | LX2 of U2, U2.19 to LP2 | 1.65 A | 52.9 mV | 79.76 K | 9.7 K | In4 at (132.5, 100.6) |
+| D | LX1 of U2, U2.18 to LP1 | 1.11 A | 20.2 mV | 30.99 K | 7.4 K | In1 at (132.2, 100.5) |
+| D | +5V | 2.30 A | 37.2 mV | 16.63 K | 8.9 K | In4 at (133.8, 99.9) |
+| D | GND | 0.40 A | 7.4 mV | 11.54 K | 11.5 K | In1 at (132.6, 100.2) |
+| D | +0V9_VDD_CPU | 1.65 A | 44.4 mV | 11.40 K | 7.5 K | In4 at (125.8, 99.9) |
+| D | TYPEC1_VBUS | 2.30 A | 6.8 mV | 10.90 K | 6.5 K | F at (133.4, 92.9) |
+| D | +0V9_VDD_SYS | 1.10 A | 14.9 mV | 10.18 K | 10.7 K | In4 at (131.2, 99.4) |
+| D | +3V3_VCC_IO | 0.06 A | 9.1 mV | 10.06 K | 10.7 K | B at (128.4, 99.7) |
+| D | +3V3 | 0.74 A | 37.1 mV | 8.97 K | 5.3 K | In2 at (131.2, 92.3) |
+| D | +1V8 | 0.05 A | 3.5 mV | 8.71 K | 10.2 K | F at (130.4, 99.6) |
+| M | LX2 of U2, U2.19 to LP2 | 1.65 A | 5.5 mV | 15.47 K | 2.6 K | F at (151.6, 92.4) |
+| M | LX3 of U2, U2.3 to LP3 | 0.71 A | 7.6 mV | 9.52 K | 2.6 K | F at (150.0, 91.3) |
+| M | LX1 of U2, U2.18 to LP1 | 1.11 A | 7.4 mV | 9.09 K | 2.6 K | F at (151.6, 92.8) |
 
-- **+5V is over the limit: 12.3 K** (10.5 K with 0.3 W/(m K)). The place is the In4 track at U2 from (133.47, 99.25) to the via at (134.05, 99.99): **0.15 mm wide, 0.6 mm long, 0.97 A**, all of it through that one via. At 0.6 mm wide the rail comes to 7.2 K, at 0.8 mm to 6.5 K. **To be widened in the layout.** base_d18 has the same place and value.
-- **How:** `tools/rescope/necks.py` solves the heat on the mesh of the voltage. Each triangle makes the heat of its own current; copper and via barrels conduct it; it leaves through the laminate into the ground copper on the next layer, only where such copper lies opposite. Copper at 85 C, k = 2.23e-8 x 358 K / rho = 369 W/(m K).
+- **LX2 on D is far over the limit: 79.8 K.** 1.65 A flow through an In4 track of **0.22 to 0.42 mm, 7 mm long**, 0.0152 mm thick, 0.6 mm from the ground, and through **one via** at U2.19. LX1 is built the same way. The two make 109 mW next to U2. That warms the ground there and so every net around it: VDD_SYS, +1V8 and +3V3_VCC_IO are only warm neighbours. Trial on the same board, clearances not checked: LX2 0.8 mm and LX1 0.6 mm wide give 28 and 20 K; 1.2 and 0.8 mm with three vias at U2 give 12 and 11 K. **On M both run on F.Cu, twice as thick and without a via: that is the way to build them.**
+- **+5V on D is over the limit by itself:** the place at U2 is the same as before. 14.5 K stay with cool switch nodes, so it has to be widened too.
+- **LX2 on M is over the limit: 15.5 K**, at the land U2.19 and the 0.15 to 0.2 mm tracks that leave it. With the pin taken as soldered over its whole land 11.8 K. A pour that takes the full width of the land and starts at the land closes it.
+- **How:** `tools/rescope/necks.py` solves the heat on the mesh of the voltage. Each triangle makes the heat of its own current; copper and via barrels conduct it; it leaves straight through the laminate into the first ground copper above and below, only where such copper lies opposite. Copper at 85 C, k = 2.23e-8 x 358 K / rho = 369 W/(m K).
+- **The ground is solved with it:** all its copper and vias, warmed by every rail at once and by its own return current. It passes the heat to the air by the highest resistance of 5b, 29 C/W for the board, spread evenly. The mean of the ground is the temperature of the board. With only the four rails over 1 A of base_d17 and 10 W/(m2 K) on both faces the ground at the +5V neck is 2.9 K warm; a separate model of the reviewer gives 1.8 to 3.3 K.
+- **Load cases:** 21. All loads with J1 and the header empty; 0.52 A on J1, on the header and half on each; the whole budget at 4.845, 5.0 and 5.1 V, on the 5 V pins and on the 3.3 V pins; 0.17 A at each 3.3 V pin alone; 0.52 A at one 5 V pin of the header, 0.4 A at one contact of J1. The table has the worst for each net.
+- **Switch nodes:** effective current of load and ripple: PMIC 3 MHz (X p11, typical), U3 1 MHz, coils 30 % under their value. For U8 the peak of L3 as if it flowed all the time, 1.35 A. LW1 at 0.37 A (C p9).
 - **Laminate:** JLC06161H-1080A as in the board file: 0.0764 mm between F.Cu and In1 and between In4 and B.Cu, 0.6 mm between In1 and In2 and between In3 and In4, 0.0918 mm between In2 and In3. FR-4 at 0.23 W/(m K) ([TI SNVA419C](https://www.ti.com/lit/an/snva419c/snva419c.pdf) PDF p4), the lower of two values found; [TI SNVA183B](https://www.ti.com/lit/an/snva183b/snva183b.pdf) p8 uses 0.3. JLC gives none for this laminate.
-- **Left out, makes the result too high:** heat through the parts, the air and the laminate sideways, into other nets and into copper two layers away. The contact spots of pads and vias pass no heat to the ground.
-- **Left out, makes the result too low:** the ground copper is taken at the temperature of the board around it (5d), but it is warmer under a hot rail. Own estimate for the 75 mW of +5V in two ground planes: 0.7 K if spread over a radius of 15 mm, 2.4 K if all of it came from 3 mm. The resistivity stays that of 85 C: 0.3 % more heat per K.
-- **Checked** in `tools/test_thermal_6l.py`: a cooled strip with a closed solution, no loss gives back the column "only the ends", a 1 x 25 mm neck beside a denser spot. With half the mesh size the four rails change by at most 1.8 % (+5V 12.4 K).
-- **"Rise if only the ends cooled it"** is the earlier bound: sqrt(T0^2 + V^2 / (4 L)) - T0 with T0 = 358 K and L = 2.44e-8 V^2/K^2, Kohlrausch's equation with the law of Wiedemann and Franz (Falcon, Castaing, Creyssels, [arXiv cond-mat/0311453v2](https://arxiv.org/abs/cond-mat/0311453), eq. 3 to 5, which cites Holm). It holds the source and the loads at 85 C. The calculation does not, so a short rail with little ground opposite can come out higher, as TYPEC1_VBUS does.
+- **Left out, makes the result too high:** heat through the parts, from the rails into the air, through the laminate sideways and into other nets. The contact spots of pads and vias pass no heat to the ground.
+- **Left out, makes the result too low:** the heat of the parts themselves. It belongs to the temperature of the board (5d), but near U1, U2 and U3 the board is warmer than its mean. The pulses between an input capacitor and the pin of its converter: only the mean input current is counted. The resistivity stays that of 85 C, 0.4 % more heat per K: LX2 on D is in truth hotter.
+- **Checked** in `tools/test_thermal_6l.py`: a cooled strip and a ground strip heated at one end, both with a closed solution; no loss gives back the bound for cooled ends only (Kohlrausch with Wiedemann and Franz: Falcon, Castaing, Creyssels, [arXiv cond-mat/0311453v2](https://arxiv.org/abs/cond-mat/0311453), eq. 3 to 5); a 1 x 25 mm neck beside a denser spot. Half the mesh size changed the rails of base_d17 by at most 1.8 %, twice the mesh size of the ground by 0.1 K.
 - **L of copper** is about 2.23e-8 at 0 C (quoted from Kittel, not checked in the book). IPC-2221 is not used: its curves are for a long track alone.
-- **Heat in the rail** is the sum over the loads of current times own drop.
-- **What closes it:** `python tools/rescope/necks.py BOARD.kicad_pcb` on the routed release board with its zones filled, in the environment of `tools/check_design.py`. It prints this table and the md5 of the board, for every supply net over 1 A in `rea/critical.json`, and exits 1 over 10 K, **as it does on base_d17**, or when a load is not joined. Its output replaces the table. The heat also goes into the 2-D copper model of 5d.
+- **What closes it:** `python tools/rescope/necks.py BOARD.kicad_pcb` on the routed release board with its zones filled, in the environment of `tools/check_design.py`, 3 minutes. It prints this table for every net and the md5 of the board, and exits 1 over 10 K, **as it does on both layouts today**, or when a load is not joined. Its output replaces the table. The heat also goes into the 2-D copper model of 5d.
 
 ## 6. Antenna and AP6212
 Fitted: ANT1 Johanson 2450AT07A0100001T, 1.0 x 0.5 x 0.37 mm. Path: UW1.2 -> RF_LINE -> R10 0R -> ANT1.1/.4; ANT1.2/.3 GND.
