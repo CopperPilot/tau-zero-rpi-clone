@@ -75,11 +75,11 @@ A board that needs this touch does not pass 11.18. It can still be used: the own
 
 Idle current with SPL not running should be a few tens of mA. A hot AXP313A, U6 or U3 is a stop.
 
-**Scope VDD_CPU and VDD_SYS**, because X-Powers publishes no largest output capacitance and VDD_CPU has 52 uF and VDD_SYS 78 uF nominal (C53 and C54 included). AC coupling off, 20 MHz bandwidth, ground spring, at C53 and C54:
+**Scope VDD_CPU and VDD_SYS**, because X-Powers publishes no largest output capacitance and VDD_CPU has 52 uF and VDD_SYS 78 uF nominal (C53 and C54 included). AC coupling off, 20 MHz bandwidth, ground spring, at the largest capacitor of each rail next to the SoC (C54 for VDD_SYS; C53 or CP7 for VDD_CPU, see the placement):
 
 | When | Look for | Stop |
 |---|---|---|
-| Plug-in, at the factory voltage | One smooth rise. No restart, no steps back, no ringing that stays | The rail starts again and again: the PMIC sees an overload. Take C53 or C54 off and repeat. With limits for VDD_SYS: 11.12 |
+| Plug-in, at the factory voltage | One smooth rise. No restart, no steps back, no ringing that stays | The rail starts again and again: the PMIC sees an overload. Take the largest capacitor next to the SoC off and repeat, never the one at LP1 or LP2. With limits for VDD_SYS: 11.12 |
 | First SPL run | Overshoot when the voltage changes | VDD_CPU over 1.1 V or VDD_SYS over 0.99 V (H616 data sheet p35) |
 | Load step: under Linux start and stop four busy loops together (`for i in 1 2 3 4; do while :; do :; done & done`, then `kill $(jobs -p)`) | Dip, overshoot, and that it settles | VDD_CPU or VDD_SYS under 0.81 V, or an oscillation that does not die out |
 
@@ -340,7 +340,9 @@ For waivers 19 and 20 in `docs/WAIVERS.md`: C45 and C46 sit further from U8 than
 - **Instrument:** oscilloscope with at least 500 MHz and a 10x probe of the same bandwidth, tip and ground spring only, no ground lead, full bandwidth.
 - **Method:** tip on U8 pin 10 (input, +5V), ground spring on U8 pin 8. Then tip on pin 6 (output, +5V1). At each pin: 100 captures at power-on, and one minute with peak hold under all loads with 0.5 A on TYPEC2. Source 5.1 V.
 - **Pass:** highest peak plus the error of scope and probe at most **6.0 V**, lowest not under **-0.3 V**, at both pins.
-- **Stop:** any peak over 6.0 V or under -0.3 V. Do not run U8 under load again before the cause is mended.
+- **Load step of U8:** 20 MHz bandwidth, 10x probe, ground spring, DC coupled, at C46. Switch 0.5 A on TYPEC2 on and off 20 times, 1 s each. Pass: always **4.75 to 5.25 V**, and each step settles without an oscillation that stays.
+  Reason: C46 and C47 keep 8.4 uF of TI's 7 uF by the typical bias curve, and 5.4 to 6.4 uF at a small signal (TABLES section 2b). The 20 steps are our own choice.
+- **Stop:** any peak over 6.0 V or under -0.3 V, or +5V1 that goes on oscillating. Do not run U8 under load again before the cause is mended.
 - **Source:** TI TPS63802 data sheet SLVSEU9D, section 8.1 p5, absolute maximum of VIN and VOUT.
 
 ### 11.2 PMIC factory voltages and start order
