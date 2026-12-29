@@ -176,7 +176,7 @@ Nothing here is accepted. Boards: D `base_d24` (472bb860, refused for another re
 | **Sum, at least** | **22** | |
 
 - **It is a lower bound.** The plot is a typical curve at 1.8 V out. The sheet's circuit (figure 1) has 2 x 22 uF and 22 pF across the upper feedback resistor. **We have no such capacitor across R40**, and at 3.3 V the feedback pin sees 1.8 times less of an error. If the dip grows by that ratio it is 29 mV and the sum 35 mV.
-- **Total tolerance of U3:** the table of the sheet gives no load or line regulation. The only tolerance is VREF 0.588 to 0.612 V, +/-2 %, at 25 C without a stated load (p4). The 3.246 V at which our drop calculation starts already has all of it and the resistors, 72 mV below the nominal 3.318 V. Whether it includes the load is not said, so the 4 mV above are counted again.
+- **Total tolerance of U3:** the table of the sheet gives no load or line regulation. The only tolerance is VREF 0.588 to 0.612 V, +/-2 %, at 25 C without a stated load (p4). The 3.236 V at which our drop calculation starts already has all of it, the resistors, their temperature and the current into FB, 82 mV below the nominal 3.318 V. Whether it includes the load is not said, so the 4 mV above are counted again.
 - So the static voltage keeps 3.2 V and the short dip may not. 3.2 V is the chip's limit for its best radio figures (CYW43438), the module takes 3.0 V (AMPAK AP6212 v2.3 p6).
 - **Ways to close it without a waiver**: 2.1 mV less drop in the +3V3 copper to UW1.9 meets the 30 mV. Or R40 from 45.3k to 46.4k (E96): 3.31 V at the low end, 3.46 V at the high end by the same calculation, against 3.6 V for the module, the flash and the card. That covers the 35 mV too. Not decided; the loads on +3V3, U3's heat and the LCSC code would have to be checked first.
 
@@ -191,13 +191,15 @@ HDMI connector", without a figure. The clamp ED8 of HDMI_5V stands 7.9 mm away. 
 **On g1 the track from HDMI1.14 to ED7.4 is 26.4 mm: over the 22 mm, a fault of the layout.** It showed only after the length of D17.1 was gone, which failed first.
 So for the discharge at CEC the 22 mm prove nothing. The reviewer should judge whether ED7 may stay there.
 
-**2. DRAFT B15, not applied**
+**2. DRAFT B15, not applied, row in [WAIVERS.md](../WAIVERS.md)**
 
 | | Row | Now | Draft | Why | D | Reference |
 |---|---|---|---|---|---|---|
-| DRAFT B15 | USB port 3 (J1), longest piece of a line without ground under it, mm (`tools/test_usb_6l.py`) | 0.1 | `0.35` | The 0.1 is from the old layout (commit d397e37), no source. The board that works has more | DP 0.337, DM 0.334 | D+ **0.488**, D- **0.767** |
+| DRAFT B15 | USB port 3 (J1), longest piece of a line without ground under it, mm (`tools/test_usb_6l.py`) | 0.1 | `0.35` | The 0.1 is from the old layout (commit d397e37), no source. USB 2.0 7.1.6.2 asks for 70 to 110 ohm, measured with a 400 ps edge: 0.35 mm shifts it by under 2 ohm, see below | DP 0.337, DM 0.334 | D+ **0.488**, D- **0.767** |
 
-- **Reference:** `H616_devboard.kicad_pcb` (Kononenko), its USB pair with the same tool, F over In1 and B over In2. Its second pair, wired as UART, has 2.3 mm and does not count.
+- **Why 0.35 mm is enough:** 0.35 mm are about 2.4 ps. If the pair had twice its 90 ohm there, a 400 ps edge would come back with 0.75 x 2 x 2.4 / 400 = 0.9 %. On the screen that is 1.6 ohm,
+  against the 20 ohm of room to 70 and to 110 ohm (USB 2.0 7.1.6.2). Calculated, not measured.
+- **Not the reason, only for comparison:** `H616_devboard.kicad_pcb` (Kononenko), its USB pair with the same tool, F over In1 and B over In2. Its second pair, wired as UART, has 2.3 mm and does not count.
   We know that the board starts. **We have no proof that its USB port runs at high speed.** The guide gives no figure either.
 - **On D** both lines run on In2 at (133.0 to 133.2, 101.6 to 102.1) over a slot of about 0.32 mm in In3. In it lies the sense track of VDD_CPU to U2.1, 0.12 mm wide.
   In3 is 0.092 mm away. In1 on the other side is whole there, 0.6 mm away. USB2_DP crosses the same slot, 0.335 mm, and passes, because port 2 is held at 0.5 mm.

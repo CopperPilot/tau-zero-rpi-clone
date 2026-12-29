@@ -421,7 +421,7 @@ CLOCK = {"WL_LPO": dict(
     assumptions="First year, monotone source, no overshoot, full load at receiver, 0.18 pF/mm plus 0.45 pF/via and 1 pF "
                 "pads. The sources give no period jitter: AMPAK asks for less than 1 Hz integrated from 300 Hz to 15 kHz. "
                 "Epson gives no edge time: 100 ns is 30 pF charged through 3 V at the 1 mA of VOH2. "
-                "Low supply: 3.246 V less 0.45 V in RW22 and 0.24 V compensation peak (95 uA for 0.7 ms, Epson p5).",
+                "Low supply: 3.236 V less 0.45 V in RW22 and 0.24 V compensation peak (95 uA for 0.7 ms, Epson p5).",
     output="Y3.4", receiver="UW1.24", ground="GND",
     supplies={**dict.fromkeys(["Y3.1", "Y3.2", "Y3.3"], RADIO + "WL_LPO_VCC"), "RW22.1": "+3V3", "Y3.5": "GND", "Y3.7": "GND", "Y3.8": "GND", "Y3.9": "GND",
               "UW1.9": "+3V3", "UW1.22": "+3V3"},
