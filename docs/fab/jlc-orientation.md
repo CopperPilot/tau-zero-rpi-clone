@@ -18,7 +18,7 @@
 | D | HDMI1 | C2682170 | Top | 180 | 180 | 0.010 | 10.49 | 23 of 23 |
 | D | ED20, ED21, ED22, ED23, ED24, ED25, ED26, ED27 | C970028 | Bottom | 270 | 270 | 0.000 | 0.28 | 2 of 2 |
 
-The best angle is the one of the rule for all 22 placements. TF1 is C114218; the fallback C597971 has no footprint in the library and is **not** proven. ED20 to ED27 have two lands 0.28 mm apart in this measure, so their result rests on the pad numbers alone.
+The best angle is the one of the rule for all 22 placements. TF1 was C114218 then. It is now C49260564, DM3AT-SF-PEJM5(21), the same socket: it has no footprint in the library, and the assembly preview of 30 Dec shows no body for it, so its 90 is a strong inference and **not** proven. The same holds for C597971. ED20 to ED27 have two lands 0.28 mm apart in this measure, so their result rests on the pad numbers alone.
 
 ## Check of the method on other parts
 64 placements of 32 more parts with a direction, on both layouts, most of them with a mark that the preview shows: U1, UD1, UW1, U61, U10, U8, ED9, ED10, ED15, ED17, ED7, U2, Q2, Q4, Q5, U3, ED11, ED12, U4, U9, U5, U6, U7, D17, CP26, D1, D2, J1, Y3, XS1, YW1, ANT1. **For all of them the best angle is the one of the rule**, 0.43 mm off at most, where the library uses other pad sizes than ours. U10 (C2870458) shows by itself the extra quarter turn that the preview had shown (`BOTTOM_TURN`): M bottom K 90 fits at 0, D bottom K 0 fits at 90, 0.000 mm off, 1.66 mm at the next best.

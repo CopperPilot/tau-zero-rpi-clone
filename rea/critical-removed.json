@@ -1,5 +1,11 @@
 [
  {
+  "reason": "TF1 is ordered as C49260564, DM3AT-SF-PEJM5(21), 30 Dec 2026: the same Hirose socket with the same body under another part code. Its body has a row under the new code.",
+  "names": [
+   "assembly_body.C114218"
+  ]
+ },
+ {
   "reason": "The memory is the DDR3L K4B4G1646E. These are balls of the LPDDR4 package H9HCNNN8KUMLHR. The DDR3L supply balls have their own rows.",
   "names": [
    "bodies.C2912103.UD1.minimum_gap_mm",

@@ -7971,7 +7971,7 @@
       "sha256": "90ae91dd43965a160e7710be663d18c77dda09768d594a0db07ae18ce6d21cab",
       "basis": "engineering choice",
       "parts": {
-        "TF1": "C114218"
+        "TF1": "C49260564"
       },
       "placement_keepout": "MATING",
       "lands": {
@@ -10029,8 +10029,8 @@
     "TF1": {
       "source": "Hirose EDC-325165-00-00 rev 1, 02 Sep 2024, sheet 1, note 3 and recommended mounting side artwork. https://s3.amazonaws.com/snapeda/datasheet/DM3AT-SF-PEJM5_Hirose.pdf#page=1",
       "sha256": "90ae91dd43965a160e7710be663d18c77dda09768d594a0db07ae18ce6d21cab",
-      "lcsc": "C114218",
-      "mpn": "DM3AT-SF-PEJM5",
+      "lcsc": "C49260564",
+      "mpn": "DM3AT-SF-PEJM5(21)",
       "pins": {
         "1": {
           "name": "DAT2",
@@ -10552,7 +10552,7 @@
   },
   "package_keepouts": {
     "TF1": {
-      "lcsc": "C114218",
+      "lcsc": "C49260564",
       "source": "Hirose EDC-325165-00-00 rev 1, 02 Sep 2024, sheet 1, note 3 and recommended mounting side artwork. https://s3.amazonaws.com/snapeda/datasheet/DM3AT-SF-PEJM5_Hirose.pdf#page=1",
       "sha256": "90ae91dd43965a160e7710be663d18c77dda09768d594a0db07ae18ce6d21cab",
       "basis": "dimensions",
@@ -11496,7 +11496,7 @@
           "source": "Low: CYW43438 rev M VDDIO (AMPAK 1.7 V). High: AMPAK AP6212 v2.3 p6"
         },
         "SD": {
-          "lcsc": "C114218",
+          "lcsc": "C49260564",
           "contacts": [
             "TF1.4",
             "TF1.6"

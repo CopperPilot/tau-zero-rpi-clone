@@ -1187,13 +1187,13 @@
       "Q4"
     ]
   },
-  "C114218": {
-    "lcsc": "C114218",
+  "C49260564": {
+    "lcsc": "C49260564",
     "refs": [
       "TF1"
     ],
     "footprint": "lcsc:SD-SMD_DM3AT-SF-PEJM5",
-    "source": "EasyEDA via easyeda2kicad C114218 SD-SMD_DM3AT-SF-PEJM5.kicad_mod sha256 0c636d065991e7b9132cab871f696ce1d59cb6deb6fd18cc4d99ebf798048128",
+    "source": "EasyEDA has no drawing of C49260564 (read 29 Dec 2026). This one is of C114218, the same Hirose socket without the suffix (21): EasyEDA via easyeda2kicad C114218 SD-SMD_DM3AT-SF-PEJM5.kicad_mod sha256 0c636d065991e7b9132cab871f696ce1d59cb6deb6fd18cc4d99ebf798048128",
     "pads": {
       "14": [
         4.4,
