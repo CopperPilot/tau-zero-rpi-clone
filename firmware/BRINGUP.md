@@ -414,15 +414,16 @@ TABLES section 8 row 11. AMPAK gives no value for LW1.
 
 ### 11.9 Antenna matching and channel 13
 
-TABLES section 8 row 12. ANT1 is an Abracon AANI-CH-0070, R10 (5.1 pF) and CW28 (2.2 nH) have the maker's values **for its own board**. By calculation ours can give 4.7 dB before tuning, so expect to change them. The antenna layout is checked before the order.
+TABLES section 8 row 12. Fitted is ANT1 Abracon AANI-CH-0070 with R10 5.1 pF and CW29 2.2 nH; CW28 stays empty. The antenna layout is checked before the order.
 - **Instrument:** vector network analyser for 2.4 GHz, calibrated at the end of a thin 50 Ohm coaxial cable.
-- **DC first:** on this one board take off R10 and CW28. Board on, `iperf3` sending: at most **0.05 V** DC between R10.1 and GND. With more, the pin of the radio carries DC and CW28 shorts it: do not refit CW28 on any board, tune with R10 and CW29 only, and report it. AMPAK does not state this value; the limit is ours.
-- **As built:** on a second board, untouched, note range and `iw dev wlan0 link` signal at 3 m, to compare with later.
-- **Method:** board off, R10 removed. Cable centre to R10.2, shield to the nearest ground. Board in its final position, nothing within 30 cm. Measure S11 of the bare antenna from 2400 to 2483.5 MHz. Choose at most two parts for CW28, R10 and CW29 from this curve (Smith chart, or the function `seen` in `tools/rescope/antenna_link.py`). Fit CW29 if used. Lift R10 at R10.1, cable to its free end, measure again and add CW28 by calculation: at R10.1 itself the cable would also see the unpowered radio. Then refit R10 and CW28.
+- **Expect to tune.** Calculated before tuning, at R10.1: Abracon 4.3 dB at worst and 7.4 dB median, Johanson 8.1 dB, less if our ground shifts the antenna (TABLES section 6a). No fixed set of parts is sure to reach 6.0 dB.
+- **Parts:** Abracon AANI-CH-0070: R10 5.1 pF, CW29 2.2 nH, CW28 empty. Johanson: R10 0 Ohm, CW28 and CW29 empty.
+- **Method:** board off, in its final position, nothing within 30 cm. Remove R10 and CW29. Cable centre to R10.2, shield to the nearest ground. Measure S11 of the bare antenna, size and phase, from 2400 to 2483.5 MHz. Choose the parts from this curve (Smith chart, or `worst` in `tools/rescope/antenna_match.py`). Fit CW29. Lift R10 at R10.1, cable to its free end, and measure again. Then refit R10, and CW28 if chosen.
+- **Tuning range:** R10 a capacitor of 2.7 to 33 pF, CW29 a coil of 1.0 to 4.7 nH, CW28 empty or 0.5 to 2.2 pF. **No coil at CW28**: it would join the RF pin of the radio to GND for DC, and AMPAK does not say whether that is allowed.
 - **Pass:** return loss at least **6.0 dB** at every point from 2400 to 2480 MHz.
 - **Stop:** under 6.0 dB after tuning: no radio test and no range statement for this board.
-- **Channel 13:** the sheet covers it (2500 MHz). Note the return loss up to 2483.5 MHz. If it is under 6.0 dB, set a country without channel 13 (`iw reg set US`). `iw phy` must then show 2472 MHz as disabled.
-- **Source:** Abracon AANI-CH-0070 p2 (2400 to 2500 MHz, 7.2 dB) and p10 (matching). C p62 for the 10 pF of the chip's reference circuit.
+- **Channel 13:** note the return loss up to 2483.5 MHz, no limit. If it is under 6.0 dB, set a country without channel 13 (`iw reg set US`). `iw phy` must then show 2472 MHz as disabled.
+- **Source:** Johanson 2450AT07A0100001T p1, 2400 to 2480 MHz, p3 and p4. Abracon AANI-CH-0070 p2, p5, p6 and p10.
 
 ### 11.10 Reset delay and AVCC order
 

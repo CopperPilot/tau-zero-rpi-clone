@@ -4,10 +4,11 @@
 
 Known: the antenna (Abracon AANI-CH-0070 p2: 2400 to 2500 MHz, 50 ohm, return loss 7.2 dB at least, 2.8 dBi peak, total efficiency -1.6 dB on average) and
 the radio (AMPAK AP6212 power and sensitivity). The 7.2 dB hold behind the maker's matching of p10, 5.1 pF in series and 2.2 nH to GND at the radio side,
-which we fit as R10 and CW28. The phase is not published, so every phase at 7.2 dB is taken there, constant over the band, and the maker's two parts,
+which are taken off again. We fit the same two values as R10 and CW29, the coil at the antenna. The phase is not published, so every phase at 7.2 dB is taken there, constant over the band, and the maker's two parts,
 without loss, are calculated away to get the bare antenna. That is repeated with its resonance 3.5 % lower and higher, as our board may shift it.
 Not calculated: what our ground cut-out, the parts around and a case do to the antenna. That needs a three dimensional field solution or the
 measurement of checklist row R9.10; no field solver is installed. So no result here is a PASS of the antenna.
+The return loss of TABLES.md section 6a comes from antenna_match.py, which fits antennas to the measured curve. This tool gives feed loss and link.
 """
 import argparse
 from itertools import product
@@ -25,7 +26,8 @@ else:
 
 BAND = np.linspace(2.4e9, 2.4835e9, 12)
 GAMMA = 10 ** (-7.2 / 20)
-FITTED = (("L", 2.2), ("C", 5.1), None)     # CW28, R10, CW29: the maker's values for its own board
+MAKER = (("L", 2.2), ("C", 5.1), None)      # on the maker's board, seen from the radio
+FITTED = (None, ("C", 5.1), ("L", 2.2))     # CW28, R10, CW29. Never a coil at CW28: DC path at the radio
 SHIFTS = (0., -.035, .035)                 # assumed
 SHUNTS = [None, *(("C", v) for v in (.3, .5, .8, 1.2, 1.8, 2.7, 3.9)), *(("L", v) for v in (1.5, 2.2, 3.3, 4.7, 6.8, 10.))]
 SERIES = [None, *(("L", v) for v in (.6, 1., 1.5, 2.2, 3.3, 4.7)), *(("C", v) for v in (.8, 1.2, 1.8, 2.7, 3.9, 5.1, 6.8, 10.))]
@@ -85,7 +87,7 @@ def bare(gamma, phase, f, shift=0.):
     """Impedance of the antenna itself, when the maker's board has this reflection behind its two parts. shift moves the resonance."""
     g, w = gamma * np.exp(1j * phase), 2 * pi * f * (1 - shift)
     z = 50 * (1 + g) / (1 - g)
-    return 1 / (1 / z - 1 / (1j * w * FITTED[0][1] * 1e-9)) - 1 / (1j * w * FITTED[1][1] * 1e-12)
+    return 1 / (1 / z - 1 / (1j * w * MAKER[0][1] * 1e-9)) - 1 / (1j * w * MAKER[1][1] * 1e-12)
 
 
 def search(first, second, f, gamma=GAMMA, phases=24, shifts=SHIFTS):
@@ -97,7 +99,7 @@ def search(first, second, f, gamma=GAMMA, phases=24, shifts=SHIFTS):
         def worst(c):
             q = [seen(za, first, second, c, f, s) for s in product((-1, 0, 1), repeat=3)]
             return max(float(a.max()) for a, _ in q), min(float(b.min()) for _, b in q)
-        ranked = sorted((float(seen(za, first, second, c, f)[0].max()), i, c) for i, c in enumerate(product(SHUNTS, SERIES, SHUNTS)) if sum(p is not None for p in c) <= 2)
+        ranked = sorted((float(seen(za, first, second, c, f)[0].max()), i, c) for i, c in enumerate(product(SHUNTS, SERIES, SHUNTS)) if (c[0] is None or c[0][0] == "C") and sum(p is not None for p in c) <= 2)
         best = min((*worst(c), i, c) for i, (_, _, c) in enumerate(ranked[:12]))
         row = dict(shift=shift, phase=360 * k / phases, parts=best[3])
         for name, (g, power) in dict(fitted=worst(FITTED), zero=worst((None, None, None)), tuned=best[:2]).items():
@@ -120,7 +122,7 @@ def main():
     print("Return loss at the radio and power into the antenna, at worst over all phases and tolerances, antenna at the limit of its sheet (7.2 dB):")
     for shift in SHIFTS:
         some = [r for r in rows if r["shift"] == shift]
-        print(f"  resonance {shift:+.1%}: as fitted {low('fitted_dB', some):.1f} dB, {low('fitted_power_dB', some):.1f} dB | R10 0 ohm, CW28 empty {low('zero_dB', some):.1f} dB, "
+        print(f"  resonance {shift:+.1%}: as fitted {low('fitted_dB', some):.1f} dB, {low('fitted_power_dB', some):.1f} dB | R10 0 ohm, CW29 empty {low('zero_dB', some):.1f} dB, "
               f"{low('zero_power_dB', some):.1f} dB | two parts chosen after a measurement {low('tuned_dB', some):.1f} dB, {low('tuned_power_dB', some):.1f} dB")
     print(f"As fitted the best phase gives {max(r['fitted_dB'] for r in rows):.1f} dB. The values for our board need the measured impedance, for example:")
     for r in rows[:24:6]:

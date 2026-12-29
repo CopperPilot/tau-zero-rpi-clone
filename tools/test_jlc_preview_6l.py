@@ -16,7 +16,7 @@ PCB = jp.ROOT / "hardware/tau-zero-rpi-clone.kicad_pcb"
 def parts():
     board = jp.routing.load(PCB)
     x0, y0, *_ = board.outline.bounds
-    unfitted = {f.ref for f in kicad.load_board(PCB).footprints if f.dnp}  # CW29: not in the CPL
+    unfitted = {f.ref for f in kicad.load_board(PCB).footprints if f.dnp}  # CW28: not in the CPL
     fitted = {ref for ref in jp.pin_names(PCB.with_suffix(".kicad_sch")) if ref in board.footprints and ref not in unfitted and not ref.startswith(("H", "TP", "FID")) or ref == "HDMI1"}
     cpl = [dict(Designator=ref, Layer="Top" if board.footprints[ref][3] == "F.Cu" else "Bottom", Rotation=str(board.footprints[ref][2] % 360)) for ref in sorted(fitted & set(board.footprints))]
     return jp.directed(PCB, cpl, PCB.with_suffix(".kicad_sch")), cpl

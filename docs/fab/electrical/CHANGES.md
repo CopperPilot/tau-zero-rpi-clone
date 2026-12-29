@@ -326,7 +326,7 @@ U10 C2870458: 216, second source above. L2 C24383011: 856. LP1-LP3 C5122469: 184
 | ED12 pin 5 | stays on USB1_VBUS | - |
 
 - **Why:** the ST part has up to 3.5 pF. With 10 pF assumed in the SoC the impedance step of USB0 lasts longer than the 800 ps of USB 2.0 7.1.6.2. With 0.9 pF it is 771 ps, USB1 732 ps.
-- **Why ED11 pin 5 is open:** +5V reaches 5.36 V, the part is made for 5.0 V. Semtech allows it for the same arrangement (SRV05-4), see TABLES.md section 3.
+- **Why ED11 pin 5 is open:** +5V reaches 5.36 V, the part is made for 5.0 V. The sheet of this part does not describe it. Semtech does for a sister part of the same family (RClamp0504FA), see TABLES.md section 3 and row 26 (ED11) in WAIVERS.md.
 - **What +5V loses:** one clamp at the rail, which it does not need. Since the header and J1 run from +5V1, no contact to the outside is on +5V, only parts and TP2. From TYPEC1 a strike or a wrong supply first meets ED2 (17 V at 1 A) and U6, which cuts off at 5.52 to 5.89 V in 1.2 us. Behind U6 stand 282 uF nominal: the 2.25 uC of a 15 kV strike (150 pF) would lift them by 8 mV, by 23 mV with only 100 uF left.
 - **What USB0 loses:** the way of a strike from D+ or D- through the upper diode into the capacitors of +5V. All of it now goes through the TVS of ED11 to GND: at most 14 V at 1 A and 16 V at 3 A (Semtech p2; measured by the maker without a word on pin 5). A host on TYPEC1 can no longer feed +5V through the data lines.
 - **CPL:** JLCPCB's drawing of C117562 lies a quarter turn from ours. Bottom angle 270 - K instead of 180 - K, `jlc_angles.BOTTOM_TURN`. By geometry only: look at pin 1 of both in the next preview.
@@ -345,13 +345,13 @@ R40 and R41 stay at 45.3k and 10k. Only the calculation changes, no part and no 
 |---|---|---|
 | ANT1 | Johanson 2450AT07A0100001T (C17531353) -> Abracon AANI-CH-0070-T, same land, same pins | C50311081, stock 43 on 30 Dec |
 | R10 | 0 Ohm -> **5.1 pF** +/-0.25 pF C0G, Yageo CC0201CRNPO9BN5R1, same land | C541189, stock 12359 |
-| CW28 | empty -> **2.2 nH** +/-0.1 nH, Murata LQP03HQ2N2B02D, same land | C1329438, stock 46362 |
+| CW29 | empty -> **2.2 nH** +/-0.1 nH, Murata LQP03HQ2N2B02D, same land | C1329438, stock 46362 |
 
 - **Why:** C17531353 had no stock on 29 and 30 Dec, at JLCPCB and at LCSC.
-- **No copper changes and no pad moves.** In the layouts only the values and order codes of the three parts, and CW28 is fitted. The references stay: R10 is now a capacitor, CW28 a coil.
+- **No pad moves.** In the layouts the values and order codes of the three parts change, and CW29 is fitted. The references stay: R10 is now a capacitor, CW29 a coil. The ground strip, slit and feed patch of h11 (TABLES.md 6a) are needed with either antenna.
 - **CPL: ANT1 gets half a turn more** (`jlc_angles.HALF_TURN`). JLCPCB's footprint has the feed on the other side than that of C17531353. Seen in the assembly preview of layout D on 30 Dec: pin 1 on our pad 1.
-- **Matching is the maker's, for its own board** (p10: X3 2.2 nH at the radio, X2 5.1 pF, X1 empty). Calculated on the copper of h8 the return loss is **4.7 dB at worst, under the 6.0 dB of R9.10**, 15.2 dB at best. Two parts chosen after a measurement give at least 9.2 dB. The Johanson had 6.5 dB at worst.
-- **Clear ground is 0.5 mm less deep than Abracon asks**, 3.0 mm instead of 3.5 mm, on all six layers. More would need other copper. What it costs is not calculated.
-- **New: CW28 joins the RF pin of the radio to GND for DC.** AMPAK does not say whether the module blocks DC there; the reference circuit of the chip does. Measured first, BRINGUP.md 11.9.
+- **Matching:** the two values of the maker (p10), but the coil sits at the antenna, CW29, not at the radio. Calculated at R10.1 before tuning: **4.3 dB at worst, 7.4 dB median, against the 6.0 dB of R9.10** (`antenna_match.py`). This counts only with the strip, slit and feed patch of h11. R9.10 stays open until it is measured and tuned.
+- **Clear ground is 0.5 mm less deep than Abracon asks**, 3.0 mm instead of 3.5 mm, on all six layers. By the loop model that shifts the antenna by at most +1.9 %; at that shift 2.5 dB at worst, 5.7 median.
+- **CW28 stays empty:** a coil there would join the RF pin of the radio to GND for DC, and AMPAK does not say whether that is allowed. R10 blocks DC from CW29 and the antenna.
 - **JLCPCB's BOM check, 30 Dec:** 5 boards of layout D with the three new codes, no shortage.
 - **Better:** the sheet covers 2400 to 2500 MHz, so channel 13 is inside.

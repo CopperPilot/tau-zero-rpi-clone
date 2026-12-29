@@ -108,7 +108,7 @@ Pins of two-terminal parts are trivially numbered 1/2. Lands were compared only 
 | R15,R32,R44,R46,R48,R49,RC1,RC3,RW21 | C106224 | RC0201FR-07100KL | 100k | lcsc:R_Yageo_RC0201 | MATCH (LCSC record) | NOT VERIFIED vs maker land pattern | 827709 |  |
 | R5,R6,R19,R20,R23,R38,R39,R53,R56,RC4,RC5,RD6,RH3,RH13,RH14,RS7,RS9,RW9,RW22 | C106225 | RC0201FR-0710KL | 10k | lcsc:R_Yageo_RC0201 | MATCH (LCSC record) | NOT VERIFIED vs maker land pattern | 2347550 | R56 (100k until 29 Dec) holds EN of U10 low |
 | R33,RS4 | C106226 | RC0201FR-0710RL | 10R | lcsc:R_Yageo_RC0201 | MATCH (LCSC record) | NOT VERIFIED vs maker land pattern | 95757 |  |
-| CW28 | C1329438 | LQP03HQ2N2B02D | 2.2nH | lcsc:C_0201_0603Metric | MATCH (LCSC record) | Body 0.6 x 0.3 mm, Murata sheet | 46362 | Fitted since 30 Dec 2026. A coil, in spite of its name |
+| CW29 | C1329438 | LQP03HQ2N2B02D | 2.2nH | lcsc:C_0201_0603Metric | MATCH (LCSC record) | Body 0.6 x 0.3 mm, Murata sheet | 46362 | Fitted since 30 Dec 2026. A coil, in spite of its name |
 | R10 | C541189 | CC0201CRNPO9BN5R1 | 5.1pF | lcsc:R_Yageo_RC0201 | MATCH (LCSC record) | Body 0.6 x 0.3 mm as the resistor, Yageo CC sheet | 12359 | A capacitor since 30 Dec 2026, in spite of its name |
 | R42,RH12,RP4 | C138135 | RC0201FR-074K7L | 4.7k | lcsc:R_Yageo_RC0201 | MATCH (LCSC record) | NOT VERIFIED vs maker land pattern | 4049903 |  |
 | RP3 | C138163 | RC0201FR-07200KL | 200k | lcsc:R_Yageo_RC0201 | MATCH (LCSC record) | NOT VERIFIED vs maker land pattern | 560611 |  |
@@ -164,7 +164,7 @@ Quantity: 5 boards plus a spare allowance chosen by this audit: +20 for 0201/040
 | C2870458 | TLV76718DRVR | U10 | 1 | 7 | 216 | not read | extended | AT RISK (small single stock, listed by decision) |
 | C50311081 | AANI-CH-0070-T | ANT1 | 1 | 7 | 43 | not read | extended | WATCH (30 Dec; 40 can be ordered) |
 | C541189 | CC0201CRNPO9BN5R1 | R10 | 1 | 25 | 12359 | not read | extended | ok (30 Dec) |
-| C1329438 | LQP03HQ2N2B02D | CW28 | 1 | 25 | 46362 | not read | extended | ok (30 Dec) |
+| C1329438 | LQP03HQ2N2B02D | CW29 | 1 | 25 | 46362 | not read | extended | ok (30 Dec) |
 | C114218 | DM3AT-SF-PEJM5 | TF1 | 1 | 7 | 444 | 0 | extended | WATCH |
 | C106226 | RC0201FR-0710RL | R33, RS4 | 2 | 30 | 95757 | 0 | extended | WATCH |
 | C100162 | CR0201JH0220G | RW20 | 1 | 25 | 807 | 800 | extended | ok |
