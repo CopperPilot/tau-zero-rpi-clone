@@ -16,6 +16,7 @@ split_critical.py asks for board.critical, release.py for GATES. A finding that 
    - a hairpin "outside the ball field" of a net that has no copper outside it
    - "0 % side by side outside the ball field" of a pair of which one half has no copper there
    - inductors judged as chips, and parts without a package class: assembly.py has both, from the maker's bodies
+3. Stock at LCSC's shop when JLCPCB's assembly stock is enough: jlc_stock(), for sourcing.bom alone.
 """
 import argparse
 from functools import cached_property
@@ -40,7 +41,7 @@ else:
     import limits
 
 ROOT = Path(__file__).resolve().parents[2]
-GATES = {"board.high_speed", "board.ddr", "board.decoupling", "board.route_quality"}
+GATES = {"board.high_speed", "board.ddr", "board.decoupling", "board.route_quality", "sourcing.bom"}
 SECTION = {"[high_speed] ": "board.high_speed", "[ddr] ": "board.ddr", "[decoupling] ": "board.decoupling", "[spacing] ": "spacing", "[vendor] ": "vendor"}
 DATA, CA = "ddr.data_via_diff", "ddr.ca_via_diff"
 # (gate, message with the measured value, name of the limit). The last digit of a printed value counts against it: 10.00 mm may be 10.004
@@ -205,6 +206,20 @@ class Answers:
             if re.match(r"\d+ pairs below JLCPCB recommended spacing among \d+ packages", message):
                 return (True, "assembly.py passes: every pair of JLCPCB's table and the inductors, for which the table has no row") if good else None
         return None
+
+
+def jlc_stock(path):
+    """answers for sourcing.bom. JLCPCB assembles from its own stock, and checklist R3.04 asks for that stock, so a low count at LCSC's retail shop is
+    answered when the gate itself measured enough at JLCPCB, attrition included. path: the gate's build/rea/parts.json. Any other finding stands."""
+    parts = json.loads(Path(path).read_text()) if Path(path).is_file() else {}
+
+    def answer(_gate, _where, message):
+        found = re.fullmatch(r"(C\d+) LCSC stock (?:\d+|unverified), need \d+", message)
+        row = parts.get(found[1], {}) if found else {}
+        have, want = row.get("jlc_stock"), row.get("jlc_planned")
+        if have is not None and want and have >= max(want, row["required"]):
+            return True, f"JLCPCB has {have} for assembly, needs {want}"
+    return answer
 
 
 def left(gate, findings, answers):
