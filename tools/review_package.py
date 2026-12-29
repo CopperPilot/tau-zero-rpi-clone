@@ -359,11 +359,23 @@ def private_words():
 PATHS = re.compile(rb"(?:/home/|/Users/|/media/|/mnt/|/tmp/|/root/|[A-Z]:\\\\?(?:Users|Documents))[\w.\\/-]*|[\w.+-]+@[\w-]+\.[a-z]{2,}", re.I)
 
 
+def zip_frame(path):
+    """A zip without the packed data of its files: names, extra fields, comments and anything put between them. Packed bytes are random and
+    match an address now and then; the unpacked files are searched instead."""
+    data = bytearray(path.read_bytes())
+    with zipfile.ZipFile(path) as z:
+        for i in z.infolist():
+            head = i.header_offset
+            start = head + 30 + int.from_bytes(data[head + 26:head + 28], "little") + int.from_bytes(data[head + 28:head + 30], "little")
+            data[start:start + i.compress_size] = bytes(i.compress_size)
+    return bytes(data)
+
+
 def privacy_errors(folder, words):
     want = re.compile(rb"|".join(sorted((re.escape(w.encode()) for w in words), key=len, reverse=True)) or rb"(?!)", re.I)
     for path in sorted(p for p in folder.rglob("*") if p.is_file()):
         rel = path.relative_to(folder).as_posix()
-        texts = {rel: path.read_bytes()}
+        texts = {rel: zip_frame(path) if path.suffix == ".zip" else path.read_bytes()}
         if path.suffix == ".zip":
             with zipfile.ZipFile(path) as z:
                 texts.update({f"{rel}:{i.filename}": z.read(i) + i.comment for i in z.infolist()})
