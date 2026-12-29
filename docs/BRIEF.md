@@ -195,3 +195,26 @@ The goal and the rest of the brief stay as they are.
 5. Keep as designed: no powering the board through the 40-pin header, and our own pin order on ribbon connector J1. Orange Pi compatibility is not required. Keep the warnings and the "NOT ORANGE PI" marking.
 
 No order, cart or payment.
+
+## Owner decisions, 29 Dec
+
+Answers to the six open questions: yes to all. The goal and the rest of the brief stay as they are.
+
+1. JLC assembly terms: you may tick "I agree to the Terms and Conditions of JLCPCB assembly Service" for this board, only to reach the BOM and placement preview and the quote. You may repeat this for M, D and the release board. No cart, order or payment.
+
+2. 1.40 mm limit: it also applies to `protection.switches.U4/U5/U9.max_track_mm`. The final routed length must be within it. Record it in docs/WAIVERS.md. No other protection limit changes.
+
+3. USB dip on TYPEC2 when a device is plugged in behind an adapter (TABLES.md section 8, row 6): accepted at the size now calculated there. No circuit change.
+
+4. Two USB devices at 0.5 A each on J1 (row 13): not required. The present power budget stays.
+
+5. USB over-current limited in hardware but not reported to software (row 18): accepted.
+
+6. First-board measurements: these three move to R9 and don't block R1–R8, if each has a BRINGUP.md step with a pass or stop limit:
+   - VCC_IO and VCC_PLL start timing
+   - PMIC and U3 efficiency at full load
+   - PMIC restart after an undervoltage
+
+   The owner accepts that a bad result could cost one board ("I accept that a bad result could cost one board.").
+
+State 3, 4 and 5 as known limits in the README, in plain words, with what the user would notice. Then update the matching rows in TABLES.md and CHECKLIST.md (R4.04, R4.05, R4.06, R4.08, R4.10). These answers close only the points named here; every other check must still pass before ordering.
