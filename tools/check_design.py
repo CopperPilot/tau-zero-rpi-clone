@@ -1,4 +1,4 @@
-"""Local release gate. Run with REA Hardware v411 or newer and KiCad 10."""
+"""Local release gate. Run with REA Hardware v420 or newer and KiCad 10."""
 import argparse
 import subprocess
 import sys

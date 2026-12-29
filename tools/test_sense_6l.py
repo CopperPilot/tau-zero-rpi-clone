@@ -62,7 +62,8 @@ def test_the_pins_of_this_board_and_the_old_demand_is_gone():
     assert set(sense.SENSE) == {"U2.1", "U2.16", "U2.4"}
     for pin, (net, coil, load) in sense.SENSE.items():
         held = sense.budgets(profile, pin, net)
-        assert held and all(name.split()[1].startswith(f"{load}.") for name in held)
+        # the DRAM rail has two loads: the memory, where the feedback belongs, and the balls VCC_DRAM of the SoC (TABLES.md 1a)
+        assert {name.split()[1].split(".")[0] for name in held} == ({load, "U1"} if pin == "U2.4" else {load})
         assert f"{pin}-{coil}" not in routes and f"{pin}-{coil}" not in profile["local_routes"]
 
 

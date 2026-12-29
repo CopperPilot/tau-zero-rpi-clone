@@ -44,7 +44,7 @@ import one_thread
 ROOT = Path(__file__).resolve().parents[1]
 SLUG = "tau-zero-rpi-clone"
 PCB, SCH = f"hardware/{SLUG}.kicad_pcb", f"hardware/{SLUG}.kicad_sch"
-PIN = ("v411", "1413b4e6e2b55ada1dc682d3160268146438f42c")
+PIN = ("v420", "eca7457d4c5c29be62f4e290425da133836f9e6c")
 # Named by the checklist. check_design.AUDITS adds what it has beyond these. Each exits 0 only when it passes.
 AUDITS = ["power_screen.py", "check_pinmaps.py", "check_hdmi_lands.py hardware", "rescope/make_critical.py --check", "rescope/limits.py",
           "rescope/load_floors.py", "rescope/j1_case.py", "rescope/rail_case.py", "rescope/process_checks.py", "rescope/ddr_limits.py",
