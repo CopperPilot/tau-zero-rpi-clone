@@ -84,19 +84,19 @@ def test_lot_prices_and_failing_retail_inventory():
         availability.check([row, row])
 
 
-def test_st_dual_clamp_polarity_and_net_assignment():
+def test_usb_dual_clamp_polarity_and_net_assignment():
     data = json.loads((parts.ROOT / "rea/parts-6l.json").read_text())
     for i, ref in enumerate(("ED11", "ED12")):
         table = data["pin_tables"][ref]
-        assert (table["lcsc"], table["mpn"]) == ("C15999", "USBLC6-2P6")
+        assert (table["lcsc"], table["mpn"]) == ("C117562", "RClamp0502A")
         pins = table["pins"]
         assert pins["1"] == pins["6"] == dict(name="IO1", kind="passive", net=f"USB{i}_DM")
         assert pins["3"] == pins["4"] == dict(name="IO2", kind="passive", net=f"USB{i}_DP")
         assert pins["2"] == dict(name="GND", kind="passive", net="GND")
-        assert pins["5"]["name"] == "VBUS"
-        assert pins["5"]["net"] == ("+5V" if not i else "/Dual USB-C Power and Data, Status LEDs/USB1_VBUS")
-    drawing = data["land_patterns"]["ST USBLC6-2P6"]
-    assert drawing["parts"] == {"ED11": "C15999", "ED12": "C15999"} and drawing["bottom_refs"] == "any"
+        assert pins["5"]["name"] == "VCC"
+        assert pins["5"]["net"] == (None if not i else "/Dual USB-C Power and Data, Status LEDs/USB1_VBUS")
+    drawing = data["land_patterns"]["Semtech RClamp0502A on the ST SOT-666 land"]
+    assert drawing["parts"] == {"ED11": "C117562", "ED12": "C117562"} and drawing["bottom_refs"] == "any"
     assert drawing["lands"]["1"] == dict(at=[0.805, 0.5], size=[0.99, 0.30])
 
 

@@ -122,7 +122,30 @@ def test_the_rule_of_the_cpl():
         assert jlc_angles.drawing_angle(jlc_angles.cpl_angle(k, "Bottom", "C1"), "Bottom") == k == jlc_angles.drawing_angle(k, "Top")
 
 
-@pytest.mark.parametrize("face,code", [("Top", "C2870458"), ("bottom", "C1"), ("", "C1"), ("Bottom", ""), ("Bottom", None)])
+def test_the_quarter_turn_of_the_usb_clamps():
+    """RClamp0502A, ED11 and ED12: JLCPCB's library footprint has its pads along x, ours along y. Only one of the four CPL angles lays pad on pad."""
+    from pathlib import Path
+
+    from rea_hardware import sexpr as sx
+
+    # EasyEDA / JLCPCB library, C117562, SOT-666-6_L1.6-W1.2-P0.50-LS1.6-BL, mm, y down
+    theirs = {"1": (-.5, .749), "2": (0, .749), "3": (.5, .749), "4": (.5, -.749), "5": (0, -.749), "6": (-.5, -.749)}
+    land = sx.load(Path(jlc_angles.__file__).resolve().parents[1] / "hardware/libs/tau_zero.pretty/USBLC6-2P6_ST_SOT-666.kicad_mod")
+    ours = {sx.value(p): (sx.num(sx.child(p, "at"), 1), sx.num(sx.child(p, "at"), 2)) for p in sx.children(land, "pad")}
+
+    def off(k, cpl):
+        """Largest distance of a pad on the bottom: both drawings mirrored in y, then turned."""
+        at = lambda pads, n, angle: complex(pads[n][0], -pads[n][1]) * (-1j) ** (angle // 90)
+        return max(abs(at(ours, n, k) - at(theirs, n, int(jlc_angles.drawing_angle(cpl, "Bottom")))) for n in theirs)
+
+    assert ours.keys() == theirs.keys()
+    for k in (0, 90, 180, 270):
+        right = jlc_angles.cpl_angle(k, "Bottom", "C117562")
+        assert right == (270 - k) % 360 and off(k, right) < .06
+        assert all(off(k, other) > 1.3 for other in (0, 90, 180, 270) if other != right)
+
+
+@pytest.mark.parametrize("face,code", [("Top", "C2870458"), ("Top", "C117562"), ("bottom", "C1"), ("", "C1"), ("Bottom", ""), ("Bottom", None)])
 def test_no_angle_without_evidence(face, code):
     with pytest.raises(ValueError):
         jlc_angles.cpl_angle(0, face, code)

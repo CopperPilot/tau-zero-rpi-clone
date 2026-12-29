@@ -270,5 +270,19 @@
    "local_routes.U2.4-LP3.2.max_mm",
    "local_routes.U2.4-LP3.2.path"
   ]
+ },
+ {
+  "reason": "ED11 and ED12 are Semtech RClamp0502A (C117562) since 29 Dec 2026, on the same land: bodies.C117562.* hold the same 0.2 mm, lands.Semtech RClamp0502A * the same six lands.",
+  "names": [
+   "bodies.C15999.ED11.minimum_gap_mm",
+   "bodies.C15999.ED12.minimum_gap_mm",
+   "lands.ST USBLC6-2P6"
+  ]
+ },
+ {
+  "reason": "Pin 5 of ED11 is open since 29 Dec 2026 and no longer on +5V, so +5V has no such load to exempt.",
+  "names": [
+   "load_floor.ED11.5.not_a_load"
+  ]
  }
 ]

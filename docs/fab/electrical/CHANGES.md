@@ -167,7 +167,7 @@ New net **+5V1** from a TPS63802 buck-boost. It feeds the switches U4 (TYPEC2), 
 - **Feature loss, for the owner**: the FPC cannot supply two USB 2.0 ports at 500 mA. The 1 A allowance is replaced by one budget in watts for the TYPEC2 device, FPC and header,
   5 V and 3.3 V pins together: 2.9 W at 4.845 V at the plug, 3.2 W at 5.0 V, 3.5 W at 5.1 V. A 0.5 A device on TYPEC2 uses all of the first. The 3.3 V pins were left out before.
   Nothing on the board enforces it. Table and examples: `firmware/BRINGUP.md`, "FPC connector J1".
-- **J1 runs from U8** (28 Dec): pins 1, 12 and 23 moved from +5V to +5V1, because J1 carries the host ports USB2 and USB3 and USB asks 4.75 V of them. The table is for that step alone, without U9 and without the header. These stay on +5V: the clamp ED11 (it protects USB0 at TYPEC1), CP26 and TP2.
+- **J1 runs from U8** (28 Dec): pins 1, 12 and 23 moved from +5V to +5V1, because J1 carries the host ports USB2 and USB3 and USB asks 4.75 V of them. The table is for that step alone, without U9 and without the header. These stay on +5V: the clamp ED11 (it protects USB0 at TYPEC1; its pin 5 is open since 29 Dec, see below), CP26 and TP2.
 
 | Question | Result | Source |
 |---|---|---|
@@ -317,6 +317,20 @@ U10 C2870458: 216, second source above. L2 C24383011: 856. LP1-LP3 C5122469: 184
 - **The land changes:** from `lcsc:C_Murata_GRM033_KE14` to `lcsc:C_0201_0603Metric`, 1.10 x 0.40 mm of copper instead of 0.84 x 0.35. A layout has to be synced, not only relabelled.
 - **Total on VDD_SYS:** 78 uF nominal instead of 77. X p26 asks for at least 10 uF and gives no largest value and no soft-start time, so the start stays a measurement: BRINGUP.md 11.12. The start of the input was calculated again with 130 uF on the core rails.
 - **No 100 nF rule counted CS7:** the guide asks for none on VDD_SYS. The check of the capacitors (`board.decoupling`) treats up to 1 uF as a small part, so the same distances hold.
+
+## ED11 and ED12 from USBLC6-2P6 to RClamp0502A, 29 Dec 2026 (branch fab/esd-usb)
+| Part | Change | LCSC |
+|---|---|---|
+| ED11, ED12 | ST USBLC6-2P6 (C15999) -> Semtech RClamp0502A, SOT-666, same pinout, same land | C117562, stock 1038 on 29 Dec |
+| ED11 pin 5 | +5V -> **not connected** | - |
+| ED12 pin 5 | stays on USB1_VBUS | - |
+
+- **Why:** the ST part has up to 3.5 pF. With 10 pF assumed in the SoC the impedance step of USB0 lasts longer than the 800 ps of USB 2.0 7.1.6.2. With 0.9 pF it is 771 ps, USB1 732 ps.
+- **Why ED11 pin 5 is open:** +5V reaches 5.36 V, the part is made for 5.0 V. Semtech allows it for the same arrangement (SRV05-4), see TABLES.md section 3.
+- **What +5V loses:** one clamp at the rail, which it does not need. Since the header and J1 run from +5V1, no contact to the outside is on +5V, only parts and TP2. From TYPEC1 a strike or a wrong supply first meets ED2 (17 V at 1 A) and U6, which cuts off at 5.52 to 5.89 V in 1.2 us. Behind U6 stand 282 uF nominal: the 2.25 uC of a 15 kV strike (150 pF) would lift them by 8 mV, by 23 mV with only 100 uF left.
+- **What USB0 loses:** the way of a strike from D+ or D- through the upper diode into the capacitors of +5V. All of it now goes through the TVS of ED11 to GND: at most 14 V at 1 A and 16 V at 3 A (Semtech p2; measured by the maker without a word on pin 5). A host on TYPEC1 can no longer feed +5V through the data lines.
+- **CPL:** JLCPCB's drawing of C117562 lies a quarter turn from ours. Bottom angle 270 - K instead of 180 - K, `jlc_angles.BOTTOM_TURN`. By geometry only: look at pin 1 of both in the next preview.
+- **In the layouts:** no pad moves. Value and order code of both parts; pad 5 of ED11 loses its net, so its +5V copper has to go.
 
 ## The same +3V3 in every calculation, 29 Dec 2026 (branch fab/true-power)
 R40 and R41 stay at 45.3k and 10k. Only the calculation changes, no part and no copper.
