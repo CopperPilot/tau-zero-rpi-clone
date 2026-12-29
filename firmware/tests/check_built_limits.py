@@ -10,8 +10,10 @@ OUT_DIR is the output directory of build.sh. Needs nothing but Python. It confir
   2. in both device trees: highest CPU clock 1008 MHz, all four CPUs slow down from 70 C through a cooling map, every thermal zone shuts down at 105 C;
   3. in both device trees: the pins of the radio's SDIO port (mmc1) have the pull-ups inside U1 on for CMD and D0 to D3. The board has none (RW1 to RW5
      are gone), and D2 low when the radio starts would switch it to gSPI;
-  4. the kernel has the drivers that act on it built in;
-  5. in the machine code of the SPL: the refresh register of the DRAM controller is written once, with at most 3.9 us at the built DRAM clock.
+  4. in both device trees: the ports of the card (mmc0) and the radio (mmc1) stay at 3.3 V and at most 50 MHz. The clock in the trees is 150 MHz, but only the UHS modes
+     use more than 50, and they need a property that must not be there. The track lengths of control_paths.py rest on this;
+  5. the kernel has the drivers that act on it built in;
+  6. in the machine code of the SPL: the refresh register of the DRAM controller is written once, with at most 3.9 us at the built DRAM clock.
 It does not run the code. Whether the board really slows down in time is measured on the first board (BRINGUP.md section 11).
 Exit status 0 only if everything is confirmed.
 """
@@ -28,6 +30,7 @@ KERNEL = ("THERMAL", "THERMAL_OF", "SUN8I_THERMAL", "CPU_THERMAL", "CPU_FREQ_THE
           "THERMAL_GOV_STEP_WISE")
 NO_LIMIT = 0xffffffff
 SDIO, SDIO_PULLED = "/soc/mmc@4021000", {"PG1", "PG2", "PG3", "PG4", "PG5"}   # CMD and D0 to D3 of the AP6212. PG0 is the clock
+PORTS, SD_HZ = {"card": "/soc/mmc@4020000", "radio": SDIO}, 50000000                          # SD Physical Layer 2.00 table 6-6, High Speed
 SPL, BOOT, UBOOT, CARD = "sunxi-spl.bin", "u-boot-sunxi-with-spl.bin", "u-boot.bin", "tau-zero-sd.img"
 TREES = {"u-boot": "sun50i-h616-tau-zero.uboot.dtb", "linux": "sun50i-h616-tau-zero.linux.dtb"}
 
@@ -131,6 +134,25 @@ def pull_problems(nodes):
             yield f"mmc1, pin state {state}: no bias-pull-up on {', '.join(sorted(bare))}"
 
 
+def speed_problems(nodes):
+    """Neither SD port may be offered a UHS mode, 1.8 or 1.2 V, or a High Speed clock over 50 MHz."""
+    handle = {cells(p["phandle"])[0]: path for path, p in nodes.items() if "phandle" in p}
+    for name, path in PORTS.items():
+        port = nodes.get(path, {})
+        if not port or off(nodes, path):
+            yield f"{path} ({name}) is missing or off"
+            continue
+        # mmc-ddr-3_3v and max-frequency stay: they act on eMMC only, or are capped by the mode
+        if fast := sorted(k for k in port if k.startswith(("sd-uhs-", "mmc-hs200", "mmc-hs400")) or k.endswith(("-1_8v", "-1_2v"))):
+            yield f"{name}: {', '.join(fast)} allows more than High Speed at 3.3 V"
+        if "max-sd-hs-hz" in port and cells(port["max-sd-hs-hz"])[0] > SD_HZ:
+            yield f"{name}: High Speed at {cells(port['max-sd-hs-hz'])[0] / 1e6:.0f} MHz, wanted at most {SD_HZ / 1e6:.0f}"
+        supply = nodes.get(handle.get(cells(port["vqmmc-supply"])[0]), {}) if "vqmmc-supply" in port else None
+        fixed = supply is not None and all(cells(supply.get(f"regulator-{end}-microvolt", b"\0" * 4))[0] == 3300000 for end in ("min", "max"))
+        if supply is not None and not fixed or supply is None and "no-1-8-v" not in port:
+            yield f"{name}: its lines are not tied to 3.3 V, by no-1-8-v or a fixed vqmmc-supply"
+
+
 # ---------------------------------------------------------------- machine code
 def writes(code, address):
     """Values of all 32-bit stores to a fixed address, None for one that is not a constant. Follows constants in straight-line AArch64 code: MOVZ,
@@ -210,11 +232,11 @@ def problems(out, sums):
     for label, name in TREES.items():
         try:
             nodes = tree(data[name])
-            bad = [*tree_problems(nodes), *pull_problems(nodes)]
+            bad = [*tree_problems(nodes), *pull_problems(nodes), *speed_problems(nodes)]
         except (ValueError, KeyError, IndexError, struct.error) as exc:
             bad = [f"cannot be read: {exc}"]
         if not bad:
-            print(f"{name}: CPU at most 1008 MHz, slows down from 70 C, off at 105 C. SDIO pull-ups of PG1 to PG5 on")
+            print(f"{name}: CPU at most 1008 MHz, slows down from 70 C, off at 105 C. SDIO pull-ups of PG1 to PG5 on. Card and radio at most 50 MHz, 3.3 V")
         yield from (f"{label} device tree: {b}" for b in bad)
     kernel = config(data["linux.config"].decode())
     if lost := [k for k in KERNEL if kernel.get(f"CONFIG_{k}") != "y"]:

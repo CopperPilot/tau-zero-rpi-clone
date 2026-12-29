@@ -5,7 +5,7 @@ Until 29 December 2026 `tools/rescope/control_paths.py` held 109 lengths of the 
 
 What did not change: both ends of every branch must be joined on refilled copper, all named contacts too, and the paths still end on the front face at the header.
 What is new: **the capacitance of all copper on a net**, stubs included. The old check looked at each branch alone.
-New after the review of 29 December: **all track of a net together** has a limit as well (`track_totals`): 50.8 mm on a clocked net, the leg's own limit on a net with two contacts, 95 mm on the rest. The review put stubs of 60, 100 and 300 mm on five nets and the capacitance found none of them; they are tests now. New too: SDIO lines against their clock, and 15 legs of header and J1 signals that no list had (`unlisted` finds the next one).
+New after the review of 29 December: **all track of a net together** has a limit as well (`track_totals`): 50.8 mm on a clocked net, the leg's own limit on a net with two contacts, 95 mm on the rest. The review put stubs of 60, 100 and 300 mm on five nets and the capacitance found none of them; they are tests now. New too: SDIO and SD lines against their clock, and 15 legs of header and J1 signals that no list had (`unlisted` finds the next one).
 **Not checked, now or before: the order of the contacts on a net.** The tool holds the distance of a clamp, capacitor or resistor to its pin. That the line runs through it and not past it is looked at by hand.
 
 Measured on D `d68_1_e71` (5d2fd909, 12 nets open, with the pin swap of fab/pinswap: its header legs start at the ball the swap gives the same contact) and M `m1/work/r16a` (19 open, no pin swap). Bold = over the new limit.
@@ -33,18 +33,38 @@ Measured on D `d68_1_e71` (5d2fd909, 12 nets open, with the pin swap of fab/pins
 - **95 mm** is our own cap and no requirement of a source. It is 65 + 30 mm, two sides of the board, and stops a detour where the sources would allow far more (30 pF is 150 mm).
 - **50.8 mm** for SPI, SD and SDIO is our own cap too (2000 mil). What supports it is timing. H616 data sheet 1.0 s5.9.2.1, table 5-11, p42: clock track, data track and output delay of the card or radio together at most 20 ns at 50 MHz. The device takes 14 ns, 6 ns are left. 50.8 mm out, 50.8 mm back and 7.6 mm to the resistor take 0.8 ns. SPI: 6 ns of the flash and 0.7 ns of track stay under 12.5 ns.
 - Reference board (Kononenko H616, boots) for PMIC I2C: 36.1 and 33.5 mm, and PC5 and PC6 straps of 10.5 and 15.4 mm. The old limits were 12, 10, 3 and 3.3 mm.
-- **SDIO against its clock:** guide s2.10 asks for 50 mil (1.27 mm), without a clock rate. That stays the aim. The check allows 12.7 mm, the guide's own figure for the card (s2.9, 500 mil) on the same controller: 87 ps, a tenth of the 858 ps of input skew that table 5-11 allows at 50 MHz. The radio asks for 6 ns setup and 2 ns hold. It holds only at 50 MHz and 3.3 V: SDR50 and SDR104 stay off.
-- **The SD card has no check of this kind.** Guide s2.9 asks the same 500 mil of D0 to D3. Measured, U1 to slot against the clock through RS4: D D0 -2.0, D1 -14.1, D2 -21.3, D3 -17.0, CMD -10.6 mm; M D0 +1.1, D1 -15.2, D2 +0.4, D3 +42.4, CMD -17.5 mm. At 50 MHz the same 858 ps apply, so this is a finding against the guide and not against the timing. No limit is set here.
+- **SDIO against its clock:** guide s2.10 asks for 50 mil (1.27 mm), without a clock rate. That stays the aim. The check allows 12.7 mm, the guide's own figure for the card (s2.9, 500 mil) on the same controller: 87 ps, a tenth of the 858 ps of input skew that table 5-11 allows at 50 MHz. The radio asks for 6 ns setup and 2 ns hold. It holds only at 50 MHz and 3.3 V: SDR50 and SDR104 stay off, see below.
+- **The SD card against its clock** (review of 29 December: a missing check counts as a fail). Guide s2.9 asks for 500 mil (12.7 mm) of D0 to D3, which stays the aim. The check allows 25.4 mm, for CMD too. The clock counts from U1 through RS4 and ED10 to the slot.
 
-## SDIO against its clock (mm), new, at most 12.7
+### Timing of the card at 50 MHz, 3.3 V
 
-| Line | D | M |
-|---|---|---|
-| WL_SDIO_D1 | 1.9 | open |
-| WL_SDIO_D3 | 4.8 | **-20.1** |
-| WL_SDIO_D2 | -0.3 | **-16.7** |
-| WL_SDIO_D0 | 3.4 | -8.1 |
-| WL_SDIO_CMD | 5.6 | **-19.5** |
+Sources: SD Physical Layer v2.00 table 6-6, p125 and 126, High Speed (set-up 6 ns, hold 2 ns, output delay 14 ns, output hold 2.5 ns); H616 data sheet 1.0 tables 5-10 and 5-11, p42 (output delay typical 0.25 and at most 0.5 UI of 20 ns, output skew 0.625 ns, clock track plus data track plus card delay at most 20 ns, input skew 0.858 ns). Tracks 6.85 ps/mm.
+
+| Path | Sum | Margin without tracks | D takes | Half the margin is reached at |
+|---|---|---|---|---|
+| Write, set-up at the card | 20 - 10 - 0.625 - 6 | 3.38 ns | 0, its lines are shorter than the clock | 246 mm longer than the clock |
+| Write, hold at the card | 5 (typical) - 0.625 - 2 | 2.38 ns | 0.15 ns | 173 mm shorter. **The smallest output delay of U1 is not published**, so this row is no proof |
+| Read, whole way | 20 - 14 | 6 ns | 0.68 ns | 438 mm, clock and data track together |
+| **Read, skew between the lines** | 0.858 | 0.858 ns | 0.13 ns (19.3 mm between D0 and D2) | **62.6 mm between two lines, so 31.3 mm to either side of the clock** |
+
+The last row decides. 25.4 mm (1000 mil, our round figure below 31.3) lets two lines lie 50.8 mm or 348 ps apart and leaves 59 % of it. D's 21.3 mm is therefore supported. What the card itself adds to the skew is not in its specification as a figure; the 14 ns cover it only in the whole way.
+
+**It holds only up to 50 MHz and at 3.3 V.** `max-frequency` in both built device trees is 150 MHz, but no SD mode without a `sd-uhs-*` property runs faster than 50 MHz (Linux `sd.c`, `HIGH_SPEED_MAX_DTR`), and none is there. mmc0 has `no-1-8-v`, the lines of mmc1 hang on a fixed 3.3 V supply. `firmware/tests/check_built_limits.py` now reads this from the built trees and fails on any UHS, HS200 or 1.8 V property.
+
+## Data and CMD against the clock (mm), new
+
+| Line | Limit | D | M |
+|---|---|---|---|
+| WL_SDIO_D1 | 12.7 | 1.9 | open |
+| WL_SDIO_D3 | 12.7 | 4.8 | **-20.1** |
+| WL_SDIO_D2 | 12.7 | -0.3 | **-16.7** |
+| WL_SDIO_D0 | 12.7 | 3.4 | -8.1 |
+| WL_SDIO_CMD | 12.7 | 5.6 | **-19.5** |
+| SDC0_D0 | 25.4 | -2.0 | 1.1 |
+| SDC0_D1 | 25.4 | -14.1 | -15.2 |
+| SDC0_D2 | 25.4 | -21.3 | 0.4 |
+| SDC0_D3 | 25.4 | -17.0 | **42.4** |
+| SDC0_CMD | 25.4 | -10.7 | -17.5 |
 
 ## Changed branches (mm)
 
@@ -285,5 +305,6 @@ Not accepted. Numbers are given when they are accepted.
 | DRAFT C4 | U1 to the series resistor of the SDIO clock (`control_paths.SERIES_MM`) | 3 mm | 7.62 mm | Guide s2.9: 300 mil | D 4.6, M 3.1 mm | Ringing on the clock. R33 can be changed |
 | DRAFT C5 | Supply ends of four pull-ups and of WP of the flash (`control_paths.FEEDS`) | 1.2 to 21 mm of track | joined, by track or plane | 0.33 mA: 0.3 mV per ohm | joined on D | None |
 | DRAFT C6 | SDIO data and CMD against the clock (`control_paths.SDIO_OFF_MM`), H616 guide s2.10 | 1.27 mm asked by the guide, not checked and not recorded before | 12.7 mm, only at 50 MHz and 3.3 V. 1.27 mm stays the aim | Guide s2.9 (500 mil, same controller); H616 data sheet table 5-11: 858 ps of skew, 12.7 mm are 87 ps | D 5.6 mm at most. M 20.1 mm, **fails** | Wi-Fi errors. Lower the SDIO clock |
+| DRAFT C7 | SD card data and CMD against the clock (`control_paths.CARD_OFF_MM`), H616 guide s2.9 | 12.7 mm asked by the guide for D0 to D3, not checked before | 25.4 mm, only up to 50 MHz and 3.3 V. 12.7 mm stays the aim | Section "Timing of the card": half the input skew of table 5-11 is 31.3 mm to either side | D 21.3 mm at most (D2); the newer D `work/e76` 9.7 mm, inside the guide's figure, so this row can go if the final board keeps it. M 42.4 mm (D3), **fails** | Read errors. Lower the clock with `max-frequency` |
 
 ED10 to the SD slot became stricter, 25 to 8 mm, and needs no row.
