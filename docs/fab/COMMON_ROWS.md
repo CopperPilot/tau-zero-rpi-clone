@@ -210,7 +210,7 @@ So for the discharge at CEC the 22 mm prove nothing. The reviewer should judge w
 the supply via of its 3.3 V capacitors and 1.8 to 8.9 mm of copper, so the 3.46 mm are inside its range, the missing via is not. D could reach 1.11 or 0.69 mm by taking width from the pour of
 +1V35_VCC_DRAM (2.2 to about 0.9 mm, estimated). That needs the DC margins of the DRAM calculated first. **Until then the finding stands.**
 
-**4. C43: its vias are solved in the copper,** moved by 0.17 mm. Supply via 0.66 mm, GND 0.17 mm, limit 0.7. The missing local route from C43 to U1.D7 is the same matter as C12 and gets one row with it.
+**4. C43: its vias are solved in the copper,** moved by 0.17 mm. Supply via 0.66 mm, GND 0.17 mm, limit 0.7. C43 stands at L2.2 since h10 and has no route to U1.D7 to keep, see VCC_PG below.
 
 ### Length of the antenna feed: no draft
 
@@ -249,16 +249,19 @@ Straight line from the pad to the ball, as the gate measures. The same five line
 - **Feedback inputs of U2** (`tools/rescope/sense.py`): the demand for a short track from pins 1, 16 and 4 to the inductors is gone. Guide s2.11 warns of that place. New errors: open, wrong net, two joints, a joint nearer to the inductor than to a capacitor. A joint that is not at the load is a note with the voltage budgets that hold it. **D: U2.4 fails**, it sits in the pour of LP3.2, 0.68 mm from the inductor and 2.85 mm from CP15. U2.1 and U2.16 pass as notes.
 - **100 nF at VCC_PLL, U1.D12** (`control_paths.py`): CS13 within 3 mm. The guide (s1.4.1) says at the pin, the 3 mm are ours as for the others. `base_d24` 2.34 mm, passes.
 
-## VCC_PG, U1.D7: one draft for C12 and C43, 29 Dec 2026
+## VCC_PG, U1.D7: one draft for C12, 29 Dec 2026, C43 corrected 30 Dec
 
 Not applied. The limits stay as they are for every other capacitor.
 
-| | Row | Now | Draft | Measured on g1 |
+| | Row | Now | Draft | h10 |
 |---|---|---|---|---|
-| DRAFT B16a | C12, +3V3: distance of the supply pad to a via on refilled copper, mm (G board.decoupling), this part only | 0.7 | no via asked, as long as `tools/test_vcc_pg_6l.py` passes | 6.24 |
-| DRAFT B16b | C43.1 (22 uF) to U1.D7: local route, mm (`control_paths.py`) | 10 | dropped, as long as `tools/test_vcc_pg_6l.py` passes | none within 11; 24.8 in a straight line |
+| DRAFT B16 | C12, +3V3: no via at its supply pad (0.7 mm asked by G board.decoupling). Held instead: highest impedance of U1.D7 from 1 to 20 MHz, mOhm (`vcc_pg.peak_mohm`) | no such limit | `5208` | 2149 at 8.0 MHz |
 
-**Why both fail:** D7 is the only ball of U1 on +3V3 (port PG: SDIO and Bluetooth of the radio). The nearest +3V3 pour is 7.3 mm away and In4 carries VDD_SYS there. So the ball and C12 hang on 4.6 mm of 0.15 mm track, then 0.25 to 0.30 mm track.
+- **How it works once accepted:** `answers.py` calculates the impedance anew from the board and answers the finding on C12 alone. It does not when the peak is over the value, or when C12 is gone, too small, on another net or over 3 mm from the ball.
+- **C43 needs no row any more (B16b is withdrawn).** Since h10 it stands at L2.2 as the output capacitor that Silergy asks for U3; `converter_caps.py` holds it there. `control_paths.py` asked for a local route of 10 mm from C43 to D7. It asks for C12 to D7 now, at most 3 mm: that is the 100 nF of the guide at this pin.
+- **Moving C43 changed almost nothing at D7:** 2168 mOhm on h7 and h8, 2149 on h10.
+
+**Why C12 fails:** D7 is the only ball of U1 on +3V3 (port PG: SDIO and Bluetooth of the radio). The nearest +3V3 pour is 7.3 mm away and In4 carries VDD_SYS there. So the ball and C12 hang on 4.6 mm of 0.15 mm track, then 0.25 to 0.30 mm track.
 
 **What the guide asks and what holds:** H616 guide V1.0 s1.4.1 asks 100 nF at the pin. C12 stands 0.33 mm from the ball, joined by a 0.30 mm via and 0.4 mm of track, its GND via at 0.69 mm.
 

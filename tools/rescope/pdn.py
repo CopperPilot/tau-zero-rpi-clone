@@ -334,7 +334,7 @@ def balls(board, root, ground, mpn, freq=(1e6, 3e6, 1e7, 2e7, 2.5e7, 5e7, 1e8, 2
     return out
 
 
-# VCC_PG, waiver drafts B16a and B16b. C12 has no via of its own and C43 no local route, so its ball D7 is held by this instead.
+# VCC_PG, waiver draft B16. C12 has no via of its own, so its ball D7 is held by this instead.
 # Ripple: H616 guide V1.0 p9, 125 mV peak to peak, 62.5 mV one way. Load: 12 mA on average, SDIO at 3.4 V (COMMON_ROWS.md). Above 20 MHz C12 alone counts
 PG_BALL, PG_CAP, PG_MOHM, PG_HZ, PG_CAP_MM = "U1.D7", "C12", 62.5 / 12e-3, (1e6, 2e7), 3.
 

@@ -125,7 +125,7 @@ ROUTES = [
     # Clamp of the SD clock beside the slot, as those of the data lines. It was 25 mm when the clamp sat at U1
     ("ED10.1", "TF1.5", 8.),
     # Places: a clamp, capacitor or resistor belongs beside its pin, and no source gives a wider distance. These are the old values
-    ("C43.1", "U1.D7", 10.), ("J1.3", "ED15.1", 8.5), ("J1.4", "ED15.2", 8.5), ("ED17.1", "J1.18", 12.), ("TF1.7", "ED9.1", 5.),
+    ("C12.1", "U1.D7", 3.), ("J1.3", "ED15.1", 8.5), ("J1.4", "ED15.2", 8.5), ("ED17.1", "J1.18", 12.), ("TF1.7", "ED9.1", 5.),
     ("TF1.8", "ED9.2", 7.), ("TF1.1", "ED9.4", 8.), ("TF1.2", "ED9.5", 6.), ("TF1.4", "CC5.1", 2.5), ("D2.1", "TF1.11", 2.5), ("D1.2", "R4.2", 3.5),
     # The filter of the PMIC key input
     ("U2.14", "CP13.1", 19.), ("U2.14", "CP14.1", 21.5),

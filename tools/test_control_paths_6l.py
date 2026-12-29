@@ -59,7 +59,7 @@ def test_controls_survive_refill_and_have_explicit_copper_paths():
     assert report["routes"]["U1.A4-UW1.43"]["max_mm"] == OUTLINE_MM
     assert ("U1.K14", "D2.1") in pairs
     for pair, budget in [(("U1.G3", "R7.1"), OUTLINE_MM), (("D2.2", "R7.2"), OUTLINE_MM), (("U1.H4", "DP40.15"), OUTLINE_MM),
-                         (("U1.G4", "DP40.5"), OUTLINE_MM), (("RC4.2", "DP40.5"), OUTLINE_MM), (("C43.1", "U1.D7"), 10.),
+                         (("U1.G4", "DP40.5"), OUTLINE_MM), (("RC4.2", "DP40.5"), OUTLINE_MM), (("C12.1", "U1.D7"), 3.),
                          (("U1.K3", "TF1.3"), STORAGE_MM), (("U1.C7", "UW1.16"), STORAGE_MM), (("U1.A6", "R33.2"), 7.62), (("U1.A16", "CS3.1"), 8.)]:
         assert pair in pairs
         assert report["routes"]["-".join(pair)]["max_mm"] == budget
