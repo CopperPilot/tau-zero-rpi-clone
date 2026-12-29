@@ -218,3 +218,17 @@ Answers to the six open questions: yes to all. The goal and the rest of the brie
    The owner accepts that a bad result could cost one board ("I accept that a bad result could cost one board.").
 
 State 3, 4 and 5 as known limits in the README, in plain words, with what the user would notice. Then update the matching rows in TABLES.md and CHECKLIST.md (R4.04, R4.05, R4.06, R4.08, R4.10). These answers close only the points named here; every other check must still pass before ordering.
+
+### Added later on 29 Dec: automatic power-on
+
+Owner answer to the open question: yes. "Automatic power-on at plug-in" (TABLES.md section 2a) moves to R9 and doesn't block R1–R8. The goal and the rest of the brief stay as they are. Don't stop or restart routing for this.
+
+1. Test: add an R9 row and a BRINGUP.md step with your proposed limit: 20 of 20 plug-ins must start the board, without touching TP13.
+
+2. Risk: I accept that the factory setting of our AXP313A lot is unknown. If the board doesn't start by itself, I accept having to touch TP13 to GND for about 1 s at each plug-in. Keep the warnings in BRINGUP.md: no permanent strap, and never hold it for 6 s or more.
+
+3. No circuit change and no bench test of a loose chip are needed for this. Stop the paper study of a PWRON pulse circuit, if it is still running.
+
+4. README: say in plain words that starting at plug-in is expected but not yet tested, and what to do if it doesn't start.
+
+Then update the matching rows in TABLES.md and CHECKLIST.md (R4.08, R4.10). This closes only the automatic power-on point. Any other open row in R4.08 or R4.10 stays open, and every other check must still pass before ordering.
