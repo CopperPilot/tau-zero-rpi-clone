@@ -325,3 +325,13 @@ U10 C2870458: 216, second source above. L2 C24383011: 856. LP1-LP3 C5122469: 184
 - **Waiver 10 is stricter:** the lowest +5V goes from 4.634 / 4.767 / 4.900 V to 4.641 / 4.774 / 4.907 V, so a layout has 7 mV less for its copper. D uses 54.2 of 54.6 mV to U8 at 5.1 V. The allowances of `rea/critical.json` for the drop on +5V keep their old size.
 - **Start and power off are as before:** U3 follows VCC_IO through R39. +3V3 comes after VCC_IO and may outlast it when the power goes, by the charge of the same 54 uF. 22 mV do not change that.
 - **BOM:** one line more, R51 keeps the 10k C852211. In the layouts only value and order code of R40 and R41 change.
+
+## CS20, 1 nF at LRADC, 29 Dec 2026 (only with a layout that has it in place)
+| Part | Change | LCSC |
+|---|---|---|
+| CS20 | new, 1 nF 25 V X7R 0201 from LRADC (U1.L18) to GND | C272854, already on the BOM as CP13. JLC assembly stock 154940, LCSC 148700, 0.003 USD |
+
+- **Why:** the H616 hardware design guide V1.0 s1.3.2 (PDF p8) draws 1 nF at KEYADC against bouncing keys. We had none.
+- **Settling:** with the 10 % upper tolerance and 47k in the ladder on the accessory board (our assumption) a key step is within 1/4 LSB in about 0.3 ms, one clock of the ADC is 0.5 ms at the fastest rate.
+- **Place:** on D 3.33 mm from the ball, bottom side, at (146.03, 103.15), found by its layout agent. At most 5 mm from the ball, `control_paths.NEAR_OWN`. The guide gives no distance, the number is ours. GND by its own via.
+- **Nothing else changes:** no other part, no other net. The boards need a sync, and fail `control_paths.py` until they have the part.

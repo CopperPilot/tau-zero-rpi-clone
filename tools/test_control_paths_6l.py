@@ -5,7 +5,7 @@ import shutil
 from types import SimpleNamespace
 
 from rea_hardware.gates import run_gates
-from rescope.control_paths import (CONTACTS, FEEDS, MATCH, NET_PF, OUTLINE_MM, ROUTES, SIGNAL_PATHS, STORAGE_MM, capacitance,
+from rescope.control_paths import (CONTACTS, FEEDS, MATCH, NET_PF, OUTLINE_MM, QUIET_MM, ROUTES, SIGNAL_PATHS, STORAGE_MM, capacitance,
                                    clock_totals, crossed, inspect, matched, track_totals, unlisted)
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -17,8 +17,8 @@ def test_controls_survive_refill_and_have_explicit_copper_paths():
     # Five of them were supply ends of pull-ups: joined is all they need, and they are among the connections as before.
     assert len(report["routes"]) == len(ROUTES) + len(SIGNAL_PATHS) == 119
     assert len(FEEDS) == 5
-    assert sum(map(len, CONTACTS.values())) == 92
-    assert len(report["refill"]["connections"]) == 119 + 5 + 92
+    assert sum(map(len, CONTACTS.values())) == 94
+    assert len(report["refill"]["connections"]) == 119 + 5 + 94
     assert {"U1.C5-UW1.14", "U1.B7-UW1.15"} <= report["routes"].keys()
     assert {"U1.A6-R33.2", "R33.1-UW1.17", "U1.A8-UW1.13",
             "U1.C7-UW1.16", "U1.C6-UW1.18"} <= report["routes"].keys()
@@ -42,7 +42,7 @@ def test_controls_survive_refill_and_have_explicit_copper_paths():
     assert {("U2.15", "RS7.1"), ("U2.15", "RP5.1"), ("U2.15", "RP7.1"), ("RS9.1", "U2.12")} <= set(pairs)
     assert {("U8.6", "U9.B1"), ("U9.B2", "J1.1"), ("U9.B2", "J1.12"), ("U9.B2", "J1.23"), ("L2.2", "J1.9")} <= set(pairs)
     assert {("U1.A16", "SW1.1"), ("U1.B17", "SW2.1"), ("U6.7", "CE1.1")} <= set(pairs)
-    for start, end, budget in [("U1.L18", "ED17.2", OUTLINE_MM), ("U1.L18", "J1.14", OUTLINE_MM),
+    for start, end, budget in [("U1.L18", "ED17.2", QUIET_MM), ("U1.L18", "J1.14", QUIET_MM), ("U1.G17", "RH6.1", OUTLINE_MM),
                                ("ED17.2", "J1.14", 11.), ("U6.1", "RE1.1", 9.)]:
         assert (start, end) in pairs
         path = report["routes"][start + "-" + end]
@@ -83,7 +83,7 @@ def copper(**tracks):
         nets = [group.get(a, {a}), group.get(b, {b})]
         both = nets[0] | nets[1]
         group.update(dict.fromkeys(both, both))
-    pins = {pin: min(both) for pin, both in group.items()}
+    pins = {pin: min(both) for pin, both in group.items()} | {"RH6.2": "HDMI_CEC"}
     net = {**{pins[p]: 1. for p in pins}, **{pins[p.replace("_", ".")]: mm for p, mm in tracks.items()}}
     return SimpleNamespace(tracks=[SimpleNamespace(net=n, a=(0., 0.), b=(mm, 0.)) for n, mm in net.items()], vias=[]), pins
 
@@ -184,7 +184,7 @@ def test_capacitors_stay_next_to_the_pin_they_serve():
     at = {f"{p.ref}.{p.num}": p for p in real}
     spots = {cap: pin for pins, caps in NEAR.values() for pin, cap in zip(pins, caps, strict=True)}
     assert set(spots) == {"CS16.1", "CS17.1", "CS18.1", "CS19.1", "C44.1", "C52.1", "CE1.1", "CW27.1",
-                          "C55.1", "C56.1", "C57.1", "CS13.1"}
+                          "C55.1", "C56.1", "C57.1", "CS13.1", "CS20.1"}
 
     def failed(places):
         named = ((p, places.get(f"{p.ref}.{p.num}")) for p in real)
@@ -255,3 +255,30 @@ def test_no_pair_joins_two_nets_and_a_pin_swap_is_an_error(monkeypatch):
     monkeypatch.setattr(cp, "ROUTES", [*ROUTES, ("U1.H3", "J1.16", OUTLINE_MM)])
     with pytest.raises(ValueError, match="1 pairs on two nets. U1.H3 is on .*, J1.16 on "):
         inspect()
+
+
+def test_lradc_and_hcec_are_held_by_capacitance_and_a_guard_length():
+    import pytest
+    from rescope import control_paths as cp
+
+    # 0.5 ms / (47k x ln 256) = 1918 pF, less 1.1 nF, 100 pF and 5.8 pF. A 100k ladder has no room beside the 1 nF within one clock
+    assert NET_PF["U1.L18"] == pytest.approx(712.7, abs=.5) and cp.lradc_pf(ohm=100e3) < 0
+    assert NET_PF["U1.G17"] == pytest.approx(72.2)
+    # HCEC ends at 95 mm. LRADC too, until its 1 nF stands within 5 mm of the ball: then 120
+    good, far = ({"1 nF at LRADC": dict(passed=ok)} for ok in (True, False))
+    assert cp.guard_mm(good) == 120 and cp.guard_mm(far) == cp.guard_mm({}) == 95 and cp.NEAR_OWN == {"1 nF at LRADC": 5.}
+    for pin, placed, limit in (("U1.L18", good, 120), ("U1.L18", far, 95), ("U1.L18", {}, 95), ("U1.G17", good, 95), ("U1.G17", far, 95)):
+        name, most = pin.replace(".", "_"), NET_PF[pin]
+        board, pins = copper(**{name: limit - .1})
+        assert not failed(track_totals(board, pins, cp.guard_mm(placed))) and not failed(capacitance(board, pins))
+        board, pins = copper(**{name: limit + .1})
+        assert failed(track_totals(board, pins, cp.guard_mm(placed))) == [pins[pin]]
+        for mm, wrong in ((most / .2 - 1, []), (most / .2 + 1, [pin])):
+            board, pins = copper(**{name: mm})
+            assert failed(capacitance(board, pins)) == wrong
+    # The line behind RH6 belongs to the same device
+    board, pins = copper(U1_G17=100.)
+    board.tracks.append(SimpleNamespace(net="HDMI_CEC", a=(0., 0.), b=(270., 0.)))
+    assert failed(capacitance(board, pins)) == ["U1.G17"]
+    assert {(a, b): mm for a, b, mm in ROUTES}["U1.G17", "RH6.1"] == OUTLINE_MM == 95 and cp.SIGNAL_PATHS["U1.L18", "J1.14"] == QUIET_MM == 120
+    assert NET_PF["DP40.5"] == 15 and {(a, b): mm for a, b, mm in ROUTES}["U1.G4", "DP40.5"] == OUTLINE_MM
