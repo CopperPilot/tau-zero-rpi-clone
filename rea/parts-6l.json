@@ -732,10 +732,10 @@
       }
     },
     "ED11": {
-      "source": "ST USBLC6-2 DS4260 Rev 7 p1 and section 2.3. https://www.st.com/resource/en/datasheet/usblc6-2.pdf",
-      "sha256": "bc30154f310cd631043214ed52571daefe04270587ec55072d49a23bd18b9068",
-      "lcsc": "C15999",
-      "mpn": "USBLC6-2P6",
+      "source": "Semtech RClamp0502A, revision 06/28/2008, p1 pin configuration (top view) and p5. https://www.lcsc.com/datasheet/C117562.pdf",
+      "sha256": "9feaac5656f8fbce66d54a24b3d41ed37ee66d65658d56034d4ba803c82a9712",
+      "lcsc": "C117562",
+      "mpn": "RClamp0502A",
       "pins": {
         "1": {
           "name": "IO1",
@@ -758,9 +758,9 @@
           "net": "USB0_DP"
         },
         "5": {
-          "name": "VBUS",
+          "name": "VCC",
           "kind": "passive",
-          "net": "+5V"
+          "net": null
         },
         "6": {
           "name": "IO1",
@@ -770,10 +770,10 @@
       }
     },
     "ED12": {
-      "source": "ST USBLC6-2 DS4260 Rev 7 p1 and section 2.3. https://www.st.com/resource/en/datasheet/usblc6-2.pdf",
-      "sha256": "bc30154f310cd631043214ed52571daefe04270587ec55072d49a23bd18b9068",
-      "lcsc": "C15999",
-      "mpn": "USBLC6-2P6",
+      "source": "Semtech RClamp0502A, revision 06/28/2008, p1 pin configuration (top view) and p5. https://www.lcsc.com/datasheet/C117562.pdf",
+      "sha256": "9feaac5656f8fbce66d54a24b3d41ed37ee66d65658d56034d4ba803c82a9712",
+      "lcsc": "C117562",
+      "mpn": "RClamp0502A",
       "pins": {
         "1": {
           "name": "IO1",
@@ -796,7 +796,7 @@
           "net": "USB1_DP"
         },
         "5": {
-          "name": "VBUS",
+          "name": "VCC",
           "kind": "passive",
           "net": "/Dual USB-C Power and Data, Status LEDs/USB1_VBUS"
         },
@@ -3486,13 +3486,13 @@
       },
       "bottom_refs": "any"
     },
-    "ST USBLC6-2P6": {
-      "source": "ST USBLC6-2 DS4260 Rev 7 p15. SOT-666 recommended land pattern rotated a quarter turn to the library axes. https://www.st.com/resource/en/datasheet/usblc6-2.pdf#page=15",
-      "sha256": "bc30154f310cd631043214ed52571daefe04270587ec55072d49a23bd18b9068",
-      "basis": "recommendation",
+    "Semtech RClamp0502A on the ST SOT-666 land": {
+      "source": "The land is ST's recommendation for SOT-666 (USBLC6-2 DS4260 Rev 7 p15), kept so that the copper stays. Semtech RClamp0502A p7 gives as a reference: 0.85 x 0.30 mm lands, pitch 0.50, gap 0.60, overall 2.30 mm. Ours: 0.99 x 0.30, 0.50, 0.62, 2.60 mm. Rows, pitch and width agree, ours is 0.15 mm longer at the toe and 0.01 mm shorter at the heel. https://www.lcsc.com/datasheet/C117562.pdf#page=7",
+      "sha256": "9feaac5656f8fbce66d54a24b3d41ed37ee66d65658d56034d4ba803c82a9712",
+      "basis": "engineering choice",
       "parts": {
-        "ED11": "C15999",
-        "ED12": "C15999"
+        "ED11": "C117562",
+        "ED12": "C117562"
       },
       "bottom_refs": "any",
       "lands": {
