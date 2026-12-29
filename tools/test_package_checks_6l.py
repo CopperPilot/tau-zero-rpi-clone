@@ -20,7 +20,7 @@ PLACES = {"C1": (120.0, -100.0, 90.0, "Top"), "C2": (121.0, -100.0, 0.0, "Bottom
 
 
 def cpl():
-    return [{"Designator": r, "Mid X": f"{x:.4f}mm", "Mid Y": f"{y:.4f}mm", "Layer": f, "Rotation": f"{a:.1f}"}
+    return [{"Designator": r, "Mid X": f"{x:.4f}mm", "Mid Y": f"{y:.4f}mm", "Layer": f, "Rotation": f"{(180 - a) % 360 if f == 'Bottom' else a:.1f}"}
             for r, (x, y, a, f) in PLACES.items() if r != "TP1"]
 
 
@@ -237,17 +237,25 @@ def test_a_mask_gate_that_measured_nothing_is_no_pass(tmp_path, monkeypatch):
         assert list(rp.mask_errors(tmp_path))
 
 
-def test_bottom_angles_follow_the_rule_of_the_record(tmp_path):
+def test_the_exported_cpl_gets_the_angles_of_the_preview(tmp_path):
     path = tmp_path / "c.csv"
-    path.write_text("Designator,Mid X,Mid Y,Layer,Rotation\nU1,1mm,1mm,Bottom,90\nUD1,1mm,1mm,Bottom,0\nU2,1mm,1mm,Top,0\n")
-    before = path.read_text()
-    for rule, want in {"180-K": ["90", "180", "0"], "K-180": ["270", "180", "0"]}.items():
-        path.write_text(before)
-        rp.bottom_rule(path, rule)
-        rows = rp.table(path)
-        assert [x["Rotation"] for x in rows] == want
-        places = {"U1": (1, 1, 90, "Bottom"), "UD1": (1, 1, 0, "Bottom"), "U2": (1, 1, 0, "Top")}
-        assert not list(rp.cpl_errors(rows, dict.fromkeys(places), places, {}, rule)) and list(rp.cpl_errors(rows, dict.fromkeys(places), places, {}))
+    head = "Designator,Mid X,Mid Y,Layer,Rotation\n"
+    path.write_text(head + "U1,1.0000mm,-1.0000mm,Bottom,90.0\nUD1,1.0000mm,-1.0000mm,Bottom,0.0\nU2,1.0000mm,-1.0000mm,Top,0.0\nU99,1.0000mm,-1.0000mm,Bottom,90.0\n")
+    raw = rp.table(path)
+    bom = [{"Designator": "U1, UD1,U2", "LCSC Part #": "C1"}, {"Designator": "U99", "LCSC Part #": "C2870458"}]  # by code, not by reference
+    rp.jlc_rule(path, bom)
+    assert path.read_text() == head + "U1,1.0000mm,-1.0000mm,Bottom,90.0\nUD1,1.0000mm,-1.0000mm,Bottom,180.0\nU2,1.0000mm,-1.0000mm,Top,0.0\nU99,1.0000mm,-1.0000mm,Bottom,0.0\n"
+    places = {r: (1, -1, a, f) for r, a, f in (("U1", 90, "Bottom"), ("UD1", 0, "Bottom"), ("U2", 0, "Top"), ("U99", 90, "Bottom"))}
+    parts = {r: ("x", "y", "C2870458" if r == "U99" else "C1") for r in places}
+    assert not list(rp.cpl_errors(rp.table(path), parts, places, {}))
+    assert [e.split(":")[0] for e in rp.cpl_errors(raw, parts, places, {})] == ["UD1", "U99"]
+    for row, change in ((bom, {"U99": "Top"}), (bom[:1], {})):  # no top angle is known for this code, and no angle without a code
+        rows = [r | dict(Layer=change.get(r["Designator"], r["Layer"])) for r in raw]
+        path.write_text(head + "".join(",".join(r.values()) + "\n" for r in rows))
+        with pytest.raises(ValueError, match="U99"):
+            rp.jlc_rule(path, row)
+        assert not path.exists()  # no CPL with a wrong angle is left behind
+    assert [e.split(":")[0] for e in rp.cpl_errors(raw[3:], {"U99": parts["U99"]}, {"U99": (1, -1, 90, "Top")}, {})] == ["U99", "U99"]
 
 
 def test_a_supplier_record_turned_by_180_degrees_is_found():

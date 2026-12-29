@@ -11,6 +11,7 @@ import tempfile
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
+import jlc_angles
 import pcbnew as k
 
 
@@ -57,7 +58,7 @@ def main():
     bom, = fab.glob("*bom.csv")
     with cpl.open() as stream:
         rows = list(csv.DictReader(stream))
-    angles = {r["Designator"]: float(r["Rotation"]) for r in rows}
+    angles = {r["Designator"]: jlc_angles.drawing_angle(float(r["Rotation"]), r["Layer"]) for r in rows}
     if len(angles) != len(rows):
         raise ValueError("Duplicate placement")
     sides = {r["Designator"]: r["Layer"] for r in rows}
