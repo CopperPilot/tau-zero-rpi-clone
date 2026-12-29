@@ -5,6 +5,7 @@ from pathlib import Path
 import pytest
 from rea_hardware import kicad, routing
 from rea_hardware.gates import GateResult, critical, mlcc, protection
+from rescope import five_volt
 from rescope.make_critical import ROOT, STEM
 
 PCB = Path(ROOT) / f"hardware/{STEM}.kicad_pcb"
@@ -26,6 +27,15 @@ def test_physical_current_path():
     # One budget per supply ball, and one per load that names its own limit.
     balls = {f"{p.ref}.{p.num}" for p in routing.load(PCB).pads if p.ref == "UD1" and p.net == "+1V35_VCC_DRAM"}
     assert {name.split()[1] for name in budgets if name.startswith("DRAM ")} == {b for b in balls if b not in ("UD1.M8",)}
+    # The balls of the SoC on the same rail have the same least voltage, H p35: 1.283 V. 1.36 V less 3 % (X p11) leaves 36 mV.
+    soc = {f"{p.ref}.{p.num}" for p in routing.load(PCB).pads if p.ref == "U1" and p.net == "+1V35_VCC_DRAM"}
+    rows = {name.split()[1]: b for name, b in budgets.items() if name.startswith("VCC_DRAM ")}
+    assert rows.keys() == soc == {f"U1.L{n}" for n in range(9, 14)}
+    for pin, row in rows.items():
+        assert row.available_mV == budgets["DRAM UD1.B2"].available_mV == 33 < (1.36 * .97 - 1.283) * 1000
+        assert row.path["+1V35_VCC_DRAM"] == ("U2.4", pin) and row.path["GND"] == ("U1.J12", "U2.9")
+    rail = amps["+1V35_VCC_DRAM"]
+    assert sum(rail[p] for p in soc) == pytest.approx(.69) and sum(a for p, a in rail.items() if p.startswith("UD1.")) == pytest.approx(.31)
     assert len(budgets) >= 54
     host, hdmi = budgets["USB host 500 mA"], budgets["HDMI 55 mA"]
     # From the lowest output of U8 to the 4.75 V of the port.
@@ -65,3 +75,8 @@ def test_shared_supply_timing_uses_fitted_divider():
         out = critical.divider.interval(u3, load, no_drop, no_drop)
         assert (out["min_V"], out["max_V"]) == pytest.approx((3.236, 3.401), abs=.001)  # with bias current and 60 K
         assert load.limits_V[0] < out["min_V"] < out["max_V"] < load.limits_V[1]
+        assert out["max_V"] <= five_volt.BUCK_V + .0005 and out["min_V"] < five_volt.BUCK_NOMINAL_V < out["max_V"]  # the 5 V budget counts the same +3V3
+    # The least copper to the radio: at most 6.1 mV from U3 to UW1.9 and back, or its reserve is gone and board.critical fails
+    radio = u3.loads["Radio VBAT"]
+    low = critical.divider.interval(u3, radio, no_drop, no_drop)["min_V"]
+    assert radio.reserve_mV == 30 and 1000 * (low - radio.limits_V[0]) - radio.reserve_mV == pytest.approx(6.1, abs=.1)

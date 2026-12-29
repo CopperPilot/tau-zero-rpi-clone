@@ -148,7 +148,7 @@ The reference also has ODT1 at 0.115 mm and ZQ1 at 0.100 mm. They give no suppor
 
 ## Local limits, 29 Dec 2026 (branch fab/local-limits)
 
-Nothing here is accepted. Boards: D `base_d24` (472bb860, refused for another reason, its capacitors are current), reference as above. Both columns come from `tools/rescope/cap_vias.py`: the gate's own function, with a pour on any layer, because no layer of the reference is declared a plane.
+Nothing here is accepted. Boards: D `base_d24` (472bb860, refused for another reason, its capacitors are current), reference as above. Both columns come from `tools/rescope/cap_vias.py`: the gate's own function. The reference declares no plane layer, so there a pour on any layer counts. Ours are measured on In1, In3 and In4, as in the gate (until 29 Dec evening on any layer: C12 then had 0.30 mm to a scrap of 0.1 mm2 on F.Cu; on the planes it has none).
 
 **Corrected on 29 Dec after the review of 6041044:** the script took the nearest via of the net even when no copper leads to it. So 1.72 mm for CS18, 4.23 for CS19, 3.86 for CP10 and 5.03 for C51 of the reference were none. Test: `tools/test_cap_vias_6l.py`, on the copper around these pads.
 
@@ -187,6 +187,36 @@ UW1.2 to R10.1 stays at most 20.51 mm (`tools/test_orientation_6l.py`), the leng
 - **Loss** (`tools/rescope/feed_loss.py`): 0.0205 dB/mm nominal, 0.0241 at worst, with Df 0.019 of 1080 prepreg (Nan Ya NP-155FTL/FR/FB sheet, July 2022, p6; JLCPCB names NP-155F). D's feed loses 0.43 to 0.50 dB, 0.007 dB more than 20.51 mm.
 - **B14, 41 mm for 1.0 dB, was refused in review.** No source gives a loss that is allowed. The "0~2 dBi peak gain" of the AP6212 sheet says which antenna to choose, and the 1.0 dBi of ANT1 is typical on the maker's own board.
 - Left: 0.29 mm less track, or a decision of the owner on the 0.007 dB.
+
+### CEC, USB port 3 and the 100 nF at U1.E18, 29 Dec evening
+
+**1. HDMI1.14 to D17.1, 5.5 mm: dropped, no row.** A layout figure of the old board (commit d4928db, "Local layout regression budgets"), without a source.
+D17 (B5819WS) is the diode in series with the 27k pull-up RH7, so that a board without power does not load the line. It protects nothing, and its distance to the connector has no
+function. What counts stays checked: joined after refill, anode and cathode the right way round, D17 to RH7 at most 1.6 mm, and at most 72 pF of copper on both sides of RH6.
+
+**The clamp ED7 keeps its 22 mm, and it is not good.** On D its pads stand **12.1 to 14.2 mm** in a straight line from HDMI1, 17.2 mm by track (e80). The guide says only "close to the
+HDMI connector", without a figure. The clamp ED8 of HDMI_5V stands 7.9 mm away. **There is nothing to compare with:** the reference board has no HDMI connector, the balls of its H616 are not connected.
+**On g1 the track from HDMI1.14 to ED7.4 is 26.4 mm: over the 22 mm, a fault of the layout.** It showed only after the length of D17.1 was gone, which failed first.
+So for the discharge at CEC the 22 mm prove nothing. The reviewer should judge whether ED7 may stay there.
+
+**2. DRAFT B15, not applied**
+
+| | Row | Now | Draft | Why | D | Reference |
+|---|---|---|---|---|---|---|
+| DRAFT B15 | USB port 3 (J1), longest piece of a line without ground under it, mm (`tools/test_usb_6l.py`) | 0.1 | `0.35` | The 0.1 is from the old layout (commit d397e37), no source. The board that works has more | DP 0.337, DM 0.334 | D+ **0.488**, D- **0.767** |
+
+- **Reference:** `H616_devboard.kicad_pcb` (Kononenko), its USB pair with the same tool, F over In1 and B over In2. Its second pair, wired as UART, has 2.3 mm and does not count.
+  We know that the board starts. **We have no proof that its USB port runs at high speed.** The guide gives no figure either.
+- **On D** both lines run on In2 at (133.0 to 133.2, 101.6 to 102.1) over a slot of about 0.32 mm in In3. In it lies the sense track of VDD_CPU to U2.1, 0.12 mm wide.
+  In3 is 0.092 mm away. In1 on the other side is whole there, 0.6 mm away. USB2_DP crosses the same slot, 0.335 mm, and passes, because port 2 is held at 0.5 mm.
+- **No cheap cure in the copper,** by the layout agent of D. That is its judgement, not a trial. A crossing of a slot of 0.32 mm is short against the edge of a 480 Mbit/s signal: 0.5 ns is about 75 mm.
+- The general limit of `usb.py`, 0.5 mm, stays as the second net.
+
+**3. CS19 at U1.E18: no row.** The pad has no via of its own on the +3V3_VCC_IO plane, the copper way to the ball is 3.46 mm. The via 1.11 mm from the pad touches no pour. The reference has 1.47 and 1.82 mm to
+the supply via of its 3.3 V capacitors and 1.8 to 8.9 mm of copper, so the 3.46 mm are inside its range, the missing via is not. D could reach 1.11 or 0.69 mm by taking width from the pour of
++1V35_VCC_DRAM (2.2 to about 0.9 mm, estimated). That needs the DC margins of the DRAM calculated first. **Until then the finding stands.**
+
+**4. C43: its vias are solved in the copper,** moved by 0.17 mm. Supply via 0.66 mm, GND 0.17 mm, limit 0.7. The missing local route from C43 to U1.D7 is the same matter as C12 and gets one row with it.
 
 **Not drafts, but corrections:**
 - **Feedback inputs of U2** (`tools/rescope/sense.py`): the demand for a short track from pins 1, 16 and 4 to the inductors is gone. Guide s2.11 warns of that place. New errors: open, wrong net, two joints, a joint nearer to the inductor than to a capacitor. A joint that is not at the load is a note with the voltage budgets that hold it. **D: U2.4 fails**, it sits in the pour of LP3.2, 0.68 mm from the inductor and 2.85 mm from CP15. U2.1 and U2.16 pass as notes.

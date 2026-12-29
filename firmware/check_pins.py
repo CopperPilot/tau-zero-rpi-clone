@@ -1171,6 +1171,15 @@ def check_defconfig(nl, defconfig, dotconfig, axp_spl):
     clk = int(full.get("CONFIG_DRAM_CLK", "0"))
     if clk % 24 or not 240 <= clk <= 792:
         fail("CONFIG_DRAM_CLK=%d must be a multiple of 24 in 240..792" % clk)
+    # CL and CWL that U-Boot takes with this configuration, and the clocks for which the DRAM allows them (K4B4G1646E Rev 1.1 p47 table 51).
+    # tests/check_built_limits.py reads the same out of the built SPL
+    if full.get("CONFIG_SUNXI_DRAM_H616_DDR3_CL8") == "y":
+        pair, low, high = "CL8/CWL6", 1.875, 2.5
+    elif int(full.get("CONFIG_DRAM_SUNXI_TPR2", "0"), 0) & 0x100:
+        pair, low, high = "CL9/CWL7", 1.5, 1.875
+    else:
+        pair, low, high = "CL13/CWL9", 1.071, 1.25
+    (ok if clk and low <= 1000 / clk < high else fail)("DRAM %s at %d MHz; the data sheet allows this pair above %.0f, up to %.0f MHz" % (pair, clk, 1000 / high, 1000 / low))
     # dram_sun50i_h616.h: bits 20-23 enable write levelling, read calibration, read and write training;
     # bits 16-18 apply fixed delays from TPR10/11/12, which would belong to another board's copper
     tpr10 = int(full.get("CONFIG_DRAM_SUNXI_TPR10", "0"), 0)

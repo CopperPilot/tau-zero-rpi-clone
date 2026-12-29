@@ -11,7 +11,7 @@ Values marked **TBF** depend on the final layout. They are *to be filled from th
 |---|---|
 | Board | 65 × 30 mm, 6 copper layers, through vias only, JLCPCB stackup JLC06161H-1080A, nominal 1.6 mm, parts on both sides |
 | SoC | Allwinner H616, four Cortex-A53 cores. The device tree limits the clock to 1008 MHz |
-| Memory | 512 MB DDR3L, 16 bits wide: one Samsung K4B4G1646E-BYMA (4 Gbit, 256M × 16). Design clock 648 MHz (DDR3-1296). Timing on the final copper: TBF |
+| Memory | 512 MB DDR3L, 16 bits wide: one Samsung K4B4G1646E-BYMA (4 Gbit, 256M × 16). Designed for 480 MHz (DDR3-960); calculated, assuming slow output edges of the H616, which are unpublished. Timing on the final copper: TBF |
 | Power | USB-C input with an input eFuse, X-Powers AXP313A PMIC, SY8089 buck for 3.3 V, TPS63802 buck-boost for the regulated 5 V of the ports |
 | Wireless | AMPAK AP6212 module: Wi-Fi 802.11 b/g/n, 2.4 GHz only, and Bluetooth 4.1. Chip antenna on the board, no antenna connector. Radio range and tuning: TBF, then measured |
 | Display | Mini-HDMI. U-Boot shows nothing on it. Linux needs patches that are in our image, never run on this board, see [Software](#software) |
@@ -78,7 +78,7 @@ These three stay as they are. They are calculated or read from data sheets, not 
 **Expect the board to slow down at full load without a heatsink.** Sustained full speed without one is not a goal. The firmware limits the clock to 1008 MHz, slows the CPU down from 70 °C on (to 480 MHz at the lowest),
 shuts down at 105 °C, and refreshes the memory every 3.9 µs, which DDR3L needs from 85 to 95 °C. Whether slowing down always prevents the shutdown is not known.
 
-**Every number below is calculated, not measured**, for an open board in still air, from a similar board (MangoPi MQ Quad) and from Allwinner's design guide. A closed case is worse. The table for our own copper is still to come: TBF.
+**Every number below is calculated, not measured**, for an open board in still air, from a similar board (MangoPi MQ Quad) and from Allwinner's design guide. A closed case is worse. The section on everything in use at once is calculated on our own copper, on two layouts in progress. It is redone for the final board.
 
 **Heatsink on the H616 for 1008 MHz without slowing down** (SoC at 70 °C, estimate):
 
@@ -101,7 +101,22 @@ The H616 is on the front of the board, beside the memory chip. The 40-pin header
 | Slowed down to 480 MHz, SYS at 1.5 W, 25 / 40 °C air | SoC 128 / 143 °C, or 142 / 157 °C | 105 °C |
 | Whole board over 3.68 W in 25 °C air, or over 2.89 W in 40 °C air | memory case over 95 °C | 95 °C |
 
-The rows with the guide's maxima are pessimistic: 1.5 W on SYS includes the GPU, which is switched off. In these conditions the board may shut down. Use a heatsink, a fan or less load.
+**Do not run CPU, GPU and memory at full load without a pause unless the board has a heatsink and a fan.** With everything in use at once (four busy cores, memory, Wi-Fi sending, SD card, HDMI and a 0.5 A USB device) and slowed down to 480 MHz, the calculation gives for 25 °C air, on the copper of two layouts, **not the final board**:
+
+| | Supply SYS at 0 W | SYS at the planned 1.5 W | Limit |
+|---|---|---|---|
+| Board, average | 98 °C | 119 °C | - |
+| SoC | 124 to 131 °C | 181 to 189 °C | 105 °C |
+| Memory | 100 to 101 °C | 120 to 125 °C | 95 °C |
+| Power chip | 120 to 122 °C | 163 to 164 °C | 125 °C |
+| Radio | 123 to 138 °C | 146 to 158 °C | 125 °C |
+| 3.3 V converter: **may** exceed its limit, its efficiency is not known | 92 to 131 °C | 103 to 145 °C | 125 °C |
+| 5 V converter | 119 to 125 °C | 133 to 135 °C | 125 °C |
+| SoC with a heatsink of 24 °C/W and a fan (2 m/s along both faces) | 67 to 68 °C | 97 to 99 °C | 105 °C |
+
+You would notice that the board gets slow within seconds and then shuts down. The firmware watches the SoC only. A heatsink without a fan is not enough. With both, all six parts of this table stay inside their limits in 25 °C air after slowing down, by the middle of our assumptions; in 40 °C air only with SYS at 0 W. In a closed case the SoC gets 15 to 50 °C hotter still.
+
+The rows with the guide's maxima are pessimistic: 1.5 W on SYS includes the GPU, which is switched off. In these conditions the board may shut down. Use a heatsink and a fan, or less load.
 Sources and assumptions: [TABLES.md](docs/fab/electrical/TABLES.md), section 5. The first board is measured in [BRINGUP.md](firmware/BRINGUP.md), section 11.7.
 
 ## J1, 24-contact ribbon connector
@@ -158,7 +173,7 @@ software overlays do not apply. All signals are 3.3 V, none tolerates 5 V.
 [`firmware/`](firmware/) builds a boot image from pinned sources: Trusted Firmware-A, mainline U-Boot, Linux v7.4 and a device tree for this board. It starts a small bring-up system, not a Linux distribution. Built twice with identical files ([build record](firmware/logs/BUILD-RECORD.md)).
 
 - The image has never been started on hardware. Memory settings, PMIC voltages and the expected boot log come from data sheets and source code.
-- **HDMI:** the kernel carries 17 display patches for the H616, because Linux v7.4 has no driver for it ([list](firmware/linux/patches/series)). They build. Nobody has seen a picture from this board. U-Boot has no display driver: the screen stays dark until Linux starts. No sound over HDMI.
+- **HDMI:** the kernel carries 17 display patches for the H616, because Linux v7.4 has no driver for it, and one of ours that allows at most 148.5 MHz pixel clock, so 1080p60 ([list](firmware/linux/patches/series)). They build. Nobody has seen a picture from this board. U-Boot has no display driver: the screen stays dark until Linux starts. No sound over HDMI.
 - **Wi-Fi and Bluetooth** have their drivers (`brcmfmac`, `hci_uart`) in the kernel. The build downloads the Wi-Fi files ([sources](firmware/radio/files.txt)), they are not in this repository. There is no Bluetooth patch file with a clear licence, so Bluetooth starts without one. Bluetooth is wired over UART, and music (A2DP) goes over it. The hardware path for voice calls (SCO over PCM) is not wired. Voice over the UART (HCI) is unproven.
 - The GPU is switched off in the device tree until the current of its supply has been measured.
 - The bring-up system opens a root shell without a password on the UART and on HDMI. Do not connect such a card to a network.

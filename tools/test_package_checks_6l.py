@@ -142,6 +142,19 @@ def test_different_exports_are_named(tmp_path):
     assert rp.differences(tmp_path / "a", tmp_path / "b") == ["x.step differs", "y differs"]
 
 
+def test_packed_bytes_are_no_address(tmp_path):
+    """Run 2 of the rehearsal stopped at 'h@gsx.eA' inside the packed Gerbers."""
+    with zipfile.ZipFile(tmp_path / "g.zip", "w", zipfile.ZIP_DEFLATED) as z:
+        z.writestr("a.gbr", "G04 plain*" * 9)
+        z.writestr("b.gbr", "X1Y2D03*" * 9)
+        spots = [i.header_offset + 30 + len(i.filename) for i in z.infolist()]
+        sizes = [i.compress_size for i in z.infolist()]
+    raw, frame = (tmp_path / "g.zip").read_bytes(), rp.zip_frame(tmp_path / "g.zip")
+    assert len(raw) == len(frame) and frame.count(b"a.gbr") == 2
+    for at, size in zip(spots, sizes):
+        assert any(raw[at:at + size]) and not any(frame[at:at + size])
+
+
 def test_names_and_paths_are_found(tmp_path):
     folder = tmp_path / "fab"
     folder.mkdir()
@@ -155,6 +168,13 @@ def test_names_and_paths_are_found(tmp_path):
             z.writestr("a.gbr", text)
         assert list(rp.privacy_errors(folder, {"jane.doe"})), text
         (folder / "g.zip").unlink()
+    for where in ("name", "comment", "between"):  # not only in the unpacked files
+        with zipfile.ZipFile(folder / "g.zip", "w", zipfile.ZIP_DEFLATED) as z:
+            z.writestr("x.y@example.com" if where == "name" else "a.gbr", "G04 plain*" * 9)
+            z.comment = b"x.y@example.com" if where == "comment" else b""
+        if where == "between":
+            (folder / "g.zip").write_bytes(b"x.y@example.com " + (folder / "g.zip").read_bytes())
+        assert list(rp.privacy_errors(folder, {"jane.doe"})), where
     words = rp.private_words()
     assert words and all(len(w) > 3 for w in words)
 

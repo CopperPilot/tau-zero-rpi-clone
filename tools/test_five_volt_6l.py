@@ -50,7 +50,7 @@ def test_3v3_accessories_reach_the_efuse():
     """0.1 A from a 3.3 V pin is over 0.07 A at the input. It was left out before, and next to a full TYPEC2 it takes the whole margin at 4.845 V."""
     alone, both = fv.solve(4.845, fv.accessory_W(usb=.5)), fv.solve(4.845, fv.accessory_W(usb=.5, pins_3V3=.1))
     assert alone["margin_A"] - both["margin_A"] > .07 and both["margin_A"] < 0
-    assert fv.accessory_W(pins_3V3=.1) >= .1 * 3.39 / .96  # the best typical efficiency of the SY8089
+    assert fv.accessory_W(pins_3V3=.1) >= .1 * 3.401 / .96  # the best typical efficiency of the SY8089
 
 
 @pytest.mark.parametrize("plug", [4.845, 5., 5.1])
@@ -201,7 +201,7 @@ def test_profile_uses_these_numbers():
 
 
 def test_gate_model_of_u8():
-    """The converter of the protection gate: its input voltage is proven by its own budget, and U6 keeps 0.091 A."""
+    """The converter of the protection gate: its input voltage is proven by its own budget, and U6 keeps 0.0896 A."""
     from rea_hardware.gates.protection import Profile
     d = json.loads(Path(ROOT / "rea/critical.json").read_text())
     guard, (case,) = Profile.model_validate(d["protection"]), d["dc_drop"]["cases"]
@@ -212,5 +212,5 @@ def test_gate_model_of_u8():
         assert budgets[name]["available_mV"] == pytest.approx((u8.output_V[0] - path.min_V) * 1000)
     rail = case["currents_A"]["+5V"]
     assert guard.external_A() == pytest.approx(rail["U8.10"], abs=1e-9)
-    assert guard.switches["U6"].limits()["min_A"] + rail["U6.6"] == pytest.approx(.091, abs=.0005)
+    assert guard.switches["U6"].limits()["min_A"] + rail["U6.6"] == pytest.approx(.0896, abs=.0005)
     assert u8.limit_A == 1. and -case["currents_A"]["+5V1"]["U8.6"] < .59

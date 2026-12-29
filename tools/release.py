@@ -7,6 +7,8 @@ Run it with the Python of rea-hardware, KiCad 10 and kicad-cli. It clones COMMIT
 uncommitted takes part. The committed copper stays: zones are refilled, and a board whose saved fills change by that fails. NEW_DIR gets
 RELEASE.md and release.json (one row per check: item, command, exit code, result), logs/ and package/fab. No step stops the ones after it.
 
+KiCad runs with one thread (tools/one_thread.py): with more, refills of one board differ. Save the board through that script before the commit.
+
 A check that is missing, crashes, runs out of time, prints nothing or does not report what it should is a FAIL. The exit code is 0 only when no
 row fails. That is not the end of the checklist: RELEASE.md names every open item of docs/rescope/CHECKLIST.md that no row proves.
 --rea-version and --rea-commit are the pinned pipeline. The checkout must be at that commit without local changes. Other values than those of
@@ -36,6 +38,8 @@ import shutil
 import subprocess
 import sys
 import time
+
+import one_thread
 
 ROOT = Path(__file__).resolve().parents[1]
 SLUG = "tau-zero-rpi-clone"
@@ -540,7 +544,7 @@ def inside(args):
     rel.tool("tools/hard_constraints.py", ["--write", reports / "hard-constraints.md"], item="Hard constraints", judge=verdict)
     rel.tool("tools/mechanical_check.py", ["--write", reports / "mechanical.md"], item="3D check", judge=verdict)
 
-    from rescope.answers import Answers
+    from rescope.answers import Answers, jlc_stock
     listing = "from rea_hardware.gates import select; print(*select())"
     known = subprocess.run([sys.executable, "-c", listing], capture_output=True, text=True).stdout.split()
     rel.run("Gates", [sys.executable, "-m", "rea_hardware", "gates", "--offline", "--json", "--only", ",".join(g for g in known if g not in {*ONLINE, *JUDGED, *NOT_OURS}), "."],
@@ -550,7 +554,7 @@ def inside(args):
         rel.rows[-1].command = f"tools/check_design.py, gate {gate}"
     if args.online:
         rel.run("Gates online", [sys.executable, "-m", "rea_hardware", "gates", "--json", "--only", ",".join(sorted(ONLINE)), "."],
-                lambda c, t: gates(ONLINE, True)(c, t))
+                lambda c, t: gates(ONLINE, True, jlc_stock(ROOT / "build/rea/parts.json"))(c, t))
     else:
         for gate in sorted(ONLINE):
             rel.add(f"Gate {gate}", "rea-hw gates --only " + gate, "missing", False, "not measured, needs --online")
@@ -750,6 +754,7 @@ def main():
     cli.add_argument("--inside", action="store_true", help=argparse.SUPPRESS)
     cli.add_argument("--source", type=Path, default=ROOT, help=argparse.SUPPRESS)
     args = cli.parse_args()
+    one_thread.use()
     args.rea, args.out = args.rea.resolve(), args.out.resolve()
     if args.base != bool(args.board) or args.base != bool(args.layout) or args.no_tests and not args.base:
         cli.error("--base, --board and --layout belong together, and --no-tests to them")

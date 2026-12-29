@@ -64,7 +64,7 @@ Allwinner's data sheet gives no currents ("contact Allwinner FAE", H p35), but i
 | +3V3, on-board load | U3 -> UW1.9/.22, TF1.4, U61.8, U1.D7, U7.12, Y3 | SY8089 2 A (B p1), 2 A used as the limit | Wi-Fi Tx 0.32 A (C p79), SD 0.2 A at most (SD, high speed mode), flash 0.025 A, rest 0.02 A = 0.57 A | 1.43 A | C | PASS. Some industrial cards take up to 0.4 A: then 1.23 A |
 | +3V3 with accessories | plus J1.9, DP40.1, .17 | as above | + 0.17 A, the limit for the 3.3 V pins (heat, two rows down) | 1.26 A | C | PASS if the limit is kept. Nothing enforces it |
 | SY8089 heat, on-board load | U3 | 170 C/W, Tj 125 C (B p2) | 1.92 W out. About 95.9 % at 0.6 A (typical curve, B p5); 85 % taken: 0.34 W, +58 C | Air up to 67 C | C | **PASS if the efficiency is at least 85 %**. The sheet gives typical values only |
-| SY8089 heat, accessories on 3.3 V | U3 | as above. At 50 C air: 0.441 W | **0.17 A for the 3.3 V pins of J1 and the header together** (0.73 W of the budget): 0.7356 A at 3.39 V, 2.49 W out, 0.440 W at 85 % | 0 at 85 %; the typical value is 94 % | C | **PASS if the efficiency is at least 85 %** and the limit is kept. The earlier 0.67 A passed only up to 47 C at 90 %. U10 is fed from +5V, so AVCC adds nothing here |
+| SY8089 heat, accessories on 3.3 V | U3 | as above. At 50 C air: 0.441 W | **0.17 A for the 3.3 V pins of J1 and the header together** (0.73 W of the budget): 0.7356 A at 3.401 V, 2.50 W out, 0.4415 W at 85 %, 0.3 mW too much; 0.407 W at 86 % | 0.034 W at 86 %; the typical value is 94 % | C | **PASS if the efficiency is at least 86 %** (85 % until 29 Dec, with 3.39 V, which left out temperature and the FB current) and the limit is kept. The earlier 0.67 A passed only up to 47 C at 90 %. U10 is fed from +5V, so AVCC adds nothing here |
 | PMIC heat | U2 | 32.6 C/W to air, 6.82 to the board (X p10); warning at 125 C (X p16) | CPU 0.99, SYS 1.5, DRAM 1.36 W at 85 % (assumed) and both LDOs: 0.68 + 0.66 = 1.3 W: +9 C over the board, +44 C over air | Stays under 125 C at 40 C air for any efficiency over 66 % (57 % stood here, without the LDOs) | A | **OPEN**: X gives no efficiency. No part change helps: R1, R2 and R3 use the same PMIC. **Its shutdown at 125 C is off by default** (REG1AH bit 1 = 0, X p22): firmware can switch it on |
 | USB1 VBUS switch | U4.B1/B2, R45 1.5k | 2.7 A max (L p5); ILIM = 1.18 x R^-1.072 (L p14) | Limit 0.764 A, 0.545-0.99 A worst case | +0.045 A over 0.5 A at the lowest limit | C | PASS |
 | J1 and header 5 V switch | U9.B1/B2, R54 1.5k | as USB1 | as above, load at most 0.52 A by the budget | +0.025 A. Under the 1.2 A of three FPC contacts by 0.21 A | C | PASS |
@@ -108,8 +108,8 @@ Allwinner's data sheet gives no currents ("contact Allwinner FAE", H p35), but i
 ### 1d. Voltages
 | Check | Netlist | Limits (source) | Ours | Margin | Basis | Result |
 |---|---|---|---|---|---|---|
-| +3V3 | U3.5, R40 45.3k, R41 10k | VCC_PG 2.97-3.63 V (H p35), AP6212 VDDIO up to 3.6 V (A p8), flash U61 W25Q128JVPIQ (C190862) up to 3.6 V, 4.6 V absolute (Winbond rev F, 9.1 and 9.2, PDF p61), VFB 0.588-0.612 V (B p4) | 3.246 / 3.318 / 3.390 V | 0.21 V | C | PASS |
-| Flash output into PC pins | U61 (+3V3) -> U1 (VCC_IO) | VIH max VCC + 0.3 V (H p36) | 3.390 V against 3.501 V with VCC_IO at 3.201 V | 0.111 V | C | PASS |
+| +3V3 | U3.5, R40 45.3k, R41 10k | VCC_PG 2.97-3.63 V (H p35), AP6212 VDDIO up to 3.6 V (A p8), flash U61 W25Q128JVPIQ (C190862) up to 3.6 V, 4.6 V absolute (Winbond rev F, 9.1 and 9.2, PDF p61), VFB 0.588-0.612 V (B p4) | 3.236 / 3.318 / 3.401 V, with 0.1 % and 25 ppm/K over 60 K on both and +/-50 nA into FB (B p4). Ripple 1 mV each way, not in it | 0.18 V | C | PASS |
+| Flash and SD card outputs into PC and PF pins | U61, TF1 (+3V3) -> U1 (VCC_IO) | VIH max VCC + 0.3 V (H p36; SD card table: VCCQ + 0.3 V) | 3.402 V with ripple against 3.501 V with VCC_IO at 3.201 V | 0.099 V, less up to 29 mV when the radio stops (0.32 A, plot on B p6, scaled to 3.3 V: an estimate) and less the drop of VCC_IO to ball F5. **At the planned 0.06 A**: D 8.5 mV, 0.061 V left; M 18.9 mV, 0.051 V left. **At 0.2 A, the maximum of the rail** (G p9): D 28.4 mV, 0.041 V left; M 62.9 mV, 0.007 V left | C | **PASS** at both loads |
 | VCC_IO | U2.12 | 2.97-3.63 V (H p35) | 3.3 V +/-3 %: 3.201-3.399 V | 0.23 V | D | PASS |
 | DRAM rail, set to 1.36 V | LP3.2 | 1.283-1.45 V (D p10, H p35) | +/-3 % (X p11): 1.319-1.401 V. With +/-5 % for light-load mode (X01 p12): 1.292-1.428 V | 36 / 49 mV; 9 / 22 mV | D | PASS, ripple not included |
 | VDD_CPU at 1008 MHz | LP2.2 | 0.81-1.1 V (H p35) | 0.95 V (1.02 V for speed grade 4), SPL 1.00 V, +/-3 %: 0.92-1.05 V | 50 mV | D | PASS |
@@ -210,8 +210,8 @@ Effective value: Samsung's typical bias curve at the rail voltage. No tolerance,
 |---|---|---|---|---|---|
 | VDD_CPU | CP7, CP8, CS4 10 uF, C53 22 uF, CS5 100 nF | PMIC: 10 uF (X p26). **X gives no largest value** | 52 nominal, 25.5 uF effective without C53 | C | PASS for the lowest value. Start and load step: scope, BRINGUP.md section 1 |
 | VDD_CPU | as above | SoC: 22 uF at the DCDC **and** 22 + 3 x 2.2 uF at the SoC (G p9) = 50.6 uF | 52 uF nominal | D | PASS for the total. Placement is checked on the layout |
-| VDD_SYS + GPU | CP4, CP5, CS6 10 uF, C54 47 uF, CS7 100 nF | PMIC: 10 uF (X p26). No largest value | 77 nominal, 26 uF effective without C54 | C | PASS, as above |
-| VDD_SYS + GPU | CS6, CP5 10 uF, C54 47 uF, CS7 100 nF at the SoC; CP4 10 uF at the PMIC | SoC: 2 x 22 + 2 x 2.2 uF **close to the pins** (G p9) = 48.4 uF nominal, about 44 uF at 0.94 V. For the load steps when the GPU switches its cores | 67.1 uF nominal at the SoC, 57.6 uF at 0.94 V, with CP5 at the SoC as on both current layouts | D | **PASS by value** since C54 is 47 uF (29 Dec): section 2d. Distances are checked on the layout. The GPU stays off until it is measured (BRINGUP.md section 9) |
+| VDD_SYS + GPU | CP4, CP5, CS6 10 uF, C54 47 uF, CS7 1 uF | PMIC: 10 uF (X p26). No largest value | 78 nominal, 27 uF effective without C54 | C | PASS, as above |
+| VDD_SYS + GPU | CS6, CP5 10 uF, C54 47 uF, CS7 1 uF at the SoC; CP4 10 uF at the PMIC | SoC: 2 x 22 + 2 x 2.2 uF **close to the pins** (G p9) = 48.4 uF nominal, about 44 uF at 0.94 V. For the load steps when the GPU switches its cores | 68 uF nominal at the SoC, 58.4 uF at 0.94 V, with CP5 at the SoC as on both current layouts | D | **PASS by value** since C54 is 47 uF (29 Dec): section 2d. Distances are checked on the layout. The GPU stays off until it is measured (BRINGUP.md section 9) |
 | +1V35 | CP10, CD1 10 uF; CD2-5, CP15 1 uF; CD6-13 100 nF | 10 uF at the PMIC (X p26), 10 uF at the SoC (G p9) | 25.8 -> 19.6 uF | C | PASS |
 | +1V8 | CP2 10 uF, CS12 1 uF, CS13 100 nF | 1 uF (X p26); 100 nF at VCC-PLL and at VCC-EFUSE (G p9) | 11.1 -> 7.1 uF; one 100 nF for four balls | C | PASS for X; one of the 100 nF parts of G is missing |
 | +1V8_AVCC | C56 at U10.1, C57 at U1.H17/D18, 2.2 uF 16 V each | 1 to 220 uF nominal, 0.5 uF effective (V p5; the nominal value allows for a loss of 50 %, V section 9.1) | 4.4 uF nominal at 1.8 V | D | PASS. The bias curve of the part was not obtained. V also asks for 2 to 500 mOhm ESR: not in the sheet of the capacitor |
@@ -273,9 +273,10 @@ Value at 0.94 V from the makers' typical curves (25 C, 120 Hz, 0.5 Vrms for both
 |---|---|---|
 | Guide | 48.4 uF | 2 x 20.0 + 4.4 = 44.4 uF |
 | Before 29 Dec: C54 22, CS6 10, CP5 10, CS7 0.1 uF | 42.1 uF | 20.0 + 8.7 + 8.7 + 0.1 = 37.5 uF |
-| **Now: C54 = 47 uF of Murata, rest as it is** | **67.1 uF** | 40.1 + 8.7 + 8.7 + 0.1 = **57.6 uF** |
-| The same with 47 uF of Samsung | 67.1 uF | 29.0 + 8.7 + 8.7 + 0.1 = 46.5 uF |
-| If CP5 has to go back to the PMIC: C54 47 uF of Murata, CS6 as it is | 57.1 uF | 40.1 + 8.7 + 0.1 = 48.9 uF, still enough |
+| C54 = 47 uF of Murata, rest as it is | 67.1 uF | 40.1 + 8.7 + 8.7 + 0.1 = 57.6 uF |
+| **Now: CS7 = 1 uF as well** | **68 uF** | 40.1 + 8.7 + 8.7 + 0.9 = **58.4 uF** |
+| The same with 47 uF of Samsung | 68 uF | 29.0 + 8.7 + 8.7 + 0.9 = 47.3 uF |
+| If CP5 has to go back to the PMIC: C54 47 uF of Murata, CS6 and CS7 as they are | 58 uF | 40.1 + 8.7 + 0.9 = 49.7 uF, still enough |
 
 | 47 uF 6.3 V X5R 0603 | At 0.94 V | State at the maker | JLC, 29 Dec | Body |
 |---|---|---|---|---|
@@ -287,9 +288,9 @@ Value at 0.94 V from the makers' typical curves (25 C, 120 Hz, 0.5 Vrms for both
 - **Where the Murata figures come from:** product page https://pim.murata.com/en-us/pim/details/?partNum=GRM188R60J476ME15%23, opened 29 Dec 2026. It needs JavaScript, so a plain download is empty; a headless Chrome showed it. Above the part number it says "In Production".
   The graph "C-DC bias (Cap Change)", 25 C, 0.5 Vrms, was measured in pixels: -5.9 % at 0.6 V, **-14.6 % at 0.94 V**, -16.6 % at 1.0 V, -44.2 % at 2 V, so 47 x 0.854 = 40.1 uF, good to about +/-0.5 uF. SHA-256 of the capture: 1b74043b455f5175583537739037cebf8c7cd0551ca4027c38e080521ed2959c.
   Size, rating and tolerance are in the reference sheet GRM188R60J476ME15-01A, 10 Jun 2026, p2 ([link](../parts-audit.md#data-sheet-links)). It has no bias curve.
-- **Room for error:** CS6, CP5 and CS7 give 17.5 uF, the guide 44.4. So C54 needs 26.9 uF: **27 uF at 0.94 V, 43 % less than nominal, would still meet the guide.**
-- **More for the PMIC to charge:** 77 instead of 52 uF nominal on DCDC1, about 66 instead of 46 uF at 0.94 V. X p26 asks for at least 10 uF. It gives **no largest value, no soft-start time and no current limit** of a DCDC, so no calculation can show that it starts. Measured on the first board with limits: [BRINGUP.md 11.12](../../../firmware/BRINGUP.md#1112-start-and-load-step-of-vdd_sys-with-c54).
-- **Second source:** the Samsung part, 46.5 uF in all, still over the 44.4 uF of the guide. Only for boards built from stock.
+- **Room for error:** CS6, CP5 and CS7 give 18.3 uF, the guide 44.4. So C54 needs 26.1 uF: **27 uF at 0.94 V, 43 % less than nominal, would still meet the guide.**
+- **More for the PMIC to charge:** 78 instead of 52 uF nominal on DCDC1, about 67 instead of 46 uF at 0.94 V. X p26 asks for at least 10 uF. It gives **no largest value, no soft-start time and no current limit** of a DCDC, so no calculation can show that it starts. Measured on the first board with limits: [BRINGUP.md 11.12](../../../firmware/BRINGUP.md#1112-start-and-load-step-of-vdd_sys-with-c54).
+- **Second source:** the Samsung part, 47.3 uF in all, still over the 44.4 uF of the guide. Only for boards built from stock.
 - Working boards have less: R2 14.5 uF at the SoC and 20 uF at the PMIC, R3 44.3 uF in all. Both read from their schematics.
 
 ### 2e. CC7 stays 10 uF 0402
@@ -305,7 +306,7 @@ Decided by the coordinator, 29 Dec: CC7 at U5.B1 stays C315248. An 0201 is dropp
 | Input survives a wrong supply | U6.5 | 28 V abs max (E p7) | 20 V from a faulty charger; ED2 is a 24 V part | 8 V | D | PASS |
 | Inrush | U6.7, CE1 3.3 nF | SR = 2000/C (E p30), 0.5-0.61 V/ms typical (E p12) | 0.15 A nominal, 0.05 to 0.35 A over the spread, calculated in [STARTUP.md](STARTUP.md). Then 0.1 ms at the limit of U6 while U8 and U3 start | at most 0.35 A during the ramp | C | PASS |
 | TYPEC2 role | U7.3, RP4 4.7k to +3V3 | PORT high = DFP, 4.7k (T p5) | 4.7k | - | D | PASS |
-| TYPEC2 controller supply | U7.12 +3V3, U7.11 GND | 2.7-5 V, ramp within 25 ms (T p4) | 3.246-3.390 V, 1.2 ms | 0.5 V | D | PASS |
+| TYPEC2 controller supply | U7.12 +3V3, U7.11 GND | 2.7-5 V, ramp within 25 ms (T p4) | 3.236-3.401 V, 1.2 ms | 0.5 V | D | PASS |
 | VBUS only after attach | U7.9 -> Q2 -> U4.A1, R44 100k | ID low on attach (T p5) | Off by default | - | D | PASS |
 | TYPEC2 advertised current | U7 | 500 mA default (T p11) | U4 0.545 A at the lowest | +0.045 A | C | PASS |
 | TYPEC2 data, both orientations | A and B contacts tied | USB 2.0 through USB-C | Tied | - | D | PASS |
@@ -391,7 +392,7 @@ SoC power that holds a limit: 70 C 0.76 W / 0.32 W (25 / 40 C air), 105 C 1.77 W
 | The same with the cooling map | No unplanned shutdown | The CPU slows down from 70 C, to 480 MHz at the lowest | In the firmware, confirmed in the built image. Whether it is enough: next row |
 | Slowest clock still under 105 C | 105 C | 5b: SYS up to 0.82 W at 25 C, 0.39 W at 40 C. With 0.94 W for the DRAM interface 0.41 W at 25 C, and at 40 C none: 106 C | **OPEN** until SYS is measured |
 | DRAM case temperature | 85 C with 7.8 us refresh, 95 C with 3.9 us (D p44) | Board at most 3.16 W at 25 C air, 2.37 W at 40 C for 85 C; 3.68 and 2.89 W for 95 C | **OPEN**: 1.68 to 2.21 W stay under it, a board with radio and SD at their peak may not |
-| **DRAM refresh** | as above | 3.9 us always (3852 ns at 648 MHz, read back from the built SPL) | Right up to 95 C case temperature. Nothing limits the DRAM temperature itself |
+| **DRAM refresh** | as above | 3.9 us always (3867 ns at 480 MHz, read back from the built SPL) | Right up to 95 C case temperature. Nothing limits the DRAM temperature itself |
 
 **Assumptions**: still air, open board, no case. A closed case is worse.
 
@@ -409,6 +410,61 @@ SoC power that holds a limit: 70 C 0.76 W / 0.32 W (25 / 40 C air), 105 C 1.77 W
 | Room for a heatsink on U1: free area and height | 3D check | the estimate in 5a, which knows no size |
 
 Stays an assumption until R9: SYS current (BRINGUP.md 11.3), power of the DRAM interface and of the rest of the board. The conditions that come out above 105 C at the SoC or 95 C at the DRAM go into the list in README, "Heat".
+
+#### Temperature map of the board
+**Calculated, not measured.** `python tools/rescope/field.py BOARD.kicad_pcb --png MAP.png`, 8 minutes. Layouts in progress, **not the release board**: M b25 (md5 fff88868), D base_d25 (md5 fe084bae). On the release board the output replaces this table.
+
+| Condition | Heat | Layout | SoC junction, C (range) | Memory | PMIC | U3 (range) | Radio | Board, mean | SoC with a heatsink of 126 / 24 C/W | Heatsink 24 C/W and fan: SoC / memory / PMIC / U3 / radio / U8 | SoC in a closed case | From idle to 70 C |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Four busy cores, 25 C air | 1.68 W | M | **87** (82 to 94) | 61 | 73 | 56 (53 to 61) | 56 | 56 | 75 / 56 | 50 / 39 / 51 / 41 / 34 / 34 | 102 | 12 to 13 s |
+| Four busy cores, 25 C air | 1.68 W | D | **85** (81 to 93) | 58 | 70 | 61 (57 to 66) | 57 | 55 | 76 / 56 | 51 / 38 / 48 / 43 / 36 / 31 | 102 | 13 to 15 s |
+| The same with radio and HDMI, 25 C air | 2.21 W | M | **95** (89 to 103) | 67 | 80 | 61 (57 to 67) | 80 | 63 | 82 / 60 | 53 / 42 / 54 / 44 / 52 / 47 | 114 | 12 to 13 s |
+| The same with radio and HDMI, 25 C air | 2.21 W | D | **93** (87 to 101) | 64 | 80 | 65 (61 to 71) | 77 | 63 | 82 / 60 | 53 / 40 / 55 / 45 / 53 / 46 | 114 | 13 to 15 s |
+| Everything in use, 1008 MHz, SYS 0 W, 25 C air | 5.84 W | M | **159** (148 to 192) | 113 | 141 | 127 (116 to 143) | 148 | 108 | 138 / 96 | 83 / 70 / 97 / 95 / 99 / 91 | 200 | 3 to 4 s |
+| Everything in use, 1008 MHz, SYS 0 W, 25 C air | 5.84 W | D | **152** (141 to 184) | 110 | 141 | 138 (127 to 156) | 134 | 108 | 136 / 95 | 81 / 68 / 98 / 100 / 93 / 96 | 197 | 4 to 5 s |
+| Everything in use, 1008 MHz, SYS 1.5 W, 25 C air | 7.71 W | M | **215** (201 to 253) | 136 | 184 | 137 (126 to 154) | 167 | 128 | 188 / 128 | 113 / 82 / 129 / 101 / 109 / 99 | 263 | 1 to 2 s |
+| Everything in use, 1008 MHz, SYS 1.5 W, 25 C air | 7.71 W | D | **207** (193 to 244) | 130 | 181 | 151 (140 to 170) | 156 | 128 | 186 / 127 | 112 / 78 / 127 / 107 / 106 / 101 | 260 | 2 to 3 s |
+| Everything in use, 480 MHz, SYS 0 W, 25 C air | 4.94 W | M | **131** (122 to 162) | 101 | 120 | 121 (111 to 137) | 138 | 99 | 114 / 81 | 68 / 64 / 81 / 93 / 95 / 88 | 168 | 8 to 10 s |
+| Everything in use, 480 MHz, SYS 0 W, 25 C air | 4.94 W | D | **124** (116 to 154) | 100 | 122 | 131 (121 to 149) | 123 | 98 | 111 / 79 | 67 / 63 / 84 / 97 / 87 / 94 | 164 | 10 to 11 s |
+| Everything in use, 480 MHz, SYS 1.5 W, 25 C air | 6.82 W | M | **189** (176 to 224) | 125 | 164 | 132 (121 to 149) | 158 | 119 | 164 / 113 | 99 / 76 / 114 / 98 / 104 / 95 | 234 | 2 to 3 s |
+| Everything in use, 480 MHz, SYS 1.5 W, 25 C air | 6.82 W | D | **181** (169 to 216) | 120 | 163 | 145 (134 to 164) | 146 | 119 | 163 / 112 | 97 / 74 / 113 / 104 / 100 / 99 | 231 | 2 to 3 s |
+| Four busy cores, 40 C air | 1.68 W | M | **100** (95 to 107) | 74 | 87 | 70 (67 to 74) | 69 | 69 | 89 / 70 | 65 / 54 / 66 / 56 / 49 / 49 | 114 | at once |
+| Four busy cores, 40 C air | 1.68 W | D | **99** (94 to 106) | 72 | 83 | 74 (71 to 79) | 70 | 69 | 90 / 70 | 65 / 52 / 63 / 57 / 51 / 46 | 114 | at once |
+| The same with radio and HDMI, 40 C air | 2.21 W | M | **108** (102 to 116) | 80 | 93 | 75 (71 to 80) | 93 | 77 | 96 / 74 | 68 / 57 / 69 / 58 / 67 / 61 | 126 | at once |
+| The same with radio and HDMI, 40 C air | 2.21 W | D | **106** (100 to 114) | 77 | 93 | 79 (75 to 84) | 91 | 76 | 96 / 74 | 68 / 55 / 69 / 60 / 67 / 60 | 125 | at once |
+| Everything in use, 1008 MHz, SYS 0 W, 40 C air | 5.84 W | M | **170** (160 to 202) | 125 | 153 | 139 (129 to 154) | 159 | 120 | 151 / 110 | 97 / 84 / 110 / 109 / 113 / 105 | 209 | at once |
+| Everything in use, 1008 MHz, SYS 0 W, 40 C air | 5.84 W | D | **163** (153 to 195) | 122 | 153 | 150 (140 to 167) | 146 | 120 | 148 / 108 | 95 / 82 / 112 / 114 / 107 / 110 | 205 | at once |
+| Everything in use, 1008 MHz, SYS 1.5 W, 40 C air | 7.71 W | M | **226** (212 to 262) | 147 | 195 | 149 (138 to 165) | 177 | 139 | 200 / 142 | 127 / 96 / 142 / 114 / 122 / 112 | 270 | at once |
+| Everything in use, 1008 MHz, SYS 1.5 W, 40 C air | 7.71 W | D | **218** (205 to 253) | 141 | 192 | 162 (151 to 181) | 167 | 139 | 198 / 140 | 126 / 92 / 141 / 120 / 119 / 114 | 268 | at once |
+| Everything in use, 480 MHz, SYS 0 W, 40 C air | 4.94 W | M | **142** (134 to 173) | 113 | 132 | 133 (124 to 148) | 149 | 110 | 127 / 95 | 83 / 78 / 95 / 107 / 109 / 102 | 177 | at once |
+| Everything in use, 480 MHz, SYS 0 W, 40 C air | 4.94 W | D | **136** (128 to 165) | 112 | 133 | 143 (134 to 160) | 135 | 110 | 124 / 93 | 81 / 77 / 98 / 111 / 101 / 108 | 173 | at once |
+| Everything in use, 480 MHz, SYS 1.5 W, 40 C air | 6.82 W | M | **199** (187 to 234) | 136 | 175 | 144 (134 to 160) | 169 | 130 | 176 / 127 | 113 / 90 / 127 / 112 / 118 / 109 | 242 | at once |
+| Everything in use, 480 MHz, SYS 1.5 W, 40 C air | 6.82 W | D | **192** (181 to 226) | 132 | 174 | 156 (146 to 174) | 157 | 130 | 175 / 125 | 111 / 87 / 127 / 117 / 113 / 112 | 238 | at once |
+
+Maps for "everything in use, 1008 MHz, SYS 0 W" in 25 C air: [M](field-m-b25.png), [D](field-d-base_d25.png).
+
+- **Everything in use** is the planned load of 1c without a pause: CPU, DRAM, radio sending, SD card, HDMI and 0.5 A on TYPEC2, SYS at 0 W or at the planned 1.5 W. In 25 C air at 480 MHz the board gets to 98 C on average with SYS at 0 W and to **119 C with 1.5 W**. The SoC (limit 105 C) and the memory (95 C) then pass their limits in both cases. The PMIC (125 C) passes its limit with 1.5 W; the radio (125 C) on M in both cases, on D with 1.5 W. U8 (125 C) is at 119 (M) and 125 C (D) with 0 W, at its limit, and over it with 1.5 W: 133 and 135 C.
+- **What guards it:** the firmware slows down after seconds and shuts down at 105 C at the SoC. The other parts have no guard in the firmware. By their sheets U3 stops itself at 160 C (B) and the radio chip sends less when hot (C p85); the shutdown of the PMIC is off by default (1a), and nothing watches the memory.
+- **U3 may exceed 125 C, it is not certain.** Its load is that of 1c: 0.566 A, each part at its maximum at the same time (radio 0.32 A, sending all the time, SD card 0.2 A, flash 0.025 A). The 0.17 A of the 3.3 V pins is not in it, because the 0.5 A on TYPEC2 uses the budget. The efficiency is not known to be better than the 85 % that BRINGUP 11.11 asks; the typical curve gives 94 to 96 %. At 480 MHz, 25 C air:
+
+| U3, junction | D, SYS 0 / 1.5 W | M, SYS 0 / 1.5 W |
+|---|---|---|
+| 45 C/W to the board, 85 % (in the table above) | 132 / 146 C | 123 / 134 C |
+| 45 C/W, 94 % (typical) | 100 / 115 C | 92 / 103 C |
+| 130 C/W, the sheet's value to the case, 85 % | 162 / 175 C | 151 / 161 C |
+| 130 C/W, 94 % | 110 / 124 C | 101 / 112 C |
+| 45 C/W, 85 %, GND pour of 13 to 15 mm2 at pin 2 with 8 (D) or 3 (M) more vias | 126 / 140 C | 115 / 126 C |
+
+  Cells of 0.25 mm, up to 2 K over the table above.
+- **Four busy cores alone** stay at 85 to 87 C in 25 C air. N1 measured about 80 C in 24.4 C air at 1.0 to 1.2 GHz: the model is 5 to 9 K too warm there.
+- **Against the lumped model:** 1.68 W warms the board by 18 K per W on average, 5b takes 19 (14 to 29). The SoC gets hotter than in 5a, because its heat does not spread evenly.
+- **A heatsink of 24 C/W** brings the SoC to 70 C at 40 C air with four busy cores, as 5a says. With everything in use at 1008 MHz and SYS 0 W it does not: 95 to 110 C. **With a fan as well** (2 m/s along both faces, assumed) every part stays inside its limit in 25 C air at 480 MHz (middle of the assumptions, no range calculated), also with SYS at 1.5 W: SoC 97 to 99 C. In 40 C air that holds only with SYS at 0 W.
+- **A closed case** makes the SoC about 15 K hotter with four busy cores and 35 to 50 K with everything in use.
+- **How:** copper and laminate of all six layers in cells of 0.5 mm, read from the saved fills, tracks, lands and vias at 0.05 mm, with every plated barrel. The heat that a cell passes on lies between two bounds, and the middle is taken. Natural convection on both faces of a horizontal board (Goldstein, Sparrow and Jones 1973; McAdams) and radiation, each cell at its own temperature.
+- **Package paths**, junction to board / to case in C/W: U1 15.4 / 13.47 (H p57), U2 6.82 / 12.32 (X p10), U8 23.4 / 36.4 (K p5), UW1 15.38 / 7.16 (C p85: the chip alone, not the module), U4 39.5 / 1.4 (L p5), U6 27.6 (E p8). U3: its sheet gives 170 to the air and 130 to the case (B p2), nothing to the board. 45 is taken from TI's converters in the same SOT23-5: [TLV62568](https://www.ti.com/lit/ds/symlink/tlv62568.pdf) 44.5 (191.6 to the air, 141.4 to the case), [TLV62569](https://www.ti.com/lit/ds/symlink/tlv62569.pdf) 41.2 (188.2, 137.5). Memory: no source, its row is the board at its lands.
+- **Assumed**, with the range in brackets that makes the range of the SoC: convection +/-20 %; emissivity 0.9 (0.8 to 0.95); laminate 0.23 W/(m K) across (to 0.30); DRAM interface 0.53 W (to 0.94); efficiency 80 % for U2, 85 % for U3, 90 % for U8; 0.25 W in the copper; how the 1.68 and 2.21 W of N1 divide among the parts. Time: 0 to 4 J/K of connectors. Case: 75 x 36 x 14 mm of plastic without vents, 4 mm of air on both sides.
+- **Left out:** plugs and cables, which take heat away, and the neighbours of the board. In cells of 0.25 mm the SoC comes out 3 to 4 K hotter and U8 up to 7 K.
+- **Checked** in `tools/test_field_6l.py`: an even board, a strip heated at one end (fin of the textbook), warming up (exponential), laminate and barrels from face to face, cut copper. The SoC on the board of JESD51-7 gives 26.5 to 30.3 C/W to the air; its data sheet says 27.26 (H p57).
 
 ### 5e. Narrow power copper
 **OPEN until the routed release board is calculated.** Limit: supply copper at most **10 K** hotter than the board around it, taken as the mean of its ground copper. The coordinator's own choice, no source.
@@ -435,13 +491,13 @@ Every net of over 8 K, of 22: the supply nets, the ground, and the nodes between
 |---|---|---|---|
 | VDD_CPU, LX2 | 1.65 A | Planning load of the ten-layer profile. 1a: 1.2 A at our cap | 1.65 A |
 | VDD_SYS, LX1 | **1.5 A** | Limit of DCDC1 (X p10). No source gives the load without the GPU (1a, OPEN) | 1.10 A |
-| +1V35, LX3 | **1.0 A** | 1a (G p9). Divided 0.29 at U1, 0.71 at UD1: assumed, 2 to 5 as before | 0.70 A |
+| +1V35, LX3 | **1.0 A** | 1a (G p9). 0.31 at UD1, the most it takes (D p41), and the other 0.69 at U1 | 0.70 A |
 | +3V3_VCC_IO | **0.2 A** | 1a (G p9) | 0.06 A |
 | +1V8 | **0.1 A** | 1a (G p9), AVCC included | 0.046 A |
 | +1V8_AVCC | 0.1 A | 1a (G p9) | 0.1 A |
 
 - **+5V follows:** the inputs of U2 take the added power at 80 % efficiency, those of the LDOs the added current. +5V and TYPEC1_VBUS then carry up to 2.7 A: over the lowest limit of U6 (2.30 A), under its highest (2.96 A). So all of it at once is only possible with a U6 that limits late.
-- **Voltage drops with these loads: no margin is negative.** Least margin of the rail in mV, before and now. D base_d25: SYS 15.0 to 11.2, DRAM 19.6 to 14.5 (base_d23: 13.3 to 5.5), CPU 9.2 to 8.7, AVCC 0.5; +3V3_VCC_IO and +1V8 are not joined there. M b25: **SYS 8.1 to 1.5**, IO 71.6 to 18.9, CPU 18.2 to 16.5, DRAM 27.5 to 25.3, 1.8 V 39.0 to 17.4, AVCC 1.0 to 0.8. No limit was changed.
+- **Voltage drops with these loads: no margin is negative.** Least margin of the rail in mV, before and now. D base_d25: SYS 15.0 to 11.1, DRAM 19.6 to 15.5 at UD1 and 15.2 at the SoC (VCC_DRAM, a row of its own since 29 Dec), CPU 9.2 to 8.6, AVCC 0.5 to 0.4; +3V3_VCC_IO and +1V8 are not joined there. M b25: **SYS 8.1 to 1.3**, IO 71.6 to 18.7, CPU 18.2 to 16.4, DRAM 27.5 to 25.6 at UD1 and 20.4 at the SoC, 1.8 V 39.0 to 17.3, AVCC 1.0 to 0.7. No limit was changed.
 - **The +5V side of the voltage drops keeps the balance of 28 Dec**, 0.97 A into U2, which is SYS 1.1, DRAM 0.7, IO 0.06 and +1V8 0.046 A. So do the input current, the budget for accessories, and the start-up simulation. That is on purpose, see 1c: loads together and the maximum of each rail alone are two questions.
 - **Switch nodes:** effective current of load and ripple: PMIC 3 MHz (X p11, typical), U3 1 MHz, coils 30 % under their value. For U8 the peak of L3 as if it flowed all the time, 1.35 A. LW1 at 0.37 A (C p9).
 - **Laminate:** JLC06161H-1080A as in the board file: 0.0764 mm between F.Cu and In1 and between In4 and B.Cu, 0.6 mm between In1 and In2 and between In3 and In4, 0.0918 mm between In2 and In3. FR-4 at 0.23 W/(m K) ([TI SNVA419C](https://www.ti.com/lit/an/snva419c/snva419c.pdf) PDF p4), the lower of two values found; [TI SNVA183B](https://www.ti.com/lit/an/snva183b/snva183b.pdf) p8 uses 0.3. JLC gives none for this laminate.
@@ -538,7 +594,7 @@ Owner decisions of 29 Dec: rows 6, 13 and 18 are accepted (decisions 3, 4 and 5)
 | 2 | 1e, 2a PMIC factory voltages and start order | OPEN | Measurement on the first board with stop rules, DCDC3.md | **R9, first board**: [BRINGUP.md 11.2](../../../firmware/BRINGUP.md#112-pmic-factory-voltages-and-start-order). The owner accepts that it could cost one board |
 | 3 | 1a SYS current without the GPU | OPEN | Measurement. Firmware keeps the GPU off until then | **R9, first board**: [BRINGUP.md 11.3](../../../firmware/BRINGUP.md#113-sys-current-with-the-gpu-off) |
 | 4 | 1a U3 heat with 3.3 V accessories | closed | 3.3 V pins limited to 0.17 A in README and BRINGUP.md | Done |
-| 5 | 2b VDD_SYS bulk close to the pins | closed by value | C54 = 47 uF of Murata on the same land: 67.1 uF nominal at the SoC against 48.4, section 2d | Done in the schematic, 29 Dec. The layouts take over the fields of C54; CP5 and CS6 stay at the SoC |
+| 5 | 2b VDD_SYS bulk close to the pins | closed by value | C54 = 47 uF of Murata on the same land: 68 uF nominal at the SoC (CS7 1 uF) against 48.4, section 2d | Done in the schematic, 29 Dec. The layouts take over the fields of C54; CP5 and CS6 stay at the SoC |
 | 6 | 2c USB droop on TYPEC2 | FAIL behind an adapter | Stated limit in README. No 150 uF: it would trade the dip for a reset of the board | **Accepted by the owner, 29 Dec**, at the size calculated in 2c: +5V1 dips by at most **2.8 V** and is over 330 mV low for at most **30 us**. A worse value is a new question. `startup_sim.py` fails then |
 | 6a | 3 VBUS to GND under 72.4k | OPEN | R49 is 100k. TI's sheet contradicts itself on the discharge of U4: measure it | **R9, first board**: [BRINGUP.md 11.4](../../../firmware/BRINGUP.md#114-resistance-of-typec2-vbus-to-gnd). The switch stays |
 | 7 | 3 VBUS surge clamp ED2 | closed | No USB document sets a surge level, the brief asks for ESD, and ED2 is rated for ESD (section 3). Limit: a surge over 1 A is not covered | Closed by the coordinator, 29 Dec. Limit stated in README and BRINGUP.md |
@@ -556,7 +612,7 @@ Owner decisions of 29 Dec: rows 6, 13 and 18 are accepted (decisions 3, 4 and 5)
 | 17 | 2b PMIC input capacitors | closed, no requirement published | CP1, CP6, CP9 are 22 uF 10 V, as R1 | Done |
 | 18 | 3 over-current report of U4 and U9 | FAIL | Accept: the hardware protects, the software is not told. FLT on a GPIO would only be a late heat alarm | **Accepted by the owner, 29 Dec**. Stated limit in README |
 | 19 | 2a VCC_IO starts together with VCC_PLL | OPEN | H p55 says "at the same time" and gives no tolerance. X gives the steps, not the order | **R9, first board**: [BRINGUP.md 11.2](../../../firmware/BRINGUP.md#112-pmic-factory-voltages-and-start-order), with limits of our own |
-| 20 | [STARTUP.md](STARTUP.md) PMIC and U3 together at least 77 % efficient at full load; 1a U3 alone at least 85 % | OPEN | X publishes no efficiency, B only typical curves | **R9, first board**: [BRINGUP.md 11.11](../../../firmware/BRINGUP.md#1111-input-current-5v-heat-of-u2-and-u8) |
+| 20 | [STARTUP.md](STARTUP.md) PMIC and U3 together at least 77 % efficient at full load; 1a U3 alone at least 86 % | OPEN | X publishes no efficiency, B only typical curves | **R9, first board**: [BRINGUP.md 11.11](../../../firmware/BRINGUP.md#1111-input-current-5v-heat-of-u2-and-u8) |
 | 21 | [STARTUP.md](STARTUP.md) PMIC starts again after an undervoltage | OPEN | X does not publish it | **R9, first board**: [BRINGUP.md 11.13](../../../firmware/BRINGUP.md#1113-restart-after-a-short-loss-of-power) |
 | 22 | 2a automatic power-on at plug-in | not proven | X calls the start source a customer option, and our lot's is not published. Boards with the same circuit start by themselves | **R9, first board**: [BRINGUP.md 11.18](../../../firmware/BRINGUP.md#1118-start-at-plug-in). The owner accepts the unknown factory setting and, if needed, a touch of TP13 for about 1 s at each plug-in |
 

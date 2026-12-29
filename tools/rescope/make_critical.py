@@ -221,8 +221,8 @@ def startup():
         ("tcxo-ramp", "requirement", "Y3.2@start", "Y3.2@at_1v6", 1_600_000, 16 * ms,
          "Epson TG-3541CE rev 3.0 section 10.1, supply rise 1 to 10 ms/V from 0 to 1.6 V"),
         ("tcxo-rc", "dependency", "Y3.2@start", "Y3.2@at_1v6", 3_600_000, 10 * ms,
-         "RW22 10k into CW27 1 uF, integrated with the Samsung CL03A105MP3NSN DC bias curve. Short end: +3V3 at 3.39 V in "
-         "0.3 ms, capacitor -20 % tolerance, -15 % temperature, -5 % ageing. Long end: 3.246 V in 3 ms, +20 %, +15 %"),
+         "RW22 10k into CW27 1 uF, integrated with the Samsung CL03A105MP3NSN DC bias curve. Short end: +3V3 at 3.40 V in "
+         "0.3 ms, capacitor -20 % tolerance, -15 % temperature, -5 % ageing. Long end: 3.236 V in 3 ms, +20 %, +15 %"),
         ("ddr3-ramp", "requirement", "UD1.B2@at_300mv", "UD1.B2@valid", 0, 200 * ms, w),
         ("ddr3-reset-low", "requirement", "UD1.B2@valid", "UD1.T2@release", 200_000, None, w),
         ("ddr3-cke-low", "requirement", "UD1.K9@low", "UD1.T2@release", 10, None, w),
@@ -266,8 +266,8 @@ def dc_drop(design, protection, feedback, case_name="Simultaneous load", reserve
         # Outputs of the PMIC, none under TABLES.md 1a (test_thermal_6l.py). SYS: the limit of DCDC1 (X p10), as no source gives it without the GPU.
         # CPU: planning load of the ten-layer profile, over the 1.2 A of 1a at 1008 MHz. IO: 0.2 A (G p9)
         SYS: spread("U1", SYS, 1.5), CPU: spread("U1", CPU, 1.65), IO: spread("U1", IO, .2),
-        # 1.0 A for the rail (G p9). G does not divide it: SoC and DRAM have the shares 2 to 5 of the ten-layer profile. The DRAM alone takes at most 0.31 A (D p41).
-        DRAM: spread("U1", DRAM, 2 / 7) | spread("UD1", DRAM, 5 / 7),
+        # 1.0 A for the rail (G p9). The DRAM takes at most 0.31 A of it (D p41), the rest goes to the SoC.
+        DRAM: spread("U1", DRAM, .69) | spread("UD1", DRAM, .31),
         # 0.1 A for all 1.8 V pins (G p9). Of it 20 mA on VDD18_DRAM (MangoPi MQ-Quad schematic p2 note), the rest on the other three balls.
         "+1V8": {p: .08 / 3 for p in design.balls("U1", "+1V8") if p != "U1.L14"} | {"U1.L14": .02},
         # The Allwinner guide p9 gives 100 mA for all 1.8 V pins together and H no value for one. The copper of AVCC carries all of it.
@@ -278,7 +278,7 @@ def dc_drop(design, protection, feedback, case_name="Simultaneous load", reserve
     for net, pin in sources.items():
         rails[net] = {pin: -out[net], **rails[net]}
     # U3 input at 80 % efficiency and the highest output voltage. PMIC inputs also carry the two LDO loads.
-    buck = out["+3V3"] * 3.39 / (PATH_V * .8)
+    buck = out["+3V3"] * five_volt.BUCK_V / (PATH_V * .8)
     # U10 is a linear regulator: its input current is its load, the share of its three balls in the planning load of 30 mA, which U2 carried before.
     avcc_in = .03 * 3 / 7
     # They are what the rails take together (SYS 1.1, DRAM 0.7, IO 0.06, +1V8 0.046 A). The rails above have each its own maximum, which is another question:
@@ -294,7 +294,8 @@ def dc_drop(design, protection, feedback, case_name="Simultaneous load", reserve
     # case has less current than the lowest eFuse limit, for which load_floors.py calculates, so each allowance on +5V shrinks by the ratio of the two.
     # The parts that J1, DP40 and U10 add are left out of the ratio, which is the strict side.
     u8, u8_a = protection["converters"]["U8"], usb_a + hdmi_a + acc_a
-    at_5V = sum(pmic.values()) + buck + (u8_a - (acc_a if reserve_V else 0.)) * five_volt.output()[1] / (PATH_V * u8["efficiency"])
+    # The share stays with the 3.39 V that was planned for +3V3 before: more current for U3 must not widen an allowance.
+    at_5V = sum(pmic.values()) + buck * min(1., 3.39 / five_volt.BUCK_V) + (u8_a - (acc_a if reserve_V else 0.)) * five_volt.output()[1] / (PATH_V * u8["efficiency"])
     share = at_5V / load_floors.full_load()["input_A"]
     floors = load_floors.table()["loads"]
     allowed = {pin: round((load_floors.PLUG_V - row["min_V"]) * share * 1000, 6) for pin, row in floors.items() if design.net[pin] == "+5V"}
@@ -365,9 +366,10 @@ def dc_drop(design, protection, feedback, case_name="Simultaneous load", reserve
         budget(name, round(1000 * (low - load.limits_V[0]), 6),
                {"+3V3": ["R40.1", load.contacts[0]], "GND": [load.contacts[1], "R41.2"]})
     # PMIC rails: 3 % of nominal, from the PMIC sense land. DRAM: 1.36 V setting less 3 % (X) leaves
-    # 36 mV above the 1.283 V minimum (D p10). The 33 mV of the ten-layer board stays.
+    # 36 mV above the 1.283 V minimum of the DRAM (D p10) and of VCC_DRAM of the SoC (1.283 to 1.45 V, H p35). The 33 mV of the ten-layer board stays, for both.
     for name, net, sense, avail, ref, cold in (("CPU", CPU, "U2.1", 27., "U1", "U1.J12"), ("SYS", SYS, "U2.16", 27., "U1", "U1.J12"),
-                                               ("DRAM", DRAM, "U2.4", 33., "UD1", "UD1.G1"), ("IO", IO, "U2.12", 99., "U1", "U1.J12"),
+                                               ("DRAM", DRAM, "U2.4", 33., "UD1", "UD1.G1"),
+                                               ("VCC_DRAM", DRAM, "U2.4", 33., "U1", "U1.J12"), ("IO", IO, "U2.12", 99., "U1", "U1.J12"),
                                                ("ALDO", "+1V8", "U2.15", 54., "U1", "U1.J12")):
         for pin in design.balls(ref, net):
             budget(f"{name} {pin}", avail, {net: [sense, pin], "GND": [cold, "U2.9"]})
@@ -465,7 +467,7 @@ def mlcc(limits):
                  "bias_V": 5.25, "minimum_uF": low, "nets": [net, "GND"], "anchors": [pin, "U8.8"]}
            for ref, low, net, pin in (("C45", 2., "+5V", "U8.10"), ("C48", 2., "+5V", "U8.10"), ("C46", 2.4, "+5V1", "U8.6"), ("C47", 2.4, "+5V1", "U8.6"),
                                     ("C49", 2.4, "+5V1", "U8.6"))},
-        # Guide p9: 2 x 22 + 2 x 2.2 uF at the SoC, 44.4 uF at 0.94 V. CS6, CP5 and CS7 give 17.5, so C54 has to give 26.9 uF: 11.3 uF after the losses
+        # Guide p9: 2 x 22 + 2 x 2.2 uF at the SoC, 44.4 uF at 0.94 V. CS6 and CP5 give 17.4, so C54 has to give 26.9 uF with 100 nF for CS7 (1 uF now, 26.1 uF; the stricter value stays): 11.3 uF after the losses
         # of this screen, 0.8 x 0.85 x 0.95 x 0.65. TABLES.md section 2d. A 22 uF part fails.
         "C54": {**vbat, "source": "Allwinner H616 Hardware Design Guide V1.0 p9, VDD_SYS with GPU: 48.4 uF close to the pins", "lcsc": "C140782",
                 "nominal_uF": 47, "minimum_rating_V": 6.3, "bias_V": .99, "minimum_uF": 11.3, "nets": [SYS, "GND"], "anchors": ["U1.G10", "U1.G13"]}}

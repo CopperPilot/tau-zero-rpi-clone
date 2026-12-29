@@ -22,12 +22,12 @@ def test_only_ground_of_a_small_capacitor_on_a_slow_rail_has_a_limit(rail, uF, n
     assert cap_vias.limit_name(rail, uF, net) == name
 
 
-def one_pad(monkeypatch, case, **change):
+def one_pad(monkeypatch, case, planes=(), **change):
     """The way of one pad, on the copper of its net within 6.5 mm (tools/testdata/cap_vias.json, cut from the two boards)."""
     case = {**case, **change}
     ref, net = case["ref"], case["net"]
     fills = [(layer, net, Polygon(shell, holes), False) for layer, shell, holes in case["pours"]]
-    board = routing.Board(path=None, copper=case["copper"], pads=[routing.Pad(ref=ref, net=net, **case["pad"])], zones=fills, outline=None, rules={}, stack=None,
+    board = routing.Board(path=None, copper=case["copper"], pads=[routing.Pad(ref=ref, net=net, **case["pad"])], zones=fills, outline=None, rules={}, stack=None, power_layers=set(planes),
                           tracks=[routing.Track(net, layer, w, (x, y), (u, v)) for layer, w, x, y, u, v in case["tracks"]],
                           vias=[routing.Via(net, *v, layers=(case["copper"][0], case["copper"][-1])) for v in case["vias"]])
     monkeypatch.setattr(cap_vias.decap, "audit", lambda bd: SimpleNamespace(caps=[SimpleNamespace(ref=ref)]))
@@ -48,6 +48,17 @@ def test_a_pour_via_beside_the_pad_needs_a_track_to_it(monkeypatch):
     assert one_pad(monkeypatch, case) is None
     assert one_pad(monkeypatch, case, tracks=[["F.Cu", .15, 0., 0., 1.5, 0.]]) == pytest.approx(1.5)
     assert one_pad(monkeypatch, case, tracks=[["B.Cu", .15, 0., 0., 1.5, 0.]]) is None
+
+
+def test_a_scrap_of_pour_on_a_signal_layer_is_no_plane(monkeypatch):
+    """C12 of D (g1, 2d774d7c): its via at 0.30 mm touches 0.1 mm2 of +3V3 on F.Cu and no pour on a plane layer. The gate said 6.24 mm, this script 0.30."""
+    pad = dict(num="1", x=0., y=0., w=.3, h=.35, rot=0., shape="rect", kind="smd", layers=["B.Cu"])
+    case = dict(ref="C12", net="+3V3", copper=["F.Cu", "In1.Cu", "In4.Cu", "B.Cu"], pad=pad, vias=[[.3, 0., .3, .15]], tracks=[["B.Cu", .17, 0., 0., .3, 0.]],
+                pours=[["F.Cu", [[.1, -.15], [.5, -.15], [.5, .15], [.1, .15]], []], ["In4.Cu", [[3, -1], [5, -1], [5, 1], [3, 1]], []]])
+    assert one_pad(monkeypatch, case, planes=("In1.Cu", "In4.Cu")) is None
+    assert one_pad(monkeypatch, case) == pytest.approx(.3)     # a board without declared planes, as the reference
+    on_plane = [["In4.Cu", [[-1, -1], [1, -1], [1, 1], [-1, 1]], []]]
+    assert one_pad(monkeypatch, case, planes=("In1.Cu", "In4.Cu"), pours=on_plane) == pytest.approx(.3)
 
 
 def answer(ref, net, waived):

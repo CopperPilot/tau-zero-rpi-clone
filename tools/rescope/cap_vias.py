@@ -3,9 +3,9 @@
     PYTHONPATH=<rea-hardware>/src python tools/rescope/cap_vias.py board.kicad_pcb
 
 board.decoupling asks for 0.7 mm to a via that reaches a pour on a plane layer. That limit is the pipeline's own (rea_hardware/decap.py, no source).
-The reference board (docs/fab/COMMON_ROWS.md) has four layers and none declared as a plane, so there the same function takes a pour on any layer. This
-script asks the function with every copper layer as a plane layer on every board, or the two columns would not compare. (An empty set skips the
-function's check of the copper between pad and via.) A pad counts only when its copper leads to the via without leaving a disk of SEARCH_MM round it.
+A board that declares plane layers is measured on those, as the gate does. The reference board (docs/fab/COMMON_ROWS.md) has four layers and none declared,
+so there a pour on any layer counts: its column is a rough figure, and may also miss a via our rule would find.
+A pad counts only when its copper leads to the via without leaving a disk of SEARCH_MM round it.
 answers.py uses it for draft B11.
 """
 import argparse
@@ -22,7 +22,7 @@ IO_RAILS = {"+3V3", "+3V3_VCC_IO", "+1V8"}
 
 def measure(board, fills):
     """{(capacitor, net): mm or None}"""
-    found, board = {}, replace(board, power_layers=set(board.copper))
+    found, board = {}, replace(board, power_layers=board.power_layers or set(board.copper))
     with patch.object(decap, "PAD_VIA_MM", SEARCH_MM):
         report = decap.audit(board)
         decap.pad_vias(board, report, fills=fills, evidence=found)

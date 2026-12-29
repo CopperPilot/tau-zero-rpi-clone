@@ -1,0 +1,41 @@
+drm/sun4i: dw-hdmi: highest pixel clock as a parameter, default 148.5 MHz
+
+The H616 takes the limit of the H6, 594 MHz (2160p60). The HDMI lines of Tau Zero are designed for 1080p60 (148.5 MHz). "video=" on the
+command line only sets the first mode: a desktop reads the list of the display and may choose 2160p.
+
+sun8i_dw_hdmi_mode_valid_h6() is mode_valid of the platform data. dw_hdmi_bridge_mode_valid() calls it both when the list of modes is made
+(drm_helper_probe_single_connector_modes) and when a program sets a mode (drm_atomic_helper_check_modeset), so a mode above the limit is not
+offered and is refused if asked for. The driver sends 8 bits per colour in RGB, so the pixel clock is the TMDS clock.
+
+Raise it with sun8i_drm_hdmi.max_clock=297000 (2160p30) on the kernel command line. The old limit of 594 MHz stays above it.
+
+Origin: written for Tau Zero on top of 0015, not sent upstream. Never run on hardware.
+Licence: GPL-2.0+, as the file it changes.
+---
+--- a/drivers/gpu/drm/sun4i/sun8i_dw_hdmi.c
++++ b/drivers/gpu/drm/sun4i/sun8i_dw_hdmi.c
+@@ -43,6 +43,15 @@
+ 	return MODE_OK;
+ }
+ 
++/*
++ * Tau Zero: the HDMI lines of the board are designed for 1080p60. Faster modes
++ * are refused, both from the list of the display and when a program asks for
++ * them. Raise it with sun8i_drm_hdmi.max_clock=297000 on the command line.
++ */
++static unsigned int max_clock = 148500;
++module_param(max_clock, uint, 0444);
++MODULE_PARM_DESC(max_clock, "Highest pixel clock in kHz (default 148500)");
++
+ static enum drm_mode_status
+ sun8i_dw_hdmi_mode_valid_h6(struct dw_hdmi *hdmi, void *data,
+ 			    const struct drm_display_info *info,
+@@ -52,7 +61,7 @@
+ 	 * Controller support maximum of 594 MHz, which correlates to
+ 	 * 4K@60Hz 4:4:4 or RGB.
+ 	 */
+-	if (mode->clock > 594000)
++	if (mode->clock > 594000 || mode->clock > max_clock)
+ 		return MODE_CLOCK_HIGH;
+ 
+ 	return MODE_OK;

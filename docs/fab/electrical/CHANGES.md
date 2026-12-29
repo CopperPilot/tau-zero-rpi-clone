@@ -223,7 +223,7 @@ New net **+5V1** from a TPS63802 buck-boost. It feeds the switches U4 (TYPEC2), 
     not the HAT+ specification, not the Orange Pi Zero 2W schematic. The nearest is the low-voltage warning of the Raspberry Pi at 4.63 V, "except the Zero range". A lower floor was therefore rejected and 4.75 V stays.
   - No second limiter: the budget is one, so 0.52 A for J1 and DP40 together is under U9's lowest limit of 0.545 A. The header had 0.58 A before.
   - **Feature loss, for the owner**: the board can no longer be powered through the header, as a Raspberry Pi can. HATs that feed 5 V back (UPS, battery, PoE) are not supported.
-- **Protection gate**: rea-hardware v410 and newer follow a path through a converter. The numbers below were regenerated with v411 on 28 Dec and did not change. All three port paths (USB, HDMI, ACC_5V) go through U6 and U8. `rea/protection-6l.json` describes U8 to it, and v409 refuses that file. Least headroom of the lowest limit: U6 0.091 A (0.104 before U10).
+- **Protection gate**: rea-hardware v410 and newer follow a path through a converter. The numbers below were regenerated with v411 on 28 Dec and did not change. All three port paths (USB, HDMI, ACC_5V) go through U6 and U8. `rea/protection-6l.json` describes U8 to it, and v409 refuses that file. Least headroom of the lowest limit: U6 0.090 A (0.091 A with +3V3 at 3.39 V, 0.104 before U10).
 
 | Number | Value | Source |
 |---|---|---|
@@ -260,7 +260,7 @@ Reasons and limits: [TABLES.md](TABLES.md). Both layouts must be synced with `to
 - **R56, 100k from +1V8 to GND:** at the typical 400 nA EN sits at 0.04 V. TI's figure 7-30 shows at most about 0.53 uA at 5.9 V in and 150 C, also typical: 0.055 V with R56 at its highest value (104k: 1 %, and 200 ppm/K over 125 K). The limit of 0.4 V is reached at 3.8 uA, 9.6 times the typical current and 7 times the highest curve. TI gives no maximum, so this is margin, not proof. The load is 19 uA at most on the 300 mA of ALDO1, and 1.8 V over 100k is 33 uW. A smaller resistor is not needed. The X-Powers sheet (v1.0) gives ALDO1 its own discharge path when it is off and no limit against a resistor at the output. The H616 sheet asks that VCC_PLL and VCC_IO rise together (p55) and has no rule for power-off (p56): R56 changes neither. The second source of U10, TLV75718P, has no pull-up at EN (10 nA typical).
 - **What R56 cannot hold:** more than 3.8 uA into +1V8 from outside. The one path found is an HDMI display that is on while our board is off: its 3.3 V termination reaches the TMDS balls of U1, which are in the VCC_HDMI domain (H616 sheet p25), and VCC_HDMI is on +1V8. No sheet says how much current gets through. +1V8 itself is then lifted too, so this is not AVCC alone. BRINGUP.md step 6b measures it.
 - **Copper of AVCC:** 2 mV for each of H17, D18 and H20, supply and ground together. That is the guide's 1.78 V, not only the 1.764 V of the H616 sheet.
-- **Heat of U3** is as before U10: 0.17 A on the 3.3 V pins at 50 C air needs an efficiency of 85 %. Typical: 94 %.
+- **Heat of U3** is as before U10: 0.17 A on the 3.3 V pins at 50 C air needs an efficiency of 85 %. Typical: 94 %. Since 29 Dec 86 %, with the highest +3V3 at 3.401 V.
 - **Start:** 36 uF more on +5V, and 2.2 uF of C55, which the model leaves out (under 1 %). The plug current during the ramp is 0.15 A nominal and 0.35 A at most, was 0.13 and 0.31 A.
 - **Output ripple of U3** is about 47 % higher with the smaller L2. It is not calculated further.
 
@@ -307,3 +307,21 @@ U10 C2870458: 216, second source above. L2 C24383011: 856. LP1-LP3 C5122469: 184
 
 - **Why:** EN of U10 stays under 0.4 V up to 38 uA into +1V8 from outside, was 3.8 uA. A display that is on while the board is off can feed more than either, so the row in TABLES.md 2a stays open.
 - **Nothing else changes:** no pin, no net, no other part. In the layouts only the value and the order code of R56.
+
+## CS7 from 100 nF to 1 uF, 29 Dec 2026 (branch fab/cs7-1u)
+| Part | Change | LCSC |
+|---|---|---|
+| CS7 | 100 nF -> 1 uF 10 V X5R 0201 CL03A105MP3NSNC, +0V9_VDD_SYS to GND | C170153, already on the BOM ten times |
+
+- **Why:** the highest impedance of VDD_SYS at the balls on layout D falls from about 493 to 212 mOhm by our analysis (`fab/analysis`, `pdn.py`, 19567d1). The guide draws 2 x 2.2 uF beside the two 22 uF (G p9), so 1 uF is nearer to it than 100 nF.
+- **The land changes:** from `lcsc:C_Murata_GRM033_KE14` to `lcsc:C_0201_0603Metric`, 1.10 x 0.40 mm of copper instead of 0.84 x 0.35. A layout has to be synced, not only relabelled.
+- **Total on VDD_SYS:** 78 uF nominal instead of 77. X p26 asks for at least 10 uF and gives no largest value and no soft-start time, so the start stays a measurement: BRINGUP.md 11.12. The start of the input was calculated again with 130 uF on the core rails.
+- **No 100 nF rule counted CS7:** the guide asks for none on VDD_SYS. The check of the capacitors (`board.decoupling`) treats up to 1 uF as a small part, so the same distances hold.
+
+## The same +3V3 in every calculation, 29 Dec 2026 (branch fab/true-power)
+R40 and R41 stay at 45.3k and 10k. Only the calculation changes, no part and no copper.
+- **Highest +3V3 is 3.401 V, not 3.39 V:** 60 K at 25 ppm/K and 50 nA into FB count too. The 5 V budget, the accessory power, the protection gate and the heat of U3 use it. The planned load of 5.77 W counts +3V3 at 3.318 V nominal; `five_volt.py` takes the divider, so another one changes the power by itself.
+- **Waiver 10 keeps its floors**, 4.634 / 4.767 / 4.900 V at 4.845 / 5.0 / 5.1 V at the plug: the difference is under 1 mV and vanishes in the rounding. R9.12 keeps 4.64, 4.77 and 4.90 V. U6 keeps 0.090 A in the protection gate, 0.091 before.
+- **Stricter: U3 needs 86 % efficiency at 0.74 A, not 85 %.** At 3.401 V the 0.17 A of the 3.3 V pins lose 0.4415 W at 85 %, 0.3 mW over what 170 C/W allow at 50 C air. Typical is 94 %.
+- **Least copper a layout must keep, held by tests:** at most **61.6 mV** from the plug to U8.10 and back at 5.1 V (`test_rail_case_6l.py`; g1 56.0 mV, 5.6 left), and at most **6.1 mV** from U3 to UW1.9 and back in the load case of the board, or the
+  30 mV reserve of the radio is gone (`test_board_current.py`; g1 6.2 mV, so 0.1 mV too much). No allowance was widened.

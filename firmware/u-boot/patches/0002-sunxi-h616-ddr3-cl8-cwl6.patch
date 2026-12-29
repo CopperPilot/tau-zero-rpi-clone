@@ -1,0 +1,114 @@
+sunxi: H616 DDR3: CL8 and CWL6 for 401 to 533 MHz
+
+U-Boot has two DDR3 settings for the H616, both from boot0: CL13 with CWL9, and CL9 with CWL7 when bit 8 of DRAM_SUNXI_TPR2 is set.
+It uses them at every clock. The data sheet of the DRAM (Samsung K4B4G1646E Rev 1.1 p47, table 51) allows CL13/CWL9 from 800 to
+933 MHz only and CL9/CWL7 above 533 to 667 MHz only; everything else is "Reserved ... not allowed" (p48 note 4). At 480 MHz it wants
+CL7 or CL8 with CWL6. This patch adds that set as an option that is off by default. Other boards write the same register values as before.
+
+CL8 and not CL7: note 2 calculates CL with the next smaller standard clock period, 13.91 / 1.875 = 7.4, so 8. CL7 needs a part
+that is binned down to 13.125 ns.
+
+The rule for the values comes from the two DDR3 sets (13/9 and 9/7). LPDDR3 (14/8) has the same first and third line, but CL - 2 and CWL - 2:
+  tcl = CL / 2 and tcwl = CWL / 2, rounded up (controller clocks, half the DRAM clock)     8/6: 4 and 3
+  t_rdata_en = CL - 4, t_wr_lat = CWL - 4 (dfitmg0 counts them in PHY clocks)              8/6: 4 and 2
+  PHY registers 0x14, 0x35c, 0x368, 0x374 = CL; 0x1c, 0x364, 0x370, 0x37c = CWL            8/6: 8 and 6
+  MR0 = 0x1940: CL8, WR 8 (15 ns is 7.2 clocks), DLL reset, fast exit; MR2 = 0x08: CWL6
+  init[3], init[4] = the same MR0 and MR2: the controller sends them by itself when it starts the DRAM, before U-Boot does. The CL9
+  set of boot0 leaves CL13 there; that is not changed.
+
+At 480 MHz, controller clock 4.167 ns, with ns_to_t() of the driver (needed: DDR3-1866 columns of tables 51 and 52, 2 KB page):
+  tRCD 16.7 ns (13.91), tRP 16.7 (13.91), tRC 54.2 (47.91), tRAS 41.7 (34), tFAW 50.0 (35), tRRD 16.7 (6), tRTP 8.3 (7.5),
+  tRFC 350 (260), tREFI 3867 (at most 3900), tRAS(max) 34.1 us (at most 35.1), tWR 16.7 (15),
+  write to precharge 9 controller clocks (needs 9), write to read 7 (7), read to write 4 (4).
+  tXS: ns_to_t(360) / 32 rounds down to 266.7 ns, under the 270 ns of the part, so this set rounds up: 400 ns.
+
+Precedent for the pair: the A80 in the same U-Boot takes CL 8 with CWL 6 from 1.875 to 2.5 ns (cl_cwl[] in dram_sun9i.c).
+No published setting for the H616 below 600 MHz was found. Not known: at 500 MHz and below the driver takes another way in the PHY (0x144 bit 7 on,
+0x14c = 0x20), which no H616 board in U-Boot uses.
+
+Origin: written for Tau Zero against U-Boot v2026.10, not sent upstream. Calculated, never run on hardware.
+Licence: GPL-2.0+, as the files it changes.
+---
+--- a/arch/arm/mach-sunxi/Kconfig
++++ b/arch/arm/mach-sunxi/Kconfig
+@@ -755,6 +755,17 @@ config DRAM_MBUS_CLK
+ 
+ endif
+ 
++config SUNXI_DRAM_H616_DDR3_CL8
++	bool "DDR3 at 401 to 533 MHz with CL8 and CWL6"
++	depends on SUNXI_DRAM_H616_DDR3_1333 && DRAM_SUN50I_H616
++	depends on DRAM_CLK > 400 && DRAM_CLK <= 533
++	help
++	  The boot0 timings use CL13 with CWL9, or CL9 with CWL7 when bit 8 of
++	  DRAM_SUNXI_TPR2 is set. JEDEC allows these pairs only at 800 to
++	  933 MHz and at 533 to 667 MHz. Say Y to use CL8 with CWL6, which is
++	  the pair of the DDR3-1066 range, 1.875 ns <= tCK < 2.5 ns.
++	  DRAM_SUNXI_TPR2 bit 8 has no effect then.
++
+ config DRAM_ZQ
+ 	int "sunxi dram zq value"
+ 	depends on !MACH_SUN50I_H616
+--- a/arch/arm/mach-sunxi/dram_sun50i_h616.c
++++ b/arch/arm/mach-sunxi/dram_sun50i_h616.c
+@@ -922,7 +922,10 @@ static bool mctl_phy_init(const struct dram_para *para,
+ 
+ 	switch (para->type) {
+ 	case SUNXI_DRAM_TYPE_DDR3:
+-		if (para->tpr2 & 0x100) {
++		if (IS_ENABLED(CONFIG_SUNXI_DRAM_H616_DDR3_CL8)) {
++			val = 8;
++			val2 = 6;
++		} else if (para->tpr2 & 0x100) {
+ 			val = 9;
+ 			val2 = 7;
+ 		} else {
+@@ -1052,7 +1055,10 @@ static bool mctl_phy_init(const struct dram_para *para,
+ 	writel(1, &mctl_ctl->swctl);
+ 	mctl_await_completion(&mctl_ctl->swstat, 1, 1);
+ 
+-	if (para->tpr2 & 0x100) {
++	if (IS_ENABLED(CONFIG_SUNXI_DRAM_H616_DDR3_CL8)) {
++		mr0 = 0x1940;			/* CL8, WR8, DLL reset */
++		mr2 = 0x08;			/* CWL6 */
++	} else if (para->tpr2 & 0x100) {
+ 		mr0 = 0x1b50;
+ 		mr2 = 0x10;
+ 	} else {
+--- a/arch/arm/mach-sunxi/dram_timings/h616_ddr3_1333.c
++++ b/arch/arm/mach-sunxi/dram_timings/h616_ddr3_1333.c
+@@ -48,12 +48,22 @@ void mctl_set_timing_params(const struct dram_para *para)
+ 	u8 tcwl		= 5;			/* JEDEC: 8 */
+ 	u8 t_rdata_en	= 9;			/* ? */
+ 	u8 t_wr_lat	= 5;			/* ? */
++	u32 init3	= 0x1f140004;		/* MR0, MR1 */
++	u32 init4	= 0x00200000;		/* MR2, MR3 */
+ 
+ 	u8 twtp;				/* (WL + BL / 2 + tWR) / 2 */
+ 	u8 twr2rd;				/* (WL + BL / 2 + tWTR) / 2 */
+ 	u8 trd2wr;				/* (RL + BL / 2 + 2 - WL) / 2 */
+ 
+-	if (para->tpr2 & 0x100) {
++	if (IS_ENABLED(CONFIG_SUNXI_DRAM_H616_DDR3_CL8)) {
++		tcl = 4;			/* CL8 / 2 */
++		tcwl = 3;			/* CWL6 / 2 */
++		t_rdata_en = 4;			/* CL - 4, as in both other sets */
++		t_wr_lat = 2;			/* CWL - 4, as in both other sets */
++		txs = DIV_ROUND_UP(ns_to_t(360), 32);
++		init3 = 0x19400004;		/* as mr0 in mctl_phy_init() */
++		init4 = 0x00080000;		/* as mr2 in mctl_phy_init() */
++	} else if (para->tpr2 & 0x100) {
+ 		tcl = 5;
+ 		tcwl = 4;
+ 		t_rdata_en = 5;
+@@ -89,8 +99,8 @@ void mctl_set_timing_params(const struct dram_para *para)
+ 	clrbits_le32(&mctl_ctl->init[0], 3 << 30);
+ 	writel(0x420000, &mctl_ctl->init[1]);
+ 	writel(5, &mctl_ctl->init[2]);
+-	writel(0x1f140004, &mctl_ctl->init[3]);
+-	writel(0x00200000, &mctl_ctl->init[4]);
++	writel(init3, &mctl_ctl->init[3]);
++	writel(init4, &mctl_ctl->init[4]);
+ 
+ 	writel(0, &mctl_ctl->dfimisc);
+ 	clrsetbits_le32(&mctl_ctl->rankctl, 0xff0, 0x660);

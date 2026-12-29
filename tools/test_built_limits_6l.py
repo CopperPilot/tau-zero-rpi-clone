@@ -59,18 +59,63 @@ def blob(tree):
     return u32(0xd00dfeed, 0, 40, 40 + len(body), 0, 17, 16, 0, len(text), len(body)) + body + text
 
 
-def spl(value=0x270072, times=1, address=bl.RFSHTMG):
+def spl(value=0x1d0054, times=1, address=bl.RFSHTMG):
     """The instructions of the real SPL: the address in x0 less 160, the value in w1."""
     top = address + 160
     one = [0xd2800000 | (top & 0xffff) << 5, 0xf2a00000 | (top >> 16) << 5, 0xd5033fbf, 0x52800001 | (value & 0xffff) << 5, 0x72a00001 | (value >> 16) << 5, 0xb8160001, 0xd65f03c0]
     return struct.pack(f"<{7 * times}I", *(one * times))
 
 
-def build(folder, uboot=None, linux=None, code=None, clk=648, kernel=bl.KERNEL, **damage):
-    code, one, two = code or spl(), blob(uboot or nodes()), blob(linux or nodes())
+CTL, PHY = bl.CTL, bl.PHY
+AT_480 = {CTL + 0x100: 0x090c080a, CTL + 0x104: 0x3020d, CTL + 0x108: 0x03040407, CTL + 0x110: 0x04020404, CTL + 0x120: 0x04041003, CTL + 0xdc: 0x19400004,
+          CTL + 0xe0: 0x80000, CTL + 0x190: 0x02848002, "MR0": 0x1940, "MR1": 4, "MR2": 8, "MR3": 0} | {PHY + r: 8 for r in (0x14, 0x35c, 0x368, 0x374)} \
+         | {PHY + r: 6 for r in (0x1c, 0x364, 0x370, 0x37c)}                     # what the built SPL writes at 480 MHz
+AT_648_CL13 = AT_480 | {CTL + 0x100: 0x0e110a0d, CTL + 0x104: 0x30312, CTL + 0x108: 0x0507050a, CTL + 0x110: 0x05020405, CTL + 0xdc: 0x1f140004, CTL + 0xe0: 0x200000,
+                        CTL + 0x190: 0x02898005, "MR0": 0x1f14, "MR2": 0x20} | {PHY + r: 13 for r in (0x14, 0x35c, 0x368, 0x374)} \
+    | {PHY + r: 9 for r in (0x1c, 0x364, 0x370, 0x37c)}                          # what the image of 28 December writes
+AT_648_CL9 = AT_648_CL13 | {CTL + 0x100: 0x0b110a0d, CTL + 0x108: 0x04050409, CTL + 0x190: 0x02858003, "MR0": 0x1b50, "MR2": 0x10} \
+    | {PHY + r: 9 for r in (0x14, 0x35c, 0x368, 0x374)} | {PHY + r: 7 for r in (0x1c, 0x364, 0x370, 0x37c)}
+
+
+def move(register, value, wide=0):
+    """MOVZ and MOVK of a 32-bit constant."""
+    return [(0xd2800000 if wide else 0x52800000) | (value & 0xffff) << 5 | register, (0xf2a00000 if wide else 0x72a00000) | (value >> 16) << 5 | register]
+
+
+def dram(values, clk, inner=()):
+    """A function that writes these DRAM settings, a call to it, and the DRAM parameters it is started with. `inner`: instructions before the first one."""
+    body = list(inner)
+    for at, value in sorted(values.items(), key=lambda v: str(v[0])):            # the mode registers come last: MR... sorts after the numbers
+        todo = [(at, value)] if isinstance(at, int) else [(CTL + 0x14, value), (CTL + 0x10, 0x80000030 | int(at[2]) << 12)]
+        for a, v in todo:
+            body += move(9, a, 1) + move(10, v) + [0xb900012a]                    # str w10, [x9]
+    body.append(0xd65f03c0)
+    return struct.pack(f"<{len(body) + 1}I5I", 0x94000001, *body, clk, 3, 0x03030303, 0x0e0e0e0e, 0x1c12)
+
+
+def uboot_config(clk):
+    return f"CONFIG_DRAM_CLK={clk}\nCONFIG_DRAM_SUNXI_DX_ODT=0x03030303\nCONFIG_DRAM_SUNXI_DX_DRI=0x0e0e0e0e\nCONFIG_DRAM_SUNXI_CA_DRI=0x1c12\n"
+
+
+GOOD = spl() + dram(AT_480, 480)
+
+
+def kernel_image(khz=148500, name=bl.HDMI_PARAM):
+    """The name at 100, struct kernel_param at 200, the variable at 300, two relocations."""
+    out = bytearray(400)
+    out[100:100 + len(name)], out[300:304] = name, struct.pack("<I", khz)
+    return bytes(out) + struct.pack("<9Q", 0, 0, 0, bl.KERNEL_AT + 200, bl.RELATIVE, bl.KERNEL_AT + 100, bl.KERNEL_AT + 232, bl.RELATIVE, bl.KERNEL_AT + 300)
+
+
+SCRIPT = b"# sun8i_drm_hdmi.max_clock=297000 would raise it\nsetenv bootargs \"console=tty0 video=HDMI-A-1:1920x1080@60\"\n"
+
+
+def build(folder, uboot=None, linux=None, code=None, clk=480, kernel=bl.KERNEL, ram=None, **damage):
+    code = (code or spl()) + dram(ram or AT_480, clk)
+    one, two = blob(uboot or nodes()), blob(linux or nodes())
     boot = code + b"BL31" + one
-    files = {bl.SPL: code, bl.BOOT: boot, bl.UBOOT: b"x" + one, bl.CARD: bytes(8192) + boot + bytes(100) + two, bl.TREES["u-boot"]: one, bl.TREES["linux"]: two,
-             "u-boot.config": f"CONFIG_DRAM_CLK={clk}\n".encode(), "linux.config": "".join(f"CONFIG_{k}=y\n" for k in kernel).encode()}
+    files = {bl.SPL: code, bl.BOOT: boot, bl.UBOOT: b"x" + one, bl.CARD: bytes(8192) + boot + bytes(100) + two + SCRIPT, bl.IMAGE: kernel_image(), bl.SCRIPT: SCRIPT, bl.TREES["u-boot"]: one, bl.TREES["linux"]: two,
+             "u-boot.config": uboot_config(clk).encode(), "linux.config": "".join(f"CONFIG_{k}=y\n" for k in kernel).encode()}
     files |= {k: v for k, v in damage.get("files", {}).items()}
     for name, data in files.items():
         (folder / name).write_bytes(data)
@@ -104,7 +149,7 @@ def test_each_limit_of_the_device_tree(tmp_path, change, words, which):
     assert bad and all(words in b for b in bad)
 
 
-@pytest.mark.parametrize("value, words", [(0x4e0072, "every 7704 ns"), (0x280072, "every 3951 ns"), (0x72, "every 0 ns"), (0x270040, "lasts 198 ns")])
+@pytest.mark.parametrize("value, words", [(0x3a0054, "every 7733 ns"), (0x1e0054, "every 4000 ns"), (0x54, "every 0 ns"), (0x1d0030, "lasts 200 ns")])
 def test_the_refresh_in_the_machine_code(tmp_path, value, words):
     bad = build(tmp_path, code=spl(value))
     assert len(bad) == 1 and words in bad[0]
@@ -121,14 +166,59 @@ def test_a_refresh_that_cannot_be_read_fails(tmp_path):
 
 
 def test_the_clock_counts(tmp_path):
-    assert "every" in build(tmp_path, clk=600)[0]                            # the same ticks last longer
+    assert "every" in build(tmp_path, clk=456)[0]                            # the same ticks last longer
+
+
+def ram_problems(values, clk=480, inner=()):
+    return list(bl.dram_problems(dram(values, clk, inner), bl.config(uboot_config(clk))))
+
+
+def test_cl_and_cwl_of_the_dram(capsys):
+    assert ram_problems(AT_480) == []
+    assert "CL8, CWL6, WR8; tAA 16.67 ns" in capsys.readouterr().out
+    assert ram_problems(AT_648_CL9, 648) == []
+    assert "needs the down binning" in capsys.readouterr().out
+    bad = ram_problems(AT_648_CL13, 648)                                      # the image of 28 December
+    assert len(bad) == 1 and bad[0].startswith("CL13 with CWL9 is allowed from 800 to 934 MHz only, the DRAM runs at 648 MHz; allowed there: CL9/CWL7 or CL10/CWL7")
+    for clk, values in ((648, AT_480), (480, AT_648_CL13), (480, AT_648_CL9), (384, AT_480), (552, AT_480), (528, AT_648_CL9), (672, AT_648_CL9)):
+        assert "MHz only" in ram_problems(values, clk)[0], clk
+
+
+@pytest.mark.parametrize("change, words", [
+    ({"MR0": 0x1950}, "CL9 with CWL6 is reserved"), ({"MR0": 0x1904}, "CL12 with CWL6 is reserved"), ({"MR0": 0x1900}, "CL0 with CWL6 is reserved"), ({"MR2": 0x10}, "CL8 with CWL7 is reserved"), ({"MR0": 0x1930}, "controller counts with"), ({"MR0": 0x1740}, "write recovery of 14.6 ns"),
+    ({CTL + 0x108: 0x03050407}, "controller counts with"), ({CTL + 0x108: 0x04040407}, "controller counts with"), ({CTL + 0x190: 0x02858002}, "controller counts with"),
+    ({CTL + 0x190: 0x02848003}, "controller counts with"), ({PHY + 0x14: 9}, "PHY counts with"), ({PHY + 0x374: 13}, "PHY counts with"), ({PHY + 0x37c: 9}, "PHY counts with"),
+    ({CTL + 0x100: 0x080c080a}, "tWR + write is 16"), ({CTL + 0x100: 0x0908080a}, "tFAW is 16"), ({CTL + 0x100: 0x090c0808}, "tRAS is 16"), ({CTL + 0x104: 0x3020b}, "tRC is 22"),
+    ({CTL + 0x104: 0x3010d}, "tRTP is 2"), ({CTL + 0x108: 0x03040406}, "write to read is 12"), ({CTL + 0x108: 0x03040307}, "read to write is 6"), ({CTL + 0x110: 0x03020404}, "tRCD is 6"),
+    ({CTL + 0x110: 0x04020104}, "tRRD is 2"), ({CTL + 0x110: 0x04020403}, "tRP is 6"), ({CTL + 0x120: 0x04041002}, "tXS is 128 DRAM clocks (266.7 ns)"), ({CTL + 0x120: 0x04040703}, "tXSDLL is 448")])
+def test_each_dram_setting(change, words):
+    bad = ram_problems(AT_480 | change)
+    assert bad and words in bad[0]
+
+
+def test_dram_settings_that_cannot_be_read_fail():
+    assert "unknown value decides" in ram_problems(AT_480, inner=[*move(9, CTL + 0x24, 1), 0xb9400129, 0x34000049])[0]      # cbz on what a register returns
+    assert "unknown instruction" in ram_problems(AT_480, inner=[0x4e080c00])[0]                                             # a vector instruction
+    assert "0x4800014 is not set" in ram_problems({k: v for k, v in AT_480.items() if k != PHY + 0x14})[0]
+    assert "0 functions" in ram_problems({k: v for k, v in AT_480.items() if k != "MR3"})[0]
+    code = dram(AT_480, 480)
+    assert "2 times" in list(bl.dram_problems(code + code[-20:], bl.config(uboot_config(480))))[0]
+    assert "0 times" in list(bl.dram_problems(code, bl.config(uboot_config(504))))[0]
+
+
+def test_the_model_takes_the_way_the_parameters_give():
+    """Loads the DRAM type from the parameters: only for DDR3 (3) it goes on to the settings, as in the SPL."""
+    inner = [0xb9400408, 0x71000d1f, 0x54000040, 0xd65f03c0]                                                                # ldr w8, [x0, #4]; cmp w8, #3; b.eq; ret
+    assert ram_problems(AT_480, inner=inner) == []
+    inner[1] = 0x71001d1f                                                                                                   # cmp w8, #7
+    assert "0 functions" in ram_problems(AT_480, inner=inner)[0]
 
 
 def test_files_that_are_not_the_recorded_or_not_in_the_image(tmp_path):
-    assert build(tmp_path, files={bl.CARD: bytes(8192) + spl() + b"BL31" + blob(nodes()) + bytes(9)}) == [] # both trees are the same here
+    assert build(tmp_path, files={bl.CARD: bytes(8192) + GOOD + b"BL31" + blob(nodes()) + bytes(9) + SCRIPT}) == [] # both trees are the same here
     other = blob(nodes(cap=600000000))
-    assert build(tmp_path, files={bl.BOOT: spl() + other})[0].endswith("another boot file")
-    assert any("another Linux device tree" in b for b in build(tmp_path, files={bl.CARD: bytes(8192) + spl() + b"BL31"}))
+    assert build(tmp_path, files={bl.BOOT: GOOD + other})[0].endswith("another boot file")
+    assert any("another Linux device tree" in b for b in build(tmp_path, files={bl.CARD: bytes(8192) + GOOD + b"BL31"}))
     build(tmp_path)
     (tmp_path / bl.SPL).write_bytes(b"new")
     assert any(b == f"{bl.SPL} is not the recorded one" for b in bl.problems(tmp_path, tmp_path / "SUMS"))
@@ -138,3 +228,11 @@ def test_files_that_are_not_the_recorded_or_not_in_the_image(tmp_path):
 
 def test_a_kernel_without_the_drivers_fails(tmp_path):
     assert "SUN8I_THERMAL" in build(tmp_path, kernel=[k for k in bl.KERNEL if k != "SUN8I_THERMAL"])[0]
+
+
+def test_the_limit_of_the_hdmi_pixel_clock(tmp_path):
+    assert "no limit for the HDMI" in build(tmp_path, files={bl.IMAGE: kernel_image(name=b"other.max_clock")})[0]
+    assert "no limit for the HDMI" in build(tmp_path, files={bl.IMAGE: kernel_image()[:-24]})[0]
+    assert "clock of 594000 kHz" in build(tmp_path, files={bl.IMAGE: kernel_image(594000)})[0]
+    raised = SCRIPT.replace(b"tty0", b"tty0 sun8i_drm_hdmi.max_clock=297000")
+    assert any("boot script changes" in b for b in build(tmp_path, files={bl.SCRIPT: raised}))
