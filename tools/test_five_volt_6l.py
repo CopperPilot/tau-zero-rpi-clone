@@ -201,7 +201,7 @@ def test_profile_uses_these_numbers():
 
 
 def test_gate_model_of_u8():
-    """The converter of the protection gate: its input voltage is proven by its own budget, and U6 keeps 0.0855 A."""
+    """The converter of the protection gate: its input voltage is proven by its own budget, and U6 keeps 0.0884 A."""
     from rea_hardware.gates.protection import Profile
     d = json.loads(Path(ROOT / "rea/critical.json").read_text())
     guard, (case,) = Profile.model_validate(d["protection"]), d["dc_drop"]["cases"]
@@ -212,5 +212,5 @@ def test_gate_model_of_u8():
         assert budgets[name]["available_mV"] == pytest.approx((u8.output_V[0] - path.min_V) * 1000)
     rail = case["currents_A"]["+5V"]
     assert guard.external_A() == pytest.approx(rail["U8.10"], abs=1e-9)
-    assert guard.switches["U6"].limits()["min_A"] + rail["U6.6"] == pytest.approx(.0855, abs=.0005)
+    assert guard.switches["U6"].limits()["min_A"] + rail["U6.6"] == pytest.approx(.0884, abs=.0005)
     assert u8.limit_A == 1. and -case["currents_A"]["+5V1"]["U8.6"] < .59

@@ -9049,5 +9049,25 @@
  "plane_paths.CS13_1V8.CS13.1": {
   "value": "U1.J12",
   "sense": "equal"
+ },
+ "dc_drop.VCC_DRAM U1.L10.available_mV": {
+  "value": 33.0,
+  "sense": "max"
+ },
+ "dc_drop.VCC_DRAM U1.L11.available_mV": {
+  "value": 33.0,
+  "sense": "max"
+ },
+ "dc_drop.VCC_DRAM U1.L12.available_mV": {
+  "value": 33.0,
+  "sense": "max"
+ },
+ "dc_drop.VCC_DRAM U1.L13.available_mV": {
+  "value": 33.0,
+  "sense": "max"
+ },
+ "dc_drop.VCC_DRAM U1.L9.available_mV": {
+  "value": 33.0,
+  "sense": "max"
  }
 }

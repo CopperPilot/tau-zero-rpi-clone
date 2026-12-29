@@ -38,7 +38,7 @@ def test_the_old_limit_of_the_5v_pins_is_in_the_baseline():
 
 @pytest.mark.parametrize("name, value", [
     ("groups.DDR_CTRL.tolerance_mm", 50.), ("ddr.ck_pn", 2.), ("ddr.dqs_pn", 2.), ("ddr.space_other", 3.), ("ddr.ck_leads_dqs", 0.),
-    ("dc_drop.DRAM UD1.B2.available_mV", 36.), ("reference.max_gap_mm", 5.), ("supply.rail_floor_V", 3.),
+    ("dc_drop.DRAM UD1.B2.available_mV", 36.), ("dc_drop.VCC_DRAM U1.L9.available_mV", 36.), ("reference.max_gap_mm", 5.), ("supply.rail_floor_V", 3.),
     ("usb.USB1.min_coupling", .01), ("sections.tolerance", .4), ("mlcc.vbat.minimum_uF", .067), ("process.slot_ring_mm", .1),
     ("bodies.C85923.CS13.minimum_gap_mm", .01), ("feedback.SD.limits_V", [1, 9]), ("startup.oscillator.min_ns", 0)])
 def test_a_loosened_limit_is_seen(name, value):
