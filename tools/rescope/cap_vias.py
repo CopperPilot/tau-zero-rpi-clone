@@ -4,7 +4,7 @@
 
 board.decoupling asks for 0.7 mm to a via that reaches a pour on a plane layer. That limit is the pipeline's own (rea_hardware/decap.py, no source).
 A board that declares plane layers is measured on those, as the gate does. The reference board (docs/fab/COMMON_ROWS.md) has four layers and none declared,
-so there a pour on any layer counts: its column can only be shorter than a measurement by our rule, never longer.
+so there a pour on any layer counts: its column is a rough figure, and may also miss a via our rule would find.
 A pad counts only when its copper leads to the via without leaving a disk of SEARCH_MM round it.
 answers.py uses it for draft B11.
 """
