@@ -1,7 +1,10 @@
 """The numbers in docs/fab/electrical/STARTUP.md come from tools/rescope/startup_sim.py."""
+import re
+
 import pytest
 
 from rescope import startup_sim as sim
+from rescope.make_critical import ROOT, STEM, Design
 
 
 @pytest.fixture(scope="module")
@@ -52,6 +55,33 @@ def test_usb_hot_plug(spice):
         for at_port in (False, True):
             assert sim.droop(spice, "1 m cable", lag, bulk_uF=120, at_port=at_port)[0] <= .33
             assert sim.droop(spice, "plugged in directly", lag, bulk_uF=120, at_port=at_port)[0] > .9
+
+
+def test_the_hot_plug_dip_is_not_worse_than_the_owner_accepted(spice):
+    """Owner decision 3 of 29 Dec: accepted at the size written in TABLES.md section 8 row 6. The 8.2 uF of the model are three CL10A226MP8NUNE (CHANGES.md)."""
+    text = (ROOT / "docs/fab/electrical/TABLES.md").read_text()
+    row = re.search(r"^\| 6 \|.*$", text, re.M)[0]
+    volt, us = (float(re.search(rf"at most \*\*([\d.]+) {unit}\*\*", row)[1]) for unit in ("V", "us"))
+    assert (volt, us) == sim.ACCEPTED_DROOP == (2.8, 30.)
+    got = {(cable, lag): sim.droop(spice, cable, lag) for cable in sim.CABLE for lag in sim.LAGS}
+    assert not sim.hot_plug_faults(got) and max(d for d, _ in got.values()) > 2.7 and max(t for _, t in got.values()) > 29     # the limit is the size, not more
+    schematic = Design(ROOT / f"hardware/{STEM}.kicad_sch")
+    assert {(schematic.code[c], schematic.net[f"{c}.1"]) for c in ("C46", "C47", "C49")} == {("C86295", "+5V1")}
+
+
+@pytest.mark.parametrize("row, fails", [((2.8, 30.), False), ((2.81, 20.), True), ((2., 30.1), True), ((float("nan"), 1.), True)])
+def test_a_worse_dip_fails(row, fails):
+    assert bool(sim.hot_plug_faults({"x": row})) is fails
+
+
+def test_the_script_ends_with_an_error_when_the_dip_is_worse(spice, monkeypatch, capsys):
+    monkeypatch.setattr("sys.argv", ["startup_sim.py"])
+    monkeypatch.setattr(sim, "CASES", {})
+    monkeypatch.setattr(sim, "sweep", lambda s: [(dict(), 4.5, 4.7, 5.)])
+    sim.main()
+    monkeypatch.setattr(sim, "ACCEPTED_DROOP", (2.7, 30.))
+    with pytest.raises(SystemExit, match="plugged in directly.*Accepted are 2.7 V"):
+        sim.main()
 
 
 def test_a_bulk_capacitor_behind_u4_resets_a_board_at_its_peak(spice):

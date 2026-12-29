@@ -135,6 +135,8 @@ Bdev usb 0 I=(v(usb)>4)?{device_A}:0
 Rdev usb 0 1k"""
 
 
+# Owner decision 3 of 29 Dec, docs/fab/electrical/TABLES.md section 8 row 6: dip of +5V1 in V, time in us that it is over 330 mV. Anything worse is a new question
+ACCEPTED_DROOP = (2.8, 30.)
 CABLE = {"plugged in directly": (.06, 20e-9), "1 m cable": (.524, 1e-6)}
 
 
@@ -170,6 +172,12 @@ Vs s 0 pwl(0 0 0.02m 0 0.02001m 1)
 .end""", ("time", "e"))
     rows = [(t, v) for t, v in zip(d["time"], d["e"]) if t > 19e-6]
     return round(volt - min(v for t, v in rows), 2), round(1e6 * sum(b[0] - a[0] for a, b in zip(rows, rows[1:]) if a[1] < volt - .33), 1)
+
+
+def hot_plug_faults(rows):
+    """The cases that are worse than the owner accepted. rows: {name: (dip, time)}."""
+    return [f"{name}: dip {dip} V, {us} us over 330 mV. Accepted are {ACCEPTED_DROOP[0]} V and {ACCEPTED_DROOP[1]:.0f} us"
+            for name, (dip, us) in rows.items() if not (dip <= ACCEPTED_DROOP[0] and us <= ACCEPTED_DROOP[1])]
 
 
 def analyse(d, start=0.0, floor_from=None):
@@ -232,6 +240,7 @@ def sweep(spice, volt=4.845):
     return rows
 
 
+LAGS = 2e-6, 4e-6
 DROOP = {"as it is": {}, "120 uF, 35 mOhm on +5V1": dict(bulk_uF=120), "120 uF, 35 mOhm behind U4": dict(bulk_uF=120, at_port=True)}
 
 
@@ -265,9 +274,12 @@ def main():
     result = {name: solve(spice, name) for name in CASES}
     for name, row in result.items():
         print(name + ": " + ", ".join(f"{k} {v}" for k, v in row.items()))
+    built = {}
     for cable in CABLE:
         for name, kw in DROOP.items():
-            got = [droop(spice, cable, lag, **kw) for lag in (2e-6, 4e-6)]
+            got = [droop(spice, cable, lag, **kw) for lag in LAGS]
+            if not kw:
+                built |= {f"USB hot-plug, {cable}, response of U8 {lag * 1e6:.0f} us": row for lag, row in zip(LAGS, got)}
             print(f"USB hot-plug, {cable}, {name}: dip {got[0][0]} to {got[1][0]} V, over 330 mV for {got[0][1]} to {got[1][1]} us")
     rows = sweep(spice)
     worst = min(rows, key=lambda r: r[1])
@@ -276,6 +288,9 @@ def main():
     if args.json:
         with open(args.json, "w") as f:
             json.dump(dict(parts=PARTS, cases=result), f, indent=1)
+    bad = hot_plug_faults(built)
+    if bad:
+        raise SystemExit("\n".join(["FAIL", *bad]))
 
 
 if __name__ == "__main__":

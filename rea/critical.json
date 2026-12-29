@@ -11465,7 +11465,7 @@
           19.2
         ],
         "ron_mohm": 54,
-        "max_track_mm": 1.1,
+        "max_track_mm": 1.4,
         "max_vias": 0,
         "local": {
           "U4.B1": {
@@ -11519,7 +11519,7 @@
           19.2
         ],
         "ron_mohm": 54,
-        "max_track_mm": 1.1,
+        "max_track_mm": 1.4,
         "max_vias": 0,
         "local": {
           "U5.B1": {
@@ -11574,7 +11574,7 @@
           19.2
         ],
         "ron_mohm": 54,
-        "max_track_mm": 1.1,
+        "max_track_mm": 1.4,
         "max_vias": 0,
         "local": {
           "U9.B1": {

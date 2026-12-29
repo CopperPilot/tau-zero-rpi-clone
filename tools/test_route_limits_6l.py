@@ -1,4 +1,5 @@
 """Track limits next to U8: the feedback route, its clearance to L1 and L2, and the limits that may not move without a waiver."""
+from collections import Counter, defaultdict
 import json
 from pathlib import Path
 from types import SimpleNamespace
@@ -6,6 +7,7 @@ from types import SimpleNamespace
 import pytest
 
 from rea_hardware import routing
+from rea_hardware.gates import GateResult, protection
 from rescope import fb_clearance, limits, make_critical
 
 ROOT = make_critical.ROOT
@@ -77,6 +79,8 @@ def test_what_it_does_not_judge_is_written_down():
 LOOSER = {"U8.4-R50.2": (1.5, 1.65), "U4.C2-R45.1": (1.1, 1.4), "U5.C2-RH12.1": (1.1, 1.4), "U9.C2-R54.1": (1.1, 1.4), "U4.C1-CU4.2": (1.5, 1.55),
           "U9.C1-C50.2": (1.5, 1.55), "U5.C1-RH12.2": (1.5, 1.95), "U8.10-C45.1": (1.5, 2.), "U8.6-C46.1": (1.5, 2.)}
 
+ILIM = ("U4", "U5", "U9")
+
 
 def test_the_waivers_cover_exactly_these_route_limits():
     allowed = {k: v for k, v in limits.waived().items() if k.startswith("local_routes.")}
@@ -89,12 +93,73 @@ def test_the_waivers_cover_exactly_these_route_limits():
     assert profile == ROUTES and all(ROUTES[k]["max_mm"] == v for k, (_, v) in LOOSER.items())
 
 
-def test_the_same_tracks_keep_the_limit_of_the_protection_gate():
-    """A question to the owner. His decision names local_routes only."""
+def test_the_waivers_cover_three_limits_of_the_protection_gate():
+    """Owner decision 2 of 29 Dec, WAIVERS.md rows 22 to 24."""
+    names = {f"protection.{ref}.max_track_mm" for ref in ILIM}
+    assert {k: v for k, v in limits.waived().items() if k.startswith("protection")} == dict.fromkeys(names, 1.4)
     old, new = json.loads(limits.BASELINE.read_text()), limits.current()
-    for ref in ("U4", "U5", "U9"):
-        name = f"protection.{ref}.max_track_mm"
-        assert old[name]["value"] == new[name]["value"] == 1.1 and name not in limits.waived()
+    looser = {r[0]: r[1:4] for r in limits.compare(old, new) if r[0].startswith("protection") and r[3] == "looser"}
+    assert looser == dict.fromkeys(names, (1.1, 1.4, "looser")) and not limits.failures(old, new)
+
+
+@pytest.mark.parametrize("edit", [
+    *(lambda s, ref=ref: s[ref].update(max_track_mm=1.41) for ref in ILIM), lambda s: s["U6"].update(max_track_mm=2.11), lambda s: s["U4"].update(max_vias=1),
+    lambda s: s["U5"]["local"]["U5.B1"].update(max_mm=2.51), lambda s: s["U9"]["local"]["U9.B1"].update(min_nominal_uF=.9), lambda s: s["U4"].update(error_fraction=.26),
+    lambda s: s["U6"].update(ceiling_A=3.01)])
+def test_any_other_looser_protection_limit_still_fails(edit):
+    changed = json.loads(make_critical.OUT.read_text())
+    edit(changed["protection"]["switches"])
+    assert limits.failures(json.loads(limits.BASELINE.read_text()), limits.current(changed))
+
+
+@pytest.mark.parametrize("row", (22, 23, 24))
+def test_without_its_row_the_protection_limit_fails(row, tmp_path, monkeypatch):
+    text = (ROOT / "docs/WAIVERS.md").read_text()
+    assert text.count(f"| {row} ACCEPTED |") == 1
+    (tmp_path / "docs").mkdir()
+    (tmp_path / "docs/WAIVERS.md").write_text(text.replace(f"| {row} ACCEPTED |", f"| {row} |"))
+    old, new = json.loads(limits.BASELINE.read_text()), limits.current()
+    monkeypatch.setattr(limits, "ROOT", tmp_path)
+    assert [r[0] for r in limits.failures(old, new)] == [f"protection.{ILIM[row - 22]}.max_track_mm"]
+
+
+class Fitted:
+    """Every part and contact as the profile wants them: only the ILIM track is on trial. The board in hardware/ is an old layout without U9."""
+    def __init__(self, sw):
+        r, control = sw.resistor, {k: v or "ON" for k, v in sw.control.items()}
+        self.net = {sw.vin: "IN", sw.vout: "OUT", sw.ground: "GND", sw.ilim: "ILIM", r.junction: "ILIM", r.outside: "GND", **control, **{p: f"open {p}" for p in sw.unused}}
+        self.caps = {c.hot.split(".")[0] for c in sw.local.values()}
+        for pin, c in sw.local.items():
+            self.net |= {c.hot: self.net[pin], c.cold: "GND"}
+        self.r, self.numbered, self.nodes = r, defaultdict(Counter), defaultdict(Counter)
+        for pin, net in self.net.items():
+            self.numbered[pin.split(".")[0]][pin] += 1
+            self.nodes[net][pin] += 1
+        for net in control.values():
+            self.nodes[net]["U0.1"] += 1
+
+    def part(self, ref, _):
+        value = str(self.r.ohm) if ref == self.r.ref else "10uF" if ref in self.caps else "x"
+        return SimpleNamespace(ref=ref, side="front", value=value)
+
+    def pad(self, pin, net=None):
+        assert net is None or self.net[pin] == net, pin
+        return SimpleNamespace(net=self.net[pin], x=0, y=0)
+
+
+@pytest.mark.parametrize("ref, limit", [*((ref, 1.4) for ref in ILIM), ("U6", 2.1)])
+def test_the_gate_measures_the_routed_length_of_the_ilim_net(monkeypatch, ref, limit):
+    """The whole copper of the net on the board counts, in two pieces here."""
+    sw = protection.Profile.model_validate(json.loads(make_critical.OUT.read_text())["protection"]).switches[ref]
+    monkeypatch.setattr(protection, "_Fit", lambda *_: Fitted(sw))
+    profile = SimpleNamespace(input_pin="TYPEC1.A4B9", connector=None, converters={}, switches={ref: sw}, paths={}, ground_net="GND")
+
+    def said(length, vias=0):
+        result = GateResult("x", "x", "x")
+        layout = board(("ILIM", "F.Cu", (0, 0), (1, 0)), ("ILIM", "F.Cu", (1, 0), (length, 0)), ("GND", "F.Cu", (0, 1), (9, 1)), vias=[("ILIM", 0, 0)] * vias)
+        protection.check_layout(layout, [], profile, result)
+        return [f.message for f in result.findings]
+    assert said(limit) == [] and said(limit + .01) == said(limit, vias=3) == ["[protection] Missing or excessive ILIM routing"]
 
 
 @pytest.mark.parametrize("name, value", [*((k, v + .05) for k, (_, v) in LOOSER.items()), ("U8.10-C48.1", 3.1), ("U4.C1-R45.2", 1.55), ("U8.4-R51.1", 3.1)])
