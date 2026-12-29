@@ -89,6 +89,28 @@ def test_gates():
     assert r.gates([], False)(0, '{"results": []}') == [("Gates", False, "no gate ran")]
 
 
+def test_the_shop_may_be_empty_when_jlcpcb_has_the_part(tmp_path):
+    """Figures of 29 Dec 2026: C106226 is at 0 in LCSC's shop only, C114218 at JLCPCB too."""
+    from rescope.answers import jlc_stock
+    shop, tf1 = "C106226 LCSC stock 0, need 10", ["C114218 LCSC stock 4, need 5", "C114218 JLCPCB assembly stock 0, need 5"]
+    parts = {"C106226": dict(required=10, lcsc_stock=0, jlc_stock=101152, jlc_planned=34), "C114218": dict(required=5, lcsc_stock=4, jlc_stock=0, jlc_planned=5)}
+
+    def row(messages, change=None):
+        path = tmp_path / "parts.json"
+        path.write_text(json.dumps(parts | {"C106226": parts["C106226"] | (change or {})}))
+        (_, ok, text), = r.gates(["sourcing.bom"], True, jlc_stock(path))(1, json.dumps(dict(results=[gate("sourcing.bom", "FAIL", *messages)])))
+        return ok, text
+    ok, text = row([shop])
+    assert ok and "JLCPCB has 101152 for assembly, needs 34" in text
+    ok, text = row([shop, *tf1])
+    assert not ok and "2 errors left, 1 answered" in text and all(m in text for m in tf1)
+    for change in (dict(jlc_stock=33), dict(jlc_stock=None), dict(jlc_planned=None)):  # attrition not covered, not known
+        assert not row([shop], change)[0], change
+    assert not row(["C106226 could not be checked: lookup failed"])[0]
+    (tmp_path / "parts.json").unlink()
+    assert jlc_stock(tmp_path / "parts.json")("sourcing.bom", "", shop) is None
+
+
 def test_information_is_shown_apart_and_never_as_a_pass(rel):
     names = sorted(r.INFORMATION)
     assert names == ["board.routing_plan", "brand.clean", "schematic.drawing", "schematic.plan"]
