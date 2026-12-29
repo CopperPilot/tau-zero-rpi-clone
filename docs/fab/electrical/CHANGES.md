@@ -348,7 +348,7 @@ R40 and R41 stay at 45.3k and 10k. Only the calculation changes, no part and no 
 | CW29 | empty -> **2.2 nH** +/-0.1 nH, Murata LQP03HQ2N2B02D, same land | C1329438, stock 46362 |
 
 - **Why:** C17531353 had no stock on 29 and 30 Dec, at JLCPCB and at LCSC.
-- **No pad moves.** In the layouts the values and order codes of the three parts change, and CW29 is fitted. The references stay: R10 is now a capacitor, CW29 a coil. The ground strip, slit and feed patch of h11 (TABLES.md 6a) are needed with either antenna.
+- **No pad moves.** In the layouts the values and order codes of the three parts change, and CW29 is fitted. The references stay: R10 is now a capacitor, CW29 a coil. The ground strip, slit and feed patch of h11 (TABLES.md 6b) are needed with either antenna.
 - **CPL: ANT1 gets half a turn more** (`jlc_angles.HALF_TURN`). JLCPCB's footprint has the feed on the other side than that of C17531353. Seen in the assembly preview of layout D on 30 Dec: pin 1 on our pad 1.
 - **Matching:** the two values of the maker (p10), but the coil sits at the antenna, CW29, not at the radio. Calculated at R10.1 before tuning: **4.3 dB at worst, 7.4 dB median, against the 6.0 dB of R9.10** (`antenna_match.py`). This counts only with the strip, slit and feed patch of h11. R9.10 stays open until it is measured and tuned.
 - **Clear ground is 0.5 mm less deep than Abracon asks**, 3.0 mm instead of 3.5 mm, on all six layers. By the loop model that shifts the antenna by at most +1.9 %; at that shift 2.5 dB at worst, 5.7 median.

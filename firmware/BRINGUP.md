@@ -416,7 +416,7 @@ TABLES section 8 row 11. AMPAK gives no value for LW1.
 
 TABLES section 8 row 12. Fitted is ANT1 Abracon AANI-CH-0070 with R10 5.1 pF and CW29 2.2 nH; CW28 stays empty. The antenna layout is checked before the order.
 - **Instrument:** vector network analyser for 2.4 GHz, calibrated at the end of a thin 50 Ohm coaxial cable.
-- **Expect to tune.** Calculated before tuning, at R10.1: Abracon 4.3 dB at worst and 7.4 dB median, Johanson 8.1 dB, less if our ground shifts the antenna (TABLES section 6a). No fixed set of parts is sure to reach 6.0 dB.
+- **Expect to tune.** Calculated before tuning, at R10.1: Abracon 4.3 dB at worst and 7.4 dB median, Johanson 8.1 dB, less if our ground shifts the antenna (TABLES section 6b). No fixed set of parts is sure to reach 6.0 dB.
 - **Parts:** Abracon AANI-CH-0070: R10 5.1 pF, CW29 2.2 nH, CW28 empty. Johanson: R10 0 Ohm, CW28 and CW29 empty.
 - **Method:** board off, in its final position, nothing within 30 cm. Remove R10 and CW29. Cable centre to R10.2, shield to the nearest ground. Measure S11 of the bare antenna, size and phase, from 2400 to 2483.5 MHz. Choose the parts from this curve (Smith chart, or `worst` in `tools/rescope/antenna_match.py`). Fit CW29. Lift R10 at R10.1, cable to its free end, and measure again. Then refit R10, and CW28 if chosen.
 - **Tuning range:** R10 a capacitor of 2.7 to 33 pF, CW29 a coil of 1.0 to 4.7 nH, CW28 empty or 0.5 to 2.2 pF. **No coil at CW28**: it would join the RF pin of the radio to GND for DC, and AMPAK does not say whether that is allowed.

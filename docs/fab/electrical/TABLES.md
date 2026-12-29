@@ -535,11 +535,11 @@ Path: UW1.2 -> RF_LINE -> R10 **5.1 pF** in series -> ANT1.1/.4 with CW29 2.2 nH
 | Layout requirement (testable) | Source | Base layout | Result |
 |---|---|---|---|
 | Copper-free area 5.0 x 3.0 mm on **every** layer | J p3 | Rule areas x 145.5-150.5, y 90-93 on F, B, In1-In4 | PASS |
-| Copper-free area **4.6 x 3.5 mm** on every layer | AB p2, p5 | 5.0 x 3.0 mm: 0.4 mm wider, **0.5 mm less deep** | **Not met by 0.5 mm, and it stays so.** By the loop model of 6a it shifts the antenna by at most +1.9 %. Tuned on the first board |
+| Copper-free area **4.6 x 3.5 mm** on every layer | AB p2, p5 | 5.0 x 3.0 mm: 0.4 mm wider, **0.5 mm less deep** | **Not met by 0.5 mm, and it stays so.** By the loop model of 6b it shifts the antenna by at most +1.9 %. Tuned on the first board |
 | Area touches the board edge, mid-edge preferred | J p3 | Edge at y = 90 | PASS |
 | Antenna centre 0.95 mm from the feed-side end, 4.0 mm to the far end | J p3 | Centre 146.45, 90.85 = 0.95 mm | PASS |
-| GND pad centres 0.55 mm and feed pad centres 1.15 mm from the edge | J p3 | Centre at 0.85 mm | PASS |
-| Pads 0.25 x 0.30 mm; ground strip, slit and feed patch | J p3, AB p5 | **Missing on every layout up to h9**, 6a | **FAIL until h11**, `tools/rescope/antenna.py` |
+| GND pad centres 0.65 mm and feed pad centres 1.25 mm from the edge | J p3 (Rev 4.1); AB p5 0.35 and 0.95 | 0.55 and 1.15 mm | **0.1 mm nearer to the edge than J**, 0.2 mm further in than AB. No tolerance is given; the parts stay, 6b |
+| Pads 0.25 x 0.30 mm; ground strip, slit and feed patch | J p3, AB p5 | **Missing on every layout up to h9**, 6b | **FAIL until h11**, `tools/rescope/antenna.py` |
 | 50 Ohm coplanar feed over unbroken ground | J p3 | 0.155 mm wide, about 20 mm long; must be recalculated for the final stackup | Layout check |
 | Pi matching slots (shunt-series-shunt) at the antenna | J p3, AB p10 | CW28 empty, R10 5.1 pF, CW29 2.2 nH. The maker has the same two values with the coil on the radio side | PASS on the schematic; tune on the first board |
 | No DC path from the RF pin of the radio to GND | A says nothing about DC on WL_BT_ANT | **CW28 stays empty**, and R10, a capacitor, separates the pin from CW29 and the antenna | PASS on the schematic. Never a coil at CW28 |
@@ -554,7 +554,7 @@ Stock at JLCPCB on 30 Dec 2026: ANT1 C50311081 43, R10 C541189 (Yageo CC0201CRNP
 
 **CPL of ANT1: half a turn more than before.** JLCPCB's library footprint of C50311081 has the feed where ours has GND. `jlc_angles.HALF_TURN`; with the old angle the feed would be on GND.
 
-### 6a. Ground loop of the antenna, 30 Dec 2026
+### 6b. Ground loop of the antenna, 30 Dec 2026
 **Every layout up to h9 leaves the loop of the antenna open.** It has no ground strip along the board edge, a track joins pins 2 and 3, and the feed is a thin track. No check looked for it. All antenna figures from before this section assumed the makers' copper and are void. `tools/rescope/antenna.py` now demands strip, slit and patch.
 
 AB = Abracon AANI-CH-0070, https://www.lcsc.com/datasheet/C50311081.pdf. J p3 = Rev 4.1. In mm; "from the edge" is the board edge at y 90.
@@ -562,7 +562,7 @@ AB = Abracon AANI-CH-0070, https://www.lcsc.com/datasheet/C50311081.pdf. J p3 = 
 | Dimension | J p3 | AB p5 | h9 | h11, ordered | Follow |
 |---|---|---|---|---|---|
 | Clear ground, wide x deep, all layers | 5.0 x 3.0 | **4.6 x 3.5** | **5.0 x 3.0** | the same | J yes. **AB no**: 0.4 wider, 0.5 less deep. By the loop model that shifts AB by at most +1.9 %, 5.0 x 3.5 by -2.5 % |
-| Ground strip across the clear area, from the edge | 0.1 to 0.8 | 0 to 0.5 | **none** | 0.3 to 0.7 | Yes, 0.4 wide. Our copper ends 0.3 from the edge, see below |
+| Ground strip across the clear area, from the edge | 0.1 to 0.8 | 0 to 0.5 | **none** | 0.3 to 0.7 | **Partly**: 0.4 wide instead of 0.7 and 0.5, because our copper ends 0.3 from the edge, see below |
 | Slit between pins 2 and 3, to the edge | 0.1 | 0.1 | **bridged by a track** | 0.1 | Yes |
 | Slit from the feed side of the clear area | 0.9 | 1.0 | 0.9 | 0.9 | J yes, AB 0.1 off |
 | Ground lands from the edge | 0.5 to 0.8 | 0.2 to 0.5 | 0.4 to 0.7 | the same | Between the two, the parts stay |
@@ -576,6 +576,7 @@ AB = Abracon AANI-CH-0070, https://www.lcsc.com/datasheet/C50311081.pdf. J p3 = 
 
 - **Feed patch:** the drawing decides. By estimate it takes 0.2 to 0.3 nH out of the way from CW29 to the antenna. In the model every 0.3 nH more costs 0.4 to 0.8 dB at worst.
 - **0.3 mm to the edge** makes the strip narrower than drawn, so the loop is larger by calculation: at most -4.1 % in frequency against Johanson's board, +1.9 % against Abracon's. With 0.2 mm it would be -2.8 and +3.0 %. It stays 0.3 mm for the Abracon part. For a Johanson part 0.2 mm would be better.
+- **"At most" holds for the loop alone.** The size of the board, the missing row of vias, parts nearby and a case can shift the antenna further; none of that is calculated.
 
 **Return loss at R10.1, 2400 to 2483.5 MHz, before tuning, with the copper of h11.** `tools/rescope/antenna_match.py`. The limit is 6.0 dB.
 
@@ -583,7 +584,7 @@ AB = Abracon AANI-CH-0070, https://www.lcsc.com/datasheet/C50311081.pdf. J p3 = 
 |---|---|---|
 | **Measured by the maker**, on its own board | 7.5 / 12.5 / 7.2 dB at 2400 / 2450 / 2500 MHz, with 5.1 pF and the coil on the **radio** side (AB p6, p10) | 8.1 / 20.7 / 12.5 / 8.6 dB at 2400 / 2450 / 2480 / 2500 MHz, no matching parts (J p4) |
 | **Calculated**, ground like the maker's | **4.3 dB at worst, 7.4 median** of 32 antenna models, with part tolerances | **8.1 dB**, straight from the curve |
-| Calculated at the largest shift | +1.9 %: 2.5 dB at worst, 5.7 median | -4.1 %: 2.7 dB |
+| Calculated at the largest shift of the loop alone | +1.9 %: 2.5 dB at worst, 5.7 median | -4.1 %: 2.7 dB |
 | **Assumed** | The phase, which no sheet gives (hence the models), Q of the parts, line lengths on the maker's board | The curve only moves in frequency and keeps its shape |
 
 - **Neither is shown to reach 6.0 dB before tuning. R9.10 stays OPEN** until it is measured and tuned on the first board. No fixed set of parts reaches 6.0 dB in every corner.
@@ -716,7 +717,7 @@ TV-out (1d) is not used, and its supply is inside its limits since U10.
 | **USB 2.0 high speed, sending** | Template 1 at the connector (U 7.1.2.2) | Over the mask at worst: USB0 29 mV, USB1 35 mV, USB2 30 mV, USB3 29 mV | Edge 300 or 500 ps, SoC capacitance 1 to 10 pF | A | **OPEN**, positive in every assumed case |
 | **USB 2.0 high speed, receiving** | 150 mV at the ball: template 6, a recommendation (U 7.1.2.2). The compulsory template 4 applies at the connector. The squelch lifts at 100 to 150 mV | **136 to 138 mV at worst, under the 150 mV**, on all four ports; 154 to 156 mV at best. Starts from the least eye of template 4, 150 mV at the connector | SoC capacitance 1 to 10 pF | A | **OPEN: under the recommended value in the worst case** |
 | **USB 2.0 high speed, impedance from the connector** | Outside 70 to 110 Ohm for at most 800 ps at once (U 7.1.6.2) | With 1 pF in the SoC at most 254 ps. With 10 pF: USB0 771 ps, USB1 752 ps, USB2 742 ps, USB3 732 ps. ESD parts at their maximum: 0.9 pF on USB0 and USB1 (RClamp0502A), 0.8 pF on USB2 and USB3 | SoC capacitance. The 70 to 110 Ohm and the 800 ps are compulsory; only "at most 10 pF" is a recommendation | A | **OPEN**, inside in every assumed case, 29 ps left on USB0 |
-| **Wi-Fi antenna** | Return loss at least 6.0 dB, 2400 to 2480 MHz (checklist R9.10) | Before tuning, with the ground loop of h11: Abracon 4.3 dB at worst, 7.4 median; Johanson 8.1 dB. Less if the loop shifts, section 6a. **Up to h9 the loop is open and no figure applies** | Ground like the maker's; phase of the Abracon part | A | **OPEN. R9, first board** |
+| **Wi-Fi antenna** | Return loss at least 6.0 dB, 2400 to 2480 MHz (checklist R9.10) | Before tuning, with the ground loop of h11: Abracon 4.3 dB at worst, 7.4 median; Johanson 8.1 dB. Less if the loop shifts, section 6b. **Up to h9 the loop is open and no figure applies** | Ground like the maker's; phase of the Abracon part | A | **OPEN. R9, first board** |
 | **Supply at the SoC and memory** | Ripple of G p9; memory current steps of D | Capacitors at their worst, regulator loop at 300 kHz (assumed), the whole maximum of a rail as one step in 100 ns: SYS 1.6 A and memory 0.2 A are held. **Not covered: CPU 1.67 of 1.8 A** (1.8 A is the 1.5 GHz figure, the cap is 1008 MHz), **VCC_IO 0.19 of 0.2 A, +1V8 0.098 of 0.1 A, AVCC 0.05 of 0.1 A**. Radio (0.32 A): 20.7 of 29.8 mV; it holds up to 0.47 A, but not radio and SD card (0.52 A) starting at the same instant. The 29.8 mV start at 3.236 V and do not hold back 30 mV for the load and line regulation of U3 (section 1d). SD card (0.2 A): 20.5 of 62.5 mV | Loop of the regulators, capacitors at the makers' typical curves | A | **OPEN** |
 
 Scripts: `ddr_eye.py --clock 480 --return both`, `pair_link.py hdmi` and `usb`, `antenna_link.py`, `pdn.py`, all in `tools/rescope/`. The GND via at (144.80, 110.05) that the DRAM row needs is on the board.

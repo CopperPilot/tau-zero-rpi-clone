@@ -9,7 +9,7 @@
     0.95
   ],
   "board_edge": {
-    "source": "Johanson 2450AT07A0100001T Rev 4.1 p2 and p3 test board: pads 2 and 3 (GND) lie next to the board edge, centres 0.55 mm from it, pads 1 and 4 (feed) 1.15 mm. Pads 1 and 2 face the 4.0 mm side of the clearance, pads 3 and 4 the feed line side. Abracon p5 draws them 0.35 and 0.95 mm from the edge.",
+    "source": "Johanson 2450AT07A0100001T Rev 4.1 p2 and p3 test board: pads 2 and 3 (GND) lie next to the board edge, centres 0.65 mm from it, pads 1 and 4 (feed) 1.25 mm. Ours stand 0.1 mm nearer, 0.55 and 1.15 mm (ground_mm, feed_mm). Pads 1 and 2 face the 4.0 mm side of the clearance, pads 3 and 4 the feed line side. Abracon p5 draws them 0.35 and 0.95 mm from the edge.",
     "line_mm": [
       -0.85,
       -4.05,

@@ -8,7 +8,7 @@ which are taken off again. We fit the same two values as R10 and CW29, the coil 
 without loss, are calculated away to get the bare antenna. That is repeated with its resonance 3.5 % lower and higher, as our board may shift it.
 Not calculated: what our ground cut-out, the parts around and a case do to the antenna. That needs a three dimensional field solution or the
 measurement of checklist row R9.10; no field solver is installed. So no result here is a PASS of the antenna.
-The return loss of TABLES.md section 6a comes from antenna_match.py, which fits antennas to the measured curve. This tool gives feed loss and link.
+The return loss of TABLES.md section 6b comes from antenna_match.py, which fits antennas to the measured curve. This tool gives feed loss and link.
 """
 import argparse
 from itertools import product
