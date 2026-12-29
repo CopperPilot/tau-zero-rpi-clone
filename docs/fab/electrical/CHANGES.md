@@ -247,7 +247,7 @@ Reasons and limits: [TABLES.md](TABLES.md). Both layouts must be synced with `to
 | U1.H17, D18, H20 | From +1V8 to +1V8_AVCC | - |
 | C55 / C56 / C57, new | 2.2 uF 16 V 0201: input of U10, output of U10, at U1.H17/D18. U10 senses at C57 | C6204143 |
 | R55, new | 1.5k from +1V8_AVCC to GND: 1.2 mA, over the 1 mA from which TI states the 1 %. It gives this load alone, whatever AVCC draws | C155737 (361156) |
-| R56, new | 100k from +1V8 to GND: holds EN of U10 low while the PMIC is off (branch fab/avcc-hold) | C106224 (816743), already on the BOM |
+| R56, new, **10k since 29 Dec, see the end** | 100k from +1V8 to GND: holds EN of U10 low while the PMIC is off (branch fab/avcc-hold) | C106224 (816743), already on the BOM |
 | L2 | 2.2 uH 83 mOhm -> 1.5 uH 42 mOhm at most, AOTA-B252010S1R5MT. **New land** `tau_zero:L_Abracon_AOTA-B252010S`, two pads 1.0 x 2.0 mm at +/-0.9 mm | C24383011 (856) |
 | LP1-LP3 | 40 -> 30 mOhm at most, CMLO252010T1R0MTT. **New land** `tau_zero:L_Cybermax_CMLO252010T`, two pads 0.9 x 2.1 mm at +/-0.95 mm: the outer ends stay, the gap goes from 1.2 to 1.0 mm | C5122469 (1840) |
 | CP1, CP6, CP9 | 10 -> 22 uF 10 V, same 0603 land | C86295 (609060), already on the BOM |
@@ -299,3 +299,11 @@ RW1 (WL_SDIO_CMD), RW2 to RW5 (D0 to D3), 10k each to +3V3, are gone. The five n
 
 ## Stock to watch (JLC)
 U10 C2870458: 216, second source above. L2 C24383011: 856. LP1-LP3 C5122469: 1840. ANT1 C17531353: 43. TMDS ESD C970028: 154, and 5 boards use 40. H616 C5365289: 272. AP6212 C2798300: 698. Apart from C132554, every coded BOM line covers 5 boards.
+
+## R56 from 100k to 10k, 29 Dec 2026 (branch fab/r56-10k)
+| Part | Change | LCSC |
+|---|---|---|
+| R56 | 100k -> 10k, same 0201 land, +1V8 to GND | C106225, already on the BOM |
+
+- **Why:** EN of U10 stays under 0.4 V up to 38 uA into +1V8 from outside, was 3.8 uA. A display that is on while the board is off can feed more than either, so the row in TABLES.md 2a stays open.
+- **Nothing else changes:** no pin, no net, no other part. In the layouts only the value and the order code of R56.

@@ -477,7 +477,7 @@ REGULATOR_PINS = {"U10": {"1": "+1V8_AVCC", "2": "+1V8_AVCC", "3": "GND", "4": "
 # The 1.8 V supply balls of U1 (H616 datasheet, ball table). No other ball of U1 may be on these nets.
 SOC_SUPPLY = {"+1V8": "D11 D12 F18 L14", "+1V8_AVCC": "D18 H17 H20"}
 # Resistors to GND: R55 is the 1 mA from which U10 holds 1 %, R56 keeps EN of U10 low against its internal pull-up while the PMIC is off
-PULL_DOWNS = [("+1V8_AVCC", 1500), ("+1V8", 100e3)]
+PULL_DOWNS = [("+1V8_AVCC", 1500), ("+1V8", 10e3)]
 # Capacitors to GND that U10 needs: net, least nominal uF (TLV767 section 6.3: 1 uF at the output; two of 2.2 uF are fitted)
 REGULATOR_CAPS = [("+5V", 2.2), ("+1V8_AVCC", 4.4)]
 # Supply and ground contacts of the accessory connectors. Every other contact is a signal or open.

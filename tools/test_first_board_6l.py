@@ -253,3 +253,13 @@ def test_the_sum_of_the_200_ms_is_right():
     assert (round(low, -1), round(high, -1)) == (120, 210)
     assert (round(low - 100 + 153, -1), round(high - 100 + 153, -1)) == (170, 260) and "170 to 260 ms" in text
     assert round(40960 * 8 / 25e6 / 4 * 1e3) == 3 and round(40960 * 8 / 400e3 * 1e3, -1) == 820
+
+
+def test_r56_and_the_room_it_leaves():
+    """EN of U10: 0.4 V at most (TLV767 p6), pull-up 0.4 uA typical, R56 at 1 % and 200 ppm/K over 125 K."""
+    part, = [x for x in (ROOT / "hardware/power_pmic.kicad_sch").read_text().splitlines() if '"Reference" "R56"' in x]
+    assert '"Value" "10k"' in part and '"LCSC" "C106225"' in part
+    room = .4 / (10e3 * 1.01 * 1.025) * 1e6 - .4
+    assert round(room) == 38 and "about 38 uA from a display is enough" in TABLES
+    row, = [r for r in rows_of_2a() if r[0] == "AVCC off while the PMIC is off"]
+    assert "R56 10k" in row[1] and "38 uA" in row[3] and "**OPEN**" in row[-1]
