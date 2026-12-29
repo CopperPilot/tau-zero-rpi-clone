@@ -105,8 +105,8 @@ Pins of two-terminal parts are trivially numbered 1/2. Lands were compared only 
 | Refs | LCSC | MPN | Value | Footprint | Code/value | Lands | JLC stock | Note |
 |---|---|---|---|---|---|---|---|---|
 | RW20 | C100162 | CR0201JH0220G | 22R | lcsc:R_0201_0603Metric | MATCH (LCSC record) | NOT VERIFIED vs maker land pattern | 807 | UniOhm CR0201, uses the Yageo-named footprint (same 0201 pads) |
-| R15,R32,R44,R46,R48,R49,R56,RC1,RC3,RW21 | C106224 | RC0201FR-07100KL | 100k | lcsc:R_Yageo_RC0201 | MATCH (LCSC record) | NOT VERIFIED vs maker land pattern | 827709 | R56 (new on fab/avcc-hold) holds EN of U10 low |
-| R5,R6,R19,R20,R23,R38,R39,R53,RC4,RC5,RD6,RH3,RH13,RH14,RS7,RS9,RW9,RW22 | C106225 | RC0201FR-0710KL | 10k | lcsc:R_Yageo_RC0201 | MATCH (LCSC record) | NOT VERIFIED vs maker land pattern | 2347550 |  |
+| R15,R32,R44,R46,R48,R49,RC1,RC3,RW21 | C106224 | RC0201FR-07100KL | 100k | lcsc:R_Yageo_RC0201 | MATCH (LCSC record) | NOT VERIFIED vs maker land pattern | 827709 |  |
+| R5,R6,R19,R20,R23,R38,R39,R53,R56,RC4,RC5,RD6,RH3,RH13,RH14,RS7,RS9,RW9,RW22 | C106225 | RC0201FR-0710KL | 10k | lcsc:R_Yageo_RC0201 | MATCH (LCSC record) | NOT VERIFIED vs maker land pattern | 2347550 | R56 (100k until 29 Dec) holds EN of U10 low |
 | R33,RS4 | C106226 | RC0201FR-0710RL | 10R | lcsc:R_Yageo_RC0201 | MATCH (LCSC record) | NOT VERIFIED vs maker land pattern | 95757 |  |
 | R10 | C106227 | RC0201FR-070RL | 0R | lcsc:R_Yageo_RC0201 | MATCH (LCSC record) | NOT VERIFIED vs maker land pattern | 1156806 | R10 has empty MPN field in schematic; LCSC MPN RC0201FR-070RL |
 | R42,RH12,RP4 | C138135 | RC0201FR-074K7L | 4.7k | lcsc:R_Yageo_RC0201 | MATCH (LCSC record) | NOT VERIFIED vs maker land pattern | 4049903 |  |
@@ -217,11 +217,11 @@ Quantity: 5 boards plus a spare allowance chosen by this audit: +20 for 0201/040
 | C155737 | RC0201FR-071K5L | R45, R54, R55 | 3 | 35 | 361156 | 267100 | extended | ok |
 | C907837 | RCLAMP0524P | ED10..ED9 (5) | 5 | 27 | 326645 | 319720 | extended | ok |
 | C315248 | CL05A106MP5NUNC | C50, CC7, CH2, CU4 | 4 | 40 | 526632 | 283240 | extended | ok |
-| C106224 | RC0201FR-07100KL | R15..RW21 (10) | 10 | 70 | 816743 | 493900 | extended | ok |
+| C106224 | RC0201FR-07100KL | R15..RW21 (9) | 9 | 65 | 816743 | 493900 | extended | ok |
 | C165948 | TYPE-C-31-M-12 | TYPEC1, TYPEC2 | 2 | 12 | 172584 | 150310 | extended | ok |
 | C86295 | CL10A226MP8NUNE | C45..CW23 (9) | 9 | 55 | 609060 | 166290 | extended | ok |
 | C2443373 | PESD24VF1BLYL | ED13..ED4 (5) | 5 | 27 | 455534 | 455520 | extended | ok |
-| C106225 | RC0201FR-0710KL | R19..RW9 (18) | 18 | 110 | 2285281 | 1295400 | extended | ok |
+| C106225 | RC0201FR-0710KL | R19..RW9 (19) | 19 | 115 | 2285281 | 1295400 | extended | ok |
 | C57784 | RC0201FR-07510RL | RP6 | 1 | 25 | 452939 | 438000 | extended | ok |
 | C138163 | RC0201FR-07200KL | RP3 | 1 | 25 | 550588 | 505200 | extended | ok |
 | C142018 | RC0201FR-072K2L | RP5, RP7 | 2 | 30 | 952224 | 870100 | extended | ok |
