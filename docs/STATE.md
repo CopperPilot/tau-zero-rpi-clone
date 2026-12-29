@@ -1,5 +1,5 @@
 # Tau Zero state (resume here; read docs/BRIEF.md first)
-**Read docs/BRIEF.md, not only the original in /home/aditya/tau-zero-goal: its last section holds the owner decisions of 28 Dec.**
+**Read docs/BRIEF.md in this repo, never the older copy in /home/aditya/tau-zero-goal: its last sections hold the owner decisions of 28 and 29 Dec.**
 Orchestrator workspace: `/media/NG/tau-fab/` (AGENT.md = sub-agent context, one directory per experiment, `rea/` = pinned pipeline worktree).
 Fallback tag: `fallback-84fc3205` (board A).
 
@@ -344,6 +344,7 @@ Applied on branch fab/schematic. List and reasons: [electrical/CHANGES.md](fab/e
 - 29 Dec, **owner: automatic power-on at plug-in moves to R9** (docs/BRIEF.md, "Added later on 29 Dec"): 20 of 20 plug-ins without touching TP13; no circuit change, no bench test. Documents in work on `fab/power-on-r9`. It closes only that point: "AVCC off while the PMIC is off" and "DDR3L start" still block R4.08 and R4.10, no owner decision covers them.
 - 29 Dec: merged `fab/power-on-r9` (34508b6, read by the orchestrator: R9.19, BRINGUP 11.18, README) and `fab/r56-10k` (687ca7f: R56 10k, C106225). **Both layouts must sync R56's value and part number before release** (fields only, no copper). Left before R4.08 and R4.10: AVCC-off and DDR3L start (owner asked), plus the layout rows.
 - 29 Dec, D by its agent: base_d20 (d9ed0042) with the finisher, carries `d70_1as` (7 open) without illegal edges; the chain's own vias are fixed copper now. AVCC +0.53, CPU +9.6, SYS +11.1 mV, hottest neck +5V 5.6 K. Refused after a try: C53 +0.4 mm (loses SDC0_D1, SDC0_CMD), the +3V3_VCC_IO link at x 144.6-145.1, the CS18.1 via, CP5.1's via. `d69_2` on d19 FAILS (4 DRC errors, 1 same-net place, ball_vias). fin.sh judges ball_vias, data_vias and impedance now.
+- 29 Dec 15:00: session cut from 11:28 to 14:59, all agents stopped, the router runs went on. **Finisher on D base_d20: 3 open (`release-work/lns/d71_1.sol`, 8550ff81; router figure, chain running).** M b24 stayed at 16 open (`b24_2`). All agents resumed: D and finisher on the last 3 nets, M on base b25, tables on necks-2, and a release rehearsal with D's best board and `fab/pinswap` on `fab/rehearse-d` (worktree `/media/NG/tau-fab/rehearse`).
 
 ## Schematic findings
 - Applied and merged: Y3 supply slowed with RW22 10k + CW27 1 uF on net WL_LPO_VCC (Epson fastest rise 1 ms/V, +3V3 gives 0.36); CW23 -> 22 uF 10 V C86295; Y3 and RE2 maker lands. Boards must re-sync these.
