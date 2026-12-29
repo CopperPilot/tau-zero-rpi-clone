@@ -37,7 +37,8 @@ TESTS_NOT = ["test_answers_6l.py", "test_sync_board_6l.py", "test_ball_vias_6l.p
          "test_impedance_table_6l.py", "test_jlc_preview_6l.py", "test_j1_case_6l.py", "test_layout_report_6l.py", "test_load_floors_6l.py", "test_mechanical_check_6l.py", "test_pair_rules_6l.py",
          "test_package_checks_6l.py", "test_profile_names_6l.py", "test_rail_case_6l.py", "test_release_6l.py", "test_review_package.py",
          "test_route_limits_6l.py", "test_simple_models_6l.py", "test_startup_6l.py", "test_supply.py", "test_supply_crossing_6l.py", "test_thermal_6l.py",
-         "test_built_limits_6l.py", "test_first_board_6l.py", "test_u8_capacitors_6l.py", "test_vref_space_6l.py", "test_command_space_6l.py", "test_sense_6l.py", "test_cap_vias_6l.py"]
+         "test_built_limits_6l.py", "test_first_board_6l.py", "test_u8_capacitors_6l.py", "test_vref_space_6l.py", "test_command_space_6l.py", "test_sense_6l.py", "test_cap_vias_6l.py",
+         "test_branch_rows_6l.py"]
 # Not about copper: the spec's positions, the model library, project settings, recorded profiles
 OTHER = {"Gate board.contract", "Gate kicad.models", "check_kicad.py", "make_critical.py"}
 OPEN_DRC = {"unconnected_items", "track_dangling", "via_dangling", "isolated_copper"}
