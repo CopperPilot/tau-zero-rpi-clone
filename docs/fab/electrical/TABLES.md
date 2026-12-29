@@ -219,7 +219,7 @@ Effective value: Samsung's typical bias curve at the rail voltage. No tolerance,
 | VCC_IO | CP3 10 uF, CS14 1 uF, CS16-CS19 100 nF | 1 uF (X p26); 100 nF at each supply pin (G p9) | 11.4 -> 4.5 uF, five balls with five small parts | C | PASS |
 | VCC_PG | CS15 100 nF | 100 nF (G p9) | 100 nF | D | PASS |
 | PMIC inputs | CP1, CP6, CP9 22 uF 0603 10 V (C86295) | None in X | 22 -> about 6.9 uF each | P | **OPEN**, no requirement published. R1 fits 22 uF, R3 4.7 uF. Decided 28 Dec |
-| SY8089 input | C40, C44 10 uF 0603 25 V | One 22 uF 6.3 V ceramic (B p6); at least 10 uF (B p2) | 20 -> 9.4 uF, plus 13.8 uF of C45 and C48 and 20.7 uF of CP1, CP6 and CP9 on the same net | C | PASS. A 22 uF 6.3 V 0402 part keeps about 2 uF at 5 V |
+| SY8089 input | C40 22 uF 0603 10 V at U3.4; C44 10 uF 0603 25 V as bulk, without a distance | 22 uF drawn (B p1), one 22 uF 6.3 V ceramic (B p6); at least 10 uF (B p2) | C40: 22 -> **6.3 uF at 5.36 V, 6.5 at 5.25 V** (typical curve). Two 10 uF kept 9.4 uF together, C40 alone as 10 uF 4.7. C44 4.7 uF, plus 13.8 uF of C45 and C48 and 20.7 uF of CP1, CP6 and CP9 on the same net | C | PASS by nominal value, which is all that B names. **The price:** on `h10` C44 stands 7.4 mm away, so the pin has 6.3 uF effective instead of the 9.4 of two near parts. Ripple: see the note below |
 | SY8089 output | 3 x 22, 22, 5 x 10, 4.7 uF on +3V3 | Over 22 uF (B p7), 2 x 22 uF drawn (B p1) | about 54 uF on the rail. At L2.2 on `h9`: C41 22 uF only | C | Rail: enough. **Place: FAIL on `h9`**, `converter_caps.py`. C43 moves to L2.2 |
 | U8 input | C45, C48 | 4 uF effective (K p5) | 4.1 uF each with the losses of the note below | C | PASS with C45 alone. C48 counts when it gets a GND via (3.07 mm on `h9`) |
 | U8 output | C46, C47, C49 | 7 uF effective (K p5); 2 x 22 uF nominal above 3.6 V (K p19); no upper limit (K p19) | C46 and C47: 8.4 uF. With the loss at a small signal as well: 5.4 uF, with C49 8.2 uF | C | PASS with C46 and C47, see the note on losses below. C49 is reserve |
@@ -228,6 +228,9 @@ Effective value: Samsung's typical bias curve at the rail voltage. No tolerance,
 | DXLDO_OUT | CS8 | 220 nF (G p7) | 220 nF | D | PASS |
 | PMIC VREF | CP12 | 1 uF (X p7) | 1 uF | D | PASS |
 | **TYPEC2 VBUS** | CP27 100 nF behind U4 | At most 330 mV droop when a load of 10 uF and 44 Ohm is plugged in at the end of a cable; 120 uF for a hub (U PDF p205, p207) | 0.1 uF. +5V1 dips 1.7 to 2.0 V for about 12 us with a 1 m cable, 2.7 V without: section 2c | A | **FAIL, accepted by the owner on 29 Dec** at the size in section 8 row 6: only for a device plugged in behind an adapter that is already powered. The guide draws 100 nF, 10 uF and 220 uF at VBUS of both ports (G p13, section 1.11, printed 12) |
+
+**Ripple current in C40** (B p7, `I x sqrt(D x (1 - D))`): 0.59 A at the 1.25 A peak load of U3, 0.95 A at its full 2 A. Samsung's typical curve of C86295 has 1.1 K of its own heating at 1.03 A and 1 MHz. So the current is no problem, even with C40 alone.
+B p7 also says that "more than 1 pcs 22 uF" handles the ripple at 2.0 A. Read as "two or more", one is not enough for 2 A; B p1 draws a single one for the same part, and our load is 1.25 A at most. The voltage ripple at the pin is up to 44 mV at 1.25 A with 6.3 uF, 30 mV with the 9.4 uF before; the other 38 uF of the rail lower it and are not counted.
 
 **Place of the converters' capacitors** (`tools/rescope/converter_caps.py`, checklist R4.12). The makers say "near" or "as close as possible", without a figure. **3 mm through the copper is our own choice**, and a GND via within 1.0 mm.
 
@@ -340,7 +343,7 @@ Decided by the coordinator, 29 Dec: CC7 at U5.B1 stays C315248. An 0201 is dropp
 | eFuse enable | U6.1, RE1 374k | At least 350k to VBUS (E p8) | 374k | 24k | D | PASS |
 | Overvoltage cut-off | U6.2, R47 374k, R48 100k | Threshold 1.183-1.223 V (E p9); at most 1.5 V at the pin (E p8) | 5.52 / 5.69 / 5.89 V, 1.2 us (E p11) | 0.02 V above a 5.5 V source | C | PASS |
 | Input survives a wrong supply | U6.5 | 28 V abs max (E p7) | 20 V from a faulty charger; ED2 is a 24 V part | 8 V | D | PASS |
-| Inrush | U6.7, CE1 3.3 nF | SR = 2000/C (E p30), 0.5-0.61 V/ms typical (E p12) | 0.15 A nominal, 0.05 to 0.35 A over the spread, calculated in [STARTUP.md](STARTUP.md). Then 0.1 ms at the limit of U6 while U8 and U3 start | at most 0.35 A during the ramp | C | PASS |
+| Inrush | U6.7, CE1 3.3 nF | SR = 2000/C (E p30), 0.5-0.61 V/ms typical (E p12) | 0.17 A nominal, 0.06 to 0.38 A over the spread, calculated in [STARTUP.md](STARTUP.md). Then 0.1 ms at the limit of U6 while U8 and U3 start | at most 0.38 A during the ramp | C | PASS |
 | TYPEC2 role | U7.3, RP4 4.7k to +3V3 | PORT high = DFP, 4.7k (T p5) | 4.7k | - | D | PASS |
 | TYPEC2 controller supply | U7.12 +3V3, U7.11 GND | 2.7-5 V, ramp within 25 ms (T p4) | 3.236-3.401 V, 1.2 ms | 0.5 V | D | PASS |
 | VBUS only after attach | U7.9 -> Q2 -> U4.A1, R44 100k | ID low on attach (T p5) | Off by default | - | D | PASS |

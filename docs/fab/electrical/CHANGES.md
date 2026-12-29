@@ -364,3 +364,12 @@ R40 and R41 stay at 45.3k and 10k. Only the calculation changes, no part and no 
 - **ED16:** the guide keeps an ESD part at RESET (G p8). It is on the BOM, stands 5 V on this 1.8 V line and adds 27 pF to 100 nF.
 - **What it costs:** TYPEC1 has 10.1 uF nominal on VBUS, 4.8 uF effective; USB allows 10. +5V rises with 10 uF more behind the ramp of U6: calculated again, STARTUP.md.
 - **Each is held to 3 mm** from its pin, land centre to pin centre (`control_paths.NEAR`). The makers say "close"; 3 mm is our own figure. Nearer is better, above all at U6.
+
+## C40 from 10 to 22 uF, 30 Dec 2026 (branch fab/ds-parts)
+| Part | Change | LCSC |
+|---|---|---|
+| C40 | 10 uF 25 V -> 22 uF 10 V X5R 0603 CL10A226MP8NUNE, same land, +5V to GND at U3.4 | C86295, already on the BOM nine times |
+
+- **Why:** on layout `h10` C44, the second input capacitor of U3, stands 7.4 mm away through the copper. C40 alone now has the 22 uF that Silergy draws (p1); at least 10 uF are asked (p2). C44 stays as bulk of +5V.
+- **What it costs:** 6.3 uF effective at 5.36 V, against 9.4 uF of two near 10 uF parts and 4.7 uF of one. TABLES.md 2b has the ripple.
+- **In the layouts:** value and order code of C40 only.

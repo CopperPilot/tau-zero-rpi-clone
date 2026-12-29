@@ -4324,7 +4324,7 @@
  },
  "body.C40": {
   "value": [
-   "C96446",
+   "C86295",
    [
     1.6,
     0.8
@@ -9156,5 +9156,9 @@
    "0402"
   ],
   "sense": "equal"
+ },
+ "bodies.C86295.C40.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
  }
 }

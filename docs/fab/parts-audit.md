@@ -95,10 +95,10 @@ Pins of two-terminal parts are trivially numbered 1/2. Lands were compared only 
 | CC7, CH2, CU4, C50, C59 (changed/new) | C315248 | CL05A106MP5NUNC | 10uF | lcsc:C_0402_1005Metric_C15525 | PASS: Samsung CL05A106MP5NUNC spec sheet p1: 0402, X5R, 10 uF +-20%, rated 10 V, 1.0x0.5x0.5 mm (+-0.2), terminal 0.25 +-0.10 | NOT VERIFIED vs maker land pattern | 526632 | CC7, CU4, C50 on +5V1 (U8 out), CH2 on HDMI_5V, C59 on +5V at the output of U6 (30 Dec, 5.36 V at most): 50 to 54% of rating, no longer the 79% warning. The DC-bias curve is in `tools/rescope/make_critical.py` (the 6.3 V part lost about 76%). |
 | C58 (new 30 Dec) | C307331 | CL05B104KB54PNC | 100nF | lcsc:C_0402_1005Metric_C15525 | MATCH (LCSC record: 100nF X7R 50 V) | Land of the 10 uF parts: 0.07 mm wider than Samsung's table for 1005 ±0.05 (CL05A106MQ5NUNC p33), gap and length inside | see stock table | TYPEC1_VBUS at the input pin of U6. TI asks for twice the input voltage (SLVSFC9C p60 to 62); the other 100 nF part is 16 V |
 | CW22 | C368809 | CL05A475KP5NRNC | 4.7uF | lcsc:C_Samsung_CL05_015 | MATCH (LCSC record: Capacitance=4.7uF; Temperature Coefficient=X5R; Tolerance=±10%; Voltag) | NOT VERIFIED vs maker land pattern | 1309765 |  |
-| C5,C40,C44 | C96446 | CL10A106MA8NRNC | 10uF | lcsc:C_0603_1608Metric_C96446 | MATCH (LCSC record: Capacitance=10uF; Temperature Coefficient=X5R; Tolerance=±20%; Voltage) | NOT VERIFIED vs maker land pattern | 4838924 | 25 V on 5 V ok |
+| C5,C44 | C96446 | CL10A106MA8NRNC | 10uF | lcsc:C_0603_1608Metric_C96446 | MATCH (LCSC record: Capacitance=10uF; Temperature Coefficient=X5R; Tolerance=±20%; Voltage) | NOT VERIFIED vs maker land pattern | 4838924 | 25 V on 5 V ok |
 | C41,C43,C53,CW25 | C59461 | CL10A226MQ8NRNC | 22uF | lcsc:C_0603_1608Metric | MATCH (LCSC record: Capacitance=22uF; Temperature Coefficient=X5R; Tolerance=±20%; Voltage) | NOT VERIFIED vs maker land pattern | 3361570 | 6.3 V on +3V3 ok (52%), C53 on VDD_CPU |
 | C54 (changed 29 Dec) | C140782 | GRM188R60J476ME15D | 47uF | lcsc:C_0603_1608Metric | PASS: Murata GRM188R60J476ME15-01A p2 (10 Jun 2026): 47 uF, X5R, 6.3 V, +-20%, 1.6 x 0.8 x 0.8 mm (+-0.2), "In production". For consumer equipment only | No recommended land in the sheet. Test board p6: gap 1.0, over all 3.0, width 1.2 mm; ours 0.65, 2.45, 0.95, as for the other 0603 | 195649 | VDD_SYS, at most 0.99 V. 40.1 uF at 0.94 V (typical curve) |
-| C45-C49,CP1,CP6,CP9,CW23 | C86295 | CL10A226MP8NUNE | 22uF | lcsc:C_0603_1608Metric | MATCH (LCSC record: 22uF X5R 10 V) | NOT VERIFIED vs maker land pattern | 611033 | C45-C49, CP1, CP6 and CP9 are on +5V/+5V1 (50% of rating); expect heavy DC-bias loss. U8 needs CI >= 4 uF and CO >= 7 uF effective (ZHCSJ11D p5). |
+| C40,C45-C49,CP1,CP6,CP9,CW23 | C86295 | CL10A226MP8NUNE | 22uF | lcsc:C_0603_1608Metric | MATCH (LCSC record: 22uF X5R 10 V) | NOT VERIFIED vs maker land pattern | 611033 | C40, C45-C49, CP1, CP6 and CP9 are on +5V/+5V1 (50% of rating); expect heavy DC-bias loss. U8 needs CI >= 4 uF and CO >= 7 uF effective (ZHCSJ11D p5). |
 | C51 | C85923 | GRM033C71C104KE14D | 100nF | lcsc:C_Murata_GRM033_KE14 | MATCH (same code as the other 100 nF) | NOT VERIFIED | see stock table | on ACC_5V next to C52: 16 V rating on 5 V is fine |
 
 ### Resistors
@@ -220,7 +220,7 @@ Quantity: 5 boards plus a spare allowance chosen by this audit: +20 for 0201/040
 | C315248 | CL05A106MP5NUNC | C50, C59, CC7, CH2, CU4 | 5 | 45 | 526632 | 283240 | extended | ok |
 | C106224 | RC0201FR-07100KL | R15..RW21 (9) | 9 | 65 | 816743 | 493900 | extended | ok |
 | C165948 | TYPE-C-31-M-12 | TYPEC1, TYPEC2 | 2 | 12 | 172584 | 150310 | extended | ok |
-| C86295 | CL10A226MP8NUNE | C45..CW23 (9) | 9 | 55 | 609060 | 166290 | extended | ok |
+| C86295 | CL10A226MP8NUNE | C40..CW23 (10) | 10 | 60 | 609060 | 166290 | extended | ok |
 | C2443373 | PESD24VF1BLYL | ED13..ED4 (5) | 5 | 27 | 455534 | 455520 | extended | ok |
 | C106225 | RC0201FR-0710KL | R19..RW9 (19) | 19 | 115 | 2285281 | 1295400 | extended | ok |
 | C57784 | RC0201FR-07510RL | RP6 | 1 | 25 | 452939 | 438000 | extended | ok |
@@ -240,7 +240,7 @@ Quantity: 5 boards plus a spare allowance chosen by this audit: +20 for 0201/040
 | C138135 | RC0201FR-074K7L | R42, RH12, RP4 | 3 | 35 | 3982562 | 3664400 | extended | ok |
 | C140782 | GRM188R60J476ME15D | C54 | 1 | 15 | 195649 | 67075 | extended | ok |
 | C59461 | CL10A226MQ8NRNC | C41, C43, C53, CW25 | 4 | 30 | 3305798 | 398580 | basic | ok |
-| C96446 | CL10A106MA8NRNC | C40, C44, C5 | 3 | 25 | 6250451 | 2578860 | basic | ok |
+| C96446 | CL10A106MA8NRNC | C44, C5 | 2 | 20 | 6250451 | 2578860 | basic | ok |
 | C15127 | AO3401A | Q2 | 1 | 7 | 1464838 | 983320 | basic | ok |
 
 
