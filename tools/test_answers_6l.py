@@ -3,6 +3,7 @@ import copy
 from dataclasses import asdict
 import json
 import math
+import re
 from types import SimpleNamespace
 
 import pytest
@@ -159,7 +160,9 @@ def test_the_gate_measures_the_capacitor_of_the_sd_card_to_the_soc():
     good = {ref for ref in found if loads.caps[ref][1] <= loads.caps[ref][2]}
     assert good and any(loads.caps[ref][0] != "U1.D7" for ref in good)
     stand, gone = an.left("board.decoupling", [asdict(f) for f in res.findings], an.Answers(ROOT))
-    assert {g.split()[0] for g in gone} == good and all("nearest load" in f["message"] for f in stand if f["where"] in found)
+    # Only the distance is answered. A pad without a via, another finding on the same part, stands as it is
+    far = [f for f in stand if f["where"] in found and "mm from U1.D7" in f["message"]]
+    assert {g.split()[0] for g in gone} == good and {f["where"] for f in far} == found - good and all("nearest load" in f["message"] for f in far)
     assert sum(f["severity"] == "error" for f in map(asdict, res.findings)) == len(stand) + len(gone)
 
 
@@ -260,7 +263,8 @@ def test_a_turn_inside_the_ball_field_is_no_hairpin_and_one_outside_is():
 
 
 def test_a_half_without_copper_outside_is_not_0_percent():
-    assert "100%" in an.Answers(ROOT)("board.route_quality", "DDR_DQS1", COUPLED)[1]
+    said = an.Answers(ROOT)("board.route_quality", "DDR_DQS1", COUPLED)[1]
+    assert 50 <= int(re.search(r"outside the ball fields\. (\d+)% of it runs beside the other", said)[1]) <= 100     # the share is the board's: 100 on the front layout, 94 on D
     # Both halves outside and apart, and one half alone but mostly away from the other
     apart = with_tracks(lambda bd: (add(bd, "DDR_DQS1_N", (118., 100.), (124., 100.)), add(bd, "DDR_DQS1_P", (118., 112.), (124., 112.))))
     alone = with_tracks(lambda bd: add(bd, "DDR_DQS1_P", (118., 112.), (130., 112.)))
