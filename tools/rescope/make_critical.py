@@ -263,12 +263,13 @@ def dc_drop(design, protection, feedback, case_name="Simultaneous load", reserve
         # Radio transmit maximum 0.32 A (C p79), SD card 0.2 A, flash 0.025 A (write). The headers carry no load here.
         "+3V3": {"UW1.9": .32, "UW1.22": .01, "TF1.4": .2, "U61.8": .025, "U1.D7": .01, "RW22.1": .00025, "R40.1": 6e-5,
                  "U7.12": .00025},
-        # H p35 gives no SoC currents. The planning loads of the ten-layer profile are kept.
-        SYS: spread("U1", SYS, 1.1), CPU: spread("U1", CPU, 1.65), IO: spread("U1", IO, .06),
-        # 0.7 A kept from the ten-layer profile. The DDR3L device itself takes at most 0.31 A (D p41).
-        DRAM: spread("U1", DRAM, .2) | spread("UD1", DRAM, .5),
-        # 20 mA on VDD18_DRAM (MangoPi MQ-Quad schematic p2 note). The other three balls carry what six had before AVCC left, so the rail is no lighter.
-        "+1V8": {p: .03 * 6 / 7 / 3 for p in design.balls("U1", "+1V8")} | {"U1.L14": .02},
+        # Outputs of the PMIC, none under TABLES.md 1a (test_thermal_6l.py). SYS: the limit of DCDC1 (X p10), as no source gives it without the GPU.
+        # CPU: planning load of the ten-layer profile, over the 1.2 A of 1a at 1008 MHz. IO: 0.2 A (G p9)
+        SYS: spread("U1", SYS, 1.5), CPU: spread("U1", CPU, 1.65), IO: spread("U1", IO, .2),
+        # 1.0 A for the rail (G p9). G does not divide it: SoC and DRAM have the shares 2 to 5 of the ten-layer profile. The DRAM alone takes at most 0.31 A (D p41).
+        DRAM: spread("U1", DRAM, 2 / 7) | spread("UD1", DRAM, 5 / 7),
+        # 0.1 A for all 1.8 V pins (G p9). Of it 20 mA on VDD18_DRAM (MangoPi MQ-Quad schematic p2 note), the rest on the other three balls.
+        "+1V8": {p: .08 / 3 for p in design.balls("U1", "+1V8") if p != "U1.L14"} | {"U1.L14": .02},
         # The Allwinner guide p9 gives 100 mA for all 1.8 V pins together and H no value for one. The copper of AVCC carries all of it.
         AVCC: spread("U1", AVCC, .1),
     }
@@ -280,6 +281,10 @@ def dc_drop(design, protection, feedback, case_name="Simultaneous load", reserve
     buck = out["+3V3"] * 3.39 / (PATH_V * .8)
     # U10 is a linear regulator: its input current is its load, the share of its three balls in the planning load of 30 mA, which U2 carried before.
     avcc_in = .03 * 3 / 7
+    # They are what the rails take together (SYS 1.1, DRAM 0.7, IO 0.06, +1V8 0.046 A). The rails above have each its own maximum, which is another question:
+    # docs/fab/electrical/TABLES.md 1c. necks.py raises the inputs for the heat.
+    # SYS is 1.1 A here and 1.6 A at 0.94 V in the 5.77 W of 1c: this case need not be the full load, because the allowed drops below shrink by the
+    # ratio of its input current to that of the 5.77 W (share). rail_case.py calculates the 5.77 W itself.
     pmic = {"U2.2": .24, "U2.17": .37, "U2.20": .36}
     usb_a, hdmi_a, acc_a = (sum(p.values()) for p in (usb, hdmi, flex))
     header_A = sum(a for p, a in flex.items() if p.startswith("DP40."))
@@ -317,7 +322,7 @@ def dc_drop(design, protection, feedback, case_name="Simultaneous load", reserve
     rails["GND"] = {
         "TYPEC1.A1B12": total, "TYPEC2.A1B12": -usb["TYPEC2.A4B9"], "R49.2": -usb["R49.1"], "HDMI1.7": -hdmi_a, "J1.2": -j1_a,
         "U2.21": pmic_out - sum(pmic.values()), "U3.2": out["+3V3"] - buck, "U8.8": u8_a - boost, "U10.3": out[AVCC] - avcc_in,
-        **back("U1", sum(soc.values())), **back("UD1", .5), **back("UW1", .33),
+        **back("U1", sum(soc.values())), **back("UD1", sum(a for p, a in rails[DRAM].items() if p.startswith("UD1."))), **back("UW1", .33),
         **({f"DP40.{n}": -header_A / 8 for n in (6, 9, 14, 20, 25, 30, 34, 39)} if header_A else {}),
         "TF1.6": -.2, "U61.4": -.025, "Y3.5": -.00025, "R41.2": -6e-5, "U7.10": -.00025}
     for net, loads in rails.items():

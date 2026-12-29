@@ -255,7 +255,7 @@ Electrical checks need no driver:
 
 | Limit | Value | Why | Read it on the board |
 |---|---|---|---|
-| CPU clock cap | **1008 MHz** | The highest clock that every speed grade has. With all loads at their peak it draws up to 2.17 A from 5.0 V at the plug. 1416 MHz and more pass 2.30 A, the lowest limit of the input eFuse U6, which then drops +5V. Numbers: `docs/fab/electrical/CHANGES.md` | `cat /sys/devices/system/cpu/cpufreq/policy0/cpuinfo_max_freq` gives 1008000 |
+| CPU clock cap | **1008 MHz** | The highest clock that every speed grade has. At the planned full load it draws up to 2.17 A from 5.0 V at the plug (calculated). 1416 MHz and more pass 2.30 A, the lowest limit of the input eFuse U6, which then drops +5V. Numbers: `docs/fab/electrical/CHANGES.md` | `cat /sys/devices/system/cpu/cpufreq/policy0/cpuinfo_max_freq` gives 1008000 |
 | Shutdown temperature | **105 C** for CPU, GPU, VE and DDR | The H616 allows 110 C and its sensor is +/-5 C above 100 C. Linux powers off at this trip. The CPU slows down from 70 C on, in steps down to 480 MHz (`cooling-maps`). Whether that is enough to stay under 105 C is not known: measure it, section 11.7 | `grep . /sys/class/thermal/thermal_zone*/trip_point_*_temp` shows 105000 four times and no 110000 |
 | GPU | **off** | SYS and GPU can pass the 1.5 A of DCDC1, next section | `cat /proc/device-tree/soc/gpu@1800000/status` gives `disabled` |
 
@@ -402,7 +402,7 @@ TABLES section 8 row 15.
 
 TABLES section 8 row 16. TABLES section 8 row 20. Waiver 17 is checked here too (voltage at J1). The input current alone does not show the efficiency, because nobody knows how much the loads really take. So the output power is measured too.
 - **Instrument:** ammeter at TYPEC1, voltmeter, two thin type K thermocouples glued to U2 and U8 and a third to move between the inductors, electronic load. For the efficiency four RC filters and a millivoltmeter as in section 9.
-- **Method:** three parts. Current, voltage and heat: all loads and HDMI for 30 min. Nothing on TYPEC2, so that the load may take the whole accessory budget: 0.52 A on the 5 V pins of J1, and on its 3.3 V pin 0 A with 4.845 V at the TYPEC1 plug, 0.07 A with 5.0 V, 0.14 A with 5.1 V. Measure at all three plug voltages.
+- **Method:** three parts. Current, voltage and heat: all loads and HDMI for 30 min. **All at the same time:** `memtester` (DRAM), four CPU loads, `iperf3` **sending** (radio) and SD read, or the current of the board is not seen. **The current counts only while `scaling_cur_freq` shows 1008000:** from 70 C on the CPU slows down and takes less. Read it in the first minutes from cold, or with a fan on U1. Read the heat without a fan. Nothing on TYPEC2, so that the load may take the whole accessory budget: 0.52 A on the 5 V pins of J1, and on its 3.3 V pin 0 A with 4.845 V at the TYPEC1 plug, 0.07 A with 5.0 V, 0.14 A with 5.1 V. Measure at all three plug voltages.
   - Efficiency of PMIC and U3 together: 4.845 V at the TYPEC1 plug. HDMI, TYPEC2, J1 and DP40 empty, so that U8 delivers nothing. All loads without the USB copy, 10 min. The filter of section 9 across LP1, LP2, LP3 and L2: 10 k at pad 1, capacitor to TP8, TP7, TP6 and TP3. Current = reading / resistance of the inductor. Calibrate each inductor as in section 9 with a known load of about 0.5 A at the U-Boot prompt, and correct for its temperature, 0.4 % per kelvin. Efficiency = sum of the four (current x voltage at TP8, TP7, TP6, TP3) / (input current x voltage at TP2), all averaged over the same minute.
   - Efficiency of U3 alone: 4.845 V at the plug, HDMI, TYPEC2, J1 and DP40 empty, board idle at the U-Boot prompt, so that nothing changes by itself. Read the input current and TP2 without a load, then with **0.74 A** drawn from L2.2 to the GND of U3 for 1 min. Efficiency = 0.74 A x voltage at L2.2 / rise of (input current x voltage at TP2).
 - **Pass, current:** under **2.29 A** at each of the three.
@@ -518,7 +518,7 @@ Tabs 25 and 26 are GND.
   a self-powered hub. They are **not** a supply for two USB 2.0 ports at 500 mA. The earlier 1.0 A allowance is withdrawn: with TYPEC2 loaded the
   input eFuse cannot carry it. Two full ports need a hub with its own supply.
 - **Accessory power budget: 2.9 W.** TYPEC2, J1 and DP40 share one budget, 5 V and 3.3 V pins together, counted at the +5V rail behind the
-  input eFuse U6. It assumes every load of the board at its peak, HDMI connected, and at least 4.845 V at the TYPEC1 plug under load. More is
+  input eFuse U6. It assumes the planned full load of the board (TABLES section 1c), HDMI connected, and at least 4.845 V at the TYPEC1 plug under load. More is
   allowed only if the plug voltage was measured under load:
 
   | At the TYPEC1 plug, under load | Budget | Of it at most on the 5 V pins of J1 and DP40 together (limiter U9) | Beside 0.5 A on TYPEC2 |
