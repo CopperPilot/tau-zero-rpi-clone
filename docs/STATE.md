@@ -465,6 +465,7 @@ Applied on branch fab/schematic. List and reasons: [electrical/CHANGES.md](fab/e
   - Only in trial-h7, comes with the final board: library lands of DP40 and U6, pin 1 dots, pad map of CS13, two counts after CS7.
   - Red until h12 is committed: test_the_board_has_the_loop, test_fixed_antenna_window_and_its_contacts, test_lossless_transform_and_fitted_stack, test_every_converter_of_the_layout, five in test_control_paths, test_limits::test_process_of_this_board.
 - 30 Dec, VCC_PG on h10 with C43 at L2.2 passes: 2149 of 5208 mOhm (C12 stands 0.33 mm from U1.D7). dram_caps.py (4 mm, our choice) fails on h9 and h10 at five balls; the working reference board has R9 at 7.44 mm and eight balls over 4 mm, so this is Micron's advice and no proof of a failing DRAM.
+- 30 Dec 05:35, control_paths.py on h10: C44 7.36 mm to U3.4 (3 allowed) and CS13 3.56 mm to U1.D12 (3 allowed). **C40 becomes 22 uF C86295 on the same land**, so that U3's input has its capacitance at the pin without C44 (own commit on `fab/ds-parts`); CS13 goes back within 3 mm in h12. `fab/row-b16` 6873d72 in review: B16 as `vcc_pg.peak_mohm`, B16b withdrawn. A reviewer's MERGE is enough for `fab/release`; WAIVERS rows are accepted by the orchestrator only.
 
 ## Schematic findings
 - Applied and merged: Y3 supply slowed with RW22 10k + CW27 1 uF on net WL_LPO_VCC (Epson fastest rise 1 ms/V, +3V3 gives 0.36); CW23 -> 22 uF 10 V C86295; Y3 and RE2 maker lands. Boards must re-sync these.
