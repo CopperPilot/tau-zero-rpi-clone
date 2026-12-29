@@ -100,15 +100,14 @@ ROUTES = [
     # U2.11 is still required for the net to pass the full-board checks.
     ("U1.D3", "R19.2", 3.), ("U1.E2", "R20.2", 3.3), ("U1.F1", "R42.1", 5.5),
     # Keep the adjacent clock, flex and header routes bounded after moving R19.
-    ("U1.H3", "J1.16", 30.), ("U1.L4", "DP40.31", 16.5),
-    # PWM4 crosses the edge of the CPU pour beside PI15 and the byte lane.
+    ("U1.C2", "J1.16", 30.), ("U1.F2", "DP40.31", 16.5),
+    # PWM4 (PI14) to header pin 16.
     ("U1.L6", "DP40.16", 21.),
-    # The rear SD breakout makes room for PI0 and PI16. Keep the adjacent
-    # I2C2 and PI15 paths short, including the header barrel where used.
-    ("U1.H6", "DP40.29", 20.5), ("U1.K6", "DP40.37", 26.5),
+    # Pin swap of 28 Dec: PC1 to J1.16, PC10 to pin 31, PI16 to 29, PH4 to 37, PWM3 (PI13) to 32, PWM1 (PI11) to 7.
+    # The limits belong to the connector pins and are the ones from before the swap.
+    ("U1.K6", "DP40.29", 20.5), ("U1.A14", "DP40.37", 26.5),
     ("U1.L5", "DP40.27", 16.),
-    # The rear escape passes between PI15 and PI16 before reaching In2.
-    ("U1.K4", "DP40.32", 21.5),
+    ("U1.E5", "DP40.32", 21.5),
     # PI3 reaches the front header through the rear corridor beside UART0.
     ("U1.E4", "DP40.40", 25.),
     # PI1 crosses the CPU pour and returns to the front header face.
@@ -154,7 +153,7 @@ ROUTES = [
     ("U1.A6", "R33.2", 3.), ("R33.1", "UW1.17", 15.),
     ("U1.A8", "UW1.13", 16.), ("U1.C7", "UW1.16", 20.), ("U1.C6", "UW1.18", 20.),
     ("U1.C5", "UW1.14", 21.),
-    ("U1.G17", "RH6.1", 23.), ("U1.E5", "DP40.7", 39.),
+    ("U1.G17", "RH6.1", 23.), ("U1.K4", "DP40.7", 39.),
     # A local strap-to-probe connection can pass with the CPU ball open.
     # Measure both sides of the series reset resistor independently too.
     ("U1.B17", "RS9.2", 6.), ("U1.B17", "TP1.1", 7.),
@@ -188,7 +187,7 @@ def inspect(path=BOARD):
     for net, expected in {
         "LRADC": {"U1.L18", "ED17.2", "J1.14"},
         "EF_EN": {"U6.1", "RE1.1"},
-        "PWM1_PI11": {"U1.K4", "DP40.32"},
+        "PWM1_PI11": {"U1.K4", "DP40.7"},
         "AP_RESET_N": {"U2.13", "RS1.2"},
         "Net-(U1C-~{RESET})": {"U1.A16", "CS3.1", "RS1.1", "RS7.2", "SW1.1"},
         "Net-(U1C-FEL)": {"U1.B17", "RS9.2", "TP1.1", "SW2.1"},

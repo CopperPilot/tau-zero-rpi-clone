@@ -104,7 +104,7 @@ Sources and assumptions: [TABLES.md](docs/fab/electrical/TABLES.md), section 5. 
 
 ## J1, 24-contact ribbon connector
 
-**J1 is not compatible with the Orange Pi Zero 2W, although the connector looks alike.** Only contacts 15 to 19, 21 and 24 can carry the same signal. An Orange Pi expansion board on J1
+**J1 is not compatible with the Orange Pi Zero 2W, although the connector looks alike.** Only contacts 15, 17 to 19, 21 and 24 can carry the same signal. An Orange Pi expansion board on J1
 would connect our 5 V to its ground. Use only accessories wired to this table.
 
 | Pin | Signal | Pin | Signal | Pin | Signal |
@@ -116,9 +116,9 @@ would connect our 5 V to its ground. Use only accessories wired to this table.
 | 5 | USB2 D− | 13 | GND | 21 | GND |
 | 6 | USB2 D+ | 14 | LRADC (1.8 V analog input) | 22 | GND |
 | 7 | GND | 15 | PC15 | 23 | **5 V out** |
-| 8 | GND | 16 | PC16 (may change: TBF) | 24 | GND |
+| 8 | GND | 16 | PC1 (may change: TBF) | 24 | GND |
 
-Each contact is rated 0.4 A. Logic level of PC15, PC16 and PH10 is 3.3 V. Contact side, cable type and the pin 1 mark on the board: TBF. Check pin 1 before you plug in a cable.
+Each contact is rated 0.4 A. Logic level of PC15, PC1 and PH10 is 3.3 V. Contact side, cable type and the pin 1 mark on the board: TBF. Check pin 1 before you plug in a cable.
 
 ## 40-pin header
 
@@ -130,25 +130,26 @@ software overlays do not apply. All signals are 3.3 V, none tolerates 5 V.
 | 3.3 V out | 1 | 2 | 5 V out |
 | I2C1 SDA (PI8) | 3 | 4 | 5 V out |
 | I2C1 SCL (PI7) | 5 | 6 | GND |
-| PWM3 (PI13) † | 7 | 8 | UART0 TX, console |
+| PWM1 (PI11) † | 7 | 8 | UART0 TX, console |
 | GND | 9 | 10 | UART0 RX, console |
 | UART5 TX (PH2) | 11 | 12 | PI1 |
 | UART5 RX (PH3) | 13 | 14 | GND |
 | I2C0 SCL (PI5) | 15 | 16 | PWM4 (PI14) |
-| 3.3 V out | 17 | 18 | PH4 † |
+| 3.3 V out | 17 | 18 | PC14 † |
 | SPI1 MOSI | 19 | 20 | GND |
 | SPI1 MISO | 21 | 22 | I2C0 SDA (PI6) |
 | SPI1 CLK | 23 | 24 | SPI1 CS0 |
 | GND | 25 | 26 | SPI1 CS1 |
 | I2C2 SDA (PI10) | 27 | 28 | I2C2 SCL (PI9) |
-| PI0 † | 29 | 30 | GND |
-| PI15 † | 31 | 32 | PWM1 (PI11) † |
+| PI16 † | 29 | 30 | GND |
+| PC10 † | 31 | 32 | PWM3 (PI13) † |
 | PWM2 (PI12) | 33 | 34 | GND |
 | PI2 | 35 | 36 | PC12 |
-| PI16 † | 37 | 38 | PI4 |
+| PH4 † | 37 | 38 | PI4 |
 | GND | 39 | 40 | PI3 |
 
-† This signal may still change place for the routing: TBF.
+† This signal may still change place for the routing: TBF. The header has no I²S master clock, no digital microphone clock and no UART4 RTS
+([what the pin swap removed](firmware/BRINGUP.md#pin-swap-on-the-header-and-j1)).
 
 ## Software
 
