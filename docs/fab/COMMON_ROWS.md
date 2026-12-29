@@ -144,7 +144,7 @@ The reference also has ODT1 at 0.115 mm and ZQ1 at 0.100 mm. They give no suppor
 | 1: CU4 | 0.31 / 0.40 mm from the board edge, 1.0 asked. Own rule against cracked parts (STATE.md, 29 Dec), no waiver | Move it inwards |
 | 1: silkscreen | A line of U6 lies on pad 1 of TYPEC2 | Shorten the line |
 | 1: track ends beside the via centre | KiCad warnings on GND, +5V, +5V1, +1V35 and DDR_CK_P | Snap the ends to the centres. The release needs a DRC without warnings |
-| 3: `[protection]` ILIM of U4, U5, U9 | Track 1.36 to 1.44 mm, `max_track_mm` 1.1 | **No fix inside the constraints:** JLCPCB's 1.0 mm gap makes 1.33 mm the shortest. The owner's decision covers `local_routes` only. Open question in STATE.md |
+| 3: `[protection]` ILIM of U4, U5, U9 | Track 1.36 to 1.44 mm, `max_track_mm` was 1.1 | **1.40 mm since 29 Dec**, owner decision 2, rows 22 to 24 of WAIVERS.md. A track over 1.40 mm still has to be shortened: JLCPCB's 1.0 mm gap makes 1.33 mm the shortest |
 
 ## Accepted waivers reach the gates
 

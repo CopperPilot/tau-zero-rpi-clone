@@ -1,7 +1,7 @@
 # Start-up and faults of the 5 V tree (checklist R4.04)
 
 **Result: calculated, nothing is measured.** A simulation with simple models covers +5V, U8, U9 and the plug current. The rest is read from data sheets.
-Normal start and full load are inside the limits **if the assumed numbers below hold**, so no row is a plain PASS. **A short on J1 or the 40-pin header can take the whole board down when it is busy.** R4.04 stays open until a board is measured.
+Normal start and full load are inside the limits **if the assumed numbers below hold**, so no row is a plain PASS. **A short on J1 or the 40-pin header can take the whole board down when it is busy.** Before the order R4.04 only waits for the copper of the final layout. What only a board can show moved to R9 (owner, 29 Dec).
 
 ## What the simulation is
 
@@ -59,12 +59,12 @@ in one 3 A input feeding everything, and a lower U9 limit would cut the 0.52 A a
 | Missing | Can a calculation close it? |
 |---|---|
 | Start does not depend on assumed numbers | **Done 29 Dec**: 48 corners, table above |
-| Full load at 4.845 V: 77 % efficiency for PMIC and U3 together | No. X-Powers publishes no efficiency. SY8089 gives typical values only. **Question for the owner: move to R9?** Input current on the first board under 2.29 A, BRINGUP.md 11.11 |
+| Full load at 4.845 V: 77 % efficiency for PMIC and U3 together | No. X-Powers publishes no efficiency. SY8089 gives typical values only. **Moved to R9 by the owner, 29 Dec:** [BRINGUP.md 11.11](../../../firmware/BRINGUP.md#1111-input-current-5v-heat-of-u2-and-u8), at least 77 % for both and input current under 2.29 A |
 | Copper of the final layout in the model | Yes, when the layout is final. **Stays before the order** |
-| How the PMIC restarts after an undervoltage or a slow plug | No, not published. **Question for the owner: move to R9?** 60 of 60 starts after a short loss of power, each with an answer of the U-Boot console, BRINGUP.md 11.13 |
+| How the PMIC restarts after an undervoltage or a slow plug | No, not published. **Moved to R9 by the owner, 29 Dec:** [BRINGUP.md 11.13](../../../firmware/BRINGUP.md#1113-restart-after-a-short-loss-of-power), 60 of 60 starts after a short loss of power, each with an answer of the U-Boot console |
 | Short on J1 | Decided 29 Dec: the board may reset (TABLES.md section 8 row 14) |
 
-So R4.04 can pass before the order only if the owner moves the second and the fourth line to R9, as for the ten rows of 28 Dec.
+So one line is left before the order: the copper of the final layout. The owner accepts that a bad result of the second or fourth line could cost one board.
 
 ## Open
 

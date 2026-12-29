@@ -295,7 +295,7 @@ There is no lower GPU clock to fall back on: mainline v7.4 has no GPU operating 
 
 ## 11. First-board measurements (checklist R9)
 
-Owner decision 4 of 28 Dec: these values can only be found on a real board. Each step has a limit. **Write down the reading, the board number, the room temperature and the instrument.**
+Owner decisions 4 of 28 Dec and 6 of 29 Dec: these values can only be found on a real board. Each step has a limit. **Write down the reading, the board number, the room temperature and the instrument.**
 Order: step 11.2 is done at the very first power-up, together with section 1. The rest follows sections 1 to 8. A reading outside "Pass" is a finding for the owner, also when the board seems to work. At "Stop" remove the power.
 Source letters (H, X, D, C, K ...) and page numbers are those of `docs/fab/electrical/TABLES.md`. "All loads" is step 2 of section 9: memtester, four CPU loads, Wi-Fi `iperf3`, SD read, USB copy.
 
@@ -310,14 +310,17 @@ For waivers 19 and 20 in `docs/WAIVERS.md`: C45 and C46 sit further from U8 than
 
 ### 11.2 PMIC factory voltages and start order
 
-TABLES section 8 row 2. The first power-up can cost this board: the owner accepts that. Test one board only.
+TABLES section 8 row 2. TABLES section 8 row 19. The first power-up can cost this board: the owner accepts that. Test one board only.
 - **Instrument:** 4-channel oscilloscope, 10x probes, single shot. SD card out, SPI flash blank, bench supply at 300 mA.
 - **Method:** capture 1 at plug-in: TP6 (+1V35), TP5 (+1V8), TP4 (VCC_IO), TP8 (VDD_SYS). Capture 2: TP7 (VDD_CPU) in place of TP4. Start is where a rail passes 10 % of its end value.
+  - VCC_IO against +1V8 (VCC_PLL), after section 5 has passed, supply of 5.0 V and 3 A, SD card in, serial console connected: 20 plug-ins with 10 s without power between them, TP4 and TP5 captured each time. For these two, start is the foot of the steep rise to the end value, so that a rail which the other one lifts does not count as started. After each plug-in type `version` at the U-Boot prompt.
 - **Pass, voltages:** TP6 **0.80 to 1.45 V**, TP8 **0.81 to 0.99 V**, TP7 **0.81 to 1.10 V**, TP5 and TP4 as in section 1.
 - **Pass, order:** VDD_SYS starts at least **8 ms** after +1V8 has reached 1.62 V. +1V35 does not reach 90 % before +1V8 has reached 1.62 V (at least **0 ms**).
 - **Stop:** TP6 over **1.45 V**, TP7 over 1.10 V, TP8 over 1.0 V. TP6 over 1.575 V: do not power the other boards.
-- **Record only, no limit:** time between the starts of VCC_IO and +1V8 (VCC_PLL). H p55 wants them "at the same time" and gives no tolerance.
+- **Pass, VCC_IO and +1V8 (VCC_PLL):** in **20 of 20** plug-ins U-Boot answers `version`; the starts are at most **64 ms** apart, either one first; and neither rail is over **0.40 V** before its own start.
+- **Stop, VCC_IO and +1V8:** a plug-in that does not boot, or a rail over 0.40 V before its start: current flows through U1 from the rail that is up. Over 64 ms: the PMIC does not do what its sheet says. In each case write the captures down, no order of more boards, the owner decides.
 - **Source:** H p35 (operating ranges), H p55 figure 5-42 (T1 at least 8 ms is "recommended", T4 at least 0), D p10, `docs/fab/electrical/DCDC3.md`.
+- **Our own choice, not Allwinner's:** H p55 wants VCC_IO and VCC_PLL to start "at the same time to avoid the electric leakage" and gives no tolerance. 64 ms is only what the PMIC can do by its sheet, two steps of 32 ms (X p18): it shows that the PMIC works as described, not that 64 ms are harmless. 0.40 V is the level under which U10 is surely off (V p6), taken for both rails. The 20 starts are chosen as in 11.12. A leakage that does no visible harm is not found by this.
 
 ### 11.3 SYS current with the GPU off
 
@@ -394,14 +397,18 @@ TABLES section 8 row 15.
 
 ### 11.11 Input current, +5V, heat of U2 and U8
 
-TABLES section 8 row 16. Waiver 17 is checked here too (voltage at J1).
-- **Instrument:** ammeter at TYPEC1, voltmeter, two thin type K thermocouples glued to U2 and U8, electronic load.
-- **Method:** all loads and HDMI for 30 min. Nothing on TYPEC2, so that the load may take the whole accessory budget: 0.52 A on the 5 V pins of J1, and on its 3.3 V pin 0 A with 4.845 V at the TYPEC1 plug, 0.07 A with 5.0 V, 0.14 A with 5.1 V. Measure at all three plug voltages.
+TABLES section 8 row 16. TABLES section 8 row 20. Waiver 17 is checked here too (voltage at J1). The input current alone does not show the efficiency, because nobody knows how much the loads really take. So the output power is measured too.
+- **Instrument:** ammeter at TYPEC1, voltmeter, two thin type K thermocouples glued to U2 and U8 and a third to move between the inductors, electronic load. For the efficiency four RC filters and a millivoltmeter as in section 9.
+- **Method:** three parts. Current, voltage and heat: all loads and HDMI for 30 min. Nothing on TYPEC2, so that the load may take the whole accessory budget: 0.52 A on the 5 V pins of J1, and on its 3.3 V pin 0 A with 4.845 V at the TYPEC1 plug, 0.07 A with 5.0 V, 0.14 A with 5.1 V. Measure at all three plug voltages.
+  - Efficiency of PMIC and U3 together: 4.845 V at the TYPEC1 plug. HDMI, TYPEC2, J1 and DP40 empty, so that U8 delivers nothing. All loads without the USB copy, 10 min. The filter of section 9 across LP1, LP2, LP3 and L2: 10 k at pad 1, capacitor to TP8, TP7, TP6 and TP3. Current = reading / resistance of the inductor. Calibrate each inductor as in section 9 with a known load of about 0.5 A at the U-Boot prompt, and correct for its temperature, 0.4 % per kelvin. Efficiency = sum of the four (current x voltage at TP8, TP7, TP6, TP3) / (input current x voltage at TP2), all averaged over the same minute.
+  - Efficiency of U3 alone: 4.845 V at the plug, HDMI, TYPEC2, J1 and DP40 empty, board idle at the U-Boot prompt, so that nothing changes by itself. Read the input current and TP2 without a load, then with **0.74 A** drawn from L2.2 to the GND of U3 for 1 min. Efficiency = 0.74 A x voltage at L2.2 / rise of (input current x voltage at TP2).
 - **Pass, current:** under **2.29 A** at each of the three.
 - **Pass, voltage:** TP2 at least **4.64 V** (4.845 V at the plug), **4.77 V** (5.0 V), **4.90 V** (5.1 V). J1 pin 1 (or C51.1) at least **4.75 V**.
 - **Pass, heat:** U2 case plus (40 C - air) at most **105 C**. U8 case plus (50 C - air) at most **120 C**.
+- **Pass, efficiency:** PMIC and U3 together at least **77 %**, U3 alone at least **85 %**.
 - **Stop:** 2.29 A, 105 C at U2, 120 C at U8, or a voltage under its limit. Lower the accessory budget in README and below before anybody uses the board.
-- **Source:** current: lowest limit of U6, 2.299 A (E p9, p30). +5V: waiver 10. J1: USB 2.0 7.2.1. U2: 125 C (X p16) less 12.32 C/W (X p10) x 1.6 W. U8: 125 C (K p5) less 5 C for the junction and the thermocouple.
+- **Stop, efficiency:** under 77 % together: at the full load that we planned the input would pass the lowest limit of U6. Lower the budget or the CPU clock cap, also if the current above has passed. Under 85 % for U3: lower the 0.17 A of the 3.3 V pins in README and below. No order of more boards before.
+- **Source:** current: lowest limit of U6, 2.299 A (E p9, p30). +5V: waiver 10. J1: USB 2.0 7.2.1. U2: 125 C (X p16) less 12.32 C/W (X p10) x 1.6 W. U8: 125 C (K p5) less 5 C for the junction and the thermocouple. 77 %: `docs/fab/electrical/STARTUP.md`, 5.77 W of load at 4.845 V; at 76 % U6 limits. 85 % at 0.74 A: heat of U3, TABLES section 1a. The outputs of the two PMIC regulators for 3.3 and 1.8 V are not measured, so the true efficiency is higher than the reading, by about 4 points at the planned 0.3 W. That is meant to cover the error of the method, about 3 points (estimate). The method is our choice.
 
 ### 11.12 Start and load step of VDD_SYS with C54
 
@@ -416,11 +423,11 @@ TABLES section 2d. X-Powers gives no largest capacitance and no soft-start time.
 
 ### 11.13 Restart after a short loss of power
 
-For checklist R4.04. X-Powers does not publish how the AXP313A starts again after an undervoltage or a bad plug contact.
+TABLES section 8 row 21. X-Powers does not publish how the AXP313A starts again after an undervoltage or a bad plug contact.
 - **Instrument:** bench supply, 5.0 V and 3 A, with a MOSFET switch in the positive lead driven by a pulse generator. 4-channel oscilloscope.
 - **Method:** SD card out, serial console connected (section 2), board idle at the U-Boot prompt. After every break press Enter and type `version`. Channels: +5V (TP2), VDD_SYS (TP8), +3V3 (TP3), RESET (RS1.2); once more with +1V35 (TP6) and +1V8 (TP5). Break the supply for **1, 10, 30, 100, 300 and 1000 ms**, 10 times each. Then let it rise from 0 to 5 V in 1 s, 10 times.
 - **Pass:** 60 of 60 breaks and 10 of 10 slow rises: within **1 s** after the supply is back every rail is inside section 1 and RESET is high, or the board never stopped. **And after each of the 70 the U-Boot console answers `version`** within 10 s of the supply coming back. If it stopped, RESET rises at least **8 ms** after the last rail. TP6 never over **1.45 V**.
-- **If not:** pull the plug for 10 s and start again, 10 of 10. If that works, README must say so: "after a loss of power wait 10 s".
+- **If not:** pull the plug for 10 s and start again, 10 of 10. If that works, README must say so: "after a loss of power wait 10 s". The step is still not passed, the owner decides.
 - **Rails and RESET good, but no answer on the console:** not passed. Note what the console printed last and whether SW1 brings it back.
 - **Stop:** TP6 over 1.45 V, or no start after 10 s without power. No order of more boards before the cause is known.
 - **Source:** H p55 (8 ms), DCDC3.md (1.45 V). 1 s, 10 s, the lengths and the number of the breaks are our choice: U6 tries again after 110 ms (E p11), its ramp takes up to 26 ms (STARTUP.md), the PMIC at most 3 x 32 + 32 ms (X p15, p18).

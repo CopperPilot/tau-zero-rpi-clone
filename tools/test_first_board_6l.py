@@ -1,4 +1,4 @@
-"""Owner decisions of 28 Dec: a row of TABLES.md section 8 may move behind the order only with a BRINGUP.md step that has a limit."""
+"""Owner decisions of 28 and 29 Dec: a row of TABLES.md section 8 may move behind the order only with a BRINGUP.md step that has a limit."""
 import json
 from pathlib import Path
 import re
@@ -8,11 +8,13 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 TABLES, BRINGUP, CHECKLIST, README, WAIVERS = ((ROOT / p).read_text() for p in (
     "docs/fab/electrical/TABLES.md", "firmware/BRINGUP.md", "docs/rescope/CHECKLIST.md", "README.md", "docs/WAIVERS.md"))
-# docs/BRIEF.md, owner decision 4: these rows and no other
-MOVED = {"2": "11.2", "3": "11.3", "6a": "11.4", "8": "11.5", "8a": "11.6", "9": "11.7", "11": "11.8", "12": "11.9", "15": "11.10", "16": "11.11"}
+# docs/BRIEF.md, owner decision 4 of 28 Dec and 6 of 29 Dec: these rows and no other
+MOVED = {"2": "11.2", "3": "11.3", "6a": "11.4", "8": "11.5", "8a": "11.6", "9": "11.7", "11": "11.8", "12": "11.9", "15": "11.10", "16": "11.11",
+         "19": "11.2", "20": "11.11", "21": "11.13"}
+ACCEPTED = {"6": "2.8 V", "13": "not required", "18": "README"}      # decisions 3, 4 and 5 of 29 Dec
 STEPS = {**MOVED, "U8 spikes": "11.1", "DDR_VREF": "11.14", "3.3 V at the header": "11.15", "SDIO pull-ups": "11.16"}
 MARK = "**R9, first board**"
-NUMBER = r"\d+(\.\d+)? ?(V|mV|A|ppm|C|dB|ms|kOhm|errors)\b"
+NUMBER = r"\d+(\.\d+)? ?(V|mV|A|ppm|C|dB|ms|kOhm|errors)\b|\d ?%"
 
 
 def heading(step):
@@ -39,6 +41,9 @@ def test_exactly_the_rows_of_the_owner_moved():
     assert {n for n, line in rows.items() if MARK in line} == set(MOVED)
     brief = " ".join((ROOT / "docs/BRIEF.md").read_text().split())
     assert "rows 2, 3, 6a, 8, 8a, 9, 11 (LW1 only), 12, 15 and 16 can only be closed on a real board" in brief
+    assert ("these three move to R9 and don't block R1–R8, if each has a BRINGUP.md step with a pass or stop limit: - VCC_IO and VCC_PLL start timing "
+            "- PMIC and U3 efficiency at full load - PMIC restart after an undervoltage") in brief
+    assert "VCC_IO" in rows["19"] and "VCC_PLL" in rows["19"] and "PMIC and U3" in rows["20"] and "undervoltage" in rows["21"]
     assert "LW1: " + MARK in rows["11"]
     assert "antenna layout (section 6) must pass before the order" in rows["12"]
 
@@ -49,8 +54,8 @@ def test_a_moved_row_links_to_its_step(row, step):
     assert link in rows_of_section_8()[row] and f"TABLES section 8 row {row}." in step_text(step)
 
 
-# Steps that no R9 item names yet: 11.12 for C54, 11.13 is a question to the owner (TABLES.md section 8)
-@pytest.mark.parametrize("step", [*STEPS.values(), "11.12", "11.13"])
+# 11.12, for C54, is a step that no R9 item names yet
+@pytest.mark.parametrize("step", [*STEPS.values(), "11.12"])
 def test_a_step_has_method_instrument_limit_and_source(step):
     text = step_text(step)
     for name in ("Instrument", "Method", "Source"):
@@ -130,12 +135,39 @@ def test_the_waivers_point_to_steps_that_exist():
     assert "BRINGUP.md section 11.1)" in WAIVERS or "BRINGUP.md section 11.1 " in WAIVERS
 
 
-def test_the_questions_for_the_owner_are_open_and_link_to_a_step():
-    text = TABLES[TABLES.index("**Asked of the owner: move to R9?**"):TABLES.index("### Waivers")]
-    for step in ("11.2", "11.11", "11.13"):
-        assert f"BRINGUP.md {step}](../../../firmware/BRINGUP.md#{anchor(step)})" in text
+def test_the_rows_that_the_owner_accepted_say_so_and_stand_in_the_readme():
+    rows = rows_of_section_8()
+    assert {n for n, line in rows.items() if "Accepted by the owner, 29 Dec" in line} == set(ACCEPTED)
+    assert all(text in rows[n] for n, text in ACCEPTED.items())
+    known = README[README.index("### Known limits of USB"):README.index("### Heat")]
+    assert len(re.findall(r"^- \*\*.*You may notice", known, re.M)) == 3
+    for text in ("up to 30 µs", "plug the device into the adapter first", "picture drops out", "5.6 W", "2.9 W", "drop out or do not start", "Linux gives no reason"):
+        assert text in known, text
+
+
+def test_nothing_waits_for_the_owner_and_the_step_for_c54_is_linked():
+    for text in (TABLES, CHECKLIST, (ROOT / "docs/fab/electrical/STARTUP.md").read_text(), WAIVERS):
+        assert not re.search(r"question (for|to) the owner:?\*\*|open for the owner|move (it )?to R9\?", text, re.I)
     assert f"BRINGUP.md 11.12](../../../firmware/BRINGUP.md#{anchor('11.12')})" in TABLES
-    assert not re.search(r"R9\.\d+ .*11\.1[23]\]", CHECKLIST)
+
+
+def test_what_the_owner_did_not_name_stays_open():
+    """His answers close only the points named (docs/BRIEF.md, end)."""
+    for item, words in {"R4.04": "copper of the final layout", "R4.05": "final copper", "R4.08": "Automatic power-on", "R4.10": "keep-out of the AP6212"}.items():
+        line = re.search(rf"^- \[ \] {re.escape(item)} .*\n  - Proof: .*$", CHECKLIST, re.M)[0]
+        assert words in line and re.search(r"\*\*(waiting for the layout|missing[^*]*)\*\*", line), item
+    assert re.search(r"^- \[ \] R4\.06 ", CHECKLIST, re.M)
+
+
+def test_the_limits_for_vcc_io_are_marked_as_our_own():
+    text = step_text("11.2")
+    assert "**Our own choice, not Allwinner's:**" in text and "not that 64 ms are harmless" in text and "**20 of 20**" in text and "Record only" not in text
+
+
+def test_the_efficiency_limits_are_those_of_the_calculations():
+    text, startup = step_text("11.11"), (ROOT / "docs/fab/electrical/STARTUP.md").read_text()
+    assert "**77 %**" in text and "It holds down to 77 % for the board as a whole; at 76 % U6 limits" in startup      # test_startup_6l.py holds the 77 %
+    assert "**85 %**" in text and "**0.74 A**" in text and "PASS if the efficiency is at least 85 %" in TABLES and "0.7356 A" in TABLES
 
 
 def test_the_step_for_vref_has_the_limits_of_the_data_sheet_and_the_drafts_point_to_it():
