@@ -8,7 +8,7 @@
 - ANT1 (C50311081) needs half a turn more. Seen in the preview of layout D on 30 Dec: pin 1 mark on our pad 1 at the feed.
 - **Not proven by a picture:** DP40, HDMI1, ED20 to ED27 and TF1 show no pin 1 mark in the preview. Their angle comes from laying our pads on JLCPCB's library footprint: a calculation. ED20 to ED27 are bidirectional.
 - **Not proven by a picture:** ED11 and ED12 (C117562), a quarter turn more by geometry only. Look at them in the next preview.
-- **TF1:** the angle holds for C114218 only. JLCPCB's library had no footprint for the fallbacks C49260564 and C597971. That C49260564 takes the same angle is an inference from Hirose's tape drawing. If it is fitted, JLCPCB's production file has to settle it.
+- **TF1:** it is ordered as C49260564, and the angle was measured on C114218 only. JLCPCB's library had no footprint for C49260564, and the assembly preview shows no body for it. That it takes the same angle is an inference from Hirose's tape drawing. JLCPCB's production file has to settle it.
 - JLCPCB's own terms put this check on us: "For SMD parts, please check the placement and polarity in 2D production file. For through-hole parts, please check the placement in 3D production file" ([terms][t], Notes on DFM no. 6). So "Confirm Production file" is set to Yes.
 
 ## Distances that JLCPCB publishes
