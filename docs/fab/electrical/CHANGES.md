@@ -316,10 +316,10 @@ U10 C2870458: 216, second source above. L2 C24383011: 856. LP1-LP3 C5122469: 184
 
 - **Why:** the radio on layout D had 28.7 mV of its 30 mV reserve. +3V3 goes from 3.236 / 3.318 / 3.401 V to **3.253 / 3.340 / 3.428 V**: 17 mV more at the low end, so about 45.6 mV with the copper of base_d25.
 - **All limits below use the wide range**, with 60 K and the bias current of FB. The 3.246 to 3.390 V in older texts leave both out.
-- **Why not R40 46.4k alone:** 3.300 to 3.468 V. The flash and the SD card drive U1 pins on VCC_IO, which take VCC_IO + 0.3 V, 3.501 V at the lowest VCC_IO. With ripple 32 mV are left, less 9 mV of drop in VCC_IO and up to 29 mV when the radio stops sending: -6 mV. The new pair keeps 34 mV by the same sum.
+- **Why not R40 46.4k alone:** 3.300 to 3.468 V. The flash and the SD card drive U1 pins on VCC_IO, which take VCC_IO + 0.3 V, 3.501 V at the lowest VCC_IO. With ripple 32 mV are left, less 9 mV of drop in VCC_IO and up to 29 mV when the radio stops sending: -6 mV. The new pair keeps 34 mV on D and 24 mV on M by the same sum, at the planned 0.06 A of VCC_IO. At 0.2 A, the maximum of that rail, D keeps 15 mV and **M is at -20 mV** until its VCC_IO copper to F5 is wider (TABLES 1d).
 - **Other steps:** no 45.9k and no 9.88k in 0.1 % with stock. 68.1k and 15k give 4.7 mV, 3.4 over the need. 90.9k and 20k: 20k has 50 ppm/K, so 2.5 mV. 54.9k and 12k: 25.8 mV, the 12k has 90 in assembly stock and another maker's land. 37.4k and 8.2k are under the 10k that the SY8089 sheet asks for (p7).
 - **The divider has 25 kOhm at FB instead of 8.2.** The sheet recommends 10k to 1M and calculates with 100k and 50k, 33 kOhm (p7). R40 and R41 stay close to U3.5 as checked in `local_power.py`.
 - **Heat of U3:** the 3.3 V pins of J1 and the header go from 0.17 to **0.16 A** together. The checks of the copper stay at 0.17 A.
-- **Input:** 6 mA more at U3.4 at the lowest +5V. The margins of U6 and the budgets of 2.9 / 3.2 / 3.5 W stay.
+- **Input:** 6 mA more at U3.4 at the lowest +5V. The budgets of 2.9 / 3.2 / 3.5 W stay. The allowances for the drop on +5V keep their old size, so the higher current uses up margin.
 - **Start and power off are as before:** U3 follows VCC_IO through R39. +3V3 comes after VCC_IO and may outlast it when the power goes, by the charge of the same 54 uF. 22 mV do not change that.
 - **BOM:** one line more, R51 keeps the 10k C852211. In the layouts only value and order code of R40 and R41 change.

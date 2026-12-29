@@ -7631,7 +7631,7 @@
   "sense": "min"
  },
  "dc_drop.U8 start.available_mV": {
-  "value": 468.229,
+  "value": 466.962,
   "sense": "max"
  },
  "land_part.R52": {
@@ -7893,19 +7893,19 @@
   "sense": "min"
  },
  "dc_drop.5 V U2.2.available_mV": {
-  "value": 1677.443,
+  "value": 1672.904,
   "sense": "max"
  },
  "dc_drop.5 V U2.17.available_mV": {
-  "value": 1677.443,
+  "value": 1672.904,
   "sense": "max"
  },
  "dc_drop.5 V U2.20.available_mV": {
-  "value": 1677.443,
+  "value": 1672.904,
   "sense": "max"
  },
  "dc_drop.5 V U3.4.available_mV": {
-  "value": 1950.197,
+  "value": 1944.921,
   "sense": "max"
  },
  "dc_drop.5 V J1.1.available_mV": {
@@ -8900,7 +8900,7 @@
   "sense": "equal"
  },
  "dc_drop.5 V U10.6.available_mV": {
-  "value": 1677.443,
+  "value": 1672.904,
   "sense": "max"
  },
  "load_floor.U10.6.min_V": {

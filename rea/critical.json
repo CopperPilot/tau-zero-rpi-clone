@@ -5,7 +5,7 @@
     "limit_A": 2.6251968503937007,
     "limit_tolerance": 0.11,
     "resistor_tolerance": 0.02212,
-    "external_A": 0.74409,
+    "external_A": 0.74388,
     "cases": [
       {
         "name": "3 W at 100 mOhm",
@@ -3415,27 +3415,27 @@
             "U9.B1": 0.0165
           },
           "+5V": {
-            "U6.6": -2.2119116021096596,
+            "U6.6": -2.211703627208071,
             "U2.2": 0.24,
             "U2.17": 0.37,
             "U2.20": 0.36,
             "U3.4": 0.48496770000000006,
-            "U8.10": 0.7440867592525165,
+            "U8.10": 0.7438787843509278,
             "U10.6": 0.012857142857142857
           },
           "/Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS": {
-            "TYPEC1.A4B9": -2.2119116021096596,
-            "U6.5": 2.2119116021096596
+            "TYPEC1.A4B9": -2.211703627208071,
+            "U6.5": 2.211703627208071
           },
           "GND": {
-            "TYPEC1.A1B12": 2.2119116021096596,
+            "TYPEC1.A1B12": 2.211703627208071,
             "TYPEC2.A1B12": -0.5,
             "R49.2": -0.0055,
             "HDMI1.7": -0.06112,
             "J1.2": -0.0099,
             "U2.21": 2.5857142857142854,
             "U3.2": 0.0805923,
-            "U8.8": -0.1609667592525167,
+            "U8.8": -0.16075878435092794,
             "U10.3": 0.08714285714285715,
             "U1.A1": -0.05553884711779449,
             "U1.A10": -0.05553884711779449,
@@ -3691,8 +3691,8 @@
           },
           {
             "name": "5 V U2.2",
-            "available_mV": 1677.442604,
-            "fixed_mV": 154.83381214767618,
+            "available_mV": 1672.903855,
+            "fixed_mV": 154.81925390456496,
             "path": {
               "/Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS": [
                 "TYPEC1.A4B9",
@@ -3710,8 +3710,8 @@
           },
           {
             "name": "5 V U2.17",
-            "available_mV": 1677.442604,
-            "fixed_mV": 154.83381214767618,
+            "available_mV": 1672.903855,
+            "fixed_mV": 154.81925390456496,
             "path": {
               "/Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS": [
                 "TYPEC1.A4B9",
@@ -3729,8 +3729,8 @@
           },
           {
             "name": "5 V U2.20",
-            "available_mV": 1677.442604,
-            "fixed_mV": 154.83381214767618,
+            "available_mV": 1672.903855,
+            "fixed_mV": 154.81925390456496,
             "path": {
               "/Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS": [
                 "TYPEC1.A4B9",
@@ -3748,8 +3748,8 @@
           },
           {
             "name": "5 V U3.4",
-            "available_mV": 1950.197498,
-            "fixed_mV": 154.83381214767618,
+            "available_mV": 1944.920742,
+            "fixed_mV": 154.81925390456496,
             "path": {
               "/Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS": [
                 "TYPEC1.A4B9",
@@ -3767,8 +3767,8 @@
           },
           {
             "name": "5 V U10.6",
-            "available_mV": 1677.442604,
-            "fixed_mV": 154.83381214767618,
+            "available_mV": 1672.903855,
+            "fixed_mV": 154.81925390456496,
             "path": {
               "/Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS": [
                 "TYPEC1.A4B9",
@@ -3786,8 +3786,8 @@
           },
           {
             "name": "U8 start",
-            "available_mV": 468.229236,
-            "fixed_mV": 154.83381214767618,
+            "available_mV": 466.962323,
+            "fixed_mV": 154.81925390456496,
             "path": {
               "/Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS": [
                 "TYPEC1.A4B9",
@@ -11608,7 +11608,7 @@
         "ground": "U8.8",
         "sense": "R50.1",
         "sense_return": "R51.2",
-        "input_V": 4.53177,
+        "input_V": 4.533037,
         "input_budget": "U8 start",
         "output_V": [
           4.943152,

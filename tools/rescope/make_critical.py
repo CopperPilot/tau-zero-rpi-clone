@@ -289,7 +289,8 @@ def dc_drop(design, protection, feedback, case_name="Simultaneous load", reserve
     # case has less current than the lowest eFuse limit, for which load_floors.py calculates, so each allowance on +5V shrinks by the ratio of the two.
     # The parts that J1, DP40 and U10 add are left out of the ratio, which is the strict side.
     u8, u8_a = protection["converters"]["U8"], usb_a + hdmi_a + acc_a
-    at_5V = sum(pmic.values()) + buck + (u8_a - (acc_a if reserve_V else 0.)) * five_volt.output()[1] / (PATH_V * u8["efficiency"])
+    # The share also stays with the 3.39 V that +3V3 had at most before R40 and R41 changed: more current for U3 must not widen an allowance.
+    at_5V = sum(pmic.values()) + buck * min(1., 3.39 / five_volt.BUCK_V) + (u8_a - (acc_a if reserve_V else 0.)) * five_volt.output()[1] / (PATH_V * u8["efficiency"])
     share = at_5V / load_floors.full_load()["input_A"]
     floors = load_floors.table()["loads"]
     allowed = {pin: round((load_floors.PLUG_V - row["min_V"]) * share * 1000, 6) for pin, row in floors.items() if design.net[pin] == "+5V"}
