@@ -238,7 +238,7 @@ Effective value: Samsung's typical bias curve at the rail voltage. No tolerance,
 | LP3 of U2, +1V35 | the same | none. CP15 1 uF 4.4 mm, CP10 10 uF 5.0 mm | **FAIL** |
 | U2.2, U2.17, U2.20, input | 4.7 uF nominal at each (X p27, p28) | CP1 22 uF at 0.34, 2.26 and 1.22 mm. CP6 and CP9 have their GND vias 2.6 and 2.0 mm away and do not count | PASS |
 | L2 of U3, +3V3 | over 22 uF nominal (B p7). B p8 does not list this capacitor among the parts near the IC, so only our 3 mm ask for the place | C41 22 uF, 1.81 mm | **FAIL** |
-| U3.4, input | 10 uF nominal (B p2) | C40, C44 20 uF, 1.27 and 2.45 mm | PASS |
+| U3.4, input | 22 uF nominal as drawn (B p1), at least 10 uF (B p2) | C40, C44 20 uF, 1.27 and 2.45 mm | **FAIL** by 2 uF since 30 Dec. Passed at 10 uF; until then C44 was asked for by name (`control_paths.py`). C40 becomes 22 uF |
 | L3 of U8, +5V1 | 7 uF effective (K p5) | C46, C47 8.4 uF, 1.95 and 2.12 mm | PASS |
 | U8.10, input | 4 uF effective (K p5) | C45 4.1 uF, 1.95 mm | PASS, hardly any reserve |
 | LW1 of UW1 | 2.02 uF effective (C p74, table 35). The sheet of the AP6212 names pins 21 and 23 only | CW22 2.54 uF, 3.00 mm | PASS, at the limit of place |

@@ -66,6 +66,22 @@ def test_the_input_is_held_at_the_pin():
     assert any("U2.17" in p for p in problems(b))
 
 
+@pytest.mark.parametrize("value, x, bad", [("22uF", 1.5, False), ("10uF", 1.5, True), ("22uF", 3.2, True)])
+def test_the_input_of_u3_is_held_by_value_and_place(value, x, bad):
+    """22 uF as Silergy draws, within 3 mm, whatever the part is called. Until 30 Dec control_paths.py asked for C44 by name, beside C40."""
+    rows = [("U3", "4", "IN_4", IN), ("U3", "3", "LX_3", SW), ("L2", "1", "", SW), ("L2", "2", "", OUT), ("C40", "1", "", IN), ("C40", "2", "", "GND"), ("C41", "1", "", OUT), ("C41", "2", "", "GND")]
+    d = design(rows, {"U3": ("SY8089AAC", "x"), "L2": ("2.2uH", "x"), "C40": (value, "x"), "C41": ("47uF", "x")})
+    b = board()
+    names = {("U2", "18"): ("U3", "3"), ("U2", "17"): ("U3", "4"), ("LP1", "1"): ("L2", "1"), ("LP1", "2"): ("L2", "2")}
+    for p in b.pads:
+        p.ref, p.num = names.get((p.ref, p.num), ({"CP4": "C41", "CP6": "C40"}.get(p.ref, p.ref), p.num))
+        if p.ref == "C40":
+            p.x = x
+    b.vias[-1].x = x
+    found = problems(b, d)
+    assert bool(found) is bad and all("U3.4" in p for p in found)
+
+
 def test_converters_come_from_the_netlist_and_an_unknown_chip_fails():
     new = [("U77", "1", "SW_1", "N1"), ("L9", "1", "1_1", "N1"), ("L9", "2", "2_2", "+9V"), ("C9", "1", "", "+9V"), ("C9", "2", "", "GND")]
     d = design(pins(new), {"U77": ("NEW123", "x"), "L9": ("1uH", "x"), "C9": ("22uF", "x")})

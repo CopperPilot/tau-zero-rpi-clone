@@ -48,7 +48,7 @@ NEAR_MM = 3.
 NEAR = {
     "VCC_USB, VCC_PC, VCC_PI and VCC_EPHY, one 100 nF each": (("U1.M18", "U1.F5", "U1.J6", "U1.E18"),
                                                               ("CS16.1", "CS17.1", "CS18.1", "CS19.1")),
-    "second input capacitor of U3": (("U3.4",), ("C44.1",)),
+    # The input capacitance of U3 is held by value and place, whatever the part is called: converter_caps.py, 22 uF within 3 mm of U3.4
     "eFuse slew rate capacitor": (("U6.7",), ("CE1.1",)),
     "output capacitor at J1": (("J1.1",), ("C52.1",)),
     "sleep clock supply after RW22": (("Y3.2",), ("CW27.1",)),

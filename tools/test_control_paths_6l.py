@@ -183,7 +183,7 @@ def test_capacitors_stay_next_to_the_pin_they_serve():
     real = routing.load(BOARD).pads
     at = {f"{p.ref}.{p.num}": p for p in real}
     spots = {cap: pin for pins, caps in NEAR.values() for pin, cap in zip(pins, caps, strict=True)}
-    assert set(spots) == {"CS16.1", "CS17.1", "CS18.1", "CS19.1", "C44.1", "C52.1", "CE1.1", "CW27.1",
+    assert set(spots) == {"CS16.1", "CS17.1", "CS18.1", "CS19.1", "C52.1", "CE1.1", "CW27.1",
                           "C55.1", "C56.1", "C57.1", "CS13.1"}
 
     def failed(places):
