@@ -438,3 +438,20 @@ def test_two_heated_nets_above_each_other_are_not_read_too_low(tmp_path, capsys,
     every = sum(map(float, re.findall(r" (\d+) mW \|$", out, re.M))) / 1e3
     q, p = (amps / wide) ** 2 * necks.RHO / thin, every / 2 / (40 * 24)
     assert failed and "FAIL RAIL" in out and k == pytest.approx((4 * q - 2 * p) * GAP / necks.FR4 + ground, rel=.12), out
+
+
+def test_every_load_case_is_judged_in_the_block(tmp_path, capsys):
+    """Found in review: one net with a narrow and a wide track, each loaded in a case of its own. The mesh has the narrow one hotter, 13.5 to 12.7 K. In truth
+    it has about 4 K and the wide one over 10 K, so a block of the worst case of the mesh alone passes the board."""
+    path, thin = tmp_path / "cases.kicad_pcb", .001
+    amps = lambda rise, wide: (rise * necks.FR4 / GAP * wide ** 2 * thin / necks.RHO) ** .5  # noqa: E731
+    narrow, wide = amps(13.5, .2), amps(12.3, 4.)
+    track_over_ground(path, .2, narrow)
+    lands = "".join(f'(footprint "x" (layer "F.Cu") (at {x} 7) (property "Reference" "{ref}" (at 0 0) (layer "F.Cu")) (pad "1" smd rect (at 0 0) (size 3.8 3.8) (layers "F.Cu") (net 1 "RAIL")))'
+                    for ref, x in (("S3", 3), ("L3", 37)))
+    tracks = '(segment (start 2 7) (end 38 7) (width 4) (layer "F.Cu") (net 1)) (segment (start 2 7) (end 2 12) (width 0.2) (layer "F.Cu") (net 1))'
+    path.write_text(path.read_text().replace("(zone ", f"{lands} {tracks} (zone ", 1))
+    case = lambda a, i: {"RAIL": {f"S{a}.1": -i, f"L{a}.1": i}, "GND": {"L2.1": -i, "S2.1": i}}  # noqa: E731
+    failed = necks.main(path, [], {"narrow": case(1, narrow), "wide": case(3, wide)})
+    out = capsys.readouterr().out
+    assert failed and re.search(r"^\| RAIL \| wide \|", out, re.M), out
