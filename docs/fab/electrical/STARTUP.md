@@ -19,10 +19,10 @@ The rise time is not published. In 0.05 ms the start after 6 ms would take 0.38 
 | Start, nominal | up in 8.7 ms, then dips to 4.72 V while U8 and U3 charge their outputs | 0.15 A while +5V rises, then at the limit of U6 for 0.1 ms | inside, if 1, 2 |
 | Start, fastest ramp, 5.355 V, capacitors +20 % | up in 4.9 ms, dips to 5.05 V | 0.35 A, then at the limit for 0.1 ms | inside, if 1, 2 |
 | Start, slowest ramp | up in 25.9 ms, dips to 4.72 V | 0.05 A, then at the limit for 0.1 ms | inside, if 1, 2 |
-| **Start, 48 corners of the assumed numbers**, 4.845 V, lowest limit of U6: efficiency 75 to 95 %, first PMIC rail after 0 to 64 ms, U8 1.7 to 4 A, load idle or half the peak | once up, never under 4.50 V. U8 needs 3.94 V to stay on, U3 3.69 V, the PMIC 3.0 V. +5V1 ends at 5.04 V | at the limit of U6 for a moment | **inside, without 1, 2, 3** |
+| **Start, 48 corners of the assumed numbers**, 4.845 V, lowest limit of U6: efficiency 75 to 95 %, first PMIC rail after 0 to 64 ms, U8 1.7 to 4 A, load idle or half the peak | once up, never under 4.50 V. U8 needs 3.94 V to stay on, U3 3.73 V, the PMIC 3.0 V. +5V1 ends at 5.04 V | at the limit of U6 for a moment | **inside, without 1, 2, 3** |
 | Start with a 100 uF, 0.52 A accessory on J1 | dips to 4.65 V, ends at 4.88 V. ACC_5V ends at 5.01 V | same as nominal | inside, if 1, 2 |
-| Planned full load (5.77 W, TABLES 1c), 4.845 V at the plug, lowest limit of U6 | dips to 4.61 V, ends at 4.665 V | 2.25 A, under the 2.299 A limit | inside by 0.05 A, if 1. **It holds down to 77 % for the board as a whole; at 76 % U6 limits** |
-| Each rail at its own maximum at once (8.85 W at +5V, TABLES 1c), the same plug and limit | +5V falls to 2.6 V | over 2.299 A | **U6 limits and the board restarts.** Not expected; measured in BRINGUP 11.11 |
+| Planned full load (5.78 W, TABLES 1c), 4.845 V at the plug, lowest limit of U6 | dips to 4.61 V, ends at 4.665 V | 2.25 A, under the 2.299 A limit | inside by 0.05 A, if 1. **It holds down to 77 % for the board as a whole; at 76 % U6 limits** |
+| Each rail at its own maximum at once (8.87 W at +5V, TABLES 1c), the same plug and limit | +5V falls to 2.6 V | over 2.299 A | **U6 limits and the board restarts.** Not expected; measured in BRINGUP 11.11 |
 | Device attached to TYPEC2 at 60 % / 100 % of the peak, 4.845 V | dips to 4.70 / 4.65 V. +5V1 stays over 5.0 V | under the limit | inside, if 1 |
 | Short on J1, board idle | dips to 4.63 V. +5V1 is back over 4.75 V after 0.07 ms | at the limit for a moment | inside, if 1, 3 |
 | Short on J1, board busy | **falls to about 3.4 V. U8 stops, TYPEC2 and HDMI lose their 5 V. +3V3 leaves regulation** | at the limit | **FAIL**, see below |

@@ -190,7 +190,7 @@ electrical:
   blocks:
   - id: power_pmic
     purpose: 5V input limit (U6), AXP313A triple buck + dual LDO PMIC (U2) with three 1.0uH 2520 inductors (LP1..LP3) on PL0/PL1
-      S-TWI, and SY8089AAC 3.3V 2A buck (U3) with 1.5uH inductor (L2) and 45.3k/10k 0.1 % feedback. TPS63802 buck-boost (U8,
+      S-TWI, and SY8089AAC 3.3V 2A buck (U3) with 1.5uH inductor (L2) and 137k/30k 0.1 % feedback. TPS63802 buck-boost (U8,
       L3) from +5V to +5V1, 5.05V, for the USB1, HDMI and J1 switches. TLV76718 1.8V +/-1 % regulator (U10) from +5V, enabled
       by +1V8, for AVCC, AC_AVCC and VCC_TV.
     key_parts:

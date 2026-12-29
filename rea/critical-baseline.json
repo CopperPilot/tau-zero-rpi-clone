@@ -1116,7 +1116,7 @@
   "value": 0.2,
   "sense": "min"
  },
- "bodies.C852795.R40.minimum_gap_mm": {
+ "bodies.C852519.R40.minimum_gap_mm": {
   "value": 0.2,
   "sense": "min"
  },
@@ -1344,7 +1344,7 @@
   "value": 0.2,
   "sense": "min"
  },
- "bodies.C852211.R41.minimum_gap_mm": {
+ "bodies.C6207374.R41.minimum_gap_mm": {
   "value": 0.2,
   "sense": "min"
  },
@@ -3657,7 +3657,7 @@
  "land_part.R41": {
   "value": [
    "Yageo RT0201",
-   "C852211"
+   "C6207374"
   ],
   "sense": "equal"
  },
@@ -3668,7 +3668,7 @@
  "land_part.R40": {
   "value": [
    "Yageo RT0402",
-   "C852795"
+   "C852519"
   ],
   "sense": "equal"
  },
@@ -5807,7 +5807,7 @@
  },
  "body.R40": {
   "value": [
-   "C852795",
+   "C852519",
    [
     1,
     0.5
@@ -5822,7 +5822,7 @@
  },
  "body.R41": {
   "value": [
-   "C852211",
+   "C6207374",
    [
     0.6,
     0.3
@@ -6864,7 +6864,7 @@
   "sense": "equal"
  },
  "clock.model": {
-  "value": "2effdb46b00edc88",
+  "value": "0892521557895f31",
   "sense": "equal"
  },
  "rf.isolation_mm": {
@@ -6892,7 +6892,7 @@
   "sense": "min"
  },
  "feedback_model.U3": {
-  "value": "936036deba6633c1",
+  "value": "57b889e182fd4411",
   "sense": "equal"
  },
  "mlcc.buck.nominal_uF": {
@@ -8553,15 +8553,15 @@
   "sense": "min"
  },
  "rail_case.4.845 V.floor_V": {
-  "value": 4.634,
+  "value": 4.641,
   "sense": "min"
  },
  "rail_case.4.845 V.U8_mV": {
-  "value": 72.6,
+  "value": 65.6,
   "sense": "max"
  },
  "rail_case.4.845 V.PMIC_mV": {
-  "value": 94.21,
+  "value": 87.21,
   "sense": "max"
  },
  "rail_case.5.0 V.budget_W": {
@@ -8569,15 +8569,15 @@
   "sense": "min"
  },
  "rail_case.5.0 V.floor_V": {
-  "value": 4.767,
+  "value": 4.774,
   "sense": "min"
  },
  "rail_case.5.0 V.U8_mV": {
-  "value": 94.6,
+  "value": 87.6,
   "sense": "max"
  },
  "rail_case.5.0 V.PMIC_mV": {
-  "value": 116.21,
+  "value": 109.21,
   "sense": "max"
  },
  "rail_case.5.1 V.budget_W": {
@@ -8585,39 +8585,39 @@
   "sense": "min"
  },
  "rail_case.5.1 V.floor_V": {
-  "value": 4.9,
+  "value": 4.907,
   "sense": "min"
  },
  "rail_case.5.1 V.U8_mV": {
-  "value": 61.6,
+  "value": 54.6,
   "sense": "max"
  },
  "rail_case.5.1 V.PMIC_mV": {
-  "value": 83.21,
+  "value": 76.21,
   "sense": "max"
  },
  "rail_case.4.845 V.U8_mohm": {
-  "value": 31.58,
+  "value": 28.53,
   "sense": "max"
  },
  "rail_case.4.845 V.PMIC_mohm": {
-  "value": 40.98,
+  "value": 37.93,
   "sense": "max"
  },
  "rail_case.5.0 V.U8_mohm": {
-  "value": 41.15,
+  "value": 38.1,
   "sense": "max"
  },
  "rail_case.5.0 V.PMIC_mohm": {
-  "value": 50.55,
+  "value": 47.5,
   "sense": "max"
  },
  "rail_case.5.1 V.U8_mohm": {
-  "value": 26.79,
+  "value": 23.75,
   "sense": "max"
  },
  "rail_case.5.1 V.PMIC_mohm": {
-  "value": 36.19,
+  "value": 33.15,
   "sense": "max"
  },
  "protection.U8.limit_A": {

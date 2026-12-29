@@ -178,7 +178,7 @@ Nothing here is accepted. Boards: D `base_d24` (472bb860, refused for another re
 - **It is a lower bound.** The plot is a typical curve at 1.8 V out. The sheet's circuit (figure 1) has 2 x 22 uF and 22 pF across the upper feedback resistor. **We have no such capacitor across R40**, and at 3.3 V the feedback pin sees 1.8 times less of an error. If the dip grows by that ratio it is 29 mV and the sum 35 mV.
 - **Total tolerance of U3:** the table of the sheet gives no load or line regulation. The only tolerance is VREF 0.588 to 0.612 V, +/-2 %, at 25 C without a stated load (p4). The 3.246 V at which our drop calculation starts already has all of it and the resistors, 72 mV below the nominal 3.318 V. Whether it includes the load is not said, so the 4 mV above are counted again.
 - So the static voltage keeps 3.2 V and the short dip may not. 3.2 V is the chip's limit for its best radio figures (CYW43438), the module takes 3.0 V (AMPAK AP6212 v2.3 p6).
-- **Ways to close it without a waiver**: 2.1 mV less drop in the +3V3 copper to UW1.9 meets the 30 mV. Or R40 from 45.3k to 46.4k (E96): 3.31 V at the low end, 3.46 V at the high end by the same calculation, against 3.6 V for the module, the flash and the card. That covers the 35 mV too. Not decided; the loads on +3V3, U3's heat and the LCSC code would have to be checked first.
+- **Ways to close it without a waiver**: 2.1 mV less drop in the +3V3 copper to UW1.9 meets the 30 mV. Done on `fab/r40` instead: R40 137k and R41 30k raise the low end by 17 mV (electrical/CHANGES.md). R40 46.4k alone was refused there, it leaves nothing between the flash and VCC_IO + 0.3 V.
 
 ### Length of the antenna feed: no draft
 

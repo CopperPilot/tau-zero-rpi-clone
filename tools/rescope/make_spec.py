@@ -81,7 +81,7 @@ e["power"] = ("USB-C 5V power input on TYPEC1 (USB0 OTG/FEL, dual 5.1k Rd pull-d
 BLOCKS = {
     "power_pmic": dict(
         purpose="5V input limit (U6), AXP313A triple buck + dual LDO PMIC (U2) with three 1.0uH 2520 inductors (LP1..LP3) on "
-                "PL0/PL1 S-TWI, and SY8089AAC 3.3V 2A buck (U3) with 1.5uH inductor (L2) and 45.3k/10k 0.1 % feedback. "
+                "PL0/PL1 S-TWI, and SY8089AAC 3.3V 2A buck (U3) with 1.5uH inductor (L2) and 137k/30k 0.1 % feedback. "
                 "TPS63802 buck-boost (U8, L3) from +5V to +5V1, 5.05V, for the USB1, HDMI and J1 switches. "
                 "TLV76718 1.8V +/-1 % regulator (U10) from +5V, enabled by +1V8, for AVCC, AC_AVCC and VCC_TV.",
         key_parts=["U2", "U3", "U6", "LP1", "LP2", "LP3", "L2", "R40", "R41", "U8", "L3", "U10"]),

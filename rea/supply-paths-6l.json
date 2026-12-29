@@ -2,7 +2,7 @@
  "basis": "Need: 4a69e83 and docs/rescope/plane-v324 (+3V3 past the header field), 4f7d8c6 and docs/rescope/process-v332 (+1V8 from CS12 to CS13). The widths are ours: twice the 0.15 mm minimum fill width, and 0.25 mm of the 0.270 mm that was there.",
  "header": {
   "load_A": 0.17,
-  "load_source": "README.md, 'The 3.3 V pins of J1 and the header together: at most 0.17 A', from the heat of U3 (docs/fab/electrical/TABLES.md, SY8089 heat). All of it is taken at the pin that is judged.",
+  "load_source": "0.01 A over README.md, 'The 3.3 V pins of J1 and the header together: at most 0.16 A', from the heat of U3 (docs/fab/electrical/TABLES.md, SY8089 heat). It was 0.17 A before R40 and R41 changed, and the check stays there. All of it is taken at the pin that is judged.",
   "min_V": 3.135,
   "min_V_source": "3.3 V - 5 %. Raspberry Pi Compute Module 5 data sheet, pin table p 19, CM5_3.3V (Output): 3.3 V +/- 5 %. That is a 3.3 V output of Raspberry Pi for boards that are plugged on. No document found gives a tolerance for the 40-pin header itself, so to use it here is our choice. The CM4 data sheet has +/- 2.5 % at the same output (3.218 V), which the 2 % reference of U3 cannot hold."
  },

@@ -36,7 +36,7 @@ MLCC = "multilayer ceramic, two equal terminations: "
 SYMMETRIC = {code: source for codes, source in (
     ("C106224 C106225 C106226 C106227 C138135 C138163 C138165 C142018 C155737 C155745 C273283 C274341 C274346 C295780 C295785 C295786 C295802 "
      "C327390 C327392 C57784 C77623 C851667", "thick film resistor: YAGEO RC_L series V.12, marking and construction"),
-    ("C852211 C852795 C852949", "thin film resistor: YAGEO RT series V.16, marking and construction"),
+    ("C852211 C852519 C852949 C6207374", "thin film resistor: YAGEO RT series V.16, marking and construction"),
     ("C100162", "thick film resistor: LIZ, Approval Specification for Thick Film Chip Resistors Type CR"),
     ("C15525", MLCC + "Samsung CL05A106MQ5NUNC reference sheet p1"), ("C315248", MLCC + "Samsung CL05A106MP5NUNC reference sheet p1"),
     ("C96446", MLCC + "Samsung CL10A106MA8NRNC reference sheet p1"), ("C59461 C86295 C170153 C368809", MLCC + "Samsung MLCC catalogue Nov 2015, CL series"),

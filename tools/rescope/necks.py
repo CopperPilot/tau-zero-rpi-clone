@@ -36,7 +36,7 @@ COPPER = LORENZ_COPPER * thermal.NECK_END / RHO     # W/(mm K), 0.37
 FR4 = .23e-3                            # W/(mm K) through the laminate. TI SNVA419C, PDF p4; TI SNVA183B p8 has 0.3
 WALL = 20.                              # um of copper in a via, as in dc_drop
 PITCH, GROUND_PITCH = .1, .25           # mm, mesh of a rail and of the ground
-PINS_3V3_A = .17                        # README: the 3.3 V pins of J1 and the header together
+PINS_3V3_A = .17                        # README allows the 3.3 V pins of J1 and the header 0.16 A together
 CONTACT_A = .4                          # one contact of J1
 WL_BUCK_A = .37                         # highest load of the buck inside the radio, C p9
 
@@ -53,10 +53,10 @@ INPUTS = {"U2.17": 1.65 * .9 / 5 / .8, "U2.2": 1.0 * 1.36 / 5 / .8, "U2.20": 1.5
 
 
 # Pins that take or give their current in pulses: (net, land of the coil at the switch node, share of the time, capacitors that carry the rest).
-# The share is that at 4.64 V on +5V, the lowest under load, where the pulses of a buck are largest. The outputs are 1.02, 0.95, 1.36, 3.39 and 5.1 V
+# The share is that at 4.64 V on +5V, the lowest under load, where the pulses of a buck are largest. The outputs are 1.02, 0.95, 1.36, 3.43 and 5.1 V
 PMIC_CAPS = ("CP1.1", "CP6.1", "CP9.1")
 PULSES = {"U2.17": ("+5V", "LP2.1", 1.02 / 4.64, PMIC_CAPS), "U2.20": ("+5V", "LP1.1", .95 / 4.64, PMIC_CAPS), "U2.2": ("+5V", "LP3.1", 1.36 / 4.64, PMIC_CAPS),
-          "U3.4": ("+5V", "L2.1", 3.39 / 4.64, ("C40.1", "C44.1")), "U8.6": ("+5V1", "U8.7", 4.4 / 5.1, ("C46.1", "C47.1", "C49.1"))}
+          "U3.4": ("+5V", "L2.1", 3.43 / 4.64, ("C40.1", "C44.1")), "U8.6": ("+5V1", "U8.7", 4.4 / 5.1, ("C46.1", "C47.1", "C49.1"))}
 
 
 def facing(mesh, sinks):
