@@ -121,7 +121,7 @@
 		(uuid "a7420182-0640-4c32-8af4-3fac691d3e79")
 	)
 	(fp_line
-		(start 25.4 2.54)
+		(start 25.4 2.29)
 		(end 25.4 -2.54)
 		(stroke
 			(width 0.2)
