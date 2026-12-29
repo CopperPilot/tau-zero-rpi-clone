@@ -1,4 +1,4 @@
 {
   "sha256": "b98bf343a2ae7e882af2b7745c736114844805e1a432c4ead512cf04beb8cb3e",
-  "note": "01.03, 07.02 and 07.03 name JLC06101H-1080B, 1.0 mm (aspect ratio 6.7 to 1). Written with the change on fab/stack-1mm, 29 Dec. NOT reviewed yet: a reviewer has to confirm it before the merge."
+  "note": "01.03, 07.02 and 07.03 name JLC06101H-1080B, 1.0 mm (aspect ratio 6.7 to 1). Wording of these three and of 07.07, 08.01, 08.02 and 08.03 confirmed by the independent review of fab/stack-1mm 2ce8305, 30 Dec. It confirms the wording, not that the items are met."
 }

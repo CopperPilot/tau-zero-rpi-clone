@@ -688,13 +688,14 @@ For 1.0 mm it gives about **1550 at 1000 microstrain/s, 1230 at 5000 and 1090 at
 | Plug pushed in straight: HDMI1 44 N (assumed), TYPEC1 and TYPEC2 20 N | 176 at most | 404 at most | far under | **OPEN**, no published limit |
 | HAT pressed on or pulled off, 52 N (40 contacts at 1.3 N), screws only | 541 to 724 | **1252 to 1889** | **about at the line to over it** | **Not allowed**: README asks for a spacer |
 | The same, 80 N (2.0 N, highest figure found for a contact), screws only | 832 to 1114 | **1925 to 2906** | **over at every speed** | **Not allowed** |
-| 52 N, one point held under the middle of the header | 262 to 351 | 606 to 915 | under | **OPEN** |
-| 80 N, one point held under the middle of the header | 403 to 540 | 933 to 1408 | under at 1000/s, bare laminate over at 5000/s | **OPEN** |
-| 80 N, stiff spacer under the middle 16 mm of the header | 133 to 179 | 309 to 466 | far under. A soft spacer lies between this row and the two above | **OPEN** |
+| 52 N, one point held at the middle of the header (note 1) | 262 to 351 | 606 to 915 | under | **OPEN** |
+| 80 N, one point held at the middle of the header (note 1) | 403 to 540 | 933 to 1408 | under at 1000/s, bare laminate over at 5000/s | **OPEN** |
+| 80 N, stiff spacer under the middle 16 mm of the header (note 1) | 133 to 179 | 309 to 466 | far under. A soft spacer lies between this row and the two above | **OPEN** |
 | Plug in TYPEC2 bent up or down with 0.75 Nm (USB Type-C R2.5, 3.8.1.7) | **1408 to 1886** | **3259 to 4919** | **over, and over at 1.6 mm too** | **A cost of the thinner board**: README asks to relieve the cables |
 | The same at HDMI1 (moment taken from USB) | 900 to 1205 | 2083 to 3145 | over; at 1.6 mm it is at the line | the same |
 | The same at TYPEC1 | 642 to 859 | 1485 to 2241 | over at 5000/s; at 1.6 mm at most at the line | the same |
 
+- **Note 1: a loose spacer helps only when the HAT is pressed on.** For pulling it off, these rows hold only while the board is held down at the header by hand.
 - The same force strains the 1.0 mm board 2.3 to 2.6 times as much. The yardstick rises by 1.27 only.
 - Only bending up and down is calculated, not a sideways moment. Real corners of a BGA see more than the mean of a 1 mm cell; the parts on the board make it stiffer.
 - **Spacer:** 16 x 6 mm, the middle 16 mm of the header row, from the board edge inwards. On the back of h4 the parts beside it, on the SoC's side, are CP7 (0.4 mm away), RS4 and RC5 (1.1 mm) and CD10 (1.9 mm), and at its two ends R19 and RC3 (0.6 mm). Only the header's legs are inside. Check it again on the final layout.
