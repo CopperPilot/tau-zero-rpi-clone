@@ -58,17 +58,16 @@ def test_a_neck_warms_like_a_bar_with_both_ends_held():
     assert thermal.neck_rise(amp * ohm) == pytest.approx(amp ** 2 * ohm * length / (8 * k * area), rel=.01)
 
 
-def test_the_neck_table_follows_the_formula_and_stays_open():
+def test_the_neck_table_names_what_is_over_the_limit_and_stays_open():
     text = (ROOT / "docs/fab/electrical/TABLES.md").read_text()
     text = text[text.index("### 5e."):text.index("## 6. Antenna")]
-    rows = re.findall(r"^\| (\S+) \| [\d.]+ A \| ([\d.]+) mV \| ([\d.]+) K \| ([\d.]+) K \| \S+ at \([\d., ]+\) \| \d+ mW \|$", text, re.M)
-    assert len(rows) == 4
-    for _, whole, bound, _ in rows:
-        assert thermal.neck_rise(float(whole) / 1e3) == pytest.approx(float(bound), abs=.11)
-    over = [(name, rise) for name, _, _, rise in rows if float(rise) > thermal.NECK_RISE]
-    assert over == [("+5V", "12.30")] and "**+5V is over the limit: 12.3 K**" in text
+    rows = re.findall(r"^\| ([DM]) \| (\S+)[^|]* \| [\d.]+ A \| [\d.]+ mV \| ([\d.]+) K \| ([\d.]+) K \| \S+ at \([\d., ]+\) \|$", text, re.M)
+    assert len(rows) == 13 and all(float(r[2]) > 8 for r in rows)
+    over = {(board, net) for board, net, rise, _ in rows if float(rise) > thermal.NECK_RISE}
+    assert {("D", "LX2"), ("D", "LX1"), ("D", "+5V"), ("M", "LX2")} <= over
+    assert "**LX2 on D is far over the limit: 79.8 K.**" in text and "**LX2 on M is over the limit: 15.5 K**" in text
     assert "0.23 W/(m K)" in text and necks.FR4 == .23e-3 and "2.23e-8" in text and necks.LORENZ_COPPER == 2.23e-8
-    assert "**OPEN until" in text and "not the release board" in text
+    assert "**OPEN until" in text and "not the release board" in text and f"{thermal.BOARD_TO_AIR['high']:.0f} C/W" in text
 
 
 def test_the_cap_and_the_trip_of_the_model_are_those_of_the_device_tree():
@@ -174,14 +173,80 @@ def test_heat_leaves_only_where_ground_lies_opposite():
     assert hottest(mesh, sinks=half)[0] > hottest(mesh, sinks=everywhere(383e-6))[0]
 
 
-def test_only_the_next_layers_cool(monkeypatch):
+def test_the_first_ground_above_and_below_cools(monkeypatch):
     import types
+    import shapely as sh
     names = ["F.Cu", "In1.Cu", "In2.Cu", "In3.Cu", "In4.Cu", "B.Cu"]
     gaps = [(.0764, 3.91), (.6, 4.6), (.0918, 4.1), (.6, 4.6), (.0764, 3.91)]
-    monkeypatch.setattr(necks, "filled_planes", lambda root, net: {"In1.Cu": "one", "In3.Cu": "three"})
+    fills = {"In1.Cu": sh.box(0, 0, 10, 10), "In3.Cu": sh.box(0, 0, 20, 10)}
+    monkeypatch.setattr(necks, "filled_planes", lambda root, net: fills)
     got = necks.ground(types.SimpleNamespace(stack=types.SimpleNamespace(copper=names, gaps=gaps)), root=[])
-    assert got["In4.Cu"] == [(pytest.approx(383e-6, rel=.01), "three")] and got["F.Cu"] == [(pytest.approx(3010e-6, rel=.01), "one")]
-    assert [s for _, s in got["In2.Cu"]] == ["one", "three"] and got["B.Cu"] == [] == got["In1.Cu"]
+    near, far = got["F.Cu"]     # In3 only where In1 has a hole, through all the laminate between
+    assert near[0] == pytest.approx(3010e-6, rel=.01) and near[2] == "In1.Cu" and near[1].area == 100
+    assert far[0] == pytest.approx(necks.FR4 / .7682) and far[2] == "In3.Cu" and far[1].bounds == (10, 0, 20, 10)
+    assert [(r[0], r[2]) for r in got["In4.Cu"]] == [(pytest.approx(383e-6, rel=.01), "In3.Cu")]
+    assert [r[2] for r in got["In2.Cu"]] == ["In1.Cu", "In3.Cu"] and [r[2] for r in got["In1.Cu"]] == ["In3.Cu"]
+
+
+def ground_strip(to_air, second=()):
+    """A ground strip of 60 x 10 mm, with a rail of 2 x 10 mm over its left end that carries 1 A, and further rails without current at x."""
+    import shapely as sh
+    from rea_hardware.gates import dc_drop
+
+    def sheet(layer, x, X, volts, pitch):
+        mesh = dc_drop.Mesh()
+        mesh.sheet(layer, sh.box(x, 0, X, 10), .0152, {"S.1": sh.box(x, .2, x + 1, .4), "L.1": sh.box(x, 9.6, x + 1, 9.8)}, pitch)      # small: a contact has one temperature
+        mesh.solve({"S.1": -1., "L.1": 1.}, "S.1", 85., 20., diagnose_island=True)
+        mesh.solution = mesh.solution * volts
+        return mesh
+
+    earth = necks.Ground(sheet("In3.Cu", 0, 60, 0, .5), to_air)
+    fills = earth.sinks_of({"In3.Cu": sh.box(0, 0, 60, 10)})
+    rails = {x: necks.Copper(sheet("In4.Cu", x, x + 2, x == 0, .25), {"In4.Cu": [(3e-3, fills["In3.Cu"], "In3.Cu")]}) for x in (0, *second)}
+    return earth, rails, necks.Together(earth, rails)
+
+
+def test_the_ground_warms_like_a_fin_heated_at_one_end():
+    """k t w T'' = g T with the heat Q at x = 0: T = Q cosh(m (l - x)) / (k t w m sinh(m l)), less the mean Q / (g l). The heated end is 2 mm of the 60."""
+    import math
+    import numpy as np
+    to_air = 100.
+    earth, rails, both = ground_strip(to_air)
+    base, rise = both.rise([0])
+    watts, long, sheet = rails[0].heat().sum(), 60., necks.COPPER * .0152 * 10
+    g = 1 / to_air / long
+    m = math.sqrt(g / sheet)
+    want = lambda x: watts * (math.cosh(m * (long - x)) / (sheet * m * math.sinh(m * long)) - to_air)  # noqa: E731
+    (_, corners, index), = earth.mesh.elements
+    for x in (10, 30, 50, 59):
+        near = np.abs(corners[..., 0] - x) < .3
+        assert base[index][near].mean() == pytest.approx(want(x), abs=.03 * want(3))
+    each = np.zeros(earth.m)
+    each[earth.group] = base
+    assert each @ earth.size == pytest.approx(0, abs=1e-9)
+    assert rise[0].max() > base.max() > .5 * want(0)
+
+
+def test_a_rail_without_current_takes_the_temperature_of_the_ground_under_it():
+    _, rails, both = ground_strip(100., second=(6, 50))
+    rails[6].mesh.solution, rails[50].mesh.solution = (rails[x].mesh.solution * 0 for x in (6, 50))
+    base, rise = both.rise([0, 6, 50])
+    assert rise[0].max() > rise[6].max() > 0 > rise[50].max()
+    assert rise[6].max() == pytest.approx(both.under(base, 6, [7., 5.]), rel=.05)
+
+
+def test_the_cases_hold_every_full_load_and_the_switch_nodes():
+    loads = necks.cases()
+    top = lambda net: max(-min(rows[net].values()) for rows in loads.values())  # noqa: E731
+    assert len(loads) == 21 and all(len(rows) == 22 for rows in loads.values())
+    assert max(rows["ACC_5V"].get(p, 0) for rows in loads.values() for p in ("DP40.2",)) == .52
+    for pin in ("J1.9", "DP40.1", "DP40.17"):
+        assert max(rows["+3V3"].get(pin, 0) for rows in loads.values()) == necks.PINS_3V3_A
+    assert "at most 0.17 A" in (ROOT / "README.md").read_text()
+    assert top("Net-(U2-LX2)") == pytest.approx(1.65, abs=.02) and top("Net-(U3-LX)") > .7356 and top("Net-(U8-L1)") == pytest.approx(1.35, abs=.01)
+    assert top("+5V") == pytest.approx(2.299, abs=.001)
+    with pytest.raises(ValueError, match="no coil"):
+        necks.switch_nodes({}, loads["all loads"])
 
 
 def vdd_sys(tmp_path, without=()):
