@@ -220,14 +220,6 @@ the supply via of its 3.3 V capacitors and 1.8 to 8.9 mm of copper, so the 3.46 
 
 **4. C43: its vias are solved in the copper,** moved by 0.17 mm. Supply via 0.66 mm, GND 0.17 mm, limit 0.7. The missing local route from C43 to U1.D7 is the same matter as C12 and gets one row with it.
 
-### Length of the antenna feed: no draft
-
-UW1.2 to R10.1 stays at most 20.51 mm (`tools/test_orientation_6l.py`), the length of the old layout, from no source. D has 20.80 mm on `d68_1_e71`.
-
-- **Loss** (`tools/rescope/feed_loss.py`): 0.0205 dB/mm nominal, 0.0241 at worst, with Df 0.019 of 1080 prepreg (Nan Ya NP-155FTL/FR/FB sheet, July 2022, p6; JLCPCB names NP-155F). D's feed loses 0.43 to 0.50 dB, 0.007 dB more than 20.51 mm.
-- **B14, 41 mm for 1.0 dB, was refused in review.** No source gives a loss that is allowed. The "0~2 dBi peak gain" of the AP6212 sheet says which antenna to choose, and the 1.0 dBi of ANT1 is typical on the maker's own board.
-- Left: 0.29 mm less track, or a decision of the owner on the 0.007 dB.
-
 **5. DRAFT B17, bulk capacitors of the SoC rails, not applied**
 
 `board.critical` takes every capacitor over 3 mm from the nearest ball as an error, bulk capacitors too. `board.decoupling` warns there and fails over 12 mm. The 3 mm are the pipeline's, without a source.
