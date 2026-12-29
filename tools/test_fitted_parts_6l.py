@@ -191,7 +191,7 @@ def test_supplier_orientation_maps_cover_mixed_sides():
     pcb = parts.ROOT / "hardware" / (parts.STEM + ".kicad_pcb")
     placements = fab._rows_for_bom(kicad.load_board(pcb))
     angles = fab.jlc_rotations(parts.ROOT, parts.STEM, placements, pcb)
-    assert len(angles) >= 64  # 66 before Y3 and RE2 moved to their makers' lands (test_lands_6l checks both)
+    assert len(angles) >= 63  # 66 before Y3 and RE2 moved to their makers' lands (test_lands_6l), 64 before CS7 got the land of C170153 (test_stencil_6l)
     assert {"Q2", "Q4", "Q5", "U1", "U2", "U61", "XS1", "YW1"} <= angles.keys()
     for ref in ("Q4", "Q5", "U1", "U2", "XS1", "YW1"):
         assert angles[ref] == round(fitted(PCB)[ref].rot) % 360, ref
