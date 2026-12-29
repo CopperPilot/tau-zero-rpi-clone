@@ -79,7 +79,7 @@ def smatrix(chain, ohm):
     return (a + b / ohm - c * ohm - d) / den, 2 / den
 
 
-def tdr(pair_at, ohm, y_soc, rise_10_90_ps, look_ps=3000):
+def tdr(pair_at, ohm, y_soc, rise_10_90_ps, look_ps=8000):
     """(t ps, differential ohm) on the screen of a TDR at the connector. pair_at: f -> Pair."""
     wave = ch.Wave(20e-9, 2, 2048)
     g = pair_at(wave.f).back(ohm, y_soc(wave.f))
@@ -178,7 +178,8 @@ def receive(chain, zs, yl):
 
 
 def outside(t, z, lo=70., hi=110., window=1400., longest=800.):
-    """USB 7.1.6.2: (least, most ohm, ps outside 70 to 110 ohm in total, longest single excursion ps, ohm at 4 ns, ok)."""
+    """USB 7.1.6.2: (least, most ohm, ps outside 70 to 110 ohm in total, longest single excursion ps, ohm at the end, ok).
+    The end is 8 ns, what the standard asks for an A connector (4 ns for a B)."""
     bad = (z < lo) | (z > hi)
     step = t[1] - t[0]
     runs, n = [], 0
@@ -205,7 +206,7 @@ def show_hdmi(rows):
             high, top = m["eyes"][worst]
             fail = mode != "2160p60" and (m["skew_ps_left"] < 0 or best < 0)
             bad += fail
-            verdict = "FAIL" if fail else "NOT PROVABLE" + (", limits of 1.3a used beyond their range" if mode == "2160p60" else "")
+            verdict = "FAIL" if fail else "NOT SUPPORTED, under the mask in every assumed case" if best < 0 else "NOT PROVABLE" + (", limits of 1.3a used beyond their range" if mode == "2160p60" else "")
             print(f"  {mode:8} {verdict}: return loss {m['return_dB']:.1f} dB at half the bit rate ({m['bare_return_dB']:.1f} without diodes), {m['worst_return_dB']:.1f} worst below it, loss {m['loss_dB']:.2f} dB, "
                   f"skew uses {r['skew_ps'] / m['skew_limit_ps']:.0%} of {m['skew_limit_ps']:.0f} ps, eye over the mask {high:+.0f} mV at worst (source {worst[0]:g} ohm, {worst[1]:g} pF), {best:+.0f} at best, peak {top:.0f} of 780 mV")
     d = {n: np.mean(r["delay_ps"]) for n, r in rows.items()}
