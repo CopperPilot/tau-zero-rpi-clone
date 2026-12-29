@@ -1,4 +1,4 @@
-"""Local release gate. Run with REA Hardware v412 or newer (rescope/command_space.py needs its command line screen) and KiCad 10."""
+"""Local release gate. Run with REA Hardware v420 or newer and KiCad 10."""
 import argparse
 import subprocess
 import sys
