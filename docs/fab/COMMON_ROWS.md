@@ -209,8 +209,14 @@ Not applied. The limits stay as they are for every other capacitor.
 - **Drop:** 146 mOhm from L2.2 to D7, 1.8 mV at 12 mA. From 3.236 to 2.97 V there are 266 mV.
 - **Heat:** 12 mA in 0.15 mm of track is under 0.1 mW a millimetre. It does not count.
 
-**Condition, `pdn.py BOARD --balls`:** D7 is no worse at 25, 50 and 100 MHz than F5, D10 and J6 on +3V3_VCC_IO. D10 and J6 have no capacitor within 2.2 mm and no finding. F5 feeds the SD card, also 6 lines at 50 MHz and with more copper.
-|Z| in mOhm, each ball loaded alone, capacitors at their worst, 1.6 mm board:
+**Support:** C12 meets the guide's 100 nF at the pin. The missing via and C43 matter only below about 20 MHz, above that C12 alone counts. There the worst value is **2675 mOhm at 6.7 MHz on g1, 3006 at 6.9 MHz on h4**:
+C12 swings with the track to the pour. If all 12 mA swung at just that frequency, it would be **32 mV on g1 and 36 mV on h4 of the 62.5 mV** of ripple one way (guide p9, 125 mV peak to peak).
+An earlier text had 539 mOhm and 6.5 mV: that was the value at 10 MHz, beside the peak. The drop takes **1.8 of 266 mV** (H p35).
+
+**Condition, `tools/test_vcc_pg_6l.py` and `pdn.py BOARD --balls`:** they fail when |Z| of D7 is over 5208 mOhm (62.5 mV at 12 mA) anywhere from 1 to 20 MHz, when C12 is not on the net with 100 nF, or when it stands
+over 3 mm from the ball (the figure of board.decoupling). **What this does not show:** the current of the edges is not published, so the ripple itself is not calculated.
+
+For comparison only, no support: the other 3.3 V balls of this board, which has never run. |Z| in mOhm, each ball loaded alone, capacitors at their worst, 1.6 mm board:
 
 | MHz | 1 | 3 | 10 | 20 | 25 | 50 | 100 | 200 |
 |---|---|---|---|---|---|---|---|---|
@@ -221,8 +227,7 @@ Not applied. The limits stay as they are for every other capacitor.
 | E18 | 97 | 290 | 691 | 194 | 343 | 854 | 1692 | 3413 |
 | M18, best at high frequency | 212 | 1164 | 1367 | 83 | 217 | 655 | 1289 | 2622 |
 
-- **The condition holds**, by 25 % at 25 MHz and 11 % at 50 MHz against F5, the closest of the three.
-- **Where D7 is worse:** at 10 MHz, 539 mOhm against 81 to 248 at the three, where C12 swings with the 4.6 mm of track. The SDIO bus has no line there. Pauses between blocks can excite it: with half of the 12 mA that is 3 mV.
+- **Where D7 is worse:** from about 3 to 12 MHz, with the peak above between the columns of this table. The SDIO bus has no line there. Pauses between blocks can excite it.
 - **Not shown:** the ripple at the ball in millivolts. The edge rate of the port and the capacitance in package and chip are not published. That holds for every ball above.
 - **To repeat on the release board**, also because it may become 1.0 mm thick.
 
