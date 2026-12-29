@@ -326,7 +326,7 @@ U10 C2870458: 216, second source above. L2 C24383011: 856. LP1-LP3 C5122469: 184
 | ED12 pin 5 | stays on USB1_VBUS | - |
 
 - **Why:** the ST part has up to 3.5 pF. With 10 pF assumed in the SoC the impedance step of USB0 lasts longer than the 800 ps of USB 2.0 7.1.6.2. With 0.9 pF it is 771 ps, USB1 732 ps.
-- **Why ED11 pin 5 is open:** +5V reaches 5.36 V, the part is made for 5.0 V. Semtech allows it for the same arrangement (SRV05-4), see TABLES.md section 3.
+- **Why ED11 pin 5 is open:** +5V reaches 5.36 V, the part is made for 5.0 V. The sheet of this part does not describe it. Semtech does for a sister part of the same family (RClamp0504FA), see TABLES.md section 3 and row ED11 in WAIVERS.md.
 - **What +5V loses:** one clamp at the rail, which it does not need. Since the header and J1 run from +5V1, no contact to the outside is on +5V, only parts and TP2. From TYPEC1 a strike or a wrong supply first meets ED2 (17 V at 1 A) and U6, which cuts off at 5.52 to 5.89 V in 1.2 us. Behind U6 stand 282 uF nominal: the 2.25 uC of a 15 kV strike (150 pF) would lift them by 8 mV, by 23 mV with only 100 uF left.
 - **What USB0 loses:** the way of a strike from D+ or D- through the upper diode into the capacitors of +5V. All of it now goes through the TVS of ED11 to GND: at most 14 V at 1 A and 16 V at 3 A (Semtech p2; measured by the maker without a word on pin 5). A host on TYPEC1 can no longer feed +5V through the data lines.
 - **CPL:** JLCPCB's drawing of C117562 lies a quarter turn from ours. Bottom angle 270 - K instead of 180 - K, `jlc_angles.BOTTOM_TURN`. By geometry only: look at pin 1 of both in the next preview.
