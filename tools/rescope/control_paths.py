@@ -79,10 +79,10 @@ UNUSED = {"U1.A19", "U1.A20", "U1.B19", "U1.B20", "U1.B21", "U1.G19", "U1.G20", 
 # Longest legs in mm, traversed barrels included. Until 29 Dec these were lengths of the 84fc3205 layout. Each now has a requirement, net by net in
 # docs/fab/electrical/BRANCHES.md. Changed ones are drafts there until docs/WAIVERS.md accepts them.
 OUTLINE_MM = 95.   # our own cap: 65 + 30 mm, two sides of the board, stops a detour. What the sources ask of these nets is NET_PF, and allows more
-# LRADC and HCEC are limited by their capacitance (NET_PF). This length only stops a detour and is our own choice, from no source.
+# LRADC may be longer, but only with its 1 nF (CS20) within NEAR_OWN of the ball: guard_mm(). The number is our own choice, from no source.
 # Under it the copper has 24 pF at 0.2 pF/mm. If a quarter of that couples to one 3.3 V edge, 1 nF at the pin leaves 1 LSB (21 mV) of the LRADC
 QUIET_MM = 120.
-QUIET = {"U1.L18", "U1.G17"}
+QUIET = {"U1.L18"}
 STORAGE_MM = 50.8  # our own cap for SPI NOR, SD and SDIO, 2000 mil. The clock and data track of 50.8 mm take 0.7 ns of the 20 ns of H616 data sheet table 5-11
 SERIES_MM = 7.62   # Allwinner H616 Hardware Design Guide V1.0 s2.9: 300 mil from U1 to the resistor in a card clock
 SDIO_OFF_MM = 12.7 # data and CMD of the radio against its clock: 500 mil, the guide's figure for the card on the same controller. Aim 1.27 mm (s2.10)
@@ -108,7 +108,7 @@ ROUTES = [
     ("U1.F1", "R42.1", OUTLINE_MM), ("D2.2", "R7.2", OUTLINE_MM), ("U1.C18", "RP5.2", OUTLINE_MM), ("U1.C18", "U2.6", OUTLINE_MM),
     ("U1.B18", "U2.5", OUTLINE_MM), ("U1.B18", "RP7.2", OUTLINE_MM), ("U1.F19", "Q4.1", OUTLINE_MM), ("U1.F19", "RH13.2", OUTLINE_MM),
     ("Q4.1", "RH13.2", OUTLINE_MM), ("U1.G18", "RH15.1", OUTLINE_MM), ("U1.G18", "RH3.1", OUTLINE_MM), ("RH15.1", "RH3.1", OUTLINE_MM),
-    ("U1.G17", "RH6.1", QUIET_MM), ("U7.9", "Q2.1", OUTLINE_MM), ("Q2.1", "RP3.2", OUTLINE_MM), ("Q2.3", "U4.A1", OUTLINE_MM),
+    ("U1.G17", "RH6.1", OUTLINE_MM), ("U7.9", "Q2.1", OUTLINE_MM), ("Q2.1", "RP3.2", OUTLINE_MM), ("Q2.3", "U4.A1", OUTLINE_MM),
     ("Q2.3", "R44.1", OUTLINE_MM), ("R44.1", "U4.A1", OUTLINE_MM), ("TF1.9", "CC2.1", OUTLINE_MM), ("U2.14", "J1.18", OUTLINE_MM),
     ("U2.14", "ED17.1", OUTLINE_MM), ("U1.D16", "R8.2", OUTLINE_MM),
     ("R8.1", "DP40.8", OUTLINE_MM), ("U1.B17", "RS9.2", OUTLINE_MM), ("U1.B17", "TP1.1", OUTLINE_MM), ("RS9.2", "TP1.1", OUTLINE_MM),
@@ -153,6 +153,7 @@ def lradc_pf(ohm=47e3, settle_s=.5e-3, bits=6, part_lsb=.25, filter_pf=1100., ac
 
 # 200 pF for the whole device (HDMI 1.3a, CEC line capacitance), less D17 (B5819WS, at most 120 pF at 4 V, sheet p1), one line of ED7 (at most 0.8), U1 (5)
 # and the contact of HDMI1 (2, assumed). D17 has more at a lower voltage, but 27 kOhm in series: at 100 kHz it then loads the line like 30 pF at most.
+# That holds at 100 kHz only. At a slow edge all of D17 counts.
 CEC_PF = 200. - 120. - .8 - 5. - 2.
 TOGETHER = {"U1.G17": ["RH6.2"]}  # the other side of a series resistor that counts to the same device
 NET_PF = {
@@ -187,6 +188,12 @@ def near(pads):
     return rows
 
 
+def guard_mm(placed):
+    """Longest track on LRADC. Without its capacitor at the ball a coupled edge is far larger, so the wider value needs the capacitor in place."""
+    row = placed.get("1 nF at LRADC")
+    return QUIET_MM if row and row["passed"] else OUTLINE_MM
+
+
 def track_mm(copper, net):
     return sum(dist(t.a, t.b) for t in copper.tracks if t.net == net)
 
@@ -202,10 +209,10 @@ def capacitance(copper, pins):
     return rows
 
 
-def track_totals(copper, pins):
+def track_totals(copper, pins, quiet_mm=OUTLINE_MM):
     """All track of each signal net against one length, which finds a stub on a line whose own legs are short.
 
-    A net with two contacts has no use for more track than its leg may have. The others share OUTLINE_MM, LRADC and HCEC QUIET_MM or, with a clock, STORAGE_MM.
+    A net with two contacts has no use for more track than its leg may have. The others share OUTLINE_MM or, with a clock, STORAGE_MM. LRADC has quiet_mm, see guard_mm().
     """
     clocked, quiet, contacts, legs = {pins[p] for p in CLOCKED}, {pins[p] for p in QUIET}, Counter(pins.values()), {}
     for a, _, limit in [*ROUTES, *((*pair, mm) for pair, mm in SIGNAL_PATHS.items())]:
@@ -213,7 +220,7 @@ def track_totals(copper, pins):
             legs[pins[a]] = max(limit, legs.get(pins[a], 0))
     rows = {}
     for net, leg in legs.items():
-        limit = STORAGE_MM if net in clocked else QUIET_MM if net in quiet else leg if contacts[net] == 2 else OUTLINE_MM
+        limit = STORAGE_MM if net in clocked else quiet_mm if net in quiet else leg if contacts[net] == 2 else OUTLINE_MM
         mm = track_mm(copper, net)
         rows[net] = dict(mm=round(mm, 2), max_mm=limit, passed=mm <= limit)
     return rows
@@ -286,6 +293,9 @@ def inspect(path=BOARD):
     if wrong := crossed(pins):
         raise ValueError(f"{len(wrong)} pairs on two nets. " + ". ".join(wrong.values()))
     pairs = [(a, b) for a, ends in CONTACTS.items() for b in ends] + FEEDS
+    placed = near(copper.pads)
+    quiet_mm = guard_mm(placed)
+    paths = {pair: min(mm, quiet_mm) if pair[0] in QUIET else mm for pair, mm in SIGNAL_PATHS.items()}
     lengths = {}
     for start, end, limit in ROUTES:
         pairs.append((start, end))
@@ -304,14 +314,14 @@ def inspect(path=BOARD):
             result.update(error=str(exc), passed=False)
         else:
             result.update(mm=round(measured, 6), passed=measured <= limit)
-    measured_paths = route_paths.measure(path, SIGNAL_PATHS, max_mm=SIGNAL_PATHS)
+    measured_paths = route_paths.measure(path, paths, max_mm=paths)
     if measured_paths["board_sha256"] != sha256(path.read_bytes()).hexdigest():
         raise ValueError("PCB changed during signal checks")
     for channel in measured_paths["paths"]:
         key = tuple(channel["pads"])
         pairs.append(key)
         lengths["-".join(key)] = dict(
-            max_mm=SIGNAL_PATHS[key], mm=channel.get("board_mm"),
+            max_mm=paths[key], mm=channel.get("board_mm"),
             transitions=channel.get("transitions"),
             passed=channel["complete"] and channel["within_limit"],
         )
@@ -321,8 +331,7 @@ def inspect(path=BOARD):
     report = rail_islands.check_refill(path, required=pairs)
     complete = (report["stable"] and len(report["connections"]) == len(pairs)
                 and all(row["connected"] for row in report["connections"]))
-    placed = near(copper.pads)
-    loads, totals, match, clocks = capacitance(copper, pins), track_totals(copper, pins), matched(lengths), clock_totals(lengths)
+    loads, totals, match, clocks = capacitance(copper, pins), track_totals(copper, pins, quiet_mm), matched(lengths), clock_totals(lengths)
     failures = [f"{' to '.join(row['pads'])} on {pins[row['pads'][0]]} is not connected" for row in report["connections"] if not row["connected"]]
     failures += [f"{name} on {pins[name.split('-')[0]]}: " + (f"length {row['mm']:.2f} mm, at most {row['max_mm']:g}" if row.get("mm") else row.get("error", "no path"))
                  for name, row in lengths.items() if not row["passed"]]

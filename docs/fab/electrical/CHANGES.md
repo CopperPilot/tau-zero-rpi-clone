@@ -308,12 +308,12 @@ U10 C2870458: 216, second source above. L2 C24383011: 856. LP1-LP3 C5122469: 184
 - **Why:** EN of U10 stays under 0.4 V up to 38 uA into +1V8 from outside, was 3.8 uA. A display that is on while the board is off can feed more than either, so the row in TABLES.md 2a stays open.
 - **Nothing else changes:** no pin, no net, no other part. In the layouts only the value and the order code of R56.
 
-## CS20, 1 nF at LRADC, 29 Dec 2026 (branch fab/lradc-1n, only if a layout has a place)
+## CS20, 1 nF at LRADC, 29 Dec 2026 (only with a layout that has it in place)
 | Part | Change | LCSC |
 |---|---|---|
-| CS20 | new, 1 nF 25 V X7R 0201 from LRADC (U1.L18) to GND | C272854, already on the BOM as CP13. Assembly stock 148700, 0.003 USD |
+| CS20 | new, 1 nF 25 V X7R 0201 from LRADC (U1.L18) to GND | C272854, already on the BOM as CP13. JLC assembly stock 154940, LCSC 148700, 0.003 USD |
 
 - **Why:** the H616 hardware design guide V1.0 s1.3.2 (PDF p8) draws 1 nF at KEYADC against bouncing keys. We had none.
 - **Settling:** with the 10 % upper tolerance and 47k in the ladder on the accessory board (our assumption) a key step is within 1/4 LSB in about 0.3 ms, one clock of the ADC is 0.5 ms at the fastest rate.
-- **Place:** at most 5 mm from the ball, `control_paths.NEAR_OWN`. The guide gives no distance, the number is ours. GND by its own via.
+- **Place:** on D 3.33 mm from the ball, bottom side, at (146.03, 103.15), found by its layout agent. At most 5 mm from the ball, `control_paths.NEAR_OWN`. The guide gives no distance, the number is ours. GND by its own via.
 - **Nothing else changes:** no other part, no other net. The boards need a sync, and fail `control_paths.py` until they have the part.
