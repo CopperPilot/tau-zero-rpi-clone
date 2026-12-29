@@ -452,7 +452,7 @@ For the drafts B1a, B1b and V1 to V4 in `docs/fab/COMMON_ROWS.md`, if they are a
 
 ### 11.15 3.3 V at the header under its whole budget
 
-`tools/rescope/supply_crossing.py` calculates 71.1 mV for the copper to DP40. That sum holds 30 mV of our own for the load and line regulation of U3: the SY8089 data sheet gives none, so nothing proves them before this step.
+`tools/rescope/supply_crossing.py` calculates 88.0 mV for the copper to DP40. That sum holds 30 mV of our own for the load and line regulation of U3: the SY8089 data sheet gives none, so nothing proves them before this step.
 - **Instrument:** electronic load, multimeter with 1 mV resolution at each contact itself, not at the clips of the load.
 - **Method:** 5.0 V at the TYPEC1 plug, all loads, nothing else on J1, DP40 and TYPEC2. Draw **0.17 A**, a little over the 0.16 A that the 3.3 V pins may give, from DP40.17 to DP40.20 for 5 min and measure there. Then from DP40.1 to DP40.6 and measure there. In both cases also measure L2.2 to the GND of U3, with the 0.17 A and without. Repeat with 4.845 and 5.1 V at the plug, 1 min each.
 - **Pass:** at least **3.135 V** at DP40.17 and at DP40.1, at each of the three plug voltages.
