@@ -208,11 +208,11 @@ Effective value: Samsung's typical bias curve at the rail voltage. No tolerance,
 
 | Rail | Netlist | Guidance (source) | Ours, nominal -> effective | Basis | Result |
 |---|---|---|---|---|---|
-| VDD_CPU | CP7, CP8, CS4 10 uF, C53 22 uF, CS5 100 nF | PMIC: 10 uF (X p26). **X gives no largest value** | 52 nominal, 25.5 uF effective without C53 | C | PASS for the lowest value. Start and load step: scope, BRINGUP.md section 1 |
-| VDD_CPU | as above | SoC: 22 uF at the DCDC **and** 22 + 3 x 2.2 uF at the SoC (G p9) = 50.6 uF | 52 uF nominal | D | PASS for the total. Placement is checked on the layout |
-| VDD_SYS + GPU | CP4, CP5, CS6 10 uF, C54 47 uF, CS7 1 uF | PMIC: 10 uF (X p26). No largest value | 78 nominal, 27 uF effective without C54 | C | PASS, as above |
+| VDD_CPU | C53 22 uF, CP7, CP8, CS4 10 uF, CS5 100 nF | PMIC: at least 10 uF (X p26) **near the inductor** (X p28); its circuit draws 2 x 10 uF at LX2 (X p27). **X gives no largest value** | 52 nominal, 25.5 uF effective without C53 | C | Value on the rail: enough. **Place: FAIL up to `h9`, no capacitor near LP2.2** (the nearest, CP8, is 18 mm away in a straight line), see below. Start and load step: scope, BRINGUP.md section 1 |
+| VDD_CPU | as above | 22 uF at the DCDC **and** 22 + 3 x 2.2 = 28.6 uF at the SoC (G p9) | 52 uF nominal, on `h9` 42 of them at the SoC and 0 at the DCDC | D | **The total alone is no pass.** SoC: `bulk_place.py`. DCDC: `converter_caps.py`, **FAIL on `h9`** |
+| VDD_SYS + GPU | CP4, CP5, CS6 10 uF, C54 47 uF, CS7 1 uF | PMIC: 10 uF (X p26). No largest value | 78 nominal, 27 uF effective without C54 | C | PASS: value enough, and CP4 stands 0.89 mm from LP1 on `h9` |
 | VDD_SYS + GPU | CS6, CP5 10 uF, C54 47 uF, CS7 1 uF at the SoC; CP4 10 uF at the PMIC | SoC: 2 x 22 + 2 x 2.2 uF **close to the pins** (G p9) = 48.4 uF nominal, about 44 uF at 0.94 V. For the load steps when the GPU switches its cores | 68 uF nominal at the SoC, 58.4 uF at 0.94 V, with CP5 at the SoC as on both current layouts | D | **PASS by value** since C54 is 47 uF (29 Dec): section 2d. Distances are checked on the layout. The GPU stays off until it is measured (BRINGUP.md section 9) |
-| +1V35 | CP10, CD1 10 uF; CD2-5, CP15 1 uF; CD6-13 100 nF | 10 uF at the PMIC (X p26), 10 uF at the SoC (G p9) | 25.8 -> 19.6 uF | C | PASS |
+| +1V35 | CP10, CD1 10 uF; CD2-5, CP15 1 uF; CD6-13 100 nF | 10 uF at the PMIC (X p26, p28), 10 uF at the SoC (G p9) | 25.8 -> 19.6 uF | C | Rail: enough. **Place: FAIL on `h9`**: CP10 4.97 mm through the copper from LP3.2, 3 asked (our choice). At the SoC there is no 10 uF, nor on the reference |
 | +1V8 | CP2 10 uF, CS12 1 uF, CS13 100 nF | 1 uF (X p26); 100 nF at VCC-PLL and at VCC-EFUSE (G p9) | 11.1 -> 7.1 uF; one 100 nF for four balls | C | PASS for X; one of the 100 nF parts of G is missing |
 | +1V8_AVCC | C56 at U10.1, C57 at U1.H17/D18, 2.2 uF 16 V each | 1 to 220 uF nominal, 0.5 uF effective (V p5; the nominal value allows for a loss of 50 %, V section 9.1) | 4.4 uF nominal at 1.8 V | D | PASS. The bias curve of the part was not obtained. V also asks for 2 to 500 mOhm ESR: not in the sheet of the capacitor |
 | U10 input | C55 2.2 uF 16 V | 1 uF recommended, not needed for stability (V section 9.1) | 2.2 uF nominal, less at 5 V. The bias curve was not obtained | D | PASS, not needed for stability |
@@ -220,14 +220,40 @@ Effective value: Samsung's typical bias curve at the rail voltage. No tolerance,
 | VCC_PG | CS15 100 nF | 100 nF (G p9) | 100 nF | D | PASS |
 | PMIC inputs | CP1, CP6, CP9 22 uF 0603 10 V (C86295) | None in X | 22 -> about 6.9 uF each | P | **OPEN**, no requirement published. R1 fits 22 uF, R3 4.7 uF. Decided 28 Dec |
 | SY8089 input | C40, C44 10 uF 0603 25 V | One 22 uF 6.3 V ceramic (B p6); at least 10 uF (B p2) | 20 -> 9.4 uF, plus 13.8 uF of C45 and C48 and 20.7 uF of CP1, CP6 and CP9 on the same net | C | PASS. A 22 uF 6.3 V 0402 part keeps about 2 uF at 5 V |
-| SY8089 output | 3 x 22, 22, 5 x 10, 4.7 uF on +3V3 | Over 22 uF (B p7) | about 54 uF | C | PASS |
-| U8 input | C45, C48 | 4 uF effective (K p5) | 13.8 uF | C | PASS |
-| U8 output | C46, C47, C49 | 7 uF effective (K p5); no upper limit (K p19) | 8.2 uF after all losses; 6.5 uF in the harsher case, 8.4 uF with CU4 and CC7 | C | PASS if CU4 and CC7 count: in the harsher case the three alone do not reach 7 uF. The layout must connect them to U8 closely |
-| AP6212 | CW22-CW26 | Bare chip table 35 (C) | `rea/critical.json`, section mlcc | C | PASS |
+| SY8089 output | 3 x 22, 22, 5 x 10, 4.7 uF on +3V3 | Over 22 uF (B p7), 2 x 22 uF drawn (B p1) | about 54 uF on the rail. At L2.2 on `h9`: C41 22 uF only | C | Rail: enough. **Place: FAIL on `h9`**, `converter_caps.py`. C43 moves to L2.2 |
+| U8 input | C45, C48 | 4 uF effective (K p5) | 4.1 uF each with the losses of the note below | C | PASS with C45 alone. C48 counts when it gets a GND via (3.07 mm on `h9`) |
+| U8 output | C46, C47, C49 | 7 uF effective (K p5); 2 x 22 uF nominal above 3.6 V (K p19); no upper limit (K p19) | C46 and C47: 8.4 uF. With the loss at a small signal as well: 5.4 uF, with C49 8.2 uF | C | PASS with C46 and C47, see the note on losses below. C49 is reserve |
+| AP6212 | CW22-CW26 | Bare chip table 35 (C) | `rea/critical.json`, section mlcc | C | Values: enough. **Place: FAIL on `h9`** at UW1.9 (CW23 and CW24 without a near GND via), `converter_caps.py` |
 | VRA1, VRA2 | CS9, CS10 | 470 nF (G p11) | 470 nF | D | PASS |
 | DXLDO_OUT | CS8 | 220 nF (G p7) | 220 nF | D | PASS |
 | PMIC VREF | CP12 | 1 uF (X p7) | 1 uF | D | PASS |
 | **TYPEC2 VBUS** | CP27 100 nF behind U4 | At most 330 mV droop when a load of 10 uF and 44 Ohm is plugged in at the end of a cable; 120 uF for a hub (U PDF p205, p207) | 0.1 uF. +5V1 dips 1.7 to 2.0 V for about 12 us with a 1 m cable, 2.7 V without: section 2c | A | **FAIL, accepted by the owner on 29 Dec** at the size in section 8 row 6: only for a device plugged in behind an adapter that is already powered. The guide draws 100 nF, 10 uF and 220 uF at VBUS of both ports (G p13, section 1.11, printed 12) |
+
+**Place of the converters' capacitors** (`tools/rescope/converter_caps.py`, checklist R4.12). The makers say "near" or "as close as possible", without a figure. **3 mm through the copper is our own choice**, and a GND via within 1.0 mm.
+
+| Converter | Asked (source) | On `h9` | Result |
+|---|---|---|---|
+| LP1 of U2, VDD_SYS | 10 uF nominal (X p26, p28) | CP4 10 uF, 0.89 mm | PASS |
+| LP2 of U2, VDD_CPU | the same | none. The shortest way through the copper is 24.6 mm, to C53 | **FAIL** |
+| LP3 of U2, +1V35 | the same | none. CP15 1 uF 4.4 mm, CP10 10 uF 5.0 mm | **FAIL** |
+| U2.2, U2.17, U2.20, input | 4.7 uF nominal at each (X p27, p28) | CP1 22 uF at 0.34, 2.26 and 1.22 mm. CP6 and CP9 have their GND vias 2.6 and 2.0 mm away and do not count | PASS |
+| L2 of U3, +3V3 | over 22 uF nominal (B p7). B p8 does not list this capacitor among the parts near the IC, so only our 3 mm ask for the place | C41 22 uF, 1.81 mm | **FAIL** |
+| U3.4, input | 10 uF nominal (B p2) | C40, C44 20 uF, 1.27 and 2.45 mm | PASS |
+| L3 of U8, +5V1 | 7 uF effective (K p5) | C46, C47 8.4 uF, 1.95 and 2.12 mm | PASS |
+| U8.10, input | 4 uF effective (K p5) | C45 4.1 uF, 1.95 mm | PASS, hardly any reserve |
+| LW1 of UW1 | 2.02 uF effective (C p74, table 35). The sheet of the AP6212 names pins 21 and 23 only | CW22 2.54 uF, 3.00 mm | PASS, at the limit of place |
+| UW1.9, input | 0.672 uF effective (C p74) | CW23 and CW24 stand at 1.37 and 0.79 mm, their GND vias 2.33 and 1.17 mm away | **FAIL** |
+
+**Which losses count for "effective".** Two models are in use, and they answer two questions:
+
+| Model | Losses | CW22 at 1.45 V | C46 + C47 at 5.25 V |
+|---|---|---|---|
+| **The makers' minimum** (`converter_caps.py`) | tolerance, bias, 15 % heat, 5 % ageing | **2.54 uF** of 2.02 | **8.4 uF** of 7 |
+| Small signal (`pdn.py`: impedance at a few mV) | the same, and the lower value at a small AC voltage | 1.4 to 1.6 uF | 5.4 to 6.4 uF |
+
+- C p74, note 2: "Minimum capacitor value refers to the residual capacitor value after taking into account the part-to-part tolerance, DC-bias, temperature, and aging." K p17, note 2: "Capacitance tolerance and DC bias voltage derating is anticipated. The effective capacitance can vary by 20% and –50%." Neither names the small signal, so the minimum is held against the first model.
+- **The bias curves are typical, not guaranteed.** In the second model both would be under the makers' figure. That is why the first board is measured: LW1 in BRINGUP.md 11.8, the load step of U8 in 11.1, VDD_CPU in section 1, VDD_SYS in 11.12. And why C49 stays.
+- The section mlcc of `rea/critical.json` also takes 20 % (CW22) and 35 % (U8) for the signal: stricter than the makers ask, and kept. CW22 has 2.036 uF there, now against 2.02 instead of the rounded 2.0.
 
 ### 2c. USB hot-plug on TYPEC2
 Simulated with `tools/rescope/startup_sim.py`, worst case: 8.2 uF left on +5V1, U4 passes everything for 5 us and then 0.99 A. Assumed: the response of U8 (set to TI's plot, K p25), 60 mOhm of contacts, 0.46 Ohm and 1 uH for the cable.
@@ -315,8 +341,8 @@ Decided by the coordinator, 29 Dec: CC7 at U5.B1 stays C315248. An 0201 is dropp
 | **Over-current on J1 and TYPEC2** | U9, U4 | "The host and all self-powered hubs must implement over-current protection", resettable without user action (U PDF p201) | U9 and U4 limit after 5 us and try again by themselves (L p12) | - | D | PASS |
 | **Over-current report to the software** | U4.A2, U9.A2 (FLT) | "The hub must have a way to detect the over-current condition and report it to the USB software" (U PDF p201) | FLT of U4 and U9 is not connected. **It would not help much:** FLT stays open while the current is limited, also at a short. It goes low only at thermal shutdown or reverse current (L table 9-1, p15) | - | D | **FAIL, accepted by the owner on 29 Dec**: Linux does not learn of an overload. Section 8 row 18 |
 | USB0/1 data ESD | ED11, ED12 RClamp0502A, C117562 | At most 800 ps of the impedance step on a TDR with 400 ps edge (USB 2.0 7.1.6.2) | 0.9 pF max to GND (Semtech, 28 June 2008, table on p2; the text on p1 calls it typical). Calculated with 10 pF assumed in the SoC: USB0 771 ps, USB1 732 ps | 29 and 68 ps | C | PASS by calculation. The 10 pF are assumed, H gives no value |
-| **ED11 pin 5, open** | ED11.5 | The sheet of this part shows pin 5 on Vcc (p5, figures 1 to 3) and does not describe it open. Sister part, same family: Semtech RClamp0504FA, 15 April 2010, p5, "In applications where the supply rail does not exit the system, the internal TVS may be used as the reference. In this case, pin 5 is not connected." SRV05-4, 18 Jan 2008, says the same (PDF p6) | Not connected | Clamping and capacitance with an open pin 5 are not published for this part | P | **Not covered by the sheet of this part.** Stands only with row ED11 in [WAIVERS.md](../../WAIVERS.md) |
-| **ED12 pin 5 on USB1_VBUS** | ED12.5 | V_RWM 5.0 V, 1 uA at most there; breakdown at least 6 V at 1 mA, both for I/O to GND (p2) | 5.204 V highest | **-0.204 V** to V_RWM, 0.796 V to the breakdown | D | **Intended use, not inside the rating:** the sheet names the USB voltage bus (p1, p5), but 5.204 V is above V_RWM 5.0 V. The leakage there is not published. Row ED12 in [WAIVERS.md](../../WAIVERS.md) |
+| **ED11 pin 5, open** | ED11.5 | The sheet of this part shows pin 5 on Vcc (p5, figures 1 to 3) and does not describe it open. Sister part, same family: Semtech RClamp0504FA, 15 April 2010, p5, "In applications where the supply rail does not exit the system, the internal TVS may be used as the reference. In this case, pin 5 is not connected." SRV05-4, 18 Jan 2008, says the same (PDF p6) | Not connected | Clamping and capacitance with an open pin 5 are not published for this part | P | **Not covered by the sheet of this part.** Stands only with row 26 (ED11) in [WAIVERS.md](../../WAIVERS.md) |
+| **ED12 pin 5 on USB1_VBUS** | ED12.5 | V_RWM 5.0 V, 1 uA at most there; breakdown at least 6 V at 1 mA, both for I/O to GND (p2) | 5.204 V highest | **-0.204 V** to V_RWM, 0.796 V to the breakdown | D | **Intended use, not inside the rating:** the sheet names the USB voltage bus (p1, p5), but 5.204 V is above V_RWM 5.0 V. The leakage there is not published. Row 25 (ED12) in [WAIVERS.md](../../WAIVERS.md) |
 | **Resistance VBUS to GND, TYPEC2 off** | R49 100k; output discharge of U4 | At least 72.4k while no device is attached (TC table 4-2, PDF p152) | R49 alone 100k, was 1k. U4: L contradicts itself. p1, p7 and p11 give a discharge of 150 Ohm when off, the function table on p15 says high impedance | 27.6k for R49 | D | R49: PASS. U4: **OPEN**, measure the resistance on the first board. If U4 discharges, it is far under 72.4k. That matters only for a cable that brings its own 5 V: 38 mA flow, 0.17 W in U4. If it does not, R49 empties CP27 in about 20 ms, against 650 ms allowed (TC tVBUSOFF) |
 | +5V back into TYPEC1 | U6 | Blocks from 22-36 mV, 10.1 uA leakage (E p10) | Blocked | - | D | PASS |
 | TYPEC2 back into +5V1 | U4 | At most 38 uA off; blocks from 44 mV or about 0.9 A on (L p7, p14) | Reaches +5V1, not +5V: U8 passes nothing back with MODE low (K p4, p13) | - | D | PASS for +5V |

@@ -451,7 +451,7 @@ electrical:
   - ref: ED11
     lcsc: C117562
     pin: '5'
-    reason: Row ED11 of docs/WAIVERS.md. The sheet of this part shows pin 5 on Vcc only, the open pin comes from the RClamp0504FA
+    reason: Row 26 of docs/WAIVERS.md. The sheet of this part shows pin 5 on Vcc only, the open pin comes from the RClamp0504FA
       sheet, same family. +5V reaches 5.36 V, over the 5.0 V stand-off of the part, and does not leave the board. On +3V3
       a driven line would feed the rail with the board off and a strike would go into the supply of the SoC
     source: 'Semtech RClamp0504FA, Revision 4/15/2010, p5, option 2: sister part, same family. Semtech RClamp0502A, 06/28/2008,
