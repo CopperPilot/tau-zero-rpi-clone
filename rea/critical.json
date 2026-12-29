@@ -4663,7 +4663,7 @@
   "clock_paths": {
     "WL_LPO": {
       "source": "Epson TG-3541CE rev 3.0 pp 3-5 and AMPAK AP6212 v2.3 p15",
-      "assumptions": "First year, monotone source, no overshoot, full load at receiver, 0.18 pF/mm plus 0.45 pF/via and 1 pF pads. The sources give no period jitter: AMPAK asks for less than 1 Hz integrated from 300 Hz to 15 kHz. Epson gives no edge time: 100 ns is 30 pF charged through 3 V at the 1 mA of VOH2. Low supply: 3.246 V less 0.45 V in RW22 and 0.24 V compensation peak (95 uA for 0.7 ms, Epson p5).",
+      "assumptions": "First year, monotone source, no overshoot, full load at receiver, 0.18 pF/mm plus 0.45 pF/via and 1 pF pads. The sources give no period jitter: AMPAK asks for less than 1 Hz integrated from 300 Hz to 15 kHz. Epson gives no edge time: 100 ns is 30 pF charged through 3 V at the 1 mA of VOH2. Low supply: 3.236 V less 0.45 V in RW22 and 0.24 V compensation peak (95 uA for 0.7 ms, Epson p5).",
       "output": "Y3.4",
       "receiver": "UW1.24",
       "ground": "GND",
