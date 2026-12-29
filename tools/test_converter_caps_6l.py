@@ -66,6 +66,20 @@ def test_the_input_is_held_at_the_pin():
     assert any("U2.17" in p for p in problems(b))
 
 
+def two_inputs(value):
+    """A second input pin 3 mm from the first. CP6 between them is near to both."""
+    b, d = board(), design(pins([("U2", "20", "VIN2_20", IN)]), {"CP6": (value, "x")})
+    b.pads.append(Pad("U2", "20", IN, 3, -5, .5, .5, 0, "rect", "smd", ["B.Cu"]))
+    return problems(b, d)
+
+
+def test_a_shared_input_capacitor_covers_the_sum_of_its_pins():
+    """X-Powers draws 4.7 uF at each VIN, so one part of 4.7 uF does not serve two pins."""
+    assert not two_inputs("10uF")
+    bad = two_inputs("4.7uF")
+    assert len(bad) == 1 and "U2.17" in bad[0] and "U2.20" in bad[0] and "9.4 uF" in bad[0]
+
+
 def test_converters_come_from_the_netlist_and_an_unknown_chip_fails():
     new = [("U77", "1", "SW_1", "N1"), ("L9", "1", "1_1", "N1"), ("L9", "2", "2_2", "+9V"), ("C9", "1", "", "+9V"), ("C9", "2", "", "GND")]
     d = design(pins(new), {"U77": ("NEW123", "x"), "L9": ("1uH", "x"), "C9": ("22uF", "x")})

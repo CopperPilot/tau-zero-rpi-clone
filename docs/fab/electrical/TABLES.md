@@ -244,6 +244,14 @@ Effective value: Samsung's typical bias curve at the rail voltage. No tolerance,
 | LW1 of UW1 | 2.02 uF effective (C p74, table 35). The sheet of the AP6212 names pins 21 and 23 only | CW22 2.54 uF, 3.00 mm | PASS, at the limit of place |
 | UW1.9, input | 0.672 uF effective (C p74) | CW23 and CW24 stand at 1.37 and 0.79 mm, their GND vias 2.33 and 1.17 mm away | **FAIL** |
 
+A capacitor near several input pins of one chip must cover the sum of the pins: 14.1 uF for the three of U2.
+
+**Capacitors round the DRAM** (`tools/rescope/dram_caps.py`, checklist R4.13). Every supply ball of UD1 (18) and every VCC-DRAM ball of U1 (5) needs a capacitor of 0.1 uF or more within **4 mm in a straight line, our own choice**.
+- **Source:** Micron TN-41-13 Rev. B p8 and 9 asks for four capacitors round the part, one in each quarter of the ball grid, "as close to the device as practical". It gives no distance. In its figure 3 the worst ball is about 4 mm from a capacitor, with the 0.8 mm pitch as the scale.
+- **`h9` and `h10` fail:** R9 6.44, N9 6.20, K8 5.88, G7 5.11, H9 4.92 mm. The lower half of columns 7 to 9 has no capacitor. U1 passes, its worst ball L13 has 3.21 mm.
+- **What this does not say:** the reference board (Kononenko-K H616_DDR3) boots with R9 at 7.44 mm and eight balls over 4 mm. So it is a weakness against the maker's advice, not proof that the board fails.
+- **10 uF at the SoC** (G p9) is asked by `bulk_place.py` now: `h9` and `h10` have none there.
+
 **Which losses count for "effective".** Two models are in use, and they answer two questions:
 
 | Model | Losses | CW22 at 1.45 V | C46 + C47 at 5.25 V |
