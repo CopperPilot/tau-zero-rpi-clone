@@ -461,6 +461,7 @@ TABLES section 6a. RW1 to RW5 are gone, the pull-ups inside U1 hold CMD (PG1) an
 - **Pass 1:** the register ends in 0x554 or 0x555. Each pull-up **12 to 18 kOhm**. Idle level at least **2.31 V**. Rise from 10 to 90 % at most **1.6 us**.
 - **Pass 2:** D2 at least **2.31 V** when WL_REG_ON rises, and never low until the first command.
 - **Pass 3:** high at least **2.31 V**, low at most **0.66 V**, clock edges at most **3 ns**, data stable **6 ns** before and **2 ns** after the rising clock edge. `dmesg` has **0 errors** on mmc1: no `data error, sending stop command`, no `sdio error`, no `CMD53 ... failed`, no timeout.
+- **Finding, not a bad part:** a pull-up that reads 18 to 20 kOhm. 10 uA of leakage, which H p36 allows, makes a good 18 kOhm read 19.6 kOhm. Write it down.
 - **Finding, not a failure:** idle under 3.0 V, or a rise over 1.0 us: more leakage or more capacitance than calculated.
 - **Stop:** a pull-up outside 10 to 100 kOhm, D2 low at the start, or any error in `dmesg`. Set `max-frequency = <25000000>` in &mmc1 and repeat: if that is clean, the finding for the owner is a slower Wi-Fi, no pass. No order of more boards before.
 - **Source:** C p54 (10 to 100 kOhm), C p57 (D2), C p82 (edges, setup, hold; 0.7 and 0.2 of VDDIO at 3.3 V; at most 40 pF per line, which with 18 kOhm gives the 1.6 us), H p36 (12 to 18 kOhm, 0.7 of VCC_IO). The driver reports a CRC error only as `data error` or as error -110, so all errors count. The 10 minutes are our choice.

@@ -10,7 +10,7 @@ TABLES, BRINGUP, CHECKLIST, README, WAIVERS = ((ROOT / p).read_text() for p in (
     "docs/fab/electrical/TABLES.md", "firmware/BRINGUP.md", "docs/rescope/CHECKLIST.md", "README.md", "docs/WAIVERS.md"))
 # docs/BRIEF.md, owner decision 4: these rows and no other
 MOVED = {"2": "11.2", "3": "11.3", "6a": "11.4", "8": "11.5", "8a": "11.6", "9": "11.7", "11": "11.8", "12": "11.9", "15": "11.10", "16": "11.11"}
-STEPS = {**MOVED, "U8 spikes": "11.1", "DDR_VREF": "11.14", "3.3 V at the header": "11.15"}
+STEPS = {**MOVED, "U8 spikes": "11.1", "DDR_VREF": "11.14", "3.3 V at the header": "11.15", "SDIO pull-ups": "11.16"}
 MARK = "**R9, first board**"
 NUMBER = r"\d+(\.\d+)? ?(V|mV|A|ppm|C|dB|ms|kOhm|errors)\b"
 
@@ -49,8 +49,8 @@ def test_a_moved_row_links_to_its_step(row, step):
     assert link in rows_of_section_8()[row] and f"TABLES section 8 row {row}." in step_text(step)
 
 
-# Steps that no R9 item names yet: 11.12 for C54, 11.13 is a question to the owner (TABLES.md section 8), 11.16 for the SDIO pull-ups inside U1
-@pytest.mark.parametrize("step", [*STEPS.values(), "11.12", "11.13", "11.16"])
+# Steps that no R9 item names yet: 11.12 for C54, 11.13 is a question to the owner (TABLES.md section 8)
+@pytest.mark.parametrize("step", [*STEPS.values(), "11.12", "11.13"])
 def test_a_step_has_method_instrument_limit_and_source(step):
     text = step_text(step)
     for name in ("Instrument", "Method", "Source"):

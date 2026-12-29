@@ -377,6 +377,7 @@ RW1 to RW5 (10k from +3V3 on WL_SDIO_CMD and D0 to D3) are gone since 29 Dec. Th
 | Rise time with the pull-up alone | No limit found. The drivers are push-pull; the pull-up only holds the idle level. Linux uses open drain only for MMC memory, not for SDIO | 15 to 25 pF estimated, 18 kOhm: 0.6 to 1.0 us, 10 to 90 %. With RW1 to RW5 it was 0.2 to 0.3 us | A | Measure, BRINGUP.md 11.16 |
 
 - **Against us:** every board with a radio that we could read fits external ones: Orange Pi Zero 2W 27k (R1), Orange Pi Zero 2 30k (its schematic, p11), MangoPi MQ-Quad 47k (R2) and Yuzuki Chameleon 47k (R3). So no known board shows that the inner ones alone are enough. The data sheets of both chips allow it. The AP6212 sheet (A) says nothing in its text.
+- **For us:** RW1 to RW5 were in parallel with the inner pull-ups, which are on from reset. 10k with 15 kOhm is about 6 kOhm, under the 10 kOhm minimum. The other boards get 9.6 to 11.4 kOhm (27k to 47k with 15 kOhm), if their inner ones are on.
 - **What is lost:** no pads for a repair. If step 11.16 fails, only software is left (a lower SDIO clock), or a new board.
 
 **The other resistors.** Nothing else was removed. All of them may stand anywhere on their net, also outside the lane between U1 and the header.

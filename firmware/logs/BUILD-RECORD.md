@@ -10,6 +10,22 @@ The image has never run on a Tau Zero board. Both builds ran on the same compute
 
 The commit that adds this record changes only this file, `SHA256SUMS`, `BRINGUP.md` and the logs, none of which goes into the image. Any later change to the sources needs a new build and a new record.
 
+## Getting the files
+
+The output files are not in the repository, and nothing is published for download. Whoever has only the commit builds them again. In a clone of this repository with the present commit checked out:
+
+```
+R=$PWD; W=/path/with/20/GB
+git clone "$R" "$W/repo" && git -C "$W/repo" checkout 6de736477a811698e42d35d55c797629f2d2bc73
+"$W/repo/firmware/build.sh"                                             # network needed, no root. About 20 min with 4 jobs
+(cd "$W/repo/firmware/out" && sha256sum -c "$R/firmware/SHA256SUMS")    # all 14 lines must say OK
+python3 firmware/tests/check_built_limits.py "$W/repo/firmware/out"     # must end with PASS
+```
+
+Build the source commit above, not a later one: that is what was tested. The time stamps in the image come from the pinned U-Boot commit, so the day of the build does not matter. The same checksums on **another** computer are not tested. If a checksum differs there, the limits check says "is not the recorded one": such files are not the recorded image.
+
+**Result, 29 December 2026,** on the kept outputs of both builds of this record, run in full: 14 of 14 checksums OK in each. `check_built_limits.py` ended with PASS, exit code 0, in each: CPU at most 1008 MHz, slowing down from 70 C, off at 105 C, and the SDIO pull-ups of PG1 to PG5 on, in both device trees; refresh every 3852 ns at 648 MHz in the SPL. No source of the image has changed since the source commit.
+
 ## Versions (`out/VERSIONS.txt`)
 
 ```
