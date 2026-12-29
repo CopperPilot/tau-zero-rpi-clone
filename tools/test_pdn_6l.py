@@ -83,5 +83,18 @@ def test_part_has_the_maker_values():
     assert pdn.Part("CL05A106MQ5NUNC", .95, True).C < .65 * p.C
 
 
+def test_the_impedance_of_one_ball_is_that_of_its_own_strip(monkeypatch):
+    """Two balls on one strip: the far one adds the inductance of the strip between them."""
+    r = rail(monkeypatch, sh.box(0, 0, 22, 2), {k: sh.box(x, 0, x + 1, 2) for k, x in (("src", 0), ("U1.A1", 11), ("U1.A2", 21))})
+    monkeypatch.setattr(pdn, "Rail", lambda *a: r)
+    cfg = dict(net="V", volt=3.3, source="src", sense="src")
+    monkeypatch.setattr(pdn, "RAILS", {"+3V3 radio": cfg, "VCC_IO": cfg})
+    monkeypatch.setattr(pdn, "PARTS", {})
+    monkeypatch.setattr(pdn, "regulator", lambda *a: 1e-9)
+    z = pdn.balls(SimpleNamespace(pads=[]), None, {}, {}, freq=(1e7,))
+    want = 2 * pi * 1e7 * 4e-10 * pi * .1 * 4.5 * 1e3   # 9 mm of 2 mm width: the first ball bridges its own millimetre
+    assert z["U1.A2"][0] - z["U1.A1"][0] == pytest.approx(want, rel=.05)
+
+
 def test_every_capacitor_of_the_rails_has_a_curve():
     assert {c for c, *_ in pdn.PARTS.values()} <= pdn.CURVES.keys()

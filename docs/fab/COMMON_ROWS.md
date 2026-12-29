@@ -192,6 +192,40 @@ UW1.2 to R10.1 stays at most 20.51 mm (`tools/test_orientation_6l.py`), the leng
 - **Feedback inputs of U2** (`tools/rescope/sense.py`): the demand for a short track from pins 1, 16 and 4 to the inductors is gone. Guide s2.11 warns of that place. New errors: open, wrong net, two joints, a joint nearer to the inductor than to a capacitor. A joint that is not at the load is a note with the voltage budgets that hold it. **D: U2.4 fails**, it sits in the pour of LP3.2, 0.68 mm from the inductor and 2.85 mm from CP15. U2.1 and U2.16 pass as notes.
 - **100 nF at VCC_PLL, U1.D12** (`control_paths.py`): CS13 within 3 mm. The guide (s1.4.1) says at the pin, the 3 mm are ours as for the others. `base_d24` 2.34 mm, passes.
 
+## VCC_PG, U1.D7: one draft for C12 and C43, 29 Dec 2026
+
+Not applied. The limits stay as they are for every other capacitor.
+
+| | Row | Now | Draft | Measured on g1 |
+|---|---|---|---|---|
+| DRAFT B16a | C12, +3V3: distance of the supply pad to a via on refilled copper, mm (G board.decoupling), this part only | 0.7 | no via asked, as long as the condition below holds | 6.24 |
+| DRAFT B16b | C43.1 (22 uF) to U1.D7: local route, mm (`control_paths.py`) | 10 | dropped, as long as the condition below holds | none within 11; 24.8 in a straight line |
+
+**Why both fail:** D7 is the only ball of U1 on +3V3 (port PG: SDIO and Bluetooth of the radio). The nearest +3V3 pour is 7.3 mm away and In4 carries VDD_SYS there. So the ball and C12 hang on 4.6 mm of 0.15 mm track, then 0.25 to 0.30 mm track.
+
+**What the guide asks and what holds:** H616 guide V1.0 s1.4.1 asks 100 nF at the pin. C12 stands 0.33 mm from the ball, joined by a 0.30 mm via and 0.4 mm of track, its GND via at 0.69 mm.
+
+**Load:** 6 SDIO lines, 3.4 V. Per line 20 pF: at most 6.1 pF of copper on g1, 5 pF of U1, the rest for the pin of the AP6212 (not published, assumed). Five lines at 25 MHz and the clock at 50 MHz take 12 mA on average. 10 mA were planned.
+- **Drop:** 146 mOhm from L2.2 to D7, 1.8 mV at 12 mA. From 3.236 to 2.97 V there are 266 mV.
+- **Heat:** 12 mA in 0.15 mm of track is under 0.1 mW a millimetre. It does not count.
+
+**Condition, `pdn.py BOARD --balls`:** D7 is no worse at 25, 50 and 100 MHz than F5, D10 and J6 on +3V3_VCC_IO. D10 and J6 have no capacitor within 2.2 mm and no finding. F5 feeds the SD card, also 6 lines at 50 MHz and with more copper.
+|Z| in mOhm, each ball loaded alone, capacitors at their worst, 1.6 mm board:
+
+| MHz | 1 | 3 | 10 | 20 | 25 | 50 | 100 | 200 |
+|---|---|---|---|---|---|---|---|---|
+| **D7, VCC_PG** | 158 | 406 | **539** | 141 | **282** | **774** | **1527** | 3096 |
+| F5 | 151 | 841 | 81 | 238 | 375 | 869 | 1727 | 3477 |
+| D10 | 122 | 535 | 248 | 318 | 447 | 977 | 1945 | 3905 |
+| J6 | 165 | 936 | 152 | 484 | 655 | 1398 | 2787 | 5591 |
+| E18 | 97 | 290 | 691 | 194 | 343 | 854 | 1692 | 3413 |
+| M18, best at high frequency | 212 | 1164 | 1367 | 83 | 217 | 655 | 1289 | 2622 |
+
+- **The condition holds**, by 25 % at 25 MHz and 11 % at 50 MHz against F5, the closest of the three.
+- **Where D7 is worse:** at 10 MHz, 539 mOhm against 81 to 248 at the three, where C12 swings with the 4.6 mm of track. The SDIO bus has no line there. Pauses between blocks can excite it: with half of the 12 mA that is 3 mV.
+- **Not shown:** the ripple at the ball in millivolts. The edge rate of the port and the capacitance in package and chip are not published. That holds for every ball above.
+- **To repeat on the release board**, also because it may become 1.0 mm thick.
+
 ## Accepted waivers reach the gates
 
 - **One reader:** `limits.waived()` in `tools/rescope/limits.py` reads the first table of WAIVERS.md, as before. Two places ask it: `limits.py` for values in the profile, `answers.py` for findings of the gates. `answers.py` serves `board.critical` (`check_design.py`, `split_critical.py`), `board.high_speed`, `board.ddr`, `board.decoupling`, `board.route_quality` (`release.py`, `--base`) and `ddr_limits.py`.

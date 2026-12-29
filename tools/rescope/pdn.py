@@ -70,6 +70,8 @@ RAILS = {
                    step=(.2, "bound", "whole 3.3 V IO maximum, G p9"), dc_A=.2),
     "+3V3 radio": dict(net="+3V3", volt=3.3, ripple_pp=125, low=3.246 - 3.2, low_src="3.246 V (1d) to 3.2 V of the CYW43438", source="L2.2", sense="R40.1", load="UW1.9",
                        step=(.32, "published", "Wi-Fi sending, C p79"), dc_A=.32, crossover=(80e3, 130e3)),
+    "VCC_PG": dict(net="+3V3", volt=3.3, ripple_pp=125, low=3.236 - 2.97, low_src="3.236 V (R40, R41 over 60 K) to 2.97 V (H p35)", source="L2.2", sense="R40.1", load="U1.D7",
+                   step=(.012, "bound", "SDIO at 50 MHz: 5 lines at 25 MHz and the clock, 20 pF each, 3.4 V. Mean current, not that of one edge"), dc_A=.012, crossover=(80e3, 130e3)),
     "+3V3 SD card": dict(net="+3V3", volt=3.3, ripple_pp=125, low=3.246 - 2.7, low_src="3.246 V (1d) to 2.7 V (SD)", source="L2.2", sense="R40.1", load="TF1.4",
                          step=(.2, "published", "largest current of the SD high speed mode"), dc_A=.2, crossover=(80e3, 130e3)),
 }
@@ -314,6 +316,24 @@ def analyse(board, root, ground, mpn, net, cases, freq=FREQ):
     return out
 
 
+def balls(board, root, ground, mpn, freq=(1e6, 3e6, 1e7, 2e7, 2.5e7, 5e7, 1e8, 2e8), soc="U1"):
+    """{ball: |Z| in mOhm at freq} of the 3.3 V balls of the SoC, each loaded alone, worst capacitors, slow regulator. For comparing one ball with another."""
+    out = {}
+    for name in ("+3V3 radio", "VCC_IO"):
+        cfg = RAILS[name]
+        net, rail = cfg["net"], Rail(board, cfg["net"], root, ground)
+        ports = [p for p in rail.ports if isinstance(p, str) and p.startswith(soc + ".")]
+        caps = {p.ref: rail.node(f"{p.ref}.{p.num}") for p in board.pads if p.net == net and p.ref.startswith("C") and mpn.get(p.ref) in PARTS}
+        parts = {c: Part(mpn[c], cfg["volt"], True) for c in caps}
+        mount, total = {c: mounting(board, rail, c, parts[c], ground)[:2] for c in caps}, sum(p.C for p in parts.values())
+        for f in freq:
+            v, u = rail.solve(f, [(caps[c], parts[c].z(f, *mount[c])) for c in caps], [{rail.node(b): 1.} for b in ports], rail.node(cfg["source"]))
+            zr = regulator(f, min(cfg.get("crossover", CROSSOVER)), total)
+            for i, b in enumerate(ports):
+                out.setdefault(b, []).append(1e3 * abs(regulated(v[:, i], u, rail.node(cfg["sense"]), zr)[rail.node(b)]))
+    return out
+
+
 def verdict(cfg, r):
     """What is allowed, what the network gives and what follows."""
     amps, kind, src = cfg["step"]
@@ -390,9 +410,15 @@ def main():
     cli.add_argument("--json", type=Path)
     cli.add_argument("--plot", type=Path)
     cli.add_argument("--rail", action="append")
+    cli.add_argument("--balls", action="store_true", help="only |Z| of each 3.3 V ball of the SoC, loaded alone")
     args = cli.parse_args()
     board, root = routing.load(args.pcb, args.pcb.with_suffix(".kicad_pro")), sx.load(args.pcb)
     ground, mpn, rows, bad = planes(root), values(root), {}, 0
+    if args.balls:
+        print("mOhm at 1, 3, 10, 20, 25, 50, 100 and 200 MHz")
+        for ball, z in balls(board, root, ground, mpn).items():
+            print(ball, *(f"{v:.0f}" for v in z))
+        return
     print(f"PDN of {args.pcb.name}. Results rest on typical capacitor curves. No PASS where a regulator loop is assumed")
     for net in dict.fromkeys(cfg["net"] for cfg in RAILS.values()):
         cases = {n: cfg for n, cfg in RAILS.items() if cfg["net"] == net and (not args.rail or n in args.rail)}
