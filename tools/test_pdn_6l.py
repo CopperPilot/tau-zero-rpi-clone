@@ -1,0 +1,87 @@
+"""tools/rescope/pdn.py against cases with a known solution."""
+from math import exp, log, pi, sqrt
+from pathlib import Path
+from types import SimpleNamespace
+
+import numpy as np
+import pytest
+import shapely as sh
+
+from rea_hardware.gates import dc_drop
+from rescope import pdn
+
+STACK = SimpleNamespace(copper=["F.Cu", "In1.Cu", "B.Cu"], cu_t={"F.Cu": .035, "In1.Cu": .015, "B.Cu": .035}, gaps=[(.1, 4.), (.4, 4.)])
+
+
+def rail(monkeypatch, copper, contacts, layer="F.Cu", tracks=()):
+    """A Rail over a full GND plane on In1.Cu, 0.1 mm under F.Cu, with one sheet of copper and point contacts."""
+    mesh = dc_drop.Mesh()
+    mesh.sheet(layer, copper, STACK.cu_t[layer], contacts, .3)
+    monkeypatch.setattr(dc_drop, "extract", lambda *a, **k: mesh)
+    monkeypatch.setattr(pdn, "filled_planes", lambda root, net: {layer: copper})
+    via = SimpleNamespace(net="GND", x=50., y=50., drill=.2)
+    board = SimpleNamespace(stack=STACK, tracks=list(tracks), pads=[], vias=[via])
+    return pdn.Rail(board, "V", None, {"In1.Cu": sh.box(-60, -60, 60, 60)}, .3)
+
+
+def test_inductance_and_resistance_of_a_strip(monkeypatch):
+    # 10 squares between two full-width contacts: mu0 h x 10 and Rs x 10
+    r = rail(monkeypatch, sh.box(0, 0, 22, 2), {"a": sh.box(0, 0, 1, 2), "b": sh.box(21, 0, 22, 2)})
+    f = 1e6
+    _, u = r.solve(f, [(r.node("b"), 1e-9)], [], r.node("a"))
+    z = u[r.node("a")]
+    assert z.imag / (2 * pi * f) == pytest.approx(4e-10 * pi * .1 * 10, rel=.01)
+    assert z.real == pytest.approx(10 * dc_drop._rho(60) / .035, rel=.01)
+
+
+def test_spreading_between_two_contacts(monkeypatch):
+    # wide plane pair, contacts of radius a at distance D: mu0 h / pi x acosh(D / 2a)
+    a, d = .5, 3.
+    r = rail(monkeypatch, sh.box(-12, -12, 12, 12), {"a": sh.Point(-d / 2, 0).buffer(a), "b": sh.Point(d / 2, 0).buffer(a)})
+    f = 1e8
+    _, u = r.solve(f, [(r.node("b"), 1e-9)], [], r.node("a"))
+    want = 4e-10 * pi * .1 / pi * np.arccosh(d / 2 / a)
+    assert u[r.node("a")].imag / (2 * pi * f) == pytest.approx(want, rel=.06)
+
+
+def test_strip_share_against_the_impedance_of_air_lines():
+    # w/h = 1 in air is 126.5 ohm (Hammerstad and Jensen): L = Z / c
+    for u, ohm in ((1., 126.5), (2., 89.9), (.5, 167.)):
+        assert pdn.MU0 / u * pdn.strip_share(u, 1.) == pytest.approx(ohm / 2.998e11, rel=.015)
+
+
+@pytest.mark.parametrize("rise", (10e-9, 1e-6))
+def test_droop_of_a_series_rlc(rise):
+    # R + L under a ramp: L / rise + R at its end. The tail of a slow R || C stays below
+    f = np.geomspace(1e3, 1e9, 121)
+    L, R = 1e-9, .02
+    assert pdn.droop(f, R + 2j * pi * f * L, rise) == pytest.approx(L / rise + R, rel=.12)
+
+
+def test_droop_of_a_regulator_model():
+    # Rp || Le || C with Rp = sqrt(Le / C) = 1 / (wC): step response 2 / sqrt3 x Rp x exp(-w t / 2) x sin(sqrt3 / 2 w t)
+    f, C, cross = np.geomspace(1e3, 1e9, 241), 20e-6, 1e5
+    zr = pdn.regulator(f, cross, C, 1e-9)
+    z = 1 / (1 / zr + 2j * pi * f * C)
+    t = np.linspace(0, 1e-5, 4000) * 2 * pi * cross
+    want = max(2 / sqrt(3) * np.exp(-t / 2) * np.sin(sqrt(3) / 2 * t)) / (2 * pi * cross * C)
+    assert pdn.droop(f, z, 1e-8) == pytest.approx(want, rel=.03)
+    assert want == pytest.approx(.546 / (2 * pi * cross * C), rel=.01)
+
+
+def test_regulator_acts_at_its_sense_point():
+    # 1 A flows from the regulator over 10 mOhm to the sense point, 5 mOhm further to the load: only the 5 count
+    v, u = np.array([0., 0., .005 + 1e9]), np.array([.01 + 1e9, 1e9, 1e9])   # leak of 1 nS to ground stands for the open network
+    v = np.array([1e9, 1e9, 1e9 + .005])
+    assert pdn.regulated(v, u, 1, 0.)[2] == pytest.approx(.005, abs=1e-6)
+
+
+def test_part_has_the_maker_values():
+    p = pdn.Part("CL05A106MQ5NUNC", 0., False)
+    assert p.C == pytest.approx(6.94e-6, rel=.01)
+    assert abs(p.z(np.array([2.81e6]))[0]) == pytest.approx(4.5e-3, rel=.8)   # maker: 4.5 mOhm at resonance
+    assert pdn.Part("CL05A106MQ5NUNC", .95, True).C < .65 * p.C
+
+
+def test_every_capacitor_of_the_rails_has_a_curve():
+    assert {c for c, *_ in pdn.PARTS.values()} <= pdn.CURVES.keys()
