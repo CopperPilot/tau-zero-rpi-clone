@@ -55,10 +55,35 @@ Firmware (R5.05): the pin swap needs no new device tree, U-Boot source or image.
 
 ### To decide, nothing changed
 
-| Test | First line | Why it is open |
+**Antenna feed length**, `test_orientation_6l.py::test_fixed_antenna_window_...`: 20.80 mm, 20.51 allowed. Draft B14 in [COMMON_ROWS.md](COMMON_ROWS.md): 41 mm for the whole feed, from 1.0 dB.
+
+**SMD lands beside plated holes**, `test_control_paths_6l.py::test_moved_resistors_...`: R6.2 to DP40.35 0.155 mm, RP7.2 to TYPEC2.1, more. 2.03 mm asked.
+
+| What JLCPCB publishes | Figure | Page |
 |---|---|---|
-| `test_orientation_6l.py::test_fixed_antenna_window_...`, length only | 20.80 mm, 20.51 allowed | The test calls 20.51 mm a budget of the old layout, without a source. The gate's own limits pass. A new figure is a looser one |
-| `test_control_paths_6l.py::test_moved_resistors_...` | R6.2 to DP40.35 0.155 mm, RP7.2 to TYPEC2.1, more | 13 resistors were moved 2.03 mm away from plated holes on the old board, JLCDFM's figure. Over 60 lands are nearer now and the gate only warns. How JLCPCB solders DP40 and the sockets decides if it matters |
+| Wave soldering | 2.5 mm between SMD and through-hole parts, "should" | blog, mixed-technology-pcb-assembly-combining-smt-and-tht, 24 Aug 2026 |
+| Selective soldering | 5 mm round each through-hole pad, 3 to 4 mm "with proper validation" | blog, selective-soldering, 30 Nov 2026 |
+| Soldering by hand | none found | - |
+| Table for SMD parts | says nothing about through-hole parts | help, minimum-spacing-for-smd-components, 9 Sep 2026 |
+| JLCDFM "tht to smd" | danger under 2.03 mm, warning under 3.05 mm | viewer, read 21 Dec 2026 |
+
+**Which method they use is not clear from their pages.** The assembly FAQ (9 Sep 2026) says parts marked "wave soldering" in the library "will be assembled manually" and charges a hand-soldering fee per joint.
+The capability page says through-hole parts "are assembled using wave soldering". The fixtures page (9 Sep 2026) has fixtures that cover SMD parts in the wave, without a distance.
+If it is by hand, no published figure is broken. If it is the wave or a selective nozzle, the layout misses 2.5 or 5 mm by far, and 2.03 mm would not be enough either.
+
+`base_d24`, SMD parts under 2.03 mm from a plated land of another part (77 different parts, some near two connectors). Solder side is B, all four connectors stand on F:
+
+| Holes of | Solder side: parts, under 1 mm, under 0.5 mm, nearest | Component side: the same |
+|---|---|---|
+| DP40 | 19, 10, 2, 0.155 mm (R6) | 6, 4, 1, 0.220 mm (UW1) |
+| TYPEC2 | 18, 8, 4, 0.274 mm (CE1) | 7, 4, 1, 0.312 mm (U6) |
+| TYPEC1 | 15, 6, 2, 0.409 mm (TP8) | 3, 2, 0, 0.551 mm |
+| HDMI1 | 11, 5, 2, 0.105 mm (CC7) | 5, 4, 1, 0.301 mm (RP3) |
+
+DP40 is the only part with nothing but plated holes. The other three are SMD parts with plated shell tabs. Whether JLCPCB solders those tabs in the reflow oven or afterwards is not published either.
+Earlier JLCDFM runs always rated this check: 95 danger and 5 warning on the board of `edge-v299`, 78 and 22 on `pwm1-v384` and later, 84 and 16 on M of 28 Dec. The two always add up to 100, so the list is cut off there and the true number is higher.
+None of the runs was a refusal by JLCPCB: it is their automatic screen. The Kononenko-K board has no such header with parts near it and is no precedent.
+**Question for JLCPCB, asked by the owner with the order (R8.06):** how DP40 and the shell tabs are soldered when SMD parts stand within 2.5 mm on the solder side.
 
 ## c) Only on the final board
 

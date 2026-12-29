@@ -180,6 +180,16 @@ Nothing here is accepted. Boards: D `base_d24` (472bb860, refused for another re
 - So the static voltage keeps 3.2 V and the short dip may not. 3.2 V is the chip's limit for its best radio figures (CYW43438), the module takes 3.0 V (AMPAK AP6212 v2.3 p6).
 - **Ways to close it without a waiver**: 2.1 mV less drop in the +3V3 copper to UW1.9 meets the 30 mV. Or R40 from 45.3k to 46.4k (E96): 3.31 V at the low end, 3.46 V at the high end by the same calculation, against 3.6 V for the module, the flash and the card. That covers the 35 mV too. Not decided; the loads on +3V3, U3's heat and the LCSC code would have to be checked first.
 
+### Length of the antenna feed: draft, not applied
+
+20.51 mm for UW1.2 to R10.1 in `tools/test_orientation_6l.py` is the length of the old layout, from no source. A length costs loss only, as the line is 50 ohm.
+
+| # | Limit | Old | New | Source supporting the new value | Ours, D | Risk at bring-up |
+|---|---|---|---|---|---|---|
+| DRAFT B14 | Whole feed, UW1.2 to R10 and R10 to ANT1 (`tools/test_orientation_6l.py`) | 20.51 mm, first part only | **41 mm for both parts together, 1.0 dB** | AMPAK AP6212 v2.3, antenna reference: "Small antennas with 0~2 dBi peak gain". ANT1 has 1.0 dBi typical (Johanson 2450AT07A0100001T rev 4.1 p1), so 1.0 dB may be lost before it is under 0 dBi. 0.0241 dB/mm in the worst case, 0.0205 nominal: `tools/rescope/feed_loss.py`, with Df 0.019 of 1080 prepreg (Nan Ya NP-155 sheet, July 2022, p6) | 20.80 mm to R10 on `d68_1_e71`: 0.43 dB nominal, 0.50 dB at worst | Range. 0.3 mm more than the old layout is 0.007 dB |
+
+Neither sheet gives a figure for the loss of the feed itself: the 1.0 dB is our conclusion from the two gains, and 1.0 dBi is typical, not a minimum. Mismatch at the antenna comes on top, for any length. The laminate sheet is for the FTL, FR and FB types; JLCPCB names NP-155F.
+
 **Not drafts, but corrections:**
 - **Feedback inputs of U2** (`tools/rescope/sense.py`): the demand for a short track from pins 1, 16 and 4 to the inductors is gone. Guide s2.11 warns of that place. New errors: open, wrong net, two joints, a joint nearer to the inductor than to a capacitor. A joint that is not at the load is a note with the voltage budgets that hold it. **D: U2.4 fails**, it sits in the pour of LP3.2, 0.68 mm from the inductor and 2.85 mm from CP15. U2.1 and U2.16 pass as notes.
 - **100 nF at VCC_PLL, U1.D12** (`control_paths.py`): CS13 within 3 mm. The guide (s1.4.1) says at the pin, the 3 mm are ours as for the others. `base_d24` 2.34 mm, passes.
