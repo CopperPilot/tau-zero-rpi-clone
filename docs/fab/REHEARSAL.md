@@ -99,4 +99,6 @@ None of the runs was a refusal by JLCPCB: it is their automatic screen. On the K
 | R8.12 | `python tools/rescope/branch_rows.py` | prints waiver rows C1 to C6 with the board's values, or says what is over |
 | R2.04, R8.13, R8.14, R8.15 | full run on the release commit | - |
 
+Drafts of the checklist reviews (R8.07), unsigned: `rea/reviews/*.md`, written by `python tools/review_drafts.py CPL.csv`. Run it again on the final board.
+
 Written evidence that `release.py` cannot prove itself (R3.01, R4.04, R4.05, R4.08, R4.10, R5.02, R5.03, R5.06, R5.07, R7.01 to R7.04) is open in its list and has to be checked by hand.
