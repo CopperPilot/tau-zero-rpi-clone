@@ -165,3 +165,21 @@ def test_the_result_in_the_tables_is_marked_and_is_no_pass():
 def test_a_fan_takes_more_heat_than_still_air():
     """0.664 Re^1/2 Pr^1/3 for 2 m/s along 65 mm at 55 C: 21.5 W/(m2 K), natural convection gives 5 to 11."""
     assert field.wind(2., 25, 65) * 1e6 == pytest.approx(21.5, abs=.2) and field.wind(2., 25, 65) > field.convection(60, 25, 10, "up")
+
+
+@pytest.mark.parametrize("cell", [.5, 1.])
+@pytest.mark.parametrize("shift", [0., .3, .6])
+def test_a_part_smaller_than_a_cell_keeps_its_top(cell, shift):
+    """U4 is 1.0 x 0.6 mm. On the rehearsal board no centre of a 1 mm cell lay under it: top area 0, division by zero."""
+    grid = plain(20, 20, cell=cell)
+    box = 8.02 + shift, 8.02 + shift, 9.03 + shift, 8.63 + shift
+    f = field.Field(grid, {"U4": ("F", [(grid.at(8.5 + shift, 8.3 + shift), 1.)], box, )}, MIDDLE)
+    assert f.top["U4"][0] == pytest.approx(1.01 * .61)
+    assert f.open["F"].sum() == pytest.approx(400 - 1.01 * .61) and f.open["B"].sum() == pytest.approx(400)
+    assert np.isfinite(f.steady({"U4": .1}, 25)[f.live]).all()
+
+
+def test_a_part_that_is_not_over_the_board_is_an_error():
+    grid = plain(20, 20)
+    with pytest.raises(ValueError, match="U4 does not lie on the board"):
+        field.Field(grid, {"U4": ("F", [(grid.at(20, 20), 1.)], (20.5, 20.5, 21.5, 21.))}, MIDDLE)
