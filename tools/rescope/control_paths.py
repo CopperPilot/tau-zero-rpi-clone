@@ -4,7 +4,7 @@ from collections import Counter
 from hashlib import sha256
 from itertools import permutations
 import json
-from math import dist
+from math import dist, log
 from pathlib import Path
 
 from rea_hardware import rail_islands, route_paths, routing
@@ -22,7 +22,7 @@ CONTACTS = {
     "U10.1": ["U10.2", "U1.D18", "U1.H17", "U1.H20", "C56.1", "C57.1", "R55.1"],
     "U1.K14": ["U1.K15", "RD5.2", "R49.2", "R56.2", "DP40.6", "D2.1", "CC5.2", "CC6.2", "C3.2", "RH15.2",
                "R19.1", "ED9.3", "ED9.8", "J1.8", "J1.13", "J1.22", "CE1.2", "C44.2", "SW1.2", "SW2.2",
-               "CS16.2", "CS17.2", "CS18.2", "CS19.2", "TP10.1", "TP11.1", "TP12.1", "TP16.1"],
+               "CS16.2", "CS17.2", "CS18.2", "CS19.2", "CS20.2", "TP10.1", "TP11.1", "TP12.1", "TP16.1"],
     "DP40.2": ["C3.1"],
     "U8.6": ["U9.B1", "U9.A1"],
     "U9.B2": ["J1.1", "J1.12", "J1.23", "C52.1", "DP40.2", "DP40.4", "C3.1"],
@@ -37,6 +37,8 @@ CONTACTS = {
     "DP40.8": ["TP14.1"],
     "DP40.10": ["TP15.1"],
     "UD1.M8": ["TP9.1"],
+    # 1 nF at KEYADC, H616 guide s1.3.2. It gives no distance and the part works at a few kHz: only the joint is checked. Its leg counts in the 95 mm of the net
+    "U1.L18": ["CS20.1"],
     "U1.K3": ["ED10.2"],
     "TF1.9": ["U1.K2", "ED10.4", "RC3.2"],
 }
@@ -133,6 +135,21 @@ ROUTES = [
 FEEDS = [("U1.D7", "R6.1"), ("R38.1", "U61.3"), ("RS7.1", "RP7.1"), ("RS9.1", "U1.E18"), ("RS9.1", "U2.12")]
 # Largest capacitance of all copper on a net, in pF: what the source allows on the line less the pins on it. BRANCHES.md has the sums.
 PF_PER_MM, PF_PER_VIA = .2, .5  # upper values for this stackup: 0.12 to 0.16 pF/mm at 50 to 37 ohm, 0.3 to 0.4 pF for a 0.3 mm via
+
+
+def lradc_pf(ohm=47e3, settle_s=.5e-3, bits=6, part_lsb=.25, filter_pf=1100., accessory_pf=100., pins_pf=5.8):
+    """Copper on LRADC, so that a key step settles to a quarter LSB within one 2 kHz clock (H616 data sheet table 5-6: 6 bits, 2 kHz).
+
+    47 kOhm is our assumption for the ladder on the accessory board: no maker publishes one, ours has none. The guide (V1.0 s1.3) puts 1 nF at the pin, 10 % more here.
+    100 pF for the cable and the accessory are assumed, 5.8 pF are U1 (table 5-3) and one line of ED17 (0.8 pF at most, RCLAMP0524P p2)."""
+    return settle_s / (ohm * log(2 ** bits / part_lsb)) * 1e12 - filter_pf - accessory_pf - pins_pf
+
+
+# 200 pF for the whole device (HDMI 1.3a, CEC line capacitance), less D17 (B5819WS, at most 120 pF at 4 V, sheet p1), one line of ED7 (at most 0.8), U1 (5)
+# and the contact of HDMI1 (2, assumed). D17 has more at a lower voltage, but 27 kOhm in series: at 100 kHz it then loads the line like 30 pF at most.
+# That holds at 100 kHz only. At a slow edge all of D17 counts.
+CEC_PF = 200. - 120. - .8 - 5. - 2.
+TOGETHER = {"U1.G17": ["RH6.2"]}  # the other side of a series resistor that counts to the same device
 NET_PF = {
     **dict.fromkeys(["U1.K3", "U1.J3", "U1.J2", "U1.L3", "U1.L2", "RS4.1"], 24.),                            # SD card
     **dict.fromkeys(["U1.B5", "U1.B7", "U1.C5", "U1.C6", "U1.C7", "R33.1"], 30.),                            # SDIO
@@ -141,7 +158,7 @@ NET_PF = {
     # Header and J1, named by the contact, so a change of the U1 ball keeps the limit
     **dict.fromkeys([f"DP40.{n}" for n in (3, 5, 7, 8, 10, 11, 12, 13, 15, 16, 18, 19, 21, 22, 23, 24, 26, 27, 28, 29, 31, 32, 33, 35, 36, 37, 38, 40)], 15.),
     **dict.fromkeys(["J1.15", "J1.16", "J1.17", "U1.D16", "U1.D15"], 15.),
-    **dict.fromkeys(["U1.C18", "U1.B18"], 146.), "U1.F19": 100., "U1.G17": 200.,                             # PMIC I2C, DDC behind Q4, CEC
+    **dict.fromkeys(["U1.C18", "U1.B18"], 146.), "U1.F19": 100., "U1.G17": CEC_PF, "U1.L18": lradc_pf(),      # PMIC I2C, DDC behind Q4, CEC, LRADC
 }
 # Nets with a clock beside them. All their track together, stubs included, stays within STORAGE_MM
 CLOCKED = {"U1.K3", "U1.J3", "U1.J2", "U1.L3", "U1.L2", "RS4.1", "U1.B5", "U1.B7", "U1.C5", "U1.C6", "U1.C7", "R33.1", "U1.B1", "U1.C1", "U1.D1", "U1.D2"}
@@ -174,7 +191,8 @@ def capacitance(copper, pins):
     rows = {}
     for pin, limit in NET_PF.items():
         net = pins[pin]
-        pf = PF_PER_MM * track_mm(copper, net) + PF_PER_VIA * sum(v.net == net for v in copper.vias)
+        nets = {net, *(pins[p] for p in TOGETHER.get(pin, ()))}
+        pf = sum(PF_PER_MM * track_mm(copper, n) + PF_PER_VIA * sum(v.net == n for v in copper.vias) for n in nets)
         rows[pin] = dict(net=net, pf=round(pf, 2), max_pf=limit, passed=pf <= limit)
     return rows
 
@@ -242,7 +260,7 @@ def inspect(path=BOARD):
         if pins.get(pin) != expected:
             raise ValueError(f"Unexpected status LED net at {pin}, expected {expected}")
     for net, expected in {
-        "LRADC": {"U1.L18", "ED17.2", "J1.14"},
+        "LRADC": {"U1.L18", "ED17.2", "J1.14", "CS20.1"},
         "EF_EN": {"U6.1", "RE1.1"},
         "PWM1_PI11": {"U1.K4", "DP40.7"},
         "AP_RESET_N": {"U2.13", "RS1.2"},
@@ -263,6 +281,7 @@ def inspect(path=BOARD):
     if wrong := crossed(pins):
         raise ValueError(f"{len(wrong)} pairs on two nets. " + ". ".join(wrong.values()))
     pairs = [(a, b) for a, ends in CONTACTS.items() for b in ends] + FEEDS
+    placed = near(copper.pads)
     lengths = {}
     for start, end, limit in ROUTES:
         pairs.append((start, end))
@@ -298,12 +317,11 @@ def inspect(path=BOARD):
     report = rail_islands.check_refill(path, required=pairs)
     complete = (report["stable"] and len(report["connections"]) == len(pairs)
                 and all(row["connected"] for row in report["connections"]))
-    placed = near(copper.pads)
     loads, totals, match, clocks = capacitance(copper, pins), track_totals(copper, pins), matched(lengths), clock_totals(lengths)
     failures = [f"{' to '.join(row['pads'])} on {pins[row['pads'][0]]} is not connected" for row in report["connections"] if not row["connected"]]
     failures += [f"{name} on {pins[name.split('-')[0]]}: " + (f"length {row['mm']:.2f} mm, at most {row['max_mm']:g}" if row.get("mm") else row.get("error", "no path"))
                  for name, row in lengths.items() if not row["passed"]]
-    failures += [f"{what}: capacitor over {NEAR_MM:g} mm away" for what, row in placed.items() if not row["passed"]]
+    failures += [f"{what}: capacitor over {row['max_mm']:g} mm away" for what, row in placed.items() if not row["passed"]]
     failures += [f"copper of {row['net']} {row['pf']} pF, at most {row['max_pf']:g}" for row in loads.values() if not row["passed"]]
     failures += [f"all track of {net} {row['mm']:.2f} mm, at most {row['max_mm']:g}" for net, row in totals.items() if not row["passed"]]
     failures += [f"{row['port']} {leg}: " + ("not measured against the clock" if row["off_mm"] is None else f"{row['off_mm']:+.2f} mm off the clock, at most {row['max_mm']:g}")
