@@ -5,7 +5,7 @@ Until 29 December 2026 `tools/rescope/control_paths.py` held 109 lengths of the 
 
 What did not change: both ends of every branch must be joined on refilled copper, all named contacts too, and the paths still end on the front face at the header.
 What is new: **the capacitance of all copper on a net**, stubs included. The old check looked at each branch alone.
-New after the review of 29 December: **all track of a net together** has a limit as well (`track_totals`): 50.8 mm on a clocked net, the leg's own limit on a net with two contacts, 95 mm on the rest, 120 mm on LRADC once CS20 stands at the ball. The review put stubs of 60, 100 and 300 mm on five nets and the capacitance found none of them; they are tests now. **A stub inside the 95 mm is not found:** 60 mm more on PWRON make 90 mm and pass. These nets are slow, so it does no harm there. New too: SDIO and SD lines against their clock, and 15 legs of header and J1 signals that no list had (`unlisted` finds the next one).
+New after the review of 29 December: **all track of a net together** has a limit as well (`track_totals`): 50.8 mm on a clocked net, the leg's own limit on a net with two contacts and 95 mm on the rest. The review put stubs of 60, 100 and 300 mm on five nets and the capacitance found none of them; they are tests now. **A stub inside the 95 mm is not found:** 60 mm more on PWRON make 90 mm and pass. These nets are slow, so it does no harm there. New too: SDIO and SD lines against their clock, and 15 legs of header and J1 signals that no list had (`unlisted` finds the next one).
 **Not checked, now or before: the order of the contacts on a net.** The tool holds the distance of a clamp, capacitor or resistor to its pin. That the line runs through it and not past it is looked at by hand.
 
 Measured on D `d1/work/e76` (1a3bc3a2, 1 net of these open, with the pin swap of fab/pinswap: its header legs start at the ball the swap gives the same contact) and M `m1/work/r16a` (19 open, no pin swap). Bold = over the new limit. The final board has to be measured again before a row counts.
@@ -31,7 +31,7 @@ Measured on D `d1/work/e76` (1a3bc3a2, 1 net of these open, with the pin swap of
 
 - Copper counts 0.2 pF per mm and 0.5 pF per via. Both are upper values: this stackup gives 0.12 to 0.16 pF/mm at 50 to 37 ohm and 0.3 to 0.4 pF for a 0.3 mm via.
 - **95 mm** is our own cap and no requirement of a source. It is 65 + 30 mm, two sides of the board, and stops a detour where the sources would allow far more (30 pF is 150 mm).
-- **120 mm** for LRADC is our own choice as well (`QUIET_MM`), only against a detour, and **only with CS20 (1 nF) at most 5 mm from U1.L18**. Without it the 95 mm hold (`guard_mm`). HCEC keeps the 95 mm. Under it are 24 pF of copper. If a quarter of that, an estimate, couples to one 3.3 V edge, the guide's 1 nF at U1.L18 leaves 1 LSB (21 mV). **Without the 1 nF a source of high resistance sees far more, at any length:** the 5 mm are our own choice too.
+- **LRADC and HCEC** keep the 95 mm like the rest. The guide draws 1 nF at KEYADC (CS20) and gives no distance. **10 mm of copper from U1.L18 to CS20 is our own aim, from no source** (`CS20_MM`). It is measured along the track, not in a straight line: on D's board g1_p4 that is 8.04 mm for 3.33 mm. There U1.L18 to ED17.2 is 100.2 mm and to J1.14 95.5 mm: both over the 95 mm, for the layout to cure.
 - **50.8 mm** for SPI, SD and SDIO is our own cap too (2000 mil). What supports it is timing. H616 data sheet 1.0 s5.9.2.1, table 5-11, p42: clock track, data track and output delay of the card or radio together at most 20 ns at 50 MHz. The device takes 14 ns, 6 ns are left. 50.8 mm out, 50.8 mm back and 7.6 mm to the resistor take 0.8 ns. SPI: 6 ns of the flash and 0.7 ns of track stay under 12.5 ns.
 - Reference board (Kononenko H616, boots) for PMIC I2C: 36.1 and 33.5 mm, and PC5 and PC6 straps of 10.5 and 15.4 mm. The old limits were 12, 10, 3 and 3.3 mm.
 - **SDIO against its clock:** guide s2.10 asks for 50 mil (1.27 mm), without a clock rate. That stays the aim. The check allows 12.7 mm, the guide's own figure for the card (s2.9, 500 mil) on the same controller: 87 ps, a tenth of the 858 ps of input skew that table 5-11 allows at 50 MHz. The radio asks for 6 ns setup and 2 ns hold. It holds only at 50 MHz and 3.3 V: SDR50 and SDR104 stay off, see below.
@@ -169,8 +169,8 @@ This supports the length of the clock and of the lines, not a wider match than t
 | WL_SDIO_CLK | R33.1 to UW1.17 | 15 | 50.8 | SDIO | 16.0 | 38.7 |
 | Net-(U1B-PG0) | U1.A6 to R33.2 | 3 | 7.62 | CLK | **11.1** | 3.1 |
 | SDC0_CLK | ED10.1 to TF1.5 | 25 | 8 | guide s2.9: clamp at the slot. 8 mm is the widest old value of the data lines | 2.8 | 4.9 |
-| LRADC | U1.L18 to ED17.2 | 39 | 120 | ADC | 103.2 | 61.5 |
-| LRADC | U1.L18 to J1.14 | 49 | 120 | ADC | 96.0 | 60.0 |
+| LRADC | U1.L18 to ED17.2 | 39 | 95 | ADC | **103.2** | 61.5 |
+| LRADC | U1.L18 to J1.14 | 49 | 95 | ADC | **96.0** | 60.0 |
 | +3V3 | U1.D7 to R6.1 | 3.5 | joined, no length | FEED | joined | joined |
 | +3V3 | R38.1 to U61.3 | 3.8 | joined, no length | FEED | joined | joined |
 | +1V8 | RS7.1 to RP7.1 | 1.2 | joined, no length | FEED | joined | joined |
@@ -294,7 +294,7 @@ Clocked nets, and every other net over its limit on one of the boards. Bold = ov
 | WL_SDIO_CMD | 50.8 | 17.0 | 20.8 |
 | WL_SDIO_CLK | 50.8 | 14.4 | 35.7 |
 | Net-(U1B-PG0) | 7.62 | **9.6** | 1.3 |
-| LRADC | 120 | 97.5 | 56.8 |
+| LRADC | 95 | **97.5** | 56.8 |
 | EF_EN | 9 | **13.1** | 7.5 |
 
 ## Draft rows for WAIVERS.md
@@ -303,7 +303,7 @@ Not accepted. Numbers are given when they are accepted.
 
 | # | Limit | Old | New | Source supporting the new value | Our measured value | Risk at bring-up |
 |---|---|---|---|---|---|---|
-| DRAFT C1 | Static, slow and open-drain branches, keys PAD, HDR, PMIC, DDC, CEC, DC, ADC (`control_paths.OUTLINE_MM`) | 1.5 to 73 mm, lengths of 84fc3205 | **95 mm, our own cap, from no source**, and new: copper on the net at most 15 to 146 pF, LRADC 713 pF (`NET_PF`), all track of a net at most 95 mm. LRADC 120 mm (`QUIET_MM`), our choice too, with CS20 at most 5 mm from the ball | The pF of the table "Sources" are the support, not the 95 mm | D: LRADC 103 and 96 mm, within 120 once CS20 is on the board; EF_EN has its own 9 mm. M: UART0_TX 101 and 96 mm, BT_UART_CTS_N 101 and 98 mm, four nets over 15 pF, **fails** | Slow edges. Measure PMIC I2C at 400 kHz first |
+| DRAFT C1 | Static, slow and open-drain branches, keys PAD, HDR, PMIC, DDC, CEC, DC, ADC (`control_paths.OUTLINE_MM`) | 1.5 to 73 mm, lengths of 84fc3205 | **95 mm, our own cap, from no source**, and new: copper on the net at most 15 to 146 pF, LRADC 713 pF (`NET_PF`), all track of a net at most 95 mm. CS20 at most 10 mm of copper from U1.L18, our own aim (`CS20_MM`) | The pF of the table "Sources" are the support, not the 95 mm | D: LRADC 103 and 96 mm, **fails**; EF_EN has its own 9 mm. M: UART0_TX 101 and 96 mm, BT_UART_CTS_N 101 and 98 mm, four nets over 15 pF, **fails** | Slow edges. Measure PMIC I2C at 400 kHz first |
 | DRAFT C2 | Reset branches U1 to RS1, U1 to RS7, RS1 to CS3 | 9, 4.5 and 1 mm | 37.4, 11.1 and 30.8 mm. U2 to RS1 stays 7 mm | Kononenko's H616 board boots with these three lengths | D 22.6, 7.9 and 23.9 mm, pass; U2 to RS1 7.3 mm, **fails**. M 41.0 and 37.3 mm, **fails** | A false reset by noise. The capacitor keeps its 8 mm to U1 |
 | DRAFT C3 | SPI NOR, SD and SDIO branches (`control_paths.STORAGE_MM`) | 1.6 to 47 mm | 50.8 mm, our own cap. **The whole SD clock, U1 to the slot, 35 -> 50.8 mm** (`test_sd_protection_6l.py`). New: all track of the net at most 50.8 mm, 24 to 30 pF | H616 data sheet table 5-11 with the 14 ns of card and radio; W25Q128JV, 6 ns at 30 pF; SD v2.00 table 6-4, CYW43438 table 42 | D at most 44.7 mm of track, clock 45.3 mm, passes. M 75.0 mm, sum 66.2 mm (SDC0_D3), **fails**; clock 32.6 mm | Start SD at 25 MHz |
 | DRAFT C4 | U1 to the series resistor of the SDIO clock (`control_paths.SERIES_MM`) | 3 mm | 7.62 mm | Guide s2.9: 300 mil | D 11.1 mm, **fails**. M 3.1 mm | Ringing on the clock. R33 can be changed |
