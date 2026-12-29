@@ -11,7 +11,8 @@ sleep 3
 
 # Kernel messages go to HDMI (tty0) and to the serial port. The initramfs starts the system on the second partition if there is one,
 # otherwise it gives a shell. Without an initramfs the kernel mounts the second partition itself.
-# 1080p60 (148.5 MHz) on every display: a 4K display would ask for 594 MHz, for which the HDMI lines of this board are not checked.
+# 1080p60 (148.5 MHz) for the console. The kernel refuses everything above 148.5 MHz (linux/patches/0018), whoever asks. To try 2160p30 add
+# sun8i_drm_hdmi.max_clock=297000 here: the HDMI lines of this board are designed for 1080p60 only.
 setenv bootargs "console=tty0 console=ttyS0,115200 earlycon video=HDMI-A-1:1920x1080@60"
 
 # SD card is mmc 0. Kernel and device tree sit on the boot partition.

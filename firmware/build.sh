@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Tau Zero boot image build: TF-A BL31 (sun50i_h616) + mainline U-Boot (our defconfig, dts and refresh patch)
+# Tau Zero boot image build: TF-A BL31 (sun50i_h616) + mainline U-Boot (our defconfig, dts and DRAM patches)
 # + Linux v7.4 with the H616 HDMI patches + a small bring-up root filesystem with the radio files
 # + boot.scr + SD image. Needs no root and installs nothing system-wide.
 #
@@ -9,6 +9,8 @@
 # Environment:
 #   TAU_BUILD_DIR  where sources/toolchain/objects go (default: <firmware>/../build, never committed)
 #   TAU_SCH        schematic for check_pins.py (default: <firmware>/../hardware/tau-zero-rpi-clone.kicad_sch)
+#   DRAM           480-cl8 (default) | 648-cl9 | 648-cl13: clock and latencies of the DRAM, see BRINGUP.md section 5. 648-cl13 is outside
+#                  the data sheet of the DRAM: the checks refuse it, so it also needs SKIP_PIN_CHECK=1. For finding faults only
 #   SKIP_PIN_CHECK=1  skip check_pins.py (the build then says so; not for releases)
 #   RADIO_EXTRA_DIR  extra files for /lib/firmware, for example your own brcm/BCM43430A0.hcd (see radio/files.txt)
 #   JOBS           parallel jobs (default: nproc)
@@ -143,7 +145,15 @@ for p in "$FW"/u-boot/patches/*.patch; do
     ( cd "$UB_SRC" && GIT_CEILING_DIRECTORIES=$BUILD/obj git apply "$p" ) || die "patch $p does not apply"
     echo "applied $(basename "$p")"
 done
-cp "$FW/u-boot/configs/tau-zero_defconfig" "$UB_SRC/configs/"
+DEFCONFIG=$UB_SRC/configs/tau-zero_defconfig
+cp "$FW/u-boot/configs/tau-zero_defconfig" "$DEFCONFIG"
+case "${DRAM:=480-cl8}" in
+    480-cl8) ;;
+    648-cl9) sed -i 's/^CONFIG_DRAM_CLK=480$/CONFIG_DRAM_CLK=648/; s/^CONFIG_SUNXI_DRAM_H616_DDR3_CL8=y$/CONFIG_DRAM_SUNXI_TPR2=0x100/' "$DEFCONFIG";;
+    648-cl13) sed -i 's/^CONFIG_DRAM_CLK=480$/CONFIG_DRAM_CLK=648/; /^CONFIG_SUNXI_DRAM_H616_DDR3_CL8=y$/d' "$DEFCONFIG";;
+    *) die "DRAM=$DRAM is not known";;
+esac
+echo "DRAM setting $DRAM$([ "$DRAM" = 480-cl8 ] || echo ": NOT the setting of the recorded image")"
 cp "$FW/u-boot/dts/sun50i-h616-tau-zero.dts" "$UB_SRC/dts/upstream/src/arm64/allwinner/"
 DRAM_TIMING=arch/arm/mach-sunxi/dram_timings/h616_ddr3_1333.c
 grep -q 'ns_to_t(3900)' "$UB_SRC/$DRAM_TIMING" || die "the U-Boot patches had no effect"
@@ -156,7 +166,7 @@ missing=0
 while IFS= read -r line; do
     case "$line" in ''|'#'*) continue;; esac
     grep -qxF "$line" "$UB_OBJ/.config" || { echo "defconfig symbol dropped by Kconfig: $line"; missing=1; }
-done < "$FW/u-boot/configs/tau-zero_defconfig"
+done < "$DEFCONFIG"
 [ "$missing" = 0 ] || die "defconfig not fully honoured"
 
 "${UBMAKE[@]}" -j"$JOBS" all
@@ -203,7 +213,7 @@ else
     "$PYTHON" "$FW/check_pins.py" --sch "$TAU_SCH" --dtc "$DTC" \
         --axp-spl "$UB_SRC/drivers/power/axp_spl.c" \
         --dtb "$OUT/sun50i-h616-tau-zero.uboot.dtb" --linux-dtb "$OUT/sun50i-h616-tau-zero.linux.dtb" \
-        --defconfig "$FW/u-boot/configs/tau-zero_defconfig" --dot-config "$UB_OBJ/.config" \
+        --defconfig "$DEFCONFIG" --dot-config "$UB_OBJ/.config" \
         --pinctrl "$SRC/linux/drivers/pinctrl/sunxi/pinctrl-sun50i-h616.c" \
         --pinctrl "$SRC/linux/drivers/pinctrl/sunxi/pinctrl-sun50i-h616-r.c" \
         --reference-ddr "$FW/data/ref_h616_ddr3_map.csv" \

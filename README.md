@@ -11,7 +11,7 @@ Values marked **TBF** depend on the final layout. They are *to be filled from th
 |---|---|
 | Board | 65 × 30 mm, 6 copper layers, through vias only, JLCPCB stackup JLC06161H-1080A, nominal 1.6 mm, parts on both sides |
 | SoC | Allwinner H616, four Cortex-A53 cores. The device tree limits the clock to 1008 MHz |
-| Memory | 512 MB DDR3L, 16 bits wide: one Samsung K4B4G1646E-BYMA (4 Gbit, 256M × 16). Design clock 648 MHz (DDR3-1296). Timing on the final copper: TBF |
+| Memory | 512 MB DDR3L, 16 bits wide: one Samsung K4B4G1646E-BYMA (4 Gbit, 256M × 16). Designed for 480 MHz (DDR3-960); calculated, assuming slow output edges of the H616, which are unpublished. Timing on the final copper: TBF |
 | Power | USB-C input with an input eFuse, X-Powers AXP313A PMIC, SY8089 buck for 3.3 V, TPS63802 buck-boost for the regulated 5 V of the ports |
 | Wireless | AMPAK AP6212 module: Wi-Fi 802.11 b/g/n, 2.4 GHz only, and Bluetooth 4.1. Chip antenna on the board, no antenna connector. Radio range and tuning: TBF, then measured |
 | Display | Mini-HDMI. U-Boot shows nothing on it. Linux needs patches that are in our image, never run on this board, see [Software](#software) |
@@ -172,7 +172,7 @@ software overlays do not apply. All signals are 3.3 V, none tolerates 5 V.
 [`firmware/`](firmware/) builds a boot image from pinned sources: Trusted Firmware-A, mainline U-Boot, Linux v7.4 and a device tree for this board. It starts a small bring-up system, not a Linux distribution. Built twice with identical files ([build record](firmware/logs/BUILD-RECORD.md)).
 
 - The image has never been started on hardware. Memory settings, PMIC voltages and the expected boot log come from data sheets and source code.
-- **HDMI:** the kernel carries 17 display patches for the H616, because Linux v7.4 has no driver for it ([list](firmware/linux/patches/series)). They build. Nobody has seen a picture from this board. U-Boot has no display driver: the screen stays dark until Linux starts. No sound over HDMI.
+- **HDMI:** the kernel carries 17 display patches for the H616, because Linux v7.4 has no driver for it, and one of ours that allows at most 148.5 MHz pixel clock, so 1080p60 ([list](firmware/linux/patches/series)). They build. Nobody has seen a picture from this board. U-Boot has no display driver: the screen stays dark until Linux starts. No sound over HDMI.
 - **Wi-Fi and Bluetooth** have their drivers (`brcmfmac`, `hci_uart`) in the kernel. The build downloads the Wi-Fi files ([sources](firmware/radio/files.txt)), they are not in this repository. There is no Bluetooth patch file with a clear licence, so Bluetooth starts without one. Bluetooth is wired over UART, and music (A2DP) goes over it. The hardware path for voice calls (SCO over PCM) is not wired. Voice over the UART (HCI) is unproven.
 - The GPU is switched off in the device tree until the current of its supply has been measured.
 - The bring-up system opens a root shell without a password on the UART and on HDMI. Do not connect such a card to a network.
