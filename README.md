@@ -40,7 +40,7 @@ voltage. Use a short cable with thick conductors. The board cannot tell a weak s
 
 **Do not use HATs or accessories that feed 5 V into the board** (UPS, battery, PoE, powered hubs without back-feed protection). They do not start the board, and they push current into its USB and HDMI supply. Above 6 V parts can be damaged.
 
-**Never plug a cable, a HAT or an accessory into J1 or the header while the board has power.** The current limiter is too slow for that, and USB and HDMI lose their 5 V. Switch the board off first.
+**Never plug a cable, a HAT or an accessory into J1 or the header while the board has power.** The current limiter is too slow for that, and USB and HDMI lose their 5 V. **Shut Linux down, then pull the power plug at TYPEC1.** `poweroff` alone is not enough: the board may start again by itself a moment later.
 
 ### Accessory budget
 

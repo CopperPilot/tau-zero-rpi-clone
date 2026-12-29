@@ -8,7 +8,7 @@ Schematic of 28 Dec 2026, branch fab/sch-values: with U8, U9, C53, C54, the AVCC
 | **D** | Both sides are data sheet numbers |
 | **C** | Our side is calculated from data sheet numbers and the schematic |
 | **A** | Our side rests on an assumed number, named in the row |
-| **P** | A shipping board does the same. Supports a decision, does not pass a row |
+| **P** | A shipping board does the same. Supports a decision, does not pass a row. |
 
 PASS = covered by D or C. "PASS if" = the same, under the condition named. FAIL = outside a published number. OPEN = no published number, or only P or A. An OPEN row is not passed. **R9, first board** (section 8) = only a real board can close the row. The owner moved it behind the order on 28 Dec, it has a step with a limit in BRINGUP.md, and it does not block R1 to R8. It is not a PASS.
 
@@ -40,6 +40,9 @@ PASS = covered by D or C. "PASS if" = the same, under the condition named. FAIL 
 | R1 | Orange Pi Zero 2W schematic (**H618**, AXP313A). Not an H616 board: it supports a choice, but is no precedent for an H616 limit, https://file1.elecfans.com/web2/M00/02/5E/wKgZoma7IIKAQdBFAAjYLi5kaM4604.pdf |
 | R2 | MangoPi MQ-Quad schematic (H616, DDR3, AXP313A), https://widora.cn/_media/mq-quad-sch-v1p2.pdf |
 | R3 | Yuzuki Chameleon schematic (H616, DDR3, AXP313A), https://cdn.hackaday.io/files/1871668007710144/SCH_Schematic1_2022-08-21.pdf |
+| R4 | BIGTREETECH CB1 V2.2 schematic (**H616**, DDR3, AXP313A), dated 12 Aug 2022, https://github.com/bigtreetech/CB1/blob/master/Hardware/BIGTREETECH_CB1_V22_220812_SCH.pdf (sha256 faf2ea99...b44ef) |
+| R4M | Its maker's user manual, covers V2.1 and V2.2, https://github.com/bigtreetech/CB1/blob/master/BIGTREETECH%20CB1%20User%20Manual.pdf (sha256 5a87ccac...d3835) |
+| R1M | User manual v1.1 of the Orange Pi Zero 2W by its maker, Shenzhen Xunlong, 331 pages. Read in a mirror copy, https://www.nikom.biz/pic_info/A704017/OrangePi_Zero2w_H618_User-Manual_v1.1.pdf (sha256 212a5d40...db58) |
 
 LCSC part data sheets (inductors, crystals, ESD parts) are at `https://www.lcsc.com/datasheet/<C-number>.pdf`.
 **Correction:** some documents here used +/-1.5 % for the AXP313A outputs. That number is from the preliminary v0.1. The released v1.0 (p10-12) gives +/-3 % above 1 V and +/-30 mV below 1 V for every output, and these tables use it.
@@ -124,22 +127,61 @@ Requirements: H p55, figure 5-42. No rule for power-off (H p56).
 
 | Check | Netlist | Requirement (source) | Ours | Basis | Result |
 |---|---|---|---|---|---|
-| VCC_IO together with VCC_PLL | U2.12, U2.15 | "Start to ramp up at the same time to avoid the electric leakage between 1.8 V and 3.3 V" (H p55, G p10). **No tolerance is given** | Same PMIC, 3 start steps 2, 4, 16 or 32 ms apart (X p18): 0 to 64 ms apart, either one first. Leakage outside the SoC while VCC_IO is on alone, all pull-ups into the 1.8 V domain of HDMI: 2 x 0.34 + 0.13 = at most 0.81 mA. No other part joins the two rails. Inside the SoC it is not published | P | **OPEN, moved to R9 by the owner on 29 Dec**: BRINGUP.md 11.2, section 8 row 19. A waiver "at most 64 ms" was refused on 29 Dec, no source supports the number. R2 has it further apart: its VCC_IO comes from a buck on the 5 V input, not from the PMIC |
-| VCC_DRAM not before VDD18_DRAM | U2.4, U2.15 | T4 >= 0 (H p55) | as above | - | **OPEN** |
-| VDD_SYS after VCC_PLL | U2.16, U2.15 | T1 >= 8 ms, "recommended" (H p55) | as above. Two steps of at most 32 ms can give it | - | **OPEN** |
-| RESET after all rails | U2.13 -> RS1 -> U1.A16, CS3 100 nF | T2 >= 8 ms (H p55) | PWROK follows the last output by 8 or 32 ms, a factory option (X p15, figure 6-2), without a tolerance. CS3 with RS7 10k adds about 1.2 ms up to 0.7 x 1.8 V | P | **OPEN**: 1.2 ms of margin with the 8 ms option. CS3 is 100 nF as in R2 and R3 since 28 Dec. Not more: the PMIC watches this line while it starts, and for how long is not published |
-| AVCC, order | U10.4 on +1V8, U10.6 on +5V | In the first group, with VCC_PLL, before VDD_SYS. The next step may start only when it is inside 90 to 110 % (H p55, figure 5-42). T2 >= 8 ms before RESET | About 1.2 ms after +1V8, calculated from typical values: U10 turns on where EN passes about 0.85 V (1.2 V at most, V p6), is at 90 % 1.0 ms and settled 1.2 ms later (V figure 7-21, 3.3 V version; soft start 0.5 ms typical, p1). It cannot come before +1V8. T1 of at least 8 ms would cover it | P | **OPEN**: the PMIC steps are not published, and V gives no longest start time. PWROK does not watch AVCC. Scope +1V8_AVCC (C57) with +1V8, +0V9_VDD_SYS and RESET. Until 28 Dec the input was +3V3: about 2 ms after VCC_IO |
-| AVCC off while the PMIC is off | U10.4, R56 100k to GND | EN at most 0.4 V; EN has a pull-up of 400 nA typical, no maximum (V p6) | 0.04 V typical, 0.055 V at the highest curve of figure 7-30. 0.4 V is reached at 3.8 uA | P | PASS by calculation, 7 to 10 times the typical current. Current from a display into VCC_HDMI (on +1V8) is not known: measure, BRINGUP.md step 6b |
+| VCC_IO together with VCC_PLL | U2.12, U2.15 | "Start to ramp up at the same time to avoid the electric leakage between 1.8 V and 3.3 V" (H p55, G p10). **No tolerance is given** | Same PMIC, 3 start steps 2, 4, 16 or 32 ms apart (X p18): 0 to 64 ms apart, either one first. Leakage outside the SoC while VCC_IO is on alone, all pull-ups into the 1.8 V domain of HDMI: 2 x 0.34 + 0.13 = at most 0.81 mA. No other part joins the two rails. Inside the SoC it is not published | P | **OPEN, moved to R9 by the owner on 29 Dec**: R9.03, BRINGUP.md 11.2, section 8 row 19. A waiver "at most 64 ms" was refused on 29 Dec, no source supports the number. R2 has it further apart: its VCC_IO comes from a buck on the 5 V input, not from the PMIC |
+| VCC_DRAM not before VDD18_DRAM | U2.4, U2.15 | T4 >= 0 (H p55) | as above | - | **OPEN**: R9.03, BRINGUP.md 11.2 |
+| VDD_SYS after VCC_PLL | U2.16, U2.15 | T1 >= 8 ms, "recommended" (H p55) | as above. Two steps of at most 32 ms can give it | - | **OPEN**: R9.03, BRINGUP.md 11.2 |
+| RESET after all rails | U2.13 -> RS1 -> U1.A16, CS3 100 nF | T2 >= 8 ms (H p55) | PWROK follows the last output by 8 or 32 ms, a factory option (X p15, figure 6-2), without a tolerance. CS3 with RS7 10k adds about 1.2 ms up to 0.7 x 1.8 V | P | **OPEN**: R9.11, BRINGUP.md 11.10. 1.2 ms of margin with the 8 ms option. CS3 is 100 nF as in R2 and R3 since 28 Dec. Not more: the PMIC watches this line while it starts, and for how long is not published |
+| AVCC, order | U10.4 on +1V8, U10.6 on +5V | In the first group, with VCC_PLL, before VDD_SYS. The next step may start only when it is inside 90 to 110 % (H p55, figure 5-42). T2 >= 8 ms before RESET | About 1.2 ms after +1V8, calculated from typical values: U10 turns on where EN passes about 0.85 V (1.2 V at most, V p6), is at 90 % 1.0 ms and settled 1.2 ms later (V figure 7-21, 3.3 V version; soft start 0.5 ms typical, p1). It cannot come before +1V8. T1 of at least 8 ms would cover it | P | **OPEN**: R9.11, BRINGUP.md 11.10. The PMIC steps are not published, and V gives no longest start time. PWROK does not watch AVCC. Scope +1V8_AVCC (C57) with +1V8, +0V9_VDD_SYS and RESET. Until 28 Dec the input was +3V3: about 2 ms after VCC_IO |
+| AVCC off while the PMIC is off | U10.4, R56 100k to GND | EN at most 0.4 V; EN has a pull-up of 400 nA typical, no maximum (V p6) | 0.04 V typical, 0.055 V at the highest curve of figure 7-30. 0.4 V is reached at 3.8 uA | P | **OPEN**: only typical values, and a display can break it, see below. BRINGUP.md step 6b, in R9.02. The owner has not moved it to R9, so it blocks R4.08 |
 | 24 MHz clock after RESET | XS1 | T3 >= 4 ms (H p55) | Made inside the SoC ("controlled internally", G p10) | D | PASS |
 | Order of the three rails, precedent | - | - | R1 and R3 connect the same outputs to the same rails with no other sequencing. **R2 does so for all but VCC_IO**, which its SY8008 makes from the 5 V input; its DLDO1 feeds only a capacitor (R2 sheet 3, corrected 29 Dec) | P | Supports, does not pass |
-| Automatic power-on at plug-in | U2.14, CP13, CP14 | VIN rising edge, "can be customised" (X p15) | R3 leaves PWRON open and has no button, so its part starts by itself | P | **OPEN** |
+| Automatic power-on at plug-in | U2.14 PWRON: CP13 1 nF, CP14 100 nF, no pull. U2.11 IRQ: R42 4.7k to VCC_IO, U1.F1 | VIN rising, or IRQ low for 16 ms. Both "can be customised" (X p15) | Ours offers both: +5V rises, and IRQ is low because VCC_IO is still 0 V. Boards with the same PWRON circuit start with the supply, evidence below. Which source our lot has is not published | P | **OPEN**: 20 of 20 plug-ins, R9.03, BRINGUP.md 11.2. The owner has not moved it to R9, so it blocks R4.08 |
+| DDR3L start: supply, RESET, CKE | UD1.B2, UD1.T2 (RD6 to GND), UD1.K9 | JESD79-3, as printed in Winbond W634GU6MB A01 8.2.1: +1V35 from 0.3 V to its minimum (1.283 V) in at most 200 ms; RESET low at least 200 us after that; CKE low 10 ns before RESET rises and 500 us after; clock stable 10 ns or 5 tCK before CKE. tXPR 270 ns (D). The `ddr3-*` steps of `rea/critical.json` | **The supply waits at about 0.9 V until SPL sets 1.36 V**, so the 200 ms include PWROK, the boot ROM and loading SPL. **Calculated below: about 120 to 210 ms from SD, not surely inside.** RESET stays low meanwhile. RESET, CKE and clock are made by the DRAM controller. U-Boot (`dram_sun50i_h616.c`) starts its own sequence, but no register of it is documented. Other boards with this PMIC wait at 0.9 V as well ([DCDC3.md](DCDC3.md), row 1) | P | **OPEN**: supply and RESET in BRINGUP.md 11.2 (R9.03). CKE and clock cannot be probed, only the memory test tells: 11.14 (R9.15). The owner has not moved it to R9, so it blocks R4.08 |
 | RESET held during plug-in | SW1 -> U1.A16, RS1 100R -> U2.13 | The PMIC watches PWROK while it starts (REG1AH bit 5 = 1, X p22) | A held button keeps PWROK low | D | Condition: do not hold SW1 while plugging in |
 | RESET while running | SW1 | PWROK low restarts the PMIC only if REG1AH bit 4 is set, default 0 (X p22) | SoC resets, the rails stay | D | PASS |
 | +3V3 follows VCC_IO | U3.1, R39 10k, R46 100k | EN high 1.5 V (B p4) | 2.91-3.09 V at EN, so on from VCC_IO = 1.65 V | C | PASS |
-| +3V3 in the reset chain | U3 | T2 >= 8 ms after the last rail (H p55) | Not watched by PWROK. Soft start 1.2 ms typical (B p4). How long PWROK waits in our lot is not published (8 or 32 ms, a factory option, X p15) | P | **OPEN**. Measure +3V3 against RESET with the RESET row above |
+| +3V3 in the reset chain | U3 | T2 >= 8 ms after the last rail (H p55) | Not watched by PWROK. Soft start 1.2 ms typical (B p4). How long PWROK waits in our lot is not published (8 or 32 ms, a factory option, X p15) | P | **OPEN**: R9.11, BRINGUP.md 11.10. Measure +3V3 against RESET with the RESET row above |
 | AP6212 enables low at power-up | R15 -> UW1.12, RW21 -> UW1.34 | Low until 2 LPO cycles after 90 % supply (A p18-20) | 100k pull-downs | D | PASS |
 | LPO before Wi-Fi enable | Y3.4 | Starts in 1 s, 3 s over temperature (O p5) | `boot.cmd` waits 3 s before Linux raises the enables | D | PASS. The wait starts only after SPL and U-Boot, so it is longer than 3 s after +3V3 |
 | PMIC IRQ pull-up | R42 | 4.7k (X p26) | 4.7k to VCC_IO | D | PASS |
+
+**Automatic power-on, the evidence.** Schematics read sheet by sheet, 29 Dec.
+
+| Board | PWRON | IRQ | What its maker says |
+|---|---|---|---|
+| **R4, H616** | 100 nF to GND, 1k to a connector pin, no pull (sheet 5) | Test pad only | Pin 92 PWRON: "Power switch (useless)" (R4M PDF p7). "Insert the MicroSD card to the motherboard, and wait for the system to load after power on" (R4M PDF p19). **That it starts by itself is our inference** from the two, the manual does not say it |
+| R1, **H618**, the clearest statement | 100 nF to GND, test pad, connector (sheet 4) | To PC9, as ours, no pull-up seen | "You only need to connect the Type-C power supply" to start the system in the flash (R1M PDF p38). After `poweroff`: "unplug and replug the power supply before it can be turned on" (R1M PDF p251-252) |
+| R2, H616 | Open, no button on the board (sheet 3) | Open | No statement found. N1 ran it, so its part starts from VIN alone: an inference |
+| R3, H616 | Open, no power button (sheet 1) | To the SoC, 0 Ohm | No statement found |
+
+- **Same part?** R1, R2 and R3 print "AXP313A". **R4 prints two names:** AXP313A on sheets 1 and 5, AXP1530A in the block diagram on sheet 3. These are different chips to software: U-Boot (`drivers/power/axp313.c`) knows chip number 0x48 for the AXP1530 and 0x4b for the AXP313A. So it is not certain which one a CB1 carries. LCSC sells C5365290 as "AXP313A", QFN-20, no suffix. X has no table of order codes, and the marking (X p29) shows the name, lot and date, no setting. The sheet calls the start sources, voltages and steps customer options, so more than one factory setting can exist under the same name, and neither the order code nor the marking tells them apart. Whether X-Powers sells such parts to others is not published.
+- **Uncertain:** the setting of our lot. IRQ is not wired as on R4: ours has the 4.7k pull-up X asks for (p26), to a rail that is 0 V before the start. X lists IRQ low only as a way to start, never as a block. Our +5V rises in 5 to 26 ms behind U6, theirs with the plug; X names no slowest edge.
+- **After `poweroff`:** with IRQ low as a start source our board may start again by itself. R1 has IRQ on the same SoC ball and stays off, so its part does not seem to use that source.
+- **If ours does not start:** a short touch of TP13 to GND starts it (key, X p15). BRINGUP.md section 1. A circuit that does this at each plug-in: [DCDC3.md](DCDC3.md#a-start-pulse-on-pwron-on-paper). It cannot be guaranteed from published numbers.
+
+**AVCC off while the PMIC is off: which current breaks it.** EN of U10 may be at most 0.4 V (V p6). With R56 (100k) alone that is 4.0 uA into +1V8, of which the pull-up in EN takes 0.4 uA (typical). **So about 3.6 uA from a display is enough.**
+- **No data sheet settles it.** HDMI lets a source that is off move each TMDS line by 10 mV from the 3.3 V of the display, through 50 Ohm (HDMI 1.3a table 4-15, PDF p59): 0.2 mA per line, 1.6 mA for all eight, over 400 times as much. The H616 sheet does not say where current into its HDMI pins goes when it is off.
+- **What helps, without a number:** the PMIC discharges an output that is off (X p18, no resistance given), and RS7 (10k) pulls +1V8 down too while the PMIC holds PWROK low. With RS7 the limit would be about 40 uA.
+- **A smaller R56 does not settle it either:** 1.6 mA needs 250 Ohm, which would take 7 mA all the time.
+- **If it breaks:** U10 puts 1.8 V on the analog supply while the other rails of U1 are off. H p55 does not allow that order. No source gives the damage.
+
+**DDR3L start: the 200 ms.** From 0.3 V on +1V35, through the wait at about 0.9 V, to 1.283 V when SPL has set 1.36 V.
+
+| Part of the time | ms | Source |
+|---|---|---|
+| +1V35 on until the last rail is on | 0 to 64 | At most two steps of 32 ms, factory option (X p18) |
+| Last rail on until PWROK, plus CS3 with RS7 | 9 to 33 | 8 or 32 ms, factory option (X p15), and 1.2 ms |
+| RESET until the loader runs, SD card, 4 lines | about 100 | **Log of another H616 board, support only:** Orange Pi Zero 2, DDR3, boot0 from the SD card, "[100]HELLO! BOOT0 is starting", ["[137]DRAM_VCC set to 1500 mv"](https://forum.armbian.com/topic/21662-pi-zero-2-first-boot-problem). The numbers are ms of its own counter; that it starts at RESET is assumed |
+| Our SPL (40 KiB) until it writes DCDC3 | about 10 | Estimate: one line of text at 115200 baud is up to 7 ms, the I2C write under 1 ms. Allwinner's boot0 needed 37 ms there |
+| **Sum** | **about 120 to 210** | Without the PMIC's options known. Over 200 ms only near the slowest setting |
+
+- **No upper limit can be given.** Allwinner does not publish the clock of the boot ROM. 40 KiB take 3 ms at 25 MHz on 4 lines, but 820 ms at 400 kHz on one. The start time of the card is not known either. A second H616 log, booted from eMMC, has boot0 at 153 ms and the DRAM supply at 189 ms ([log](https://gist.github.com/heitbaum/c6b266a8e32dd14c8824ef7fcf067207)): the same with our SPL gives 170 to 260 ms. From the SPI flash it was not found.
+- **In FEL or without a bootable medium the time has no end.** The supply then stays at 0.9 V until a loader comes over USB.
+- **Does 0.9 V matter?** The text (Winbond W634GU6MB A01 8.2.1, PDF p12, the wording of JESD79-3) asks for at most 200 ms "between 300 mV to VDD min." and gives no reason and no consequence. A wait at 0.9 V counts as ramp by the words. The other conditions of that step are met or start later: VDD and VDDQ are one net, VREF is half of it, there is no slope back, and the 200 us with RESET low count from **stable** power, so after 1.36 V.
+- **RESET is low the whole time.** The ball U1.U21 is high impedance at reset (H p22) and RD6 (10k) pulls it to GND. RESET is asynchronous (D p8), and the DRAM starts its own set-up only when it rises (Winbond 8.2.1 step 2), long after 1.36 V. That speaks for no harm. **It is an argument, not a statement of a maker.**
+- **The Samsung sheet itself (D) has no power-up sequence and no ramp time.** It only says: VDD and VDDQ within 300 mV of each other, VREF at most 0.6 VDDQ, free up to 300 mV while they are under 500 mV (p10); RESET active low (p8). All met. Its separate document "DDR3 device operation" could not be opened.
+- **Every H616 or H618 board with this PMIC that waits at 0.9 V does the same**, and so do boards with another PMIC whose loader sets the DRAM supply, as in the log above. Support, not proof.
+- **What would settle it:** the capture in BRINGUP.md 11.2, and the memory test 11.14.
 
 ### 2b. Capacitance (R4.07)
 Effective value: Samsung's typical bias curve at the rail voltage. No tolerance, temperature or ageing taken off. Distances to the balls are checked on the layout.
@@ -346,25 +388,27 @@ SoC power that holds a limit: 70 C 0.76 W / 0.32 W (25 / 40 C air), 105 C 1.77 W
 Stays an assumption until R9: SYS current (BRINGUP.md 11.3), power of the DRAM interface and of the rest of the board. The conditions that come out above 105 C at the SoC or 95 C at the DRAM go into the list in README, "Heat".
 
 ### 5e. Narrow power copper
-**OPEN until the routed release board is calculated.** A short neck between wide copper: the voltage V across the neck sets the highest rise over the hotter of its two ends, whatever its shape.
+**OPEN until the routed release board is calculated.** Limit: supply copper at most **10 K** hotter than the board around it. The coordinator's own choice, no source.
 
-- **Formula:** dT = sqrt(T0^2 + V^2 / (4 L)) - T0, with T0 = 358 K (85 C, assumed) and L = 2.44e-8 V^2/K^2. It is Kohlrausch's equation with the law of Wiedemann and Franz: Falcon, Castaing, Creyssels, [arXiv cond-mat/0311453v2](https://arxiv.org/abs/cond-mat/0311453), eq. 3 to 5, which cites Holm, Electric Contacts. Read there, not in Holm. For a small rise it becomes the plain bar with both ends held, I^2 R l / (8 k A).
-- **What it assumes:** steady state, heat made only by the current in the neck, and heat leaving only through its two ends, at T0. The board around it takes more heat away, so the rise over T0 is an upper bound. Not covered: heat from parts or other copper at the neck, and **the warming of the whole board**, so the loss is listed too.
-- **L of copper is lower than the theory**, about 2.23e-8 at 0 C (quoted from Kittel, not checked in the book). The rise is then up to 10 % higher.
-- **Limit: 10 K**, the coordinator's own choice, no source. That is a drop of at most **26.6 mV across one neck**, 25.4 mV with 2.23e-8.
-- IPC-2221 is not used: its curves are for a long track alone, not for a neck between wide copper.
+Layout D, base_d17 (md5 19909486), **an unrouted base, not the release board**. Calculated, not measured.
 
-Layout D, base_d17, not the release board. Current, drop and loss come from the coordinator and were not calculated again here. The last column puts the whole drop into one neck.
+| Rail | Current | Drop, whole rail | Rise if only the ends cooled it | Highest rise, calculated | Where | Heat in the rail |
+|---|---|---|---|---|---|---|
+| +0V9_VDD_SYS | 1.10 A | 13.2 mV | 2.5 K | 1.15 K | In4 at (136.6, 103.5) | 14 mW |
+| +0V9_VDD_CPU | 1.65 A | 39.9 mV | 22.1 K | 3.19 K | In4 at (125.8, 100.1) | 65 mW |
+| +5V | 2.21 A | 41.2 mV | 23.5 K | 12.30 K | In4 at (133.8, 99.8) | 75 mW |
+| TYPEC1_VBUS | 2.21 A | 6.6 mV | 0.6 K | 1.89 K | F at (129.3, 96.0) | 15 mW |
 
-| Rail | Current | Drop | Loss | Rise if one neck had the whole drop |
-|---|---|---|---|---|
-| VDD_SYS | 1.10 A | 13.2 mV | 14 mW | 2.5 K |
-| VDD_CPU | 1.65 A | 39.9 mV | 65 mW | **22.1 K** |
-| +5V | 2.21 A | 41.2 mV | 75 mW | **23.5 K** |
-| TYPEC1_VBUS | 2.21 A | 6.6 mV | 15 mW | 0.6 K |
-
-- **To settle:** the coordinator reports a rise of 0.1 K or less at the neck of every rail. By the formula that needs at most 2.6 mV across the neck, so the drops above cannot be those of the necks. If they belong to the whole rail, both can be right. The drop across each neck itself is missing.
-- **What closes it:** on the refilled release board, for each rail the drop across its worst neck (at most 26.6 mV), the rise and the loss. The losses also go into the 2-D copper model of 5d.
+- **+5V is over the limit: 12.3 K** (10.5 K with 0.3 W/(m K)). The place is the In4 track at U2 from (133.47, 99.25) to the via at (134.05, 99.99): **0.15 mm wide, 0.6 mm long, 0.97 A**, all of it through that one via. At 0.6 mm wide the rail comes to 7.2 K, at 0.8 mm to 6.5 K. **To be widened in the layout.** base_d18 has the same place and value.
+- **How:** `tools/rescope/necks.py` solves the heat on the mesh of the voltage. Each triangle makes the heat of its own current; copper and via barrels conduct it; it leaves through the laminate into the ground copper on the next layer, only where such copper lies opposite. Copper at 85 C, k = 2.23e-8 x 358 K / rho = 369 W/(m K).
+- **Laminate:** JLC06161H-1080A as in the board file: 0.0764 mm between F.Cu and In1 and between In4 and B.Cu, 0.6 mm between In1 and In2 and between In3 and In4, 0.0918 mm between In2 and In3. FR-4 at 0.23 W/(m K) ([TI SNVA419C](https://www.ti.com/lit/an/snva419c/snva419c.pdf) PDF p4), the lower of two values found; [TI SNVA183B](https://www.ti.com/lit/an/snva183b/snva183b.pdf) p8 uses 0.3. JLC gives none for this laminate.
+- **Left out, makes the result too high:** heat through the parts, the air and the laminate sideways, into other nets and into copper two layers away. The contact spots of pads and vias pass no heat to the ground.
+- **Left out, makes the result too low:** the ground copper is taken at the temperature of the board around it (5d), but it is warmer under a hot rail. Own estimate for the 75 mW of +5V in two ground planes: 0.7 K if spread over a radius of 15 mm, 2.4 K if all of it came from 3 mm. The resistivity stays that of 85 C: 0.3 % more heat per K.
+- **Checked** in `tools/test_thermal_6l.py`: a cooled strip with a closed solution, no loss gives back the column "only the ends", a 1 x 25 mm neck beside a denser spot. With half the mesh size the four rails change by at most 1.8 % (+5V 12.4 K).
+- **"Rise if only the ends cooled it"** is the earlier bound: sqrt(T0^2 + V^2 / (4 L)) - T0 with T0 = 358 K and L = 2.44e-8 V^2/K^2, Kohlrausch's equation with the law of Wiedemann and Franz (Falcon, Castaing, Creyssels, [arXiv cond-mat/0311453v2](https://arxiv.org/abs/cond-mat/0311453), eq. 3 to 5, which cites Holm). It holds the source and the loads at 85 C. The calculation does not, so a short rail with little ground opposite can come out higher, as TYPEC1_VBUS does.
+- **L of copper** is about 2.23e-8 at 0 C (quoted from Kittel, not checked in the book). IPC-2221 is not used: its curves are for a long track alone.
+- **Heat in the rail** is the sum over the loads of current times own drop.
+- **What closes it:** `python tools/rescope/necks.py BOARD.kicad_pcb` on the routed release board with its zones filled, in the environment of `tools/check_design.py`. It prints this table and the md5 of the board, for every supply net over 1 A in `rea/critical.json`, and exits 1 over 10 K, **as it does on base_d17**, or when a load is not joined. Its output replaces the table. The heat also goes into the 2-D copper model of 5d.
 
 ## 6. Antenna and AP6212
 Fitted: ANT1 Johanson 2450AT07A0100001T, 1.0 x 0.5 x 0.37 mm. Path: UW1.2 -> RF_LINE -> R10 0R -> ANT1.1/.4; ANT1.2/.3 GND.
@@ -443,7 +487,7 @@ Owner decisions of 29 Dec: rows 6, 13 and 18 are accepted (decisions 3, 4 and 5)
 - the temperature table for the final copper, section 5d, and the necks of the power copper, section 5e;
 - a keep-out for the AP6212 (6), without a published number;
 - the final copper in the start-up model ([STARTUP.md](STARTUP.md));
-- "Automatic power-on at plug-in" (2a) says OPEN and has no row below. Found on 29 Dec, no decision names it. If it does not start by itself, TP13 to GND starts it (BRINGUP.md section 1).
+- three rows of 2a that only a board can close and that no owner decision names: "Automatic power-on at plug-in", "AVCC off while the PMIC is off" and "DDR3L start". Each has its step in BRINGUP.md. Moving them to R9 is the owner's decision.
 
 | # | Row | Kind | What closes it | State, 29 Dec |
 |---|---|---|---|---|
