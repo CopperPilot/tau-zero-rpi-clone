@@ -99,6 +99,9 @@ Check the height first: in the present layouts the H616 is on the back of the bo
 | Slowed down to 480 MHz, SYS at 1.5 W, 25 / 40 °C air | SoC 128 / 143 °C | 105 °C |
 | Whole board over 3.68 W in 25 °C air, or over 2.89 W in 40 °C air | memory case over 95 °C | 95 °C |
 
+**With everything in use at once and without a pause** (four busy cores, memory, Wi-Fi sending, SD card, HDMI and a 0.5 A USB device), a calculation on the copper of two layouts, **not the final board**, gives a board of about 100 °C on average in 25 °C air, even after slowing down to 480 MHz. The SoC, the memory, the power chip, the 3.3 V converter and the radio then pass their limits.
+You would notice that the board gets slow within seconds and then shuts down. The firmware watches the SoC only. A small heatsink is not enough for this: use a fan or less load. In a closed case the SoC gets 15 to 50 °C hotter still.
+
 The rows with the guide's maxima are pessimistic: 1.5 W on SYS includes the GPU, which is switched off. In these conditions the board may shut down. Use a heatsink, a fan or less load.
 Sources and assumptions: [TABLES.md](docs/fab/electrical/TABLES.md), section 5. The first board is measured in [BRINGUP.md](firmware/BRINGUP.md), section 11.7.
 
