@@ -35,7 +35,7 @@ COPPER = LORENZ_COPPER * thermal.NECK_END / RHO     # W/(mm K), 0.37
 FR4 = .23e-3                            # W/(mm K) through the laminate. TI SNVA419C, PDF p4; TI SNVA183B p8 has 0.3
 WALL = 20.                              # um of copper in a via, as in dc_drop
 PITCH, GROUND_PITCH = .1, .25           # mm, mesh of a rail and of the ground
-PINS_3V3_A = .17                        # README: the 3.3 V pins of J1 and the header together
+PINS_3V3_A = .17                        # README allows the 3.3 V pins of J1 and the header 0.16 A together
 CONTACT_A = .4                          # one contact of J1
 WL_BUCK_A = .37                         # highest load of the buck inside the radio, C p9
 

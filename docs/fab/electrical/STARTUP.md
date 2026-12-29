@@ -19,7 +19,7 @@ The rise time is not published. In 0.05 ms the start after 6 ms would take 0.38 
 | Start, nominal | up in 8.7 ms, then dips to 4.72 V while U8 and U3 charge their outputs | 0.15 A while +5V rises, then at the limit of U6 for 0.1 ms | inside, if 1, 2 |
 | Start, fastest ramp, 5.355 V, capacitors +20 % | up in 4.9 ms, dips to 5.05 V | 0.35 A, then at the limit for 0.1 ms | inside, if 1, 2 |
 | Start, slowest ramp | up in 25.9 ms, dips to 4.72 V | 0.05 A, then at the limit for 0.1 ms | inside, if 1, 2 |
-| **Start, 48 corners of the assumed numbers**, 4.845 V, lowest limit of U6: efficiency 75 to 95 %, first PMIC rail after 0 to 64 ms, U8 1.7 to 4 A, load idle or half the peak | once up, never under 4.50 V. U8 needs 3.94 V to stay on, U3 3.69 V, the PMIC 3.0 V. +5V1 ends at 5.04 V | at the limit of U6 for a moment | **inside, without 1, 2, 3** |
+| **Start, 48 corners of the assumed numbers**, 4.845 V, lowest limit of U6: efficiency 75 to 95 %, first PMIC rail after 0 to 64 ms, U8 1.7 to 4 A, load idle or half the peak | once up, never under 4.50 V. U8 needs 3.94 V to stay on, U3 3.73 V, the PMIC 3.0 V. +5V1 ends at 5.04 V | at the limit of U6 for a moment | **inside, without 1, 2, 3** |
 | Start with a 100 uF, 0.52 A accessory on J1 | dips to 4.65 V, ends at 4.88 V. ACC_5V ends at 5.01 V | same as nominal | inside, if 1, 2 |
 | All loads to their peak, 4.845 V at the plug, lowest limit of U6 | dips to 4.61 V, ends at 4.665 V | 2.25 A, under the 2.299 A limit | inside by 0.05 A, if 1. **It holds down to 77 % for the board as a whole; at 76 % U6 limits** |
 | Device attached to TYPEC2 at 60 % / 100 % of the peak, 4.845 V | dips to 4.70 / 4.65 V. +5V1 stays over 5.0 V | under the limit | inside, if 1 |

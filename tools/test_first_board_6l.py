@@ -233,7 +233,7 @@ def test_the_limits_for_vcc_io_are_marked_as_our_own():
 def test_the_efficiency_limits_are_those_of_the_calculations():
     text, startup = step_text("11.11"), (ROOT / "docs/fab/electrical/STARTUP.md").read_text()
     assert "**77 %**" in text and "It holds down to 77 % for the board as a whole; at 76 % U6 limits" in startup      # test_startup_6l.py holds the 77 %
-    assert "**85 %**" in text and "**0.74 A**" in text and "PASS if the efficiency is at least 85 %" in TABLES and "0.7356 A" in TABLES
+    assert "**85 %**" in text and "**0.74 A**" in text and "PASS if the efficiency is at least 85 %" in TABLES and "0.7256 A" in TABLES
 
 
 def test_the_step_for_vref_has_the_limits_of_the_data_sheet_and_the_drafts_point_to_it():

@@ -5,7 +5,7 @@
     "limit_A": 2.6251968503937007,
     "limit_tolerance": 0.11,
     "resistor_tolerance": 0.02212,
-    "external_A": 0.74388,
+    "external_A": 0.74409,
     "cases": [
       {
         "name": "3 W at 100 mOhm",
@@ -1867,7 +1867,7 @@
       "spacing_class": "0201"
     },
     "R40": {
-      "lcsc": "C852795",
+      "lcsc": "C852519",
       "size_mm": [
         1,
         0.5
@@ -1881,7 +1881,7 @@
       "spacing_class": "0402"
     },
     "R41": {
-      "lcsc": "C852211",
+      "lcsc": "C6207374",
       "size_mm": [
         0.6,
         0.3
@@ -2018,7 +2018,7 @@
         0.55
       ],
       "spacing_class": "0402",
-      "source": "Yageo RT0402 dimensions and ordering pp 2,5, as C852795"
+      "source": "Yageo RT0402 dimensions and ordering pp 2,5, as C852519"
     },
     "R51": {
       "lcsc": "C852211",
@@ -3147,7 +3147,7 @@
         "role": "dependency",
         "before": "Y3.2@start",
         "after": "Y3.2@at_1v6",
-        "source": "RW22 10k into CW27 1 uF, integrated with the Samsung CL03A105MP3NSN DC bias curve. Short end: +3V3 at 3.39 V in 0.3 ms, capacitor -20 % tolerance, -15 % temperature, -5 % ageing. Long end: 3.246 V in 3 ms, +20 %, +15 %",
+        "source": "RW22 10k into CW27 1 uF, integrated with the Samsung CL03A105MP3NSN DC bias curve. Short end: +3V3 at 3.43 V in 0.3 ms, capacitor -20 % tolerance, -15 % temperature, -5 % ageing. Long end: 3.253 V in 3 ms, +20 %, +15 %",
         "min_ns": 3600000,
         "max_ns": 10000000
       },
@@ -3415,27 +3415,27 @@
             "U9.B1": 0.0165
           },
           "+5V": {
-            "U6.6": -2.206048027208071,
+            "U6.6": -2.2119116021096596,
             "U2.2": 0.24,
             "U2.17": 0.37,
             "U2.20": 0.36,
-            "U3.4": 0.4793121000000001,
-            "U8.10": 0.7438787843509278,
+            "U3.4": 0.48496770000000006,
+            "U8.10": 0.7440867592525165,
             "U10.6": 0.012857142857142857
           },
           "/Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS": {
-            "TYPEC1.A4B9": -2.206048027208071,
-            "U6.5": 2.206048027208071
+            "TYPEC1.A4B9": -2.2119116021096596,
+            "U6.5": 2.2119116021096596
           },
           "GND": {
-            "TYPEC1.A1B12": 2.206048027208071,
+            "TYPEC1.A1B12": 2.2119116021096596,
             "TYPEC2.A1B12": -0.5,
             "R49.2": -0.0055,
             "HDMI1.7": -0.06112,
             "J1.2": -0.0099,
             "U2.21": 2.5857142857142854,
-            "U3.2": 0.08624789999999999,
-            "U8.8": -0.16075878435092794,
+            "U3.2": 0.0805923,
+            "U8.8": -0.1609667592525167,
             "U10.3": 0.08714285714285715,
             "U1.A1": -0.05553884711779449,
             "U1.A10": -0.05553884711779449,
@@ -3691,8 +3691,8 @@
           },
           {
             "name": "5 V U2.2",
-            "available_mV": 1672.903855,
-            "fixed_mV": 154.42336190456496,
+            "available_mV": 1677.442604,
+            "fixed_mV": 154.83381214767618,
             "path": {
               "/Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS": [
                 "TYPEC1.A4B9",
@@ -3710,8 +3710,8 @@
           },
           {
             "name": "5 V U2.17",
-            "available_mV": 1672.903855,
-            "fixed_mV": 154.42336190456496,
+            "available_mV": 1677.442604,
+            "fixed_mV": 154.83381214767618,
             "path": {
               "/Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS": [
                 "TYPEC1.A4B9",
@@ -3729,8 +3729,8 @@
           },
           {
             "name": "5 V U2.20",
-            "available_mV": 1672.903855,
-            "fixed_mV": 154.42336190456496,
+            "available_mV": 1677.442604,
+            "fixed_mV": 154.83381214767618,
             "path": {
               "/Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS": [
                 "TYPEC1.A4B9",
@@ -3748,8 +3748,8 @@
           },
           {
             "name": "5 V U3.4",
-            "available_mV": 1944.920742,
-            "fixed_mV": 154.42336190456496,
+            "available_mV": 1950.197498,
+            "fixed_mV": 154.83381214767618,
             "path": {
               "/Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS": [
                 "TYPEC1.A4B9",
@@ -3767,8 +3767,8 @@
           },
           {
             "name": "5 V U10.6",
-            "available_mV": 1672.903855,
-            "fixed_mV": 154.42336190456496,
+            "available_mV": 1677.442604,
+            "fixed_mV": 154.83381214767618,
             "path": {
               "/Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS": [
                 "TYPEC1.A4B9",
@@ -3786,8 +3786,8 @@
           },
           {
             "name": "U8 start",
-            "available_mV": 466.962323,
-            "fixed_mV": 154.42336190456496,
+            "available_mV": 468.229236,
+            "fixed_mV": 154.83381214767618,
             "path": {
               "/Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS": [
                 "TYPEC1.A4B9",
@@ -3805,7 +3805,7 @@
           },
           {
             "name": "Radio VBAT",
-            "available_mV": 36.095691,
+            "available_mV": 52.974616,
             "fixed_mV": 0.0,
             "path": {
               "+3V3": [
@@ -3820,7 +3820,7 @@
           },
           {
             "name": "Radio IO",
-            "available_mV": 1526.095691,
+            "available_mV": 1542.974616,
             "fixed_mV": 0.0,
             "path": {
               "+3V3": [
@@ -3835,7 +3835,7 @@
           },
           {
             "name": "PG",
-            "available_mV": 266.095691,
+            "available_mV": 282.974616,
             "fixed_mV": 0.0,
             "path": {
               "+3V3": [
@@ -3850,7 +3850,7 @@
           },
           {
             "name": "LPO",
-            "available_mV": 886.095691,
+            "available_mV": 902.974616,
             "fixed_mV": 0.0,
             "path": {
               "+3V3": [
@@ -4590,7 +4590,7 @@
   "clock_paths": {
     "WL_LPO": {
       "source": "Epson TG-3541CE rev 3.0 pp 3-5 and AMPAK AP6212 v2.3 p15",
-      "assumptions": "First year, monotone source, no overshoot, full load at receiver, 0.18 pF/mm plus 0.45 pF/via and 1 pF pads. The sources give no period jitter: AMPAK asks for less than 1 Hz integrated from 300 Hz to 15 kHz. Epson gives no edge time: 100 ns is 30 pF charged through 3 V at the 1 mA of VOH2. Low supply: 3.246 V less 0.45 V in RW22 and 0.24 V compensation peak (95 uA for 0.7 ms, Epson p5).",
+      "assumptions": "First year, monotone source, no overshoot, full load at receiver, 0.18 pF/mm plus 0.45 pF/via and 1 pF pads. The sources give no period jitter: AMPAK asks for less than 1 Hz integrated from 300 Hz to 15 kHz. Epson gives no edge time: 100 ns is 30 pF charged through 3 V at the 1 mA of VOH2. Low supply: 3.253 V less 0.45 V in RW22 and 0.24 V compensation peak (95 uA for 0.7 ms, Epson p5).",
       "output": "Y3.4",
       "receiver": "UW1.24",
       "ground": "GND",
@@ -5240,7 +5240,7 @@
       },
       "bottom_refs": "any",
       "parts": {
-        "R41": "C852211",
+        "R41": "C6207374",
         "R51": "C852211"
       }
     },
@@ -5272,7 +5272,7 @@
       },
       "bottom_refs": "any",
       "parts": {
-        "R40": "C852795",
+        "R40": "C852519",
         "R50": "C852949"
       }
     },
@@ -11191,18 +11191,18 @@
       ],
       "max_delta_K": 60,
       "upper": {
-        "lcsc": "C852795",
-        "mpn": "RT0402BRD0745K3L",
-        "ohm": 45300,
+        "lcsc": "C852519",
+        "mpn": "RT0402BRD07137KL",
+        "ohm": 137000,
         "tolerance": 0.001,
         "tcr_ppm_K": 25,
         "outside": "R40.1",
         "junction": "R40.2"
       },
       "lower": {
-        "lcsc": "C852211",
-        "mpn": "RT0201BRD0710KL",
-        "ohm": 10000,
+        "lcsc": "C6207374",
+        "mpn": "RT0201BRD0730KL",
+        "ohm": 30000,
         "tolerance": 0.001,
         "tcr_ppm_K": 25,
         "outside": "R41.2",
@@ -11608,7 +11608,7 @@
         "ground": "U8.8",
         "sense": "R50.1",
         "sense_return": "R51.2",
-        "input_V": 4.533037,
+        "input_V": 4.53177,
         "input_budget": "U8 start",
         "output_V": [
           4.943152,

@@ -48,7 +48,7 @@ stop (remove power) at the first "stop" condition.
 | 2a | +5V1 (buck-boost U8, feeds the switches U4 for USB1, U5 for HDMI and U9 for the 5 V pins of J1 and the header). ACC_5V behind U9 follows it (C52.1, C3.1) | C46.1, C47.1 or CC7.1, no test point | 4.95 to 5.20 V with no load, comes up by itself with +5V | above 5.25 V: do not connect a USB device or a display. 0 V: check U8.1 (EN), 1.35 V at 5.0 V in |
 | 3 | +1V35_VCC_DRAM | **TP6**; CP15.1 (B, 136.2, 100.5); LP3.2 (F, 135.6, 97.9) | PMIC factory value, about 0.9 V expected before U-Boot's SPL runs; 0.8 to 1.45 V is safe (sources: `docs/fab/electrical/DCDC3.md`) | **above 1.45 V**, or above 1.575 V in any case |
 | 4 | +3V3_VCC_IO (DLDO1) | **TP4**; CP3.1 (B, 131.4, 98.4) | 3.3 V +/-3 % | 0 V (this rail also enables the +3V3 buck) or above 3.45 V |
-| 5 | +3V3 (SY8089 buck U3) | **TP3**; L2.2 (B, 164.8, 95.2) | 3.32 V nominal, 3.25 to 3.39 V (R40 45.3k, R41 10k, 0.6 V +/-2 % reference) | above 3.45 V |
+| 5 | +3V3 (SY8089 buck U3) | **TP3**; L2.2 (B, 164.8, 95.2) | 3.34 V nominal, 3.25 to 3.43 V (R40 137k, R41 30k, 0.6 V +/-2 % reference, 60 K, bias current) | above 3.45 V |
 | 6 | +1V8 (ALDO1) | **TP5**; CP2.1 (B, 130.4, 100.5) | 1.8 V +/-3 % | above 1.9 V |
 | 6a | +1V8_AVCC (LDO U10, from +5V, enabled by +1V8) | C57.1 or C56.1, no test point | 1.782 to 1.818 V, about 1 ms after +1V8. Scope it with +1V8, +0V9_VDD_SYS (TP8) and AP_RESET_N (step 10): it must be up before VDD_SYS starts and at least 8 ms before reset ends | above 1.836 V, or under 1.764 V with +5V and +1V8 present |
 | 6b | +1V8 and +1V8_AVCC with +5V on and the PMIC off (before it starts, or after a power-off if +3V3_VCC_IO is then at 0 V). First without, then with a running HDMI display | TP5; C57.1 or C56.1 | +1V8 under 0.1 V (R56 10k against the pull-up in U10), AVCC 0 V | +1V8 above 0.4 V, or any voltage on AVCC. With the display only: note both values, the display feeds +1V8 through U1 |
@@ -410,8 +410,8 @@ TABLES section 8 row 16. TABLES section 8 row 20. Waiver 17 is checked here too 
 - **Pass, heat:** U2 case plus (40 C - air) at most **105 C**. U8 case plus (50 C - air) at most **120 C**.
 - **Pass, efficiency:** PMIC and U3 together at least **77 %**, U3 alone at least **85 %**.
 - **Stop:** 2.29 A, 105 C at U2, 120 C at U8, or a voltage under its limit. Lower the accessory budget in README and below before anybody uses the board.
-- **Stop, efficiency:** under 77 % together: at the full load that we planned the input would pass the lowest limit of U6. Lower the budget or the CPU clock cap, also if the current above has passed. Under 85 % for U3: lower the 0.17 A of the 3.3 V pins in README and below. No order of more boards before.
-- **Source:** current: lowest limit of U6, 2.299 A (E p9, p30). +5V: waiver 10. J1: USB 2.0 7.2.1. U2: 125 C (X p16) less 12.32 C/W (X p10) x 1.6 W. U8: 125 C (K p5) less 5 C for the junction and the thermocouple. 77 %: `docs/fab/electrical/STARTUP.md`, 5.77 W of load at 4.845 V; at 76 % U6 limits. 85 % at 0.74 A: heat of U3, TABLES section 1a. The outputs of the two PMIC regulators for 3.3 and 1.8 V are not measured, so the true efficiency is higher than the reading, by about 4 points at the planned 0.3 W. That is meant to cover the error of the method, about 3 points (estimate). The method is our choice.
+- **Stop, efficiency:** under 77 % together: at the full load that we planned the input would pass the lowest limit of U6. Lower the budget or the CPU clock cap, also if the current above has passed. Under 85 % for U3: lower the 0.16 A of the 3.3 V pins in README and below. No order of more boards before.
+- **Source:** current: lowest limit of U6, 2.299 A (E p9, p30). +5V: waiver 10. J1: USB 2.0 7.2.1. U2: 125 C (X p16) less 12.32 C/W (X p10) x 1.6 W. U8: 125 C (K p5) less 5 C for the junction and the thermocouple. 77 %: `docs/fab/electrical/STARTUP.md`, 5.77 W of load at 4.845 V; at 76 % U6 limits. 85 % at 0.74 A: heat of U3, TABLES section 1a (0.73 A is the limit, 0.74 A is the strict side). The outputs of the two PMIC regulators for 3.3 and 1.8 V are not measured, so the true efficiency is higher than the reading, by about 4 points at the planned 0.3 W. That is meant to cover the error of the method, about 3 points (estimate). The method is our choice.
 
 ### 11.12 Start and load step of VDD_SYS with C54
 
@@ -454,11 +454,11 @@ For the drafts B1a, B1b and V1 to V4 in `docs/fab/COMMON_ROWS.md`, if they are a
 
 `tools/rescope/supply_crossing.py` calculates 71.1 mV for the copper to DP40. That sum holds 30 mV of our own for the load and line regulation of U3: the SY8089 data sheet gives none, so nothing proves them before this step.
 - **Instrument:** electronic load, multimeter with 1 mV resolution at each contact itself, not at the clips of the load.
-- **Method:** 5.0 V at the TYPEC1 plug, all loads, nothing else on J1, DP40 and TYPEC2. Draw **0.17 A**, the whole budget of the 3.3 V pins, from DP40.17 to DP40.20 for 5 min and measure there. Then from DP40.1 to DP40.6 and measure there. In both cases also measure L2.2 to the GND of U3, with the 0.17 A and without. Repeat with 4.845 and 5.1 V at the plug, 1 min each.
+- **Method:** 5.0 V at the TYPEC1 plug, all loads, nothing else on J1, DP40 and TYPEC2. Draw **0.17 A**, a little over the 0.16 A that the 3.3 V pins may give, from DP40.17 to DP40.20 for 5 min and measure there. Then from DP40.1 to DP40.6 and measure there. In both cases also measure L2.2 to the GND of U3, with the 0.17 A and without. Repeat with 4.845 and 5.1 V at the plug, 1 min each.
 - **Pass:** at least **3.135 V** at DP40.17 and at DP40.1, at each of the three plug voltages.
 - **Finding, not a failure:** U3 itself falls by more than 30 mV between without and with the load, or between the plug voltages. Then the reserve is too small for a part with the lowest reference: put the reading into the calculation and run it again.
 - **Stop:** under 3.135 V. Lower the 3.3 V budget in README and below before anybody uses the header.
-- **Source:** 3.135 V is 3.3 V - 5 %, Raspberry Pi Compute Module 5 data sheet, pin table p 19. That it holds for the header is our choice, no document found gives a value. 0.17 A: README.
+- **Source:** 3.135 V is 3.3 V - 5 %, Raspberry Pi Compute Module 5 data sheet, pin table p 19. That it holds for the header is our choice, no document found gives a value. 0.16 A: README.
 
 ### 11.16 SDIO levels at the radio without external pull-ups
 
@@ -531,13 +531,13 @@ Tabs 25 and 26 are GND.
   |---|---|---|
   | 1 A on TYPEC2, at most 0.5 A | 5.7 W | 5.045 V through U8 at 90 % |
   | 1 A on the 5 V pins of J1 and DP40 (pins 2 and 4), at most 0.52 A for both together at any plug voltage | 5.7 W | the same |
-  | 1 A on a 3.3 V pin of J1 or DP40 | 4.3 W | up to 3.39 V through U3 at 80 % |
+  | 1 A on a 3.3 V pin of J1 or DP40 | 4.3 W | up to 3.43 V through U3 at 80 % |
 
-  Examples: 0.5 A on TYPEC2 is 2.85 W, so nothing else at 4.845 V. 0.1 A on TYPEC2, 0.28 A from the 5 V pins of J1 or DP40 and 0.17 A from 3.3 V pins are 2.9 W: allowed.
+  Examples: 0.5 A on TYPEC2 is 2.85 W, so nothing else at 4.845 V. 0.1 A on TYPEC2, 0.28 A from the 5 V pins of J1 or DP40 and 0.16 A from 3.3 V pins are 2.9 W: allowed.
   0.5 A on TYPEC2 and 0.1 A from a 3.3 V pin are 3.3 W: only with 5.1 V at the plug.
 - **Nothing on the board enforces this budget.** Above it U6 may reach its limit (2.30 to 2.96 A, by part). It then holds the current, +5V falls, U6 heats up,
   switches off and tries again after about 0.1 s (TI SLVSFC9C). The whole board loses power and resets, and a write to the SD card may be lost.
-- **3.3 V pins of J1 and DP40 together: at most 0.17 A (0.73 W).** The heat of U3 sets this: 170 C/W and 125 C (Silergy p2) in 50 C air allow 0.441 W of loss, at 85 % efficiency 2.50 W out or 0.74 A, and the board itself
+- **3.3 V pins of J1 and DP40 together: at most 0.16 A (0.69 W).** The heat of U3 sets this: 170 C/W and 125 C (Silergy p2) in 50 C air allow 0.441 W of loss, at 85 % efficiency 2.50 W out or 0.73 A, and the board itself
   takes 0.57 A. The typical efficiency is 94 %. Nothing enforces the limit, these pins have no switch. **A short on one of them turns U3 off for good** (SY8089, latch-off under 40 % of the output, Silergy p7): Wi-Fi, SD card, flash and the TYPEC2 control lose their supply, a write to the SD card may be lost.
   Remove the short and pull the plug at TYPEC1; SW1 does not bring U3 back. An overload that is no short is not stopped either: U3 can give over 3.5 A (p4), the contact J1.9 carries 0.4 A. The earlier limit of 0.67 A held only up to 47 C. Numbers: `docs/fab/electrical/TABLES.md` section 1a.
   Calculated with `tools/rescope/five_volt.py` not measured. The margin to the lowest eFuse limit is 0.024 A at the worst row, 5.1 V, and 0.012 A there if U8 regulates 1.6 % high, 0.007 A at 2.0 %.
@@ -579,7 +579,7 @@ Tabs 25 and 26 are GND.
 | CR-6 | Start without a hand, if the PMIC does not start at plug-in | Not added. **No strap to GND:** over 6 s low switches the PMIC off, and it stays off. By hand: touch TP13 to GND for about 1 s. The owner accepts that at each plug-in (29 Dec), so no circuit is planned. Test: 11.18 |
 | CR-7 | Dropped features still wired | Done: Ethernet, line audio and composite video removed |
 | CR-8 | USB0 is device-only | Unchanged. TYPEC1 is the power input and cannot source VBUS |
-| CR-9 | +3V3 was 3.42 V | Done: R40 45.3 k, 3.32 V |
+| CR-9 | +3V3 was 3.42 V | Done: R40 137k, R41 30k, 3.34 V |
 
 Not requested: JTAG (U1 JTAG_SEL unconnected; H616 JTAG shares SDC0 pins), TUSB320 I2C (not connected; PORT strap and ID output
 are enough for host-only).

@@ -114,7 +114,7 @@ BODIES = {
     "C851667": dict(size_mm=[.6, .3], max_size_mm=[.63, .33], spacing_class='0201',
                     source="Yageo RC_L datasheet, RC0201 outline, 0.60 ±0.03 x 0.30 ±0.03 mm"),
     "C852949": dict(size_mm=[1, .5], max_size_mm=[1.1, .55], spacing_class="0402",
-                    source="Yageo RT0402 dimensions and ordering pp 2,5, as C852795"),
+                    source="Yageo RT0402 dimensions and ordering pp 2,5, as C852519"),
     "C2940213": dict(size_mm=[7.5, 13.3], max_size_mm=[7.6, 13.4], spacing_class="BGA",
                      source="Samsung K4B4G1646E Rev 1.1 p6, 7.50 x 13.30 +/-0.10 mm"),
     "C2798300": dict(size_mm=[12, 12], max_size_mm=[12.1, 12.1], spacing_class="QFN",
@@ -221,8 +221,8 @@ def startup():
         ("tcxo-ramp", "requirement", "Y3.2@start", "Y3.2@at_1v6", 1_600_000, 16 * ms,
          "Epson TG-3541CE rev 3.0 section 10.1, supply rise 1 to 10 ms/V from 0 to 1.6 V"),
         ("tcxo-rc", "dependency", "Y3.2@start", "Y3.2@at_1v6", 3_600_000, 10 * ms,
-         "RW22 10k into CW27 1 uF, integrated with the Samsung CL03A105MP3NSN DC bias curve. Short end: +3V3 at 3.39 V in "
-         "0.3 ms, capacitor -20 % tolerance, -15 % temperature, -5 % ageing. Long end: 3.246 V in 3 ms, +20 %, +15 %"),
+         "RW22 10k into CW27 1 uF, integrated with the Samsung CL03A105MP3NSN DC bias curve. Short end: +3V3 at 3.43 V in "
+         "0.3 ms, capacitor -20 % tolerance, -15 % temperature, -5 % ageing. Long end: 3.253 V in 3 ms, +20 %, +15 %"),
         ("ddr3-ramp", "requirement", "UD1.B2@at_300mv", "UD1.B2@valid", 0, 200 * ms, w),
         ("ddr3-reset-low", "requirement", "UD1.B2@valid", "UD1.T2@release", 200_000, None, w),
         ("ddr3-cke-low", "requirement", "UD1.K9@low", "UD1.T2@release", 10, None, w),
@@ -277,7 +277,7 @@ def dc_drop(design, protection, feedback, case_name="Simultaneous load", reserve
     for net, pin in sources.items():
         rails[net] = {pin: -out[net], **rails[net]}
     # U3 input at 80 % efficiency and the highest output voltage. PMIC inputs also carry the two LDO loads.
-    buck = out["+3V3"] * 3.39 / (PATH_V * .8)
+    buck = out["+3V3"] * five_volt.BUCK_V / (PATH_V * .8)
     # U10 is a linear regulator: its input current is its load, the share of its three balls in the planning load of 30 mA, which U2 carried before.
     avcc_in = .03 * 3 / 7
     pmic = {"U2.2": .24, "U2.17": .37, "U2.20": .36}
@@ -414,7 +414,7 @@ CLOCK = {"WL_LPO": dict(
     assumptions="First year, monotone source, no overshoot, full load at receiver, 0.18 pF/mm plus 0.45 pF/via and 1 pF "
                 "pads. The sources give no period jitter: AMPAK asks for less than 1 Hz integrated from 300 Hz to 15 kHz. "
                 "Epson gives no edge time: 100 ns is 30 pF charged through 3 V at the 1 mA of VOH2. "
-                "Low supply: 3.246 V less 0.45 V in RW22 and 0.24 V compensation peak (95 uA for 0.7 ms, Epson p5).",
+                "Low supply: 3.253 V less 0.45 V in RW22 and 0.24 V compensation peak (95 uA for 0.7 ms, Epson p5).",
     output="Y3.4", receiver="UW1.24", ground="GND",
     supplies={**dict.fromkeys(["Y3.1", "Y3.2", "Y3.3"], RADIO + "WL_LPO_VCC"), "RW22.1": "+3V3", "Y3.5": "GND", "Y3.7": "GND", "Y3.8": "GND", "Y3.9": "GND",
               "UW1.9": "+3V3", "UW1.22": "+3V3"},

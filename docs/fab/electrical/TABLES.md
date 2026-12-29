@@ -62,9 +62,9 @@ Allwinner's data sheet gives no currents ("contact Allwinner FAE", H p35), but i
 | AVCC regulator heat | U10 | 77.7 C/W (V p6), Tj 125 C | (5.36 - 1.78 V) x 0.1 A = 0.36 W, +28 C, with the whole 1.8 V total. 0.013 A planned: 0.05 W, +4 C | Air up to 97 C | C | PASS |
 | 3.3 V IO rail | U2.12 -> U1.D10,E18,F5,J6,M18 and pull-ups | DLDO1 500 mA (X p12) | 200 mA (G p9) | 300 mA | D | PASS |
 | +3V3, on-board load | U3 -> UW1.9/.22, TF1.4, U61.8, U1.D7, U7.12, Y3 | SY8089 2 A (B p1), 2 A used as the limit | Wi-Fi Tx 0.32 A (C p79), SD 0.2 A at most (SD, high speed mode), flash 0.025 A, rest 0.02 A = 0.57 A | 1.43 A | C | PASS. Some industrial cards take up to 0.4 A: then 1.23 A |
-| +3V3 with accessories | plus J1.9, DP40.1, .17 | as above | + 0.17 A, the limit for the 3.3 V pins (heat, two rows down) | 1.26 A | C | PASS if the limit is kept. Nothing enforces it |
-| SY8089 heat, on-board load | U3 | 170 C/W, Tj 125 C (B p2) | 1.92 W out. About 95.9 % at 0.6 A (typical curve, B p5); 85 % taken: 0.34 W, +58 C | Air up to 67 C | C | **PASS if the efficiency is at least 85 %**. The sheet gives typical values only |
-| SY8089 heat, accessories on 3.3 V | U3 | as above. At 50 C air: 0.441 W | **0.17 A for the 3.3 V pins of J1 and the header together** (0.73 W of the budget): 0.7356 A at 3.39 V, 2.49 W out, 0.440 W at 85 % | 0 at 85 %; the typical value is 94 % | C | **PASS if the efficiency is at least 85 %** and the limit is kept. The earlier 0.67 A passed only up to 47 C at 90 %. U10 is fed from +5V, so AVCC adds nothing here |
+| +3V3 with accessories | plus J1.9, DP40.1, .17 | as above | + 0.16 A, the limit for the 3.3 V pins (heat, two rows down) | 1.27 A | C | PASS if the limit is kept. Nothing enforces it |
+| SY8089 heat, on-board load | U3 | 170 C/W, Tj 125 C (B p2) | 1.94 W out. About 95.9 % at 0.6 A (typical curve, B p5); 85 % taken: 0.34 W, +58.2 C | Air up to 66 C | C | **PASS if the efficiency is at least 85 %**. The sheet gives typical values only |
+| SY8089 heat, accessories on 3.3 V | U3 | as above. At 50 C air: 0.441 W | **0.16 A for the 3.3 V pins of J1 and the header together** (0.69 W of the budget): 0.7256 A at 3.43 V, 2.49 W out, 0.439 W at 85 % | 0 at 85 %; the typical value is 94 % | C | **PASS if the efficiency is at least 85 %** and the limit is kept. The earlier 0.67 A passed only up to 47 C at 90 %. U10 is fed from +5V, so AVCC adds nothing here |
 | PMIC heat | U2 | 32.6 C/W to air, 6.82 to the board (X p10); warning at 125 C (X p16) | CPU 0.99, SYS 1.5, DRAM 0.95 W at 85 % (assumed) and both LDOs: 0.6 + 0.66 = 1.3 W: +9 C over the board, +41 C over air | Stays under 125 C at 40 C air for any efficiency over 57 % | A | **OPEN**: X gives no efficiency. No part change helps: R1, R2 and R3 use the same PMIC. **Its shutdown at 125 C is off by default** (REG1AH bit 1 = 0, X p22): firmware can switch it on |
 | USB1 VBUS switch | U4.B1/B2, R45 1.5k | 2.7 A max (L p5); ILIM = 1.18 x R^-1.072 (L p14) | Limit 0.764 A, 0.545-0.99 A worst case | +0.045 A over 0.5 A at the lowest limit | C | PASS |
 | J1 and header 5 V switch | U9.B1/B2, R54 1.5k | as USB1 | as above, load at most 0.52 A by the budget | +0.025 A. Under the 1.2 A of three FPC contacts by 0.21 A | C | PASS |
@@ -97,8 +97,8 @@ Allwinner's data sheet gives no currents ("contact Allwinner FAE", H p35), but i
 ### 1d. Voltages
 | Check | Netlist | Limits (source) | Ours | Margin | Basis | Result |
 |---|---|---|---|---|---|---|
-| +3V3 | U3.5, R40 45.3k, R41 10k | VCC_PG 2.97-3.63 V (H p35), AP6212 VDDIO up to 3.6 V (A p8), flash U61 W25Q128JVPIQ (C190862) up to 3.6 V, 4.6 V absolute (Winbond rev F, 9.1 and 9.2, PDF p61), VFB 0.588-0.612 V (B p4) | 3.246 / 3.318 / 3.390 V | 0.21 V | C | PASS |
-| Flash output into PC pins | U61 (+3V3) -> U1 (VCC_IO) | VIH max VCC + 0.3 V (H p36) | 3.390 V against 3.501 V with VCC_IO at 3.201 V | 0.111 V | C | PASS |
+| +3V3 | U3.5, R40 137k, R41 30k | VCC_PG 2.97-3.63 V (H p35), AP6212 VDDIO up to 3.6 V (A p8), flash U61 W25Q128JVPIQ (C190862) up to 3.6 V, 4.6 V absolute (Winbond rev F, 9.1 and 9.2, PDF p61), VFB 0.588-0.612 V (B p4) | 3.253 / 3.340 / 3.428 V, with 0.1 % and 25 ppm/K over 60 K on both and +/-50 nA into FB (B p4). Ripple 1 mV each way, not in it | 0.17 V | C | PASS |
+| Flash and SD card outputs into PC and PF pins | U61, TF1 (+3V3) -> U1 (VCC_IO) | VIH max VCC + 0.3 V (H p36; SD card table: VCCQ + 0.3 V) | 3.429 V with ripple against 3.501 V with VCC_IO at 3.201 V | 0.072 V. Less 9 mV of drop to the balls (section 5e, D) and up to 29 mV when the radio stops (0.32 A, plot on B p6, scaled to 3.3 V): 0.034 V. R40 46.4k with R41 10k would have left -6 mV | C | PASS |
 | VCC_IO | U2.12 | 2.97-3.63 V (H p35) | 3.3 V +/-3 %: 3.201-3.399 V | 0.23 V | D | PASS |
 | DRAM rail, set to 1.36 V | LP3.2 | 1.283-1.45 V (D p10, H p35) | +/-3 % (X p11): 1.319-1.401 V. With +/-5 % for light-load mode (X01 p12): 1.292-1.428 V | 36 / 49 mV; 9 / 22 mV | D | PASS, ripple not included |
 | VDD_CPU at 1008 MHz | LP2.2 | 0.81-1.1 V (H p35) | 0.95 V (1.02 V for speed grade 4), SPL 1.00 V, +/-3 %: 0.92-1.05 V | 50 mV | D | PASS |
@@ -294,7 +294,7 @@ Decided by the coordinator, 29 Dec: CC7 at U5.B1 stays C315248. An 0201 is dropp
 | Input survives a wrong supply | U6.5 | 28 V abs max (E p7) | 20 V from a faulty charger; ED2 is a 24 V part | 8 V | D | PASS |
 | Inrush | U6.7, CE1 3.3 nF | SR = 2000/C (E p30), 0.5-0.61 V/ms typical (E p12) | 0.15 A nominal, 0.05 to 0.35 A over the spread, calculated in [STARTUP.md](STARTUP.md). Then 0.1 ms at the limit of U6 while U8 and U3 start | at most 0.35 A during the ramp | C | PASS |
 | TYPEC2 role | U7.3, RP4 4.7k to +3V3 | PORT high = DFP, 4.7k (T p5) | 4.7k | - | D | PASS |
-| TYPEC2 controller supply | U7.12 +3V3, U7.11 GND | 2.7-5 V, ramp within 25 ms (T p4) | 3.246-3.390 V, 1.2 ms | 0.5 V | D | PASS |
+| TYPEC2 controller supply | U7.12 +3V3, U7.11 GND | 2.7-5 V, ramp within 25 ms (T p4) | 3.253-3.428 V, 1.2 ms | 0.5 V | D | PASS |
 | VBUS only after attach | U7.9 -> Q2 -> U4.A1, R44 100k | ID low on attach (T p5) | Off by default | - | D | PASS |
 | TYPEC2 advertised current | U7 | 500 mA default (T p11) | U4 0.545 A at the lowest | +0.045 A | C | PASS |
 | TYPEC2 data, both orientations | A and B contacts tied | USB 2.0 through USB-C | Tied | - | D | PASS |
@@ -515,7 +515,7 @@ Owner decisions of 29 Dec: rows 6, 13 and 18 are accepted (decisions 3, 4 and 5)
 | 1 | 1d AVCC and VCC_TV | closed | U10, a 1.8 V +/-1 % regulator. W-A refused | Done on fab/sch-values, **if the copper holds**: 2 mV each for H17, D18 and H20, checked on the layout. H20 (VCC_TV, unused) is the tightest by the H616 sheet itself |
 | 2 | 1e, 2a PMIC factory voltages and start order | OPEN | Measurement on the first board with stop rules, DCDC3.md | **R9, first board**: [BRINGUP.md 11.2](../../../firmware/BRINGUP.md#112-pmic-factory-voltages-and-start-order). The owner accepts that it could cost one board |
 | 3 | 1a SYS current without the GPU | OPEN | Measurement. Firmware keeps the GPU off until then | **R9, first board**: [BRINGUP.md 11.3](../../../firmware/BRINGUP.md#113-sys-current-with-the-gpu-off) |
-| 4 | 1a U3 heat with 3.3 V accessories | closed | 3.3 V pins limited to 0.17 A in README and BRINGUP.md | Done |
+| 4 | 1a U3 heat with 3.3 V accessories | closed | 3.3 V pins limited to 0.16 A in README and BRINGUP.md | Done |
 | 5 | 2b VDD_SYS bulk close to the pins | closed by value | C54 = 47 uF of Murata on the same land: 67.1 uF nominal at the SoC against 48.4, section 2d | Done in the schematic, 29 Dec. The layouts take over the fields of C54; CP5 and CS6 stay at the SoC |
 | 6 | 2c USB droop on TYPEC2 | FAIL behind an adapter | Stated limit in README. No 150 uF: it would trade the dip for a reset of the board | **Accepted by the owner, 29 Dec**, at the size calculated in 2c: +5V1 dips by at most **2.8 V** and is over 330 mV low for at most **30 us**. A worse value is a new question. `startup_sim.py` fails then |
 | 6a | 3 VBUS to GND under 72.4k | OPEN | R49 is 100k. TI's sheet contradicts itself on the discharge of U4: measure it | **R9, first board**: [BRINGUP.md 11.4](../../../firmware/BRINGUP.md#114-resistance-of-typec2-vbus-to-gnd). The switch stays |

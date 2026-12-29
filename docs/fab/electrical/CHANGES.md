@@ -260,7 +260,7 @@ Reasons and limits: [TABLES.md](TABLES.md). Both layouts must be synced with `to
 - **R56, 100k from +1V8 to GND:** at the typical 400 nA EN sits at 0.04 V. TI's figure 7-30 shows at most about 0.53 uA at 5.9 V in and 150 C, also typical: 0.055 V with R56 at its highest value (104k: 1 %, and 200 ppm/K over 125 K). The limit of 0.4 V is reached at 3.8 uA, 9.6 times the typical current and 7 times the highest curve. TI gives no maximum, so this is margin, not proof. The load is 19 uA at most on the 300 mA of ALDO1, and 1.8 V over 100k is 33 uW. A smaller resistor is not needed. The X-Powers sheet (v1.0) gives ALDO1 its own discharge path when it is off and no limit against a resistor at the output. The H616 sheet asks that VCC_PLL and VCC_IO rise together (p55) and has no rule for power-off (p56): R56 changes neither. The second source of U10, TLV75718P, has no pull-up at EN (10 nA typical).
 - **What R56 cannot hold:** more than 3.8 uA into +1V8 from outside. The one path found is an HDMI display that is on while our board is off: its 3.3 V termination reaches the TMDS balls of U1, which are in the VCC_HDMI domain (H616 sheet p25), and VCC_HDMI is on +1V8. No sheet says how much current gets through. +1V8 itself is then lifted too, so this is not AVCC alone. BRINGUP.md step 6b measures it.
 - **Copper of AVCC:** 2 mV for each of H17, D18 and H20, supply and ground together. That is the guide's 1.78 V, not only the 1.764 V of the H616 sheet.
-- **Heat of U3** is as before U10: 0.17 A on the 3.3 V pins at 50 C air needs an efficiency of 85 %. Typical: 94 %.
+- **Heat of U3** is as before U10: 0.17 A on the 3.3 V pins at 50 C air needs an efficiency of 85 %. Typical: 94 %. Since R40 137k: 0.16 A.
 - **Start:** 36 uF more on +5V, and 2.2 uF of C55, which the model leaves out (under 1 %). The plug current during the ramp is 0.15 A nominal and 0.35 A at most, was 0.13 and 0.31 A.
 - **Output ripple of U3** is about 47 % higher with the smaller L2. It is not calculated further.
 
@@ -307,3 +307,19 @@ U10 C2870458: 216, second source above. L2 C24383011: 856. LP1-LP3 C5122469: 184
 
 - **Why:** EN of U10 stays under 0.4 V up to 38 uA into +1V8 from outside, was 3.8 uA. A display that is on while the board is off can feed more than either, so the row in TABLES.md 2a stays open.
 - **Nothing else changes:** no pin, no net, no other part. In the layouts only the value and the order code of R56.
+
+## R40 and R41 for the reserve of the radio, 29 Dec 2026 (branch fab/r40)
+| Part | Change | LCSC (assembly stock, price) |
+|---|---|---|
+| R40 | 45.3k -> 137k, 0402 0.1 % 25 ppm/K RT0402BRD07137KL, same land | C852519 (980, 0.026 USD) |
+| R41 | 10k -> 30k, 0201 0.1 % 25 ppm/K RT0201BRD0730KL, same land | C6207374 (1880, 0.063 USD) |
+
+- **Why:** the radio on layout D had 28.7 mV of its 30 mV reserve. +3V3 goes from 3.236 / 3.318 / 3.401 V to **3.253 / 3.340 / 3.428 V**: 17 mV more at the low end, so about 45.6 mV with the copper of base_d25.
+- **All limits below use the wide range**, with 60 K and the bias current of FB. The 3.246 to 3.390 V in older texts leave both out.
+- **Why not R40 46.4k alone:** 3.300 to 3.468 V. The flash and the SD card drive U1 pins on VCC_IO, which take VCC_IO + 0.3 V, 3.501 V at the lowest VCC_IO. With ripple 32 mV are left, less 9 mV of drop in VCC_IO and up to 29 mV when the radio stops sending: -6 mV. The new pair keeps 34 mV by the same sum.
+- **Other steps:** no 45.9k and no 9.88k in 0.1 % with stock. 68.1k and 15k give 4.7 mV, 3.4 over the need. 90.9k and 20k: 20k has 50 ppm/K, so 2.5 mV. 54.9k and 12k: 25.8 mV, the 12k has 90 in assembly stock and another maker's land. 37.4k and 8.2k are under the 10k that the SY8089 sheet asks for (p7).
+- **The divider has 25 kOhm at FB instead of 8.2.** The sheet recommends 10k to 1M and calculates with 100k and 50k, 33 kOhm (p7). R40 and R41 stay close to U3.5 as checked in `local_power.py`.
+- **Heat of U3:** the 3.3 V pins of J1 and the header go from 0.17 to **0.16 A** together. The checks of the copper stay at 0.17 A.
+- **Input:** 6 mA more at U3.4 at the lowest +5V. The margins of U6 and the budgets of 2.9 / 3.2 / 3.5 W stay.
+- **Start and power off are as before:** U3 follows VCC_IO through R39. +3V3 comes after VCC_IO and may outlast it when the power goes, by the charge of the same 54 uF. 22 mV do not change that.
+- **BOM:** one line more, R51 keeps the 10k C852211. In the layouts only value and order code of R40 and R41 change.

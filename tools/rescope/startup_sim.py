@@ -98,7 +98,7 @@ Bt 0 t I=(v(five)>3.5 && v(t)<{pmic_ms + 2})?1000*1u:((v(five)<2.6 && v(t)>0.01)
 Ct t 0 1u ic=0
 Rt t 0 1g
 Bcore five 0 I=(v(five)>2.6)?min(1,max(0,v(t)-{pmic_ms}))*{step['core']}/max(v(five),2.6)+((v(t)>{pmic_ms} && v(t)<{pmic_ms + rail_ms})?{c['core']}*.94*.94/{rail_ms}m*(v(t)-{pmic_ms})/{rail_ms}/{eff}/max(v(five),2.6):0):0
-Bthree five 0 I=(v(five)>2.7)?(min(1,max(0,(v(t)-{pmic_ms + .5})/1.2))*{step['three']}+((v(t)>{pmic_ms + .5} && v(t)<{pmic_ms + 1.7})?{c['u3']}*3.318*3.318/1.2m*min(1,max(0,(v(t)-{pmic_ms + .5})/1.2))/{eff}:0))/max(v(five),2.7):0
+Bthree five 0 I=(v(five)>2.7)?(min(1,max(0,(v(t)-{pmic_ms + .5})/1.2))*{step['three']}+((v(t)>{pmic_ms + .5} && v(t)<{pmic_ms + 1.7})?{c['u3']}*3.34*3.34/1.2m*min(1,max(0,(v(t)-{pmic_ms + .5})/1.2))/{eff}:0))/max(v(five),2.7):0
 * U8
 Bs8 0 s8 I=((v(five)>{u8_start} || (v(s8)>0.02 && v(five)>3.47)) && v(s8)<1)?1/224u*1u:((v(five)<3.47 && v(s8)>0.001)?-0.1:0)
 Cs8 s8 0 1u ic=0
@@ -226,7 +226,7 @@ CASES = {
 # PMIC: 3 start steps at most 32 ms apart (AXP313A v1.0 p18), so its first rail may come at once or late. u8_max: an estimate, 2.6 A, and well to both sides of it.
 # load: idle, or half of the peak at 70 % efficiency from the first moment, more than a SoC in reset takes.
 SWEEP = dict(eff=(.75, .95), pmic_ms=(0, 2, 6, 64), u8_max=(1.7, 2.6, 4), load=("idle", "half of the peak"))
-HOLD_V = 3.94          # U8 stays on (TPS63802 EN through R52, R53, docs/WAIVERS.md). U3 needs 3.69 V, the PMIC 3.0 V
+HOLD_V = 3.94          # U8 stays on (TPS63802 EN through R52, R53, docs/WAIVERS.md). U3 needs 3.73 V, the PMIC 3.0 V
 
 
 def sweep(spice, volt=4.845):

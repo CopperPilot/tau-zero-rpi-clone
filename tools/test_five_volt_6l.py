@@ -50,7 +50,7 @@ def test_3v3_accessories_reach_the_efuse():
     """0.1 A from a 3.3 V pin is over 0.07 A at the input. It was left out before, and next to a full TYPEC2 it takes the whole margin at 4.845 V."""
     alone, both = fv.solve(4.845, fv.accessory_W(usb=.5)), fv.solve(4.845, fv.accessory_W(usb=.5, pins_3V3=.1))
     assert alone["margin_A"] - both["margin_A"] > .07 and both["margin_A"] < 0
-    assert fv.accessory_W(pins_3V3=.1) >= .1 * 3.39 / .96  # the best typical efficiency of the SY8089
+    assert fv.accessory_W(pins_3V3=.1) >= .1 * 3.43 / .96  # the best typical efficiency of the SY8089
 
 
 @pytest.mark.parametrize("plug", [4.845, 5., 5.1])

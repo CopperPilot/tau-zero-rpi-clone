@@ -225,7 +225,7 @@
       "ground": "U8.8",
       "sense": "R50.1",
       "sense_return": "R51.2",
-      "input_V": 4.533037,
+      "input_V": 4.53177,
       "input_budget": "U8 start",
       "output_V": [
         4.943152,

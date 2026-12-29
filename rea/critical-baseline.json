@@ -1116,7 +1116,7 @@
   "value": 0.2,
   "sense": "min"
  },
- "bodies.C852795.R40.minimum_gap_mm": {
+ "bodies.C852519.R40.minimum_gap_mm": {
   "value": 0.2,
   "sense": "min"
  },
@@ -1344,7 +1344,7 @@
   "value": 0.2,
   "sense": "min"
  },
- "bodies.C852211.R41.minimum_gap_mm": {
+ "bodies.C6207374.R41.minimum_gap_mm": {
   "value": 0.2,
   "sense": "min"
  },
@@ -3657,7 +3657,7 @@
  "land_part.R41": {
   "value": [
    "Yageo RT0201",
-   "C852211"
+   "C6207374"
   ],
   "sense": "equal"
  },
@@ -3668,7 +3668,7 @@
  "land_part.R40": {
   "value": [
    "Yageo RT0402",
-   "C852795"
+   "C852519"
   ],
   "sense": "equal"
  },
@@ -5807,7 +5807,7 @@
  },
  "body.R40": {
   "value": [
-   "C852795",
+   "C852519",
    [
     1,
     0.5
@@ -5822,7 +5822,7 @@
  },
  "body.R41": {
   "value": [
-   "C852211",
+   "C6207374",
    [
     0.6,
     0.3
@@ -6864,7 +6864,7 @@
   "sense": "equal"
  },
  "clock.model": {
-  "value": "2effdb46b00edc88",
+  "value": "0892521557895f31",
   "sense": "equal"
  },
  "rf.isolation_mm": {
@@ -6892,7 +6892,7 @@
   "sense": "min"
  },
  "feedback_model.U3": {
-  "value": "936036deba6633c1",
+  "value": "57b889e182fd4411",
   "sense": "equal"
  },
  "mlcc.buck.nominal_uF": {
@@ -7631,7 +7631,7 @@
   "sense": "min"
  },
  "dc_drop.U8 start.available_mV": {
-  "value": 466.962,
+  "value": 468.229,
   "sense": "max"
  },
  "land_part.R52": {
@@ -7893,19 +7893,19 @@
   "sense": "min"
  },
  "dc_drop.5 V U2.2.available_mV": {
-  "value": 1672.904,
+  "value": 1677.443,
   "sense": "max"
  },
  "dc_drop.5 V U2.17.available_mV": {
-  "value": 1672.904,
+  "value": 1677.443,
   "sense": "max"
  },
  "dc_drop.5 V U2.20.available_mV": {
-  "value": 1672.904,
+  "value": 1677.443,
   "sense": "max"
  },
  "dc_drop.5 V U3.4.available_mV": {
-  "value": 1944.921,
+  "value": 1950.197,
   "sense": "max"
  },
  "dc_drop.5 V J1.1.available_mV": {
@@ -8900,7 +8900,7 @@
   "sense": "equal"
  },
  "dc_drop.5 V U10.6.available_mV": {
-  "value": 1672.904,
+  "value": 1677.443,
   "sense": "max"
  },
  "load_floor.U10.6.min_V": {

@@ -242,7 +242,7 @@ def test_the_cases_hold_every_full_load_and_the_switch_nodes():
     assert max(rows["ACC_5V"].get(p, 0) for rows in loads.values() for p in ("DP40.2",)) == .52
     for pin in ("J1.9", "DP40.1", "DP40.17"):
         assert max(rows["+3V3"].get(pin, 0) for rows in loads.values()) == necks.PINS_3V3_A
-    assert "at most 0.17 A" in (ROOT / "README.md").read_text()
+    assert "at most 0.16 A" in (ROOT / "README.md").read_text() and necks.PINS_3V3_A >= .16
     assert top("Net-(U2-LX2)") == pytest.approx(1.65, abs=.02) and top("Net-(U3-LX)") > .7356 and top("Net-(U8-L1)") == pytest.approx(1.35, abs=.01)
     assert top("+5V") == pytest.approx(2.299, abs=.001)
     with pytest.raises(ValueError, match="no coil"):
