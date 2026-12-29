@@ -73,7 +73,7 @@
     ],
     "bus_floor_V": 4.634
   },
-  "checklist_sha256": "f29c3cb7321ea8794eb471c4a42c8aac5f44028b252afa6abee8eab9470ad127",
+  "checklist_sha256": "b98bf343a2ae7e882af2b7745c736114844805e1a432c4ead512cf04beb8cb3e",
   "controller_family": "h616",
   "ddr_rules": "micron-tn4113-ddr3",
   "groups": [
@@ -11241,7 +11241,7 @@
     "extra_ohm": {
       "/Wi-Fi BT AP6212/RF_LINE": 50
     },
-    "basis": "Quasi-TEM engineering screen of uniform straight sections with continuous ideal reference planes. Three-width parallel window and tolerance are heuristic. No evidence credit for absent geometry. Mask dimensions and Dk are general JLCPCB values, assumed for JLC06161H-1080A."
+    "basis": "Quasi-TEM engineering screen of uniform straight sections with continuous ideal reference planes. Three-width parallel window and tolerance are heuristic. No evidence credit for absent geometry. Mask dimensions and Dk are general JLCPCB values, assumed for JLC06101H-1080B."
   },
   "feedback": {
     "U3": {

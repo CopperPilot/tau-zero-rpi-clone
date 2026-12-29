@@ -11,7 +11,7 @@ import yaml
 
 from rescope import impedance_table as it
 
-SPEC = {"fab": {"stackup": "JLC06161H-1080A, 1.6 mm: F.Cu / 1080 0.0764 / In1 GND / core 0.6 / In2 sig / 3313 0.0918 / In3 GND / core 0.6 / In4 power / 1080 0.0764 / B.Cu"},
+SPEC = {"fab": {"stackup": "JLC06101H-1080B, 1.0 mm: F.Cu / 1080 0.0764 / In1 GND / core 0.3 / In2 sig / 3313 0.0918 / In3 GND / core 0.3 / In4 power / 1080 0.0764 / B.Cu"},
         "electrical": {"high_speed": [
             {"name": "USB", "nets": ["U_DP", "U_DM"], "kind": "diff_pairs", "diff_impedance_ohm": 90.},
             {"name": "BYTE", "nets": ["DQ0"], "kind": "length_match", "impedance_ohm": 50.},
@@ -53,7 +53,7 @@ def board(tmp_path, usb=.12, gap=.15, dq=.1, rf_layer="F.Cu", tracks=None, prepr
     lines = tracks or [segment("U_DP", "In2.Cu", usb, (10, 10), (30, 10)), segment("U_DM", "In2.Cu", usb, (10, 10 + step), (30, 10 + step)),
                        segment("DQ0", "B.Cu", dq, (10, 20), (16, 20)), segment("DQ0", "B.Cu", .09, (16, 20), (16.4, 20)),
                        segment("/radio/RF", rf_layer, .122, (40, 5), (40, 9)), segment("RST", "F.Cu", .2, (1, 1), (9, 1))]
-    plies = [(prepreg, 3.91), (.6, 4.6), (.0918, 4.1), (.6, 4.6), (.0764, 3.91)]
+    plies = [(prepreg, 3.91), (.3, 4.6), (.0918, 4.1), (.3, 4.6), (.0764, 3.91)]
     stack = ""
     for i, name in enumerate(COPPER):
         stack += f'(layer "{name}" (type "copper") (thickness {.035 if i in (0, 5) else .0152}))'
@@ -65,7 +65,7 @@ def board(tmp_path, usb=.12, gap=.15, dq=.1, rf_layer="F.Cu", tracks=None, prepr
     planes = "".join(zone(n, 0, 0, 50, 30) for n in ("In1.Cu", "In3.Cu", "In4.Cu"))
     edge = '(gr_rect (start 0 0) (end 50 30) (stroke (width 0.05) (type default)) (fill no) (layer "Edge.Cuts") (uuid "00000000-0000-4000-8000-00000000000e"))'
     path = tmp_path / "b.kicad_pcb"
-    path.write_text(f'(kicad_pcb (version 20241229) (generator "test") (general (thickness 1.6)) (paper "A4") (layers {layers}) (setup (stackup {stack})) '
+    path.write_text(f'(kicad_pcb (version 20241229) (generator "test") (general (thickness 1.0)) (paper "A4") (layers {layers}) (setup (stackup {stack})) '
                     f'{nets} {edge} {" ".join(lines)} {lands(lines, also)} {planes} {extra})')
     return path
 
@@ -84,7 +84,7 @@ def test_every_column(tmp_path):
         "differential L3 (In2.Cu)": ["1", "L3 (In2.Cu)", "L2 (In1.Cu) + L4 (In3.Cu)", "differential", "0.1200", "0.150", "-", "90 ohm", "20.000, -10.000", "20.0"],
         "single-ended L1 (F.Cu)": ["2", "L1 (F.Cu)", "L2 (In1.Cu)", "single-ended", "0.1220", "-", "-", "50 ohm", "40.000, -7.000", "4.0"],
         "single-ended L6 (B.Cu)": ["3", "L6 (B.Cu)", "L5 (In4.Cu)", "single-ended", "0.1000", "-", "-", "50 ohm", "13.000, -20.000", "6.0"]}
-    assert "JLC06161H-1080A" in text and "DRAFT" not in text and "1  U_DP, U_DM" in text and "2  RF\n" in text
+    assert "JLC06101H-1080B" in text and "DRAFT" not in text and "1  U_DP, U_DM" in text and "2  RF\n" in text
     # The 0.4 mm neck is named, not hidden. A net without a target is not in the table.
     assert "L6 (B.Cu), single-ended 50 ohm nets, width 0.0900: 0.4 mm in total" in text and "RST" not in text
 
@@ -376,7 +376,7 @@ def test_uncoupled_pieces_near_the_target_pass_and_are_listed_with_their_ohm(tmp
     line, = re.findall(r"^  L3 \(In2.Cu\), 90 ohm, width 0.1200.* mm.*$", text[text.index("do not run side by side"):], re.M)
     assert "U_DP 7.8" in line and "U_DM 7.8" in line and " 96" not in line  # the first .21 mm of each leg are near
     row, = [s for s in it.summary(m) if "alone" in s]
-    assert "In2.Cu" in row and "0.1200" in row and "about 96.5 ohm" in row and "70 to 110" in row
+    assert "In2.Cu" in row and "0.1200" in row and "about 92.6 ohm" in row and "70 to 110" in row
 
 
 def test_every_width_of_the_uncoupled_pieces_is_named(tmp_path):
@@ -410,6 +410,6 @@ def test_a_dram_pair_is_judged_by_its_electrical_length(tmp_path, mm, passes):
 
 
 def test_an_unknown_interface_has_the_tolerance_of_the_table(tmp_path):
-    """0.105 mm: about 103 ohm for 90. Inside the range of USB, outside +/-10 %."""
-    assert not it.refusal(split(tmp_path, apart(.105))[0])
-    assert "+/-10 %" in it.refusal(split(tmp_path, apart(.105), "OTHER")[0])
+    """0.095 mm: about 103 ohm for 90. Inside the range of USB, outside +/-10 %."""
+    assert not it.refusal(split(tmp_path, apart(.095))[0])
+    assert "+/-10 %" in it.refusal(split(tmp_path, apart(.095), "OTHER")[0])

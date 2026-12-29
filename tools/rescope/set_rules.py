@@ -1,6 +1,6 @@
-"""Net classes, rules and DRU for the 6-layer JLC06161H-1080A board (DDR3L x16).
+"""Net classes, rules and DRU for the 6-layer JLC06101H-1080B board (DDR3L x16).
 
-RF50 comes from rea_hardware.quasitem on 1080A (27 Dec 2026):
+RF50 comes from rea_hardware.quasitem on JLC06161H-1080A (27 Dec 2026). JLC06101H-1080B has the same outer prepreg, so the same values:
   outer microstrip (h 0.0764, Dk 3.91, mask): 0.12 -> 51.1 ohm, 0.122 -> 50.7 ohm, 0.155 -> 44.9 ohm
 The In2.Cu and pair values below are from the 3313 stack. docs/fab/stackup/REPORT.md has them for 1080A:
   In2.Cu stripline (0.1088 to In3, 0.55 to In1): 0.12 -> 52.0 ohm, 0.13 -> ~50 ohm
@@ -59,7 +59,7 @@ RULES = {
 }
 
 DRU_TEXT = """(version 1)
-# JLC06161H-1080A, standard 6-layer process: through vias only, 0.15 mm drill minimum,
+# JLC06101H-1080B, standard 6-layer process: through vias only, 0.15 mm drill minimum,
 # POFV (filled and capped) via-in-pad allowed. No blind, buried or micro vias.
 (rule "no_hdi_vias"
   (condition "A.Type == 'Via' && A.Via_Type != 'Through'")

@@ -11,7 +11,7 @@
 
 Left out: the eight `local_routes` rows of the owner's decision (docs/BRIEF.md, last section), applied on `fab/owner-decisions`. Rows that wait for something else are at the end.
 
-**Reference board:** H616_DDR3 of Kononenko-K, boots Linux at 720 MHz [by its author's report](https://github.com/Kononenko-K/Allwinner_H616_Devboard/issues/2). No memory stress test is known. It has 4 layers and is 0.6 mm thick, ours has 6 and 1.6 mm.
+**Reference board:** H616_DDR3 of Kononenko-K, boots Linux at 720 MHz [by its author's report](https://github.com/Kononenko-K/Allwinner_H616_Devboard/issues/2). No memory stress test is known. It has 4 layers and is 0.6 mm thick, ours has 6 and 1.0 mm (1.6 mm until 29 Dec).
 Measured with `docs/fab/common-rows/measure.py`, which calls the gates' own functions. Preparation of the file: [ddr-limits](ddr-limits/REPORT.md). No other open H616 board counts: for the LPDDR4 board of the same author no boot report was found, the Nebula board is in development.
 
 ## A: the checker was wrong
@@ -79,7 +79,7 @@ Still not applied. Each needs the measured values of the final board first.
 | B2, B4, B5, B6, B7, B8 | Acceptable if the final board is inside. B5: the reason for "no waiver" was a spread of 4.34 mm, it is 2.96 now, and the 22 ps limit stays |
 | B1 | Only with **1.02**: the reference's 0.996 is ODT1, an unused line. Later split: **1.02** for data lines and reset (B1a), **1.016** for the command lines (B1b, reference A9 and A13) |
 | V1 to V4, below | Acceptable on the numbers of the final board, in the ball fields only, with the noise of DDR_VREF and a memory test at bring-up ([BRINGUP.md 11.14](../../firmware/BRINGUP.md#1114-noise-of-ddr_vref-and-memory-test)). The planes keep a target of their own |
-| B3 | Only with **2.32**: the reference is 0.55 mm thick, ours 1.6 mm, so its via distances support little. M needs GND vias at BA1 and BA2 |
+| B3 | Only with **2.32**: the reference is 0.55 mm thick, ours 1.0 mm (1.6 mm when this was written), so its via distances support little. M needs GND vias at BA1 and BA2 |
 | B9 | **Refused.** C52 is a +3.3 V capacitor, not a DRAM one; the farthest DRAM capacitor of the reference is C13, 2.07 mm. The name also covers every capacitor of the board. Add vias |
 
 The reference's 4 layers and thinner board also weaken B7 and B8 (barrel delay) and B1 and B2 on the inner layers.

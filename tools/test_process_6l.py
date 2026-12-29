@@ -18,7 +18,7 @@ def test_jlc_process_and_array_escape():
     process = gates["board.jlc_6l"]
     assert process["status"] == "PASS", process["findings"]
     m = process["metrics"]
-    assert m["stack_id"] == "JLC06161H-1080A" and m["min_ring_mm"] >= .075
+    assert m["stack_id"] == "JLC06101H-1080B" and m["min_ring_mm"] >= .075
     assert m["min_track_mm"] >= .09
     for name in ["board.routability", "board.via_structure"]:
         assert gates[name]["status"] in {"PASS", "WARN"}, gates[name]["findings"]

@@ -16,7 +16,7 @@
   {
     "id": "01.03",
     "title": "Resolve specification conflicts",
-    "criteria": "Reconcile historical ten-layer text with the six-layer JLC06161H-1080A copper, H616 with H618 references, external 512 MB DDR3L, 2.4 GHz radio, assembly on both faces and 65 × 30 mm outline. Verify connector functions and advertised compatibility.",
+    "criteria": "Reconcile historical ten-layer text with the six-layer JLC06101H-1080B copper, H616 with H618 references, external 512 MB DDR3L, 2.4 GHz radio, assembly on both faces and 65 × 30 mm outline. Verify connector functions and advertised compatibility.",
     "evidence": "Controlled spec and exception list",
     "stage": "design"
   },
@@ -324,14 +324,14 @@
   {
     "id": "07.02",
     "title": "Resolve drill classification",
-    "criteria": "Match Excellon file functions and coordinates to tooling and plated through holes. Confirm that every plated drill spans F.Cu to B.Cu and that the archive holds no blind, buried or laser drill. Confirm NPTH remains unplated. Check slots with their 0.15 mm minimum ring, annuli, finished holes and the 10.7 to 1 aspect ratio of a 0.15 mm bore in 1.6 mm.",
+    "criteria": "Match Excellon file functions and coordinates to tooling and plated through holes. Confirm that every plated drill spans F.Cu to B.Cu and that the archive holds no blind, buried or laser drill. Confirm NPTH remains unplated. Check slots with their 0.15 mm minimum ring, annuli, finished holes and the 6.7 to 1 aspect ratio of a 0.15 mm bore in 1.0 mm.",
     "evidence": "Reviewed drill map, span counts and CAM confirmation",
     "stage": "design"
   },
   {
     "id": "07.03",
     "title": "Verify via-in-pad construction",
-    "criteria": "Confirm that the order states epoxy filled and capped vias (POFV) and that JLCPCB accepts the 0.15 mm drill in 0.30 mm via copper on the 1.6 mm JLC06161H-1080A build. Review every via that lies in or touches an SMD land, as listed by board.via_lands and tools/rescope/process_checks.py: partial overlaps, both faces, drill registration, mask, fill, cap, planarity and solder wicking.",
+    "criteria": "Confirm that the order states epoxy filled and capped vias (POFV) and that JLCPCB accepts the 0.15 mm drill in 0.30 mm via copper on the 1.0 mm JLC06101H-1080B build. Review every via that lies in or touches an SMD land, as listed by board.via_lands and tools/rescope/process_checks.py: partial overlaps, both faces, drill registration, mask, fill, cap, planarity and solder wicking.",
     "evidence": "Per-location land analysis and supplier process evidence",
     "stage": "design"
   },

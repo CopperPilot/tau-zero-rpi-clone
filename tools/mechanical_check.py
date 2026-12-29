@@ -25,7 +25,6 @@ import hard_constraints as hc
 from hard_constraints import ROOT, PCB, Row, table
 from rea_hardware import sexpr as sx
 
-BOARD_MM = 1.6
 # Plug body 12.35 x 6.5 mm at most, shell 6.65 mm deep: USB Type-C Cable and Connector Specification R2.0, Figure 3-11, p58.
 # Distance of two receptacles side by side at least 12.85 mm: Figure 3-79, p136, informative.
 USB_PLUG, USB_PITCH = (12.35, 6.5), 12.85
@@ -154,6 +153,11 @@ def meet(a, b, slack=.01):
     return a[0] < b[2] - slack and b[0] < a[2] - slack and a[1] < b[3] - slack and b[1] < a[3] - slack
 
 
+def board_mm(root):
+    """Thickness of the board file. 1.6 was typed in here until 29 Dec."""
+    return sx.num(sx.child(sx.child(root, "general"), "thickness"))
+
+
 def tallest(parts, n=5):
     return ", ".join(f"{p.ref} {p.height:.2f}" for p in sorted(parts, key=lambda p: -p.height)[:n])
 
@@ -164,6 +168,7 @@ def check(pcb, project=None, limits=None):
     seen = hc.Seen(pcb)
     parts, lost = parts_of(seen, project)
     by = {p.ref: p for p in parts}
+    thick = board_mm(seen.root)
     rows = []
 
     def add(*args):
@@ -176,7 +181,7 @@ def check(pcb, project=None, limits=None):
     for up, name, key in ((True, "Heights on the front", "top"), (False, "Heights on the back", "bottom")):
         high = max((p.height for p in faces[up]), default=0)
         add(name, f"at most {limits[key]} mm", f"{len(faces[up])} parts, tallest: {tallest(faces[up]) or 'none'} mm", round(high, 1) <= limits[key] and bool(parts))
-    legs = [(p.below - BOARD_MM, p) for p in parts if p.below > BOARD_MM]
+    legs = [(p.below - thick, p) for p in parts if p.below > thick]
     add("Legs through the board", "listed", ", ".join(f"{p.ref} {mm:.2f} mm out of the {'back' if p.top else 'front'}" for mm, p in legs) or "none", None)
 
     missing = [r for r in ("HDMI1", "TYPEC1", "TYPEC2", "TF1", "J1", "DP40") if r not in by]
@@ -222,7 +227,7 @@ def check(pcb, project=None, limits=None):
     near = [f"{p.ref} {p.height:.1f} mm high" for p in parts if p.ref not in ("J1", *hit) and p.top == j1.top and p.height > j1.height and
             meet((j1.box[0] - 1, j1.box[1] - 1, j1.box[2] + 1, j1.box[3] + 1), p.box)]
     add(f"J1: latch, {LATCH} mm high when open", "no part over the housing", (", ".join(hit) or "free") + (f". Taller parts within 1 mm: {', '.join(near)}" if near else ""), not hit)
-    rows += case_rows(seen, parts, legs)
+    rows += case_rows(seen, parts, legs, thick)
     return rows, parts
 
 
@@ -278,7 +283,7 @@ def screw_rows(seen, parts):
                   ", ".join(f"{k} {d:.2f} mm" for k, d in sorted(live.items(), key=lambda i: i[1])) or "none", None)
 
 
-def case_rows(seen, parts, legs):
+def case_rows(seen, parts, legs, thick):
     """What a case for the Pi Zero collides with. The Pi Zero has all its parts on the front."""
     ports = {p.ref: p for p in hc.PORTS}
     off = {r: seen.port(ports[r])[0] - ports[r].pi for r in ports}
@@ -289,7 +294,7 @@ def case_rows(seen, parts, legs):
               ("**Collides**" if abs(off["HDMI1"]) > half else "fits"), None)
     yield Row("Case: USB openings", f"made for micro USB, {CASE['usb_w']} x {CASE['usb_h']} mm", f"USB-C shell {usb.box[2] - usb.box[0]:.2f} x {usb.height:.2f} mm, "
               f"plug body up to {USB_PLUG[0]} x {USB_PLUG[1]} mm. **Collides**", None)
-    room = CASE["board_top"] - BOARD_MM
+    room = CASE["board_top"] - thick
     back = [p for p in parts if not p.top]
     sure = [p for p in back if p.height > room]
     yield Row("Case: space under the board", f"at most {room:.1f} mm with the floor of the base, so less than that inside. The Pi Zero has no parts there",

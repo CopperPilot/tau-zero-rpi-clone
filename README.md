@@ -9,7 +9,7 @@ Values marked **TBF** depend on the final layout. They are *to be filled from th
 
 | | |
 |---|---|
-| Board | 65 × 30 mm, 6 copper layers, through vias only, JLCPCB stackup JLC06161H-1080A, nominal 1.6 mm, parts on both sides |
+| Board | 65 × 30 mm, 6 copper layers, through vias only, JLCPCB stackup JLC06101H-1080B, nominal 1.0 mm, parts on both sides |
 | SoC | Allwinner H616, four Cortex-A53 cores. The device tree limits the clock to 1008 MHz |
 | Memory | 512 MB DDR3L, 16 bits wide: one Samsung K4B4G1646E-BYMA (4 Gbit, 256M × 16). Design clock 648 MHz (DDR3-1296). Timing on the final copper: TBF |
 | Power | USB-C input with an input eFuse, X-Powers AXP313A PMIC, SY8089 buck for 3.3 V, TPS63802 buck-boost for the regulated 5 V of the ports |

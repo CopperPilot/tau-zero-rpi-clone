@@ -511,7 +511,7 @@ def build(pcb):
              "extra_ohm": {RADIO + "RF_LINE": 50},
              "basis": "Quasi-TEM engineering screen of uniform straight sections with continuous ideal reference planes. "
                       "Three-width parallel window and tolerance are heuristic. No evidence credit for absent geometry. "
-                      "Mask dimensions and Dk are general JLCPCB values, assumed for JLC06161H-1080A."}
+                      "Mask dimensions and Dk are general JLCPCB values, assumed for JLC06101H-1080B."}
     clamps = load("clamps")
     clamps["planes"] = [layer(name, pcb) for name in clamps["planes"]]
     fb = feedback(old["feedback"])
