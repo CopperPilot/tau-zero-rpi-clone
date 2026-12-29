@@ -586,3 +586,19 @@ Numbers 12 and 21 in [WAIVERS.md](../../WAIVERS.md), with the same columns. W-A 
 | W-B, **accepted 28 Dec** | Level on DDC and HPD, VCC_HDMI domain | 1.8 V domain, no maximum published (H p25) | 3.4 V | R2, higher than ours: DDC to 5 V through 1.8k and 100 Ohm, HPD to 5 V through 1k. **Read from its schematic**, not measured. R1 has the same circuit but an H618 | 3.3 V through 10k; HPD 3.21 V | No HDMI detection or damaged pins. Ours gives them less voltage and less current than R2 |
 
 TV-out (1d) is not used, and its supply is inside its limits since U10.
+
+## 9. Signal links and supply on the 1.0 mm board
+**Calculated, not measured.** For stackup JLC06101H-1080B (1.0 mm) only. Copper: a copy of a routed base layout (`base_d26b`) with both cores set to 0.3 mm. **The run on the final copper replaces these figures.** Limits come from the standards and data sheets named. Allwinner publishes no drive strength, edge, pad capacitance or package data for these pins, so those are assumed and no row can be better than OPEN.
+
+| Link | Limit (source) | Calculated | Assumed | Basis | Result |
+|---|---|---|---|---|---|
+| **DRAM at 480 MHz** (DDR3-960), CL7 or CL8 with CWL6 | Setup and hold of the memory (D). At tCK 1.875 to below 2.5 ns D allows only CL7 or CL8 with CWL6 | Time left for the SoC, least of setup and hold: read 86 ps, write 91 ps, commands 112 ps. **Write has no eye with 60 Ohm drive and 114 ps edges**, if only the capacitors on the board join GND and +1V35 | SoC drive 30 or 60 Ohm, edge 114 or 400 ps, its termination and package, 100 ps skew between its outputs. Noise of many lines switching is left out | A | **OPEN.** Condition: the SoC must not drive with 60 Ohm and fast edges together. Memory test, BRINGUP.md section 5 |
+| **HDMI 720p60, 1080p60** | Eye mask TP1, HDMI 1.3a | 98 mV or more over the mask; skew in a pair at most 3 ps of 101 ps allowed at 1080p60 | Drive, edge, pad capacitance. Connector and coupling between pairs are left out | A | **OPEN**, positive in every assumed case |
+| **HDMI 2160p30** | the same | -6 to +156 mV over the mask. Below 0 only without termination in the SoC | the same | A | **OPEN, not promised** |
+| **HDMI 2160p60** | The 1.3a mask, used beyond its range: HDMI 2.0 text not at hand | HTX1 is 9 mV under the mask in every assumed case; return loss 7.4 to 7.8 dB | the same | A | **Not supported** |
+| **USB 2.0 high speed, sending** | Template 1 at the connector (U 7.1.2.2) | Over the mask at worst: USB0 5 mV, USB1 21 mV, USB2 30 mV, USB3 29 mV | Edge 300 or 500 ps, SoC capacitance 1 to 10 pF | A | **OPEN**, positive in every assumed case |
+| **USB 2.0 high speed, impedance from the connector** | Outside 70 to 110 Ohm for at most 800 ps at once (U 7.1.6.2) | With 1 pF in the SoC every port keeps it. With 10 pF: USB2 742 ps, USB3 732 ps, **USB0 1006 ps, USB1 879 ps** | SoC capacitance. U recommends at most 10 pF and does not require it | A | USB2, USB3: **OPEN**, inside in both cases. USB0, USB1: **OPEN, fails with 10 pF**. An ESD part of at most 1.0 pF from each line to GND keeps it (781 ps) |
+| **Wi-Fi antenna** (Johanson) | Return loss at least 6.0 dB, 2400 to 2480 MHz (checklist R9.10) | 6.5 dB at worst at the radio; feed loss 0.40 dB. Two matching parts chosen after a measurement: 14.9 dB or more | The antenna on our ground is as good as on the maker's board (J: 6 dB at least) | A | **R9, first board** |
+| **Supply at the SoC and memory** | Ripple of G p9; memory current steps of D | No rail is outside its limit for certain. For AVCC a full 0.1 A step in 100 ns is not covered: 0.05 A is | Loop of the regulators, capacitors at the makers' typical curves | A | **OPEN** |
+
+Scripts: `ddr_eye.py --clock 480 --return both`, `pair_link.py hdmi` and `usb`, `antenna_link.py`, `pdn.py`, all in `tools/rescope/`. The DRAM row includes one GND via more than the base, at (144.80, 110.05).

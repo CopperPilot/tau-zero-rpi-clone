@@ -11,11 +11,11 @@ Values marked **TBF** depend on the final layout. They are *to be filled from th
 |---|---|
 | Board | 65 × 30 mm, 6 copper layers, through vias only, JLCPCB stackup JLC06161H-1080A, nominal 1.6 mm, parts on both sides |
 | SoC | Allwinner H616, four Cortex-A53 cores. The device tree limits the clock to 1008 MHz |
-| Memory | 512 MB DDR3L, 16 bits wide: one Samsung K4B4G1646E-BYMA (4 Gbit, 256M × 16). Design clock 648 MHz (DDR3-1296). Timing on the final copper: TBF |
+| Memory | 512 MB DDR3L, 16 bits wide: one Samsung K4B4G1646E-BYMA (4 Gbit, 256M × 16). Design clock 480 MHz (DDR3-960). Calculated, not measured: it holds unless the H616 drives weakly and with fast edges at the same time, which Allwinner does not publish ([table](docs/fab/electrical/TABLES.md#9-signal-links-and-supply-on-the-10-mm-board)). Timing on the final copper: TBF |
 | Power | USB-C input with an input eFuse, X-Powers AXP313A PMIC, SY8089 buck for 3.3 V, TPS63802 buck-boost for the regulated 5 V of the ports |
 | Wireless | AMPAK AP6212 module: Wi-Fi 802.11 b/g/n, 2.4 GHz only, and Bluetooth 4.1. Chip antenna on the board, no antenna connector. Radio range and tuning: TBF, then measured |
-| Display | Mini-HDMI. U-Boot shows nothing on it. Linux needs patches that are in our image, never run on this board, see [Software](#software) |
-| USB | Two USB-C connectors, and two more USB 2.0 ports on J1 |
+| Display | Mini-HDMI, designed for up to 1080p60. 2160p30 may work and is not promised. 2160p60 is not supported. Calculated, not measured ([table](docs/fab/electrical/TABLES.md#9-signal-links-and-supply-on-the-10-mm-board)). U-Boot shows nothing on it. Linux needs patches that are in our image, never run on this board, see [Software](#software) |
+| USB | Two USB-C connectors, and two more USB 2.0 ports on J1. High speed (480 Mbit/s) is calculated, not measured ([table](docs/fab/electrical/TABLES.md#9-signal-links-and-supply-on-the-10-mm-board)) |
 | Storage | microSD socket and 16 MB SPI flash (Winbond W25Q128JV) |
 | Expansion | 40-pin header (pinout differs in part from a Raspberry Pi, see below) and J1, a 24-contact 0.5 mm ribbon connector |
 | Service | RESET and FEL buttons, 16 test pads (rails, UART, power-on, ground) |
