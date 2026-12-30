@@ -887,7 +887,7 @@ The return current of a line that changes planes is bounded on two sides: only t
 - **The step from 40 to 45 Ohm is small, and the ohms are inferred.** At 40 Ohm write has 115 ps left. So the limit lies just above the range that we assume for our data drive code 0x0e. The reference board runs the same code.
 - Training of each data bit puts the strobe in the middle: then write has 165 and read 176 ps. Commands are not trained. Spare voltage is least at DM1: 21 mV at 40 Ohm and 114 ps.
 
-Scripts: `ddr_eye.py --clock 480 --return both`, `pair_link.py hdmi` and `usb`, `antenna_link.py`, `lx_coupling.py`, `rf_neighbours.py`, `pdn.py`, all in `tools/rescope/`. The GND via at (144.80, 110.05) that the DRAM row needs is on the board.
+Scripts: for the DRAM row and its table `ddrset.py` (sets `chosen` for write, `odt08` for read and commands) and `ddr_margins.py`, which names all settings and assumptions with the time left per group; `ddr_eye.py` does the calculation, but its built-in cases, 30 and 60 Ohm, are not those of the table. Also `pair_link.py hdmi` and `usb`, `antenna_link.py`, `lx_coupling.py`, `rf_neighbours.py`, `pdn.py`, all in `tools/rescope/`. The GND via at (144.80, 110.05) that the DRAM row needs is on the board.
 
 ## 10. Bending of the 1.0 mm board
 **Accepted by the owner, 30 Dec: 1.0 mm (JLC06101H-1080B), including that it bends more easily than 1.6 mm.** Three conditions: README tells the user how to handle it; the spacer is checked again on the release board (checklist R6.16); every file says 1.0 mm (`tools/rescope/board_mm.py`, checklist R8.17).
