@@ -677,6 +677,53 @@ Step `reset-dram` of `rea/critical.json`. The owner moved "DDR3L start" to R9 on
 
 Scripts: `tools/rescope/ddr_eye.py`. The comparison of the two boards is not in the repository.
 
+## Supply vias of four small capacitors: DRAFTS B28 to B31, 30 Dec 2026, not applied
+
+`board.decoupling` asks for a via within 0.7 mm of each pad of a capacitor, and that this via meets a pour on a power layer. Four supply pads miss it and stay red on `h14` unless D finds room. **Measured on an unfinished `h14` (md5 f9ad57b5, 30 Dec 13:29); to be read again on the released one.**
+
+**Where the 0.7 mm comes from: the pipeline, without a source.** `rea_hardware/decap.py`, `PAD_VIA_MM`, since v184 (16 Dec): "pad centre to the via that takes it to its plane (0402: the via just off the pad's end)". It is a figure for the drawing of a 0402, not for its effect.
+
+**What the makers ask:**
+- **H616 guide V1.0, 1.4.1 (PDF p. 9):** 100 nF each at VCC-IO, VCC-PC, VCC-PE, VCC-PG, VCC-PLL and VCC-EFUSE, "placed at the pin". VCC-DRAM: 10 uF or more near the SoC. VCC_EPHY (U1.E18, CS19) is not named.
+- **The same, 2.4 (PDF p. 16), for the memory:** as near as possible to the supply pins, best on the back under them; at least one supply via and one GND via for each capacitor. **No distance.**
+- **Samsung K4B4G1646E Rev 1.1:** says nothing about decoupling capacitors or their vias.
+
+**Two ways of measuring.** The first is the gate's. The second is the way the current takes: from the pad through tracks, vias and pours to the ball. [ball_way.py](common-rows/ball_way.py) measures it, `tools/rescope/cap_vias.py` the first. The reference is H616_DDR3 of Kononenko-K; it has four layers and names no power layer, so any pour counts there, which is the milder rule.
+
+| Capacitor | Pad to its via, gate, mm | The same on the reference | Pad to its ball, straight / through the copper, mm | The same ball on the reference, nearest capacitor up to 4.7 uF |
+|---|---|---|---|---|
+| **CS19**, 1 uF, +3V3_VCC_IO, U1.E18 | its via at 0.68 leads to the ball, but meets no pour. The next one that does is 4.65 away | 3.3 V, 100 nF: 1.47 (C61), 1.82 (C62) | **0.43 / 1.44** | **8.06 / no way within 6** |
+| **CS13**, 100 nF, +1V8, U1.D12 | **1.27** | 1.8 V: 0.89 (C53, 2.2 uF); no via with a pour within 6 mm for C14 (1 uF) and C58 (100 nF) | **1.46 / 1.68** | **4.66 / 6.36** (C53) |
+| **CD11**, 100 nF, +1V35, UD1.N9 | **0.97** | at the memory, 1 uF: 0.70 to 2.48, five of seven over 1.0 | **0.44 / 2.09** | **6.38 / 10.6** (C12, which serves the SoC) |
+| **CC6**, 100 nF, +3V3, pin 1 of the header | **1.05** | 3.3 V, 100 nF: 1.47, 1.82, both at the SoC. It has none at a header | no ball | none |
+
+| # | Limit | Old | New | Source supporting the new value | Ours, unfinished `h14` | Risk at bring-up |
+|---|---|---|---|---|---|---|
+| DRAFT B28 | CS19.1 to ball U1.E18 through the copper, mm, in place of a via to a pour | via within 0.7 | `1.5` | Guide 1.4.1: at the pin; 2.4: a via of its own. Reference: nothing within 8 mm of this ball | 1.44 | CS19 does not help the other balls of the rail. They have CS16 to CS18 and CS14 |
+| DRAFT B29 | CS13, supply pad to its via, mm | 0.7 | `1.3` | Guide 1.4.1: at the pin of VCC-PLL. Reference: 100 nF at 3.3 V with 1.82; at this ball 4.7 mm away. **Its only 1.8 V capacitor that this measure finds has 0.89** | 1.27 | More ripple on the PLL supply above some 10 MHz |
+| DRAFT B30 | CD11, supply pad to its via, mm | 0.7 | `1.0` | Guide 2.4 names no distance. Reference: up to 2.48 at the memory, with this supply | 0.97 | Less effective above some 100 MHz. Memory test with 0 errors, cold and warm |
+| DRAFT B31 | CC6, supply pad to its via, mm | 0.7 | `1.1` | **Weak.** No maker says anything about it, and the reference has only capacitors at the SoC to compare | 1.05 | Small: CC1, 10 uF, stands 0.83 mm beside it with its via at 0.23 |
+
+**Against them:**
+- **B10 and B12, the same limit for whole groups of capacitors, were refused in review on 29 Dec,** and 0.7 mm kept for the memory's capacitors, because D could set the vias. These four are for one capacitor each, and only for the case that D finds no room.
+- **The reference is a board that starts, by its author's report.** It does not show how much ripple it has.
+- `cap_vias.py` and `answers.py` answer none of these findings. If a row is accepted, the reader and its tests have to be written first.
+
+**Supply figures with the capacitors as they lie** (`tools/rescope/pdn.py`, capacitors at their worst, the whole maximum of the rail as one step in 100 ns, regulator loop assumed at 300 kHz). CD11 and CC6 lie as on `h13`; their rails were calculated there, because the unfinished `h14` has unfilled zones on them.
+
+| Rail | Its capacitor here | Held of needed | |
+|---|---|---|---|
+| +1V8 | CS13 | 0.10 of 0.1 A, with a loop of 300 kHz or faster | **not provable** |
+| VCC_IO | CS19 | 0.20 of 0.2 A, with 300 kHz or faster | **not provable** |
+| DRAM, at the memory | CD11 | 0.2 of 0.2 A, with 100 kHz or faster; in 10 ns 0.17 A | **not provable** |
+| DRAM, at the SoC | CD11 | 0.17 of 0.17 A, with 50 kHz or faster | **not provable** |
+| +3V3, radio and SD card | CC6 | 0.47 of 0.32 A and 0.89 of 0.2 A | inside, on typical curves of the makers |
+| AVCC | none of the four | **0.074 of 0.1 A** | **missed**, as before. It hangs on C56, C57 and U10 |
+
+- "Not provable" stands for the loop of the regulators, which their makers do not publish. The four vias do not decide it.
+- The 0.1 A and 0.2 A of the SoC are its whole maximum, not a published step.
+- |Z| at ball E18 alone on `h13`: 95 mOhm at 1 MHz, 37 at 10, 542 at 50. Only M18 is better at 50 MHz among the five balls of VCC_IO.
+
 ## Accepted waivers reach the gates
 
 - **One reader:** `limits.waived()` in `tools/rescope/limits.py` reads the first table of WAIVERS.md, as before. Two places ask it: `limits.py` for values in the profile, `answers.py` for findings of the gates. `answers.py` serves `board.critical` (`check_design.py`, `split_critical.py`), `board.high_speed`, `board.ddr`, `board.decoupling`, `board.route_quality` (`release.py`, `--base`) and `ddr_limits.py`.
