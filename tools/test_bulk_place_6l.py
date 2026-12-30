@@ -92,6 +92,7 @@ def test_a_missing_part_or_a_wrong_net_fails():
 def test_the_sum_at_the_soc_counts_and_not_the_name(monkeypatch):
     """C53 may go to the inductor when another part takes its place. A part that is far, or at the inductor, does not count."""
     monkeypatch.setattr(bp, "RAILS", {NET: ("LP2.2", 28.6)})
+    monkeypatch.setattr(bp, "NEAR", {})
     def ask(x, small=20):
         extra = (pad("CP7", "1", NET, 4., 0), pad("CP7", "2", "GND", 4., 1.6))
         b = board(x, ground=((x, 2.6), (4., 2.6)), extra=extra)
@@ -101,6 +102,26 @@ def test_the_sum_at_the_soc_counts_and_not_the_name(monkeypatch):
     assert ask(11.)[:2] == (20., {"C53"}) and "C53 22 uF" in ask(11.)[2][0]
     assert ask(11., 30.) == (30., {"C53"}, [])
     assert not ask(2., None)[1] and ask(2., None)[2]
+
+
+@pytest.mark.parametrize("small, x, want", [
+    ({}, (), 0),                                                                  # the sum is met by one large part: that alone was the gap in this check
+    ({"C1": 2.2, "C2": 2.2}, (1., 2.), 2),
+    ({"C1": 10., "C2": 2.2}, (1., 2.), 2),                                         # a larger part in the same place is no less
+    ({"C1": 2.2, "C2": 1.}, (1., 2.), 1),
+    ({"C1": 2.2, "C2": 2.2}, (1., 2.7), 1)])
+def test_the_guide_also_draws_small_capacitors_near_the_balls(monkeypatch, small, x, want):
+    monkeypatch.setattr(bp, "RAILS", {NET: ("LP2.2", 28.6)})
+    monkeypatch.setattr(bp, "NEAR", {NET: (2, 2.2, 2.55)})
+    extra = [q for ref, at in zip(small, x) for q in (pad(ref, "1", NET, at, 0), pad(ref, "2", "GND", at, 1.6))]
+    b = board(4., ground=[(at, 2.5) for at in (4., *x)], extra=extra)
+    sums, _, _, bad = bp.at_soc(b, WHOLE, {"C53": 47.} | small)
+    assert sums[NET][0] >= 47 and bool(bad) == (want < 2)
+    assert want == 2 or f"{want} of 2 capacitors of 2.2 uF or more" in bad[0]
+
+
+def test_the_small_capacitors_are_those_of_the_guide():
+    assert bp.NEAR == {"+0V9_VDD_CPU": (3, 2.2, 2.15), "+0V9_VDD_SYS": (2, 2.2, 2.55)}
 
 
 def test_the_rails_of_this_board():

@@ -4,7 +4,9 @@
 
 Allwinner's guide (p9) wants this capacitance "close to the pins" and gives no distance. MAX_BALL_MM and MAX_VIA_MM are our own choice.
 Counted is every capacitor of the rail that passes check(): near a ball, nearer to it than to the inductor, with a GND via of its own. Together they
-must reach the nominal value that the guide draws at the SoC. The capacitors at the inductor belong to the converter: converter_caps.py.
+must reach the nominal value that the guide draws at the SoC. The sum alone lets one large part stand for all, so the small ones that the guide draws
+"close to SOC" are counted as well: NEAR. Their distance is not the guide's figure but that of
+the farthest 2.2 uF part of the reference board on the same rail, measured with this script. It has 7 of them on VDD_SYS and 4 on VDD_CPU. The capacitors at the inductor belong to the converter: converter_caps.py.
 Distances run from land centre to land centre through the copper of the net (lands, tracks, refilled pours), from layer to layer only at
 vias, whose height is not counted. They are measured on a grid and may read up to 3 % long.
 """
@@ -20,6 +22,8 @@ ROOT = Path(__file__).resolve().parents[2]
 BOARD = ROOT / "hardware/tau-zero-rpi-clone.kicad_pcb"
 # rail: (land of its inductor, nominal uF at the SoC, H616 guide V1.0 p9 as in docs/fab/electrical/TABLES.md 2b)
 RAILS = {"+0V9_VDD_CPU": ("LP2.2", 22 + 3 * 2.2), "+0V9_VDD_SYS": ("LP1.2", 2 * 22 + 2 * 2.2), "+1V35_VCC_DRAM": ("LP3.2", 10)}
+# rail: (number of small capacitors, nominal uF of each, most mm to a ball). Number and value from the same drawing: C6, C8, C10 and C14, C16. Its places marked NC are not counted.
+NEAR = {"+0V9_VDD_CPU": (3, 2.2, 2.15), "+0V9_VDD_SYS": (2, 2.2, 2.55)}
 MAX_BALL_MM, MAX_VIA_MM = 5.0, 1.0
 SOC, GRID, REACH = "U1", .05, 25.
 STEPS = [(i, j, math.hypot(i, j) * GRID) for i in range(-2, 3) for j in range(-2, 3) if math.gcd(i, j) == 1]
@@ -130,6 +134,12 @@ def at_soc(board, fills, uF):
         if have < asked - 1e-9:
             bad.append(f"{net}: {have:.4g} uF at {SOC}, at least {asked:.4g} asked (H616 guide p9). Not counted: "
                        + (", ".join(f"{ref} {uF[ref]:g} uF ({out[ref]})" for ref in parts if why[ref]) or "none"))
+        count, small, most = NEAR.get(net, (0, 0, 0))
+        close = [ref for ref in parts if not why[ref] and measured[ref]["ball_mm"] <= most]
+        good = [ref for ref in close if uF[ref] >= small - 1e-9]
+        if len(good) < count:
+            bad.append(f"{net}: {len(good)} of {count} capacitors of {small:g} uF or more within {most} mm of a ball (number and value: H616 guide p9; "
+                       f"distance: the reference board). There: {', '.join(f'{ref} {uF[ref]:g} uF' for ref in close) or 'none'}")
     return sums, rows, out, bad
 
 
