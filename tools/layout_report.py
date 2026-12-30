@@ -39,7 +39,8 @@ TESTS_NOT = ["test_answers_6l.py", "test_antenna_link_6l.py", "test_channel_6l.p
          "test_route_limits_6l.py", "test_simple_models_6l.py", "test_startup_6l.py", "test_supply.py", "test_supply_crossing_6l.py", "test_thermal_6l.py",
          "test_built_limits_6l.py", "test_first_board_6l.py", "test_u8_capacitors_6l.py", "test_vref_space_6l.py", "test_command_space_6l.py", "test_sense_6l.py", "test_cap_vias_6l.py",
          "test_branch_rows_6l.py", "test_review_drafts_6l.py", "test_field_6l.py", "test_one_thread_6l.py", "test_plate_6l.py", "test_stackup_6l.py",
-         "test_channel_6l.py", "test_antenna_link_6l.py", "test_pair_link_6l.py", "test_ddr_eye_6l.py", "test_pdn_6l.py"]
+         "test_channel_6l.py", "test_antenna_link_6l.py", "test_pair_link_6l.py", "test_ddr_eye_6l.py", "test_pdn_6l.py",
+         "test_antenna_loop_6l.py", "test_antenna_match_6l.py", "test_u8_loop_6l.py"]
 # Not about copper: the spec's positions, the model library, project settings, recorded profiles
 OTHER = {"Gate board.contract", "Gate kicad.models", "check_kicad.py", "make_critical.py"}
 OPEN_DRC = {"unconnected_items", "track_dangling", "via_dangling", "isolated_copper"}
