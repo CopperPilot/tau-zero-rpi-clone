@@ -9,7 +9,7 @@
     "01.06"
    ],
    "evidence": "rea/evidence/kicad.md",
-   "author": "abc9",
+   "author": "abc9d808021527477",
    "reviewer": "",
    "accepted": false,
    "sha256": null
@@ -24,7 +24,7 @@
     "07.04"
    ],
    "evidence": "rea/evidence/fabrication.md",
-   "author": "a2ae",
+   "author": "a2ae3269da37674e5",
    "reviewer": "",
    "accepted": false,
    "sha256": null
@@ -40,7 +40,7 @@
     "08.02"
    ],
    "evidence": "rea/evidence/assembly.md",
-   "author": "a2ae",
+   "author": "a2ae3269da37674e5",
    "reviewer": "",
    "accepted": false,
    "sha256": null
@@ -52,7 +52,7 @@
     "08.01"
    ],
    "evidence": "rea/evidence/sourcing.md",
-   "author": "a2ae",
+   "author": "a2ae3269da37674e5",
    "reviewer": "",
    "accepted": false,
    "sha256": null
@@ -65,7 +65,7 @@
     "02.04"
    ],
    "evidence": "rea/evidence/pinout.md",
-   "author": "a1846",
+   "author": "a1846af6936c4aee0",
    "reviewer": "",
    "accepted": false,
    "sha256": null
@@ -78,7 +78,7 @@
     "04.02"
    ],
    "evidence": "rea/evidence/power-sequence.md",
-   "author": "a1846",
+   "author": "a1846af6936c4aee0",
    "reviewer": "",
    "accepted": false,
    "sha256": null
@@ -86,13 +86,14 @@
   "ddr-bringup": {
    "show": "Memory map, start sequence and the first memory test, with its stop limits",
    "checklist": [
+    "04.07",
     "04.05",
     "04.06",
     "05.03",
     "08.06"
    ],
    "evidence": "rea/evidence/ddr-bringup.md",
-   "author": "a85",
+   "author": "a85f5d6ed348ff0e1",
    "reviewer": "",
    "accepted": false,
    "sha256": null
@@ -104,7 +105,7 @@
     "05.05"
    ],
    "evidence": "rea/evidence/usb-channel.md",
-   "author": "a85",
+   "author": "a85f5d6ed348ff0e1",
    "reviewer": "",
    "accepted": false,
    "sha256": null
@@ -115,10 +116,11 @@
     "03.07",
     "05.09",
     "06.03",
-    "06.05"
+    "06.05",
+    "06.07"
    ],
    "evidence": "rea/evidence/sensitivity.md",
-   "author": "a85",
+   "author": "a85f5d6ed348ff0e1",
    "reviewer": "",
    "accepted": false,
    "sha256": null
@@ -127,11 +129,10 @@
    "show": "Every accepted waiver, owner decision and open point, with its risk at bring-up",
    "checklist": [
     "01.03",
-    "01.04",
-    "06.07"
+    "01.04"
    ],
    "evidence": "rea/evidence/risk-register.md",
-   "author": "a1846",
+   "author": "a1846af6936c4aee0",
    "reviewer": "",
    "accepted": false,
    "sha256": null

@@ -75,7 +75,18 @@ def test_the_prototype_record_names_the_cases_of_the_gate():
     for name, case in record["cases"].items():
         assert case["evidence"] == f"rea/evidence/{name}.md" and case["show"] and set(case["checklist"]) <= items
         if case["accepted"]:        # who wrote it does not sign it
-            assert record["inputs_sha256"] and case["sha256"] and case["author"] and case["reviewer"] not in ("", case["author"])
+            assert record["inputs_sha256"] and case["sha256"] and _two_people(case["author"], case["reviewer"])
+
+
+def _two_people(author, reviewer):
+    """Full names of agents, 17 characters. A short one and its full form are one person."""
+    return all(re.fullmatch(r"a[0-9a-f]{16}", who) for who in (author, reviewer)) and author != reviewer
+
+
+def test_nobody_signs_his_own_evidence_under_a_short_name():
+    me, other = "abc9d808021527477", "a65091782ca08a87b"
+    assert _two_people(me, other)
+    assert not any(_two_people(*pair) for pair in ((me, me), ("abc9", me), (me, "abc9"), (me, ""), ("", other)))
 
 
 def _items(node):
