@@ -45,5 +45,8 @@
 <text x="680" y="242">Paste, share of the land: 134 % (6 pads)</text>
 <text x="680" y="261">Maker&#x27;s tolerance: ball 0.185 to 0.225, mask up to</text>
 <text x="680" y="277">+0.05</text>
-<text x="680" y="296" font-weight="bold">Result: fits</text>
+<text x="680" y="296">Stack: land is 97 % of the ball, 71 to 129 % over all</text>
+<text x="680" y="312">tolerances</text>
+<text x="680" y="331">Stack against IPC: at or above IPC least</text>
+<text x="680" y="350" font-weight="bold">Result: fits</text>
 </svg>

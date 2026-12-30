@@ -29,5 +29,10 @@
 <text x="680" y="204" font-weight="bold">largest edge difference 0.000; centres within 0.000 mm</text>
 <text x="680" y="223">Mask opening past the land: +0.000</text>
 <text x="680" y="242">Paste, share of the land: 100 % (pad 1 2)</text>
-<text x="680" y="261" font-weight="bold">Result: fits</text>
+<text x="680" y="261">Stack, all tolerances added / as IPC adds them: toe</text>
+<text x="680" y="277">+0.125 / +0.185, heel -0.225 / -0.095, side -0.050 /</text>
+<text x="680" y="293">-0.000</text>
+<text x="680" y="312">Stack against IPC: BELOW IPC least, with the maker&#x27;s</text>
+<text x="680" y="328">own land: heel -0.095 (pad 1), least +0.00</text>
+<text x="680" y="347" font-weight="bold">Result: fits</text>
 </svg>

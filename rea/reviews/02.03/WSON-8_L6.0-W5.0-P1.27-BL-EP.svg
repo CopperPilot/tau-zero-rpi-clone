@@ -69,7 +69,12 @@
 <text x="680" y="329">Paste, share of the land: 100 % (9 pads)</text>
 <text x="680" y="348">Maker&#x27;s tolerance: b 0.35 to 0.48, L 0.55 to 0.65,</text>
 <text x="680" y="364">body +/-0.10</text>
-<text x="680" y="383">Note: Toe 0.65 past the terminal: long lands, no</text>
-<text x="680" y="399">fault. Paste covers the whole exposed pad</text>
-<text x="680" y="418" font-weight="bold">Result: accepted, see note</text>
+<text x="680" y="383">Stack, all tolerances added / as IPC adds them: toe</text>
+<text x="680" y="399">+0.522 / +0.583, heel -0.148 / -0.046, side -0.030 /</text>
+<text x="680" y="415">+0.025</text>
+<text x="680" y="434">Stack against IPC: BELOW IPC least: heel -0.046 (pad</text>
+<text x="680" y="450">1), least +0.00</text>
+<text x="680" y="469">Note: Toe 0.65 past the terminal: long lands, no</text>
+<text x="680" y="485">fault. Paste covers the whole exposed pad</text>
+<text x="680" y="504" font-weight="bold">Result: accepted, see note</text>
 </svg>

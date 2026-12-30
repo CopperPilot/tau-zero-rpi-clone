@@ -311,15 +311,21 @@
 <rect x="680" y="147" width="22" height="14" fill="none" stroke="#0a7d28" stroke-width="2.5" rx="7"/>
 <text x="710" y="158">pin A1</text>
 <text x="680" y="186" font-weight="bold">Source: Samsung K4B4G1646E Rev 1.1 p7 (outline only)</text>
-<text x="680" y="205">Blue land: IPC-7351 table as printed at</text>
-<text x="680" y="221">resources.altium.com/p/whats-your-bga-land-pattern-and-footprint</text>
-<text x="680" y="237">(second hand, the standard was not at hand): ball</text>
-<text x="680" y="253">0.50, land 0.40, allowed 0.35 to 0.45</text>
-<text x="680" y="272">Pad A1: ours 0.348 x 0.348, theirs 0.400 x 0.400</text>
-<text x="680" y="291" font-weight="bold">largest edge difference 0.026; centres within 0.000 mm</text>
-<text x="680" y="310">Mask opening past the land: +0.000</text>
-<text x="680" y="329">Paste, share of the land: 100 % (96 pads)</text>
-<text x="680" y="348">Maker&#x27;s tolerance: ball +/-0.05, body +/-0.10</text>
-<text x="680" y="367">Note: Land 0.348 is at the lower end of 0.35 to 0.45</text>
-<text x="680" y="386" font-weight="bold">Result: fits</text>
+<text x="680" y="205">Blue land: IPC-7352 table 3-11 as KiCad&#x27;s footprint</text>
+<text x="680" y="221">generator quotes it (second hand): land 25 % (least),</text>
+<text x="680" y="237">20 % (nominal) or 15 % (most) under the ball. Nominal</text>
+<text x="680" y="253">0.40, least 0.375. TI asks 0.40 at 0.8 pitch for its</text>
+<text x="680" y="269">own nFBGA (SPRAA99C table 2-1)</text>
+<text x="680" y="288">Pad A1: ours 0.348 x 0.348, theirs 0.400 x 0.400</text>
+<text x="680" y="307" font-weight="bold">largest edge difference 0.026; centres within 0.000 mm</text>
+<text x="680" y="326">Mask opening past the land: +0.000</text>
+<text x="680" y="345">Paste, share of the land: 100 % (96 pads)</text>
+<text x="680" y="364">Maker&#x27;s tolerance: ball +/-0.05, body +/-0.10</text>
+<text x="680" y="383">Stack: land is 70 % of the ball, 54 to 89 % over all</text>
+<text x="680" y="399">tolerances</text>
+<text x="680" y="418">Stack against IPC: BELOW IPC least: land 0.348, least</text>
+<text x="680" y="434">0.375</text>
+<text x="680" y="453">Note: Land 0.348 is 30 % under the ball, IPC least is</text>
+<text x="680" y="469">25 %. Samsung&#x27;s sheet gives no land</text>
+<text x="680" y="488" font-weight="bold">Result: fits</text>
 </svg>

@@ -111,7 +111,11 @@
 <text x="680" y="292">Smallest annular ring 0.225 (pad 20)</text>
 <text x="680" y="311">Maker&#x27;s tolerance: +/-0.2 up to 4 mm, pads 0.03 in</text>
 <text x="680" y="327">place</text>
-<text x="680" y="346">Note: Shell lands 0.15 narrower (0.075 a side), rear</text>
-<text x="680" y="362">slot 0.10 longer</text>
-<text x="680" y="381" font-weight="bold">Result: accepted, see note</text>
+<text x="680" y="346">Stack, all tolerances added / as IPC adds them: toe</text>
+<text x="680" y="362">-0.025 / +0.041, heel not given, side -0.045 / -0.029</text>
+<text x="680" y="381">Least play of a pin in its hole +0.120</text>
+<text x="680" y="400">Stack against IPC: no published least</text>
+<text x="680" y="419">Note: Shell lands 0.15 narrower (0.075 a side), rear</text>
+<text x="680" y="435">slot 0.10 longer</text>
+<text x="680" y="454" font-weight="bold">Result: accepted, see note</text>
 </svg>

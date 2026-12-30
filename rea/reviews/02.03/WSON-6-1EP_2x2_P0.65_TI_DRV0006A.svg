@@ -47,5 +47,11 @@
 <text x="680" y="223">Mask opening past the land: +0.000</text>
 <text x="680" y="242">Paste, share of the land: 87 % (pad 7), 100 % (6 pads)</text>
 <text x="680" y="261">Maker&#x27;s tolerance: mask up to +0.07</text>
-<text x="680" y="280" font-weight="bold">Result: fits</text>
+<text x="680" y="280">Stack, all tolerances added / as IPC adds them: toe</text>
+<text x="680" y="296">+0.075 / +0.135, heel -0.175 / -0.073, side -0.100 /</text>
+<text x="680" y="312">-0.050</text>
+<text x="680" y="331">Stack against IPC: BELOW IPC least, with the maker&#x27;s</text>
+<text x="680" y="347">own land: toe +0.135 (pad 1), least +0.20; heel -0.073</text>
+<text x="680" y="363">(pad 1), least +0.00; side -0.050 (pad 1), least -0.04</text>
+<text x="680" y="382" font-weight="bold">Result: fits</text>
 </svg>

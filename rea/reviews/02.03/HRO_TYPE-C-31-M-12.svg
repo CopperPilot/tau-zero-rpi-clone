@@ -89,6 +89,10 @@
 <text x="680" y="273">Paste, share of the land: 100 % (12 pads)</text>
 <text x="680" y="292">Smallest annular ring 0.199 (pad 2)</text>
 <text x="680" y="311">Maker&#x27;s tolerance: +/-0.05 on the layout</text>
-<text x="680" y="330">Note: Shell lands larger than asked, slots 0.05 wider</text>
-<text x="680" y="349" font-weight="bold">Result: accepted, see note</text>
+<text x="680" y="330">Stack, all tolerances added / as IPC adds them: toe</text>
+<text x="680" y="346">+0.015 / +0.082, heel not given, side -0.050 / -0.000</text>
+<text x="680" y="365">Least play of a pin in its hole +0.020</text>
+<text x="680" y="384">Stack against IPC: no published least</text>
+<text x="680" y="403">Note: Shell lands larger than asked, slots 0.05 wider</text>
+<text x="680" y="422" font-weight="bold">Result: accepted, see note</text>
 </svg>

@@ -53,9 +53,72 @@ Ours is moved and turned onto the maker's pin by pin name, never mirrored. All n
 | UW1 | C2798300 | [AP6212_12x12_P0.90_AMPAK](AP6212_12x12_P0.90_AMPAK.svg) | maker's land | AP6212 p14 (PDF page 16), body p13 | largest edge difference 0.001; centres within 0.000 | fits |
 | XS1 | C5210655 | [CRYSTAL-SMD_4P-L2.0-W1.6-BL](CRYSTAL-SMD_4P-L2.0-W1.6-BL.svg) | maker's land | YXC YSX211SL p1 | largest edge difference 0.000; centres within 0.000 | fits |
 | YW1 | C136078 | [CRYSTAL-SMD_4P-L3.2-W2.5-BL](CRYSTAL-SMD_4P-L3.2-W2.5-BL.svg) | maker's land | HELE X3S026000BG1S-HU p1 | largest edge difference 0.000; centres within 0.000 | fits |
-| ANT1 | C50311081 | [ANT-SMD_4P-L1.0-W0.5_2450AT07A0100001T](ANT-SMD_4P-L1.0-W0.5_2450AT07A0100001T.svg) | maker's land | Abracon AANI-CH-0070 Rev A p4 | largest edge difference 0.000; centres within 0.000 | fits |
+| ANT1 | C50311081 | [ANT-SMD_4P-L1.0-W0.5_2450AT07A0100001T](ANT-SMD_4P-L1.0-W0.5_2450AT07A0100001T.svg) | maker's land | Abracon AANI-CH-0070 Rev A p4 (land), p3 (numbers, terminals) | largest edge difference 0.000; centres within 0.000 | fits |
 | HDMI1 | C2682170 | [HDMI-SMD_A71-05H4-111N1](HDMI-SMD_A71-05H4-111N1.svg) | maker's land | XKB A71-05H4-111N1 rev A0 | largest edge difference 0.080; centres within 0.007; holes within 0.007, size +0.000 to +0.100 | accepted, see note |
 | TYPEC1-2 | C165948 | [HRO_TYPE-C-31-M-12](HRO_TYPE-C-31-M-12.svg) | maker's land | HRO TYPE-C-31-M-12 rev A | largest edge difference 0.085; centres within 0.021; holes within 0.022, size +0.000 to +0.050 | accepted, see note |
+
+## Tolerance stack
+
+How far the land reaches past the terminal: toe = outer end, heel = inner end, side = nearest flank. Smallest value of each footprint. Negative = the terminal reaches past the land.
+First number: every tolerance added in the bad direction. Second: added as IPC-7351 does, by the root of the squares. Only the second is compared with IPC's least goal, misses under 0.005 are not reported.
+Overlap = the shortest length of a terminal that still lies on its land, every tolerance added.
+
+- Part: least and largest size from the sheet named in the last column.
+- Land: each edge moves in by 10 % of the narrow side, 0.025 at most. **Assumed.** JLCPCB publishes +/-20 % for the width of a track (jlcpcb.com/capabilities/pcb-capabilities), nothing for lands.
+- Placement: 0.05 each way. **Assumed.** JLCPCB publishes no figure. KiCad's IPC generator also takes 0.05.
+- Holes: 0.08 smaller than drawn at the most (JLCPCB, same page, +0.13 / -0.08).
+- IPC's least goals are second hand: KiCad's footprint generator quotes IPC-7351B and IPC-7352 table by table. The standards were not at hand.
+
+| Refs | Toe | Heel | Side | Overlap | Play in hole | IPC table | Against IPC's least | Size of the terminal from |
+|---|---|---|---|---|---|---|---|---|
+| C3-4 C52 C55-57 CP11 | +0.075 / +0.134 | -0.215 / -0.100 | -0.073 / -0.014 | 0.035 | - | IPC-7351B, chip under 1608 | BELOW IPC least, with the maker's own land: heel -0.100 (pad 1), least +0.00 | Murata GRM035 |
+| C5 C40 C44 CP1 CP6 CP9 | +0.213 / +0.280 | -0.238 / -0.040 | -0.100 / -0.033 | 0.100 | - | IPC-7351B, chip 1608 and over | BELOW IPC least, with the maker's own land: heel -0.040 (pad 1), least +0.00 | Samsung CL10, +/-0.20 |
+| C11 C16-17 C50 C58-59 CC1 CC7 CD1 CH2 CP2-5 CP7-8 CP10 CS4 CS6 CS21 CU4 | +0.073 / +0.140 | -0.237 / -0.091 | -0.095 / -0.028 | 0.113 | - | IPC-7351B, chip under 1608 | BELOW IPC least, with the maker's own land: heel -0.091 (pad 1), least +0.00 | Samsung CL05, +/-0.20 |
+| C12 C42 C51 CC2 CC4-6 CC8 CD6-15 CH1 CP14 CP27 CS5 CS13 CS15-19 CU7 CW24 CW26 | +0.030 / +0.072 | -0.110 / -0.027 | -0.065 / -0.023 | 0.090 | - | IPC-7351B, chip under 1608 | BELOW IPC least, with the maker's own land: toe +0.072 (pad 1), least +0.10; heel -0.027 (pad 1), least +0.00 | Murata GRM033 |
+| C41 C43 C45-49 C53-54 CW23 CW25 | +0.250 / +0.317 | -0.200 / -0.003 | -0.100 / -0.033 | 0.100 | - | IPC-7351B, chip 1608 and over | at or above IPC least | Samsung CL10, +/-0.20 |
+| D1-2 | -0.080 / -0.020 | -0.120 / -0.060 | -0.075 / -0.015 | 0.180 | - | IPC-7351B, chip under 1608 | BELOW IPC least, with the maker's own land: toe -0.020 (pad 1), least +0.10; heel -0.060 (pad 1), least +0.00 | NationStar p2 |
+| D17 | -0.025 / +0.035 | +0.075 / +0.192 | +0.100 / +0.150 | 0.225 | - | IPC-7351B 3-2, gull wing | BELOW IPC least, with the maker's own land: toe +0.035 (pad 1), least +0.15; heel +0.192 (pad 1), least +0.25 | JCET p3 |
+| J1 | not given | not given | -0.050 / +0.000 | not given | - | - | no published least | 05A20LXX rev A: tail 0.20 +/-0.05; the drawing does not tie the tail ends to the lands |
+| L2 | -0.025 / +0.042 | -0.325 / -0.128 | -0.175 / -0.108 | 0.575 | - | - | no published least | Abracon p3 |
+| L3 | +0.025 / +0.092 | -0.375 / -0.138 | -0.075 / -0.008 | 0.200 | - | - | no published least | Murata p1 |
+| Q2 | +0.255 / +0.324 | -0.275 / -0.122 | -0.025 / +0.035 | 0.325 | - | IPC-7351B 3-2, gull wing | BELOW IPC least: heel -0.122 (pad 1), least +0.25 | JEDEC TO-236 AB as KiCad's generator quotes it; the AOS sheet has no outline |
+| Q4-5 | +0.075 / +0.135 | +0.275 / +0.405 | +0.125 / +0.185 | 0.100 | - | IPC-7351B 3-2, gull wing | BELOW IPC least: toe +0.135 (pad 1), least +0.15 | ROHM p1; +/-0.1 is assumed, the sheet gives no tolerance |
+| R4-10 R15 R19-20 R23 R32-33 R38-39 R42 R44-49 R52-56 RC1 RC3-5 RD1-6 RE1-2 RH2-4 RH6-7 RH12-15 RP1-7 RS1 RS3-4 RS7-9 RW9-10 RW21-22 | +0.110 / +0.152 | -0.140 / -0.057 | -0.040 / +0.002 | 0.060 | - | IPC-7351B, chip under 1608 | BELOW IPC least, with the maker's own land: heel -0.057 (pad 1), least +0.00 | Yageo RC, I2 |
+| R40 R50 | +0.125 / +0.185 | -0.225 / -0.095 | -0.050 / -0.000 | 0.125 | - | IPC-7351B, chip under 1608 | BELOW IPC least, with the maker's own land: heel -0.095 (pad 1), least +0.00 | Yageo RT, I2 |
+| R41 R51 | +0.110 / +0.152 | -0.140 / -0.057 | -0.040 / +0.002 | 0.060 | - | IPC-7351B, chip under 1608 | BELOW IPC least, with the maker's own land: heel -0.057 (pad 1), least +0.00 | Yageo RT, I2 |
+| U1 | land is 73 % of the ball | 51 to 102 % over all tolerances | - | - | - | IPC-7352 3-11, collapsing ball | BELOW IPC least: land 0.255, least 0.262 | H616 p59 |
+| U2 | +0.122 / +0.179 | -0.147 / -0.050 | -0.095 / -0.048 | 0.302 | - | IPC-7351B 3-15, flat no-lead | BELOW IPC least: toe +0.179 (pad 1), least +0.20; heel -0.050 (pad 1), least +0.00; side -0.048 (pad 1), least -0.04 | AXP313A p29 |
+| U3 | +0.025 / +0.090 | -0.125 / +0.039 | -0.050 / +0.010 | 0.300 | - | IPC-7351B 3-2, gull wing | BELOW IPC least, with the maker's own land: toe +0.090 (pad 1), least +0.15; heel +0.039 (pad 1), least +0.25 | SY8089 p9 |
+| U4-5 U9 | land is 97 % of the ball | 71 to 129 % over all tolerances | - | - | - | IPC-7352 3-11, collapsing ball | at or above IPC least | TPS22950 p23 |
+| U6 | +0.075 / +0.135 | -0.240 / -0.110 | -0.115 / -0.065 | 0.260 | - | IPC-7351B 3-15, flat no-lead | BELOW IPC least, with the maker's own land: toe +0.135 (pad 5), least +0.20; heel -0.110 (pad 2), least +0.00; side -0.065 (pad 5), least -0.04 | TPS25947 p72; TPS25947 p72, long leg |
+| U7 | +0.105 / +0.152 | -0.195 / -0.084 | -0.095 / -0.048 | 0.200 | - | IPC-7351B 3-15, flat no-lead | BELOW IPC least, with the maker's own land: toe +0.152 (pad 1), least +0.20; heel -0.084 (pad 1), least +0.00; side -0.048 (pad 1), least -0.04 | TUSB320LI p34 |
+| U8 | +0.075 / +0.135 | -0.225 / -0.095 | -0.100 / -0.050 | 0.275 | - | IPC-7351B 3-15, flat no-lead | BELOW IPC least, with the maker's own land: toe +0.135 (pad 1), least +0.20; heel -0.095 (pad 1), least +0.00; side -0.050 (pad 1), least -0.04 | TPS63802 p35 |
+| U10 | +0.075 / +0.135 | -0.175 / -0.073 | -0.100 / -0.050 | 0.125 | - | IPC-7351B 3-15, flat no-lead | BELOW IPC least, with the maker's own land: toe +0.135 (pad 1), least +0.20; heel -0.073 (pad 1), least +0.00; side -0.050 (pad 1), least -0.04 | TLV767 p37 |
+| U61 | +0.522 / +0.583 | -0.148 / -0.046 | -0.030 / +0.025 | 0.502 | - | IPC-7351B 3-15, flat no-lead | BELOW IPC least: heel -0.046 (pad 1), least +0.00 | W25Q128JV PDF page 70 |
+| Y3 | +0.025 / +0.092 | -0.095 / -0.028 | -0.095 / -0.076 | 0.525 | - | - | no published least | TG-3541CE p3, terminal without tolerance; TG-3541CE p3 |
+| CD2-5 CD16 CE1 CP12-13 CP15 CS1-3 CS7-12 CS14 CS20 CW20-21 CW27-29 | +0.130 / +0.189 | -0.160 / -0.045 | -0.070 / -0.011 | 0.090 | - | IPC-7351B, chip under 1608 | BELOW IPC least, with the maker's own land: heel -0.045 (pad 1), least +0.00 | +/-0.09 assumed for the 1 uF of C170153; the others are +/-0.03 |
+| CP26 | +0.435 / +0.502 | +0.015 / +0.233 | -0.110 / -0.050 | 0.500 | - | IPC-7351B, moulded body, inward L (its heel is our outer end) | at or above IPC least | KEMET T490 p2 |
+| CW22 | +0.070 / +0.135 | -0.200 / -0.061 | -0.090 / -0.025 | 0.150 | - | IPC-7351B, chip under 1608 | BELOW IPC least, with the maker's own land: heel -0.061 (pad 1), least +0.00 | Samsung CL05, +/-0.15 |
+| DP40 | - | - | - | - | +0.115 | - | no published least | 0.64 square pin over its corners |
+| ED2-4 ED13-14 | +0.000 / +0.046 | -0.090 / -0.009 | -0.000 / +0.046 | 0.210 | - | IPC-7351B 3-18, no-lead pull-back | at or above IPC least | PESD24VF1BL p8 |
+| ED7 ED9-10 ED15 ED17 | +0.155 / +0.211 | -0.145 / -0.040 | -0.095 / -0.048 | 0.280 | - | IPC-7351B 3-15, flat no-lead | BELOW IPC least, with the maker's own land: heel -0.040 (pad 1), least +0.00; side -0.048 (pad 1), least -0.04 | RCLAMP0524P p5 |
+| ED8 ED16 | -0.030 / +0.020 | -0.070 / +0.020 | -0.050 / -0.000 | 0.170 | - | IPC-7351B 3-18, no-lead pull-back | at or above IPC least | AZ5825-01F p4 |
+| ED11-12 | +0.375 / +0.431 | +0.090 / +0.213 | -0.075 / -0.019 | 0.100 | - | IPC-7352 3-15, flat lead | BELOW IPC least, with the maker's own land: side -0.019 (pad 1), least +0.00 | RClamp0502A p7 |
+| ED20-27 | -0.037 / +0.004 | -0.112 / -0.043 | -0.063 / -0.021 | 0.108 | - | IPC-7351B 3-18, no-lead pull-back | at or above IPC least | TPESD0P2RF p4 |
+| LP1-3 | -0.025 / +0.042 | -0.325 / -0.258 | -0.125 / -0.058 | 0.575 | - | - | no published least | Cybermax p1, terminal 0.9 typical |
+| LW1 | -0.025 / +0.045 | -0.175 / -0.105 | -0.150 / -0.079 | 0.675 | - | - | no published least | PNLS p3, terminal 0.85 max |
+| RW20 | +0.160 / +0.202 | -0.080 / +0.003 | -0.040 / +0.002 | 0.100 | - | IPC-7351B, chip under 1608 | at or above IPC least | CR0201 sheet of C100162 |
+| SW1-2 | -0.025 / +0.042 | +0.075 / +0.142 | -0.025 / +0.042 | 0.475 | - | - | no published least | Omron p A-241, +/-0.2 (general) |
+| TF1 | not given | not given | -0.175 / -0.039 | not given | - | - | no published least | Hirose: tail 0.4 +/-0.05, pitch +/-0.1; the drawing does not tie the tail ends to the lands; Hirose: 0.5 +/-0.1, place +/-0.15; Hirose: 0.6 +/-0.1, place +/-0.15 |
+| UD1 | land is 70 % of the ball | 54 to 89 % over all tolerances | - | - | - | IPC-7352 3-11, collapsing ball | BELOW IPC least: land 0.348, least 0.375 | Samsung p7 |
+| UW1 | +0.125 / +0.185 | -0.125 / -0.065 | -0.075 / -0.056 | 0.750 | - | - | no published least | AP6212 p13, terminal without tolerance |
+| XS1 | +0.025 / +0.085 | -0.175 / -0.045 | +0.025 / +0.085 | 0.600 | - | - | no published least | YSX211SL p1 |
+| YW1 | +0.075 / +0.135 | +0.175 / +0.235 | +0.125 / +0.144 | 0.900 | - | - | no published least | HELE p1, terminal without tolerance |
+| ANT1 | -0.075 / -0.015 | -0.175 / -0.058 | -0.100 / -0.044 | 0.025 | - | - | no published least | Abracon p3 |
+| HDMI1 | -0.025 / +0.041 | not given | -0.045 / -0.029 | not given | +0.120 | - | no published least | XKB rev A0; tab thickness 11.20 - 10.85; XKB rev A0: tail ends 0.50 behind the 7.50 body, +/-0.2 (general); tail 0.15 wide without tolerance |
+| TYPEC1-2 | +0.015 / +0.082 | not given | -0.050 / -0.000 | not given | +0.020 | - | no published least | HRO rev A; tab thickness 8.94 - 8.64; HRO rev A: tail ends 0.40 +/-0.10 behind the body, 1.07 from the posts; HRO rev A: two tails of 0.20 +/-0.05 on one land |
+
+## TF1
 
 Copper on the part's side inside the areas TF1's maker wants free of traces (TF1's own pads left out):
 

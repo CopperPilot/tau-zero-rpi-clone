@@ -42,5 +42,11 @@
 <text x="680" y="242">Paste, share of the land: 100 % (5 pads)</text>
 <text x="680" y="261">Maker&#x27;s tolerance: body 2.88 to 3.10 x 1.50 to 1.70,</text>
 <text x="680" y="277">over leads 2.70 to 3.00</text>
-<text x="680" y="296" font-weight="bold">Result: fits</text>
+<text x="680" y="296">Stack, all tolerances added / as IPC adds them: toe</text>
+<text x="680" y="312">+0.025 / +0.090, heel -0.125 / +0.039, side -0.050 /</text>
+<text x="680" y="328">+0.010</text>
+<text x="680" y="347">Stack against IPC: BELOW IPC least, with the maker&#x27;s</text>
+<text x="680" y="363">own land: toe +0.090 (pad 1), least +0.15; heel +0.039</text>
+<text x="680" y="379">(pad 1), least +0.25</text>
+<text x="680" y="398" font-weight="bold">Result: fits</text>
 </svg>

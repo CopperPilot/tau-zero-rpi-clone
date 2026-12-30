@@ -41,9 +41,14 @@
 <text x="680" y="259" font-weight="bold">largest edge difference 0.300; centres within 0.200 mm</text>
 <text x="680" y="278">Mask opening past the land: +0.000</text>
 <text x="680" y="297">Paste, share of the land: 100 % (pad 1 2 3)</text>
-<text x="680" y="316">Note: ROHM numbers source 1 and gate 2, the reverse of</text>
-<text x="680" y="332">the usual SOT-323. Ours follows ROHM. Lands wider and</text>
-<text x="680" y="348">nearer the body, toe 0.20. Lead foot drawn 0.20 long:</text>
-<text x="680" y="364">assumed, the sheet gives only 0.1 min</text>
-<text x="680" y="383" font-weight="bold">Result: accepted, see note</text>
+<text x="680" y="316">Stack, all tolerances added / as IPC adds them: toe</text>
+<text x="680" y="332">+0.075 / +0.135, heel +0.275 / +0.405, side +0.125 /</text>
+<text x="680" y="348">+0.185</text>
+<text x="680" y="367">Stack against IPC: BELOW IPC least: toe +0.135 (pad</text>
+<text x="680" y="383">1), least +0.15</text>
+<text x="680" y="402">Note: ROHM numbers source 1 and gate 2, the reverse of</text>
+<text x="680" y="418">the usual SOT-323. Ours follows ROHM. Lands wider and</text>
+<text x="680" y="434">nearer the body, toe 0.20. Lead foot drawn 0.20 long:</text>
+<text x="680" y="450">assumed, the sheet gives only 0.1 min</text>
+<text x="680" y="469" font-weight="bold">Result: accepted, see note</text>
 </svg>

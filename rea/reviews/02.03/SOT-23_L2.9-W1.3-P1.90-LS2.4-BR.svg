@@ -36,7 +36,12 @@
 <text x="680" y="239" font-weight="bold">largest edge difference 0.450; centres within 0.212 mm</text>
 <text x="680" y="258">Mask opening past the land: +0.000</text>
 <text x="680" y="277">Paste, share of the land: 100 % (pad 1 2 3)</text>
-<text x="680" y="296">Note: Same outer end. Ours starts 0.45 later under the</text>
-<text x="680" y="312">body, where the lead does not touch</text>
-<text x="680" y="331" font-weight="bold">Result: accepted, see note</text>
+<text x="680" y="296">Stack, all tolerances added / as IPC adds them: toe</text>
+<text x="680" y="312">+0.255 / +0.324, heel -0.275 / -0.122, side -0.025 /</text>
+<text x="680" y="328">+0.035</text>
+<text x="680" y="347">Stack against IPC: BELOW IPC least: heel -0.122 (pad</text>
+<text x="680" y="363">1), least +0.25</text>
+<text x="680" y="382">Note: Same outer end. Ours starts 0.45 later under the</text>
+<text x="680" y="398">body, where the lead does not touch</text>
+<text x="680" y="417" font-weight="bold">Result: accepted, see note</text>
 </svg>

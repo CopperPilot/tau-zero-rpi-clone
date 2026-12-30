@@ -4,24 +4,56 @@
 
 **No wrong land, number or view.** Three doubts:
 
-1. **U1 and UD1 have ball lands at the small end.** Neither maker gives a land.
-   UD1: 0.348 for a 0.50 ball. The IPC-7351 table asks 0.40, allowed 0.35 to 0.45.
-   U1: 0.254 for a 0.35 ball. The table has no row for 0.35. Its 20 % for the rows 0.50 and 0.30 gives 0.28 (our calculation).
-   The joint works, with less margin. U1's paste opening has an area ratio of 0.64 with a 0.10 stencil. The usual limit is 0.66 (from memory).
+1. **U1 and UD1 have ball lands under IPC-7352's least.** Neither maker gives a land. The least is 25 % under the ball, second hand (see Sources).
+   - UD1: 0.348 for a 0.50 ball, 30 % under it. Least 0.375, nominal 0.40.
+   - U1: 0.254 for a 0.35 ball, 27 % under it. Least 0.2625, nominal 0.28. This is a miss of 0.008.
+   - The joint works, with less margin. U1's paste opening has an area ratio of 0.64 with a 0.10 stencil. TI recommends 0.66 or more (SPRAA99C).
+   - More about UD1 below.
 2. **U2 and U61 have paste on 100 % of the exposed pad.** That can lift the part or trap voids. Split the opening, or ask JLCPCB whether they reduce it.
 3. **DP40's housing stands 0.14 from UW1's body, before tolerances.** It lies over the outer 0.11 of UW1's pads 23 to 33, where solder stands. The nearest copper is 0.22 away.
    No short, but the header can sit tilted. Fit DP40 after UW1 and look at it on the first board.
 
+## UD1: what the memory makers say
+
+- **Samsung K4B4G1646E:** ball and outline only. The sheet has no land and no board advice.
+- **Micron MT41K128M16JT** (same 96 balls, 0.45 ball): the sheet says "Dimensions apply to solder balls post-reflow on 0.35 SMD ball pads". That is the pad on Micron's package, not advice for the board. Our 0.348 is as large as that pad, so the joint is about even on both sides, if Samsung's pad is alike. Samsung does not give it.
+- Micron's guide CSN-33 and note TN-12-25 could not be read (the site refused the request). They may give a land.
+- **TI SPRAA99C table 2-1** (its own nFBGA, 0.80 pitch): land 0.40, mask 0.50. KiCad's library has 0.36 for FBGA-96.
+- So no memory maker's text that we could read asks for 0.35 to 0.45, and none backs 0.348 either.
+
+Room on h12b if the lands grow, against JLCPCB's 0.10 from a BGA land to other copper (0.09 at the least):
+
+| Land | Balls that end under 0.10 | Balls that end under 0.09 |
+|---|---|---|
+| UD1 0.375 | 18 of 96 | 4 |
+| UD1 0.40 | 23 of 96 | 18 |
+| U1 0.262 | 8 of 284 | 0 |
+
+## Tolerance stack
+
+All values are in the index, section "Tolerance stack". No terminal can miss its land and no pin jams in its hole, with every tolerance added.
+
+- **24 footprints are under IPC's least somewhere.** For 18 of them the land is the maker's own or in the maker's range, so the maker accepts the smaller fillet. The other six: Q2, Q4 and Q5, U1, U2, U61, UD1.
+- U2, U61: heel 0.050 and 0.046 under the least. U2 also toe 0.021 and side 0.008. Small.
+- Q4, Q5: toe 0.015 under the least. The lead tolerance is assumed.
+- Q2: heel 0.37 under the least, because JEDEC allows feet that reach far in and the land ends before them. At least 0.325 of each foot lies on the land. AOS gives no outline.
+- **Smallest overlaps:** ANT1 0.025, C335103 group 0.035, RC0201 0.060. All three lands are the maker's. These numbers add every tolerance and are unlikely.
+- **Shell pegs of TYPEC1 and TYPEC2:** 0.02 play in the smallest hole. The holes are the maker's.
+- Not in the stack: exposed pads, and the shell lands of TF1 and J1. The tail ends of J1 and TF1 are not tied to the lands by the maker, so only their sides are given.
+
+Assumed, not published by JLCPCB: land edges lose 10 % of the narrow side, 0.025 at most, and parts sit up to 0.05 off. Turning of a part is not included.
+
 ## Mask, courtyards, neighbours
 
-- The mask opening equals the land on almost every part. TI allows up to +0.05 or +0.07. So registration relies on JLCPCB's own mask rule.
+- The mask opening equals the land on almost every part. TI allows up to +0.05 or +0.07. JLCPCB's page allows 1:1 since its new exposure machines of June 2025.
 - Courtyards are smaller than the lands on U2, U6, UW1, TF1, HDMI1, Q2, Q4, Q5, XS1, ED8, ED16, D17 and LW1. KiCad's courtyard check does not protect these.
 - Measured instead, copper to copper between parts on one side: 0.13 at the least (CC7.2 to HDMI1.20, both GND), 0.152 between different nets (ED20 to ED27).
 - C55's lands are 0.12 from Q2's moulding (nominal). U6's lands are 0.35 from TYPEC2's shell.
 
 ## Sources that are not the maker
 
-- **IPC-7351 BGA table:** second hand, as printed at https://resources.altium.com/p/whats-your-bga-land-pattern-and-footprint. The standard was not at hand.
+- **IPC's least goals and ball table:** second hand, as KiCad's footprint generator quotes them (gitlab.com/kicad/libraries/kicad-footprint-generator, commit c3da0338, src/kilibs/config/ipc_configs). The standards were not at hand. An older print of the ball table allows 0.35 to 0.45 for a 0.50 ball: https://resources.altium.com/p/whats-your-bga-land-pattern-and-footprint
+- **JLCPCB:** https://jlcpcb.com/capabilities/pcb-capabilities, read 30 Dec 2026.
 - **U2, U61, Q2:** land from KiCad's library 9.0.4, made by its IPC generator. Q2's sheet has no outline at all.
 - **Q4, Q5:** KiCad's SOT-323_SC-70 is drawn by hand there, so it is no IPC proof. The ROHM outline decides: the leads are covered.
 - **L3, LW1:** compared with the terminals of the maker's outline.
@@ -29,5 +61,5 @@
 
 ## Limits
 
-- The tolerance beside each drawing is the maker's. Etching, mask registration and placement of JLCPCB are not added up.
-- The makers' numbers were typed from their drawings by one reader. Where the maker does not number the pins (J1, DP40, ANT1) the drawing says so.
+- Registration of the solder mask is not in the stack.
+- The makers' numbers were typed from their drawings by one reader. Where the maker does not number the pins (J1, DP40) the drawing says so.

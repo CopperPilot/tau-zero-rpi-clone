@@ -18,10 +18,14 @@ from pathlib import Path
 import pcbnew
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from land_makers import MAKERS  # noqa: E402
+from land_makers import BALL_LEAST, JOINTS, LEAST, MAKERS, PINS  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 SAME = .05  # mm on one edge: about what etching and the makers' own +/-0.05 leave open
+PLACE = .05  # mm each way. ASSUMED: JLCPCB publishes no placement error. KiCad's IPC generator takes 0.05 as well
+ETCH = .10, .025  # a land edge moves in by 10 % of the narrow side, 0.025 at most. ASSUMED for lands: JLCPCB publishes +/-20 % for a track's width only (jlcpcb.com/capabilities/pcb-capabilities)
+SLACK = .005  # a miss of IPC's goal by less is not reported
+HOLE = .08  # a plated hole ends up to 0.08 smaller, same page
 KIND = {"maker": "maker's land", "ipc": "IPC-7351 method, no land from the maker", "library": "library land, no land from the maker", "package": "package outline, no land from the maker", "none": "no part"}
 
 
@@ -229,6 +233,133 @@ def keep_out(board, f, m, r):
     return [f"{k} {n}, {v:.2f} mm2" for (k, n), v in sorted(found.items())]
 
 
+def cut(poly, axis, at):
+    """Least and largest place along the axis where the line across = at crosses the land."""
+    hits = []
+    for a, b in zip(poly, poly[1:] + poly[:1]):
+        u, v = a[1 - axis] - at, b[1 - axis] - at
+        if u * v < 0 or (u == 0) != (v == 0):
+            hits.append(a[axis] + (b[axis] - a[axis]) * u / (u - v))
+    return (min(hits), max(hits)) if hits else None
+
+
+def stack(name, pads, m, r):
+    """Least toe, heel, side and overlap over all terminals. "worst" adds every tolerance, "ipc" adds them as IPC-7351 does (root of squares)."""
+    spec, out = JOINTS.get(name), dict(text=[], below=[], faults=[], src=[])
+    if name in PINS and r.get("move"):
+        pins, src = PINS[name]
+        gaps = []
+        for n, w, h in pins:
+            for p in pads:
+                if p.get("hole") and p["name"] == n:
+                    a, b = p["hole"] if r["rot"] % 180 == 0 else p["hole"][::-1]
+                    gaps.append(min(a - w, b - h) - HOLE)
+        out["hole"] = min(gaps)
+        out["src"].append(src)
+        if out["hole"] <= 0:
+            out["faults"].append(f"pin does not pass the smallest hole ({out['hole']:+.3f})")
+    if not spec or not r.get("named"):
+        return out
+    if isinstance(spec, dict):
+        low, nominal, high = spec["ball"]
+        land = min(b[2] - b[0] for b in (box(p["poly"]) for p in r["named"].values()))
+        e = min(land * ETCH[0], ETCH[1])
+        out.update(ball=(land / nominal, (land - 2 * e) / high, (land + 2 * e) / low), rule="IPC-7352 3-11, collapsing ball")
+        out["src"].append(spec["src"])
+        if land / nominal < BALL_LEAST - .001:
+            out["below"].append(f"land {land:.3f}, least {BALL_LEAST * nominal:.3f}")
+        return out
+    least = dict(worst=[None] * 3, ipc=[None] * 3, lap=None)
+
+    def keep(kind, i, v, n):
+        if v is not None and (least[kind][i] is None or v < least[kind][i][0] - 1e-9):
+            least[kind][i] = v, n
+    rules = []
+    for g in spec:
+        ax, pos = g["axis"], g.get("pos", 0)
+        goal = LEAST.get(g["rule"])
+        rules.append(goal[0] if goal else None)
+        out["src"].append(g["src"])
+        for n in g["pads"]:
+            if n not in r["named"]:
+                continue
+            poly = [r["move"](q) for q in r["named"][n]["poly"]]
+            e0 = edges(r["theirs"][n])
+            mid = (e0[0] + e0[2]) / 2, (e0[1] + e0[3]) / 2
+            across = g.get("at", {}).get(n, mid[1 - ax])
+            way = g.get("out") or (1 if mid[ax] > 0 else -1)
+            along = cut(poly, ax, across + 1e-7)
+            if along is None:
+                out["faults"].append(f"pad {n} is not under its terminal")
+                continue
+            outer, inner = max(way * along[0], way * along[1]), min(way * along[0], way * along[1])
+            b = box(poly)
+            e = min(ETCH[0] * min(b[2] - b[0], b[3] - b[1]), ETCH[1])
+            slip = PLACE + pos
+            fixed = (2 * e) ** 2 + (2 * PLACE) ** 2 + (2 * pos) ** 2
+            two = [None] * 3
+            lap = None
+            if g["span"]:
+                lo, hi = g["span"]
+                both = (2 if n in ("5", "6") and g["length"] is None and not g.get("out") else 1)  # a bar runs from end to end: both ends count
+                reach = min(outer, -inner) if both == 2 else outer
+                keep("worst", 0, reach - e - slip - hi / 2, n)
+                two[0] = (2 * reach - lo - math.sqrt((hi - lo) ** 2 + fixed)) / 2
+                if g["length"]:
+                    a, z = g["length"]
+                    keep("worst", 1, lo / 2 - z - inner - e - slip, n)
+                    tol = math.sqrt((hi - lo) ** 2 + 2 * (z - a) ** 2)
+                    two[1] = ((lo + hi) / 2 - a - z + tol / 2 - 2 * inner - math.sqrt(tol ** 2 + fixed)) / 2
+                    lap = min(min(o + d, outer - e) - max(o - t + d, inner + e) for o in (lo / 2, hi / 2) for t in (a, z) for d in (-slip, slip))
+                    if least["lap"] is None or lap < least["lap"][0]:
+                        least["lap"] = lap, n
+                    if lap <= 0:
+                        out["faults"].append(f"terminal {n} can miss its land")
+                where = way * (lo + hi) / 4 - way * (sum(g["length"]) / 4 if g["length"] else .05)
+            else:
+                where = mid[ax]
+            wide = cut(poly, 1 - ax, where)
+            if wide is None:
+                wide = cut(poly, 1 - ax, mid[ax] + 1e-7)
+            near = min(across - wide[0], wide[1] - across)
+            keep("worst", 2, near - e - slip - g["width"][1] / 2, n)
+            two[2] = (2 * near - g["width"][0] - math.sqrt((g["width"][1] - g["width"][0]) ** 2 + fixed)) / 2
+            for i in range(3):
+                keep("ipc", i, two[i], n)
+    goal = LEAST.get(spec[0]["rule"])  # one rule per footprint
+    if goal:
+        for i, word in enumerate(("toe", "heel", "side")):
+            v = least["ipc"][i]
+            if v and v[0] < goal[i + 1] - SLACK:
+                out["below"].append(f"{word} {v[0]:+.3f} (pad {v[1]}), least {goal[i + 1]:+.2f}")
+    out.update(least, rule="; ".join(sorted({x for x in rules if x})))
+    return out
+
+
+def stack_text(k, own=False):
+    """Verdict and numbers of the stack: (toe, heel, side, overlap, verdict)."""
+    if k.get("ball"):
+        a, b, c = k["ball"]
+        cells = [f"land is {100 * a:.0f} % of the ball", f"{100 * b:.0f} to {100 * c:.0f} % over all tolerances", "-", "-"]
+    elif k.get("worst"):
+        f = lambda i: "not given" if k["worst"][i] is None else f"{k['worst'][i][0]:+.3f} / {k['ipc'][i][0]:+.3f}"  # noqa: E731
+        cells = [f(0), f(1), f(2), "not given" if k["lap"] is None else f"{k['lap'][0]:.3f}"]
+    else:
+        cells = ["-"] * 4
+    hole = [f"{k['hole']:+.3f}"] if "hole" in k else ["-"]
+    if k["faults"]:
+        verdict = "FAULT: " + "; ".join(k["faults"])
+    elif k["below"]:
+        verdict = "BELOW IPC least" + (", with the maker's own land: " if own else ": ") + "; ".join(k["below"])
+    elif k.get("rule"):
+        verdict = "at or above IPC least"
+    elif k.get("worst") or "hole" in k:
+        verdict = "no published least"
+    else:
+        verdict = "no part"
+    return cells + hole, verdict
+
+
 def draw(title, sub, pads, m, r, text):
     """The SVG."""
     move = r.get("move", lambda p: p)
@@ -385,7 +516,7 @@ def size(p):
     return f"{b[2] - b[0]:.3f} x {b[3] - b[1]:.3f}"
 
 
-def report(pads, m, r):
+def report(pads, m, r, k):
     """Lines beside the drawing and the short text for the index."""
     t = [f"*Source: {m['src']}"]
     if m.get("ipc"):
@@ -436,6 +567,14 @@ def report(pads, m, r):
         t.append(f"Smallest annular ring {min(rings)[0]:.3f} (pad {min(rings)[1]})")
     if m.get("tol"):
         t.append("Maker's tolerance: " + m["tol"])
+    cells, against = stack_text(k, m["kind"] == "maker")
+    if k.get("ball"):
+        t.append(f"Stack: {cells[0]}, {cells[1]}")
+    elif k.get("worst"):
+        t.append(f"Stack, all tolerances added / as IPC adds them: toe {cells[0]}, heel {cells[1]}, side {cells[2]}")
+    if "hole" in k:
+        t.append(f"Least play of a pin in its hole {cells[4]}")
+    t.append(f"Stack against IPC: {against}")
     if m.get("note"):
         t.append("Note: " + m["note"])
     if r.get("keep"):
@@ -468,7 +607,7 @@ def main():
     a.out.mkdir(parents=True, exist_ok=True)
     state = a.out / "measured.json"
     old = json.loads(state.read_text())["footprints"] if state.exists() else None
-    new, rows, bad = {}, [], 0
+    new, rows, stacks, bad, below = {}, [], [], 0, 0
     for name, variants in groups.items():
         for i, (key, g) in enumerate(sorted(variants.items(), key=lambda v: natural(v[1]["refs"][0]))):
             label = name + (f"_{'abcdefgh'[i]}" if len(variants) > 1 else "")
@@ -476,7 +615,14 @@ def main():
             r = compare(g["pads"], m) if m["kind"] != "none" else {}
             if m.get("keep") and r.get("move"):
                 r["keep"] = keep_out(board, g["part"], m, r) or ["none"]
-            text, short, verdict = report(g["pads"], m, r)
+            k = stack(name, g["pads"], m, r) if r else dict(faults=[], below=[], src=[])
+            text, short, verdict = report(g["pads"], m, r, k)
+            cells, against = stack_text(k, m["kind"] == "maker")
+            if k["faults"] and not verdict.startswith("FAULT"):
+                verdict = "FAULT: " + "; ".join(k["faults"])
+            below += bool(k["below"])
+            if m["kind"] != "none":
+                stacks.append((natural(g["refs"][0]), f"| {spans(g['refs'])} | {' | '.join(cells)} | {k.get('rule') or '-'} | {against} | {'; '.join(dict.fromkeys(k['src']))} |"))
             if name not in MAKERS:
                 verdict = "FAULT: no entry in tools/land_makers.py"
             bad += verdict.startswith("FAULT")
@@ -484,7 +630,7 @@ def main():
             sub = f"{refs if len(refs) < 100 else refs[:100].rsplit(' ', 1)[0] + ' ...'}   {len(g['refs'])} on the board"
             file = re.sub(r"[^\w.-]", "_", label) + ".svg"
             (a.out / file).write_text(draw(label, sub, g["pads"], m, r, text))
-            new[label] = dict(geometry=key, refs=refs, codes=codes, file=file, difference=None if not r or r["worst"] is None else round(r["worst"], 3), verdict=verdict)
+            new[label] = dict(geometry=key, refs=refs, codes=codes, file=file, difference=None if not r or r["worst"] is None else round(r["worst"], 3), verdict=verdict, stack=" / ".join(cells) + ": " + against)
             rows.append((natural(g["refs"][0]), f"| {refs} | {codes or '-'} | [{label}]({file}) | {KIND[m['kind']]} | {m['src']} | {short or '-'} | {verdict} |", r.get("keep")))
     for f in a.out.glob("*.svg"):
         if f.name not in {v["file"] for v in new.values()}:
@@ -498,8 +644,19 @@ def main():
         "Ours is moved and turned onto the maker's pin by pin name, never mirrored. All numbers in mm, seen from the top of the part.",
         f"\"fits\" = no edge differs by more than {SAME}, or, for a package outline, the land covers the terminal, or gap, length and width lie in the range the maker gives. \"accepted\" = more, looked at, reason in the drawing.", "",
         "| Refs | Codes | Drawing | Compared with | Source | Result | Verdict |", "|---|---|---|---|---|---|---|", *[r[1] for r in rows], "",
+        "## Tolerance stack", "",
+        "How far the land reaches past the terminal: toe = outer end, heel = inner end, side = nearest flank. Smallest value of each footprint. Negative = the terminal reaches past the land.",
+        f"First number: every tolerance added in the bad direction. Second: added as IPC-7351 does, by the root of the squares. Only the second is compared with IPC's least goal, misses under {SLACK} are not reported.",
+        "Overlap = the shortest length of a terminal that still lies on its land, every tolerance added.", "",
+        "- Part: least and largest size from the sheet named in the last column.",
+        f"- Land: each edge moves in by {100 * ETCH[0]:.0f} % of the narrow side, {ETCH[1]} at most. **Assumed.** JLCPCB publishes +/-20 % for the width of a track (jlcpcb.com/capabilities/pcb-capabilities), nothing for lands.",
+        f"- Placement: {PLACE} each way. **Assumed.** JLCPCB publishes no figure. KiCad's IPC generator also takes 0.05.",
+        f"- Holes: {HOLE} smaller than drawn at the most (JLCPCB, same page, +0.13 / -0.08).",
+        "- IPC's least goals are second hand: KiCad's footprint generator quotes IPC-7351B and IPC-7352 table by table. The standards were not at hand.", "",
+        "| Refs | Toe | Heel | Side | Overlap | Play in hole | IPC table | Against IPC's least | Size of the terminal from |", "|---|---|---|---|---|---|---|---|---|",
+        *[x[1] for x in sorted(stacks, key=lambda r: [str(x).zfill(6) for x in r[0]])], "", "## TF1", "",
         "Copper on the part's side inside the areas TF1's maker wants free of traces (TF1's own pads left out):", "", *(keep or ["- not checked"]), ""]))
-    print(f"{a.board.name} {digest[:12]}: {len(new)} footprints, {sum(len(g['refs']) for v in groups.values() for g in v.values())} parts, {bad} faults")
+    print(f"{a.board.name} {digest[:12]}: {len(new)} footprints, {sum(len(g['refs']) for v in groups.values() for g in v.values())} parts, {bad} faults, {below} below IPC's least")
     if old is None:
         print("first run, nothing to compare with")
     else:
@@ -508,7 +665,7 @@ def main():
             if n not in old or n not in new:
                 what = ["new" if n in new else "gone"]
             else:
-                what = [f"{k} changed" + (f": {old[n][k]} -> {new[n][k]}" if k != "geometry" else "") for k in ("geometry", "refs", "codes", "difference", "verdict") if old[n][k] != new[n][k]]
+                what = [f"{k} changed" + (f": {old[n][k]} -> {new[n][k]}" if k not in ("geometry", "stack") else "") for k in ("geometry", "refs", "codes", "difference", "verdict", "stack") if old[n].get(k) != new[n][k]]
             if what:
                 changes += 1
                 print(f"  {n}: {'; '.join(what)}")

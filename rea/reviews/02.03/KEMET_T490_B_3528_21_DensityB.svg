@@ -30,6 +30,10 @@
 <text x="680" y="223">Mask opening past the land: +0.000</text>
 <text x="680" y="242">Paste, share of the land: 100 % (pad 1 2)</text>
 <text x="680" y="261">Maker&#x27;s tolerance: body +/-0.20</text>
-<text x="680" y="280">Note: Pin 1 is plus</text>
-<text x="680" y="299" font-weight="bold">Result: fits</text>
+<text x="680" y="280">Stack, all tolerances added / as IPC adds them: toe</text>
+<text x="680" y="296">+0.435 / +0.502, heel +0.015 / +0.233, side -0.110 /</text>
+<text x="680" y="312">-0.050</text>
+<text x="680" y="331">Stack against IPC: at or above IPC least</text>
+<text x="680" y="350">Note: Pin 1 is plus</text>
+<text x="680" y="369" font-weight="bold">Result: fits</text>
 </svg>

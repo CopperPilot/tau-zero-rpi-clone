@@ -30,8 +30,12 @@
 <text x="680" y="220" font-weight="bold">largest edge difference 0.060; centres within 0.005 mm</text>
 <text x="680" y="239">Mask opening past the land: +0.000</text>
 <text x="680" y="258">Paste, share of the land: 62 % (pad 1 2)</text>
-<text x="680" y="277">Note: Land of the KiCad IPC footprint: narrower gap</text>
-<text x="680" y="293">and longer lands than the maker asks. Common practice,</text>
-<text x="680" y="309">accepted</text>
-<text x="680" y="328" font-weight="bold">Result: accepted, see note</text>
+<text x="680" y="277">Stack, all tolerances added / as IPC adds them: toe</text>
+<text x="680" y="293">+0.160 / +0.202, heel -0.080 / +0.003, side -0.040 /</text>
+<text x="680" y="309">+0.002</text>
+<text x="680" y="328">Stack against IPC: at or above IPC least</text>
+<text x="680" y="347">Note: Land of the KiCad IPC footprint: narrower gap</text>
+<text x="680" y="363">and longer lands than the maker asks. Common practice,</text>
+<text x="680" y="379">accepted</text>
+<text x="680" y="398" font-weight="bold">Result: accepted, see note</text>
 </svg>

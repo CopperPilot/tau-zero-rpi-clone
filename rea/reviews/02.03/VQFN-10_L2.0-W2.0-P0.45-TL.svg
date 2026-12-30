@@ -56,8 +56,14 @@
 <text x="680" y="223">Mask opening past the land: +0.000</text>
 <text x="680" y="242">Paste, share of the land: 100 % (10 pads)</text>
 <text x="680" y="261">Maker&#x27;s tolerance: body +/-0.10, mask up to +0.05</text>
-<text x="680" y="280">Note: Legs of the corner lands are 0.35 and 0.40 wide</text>
-<text x="680" y="296">instead of 0.25 and 0.30. Nearest other land 0.18</text>
-<text x="680" y="312">away, 0.20 at the maker</text>
-<text x="680" y="331" font-weight="bold">Result: accepted, see note</text>
+<text x="680" y="280">Stack, all tolerances added / as IPC adds them: toe</text>
+<text x="680" y="296">+0.075 / +0.135, heel -0.240 / -0.110, side -0.115 /</text>
+<text x="680" y="312">-0.065</text>
+<text x="680" y="331">Stack against IPC: BELOW IPC least, with the maker&#x27;s</text>
+<text x="680" y="347">own land: toe +0.135 (pad 5), least +0.20; heel -0.110</text>
+<text x="680" y="363">(pad 2), least +0.00; side -0.065 (pad 5), least -0.04</text>
+<text x="680" y="382">Note: Legs of the corner lands are 0.35 and 0.40 wide</text>
+<text x="680" y="398">instead of 0.25 and 0.30. Nearest other land 0.18</text>
+<text x="680" y="414">away, 0.20 at the maker</text>
+<text x="680" y="433" font-weight="bold">Result: accepted, see note</text>
 </svg>

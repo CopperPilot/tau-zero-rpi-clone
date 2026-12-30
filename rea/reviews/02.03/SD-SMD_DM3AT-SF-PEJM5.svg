@@ -75,8 +75,11 @@
 <text x="680" y="258">Mask opening past the land: +0.000</text>
 <text x="680" y="277">Paste, share of the land: 100 % (14 pads)</text>
 <text x="680" y="296">Maker&#x27;s tolerance: +/-0.05 on the layout</text>
-<text x="680" y="315">Note: Hatched: no conductive traces (Hirose). The</text>
-<text x="680" y="331">board&#x27;s copper there is listed in the index</text>
-<text x="680" y="350">Copper in the hatched areas: via GND, 0.16 mm2</text>
-<text x="680" y="369" font-weight="bold">Result: fits</text>
+<text x="680" y="315">Stack, all tolerances added / as IPC adds them: toe</text>
+<text x="680" y="331">not given, heel not given, side -0.175 / -0.039</text>
+<text x="680" y="350">Stack against IPC: no published least</text>
+<text x="680" y="369">Note: Hatched: no conductive traces (Hirose). The</text>
+<text x="680" y="385">board&#x27;s copper there is listed in the index</text>
+<text x="680" y="404">Copper in the hatched areas: via GND, 0.16 mm2</text>
+<text x="680" y="423" font-weight="bold">Result: fits</text>
 </svg>

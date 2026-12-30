@@ -32,5 +32,9 @@
 <text x="680" y="258">Paste, share of the land: 100 % (pad 1 2)</text>
 <text x="680" y="277">Maker&#x27;s tolerance: body +/-0.30 x +/-0.35, terminal</text>
 <text x="680" y="293">0.85 max</text>
-<text x="680" y="312" font-weight="bold">Result: fits</text>
+<text x="680" y="312">Stack, all tolerances added / as IPC adds them: toe</text>
+<text x="680" y="328">-0.025 / +0.045, heel -0.175 / -0.105, side -0.150 /</text>
+<text x="680" y="344">-0.079</text>
+<text x="680" y="363">Stack against IPC: no published least</text>
+<text x="680" y="382" font-weight="bold">Result: fits</text>
 </svg>

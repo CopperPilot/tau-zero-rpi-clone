@@ -186,8 +186,10 @@
 <text x="680" y="220">Mask opening past the land: +0.000</text>
 <text x="680" y="239">Smallest annular ring 0.237 (pad 1)</text>
 <text x="680" y="258">Maker&#x27;s tolerance: pin row +/-0.10, housing 5.0 +/-0.1</text>
-<text x="680" y="277">Note: Holes 0.10 larger than asked, for a 0.64 square</text>
-<text x="680" y="293">pin (0.905 over the corners). The maker does not</text>
-<text x="680" y="309">number the pins</text>
-<text x="680" y="328" font-weight="bold">Result: fits</text>
+<text x="680" y="277">Least play of a pin in its hole +0.115</text>
+<text x="680" y="296">Stack against IPC: no published least</text>
+<text x="680" y="315">Note: Holes 0.10 larger than asked, for a 0.64 square</text>
+<text x="680" y="331">pin (0.905 over the corners). The maker does not</text>
+<text x="680" y="347">number the pins</text>
+<text x="680" y="366" font-weight="bold">Result: fits</text>
 </svg>

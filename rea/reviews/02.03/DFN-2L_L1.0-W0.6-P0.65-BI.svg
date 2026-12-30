@@ -34,7 +34,11 @@
 <text x="680" y="243">Mask opening past the land: +0.000</text>
 <text x="680" y="262">Paste, share of the land: 100 % (pad 1 2)</text>
 <text x="680" y="281">Maker&#x27;s tolerance: L 0.20 to 0.30, body +/-0.05</text>
-<text x="680" y="300">Note: Ours ends 0.13 earlier on the outside. The</text>
-<text x="680" y="316">terminal is covered, toe 0.07: small fillet, accepted</text>
-<text x="680" y="335" font-weight="bold">Result: accepted, see note</text>
+<text x="680" y="300">Stack, all tolerances added / as IPC adds them: toe</text>
+<text x="680" y="316">-0.030 / +0.020, heel -0.070 / +0.020, side -0.050 /</text>
+<text x="680" y="332">-0.000</text>
+<text x="680" y="351">Stack against IPC: at or above IPC least</text>
+<text x="680" y="370">Note: Ours ends 0.13 earlier on the outside. The</text>
+<text x="680" y="386">terminal is covered, toe 0.07: small fillet, accepted</text>
+<text x="680" y="405" font-weight="bold">Result: accepted, see note</text>
 </svg>
