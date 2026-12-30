@@ -344,7 +344,9 @@ For comparison only, no support: the other 3.3 V balls of this board, which has 
 - **Not shown:** the ripple at the ball in millivolts. The edge rate of the port and the capacitance in package and chip are not published. That holds for every ball above.
 - **To repeat on the release board**, also because it may become 1.0 mm thick.
 
-## RESET of the SoC while VCC_DRAM waits at the default of the PMIC: DRAFT B26, 30 Dec 2026, not applied
+## RESET of the SoC while VCC_DRAM waits at the default of the PMIC: DRAFT B26, REFUSED by the coordinator, 30 Dec 2026
+
+**Refused:** the rule asks for a board that was measured, and this is an inference. It becomes a question to the owner. The facts below are the reason why it is likely harmless. Step for the first board: BRINGUP.md 11.26.
 
 Step `reset-dram` of `rea/critical.json`. The owner moved "DDR3L start" to R9 on 30 Dec; his words name supply, RESET, CKE and clock of the memory, **not this step**.
 
@@ -357,7 +359,7 @@ Step `reset-dram` of `rea/critical.json`. The owner moved "DDR3L start" to R9 on
 - **Against it:** H p55 names VCC_DRAM among the rails of T2 and gives no exception. No statement of Allwinner was found.
 - **Weaker support:** a cover letter of the U-Boot maintainer (Oct 2023) says that the DRAM rail of these boards is "typically at 900mV" at the start (DCDC3.md, row 1).
 - **Sources:** https://github.com/hyx0329/archlinux-allwinner-h616 (branch dev, `u-boot/patches/defconfigs/mangopi_mq_quad_defconfig` and README), read 30 Dec. Its README says 1350 mV DDR3L while the setting is 1500 mV. That contradiction is not cleared up; both are over the default.
-- **To decide by the coordinator:** accept this kind of support, or ask the owner. Until then the step stays open and the gate red.
+- The step stays open and the gate red.
 
 ## Accepted waivers reach the gates
 

@@ -606,6 +606,35 @@ TABLES section 2a, row "DDR3L start". TABLES section 8 row 24. The owner accepts
 - **Stop:** any memory error, whatever the rise is. Or RD6.1 high before TP6 is at 1.283 V. Or a word other than 000200eb with the patched image. No order of more boards.
 - **Source:** JESD79-3 as printed in Winbond W634GU6MB A01 8.2.1 (200 ms, 200 us, 0.5 ms), D p10 (1.283 V), X REG10H. Allwinner documents no register of the controller. The meaning of the word is that of `dram_sun9i.h` in U-Boot. 10 plug-ins, 20 cold starts and the second board are our choice.
 
+### 11.25 HDMI picture
+
+TABLES section 9: 720p60 and 1080p60 are over the eye mask in every case we assumed, but drive, edge and pad capacitance of U1 are not published. No bench instrument of ours sees the eye at 1.485 Gbit/s, so the picture is the test.
+- **Instrument:** two displays of different makers, a passive HDMI cable of 2 m with a mini plug. A camera for the hours without a watcher.
+- **Method:** Linux, a still test picture with grey areas and fine lines, and all loads running. On each display 1920x1080@60 for 1 hour, then 1280x720@60 for 1 hour. Watch the first and last 5 minutes of each hour, film the rest and look through it. `cat /sys/class/drm/card*-HDMI-A-1/modes` must list both modes.
+- **Pass:** both modes on both displays, 4 runs of 1 hour, with **0 errors**: no dark or frozen picture, no "no signal", no loose dots, lines or wrong colours.
+- **Finding, not a failure:** a fault that goes away with another cable of the same length. Repeat the hour with both cables.
+- **Stop:** a fault in either mode on either display. 1080p60 is then not promised. Try 1280x720@60 as the first mode. No order of more boards, the owner decides.
+- **Source:** the modes are those README names. HDMI 1.3a allows one wrong character in 10^9 on each lane, which at 1080p60 may be a dot every few seconds. We ask for none. Displays, cable, 1 hour and 0 errors are our own choice. The test shows that it works with these displays, not the eye.
+
+### 11.26 RESET of the SoC while +1V35 is at its default
+
+TABLES section 2a, row "RESET of the SoC against +1V35". The loader raises +1V35 only after RESET, so this order is by design. H p55 asks for 90 % of the final voltage 8 ms before RESET.
+- **Instrument:** oscilloscope, two channels, 10x probes. Serial console. Multimeter with 1 mA resolution in the 5 V supply.
+- **Method:** the captures of 11.24, part 1: read TP6 (+1V35) at the moment AP_RESET_N (RS1) passes 1.26 V, 20 plug-ins with 10 s without power between them. Then hold the board there for 10 minutes: no SD card, SPI flash blank, so that the boot ROM waits in FEL. Read the input current at the start and at the end.
+- **Pass:** in 20 of 20 plug-ins TP6 is steady at **0.80 to 1.45 V** when RESET rises, and the console shows `DRAM: 512 MiB`. In FEL the input current rises by at most **20 mA** in the 10 minutes.
+- **Stop:** a start that fails, TP6 still climbing when RESET rises, or a current that keeps rising. No order of more boards, the owner decides.
+- **Source:** H p55 (T2), 0.80 to 1.45 V as in 11.2. 1.26 V is 0.7 x 1.8 V. 20 plug-ins, 10 minutes and 20 mA are our own choice. This finds a board that does not start or heats up. It does not prove that the order is harmless in the long run.
+
+### 11.27 Wi-Fi near the board's own copper
+
+AMPAK publishes no keep-out for the AP6212 that we found. Copper or parts too near would show as a weak radio.
+- **Instrument:** an access point for 2.4 GHz, 20 MHz wide, a free channel, `iperf3` on a computer wired to it. A tape measure.
+- **Method:** after 11.9. Board 3 m from the access point with a free view, nothing within 30 cm of the board. `iperf3` for 5 minutes each way, in four positions, a quarter turn apart. First with HDMI off, then with 1920x1080@60 on. Note `iw dev wlan0 link` each time.
+- **Pass:** at least **20 Mbit/s** each way in all four positions, with HDMI off, and at least **-65 dBm** in the best of the four.
+- **Finding, not a failure:** with HDMI on it falls by more than 30 %. README then says so.
+- **Stop:** under a limit with HDMI off, after 11.9 has passed. No range statement and no order of more boards, the owner decides.
+- **Source:** all figures are our own choice. The radio reaches 72.2 Mbit/s on the air at best (one stream, 20 MHz). A pass shows a usable radio, not that AMPAK's unpublished rule is met.
+
 ## FPC connector J1 (24 contacts, 0.5 mm, 0.4 A per contact)
 
 | Pin | Net | Pin | Net | Pin | Net |
