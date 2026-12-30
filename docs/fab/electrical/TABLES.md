@@ -342,22 +342,25 @@ Decided by the coordinator, 29 Dec: CC7 at U5.B1 stays C315248. An 0201 is dropp
 ### 2f. +5V with CP26 = T520 100 uF: start, hold-up, pulse current, 30 Dec 2026
 Calculated, not measured. Two models that share no code: ours, `startup_sim.py` (ngspice), and that of a second agent.
 
-**U8 at plug-in.** U8 starts at 3.83 to 4.32 V on +5V and stops at 3.47 to 3.94 V (TI SLVSEU9D p6 with R52, R53; the highest stop is 3.943 V with 1 %, 200 ppm/K over 60 K and 0.2 uA). After a stop it needs its start voltage again. 1680 corners: PMIC rails after 0 to 64 ms, in steps of 0.05 ms up to 1 ms, 1.7 to 4 A from U8, idle or half the peak load, 75 % efficiency, 4.845 V at the plug, U6 at its lowest limit.
+**U8 at plug-in.** U8 starts at 3.83 to 4.32 V on +5V and stops at 3.47 to 3.94 V (TI SLVSEU9D p6 with R52, R53; the highest stop is 3.943 V with 1 %, 200 ppm/K over 60 K and 0.2 uA). After a stop it needs its start voltage again. 3840 corners: four U8 (start and stop at 4.32/3.94, 4.32/3.70, 4.09/3.94 and 3.83/3.47 V), PMIC rails after 0 to 64 ms, in steps of 0.05 ms up to 1 ms and of 0.02 ms from 0.3 to 0.6 ms, 1.7 to 4 A from U8, idle or half the peak load, 75 % efficiency, 4.845 V at the plug, U6 at its lowest limit.
 
 | | Capacitors nominal | Capacitors low |
 |---|---|---|
-| Lowest +5V after it has passed 93 % of the plug voltage, 4.5 V | 4.22 V | **4.04 V** |
-| Its corner: PMIC after / U8 gives / U8 starts and stops at | 0.75 ms / 2.1 A / 4.32, 3.94 V | 0.45 ms / 2.1 A / 4.32, 3.70 V |
-| The same for a U8 that stops at 3.94 V | 4.22 V | 4.07 V |
+| Lowest +5V after it has passed 93 % of the plug voltage, 4.5 V | 4.21 V | **4.00 V** |
+| Its corner: PMIC after / U8 gives / U8 starts and stops at | 0.75 ms / 2.2 A / 4.32, 3.94 V | 0.40 ms / 2.2 A / 4.32, 3.70 V |
+| The same for a U8 that starts at 4.32 V and stops at 3.94 V | 4.21 V | 4.06 V |
 | Lowest +5V from the first start of U8 on, before 93 % | 3.41 V | 3.42 V |
-| Starts of U8 in all | 1 to 3 | 1 to 3 |
+| Starts of U8 in all | 1 to 6 | 1 to 5 |
 | Corners that do not come up | **none** | **none** |
 | +5V1 at the end | 5.04 V | 5.04 V |
 
 - "Low": CP26 -20 % (80 uF), ceramics on +5V 48.4 uF (152 nominal), behind U8 69 (96) and behind U3 123 uF (145).
-- **0.10 V are left to 3.94 V, in a calculated model with assumed efficiencies.** The reviewer's own run with coarser steps has 4.10 V. An aged or cold CP26 of 60 uF gives 4.02 V for a U8 that stops at 3.94 V, and 3.97 V for one that stops at 3.70 V; both come up.
-- The old T490 is not better: 4.06 V with low capacitors, also every corner up.
-- **Correction of 30 Dec:** until then the sweep had 48 corners, skipped PMIC delays between 0 and 2 ms and used nominal capacitors, and its U8 went on without its start voltage. Its 4.32 V was too good.
+- **0.06 V are left to 3.94 V, in a calculated model with assumed efficiencies.** The U8 of that corner stops only at 3.70 V. The one that stops at 3.94 V has 0.12 V over its own stop.
+- **At 70 % efficiency, outside the sweep:** 3.90 V for the U8 that stops at 3.70 V, so it goes on. 3.93 V for the one that stops at 3.94 V: it stops for a moment after 93 %. Both come up.
+- An aged or cold CP26 of 60 uF, 5 to 70 mOhm, gives 3.97 V for a U8 that stops at 3.94 V, and 3.93 V for one that stops at 3.70 V. Neither stops, both come up.
+- **How often U8 starts depends on its hysteresis**, and the sheet gives no smallest one. With 4.32/3.94 V up to three starts, with 4.09/3.94 V up to six; four or more in 95 of the 960 corners of that chip. All come up, and none falls under 4.5 V after 93 %.
+- The old T490 is not better: 4.01 V with low capacitors, also every corner up.
+- **Correction of 30 Dec:** until then the sweep had 48 corners, skipped PMIC delays between 0 and 2 ms and used nominal capacitors, and its U8 went on without its start voltage. Its 4.32 V was too good. The next sweep, 1680 corners, gave 4.04 V and at most three starts: its steps were too coarse, and it had no chip with a small hysteresis.
 
 **If +5V does fall under 3.94 V**, U8 can stop. +5V1 is gone until +5V is back over at most 4.32 V, then U8 starts again, in about 0.3 ms.
 
@@ -369,7 +372,7 @@ Calculated, not measured. Two models that share no code: ours, `startup_sim.py` 
 
 The other loads: U3 needs 3.69 V, with an assumed highest resistance of its switch (the sheet has 110 mOhm typical only). U10 is specified from 3.3 V in, 1.5 V over its output. The dropout of the PMIC's 3.3 V output is not published.
 
-**Limits for the first board (BRINGUP 11.18):** +5V at least 3.94 V after it has passed 4.5 V, at most three starts of U8, 20 of 20 starts end at 5.04 V nominal on +5V1.
+**Limits for the first board (BRINGUP 11.18, WAIVERS.md row 38):** +5V at least 3.94 V after it has passed 4.5 V, 20 of 20 starts end at 5.04 V nominal on +5V1. The number of starts of U8 is recorded, it is no limit. More than six, or a +5V1 that does not settle, is a finding.
 
 **Hold-up: time from a pulled cable until +5V is under 3.47 V.**
 
@@ -904,4 +907,4 @@ For 1.0 mm it gives about **1550 at 1000 microstrain/s, 1230 at 5000 and 1090 at
 - **Note 1: a loose spacer helps only when the HAT is pressed on.** For pulling it off, these rows hold only while the board is held down at the header by hand.
 - The same force strains the 1.0 mm board 2.3 to 2.6 times as much. The yardstick rises by 1.27 only.
 - Only bending up and down is calculated, not a sideways moment. Real corners of a BGA see more than the mean of a 1 mm cell; the parts on the board make it stiffer.
-- **Spacer:** 16 x 6 mm, the middle 16 mm of the header row, from the board edge inwards. On the back of h12b, and of the unfinished h13 of 30 Dec, the nearest parts are RC3 (0.70 mm), R19 (0.81), RS4 (1.12), RC5 (1.19) and CD1 (1.24). Only the header's legs are inside (`tools/rescope/spacer.py`). Check it again on h13 and confirm on h14, the release board.
+- **Spacer:** 16 x 6 mm, the middle 16 mm of the header row, from the board edge inwards. On the back of h12b and of h13 (md5 f286568a) the nearest parts are RC3 (0.70 mm), R19 (0.81), RS4 (1.12), RC5 (1.19) and CD1 (1.24). Only the header's legs are inside (`tools/rescope/spacer.py`). h13 passes. Confirm on h14, the release board.

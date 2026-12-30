@@ -18,7 +18,7 @@ PARTS = {
     "U9": "TPS22950 p6, p7: 34 mOhm typical, limit 0.545 to 0.99 A after 5 us, 600 us rise",
     "U3": "SY8089 p4: 1.2 ms soft start; 90 % assumed",
     "PMIC": "Constant power from the time the rails are up. Order and time are not published: 2 ms after 3.5 V on +5V, rising in 1 ms, assumed. It also charges the core rails, C x V x dV/dt",
-    "CP26": "100 uF +/-20 %, 0.07 Ohm at most (T520B107M010ATE070, KEMET T2076 of 2026-12-03, p24). With 0.02 Ohm the results are the same within 0.02 V, but for a board that already falls",
+    "CP26": "100 uF +/-20 %, 0.07 Ohm at most (T520B107M010ATE070, KEMET T2076 of 2026-12-03, p24). With 0.02 Ohm the lowest +5V of a start is up to 0.05 V higher, the other results are the same within 0.02 V, but for a board that already falls",
     "U4": "the same part as U9, on when a cable is attached (TPS22950 SLVSFJ2B p6, p7)",
     "Droop": "Load: 10 uF beside 44 Ohm, USB 2.0 7.2.4.1. Lag of U8 2 us, set so that a step of 0.1 to 1 A dips 0.2 V as in TPS63802 p25; 4 us as the bad case. "
              "Two contacts of 30 mOhm and 20 nH, or a 1 m cable with 0.46 Ohm and 1 uH more: assumed",
@@ -228,28 +228,29 @@ CASES = {
 
 # The assumed numbers that a start depends on, from one end to the other.
 # PMIC: 3 start steps at most 32 ms apart (AXP313A v1.0 p18), so its first rail may come at once or late. The worst case is between 0 and 1 ms, where the
-# rails of the PMIC and U3 start while U8 still charges its output, so that range has fine steps. eff: the low end is the worst; 95 % gives a higher +5V. u8_max: an estimate, 2.6 A, and well to both sides of it.
+# rails of the PMIC and U3 start while U8 still charges its output, so that range has steps of 0.05 ms, and of 0.02 ms from 0.3 to 0.6. eff: the low end is the worst; 95 % gives a higher +5V. u8_max: an estimate, 2.6 A, and well to both sides of it.
 # load: idle, or half of the peak at 70 % efficiency from the first moment, more than a SoC in reset takes.
 # caps "low": CP26 -20 %, the ceramics on +5V by their value at 5 V, those of U8 and U3 by the charge they take up to their voltage.
 # u8: (start, stop) of one U8 on +5V. Both come from the same divider R52, R53, so the highest start goes with 3.94 V, or 3.70 V if the chip has a wide
-# hysteresis; the lowest start with 3.47 V.
+# hysteresis; the lowest start with 3.47 V. 4.09 with 3.94 V is a chip with a small hysteresis, which the data sheet allows because it gives no smallest one: it starts most often.
+# An efficiency of 70 % is outside this sweep: see TABLES.md section 2f.
 LOW_CAPS = dict(NOMINAL, bulk=80e-6, five=48.4e-6, u8=69e-6, u3=123e-6)
-SWEEP = dict(eff=(.75,), pmic_ms=(*(round(.05 * i, 2) for i in range(21)), 1.2, 1.4, 1.6, 1.8, 2, 6, 64), u8_max=(1.7, 2.1, 2.6, 3.2, 4), load=("idle", "half of the peak"), caps=("nominal", "low"),
-             u8=((4.32, 3.94), (4.32, 3.70), (3.83, 3.47)))
+SWEEP = dict(eff=(.75,), pmic_ms=(*sorted({round(.05 * i, 2) for i in range(21)} | {round(.02 * i, 2) for i in range(15, 31)}), 1.2, 1.4, 1.6, 1.8, 2, 6, 64), u8_max=(1.7, 2.1, 2.2, 2.6, 3.2, 4), load=("idle", "half of the peak"), caps=("nominal", "low"),
+             u8=((4.32, 3.94), (4.32, 3.70), (4.09, 3.94), (3.83, 3.47)))
 HOLD_V = 3.94          # U8 stays on (TPS63802 EN through R52, R53, docs/WAIVERS.md). U3 needs 3.69 V, U10 3.3 V, the PMIC 3.0 V
 
 
-def sweep(spice, volt=4.845, bulk_esr=.07, caps=None, **only):
+def sweep(spice, volt=4.845, bulk_esr=.07, cap_sets=None, **only):
     """[dict(corner, dip, first_dip, starts, five, eight)] of a start at the lowest plug voltage and the lowest limit of U6. dip: lowest +5V after it has passed
     93 % of the plug voltage, None if it never does. first_dip: lowest from the first start of U8 on. starts: how often U8 starts. five, eight: at the end.
-    ``only`` narrows SWEEP."""
-    rows, caps = [], {"nominal": NOMINAL, "low": LOW_CAPS} | (caps or {})
+    ``only`` narrows SWEEP, ``cap_sets`` adds sets of capacitors by name."""
+    rows, sets = [], {"nominal": NOMINAL, "low": LOW_CAPS} | (cap_sets or {})
     space = SWEEP | only
     for values in itertools.product(*space.values()):
         x = dict(zip(space, values))
         watt = {k: v * .8 / .7 for k, v in part(.5).items()} if x["load"] != "idle" else IDLE
         d = spice.run(deck(**dict(LOW, volt=volt, eff=x["eff"], pmic_ms=x["pmic_ms"], u8_max=x["u8_max"], load=watt, end_ms=90 if x["pmic_ms"] > 10 else 30, bulk_esr=bulk_esr,
-                                  c=caps[x["caps"]], u8_start=x["u8"][0], u8_stop=x["u8"][1])), ("time", "five", "eight", "la"))
+                                  c=sets[x["caps"]], u8_start=x["u8"][0], u8_stop=x["u8"][1])), ("time", "five", "eight", "la"))
         up = next((i for i, v in enumerate(d["five"]) if v > .93 * volt), None)
         begins = [i for i, (a, b) in enumerate(zip(d["la"], d["la"][1:])) if a <= .5 < b]
         rows.append(dict(corner=x, dip=min(d["five"][up:]) if up is not None else None, first_dip=min(d["five"][begins[0]:]) if begins else None, starts=len(begins),
