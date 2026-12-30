@@ -1,0 +1,140 @@
+{
+ "about": "Skeleton, nothing is reviewed. The gate reads inputs_sha256 and, for each case, accepted, reviewer and sha256. sha256 is the one of the evidence file; the path is fixed by the gate. The authors write the evidence. A reviewer who did not make that part signs, on the final commit: inputs_sha256 is metrics.inputs_sha256 of board.prototype, over the board, its .kicad_pro, rea/critical.json and the schematics. Fill this file before the checklist is signed: rea/reviews/*.json hold a fingerprint that covers this file and rea/evidence. The gate only names the cases. What to show is our own reading, with the checklist items it leans on.",
+ "inputs_sha256": null,
+ "cases": {
+  "kicad": {
+   "show": "ERC, DRC, parity and refill of the release commit, with every remaining warning explained",
+   "checklist": [
+    "01.05",
+    "01.06"
+   ],
+   "evidence": "rea/evidence/kicad.md",
+   "author": "abc9",
+   "reviewer": "",
+   "accepted": false,
+   "sha256": null
+  },
+  "fabrication": {
+   "show": "JLCDFM result, drills, vias in pads, copper and the 1.0 mm stack against JLCPCB's published limits",
+   "checklist": [
+    "05.01",
+    "07.01",
+    "07.02",
+    "07.03",
+    "07.04"
+   ],
+   "evidence": "rea/evidence/fabrication.md",
+   "author": "a2ae",
+   "reviewer": "",
+   "accepted": false,
+   "sha256": null
+  },
+  "assembly": {
+   "show": "Part gaps, polarity, CPL against JLCPCB's preview, solderability, edges and rails",
+   "checklist": [
+    "02.06",
+    "07.05",
+    "07.06",
+    "07.07",
+    "07.08",
+    "08.02"
+   ],
+   "evidence": "rea/evidence/assembly.md",
+   "author": "a2ae",
+   "reviewer": "",
+   "accepted": false,
+   "sha256": null
+  },
+  "sourcing": {
+   "show": "Stock of every code for 5 boards with attrition, with date and hour, and the chosen TF1",
+   "checklist": [
+    "02.05",
+    "08.01"
+   ],
+   "evidence": "rea/evidence/sourcing.md",
+   "author": "a2ae",
+   "reviewer": "",
+   "accepted": false,
+   "sha256": null
+  },
+  "pinout": {
+   "show": "Pin tables, land patterns and netlist against the board",
+   "checklist": [
+    "02.02",
+    "02.03",
+    "02.04"
+   ],
+   "evidence": "rea/evidence/pinout.md",
+   "author": "a1846",
+   "reviewer": "",
+   "accepted": false,
+   "sha256": null
+  },
+  "power-sequence": {
+   "show": "Start order, reset and faults: what is bound, what the owner moved to R9, what is open",
+   "checklist": [
+    "03.05",
+    "04.01",
+    "04.02"
+   ],
+   "evidence": "rea/evidence/power-sequence.md",
+   "author": "a1846",
+   "reviewer": "",
+   "accepted": false,
+   "sha256": null
+  },
+  "ddr-bringup": {
+   "show": "Memory map, start sequence and the first memory test, with its stop limits",
+   "checklist": [
+    "04.05",
+    "04.06",
+    "05.03",
+    "08.06"
+   ],
+   "evidence": "rea/evidence/ddr-bringup.md",
+   "author": "a85",
+   "reviewer": "",
+   "accepted": false,
+   "sha256": null
+  },
+  "usb-channel": {
+   "show": "Copper of USB0 to USB3 and the receive margin against USB 2.0",
+   "checklist": [
+    "05.04",
+    "05.05"
+   ],
+   "evidence": "rea/evidence/usb-channel.md",
+   "author": "a85",
+   "reviewer": "",
+   "accepted": false,
+   "sha256": null
+  },
+  "sensitivity": {
+   "show": "Which results change with the assumptions: PDN, DDR edges, HDMI, antenna and heat",
+   "checklist": [
+    "03.07",
+    "05.09",
+    "06.03",
+    "06.05"
+   ],
+   "evidence": "rea/evidence/sensitivity.md",
+   "author": "a85",
+   "reviewer": "",
+   "accepted": false,
+   "sha256": null
+  },
+  "risk-register": {
+   "show": "Every accepted waiver, owner decision and open point, with its risk at bring-up",
+   "checklist": [
+    "01.03",
+    "01.04",
+    "06.07"
+   ],
+   "evidence": "rea/evidence/risk-register.md",
+   "author": "a1846",
+   "reviewer": "",
+   "accepted": false,
+   "sha256": null
+  }
+ }
+}

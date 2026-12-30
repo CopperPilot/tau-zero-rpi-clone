@@ -81,6 +81,7 @@ Sum of the 162 in board.critical: 69 of copper (rows 1 to 28 cover them) + 67 re
 ## 4. Who signs what
 
 **Rule of the gate:** each signature holds a fingerprint of everything in `hardware/`, `fab/` and `rea/` except `rea/reviews/`. One changed track voids all of them. So a reviewer can **read and write the evidence (`rea/reviews/NN.NN.md`) now**, but the signature files are written once, on the final commit.
+**Order on the final commit:** first the ten cases in `rea/evidence/` and `rea/prototype.json` (skeleton is there, nothing accepted), then the checklist signatures. Authors stand in `rea/prototype.json`. Signers, by the coordinator: a3bbfee8b8d12b761 for ddr-bringup, usb-channel, sensitivity and pinout, a65091782ca08a87b for the other six. The checklist's fingerprint covers `rea/prototype.json` and `rea/evidence/` too, so the other order voids them.
 The signer has to be somebody who did not make the part he signs. "Reviewer" below is a fresh one.
 
 **A. Can start now: does not depend on h13's copper**
