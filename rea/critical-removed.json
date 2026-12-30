@@ -1,5 +1,11 @@
 [
  {
+  "reason": "TF1 is ordered as C49260564, DM3AT-SF-PEJM5(21), 30 Dec 2026, a sister part of C114218. Its body, taken from the drawing of C114218, has a row under the new code.",
+  "names": [
+   "assembly_body.C114218"
+  ]
+ },
+ {
   "reason": "CP26 is T520B107M010ATE070 (C600583) now. KEMET recommends at most 5.0 V on the T490 at any temperature, +5V goes to 5.36 V. Same case B. Body and part have rows under the new code.",
   "names": [
    "assembly_body.C696794"

@@ -18,7 +18,7 @@
 | D | HDMI1 | C2682170 | Top | 180 | 180 | 0.010 | 10.49 | 23 of 23 |
 | D | ED20, ED21, ED22, ED23, ED24, ED25, ED26, ED27 | C970028 | Bottom | 270 | 270 | 0.000 | 0.28 | 2 of 2 |
 
-The best angle is the one of the rule for all 22 placements. TF1 is C114218 here; C597971 and C49260564 have no footprint in the library and are **not** proven, see [below](#tf1-with-c49260564-inferred-not-shown-by-jlcpcb). ED20 to ED27 have two lands 0.28 mm apart in this measure, so their result rests on the pad numbers alone.
+The best angle is the one of the rule for all 22 placements. TF1 was C114218 then. It is now C49260564, DM3AT-SF-PEJM5(21), a sister part of the same Hirose socket. Neither it nor C597971 has a footprint in the library, and the preview of 30 Dec shows no body for it, so its 90 is a strong inference and **not** proven, see [below](#tf1-with-c49260564-inferred-not-shown-by-jlcpcb). ED20 to ED27 have two lands 0.28 mm apart in this measure, so their result rests on the pad numbers alone.
 
 ## Check of the method on other parts
 64 placements of 32 more parts with a direction, on both layouts, most of them with a mark that the preview shows: U1, UD1, UW1, U61, U10, U8, ED9, ED10, ED15, ED17, ED7, U2, Q2, Q4, Q5, U3, ED11, ED12, U4, U9, U5, U6, U7, D17, CP26, D1, D2, J1, Y3, XS1, YW1, ANT1. **For all of them the best angle is the one of the rule**, 0.43 mm off at most, where the library uses other pad sizes than ours. U10 (C2870458) shows by itself the extra quarter turn that the preview had shown (`BOTTOM_TURN`): M bottom K 90 fits at 0, D bottom K 0 fits at 90, 0.000 mm off, 1.66 mm at the next best.
@@ -36,13 +36,13 @@ The best angle is the one of the rule for all 22 placements. TF1 is C114218 here
 C49260564 is Hirose DM3AT-SF-PEJM5(21). It replaces C114218, DM3AT-SF-PEJM5, which showed 0 in stock on 30 Dec at 16:24. **Angle in the CPL: 90, the same as for C114218. No JLCPCB picture proves it.** JLCPCB's library has no footprint for C49260564, and the preview of h14 on 30 Dec shows a placeholder square without a body or a pin 1 mark.
 
 Why 90 is expected to be right:
-1. **Same land.** Our pads 1 and 8 to 14 lie on Hirose's mounting pattern EDC-325165-00-00, 0.000 mm off and of the same sizes. Seen from above with the card opening down, pin 1 (DAT2) is at the right end of the contact row.
+1. **Land and outline from C114218's drawing, sister part, photos agree by eye.** Our pads lie on Hirose's mounting pattern EDC-325165-00-00, 0.000 mm off and of the same sizes. That drawing is C114218's; none was found that names the (21). Hirose's sheet for every suffix, ETAD-F0345 p6, shows the same pads to 0.03 mm, read off at scale ([sources](parts-audit.md#tf1-what-the-land-of-the-21-rests-on)). Seen from above with the card opening down, pin 1 (DAT2) is at the right end of the contact row.
 2. **Same way up on the board.** On h14 TF1 is at (172.19, 106.15) mm, top, 90 degrees: contacts towards the inside, pin 1 at the upper left beside the silkscreen dot, card opening towards the right board edge. Side, position and angle are those of layout D.
 3. **C114218 was seated correctly there.** JLCPCB's preview of layout D on 29 Dec, with C114218 at 90, shows the contacts on their pads and the opening at the board edge.
-4. **Same tape.** Hirose's tape drawing ETAD-F0345 (rev. 4, page 1) is for "DM3AT-SF-PEJ* (**)", so for every suffix, and shows one direction in the tape. It says that only quantity and pocket pitch may vary.
+4. **Same tape.** Hirose's tape drawing ETAD-F0345 (rev. 4, page 1) is for "DM3AT-SF-PEJ* (**)", so for every suffix, and shows one direction in the tape. The drawing of the (40), EDC-325165-40-00, shows the same one. ETAD-F0345 says that only quantity and pocket pitch may vary.
 5. **Same part by eye.** JLCPCB's photos of C49260564 show the features of Hirose's drawing: nine tails and the ground tail, the switch, the side legs and the ejector on the same sides. Nothing was measured in them.
 
-What this does not prove: Hirose's site refuses the drawing of the (21), so the drawing used is that of C114218. What (21) stands for is not published there. And which way JLCPCB's staff take as zero for a part without a footprint is not published. The pads fit the part only one way round, so a wrong angle should show, but that is no substitute for the picture.
+What this does not prove: no drawing of the (21) was found, so land and angle both rest on sister parts. What (21) stands for is not published there. And which way JLCPCB's staff take as zero for a part without a footprint is not published. The pads fit the part only one way round, so a wrong angle should show, but that is no substitute for the picture.
 
 **The owner has to check JLCPCB's placement picture before the automatic confirmation after 72 hours.** Order step R9.01; how, in the [README](../../README.md#for-the-order-four-routed-edges-10-mm-jlc06101h-1080b-enig), step 5. Until then the preview row of TF1 is **not passed**: angle inferred, picture open.
 
