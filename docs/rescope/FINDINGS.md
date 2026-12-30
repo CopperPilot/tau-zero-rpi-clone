@@ -18,13 +18,13 @@ v420, fab/trial-h14, board md5 43e7134c, 30 Dec: **FAIL, 17 of 109 rows.** Tests
 | DDR_DQ13 | 0.967 W | draft row 27: 1.02 W | D, h15 |
 | CD11, supply via | 0.97 mm | 0.7 mm | D, h15. No row |
 | CP7 to its ball | 3.4 mm | 3 mm. CP15 (9.1 mm) goes with fab/serr | D, h15 |
-| C54 to its ball | 4.1 mm | 3 mm | **open, question to the owner:** no row, and no exchange with CP5 (0.79 mm short beside R33, 0.34 below it) |
+| C54 to its ball | 4.1 mm | 3 mm | draft B32, accepted by the coordinator on two working boards (47 uF at 29.0 and 22.1 mm), in force only with the figure of the release board. No exchange with CP5 (0.79 mm short beside R33, 0.34 below it). 5b stays open |
 | GND via at the VREF land of CD14.1 | 0.158 mm | 0.2 mm, cannot be named | 0.239 mm on `h15a`, section 0a |
 | VREF lands TP9.1, RD2.2, RD3.1, nine places | see `vref_space.py` | 4 widths | D, h15 |
 | +5V via lands (131.77, 100.13) and (131.77, 100.50), same net, 2 tests | 0.070 mm | 0.10 mm | open since h12b, D |
-| HTXC_N and HTXC_P without GND beside them, `test_reference.py` | off the vias 0.101 mm on each line, in pieces of 0.05 mm; in all 1.73 and 1.58 mm, mostly at their vias | 0 and 0.60 mm, our own test. The gate allows 0.5 mm in one piece and passes | `h15b`: 0 off the vias, in all 1.60 and 1.44 mm. **Open, question to the owner:** draft B34 has no source and is not in force |
+| HTXC_N and HTXC_P without GND beside them, `test_reference.py` | off the vias 0.101 mm on each line, in pieces of 0.05 mm; in all 1.73 and 1.58 mm, mostly at their vias | 0 and 0.60 mm, our own test. The gate allows 0.5 mm in one piece and passes | `h15c`: 0 off the vias, in all 1.41 and 1.44 mm. Draft B34 (1.50), accepted by the coordinator on one working board, H616Mini; in force only with the figures of the release board, red until then |
 | I2C2_SDA_PI10 on In3, `test_header_6l.py` | whole run between two vias | F.Cu, In2, B.Cu | open since h9, D: is In3 meant? |
-| CS8 (DXLDO_OUT) to its ball, `test_rf_6l.py` | 2.60 mm of track, one via | 0.51 mm, our own. The H616 guide names none | not seen before: the test stopped at CS11 until now. The reference has 3.83 mm and one via: draft B33 |
+| CS8 (DXLDO_OUT) to its ball, `test_rf_6l.py` | 2.60 mm of track, one via | 0.51 mm, our own. The H616 guide names none | not seen before: the test stopped at CS11 until now. The reference has 3.83 mm and one via: draft B33. Six newer public boards have it nearer (0.38 to 1.15 mm straight, ours 1.88) |
 | SD clock, layer changes | 3 | 2, our own | draft row 39 |
 | USB3 over a slot | 0.337 mm | 0.1 mm | draft row, B15 |
 | DDR signal vias far from a GND via | 52, farthest 2.272 mm | 0.635 mm | GND vias on h15; the rest is a question to the owner |
@@ -104,7 +104,7 @@ Neither is a release board, and every figure is read again on h15.
 | 18 | Commands, via counts (A0 2, A1 0) | 2 / 2 | 2 | 1 | **draft row B8** (2), source: reference 2. Inside: **yes** |
 | 19 | DDR_CA on its main layer | 66.3 / 66.3 % | 66 % | 70 % | **draft row B19**, being written; source: reference 65.9 %. Inside: **yes.** No standard asks for the 70 % |
 | 20 | Holes in the DDR reference plane from joined antipads | 2.275 and 1.61 mm / the same | 2.27, 1.97 and 1.61 mm | none | **draft row B20** (2.28), being written; source: reference 2.36 mm. Inside: **yes** |
-| 21 | C54 (47 uF, VDD_SYS) to its ball | 4.1 / 4.1 mm | 4.1 mm | 3 mm | **goes to D for h14**. Draft B17b is **rejected**: 5 mm was our own number, without support. Draft B32 (4.1 mm) is **not supported** either. **Open, question to the owner** |
+| 21 | C54 (47 uF, VDD_SYS) to its ball | 4.1 / 4.1 mm | 4.1 mm | 3 mm | **goes to D for h14**. Draft B17b is **rejected**: 5 mm was our own number, without support. Draft B32 (4.1 mm) was not supported at first, then accepted on two working boards, see 0a. Not in force before the release board |
 | 22 | CS6 (10 uF, VDD_SYS) to its ball | 3.05 / 3.05 mm | passes | 3 mm | **cured in h13.** Draft B17c is rejected and not needed |
 | 23 | C53 (22 uF) to the SoC, no capacitor at LP2 | 3.4 mm / moved to LP2 | passes | 3 mm | **cured in h12** |
 | 24 | CP7 (10 uF, VDD_CPU) to its ball | 6.0 / 3.4 mm | 3.4 mm | 3 mm | **goes to D for h14** |
