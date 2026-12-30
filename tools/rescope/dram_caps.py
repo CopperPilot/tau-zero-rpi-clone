@@ -6,8 +6,8 @@ It is there so that capacitors on one side of the DRAM only cannot pass: the oth
 which balls have none.
 
 Source: Micron TN-41-13 Rev. B p8 and 9 asks for a capacitor "centered in the upper quarter of the ball grid and one in the lower quarter", on each
-side of the package, "as close to the device as practical". It gives no distance. MAX_MM is our own choice. It has support from Micron's figure 3:
-with the ball pitch of 0.8 mm as the scale, its worst supply ball is about 4 mm from the nearest capacitor.
+side of the package, "as close to the device as practical". It gives no distance. MAX_MM is our own choice and stricter than
+Micron's figure 3: that drawing has no dimensions, and scaled by the ball pitch of 0.8 mm its worst supply ball (D7) is about 4.8 mm from a capacitor.
 For the balls of the SoC the H616 guide (p9) says "close to the pins", also without a figure.
 Not a proof that a board fails without it: the Kononenko-K H616_DDR3 board boots, and its ball R9 is 7.4 mm from the nearest capacitor.
 
@@ -55,7 +55,7 @@ def check(board, fills, uF):
         mm, ref = min(((math.dist((ball.x, ball.y), (c.x, c.y)), c.ref) for c in caps), default=(math.inf, "no capacitor"))
         rows.append(dict(ball=f"{ball.ref}.{ball.num}", cap=ref, mm=round(mm, 3)))
         if mm > MAX_MM + 1e-6:
-            bad.append(f"{ball.ref}.{ball.num}: {mm:.2f} mm to the nearest capacitor {ref}, at most {MAX_MM:g} (our choice, Micron TN-41-13 p9 figure 3)"
+            bad.append(f"{ball.ref}.{ball.num}: {mm:.2f} mm to the nearest capacitor {ref}, at most {MAX_MM:g} (our own choice; Micron TN-41-13 gives no distance)"
                        + (f". Not counted: {', '.join(f'{r} ({why})' for r, why in sorted(out.items()))}" if out else ""))
     return rows, bad
 

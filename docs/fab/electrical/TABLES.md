@@ -250,7 +250,7 @@ B p7 also says that "more than 1 pcs 22 uF" handles the ripple at 2.0 A. Read as
 A capacitor near several input pins of one chip must cover the sum of the pins: 14.1 uF for the three of U2.
 
 **Capacitors round the DRAM** (`tools/rescope/dram_caps.py`, checklist R4.13). Every supply ball of UD1 (18) and every VCC-DRAM ball of U1 (5) needs a capacitor of 0.1 uF or more within **4 mm in a straight line, our own choice**.
-- **Source:** Micron TN-41-13 Rev. B p8 and 9 asks for four capacitors round the part, one in each quarter of the ball grid, "as close to the device as practical". It gives no distance. In its figure 3 the worst ball is about 4 mm from a capacitor, with the 0.8 mm pitch as the scale.
+- **Source:** Micron TN-41-13 Rev. B p8 and 9 asks for four capacitors round the part, one in each quarter of the ball grid, "as close to the device as practical". It gives no distance. Its figure 3 has no dimensions. Scaled by the 0.8 mm ball pitch, the worst supply ball there (D7) is about 4.8 mm from a capacitor, so our 4 mm is stricter than the drawing.
 - **`h9` and `h10` fail:** R9 6.44, N9 6.20, K8 5.88, G7 5.11, H9 4.92 mm. The lower half of columns 7 to 9 has no capacitor. U1 passes, its worst ball L13 has 3.21 mm.
 - **What this does not say:** the reference board (Kononenko-K H616_DDR3) boots with R9 at 7.44 mm and eight balls over 4 mm. So it is a weakness against the maker's advice, not proof that the board fails.
 - **10 uF at the SoC** (G p9) is asked by `bulk_place.py` now: `h9` and `h10` have none there.
