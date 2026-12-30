@@ -22,15 +22,18 @@ FEED, NODES = "/Wi-Fi BT AP6212/RF_LINE", [f"Net-(U2-LX{i})" for i in (1, 2, 3)]
 FS, SWING, RISES = 3e6, 5.36, (1e-9, 2e-9, 5e-9)
 BAND, CHANNEL, OHM, BACK = 2.4e9, 20e6, 50., .5      # the lower band edge has the strongest harmonics
 FIGURE = (3., 5., 8.)
-REACH = 2.                                           # mm, further copper adds under 1 %
-GAPS = np.array([.1, .15, .2, .26, .35, .5, .75, 1., 1.5, 2.])
+REACH = 25.                                          # mm. At 2 mm the switch nodes came out up to 0.3 dB too low
+GAPS = np.array([.1, .15, .2, .26, .35, .5, .75, 1., 1.5, 2., 3., 5., 8., 12., 25.])
 
 
-def section(stack, gap, other=1., width=.122, mask=.01, mask_dk=3.8, resolution=12):
-    """(Cm F/mm, Lm H/mm, C of the feed F/mm, ohm of the node) of the feed beside wide copper on the same face."""
+def section(stack, gap, other=1., width=.122, mask=.01, mask_dk=3.8, resolution=12, box=None):
+    """(Cm F/mm, Lm H/mm, C of the feed F/mm, ohm of the node) of the feed beside wide copper on the same face.
+
+    box: mm of free space round the lines. It grows with the gap, twice as much changes the result by less than 1 %. Until 30 Dec 2026 it was 15 h + 1, 2.1 mm:
+    too small from 0.5 mm of gap on. Checked against a way without a box in tools/test_line_coupling_6l.py."""
     h, dk = stack.gaps[0]
     t = stack.cu_t["F.Cu"]
-    far, a, b = 15 * h + 1, width, width + gap
+    far, a, b = box or 20 + 10 * gap, width, width + gap
     x = _axis([-far, -mask, 0, a, a + mask, b - mask, b, b + other, b + other + mask, b + other + far], h / resolution)
     y = _axis([0, h, h + mask, h + t, h + t + mask, h + t + far], h / resolution)
     X, Y = np.meshgrid(x, y)
