@@ -493,7 +493,7 @@ What the 0.5 Ohm did, by simulation ([STARTUP.md](STARTUP.md), `startup_sim.py`;
 | CP12 (VREF of U2), CS11 (AC_VRA1), CS14 (VCC_IO), 1 uF | CL03A105MP3NSNC -> GRT033C81A105ME13D, 10 V | C2981729 | **land changes** to `lcsc:C_0201_0603Metric_C335103`: same centres, pads 0.35 instead of 0.46 mm long |
 | CS9, CS10 (VRA1, VRA2, 470 nF) | CC0201KRX5R5BB474, 6.3 V -> MSASL063BC6474KFNB33, 10 V | C2169138 | **land changes** in the same way |
 
-- **Why:** X5R ends at 85 C, X6S at 105 C. By the heat map of `h14`, in 40 C air with radio and HDMI, these six are at 78 to 81 C in the middle and 85 to 89 C at the hot end. So it is margin, not a cure: with everything in use all are over 105 C.
+- **Why:** X5R ends at 85 C, X6S at 105 C. By the heat map of `h14`, in 40 C air with radio and HDMI, these six are at 79 to 81 C in the middle and 86 to 89 C at the hot end. So it is margin, not a cure: with everything in use all are over 105 C.
 - **Why the land:** the bodies of the new 1 uF and 470 nF are +/-0.09 mm. Murata asks for a gap of 0.23 to 0.30 mm for that, the old land has 0.18.
 - **CS19 (VCC_EPHY, U1.E18) keeps C170153, X5R, on its old land.** It is 0.4 K over 85 C at the hot end and 78 C in the middle. The X6S part there raises the resonance of VCC_IO at 6 MHz: U1.M18 951 -> 1148 mOhm, J6 480 -> 614, F5 455 -> 489 (calculated on `k3`, capacitors at worst). It also holds less in 10 ns, 0.231 instead of 0.239 A. At CS14 the X6S part raises no peak: VCC_IO holds 0.242 instead of 0.237 A in 100 ns. "Not provable" stays: that needs a regulator loop of 300 kHz, which is assumed.
 - **CD2 to CD5 and CW27 keep C170153:** at most 84 C at the hot end. CW27 also sets the start of the 32 kHz clock.
