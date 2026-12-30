@@ -29,7 +29,7 @@ The board is 1.0 mm thick and bends more easily than one of 1.6 mm. Bending can 
 - **Support the header when you fit a HAT: put a spacer under the middle of the 40-pin header** before you press, or press the HAT on before you screw the board down, with the board on a flat, hard, insulating surface. Without support in the middle the calculated strain is too high.
 - The spacer goes against the header's legs on the back. It must not conduct, must be firm, and may be at most 16 mm long and 6 mm wide: centred on the header, from the board edge inwards. It must touch no part. The legs stand out by about 2.0 mm.
 - **When you pull a HAT off, hold the board down at the header** and pull straight, evenly at both ends. Do not rock it and do not hold the board by the far edge.
-- **Use insulating (nylon) washers or plastic screws at the mounting holes H2** (the corner between HDMI and the SD card) **and H3** (the corner between J1 and the 40-pin header). A signal track runs under the screw head there with only the solder mask between: a metal head that cuts through it can short the track.
+- **Use insulating (nylon) washers, at least 5 mm wide, at all four mounting holes and on both faces, or plastic screws.** Tracks and vias lie under some of the screw heads with only the solder mask between: a metal head that cuts through it can short them.
 - **Do not press on the SoC**, also not to stick a heatsink on: support the board from behind, without pressing on the parts there.
 - **Do not bend a plugged-in USB-C cable sideways**, nor up or down. The same goes for the HDMI cable. Fix the cables so that they do not pull on the board. A bending load that the USB standard tests plugs with (0.75 Nm) is too much for this board. Plugging in straight is fine.
 
@@ -228,7 +228,7 @@ would connect our 5 V to its ground. Use only accessories wired to this table.
 
 Each contact is rated 0.4 A. Logic level of PC15, PC1 and PH10 is 3.3 V. The pin 1 mark on the board: TBF.
 
-**Do not plug in a cable before you have checked pin 1 and the contact side.** By the maker's drawing the contacts lie at the bottom of the slot: the bare conductors of the cable face the board, the stiffener faces up. The latch is on the side where the cable goes in: lift it, push the cable in, press it down. This is read from the drawing, not yet seen on a part. The drawing marks no contact 1. **A cable with its conductors on the same face at both ends, between J1 and another connector of the same type, reverses the order: contact 1 meets 24.**
+**Do not plug in a cable before you have checked pin 1 and the contact side.** By the maker's drawing the contacts lie at the bottom of the slot: the bare conductors of the cable face the board, the stiffener faces up. The latch is on the side where the cable goes in: lift it, push the cable in, press it down. This is read from the drawing, not yet seen on a part. The drawing marks no contact 1. **A cable with its conductors on the same face at both ends, between J1 and another connector of the same type, reverses the order: contact 1 meets 24.** Then contact 18 (PWRON) meets ground: **the board switches off after about 6 seconds and does not start again until you take the cable out.**
 
 ## 40-pin header
 

@@ -28,12 +28,12 @@ DP40 is in the BOM and is fitted after reflow; it is not on this list.
 
 | Hole | Nearest land or body, both faces | Free radius needed for the 5.0 mm head | Track under the head, only mask between |
 |---|---|---|---|
-| H1 | TYPEC1.1, back, 3.01 mm | 2.5 mm | none |
-| H2 | ED8, back, 2.95 mm | 2.5 mm | **HSDA, front, 2.35 mm from the centre** |
-| H3 | Y3.7, back, 2.96 mm | 2.5 mm | **FPC_GPIO_PC15, front, 1.79 mm** |
-| H4 | C4.2, back, 3.05 mm | 2.5 mm | none |
+| H1 | TYPEC1.1, back, 3.01 mm | 2.5 mm | **+3V3 via, both faces, 2.41 mm from the centre** |
+| H2 | ED8, back, 2.95 mm | 2.5 mm | **HSDA track, front, 2.35 mm** |
+| H3 | Y3.7, back, 2.96 mm | 2.5 mm | none |
+| H4 | C4.2, back, 3.05 mm | 2.5 mm | **Net-(D2-A) track, back, 2.14 mm** |
 
-Source: docs/fab/mechanical.md. The holes are not plated and carry no net, so a screw is not tied to GND by the board. At H2 and H3 a screw head that cuts through the mask can touch a signal: **use an insulating washer or a plastic screw there.** README and docs/fab/mechanical.md say so.
+Source: `tools/mechanical_check.py` on h12b (md5 1b384b66). docs/fab/mechanical.md still holds an older layout. The holes are not plated and carry no net, so a screw is not tied to GND by the board. A screw head that cuts through the mask can touch a signal or +3V3. Which holes are concerned changes with every layout, so README and docs/fab/mechanical.md ask for insulating washers or plastic screws at **all four holes, both faces**.
 
 ## Points for the reader
 

@@ -78,7 +78,7 @@ MAP = {
     "08.03": ("none", ["tools/review_package.py"], "python tools/review_package.py OUT", "The release export and its view in a second CAM viewer"),
     "08.04": ("none", ["tools/review_package.py"], "python tools/review_package.py OUT", "The release archive"),
     "08.05": ("none", ["docs/fab/jlc-check-2026-12-28/quote-options.json"], "", "The quote for the release archive"),
-    "08.06": ("partly", ["rea/reviews/08.06/steps.md", BRING], "", "Stop lines of 11.5 and 11.6 are not in BRINGUP.md. The signature of a second reader"),
+    "08.06": ("partly", ["rea/reviews/08.06/steps.md", BRING], "", "No limits exist for the resistance of a rail to GND; other gaps in the file. The signature of a second reader"),
 }
 HEAD = "**DRAFT, NOT SIGNED, NOT A REVIEW.** Written by tools/review_drafts.py. No {id}.json exists, so the item counts as missing.\n"
 SIGN = """

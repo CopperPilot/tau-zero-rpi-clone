@@ -355,7 +355,7 @@ def case_rows(seen, parts, legs, thick):
     yield Row("Case: posts", f"Pi Zero holes {hc.PI_HOLE} mm", f"ours are {', '.join(f'{d:.2f}' for d in sorted({p.drill for p in seen.board.pads if p.ref in HOLES and p.drill}))} mm at the same centres", None)
 
 
-SCREW_NOTE = ('**Screws: put an insulating washer (nylon) under every head at H2 and H3, or use plastic screws.** A track runs there under the head with only solder mask between, see the rows "other copper than GND under the head".')
+SCREW_NOTE = ('**Screws: put an insulating washer (nylon) under every head and nut at all four holes, on both faces, or use plastic screws.** Tracks or vias can lie under a head with only solder mask between. Which holes and nets changes with every layout: see the rows "other copper than GND under the head".')
 
 
 def document(boards):
