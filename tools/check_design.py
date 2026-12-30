@@ -6,7 +6,10 @@ from pathlib import Path
 
 import check_kicad
 from rea_hardware.gates import format_report, run_gates
+from rescope import kicad_time
 from rescope.split_critical import Splitter
+
+kicad_time.use()
 
 ROOT = Path(__file__).resolve().parents[1]
 # Each must exit 0. make_critical.py --check shows a stale profile, limits.py a looser limit. process_checks.py holds the slot

@@ -10,6 +10,13 @@ from pathlib import Path
 from rea_hardware import rail_islands, route_paths, routing
 from rea_hardware.gates import ddr, local_power
 
+if __package__:
+    from . import kicad_time
+else:
+    import kicad_time
+
+kicad_time.use()
+
 BOARD = Path(__file__).resolve().parents[2] / "hardware/tau-zero-rpi-clone.kicad_pcb"
 
 # Pin pairs are physical contacts. A good pull-up branch does not excuse
