@@ -231,7 +231,7 @@ Moved here by owner decision 4 of 28 Dec. These do not block R1 to R8. Each link
   - Proof: [BRINGUP.md 11.15](../../firmware/BRINGUP.md#1115-33-v-at-the-header-under-its-whole-budget), reading written down | Who: owner | Today: **needs the first board**
 - [ ] R9.15 (H) DDR_VREF under all loads: average 0.490 to 0.510 of +1V35, noise at most 13.5 mV from the average at 1.35 V. Memory test with 0 errors.
   - Proof: [BRINGUP.md 11.14](../../firmware/BRINGUP.md#1114-noise-of-ddr_vref-and-memory-test), for the drafts B1 and V1 to V4 in [COMMON_ROWS.md](../fab/COMMON_ROWS.md), reading written down | Who: owner | Today: **needs the first board**
-- [ ] R9.16 (H) SDIO without external pull-ups: 12 to 18 kOhm on CMD and D0 to D3, D2 at least 2.31 V when WL_REG_ON rises, 10 min of Wi-Fi traffic each way at 50 MHz with 0 errors.
+- [ ] R9.16 (H) SDIO without external pull-ups: 12 to 18 kOhm on CMD and D0 to D3, D2 at least 2.31 V when WL_REG_ON rises, 10 min of Wi-Fi traffic each way at 40 MHz with 0 errors, CLK, CMD and D0 to D3 at the radio at most 0.5 V over +3V3 and at least -0.5 V.
   - Proof: [BRINGUP.md 11.16](../../firmware/BRINGUP.md#1116-sdio-levels-at-the-radio-without-external-pull-ups), from [TABLES.md](../fab/electrical/TABLES.md) section 6a, reading written down | Who: owner | Today: **needs the first board**
 - [ ] R9.17 (H) PMIC restart: 60 of 60 breaks of the supply and 10 of 10 slow rises, rails and RESET good within 1 s, RESET at least 8 ms after the last rail, +1V35 never over 1.45 V, U-Boot answers within 10 s.
   - Proof: [BRINGUP.md 11.13](../../firmware/BRINGUP.md#1113-restart-after-a-short-loss-of-power), from [TABLES.md](../fab/electrical/TABLES.md) section 8 row 21, reading written down | Who: owner | Today: **needs the first board**
@@ -263,7 +263,7 @@ Written 30 Dec for points that no owner decision names. **Not moved to R9:** eac
   - Proof: [BRINGUP.md 11.27](../../firmware/BRINGUP.md#1127-wi-fi-near-the-boards-own-copper), for the unpublished keep-out of the AP6212, reading written down | Who: owner | Today: **needs the first board, and the owner's word that it may wait for it**
 - [ ] R9.29 (H) Header DP40 does not touch the radio module and stands at most 0.3 mm off the board, every board.
   - Proof: [BRINGUP.md 11.28](../../firmware/BRINGUP.md#1128-header-beside-the-radio), for draft B24 in [COMMON_ROWS.md](../fab/COMMON_ROWS.md), reading written down | Who: owner | Today: **needs the first board, and the owner's word that it may wait for it**
-- [ ] R9.30 (H) SD card clock at TF1.5: at most 0.3 V over VDD, at least -0.3 V, clock high and low at least 7 ns, 0 errors with three cards.
+- [ ] R9.30 (H) SD card at TF1: clock, CMD and D0 to D3 at most 0.3 V over VDD and at least -0.3 V, clock high and low at least 7 ns, 0 errors with three cards.
   - Proof: [BRINGUP.md 11.29](../../firmware/BRINGUP.md#1129-sd-card-clock-at-the-card), from [TABLES.md](../fab/electrical/TABLES.md) section 9, reading written down | Who: owner | Today: **needs the first board. Whether it may wait for it is not asked yet**
 - [ ] R9.31 (H) Input of U6 when a live cable is plugged in: falls by at most 10 V/us, peaks at most 28 V, 10 of 10 plug-ins.
   - Proof: [BRINGUP.md 11.30](../../firmware/BRINGUP.md#1130-input-voltage-when-a-live-cable-is-plugged-in), from [TABLES.md](../fab/electrical/TABLES.md) section 3, reading written down | Who: owner | Today: **needs the first board. Whether it may wait for it is on the owner's list**
