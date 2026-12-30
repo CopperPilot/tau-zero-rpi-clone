@@ -685,7 +685,7 @@ Scripts: `tools/rescope/ddr_eye.py`. The comparison of the two boards is not in 
 
 ## C54 to its ball: DRAFT B32, 30 Dec 2026, not supported
 
-**The reviewer does not support it, 30 Dec:** the parameter was changed after the figure was known; the reference has seven parts of about 2.2 uF near the balls, we have two; our VDD_SYS is above the reference from 1.6 to 4.1 MHz, where this part should help. **The exchange with CP5 does not fit** (layout D, 30 Dec): 0.79 mm short beside R33, 0.34 mm below it. **So it is OPEN: the check stays red, and it is a question to the owner beside 5b.**
+**The reviewer does not support it, 30 Dec:** the parameter was changed after the figure was known; the reference has seven parts of about 2.2 uF near the balls, we have two; our VDD_SYS is above the reference from 1.6 to 4.1 MHz, where this part should help. **The exchange with CP5 does not fit** (layout D, 30 Dec; measured again on `h15b`, md5 88a2452e): 0.788 mm short beside R33, 0.342 mm below it. **So it is OPEN: the check stays red, and it is a question to the owner beside 5b.**
 
 For the board that carries CS7 and CS22 with 2.2 uF (`fab/serr`, h15). Without the two the draft has no ground. It takes the place of B17b, which was refused: 5 mm was our own number.
 
@@ -701,7 +701,9 @@ For the board that carries CS7 and CS22 with 2.2 uF (`fab/serr`, h15). Without t
 
 - **For information, calculated:** C54 at 3.0 instead of 4.08 mm gives 25.7 instead of 25.8 mV per ampere for a step in 100 ns. VDD_SYS against the reference: TABLES.md 2g; it is above it from 1.6 to 4.1 MHz.
 - **By value** the rail has 61.5 uF at 0.94 V, the guide draws 44.4. Without C54 it would be 21.4.
-- **Why C54 is not nearer:** CP5 and four signal vias are in the way (layout D).
+- **Why C54 is not nearer, searched on `h15b`** on the back, every 0.04 mm and every 45 degrees, up to 3 mm from land to ball, tracks left out: **no place is free, with CP5 where it is or taken away.** Rules: 0.2 mm between parts and between their lands, 0.09 mm from land to via, 0.2 mm to its hole.
+  - Around CP5 the best is 0.16 mm short, turned by 90 degrees 0.12.
+  - **The best of all is 0.05 mm short:** (137.80, 105.83), turned by 90 degrees, 2.98 mm from the ball. It needs three vias moved (BT_UART_RX, SPI1_MOSI, DXOUT) and lies on the track of the 24 MHz crystal, where the guide (2.3) forbids other tracks. So it is not free, but it is not shown to be impossible either.
 - The name is read by `answers.py` already; without a row in WAIVERS.md it answers nothing.
 
 ## CS8 to its ball: DRAFT B33, 30 Dec 2026, not applied
