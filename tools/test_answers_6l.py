@@ -344,6 +344,31 @@ def test_the_h616_screen_and_the_return_vias_wait_for_a_row():
         assert bool(an.Answers(ROOT, waived={"ddr.return_via_mm": most})("board.critical", "", "[ddr] 55 DDR signal vias have no GND via within 25 mil")) is ok
 
 
+def test_the_share_of_the_command_lines_on_one_layer_waits_for_a_row():
+    """Draft B19, a least value. The gate prints whole percents, so the share is measured again."""
+    name, text = "route_quality.DDR_CA.main_layer", "only 66% of the group's copper is on its main layer F.Cu (a byte lane or bus runs on one layer)"
+    answer = an.Answers(ROOT, waived={})
+    share = answer.main_layer
+    assert 0 < share < 70 and not answer("board.route_quality", "DDR_CA", text)
+    for least, ok in ((share + .01, False), (share - .01, True)):
+        row = an.Answers(ROOT, waived={name: least})
+        row.main_layer = share
+        assert bool(row("board.route_quality", "DDR_CA", text)) is ok
+        assert not row("board.route_quality", "DDR_BYTE1", text) and not row("board.high_speed", "DDR_CA", text)
+
+
+def test_holes_in_a_ddr_plane_wait_for_a_row_and_a_hidden_one_stands():
+    """Draft B20. The longest hole counts, with the last digit against it."""
+    def ask(most, *mm, count=None):
+        rows = [f"{x} mm on In1.Cu at (158.53, 112.05) under DDR_DQ13" for x in mm]
+        text = f"{count or len(mm)} holes in the DDR reference planes join three or more via antipads: {rows}"
+        judge = an.Answers(ROOT, waived={} if most is None else {"critical.ddr_plane_hole_mm": most})
+        return bool(judge("board.critical", "", "[ddr] " + text)), bool(judge("board.ddr", "", text))
+    assert ask(2.28, "2.27", "1.61") == (True, True)
+    assert ask(None, "2.27", "1.61") == ask(2.27, "2.27", "1.61") == ask(2.28, "1.61", "2.40") == (False, False)
+    assert ask(2.28, "2.27", "1.61", "1.60", "1.59", count=5) == ask(2.28, count=2) == (False, False)
+
+
 @pytest.mark.parametrize("waived, peak, wrong, answered", [
     ({"vcc_pg.peak_mohm": 5208.}, 2149., [], True), ({"vcc_pg.peak_mohm": 5208.}, 5300., ["|Z| of U1.D7 is 5300 mOhm"], False),
     ({"vcc_pg.peak_mohm": 5208.}, 2149., ["C12 stands 3.10 mm from U1.D7"], False), ({"vcc_pg.peak_mohm": 2000.}, 2149., [], False), ({}, 2149., [], False)])
