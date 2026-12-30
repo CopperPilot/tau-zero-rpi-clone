@@ -302,14 +302,35 @@ No check holds the width, so nothing fails without this row. It records why we a
 
 ## Layer changes of the SD card clock: DRAFT B22, 30 Dec 2026, not applied
 
-**The reviewer, 30 Dec: enough support, under two conditions.** `h13` meets the rest of NVIDIA's table 11-3 too (length at most 150 mm, skew at most 15.9 mm, spacing 3 or 4 times the dielectric height), and this row says so with measured figures: **still to be done.** And the source has to be one that BRIEF names: a data sheet, an interface standard or a measured H616 board. **The coordinator, 30 Dec:** the guide of another SoC is not clearly one of them. The row is accepted if the SD Physical Layer limits at 50 MHz are met with the delay and reflection of three vias. Then the standard is the source and NVIDIA the comparison. That calculation is asked from a85.
+**The reviewer, 30 Dec: enough support, under two conditions.** `h13` meets the rest of NVIDIA's table 11-3 too (length at most 150 mm, skew at most 15.9 mm, spacing 3 or 4 times the dielectric height), and this row says so with measured figures: **still to be done.** And the source has to be one that BRIEF names: a data sheet, an interface standard or a measured H616 board. **The coordinator, 30 Dec:** the guide of another SoC is not clearly one of them. The row is accepted if the SD Physical Layer limits at 50 MHz are met with the delay and reflection of three vias. Then the standard is the source and NVIDIA the comparison. **That condition is not met as worded, see the calculation below.** The coordinator decides again.
 
 **Where the 2 comes from: it is ours.** Commit 59f7ac5 of 24 Dec wrote it into `tools/test_sd_protection_6l.py` as one of the "Project regression limits only", for the layout of that day. No standard and no page of Allwinner is behind it. The H616 Hardware Design Guide V1.0 has a chapter for the card, 2.9 (its page 17, PDF page 18): 50 ohm, spacing of 2 widths, D0 to D3 within 500 mil of CLK, at most 300 mil from the SoC to the series resistor, an unbroken reference plane. It names no number of vias there. It does for USB, in 2.6 on the same page: at most 2.
 
 | # | Limit | Old | New | Source | Measured | Risk |
 |---|---|---|---|---|---|---|
-| B22 | Layer changes of the SD card clock, U1.K1 over RS4 to TF1.5 (`tools/test_sd_protection_6l.py`) | 2, our own | at most 3 | NVIDIA Jetson AGX Orin Design Guide DG-10653-001 v1.6, June 2023, p. 93, table 11-3, SD card and SDIO, up to SDR104: "Max Via Count PTH 4", and a GND via within 3.8 mm of each signal via | `h12b`: 3, GND vias at 1.50, 1.56 and 2.91 mm. The reference board has 2. Beside the clock, CMD and D0 have 4 each. `h13`: still to be measured | More reflections and noise on the clock. If the card shows errors on the first board, a slower clock (`max-frequency` of mmc0) is the first remedy |
+| B22 | Layer changes of the SD card clock, U1.K1 over RS4 to TF1.5 (`tools/test_sd_protection_6l.py`) | 2, our own | at most 3 | NVIDIA Jetson AGX Orin Design Guide DG-10653-001 v1.6, June 2023, p. 93, table 11-3, SD card and SDIO, up to SDR104: "Max Via Count PTH 4", and a GND via within 3.8 mm of each signal via | `h12b`: 3, GND vias at 1.50, 1.56 and 2.91 mm. The reference board has 2. Beside the clock, CMD and D0 have 4 each. `h13`: still to be measured | More reflections and noise on the clock. If the card shows errors on the first board, a slower clock (`max-frequency` of mmc0) is the first remedy. It does not lower a peak voltage; for that see RS4 below |
 
+**Calculated for `h12b`, 30 Dec (a85): the vias are not what decides, but not every limit can be shown to be met.** The H616's driver resistance and edge are not published, so 15 to 70 ohm and 0.3 to 2 ns are assumed.
+
+**The SD standard cannot be cited for the limits.** The public Simplified Specification leaves the sections blank (2.00, 6.7 and 6.8, PDF p. 103; 3.01, 6.5 to 6.8, PDF p. 124). The limits below are those of card makers for high speed at 3.3 V: ATP SLC microSD specification 2.1 (PDF p. 9 and 11) and Transcend microSDHC10 Ver 1.2 (p. 3 and 7).
+
+| At the card, worst of the assumed range | Limit | 3 vias | 2 vias | No via | |
+|---|---|---|---|---|---|
+| Clock high / low, ns | at least 7 | 9.25 / 8.38 | 9.25 / 8.39 | 9.26 / 8.41 | met, also at 45 % duty (8.25 / 7.38) |
+| Rise / fall, ns | at most 3 | 1.18 / 1.21 | 1.17 / 1.19 | 1.16 / 1.17 | met |
+| Edge without a step between the thresholds | yes | yes | yes | yes | met |
+| **Peak over VDD, V** | at most 0.3 | **1.54** | **1.51** | **1.46** | **not provable.** Kept from a driver of 50 ohm up. 0.17 at 35 ohm and 1 ns |
+| **Set-up of D0, ns** | at least 6 | **5.93** | | 6.28 | **misses by 0.07** with a 15 ohm driver, which makes D0 ring: it has no series resistor. At least 7.86 on every line from 25 ohm up |
+| Set-up of CMD, D1, D2, D3, ns | at least 6 | 7.04, 7.84, 7.59, 6.06 | | 7.30, 7.89, 7.67, 6.32 | met, D3 by 0.06 only |
+| **Hold, ns** | at least 2 | 3.09 | | 3.12 | **not provable.** From a typical output delay of the H616, which names no minimum |
+
+- "No via" in the set-up and hold rows means none in the clock and none in the data line.
+- The three vias together delay the clock by 30 to 77 ps. Against no via they add at most 0.08 V of peak.
+- With twice the assumed return impedance the low level after the first trough is 0.27 of VDD, over the 0.25 that counts as low.
+- **Remedy, only after the scope at TF1.5 shows more than 0.3 V over VDD:** RS4 from 10 ohm (now C106226) to 47 ohm. By calculation that keeps the peak at 0.22 V in the whole range. The price: clock low 7.87 ns, and 6.87 at 45 % duty, under the 7.
+- All figures: /media/NG/tau-fab/analysis-work/sdio/SD_TABLE.txt. To be repeated on `h13`.
+
+**NVIDIA's guide:**
 - **Speed:** our card port runs at 3.3 V and at most 50 MHz, held by `firmware/tests/check_built_limits.py`. NVIDIA's 4 also covers 208 MHz.
 - **It is another SoC,** and NVIDIA counts its carrier board only, not the module. Our 3 are the whole way.
 - **Other guides, read the same day, name no number for the card:** Rockchip RK3588 V1.3 (table 3-30) and RK3566 V1.1 (the SDIO list under table 2-12), Toradex Layout Design Guide (table 15).
