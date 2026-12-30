@@ -350,3 +350,71 @@ def test_a_known_fault_fails_as_long_as_the_part_is_fitted(rel, parts, ok):
     assert row.ok is (ok is True)
     if ok is False:
         assert "C696794" in row.result and "50 %" in row.result
+
+
+LEFT = [("ramp-io", "[sequence] unproven UW1.22@rise to UW1.22@full"), ("reset-dram", "[sequence] unproven U1.L10@valid to U1.A16@release"),
+        ("reset-io", "[sequence] unproven U1.D10@valid to U1.A16@release"), ("WL_LPO", "[evidence] Missing bounded period jitter"),
+        ("DP40/UW1", "[heuristic] Body gap 0.140000 mm below design allowance 0.2 mm"),
+        ("rea/margins.json", "Missing or stale channel evidence for ddr3l-read-setup, ddr3l-ca-hold, usb0-eye, hdmi-eye, pdn-impedance"),
+        ("", "[ddr] 52 DDR signal vias have no GND via within 25 mil"), ("DDR_BYTE0", "[high_speed] DDR_BYTE0: lengths spread 2.96 mm")]
+
+
+def test_what_the_owner_accepted_is_named_apart():
+    """docs/BRIEF.md, Owner decisions, 30 Dec, second set. Only the points A to D that he names, a finding with several names in parts."""
+    known, rest = r.owner_accepted(LEFT)
+    assert [(point, where, text.split(" (")[0]) for point, where, text in known] == [
+        ("A, Q1", "ramp-io", LEFT[0][1]), ("A, Q7", "reset-dram", LEFT[1][1]), ("A, Q2", "WL_LPO", LEFT[3][1]), ("B, Q8", "DP40/UW1", LEFT[4][1]),
+        ("D, Q12", "rea/margins.json", "no evidence for ddr3l-read-setup, ddr3l-ca-hold"), ("A, Q3", "rea/margins.json", "no evidence for usb0-eye")]
+    assert rest == [LEFT[2], ("rea/margins.json", "no evidence for hdmi-eye, pdn-impedance"), LEFT[6], LEFT[7]]        # row 30, 5b and the rest stay open
+
+
+@pytest.mark.parametrize("where, text", [
+    ("DP40/UW1", "[heuristic] Body gap 0.139000 mm below design allowance 0.2 mm"), ("DP40/U1", "[heuristic] Body gap 0.140000 mm below design allowance 0.2 mm"),
+    ("ramp-io", "[sequence] wrong order"), ("oscillator2", "[sequence] unproven x"), ("WL_LPO", "[evidence] jitter 300 ns over the limit")])
+def test_a_worse_or_another_finding_is_not_accepted(where, text):
+    assert r.owner_accepted([(where, text)]) == ([], [(where, text)])
+
+
+def test_the_accepted_group_changes_no_verdict(rel):
+    rel.add("Gate board.critical", "x", 1, False, "1 open errors")
+    rel.accepted = [("A, Q1", "ramp-io", "unproven")]
+    assert not rel.write([])
+    text, data = (rel.out / "RELEASE.md").read_text(), json.loads((rel.out / "release.json").read_text())
+    assert "## Red, accepted by the owner, not proven" in text and "ramp-io" in text and "**FAIL: 1 of 1 rows fail.**" in text
+    assert data["passed"] is False and data["failed"] == ["Gate board.critical"] and data["accepted_by_owner"] == [["A, Q1", "ramp-io", "unproven"]]
+
+
+def test_without_the_list_of_the_gate_nothing_is_accepted(rel):
+    r.read_left(rel, "board.critical", rel.root / "none.json")
+    assert rel.accepted == [] and rel.failed == ["Open errors of board.critical"]
+
+
+STEPS = {**dict.fromkeys(["io-pll"], ("29 Dec, no. 6", "R9.03", "11.2")), **dict.fromkeys(["dram-stable"], ("28 Dec, no. 4", "R9.03", "11.2")),
+         **dict.fromkeys(["reset-pll", "reset-io", "reset-sys", "reset-cpu"], ("28 Dec, no. 4", "R9.11", "11.10")),
+         **dict.fromkeys(["ddr3-ramp", "ddr3-reset-low", "ddr3-cke-low", "ddr3-cke-active", "ddr3-clock", "ddr3-txpr"], ("30 Dec, first set, no. 1", "R9.25", "11.24"))}
+
+
+def test_the_steps_moved_to_r9_are_the_twelve_of_the_earlier_decisions():
+    ids = {s["id"] for s in json.loads((r.ROOT / "rea/critical.json").read_text())["startup"]["relations"]}
+    left = [(i, "[sequence] unproven x") for i in sorted(ids)] + [("", "[ddr] 52 DDR signal vias"), ("reset-io", "[sequence] wrong order")]
+    moved, rest = r.moved_to_r9(left)
+    assert {where: (day.split(":")[0], item, step) for day, item, step, where, _ in moved} == STEPS
+    assert len(moved) == 12 and rest == [x for x in left if x[0] not in STEPS or "unproven" not in x[1]]
+    guide = (r.ROOT / "firmware/BRINGUP.md").read_text()
+    assert all(f"### {step} " in guide for _, _, step in STEPS.values())
+    listed = (r.ROOT / "docs/rescope/CHECKLIST.md").read_text()
+    assert all(f" {item} " in listed for _, item, _ in STEPS.values())
+
+
+def test_the_moved_group_changes_no_verdict(rel):
+    left = rel.out / "left.json"
+    left.write_text(json.dumps([["io-pll", "[sequence] unproven a"], ["ramp-io", "[sequence] unproven b"], ["C54", "[decoupling] far"], ["01.01", "[checklist] missing"]]))
+    rel.add("Gate board.critical", "x", 1, False, "4 open errors")
+    r.read_left(rel, "board.critical", left)
+    r.read_left(rel, "board.prototype", left)                                  # the same findings, listed once
+    assert not rel.write([])
+    text, data = (rel.out / "RELEASE.md").read_text(), json.loads((rel.out / "release.json").read_text())
+    accepted, moved, still = (text.index(t) for t in ("## Red, accepted by the owner, not proven", "## Red, moved to R9 by the owner's earlier decisions (28, 29, 30 Dec first set)",
+                                                     "Other open errors of the same gates: 1."))
+    assert accepted < text.index("| ramp-io |") < moved < text.index("| io-pll |") < still < text.index("| C54 |")
+    assert "**FAIL: 1 of 1 rows fail.**" in text and data["passed"] is False and [m[3] for m in data["moved_to_r9"]] == ["io-pll"] and data["other_open"] == [["C54", "[decoupling] far"]]

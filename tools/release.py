@@ -57,6 +57,17 @@ STUDIES = ["rescope/rf_sensitivity.py", "rescope/startup_sim.py"]  # figures wit
 FAULTS = {("CP26", "C696794"): "T490B157M010ATE500 on +5V, up to 5.36 V: over the maker's recommended maximum of 5.0 V (50 % of rating); table and chart of the "
                                "sheet disagree on the working limit above 40 C (KEMET T490 p. 7: 50 % by the table; the chart falls from 100 % at 40 C to 50 % at 85 C). "
                                "Board calculated at 55 to 56 C. Other part planned for h14"}
+# docs/BRIEF.md, Owner decisions, 30 Dec, second set, A to D: (point, where, start of the finding). They stay red, the report only names them apart
+ACCEPTED = [("A, Q1", "ramp-vbat", r"\[sequence\] unproven "), ("A, Q1", "ramp-io", r"\[sequence\] unproven "), ("A, Q2", "WL_LPO", r"\[evidence\] Missing bounded period jitter"),
+            ("A, Q7", "reset-dram", r"\[sequence\] unproven "), ("C, Q9a", "oscillator", r"\[sequence\] unproven "), ("C, Q9b", "radio-restart", r"\[sequence\] unproven ")]
+# docs/BRIEF.md, earlier decisions: (decision, checklist row, step of firmware/BRINGUP.md, steps of rea/critical.json). They stay red as well
+MOVED = [("29 Dec, no. 6", "R9.03", "11.2", ("io-pll",)),
+         ("28 Dec, no. 4: TABLES.md section 8, row 2", "R9.03", "11.2", ("dram-stable",)),
+         ("28 Dec, no. 4: TABLES.md section 8, row 15", "R9.11", "11.10", ("reset-pll", "reset-io", "reset-sys", "reset-cpu")),
+         ("30 Dec, first set, no. 1: TABLES.md section 2a, row \"DDR3L start\", which names the ddr3-* steps of rea/critical.json", "R9.25", "11.24",
+          ("ddr3-ramp", "ddr3-reset-low", "ddr3-cke-low", "ddr3-cke-active", "ddr3-clock", "ddr3-txpr"))]
+EVIDENCE = re.compile(r"Missing or stale channel evidence for (.+)")
+MARGINS = [("D, Q12", r"ddr3l-(read|write|ca)-(setup|hold)", "only while the calculated margins of TABLES.md are positive on this board"), ("A, Q3", r"usb\d-eye", "first board, R9")]
 SILENT = {"check_pinmaps.py"}                                      # prints only what is wrong
 JUDGED = {"board.critical", "board.prototype"}                     # through check_design.py, which knows the cleared findings
 ENCLOSURE = "enclosure and film are out of scope, rea/spec.yaml fidelity.out_of_scope"
@@ -130,7 +141,7 @@ class Release:
         self.root, self.out, self.rows = Path(root), Path(out), []
         self.logs = self.out / "logs"
         self.logs.mkdir(parents=True, exist_ok=True)
-        self.checklist, self.open = [], []
+        self.checklist, self.open, self.accepted, self.moved, self.red = [], [], [], [], []
         self.hide = [(str(rea), "<rea>"), (str(self.out / "clone"), "."), (str(self.out), "<out>"), (sys.executable, "python"), *hide]
 
     def clean(self, text):
@@ -205,10 +216,60 @@ class Release:
         if shown:
             lines += ["", "## For information, not part of the result", "", "| Item | Real result | Why it does not count |", "|---|---|---|",
                       *(cells(r.item, r.result, r.why) for r in shown)]
+        if self.accepted:
+            lines += ["", "## Red, accepted by the owner, not proven", "",
+                      "docs/BRIEF.md, Owner decisions, 30 Dec, second set. **These findings did not pass.** The rows above count them as failed.", "",
+                      "| Point | Where | Finding |", "|---|---|---|", *(cells(*a) for a in self.accepted)]
+        if self.moved:
+            lines += ["", "## Red, moved to R9 by the owner's earlier decisions (28, 29, 30 Dec first set)", "",
+                      "docs/BRIEF.md. To be measured on the first board. **These findings did not pass.** The rows above count them as failed.", "",
+                      "| Decision | Checklist | BRINGUP.md | Where | Finding |", "|---|---|---|---|---|", *(cells(*m) for m in self.moved)]
+        if self.red:
+            lines += ["", f"**Other open errors of the same gates: {len(self.red)}.** Each needs a cure, a row or an answer.", "",
+                      "| Where | Finding |", "|---|---|", *(cells(*a) for a in self.red)]
         lines += ["", *self.checklist, ""]
         (self.out / "RELEASE.md").write_text("\n".join(lines))
-        (self.out / "release.json").write_text(json.dumps(dict(passed=ok, failed=self.failed, open_items=self.open, rows=[asdict(r) for r in self.rows]), indent=1) + "\n")
+        (self.out / "release.json").write_text(json.dumps(dict(passed=ok, failed=self.failed, open_items=self.open, accepted_by_owner=self.accepted, moved_to_r9=self.moved, other_open=self.red, rows=[asdict(r) for r in self.rows]), indent=1) + "\n")
         return ok
+
+
+def owner_accepted(left):
+    """([(point, where, finding)] that the owner accepted without proof, [(where, finding)] that stay). A finding with several names is split."""
+    known, rest = [], []
+    for where, text in left:
+        if m := EVIDENCE.fullmatch(text):
+            names = m[1].split(", ")
+            for point, pattern, why in MARGINS:
+                if part := [n for n in names if re.fullmatch(pattern, n)]:
+                    known.append((point, where, f"no evidence for {', '.join(part)} ({why})"))
+                    names = [n for n in names if n not in part]
+            rest += [(where, f"no evidence for {', '.join(names)}")] if names else []
+        elif point := next((p for p, place, words in ACCEPTED if place == where and re.match(words, text)), None):
+            known.append((point, where, text))
+        elif (m := re.match(r"\[heuristic\] Body gap ([\d.]+) mm", text)) and where == "DP40/UW1" and float(m[1]) >= .14:
+            known.append(("B, Q8", where, f"{text} (JLCPCB has to confirm before the order that it holds the header away)"))
+        else:
+            rest.append((where, text))
+    return known, rest
+
+
+def moved_to_r9(left):
+    """([(decision, checklist row, BRINGUP.md step, where, finding)] that waits for the first board, [(where, finding)] that stays)."""
+    moved = [(day, item, step, where, text) for where, text in left for day, item, step, ids in MOVED if where in ids and text.startswith("[sequence] unproven ")]
+    return moved, [x for x in left if x not in [m[3:] for m in moved]]
+
+
+def read_left(rel, gate, path):
+    """Sort the open errors that GATE wrote. board.prototype repeats those of board.critical, so each is listed once."""
+    try:
+        known, rest = owner_accepted([tuple(x) for x in json.loads(Path(path).read_text())])
+    except (OSError, ValueError) as exc:
+        rel.add(f"Open errors of {gate}", "list of the gate", "missing", False, f"{type(exc).__name__}: {exc}")
+        return
+    moved, rest = moved_to_r9(rest)
+    rel.moved += [m for m in moved if m not in rel.moved]
+    rel.accepted += [k for k in known if k not in rel.accepted]
+    rel.red += [x for x in rest if x not in rel.red and not x[1].startswith("[checklist]")]
 
 
 def known_faults(rel, path):
@@ -496,12 +557,14 @@ def published(root, fab):
             yield f"fab/{path.name} does not belong to this export"
 
 
-GATE = """import sys, check_design as c
+GATE = """import json, sys, check_design as c
+from pathlib import Path
 from rea_hardware.gates import format_report, run_gates
 report = run_gates(c.ROOT, only=[sys.argv[1]], offline=True)
 print(format_report(report))
 result, = report["results"]
 gone, left = c.missing(result["metrics"]), c.uncleared(result, c.Splitter(c.ROOT))
+Path(sys.argv[2]).write_text(json.dumps(left))
 print(f"{len(left)} open errors, {len(gone)} measurements missing" + (f": {gone}" if gone else "") + (f". First: {left[0]}" if left else ""))
 sys.exit(bool(gone or left))
 """
@@ -572,8 +635,10 @@ def inside(args):
     rel.run("Gates", [sys.executable, "-m", "rea_hardware", "gates", "--offline", "--json", "--only", ",".join(g for g in known if g not in {*ONLINE, *JUDGED, *NOT_OURS}), "."],
             gates(known, args.online, Answers(ROOT)))
     for gate in sorted(JUDGED):
-        rel.run(f"Gate {gate}", [sys.executable, "-c", GATE, gate], silent=False)
+        left = rel.out / f"{gate}.left.json"
+        rel.run(f"Gate {gate}", [sys.executable, "-c", GATE, gate, left], silent=False)
         rel.rows[-1].command = f"tools/check_design.py, gate {gate}"
+        read_left(rel, gate, left)
     if args.online:
         rel.run("Gates online", [sys.executable, "-m", "rea_hardware", "gates", "--json", "--only", ",".join(sorted(ONLINE)), "."],
                 lambda c, t: gates(ONLINE, True, jlc_stock(ROOT / "build/rea/parts.json"))(c, t))
