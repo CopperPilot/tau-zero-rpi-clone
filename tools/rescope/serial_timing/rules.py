@@ -3,6 +3,9 @@
 DIRECT = ("ACC_5V", "/Dual USB-C Power and Data, Status LEDs/TYPEC1_VBUS")
 PLANES = ("In1.Cu", "In3.Cu")          # the GND planes of the six layers
 
+# a line on an inner layer beside a supply plane, without GND on either side: ohm of the 0.1 mm line, assumed, alone over the supply and with GND behind the empty layer
+OHM_ALONE, OHM_SHARED = 105., 70.
+
 
 class Stop(SystemExit):
     def __init__(self, text):
@@ -26,6 +29,15 @@ def fills(areas, board, empty):
     for layer in PLANES:
         if areas.get(layer, 0) < board / 2:
             raise Stop(f"GND fills {areas.get(layer, 0):.0f} mm2 of {board:.0f} on {layer}, less than half")
+
+
+def carried(case, supply_mm, ground_mm, covered):
+    """(part of the return in the supply plane, ohm). The rest flows in the GND plane behind the empty layer on the other side, by the capacitance to each,
+    1 / distance. covered: 0 to 1, how much of the piece has that GND. Case A: all in the supply plane, too bad. Case B: shared."""
+    if case == "A" or not covered:
+        return 1., OHM_ALONE
+    alone = (1 / supply_mm) / (1 / supply_mm + 1 / ground_mm)
+    return 1 - covered * (1 - alone), covered * OHM_SHARED + (1 - covered) * OHM_ALONE
 
 
 def worst(cases, key):
