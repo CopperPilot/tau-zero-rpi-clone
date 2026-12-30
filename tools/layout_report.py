@@ -19,7 +19,7 @@ from xml.etree import ElementTree
 # Checks of the schematic or of exported files are left out, and so are the ones that need the network
 TOOLS = ["check_kicad.py", "check_pinmaps.py", "check_hdmi_lands.py hardware", "rescope/make_critical.py --check", "rescope/limits.py", "rescope/j1_case.py",
          "rescope/rail_case.py", "rescope/process_checks.py", "rescope/ddr_limits.py", "rescope/data_vias.py", "rescope/ball_vias.py",
-         "rescope/same_net.py", "rescope/antenna.py", "rescope/fb_clearance.py", "rescope/sense.py", "rescope/supply_crossing.py", "rescope/u8_capacitors.py", "rescope/bulk_place.py", "rescope/converter_caps.py", "rescope/dram_caps.py", "rescope/decap_loads.py", "rescope/vref_space.py", "rescope/command_space.py", "rescope/assembly.py", "rescope/usb.py", "rescope/control_paths.py", "rescope/local_power.py", "rescope/spacer.py", "rescope/tht_smd.py", "rescope/edge_rails.py", "rescope/rf_sensitivity.py",
+         "rescope/same_net.py", "rescope/antenna.py", "rescope/fb_clearance.py", "rescope/sense.py", "rescope/supply_crossing.py", "rescope/u8_capacitors.py", "rescope/bulk_place.py", "rescope/converter_caps.py", "rescope/dram_caps.py", "rescope/decap_loads.py", "rescope/vref_space.py", "rescope/command_space.py", "rescope/assembly.py", "rescope/usb.py", "rescope/control_paths.py", "rescope/sd_plane.py", "rescope/local_power.py", "rescope/spacer.py", "rescope/tht_smd.py", "rescope/edge_rails.py", "rescope/rf_sensitivity.py",
          "hard_constraints.py", "mechanical_check.py"]
 SCHEMATIC_ONLY = ["power_screen.py", "rescope/load_floors.py", "rescope/startup_sim.py", "rescope/derating.py"]
 GATES_TOO = ["kicad.models", "kicad.rules", "kicad.refs"]
@@ -30,7 +30,7 @@ LIMITS = ("test_pair_skew_keeps_the_old_limits", "test_spacing_to_other_groups_k
 TESTS = ["test_antenna_loop_6l.py", "test_assembly_6l.py", "test_board_current.py", "test_bulk_place_6l.py", "test_bus.py", "test_cec_6l.py", "test_control_paths_6l.py", "test_converter_caps_6l.py",
          "test_critical_6l.py", "test_dram_caps_6l.py", "test_dram_clock_6l.py", "test_fitted_parts_6l.py", "test_header_6l.py", "test_lands_6l.py",
          "test_orientation_6l.py", "test_patterns.py", "test_power_6l.py", "test_process_6l.py", "test_radio_connections_6l.py",
-         "test_reference.py", "test_rf_6l.py", "test_rf_neighbours_6l.py", "test_same_net_6l.py", "test_sd_protection_6l.py", "test_sections.py", "test_spec_6l.py",
+         "test_reference.py", "test_rf_6l.py", "test_rf_neighbours_6l.py", "test_same_net_6l.py", "test_sd_plane_6l.py", "test_sd_protection_6l.py", "test_sections.py", "test_spec_6l.py",
          "test_startup.py", "test_stencil_6l.py", "test_transistor_positions_6l.py", "test_usb_6l.py", "test_vcc_pg_6l.py",
          *(f"test_limits_6l.py::{t}" for t in LIMITS)]
 TESTS_NOT = ["test_answers_6l.py", "test_edge_rails_6l.py", "test_board_mm_6l.py", "test_spacer_6l.py", "test_tht_smd_6l.py", "test_antenna_match_6l.py", "test_u8_loop_6l.py", "test_antenna_link_6l.py", "test_channel_6l.py", "test_ddr_eye_6l.py", "test_ddr_margins_6l.py", "test_line_coupling_6l.py", "test_lx_coupling_6l.py", "test_pair_link_6l.py", "test_pdn_6l.py", "test_sync_board_6l.py", "test_ball_vias_6l.py", "test_both_faces_6l.py", "test_check_design_6l.py", "test_checkpoint_6l.py", "test_data_vias_6l.py", "test_ddr_timing_6l.py", "test_five_volt_6l.py", "test_hard_constraints_6l.py",
