@@ -75,3 +75,15 @@ def test_write_does_not_invent_a_joint(tmp_path, monkeypatch):
     monkeypatch.setattr(ts, "RECORD", path)
     monkeypatch.setattr(ts, "read", lambda pcb: ({"R1 B.Cu": {"J7.3": .5}}, 2.03))
     assert ts.main(["--write"]) == 1 and path.read_bytes() == before
+
+
+@pytest.mark.parametrize("now", [{"R1 B.Cu": {"J1.3": .7}}, {}])
+def test_for_a_release_the_record_is_the_board(tmp_path, monkeypatch, now):
+    from release import AUDITS
+
+    path = tmp_path / "record.json"
+    path.write_text(json.dumps(record() | {"parts": {"R1 B.Cu": {"J1.3": .5}}}))
+    monkeypatch.setattr(ts, "RECORD", path)
+    monkeypatch.setattr(ts, "read", lambda pcb: (now, 2.03))
+    assert ts.main([]) == 0 and ts.main(["--exact"]) == 1
+    assert "rescope/tht_smd.py --exact" in AUDITS
