@@ -1,5 +1,5 @@
 (version 1)
-# JLC06161H-3313, standard 6-layer process: through vias only, 0.15 mm drill minimum,
+# JLC06101H-1080B, standard 6-layer process, 1.0 mm: through vias only, 0.15 mm drill minimum,
 # POFV (filled and capped) via-in-pad allowed. No blind, buried or micro vias.
 (rule "no_hdi_vias"
   (condition "A.Type == 'Via' && A.Via_Type != 'Through'")
