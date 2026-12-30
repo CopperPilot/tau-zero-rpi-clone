@@ -35,8 +35,8 @@ Reference: Kononenko-K H616_DDR3, boots by its author's report, 4 layers, 0.55 m
 | 24 | CP7 (10 uF, VDD_CPU) to its ball | 6.0 / 3.4 mm | 3 mm | **goes to D for h13** |
 | 25 | CP10 (10 uF, +1V35) to the SoC | 9.0 mm / no longer reported | 3 mm | **cured in h12.** B17d is not needed |
 | 26 | HTX0_P, HTX1_N, HTX2_P, HTXC_N not over GND | 0.70 / 0.70 mm | 0.5 mm | **goes to D for h13** |
-| 27 | WL_SDIO_CLK over supply planes instead of GND | 12.5 / 12.5 mm | 0.5 mm | **goes to D; coordinator decides whether the copper is reworked.** No row and no support: the reference has no SDIO radio, and its SD clock runs over GND only |
-| 28 | Bodies of DP40 and UW1 | 0.14 / 0.14 mm | 0.2 mm, the pipeline's own figure | **goes to D for h13.** No published source found for 0.2 mm or for less; JLCPCB's own figure is being looked up. If neither part can move, this stays red |
+| 27 | WL_SDIO_CLK over supply planes instead of GND | 12.5 / 12.5 mm | 0.5 mm | **goes to D for h13**, a bounded try in copper. Fallback: a calculation against the limits of the devices (author of fab/ca-dri). No row; no support from the reference: the reference has no SDIO radio, and its SD clock runs over GND only |
+| 28 | Bodies of DP40 and UW1 | 0.14 / 0.14 mm | 0.2 mm, the pipeline's own figure | **goes to D for h13.** No published source found for 0.2 mm or for less; 0.2 mm stays in force until JLCPCB's published figure is known. If neither part can move, this stays red |
 | 29 | CS11 land to a foreign track | 0.0894 / 0.0965 mm | 0.10 mm | **goes to D for h13** |
 | 30 | SD clock, layer changes | 3 / 3 | 2 | **goes to D for h13.** No support for 3: the reference has 2, all over GND |
 | 31 | SD_D3, contact to clamp ED9 | 2 layer changes / passes | 1 | **cured in h12** |
@@ -46,7 +46,7 @@ Reference: Kononenko-K H616_DDR3, boots by its author's report, 4 layers, 0.55 m
 | 35 | R6, R4 beside DP40 | R6 0.28 mm from a pin land (h9) / still under | 2.03 mm | **goes to D for h13.** The 2.03 mm is JLCPCB's automatic screen. DP40 is billed as manual assembly, but that is a price, not support for a row |
 | 36 | RP7 beside TYPEC2 | under 2.03 mm / passes | 2.03 mm | **cured in h12** |
 
-New on h12b, not on h9, all with D for h13: U2.4 taps +1V35 at the inductor and at two places; +1V8 to CS13 0.138 mm wide (0.25); CP15 9.1 mm from its ball; vias of CD11 0.97, CC6 1.05 and CP7 0.72 mm (0.7); CW29 0.3 mm from the board edge (1.0 mm, our own reliability rule; JLCPCB's figure is being looked up); slivers at ANT_FEED; DDR_VREF 0.351 mm from ED16 (0.40).
+New on h12b, not on h9, all with D for h13: U2.4 taps +1V35 at the inductor and at two places; +1V8 to CS13 0.138 mm wide (0.25); CP15 9.1 mm from its ball; vias of CD11 0.97, CC6 1.05 and CP7 0.72 mm (0.7); CW29 0.3 mm from the board edge (1.0 mm, our own reliability rule, in force until JLCPCB's published figure is known); slivers at ANT_FEED; DDR_VREF 0.351 mm from ED16 (0.40).
 
 ## 2. Tools and tests
 
@@ -67,7 +67,7 @@ New on h12b: `check_pinmaps.py` at ED16. **Tool fault, fab/ds-parts cc537da**, i
 
 | # | Finding | Class |
 |---|---|---|
-| 44 | TF1 (C114218): 5 listed, 0 orderable at 06:29 | **signature, last step** (08.01). This is supply, not paper: no signature cures it. Fallbacks: fab/tf1-21, fab/tf1-40 |
+| 44 | TF1 (C114218): 5 listed, 0 orderable at 06:29; 0 at LCSC and 0 at JLCPCB in the h12b run, 5 needed | **signature, last step** (08.01). This is supply, not paper: no signature cures it. Fallbacks: fab/tf1-21, fab/tf1-40 |
 | 45 | ANT1 (C17531353) without stock | **cured in h12** by fab/ant1-abracon; C50311081 had 40 orderable |
 | 46 | Pin 1 in JLCPCB's preview, 46 parts | **signature, last step** (02.06) |
 | 47 | `fab/` is not this export | **signature, last step** (08.04) |
