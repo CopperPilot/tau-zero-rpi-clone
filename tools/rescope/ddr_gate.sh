@@ -1,7 +1,7 @@
 #!/bin/bash
 # Memory timing of one board at the shipped settings: the runs behind the DRAM table of docs/fab/electrical/TABLES.md section 9, then the verdict.
 #   PYTHONPATH=<rea-hardware>/src tools/rescope/ddr_gate.sh BOARD.kicad_pcb NEW_DIR        about 7 minutes. PYTHON names another python3
-# Exit 0 only if all four runs ended well and every judged margin is above 0. The last line says "DDR GATE PASS" or "DDR GATE FAIL: why".
+# Exit 0 only if all four runs ended well and every judged margin is above 0. The last line says "DDR GATE PASS, board md5 ..." (release.py reads it) or "DDR GATE FAIL: why".
 set -u
 here=$(cd "$(dirname "$0")" && pwd); py=${PYTHON:-python3}
 export OMP_NUM_THREADS=${OMP_NUM_THREADS:-1} OPENBLAS_NUM_THREADS=${OPENBLAS_NUM_THREADS:-1}
@@ -22,4 +22,5 @@ for ret in capacitors planes; do
 done
 [ "$(md5sum < "$board" | cut -d' ' -f1)" = "$md5" ] || fail "the board changed during the calculation"
 "$py" "$here/ddr_margins.py" "$out" || fail "a margin is not positive or a case is missing, see the lines above. Board md5 $md5"
+echo "Calculated margins only: the memory timing is accepted by the owner, not proven."
 echo "DDR GATE PASS, board md5 $md5"
