@@ -33,6 +33,10 @@ The blog figures are advice, not terms of the order.
 - If a wave or a selective nozzle is used after all, JLCPCB's blogs ask 2.5 mm ([wave](https://jlcpcb.com/blog/mixed-technology-pcb-assembly-combining-smt-and-tht)) or 5 mm ([selective](https://jlcpcb.com/blog/selective-soldering)) to SMD parts. The board does not have that.
 - **Body beside UW1:** C50980's drawing gives 5.0 ±0.1 mm. With the 0.14 mm gap, UW1's body tolerance of 0.05 and JLCPCB's hole position of 0.075 mm, the worst corner is -0.035 mm, before any placement error of UW1. The play of the header in its 1.1 mm holes is about 0.10 mm (pin 0.64 mm square, nominal) and is not in that sum.
 - **No better header in stock** (30 Dec, 07:41 to 08:06). Every 2x20 whose drawing was read is 5.0 mm nominal or wider, ±0.1 at best. The narrowest is Amphenol 67996, 4.83 ±0.13 mm: its 2x20 (C38148450) has stock 0, only the 2x10 (C464650) is there. Not read: the drawings of C5364405 (Wurth) and C18078221.
+- Text for JLCPCB's assembly remark, 140 characters. The figure is the one planned for h14; h13 has 0.14 mm. Not tried yet: the field appears on the quote page only after a Gerber upload, so its name, its length limit and its effect on the price are open.
+
+> DP40 (40-pin header): fit after reflow, by hand. Seat it flat and hold it towards the nearest board edge, away from module UW1 (gap 0.2 mm).
+
 - **h13** Gap DP40 to UW1, and how the open point was closed: ____________
 
 ## Rails and tabs
@@ -40,9 +44,9 @@ The blog figures are advice, not terms of the order.
 - JLCPCB adds rails: "5 mm process rails on two sides" ([after-sales FAQ](https://jlcpcb.com/help/article/common-pcba-after-sales-issues-and-faq)). Below 70 x 70 mm it chooses the method itself ([terms][t] no. 14). The quote page enlarged the 65 x 30 mm board to 75 x 70 mm.
 - V-cut does not suit this board: copper stands 0.30 mm from all four edges, JLCPCB asks 0.4 mm to the centre of a V-cut and 0.2 mm to a routed edge.
 - Connectors overhang by 1.4 mm. JLCPCB's [panel guide](https://jlcpcb.com/blog/technical-guidance-v-cut-panelization-standards) asks for slots in the rail for such parts.
-- Delivery Format stays "Single PCB". PCB Remark, 177 of 200 characters, tried on the quote page without a change in price:
+- Delivery Format stays "Single PCB". PCB Remark, 185 of 200 characters, as on fab/edge-body 8b04c98. An earlier wording of 177 characters did not change the price on the quote page:
 
-> Route all four board edges, no V-cut: copper is 0.3 mm from the edge. USB-C, HDMI and FPC J1 overhang 1.4 mm: slot the rails there. Use mouse-bite tabs away from the connectors.
+> Route all four board edges, no V-cut: copper is 0.3 mm from the edge. USB-C, HDMI and FPC J1 overhang 1.4 mm: slot the rails there. Use mouse-bite tabs away from connectors and antenna.
 
 - JLCPCB has not answered or confirmed any of this. Its panel drawing comes with the order.
 
