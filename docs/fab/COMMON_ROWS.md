@@ -853,7 +853,7 @@ The names a row in WAIVERS.md needs, and what else has to be true on the board. 
 ## SD D0, D1 and SDIO D2 beside the GND plane: DRAFTS B36 to B41, 31 Dec 2026, not in force, question to the owner
 
 **Not in force, question to the owner (third letter).** The coordinator does not accept these rows: the evidence is too thin for the waiver rule.
-- **SD D0, D1:** the source is a radio bus. That is not the same parameter as an SD card line. The reference board has via holes there, not slots.
+- **SD D0, D1:** the source is a radio bus. That is not the same parameter as an SD card line. The reference board has no gap beside D0 and D1, and those of its other lines are via holes, not slots.
 - **SDIO D2:** only one board has gaps over supply planes, and it rests on one sentence of its author.
 
 `tools/rescope/sd_plane.py` stays red for these three lines until the owner has answered. If he accepts, the rows still need the figures of the release board and the reviewer's approval.
