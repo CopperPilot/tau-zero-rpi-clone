@@ -1,0 +1,4 @@
+[
+  {"land": "RD2.2", "pad": "RD2.1", "mm": 0.3, "reason": "The two pads of the upper resistor of the divider"},
+  {"land": "RD3.1", "pad": "RD3.2", "mm": 0.3, "reason": "The two pads of the lower resistor of the divider"}
+]

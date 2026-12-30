@@ -7,8 +7,10 @@ Allwinner H616 Hardware Design Guide V1.0, section 2.4, page 16 of the PDF (prin
 What the guide says and what it leaves open:
 - "Other nets" has no exception. GND and the DRAM supply count like a signal. They are listed apart, because they do not switch.
 - No exception for a ball field or a layer. A piece of VREF that leaves the ball fields is cut there, each part is judged by itself.
-- It speaks of the trace, not of a pin. So the tracks and vias of DDR_VREF are judged, and its small pours (teardrops). Its lands (both VREF balls of
-  the DRAM, the divider, its capacitors, the test pad) are measured and shown, but not judged. The H616 has no VREF pin.
+- It speaks of the trace, not of a pin. So the tracks and vias of DDR_VREF are judged by it, and its small pours (teardrops). The H616 has no VREF pin.
+- Its lands outside the ball fields (the divider, the test pad) need the same 4 widths, by the coordinator's decision of 30 Dec, unless
+  rea/vref-lands-6l.json names the pad beside them with its gap and the reason. A named gap may not shrink, and no pour, via or track can be named.
+- Its lands in the ball fields (both VREF balls of the DRAM and its capacitors) are measured and shown, but not judged.
 - Whose width is not said. It is that of the VREF track itself, of each segment. Anything else counts with the widest VREF track that meets it.
 Neighbours are the tracks, lands and refilled pours of every other net on the same layer, and the vias.
 
@@ -17,6 +19,7 @@ docs/fab/COMMON_ROWS.md.
 """
 import argparse
 from collections import defaultdict
+import json
 from pathlib import Path
 
 from shapely import LineString, Point, STRtree, box, shortest_line, unary_union
@@ -28,6 +31,7 @@ BOARD = ROOT / "hardware/tau-zero-rpi-clone.kicad_pcb"
 NET, WIDTHS = "DDR_VREF", 4.0       # the guide's 4W. No softer number of our own
 QUIET = {"GND", "+1V35_VCC_DRAM"}   # the two that do not switch. Every other net, also another supply, is a signal here
 EPS = 1e-4                          # mm. "Greater than": a gap of exactly 4 W does not pass
+NAMED = ROOT / "rea/vref-lands-6l.json"
 OPEN = 1e-6                         # mm2. Smaller remains of a cut are nothing
 
 
@@ -115,6 +119,35 @@ def check(board, fills, waived=None):
     return rows, length, bad, [f"{text(p)}: {a[1]}" for p, a in said if a and a[0]]
 
 
+def names(path=NAMED):
+    """{(land of VREF, pad beside it): row} of the gaps under 4 widths that stay."""
+    rows = json.loads(path.read_text())
+    out = {(row["land"], row["pad"]): row for row in rows}
+    if len(out) != len(rows) or not all(row["reason"].strip() and row["mm"] > 0 for row in rows):
+        raise ValueError(f"{path.name}: a pair twice, or a row without its gap or reason")
+    return out
+
+
+def lands(rows, named):
+    """Problems at the lands of VREF outside the ball fields: the nearest of each net and kind of copper, each pad by itself."""
+    near = {}
+    for p in rows:
+        if p["land"] and p["outside"]:
+            key = p["own"], p["other"], p["net"]
+            near[key] = min(near.get(key, p), p, key=lambda q: q["mm"])
+    bad, met = [], set()
+    for (own, other, _), p in sorted(near.items(), key=lambda i: i[1]["mm"]):
+        pair = own.removeprefix("pad "), other.removeprefix("pad ")
+        row = named.get(pair) if p["kind"] == "pad" else None
+        if row:
+            met.add(pair)
+        if not row:
+            bad.append(f"{text(p)}. A land of VREF needs more than {WIDTHS:g} there too")
+        elif p["mm"] < row["mm"] - EPS:
+            bad.append(f"{text(p)}. {NAMED.name} names {row['mm']:g} mm")
+    return bad + [f"{NAMED.name} names {a} beside {b}, but there is no gap of {WIDTHS:g} widths or less" for a, b in named if (a, b) not in met]
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     cli.add_argument("pcb", nargs="?", type=Path, default=BOARD)
@@ -123,8 +156,9 @@ def main():
     if length:
         for key, what in (("total", "track of DDR_VREF"), ("all", "of it at 4 widths or less from a net"), ("signal", "from a signal"), ("quiet", "from GND or +1V35_VCC_DRAM")):
             print(f"{sum(length[key]):6.2f} mm {what}: {length[key][0]:.2f} in the ball fields, {length[key][1]:.2f} outside")
+    bad = bad + lands(rows, names())
     for p in worst(p for p in rows if p["land"]):
-        print("not judged, a land of VREF:", text(p))
+        print("a land of VREF:" if p["outside"] else "not judged, a land of VREF:", text(p))
     for line in answered:
         print("answered:", line)
     for line in bad:

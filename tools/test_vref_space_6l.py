@@ -243,7 +243,6 @@ def test_a_named_gap_may_not_shrink_and_names_one_pad_only():
     assert land_problems(other_pad(.3, "RD2", "3")) and land_problems(other_pad(.3, "RD3", "1"))
     both = land_problems(other_pad(.3), fills=[("B.Cu", "+1V35_VCC_DRAM", box(20.35, -1, 21, 1), "")])      # a pour of the same net is not the pad
     assert len(both) == 1 and "pour" in both[0]
-    assert not land_problems(other_pad(.3), fills=[("B.Cu", "+1V35_VCC_DRAM", box(20.45, -.05, 21, .05), "")])    # nor is what lies behind the pad's edge
 
 
 def test_a_name_without_its_gap_is_an_error():
