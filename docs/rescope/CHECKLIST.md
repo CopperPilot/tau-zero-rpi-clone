@@ -147,7 +147,7 @@ Run the commands from the repository root with the Python of rea-hardware and `P
 - [ ] R6.14 Part gaps meet JLCPCB's table on both faces.
   - Proof: `tools/rescope/assembly.py BOARD` | Who: any agent | Today: **waiting for the layout**
 - [ ] R6.15 Marks on the silkscreen: polarity of D17 and CP26, and "1 +5V", "24 GND", "NOT ORANGE PI" at J1.
-  - Proof: `tools/test_orientation_6l.py`; picture of the final board | Who: any agent | Today: **waiting for the layout**
+  - Proof: `tools/test_orientation_6l.py`, `tools/rescope/j1_marks.py BOARD`; picture of the final board | Who: any agent | Today: **waiting for the layout**
 - [ ] R6.16 (H) Spacer under the header, position and size on the release board: 16 x 6 mm, the middle of the header row, from the board edge inwards. No part inside. README gives the same size.
   - Proof: distances of the neighbours on the back, [TABLES.md](../fab/electrical/TABLES.md#10-bending-of-the-10-mm-board) section 10; `tools/rescope/spacer.py BOARD` | Who: any agent | Today: **measured on `h14`** (md5 43e7134c), owner's condition of 30 Dec: nothing inside. Nearest on the back RC3 0.70, R19 0.81, RS4 1.12, RC5 1.19, CD1 1.24 and CD10 2.03 mm. To be read by a second person
 
