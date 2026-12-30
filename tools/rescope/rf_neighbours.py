@@ -62,7 +62,7 @@ SOURCES = {
     r"DDR_.*": Source("bits", 960e6, 1.35, (400e-12, 114e-12)),
     r"Net-\(U2-LX\d\)": Source("node", lx.FS, lx.SWING, (2e-9, 1e-9)),
     r"Net-\(U3-LX\)": Source("node", 1e6, lx.SWING, (2e-9, 1e-9)),
-    r"Net-\(U8-L\d\)": Source("node", 2.1e6, lx.SWING, (2e-9, 1e-9)),          # TPS63802, typical
+    r"Net-\(U8-L\d\)": Source("node", 2.1e6, lx.SWING, (2e-9, 1e-9)),          # TPS63802 p7, highest typical value
     r".*/WL_BUCK_LX": Source("node", 4e6, lx.SWING, (2e-9, 1e-9)),
     r"(WL_SDIO|SDC0)_CLK": Source("tone", 50e6, 3.3, (2e-9, 1e-9)),
     r"(WL_SDIO|SDC0)_(CMD|D\d)": Source("bits", 50e6, 3.3, (2e-9, 1e-9)),
