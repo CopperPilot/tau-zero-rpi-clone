@@ -453,7 +453,7 @@
   (junction (at 193.04 160.02) (diameter 0) (color 0 0 0 0) (uuid "aea71621-4ed6-42c3-81cf-ff408b26f4aa"))
   (text "Never plug a cable or accessory in while the board has power." (exclude_from_sim no) (at 434.34 196.85 0) (effects (font (size 1.4 1.4)) (justify left bottom)) (uuid "f7e7f93d-4f75-4e39-a71d-991be92ea5ed"))
   (text "5 V (ACC_5V from U9): 1, 12, 23. Contacts rated 3 x 0.4 A. Budget: firmware/BRINGUP.md" (exclude_from_sim no) (at 441.96 280 0) (effects (font (size 1.4 1.4)) (justify left bottom)) (uuid "37e89b23-e607-4cd8-8749-e2835fc4f890"))
-  (text "+3V3: 9 (CC6), 0.4 A maximum" (exclude_from_sim no) (at 441.96 287.4 0) (effects (font (size 1.4 1.4)) (justify left bottom)) (uuid "3af5c852-c6a2-4932-bf1d-a71c85659125"))
+  (text "+3V3: 9 (CC6), 0.17 A with DP40" (exclude_from_sim no) (at 441.96 287.4 0) (effects (font (size 1.4 1.4)) (justify left bottom)) (uuid "3af5c852-c6a2-4932-bf1d-a71c85659125"))
   (text "GND: 2, 7, 8, 10, 13, 19, 21, 22, 24 and tabs 25, 26" (exclude_from_sim no) (at 441.96 294.8 0) (effects (font (size 1.4 1.4)) (justify left bottom)) (uuid "c83955c9-449b-404c-b224-a32f0b44dbff"))
   (text "USB3_DM/DP: 3, 4.   USB2_DM/DP: 5, 6" (exclude_from_sim no) (at 441.96 302.2 0) (effects (font (size 1.4 1.4)) (justify left bottom)) (uuid "b833d50b-6426-4d2c-8109-f07be6691631"))
   (text "LRADC: 14 (1.8 V domain).   PC15/PC1: 15, 16.   IR_RX: 17.   PWRON: 18" (exclude_from_sim no) (at 441.96 309.6 0) (effects (font (size 1.4 1.4)) (justify left bottom)) (uuid "82dc2457-6e4b-4c12-97b0-1f272e26ec6d"))
