@@ -16,6 +16,30 @@ Stock figures come from the public LCSC product API and the public JLCPCB parts 
 - Changed on `fab/sch-values` (28 Dec): U10, C55-C57 and R55 new, R56 new on `fab/avcc-hold`; L2, LP1-LP3, CP1, CP6, CP9, CS3, R49 with other codes. Their rows were written by the author of the change, not by the auditor.
 - Stock: two lines AT RISK (ED20-ED27 ESD, C970028; U10, C2870458) and three WATCH lines (ANT1, TF1, RS4). See the stock table.
 
+## Errata search, 30 Dec 2026
+
+Question: does the maker publish an errata sheet or a known fault for the part? Public pages only. "Nothing found" is not a proof that there is none.
+
+| Part | Where looked | Result |
+|---|---|---|
+| U8 TPS63802 | [TI product page](https://www.ti.com/product/TPS63802), list of all 22 documents | No errata document. Data sheet Rev. D, Jan 2021 |
+| U6 TPS259470A | [TI product page](https://www.ti.com/product/TPS25947), all 9 documents | No errata document. **The data sheet has a new limit**, see below |
+| U7 TUSB320LI | [TI product page](https://www.ti.com/product/TUSB320LI), all 5 documents | No errata document. Data sheet Rev. D, May 2017 |
+| U4, U5, U9 TPS22950 | [TI product page](https://www.ti.com/product/TPS22950), all 4 documents | No errata document. Data sheet Rev. B, Feb 2023 |
+| U10 TLV76718 | [TI product page](https://www.ti.com/product/TLV767), all 5 documents | No errata document. Data sheet Rev. D, Jul 2021 |
+| U1 H616 | Web search. The linux-sunxi page of the H616 refused the request (403) and was **not read** | No list published by Allwinner found. Faults handled in software show only in the Linux and U-Boot patches |
+| U2 AXP313A | Web search | Nothing found |
+| UW1 AP6212, CYW43438 inside | Web search; Infineon's product page was read only in part and showed no documents | Nothing found. The CYW43438 sheet says in its closing legal text that errata may exist |
+| U61 W25Q128JVPIQ | Web search | Nothing from Winbond found. A forum post says that JVPIQ has quad mode on by default; not needed here |
+| UD1 K4B4G1646E | Web search | Nothing found |
+| U3 SY8089A, Y3 TG-3541CE | Web search | Nothing found. A distributor lists SY8089AAAC, a sister code of U3, as not recommended for new designs |
+
+**U6, new in SLVSFC9C (Rev. C, May 2026, p. 7):** the voltage at IN may rise at most 100 V/us and fall at most 10 V/us, absolute maximum. Our tables use Rev. B (March 2022), which has no such limit. Our estimate, not measured, with C5 taken as 2 uF at 5 V:
+
+- Plugging in, cable of 0.3 uH: about 6.5 V/us. Inside.
+- Pulling the plug at the most U6 lets through, 2.96 A: about 1.5 V/us. Inside.
+- **A dead short at the plug itself, 20 nH assumed: about 25 V/us, over the 10 V/us.** This is a fault, not use. The rest of Rev. C against Rev. B is only numbering, by TI's own list on p. 65.
+
 ## Faults and notes
 
 | # | Ref | Severity | Finding | Evidence |
