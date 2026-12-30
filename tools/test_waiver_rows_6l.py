@@ -38,6 +38,12 @@ def test_the_figure_is_compared_at_its_last_digit():
     assert same == ["0", "1", "2"] and read == ["9", "10"] and [b.split()[1].rstrip(":") for b in bad] == ["3", "4", "5"]
 
 
+def test_a_row_does_not_become_a_row_to_be_read_by_hand_silently():
+    bad, _, read = w.differences([("13", "local_routes.x.max_mm", "1.37 mm"), ("2", "ddr.supply_ref_ok", "none")], {})
+    assert read == ["13", "2"] and len(bad) == 1 and bad[0].startswith("row 13: no check printed")
+    assert w.BY_HAND == set("2 3 4 5 6 8 9 10 12 21 25 26 38 39".split())
+
+
 def test_the_figure_nearest_to_its_limit_is_taken():
     text = "a: docs/WAIVERS.md accepts x.gap 0.2, measured 0.31\nb: docs/WAIVERS.md accepts x.gap 0.2, measured 0.203; docs/WAIVERS.md accepts y 10, measured 9.66"
     assert w.said(text) == {"x.gap": .203, "y": 9.66}
@@ -52,7 +58,7 @@ def of_board(text, heading):
     return re.findall(r"^Board md5 `([0-9a-f]{8})`\.$", rest[:end.start()] if end else rest, re.M)
 
 
-@pytest.mark.parametrize("name, heading", [("TABLES.md", "1d."), ("TABLES.md", "5d."), ("TABLES.md", "5e."), ("TABLES.md", "9."), ("STARTUP.md", "")])
+@pytest.mark.parametrize("name, heading", [("TABLES.md", "1d."), ("TABLES.md", "5d."), ("TABLES.md", "5e."), ("TABLES.md", "6b."), ("TABLES.md", "9."), ("TABLES.md", "10."), ("STARTUP.md", "")])
 def test_the_tables_of_the_copper_were_calculated_on_this_board(name, heading):
     """Voltages in copper, heat, memory timing and start-up change with the layout. Whoever calculates them writes the mark."""
     mark = hashlib.md5((w.ROOT / w.BOARD).read_bytes()).hexdigest()[:8]

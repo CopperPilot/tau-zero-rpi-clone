@@ -623,7 +623,7 @@ def calculations(rel):
         return lambda code, text: judge(text) if code == 0 and f"md5 {mark[:8]}" in text else (False, f"exit {code}, {'not of this board, ' * (f'md5 {mark[:8]}' not in text)}{tail(text)}")
 
     rel.run("Memory timing, time left", ["bash", ROOT / "tools/rescope/ddr_gate.sh", board, rel.out / "ddr"], timeout=7200, env=one,
-            judge=of_this(lambda text: (text.rstrip().endswith(f"DDR GATE PASS, board md5 {mark}"), tail(text, 1))))
+            judge=of_this(lambda text: (tail(text, 1).startswith(f"DDR GATE PASS, board md5 {mark}"), tail(text, 1))))
     rel.tool("tools/rescope/necks.py", [board], item="Temperature of the supply copper", timeout=7200, env=one,
              judge=of_this(lambda text: ("PASS all copper" in text, tail(text, 1))))
     heat = rel.tool("tools/rescope/field.py", [board], item="Temperature map", timeout=7200, env=one, judge=of_this(lambda text: heat_table(ROOT, text, 14, lists=True)))
