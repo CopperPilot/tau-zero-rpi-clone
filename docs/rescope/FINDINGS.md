@@ -1,10 +1,39 @@
 # Open findings of the release runs, 30 Dec 2026
 
-Kept current for h13. h14 follows it and is planned as the board to be ordered; no h13 board is built.
+**State: h14, section 0. The board to be ordered is h15.** Sections 1 to 4 were written for h13 and are kept as the record; "goes to D for h14" there means what section 0 says now. No h13 or h14 board is built.
 
 Run: `relh9` (v420, commit d08624f): FAIL, 18 of 103 rows, 57 tests failed. "h12b" is the run `relh12` on D's board h12b (md5 1b384b66, v420, commit c7541c3, before the merges of 30 Dec), finished: FAIL, 22 tests failed and 1579 passed. Its values are measured, not expected.
 **h13 is the run `relh13`** (v420, commit 8d8d581 on fab/trial-h13, 30 Dec): **FAIL, 25 of 108 rows; 16 tests failed, 1716 passed.** The checked board has md5 e8b84262. It is D's h13 (f286568a) with these changes: C56, C57 and CS12 4.7 uF, CS19 1 uF, the land C_0201_0603Metric_C335103 at CS12, 1.0 mm thickness, 22 pin 1 marks, shorter silkscreen, zones filled again.
 Reference: Kononenko-K H616_DDR3, boots by its author's report, 4 layers, 0.55 mm thick. It shows that a value can work, not how much margin it leaves. "B" rows are drafts in COMMON_ROWS.md; none is accepted.
+
+## 0. h14, run `relh14`
+
+v420, fab/trial-h14, board md5 43e7134c, 30 Dec: **FAIL, 17 of 109 rows.** Tests: 8 failed, 1849 passed. board.critical has 148 open errors: 67 checklist reviews, 17 sequence steps, the 32 kHz jitter, the margins file and 62 of copper. DRC is clean apart from two rules that `check_kicad.py` reads.
+
+**The owner has accepted some points without proof** (BRIEF.md, Owner decisions, 30 Dec, second set). They stay red. RELEASE.md lists them in a group of their own from h15 on: ramp-io, ramp-vbat, jitter, USB eyes, reset-dram, oscillator, radio-restart, the 0.14 mm of DP40 and UW1, the six DDR3L cases. For the DDR3L cases the calculated margins on h15 have to be positive.
+
+| Still red on h14 | Measured | Limit | State |
+|---|---|---|---|
+| Two GND zones on In4 with island removal mode 1 | 339324ef, 4c333c32 | our zone rule | D, h15 |
+| DDR_DQ13 | 0.967 W | draft row 27: 1.02 W | D, h15 |
+| CD11, supply via | 0.97 mm | 0.7 mm | D, h15. No row |
+| CP15, CP7, C54 to their balls | 9.1, 3.4, 4.1 mm | 3 mm for CP7 and C54 | D, h15 |
+| GND via at the VREF land of CD14.1 | 0.158 mm | 0.2 mm, cannot be named | D, h15 |
+| VREF lands TP9.1, RD2.2, RD3.1, nine places | see `vref_space.py` | 4 widths | D, h15 |
+| +5V via lands (131.77, 100.13) and (131.77, 100.50), same net, 2 tests | 0.070 mm | 0.10 mm | open since h12b, D |
+| HDMI clock off GND beside no via, `test_reference.py` | 0.101 mm | 0, our own | D, new figure |
+| I2C2_SDA_PI10 on In3, `test_header_6l.py` | whole run between two vias | F.Cu, In2, B.Cu | open since h9, D: is In3 meant? |
+| CS8 (DXLDO_OUT) to its ball, `test_rf_6l.py` | 2.60 mm of track, one via | 0.51 mm, our own. The H616 guide names none | not seen before: the test stopped at CS11 until now |
+| SD clock, layer changes | 3 | 2, our own | draft row 39 |
+| USB3 over a slot | 0.337 mm | 0.1 mm | draft row, B15 |
+| DDR signal vias far from a GND via | 52, farthest 2.272 mm | 0.635 mm | GND vias on h15; the rest is a question to the owner |
+| Other DDR geometry, CS13, CS19 | WAIVERS.md, drafts 28 to 37, 40, 41 | | entered with h15's figures if inside |
+| ANT1 to the edge | body 0.30, land 0.40 mm | 0.5 mm | owner question 16 |
+| 26 parts under 2.5 mm to the edge | `edge_rails.py` | JLCPCB's assembly terms | owner question 16 |
+| Supply impedance, `pdn-impedance` | | | owner question 5b |
+| TF1 C114218 without stock | 0 | 5 | cured in fab/release: C49260564 |
+
+**Cured since h13:** WL_SDIO_CLK over GND, HTX2_P, CS11, the antenna path beside LX3, the slit at ANT1, CP26. Row B23 is not needed.
 
 ## 1. Copper
 
