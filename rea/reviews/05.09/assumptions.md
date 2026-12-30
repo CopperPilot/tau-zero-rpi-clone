@@ -58,6 +58,6 @@
 | SD clock overshoot | RS4 33 Ohm on fab/rs4-33 for h14; rest open |
 | Live cable at U6 | Open. Rule in README |
 | Heat at full load in 40 C air | In README. Does not block (owner, 28 Dec) |
-| **CP26 over its rating when warm** | Open FAIL, cured on fab/cp26-polymer |
+| **CP26 over the voltage its maker recommends** | Open FAIL, cured on fab/cp26-polymer |
 
 The decision on what is left belongs to the owner. This list does not take it.

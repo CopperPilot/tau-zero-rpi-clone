@@ -9,12 +9,15 @@
 | | On this branch and on h13 | Branch fab/cp26-polymer, for h14 |
 |---|---|---|
 | Part | T490B157M010ATE500, C696794, 150 uF, printed 10 V | T520B107M010ATE070, C600583, 100 uF, 10 V |
-| Rated at 40 / 85 / 105 C | 10 / 5.0 V / falls on to 2.0 V at 125 C | 10 / 10 / 10 V |
-| The maker recommends at 85 C | 2.5 V | 9.0 V |
+| The maker recommends, at most | **5.0 V up to 40 C** by table and chart. Up to 85 C the table says 2.5 V, the chart 5.0 V | 9.0 V up to 105 C, chart |
+| Rated up to 40 C | 10 V | 10 V |
+| Rated from 40 to 85 C | **the sheet contradicts itself.** Table: 5.0 V. Chart beside it: a line from 10 V at 40 C to 5 V at 85 C, about 8.3 V at 55 C and 5.36 V at about 82 C | 10 V up to 105 C, table and rating agree |
 | +5V, highest in use | 5.36 V | 5.36 V |
 | +5V when U6 cuts off late (fault) | 5.89 V | 5.89 V |
 | Result | **FAIL, open until the branch is merged** | inside, 54 and 59 % of the rating |
-| Source | KEMET T2004_T490, 2026-10-26, p6 and p7 | KEMET T2076_T52X-530, 2026-12-03, p24 and p32 |
+| Source | KEMET T2004_T490, 2026-10-26, p6 and p7 | KEMET T2076_T52X-530, 2026-12-03, p7, p24 and p32 |
+
+**What is certain on the T490:** 5.36 V are over the recommended 5.0 V at every temperature, in table and chart. Whether they are also over its rating depends on the reading: by the table above 40 C, by the chart above about 82 C. The table below uses 5.0 V as the limit of CP26.
 
 Surge: U6 raises +5V at about 0.6 V/ms, so CP26 is charged with at most 0.38 A in all (STARTUP.md). The T520 allows 13 V as a surge up to 105 C (p36); that is not used.
 

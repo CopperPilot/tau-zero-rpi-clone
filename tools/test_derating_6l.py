@@ -19,7 +19,7 @@ def test_every_part_has_a_figure(fitted):
 
 
 def test_the_tantalum_on_5_V_is_the_only_part_over_its_rating(fitted):
-    assert [row[0] for row in d.capacitors(fitted) if not row[-1]] == [["CP26"]]      # KEMET T490 p7: 5.0 V above 40 C, +5V up to 5.36 V
+    assert [row[0] for row in d.capacitors(fitted) if not row[-1]] == ([["CP26"]] if fitted["CP26"][0] == "C696794" else [])      # KEMET T490 p7: 5.0 V recommended at most, +5V up to 5.36 V
     assert all(row[-1] for row in d.resistors(fitted))
 
 

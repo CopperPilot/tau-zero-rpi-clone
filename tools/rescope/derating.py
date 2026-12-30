@@ -43,8 +43,9 @@ CAPS = {  # order code: rated V, dielectric, tolerance in % (or pF). Read from t
     "C76932": (6.3, "X5R", "20"), "C335103": (6.3, "X5R", "20"), "C6204143": (16, "X5R", "20"), "C307331": (50, "X7R", "10"), "C315248": (10, "X5R", "20"),
     "C15525": (6.3, "X5R", "20"), "C368809": (10, "X5R", "10"), "C59461": (6.3, "X5R", "20"), "C86295": (10, "X5R", "20"), "C96446": (25, "X5R", "20"),
     "C140782": (6.3, "X5R", "20"),
-    # KEMET T2004_T490 (2026-10-26) p6 and p7: 10 V up to 40 C, half of it from 40 to 85 C, a fifth above. The board is over 40 C in use
+    # KEMET T2004_T490 (2026-10-26) p7: at most 5.0 V recommended at any temperature. Rating above 40 C: 5.0 V by the table, by the chart a line from 10 V at 40 C to 5 V at 85 C
     "C696794": (5., "tantalum, MnO2", "20"),
+    "C600583": (10, "tantalum, polymer", "20"),      # KEMET T2076_T52X-530 (2026-12-03) p7 and p24: 10 V up to 105 C. Recommended 9.0 V, p32
 }
 SIZE = {"RC0201": (.050, 125), "RT0201": (.050, 125), "RT0402": (.0625, 155)}      # W up to 70 C, C at which nothing is left. Yageo RC and RT sheets
 SPECIAL = {  # ref: (W, what happens)
