@@ -23,6 +23,14 @@ Release run on commit c7541c3, board h12b, 30 Dec 2026: ERC 0 on 7 of 7 sheets; 
 - **h13** Each remaining warning, with its reason: ____________
 - **h13** Footprints not compared by `kicad.parts`, and who read them by hand: ____________
 
+## Both REA paths on the same inputs (01.06)
+
+`tools/release.py` runs board.prototype, board.critical and fab.package from one commit with one pinned pipeline (v420, eca7457). On h12b, 30 Dec 2026, before this record was written: board.critical **FAIL**, 164 errors; board.prototype **FAIL**, 157 errors; fab.package: that run had not reached it. Which findings no copper can cure is in `docs/rescope/FINDINGS.md`. A pass of the package alone releases nothing.
+
+- **h13** Fingerprint of the inputs, the same for all three: ____________
+- **h13** board.prototype, board.critical, fab.package, with errors, warnings, skipped checks and missing files: ____________
+- **h13** Each error left, and who accepted it: ____________
+
 ## What this does not show
 
 DRC holds the rules of the project file. JLCPCB's process limits, the DDR and USB rules and the supply widths are other checks: `fabrication.md`, `ddr-bringup.md`, `usb-channel.md`, `sensitivity.md`.
