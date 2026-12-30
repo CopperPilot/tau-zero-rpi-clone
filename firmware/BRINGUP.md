@@ -772,7 +772,7 @@ Accepted by the owner, not proven (30 Dec, second set, point A, Q5). TABLES sect
 
 ### 11.32 SD card, a large file
 
-Drafts B36 to B39 in `docs/fab/COMMON_ROWS.md`: the GND plane beside D0 and D1 of the card has more gaps than on the reference board. Supported by a working board, not proven on ours. A board is not good before this step has passed.
+Drafts B36 to B39 in `docs/fab/COMMON_ROWS.md`: the GND plane beside D0 and D1 of the card has more gaps than on the reference board. Supported by the radio bus of a working board, not by a card, and not proven on ours. A board is not good before this step has passed.
 - **Instrument:** a microSD card with at least 6 GB free, a distribution on it (`sha256sum`). No probe on the lines.
 - **Method:** at the shipped 40 MHz: `cat /sys/kernel/debug/mmc0/ios` must show `actual clock:` at most 40000000 Hz, 4 bits and high speed. Then as root:
   1. `dmesg -C`, then `dd if=/dev/urandom of=/root/big bs=1M count=4096 conv=fsync`. It is larger than the memory, so it cannot be read back from there alone.

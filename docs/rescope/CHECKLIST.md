@@ -278,7 +278,7 @@ Accepted by the owner on 30 Dec, second set, points A, B and D: **not proven**, 
 **With draft rows B36 to B41, 31 Dec** ([COMMON_ROWS.md](../fab/COMMON_ROWS.md)), accepted by the coordinator, not in force before the release board has its figures and the reviewer has approved them.
 
 - [ ] R9.35 (H) SD card at 40 MHz: 4 GB written and read back three times, the same checksum each time, 0 errors in the kernel log.
-  - Proof: [BRINGUP.md 11.32](../../firmware/BRINGUP.md#1132-sd-card-a-large-file), result written down | Who: owner | Today: **needs the first board**. Supported by a working board, not proven on ours
+  - Proof: [BRINGUP.md 11.32](../../firmware/BRINGUP.md#1132-sd-card-a-large-file), result written down | Who: owner | Today: **needs the first board**. Supported by the radio bus of a working board, not by a card, and not proven on ours
 - [ ] R9.36 (H) Wi-Fi with 4 bits at 40 MHz: 10 minutes each way at 20 Mbit/s or more, 1 GB with the same checksum, 0 errors in the kernel log.
   - Proof: [BRINGUP.md 11.33](../../firmware/BRINGUP.md#1133-wi-fi-transfer-over-10-minutes), result written down | Who: owner | Today: **needs the first board**. Supported by working boards, not proven on ours
 
