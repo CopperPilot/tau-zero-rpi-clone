@@ -1,0 +1,34 @@
+sunxi: SPL: Tau Zero: SD card at 40 MHz, clock pin at drive level 3, the others at 0
+
+U-Boot proper and Linux take both from the device tree. The SPL does not read it: board.c sets all six pins to level 2, sunxi_mmc.c allows 52 MHz, so
+a high speed card runs at 50 MHz. By calculation the clock at the card is then low for as little as 5.9 ns, 4.9 with noise. The card wants 7
+(docs/fab/electrical/TABLES.md section 9). CMD and data have no series resistors: level 0 makes them ring less. 40 MHz is 600 MHz / 15, the clock code never rounds up.
+Function and pull-ups of the pins stay as they are. Only the SPL part of sunxi_mmc.c changes. The boot ROM runs before the SPL with settings of its own.
+
+Origin: written for Tau Zero against U-Boot v2026.10, not sent upstream. Calculated, never run on hardware.
+Licence: GPL-2.0+, as the files it changes.
+---
+--- a/board/sunxi/board.c
++++ b/board/sunxi/board.c
+@@ -344,7 +344,8 @@
+ 		for (pin = SUNXI_GPF(0); pin <= SUNXI_GPF(5); pin++) {
+ 			sunxi_gpio_set_cfgpin(pin, SUNXI_GPF_SDC0);
+ 			sunxi_gpio_set_pull(pin, SUNXI_GPIO_PULL_UP);
+-			sunxi_gpio_set_drv(pin, 2);
++			/* PF2 is the clock. As in the device tree */
++			sunxi_gpio_set_drv(pin, pin == SUNXI_GPF(2) ? 3 : 0);
+ 		}
+ 		break;
+ 
+--- a/drivers/mmc/sunxi_mmc.c
++++ b/drivers/mmc/sunxi_mmc.c
+@@ -584,7 +584,8 @@
+ 	cfg->b_max = CONFIG_SYS_MMC_MAX_BLK_COUNT;
+ 
+ 	cfg->f_min = 400000;
+-	cfg->f_max = 52000000;
++	/* as max-frequency in the device tree, which the SPL does not read */
++	cfg->f_max = 40000000;
+ 
+ 	if (mmc_resource_init(sdc_no) != 0)
+ 		return NULL;

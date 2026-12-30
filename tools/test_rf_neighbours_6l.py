@@ -141,6 +141,30 @@ def test_zones_of_the_path_count():
     assert isclose(rf.distances(zone)["HTX0_P"], .15, abs_tol=.001)
 
 
+def test_the_card_and_radio_clocks_count_far_away():
+    """On the board the radio's clock is 4.9 mm from the path. It was missed with REACH alone."""
+    rows = {r[0]: r for r in rf.screen(quiet())[0]}
+    clock = rows["WL_SDIO_CLK"]
+    assert clock[2] > rf.REACH and clock[4] > 0 and clock[6].rate == 40e6 and clock[6].edges == (.8e-9, .3e-9)
+    for table in rf.tables(quiet().stack, "F.Cu"):                               # beyond the table it goes on falling as at its end
+        at = [table(g)[:2] for g in (1.5, 2., 2.001, 4., 8.)]
+        assert all(isclose(x, y, rel_tol=.002) for x, y in zip(at[1], at[2]))
+        assert all(8 < 20 * log10(x / y) < 12 for i in (1, 3) for x, y in zip(at[i], at[i + 1 + (i == 1)]))
+    assert all(r[2] <= rf.REACH for r in rows.values() if r[6].group != "bus")
+
+
+def test_the_fast_end_of_the_bus_is_told_apart():
+    rows, _ = rf.screen(beside("SDC0_CLK", 2.))
+    fast = {r[0]: r for r in rf.fast_bus(rows)}["SDC0_CLK"]
+    assert isclose(20 * log10(fast[4] / {r[0]: r for r in rows}["SDC0_CLK"][4]), 20 * log10(.8 / .3), abs_tol=.1)
+    assert rf.totals(rf.fast_bus(rows))[0] > rf.totals(rows)[0] > rf.totals(rows, "bus")[0]
+
+
+def test_the_firmware_gives_the_same_clock():
+    text = (BOARD.parents[1] / "firmware/tests/check_built_limits.py").read_text()
+    assert f"PORT_HZ = {rf.BUS_HZ:.0f} " in text
+
+
 def test_unknown_nets_are_named():
     rf.screen(beside("NEW_NET", 1.), unknown := {})
     assert isclose(unknown["NEW_NET"], 1., abs_tol=.02)

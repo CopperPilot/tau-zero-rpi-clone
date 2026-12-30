@@ -51,7 +51,7 @@ Sources: SD Physical Layer v2.00 table 6-6, p125 and 126, High Speed (set-up 6 n
 
 This supports the length of the clock and of the lines, not a wider match than the guide's.
 
-**These limits hold only up to 50 MHz and at 3.3 V.** `max-frequency` in both built device trees is 150 MHz, but no SD mode without a `sd-uhs-*` property runs faster than 50 MHz (Linux `sd.c`, `HIGH_SPEED_MAX_DTR`), and none is there. mmc0 has `no-1-8-v`, the lines of mmc1 hang on a fixed 3.3 V supply. `firmware/tests/check_built_limits.py` now reads this from the built trees and fails on any UHS, HS200 or 1.8 V property.
+**These limits hold only up to 50 MHz and at 3.3 V.** `max-frequency` in both built device trees is 40 MHz since 30 Dec, and no SD mode without a `sd-uhs-*` property runs faster than 50 MHz (Linux `sd.c`, `HIGH_SPEED_MAX_DTR`); none is there. mmc0 has `no-1-8-v`, the lines of mmc1 hang on a fixed 3.3 V supply. `firmware/tests/check_built_limits.py` now reads this from the built trees and fails on any UHS, HS200 or 1.8 V property.
 
 ## Data and CMD against the clock (mm), new
 

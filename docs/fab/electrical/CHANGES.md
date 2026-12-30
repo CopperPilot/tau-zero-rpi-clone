@@ -389,7 +389,7 @@ R40 and R41 stay at 45.3k and 10k. Only the calculation changes, no part and no 
 | RS4 | 10 -> 33 Ohm 1 % 0201 RC0201FR-0733RL, same land, series resistor of SDC0_CLK at U1 | **C295794, the part of R33**. C106226 is used nowhere any more |
 
 - **Why:** the clock can overshoot the card's supply. By calculation at most 0.58 instead of 1.54 V; the limit of 0.3 V is kept from a 25 Ohm driver up, before only from about 45 Ohm. Still not provable: the driver of U1 is not published.
-- **What it costs:** clock low 0.32 ns shorter (7.06 ns at 45 % duty, limit 7), hold 0.26 ns less. TABLES.md section 9, BRINGUP.md 11.29.
+- **What it costs:** clock low 0.32 ns shorter (7.06 ns at 45 % duty, limit 7), hold 0.26 ns less. TABLES.md section 9, BRINGUP.md 11.29. These figures are for 50 MHz and a driver of at most 70 Ohm. With the drive level of that firmware the 7 ns were missed; since 30 Dec it runs the card at 40 MHz with new levels.
 - **In the layouts:** value and order code of RS4 only. `h13` keeps 10 Ohm.
 
 ## ANT1 from Johanson to Abracon, with its matching, 30 Dec 2026 (branch fab/ant1-abracon)

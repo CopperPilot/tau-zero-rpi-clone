@@ -19,8 +19,8 @@
 | SYS current without the GPU | under 1.5 A | 1.5 A | VDD_SYS falls | 1a | 11.3 |
 | **SYS power, heat** | 0 to 1.5 W | 0.82 W at 25 C, 0.39 W at 40 C, slowed down | Shutdown at 105 C | 5c | 11.3, 11.7 |
 | Board to air | 19 C/W, 14 to 29 | see 5b | Shutdown | 5b | 11.7 |
-| SD clock driver | 15 to 70 Ohm | under 50 Ohm with RS4 10 Ohm, under 25 Ohm with 33 Ohm | **over the card's limit** by up to 1.54 V, or 0.58 V with 33 Ohm | 9 | 11.29 |
-| SDIO clock driver at the radio | 15 Ohm and up | R33 33 Ohm does not hold in every case | over the radio's limit | 6a | 11.16 |
+| SD card, driver of U1 | clock 31.5 to 65 Ohm, CMD and data 35 to 234 Ohm | data under about 65 Ohm | CMD and data **over the card's limit** by up to 1.29 V of 0.3. The clock stays inside | 9 | 11.29 |
+| Radio bus, driver of U1 | the same | data under about 50 Ohm | CMD and data **over the radio's limit**, up to 1.03 V of 0.5. The clock stays inside | 9 | 11.16 |
 | SoC capacitance at USB | 1 to 10 pF | 10 pF leaves 29 ps on USB0 | USB errors | 9 | 11.22 |
 | USB receive margin | 150 mV asked | 136 mV at worst, **already under** a recommended value | USB errors | 9 | 11.22 |
 | HDMI driver, edge, pad | 98 mV left at 1080p60 | none of the assumed cases | Picture errors | 9 | 11.25 |
