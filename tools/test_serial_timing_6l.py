@@ -110,3 +110,15 @@ def test_the_scripts_drop_no_error_in_silence():
     for name in ("clock_crosstalk.py", "line_crosstalk.py"):
         assert (RUN / name).read_text().count("rules.way(net,") == 1
     assert "\nrules.fills(" in (RUN / "clocklink.py").read_text()
+
+
+def test_how_the_return_is_shared():
+    """In3 over a supply on In4, 0.300 mm away, with GND on In1, 0.407 mm away behind the empty In2."""
+    assert rules.carried("A", .3, .407, 1.) == (1., rules.OHM_ALONE)
+    assert rules.carried("B", .3, .407, 0.) == (1., rules.OHM_ALONE)
+    part, ohm = rules.carried("B", .3, .407, 1.)
+    assert part == pytest.approx(.576, abs=.001) and ohm == rules.OHM_SHARED
+    half, between = rules.carried("B", .3, .407, .5)
+    assert half == pytest.approx((1 + part) / 2) and rules.OHM_SHARED < between < rules.OHM_ALONE
+    assert rules.carried("B", .3, .3, 1.)[0] == pytest.approx(.5)
+    assert rules.carried("B", .3, .2, 1.)[0] < part < rules.carried("B", .3, .8, 1.)[0]      # nearer GND takes more
