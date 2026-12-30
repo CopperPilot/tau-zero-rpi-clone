@@ -129,6 +129,32 @@ def test_a_bulk_row_covers_its_own_capacitor_only(tmp_path):
         assert not say(text)
 
 
+def test_a_distance_to_a_ball_is_measured_not_read_from_the_text(tmp_path):
+    """The gate prints one decimal. 4.08 mm passes a row of 4.1, 4.12 mm does not, and a text about another distance counts at its largest."""
+    text = "C54 (47uF, +0V9_VDD_SYS) is 4.1 mm from U1.F8, the nearest ball of its rail (bulk cap)"
+    for mm, good in ((4.08, True), (4.1, True), (4.12, False), (3.9, False), (None, False)):
+        (tmp_path / str(mm)).mkdir()
+        answer = an.Answers(workspace(tmp_path / str(mm), HEAD), waived={"decoupling.C54.ball_mm": 4.1})
+        answer.__dict__["balls"] = {} if mm is None else {"C54": mm}
+        assert bool(answer.waiver("board.decoupling", "", text)) == good, mm
+
+
+def test_cp15_needs_its_own_row(tmp_path):
+    """Draft B35: 1 uF for the memory lines. The rule of 3 mm stands: without the row, or as another part, value or rail it is a finding."""
+    text = "CP15 (1uF, +1V35_VCC_DRAM) is 9.1 mm from U1.L13, the nearest ball of its rail"
+
+    def say(text, **row):
+        root = tmp_path / str(len(list(tmp_path.iterdir())))
+        root.mkdir()
+        answer = an.Answers(workspace(root, HEAD), waived={k.replace("__", "."): v for k, v in row.items()})
+        answer.__dict__["balls"] = {"CP15": 9.094}
+        return bool(answer.waiver("board.decoupling", "", text))
+    row = {"decoupling__CP15__ball_mm": 9.1}
+    assert say(text, **row) and not say(text) and not say(text, decoupling__C54__ball_mm=12)
+    for other in (text.replace("CP15", "CD5"), text.replace("1uF", "100nF"), text.replace("+1V35_VCC_DRAM", "+1V8"), text.replace("9.1", "9.2")):
+        assert not say(other, **row)
+
+
 def test_byte_0_has_no_waiver(tmp_path):
     answer = an.Answers(workspace(tmp_path, HEAD), waived={"ddr.data_via_diff": 2})
     assert not answer.waiver("board.ddr", "DDR_DM0", "via counts in byte - byte 0 differ by 2 (DDR_DM0 2, DDR_DQ1 0; allowed 0, x)")
