@@ -167,6 +167,23 @@ def test_the_half_turn_of_the_antenna():
         assert all(off(other) > .5 for other in (0, 90, 180, 270) if other != right)
 
 
+def test_the_half_turn_of_the_polymer_capacitor():
+    """CP26, KEMET T520 C600583: JLCPCB's library footprint has + on the right, ours on the left. The other angle would reverse it on +5V."""
+    from pathlib import Path
+
+    from rea_hardware import sexpr as sx
+
+    theirs = {"1": 1.804, "2": -1.804}  # EasyEDA / JLCPCB library, C600583, CAP-SMD_L3.5-W2.8, x in mm; the symbol's plus is at pin 1
+    land = sx.load(Path(jlc_angles.__file__).resolve().parents[1] / "hardware/libs/tau_zero.pretty/KEMET_T490_B_3528_21_DensityB.kicad_mod")
+    ours = {sx.value(p): sx.num(sx.child(p, "at"), 1) for p in sx.children(land, "pad")}
+    assert ours.keys() == theirs.keys() and ours["1"] < 0 < ours["2"]
+    for face in ("Top", "Bottom"):
+        for k in (0, 90, 180, 270):
+            turn = (jlc_angles.drawing_angle(jlc_angles.cpl_angle(k, face, "C600583"), face) - k) % 360
+            assert turn == 180 and all(abs(ours[n] + theirs[n]) < .4 for n in ours)
+            assert jlc_angles.cpl_angle(k, face, "C600583") == (jlc_angles.cpl_angle(k, face, "C696794") + 180) % 360
+
+
 @pytest.mark.parametrize("face,code", [("Top", "C2870458"), ("Top", "C117562"), ("bottom", "C1"), ("", "C1"), ("Bottom", ""), ("Bottom", None)])
 def test_no_angle_without_evidence(face, code):
     with pytest.raises(ValueError):

@@ -57,7 +57,7 @@ The blog figures are advice, not terms of the order.
 - JLCPCB's mask: opening 1:1 with the pad, bridge at least 0.10 mm at 1 oz in green ([capabilities](https://jlcpcb.com/capabilities/pcb-capabilities)).
 - CW29 (0201) keeps our general land, gap 0.18, length 1.10, width 0.40 mm. Murata's reflow land is 0.30 / 0.90 / 0.25 to 0.30, JLCPCB's library land 0.18 / 0.92 / 0.32.
 - **CP26, h14 only:** C600583 (T520 polymer) has moisture level 3, C696794 before it level 1. KEMET allows at most 3 reflow passes with a peak of 260 C (T2076, 2026-12-03, p24 and p39); two-sided assembly takes 2. A reel open for more than 168 h has to be baked: JLCPCB's handling, not asked. The land does not change.
-- **CP26, h14 only, placement angle:** the library footprint of C600583 was not compared, it could not be read on 30 Dec. The preview must show the stripe over pad 1 (+5V).
+- **CP26, h14 only, placement angle:** JLCPCB's library footprint of C600583 has + on the other side than that of C696794, so the CPL gives it half a turn more. By geometry, read on 30 Dec. The preview must show the stripe over pad 1 (+5V); if not, stop.
 - Paste release and voiding were not calculated.
 
 ## To fill in

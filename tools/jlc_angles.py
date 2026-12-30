@@ -15,7 +15,9 @@ BOTTOM_TURN = {"C2870458": 90, "C117562": 270}
 # Half a turn is the same from both faces, so these have an angle on the top too.
 # C50311081 (ANT1): JLCPCB's library footprint has feed 1 and 4 where ours has GND 3 and 2. Read 30 Dec 2026 and seen the
 # same day in the preview of layout D on the top: at K 270 the CPL angle 90 puts pin 1 on our pad 1. The bottom is by geometry
-HALF_TURN = {"C50311081"}
+# C600583 (CP26, polymer tantalum): JLCPCB's library footprint has pad 1 and the stripe on the right, ours has pad 1 (+) on the left, as
+# C696794 before it had. The old angle would reverse the part on +5V. By geometry, 30 Dec 2026: look at the stripe in the preview
+HALF_TURN = {"C50311081", "C600583"}
 
 
 def cpl_angle(k, face, code):
