@@ -327,7 +327,7 @@ Layer changes from the SoC to the socket:
 
 ## WL_SDIO_CLK over supply planes: DRAFT B23, 30 Dec 2026, not applied
 
-**Calculation only. The overshoot is not provable: two of the calculated cases are over the limit.** `h13` keeps the line over the supplies, there is no other path.
+**Calculation only. Overshoot and hold are not provable:** two of the calculated cases are over the overshoot limit, and the H616 sheet gives neither a lowest driver resistance nor a minimum output delay. `h13` keeps the line over the supplies, there is no other path.
 
 On `h12b` the clock runs 12.83 mm on B.Cu from R33 to UW1.17. Under it, on In4, lie VDD_SYS (3.20 mm), VDD_CPU (3.66) and +3V3 (5.27); 0.70 mm have no copper under them. The return current has to pass from one supply to the next through capacitors.
 
@@ -346,11 +346,11 @@ On `h12b` the clock runs 12.83 mm on B.Cu from R33 to UW1.17. Under it, on In4, 
 | Timing, ns | Calculated | Limit | |
 |---|---|---|---|
 | Set-up | 8.1 | 6 | inside |
-| Hold | 2.8 to 3.5 | 2 | inside, with a typical delay of the H616 only |
-| Clock low | 6.8 to 7.8 | 7 | **the worst case misses by 0.2** |
+| Hold | 2.8 to 3.5 | 2 | **not provable:** the H616 sheet (p. 42) gives a typical output delay of 5 ns and no minimum |
+| Clock low | 6.8 to 7.8 | 7 | **the worst case misses by 0.2** (70 ohm, 2 ns, 10 pF, 45 % duty). Not caused by the planes: nearly the same over solid GND |
 | Reading | 16.6 | 20 | inside |
 
-The change of planes itself costs 0.07 ns. It is the overshoot that depends on it.
+The change of planes itself costs 0.07 ns. All figures are for R33 = 33 ohm and the route of `h12b`; another R33 or route needs a new calculation. It is the overshoot that depends on it.
 
 **Capacitors to GND at the ends and at the changes of the plane, `h12b`, straight distances:**
 
@@ -371,8 +371,10 @@ The change of planes itself costs 0.07 ns. It is the overshoot that depends on i
 **First board, BRINGUP.md 11.16, part 3** measures this line under traffic, with an active probe on UW1.17. It has limits for levels, edges, set-up and hold. It still needs: at most VDDIO + 0.5 V and at least -0.5 V, and clock low and high at least 7 ns each.
 
 **Remedies without a new board, in the device tree:**
-1. `drive-strength` of `mmc1_pins`, 30 in `sun50i-h616.dtsi`, to 20 or 10: less overshoot, slower edges. The radio allows 3 ns.
+1. `drive-strength` of `mmc1_pins`, 30 in `sun50i-h616.dtsi`, to 20 or 10: a weaker driver, which may lower the overshoot. By how much cannot be calculated, no resistance per level is published. It acts on CMD and data too, and the H616's timing holds for level 2 (30) only.
 2. `max-frequency = <25000000>` in `&mmc1`: twice the time for every limit, half the speed of the bus. **It does not lower the overshoot.**
+
+**Remedy with a soldering iron, after the measurement on the first board:** R33 from 33 to 47 ohm, C273279 (YAGEO RC0201FR-0747RL), same 0201 land. R33 stays 33 ohm until then, as the guide has it. Calculated overshoot at 15 ohm and 0.3 ns: 0.22 V instead of 0.54, and 0.47 instead of 0.81 with twice the return impedance. At 10 ohm and twice the impedance it would still be 0.63 V. The slowest clock low goes from 6.84 to 6.68 ns of 7.
 
 ## DP40 and UW1, plan for h14: DRAFTS B24 and B25, 30 Dec 2026, not applied
 
@@ -380,10 +382,18 @@ The change of planes itself costs 0.07 ns. It is the overshoot that depends on i
 
 | # | Limit | Old | New | Source | Measured | Risk |
 |---|---|---|---|---|---|---|
-| B24 | Gap of the bodies of DP40 and UW1, both at their largest size (`body_gap.DP40/UW1.max_size_mm`) | 0.2 mm, our own design allowance, no publisher | `0.10` | Size tolerances from the makers' drawings: DP40 5.0 ± 0.1 mm wide (C50980 drawing p1), UW1 12 ± 0.1 mm (AMPAK AP6212 v2.3 p13). JLCPCB's position of a drilled hole, 0.075 mm | Planned: 0.20 as drawn, 0.10 at the largest size. Less the hole position, 0.025 mm are left, **before any placement error of UW1**. `h14`: still to be measured | At the extreme the header has to be pressed in or eased. No electrical fault: both bodies insulate |
+| B24 | Gap of the bodies of DP40 and UW1, both at their largest size (`body_gap.DP40/UW1.max_size_mm`) | 0.2 mm, our own design allowance, no publisher | `0.10` | Size tolerances from the makers' drawings: DP40 5.0 ± 0.1 mm wide (C50980 drawing p1), UW1 12 ± 0.1 mm (AMPAK AP6212 v2.3 p13). JLCPCB's position of a drilled hole, 0.075 mm | Planned: 0.20 as drawn, 0.10 at the largest size. Less the hole position, 0.025 mm are left, **before any placement error of UW1**. `h14`: still to be measured | At the extreme the header has to be held away from UW1 while it is soldered, or eased. No electrical fault: both bodies insulate |
 | B25 | Lands 1 to 11 of UW1 against AMPAK's drawing (`lands.AMPAK AP6212`) | 1.125 x 0.5 mm, 0.25 mm outside the body | 1.075 x 0.5 mm, 0.20 mm outside the body, inner end unchanged | IPC-7351 (February 2005), table 3-13, flat no-lead: 0.20 least, 0.30 median, 0.40 most. The old land: AMPAK v2.3 9.2 p14 | Planned, `h14`: still to be measured | Less solder at the outer end of 11 joints, and no margin above IPC's least. Among them the antenna (2), the supply VBAT (9) and the Bluetooth wake lines (6, 7) |
 
-- **B24 is no guarantee of assembly.** JLCPCB names no placement tolerance it commits to; its articles say ±0.025 to 0.03 mm. With that the 0.025 mm can be used up. Its article asks for 0.3 mm between bodies, and it stocks no narrower header.
+- **Play of the header in its holes, not in the 0.025 mm.** Calculated, not measured: the pins are 0.64 mm square (C50980 drawing p1, no tolerance given), so 0.905 mm over the corners, in 1.10 mm holes. JLCPCB's finished hole is +0.13 / -0.08 mm (https://jlcpcb.com/capabilities/pcb-capabilities, read on 30 Dec 2026, which also has the ±0.075 mm position).
+
+| Hole | Play to each side | Left at the worst corner, header held away from UW1 | Header leaning towards UW1 |
+|---|---|---|---|
+| 1.10 mm, nominal | 0.10 | 0.12 | -0.07 |
+| 1.02 mm, smallest | 0.06 | 0.08 | -0.03 |
+
+  So a header set by hand has room to go in, also with 0.03 mm of placement error. It is a help only if it is held away: the play goes both ways, and a negative figure means that the bodies touch. Errors between single holes and pins use up part of it. Whoever solders DP40 has to know this, so it belongs into the order remark or the question of R8.06.
+- **B24 is no guarantee of assembly.** JLCPCB names no placement tolerance it commits to; its articles say ±0.025 to 0.03 mm. With that the 0.025 mm can be used up, and only the play is left. Its article asks for 0.3 mm between bodies, and it stocks no narrower header.
 - **B24 holds only this pair at this size.** Under 0.2 mm as drawn the gate has another message, and no row answers that.
 - **B25 depends on the kind of terminal.** 0.20 mm is IPC's least for flat no-lead terminals. For castellated ones table 3-9 wants at least 0.45 mm, which AMPAK's own 0.25 mm does not meet either. AMPAK does not name the kind. To be settled for 02.03, best on the part itself.
 - **B25 cannot be read by `limits.py`:** that limit is a checksum of the whole drawing. The frozen checksum changes only in the commit that accepts the row. Until then `limits.py` fails on the h14 branch, as it should.
