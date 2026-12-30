@@ -51,7 +51,7 @@ What the drive codes mean in Ohm is inferred, not published. Allwinner documents
 
 ## DDR channel on the final copper
 
-- **h13** Least time left at 480 MHz, write / read / commands, both bounds: ____________ (h12: 115 / 96 / 113 ps in the strict bound; TABLES section 9)
+- **h13** Least time left at 480 MHz, write / read / commands, both bounds: ____________ (h12: 115 / 91 / 113 ps in the strict bound; TABLES section 9)
 - **h13** Drive at which it fails: ____________ (h12: data from 45 Ohm on, commands at 17 Ohm with 114 ps edges)
 - **h13** Open DDR distance findings and the rows that cover them: ____________
 
