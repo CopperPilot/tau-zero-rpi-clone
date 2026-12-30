@@ -2,6 +2,7 @@
 from dataclasses import replace
 import json
 import math
+import re
 import shutil
 
 import pytest
@@ -10,7 +11,7 @@ from shapely import LineString
 from rea_hardware import hispeed, pours, routing
 from rea_hardware.gates import ddr
 
-from rescope import ddr_limits, limits, make_critical, process_checks
+from rescope import ddr_limits, limits, make_critical, process_checks, set_rules
 
 PCB = make_critical.ROOT / f"hardware/{make_critical.STEM}.kicad_pcb"
 CFG = json.loads(make_critical.OUT.read_text())
@@ -39,7 +40,7 @@ def test_the_old_limit_of_the_5v_pins_is_in_the_baseline():
 @pytest.mark.parametrize("name, value", [
     ("groups.DDR_CTRL.tolerance_mm", 50.), ("ddr.ck_pn", 2.), ("ddr.dqs_pn", 2.), ("ddr.space_other", 3.), ("ddr.ck_leads_dqs", 0.),
     ("dc_drop.DRAM UD1.B2.available_mV", 36.), ("dc_drop.VCC_DRAM U1.L9.available_mV", 36.), ("reference.max_gap_mm", 5.), ("supply.rail_floor_V", 3.),
-    ("usb.USB1.min_coupling", .01), ("sections.tolerance", .4), ("mlcc.vbat.minimum_uF", .067), ("process.slot_ring_mm", .1),
+    ("usb.USB1.min_coupling", .01), ("sections.tolerance", .4), ("mlcc.vbat.minimum_uF", .067), ("process.slot_ring_mm", .1), ("process.hole_track_mm", .2), ("process.hole_inner_copper_mm", .2), ("process.hole_hole_mm", .4), ("process.land_land_mm", .1), ("process.mask_track_mm", .05),
     ("bodies.C85923.CS13.minimum_gap_mm", .01), ("feedback.SD.limits_V", [1, 9]), ("startup.oscillator.min_ns", 0)])
 def test_a_loosened_limit_is_seen(name, value):
     now = limits.current()
@@ -352,11 +353,18 @@ def copper():
     return routing.load(PCB)
 
 
-def process(board):
-    return process_checks.check(board, process_checks.limits())
+@pytest.fixture(scope="module")
+def fills():
+    return routing.filled_zones(PCB)
 
 
-def test_slot_ring_of_hdmi_tab(copper):
+@pytest.fixture(scope="module")
+def process(fills):
+    margins = process_checks.mask_margins(PCB)
+    return lambda board, fills=fills, margins=margins: process_checks.check(board, process_checks.limits(), fills, margins)
+
+
+def test_slot_ring_of_hdmi_tab(copper, process):
     """HDMI1.20 cut to a 0.09 mm ring."""
     assert not errors(process(copper), "slot ring")
     cut = [replace(p, w=(p.drill if p.slot_axis == "y" else p.slot_length) + .18, h=(p.slot_length if p.slot_axis == "y" else p.drill) + .18)
@@ -364,7 +372,7 @@ def test_slot_ring_of_hdmi_tab(copper):
     assert errors(process(replace(copper, pads=cut)), "slot ring") == {"HDMI1.20"}
 
 
-def test_drill_edge_and_ball_gap(copper):
+def test_drill_edge_and_ball_gap(copper, process):
     """A via on the edge of C40.1 and a track 0.05 mm from ball U1.H8."""
     before = process(copper).metrics
     pad, = [p for p in copper.pads if (p.ref, p.num) == ("C40", "1")]
@@ -380,7 +388,93 @@ def test_drill_edge_and_ball_gap(copper):
     assert math.isclose(found["bga_trace_gap_mm"]["U1.H8"], .05, abs_tol=1e-6)
 
 
-def test_process_of_this_board(copper):
+INNER = ("In1.Cu", "In2.Cu", "In3.Cu", "In4.Cu")
+HOLES = [("DP40", "23"), ("HDMI1", "20"), ("TYPEC1", "4")]      # a round hole and two slots
+
+
+def beside(copper, name, mm):
+    """(pad, the two ends of a short piece whose middle line is `mm` from the long wall of its hole)"""
+    pad, = [p for p in copper.pads if (p.ref, p.num) == name]
+    (x0, y0), (x1, y1) = pad.slot_centerline() if pad.slot_length else ((pad.x - .1, pad.y), (pad.x + .1, pad.y))
+    u, off = ((x1 - x0) / math.dist((x0, y0), (x1, y1)), (y1 - y0) / math.dist((x0, y0), (x1, y1))), pad.drill / 2 + mm
+    return pad, [(pad.x - u[1] * off + s * .02 * u[0], pad.y + u[0] * off + s * .02 * u[1]) for s in (-1, 1)]
+
+
+def seen(result, pad, layer, net):
+    return [r[0] for r in result.metrics["part_hole_to_copper_mm"] if r[1:] == (f"{pad.ref}.{pad.num}", net, layer)]
+
+
+@pytest.mark.parametrize("layer", ["F.Cu", *INNER, "B.Cu"])
+@pytest.mark.parametrize("name", HOLES)
+def test_a_track_near_the_hole_of_a_part_fails_on_every_layer(copper, process, name, layer):
+    """31 Dec: I2C2_SDA on In3, 0.220 mm from the hole of DP40.23. KiCad asked for 0.20 only. JLCPCB: 0.28 mm to a track, 0.3 to copper of an inner layer."""
+    least = .3 if layer in INNER else .28
+    def planted(mm, own=False):
+        pad, (a, b) = beside(copper, name, mm + .05)
+        net = pad.net if own else "PLANTED"
+        return seen(process(replace(copper, tracks=[*copper.tracks, replace(copper.tracks[0], a=a, b=b, w=.1, layer=layer, net=net)])), pad, layer, net)
+    assert planted(least - .01) == [round(least - .01, 4)] and not planted(least + .001) and not planted(.1, own=True)
+
+
+@pytest.mark.parametrize("name", HOLES)
+def test_a_fill_and_a_via_near_the_hole_of_a_part_fail_on_the_inner_layers(copper, process, fills, name):
+    """31 Dec: every inner plane came to 0.2005 mm of the holes of DP40."""
+    for layer in ("F.Cu", *INNER, "B.Cu"):
+        for mm in (.29, .301):
+            pad, (a, b) = beside(copper, name, mm + .05)
+            found = process(copper, fills=[*fills, (layer, "PLANTED", LineString([a, b]).buffer(.05), "")])
+            assert bool(seen(found, pad, layer, "PLANTED")) is (layer in INNER and mm < .3), (layer, mm)
+    pad, (a, _) = beside(copper, name, .29 + .15)
+    via = replace(copper.vias[0], x=a[0], y=a[1], size=.3, net="PLANTED", uuid="planted")
+    found = process(replace(copper, vias=[*copper.vias, via]))
+    assert all(seen(found, pad, layer, "PLANTED") for layer in INNER) and found.status == "FAIL"
+
+
+def test_a_board_without_part_holes_or_fills_is_not_passed(copper, process):
+    assert errors(process(replace(copper, pads=[p if p.kind != "thru_hole" else replace(p, drill=0., slot_length=0.) for p in copper.pads])), "part hole")
+    assert errors(process(copper, fills=[]), "fill")
+
+
+def test_round_part_holes_have_the_ring_of_a_slot(copper, process):
+    cut = [replace(p, w=p.drill + .28, h=p.drill + .28) if (p.ref, p.num) == ("DP40", "5") else p for p in copper.pads]
+    assert errors(process(replace(copper, pads=cut)), "part ring") == {"DP40.5"} and not errors(process(copper), "part ring")
+
+
+def test_two_part_holes_need_their_web(copper, process):
+    """JLCPCB: 0.45 mm. The locating pins of the USB-C shells are not plated and count."""
+    one, two = [p for p in copper.pads if p.ref == "DP40" and p.num in ("5", "7")]
+    def at(mm):
+        return errors(process(replace(copper, pads=[replace(p, x=one.x + one.drill + mm, y=one.y) if p is two else p for p in copper.pads])), "between the holes")
+    assert at(.44) and not at(.451)
+
+
+def test_two_lands_of_different_nets_need_their_gap(copper, process):
+    """JLCPCB: 0.15 mm between SMD lands of different nets."""
+    one, two = [p for p in copper.pads if p.ref == "ED20" and p.num in ("1", "2")]
+    assert not errors(process(copper), "between the lands")
+    shift = [replace(p, x=p.x + .01 * (two.x - one.x) / math.dist((one.x, one.y), (two.x, two.y)) * -1, y=p.y - .01 * (two.y - one.y) / math.dist((one.x, one.y), (two.x, two.y)))
+             if p is two else p for p in copper.pads]
+    assert errors(process(replace(copper, pads=shift)), "between the lands")
+    assert not errors(process(replace(copper, pads=[replace(p, net=one.net) if p is two else p for p in shift])), "between the lands")
+
+
+def test_a_wider_mask_opening_counts_against_the_neighbouring_track(copper, process):
+    """JLCPCB: 0.09 mm from an opening in the mask to a track of another net."""
+    margins = process_checks.mask_margins(PCB)
+    assert len(margins) == len(copper.pads) and {m for p, m in zip(copper.pads, margins) if p.ref == "U7"} == {.02}
+    assert not errors(process(copper), "mask opening")
+    assert errors(process(copper, margins=[m + .05 for m in margins]), "mask opening")
+
+
+def test_kicad_has_the_same_limits_for_part_holes():
+    text, cfg = (ROOT / "hardware/tau-zero-rpi-clone.kicad_dru").read_text(), process_checks.limits()
+    for name, layer, other, limit in (("part_hole_to_outer_track", "outer", "B.Type == 'Track'", "hole_track_mm"), ("part_hole_to_inner_copper", "inner", "B.Type != 'Via'", "hole_inner_copper_mm")):
+        rule = re.search(rf'\(rule "{name}"\n  \(layer {layer}\)\n  \(condition "([^"]+)"\)\n  \(constraint hole_clearance \(min ([\d.]+)mm\)\)\)', text)
+        assert rule[1] == f"A.Type == 'Pad' && A.Pad_Type == 'Through-hole' && {other}" and float(rule[2]) == cfg[limit]
+    assert set_rules.DRU_TEXT.count("part_hole_to_") == 2
+
+
+def test_process_of_this_board(copper, process):
     result = process(copper)
     assert result.status in ("PASS", "WARN"), result.findings
 
