@@ -45,7 +45,7 @@ Calculated with our plate model, not measured: [table](docs/fab/electrical/TABLE
 
 Both sockets stand 1.39 mm over the board edge. That is meant so: a plug seats fully and does not touch the board.
 
-### For the order: all four edges are routed
+### For the order: all four edges are routed, finish ENIG
 
 JLCPCB adds rails for the assembly, by V-cut for a board of regular shape ([source](https://jlcpcb.com/help/article/how-to-design-multi-color-silkscreen-using-easyeda)). A V-cut is not allowed on any edge of this board.
 
@@ -60,7 +60,8 @@ JLCPCB adds rails for the assembly, by V-cut for a board of regular shape ([sour
    Both are requests. JLCPCB has not confirmed that it fits the header by hand or that it holds it to one side: ask with the order (checklist R8.06). The drawn gap between the two bodies is 0.14 mm; the remark names no figure on purpose.
 
 2. Keep **Delivery Format** on "Single PCB". "Panel by JLCPCB" offers V-cut as its only panel type.
-3. Choose **Confirm Production file: Yes**. The remarks are only requests. Before you release the production, look at the rails on all four edges: USB and HDMI, J1, TF1, header. **Refuse the file if you see:**
+3. Set **Surface Finish** to **ENIG**. The page starts with OSP. U4, U5 and U9 have ball lands of 0.20 mm, and JLCPCB says "0.2mm-0.25mm BGA pad diameter requires ENIG" ([capabilities](https://jlcpcb.com/capabilities/pcb-capabilities)).
+4. Choose **Confirm Production file: Yes**. The remarks are only requests. Before you release the production, look at the rails on all four edges: USB and HDMI, J1, TF1, header. **Refuse the file if you see:**
    - a V-cut line on any of the four edges
    - a rail that is not open in front of the USB-C sockets, HDMI or J1, which all stand over the edge
    - a tab at a connector
