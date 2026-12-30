@@ -543,6 +543,49 @@ Step `reset-dram` of `rea/critical.json`. The owner moved "DDR3L start" to R9 on
 - **Sources:** https://github.com/hyx0329/archlinux-allwinner-h616 (branch dev, `u-boot/patches/defconfigs/mangopi_mq_quad_defconfig` and README), read 30 Dec. Its README says 1350 mV DDR3L while the setting is 1500 mV. That contradiction is not cleared up; both are over the default.
 - The step stays open and the gate red.
 
+## DRAM at 480 MHz: DRAFT B27, OPEN, 30 Dec 2026, not applied
+
+**Not proven, and the waiver rule does not cover it.** The rule asks for a working H616 board measured on the same parameter. The reference board was never memory-tested in public, so nobody knows its margin. The calculation below supports the row, it does not close it. If the coordinator does not accept it as it stands, it is a question for the owner.
+
+| # | Limit | Old | New | Source supporting the new value | Ours, `h12` (MD5 c6dbb561), **to be replaced on the release board** | Risk at bring-up |
+|---|---|---|---|---|---|---|
+| DRAFT B27 | DDR timing at 480 MHz (row R-DDR of [TABLES.md](electrical/TABLES.md) section 9) | Proven to hold: setup and hold of the memory, plus what the SoC needs | Calculated time left is over 0 with our settings, and the memory test decides | Memory: Samsung K4B4G1646E Rev 1.1. SoC: **nothing published**. Comparison: H616_DDR3 of Kononenko-K boots Linux at 720 MHz [by its author's report](https://github.com/Kononenko-K/Allwinner_H616_Devboard/issues/2); in the same thread he says that he ran no memory test | Least time left for the SoC: write 115, read 96, commands 113 ps | The memory does not train, or has rare bit errors that no start shows. Remedy without new copper: another image. If no image passes, the DDR copper has to change |
+
+**Pass on the first boards:** [BRINGUP.md 11.14](../../firmware/BRINGUP.md): `mtest`, then `memtester 400M 20` under all loads, cold and warm, on at least two boards, **0 errors**. One error stops the order of more boards.
+
+**Not published, so assumed:** ohms of the drive and termination codes, output edge (114 or 400 ps), skew between the outputs (100 ps), package, jitter, setup and hold of the SoC's receiver, what the training can correct. Noise of many lines switching at once is left out.
+
+**Turned round: what must hold if the reference works at 720 MHz?** Every combination of drive, edge and termination that leaves the reference no eye at 720 MHz was removed. For the rest: time left on our worst DRAM corner less time left on the reference's best corner, in ps. For data the strobe stands in the middle, as after training. Above 0 means that ours has more.
+
+| Return path assumed | Write | Read | Commands |
+|---|---|---|---|
+| Planes joined, both boards, 480 MHz | 104 | 71 | 290 |
+| Capacitors only, both boards, 480 MHz | 142 | 120 | 338 |
+| Ours capacitors only, reference joined, data drive up to 42 ohm, 480 MHz | 34 | 48 | **-210** (31 ohm, edge 114 ps) |
+| The same, data drive 45 ohm, edge 114 ps | **-129** | | |
+| Planes joined, both boards, 504 MHz | 79 | 52 | 241 |
+
+**Why it does not carry as a proof:**
+- **Both boards must behave alike.** With the strict return path for ours and the good one for the reference, the commands fall behind, and so do the data from 45 ohm on.
+- **A start without a memory test can hide a lot.** The reference could miss the needs of the memory's data sheet and still boot: up to about 165 ps on write and 185 ps on read. That is more than the 104 and 71 ps that our copper gains. One sample, room temperature and another memory chip come on top.
+- **The settings are not the same.** Ours: 480 MHz, CL8/CWL6, `DX_ODT` 0x03030303. Reference: 720 MHz, CL13/CWL9, 0x08080808. At 500 MHz and below the driver sets PHY 0x4800144 bit 7 and 0x480014c bits 7 to 5 to 1. In a Rockchip chip whose PHY has a similar register map (`sdram_rv1126.c` in U-Boot) these belong to a divider behind the PLL. Allwinner publishes nothing on it, and no H616 board in U-Boot runs this slowly.
+- **No published memory test of an H616 board with DDR3 was found.** Searched on 30 Dec 2026: the web, U-Boot's commits and what search engines show of its mailing list, Armbian. linux-sunxi.org and the list archives refuse automated reading, so something there may have been missed.
+
+**Two choices of the firmware, calculated on our copper, not decided:**
+
+| Least time left, ps, capacitors only | 480 MHz | 504 MHz |
+|---|---|---|
+| Write, data drive up to 36 ohm, training puts the strobe in the middle | 165 or more | 137 |
+| Write, 38 to 40 ohm, edge 114 ps, the same | 165 | **no eye** |
+| Commands, 29 ohm, edge 114 ps | 113 | 64 |
+| Read, termination 100 to 200 ohm (assumed for 0x03), without training | 96 | 85 |
+| Read, termination 48 to 75 ohm (assumed for 0x08), without training | 91 | 79 |
+
+- **`DX_ODT` 0x08080808** costs about 5 ps on read here (up to about 30 if the code means 36 ohm). `DX_ODT`, `DX_DRI`, `CA_DRI`, `TPR6` and `TPR10` are then those of the Orange Pi Zero 2 and the reference.
+- **504 MHz** leaves the unknown PHY setting out, but has no eye from 38 ohm on in the strict case. The code is taken for about 32 ohm.
+
+Scripts: `tools/rescope/ddr_eye.py`. The comparison of the two boards is not in the repository.
+
 ## Accepted waivers reach the gates
 
 - **One reader:** `limits.waived()` in `tools/rescope/limits.py` reads the first table of WAIVERS.md, as before. Two places ask it: `limits.py` for values in the profile, `answers.py` for findings of the gates. `answers.py` serves `board.critical` (`check_design.py`, `split_critical.py`), `board.high_speed`, `board.ddr`, `board.decoupling`, `board.route_quality` (`release.py`, `--base`) and `ddr_limits.py`.
