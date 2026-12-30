@@ -60,6 +60,19 @@ Our own design target, no published limit: at most 3 dB of sensitivity lost, mid
 |---|---|---|---|
 | Board h12, middle / ceiling | 5.3 / 21 dB | **34 / 40 dB** | 30 / 36 dB |
 | **h13**, middle / ceiling | | | |
+| Candidate for h14 (MD5 b8163dda), **not a released board**, channels 7 to 10 | | 2.5 / 23.4 dB | **10.6 / 22.7 dB** |
+| The same, channels 1 to 6 and 11 to 13 | | 2.5 / 23.5 dB | 2.3 / 22.7 dB |
+
+**720p60:** the 33rd harmonic of the 74.25 MHz clock lies on 2450.25 MHz, inside channels 7 to 10 (20 MHz wide). Alone it costs 10.3 dB, -86 dBm at the radio. By the free-space rule 10.6 dB leave about 30 % of the range. Channels 6 and 11 end 3.25 and 1.75 MHz beside it: close, and not proven free, because the filter of the receiver is not modelled. 720p50 and 1080p at 24, 25 and 30 Hz have the same clock. 1080p60 has no harmonic in the band. The figures count nets up to 2 mm away, worst channel of each group; with every net to 25 mm 10.7 dB, and 2.8 dB on the other channels. The ceiling assumes a harmonic in every channel. **Calculated, not measured; the final figure comes from h14.** **Other picture modes hit other channels. Not calculated;** probably weaker, because the harmonic is of a higher order:
+
+| Pixel clock | Modes | Odd harmonic in the band | Channels, 20 MHz wide |
+|---|---|---|---|
+| 27 MHz | 480p60, 576p50 | 89th, 2403 MHz; 91st, 2457 MHz | 1; 9 to 11, 8 and 12 at the edge |
+| 25.175 or 25.2 MHz | 640x480 | 97th, 2442 or 2444 MHz | 5 to 9 |
+| 40 MHz | 800x600 | 61st, 2440 MHz | 5 to 8 |
+| 65 MHz | 1024x768 | 37th, 2405 MHz | 1 |
+
+Bluetooth hops, so little effect of the harmonic is expected there; not calculated and not tested.
 
 Assumed: edges of 200 ps on HDMI and 2 ns on the switch nodes, 5 dB noise figure. SD and SDIO clocks, counted since 30 Dec: 0.8 ns, the middle of 0.3 to 2 ns, by the choice of the coordinator; the total with 0.3 ns is printed beside it (TABLES section 9). Even if h13 meets 3 dB in the middle case, its ceiling is printed beside it. A 74.25 MHz mode has a harmonic on 2450 MHz, which no copper removes.
 
@@ -69,11 +82,11 @@ What can disturb the radio on this board. "Beside the feed" is the calculation o
 
 | Source | Harmonic in 2400 to 2483.5 MHz | Beside the feed | State |
 |---|---|---|---|
-| HDMI | 33rd of 74.25 MHz at 2450 (720p60). None of 148.5 MHz (1080p60), but its data is wide | 34 dB at 1080p60 | **FAIL on h12**, layout changes in h13 |
+| HDMI | 33rd of 74.25 MHz at 2450 (720p60). None of 148.5 MHz (1080p60), but its data is wide | h12: 34 dB at 1080p60. Candidate for h14: 720p60 10.6 dB on channels 7 to 10 | **FAIL on h12**. 720p60 on these channels stays a stated limit in README |
 | Switchers | Close steps over the whole band | LX3 4.4 dB, LX2 0.5 dB | **Open**, edges assumed |
 | USB | Data, wide | USB1_DM 1.7 dB | Open, counted in the 3 dB |
 | DDR | 5th of 480 MHz at 2400, the lower edge of the band. At 408 MHz the 6th is at 2448 | Under 0.2 dB | **Through the air not calculated.** 1.35 V, on both sides of the board |
-| SD card and SDIO clock, 40 MHz since 30 Dec | 60th to 62nd: 2400, 2440 and 2480 MHz | On the route planned for h14 (`v2`, MD5 9ec0caf9), both together: 0.01 dB with edges of 2 ns, **up to 0.50 dB with edges of 0.3 ns** and the strongest assumed driver. Ceilings 0.01 and 0.54 dB. With CMD and data 0.57, ceiling 0.65 dB. Alone; to the total of all nets they add 0.30 dB at 0.3 ns. Nearly all from WL_SDIO_CLK, 4.9 mm from the feed | **Open, not provable:** Allwinner publishes no edge. Through the air it is not calculated. To be repeated on h14. The guide warns of the SDIO clock, therefore 33 Ohm at R33 |
+| SD card and SDIO clock, 40 MHz since 30 Dec | 60th to 62nd: 2400, 2440 and 2480 MHz | On h14 (MD5 43e7134c), both together: 0.01 dB with edges of 2 ns, **up to 0.52 dB with edges of 0.3 ns** and the strongest assumed driver. Ceilings 0.01 and 0.56 dB. With CMD and data 0.59, ceiling 0.67 dB. Alone; to the total of all nets they add 0.35 dB at 0.3 ns. Nearly all from WL_SDIO_CLK, 4.9 mm from the feed | **Open, not provable:** Allwinner publishes no edge. Through the air it is not calculated. The guide warns of the SDIO clock, therefore 33 Ohm at R33 |
 | 24 MHz of U1 | 100th to 103rd, 2400 to 2472 | Under 0.2 dB | Open through the air |
 | Bluetooth against Wi-Fi | Same chip, same antenna | - | The chip shares the time. **Not tested**, and no Bluetooth patch file is in the image |
 
