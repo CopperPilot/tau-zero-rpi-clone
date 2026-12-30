@@ -13,6 +13,7 @@ split_critical.py asks for board.critical, release.py for GATES. A finding that 
    value is written in this file, in rea/spec.yaml or in the pipeline.
    A part near the board edge needs a row with its own name, which is measured by the body at its largest.
    Two bodies at their largest size need the row of that pair. As drawn they keep the pipeline's own allowance, and no row answers that.
+   CS19, CS13, CD11 and CC6 have a limit of their own each for the supply via, and no row for one answers another: cap_vias.OWN.
    C12 at VCC_PG has no via. Its row is about the impedance of the ball U1.D7 (vcc_pg.peak_mohm), calculated anew from the board: pdn.py.
 2. Wrong results, each with a measurement of its own:
    - a capacitor judged by the wrong load: decap_loads.py
@@ -87,10 +88,18 @@ class Answers:
         return decap_loads.Loads(self.board, decap.values(self.pcb), decap_loads.netlist(next((self.root / "hardware").glob("tau-zero*.kicad_sch"))))
 
     @cached_property
+    def fills(self):
+        return routing.filled_zones(self.pcb)
+
+    @cached_property
+    def values(self):
+        return decap.values(self.pcb)
+
+    @cached_property
     def vias(self):
         """({(capacitor, net): mm to its via}, {capacitor: (rail, uF)}), measured as on the reference board: cap_vias.py."""
-        rows, values = cap_vias.measure(self.board, routing.filled_zones(self.pcb)), decap.values(self.pcb)
-        return rows, {ref: (net, decap.microfarads(values.get(ref, ""))) for ref, net in rows if net != "GND"}
+        rows = cap_vias.measure(self.board, self.fills)
+        return rows, {ref: (net, decap.microfarads(self.values.get(ref, ""))) for ref, net in rows if net != "GND"}
 
     @cached_property
     def vcc_pg(self):
@@ -204,6 +213,12 @@ class Answers:
             if m[1] == pdn.PG_CAP and m[2] == pdn.RAILS["VCC_PG"]["net"] and "vcc_pg.peak_mohm" in self.waived:
                 peak, wrong = self.vcc_pg
                 return None if wrong else allowed("vcc_pg.peak_mohm", peak, lambda v, most: v <= most)
+            own = cap_vias.OWN.get(m[1])
+            if own and hispeed.bare(own.net) == m[2]:
+                if own.limit not in self.waived:
+                    return None
+                mm = cap_vias.own_mm(self.board, self.fills, decap.microfarads(self.values.get(m[1], "")), m[1])
+                return None if mm is None else allowed(own.limit, mm, lambda v, most: v <= most)
             rows, parts = self.vias
             net, = [n for n in {n for r, n in rows if r == m[1]} if hispeed.bare(n) == m[2]] or [None]
             mm, name = rows.get((m[1], net)), cap_vias.limit_name(*parts.get(m[1], ("", None)), net)
