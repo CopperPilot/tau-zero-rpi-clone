@@ -747,6 +747,20 @@ The names a row in WAIVERS.md needs, and what else has to be true on the board. 
 - The 0.1 A and 0.2 A of the SoC are its whole maximum, not a published step.
 - |Z| at ball E18 alone on `h13`: 95 mOhm at 1 MHz, 37 at 10, 542 at 50. Only M18 is better at 50 MHz among the five balls of VCC_IO.
 
+## HDMI clock at its own vias: DRAFT B34, 30 Dec 2026, not applied and not supported by the reviewer
+
+| # | Limit | Old | New | Source supporting the new value | Ours, `h15b` (MD5 88a2452e) | Risk at bring-up |
+|---|---|---|---|---|---|---|
+| DRAFT B34 | HTXC_N and HTXC_P, all pieces without GND on the nearest plane, mm (`tools/test_reference.py`). **Away from the vias stays 0** | 0.60 | At most 0.30 at each exit of an own via, with at most two vias and five exits for each line: `1.50` | **None found.** The reference board (Kononenko-K H616_DDR3) has no HDMI connected. **Against it:** H616 guide 2.8 (PDF p. 18) asks for a complete reference layer and does not recommend vias on HDMI | HTXC_N **1.595**, HTXC_P 1.437. Two vias and five exits each, 0 away from the vias | Reflections and radiation of the HDMI clock. BRINGUP measures HDMI |
+
+- **Where 0.60 comes from:** commit 2dbc786, 19 Dec, for the board with more layers. Its records have 0.579 and 0.557 mm (`docs/compact-radio/checks/v239/E1-ref.json`), so it was fitted to that copper.
+- **Why it cannot be met here:** at each exit the plane is open for at least 0.075 mm of bore and 0.20 mm of hole clearance. Five exits make 1.375 mm.
+- **0.30 mm is our own setting** (`via_exit_mm` of the profile), not a source.
+- **HTXC_N does not meet the new value either:** 0.474 mm at its via (145.62, 97.77). The layout straightens it first. No figure is to be fitted to it.
+- **Not covered by this test:** the six data lines have 1.53 to 1.73 mm each.
+- **What could support the row:** the board file of another working H616 or H618 board with HDMI, measured the same way. A calculation alone does not.
+- The test is not changed and stays red.
+
 ## Accepted waivers reach the gates
 
 - **One reader:** `limits.waived()` in `tools/rescope/limits.py` reads the first table of WAIVERS.md, as before. Two places ask it: `limits.py` for values in the profile, `answers.py` for findings of the gates. `answers.py` serves `board.critical` (`check_design.py`, `split_critical.py`), `board.high_speed`, `board.ddr`, `board.decoupling`, `board.route_quality` (`release.py`, `--base`) and `ddr_limits.py`.
