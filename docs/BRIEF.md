@@ -232,3 +232,22 @@ Owner answer to the open question: yes. "Automatic power-on at plug-in" (TABLES.
 4. README: say in plain words that starting at plug-in is expected but not yet tested, and what to do if it doesn't start.
 
 Then update the matching rows in TABLES.md and CHECKLIST.md (R4.08, R4.10). This closes only the automatic power-on point. Any other open row in R4.08 or R4.10 stays open, and every other check must still pass before ordering.
+
+## Owner decisions, 30 Dec
+
+Owner answers: yes to both first-board checks, and yes to the 1.0 mm board. The goal and the rest of the brief stay as they are. Don't stop or restart running work for this. Carry these into fab/release.
+
+1. "DDR3L start" (TABLES.md section 2a) moves to R9 and doesn't block R1–R8. Add an R9 row and a BRINGUP.md step, as you proposed: measure the +1V35 rise time against the 200 ms limit, then run a memory test with 0 errors. State what to do if the rise is over 200 ms but the memory test passes.
+
+2. "AVCC off while the PMIC is off" (section 2a) moves to R9 and doesn't block R1–R8. Add an R9 row and a BRINGUP.md step, as you proposed: board off, display connected, measure AVCC. You proposed 0 V; write it as a limit in mV that a meter can check, and give its source or mark it as our own choice.
+
+   For 1 and 2, I accept that a bad result could cost one board. No further circuit change or bench test is needed for them before ordering.
+
+3. 1.0 mm board (JLC06101H-1080B): accepted, including that it bends more easily than 1.6 mm. Conditions:
+   - The README says in plain words: support the header when fitting a HAT, hold the board at the header when pulling one off, and don't bend plugged-in USB-C cables sideways.
+   - The spacer position and size are rechecked on the release board.
+   - The board file, fab files, impedance table, JLC preview and quote all say 1.0 mm.
+
+Then update the matching rows in TABLES.md and CHECKLIST.md (R4.08, R4.10, and the rows that name the thickness or stackup). These answers close only the points named here. The memory timing, the DDR exceptions and every other check still follow the normal rules before ordering.
+
+No reply needed beyond your usual status updates.
