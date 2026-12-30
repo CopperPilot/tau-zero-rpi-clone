@@ -56,6 +56,21 @@ def test_a_supply_plane_is_no_ground(net):
     assert set(found) == {"SD CMD"} and found["SD CMD"][0].mm == pytest.approx(20)
 
 
+@pytest.mark.parametrize("in2, in4, passes", [
+    ("+3V3", "GND", False), ("GND", "+3V3", True), (None, "GND", True), (None, "+3V3", False), ("GND", None, True)])
+def test_on_in3_the_zone_of_in2_decides_and_in4_only_where_there_is_none(in2, in4, passes):
+    """In2 is 0.09 mm away, In4 0.3. Planted by the reviewer: GND on In4 hid a supply on In2, and GND on In2 did not count."""
+    fills = [(on, net, FIELD, 0) for on, net in (("In1.Cu", "GND"), ("In3.Cu", "GND"), ("In2.Cu", in2), ("In4.Cu", in4)) if net]
+    assert ("SD D3" not in judge(lines(**{"SD D3": "In3.Cu"}), fills=fills)) is passes
+
+
+def test_on_in3_a_small_supply_area_on_in2_is_a_gap():
+    cut, _ = slot("SD D3", 1.2)
+    fills = [("In1.Cu", "GND", FIELD, 0), ("In3.Cu", "GND", FIELD, 0), ("In4.Cu", "GND", FIELD, 0), ("In2.Cu", "+3V3", cut, 0)]
+    gap, = judge(lines(**{"SD D3": "In3.Cu"}), fills=fills)["SD D3"]
+    assert gap.mm == pytest.approx(1.2) and gap.over == {"+3V3": pytest.approx(1.2)}
+
+
 def test_own_via_of_a_line_that_has_none_on_the_reference():
     """D0 and D1 change no layer there, so a gap may only be the exit of an own via, as long as the clock's there."""
     for name in ("SD D0", "SD D1"):
