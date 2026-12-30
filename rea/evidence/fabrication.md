@@ -1,0 +1,73 @@
+# Fabrication: stack, drills, vias in pads and copper against JLCPCB's limits
+
+**DRAFT, NOT SIGNED.** Author: the JLCPCB agent. Lines marked **h13** are filled on the final commit. Limits read again on 30 Dec 2026, 08:07, from JLCPCB's [capability page][c].
+
+## The build
+
+- **JLC06101H-1080B, 6 layers, 1.0 mm.** F.Cu / 1080 0.0764 / In1 / core 0.3 / In2 / 3313 0.0918 / In3 / core 0.3 / In4 / 1080 0.0764 / B.Cu. Outer copper 0.035, inner 0.0152 mm. Published at https://jlcpcb.com/impedance under "1.0mm".
+- These figures add up to 0.975 mm without solder mask. JLCPCB's thickness tolerance is ±10 %: 0.90 to 1.10 mm for a 1.0 mm board.
+- The owner accepted 1.0 mm. The board file, the fab files, the impedance table, the preview and the quote all have to say 1.0 mm.
+- **The options can be ordered together.** On 29 Dec the quote page took, for a draft of layout D: 1.0 mm, JLC06101H-1080B, impedance control ±10 % (±5 ohm up to 50 ohm), ENIG 1 u", vias 0.15 mm / (0.25/0.3 mm), "Epoxy Filled & Capped". The page itself added FR4 TG155 and the 4-wire Kelvin test. PCB price $204.77 for 5 boards. This is not the quote of the release board.
+
+## Limits
+
+| Item | JLCPCB, multilayer, 1 oz | Ours by design | Measured |
+|---|---|---|---|
+| Track and gap | 0.09 / 0.09 mm | 0.09 / 0.09 mm | **h13** ____________ |
+| Track width tolerance | ±20 % | | |
+| Via hole / diameter | 0.15 / 0.25 mm, 0.30 preferred | 0.15 / 0.30 mm at least | **h13** ____________ |
+| Ring of plated part holes and slots | 0.15 mm absolute minimum, 0.20 recommended | 0.20 mm | **h13** ____________ |
+| Via hole to via hole | 0.2 mm | 0.2 mm | **h13** ____________ |
+| Part hole to part hole | 0.45 mm | | **h13** ____________ |
+| Via hole to track | 0.2 mm | 0.2 mm | **h13** ____________ |
+| Inner via hole to copper | 0.2 mm | 0.2 mm | **h13** ____________ |
+| Inner part hole to copper | 0.3 mm | | **h13** ____________ |
+| Part hole to track | 0.28 mm, 0.35 recommended | | **h13** ____________ |
+| Ball land to track | 0.1 mm, 0.09 at least on multilayer | 0.1 mm (`process_checks.py`) | **h13** ____________ |
+| SMD land to land, different nets | 0.15 mm | | **h13** ____________ |
+| Same-net track spacing | 0.25 mm | see `same_net.py` | **h13** ____________ |
+| Mask bridge | 0.10 mm, green | | **h13** ____________ |
+| Mask opening to a neighbouring track | 0.09 mm | | **h13** ____________ |
+| Plated slot width | 0.35 mm | | **h13** ____________ |
+| Hole position, hole size | ±0.075 mm, +0.13 / -0.08 mm | | |
+| Routed outline | ±0.2 mm, ±0.1 mm "Precision" | | |
+
+An empty cell under "ours" means that this file has not checked for a rule of our own.
+
+## Vias in pads
+
+- JLCPCB fills with epoxy and plates over. By its page this is the default from 6 layers up, for vias of 0.15 to 0.55 mm, and vias may stand in BGA pads.
+- 0.15 mm through 1.0 mm is an aspect ratio of 6.7 to 1.
+- **h13** Every via that touches a land, from `board.via_lands` and `process_checks.py`: ____________
+
+## Edges
+
+- The outline is routed, not V-cut: copper stands 0.30 mm from all four edges, JLCPCB asks 0.2 mm to a routed edge and 0.4 mm to the centre of a V-cut. The PCB remark asks for it, see [assembly.md](assembly.md). JLCPCB has not confirmed it.
+- **h13** Least distance from copper to the edge: ____________
+
+## Rehearsal on h12b (not the board to be ordered)
+
+30 Dec 2026, board MD5 1b384b66:
+
+- 829 vias: 607 of 0.15/0.30, 60 of 0.15/0.35, 55 of 0.20/0.40, 1 of 0.20/0.45, 106 of 0.25/0.45 mm. Narrowest track 0.09 mm.
+- `process_checks.py`: PASS. Least slot ring 0.20 mm, no drill across a land's edge, no ball land nearer to a track than allowed.
+- `ball_vias.py`: PASS. No via in a ball land of U1 or UD1; least gap from a bore to a ball land 0.101 mm, 0.1 needed (UD1.P1).
+
+## JLCDFM
+
+- No run on this board yet. The one of [28 Dec](../../docs/fab/jlc-check-2026-12-28/README.md) was layout M, unfinished, and 1.6 mm thick. Its counts say nothing about the release board.
+- It showed how to read the tool: at most 50 results per layer and check, and presets stricter than the capability page. It also takes vias in small SMD pads for part holes with thin rings. Each finding needs its own answer.
+- **h13** Run on the release archive, PCB and SMT, with date, counts and an answer for each category: ____________
+
+## To fill in
+
+- **h13** Commit, SHA-256 of the board and of the Gerber zip: ____________
+- **h13** Drill map: every plated drill from F.Cu to B.Cu, no blind, buried or laser drill, NPTH unplated: ____________
+- **h13** `process_checks.py`, `ball_vias.py`, `same_net.py`, `board.jlc_6l`: ____________
+- **h13** Quote page of the release board: thickness, stack, via option, "Confirm Production file": ____________
+
+## What this does not show
+
+JLCPCB's limits are what it sells, not a yield. Nobody at JLCPCB has looked at the board yet: CAM review, the impedance table and the panel come with the order.
+
+[c]: https://jlcpcb.com/capabilities/pcb-capabilities

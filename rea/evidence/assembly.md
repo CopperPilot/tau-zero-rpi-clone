@@ -1,0 +1,69 @@
+# Assembly: gaps, polarity, preview, solderability, edges and rails
+
+**DRAFT, NOT SIGNED.** Author: the JLCPCB agent. Lines marked **h13** are filled on the final commit. JLCPCB's pages were read on 29 and 30 Dec 2026, without a cart, an order or a message.
+
+## Rotations
+
+- The rule is `tools/jlc_angles.py`; the evidence per part is in [jlc-orientation.md](../../docs/fab/jlc-orientation.md). It was read from JLCPCB's assembly preview of 29 Dec, one draft board each of layouts M and D, and compared with the pads of JLCPCB's library footprints.
+- ANT1 (C50311081) needs half a turn more. Seen in the preview of layout D on 30 Dec: pin 1 mark on our pad 1 at the feed.
+- **Not proven by a picture:** DP40, HDMI1, ED20 to ED27 and TF1 show no pin 1 mark in the preview. Their angle comes from laying our pads on JLCPCB's library footprint: a calculation. ED20 to ED27 are bidirectional.
+- **Not proven by a picture:** ED11 and ED12 (C117562), a quarter turn more by geometry only. Look at them in the next preview.
+- **TF1:** the angle holds for C114218 only. JLCPCB's library had no footprint for the fallbacks C49260564 and C597971. That C49260564 takes the same angle is an inference from Hirose's tape drawing. If it is fitted, JLCPCB's production file has to settle it.
+- JLCPCB's own terms put this check on us: "For SMD parts, please check the placement and polarity in 2D production file. For through-hole parts, please check the placement in 3D production file" ([terms][t], Notes on DFM no. 6). So "Confirm Production file" is set to Yes.
+
+## Distances that JLCPCB publishes
+
+| What | JLCPCB's words or value | Source | Ours |
+|---|---|---|---|
+| Body to board edge | "The distance between the body of the components and the edge of the board must be equal or greater than 2.5mm" | [terms][t], Notes on DFM no. 3 | **Not met.** The connectors overhang by design, and other parts are nearer than 2.5 mm. No exception for connectors is written there |
+| Part to edge, blog | "at least 0.5 mm (ideally 1.0–3.0 mm) away from the board edge and depanelization tabs" | [board outline](https://jlcpcb.com/blog/pcb-board-outline) | CW29 on h12b: body 0.635 mm, land 0.40 mm from the edge. Our own rule is 1.0 mm; row B21 is a draft |
+| Part to a mouse-bite tab, blog | "1.5mm keep-out distance between the tab edge and the nearest component or solder pad" | [mouse bites](https://jlcpcb.com/blog/pcb-mouse-bites) | JLCPCB places the tabs, so this is open until its panel drawing |
+| Chip to chip | 0201 and 0402: 0.15 mm; 0603 and 0805: 0.18 mm | [SMD spacing][s], "recommended minimum" | **h13** ____________ |
+| Chip to QFN, chip to BGA | 1.0 mm | [SMD spacing][s] | **h13** ____________ |
+| BGA to BGA | 2.0 mm | [SMD spacing][s] | **h13** U1 to UD1: ____________ |
+| Any two bodies, blog | "minimum of 0.3 mm between adjacent component bodies" | [layout guide](https://jlcpcb.com/blog/pcb-layout-process-guide-2026-mastering-pcb-design) | DP40 to UW1: 0.14 mm on h12b |
+| SMD to hand-soldered through-hole part | nothing found | | R6 and R4 beside DP40: **h13** ____________ |
+| Placement accuracy for a module of 12 x 12 mm | no commitment found. Blogs speak of "±25 μm" for machines in general | [methods](https://jlcpcb.com/blog/pcb-assembly-methods-soldering) | not usable as a limit |
+
+The blog figures are advice, not terms of the order.
+
+## DP40
+
+- **Soldering:** JLCPCB's part page for C50980 says "Assembly Type: Wave Soldering". Its [FAQ](https://jlcpcb.com/help/article/pcb-assembly-faqs) says that parts so marked "will be assembled manually". The draft quote of 29 Dec billed 200 joints by hand (5 boards x 40), $3.30, plus $3.61 labour and a $16.54 fixture. This shows the price class, not the method: the [capability page](https://jlcpcb.com/capabilities/pcb-assembly-capabilities) says "THT components are assembled using wave soldering".
+- If a wave or a selective nozzle is used after all, JLCPCB's blogs ask 2.5 mm ([wave](https://jlcpcb.com/blog/mixed-technology-pcb-assembly-combining-smt-and-tht)) or 5 mm ([selective](https://jlcpcb.com/blog/selective-soldering)) to SMD parts. The board does not have that.
+- **Body beside UW1:** C50980's drawing gives 5.0 ±0.1 mm. With the 0.14 mm gap, UW1's body tolerance of 0.05 and JLCPCB's hole position of 0.075 mm, the worst corner is -0.035 mm, before any placement error of UW1. The play of the header in its 1.1 mm holes is about 0.10 mm (pin 0.64 mm square, nominal) and is not in that sum.
+- **No better header in stock** (30 Dec, 07:41 to 08:06). Every 2x20 whose drawing was read is 5.0 mm nominal or wider, ±0.1 at best. The narrowest is Amphenol 67996, 4.83 ±0.13 mm: its 2x20 (C38148450) has stock 0, only the 2x10 (C464650) is there. Not read: the drawings of C5364405 (Wurth) and C18078221.
+- **h13** Gap DP40 to UW1, and how the open point was closed: ____________
+
+## Rails and tabs
+
+- JLCPCB adds rails: "5 mm process rails on two sides" ([after-sales FAQ](https://jlcpcb.com/help/article/common-pcba-after-sales-issues-and-faq)). Below 70 x 70 mm it chooses the method itself ([terms][t] no. 14). The quote page enlarged the 65 x 30 mm board to 75 x 70 mm.
+- V-cut does not suit this board: copper stands 0.30 mm from all four edges, JLCPCB asks 0.4 mm to the centre of a V-cut and 0.2 mm to a routed edge.
+- Connectors overhang by 1.4 mm. JLCPCB's [panel guide](https://jlcpcb.com/blog/technical-guidance-v-cut-panelization-standards) asks for slots in the rail for such parts.
+- Delivery Format stays "Single PCB". PCB Remark, 177 of 200 characters, tried on the quote page without a change in price:
+
+> Route all four board edges, no V-cut: copper is 0.3 mm from the edge. USB-C, HDMI and FPC J1 overhang 1.4 mm: slot the rails there. Use mouse-bite tabs away from the connectors.
+
+- JLCPCB has not answered or confirmed any of this. Its panel drawing comes with the order.
+
+## Solderability
+
+- JLCPCB's mask: opening 1:1 with the pad, bridge at least 0.10 mm at 1 oz in green ([capabilities](https://jlcpcb.com/capabilities/pcb-capabilities)).
+- CW29 (0201) keeps our general land, gap 0.18, length 1.10, width 0.40 mm. Murata's reflow land is 0.30 / 0.90 / 0.25 to 0.30, JLCPCB's library land 0.18 / 0.92 / 0.32.
+- Paste release and voiding were not calculated.
+
+## To fill in
+
+- **h13** Commit and SHA-256 of the board: ____________
+- **h13** `tools/rescope/assembly.py`, and every pair under JLCPCB's table with its row: ____________
+- **h13** Parts nearer than 1.0 mm to the edge, body and land: ____________
+- **h13** Narrowest mask bridge: ____________
+- **h13** Preview pictures of both faces, and the 46 parts with a direction in `rea/reviews/02.06.md`: ____________
+- **h13** Pin 1 of ED11, ED12, ANT1 and TF1 in the preview: ____________
+
+## What this does not show
+
+The preview shows JLCPCB's drawing of a part at our angle. It does not show how the part lies in its reel. Only the production file and the first board do.
+
+[t]: https://jlcpcb.com/help/article/terms-and-conditions-of-jlcpcb-assembly-service
+[s]: https://jlcpcb.com/help/article/minimum-spacing-for-smd-components
