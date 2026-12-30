@@ -52,7 +52,7 @@ JLCPCB adds rails for the assembly, by V-cut for a board of regular shape ([sour
 
 1. Write this into **PCB Remark** (Advanced Options, at most 200 characters):
 
-   > Route all four board edges, no V-cut: copper is 0.3 mm from edge. USB-C, HDMI and FPC J1 overhang 1.4 mm: slot rails there. Mouse-bite tabs 1.5 mm from any part, none at antenna. Keep mask 1:1.
+   > Route all four board edges, no V-cut: copper is 0.3 mm from edge. USB-C, HDMI and FPC J1 overhang 1.4 mm: slot rails there. Use mouse-bite tabs away from connectors and antenna. Keep mask 1:1.
 
    And this into the remark for the **assembly**, at most 500 characters. The assembly options appear only after the Gerber upload: open **Advanced Options** under PCB Assembly, set **Other requirements: Yes**, write the text into the window and save it there. JLCPCB says "Quote after review", so it can add to the price later.
 
@@ -69,11 +69,13 @@ JLCPCB adds rails for the assembly, by V-cut for a board of regular shape ([sour
 4. Choose **Confirm Production file: Yes**. The remarks are only requests. Before you release the production, look at the rails on all four edges: USB and HDMI, J1, TF1, header. **Refuse the file if you see:**
    - a V-cut line on any of the four edges
    - a rail that is not open in front of the USB-C sockets, HDMI or J1, which all stand over the edge
-   - a tab within 1.5 mm of any part or pad, or at the antenna (top edge, between the second USB-C socket and HDMI). The places that are free are in [edge-rails.md](docs/fab/edge-rails.md)
+   - a tab at the antenna (top edge, between the second USB-C socket and HDMI), at a connector, or on a part or its land
    - openings in the solder mask at U1 or UD1 that are larger than the lands. JLCPCB asks for 0.09 mm from an opening to the next track, and the nearest copper is at 0.10 mm. It publishes no promise to leave 1:1 openings alone
 5. Choose **Confirm Parts Placement: Yes**. After the order, JLCPCB's engineers check the placement and send a message when their picture is ready, under Order History, DFM Analysis. **Look at it yourself and answer within 72 hours. Without an answer JLCPCB confirms the order automatically and builds it.** The 72 hours were read in the help text on the quote page on 30 Dec; no picture was saved. Its help text names a choice "Do not confirm automatically"; we did not see it on the quote page. If it appears, take it. **Do not confirm if you see:**
    - TF1, the microSD socket, in any other position than this: contacts towards the inside of the board, pin 1 at the silkscreen dot, card opening towards the nearest short board edge. The preview before the order shows no body for its part number C49260564, so this picture is the first proof of its angle ([why](docs/fab/jlc-orientation.md#tf1-with-c49260564-inferred-not-shown-by-jlcpcb))
    - the stripe of CP26 not over pad 1 (+5V)
+
+   **Ask JLCPCB before you release if** a tab comes nearer than 1.5 mm to a part or land. That distance is advice from its [blog](https://jlcpcb.com/blog/pcb-mouse-bites), no term of the order, and our board leaves room for it in very few places: [edge-rails.md](docs/fab/edge-rails.md).
 
    If JLCPCB refuses a part near the edge, do not release: the board has to be looked at again.
 5. **Rails on delivery: decide before you order.** JLCPCB delivers assembled boards with the rails still attached. It removes them only if you ask for it with the order, for a fee ([edge rails](https://jlcpcb.com/help/article/how-to-add-edge-rails-fiducials-for-pcb-assembly-order)). Otherwise you break the tabs off yourself, and that bends the board beside the parts near the edge. The field on the order page and the price are not read yet.

@@ -6,14 +6,14 @@ Written by `tools/rescope/edge_rails.py --write`, do not edit. Board md5 f20de9a
 
 ## Places for the tabs
 
-**For whoever checks the production file.** JLCPCB chooses where the tabs go. A tab of 3 mm in these places keeps 1.5 mm to every body and land, as its article on mouse bites advises, and to the clear area of the antenna, which is our choice. In mm, seen from the front with the USB and HDMI edge at the top: along the top and the bottom from the left corner, along the sides from the top corner. The corners are rounded, a tab needs a straight piece of the edge.
+**For whoever checks the production file.** JLCPCB chooses where the tabs go. A tab of 3 mm in these places keeps 1.5 mm to every body and land, as its article on mouse bites advises, and to the clear area of the antenna, which is our choice. In mm, seen from the front with the USB and HDMI edge at the top: along the top and the bottom from the left corner, along the sides from the top corner. The rounded corners are left out. **The 1.5 mm are advice, no term of the order, and with so few places JLCPCB may not manage it. A tab elsewhere is a point to ask about. Refuse it only at the antenna, at a connector or on a part or land (README, order list).**
 
 | Edge | Free from - to |
 |---|---|
-| top | 0 - 4.9, 54.8 - 65 |
-| bottom | 0 - 5.6, 59.4 - 65 |
-| left | 0 - 5, 25 - 30 |
-| right | 0 - 7.2, 24.9 - 30 |
+| top | 54.8 - 62 |
+| bottom | none |
+| left | none |
+| right | 3 - 7.2, 11.6 - 20.9 |
 
 ## Parts with the body nearer than 2.5 mm to the edge: 24
 
@@ -33,7 +33,7 @@ Body at the maker's largest size where it is on record. Minus: it stands over th
 | R44 | back | top | 2.43 | 2.40 |  |
 | DP40 | front | bottom | 0.96 | 1.34 |  |
 | J1 | front | left | -1.76 | 0.30 | stands over the edge by design |
-| TF1 | front | right | -0.19 | 0.31 | the card goes in over the edge |
+| TF1 | front | right | 0.31 | 0.31 | the card goes in over the edge; no body on record, its lands count |
 | RH4 | front | right | 1.56 | 1.53 |  |
 | CH2 | front | right | 2.18 | 2.20 |  |
 | TYPEC1 | front | top | -1.39 | 0.31 | stands over the edge by design |

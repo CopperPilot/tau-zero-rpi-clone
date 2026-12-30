@@ -22,7 +22,7 @@ def bad(*parts, readme=README, remark=mc.ORDER_REMARK):
 
 
 def test_the_order_asks_for_routed_edges_rails_and_free_tabs():
-    assert er.ordered(README, mc.ORDER_REMARK) and len(mc.ORDER_REMARK) <= 200 and "Mouse-bite tabs 1.5 mm from any part, none at antenna." in mc.ORDER_REMARK
+    assert er.ordered(README, mc.ORDER_REMARK) and len(mc.ORDER_REMARK) <= 200 and "Use mouse-bite tabs away from connectors and antenna." in mc.ORDER_REMARK
     for words in er.REMARK:
         assert not er.ordered(README.replace(words, ""), mc.ORDER_REMARK.replace(words, ""))
     for words in er.README:
@@ -60,6 +60,21 @@ def test_the_places_for_a_tab():
     left, right = found["top"]
     assert left[0] == 0 and right[1] == 65 and 28.7 < left[1] < 28.9 and 36.1 < right[0] < 36.3 and found["bottom"] == [(0, 65)]     # 1.5 mm along the slant
     assert er.tabs(BOARD, [part("ANT1", 29, .3, 30, .8)])["top"][0][1] <= 29 - er.TAB_CLEAR
+
+
+def test_a_tab_needs_a_straight_piece_of_the_edge():
+    """Found by the reviewer: the corners of the board are rounded, and the first table offered them."""
+    board = box(0, 0, 65, 30).buffer(-3).buffer(3)
+    found = er.tabs(board, [])
+    assert found == {"top": [(3, 62)], "bottom": [(3, 62)], "left": [(3, 27)], "right": [(3, 27)]}
+    near = er.tabs(board, [part("U1", 7.4, .5, 60, 5)])["top"]                # 2.9 mm of straight edge are left before it, none after it
+    assert near == []
+    assert er.tabs(board, [part("U1", 7.6, .5, 60, 5)])["top"] == [(3, pytest.approx(6.1, abs=.11))]
+
+
+def test_a_connector_without_a_body_is_an_error():
+    """Its lands alone would leave its opening free for a tab, as TF1's did when its code changed before the board."""
+    assert "TF1" in er.unknown(["R1", "TF1"])[0] and not er.unknown(["R1", "U6"])
 
 
 def test_no_tab_at_the_clear_area_of_the_antenna():

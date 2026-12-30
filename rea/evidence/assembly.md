@@ -17,7 +17,7 @@
 |---|---|---|---|
 | Body to board edge | "The distance between the body of the components and the edge of the board must be equal or greater than 2.5mm" | [terms][t], Notes on DFM no. 3 | **Not met** by the parts in [edge-rails.md](../../docs/fab/edge-rails.md). Rails probably answer it; JLCPCB has not confirmed it (owner question 16). No exception is written there |
 | Part to edge, blog | "at least 0.5 mm (ideally 1.0–3.0 mm) away from the board edge and depanelization tabs" | [board outline](https://jlcpcb.com/blog/pcb-board-outline) | Our own rule is 0.5 mm for body and land at a routed edge (`edge_rails.py`). **ANT1 is under it:** body 0.30, land 0.40 mm. CW29 on h14: body 0.73, land 0.50 |
-| Part to a mouse-bite tab, blog | "1.5mm keep-out distance between the tab edge and the nearest component or solder pad" | [mouse bites](https://jlcpcb.com/blog/pcb-mouse-bites) | JLCPCB places the tabs, so this is open until its production file. Free places: [edge-rails.md](../../docs/fab/edge-rails.md) |
+| Part to a mouse-bite tab, blog | "1.5mm keep-out distance between the tab edge and the nearest component or solder pad" | [mouse bites](https://jlcpcb.com/blog/pcb-mouse-bites) | Advice, no term of the order. JLCPCB places the tabs. A 3 mm tab finds this room in very few places: [edge-rails.md](../../docs/fab/edge-rails.md). Asked in owner question 16 |
 | Part to a routed tab, blog | "1.0mm from V-scores and 0.5mm from tab routes" | [panelization](https://jlcpcb.com/blog/pcb-panelization) | **Open for ANT1**, land 0.40 mm. The remark asks for no tab at the antenna; JLCPCB has not confirmed it |
 | Chip to chip | 0201 and 0402: 0.15 mm; 0603 and 0805: 0.18 mm | [SMD spacing][s], "recommended minimum" | **h13** ____________ |
 | Chip to QFN, chip to BGA | 1.0 mm | [SMD spacing][s] | **h13** ____________ |
@@ -45,9 +45,9 @@ The blog figures are advice, not terms of the order.
 - JLCPCB adds rails: "5 mm process rails on two sides" ([after-sales FAQ](https://jlcpcb.com/help/article/common-pcba-after-sales-issues-and-faq)). Below 70 x 70 mm it chooses the method itself ([terms][t] no. 14). The quote page enlarged the 65 x 30 mm board to 75 x 70 mm.
 - V-cut does not suit this board: copper stands 0.30 mm from all four edges, JLCPCB asks 0.4 mm to the centre of a V-cut and 0.2 mm to a routed edge.
 - Connectors overhang by 1.4 mm. JLCPCB's [panel guide](https://jlcpcb.com/blog/technical-guidance-v-cut-panelization-standards) asks for slots in the rail for such parts.
-- Delivery Format stays "Single PCB". PCB Remark, 193 of 200 characters. Not tried in this form. The one before it, 192 characters, fitted on a blank quote on 30 Dec, 09:28, and did not change the price.
+- Delivery Format stays "Single PCB". PCB Remark, 192 of 200 characters. Tried on a blank quote on 30 Dec, 09:28: the field holds all of it and the price does not change.
 
-> Route all four board edges, no V-cut: copper is 0.3 mm from edge. USB-C, HDMI and FPC J1 overhang 1.4 mm: slot rails there. Mouse-bite tabs 1.5 mm from any part, none at antenna. Keep mask 1:1.
+> Route all four board edges, no V-cut: copper is 0.3 mm from edge. USB-C, HDMI and FPC J1 overhang 1.4 mm: slot rails there. Use mouse-bite tabs away from connectors and antenna. Keep mask 1:1.
 
 - "Keep mask 1:1" has nothing to do with the rails: see the mask openings in [fabrication.md](fabrication.md).
 - **Delivery:** "By default, assembled PCBs will be delivered with edge rails attached." Removal on request with the order, for a fee ([edge rails](https://jlcpcb.com/help/article/how-to-add-edge-rails-fiducials-for-pcb-assembly-order)). The owner chooses; field and price are not read yet.

@@ -10,7 +10,7 @@
    They name no exception. Rails probably answer it ("Edge rails are added to increase the distance between components and the board edge",
    https://jlcpcb.com/help/article/how-to-add-edge-rails-fiducials-for-pcb-assembly-order), but that is an inference: JLCPCB has not confirmed it.
    So this stays an error until the owner has decided (owner question 16). Point 1 says nothing about it.
-3. Tabs: "maintain a 1.5mm keep-out distance between the tab edge and the nearest component or solder pad", https://jlcpcb.com/blog/pcb-mouse-bites
+3. Tabs, advice and no term of the order: "maintain a 1.5mm keep-out distance between the tab edge and the nearest component or solder pad", https://jlcpcb.com/blog/pcb-mouse-bites
 
 --write puts the parts under 2.5 mm and the places for tabs into docs/fab/edge-rails.md.
 """
@@ -37,8 +37,8 @@ PAGE = ROOT / "docs/fab/edge-rails.md"
 TERMS, OWN, TAB_CLEAR = 2.5, .5, 1.5
 TAB = 3.                    # mm, the narrower of the two tabs in the article on mouse bites
 EPS = 1e-6
-REMARK = ("Route all four board edges", "no V-cut", "slot rails", "Mouse-bite tabs 1.5 mm from any part, none at antenna")
-README = ("Confirm Production file: Yes", "a V-cut line on any of the four edges", "a tab within 1.5 mm of any part or pad", "docs/fab/edge-rails.md")
+REMARK = ("Route all four board edges", "no V-cut", "slot rails", "Use mouse-bite tabs away from connectors and antenna")
+README = ("Confirm Production file: Yes", "a V-cut line on any of the four edges", "a tab at the antenna", "docs/fab/edge-rails.md")
 OVERHANG = {ref: "stands over the edge by design" for ref in ("TYPEC1", "TYPEC2", "HDMI1", "J1")}
 OVERHANG["TF1"] = "the card goes in over the edge"
 
@@ -91,10 +91,16 @@ def antenna_area(x, y, rot):
     return translate(rotate(box(*window), -rot, origin=(0, 0)), x, y)
 
 
+def unknown(without):
+    return [f"{ref} has no body on record: the places for tabs beside it are not known" for ref in without if ref in OVERHANG or ref in ("ANT1", "DP40")]
+
+
 def tabs(outline, parts, antenna=None, step=.1):
-    """{edge: [(from, to)]} in mm from the top left corner, where a tab of 3 mm keeps 1.5 mm to every body and land and to the clear area of the antenna."""
+    """{edge: [(from, to)]} in mm from the top left corner, where a tab of 3 mm lies on a straight piece of the edge and keeps 1.5 mm to every body
+    and land and to the clear area of the antenna."""
     x0, y0, x1, y1 = outline.bounds
     copper = unary_union([g for p in parts for g in (p.body, p.land)] + [antenna] * bool(antenna))
+    straight = outline.boundary.buffer(1e-3)
     edges = dict(top=(x1 - x0, lambda a, b: ((x0 + a, y0), (x0 + b, y0))), bottom=(x1 - x0, lambda a, b: ((x0 + a, y1), (x0 + b, y1))),
                  left=(y1 - y0, lambda a, b: ((x0, y0 + a), (x0, y0 + b))), right=(y1 - y0, lambda a, b: ((x1, y0 + a), (x1, y0 + b))))
     found = {}
@@ -102,7 +108,7 @@ def tabs(outline, parts, antenna=None, step=.1):
         runs = []
         for i in range(round((length - TAB) / step) + 1):
             a = i * step
-            if not copper.is_empty and LineString(line(a, a + TAB)).distance(copper) < TAB_CLEAR:
+            if not straight.covers(LineString(line(a, a + TAB))) or not copper.is_empty and LineString(line(a, a + TAB)).distance(copper) < TAB_CLEAR:
                 continue
             if runs and a - runs[-1][1] < 1.5 * step:
                 runs[-1][1] = a
@@ -146,7 +152,8 @@ def page(outline, found, without, md5, antenna=None):
              "## Places for the tabs", "",
              "**For whoever checks the production file.** JLCPCB chooses where the tabs go. A tab of 3 mm in these places keeps 1.5 mm to every body and land, as its article on mouse bites advises, and to the clear area of the antenna, which is our choice. "
              "In mm, seen from the front with the USB and HDMI edge at the top: along the top and the bottom from the left corner, along the sides from the top corner. "
-             "The corners are rounded, a tab needs a straight piece of the edge.", "", "| Edge | Free from - to |", "|---|---|"]
+             "The rounded corners are left out. **The 1.5 mm are advice, no term of the order, and with so few places JLCPCB may not manage it. A tab elsewhere is a point to ask about. "
+             "Refuse it only at the antenna, at a connector or on a part or land (README, order list).**", "", "| Edge | Free from - to |", "|---|---|"]
     lines += [f"| {name} | {', '.join(f'{a:g} - {b:g}' for a, b in runs) or 'none'} |" for name, runs in tabs(outline, found, antenna).items()]
     lines += ["", f"## Parts with the body nearer than {TERMS} mm to the edge: {len(rows)}", "",
               f"Body at the maker's largest size where it is on record. Minus: it stands over the edge. Our own rule at a routed edge is {OWN} mm for body and land.", "",
@@ -165,7 +172,7 @@ def main():
     cli.add_argument("--write", action="store_true")
     args = cli.parse_args()
     outline, found, without, antenna = parts(args.pcb)
-    bad = problems(outline, found, (ROOT / "README.md").read_text())
+    bad = problems(outline, found, (ROOT / "README.md").read_text()) + unknown(without)
     text = page(outline, found, without, hashlib.md5(args.pcb.read_bytes()).hexdigest(), antenna)
     if args.write:
         PAGE.write_text(text)

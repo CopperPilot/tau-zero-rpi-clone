@@ -8,7 +8,7 @@ For information: a standard Raspberry Pi Zero case does not fit, on either layou
 The HDMI opening is 5.10 mm off, the USB openings are made for micro USB, and
 both layouts have parts on the back, where the Pi Zero has none. The rows named Case give the numbers.
 
-**For the PCB remark field of the order:** Route all four board edges, no V-cut: copper is 0.3 mm from edge. USB-C, HDMI and FPC J1 overhang 1.4 mm: slot rails there. Mouse-bite tabs 1.5 mm from any part, none at antenna. Keep mask 1:1.
+**For the PCB remark field of the order:** Route all four board edges, no V-cut: copper is 0.3 mm from edge. USB-C, HDMI and FPC J1 overhang 1.4 mm: slot rails there. Use mouse-bite tabs away from connectors and antenna. Keep mask 1:1.
 
 **Screws: put an insulating washer (nylon) under every head and nut at all four holes, on both faces, or use plastic screws.** Tracks or vias can lie under a head with only solder mask between. Which holes and nets changes with every layout: see the rows "other copper than GND under the head".
 
