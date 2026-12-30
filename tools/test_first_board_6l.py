@@ -12,7 +12,8 @@ TABLES, BRINGUP, CHECKLIST, README, WAIVERS = ((ROOT / p).read_text() for p in (
 MOVED = {"2": "11.2", "3": "11.3", "6a": "11.4", "8": "11.5", "8a": "11.6", "9": "11.7", "11": "11.8", "12": "11.9", "15": "11.10", "16": "11.11",
          "19": "11.2", "20": "11.11", "21": "11.13", "22": "11.18"}
 ACCEPTED = {"6": "2.8 V", "13": "not required", "18": "README"}      # decisions 3, 4 and 5 of 29 Dec
-STEPS = {**MOVED, "U8 spikes": "11.1", "DDR_VREF": "11.14", "3.3 V at the header": "11.15", "SDIO pull-ups": "11.16", "poweroff": "11.17"}
+STEPS = {**MOVED, "U8 spikes": "11.1", "DDR_VREF": "11.14", "3.3 V at the header": "11.15", "SDIO pull-ups": "11.16", "poweroff": "11.17",
+         "AVCC off": "11.19", "+3V3 rise": "11.20", "LPO jitter": "11.21", "USB": "11.22", "ripple": "11.23", "DDR3L start": "11.24"}
 MARK = "**R9, first board**"
 NUMBER = r"\d+(\.\d+)? ?(V|mV|A|ppm|C|dB|ms|kOhm|errors|plug-ins)\b|\d ?%"
 

@@ -537,6 +537,64 @@ TABLES section 8 row 22. Boards with the same circuit start by themselves, but t
 - **Stop:** the touch does not start it either. Then this is not the start source: pull the plug and check +5V at U2, the solder of U2 and a short on each rail (section 1).
 - **Source:** X p15, p16, p20, TABLES.md 2a. 20 plug-ins and the 10 s are our choice, as in 11.2.
 
+### 11.19 AVCC while the PMIC is off
+
+TABLES section 2a, row "AVCC off while the PMIC is off". A running display can push current through U1 into +1V8. Above 0.4 V there, U10 may switch AVCC on while the other rails of U1 are off.
+- **Instrument:** two multimeters or an oscilloscope, on TP5 (+1V8) and C57.1 (+1V8_AVCC). HDMI cable and a display that shows a picture from another source, better two of different makers.
+- **Method:** after 11.17. `poweroff`, plug stays in, VCC_IO (TP4) at 0 V. Read both 10 s later: first with nothing on HDMI, then with each display plugged in and running, 1 minute each.
+- **Pass:** +1V8 at most **0.40 V** and AVCC at most **0.10 V** in every case.
+- **Stop:** over either limit. Pull the HDMI cable at once. README then says "pull the HDMI cable before `poweroff`, and the plug after it", and no more boards are ordered before the owner has decided: the cure is a change of the schematic.
+- **Source:** V p6 (EN of U10 at most 0.4 V), H p55 (AVCC in the first group). 0.10 V, 10 s and 1 minute are our choice.
+
+### 11.20 Rise of +3V3 at the radio
+
+The radio wants VBAT and VDDIO to rise in 40 us or more. The sheet of U3 gives 1.2 ms, but only as a typical value.
+- **Instrument:** oscilloscope, 10x probe with ground spring on TP3 (+3V3), 200 us and 5 ms windows.
+- **Method:** plug-in, 10 s without power between two. 20 times. Measure from 10 to 90 % of the end value.
+- **Pass:** at least **0.040 ms** in 20 of 20, one smooth rise.
+- **Finding, not a failure:** outside 0.3 to 3 ms, which `rea/critical.json` assumes for the supply of Y3. Then calculate `tcxo-rc` again.
+- **Stop:** faster than 0.040 ms. No order of more boards, the owner decides: U3 has no pin that sets the soft start, so the cure is a change of the schematic.
+- **Source:** C p83 ("should not rise faster than 40 us"), B p4 (1.2 ms typical). 20 plug-ins are our choice.
+
+### 11.21 Jitter of the 32.768 kHz clock
+
+The sheet of Y3 gives no jitter. The two sheets of the radio ask for different things, so both are checked.
+- **Instrument:** oscilloscope with at least 1 GHz sampling of 1 s in one record or a time interval analyser, trigger noise under 0.2 ns. Probe of at most 1 pF at UW1.24, ground spring.
+- **Method:** Wi-Fi traffic on. Take the time of each rising edge over 1 s, five times. (a) Largest deviation of one period from the mean. (b) Frequency of each period, less the mean, filtered to 300 Hz to 15 kHz, rms.
+- **Pass:** (a) under **1 %** of the period (10 000 ppm, 305 ns). (b) under 1 Hz, which is 30 ppm or 0.9 ns of one period.
+- **Finding, not a failure:** (a) passes and (b) does not, or the instrument is not good enough for (b). Write both down with the result of section 6.
+- **Stop:** (a) fails. Look at the edge at UW1.24 and at the supply of Y3 first. The cure is another oscillator on the same land.
+- **Source:** C table 4 (under 10 000 ppm), A p15 (under 1 Hz, 300 Hz to 15 kHz). How AMPAK measures it is not published, so (b) is our reading.
+
+### 11.22 USB at high speed
+
+TABLES section 9 calculates 136 to 138 mV at the SoC in the worst case, the USB standard recommends 150 mV. The eye at a ball of U1 cannot be measured. So the test is the error count.
+- **Instrument:** a USB 3 stick or SSD that runs at 480 Mbit/s, a 2 m cable and a 0.5 m cable, a breakout for J1, a PC. A file of 10 GB with random content and its SHA-256.
+- **Method:** Linux, all loads. USB1 (TYPEC2) in both plug directions, USB3 (J1 pins 3, 4), USB2 (J1 pins 5, 6): write the file, drop the cache, read it back, compare. USB0 (TYPEC1): the SD card through `ums 0 mmc 0`, the same from the PC. Each with both cables. `lsusb -t` must show 480M, then `dmesg`.
+- **Pass:** 480M on all four ports, equal SHA-256, and **0 errors**: no `reset high-speed`, no `device descriptor read`, no `error -71` and no fall to 12M.
+- **Finding, not a failure:** errors with the 2 m cable alone. Then README names the longest cable that works.
+- **Stop:** errors with the 0.5 m cable. The port is not promised at 480 Mbit/s, no order of more boards, the owner decides.
+- **Source:** USB 2.0 section 7.1.2.2 (template 6, 150 mV, a recommendation). File size, cables and count are our choice; 10 GB show an error rate down to about 1 in 10^11 bits.
+
+### 11.23 Ripple of the SoC supplies
+
+TABLES section 9: the capacitors do not cover the whole maximum of VDD_CPU, VCC_IO, +1V8 and AVCC as one step.
+- **Instrument:** oscilloscope at 20 MHz bandwidth, 10x probe with ground spring or a power-rail probe, at the capacitor of each rail next to U1. DC coupled for the lowest value, AC coupled for the ripple.
+- **Method:** all loads for 10 minutes, then the load step of 11.12 (100 times), highest and lowest value held. Rails: VDD_CPU (C53), VCC_IO, +1V8, +1V8_AVCC (C57), +1V35 (CP15), +3V3 at UW1 with radio and SD card starting. VDD_SYS is 11.12.
+- **Pass:** peak to peak at most **90 mV** on VDD_CPU, **30 mV** on +1V8 and +1V8_AVCC, **125 mV** on VCC_IO, +1V35 and +3V3, and every rail inside its row of section 1 all the time. VDD_CPU 0.81 to 1.10 V, +1V35 1.283 to 1.45 V.
+- **Stop:** over a limit. Lower the CPU clock in the device tree and repeat. A lower clock is no pass, the owner decides.
+- **Source:** G p9 (ripple), H p35 and D p10 (ranges). 10 minutes and 100 steps are our choice.
+
+### 11.24 DDR3L start by the DRAM controller
+
+TABLES section 2a, row "DDR3L start". CKE and the clock cannot be probed. RESET and the supply are in 11.2. What the controller was told can be read.
+- **Instrument:** serial console.
+- **Method:** at the U-Boot prompt `md.l 0x47fb0d0 2`. First word: bits 0 to 11 are the wait with CKE low after RESET, bits 16 to 25 the wait after CKE. Second word: bits 16 to 24 are the length of RESET. The unit is 1024 clocks of 240 MHz, 4.27 us.
+- **Pass:** wait with CKE low at least 0x076 (**0.5 ms**), wait after CKE at least 0x001 (over 270 ns), RESET at least 0x02f (200 us; U-Boot writes 0x042, 0.28 ms). And 11.14 with **0 errors**.
+- **Finding, not a failure:** the first wait is shorter. U-Boot does not write it. Another maker's controller with the same registers starts with 0x04e, which would be 0.33 ms here. Then U-Boot has to write it: one line in our patches, a new image, 11.14 again.
+- **Stop:** 11.14 has an error.
+- **Source:** JESD79-3 as in Winbond W634GU6MB A01 8.2.1, D (tXPR). Allwinner documents none of these registers. Their meaning is that of Microchip's SAMA7G5 (UDDRC_INIT0 and INIT1), assumed because the U-Boot driver names and fills them alike.
+
 ## FPC connector J1 (24 contacts, 0.5 mm, 0.4 A per contact)
 
 | Pin | Net | Pin | Net | Pin | Net |

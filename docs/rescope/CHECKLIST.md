@@ -236,6 +236,21 @@ Moved here by owner decision 4 of 28 Dec. These do not block R1 to R8. Each link
 - [ ] R9.19 (H) Automatic power-on: 20 of 20 plug-ins start the board, without touching TP13.
   - Proof: [BRINGUP.md 11.18](../../firmware/BRINGUP.md#1118-start-at-plug-in), from [TABLES.md](../fab/electrical/TABLES.md) section 8 row 22, reading written down | Who: owner | Today: **needs the first board**
 
+Written 30 Dec for points that no owner decision names. **Not moved to R9:** each still counts before the order until the owner has decided.
+
+- [ ] R9.20 (H) AVCC while the PMIC is off, with and without a running display: +1V8 at most 0.40 V, AVCC at most 0.10 V.
+  - Proof: [BRINGUP.md 11.19](../../firmware/BRINGUP.md#1119-avcc-while-the-pmic-is-off), from [TABLES.md](../fab/electrical/TABLES.md) section 2a, reading written down | Who: owner | Today: **needs the first board, and the owner's word that it may wait for it**
+- [ ] R9.21 (H) +3V3 rises in at least 0.040 ms, 20 of 20 plug-ins.
+  - Proof: [BRINGUP.md 11.20](../../firmware/BRINGUP.md#1120-rise-of-3v3-at-the-radio), from [TABLES.md](../fab/electrical/TABLES.md) section 2a, reading written down | Who: owner | Today: **needs the first board, and the owner's word that it may wait for it**
+- [ ] R9.22 (H) Jitter of the sleep clock at the radio: under 1 % of the period.
+  - Proof: [BRINGUP.md 11.21](../../firmware/BRINGUP.md#1121-jitter-of-the-32768-khz-clock), from [TABLES.md](../fab/electrical/TABLES.md) section 4, reading written down | Who: owner | Today: **needs the first board, and the owner's word that it may wait for it**
+- [ ] R9.23 (H) USB at 480 Mbit/s on all four ports: 10 GB each way with 0 errors.
+  - Proof: [BRINGUP.md 11.22](../../firmware/BRINGUP.md#1122-usb-at-high-speed), from [TABLES.md](../fab/electrical/TABLES.md) section 9, reading written down | Who: owner | Today: **needs the first board, and the owner's word that it may wait for it**
+- [ ] R9.24 (H) Ripple under load: at most 90 mV on VDD_CPU, 30 mV on +1V8 and +1V8_AVCC, 125 mV on VCC_IO, +1V35 and +3V3.
+  - Proof: [BRINGUP.md 11.23](../../firmware/BRINGUP.md#1123-ripple-of-the-soc-supplies), from [TABLES.md](../fab/electrical/TABLES.md) section 9, reading written down | Who: owner | Today: **needs the first board, and the owner's word that it may wait for it**
+- [ ] R9.25 (H) DDR3L start: the controller waits at least 0.5 ms with CKE low after RESET. Memory test with 0 errors.
+  - Proof: [BRINGUP.md 11.24](../../firmware/BRINGUP.md#1124-ddr3l-start-by-the-dram-controller), from [TABLES.md](../fab/electrical/TABLES.md) section 2a, reading written down | Who: owner | Today: **needs the first board, and the owner's word that it may wait for it**
+
 ## Files of old boards in `fab/`
 All six files are from 16 and 17 December 2026 and describe the ten-layer LPDDR4 board. Nothing has been deleted. None may be sent to a factory.
 

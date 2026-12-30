@@ -1,5 +1,6 @@
 """rea/critical.json must be the generated profile of this board, not a leftover of the ten-layer LPDDR4 design."""
 import json
+from pathlib import Path
 import re
 
 from rescope import make_critical
@@ -37,6 +38,41 @@ def test_no_other_section_is_dropped():
     assert CFG["ddr_rules"] == "micron-tn4113-ddr3"
     assert all(row["source"].strip() for row in CFG["startup"]["relations"])
     assert {b["name"] for b in CFG["dc_drop"]["cases"][0]["budgets"]} >= {"USB host 500 mA", "HDMI 55 mA", "Radio VBAT"}
+
+
+def test_the_radio_bounds_are_those_of_the_firmware():
+    """rea/critical.json proves nine steps of the radio with these figures. A shorter wait in the firmware must fail here."""
+    row = {r["id"]: r for r in CFG["startup"]["relations"]}
+    root = Path(__file__).resolve().parents[1] / "firmware"
+    script = [line.split("#")[0].split() for line in (root / "boot/boot.cmd").read_text().splitlines()]
+    script = [w for w in script if w]
+    assert script[:2] == [["gpio", "clear", "PG18"], ["gpio", "clear", "PG19"]] and script[2][0] == "sleep"
+    for name in ("script-wl", "script-bt", "script-restart"):
+        assert row[name]["min_ns"] == int(script[2][1]) * 10**9 - 10**8
+    # U-Boot's default is 2 s. The built configuration is not in the repository, so it is read only where there is one
+    source, built = root / "u-boot/configs/tau-zero_defconfig", root / "out/u-boot.config"
+    assert "BOOTDELAY" not in source.read_text() and "MMC_PWRSEQ=y" not in source.read_text()
+    if built.exists():
+        assert "CONFIG_BOOTDELAY=2\n" in built.read_text() and "CONFIG_MMC_PWRSEQ=y" not in built.read_text()
+    assert row["script-after-lpo-supply"]["min_ns"] == 1_900_000_000
+    dts = (root / "u-boot/dts/sun50i-h616-tau-zero.dts").read_text()
+    wait, = re.findall(r"post-power-on-delay-ms = <(\d+)>", dts)
+    assert row["sdio-after-enable"]["min_ns"] == int(wait) * 10**6
+
+
+def test_no_bound_is_claimed_where_only_a_board_can_tell():
+    """These have no published bound. Whoever adds a dependency for one needs a source and a review."""
+    from rea_hardware.gates import sequence
+    rows = [sequence.Relation(**r) for r in CFG["startup"]["relations"]]
+    pins = CFG["startup"]["pins"]
+    events = {e: (pins[e.split("@")[0]], e.split("@")[1]) for r in rows for e in (r.before, r.after)}
+    paths, contradiction = sequence._closure([r for r in rows if r.role == "dependency"], events)
+    assert not contradiction
+    open_ = {r.id for r in rows if r.role == "requirement" and not all(
+        (a, b) in paths and paths[a, b].key >= bound.key for a, b, bound in sequence._edges(r, events))}
+    assert open_ == {"io-pll", "dram-stable", "reset-pll", "reset-io", "reset-sys", "reset-cpu", "reset-dram", "ramp-vbat", "ramp-io",
+                     "ddr3-ramp", "ddr3-reset-low", "ddr3-cke-low", "ddr3-cke-active", "ddr3-clock", "ddr3-txpr"}
+    assert CFG["clock_paths"]["WL_LPO"]["bounded_jitter_ppm"] is None
 
 
 def test_split_hides_nothing():
