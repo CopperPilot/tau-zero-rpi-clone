@@ -30,6 +30,10 @@ layout; take the test-pad positions from the released board.
   (built by `build.sh`; USB access to device `1f3a:efe8` needs a udev rule or root once).
 - Do **not** insert the SD card for step 1.
 
+**Do not short VBUS to GND at TYPEC1 while it has power**, with a probe or a breakout either. The input of U6 may fall by at most 10 V/us (TI, TPS25947 Rev. C p7), and by our estimate a dead short there makes about 25 V/us. If it happened, check U6 before you go on.
+
+**Connect the cable at TYPEC1 first, then switch the supply on**, or use a USB-C charger with a C-to-C cable. A cable from a live USB-A charger rings when it is plugged in, and the input may fall too fast. Only step 11.30 does it on purpose.
+
 Do not use a surge generator or a supply that can overshoot: the clamp ED2 at TYPEC1 is rated for ESD and for a surge of 1 A (8/20 us), no more.
 
 **The board is 1.0 mm thick and bends easily.** Bending can crack the joints under U1 and UD1, and a cracked joint looks like a firmware or DRAM fault.
@@ -654,6 +658,24 @@ DP40 and UW1 are 0.14 mm apart as drawn. With every tolerance at its worst the t
 - **Pass:** the plastic does not touch UW1, and it stands at most **0.3 mm** off the board everywhere.
 - **Stop:** contact, or more than 0.3 mm. Do not press the header down. Look at the joints of UW1 with the magnifier. The board may be used if Wi-Fi passes 11.27; for more boards the owner decides.
 - **Source:** both figures are our own choice.
+
+### 11.29 SD card clock at the card
+
+TABLES section 9: with a strong driver in U1 the clock could overshoot the card's supply by up to 1.54 V. Allwinner publishes no driver resistance, so only a measurement tells.
+- **Instrument:** oscilloscope with at least 1 GHz bandwidth, active or solder-in probe of at most 1 pF, ground spring at the shell of TF1. Peak hold.
+- **Method:** Linux, card in high speed mode: `cat /sys/kernel/debug/mmc0/ios` must show 50 MHz. Read the whole card (`dd if=/dev/mmcblk0 of=/dev/null bs=1M`), then write and read back a file of 1 GB. Probe on the pad of TF1.5, 1 minute each. VDD is the average at TF1.4. Repeat with two more cards of other makers.
+- **Pass:** highest value at most VDD + **0.3 V**, lowest at least **-0.3 V**. Clock high and clock low at least **7 ns** each, and 0 errors in the file and in `dmesg`.
+- **Stop:** over a limit. **Remedy: RS4 from 10 to 47 Ohm**, C273279 (Yageo RC0201FR-0747RL), same 0201 land, then the whole step again. Read the clock low time with care: 47 Ohm gives 0.22 V by calculation, but clock low can fall to 6.87 ns at 45 % duty. A slower clock (`max-frequency` of mmc0) gives time, it does not lower the peak. Still over: no order of more boards, the owner decides.
+- **Source:** ATP SLC microSD specification 2.1, PDF p9 and p11; Transcend microSDHC10 Ver 1.2, p3 and p7. Three cards, 1 GB and 1 minute are our choice. Set-up and hold are not measured here: the error count stands for them.
+
+### 11.30 Input voltage when a live cable is plugged in
+
+TABLES section 3: the input of U6 may fall by at most 10 V/us. A cable from a source that is live before contact rings, and with little resistance in the loop it falls faster: 13.2 V/us at 0.07 Ohm by calculation.
+- **Instrument:** oscilloscope with at least 100 MHz bandwidth, probe at U6.5, short ground spring beside it. Single trigger on the rising edge, 1 us per division or faster.
+- **Method:** a USB-A charger that is switched on, the shortest A-to-C cable at hand. Nothing on J1, DP40, HDMI and TYPEC2. Plug in at TYPEC1 ten times, and save each trace. Read the steepest fall between two points 0.5 V apart.
+- **Pass:** falls by at most **10 V/us** and peaks at most **28 V**, 10 of 10.
+- **Stop:** over a limit. No part on an existing land cures it. Keep to the README: plug in first and then switch on, or a USB-C charger with a C-to-C cable. The owner decides about more boards.
+- **Source:** TI, TPS25947 Rev. C p7, absolute maximum ratings. Ten times, 100 MHz and the 0.5 V are our choice.
 
 ## FPC connector J1 (24 contacts, 0.5 mm, 0.4 A per contact)
 

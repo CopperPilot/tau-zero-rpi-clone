@@ -13,7 +13,7 @@ MOVED = {"2": "11.2", "3": "11.3", "6a": "11.4", "8": "11.5", "8a": "11.6", "9":
          "19": "11.2", "20": "11.11", "21": "11.13", "22": "11.18", "23": "11.19", "24": "11.24"}
 ACCEPTED = {"6": "2.8 V", "13": "not required", "18": "README"}      # decisions 3, 4 and 5 of 29 Dec
 STEPS = {**MOVED, "U8 spikes": "11.1", "DDR_VREF": "11.14", "3.3 V at the header": "11.15", "SDIO pull-ups": "11.16", "poweroff": "11.17",
-         "+3V3 rise": "11.20", "LPO jitter": "11.21", "USB": "11.22", "ripple": "11.23", "HDMI": "11.25", "RESET at the default": "11.26", "Wi-Fi": "11.27", "header": "11.28"}
+         "+3V3 rise": "11.20", "LPO jitter": "11.21", "USB": "11.22", "ripple": "11.23", "HDMI": "11.25", "RESET at the default": "11.26", "Wi-Fi": "11.27", "header": "11.28", "SD clock": "11.29", "live cable": "11.30"}
 MARK = "**R9, first board**"
 NUMBER = r"\d+(\.\d+)? ?(V|mV|A|ppm|C|dB|ms|kOhm|errors|plug-ins|dBm|Mbit/s|mm)\b|\d ?%"
 
@@ -162,13 +162,15 @@ def test_what_the_owner_did_not_name_stays_open():
         assert words in line and re.search(r"\*\*(waiting for the layout|missing[^*]*)\*\*", line), item
 
 
-def test_r4_06_is_ticked_only_while_every_row_of_section_3_is_settled():
-    assert re.search(r"^- \[x\] R4\.06 ", CHECKLIST, re.M)
+def test_r4_06_stays_open_while_a_row_of_section_3_is_not_settled():
     section = TABLES[TABLES.index("\n## 3."):TABLES.index("\n## 4.")]
     rows = [line.strip("| ").split(" | ") for line in section.splitlines() if line.startswith("| ")][1:]
-    assert len(rows) == 24
+    assert len(rows) == 26
+    assert "over the limit: a fault, and forbidden" in next(r[-1] for r in rows if r[0].startswith("U6 IN, slew at unplug")) and "Do not short VBUS to GND at TYPEC1" in BRINGUP
+    assert "**Do not short the USB-C plug or cable at TYPEC1 while it has power.**" in README and "Plug the cable into the board first, then switch the supply on" in README
+    assert re.search(r"^- \[ \] R4\.06 ", CHECKLIST, re.M), "the fall at plug-in is not provable: only the owner closes it"
     left = {row[0].strip("*"): row[-1] for row in rows if not row[-1].startswith("PASS")}
-    assert set(left) == {"Over-current report to the software", "Resistance VBUS to GND, TYPEC2 off", "5 V fed into J1 or the header", "ED12 pin 5 on USB1_VBUS", "ED11 pin 5, open"}
+    assert set(left) == {"U6 IN, slew when a live cable is plugged in", "U6 IN, slew at unplug and in a short", "Over-current report to the software", "Resistance VBUS to GND, TYPEC2 off", "5 V fed into J1 or the header", "ED12 pin 5 on USB1_VBUS", "ED11 pin 5, open"}
     # Not in the sheet of this part, so only an accepted row settles it. This fails while the row is a draft
     assert "Not covered by the sheet of this part" in left["ED11 pin 5, open"] and re.search(r"^\| 26 ACCEPTED \| ED11", (ROOT / "docs/WAIVERS.md").read_text(), re.M)
     # Decided 29 Dec 2026 after review. It must not read as inside the rating
