@@ -210,7 +210,7 @@ def test_the_name_of_vref_itself_is_never_answered():
         assert not answer("board.critical", "DDR_VREF", text)
     
 
-# --- the lands of VREF outside the ball fields
+# --- the lands of VREF
 
 LAND = land("DDR_VREF", 20, 0, "RD2", "2", "B.Cu", .3)
 OWN = {("RD2.2", "RD2.1"): dict(land="RD2.2", pad="RD2.1", mm=.3, reason="the two pads of one resistor")}
@@ -220,9 +220,9 @@ def other_pad(gap, ref="RD2", num="1", net="+1V35_VCC_DRAM"):
     return land(net, 20 + .3 + gap, 0, ref, num, "B.Cu", .3)
 
 
-def land_problems(*pads, named=OWN, tracks=(), vias=(), fills=(), field=None):
-    b = board(*tracks, vias=vias, pads=[LAND, *pads], field=field)
-    return vs.lands(vs.places(b, list(fills))[0], named)
+def land_problems(*pads, named=OWN, tracks=(), vias=(), fills=(), field=None, row=None, vref=(VREF,)):
+    b = board(*tracks, vias=vias, pads=[LAND, *pads], field=field, vref=vref)
+    return vs.lands(vs.places(b, list(fills))[0], named, row)
 
 
 @pytest.mark.parametrize("gap, ok", [(.1, False), (.4, False), (.41, True)])
@@ -249,8 +249,34 @@ def test_a_name_without_its_gap_is_an_error():
     assert "RD2.1" in land_problems()[0] and "RD2.1" in land_problems(other_pad(.41))[0]
 
 
-def test_a_land_in_the_ball_fields_is_shown_only():
-    assert not land_problems(other_pad(.1), named={}, field=(19, -1, 21, 1))
+FIELD = (19, -1, 21, 1)
+WIDE = Track("DDR_VREF", "B.Cu", .25, (19, 0), (20, 0))         # 4 of its widths are 1.0 mm
+
+
+@pytest.mark.parametrize("gap, ok", [(.1, False), (.4, False), (.41, True)])
+def test_a_land_in_the_ball_fields_needs_040_mm_whatever_its_track(gap, ok):
+    for vref in ((VREF,), (WIDE,)):
+        for more in (dict(vias=[Via("GND", 20.3 + gap, 0, .3, .15)]), dict(tracks=[Track("DDR_A1", "B.Cu", .1, (20.2 + gap, -1), (20.2 + gap, 1))]),
+                     dict(fills=[("B.Cu", "GND", box(20.15 + gap, -1, 21, 1), "")])):
+            assert (not land_problems(named={}, field=FIELD, vref=vref, row=.1, **more)) is ok
+        assert (not land_problems(other_pad(gap), named={}, field=FIELD, vref=vref, row=.1)) is ok
+
+
+def test_a_place_in_the_fields_passes_named_and_with_the_row_only():
+    name = {("RD2.2", "via GND"): dict(mm=.2, reason="x", reference_mm=.235)}
+    def bad(gap=.2, named=name, row=.2, net="GND", field=FIELD):
+        return land_problems(named=named, field=field, row=row, vias=[Via(net, 20.3 + gap, 0, .3, .15)])
+    assert not bad() and not bad(gap=.25)
+    assert "names 0.2 mm" in bad(gap=.198)[0]                              # it may not shrink
+    assert "WAIVERS" in bad(row=None)[0] and "WAIVERS" in bad(row=.21)[0]  # no row, or a gap under the row
+    assert bad(named={}) and bad(net="DDR_A1") and bad(gap=.41)            # not named, another net, a name without its gap
+    assert bad(field=None)                                                 # outside the fields no via can be named
+    more = land_problems(named=name, field=FIELD, row=.2, vias=[Via("GND", 20.5, 0, .3, .15)], tracks=[Track("GND", "B.Cu", .1, (19.6, -1), (19.6, 1))])
+    assert len(more) == 1 and "to track" in more[0]                        # a track of the same net is another place
+
+
+def test_a_row_does_not_help_the_lands_outside():
+    assert land_problems(vias=[Via("GND", 20.6, 0, .3, .15)], named={}, row=.1) and not land_problems(other_pad(.3), row=None)
 
 
 def test_every_place_of_a_net_is_said_not_only_the_nearest():
@@ -261,4 +287,10 @@ def test_every_place_of_a_net_is_said_not_only_the_nearest():
 def test_the_list_names_the_pads_of_the_divider():
     named = vs.names()
     assert set(named) >= {("RD2.2", "RD2.1"), ("RD3.1", "RD3.2")} and all(row["mm"] < .4 and row["reason"] for row in named.values())
-    assert set(named) <= {("RD2.2", "RD2.1"), ("RD3.1", "RD3.2"), ("RD3.1", "ED16.1"), ("RD3.1", "ED16.2")}
+    inside = {pair for pair in named if pair[0] in ("UD1.H1", "UD1.M8", "CD14.1", "CD15.1")}
+    assert set(named) - inside <= {("RD2.2", "RD2.1"), ("RD3.1", "RD3.2"), ("RD3.1", "ED16.1"), ("RD3.1", "ED16.2")}
+    signals = {pair for pair in inside if pair[1].split()[-1].startswith("DDR_")}
+    assert {("CD15.1", "track DDR_RAS_N"), ("UD1.M8", "track DDR_A1")} <= signals
+    for pair in inside:             # beside each stands the gap of the reference board, or that it has none within 0.40 mm
+        assert "reference_mm" in named[pair] and named[pair]["reference"]
+    assert all(named[pair]["mm"] >= named[pair]["reference_mm"] for pair in signals)     # no signal nearer than there
