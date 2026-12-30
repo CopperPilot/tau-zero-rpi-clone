@@ -330,7 +330,9 @@ No check holds the width, so nothing fails without this row. It records why we a
 - **What helps most is C57 near the balls**, not the width: it is 0.52 mm from H20 and 3.82 mm from the farthest ball on `h9`. TI's U10 senses there.
 - **Request to D, no condition:** where there is room outside the ball field, 0.25 mm instead of 0.09 mm on B.Cu (6.7 mm of track).
 
-## CW29 and the board edge: DRAFT B21, 30 Dec 2026, not applied
+## CW29 and the board edge: DRAFT B21, 30 Dec 2026, withdrawn
+
+**Withdrawn on 30 Dec.** Our own rule became 0.5 mm for body and land at a routed edge (`tools/rescope/edge_rails.py`). JLCPCB's 2.5 mm stay open for every part in [edge-rails.md](edge-rails.md), owner question 16. No row can settle them. What follows is the record.
 
 `board.edge_clearance` measures the courtyard and prints it as the part: "CW29 0.3 mm". For a row with the name of the part `answers.py` measures the body at the maker's largest size. Without such a row the finding stands, however far in the body is. On `h12b` (md5 1b384b66):
 

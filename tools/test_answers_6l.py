@@ -373,7 +373,7 @@ def test_a_part_at_the_board_edge_needs_a_row_with_its_name():
     """The pipeline measures courtyard or lands on purpose, so a body that is farther in is no answer. The row is measured by the body. CW29 of h12b: courtyard 0.275, body 0.635 mm."""
     def ask(text, waived=None, **mm):
         judge = an.Answers(ROOT, waived=waived or {})
-        judge.edge = mm
+        judge.edge, judge.routed = mm, False                                           # with routed edges: test_edge_rails_6l.py
         return judge("board.edge_clearance", "CW29", text)
     one, two = "1 parts within 1.0 mm of the board edge: CW29 0.275 mm", "2 parts within 1.0 mm of the board edge: CW29 0.275 mm, R1 0.8 mm"
     row = {"board_edge.CW29.body_mm": .5}
