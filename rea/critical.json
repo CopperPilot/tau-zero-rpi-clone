@@ -9484,17 +9484,17 @@
         "14": {
           "name": "SDIO_D2",
           "kind": "bidirectional",
-          "net": "WL_SDIO_D2"
+          "net": "UW1_D2"
         },
         "15": {
           "name": "SDIO_D3",
           "kind": "bidirectional",
-          "net": "WL_SDIO_D3"
+          "net": "UW1_D3"
         },
         "16": {
           "name": "SDIO_CMD",
           "kind": "bidirectional",
-          "net": "WL_SDIO_CMD"
+          "net": "UW1_CMD"
         },
         "17": {
           "name": "SDIO_CLK",
@@ -9504,12 +9504,12 @@
         "18": {
           "name": "SDIO_D0",
           "kind": "bidirectional",
-          "net": "WL_SDIO_D0"
+          "net": "UW1_D0"
         },
         "19": {
           "name": "SDIO_D1",
           "kind": "bidirectional",
-          "net": "WL_SDIO_D1"
+          "net": "UW1_D1"
         },
         "20": {
           "name": "GND",
@@ -10341,17 +10341,17 @@
         "1": {
           "name": "DAT2",
           "kind": "passive",
-          "net": "SDC0_D2"
+          "net": "TF_D2"
         },
         "2": {
           "name": "CD/DAT3",
           "kind": "passive",
-          "net": "SDC0_D3"
+          "net": "TF_D3"
         },
         "3": {
           "name": "CMD",
           "kind": "passive",
-          "net": "SDC0_CMD"
+          "net": "TF_CMD"
         },
         "4": {
           "name": "VDD",
@@ -10371,12 +10371,12 @@
         "7": {
           "name": "DAT0",
           "kind": "passive",
-          "net": "SDC0_D0"
+          "net": "TF_D0"
         },
         "8": {
           "name": "DAT1",
           "kind": "passive",
-          "net": "SDC0_D1"
+          "net": "TF_D1"
         },
         "9": {
           "name": "SW_B",
@@ -10513,12 +10513,12 @@
         "1": {
           "name": "I/O1",
           "kind": "passive",
-          "net": "SDC0_D0"
+          "net": "TF_D0"
         },
         "2": {
           "name": "I/O2",
           "kind": "passive",
-          "net": "SDC0_D1"
+          "net": "TF_D1"
         },
         "3": {
           "name": "GND",
@@ -10528,12 +10528,12 @@
         "4": {
           "name": "I/O3",
           "kind": "passive",
-          "net": "SDC0_D2"
+          "net": "TF_D2"
         },
         "5": {
           "name": "I/O4",
           "kind": "passive",
-          "net": "SDC0_D3"
+          "net": "TF_D3"
         },
         "6": {
           "name": "NC",
@@ -10576,7 +10576,7 @@
         "2": {
           "name": "I/O2",
           "kind": "passive",
-          "net": "SDC0_CMD"
+          "net": "TF_CMD"
         },
         "3": {
           "name": "GND",
