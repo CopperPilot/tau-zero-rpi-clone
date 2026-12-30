@@ -1,7 +1,8 @@
-"""SMD parts nearer than 2.03 mm to a plated land of another part, against rea/tht-smd-6l.json.  python tools/rescope/tht_smd.py [--write] [BOARD]
+"""SMD parts nearer than 2.03 mm to a plated land of another part, against rea/tht-smd-6l.json.  python tools/rescope/tht_smd.py [--write | --exact] [BOARD]
 
 2.03 mm is the step of JLCPCB's automatic screen (JLCDFM, "tht to smd"), no published limit of the process. So each part under it is named with
 its side, the joint and the distance, and each joint with its process. Exit 1 when a part is not named or is nearer than recorded.
+--exact, for a release: a pair that is farther than recorded, or gone, fails too.
 --write puts the distances of this board into the record and lists what is new or nearer; the joints are described by hand."""
 import json
 import math
@@ -57,7 +58,7 @@ def read(pcb):
 
 def main(argv):
     write = "--write" in argv
-    pcb = Path(next((a for a in argv if a != "--write"), BOARD))
+    pcb = Path(next((a for a in argv if not a.startswith("--")), BOARD))
     found, under = read(pcb)
     record = json.loads(RECORD.read_text())
     bad, gone = compare(found, record, under)
@@ -77,8 +78,9 @@ def main(argv):
         RECORD.write_text(f'{head},\n "parts": {{\n{rows}\n }}\n}}\n')
         print(f"written: {RECORD}")
         return 0
-    print("FAIL" if bad else "PASS")
-    return int(bool(bad))
+    failed = bool(bad or "--exact" in argv and gone)
+    print("FAIL" if failed else "PASS")
+    return int(failed)
 
 
 if __name__ == "__main__":
