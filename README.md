@@ -85,6 +85,15 @@ These three stay as they are. They are calculated or read from data sheets, not 
 - **J1 cannot supply two USB devices at 500 mA each.** Together they need 5.6 W, the budget is 2.9 W. You may notice that devices on J1 drop out or do not start. If the board is busy it can reset, and a write to the SD card may be lost. One device at 500 mA works if nothing else draws power from TYPEC2, J1 and the header. For more, use a hub with its own supply, which must not feed power back.
 - **Linux is not told when a USB port is overloaded.** The board only limits the current. You may notice that the port goes dead or that the device comes and goes, and Linux gives no reason. Unplug the device, or use a hub with its own supply.
 
+### Known limit of Wi-Fi and Bluetooth with HDMI
+
+**With HDMI at 720p60 or another mode with a 74.25 MHz pixel clock (720p50, 1080p24, 1080p25, 1080p30), 2.4 GHz Wi-Fi is weaker on channels 7 to 10.** The 33rd multiple of that clock is 2450.25 MHz, in the middle of the band, and
+the HDMI clock lines run near the antenna line with no room to move them. You may notice a shorter range, a slower link or drop-outs. Bluetooth uses the same band and may lose range or stutter too.
+
+- **To avoid it:** use 1080p60, the default of our image, or set the Wi-Fi router to channel 1 to 6 or 11 to 13 with 20 MHz width. A 40 MHz wide channel can still cover 2450 MHz.
+- Calculated, not measured, on a layout in progress: 8 dB of sensitivity lost at 720p60, 3 dB at 1080p60. The 5 dB between them are about half the distance in free air. Confirmed on the final copper: TBF.
+- Other modes with a pixel clock under 74.25 MHz, such as 1024 x 768 and 640 x 480, were not calculated. They can disturb other channels.
+
 ### Heat
 
 **Expect the board to slow down at full load without a heatsink.** Sustained full speed without one is not a goal. The firmware limits the clock to 1008 MHz, slows the CPU down from 70 °C on (to 480 MHz at the lowest),

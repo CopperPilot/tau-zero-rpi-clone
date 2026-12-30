@@ -113,3 +113,4 @@ An accepted row moves into the first table and gets a number there.
 D8 (start of VCC_IO against VCC_PLL, at most 64 ms apart) was **refused** and removed on 29 Dec: no source supports 64 ms. The owner moved the measurement to the first board on 29 Dec, [TABLES.md](fab/electrical/TABLES.md) section 8 row 19. It is no waiver. D9 (CEC) became row 21.
 
 Nine more drafts, B1 to B9 (DDR spacing, GND vias, detours, spreads, via counts, capacitor vias), are in [COMMON_ROWS.md](fab/COMMON_ROWS.md) with their measurements and the reviewer's verdicts.
+**Numbers 27 to 37 are kept for them** (B1a to B8, B19, B20; B9 was refused). The table "Drafts 27 to 37" there has our value and the reference's for each. None is accepted.
