@@ -15,7 +15,7 @@ OUT_DIR is the output directory of build.sh. Needs nothing but Python. It confir
   5. the kernel has the drivers that act on it built in;
   6. in the machine code of the SPL: the refresh register of the DRAM controller is written once, with at most 3.9 us at the built DRAM clock;
   7. in the machine code of the SPL (spl_dram.py): the CAS latency CL and the CAS write latency CWL sent to the DRAM are a pair that its data sheet
-     allows at the built DRAM clock, the controller and the PHY count with the same pair, and the other DRAM timings are long enough;
+     allows at the built DRAM clock, the controller and the PHY count with the same pair, the other DRAM timings are long enough, and CKE waits 500 us after RESET;
   8. in the kernel image: the HDMI driver has the parameter max_clock (linux/patches/0018) with 148.5 MHz, and the boot script does not raise it.
 It does not run the code. Whether the board really slows down in time is measured on the first board (BRINGUP.md section 11).
 Exit status 0 only if everything is confirmed.
@@ -30,6 +30,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import spl_dram                                                                # noqa: E402  (python3 -I does not add this directory)
 
 CPU_HZ, SLOW_MC, STOP_MC = 1008000000, 70000, 105000
+CKE_US = 500                                     # JESD79-3, start: CKE low this long after RESET goes high (u-boot/patches/0003)
 REFRESH_NS, TRFC_NS = 3900, 260                  # DDR3L from 85 to 95 C case, 4 Gb part (K4B4G1646E Rev 1.1 p44)
 RFSHTMG = 0x047fb000 + 0x64                      # SUNXI_DRAM_CTL0_BASE of the H616, struct sunxi_mctl_ctl_reg
 # K4B4G1646E Rev 1.1 p47, table 51 (DDR3-1866 bin), every pair that is not "Reserved": tCK in ns, from, to (below). Note 4: a reserved pair is not allowed
@@ -230,6 +231,7 @@ def dram_problems(code, cfg):
         wr, cwl = (16, 5, 6, 7, 8, 10, 12, 14)[mr0 >> 9 & 7], 5 + (mr2 >> 3 & 7)
         in_ctl = {"tCL": part(0x108, 16, 6), "tCWL": part(0x108, 24, 6), "read data": part(0x190, 16, 7), "write data": part(0x190, 0, 6)}
         in_phy = [regs[PHY + r] for r in (0x14, 0x35c, 0x368, 0x374, 0x1c, 0x364, 0x370, 0x37c)]
+        start = part(0xd0, 0, 32)
         first = regs[CTL + 0xdc] >> 16, regs[CTL + 0xe0] >> 16
         ticks = {"tWR + write": part(0x100, 24, 7), "tFAW": part(0x100, 16, 6), "tRAS": part(0x100, 0, 6), "tRC": part(0x104, 0, 7), "tRTP": part(0x104, 8, 5),
                  "write to read": part(0x108, 0, 6), "read to write": part(0x108, 8, 6), "tRCD": part(0x110, 24, 5), "tRRD": part(0x110, 8, 4), "tRP": part(0x110, 0, 5),
@@ -254,6 +256,9 @@ def dram_problems(code, cfg):
         yield f"tAA {cl * tck:.2f} ns, wanted at least {need}"
     elif cl * tck < TAA_NS:
         print(f"note: tAA {cl * tck:.2f} ns is below {TAA_NS} ns, so it needs the down binning to {TAA_DOWN_NS} ns (data sheet p4 note 3)")
+    wait = (start & 0xfff) * 1024 / mhz                                          # counted in DRAM clocks. In controller clocks it is twice as long
+    if start >> 30 or wait < CKE_US:
+        yield f"CKE waits {wait:.0f} us after RESET, or the controller skips the start (register {start:#x}), wanted at least {CKE_US} us"
     if first != (mr0, mr2):
         print(f"note: the controller starts the DRAM with MR0 {first[0]:#x} and MR2 {first[1]:#x}, before the SPL sends {mr0:#x} and {mr2:#x}")
     if in_ctl != (want := {"tCL": -(-cl // 2), "tCWL": -(-cwl // 2), "read data": cl - 4, "write data": cwl - 4}):
