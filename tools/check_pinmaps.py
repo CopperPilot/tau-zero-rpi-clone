@@ -45,7 +45,7 @@ for refs, names in [
     # Rohm 2SK3018 Rev.B p1 numbers UMT3 from the source
     ("Q4 Q5","S G D"),
     ("ED7 ED9 ED10 ED15 ED17","I/O1 I/O2 GND I/O3 I/O4 NC NC GND NC NC"),
-    ("ED2 ED3 ED4 ED13 ED14","K1 K2"), ("ED8 ED16","C A"),
+    ("ED2 ED3 ED4 ED13 ED14","K1 K2"), ("ED8","C A"),
     ("ED20 ED21 ED22 ED23 ED24 ED25 ED26 ED27","IO GND"),
     ("XS1","1 G 3 G"), ("YW1","OSC1 GND OSC2 GND"),
     # Epson TG-3541CE rev 3.0 p2
@@ -101,6 +101,15 @@ for ref, table in expect.items():
             errors.append((ref,pin,name,actual,delta))
 if errors:
     raise SystemExit(str(errors[:10]))
+
+# ED16 is the part of ED8, but the pins of its symbol have no names on purpose: with "C" KiCad would rename the reset net Net-(ED16-C), and
+# boards, critical.json, control_paths.py and power_screen.py know it by the ball of U1. So it is held to ED8's code and land pattern, and to its nets.
+parts = {c.get("ref"): (next(f.text for f in c.iter("field") if f.get("name") in ("LCSC", "LCSC Part")), c.findtext("footprint")) for c in tree.iter("comp") if c.get("ref") in ("ED8", "ED16")}
+if parts["ED16"] != parts["ED8"]:
+    raise SystemExit(f"ED16 is not the part of ED8: {parts}")
+for source in ({(n.get("ref"), n.get("pin")): net.get("name") for net in tree.iter("net") for n in net.iter("node")}, {(p.ref, p.num): p.net for p in board.pads}):
+    if source["ED16", "1"] != source["U1", "A16"] or source["ED16", "2"] != "GND":
+        raise SystemExit("ED16: pin 1 belongs on RESET of U1, pin 2 on GND")
 
 # Connector contact pitch, shield and header power assignment. These do not
 # establish which way an external cable has its contacts exposed.

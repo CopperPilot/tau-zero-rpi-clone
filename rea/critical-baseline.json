@@ -3233,7 +3233,7 @@
  "land_part.R33": {
   "value": [
    "Yageo RC0201",
-   "C106226"
+   "C295794"
   ],
   "sense": "equal"
  },
@@ -5740,7 +5740,7 @@
  },
  "body.R33": {
   "value": [
-   "C106226",
+   "C295794",
    [
     0.6,
     0.3
@@ -9158,6 +9158,10 @@
   "sense": "equal"
  },
  "bodies.C86295.C40.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "bodies.C295794.R33.minimum_gap_mm": {
   "value": 0.2,
   "sense": "min"
  },
