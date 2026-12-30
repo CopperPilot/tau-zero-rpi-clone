@@ -263,6 +263,12 @@ def test_a_land_in_the_ball_fields_needs_040_mm_whatever_its_track(gap, ok):
         assert (not land_problems(other_pad(gap), named={}, field=FIELD, vref=vref, row=.1)) is ok
 
 
+def test_a_land_is_searched_to_040_mm_under_a_thin_track():
+    thin = Track("DDR_VREF", "B.Cu", .08, (19, 0), (20, 0))                 # 4 of its widths are 0.32 mm
+    via = [Via("GND", 20.3 + .39, 0, .3, .15)]
+    assert land_problems(named={}, field=FIELD, vref=(thin,), vias=via) and land_problems(named={}, vref=(thin,), vias=via)
+
+
 def test_a_place_in_the_fields_passes_named_and_with_the_row_only():
     name = {("RD2.2", "via GND"): dict(mm=.2, reason="x", reference_mm=.235)}
     def bad(gap=.2, named=name, row=.2, net="GND", field=FIELD):

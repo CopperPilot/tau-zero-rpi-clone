@@ -70,7 +70,8 @@ def places(board, fills, quiet=QUIET):
         for outside, part in ((False, shape.intersection(zone)), (True, shape.difference(zone))):
             if part.area <= OPEN:
                 continue
-            for j in tree.query(part, predicate="dwithin", distance=WIDTHS * w + EPS):
+            reach = max(WIDTHS * w, LAND if kind == "pad" else 0)          # a land needs LAND also under a thin track
+            for j in tree.query(part, predicate="dwithin", distance=reach + EPS):
                 net, what, name, other, on, _ = others[j]
                 if both := layers & on:
                     gap = part.distance(other)
