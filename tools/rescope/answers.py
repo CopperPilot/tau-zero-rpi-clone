@@ -37,12 +37,13 @@ from rea_hardware import decap, hispeed, kicad, routing, routing_metrics, sexpr
 from rea_hardware.spec import HighSpeedGroup
 
 if __package__:
-    from . import assembly, cap_vias, command_space, decap_loads, limits, pdn
+    from . import assembly, cap_vias, command_space, decap_loads, edge_rails, limits, pdn
 else:
     import assembly
     import cap_vias
     import command_space
     import decap_loads
+    import edge_rails
     import limits
     import pdn
 
@@ -181,9 +182,23 @@ class Answers:
         return {f.ref: body_to_edge(self.board.outline, (f.x, f.y), f.rot, b.get("max_size_mm") or b["size_mm"])
                 for f in kicad.load_board(self.pcb).footprints if (b := declared.get(f.ref)) and code[f.ref] == b["lcsc"]}
 
+    @cached_property
+    def edge_land(self):
+        """{part: mm from its nearest land to the board edge}"""
+        out = {}
+        for p in self.board.pads:
+            out[p.ref] = min(out.get(p.ref, math.inf), edge_rails.to_edge(p.geom(), self.board.outline))
+        return out
+
+    @cached_property
+    def routed(self):
+        """True while the texts of the order ask for routed edges, no V-cut and free tabs."""
+        return edge_rails.ordered((self.root / "README.md").read_text())
+
     def near_edge(self, message):
         """The pipeline measures courtyard or lands, on purpose. Every part that it names needs a row with its own name, and only that row is
-        measured by the body. A body beyond the limit is no answer: the joint is what cracks."""
+        measured by the body. A body beyond the limit is no answer: the joint is what cracks. At a routed edge without a V-cut 0.5 mm are enough for
+        both, body and land (edge_rails.py). That says nothing about the 2.5 mm of JLCPCB's assembly terms, which edge_rails.py keeps open."""
         m = re.fullmatch(r"(\d+) parts within ([\d.]+) mm of the board edge: (.*)", message)
         refs = re.findall(r"(\w+) [\d.]+ mm(?:, |$)", m[3]) if m else []
         if not refs or len(refs) != int(m[1]) or not set(refs) <= self.edge.keys():
@@ -191,6 +206,10 @@ class Answers:
         said = [f"body of {r} {self.edge[r]:.3f} mm, the gate measures its courtyard" for r in refs]
         for i, ref in enumerate(refs):
             mm, name = self.edge[ref], f"board_edge.{ref}.body_mm"
+            if self.routed and min(mm, land := self.edge_land.get(ref, -math.inf)) >= edge_rails.OWN - edge_rails.EPS:
+                said[i] = (f"{ref}: body {mm:.3f} and land {land:.3f} mm, {edge_rails.OWN:g} is enough at a routed edge without a V-cut (edge_rails.py). "
+                           f"The {edge_rails.TERMS:g} mm of JLCPCB's terms stay open")
+                continue
             if mm < self.waived.get(name, math.inf):
                 return False, "; ".join(said)
             said[i] = f"docs/WAIVERS.md accepts {name} {self.waived[name]:g}, measured {mm:.4g}"

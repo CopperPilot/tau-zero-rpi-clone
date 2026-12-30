@@ -15,10 +15,10 @@
 
 | What | JLCPCB's words or value | Source | Ours |
 |---|---|---|---|
-| Body to board edge | "The distance between the body of the components and the edge of the board must be equal or greater than 2.5mm" | [terms][t], Notes on DFM no. 3 | **Not met.** The connectors overhang by design, and other parts are nearer than 2.5 mm. No exception for connectors is written there |
-| Part to edge, blog | "at least 0.5 mm (ideally 1.0–3.0 mm) away from the board edge and depanelization tabs" | [board outline](https://jlcpcb.com/blog/pcb-board-outline) | CW29 on h12b: body 0.635 mm, land 0.40 mm from the edge. Our own rule is 1.0 mm; row B21 is a draft |
-| Part to a mouse-bite tab, blog | "1.5mm keep-out distance between the tab edge and the nearest component or solder pad" | [mouse bites](https://jlcpcb.com/blog/pcb-mouse-bites) | JLCPCB places the tabs, so this is open until its panel drawing |
-| Part to a routed tab, blog | "1.0mm from V-scores and 0.5mm from tab routes" | [panelization](https://jlcpcb.com/blog/pcb-panelization) | **Open:** CW29's land is 0.40 mm from the edge on h12b. The remark keeps tabs away from the antenna, but JLCPCB has not confirmed it |
+| Body to board edge | "The distance between the body of the components and the edge of the board must be equal or greater than 2.5mm" | [terms][t], Notes on DFM no. 3 | **Not met** by the parts in [edge-rails.md](../../docs/fab/edge-rails.md). Rails probably answer it; JLCPCB has not confirmed it (owner question 16). No exception is written there |
+| Part to edge, blog | "at least 0.5 mm (ideally 1.0–3.0 mm) away from the board edge and depanelization tabs" | [board outline](https://jlcpcb.com/blog/pcb-board-outline) | Our own rule is 0.5 mm for body and land at a routed edge (`edge_rails.py`). **ANT1 is under it:** body 0.30, land 0.40 mm. CW29 on h14: body 0.73, land 0.50 |
+| Part to a mouse-bite tab, blog | "1.5mm keep-out distance between the tab edge and the nearest component or solder pad" | [mouse bites](https://jlcpcb.com/blog/pcb-mouse-bites) | Advice, no term of the order. JLCPCB places the tabs. A 3 mm tab finds this room in very few places: [edge-rails.md](../../docs/fab/edge-rails.md). Asked in owner question 16 |
+| Part to a routed tab, blog | "1.0mm from V-scores and 0.5mm from tab routes" | [panelization](https://jlcpcb.com/blog/pcb-panelization) | **Open for ANT1**, land 0.40 mm. The remark asks for no tab at the antenna; JLCPCB has not confirmed it |
 | Chip to chip | 0201 and 0402: 0.15 mm; 0603 and 0805: 0.18 mm | [SMD spacing][s], "recommended minimum" | **h13** ____________ |
 | Chip to QFN, chip to BGA | 1.0 mm | [SMD spacing][s] | **h13** ____________ |
 | BGA to BGA | 2.0 mm | [SMD spacing][s] | **h13** U1 to UD1: ____________ |
@@ -50,6 +50,7 @@ The blog figures are advice, not terms of the order.
 > Route all four board edges, no V-cut: copper is 0.3 mm from edge. USB-C, HDMI and FPC J1 overhang 1.4 mm: slot rails there. Use mouse-bite tabs away from connectors and antenna. Keep mask 1:1.
 
 - "Keep mask 1:1" has nothing to do with the rails: see the mask openings in [fabrication.md](fabrication.md).
+- **Delivery:** "By default, assembled PCBs will be delivered with edge rails attached." Removal on request with the order, for a fee ([edge rails](https://jlcpcb.com/help/article/how-to-add-edge-rails-fiducials-for-pcb-assembly-order)). The owner chooses; field and price are not read yet.
 - JLCPCB has not answered or confirmed any of this. Its panel drawing comes with the order.
 
 ## Solderability
