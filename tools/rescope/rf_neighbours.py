@@ -3,8 +3,9 @@
     PYTHONPATH=<rea-hardware>/src python tools/rescope/rf_neighbours.py board.kicad_pcb
 
 Limits, our own choice, no data sheet gives one:
-GAP   no fast net (HDMI, USB, DRAM, crystal, switch node) closer to the path on the same layer, ground copper between or not
-LOSS  all sources that can run together cost at most this much sensitivity in the middle case: the board adds no more noise than the receiver has itself
+GAP   no fast net (HDMI, USB, DRAM, crystal, switch node) closer to the path on the same layer, ground copper between or not. USB may come to 0.2 mm:
+      the lands of TYPEC2 are fixed and the path runs between them and the balls of the SoC, and 2400 MHz is a null of 480 Mbit/s. LOSS still counts it
+LOSS  all sources together, HDMI on at 1080p60, cost at most this much sensitivity in the middle case, our design target: the board adds no more noise than the receiver has itself
 PLANE solid ground beside the path's layer, towards the other copper, so that only copper of the same layer counts
 A net without an entry in SOURCES or STILL fails as if it was fast.
 
@@ -18,7 +19,7 @@ ceiling every mm of path within reach counts as if the neighbour ran along it. C
 """
 import argparse
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from math import inf, log10, pi, sin, sqrt
 from pathlib import Path
 
@@ -33,6 +34,8 @@ else:
     import lx_coupling as lx
 
 GAP, LOSS, REACH = .5, 3., 2.
+CLOSER = {r"USB\d_D[PM]": .2}
+FORMATS = {"720p60": 74.25e6}                         # clock of a further HDMI format, printed and not judged
 PATH = ("/Wi-Fi BT AP6212/RF_LINE", "/Wi-Fi BT AP6212/ANT_FEED")
 CHANNELS = np.arange(2412e6, 2473e6, 5e6)
 HZ, FIGURE, STEP, COIL = 2.44e9, 5., .05, 4e-12
@@ -72,6 +75,10 @@ SOURCES = {
 STILL = r"GND|\+.*|unconnected-.*|.*VBUS|.*VBUS_EN|.*_CC\d|Net-\(U1C-(~\{RESET\}|FEL|AC_VRA1)\)|Net-\(U2-RTCLDO\)|"
 
 
+def room(net):
+    return next((g for pattern, g in CLOSER.items() if re.fullmatch(pattern, net)), GAP)
+
+
 def source(net):
     return next((s for pattern, s in SOURCES.items() if re.fullmatch(pattern, net)), None)
 
@@ -92,7 +99,8 @@ def level(s, edge, ceiling=False):
     if s.kind == "hdmi clock" and ceiling:           # another picture format can put a harmonic into the channel, 720p60 has one at 2450 MHz
         return 2 * s.swing / (pi * 33) * abs(sinc(pi * HZ * edge)) / sqrt(2)
     lines = [n for n in range(1, int(2.49e9 / s.rate) + 1) if CHANNELS[0] - 1e7 <= n * s.rate <= CHANNELS[-1] + 1e7]
-    return max((2 * s.swing / (pi * n) * min(1, 1 / (pi * n * s.rate * edge)) / sqrt(2) for n in lines), default=0.)
+    return max((2 * s.swing / (pi * n) * (abs(sinc(pi * n * s.rate * edge)) if s.kind == "hdmi clock" else min(1, 1 / (pi * n * s.rate * edge))) / sqrt(2)
+                for n in lines if s.kind != "hdmi clock" or n % 2), default=0.)
 
 
 def copper(board, layer):
@@ -263,9 +271,9 @@ def screen(board):
                 far = k.get(other, (0., 0.))[0]
                 middle = max(0., middle - far) if middle > far or (middle == far and net < other) else 0.
                 ceiling = ceiling if k[net][1] >= k.get(other, (0., 0.))[1] else 0.
-            rows.append((net, layer, gap, sum(mm for mm, g, _ in r if g < GAP), middle * level(s, s.edges[0]), ceiling * level(s, s.edges[1], True), s))
-            if s.kind != "slow" and gap < GAP:
-                findings.append(f"GAP: {net} runs {gap:.3f} mm beside the path on {layer}, {rows[-1][3]:.1f} mm nearer than {GAP} mm")
+            rows.append((net, layer, gap, sum(mm for mm, g, _ in r if g < GAP), middle * level(s, s.edges[0]), ceiling * level(s, s.edges[1], True), s, middle, ceiling))
+            if s.kind != "slow" and gap < room(net):
+                findings.append(f"GAP: {net} runs {gap:.3f} mm beside the path on {layer}, nearer than {room(net)} mm")
     middle, ceiling = totals(rows)
     if middle > LOSS:
         findings.append(f"LOSS: {middle:.1f} dB of sensitivity in the middle case, over {LOSS:.0f} dB")
@@ -277,6 +285,18 @@ def totals(rows, group=None):
     rows = [r for r in rows if r[6].group != group]
     nodes = sum(r[5] for r in rows if r[6].kind == "node")
     return loss([r[4] for r in rows]), loss([nodes, *(r[5] for r in rows if r[6].kind != "node")])
+
+
+def in_format(rows, clock):
+    """The rows with HDMI at another pixel clock."""
+    out = []
+    for r in rows:
+        s = r[6]
+        if s.group == "HDMI":
+            s = replace(s, rate=clock * (10 if s.kind == "bits" else 1))
+            r = (*r[:4], r[7] * level(s, s.edges[0]), r[8] * level(s, s.edges[1], True), s, *r[7:])
+        out.append(r)
+    return out
 
 
 def distances(board):
@@ -296,9 +316,13 @@ def main():
     board = routing.load((pcb := cli.parse_args().pcb), pcb.with_suffix(".kicad_pro"))
     rows, findings = screen(board)
     print(f"{'net':44} layer   gap mm  mm < {GAP}   middle          ceiling")
-    for net, layer, gap, mm, a, b, _ in rows:
+    for net, layer, gap, mm, a, b, *_ in rows:
         print(f"{net:44} {layer:6} {gap:6.3f} {mm:8.2f} " + "  ".join(f"{dBm(v):6.0f} dBm {loss([v]):4.1f} dB" if v else "  in the other wire" for v in (a, b)))
-    print("all together: %.1f dB middle, %.1f dB ceiling" % totals(rows))
+    print("all together, HDMI at 1080p60: %.1f dB middle, %.1f dB ceiling" % totals(rows))
+    for name, clock in FORMATS.items():
+        other = in_format(rows, clock)
+        parts = [f"{r[0]} {loss([r[4]]):.1f}" for r in other if r[6].kind == "hdmi clock" and r[4]]
+        print(f"HDMI at {name}: %.1f dB middle, %.1f dB ceiling, of it the clock alone in the middle case: " % totals(other) + (", ".join(parts) or "none within reach"))
     print("HDMI off:     %.1f dB middle, %.1f dB ceiling" % totals(rows, "HDMI"))
     print("further than %.0f mm, not summed: " % REACH + ", ".join(f"{n} {d:.1f}" for n, d in sorted(distances(board).items(), key=lambda q: q[1]) if d > REACH and source(n).kind != "slow"))
     print("\n".join(findings) or "PASS")

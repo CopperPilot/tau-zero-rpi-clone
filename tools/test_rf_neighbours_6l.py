@@ -48,8 +48,8 @@ def test_the_quiet_board_passes():
 
 @pytest.mark.parametrize("net", ["HTX0_P", "USB1_DM", "Net-(U2-LX3)", "DDR_CK_P", "SDC0_CLK", "NEW_NET"])
 def test_a_fast_or_unknown_net_too_near_fails(net):
-    assert any(f.startswith("GAP") and net in f for f in rf.screen(beside(net, rf.GAP - .02))[1])
-    assert not any(f.startswith("GAP") for f in rf.screen(beside(net, rf.GAP + .02))[1])
+    assert any(f.startswith("GAP") and net in f for f in rf.screen(beside(net, rf.room(net) - .02))[1])
+    assert not any(f.startswith("GAP") for f in rf.screen(beside(net, rf.room(net) + .02))[1])
 
 
 @pytest.mark.parametrize("net", ["+3V3", "PMU_SDA"])
@@ -116,3 +116,13 @@ def test_ground_between_needs_width_and_vias():
         return {r[0]: r for r in rf.screen(replace(b, tracks=[*b.tracks, strip], vias=vias))[0]}["HTX0_P"]
     bare, good = volts(.2, b.vias), volts(.2, vias)
     assert isclose(20 * log10(good[4] / bare[4]), -5, abs_tol=.1) and good[5] == bare[5]
+
+
+def test_usb_alone_may_come_nearer():
+    assert rf.room("USB1_DM") == .2 and rf.room("USB1_VBUS_EN") == rf.room("HTX0_P") == rf.GAP
+
+
+def test_the_clock_counts_in_720p60_only():
+    rows, findings = rf.screen(beside("HTXC_P", .6))
+    assert findings == [] and rows[0][0] != "HTXC_P"
+    assert rf.totals(rf.in_format(rows, 74.25e6))[0] > rf.totals(rows)[0] + 1
