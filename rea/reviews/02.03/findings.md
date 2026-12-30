@@ -1,15 +1,15 @@
 # Findings of the second reader on 02.03
 
-**NOT SIGNED.** Read on h12b (md5 1b384b66453dce36730cd495c8ae3e21), 30 Dec 2026. Every number is in [index.md](index.md) and its drawings, which `tools/land_overlays.py` writes again on the final board. This page is written by hand. All numbers in mm.
+**NOT SIGNED.** Read on h12b (md5 1b384b66453dce36730cd495c8ae3e21) and again on the rehearsal board h14 (md5 43e7134c15531fd5d3220aa7164365e2, fab/trial-h14 01bd302), 30 Dec 2026. Every number is in [index.md](index.md) and its drawings, which `tools/land_overlays.py` writes again on the final board. This page is written by hand. All numbers in mm.
 
-**No wrong land, number or view.** Three doubts:
+**No wrong land, number or view.** No land of any part changed between the two boards. Two doubts are left, one is cured:
 
 1. **U1 and UD1 have ball lands under IPC-7352's least.** Neither maker gives a land. The least is 25 % under the ball, second hand (see Sources).
    - UD1: 0.350 for a 0.50 ball, 30 % under it. Least 0.375, nominal 0.40.
    - U1: 0.256 for a 0.35 ball, 27 % under it. Least 0.2625, nominal 0.28. This is a miss of 0.007.
-   - The joint works, with less margin. U1's paste opening has an area ratio of 0.64 with a 0.10 stencil. TI recommends 0.66 or more (SPRAA99C).
+   - The joint works, with less margin. U1's paste opening is 0.300 since h14, area ratio 0.75 with a 0.10 stencil. TI recommends 0.66 or more (SPRAA99C). It was 0.256 and 0.64 before.
    - U1: another board works with 0.254. UD1: no working board we found has a land as small as ours. See "Lands on other boards".
-2. **U2 and U61 have paste on 100 % of the exposed pad.** That can lift the part or trap voids. Split the opening, or ask JLCPCB whether they reduce it.
+2. **Cured in h14: U2 and U61 had paste on 100 % of the exposed pad.** Now U2 has 4 windows of 0.66 x 0.66 (64 %), U61 has 12 of 0.85 x 0.90 (63 %).
 3. **DP40's housing stands 0.14 from UW1's body, before tolerances.** It lies over the outer 0.11 of UW1's pads 23 to 33, where solder stands. The nearest copper is 0.22 away.
    No short, but the header can sit tilted. Fit DP40 after UW1 and look at it on the first board.
 
@@ -36,14 +36,14 @@ Read from the public board files on 30 Dec 2026. Diameter of the land, and how f
 What the Chameleon proves, and what not:
 
 - **U1 is covered:** ours is 0.256, theirs 0.254. **UD1 is not covered:** ours is 0.350, theirs 0.356. The difference is 0.006, but ours is the smaller one. Growing UD1 to 0.356 would bring 4 balls to 0.099 from other copper, just under JLCPCB's 0.10.
-- **It supports the land diameter, not our joint.** Its mask opens 0.050 and 0.102 past the land on each side, ours opens 1:1. With JLCPCB's +/-0.02 the mask can cover part of our land's edge. Its paste for U1 is 0.304, ours is as large as the land.
+- **It supports the land diameter, not our joint.** Its mask opens 0.050 and 0.102 past the land on each side, ours opens 1:1. With JLCPCB's +/-0.02 the mask can cover part of our land's edge. Its paste for U1 is 0.304, ours is 0.300 since h14.
 - **"Tested" is a short test:** a kernel and a small initramfs loaded over USB (FEL). The README says the full image was not booted. Nothing is said about solder yield or life.
 - Nothing shows that the boards on sale were made from this Gerber of 2022.
 
 Other notes:
 
 - Mask 0 is the value in the board file. What the fab makes of it shows only in its production file.
-- Chameleon prints U1's paste through 0.304, wider than its land. That is an area ratio of 0.76 with a 0.10 stencil, ours is 0.64.
+- Chameleon prints U1's paste through 0.304, wider than its land. That is an area ratio of 0.76 with a 0.10 stencil. Ours is 0.75 since h14.
 - Bogdan8266/h616-board (0.31 and 0.40) is untested by its own README, so it is no proof. MangoPi: no public board file found.
 - JLCPCB: BGA lands of 0.20 and up, 0.20 to 0.25 only with ENIG, 0.10 from land to track (0.09 at the least). U4, U5 and U9 have 0.20, so the board needs ENIG.
 
@@ -59,7 +59,9 @@ Room on h12b if the lands grow, against JLCPCB's 0.10 from a BGA land to other c
 
 All values are in the index, section "Tolerance stack". No terminal can miss its land and no pin jams in its hole, with every tolerance added.
 
-- **24 footprints are under IPC's least somewhere.** For 18 of them the land is the maker's own or in the maker's range, so the maker accepts the smaller fillet. The other six: Q2, Q4 and Q5, U1, U2, U61, UD1.
+- **24 footprints are under IPC's least somewhere.** For 15 of them the land is the maker's own or in the maker's range, so the maker accepts the smaller fillet. The other nine: Q2, Q4 and Q5, U1, U2, U6, U61, UD1, ED11 and ED12, and the 0201 capacitors on KiCad's land (CD2 and others). An earlier version of this page said 18 and six: it counted three lands as the maker's own that differ from them.
+- 0201 on KiCad's land: heel 0.036 under the least. ED11, ED12: side 0.019 under. Small.
+- U6: toe 0.065, heel 0.110, side 0.025 under the least, at pads 2 and 5. Those lands follow TI's drawing; only the corner lands of U6 are larger than TI's.
 - U2, U61: heel 0.050 and 0.046 under the least. U2 also toe 0.021 and side 0.008. Small.
 - Q4, Q5: toe 0.015 under the least. The lead tolerance is assumed.
 - Q2: heel 0.37 under the least, because JEDEC allows feet that reach far in and the land ends before them. At least 0.325 of each foot lies on the land. AOS gives no outline.
