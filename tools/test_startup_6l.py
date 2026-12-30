@@ -94,7 +94,7 @@ def test_a_bulk_capacitor_behind_u4_resets_a_board_at_its_peak(spice):
 def test_a_start_does_not_depend_on_the_assumed_numbers(spice):
     """STARTUP.md, row "48 corners"."""
     rows = sim.sweep(spice)
-    assert len(rows) == 48 and min(r[1] for r in rows) > 4.3 > sim.HOLD_V and min(r[3] for r in rows) > 5.0
+    assert len(rows) == 48 and min(r[1] for r in rows) > 4.5 > sim.HOLD_V and min(r[3] for r in rows) > 5.0
 
 
 def test_u8_may_start_again_on_the_ramp_and_always_ends_up(spice):

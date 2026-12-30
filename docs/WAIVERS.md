@@ -120,7 +120,7 @@ An accepted row moves into the first table and gets a number there.
 
 D8 (start of VCC_IO against VCC_PLL, at most 64 ms apart) was **refused** and removed on 29 Dec: no source supports 64 ms. The owner moved the measurement to the first board on 29 Dec, [TABLES.md](fab/electrical/TABLES.md) section 8 row 19. It is no waiver. D9 (CEC) became row 21.
 
-**D10, draft of 30 Dec, waits for a decision:** lowest +5V over the 48 start corners in `tools/test_startup_6l.py`. The test already has the new value, so that it can run; it counts as an open deviation until this is decided.
+**D10, draft of 30 Dec, waits for a decision:** lowest +5V over the 48 start corners in `tools/test_startup_6l.py`. **The test keeps 4.5 V and so fails** until a second reader has confirmed the 3.94 V of U8 and that no other load on +5V needs more. The starts of U8 on the ramp are not covered by this draft; they are a stated finding, TABLES.md 2f and BRINGUP 11.18.
 
 | # | Limit | Old | New | Source | Our value, **calculated, not measured** | Risk at bring-up |
 |---|---|---|---|---|---|---|

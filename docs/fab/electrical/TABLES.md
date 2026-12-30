@@ -121,7 +121,7 @@ Allwinner's data sheet gives no currents ("contact Allwinner FAE", H p35), but i
 | VCC_TV | U10.1 -> U1.H20 | 1.78-1.98 V (H p35) | 1.782-1.818 V | **2 mV** for supply and ground copper together, the tightest row | D | **PASS if the copper holds**. TV-out is not used, so a miss costs no function we need, but the limit stays |
 | Other 1.8 V balls | U2.15 -> U1.D11,D12,F18,L14 | 1.62-1.98 V, VDD18_DRAM 1.70-1.98 V (H p35) | 1.746-1.854 V | 46 mV | D | PASS |
 | PMIC, U3 and U8 input | U2.2/.17/.20, U3.4, U8.10 | 5.5 V recommended (X p9, B p2, K p5), 6 V absolute for U3 and U8 | At most 5.36 V with a 5.1 V +5 % supply. The cut-off of U6 is at 5.52-5.89 V | 0.14 V; 0.11 V to absolute at the cut-off | C | PASS; between 5.5 and 5.89 V above recommended |
-| CP26 on +5V | T520B107M010ATE070 | 10 V up to 105 C, 9.0 V recommended (KEMET T2076 of 2026-12-03, p7, p24, p32) | At most 5.36 V; 5.89 V when U6 cuts off late | 3.6 V; 3.1 V in the fault | D | PASS. **h13 still has the T490B157M010ATE500: FAIL.** 5.36 V is over the 5.0 V that KEMET recommends at most at any temperature (T2004 p7). Its rating above 40 C is 5.0 V by the table there, by the chart beside it 8.3 V at 55 C and 5.36 V at about 82 C |
+| CP26 on +5V | T520B107M010ATE070 | 10 V up to 105 C, 9.0 V recommended (KEMET T2076 of 2026-12-03, p7, p24, p32) | At most 5.36 V; 5.89 V when U6 cuts off late | 3.6 V; 3.1 V in the fault | D | PASS for the voltage. **Pulse current of up to 6.1 A: stated risk, no pass** (2f). **h13 still has the T490B157M010ATE500: FAIL.** 5.36 V is over the 5.0 V that KEMET recommends at most at any temperature (T2004 p7). Its rating above 40 C is 5.0 V by the table there, by the chart beside it 8.3 V at 55 C and 5.36 V at about 82 C |
 | +5V, lowest | U6.6 | The floor of waiver 10 (docs/WAIVERS.md) | 4.661 V at 4.845 V at the plug with the full budget | 25 mV for copper | A (efficiency) | **OPEN**: judged on the layout, then measured |
 | TYPEC2, J1 and header 5 V | U4.B2, U9.B2 | 4.75-5.25 V (U p178 printed) | 4.916 / 4.915 V lowest, 5.204 V highest | 165 mV for copper | C | PASS |
 | HDMI 5 V | U5.B2 | 4.8-5.3 V (HDMI 1.3 p68) | 4.940-5.204 V | 140 mV for copper | C | PASS |
@@ -382,7 +382,7 @@ What needs the hold-up:
 | Ripple current, p24 | 1.3 A effective, 100 kHz, 45 C; 0.7 of it from 45 to 85 C (p34) | no, it is a limit of heating. 6.1 A for 60 us in 5 mOhm is 0.01 mJ, 4.2 A in 70 mOhm 0.07 mJ, against 127 mW allowed all the time (p35) |
 | Surge voltage, p36 | 13 V, tested through 33 Ohm, so 0.4 A | no, it says nothing about 6 A |
 
-So the pulse is **not proven to be allowed**, and nothing found forbids it. It only comes from a bad contact under load. To settle it: ask KEMET for the current of its surge test.
+**Stated risk, not a pass:** the pulse is not proven to be allowed, and nothing found forbids it. It only comes from a bad contact under load. To settle it: ask KEMET for the current of its surge test.
 
 ## 3. USB-C (R4.06)
 | Check | Netlist | Requirement (source) | Ours | Margin | Basis | Result |
