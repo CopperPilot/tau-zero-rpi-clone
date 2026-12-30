@@ -195,3 +195,42 @@ def test_a_part_that_is_not_over_the_board_is_an_error():
     grid = plain(20, 20)
     with pytest.raises(ValueError, match="U4 does not lie on the board"):
         field.Field(grid, {"U4": ("F", [(grid.at(20, 20), 1.)], (20.5, 20.5, 21.5, 21.))}, MIDDLE)
+
+
+class Even:
+    """U1 is ``air`` + 20 C/W times what it takes."""
+    def steady(self, watts, air):
+        return air + 20 * watts["U1"]
+
+    def of(self, t, ref):
+        return t
+
+
+def test_the_slowdown_stops_at_70_c_or_at_480_mhz():
+    low = thermal.CPU["480 MHz"] / thermal.CPU["1008 MHz, speed grade 4"]
+    assert field.slowed(1.68, 1) == pytest.approx(field.like_n1(1.68)) and field.slowed(1.68, 0)["U1"] == field.IDLE["U1"]
+    assert field.settled(Even(), 1.68, 25) == (pytest.approx(48.8), 1.)                         # never gets to 70 C
+    t, speed = field.settled(Even(), 1.68, 50)
+    assert t == pytest.approx(field.SLOW, abs=.1) and low < speed < 1
+    t, speed = field.settled(Even(), 1.68, 60)
+    assert t > field.SLOW and speed == low
+
+
+def test_the_x5r_table_is_sorted_and_readme_repeats_it():
+    text = (ROOT / "docs/fab/electrical/TABLES.md").read_text()
+    text = text[text.index("#### X5R capacitors against 85 C"):text.index("### 5e.")]
+    for said in ("**Calculated, not measured.**", "not the release board", "not below 480 MHz", "own heating", "--lands"):
+        assert said in text, said
+    rows = [[c.strip() for c in l.split("|")[1:-1]] for l in text.splitlines() if re.match(r"\| C[A-Z]?\d+ \|", l)]
+    pair = lambda c: [tuple(int(x) for x in re.findall(r"\d+", part)) for part in c.split(" / ")]
+    warm = [pair(r[2])[1] for r in rows]                # radio and HDMI, slowed, 40 C air: middle, hot end
+    assert len({r[0] for r in rows}) == len(rows) and [w[0] for w in warm] == sorted((w[0] for w in warm), reverse=True)
+    for r, w in zip(rows, warm):
+        over = [int(x) for x in re.findall(r"[+-]\d+", r[3])]
+        assert all(abs(o - (v - 85)) <= 1 for o, v in zip(over, w)), r
+    heat = (ROOT / "README.md").read_text()
+    line, = [l for l in heat.splitlines() if l.startswith("| Everything in use, slowed down to 480 MHz, 25 °C air: the X5R")]
+    shown = [int(x) for x in re.findall(r"(\d+) to (\d+) °C", line)[0] + re.findall(r"(\d+) to (\d+) °C", line)[1]]
+    calm, busy = ([pair(r[k])[0][0] for r in rows] for k in (5, 6))
+    assert shown == [min(calm), max(calm), min(busy), max(busy)] and min(calm) > 85
+    assert "a short circuit is not excluded" in line and f"all {len(rows)}" in line

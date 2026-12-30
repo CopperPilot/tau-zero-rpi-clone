@@ -91,6 +91,26 @@ def scenes(interface):
 IDLE = {"U1": .55, "UD1": .1, "U2": .19, "U3": .05, "UW1": .08}   # 0.97 W of N1, division assumed
 
 
+def slowed(total, speed):
+    """like_n1 with the CPU at ``speed``: 1 at 1008 MHz. What U1 and U2 take above idle goes with clock x voltage squared, assumed."""
+    watts = like_n1(total)
+    return watts | {r: IDLE[r] + (watts[r] - IDLE[r]) * speed for r in ("U1", "U2")}
+
+
+def settled(field, total, air):
+    """(C at every node, speed) once the firmware has slowed the CPU down: U1 at SLOW, but the clock not below 480 MHz (assumed)."""
+    low, high = thermal.CPU["480 MHz"] / thermal.CPU["1008 MHz, speed grade 4"], 1.
+    for speed in (high, low):
+        t = field.steady(slowed(total, speed), air)
+        if (field.of(t, "U1") <= SLOW) == (speed == high):
+            return t, speed
+    for _ in range(7):
+        speed = (low + high) / 2
+        t = field.steady(slowed(total, speed), air)
+        low, high = (speed, high) if field.of(t, "U1") < SLOW else (low, speed)
+    return t, speed
+
+
 def convection(rise, air, length, face):
     """W/(mm2 K). Horizontal plate, length = area / perimeter in mm. Up: 0.59 Ra^1/4 (Goldstein, Sparrow, Jones 1973, 200 < Ra < 1e4) and 0.54 above
     (McAdams); down: 0.27 Ra^1/4. A vertical board lies between the two faces."""
@@ -424,13 +444,45 @@ def picture(path, field, t, title):
     plt.close(fig)
 
 
+def lands(fields, refs, limit=85):
+    """Rows of the hottest cell under the lands of ``refs``: [(ref, {(condition, air): (middle, hot end)})], the highest excess over ``limit`` first."""
+    slow = [n for n in scenes(0) if "480 MHz" in n]
+    out = {r: {} for r in refs}
+    for air in (25, 40):
+        both = {c: fields[c] for c in ("middle", "high")}
+        maps = {("slowed", total): {c: settled(f, total, air)[0] for c, f in both.items()} for total in (1.68, 2.21)}
+        maps |= {("1008 MHz", 2.21): {c: f.steady(like_n1(2.21), air) for c, f in both.items()}}
+        maps |= {(n, None): {c: f.steady(scenes(CORNERS[c]["interface"])[n], air) for c, f in both.items()} for n in slow}
+        for key, t in maps.items():
+            for r in refs:
+                out[r][key, air] = tuple(f.of(t[c], r) for c, f in both.items())
+    print(f"| Part | Busy cores, slowed | + radio and HDMI, slowed | Over {limit} C, 40 C air | The same held at 1008 MHz | " + " | ".join(slow) + " |\n|" + "---|" * (5 + len(slow)))
+    rows = sorted(out.items(), key=lambda row: -row[1][("slowed", 2.21), 40][0])
+    for r, v in rows:
+        cell = [" / ".join("{:.0f} ({:.0f})".format(*v[key, air]) for air in (25, 40)) for key in maps]
+        cell.insert(2, "{:+.0f} ({:+.0f})".format(*(x - limit for x in v[("slowed", 2.21), 40])))
+        print(f"| {r} | " + " | ".join(cell) + " |")
+    print()
+    for key in maps:
+        for air in (25, 40):
+            print(f"- {key[0]}{f', {key[1]} W' if key[1] else ''}, {air} C air: over {limit} C at the middle {sum(v[key, air][0] > limit for _, v in rows)}, at the hot end {sum(v[key, air][1] > limit for _, v in rows)} of {len(rows)}")
+    return rows
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     cli.add_argument("board", type=Path)
     cli.add_argument("--png", type=Path, help="map of the board, everything in use at 1008 MHz, SYS 0 W, 25 C air")
     cli.add_argument("--cell", type=float, default=.5, help="mm")
+    cli.add_argument("--lands", metavar="REF,REF", help="only the board under the lands of these parts, middle (hot end), in 25 / 40 C air")
     args = cli.parse_args()
     grid, bodies = read(args.board, args.cell)
+    if args.lands:
+        refs = args.lands.split(",")
+        if missing := [r for r in refs if r not in bodies]:
+            raise SystemExit(f"FAIL no such part: {', '.join(missing)}")
+        lands({c: Field(grid, bodies, CORNERS[c]) for c in ("middle", "high")}, refs)
+        return
     if missing := [r for r in loads(1.) if r not in bodies and r != "copper"]:
         raise SystemExit(f"FAIL no such part: {', '.join(missing)}")
     print(f"{args.board}, md5 {hashlib.md5(args.board.read_bytes()).hexdigest()[:8]}, cells of {args.cell} mm. **Calculated, not measured.**\n")

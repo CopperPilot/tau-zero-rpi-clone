@@ -189,7 +189,7 @@ The H616 is on the front of the board, beside the memory chip. The 40-pin header
 
 **A wider heatsink over both is possible by the heights of the parts, but not as a plain flat plate.** By the 3D models the SoC is 1.25 mm high and the PMIC 0.76 mm: a thermal pad of about 0.5 mm has to fill the gap (calculated with 3 W/(m·K)). The coil between them (LP3) is 1.0 mm high and must not touch metal; the plate clears it by 0.25 mm. The radio module beside them is 1.51 mm high, higher than the SoC, so the plate must leave it out, and so must it the USB-C sockets (3.2 mm). We have chosen no such heatsink, and what the metal does to the antenna is not calculated.
 
-**Conditions calculated above a limit**, without a heatsink. Limits: 70 °C at the SoC (it slows down), 105 °C at the SoC (shutdown), 95 °C at the case of the memory chip, 125 °C for the PMIC, the converters and the radio.
+**Conditions calculated above a limit**, without a heatsink. Limits: 70 °C at the SoC (it slows down), 105 °C at the SoC (shutdown), 95 °C at the case of the memory chip, 125 °C for the PMIC, the converters and the radio, 85 °C for capacitors with X5R ceramic.
 
 | Condition | Calculated | Limit |
 |---|---|---|
@@ -198,6 +198,7 @@ The H616 is on the front of the board, beside the memory chip. The 40-pin header
 | **Everything in use, slowed down to 480 MHz, SYS at 0 W, 25 °C air** | **PMIC 126 °C (116 to 157)**; SoC and memory over theirs, see the table below | 125 °C |
 | The same with SYS at 1.5 W | PMIC 168 °C (154 to 204) | 125 °C |
 | Everything in use at 1008 MHz, before it slows down, SYS at 0 / 1.5 W, 25 °C air | PMIC 146 / 187 °C, SoC 151 / 206 °C, memory 111 / 131 °C, radio 134 / 157 °C, 3.3 V converter 131 / 145 °C | 125, 105, 95, 125, 125 °C |
+| Everything in use, slowed down to 480 MHz, 25 °C air: the X5R capacitors, all 61 | 93 to 121 °C with SYS at 0 W, 106 to 160 °C with 1.5 W, if it lasted. Outside the makers' limit: capacitance no longer guaranteed, shorter life, and a short circuit is not excluded ([table](docs/fab/electrical/TABLES.md#x5r-capacitors-against-85-c)) | 85 °C |
 | Four busy cores with radio and HDMI (2.21 W), 40 °C air | SoC 96 to 113 °C, up to 120 °C if the similar board took less power than assumed | 105 °C |
 | 1008 MHz at the maxima of the design guide, supply SYS at 0 W, 25 °C air | SoC 96 °C, or 110 °C if the memory supply takes the guide's 1 A | 105 °C |
 | The same in 40 °C air | SoC 111 °C, or 125 °C | 105 °C |
