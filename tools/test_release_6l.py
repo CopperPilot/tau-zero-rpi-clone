@@ -350,3 +350,40 @@ def test_a_known_fault_fails_as_long_as_the_part_is_fitted(rel, parts, ok):
     assert row.ok is (ok is True)
     if ok is False:
         assert "C696794" in row.result and "50 %" in row.result
+
+
+LEFT = [("ramp-io", "[sequence] unproven UW1.22@rise to UW1.22@full"), ("reset-dram", "[sequence] unproven U1.L10@valid to U1.A16@release"),
+        ("reset-io", "[sequence] unproven U1.D10@valid to U1.A16@release"), ("WL_LPO", "[evidence] Missing bounded period jitter"),
+        ("DP40/UW1", "[heuristic] Body gap 0.140000 mm below design allowance 0.2 mm"),
+        ("rea/margins.json", "Missing or stale channel evidence for ddr3l-read-setup, ddr3l-ca-hold, usb0-eye, hdmi-eye, pdn-impedance"),
+        ("", "[ddr] 52 DDR signal vias have no GND via within 25 mil"), ("DDR_BYTE0", "[high_speed] DDR_BYTE0: lengths spread 2.96 mm")]
+
+
+def test_what_the_owner_accepted_is_named_apart():
+    """docs/BRIEF.md, Owner decisions, 30 Dec, second set. Only the points A to D that he names, a finding with several names in parts."""
+    known, rest = r.owner_accepted(LEFT)
+    assert [(point, where, text.split(" (")[0]) for point, where, text in known] == [
+        ("A, Q1", "ramp-io", LEFT[0][1]), ("A, Q7", "reset-dram", LEFT[1][1]), ("A, Q2", "WL_LPO", LEFT[3][1]), ("B, Q8", "DP40/UW1", LEFT[4][1]),
+        ("D, Q12", "rea/margins.json", "no evidence for ddr3l-read-setup, ddr3l-ca-hold"), ("A, Q3", "rea/margins.json", "no evidence for usb0-eye")]
+    assert rest == [LEFT[2], ("rea/margins.json", "no evidence for hdmi-eye, pdn-impedance"), LEFT[6], LEFT[7]]        # row 30, 5b and the rest stay open
+
+
+@pytest.mark.parametrize("where, text", [
+    ("DP40/UW1", "[heuristic] Body gap 0.139000 mm below design allowance 0.2 mm"), ("DP40/U1", "[heuristic] Body gap 0.140000 mm below design allowance 0.2 mm"),
+    ("ramp-io", "[sequence] wrong order"), ("oscillator2", "[sequence] unproven x"), ("WL_LPO", "[evidence] jitter 300 ns over the limit")])
+def test_a_worse_or_another_finding_is_not_accepted(where, text):
+    assert r.owner_accepted([(where, text)]) == ([], [(where, text)])
+
+
+def test_the_accepted_group_changes_no_verdict(rel):
+    rel.add("Gate board.critical", "x", 1, False, "1 open errors")
+    rel.accepted = [("A, Q1", "ramp-io", "unproven")]
+    assert not rel.write([])
+    text, data = (rel.out / "RELEASE.md").read_text(), json.loads((rel.out / "release.json").read_text())
+    assert "## Red, accepted by the owner, not proven" in text and "ramp-io" in text and "**FAIL: 1 of 1 rows fail.**" in text
+    assert data["passed"] is False and data["failed"] == ["Gate board.critical"] and data["accepted_by_owner"] == [["A, Q1", "ramp-io", "unproven"]]
+
+
+def test_without_the_list_of_the_gate_nothing_is_accepted(rel):
+    r.read_left(rel, "board.critical", rel.root / "none.json")
+    assert rel.accepted == [] and rel.failed == ["Open errors of board.critical"]
