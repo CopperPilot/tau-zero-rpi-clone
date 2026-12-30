@@ -1,0 +1,438 @@
+{
+ "board": "h12b.kicad_pcb",
+ "sha256": "b2c2817ba8aa176b376ca67ae1e4e303f57ae19a80a5493f0d02317c9398b580",
+ "footprints": {
+  "ANT-SMD_4P-L1.0-W0.5_2450AT07A0100001T": {
+   "geometry": "41977dec8e59b61f",
+   "refs": "ANT1",
+   "codes": "C50311081",
+   "file": "ANT-SMD_4P-L1.0-W0.5_2450AT07A0100001T.svg",
+   "difference": 0.0,
+   "verdict": "fits",
+   "stack": "-0.075 / -0.015 / -0.175 / -0.058 / -0.100 / -0.044 / 0.025 / -: no published least"
+  },
+  "AP6212_12x12_P0.90_AMPAK": {
+   "geometry": "c12d9fc5fcb79759",
+   "refs": "UW1",
+   "codes": "C2798300",
+   "file": "AP6212_12x12_P0.90_AMPAK.svg",
+   "difference": 0.0,
+   "verdict": "fits",
+   "stack": "+0.125 / +0.185 / -0.125 / -0.065 / -0.075 / -0.056 / 0.750 / -: no published least"
+  },
+  "BGA-284_L14.0-W12.0-P0.65-TL": {
+   "geometry": "93d08cd5a322c637",
+   "refs": "U1",
+   "codes": "C5365289",
+   "file": "BGA-284_L14.0-W12.0-P0.65-TL.svg",
+   "difference": 0.012,
+   "verdict": "fits",
+   "stack": "land is 73 % of the ball / 51 to 102 % over all tolerances / - / - / -: BELOW IPC least: land 0.256, least 0.262"
+  },
+  "CRYSTAL-SMD_4P-L2.0-W1.6-BL": {
+   "geometry": "1fedd79304304e58",
+   "refs": "XS1",
+   "codes": "C5210655",
+   "file": "CRYSTAL-SMD_4P-L2.0-W1.6-BL.svg",
+   "difference": 0.0,
+   "verdict": "fits",
+   "stack": "+0.025 / +0.085 / -0.175 / -0.045 / +0.025 / +0.085 / 0.600 / -: no published least"
+  },
+  "CRYSTAL-SMD_4P-L3.2-W2.5-BL": {
+   "geometry": "1e05516765c07b1e",
+   "refs": "YW1",
+   "codes": "C136078",
+   "file": "CRYSTAL-SMD_4P-L3.2-W2.5-BL.svg",
+   "difference": 0.0,
+   "verdict": "fits",
+   "stack": "+0.075 / +0.135 / +0.175 / +0.235 / +0.125 / +0.144 / 0.900 / -: no published least"
+  },
+  "C_0201_0603Metric": {
+   "geometry": "631c73579e6604d6",
+   "refs": "CD2-5 CD16 CE1 CP12-13 CP15 CS1-3 CS7-12 CS14 CS20 CW20-21 CW27-29",
+   "codes": "C62164 C76932 C85901 C170153 C190183 C272854 C285110 C326573 C541209 C1329438",
+   "file": "C_0201_0603Metric.svg",
+   "difference": 0.085,
+   "verdict": "accepted, see note",
+   "stack": "+0.130 / +0.189 / -0.160 / -0.045 / -0.070 / -0.011 / 0.090 / -: BELOW IPC least, with the maker's own land: heel -0.045 (pad 1), least +0.00"
+  },
+  "C_0201_0603Metric_C335103": {
+   "geometry": "a7763735d73bf582",
+   "refs": "C3-4 C52 C55-57 CP11",
+   "codes": "C335103 C6204143",
+   "file": "C_0201_0603Metric_C335103.svg",
+   "difference": 0.062,
+   "verdict": "fits",
+   "stack": "+0.075 / +0.134 / -0.215 / -0.100 / -0.072 / -0.013 / 0.035 / -: BELOW IPC least, with the maker's own land: heel -0.100 (pad 1), least +0.00"
+  },
+  "C_0402_1005Metric_C15525": {
+   "geometry": "c2af664a4c4cc788",
+   "refs": "C11 C16-17 C50 C58-59 CC1 CC7 CD1 CH2 CP2-5 CP7-8 CP10 CS4 CS6 CS21 CU4",
+   "codes": "C15525 C307331 C315248",
+   "file": "C_0402_1005Metric_C15525.svg",
+   "difference": 0.052,
+   "verdict": "fits",
+   "stack": "+0.073 / +0.140 / -0.237 / -0.091 / -0.095 / -0.028 / 0.113 / -: BELOW IPC least, with the maker's own land: heel -0.091 (pad 1), least +0.00"
+  },
+  "C_0603_1608Metric": {
+   "geometry": "8ba032328f3bf3e3",
+   "refs": "C41 C43 C45-49 C53-54 CW23 CW25",
+   "codes": "C59461 C86295 C140782",
+   "file": "C_0603_1608Metric.svg",
+   "difference": 0.075,
+   "verdict": "accepted, see note",
+   "stack": "+0.250 / +0.317 / -0.200 / -0.003 / -0.100 / -0.033 / 0.100 / -: at or above IPC least"
+  },
+  "C_0603_1608Metric_C96446": {
+   "geometry": "a3275fcb7efb025e",
+   "refs": "C5 C40 C44 CP1 CP6 CP9",
+   "codes": "C86295 C96446",
+   "file": "C_0603_1608Metric_C96446.svg",
+   "difference": 0.038,
+   "verdict": "fits",
+   "stack": "+0.213 / +0.280 / -0.238 / -0.040 / -0.100 / -0.033 / 0.100 / -: BELOW IPC least, with the maker's own land: heel -0.040 (pad 1), least +0.00"
+  },
+  "C_Murata_GRM033_KE14": {
+   "geometry": "a087b8d124767967",
+   "refs": "C12 C42 C51 CC2 CC4-6 CC8 CD6-15 CH1 CP14 CP27 CS5 CS13 CS15-19 CU7 CW24 CW26",
+   "codes": "C85923",
+   "file": "C_Murata_GRM033_KE14.svg",
+   "difference": 0.057,
+   "verdict": "fits",
+   "stack": "+0.030 / +0.072 / -0.110 / -0.027 / -0.065 / -0.023 / 0.090 / -: BELOW IPC least, with the maker's own land: toe +0.072 (pad 1), least +0.10; heel -0.027 (pad 1), least +0.00"
+  },
+  "C_Samsung_CL05_015": {
+   "geometry": "a7a97c731cad7f36",
+   "refs": "CW22",
+   "codes": "C368809",
+   "file": "C_Samsung_CL05_015.svg",
+   "difference": 0.06,
+   "verdict": "fits",
+   "stack": "+0.070 / +0.135 / -0.200 / -0.061 / -0.090 / -0.025 / 0.150 / -: BELOW IPC least, with the maker's own land: heel -0.061 (pad 1), least +0.00"
+  },
+  "DFN-2L_L1.0-W0.6-P0.65-BI": {
+   "geometry": "a0fb04984ca411a9",
+   "refs": "ED8 ED16",
+   "codes": "C2905641",
+   "file": "DFN-2L_L1.0-W0.6-P0.65-BI.svg",
+   "difference": 0.13,
+   "verdict": "accepted, see note",
+   "stack": "-0.030 / +0.020 / -0.070 / +0.020 / -0.050 / -0.000 / 0.170 / -: at or above IPC least"
+  },
+  "D_DFN0603-2_TPESD0P2RF": {
+   "geometry": "af423011aeddd44d",
+   "refs": "ED20-27",
+   "codes": "",
+   "file": "D_DFN0603-2_TPESD0P2RF.svg",
+   "difference": 0.0,
+   "verdict": "fits",
+   "stack": "-0.037 / +0.004 / -0.112 / -0.043 / -0.063 / -0.021 / 0.108 / -: at or above IPC least"
+  },
+  "FPC-SMD_24P-P0.50_05A20L24P": {
+   "geometry": "c18c18f1ffcfe16d",
+   "refs": "J1",
+   "codes": "C5362158",
+   "file": "FPC-SMD_24P-P0.50_05A20L24P.svg",
+   "difference": 0.003,
+   "verdict": "fits",
+   "stack": "not given / not given / -0.040 / +0.002 / not given / -: no published least"
+  },
+  "HDMI-SMD_A71-05H4-111N1": {
+   "geometry": "8d8554ad22fd79e6",
+   "refs": "HDMI1",
+   "codes": "C2682170",
+   "file": "HDMI-SMD_A71-05H4-111N1.svg",
+   "difference": 0.08,
+   "verdict": "accepted, see note",
+   "stack": "-0.025 / +0.041 / not given / -0.045 / -0.029 / not given / +0.120: no published least"
+  },
+  "HDR-TH_40P-P2.54-V-M-R2-C20-S2.54": {
+   "geometry": "24fdf7ba0a97e170",
+   "refs": "DP40",
+   "codes": "C50980",
+   "file": "HDR-TH_40P-P2.54-V-M-R2-C20-S2.54.svg",
+   "difference": 0.05,
+   "verdict": "fits",
+   "stack": "- / - / - / - / +0.115: no published least"
+  },
+  "HRO_TYPE-C-31-M-12": {
+   "geometry": "3e8630fdb714b5dc",
+   "refs": "TYPEC1-2",
+   "codes": "C165948",
+   "file": "HRO_TYPE-C-31-M-12.svg",
+   "difference": 0.085,
+   "verdict": "accepted, see note",
+   "stack": "+0.015 / +0.082 / not given / -0.050 / -0.000 / not given / +0.020: no published least"
+  },
+  "IND-SMD_L2.5-W2.0-B": {
+   "geometry": "04e0c043df3cd0a9",
+   "refs": "LW1",
+   "codes": "C2849424",
+   "file": "IND-SMD_L2.5-W2.0-B.svg",
+   "difference": 0.2,
+   "verdict": "fits",
+   "stack": "-0.025 / +0.045 / -0.175 / -0.105 / -0.150 / -0.079 / 0.675 / -: no published least"
+  },
+  "KEMET_T490_B_3528_21_DensityB": {
+   "geometry": "8fae1dcd9fba1be7",
+   "refs": "CP26",
+   "codes": "C696794",
+   "file": "KEMET_T490_B_3528_21_DensityB.svg",
+   "difference": 0.0,
+   "verdict": "fits",
+   "stack": "+0.435 / +0.502 / +0.015 / +0.233 / -0.110 / -0.050 / 0.500 / -: at or above IPC least"
+  },
+  "LED-SMD_L1.0-W0.5_FC-F1005UGK": {
+   "geometry": "54a94c898636162a",
+   "refs": "D1-2",
+   "codes": "C130719 C130723",
+   "file": "LED-SMD_L1.0-W0.5_FC-F1005UGK.svg",
+   "difference": 0.005,
+   "verdict": "fits",
+   "stack": "-0.080 / -0.020 / -0.120 / -0.060 / -0.075 / -0.015 / 0.180 / -: BELOW IPC least, with the maker's own land: toe -0.020 (pad 1), least +0.10; heel -0.060 (pad 1), least +0.00"
+  },
+  "L_Abracon_AOTA-B252010S": {
+   "geometry": "8a9c209fe23d4510",
+   "refs": "L2",
+   "codes": "C24383011",
+   "file": "L_Abracon_AOTA-B252010S.svg",
+   "difference": 0.0,
+   "verdict": "fits",
+   "stack": "-0.025 / +0.042 / -0.325 / -0.128 / -0.175 / -0.108 / 0.575 / -: no published least"
+  },
+  "L_Cybermax_CMLO252010T": {
+   "geometry": "123d23ab72450e39",
+   "refs": "LP1-3",
+   "codes": "C5122469",
+   "file": "L_Cybermax_CMLO252010T.svg",
+   "difference": 0.0,
+   "verdict": "fits",
+   "stack": "-0.025 / +0.042 / -0.325 / -0.258 / -0.125 / -0.058 / 0.575 / -: no published least"
+  },
+  "L_Murata_DFE201612E_2016": {
+   "geometry": "941a7bb3c405c2ae",
+   "refs": "L3",
+   "codes": "C668312",
+   "file": "L_Murata_DFE201612E_2016.svg",
+   "difference": 0.2,
+   "verdict": "fits",
+   "stack": "+0.025 / +0.092 / -0.375 / -0.138 / -0.075 / -0.008 / 0.200 / -: no published least"
+  },
+  "MountingHole_2.7mm_M2.5": {
+   "geometry": "c439c6e887eee6b9",
+   "refs": "H1-4",
+   "codes": "",
+   "file": "MountingHole_2.7mm_M2.5.svg",
+   "difference": null,
+   "verdict": "no part",
+   "stack": "- / - / - / - / -: no part"
+  },
+  "OSC_Epson_TG-3541CE": {
+   "geometry": "a0da55adf74ef512",
+   "refs": "Y3",
+   "codes": "C1987384",
+   "file": "OSC_Epson_TG-3541CE.svg",
+   "difference": 0.0,
+   "verdict": "fits",
+   "stack": "+0.025 / +0.092 / -0.095 / -0.028 / -0.095 / -0.076 / 0.525 / -: no published least"
+  },
+  "PESD24VF1BL_SOD882_Nexperia": {
+   "geometry": "2e50e8583116f4ed",
+   "refs": "ED2-4 ED13-14",
+   "codes": "C2443373",
+   "file": "PESD24VF1BL_SOD882_Nexperia.svg",
+   "difference": 0.0,
+   "verdict": "fits",
+   "stack": "+0.000 / +0.046 / -0.090 / -0.009 / -0.000 / +0.046 / 0.210 / -: at or above IPC least"
+  },
+  "QFN-20_L3.0-W3.0-P0.40-BL-EP1.7": {
+   "geometry": "a1a31c99af22f370",
+   "refs": "U2",
+   "codes": "C5365290",
+   "file": "QFN-20_L3.0-W3.0-P0.40-BL-EP1.7.svg",
+   "difference": 0.133,
+   "verdict": "accepted, see note",
+   "stack": "+0.122 / +0.179 / -0.147 / -0.050 / -0.095 / -0.048 / 0.302 / -: BELOW IPC least: toe +0.179 (pad 1), least +0.20; heel -0.050 (pad 1), least +0.00; side -0.048 (pad 1), least -0.04"
+  },
+  "R_0201_0603Metric": {
+   "geometry": "631c73579e6604d6",
+   "refs": "RW20",
+   "codes": "C100162",
+   "file": "R_0201_0603Metric.svg",
+   "difference": 0.06,
+   "verdict": "accepted, see note",
+   "stack": "+0.160 / +0.202 / -0.080 / +0.003 / -0.040 / +0.002 / 0.100 / -: at or above IPC least"
+  },
+  "R_Yageo_RC0201": {
+   "geometry": "40bdd450d235e5c4",
+   "refs": "R4-10 R15 R19-20 R23 R32-33 R38-39 R42 R44-49 R52-56 RC1 RC3-5 RD1-6 RE1-2 RH2-4 RH6-7 RH12-15 RP1-7 RS1 RS3-4 RS7-9 RW9-10 RW21-22",
+   "codes": "C57784 C77623 C106224 C106225 C106226 C138135 C138163 C138165 C142018 C155737 C155745 C273283 C274341 C274346 C295780 C295785 C295786 C295802 C327390 C327392 C541189 C851667",
+   "file": "R_Yageo_RC0201.svg",
+   "difference": 0.0,
+   "verdict": "fits",
+   "stack": "+0.110 / +0.152 / -0.140 / -0.057 / -0.040 / +0.002 / 0.060 / -: BELOW IPC least, with the maker's own land: heel -0.057 (pad 1), least +0.00"
+  },
+  "R_Yageo_RT0201": {
+   "geometry": "40bdd450d235e5c4",
+   "refs": "R41 R51",
+   "codes": "C852211",
+   "file": "R_Yageo_RT0201.svg",
+   "difference": 0.0,
+   "verdict": "fits",
+   "stack": "+0.110 / +0.152 / -0.140 / -0.057 / -0.040 / +0.002 / 0.060 / -: BELOW IPC least, with the maker's own land: heel -0.057 (pad 1), least +0.00"
+  },
+  "R_Yageo_RT0402": {
+   "geometry": "a4318daa12f4cd67",
+   "refs": "R40 R50",
+   "codes": "C852795 C852949",
+   "file": "R_Yageo_RT0402.svg",
+   "difference": 0.0,
+   "verdict": "fits",
+   "stack": "+0.125 / +0.185 / -0.225 / -0.095 / -0.050 / -0.000 / 0.125 / -: BELOW IPC least, with the maker's own land: heel -0.095 (pad 1), least +0.00"
+  },
+  "SD-SMD_DM3AT-SF-PEJM5": {
+   "geometry": "6067be82ba53d553",
+   "refs": "TF1",
+   "codes": "C114218",
+   "file": "SD-SMD_DM3AT-SF-PEJM5.svg",
+   "difference": 0.0,
+   "verdict": "fits",
+   "stack": "not given / not given / -0.175 / -0.039 / not given / -: no published least"
+  },
+  "SOD-323_L1.8-W1.3-LS2.5-RD": {
+   "geometry": "75dd41e58f508203",
+   "refs": "D17",
+   "codes": "C22624",
+   "file": "SOD-323_L1.8-W1.3-LS2.5-RD.svg",
+   "difference": 0.0,
+   "verdict": "fits",
+   "stack": "-0.025 / +0.035 / +0.075 / +0.192 / +0.100 / +0.150 / 0.225 / -: BELOW IPC least, with the maker's own land: toe +0.035 (pad 1), least +0.15; heel +0.192 (pad 1), least +0.25"
+  },
+  "SOT-23_L2.9-W1.3-P1.90-LS2.4-BR": {
+   "geometry": "02321b9f19cbdc63",
+   "refs": "Q2",
+   "codes": "C15127",
+   "file": "SOT-23_L2.9-W1.3-P1.90-LS2.4-BR.svg",
+   "difference": 0.45,
+   "verdict": "accepted, see note",
+   "stack": "+0.255 / +0.324 / -0.275 / -0.122 / -0.025 / +0.035 / 0.325 / -: BELOW IPC least: heel -0.122 (pad 1), least +0.25"
+  },
+  "SOT-323_L2.0-W1.3-P1.30-LS2.1-TR": {
+   "geometry": "260db2d4e4ec062d",
+   "refs": "Q4-5",
+   "codes": "C113315",
+   "file": "SOT-323_L2.0-W1.3-P1.30-LS2.1-TR.svg",
+   "difference": 0.3,
+   "verdict": "accepted, see note",
+   "stack": "+0.075 / +0.135 / +0.275 / +0.405 / +0.125 / +0.185 / 0.100 / -: BELOW IPC least: toe +0.135 (pad 1), least +0.15"
+  },
+  "SW_SPST_B3U-1000P": {
+   "geometry": "f892a760d6dbf516",
+   "refs": "SW1-2",
+   "codes": "C231329",
+   "file": "SW_SPST_B3U-1000P.svg",
+   "difference": 0.05,
+   "verdict": "fits",
+   "stack": "-0.025 / +0.042 / +0.075 / +0.142 / -0.025 / +0.042 / 0.475 / -: no published least"
+  },
+  "Silergy_SY8089AAC": {
+   "geometry": "97d523bbb7728052",
+   "refs": "U3",
+   "codes": "C5187495",
+   "file": "Silergy_SY8089AAC.svg",
+   "difference": 0.0,
+   "verdict": "fits",
+   "stack": "+0.025 / +0.090 / -0.125 / +0.039 / -0.050 / +0.010 / 0.300 / -: BELOW IPC least, with the maker's own land: toe +0.090 (pad 1), least +0.15; heel +0.039 (pad 1), least +0.25"
+  },
+  "TFBGA-96_L13.0-W7.5-R16-C6-P0.80-TL": {
+   "geometry": "e48a49a4f812450c",
+   "refs": "UD1",
+   "codes": "C2940213",
+   "file": "TFBGA-96_L13.0-W7.5-R16-C6-P0.80-TL.svg",
+   "difference": 0.025,
+   "verdict": "fits",
+   "stack": "land is 70 % of the ball / 55 to 89 % over all tolerances / - / - / -: BELOW IPC least: land 0.350, least 0.375"
+  },
+  "TI_YBH0006_C02": {
+   "geometry": "d6448244a238fce5",
+   "refs": "U4-5 U9",
+   "codes": "C3230039",
+   "file": "TI_YBH0006_C02.svg",
+   "difference": 0.0,
+   "verdict": "fits",
+   "stack": "land is 98 % of the ball / 71 to 130 % over all tolerances / - / - / -: at or above IPC least"
+  },
+  "TUSB320LAI_RWB0012A_TI": {
+   "geometry": "13bee3f94f267fcc",
+   "refs": "U7",
+   "codes": "C2836598",
+   "file": "TUSB320LAI_RWB0012A_TI.svg",
+   "difference": 0.0,
+   "verdict": "fits",
+   "stack": "+0.105 / +0.152 / -0.195 / -0.084 / -0.095 / -0.048 / 0.200 / -: BELOW IPC least, with the maker's own land: toe +0.152 (pad 1), least +0.20; heel -0.084 (pad 1), least +0.00; side -0.048 (pad 1), least -0.04"
+  },
+  "Tech_Public_RCLAMP0524P_C907837_DFN2510-10": {
+   "geometry": "67fc8e00333c0466",
+   "refs": "ED7 ED9-10 ED15 ED17",
+   "codes": "C907837",
+   "file": "Tech_Public_RCLAMP0524P_C907837_DFN2510-10.svg",
+   "difference": 0.0,
+   "verdict": "fits",
+   "stack": "+0.155 / +0.211 / -0.145 / -0.040 / -0.095 / -0.048 / 0.280 / -: BELOW IPC least, with the maker's own land: heel -0.040 (pad 1), least +0.00; side -0.048 (pad 1), least -0.04"
+  },
+  "TestPoint_Pad_D1.0mm": {
+   "geometry": "166ebc27eb56f9d6",
+   "refs": "TP1-16",
+   "codes": "",
+   "file": "TestPoint_Pad_D1.0mm.svg",
+   "difference": null,
+   "verdict": "no part",
+   "stack": "- / - / - / - / -: no part"
+  },
+  "USBLC6-2P6_ST_SOT-666": {
+   "geometry": "38f89757f09b7872",
+   "refs": "ED11-12",
+   "codes": "C117562",
+   "file": "USBLC6-2P6_ST_SOT-666.svg",
+   "difference": 0.15,
+   "verdict": "accepted, see note",
+   "stack": "+0.375 / +0.431 / +0.090 / +0.213 / -0.075 / -0.019 / 0.100 / -: BELOW IPC least, with the maker's own land: side -0.019 (pad 1), least +0.00"
+  },
+  "VQFN-10_L2.0-W2.0-P0.45-TL": {
+   "geometry": "d62031224aa9c37d",
+   "refs": "U6",
+   "codes": "C3662799",
+   "file": "VQFN-10_L2.0-W2.0-P0.45-TL.svg",
+   "difference": 0.065,
+   "verdict": "accepted, see note",
+   "stack": "+0.075 / +0.135 / -0.240 / -0.110 / -0.115 / -0.065 / 0.260 / -: BELOW IPC least, with the maker's own land: toe +0.135 (pad 5), least +0.20; heel -0.110 (pad 2), least +0.00; side -0.065 (pad 5), least -0.04"
+  },
+  "VSON-HR-10_2x3_P0.5_TI_DLA0010A": {
+   "geometry": "f0526a880ed0ef8a",
+   "refs": "U8",
+   "codes": "C2845237",
+   "file": "VSON-HR-10_2x3_P0.5_TI_DLA0010A.svg",
+   "difference": 0.0,
+   "verdict": "fits",
+   "stack": "+0.075 / +0.135 / -0.225 / -0.095 / -0.100 / -0.050 / 0.275 / -: BELOW IPC least, with the maker's own land: toe +0.135 (pad 1), least +0.20; heel -0.095 (pad 1), least +0.00; side -0.050 (pad 1), least -0.04"
+  },
+  "WSON-6-1EP_2x2_P0.65_TI_DRV0006A": {
+   "geometry": "fe28fe16bb07716a",
+   "refs": "U10",
+   "codes": "C2870458",
+   "file": "WSON-6-1EP_2x2_P0.65_TI_DRV0006A.svg",
+   "difference": 0.0,
+   "verdict": "fits",
+   "stack": "+0.075 / +0.135 / -0.175 / -0.073 / -0.100 / -0.050 / 0.125 / -: BELOW IPC least, with the maker's own land: toe +0.135 (pad 1), least +0.20; heel -0.073 (pad 1), least +0.00; side -0.050 (pad 1), least -0.04"
+  },
+  "WSON-8_L6.0-W5.0-P1.27-BL-EP": {
+   "geometry": "4a7ffc939c4d219b",
+   "refs": "U61",
+   "codes": "C190862",
+   "file": "WSON-8_L6.0-W5.0-P1.27-BL-EP.svg",
+   "difference": 0.573,
+   "verdict": "accepted, see note",
+   "stack": "+0.523 / +0.583 / -0.147 / -0.045 / -0.030 / +0.025 / 0.503 / -: BELOW IPC least: heel -0.045 (pad 1), least +0.00"
+  }
+ }
+}

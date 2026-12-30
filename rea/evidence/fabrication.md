@@ -7,6 +7,7 @@
 - **JLC06101H-1080B, 6 layers, 1.0 mm.** F.Cu / 1080 0.0764 / In1 / core 0.3 / In2 / 3313 0.0918 / In3 / core 0.3 / In4 / 1080 0.0764 / B.Cu. Outer copper 0.035, inner 0.0152 mm. Published at https://jlcpcb.com/impedance under "1.0mm".
 - These figures add up to 0.975 mm without solder mask. JLCPCB's thickness tolerance is ±10 %: 0.90 to 1.10 mm for a 1.0 mm board.
 - The owner accepted 1.0 mm. The board file, the fab files, the impedance table, the preview and the quote all have to say 1.0 mm.
+- **Surface finish must be ENIG.** U4, U5 and U9 have ball lands of 0.20 mm, and JLCPCB's page says "0.2mm-0.25mm BGA pad diameter requires ENIG". The board file says ENIG. **The quote page starts with OSP for 6 layers, so ENIG has to be chosen by hand.** Price on 30 Dec, 09:24, 5 boards, 1.0 mm, 0.15 mm vias: "Surface Finish" $17.20 against $0.00 with OSP. The full quote of 29 Dec added an "ENIG Area Surcharge" of $0.12.
 - **The options can be ordered together.** On 29 Dec the quote page took, for a draft of layout D: 1.0 mm, JLC06101H-1080B, impedance control ±10 % (±5 ohm up to 50 ohm), ENIG 1 u", vias 0.15 mm / (0.25/0.3 mm), "Epoxy Filled & Capped". The page itself added FR4 TG155 and the 4-wire Kelvin test. PCB price $204.77 for 5 boards. This is not the quote of the release board.
 
 ## Limits
@@ -40,6 +41,12 @@ An empty cell under "ours" means that this file has not checked for a rule of ou
 - 0.15 mm through 1.0 mm is an aspect ratio of 6.7 to 1.
 - **h13** Every via that touches a land, from `board.via_lands` and `process_checks.py`: ____________
 
+## Mask openings at ball lands
+
+- The [capability page][c] says "Pad size:soldermask opening can be 1:1". JLCPCB's [mask guide](https://jlcpcb.com/blog/pcb-solder-mask-expansion-guide) gives for fine-pitch BGA pads "1:1 (0 mm) supported via LDI (±0.02 mm)" and elsewhere "±0.02–0.025 mm". The registration comes from that guide, not from the capability page.
+- Nothing found says that JLCPCB widens a 1:1 opening on a multilayer board, and nothing promises that it does not. For openings smaller than the land it does say so: unless told, they "will be enlarged" ([article](https://jlcpcb.com/help/article/How-to-Order-Boards-with-Solder-Mask-Defined-Pads), 24 Apr 2025). Compare the openings in the production file.
+- **The openings of U1 and UD1 must stay 1:1.** The capability page asks for "at least 0.09 mm clearance between soldermask openings and neighboring traces". On h12b the nearest copper is 0.10 mm from the land (`rea/reviews/02.03/findings.md` on fab/land-overlays), so 0.05 mm more on each side would leave 0.05 mm.
+
 ## Edges
 
 - The outline is routed, not V-cut: copper stands 0.30 mm from all four edges, JLCPCB asks 0.2 mm to a routed edge and 0.4 mm to the centre of a V-cut. The PCB remark asks for it, see [assembly.md](assembly.md). JLCPCB has not confirmed it.
@@ -61,10 +68,11 @@ An empty cell under "ours" means that this file has not checked for a rule of ou
 
 ## To fill in
 
+- **h13** Least distance from a ball land of U1 and UD1 to other copper: ____________
 - **h13** Commit, SHA-256 of the board and of the Gerber zip: ____________
 - **h13** Drill map: every plated drill from F.Cu to B.Cu, no blind, buried or laser drill, NPTH unplated: ____________
 - **h13** `process_checks.py`, `ball_vias.py`, `same_net.py`, `board.jlc_6l`: ____________
-- **h13** Quote page of the release board: thickness, stack, via option, "Confirm Production file": ____________
+- **h13** Quote page of the release board: thickness 1.0 mm, Layer Stackup JLC06101H-1080B (the page starts with "No requirement"), surface finish ENIG, via option, "Confirm Production file": ____________
 
 ## What this does not show
 
