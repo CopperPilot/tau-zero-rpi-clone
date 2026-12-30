@@ -2,7 +2,7 @@
 
 **DRAFT, NOT SIGNED.** Author: a85. Lines marked **h13** are filled on the final commit. Everything here is read from files or calculated. Nothing has run on hardware.
 
-Sources: D = Samsung K4B4G1646E Rev 1.1. H = H616 datasheet V1.0. W = Winbond W634GU6MB A01, section 8.2.1, which prints the JESD79-3 start sequence. Firmware = `firmware/` with `CA_DRI` 0x0e0e, first built from 505590d.
+Sources: D = Samsung K4B4G1646E Rev 1.1. H = H616 datasheet V1.0. W = Winbond W634GU6MB A01, section 8.2.1, which prints the JESD79-3 start sequence. Firmware = `firmware/` with `CA_DRI` 0x0e0e and `DX_ODT` 0x08080808, built from 76e70cb.
 
 ## Memory map, settled
 
