@@ -18,7 +18,7 @@ v420, fab/trial-h14, board md5 43e7134c, 30 Dec: **FAIL, 17 of 109 rows.** Tests
 | DDR_DQ13 | 0.967 W | draft row 27: 1.02 W | D, h15 |
 | CD11, supply via | 0.97 mm | 0.7 mm | D, h15. No row |
 | CP7, C54 to their balls | 3.4, 4.1 mm | 3 mm. CP15 (9.1 mm) goes with fab/serr | D, h15 |
-| GND via at the VREF land of CD14.1 | 0.158 mm | 0.2 mm, cannot be named | D, h15 |
+| GND via at the VREF land of CD14.1 | 0.158 mm | 0.2 mm, cannot be named | 0.239 mm on `h15a`, section 0a |
 | VREF lands TP9.1, RD2.2, RD3.1, nine places | see `vref_space.py` | 4 widths | D, h15 |
 | +5V via lands (131.77, 100.13) and (131.77, 100.50), same net, 2 tests | 0.070 mm | 0.10 mm | open since h12b, D |
 | HTXC_N and HTXC_P without GND beside them, `test_reference.py` | off the vias 0.101 mm on each line, in pieces of 0.05 mm; in all 1.73 and 1.58 mm, mostly at their vias | 0 and 0.60 mm, our own test. The gate allows 0.5 mm in one piece and passes | D: free if room. Otherwise the test's figures need a source |
@@ -34,6 +34,31 @@ v420, fab/trial-h14, board md5 43e7134c, 30 Dec: **FAIL, 17 of 109 rows.** Tests
 | TF1 C114218 without stock | 0 | 5 | cured in fab/release: C49260564 |
 
 **Cured since h13:** WL_SDIO_CLK over GND, HTX2_P, CS11, the antenna path beside LX3, the slit at ANT1, CP26. Row B23 is not needed.
+
+### 0a. On the way to h15: `h15a` and `k3`, 30 Dec
+
+Neither is a release board, and every figure is read again on h15.
+
+**`h15a`** (md5 fb736464, with zones refilled 8b8db087), early run of the layout checks:
+- The same 8 layout tests fail as on h14, no new one.
+- Cured: the supply via of CD11 and the In4 zones. DDR_DQ13 is 1.026 W, draft row 27 asks 1.025.
+- The GND via at the VREF land CD14.1 stands at 0.239 mm (h14: 0.158), over the 0.2 mm that draft row 47 allows at least. **It gets a name in `rea/vref-lands-6l.json` with h15's figure**, reason: GND, no signal. Until then it stays red.
+
+**`k3`** (md5 77d96f45) is `h15a` with ten more GND vias, the base of layout D's `h15b`. The coordinator accepted it.
+
+| | `h15a` | `k3` |
+|---|---|---|
+| DDR vias over 0.635 mm from a GND via, of 54 | 51 | 49 |
+| Mean distance / farthest | 1.162 / 2.272 mm | 0.989 / 2.272 mm |
+| Time left, commands / write / read | 113 / 118 / 91 ps | 603 / 131 / 92 ps |
+| Supply margin, USB host | 91.5448 mV | **91.5373 mV, less** |
+| Supply margin, HDMI | 112.2251 mV | **112.2231 mV, less** |
+| Supply margin, ACC_5V | 193.8502 mV | **193.8477 mV, less** |
+| Supply margin, DRAM / VCC-DRAM / CPU and SYS | | 0.056 / 0.067 / 0.008 mV more |
+
+- **Three margins are a little smaller**, by at most 0.008 mV. The owner's condition was "without making anything else worse". The coordinator takes this as rounding of the GND reference in the calculation, and accepts it.
+- The time left is calculated with the shipped settings and the assumptions of TABLES section 9. It is not provable, on either board.
+- 1.3 mm of +3V3_VCC_IO on B.Cu near (144.9, 100) is 0.15 instead of 0.20 mm wide. The margin of that rail is not lower.
 
 ## 1. Copper
 
