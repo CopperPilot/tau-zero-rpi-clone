@@ -425,7 +425,7 @@ Impedance at the worst ball in mOhm, and the dip for 1 A in 10 ns:
 
 - **The coordinator's condition was "nowhere above the reference board". It is not met word for word.** Near 3 MHz the reference has a dip of its own. VDD_SYS is above it from 1.6 to 4.1 MHz, at most 34 against 4 mOhm at 3.1 MHz; VDD_CPU from 2.8 to 4.1 MHz, at most 7 against 5 mOhm at 3.0 MHz. **From 5 to 100 MHz both are below it.**
 - **Both were above it near there before the change too,** VDD_SYS with 75 against 13 mOhm at 5.0 MHz. The coordinator decided for the change knowing this.
-- **Worse than before the change:** VDD_SYS from 1.0 to 3.3 MHz, at most 33 instead of 21 mOhm at 3.0 MHz; its peak of 75 mOhm at 5.1 MHz becomes 34 at 3.1 MHz. VDD_CPU from 2.8 to 4.3 MHz, at most 13 instead of 11 mOhm, and from 17 to 33 MHz, at most 55 instead of 39 mOhm at 19 MHz; its peak of 80 mOhm at 15.5 MHz is gone.
+- **Worse than before the change:** VDD_SYS from 1.0 to 3.3 MHz, at most 33 instead of 21 mOhm at 3.0 MHz; its peak of 75 mOhm at 5.1 MHz becomes 34 at 3.1 MHz (accepted by the coordinator, 30 Dec). VDD_CPU from 2.8 to 4.3 MHz, at most 13 instead of 11 mOhm, and from 17 to 33 MHz, at most 55 instead of 39 mOhm at 19 MHz; its peak of 80 mOhm at 15.5 MHz is gone.
 - **Assumed:** regulator loop 300 kHz; every capacitor at its worst; CS22 0.35 mm from its vias. The capacitors of the reference board are not known by type, so they count as the values of ours on 0402 lands, its 2.2 uF with Samsung's curve. Capacitance in the package and chip of the H616 is not published and left out.
 - **CP15 is out:** 1 uF at 9.1 mm from its ball. No maker's count needs it.
 

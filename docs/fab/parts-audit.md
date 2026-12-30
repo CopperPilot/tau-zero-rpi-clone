@@ -256,8 +256,8 @@ Quantity: 5 boards plus a spare allowance chosen by this audit: +20 for 0201/040
 | C138163 | RC0201FR-07200KL | RP3 | 1 | 25 | 550588 | 505200 | extended | ok |
 | C142018 | RC0201FR-072K2L | RP5, RP7 | 2 | 30 | 952224 | 870100 | extended | ok |
 | C5140319 | GRM035C80J225ME01D | CS5, CS7, CS22 | 3 | 35 | 39029 can be ordered (30 Dec) | not read | extended | ok |
-| C295718 | RC0201FR-07120RL | RS10-RS14 | 5 | 45 | not read yet | not read yet | extended | **OPEN** until the stock is read |
-| C77623 | RC0201FR-07100RL | RD4, RH6, RS1, RW11-RW15 | 8 | 60 | 1214034 | 846800 | extended | ok |
+| C295718 | RC0201FR-07120RL | RS10-RS14 | 5 | 45 | 368061 can be ordered (30 Dec) | not read | extended | ok |
+| C77623 | RC0201FR-07100RL | RD4, RH6, RS1, RW11-RW15 (976188 can be ordered, 30 Dec) | 8 | 60 | 1214034 | 846800 | extended | ok |
 | C130719 | NCD0402R1 | D1 | 1 | 7 | 274599 | 224100 | extended | ok |
 | C138165 | RC0201FR-071KL | RD2, RD3 | 2 | 30 | 1385370 | 604200 | extended | ok |
 | C62164 | 0201CG180J500NT | CS1, CS2 | 2 | 30 | 1203810 | 1010600 | extended | ok |
