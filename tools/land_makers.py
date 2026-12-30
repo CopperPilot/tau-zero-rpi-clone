@@ -41,11 +41,11 @@ MAKERS = {
     "BGA-284_L14.0-W12.0-P0.65-TL": dict(
         kind="ipc", src="H616 data sheet Rev 1.0 p59 fig 7-2 (outline only); ball map p58", ipc=BALL + ". Nominal 0.28, least 0.263. TI asks 0.35 at 0.65 pitch for its own nFBGA (SPRAA99C table 2-1)",
         pads=grid("ABCDEFGHJKLMNPRTUV", range(1, 22), .65, .28), term=grid("ABCDEFGHJKLMNPRTUV", range(1, 22), .65, .35), subset=284, body=(14, 12), first="A1",
-        tol="ball 0.30 to 0.40, body +/-0.10", note="Land 0.254 is 27 % under the ball, IPC least is 25 %"),
+        tol="ball 0.30 to 0.40, body +/-0.10", note="Land 0.256 is 27 % under the ball, IPC least is 25 %. YuzukiHD Chameleon (H616, sold) uses 0.254"),
     "TFBGA-96_L13.0-W7.5-R16-C6-P0.80-TL": dict(
         kind="ipc", src="Samsung K4B4G1646E Rev 1.1 p7 (outline only)", ipc=BALL + ". Nominal 0.40, least 0.375. TI asks 0.40 at 0.8 pitch for its own nFBGA (SPRAA99C table 2-1)",
         pads=grid("ABCDEFGHJKLMNPRT", range(1, 10), .8, .40), term=grid("ABCDEFGHJKLMNPRT", range(1, 10), .8, .50), subset=96, body=(7.5, 13.3), first="A1",
-        tol="ball +/-0.05, body +/-0.10", note="Land 0.348 is 30 % under the ball, IPC least is 25 %. Samsung's sheet gives no land"),
+        tol="ball +/-0.05, body +/-0.10", note="Land 0.350 is 30 % under the ball, IPC least is 25 %. Samsung's sheet gives no land. YuzukiHD Chameleon (sold) uses 0.356"),
     "QFN-20_L3.0-W3.0-P0.40-BL-EP1.7": dict(
         kind="ipc", src="AXP313A p29 fig 9-1 (outline only)", ipc=KICAD + ", QFN-20-1EP_3x3mm_P0.4mm_EP1.65x1.65mm, made by its IPC generator",
         pads=ring(5, 1.45, .4, .85, .2) + [("21", 0, 0, 1.65, 1.65)], term=ring(5, 1.3, .4, .4, .2) + [("21", 0, 0, 1.65, 1.65)], body=(3, 3),

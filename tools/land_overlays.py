@@ -47,7 +47,7 @@ def spans(refs):
 
 def polygon(pad, layer):
     s = pcbnew.SHAPE_POLY_SET()
-    pad.TransformShapeToPolygon(s, layer, 0, 1000, pcbnew.ERROR_INSIDE)
+    pad.TransformShapeToPolygon(s, layer, 0, 50, pcbnew.ERROR_INSIDE)
     if not s.OutlineCount():
         return []
     o = s.Outline(0)
@@ -225,7 +225,7 @@ def keep_out(board, f, m, r):
                 c = pcbnew.SHAPE_POLY_SET(i.GetFilledPolysList(layer))
             else:
                 c = pcbnew.SHAPE_POLY_SET()
-                i.TransformShapeToPolygon(c, layer, 0, 1000, pcbnew.ERROR_INSIDE)
+                i.TransformShapeToPolygon(c, layer, 0, 50, pcbnew.ERROR_INSIDE)
             c.BooleanIntersection(zone)
             if c.Area() > 1e8:
                 k = kind, i.GetNetname().split("/")[-1]

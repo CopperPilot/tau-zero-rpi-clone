@@ -5,10 +5,10 @@
 **No wrong land, number or view.** Three doubts:
 
 1. **U1 and UD1 have ball lands under IPC-7352's least.** Neither maker gives a land. The least is 25 % under the ball, second hand (see Sources).
-   - UD1: 0.348 for a 0.50 ball, 30 % under it. Least 0.375, nominal 0.40.
-   - U1: 0.254 for a 0.35 ball, 27 % under it. Least 0.2625, nominal 0.28. This is a miss of 0.008.
+   - UD1: 0.350 for a 0.50 ball, 30 % under it. Least 0.375, nominal 0.40.
+   - U1: 0.256 for a 0.35 ball, 27 % under it. Least 0.2625, nominal 0.28. This is a miss of 0.007.
    - The joint works, with less margin. U1's paste opening has an area ratio of 0.64 with a 0.10 stencil. TI recommends 0.66 or more (SPRAA99C).
-   - More about UD1 below.
+   - A board that is sold has the same lands, see "Lands on other boards".
 2. **U2 and U61 have paste on 100 % of the exposed pad.** That can lift the part or trap voids. Split the opening, or ask JLCPCB whether they reduce it.
 3. **DP40's housing stands 0.14 from UW1's body, before tolerances.** It lies over the outer 0.11 of UW1's pads 23 to 33, where solder stands. The nearest copper is 0.22 away.
    No short, but the header can sit tilted. Fit DP40 after UW1 and look at it on the first board.
@@ -16,18 +16,34 @@
 ## UD1: what the memory makers say
 
 - **Samsung K4B4G1646E:** ball and outline only. The sheet has no land and no board advice.
-- **Micron MT41K128M16JT** (same 96 balls, 0.45 ball): the sheet says "Dimensions apply to solder balls post-reflow on 0.35 SMD ball pads". That is the pad on Micron's package, not advice for the board. Our 0.348 is as large as that pad, so the joint is about even on both sides, if Samsung's pad is alike. Samsung does not give it.
+- **Micron MT41K128M16JT** (same 96 balls, 0.45 ball): the sheet says "Dimensions apply to solder balls post-reflow on 0.35 SMD ball pads". That is the pad on Micron's package, not advice for the board. Our 0.350 is as large as that pad, so the joint is about even on both sides, if Samsung's pad is alike. Samsung does not give it.
 - Micron's guide CSN-33 and note TN-12-25 could not be read (the site refused the request). They may give a land.
 - **TI SPRAA99C table 2-1** (its own nFBGA, 0.80 pitch): land 0.40, mask 0.50. KiCad's library has 0.36 for FBGA-96.
-- So no memory maker's text that we could read asks for 0.35 to 0.45, and none backs 0.348 either.
+- So no memory maker's text that we could read asks for 0.35 to 0.45, and none backs 0.350 either.
+
+## Lands on other boards
+
+Read from the public board files on 30 Dec 2026. Diameter of the land, and how far the mask opens past it on each side.
+
+| Board | H616 land / mask | 96-ball DDR3 land / mask | Does it work? |
+|---|---|---|---|
+| **Ours, h12b** | 0.256 / 0 | 0.350 / 0 | - |
+| YuzukiHD Chameleon, Gerber 2022-09-27, commit 611f6246 | **0.254** / +0.050 | **0.356** / +0.102 | Sold. Its README lists DRAM as tested |
+| Kononenko-K H616_DDR3, commit 94fe1071 | 0.350 / 0 | 0.400 / 0 | Boots Linux, no stress test (its author, issue 2) |
+| Olimex A64-OLinuXino Rev H, STMP157-OLinuXino-LIME2 Rev B1, commit 85eee9c1 | - | 0.400 / +0.050 | Olimex's released files |
+
+- Mask 0 is the value in the board file. The fab may open it further.
+- Chameleon prints U1's paste through 0.304, wider than its land. That is an area ratio of 0.76 with a 0.10 stencil, ours is 0.64.
+- Bogdan8266/h616-board (0.31 and 0.40) is untested by its own README, so it is no proof. MangoPi: no public board file found.
+- JLCPCB: BGA lands of 0.20 and up, 0.20 to 0.25 only with ENIG, 0.10 from land to track (0.09 at the least). U4, U5 and U9 have 0.20, so the board needs ENIG.
 
 Room on h12b if the lands grow, against JLCPCB's 0.10 from a BGA land to other copper (0.09 at the least):
 
 | Land | Balls that end under 0.10 | Balls that end under 0.09 |
 |---|---|---|
-| UD1 0.375 | 18 of 96 | 4 |
-| UD1 0.40 | 23 of 96 | 18 |
-| U1 0.262 | 8 of 284 | 0 |
+| UD1 0.375 | 16 of 96 | 4 |
+| UD1 0.40 | 21 of 96 | 18 |
+| U1 0.262 | 7 of 284 | 0 |
 
 ## Tolerance stack
 

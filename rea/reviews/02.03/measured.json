@@ -12,11 +12,11 @@
    "stack": "-0.075 / -0.015 / -0.175 / -0.058 / -0.100 / -0.044 / 0.025 / -: no published least"
   },
   "AP6212_12x12_P0.90_AMPAK": {
-   "geometry": "6f8551304668eec7",
+   "geometry": "c12d9fc5fcb79759",
    "refs": "UW1",
    "codes": "C2798300",
    "file": "AP6212_12x12_P0.90_AMPAK.svg",
-   "difference": 0.001,
+   "difference": 0.0,
    "verdict": "fits",
    "stack": "+0.125 / +0.185 / -0.125 / -0.065 / -0.075 / -0.056 / 0.750 / -: no published least"
   },
@@ -25,9 +25,9 @@
    "refs": "U1",
    "codes": "C5365289",
    "file": "BGA-284_L14.0-W12.0-P0.65-TL.svg",
-   "difference": 0.013,
+   "difference": 0.012,
    "verdict": "fits",
-   "stack": "land is 73 % of the ball / 51 to 102 % over all tolerances / - / - / -: BELOW IPC least: land 0.255, least 0.262"
+   "stack": "land is 73 % of the ball / 51 to 102 % over all tolerances / - / - / -: BELOW IPC least: land 0.256, least 0.262"
   },
   "CRYSTAL-SMD_4P-L2.0-W1.6-BL": {
    "geometry": "1fedd79304304e58",
@@ -63,10 +63,10 @@
    "file": "C_0201_0603Metric_C335103.svg",
    "difference": 0.062,
    "verdict": "fits",
-   "stack": "+0.075 / +0.134 / -0.215 / -0.100 / -0.073 / -0.014 / 0.035 / -: BELOW IPC least, with the maker's own land: heel -0.100 (pad 1), least +0.00"
+   "stack": "+0.075 / +0.134 / -0.215 / -0.100 / -0.072 / -0.013 / 0.035 / -: BELOW IPC least, with the maker's own land: heel -0.100 (pad 1), least +0.00"
   },
   "C_0402_1005Metric_C15525": {
-   "geometry": "455c65836615d56e",
+   "geometry": "c2af664a4c4cc788",
    "refs": "C11 C16-17 C50 C58-59 CC1 CC7 CD1 CH2 CP2-5 CP7-8 CP10 CS4 CS6 CS21 CU4",
    "codes": "C15525 C307331 C315248",
    "file": "C_0402_1005Metric_C15525.svg",
@@ -84,7 +84,7 @@
    "stack": "+0.250 / +0.317 / -0.200 / -0.003 / -0.100 / -0.033 / 0.100 / -: at or above IPC least"
   },
   "C_0603_1608Metric_C96446": {
-   "geometry": "155500600ea3b3e8",
+   "geometry": "a3275fcb7efb025e",
    "refs": "C5 C40 C44 CP1 CP6 CP9",
    "codes": "C86295 C96446",
    "file": "C_0603_1608Metric_C96446.svg",
@@ -138,7 +138,7 @@
    "stack": "not given / not given / -0.050 / +0.000 / not given / -: no published least"
   },
   "HDMI-SMD_A71-05H4-111N1": {
-   "geometry": "9ab7f5ece50081af",
+   "geometry": "8d8554ad22fd79e6",
    "refs": "HDMI1",
    "codes": "C2682170",
    "file": "HDMI-SMD_A71-05H4-111N1.svg",
@@ -147,7 +147,7 @@
    "stack": "-0.025 / +0.041 / not given / -0.045 / -0.029 / not given / +0.120: no published least"
   },
   "HDR-TH_40P-P2.54-V-M-R2-C20-S2.54": {
-   "geometry": "6f3b98887c445bde",
+   "geometry": "24fdf7ba0a97e170",
    "refs": "DP40",
    "codes": "C50980",
    "file": "HDR-TH_40P-P2.54-V-M-R2-C20-S2.54.svg",
@@ -156,7 +156,7 @@
    "stack": "- / - / - / - / +0.115: no published least"
   },
   "HRO_TYPE-C-31-M-12": {
-   "geometry": "de7c5848e95aa76c",
+   "geometry": "3e8630fdb714b5dc",
    "refs": "TYPEC1-2",
    "codes": "C165948",
    "file": "HRO_TYPE-C-31-M-12.svg",
@@ -219,7 +219,7 @@
    "stack": "+0.025 / +0.092 / -0.375 / -0.138 / -0.075 / -0.008 / 0.200 / -: no published least"
   },
   "MountingHole_2.7mm_M2.5": {
-   "geometry": "1e8a6ef2f6e1740f",
+   "geometry": "c439c6e887eee6b9",
    "refs": "H1-4",
    "codes": "",
    "file": "MountingHole_2.7mm_M2.5.svg",
@@ -349,18 +349,18 @@
    "refs": "UD1",
    "codes": "C2940213",
    "file": "TFBGA-96_L13.0-W7.5-R16-C6-P0.80-TL.svg",
-   "difference": 0.026,
+   "difference": 0.025,
    "verdict": "fits",
-   "stack": "land is 70 % of the ball / 54 to 89 % over all tolerances / - / - / -: BELOW IPC least: land 0.348, least 0.375"
+   "stack": "land is 70 % of the ball / 55 to 89 % over all tolerances / - / - / -: BELOW IPC least: land 0.350, least 0.375"
   },
   "TI_YBH0006_C02": {
    "geometry": "d6448244a238fce5",
    "refs": "U4-5 U9",
    "codes": "C3230039",
    "file": "TI_YBH0006_C02.svg",
-   "difference": 0.001,
+   "difference": 0.0,
    "verdict": "fits",
-   "stack": "land is 97 % of the ball / 71 to 129 % over all tolerances / - / - / -: at or above IPC least"
+   "stack": "land is 98 % of the ball / 71 to 130 % over all tolerances / - / - / -: at or above IPC least"
   },
   "TUSB320LAI_RWB0012A_TI": {
    "geometry": "13bee3f94f267fcc",
@@ -381,7 +381,7 @@
    "stack": "+0.155 / +0.211 / -0.145 / -0.040 / -0.095 / -0.048 / 0.280 / -: BELOW IPC least, with the maker's own land: heel -0.040 (pad 1), least +0.00; side -0.048 (pad 1), least -0.04"
   },
   "TestPoint_Pad_D1.0mm": {
-   "geometry": "fcd71dd9e6e0f0cc",
+   "geometry": "166ebc27eb56f9d6",
    "refs": "TP1-16",
    "codes": "",
    "file": "TestPoint_Pad_D1.0mm.svg",
@@ -426,13 +426,13 @@
    "stack": "+0.075 / +0.135 / -0.175 / -0.073 / -0.100 / -0.050 / 0.125 / -: BELOW IPC least, with the maker's own land: toe +0.135 (pad 1), least +0.20; heel -0.073 (pad 1), least +0.00; side -0.050 (pad 1), least -0.04"
   },
   "WSON-8_L6.0-W5.0-P1.27-BL-EP": {
-   "geometry": "71910ee16f30d94e",
+   "geometry": "4a7ffc939c4d219b",
    "refs": "U61",
    "codes": "C190862",
    "file": "WSON-8_L6.0-W5.0-P1.27-BL-EP.svg",
-   "difference": 0.572,
+   "difference": 0.573,
    "verdict": "accepted, see note",
-   "stack": "+0.522 / +0.583 / -0.148 / -0.046 / -0.030 / +0.025 / 0.502 / -: BELOW IPC least: heel -0.046 (pad 1), least +0.00"
+   "stack": "+0.523 / +0.583 / -0.147 / -0.045 / -0.030 / +0.025 / 0.503 / -: BELOW IPC least: heel -0.045 (pad 1), least +0.00"
   }
  }
 }
