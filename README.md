@@ -128,6 +128,7 @@ These three stay as they are. They are calculated or read from data sheets, not 
 **While HDMI is on, 2.4 GHz Wi-Fi and Bluetooth can be much weaker, in every picture mode.** The HDMI lines run near the antenna line. You may notice a shorter range, a slower link or drop-outs.
 
 - **How much:** TBF, on the final copper. An earlier layout (h12) was calculated to lose 34 dB of sensitivity at 1080p60, 30 dB at 720p60 and 5 dB with HDMI off. 30 dB is far too much. The final layout has to come down to 3 dB in all.
+  The clocks of the SD card and the Wi-Fi chip count too. How fast their edges are is not published: the 3 dB are judged with a middle value (0.8 ns), our choice. With the fastest edge we assume (0.3 ns) the loss is higher, by about 0.2 dB on the layout in progress (2.59 and 2.76 dB, not the final board).
 - **No picture mode and no Wi-Fi channel is known to avoid it.** On that layout 1080p60 was worse than 720p60.
 - **What helps:** switch HDMI off, or unplug the cable, when you need the range. Nothing of this is measured.
 

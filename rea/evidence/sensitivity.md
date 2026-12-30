@@ -61,7 +61,7 @@ Our own design target, no published limit: at most 3 dB of sensitivity lost, mid
 | Board h12, middle / ceiling | 5.3 / 21 dB | **34 / 40 dB** | 30 / 36 dB |
 | **h13**, middle / ceiling | | | |
 
-Assumed: edges of 200 ps on HDMI and 2 ns on the switch nodes, 5 dB noise figure. Even if h13 meets 3 dB in the middle case, its ceiling is printed beside it. A 74.25 MHz mode has a harmonic on 2450 MHz, which no copper removes.
+Assumed: edges of 200 ps on HDMI and 2 ns on the switch nodes, 5 dB noise figure. SD and SDIO clocks, counted since 30 Dec: 0.8 ns, the middle of 0.3 to 2 ns, by the choice of the coordinator; the total with 0.3 ns is printed beside it (TABLES section 9). Even if h13 meets 3 dB in the middle case, its ceiling is printed beside it. A 74.25 MHz mode has a harmonic on 2450 MHz, which no copper removes.
 
 ## Interference and test access (06.07)
 
