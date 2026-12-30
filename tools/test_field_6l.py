@@ -10,7 +10,9 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools/rescope"))
 import field
+import cooling
 import five_volt
+import heat_list
 import thermal
 
 GAPS, THICK = [.0764, .6, .0918, .6, .0764], [.035, .0152, .0152, .0152, .0152, .035]
@@ -234,3 +236,63 @@ def test_the_x5r_table_is_sorted_and_readme_repeats_it():
     calm, busy = ([pair(r[k])[0][0] for r in rows] for k in (5, 6))
     assert shown == [min(calm), max(calm), min(busy), max(busy)] and min(calm) > 85
     assert "a short circuit is not excluded" in line and f"all {len(rows)}" in line
+
+
+def section_5d():
+    text = (ROOT / "docs/fab/electrical/TABLES.md").read_text()
+    return text[text.index("### 5d."):text.index("### 5e.")]
+
+
+def test_readme_names_every_condition_that_is_calculated_above_a_limit():
+    """Owner, 28 Dec, point 3: such a condition is accepted only when README lists it. The tables of 5d are what field.py prints."""
+    assert heat_list.problems((ROOT / "README.md").read_text(), section_5d(), section_5d()) == []
+
+
+def test_the_list_finds_what_is_missing():
+    readme, text = (ROOT / "README.md").read_text(), section_5d()
+    rows = [l for l in text.splitlines() if re.search(r"\| \d\.\d\d W \| (25|40) C \|", l)]
+    assert heat_list.over_map(text)[1] == {(n, a) for n in field.scenes(0) for a in (25, 40)}
+    assert heat_list.problems(readme, text.replace(rows[-1], ""), text) == ["no row: Everything in use, 480 MHz, SYS 1.5 W, 40 C air"]
+    assert heat_list.problems(readme, text, "") == ["no capacitor in the rows of --lands"]
+    assert heat_list.problems(readme, "md5 11111111\n" + text, "md5 11111111\n" + text, "11111111") == []
+    assert len(heat_list.problems(readme, text, text, "11111111")) == 2
+    # another part gets too hot, or README loses a line
+    cool = rows[0].split("|")
+    cool[8] = " 126 (120 to 130) "
+    assert heat_list.problems(readme, text.replace(rows[0], "|".join(cool)), text) == ["README does not name: Four busy cores, 25 C air: 5 V converter"]
+    line, = [l for l in readme.splitlines() if l.startswith(f"| {heat_list.CORES} | 40 °C |")]
+    assert heat_list.problems(readme.replace(line + "\n", ""), text, text) == ["README does not name: Four busy cores, 40 C air: SoC"]
+
+
+def small():
+    grid = plain(30, 20)
+    block = lambda x, y: ("F", [(grid.at(x + i * .5, y + j * .5), 1 / 16) for i in range(4) for j in range(4)], (x, y, x + 2, y + 2))
+    return grid, {r: block(x, y) for r, (x, y) in {"U1": (6, 8), "U2": (11, 8), "UD1": (20, 8), "UW1": (24, 14), "U3": (24, 3)}.items()}
+
+
+def test_a_shared_heatsink_carries_the_heat_that_the_parts_give_it():
+    grid, bodies = small()
+    f, watts = cooling.Shared(grid, bodies, MIDDLE), {"U1": 1., "U2": .5, "UD1": .1}
+    t = f.shared(watts, 25)
+    gives = {r: f.way(r) for r in cooling.PADS}
+    # both parts to a plate at one temperature, the plate to the air
+    plate = sum(g * (f.of(t, r) - 25) for r, g in gives.items()) / (sum(gives.values()) + 1 / cooling.SINK)
+    assert plate > 0 and sum(g * (f.of(t, r) - 25 - plate) for r, g in gives.items()) == pytest.approx(plate / cooling.SINK, abs=.005)
+    own = f.steady({r: w + gives.get(r, 0) * plate for r, w in watts.items()}, 25)
+    assert f.of(own, "U1") == pytest.approx(f.of(t, "U1"), abs=.1)
+    assert f.of(t, "U1") < field.Field(grid, bodies, MIDDLE).of(field.Field(grid, bodies, MIDDLE).steady(watts, 25), "U1")
+
+
+def test_the_air_temperature_found_gives_the_limit():
+    grid, bodies = small()
+    f = field.Field(grid, bodies, MIDDLE)
+    air = cooling.reaches(f, {"U1": .8}, 70)
+    assert f.of(f.steady({"U1": .8}, air), "U1") == pytest.approx(70, abs=.06)
+
+
+def test_a_better_converter_is_cooler():
+    grid, bodies = small()
+    f_in = {k: v for k, v in bodies.items()} | {r: bodies["UD1"] for r in ("U4", "U6", "U8", "TF1")}
+    rows = cooling.converter(grid, f_in)
+    assert [r[:2] for r in rows] == [(45., .85), (45., .94), (130., .85), (130., .94)]
+    assert all(a < b for *_, a, b in rows) and rows[1][2] < rows[0][2] < rows[2][2]

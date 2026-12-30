@@ -548,27 +548,53 @@ Stays an assumption until R9: SYS current (BRINGUP.md 11.3), power of the DRAM i
 
 [Map](field-h14.png) for "everything in use, 1008 MHz, SYS 0 W" in 25 C air.
 
+**Commands**, with the packages of `tools/check_design.py`; the zones of the board must be filled:
+
+| Table | Command |
+|---|---|
+| Temperature map and its list | `python tools/rescope/field.py BOARD.kicad_pcb --png MAP.png` |
+| U3 by efficiency, heatsinks, air temperature | `python tools/rescope/cooling.py BOARD.kicad_pcb` |
+| X5R capacitors | `python tools/rescope/field.py BOARD.kicad_pcb --lands REF,REF,...` |
+| Conditions that README has to name | `python tools/rescope/heat_list.py MD5 MAP.txt LANDS.txt` |
+
+The tool's own list, unchanged. README "What to do and what to avoid" has to name each of these conditions (owner, 28 Dec, point 3), held by `tools/rescope/heat_list.py` and a test. **Named is accepted, not passed.**
+
+Above a limit at the hot end of the range, for the list in README:
+- Everything in use, 1008 MHz, SYS 0 W, 25 C air, in C: U1 151 (140 to 186), limit 105; UD1 111 (102 to 130), limit 95; U2 146 (134 to 180), limit 125; U3 131 (121 to 150), limit 125; U8 113 (105 to 127), limit 125; UW1 134 (124 to 156), limit 125
+- Everything in use, 1008 MHz, SYS 1.5 W, 25 C air, in C: U1 206 (191 to 247), limit 105; UD1 131 (121 to 153), limit 95; U2 187 (171 to 226), limit 125; U3 145 (135 to 166), limit 125; U8 125 (116 to 140), limit 125; UW1 157 (145 to 181), limit 125
+- Everything in use, 480 MHz, SYS 0 W, 25 C air, in C: U1 124 (115 to 156), limit 105; UD1 100 (93 to 119), limit 95; U2 126 (116 to 157), limit 125; U3 123 (114 to 142), limit 125; UW1 122 (113 to 143), limit 125
+- Everything in use, 480 MHz, SYS 1.5 W, 25 C air, in C: U1 180 (167 to 218), limit 105; UD1 122 (112 to 143), limit 95; U2 168 (154 to 204), limit 125; U3 139 (128 to 158), limit 125; U8 119 (111 to 134), limit 125; UW1 146 (135 to 169), limit 125
+- Four busy cores, 1.68 W, 40 C air, in C: U1 97 (92 to 106), limit 105
+- The same with radio and HDMI, 2.21 W, 40 C air, in C: U1 104 (98 to 113), limit 105
+- Everything in use, 1008 MHz, SYS 0 W, 40 C air, in C: U1 162 (152 to 196), limit 105; UD1 122 (115 to 141), limit 95; U2 158 (146 to 190), limit 125; U3 142 (133 to 161), limit 125; U8 124 (117 to 138), limit 125; UW1 145 (136 to 166), limit 125
+- Everything in use, 1008 MHz, SYS 1.5 W, 40 C air, in C: U1 216 (202 to 256), limit 105; UD1 142 (133 to 163), limit 95; U2 198 (183 to 236), limit 125; U3 156 (146 to 176), limit 125; U8 136 (128 to 150), limit 125; UW1 168 (157 to 190), limit 125
+- Everything in use, 480 MHz, SYS 0 W, 40 C air, in C: U1 136 (127 to 167), limit 105; UD1 112 (105 to 130), limit 95; U2 138 (128 to 168), limit 125; U3 135 (127 to 153), limit 125; U8 119 (112 to 132), limit 125; UW1 134 (125 to 154), limit 125
+- Everything in use, 480 MHz, SYS 1.5 W, 40 C air, in C: U1 191 (179 to 228), limit 105; UD1 133 (124 to 153), limit 95; U2 179 (165 to 214), limit 125; U3 150 (140 to 169), limit 125; U8 131 (123 to 145), limit 125; UW1 157 (147 to 179), limit 125
+
 - **Correction of 30 Dec: the heat of "everything in use" was too low**, by 0.35 W at the peak (7.71 instead of 8.06 W). The energy balance at the plug found it. Flash and small loads of +3V3 were missing (0.16 W); U3 counted at 85 % left a part of the loss of the planned 80 % for U2 and U3 together to nobody (0.13 W); U6, copper and the reserve on +5V1 (0.06 W). Now the sum is what goes in at the plug less what leaves through TYPEC2 and HDMI, held by a test. On h12b at 25 C air, old and new, 480 MHz and SYS 1.5 W: board 119 and 122 C, SoC 177 and 180, PMIC 158 and 167, radio 143 and 146, U3 137 and 139, memory 119 and 122, U8 117 and 119. Earlier maps with the old heat: [M b25](field-m-b25.png), [D base_d25](field-d-base_d25.png).
 - **Everything in use** is the planned load of 1c without a pause: CPU, DRAM, radio sending, SD card, HDMI and 0.5 A on TYPEC2, SYS at 0 W or at the planned 1.5 W. In 25 C air at 480 MHz the board gets to 100 C on average with SYS at 0 W and to **122 C with 1.5 W**. The SoC (limit 105 C) and the memory (95 C) then pass their limits in both cases, the PMIC (125 C) too: 126 and 168 C, on h12b 125 and 167. The radio (125 C) is at 122 and 146 C, U8 (125 C) at 107 and 119 C.
 - **What guards it:** the firmware slows down after seconds and shuts down at 105 C at the SoC. The other parts have no guard in the firmware. By their sheets U3 stops itself at 160 C (B) and the radio chip sends less when hot (C p85); the shutdown of the PMIC is off by default (1a), and nothing watches the memory.
 - **U3 may exceed 125 C, it is not certain.** Its load is that of 1c: 0.566 A, each part at its maximum at the same time (radio 0.32 A, sending all the time, SD card 0.2 A, flash 0.025 A). The 0.17 A of the 3.3 V pins is not in it, because the 0.5 A on TYPEC2 uses the budget. The efficiency is not known to be better than the 85 % that BRINGUP 11.11 asks; the typical curve gives 94 to 96 %. At 480 MHz, 25 C air:
 
-| U3, junction, h14 | SYS 0 / 1.5 W |
+| U3, junction, 25 C air, 480 MHz | SYS 0 / 1.5 W |
 |---|---|
-| 45 C/W to the board, 85 % (in the table above) | 123 / 139 C |
-| 45 C/W, 94 % (typical) | 99 / 115 C |
-| 130 C/W, the sheet's value to the case, 85 % | 151 / 166 C |
-| 130 C/W, 94 % | 109 / 124 C |
+| 45 C/W to the board, 85 % | 123 / 139 C |
+| 45 C/W to the board, 94 % | 99 / 115 C |
+| 130 C/W to the board, 85 % | 151 / 166 C |
+| 130 C/W to the board, 94 % | 109 / 124 C |
+
+  85 % at 45 C/W is the case of the map. 94 % is the typical curve. 130 C/W is the sheet's value to the case, taken here for the way to the board as the worst case.
 
 - **Four busy cores alone** reach 83 C in 25 C air. N1 measured about 80 C in 24.4 C air at 1.0 to 1.2 GHz: the model is about 3 K warmer there.
 
 **Air temperature and the 1008 MHz cap**, no heatsink, open board, h14. Middle (range of the assumptions), air at which the SoC reaches:
 
-| At 1008 MHz | 70 C, slowing down starts | 105 C, shutdown |
+| Air at which U1 reaches, at 1008 MHz | 70 C | 105 C |
 |---|---|---|
 | Four busy cores, 1.68 W | 10 C (0 to 16) | 49 C (39 to 54) |
-| The same with radio and HDMI, 2.21 W | 2 C (-10 to 9) | 42 C (30 to 48) |
-| Everything in use | over it at every air temperature from 0 C up | the same |
+| The same with radio and HDMI, 2.21 W | 2 C (-10 to 9) | 41 C (30 to 48) |
+| Everything in use, 1008 MHz, SYS 0 W | below 0 C | below 0 C |
+| Everything in use, 1008 MHz, SYS 1.5 W | below 0 C | below 0 C |
 
 The second column holds if the clock stayed at 1008 MHz; slowing down lowers the heat. N1 measured 80 C where the model gives 83, see below.
 
@@ -576,11 +602,11 @@ The second column holds if the clock stayed at 1008 MHz; slowing down lowers the
 - **A heatsink of 24 C/W** brings the SoC to 70 C at 40 C air with four busy cores, as 5a says. With everything in use at 1008 MHz and SYS 0 W it does not: 96 C, and 109 C in 40 C air. **With a fan as well** (2 m/s along both faces, assumed) every part stays inside its limit in 25 C air at 480 MHz (middle of the assumptions, no range calculated), also with SYS at 1.5 W: SoC 98 C, PMIC 118 C. In 40 C air that holds only with SYS at 0 W.
 - **Heatsink and PMIC** (h14, 25 C air, middle, C; everything in use at 480 MHz, SYS 0 / 1.5 W; `field.py`, for the wide one both parts on one plate of 24 C/W):
 
-| | U1 | U2 | UD1 | UW1 |
+| Heatsink, 25 C air, 480 MHz, SYS 0 / 1.5 W | U1 | U2 | UD1 | UW1 |
 |---|---|---|---|---|
 | None | 124 / 180 | 126 / 168 | 100 / 122 | 122 / 146 |
 | Fan alone, 2 m/s | 95 / 146 | 97 / 133 | 73 / 89 | 93 / 113 |
-| 24 C/W on U1 | 80 / 113 | 109 / **144** | 84 / 98 | 107 / 125 |
+| 24 C/W on U1 | 80 / 113 | 109 / 144 | 84 / 98 | 107 / 125 |
 | 24 C/W on U1, fan | 67 / 98 | 88 / 118 | 64 / 75 | 85 / 99 |
 | 24 C/W on U1 and U2 | 82 / 116 | 82 / 109 | 84 / 98 | 100 / 116 |
 | 24 C/W on U1 and U2, fan | 69 / 101 | 69 / 94 | 64 / 75 | 81 / 94 |

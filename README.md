@@ -161,7 +161,7 @@ shuts down at 105 °C, and refreshes the memory every 3.9 µs, which DDR3L needs
 | Load at 1008 MHz | SoC reaches 70 °C and slows down, in air from | SoC would reach 105 °C and shut down, in air from |
 |---|---|---|
 | Four busy cores | 10 °C (0 to 16) | 49 °C (39 to 54) |
-| The same with radio and HDMI | 2 °C (−10 to 9) | 42 °C (30 to 48) |
+| The same with radio and HDMI | 2 °C (−10 to 9) | 41 °C (30 to 48) |
 | Everything in use at once | at any temperature from 0 °C up | at any temperature from 0 °C up |
 
 The last column is for a clock that stays at 1008 MHz.
@@ -189,12 +189,28 @@ The H616 is on the front of the board, beside the memory chip. The 40-pin header
 
 **A wider heatsink over both is possible by the heights of the parts, but not as a plain flat plate.** By the 3D models the SoC is 1.25 mm high and the PMIC 0.76 mm: a thermal pad of about 0.5 mm has to fill the gap (calculated with 3 W/(m·K)). The coil between them (LP3) is 1.0 mm high and must not touch metal; the plate clears it by 0.25 mm. The radio module beside them is 1.51 mm high, higher than the SoC, so the plate must leave it out, and so must it the USB-C sockets (3.2 mm). We have chosen no such heatsink, and what the metal does to the antenna is not calculated.
 
-**Conditions calculated above a limit**, without a heatsink. Limits: 70 °C at the SoC (it slows down), 105 °C at the SoC (shutdown), 95 °C at the case of the memory chip, 125 °C for the PMIC, the converters and the radio, 85 °C for capacitors with X5R ceramic.
+**What to do and what to avoid.** Without a heatsink these conditions are calculated above a limit, at least with the worst of our assumptions. They are named here, not solved. The degrees are in [TABLES.md](docs/fab/electrical/TABLES.md#temperature-map-of-the-board), section 5d.
+
+| What the board does, for minutes or longer | Air around it | What gets too hot | What you should do |
+|---|---|---|---|
+| Four busy cores | 40 °C | SoC | Fine at room temperature, but the board gets slower. In hot air put a small heatsink on the SoC, or give the board pauses. Without one it may switch off, if slowing down is not enough |
+| Four busy cores with radio and HDMI | 25 °C | capacitors, only if slowing down did not work | Nothing extra, if you leave the slowing down switched on in the software |
+| Four busy cores with radio and HDMI | 40 °C | SoC, capacitors | Use a heatsink, better with a fan, or do without one of the three: full CPU load, Wi-Fi, display. Otherwise the board may switch off |
+| Everything in use at 1008 MHz | 25 and 40 °C | SoC, memory, power chip, radio, 3.3 V converter, 5 V converter | Lasts only seconds, then the board slows down or switches off. See the next line |
+| Everything in use, slowed down to 480 MHz | 25 and 40 °C | SoC, memory, power chip, radio, 3.3 V converter, 5 V converter, capacitors | **Avoid it.** Do not run CPU, memory, Wi-Fi, SD card, display and a USB device at full load together, unless the board has a heatsink and a fan. In hot air avoid it even then |
+
+- **"Everything in use"** is four busy cores, memory, Wi-Fi sending without a pause, SD card, HDMI and a USB device that takes 0.5 A.
+- **Only the SoC protects itself.** The board slows down and switches off by the temperature of the SoC. No software watches the power chip, the memory, the radio or the capacitors. If the board is too hot to touch or switches off, take load away before you start it again.
+- **Do not switch the slowing down off, and do not raise the clock limit.** All of this assumes both.
+- **Do not close the board into a small case without vents** if it has to work hard: everything gets hotter.
+- **Capacitors that are too hot** hold less and wear out sooner, and a short circuit is not excluded.
+
+**The figures behind it**, without a heatsink. Limits: 70 °C at the SoC (it slows down), 105 °C at the SoC (shutdown), 95 °C at the case of the memory chip, 125 °C for the PMIC, the converters and the radio, 85 °C for capacitors with X5R ceramic.
 
 | Condition | Calculated | Limit |
 |---|---|---|
 | **Four busy cores at 1008 MHz, room temperature (25 °C)** | SoC 83 °C (78 to 92): **it slows down** | 70 °C |
-| **The same with radio and HDMI, in air from about 42 °C (30 to 48)** | SoC 105 °C: **shutdown**, if slowing down does not prevent it | 105 °C |
+| **The same with radio and HDMI, in air from about 41 °C (30 to 48)** | SoC 105 °C: **shutdown**, if slowing down does not prevent it | 105 °C |
 | **Everything in use, slowed down to 480 MHz, SYS at 0 W, 25 °C air** | **PMIC 126 °C (116 to 157)**; SoC and memory over theirs, see the table below | 125 °C |
 | The same with SYS at 1.5 W | PMIC 168 °C (154 to 204) | 125 °C |
 | Everything in use at 1008 MHz, before it slows down, SYS at 0 / 1.5 W, 25 °C air | PMIC 146 / 187 °C, SoC 151 / 206 °C, memory 111 / 131 °C, radio 134 / 157 °C, 3.3 V converter 131 / 145 °C | 125, 105, 95, 125, 125 °C |
