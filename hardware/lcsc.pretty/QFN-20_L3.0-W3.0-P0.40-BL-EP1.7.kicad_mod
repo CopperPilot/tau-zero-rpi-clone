@@ -376,8 +376,32 @@
 	(pad "21" smd rect
 		(at 0 0)
 		(size 1.65 1.65)
-		(layers "F.Cu" "F.Mask" "F.Paste")
+		(layers "F.Cu" "F.Mask")
 		(uuid "ad48601c-fa60-4910-96a7-4945ee2660ca")
+	)
+	(pad "" smd rect
+		(at -0.475 -0.475)
+		(size 0.66 0.66)
+		(layers "F.Paste")
+		(uuid "1e3773b1-a115-5c99-a552-8746b9ed233c")
+	)
+	(pad "" smd rect
+		(at 0.475 -0.475)
+		(size 0.66 0.66)
+		(layers "F.Paste")
+		(uuid "d9f29b19-5ddc-5bce-834c-a8d6d882f1b5")
+	)
+	(pad "" smd rect
+		(at -0.475 0.475)
+		(size 0.66 0.66)
+		(layers "F.Paste")
+		(uuid "73d9017f-ef91-5209-ab6b-170055c5ecd7")
+	)
+	(pad "" smd rect
+		(at 0.475 0.475)
+		(size 0.66 0.66)
+		(layers "F.Paste")
+		(uuid "0eebc087-f104-5e59-b8f8-6846c75fe777")
 	)
 	(embedded_fonts no)
 	(model "${KIPRJMOD}/lcsc.3dshapes/QFN-20_L3.0-W3.0-P0.40-BL-EP1.7.step"
