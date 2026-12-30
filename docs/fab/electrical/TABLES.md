@@ -936,6 +936,7 @@ Owner decisions of 30 Dec, second set: row 25 moved to R9 (point A, Q7), and the
 - the temperature table for the final copper, section 5d, and the necks of the power copper, section 5e;
 - the final copper in the start-up model ([STARTUP.md](STARTUP.md));
 - section 9: the supply steps of VDD_CPU, VDD_SYS and +1V35 (question 5b), the SD card and radio data lines (question 13), and Wi-Fi with a display at 720p60. The owner has not answered them;
+- the GND plane beside SD D0, SD D1 and SDIO D2 (`tools/rescope/sd_plane.py`, red; drafts B36 to B41 of [COMMON_ROWS.md](../COMMON_ROWS.md)): a question to the owner, third letter, not accepted;
 - the memory margins of section 9 must still be positive on the release board, and the GND vias at the DDR layer changes (draft row 30 of the waivers) are not accepted.
 
 | # | Row | Kind | What closes it | State, 30 Dec |
@@ -988,7 +989,7 @@ Words of the owner: [BRIEF.md](../../BRIEF.md), "Owner decisions, 30 Dec, second
 | Q12 | Memory timing at 480 MHz, section 9 | R9.33 | [BRINGUP.md section 5](../../../firmware/BRINGUP.md#5-dram-test) | memory test on two boards, cold and warm, 0 errors | Boards, cold and warm and 0 errors: the owner. Length of the test: our own choice |
 | Q14 | Ball lands of UD1, 0.350 mm | R9.34 | the memory test of Q12, [BRINGUP.md section 5](../../../firmware/BRINGUP.md#5-dram-test) | the same: 0 errors | the same |
 
-**Not in this set and still open:** question 5b (supply steps of VDD_CPU, VDD_SYS and +1V35), 13 (SD card and radio data lines), 15 (TF1 in the assembly preview), 16 (parts near the board edge), the GND vias at the DDR layer changes (draft row 30), and the Wi-Fi loss while HDMI runs at 720p60. **Found since then, decided by the coordinator on 30 Dec from public layouts of working boards, not proven on ours, in force only with the figures of the release board:** C54 is 4.1 mm from its ball instead of 3 (draft B32), and the plane beside the HDMI clock is open at its own vias for more than 0.60 mm (draft B34). Neither closes question 5b. The picture at 720p60 is Q4, the Wi-Fi loss beside it is not.
+**Not in this set and still open:** question 5b (supply steps of VDD_CPU, VDD_SYS and +1V35), 13 (SD card and radio data lines), 15 (TF1 in the assembly preview), 16 (parts near the board edge), the GND vias at the DDR layer changes (draft row 30), the Wi-Fi loss while HDMI runs at 720p60, and the GND plane beside SD D0, SD D1 and SDIO D2 (drafts B36 to B41). **Found since then, decided by the coordinator on 30 Dec from public layouts of working boards, not proven on ours, in force only with the figures of the release board:** C54 is 4.1 mm from its ball instead of 3 (draft B32), and the plane beside the HDMI clock is open at its own vias for more than 0.60 mm (draft B34). Neither closes question 5b. The picture at 720p60 is Q4, the Wi-Fi loss beside it is not.
 
 Facts behind the three accepted rows. The user finds them in README, "Known limits of USB".
 

@@ -850,6 +850,38 @@ The names a row in WAIVERS.md needs, and what else has to be true on the board. 
 - **Not covered by this test:** the six data lines have 1.41 to 1.56 mm each.
 - **The check:** `tools/test_reference.py` reads the name. Without an accepted row it asks for 0.60 mm as before; no row can take it over 1.50 mm, two vias or five exits, and "0 beyond 0.30 mm of a via" holds with or without it.
 
+## SD D0, D1 and SDIO D2 beside the GND plane: DRAFTS B36 to B41, 31 Dec 2026, not in force, question to the owner
+
+**Not in force, question to the owner (third letter).** The coordinator does not accept these rows: the evidence is too thin for the waiver rule.
+- **SD D0, D1:** the source is a radio bus. That is not the same parameter as an SD card line. The reference board has via holes there, not slots.
+- **SDIO D2:** only one board has gaps over supply planes, and it rests on one sentence of its author.
+
+`tools/rescope/sd_plane.py` stays red for these three lines until the owner has answered. If he accepts, the rows still need the figures of the release board and the reviewer's approval.
+
+| # | Limit | Old | New | Source supporting the new value | Ours, trial `6c806dc6`, **to be replaced by the release board** | Risk at bring-up |
+|---|---|---|---|---|---|---|
+| DRAFT B36 | SD card D0, longest gap in the GND plane beside it, mm (`sd_plane.SD_D0.gap_mm`) | 0, at an own via 0.43 | `0.43` | Yuzuki Chameleon, radio bus SDC1, its D0: 4.16 mm, a slot under a slow track, as ours. 4 bits, station mode with transfer tested. Limits: **the port of the radio, not of the card.** Its own SD card is only "Configured", not tested; its device tree names the H618; the real clock is not stated | 0.433, read to 0.01 as every figure of this check | Errors on the SD card. BRINGUP 11.32 |
+| DRAFT B37 | SD card D0, sum of its gaps, mm (`sd_plane.SD_D0.sum_mm`) | none, shown only | the release figure | Larger than any on the reference board (2.67 mm, D3), smaller than Chameleon's radio line D0, 7.06 mm. Limits as in B36 | 4.909 | the same |
+| DRAFT B38 | SD card D1, longest gap, mm (`sd_plane.SD_D1.gap_mm`) | 0, at an own via 0.43 | `0.43` | The same bus, its D1: 4.33 mm. Limits as in B36 | 0.431 | the same |
+| DRAFT B39 | SD card D1, sum of its gaps, mm (`sd_plane.SD_D1.sum_mm`) | none, shown only | the release figure | Larger than any on the reference board (2.67 mm), smaller than Chameleon's radio line D1, 7.08 mm. Limits as in B36 | 5.142 | the same |
+| DRAFT B40 | SDIO D2 of the radio, longest gap, mm (`sd_plane.SDIO_D2.gap_mm`) | 0.52, our own choice | `3.0` | Yuzuki Chameleon, its D2: 3.82 mm, a slot under a slow track, **not over a supply.** For a gap over a supply only wfxengineer, its D2: 4.34 mm, **weak** | 2.916 | Wi-Fi errors or lower speed. BRINGUP 11.33 |
+| DRAFT B41 | SDIO D2, sum of its gaps, mm (`sd_plane.SDIO_D2.sum_mm`) | none, shown only | the release figure | Chameleon's D2 has 6.49 mm, **less than ours**; its D3 has 10.63 mm. None of it lies over a supply | 8.347 | the same |
+
+**SD card, D0 and D1**
+- **The sums** are almost twice the largest one on the reference board, and under those of Chameleon's radio lines. The rows B37 and B39 keep them from growing.
+- **The source is another bus.** Chameleon's SDC1 runs on the bottom over its layer Inner4, with slots under IRQ, USB_ID, PH10, PH9 and PH5. Longest gap and sum, mm: D0 4.16 / 7.06, D1 4.33 / 7.08, D2 3.82 / 6.49, D3 4.59 / 10.63. No working SD card with such slots was found.
+- **What the gaps are.** On the trial D0 has 16 and D1 has 18. The exits of their own vias are 6 and 8 of them, at most 0.30 mm each. **The other ten on each line are places where a slow line crosses on In3,** 0.09 mm away: PWM1, PWM2, PWM4, I2C0, I2C1, I2C2, SPI1_CLK, UART5_RX, LRADC and FEL. The track with its clearance cuts a slot into the GND of In3. In1 is whole behind each of these ten, 0.3 mm away.
+- **A slot is not a round hole:** the return current cannot pass beside it at once, it changes to In1 or goes round the end of the slot. This check has no figure for that. **The gaps of the reference board are via holes, not slots** (D2 0.52 mm at its own via, D3 0.79 mm at its own via and that of D2), so it does not support ours.
+- None of the gaps lies over a supply plane.
+
+**SDIO D2**
+- **Chameleon** (Yuzuki): its software page says "Tested (station mode connect and transfer; AP mode only starts)". Its device tree in mainline Linux has `bus-width` 4, so D2 carries data. **It has another radio, XR829, and neither speed nor clock is stated.** Its gaps are slots under slow tracks, none over a supply.
+- **wfxengineer** is the only source for a gap over a supply, and weak: one sentence of the author, without version, bus width or speed. Of its 4.34 mm, 3.7 lie over VDD_CPU, like ours.
+- Ours runs on In3 over VDD_CPU, VDD_SYS and +3V3 of In2, with no GND on In4 behind it.
+- The old limit of 0.52 mm is our own choice. The H616 guide names none for SDIO.
+
+**The check, if rows are ever accepted.** One line needs both of its rows, and no row answers for another line. No row takes the longest gap over 0.43 or 3.0 mm. A gap of D0 or D1 over a supply, or on In2 without GND on In1 behind it (exits of its own vias apart), stays red with the rows; so does a gap of SDIO D2 over any other net than the three supplies. All other lines keep their limits. Run it only with the board's own `.kicad_pro` and `.kicad_dru` beside the file: without them the zones are filled with other clearances and the gaps differ.
+
 ## Accepted waivers reach the gates
 
 - **One reader:** `limits.waived()` in `tools/rescope/limits.py` reads the first table of WAIVERS.md, as before. Two places ask it: `limits.py` for values in the profile, `answers.py` for findings of the gates. `answers.py` serves `board.critical` (`check_design.py`, `split_critical.py`), `board.high_speed`, `board.ddr`, `board.decoupling`, `board.route_quality` (`release.py`, `--base`) and `ddr_limits.py`.

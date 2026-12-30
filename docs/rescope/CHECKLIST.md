@@ -281,6 +281,10 @@ Accepted by the owner on 30 Dec, second set, points A, B and D: **not proven**, 
   - Proof: [BRINGUP.md 11.23](../../firmware/BRINGUP.md#1123-ripple-of-the-soc-supplies), from [TABLES.md](../fab/electrical/TABLES.md) section 9, reading written down | Who: owner | Today: **needs the first board. Whether it may wait for it is not decided:** question 5b (VDD_CPU, VDD_SYS, +1V35). AVCC is R9.32
 - [ ] R9.30 (H) SD card at TF1: clock, CMD and D0 to D3 at most 0.3 V over VDD and at least -0.3 V, clock high and low at least 7 ns, 0 errors with three cards.
   - Proof: [BRINGUP.md 11.29](../../firmware/BRINGUP.md#1129-sd-card-clock-at-the-card), from [TABLES.md](../fab/electrical/TABLES.md) section 9, reading written down | Who: owner | Today: **needs the first board. Whether it may wait for it is not decided:** question 13
+- [ ] R9.35 (H) SD card at 40 MHz: 4 GB written and read back three times, the same checksum each time, 0 errors in the kernel log.
+  - Proof: [BRINGUP.md 11.32](../../firmware/BRINGUP.md#1132-sd-card-a-large-file), result written down | Who: owner | Today: **needs the first board. Whether it may wait for it is not decided:** drafts B36 to B39 in [COMMON_ROWS.md](../fab/COMMON_ROWS.md), question to the owner, third letter
+- [ ] R9.36 (H) Wi-Fi with 4 bits at 40 MHz: 10 minutes each way at 20 Mbit/s or more, 1 GB with the same checksum, 0 errors in the kernel log.
+  - Proof: [BRINGUP.md 11.33](../../firmware/BRINGUP.md#1133-wi-fi-transfer-over-10-minutes), result written down | Who: owner | Today: **needs the first board. Whether it may wait for it is not decided:** drafts B40 and B41 in [COMMON_ROWS.md](../fab/COMMON_ROWS.md), question to the owner, third letter
 
 ## Red, accepted by the owner
 For the final checker. These findings stay red **only** because of the points A to D of the owner's second set of 30 Dec ([BRIEF.md](../BRIEF.md)). Report them as "accepted by the owner, not proven", never as passed. No check and no limit was changed for them.
