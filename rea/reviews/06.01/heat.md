@@ -65,6 +65,10 @@ Layout h12b, **not the final board**, 25 C air, no heatsink, C. All rows and ran
 
 The PMIC gets the most of it, 6 to 10 K. No condition changes from inside to outside its limit by the middle values, but the PMIC at 480 MHz and SYS 0 W is now at its limit (125.1 C).
 
+## Heatsink
+
+A heatsink on the SoC cools the PMIC only through the board: 125 to 108 C at 480 MHz and SYS 0 W, 167 to 142 C with 1.5 W, so with 1.5 W it stays over 125 C without a fan. README "Heat" and TABLES.md 5d have the table and the wide heatsink. No heatsink is chosen.
+
 ## What the item asks and we do not have
 
 | Asked | State |

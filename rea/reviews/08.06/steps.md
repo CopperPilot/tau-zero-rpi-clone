@@ -14,8 +14,9 @@
 | 4. SPL and memory | 4, 5 | 512 MiB, memory test 0 errors |
 | 5. Rails again after SPL | end of section 1 | +1V35 at 1.32 to 1.40 V |
 | 6. Radio, HDMI, USB | 6 to 8 | - |
-| 7. Power limits, GPU stays off | 9 | - |
-| 8. Measurements | 11.1, 11.3 to 11.30 | each row below |
+| 7. PMIC temperature at a lower load, before any step with all loads (the memory test of 5 too) | 0.3 | case of U2 at most 35 K over the air, else heatsink and fan |
+| 8. Power limits, GPU stays off | 9 | - |
+| 9. Measurements | 11.1, 11.3 to 11.30 | each row below |
 
 ## Stop at the first power-up
 
