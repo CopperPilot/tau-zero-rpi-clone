@@ -4,6 +4,7 @@ from pathlib import Path
 
 import pytest
 
+from rescope import guide_space, limits
 from rescope.frame import layer
 from rescope.sd_protection import measure
 
@@ -44,13 +45,31 @@ def test_sd_board_flight_includes_both_clock_legs_and_all_card_data():
     timing = route_paths.measure(BOARD, group, reference_path=ref, max_skew_ps=120., max_mm={ref: STORAGE_MM})
     assert timing["passed"], timing
     names = ("CLK", "CMD", "D0", "D1", "D2", "D3")
-    assert not layer_changes({n: row["transitions"] for n, row in zip(names, timing["paths"], strict=True)})
+    found = {n: row["transitions"] for n, row in zip(names, timing["paths"], strict=True)}
+    assert not layer_changes(found, clock_limit(limits.waived(), clock_under_guide()))
 
 
-def layer_changes(count):
-    """Lines of the card with too many layer changes. CLK: 2, our own figure of 24 Dec (draft row B22 asks 3). CMD and data: 4, NVIDIA Jetson AGX Orin
+CLOCK_ROW = "sd_card.clock_layer_changes"      # draft row B22, 3 at most
+
+
+def layer_changes(count, clock=2):
+    """Lines of the card with too many layer changes. CLK: 2, our own figure of 24 Dec, or the row's. CMD and data: 4, NVIDIA Jetson AGX Orin
     Design Guide DG-10653-001 v1.6 p93, table 11-3, SD card and SDIO, "Max Via Count PTH 4". The H616 guide names no number for the card."""
-    return {name: n for name, n in count.items() if n > (2 if name == "CLK" else 4)}
+    return {name: n for name, n in count.items() if n > (clock if name == "CLK" else 4)}
+
+
+def clock_limit(waived, under_mm):
+    """The row holds only while the clock keeps the 2 widths of the H616 guide 2.9 on its whole length, and for 3 changes at most."""
+    return min(waived.get(CLOCK_ROW, 2), 3) if under_mm == 0 else 2
+
+
+def clock_under_guide(pcb=BOARD):
+    from rea_hardware import routing
+
+    board = routing.load(pcb, pcb.with_suffix(".kicad_pro"))
+    found = guide_space.measure(board, routing.filled_zones(pcb), guide_space.CLOCK)
+    assert all(total > 0 for total, _, _ in found.values())
+    return round(sum(under for _, under, _ in found.values()), 3)
 
 
 def test_every_line_of_the_card_is_counted():
@@ -59,6 +78,36 @@ def test_every_line_of_the_card_is_counted():
     for name in h12b:
         assert name in layer_changes({**h12b, name: 5})
     assert not layer_changes(dict(CLK=2, CMD=4, D0=4, D1=4, D2=4, D3=4))
+
+
+def test_the_row_of_the_clock_is_for_three_changes_and_the_guide_spacing():
+    row, count = {CLOCK_ROW: 3.}, dict(CLK=3, CMD=4, D0=4, D1=2, D2=2, D3=3)
+    assert not layer_changes(count, clock_limit(row, 0.))
+    for waived, under in (({}, 0.), (row, .05), ({"sd_card.layer_changes": 3.}, 0.)):
+        assert layer_changes(count, clock_limit(waived, under)) == {"CLK": 3}
+    assert layer_changes({**count, "CLK": 4}, clock_limit({CLOCK_ROW: 9.}, 0.)) == {"CLK": 4}
+    assert layer_changes({**count, "D0": 5}, clock_limit(row, 0.)) == {"D0": 5}
+
+
+@pytest.mark.parametrize("gap, layer, net, under", [
+    (.21, "F.Cu", "X", 0), (.19, "F.Cu", "X", 1), (.19, "B.Cu", "X", 0), (.19, "F.Cu", "GND", 0), (.19, "F.Cu", "Net-(U1B-PF2)", 0), (.19, "F.Cu", "SDC0_CMD", 1)])
+@pytest.mark.parametrize("kind", ["track", "pad", "via", "fill"])
+def test_guide_spacing_sees_every_kind_of_copper(gap, layer, net, under, kind):
+    from rea_hardware import routing
+    from shapely.geometry import box
+
+    y = .05 + gap                                   # near edge of the neighbour, the line is 0.1 mm wide and 2 mm long
+    copper = dict(tracks=[routing.Track("SDC0_CLK", "F.Cu", .1, (0., 0.), (2., 0.))], pads=[], vias=[])
+    if kind == "track":
+        copper["tracks"].append(routing.Track(net, layer, .1, (0., y + .05), (2., y + .05)))
+    elif kind == "pad":
+        copper["pads"].append(routing.Pad(ref="R1", num="1", net=net, x=1., y=y + .1, w=2., h=.2, rot=0., shape="rect", kind="smd", layers=[layer]))
+    elif kind == "via":
+        copper["vias"].append(routing.Via(net, 1., y + .15, .3, .15, layers=(layer, layer)))
+    board = routing.Board(path=None, copper=["F.Cu", "B.Cu"], zones=[], outline=None, rules={}, stack=None, **copper)
+    fills = [(layer, net, box(0, y, 2, y + 1), False)] if kind == "fill" else []
+    total, mm, runs = guide_space.measure(board, fills, ["SDC0_CLK"])["SDC0_CLK"]
+    assert total == 2 and bool(mm) == bool(under) == bool(runs) and mm <= 2 + 1e-9
 
 
 def test_sd_lengths_of_the_soc_layout_guide():

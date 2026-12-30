@@ -88,7 +88,7 @@ None of these lines is in force. To accept one, move it into the first table of 
 | 34 | B7 | Difference of via counts in a data byte (`ddr.data_via_diff`) | 0 | `2` | The 0 is TI's rule for another SoC. Micron TN-41-13: no count, at most 20 ps per via. Reference | 2 (DM1 2, DQ10 0) | 2, the same lines | Yes, yes. Barrels 0.94 mm against 0.6 | Bits up to 18 ps off, trained |
 | 35 | B8 | The same for the commands (`ddr.ca_via_diff`) | 1 | `2` | as 34 | 2 (A0 2, A1 0) | 2. A0 has none there | Yes, yes. **A0 itself is not:** 2 vias, 0 on the reference | Not trained |
 | 36 | B19 | Share of DDR_CA on its main layer (`route_quality.DDR_CA.main_layer`) | 70 % | `65.9` % | The old value is the pipeline's, no standard asks for it. Reference | 66.3 % | 65.9 % | Yes, yes. It was 59 % on `base_d12`, therefore section C below refused it | None of its own, delay and planes are checked |
-| 37 | B20 | Longest hole in a DDR reference plane made by three or more antipads, mm (`critical.ddr_plane_hole_mm`) | none allowed | `2.28` | The rule is the pipeline's, without a number from a source. Reference | 2.275 under DQ13 at (158.53, 112.05), 1.61 under A1 at (146.14, 105.29) | 5 holes, the longest 2.36. One of 2.27 on In1 under A1, A6, BA1, CKE and CK | Yes, yes. **DQ13 alone has no hole under it on the reference** | The return current goes round the hole: a slower edge and more crosstalk on DQ13 and A1. A1 is not trained |
+| 37 | B20 | Longest hole in a DDR reference plane made by three or more antipads, mm (`critical.ddr_plane_hole_mm`) | none allowed | `2.28` | The rule is the pipeline's, without a number from a source. Reference | 2.275 beside DQ13 at (158.53, 112.05), 1.61 beside A1 at (146.14, 105.29). No DDR line crosses them: the edge of DQ13 passes at 0.275 mm, that of A1 at 0.126 | 5 holes, the longest 2.36. One of 2.27 on In1 under A1, A6, BA1, CKE and CK | Yes, yes. On the reference DDR lines cross such holes | A little more crosstalk beside the holes. A1 is not trained |
 
 - **27 and 29 fail today.** They can only be accepted when the two tracks have moved.
 - **DDR_VREF gets no row here.** Its gaps to the GND pour (0.190 mm, target 0.254) and to ED16.1 (0.351 mm) go back to the layout.
@@ -111,6 +111,8 @@ The reference's 4 layers and thinner board also weaken B7 and B8 (barrel delay) 
 The rule of 3 mm to every supply pin is the pipeline's own number: the text of the W25Q128JV and AP6212 datasheets gives no distance. It stays as a target.
 
 ## Space round DDR_VREF: draft, not applied
+
+**30 Dec, the coordinator:** V1 to V4 and the target for the planes are to be accepted if the release board is inside all of them in the ball fields. They stand ready in [WAIVERS.md](../WAIVERS.md) as 42 to 46 with the figures of `h14`, not in force. `h14` is inside all five.
 
 Allwinner H616 Hardware Design Guide V1.0 s2.4, PDF p16 (printed 15): "Vref 走线与其他网络的间距大于 4W", spacing between the Vref trace and other nets greater than 4 W, W the trace width.
 It has no exception for GND, supplies, layers or ball fields, and does not say whose width. `tools/rescope/vref_space.py` takes the VREF track's own width. It judges the tracks and vias of VREF against the tracks, vias, pads and refilled pours of every other net. The lands of VREF itself are only shown. The H616 has no VREF pin: the net joins balls H1 and M8 of the DRAM, the divider, two capacitors and our test pad.
@@ -334,13 +336,13 @@ No check holds the width, so nothing fails without this row. It records why we a
 
 `board.edge_clearance` measures the courtyard and prints it as the part: "CW29 0.3 mm". For a row with the name of the part `answers.py` measures the body at the maker's largest size. Without such a row the finding stands, however far in the body is. On `h12b` (md5 1b384b66):
 
-| CW29 to the board edge | mm |
-|---|---|
-| Courtyard | 0.275 |
-| Land | 0.40 |
-| Body, 0.63 x 0.33 mm at most (Murata JELF243C-0021H-01 p5) | 0.635 |
+| CW29 to the board edge, mm | `h12b` | `h14`, md5 43e7134c, 0.1 mm further in |
+|---|---|---|
+| Courtyard | 0.275 | 0.375 |
+| Land | 0.40 | 0.50 |
+| Body, 0.63 x 0.33 mm at most (Murata JELF243C-0021H-01 p5) | 0.635 | 0.735 |
 
-**The reviewer, 30 Dec: not to be applied on this evidence.** The source below does not support it, because the same page also counts copper, and the land of CW29 is 0.40 mm from the edge. First D is asked whether CW29 can move inwards. Otherwise the coordinator decides on JLCPCB's terms.
+**The reviewer, 30 Dec: not to be applied on this evidence.** The source below does not support it, because the same page also counts copper, and the land of CW29 is 0.40 mm from the edge. First D is asked whether CW29 can move inwards. Otherwise the coordinator decides on JLCPCB's terms. **It has moved: on `h14` the land has 0.50 mm, just the 0.5 mm of that page. The draft is withdrawn all the same: a published limit of JLCPCB is no matter for WAIVERS.md (coordinator, 30 Dec). What JLCPCB's texts mean for a board with rails is being settled.**
 
 | # | Limit | Old | New | Source | Measured | Risk |
 |---|---|---|---|---|---|---|
@@ -353,7 +355,7 @@ No check holds the width, so nothing fails without this row. It records why we a
 
 ## Layer changes of the SD card clock: DRAFT B22, 30 Dec 2026, not applied
 
-**State after `h13`, 30 Dec (coordinator): not applied, the finding stays red. Decided with the figures of `h14`.** Two conditions are open:
+**Decided by the coordinator, 30 Dec: accepted for the release board once the calculated times on `h14` are inside the limits.** On `h14` (md5 43e7134c) the clock keeps the guide's 2 widths on its whole 31.9 mm. The row stands ready in [WAIVERS.md](../WAIVERS.md) as 39, not in force; `tools/test_sd_protection_6l.py` reads it and demands the 2 widths. **What was open after `h13`:**
 - **The source condition was not met with the firmware before 30 Dec (50 MHz). With the 40 MHz image it is, by calculation, on a route planned for `h14`; to be read again on `h14` itself.** It says that the clock is high and low for at least 7 ns. With the drive level of the image before 30 Dec it was not, see "Crosstalk" below. The older figure of 7.06 ns holds only for a driver of up to 70 ohm.
 - **The spacing is missed,** NVIDIA's and the H616 guide's.
 
@@ -381,9 +383,9 @@ The longest neighbours of the clock, all on B.Cu: SDC0_CMD 6.9 mm, UART5_RX_PH3 
 | The same, 60 ohm by the other reading | **6.19** (6.88) | - | - | - | **missed** |
 | Clock level 3, CMD and data level 2, 50 MHz | **6.51** | 6.02 | **1.90** | - | **missed** |
 | Clock level 3, CMD and data level 2, 46.15 MHz | 7.26 | 6.85 | 2.31 | 0.82 and 0.18 | inside by calculation. **Hold is not provable:** the H616 sheet names no minimum delay |
-| **Clock level 3, CMD and data level 0, 40 MHz: the image since 30 Dec.** Calculated by a85, 40 MHz recommended by the reviewer | 8.76 | 6.88 | 3.35 | - | inside by calculation. Hold stays not provable, for the same reason |
+| **Clock level 3, CMD and data level 0, 40 MHz: the image since 30 Dec.** Calculated by a85, 40 MHz recommended by the reviewer | 9.01 | 7.23 | 3.37 | 0.94 and 0.05 | on `h14`, inside by calculation. Hold stays not provable, for the same reason |
 
-**Decided by the coordinator, 30 Dec, and built (`fab/sd-drive`, source 1e33c7a, [build record](../../firmware/logs/BUILD-RECORD.md)):** SD clock at level 3, CMD and data at level 0, 40 MHz, about 13 % slower than 46.15. The low level of the data lines is chosen because they have no series resistor and ring with a strong driver: up to 2.57 V over VDD at level 2 in the worst reading of the manual, 0.3 V allowed. At level 0 it is up to 1.29 V on the route planned for `h14`, still not provable. On that route the clock is low for 9.01 ns and high for 10.21; all figures are in [TABLES.md](electrical/TABLES.md), section 9. The row has to be read again with the figures of `h14`.
+**Decided by the coordinator, 30 Dec, and built (`fab/sd-drive`, source 1e33c7a, [build record](../../firmware/logs/BUILD-RECORD.md)):** SD clock at level 3, CMD and data at level 0, 40 MHz, about 13 % slower than 46.15. The low level of the data lines is chosen because they have no series resistor and ring with a strong driver: up to 2.57 V over VDD at level 2 in the worst reading of the manual, 0.3 V allowed. At level 0 it is up to 1.29 V on `h14`, still not provable. There the clock is low for 9.01 ns and high for 10.21; all figures are in [TABLES.md](electrical/TABLES.md), section 9. The row has to be read again with the figures of `h15`.
 
 **The reviewer, 30 Dec: enough support, under two conditions.** `h13` meets the rest of NVIDIA's table 11-3 too (length at most 150 mm, skew at most 15.9 mm, spacing 3 or 4 times the dielectric height), and this row says so with measured figures. **Measured on `h13`: length, skew and vias are met, the spacing is missed.** And the source has to be one that BRIEF names: a data sheet, an interface standard or a measured H616 board. **The coordinator, 30 Dec:** the guide of another SoC is not clearly one of them. The row is accepted if the SD Physical Layer limits at 50 MHz are met with the delay and reflection of three vias. Then the standard is the source and NVIDIA the comparison. **That condition is not met as worded, see the calculation below.**
 
@@ -454,7 +456,7 @@ Layer changes from the SoC to the socket:
 | Overshoot, V; the second with twice the return impedance | **0.56 / 0.82** | 0.24 / 0.30 | 0.5 |
 | Clock low at 50 / 45 % duty, ns | 7.86 / 6.86 | 7.76 / 6.76 | 7 |
 
-The miss at 45 % duty needs a 70 ohm driver and an edge of 2 ns. It does not come from the route. These figures are for 50 MHz. Since the image of 30 Dec the bus runs at 40 MHz with the clock at level 3 and CMD and data at level 0: clock low 9.54 ns at 45 % duty on the new route `s3`, crosstalk not calculated, see [TABLES.md](electrical/TABLES.md), section 9. **The new route does not cure WL_SDIO_D0:** that is an open row of its own in [FINDINGS.md](../rescope/FINDINGS.md), section 1a, not provable.
+The miss at 45 % duty needs a 70 ohm driver and an edge of 2 ns. It does not come from the route. These figures are for 50 MHz. Since the image of 30 Dec the bus runs at 40 MHz with the clock at level 3 and CMD and data at level 0: clock low 9.39 and high 10.04 ns at 45 % duty on `h14`, with crosstalk, see [TABLES.md](electrical/TABLES.md), section 9. **The new route does not cure WL_SDIO_D0:** that is an open row of its own in [FINDINGS.md](../rescope/FINDINGS.md), section 1a, not provable.
 
 **Why the row was not simply accepted:** the calculated values are not inside the limits, and the guides ask for capacitors at the changes of the plane that VDD_CPU does not have.
 
@@ -678,6 +680,8 @@ Step `reset-dram` of `rea/critical.json`. The owner moved "DDR3L start" to R9 on
 Scripts: `tools/rescope/ddr_eye.py`. The comparison of the two boards is not in the repository.
 
 ## Supply vias of four small capacitors: DRAFTS B28 to B31, 30 Dec 2026, not applied
+
+**Decided by the coordinator, 30 Dec, with the figures of `h14` (md5 43e7134c):** B28 (1.418 mm) and B29 (1.271 mm) accepted, to be entered with those of the release board, see [WAIVERS.md](../WAIVERS.md) 40 and 41. B30 (0.973 mm) is not accepted, `h15` is to cure it. B31 fell away: CC6 has a via at 0.45 mm.
 
 `board.decoupling` asks for a via within 0.7 mm of each pad of a capacitor, and that this via meets a pour on a power layer. A rail without such a pour, as +1V8 (CS13) on our board, is asked for something else: the via has to lead on, on another layer, to a further via or pad of the rail. Four supply pads miss it and stay red on `h14` unless D finds room. **Measured on a copy of an unfinished `h14`: D's file of 30 Dec 13:29, md5 f9ad57b5, with its zones filled again, md5 60e565c2. To be read again on the released one.**
 

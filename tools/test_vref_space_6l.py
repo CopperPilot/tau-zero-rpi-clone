@@ -1,5 +1,6 @@
 """tools/rescope/vref_space.py: more than 4 track widths round DDR_VREF, on planted boards."""
 import copy
+import json
 from types import SimpleNamespace
 
 import pytest
@@ -209,3 +210,126 @@ def test_the_name_of_vref_itself_is_never_answered():
     for text in ("[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 1 neighbors", "DDR_VREF to DDR_ODT: 0.110 mm"):
         assert not answer("board.critical", "DDR_VREF", text)
     
+
+# --- the lands of VREF
+
+LAND = land("DDR_VREF", 20, 0, "RD2", "2", "B.Cu", .3)
+OWN = {("RD2.2", "RD2.1"): dict(land="RD2.2", pad="RD2.1", mm=.3, reason="the two pads of one resistor")}
+
+
+def other_pad(gap, ref="RD2", num="1", net="+1V35_VCC_DRAM"):
+    return land(net, 20 + .3 + gap, 0, ref, num, "B.Cu", .3)
+
+
+def land_problems(*pads, named=OWN, tracks=(), vias=(), fills=(), field=None, row=None, vref=(VREF,)):
+    b = board(*tracks, vias=vias, pads=[LAND, *pads], field=field, vref=vref)
+    return vs.lands(vs.places(b, list(fills))[0], named, row)
+
+
+@pytest.mark.parametrize("gap, ok", [(.1, False), (.4, False), (.41, True)])
+@pytest.mark.parametrize("kind", ["pour", "via", "track", "pad"])
+@pytest.mark.parametrize("net", ["GND", "+1V35_VCC_DRAM", "Net-(U1C-~{RESET})"])
+def test_a_land_outside_the_fields_needs_four_widths_to_all_copper(kind, net, gap, ok):
+    x = 20.15 + gap
+    more = dict(pour=dict(fills=[("B.Cu", net, box(x, -1, x + 1, 1), "")]), via=dict(vias=[Via(net, x + .15, 0, .3, .15)]),
+                track=dict(tracks=[Track(net, "B.Cu", .1, (x + .05, -1), (x + .05, 1))]), pad=dict())[kind]
+    bad = land_problems(*([other_pad(gap, "ED16", "1", net)] if kind == "pad" else []), named={}, **more)
+    assert (not bad) is ok and (ok or "RD2.2" in bad[0] and net in bad[0] and f"{gap:.3f} mm" in bad[0])
+
+
+def test_a_named_gap_may_not_shrink_and_names_one_pad_only():
+    assert not land_problems(other_pad(.3)) and not land_problems(other_pad(.35))
+    assert land_problems(other_pad(.298))                                                 # smaller than named
+    assert land_problems(other_pad(.3), named={})
+    assert land_problems(other_pad(.3, "RD2", "3")) and land_problems(other_pad(.3, "RD3", "1"))
+    both = land_problems(other_pad(.3), fills=[("B.Cu", "+1V35_VCC_DRAM", box(20.35, -1, 21, 1), "")])      # a pour of the same net is not the pad
+    assert len(both) == 1 and "pour" in both[0]
+
+
+def test_a_name_without_its_gap_is_an_error():
+    assert "RD2.1" in land_problems()[0] and "RD2.1" in land_problems(other_pad(.41))[0]
+
+
+FIELD = (19, -1, 21, 1)
+WIDE = Track("DDR_VREF", "B.Cu", .25, (19, 0), (20, 0))         # 4 of its widths are 1.0 mm
+
+
+@pytest.mark.parametrize("gap, ok", [(.1, False), (.4, False), (.41, True)])
+def test_a_land_in_the_ball_fields_needs_040_mm_whatever_its_track(gap, ok):
+    for vref in ((VREF,), (WIDE,)):
+        for more in (dict(vias=[Via("GND", 20.3 + gap, 0, .3, .15)]), dict(tracks=[Track("DDR_A1", "B.Cu", .1, (20.2 + gap, -1), (20.2 + gap, 1))]),
+                     dict(fills=[("B.Cu", "GND", box(20.15 + gap, -1, 21, 1), "")])):
+            assert (not land_problems(named={}, field=FIELD, vref=vref, row=.1, **more)) is ok
+        assert (not land_problems(other_pad(gap), named={}, field=FIELD, vref=vref, row=.1)) is ok
+
+
+def test_a_land_is_searched_to_040_mm_under_a_thin_track():
+    thin = Track("DDR_VREF", "B.Cu", .08, (19, 0), (20, 0))                 # 4 of its widths are 0.32 mm
+    via = [Via("GND", 20.3 + .39, 0, .3, .15)]
+    assert land_problems(named={}, field=FIELD, vref=(thin,), vias=via) and land_problems(named={}, vref=(thin,), vias=via)
+
+
+def test_a_place_in_the_fields_passes_named_and_with_the_row_only():
+    name = {("RD2.2", "via GND"): dict(mm=.2, reason="x", reference="C3", reference_mm=.235)}
+    def bad(gap=.2, named=name, row=.2, net="GND", field=FIELD):
+        return land_problems(named=named, field=field, row=row, vias=[Via(net, 20.3 + gap, 0, .3, .15)])
+    assert not bad() and not bad(gap=.25)
+    assert "names 0.2 mm" in bad(gap=.198)[0]                              # it may not shrink
+    assert "WAIVERS" in bad(row=None)[0] and "WAIVERS" in bad(row=.21)[0]  # no row, or a gap under the row
+    assert bad(named={}) and bad(net="DDR_A1") and bad(gap=.41)            # not named, another net, a name without its gap
+    assert bad(field=None)                                                 # outside the fields no via can be named
+    more = land_problems(named=name, field=FIELD, row=.2, vias=[Via("GND", 20.5, 0, .3, .15)], tracks=[Track("GND", "B.Cu", .1, (19.6, -1), (19.6, 1))])
+    assert len(more) == 1 and "to track" in more[0]                        # a track of the same net is another place
+
+
+def test_a_place_in_the_fields_needs_its_figure_of_the_reference_board():
+    """Planted by the reviewer: a via of A15 named at 0.20 mm without a reference went through names() unseen. The measured place decides, not the list."""
+    vias = [Via("DDR_A15", 20.5, 0, .3, .15)]
+    row = dict(mm=.2, reason="x", reference="U2.M8", reference_mm=.15)
+    def bad(field=FIELD, **row):
+        return land_problems(named={("RD2.2", "via DDR_A15"): row}, field=field, row=.2, vias=vias)
+    assert not bad(**row)
+    for missing in ("reference", "reference_mm"):
+        assert "reference board" in bad(**{k: v for k, v in row.items() if k != missing})[0]
+    assert "reference board" in bad(**{**row, "reference": " "})[0]
+    assert "reference board" in bad(**{**row, "reference_mm": .301})[0] and "reference board" in bad(**{**row, "reference_mm": None})[0]   # nearer than there, or not there
+    ground = {("RD2.2", "RD2.1"): dict(mm=.3, reason="x")}
+    assert land_problems(other_pad(.3, net="GND"), named=ground, field=FIELD, row=.2) and not land_problems(other_pad(.3, net="GND"), named=ground)      # outside it needs none
+
+
+def test_a_row_does_not_help_the_lands_outside():
+    assert land_problems(vias=[Via("GND", 20.6, 0, .3, .15)], named={}, row=.1) and not land_problems(other_pad(.3), row=None)
+
+
+def test_every_place_of_a_net_is_said_not_only_the_nearest():
+    bad = land_problems(named={}, vias=[Via("GND", 20.4, 0, .3, .15), Via("GND", 19.55, 0, .3, .15)], fills=[("B.Cu", "GND", box(19, .4, 21, 1), "")])
+    assert len(bad) == 2 and any("pour" in b for b in bad) and any("0.100 mm" in b for b in bad)       # one line for each kind of copper, its nearest
+
+
+def test_the_list_names_the_pads_of_the_divider():
+    named = vs.names()
+    assert set(named) >= {("RD2.2", "RD2.1"), ("RD3.1", "RD3.2")} and all(row["mm"] < .4 and row["reason"] for row in named.values())
+    inside = {pair for pair in named if pair[0] in ("UD1.H1", "UD1.M8", "CD14.1", "CD15.1")}
+    assert set(named) - inside <= {("RD2.2", "RD2.1"), ("RD3.1", "RD3.2"), ("RD3.1", "ED16.1"), ("RD3.1", "ED16.2")}
+    signals = {pair for pair in inside if pair[1].split()[-1].startswith("DDR_")}
+    assert {("CD15.1", "track DDR_RAS_N"), ("UD1.M8", "track DDR_A1")} <= signals
+    assert signals <= {("CD15.1", "track DDR_RAS_N"), ("UD1.M8", "track DDR_A1"), ("UD1.M8", "via DDR_A15")}      # the coordinator, 30 Dec: these three
+
+
+def test_a_name_in_the_fields_needs_the_support_of_the_reference_or_is_gnd(tmp_path):
+    """The coordinator's conditions for row 47: signals and supplies at or above the reference, GND never under 0.2 mm."""
+    path = tmp_path / "named.json"
+    def read(pad, mm, there, **more):
+        path.write_text(json.dumps([dict(land="CD15.1", pad=pad, mm=mm, reason="x", reference="C3", reference_mm=there, **more)]))
+        return vs.names(path)
+    for ok in (("track DDR_RAS_N", .2, .2), ("via +1V35_VCC_DRAM", .3, .2), ("via GND", .2, .4), ("CD15.2", .24, .4), ("track GND", .3, None)):
+        assert read(*ok)
+    for bad in (("track DDR_RAS_N", .2, .21), ("via +1V35_VCC_DRAM", .2, .21), ("track DDR_A1", .3, None), ("via GND", .199, .1), ("CD15.2", .19, .1)):
+        with pytest.raises(ValueError):
+            read(*bad)
+
+
+def test_a_named_pad_in_the_fields_is_the_second_pad_of_the_same_part():
+    pair = {("RD2.2", "RD2.1"): dict(mm=.24, reason="x", reference="C3", reference_mm=.4)}
+    assert not land_problems(other_pad(.24, net="GND"), named=pair, field=FIELD, row=.2)
+    assert land_problems(other_pad(.24, net="DDR_A1"), named=pair, field=FIELD, row=.2)         # the name of a pad is for GND only
