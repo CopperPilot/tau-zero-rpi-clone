@@ -1,0 +1,284 @@
+# Block plan of the schematic, read by the gates schematic.plan and schematic.drawing. Written after the drawing of 30 Dec.
+signal_flow: 5 V enters at TYPEC1 (page 2) and passes the eFuse U6. Page 3 makes the rails. The SoC (page 4) boots from card or flash, uses the
+  memory (page 5) and drives HDMI, card, header and FPC (page 6) and the radio (page 7).
+sheets:
+- file: tau-zero-rpi-clone.kicad_sch
+  title: Top-level architecture
+  shows: the six sheets, the rail tree and the signal groups between the sheets
+- file: usbc_leds_wifi.kicad_sch
+  title: Dual USB-C, input protection and LEDs
+  shows: both USB-C ports, the input eFuse, the 5 V switch of the host port, LEDs
+- file: power_pmic.kicad_sch
+  title: Power
+  shows: PMIC, 3.3 V buck, 5 V buck-boost, analog 1.8 V
+- file: soc_core_clock_flash.kicad_sch
+  title: SoC, clock and flash
+  shows: H616 in four units, crystal, straps, boot flash, reset, test pads
+- file: ddr3_memory.kicad_sch
+  title: 512MB DDR3L x16 SDRAM
+  shows: the memory with its supply, reference and terminations
+- file: hdmi_sd_gpio_fpc.kicad_sch
+  title: Mini-HDMI, MicroSD, header and FPC
+  shows: the four connectors to the outside with their protection
+- file: wifi_ap6212.kicad_sch
+  title: Wi-Fi and Bluetooth
+  shows: the radio module, its clocks, supply and antenna
+blocks:
+- id: usb0
+  title: USB0 OTG & 5V Power Input (TYPEC1)
+  purpose: 'USB-C sink: 5 V in, USB0 for data and for FEL loading'
+  sheet: usbc_leds_wifi.kicad_sch
+  area: top left
+  refs: [TYPEC1, ED2, ED3, ED4, ED11, C5, RP1, RP2]
+  in: 5 V from the cable
+  out: TYPEC1_VBUS, USB0_DP/DM
+- id: efuse
+  title: '5 V input protection (U6): TYPEC1_VBUS to +5V'
+  purpose: Limits current, slope and overvoltage at the input
+  sheet: usbc_leds_wifi.kicad_sch
+  area: top right
+  refs: [U6, RE1, RE2, CE1, R47, R48, C58, C59, CP26]
+  in: TYPEC1_VBUS
+  out: +5V
+- id: radio-caps
+  title: +3V3 capacitors of the radio UW1 (page 7) and of VCC_PG
+  purpose: Bulk and bypass on +3V3 near UW1 and U1.D7
+  sheet: usbc_leds_wifi.kicad_sch
+  area: right, middle
+  refs: [C11, C12, C16, C17]
+  in: +3V3
+  out: +3V3
+- id: usb1
+  title: 'USB1 host port (TYPEC2): 5 V switch U4, port controller U7'
+  purpose: USB-C host port that gives 5 V only to an attached device
+  sheet: usbc_leds_wifi.kicad_sch
+  area: bottom left
+  refs: [U4, U7, Q2, TYPEC2, ED12, ED13, ED14, CU4, CU7, CP27, R44, R45, R49, RP3, RP4]
+  in: +5V1, +3V3
+  out: USB1_DP/DM, USB1_VBUS
+- id: leds
+  title: Power & Activity Status LEDs (D1, D2)
+  purpose: 'Red: +3V3 is there. Green: under software control'
+  sheet: usbc_leds_wifi.kicad_sch
+  area: bottom middle
+  refs: [D1, D2, R4, R7]
+  in: +3V3, STATUS_LED
+  out: ''
+- id: pmic
+  title: AXP313A Triple-Buck & Dual-LDO PMIC (U2)
+  purpose: Makes the rails of SoC and memory and the reset
+  sheet: power_pmic.kicad_sch
+  area: top left
+  refs: [U2, LP1, LP2, LP3, CP1, CP2, CP3, CP4, CP5, CP6, CP7, CP8, CP9, CP10, CP11, CP12, CP13, CP14, CP15, CS21, RP5, RP6, RP7]
+  in: +5V, PMU_SCK/SDA, PWRON
+  out: +0V9_VDD_SYS, +0V9_VDD_CPU, +1V35_VCC_DRAM, +1V8, +3V3_VCC_IO, AP_RESET_N, PMU_IRQ_N
+- id: avcc
+  title: TLV76718 1.8 V +/-1 % for AVCC, AC_AVCC and VCC_TV (U10)
+  purpose: Quiet 1.8 V for the analog pins of U1
+  sheet: power_pmic.kicad_sch
+  area: right, middle
+  refs: [U10, C55, C56, R55, R56]
+  in: +5V, +1V8 as enable
+  out: +1V8_AVCC
+- id: buck33
+  title: SY8089AAC 3.3V 2A Synchronous Buck Regulator (U3)
+  purpose: +3V3 for radio, flash, card and header
+  sheet: power_pmic.kicad_sch
+  area: middle
+  refs: [U3, L2, C40, C41, C42, C43, C44, R39, R40, R41, R46]
+  in: +5V, +3V3_VCC_IO as enable
+  out: +3V3
+- id: boost5
+  title: TPS63802 regulated 5 V (U8)
+  purpose: Holds 5 V for USB1, HDMI and accessories when the input sags
+  sheet: power_pmic.kicad_sch
+  area: bottom
+  refs: [U8, L3, C45, C46, C47, C48, C49, R50, R51, R52, R53]
+  in: +5V
+  out: +5V1
+- id: dram-if
+  title: 'U1A: H616 DRAM Controller (DDR3L x16) & SZQ Calibration'
+  purpose: Memory side of the SoC; RD5 sets the driver calibration. U1A stands here, U1 is listed under soc-core
+  sheet: soc_core_clock_flash.kicad_sch
+  area: top left
+  refs: [RD5]
+  in: +1V35_VCC_DRAM, +1V8
+  out: DDR_*
+- id: gpio-flash
+  title: 'U1B & U61: H616 GPIO Banks, Straps & 16MB SPI0 NOR Boot Flash'
+  purpose: I/O of the SoC, boot straps and boot flash. U1B stands here
+  sheet: soc_core_clock_flash.kicad_sch
+  area: middle
+  refs: [U61, CS15, R19, R20, R23, R33, R38, R42, RS4]
+  in: +3V3, +3V3_VCC_IO
+  out: SDC0, WL_SDIO, BT_UART, GPIO
+- id: soc-core
+  title: 'U1C & XS1: H616 Core Power, 24MHz Crystal & High-Speed PHYs'
+  purpose: Core supplies, clock, reset, FEL, HDMI and USB of the SoC. U1D, the ground balls, stands bottom left
+  sheet: soc_core_clock_flash.kicad_sch
+  area: right
+  refs: [U1, XS1, C53, C54, C57, CS1, CS2, CS3, CS4, CS5, CS6, CS7, CS8, CS9, CS10, CS11, CS12, CS13, CS14, CS20, RS1, RS3, RS7, RS8, RS9, ED16,
+    SW1, SW2, TP1]
+  in: rails of page 3, AP_RESET_N
+  out: HTX*, USB0 to USB3, LRADC
+- id: vccio-caps
+  title: VCC_IO decoupling, one 100nF at each ball, 1uF at E18
+  purpose: Bypass at the 3.3 V balls of U1
+  sheet: soc_core_clock_flash.kicad_sch
+  area: right, below U1C
+  refs: [CS16, CS17, CS18, CS19]
+  in: +3V3_VCC_IO
+  out: ''
+- id: testpads
+  title: BRING-UP TEST PADS
+  purpose: Bare pads to measure every rail and to start U2
+  sheet: soc_core_clock_flash.kicad_sch
+  area: right, bottom
+  refs: [TP2, TP3, TP4, TP5, TP6, TP7, TP8, TP9, TP10, TP11, TP12, TP13]
+  in: all rails
+  out: PWRON
+- id: memory
+  title: '512MB DDR3L x16 SDRAM: UD1'
+  purpose: The memory
+  sheet: ddr3_memory.kicad_sch
+  area: left
+  refs: [UD1]
+  in: DDR_*
+  out: DDR_DQ, DDR_DQS
+- id: ddr-caps
+  title: 'Decoupling of VDD and VDDQ, under UD1 on the bottom side: CD1 to CD13'
+  purpose: Bypass of the memory
+  sheet: ddr3_memory.kicad_sch
+  area: top right
+  refs: [CD1, CD2, CD3, CD4, CD5, CD6, CD7, CD8, CD9, CD10, CD11, CD12, CD13]
+  in: +1V35_VCC_DRAM
+  out: ''
+- id: vref
+  title: 'Reference voltage: half of the rail'
+  purpose: VREFDQ and VREFCA
+  sheet: ddr3_memory.kicad_sch
+  area: right, middle
+  refs: [RD2, RD3, CD14, CD15]
+  in: +1V35_VCC_DRAM
+  out: DDR_VREF
+- id: ddr-ck
+  title: Clock pair
+  purpose: Termination of the memory clock
+  sheet: ddr3_memory.kicad_sch
+  area: right, middle
+  refs: [RD4, CD16]
+  in: DDR_CK_P/N
+  out: ''
+- id: zq
+  title: 'Calibration: ZQ'
+  purpose: Reference resistor of the memory drivers
+  sheet: ddr3_memory.kicad_sch
+  area: bottom
+  refs: [RD1]
+  in: DDR_ZQ
+  out: ''
+- id: ddr-reset
+  title: RESET held low at power-up
+  purpose: Holds the memory in reset until U1 drives the line
+  sheet: ddr3_memory.kicad_sch
+  area: bottom right
+  refs: [RD6]
+  in: DDR_RST_N
+  out: ''
+- id: hdmi
+  title: Mini-HDMI 1.4 Type-C Output (HDMI1)
+  purpose: HDMI connector with level shift, ESD parts and its own 5 V switch
+  sheet: hdmi_sd_gpio_fpc.kicad_sch
+  area: top left
+  refs: [HDMI1, ED7, ED8, ED20, ED21, ED22, ED23, ED24, ED25, ED26, ED27, Q4, Q5, D17, U5, CC7, CC8, CH1, CH2, RH2, RH3, RH4, RH6, RH7, RH12,
+    RH13, RH14, RH15]
+  in: HTX*, HSCL, HSDA, HCEC, +5V1
+  out: HHPD
+- id: sd
+  title: MicroSD Push-Push Boot Card Slot & Card-Detect (TF1)
+  purpose: Boot card
+  sheet: hdmi_sd_gpio_fpc.kicad_sch
+  area: bottom left
+  refs: [TF1, CC1, CC2, RC1, RC3, ED9, ED10]
+  in: SDC0_*, +3V3
+  out: SDC0_DET_N
+- id: gpio40
+  title: 40-Pin 2.54mm GPIO Header (DP40)
+  purpose: Header with the usual 40-pin order; debug UART behind R8 and R9
+  sheet: hdmi_sd_gpio_fpc.kicad_sch
+  area: middle
+  refs: [DP40, C3, C4, CC4, CC5, RC4, RC5, R8, R9, TP14, TP15, TP16]
+  in: GPIO of U1, +3V3, ACC_5V
+  out: ''
+- id: fpc
+  title: 24-Pin 0.5mm Expansion FPC (J1)
+  purpose: 'Expansion: USB2, USB3, LRADC, power key; U9 limits its 5 V'
+  sheet: hdmi_sd_gpio_fpc.kicad_sch
+  area: right
+  refs: [J1, U9, C50, C51, C52, R54, CC6, ED15, ED17]
+  in: +5V1, +3V3
+  out: ACC_5V, PWRON
+- id: xtal26
+  title: 26 MHz crystal
+  purpose: Reference clock of the radio
+  sheet: wifi_ap6212.kicad_sch
+  area: top middle
+  refs: [YW1, CW20, CW21, RW20]
+  in: ''
+  out: WL_XTAL_IN, WL_XTAL_OUT
+- id: antenna
+  title: Antenna and matching, 50 ohm
+  purpose: RF path from UW1 to the chip antenna
+  sheet: wifi_ap6212.kicad_sch
+  area: top right
+  refs: [ANT1, R10, CW28, CW29]
+  in: RF_LINE
+  out: ANT_FEED
+- id: lpo
+  title: 'Sleep clock 32.768 kHz: 3.3 V square wave, divided to 2.1 V nominal'
+  purpose: Low-power clock of the radio with a slowed supply
+  sheet: wifi_ap6212.kicad_sch
+  area: left
+  refs: [Y3, RW9, RW10, RW22, CW27]
+  in: +3V3
+  out: WL_LPO
+- id: enables
+  title: 'Off at power-up: 100k to GND, U1 raises them'
+  purpose: Keeps the radio off until Linux starts it
+  sheet: wifi_ap6212.kicad_sch
+  area: left, below
+  refs: [R15, RW21, R32]
+  in: WL_REG_ON, BT_REG_ON, AP_WAKE_BT
+  out: ''
+- id: radio-supply
+  title: Radio supply
+  purpose: VBAT and VDDIO of UW1
+  sheet: wifi_ap6212.kicad_sch
+  area: middle
+  refs: [CW23, CW24, CW25, CW26]
+  in: +3V3
+  out: ''
+- id: radio-core
+  title: Core supply, made in UW1
+  purpose: Coil and capacitor of the regulator inside UW1
+  sheet: wifi_ap6212.kicad_sch
+  area: middle, below
+  refs: [LW1, CW22]
+  in: WL_BUCK_LX
+  out: WL_BUCK_OUT
+- id: uart-pull
+  title: UART pull-ups
+  purpose: Defined level on CTS and RTS before U1 drives them
+  sheet: wifi_ap6212.kicad_sch
+  area: right
+  refs: [R5, R6]
+  in: +3V3
+  out: BT_UART_CTS_N, BT_UART_RTS_N
+- id: radio
+  title: AMPAK AP6212
+  purpose: Wi-Fi and Bluetooth module
+  sheet: wifi_ap6212.kicad_sch
+  area: right, middle
+  refs: [UW1]
+  in: WL_SDIO, BT_UART, enables
+  out: RF_LINE
