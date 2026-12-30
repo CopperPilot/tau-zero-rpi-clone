@@ -2,7 +2,7 @@
 
 **DRAFT, NOT SIGNED.** Author: the author of the electrical tables. Lines marked **h13** are filled on the final commit; that is now the board h14.
 
-Read from branch `fab/evidence` 71a6249, which is **still being checked** by a second reader. Sources and pages: [TABLES.md](../../docs/fab/electrical/TABLES.md) section 2a, [STARTUP.md](../../docs/fab/electrical/STARTUP.md).
+Read from branch `fab/evidence` 71a6249. A second reader checked it on 30 Dec; it is in `fab/release` as merge 15a298d. Sources and pages: [TABLES.md](../../docs/fab/electrical/TABLES.md) section 2a, [STARTUP.md](../../docs/fab/electrical/STARTUP.md).
 
 **In short: the start order cannot be proven before the first board.** X-Powers does not publish the order, the steps and the default voltages of our AXP313A. Of the 24 required steps in `rea/critical.json` 7 have a calculated bound, 12 were moved to the first board (R9) by the owner, and 5 are open. The gate stays red for 17.
 

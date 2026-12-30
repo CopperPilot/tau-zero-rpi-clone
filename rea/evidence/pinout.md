@@ -64,4 +64,4 @@ Board MD5 1b384b66 with the schematic above, 30 Dec 2026.
 
 - That a part from stock is the part of the sheet.
 - That a cable for J1 has its contacts on the right side. Check pin 1 against the mark on the board before plugging one in.
-- A dimensioned overlay for each footprint, which 02.03 asks for. There is none.
+- The size of the lands. The dimensioned overlay of each footprint, for board h12b, is in `rea/reviews/02.03/index.md` on `fab/release`.
