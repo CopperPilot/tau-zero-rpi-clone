@@ -1,5 +1,6 @@
 """tools/rescope/vref_space.py: more than 4 track widths round DDR_VREF, on planted boards."""
 import copy
+import json
 from types import SimpleNamespace
 
 import pytest
@@ -291,6 +292,23 @@ def test_the_list_names_the_pads_of_the_divider():
     assert set(named) - inside <= {("RD2.2", "RD2.1"), ("RD3.1", "RD3.2"), ("RD3.1", "ED16.1"), ("RD3.1", "ED16.2")}
     signals = {pair for pair in inside if pair[1].split()[-1].startswith("DDR_")}
     assert {("CD15.1", "track DDR_RAS_N"), ("UD1.M8", "track DDR_A1")} <= signals
-    for pair in inside:             # beside each stands the gap of the reference board, or that it has none within 0.40 mm
-        assert "reference_mm" in named[pair] and named[pair]["reference"]
-    assert all(named[pair]["mm"] >= named[pair]["reference_mm"] for pair in signals)     # no signal nearer than there
+    assert signals <= {("CD15.1", "track DDR_RAS_N"), ("UD1.M8", "track DDR_A1"), ("UD1.M8", "via DDR_A15")}      # the coordinator, 30 Dec: these three
+
+
+def test_a_name_in_the_fields_needs_the_support_of_the_reference_or_is_gnd(tmp_path):
+    """The coordinator's conditions for row 47: signals and supplies at or above the reference, GND never under 0.2 mm."""
+    path = tmp_path / "named.json"
+    def read(pad, mm, there, **more):
+        path.write_text(json.dumps([dict(land="CD15.1", pad=pad, mm=mm, reason="x", reference="C3", reference_mm=there, **more)]))
+        return vs.names(path)
+    for ok in (("track DDR_RAS_N", .2, .2), ("via +1V35_VCC_DRAM", .3, .2), ("via GND", .2, .4), ("CD15.2", .24, .4), ("track GND", .3, None)):
+        assert read(*ok)
+    for bad in (("track DDR_RAS_N", .2, .21), ("via +1V35_VCC_DRAM", .2, .21), ("track DDR_A1", .3, None), ("via GND", .199, .1), ("CD15.2", .19, .1)):
+        with pytest.raises(ValueError):
+            read(*bad)
+
+
+def test_a_named_pad_in_the_fields_is_the_second_pad_of_the_same_part():
+    pair = {("RD2.2", "RD2.1"): dict(mm=.24, reason="x", reference="C3", reference_mm=.4)}
+    assert not land_problems(other_pad(.24, net="GND"), named=pair, field=FIELD, row=.2)
+    assert land_problems(other_pad(.24, net="DDR_A1"), named=pair, field=FIELD, row=.2)         # the name of a pad is for GND only
