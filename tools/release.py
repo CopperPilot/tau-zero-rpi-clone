@@ -38,6 +38,7 @@ import shutil
 import subprocess
 import sys
 import time
+from xml.etree import ElementTree
 
 import one_thread
 
@@ -50,8 +51,12 @@ AUDITS = ["power_screen.py", "check_pinmaps.py", "check_hdmi_lands.py hardware",
           "rescope/load_floors.py", "rescope/j1_case.py", "rescope/rail_case.py", "rescope/process_checks.py", "rescope/ddr_limits.py",
           "rescope/data_vias.py", "rescope/ball_vias.py",
           "rescope/same_net.py", "rescope/antenna.py", "rescope/fb_clearance.py", "rescope/sense.py", "rescope/supply_crossing.py", "rescope/u8_capacitors.py", "rescope/bulk_place.py", "rescope/converter_caps.py", "rescope/dram_caps.py", "rescope/decap_loads.py", "rescope/vref_space.py", "rescope/command_space.py", "rescope/assembly.py",
-          "rescope/usb.py", "rescope/control_paths.py", "rescope/local_power.py"]
+          "rescope/usb.py", "rescope/control_paths.py", "rescope/local_power.py", "rescope/spacer.py", "rescope/tht_smd.py --exact"]
 STUDIES = ["rescope/rf_sensitivity.py", "rescope/startup_sim.py"]  # figures without a limit: they only have to run
+# Faults that are known and that no other row finds: (reference, LCSC code) and what is wrong. The row fails while that part is in the schematic
+FAULTS = {("CP26", "C696794"): "T490B157M010ATE500 on +5V, up to 5.36 V: over the maker's recommended maximum of 5.0 V (50 % of rating); table and chart of the "
+                               "sheet disagree on the working limit above 40 C (KEMET T490 p. 7: 50 % by the table; the chart falls from 100 % at 40 C to 50 % at 85 C). "
+                               "Board calculated at 55 to 56 C. Other part planned for h14"}
 SILENT = {"check_pinmaps.py"}                                      # prints only what is wrong
 JUDGED = {"board.critical", "board.prototype"}                     # through check_design.py, which knows the cleared findings
 ENCLOSURE = "enclosure and film are out of scope, rea/spec.yaml fidelity.out_of_scope"
@@ -204,6 +209,18 @@ class Release:
         (self.out / "RELEASE.md").write_text("\n".join(lines))
         (self.out / "release.json").write_text(json.dumps(dict(passed=ok, failed=self.failed, open_items=self.open, rows=[asdict(r) for r in self.rows]), indent=1) + "\n")
         return ok
+
+
+def known_faults(rel, path):
+    """One row per known fault. It passes only when the part is in the schematic with another code."""
+    try:
+        fitted = {c.get("ref"): next((f.text for f in c.iter("field") if f.get("name") == "LCSC"), None) for c in ElementTree.parse(path).iter("comp")}
+    except (OSError, ElementTree.ParseError):
+        fitted = {}
+    for (ref, code), fault in FAULTS.items():
+        now = fitted.get(ref)
+        rel.add(f"Known fault: {ref}", "part in the schematic", 0 if now else "missing", bool(now) and now != code,
+                f"{code}: {fault}" if now == code else f"now {now}" if now else f"{ref} or its code not found")
 
 
 def text_sum(words):
@@ -523,6 +540,9 @@ def inside(args):
     version = subprocess.run(["kicad-cli", "version"], capture_output=True, text=True).stdout.strip() if shutil.which("kicad-cli") else "missing"
     rel.add("KiCad 10", "kicad-cli version", "-", version.startswith("10."), version)
     refill(rel, f"commit {head[:12]}")
+    parts = rel.out / "parts.xml"
+    rel.launch("Parts of the schematic", ["kicad-cli", "sch", "export", "netlist", "--format", "kicadxml", "-o", parts, ROOT / SCH])
+    known_faults(rel, parts)
     digest = hashlib.sha256((ROOT / PCB).read_bytes()).hexdigest()
 
     reports = rel.out / "reports"
@@ -565,6 +585,7 @@ def inside(args):
 
     rel.tool("tools/review_package.py", [rel.out / "package"], item="Package", judge=packaged)
     fab = rel.out / "package/fab"
+    rel.tool("tools/rescope/board_mm.py", [ROOT / PCB, "--zip", fab / f"{SLUG}-gerbers.zip", "--files"], item="Thickness and build in board and fab files")
     try:
         other = list(published(ROOT, fab))
     except OSError as exc:

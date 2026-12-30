@@ -344,6 +344,66 @@ def test_the_h616_screen_and_the_return_vias_wait_for_a_row():
         assert bool(an.Answers(ROOT, waived={"ddr.return_via_mm": most})("board.critical", "", "[ddr] 55 DDR signal vias have no GND via within 25 mil")) is ok
 
 
+def test_the_share_of_the_command_lines_on_one_layer_waits_for_a_row():
+    """Draft B19, a least value. The gate prints whole percents, so the share is measured again."""
+    name, text = "route_quality.DDR_CA.main_layer", "only 66% of the group's copper is on its main layer F.Cu (a byte lane or bus runs on one layer)"
+    answer = an.Answers(ROOT, waived={})
+    share = answer.main_layer
+    assert 0 < share < 70 and not answer("board.route_quality", "DDR_CA", text)
+    for least, ok in ((share + .01, False), (share - .01, True)):
+        row = an.Answers(ROOT, waived={name: least})
+        row.main_layer = share
+        assert bool(row("board.route_quality", "DDR_CA", text)) is ok
+        assert not row("board.route_quality", "DDR_BYTE1", text) and not row("board.high_speed", "DDR_CA", text)
+
+
+def test_holes_in_a_ddr_plane_wait_for_a_row_and_a_hidden_one_stands():
+    """Draft B20. The longest hole counts, with the last digit against it."""
+    def ask(most, *mm, count=None):
+        rows = [f"{x} mm on In1.Cu at (158.53, 112.05) under DDR_DQ13" for x in mm]
+        text = f"{count or len(mm)} holes in the DDR reference planes join three or more via antipads: {rows}"
+        judge = an.Answers(ROOT, waived={} if most is None else {"critical.ddr_plane_hole_mm": most})
+        return bool(judge("board.critical", "", "[ddr] " + text)), bool(judge("board.ddr", "", text))
+    assert ask(2.28, "2.27", "1.61") == (True, True)
+    assert ask(None, "2.27", "1.61") == ask(2.27, "2.27", "1.61") == ask(2.28, "1.61", "2.40") == (False, False)
+    assert ask(2.28, "2.27", "1.61", "1.60", "1.59", count=5) == ask(2.28, count=2) == (False, False)
+
+
+def test_a_part_at_the_board_edge_needs_a_row_with_its_name():
+    """The pipeline measures courtyard or lands on purpose, so a body that is farther in is no answer. The row is measured by the body. CW29 of h12b: courtyard 0.275, body 0.635 mm."""
+    def ask(text, waived=None, **mm):
+        judge = an.Answers(ROOT, waived=waived or {})
+        judge.edge = mm
+        return judge("board.edge_clearance", "CW29", text)
+    one, two = "1 parts within 1.0 mm of the board edge: CW29 0.275 mm", "2 parts within 1.0 mm of the board edge: CW29 0.275 mm, R1 0.8 mm"
+    row = {"board_edge.CW29.body_mm": .5}
+    said = ask(one, CW29=.635)
+    assert said[0] is False and "body of CW29 0.635 mm" in said[1]                     # 1.0 mm holds for the body, without a row it stands
+    assert not ask(one, CW29=1.0)[0] and not ask(one, CW29=5.)[0]                     # nor does a body beyond it pass without a row
+    assert ask(one, row, CW29=.635)[0] and ask(one, row, CW29=.5)[0] and not ask(one, row, CW29=.4999)[0]
+    assert not ask(two, row, CW29=.635, R1=.9)[0] and not ask(two, row, CW29=.635, R1=1.1)[0]    # the row is for CW29 alone
+    assert ask(two, row | {"board_edge.R1.body_mm": 1.}, CW29=.635, R1=1.1)[0]
+    assert ask(one) is None and ask(two, row, CW29=.635) is None                      # a part without a body stands as the gate says
+    assert ask(two.replace("2 parts", "16 parts"), row, CW29=.635, R1=1.1) is None    # the gate names 15 at most
+    assert "board.edge_clearance" in an.GATES
+
+
+def test_the_body_at_its_largest_is_measured_to_the_edge(monkeypatch):
+    judge = an.Answers(ROOT)
+    f = next(f for f in an.kicad.load_board(judge.pcb).footprints if f.ref == "C11")
+    w, h = json.loads((ROOT / "rea/critical.json").read_text())["bodies"]["C11"]["max_size_mm"]
+    outline = judge.board.outline
+    top = outline.bounds[1]
+    assert w > h + .2
+    for rot, half in ((0, h / 2), (90, w / 2), (180, h / 2), (270, w / 2)):
+        assert an.body_to_edge(outline, (f.x, top + 3), rot, (w, h)) == pytest.approx(3 - half, abs=1e-3)
+    assert an.body_to_edge(outline, (f.x, top), 0, (w, h)) == 0
+    assert judge.edge["C11"] == pytest.approx(an.body_to_edge(outline, (f.x, f.y), f.rot, (w, h)))
+    code = an.assembly.codes(judge.pcb)
+    monkeypatch.setattr(an.assembly, "codes", lambda pcb: {**code, "C11": "C1"})
+    assert "C11" not in an.Answers(ROOT).edge       # another part than the declared body
+
+
 @pytest.mark.parametrize("waived, peak, wrong, answered", [
     ({"vcc_pg.peak_mohm": 5208.}, 2149., [], True), ({"vcc_pg.peak_mohm": 5208.}, 5300., ["|Z| of U1.D7 is 5300 mOhm"], False),
     ({"vcc_pg.peak_mohm": 5208.}, 2149., ["C12 stands 3.10 mm from U1.D7"], False), ({"vcc_pg.peak_mohm": 2000.}, 2149., [], False), ({}, 2149., [], False)])
@@ -355,3 +415,15 @@ def test_c12_without_a_via_is_held_by_the_impedance_of_vcc_pg(waived, peak, wron
     said = judge.waiver("board.decoupling", "", text.format("C12"))
     assert bool(said and said[0]) is answered
     assert not judge.waiver("board.decoupling", "", text.format("C11")) and not judge.waiver("board.decoupling", "", text.format("C12").replace("+3V3", "GND"))
+
+@pytest.mark.parametrize("limit,where,text,holds", [
+    (.10, "DP40/UW1", "Centered bodies with DP40, UW1 at maximum size give gap 0.100000 mm below design allowance 0.2 mm", True),
+    (.10, "DP40/UW1", "Centered bodies with DP40, UW1 at maximum size give gap 0.099999 mm below design allowance 0.2 mm", False),
+    (None, "DP40/UW1", "Centered bodies with DP40, UW1 at maximum size give gap 0.100000 mm below design allowance 0.2 mm", False),
+    (.10, "DP40/U3", "Centered bodies with DP40, U3 at maximum size give gap 0.150000 mm below design allowance 0.2 mm", False),       # another pair
+    (.10, "DP40/UW1", "Centered bodies with DP40, UW1 at maximum size give overlap 0.150000 mm²", False),
+    (.10, "DP40/UW1", "Body gap 0.140000 mm below design allowance 0.2 mm", False),                                                    # as drawn: no row for it
+])
+def test_two_bodies_at_their_largest_need_the_row_of_that_pair(limit, where, text, holds):
+    judge = an.Answers(ROOT, waived={} if limit is None else {"body_gap.DP40/UW1.max_size_mm": limit})
+    assert bool(judge("board.critical", where, "[heuristic] " + text)) is holds

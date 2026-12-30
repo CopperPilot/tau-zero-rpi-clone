@@ -36,10 +36,10 @@ None of these lines is in force. To accept one, move it into the first table of 
 
 | # | Rows | Limit | Old | New | Source supporting the new value | Ours, D / M | Risk at bring-up |
 |---|---|---|---|---|---|---|---|
-| B1a | 19 | DDR data lines and reset, smallest gap to a foreign track in track widths (`h616.single_gap_widths`) | 2 | `1.02` | Allwinner guide s2.4 asks 2W. Reference: 1.026, on 90 of 260 mm | 1.026 / 1.026 on `base_d12` / `n6u` | More crosstalk on short stretches, most of them in the ball fields. Training on, 648 MHz, memory test |
+| B1a | 19 | DDR data lines and reset, smallest gap to a foreign track in track widths (`h616.single_gap_widths`) | 2 | `1.025` | Allwinner guide s2.4 asks 2W. Reference: 1.026, on 90 of 260 mm | 1.026 / 1.026 on `base_d12` / `n6u` | More crosstalk on short stretches, most of them in the ball fields. Training on, 648 MHz, memory test |
 | B1b | 23 | DDR command lines, the same (`h616.command_gap_widths`) | 2 | `1.016` | As B1a. Reference: 1.0163, A9 beside A13, two lines in use | **0.998** / **1.013**, see below | As B1a, but these lines are not trained. Memory test in [BRINGUP.md 11.14](../../firmware/BRINGUP.md#1114-noise-of-ddr_vref-and-memory-test) |
 | B2 | 6 | DDR pairs, the same (`h616.pair_gap_widths`) | 4 | `2.0` | Guide s2.4 asks 4W. Reference: 1.202 (CK_P), 1.827 (DQS1_N) | 2.028 / 2.028 | As B1a |
-| B3 | 1 | Farthest DDR signal via from a GND via, mm (`ddr.return_via_mm`) | 0.635 | `2.63` | The old value is from the RK3588 guide 3.4.3.2 item 2, another SoC. The H616 guide has no number. Reference: 2.632 (A2), 53 vias over 0.635 | 2.312 / **3.282** | The return current changes planes farther away: more noise when many lines switch. Our barrels are longer than the reference's |
+| B3 | 1 | Farthest DDR signal via from a GND via, mm (`ddr.return_via_mm`) | 0.635 | `2.32` (review) | The old value is from the RK3588 guide 3.4.3.2 item 2, another SoC. The H616 guide has no number. Reference: 2.632 (A2), 53 vias over 0.635 | 2.312 / **3.282** | The return current changes planes farther away: more noise when many lines switch. Our barrels are longer than the reference's |
 | B4 | 4 | A10, A11, A12, BA1: track length over the shortest way (`route_quality.DDR_CA.detour`) | 2.5 | `3.74` | The old value is the pipeline's, from LPDDR4 boards. The extra length matches these lines to the clock. Reference: 3.744 (BA1), 3.232 (A12) | 3.720 / 3.722 | None of its own, delay is held at 44 ps |
 | B5 | 1 | Byte 0 length spread, mm (`groups.DDR_BYTE0.tolerance_mm`), 22 ps stays | 1.25 | `3.0` | No source for 1.25 ([TIMING.md](ddr-limits/TIMING.md)). Reference: 3.12 on the same byte | 2.96 / 2.96 | Low with training on |
 | B6 | 1 | Byte 1 length spread, mm (`groups.DDR_BYTE1.tolerance_mm`), 22 ps stays | 1.25 | `3.0` | As B5. Reference: 6.22 | 2.74 / 2.74 | Low with training on |
@@ -70,6 +70,31 @@ None of these lines is in force. To accept one, move it into the first table of 
 - The gate prints the number of neighbours for B1 and B2. The number is no measure of crosstalk, so the smallest gap is judged. The reference has 28 flagged lines with up to 6 neighbours, ours 25 with up to 5.
 - B7 and B8 also cover the repeated rows "via counts differ by 2 inside the group" of `board.route_quality`, and all of them the repeats in `board.critical`, `ddr_limits.py` and `test_dram_clock_6l.py`.
 
+### Drafts 27 to 37 on the DDR copper of D, 30 Dec
+
+**Still nothing accepted.** Same drafts with their future row numbers in WAIVERS.md, plus two new ones. Ours is board D `h12b` (md5 1b384b66). Both boards were measured with the same functions of rea-hardware v417. **The numbers have to be read again from the final board.**
+**Support for all of them:** the reference board boots Linux at 720 MHz with this copper, by its author's report, without a known memory stress test. In our timing calculation it has less time left at 720 MHz than ours at 480 MHz, in every line ([TABLES.md](electrical/TABLES.md) section 9). The needs of the H616 are not published, so none of this is proof.
+**Test for all of them:** memory test with 0 errors, cold and warm, on two boards ([BRINGUP.md](../../firmware/BRINGUP.md) section 5).
+
+| Row | Draft | Limit | Old | New | Source supporting the new value | Ours, h12b | Reference, same parameter | Inside the new value, inside the reference? | Risk at bring-up |
+|---|---|---|---|---|---|---|---|---|---|
+| 27 | B1a | Smallest gap of data lines and reset, track widths (`h616.single_gap_widths`) | 2 | `1.025` | Guide s2.4 asks 2 W. Reference, 1.0256 rounded down | **0.941**, DQ13 beside +3V3 on F.Cu, 0.106 mm. Then 1.026. Under 2 W on 82 of 252 mm | 1.026, on 90 of 260 mm | **No, no.** The +3V3 track has to move | Crosstalk. Write and read are trained |
+| 28 | B1b | The same for the commands (`h616.command_gap_widths`) | 2 | `1.016` | as 27 | 1.031 (A11, A14, A12). Under 2 W on 94 of 392 mm | 1.016 (A9, A13), on 248 of 509 mm | Yes, yes | Crosstalk, and commands are not trained |
+| 29 | B2 | The same for the pairs (`h616.pair_gap_widths`) | 4 | `2.0` | Guide s2.4 asks 4 W. Reference | **1.59**, DQS0_P beside STATUS_LED on In2. Then 2.028 | 1.202 (CK_P). **DQS0_P 2.151, DQS1_N 1.827** | **No.** Over the least of the reference, but not on DQS0_P. The LED track has to move | The strobe picks up an edge of the LED line |
+| 30 | B3 | Farthest signal via from a GND via, mm (`ddr.return_via_mm`) | 0.635 | `2.32` | The old value is from the guide of another SoC (RK3588). Reference | 2.272, 52 vias over 0.635 | 2.632, 53 vias | Yes, yes. **But our board is 1.0 mm thick, the reference 0.6: our vias have about twice the inductance**, so the same distance is worse on ours. That is why the value is 2.32 and not 2.63 | Noise when many lines switch. The timing table shows the effect between its two bounds |
+| 31 | B4 | Longest detour in the command group, track length over the shortest way (`route_quality.DDR_CA.detour`) | 2.5 | `3.74` | The old value is the pipeline's. The extra length matches the lines to the clock. Reference | **3.266** (BA1). Then A11 2.975, A12 2.868, A10 2.562 | **3.744** (BA1). Then A12 3.232, CKE 2.698, every other line at most 2.431 | Yes, yes, as the figure of the group. **A10 and A11 alone are longer than on the reference** | None of its own, the delay limit of 44 ps stays |
+| 32 | B5 | Length spread of byte 0, mm (`groups.DDR_BYTE0.tolerance_mm`) | 1.25 | `3.0` | No source for 1.25. Reference | 2.96 (DQ3 to DQ6) | 3.12 | Yes, yes | Low: 22 ps to the strobe stay, training is on |
+| 33 | B6 | The same for byte 1 (`groups.DDR_BYTE1.tolerance_mm`) | 1.25 | `3.0` | as 32 | 2.74 (DQ12 to DQ13) | 6.22 | Yes, yes | as 32 |
+| 34 | B7 | Difference of via counts in a data byte (`ddr.data_via_diff`) | 0 | `2` | The 0 is TI's rule for another SoC. Micron TN-41-13: no count, at most 20 ps per via. Reference | 2 (DM1 2, DQ10 0) | 2, the same lines | Yes, yes. Barrels 0.94 mm against 0.6 | Bits up to 18 ps off, trained |
+| 35 | B8 | The same for the commands (`ddr.ca_via_diff`) | 1 | `2` | as 34 | 2 (A0 2, A1 0) | 2. A0 has none there | Yes, yes. **A0 itself is not:** 2 vias, 0 on the reference | Not trained |
+| 36 | B19 | Share of DDR_CA on its main layer (`route_quality.DDR_CA.main_layer`) | 70 % | `65.9` % | The old value is the pipeline's, no standard asks for it. Reference | 66.3 % | 65.9 % | Yes, yes. It was 59 % on `base_d12`, therefore section C below refused it | None of its own, delay and planes are checked |
+| 37 | B20 | Longest hole in a DDR reference plane made by three or more antipads, mm (`critical.ddr_plane_hole_mm`) | none allowed | `2.28` | The rule is the pipeline's, without a number from a source. Reference | 2.275 under DQ13 at (158.53, 112.05), 1.61 under A1 at (146.14, 105.29) | 5 holes, the longest 2.36. One of 2.27 on In1 under A1, A6, BA1, CKE and CK | Yes, yes. **DQ13 alone has no hole under it on the reference** | The return current goes round the hole: a slower edge and more crosstalk on DQ13 and A1. A1 is not trained |
+
+- **27 and 29 fail today.** They can only be accepted when the two tracks have moved.
+- **DDR_VREF gets no row here.** Its gaps to the GND pour (0.190 mm, target 0.254) and to ED16.1 (0.351 mm) go back to the layout.
+- **What the timing calculation includes:** lengths, vias, coupling to the neighbours and the way of the return current, on h12. It does not include the holes of row 37.
+- Rows 36 and 37 are read by `tools/rescope/answers.py` from branch `fab/two-rows` on. Row 37 answers nothing if there are more than 4 holes.
+
 ### Independent review of the drafts, 29 Dec
 
 Still not applied. Each needs the measured values of the final board first.
@@ -77,7 +102,7 @@ Still not applied. Each needs the measured values of the final board first.
 | Draft | Verdict |
 |---|---|
 | B2, B4, B5, B6, B7, B8 | Acceptable if the final board is inside. B5: the reason for "no waiver" was a spread of 4.34 mm, it is 2.96 now, and the 22 ps limit stays |
-| B1 | Only with **1.02**: the reference's 0.996 is ODT1, an unused line. Later split: **1.02** for data lines and reset (B1a), **1.016** for the command lines (B1b, reference A9 and A13) |
+| B1 | Only with **1.02**: the reference's 0.996 is ODT1, an unused line. Later split: **1.02** for data lines and reset (B1a), 1.025 since 30 Dec, **1.016** for the command lines (B1b, reference A9 and A13) |
 | V1 to V4, below | Acceptable on the numbers of the final board, in the ball fields only, with the noise of DDR_VREF and a memory test at bring-up ([BRINGUP.md 11.14](../../firmware/BRINGUP.md#1114-noise-of-ddr_vref-and-memory-test)). The planes keep a target of their own |
 | B3 | Only with **2.32**: the reference is 0.55 mm thick, ours 1.0 mm (1.6 mm when this was written), so its via distances support little. M needs GND vias at BA1 and BA2 |
 | B9 | **Refused.** C52 is a +3.3 V capacitor, not a DRAM one; the farthest DRAM capacitor of the reference is C13, 2.07 mm. The name also covers every capacitor of the board. Add vias |
@@ -245,7 +270,7 @@ Straight line from the pad to the ball, as the gate measures. The same five line
 - **GND vias:** a capacitor counts only with a GND via within 1.0 mm. On h9 CW23, CW24, C48, CP6 and CP9 have none. CW23 or CW24 must get one.
 - **Not covered by these rows:** guide p9 asks 10 uF for the DRAM rail at the SoC. The nearest 10 uF there is CP10 at 9.0 mm; nearer are CD5 (1 uF, 2.7 mm) and CD9 (100 nF, 2.0 mm). The reference has none there either.
 
-### SMD parts beside the holes of DP40: explanation, no draft
+### SMD parts beside plated holes ("tht to smd"): explanation for the JLCDFM record, no draft
 
 `board.tht_smd` and JLCDFM ("tht to smd") call everything under 2.03 mm a danger. On `h9` 19 parts on the solder side are nearer to a pin land of DP40, the nearest CC1 (0.19 mm) and R6 (0.28 mm), and 6 on the component side. **The finding stays visible, nothing is switched off.**
 
@@ -263,6 +288,32 @@ Straight line from the pad to the ball, as the gate measures. The same five line
 - **HDMI1, TYPEC1 and TYPEC2** are "SMT Assembly" and not among the 200 joints.
 - **Still recommended: ask JLCPCB with the order (R8.06).** "Is DP40 (C50980) soldered by hand, by wave or by selective nozzle, and are SMD parts from 0.2 mm beside its pins on the solder side acceptable?"
 
+**The same for each connector, `h12b` (md5 1b384b66), distance from land to land, parts under 2.03 mm.** All four connectors stand on the front, so the back is the side where a wave or a nozzle would work.
+
+| Holes of | Which joint, which process | Back: parts, under 1 mm, under 0.5 mm, nearest | Front: the same |
+|---|---|---|---|
+| DP40 | 40 pins of the header. Billed as manual assembly; JLCPCB's pages name hand and wave | 18, 9, 1, 0.38 mm (R6) | 6, 4, 1, 0.22 mm (UW1) |
+| TYPEC2 | Four shell legs. The part is "SMT Assembly"; whether the legs are soldered in the oven or afterwards is not published | 20, 9, 5, 0.27 mm (CE1) | 7, 4, 1, 0.31 mm (U6) |
+| TYPEC1 | As TYPEC2 | 18, 8, 3, 0.31 mm (ED2) | 3, 2, 0, 0.55 mm (U6) |
+| HDMI1 | Shell legs, as TYPEC2 | 13, 6, 2, 0.10 mm (CC7) | 5, 4, 1, 0.30 mm (RP3) |
+
+| Asked about | Joint | Side | mm |
+|---|---|---|---|
+| R6 | DP40.37 | back | 0.38 |
+| R4 | DP40.27 | front | 0.68 |
+| R19 | DP40.27 | back | 1.03 |
+| RC3 | DP40.15 | back | 1.05 |
+| RP7 | TYPEC2.1, a shell leg on GND | back | 0.79 |
+
+**The record.** [rea/tht-smd-6l.json](../../rea/tht-smd-6l.json) names every part under 2.03 mm with its side, joint and distance, and each connector with its joint and process. `tools/rescope/tht_smd.py` and `test_control_paths_6l.py` fail when a part is not in it, or is nearer than recorded by 0.001 mm. That replaces the old test, which asked 2.03 mm of 13 chosen parts and looked at no other. The distances belong to one placed board: after a new placement `tht_smd.py --write` lists what is new or nearer and writes them again, and the difference is read before the commit. It adds no connector: joint and process are written by hand.
+
+**Is there a hard figure of JLCPCB? None was found** (30 Dec 2026):
+- The assembly terms name one distance only, 2.5 mm from a body to the board edge. The assembly capabilities page names none for SMD parts beside holes. It says that in the wave "solder is applied only to the designated through-hole components".
+- The 2.03 and 3.05 mm are the steps of JLCDFM's display. No page explains them, and no run was a refusal.
+- 2.5 mm (wave) and 5 mm (selective nozzle) stand in blog articles as advice. If one of these processes is used, the board is under them.
+
+**What can go wrong:** by hand, an iron can touch or remelt the small part, or a bridge can form to it. With a wave the part gets solder it should not have. Both can be seen on the finished board: look at R6, R4, R19 and RC3 and at the parts under 0.5 mm in the table. The four shells and RP7 have the same question, since the soldering of the legs is not published.
+
 **Not drafts, but corrections:**
 - **Feedback inputs of U2** (`tools/rescope/sense.py`): the demand for a short track from pins 1, 16 and 4 to the inductors is gone. Guide s2.11 warns of that place. New errors: open, wrong net, two joints, a joint nearer to the inductor than to a capacitor. A joint that is not at the load is a note with the voltage budgets that hold it. **D: U2.4 fails**, it sits in the pour of LP3.2, 0.68 mm from the inductor and 2.85 mm from CP15. U2.1 and U2.16 pass as notes.
 - **100 nF at VCC_PLL, U1.D12** (`control_paths.py`): CS13 within 3 mm. The guide (s1.4.1) says at the pin, the 3 mm are ours as for the others. `base_d24` 2.34 mm, passes.
@@ -278,6 +329,172 @@ No check holds the width, so nothing fails without this row. It records why we a
 - **0.635 mm cannot reach the balls:** their pitch is 0.65 mm.
 - **What helps most is C57 near the balls**, not the width: it is 0.52 mm from H20 and 3.82 mm from the farthest ball on `h9`. TI's U10 senses there.
 - **Request to D, no condition:** where there is room outside the ball field, 0.25 mm instead of 0.09 mm on B.Cu (6.7 mm of track).
+
+## CW29 and the board edge: DRAFT B21, 30 Dec 2026, not applied
+
+`board.edge_clearance` measures the courtyard and prints it as the part: "CW29 0.3 mm". For a row with the name of the part `answers.py` measures the body at the maker's largest size. Without such a row the finding stands, however far in the body is. On `h12b` (md5 1b384b66):
+
+| CW29 to the board edge | mm |
+|---|---|
+| Courtyard | 0.275 |
+| Land | 0.40 |
+| Body, 0.63 x 0.33 mm at most (Murata JELF243C-0021H-01 p5) | 0.635 |
+
+**The reviewer, 30 Dec: not to be applied on this evidence.** The source below does not support it, because the same page also counts copper, and the land of CW29 is 0.40 mm from the edge. First D is asked whether CW29 can move inwards. Otherwise the coordinator decides on JLCPCB's terms.
+
+| # | Limit | Old | New | Source | Measured | Risk |
+|---|---|---|---|---|---|---|
+| B21 | Body of CW29 to the routed board edge (`board_edge.CW29.body_mm`) | 1.0 mm, our own reliability rule | `0.5` | JLCPCB, https://jlcpcb.com/blog/pcb-panelization: "Maintain minimum clearances of 1.0mm from V-scores and 0.5mm from tab routes, increasing to 2.0mm for tall or sensitive components." The part is 0.4 mm high. **The same page: "maintain all components and copper at least 1.0mm away from V-scores and 0.5 mm away from tab routes". The land has 0.40, so this is not met where a tab is near** | 0.635 | A tab broken off beside it can crack the coil or its joints, and the land is only 0.40 mm from the edge. Then the antenna match is lost. So: edge routed, no V-cut, no tab near the antenna corner (order remark) |
+
+**What speaks against it:**
+- JLCPCB's assembly terms, Notes on DFM no. 3, ask for 2.5 mm from the body to the edge and name no exception. That stays an open point, as for the sockets below.
+- Their articles disagree. https://jlcpcb.com/blog/pcb-board-outline: "at least 0.5 mm (ideally 1.0–3.0 mm)" from edge and tabs. https://jlcpcb.com/blog/pcb-mouse-bites: 1.5 mm from a tab to the nearest part or land. https://jlcpcb.com/blog/pcb-panelization-tools-techniques: 3 to 5 mm from the perforation.
+- They are articles, not terms. All pages were read on 30 Dec 2026.
+
+## Layer changes of the SD card clock: DRAFT B22, 30 Dec 2026, not applied yet
+
+**The reviewer, 30 Dec: enough support, under two conditions.** `h13` meets the rest of NVIDIA's table 11-3 too (length at most 150 mm, skew at most 15.9 mm, spacing 3 or 4 times the dielectric height), and this row says so with measured figures: **still to be done.** And the source has to be one that BRIEF names: a data sheet, an interface standard or a measured H616 board. **The coordinator, 30 Dec:** the guide of another SoC is not clearly one of them. The row is accepted if the SD Physical Layer limits at 50 MHz are met with the delay and reflection of three vias. Then the standard is the source and NVIDIA the comparison. **That condition is not met as worded, see the calculation below.**
+
+**Decision of the coordinator, 30 Dec, after the calculation:** B22 covers the number of layer changes of the clock only, because the vias of the clock add almost nothing to it. **It does not cover the 4 layer changes of D0 and CMD:** with its vias D0 misses the set-up in the worst corner, 5.93 ns, and without any it has 6.28. He applies B22 with the figure of the release board. Peak voltage, hold and the set-up of D0 are not covered by B22. They stay open as a row of their own in [TABLES.md](electrical/TABLES.md), not provable, with a step in BRINGUP.md: scope at TF1.5, at most VDD + 0.3 V. That row has to be merged before B22 is applied, or the finding drops out of sight.
+
+**Where the 2 comes from: it is ours.** Commit 59f7ac5 of 24 Dec wrote it into `tools/test_sd_protection_6l.py` as one of the "Project regression limits only", for the layout of that day. No standard and no page of Allwinner is behind it. The H616 Hardware Design Guide V1.0 has a chapter for the card, 2.9 (its page 17, PDF page 18): 50 ohm, spacing of 2 widths, D0 to D3 within 500 mil of CLK, at most 300 mil from the SoC to the series resistor, an unbroken reference plane. It names no number of vias there. It does for USB, in 2.6 on the same page: at most 2.
+
+| # | Limit | Old | New | Source | Measured | Risk |
+|---|---|---|---|---|---|---|
+| B22 | Layer changes of the SD card clock, U1.K1 over RS4 to TF1.5 (`tools/test_sd_protection_6l.py`) | 2, our own | at most 3 | Clock high and low at least 7 ns, edges at most 3 ns, met with three vias by calculation: ATP SLC microSD specification 2.1, PDF p. 11, and Transcend microSDHC10 Ver 1.2, p. 7. For comparison: NVIDIA Jetson AGX Orin Design Guide DG-10653-001 v1.6, June 2023, p. 93, table 11-3, SD card and SDIO, up to SDR104: "Max Via Count PTH 4", and a GND via within 3.8 mm of each signal via | `h12b`: 3, GND vias at 1.50, 1.56 and 2.91 mm. The reference board has 2. Beside the clock, CMD and D0 have 4 each. `h13`: still to be measured | More reflections and noise on the clock. If the card shows errors on the first board, a slower clock (`max-frequency` of mmc0) is the first remedy. It does not lower a peak voltage; for that see RS4 below |
+
+**Calculated for `h12b`, 30 Dec (a85): the vias of the clock are not what decides, but not every limit can be shown to be met.** The H616's driver resistance and edge are not published, so 15 to 70 ohm and 0.3 to 2 ns are assumed.
+
+**The SD standard cannot be cited for the limits.** The public Simplified Specification leaves the sections blank (2.00, 6.7 and 6.8, PDF p. 103; 3.01, 6.5 to 6.8, PDF p. 124). The limits below are those of card makers for high speed at 3.3 V: ATP SLC microSD specification 2.1 (PDF p. 9 and 11) and Transcend microSDHC10 Ver 1.2 (p. 3 and 7).
+
+| At the card, worst of the assumed range | Limit | 3 vias | 2 vias | No via | |
+|---|---|---|---|---|---|
+| Clock high / low, ns | at least 7 | 9.25 / 8.38 | 9.25 / 8.39 | 9.26 / 8.41 | met, also at 45 % duty (8.25 / 7.38) |
+| Rise / fall, ns | at most 3 | 1.18 / 1.21 | 1.17 / 1.19 | 1.16 / 1.17 | met |
+| Edge without a step between the thresholds | yes | yes | yes | yes | met |
+| **Peak over VDD, V** | at most 0.3 | **1.54** | **1.51** | **1.46** | **not provable.** Kept from a driver of 50 ohm up. 0.17 at 35 ohm and 1 ns |
+| **Set-up of D0, ns** | at least 6 | **5.93** | | 6.28 | **misses by 0.07** with a 15 ohm driver, which makes D0 ring: it has no series resistor. At least 7.86 on every line from 25 ohm up |
+| Set-up of CMD, D1, D2, D3, ns | at least 6 | 7.04, 7.84, 7.59, 6.06 | | 7.30, 7.89, 7.67, 6.32 | met, D3 by 0.06 only |
+| **Hold, ns** | at least 2 | 3.09 | | 3.12 | **not provable.** From a typical output delay of the H616, which names no minimum |
+
+- "No via" in the set-up and hold rows means none in the clock and none in the data line.
+- If clock and data were at opposite ends of the assumed range, the least set-up would be 5.19 ns (D0) and the least hold 2.38 ns (D1). a85 does not expect that within one chip.
+- The three vias together delay the clock by 30 to 77 ps. Against no via they add at most 0.08 V of peak.
+- With twice the assumed return impedance the low level after the first trough is 0.27 of VDD, over the 0.25 that counts as low.
+- **RS4 becomes 33 ohm for `h14`, value only** (coordinator, 30 Dec): C295794, the same part as R33. `h13` still has 10 ohm. Calculated by a85 on the route of `h12b`:
+
+| RS4, ohm | 10 (to `h13`) | 22 | 27 | 33 (`h14`) | 47 | Limit |
+|---|---|---|---|---|---|---|
+| Peak over VDD, V | 1.54 | 0.97 | 0.78 | 0.58 | 0.22 | 0.3 |
+| Clock low at 50 / 45 % duty, ns | 8.38 / 7.38 | 8.22 / 7.22 | 8.15 / 7.15 | 8.06 / 7.06 | 7.87 / 6.87 | 7 |
+| Set-up of D0 / D3, ns | 5.93 / 6.05 | 5.95 / 6.08 | 5.96 / 6.08 | 5.96 / 6.09 | 5.99 / 6.12 | 6 |
+| Hold, worst line, ns, from a typical delay | 3.09 | 2.96 | 2.90 | 2.83 | 2.65 | 2 |
+
+  With 33 ohm the peak is inside the limit from a 25 ohm driver up, with 10 ohm from about 45. It stays not provable. D0 gains only 0.03 ns: its miss comes from ringing on its own line, which has no series resistor.
+- **Remedy, only after the scope at TF1.5 shows more than 0.3 V over VDD:** RS4 from 33 ohm (`h14`; on `h13` 10 ohm, C106226) to 47 ohm. By calculation that keeps the peak at 0.22 V in the whole range. The price: clock low 7.87 ns, and 6.87 at 45 % duty, under the 7.
+- All figures: /media/NG/tau-fab/analysis-work/sdio/SD_TABLE.txt. To be repeated on `h13`.
+
+**NVIDIA's guide:**
+- **Speed:** our card port runs at 3.3 V and at most 50 MHz, held by `firmware/tests/check_built_limits.py`. NVIDIA's 4 also covers 208 MHz.
+- **It is another SoC,** and NVIDIA counts its carrier board only, not the module. Our 3 are the whole way.
+- **Other guides, read the same day, name no number for the card:** Rockchip RK3588 V1.3 (table 3-30) and RK3566 V1.1 (the SDIO list under table 2-12), Toradex Layout Design Guide (table 15).
+
+Layer changes from the SoC to the socket:
+
+| Line | `h12b` | Reference board (reported to boot) |
+|---|---|---|
+| CLK | 3 | 2 |
+| CMD | 4 | 0 |
+| D0 | 4 | 0 |
+| D1 | 2 | 0 |
+| D2 | 2 | 2 |
+| D3 | 3 | 2 |
+
+**The reference does not support 3.** Its lines are 14 to 20 mm long, ours 35 to 45. CMD and D0 have 4, as many as NVIDIA allows. `tools/test_sd_protection_6l.py` counts all six lines now, CMD and data with that limit of 4.
+
+## WL_SDIO_CLK over supply planes: DRAFT B23, 30 Dec 2026, not applied
+
+**Not applied, the finding stays red (reviewer and coordinator, 30 Dec).** Another route under UW1 is being tried on a copy. If that fails, it is a question for the owner. The calculated values are not inside the limits, and the guides ask for capacitors at the changes of the plane that VDD_CPU does not have.
+
+**Calculation only. Overshoot and hold are not provable:** two of the calculated cases are over the overshoot limit, and the H616 sheet gives neither a lowest driver resistance nor a minimum output delay. `h13` keeps the line over the supplies, there is no other path.
+
+On `h12b` the clock runs 12.83 mm on B.Cu from R33 to UW1.17. Under it, on In4, lie VDD_SYS (3.20 mm), VDD_CPU (3.66) and +3V3 (5.27); 0.70 mm have no copper under them. The return current has to pass from one supply to the next through capacitors.
+
+| # | Limit | Old | New | Source | Measured | Risk |
+|---|---|---|---|---|---|---|
+| B23 | Longest piece of WL_SDIO_CLK that is not over GND (`tools/test_reference.py`, this net alone) | 0.5 mm | supply planes allowed for this line | NVIDIA DG-10653-001 v1.6 p. 93 and Toradex Layout Design Guide p. 39, table 15, both for SDIO: reference plane "GND or PWR", with a 10 nF capacitor between supply and GND, Toradex at both ends. **`h12b` does not meet that at every change, see below** | Calculated (a85, `h12b`), below | The radio's clock input can see more than its maximum rating; errors on Wi-Fi; the clock also disturbs the three supplies |
+
+**Calculated at UW1.17, 50 MHz**, against CYW43438 002-14796 (table 21: overshoot at most VDDIO + 0.5 V, undershoot 0.5 V, for at most 25 % of the period; p. 82: timing). The H616's driver and edge are not published, so they are assumed:
+
+| Overshoot, V, 0.5 allowed | As calculated | With twice the return impedance |
+|---|---|---|
+| Driver 35 ohm | 0.04 | 0.21 |
+| Driver 25 ohm | 0.21 | 0.47 |
+| Driver 15 ohm, edge 0.3 ns | **0.54** | **0.81** |
+
+| Timing, ns | Calculated | Limit | |
+|---|---|---|---|
+| Set-up | 8.1 | 6 | inside |
+| Hold | 2.8 to 3.5 | 2 | **not provable:** the H616 sheet (p. 42) gives a typical output delay of 5 ns and no minimum |
+| Clock low | 6.8 to 7.8 | 7 | **the worst case misses by 0.2** (70 ohm, 2 ns, 10 pF, 45 % duty). Not caused by the planes: nearly the same over solid GND |
+| Reading | 16.6 | 20 | inside |
+
+The change of planes itself costs 0.07 ns. All figures are for R33 = 33 ohm and the route of `h12b`; another R33 or route needs a new calculation. It is the overshoot that depends on it.
+
+**Capacitors to GND at the ends and at the changes of the plane, `h12b`, straight distances:**
+
+| Place | Supply | Nearest | Next |
+|---|---|---|---|
+| Start, R33 (136.8, 108.7) | VDD_SYS | CS6 10 uF, 1.4 mm | CP5 10 uF, 2.4 mm |
+| VDD_SYS to VDD_CPU, x 133.9 | VDD_SYS | CS6, 3.8 mm | CP5, 5.4 mm |
+| | **VDD_CPU** | **CS4 10 uF, 8.9 mm** | CS5 100 nF, 9.3 mm |
+| VDD_CPU to +3V3, x 130.0 | **VDD_CPU** | **C53 22 uF, 10.5 mm** | CS4, 12.6 mm |
+| | +3V3 | C11 10 uF, 4.0 mm | C16 10 uF, 4.0 mm |
+| End, UW1.17 (124.5, 107.6) | +3V3 | C11, 4.3 mm | C17 10 uF, 4.8 mm |
+
+- **VDD_CPU has no capacitor near either change.** The guides give no distance, but 9 to 10 mm is as long as the run itself. Both ends have one.
+- None of them is 10 nF; they are 100 nF to 22 uF. The distances are to be measured again on `h13`.
+
+**Against it:** the H616 guide asks for an unbroken plane for the card (2.9), and Rockchip's RK3566 guide V1.1 for "a complete ground plane" under SDIO. The reference board has no SDIO radio.
+
+**First board, BRINGUP.md 11.16, part 4** measures this line under traffic at UW1.17: at most VDDIO + 0.5 V, at least -0.5 V, clock low and high at least 7 ns each.
+
+**Remedies if it shows more than 0.5 V. Until then R33 stays 33 ohm and the device tree unchanged, by the coordinator's decision:**
+1. **First: R33 from 33 to 47 ohm,** C273279 (YAGEO RC0201FR-0747RL), same 0201 land. Calculated overshoot at 15 ohm and 0.3 ns: 0.22 V instead of 0.54, and 0.47 instead of 0.81 with twice the return impedance. So 0.5 V holds from a 15 ohm driver up, instead of 25. At 10 ohm and twice the impedance it would still be 0.63 V. The slowest clock low goes from 6.84 to 6.68 ns of 7.
+2. `drive-strength` of `mmc1_pins`, 30 in `sun50i-h616.dtsi`, to 20 or 10: a weaker driver, which may lower the overshoot. By how much cannot be calculated, no resistance per level is published. It acts on CMD and data too, and the H616's timing holds for level 2 (30) only.
+3. No remedy for the overshoot, only for the timing: `max-frequency = <25000000>` in `&mmc1` gives twice the time for every limit at half the speed of the bus.
+
+## DP40 and UW1: B24 is a question for the owner, B25 is refused, 30 Dec 2026
+
+**B25 (shorter lands on UW1) is refused by the coordinator: no support.** AMPAK's p13 draws the terminals wider at the body edge, which looks like castellation, and for that IPC-7351 table 3-9 wants more land, not less. UW1 keeps AMPAK's full lands. The branch fab/uw1-h14 is parked and not to be merged.
+
+**The gap.** On `h12b` it is 0.14 mm as drawn. The pipeline's own design allowance is 0.2 mm, without a publisher; JLCPCB's article asks for 0.3 mm. UW1 cannot move (coordinator, 30 Dec), so it stays 0.14 mm on `h13` and `h14`.
+
+**B24 has no source that says such a gap is enough.** So it is no row for the coordinator to accept, but a risk for the owner to take or not. The figures:
+
+| Taken off the gap | mm | Source |
+|---|---|---|
+| Header body, 5.0 ± 0.1 mm wide | 0.05 | C50980 drawing p1 |
+| UW1, 12 ± 0.1 mm | 0.05 | AMPAK AP6212 v2.3 p13 |
+| Position of a drilled hole | 0.075 | JLCPCB, https://jlcpcb.com/capabilities/pcb-capabilities, read on 30 Dec 2026 |
+
+The header also has play in its holes, calculated and not measured. The pins are 0.64 mm square (no tolerance given), 0.905 mm over the corners. JLCPCB's finished hole is 1.10 mm +0.13 / -0.08. How far a pin can go straight towards UW1 or away from it depends on how it sits: least with a corner ahead, (hole - 0.905) / 2, most with its sides parallel to the board edge, sqrt((hole / 2)² - 0.32²) - 0.32. The table takes the worse one each time: the least for "held away", the most for "leaning".
+
+| Left between the bodies, mm. Negative: they touch | Gap 0.14 |
+|---|---|
+| Everything as drawn | 0.14 |
+| As drawn, header leaning to UW1, hole 1.10 (play 0.13) | 0.01 |
+| Worst corner, header in the middle of its holes | **-0.035** |
+| Worst corner, header held away from UW1, hole 1.10 (play 0.10) | 0.06 |
+| Worst corner, header held away, smallest hole 1.02 (play 0.06) | 0.02 |
+| Worst corner, header leaning to UW1, hole 1.10 (play 0.13) | **-0.16** |
+| Worst corner, header leaning, largest hole 1.23 (play 0.21) | **-0.24** |
+
+- **Not in these figures:** the placement error of UW1. JLCPCB commits to none; its blog articles name 0.025 to 0.03 mm for placement machines in general, not for its own work. With 0.03 mm the 0.02 mm of the smallest hole are gone, and at the worst corner the header then does not go in without force. Errors between single holes and pins use up part of the play too.
+- **Risk:** at the extreme the header has to be eased or does not sit flat. No electrical fault: both bodies insulate.
+- **Condition, the "Assembly remark" of the order** (expected as a field of its own beside the PCB remark. Not seen yet: JLCPCB shows the assembly options only after an upload. Its length limit is open, the text has 127 characters): "DP40 (40-pin header): fit after reflow, by hand. Seat it flat and hold it towards the nearest board edge, away from module UW1." The direction is checked on `h12b`: UW1 ends at y 113.85, the header body lies from 113.99 to 118.99, the board edge is at 120.0. It is a request, not a promise of JLCPCB. The question of R8.06 stays recommended with the order.
+- **What a decision changes in the gate:** `board.critical` fails for the bodies as drawn (0.14 of 0.2 mm), and `answers.py` reads no row for that yet. It is added if the owner accepts.
+- JLCPCB stocks no narrower header.
 
 ## USB-C sockets and the board edge: stays, decided by the coordinator on 30 Dec 2026
 
@@ -305,9 +522,9 @@ Measured on `h10`, the same for both sockets:
 
 Not applied. The limits stay as they are for every other capacitor.
 
-| | Row | Now | Draft | h10 |
+| | Row | Now | Draft | h10 and h12b |
 |---|---|---|---|---|
-| DRAFT B16 | C12, +3V3: no via at its supply pad (0.7 mm asked by G board.decoupling). Held instead: highest impedance of U1.D7 from 1 to 20 MHz, mOhm (`vcc_pg.peak_mohm`) | no such limit | `5208` | 2149 at 8.0 MHz |
+| DRAFT B16 | C12, +3V3: no via at its supply pad (0.7 mm asked by G board.decoupling). Held instead: highest impedance of U1.D7 from 1 to 20 MHz, mOhm (`vcc_pg.peak_mohm`) | no such limit | `5208` | `h10` 2149 at 8.0 MHz, `h12b` 2143 |
 
 - **How it works once accepted:** `answers.py` calculates the impedance anew from the board and answers the finding on C12 alone. It does not when the peak is over the value, or when C12 is gone, too small, on another net or over 3 mm from the ball.
 - **C43 needs no row any more (B16b is withdrawn).** Since h10 it stands at L2.2 as the output capacitor that Silergy asks for U3; `converter_caps.py` holds it there. `control_paths.py` asked for a local route of 10 mm from C43 to D7. It asks for C12 to D7 now, at most 3 mm: that is the 100 nF of the guide at this pin.
@@ -343,6 +560,80 @@ For comparison only, no support: the other 3.3 V balls of this board, which has 
 - **Where D7 is worse:** from about 3 to 12 MHz, with the peak above between the columns of this table. The SDIO bus has no line there. Pauses between blocks can excite it.
 - **Not shown:** the ripple at the ball in millivolts. The edge rate of the port and the capacitance in package and chip are not published. That holds for every ball above.
 - **To repeat on the release board**, also because it may become 1.0 mm thick.
+
+## RESET of the SoC while VCC_DRAM waits at the default of the PMIC: DRAFT B26, REFUSED by the coordinator, 30 Dec 2026
+
+**Refused:** the rule asks for a board that was measured, and this is an inference. It becomes a question to the owner. The facts below are the reason why it is likely harmless. Step for the first board: BRINGUP.md 11.26.
+
+Step `reset-dram` of `rea/critical.json`. The owner moved "DDR3L start" to R9 on 30 Dec; his words name supply, RESET, CKE and clock of the memory, **not this step**.
+
+| # | Limit | Old | New | Source supporting the new value | Ours | Risk at bring-up |
+|---|---|---|---|---|---|---|
+| DRAFT B26 | +1V35 inside 90 to 110 % of its nominal value 8 ms before the SoC's RESET rises (`startup.reset-dram`, T2 of H p55), this rail alone | 8 ms at 1.36 V +/-10 % | on at the default of the PMIC when RESET rises; at its set value before the DRAM controller starts | MangoPi MQ-Quad: H616, AXP313A, DDR3, DCDC3 = VCC_DRAM, PWROK = RESET (its schematic, R2 of TABLES). Its U-Boot settings have `CONFIG_AXP313_POWER=y` and `CONFIG_AXP_DCDC3_VOLT=1500`: the loader sets the rail over I2C, and it can run only after RESET. The owner of those settings reports a kernel built on that board in 712 minutes | The same circuit and the same order. Default expected about 0.9 V, not published for our lot | The SoC does not start, or leakage inside it, unseen |
+
+- **Does the waiver rule cover it? Not to the letter.** BRIEF asks for a working H616 board *measured* on the same parameter. On the MQ-Quad nobody published the voltage at RESET. That it is the default follows from the order of the steps, unless its PMIC is set to 1.5 V at the factory. So it is an inference from a working board, not a measurement.
+- **For it:** the boot ROM and SPL run from SRAM. The loader sets the rail before it starts the DRAM controller (U-Boot `board/sunxi/board.c`). RD6 holds RESET of the DRAM low all the time, and 0.9 V is under every absolute maximum.
+- **Against it:** H p55 names VCC_DRAM among the rails of T2 and gives no exception. No statement of Allwinner was found.
+- **Weaker support:** a cover letter of the U-Boot maintainer (Oct 2023) says that the DRAM rail of these boards is "typically at 900mV" at the start (DCDC3.md, row 1).
+- **Sources:** https://github.com/hyx0329/archlinux-allwinner-h616 (branch dev, `u-boot/patches/defconfigs/mangopi_mq_quad_defconfig` and README), read 30 Dec. Its README says 1350 mV DDR3L while the setting is 1500 mV. That contradiction is not cleared up; both are over the default.
+- The step stays open and the gate red.
+
+## DRAM at 480 MHz: DRAFT B27, OPEN, 30 Dec 2026, not applied
+
+**Not proven, and the waiver rule does not cover it. The coordinator keeps the normal limit and accepts no waiver (30 Dec); the question goes to the owner, wording below.** The rule asks for a working H616 board measured on the same parameter. The reference board was never memory-tested in public, so nobody knows its margin. The calculation below supports the row, it does not close it.
+
+| # | Limit | Old | New | Source supporting the new value | Ours, `h12` (MD5 c6dbb561), **to be replaced on the release board** | Risk at bring-up |
+|---|---|---|---|---|---|---|
+| DRAFT B27 | DDR timing at 480 MHz (row R-DDR of [TABLES.md](electrical/TABLES.md) section 9) | Proven to hold: setup and hold of the memory, plus what the SoC needs | Calculated time left is over 0 with our settings, and the memory test decides | Memory: Samsung K4B4G1646E Rev 1.1. SoC: **nothing published**. Comparison: H616_DDR3 of Kononenko-K boots Linux at 720 MHz [by its author's report](https://github.com/Kononenko-K/Allwinner_H616_Devboard/issues/2); in the same thread he says that he ran no memory test | Least time left for the SoC: write 115, read 96, commands 113 ps, **only if data and commands are driven with 29 to 40 ohm**, which our codes are assumed to mean. With edges of 114 ps, write set-up is 230 ps short at 45 ohm, commands have 3 ps at 20 ohm and no eye at 17 or 15 | The memory does not train, or has rare bit errors that no start shows. Remedy without new copper: another image. If no image passes, the DDR copper has to change |
+
+**Pass on the first boards:** [BRINGUP.md 11.14](../../firmware/BRINGUP.md): `mtest`, then `memtester 400M 20` under all loads, cold and warm, on at least two boards, **0 errors**. One error stops the order of more boards.
+
+**Not published, so assumed:** ohms of the drive and termination codes, output edge (114 or 400 ps), skew between the outputs (100 ps), package, jitter, setup and hold of the SoC's receiver, what the training can correct. Noise of many lines switching at once is left out.
+
+**Turned round: what must hold if the reference works at 720 MHz?** Every combination of drive, edge and termination that leaves the reference no eye at 720 MHz was removed. For the rest: time left on our worst DRAM corner less time left on the reference's best corner, in ps. For data the strobe stands in the middle, as after training. Above 0 means that ours has more.
+
+| Return path assumed | Write | Read | Commands |
+|---|---|---|---|
+| Planes joined, both boards, 480 MHz | 104 | 71 | 290 |
+| Capacitors only, both boards, 480 MHz | 142 | 120 | 338 |
+| Ours capacitors only, reference joined, data drive up to 42 ohm, 480 MHz | 34 | 48 | **-210** (31 ohm, edge 114 ps) |
+| The same, data drive 45 / 50 ohm, edge 114 ps | **-129 / -142** | | |
+| The same, 55 or 60 ohm, edge 114 ps | **ours has no eye, the reference has one** | | |
+| Planes joined, both boards, 504 MHz | 79 | 52 | 241 |
+| Ours capacitors only, reference joined, data drive up to 36 ohm, 504 MHz | 7 | 28 | **-259** (31 ohm, edge 114 ps) |
+| The same, 38 ohm and more, edge 114 ps | **ours has no eye, the reference has one** | | |
+
+**Why it does not carry as a proof:**
+- **The removal is weaker than it looks.** "No eye" is judged with the needs of the memory's data sheet. A board that only boots may have missed them, so a removed setting is not ruled out. It matters most with capacitors only on both boards: there the reference has no eye on any write with an edge of 114 ps, so all of those are out of the table, and ours fails some of them too (45 ohm and up).
+- **Both boards must behave alike.** With the strict return path for ours and the good one for the reference, the commands fall behind, and so do the data from 45 ohm on.
+- **A start without a memory test can hide a lot.** The reference could miss the needs of the memory's data sheet and still boot: up to about 165 ps on write and 186 ps on read, per side at 720 MHz. Write: (tDS 113 + tDH 120) / 2 + (half period 694 - shortest half clock 597) / 2. Read: (tDQSQ 125 + half period 694 - tQH 528 + jitter 80) / 2, values of `tools/rescope/ddr_timing.py`. That is more than the 104 and 71 ps that our copper gains. One sample, room temperature and another memory chip come on top.
+- **The settings are not the same.** Ours: 480 MHz, CL8/CWL6, `DX_ODT` 0x03030303. Reference: 720 MHz, CL13/CWL9, 0x08080808. At 500 MHz and below the driver sets bit 7 of PHY 0x4800144 and writes the value 1 into bits 7 to 5 of 0x480014c (0x20, so only bit 5 is set). In a Rockchip chip whose PHY has a similar register map (`sdram_rv1126.c` in U-Boot) these belong to a divider behind the PLL. Allwinner publishes nothing on it, and no H616 board in U-Boot runs this slowly.
+- **No published memory test of an H616 board with DDR3 was found.** Searched on 30 Dec 2026: the web, U-Boot's commits and what search engines show of its mailing list, Armbian. linux-sunxi.org and the list archives refuse automated reading, so something there may have been missed.
+
+**Two choices of the firmware, calculated on our copper. Decided by the coordinator, 30 Dec: `DX_ODT` 0x08080808, and 480 MHz stays; 504 MHz is trial 3 of BRINGUP.md section 5:**
+
+| Least time left, ps, capacitors only | 480 MHz | 504 MHz |
+|---|---|---|
+| Write, data drive up to 36 ohm, training puts the strobe in the middle | 165 or more | 137 |
+| Write, 38 to 40 ohm, edge 114 ps, the same | 165 | **no eye** |
+| Commands, 29 ohm, edge 114 ps | 113 | 64 |
+| Read, termination 100 to 200 ohm (assumed for 0x03), without training | 96 | 85 |
+| Read, termination 48 to 75 ohm (assumed for 0x08), without training | 91 | 79 |
+
+- **`DX_ODT` 0x08080808** costs about 5 ps on read here (up to about 30 if the code means 36 ohm). `DX_ODT`, `DX_DRI`, `CA_DRI`, `TPR6` and `TPR10` are then those of the Orange Pi Zero 2 and the reference.
+- **504 MHz** leaves the unknown PHY setting out, but has no eye from 38 ohm on in the strict case. The code is taken for about 32 ohm.
+
+**Wording for the owner:**
+
+> The memory runs at 480 MHz by calculation only. Allwinner does not publish what its chip needs, so nobody can prove the timing before a board exists. The calculation leaves time if the chip's outputs are as strong as we assume. If they are clearly weaker, it does not. A similar board starts at 720 MHz with the same strength and termination settings, but its maker ran no memory test, and we found no published test of such a board.
+>
+> **If it goes wrong:** the board does not start, or it makes rare memory errors. Other settings can be tried without new hardware. If none works, the boards are lost and the memory lines must be laid out again.
+>
+> **How we would find out:** a memory test on the first two boards, cold and warm. One error means no more boards are ordered.
+>
+> **Your choice:** order the first boards with this risk, or do not order.
+
+Scripts: `tools/rescope/ddr_eye.py`. The comparison of the two boards is not in the repository.
 
 ## Accepted waivers reach the gates
 

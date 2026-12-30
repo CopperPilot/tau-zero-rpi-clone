@@ -57,7 +57,7 @@ Firmware (R5.05): the pin swap needs no new device tree, U-Boot source or image.
 
 **Antenna feed length**, `test_orientation_6l.py::test_fixed_antenna_window_...`: 20.80 mm, 20.51 allowed. It costs 0.007 dB. A longer limit has no source ([COMMON_ROWS.md](COMMON_ROWS.md)): shorten it by 0.29 mm, or the owner decides.
 
-**SMD lands beside plated holes**, `test_control_paths_6l.py::test_moved_resistors_...`: R6.2 to DP40.35 0.155 mm, RP7.2 to TYPEC2.1, more. 2.03 mm asked.
+**SMD lands beside plated holes**, `test_control_paths_6l.py::test_moved_resistors_...` (since 30 Dec replaced by the record `rea/tht-smd-6l.json`): R6.2 to DP40.35 0.155 mm, RP7.2 to TYPEC2.1, more. 2.03 mm asked.
 
 | What JLCPCB publishes | Figure | Page |
 |---|---|---|

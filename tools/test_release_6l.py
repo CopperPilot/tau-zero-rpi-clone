@@ -336,3 +336,17 @@ def test_the_output_has_to_be_outside_and_new(tmp_path):
         return subprocess.run([sys.executable, r.__file__, "--rea", str(tmp_path), "--out", str(out)], capture_output=True, text=True).returncode
     assert run(r.ROOT / "build/x") == 2
     assert run(tmp_path) not in (0, 2)
+
+
+@pytest.mark.parametrize("parts, ok", [({"CP26": "C696794"}, False), ({"CP26": "C212682"}, True), ({}, None), (None, None)])
+def test_a_known_fault_fails_as_long_as_the_part_is_fitted(rel, parts, ok):
+    """T490B157M010ATE500 on +5V; the row passes by itself once another part is in the schematic. A list that cannot be read is no pass."""
+    text = "" if parts is None else "<export><components>" + "".join(
+        f'<comp ref="{k}"><fields><field name="LCSC">{v}</field></fields></comp>' for k, v in parts.items()) + "</components></export>"
+    path = rel.out / "parts.xml"
+    path.write_text(text)
+    r.known_faults(rel, path)
+    row, = [x for x in rel.rows if x.item == "Known fault: CP26"]
+    assert row.ok is (ok is True)
+    if ok is False:
+        assert "C696794" in row.result and "50 %" in row.result

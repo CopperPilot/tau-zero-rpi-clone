@@ -67,10 +67,10 @@ def spl(value=0x1d0054, times=1, address=bl.RFSHTMG):
 
 
 CTL, PHY = bl.CTL, bl.PHY
-AT_480 = {CTL + 0x100: 0x090c080a, CTL + 0x104: 0x3020d, CTL + 0x108: 0x03040407, CTL + 0x110: 0x04020404, CTL + 0x120: 0x04041003, CTL + 0xdc: 0x19400004,
+AT_480 = {CTL + 0xd0: 0x200eb, CTL + 0x100: 0x090c080a, CTL + 0x104: 0x3020d, CTL + 0x108: 0x03040407, CTL + 0x110: 0x04020404, CTL + 0x120: 0x04041003, CTL + 0xdc: 0x19400004,
           CTL + 0xe0: 0x80000, CTL + 0x190: 0x02848002, "MR0": 0x1940, "MR1": 4, "MR2": 8, "MR3": 0} | {PHY + r: 8 for r in (0x14, 0x35c, 0x368, 0x374)} \
          | {PHY + r: 6 for r in (0x1c, 0x364, 0x370, 0x37c)}                     # what the built SPL writes at 480 MHz
-AT_648_CL13 = AT_480 | {CTL + 0x100: 0x0e110a0d, CTL + 0x104: 0x30312, CTL + 0x108: 0x0507050a, CTL + 0x110: 0x05020405, CTL + 0xdc: 0x1f140004, CTL + 0xe0: 0x200000,
+AT_648_CL13 = AT_480 | {CTL + 0xd0: 0x2013d, CTL + 0x100: 0x0e110a0d, CTL + 0x104: 0x30312, CTL + 0x108: 0x0507050a, CTL + 0x110: 0x05020405, CTL + 0xdc: 0x1f140004, CTL + 0xe0: 0x200000,
                         CTL + 0x190: 0x02898005, "MR0": 0x1f14, "MR2": 0x20} | {PHY + r: 13 for r in (0x14, 0x35c, 0x368, 0x374)} \
     | {PHY + r: 9 for r in (0x1c, 0x364, 0x370, 0x37c)}                          # what the image of 28 December writes
 AT_648_CL9 = AT_648_CL13 | {CTL + 0x100: 0x0b110a0d, CTL + 0x108: 0x04050409, CTL + 0x190: 0x02858003, "MR0": 0x1b50, "MR2": 0x10} \
@@ -90,11 +90,11 @@ def dram(values, clk, inner=()):
         for a, v in todo:
             body += move(9, a, 1) + move(10, v) + [0xb900012a]                    # str w10, [x9]
     body.append(0xd65f03c0)
-    return struct.pack(f"<{len(body) + 1}I5I", 0x94000001, *body, clk, 3, 0x03030303, 0x0e0e0e0e, 0x1c12)
+    return struct.pack(f"<{len(body) + 1}I5I", 0x94000001, *body, clk, 3, 0x03030303, 0x0e0e0e0e, 0x0e0e)
 
 
 def uboot_config(clk):
-    return f"CONFIG_DRAM_CLK={clk}\nCONFIG_DRAM_SUNXI_DX_ODT=0x03030303\nCONFIG_DRAM_SUNXI_DX_DRI=0x0e0e0e0e\nCONFIG_DRAM_SUNXI_CA_DRI=0x1c12\n"
+    return f"CONFIG_DRAM_CLK={clk}\nCONFIG_DRAM_SUNXI_DX_ODT=0x03030303\nCONFIG_DRAM_SUNXI_DX_DRI=0x0e0e0e0e\nCONFIG_DRAM_SUNXI_CA_DRI=0x0e0e\n"
 
 
 GOOD = spl() + dram(AT_480, 480)
@@ -190,7 +190,8 @@ def test_cl_and_cwl_of_the_dram(capsys):
     ({CTL + 0x190: 0x02848003}, "controller counts with"), ({PHY + 0x14: 9}, "PHY counts with"), ({PHY + 0x374: 13}, "PHY counts with"), ({PHY + 0x37c: 9}, "PHY counts with"),
     ({CTL + 0x100: 0x080c080a}, "tWR + write is 16"), ({CTL + 0x100: 0x0908080a}, "tFAW is 16"), ({CTL + 0x100: 0x090c0808}, "tRAS is 16"), ({CTL + 0x104: 0x3020b}, "tRC is 22"),
     ({CTL + 0x104: 0x3010d}, "tRTP is 2"), ({CTL + 0x108: 0x03040406}, "write to read is 12"), ({CTL + 0x108: 0x03040307}, "read to write is 6"), ({CTL + 0x110: 0x03020404}, "tRCD is 6"),
-    ({CTL + 0x110: 0x04020104}, "tRRD is 2"), ({CTL + 0x110: 0x04020403}, "tRP is 6"), ({CTL + 0x120: 0x04041002}, "tXS is 128 DRAM clocks (266.7 ns)"), ({CTL + 0x120: 0x04040703}, "tXSDLL is 448")])
+    ({CTL + 0x110: 0x04020104}, "tRRD is 2"), ({CTL + 0x110: 0x04020403}, "tRP is 6"), ({CTL + 0x120: 0x04041002}, "tXS is 128 DRAM clocks (266.7 ns)"), ({CTL + 0x120: 0x04040703}, "tXSDLL is 448"),
+    ({CTL + 0xd0: 0x200ea}, "CKE waits 499 us"), ({CTL + 0xd0: 0x2004e}, "CKE waits 166 us"), ({CTL + 0xd0: 0x400200eb}, "skips the start")])
 def test_each_dram_setting(change, words):
     bad = ram_problems(AT_480 | change)
     assert bad and words in bad[0]
@@ -200,6 +201,7 @@ def test_dram_settings_that_cannot_be_read_fail():
     assert "unknown value decides" in ram_problems(AT_480, inner=[*move(9, CTL + 0x24, 1), 0xb9400129, 0x34000049])[0]      # cbz on what a register returns
     assert "unknown instruction" in ram_problems(AT_480, inner=[0x4e080c00])[0]                                             # a vector instruction
     assert "0x4800014 is not set" in ram_problems({k: v for k, v in AT_480.items() if k != PHY + 0x14})[0]
+    assert "0x47fb0d0 is not set" in ram_problems({k: v for k, v in AT_480.items() if k != CTL + 0xd0})[0]                  # as before patch 0003
     assert "0 functions" in ram_problems({k: v for k, v in AT_480.items() if k != "MR3"})[0]
     code = dram(AT_480, 480)
     assert "2 times" in list(bl.dram_problems(code + code[-20:], bl.config(uboot_config(480))))[0]

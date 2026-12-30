@@ -11,6 +11,8 @@ split_critical.py asks for board.critical, release.py for GATES. A finding that 
 1. Accepted waivers. limits.waived() is the only reader of docs/WAIVERS.md. LIMITS says which limit a message is about. The value that was measured
    is compared with the value of the accepted row. Without that row, with another name or number, or as a draft, the finding stands. No waived
    value is written in this file, in rea/spec.yaml or in the pipeline.
+   A part near the board edge needs a row with its own name, which is measured by the body at its largest.
+   Two bodies at their largest size need the row of that pair. As drawn they keep the pipeline's own allowance, and no row answers that.
    C12 at VCC_PG has no via. Its row is about the impedance of the ball U1.D7 (vcc_pg.peak_mohm), calculated anew from the board: pdn.py.
 2. Wrong results, each with a measurement of its own:
    - a capacitor judged by the wrong load: decap_loads.py
@@ -26,10 +28,11 @@ import math
 from pathlib import Path
 import re
 
-from shapely import LineString, STRtree
+from shapely import LineString, STRtree, box
+from shapely.affinity import rotate, translate
 import yaml
 
-from rea_hardware import decap, hispeed, routing, routing_metrics, sexpr
+from rea_hardware import decap, hispeed, kicad, routing, routing_metrics, sexpr
 from rea_hardware.spec import HighSpeedGroup
 
 if __package__:
@@ -43,7 +46,7 @@ else:
     import pdn
 
 ROOT = Path(__file__).resolve().parents[2]
-GATES = {"board.high_speed", "board.ddr", "board.decoupling", "board.route_quality", "sourcing.bom"}
+GATES = {"board.high_speed", "board.ddr", "board.decoupling", "board.route_quality", "board.edge_clearance", "sourcing.bom"}
 SECTION = {"[high_speed] ": "board.high_speed", "[ddr] ": "board.ddr", "[decoupling] ": "board.decoupling", "[spacing] ": "spacing", "[vendor] ": "vendor"}
 DATA, CA = "ddr.data_via_diff", "ddr.ca_via_diff"
 # (gate, message with the measured value, name of the limit). The last digit of a printed value counts against it: 10.00 mm may be 10.004
@@ -60,6 +63,13 @@ LIMITS = [
 
 def rounded_up(text):
     return float(text) + (.5 * 10 ** -len(text.partition(".")[2]) if "." in text else 0)
+
+
+def body_to_edge(outline, at, rot, size):
+    """mm from a body of this size, centred on its footprint, to the board outline. 0 when it reaches over it."""
+    w, h = size
+    body = translate(rotate(box(-w / 2, -h / 2, w / 2, h / 2), -rot, origin=(0, 0)), *at)
+    return body.distance(outline.boundary) if outline.covers(body) else 0.
 
 
 class Answers:
@@ -141,11 +151,41 @@ class Answers:
         return {net: gap for net, gap in out.items() if net not in vref}
 
     @cached_property
+    def main_layer(self):
+        """Share of the DDR command tracks on their main layer, in percent and at the low end of the pipeline's rounding to 0.1."""
+        spec = yaml.safe_load((self.root / "rea/spec.yaml").read_text())["electrical"]["high_speed"]
+        groups = [HighSpeedGroup.model_validate(g) for g in spec if g["name"] == "DDR_CA"]
+        return 100 * (routing.quality(self.board, groups)["groups"]["DDR_CA"]["main_layer_share"] - .0005)
+
+    @cached_property
     def returns(self):
         """Largest distance from a via of a DDR net to the nearest GND via."""
         ground = [(v.x, v.y) for v in self.board.vias if v.net == "GND"]
         vias = [(v.x, v.y) for v in self.board.vias if v.net and hispeed.bare(v.net).startswith("DDR_")]
         return max((min((math.dist(v, g) for g in ground), default=math.inf) for v in vias), default=math.inf)
+
+    @cached_property
+    def edge(self):
+        """{part: mm from its body at the maker's largest size to the board edge}, for parts whose code is the one of the declared body."""
+        declared = json.loads((self.root / "rea/critical.json").read_text())["bodies"]
+        code = assembly.codes(self.pcb)
+        return {f.ref: body_to_edge(self.board.outline, (f.x, f.y), f.rot, b.get("max_size_mm") or b["size_mm"])
+                for f in kicad.load_board(self.pcb).footprints if (b := declared.get(f.ref)) and code[f.ref] == b["lcsc"]}
+
+    def near_edge(self, message):
+        """The pipeline measures courtyard or lands, on purpose. Every part that it names needs a row with its own name, and only that row is
+        measured by the body. A body beyond the limit is no answer: the joint is what cracks."""
+        m = re.fullmatch(r"(\d+) parts within ([\d.]+) mm of the board edge: (.*)", message)
+        refs = re.findall(r"(\w+) [\d.]+ mm(?:, |$)", m[3]) if m else []
+        if not refs or len(refs) != int(m[1]) or not set(refs) <= self.edge.keys():
+            return None
+        said = [f"body of {r} {self.edge[r]:.3f} mm, the gate measures its courtyard" for r in refs]
+        for i, ref in enumerate(refs):
+            mm, name = self.edge[ref], f"board_edge.{ref}.body_mm"
+            if mm < self.waived.get(name, math.inf):
+                return False, "; ".join(said)
+            said[i] = f"docs/WAIVERS.md accepts {name} {self.waived[name]:g}, measured {mm:.4g}"
+        return True, "; ".join(said)
 
     def __call__(self, gate, where, message):
         strict = gate == "board.critical"
@@ -177,8 +217,16 @@ class Answers:
         if gate == "vendor" and message.startswith("H616 DDR 2W single / 4W pair edge spacing screen flags"):
             kind = command_space.kind(where)        # a name that nobody listed has no row
             return kind and where in self.gaps and allowed(f"h616.{kind}_gap_widths", self.gaps[where], lambda v, least: v >= least)
+        if gate == "board.route_quality" and where == "DDR_CA" and re.match(r"only \d+% of the group's copper is on its main layer ", message):
+            return allowed("route_quality.DDR_CA.main_layer", self.main_layer, lambda v, least: v >= least)
+        if gate == "board.ddr" and (m := re.match(r"(\d+) holes in the DDR reference planes join three or more via antipads: ", message)):
+            holes = re.findall(r"['\"]([\d.]+) mm on \S+ at \(", message)       # the gate names four at most: with more, one is not seen
+            return len(holes) == int(m[1]) > 0 and allowed("critical.ddr_plane_hole_mm", max(map(rounded_up, holes)), lambda v, most: v <= most)
         if gate == "board.ddr" and re.match(r"\d+ DDR signal vias have no GND via within", message):
             return allowed("ddr.return_via_mm", self.returns, lambda v, most: v <= most)
+        # Bodies as drawn have another message, "Body gap ...", which no row answers. The gap has six decimals here
+        if gate == "board.critical" and (m := re.fullmatch(r"\[heuristic\] Centered bodies with [\w, ]+ at maximum size give gap ([\d.]+) mm below design allowance [\d.]+ mm", message)):
+            return allowed(f"body_gap.{where}.max_size_mm", float(m[1]), lambda v, least: v >= least)
         return None
 
     def vref(self, place):
@@ -199,6 +247,8 @@ class Answers:
         return None
 
     def wrong(self, gate, message, strict):
+        if gate == "board.edge_clearance":
+            return self.near_edge(message)
         if gate == "board.decoupling":
             return self.loads.answer(message, decap.LIMIT_MM if strict else math.inf)
         if gate == "board.route_quality":

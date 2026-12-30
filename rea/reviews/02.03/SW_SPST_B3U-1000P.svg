@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1130 640" font-family="DejaVu Sans, Arial, sans-serif" font-size="12">
+<rect width="1130" height="640" fill="#fff"/>
+<text x="16" y="26" font-size="17" font-weight="bold">SW_SPST_B3U-1000P</text>
+<text x="16" y="46" fill="#444">SW1-2   2 on the board</text>
+<rect x="165.58" y="184.65" width="348.84" height="290.7" fill="none" stroke="#000" stroke-width="1.2"/>
+<polygon points="90.0,231.16 194.65,231.16 194.65,428.84 90.0,428.84" fill="#d62728" fill-opacity=".38"/>
+<polygon points="485.35,231.16 590.0,231.16 590.0,428.84 485.35,428.84" fill="#d62728" fill-opacity=".38"/>
+<rect x="95.81" y="231.16" width="93.02" height="197.67" fill="none" stroke="#1f4fd6" stroke-width="1.3"/>
+<rect x="491.16" y="231.16" width="93.02" height="197.67" fill="none" stroke="#1f4fd6" stroke-width="1.3"/>
+<circle cx="142.33" cy="330.0" r="9" fill="none" stroke="#0a7d28" stroke-width="2.5"/>
+<text x="142.33" y="334.2" font-size="12" text-anchor="middle">1</text>
+<text x="537.67" y="334.2" font-size="12" text-anchor="middle">2</text>
+<path d="M142.33 160.65H537.67M142.33 155.65v10M537.67 155.65v10" stroke="#333" fill="none"/>
+<text x="340.0" y="154.7" text-anchor="middle">3.400 (maker 3.400) centres</text>
+<path d="M90.0 499.35H590.0M90.0 494.35v10M590.0 494.35v10" stroke="#333" fill="none"/>
+<text x="340.0" y="515.4" text-anchor="middle">4.300 (maker 4.200) over all</text>
+<path d="M614.0 231.16V428.84M609.0 231.16h10M609.0 428.84h10" stroke="#333" fill="none"/>
+<text x="629.0" y="330.0" text-anchor="middle" transform="rotate(-90 629.0 330.0)">1.700 (maker 1.700) over all</text>
+<rect x="680" y="67" width="22" height="14" fill="#d62728" fill-opacity=".38"/>
+<text x="710" y="78">our copper (board file)</text>
+<rect x="680" y="87" width="22" height="14" fill="none" stroke="#1f4fd6" stroke-width="1.3"/>
+<text x="710" y="98">maker&#x27;s land</text>
+<rect x="680" y="107" width="22" height="14" fill="none" stroke="#000"/>
+<text x="710" y="118">body 3.00 x 2.50</text>
+<rect x="680" y="127" width="22" height="14" fill="none" stroke="#0a7d28" stroke-width="2.5" rx="7"/>
+<text x="710" y="138">pin 1</text>
+<text x="680" y="166" font-weight="bold">Source: Omron B3U p A-241</text>
+<text x="680" y="185">Pad 1: ours 0.900 x 1.700, theirs 0.800 x 1.700</text>
+<text x="680" y="204" font-weight="bold">largest edge difference 0.050; centres within 0.000 mm</text>
+<text x="680" y="223">Mask opening past the land: +0.000</text>
+<text x="680" y="242">Paste, share of the land: 100 % (pad 1 2)</text>
+<text x="680" y="261">Maker&#x27;s tolerance: +/-0.10 on the layout</text>
+<text x="680" y="280">Stack, all tolerances added / as IPC adds them: toe</text>
+<text x="680" y="296">-0.025 / +0.042, heel +0.075 / +0.142, side -0.025 /</text>
+<text x="680" y="312">+0.042</text>
+<text x="680" y="331">Stack against IPC: no published least</text>
+<text x="680" y="350" font-weight="bold">Result: fits</text>
+</svg>

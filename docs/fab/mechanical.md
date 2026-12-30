@@ -8,7 +8,7 @@ For information: a standard Raspberry Pi Zero case does not fit, on either layou
 The HDMI opening is 5.10 mm off, the USB openings are made for micro USB, and
 both layouts have parts on the back, where the Pi Zero has none. The rows named Case give the numbers.
 
-**For the PCB remark field of the order:** Route all four board edges, no V-cut: copper is 0.3 mm from the edge. USB-C, HDMI and FPC J1 overhang 1.4 mm: slot the rails there. Use mouse-bite tabs away from the connectors.
+**For the PCB remark field of the order:** Route all four board edges, no V-cut: copper is 0.3 mm from edge. USB-C, HDMI and FPC J1 overhang 1.4 mm: slot rails there. Use mouse-bite tabs away from connectors and antenna. Keep mask 1:1.
 
 ## tau-zero-rpi-clone
 

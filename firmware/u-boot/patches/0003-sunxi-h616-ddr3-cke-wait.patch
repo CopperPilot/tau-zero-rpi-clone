@@ -1,0 +1,29 @@
+sunxi: H616 DDR3: wait 500 us between RESET and CKE
+
+JEDEC (JESD79-3, power-up sequence) wants CKE low for at least 500 us after RESET goes high. The controller makes this wait by itself, from
+init[0] bits 0 to 11, "cycles to wait after reset before driving CKE high, in 1024s of cycles" (dram_sun9i.h). The H616 DDR3 set-up of U-Boot
+clears only bits 30 and 31 of init[0] and leaves the count at whatever the chip has after its own reset. That value is not published for the H616.
+Controllers of the same design start with 0x4e = 78: 78 * 1024 clocks are 0.33 ms at 240 MHz (half the DRAM clock), and 0.17 ms if DRAM clocks are counted.
+No delay of the driver covers it: udelay(1000) comes before the controller starts the sequence, udelay(200) after it has ended.
+
+This patch writes the count with the formula of dram_sun9i.c for the A80 (DDR3, "500us"): 500 us in DRAM clocks. At 480 MHz it is 235. The H616 timings of
+U-Boot count in half the DRAM clock; if this register does so too, the wait is 1.0 ms. Longer is allowed, JEDEC gives no maximum.
+The other DRAM types of the H616 write this field as well: 0x112 for LPDDR3, 0x3f0 for LPDDR4. So does the A523 with DDR3, 0x156.
+Bits 16 to 25, the wait after CKE, get 2, the start value of the same design: at least 4 us, where the DRAM wants 0.27 us (tXPR).
+
+Origin: written for Tau Zero against U-Boot v2026.10, not sent upstream. Calculated, never run on hardware.
+Licence: GPL-2.0+, as the file it changes.
+---
+--- a/arch/arm/mach-sunxi/dram_timings/h616_ddr3_1333.c
++++ b/arch/arm/mach-sunxi/dram_timings/h616_ddr3_1333.c
+@@ -96,7 +96,9 @@ void mctl_set_timing_params(const struct dram_para *para)
+ 	writel(0xA100002, &mctl_ctl->dramtmg[13]);
+ 	writel(txsr, &mctl_ctl->dramtmg[14]);
+ 
+-	clrbits_le32(&mctl_ctl->init[0], 3 << 30);
++	/* JEDEC: CKE stays low for 500 us after RESET. As in dram_sun9i.c */
++	writel(0x20000 | DIV_ROUND_UP(500 * CONFIG_DRAM_CLK, 1024),
++	       &mctl_ctl->init[0]);
+ 	writel(0x420000, &mctl_ctl->init[1]);
+ 	writel(5, &mctl_ctl->init[2]);
+ 	writel(init3, &mctl_ctl->init[3]);

@@ -30,6 +30,10 @@ layout; take the test-pad positions from the released board.
   (built by `build.sh`; USB access to device `1f3a:efe8` needs a udev rule or root once).
 - Do **not** insert the SD card for step 1.
 
+**Do not short VBUS to GND at TYPEC1 while it has power**, with a probe or a breakout either. The input of U6 may fall by at most 10 V/us (TI, TPS25947 Rev. C p7), and by our estimate a dead short there makes about 25 V/us. If it happened, check U6 before you go on.
+
+**Connect the cable at TYPEC1 first, then switch the supply on**, or use a USB-C charger with a C-to-C cable. A cable from a live USB-A charger rings when it is plugged in, and the input may fall too fast. Only step 11.30 does it on purpose.
+
 Do not use a surge generator or a supply that can overshoot: the clamp ED2 at TYPEC1 is rated for ESD and for a surge of 1 A (8/20 us), no more.
 
 **The board is 1.0 mm thick and bends easily.** Bending can crack the joints under U1 and UD1, and a cracked joint looks like a firmware or DRAM fault.
@@ -59,7 +63,7 @@ stop (remove power) at the first "stop" condition.
 | 5 | +3V3 (SY8089 buck U3) | **TP3**; L2.2 (B, 164.8, 95.2) | 3.32 V nominal, 3.24 to 3.40 V (R40 45.3k, R41 10k, 0.6 V +/-2 % reference, 60 K, bias current) | above 3.45 V |
 | 6 | +1V8 (ALDO1) | **TP5**; CP2.1 (B, 130.4, 100.5) | 1.8 V +/-3 % | above 1.9 V |
 | 6a | +1V8_AVCC (LDO U10, from +5V, enabled by +1V8) | C57.1 or C56.1, no test point | 1.782 to 1.818 V, about 1 ms after +1V8. Scope it with +1V8, +0V9_VDD_SYS (TP8) and AP_RESET_N (step 10): it must be up before VDD_SYS starts and at least 8 ms before reset ends | above 1.836 V, or under 1.764 V with +5V and +1V8 present |
-| 6b | +1V8 and +1V8_AVCC with +5V on and the PMIC off (before it starts, or after a power-off if +3V3_VCC_IO is then at 0 V). First without, then with a running HDMI display | TP5; C57.1 or C56.1 | +1V8 under 0.1 V (R56 10k against the pull-up in U10), AVCC 0 V | +1V8 above 0.4 V, or any voltage on AVCC. With the display only: note both values, the display feeds +1V8 through U1 |
+| 6b | +1V8 and +1V8_AVCC with +5V on and the PMIC off (before it starts, or after a power-off if +3V3_VCC_IO is then at 0 V). First without, then with a running HDMI display | TP5; C57.1 or C56.1 | Without a display +1V8 under 100 mV (R56 10k against the pull-up in U10). In every case the limits of 11.19: +1V8 at most 400 mV, AVCC at most 100 mV | Over a limit of 11.19. With a display note both values, it feeds +1V8 through U1 |
 | 7 | +0V9_VDD_SYS (DCDC1) | **TP8**; CP4.1 (B, 129.4, 98.2) | about 0.9 V (OTP; SPL does not set DCDC1 on AXP313, a build warning says so) | above 1.0 V |
 | 8 | +0V9_VDD_CPU (DCDC2) | **TP7**; LP2.2 (F, 126.9, 98.2) | OTP default, about 0.9 V | above 1.1 V |
 | 9 | DDR_VREF | **TP9**; CD14.1 (B, 158.0, 106.4) | half of +1V35 (RD2/RD3 1k/1k divider): 0.5 x step-3 value | not equal to half of step 3 within 3 % |
@@ -168,19 +172,20 @@ last column says.
 
 | Trial | Build | Setting | When |
 |---|---|---|---|
-| 1 | `./build.sh` (`DRAM=480-cl8`, the recorded image) | 480 MHz, CL8/CWL6, patch 0002 | First board, first start. This is the setting the board is designed for |
-| 2 | `CONFIG_DRAM_CLK=504` in `u-boot/configs/tau-zero_defconfig`, then `./build.sh` | 504 MHz, CL8/CWL6, patch 0002 | To find a fault: if trial 1 does not start or has errors. It is inside the DRAM data sheet and uses the PHY setting of the other H616 boards, see "Not known" below |
-| 3 | `DRAM=648-cl9 ./build.sh` | 648 MHz, CL9/CWL7 (`TPR2=0x100`, a boot0 setting) | (a) To see the margin: only after trial 1 has **passed the memory test below**. (b) To find a fault: if trials 1 and 2 do not start |
-| 4 | `DRAM=648-cl13 SKIP_PIN_CHECK=1 ./build.sh` | 648 MHz, CL13/CWL9 (the U-Boot default, image of 28 December) | Only if 1 to 3 all fail to start, to find the fault. **The DRAM data sheet does not allow this pair at 648 MHz**, so both checks refuse the image. Never ship it |
+| 1 | `./build.sh` (`DRAM=480-cl8`, the recorded image) | 480 MHz, CL8/CWL6, patch 0002, command drive `CA_DRI` 0x0e0e | First board, first start. This is the setting the board is designed for |
+| 2 | `DRAM=480-ca1c12 ./build.sh` | As trial 1, but command drive `CA_DRI` 0x1c12, stronger (image before 30 December) | If trial 1 does not train (SPL prints "This DRAM setup is currently not supported", resets or hangs) or has errors. Only this one value changes |
+| 3 | `DRAM=504-cl8 ./build.sh` | 504 MHz, CL8/CWL6, patch 0002 | To find a fault: if trials 1 and 2 do not start or have errors. It is inside the DRAM data sheet and uses the PHY setting of the other H616 boards, see "Not known" below |
+| 4 | `DRAM=648-cl9 ./build.sh` | 648 MHz, CL9/CWL7 (`TPR2=0x100`, a boot0 setting) | (a) To see the margin: only after trial 1 has **passed the memory test below**. (b) To find a fault: if trials 1 to 3 do not start |
+| 5 | `DRAM=648-cl13 SKIP_PIN_CHECK=1 ./build.sh` | 648 MHz, CL13/CWL9 (the U-Boot default, image of 28 December) | Only if 1 to 4 all fail to start, to find the fault. **The DRAM data sheet does not allow this pair at 648 MHz**, so both checks refuse the image. Never ship it |
 
 - Why 480 MHz: designed for 480 MHz; calculated, assuming slow output edges of the H616, which are unpublished.
-- CL9/CWL7 is allowed only above 533 and up to 667 MHz (Samsung K4B4G1646E Rev 1.1 p47), so 600, 624 and 648 MHz are the clocks for trial 3. At 648 MHz tAA is 13.89 ns: under 13.91 ns, so it uses the
+- CL9/CWL7 is allowed only above 533 and up to 667 MHz (Samsung K4B4G1646E Rev 1.1 p47), so 600, 624 and 648 MHz are the clocks for trial 4. At 648 MHz tAA is 13.89 ns: under 13.91 ns, so it uses the
   down binning to 13.125 ns, which the sheet names for DDR3L-1333 (p4 note 3). With 600 MHz (15.0 ns) it does not.
 - Not known at 480 MHz: at 500 MHz and below the driver sets the H616 PHY differently (0x4800144 bit 7 on, 0x480014c = 0x20). No H616 board in U-Boot runs that slowly. 504 MHz is the
-  lowest step without it. If trial 1 fails and trial 2 passes, this is the first suspect. 504 MHz costs about 50 ps of each bit, 25 ps on either side.
+  lowest step without it. If trials 1 and 2 fail and trial 3 passes, this is the first suspect. 504 MHz costs about 50 ps of each bit, 25 ps on either side.
 - **Memory test that decides:** `mtest` of step 1, then `memtester 400M 20` under all loads with **0 errors**, twice: once **cold** (board off for 1 h at room temperature, started within 1 min) and once **warm** (after
   30 min under all loads; write down `/sys/class/thermal/thermal_zone*/temp` and the case of UD1, which must stay under 95 C). Room at 20 to 30 C. On at least two boards. Our choice, no document gives a length.
-- **Only after that pass may the clock go up**: 600 MHz (`DRAM=648-cl9` with `CONFIG_DRAM_CLK=600`), the same test, then 648 MHz, the same test. One failed bit ends it: back to the last clock that passed. A pass at room temperature says nothing
+- **Only after that pass may the clock go up**: 600 MHz (`DRAM=648-cl9` with `CONFIG_DRAM_CLK=600`), the same test, then 648 MHz, the same test. One failed bit ends it (any value over 0): back to the last clock that passed. A pass at room temperature says nothing
   about 40 C air: the released setting stays 480 MHz until the owner decides.
 - Each start prints `DRAM: 512 MiB`; `tests/check_built_limits.py` shows clock, CL and CWL of an image. `md.l 0x47fb0dc 2` and `md.l 0x4800014 1` in U-Boot show them on the board: 19400004 00080000 and 00000008.
 
@@ -192,7 +197,7 @@ last column says.
 2. Stress from FEL, no OS needed (DRAM is initialised by the SPL only): 
    `sunxi-fel spl out/u-boot-sunxi-with-spl.bin`, then loop: `head -c 67108864 /dev/urandom > p; sunxi-fel write 0x40000000 p;
    sunxi-fel read 0x40000000 67108864 q; cmp p q` for offsets 0x40000000 + n x 64 MiB up to 0x5fffffff.
-3. In Linux: `memtester 400M 5`, plus a CPU+USB load while watching the +1V35 rail with the scope.
+3. In Linux, a short look first: `memtester 400M 5`, plus a CPU+USB load while watching the +1V35 rail with the scope. It does not replace the test above that decides.
 4. Training. `CONFIG_DRAM_SUNXI_TPR10=0xf83438` makes SPL run all four steps at every boot. Bits, from
    `arch/arm/include/asm/arch-sunxi/dram_sun50i_h616.h`:
 
@@ -211,9 +216,16 @@ last column says.
    combination, SPL prints `DRAM:This DRAM setup is currently not supported.` and resets or hangs. Address and command delays are not trained by any setting.
    Tuning knobs, in this order (source `arch/arm/mach-sunxi/dram_sun50i_h616.c`):
    - `CONFIG_DRAM_CLK` between 408 and 528 (multiples of 24 MHz) with CL8/CWL6 separates timing from signal integrity. Under 401 and over 533 MHz the option is not available: other latencies are needed there.
-   - ODT and drive: `DX_ODT` 0x03030303, `DX_DRI` 0x0e0e0e0e and `CA_DRI` 0x1c12 are still the Chameleon's. The alternative is the
-     Orange Pi Zero 2 / Kononenko set, `DX_ODT` 0x08080808 and `CA_DRI` 0x0e0e. Our DDR copper is copied from the Kononenko
-     board, so try that set early if training fails or memtester reports errors.
+   - Command drive `CA_DRI`: **0x0e0e since 30 December**, 0x1c12 before (trial 2). In U-Boot v2026.10 the H616 and H618 boards with DDR3 have:
+     0x0e0e `orangepi_zero2` (H616, 720 MHz), also what the Kononenko board runs, from whose DDR copper ours started; 0x1c12 `x96_mate` (H616, 720 MHz) and `yuzukihd-chameleon`
+     (H618, 648 MHz); 0x1f12 `transpeed-8k618-t` (H618, 648 MHz) and `x96q` (H313, 600 MHz). So both are in use.
+     `mctl_phy_configure_odt()` writes the low byte to PHY 0x340 and 0x344 and the high byte to 0x348 and 0x34c. Allwinner publishes neither the ohms nor which lines each byte drives.
+     A higher code is assumed to be a stronger driver: 0x0e about 34 Ohm, 0x12 about 27 and 0x1c about 17 if each step is 480 Ohm, 34, 48 and 24 with the table of a Rockchip PHY. If one byte drives commands and the other the clock, as in the similar
+     Rockchip PHY (`sdram_rv1126.c`), 0x1c12 drives only one group that hard. In our calculation 17 Ohm with edges of 114 ps leaves no eye on the commands, 31 Ohm does
+     ([TABLES.md](../docs/fab/electrical/TABLES.md) section 9). Commands are not trained, so the weaker setting comes first.
+   - ODT and data drive: `DX_ODT` 0x03030303 and `DX_DRI` 0x0e0e0e0e are the Chameleon's. `DX_DRI` is the same on the Orange Pi Zero 2 and the Kononenko board, `DX_ODT` there is
+     0x08080808, a lower resistance. Next to try after the table above if reads fail.
+     **No DDR3 board in U-Boot has our pair** of `DX_ODT` 0x03030303 and `CA_DRI` 0x0e0e: `orangepi_zero2` has 0x08080808 with it. Each value is in use, the set is not proven.
    - `TPR6` 0x33808080 (same value in both references).
    - Rail: 1360 mV or 1500 mV (DCDC3).
 5. Settings in this build: DDR3 mode (`SUNXI_DRAM_H616_DDR3_1333`), 480 MHz = DDR3-960 with CL8/CWL6 (`SUNXI_DRAM_H616_DDR3_CL8`, our patch), PHY address map 0 (H616/H618), single rank, x16, A15 not connected on the DRAM (M7 is NC on the
@@ -223,6 +235,8 @@ last column says.
 Refresh: U-Boot is patched (`u-boot/patches`) to refresh every 3.9 us instead of 7.8 us, because DDR3L needs that from 85 to 95 C case temperature
 and nothing holds the case under 85 C. Refresh then takes 9.1 % of the time instead of 4.5 % (calculated), so a bandwidth test reads up to about 5 % lower.
 Refresh is also on while the DRAM is trained, so it runs twice as often there: no effect expected, untested.
+
+CKE wait: a third patch (`u-boot/patches/0003`) makes the controller keep CKE low for 500 us after RESET, as JEDEC asks. U-Boot leaves this count at a value that is not published for the H616. Calculated, never run.
 
 ## 6. Wi-Fi and Bluetooth (AP6212)
 
@@ -354,7 +368,7 @@ TABLES section 8 row 2. TABLES section 8 row 19. The first power-up can cost thi
 - **Pass, voltages:** TP6 **0.80 to 1.45 V**, TP8 **0.81 to 0.99 V**, TP7 **0.81 to 1.10 V**, TP5 and TP4 as in section 1.
 - **Pass, order:** VDD_SYS starts at least **8 ms** after +1V8 has reached 1.62 V. +1V35 does not reach 90 % before +1V8 has reached 1.62 V (at least **0 ms**).
 - **Stop:** TP6 over **1.45 V**, TP7 over 1.10 V, TP8 over 1.0 V. TP6 over 1.575 V: do not power the other boards.
-- **DDR3L supply and RESET (JESD79-3, TABLES.md 2a):** with SPL on the SD card, one capture from plug-in on, TP6 and RD6.1 (DDR_RST_N). TP6 goes from 0.3 V to 1.283 V in at most **200 ms**, the wait at 0.9 V included. RD6.1 stays low for at least **200 us** after that. Outside: write the capture down, no order of more boards, the owner decides with the result of 11.14.
+- **DDR3L supply and RESET:** the capture of step 11.24, part 1, fits here, with the same probes. Its limits and what follows from them stand there.
 - **Pass, VCC_IO and +1V8 (VCC_PLL):** in **20 of 20** plug-ins U-Boot answers `version`; the starts are at most **64 ms** apart, either one first; and neither rail is over **0.40 V** before its own start.
 - **Stop, VCC_IO and +1V8:** rails that come up without a boot (no rails at all: 11.18), or a rail over 0.40 V before its start: current flows through U1 from the rail that is up. Over 64 ms: the PMIC does not do what its sheet says. In each case write the captures down, no order of more boards, the owner decides.
 - **Source:** H p35 (operating ranges), H p55 figure 5-42 (T1 at least 8 ms is "recommended", T4 at least 0), D p10, `docs/fab/electrical/DCDC3.md`.
@@ -502,17 +516,20 @@ For the drafts B1a, B1b and V1 to V4 in `docs/fab/COMMON_ROWS.md`, if they are a
 
 TABLES section 6a. RW1 to RW5 are gone, the pull-ups inside U1 hold CMD (PG1) and D0 to D3 (PG2 to PG5). Lines at UW1: 16 CMD, 18 D0, 19 D1, 14 D2, 15 D3, 17 CLK.
 - **Instrument:** oscilloscope with at least 500 MHz and an active probe of at most 1 pF, ground spring, on the lands of UW1. Multimeter, 10.0 kOhm 1 % resistor. For part 3 a distribution with `iperf3` and a second computer on the same network.
-- **Method:** three parts.
+- **Method:** four parts.
   1. Pull-ups, at the U-Boot prompt, radio off: `md.l 0x300b0f4 1`. Then `mw.l 0x300b0d8 0` makes PG0 to PG7 inputs. On each of the five lines hold the 10.0k from the line to GND and read V; the pull-up is 10.0 kOhm x (+3V3 / V - 1). Then for each line n = 1 to 5: `gpio clear PGn`, then `mw.l 0x300b0d8 0`, and catch the rise. Do not use `gpio input`: it switches the pull-up off. Reset the board afterwards.
   2. Start: trigger on the rise of WL_REG_ON (R15.1), watch D2 from 10 ms before to 200 ms after.
   3. Traffic, under Linux: `cat /sys/kernel/debug/mmc1/ios` must show 50 MHz, 4 bits and high speed. `iperf3` for 10 min in each direction, then `dmesg`. Meanwhile look at CLK, CMD and D0 to D3, at the radio for data that U1 sends.
+  4. Overshoot of the clock, during part 3: oscilloscope **and** probe of at least 1 GHz, probe at most 1 pF, ground wire at most 5 mm to the nearest GND land of UW1. CLK at UW1.17 and +3V3 at UW1.9 at the same time, highest and lowest value held for 10 min.
 - **Pass 1:** the register ends in 0x554 or 0x555. Each pull-up **12 to 18 kOhm**. Idle level at least **2.31 V**. Rise from 10 to 90 % at most **1.6 us**.
 - **Pass 2:** D2 at least **2.31 V** when WL_REG_ON rises, and never low until the first command.
 - **Pass 3:** high at least **2.31 V**, low at most **0.66 V**, clock edges at most **3 ns**, data stable **6 ns** before and **2 ns** after the rising clock edge. `dmesg` has **0 errors** on mmc1: no `data error, sending stop command`, no `sdio error`, no `CMD53 ... failed`, no timeout.
+- **Pass 4:** UW1.17 at most **0.50 V** above +3V3 and at least **-0.50 V**; clock high (over 0.7 of +3V3) and low (under 0.2) at least **7 ns** each.
+- **Stop, part 4:** over 0.50 V or under -0.50 V. That is outside the absolute maximum rating of the radio: switch Wi-Fi off. **First remedy: R33 from 33 to 47 Ohm**, C273279 (Yageo RC0201FR-0747RL), same 0201 land, then parts 3 and 4 again. By calculation 47 Ohm keeps the 0.5 V for a driver in U1 from 15 Ohm up, 33 Ohm from 25 Ohm up; Allwinner publishes neither the driver nor its edge. 47 Ohm makes the clock low time up to 0.16 ns shorter, so look at the 7 ns again. A lower `max-frequency` does not lower the overshoot. Second remedy, only if 47 Ohm is not enough: `drive-strength` of `mmc1_pins` from 30 to 20, then 10. No order of more boards before the owner has decided.
 - **Finding, not a bad part:** a pull-up that reads 18 to 20 kOhm. 10 uA of leakage, which H p36 allows, makes a good 18 kOhm read 19.6 kOhm. Write it down.
 - **Finding, not a failure:** idle under 3.0 V, or a rise over 1.0 us: more leakage or more capacitance than calculated.
 - **Stop:** a pull-up outside 10 to 100 kOhm, D2 low at the start, or any error in `dmesg`. Set `max-frequency = <25000000>` in &mmc1 and repeat: if that is clean, the finding for the owner is a slower Wi-Fi, no pass. No order of more boards before.
-- **Source:** C p54 (10 to 100 kOhm), C p57 (D2), C p82 (edges, setup, hold; 0.7 and 0.2 of VDDIO at 3.3 V; at most 40 pF per line, which with 18 kOhm gives the 1.6 us), H p36 (12 to 18 kOhm, 0.7 of VCC_IO). The driver reports a CRC error only as `data error` or as error -110, so all errors count. The 10 minutes are our choice.
+- **Source:** C p54 (10 to 100 kOhm), C p57 (D2), C p82 (edges, setup, hold; 0.7 and 0.2 of VDDIO at 3.3 V; at most 40 pF per line, which with 18 kOhm gives the 1.6 us), H p36 (12 to 18 kOhm, 0.7 of VCC_IO). Part 4: C p60 (VDDIO + 0.5 V, -0.5 V, at most 25 % of the time; we take no time at all), C p82 (7 ns). Its 1 GHz and 5 mm are our choice. The driver reports a CRC error only as `data error` or as error -110, so all errors count. The 10 minutes are our choice.
 
 ### 11.17 Rails after `poweroff`
 
@@ -536,6 +553,129 @@ TABLES section 8 row 22. Boards with the same circuit start by themselves, but t
 - **After a fail:** R9.19 stays open. If the touch works, the board is usable: README then says "touch TP13 to GND for about 1 s at each plug-in" in place of "expected". Try a second board, as the setting belongs to the lot. The owner decides before more boards are ordered.
 - **Stop:** the touch does not start it either. Then this is not the start source: pull the plug and check +5V at U2, the solder of U2 and a short on each rail (section 1).
 - **Source:** X p15, p16, p20, TABLES.md 2a. 20 plug-ins and the 10 s are our choice, as in 11.2.
+
+### 11.19 AVCC while the PMIC is off
+
+TABLES section 2a, row "AVCC off while the PMIC is off". TABLES section 8 row 23. The owner accepts that a bad result could cost this board (30 Dec). A running display can push current through U1 into +1V8. Above 0.4 V there, U10 may switch AVCC on while the other rails of U1 are off.
+- **Instrument:** two multimeters or an oscilloscope, on TP5 (+1V8) and C57.1 (+1V8_AVCC). HDMI cable and a display that shows a picture from another source, better two of different makers.
+- **Method:** after 11.17. `poweroff`, plug stays in, VCC_IO (TP4) at 0 V. Read both 10 s later: first with nothing on HDMI, then with each display plugged in and running, 1 minute each.
+- **Pass:** AVCC (C57.1) at most **100 mV** and +1V8 (TP5) at most **400 mV** in every case.
+- **Stop:** over either limit. Pull the HDMI cable at once. README then says "pull the HDMI cable before `poweroff`, and the plug after it", and no more boards are ordered before the owner has decided: the cure is a change of the schematic.
+- **Source:** 400 mV: V p6, up to there U10 is surely off (EN at most 0.4 V). H p55 has AVCC in the first group. **100 mV on AVCC is our own choice, no source gives a number:** far above the error of a multimeter, far under the 1.764 V at which AVCC counts as on. 10 s and 1 minute are our choice too.
+
+### 11.20 Rise of +3V3 at the radio
+
+The radio wants VBAT and VDDIO to rise in 40 us or more. The sheet of U3 gives 1.2 ms, but only as a typical value.
+- **Instrument:** oscilloscope, 10x probe with ground spring on TP3 (+3V3), 200 us and 5 ms windows.
+- **Method:** plug-in, 10 s without power between two. 20 times. Measure from 10 to 90 % of the end value.
+- **Pass:** at least **0.040 ms** in 20 of 20, one smooth rise.
+- **Finding, not a failure:** outside 0.3 to 3 ms, which `rea/critical.json` assumes for the supply of Y3. Then calculate `tcxo-rc` again.
+- **Stop:** faster than 0.040 ms. No order of more boards, the owner decides: U3 has no pin that sets the soft start, so the cure is a change of the schematic.
+- **Source:** C p83 ("should not rise faster than 40 us"), B p4 (1.2 ms typical). 20 plug-ins are our choice.
+
+### 11.21 Jitter of the 32.768 kHz clock
+
+The sheet of Y3 gives no jitter. The two sheets of the radio ask for different things, so both are checked.
+- **Instrument:** oscilloscope with at least 1 GHz sampling of 1 s in one record or a time interval analyser, trigger noise under 0.2 ns. Probe of at most 1 pF at UW1.24, ground spring.
+- **Method:** Wi-Fi traffic on. Take the time of each rising edge over 1 s, five times. (a) Largest deviation of one period from the mean. (b) Frequency of each period, less the mean, filtered to 300 Hz to 15 kHz, rms.
+- **Pass:** (a) under **1 %** of the period (10 000 ppm, 305 ns). (b) under 1 Hz, which is 30 ppm or 0.9 ns of one period.
+- **Finding, not a failure:** (a) passes and (b) does not, or the instrument is not good enough for (b). Write both down with the result of section 6.
+- **Stop:** (a) fails. Look at the edge at UW1.24 and at the supply of Y3 first. The cure is another oscillator on the same land.
+- **Source:** C table 4 (under 10 000 ppm), A p15 (under 1 Hz, 300 Hz to 15 kHz). How AMPAK measures it is not published, so (b) is our reading.
+
+### 11.22 USB at high speed
+
+TABLES section 9 calculates 136 to 138 mV at the SoC in the worst case, the USB standard recommends 150 mV. Under 150 mV a receiver may take the signal for silence: the squelch lies between 100 and 150 mV (USB 2.0 table 7-7). The eye at a ball of U1 cannot be measured. So the test is the error count.
+- **Instrument:** a USB 3 stick or SSD that runs at 480 Mbit/s, a 2 m cable and a 0.5 m cable, a breakout for J1, a PC. A file of 10 GB with random content and its SHA-256.
+- **Method:** Linux, all loads. USB1 (TYPEC2) in both plug directions, USB3 (J1 pins 3, 4), USB2 (J1 pins 5, 6): write the file, drop the cache, read it back, compare. USB0 (TYPEC1): the SD card through `ums 0 mmc 0`, the same from the PC. Each with both cables. `lsusb -t` must show 480M, then `dmesg`.
+- **Pass:** 480M on all four ports, equal SHA-256, and **0 errors**: no `reset high-speed`, no `device descriptor read`, no `error -71` and no fall to 12M.
+- **Finding, not a failure:** errors with the 2 m cable alone. Then README names the longest cable that works.
+- **Stop:** errors with the 0.5 m cable. The port is not promised at 480 Mbit/s, no order of more boards, the owner decides.
+- **Source:** USB 2.0 section 7.1.2.2 (template 6, 150 mV, a recommendation). File size, cables and count are our choice; 10 GB show an error rate down to about 1 in 10^11 bits.
+
+### 11.23 Ripple of the SoC supplies
+
+TABLES section 9: the capacitors do not cover the whole maximum of VDD_CPU, VCC_IO, +1V8 and AVCC as one step.
+- **Instrument:** oscilloscope at 20 MHz bandwidth, 10x probe with ground spring or a power-rail probe, at the capacitor of each rail next to U1. DC coupled for the lowest value, AC coupled for the ripple.
+- **Method:** all loads for 10 minutes, then the load step of 11.12 (100 times), highest and lowest value held. Rails: VDD_CPU (C53), VCC_IO, +1V8, +1V8_AVCC (C57), +1V35 (CP15), +3V3 at UW1 with radio and SD card starting. VDD_SYS is 11.12.
+- **Pass:** peak to peak at most **90 mV** on VDD_CPU, **30 mV** on +1V8 and +1V8_AVCC, **125 mV** on VCC_IO, +1V35 and +3V3, and every rail inside its row of section 1 all the time. VDD_CPU 0.81 to 1.10 V, +1V35 1.283 to 1.45 V.
+- **Stop:** over a limit. Lower the CPU clock in the device tree and repeat. A lower clock is no pass, the owner decides.
+- **Source:** G p9 (ripple), H p35 and D p10 (ranges). 10 minutes and 100 steps are our choice.
+
+### 11.24 DDR3L start
+
+TABLES section 2a, row "DDR3L start". TABLES section 8 row 24. The owner accepts that a bad result could cost this board (30 Dec). Part 1 goes with 11.2, part 2 follows section 5, part 3 is step 11.14.
+- **Instrument:** oscilloscope, two channels, 10x probes, 500 ms or more in one record. Serial console.
+- **Method:** three parts.
+  1. Rise. SD card with the image in, not FEL: without a loader the supply waits without end. Trigger on +5V, TP6 (+1V35) and RD6.1 (DDR_RST_N). Take the time from 0.3 V to 1.283 V on TP6, the wait at about 0.9 V included, and the time from there until RD6.1 rises. 10 plug-ins, 10 s without power between them.
+  2. What the controller was told. At the U-Boot prompt `md.l 0x47fb0d0 1`. Bits 0 to 11 are the wait with CKE low after RESET, bits 16 to 25 the wait after CKE, both in units of 1024 clocks. CKE and the clock themselves cannot be probed.
+  3. Memory test as in 11.14.
+- **Pass 1:** the rise takes at most **200 ms** in 10 of 10, and RD6.1 stays low for at least **200 us** after 1.283 V.
+- **Pass 2:** the word is **000200eb**: 0x0eb = 235 units, 0.5 ms counted in DRAM clocks (480 MHz) or 1.0 ms counted in half of them. Which of the two applies is not published, and both meet 0.5 ms. U-Boot patch `0003-sunxi-h616-ddr3-cke-wait.patch` writes it. An image without it leaves a value that nobody publishes: use the image with the patch.
+- **Pass 3:** the memory test has **0 errors**.
+- **Rise over 200 ms, memory test with 0 errors:** the step is not passed, but this board may be used.
+  1. Write down all ten times and keep the captures.
+  2. Make 20 cold starts, 10 s without power between them, each followed by `mtest 0x41000000 0x5c000000 0 1` with 0 errors. Do parts 1 and 3 on a second board.
+  3. Order no more boards until the cure in the firmware was tried: SPL switches DCDC3 off (REG10H bit 2), waits until TP6 is under 0.3 V, sets 1.36 V and switches it on, so that the rise no longer contains the boot ROM. **Nobody has tried it**, and how fast TP6 falls is not published.
+  4. The owner decides with these results.
+- **Stop:** any memory error, whatever the rise is. Or RD6.1 high before TP6 is at 1.283 V. Or a word other than 000200eb with the patched image. No order of more boards.
+- **Source:** JESD79-3 as printed in Winbond W634GU6MB A01 8.2.1 (200 ms, 200 us, 0.5 ms), D p10 (1.283 V), X REG10H. Allwinner documents no register of the controller. The meaning of the word is that of `dram_sun9i.h` in U-Boot. 10 plug-ins, 20 cold starts and the second board are our choice.
+
+### 11.25 HDMI picture
+
+TABLES section 9: 720p60 and 1080p60 are over the eye mask in every case we assumed, but drive, edge and pad capacitance of U1 are not published. No bench instrument of ours sees the eye at 1.485 Gbit/s, so the picture is the test.
+- **Instrument:** two displays of different makers, a passive HDMI cable of 2 m with a mini plug. A camera for the hours without a watcher.
+- **Method:** Linux, a still test picture with grey areas and fine lines, and all loads running. On each display 1920x1080@60 for 1 hour, then 1280x720@60 for 1 hour. Watch the first and last 5 minutes of each hour, film the rest and look through it. `cat /sys/class/drm/card*-HDMI-A-1/modes` must list both modes.
+- **Pass:** both modes on both displays, 4 runs of 1 hour, with **0 errors**: no dark or frozen picture, no "no signal", no loose dots, lines or wrong colours.
+- **Finding, not a failure:** a fault that goes away with another cable of the same length. Repeat the hour with both cables.
+- **Stop:** a fault in either mode on either display. 1080p60 is then not promised. Try 1280x720@60 as the first mode. No order of more boards, the owner decides.
+- **Source:** the modes are those README names. HDMI 1.3a allows one wrong character in 10^9 on each lane, which at 1080p60 may be a dot every few seconds. We ask for none. Displays, cable, 1 hour and 0 errors are our own choice. The test shows that it works with these displays, not the eye.
+
+### 11.26 RESET of the SoC while +1V35 is at its default
+
+TABLES section 2a, row "RESET of the SoC against +1V35". The loader raises +1V35 only after RESET, so this order is by design. H p55 asks for 90 % of the final voltage 8 ms before RESET.
+- **Instrument:** oscilloscope, two channels, 10x probes. Serial console. Multimeter with 1 mA resolution in the 5 V supply.
+- **Method:** the captures of 11.24, part 1: read TP6 (+1V35) at the moment AP_RESET_N (RS1) passes 1.26 V, 20 plug-ins with 10 s without power between them. Then hold the board there for 10 minutes: no SD card, SPI flash blank, so that the boot ROM waits in FEL. Read the input current at the start and at the end.
+- **Pass:** in 20 of 20 plug-ins TP6 is steady at **0.80 to 1.45 V** when RESET rises, and the console shows `DRAM: 512 MiB`. In FEL the input current rises by at most **20 mA** in the 10 minutes.
+- **Stop:** a start that fails, TP6 still climbing when RESET rises, or a current that keeps rising. No order of more boards, the owner decides.
+- **Source:** H p55 (T2), 0.80 to 1.45 V as in 11.2. 1.26 V is 0.7 x 1.8 V. 20 plug-ins, 10 minutes and 20 mA are our own choice. This finds a board that does not start or heats up. It does not prove that the order is harmless in the long run.
+
+### 11.27 Wi-Fi near the board's own copper
+
+AMPAK publishes no keep-out for the AP6212 that we found. Copper or parts too near would show as a weak radio.
+- **Instrument:** an access point for 2.4 GHz, 20 MHz wide, a free channel, `iperf3` on a computer wired to it. A tape measure.
+- **Method:** after 11.9. Board 3 m from the access point with a free view, nothing within 30 cm of the board. `iperf3` for 5 minutes each way, in four positions, a quarter turn apart. First with HDMI off, then with 1920x1080@60 on. Note `iw dev wlan0 link` each time.
+- **Pass:** at least **20 Mbit/s** each way in all four positions, with HDMI off, and at least **-65 dBm** in the best of the four.
+- **Finding, not a failure:** with HDMI on it falls by more than 30 %. README then says so.
+- **Stop:** under a limit with HDMI off, after 11.9 has passed. No range statement and no order of more boards, the owner decides.
+- **Source:** all figures are our own choice. The radio reaches 72.2 Mbit/s on the air at best (one stream, 20 MHz). A pass shows a usable radio, not that AMPAK's unpublished rule is met.
+
+### 11.28 Header beside the radio
+
+DP40 and UW1 are 0.14 mm apart as drawn. With every tolerance at its worst the two bodies could touch (draft B24 in `docs/fab/COMMON_ROWS.md`).
+- **Instrument:** feeler gauges, a magnifier.
+- **Method:** before the first power-up, every board. Look along the gap between the header's plastic and the can of UW1. Measure under the plastic at both ends and in the middle.
+- **Pass:** the plastic does not touch UW1, and it stands at most **0.3 mm** off the board everywhere.
+- **Stop:** contact, or more than 0.3 mm. Do not press the header down. Look at the joints of UW1 with the magnifier. The board may be used if Wi-Fi passes 11.27; for more boards the owner decides.
+- **Source:** both figures are our own choice.
+
+### 11.29 SD card clock at the card
+
+TABLES section 9: with a strong driver in U1 the clock could overshoot the card's supply by up to 1.54 V. Allwinner publishes no driver resistance, so only a measurement tells.
+- **Instrument:** oscilloscope with at least 1 GHz bandwidth, active or solder-in probe of at most 1 pF, ground spring at the shell of TF1. Peak hold.
+- **Method:** Linux, card in high speed mode: `cat /sys/kernel/debug/mmc0/ios` must show 50 MHz. Read the whole card (`dd if=/dev/mmcblk0 of=/dev/null bs=1M`), then write and read back a file of 1 GB. Probe on the pad of TF1.5, 1 minute each. VDD is the average at TF1.4. Repeat with two more cards of other makers.
+- **Pass:** highest value at most VDD + **0.3 V**, lowest at least **-0.3 V**. Clock high and clock low at least **7 ns** each, and 0 errors in the file and in `dmesg`.
+- **Stop:** over a limit. **Remedy: RS4 from 10 to 47 Ohm**, C273279 (Yageo RC0201FR-0747RL), same 0201 land, then the whole step again. Read the clock low time with care: 47 Ohm gives 0.22 V by calculation, but clock low can fall to 6.87 ns at 45 % duty. A slower clock (`max-frequency` of mmc0) gives time, it does not lower the peak. Still over: no order of more boards, the owner decides.
+- **Source:** ATP SLC microSD specification 2.1, PDF p9 and p11; Transcend microSDHC10 Ver 1.2, p3 and p7. Three cards, 1 GB and 1 minute are our choice. Set-up and hold are not measured here: the error count stands for them.
+
+### 11.30 Input voltage when a live cable is plugged in
+
+TABLES section 3: the input of U6 may fall by at most 10 V/us. A cable from a source that is live before contact rings, and with little resistance in the loop it falls faster: 13.2 V/us at 0.07 Ohm by calculation.
+- **Instrument:** oscilloscope with at least 100 MHz bandwidth, probe at U6.5, short ground spring beside it. Single trigger on the rising edge, 1 us per division or faster.
+- **Method:** a USB-A charger that is switched on, the shortest A-to-C cable at hand. Nothing on J1, DP40, HDMI and TYPEC2. Plug in at TYPEC1 ten times, and save each trace. Read the steepest fall between two points 0.5 V apart.
+- **Pass:** falls by at most **10 V/us** and peaks at most **28 V**, 10 of 10.
+- **Stop:** over a limit. No part on an existing land cures it. Keep to the README: plug in first and then switch on, or a USB-C charger with a C-to-C cable. The owner decides about more boards.
+- **Source:** TI, TPS25947 Rev. C p7, absolute maximum ratings. Ten times, 100 MHz and the 0.5 V are our choice.
 
 ## FPC connector J1 (24 contacts, 0.5 mm, 0.4 A per contact)
 

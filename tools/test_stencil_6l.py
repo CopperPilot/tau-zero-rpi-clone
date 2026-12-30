@@ -1,6 +1,7 @@
 """Local dimensional regression only. No supplier stencil approval implied."""
 import hashlib
 from pathlib import Path
+import re
 
 from rea_hardware import sexpr
 from rea_hardware.gates import GateResult, lands
@@ -10,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def audit():
     source = ROOT / "docs/rescope/lands-v295/c170153.json"
-    codes = dict.fromkeys("CD2 CD3 CD4 CD5 CP12 CP15 CS7 CS11 CS12 CS14 CW27".split(), "C170153")
+    codes = dict.fromkeys("CD2 CD3 CD4 CD5 CP12 CP15 CS7 CS11 CS14 CW27".split(), "C170153")
     # The analogue decouplers moved from the Murata land to this library land with their new values.
     codes |= {"CS8": "C76932", "CS9": "C326573", "CS10": "C326573"}
 
@@ -38,8 +39,21 @@ def test_6l_c170153_offset_paste():
     result = audit()
     assert result.status == "PASS", result.findings
     rows = result.metrics["land_patterns"]["C170153"]["parts"]
-    assert len(rows) == 14  # 13 and CS7, 1 uF since 29 Dec
+    assert len(rows) == 12
     for row in rows.values():
         margins = row["offset_paste_inset_mm"]
         assert set(margins) == {"1", "2"}
         assert min(margins.values()) >= .020 - 1e-9
+
+
+def test_the_land_under_cs19_fits_the_1_uf_part():
+    """C170153, 0.6 x 0.3 +/-0.05 mm, on the land of C85923. Samsung's sheet recommends a land width b of 2/3 W < b < W, 0.2 to 0.3 mm for this body.
+    Ours is Murata's row for that body, 0.35 mm wide (GRM035R60J475ME15-01A p26, table 2): wider than Samsung recommends, as is our other land of C170153 with 0.40 mm."""
+    text = (ROOT / "hardware/lcsc.pretty/C_Murata_GRM033_KE14.kicad_mod").read_text()
+    (x0, w, h), (x1, *same) = sorted(tuple(map(float, m)) for m in re.findall(r'\(pad "[12]" smd rect \(at (\S+) 0\) \(size (\S+) (\S+)\)', text))
+    assert same == [w, h] and .20 <= x1 - x0 - w <= .25 and .25 <= w <= .35 and .30 <= h <= .40
+    sch = (ROOT / "hardware/soc_core_clock_flash.kicad_sch").read_text()
+    # The H616 guide p9 and p18 asks for 100 nF at VCC-IO, VCC-PC, VCC-PLL and VCC-USB: only CS19, at VCC_EPHY, may be larger
+    for ref, part in {"CS13": ("100nF", "C85923"), "CS16": ("100nF", "C85923"), "CS17": ("100nF", "C85923"), "CS18": ("100nF", "C85923"), "CS19": ("1uF", "C170153")}.items():
+        fields = dict(re.findall(r'\(property "(\w+)" "([^"]*)"', next(line for line in sch.split("(symbol (lib_id") if f'"Reference" "{ref}"' in line)))
+        assert (fields["Value"], fields["LCSC"], fields["Footprint"]) == (*part, "lcsc:C_Murata_GRM033_KE14"), ref

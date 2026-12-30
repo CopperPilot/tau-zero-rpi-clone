@@ -37,8 +37,8 @@ ROUTED, VCUT = .2, .4
 LEGS = 4                 # plated shell slots of each of the three sockets
 USB_OVERHANG = "1.39 mm by HRO's drawing is meant so (coordinator, 30 Dec 2026)"
 # For the PCB remark field of the order, which takes 200 characters. README.md has the same text.
-ORDER_REMARK = ("Route all four board edges, no V-cut: copper is 0.3 mm from the edge. USB-C, HDMI and FPC J1 overhang 1.4 mm: slot the rails there. "
-                "Use mouse-bite tabs away from the connectors.")
+ORDER_REMARK = ("Route all four board edges, no V-cut: copper is 0.3 mm from edge. USB-C, HDMI and FPC J1 overhang 1.4 mm: slot rails there. "
+                "Use mouse-bite tabs away from connectors and antenna. Keep mask 1:1.")
 # The HDMI specification with the plug drawing is not public. 14.0 x 8.4 mm is the cable plug of JAE's DC2 series, the only published size found:
 # https://www.electronicspecifier.com/products/cables-and-connecting/mini-hdmi-connectors-from-jae (2008)
 HDMI_PLUG = (14.0, 8.4)
