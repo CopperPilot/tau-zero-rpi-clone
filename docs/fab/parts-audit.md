@@ -281,6 +281,19 @@ Quantity: 5 boards plus a spare allowance chosen by this audit: +20 for 0201/040
 - **TF1 Hirose DM3AT-SF-PEJM5 C114218** (J444, L0, need 7): enough for one order. Same-family listings DM3AT-SF-PEJM5(40) C597971 (J128) and a variant C49260564 (J2463, package field "-"): the variant suffix meaning was not checked, so they are not verified equivalents.
 - **U1 H616 C5365289** (J272, L272, need 7): single source, adequate for one order.
 
+### TF1: refused alternative TF-111 (30 Dec 2026)
+
+XUNPU TF-111 (C266618, 758 in stock) was checked because JLCPCB's preview shows its body, correctly seated at 90. **Refused: the height of its contact springs over our copper is not known, and it is too close to two parts.** Checked on layout h14 against XUNPU's drawing rev A. TF-013 (C444917, 174 in stock) has the same body width, 14.00 mm, and was not checked further.
+
+| Check | Result | |
+|---|---|---|
+| Contact springs over the board | the drawing gives no height and marks no keep-out. An HHPD track, the GND pour and a GND via lie under the tips of springs 1 to 3, with only solder mask between | **not proven** |
+| Gap to other parts, at least 0.30 mm | body 14.00 mm wide, Hirose 13.85: Q5 0.24 mm, CP26 0.26 mm (Hirose 0.31 and 0.33) | **FAIL** |
+| Lands | ours fit without a change. With all tolerances added a shell leg can reach up to 0.08 mm past its land, none can miss it | PASS |
+| Card position | 0.55 to 0.59 mm further along the board edge than with Hirose. Path free | PASS |
+| Pin order, card switch, height, push-push, reflow 260 C | as Hirose, the switch closes to GND with a card | PASS |
+| Wear | gold on the contacts 0.025 um, Hirose 0.1 um. 5000 insertions, Hirose 10,000 | weaker |
+
 ## Project BOM check
 
 The project's export (`rea_hardware.fab`, `lcsc_of`) accepts the field names `LCSC` and `LCSC Part`. ED20-ED27 store C970028 in `LCSC Part`, so they are in the order BOM. On the earlier head the export gave 216 fitted placements and 76 codes with none blank; CW28/CW29 are DNP and TP1-16, H1-H4 are excluded by the project's rules. On fab/avcc-hold the netlist has 80 distinct codes and 230 fitted parts, before RW1-RW5 were removed.

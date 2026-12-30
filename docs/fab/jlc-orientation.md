@@ -39,9 +39,10 @@ Why 90 is expected to be right:
 1. **Same land.** Our pads 1 and 8 to 14 lie on Hirose's mounting pattern EDC-325165-00-00, 0.000 mm off and of the same sizes. Seen from above with the card opening down, pin 1 (DAT2) is at the right end of the contact row.
 2. **Same way up on the board.** On h14 TF1 is at (172.19, 106.15) mm, top, 90 degrees: contacts towards the inside, pin 1 at the upper left beside the silkscreen dot, card opening towards the right board edge. Side, position and angle are those of layout D.
 3. **C114218 was seated correctly there.** JLCPCB's preview of layout D on 29 Dec, with C114218 at 90, shows the contacts on their pads and the opening at the board edge.
-4. **Same tape.** Hirose's tape drawing ETAD-F0345 (rev. 4) covers DM3AT-SF-PEJM5 with every suffix in one picture.
+4. **Same tape.** Hirose's tape drawing ETAD-F0345 (rev. 4, page 1) is for "DM3AT-SF-PEJ* (**)", so for every suffix, and shows one direction in the tape. It says that only quantity and pocket pitch may vary.
+5. **Same part by eye.** JLCPCB's photos of C49260564 show the features of Hirose's drawing: nine tails and the ground tail, the switch, the side legs and the ejector on the same sides. Nothing was measured in them.
 
-What this does not prove: Hirose's own drawing of the (21) could not be read, and which way JLCPCB's staff take as zero for a part without a footprint is not published. The pads fit the part only one way round, so a wrong angle should show, but that is no substitute for the picture.
+What this does not prove: Hirose's site refuses the drawing of the (21), so the drawing used is that of C114218. What (21) stands for is not published there. And which way JLCPCB's staff take as zero for a part without a footprint is not published. The pads fit the part only one way round, so a wrong angle should show, but that is no substitute for the picture.
 
 **The owner has to check JLCPCB's placement picture before the automatic confirmation after 72 hours.** Order step R9.01; how, in the [README](../../README.md#for-the-order-four-routed-edges-10-mm-jlc06101h-1080b-enig), step 5. Until then the preview row of TF1 is **not passed**: angle inferred, picture open.
 
