@@ -232,6 +232,8 @@ Refresh: U-Boot is patched (`u-boot/patches`) to refresh every 3.9 us instead of
 and nothing holds the case under 85 C. Refresh then takes 9.1 % of the time instead of 4.5 % (calculated), so a bandwidth test reads up to about 5 % lower.
 Refresh is also on while the DRAM is trained, so it runs twice as often there: no effect expected, untested.
 
+CKE wait: a third patch (`u-boot/patches/0003`) makes the controller keep CKE low for 500 us after RESET, as JEDEC asks. U-Boot leaves this count at a value that is not published for the H616. Calculated, never run.
+
 ## 6. Wi-Fi and Bluetooth (AP6212)
 
 The kernel in the image has `brcmfmac` and `hci_uart` built in. The files for the module come from linux-firmware 20261224 and are listed with hash and licence in
