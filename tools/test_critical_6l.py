@@ -65,3 +65,23 @@ def test_split_clears_only_what_another_check_measured():
     assert judge(*feed)[0] == "unrouted"
     kinds = [judge(f"{net} on B.Cu over In4.Cu at [1, 2]", "[reference] 9 mm projected GND gap")[0] for net in ("DDR_A0", "DDR_A1", "DDR_A2")]
     assert kinds == ["cleared", "real", "real"]
+
+
+def test_the_prototype_record_names_the_cases_of_the_gate():
+    from rea_hardware.gates.critical import PROTOTYPE_CASES
+    items = {i["id"] for i in _items(json.loads((make_critical.ROOT / "rea/checklist.json").read_text()))}
+    record = json.loads((make_critical.ROOT / "rea/prototype.json").read_text())
+    assert tuple(record["cases"]) == PROTOTYPE_CASES
+    for name, case in record["cases"].items():
+        assert case["evidence"] == f"rea/evidence/{name}.md" and case["show"] and set(case["checklist"]) <= items
+        if case["accepted"]:        # who wrote it does not sign it
+            assert record["inputs_sha256"] and case["sha256"] and case["author"] and case["reviewer"] not in ("", case["author"])
+
+
+def _items(node):
+    if isinstance(node, dict):
+        yield from [node] if "id" in node else []
+        node = list(node.values())
+    if isinstance(node, list):
+        for child in node:
+            yield from _items(child)
