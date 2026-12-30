@@ -336,13 +336,13 @@ No check holds the width, so nothing fails without this row. It records why we a
 
 `board.edge_clearance` measures the courtyard and prints it as the part: "CW29 0.3 mm". For a row with the name of the part `answers.py` measures the body at the maker's largest size. Without such a row the finding stands, however far in the body is. On `h12b` (md5 1b384b66):
 
-| CW29 to the board edge | mm |
-|---|---|
-| Courtyard | 0.275 |
-| Land | 0.40 |
-| Body, 0.63 x 0.33 mm at most (Murata JELF243C-0021H-01 p5) | 0.635 |
+| CW29 to the board edge, mm | `h12b` | `h14`, md5 43e7134c, 0.1 mm further in |
+|---|---|---|
+| Courtyard | 0.275 | 0.375 |
+| Land | 0.40 | 0.50 |
+| Body, 0.63 x 0.33 mm at most (Murata JELF243C-0021H-01 p5) | 0.635 | 0.735 |
 
-**The reviewer, 30 Dec: not to be applied on this evidence.** The source below does not support it, because the same page also counts copper, and the land of CW29 is 0.40 mm from the edge. First D is asked whether CW29 can move inwards. Otherwise the coordinator decides on JLCPCB's terms.
+**The reviewer, 30 Dec: not to be applied on this evidence.** The source below does not support it, because the same page also counts copper, and the land of CW29 is 0.40 mm from the edge. First D is asked whether CW29 can move inwards. Otherwise the coordinator decides on JLCPCB's terms. **It has moved: on `h14` the land has 0.50 mm, just the 0.5 mm of that page. So the draft is offered again, as row 48 in [WAIVERS.md](../WAIVERS.md), not in force.**
 
 | # | Limit | Old | New | Source | Measured | Risk |
 |---|---|---|---|---|---|---|
@@ -383,9 +383,9 @@ The longest neighbours of the clock, all on B.Cu: SDC0_CMD 6.9 mm, UART5_RX_PH3 
 | The same, 60 ohm by the other reading | **6.19** (6.88) | - | - | - | **missed** |
 | Clock level 3, CMD and data level 2, 50 MHz | **6.51** | 6.02 | **1.90** | - | **missed** |
 | Clock level 3, CMD and data level 2, 46.15 MHz | 7.26 | 6.85 | 2.31 | 0.82 and 0.18 | inside by calculation. **Hold is not provable:** the H616 sheet names no minimum delay |
-| **Clock level 3, CMD and data level 0, 40 MHz: the image since 30 Dec.** Calculated by a85, 40 MHz recommended by the reviewer | 8.76 | 6.88 | 3.35 | - | inside by calculation. Hold stays not provable, for the same reason |
+| **Clock level 3, CMD and data level 0, 40 MHz: the image since 30 Dec.** Calculated by a85, 40 MHz recommended by the reviewer | 9.01 | 7.23 | 3.37 | 0.94 and 0.05 | on `h14`, inside by calculation. Hold stays not provable, for the same reason |
 
-**Decided by the coordinator, 30 Dec, and built (`fab/sd-drive`, source 1e33c7a, [build record](../../firmware/logs/BUILD-RECORD.md)):** SD clock at level 3, CMD and data at level 0, 40 MHz, about 13 % slower than 46.15. The low level of the data lines is chosen because they have no series resistor and ring with a strong driver: up to 2.57 V over VDD at level 2 in the worst reading of the manual, 0.3 V allowed. At level 0 it is up to 1.29 V on the route planned for `h14`, still not provable. On that route the clock is low for 9.01 ns and high for 10.21; all figures are in [TABLES.md](electrical/TABLES.md), section 9. The row has to be read again with the figures of `h14`.
+**Decided by the coordinator, 30 Dec, and built (`fab/sd-drive`, source 1e33c7a, [build record](../../firmware/logs/BUILD-RECORD.md)):** SD clock at level 3, CMD and data at level 0, 40 MHz, about 13 % slower than 46.15. The low level of the data lines is chosen because they have no series resistor and ring with a strong driver: up to 2.57 V over VDD at level 2 in the worst reading of the manual, 0.3 V allowed. At level 0 it is up to 1.29 V on `h14`, still not provable. There the clock is low for 9.01 ns and high for 10.21; all figures are in [TABLES.md](electrical/TABLES.md), section 9. The row has to be read again with the figures of `h15`.
 
 **The reviewer, 30 Dec: enough support, under two conditions.** `h13` meets the rest of NVIDIA's table 11-3 too (length at most 150 mm, skew at most 15.9 mm, spacing 3 or 4 times the dielectric height), and this row says so with measured figures. **Measured on `h13`: length, skew and vias are met, the spacing is missed.** And the source has to be one that BRIEF names: a data sheet, an interface standard or a measured H616 board. **The coordinator, 30 Dec:** the guide of another SoC is not clearly one of them. The row is accepted if the SD Physical Layer limits at 50 MHz are met with the delay and reflection of three vias. Then the standard is the source and NVIDIA the comparison. **That condition is not met as worded, see the calculation below.**
 
@@ -456,7 +456,7 @@ Layer changes from the SoC to the socket:
 | Overshoot, V; the second with twice the return impedance | **0.56 / 0.82** | 0.24 / 0.30 | 0.5 |
 | Clock low at 50 / 45 % duty, ns | 7.86 / 6.86 | 7.76 / 6.76 | 7 |
 
-The miss at 45 % duty needs a 70 ohm driver and an edge of 2 ns. It does not come from the route. These figures are for 50 MHz. Since the image of 30 Dec the bus runs at 40 MHz with the clock at level 3 and CMD and data at level 0: clock low 9.54 ns at 45 % duty on the new route `s3`, crosstalk not calculated, see [TABLES.md](electrical/TABLES.md), section 9. **The new route does not cure WL_SDIO_D0:** that is an open row of its own in [FINDINGS.md](../rescope/FINDINGS.md), section 1a, not provable.
+The miss at 45 % duty needs a 70 ohm driver and an edge of 2 ns. It does not come from the route. These figures are for 50 MHz. Since the image of 30 Dec the bus runs at 40 MHz with the clock at level 3 and CMD and data at level 0: clock low 9.39 and high 10.04 ns at 45 % duty on `h14`, with crosstalk, see [TABLES.md](electrical/TABLES.md), section 9. **The new route does not cure WL_SDIO_D0:** that is an open row of its own in [FINDINGS.md](../rescope/FINDINGS.md), section 1a, not provable.
 
 **Why the row was not simply accepted:** the calculated values are not inside the limits, and the guides ask for capacitors at the changes of the plane that VDD_CPU does not have.
 

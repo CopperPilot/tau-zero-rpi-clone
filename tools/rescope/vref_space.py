@@ -35,6 +35,7 @@ QUIET = {"GND", "+1V35_VCC_DRAM"}   # the two that do not switch. Every other ne
 EPS = 1e-4                          # mm. "Greater than": a gap of exactly 4 W does not pass
 NAMED = ROOT / "rea/vref-lands-6l.json"
 LAND, ROW = .40, "vref.land.gap_mm"     # mm, for the lands in the ball fields
+GND_LEAST = .2                          # mm, the least gap to GND that can be named there
 OPEN = 1e-6                         # mm2. Smaller remains of a cut are nothing
 
 
@@ -128,6 +129,11 @@ def names(path=NAMED):
     out = {(row["land"], row["pad"]): row for row in rows}
     if len(out) != len(rows) or not all(row["reason"].strip() and row["mm"] > 0 for row in rows):
         raise ValueError(f"{path.name}: a pair twice, or a row without its gap or reason")
+    for (land, other), row in out.items():
+        if "reference" in row:      # in the ball fields. The coordinator, 30 Dec: signals and supplies only where the reference is as near, GND never under 0.2 mm
+            gnd = other.endswith(" GND") or other.split(".")[0] == land.split(".")[0]
+            if row["mm"] < (GND_LEAST if gnd else row["reference_mm"] or float("inf")):
+                raise ValueError(f"{path.name}: {land} to {other}, {row['mm']:g} mm, " + (f"GND needs {GND_LEAST:g} mm" if gnd else "is nearer than on the reference board, or not found there"))
     return out
 
 
@@ -141,7 +147,7 @@ def lands(rows, named, least=None):
     bad, met = [], set()
     for (own, other, net, outside), p in sorted(near.items(), key=lambda i: i[1]["mm"]):
         pair = own.removeprefix("pad "), other.removeprefix("pad ") if p["kind"] == "pad" else f"{other} {net}"
-        row = named.get(pair) if p["kind"] == "pad" or not outside else None
+        row = named.get(pair) if (p["kind"] == "pad" if outside else p["kind"] != "pad" or net == "GND") else None
         if row:
             met.add(pair)
         if not row:
