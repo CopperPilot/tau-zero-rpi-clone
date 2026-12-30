@@ -209,3 +209,57 @@ def test_the_name_of_vref_itself_is_never_answered():
     for text in ("[vendor] H616 DDR 2W single / 4W pair edge spacing screen flags 1 neighbors", "DDR_VREF to DDR_ODT: 0.110 mm"):
         assert not answer("board.critical", "DDR_VREF", text)
     
+
+# --- the lands of VREF outside the ball fields
+
+LAND = land("DDR_VREF", 20, 0, "RD2", "2", "B.Cu", .3)
+OWN = {("RD2.2", "RD2.1"): dict(land="RD2.2", pad="RD2.1", mm=.3, reason="the two pads of one resistor")}
+
+
+def other_pad(gap, ref="RD2", num="1", net="+1V35_VCC_DRAM"):
+    return land(net, 20 + .3 + gap, 0, ref, num, "B.Cu", .3)
+
+
+def land_problems(*pads, named=OWN, tracks=(), vias=(), fills=(), field=None):
+    b = board(*tracks, vias=vias, pads=[LAND, *pads], field=field)
+    return vs.lands(vs.places(b, list(fills))[0], named)
+
+
+@pytest.mark.parametrize("gap, ok", [(.1, False), (.4, False), (.41, True)])
+@pytest.mark.parametrize("kind", ["pour", "via", "track", "pad"])
+@pytest.mark.parametrize("net", ["GND", "+1V35_VCC_DRAM", "Net-(U1C-~{RESET})"])
+def test_a_land_outside_the_fields_needs_four_widths_to_all_copper(kind, net, gap, ok):
+    x = 20.15 + gap
+    more = dict(pour=dict(fills=[("B.Cu", net, box(x, -1, x + 1, 1), "")]), via=dict(vias=[Via(net, x + .15, 0, .3, .15)]),
+                track=dict(tracks=[Track(net, "B.Cu", .1, (x + .05, -1), (x + .05, 1))]), pad=dict())[kind]
+    bad = land_problems(*([other_pad(gap, "ED16", "1", net)] if kind == "pad" else []), named={}, **more)
+    assert (not bad) is ok and (ok or "RD2.2" in bad[0] and net in bad[0] and f"{gap:.3f} mm" in bad[0])
+
+
+def test_a_named_gap_may_not_shrink_and_names_one_pad_only():
+    assert not land_problems(other_pad(.3)) and not land_problems(other_pad(.35))
+    assert land_problems(other_pad(.298))                                                 # smaller than named
+    assert land_problems(other_pad(.3), named={})
+    assert land_problems(other_pad(.3, "RD2", "3")) and land_problems(other_pad(.3, "RD3", "1"))
+    both = land_problems(other_pad(.3), fills=[("B.Cu", "+1V35_VCC_DRAM", box(20.35, -1, 21, 1), "")])      # a pour of the same net is not the pad
+    assert len(both) == 1 and "pour" in both[0]
+    assert not land_problems(other_pad(.3), fills=[("B.Cu", "+1V35_VCC_DRAM", box(20.45, -.05, 21, .05), "")])    # nor is what lies behind the pad's edge
+
+
+def test_a_name_without_its_gap_is_an_error():
+    assert "RD2.1" in land_problems()[0] and "RD2.1" in land_problems(other_pad(.41))[0]
+
+
+def test_a_land_in_the_ball_fields_is_shown_only():
+    assert not land_problems(other_pad(.1), named={}, field=(19, -1, 21, 1))
+
+
+def test_every_place_of_a_net_is_said_not_only_the_nearest():
+    bad = land_problems(named={}, vias=[Via("GND", 20.4, 0, .3, .15), Via("GND", 19.55, 0, .3, .15)], fills=[("B.Cu", "GND", box(19, .4, 21, 1), "")])
+    assert len(bad) == 2 and any("pour" in b for b in bad) and any("0.100 mm" in b for b in bad)       # one line for each kind of copper, its nearest
+
+
+def test_the_list_names_the_pads_of_the_divider():
+    named = vs.names()
+    assert set(named) >= {("RD2.2", "RD2.1"), ("RD3.1", "RD3.2")} and all(row["mm"] < .4 and row["reason"] for row in named.values())
+    assert set(named) <= {("RD2.2", "RD2.1"), ("RD3.1", "RD3.2"), ("RD3.1", "ED16.1"), ("RD3.1", "ED16.2")}
