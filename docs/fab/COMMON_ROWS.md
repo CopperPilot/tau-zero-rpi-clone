@@ -354,7 +354,7 @@ No check holds the width, so nothing fails without this row. It records why we a
 ## Layer changes of the SD card clock: DRAFT B22, 30 Dec 2026, not applied
 
 **State after `h13`, 30 Dec (coordinator): not applied, the finding stays red. Decided with the figures of `h14`.** Two conditions are open:
-- **The source condition is not met with the firmware as built.** It says that the clock is high and low for at least 7 ns. With the drive level of today's image it is not, see "Crosstalk" below. The older figure of 7.06 ns holds only for a driver of up to 70 ohm.
+- **The source condition was not met with the firmware before 30 Dec (50 MHz). With the 40 MHz image it is, by calculation, on a route planned for `h14`; to be read again on `h14` itself.** It says that the clock is high and low for at least 7 ns. With the drive level of the image before 30 Dec it was not, see "Crosstalk" below. The older figure of 7.06 ns holds only for a driver of up to 70 ohm.
 - **The spacing is missed,** NVIDIA's and the H616 guide's.
 
 **How `h14` is judged (coordinator):** if the clock keeps the guide's 2 widths and the crosstalk stays inside the limits, NVIDIA's spacing is only the comparison, and the row says that it is missed. If the guide is missed too, it has to be cured or it goes to the owner.
@@ -377,13 +377,13 @@ The longest neighbours of the clock, all on B.Cu: SDC0_CMD 6.9 mm, UART5_RX_PH3 
 | Case | Clock low, ns | Set-up, ns | Hold, ns | Levels at the card, of VDD | |
 |---|---|---|---|---|---|
 | Limit | at least 7 | at least 6 | at least 2 | high 0.625, low 0.25 | |
-| **Level 2, 50 MHz, the image as built,** 100 ohm by the register table | **4.90** (5.91 without noise) | - | - | **low 0.27** | **missed** |
+| **Level 2, 50 MHz, the image before 30 Dec,** 100 ohm by the register table | **4.90** (5.91 without noise) | - | - | **low 0.27** | **missed** |
 | The same, 60 ohm by the other reading | **6.19** (6.88) | - | - | - | **missed** |
 | Clock level 3, CMD and data level 2, 50 MHz | **6.51** | 6.02 | **1.90** | - | **missed** |
 | Clock level 3, CMD and data level 2, 46.15 MHz | 7.26 | 6.85 | 2.31 | 0.82 and 0.18 | inside by calculation. **Hold is not provable:** the H616 sheet names no minimum delay |
-| **Clock level 3, CMD and data level 0, 40 MHz: the plan.** Calculated by a85, 40 MHz recommended by the reviewer | 8.76 | 6.88 | 3.35 | - | inside by calculation. Hold stays not provable, for the same reason |
+| **Clock level 3, CMD and data level 0, 40 MHz: the image since 30 Dec.** Calculated by a85, 40 MHz recommended by the reviewer | 8.76 | 6.88 | 3.35 | - | inside by calculation. Hold stays not provable, for the same reason |
 
-**Plan of the coordinator, 30 Dec, `fab/sd-drive`, not built yet:** SD clock at level 3, CMD and data at level 0, 40 MHz, about 13 % slower than 46.15. The low level of the data lines is chosen because they have no series resistor and ring with a strong driver: up to 2.57 V over VDD at level 2 in the worst reading of the manual, 0.3 V allowed. With this firmware the 7 ns would hold; the row then has to be read again with the figures of `h14`.
+**Decided by the coordinator, 30 Dec, and built (`fab/sd-drive`, source 1e33c7a, [build record](../../firmware/logs/BUILD-RECORD.md)):** SD clock at level 3, CMD and data at level 0, 40 MHz, about 13 % slower than 46.15. The low level of the data lines is chosen because they have no series resistor and ring with a strong driver: up to 2.57 V over VDD at level 2 in the worst reading of the manual, 0.3 V allowed. At level 0 it is up to 1.29 V on the route planned for `h14`, still not provable. On that route the clock is low for 9.01 ns and high for 10.21; all figures are in [TABLES.md](electrical/TABLES.md), section 9. The row has to be read again with the figures of `h14`.
 
 **The reviewer, 30 Dec: enough support, under two conditions.** `h13` meets the rest of NVIDIA's table 11-3 too (length at most 150 mm, skew at most 15.9 mm, spacing 3 or 4 times the dielectric height), and this row says so with measured figures. **Measured on `h13`: length, skew and vias are met, the spacing is missed.** And the source has to be one that BRIEF names: a data sheet, an interface standard or a measured H616 board. **The coordinator, 30 Dec:** the guide of another SoC is not clearly one of them. The row is accepted if the SD Physical Layer limits at 50 MHz are met with the delay and reflection of three vias. Then the standard is the source and NVIDIA the comparison. **That condition is not met as worded, see the calculation below.**
 
@@ -393,15 +393,15 @@ The longest neighbours of the clock, all on B.Cu: SDC0_CMD 6.9 mm, UART5_RX_PH3 
 
 | # | Limit | Old | New | Source | Measured | Risk |
 |---|---|---|---|---|---|---|
-| B22 | Layer changes of the SD card clock, U1.K1 over RS4 to TF1.5 (`tools/test_sd_protection_6l.py`) | 2, our own | at most 3 | Clock high and low at least 7 ns, edges at most 3 ns, **to be met** with three vias by calculation; not met with the firmware as built, see above: ATP SLC microSD specification 2.1, PDF p. 11, and Transcend microSDHC10 Ver 1.2, p. 7. For comparison: NVIDIA Jetson AGX Orin Design Guide DG-10653-001 v1.6, June 2023, p. 93, table 11-3, SD card and SDIO, up to SDR104: "Max Via Count PTH 4", and a GND via within 3.8 mm of each signal via | `h12b`: 3, GND vias at 1.50, 1.56 and 2.91 mm. The reference board has 2. Beside the clock, CMD and D0 have 4 each. `h13`: 3, at the same distances | More reflections and noise on the clock. If the card shows errors on the first board, a slower clock (`max-frequency` of mmc0) is the first remedy. It does not lower a peak voltage; for that see RS4 below |
+| B22 | Layer changes of the SD card clock, U1.K1 over RS4 to TF1.5 (`tools/test_sd_protection_6l.py`) | 2, our own | at most 3 | Clock high and low at least 7 ns, edges at most 3 ns, **to be met** with three vias by calculation; not met with the firmware before 30 Dec, see above: ATP SLC microSD specification 2.1, PDF p. 11, and Transcend microSDHC10 Ver 1.2, p. 7. For comparison: NVIDIA Jetson AGX Orin Design Guide DG-10653-001 v1.6, June 2023, p. 93, table 11-3, SD card and SDIO, up to SDR104: "Max Via Count PTH 4", and a GND via within 3.8 mm of each signal via | `h12b`: 3, GND vias at 1.50, 1.56 and 2.91 mm. The reference board has 2. Beside the clock, CMD and D0 have 4 each. `h13`: 3, at the same distances | More reflections and noise on the clock. If the card shows errors on the first board, a clock slower than today's 40 MHz (`max-frequency` of mmc0) is the first remedy. It does not lower a peak voltage; for that see RS4 below |
 
-**Calculated for `h12b`, 30 Dec (a85): the vias of the clock are not what decides, but not every limit can be shown to be met.** The H616's data sheet names no driver resistance and no edge, so 15 to 70 ohm and 0.3 to 2 ns were assumed here. The user manual has steps for the drive levels, found later: see "Crosstalk" above.
+**Calculated for `h12b` at 50 MHz, before the drive levels were known, 30 Dec (a85): the vias of the clock are not what decides, but not every limit can be shown to be met.** The H616's data sheet names no driver resistance and no edge, so 15 to 70 ohm and 0.3 to 2 ns were assumed here. The user manual has steps for the drive levels, found later: see "Crosstalk" above.
 
 **The SD standard cannot be cited for the limits.** The public Simplified Specification leaves the sections blank (2.00, 6.7 and 6.8, PDF p. 103; 3.01, 6.5 to 6.8, PDF p. 124). The limits below are those of card makers for high speed at 3.3 V: ATP SLC microSD specification 2.1 (PDF p. 9 and 11) and Transcend microSDHC10 Ver 1.2 (p. 3 and 7).
 
 | At the card, worst of the assumed range | Limit | 3 vias | 2 vias | No via | |
 |---|---|---|---|---|---|
-| Clock high / low, ns | at least 7 | 9.25 / 8.38 | 9.25 / 8.39 | 9.26 / 8.41 | met up to a 70 ohm driver, without crosstalk, also at 45 % duty (8.25 / 7.38). **Not with the driver as set today, see "Crosstalk" above** |
+| Clock high / low, ns | at least 7 | 9.25 / 8.38 | 9.25 / 8.39 | 9.26 / 8.41 | met up to a 70 ohm driver, without crosstalk, also at 45 % duty (8.25 / 7.38). **Not with the driver as it was set before 30 Dec, see "Crosstalk" above** |
 | Rise / fall, ns | at most 3 | 1.18 / 1.21 | 1.17 / 1.19 | 1.16 / 1.17 | met |
 | Edge without a step between the thresholds | yes | yes | yes | yes | met |
 | **Peak over VDD, V** | at most 0.3 | **1.54** | **1.51** | **1.46** | **not provable.** Kept from a driver of 50 ohm up. 0.17 at 35 ohm and 1 ns |
@@ -427,7 +427,7 @@ The longest neighbours of the clock, all on B.Cu: SDC0_CMD 6.9 mm, UART5_RX_PH3 
 - All figures: /media/NG/tau-fab/analysis-work/sdio/SD_TABLE.txt and RS4_TABLE.txt. Repeated on `h13`: the same figures within 0.01, D3 6.05 ns, hold of D0 3.18. To be repeated on `h14`.
 
 **NVIDIA's guide:**
-- **Speed:** our card port runs at 3.3 V and at most 50 MHz, held by `firmware/tests/check_built_limits.py`. NVIDIA's 4 also covers 208 MHz.
+- **Speed:** our card port runs at 3.3 V and 40 MHz since 30 Dec, held by `firmware/tests/check_built_limits.py`. NVIDIA's 4 also covers 208 MHz.
 - **It is another SoC,** and NVIDIA counts its carrier board only, not the module. Our 3 are the whole way.
 - **Other guides, read the same day, name no number for the card:** Rockchip RK3588 V1.3 (table 3-30) and RK3566 V1.1 (the SDIO list under table 2-12), Toradex Layout Design Guide (table 15).
 
@@ -454,7 +454,7 @@ Layer changes from the SoC to the socket:
 | Overshoot, V; the second with twice the return impedance | **0.56 / 0.82** | 0.24 / 0.30 | 0.5 |
 | Clock low at 50 / 45 % duty, ns | 7.86 / 6.86 | 7.76 / 6.76 | 7 |
 
-The miss at 45 % duty needs a 70 ohm driver and an edge of 2 ns. It does not come from the route. `fab/sd-drive` is to run this bus at 40 MHz with the clock at level 3 and CMD and data at level 0; not built yet, and these figures are for 50 MHz. **The new route does not cure WL_SDIO_D0:** that is an open row of its own in [FINDINGS.md](../rescope/FINDINGS.md), section 1a, not provable.
+The miss at 45 % duty needs a 70 ohm driver and an edge of 2 ns. It does not come from the route. These figures are for 50 MHz. Since the image of 30 Dec the bus runs at 40 MHz with the clock at level 3 and CMD and data at level 0: clock low 9.54 ns at 45 % duty on the new route `s3`, crosstalk not calculated, see [TABLES.md](electrical/TABLES.md), section 9. **The new route does not cure WL_SDIO_D0:** that is an open row of its own in [FINDINGS.md](../rescope/FINDINGS.md), section 1a, not provable.
 
 **Why the row was not simply accepted:** the calculated values are not inside the limits, and the guides ask for capacitors at the changes of the plane that VDD_CPU does not have.
 
@@ -466,7 +466,7 @@ On `h12b` the clock runs 12.83 mm on B.Cu from R33 to UW1.17. Under it, on In4, 
 |---|---|---|---|---|---|---|
 | B23 | Longest piece of WL_SDIO_CLK that is not over GND (`tools/test_reference.py`, this net alone) | 0.5 mm | supply planes allowed for this line | NVIDIA DG-10653-001 v1.6 p. 93 and Toradex Layout Design Guide p. 39, table 15, both for SDIO: reference plane "GND or PWR", with a 10 nF capacitor between supply and GND, Toradex at both ends. **`h12b` does not meet that at every change, see below** | Calculated (a85, `h12b`), below | The radio's clock input can see more than its maximum rating; errors on Wi-Fi; the clock also disturbs the three supplies |
 
-**Calculated at UW1.17, 50 MHz**, against CYW43438 002-14796 (table 21: overshoot at most VDDIO + 0.5 V, undershoot 0.5 V, for at most 25 % of the period; p. 82: timing). The H616's driver and edge are not published, so they are assumed:
+**Calculated at UW1.17 for 50 MHz, the firmware before 30 Dec**, against CYW43438 002-14796 (table 21: overshoot at most VDDIO + 0.5 V, undershoot 0.5 V, for at most 25 % of the period; p. 82: timing). The H616's driver and edge are not published, so they are assumed:
 
 | Overshoot, V, 0.5 allowed | As calculated | With twice the return impedance |
 |---|---|---|
