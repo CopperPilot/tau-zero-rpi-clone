@@ -58,7 +58,19 @@ Neither is a release board, and every figure is read again on h15.
 
 - **Three margins are a little smaller**, by at most 0.008 mV. The owner's condition was "without making anything else worse". The coordinator takes this as rounding of the GND reference in the calculation, and accepts it.
 - The time left is calculated with the shipped settings and the assumptions of TABLES section 9. It is not provable, on either board.
+- **What the 49 vias without a near GND via still cost on `k3`**, by the reviewer's run of the same model with a GND via at 0.635 mm from every signal via, least time left: commands 603 to 605 ps, write 131 to 144, read 92 to 95. With the planes joined the largest gain is 13 ps as well (write, 206 to 219). BA1 and A15 alone cost at most about 4 ps. Calculated, not proven; again on h15.
 - 1.3 mm of +3V3_VCC_IO on B.Cu near (144.9, 100) is 0.15 instead of 0.20 mm wide. The margin of that rail is not lower.
+
+**SD card lines without a complete GND plane, measured on `k3`. Open.** H616 guide 2.9 (PDF p. 18, 19) asks for a complete reference plane.
+
+| | Ours | Reference |
+|---|---|---|
+| Clock, longest gap in the GND plane next to it | 1.59 mm at (146.40, 113.56), 0.93 at (143.24, 113.03) | 0.43 mm |
+| D1 | 1.34 mm at (146.37, 112.20), 0.90 at (143.42, 112.31) | none |
+| D3 | 0.97 mm at (162.02, 112.68) | 0.79 mm |
+| On B.Cu without GND on In4 | CMD 28.3, D3 22.5, D0 9.3 mm: supply planes, or no zone | CMD, D2 and D3 on B.Cu have gaps of 0.56 mm at most |
+
+The first three rows are In2 tracks over In3, cut by PWM4_PI14, I2C0_SDA_PI6, I2C2_SDA_PI10, PWM1_PI11 and others. D is asked to close them, the clock first.
 
 ## 1. Copper
 
