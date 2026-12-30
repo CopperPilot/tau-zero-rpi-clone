@@ -587,11 +587,13 @@ print(json.dumps(dict(missing=c.missing(result["metrics"]), left=c.uncleared(res
 """
 
 
-def heat_table(root, text, least, lists=False):
+def heat_table(root, text, least, lists=False, heads=()):
     """The table rows (and the list lines) that a heat calculation prints for this board stand word for word in section 5d of TABLES.md."""
     lines = [line.strip() for line in text.splitlines() if line.startswith(("| ", "- ") if lists else "| ")]
     if len(lines) < least:
         return False, f"{len(lines)} lines, at least {least} wanted. {tail(text)}"
+    if gone := [h for h in heads if not any(line.startswith(f"| {h}") for line in lines)]:
+        return False, f"table missing: {', '.join(gone)}"
     section = re.search(r"^### 5d\..*?(?=^#{1,3} )", (root / "docs/fab/electrical/TABLES.md").read_text(), re.M | re.S)
     there = {line.strip() for line in section[0].splitlines()} if section else set()
     lost = [line for line in lines if line not in there]
@@ -608,6 +610,10 @@ def x5r_parts(sch):
     return sorted(ref for ref, kind in kinds.items() if kind == "X5R")
 
 
+# The four tables of cooling.py by the start of their headings. Without a list of capacitors it leaves the last one out and still exits 0
+COOLING = "U3, junction", "Heatsink, 25 C air", "Air at which U1 reaches", "Heatsink on U1, middle"
+
+
 def calculations(rel):
     """The long calculations on the board's copper: time left for the memory, hottest supply copper, temperature of the parts. Some 45 minutes."""
     board, one = ROOT / PCB, {"OMP_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1", "PYTHON": sys.executable}
@@ -621,12 +627,13 @@ def calculations(rel):
     rel.tool("tools/rescope/necks.py", [board], item="Temperature of the supply copper", timeout=7200, env=one,
              judge=of_this(lambda text: ("PASS all copper" in text, tail(text, 1))))
     heat = rel.tool("tools/rescope/field.py", [board], item="Temperature map", timeout=7200, env=one, judge=of_this(lambda text: heat_table(ROOT, text, 14, lists=True)))
-    rel.tool("tools/rescope/cooling.py", [board], item="Temperature with heatsinks and other air", timeout=7200, env=one, judge=of_this(lambda text: heat_table(ROOT, text, 17)))
     try:
         parts = x5r_parts(ROOT / SCH)
     except Exception as exc:  # noqa: BLE001 - without the list nothing is known about them
-        rel.add("Temperature of the X5R capacitors", "field.py --lands", "missing", False, exc)
+        rel.add("Temperature of the X5R capacitors", "field.py --lands, cooling.py", "missing", False, exc)
         return
+    rel.tool("tools/rescope/cooling.py", [board, ",".join(parts)], item="Temperature with heatsinks and other air", timeout=7200, env=one,
+             judge=of_this(lambda text: heat_table(ROOT, text, 26, heads=COOLING)))
     lands = rel.tool("tools/rescope/field.py", [board, "--lands", ",".join(parts)], item="Temperature of the X5R capacitors", timeout=7200, env=one,
                      judge=of_this(lambda text: heat_table(ROOT, text, len(parts) + 1)))
     files = rel.out / "heat"

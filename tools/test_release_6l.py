@@ -270,9 +270,9 @@ def test_the_calculations_fail_on_a_broken_run_and_on_another_board(rel, monkeyp
     mark = hashlib.md5(b"board").hexdigest()
     page = rel.root / "docs/fab/electrical/TABLES.md"
     page.parent.mkdir(parents=True)
-    page.write_text("### 5d. Heat\n" + "| row |\n- line\n### 5e. x\n")
+    page.write_text("### 5d. Heat\n" + "".join(f"| {h} |\n" for h in r.COOLING) + "| row |\n- line\n### 5e. x\n")
     said = {"ddr_gate.sh": f"md5 {mark}\nDDR GATE PASS, board md5 {mark}\n", "necks.py": f"md5 {mark[:8]}\nPASS all copper at most 10 K\n",
-            "field.py": f"md5 {mark[:8]}\n" + "| row |\n" * 14 + "- line\n", "cooling.py": f"md5 {mark[:8]}\n" + "| row |\n" * 17, "heat_list.py": "PASS README names every condition"}
+            "field.py": f"md5 {mark[:8]}\n" + "| row |\n" * 14 + "- line\n", "cooling.py": f"md5 {mark[:8]}\n" + "".join(f"| {h} |\n" for h in r.COOLING) + "| row |\n" * 22, "heat_list.py": "PASS README names every condition"}
     monkeypatch.setattr(r, "ROOT", rel.root)
     monkeypatch.setattr(r, "x5r_parts", lambda sch: ["C1", "C2"])
 
@@ -293,10 +293,13 @@ def test_the_calculations_fail_on_a_broken_run_and_on_another_board(rel, monkeyp
     assert run(necks_py=f"md5 {mark[:8]}\n") == ["Temperature of the supply copper"]
     assert run(necks_py="md5 00000000\nPASS all copper at most 10 K") == ["Temperature of the supply copper"]
     assert run(cooling_py=said["cooling.py"] + "| other |") == ["Temperature with heatsinks and other air"]
+    for head in r.COOLING:          # it exits 0 without the last table when it got no list of capacitors
+        assert run(cooling_py=said["cooling.py"].replace(f"| {head} |", "| row |")) == ["Temperature with heatsinks and other air"]
+    assert run(cooling_py=said["cooling.py"].replace("| row |\n", "", 1)) == ["Temperature with heatsinks and other air"]
     assert run(field_py=said["field.py"] + "- other") == ["Temperature map"]
     assert run(heat_list_py=(1, "FAIL", "")) == ["README names every condition above a limit"]
     monkeypatch.setattr(r, "x5r_parts", lambda sch: 1 / 0)
-    assert run() == ["Temperature of the X5R capacitors"]
+    assert run() == ["Temperature of the X5R capacitors"] and not any("cooling.py" in x.command and x.ok for x in rel.rows)
 
 
 # Tools a Proof line names that are no check of the finished board
