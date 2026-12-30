@@ -906,6 +906,9 @@ TV-out (1d) is not used, and its supply is inside its limits since U10.
 | Skew between the outputs of a group, package included | 100 ps |
 | Drive and edge of the memory (D p19, p23) | 30.9 to 46 Ohm, 114 to 327 ps |
 | Termination in the memory (its setting is 60 Ohm) | 54 to 99 Ohm |
+| Capacitance at the balls | SoC 1 and 3 pF, memory 0.75 to 2.3 pF |
+| Level the SoC needs when it reads | like the memory (135 mV over VREF), and 50 mV |
+| Capacitance of a via | 0.5 pF |
 | Path of the return current | both bounds, "capacitors" and "planes"; the lower result counts |
 | Left out | noise of many lines switching at once |
 
