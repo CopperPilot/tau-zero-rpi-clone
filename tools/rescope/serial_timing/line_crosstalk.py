@@ -9,9 +9,8 @@ def aggr(net):
     if len(ps)<2: return r
     q=max(itertools.combinations(ps,2),key=lambda k:hypot(k[0][1].x-k[1][1].x,k[0][1].y-k[1][1].y))
     for a,b in ((q[0][0],q[1][0]),(q[1][0],q[0][0])):
-        try: r.append(line(net,a,b))
-        except Exception as e: print('   no way for',net,a,b,repr(e)[:80])
-    return r
+        r.append(rules.way(net,lambda:line(net,a,b)))
+    return [q for q in r if q is not None]
 SUP=tuple(k for k in board.nets() if k and (k=='GND' or k.startswith('+') or k in POWER)); AG={}
 def agg(net):
     if net not in AG: AG[net]=[(a,[a.drive(ra,w*2e-12,w*5e-12) for ra in(25.,50.,100.)]) for a in aggr(net)]

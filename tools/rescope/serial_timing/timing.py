@@ -1,35 +1,49 @@
-"""Peaks, set-up and hold with the resistors where they are. usage: timing.py BOARD SD|WL LINE_CROSSTALK.json CLOCK_CROSSTALK.json
-set-up = T/2 - 0.625 + clock first - data late. hold = T/4 - 0.625 + data first - clock last. Assumed: driver of U1 35 to 234 ohm at level 0 (data), 31.5 to 65 at level 3 (clocks), and edges of 0.3, 1 and 2 ns"""
+"""Peaks, set-up and hold with the resistors where they are, and the clock. usage: timing.py BOARD SD|WL LINE_CROSSTALK.json CLOCK_CROSSTALK.json
+set-up = T/2 - 0.625 + clock first - data late. hold = T/4 - 0.625 + data first - clock last. Ends with an error if a signal in any case does not cross its level."""
 from pathlib import Path; HERE=Path(__file__).resolve().parent; exec((HERE/'resistors.py').read_text())
-XT,XC=json.load(open(sys.argv[3])),json.load(open(sys.argv[4]))
+XT,XC=json.load(open(sys.argv[3])),json.load(open(sys.argv[4])); from rules import worst,figure,least
 def noise(n,way,r): k=(32,50,130,234) if way=='H' else (15,35,50); return XT[f'{n}|{way}|{min(k,key=lambda q:abs(q-r))}']/V
-HI,LO=(.625,.25) if SD else (.7,.2); CF=(2.,5.,10.) if SD else (2.,5.); TR=(.3,1.,2.); o=[]
+HI,LO=(.625,.25) if SD else (.7,.2); CF=(2.,5.,10.) if SD else (2.,5.); TR=(.3,1.,2.); lim=.3 if SD else .5
+SHEET,PEAK=('SanDisk p11, Samsung p7','SanDisk p9, Samsung p3') if SD else ('CYW43438 p82','CYW43438 p60')
+print(f"""Calculated, not measured. Assumed:
+  drivers of U1: clock 31.5 to 65 ohm (level 3), CMD and data 35 to 234 ohm (level 0), carried over from PF2; peaks also at 25 ohm. Far side when it drives: 15 to 50 ohm
+  edges 0.3, 1 and 2 ns; load {', '.join(f'{c:.0f}' for c in CF)} pF at the {'card and 0.8 pF for each ESD part' if SD else 'radio'}; levels read at {HI:g} and {LO:g} of {V} V; return impedance of the supply planes once and twice
+  U1 sends data half a period after the clock at most, 0.625 ns skew on top; for hold a quarter period, the TYPICAL delay, since H616 p42 names no least one: hold is not provable
+  crosstalk: all neighbours at once in their worst phase, added in set-up, hold, read and clock times. The PEAKS ARE WITHOUT CROSSTALK
+Limits: set-up at least 6 ns, hold at least 2 ns, clock high and low at least 7 ns, clock edges at most 3 ns ({SHEET}). Peak at the far end at most {lim} V outside the supply ({PEAK}), at U1 0.3 V (H616)
+Read by U1: no limit published for its set-up and hold, the figures stand without one. They take 14 ns at most and 2.5 ns at least from clock to data ({SHEET})""")
+o=[]
+def times(x,v,hi,lo):
+    try: return judge(x,v,hi,lo)
+    except StopIteration: return None
 if SD: h=walk('Net-(U1B-PF2)','U1.K1','RS4.2'); c=walk('SDC0_CLK','RS4.1','TF1.5')
 else: h=(); c=walk('WL_SDIO_CLK','R33.1','UW1.17')
 RAIL.clear(); rails([x for x in(h,c) if x]); pk=0
 for r,t,ci,sc in itertools.product((31.5,50.,65.),TR,CF,(1.,2.)):
     x,v=run(c,r,t*1e-9,ci*1e-12,33.,head=h,Cesd=.8e-12 if SD else 0.,scale=sc); pk=max(pk,v.max()-V,-v.min()); a=XC[f"{IN}CLK|{min((32.,50.,130.,234.),key=lambda q:abs(q-r))}|0.3"]/V
-    for b in(0.,a,-a): j=judge(x,v,HI+b,LO-b); o.append((j['first'],j['late']))
-cf,cl=min(a for a,_ in o),max(b for _,b in o); print(f'clock first {cf:.2f}, last {cl:.2f} ns, peak {pk:.2f} V',flush=True); RES_={}
+    for b in(0.,a,-a): o.append(times(x,v,HI+b,LO-b))
+if any(j is None for j in o): raise rules.Stop(f'clock UNREADABLE in {sum(j is None for j in o)} of {len(o)} cases')
+cf,cl=min(j['first'] for j in o),max(j['late'] for j in o); RES_={}
+# judge() reads a clock of 20 ns with 10 ns each way: at 40 MHz and 45 % duty the shorter part lasts 11.25 ns at the driver
+print(f"clock first {cf:.2f}, last {cl:.2f} ns, peak {pk:.2f} V (at most {lim})\nclock at 40 MHz, 45 % duty, with crosstalk: high {min(j['high'] for j in o)+1.25:.2f}, low {min(j['low'] for j in o)+1.25:.2f} ns (at least 7), edge {max(max(j['rise'],j['fall']) for j in o):.2f} ns (at most 3)\nclock, {alone([*h,*c])}",flush=True)
 for n in LINES:
-    A,B=chains(n); lim=.3 if SD else .5
+    A,B=chains(n); print(f"   {n}, {alone(A+B)}")
     for tag,tol in (('1 %',.01),('3 %',.03)):
         over=lambda way,r:max(max(v.max()-V,-v.min()) for ci in(CF if way=='H' else(2.,5.)) for sc in(1.,2.) for R in(RNOM*(1-tol),RNOM*(1+tol)) for v in [run(B if way=='H' else rev(A),r,.3e-9,ci*1e-12,R,head=A if way=='H' else rev(B),scale=sc)[1]])
         oh={r:over('H',r) for r in(25.,35.,42.,50.)}; of={r:over('F',r) for r in(15.,25.,35.)}
-        w=[];bad=0
+        w,w0,z=[],[],[]
         for R,r,ci,sc,t in itertools.product((RNOM*(1-tol),RNOM*(1+tol)),(35.,50.,65.,100.,130.,180.,234.),CF,(1.,2.),TR):
             x,v=run(B,r,t*1e-9,ci*1e-12,R,head=A,scale=sc); a=noise(n,'H',r)
-            for b in(a,-a,0.):
-                try: j=judge(x,v,HI+b,LO-b); w.append((j['late'],j['first'],r,b))
-                except StopIteration: bad+=1
-        l=max(w); f1=min(w,key=lambda q:q[1]); l0=max(q for q in w if q[3]==0); z=[]
+            for b in(a,-a,0.): j=times(x,v,HI+b,LO-b); w.append(j and (j['late'],j['first'],r)); w0+=w[-1:]*(b==0)
         for R,r,ci,sc,t in itertools.product((RNOM*(1-tol),RNOM*(1+tol)),(15.,35.,50.),(2.,5.),(1.,2.),TR):
             x,v=run(rev(A),r,t*1e-9,ci*1e-12,R,head=rev(B),scale=sc); a=noise(n,'F',r)
-            for b in(a,-a,0.):
-                try: j=judge(x,v,.7+b,.3-b); z.append((j['late'],j['first']))
-                except StopIteration: bad+=1
-        su=lambda T:T/2-.625+cf-l[0]; RES_[n,tag]=dict(oh=oh,of=of,su=su(25),ho=6.25-.625+f1[1]-cl)
-        print(f"{n:4}{tag}: at the far end, U1 25/35/42/50 ohm "+' '.join(f'{v:.2f}' for v in oh.values())+f" V (limit {lim}) | at U1, far 15/25/35 ohm "+' '.join(f'{v:.2f}' for v in of.values())+f" (limit 0.3) | set-up 40 MHz {su(25):.2f}, 37.5 {su(1e3/37.5):.2f} (driver {l[2]:.0f}; without crosstalk {su(25)+l[0]-l0[0]:.2f}) | hold {RES_[n,tag]['ho']:.2f} | read: clock + 14 + data {cl+14+max(z)[0]:.2f}, hold {cf+2.5+min(q[1] for q in z):.2f}"+(f' UNREADABLE {bad}' if bad else ''),flush=True)
+            for b in(a,-a,0.): j=times(x,v,.7+b,.3-b); z.append(j and (j['late'],j['first']))
+        l,f1=worst(w,max),worst(w,lambda q:min(k[1] for k in q)); l0=worst(w0,max); zl,zf=worst(z,max),worst(z,lambda q:min(k[1] for k in q))
+        su=lambda T,l:None if l is None else T/2-.625+cf-l[0]; q=RES_[n,tag]=dict(oh=oh,of=of,su=su(25,l),ho=None if f1 is None else 6.25-.625+f1-cl,rs=None if zl is None else cl+14+zl[0],rh=None if zf is None else cf+2.5+zf)
+        bad=sum(k is None for k in w+z)
+        print(f"{n:4}{tag}: at the far end, U1 25/35/42/50 ohm "+' '.join(f'{v:.2f}' for v in oh.values())+f" V (at most {lim}) | at U1, far 15/25/35 ohm "+' '.join(f'{v:.2f}' for v in of.values())+f" V (at most 0.3) | set-up 40 MHz {figure(q['su'],6)}, 37.5 MHz {figure(su(1e3/37.5,l),6)} ("+(f'driver {l[2]:.0f}; ' if l else '')+f"without crosstalk {figure(su(25,l0))}) | hold {figure(q['ho'],2)} | read, no limit published: clock + 14 + data {figure(q['rs'])}, hold {figure(q['rh'])} ns"+(f' | UNREADABLE cases {bad} of {len(w+z)}' if bad else ''),flush=True)
+good=True
 for tag in('1 %','3 %'):
-    q={n:RES_[n,tag] for n in LINES}; m=lambda k:min((v[k],n) for n,v in q.items()); x=lambda k,r:max((v[k][r],n) for n,v in q.items())
-    print(f"WORST {tag}: set-up {m('su')[0]:.2f} {m('su')[1]} | hold {m('ho')[0]:.2f} {m('ho')[1]} | far end 35 ohm {x('oh',35.)[0]:.2f} {x('oh',35.)[1]}, 25 ohm {x('oh',25.)[0]:.2f} {x('oh',25.)[1]} | U1 15 ohm {x('of',15.)[0]:.2f} {x('of',15.)[1]}")
+    q={n:RES_[n,tag] for n in LINES}; x=lambda k,r:max((v[k][r],n) for n,v in q.items()); s,h_,rs,rh=(least(q,k) for k in('su','ho','rs','rh')); good&=all(k[1] for k in(s,h_,rs,rh))
+    print(f"WORST {tag}: set-up {s[0]} (at least 6 ns) | hold {h_[0]} (at least 2 ns, not provable) | peak without crosstalk, far end 35 ohm {x('oh',35.)[0]:.2f} {x('oh',35.)[1]}, 25 ohm {x('oh',25.)[0]:.2f} {x('oh',25.)[1]} (at most {lim} V) | U1 15 ohm {x('of',15.)[0]:.2f} {x('of',15.)[1]} (at most 0.3 V)")
+if not good: raise rules.Stop('a signal does not cross its level in every case, see UNREADABLE')

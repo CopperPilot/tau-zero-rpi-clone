@@ -1,6 +1,6 @@
 """A clock or data line of a card or radio port with its real return path. Calculation only.
 Common part: exec() by the scripts beside it, with BOARD.kicad_pcb as the first argument. Makes no file."""
-import sys; from pathlib import Path; sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+import sys; from pathlib import Path; sys.path[:0]=[str(Path(__file__).resolve().parents[k]) for k in(0,1)]; import rules
 import numpy as np, pdn, networkx as nx, shapely as sh, itertools
 from math import pi,log,sqrt,hypot
 from pathlib import Path
@@ -10,6 +10,12 @@ from rea_hardware.gates.reference import filled_planes
 P=Path(sys.argv[1]); board=routing.load(P,P.with_suffix('.kicad_pro')); root=sx.load(P); st=board.stack; order=list(st.copper)
 G,M=pdn.planes(root),pdn.values(root); POWER=('+0V9_VDD_CPU','+0V9_VDD_SYS','+3V3','+1V35_VCC_DRAM','+3V3_VCC_IO','+5V')
 FILL={n:filled_planes(root,n) for n in ('GND',)+POWER}
+def bare():     # GND and supply zones without a fill
+    for z in root:
+        if isinstance(z,list) and z[0]=='zone' and not any(isinstance(q,list) and q[0] in('keepout','filled_polygon') for q in z):
+            n=next((str(q[-1]) for k in('net_name','net') for q in z if isinstance(q,list) and q[0]==k),'')
+            if n in FILL: yield n
+rules.fills({l:g.area for l,g in FILL['GND'].items() if g is not None},board.outline.area,list(bare()))
 F=np.arange(1,121)*50e6; V=3.4; GV=np.array([(v.x,v.y) for v in board.vias if v.net=='GND'])
 Y0={}; y=0.
 for i,n in enumerate(order): Y0[n]=(y,y+st.cu_t[n]); y+=st.cu_t[n]+(st.gaps[i][0] if i<len(st.gaps) else 0)
@@ -78,6 +84,8 @@ def walk(net,a,b):
         elif o[0]=='run' and clean and clean[-1][0]=='run' and clean[-1][1:3]==o[1:3]: clean[-1][4]+=o[4]; clean[-1][6]=o[6]
         else: clean.append(o)
     return clean
+def alone(c):
+    a=[o[4] for o in c if o[0]=='run' and o[2] is None]; return f"no plane beside it: {sum(q for q in a if q>1):.1f} mm in pieces over 1 mm, taken as 105 ohm, and {sum(q for q in a if q<=1):.1f} mm in shorter pieces, taken as inductance"
 RAIL={}
 def rails(chains):
     """Impedance matrix of each power plane seen at the places where a line enters and leaves it, and to the SoC balls."""
