@@ -3207,14 +3207,6 @@
         "max_ns": 10000000
       },
       {
-        "id": "clock-inside",
-        "role": "dependency",
-        "before": "U1.A16@release",
-        "after": "U1.B11@stable",
-        "source": "The SoC makes this delay itself: Allwinner H616 Hardware Design Guide V1.0 PDF p10, after RESET the 24 MHz clock is put out, \"controlled internally\". The 4 ms are T3 of H616 v1.0 section 5.11.1. No part of the board acts on it",
-        "min_ns": 4000000
-      },
-      {
         "id": "script-after-available",
         "role": "dependency",
         "before": "UW1.22@available",
@@ -3239,14 +3231,6 @@
         "min_ns": 1900000000
       },
       {
-        "id": "script-both-low",
-        "role": "dependency",
-        "before": "UW1.12@both_low",
-        "after": "UW1.12@hold",
-        "source": "firmware/boot/boot.cmd drives PG18 and PG19 low, then `sleep 3`, before it loads the kernel. Counted as 2.9 s. Only for a start by this script, not for a kernel started by hand over FEL. R15 and RW21, 100k to GND, hold them low before",
-        "min_ns": 0
-      },
-      {
         "id": "script-wl",
         "role": "dependency",
         "before": "UW1.12@hold",
@@ -3259,14 +3243,6 @@
         "role": "dependency",
         "before": "UW1.12@hold",
         "after": "UW1.34@high",
-        "source": "firmware/boot/boot.cmd drives PG18 and PG19 low, then `sleep 3`, before it loads the kernel. Counted as 2.9 s. Only for a start by this script, not for a kernel started by hand over FEL",
-        "min_ns": 2900000000
-      },
-      {
-        "id": "script-restart",
-        "role": "dependency",
-        "before": "UW1.12@hold",
-        "after": "UW1.12@either_reasserted",
         "source": "firmware/boot/boot.cmd drives PG18 and PG19 low, then `sleep 3`, before it loads the kernel. Counted as 2.9 s. Only for a start by this script, not for a kernel started by hand over FEL",
         "min_ns": 2900000000
       },

@@ -1,4 +1,4 @@
-"""Owner decisions of 28 and 29 Dec: a row of TABLES.md section 8 may move behind the order only with a BRINGUP.md step that has a limit."""
+"""Owner decisions of 28, 29 and 30 Dec: a row of TABLES.md section 8 may move behind the order only with a BRINGUP.md step that has a limit."""
 import json
 from pathlib import Path
 import re
@@ -8,12 +8,12 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 TABLES, BRINGUP, CHECKLIST, README, WAIVERS = ((ROOT / p).read_text() for p in (
     "docs/fab/electrical/TABLES.md", "firmware/BRINGUP.md", "docs/rescope/CHECKLIST.md", "README.md", "docs/WAIVERS.md"))
-# docs/BRIEF.md, owner decision 4 of 28 Dec, 6 of 29 Dec and "Added later on 29 Dec": these rows and no other
+# docs/BRIEF.md, owner decision 4 of 28 Dec, 6 of 29 Dec, "Added later on 29 Dec", and 1 and 2 of 30 Dec: these rows and no other
 MOVED = {"2": "11.2", "3": "11.3", "6a": "11.4", "8": "11.5", "8a": "11.6", "9": "11.7", "11": "11.8", "12": "11.9", "15": "11.10", "16": "11.11",
-         "19": "11.2", "20": "11.11", "21": "11.13", "22": "11.18"}
+         "19": "11.2", "20": "11.11", "21": "11.13", "22": "11.18", "23": "11.19", "24": "11.24"}
 ACCEPTED = {"6": "2.8 V", "13": "not required", "18": "README"}      # decisions 3, 4 and 5 of 29 Dec
 STEPS = {**MOVED, "U8 spikes": "11.1", "DDR_VREF": "11.14", "3.3 V at the header": "11.15", "SDIO pull-ups": "11.16", "poweroff": "11.17",
-         "AVCC off": "11.19", "+3V3 rise": "11.20", "LPO jitter": "11.21", "USB": "11.22", "ripple": "11.23", "DDR3L start": "11.24"}
+         "+3V3 rise": "11.20", "LPO jitter": "11.21", "USB": "11.22", "ripple": "11.23"}
 MARK = "**R9, first board**"
 NUMBER = r"\d+(\.\d+)? ?(V|mV|A|ppm|C|dB|ms|kOhm|errors|plug-ins)\b|\d ?%"
 
@@ -46,6 +46,9 @@ def test_exactly_the_rows_of_the_owner_moved():
             "- PMIC and U3 efficiency at full load - PMIC restart after an undervoltage") in brief
     assert "VCC_IO" in rows["19"] and "VCC_PLL" in rows["19"] and "PMIC and U3" in rows["20"] and "undervoltage" in rows["21"]
     assert "LW1: " + MARK in rows["11"]
+    for words in ('"DDR3L start" (TABLES.md section 2a) moves to R9', '"AVCC off while the PMIC is off" (section 2a) moves to R9', "I accept that a bad result could cost one board"):
+        assert words in brief
+    assert "AVCC off" in rows["23"] and "DDR3L start" in rows["24"] and "**Open.** Not named by any owner decision" in rows["25"]
     assert "antenna layout (section 6) must pass before the order" in rows["12"]
 
 
@@ -154,7 +157,7 @@ def test_nothing_waits_for_the_owner_and_the_step_for_c54_is_linked():
 
 def test_what_the_owner_did_not_name_stays_open():
     """His answers close only the points named (docs/BRIEF.md, end)."""
-    for item, words in {"R4.04": "copper of the final layout", "R4.05": "final copper", "R4.08": "AVCC off while the PMIC is off", "R4.10": "keep-out of the AP6212"}.items():
+    for item, words in {"R4.04": "copper of the final layout", "R4.05": "final copper", "R4.08": "RESET of the SoC against +1V35", "R4.10": "keep-out of the AP6212"}.items():
         line = re.search(rf"^- \[ \] {re.escape(item)} .*\n  - Proof: .*$", CHECKLIST, re.M)[0]
         assert words in line and re.search(r"\*\*(waiting for the layout|missing[^*]*)\*\*", line), item
 
@@ -196,7 +199,7 @@ def test_automatic_power_on_waits_for_the_first_board_and_is_not_a_pass():
     assert "TPS3808" not in dcdc3 and "not needed" in dcdc3
     for item in ("R4.08", "R4.10"):
         line = re.search(rf"^- \[ \] {re.escape(item)} .*\n  - Proof: .*$", CHECKLIST, re.M)[0]
-        assert "AVCC off while the PMIC is off" in line and "DDR3L start" in line, item
+        assert "RESET of the SoC against +1V35" in line and "30 Dec" in line, item
 
 
 def rows_of_2a():
@@ -207,14 +210,32 @@ def rows_of_2a():
 def test_no_row_of_2a_passes_on_a_precedent_and_open_rows_name_their_step():
     """Mark P supports a decision and does not pass a row (legend)."""
     rows = rows_of_2a()
-    assert "One exception" not in TABLES and len(rows) == 17
+    assert "One exception" not in TABLES and len(rows) == 18
     for name, *_, basis, result in rows:
         assert not (basis == "P" and "PASS" in result), name
         if "OPEN" in result:
             number, = set(re.findall(r"\bR9\.\d+", result)) - {"R9.15"}
             assert re.search(r"BRINGUP\.md (11\.\d+|step 6b)", result) and re.search(rf"^- \[ \] {re.escape(number)} ", CHECKLIST, re.M), name
-    left = {name for name, *_, result in rows if "not moved it to R9" in result}
-    assert left == {"AVCC off while the PMIC is off", "DDR3L start: supply, RESET, CKE"}
+    assert {name for name, *_, result in rows if "no owner decision names it" in result} == {"RESET of the SoC against +1V35"}
+    moved = {name: result for name, *_, result in rows if result.startswith("**R9, first board**")}
+    assert set(moved) == {"Automatic power-on at plug-in", "AVCC off while the PMIC is off", "DDR3L start: supply, RESET, CKE"}
+    assert all("**not proven**" in result and "PASS" not in result for result in moved.values())
+
+
+def test_the_two_steps_of_30_dec_have_the_limits_the_owner_asked_for():
+    avcc, start = step_text("11.19"), step_text("11.24")
+    assert "AVCC (C57.1) at most **100 mV**" in avcc and "+1V8 (TP5) at most **400 mV**" in avcc and "100 mV on AVCC is our own choice" in avcc
+    for words in ("at most **200 ms**", "**0 errors**", "**Rise over 200 ms, memory test with 0 errors:**", "Order no more boards", "**000200eb**", "`fab/ca-dri`"):
+        assert words in start, words
+    row, = [line for line in BRINGUP.splitlines() if line.startswith("| 6b |")]
+    assert "+1V8 at most 400 mV, AVCC at most 100 mV" in row
+
+
+def test_the_readme_has_the_three_rules_for_the_thin_board():
+    """Owner decision 3 of 30 Dec."""
+    thin = README[README.index("### The board is thin"):README.index("### The two USB-C connectors")]
+    for words in ("Support the header when you fit a HAT", "When you pull a HAT off, hold the board down at the header", "Do not bend a plugged-in USB-C cable sideways", "16 mm long and 6 mm wide"):
+        assert words in thin, words
 
 
 def test_the_ddr3l_row_has_the_numbers_of_critical_json():
@@ -267,4 +288,4 @@ def test_r56_and_the_room_it_leaves():
     room = .4 / (10e3 * 1.01 * 1.025) * 1e6 - .4
     assert round(room) == 38 and "about 38 uA from a display is enough" in TABLES
     row, = [r for r in rows_of_2a() if r[0] == "AVCC off while the PMIC is off"]
-    assert "R56 10k" in row[1] and "38 uA" in row[3] and "**OPEN**" in row[-1]
+    assert "R56 10k" in row[1] and "38 uA" in row[3] and "**not proven**" in row[-1]

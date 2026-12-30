@@ -41,13 +41,13 @@ def test_no_other_section_is_dropped():
 
 
 def test_the_radio_bounds_are_those_of_the_firmware():
-    """rea/critical.json proves nine steps of the radio with these figures. A shorter wait in the firmware must fail here."""
+    """rea/critical.json proves seven steps of the radio with these figures. A shorter wait in the firmware must fail here."""
     row = {r["id"]: r for r in CFG["startup"]["relations"]}
     root = Path(__file__).resolve().parents[1] / "firmware"
     script = [line.split("#")[0].split() for line in (root / "boot/boot.cmd").read_text().splitlines()]
     script = [w for w in script if w]
     assert script[:2] == [["gpio", "clear", "PG18"], ["gpio", "clear", "PG19"]] and script[2][0] == "sleep"
-    for name in ("script-wl", "script-bt", "script-restart"):
+    for name in ("script-wl", "script-bt"):
         assert row[name]["min_ns"] == int(script[2][1]) * 10**9 - 10**8
     # U-Boot's default is 2 s. The built configuration is not in the repository, so it is read only where there is one
     source, built = root / "u-boot/configs/tau-zero_defconfig", root / "out/u-boot.config"
@@ -61,7 +61,9 @@ def test_the_radio_bounds_are_those_of_the_firmware():
 
 
 def test_no_bound_is_claimed_where_only_a_board_can_tell():
-    """These have no published bound. Whoever adds a dependency for one needs a source and a review."""
+    """These have no published bound. Whoever adds a dependency for one needs a source and a review.
+    oscillator: made inside the SoC, and no source promises its 4 ms. radio-restart: the wait of boot.cmd covers only the start of the board.
+    Later two Linux drivers switch WL and BT independently, so both can be low for under 10 ms."""
     from rea_hardware.gates import sequence
     rows = [sequence.Relation(**r) for r in CFG["startup"]["relations"]]
     pins = CFG["startup"]["pins"]
@@ -70,7 +72,7 @@ def test_no_bound_is_claimed_where_only_a_board_can_tell():
     assert not contradiction
     open_ = {r.id for r in rows if r.role == "requirement" and not all(
         (a, b) in paths and paths[a, b].key >= bound.key for a, b, bound in sequence._edges(r, events))}
-    assert open_ == {"io-pll", "dram-stable", "reset-pll", "reset-io", "reset-sys", "reset-cpu", "reset-dram", "ramp-vbat", "ramp-io",
+    assert open_ == {"oscillator", "radio-restart", "io-pll", "dram-stable", "reset-pll", "reset-io", "reset-sys", "reset-cpu", "reset-dram", "ramp-vbat", "ramp-io",
                      "ddr3-ramp", "ddr3-reset-low", "ddr3-cke-low", "ddr3-cke-active", "ddr3-clock", "ddr3-txpr"}
     assert CFG["clock_paths"]["WL_LPO"]["bounded_jitter_ppm"] is None
 

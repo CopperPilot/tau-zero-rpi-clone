@@ -565,6 +565,7 @@ def inside(args):
 
     rel.tool("tools/review_package.py", [rel.out / "package"], item="Package", judge=packaged)
     fab = rel.out / "package/fab"
+    rel.tool("tools/rescope/board_mm.py", [ROOT / PCB, "--zip", fab / f"{SLUG}-gerbers.zip", "--files"], item="Thickness and build in board and fab files")
     try:
         other = list(published(ROOT, fab))
     except OSError as exc:

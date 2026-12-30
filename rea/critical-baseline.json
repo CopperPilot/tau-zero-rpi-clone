@@ -9211,10 +9211,6 @@
   "value": "0eeb1bb6c1fd845d",
   "sense": "equal"
  },
- "startup.clock-inside.min_ns": {
-  "value": 4000000,
-  "sense": "min"
- },
  "startup.script-after-available.min_ns": {
   "value": 0,
   "sense": "min"
@@ -9227,10 +9223,6 @@
   "value": 1900000000,
   "sense": "min"
  },
- "startup.script-both-low.min_ns": {
-  "value": 0,
-  "sense": "min"
- },
  "startup.script-wl.min_ns": {
   "value": 2900000000,
   "sense": "min"
@@ -9239,16 +9231,8 @@
   "value": 2900000000,
   "sense": "min"
  },
- "startup.script-restart.min_ns": {
-  "value": 2900000000,
-  "sense": "min"
- },
  "startup.sdio-after-enable.min_ns": {
   "value": 1000000000,
-  "sense": "min"
- },
- "startup.clock-inside.strict": {
-  "value": false,
   "sense": "min"
  },
  "startup.script-after-available.strict": {
@@ -9263,19 +9247,11 @@
   "value": false,
   "sense": "min"
  },
- "startup.script-both-low.strict": {
-  "value": false,
-  "sense": "min"
- },
  "startup.script-wl.strict": {
   "value": false,
   "sense": "min"
  },
  "startup.script-bt.strict": {
-  "value": false,
-  "sense": "min"
- },
- "startup.script-restart.strict": {
   "value": false,
   "sense": "min"
  },

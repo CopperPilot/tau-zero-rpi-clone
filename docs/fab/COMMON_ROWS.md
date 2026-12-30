@@ -344,6 +344,21 @@ For comparison only, no support: the other 3.3 V balls of this board, which has 
 - **Not shown:** the ripple at the ball in millivolts. The edge rate of the port and the capacitance in package and chip are not published. That holds for every ball above.
 - **To repeat on the release board**, also because it may become 1.0 mm thick.
 
+## RESET of the SoC while VCC_DRAM waits at the default of the PMIC: DRAFT B26, 30 Dec 2026, not applied
+
+Step `reset-dram` of `rea/critical.json`. The owner moved "DDR3L start" to R9 on 30 Dec; his words name supply, RESET, CKE and clock of the memory, **not this step**.
+
+| # | Limit | Old | New | Source supporting the new value | Ours | Risk at bring-up |
+|---|---|---|---|---|---|---|
+| DRAFT B26 | +1V35 inside 90 to 110 % of its nominal value 8 ms before the SoC's RESET rises (`startup.reset-dram`, T2 of H p55), this rail alone | 8 ms at 1.36 V +/-10 % | on at the default of the PMIC when RESET rises; at its set value before the DRAM controller starts | MangoPi MQ-Quad: H616, AXP313A, DDR3, DCDC3 = VCC_DRAM, PWROK = RESET (its schematic, R2 of TABLES). Its U-Boot settings have `CONFIG_AXP313_POWER=y` and `CONFIG_AXP_DCDC3_VOLT=1500`: the loader sets the rail over I2C, and it can run only after RESET. The owner of those settings reports a kernel built on that board in 712 minutes | The same circuit and the same order. Default expected about 0.9 V, not published for our lot | The SoC does not start, or leakage inside it, unseen |
+
+- **Does the waiver rule cover it? Not to the letter.** BRIEF asks for a working H616 board *measured* on the same parameter. On the MQ-Quad nobody published the voltage at RESET. That it is the default follows from the order of the steps, unless its PMIC is set to 1.5 V at the factory. So it is an inference from a working board, not a measurement.
+- **For it:** the boot ROM and SPL run from SRAM. The loader sets the rail before it starts the DRAM controller (U-Boot `board/sunxi/board.c`). RD6 holds RESET of the DRAM low all the time, and 0.9 V is under every absolute maximum.
+- **Against it:** H p55 names VCC_DRAM among the rails of T2 and gives no exception. No statement of Allwinner was found.
+- **Weaker support:** a cover letter of the U-Boot maintainer (Oct 2023) says that the DRAM rail of these boards is "typically at 900mV" at the start (DCDC3.md, row 1).
+- **Sources:** https://github.com/hyx0329/archlinux-allwinner-h616 (branch dev, `u-boot/patches/defconfigs/mangopi_mq_quad_defconfig` and README), read 30 Dec. Its README says 1350 mV DDR3L while the setting is 1500 mV. That contradiction is not cleared up; both are over the default.
+- **To decide by the coordinator:** accept this kind of support, or ask the owner. Until then the step stays open and the gate red.
+
 ## Accepted waivers reach the gates
 
 - **One reader:** `limits.waived()` in `tools/rescope/limits.py` reads the first table of WAIVERS.md, as before. Two places ask it: `limits.py` for values in the profile, `answers.py` for findings of the gates. `answers.py` serves `board.critical` (`check_design.py`, `split_critical.py`), `board.high_speed`, `board.ddr`, `board.decoupling`, `board.route_quality` (`release.py`, `--base`) and `ddr_limits.py`.

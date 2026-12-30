@@ -26,11 +26,11 @@ Values marked **TBF** depend on the final layout. They are *to be filled from th
 
 The board is 1.0 mm thick and bends more easily than one of 1.6 mm. Bending can crack the solder joints under the SoC and the memory chip, and you would not see it.
 
-- **Before you press a HAT on, put a spacer under the middle of the 40-pin header**, or press the HAT on before you screw the board down, with the board on a flat, hard, insulating surface. Without support in the middle the calculated strain is too high.
+- **Support the header when you fit a HAT: put a spacer under the middle of the 40-pin header** before you press, or press the HAT on before you screw the board down, with the board on a flat, hard, insulating surface. Without support in the middle the calculated strain is too high.
 - The spacer goes against the header's legs on the back. It must not conduct, must be firm, and may be at most 16 mm long and 6 mm wide: centred on the header, from the board edge inwards. It must touch no part. The legs stand out by about 2.0 mm.
-- **To pull a HAT off, hold the board at the header** and pull straight, evenly at both ends. Do not rock it and do not hold the board by the far edge.
+- **When you pull a HAT off, hold the board down at the header** and pull straight, evenly at both ends. Do not rock it and do not hold the board by the far edge.
 - **Do not press on the SoC**, also not to stick a heatsink on: support the board from behind, without pressing on the parts there.
-- **Do not lever a cable in a USB-C socket or in the HDMI socket, up, down or sideways.** Fix the cables so that they do not pull on the board. A bending load that the USB standard tests plugs with (0.75 Nm) is too much for this board. Plugging in straight is fine.
+- **Do not bend a plugged-in USB-C cable sideways**, nor up or down. The same goes for the HDMI cable. Fix the cables so that they do not pull on the board. A bending load that the USB standard tests plugs with (0.75 Nm) is too much for this board. Plugging in straight is fine.
 
 Calculated with our plate model, not measured: [table](docs/fab/electrical/TABLES.md#10-bending-of-the-10-mm-board).
 

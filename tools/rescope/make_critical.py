@@ -234,15 +234,11 @@ def startup():
         ("tcxo-rc", "dependency", "Y3.2@start", "Y3.2@at_1v6", 3_600_000, 10 * ms,
          "RW22 10k into CW27 1 uF, integrated with the Samsung CL03A105MP3NSN DC bias curve. Short end: +3V3 at 3.40 V in "
          "0.3 ms, capacitor -20 % tolerance, -15 % temperature, -5 % ageing. Long end: 3.236 V in 3 ms, +20 %, +15 %"),
-        ("clock-inside", "dependency", "U1.A16@release", "U1.B11@stable", 4 * ms, None,
-         "The SoC makes this delay itself: Allwinner H616 Hardware Design Guide V1.0 PDF p10, after RESET the 24 MHz clock is put out, "
-         "\"controlled internally\". The 4 ms are T3 of H616 v1.0 section 5.11.1. No part of the board acts on it"),
         *((f"script-after-{n}", "dependency", f"UW1.22@{n.replace('-', '_')}", "UW1.12@hold", 0, None, card) for n in ("available", "ninety-percent")),
         ("script-after-lpo-supply", "dependency", "Y3.2@full", "UW1.12@hold", 1900 * ms, None,
          card + ". U-Boot then counts CONFIG_BOOTDELAY=2, 2 s, before the script. Less 0.1 s for RW22 and CW27 (10.1k x 1.38 uF = 14 ms, seven times)"),
-        ("script-both-low", "dependency", "UW1.12@both_low", "UW1.12@hold", 0, None, boot + ". R15 and RW21, 100k to GND, hold them low before"),
         *((f"script-{n}", "dependency", "UW1.12@hold", f"{e}", 2900 * ms, None, boot) for n, e in
-          (("wl", "UW1.12@high"), ("bt", "UW1.34@high"), ("restart", "UW1.12@either_reasserted"))),
+          (("wl", "UW1.12@high"), ("bt", "UW1.34@high"))),
         ("sdio-after-enable", "dependency", "UW1.12@high", "UW1.17@first_access", 1000 * ms, None,
          "post-power-on-delay-ms = 1000 of the mmc-pwrseq node, firmware/u-boot/dts/sun50i-h616-tau-zero.dts. Linux waits that long after WL_REG_ON "
          "before the first command. It also covers the 150 ms after VDDC, which the radio makes itself once it is enabled"),
