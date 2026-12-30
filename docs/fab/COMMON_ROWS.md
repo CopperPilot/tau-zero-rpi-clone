@@ -683,7 +683,9 @@ Step `reset-dram` of `rea/critical.json`. The owner moved "DDR3L start" to R9 on
 
 Scripts: `tools/rescope/ddr_eye.py`. The comparison of the two boards is not in the repository.
 
-## C54 to its ball: DRAFT B32, 30 Dec 2026, not applied
+## C54 to its ball: DRAFT B32, 30 Dec 2026, not supported
+
+**The reviewer does not support it, 30 Dec:** the parameter was changed after the figure was known; the reference has seven parts of about 2.2 uF near the balls, we have two; our VDD_SYS is above the reference from 1.6 to 4.1 MHz, where this part should help. The layout swaps C54 with CP5, or the point stays red and goes to the owner with 5b.
 
 For the board that carries CS7 and CS22 with 2.2 uF (`fab/serr`, h15). Without the two the draft has no ground. It takes the place of B17b, which was refused: 5 mm was our own number.
 
@@ -718,7 +720,7 @@ For the board that carries CS7 and CS22 with 2.2 uF (`fab/serr`, h15). Without t
 
 - **Where 0.51 mm comes from:** commit 0a5e9da of 23 Dec, "five short H616 escapes", for the layout of that time. It names no maker and no calculation. Row 5 of WAIVERS.md replaced the same number for CS9 and CS10.
 - **What stays:** 220 nF, one via, 0.10 mm to foreign tracks, the GND via in the land.
-- The test is not changed. It reads the name only after the review.
+- **The reviewer supports it, 30 Dec**, with his own measurement of both boards. It is entered with the figures of `h15`. `tools/test_rf_6l.py` reads the name; without an accepted row it asks what it asked before.
 
 ## Supply vias of four small capacitors: DRAFTS B28 to B31, 30 Dec 2026, not applied
 
