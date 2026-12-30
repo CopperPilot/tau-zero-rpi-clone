@@ -383,7 +383,7 @@ The change of planes itself costs 0.07 ns. All figures are for R33 = 33 ohm and 
 
 **B25 (shorter lands on UW1) is refused by the coordinator: no support.** AMPAK's p13 draws the terminals wider at the body edge, which looks like castellation, and for that IPC-7351 table 3-9 wants more land, not less. UW1 keeps AMPAK's full lands. The branch fab/uw1-h14 is parked and not to be merged.
 
-**The gap.** On `h12b` it is 0.14 mm as drawn. The pipeline's own design allowance is 0.2 mm, without a publisher; JLCPCB's article asks for 0.3 mm. UW1 cannot move (coordinator, 30 Dec), so it stays 0.14 mm on `h13` and `h14`. The column for 0.20 mm is only for comparison.
+**The gap.** On `h12b` it is 0.14 mm as drawn. The pipeline's own design allowance is 0.2 mm, without a publisher; JLCPCB's article asks for 0.3 mm. UW1 cannot move (coordinator, 30 Dec), so it stays 0.14 mm on `h13` and `h14`.
 
 **B24 has no source that says such a gap is enough.** So it is no row for the coordinator to accept, but a risk for the owner to take or not. The figures:
 
@@ -395,20 +395,20 @@ The change of planes itself costs 0.07 ns. All figures are for R33 = 33 ohm and 
 
 The header also has play in its holes, calculated and not measured. The pins are 0.64 mm square (no tolerance given), 0.905 mm over the corners. JLCPCB's finished hole is 1.10 mm +0.13 / -0.08. How far a pin can go straight towards UW1 or away from it depends on how it sits: least with a corner ahead, (hole - 0.905) / 2, most with its sides parallel to the board edge, sqrt((hole / 2)² - 0.32²) - 0.32. The table takes the worse one each time: the least for "held away", the most for "leaning".
 
-| Left between the bodies, mm. Negative: they touch | Gap 0.14 | Gap 0.20 |
-|---|---|---|
-| Everything as drawn | 0.14 | 0.20 |
-| As drawn, header leaning to UW1, hole 1.10 (play 0.13) | 0.01 | 0.07 |
-| Worst corner, header in the middle of its holes | **-0.035** | 0.025 |
-| Worst corner, header held away from UW1, hole 1.10 (play 0.10) | 0.06 | 0.12 |
-| Worst corner, header held away, smallest hole 1.02 (play 0.06) | 0.02 | 0.08 |
-| Worst corner, header leaning to UW1, hole 1.10 (play 0.13) | **-0.16** | **-0.10** |
-| Worst corner, header leaning, largest hole 1.23 (play 0.21) | **-0.24** | **-0.18** |
+| Left between the bodies, mm. Negative: they touch | Gap 0.14 |
+|---|---|
+| Everything as drawn | 0.14 |
+| As drawn, header leaning to UW1, hole 1.10 (play 0.13) | 0.01 |
+| Worst corner, header in the middle of its holes | **-0.035** |
+| Worst corner, header held away from UW1, hole 1.10 (play 0.10) | 0.06 |
+| Worst corner, header held away, smallest hole 1.02 (play 0.06) | 0.02 |
+| Worst corner, header leaning to UW1, hole 1.10 (play 0.13) | **-0.16** |
+| Worst corner, header leaning, largest hole 1.23 (play 0.21) | **-0.24** |
 
 - **Not in these figures:** the placement error of UW1. JLCPCB commits to none; its blog articles name 0.025 to 0.03 mm for placement machines in general, not for its own work. With 0.03 mm the 0.02 mm of the smallest hole are gone, and at the worst corner the header then does not go in without force. Errors between single holes and pins use up part of the play too.
 - **Risk:** at the extreme the header has to be eased or does not sit flat. No electrical fault: both bodies insulate.
 - **Condition, the "Assembly remark" of the order** (expected as a field of its own beside the PCB remark. Not seen yet: JLCPCB shows the assembly options only after an upload. Its length limit is open, the text has 127 characters): "DP40 (40-pin header): fit after reflow, by hand. Seat it flat and hold it towards the nearest board edge, away from module UW1." The direction is checked on `h12b`: UW1 ends at y 113.85, the header body lies from 113.99 to 118.99, the board edge is at 120.0. It is a request, not a promise of JLCPCB. The question of R8.06 stays recommended with the order.
-- **What a decision changes in the gate:** at 0.20 mm `board.critical` still fails for both bodies at their largest size (0.10 of 0.2 mm), and `answers.py` can read a row for that (`body_gap.DP40/UW1.max_size_mm`). At 0.14 mm it fails for the bodies as drawn, and no row is read for that yet.
+- **What a decision changes in the gate:** `board.critical` fails for the bodies as drawn (0.14 of 0.2 mm), and `answers.py` reads no row for that yet. It is added if the owner accepts.
 - JLCPCB stocks no narrower header.
 
 ## USB-C sockets and the board edge: stays, decided by the coordinator on 30 Dec 2026
