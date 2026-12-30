@@ -636,6 +636,15 @@ AMPAK publishes no keep-out for the AP6212 that we found. Copper or parts too ne
 - **Stop:** under a limit with HDMI off, after 11.9 has passed. No range statement and no order of more boards, the owner decides.
 - **Source:** all figures are our own choice. The radio reaches 72.2 Mbit/s on the air at best (one stream, 20 MHz). A pass shows a usable radio, not that AMPAK's unpublished rule is met.
 
+### 11.28 Header beside the radio
+
+DP40 and UW1 are 0.14 mm apart as drawn. With every tolerance at its worst the two bodies could touch (draft B24 in `docs/fab/COMMON_ROWS.md`).
+- **Instrument:** feeler gauges, a magnifier.
+- **Method:** before the first power-up, every board. Look along the gap between the header's plastic and the can of UW1. Measure under the plastic at both ends and in the middle.
+- **Pass:** the plastic does not touch UW1, and it stands at most **0.3 mm** off the board everywhere.
+- **Stop:** contact, or more than 0.3 mm. Do not press the header down. Look at the joints of UW1 with the magnifier. The board may be used if Wi-Fi passes 11.27; for more boards the owner decides.
+- **Source:** both figures are our own choice.
+
 ## FPC connector J1 (24 contacts, 0.5 mm, 0.4 A per contact)
 
 | Pin | Net | Pin | Net | Pin | Net |

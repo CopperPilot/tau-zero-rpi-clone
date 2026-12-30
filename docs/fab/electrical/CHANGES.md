@@ -398,3 +398,20 @@ R40 and R41 stay at 45.3k and 10k. Only the calculation changes, no part and no 
 - **CW28 stays empty:** a coil there would join the RF pin of the radio to GND for DC, and AMPAK does not say whether that is allowed. R10 blocks DC from CW29 and the antenna.
 - **JLCPCB's BOM check, 30 Dec:** 5 boards of layout D with the three new codes, no shortage.
 - **Better:** the sheet covers 2400 to 2500 MHz, so channel 13 is inside.
+
+## Larger capacitors at VCC_IO, +1V8 and AVCC, 30 Dec 2026 (branch fab/cap-values)
+| Part | Change | LCSC | In the layout |
+|---|---|---|---|
+| CS19 (VCC_IO, at VCC_EPHY) | 100 nF -> 1 uF 10 V X5R 0201 CL03A105MP3NSNC | C170153 | value and order code only, same land |
+| CS12 (+1V8) | 1 uF -> 4.7 uF 6.3 V X5R 0201 GRM035R60J475ME15D | C335103 | **land changes** to `lcsc:C_0201_0603Metric_C335103`: same centres, pads 0.35 instead of 0.46 mm long |
+| C56, C57 (+1V8_AVCC) | 2.2 -> 4.7 uF 6.3 V X5R 0201 GRM035R60J475ME15D | C335103 | value and order code only, same land |
+
+- **Why:** the whole maximum of a rail as one step in 100 ns, capacitors at their worst, regulator loop at 300 kHz (assumed). `pdn.py` on board h12b: VCC_IO holds 0.233 A of 0.2 (0.193 before), +1V8 0.105 of 0.1 (0.097), AVCC 0.074 of 0.1 (0.053). The guide gives 0.1 A for all 1.8 V pins together.
+- **CS13 stays at 100 nF.** The guide asks for 100 nF at the pin of VCC-PLL (p9). With 1 uF there the impedance at U1.D12 would be up to 17 % higher from 15 to 24 MHz, next to the 24 MHz clock, and CS12 alone reaches the 0.1 A.
+- **CS16, CS17 and CS18 stay at 100 nF.** The guide asks for 100 nF at VCC-IO and VCC-PC and 0.1 uF at VCC-USB (p9, p18), and says that the filter circuits must not be changed (p9). CS18 is at VCC-PI, for which it gives no value; it stays as well.
+- **CS19 is at VCC_EPHY (U1.E18), for which the guide names no capacitor.** Alone it takes VCC_IO from 0.193 to 0.233 A. Highest impedance from 1 to 20 MHz on h12b, before and after: E18 761 -> 238 mOhm, D10 580 -> 358, J6 895 -> 485, F5 837 -> 459, M18 1117 -> 933. The peaks move: J6 and F5 rise at 7 MHz from about 145 to 389 and 296, and E18 rises from 71 to 192 at 20 MHz. From 50 MHz on it is the same within 2 %.
+- **Tried instead, no gain:** CS14 (D10) at 4.7 uF gives 0.194 A, CP3 at the PMIC at 22 uF 0.195 A. What limits is the resonance of the small parts, not the bulk.
+- **Temperature:** both new parts are X5R, rated to 85 C, the 100 nF was X7S, 125 C. CS7, CS12 and CS14 at the same SoC were X5R already.
+- **Voltage:** 1 uF 10 V at 3.40 V at most, 4.7 uF 6.3 V at 1.85 V at most.
+- **Start:** the LDOs of the PMIC now charge 12.3 uF at VCC_IO and 14.8 uF at +1V8 (11.4 and 11.1 before). X p26 gives a least value of 1 uF, **no largest one and no start-up current**. At the rated 0.5 and 0.3 A that is 0.08 and 0.09 ms. BRINGUP.md 11.2 shows the rise. U10 has 9.4 uF nominal, its sheet allows 1 to 220 (V p5).
+- **Limits:** C335103 is now in the check of body gaps, 0.6 x 0.3 mm +0.09, so C4 and CP11 are checked too. CS19 keeps its gap of 0.2 mm.

@@ -1,48 +1,56 @@
-"""Parts on the back near the 16 x 6 mm spacer under the middle of the header (README, checklist R6.16, owner condition of 30 Dec).
+"""Parts on the back near the 16 x 6 mm spacer under the middle of the header.  python tools/rescope/spacer.py [BOARD]
 
-    python tools/rescope/spacer.py BOARD.kicad_pcb
-
-Needs a Python with pcbnew. Distances to the lands on B.Cu and to the body drawn on B.Fab. Exit 1 when a part is nearer than MARGIN."""
+Owner condition of 30 Dec, README "The board is thin", checklist R6.16. Distances in plan to the lands on B.Cu and to the 3D bodies of the parts
+on the back. Coordinates from the board's upper left corner. Exit 1 when a part is nearer than MARGIN or has no model."""
 import math
+from pathlib import Path
 import sys
 
+import hard_constraints as hc
+import mechanical_check as mc
+
 LONG, DEEP = 16., 6.      # mm: along the header row, and from the board edge inwards (README)
-MARGIN = .2               # mm, our own choice: a spacer is put in place by hand along the edge
+MARGIN = .2               # mm, our own choice: the spacer is put in place by hand along the edge
 
 
 def distance(box, area):
-    """Between two rectangles (left, top, right, bottom), 0 when they touch."""
+    """Between two rectangles (left, top, right, bottom), 0 when they meet."""
     return math.hypot(max(area[0] - box[2], box[0] - area[2], 0), max(area[1] - box[3], box[1] - area[3], 0))
 
 
-def place(xs, ys, top, bottom):
-    """The rectangle of the spacer from the pins of the header and the two long edges of the board."""
+def place(xs, ys, high):
+    """The rectangle of the spacer from the pins of the header on a board that reaches from y = 0 to ``high``."""
     x, y = (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2
-    low, high = (top, top + DEEP) if y - top < bottom - y else (bottom - DEEP, bottom)
-    return x - LONG / 2, low, x + LONG / 2, high
+    low = 0. if y < high - y else high - DEEP
+    return x - LONG / 2, low, x + LONG / 2, low + DEEP
 
 
-def main(path):
-    import pcbnew
-    board, mm = pcbnew.LoadBoard(path), pcbnew.ToMM
-    # Middle of the outline, not the outer side of its line
-    edges = [g.GetBoundingBox() for g in board.GetDrawings() if g.GetLayer() == pcbnew.Edge_Cuts]
-    half = max(mm(g.GetWidth()) for g in board.GetDrawings() if g.GetLayer() == pcbnew.Edge_Cuts) / 2
-    top, bottom = min(mm(e.GetTop()) for e in edges) + half, max(mm(e.GetBottom()) for e in edges) - half
-    pins = [p.GetPosition() for p in board.FindFootprintByReference("DP40").Pads()]
-    area = place([mm(p.x) for p in pins], [mm(p.y) for p in pins], top, bottom)
-    near = []
-    for part in board.GetFootprints():
-        items = [p for p in part.Pads() if p.IsOnLayer(pcbnew.B_Cu)] + [g for g in part.GraphicalItems() if g.GetLayer() == pcbnew.B_Fab and g.GetClass() == "PCB_SHAPE"]
-        if items and part.GetReference() != "DP40":
-            boxes = [i.GetBoundingBox() for i in items]
-            near.append((min(distance([mm(v) for v in (b.GetLeft(), b.GetTop(), b.GetRight(), b.GetBottom())], area) for b in boxes), part.GetReference()))
-    near.sort()
-    print(f"Spacer x {area[0]:.2f} to {area[2]:.2f}, y {area[1]:.2f} to {area[3]:.2f}. Nearest on the back: " + ", ".join(f"{r} {d:.2f}" for d, r in near[:6]) + " mm")
-    bad = [r for d, r in near if d < MARGIN]
-    print(f"FAIL, under {MARGIN} mm: {', '.join(bad)}" if bad or not near else "PASS")
-    return bool(bad or not near)
+def near(pcb):
+    """(area, {ref: mm}, [refs without a model])"""
+    seen = hc.Seen(pcb)
+    pins = [p for p in seen.board.pads if p.ref == "DP40"]
+    area = place([p.x - seen.x0 for p in pins], [p.y - seen.y0 for p in pins], seen.y1 - seen.y0)
+    parts, lost = mc.parts_of(seen, hc.ROOT / "hardware")
+    boxes = [(p.ref, p.box) for p in parts if not p.top]
+    for p in seen.board.pads:
+        if p.on("B.Cu"):
+            x0, y0, x1, y1 = p.geom().bounds
+            boxes.append((p.ref, (x0 - seen.x0, y0 - seen.y0, x1 - seen.x0, y1 - seen.y0)))
+    found = {}
+    for ref, box in boxes:
+        if ref != "DP40":
+            found[ref] = min(found.get(ref, math.inf), distance(box, area))
+    return area, found, lost
+
+
+def main(pcb=hc.ROOT / mc.PCB):
+    area, found, lost = near(Path(pcb))
+    order = sorted(found, key=found.get)
+    print(f"Spacer x {area[0]:.2f} to {area[2]:.2f}, y {area[1]:.2f} to {area[3]:.2f}. Nearest on the back: " + ", ".join(f"{r} {found[r]:.2f}" for r in order[:6]) + " mm")
+    bad = [f"{r} {found[r]:.2f} mm" for r in order if found[r] < MARGIN] + lost
+    print(f"FAIL, under {MARGIN} mm or without a model: {', '.join(bad)}" if bad or not found else "PASS")
+    return bool(bad or not found)
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv[1]))
+    sys.exit(main(*sys.argv[1:]))

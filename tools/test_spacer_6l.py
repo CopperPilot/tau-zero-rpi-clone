@@ -10,8 +10,8 @@ def test_the_size_is_that_of_the_readme():
 
 
 def test_place_and_distance():
-    for y, want in ((116.49, (140.5, 114., 156.5, 120.)), (93.5, (140.5, 90., 156.5, 96.))):
-        assert spacer.place([124.37, 172.63], [y - 1.27, y + 1.27], 90., 120.) == want
+    for y, want in ((26.5, (24.5, 24., 40.5, 30.)), (3.5, (24.5, 0., 40.5, 6.))):
+        assert spacer.place([8.37, 56.63], [y - 1.27, y + 1.27], 30.) == want
     area = (0., 0., 16., 6.)
     assert spacer.distance((3., 3., 4., 4.), area) == 0            # inside
     assert spacer.distance((-5., -5., 20., 20.), area) == 0        # all round it
