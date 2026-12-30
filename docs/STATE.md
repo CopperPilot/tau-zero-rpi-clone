@@ -621,6 +621,7 @@ Applied on branch fab/schematic. List and reasons: [electrical/CHANGES.md](fab/e
 - 31 Dec 02:09 h15f candidate (edce0245) scored by me: best board. Waits for D's formal release and part-by-part comparison; then take-over by abc9 (md5 changes there), long analyses on the committed file, letter 3.
 - 31 Dec 02:17 h15f_r2 (edce0245) withdrawn: D's full checks found three faults from planes3 that score.sh and KiCad DRC do not see. D cures them in h15f_r4; fallback h15f_n1 (6fa53322, without planes3). My score alone is not a release: D's full check set must be green on the same md5 first.
 - 31 Dec 02:35 `fab/serial-timing` 7d28754: calculation, stops and tests approved by a650, two output texts still to correct, not merged. SDIO D2: peak voltage not proven (0.11 V as assumed, up to 1.20 V in a harsh trial, limit 0.5 V); sentence added to letter 3. D works on h15f_r6.
+- 31 Dec 02:54 `fab/release` 6a14105 (serial-timing, d2-peak merged, approved by a650). SDIO D2 peak with return path, reviewed: 35 ohm at most 0.43 V, 25 ohm at most 0.74 V, limit 0.5 V, not provable; 0.11 and 1.20 V void. Decision: D makes one attempt of about 30 minutes to shorten the stretch without GND before releasing h15f; if it harms another line it stays and goes to the owner.
 
 ## Schematic findings
 - Applied and merged: Y3 supply slowed with RW22 10k + CW27 1 uF on net WL_LPO_VCC (Epson fastest rise 1 ms/V, +3V3 gives 0.36); CW23 -> 22 uF 10 V C86295; Y3 and RE2 maker lands. Boards must re-sync these.
