@@ -251,6 +251,8 @@ last column says.
   lowest step without it. If trials 1 and 2 fail and trial 3 passes, this is the first suspect. 504 MHz costs about 50 ps of each bit, 25 ps on either side.
 - **Memory test that decides** (section 0.3 first, it runs under all loads): `mtest` of step 1, then `memtester 400M 20` under all loads with **0 errors**, twice: once **cold** (board off for 1 h at room temperature, started within 1 min) and once **warm** (after
   30 min under all loads; write down `/sys/class/thermal/thermal_zone*/temp` and the case of UD1, which must stay under 95 C). Room at 20 to 30 C. On at least two boards. Our choice, no document gives a length.
+- **Pass, checklist R9.33 and R9.34:** **0 errors** in all four runs, two boards, each cold and warm. This one test stands for two points that the owner accepted without proof (30 Dec, second set): the memory timing (point D, Q12) and the ball lands of UD1 of 0.350 mm (point A, Q14). It cannot tell the two apart.
+- **Stop:** one error in any run, or a board that does not train. No order of more boards. Try the table above for the cause; a pass with another setting or a lower clock is a finding for the owner, not a pass of this test.
 - **Only after that pass may the clock go up**: 600 MHz (`DRAM=648-cl9` with `CONFIG_DRAM_CLK=600`), the same test, then 648 MHz, the same test. One failed bit ends it (any value over 0): back to the last clock that passed. A pass at room temperature says nothing
   about 40 C air: the released setting stays 480 MHz until the owner decides.
 - Each start prints `DRAM: 512 MiB`; `tests/check_built_limits.py` shows clock, CL and CWL of an image. `md.l 0x47fb0dc 2` and `md.l 0x4800014 1` in U-Boot show them on the board: 19400004 00080000 and 00000008.
@@ -410,7 +412,7 @@ There is no lower GPU clock to fall back on: mainline v7.4 has no GPU operating 
 
 ## 11. First-board measurements (checklist R9)
 
-Owner decisions 4 of 28 Dec and 6 of 29 Dec: these values can only be found on a real board. Each step has a limit. **Write down the reading, the board number, the room temperature and the instrument** (log sheet in 0.2).
+Owner decisions 4 of 28 Dec, 6 of 29 Dec and those of 30 Dec: these values can only be found on a real board. "Accepted by the owner, not proven" at a step means that the owner took the risk of ordering without a proof. The step still decides. Each step has a limit. **Write down the reading, the board number, the room temperature and the instrument** (log sheet in 0.2).
 Order: step 11.2 is done at the very first power-up, together with section 1. The rest follows sections 1 to 8. A reading outside "Pass" is a finding for the owner, also when the board seems to work. At "Stop" remove the power.
 Source letters (H, X, D, C, K ...) and page numbers are those of `docs/fab/electrical/TABLES.md`. **Before the first step with "all loads": section 0.3.** "All loads" is step 2 of section 9: memtester, four CPU loads, Wi-Fi `iperf3`, SD read, USB copy.
 
@@ -637,7 +639,7 @@ TABLES section 2a, row "AVCC off while the PMIC is off". TABLES section 8 row 23
 
 ### 11.20 Rise of +3V3 at the radio
 
-The radio wants VBAT and VDDIO to rise in 40 us or more. The sheet of U3 gives 1.2 ms, but only as a typical value.
+Accepted by the owner, not proven (30 Dec, second set, point A, Q1). Also covers the steps `ramp-io` and `ramp-vbat`. The radio wants VBAT and VDDIO to rise in 40 us or more. The sheet of U3 gives 1.2 ms, but only as a typical value.
 - **Instrument:** oscilloscope, 10x probe with ground spring on TP3 (+3V3), 200 us and 5 ms windows.
 - **Method:** plug-in, 10 s without power between two. 20 times. Measure from 10 to 90 % of the end value.
 - **Pass:** at least **0.040 ms** in 20 of 20, one smooth rise.
@@ -647,7 +649,7 @@ The radio wants VBAT and VDDIO to rise in 40 us or more. The sheet of U3 gives 1
 
 ### 11.21 Jitter of the 32.768 kHz clock
 
-The sheet of Y3 gives no jitter. The two sheets of the radio ask for different things, so both are checked.
+Accepted by the owner, not proven (30 Dec, second set, point A, Q2). The sheet of Y3 gives no jitter. The two sheets of the radio ask for different things, so both are checked.
 - **Instrument:** oscilloscope with at least 1 GHz sampling of 1 s in one record or a time interval analyser, trigger noise under 0.2 ns. Probe of at most 1 pF at UW1.24, ground spring.
 - **Method:** Wi-Fi traffic on. Take the time of each rising edge over 1 s, five times. (a) Largest deviation of one period from the mean. (b) Frequency of each period, less the mean, filtered to 300 Hz to 15 kHz, rms.
 - **Pass:** (a) under **1 %** of the period (10 000 ppm, 305 ns). (b) under 1 Hz, which is 30 ppm or 0.9 ns of one period.
@@ -657,7 +659,7 @@ The sheet of Y3 gives no jitter. The two sheets of the radio ask for different t
 
 ### 11.22 USB at high speed
 
-TABLES section 9 calculates 136 to 138 mV at the SoC in the worst case, the USB standard recommends 150 mV. Under 150 mV a receiver may take the signal for silence: the squelch lies between 100 and 150 mV (USB 2.0 table 7-7). The eye at a ball of U1 cannot be measured. So the test is the error count.
+Accepted by the owner, not proven (30 Dec, second set, point A, Q3). The impedance with assumed chip values is part of it. TABLES section 9 calculates 136 to 138 mV at the SoC in the worst case, the USB standard recommends 150 mV. Under 150 mV a receiver may take the signal for silence: the squelch lies between 100 and 150 mV (USB 2.0 table 7-7). The eye at a ball of U1 cannot be measured. So the test is the error count.
 - **Instrument:** a USB 3 stick or SSD that runs at 480 Mbit/s, a 2 m cable and a 0.5 m cable, a breakout for J1, a PC. A file of 10 GB with random content and its SHA-256.
 - **Method:** Linux, all loads. USB1 (TYPEC2) in both plug directions, USB3 (J1 pins 3, 4), USB2 (J1 pins 5, 6): write the file, drop the cache, read it back, compare. USB0 (TYPEC1): the SD card through `ums 0 mmc 0`, the same from the PC. Each with both cables. `lsusb -t` must show 480M, then `dmesg`.
 - **Pass:** 480M on all four ports, equal SHA-256, and **0 errors**: no `reset high-speed`, no `device descriptor read`, no `error -71` and no fall to 12M.
@@ -667,10 +669,10 @@ TABLES section 9 calculates 136 to 138 mV at the SoC in the worst case, the USB 
 
 ### 11.23 Ripple of the SoC supplies
 
-TABLES section 9: the capacitors do not cover the whole maximum of VDD_CPU, VCC_IO, +1V8 and AVCC as one step.
+TABLES section 9: the capacitors do not cover the whole maximum of VDD_CPU as one step, and that of VCC_IO and +1V8 only with an assumed speed of the regulators. AVCC has its own step, 11.31.
 - **Instrument:** oscilloscope at 20 MHz bandwidth, 10x probe with ground spring or a power-rail probe, at the capacitor of each rail next to U1. DC coupled for the lowest value, AC coupled for the ripple.
-- **Method:** all loads for 10 minutes, then the load step of 11.12 (100 times), highest and lowest value held. Rails: VDD_CPU (C53), VCC_IO, +1V8, +1V8_AVCC (C57), +1V35 (CP15), +3V3 at UW1 with radio and SD card starting. VDD_SYS is 11.12.
-- **Pass:** peak to peak at most **90 mV** on VDD_CPU, **30 mV** on +1V8 and +1V8_AVCC, **125 mV** on VCC_IO, +1V35 and +3V3, and every rail inside its row of section 1 all the time. VDD_CPU 0.81 to 1.10 V, +1V35 1.283 to 1.45 V.
+- **Method:** all loads for 10 minutes, then the load step of 11.12 (100 times), highest and lowest value held. Rails: VDD_CPU (C53), VCC_IO, +1V8, +1V35 (CP15), +3V3 at UW1 with radio and SD card starting. VDD_SYS is 11.12.
+- **Pass:** peak to peak at most **90 mV** on VDD_CPU, **30 mV** on +1V8, **125 mV** on VCC_IO, +1V35 and +3V3, and every rail inside its row of section 1 all the time. VDD_CPU 0.81 to 1.10 V, +1V35 1.283 to 1.45 V.
 - **Stop:** over a limit. Lower the CPU clock in the device tree and repeat. A lower clock is no pass, the owner decides.
 - **Source:** G p9 (ripple), H p35 and D p10 (ranges). 10 minutes and 100 steps are our choice.
 
@@ -695,7 +697,7 @@ TABLES section 2a, row "DDR3L start". TABLES section 8 row 24. The owner accepts
 
 ### 11.25 HDMI picture
 
-TABLES section 9: 720p60 and 1080p60 are over the eye mask in every case we assumed, but drive, edge and pad capacitance of U1 are not published. No bench instrument of ours sees the eye at 1.485 Gbit/s, so the picture is the test.
+Accepted by the owner, not proven (30 Dec, second set, point A, Q4). TABLES section 9: 720p60 and 1080p60 are over the eye mask in every case we assumed, but drive, edge and pad capacitance of U1 are not published. No bench instrument of ours sees the eye at 1.485 Gbit/s, so the picture is the test.
 - **Instrument:** two displays of different makers, a passive HDMI cable of 2 m with a mini plug. A camera for the hours without a watcher.
 - **Method:** Linux, a still test picture with grey areas and fine lines, and all loads running. On each display 1920x1080@60 for 1 hour, then 1280x720@60 for 1 hour. Watch the first and last 5 minutes of each hour, film the rest and look through it. `cat /sys/class/drm/card*-HDMI-A-1/modes` must list both modes.
 - **Pass:** both modes on both displays, 4 runs of 1 hour, with **0 errors**: no dark or frozen picture, no "no signal", no loose dots, lines or wrong colours.
@@ -705,7 +707,7 @@ TABLES section 9: 720p60 and 1080p60 are over the eye mask in every case we assu
 
 ### 11.26 RESET of the SoC while +1V35 is at its default
 
-TABLES section 2a, row "RESET of the SoC against +1V35". The loader raises +1V35 only after RESET, so this order is by design. H p55 asks for 90 % of the final voltage 8 ms before RESET.
+Accepted by the owner, not proven (30 Dec, second set, point A, Q7). TABLES section 8 row 25. TABLES section 2a, row "RESET of the SoC against +1V35". The loader raises +1V35 only after RESET, so this order is by design. H p55 asks for 90 % of the final voltage 8 ms before RESET.
 - **Instrument:** oscilloscope, two channels, 10x probes. Serial console. Multimeter with 1 mA resolution in the 5 V supply.
 - **Method:** the captures of 11.24, part 1: read TP6 (+1V35) at the moment AP_RESET_N (RS1) passes 1.26 V, 20 plug-ins with 10 s without power between them. Then hold the board there for 10 minutes: no SD card, SPI flash blank, so that the boot ROM waits in FEL. Read the input current at the start and at the end.
 - **Pass:** in 20 of 20 plug-ins TP6 is steady at **0.80 to 1.45 V** when RESET rises, and the console shows `DRAM: 512 MiB`. In FEL the input current rises by at most **20 mA** in the 10 minutes.
@@ -714,7 +716,7 @@ TABLES section 2a, row "RESET of the SoC against +1V35". The loader raises +1V35
 
 ### 11.27 Wi-Fi near the board's own copper
 
-AMPAK publishes no keep-out for the AP6212 that we found. Copper or parts too near would show as a weak radio.
+Accepted by the owner, not proven (30 Dec, second set, point A, Q6). That does not cover the part at 720p60 below: the Wi-Fi loss there is still a question to the owner. AMPAK publishes no keep-out for the AP6212 that we found. Copper or parts too near would show as a weak radio.
 - **Instrument:** an access point for 2.4 GHz, 20 MHz wide, a free channel, `iperf3` on a computer wired to it. A tape measure.
 - **Method:** after 11.9. Board 3 m from the access point with a free view, nothing within 30 cm of the board. `iperf3` for 5 minutes each way, in four positions, a quarter turn apart. First with HDMI off, then with 1920x1080@60 on. Note `iw dev wlan0 link` each time: signal and `freq`.
 - **Once more at 720p60, on a channel that the HDMI clock hits:** access point on **channel 9** (2452 MHz; hit are 7 to 10), in the best of the four positions, 5 minutes each way with HDMI off, with 1920x1080@60 and with 1280x720@60. Then the same position on channel 1, with HDMI off and with 1280x720@60. For 720p60 change `video=HDMI-A-1:1920x1080@60` to `video=HDMI-A-1:1280x720@60` in `boot.cmd` and make `boot.scr` new, as in 11.29. Check the mode on the display.
@@ -726,7 +728,7 @@ AMPAK publishes no keep-out for the AP6212 that we found. Copper or parts too ne
 
 ### 11.28 Header beside the radio
 
-DP40 and UW1 are 0.14 mm apart as drawn. With every tolerance at its worst the two bodies could touch (draft B24 in `docs/fab/COMMON_ROWS.md`).
+Accepted by the owner, not proven (30 Dec, second set, point B, Q8). Condition of the order: JLCPCB confirms that it holds the header away from the module while soldering (checklist R9.01). DP40 and UW1 are 0.14 mm apart as drawn. With every tolerance at its worst the two bodies could touch (draft B24 in `docs/fab/COMMON_ROWS.md`).
 - **Instrument:** feeler gauges, a magnifier.
 - **Method:** before the first power-up, every board. Look along the gap between the header's plastic and the can of UW1. Measure under the plastic at both ends and in the middle.
 - **Pass:** the plastic does not touch UW1, and it stands at most **0.3 mm** off the board everywhere.
@@ -751,12 +753,21 @@ TABLES section 9: by calculation the clock does not overshoot, but CMD and the d
 
 ### 11.30 Input voltage when a live cable is plugged in
 
-TABLES section 3: the input of U6 may fall by at most 10 V/us. A cable from a source that is live before contact rings, and with little resistance in the loop it falls faster: 13.2 V/us at 0.07 Ohm by calculation.
+Accepted by the owner, not proven (30 Dec, second set, point A, Q11). TABLES section 3: the input of U6 may fall by at most 10 V/us. A cable from a source that is live before contact rings, and with little resistance in the loop it falls faster: 13.2 V/us at 0.07 Ohm by calculation.
 - **Instrument:** oscilloscope with at least 100 MHz bandwidth, probe at U6.5, short ground spring beside it. Single trigger on the rising edge, 1 us per division or faster.
 - **Method:** a USB-A charger that is switched on, the shortest A-to-C cable at hand. Nothing on J1, DP40, HDMI and TYPEC2. Plug in at TYPEC1 ten times, and save each trace. Read the steepest fall between two points 0.5 V apart.
 - **Pass:** falls by at most **10 V/us** and peaks at most **28 V**, 10 of 10.
 - **Stop:** over a limit. No part on an existing land cures it. Keep to the README: plug in first and then switch on, or a USB-C charger with a C-to-C cable. The owner decides about more boards.
 - **Source:** TI, TPS25947 Rev. C p7, absolute maximum ratings. Ten times, 100 MHz and the 0.5 V are our choice.
+
+### 11.31 Load step of AVCC
+
+Accepted by the owner, not proven (30 Dec, second set, point A, Q5). TABLES section 9: as one step in 100 ns the capacitors hold 0.074 of 0.1 A (h14, calculated with an assumed regulator speed). The 0.1 A are Allwinner's total for all 1.8 V pins; the share of AVCC is not published.
+- **Instrument:** as in 11.23, probe at C57, ground spring to its GND pad.
+- **Method:** all loads for 10 minutes, then the load step of 11.12 (100 times), then HDMI on and off 20 times. DC coupled for the lowest and highest value, AC coupled for the ripple, both held.
+- **Pass:** at most **30 mV** peak to peak, and always **1.764 to 1.836 V**.
+- **Stop:** over a limit. No order of more boards, the owner decides. A larger C56 or C57 on the same land is the first thing to try.
+- **Source:** G p9 (ripple of the 1.8 V pins), H p35 (range of AVCC). 10 minutes, 100 steps and 20 changes of HDMI are our own choice. No software is known that takes the whole 0.1 A from AVCC alone, so this shows what our loads do, not the worst case.
 
 ## FPC connector J1 (24 contacts, 0.5 mm, 0.4 A per contact)
 

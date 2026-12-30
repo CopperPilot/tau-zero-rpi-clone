@@ -4,7 +4,7 @@
 
 Read from branch `fab/evidence` 71a6249. A second reader checked it on 30 Dec; it is in `fab/release` as merge 15a298d. Sources and pages: [TABLES.md](../../docs/fab/electrical/TABLES.md) section 2a, [STARTUP.md](../../docs/fab/electrical/STARTUP.md).
 
-**In short: the start order cannot be proven before the first board.** X-Powers does not publish the order, the steps and the default voltages of our AXP313A. Of the 24 required steps in `rea/critical.json` 7 have a calculated bound, 12 were moved to the first board (R9) by the owner, and 5 are open. The gate stays red for 17.
+**In short: the start order cannot be proven before the first board.** X-Powers does not publish the order, the steps and the default voltages of our AXP313A. Of the 24 required steps in `rea/critical.json` 7 have a calculated bound, 12 were moved to the first board (R9) by the owner, and 5 are accepted by the owner, not proven (30 Dec, second set): 3 of them are measured in R9, 2 are permanent known limits. The gate stays red for 17.
 
 ## The chain
 
@@ -23,10 +23,10 @@ Read from branch `fab/evidence` 71a6249. A second reader checked it on 30 Dec; i
 | sdio-io, vbat-wl, vbat-bt, vddio-wl, vddio-bt, lpo-before-wl, lpo-before-bt | **Bound, check pending** | The 3 s in `boot.cmd` and 1 s in the device tree. **Only when our own `boot.cmd` starts the board**: not with another system image, nor with a kernel started over FEL |
 | io-pll, dram-stable, reset-sys, reset-cpu, reset-pll, reset-io | **Moved to R9** by the owner, 28 and 29 Dec | BRINGUP.md 11.2 and 11.10 |
 | ddr3-ramp, ddr3-reset-low, ddr3-cke-low, ddr3-cke-active, ddr3-clock, ddr3-txpr | **Moved to R9** by the owner, 30 Dec, as "DDR3L start". That this covers all six is our reading of section 2a | BRINGUP.md 11.24. The rise is calculated at 120 to 210 ms against 200 ms. CKE and clock cannot be probed: the memory test tells |
-| reset-dram | **Open.** Draft row B26 was refused by the coordinator. Question to the owner | BRINGUP.md 11.26. +1V35 is still at its default when U1 leaves reset; Allwinner asks for its final value 8 ms before |
-| ramp-vbat, ramp-io | **Open.** Question to the owner | BRINGUP.md 11.20. At least 0.040 ms wanted; the sheet of U3 has 1.2 ms, typical only |
-| oscillator | **Open.** Question to the owner, sent 30 Dec: accept it as a known limit? | No bench step of its own; it would show as a board that does not start (11.26). At least 4 ms after reset is released, made inside U1. The guide says "controlled internally" and promises no time |
-| radio-restart | **Open.** Question to the owner, sent 30 Dec: accept it, give up one function (Bluetooth, or the reset of one half of the radio), or have the Linux driver changed. None of these was tried | No bench step. 10 ms with both enables low. Our firmware does it at a cold start, not at every restart of the radio |
+| reset-dram | **Accepted by the owner, not proven (30 Dec, second set, point A, Q7)**, R9.27. Draft row B26 stays refused | BRINGUP.md 11.26. +1V35 is still at its default when U1 leaves reset; Allwinner asks for its final value 8 ms before |
+| ramp-vbat, ramp-io | **Accepted by the owner, not proven (30 Dec, second set, point A, Q1)**, R9.21 | BRINGUP.md 11.20. At least 0.040 ms wanted; the sheet of U3 has 1.2 ms, typical only |
+| oscillator | **Accepted by the owner, not proven (30 Dec, second set, point C, Q9a)**, permanent known limit in README | No bench step of its own; it would show as a board that does not start (11.26). At least 4 ms after reset is released, made inside U1. The guide says "controlled internally" and promises no time |
+| radio-restart | **Accepted by the owner, not proven (30 Dec, second set, point C, Q9b)**, permanent known limit in README | No bench step. 10 ms with both enables low. Our firmware does it at a cold start, not at every restart of the radio |
 
 ## What the owner moved to R9
 
@@ -42,6 +42,8 @@ For the points marked * the owner wrote that a bad result could cost one board.
 | 29 Dec | Automatic start at plug-in; TP13 accepted as a stopgap | 11.18 |
 | 30 Dec | AVCC off while U2 is off * | 11.19 |
 | 30 Dec | DDR3L start * | 11.24 |
+| 30 Dec, second set | Rise of +3V3 at the radio * | 11.20 |
+| 30 Dec, second set | RESET while +1V35 is at its default * | 11.26 |
 
 Moved means: measured on the first board, not proven. It is no waiver, and the gate stays red.
 
@@ -83,7 +85,6 @@ Levels: RESET is pulled to +1V8, its own supply. CS3 is 100 nF, as on two refere
 - **h13** `control_paths.py`, RESET and FEL: ____________
 - **h13** Resistance from plug to loads, and `startup_sim.py` with it: ____________
 - **h13** Outcome of the review of the seven bounds: ____________
-- **h13** Answer of the owner on ramp-vbat, ramp-io and reset-dram: ____________
 
 ## What this does not show
 

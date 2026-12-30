@@ -54,9 +54,9 @@
 |---|---|
 | Factory voltage of DCDC3 | Accepted by the owner: one board may be lost |
 | No start at plug-in | Accepted by the owner: one touch at each plug-in |
-| Memory timing not provable | Open. Rests on the comparison with a board that runs at 720 MHz |
+| Memory timing not provable | Accepted by the owner, not proven (30 Dec, second set, point D, Q12). The comparison with a board that runs at 720 MHz supports it |
 | Overshoot on CMD and data of the SD card and the radio | Open. No remedy in the firmware is left; BRINGUP 11.16 and 11.29 measure it |
-| Live cable at U6 | Open. Rule in README |
+| Live cable at U6 | Accepted by the owner, not proven (30 Dec, second set, point A, Q11). Rule in README |
 | Heat at full load in 40 C air | In README. Does not block (owner, 28 Dec) |
 | **CP26 over the voltage its maker recommends** | Cured on h14: C600583, 10 V up to 105 C. h13 had the fault |
 
