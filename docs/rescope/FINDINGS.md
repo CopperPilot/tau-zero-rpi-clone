@@ -72,11 +72,11 @@ Neither is a release board, and every figure is read again on h15.
 | CMD | 0.86 | **18.57** | **15.28** |
 | D0 | none | **9.07** | **12.04** |
 | D1 | none | **1.34** | none |
-| D2 | 0.52 | **0.88** | **14.59** |
+| D2 | 0.52 | **0.88** | **6.84** |
 | D3 | 0.79 | **18.65** | none |
 
 - **Inner gaps** (In2 over In3) come from slow lines on In3: PWM4_PI14, I2C0_SDA_PI6, I2C2_SDA_PI10, PWM1_PI11 and others. The SERR layout takes them out, the clock first.
-- **On the back** and at D0 (8.0 mm) and SDIO D2 on In3 the lines run over supplies, and none of those planes is complete either: each run over 4 mm crosses two to four of them. **So neither the guide nor the reference supports a row.** Calculated timing alone is no support.
+- **On the back** the lines run over supplies, and none of those planes is complete either: each run over 4 mm crosses two to four of them. On In3 D0 (longest gap 3.56 mm) and SDIO D2 have supplies beside them as well. **So neither the guide nor the reference supports a row.** Calculated timing alone is no support.
 - D0 and D1 have no via on the reference. The exit of an own via, up to 0.43 mm as at the clock there, is allowed for ours.
 
 ## 1. Copper
