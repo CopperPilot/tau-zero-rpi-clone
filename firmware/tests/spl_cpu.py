@@ -4,6 +4,8 @@ The SPL starts the CPU PLL at a low clock, sets the core voltage and then goes t
 If the supply chip does not answer, it stays at the low clock. One function writes the PLL, with the factor in w0. Every jump to it is followed back to the
 constant it brings. A jump whose value is no constant is an error, never a guess. Not seen: a jump through a pointer (the real SPL has none to this function).
 The order of the clocks is not read, only which there are.
+Not seen either: a second function that writes the PLL behind a point where the model stops, such as an instruction it does not know or a jump that an unknown
+value decides. Most functions of the SPL stop early, so that is no error here.
 """
 import spl_dram
 

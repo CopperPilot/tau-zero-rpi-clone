@@ -38,7 +38,7 @@ PASS
 ```
 
 - **Limit of the SPL line about the card:** `tests/spl_card.py` runs the machine code on a model. The model stops in `mmc_create`, at memory it does not know. The pins and the highest clock are set before that; a change after it would not be seen.
-- **Limit of the SPL line about the CPU:** `tests/spl_cpu.py`, added after the build, reads which clocks the SPL sets, not in which order. The order is in the U-Boot source: 408 MHz first, 1008 MHz only after the AXP313A has taken all its voltages. The clock the boot ROM uses before that is not published.
+- **Limit of the SPL line about the CPU:** `tests/spl_cpu.py`, added after the build, reads which clocks the SPL sets, not in which order. The order is in the U-Boot source: 408 MHz first, 1008 MHz only after the AXP313A has taken all its voltages. The clock the boot ROM uses before that is not published. The check would also miss a second function that writes the CPU PLL behind a point where its model stops. For this build the reviewer looked at every place in the disassembly that forms an address at 0x0300xxxx: only `clock_h6_set_cpu_pll` reaches the CPU PLL.
 - **The boot ROM** reads the SPL from the card with settings of its own. They cannot be changed and are not checked.
 - **Drive levels and clock are read, the wave is not.** The overshoot on CMD and the data lines of card and radio stays open and not provable (TABLES section 9, BRINGUP 11.16 and 11.29).
 - The checker also wants CKE low for at least 500 us after RESET (U-Boot patch 0003). It has no limit for drive and termination of the DRAM: `CONFIG_DRAM_SUNXI_DX_ODT=0x08080808`, `CONFIG_DRAM_SUNXI_DX_DRI=0x0e0e0e0e` and `CONFIG_DRAM_SUNXI_CA_DRI=0x0e0e` stand in `out/u-boot.config`.
