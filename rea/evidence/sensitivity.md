@@ -73,7 +73,7 @@ What can disturb the radio on this board. "Beside the feed" is the calculation o
 | Switchers | Close steps over the whole band | LX3 4.4 dB, LX2 0.5 dB | **Open**, edges assumed |
 | USB | Data, wide | USB1_DM 1.7 dB | Open, counted in the 3 dB |
 | DDR | 5th of 480 MHz at 2400, the lower edge of the band. At 408 MHz the 6th is at 2448 | Under 0.2 dB | **Through the air not calculated.** 1.35 V, on both sides of the board |
-| SD card and SDIO clock | 48th and 49th of 50 MHz, 2400 and 2450 | Under 0.2 dB | The guide warns of the SDIO clock, therefore 33 Ohm at R33 |
+| SD card and SDIO clock, 40 MHz since 30 Dec | 60th to 62nd: 2400, 2440 and 2480 MHz | On the route planned for h14 (`v2`, MD5 9ec0caf9), both together: 0.01 dB with edges of 2 ns, **up to 0.39 dB with edges of 0.3 ns** and the strongest assumed driver. Ceilings 0.03 and 1.10 dB. With CMD and data 0.43, ceiling 1.32 dB. Nearly all from WL_SDIO_CLK, 4.9 mm from the feed | **Open, not provable:** Allwinner publishes no edge. Coupling beyond 2 mm is extrapolated, through the air it is not calculated. To be repeated on h14. The guide warns of the SDIO clock, therefore 33 Ohm at R33 |
 | 24 MHz of U1 | 100th to 103rd, 2400 to 2472 | Under 0.2 dB | Open through the air |
 | Bluetooth against Wi-Fi | Same chip, same antenna | - | The chip shares the time. **Not tested**, and no Bluetooth patch file is in the image |
 

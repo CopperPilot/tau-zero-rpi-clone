@@ -99,18 +99,18 @@ def corners(spice):
     return sim.sweep(spice)
 
 
-START_FLOOR_V = 4.5     # draft D10 in docs/WAIVERS.md asks for sim.HOLD_V, 3.94 V. This changes only when D10 is accepted
+START_FLOOR_V = 3.94    # docs/WAIVERS.md row 38, was 4.5
 
 
 def test_a_start_does_not_depend_on_the_assumed_numbers(corners):
-    """STARTUP.md, row "Start, 1680 corners"."""
-    assert len(corners) == 1680 and min(r["dip"] for r in corners) >= START_FLOOR_V >= sim.HOLD_V
+    """STARTUP.md, row "Start, 3840 corners"."""
+    assert len(corners) == 3840 and min(r["dip"] for r in corners) >= START_FLOOR_V == sim.HOLD_V
 
 
 def test_every_start_comes_up_and_is_the_one_in_the_tables(corners):
     assert not sim.start_faults(corners) and min(r["eight"] for r in corners) > 5.0
     low, first = min(r["dip"] for r in corners), min(r["first_dip"] for r in corners)
-    assert (f"{low:.2f}", f"{first:.2f}") == ("4.04", "3.41") and {r["starts"] for r in corners} == {1, 2, 3}
+    assert (f"{low:.2f}", f"{first:.2f}") == ("4.00", "3.41") and {r["starts"] for r in corners} == {1, 2, 3, 4, 5, 6}
     text = (ROOT / "docs/fab/electrical/TABLES.md").read_text()
     text = text[text.index("### 2f."):text.index("## 3. USB-C")]
     assert f"**{low:.2f} V**" in text and f"{first:.2f} V" in text
@@ -119,6 +119,12 @@ def test_every_start_comes_up_and_is_the_one_in_the_tables(corners):
 @pytest.mark.parametrize("change, bad", [({}, False), (dict(dip=3.94), False), (dict(dip=3.93), True), (dict(dip=None), True), (dict(dip=float("nan")), True), (dict(eight=4.), True)])
 def test_a_start_that_fails_is_a_fault(change, bad):
     assert bool(sim.start_faults([START | change])) is bad
+
+
+def test_a_set_of_capacitors_can_be_added_and_the_corners_narrowed(spice):
+    one = dict(pmic_ms=(.4,), u8_max=(2.2,), load=("half of the peak",), u8=((4.32, 3.70),))
+    (low,), (aged,) = sim.sweep(spice, caps=("low",), **one), sim.sweep(spice, caps=("aged",), cap_sets={"aged": dict(sim.LOW_CAPS, bulk=60e-6)}, **one)
+    assert low["corner"]["caps"] == "low" and aged["corner"]["caps"] == "aged" and low["dip"] != aged["dip"]
 
 
 def test_u8_that_has_stopped_needs_its_start_voltage_again(spice):

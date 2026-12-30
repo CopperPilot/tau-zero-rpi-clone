@@ -389,7 +389,7 @@ R40 and R41 stay at 45.3k and 10k. Only the calculation changes, no part and no 
 | RS4 | 10 -> 33 Ohm 1 % 0201 RC0201FR-0733RL, same land, series resistor of SDC0_CLK at U1 | **C295794, the part of R33**. C106226 is used nowhere any more |
 
 - **Why:** the clock can overshoot the card's supply. By calculation at most 0.58 instead of 1.54 V; the limit of 0.3 V is kept from a 25 Ohm driver up, before only from about 45 Ohm. Still not provable: the driver of U1 is not published.
-- **What it costs:** clock low 0.32 ns shorter (7.06 ns at 45 % duty, limit 7), hold 0.26 ns less. TABLES.md section 9, BRINGUP.md 11.29.
+- **What it costs:** clock low 0.32 ns shorter (7.06 ns at 45 % duty, limit 7), hold 0.26 ns less. TABLES.md section 9, BRINGUP.md 11.29. These figures are for 50 MHz and a driver of at most 70 Ohm. With the drive level of that firmware the 7 ns were missed; since 30 Dec it runs the card at 40 MHz with new levels.
 - **In the layouts:** value and order code of RS4 only. `h13` keeps 10 Ohm.
 
 ## ANT1 from Johanson to Abracon, with its matching, 30 Dec 2026 (branch fab/ant1-abracon)
@@ -452,7 +452,7 @@ What the 0.5 Ohm did, by simulation ([STARTUP.md](STARTUP.md), `startup_sim.py`;
 | | T490, 150 uF, 0.5 Ohm | T520, 100 uF, 0.07 Ohm |
 |---|---|---|
 | Plug current while +5V rises: nominal / highest | 0.17 / 0.38 A | 0.14 / 0.32 A |
-| Lowest +5V at start, from 93 % of the plug voltage on, low capacitors (U8 needs 3.94 V) | 4.06 V | 4.04 V. Every corner comes up with both (TABLES.md 2f; the earlier 4.51 and 4.32 V came from a coarser sweep and were too good) |
+| Lowest +5V at start, from 93 % of the plug voltage on, low capacitors (U8 needs 3.94 V) | 4.01 V | 4.00 V. Every corner comes up with both (TABLES.md 2f; the earlier 4.51, 4.32 and 4.04 V came from coarser sweeps and were too good) |
 | Full load, end | 4.665 V | 4.665 V |
 | Short on J1, board idle / at 60 %, lowest +5V | 4.63 / 4.44 V | 4.65 / 4.57 V |
 | Device attached to TYPEC2, board at 100 %, lowest +5V | 4.65 V | 4.64 V |
@@ -460,7 +460,7 @@ What the 0.5 Ohm did, by simulation ([STARTUP.md](STARTUP.md), `startup_sim.py`;
 | Highest pulse in CP26, contact lost for 60 us | 1.1 A | **4.2 to 6.1 A. KEMET publishes no limit** (TABLES.md 2f) |
 | Highest source impedance of +5V, cable 0.05 to 1.5 uH | 0.33 Ohm | 0.22 Ohm (0.17 at 70 mOhm, 0.22 at an assumed 20) |
 
-- **Before that point U8 may start up to three times:** TABLES.md 2f. +5V1 always ends at 5.04 V.
+- **Before that point U8 may start several times, up to six in the sweep:** TABLES.md 2f. +5V1 always ends at 5.04 V.
 - **Checked by a second model** (another agent, 30 Dec): highest impedance of +5V 0.21 Ohm against 0.35 with the T490, and no more ringing after a load step.
 - **Stability of the converters on +5V:** the load at its peak looks like -2.07 Ohm, 9 times the highest source impedance. Ringing gets smaller, not larger. The ceramic capacitors at each converter stay.
 - **USB hot-plug dip on +5V1:** unchanged, 2.76 V and 29.7 us at most; the accepted size is 2.8 V and 30 us. The model of that dip ends at the output of U8, so CP26 is not in it.
