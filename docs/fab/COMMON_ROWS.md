@@ -393,17 +393,17 @@ The change of planes itself costs 0.07 ns. All figures are for R33 = 33 ohm and 
 | UW1, 12 ± 0.1 mm | 0.05 | AMPAK AP6212 v2.3 p13 |
 | Position of a drilled hole | 0.075 | JLCPCB, https://jlcpcb.com/capabilities/pcb-capabilities, read on 30 Dec 2026 |
 
-The header also has play in its holes, calculated and not measured. The pins are 0.64 mm square (no tolerance given), 0.905 mm over the corners. JLCPCB's finished hole is 1.10 mm +0.13 / -0.08.
+The header also has play in its holes, calculated and not measured. The pins are 0.64 mm square (no tolerance given), 0.905 mm over the corners. JLCPCB's finished hole is 1.10 mm +0.13 / -0.08. How far a pin can go straight towards UW1 or away from it depends on how it sits: least with a corner ahead, (hole - 0.905) / 2, most with its sides parallel to the board edge, sqrt((hole / 2)² - 0.32²) - 0.32. The table takes the worse one each time: the least for "held away", the most for "leaning".
 
 | Left between the bodies, mm. Negative: they touch | Gap 0.14 | Gap 0.20 |
 |---|---|---|
 | Everything as drawn | 0.14 | 0.20 |
-| As drawn, header leaning to UW1 by its play of 0.10 | 0.04 | 0.10 |
+| As drawn, header leaning to UW1, hole 1.10 (play 0.13) | 0.01 | 0.07 |
 | Worst corner, header in the middle of its holes | **-0.035** | 0.025 |
 | Worst corner, header held away from UW1, hole 1.10 (play 0.10) | 0.06 | 0.12 |
 | Worst corner, header held away, smallest hole 1.02 (play 0.06) | 0.02 | 0.08 |
-| Worst corner, header leaning to UW1, hole 1.10 | **-0.13** | **-0.07** |
-| Worst corner, header leaning, largest hole 1.23 (play 0.16) | **-0.20** | **-0.14** |
+| Worst corner, header leaning to UW1, hole 1.10 (play 0.13) | **-0.16** | **-0.10** |
+| Worst corner, header leaning, largest hole 1.23 (play 0.21) | **-0.24** | **-0.18** |
 
 - **Not in these figures:** the placement error of UW1. JLCPCB commits to none; its blog articles name 0.025 to 0.03 mm for placement machines in general, not for its own work. With 0.03 mm the 0.02 mm of the smallest hole are gone, and at the worst corner the header then does not go in without force. Errors between single holes and pins use up part of the play too.
 - **Risk:** at the extreme the header has to be eased or does not sit flat. No electrical fault: both bodies insulate.
