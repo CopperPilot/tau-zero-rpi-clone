@@ -199,7 +199,7 @@ JOINTS = {
                            j("A1B12 A4B9 B4A9 B1A12", 1, (2.74, 3.14), None, (.40, .50), None, "HRO rev A: two tails of 0.20 +/-0.05 on one land", out=-1)],
     "SD-SMD_DM3AT-SF-PEJM5": [j(N(1, 8), 1, None, None, (.35, .45), None, "Hirose: tail 0.4 +/-0.05, pitch +/-0.1; the drawing does not tie the tail ends to the lands", pos=.1),
                               j("9", 1, None, None, (.4, .6), None, "Hirose: 0.5 +/-0.1, place +/-0.15", pos=.15), j("14", 1, None, None, (.5, .7), None, "Hirose: 0.6 +/-0.1, place +/-0.15", pos=.15)],
-    "FPC-SMD_24P-P0.50_05A20L24P": [j(N(1, 24), 1, None, None, (.15, .25), None, "05A20LXX rev A: tail 0.20 +/-0.05; the drawing does not tie the tail ends to the lands")],
+    "FPC-SMD_24P-P0.50_05A20L24P": [j(N(1, 24), 1, None, None, (.17, .23), None, "05A20LXX rev A: tail 0.20 +/-0.03; the drawing does not tie the tail ends to the lands")],
     "ANT-SMD_4P-L1.0-W0.5_2450AT07A0100001T": [j("1 2 3 4", 1, (.4, .6), (.10, .25), (.20, .35), None, "Abracon p3")],
     "VQFN-10_L2.0-W2.0-P0.45-TL": [j("2 3 8 9", 0, (1.9, 2.1), (.3, .5), (.2, .3), "nolead", "TPS25947 p72"), j("5 6", 1, (1.9, 2.1), None, (.25, .35), "nolead", "TPS25947 p72"),
                                    j("1 4 7 10", 0, (1.9, 2.1), (.3, .5), (.25, .35), "nolead", "TPS25947 p72, long leg", at={"1": -.7, "4": .7, "7": .7, "10": -.7})],

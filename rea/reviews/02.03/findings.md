@@ -8,7 +8,7 @@
    - UD1: 0.350 for a 0.50 ball, 30 % under it. Least 0.375, nominal 0.40.
    - U1: 0.256 for a 0.35 ball, 27 % under it. Least 0.2625, nominal 0.28. This is a miss of 0.007.
    - The joint works, with less margin. U1's paste opening has an area ratio of 0.64 with a 0.10 stencil. TI recommends 0.66 or more (SPRAA99C).
-   - A board that is sold has the same lands, see "Lands on other boards".
+   - U1: another board works with 0.254. UD1: no working board we found has a land as small as ours. See "Lands on other boards".
 2. **U2 and U61 have paste on 100 % of the exposed pad.** That can lift the part or trap voids. Split the opening, or ask JLCPCB whether they reduce it.
 3. **DP40's housing stands 0.14 from UW1's body, before tolerances.** It lies over the outer 0.11 of UW1's pads 23 to 33, where solder stands. The nearest copper is 0.22 away.
    No short, but the header can sit tilted. Fit DP40 after UW1 and look at it on the first board.
@@ -28,9 +28,19 @@ Read from the public board files on 30 Dec 2026. Diameter of the land, and how f
 | Board | H616 land / mask | 96-ball DDR3 land / mask | Does it work? |
 |---|---|---|---|
 | **Ours, h12b** | 0.256 / 0 | 0.350 / 0 | - |
-| YuzukiHD Chameleon, Gerber 2022-09-27, commit 611f6246 | **0.254** / +0.050 | **0.356** / +0.102 | Sold. Its README lists DRAM as tested |
+| YuzukiHD Chameleon, Gerber 2022-09-27, commit 611f6246 | **0.254** / +0.050 | **0.356** / +0.102 | On sale. README: DRAM tested |
 | Kononenko-K H616_DDR3, commit 94fe1071 | 0.350 / 0 | 0.400 / 0 | Boots Linux, no stress test (its author, issue 2) |
 | Olimex A64-OLinuXino Rev H, STMP157-OLinuXino-LIME2 Rev B1, commit 85eee9c1 | - | 0.400 / +0.050 | Olimex's released files |
+
+
+What the Chameleon proves, and what not:
+
+- **U1 is covered:** ours is 0.256, theirs 0.254. **UD1 is not covered:** ours is 0.350, theirs 0.356. The difference is 0.006, but ours is the smaller one. Growing UD1 to 0.356 would bring 4 balls to 0.099 from other copper, just under JLCPCB's 0.10.
+- **It supports the land diameter, not our joint.** Its mask opens 0.050 and 0.102 past the land on each side, ours opens 1:1. With JLCPCB's +/-0.02 the mask can cover part of our land's edge. Its paste for U1 is 0.304, ours is as large as the land.
+- **"Tested" is a short test:** a kernel and a small initramfs loaded over USB (FEL). The README says the full image was not booted. Nothing is said about solder yield or life.
+- Nothing shows that the boards on sale were made from this Gerber of 2022.
+
+Other notes:
 
 - Mask 0 is the value in the board file. What the fab makes of it shows only in its production file.
 - Chameleon prints U1's paste through 0.304, wider than its land. That is an area ratio of 0.76 with a 0.10 stencil, ours is 0.64.
@@ -80,4 +90,6 @@ Assumed, not published by JLCPCB: land edges lose 10 % of the narrow side, 0.025
 ## Limits
 
 - Registration of the solder mask is not in the stack.
+- **Polarity is not seen here.** On a part with two lands, exchanged pins look like a part turned by 180 degrees (D1, D2, D17, CP26). `tools/test_fitted_parts_6l.py` checks pin names and nets of all four (D1, D2, D17: cathode, CP26: plus). Checklist page 02.06 lists the polarity of the parts, and JLCPCB's preview must show it.
+- A miss of IPC's least by 0.005 or less is not reported.
 - The makers' numbers were typed from their drawings by one reader. Where the maker does not number the pins (J1, DP40) the drawing says so.

@@ -135,7 +135,7 @@
    "file": "FPC-SMD_24P-P0.50_05A20L24P.svg",
    "difference": 0.003,
    "verdict": "fits",
-   "stack": "not given / not given / -0.050 / +0.000 / not given / -: no published least"
+   "stack": "not given / not given / -0.040 / +0.002 / not given / -: no published least"
   },
   "HDMI-SMD_A71-05H4-111N1": {
    "geometry": "8d8554ad22fd79e6",

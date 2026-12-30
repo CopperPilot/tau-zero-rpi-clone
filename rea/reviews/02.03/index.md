@@ -78,7 +78,7 @@ Overlap = the shortest length of a terminal that still lies on its land, every t
 | C41 C43 C45-49 C53-54 CW23 CW25 | +0.250 / +0.317 | -0.200 / -0.003 | -0.100 / -0.033 | 0.100 | - | IPC-7351B, chip 1608 and over | at or above IPC least | Samsung CL10, +/-0.20 |
 | D1-2 | -0.080 / -0.020 | -0.120 / -0.060 | -0.075 / -0.015 | 0.180 | - | IPC-7351B, chip under 1608 | BELOW IPC least, with the maker's own land: toe -0.020 (pad 1), least +0.10; heel -0.060 (pad 1), least +0.00 | NationStar p2 |
 | D17 | -0.025 / +0.035 | +0.075 / +0.192 | +0.100 / +0.150 | 0.225 | - | IPC-7351B 3-2, gull wing | BELOW IPC least, with the maker's own land: toe +0.035 (pad 1), least +0.15; heel +0.192 (pad 1), least +0.25 | JCET p3 |
-| J1 | not given | not given | -0.050 / +0.000 | not given | - | - | no published least | 05A20LXX rev A: tail 0.20 +/-0.05; the drawing does not tie the tail ends to the lands |
+| J1 | not given | not given | -0.040 / +0.002 | not given | - | - | no published least | 05A20LXX rev A: tail 0.20 +/-0.03; the drawing does not tie the tail ends to the lands |
 | L2 | -0.025 / +0.042 | -0.325 / -0.128 | -0.175 / -0.108 | 0.575 | - | - | no published least | Abracon p3 |
 | L3 | +0.025 / +0.092 | -0.375 / -0.138 | -0.075 / -0.008 | 0.200 | - | - | no published least | Murata p1 |
 | Q2 | +0.255 / +0.324 | -0.275 / -0.122 | -0.025 / +0.035 | 0.325 | - | IPC-7351B 3-2, gull wing | BELOW IPC least: heel -0.122 (pad 1), least +0.25 | JEDEC TO-236 AB as KiCad's generator quotes it; the AOS sheet has no outline |
