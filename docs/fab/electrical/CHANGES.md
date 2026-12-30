@@ -373,3 +373,12 @@ R40 and R41 stay at 45.3k and 10k. Only the calculation changes, no part and no 
 - **Why:** on layout `h10` C44, the second input capacitor of U3, stands 7.4 mm away through the copper. C40 alone now has the 22 uF that Silergy draws (p1); at least 10 uF are asked (p2). C44 stays as bulk of +5V.
 - **What it costs:** 6.3 uF effective at 5.36 V, against 9.4 uF of two near 10 uF parts and 4.7 uF of one. TABLES.md 2b has the ripple.
 - **In the layouts:** value and order code of C40 only.
+
+## R33 from 10 to 33 Ohm, 30 Dec 2026 (branch fab/ds-parts)
+| Part | Change | LCSC |
+|---|---|---|
+| R33 | 10 -> 33 Ohm 1 % 0201 RC0201FR-0733RL, same land, series resistor of WL_SDIO_CLK at U1 | **C295794, new line**, JLC extended, stock 374480, 0.001 USD |
+
+- **Why:** the H616 guide asks for it (p13), and two H616 boards have it. Sources and the capacitor we leave out: TABLES.md 6a.
+- **RS4 stays 10 Ohm:** the guide gives no value for the SD clock.
+- **In the layouts:** value and order code of R33 only.

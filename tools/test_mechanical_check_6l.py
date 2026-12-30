@@ -74,6 +74,45 @@ def test_the_repaired_board_passes_and_today_s_fails(good, rows):
     assert "**Collides**" in seen["Case: HDMI opening"].have and seen["Case: HDMI opening"].ok is None
 
 
+def test_the_edge_of_the_sockets(good, rows, failed):
+    """USB: land 0.31, slot 0.51 mm from the edge, measured in KiCad on layout h10 too. HDMI: 0.38 mm."""
+    seen = rows(good)
+    for ref, land, slot in (("TYPEC1", .31, .51), ("TYPEC2", .31, .51), ("HDMI1", .38, .63)):
+        assert seen[f"{ref}: shell legs on the board"].have.startswith("4 of 4, narrowest ring 0.2")
+        assert seen[f"{ref}: shell lands to the board edge"].have == f"{land:.2f} mm. Too near for a V-cut, 0.4 mm"
+        row = seen[f"{ref}: shell slots to the board edge"]
+        assert row.have == f"{slot:.2f} mm" and row.ok is None
+    assert seen["TYPEC1: overmould of a seated plug to the board edge"].have == "1.81 mm, 1.61 at the deepest socket"
+    assert failed(moved(good, "TYPEC2", 0, -.10)) == []
+    assert failed(moved(good, "TYPEC2", 0, -.12)) == ["TYPEC2: shell lands to the board edge", "Copper to the USB and HDMI edge"]
+    assert failed(moved(good, "TYPEC2", 0, -.4)) == ["TYPEC2: shell legs on the board", "TYPEC2: shell lands to the board edge", "Copper to the USB and HDMI edge"]
+
+
+def test_a_lost_or_open_leg_fails(good, failed):
+    first = r'\(pad "2" thru_hole'
+    assert failed(changed(good, "TYPEC2", lambda t: re.sub(first, '(pad "2" smd', t))) == ["TYPEC2: shell legs on the board"]
+    wide = lambda t: re.sub(r'(\(pad "2" thru_hole.*?\(drill oval) 0\.65', r"\1 1.2", t, count=1, flags=re.S)
+    assert "TYPEC2: shell legs on the board" in failed(changed(good, "TYPEC2", wide))
+
+
+def test_a_deep_socket_lets_the_overmould_touch(good, failed):
+    assert failed(moved(good, "TYPEC2", 0, 1.7)) == ["TYPEC2: mouth beyond the board edge", "TYPEC2: overmould of a seated plug to the board edge"]
+
+
+def test_copper_at_each_of_the_four_edges(good, rows, failed):
+    names = {f"Copper to the {n} edge": n for n in ("USB and HDMI", "J1", "TF1", "header")}
+    seen = rows(good)
+    assert all(seen[n].ok and "Too near for a V-cut" in seen[n].have for n in names)
+    for (x, y), name in {(30, .2): "USB and HDMI", (.2, 15): "J1", (64.8, 8): "TF1", (30, 29.8): "header"}.items():
+        x, y = put.x0 + x, put.y0 + y
+        track = f'\t(segment (start {x} {y}) (end {x} {y + .01}) (width 0.1) (layer "In2.Cu") (net "PLANTED"))\n)\n'
+        assert failed(good.rstrip()[:-1] + track) == [f"Copper to the {name} edge"]
+
+
+def test_the_order_remark_stands_in_the_readme():
+    assert mc.ORDER_REMARK in (hc.ROOT / "README.md").read_text() and len(mc.ORDER_REMARK) <= 200
+
+
 def test_the_ports_of_today_are_too_close(good, failed):
     assert failed(moved(good, "TYPEC1", .31)) == ["TYPEC1 to TYPEC2: two plugs side by side"]
 
@@ -135,8 +174,8 @@ def test_a_moved_connector(good, failed, ref, dx, dy, item):
     ("R9", 4, 5.5, "H1: M2.5 screw head, both faces"), ("R9", 61.5, 5.2, "H2: M2.5 screw head, both faces"),
     ("R9", 5, 25, "H3: M2.5 screw head, both faces"), ("R9", 61.5, 24.8, "H4: M2.5 screw head, both faces")])
 def test_a_part_in_the_way(good, failed, ref, x, y, item):
-    """D2 sits on the front, R9 on the back."""
-    found = failed(put(good, ref, x, y))
+    """D2 sits on the front, R9 on the back. Two of the places are outside the board, so the lands of D2 fail at the edge as well."""
+    found = [row for row in failed(put(good, ref, x, y)) if not row.startswith("Copper to the ")]
     # Hole names depend on the board: compare by what is under the head
     assert len(found) == 1 and (found[0] == item or item[0] == "H" and re.match(r"H\d: M2.5", found[0]))
 

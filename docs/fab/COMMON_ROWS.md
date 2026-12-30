@@ -261,13 +261,27 @@ No check holds the width, so nothing fails without this row. It records why we a
 - **What helps most is C57 near the balls**, not the width: it is 0.52 mm from H20 and 3.82 mm from the farthest ball on `h9`. TI's U10 senses there.
 - **Request to D, no condition:** where there is room outside the ball field, 0.25 mm instead of 0.09 mm on B.Cu (6.7 mm of track).
 
-## USB-C sockets and the board edge, 30 Dec 2026: found, not decided
+## USB-C sockets and the board edge: stays, decided by the coordinator on 30 Dec 2026
 
-HRO's drawing of TYPE-C-31-M-12 has the board edge 5.79 mm in front of the positioning pegs. Ours is 4.89 mm for both sockets, so the shell stands 1.39 mm over the edge instead of 0.49 mm, and the front shell lands end 0.31 mm from it.
-- **It is not the 0.31 mm move the owner approved.** That was TYPEC1 along the edge (127.40 to 127.09), for the room between two plugs. The distance to the edge is y 93.68 in every version since the first commit.
-- **No record says it was meant so.** The 3D check (R6.12) only asks that the mouth is not behind the edge: 1.36 mm, PASS. It never compared with HRO's edge line.
-- **What it costs:** all four legs stand in the board and a plug fits better, not worse. The front lands have 0.01 mm left to our 0.30 mm of copper to edge, and the slots of the front legs leave a web of 0.46 mm.
-- **Two ways:** keep it, as a recorded deviation from a recommended layout; or move both sockets 0.90 mm inwards, with all their tracks and with ED2, ED3 and the parts behind. BRIEF.md frees moves along the edge only, so the second needs the coordinator or the owner. **Our proposal: keep it**, unless JLCPCB objects to the slots at the edge.
+HRO's drawing of TYPE-C-31-M-12 has the board edge 5.79 mm in front of the positioning pegs. Ours is 4.89 mm for both sockets, so the shell stands 1.39 mm over the edge instead of 0.49 mm. **That is a deviation from a recommended layout and stays.**
+It is not the 0.31 mm move the owner approved: that one was along the edge. The distance to the edge is the same in every version since the first commit.
+
+Measured on `h10`, the same for both sockets:
+
+| Question | Asked | Ours | Result |
+|---|---|---|---|
+| Front shell land to the edge, routed | 0.2 mm (JLCPCB capabilities) | 0.31 mm | met, 0.11 mm left |
+| The same, V-cut | 0.4 mm (JLCPCB capabilities) | 0.31 mm; HDMI1 0.38 mm | **not met** |
+| Front shell slot to the edge | **JLCPCB publishes no figure for a whole plated slot.** Its 1 mm is for castellated half-holes | 0.51 mm | open, not proven |
+| Rear slots and locating holes to the edge | as above | 4.54 and 4.59 mm | far away |
+| Four shell legs whole on the board, ring closed | all | all, narrowest ring 0.20 mm | met |
+| Overmould of a seated plug to the board edge | no contact | 1.8 mm, calculated from USB's figures | met |
+| Plug beside plug | 12.35 mm | 12.50 mm | met, 0.15 mm left |
+
+- **Condition for the order: all four edges are routed, no V-cut.** The copper of `h12` comes to 0.30 mm from every edge (pours; lands of J1 0.30, USB-C and TF1 0.31, HDMI1 0.38 mm), and JLCPCB asks 0.4 mm at a V-cut. Rails are open in front of the USB-C sockets, HDMI1 and J1, which stand over the edge. The text for JLCPCB's PCB remark field and what to refuse in the production file are in README.md, "For the order".
+- **Open: assembly terms no. 3** ask for 2.5 mm between the body of a part and the edge. No written exception for edge sockets was found.
+- **Correction:** an earlier text gave the web in front of the slots as 0.46 mm. It is 0.51 mm.
+- `tools/mechanical_check.py` holds the lands, the legs and the overmould; the slots are listed there.
 
 ## VCC_PG, U1.D7: one draft for C12 and C43, 29 Dec 2026
 

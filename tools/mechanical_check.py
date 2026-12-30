@@ -7,7 +7,7 @@ is a failure. Its height is still taken from the model of its library footprint,
 mm from the top left corner, connector edge at the top. Heights count from the face the part sits on.
 
 Pass or fail: a model for every part, the height limits of rea/spec.yaml (to 0.1 mm, as they are written there), mouths of HDMI and USB not
-behind the board edge, room for neighbouring plugs and for the screw heads, nothing in the way of plugs, card or latch. The case is for
+behind the board edge, their shell legs whole on the board and 0.2 mm from its routed edge, room for neighbouring plugs and for the screw heads, nothing in the way of plugs, card or latch. The case is for
 information: a fit is not required (owner decision 2 of 28 Dec, docs/BRIEF.md).
 """
 import argparse
@@ -23,11 +23,22 @@ import yaml
 
 import hard_constraints as hc
 from hard_constraints import ROOT, PCB, Row, table
-from rea_hardware import sexpr as sx
+from rea_hardware import routing, sexpr as sx
 
 # Plug body 12.35 x 6.5 mm at most, shell 6.65 mm deep: USB Type-C Cable and Connector Specification R2.0, Figure 3-11, p58.
 # Distance of two receptacles side by side at least 12.85 mm: Figure 3-79, p136, informative.
 USB_PLUG, USB_PITCH = (12.35, 6.5), 12.85
+PLUG_SHELL = 6.65
+# Shell length of the receptacle 6.20 +/-0.20 mm: Release 2.5, section 3.2.1, note 7, p46. The overmould of a seated plug stops before its mouth.
+SOCKET, SOCKET_TOL = 6.20, .20
+# Copper to a routed edge and to a V-cut: https://jlcpcb.com/capabilities/pcb-capabilities, read on 30 Dec 2026. It has no figure for a whole
+# plated slot to the edge. Its 1 mm from hole to edge is for castellated half-holes, which this board does not have.
+ROUTED, VCUT = .2, .4
+LEGS = 4                 # plated shell slots of each of the three sockets
+USB_OVERHANG = "1.39 mm by HRO's drawing is meant so (coordinator, 30 Dec 2026)"
+# For the PCB remark field of the order, which takes 200 characters. README.md has the same text.
+ORDER_REMARK = ("Route all four board edges, no V-cut: copper is 0.3 mm from the edge. USB-C, HDMI and FPC J1 overhang 1.4 mm: slot the rails there. "
+                "Use mouse-bite tabs away from the connectors.")
 # The HDMI specification with the plug drawing is not public. 14.0 x 8.4 mm is the cable plug of JAE's DC2 series, the only published size found:
 # https://www.electronicspecifier.com/products/cables-and-connecting/mini-hdmi-connectors-from-jae (2008)
 HDMI_PLUG = (14.0, 8.4)
@@ -191,7 +202,14 @@ def check(pcb, project=None, limits=None):
     width = seen.x1 - seen.x0
     for ref in ("HDMI1", "TYPEC1", "TYPEC2"):
         out = -by[ref].box[1]
-        add(f"{ref}: mouth beyond the board edge", "at least 0 mm, or the plug meets the board", f"{out:.2f} mm", out >= 0)
+        usb = ref != "HDMI1"
+        add(f"{ref}: mouth beyond the board edge", "at least 0 mm, or the plug meets the board" + (f". {USB_OVERHANG}" if usb else ""), f"{out:.2f} mm", out >= 0)
+        if usb:
+            gap = out + PLUG_SHELL - SOCKET
+            add(f"{ref}: overmould of a seated plug to the board edge", f"more than 0 mm: plug shell {PLUG_SHELL}, socket {SOCKET:.2f} +/-{SOCKET_TOL:.2f} mm deep",
+                f"{gap:.2f} mm, {gap - SOCKET_TOL:.2f} at the deepest socket", gap > SOCKET_TOL)
+        rows += leg_rows(seen, ref)
+    rows += edge_rows(seen, pcb)
     add("J1: beyond the board edge", "listed", f"{-by['J1'].box[0]:.2f} mm", None)
 
     plugs = {}
@@ -229,6 +247,37 @@ def check(pcb, project=None, limits=None):
     add(f"J1: latch, {LATCH} mm high when open", "no part over the housing", (", ".join(hit) or "free") + (f". Taller parts within 1 mm: {', '.join(near)}" if near else ""), not hit)
     rows += case_rows(seen, parts, legs, thick)
     return rows, parts
+
+
+def edge_rows(seen, pcb):
+    """Nearest copper of any layer to each of the four edges: lands, tracks, vias and saved pours."""
+    from shapely.geometry import LineString, Point
+
+    board = seen.board
+    copper = [(p.geom(), f"land {p.ref}.{p.num}") for p in board.pads if p.kind != "np_thru_hole"]
+    copper += [(LineString([t.a, t.b]).buffer(t.w / 2), f"track {t.net}") for t in board.tracks]
+    copper += [(Point(v.x, v.y).buffer(v.size / 2), f"via {v.net}") for v in board.vias]
+    copper += [(shape, f"pour {net} on {layer}") for layer, net, shape, *_ in routing.filled_zones(pcb)]
+    bounds = [(g.bounds, text) for g, text in copper]
+    for name, far in {"USB and HDMI": lambda b: b[1] - seen.y0, "J1": lambda b: b[0] - seen.x0, "TF1": lambda b: seen.x1 - b[2], "header": lambda b: seen.y1 - b[3]}.items():
+        mm, text = min((far(b), text) for b, text in bounds)
+        yield Row(f"Copper to the {name} edge", f"at least {ROUTED} mm, routed edge (JLCPCB)", f"{mm:.2f} mm, {text}" + (f". Too near for a V-cut, {VCUT} mm" if mm < VCUT else ""), mm >= ROUTED - 1e-6)
+
+
+def leg_rows(seen, ref):
+    """The plated shell slots of a socket: whole on the board, with a ring all round, and how far from the edge."""
+    from shapely.geometry import LineString, Point
+
+    board = seen.board.outline
+    legs = [(p.geom(), (LineString(p.slot_centerline()) if p.slot_length else Point(p.x, p.y)).buffer(p.drill / 2))
+            for p in seen.board.pads if p.ref == ref and p.kind == "thru_hole"]
+    whole = sum(board.contains(land) and land.contains(hole) for land, hole in legs)
+    ring = min((land.exterior.distance(hole) if land.contains(hole) else 0 for land, hole in legs), default=0)
+    yield Row(f"{ref}: shell legs on the board", f"{LEGS}, land and slot whole inside the outline, closed ring", f"{whole} of {len(legs)}, narrowest ring {ring:.2f} mm", whole == len(legs) == LEGS)
+    land, hole = (min((g.distance(board.exterior) if board.contains(g) else 0 for g in shapes), default=0) for shapes in ([g for g, _ in legs], [h for _, h in legs]))
+    yield Row(f"{ref}: shell lands to the board edge", f"at least {ROUTED} mm, routed edge (JLCPCB)", f"{land:.2f} mm" + (f". Too near for a V-cut, {VCUT} mm" if land < VCUT else ""),
+              land >= ROUTED - 1e-6)
+    yield Row(f"{ref}: shell slots to the board edge", "listed. JLCPCB publishes no minimum for a whole plated slot", f"{hole:.2f} mm", None)
 
 
 def outer_copper(seen):
@@ -310,10 +359,13 @@ def document(boards):
     lines = ["# 3D check", "", "Written by `tools/mechanical_check.py`, do not edit. Checklist item R6.12.", "",
              "Measured in the STEP models of the parts, not on hardware. Coordinates and names as in [hard-constraints.md](hard-constraints.md).", "",
              "For information: a standard Raspberry Pi Zero case does not fit, on either layout. " + hc.NO_CASE, "The HDMI opening is 5.10 mm off, the USB openings are made for micro USB, and",
-             "both layouts have parts on the back, where the Pi Zero has none. The rows named Case give the numbers.", ""]
+             "both layouts have parts on the back, where the Pi Zero has none. The rows named Case give the numbers.", "",
+             f"**For the PCB remark field of the order:** {ORDER_REMARK}", ""]
     for name, rows in boards.items():
         lines += [f"## {name}", "", *table(rows), ""]
     lines += ["## Sources", "", "- USB Type-C Cable and Connector Specification R2.0, August 2019, Figure 3-11 (p57-58) and Figure 3-79 (p136, informative)",
+              "- The same specification, Release 2.5, March 2026, section 3.2.1 note 7 (p46): length of the receptacle shell",
+              "- JLCPCB, https://jlcpcb.com/capabilities/pcb-capabilities, read on 30 Dec 2026: copper to a routed edge 0.2 mm, to a V-cut 0.4 mm. No figure for a whole plated slot to the edge",
               "- ISO 7045:2011 Table 1: head of an M2.5 pan head screw, 5.0 mm at most",
               "- Mini HDMI plug 14.0 x 8.4 mm: JAE DC2 cable plug as reported in 2008, https://www.electronicspecifier.com/products/cables-and-connecting/mini-hdmi-connectors-from-jae. One maker's plug, not a limit of a standard",
               f"- {CASE_SOURCE}. Its drawing gives the widths of the openings. Heights were read off its front view, about +/-0.2 mm. It gives no inner heights and no wall thickness",

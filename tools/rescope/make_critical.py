@@ -113,6 +113,8 @@ class Design:
 BODIES = {
     "C851667": dict(size_mm=[.6, .3], max_size_mm=[.63, .33], spacing_class='0201',
                     source="Yageo RC_L datasheet, RC0201 outline, 0.60 ±0.03 x 0.30 ±0.03 mm"),
+    "C295794": dict(size_mm=[.6, .3], max_size_mm=[.63, .33], spacing_class='0201',
+                    source="Yageo RC_L datasheet, RC0201 outline, 0.60 ±0.03 x 0.30 ±0.03 mm"),
     "C852949": dict(size_mm=[1, .5], max_size_mm=[1.1, .55], spacing_class="0402",
                     source="Yageo RT0402 dimensions and ordering pp 2,5, as C852795"),
     "C2940213": dict(size_mm=[7.5, 13.3], max_size_mm=[7.6, 13.4], spacing_class="BGA",

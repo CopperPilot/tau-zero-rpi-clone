@@ -1851,7 +1851,8 @@
       "spacing_class": "0201"
     },
     "R33": {
-      "lcsc": "C106226",
+      "lcsc": "C295794",
+      "minimum_gap_mm": 0.2,
       "size_mm": [
         0.6,
         0.3
@@ -1860,9 +1861,8 @@
         0.63,
         0.33
       ],
-      "minimum_gap_mm": 0.2,
-      "source": "Yageo RC0201 body table",
-      "spacing_class": "0201"
+      "spacing_class": "0201",
+      "source": "Yageo RC_L datasheet, RC0201 outline, 0.60 \u00b10.03 x 0.30 \u00b10.03 mm"
     },
     "R38": {
       "lcsc": "C106225",
@@ -5302,7 +5302,7 @@
         "R20": "C106225",
         "R23": "C106225",
         "R32": "C106224",
-        "R33": "C106226",
+        "R33": "C295794",
         "R38": "C106225",
         "R39": "C106225",
         "R4": "C274341",

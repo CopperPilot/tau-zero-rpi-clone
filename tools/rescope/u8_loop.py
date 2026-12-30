@@ -30,6 +30,7 @@ PEAK_A, EDGE_NS = {"normal": 1.4, "limit": 5.75}, 1.       # TPS63802 SLVSEU9D p
 # Capacitor: (supply pin, how much nearer TI's drawing has it, docs/WAIVERS.md)
 CAPS = {"C45": ("U8.10", .385), "C46": ("U8.6", .245)}
 RETURN = "U8.8"
+OWN_VIA_MM = 1.             # a GND via this near to the middle of the capacitor's GND land belongs to it and moves with it
 
 
 def flat(n, h, dz):
@@ -138,7 +139,7 @@ def depths(stack, face):
 
 
 def measure(board, fills, stack, cap, h, near=0., other=True, ground=False):
-    """nH of the loop of one capacitor. near: moved towards U8. other=False leaves out inner copper that is not GND. ground: GND plane right below U8."""
+    """nH of the loop of one capacitor. near: moved towards U8 with its GND vias. other=False leaves out inner copper that is not GND. ground: GND plane right below U8."""
     pads = {f"{p.ref}.{p.num}": p for p in board.pads}
     pin, back = pads[CAPS[cap][0]], pads[RETURN]
     sign = math.copysign(1, pin.x - pads[f"{cap}.1"].x)
@@ -158,7 +159,9 @@ def measure(board, fills, stack, cap, h, near=0., other=True, ground=False):
             for net, land in moved:
                 copper[net] = unary_union([copper[net], land]) if net in copper else land
         layers.append((z, copper))
-    vias = [(v.x, v.y, v.drill, v.net) for v in board.vias if box(*window).covers(Point(v.x, v.y))]
+    land = pads[f"{cap}.2"]
+    own = lambda v: v.net == "GND" and math.hypot(v.x - land.x, v.y - land.y) < OWN_VIA_MM  # noqa: E731
+    vias = [(v.x + (sign * near if own(v) else 0), v.y, v.drill, v.net) for v in board.vias if box(*window).covers(Point(v.x, v.y))]
     return loop(layers, vias, window, [[(pin.net, pin.geom(), 0)], [("GND", back.geom(), 0)], [(net, land, 0) for net, land in moved]], h)
 
 

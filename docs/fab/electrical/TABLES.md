@@ -642,14 +642,15 @@ RW1 to RW5 (10k from +3V3 on WL_SDIO_CMD and D0 to D3) are gone since 29 Dec. Th
 | R5, R6, 10k to +3V3 | BT_UART_RTS_N, BT_UART_CTS_N, PG9, PG8 | Yes, if `bias-pull-up` (100 kOhm) is added to `uart1_rts_cts_pins`. Today the device tree sets none, so they stay |
 | R32, 100k to GND | AP_WAKE_BT, PG17 | Yes: the Bluetooth driver drives the line, and R2 leaves this resistor unfitted. R1 fits it |
 | RC1, RC3, 100k | SDC0_CMD, SDC0_DET_N, PF3, PF6 | Yes: 15 kOhm inside (H p36), on from reset (HU p705), and G p12 allows it |
-| R33, 10R in series | WL_SDIO_CLK | Not a pull resistor. Must stay **at U1**. Value: see below |
+| R33, 33R in series | WL_SDIO_CLK | Not a pull resistor. Must stay **at U1**. Value: see below |
 | R8, R9, 470R in series | UART0 on the header | Not pull resistors. Anywhere in the line |
 
-**R33, 10 Ohm against 33 Ohm in the guide.** The guide (G p13, section 1.12) asks for 33 Ohm in series and 5.6 pF to GND on the SDIO clock, both at the SoC (G p19), because this clock can disturb the radio itself.
-- **Where the 10 Ohm come from:** R33 and RS4 are 10 Ohm since the first commit. The Orange Pi Zero 2W (R1 sheet 1) has the same two parts with the same names and value. No reason of our own was written down. R1 carries an H618.
+**R33 is 33 Ohm since 30 Dec 2026, as in the guide; it was 10 Ohm.** The guide (G p13, section 1.12) asks for 33 Ohm in series and 5.6 pF to GND on the SDIO clock, both at the SoC (G p19), because this clock can disturb the radio itself.
+- **Where the 10 Ohm come from:** R33 and RS4 had 10 Ohm from the first commit on. The Orange Pi Zero 2W (R1 sheet 1) has the same two parts with the same names and value. No reason of our own was written down. R1 carries an H618.
 - **The other two boards have 33 Ohm:** MangoPi MQ-Quad (R2 sheet 1, H616, radio with the pinout of ours) and Yuzuki Chameleon (R3 sheet 3, H616). **None of the three has the 5.6 pF.**
-- **Proposal, not applied: R33 = 33 Ohm, no capacitor.** Same 0201 land, only value and order code change. With 15 pF at the radio (assumed) the clock edge comes about 0.35 ns later than with 10 Ohm, of a period of 20 ns at 50 MHz. The 5.6 pF would need a new place at U1 and no board we can read has it. If the radio is deaf near the clock's harmonics, the first remedy is a weaker drive of PG0 in the device tree.
-- RS4 (SD clock) is not touched: the guide gives no value for it.
+- **Decided by the coordinator and applied: R33 = 33 Ohm, C295794** (Yageo RC0201FR-0733RL, 1 %, same 0201 land). With 15 pF at the radio (assumed) the clock edge comes about 0.35 ns later than with 10 Ohm, of a period of 20 ns at 50 MHz.
+- **The 5.6 pF of the guide are missing on purpose.** They would need a new place at U1, and none of the three boards has them. If the radio is deaf near the clock's harmonics on the first board, the first remedy is a weaker drive of PG0 in the device tree.
+- **RS4 (SD clock) keeps 10 Ohm.** The guide asks for a series resistor near the SoC there and gives no value (G p12 section 1.10, p18 section 2.9). R1 has 10 Ohm.
 
 ## 7. HDMI
 | Check | Netlist | Requirement (source) | Ours | Margin | Basis | Result |

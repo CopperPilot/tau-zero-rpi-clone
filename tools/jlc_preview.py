@@ -34,7 +34,7 @@ MLCC = "multilayer ceramic, two equal terminations: "
 # LCSC codes of two-pad parts that may be turned by 180 degrees, with the maker's sheet that shows it. Links: docs/fab/parts-audit.md. Read on
 # 28 Dec 2026. A code that is not here counts as polarised, so a new or changed part is listed until somebody has read its sheet.
 SYMMETRIC = {code: source for codes, source in (
-    ("C106224 C106225 C106226 C106227 C138135 C138163 C138165 C142018 C155737 C155745 C273283 C274341 C274346 C295780 C295785 C295786 C295802 "
+    ("C106224 C106225 C106226 C106227 C138135 C138163 C138165 C142018 C155737 C155745 C273283 C274341 C274346 C295780 C295785 C295786 C295794 C295802 "
      "C327390 C327392 C57784 C77623 C851667", "thick film resistor: YAGEO RC_L series V.12, marking and construction"),
     ("C852211 C852795 C852949", "thin film resistor: YAGEO RT series V.16, marking and construction"),
     ("C100162", "thick film resistor: LIZ, Approval Specification for Thick Film Chip Resistors Type CR"),
