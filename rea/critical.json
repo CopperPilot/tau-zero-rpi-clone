@@ -6715,120 +6715,120 @@
       "bottom_refs": "any"
     },
     "AMPAK AP6212": {
-      "source": "AMPAK AP6212 v2.3, \u00a79.2 p14 (PDF p16), top view. https://atta.szlcsc.com/upload/public/pdf/source/20211112/AA78F03D5C0D0696D3667FAF5868FDF6.pdf#page=16",
+      "source": "AMPAK AP6212 v2.3, \u00a79.2 p14 (PDF p16), top view. https://atta.szlcsc.com/upload/public/pdf/source/20211112/AA78F03D5C0D0696D3667FAF5868FDF6.pdf#page=16 Lands 1 to 11 end 0.05 mm earlier at the outside than drawn there (0.20 instead of 0.25 mm beyond the body), for the gap to DP40: docs/fab/COMMON_ROWS.md, B25",
       "sha256": "7a1668a3ff74245bb2562628632068bf7b9949d793c91ad17ab10d7cb08cccf0",
-      "basis": "recommendation",
+      "basis": "engineering choice",
       "parts": {
         "UW1": "C2798300"
       },
       "lands": {
         "1": {
           "at": [
-            -5.6875,
+            -5.6625,
             -4.5
           ],
           "size": [
-            1.125,
+            1.075,
             0.5
           ]
         },
         "2": {
           "at": [
-            -5.6875,
+            -5.6625,
             -3.6
           ],
           "size": [
-            1.125,
+            1.075,
             0.5
           ]
         },
         "3": {
           "at": [
-            -5.6875,
+            -5.6625,
             -2.7
           ],
           "size": [
-            1.125,
+            1.075,
             0.5
           ]
         },
         "4": {
           "at": [
-            -5.6875,
+            -5.6625,
             -1.8
           ],
           "size": [
-            1.125,
+            1.075,
             0.5
           ]
         },
         "5": {
           "at": [
-            -5.6875,
+            -5.6625,
             -0.9
           ],
           "size": [
-            1.125,
+            1.075,
             0.5
           ]
         },
         "6": {
           "at": [
-            -5.6875,
+            -5.6625,
             0.0
           ],
           "size": [
-            1.125,
+            1.075,
             0.5
           ]
         },
         "7": {
           "at": [
-            -5.6875,
+            -5.6625,
             0.9
           ],
           "size": [
-            1.125,
+            1.075,
             0.5
           ]
         },
         "8": {
           "at": [
-            -5.6875,
+            -5.6625,
             1.8
           ],
           "size": [
-            1.125,
+            1.075,
             0.5
           ]
         },
         "9": {
           "at": [
-            -5.6875,
+            -5.6625,
             2.7
           ],
           "size": [
-            1.125,
+            1.075,
             0.5
           ]
         },
         "10": {
           "at": [
-            -5.6875,
+            -5.6625,
             3.6
           ],
           "size": [
-            1.125,
+            1.075,
             0.5
           ]
         },
         "11": {
           "at": [
-            -5.6875,
+            -5.6625,
             4.5
           ],
           "size": [
-            1.125,
+            1.075,
             0.5
           ]
         },
