@@ -679,7 +679,7 @@ Scripts: `tools/rescope/ddr_eye.py`. The comparison of the two boards is not in 
 
 ## Supply vias of four small capacitors: DRAFTS B28 to B31, 30 Dec 2026, not applied
 
-`board.decoupling` asks for a via within 0.7 mm of each pad of a capacitor, and that this via meets a pour on a power layer. Four supply pads miss it and stay red on `h14` unless D finds room. **Measured on an unfinished `h14` (md5 f9ad57b5, 30 Dec 13:29); to be read again on the released one.**
+`board.decoupling` asks for a via within 0.7 mm of each pad of a capacitor, and that this via meets a pour on a power layer. Four supply pads miss it and stay red on `h14` unless D finds room. **Measured on a copy of an unfinished `h14`: D's file of 30 Dec 13:29, md5 f9ad57b5, with its zones filled again, md5 60e565c2. To be read again on the released one.**
 
 **Where the 0.7 mm comes from: the pipeline, without a source.** `rea_hardware/decap.py`, `PAD_VIA_MM`, since v184 (16 Dec): "pad centre to the via that takes it to its plane (0402: the via just off the pad's end)". It is a figure for the drawing of a 0402, not for its effect.
 
@@ -699,15 +699,21 @@ Scripts: `tools/rescope/ddr_eye.py`. The comparison of the two boards is not in 
 
 | # | Limit | Old | New | Source supporting the new value | Ours, unfinished `h14` | Risk at bring-up |
 |---|---|---|---|---|---|---|
-| DRAFT B28 | CS19.1 to ball U1.E18 through the copper, mm, in place of a via to a pour | via within 0.7 | `1.5` | Guide 1.4.1: at the pin; 2.4: a via of its own. Reference: nothing within 8 mm of this ball | 1.44 | CS19 does not help the other balls of the rail. They have CS16 to CS18 and CS14 |
-| DRAFT B29 | CS13, supply pad to its via, mm | 0.7 | `1.3` | Guide 1.4.1: at the pin of VCC-PLL. Reference: 100 nF at 3.3 V with 1.82; at this ball 4.7 mm away. **Its only 1.8 V capacitor that this measure finds has 0.89** | 1.27 | More ripple on the PLL supply above some 10 MHz |
+| DRAFT B28 | CS19, **another parameter in place of a via to a pour:** CS19.1 to the ball's own via at most 0.7 mm, **and** to ball U1.E18 through the copper, mm | via to a pour within 0.7 | `1.5` | Guide 1.4.1: at the pin; 2.4: a via of its own. Reference: nothing within 8 mm of this ball | 0.68 to the via, 1.44 to the ball | CS19 does not help the other balls of the rail. They have CS16 to CS18 and CS14 |
+| DRAFT B29 | CS13, supply pad to its via, mm | 0.7 | `1.3` | Guide 1.4.1: at the pin of VCC-PLL. Reference: C58, 100 nF on the same 1.8 V, has no via to a pour within 6 mm; at this ball its nearest capacitor is 4.7 mm away. **Its only 1.8 V capacitor that this measure finds has 0.89** | 1.27 | More ripple on the PLL supply above some 10 MHz |
 | DRAFT B30 | CD11, supply pad to its via, mm | 0.7 | `1.0` | Guide 2.4 names no distance. Reference: up to 2.48 at the memory, with this supply | 0.97 | Less effective above some 100 MHz. Memory test with 0 errors, cold and warm |
 | DRAFT B31 | CC6, supply pad to its via, mm | 0.7 | `1.1` | **Weak.** No maker says anything about it, and the reference has only capacitors at the SoC to compare | 1.05 | Small: CC1, 10 uF, stands 0.83 mm beside it with its via at 0.23 |
 
 **Against them:**
-- **B10 and B12, the same limit for whole groups of capacitors, were refused in review on 29 Dec,** and 0.7 mm kept for the memory's capacitors, because D could set the vias. These four are for one capacitor each, and only for the case that D finds no room.
+- **B10, the same limit for all small capacitors of the slow rails, was refused in review on 29 Dec,** because CS18, its only value of D, was false. The reference's 1.82 mm is real (reviewer). B12 is about capacitors over 1 uF and does not touch these four.
+- **By the gate's own measure CS19 is outside the reference:** 4.65 mm against 1.82. Its row rests on another parameter, the way to the same ball.
 - **The reference is a board that starts, by its author's report.** It does not show how much ripple it has.
-- `cap_vias.py` and `answers.py` answer none of these findings. If a row is accepted, the reader and its tests have to be written first.
+
+**Before one of them is applied (reviewer, 30 Dec):**
+1. D says for each capacitor what blocks a via within 0.7 mm on `h14`. If one fits, the row falls away.
+2. The figures are read on the released `h14`.
+3. The reader and its tests come first, with planted faults, for exactly one capacitor per row. `cap_vias.py` and `answers.py` answer none of these findings today. All other capacitors keep 0.7 mm.
+4. The reviewer sees that commit, the coordinator accepts.
 
 **Supply figures with the capacitors as they lie** (`tools/rescope/pdn.py`, capacitors at their worst, the whole maximum of the rail as one step in 100 ns, regulator loop assumed at 300 kHz). CD11 and CC6 lie as on `h13`; their rails were calculated there, because the unfinished `h14` has unfilled zones on them.
 
@@ -720,7 +726,7 @@ Scripts: `tools/rescope/ddr_eye.py`. The comparison of the two boards is not in 
 | +3V3, radio and SD card | CC6 | 0.47 of 0.32 A and 0.89 of 0.2 A | inside, on typical curves of the makers |
 | AVCC | none of the four | **0.074 of 0.1 A** | **missed**, as before. It hangs on C56, C57 and U10 |
 
-- "Not provable" stands for the loop of the regulators, which their makers do not publish. The four vias do not decide it.
+- "Not provable" stands for the loop of the regulators, which their makers do not publish. What the four vias cost was not calculated.
 - The 0.1 A and 0.2 A of the SoC are its whole maximum, not a published step.
 - |Z| at ball E18 alone on `h13`: 95 mOhm at 1 MHz, 37 at 10, 542 at 50. Only M18 is better at 50 MHz among the five balls of VCC_IO.
 
