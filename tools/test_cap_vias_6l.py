@@ -76,5 +76,6 @@ def test_a_row_answers_only_its_own_kind_and_only_up_to_its_value():
     assert not answer("CP10", DRAM, every) and not answer("CP10", GND, every)
 
 
-def test_no_row_is_in_force():
-    assert not [name for name in limits.waived() if name.startswith("decoupling.")]
+def test_no_row_for_a_group_of_capacitors_is_in_force():
+    """Only the rows for one capacitor each may come: test_cap_rows_6l.py."""
+    assert not [name for name in limits.waived() if name.startswith("decoupling.") and name not in {own.limit for own in cap_vias.OWN.values()}]
