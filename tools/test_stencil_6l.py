@@ -29,9 +29,19 @@ def audit():
         separate_paste=pair(.345, .318, .360),
         offset_paste_pins={"1", "2"},
     )
+    # CS19 is the same part on the land of the 100 nF beside it, with its paste on the whole land: test_the_land_under_cs19_fits_the_1_uf_part
+    land = ROOT / "hardware/lcsc.pretty/C_Murata_GRM033_KE14.kicad_mod"
+    narrow = lands.Drawing(
+        source=str(land.relative_to(ROOT)),
+        sha256=hashlib.sha256(land.read_bytes()).hexdigest(),
+        basis="engineering choice",
+        parts={"CS19": "C170153"},
+        bottom_refs="any",
+        lands={pin: dict(at=(x, 0), size=(.300, .350), shape="rect") for pin, x in (("1", -.27), ("2", .27))},
+    )
     board = sexpr.load(ROOT / "hardware/tau-zero-rpi-clone.kicad_pcb")
     result = GateResult("lands", "electrical", "C170153 stencil regression")
-    lands.check(board, {"C170153": spec}, result)
+    lands.check(board, {"C170153": spec, "CS19": narrow}, result)
     return result
 
 
@@ -39,7 +49,7 @@ def test_6l_c170153_offset_paste():
     result = audit()
     assert result.status == "PASS", result.findings
     rows = result.metrics["land_patterns"]["C170153"]["parts"]
-    assert len(rows) == 12
+    assert len(rows) == 13
     for row in rows.values():
         margins = row["offset_paste_inset_mm"]
         assert set(margins) == {"1", "2"}
