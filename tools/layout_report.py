@@ -21,7 +21,7 @@ TOOLS = ["check_kicad.py", "check_pinmaps.py", "check_hdmi_lands.py hardware", "
          "rescope/rail_case.py", "rescope/process_checks.py", "rescope/ddr_limits.py", "rescope/data_vias.py", "rescope/ball_vias.py",
          "rescope/same_net.py", "rescope/antenna.py", "rescope/fb_clearance.py", "rescope/sense.py", "rescope/supply_crossing.py", "rescope/u8_capacitors.py", "rescope/bulk_place.py", "rescope/converter_caps.py", "rescope/dram_caps.py", "rescope/decap_loads.py", "rescope/vref_space.py", "rescope/command_space.py", "rescope/assembly.py", "rescope/usb.py", "rescope/control_paths.py", "rescope/local_power.py", "rescope/spacer.py", "rescope/tht_smd.py", "rescope/rf_sensitivity.py",
          "hard_constraints.py", "mechanical_check.py"]
-SCHEMATIC_ONLY = ["power_screen.py", "rescope/load_floors.py", "rescope/startup_sim.py"]
+SCHEMATIC_ONLY = ["power_screen.py", "rescope/load_floors.py", "rescope/startup_sim.py", "rescope/derating.py"]
 GATES_TOO = ["kicad.models", "kicad.rules", "kicad.refs"]
 GATES_NOT = {"board.critical": "runs through check_design.py", "board.prototype": "the same measurements as board.critical", "board.routing_plan": "order of the routing steps",
              "board.fit": "enclosure"}
@@ -37,7 +37,7 @@ TESTS_NOT = ["test_answers_6l.py", "test_board_mm_6l.py", "test_spacer_6l.py", "
          "test_impedance_table_6l.py", "test_jlc_preview_6l.py", "test_j1_case_6l.py", "test_layout_report_6l.py", "test_load_floors_6l.py", "test_mechanical_check_6l.py", "test_pair_rules_6l.py",
          "test_package_checks_6l.py", "test_profile_names_6l.py", "test_rail_case_6l.py", "test_release_6l.py", "test_review_package.py",
          "test_route_limits_6l.py", "test_simple_models_6l.py", "test_startup_6l.py", "test_supply.py", "test_supply_crossing_6l.py", "test_thermal_6l.py",
-         "test_built_limits_6l.py", "test_first_board_6l.py", "test_u8_capacitors_6l.py", "test_vref_space_6l.py", "test_command_space_6l.py", "test_sense_6l.py", "test_cap_vias_6l.py",
+         "test_built_limits_6l.py", "test_derating_6l.py", "test_first_board_6l.py", "test_u8_capacitors_6l.py", "test_vref_space_6l.py", "test_command_space_6l.py", "test_sense_6l.py", "test_cap_vias_6l.py",
          "test_branch_rows_6l.py", "test_review_drafts_6l.py", "test_field_6l.py", "test_one_thread_6l.py", "test_kicad_time_6l.py", "test_plate_6l.py", "test_stackup_6l.py",
          "test_channel_6l.py", "test_antenna_link_6l.py", "test_pair_link_6l.py", "test_ddr_eye_6l.py", "test_pdn_6l.py"]
 # Not about copper: the spec's positions, the model library, project settings, recorded profiles

@@ -120,5 +120,13 @@ An accepted row moves into the first table and gets a number there.
 
 D8 (start of VCC_IO against VCC_PLL, at most 64 ms apart) was **refused** and removed on 29 Dec: no source supports 64 ms. The owner moved the measurement to the first board on 29 Dec, [TABLES.md](fab/electrical/TABLES.md) section 8 row 19. It is no waiver. D9 (CEC) became row 21.
 
+**D10, draft of 30 Dec.** The coordinator decided the limit on 30 Dec, for the h14 board only: 3.94 V. **Not accepted yet:** it waits for the check of the reviewer. Until then `tools/test_startup_6l.py` keeps 4.5 V and fails.
+
+| # | Limit | Old | New | Source | Our value, **calculated, not measured** | Risk at bring-up |
+|---|---|---|---|---|---|---|
+| D10 | Lowest +5V at start after it has passed 93 % of the plug voltage; 4.845 V at the plug, U6 at its lowest limit, 1680 corners of the assumed numbers (TABLES.md 2f). **h14 only** | 4.5 V. **No source:** set in commit 7f7cd98 just under the result of that day | 3.94 V | **U8 TPS63802** stops at 3.47 to 3.94 V, EN thresholds (TI SLVSEU9D p6) through R52 and R53 with 1 %, 200 ppm/K over 60 K and 0.2 uA. Nothing else on +5V needs more: U3 SY8089 3.69 V to hold 3.3 V, with an assumed highest switch resistance; U10 TLV767 3.3 V (1.5 V over its output); U2 AXP313A 3.0 V (X p9), off at 2.6 V. U6 feeds the net; R52 and TP2 set no minimum | **4.04 V, margin 0.10 V.** CP26 at 80 uF and ceramics at their low values, PMIC rails 0.45 ms after +5V, 2.1 A from U8, half the peak load, 75 % efficiency. 4.22 V with nominal capacitors. **Every corner comes up in the end** | The model has assumed efficiencies, and 0.10 V is little. If +5V falls under 3.94 V, U8 stops and starts again: J1 and the header lose 5 V for a moment, TYPEC2 and HDMI come up later. BRINGUP 11.18 measures it: at least 3.94 V, 20 of 20 starts |
+
+**Not covered by D10:** before +5V has passed 93 %, U8 can stop and start again, up to three starts in all. That is a stated finding (TABLES.md 2f), checked in BRINGUP 11.18.
+
 Nine more drafts, B1 to B9 (DDR spacing, GND vias, detours, spreads, via counts, capacitor vias), are in [COMMON_ROWS.md](fab/COMMON_ROWS.md) with their measurements and the reviewer's verdicts.
 **Numbers 27 to 37 are kept for them** (B1a to B8, B19, B20; B9 was refused). The table "Drafts 27 to 37" there has our value and the reference's for each. None is accepted.

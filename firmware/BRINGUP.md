@@ -44,6 +44,72 @@ Do not use a surge generator or a supply that can overshoot: the clamp ED2 at TY
 
 Figures: `docs/fab/electrical/TABLES.md`, section 10. Our plate model, not measured.
 
+### 0.1 Before the first power: look and measure
+
+No cable, no card, no supply. Do this with every board, before step 1 of section 1.
+
+**Look, with a magnifier, both faces:**
+
+| Where | Stop if |
+|---|---|
+| U1, UD1 (from the side), U2, U3, U6, U8, U10, UW1 | a part is missing, tilted or turned (dot or corner mark against the board), balls or pads are bridged |
+| TYPEC1, TYPEC2, HDMI1, TF1, J1 | bridges between contacts, bent contacts, a shell leg without solder |
+| J1 | the springs are not at the bottom of the slot: note it, plug in no cable |
+| Diodes, transistors, CP26 | a mark on the wrong side. The stripe of CP26 is plus, on the +5V side |
+| Whole board | cracks, solder balls, scratches through the mask at the four mounting holes |
+
+**Measure the resistance to GND (TP10)**, ohmmeter, red lead at the rail. Short the two leads first and note their own value. Wait until the reading stands still: the capacitors charge.
+
+| Rail | Probe pad |
+|---|---|
+| TYPEC1_VBUS | C5.1 |
+| +5V | TP2 |
+| +5V1 | C46.1 |
+| +3V3 | TP3 |
+| +3V3_VCC_IO | TP4 |
+| +1V8 | TP5 |
+| +1V35 | TP6 |
+| VDD_CPU | TP7 |
+| VDD_SYS | TP8 |
+
+- **Stop:** a rail reads the same as the leads held together. That is a dead short: do not power the board.
+- **There are no other limits.** No data sheet gives them. VDD_CPU and VDD_SYS may read low on a good board. Write all values down: the first board that works is the reference for the next ones. A value far from that of the other boards is a finding: do not power that board before it is understood.
+
+### 0.2 Log sheet
+
+One sheet per board. Copy it, and add a line for each step of sections 0.1, 1 and 11.
+
+| Board number | Date | Room temperature | Who |
+|---|---|---|---|
+| | | | |
+
+| Step | Reading, with unit | Pass, finding or stop | Instrument (type, range, probe) | Plug voltage at TYPEC1, load | Room temperature, if changed | Remark, file of the capture |
+|---|---|---|---|---|---|---|
+| 0.1 look, front / back | | | | - | | |
+| 0.1 leads held together | | - | | - | | |
+| 0.1 TYPEC1_VBUS, C5.1 | | | | - | | |
+| 0.1 +5V, TP2 | | | | - | | |
+| 0.1 +5V1, C46.1 | | | | - | | |
+| 0.1 +3V3, TP3 | | | | - | | |
+| 0.1 +3V3_VCC_IO, TP4 | | | | - | | |
+| 0.1 +1V8, TP5 | | | | - | | |
+| 0.1 +1V35, TP6 | | | | - | | |
+| 0.1 VDD_CPU, TP7 | | | | - | | |
+| 0.1 VDD_SYS, TP8 | | | | - | | |
+| 1.1 | | | | | | |
+
+### 0.3 No full load before the PMIC (U2) has been measured at a lower load
+
+By calculation U2 reaches its 125 C with everything in use in 25 C air, and nothing on the board watches it (TABLES.md 5d). This rule stands before **every** step with "all loads", also the memory test of section 5 and steps 2 and 5 of the GPU table.
+
+- **Instrument:** thin type K thermocouple glued to the case of U2, a second one for the air 10 cm beside the board. U2 is 3 x 3 mm: use wire of at most 0.1 mm, a thicker one cools it.
+- **Method:** open board, still air, no heatsink, GPU off. Part 1: four CPU loads alone, 20 min. Part 2: the same with `iperf3` sending and HDMI on, 20 min. Read the case of U2 every minute.
+- **Expected** in 25 C air: junction 68 C (64 to 76) in part 1, 79 C (73 to 88) in part 2; the case about 3 K less.
+- **Full load without a heatsink is allowed only if** the case of U2 in part 2 is at most **32 K** over the air (27 K in air of 40 C). **By our calculation it will not be:** expect to need the heatsink and the fan.
+- **Else:** heatsink of README and a fan for all steps with all loads. Do not run 11.7 without a heatsink then; that is a finding for the owner, not a pass.
+- **At every full load,** with or without a heatsink, the thermocouple stays on U2. **Stop: case of U2 at 105 C.** Take the loads off at once.
+- **Source:** 125 C (X p16). By the model U2 gets 2.63 times as warm over the air with everything in use at 480 MHz and SYS 1.5 W as in part 2, 2.83 times at the hot end of the assumptions (178 / 63 K). 2.83 is taken: (125 - 25) / 2.83 = 35 K at the junction, less 3 K to the case. 105 C as in 11.11.
+
 ## 1. Rail checks before SPL runs
 
 The AXP313A comes up with its factory (OTP) defaults; they are not in the public datasheet
@@ -183,7 +249,7 @@ last column says.
   down binning to 13.125 ns, which the sheet names for DDR3L-1333 (p4 note 3). With 600 MHz (15.0 ns) it does not.
 - Not known at 480 MHz: at 500 MHz and below the driver sets the H616 PHY differently (0x4800144 bit 7 on, 0x480014c = 0x20). No H616 board in U-Boot runs that slowly. 504 MHz is the
   lowest step without it. If trials 1 and 2 fail and trial 3 passes, this is the first suspect. 504 MHz costs about 50 ps of each bit, 25 ps on either side.
-- **Memory test that decides:** `mtest` of step 1, then `memtester 400M 20` under all loads with **0 errors**, twice: once **cold** (board off for 1 h at room temperature, started within 1 min) and once **warm** (after
+- **Memory test that decides** (section 0.3 first, it runs under all loads): `mtest` of step 1, then `memtester 400M 20` under all loads with **0 errors**, twice: once **cold** (board off for 1 h at room temperature, started within 1 min) and once **warm** (after
   30 min under all loads; write down `/sys/class/thermal/thermal_zone*/temp` and the case of UD1, which must stay under 95 C). Room at 20 to 30 C. On at least two boards. Our choice, no document gives a length.
 - **Only after that pass may the clock go up**: 600 MHz (`DRAM=648-cl9` with `CONFIG_DRAM_CLK=600`), the same test, then 648 MHz, the same test. One failed bit ends it (any value over 0): back to the last clock that passed. A pass at room temperature says nothing
   about 40 C air: the released setting stays 480 MHz until the owner decides.
@@ -326,7 +392,7 @@ Setup:
 | Step | Do | Pass | If not |
 |---|---|---|---|
 | 1 | GPU off, CPU idle: DCDC1 current, input current, TP8 | TP8 0.81 to 0.99 V | stop |
-| 2 | GPU off, all at once for 30 min: `memtester`, four CPU loads, Wi-Fi `iperf3`, SD read, USB copy. Note the highest DCDC1 current, **I_SYS** | I_SYS under 1.0 A, so that 0.35 A is left for the GPU | leave the GPU off |
+| 2 | **After section 0.3.** GPU off, all at once for 30 min: `memtester`, four CPU loads, Wi-Fi `iperf3`, SD read, USB copy. Note the highest DCDC1 current, **I_SYS** | I_SYS under 1.0 A, so that 0.35 A is left for the GPU | leave the GPU off |
 | 3 | Switch the GPU on for one boot, at the U-Boot prompt: `load mmc 0:1 ${fdt_addr_r} /dtb/allwinner/sun50i-h616-tau-zero.dtb; fdt addr ${fdt_addr_r}; fdt set /soc/gpu@1800000 status okay`, then load `/Image` and `booti` as in `boot.scr` | `dmesg` shows panfrost and no fault | leave it off |
 | 4 | GPU load only, off screen: `glmark2-es2-drm --off-screen` in a loop, 10 min | DCDC1 under **1.35 A**, TP8 at least 0.81 V | leave it off |
 | 5 | Steps 2 and 4 together, 30 min, at the warmest air the product is meant for | DCDC1 under 1.35 A, TP8 at least 0.81 V, input under **2.29 A** (lowest eFuse limit), +5V on TP2 with the real supply and cable at least 4.64 V with 4.845 V at the TYPEC1 plug, 4.77 V with 5.0 V, 4.90 V with 5.1 V (the floors of waiver 10 in `docs/WAIVERS.md`, rounded up. TYPEC2, HDMI, J1 and the header keep their 4.75 V behind U8), every zone in `/sys/class/thermal/thermal_zone*/temp` under 95000 | leave it off |
@@ -344,9 +410,9 @@ There is no lower GPU clock to fall back on: mainline v7.4 has no GPU operating 
 
 ## 11. First-board measurements (checklist R9)
 
-Owner decisions 4 of 28 Dec and 6 of 29 Dec: these values can only be found on a real board. Each step has a limit. **Write down the reading, the board number, the room temperature and the instrument.**
+Owner decisions 4 of 28 Dec and 6 of 29 Dec: these values can only be found on a real board. Each step has a limit. **Write down the reading, the board number, the room temperature and the instrument** (log sheet in 0.2).
 Order: step 11.2 is done at the very first power-up, together with section 1. The rest follows sections 1 to 8. A reading outside "Pass" is a finding for the owner, also when the board seems to work. At "Stop" remove the power.
-Source letters (H, X, D, C, K ...) and page numbers are those of `docs/fab/electrical/TABLES.md`. "All loads" is step 2 of section 9: memtester, four CPU loads, Wi-Fi `iperf3`, SD read, USB copy.
+Source letters (H, X, D, C, K ...) and page numbers are those of `docs/fab/electrical/TABLES.md`. **Before the first step with "all loads": section 0.3.** "All loads" is step 2 of section 9: memtester, four CPU loads, Wi-Fi `iperf3`, SD read, USB copy.
 
 ### 11.1 Voltage spikes at U8
 
@@ -414,7 +480,7 @@ TABLES section 8 row 8a. A probe on a crystal shifts it, so both clocks are meas
 
 TABLES section 8 row 9. Slowing down is fine (owner decision 3). A shutdown is not.
 - **Instrument:** the sensors in the SoC, a thin type K thermocouple glued to UD1, thermometer for the air 10 cm beside the board, power reading at TYPEC1.
-- **Method:** open board, still air, no heatsink, HDMI on, all loads for 60 min. Every minute store `/sys/class/thermal/thermal_zone*/temp`, `scaling_cur_freq`, UD1, air and input power. Corrected value = reading + (40 C - air).
+- **Method:** only if section 0.3 allows full load without a heatsink: open board, still air, no heatsink, HDMI on, all loads for 60 min. Every minute store `/sys/class/thermal/thermal_zone*/temp`, `scaling_cur_freq`, UD1, air and input power. Corrected value = reading + (40 C - air).
 - **Pass:** no shutdown, every zone corrected under **105 C**, UD1 corrected at most **95 C**.
 - **Stop:** a zone at 105 C (Linux switches off by itself) or UD1 at 95 C. Repeat with the heatsink of README. If that fails too, README needs a lower limit for the air.
 - **Source:** H p35, 110 C, less 5 C of its sensor. D p44, 95 C with refresh every 3.9 us. The readings then replace section 5a of TABLES.
@@ -454,7 +520,7 @@ TABLES section 8 row 15.
 
 TABLES section 8 row 16. TABLES section 8 row 20. Waiver 17 is checked here too (voltage at J1). The input current alone does not show the efficiency, because nobody knows how much the loads really take. So the output power is measured too.
 - **Instrument:** ammeter at TYPEC1, voltmeter, two thin type K thermocouples glued to U2 and U8 and a third to move between the inductors, electronic load. For the efficiency four RC filters and a millivoltmeter as in section 9.
-- **Method:** three parts. Current, voltage and heat: all loads and HDMI for 30 min. **All at the same time:** `memtester` (DRAM), four CPU loads, `iperf3` **sending** (radio) and SD read, or the current of the board is not seen. **The current counts only while `scaling_cur_freq` shows 1008000:** from 70 C on the CPU slows down and takes less. Read it in the first minutes from cold, or with a fan on U1. Read the heat without a fan. Nothing on TYPEC2, so that the load may take the whole accessory budget: 0.52 A on the 5 V pins of J1, and on its 3.3 V pin 0 A with 4.845 V at the TYPEC1 plug, 0.07 A with 5.0 V, 0.14 A with 5.1 V. Measure at all three plug voltages.
+- **Method:** three parts. Current, voltage and heat: all loads and HDMI for 30 min. **All at the same time:** `memtester` (DRAM), four CPU loads, `iperf3` **sending** (radio) and SD read, or the current of the board is not seen. **The current counts only while `scaling_cur_freq` shows 1008000:** from 70 C on the CPU slows down and takes less. Read it in the first minutes from cold, or with a fan on U1. Read the heat without a fan if section 0.3 allows it, else with heatsink and fan, and say so. Nothing on TYPEC2, so that the load may take the whole accessory budget: 0.52 A on the 5 V pins of J1, and on its 3.3 V pin 0 A with 4.845 V at the TYPEC1 plug, 0.07 A with 5.0 V, 0.14 A with 5.1 V. Measure at all three plug voltages.
   - Efficiency of PMIC and U3 together: 4.845 V at the TYPEC1 plug. HDMI, TYPEC2, J1 and DP40 empty, so that U8 delivers nothing. All loads without the USB copy, 10 min. The filter of section 9 across LP1, LP2, LP3 and L2: 10 k at pad 1, capacitor to TP8, TP7, TP6 and TP3. Current = reading / resistance of the inductor. Calibrate each inductor as in section 9 with a known load of about 0.5 A at the U-Boot prompt, and correct for its temperature, 0.4 % per kelvin. Efficiency = sum of the four (current x voltage at TP8, TP7, TP6, TP3) / (input current x voltage at TP2), all averaged over the same minute.
   - Efficiency of U3 alone: 4.845 V at the plug, HDMI, TYPEC2, J1 and DP40 empty, board idle at the U-Boot prompt, so that nothing changes by itself. Read the input current and TP2 without a load, then with **0.74 A** drawn from L2.2 to the GND of U3 for 1 min. Efficiency = 0.74 A x voltage at L2.2 / rise of (input current x voltage at TP2).
 - **Pass, current:** under **2.29 A** at each of the three.
@@ -548,6 +614,8 @@ TABLES section 8 row 22. Boards with the same circuit start by themselves, but t
 - **Instrument:** supply of 5.0 V and 3 A, multimeter or oscilloscope on TP4 (VCC_IO), serial console.
 - **Method:** after section 5 has passed, SD card in, nothing on J1 and DP40. Plug in at TYPEC1, wait for the U-Boot prompt, pull the plug, wait 10 s. 20 times. **Never touch TP13, SW1 or J1.18.** The 20 plug-ins of 11.2 count if they were done this way.
 - **Record, the start source:** once, at the U-Boot prompt: `i2c bus`, `i2c dev N` with N of the PMIC's bus, `i2c md 0x36 0 1`. REG00H bit 0: VIN, bit 2: PWRON, bit 3: IRQ low (X p20).
+- **Record, +5V and +5V1 at each of the 20 plug-ins:** oscilloscope at TP2 and C46.1, trigger on TP2 rising through 3 V, 2 ms per division, at least 1 Msample/s, so that the start of +5V1 can be enlarged. Write down three things: how often +5V1 starts to rise, the lowest +5V after it has passed 4.5 V, and the end value of +5V1. Once more with a source of 4.845 V at the plug, 5 plug-ins. Calculated worst case: 4.04 V (`docs/fab/electrical/TABLES.md` 2f).
+- **Pass, +5V and +5V1:** lowest +5V after it has passed 4.5 V at least **3.94 V**. +5V1 starts **at most three times**. **20 of 20** starts end at 5.04 V nominal on +5V1, 4.95 to 5.20 V. Else: nothing on TYPEC2, HDMI, J1 or the header; a finding for the owner, and no order of more boards before the cause is known.
 - **Pass:** **20 of 20** plug-ins start the board: TP4 at 3.2 to 3.4 V and a U-Boot prompt.
 - **No start (+5V at TP2, TP4 stays at 0 V):** touch TP13 to a GND pad for about **1 s and let go**, once more for 3 s if nothing happens. **Never hold it for 6 s or more, and never fit a permanent strap** from PWRON to GND: the PMIC then switches off and stays off. Write down how many of the 20 plug-ins started and how long a touch it took.
 - **After a fail:** R9.19 stays open. If the touch works, the board is usable: README then says "touch TP13 to GND for about 1 s at each plug-in" in place of "expected". Try a second board, as the setting belongs to the lot. The owner decides before more boards are ordered.

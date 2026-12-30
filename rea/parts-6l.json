@@ -1131,10 +1131,10 @@
       }
     },
     "CP26": {
-      "source": "KEMET T2004 T490 pp5-6 case B, p8 polarity stripe and Table 2 density B. Board assigns positive pin 1. https://content.kemet.com/datasheets/KEM_T2004_T490.pdf#page=8",
-      "sha256": "02a4c33830115ef8ec77fd70a7a92cda73dc215b04d1501742aead64bec8a167",
-      "lcsc": "C696794",
-      "mpn": "T490B157M010ATE500",
+      "source": "KEMET T2076_T52X-530 (2026-12-03) p24 T520B107M010ATE070 case B, p40 polarity stripe, p37 Table 2 case B density B, the same land as T490. Board assigns positive pin 1. https://content.kemet.com/datasheets/KEM_T2076_T52X-530.pdf#page=37",
+      "sha256": "3e09ebf0eae98b94ae866603ddacfbbf74e45ce105d23728017f5bd46efd52ac",
+      "lcsc": "C600583",
+      "mpn": "T520B107M010ATE070",
       "pins": {
         "1": {
           "name": "+",
@@ -3939,11 +3939,11 @@
       "bottom_refs": "any"
     },
     "KEMET T490 B 3528-21 density B": {
-      "source": "KEMET T2004 T490 pp5-6 case B, p8 polarity stripe and Table 2 density B. Board assigns positive pin 1. https://content.kemet.com/datasheets/KEM_T2004_T490.pdf#page=8",
-      "sha256": "02a4c33830115ef8ec77fd70a7a92cda73dc215b04d1501742aead64bec8a167",
+      "source": "KEMET T2076_T52X-530 (2026-12-03) p24 T520B107M010ATE070 case B, p40 polarity stripe, p37 Table 2 case B density B, the same land as T490. Board assigns positive pin 1. https://content.kemet.com/datasheets/KEM_T2076_T52X-530.pdf#page=37",
+      "sha256": "3e09ebf0eae98b94ae866603ddacfbbf74e45ce105d23728017f5bd46efd52ac",
       "basis": "recommendation",
       "parts": {
-        "CP26": "C696794"
+        "CP26": "C600583"
       },
       "bottom_refs": "any",
       "lands": {

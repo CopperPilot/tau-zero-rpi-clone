@@ -1,5 +1,11 @@
 [
  {
+  "reason": "CP26 is T520B107M010ATE070 (C600583) now. KEMET recommends at most 5.0 V on the T490 at any temperature, +5V goes to 5.36 V. Same case B. Body and part have rows under the new code.",
+  "names": [
+   "assembly_body.C696794"
+  ]
+ },
+ {
   "reason": "The memory is the DDR3L K4B4G1646E. These are balls of the LPDDR4 package H9HCNNN8KUMLHR. The DDR3L supply balls have their own rows.",
   "names": [
    "bodies.C2912103.UD1.minimum_gap_mm",
