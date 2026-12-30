@@ -31,6 +31,7 @@ PASS = covered by D or C. "PASS if" = the same, under the condition named. FAIL 
 | C | CYW43438 (chip in the AP6212), https://www.infineon.com/assets/row/public/documents/30/49/infineon-yw43438-single-chip-ieee-802-11-b-g-n-mac-baseband-radio-with-integrated-bluetooth-5-datasheet-en.pdf |
 | O | TG-3541CE, https://download.epsondevice.com/td/pdf/app/TG-3541CE_en.pdf |
 | J | Johanson 2450AT07A0100001T, https://www.johansontechnology.com/docs/4417/Antenna-2450AT07A0100001T.pdf |
+| AB | Abracon AANI-CH-0070, revised 10-23-26, https://www.lcsc.com/datasheet/C50311081.pdf (SHA-256 f393f5e6...c2d404a0) |
 | S | Samsung MLCC DC-bias data, https://product.samsungsem.com/mlcc/<part number>.do (typical curves) |
 | U | USB 2.0 specification, usb.org |
 | TC | USB Type-C specification R2.5, March 2026, usb.org |
@@ -217,7 +218,7 @@ Effective value: Samsung's typical bias curve at the rail voltage. No tolerance,
 | +1V8_AVCC | C56 at U10.1, C57 at U1.H17/D18, 2.2 uF 16 V each | 1 to 220 uF nominal, 0.5 uF effective (V p5; the nominal value allows for a loss of 50 %, V section 9.1) | 4.4 uF nominal at 1.8 V | D | PASS. The bias curve of the part was not obtained. V also asks for 2 to 500 mOhm ESR: not in the sheet of the capacitor |
 | U10 input | C55 2.2 uF 16 V | 1 uF recommended, not needed for stability (V section 9.1) | 2.2 uF nominal, less at 5 V. The bias curve was not obtained | D | PASS, not needed for stability |
 | VCC_IO | CP3 10 uF, CS14 1 uF, CS16-CS19 100 nF | 1 uF (X p26); 100 nF at each supply pin (G p9) | 11.4 -> 4.5 uF, five balls with five small parts | C | PASS |
-| VCC_PG | CS15 100 nF | 100 nF (G p9) | 100 nF | D | PASS |
+| VCC_PG | C12 100 nF | 100 nF (G p9) | 100 nF | D | PASS |
 | PMIC inputs | CP1, CP6, CP9 22 uF 0603 10 V (C86295) | None in X | 22 -> about 6.9 uF each | P | **OPEN**, no requirement published. R1 fits 22 uF, R3 4.7 uF. Decided 28 Dec |
 | SY8089 input | C40 22 uF 0603 10 V at U3.4; C44 10 uF 0603 25 V as bulk, without a distance | 22 uF drawn (B p1), one 22 uF 6.3 V ceramic (B p6); at least 10 uF (B p2) | C40: 22 -> **6.3 uF at 5.36 V, 6.5 at 5.25 V** (typical curve). Two 10 uF kept 9.4 uF together, C40 alone as 10 uF 4.7. C44 4.7 uF, plus 13.8 uF of C45 and C48 and 20.7 uF of CP1, CP6 and CP9 on the same net | C | PASS by nominal value, which is all that B names. **The price:** on `h10` C44 stands 7.4 mm away, so the pin has 6.3 uF effective instead of the 9.4 of two near parts. Ripple: see the note below |
 | SY8089 output | 3 x 22, 22, 5 x 10, 4.7 uF on +3V3 | Over 22 uF (B p7), 2 x 22 uF drawn (B p1) | about 54 uF on the rail. At L2.2 on `h9`: C41 22 uF only | C | Rail: enough. **Place: FAIL on `h9`**, `converter_caps.py`. C43 moves to L2.2 |
@@ -241,11 +242,19 @@ B p7 also says that "more than 1 pcs 22 uF" handles the ripple at 2.0 A. Read as
 | LP3 of U2, +1V35 | the same | none. CP15 1 uF 4.4 mm, CP10 10 uF 5.0 mm | **FAIL** |
 | U2.2, U2.17, U2.20, input | 4.7 uF nominal at each (X p27, p28) | CP1 22 uF at 0.34, 2.26 and 1.22 mm. CP6 and CP9 have their GND vias 2.6 and 2.0 mm away and do not count | PASS |
 | L2 of U3, +3V3 | over 22 uF nominal (B p7). B p8 does not list this capacitor among the parts near the IC, so only our 3 mm ask for the place | C41 22 uF, 1.81 mm | **FAIL** |
-| U3.4, input | 10 uF nominal (B p2) | C40, C44 20 uF, 1.27 and 2.45 mm | PASS |
+| U3.4, input | 22 uF nominal as drawn (B p1), at least 10 uF (B p2) | C40, 22 uF in the netlist since 30 Dec (C86295), 1.25 mm on `h10` | PASS. With the 10 uF that `h9` and `h10` still carry for C40 the row fails, also with C44 (20 uF). C44 is no longer asked for by name |
 | L3 of U8, +5V1 | 7 uF effective (K p5) | C46, C47 8.4 uF, 1.95 and 2.12 mm | PASS |
 | U8.10, input | 4 uF effective (K p5) | C45 4.1 uF, 1.95 mm | PASS, hardly any reserve |
 | LW1 of UW1 | 2.02 uF effective (C p74, table 35). The sheet of the AP6212 names pins 21 and 23 only | CW22 2.54 uF, 3.00 mm | PASS, at the limit of place |
 | UW1.9, input | 0.672 uF effective (C p74) | CW23 and CW24 stand at 1.37 and 0.79 mm, their GND vias 2.33 and 1.17 mm away | **FAIL** |
+
+A capacitor near several input pins of one chip must cover the sum of the pins: 14.1 uF for the three of U2.
+
+**Capacitors round the DRAM** (`tools/rescope/dram_caps.py`, checklist R4.13). Every supply ball of UD1 (18) and every VCC-DRAM ball of U1 (5) needs a capacitor of 0.1 uF or more within **4 mm in a straight line, our own choice**.
+- **Source:** Micron TN-41-13 Rev. B p8 and 9 asks for four capacitors round the part, one in each quarter of the ball grid, "as close to the device as practical". It gives no distance. Its figure 3 has no dimensions. Scaled by the 0.8 mm ball pitch, the worst supply ball there (D7) is about 4.8 mm from a capacitor, so our 4 mm is stricter than the drawing.
+- **`h9` and `h10` fail:** R9 6.44, N9 6.20, K8 5.88, G7 5.11, H9 4.92 mm. The lower half of columns 7 to 9 has no capacitor. U1 passes, its worst ball L13 has 3.21 mm.
+- **What this does not say:** the reference board (Kononenko-K H616_DDR3) boots with R9 at 7.44 mm and eight balls over 4 mm. So it is a weakness against the maker's advice, not proof that the board fails.
+- **10 uF at the SoC** (G p9) is asked by `bulk_place.py` now: `h9` and `h10` have none there.
 
 **Which losses count for "effective".** Two models are in use, and they answer two questions:
 
@@ -560,25 +569,30 @@ Every net of over 8 K, of 22: the supply nets, the ground, and the nodes between
 - **What closes it:** `python tools/rescope/necks.py BOARD.kicad_pcb` on the routed release board with its zones filled, in the environment of `tools/check_design.py`, about 10 minutes. It prints this table for every net and the md5 of the board, and exits 1 over 10 K, **as it does on D today**, or when a load is not joined. Its output replaces the table. The heat also goes into the 2-D copper model of 5d.
 
 ## 6. Antenna and AP6212
-Fitted: ANT1 Johanson 2450AT07A0100001T, 1.0 x 0.5 x 0.37 mm. Path: UW1.2 -> RF_LINE -> R10 0R -> ANT1.1/.4; ANT1.2/.3 GND.
+Fitted since 30 Dec 2026: ANT1 Abracon AANI-CH-0070-T (C50311081), 1.0 x 0.5 x 0.40 mm (0.45 at most). Before: Johanson 2450AT07A0100001T, for which the board is laid out; no stock. Same land, same pins: 1 and 4 feed, 2 and 3 GND (AB p3).
+Path: UW1.2 -> RF_LINE -> R10 **5.1 pF** in series -> ANT1.1/.4 with CW29 2.2 nH to GND; ANT1.2/.3 GND. CW28 at the radio side stays empty. **CW29 is a coil and R10 a capacitor**; the references stay, so that no silkscreen changes.
 
 | Layout requirement (testable) | Source | Base layout | Result |
 |---|---|---|---|
 | Copper-free area 5.0 x 3.0 mm on **every** layer | J p3 | Rule areas x 145.5-150.5, y 90-93 on F, B, In1-In4 | PASS |
+| Copper-free area **4.6 x 3.5 mm** on every layer | AB p2, p5 | 5.0 x 3.0 mm: 0.4 mm wider, **0.5 mm less deep** | **Not met by 0.5 mm, and it stays so.** By the loop model of 6b it shifts the antenna by at most +1.9 %. Tuned on the first board |
 | Area touches the board edge, mid-edge preferred | J p3 | Edge at y = 90 | PASS |
 | Antenna centre 0.95 mm from the feed-side end, 4.0 mm to the far end | J p3 | Centre 146.45, 90.85 = 0.95 mm | PASS |
 | GND pad centres 0.65 mm and feed pad centres 1.25 mm from the edge | J p3 (Rev 4.1); AB p5 0.35 and 0.95 | 0.55 and 1.15 mm | **0.1 mm nearer to the edge than J**, 0.2 mm further in than AB. No tolerance is given; the parts stay, 6b |
 | Pads 0.25 x 0.30 mm; ground strip, slit and feed patch | J p3, AB p5 | **Missing on every layout up to h9**, 6b | **FAIL until h11**, `tools/rescope/antenna.py` |
 | 50 Ohm coplanar feed over unbroken ground | J p3 | 0.155 mm wide, about 20 mm long; must be recalculated for the final stackup | Layout check |
-| Pi matching slots (shunt-series-shunt) at the antenna | J p3 | CW28, R10 0R, CW29. Both shunt pads are left empty | PASS on the schematic; tune on the first board |
-| Ground plane near 40 x 20 mm evaluation size | J p3 | Retune on the real board | Measure |
-| Band | 2400-2480 MHz (J) | Channel 13 reaches 2483.5 MHz | FAIL by 3.5 MHz, channel 13 only |
+| Pi matching slots (shunt-series-shunt) at the antenna | J p3, AB p10 | CW28 empty, R10 5.1 pF, CW29 2.2 nH. The maker has the same two values with the coil on the radio side | PASS on the schematic; tune on the first board |
+| No DC path from the RF pin of the radio to GND | A says nothing about DC on WL_BT_ANT | **CW28 stays empty**, and R10, a capacitor, separates the pin from CW29 and the antenna | PASS on the schematic. Never a coil at CW28 |
+| Ground plane near 44 x 19 mm evaluation size | AB p6 | Retune on the real board | Measure |
+| Band | 2400-2500 MHz (AB p2) | Channel 13 reaches 2483.5 MHz | PASS by the sheet, on the maker's board |
 | AP6212 land pattern: 0.9 mm pitch, 1.125 x 0.50 mm lands, three round 0.6 mm pads | A p14 | Compare footprint | Layout check |
 | No parts within 1.5 mm of the module (1.0 mm minimum) | A p21-23 | - | Layout check |
 | NC pins 5,8,29,30,32,35,37,38,47 left open | A | - | Layout check |
 | AP6212 RF trace or keep-out rules | **Not published in A** | - | UNKNOWN; use the rows above |
 
-ANT1 stock at JLC: 43.
+Stock at JLCPCB on 30 Dec 2026: ANT1 C50311081 43, R10 C541189 (Yageo CC0201CRNPO9BN5R1, +/-0.25 pF) 12359, CW29 C1329438 (Murata LQP03HQ2N2B02D, +/-0.1 nH, Q 20 at least at 500 MHz) 46362.
+
+**CPL of ANT1: half a turn more than before.** JLCPCB's library footprint of C50311081 has the feed where ours has GND. `jlc_angles.HALF_TURN`; with the old angle the feed would be on GND.
 
 ### 6b. Ground loop of the antenna, 30 Dec 2026
 **Every layout up to h9 leaves the loop of the antenna open.** It has no ground strip along the board edge, a track joins pins 2 and 3, and the feed is a thin track. No check looked for it. All antenna figures from before this section assumed the makers' copper and are void. `tools/rescope/antenna.py` now demands strip, slit and patch.
@@ -699,7 +713,7 @@ Owner decisions of 29 Dec: rows 6, 13 and 18 are accepted (decisions 3, 4 and 5)
 | 9a | 5 DRAM refresh, cooling map; 2a LPO wait | closed | All three are in the firmware, the first two confirmed in the built image | Done |
 | 10 | 7 DDC and HPD level at a 1.8 V domain | closed | W-B accepted | Done |
 | 11 | 1b inductor resistance, LW1 value | closed; OPEN | LP1-LP3 at 30 mOhm and L2 at 42 mOhm are inside. W-C refused. LW1 as N2: measure the 1.35 V output | LW1: **R9, first board**: [BRINGUP.md 11.8](../../../firmware/BRINGUP.md#118-output-of-the-wi-fi-buck-lw1) |
-| 12 | 6 matching network, channel 13 | layout, FAIL | Measure on the first board; disable channel 13 by the country setting if needed | **R9, first board**: [BRINGUP.md 11.9](../../../firmware/BRINGUP.md#119-antenna-matching-and-channel-13). The shortfall on channel 13 is accepted. **The antenna layout (section 6) must pass before the order** |
+| 12 | 6 matching network, channel 13 | layout, OPEN | Measure on the first board; disable channel 13 by the country setting if needed | **R9, first board**: [BRINGUP.md 11.9](../../../firmware/BRINGUP.md#119-antenna-matching-and-channel-13). The accepted shortfall on channel 13 was that of the Johanson part; the sheet of the Abracon part covers it. **The antenna layout (section 6) must pass before the order** |
 | 13 | 1c two USB devices at 0.5 A on J1 | FAIL | Stated limit in README. The brief does not ask for it | **Accepted by the owner, 29 Dec**: not required. The budget of 2.9 / 3.2 / 3.5 W stays |
 | 14 | [STARTUP.md](STARTUP.md) a short on J1 or the header while the board is busy | closed | **5 V pins:** the board resets, no part is overloaded: U9 limits at 0.99 A (L), three contacts carry 1.2 A, U6 limits at 2.96 A. USB 2.0 asks for a limiter, and says that after an over-current "subsequent operation of the USB is not guaranteed" until the bus starts again "as would be done upon power-up" (U PDF p201). No source asks that the host keeps running. For the header no source sets a rule. **3.3 V pins** (J1.9, DP40.1, .17): no switch, they are +3V3 itself. U3 is C5187495, SY8089AAC, so the SY8089 and not the SY8089A (order code SY8089AAAC, B p1). At a short its output falls under 40 % and it **stays off until IN or EN is recycled** (B p7). EN follows VCC_IO, so SW1 does not bring it back: pull the plug. Until then Wi-Fi, SD card, flash, VCC_PG and U7 have no supply. An overload that is no short is not held: U3 gives 3.5 A or more (B p4), the contact of J1.9 carries 0.4 A | Closed by the coordinator, 29 Dec. Limits stated in README and BRINGUP.md |
 | 15 | 2a RESET delay, AVCC order | OPEN | CS3 is 100 nF. RESET against every rail and against +1V8_AVCC on the scope | **R9, first board**: [BRINGUP.md 11.10](../../../firmware/BRINGUP.md#1110-reset-delay-and-avcc-order) |
@@ -739,7 +753,7 @@ Numbers 12 and 21 in [WAIVERS.md](../../WAIVERS.md), with the same columns. W-A 
 TV-out (1d) is not used, and its supply is inside its limits since U10.
 
 ## 9. Signal links and supply on the 1.0 mm board
-**Calculated, not measured.** For stackup JLC06101H-1080B (1.0 mm) only. Copper: board D h6 (MD5 ec88609d), whole and routed, with both cores set to 0.3 mm. **The run on the final copper replaces these figures.** Limits come from the standards and data sheets named. Allwinner publishes no drive strength, edge, pad capacitance or package data for these pins, so those are assumed and no row can be better than OPEN.
+**Calculated, not measured.** For stackup JLC06101H-1080B (1.0 mm) only. Copper: board D h7 (MD5 33f83c0b), whole and routed, with both cores set to 0.3 mm. **The run on the final copper replaces these figures.** Limits come from the standards and data sheets named. Allwinner publishes no drive strength, edge, pad capacitance or package data for these pins, so those are assumed and no row can be better than OPEN.
 
 | Link | Limit (source) | Calculated | Assumed | Basis | Result |
 |---|---|---|---|---|---|
@@ -751,9 +765,10 @@ TV-out (1d) is not used, and its supply is inside its limits since U10.
 | **USB 2.0 high speed, receiving** | 150 mV at the ball: template 6, a recommendation (U 7.1.2.2). The compulsory template 4 applies at the connector. The squelch lifts at 100 to 150 mV | **136 to 138 mV at worst, under the 150 mV**, on all four ports; 154 to 156 mV at best. Starts from the least eye of template 4, 150 mV at the connector | SoC capacitance 1 to 10 pF | A | **OPEN: under the recommended value in the worst case** |
 | **USB 2.0 high speed, impedance from the connector** | Outside 70 to 110 Ohm for at most 800 ps at once (U 7.1.6.2) | With 1 pF in the SoC at most 254 ps. With 10 pF: USB0 771 ps, USB1 752 ps, USB2 742 ps, USB3 732 ps. ESD parts at their maximum: 0.9 pF on USB0 and USB1 (RClamp0502A), 0.8 pF on USB2 and USB3 | SoC capacitance. The 70 to 110 Ohm and the 800 ps are compulsory; only "at most 10 pF" is a recommendation | A | **OPEN**, inside in every assumed case, 29 ps left on USB0 |
 | **Wi-Fi antenna** | Return loss at least 6.0 dB, 2400 to 2480 MHz (checklist R9.10) | Before tuning, with the ground loop of h11: Abracon 4.3 dB at worst, 7.4 median; Johanson 8.1 dB. Less if the loop shifts, section 6b. **Up to h9 the loop is open and no figure applies** | Ground like the maker's; phase of the Abracon part | A | **OPEN. R9, first board** |
-| **Supply at the SoC and memory** | Ripple of G p9; memory current steps of D | Capacitors at their worst, regulator loop at 300 kHz (assumed), the whole maximum of a rail as one step in 100 ns: SYS 1.6 A and memory 0.2 A are held. **Not covered: CPU 1.67 of 1.8 A** (1.8 A is the 1.5 GHz figure, the cap is 1008 MHz), **VCC_IO 0.19 of 0.2 A, +1V8 0.098 of 0.1 A, AVCC 0.05 of 0.1 A**. Radio (0.32 A): 20.7 of 29.8 mV; it holds up to 0.47 A, but not radio and SD card (0.52 A) starting at the same instant. The 29.8 mV start at 3.236 V and do not hold back 30 mV for the load and line regulation of U3 (section 1d). SD card (0.2 A): 20.5 of 62.5 mV | Loop of the regulators, capacitors at the makers' typical curves | A | **OPEN** |
+| **Switch nodes of U2 beside the Wi-Fi feed** (board D h8, MD5 1bcd0ad8) | None published. For comparison: 6 dB under the receiver's own noise costs about 1 dB (ITU-R M.1739-0, written for 5 GHz), here -102 dBm in 20 MHz. Above that the loss grows fast, see the next column | Noise at UW1.2 with edges of 1 / 2 / 5 ns: -97 to -76 / -103 to -82 / -111 to -90 dBm. **That costs 2.6 to 20 / 0.8 to 14 / 0.1 to 7 dB of sensitivity** at the assumed noise figure. LX3 (land LP3.1, 0.26 mm away over 1.91 mm) makes nearly all of it. The length limit of the layout test, 2.23 mm, is met | Edges, 5 dB noise figure. Low end: electric coupling alone. High end: current of a matched line, all nodes in step, an antenna that returns 6 dB. Ringing, the fields of the coils and noise over the supply are left out | A | **OPEN, not provable.** First board: lowest signal at 1 and 54 Mbit/s (A p9: -90 and -71 dBm, +/-2 dB) with CPU and memory loaded and idle |
+| **Supply at the SoC and memory** | Ripple of G p9; memory current steps of D | Capacitors at their worst, regulator loop at 300 kHz (assumed), the whole maximum of a rail as one step in 100 ns: SYS 1.6 A and memory 0.2 A are held. **Not covered: CPU 1.72 of 1.8 A** (1.8 A is the 1.5 GHz figure, the cap is 1008 MHz), **VCC_IO 0.19 of 0.2 A, +1V8 0.098 of 0.1 A, AVCC 0.05 of 0.1 A**. Radio (0.32 A): 20.6 of 29.8 mV; it holds up to 0.47 A, but not radio and SD card (0.52 A) starting at the same instant. The 29.8 mV start at 3.236 V and do not hold back 30 mV for the load and line regulation of U3 (section 1d). SD card (0.2 A): 20.5 of 62.5 mV | Loop of the regulators, capacitors at the makers' typical curves | A | **OPEN** |
 
-Scripts: `ddr_eye.py --clock 480 --return both`, `pair_link.py hdmi` and `usb`, `antenna_link.py`, `pdn.py`, all in `tools/rescope/`. The GND via at (144.80, 110.05) that the DRAM row needs is on the board.
+Scripts: `ddr_eye.py --clock 480 --return both`, `pair_link.py hdmi` and `usb`, `antenna_link.py`, `lx_coupling.py`, `pdn.py`, all in `tools/rescope/`. The GND via at (144.80, 110.05) that the DRAM row needs is on the board.
 
 ## 10. Bending of the 1.0 mm board
 **Our plate model, not measured.** `tools/rescope/plate.py` on layout D (h4): a plain plate of 65 x 30 mm held under the four screw heads, without parts. Strain on the surface at the lands of U1 or UD1, whichever is larger, in microstrain, from copper at half of each layer to bare laminate.

@@ -7,7 +7,7 @@
   real       wrong on the copper, parts or schematic that exist now
   evidence   needs a review, a measurement or a datasheet value, not a layout change
   cleared    board.critical cannot judge this case on this board, and a measurement made here that can passes. It is named.
-             Two cases are here: the RF feed with its unfitted tuning pads, and DDR tracks over the DRAM supply plane. The others and the
+             Two cases are here: the RF feed with its tuning pads, and DDR tracks over the DRAM supply plane. The others and the
              accepted waivers are in answers.py.
              When that check fails, or was not run, the error is not cleared
 

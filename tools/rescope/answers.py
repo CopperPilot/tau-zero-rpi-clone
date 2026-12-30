@@ -11,6 +11,7 @@ split_critical.py asks for board.critical, release.py for GATES. A finding that 
 1. Accepted waivers. limits.waived() is the only reader of docs/WAIVERS.md. LIMITS says which limit a message is about. The value that was measured
    is compared with the value of the accepted row. Without that row, with another name or number, or as a draft, the finding stands. No waived
    value is written in this file, in rea/spec.yaml or in the pipeline.
+   C12 at VCC_PG has no via. Its row is about the impedance of the ball U1.D7 (vcc_pg.peak_mohm), calculated anew from the board: pdn.py.
 2. Wrong results, each with a measurement of its own:
    - a capacitor judged by the wrong load: decap_loads.py
    - a hairpin "outside the ball field" of a net that has no copper outside it
@@ -28,17 +29,18 @@ import re
 from shapely import LineString, STRtree
 import yaml
 
-from rea_hardware import decap, hispeed, routing, routing_metrics
+from rea_hardware import decap, hispeed, routing, routing_metrics, sexpr
 from rea_hardware.spec import HighSpeedGroup
 
 if __package__:
-    from . import assembly, cap_vias, command_space, decap_loads, limits
+    from . import assembly, cap_vias, command_space, decap_loads, limits, pdn
 else:
     import assembly
     import cap_vias
     import command_space
     import decap_loads
     import limits
+    import pdn
 
 ROOT = Path(__file__).resolve().parents[2]
 GATES = {"board.high_speed", "board.ddr", "board.decoupling", "board.route_quality", "sourcing.bom"}
@@ -79,6 +81,13 @@ class Answers:
         """({(capacitor, net): mm to its via}, {capacitor: (rail, uF)}), measured as on the reference board: cap_vias.py."""
         rows, values = cap_vias.measure(self.board, routing.filled_zones(self.pcb)), decap.values(self.pcb)
         return rows, {ref: (net, decap.microfarads(values.get(ref, ""))) for ref, net in rows if net != "GND"}
+
+    @cached_property
+    def vcc_pg(self):
+        """(highest |Z| of U1.D7 in mOhm from 1 to 20 MHz, [what is wrong]), calculated from the copper: pdn.py. It takes minutes."""
+        root = sexpr.load(self.pcb)
+        peak, _, _, wrong = pdn.vcc_pg(self.board, root, pdn.planes(root), pdn.values(root))
+        return peak, wrong
 
     @cached_property
     def pairs(self):
@@ -152,6 +161,9 @@ class Answers:
                 return True, f"docs/WAIVERS.md accepts {name} {self.waived[name]:g}, measured {value:.4g}"
 
         if gate == "board.decoupling" and (m := re.match(r"(\w+) (\S+) pad has no .* within [\d.]+ mm \(", message)):
+            if m[1] == pdn.PG_CAP and m[2] == pdn.RAILS["VCC_PG"]["net"] and "vcc_pg.peak_mohm" in self.waived:
+                peak, wrong = self.vcc_pg
+                return None if wrong else allowed("vcc_pg.peak_mohm", peak, lambda v, most: v <= most)
             rows, parts = self.vias
             net, = [n for n in {n for r, n in rows if r == m[1]} if hispeed.bare(n) == m[2]] or [None]
             mm, name = rows.get((m[1], net)), cap_vias.limit_name(*parts.get(m[1], ("", None)), net)

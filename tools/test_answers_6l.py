@@ -342,3 +342,16 @@ def test_the_h616_screen_and_the_return_vias_wait_for_a_row():
     far = answer.returns
     for most, ok in ((far - .01, False), (far + .01, True)):
         assert bool(an.Answers(ROOT, waived={"ddr.return_via_mm": most})("board.critical", "", "[ddr] 55 DDR signal vias have no GND via within 25 mil")) is ok
+
+
+@pytest.mark.parametrize("waived, peak, wrong, answered", [
+    ({"vcc_pg.peak_mohm": 5208.}, 2149., [], True), ({"vcc_pg.peak_mohm": 5208.}, 5300., ["|Z| of U1.D7 is 5300 mOhm"], False),
+    ({"vcc_pg.peak_mohm": 5208.}, 2149., ["C12 stands 3.10 mm from U1.D7"], False), ({"vcc_pg.peak_mohm": 2000.}, 2149., [], False), ({}, 2149., [], False)])
+def test_c12_without_a_via_is_held_by_the_impedance_of_vcc_pg(waived, peak, wrong, answered):
+    """Draft B16. The row answers C12 alone, and only while pdn.vcc_pg finds nothing wrong."""
+    judge = an.Answers(ROOT, waived)
+    judge.vcc_pg, judge.vias = (peak, wrong), ({}, {})
+    text = "{} +3V3 pad has no via contacting refilled copper within 0.7 mm (nearest 6.24 mm)"
+    said = judge.waiver("board.decoupling", "", text.format("C12"))
+    assert bool(said and said[0]) is answered
+    assert not judge.waiver("board.decoupling", "", text.format("C11")) and not judge.waiver("board.decoupling", "", text.format("C12").replace("+3V3", "GND"))

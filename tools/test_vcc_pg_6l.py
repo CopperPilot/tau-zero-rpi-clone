@@ -1,4 +1,4 @@
-"""VCC_PG, U1.D7, on the board: the condition of waiver drafts B16a (C12 without a via) and B16b (C43 without a local route)."""
+"""VCC_PG, U1.D7, on the board: the condition of waiver draft B16 (C12 without a via)."""
 from rea_hardware import routing, sexpr as sx
 from rescope import pdn
 from rescope.control_paths import BOARD

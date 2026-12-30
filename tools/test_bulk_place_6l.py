@@ -106,9 +106,9 @@ def test_the_sum_at_the_soc_counts_and_not_the_name(monkeypatch):
 def test_the_rails_of_this_board():
     from rescope.make_critical import ROOT, STEM, Design
     net = Design(ROOT / f"hardware/{STEM}.kicad_sch").net
-    assert set(bp.RAILS) == {"+0V9_VDD_CPU", "+0V9_VDD_SYS"}
+    assert set(bp.RAILS) == {"+0V9_VDD_CPU", "+0V9_VDD_SYS", "+1V35_VCC_DRAM"}
     assert all(net[inductor] == rail for rail, (inductor, _) in bp.RAILS.items())
-    assert [round(v, 1) for _, v in bp.RAILS.values()] == [28.6, 48.4]
+    assert [round(v, 1) for _, v in bp.RAILS.values()] == [28.6, 48.4, 10]
 
 
 def test_c54_gives_what_the_guide_leaves_to_it():

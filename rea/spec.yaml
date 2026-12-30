@@ -143,7 +143,7 @@ fidelity:
     implement: pcb
     source: photo
     confidence: high
-    notes: Johanson 2450AT07A0100001T on the top edge, in place of the coaxial receptacle of the photo. Position and size
+    notes: Abracon AANI-CH-0070-T on the top edge, in place of the coaxial receptacle of the photo. Position and size
       here are those of the photo
   - id: F_GPIO40
     name: 40-pin 2x20 2.54mm GPIO header (DP40)
@@ -595,7 +595,7 @@ board:
     tolerance_mm: 1.5
     feature: F_ANT
     mates: up
-    mates_source: Johanson 2450AT07A0100001T data sheet (LCSC C17531353)
+    mates_source: Abracon AANI-CH-0070 data sheet (LCSC C50311081)
   - ref: DP40
     role: 40-Pin 2x20 2.54mm GPIO Header
     side: top
@@ -789,10 +789,10 @@ bom:
 - refs:
   - ANT1
   role: 2.4 GHz chip antenna
-  mpn: 2450AT07A0100001T
-  lcsc: C17531353
+  mpn: AANI-CH-0070-T
+  lcsc: C50311081
   footprint: lcsc:ANT-SMD_4P-L1.0-W0.5_2450AT07A0100001T
-  description: Johanson 1.0x0.5mm chip antenna
+  description: Abracon 1.0x0.5mm chip antenna
 - refs:
   - ED2
   - ED3

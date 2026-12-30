@@ -59,7 +59,7 @@ def test_controls_survive_refill_and_have_explicit_copper_paths():
     assert report["routes"]["U1.A4-UW1.43"]["max_mm"] == OUTLINE_MM
     assert ("U1.K14", "D2.1") in pairs
     for pair, budget in [(("U1.G3", "R7.1"), OUTLINE_MM), (("D2.2", "R7.2"), OUTLINE_MM), (("U1.H4", "DP40.15"), OUTLINE_MM),
-                         (("U1.G4", "DP40.5"), OUTLINE_MM), (("RC4.2", "DP40.5"), OUTLINE_MM), (("C43.1", "U1.D7"), 10.),
+                         (("U1.G4", "DP40.5"), OUTLINE_MM), (("RC4.2", "DP40.5"), OUTLINE_MM), (("C12.1", "U1.D7"), 3.),
                          (("U1.K3", "TF1.3"), STORAGE_MM), (("U1.C7", "UW1.16"), STORAGE_MM), (("U1.A6", "R33.2"), 7.62), (("U1.A16", "CS3.1"), 8.)]:
         assert pair in pairs
         assert report["routes"]["-".join(pair)]["max_mm"] == budget
@@ -183,7 +183,7 @@ def test_capacitors_stay_next_to_the_pin_they_serve():
     real = routing.load(BOARD).pads
     at = {f"{p.ref}.{p.num}": p for p in real}
     spots = {cap: pin for pins, caps in NEAR.values() for pin, cap in zip(pins, caps, strict=True)}
-    assert set(spots) == {"CS16.1", "CS17.1", "CS18.1", "CS19.1", "C44.1", "C52.1", "CE1.1", "CW27.1",
+    assert set(spots) == {"CS16.1", "CS17.1", "CS18.1", "CS19.1", "C52.1", "CE1.1", "CW27.1",
                           "C55.1", "C56.1", "C57.1", "CS13.1", "CS21.1", "C58.1", "C59.1", "ED16.1"}
     # A board from before a part was drawn: the row fails. Here the part is put in to test the distances
     assert not near([p for p in real if p.ref != "C57"])["AVCC capacitor at U1.H17"]["passed"]

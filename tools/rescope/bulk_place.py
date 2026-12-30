@@ -1,4 +1,4 @@
-"""The bulk capacitance of VDD_CPU and VDD_SYS stands at the SoC, not at the PMIC, whatever the parts are called.
+"""The bulk capacitance of VDD_CPU, VDD_SYS and VCC-DRAM stands at the SoC, not at the PMIC, whatever the parts are called.
 
     PYTHONPATH=<rea-hardware>/src python tools/rescope/bulk_place.py [board.kicad_pcb]
 
@@ -19,7 +19,7 @@ from shapely import LineString, Point, contains_xy, unary_union
 ROOT = Path(__file__).resolve().parents[2]
 BOARD = ROOT / "hardware/tau-zero-rpi-clone.kicad_pcb"
 # rail: (land of its inductor, nominal uF at the SoC, H616 guide V1.0 p9 as in docs/fab/electrical/TABLES.md 2b)
-RAILS = {"+0V9_VDD_CPU": ("LP2.2", 22 + 3 * 2.2), "+0V9_VDD_SYS": ("LP1.2", 2 * 22 + 2 * 2.2)}
+RAILS = {"+0V9_VDD_CPU": ("LP2.2", 22 + 3 * 2.2), "+0V9_VDD_SYS": ("LP1.2", 2 * 22 + 2 * 2.2), "+1V35_VCC_DRAM": ("LP3.2", 10)}
 MAX_BALL_MM, MAX_VIA_MM = 5.0, 1.0
 SOC, GRID, REACH = "U1", .05, 25.
 STEPS = [(i, j, math.hypot(i, j) * GRID) for i in range(-2, 3) for j in range(-2, 3) if math.gcd(i, j) == 1]
