@@ -8,6 +8,8 @@ For information: a standard Raspberry Pi Zero case does not fit, on either layou
 The HDMI opening is 5.10 mm off, the USB openings are made for micro USB, and
 both layouts have parts on the back, where the Pi Zero has none. The rows named Case give the numbers.
 
+**For the PCB remark field of the order:** Route all four board edges, no V-cut: copper is 0.3 mm from the edge. USB-C, HDMI and FPC J1 overhang 1.4 mm: slot the rails there. Use mouse-bite tabs away from the connectors.
+
 ## tau-zero-rpi-clone
 
 | Item | Limit or Pi Zero value | Board | Result |
@@ -17,8 +19,23 @@ both layouts have parts on the back, where the Pi Zero has none. The rows named 
 | Heights on the back | at most 2.0 mm | 189 parts, tallest: L3 1.20, Q4 1.18, U3 1.15, Q2 1.06, LW1 1.01 mm | PASS |
 | Legs through the board | listed | DP40 1.40 mm out of the back | for information |
 | HDMI1: mouth beyond the board edge | at least 0 mm, or the plug meets the board | 0.70 mm | PASS |
-| TYPEC1: mouth beyond the board edge | at least 0 mm, or the plug meets the board | 1.36 mm | PASS |
-| TYPEC2: mouth beyond the board edge | at least 0 mm, or the plug meets the board | 1.36 mm | PASS |
+| HDMI1: shell legs on the board | 4, land and slot whole inside the outline, closed ring | 4 of 4, narrowest ring 0.22 mm | PASS |
+| HDMI1: shell lands to the board edge | at least 0.2 mm, routed edge (JLCPCB) | 0.38 mm. Too near for a V-cut, 0.4 mm | PASS |
+| HDMI1: shell slots to the board edge | listed. JLCPCB publishes no minimum for a whole plated slot | 0.63 mm | for information |
+| TYPEC1: mouth beyond the board edge | at least 0 mm, or the plug meets the board. 1.39 mm by HRO's drawing is meant so (coordinator, 30 Dec 2026) | 1.36 mm | PASS |
+| TYPEC1: overmould of a seated plug to the board edge | more than 0 mm: plug shell 6.65, socket 6.20 +/-0.20 mm deep | 1.81 mm, 1.61 at the deepest socket | PASS |
+| TYPEC1: shell legs on the board | 4, land and slot whole inside the outline, closed ring | 4 of 4, narrowest ring 0.20 mm | PASS |
+| TYPEC1: shell lands to the board edge | at least 0.2 mm, routed edge (JLCPCB) | 0.31 mm. Too near for a V-cut, 0.4 mm | PASS |
+| TYPEC1: shell slots to the board edge | listed. JLCPCB publishes no minimum for a whole plated slot | 0.51 mm | for information |
+| TYPEC2: mouth beyond the board edge | at least 0 mm, or the plug meets the board. 1.39 mm by HRO's drawing is meant so (coordinator, 30 Dec 2026) | 1.36 mm | PASS |
+| TYPEC2: overmould of a seated plug to the board edge | more than 0 mm: plug shell 6.65, socket 6.20 +/-0.20 mm deep | 1.81 mm, 1.61 at the deepest socket | PASS |
+| TYPEC2: shell legs on the board | 4, land and slot whole inside the outline, closed ring | 4 of 4, narrowest ring 0.20 mm | PASS |
+| TYPEC2: shell lands to the board edge | at least 0.2 mm, routed edge (JLCPCB) | 0.31 mm. Too near for a V-cut, 0.4 mm | PASS |
+| TYPEC2: shell slots to the board edge | listed. JLCPCB publishes no minimum for a whole plated slot | 0.51 mm | for information |
+| Copper to the USB and HDMI edge | at least 0.2 mm, routed edge (JLCPCB) | 0.30 mm, pour GND on In1.Cu. Too near for a V-cut, 0.4 mm | PASS |
+| Copper to the J1 edge | at least 0.2 mm, routed edge (JLCPCB) | 0.30 mm, land J1.25. Too near for a V-cut, 0.4 mm | PASS |
+| Copper to the TF1 edge | at least 0.2 mm, routed edge (JLCPCB) | 0.30 mm, pour GND on In1.Cu. Too near for a V-cut, 0.4 mm | PASS |
+| Copper to the header edge | at least 0.2 mm, routed edge (JLCPCB) | 0.30 mm, pour GND on In1.Cu. Too near for a V-cut, 0.4 mm | PASS |
 | J1: beyond the board edge | listed | 1.43 mm | for information |
 | TYPEC1: room for a plug of 12.35 x 6.5 mm | no part in it | free | PASS |
 | TYPEC2: room for a plug of 12.35 x 6.5 mm | no part in it | free | PASS |
@@ -50,6 +67,8 @@ both layouts have parts on the back, where the Pi Zero has none. The rows named 
 ## Sources
 
 - USB Type-C Cable and Connector Specification R2.0, August 2019, Figure 3-11 (p57-58) and Figure 3-79 (p136, informative)
+- The same specification, Release 2.5, March 2026, section 3.2.1 note 7 (p46): length of the receptacle shell
+- JLCPCB, https://jlcpcb.com/capabilities/pcb-capabilities, read on 30 Dec 2026: copper to a routed edge 0.2 mm, to a V-cut 0.4 mm. No figure for a whole plated slot to the edge
 - ISO 7045:2011 Table 1: head of an M2.5 pan head screw, 5.0 mm at most
 - Mini HDMI plug 14.0 x 8.4 mm: JAE DC2 cable plug as reported in 2008, https://www.electronicspecifier.com/products/cables-and-connecting/mini-hdmi-connectors-from-jae. One maker's plug, not a limit of a standard
 - Raspberry Pi Zero case, https://datasheets.raspberrypi.com/case/raspberry-pi-zero-case-mechanical-drawing.pdf. Its drawing gives the widths of the openings. Heights were read off its front view, about +/-0.2 mm. It gives no inner heights and no wall thickness

@@ -124,7 +124,10 @@ def test_the_answers_are_the_same_on_both_faces(both):
     assert front.pairs.keys() == back.pairs.keys() and front.pairs
     for name, halves in front.pairs.items():
         for half, other in zip(halves, back.pairs[name], strict=True):
-            assert half == pytest.approx(other, abs=1e-3), name
+            assert half[0] == pytest.approx(other[0], abs=1e-3), name
+            # The pipeline rounds the share to thousandths. Compared in whole ones: as floats, 0.932 - 0.931 is a little more than 0.001
+            shares = [None if s is None else round(s * 1000) for s in (half[1], other[1])]
+            assert shares[0] == shares[1] or None not in shares and abs(shares[0] - shares[1]) <= 1, name
 
 
 def test_a_capacitor_away_from_its_ball_is_seen_on_both_faces(side, tmp_path):

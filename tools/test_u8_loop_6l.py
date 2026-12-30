@@ -1,5 +1,6 @@
 """Figures under waivers 19 and 20: tools/rescope/u8_loop.py."""
 import math
+from types import SimpleNamespace
 
 import pytest
 from shapely import box
@@ -43,3 +44,14 @@ def test_open_loop_is_no_number():
 def test_the_layers_under_the_face_of_u8():
     assert [(n, round(z, 4)) for n, z in u8_loop.depths(STACK, "B.Cu")] == [("B.Cu", 0), ("In4.Cu", .0764), ("In3.Cu", .3916)]
     assert [n for n, _ in u8_loop.depths(STACK, "F.Cu")] == ["F.Cu", "In1.Cu", "In2.Cu"]
+
+
+def test_a_moved_capacitor_takes_its_own_ground_via_along(monkeypatch):
+    """TI's capacitor stands beside its via at any distance from the chip. A via of another part or net stays."""
+    pad = lambda ref, num, net, x, y: SimpleNamespace(ref=ref, num=num, net=net, x=x, y=y, on=lambda layer: layer == "B.Cu", geom=lambda: box(x - .4, y - .4, x + .4, y + .4))  # noqa: E731
+    via = lambda x, y, net: SimpleNamespace(x=x, y=y, drill=.2, net=net)  # noqa: E731
+    pads = [pad("U8", "8", "GND", 0, 0), pad("U8", "6", "+5V1", 1, .2), pad("C46", "1", "+5V1", 3, .2), pad("C46", "2", "GND", 3, -1.35)]
+    board = SimpleNamespace(pads=pads, copper=["F.Cu", "B.Cu"], vias=[via(3.8, -1.25, "GND"), via(1.15, -.7, "GND"), via(3.7, -.8, "+5V1")])
+    monkeypatch.setattr(u8_loop.bulk_place, "copper", lambda *_: {})
+    monkeypatch.setattr(u8_loop, "loop", lambda layers, vias, *_: [(round(x, 3), y, net) for x, y, _, net in vias])
+    assert u8_loop.measure(board, [], STACK, "C46", .15, .6) == [(3.2, -1.25, "GND"), (1.15, -.7, "GND"), (3.7, -.8, "+5V1")]
