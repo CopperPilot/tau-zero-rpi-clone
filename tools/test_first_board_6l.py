@@ -225,8 +225,9 @@ def test_no_row_of_2a_passes_on_a_precedent_and_open_rows_name_their_step():
 def test_the_two_steps_of_30_dec_have_the_limits_the_owner_asked_for():
     avcc, start = step_text("11.19"), step_text("11.24")
     assert "AVCC (C57.1) at most **100 mV**" in avcc and "+1V8 (TP5) at most **400 mV**" in avcc and "100 mV on AVCC is our own choice" in avcc
-    for words in ("at most **200 ms**", "**0 errors**", "**Rise over 200 ms, memory test with 0 errors:**", "Order no more boards", "**000200eb**", "`fab/ca-dri`"):
+    for words in ("at most **200 ms**", "**0 errors**", "**Rise over 200 ms, memory test with 0 errors:**", "Order no more boards", "**000200eb**", "`0003-sunxi-h616-ddr3-cke-wait.patch`"):
         assert words in start, words
+    assert (ROOT / "firmware/u-boot/patches/0003-sunxi-h616-ddr3-cke-wait.patch").is_file() and "fab/ca-dri" not in start      # merged on 30 Dec
     row, = [line for line in BRINGUP.splitlines() if line.startswith("| 6b |")]
     assert "+1V8 at most 400 mV, AVCC at most 100 mV" in row
 
