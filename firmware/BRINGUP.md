@@ -44,6 +44,60 @@ Do not use a surge generator or a supply that can overshoot: the clamp ED2 at TY
 
 Figures: `docs/fab/electrical/TABLES.md`, section 10. Our plate model, not measured.
 
+### 0.1 Before the first power: look and measure
+
+No cable, no card, no supply. Do this with every board, before step 1 of section 1.
+
+**Look, with a magnifier, both faces:**
+
+| Where | Stop if |
+|---|---|
+| U1, UD1 (from the side), U2, U3, U6, U8, U10, UW1 | a part is missing, tilted or turned (dot or corner mark against the board), balls or pads are bridged |
+| TYPEC1, TYPEC2, HDMI1, TF1, J1 | bridges between contacts, bent contacts, a shell leg without solder |
+| J1 | the springs are not at the bottom of the slot: note it, plug in no cable |
+| Diodes, transistors, CP26 | a mark on the wrong side. The stripe of CP26 is plus, on the +5V side |
+| Whole board | cracks, solder balls, scratches through the mask at H2 and H3 |
+
+**Measure the resistance to GND (TP10)**, ohmmeter, red lead at the rail. Short the two leads first and note their own value. Wait until the reading stands still: the capacitors charge.
+
+| Rail | Probe pad |
+|---|---|
+| TYPEC1_VBUS | C5.1 |
+| +5V | TP2 |
+| +5V1 | C46.1 |
+| +3V3 | TP3 |
+| +3V3_VCC_IO | TP4 |
+| +1V8 | TP5 |
+| +1V35 | TP6 |
+| VDD_CPU | TP7 |
+| VDD_SYS | TP8 |
+
+- **Stop:** a rail reads the same as the leads held together. That is a dead short: do not power the board.
+- **There are no other limits.** No data sheet gives them. VDD_CPU and VDD_SYS may read low on a good board. Write all values down: the first board that works is the reference for the next ones. A value far from that of the other boards is a finding: do not power that board before it is understood.
+
+### 0.2 Log sheet
+
+One sheet per board. Copy it, and add a line for each step of sections 0.1, 1 and 11.
+
+| Board number | Date | Room temperature | Who |
+|---|---|---|---|
+| | | | |
+
+| Step | Reading, with unit | Pass, finding or stop | Instrument (type, range, probe) | Plug voltage at TYPEC1, load | Room temperature, if changed | Remark, file of the capture |
+|---|---|---|---|---|---|---|
+| 0.1 look, front / back | | | | - | | |
+| 0.1 leads held together | | - | | - | | |
+| 0.1 TYPEC1_VBUS, C5.1 | | | | - | | |
+| 0.1 +5V, TP2 | | | | - | | |
+| 0.1 +5V1, C46.1 | | | | - | | |
+| 0.1 +3V3, TP3 | | | | - | | |
+| 0.1 +3V3_VCC_IO, TP4 | | | | - | | |
+| 0.1 +1V8, TP5 | | | | - | | |
+| 0.1 +1V35, TP6 | | | | - | | |
+| 0.1 VDD_CPU, TP7 | | | | - | | |
+| 0.1 VDD_SYS, TP8 | | | | - | | |
+| 1.1 | | | | | | |
+
 ## 1. Rail checks before SPL runs
 
 The AXP313A comes up with its factory (OTP) defaults; they are not in the public datasheet
@@ -344,7 +398,7 @@ There is no lower GPU clock to fall back on: mainline v7.4 has no GPU operating 
 
 ## 11. First-board measurements (checklist R9)
 
-Owner decisions 4 of 28 Dec and 6 of 29 Dec: these values can only be found on a real board. Each step has a limit. **Write down the reading, the board number, the room temperature and the instrument.**
+Owner decisions 4 of 28 Dec and 6 of 29 Dec: these values can only be found on a real board. Each step has a limit. **Write down the reading, the board number, the room temperature and the instrument** (log sheet in 0.2).
 Order: step 11.2 is done at the very first power-up, together with section 1. The rest follows sections 1 to 8. A reading outside "Pass" is a finding for the owner, also when the board seems to work. At "Stop" remove the power.
 Source letters (H, X, D, C, K ...) and page numbers are those of `docs/fab/electrical/TABLES.md`. "All loads" is step 2 of section 9: memtester, four CPU loads, Wi-Fi `iperf3`, SD read, USB copy.
 

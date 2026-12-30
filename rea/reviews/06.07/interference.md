@@ -41,4 +41,4 @@ BRINGUP.md has the first row only. The other two are not in it.
 
 ## Regulation
 
-**No plan exists and none is claimed.** The AP6212 may carry its maker's approvals, but not for our antenna. We found no approval that covers another antenna. Before boards are sold or given away the owner needs a test house for the radio and for emissions. For own bench use of a few boards that is the owner's decision.
+README says it, "Radio regulation": the board has no radio approval of its own, and the certificates of the AP6212 do not automatically cover it. We found no approval that covers another antenna than the maker's. **No plan for an approval exists; the coordinator decided on 30 Dec 2026 that none is needed at this stage.**

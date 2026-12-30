@@ -18,6 +18,7 @@ import shapely as sh
 from scipy.sparse import coo_matrix, diags
 from scipy.sparse.linalg import LinearOperator, cg, splu
 
+import five_volt as fv
 import thermal
 from rea_hardware import routing
 from rea_hardware import sexpr as sx
@@ -50,12 +51,24 @@ CONNECTORS = 2.                                 # J/K of the connectors and othe
 SLOW = 70.                                      # C, first trip of the device tree
 
 
+U3_ETA = .85                                    # the least that BRINGUP 11.11 accepts; the typical curve has 94 to 96 % (B p5)
+PLUG = 4.845                                    # V at TYPEC1, the lowest supported: the largest input current and so the most heat
+
+
 def loads(cpu, sys_w=0., interface=thermal.INTERFACE):
-    """W per part with everything of the 5.77 W of TABLES 1c in use: radio sending without a pause, SD card, USB 0.5 A, HDMI."""
+    """W per part with everything of the 5.77 W of TABLES 1c in use: radio sending without a pause, SD card, USB 0.5 A, HDMI. The sum is what goes in
+    at the plug less what leaves through TYPEC2 and HDMI. U2 and U3 together have the planned 80 %, so U2 gets the loss that U3 leaves."""
     rail = interface + .42                      # DRAM rail: the chip takes 0.31 A at 1.36 V (D p41)
-    out = cpu + sys_w + rail + .3
-    return {"U1": cpu + sys_w + interface + .3, "UD1": .42, "U2": out * .25, "U3": .34, "UW1": .32 * 3.3, "TF1": .2 * 3.3,
-            "U8": .561 * 5.09 * (1 / .9 - 1), "U6": 2.2 ** 2 * .045, "U4": .5 ** 2 * .054, "copper": .25}
+    out, volt = cpu + sys_w + rail + .3, fv.BUCK_NOMINAL_V
+    buck, usb = fv.BOARD_3V3_A * volt, fv.output()[1]
+    board = (out + buck) / .8
+    amps = fv.solve(PLUG, board=board)["input_A"]
+    w = {"U1": cpu + sys_w + interface + .3, "UD1": .42, "U3": buck * (1 / U3_ETA - 1), "UW1": .32 * volt, "TF1": .2 * volt,
+         "U8": (fv.USB_A + fv.HDMI_A) * usb * (1 / fv.PLANNING - 1), "U6": amps ** 2 * fv.EFUSE_OHM, "U4": fv.PORT_A ** 2 * fv.SWITCH_OHM}
+    w["U2"] = board - out - buck - w["U3"]
+    # the rest is spread over the board: contacts of the plug, copper of +5V, flash and small loads of +3V3, the reserve on +5V1
+    w["copper"] = PLUG * amps - (fv.PORT_A + fv.HDMI_A) * usb + w["U4"] - sum(w.values())
+    return w
 
 
 # N1 with four busy cores, 1.68 W at 1008 MHz, and 2.21 W with radio or HDMI too (5a). How it divides is assumed: 80 % efficiency, DRAM chip 0.15 W

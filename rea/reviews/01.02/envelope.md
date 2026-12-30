@@ -2,7 +2,7 @@
 
 **DRAFT, NOT SIGNED.** 30 Dec 2026. Author: the evidence agent. A second reader signs. Calculated or read from documents, nothing is measured.
 
-"Set" = a number we designed for. "None" = nobody has set one; it is not filled with a guess.
+"Set" = a number we designed for. "None" = nobody has set one; it is not filled with a guess. **All figures are calculated for 25 C air unless a line says otherwise. No range of air temperature and no lifetime is claimed.**
 
 | Quantity | Limit | Source | Test |
 |---|---|---|---|
@@ -18,8 +18,8 @@
 | CPU | four cores, at most 1008 MHz; slows down from 70 C to 480 MHz | device tree, BRINGUP section 9 | `check_built_limits.py`, 11.7 |
 | GPU | off | TABLES.md 1a: DCDC1 gives 1.5 A, the guide asks 1.6 A | BRINGUP "GPU: measure, then enable" |
 | Memory | 512 MB DDR3L at 480 MHz, CL8, CWL6, refresh every 3.9 us | README, defconfig | BRINGUP section 5, 11.14 |
-| Air temperature | limits are calculated at 25 and 40 C; the 3.3 V pins and U8 at 50 C. **None is promised as the range of use** | TABLES.md 5, README "Heat" | 11.7 |
-| Lowest air temperature | **None** | no file sets one | none |
+| Air temperature | limits are calculated at 25 and 40 C; the 3.3 V pins and U8 at 50 C. **None is claimed as a range of use** | TABLES.md 5, README "Heat" | 11.7 |
+| Lowest air temperature | **None claimed** | - | none |
 | Temperature inside parts | SoC 105 C (shutdown), memory case 95 C, other chips 125 C | H p35, D p44, TABLES.md 5 | 11.7, 11.11 |
 | Enclosure, airflow | open board, still air. A closed case is worse and is not covered. A Pi Zero case does not fit | README, mechanical.md | 11.7 is for the open board |
 | Heatsink | needed for steady 1008 MHz: 24 C/W at 1.68 W and 40 C air | TABLES.md 5a | 11.7 |
@@ -28,7 +28,7 @@
 | HDMI | 720p60 and 1080p60, pixel clock at most 148.5 MHz | README, kernel patch 0018 | 11.25 |
 | USB | 480 Mbit/s on four ports | README | 11.22 |
 | Firmware | commit 505590df, checksums in `firmware/SHA256SUMS` | BUILD-RECORD.md | `sha256sum -c` |
-| Lifetime, on-off cycles, humidity, vibration | **None** | no file sets one | none |
+| Lifetime, on-off cycles, humidity, vibration | **None claimed** | - | none |
 
 ## Least performance
 
@@ -40,7 +40,18 @@
 | No shutdown in 60 min at full load, open board, corrected to 40 C air | required by 11.7. By calculation it can fail | README "Heat" |
 | Wi-Fi | 20 Mbit/s each way at 3 m, HDMI off. Our own choice | 11.27 |
 
-## What the owner would have to set
+## Air temperature and the 1008 MHz cap
 
-- The range of air temperature the board is sold or used for.
-- A lifetime, if one is wanted. It decides the ageing of the 26 MHz crystal, already over its limit as a plain sum after a year (TABLES.md 4), and of the capacitors.
+Open board, still air, no heatsink, layout h12b, **not the final board**; middle and range of the assumptions (TABLES.md 5d). Air at which the SoC reaches the limit with the clock at 1008 MHz:
+
+| Load | 70 C, slowing down starts | 105 C, shutdown |
+|---|---|---|
+| Four busy cores, 1.68 W | 10 C (0 to 16) | 49 C (40 to 54) |
+| The same with radio and HDMI, 2.21 W | 2 C (-10 to 9) | 42 C (30 to 48) |
+| Everything in use, 6.02 to 8.06 W | over it from 0 C up | over it from 0 C up |
+
+So at 25 C air the cap is held only for a short time under full load. The final board (h14) replaces these numbers.
+
+## Lifetime
+
+None is claimed. Known effects of age: the 26 MHz crystal is over its limit as a plain sum after a year (TABLES.md 4), and capacitors lose value.

@@ -29,6 +29,7 @@ The board is 1.0 mm thick and bends more easily than one of 1.6 mm. Bending can 
 - **Support the header when you fit a HAT: put a spacer under the middle of the 40-pin header** before you press, or press the HAT on before you screw the board down, with the board on a flat, hard, insulating surface. Without support in the middle the calculated strain is too high.
 - The spacer goes against the header's legs on the back. It must not conduct, must be firm, and may be at most 16 mm long and 6 mm wide: centred on the header, from the board edge inwards. It must touch no part. The legs stand out by about 2.0 mm.
 - **When you pull a HAT off, hold the board down at the header** and pull straight, evenly at both ends. Do not rock it and do not hold the board by the far edge.
+- **Use insulating (nylon) washers or plastic screws at the mounting holes H2** (the corner between HDMI and the SD card) **and H3** (the corner between J1 and the 40-pin header). A signal track runs under the screw head there with only the solder mask between: a metal head that cuts through it can short the track.
 - **Do not press on the SoC**, also not to stick a heatsink on: support the board from behind, without pressing on the parts there.
 - **Do not bend a plugged-in USB-C cable sideways**, nor up or down. The same goes for the HDMI cable. Fix the cables so that they do not pull on the board. A bending load that the USB standard tests plugs with (0.75 Nm) is too much for this board. Plugging in straight is fine.
 
@@ -135,7 +136,19 @@ These three stay as they are. They are calculated or read from data sheets, not 
 **Expect the board to slow down at full load without a heatsink.** Sustained full speed without one is not a goal. The firmware limits the clock to 1008 MHz, slows the CPU down from 70 °C on (to 480 MHz at the lowest),
 shuts down at 105 °C, and refreshes the memory every 3.9 µs, which DDR3L needs from 85 to 95 °C. Whether slowing down always prevents the shutdown is not known.
 
-**Every number below is calculated, not measured**, for an open board in still air, from a similar board (MangoPi MQ Quad) and from Allwinner's design guide. A closed case is worse. The section on everything in use at once is calculated on our own copper, on two layouts in progress. It is redone for the final board.
+**No range of air temperature and no lifetime is claimed for this board.** The figures of this project are calculated for 25 °C air unless a line says otherwise.
+
+**Without a heatsink the 1008 MHz do not last at room temperature.** Open board, still air, calculated on layout h12b, not the final board. In brackets the range of our assumptions:
+
+| Load at 1008 MHz | SoC reaches 70 °C and slows down, in air from | SoC would reach 105 °C and shut down, in air from |
+|---|---|---|
+| Four busy cores | 10 °C (0 to 16) | 49 °C (40 to 54) |
+| The same with radio and HDMI | 2 °C (−10 to 9) | 42 °C (30 to 48) |
+| Everything in use at once | at any temperature from 0 °C up | at any temperature from 0 °C up |
+
+The last column is for a clock that stays at 1008 MHz.
+
+**Every number below is calculated, not measured**, for an open board in still air, from a similar board (MangoPi MQ Quad) and from Allwinner's design guide. A closed case is worse. The section on everything in use at once is calculated on our own copper, on a layout in progress. It is redone for the final board.
 
 **Heatsink on the H616 for 1008 MHz without slowing down** (SoC at 70 °C, estimate):
 
@@ -158,23 +171,27 @@ The H616 is on the front of the board, beside the memory chip. The 40-pin header
 | Slowed down to 480 MHz, SYS at 1.5 W, 25 / 40 °C air | SoC 128 / 143 °C, or 142 / 157 °C | 105 °C |
 | Whole board over 3.68 W in 25 °C air, or over 2.89 W in 40 °C air | memory case over 95 °C | 95 °C |
 
-**Do not run CPU, GPU and memory at full load without a pause unless the board has a heatsink and a fan.** With everything in use at once (four busy cores, memory, Wi-Fi sending, SD card, HDMI and a 0.5 A USB device) and slowed down to 480 MHz, the calculation gives for 25 °C air, on the copper of two layouts, **not the final board**:
+**Do not run CPU, GPU and memory at full load without a pause unless the board has a heatsink and a fan.** With everything in use at once (four busy cores, memory, Wi-Fi sending, SD card, HDMI and a 0.5 A USB device) and slowed down to 480 MHz, the calculation gives for 25 °C air, on the copper of a layout in progress, h12b, **not the final board**. In brackets the range of our assumptions:
 
 | | Supply SYS at 0 W | SYS at the planned 1.5 W | Limit |
 |---|---|---|---|
-| Board, average | 98 °C | 119 °C | - |
-| SoC | 124 to 131 °C | 181 to 189 °C | 105 °C |
-| Memory | 100 to 101 °C | 120 to 125 °C | 95 °C |
-| Power chip | 120 to 122 °C | 163 to 164 °C | 125 °C |
-| Radio | 123 to 138 °C | 146 to 158 °C | 125 °C |
-| 3.3 V converter: **may** exceed its limit, its efficiency is not known | 92 to 131 °C | 103 to 145 °C | 125 °C |
-| 5 V converter | 119 to 125 °C | 133 to 135 °C | 125 °C |
-| SoC with a heatsink of 24 °C/W and a fan (2 m/s along both faces) | 67 to 68 °C | 97 to 99 °C | 105 °C |
+| Board, average | 100 °C | 122 °C | - |
+| SoC | 124 °C (115 to 156) | 180 °C (167 to 218) | 105 °C |
+| Memory | 100 °C (93 to 119) | 122 °C (112 to 142) | 95 °C |
+| Power chip | 125 °C (115 to 156) | 167 °C (152 to 203) | 125 °C |
+| Radio | 122 °C (113 to 143) | 146 °C (135 to 170) | 125 °C |
+| 3.3 V converter: **may** exceed its limit, its efficiency is not known | 99 to 123 °C | 115 to 139 °C | 125 °C |
+| 5 V converter | 107 °C (99 to 121) | 119 °C (111 to 134) | 125 °C |
+| SoC with a heatsink of 24 °C/W and a fan (2 m/s along both faces) | 67 °C | 98 °C | 105 °C |
 
-You would notice that the board gets slow within seconds and then shuts down. The firmware watches the SoC only. A heatsink without a fan is not enough. With both, all six parts of this table stay inside their limits in 25 °C air after slowing down, by the middle of our assumptions; in 40 °C air only with SYS at 0 W. In a closed case the SoC gets 15 to 50 °C hotter still.
+You would notice that the board gets slow within seconds and then shuts down. The firmware watches the SoC only. A heatsink without a fan is not enough. With both, all six parts of this table stay inside their limits in 25 °C air after slowing down, by the middle of our assumptions; in 40 °C air only with SYS at 0 W. In a closed case the SoC gets 17 to 54 °C hotter still.
 
 The rows with the guide's maxima are pessimistic: 1.5 W on SYS includes the GPU, which is switched off. In these conditions the board may shut down. Use a heatsink and a fan, or less load.
 Sources and assumptions: [TABLES.md](docs/fab/electrical/TABLES.md), section 5. The first board is measured in [BRINGUP.md](firmware/BRINGUP.md), section 11.7.
+
+## Radio regulation
+
+**The board has no radio approval of its own.** The certificates of the AP6212 module do not automatically cover it: antenna, antenna line and board are ours. Nobody has tested the board for radio or for emissions.
 
 ## J1, 24-contact ribbon connector
 
@@ -192,7 +209,9 @@ would connect our 5 V to its ground. Use only accessories wired to this table.
 | 7 | GND | 15 | PC15 | 23 | **5 V out** |
 | 8 | GND | 16 | PC1 | 24 | GND |
 
-Each contact is rated 0.4 A. Logic level of PC15, PC1 and PH10 is 3.3 V. Contact side, cable type and the pin 1 mark on the board: TBF. Check pin 1 before you plug in a cable.
+Each contact is rated 0.4 A. Logic level of PC15, PC1 and PH10 is 3.3 V. The pin 1 mark on the board: TBF.
+
+**Do not plug in a cable before you have checked pin 1 and the contact side.** By the maker's drawing the contacts lie at the bottom of the slot: the bare conductors of the cable face the board, the stiffener faces up. The latch is on the side where the cable goes in: lift it, push the cable in, press it down. This is read from the drawing, not yet seen on a part. The drawing marks no contact 1. **A cable with its conductors on the same face at both ends, between J1 and another connector of the same type, reverses the order: contact 1 meets 24.**
 
 ## 40-pin header
 

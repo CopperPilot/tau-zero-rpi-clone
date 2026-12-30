@@ -10,6 +10,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools/rescope"))
 import field
+import five_volt
 import thermal
 
 GAPS, THICK = [.0764, .6, .0918, .6, .0764], [.035, .0152, .0152, .0152, .0152, .035]
@@ -132,20 +133,33 @@ def test_the_real_board_lies_in_the_range_of_the_lumped_model(board):
     assert sum(field.IDLE.values()) == pytest.approx(.97) and 5 < f.until(idle, watts, 25) < 3600 and f.until(t, watts, 25) == 0
 
 
-def test_the_heat_of_everything_in_use_is_that_of_the_tables():
-    """What the 5.77 W of 1c and the converters turn into heat on the board: all but the USB device."""
+@pytest.mark.parametrize("sys_w", [0, thermal.SYS_GUIDE])
+@pytest.mark.parametrize("speed", thermal.CPU)
+def test_the_heat_of_everything_in_use_is_what_goes_in_and_does_not_leave(speed, sys_w):
+    """Energy balance at the plug. Until 30 Dec the table was 0.35 W low and a tolerance of 0.5 W hid it: the flash and the small loads of +3V3
+    were missing, and U3 counted at 85 % left a part of the loss of the planned 80 % to nobody."""
+    watts = field.loads(thermal.CPU[speed], sys_w)
+    board = five_volt.BOARD_W - (thermal.CPU["1008 MHz, speed grade 4"] - thermal.CPU[speed] + thermal.SYS_GUIDE - sys_w) / .8
+    row, out = five_volt.solve(4.845, board=board), five_volt.output()[1]
+    leaves = (five_volt.PORT_A + five_volt.HDMI_A) * out - five_volt.PORT_A ** 2 * five_volt.SWITCH_OHM
+    assert sum(watts.values()) == pytest.approx(4.845 * row["input_A"] - leaves, abs=.02)
+    assert watts["U6"] == pytest.approx(row["input_A"] ** 2 * five_volt.EFUSE_OHM, abs=.001)
+    assert {r for r in watts if r != "copper"} <= field.PACKAGE.keys() and min(watts.values()) > 0
+
+
+def test_the_heat_at_the_planned_peak():
     watts = field.loads(thermal.CPU["1008 MHz, speed grade 4"], thermal.SYS_GUIDE)
-    load = 5.77 / .8 + .561 * 5.09 / .9
-    assert sum(watts.values()) == pytest.approx(load - .561 * 5.09, abs=.5)
-    assert {r for r in watts if r != "copper"} <= field.PACKAGE.keys()
+    assert sum(watts.values()) == pytest.approx(8.08, abs=.02)          # 10.89 W in, 2.82 W to TYPEC2 and HDMI
+    assert watts["U3"] / (five_volt.BOARD_3V3_A * five_volt.BUCK_NOMINAL_V) == pytest.approx(1 / .85 - 1)     # what BRINGUP 11.11 accepts
 
 
 def test_the_result_in_the_tables_is_marked_and_is_no_pass():
     text = (ROOT / "docs/fab/electrical/TABLES.md").read_text()
     text = text[text.index("### 5d."):text.index("### 5e.")]
     assert "**Calculated, not measured.**" in text and "not the release board" in text and "tools/rescope/field.py" in text
-    rows = re.findall(r"^\| ([^|]+), (25|40) C air \|", text, re.M)
-    assert {r[0] for r in rows} == {n.split(",")[0] + ("" if n.count(",") < 2 else "," + ",".join(n.split(",")[1:])) for n in field.scenes(0)}
+    cells = [[c.strip().replace("**", "") for c in l.split("|")[1:-1]] for l in text.splitlines() if re.search(r"\| \d\.\d\d W \| (25|40) C \|", l)]
+    assert sorted((c[0], c[2]) for c in cells) == sorted((n, f"{air} C") for n in field.scenes(0) for air in (25, 40))
+    assert {c[0]: c[1] for c in cells} == {n: f"{sum(w.values()):.2f} W" for n, w in field.scenes(thermal.INTERFACE).items()}
     for ref, (board, case) in field.PACKAGE.items():
         if ref in ("U1", "U2", "U8", "UW1"):
             assert f"{ref} {board:g} / {case:g}" in text, ref
@@ -153,13 +167,11 @@ def test_the_result_in_the_tables_is_marked_and_is_no_pass():
     heat = heat[heat.index("### Heat"):heat.index("## J1, 24-contact")]
     assert "**Do not run CPU, GPU and memory at full load without a pause unless the board has a heatsink and a fan.**" in heat
     assert "everything in use at once" in heat and "not the final board" in heat and "still to come" not in heat
-    # README repeats the rows at 480 MHz in 25 C air, lowest to highest of the two layouts
-    cells = [[c.strip() for c in l.split("|")[1:-1]] for l in text.splitlines() if l.startswith("| Everything in use, 480 MHz") and "25 C air" in l]
-    assert len(cells) == 4
-    for title, column in (("SoC", 3), ("Memory", 4), ("Power chip", 5), ("Radio", 7)):
+    # README repeats the rows at 480 MHz in 25 C air, with their range
+    rows = {c[0]: c for c in cells if c[2] == "25 C"}
+    for title, column in (("SoC", 3), ("Memory", 4), ("Power chip", 5), ("5 V converter", 7), ("Radio", 8)):
         for sys_w, shown in zip(("0", "1.5"), re.search(rf"^\| {title} \| (.*?) \| (.*?) \|", heat, re.M).groups()):
-            values = sorted(int(c[column].split()[0].strip("*")) for c in cells if f"SYS {sys_w} W" in c[0])
-            assert shown == f"{values[0]} to {values[1]} °C", (title, sys_w)
+            assert shown.replace(" °C", "") == rows[f"Everything in use, 480 MHz, SYS {sys_w} W"][column], (title, sys_w)
 
 
 def test_a_fan_takes_more_heat_than_still_air():
