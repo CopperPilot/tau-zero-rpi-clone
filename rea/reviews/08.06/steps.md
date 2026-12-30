@@ -56,7 +56,7 @@
 | 11.15 3.3 V at the header under its whole budget | 1 | yes |  |
 | 11.16 SDIO levels at the radio without external pull-ups | 4 | yes | yes |
 | 11.17 Rails after `poweroff` | 1 | yes |  |
-| 11.18 Start at plug-in | 1 | yes | yes |
+| 11.18 Start at plug-in | 2 | yes | yes |
 | 11.19 AVCC while the PMIC is off | 1 | yes | yes |
 | 11.20 Rise of +3V3 at the radio | 1 | yes | yes |
 | 11.21 Jitter of the 32.768 kHz clock | 1 | yes |  |
