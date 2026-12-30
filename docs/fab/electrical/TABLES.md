@@ -765,7 +765,7 @@ TV-out (1d) is not used, and its supply is inside its limits since U10.
 
 | Link | Limit (source) | Calculated | Assumed | Basis | Result |
 |---|---|---|---|---|---|
-| **DRAM at 480 MHz** (DDR3-960), CL7 or CL8 with CWL6 (board D h12, MD5 c6dbb561). Row R-DDR | Setup and hold of the memory (D). At tCK 1.875 to below 2.5 ns D allows only CL7 or CL8 with CWL6. **What the SoC itself needs is not published** | Time left for the SoC, least of setup and hold, with our settings: **write 115 ps, read 96 ps, commands 113 ps**. No setting of our firmware fails, **if its codes mean the ohms of the next column**; write already fails at 45 Ohm. Details and the reference board below | Drive of our settings: data 29 to 40 Ohm, commands 29 to 40 Ohm, SoC termination 128 or 200 Ohm, edge 114 or 400 ps, package, 100 ps skew between its outputs. What the codes mean in Ohm is inferred, not published. Noise of many lines switching is left out | A | **OPEN, not provable.** Support: the reference board, below. Memory test with 0 errors, BRINGUP.md section 5 |
+| **DRAM at 480 MHz** (DDR3-960), CL7 or CL8 with CWL6 (board D h12, MD5 c6dbb561). Row R-DDR | Setup and hold of the memory (D). At tCK 1.875 to below 2.5 ns D allows only CL7 or CL8 with CWL6. **What the SoC itself needs is not published** | Time left for the SoC, least of setup and hold, with our settings: **write 115 ps, read 91 ps, commands 113 ps**. No setting of our firmware fails, **if its codes mean the ohms of the next column**; write already fails at 45 Ohm. Details and the reference board below | Drive of our settings: data 29 to 40 Ohm, commands 29 to 40 Ohm, SoC termination 48 to 75 Ohm (code 0x08; 36 Ohm costs up to about 30 ps on read), edge 114 or 400 ps, package, 100 ps skew between its outputs. What the codes mean in Ohm is inferred, not published. Noise of many lines switching is left out | A | **OPEN, not provable.** Support: the reference board, below. Memory test with 0 errors, BRINGUP.md section 5 |
 | **HDMI 720p60, 1080p60** | Eye mask TP1, HDMI 1.3a | 98 mV or more over the mask; skew in a pair at most 3 ps of 101 ps allowed at 1080p60 | Drive, edge, pad capacitance. Connector and coupling between pairs are left out | A | **OPEN**, positive in every assumed case |
 | **HDMI 2160p30** | the same | -6 to +156 mV over the mask. Below 0 only without termination in the SoC | the same | A | **OPEN, not promised** |
 | **HDMI 2160p60** | The 1.3a mask, used beyond its range: HDMI 2.0 text not at hand | HTX1 is 9 mV under the mask in every assumed case; return loss 7.4 to 7.8 dB | the same | A | **Not supported** |
@@ -785,17 +785,17 @@ The return current of a line that changes planes is bounded on two sides: only t
 | Write, edge 114 ps | capacitors | 115 / 198 | no eye / no eye | no eye / no eye |
 | Write, edge 400 ps | capacitors | 161 / 208 | 95 / 137 | -48 / -11 |
 | Write, both edges | planes | **200** / 233 | **205** / 197 | 57 / 53 |
-| Read | capacitors | 96 / 122 | -117 / 93 | no eye / 8 |
-| Read | planes | **110** / 123 | **128** / 97 | 32 / 11 |
+| Read, SoC termination 48 to 75 Ohm | capacitors | 91 / 109 | -149 / 80 | -246 / -7 |
+| Read, SoC termination 48 to 75 Ohm | planes | **102** / 110 | **117** / 84 | 22 / -5 |
 | Commands (CS, CKE, ODT for one clock), edge 114 ps | capacitors | 113 | no eye | no eye |
 | Commands, edge 400 ps | capacitors | 603 | 603 | 246 |
 | Commands, both edges | planes | **603** | **642** at 31 Ohm | 297 at 31 Ohm |
 
-- **Where ours is not better than the reference at the same clock:** byte 0 on write and read and the commands, in the bound with joined planes. The difference is 5, 18 and 39 ps. Everywhere else ours is equal or better.
+- **Where ours is not better than the reference at the same clock:** byte 0 on write and read and the commands, in the bound with joined planes. The difference is 5, 15 and 39 ps. Everywhere else ours is equal or better.
 - **At the clock at which each board runs, ours has more time left in every line of the table.** So a board that works has less than ours by this calculation. That is support, not proof: the calculation may be too strict for both, and the DRAM of the reference is another type.
 - **What would fail on ours,** in the bound with capacitors only: data drive from **45 Ohm** on with edges of 114 ps (byte 0: 230 ps too late, and 5 ps too late even with the strobe in the middle, so training does not save it; 50 and 55 Ohm are worse), 60 Ohm with edges up to 200 ps, and command drive of 17 Ohm with edges of 114 to 150 ps (14 ps left at 200 ps, 758 at 300) or of 15 Ohm with edges up to 250 ps. The firmware set the commands to code 0x1c12 until 30 December. One of its two bytes means about 17 or 24 Ohm. It is 0x0e0e now, like the Orange Pi Zero 2 (H616, DDR3) and the reference; 0x1c12 is trial 2 in BRINGUP.md section 5.
 - **The step from 40 to 45 Ohm is small, and the ohms are inferred.** At 40 Ohm write has 115 ps left. So the limit lies just above the range that we assume for our data drive code 0x0e. The reference board runs the same code.
-- Training of each data bit puts the strobe in the middle: then write has 165 and read 194 ps. Commands are not trained. Spare voltage is least at DM1: 21 mV at 40 Ohm and 114 ps.
+- Training of each data bit puts the strobe in the middle: then write has 165 and read 176 ps. Commands are not trained. Spare voltage is least at DM1: 21 mV at 40 Ohm and 114 ps.
 
 Scripts: `ddr_eye.py --clock 480 --return both`, `pair_link.py hdmi` and `usb`, `antenna_link.py`, `lx_coupling.py`, `rf_neighbours.py`, `pdn.py`, all in `tools/rescope/`. The GND via at (144.80, 110.05) that the DRAM row needs is on the board.
 

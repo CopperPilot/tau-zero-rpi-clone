@@ -29,7 +29,7 @@ At 480 MHz, board h12, least time left in ps in the strict bound (return only th
 | Write | 115 | 161 |
 | Commands, one clock | 113 | 603 |
 
-Read has 96 ps. The step from 40 to 45 Ohm of data drive takes write from 115 ps left to 230 ps too late. The ohms of our drive code are inferred, so this is the assumption that matters most.
+Read has 91 ps. The step from 40 to 45 Ohm of data drive takes write from 115 ps left to 230 ps too late. The ohms of our drive code are inferred, so this is the assumption that matters most.
 
 - **h13** The same table on the final board: ____________
 
