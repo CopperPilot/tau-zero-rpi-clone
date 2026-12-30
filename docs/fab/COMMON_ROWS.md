@@ -279,6 +279,27 @@ No check holds the width, so nothing fails without this row. It records why we a
 - **What helps most is C57 near the balls**, not the width: it is 0.52 mm from H20 and 3.82 mm from the farthest ball on `h9`. TI's U10 senses there.
 - **Request to D, no condition:** where there is room outside the ball field, 0.25 mm instead of 0.09 mm on B.Cu (6.7 mm of track).
 
+## CW29 and the board edge: DRAFT B21, 30 Dec 2026, not applied
+
+`board.edge_clearance` measures the courtyard and prints it as the part: "CW29 0.3 mm". `answers.py` measures the body at Murata's largest size and holds it to the same 1.0 mm. On `h12b` (md5 1b384b66):
+
+| CW29 to the board edge | mm |
+|---|---|
+| Courtyard | 0.275 |
+| Land | 0.40 |
+| Body, 0.63 x 0.33 mm at most (Murata JELF243C-0021H-01 p5) | 0.635 |
+
+So the body is under 1.0 mm too, and the finding stands without this row:
+
+| # | Limit | Old | New | Source | Measured | Risk |
+|---|---|---|---|---|---|---|
+| B21 | Body of CW29 to the routed board edge (`board_edge.CW29.body_mm`) | 1.0 mm, our own reliability rule | `0.5` | JLCPCB, https://jlcpcb.com/blog/pcb-panelization: "Maintain minimum clearances of 1.0mm from V-scores and 0.5mm from tab routes, increasing to 2.0mm for tall or sensitive components." The part is 0.4 mm high | 0.635 | A tab broken off beside it can crack the coil or its joints, and the land is only 0.40 mm from the edge. Then the antenna match is lost. So: edge routed, no V-cut, no tab near the antenna corner (order remark) |
+
+**What speaks against it:**
+- JLCPCB's assembly terms, Notes on DFM no. 3, ask for 2.5 mm from the body to the edge and name no exception. That stays an open point, as for the sockets below.
+- Their articles disagree. https://jlcpcb.com/blog/pcb-board-outline: "at least 0.5 mm (ideally 1.0–3.0 mm)" from edge and tabs. https://jlcpcb.com/blog/pcb-mouse-bites: 1.5 mm from a tab to the nearest part or land. https://jlcpcb.com/blog/pcb-panelization-tools-techniques: 3 to 5 mm from the perforation.
+- They are articles, not terms. All pages were read on 30 Dec 2026.
+
 ## USB-C sockets and the board edge: stays, decided by the coordinator on 30 Dec 2026
 
 HRO's drawing of TYPE-C-31-M-12 has the board edge 5.79 mm in front of the positioning pegs. Ours is 4.89 mm for both sockets, so the shell stands 1.39 mm over the edge instead of 0.49 mm. **That is a deviation from a recommended layout and stays.**

@@ -17,6 +17,7 @@ split_critical.py asks for board.critical, release.py for GATES. A finding that 
    - a hairpin "outside the ball field" of a net that has no copper outside it
    - "0 % side by side outside the ball field" of a pair of which one half has no copper there
    - inductors judged as chips, and parts without a package class: assembly.py has both, from the maker's bodies
+   - a part "within 1.0 mm of the board edge" whose courtyard is, but whose body is not. The limit stays, it is held by the body at its largest.
 3. Stock at LCSC's shop when JLCPCB's assembly stock is enough: jlc_stock(), for sourcing.bom alone.
 """
 import argparse
@@ -26,10 +27,11 @@ import math
 from pathlib import Path
 import re
 
-from shapely import LineString, STRtree
+from shapely import LineString, STRtree, box
+from shapely.affinity import rotate, translate
 import yaml
 
-from rea_hardware import decap, hispeed, routing, routing_metrics, sexpr
+from rea_hardware import decap, hispeed, kicad, routing, routing_metrics, sexpr
 from rea_hardware.spec import HighSpeedGroup
 
 if __package__:
@@ -43,7 +45,7 @@ else:
     import pdn
 
 ROOT = Path(__file__).resolve().parents[2]
-GATES = {"board.high_speed", "board.ddr", "board.decoupling", "board.route_quality", "sourcing.bom"}
+GATES = {"board.high_speed", "board.ddr", "board.decoupling", "board.route_quality", "board.edge_clearance", "sourcing.bom"}
 SECTION = {"[high_speed] ": "board.high_speed", "[ddr] ": "board.ddr", "[decoupling] ": "board.decoupling", "[spacing] ": "spacing", "[vendor] ": "vendor"}
 DATA, CA = "ddr.data_via_diff", "ddr.ca_via_diff"
 # (gate, message with the measured value, name of the limit). The last digit of a printed value counts against it: 10.00 mm may be 10.004
@@ -60,6 +62,13 @@ LIMITS = [
 
 def rounded_up(text):
     return float(text) + (.5 * 10 ** -len(text.partition(".")[2]) if "." in text else 0)
+
+
+def body_to_edge(outline, at, rot, size):
+    """mm from a body of this size, centred on its footprint, to the board outline. 0 when it reaches over it."""
+    w, h = size
+    body = translate(rotate(box(-w / 2, -h / 2, w / 2, h / 2), -rot, origin=(0, 0)), *at)
+    return body.distance(outline.boundary) if outline.covers(body) else 0.
 
 
 class Answers:
@@ -154,6 +163,30 @@ class Answers:
         vias = [(v.x, v.y) for v in self.board.vias if v.net and hispeed.bare(v.net).startswith("DDR_")]
         return max((min((math.dist(v, g) for g in ground), default=math.inf) for v in vias), default=math.inf)
 
+    @cached_property
+    def edge(self):
+        """{part: mm from its body at the maker's largest size to the board edge}, for parts whose code is the one of the declared body."""
+        declared = json.loads((self.root / "rea/critical.json").read_text())["bodies"]
+        code = assembly.codes(self.pcb)
+        return {f.ref: body_to_edge(self.board.outline, (f.x, f.y), f.rot, b.get("max_size_mm") or b["size_mm"])
+                for f in kicad.load_board(self.pcb).footprints if (b := declared.get(f.ref)) and code[f.ref] == b["lcsc"]}
+
+    def near_edge(self, message):
+        """The pipeline measures the courtyard and calls it the part. Here every part it names is held to the same limit by its body, and under it
+        by a row with the part's own name."""
+        m = re.fullmatch(r"(\d+) parts within ([\d.]+) mm of the board edge: (.*)", message)
+        refs = re.findall(r"(\w+) [\d.]+ mm(?:, |$)", m[3]) if m else []
+        if not refs or len(refs) != int(m[1]) or not set(refs) <= self.edge.keys():
+            return None
+        said = [f"body of {r} {self.edge[r]:.3f} mm, the gate measures its courtyard" for r in refs]
+        for i, ref in enumerate(refs):
+            if (mm := self.edge[ref]) < float(m[2]):
+                name = f"board_edge.{ref}.body_mm"
+                if mm < self.waived.get(name, math.inf):
+                    return False, "; ".join(said)
+                said[i] = f"docs/WAIVERS.md accepts {name} {self.waived[name]:g}, measured {mm:.4g}"
+        return True, "; ".join(said)
+
     def __call__(self, gate, where, message):
         strict = gate == "board.critical"
         if strict:
@@ -211,6 +244,8 @@ class Answers:
         return None
 
     def wrong(self, gate, message, strict):
+        if gate == "board.edge_clearance":
+            return self.near_edge(message)
         if gate == "board.decoupling":
             return self.loads.answer(message, decap.LIMIT_MM if strict else math.inf)
         if gate == "board.route_quality":

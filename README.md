@@ -51,7 +51,7 @@ JLCPCB adds rails for the assembly, by V-cut for a board of regular shape ([sour
 
 1. Write this into **PCB Remark** (Advanced Options, at most 200 characters):
 
-   > Route all four board edges, no V-cut: copper is 0.3 mm from the edge. USB-C, HDMI and FPC J1 overhang 1.4 mm: slot the rails there. Use mouse-bite tabs away from the connectors.
+   > Route all four board edges, no V-cut: copper is 0.3 mm from the edge. USB-C, HDMI and FPC J1 overhang 1.4 mm: slot the rails there. Use mouse-bite tabs away from connectors and antenna.
 
 2. Keep **Delivery Format** on "Single PCB". "Panel by JLCPCB" offers V-cut as its only panel type.
 3. Choose **Confirm Production file: Yes**. The remark is only a request. Before you release the production, look at the rails on all four edges: USB and HDMI, J1, TF1, header. **Refuse the file if you see:**
