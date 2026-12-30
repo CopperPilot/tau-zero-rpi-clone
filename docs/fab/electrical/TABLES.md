@@ -342,16 +342,34 @@ Decided by the coordinator, 29 Dec: CC7 at U5.B1 stays C315248. An 0201 is dropp
 ### 2f. +5V with CP26 = T520 100 uF: start, hold-up, pulse current, 30 Dec 2026
 Calculated, not measured. Two models that share no code: ours, `startup_sim.py` (ngspice), and that of a second agent.
 
-**U8 at plug-in.** The 4.32 V of STARTUP.md count only from the moment +5V has passed 93 % of the plug voltage. U8 starts earlier, at 3.83 to 4.32 V (TI SLVSEU9D p6 with R52, R53).
+**U8 at plug-in.** U8 starts at 3.83 to 4.32 V on +5V and stops at 3.47 to 3.94 V (TI SLVSEU9D p6 with R52, R53; the highest stop is 3.943 V with 1 %, 200 ppm/K over 60 K and 0.2 uA). After a stop it needs its start voltage again. 1680 corners: PMIC rails after 0 to 64 ms, in steps of 0.05 ms up to 1 ms, 1.7 to 4 A from U8, idle or half the peak load, 75 % efficiency, 4.845 V at the plug, U6 at its lowest limit.
 
-| From the first start of U8 on | Ours, 64 corners | Second model |
+| | Capacitors nominal | Capacitors low |
 |---|---|---|
-| Lowest +5V | 3.44 V | 3.48 V |
-| Starts of U8 in all | 1 to 2 | 1 to 3 |
+| Lowest +5V after it has passed 93 % of the plug voltage, 4.5 V | 4.22 V | **4.04 V** |
+| Its corner: PMIC after / U8 gives / U8 starts and stops at | 0.75 ms / 2.1 A / 4.32, 3.94 V | 0.45 ms / 2.1 A / 4.32, 3.70 V |
+| The same for a U8 that stops at 3.94 V | 4.22 V | 4.07 V |
+| Lowest +5V from the first start of U8 on, before 93 % | 3.41 V | 3.42 V |
+| Starts of U8 in all | 1 to 3 | 1 to 3 |
+| Corners that do not come up | **none** | **none** |
 | +5V1 at the end | 5.04 V | 5.04 V |
-| With the T490 tantalum | not run | the same: 3.48 V, up to 3 starts |
 
-U8 stops 0.35 V under its start threshold and starts again when +5V has recovered. The PMIC needs 3.0 V and stays on. U3 can leave regulation under 3.69 V if it already runs, which only happens in the corners with PMIC rails at 0 ms; RESET is still low then. **Limit for the first board: at most three starts, +5V1 ends at 5.04 V nominal, 4.95 to 5.20 V** (BRINGUP 11.18).
+- "Low": CP26 -20 % (80 uF), ceramics on +5V 48.4 uF (152 nominal), behind U8 69 (96) and behind U3 123 uF (145).
+- **0.10 V are left to 3.94 V, in a calculated model with assumed efficiencies.** The reviewer's own run with coarser steps has 4.10 V. An aged or cold CP26 of 60 uF gives 4.02 V for a U8 that stops at 3.94 V, and 3.97 V for one that stops at 3.70 V; both come up.
+- The old T490 is not better: 4.06 V with low capacitors, also every corner up.
+- **Correction of 30 Dec:** until then the sweep had 48 corners, skipped PMIC delays between 0 and 2 ms and used nominal capacitors, and its U8 went on without its start voltage. Its 4.32 V was too good.
+
+**If +5V does fall under 3.94 V**, U8 can stop. +5V1 is gone until +5V is back over at most 4.32 V, then U8 starts again, in about 0.3 ms.
+
+| +5V falls under | What stops | What the user notices |
+|---|---|---|
+| 3.94 V | U8 | At plug-in nearly nothing: TYPEC2 and HDMI come up a moment later. An accessory on J1 or the header loses its 5 V for a moment and may restart. Later, in use: the picture and the USB devices drop out and come back |
+| 3.69 V | U3 leaves regulation, +3V3 falls | Wi-Fi and SD card can fail. At plug-in the SoC is still in reset; in use the system can hang |
+| 3.0 V | the PMIC is outside its range, at 2.6 V it switches off | The board does not start, or restarts. Pull the plug and plug in again |
+
+The other loads: U3 needs 3.69 V, with an assumed highest resistance of its switch (the sheet has 110 mOhm typical only). U10 is specified from 3.3 V in, 1.5 V over its output. The dropout of the PMIC's 3.3 V output is not published.
+
+**Limits for the first board (BRINGUP 11.18):** +5V at least 3.94 V after it has passed 4.5 V, at most three starts of U8, 20 of 20 starts end at 5.04 V nominal on +5V1.
 
 **Hold-up: time from a pulled cable until +5V is under 3.47 V.**
 

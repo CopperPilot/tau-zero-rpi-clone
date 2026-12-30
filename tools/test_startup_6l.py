@@ -77,7 +77,7 @@ def test_a_worse_dip_fails(row, fails):
 def test_the_script_ends_with_an_error_when_the_dip_is_worse(spice, monkeypatch, capsys):
     monkeypatch.setattr("sys.argv", ["startup_sim.py"])
     monkeypatch.setattr(sim, "CASES", {})
-    monkeypatch.setattr(sim, "sweep", lambda s: [(dict(), 4.5, 4.7, 5.)])
+    monkeypatch.setattr(sim, "sweep", lambda s: [START | dict(corner=dict(caps=c)) for c in ("nominal", "low")])
     sim.main()
     monkeypatch.setattr(sim, "ACCEPTED_DROOP", (2.7, 30.))
     with pytest.raises(SystemExit, match="plugged in directly.*Accepted are 2.7 V"):
@@ -91,17 +91,44 @@ def test_a_bulk_capacitor_behind_u4_resets_a_board_at_its_peak(spice):
         assert (volt < 3.5) == ("180 uF" in name and "100%" in name), (name, volt)
 
 
-def test_a_start_does_not_depend_on_the_assumed_numbers(spice):
-    """STARTUP.md, row "48 corners"."""
-    rows = sim.sweep(spice)
-    assert len(rows) == 48 and min(r[1] for r in rows) > 4.5 > sim.HOLD_V and min(r[3] for r in rows) > 5.0
+START = dict(corner=dict(caps="low"), dip=4.1, first_dip=3.5, starts=3, five=4.7, eight=5.04)
 
 
-def test_u8_may_start_again_on_the_ramp_and_always_ends_up(spice):
-    """TABLES.md 2f. Before +5V has passed 93 % of the plug voltage U8 can stop at 3.5 V and start again. BRINGUP 11.18 allows three starts."""
-    rows = sim.first_starts(spice)
-    assert len(rows) == 64 and min(r[1] for r in rows) == 1 and 2 <= max(r[1] for r in rows) <= 3
-    assert 3.4 < min(r[2] for r in rows) < 3.5 and min(r[3] for r in rows) > 5.0
+@pytest.fixture(scope="module")
+def corners(spice):
+    return sim.sweep(spice)
+
+
+START_FLOOR_V = 4.5     # draft D10 in docs/WAIVERS.md asks for sim.HOLD_V, 3.94 V. This changes only when D10 is accepted
+
+
+def test_a_start_does_not_depend_on_the_assumed_numbers(corners):
+    """STARTUP.md, row "Start, 1680 corners"."""
+    assert len(corners) == 1680 and min(r["dip"] for r in corners) >= START_FLOOR_V >= sim.HOLD_V
+
+
+def test_every_start_comes_up_and_is_the_one_in_the_tables(corners):
+    assert not sim.start_faults(corners) and min(r["eight"] for r in corners) > 5.0
+    low, first = min(r["dip"] for r in corners), min(r["first_dip"] for r in corners)
+    assert (f"{low:.2f}", f"{first:.2f}") == ("4.04", "3.41") and {r["starts"] for r in corners} == {1, 2, 3}
+    text = (ROOT / "docs/fab/electrical/TABLES.md").read_text()
+    text = text[text.index("### 2f."):text.index("## 3. USB-C")]
+    assert f"**{low:.2f} V**" in text and f"{first:.2f} V" in text
+
+
+@pytest.mark.parametrize("change, bad", [({}, False), (dict(dip=3.94), False), (dict(dip=3.93), True), (dict(dip=None), True), (dict(dip=float("nan")), True), (dict(eight=4.), True)])
+def test_a_start_that_fails_is_a_fault(change, bad):
+    assert bool(sim.start_faults([START | change])) is bad
+
+
+def test_u8_that_has_stopped_needs_its_start_voltage_again(spice):
+    """Until 30 Dec the model let U8 go on as soon as +5V was over the stop voltage."""
+    low = f"Vx x 0 pwl(0 0 10m 0 10.01m 1)\nBx five 0 I=v(x)*3"         # 3 A more than U6 gives pulls +5V down until U8 stops
+    d = spice.run(sim.deck(**dict(sim.LOW, extra=low, u8_stop=3.94, u8_start=4.32, end_ms=14)), ("time", "five", "la"))
+    off = next(i for i, (t, x) in enumerate(zip(d["time"], d["la"])) if t > .0101 and x < .1)
+    assert all(x < .5 for v, x in zip(d["five"][off:], d["la"][off:]) if v < 4.3)
+    begins = [v for v, a, b in zip(d["five"], d["la"], d["la"][1:]) if a <= .5 < b]
+    assert begins and min(begins) > 4.3
 
 
 @pytest.mark.parametrize("percent, holds", [(77, True), (75, False)])
