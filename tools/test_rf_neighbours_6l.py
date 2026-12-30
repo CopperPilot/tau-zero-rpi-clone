@@ -126,3 +126,22 @@ def test_the_clock_counts_in_720p60_only():
     rows, findings = rf.screen(beside("HTXC_P", .6))
     assert findings == [] and rows[0][0] != "HTXC_P"
     assert rf.totals(rf.in_format(rows, 74.25e6))[0] > rf.totals(rows)[0] + 1
+
+
+def test_zones_of_the_path_count():
+    """The feed patch at ANT1 is a zone. A net beside it is judged from its edge, not from the tracks below it."""
+    from shapely import box
+    b = quiet()
+    t = next(t for t in b.tracks if t.net == rf.PATH[0])
+    x, y = min(p.x for p in b.pads if p.net in rf.PATH and p.ref == "ANT1") - 2.5, 91.6
+    plain = replace(b, tracks=[*b.tracks, replace(t, net="HTX0_P", w=.1, a=(x, y - .4), b=(x, y + .4))])
+    zone = replace(plain, zones=[*b.zones, ("F.Cu", rf.PATH[1], box(x + .2, y - .3, x + 2.4, y + .1), *b.zones[0][3:])])
+    gap = {k: next(r[2] for r in rf.screen(q)[0] if r[0] == "HTX0_P") for k, q in (("plain", plain), ("zone", zone))}
+    assert isclose(gap["zone"], .15, abs_tol=.001) and gap["plain"] > .3
+    assert isclose(rf.distances(zone)["HTX0_P"], .15, abs_tol=.001)
+
+
+def test_unknown_nets_are_named():
+    rf.screen(beside("NEW_NET", 1.), unknown := {})
+    assert isclose(unknown["NEW_NET"], 1., abs_tol=.02)
+    assert rf.source("Net-(U8-L1)").kind == "node" and rf.source("SPI1_CLK").kind == "bits"

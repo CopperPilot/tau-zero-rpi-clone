@@ -9,7 +9,8 @@ LOSS  all sources together, HDMI on at 1080p60, cost at most this much sensitivi
 PLANE solid ground beside the path's layer, towards the other copper, so that only copper of the same layer counts
 A net without an entry in SOURCES or STILL fails as if it was fast.
 
-Middle case, assumed: HDMI at 1.485 Gbit/s (1080p60), random bits, 0.5 Vpp per wire, edges of 200 ps, the wires of a pair cancel in part. Switch nodes as
+Middle case, assumed: HDMI at 1.485 Gbit/s (1080p60), random bits (a real TMDS coder gives 1.7 dB less to 2.3 dB more, by the picture; at 720p60 up to
+4 dB more, because repeated characters put lines on 2450 MHz into the data too), 0.5 Vpp per wire, edges of 200 ps, the wires of a pair cancel in part. Switch nodes as
 in lx_coupling.py with edges of 2 ns and the current that 4 pF of the coil draw. Noise figure of the receiver 5 dB.
 Ceiling: edges of 75 ps (HDMI 1.3a, shortest) and 1 ns, one wire of a pair alone, a harmonic of the HDMI clock in the channel, all switch nodes in step.
 Ground copper with vias between a net and the path takes 5 dB off in the middle case, nothing in the ceiling.
@@ -61,6 +62,7 @@ SOURCES = {
     r"DDR_.*": Source("bits", 960e6, 1.35, (400e-12, 114e-12)),
     r"Net-\(U2-LX\d\)": Source("node", lx.FS, lx.SWING, (2e-9, 1e-9)),
     r"Net-\(U3-LX\)": Source("node", 1e6, lx.SWING, (2e-9, 1e-9)),
+    r"Net-\(U8-L\d\)": Source("node", 2.1e6, lx.SWING, (2e-9, 1e-9)),          # TPS63802, typical
     r".*/WL_BUCK_LX": Source("node", 4e6, lx.SWING, (2e-9, 1e-9)),
     r"(WL_SDIO|SDC0)_CLK": Source("tone", 50e6, 3.3, (2e-9, 1e-9)),
     r"(WL_SDIO|SDC0)_(CMD|D\d)": Source("bits", 50e6, 3.3, (2e-9, 1e-9)),
@@ -68,7 +70,8 @@ SOURCES = {
     r".*/WL_XTAL_.*": Source("tone", 26e6, 1.2, (5e-9, 1e-9)),
     r".*SPI0_.*": Source("bits", 50e6, 1.8, (2e-9, 1e-9)),
     r"BT_UART_.*": Source("slow", 3e6, 3.3, (2e-9, 1e-9)),
-    r"SPI1_.*|GPIO_.*|UART\d_.*|PH\d+_.*|I2C\d_.*": Source("slow", 1e6, 3.3, (2e-9, 1e-9)),
+    r"SPI1_.*": Source("bits", 50e6, 3.3, (2e-9, 1e-9)),                        # the user of the header chooses the clock
+    r"GPIO_.*|UART\d_.*|PH\d+_.*|I2C\d_.*": Source("slow", 1e6, 3.3, (2e-9, 1e-9)),
     r"PMU_S(CK|DA)|HSCL|HSDA|.*/HDMI_S(CL|DA)": Source("slow", .4e6, 3.3, (2e-9, 1e-9)),
 }
 # direct voltage or a level that changes a few times in an hour
@@ -121,7 +124,7 @@ def copper(board, layer):
 
 
 def samples(board, layer):
-    """Points along the path as (mm, shape of the path there, direction)."""
+    """Points along the path as (mm, shape of the path there, direction). Tracks in short pieces, then its zones and lands without a track."""
     lands = [p.geom() for p in board.pads if p.net in PATH and p.on(layer)]
     out = []
     for t in board.tracks:
@@ -132,14 +135,15 @@ def samples(board, layer):
             for k in range(n):
                 p = Point(line.interpolate((k + .5) / n, normalized=True))
                 out.append((line.length / n, unary_union([p.buffer(t.w / 2), *(g for g in lands if g.covers(p))]), way))
-    return out
+    rest = [z[2] for z in board.zones if z[1] in PATH and z[0] == layer] + [g for g in lands if not any(g.intersects(shape) for _, shape, _ in out)]
+    return out + [(sqrt(g.area), g, None) for g in rest]           # areas have no direction: a neighbour counts as parallel to them
 
 
 def planes(board, layer):
     """Share of the path over solid ground, for each neighbour layer of the path."""
     order = list(board.stack.copper)
     k = order.index(layer)
-    path = unary_union([LineString((t.a, t.b)).buffer(t.w / 2) for t in board.tracks if t.net in PATH and t.layer == layer])
+    path = unary_union([shape for _, shape, _ in samples(board, layer)])
     out = {}
     for n in (k - 1, k + 1):
         if 0 <= n < len(order):
@@ -169,6 +173,7 @@ def coupling(rows, per_mm, kind):
     if kind == "node":
         cm, per = (sum(f) for f in zip(*((e[0] * e[1], e[0] * e[2] / e[4]) for e in each)))
         c, m = (sum(r[2] * e[0] * e[k] for e, r in zip(each, rows)) for k in (1, 2))
+        # 1.1: the wave that returns from an antenna of 10 dB adds a tenth of the power
         return w / 2 * sqrt(1.1 * ((c * lx.OHM) ** 2 + (m * w * COIL) ** 2)), w * (cm * lx.OHM / 2 + per / 2 + lx.BACK * abs(cm * lx.OHM / 2 - per / 2))
     k = w * sum(e[0] * (e[1] * lx.OHM / 2 + e[2] / lx.OHM / 2) for e in each)
     long = w / SPEED * sum(e[0] for e in each)       # a longer run adds nothing beyond a quarter of the wave
@@ -196,7 +201,7 @@ def pieces(board, layer, net, points, between):
         j = int(tree.nearest(shape))
         gap = float(points[j][1].distance(shape))
         if gap <= REACH:
-            out.append((mm, gap, abs(way @ points[j][2]) if way is not None else 0., between(shape, points[j][1])))
+            out.append((mm, gap, 0. if way is None else 1. if points[j][2] is None else abs(way @ points[j][2]), between(shape, points[j][1])))
     for t in board.tracks:
         if t.net == net and t.layer == layer and t.a != t.b:
             line, way = LineString((t.a, t.b)), np.subtract(t.b, t.a)
@@ -236,8 +241,9 @@ def loss(volts):
     return lx.loss(dBm(sqrt(sum(v * v for v in volts))), FIGURE) if any(volts) else 0.
 
 
-def screen(board):
-    """Rows (net, layer, gap, mm nearer than GAP, middle V, ceiling V, source) and the findings."""
+def screen(board, unknown=None):
+    """Rows (net, layer, gap, mm nearer than GAP, middle V, ceiling V, source) and the findings. unknown takes {net without an entry: gap}."""
+    unknown = {} if unknown is None else unknown
     findings, rows = [], []
     layers = {t.layer for t in board.tracks if t.net in PATH}
     if not layers:
@@ -255,6 +261,7 @@ def screen(board):
                 near[nets[j]].append((mm, float(metal[nets[j]].distance(shape)), shape))
         near = {n: r for n, r in near.items() if r and not re.fullmatch(STILL, n)}
         for net in [n for n in near if source(n) is None]:
+            unknown[net] = min(unknown.get(net, inf), min(g for _, g, _ in near[net]))
             if min(g for _, g, _ in near[net]) < GAP:
                 findings.append(f"GAP: {net} is not known to SOURCES or STILL and runs {min(g for _, g, _ in near[net]):.3f} mm beside the path on {layer}")
         near = {n: r for n, r in near.items() if source(n)}
@@ -314,7 +321,7 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     cli.add_argument("pcb", type=Path)
     board = routing.load((pcb := cli.parse_args().pcb), pcb.with_suffix(".kicad_pro"))
-    rows, findings = screen(board)
+    rows, findings = screen(board, unknown := {})
     print(f"{'net':44} layer   gap mm  mm < {GAP}   middle          ceiling")
     for net, layer, gap, mm, a, b, *_ in rows:
         print(f"{net:44} {layer:6} {gap:6.3f} {mm:8.2f} " + "  ".join(f"{dBm(v):6.0f} dBm {loss([v]):4.1f} dB" if v else "  in the other wire" for v in (a, b)))
@@ -325,6 +332,7 @@ def main():
         print(f"HDMI at {name}: %.1f dB middle, %.1f dB ceiling, of it the clock alone in the middle case: " % totals(other) + (", ".join(parts) or "none within reach"))
     print("HDMI off:     %.1f dB middle, %.1f dB ceiling" % totals(rows, "HDMI"))
     print("further than %.0f mm, not summed: " % REACH + ", ".join(f"{n} {d:.1f}" for n, d in sorted(distances(board).items(), key=lambda q: q[1]) if d > REACH and source(n).kind != "slow"))
+    print("within %.0f mm but not known, not summed: " % REACH + (", ".join(f"{n} {d:.2f}" for n, d in unknown.items()) or "none"))
     print("\n".join(findings) or "PASS")
     return bool(findings)
 
