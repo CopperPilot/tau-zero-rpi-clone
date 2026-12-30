@@ -15,7 +15,7 @@ v420, fab/trial-h14, board md5 43e7134c, 30 Dec: **FAIL, 17 of 109 rows.** Tests
 | Still red on h14 | Measured | Limit | State |
 |---|---|---|---|
 | Two GND zones on In4 with island removal mode 1 | 339324ef, 4c333c32 | our zone rule | D, h15 |
-| DDR_DQ13 | 0.967 W | draft row 27: 1.02 W | D, h15 |
+| DDR_DQ13 | 0.967 W; 1.0256 on `edce0245` | draft row 27: 1.025 W | cured on D's later boards, no margin; row 27 accepted, in force only with the release board's figure |
 | CD11, supply via | 0.97 mm | 0.7 mm | D, h15. No row |
 | CP7 to its ball | 3.4 mm | 3 mm | D, h15 |
 | CP15 (1 uF, +1V35) to its ball | 9.1 mm | 3 mm | **stays, do not remove it again:** return path of the memory lines, see `ddr_gate.sh`. Without it the smallest margin of the commands is 142 instead of 603 ps on the trial of `h15e`. It was out from 30 to 31 Dec, on a look at the supply only. Rule: no capacitor and no GND via leaves the board without a run of that gate. Draft B35 is not accepted, the finding stays red |
@@ -27,7 +27,7 @@ v420, fab/trial-h14, board md5 43e7134c, 30 Dec: **FAIL, 17 of 109 rows.** Tests
 | I2C2_SDA_PI10 on In3, `test_header_6l.py` | whole run between two vias | F.Cu, In2, B.Cu | open since h9, D: is In3 meant? |
 | CS8 (DXLDO_OUT) to its ball, `test_rf_6l.py` | 2.60 mm of track, one via | 0.51 mm, our own. The H616 guide names none | not seen before: the test stopped at CS11 until now. The reference has 3.83 mm and one via: draft B33. Six newer public boards have it nearer (0.38 to 1.15 mm straight, ours 1.88) |
 | SD clock, layer changes | 3 | 2, our own | draft row 39 |
-| USB3 over a slot | 0.337 mm | 0.1 mm | draft row, B15 |
+| USB3 over a slot | 0.337 mm | 0.1 mm | draft row B15 (0.35), accepted, in force only with the release board's figure |
 | DDR signal vias far from a GND via | 52, farthest 2.272 mm | 0.635 mm | GND vias on h15; the rest is a question to the owner |
 | Other DDR geometry, CS13, CS19 | WAIVERS.md, drafts 28 to 37, 40, 41 | | entered with h15's figures if inside |
 | ANT1 to the edge | body 0.30, land 0.40 mm | 0.5 mm | owner question 16 |
@@ -91,7 +91,7 @@ Neither is a release board, and every figure is read again on h15.
 | 4 | DDR_VREF to a GND pour, (158.69, 106.61) | 0.190 / 0.190 mm | passes | 4 W; reference 0.254 mm | **cured in h13** |
 | 5 | DDR_VREF to a GND pour outside the ball fields, (160.01, 103.56) | 0.315 / 0.315 mm | 0.308 mm at (159.33, 103.54) | 0.40 mm (4 W) | **goes to D for h14** |
 | 6 | DDR_VREF, 27 other gaps in the ball fields | GND 0.967 W, +1V35 1.102 W, signal copper 0.154 mm, signal pad 0.141 mm / the same | GND 0.904 W, +1V35 1.102 W, signal copper 0.154 mm, signal pad 0.141 mm; 28 gaps | 4 W | **draft rows V1 to V4** (0.656 W, 1.012 W, 0.14 mm, 0.103 mm), source: reference board only. The guide itself asks 4 W. Inside: **yes** |
-| 7 | DDR_DQ13 beside +3V3 on F.Cu | 0.801 / 0.941 W | 0.941 W | 2 W; B1a 1.02 | **goes to D for h14**. Not inside B1a |
+| 7 | DDR_DQ13 beside +3V3 on F.Cu | 0.801 / 0.941 W | 0.941 W | 2 W; B1a 1.025 | cured: 1.0256 W on `edce0245`, 31 Dec, no margin to B1a |
 | 8 | DDR_DQS0_P beside STATUS_LED on In2 | 1.36 / 1.59 W | 2.009 W | 4 W; B2 2.0 | **cured in h13** as far as B2 goes; B2 is still needed |
 | 9 | DDR_DQS1_P beside its neighbour | 1.377 / 2.028 W | 2.028 W | 4 W; B2 2.0 | **cured in h12** as far as B2 goes; B2 is still needed |
 | 10 | Other data lines under 2 W | least 1.026 W / the same | 1.026 W | 2 W | **draft row B1a** (1.02), source: reference 1.026. Inside: **yes** |
@@ -118,7 +118,7 @@ Neither is a release board, and every figure is read again on h15.
 | 31 | SD_D3, contact to clamp ED9 | 2 layer changes / passes | passes | 1 | **cured in h12** |
 | 32 | I2C2 (ID bus) | 0.10 mm wide and on In3 / 0.13 mm, still on In3 | 0.13 mm, still on In3 | 0.13 mm; F.Cu, In2, B.Cu | **goes to D for h14** (layer). D is asked whether In3 is meant |
 | 33 | Via lands of one net too close (2 tests) | 11 pairs / 1 pair, +5V at (131.77, 100.13) and (131.77, 100.50), 0.07 mm | 2 pairs: +5V as before, 0.070 mm; GND at (143.294, 104.297) and (143.668, 104.300), 0.074 mm | 0.10 mm | **goes to D for h14** |
-| 34 | USB3 over a slot in In3 | 0.337 / 0.337 mm | 0.337 mm | 0.1 mm | **draft row B15** (0.35), source: USB 2.0 7.1.6.2, 70 to 110 ohm at 400 ps; the 0.35 is our calculation from it. Inside: **yes** |
+| 34 | USB3 over a slot in In3 | 0.337 / 0.337 mm | 0.337 mm | 0.1 mm | **draft row B15** (0.35), accepted, in force only with the release board's figure, source: USB 2.0 7.1.6.2, 70 to 110 ohm at 400 ps; the 0.35 is our calculation from it. Inside: **yes** |
 | 35 | R6, R4 beside DP40 | R6 0.28 mm (h9) / R6 0.38, R4 0.68 mm | R6 0.38, R4 0.68 mm | 2.03 mm | **explained, not ordered from D** (coordinator, 30 Dec). The 2.03 mm is JLCDFM's display, no limit of JLCPCB; no hard figure was found. Explanation in COMMON_ROWS.md, "tht to smd". Since 30 Dec each part under 2.03 mm stands in `rea/tht-smd-6l.json`; a new or nearer one fails |
 | 36 | RP7 beside TYPEC2 | under 2.03 mm / 0.79 mm | 0.79 mm | 2.03 mm | **explained,** as 35. "Cured in h12" was wrong here |
 

@@ -1,6 +1,18 @@
 """Guard the two routed reversible connectors without claiming full channel validation."""
-from rescope import usb
+from rescope import limits, usb
 from rescope.frame import layer
+
+J1_ROW = "usb.USB3.longest_gap_mm"      # draft B15 of docs/WAIVERS.md
+
+
+def j1_gap(waived):
+    """Longest piece of a line of USB port 3 without GND under it, mm. 0.1 is from the old layout; only an accepted row changes it, and to at most 0.35."""
+    return min(waived.get(J1_ROW, .1), .35)
+
+
+def test_the_gap_of_port_3_follows_the_accepted_row_only():
+    assert j1_gap({}) == .1 and j1_gap({J1_ROW: .35}) == .35 and j1_gap({J1_ROW: .5}) == .35
+    assert j1_gap(limits.waived()) in (.1, .35)
 
 
 def test_usb_c_physical_paths_and_sections():
@@ -28,7 +40,7 @@ def test_usb_c_physical_paths_and_sections():
     assert data["impedance"]["modeled_mm"] > 5
     assert data["impedance"]["outside_mm"] == 0
     for leg in pair.split("/"):
-        assert data[leg]["longest_gap_mm"] <= 0.1
+        assert data[leg]["longest_gap_mm"] <= j1_gap(limits.waived())
         assert any(layer("In4.Cu") in r["layers"] for r in data[leg]["returns"])
         assert all(r["distance_mm"] <= usb.RETURN_MM for r in data[leg]["returns"])
     paths = data[pair]
