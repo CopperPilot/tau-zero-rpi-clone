@@ -53,7 +53,7 @@ def test_jlc_6l_placement_axes():
     placements = fab._rows_for_bom(kicad.load_board(pcb))
     angles = fab.jlc_rotations(parts.ROOT, parts.STEM, placements, pcb)
     # These library footprints keep the supplier's orientation, so the angle is the fitted one on either face.
-    for ref in ("UW1", "UD1", "CS5"):
+    for ref in ("UW1", "UD1", "CS15"):
         assert angles[ref] == round(fitted(PCB)[ref].rot) % 360, ref
     drawings = json.loads((parts.ROOT / "rea/lands-6l.json").read_text())
     assert {ref for d in drawings.values() for ref in d["parts"]} <= {f.ref for f in placements}
