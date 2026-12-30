@@ -325,9 +325,11 @@ No check holds the width, so nothing fails without this row. It records why we a
 - Their articles disagree. https://jlcpcb.com/blog/pcb-board-outline: "at least 0.5 mm (ideally 1.0–3.0 mm)" from edge and tabs. https://jlcpcb.com/blog/pcb-mouse-bites: 1.5 mm from a tab to the nearest part or land. https://jlcpcb.com/blog/pcb-panelization-tools-techniques: 3 to 5 mm from the perforation.
 - They are articles, not terms. All pages were read on 30 Dec 2026.
 
-## Layer changes of the SD card clock: DRAFT B22, 30 Dec 2026, not applied
+## Layer changes of the SD card clock: DRAFT B22, 30 Dec 2026, not applied yet
 
-**The reviewer, 30 Dec: enough support, under two conditions.** `h13` meets the rest of NVIDIA's table 11-3 too (length at most 150 mm, skew at most 15.9 mm, spacing 3 or 4 times the dielectric height), and this row says so with measured figures: **still to be done.** And the source has to be one that BRIEF names: a data sheet, an interface standard or a measured H616 board. **The coordinator, 30 Dec:** the guide of another SoC is not clearly one of them. The row is accepted if the SD Physical Layer limits at 50 MHz are met with the delay and reflection of three vias. Then the standard is the source and NVIDIA the comparison. **That condition is not met as worded, see the calculation below.** The coordinator decides again.
+**The reviewer, 30 Dec: enough support, under two conditions.** `h13` meets the rest of NVIDIA's table 11-3 too (length at most 150 mm, skew at most 15.9 mm, spacing 3 or 4 times the dielectric height), and this row says so with measured figures: **still to be done.** And the source has to be one that BRIEF names: a data sheet, an interface standard or a measured H616 board. **The coordinator, 30 Dec:** the guide of another SoC is not clearly one of them. The row is accepted if the SD Physical Layer limits at 50 MHz are met with the delay and reflection of three vias. Then the standard is the source and NVIDIA the comparison. **That condition is not met as worded, see the calculation below.**
+
+**Decision of the coordinator, 30 Dec, after the calculation:** B22 covers the number of layer changes only, because the vias add almost nothing. He applies it with the figure of the release board. Peak voltage, hold and the set-up of D0 are not covered by B22. They stay open as a row of their own in [TABLES.md](electrical/TABLES.md), not provable, with a step in BRINGUP.md: scope at TF1.5, at most VDD + 0.3 V.
 
 **Where the 2 comes from: it is ours.** Commit 59f7ac5 of 24 Dec wrote it into `tools/test_sd_protection_6l.py` as one of the "Project regression limits only", for the layout of that day. No standard and no page of Allwinner is behind it. The H616 Hardware Design Guide V1.0 has a chapter for the card, 2.9 (its page 17, PDF page 18): 50 ohm, spacing of 2 widths, D0 to D3 within 500 mil of CLK, at most 300 mil from the SoC to the series resistor, an unbroken reference plane. It names no number of vias there. It does for USB, in 2.6 on the same page: at most 2.
 
@@ -352,6 +354,7 @@ No check holds the width, so nothing fails without this row. It records why we a
 - "No via" in the set-up and hold rows means none in the clock and none in the data line.
 - The three vias together delay the clock by 30 to 77 ps. Against no via they add at most 0.08 V of peak.
 - With twice the assumed return impedance the low level after the first trough is 0.27 of VDD, over the 0.25 that counts as low.
+- **RS4 before the order:** 22, 27 and 33 ohm are being calculated. If one keeps clock low at 7 ns and lowers the peak, it goes into the schematic for `h14`, the value only.
 - **Remedy, only after the scope at TF1.5 shows more than 0.3 V over VDD:** RS4 from 10 ohm (now C106226) to 47 ohm. By calculation that keeps the peak at 0.22 V in the whole range. The price: clock low 7.87 ns, and 6.87 at 45 % duty, under the 7.
 - All figures: /media/NG/tau-fab/analysis-work/sdio/SD_TABLE.txt. To be repeated on `h13`.
 
