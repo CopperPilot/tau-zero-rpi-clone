@@ -763,7 +763,7 @@ The names a row in WAIVERS.md needs, and what else has to be true on the board. 
 |---|---|---|---|
 | [H616Mini](https://oshwhub.com/eda_qtujpbgst/h616mini), GPL 3.0 | 1 on the core board, 2 on the carrier | 9.8 / 9.7 and 20.2 / 20.0 | "USB, HDMI and other interfaces tested, work normally", photo of a login screen |
 | [Yuzuki Chameleon](https://hackaday.io/project/187166-yuzuki-chameleon), CERN-OHL-S 2.0 | 0 | 7.60 / 8.16 | "HDMI display: tested", photo; mode not stated. Supports the length only |
-| [wfxengineer](https://oshwhub.com/wfxengineer/quan-zhi-h616-zui-xiao-xi-tong-ban), GPL 3.0 | 0 | 0 / 0 | picture works, flickers at 3440x2160 |
+| [wfxengineer](https://oshwhub.com/wfxengineer/quan-zhi-h616-zui-xiao-xi-tong-ban), GPL 3.0 | 0 | 0 / 0 | picture works, flickers at 3440x2160. The page does not say which version was tested; measured is the export "MyH616_Board_DDR3_V1.3" |
 | [koakd](https://oshwhub.com/koakd/h618_-gai-jin), GPL 3.0 | 0 | 29.5 / 29.7, all over a supply plane | "verified", no picture. No support |
 | [Mini-LinuxPC-Pro](https://oshwhub.com/jasonyang17/mini-linuxpc-pro), CC BY-NC-SA 4.0 | 2 on the carrier, core module unknown | 2.13 / 2.13 | photos only, no statement. No support |
 | [jorntan](https://oshwhub.com/jorntan/project_gjipbjyz), CC BY-NC 4.0 | 0 | 2.88 / 2.88 | not confirmed. No support |
@@ -773,7 +773,7 @@ The names a row in WAIVERS.md needs, and what else has to be true on the board. 
 - **Why 0.60 cannot be met with two vias:** at each exit the plane is open for at least 0.075 mm of bore and 0.20 mm of hole clearance. Five exits make 1.375 mm.
 - **1.50 mm is our own figure**, far below the 29.7 of the source. It leaves about 0.06 mm over what the layout has.
 - **A path without vias:** the layout sees none without moving DDR tracks or the radio's RF line. That is a look at the geometry, no trial routing.
-- **The two exits on In2 can lie on opposite sides of one hole:** HTXC_P has 0.225 + 0.085 = 0.310 mm at (145.97, 97.50). So the rule is the distance from the centre of the via, not a length per exit.
+- **One exit of HTXC_P on In2 is 0.310 mm long** because the track bends, at (145.97, 97.50), but it ends 0.28 mm from the centre of the via. So the rule is the distance from the centre, not a length per exit.
 - **Not covered by this test:** the six data lines have 1.41 to 1.56 mm each.
 - **The check:** `tools/test_reference.py` reads the name. Without an accepted row it asks for 0.60 mm as before; no row can take it over 1.50 mm, two vias or five exits, and "0 beyond 0.30 mm of a via" holds with or without it.
 
