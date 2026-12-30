@@ -1,0 +1,67 @@
+# Pinout: pin tables, land patterns and netlist
+
+**DRAFT, NOT SIGNED.** Author: the author of the electrical tables. Lines marked **h13** are filled on the final commit; that is now the board h14.
+
+Schematic read here: branch `fab/evidence` 71a6249. Per part, with document and page: [parts-audit.md](../../docs/fab/parts-audit.md).
+
+## Settled now
+
+**Pin tables (02.02).**
+
+| Compared with a maker's pin table | Parts | By |
+|---|---|---|
+| Name of every pin, net, and for U1 and the three TPS22950 the place of every ball | 44 parts, 554 pins, all 284 balls of U1 among them | `tools/check_pinmaps.py` |
+| Name of every pin | U8, U10, UD1 (96 balls), UW1 (47 lands), the inductors, CP26 | `pin_tables` of `rea/critical.json`, read by board.critical |
+| Pitch of the contacts, and which pins carry 5 V, 3.3 V and GND | J1, DP40 | `tools/check_pinmaps.py` |
+| Position in the maker's drawing, not only the number | every active part, connector and polarised part | by eye, `parts-audit.md`, column "Position checked" |
+
+**Known differences, none of them changes a net:**
+- H616 data sheet: AC_VRA1 stands at D17 in table 4-2 and at C17 in figure 7-1. We use C17, as the reference design does.
+- UW1.37 and .38 are GPIO4 and GPIO3 in our symbol and NC in AMPAK's sheet. Both are open.
+- D1, the footprint of U7 and pins 2 and 4 of XS1 have other names in the library. Cosmetic.
+- UD1.F7 to F9: the supplier's symbol is wrong, ours follows Samsung's ball table.
+
+**Netlist (02.04).** 248 components, 323 nets, 1160 pins.
+- 114 nets have one pin. Each of these pins carries a no-connect mark: 47 on U1 (upper half of the DDR bus, Ethernet, audio, TV, free GPIO), 18 on UW1, the rest on 19 other parts. No net has one pin by accident.
+- No net stays inside a single part.
+- HDMI1: all 19 contacts agree with HDMI 1.3a, table 4-3.
+- J1 is **not** the pinout of the Orange Pi Zero 2W: 5 V on 1, 12, 23 and 3.3 V on 9. The table is in [BRINGUP.md](../../firmware/BRINGUP.md).
+
+**Land patterns (02.03).** 159 of the 231 fitted parts are held to a land pattern in `rea/critical.json`, each with its source; for some the source is a maker's drawing, for others our own choice, and the entry says which. The other 72: 46 capacitors and RW20 on standard 0201 to 0603 lands, most of them without a recommended land of the maker, LW1, and 24 parts compared by eye in `parts-audit.md` (U1, U2, U6, U61, HDMI1, J1, DP40, XS1, YW1, SW1, SW2, Q2, Q4, Q5, ED8, ED16, ED20 to ED27).
+
+## Not verified by any document
+
+| What | Why | What closes it |
+|---|---|---|
+| J1: which side the contacts are on, and which end is pin 1 | Han's drawing says neither. LCSC and JLCPCB list "bottom contact" | A loose part and a continuity test, or JLCPCB's preview |
+| DP40: numbering | The drawing has none. Ours follows the Raspberry Pi | View of the preview, square pad of pin 1 |
+| U1: function of the DDR3 names (SA, SBG, SCS, SODT) | Not in the H616 data sheet. Taken from the reference design that boots | Memory test, BRINGUP.md section 5 |
+| U2 and H616 figure 7-1: seen from above? | The views have no label. Read as top views from the package drawing | A second reader |
+| UW1.21 and .23 | The sheet says only "internal buck generation pin" | Output of the buck, BRINGUP.md 11.8 |
+| Lands of LW1 and of most passives | No recommended land in the documents read | JLCPCB's DFM report on the real files |
+| Polarity of D1, D2, D17, CP26 as placed | No mark on the silkscreen | JLCPCB's preview, `assembly.md` |
+
+## Rehearsal on h12b (not the board to be ordered)
+
+Board MD5 1b384b66 with the schematic above, 30 Dec 2026.
+- `check_pinmaps.py`: exit 0, 554 of 554 pins mapped, largest ball position error 0.000 mm.
+- Unconnected: 0.
+- Parity: 11 findings on five parts, C56, C57, CS12, CS19 and R33: value, part number, and at CS12 the footprint. The schematic got them after h12b was drawn. No net differs.
+- Two DRC warnings, U6 and DP40: footprint not the one in the library, which changed after h12b too.
+
+## To fill in
+
+- **h13** Commit, MD5 and SHA-256 of the board: ____________
+- **h13** `python tools/check_pinmaps.py`, exit code and pins mapped: ____________
+- **h13** Parity and unconnected, by `kicad-cli pcb drc --schematic-parity`: ____________
+- **h13** `pin_tables` and `land_patterns` of board.critical: ____________
+- **h13** `python -m pytest tools/test_fitted_parts_6l.py`: ____________
+- **h13** Footprints that differ from the library: ____________
+- **h13** Lands of UW1 and the keep-out of TF1 on the final copper: ____________
+- **h13** Second reader of J1, DP40 and the DDR names of U1: ____________
+
+## What this does not show
+
+- That a part from stock is the part of the sheet.
+- That a cable for J1 has its contacts on the right side. Check pin 1 against the mark on the board before plugging one in.
+- A dimensioned overlay for each footprint, which 02.03 asks for. There is none.
