@@ -112,7 +112,7 @@ def test_the_sum_at_the_soc_counts_and_not_the_name(monkeypatch):
     ({"C1": 2.2, "C2": 2.2}, (1., 2.7), 1)])
 def test_the_guide_also_draws_small_capacitors_near_the_balls(monkeypatch, small, x, want):
     monkeypatch.setattr(bp, "RAILS", {NET: ("LP2.2", 28.6)})
-    monkeypatch.setattr(bp, "NEAR", {NET: (2, 2.2)})
+    monkeypatch.setattr(bp, "NEAR", {NET: (2, 2.2, 2.55)})
     extra = [q for ref, at in zip(small, x) for q in (pad(ref, "1", NET, at, 0), pad(ref, "2", "GND", at, 1.6))]
     b = board(4., ground=[(at, 2.5) for at in (4., *x)], extra=extra)
     sums, _, _, bad = bp.at_soc(b, WHOLE, {"C53": 47.} | small)
@@ -121,7 +121,7 @@ def test_the_guide_also_draws_small_capacitors_near_the_balls(monkeypatch, small
 
 
 def test_the_small_capacitors_are_those_of_the_guide():
-    assert bp.NEAR == {"+0V9_VDD_CPU": (3, 2.2), "+0V9_VDD_SYS": (2, 2.2)} and bp.MAX_NEAR_MM == 2.55
+    assert bp.NEAR == {"+0V9_VDD_CPU": (3, 2.2, 2.15), "+0V9_VDD_SYS": (2, 2.2, 2.55)}
 
 
 def test_the_rails_of_this_board():
