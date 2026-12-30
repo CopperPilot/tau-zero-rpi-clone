@@ -32,7 +32,7 @@ Read from the public board files on 30 Dec 2026. Diameter of the land, and how f
 | Kononenko-K H616_DDR3, commit 94fe1071 | 0.350 / 0 | 0.400 / 0 | Boots Linux, no stress test (its author, issue 2) |
 | Olimex A64-OLinuXino Rev H, STMP157-OLinuXino-LIME2 Rev B1, commit 85eee9c1 | - | 0.400 / +0.050 | Olimex's released files |
 
-- Mask 0 is the value in the board file. The fab may open it further.
+- Mask 0 is the value in the board file. What the fab makes of it shows only in its production file.
 - Chameleon prints U1's paste through 0.304, wider than its land. That is an area ratio of 0.76 with a 0.10 stencil, ours is 0.64.
 - Bogdan8266/h616-board (0.31 and 0.40) is untested by its own README, so it is no proof. MangoPi: no public board file found.
 - JLCPCB: BGA lands of 0.20 and up, 0.20 to 0.25 only with ENIG, 0.10 from land to track (0.09 at the least). U4, U5 and U9 have 0.20, so the board needs ENIG.
@@ -61,7 +61,9 @@ Assumed, not published by JLCPCB: land edges lose 10 % of the narrow side, 0.025
 
 ## Mask, courtyards, neighbours
 
-- The mask opening equals the land on almost every part. TI allows up to +0.05 or +0.07. JLCPCB's page allows 1:1 since its new exposure machines of June 2025.
+- The mask opening equals the land on almost every part. JLCPCB's capability page allows 1:1 since its new exposure machines of June 2025, and asks 0.09 between a mask opening and a neighbouring track.
+- **Do not widen the mask of U1 and UD1.** Their nearest track or pad is 0.10 away, so +0.05 a side would leave 0.05, under the 0.09.
+- JLCPCB does not say whether it widens a 1:1 opening itself. Its blog gives +/-0.02 for the mask's place. Ask for "do not change the mask" in the order remark and look at the production file.
 - Courtyards are smaller than the lands on U2, U6, UW1, TF1, HDMI1, Q2, Q4, Q5, XS1, ED8, ED16, D17 and LW1. KiCad's courtyard check does not protect these.
 - Measured instead, copper to copper between parts on one side: 0.13 at the least (CC7.2 to HDMI1.20, both GND), 0.152 between different nets (ED20 to ED27).
 - C55's lands are 0.12 from Q2's moulding (nominal). U6's lands are 0.35 from TYPEC2's shell.
