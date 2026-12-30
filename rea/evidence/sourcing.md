@@ -4,7 +4,7 @@
 
 ## Method
 
-- **BOM:** the schematic of fab/cap-values f3ce24a, 84 codes, 231 parts per board. That branch is not in fab/release yet; it changes CS12, CS19, C56 and C57. CW28 is not fitted.
+- **BOM:** the schematic of fab/cap-values f3ce24a, 84 codes, 231 parts per board. It has the new values of CS12, CS19, C56 and C57. CW28 is not fitted.
 - **Need:** 5 boards. **Plan:** the need or the placement floor in JLCPCB's catalogue, whichever is larger, plus its loss allowance for the code (`lcsc.assembly_plan`). This is our planning figure. Only JLCPCB's BOM page gives the billed quantity.
 - **JLC and LCSC:** `python -m rea_hardware gates --only sourcing.bom`, which reads JLCPCB's assembly stock and LCSC's shop stock separately. Run on 30 Dec 2026, 09:03 to 09:04 IST.
 - **Orderable:** a second reading, from the public part page of each code, 08:07 to 08:27 IST. JLCPCB shows there how many can be bought now, often fewer than the stock. A page that cannot be read counts as failed, never as zero. All 87 pages were read: the 84 codes and three alternates.
