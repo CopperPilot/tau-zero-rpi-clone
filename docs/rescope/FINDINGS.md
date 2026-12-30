@@ -61,16 +61,23 @@ Neither is a release board, and every figure is read again on h15.
 - **What the 49 vias without a near GND via still cost on `k3`**, by the reviewer's run of the same model with a GND via at 0.635 mm from every signal via, least time left: commands 603 to 605 ps, write 131 to 144, read 92 to 95. With the planes joined the largest gain is 13 ps as well (write, 206 to 219). BA1 and A15 alone cost at most about 4 ps. Calculated, not proven; again on h15.
 - 1.3 mm of +3V3_VCC_IO on B.Cu near (144.9, 100) is 0.15 instead of 0.20 mm wide. The margin of that rail is not lower.
 
-**SD card lines without a complete GND plane, measured on `k3`. Open.** H616 guide 2.9 (PDF p. 18, 19) asks for a complete reference plane.
+**SD and SDIO lines without a complete plane beside them, measured on `k3`. Open.** Check: `tools/rescope/sd_plane.py`.
 
-| | Ours | Reference |
-|---|---|---|
-| Clock, longest gap in the GND plane next to it | 1.59 mm at (146.40, 113.56), 0.93 at (143.24, 113.03) | 0.43 mm |
-| D1 | 1.34 mm at (146.37, 112.20), 0.90 at (143.42, 112.31) | none |
-| D3 | 0.97 mm at (162.02, 112.68) | 0.79 mm |
-| On B.Cu without GND on In4 | CMD 28.3, D3 22.5, D0 9.3 mm: supply planes, or no zone | CMD, D2 and D3 on B.Cu have gaps of 0.56 mm at most |
+- **What the guide says:** H616 guide 2.9, Card (PDF p. 18): "the reference plane of the signal lines is complete". It does not say GND and gives no length. For the DRAM alone it names "a complete power plane or ground plane" (2.4, p. 16). For SDIO (2.10, p. 19) it says nothing about a plane.
+- **What the reference board does:** all six card lines have GND beside them on both faces. None runs over a supply plane. It has no SDIO radio; that SDIO gets the same limits is our choice.
 
-The first three rows are In2 tracks over In3, cut by PWM4_PI14, I2C0_SDA_PI6, I2C2_SDA_PI10, PWM1_PI11 and others. D is asked to close them, the clock first.
+| Longest gap in the GND plane, mm | Reference = limit | SD card, `k3` | SDIO, `k3` |
+|---|---|---|---|
+| CLK | 0.43 | **1.59** | **0.71** |
+| CMD | 0.86 | **18.57** | **15.28** |
+| D0 | none | **9.07** | **12.04** |
+| D1 | none | **1.34** | none |
+| D2 | 0.52 | **0.88** | **14.59** |
+| D3 | 0.79 | **18.65** | none |
+
+- **Inner gaps** (In2 over In3) come from slow lines on In3: PWM4_PI14, I2C0_SDA_PI6, I2C2_SDA_PI10, PWM1_PI11 and others. The SERR layout takes them out, the clock first.
+- **On the back** and at D0 (8.0 mm) and SDIO D2 on In3 the lines run over supplies, and none of those planes is complete either: each run over 4 mm crosses two to four of them. **So neither the guide nor the reference supports a row.** Calculated timing alone is no support.
+- D0 and D1 have no via on the reference. The exit of an own via, up to 0.43 mm as at the clock there, is allowed for ours.
 
 ## 1. Copper
 
