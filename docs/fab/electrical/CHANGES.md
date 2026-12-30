@@ -445,7 +445,7 @@ R40 and R41 stay at 45.3k and 10k. Only the calculation changes, no part and no 
 - **No other part of this kind:** CP26 is the only tantalum, polymer or electrolytic capacitor on the board.
 - **Land and mark:** table 2 of T2076 p37, case B, density B is W 2.23, L 1.80, S 1.12, the land of the T490. The stripe is plus (p40). The footprint keeps its name `KEMET_T490_B_3528_21_DensityB`, so nothing on the board moves.
 - **In the layouts:** value and order code of CP26 only.
-- **Placement angle: not compared yet.** JLCPCB's library footprint of C600583 could not be read on 30 Dec. The angle rule stays; the preview of h14 must show the stripe over pad 1 (+5V).
+- **CPL: CP26 gets half a turn more** (`jlc_angles.HALF_TURN`). JLCPCB's library footprint of C600583 has + on the other side than that of C696794. By geometry; the preview of h14 must show the stripe over pad 1 (+5V).
 
 What the 0.5 Ohm did, by simulation ([STARTUP.md](STARTUP.md), `startup_sim.py`; nothing is measured):
 
