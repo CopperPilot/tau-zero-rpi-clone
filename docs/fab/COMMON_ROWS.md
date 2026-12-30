@@ -342,7 +342,7 @@ No check holds the width, so nothing fails without this row. It records why we a
 | Land | 0.40 | 0.50 |
 | Body, 0.63 x 0.33 mm at most (Murata JELF243C-0021H-01 p5) | 0.635 | 0.735 |
 
-**The reviewer, 30 Dec: not to be applied on this evidence.** The source below does not support it, because the same page also counts copper, and the land of CW29 is 0.40 mm from the edge. First D is asked whether CW29 can move inwards. Otherwise the coordinator decides on JLCPCB's terms. **It has moved: on `h14` the land has 0.50 mm, just the 0.5 mm of that page. So the draft is offered again, as row 48 in [WAIVERS.md](../WAIVERS.md), not in force.**
+**The reviewer, 30 Dec: not to be applied on this evidence.** The source below does not support it, because the same page also counts copper, and the land of CW29 is 0.40 mm from the edge. First D is asked whether CW29 can move inwards. Otherwise the coordinator decides on JLCPCB's terms. **It has moved: on `h14` the land has 0.50 mm, just the 0.5 mm of that page. The draft is withdrawn all the same: a published limit of JLCPCB is no matter for WAIVERS.md (coordinator, 30 Dec). What JLCPCB's texts mean for a board with rails is being settled.**
 
 | # | Limit | Old | New | Source | Measured | Risk |
 |---|---|---|---|---|---|---|
