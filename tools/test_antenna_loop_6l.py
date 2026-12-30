@@ -16,19 +16,37 @@ else:
 FEED = "/Wi-Fi BT AP6212/ANT_FEED"
 
 
+def cut(text, kind, uuid):
+    text, n = re.subn(r"\n\t\(" + kind + r"\b(?:(?!\n\t\)).)*?\(uuid \"" + uuid + r"\"\)(?:(?!\n\t\)).)*?\n\t\)", "", text, flags=re.S)
+    assert n == 1, (kind, uuid)
+    return text
+
+
+def own_loop(board):
+    """Copper of the board itself at the place of the loop, as (kind, uuid): GND along the strip and the slit, its vias at the far end, the wide tracks of the patch."""
+    for t in board.tracks:
+        (x, y), (u, v) = t.a, t.b
+        if t.layer == "F.Cu" and max(y, v) < 91.8 and (
+                t.net == "GND" and max(y, v) < 90.8 and max(x, u) > 146.3 or t.net == FEED and t.w > .2 and min(x, u) > 145.5 and max(x, u) < 147):
+            yield "segment", t.uuid
+    for v in board.vias:
+        if v.net == "GND" and 149.5 < v.x < 152.5 and v.y < 92.5:
+            yield "via", v.uuid
+
+
 def draw(source, target, *, strip=.4, start=146.7, end=151.4, vias=((151.3, 90.5), (151.3, 91.0)), joined=False, patch=(91.15, 91.35, 91.55), extra=()):
-    """A copy of a board whose antenna stands as on D (centre 146.45, 90.85, on the front), with the drawn copper.
+    """A copy of a board whose antenna stands as on D (centre 146.45, 90.85, on the front), with the drawn copper
+    in place of its own loop, if it has one.
 
     Fills are not redone and other nets are not moved: on the committed board the strip crosses the via of TYPEC2_CC2 at (150.92, 90.52).
     """
     for ext in (".kicad_pro", ".kicad_dru"):
         shutil.copyfile(source.with_suffix(ext), target.with_suffix(ext))
-    text, board = source.read_text(), routing.load(source)
-    for t in board.tracks:
-        if t.net == "GND" and t.layer == "F.Cu" and not joined and min(t.a[0], t.b[0]) > 146.2 and max(t.a[0], t.b[0]) < 147 and t.a[1] < 90.8:
-            text, n = re.subn(r"\n\t\(segment(?:(?!\n\t\)).)*?\(uuid \"" + t.uuid + r"\"\)\n\t\)", "", text, flags=re.S)
-            assert n == 1
+    text = source.read_text()
+    for kind, uuid in own_loop(routing.load(source)):               # otherwise the board's own loop hides a planted fault
+        text = cut(text, kind, uuid)
     items = [("GND", (start, 90.5), (end, 90.5), strip)] if strip else []
+    items += [("GND", (146.2, 90.5), (start, 90.5), .3)] if joined else []
     items += [("GND", vias[0], v, .3) for v in vias[1:]] if strip else []
     items += [(FEED, (145.6, y), (146.85, y), .3) for y in patch] + list(extra)
     new = "".join(f'\t(segment (start {a[0]} {a[1]}) (end {b[0]} {b[1]}) (width {w}) (layer "F.Cu") (net "{net}") (uuid "00000000-0000-4000-8000-{k:012d}"))\n'
