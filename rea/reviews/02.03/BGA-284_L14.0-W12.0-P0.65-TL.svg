@@ -884,7 +884,7 @@
 <text x="680" y="304">Pad A1: ours 0.256 x 0.256, theirs 0.280 x 0.280</text>
 <text x="680" y="323" font-weight="bold">largest edge difference 0.012; centres within 0.000 mm</text>
 <text x="680" y="342">Mask opening past the land: +0.000</text>
-<text x="680" y="361">Paste, share of the land: 100 % (284 pads)</text>
+<text x="680" y="361">Paste, share of the land: 137 % (284 pads)</text>
 <text x="680" y="380">Maker&#x27;s tolerance: ball 0.30 to 0.40, body +/-0.10</text>
 <text x="680" y="399">Stack: land is 73 % of the ball, 51 to 102 % over all</text>
 <text x="680" y="415">tolerances</text>

@@ -113,17 +113,17 @@
 <text x="680" y="256">Pad 1: ours 0.665 x 0.200, theirs 0.850 x 0.200</text>
 <text x="680" y="275" font-weight="bold">largest edge difference 0.133; centres within 0.040 mm</text>
 <text x="680" y="294">Mask opening past the land: +0.000</text>
-<text x="680" y="313">Paste, share of the land: 100 % (21 pads)</text>
-<text x="680" y="332">Maker&#x27;s tolerance: b 0.15 to 0.25, L 0.35 to 0.45, D2</text>
-<text x="680" y="348">1.55 to 1.75, body +/-0.10</text>
-<text x="680" y="367">Stack, all tolerances added / as IPC adds them: toe</text>
-<text x="680" y="383">+0.122 / +0.179, heel -0.147 / -0.050, side -0.095 /</text>
-<text x="680" y="399">-0.048</text>
-<text x="680" y="418">Stack against IPC: BELOW IPC least: toe +0.179 (pad</text>
-<text x="680" y="434">1), least +0.20; heel -0.050 (pad 1), least +0.00;</text>
-<text x="680" y="450">side -0.048 (pad 1), least -0.04</text>
-<text x="680" y="469">Note: Toe 0.24 instead of 0.375 past the terminal.</text>
-<text x="680" y="485">Enough for a fillet. Paste covers the whole exposed</text>
-<text x="680" y="501">pad</text>
+<text x="680" y="313">Paste, share of the land: 64 % (pad 21), 100 % (20</text>
+<text x="680" y="329">pads)</text>
+<text x="680" y="348">Maker&#x27;s tolerance: b 0.15 to 0.25, L 0.35 to 0.45, D2</text>
+<text x="680" y="364">1.55 to 1.75, body +/-0.10</text>
+<text x="680" y="383">Stack, all tolerances added / as IPC adds them: toe</text>
+<text x="680" y="399">+0.122 / +0.179, heel -0.147 / -0.050, side -0.095 /</text>
+<text x="680" y="415">-0.048</text>
+<text x="680" y="434">Stack against IPC: BELOW IPC least: toe +0.179 (pad</text>
+<text x="680" y="450">1), least +0.20; heel -0.050 (pad 1), least +0.00;</text>
+<text x="680" y="466">side -0.048 (pad 1), least -0.04</text>
+<text x="680" y="485">Note: Toe 0.24 instead of 0.375 past the terminal.</text>
+<text x="680" y="501">Enough for a fillet</text>
 <text x="680" y="520" font-weight="bold">Result: accepted, see note</text>
 </svg>
