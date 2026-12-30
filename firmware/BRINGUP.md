@@ -607,7 +607,7 @@ TABLES section 2a, row "DDR3L start". TABLES section 8 row 24. The owner accepts
   2. What the controller was told. At the U-Boot prompt `md.l 0x47fb0d0 1`. Bits 0 to 11 are the wait with CKE low after RESET, bits 16 to 25 the wait after CKE, both in units of 1024 clocks. CKE and the clock themselves cannot be probed.
   3. Memory test as in 11.14.
 - **Pass 1:** the rise takes at most **200 ms** in 10 of 10, and RD6.1 stays low for at least **200 us** after 1.283 V.
-- **Pass 2:** the word is **000200eb**: 0x0eb = 235 units, 0.5 ms counted in DRAM clocks (480 MHz) or 1.0 ms counted in half of them. Which of the two applies is not published, and both meet 0.5 ms. U-Boot patch `0003-sunxi-h616-ddr3-cke-wait.patch` writes it. **Until it is merged the patch is only on branch `fab/ca-dri` (505590d).** An image without it leaves a value that nobody publishes: use the image with the patch.
+- **Pass 2:** the word is **000200eb**: 0x0eb = 235 units, 0.5 ms counted in DRAM clocks (480 MHz) or 1.0 ms counted in half of them. Which of the two applies is not published, and both meet 0.5 ms. U-Boot patch `0003-sunxi-h616-ddr3-cke-wait.patch` writes it. An image without it leaves a value that nobody publishes: use the image with the patch.
 - **Pass 3:** the memory test has **0 errors**.
 - **Rise over 200 ms, memory test with 0 errors:** the step is not passed, but this board may be used.
   1. Write down all ten times and keep the captures.
