@@ -16,7 +16,7 @@
 | 6. Radio, HDMI, USB | 6 to 8 | - |
 | 7. PMIC temperature at a lower load, before any step with all loads (the memory test of 5 too) | 0.3 | case of U2 at most 32 K over the air, else heatsink and fan |
 | 8. Power limits, GPU stays off | 9 | - |
-| 9. Measurements | 11.1, 11.3 to 11.30 | each row below |
+| 9. Measurements | 11.1, 11.3 to 11.31 | each row below |
 
 ## Stop at the first power-up
 
@@ -70,6 +70,7 @@
 | 11.28 Header beside the radio | 1 | yes | yes |
 | 11.29 SD card clock at the card | 1 | yes | yes |
 | 11.30 Input voltage when a live cable is plugged in | 1 | yes | yes |
+| 11.31 Load step of AVCC | 1 | yes | yes |
 
 ## Missing in BRINGUP.md
 

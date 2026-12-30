@@ -508,6 +508,8 @@ The change of planes itself costs 0.07 ns. All figures are for R33 = 33 ohm and 
 
 ## DP40 and UW1: B24 is a question for the owner, B25 is refused, 30 Dec 2026
 
+**Answer of the owner, 30 Dec, second set, point B (Q8):** the 0.14 mm are accepted, not proven, and checked on every board (R9.29). Condition of the order: JLCPCB confirms that it holds the header away from the module while soldering; the owner asks, text in checklist R9.01. B24 does not become a waiver and the gate stays red.
+
 **B25 (shorter lands on UW1) is refused by the coordinator: no support.** AMPAK's p13 draws the terminals wider at the body edge, which looks like castellation, and for that IPC-7351 table 3-9 wants more land, not less. UW1 keeps AMPAK's full lands. The branch fab/uw1-h14 is parked and not to be merged.
 
 **The gap.** On `h12b` it is 0.14 mm as drawn. The pipeline's own design allowance is 0.2 mm, without a publisher; JLCPCB's article asks for 0.3 mm. UW1 cannot move (coordinator, 30 Dec), so it stays 0.14 mm on `h13` and `h14`.
@@ -535,7 +537,7 @@ The header also has play in its holes, calculated and not measured. The pins are
 - **Not in these figures:** the placement error of UW1. JLCPCB commits to none; its blog articles name 0.025 to 0.03 mm for placement machines in general, not for its own work. With 0.03 mm the 0.02 mm of the smallest hole are gone, and at the worst corner the header then does not go in without force. Errors between single holes and pins use up part of the play too.
 - **Risk:** at the extreme the header has to be eased or does not sit flat. No electrical fault: both bodies insulate.
 - **Condition, the "Assembly remark" of the order** (expected as a field of its own beside the PCB remark. Not seen yet: JLCPCB shows the assembly options only after an upload. Its length limit is open, the text has 127 characters): "DP40 (40-pin header): fit after reflow, by hand. Seat it flat and hold it towards the nearest board edge, away from module UW1." The direction is checked on `h12b`: UW1 ends at y 113.85, the header body lies from 113.99 to 118.99, the board edge is at 120.0. It is a request, not a promise of JLCPCB. The question of R8.06 stays recommended with the order.
-- **What a decision changes in the gate:** `board.critical` fails for the bodies as drawn (0.14 of 0.2 mm), and `answers.py` reads no row for that yet. It is added if the owner accepts.
+- **What a decision changes in the gate:** `board.critical` fails for the bodies as drawn (0.14 of 0.2 mm), and `answers.py` reads no row for that yet. The owner accepted on 30 Dec and wants no check loosened, so none is added: the finding stays red.
 - JLCPCB stocks no narrower header.
 
 ## USB-C sockets and the board edge: stays, decided by the coordinator on 30 Dec 2026
@@ -605,7 +607,7 @@ For comparison only, no support: the other 3.3 V balls of this board, which has 
 
 ## RESET of the SoC while VCC_DRAM waits at the default of the PMIC: DRAFT B26, REFUSED by the coordinator, 30 Dec 2026
 
-**Refused:** the rule asks for a board that was measured, and this is an inference. It becomes a question to the owner. The facts below are the reason why it is likely harmless. Step for the first board: BRINGUP.md 11.26.
+**Refused:** the rule asks for a board that was measured, and this is an inference. The owner answered on 30 Dec, second set, point A (Q7): accepted, not proven, R9.27. B26 stays refused as a waiver and the gate stays red. The facts below are the reason why it is likely harmless. Step for the first board: BRINGUP.md 11.26.
 
 Step `reset-dram` of `rea/critical.json`. The owner moved "DDR3L start" to R9 on 30 Dec; his words name supply, RESET, CKE and clock of the memory, **not this step**.
 
@@ -622,7 +624,7 @@ Step `reset-dram` of `rea/critical.json`. The owner moved "DDR3L start" to R9 on
 
 ## DRAM at 480 MHz: DRAFT B27, OPEN, 30 Dec 2026, not applied
 
-**Not proven, and the waiver rule does not cover it. The coordinator keeps the normal limit and accepts no waiver (30 Dec); the question goes to the owner, wording below.** The rule asks for a working H616 board measured on the same parameter. The reference board was never memory-tested in public, so nobody knows its margin. The calculation below supports the row, it does not close it.
+**Not proven, and the waiver rule does not cover it. The coordinator keeps the normal limit and accepts no waiver (30 Dec); the question went to the owner, wording below.** **His answer, 30 Dec, second set, point D (Q12):** accepted, not proven, if the calculated time left is still over 0 on the release board at the settings and assumed values fixed in [TABLES.md](electrical/TABLES.md) section 9. The proof is R9.33. Draft row 30 is not part of it. The rule asks for a working H616 board measured on the same parameter. The reference board was never memory-tested in public, so nobody knows its margin. The calculation below supports the row, it does not close it.
 
 | # | Limit | Old | New | Source supporting the new value | Ours, `h12` (MD5 c6dbb561), **to be replaced on the release board** | Risk at bring-up |
 |---|---|---|---|---|---|---|

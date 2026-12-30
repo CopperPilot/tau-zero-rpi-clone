@@ -37,6 +37,13 @@ current or voltage limit of the protection gate changes.
 
 The earlier "~61 ohm DDR impedance accepted" note is **not** a waiver under this rule until its source and measurement are listed here.
 
+**Owner decisions of 30 Dec, second set ([BRIEF.md](BRIEF.md)): no row here, because no limit changes.** The points below are accepted by the owner, not proven. The checks keep their limits and stay red where they are red ([list](rescope/CHECKLIST.md#red-accepted-by-the-owner)).
+
+- Point A: Q1 to Q7, Q11 and Q14. Q7 is draft B26 of [COMMON_ROWS.md](fab/COMMON_ROWS.md), which stays refused as a waiver.
+- Point B, Q8: 0.14 mm between DP40 and UW1, against 0.2 mm in the pipeline. This is draft B24, and it does not become a row. JLCPCB's confirmation is a condition of the order (checklist R9.01).
+- Point C: Q9a and Q9b, permanent known limits in README.
+- Point D, Q12: memory timing, draft B27. It does not become a row either. **Draft row 30 (GND vias at the DDR layer changes) is not accepted**, and the other DDR drafts are not touched by this decision.
+
 ## Loads left on +5V (waiver 10)
 Everything else on the net is a capacitor.
 
