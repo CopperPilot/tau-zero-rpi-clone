@@ -487,9 +487,9 @@ Measured on `h10`, the same for both sockets:
 
 Not applied. The limits stay as they are for every other capacitor.
 
-| | Row | Now | Draft | h10 |
+| | Row | Now | Draft | h10 and h12b |
 |---|---|---|---|---|
-| DRAFT B16 | C12, +3V3: no via at its supply pad (0.7 mm asked by G board.decoupling). Held instead: highest impedance of U1.D7 from 1 to 20 MHz, mOhm (`vcc_pg.peak_mohm`) | no such limit | `5208` | 2149 at 8.0 MHz |
+| DRAFT B16 | C12, +3V3: no via at its supply pad (0.7 mm asked by G board.decoupling). Held instead: highest impedance of U1.D7 from 1 to 20 MHz, mOhm (`vcc_pg.peak_mohm`) | no such limit | `5208` | `h10` 2149 at 8.0 MHz, `h12b` 2143 |
 
 - **How it works once accepted:** `answers.py` calculates the impedance anew from the board and answers the finding on C12 alone. It does not when the peak is over the value, or when C12 is gone, too small, on another net or over 3 mm from the ball.
 - **C43 needs no row any more (B16b is withdrawn).** Since h10 it stands at L2.2 as the output capacitor that Silergy asks for U3; `converter_caps.py` holds it there. `control_paths.py` asked for a local route of 10 mm from C43 to D7. It asks for C12 to D7 now, at most 3 mm: that is the 100 nF of the guide at this pin.
