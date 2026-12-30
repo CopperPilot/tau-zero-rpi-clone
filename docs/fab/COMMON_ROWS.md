@@ -306,7 +306,7 @@ So the body is under 1.0 mm too, and the finding stands without this row:
 
 | # | Limit | Old | New | Source | Measured | Risk |
 |---|---|---|---|---|---|---|
-| B22 | Layer changes of the SD card clock, U1.K1 over RS4 to TF1.5 (`tools/test_sd_protection_6l.py`) | 2, our own | at most 3 | NVIDIA Jetson AGX Orin Design Guide DG-10653-001 v1.6, June 2023, p. 93, table 11-3, SD card and SDIO, up to SDR104: "Max Via Count PTH 4", and a GND via within 3.8 mm of each signal via | `h12b`: 3, GND vias at 1.50, 1.56 and 2.91 mm. `h13`: still to be measured | More reflections and noise on the clock. If the card shows errors on the first board, a slower clock (`max-frequency` of mmc0) is the first remedy |
+| B22 | Layer changes of the SD card clock, U1.K1 over RS4 to TF1.5 (`tools/test_sd_protection_6l.py`) | 2, our own | at most 3 | NVIDIA Jetson AGX Orin Design Guide DG-10653-001 v1.6, June 2023, p. 93, table 11-3, SD card and SDIO, up to SDR104: "Max Via Count PTH 4", and a GND via within 3.8 mm of each signal via | `h12b`: 3, GND vias at 1.50, 1.56 and 2.91 mm. The reference board has 2. Beside the clock, CMD and D0 have 4 each. `h13`: still to be measured | More reflections and noise on the clock. If the card shows errors on the first board, a slower clock (`max-frequency` of mmc0) is the first remedy |
 
 - **Speed:** our card port runs at 3.3 V and at most 50 MHz, held by `firmware/tests/check_built_limits.py`. NVIDIA's 4 also covers 208 MHz.
 - **It is another SoC,** and NVIDIA counts its carrier board only, not the module. Our 3 are the whole way.
@@ -323,7 +323,56 @@ Layer changes from the SoC to the socket:
 | D2 | 2 | 2 |
 | D3 | 3 | 2 |
 
-**The reference does not support 3.** Its lines are 14 to 20 mm long, ours 35 to 45. No test counts CMD and the data lines; with 4 they are at NVIDIA's limit.
+**The reference does not support 3.** Its lines are 14 to 20 mm long, ours 35 to 45. CMD and D0 have 4, as many as NVIDIA allows. `tools/test_sd_protection_6l.py` counts all six lines now, CMD and data with that limit of 4.
+
+## WL_SDIO_CLK over supply planes: DRAFT B23, 30 Dec 2026, not applied
+
+**Calculation only. The overshoot is not provable: two of the calculated cases are over the limit.** `h13` keeps the line over the supplies, there is no other path.
+
+On `h12b` the clock runs 12.83 mm on B.Cu from R33 to UW1.17. Under it, on In4, lie VDD_SYS (3.20 mm), VDD_CPU (3.66) and +3V3 (5.27); 0.70 mm have no copper under them. The return current has to pass from one supply to the next through capacitors.
+
+| # | Limit | Old | New | Source | Measured | Risk |
+|---|---|---|---|---|---|---|
+| B23 | Longest piece of WL_SDIO_CLK that is not over GND (`tools/test_reference.py`, this net alone) | 0.5 mm | supply planes allowed for this line | NVIDIA DG-10653-001 v1.6 p. 93 and Toradex Layout Design Guide p. 39, table 15, both for SDIO: reference plane "GND or PWR", with a 10 nF capacitor between supply and GND, Toradex at both ends. **`h12b` does not meet that at every change, see below** | Calculated (a85, `h12b`), below | The radio's clock input can see more than its maximum rating; errors on Wi-Fi; the clock also disturbs the three supplies |
+
+**Calculated at UW1.17, 50 MHz**, against CYW43438 002-14796 (table 21: overshoot at most VDDIO + 0.5 V, undershoot 0.5 V, for at most 25 % of the period; p. 82: timing). The H616's driver and edge are not published, so they are assumed:
+
+| Overshoot, V, 0.5 allowed | As calculated | With twice the return impedance |
+|---|---|---|
+| Driver 35 ohm | 0.04 | 0.21 |
+| Driver 25 ohm | 0.21 | 0.47 |
+| Driver 15 ohm, edge 0.3 ns | **0.54** | **0.81** |
+
+| Timing, ns | Calculated | Limit | |
+|---|---|---|---|
+| Set-up | 8.1 | 6 | inside |
+| Hold | 2.8 to 3.5 | 2 | inside, with a typical delay of the H616 only |
+| Clock low | 6.8 to 7.8 | 7 | **the worst case misses by 0.2** |
+| Reading | 16.6 | 20 | inside |
+
+The change of planes itself costs 0.07 ns. It is the overshoot that depends on it.
+
+**Capacitors to GND at the ends and at the changes of the plane, `h12b`, straight distances:**
+
+| Place | Supply | Nearest | Next |
+|---|---|---|---|
+| Start, R33 (136.8, 108.7) | VDD_SYS | CS6 10 uF, 1.4 mm | CP5 10 uF, 2.4 mm |
+| VDD_SYS to VDD_CPU, x 133.9 | VDD_SYS | CS6, 3.8 mm | CP5, 5.4 mm |
+| | **VDD_CPU** | **CS4 10 uF, 8.9 mm** | CS5 100 nF, 9.3 mm |
+| VDD_CPU to +3V3, x 130.0 | **VDD_CPU** | **C53 22 uF, 10.5 mm** | CS4, 12.6 mm |
+| | +3V3 | C11 10 uF, 4.0 mm | C16 10 uF, 4.0 mm |
+| End, UW1.17 (124.5, 107.6) | +3V3 | C11, 4.3 mm | C17 10 uF, 4.8 mm |
+
+- **VDD_CPU has no capacitor near either change.** The guides give no distance, but 9 to 10 mm is as long as the run itself. Both ends have one.
+- None of them is 10 nF; they are 100 nF to 22 uF. The distances are to be measured again on `h13`.
+
+**Against it:** the H616 guide asks for an unbroken plane for the card (2.9), and Rockchip's RK3566 guide V1.1 for "a complete ground plane" under SDIO. The reference board has no SDIO radio.
+
+**First board, BRINGUP.md 11.16, part 3** measures this line under traffic, with an active probe on UW1.17. It has limits for levels, edges, set-up and hold. It still needs: at most VDDIO + 0.5 V and at least -0.5 V, and clock low and high at least 7 ns each.
+
+**Remedies without a new board, in the device tree:**
+1. `drive-strength` of `mmc1_pins`, 30 in `sun50i-h616.dtsi`, to 20 or 10: less overshoot, slower edges. The radio allows 3 ns.
+2. `max-frequency = <25000000>` in `&mmc1`: twice the time for every limit, half the speed of the bus. **It does not lower the overshoot.**
 
 ## USB-C sockets and the board edge: stays, decided by the coordinator on 30 Dec 2026
 
