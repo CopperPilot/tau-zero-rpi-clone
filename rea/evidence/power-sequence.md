@@ -1,0 +1,92 @@
+# Power sequence: start order, reset and faults
+
+**DRAFT, NOT SIGNED.** Author: the author of the electrical tables. Lines marked **h13** are filled on the final commit; that is now the board h14.
+
+Read from branch `fab/evidence` 71a6249, which is **still being checked** by a second reader. Sources and pages: [TABLES.md](../../docs/fab/electrical/TABLES.md) section 2a, [STARTUP.md](../../docs/fab/electrical/STARTUP.md).
+
+**In short: the start order cannot be proven before the first board.** X-Powers does not publish the order, the steps and the default voltages of our AXP313A. Of the 24 required steps in `rea/critical.json` 7 have a calculated bound, 12 were moved to the first board (R9) by the owner, and 5 are open. The gate stays red for 17.
+
+## The chain
+
+1. +5V rises behind U6 in 5 to 26 ms (calculated).
+2. U2 starts by itself, **expected, not published for our lot**. Else a touch of TP13.
+3. U2 brings up its rails in steps of 2 to 32 ms, order unknown. +3V3 follows VCC_IO through U3, +1V8_AVCC follows +1V8 through U10 by about 1.2 ms.
+4. U2 releases PWROK 8 or 32 ms after the last rail. RS7 and CS3 add about 1.2 ms. U1 leaves reset.
+5. The boot ROM reads the straps and FEL, then loads from the SD card, the flash or USB.
+6. The loader raises +1V35 from its default, expected about 0.9 V, to 1.36 V and starts the memory.
+7. `boot.cmd` holds the radio off for 3 s, then Linux switches it on.
+
+## The 24 steps
+
+| Steps | State | Basis or bench step |
+|---|---|---|
+| sdio-io, vbat-wl, vbat-bt, vddio-wl, vddio-bt, lpo-before-wl, lpo-before-bt | **Bound, check pending** | The 3 s in `boot.cmd` and 1 s in the device tree. **Only when our own `boot.cmd` starts the board**: not with another system image, nor with a kernel started over FEL |
+| io-pll, dram-stable, reset-sys, reset-cpu, reset-pll, reset-io | **Moved to R9** by the owner, 28 and 29 Dec | BRINGUP.md 11.2 and 11.10 |
+| ddr3-ramp, ddr3-reset-low, ddr3-cke-low, ddr3-cke-active, ddr3-clock, ddr3-txpr | **Moved to R9** by the owner, 30 Dec, as "DDR3L start". That this covers all six is our reading of section 2a | BRINGUP.md 11.24. The rise is calculated at 120 to 210 ms against 200 ms. CKE and clock cannot be probed: the memory test tells |
+| reset-dram | **Open.** Draft row B26 was refused by the coordinator. Question to the owner | BRINGUP.md 11.26. +1V35 is still at its default when U1 leaves reset; Allwinner asks for its final value 8 ms before |
+| ramp-vbat, ramp-io | **Open.** Question to the owner | BRINGUP.md 11.20. At least 0.040 ms wanted; the sheet of U3 has 1.2 ms, typical only |
+| oscillator | **Open**, nothing to decide | 4 ms after reset, made inside U1. The guide says "controlled internally" and promises no time |
+| radio-restart | **Open**, nothing to decide | 10 ms with both enables low. Our firmware does it at a cold start, not at every restart of the radio |
+
+## What the owner moved to R9
+
+For the points marked * the owner wrote that a bad result could cost one board.
+
+| Day | Point | Bench step |
+|---|---|---|
+| 28 Dec | Factory voltages and start order of U2 * | 11.2 |
+| 28 Dec | Delay of RESET, order of AVCC | 11.10 |
+| 29 Dec | VCC_IO together with VCC_PLL * | 11.2 |
+| 29 Dec | Efficiency of U2 and U3 at full load * | 11.11 |
+| 29 Dec | Restart of U2 after an undervoltage * | 11.13 |
+| 29 Dec | Automatic start at plug-in; TP13 accepted as a stopgap | 11.18 |
+| 30 Dec | AVCC off while U2 is off * | 11.19 |
+| 30 Dec | DDR3L start * | 11.24 |
+
+Moved means: measured on the first board, not proven. It is no waiver, and the gate stays red.
+
+## Reset and straps (04.02)
+
+| Case | What happens | Basis |
+|---|---|---|
+| Default boot | PC3, PC4, PC6 up, PC5 down: 1101, SPI NOR. The SD card comes first when it holds an image | Guide p8, H616 user manual p126 |
+| Recovery | SW2 or TP1 pulls FEL (U1.B17) low at reset; or no card and an empty flash. USB0 then loads the board | Data sheet p29, RS9 10k up |
+| Warm reset, SW1 | U1 resets, the rails stay: U2 restarts only if REG1AH bit 4 is set, default 0 | AXP313A p22 |
+| SW1 held while plugging in | U2 watches PWROK as it starts. **Do not do it** | AXP313A p22 |
+| Brownout | U2 switches off on an undervoltage. How it starts again is not published | BRINGUP.md 11.13 |
+
+Levels: RESET is pulled to +1V8, its own supply. CS3 is 100 nF, as on two reference boards. It may not simply be made larger, because U2 watches the line.
+
+## Faults (03.05)
+
+`tools/rescope/startup_sim.py`, run again on 30 Dec 2026: same figures as in STARTUP.md. No maker's model was used, and the copper is that of a draft layout.
+
+| Case | Result |
+|---|---|
+| Start, 48 corners of the assumed numbers | +5V never under 4.51 V once it is up; 3.94 V is needed |
+| Planned full load, worst plug and limit | 4.665 V, U6 at 2.25 of 2.299 A: **0.05 A left** |
+| Every rail at its own maximum | U6 limits, the board restarts. Not expected |
+| Short on J1, board idle | Board goes on |
+| **Short on J1, board busy** | **The board resets.** A write to the SD card may be lost. Accepted, 28 Dec |
+| Short on +3V3 | U3 stays off until the plug is pulled. SW1 does not help |
+| Plug pulled at full load | 0.04 ms until +5V is under 3.47 V: no time to save anything |
+| Current from a display into the switched-off board | Not covered: about 38 uA is enough to lift AVCC. BRINGUP.md 11.19 |
+
+## Rehearsal on h12b (not the board to be ordered)
+
+`control_paths.py`, board MD5 1b384b66: no failure. RESET: 80.1 mm of track in all, limit 95; U1.A16 to CS3 5.5 of 8.0 mm, to RS7 7.0 of 11.1 mm, clamp ED16 0.47 mm from SW1. FEL: 62.4 of 95 mm.
+
+## To fill in
+
+- **h13** Commit, MD5 and SHA-256 of the board: ____________
+- **h13** `python tools/make_critical.py --check` and the count of open steps in board.critical: ____________
+- **h13** `control_paths.py`, RESET and FEL: ____________
+- **h13** Resistance from plug to loads, and `startup_sim.py` with it: ____________
+- **h13** Outcome of the review of the seven bounds: ____________
+- **h13** Answer of the owner on ramp-vbat, ramp-io and reset-dram: ____________
+
+## What this does not show
+
+- Any measurement. The first power-up can cost the board; BRINGUP.md 11.2 comes first, on one board only.
+- Ringing, stability of the converters, or anything inside U1.
+- Backfeed through USB, J1 or the header into the board while it is off. Only the current from a display is calculated.
