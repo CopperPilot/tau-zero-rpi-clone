@@ -121,6 +121,9 @@ BODIES = {
                      source="AMPAK AP6212 v2.3 p13, 12 x 12 +/-0.1 mm. QFN spacing row as in parts.py"),
     "C22624": dict(size_mm=[1.8, 1.4], spacing_class="SOT", source="CJ B5819WS Rev E p3, maximum body, as in parts.py"),
     "C2836598": dict(size_mm=[1.6, 1.6], spacing_class="QFN", source="TI TUSB320LI RWB0012A, as in parts.py"),
+    "C50311081": dict(size_mm=[1.0, .5], max_size_mm=[1.1, .6], spacing_class="0402", source="Abracon AANI-CH-0070, revised 10-23-26, p3, 1.00 x 0.50 +/-0.10 mm, height 0.40 +/-0.05 mm"),
+    "C541189": dict(size_mm=[.6, .3], max_size_mm=[.63, .33], spacing_class="0201", source="Yageo NP0 V.21 table 1, 0201: 0.6 x 0.3 +/-0.03 mm, 0.3 mm high"),
+    "C1329438": dict(size_mm=[.6, .3], max_size_mm=[.63, .33], spacing_class="0201", source="Murata JELF243C-0021H-01 p5, 0.6 x 0.3 +/-0.03 mm, 0.4 mm high"),
     "C117562": dict(size_mm=[1.25, 1.7], spacing_class="SOT", source="Semtech RClamp0502A p7, E1 and D, maximum body, as in parts.py"),
     "C2443373": dict(size_mm=[1.0, .6], spacing_class="0402", source="Nexperia PESD24VF1BL SOD882, as in parts.py"),
     "C5122469": dict(size_mm=[2.5, 2.0], max_size_mm=[2.7, 2.2], spacing_class="1206",
@@ -131,6 +134,8 @@ BODIES = {
     "C907837": dict(size_mm=[2.6, 1.1], spacing_class="QFN", source="TECH PUBLIC RCLAMP0524P p5, maximum body, as in parts.py"),
     "C315248": dict(size_mm=[1.0, .5], max_size_mm=[1.2, .7], spacing_class="0402",
                     source="Samsung CL05A106MP5NUNC product page, 1.00 +/-0.20 x 0.50 +/-0.20 mm"),
+    "C307331": dict(size_mm=[1.0, .5], max_size_mm=[1.05, .55], spacing_class="0402",
+                    source="Samsung MLCC catalogue, structure and dimensions, 0402 with thickness code 5: 1.00 +/-0.05 x 0.50 +/-0.05 mm"),
     "C86295": dict(size_mm=[1.6, .8], max_size_mm=[1.8, 1.0], spacing_class="0603",
                    source="Samsung MLCC catalogue, structure and dimensions, 0603: 1.60 x 0.80 mm. +/-0.20 mm counted, as for C96446"),
     "C140782": dict(size_mm=[1.6, .8], max_size_mm=[1.8, 1.0], spacing_class="0603", source="Murata GRM188R60J476ME15-01A p2, 1.6 +/-0.2 x 0.8 +/-0.2 mm"),
@@ -185,7 +190,7 @@ def startup():
         "U1.T14": "DDR_CK_P", "UD1.J7": "DDR_CK_P", "U1.P18": "DDR_A0", "UD1.N3": "DDR_A0",
         **dict.fromkeys(["U1.F10", "U1.F11", "U2.16"], SYS), **dict.fromkeys(["U1.H9", "U2.1"], CPU),
         "U2.13": "AP_RESET_N", "RS1.2": "AP_RESET_N",
-        **dict.fromkeys(["U1.A16", "RS1.1", "RS7.2", "CS3.1", "SW1.1"], "Net-(U1C-~{RESET})"),
+        **dict.fromkeys(["U1.A16", "RS1.1", "RS7.2", "CS3.1", "SW1.1", "ED16.1"], "Net-(U1C-~{RESET})"),
         "U1.B11": DXIN, "XS1.1": DXIN,
     }
     ms = 1_000_000

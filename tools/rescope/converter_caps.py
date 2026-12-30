@@ -8,13 +8,14 @@ An inductor that fits neither, and a chip without figures in MAKERS, is an error
 
 Counted is a capacitor to GND whose way through the refilled copper is at most MAX_MM, from land centre to land centre, with a GND via at most
 bulk_place.MAX_VIA_MM from its GND land, joined to it by copper on its own face (1.0 mm, the project's limit at bulk capacitors and clamps; two parts may share one). MAX_MM is our own choice: the makers write "near" or "as close as possible", without a figure. The smallest
-capacitance is the maker's, nominal or effective as his sheet says.
+capacitance is the maker's, nominal or effective as his sheet says. One capacitor near several input pins of a chip must cover the sum of the pins.
 Effective: tolerance and bias, heat 15 %, ageing 5 %. Those are the losses that the makers name (CYW43438 p74 note 2; TPS63802 SLVSEU9D p17 note 2 names
 tolerance and bias only). The bias curves are typical, not guaranteed. The further loss at a small signal is not in it: pdn.py has that, for impedance.
 """
 import argparse
 from collections import namedtuple
 from functools import cache
+from itertools import combinations
 import json
 import math
 from pathlib import Path
@@ -44,7 +45,7 @@ MAKERS = {
     "AXP313A": dict(out=Need(10, "nominal", None, "AXP313A v1.0 p26: at least 10 uF. p28: near the inductor"),
                     inp=Need(4.7, "nominal", None, "AXP313A v1.0 p27 figure 7-1: 4.7 uF at each VIN. p28: near the input pin")),
     "SY8089AAC": dict(out=Need(22, "nominal", None, "SY8089 Rev. 0.9A p7: greater than 22 uF, p1: 2 x 22 uF", True),
-                      inp=Need(10, "nominal", None, "SY8089 Rev. 0.9A p2: at least 10 uF. p8: close to IN and GND")),
+                      inp=Need(22, "nominal", None, "SY8089 Rev. 0.9A p1: 22 uF drawn, p2: at least 10 uF. p8: close to IN and GND")),
     "TPS63802DLAR": dict(out=Need(7, "effective", 5.25, "TPS63802 SLVSEU9D p5 table 8.3, p28: as close as possible"),
                          inp=Need(4, "effective", 5.36, "TPS63802 SLVSEU9D p5 table 8.3, p28: as close as possible")),
     "AP6212": dict(out=Need(2.02, "effective", 1.45, "CYW43438 002-14796 p74 table 35. The sheet of the AP6212 gives no value"),
@@ -163,7 +164,24 @@ def check(board, fills, design, parts):
                     row["uF"] += uF
             if row["uF"] < need.uF - 1e-9 or need.more and row["uF"] <= need.uF + 1e-9:
                 bad.append(line(row))
-    return rows, bad
+    return rows, bad + shared(rows)
+
+
+def shared(rows):
+    """A capacitor near several input pins of one chip serves them together, so it has to cover the sum of what they ask. For any group of pins the
+    capacitors near at least one of them must reach that sum. A pin that already fails alone is not told twice."""
+    bad, chips = [], {}
+    for row in rows:
+        if row["side"] == "in" and row["uF"] >= row["need"].uF - 1e-9:
+            chips.setdefault(row["converter"], []).append(row)
+    for chip, pins in chips.items():
+        for group in (g for n in range(2, len(pins) + 1) for g in combinations(pins, n)):
+            have, asked = {ref: uF for row in group for ref, _, uF in row["near"]}, sum(row["need"].uF for row in group)
+            if sum(have.values()) < asked - 1e-9:
+                bad.append(f"{chip}, inputs {', '.join(row['at'] for row in group)} together: {sum(have.values()):.3g} uF within {MAX_MM:g} mm, at least {asked:.3g} uF asked, "
+                           f"the sum of the pins ({group[0]['need'].source}). {', '.join(f'{ref} {uF:.3g} uF' for ref, uF in have.items())}")
+                break       # the smallest group that falls short says it
+    return bad
 
 
 def line(row):

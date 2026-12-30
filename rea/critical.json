@@ -333,18 +333,18 @@
   ],
   "bodies": {
     "ANT1": {
-      "lcsc": "C17531353",
+      "lcsc": "C50311081",
+      "minimum_gap_mm": 0.2,
       "size_mm": [
-        1,
+        1.0,
         0.5
       ],
       "max_size_mm": [
         1.1,
         0.6
       ],
-      "minimum_gap_mm": 0.2,
-      "source": "Johanson 2450AT07A0100001T Rev 4.1 p2, 0.37 mm maximum height",
-      "spacing_class": "0402"
+      "spacing_class": "0402",
+      "source": "Abracon AANI-CH-0070, revised 10-23-26, p3, 1.00 x 0.50 +/-0.10 mm, height 0.40 +/-0.05 mm"
     },
     "C11": {
       "lcsc": "C15525",
@@ -403,18 +403,18 @@
       "spacing_class": "0402"
     },
     "C40": {
-      "lcsc": "C96446",
+      "lcsc": "C86295",
+      "minimum_gap_mm": 0.2,
       "size_mm": [
         1.6,
         0.8
       ],
       "max_size_mm": [
         1.8,
-        1
+        1.0
       ],
-      "minimum_gap_mm": 0.2,
-      "source": "Samsung CL10A106MA8NRN section B",
-      "spacing_class": "0603"
+      "spacing_class": "0603",
+      "source": "Samsung MLCC catalogue, structure and dimensions, 0603: 1.60 x 0.80 mm. +/-0.20 mm counted, as for C96446"
     },
     "C42": {
       "lcsc": "C85923",
@@ -569,6 +569,34 @@
       ],
       "spacing_class": "0603",
       "source": "Murata GRM188R60J476ME15-01A p2, 1.6 +/-0.2 x 0.8 +/-0.2 mm"
+    },
+    "C58": {
+      "lcsc": "C307331",
+      "minimum_gap_mm": 0.2,
+      "size_mm": [
+        1.0,
+        0.5
+      ],
+      "max_size_mm": [
+        1.05,
+        0.55
+      ],
+      "spacing_class": "0402",
+      "source": "Samsung MLCC catalogue, structure and dimensions, 0402 with thickness code 5: 1.00 +/-0.05 x 0.50 +/-0.05 mm"
+    },
+    "C59": {
+      "lcsc": "C315248",
+      "minimum_gap_mm": 0.2,
+      "size_mm": [
+        1.0,
+        0.5
+      ],
+      "max_size_mm": [
+        1.2,
+        0.7
+      ],
+      "spacing_class": "0402",
+      "source": "Samsung CL05A106MP5NUNC product page, 1.00 +/-0.20 x 0.50 +/-0.20 mm"
     },
     "CC1": {
       "lcsc": "C15525",
@@ -1224,6 +1252,20 @@
       "source": "Murata GRM033C71C104KE14-01A pp.1,25, reflow \u00b10.03 mm row",
       "spacing_class": "0201"
     },
+    "CS21": {
+      "lcsc": "C15525",
+      "size_mm": [
+        1.0,
+        0.5
+      ],
+      "max_size_mm": [
+        1.2,
+        0.7
+      ],
+      "minimum_gap_mm": 0.2,
+      "source": "Samsung CL05A106MQ5NUNC p33, reflow \u00b10.20 mm",
+      "spacing_class": "0402"
+    },
     "CS4": {
       "lcsc": "C15525",
       "size_mm": [
@@ -1401,6 +1443,20 @@
         0.65,
         0.35
       ]
+    },
+    "CW29": {
+      "lcsc": "C1329438",
+      "minimum_gap_mm": 0.2,
+      "size_mm": [
+        0.6,
+        0.3
+      ],
+      "max_size_mm": [
+        0.63,
+        0.33
+      ],
+      "spacing_class": "0201",
+      "source": "Murata JELF243C-0021H-01 p5, 0.6 x 0.3 +/-0.03 mm, 0.4 mm high"
     },
     "D17": {
       "lcsc": "C22624",
@@ -1725,7 +1781,8 @@
       "source": "PNLS252010 dimension table, 2.5 +/-0.3 x 2.0 +/-0.35 mm. 1206 spacing row as for the other inductors"
     },
     "R10": {
-      "lcsc": "C106227",
+      "lcsc": "C541189",
+      "minimum_gap_mm": 0.2,
       "size_mm": [
         0.6,
         0.3
@@ -1734,9 +1791,8 @@
         0.63,
         0.33
       ],
-      "minimum_gap_mm": 0.2,
-      "source": "Yageo RC0201 body table",
-      "spacing_class": "0201"
+      "spacing_class": "0201",
+      "source": "Yageo NP0 V.21 table 1, 0201: 0.6 x 0.3 +/-0.03 mm, 0.3 mm high"
     },
     "R15": {
       "lcsc": "C106224",
@@ -2941,6 +2997,7 @@
       "RS7.2": "Net-(U1C-~{RESET})",
       "CS3.1": "Net-(U1C-~{RESET})",
       "SW1.1": "Net-(U1C-~{RESET})",
+      "ED16.1": "Net-(U1C-~{RESET})",
       "U1.B11": "/Allwinner H616 SoC Core, 24MHz Clock & SPI0 NOR Boot Flash/DXIN",
       "XS1.1": "/Allwinner H616 SoC Core, 24MHz Clock & SPI0 NOR Boot Flash/DXIN"
     },
@@ -4735,10 +4792,10 @@
     }
   },
   "land_patterns": {
-    "Johanson 2450AT07": {
+    "Abracon AANI-CH-0070": {
       "basis": "recommendation",
-      "source": "Johanson 2450AT07A0100001T Rev 4.1 p3, numbered lands 0.25 by 0.30 mm with 0.10 and 0.30 gaps. Local frame at zero rotation.",
-      "sha256": "a674145a8f7ff6bb5fa144655aa2afd716e1a80f1dd172ce9a3c344b40e906ab",
+      "source": "Abracon AANI-CH-0070, revised 10-23-26, p5: lands 0.25 x 0.30 mm with 0.10 and 0.30 mm gaps, the same as Johanson 2450AT07A0100001T before. The 0.10 mm is drawn, the others are dimensioned. Terminals 1 and 4 feed, 2 and 3 GND (p3). Local frame at zero rotation.",
+      "sha256": "f393f5e6b83b4960cfaa47666fbec23172b18c0b9cef56196b3c6062c2d404a0",
       "lands": {
         "1": {
           "at": [
@@ -4783,7 +4840,38 @@
       },
       "bottom_refs": "any",
       "parts": {
-        "ANT1": "C17531353"
+        "ANT1": "C50311081"
+      }
+    },
+    "Yageo CC0201 on the RC0201 land": {
+      "source": "The land is that of the resistor before (Yageo surface mount resistor mounting guide V10, p4 Table 1, 0201 reflow), kept so that the copper stays. The capacitor has the same body, 0.60 x 0.30 +/-0.03 mm (Yageo NP0 V.21 table 1). Its sheet has no land",
+      "sha256": "591634ace247f61e9c6a263ca1ac98d7672fc163f5e87334c3460956f5c68b7b",
+      "basis": "engineering choice",
+      "lands": {
+        "1": {
+          "at": [
+            -0.325,
+            0
+          ],
+          "size": [
+            0.35,
+            0.4
+          ]
+        },
+        "2": {
+          "at": [
+            0.325,
+            0
+          ],
+          "size": [
+            0.35,
+            0.4
+          ]
+        }
+      },
+      "bottom_refs": "any",
+      "parts": {
+        "R10": "C541189"
       }
     },
     "Murata GRM033C71C104KE14": {
@@ -4914,6 +5002,7 @@
         "C16": "C15525",
         "C17": "C15525",
         "C50": "C315248",
+        "C59": "C315248",
         "CC1": "C15525",
         "CC7": "C315248",
         "CD1": "C15525",
@@ -4925,10 +5014,46 @@
         "CP5": "C15525",
         "CP7": "C15525",
         "CP8": "C15525",
+        "CS21": "C15525",
         "CS4": "C15525",
         "CS6": "C15525",
         "CU4": "C315248"
       }
+    },
+    "Samsung CL05 005 on the 10 uF land": {
+      "source": "Land of the 10 uF parts, for a CL05 body of 1.00 \u00b10.05 x 0.50 \u00b10.05 mm. Samsung's reflow table (CL05A106MQ5NUNC p33, 1005 \u00b10.05) asks gap 0.36 to 0.44, length 0.49 to 0.57, width 0.51 to 0.59 mm. Gap 0.425 and length 0.535 are inside, the width of 0.66 is 0.07 mm over it",
+      "sha256": "af768783712071dd7108c21fa94233bb31d22df14c1945bb806f97d5d5dfad73",
+      "basis": "engineering choice",
+      "lands": {
+        "1": {
+          "at": [
+            -0.48,
+            0
+          ],
+          "size": [
+            0.535,
+            0.66
+          ],
+          "shape": "roundrect",
+          "corner_ratio": 0.25
+        },
+        "2": {
+          "at": [
+            0.48,
+            0
+          ],
+          "size": [
+            0.535,
+            0.66
+          ],
+          "shape": "roundrect",
+          "corner_ratio": 0.25
+        }
+      },
+      "parts": {
+        "C58": "C307331"
+      },
+      "bottom_refs": "any"
     },
     "Samsung CL10 020 10u": {
       "basis": "recommendation",
@@ -4962,7 +5087,6 @@
       },
       "bottom_refs": "any",
       "parts": {
-        "C40": "C96446",
         "C44": "C96446",
         "C5": "C96446"
       }
@@ -5217,7 +5341,6 @@
       },
       "bottom_refs": "any",
       "parts": {
-        "R10": "C106227",
         "R15": "C106224",
         "R19": "C106225",
         "R20": "C106225",
@@ -5457,6 +5580,71 @@
       "bottom_refs": "any",
       "parts": {
         "Y3": "C1987384"
+      }
+    },
+    "Murata LQP03HQ on the C_0201 land": {
+      "source": "KiCad C_0201_0603Metric, 0.46 x 0.40 mm lands with 0.18 mm between them, kept so that the copper stays. The Murata sheet JELF243C-0021H-01, 12.1, asks for 0.30 mm between the lands, 0.90 mm over both and 0.25 to 0.30 mm width: ours are 0.18 mm, 1.10 mm and 0.40 mm. JLCPCB's library (EasyEDA package L0201 of C1329438, read 30 Dec 2026) has 0.18 mm, 0.92 mm and 0.32 mm: the same gap as ours, length and width closer to Murata. The paste openings, 0.318 x 0.36 mm, stand 0.37 mm apart. Mask opening 1:1 leaves a web of 0.18 mm, JLCPCB makes 0.10 mm (jlcpcb.com/capabilities/pcb-capabilities, 1 oz, green). Fits 0201 parts of other makers, CW29 is retuned on the first board (R9.10)",
+      "sha256": "7c8565af0e8d602eed9d3b0f1c97516289fd2813eebbcf2869afec8273f2e045",
+      "basis": "engineering choice",
+      "lands": {
+        "1": {
+          "at": [
+            -0.32,
+            0
+          ],
+          "size": [
+            0.46,
+            0.4
+          ],
+          "shape": "roundrect",
+          "corner_ratio": 0.25
+        },
+        "2": {
+          "at": [
+            0.32,
+            0
+          ],
+          "size": [
+            0.46,
+            0.4
+          ],
+          "shape": "roundrect",
+          "corner_ratio": 0.25
+        }
+      },
+      "bottom_refs": "any",
+      "separate_paste": {
+        "1": {
+          "at": [
+            -0.345,
+            0
+          ],
+          "size": [
+            0.318,
+            0.36
+          ],
+          "shape": "roundrect",
+          "corner_ratio": 0.25
+        },
+        "2": {
+          "at": [
+            0.345,
+            0
+          ],
+          "size": [
+            0.318,
+            0.36
+          ],
+          "shape": "roundrect",
+          "corner_ratio": 0.25
+        }
+      },
+      "offset_paste_pins": [
+        "1",
+        "2"
+      ],
+      "parts": {
+        "CW29": "C1329438"
       }
     },
     "Samsung K4B4G1646E": {
@@ -11147,7 +11335,7 @@
     }
   },
   "rf_path": {
-    "source": "Johanson 2450AT07A0100001T Rev 4.1 p3. Window and launches in the ANT1 land pattern frame (front, unrotated, Y down), nominal board window and assigned launch envelopes. 45 degree bend screen and full width projection are engineering choices.",
+    "source": "Window and launches: Johanson 2450AT07A0100001T Rev 4.1 p3, the antenna for which this board was laid out, in the ANT1 land pattern frame (front, unrotated, Y down), nominal board window and assigned launch envelopes. 45 degree bend screen and full width projection are engineering choices. Fitted is Abracon AANI-CH-0070 on the same land. Its sheet p5 asks for 4.6 x 3.5 mm: our 5.0 x 3.0 mm is 0.4 mm wider and 0.5 mm less deep. docs/fab/electrical/TABLES.md section 6 has the comparison.",
     "sha256": "a674145a8f7ff6bb5fa144655aa2afd716e1a80f1dd172ce9a3c344b40e906ab",
     "antenna": "ANT1",
     "window_mm": [
@@ -11189,14 +11377,14 @@
     "launch_mm": {
       "GND": [
         145.5,
-        90.39,
-        146.8,
+        90.3,
+        150.5,
         90.71
       ],
       "/Wi-Fi BT AP6212/ANT_FEED": [
         145.5,
         90.988,
-        146.8,
+        147.0,
         91.93
       ]
     },

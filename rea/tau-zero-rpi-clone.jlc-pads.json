@@ -982,6 +982,7 @@
   "C2905641": {
     "lcsc": "C2905641",
     "refs": [
+      "ED16",
       "ED8"
     ],
     "footprint": "lcsc:DFN-2L_L1.0-W0.6-P0.65-BI",
@@ -997,6 +998,7 @@
       ]
     },
     "bottom_refs": [
+      "ED16",
       "ED8"
     ]
   },

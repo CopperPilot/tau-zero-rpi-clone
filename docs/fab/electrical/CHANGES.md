@@ -298,7 +298,7 @@ RW1 (WL_SDIO_CMD), RW2 to RW5 (D0 to D3), 10k each to +3V3, are gone. The five n
 - `firmware/BRINGUP.md` section 7 says HDMI needs a vendor BSP kernel. Armbian and LibreELEC carry it on current kernels.
 
 ## Stock to watch (JLC)
-U10 C2870458: 216, second source above. L2 C24383011: 856. LP1-LP3 C5122469: 1840. ANT1 C17531353: 43. TMDS ESD C970028: 154, and 5 boards use 40. H616 C5365289: 272. AP6212 C2798300: 698. Apart from C132554, every coded BOM line covers 5 boards.
+U10 C2870458: 216, second source above. L2 C24383011: 856. LP1-LP3 C5122469: 1840. ANT1 C50311081: 43 (30 Dec). TMDS ESD C970028: 154, and 5 boards use 40. H616 C5365289: 272. AP6212 C2798300: 698. Apart from C132554, every coded BOM line covers 5 boards.
 
 ## R56 from 100k to 10k, 29 Dec 2026 (branch fab/r56-10k)
 | Part | Change | LCSC |
@@ -349,3 +349,43 @@ R40 and R41 stay at 45.3k and 10k. Only the calculation changes, no part and no 
 - **Settling:** with the 10 % upper tolerance and 47k in the ladder on the accessory board (our assumption) a key step is within 1/4 LSB in about 0.3 ms, one clock of the ADC is 0.5 ms at the fastest rate.
 - **Place:** on D at (146.03, 103.15), bottom side, found by its layout agent: 3.33 mm from the ball in a straight line, 8.04 mm along the copper. The guide gives no distance and the part works at a few kHz, so `control_paths.py` asks only that it is joined. GND by its own via.
 - **Nothing else changes:** no other part, no other net. The boards need a sync, and fail `control_paths.py` until they have the part.
+
+## Four parts the makers' drawings ask for, 30 Dec 2026 (branch fab/ds-parts)
+| Part | Change | LCSC |
+|---|---|---|
+| CS21 | new, 10 uF 6.3 V X5R 0402, +1V35 to GND at U1.L9 to L13 | C15525, already on the BOM |
+| C58 | new, 100 nF 50 V X7R 0402 CL05B104KB54PNC, TYPEC1_VBUS to GND at U6.5 | **C307331, new line**, JLC basic, stock 24.4 million, 0.0086 USD |
+| C59 | new, 10 uF 10 V X5R 0402, +5V to GND at U6.6 | C315248, already on the BOM |
+| ED16 | new, AZ5825-01F, RESET to GND at SW1 | C2905641, already on the BOM as ED8 |
+
+- **Why:** a fresh comparison of layout `h9` with the makers' drawings. No net and no other part changes.
+- **CS21:** the guide draws 10 uF at VCC-DRAM of the SoC (G p9). The two we had stand at the PMIC and beyond the DRAM.
+- **C58, C59:** TI asks for at least 0.1 uF closest to IN and at least 1 uF close to OUT (SLVSFC9C p60 to p63). C5 is 6.54 mm away and has no legal place nearer. The BOM had no 0402 or 0201 part of 100 nF for more than 16 V, and TI wants twice the input voltage.
+- **ED16:** the guide keeps an ESD part at RESET (G p8). It is on the BOM, stands 5 V on this 1.8 V line and adds 27 pF to 100 nF.
+- **What it costs:** TYPEC1 has 10.1 uF nominal on VBUS, 4.8 uF effective; USB allows 10. +5V rises with 10 uF more behind the ramp of U6: calculated again, STARTUP.md.
+- **Each is held to 3 mm** from its pin, land centre to pin centre (`control_paths.NEAR`). The makers say "close"; 3 mm is our own figure. Nearer is better, above all at U6.
+
+## C40 from 10 to 22 uF, 30 Dec 2026 (branch fab/ds-parts)
+| Part | Change | LCSC |
+|---|---|---|
+| C40 | 10 uF 25 V -> 22 uF 10 V X5R 0603 CL10A226MP8NUNE, same land, +5V to GND at U3.4 | C86295, already on the BOM nine times |
+
+- **Why:** on layout `h10` C44, the second input capacitor of U3, stands 7.4 mm away through the copper. C40 alone now has the 22 uF that Silergy draws (p1); at least 10 uF are asked (p2). C44 stays as bulk of +5V.
+- **What it costs:** 6.3 uF effective at 5.36 V, against 9.4 uF of two near 10 uF parts and 4.7 uF of one. TABLES.md 2b has the ripple.
+- **In the layouts:** value and order code of C40 only.
+
+## ANT1 from Johanson to Abracon, with its matching, 30 Dec 2026 (branch fab/ant1-abracon)
+| Part | Change | LCSC |
+|---|---|---|
+| ANT1 | Johanson 2450AT07A0100001T (C17531353) -> Abracon AANI-CH-0070-T, same land, same pins | C50311081, stock 43 on 30 Dec |
+| R10 | 0 Ohm -> **5.1 pF** +/-0.25 pF C0G, Yageo CC0201CRNPO9BN5R1, same land | C541189, stock 12359 |
+| CW29 | empty -> **2.2 nH** +/-0.1 nH, Murata LQP03HQ2N2B02D, same land | C1329438, stock 46362 |
+
+- **Why:** C17531353 had no stock on 29 and 30 Dec, at JLCPCB and at LCSC.
+- **No pad moves.** In the layouts the values and order codes of the three parts change, and CW29 is fitted. The references stay: R10 is now a capacitor, CW29 a coil. The ground strip, slit and feed patch of h11 (TABLES.md 6b) are needed with either antenna.
+- **CPL: ANT1 gets half a turn more** (`jlc_angles.HALF_TURN`). JLCPCB's footprint has the feed on the other side than that of C17531353. Seen in the assembly preview of layout D on 30 Dec: pin 1 on our pad 1.
+- **Matching:** the two values of the maker (p10), but the coil sits at the antenna, CW29, not at the radio. Calculated at R10.1 before tuning: **4.3 dB at worst, 7.4 dB median, against the 6.0 dB of R9.10** (`antenna_match.py`). This counts only with the strip, slit and feed patch of h11. R9.10 stays open until it is measured and tuned.
+- **Clear ground is 0.5 mm less deep than Abracon asks**, 3.0 mm instead of 3.5 mm, on all six layers. By the loop model that shifts the antenna by at most +1.9 %; at that shift 2.5 dB at worst, 5.7 median.
+- **CW28 stays empty:** a coil there would join the RF pin of the radio to GND for DC, and AMPAK does not say whether that is allowed. R10 blocks DC from CW29 and the antenna.
+- **JLCPCB's BOM check, 30 Dec:** 5 boards of layout D with the three new codes, no shortage.
+- **Better:** the sheet covers 2400 to 2500 MHz, so channel 13 is inside.

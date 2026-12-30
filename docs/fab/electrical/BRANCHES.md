@@ -184,7 +184,7 @@ Places, not lengths of a line. The sources say "close" without a number, so noth
 | Net | Branch | Old | New | Reason | D | M |
 |---|---|---|---|---|---|---|
 | AP_RESET_N | U2.13 to RS1.2 | 7 | stays 7 | RST: the reference has 4.2 | **7.3** | 1.7 |
-| +3V3 | C43.1 to U1.D7 | 10 | stays 10 | guide s2.4: close to the pin, no number | **no track, plane only** | **no track, plane only** |
+| +3V3 | C12.1 to U1.D7 (until 30 Dec C43.1, 10 mm) | 10 | 3 | guide s1.4.1: 100 nF at the pin; 3 mm is the figure of `board.decoupling`. C43 is the output capacitor of U3 now | D `h10`: 0.33 mm in a straight line | not measured |
 | USB3_DM | J1.3 to ED15.1 | 8.5 | stays 8.5 | clamp at the connector, no number | 6.0 | 6.8 |
 | USB3_DP | J1.4 to ED15.2 | 8.5 | stays 8.5 | clamp at the connector, no number | 7.1 | 7.5 |
 | PWRON | ED17.1 to J1.18 | 12 | stays 12 | clamp at the connector, no number | 11.5 | 11.1 |

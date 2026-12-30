@@ -334,7 +334,7 @@ def balls(board, root, ground, mpn, freq=(1e6, 3e6, 1e7, 2e7, 2.5e7, 5e7, 1e8, 2
     return out
 
 
-# VCC_PG, waiver drafts B16a and B16b. C12 has no via of its own and C43 no local route, so its ball D7 is held by this instead.
+# VCC_PG, waiver draft B16. C12 has no via of its own, so its ball D7 is held by this instead.
 # Ripple: H616 guide V1.0 p9, 125 mV peak to peak, 62.5 mV one way. Load: 12 mA on average, SDIO at 3.4 V (COMMON_ROWS.md). Above 20 MHz C12 alone counts
 PG_BALL, PG_CAP, PG_MOHM, PG_HZ, PG_CAP_MM = "U1.D7", "C12", 62.5 / 12e-3, (1e6, 2e7), 3.
 
@@ -385,7 +385,7 @@ def verdict(cfg, r):
     elif "crossover" in cfg and kind == "published" and max(row["droop_mV"][sharp]) <= allowed:
         row["result"] = "PASS on typical curves of the makers"
     elif row["needs_kHz"][board] is None:
-        row["result"] = ("FAIL" if kind == "published" else "NOT PROVABLE") + f", holds {best:.2f} of {amps} A in {board:g} ns even with a regulator of {fast / 1e3:g} kHz"
+        row["result"] = ("FAIL" if kind == "published" else "NOT PROVABLE") + f", holds {best:.3g} of {amps} A in {board:g} ns even with a regulator of {fast / 1e3:g} kHz"
     else:
         row["result"] = f"NOT PROVABLE, holds {amps} A in {board:g} ns if the regulator crosses over at {row['needs_kHz'][board]:g} kHz or more"
     row["result"] += f". In {sharp:g} ns " + (f"it holds {hold[sharp][0]:.2f} A in the worst case, the rest has to come from package and chip" if hold[sharp][0] < amps else "too")

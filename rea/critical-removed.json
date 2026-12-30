@@ -219,6 +219,13 @@
   ]
  },
  {
+  "reason": "C40 is 22 uF now (C86295), on the same land, as CP1, CP6 and CP9: alone it gives U3 the 22 uF that Silergy draws. Body and gap have rows under the new code. The new part has no land drawing here.",
+  "names": [
+   "bodies.C96446.C40.minimum_gap_mm",
+   "land_part.C40"
+  ]
+ },
+ {
   "reason": "Other part codes. L2 is C24383011 and LP1 to LP3 are C5122469, with 42 and 30 mOhm at most in place of 83 and 40. R49 is 100k (C106224). Their gaps, bodies and lands have rows under the new codes, LP1 to LP3 with the land of the Cybermax sheet.",
   "names": [
    "assembly_body.C412888",
@@ -283,6 +290,14 @@
   "reason": "Pin 5 of ED11 is open since 29 Dec 2026 and no longer on +5V, so +5V has no such load to exempt.",
   "names": [
    "load_floor.ED11.5.not_a_load"
+  ]
+ },
+ {
+  "reason": "ANT1 is Abracon AANI-CH-0070-T (C50311081) and R10 a 5.1 pF capacitor (C541189) since 30 Dec 2026, on the same lands: bodies.C50311081.* and bodies.C541189.* hold the same 0.2 mm, lands.Abracon AANI-CH-0070 the same four lands.",
+  "names": [
+   "bodies.C106227.R10.minimum_gap_mm",
+   "bodies.C17531353.ANT1.minimum_gap_mm",
+   "lands.Johanson 2450AT07"
   ]
  }
 ]

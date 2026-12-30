@@ -1,7 +1,13 @@
 {
-  "Johanson 2450AT07": {
+  "Abracon AANI-CH-0070": {
     "parts": {
-      "ANT1": "C17531353"
+      "ANT1": "C50311081"
+    },
+    "bottom_refs": "any"
+  },
+  "Yageo CC0201 on the RC0201 land": {
+    "parts": {
+      "R10": "C541189"
     },
     "bottom_refs": "any"
   },
@@ -53,6 +59,7 @@
       "C16": "C15525",
       "C17": "C15525",
       "C50": "C315248",
+      "C59": "C315248",
       "CC1": "C15525",
       "CC7": "C315248",
       "CD1": "C15525",
@@ -64,15 +71,21 @@
       "CP5": "C15525",
       "CP7": "C15525",
       "CP8": "C15525",
+      "CS21": "C15525",
       "CS4": "C15525",
       "CS6": "C15525",
       "CU4": "C315248"
     },
     "bottom_refs": "any"
   },
+  "Samsung CL05 005 on the 10 uF land": {
+    "parts": {
+      "C58": "C307331"
+    },
+    "bottom_refs": "any"
+  },
   "Samsung CL10 020 10u": {
     "parts": {
-      "C40": "C96446",
       "C44": "C96446",
       "C5": "C96446"
     },
@@ -94,7 +107,6 @@
   },
   "Yageo RC0201": {
     "parts": {
-      "R10": "C106227",
       "R15": "C106224",
       "R19": "C106225",
       "R20": "C106225",
@@ -179,6 +191,12 @@
   "Epson TG-3541CE": {
     "parts": {
       "Y3": "C1987384"
+    },
+    "bottom_refs": "any"
+  },
+  "Murata LQP03HQ on the C_0201 land": {
+    "parts": {
+      "CW29": "C1329438"
     },
     "bottom_refs": "any"
   }

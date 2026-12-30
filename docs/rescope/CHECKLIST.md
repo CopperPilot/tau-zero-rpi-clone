@@ -98,6 +98,8 @@ Run the commands from the repository root with the Python of rea-hardware and `P
   - Proof: `tools/rescope/u8_capacitors.py`, in `tools/check_design.py` | Who: any agent | Today: **waiting for the layout** (passes on the unrouted boards M `n6q` and D `base_d10`)
 - [ ] R4.12 Every switching converter (found in the netlist) has the maker's least output capacitance at its inductor and input capacitance at its chip: within 3 mm through copper (our own choice), each with a GND via.
   - Proof: `tools/rescope/converter_caps.py`, in `tools/check_design.py`; [TABLES.md](../fab/electrical/TABLES.md) section 2b | Who: any agent | Today: **waiting for the layout** (D `h9` fails at LP2, LP3, L2 and at the radio's supply pin UW1.9)
+- [ ] R4.13 Every supply ball of the DRAM and every VCC-DRAM ball of the SoC has a capacitor of 0.1 uF or more within 4 mm, with a GND via (our own choice; Micron TN-41-13 p8 and 9: one in each quarter of the ball grid).
+  - Proof: `tools/rescope/dram_caps.py`, in `tools/check_design.py`; [TABLES.md](../fab/electrical/TABLES.md) section 2b | Who: any agent | Today: **waiting for the layout** (D `h9` and `h10`: five balls at 4.9 to 6.4 mm)
 
 ## R5 Boot and sequencing (carry 04.x)
 - [~] R5.01 [152 contacts including PWM1, audio, video, the status LED, PI0, PI16, PI1, HSCL, PI3, PWM4, Bluetooth RX, CTS and all six SDIO lines](pwm1-v384/controls_after.json) pass. [SD clock at 34.772 mm](pwm1-v384/group_after.json), worst clock offset 113.103 ps. Reset timing, oscillator and startup verification open.
@@ -169,11 +171,11 @@ Run the commands from the repository root with the Python of rea-hardware and `P
 - [~] R8.05 [Five-board parts estimate $216.84 fitted, $229.29 with allowance](catalog-v349/README.md). Board and assembly estimates remain open.
   - Proof: `tools/rescope/availability.py`; quote R8.10 | Who: agent with the approved JLC login | Today: **waiting for the layout**
 - [ ] R8.06 (H) JLC quote and engineering confirmation
-  - Proof: quote and engineering answer from JLC | Who: owner | Today: **waiting for the layout**
+  - Proof: quote and engineering answer from JLC | Who: owner | Today: **waiting for the layout** (DP40 on M's quote of 29 Dec: billed as manual assembly, see [COMMON_ROWS.md](../fab/COMMON_ROWS.md) "SMD parts beside the holes of DP40". Billed is not guaranteed: ask JLCPCB with the order)
 - [ ] R8.07 Checklist reviews recorded against the new board fingerprint
   - Proof: `tools/rescope/make_critical.py --approve-checklist NOTE`; `rea/reviews/` | Who: any agent | Today: **waiting for the layout**
 - [ ] R8.08 JLCDFM on the release board: nothing outside JLC's published 6-layer capability, every remaining finding explained
-  - Proof: JLCDFM report with one explanation per finding | Who: agent with the approved JLC login | Today: **waiting for the layout**
+  - Proof: JLCDFM report with one explanation per finding | Who: agent with the approved JLC login | Today: **waiting for the layout** ("tht to smd" at DP40 is explained in [COMMON_ROWS.md](../fab/COMMON_ROWS.md), the finding stays)
 - [ ] R8.09 Rotation and polarity checked in JLC's assembly preview, screenshots saved
   - Proof: screenshots of the assembly preview in `docs/fab/` | Who: agent with the approved JLC login | Today: **waiting for the layout** (watch HDMI1, J1, D17, CP26, D1 and D2)
 - [ ] R8.10 5-board PCB + assembly quote saved in the repo (no cart, no order)

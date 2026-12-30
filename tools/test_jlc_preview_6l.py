@@ -16,7 +16,7 @@ PCB = jp.ROOT / "hardware/tau-zero-rpi-clone.kicad_pcb"
 def parts():
     board = jp.routing.load(PCB)
     x0, y0, *_ = board.outline.bounds
-    unfitted = {f.ref for f in kicad.load_board(PCB).footprints if f.dnp}  # CW28 and CW29: not in the CPL
+    unfitted = {f.ref for f in kicad.load_board(PCB).footprints if f.dnp}  # CW28: not in the CPL
     fitted = {ref for ref in jp.pin_names(PCB.with_suffix(".kicad_sch")) if ref in board.footprints and ref not in unfitted and not ref.startswith(("H", "TP", "FID")) or ref == "HDMI1"}
     cpl = [dict(Designator=ref, Layer="Top" if board.footprints[ref][3] == "F.Cu" else "Bottom", Rotation=str(board.footprints[ref][2] % 360)) for ref in sorted(fitted & set(board.footprints))]
     return jp.directed(PCB, cpl, PCB.with_suffix(".kicad_sch")), cpl
@@ -25,8 +25,8 @@ def parts():
 def test_every_part_with_a_direction_is_listed(parts):
     found, cpl = parts
     refs = {p.ref for p in found}
-    assert {"U1", "UD1", "UW1", "U61", "D1", "D2", "D17", "ED8", "HDMI1", "J1", "TYPEC1", "XS1", "YW1", "Y3", "ANT1"} <= refs
-    assert {p.ref for p in found if p.pads == 2} == {"CP26", "D1", "D2", "D17", "ED8", *(f"ED{n}" for n in range(20, 28))}
+    assert {"U1", "UD1", "UW1", "U61", "D1", "D2", "D17", "ED8", "ED16", "HDMI1", "J1", "TYPEC1", "XS1", "YW1", "Y3", "ANT1"} <= refs
+    assert {p.ref for p in found if p.pads == 2} == {"CP26", "D1", "D2", "D17", "ED8", "ED16", *(f"ED{n}" for n in range(20, 28))}
     assert next(p for p in found if p.ref == "CP26").name == "+"
     left = {r["Designator"] for r in cpl} - refs
     names = jp.pin_names(PCB.with_suffix(".kicad_sch"))
@@ -143,6 +143,28 @@ def test_the_quarter_turn_of_the_usb_clamps():
         right = jlc_angles.cpl_angle(k, "Bottom", "C117562")
         assert right == (270 - k) % 360 and off(k, right) < .06
         assert all(off(k, other) > 1.3 for other in (0, 90, 180, 270) if other != right)
+
+
+def test_the_half_turn_of_the_antenna():
+    """ANT1, Abracon C50311081: JLCPCB's library footprint has the feed where ours has GND. The other angle would connect the feed to GND."""
+    from pathlib import Path
+
+    from rea_hardware import sexpr as sx
+
+    # EasyEDA / JLCPCB library, C50311081, ANT-SMD_4P-L1.0-W0.5-P0.50-BL, mm, y down
+    theirs = {"1": (-.3, .221), "2": (.299, .221), "3": (.299, -.221), "4": (-.3, -.221)}
+    land = sx.load(Path(jlc_angles.__file__).resolve().parents[1] / "hardware/lcsc.pretty/ANT-SMD_4P-L1.0-W0.5_2450AT07A0100001T.kicad_mod")
+    ours = {sx.value(p): (sx.num(sx.child(p, "at"), 1), sx.num(sx.child(p, "at"), 2)) for p in sx.children(land, "pad")}
+    assert ours.keys() == theirs.keys()
+    for face, k in ((f, k) for f in ("Top", "Bottom") for k in (0, 90, 180, 270)):
+        flip = -1 if face == "Bottom" else 1
+
+        def off(cpl):
+            at = lambda pads, n, angle: complex(pads[n][0], flip * pads[n][1]) * (-1j) ** (angle // 90)  # noqa: E731
+            return max(abs(at(ours, n, k) - at(theirs, n, int(jlc_angles.drawing_angle(cpl, face)))) for n in theirs)  # noqa: B023
+        right = jlc_angles.cpl_angle(k, face, "C50311081")
+        assert right == (jlc_angles.cpl_angle(k, face, "C17531353") + 180) % 360 and off(right) < .05
+        assert all(off(other) > .5 for other in (0, 90, 180, 270) if other != right)
 
 
 @pytest.mark.parametrize("face,code", [("Top", "C2870458"), ("Top", "C117562"), ("bottom", "C1"), ("", "C1"), ("Bottom", ""), ("Bottom", None)])

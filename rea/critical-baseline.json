@@ -2756,8 +2756,8 @@
  },
  "land_part.ANT1": {
   "value": [
-   "Johanson 2450AT07",
-   "C17531353"
+   "Abracon AANI-CH-0070",
+   "C50311081"
   ],
   "sense": "equal"
  },
@@ -3190,8 +3190,8 @@
  },
  "land_part.R10": {
   "value": [
-   "Yageo RC0201",
-   "C106227"
+   "Yageo CC0201 on the RC0201 land",
+   "C541189"
   ],
   "sense": "equal"
  },
@@ -4249,9 +4249,9 @@
  },
  "body.ANT1": {
   "value": [
-   "C17531353",
+   "C50311081",
    [
-    1,
+    1.0,
     0.5
    ],
    [
@@ -4324,7 +4324,7 @@
  },
  "body.C40": {
   "value": [
-   "C96446",
+   "C86295",
    [
     1.6,
     0.8
@@ -5650,7 +5650,7 @@
  },
  "body.R10": {
   "value": [
-   "C106227",
+   "C541189",
    [
     0.6,
     0.3
@@ -9073,6 +9073,138 @@
  },
  "lands.Semtech RClamp0502A on the ST SOT-666 land": {
   "value": "8725ff50d7353a9d",
+  "sense": "equal"
+ },
+ "bodies.C307331.C58.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "bodies.C315248.C59.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "bodies.C15525.CS21.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "land_part.C59": {
+  "value": [
+   "Samsung CL05 020 10u",
+   "C315248"
+  ],
+  "sense": "equal"
+ },
+ "land_part.CS21": {
+  "value": [
+   "Samsung CL05 020 10u",
+   "C15525"
+  ],
+  "sense": "equal"
+ },
+ "lands.Samsung CL05 005 on the 10 uF land": {
+  "value": "8d44e2a96f9716b8",
+  "sense": "equal"
+ },
+ "land_part.C58": {
+  "value": [
+   "Samsung CL05 005 on the 10 uF land",
+   "C307331"
+  ],
+  "sense": "equal"
+ },
+ "body.C58": {
+  "value": [
+   "C307331",
+   [
+    1.0,
+    0.5
+   ],
+   [
+    1.05,
+    0.55
+   ],
+   "0402"
+  ],
+  "sense": "equal"
+ },
+ "body.C59": {
+  "value": [
+   "C315248",
+   [
+    1.0,
+    0.5
+   ],
+   [
+    1.2,
+    0.7
+   ],
+   "0402"
+  ],
+  "sense": "equal"
+ },
+ "body.CS21": {
+  "value": [
+   "C15525",
+   [
+    1.0,
+    0.5
+   ],
+   [
+    1.2,
+    0.7
+   ],
+   "0402"
+  ],
+  "sense": "equal"
+ },
+ "bodies.C86295.C40.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "bodies.C50311081.ANT1.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "bodies.C1329438.CW29.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "bodies.C541189.R10.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "lands.Abracon AANI-CH-0070": {
+  "value": "976a6fe711c86b54",
+  "sense": "equal"
+ },
+ "lands.Yageo CC0201 on the RC0201 land": {
+  "value": "f75c2d351d5f7e10",
+  "sense": "equal"
+ },
+ "body.CW29": {
+  "value": [
+   "C1329438",
+   [
+    0.6,
+    0.3
+   ],
+   [
+    0.63,
+    0.33
+   ],
+   "0201"
+  ],
+  "sense": "equal"
+ },
+ "land_part.CW29": {
+  "value": [
+   "Murata LQP03HQ on the C_0201 land",
+   "C1329438"
+  ],
+  "sense": "equal"
+ },
+ "lands.Murata LQP03HQ on the C_0201 land": {
+  "value": "0eeb1bb6c1fd845d",
   "sense": "equal"
  }
 }

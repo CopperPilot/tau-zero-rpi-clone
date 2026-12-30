@@ -12,12 +12,18 @@ K is the angle of the pipeline's export: KiCad's, or the one that lays the suppl
 # Seen on the bottom only. By geometry the top would be K - 90, but no picture shows it, so the top is refused
 # C117562 (ED11, ED12) by geometry alone: our pads laid on JLCPCB's library footprint, read 29 Dec 2026. No preview picture yet, look at pin 1 in the next one
 BOTTOM_TURN = {"C2870458": 90, "C117562": 270}
+# Half a turn is the same from both faces, so these have an angle on the top too.
+# C50311081 (ANT1): JLCPCB's library footprint has feed 1 and 4 where ours has GND 3 and 2. Read 30 Dec 2026 and seen the
+# same day in the preview of layout D on the top: at K 270 the CPL angle 90 puts pin 1 on our pad 1. The bottom is by geometry
+HALF_TURN = {"C50311081"}
 
 
 def cpl_angle(k, face, code):
     """The angle for the CPL. ValueError where the preview gives no evidence."""
     if not code:
         raise ValueError("no LCSC code, so the angle for JLCPCB is unknown")
+    if code in HALF_TURN:
+        k += 180
     if face == "Bottom":
         return (180 - k - BOTTOM_TURN.get(code, 0)) % 360
     if face != "Top":

@@ -48,7 +48,7 @@ NEAR_MM = 3.
 NEAR = {
     "VCC_USB, VCC_PC, VCC_PI and VCC_EPHY, one 100 nF each": (("U1.M18", "U1.F5", "U1.J6", "U1.E18"),
                                                               ("CS16.1", "CS17.1", "CS18.1", "CS19.1")),
-    "second input capacitor of U3": (("U3.4",), ("C44.1",)),
+    # The input capacitance of U3 is held by value and place, whatever the part is called: converter_caps.py, 22 uF within 3 mm of U3.4
     "eFuse slew rate capacitor": (("U6.7",), ("CE1.1",)),
     "output capacitor at J1": (("J1.1",), ("C52.1",)),
     "sleep clock supply after RW22": (("Y3.2",), ("CW27.1",)),
@@ -59,6 +59,13 @@ NEAR = {
     # One capacitor for both balls, so each has its own row.
     "AVCC capacitor at U1.H17": (("U1.H17",), ("C57.1",)),
     "AVCC capacitor at U1.D18": (("U1.D18",), ("C57.1",)),
+    # H616 design guide V1.0 p9: at least 10 uF "close to the pins" of VCC-DRAM. L11 is the middle one of the five balls L9 to L13, 1.3 mm from the last
+    "10 uF at VCC-DRAM of the SoC": (("U1.L11",), ("CS21.1",)),
+    # TI TPS25947 SLVSFC9C p62: 0.1 uF or more between IN and GND, closest to them. p63: 1 uF or more between OUT and GND, close to the OUT pins
+    "input capacitor of U6": (("U6.5",), ("C58.1",)),
+    "output capacitor of U6": (("U6.6",), ("C59.1",)),
+    # H616 design guide V1.0 p8 draws it at RESET. SW1 is where a finger brings the charge in
+    "clamp at the reset button": (("SW1.1",), ("ED16.1",)),
 }
 # Rail assignments of the schematic change set. A pull-up on 3.3 V would overdrive the 1.8 V pins.
 RAILS = {
@@ -125,7 +132,7 @@ ROUTES = [
     # Clamp of the SD clock beside the slot, as those of the data lines. It was 25 mm when the clamp sat at U1
     ("ED10.1", "TF1.5", 8.),
     # Places: a clamp, capacitor or resistor belongs beside its pin, and no source gives a wider distance. These are the old values
-    ("C43.1", "U1.D7", 10.), ("J1.3", "ED15.1", 8.5), ("J1.4", "ED15.2", 8.5), ("ED17.1", "J1.18", 12.), ("TF1.7", "ED9.1", 5.),
+    ("C12.1", "U1.D7", 3.), ("J1.3", "ED15.1", 8.5), ("J1.4", "ED15.2", 8.5), ("ED17.1", "J1.18", 12.), ("TF1.7", "ED9.1", 5.),
     ("TF1.8", "ED9.2", 7.), ("TF1.1", "ED9.4", 8.), ("TF1.2", "ED9.5", 6.), ("TF1.4", "CC5.1", 2.5), ("D2.1", "TF1.11", 2.5), ("D1.2", "R4.2", 3.5),
     # The filter of the PMIC key input
     ("U2.14", "CP13.1", 19.), ("U2.14", "CP14.1", 21.5),
@@ -172,10 +179,13 @@ MATCH = {
 
 
 def near(pads):
-    """Give every pin its own capacitor, whichever way round makes the longest distance shortest."""
+    """Give every pin its own capacitor, whichever way round makes the longest distance shortest. A part that is not on the board fails its row."""
     at = {f"{p.ref}.{p.num}": (p.x, p.y) for p in pads}
     rows = {}
     for what, (pins, caps) in NEAR.items():
+        if missing := [pin for pin in (*pins, *caps) if pin not in at]:
+            rows[what] = dict(pairs={}, missing=missing, max_mm=NEAR_MM, passed=False)
+            continue
         worst, best = min((max(dist(at[a], at[b]) for a, b in zip(pins, order, strict=True)), order) for order in permutations(caps))
         rows[what] = dict(pairs={a: [b, round(dist(at[a], at[b]), 3)] for a, b in zip(pins, best, strict=True)},
                           max_mm=NEAR_MM, passed=worst <= NEAR_MM)
@@ -264,7 +274,7 @@ def inspect(path=BOARD):
         "EF_EN": {"U6.1", "RE1.1"},
         "PWM1_PI11": {"U1.K4", "DP40.7"},
         "AP_RESET_N": {"U2.13", "RS1.2"},
-        "Net-(U1C-~{RESET})": {"U1.A16", "CS3.1", "RS1.1", "RS7.2", "SW1.1"},
+        "Net-(U1C-~{RESET})": {"U1.A16", "CS3.1", "RS1.1", "RS7.2", "SW1.1", "ED16.1"},
         "Net-(U1C-FEL)": {"U1.B17", "RS9.2", "TP1.1", "SW2.1"},
         "/Dual USB-C Power and Data, Status LEDs/EF_DVDT": {"U6.7", "CE1.1"},
     }.items():

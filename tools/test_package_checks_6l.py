@@ -54,7 +54,7 @@ def test_cpl_faults():
 def test_schematic_parts_are_those_to_fit():
     parts = rp.schematic_parts(SCH)
     assert len(parts) > 200 and parts["U1"][2] == "C5365289" and all(code for _, _, code in parts.values())
-    assert not [r for r in parts if r.startswith("TP")] and not {"CW28", "CW29"} & set(parts)
+    assert not [r for r in parts if r.startswith("TP")] and "CW28" not in parts and parts["CW29"][2] == "C1329438"
 
 
 def test_a_part_that_changed_its_face_or_is_unknown(tmp_path):

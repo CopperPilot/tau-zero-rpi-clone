@@ -180,14 +180,6 @@ Nothing here is accepted. Boards: D `base_d24` (472bb860, refused for another re
 - So the static voltage keeps 3.2 V and the short dip may not. 3.2 V is the chip's limit for its best radio figures (CYW43438), the module takes 3.0 V (AMPAK AP6212 v2.3 p6).
 - **Ways to close it without a waiver**: 2.1 mV less drop in the +3V3 copper to UW1.9 meets the 30 mV. Or R40 from 45.3k to 46.4k (E96): 3.31 V at the low end, 3.46 V at the high end by the same calculation, against 3.6 V for the module, the flash and the card. That covers the 35 mV too. Not decided; the loads on +3V3, U3's heat and the LCSC code would have to be checked first.
 
-### Length of the antenna feed: no draft
-
-UW1.2 to R10.1 stays at most 20.51 mm (`tools/test_orientation_6l.py`), the length of the old layout, from no source. D has 20.80 mm on `d68_1_e71`.
-
-- **Loss** (`tools/rescope/feed_loss.py`): 0.0205 dB/mm nominal, 0.0241 at worst, with Df 0.019 of 1080 prepreg (Nan Ya NP-155FTL/FR/FB sheet, July 2022, p6; JLCPCB names NP-155F). D's feed loses 0.43 to 0.50 dB, 0.007 dB more than 20.51 mm.
-- **B14, 41 mm for 1.0 dB, was refused in review.** No source gives a loss that is allowed. The "0~2 dBi peak gain" of the AP6212 sheet says which antenna to choose, and the 1.0 dBi of ANT1 is typical on the maker's own board.
-- Left: 0.29 mm less track, or a decision of the owner on the 0.007 dB.
-
 ### CEC, USB port 3 and the 100 nF at U1.E18, 29 Dec evening
 
 **1. HDMI1.14 to D17.1, 5.5 mm: dropped, no row.** A layout figure of the old board (commit d4928db, "Local layout regression budgets"), without a source.
@@ -218,7 +210,15 @@ So for the discharge at CEC the 22 mm prove nothing. The reviewer should judge w
 the supply via of its 3.3 V capacitors and 1.8 to 8.9 mm of copper, so the 3.46 mm are inside its range, the missing via is not. D could reach 1.11 or 0.69 mm by taking width from the pour of
 +1V35_VCC_DRAM (2.2 to about 0.9 mm, estimated). That needs the DC margins of the DRAM calculated first. **Until then the finding stands.**
 
-**4. C43: its vias are solved in the copper,** moved by 0.17 mm. Supply via 0.66 mm, GND 0.17 mm, limit 0.7. The missing local route from C43 to U1.D7 is the same matter as C12 and gets one row with it.
+**4. C43: its vias are solved in the copper,** moved by 0.17 mm. Supply via 0.66 mm, GND 0.17 mm, limit 0.7. C43 stands at L2.2 since h10 and has no route to U1.D7 to keep, see VCC_PG below.
+
+### Length of the antenna feed: no draft
+
+UW1.2 to R10.1 stays at most 20.51 mm (`tools/test_orientation_6l.py`), the length of the old layout, from no source. D has 20.80 mm on `d68_1_e71`.
+
+- **Loss** (`tools/rescope/feed_loss.py`): 0.0205 dB/mm nominal, 0.0241 at worst, with Df 0.019 of 1080 prepreg (Nan Ya NP-155FTL/FR/FB sheet, July 2022, p6; JLCPCB names NP-155F). D's feed loses 0.43 to 0.50 dB, 0.007 dB more than 20.51 mm.
+- **B14, 41 mm for 1.0 dB, was refused in review.** No source gives a loss that is allowed. The "0~2 dBi peak gain" of the AP6212 sheet says which antenna to choose, and the 1.0 dBi of ANT1 is typical on the maker's own board.
+- Left: 0.29 mm less track, or a decision of the owner on the 0.007 dB.
 
 **5. DRAFT B17, bulk capacitors of the SoC rails, not applied**
 
@@ -245,20 +245,61 @@ Straight line from the pad to the ball, as the gate measures. The same five line
 - **GND vias:** a capacitor counts only with a GND via within 1.0 mm. On h9 CW23, CW24, C48, CP6 and CP9 have none. CW23 or CW24 must get one.
 - **Not covered by these rows:** guide p9 asks 10 uF for the DRAM rail at the SoC. The nearest 10 uF there is CP10 at 9.0 mm; nearer are CD5 (1 uF, 2.7 mm) and CD9 (100 nF, 2.0 mm). The reference has none there either.
 
+### SMD parts beside the holes of DP40: explanation, no draft
+
+`board.tht_smd` and JLCDFM ("tht to smd") call everything under 2.03 mm a danger. On `h9` 19 parts on the solder side are nearer to a pin land of DP40, the nearest CC1 (0.19 mm) and R6 (0.28 mm), and 6 on the component side. **The finding stays visible, nothing is switched off.**
+
+**JLCPCB bills DP40 as manual assembly. That is a price, not a promise of the process.**
+
+| Source | What it says |
+|---|---|
+| Our quote for M, 5 boards, 29 Dec 2026, 17:51 | "Hand-soldering labor fee $3.61", "Manual Assembly $3.30". At $0.0165 a joint that is 200 joints: 40 pins x 5 boards, so only DP40. The same quote has "PCB assembly fixture $16.54"; what it holds or covers is not said |
+| JLCPCB's page of the part, C50980 | Assembly type "Wave Soldering" |
+| JLCPCB, PCB Assembly FAQs, read 30 Dec | Parts marked "wave soldering" in the library "will be assembled manually" |
+| JLCPCB, capabilities page of the assembly, read 30 Dec | Through-hole parts "are assembled using wave soldering" |
+
+- **By hand no published distance is broken:** none was found on JLCPCB's pages. The 2.03 mm are the threshold of their automatic screen.
+- **By wave or selective nozzle** their blog asks 2.5 and 5 mm. 27 and 47 parts on the solder side are nearer than that.
+- **HDMI1, TYPEC1 and TYPEC2** are "SMT Assembly" and not among the 200 joints.
+- **Still recommended: ask JLCPCB with the order (R8.06).** "Is DP40 (C50980) soldered by hand, by wave or by selective nozzle, and are SMD parts from 0.2 mm beside its pins on the solder side acceptable?"
+
 **Not drafts, but corrections:**
 - **Feedback inputs of U2** (`tools/rescope/sense.py`): the demand for a short track from pins 1, 16 and 4 to the inductors is gone. Guide s2.11 warns of that place. New errors: open, wrong net, two joints, a joint nearer to the inductor than to a capacitor. A joint that is not at the load is a note with the voltage budgets that hold it. **D: U2.4 fails**, it sits in the pour of LP3.2, 0.68 mm from the inductor and 2.85 mm from CP15. U2.1 and U2.16 pass as notes.
 - **100 nF at VCC_PLL, U1.D12** (`control_paths.py`): CS13 within 3 mm. The guide (s1.4.1) says at the pin, the 3 mm are ours as for the others. `base_d24` 2.34 mm, passes.
 
-## VCC_PG, U1.D7: one draft for C12 and C43, 29 Dec 2026
+## Width of the AVCC tracks: DRAFT B18, 30 Dec 2026, not applied
+
+No check holds the width, so nothing fails without this row. It records why we are under a figure of the guide.
+
+| # | Limit | Old | New | Source supporting the new value | Ours, D | Risk at bring-up |
+|---|---|---|---|---|---|---|
+| DRAFT B18 | Width of the +1V8_AVCC tracks, mm (guide G p18, section 2.7, audio: at least 25 mil = 0.635) | none in our checks | no width. The drop decides: 2 mV at H17 and at D18 (`dc_drop` in `rea/critical.json`), which is in force | Reference board Kononenko-K H616_DDR3, runs: AC_AVCC from D18 to its 2.2 uF is 3.56 mm of 0.10 mm track, all of it; +1V8, which feeds H17 and H20, has 8.9 mm at 0.10 and 13.1 mm at 0.20 mm beside its wide parts | `h9`, `h11`: 21.4 mm, 8.0 mm of it 0.09, 2.5 at 0.13, 4.7 at 0.15, 0.8 at 0.20, 5.5 at 0.25 mm. None at 0.635. Drop 0.50 mV under the 2 mV (`h9`, review) | Noise on AVCC: the sensor and video converters in U1 use it. The guide writes for audio, which this board does not have |
+
+- **0.635 mm cannot reach the balls:** their pitch is 0.65 mm.
+- **What helps most is C57 near the balls**, not the width: it is 0.52 mm from H20 and 3.82 mm from the farthest ball on `h9`. TI's U10 senses there.
+- **Request to D, no condition:** where there is room outside the ball field, 0.25 mm instead of 0.09 mm on B.Cu (6.7 mm of track).
+
+## USB-C sockets and the board edge, 30 Dec 2026: found, not decided
+
+HRO's drawing of TYPE-C-31-M-12 has the board edge 5.79 mm in front of the positioning pegs. Ours is 4.89 mm for both sockets, so the shell stands 1.39 mm over the edge instead of 0.49 mm, and the front shell lands end 0.31 mm from it.
+- **It is not the 0.31 mm move the owner approved.** That was TYPEC1 along the edge (127.40 to 127.09), for the room between two plugs. The distance to the edge is y 93.68 in every version since the first commit.
+- **No record says it was meant so.** The 3D check (R6.12) only asks that the mouth is not behind the edge: 1.36 mm, PASS. It never compared with HRO's edge line.
+- **What it costs:** all four legs stand in the board and a plug fits better, not worse. The front lands have 0.01 mm left to our 0.30 mm of copper to edge, and the slots of the front legs leave a web of 0.46 mm.
+- **Two ways:** keep it, as a recorded deviation from a recommended layout; or move both sockets 0.90 mm inwards, with all their tracks and with ED2, ED3 and the parts behind. BRIEF.md frees moves along the edge only, so the second needs the coordinator or the owner. **Our proposal: keep it**, unless JLCPCB objects to the slots at the edge.
+
+## VCC_PG, U1.D7: one draft for C12, 29 Dec 2026, C43 corrected 30 Dec
 
 Not applied. The limits stay as they are for every other capacitor.
 
-| | Row | Now | Draft | Measured on g1 |
+| | Row | Now | Draft | h10 |
 |---|---|---|---|---|
-| DRAFT B16a | C12, +3V3: distance of the supply pad to a via on refilled copper, mm (G board.decoupling), this part only | 0.7 | no via asked, as long as `tools/test_vcc_pg_6l.py` passes | 6.24 |
-| DRAFT B16b | C43.1 (22 uF) to U1.D7: local route, mm (`control_paths.py`) | 10 | dropped, as long as `tools/test_vcc_pg_6l.py` passes | none within 11; 24.8 in a straight line |
+| DRAFT B16 | C12, +3V3: no via at its supply pad (0.7 mm asked by G board.decoupling). Held instead: highest impedance of U1.D7 from 1 to 20 MHz, mOhm (`vcc_pg.peak_mohm`) | no such limit | `5208` | 2149 at 8.0 MHz |
 
-**Why both fail:** D7 is the only ball of U1 on +3V3 (port PG: SDIO and Bluetooth of the radio). The nearest +3V3 pour is 7.3 mm away and In4 carries VDD_SYS there. So the ball and C12 hang on 4.6 mm of 0.15 mm track, then 0.25 to 0.30 mm track.
+- **How it works once accepted:** `answers.py` calculates the impedance anew from the board and answers the finding on C12 alone. It does not when the peak is over the value, or when C12 is gone, too small, on another net or over 3 mm from the ball.
+- **C43 needs no row any more (B16b is withdrawn).** Since h10 it stands at L2.2 as the output capacitor that Silergy asks for U3; `converter_caps.py` holds it there. `control_paths.py` asked for a local route of 10 mm from C43 to D7. It asks for C12 to D7 now, at most 3 mm: that is the 100 nF of the guide at this pin.
+- **Moving C43 changed almost nothing at D7:** 2168 mOhm on h7 and h8, 2149 on h10.
+
+**Why C12 fails:** D7 is the only ball of U1 on +3V3 (port PG: SDIO and Bluetooth of the radio). The nearest +3V3 pour is 7.3 mm away and In4 carries VDD_SYS there. So the ball and C12 hang on 4.6 mm of 0.15 mm track, then 0.25 to 0.30 mm track.
 
 **What the guide asks and what holds:** H616 guide V1.0 s1.4.1 asks 100 nF at the pin. C12 stands 0.33 mm from the ball, joined by a 0.30 mm via and 0.4 mm of track, its GND via at 0.69 mm.
 
