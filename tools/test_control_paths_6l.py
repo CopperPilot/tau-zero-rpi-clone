@@ -12,15 +12,25 @@ from rescope.control_paths import (CONTACTS, FEEDS, MATCH, NET_PF, OUTLINE_MM, R
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def test_every_line_with_a_series_resistor_has_its_two_legs():
+    """Needs no board: a stale list here once hid behind an earlier failure of the test below."""
+    legs = {f"{a}-{b}" for a, b, _ in ROUTES} | {f"{a}-{b}" for a, b in SIGNAL_PATHS}
+    # 119 until the ten series resistors of 30 Dec, RS10 to RS14 and RW11 to RW15: ten legs became twenty.
+    assert len(legs) == len(ROUTES) + len(SIGNAL_PATHS) == 129
+    assert len(FEEDS) == 5 and sum(map(len, CONTACTS.values())) == 94 and len(SERIES) == 10
+    for far, a, b, u1 in SERIES:
+        assert {f"{far}-{a}", f"{b}-{u1}"} <= legs and not {f"{far}-{u1}", f"{u1}-{far}"} & legs
+
+
 def test_controls_survive_refill_and_have_explicit_copper_paths():
     report = inspect()
-    # 121 routes less the five LINEOUT and three TV_OUT legs the PCM clock and the three branches to RW3 and RW4. The contacts gained the new parts and FPC pins, the routes 15 header and J1 legs.
+    # 121 routes less the five LINEOUT and three TV_OUT legs the PCM clock and the three branches to RW3 and RW4. The contacts gained the new parts and FPC pins, the routes 15 header and J1 legs. The ten series resistors of 30 Dec brought ten more.
     # Five of them were supply ends of pull-ups: joined is all they need, and they are among the connections as before.
-    assert len(report["routes"]) == len(ROUTES) + len(SIGNAL_PATHS) == 119
+    assert len(report["routes"]) == len(ROUTES) + len(SIGNAL_PATHS) == 129
     assert len(FEEDS) == 5
     assert sum(map(len, CONTACTS.values())) == 94
-    assert len(report["refill"]["connections"]) == 119 + 5 + 94
-    assert {"U1.C5-UW1.14", "U1.B7-UW1.15"} <= report["routes"].keys()
+    assert len(report["refill"]["connections"]) == 129 + 5 + 94
+    assert {"RW13.2-U1.C5", "UW1.14-RW13.1", "RW14.2-U1.B7", "UW1.15-RW14.1"} <= report["routes"].keys()
     assert {"U1.A6-R33.2", "R33.1-UW1.17", "U1.A8-UW1.13",
             "RW15.2-U1.C7", "UW1.16-RW15.1", "RW11.2-U1.C6", "UW1.18-RW11.1"} <= report["routes"].keys()
     assert {"U1.B17-RS9.2", "U1.B17-TP1.1", "U2.13-RS1.2",

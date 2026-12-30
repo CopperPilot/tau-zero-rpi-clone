@@ -15,6 +15,17 @@
   ]
  },
  {
+  "reason": "Six capacitors changed from X5R to X6S with the same value, 30 Dec 2026 (docs/fab/electrical/CHANGES.md): CS8 to C161457, CS9 and CS10 to C2169138, CP12, CS11 and CS14 to C2981729. Each has a row for its gap under the new code, 0.2 mm. The old rows asked 0.2 mm at CS8 to CS10 and 0 at the three others.",
+  "names": [
+   "bodies.C170153.CP12.minimum_gap_mm",
+   "bodies.C170153.CS11.minimum_gap_mm",
+   "bodies.C170153.CS14.minimum_gap_mm",
+   "bodies.C326573.CS10.minimum_gap_mm",
+   "bodies.C326573.CS9.minimum_gap_mm",
+   "bodies.C76932.CS8.minimum_gap_mm"
+  ]
+ },
+ {
   "reason": "TF1 is ordered as C49260564, DM3AT-SF-PEJM5(21), 30 Dec 2026, a sister part of C114218. Its body, taken from the drawing of C114218, has a row under the new code.",
   "names": [
    "assembly_body.C114218"

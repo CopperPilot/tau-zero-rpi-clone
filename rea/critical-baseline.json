@@ -9691,5 +9691,37 @@
    "0201"
   ],
   "sense": "equal"
+ },
+ "bodies.C326573.CS9.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "bodies.C76932.CS8.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "bodies.C85923.CS5.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "bodies.C326573.CS10.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "bodies.C170153.CS7.minimum_gap_mm": {
+  "value": 0,
+  "sense": "min"
+ },
+ "bodies.C170153.CP12.minimum_gap_mm": {
+  "value": 0,
+  "sense": "min"
+ },
+ "bodies.C170153.CS11.minimum_gap_mm": {
+  "value": 0,
+  "sense": "min"
+ },
+ "bodies.C170153.CS14.minimum_gap_mm": {
+  "value": 0,
+  "sense": "min"
  }
 }
