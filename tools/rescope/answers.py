@@ -141,6 +141,13 @@ class Answers:
         return {net: gap for net, gap in out.items() if net not in vref}
 
     @cached_property
+    def main_layer(self):
+        """Share of the DDR command tracks on their main layer, in percent and at the low end of the pipeline's rounding to 0.1."""
+        spec = yaml.safe_load((self.root / "rea/spec.yaml").read_text())["electrical"]["high_speed"]
+        groups = [HighSpeedGroup.model_validate(g) for g in spec if g["name"] == "DDR_CA"]
+        return 100 * (routing.quality(self.board, groups)["groups"]["DDR_CA"]["main_layer_share"] - .0005)
+
+    @cached_property
     def returns(self):
         """Largest distance from a via of a DDR net to the nearest GND via."""
         ground = [(v.x, v.y) for v in self.board.vias if v.net == "GND"]
@@ -177,6 +184,11 @@ class Answers:
         if gate == "vendor" and message.startswith("H616 DDR 2W single / 4W pair edge spacing screen flags"):
             kind = command_space.kind(where)        # a name that nobody listed has no row
             return kind and where in self.gaps and allowed(f"h616.{kind}_gap_widths", self.gaps[where], lambda v, least: v >= least)
+        if gate == "board.route_quality" and where == "DDR_CA" and re.match(r"only \d+% of the group's copper is on its main layer ", message):
+            return allowed("route_quality.DDR_CA.main_layer", self.main_layer, lambda v, least: v >= least)
+        if gate == "board.ddr" and (m := re.match(r"(\d+) holes in the DDR reference planes join three or more via antipads: ", message)):
+            holes = re.findall(r"['\"]([\d.]+) mm on \S+ at \(", message)       # the gate names four at most: with more, one is not seen
+            return len(holes) == int(m[1]) > 0 and allowed("critical.ddr_plane_hole_mm", max(map(rounded_up, holes)), lambda v, most: v <= most)
         if gate == "board.ddr" and re.match(r"\d+ DDR signal vias have no GND via within", message):
             return allowed("ddr.return_via_mm", self.returns, lambda v, most: v <= most)
         return None
