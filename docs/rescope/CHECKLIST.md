@@ -275,19 +275,16 @@ Accepted by the owner on 30 Dec, second set, points A, B and D: **not proven**, 
 - [ ] R9.34 (H) Ball lands of the memory UD1, 0.350 mm: tested by the memory test of R9.33, two boards, cold and warm, 0 errors.
   - Proof: the same run as R9.33, [BRINGUP.md section 5](../../firmware/BRINGUP.md#5-dram-test), "Memory test that decides", result written down | Who: owner | Today: **needs the first boards**, accepted by the owner, not proven (30 Dec, second set, point A, Q14). No maker's figure supports 0.350 mm ([risk register](../../rea/evidence/risk-register.md))
 
-**With draft rows B36 to B41, 31 Dec** ([COMMON_ROWS.md](../fab/COMMON_ROWS.md)), accepted by the coordinator, not in force before the release board has its figures and the reviewer has approved them.
-
-- [ ] R9.35 (H) SD card at 40 MHz: 4 GB written and read back three times, the same checksum each time, 0 errors in the kernel log.
-  - Proof: [BRINGUP.md 11.32](../../firmware/BRINGUP.md#1132-sd-card-a-large-file), result written down | Who: owner | Today: **needs the first board**. Supported by the radio bus of a working board, not by a card, and not proven on ours
-- [ ] R9.36 (H) Wi-Fi with 4 bits at 40 MHz: 10 minutes each way at 20 Mbit/s or more, 1 GB with the same checksum, 0 errors in the kernel log.
-  - Proof: [BRINGUP.md 11.33](../../firmware/BRINGUP.md#1133-wi-fi-transfer-over-10-minutes), result written down | Who: owner | Today: **needs the first board**. Supported by working boards, not proven on ours
-
 **Not decided by the owner.** Each still counts before the order until the owner has answered.
 
 - [ ] R9.24 (H) Ripple under load: at most 90 mV on VDD_CPU, 30 mV on +1V8, 125 mV on VCC_IO, +1V35 and +3V3.
   - Proof: [BRINGUP.md 11.23](../../firmware/BRINGUP.md#1123-ripple-of-the-soc-supplies), from [TABLES.md](../fab/electrical/TABLES.md) section 9, reading written down | Who: owner | Today: **needs the first board. Whether it may wait for it is not decided:** question 5b (VDD_CPU, VDD_SYS, +1V35). AVCC is R9.32
 - [ ] R9.30 (H) SD card at TF1: clock, CMD and D0 to D3 at most 0.3 V over VDD and at least -0.3 V, clock high and low at least 7 ns, 0 errors with three cards.
   - Proof: [BRINGUP.md 11.29](../../firmware/BRINGUP.md#1129-sd-card-clock-at-the-card), from [TABLES.md](../fab/electrical/TABLES.md) section 9, reading written down | Who: owner | Today: **needs the first board. Whether it may wait for it is not decided:** question 13
+- [ ] R9.35 (H) SD card at 40 MHz: 4 GB written and read back three times, the same checksum each time, 0 errors in the kernel log.
+  - Proof: [BRINGUP.md 11.32](../../firmware/BRINGUP.md#1132-sd-card-a-large-file), result written down | Who: owner | Today: **needs the first board. Whether it may wait for it is not decided:** drafts B36 to B39 in [COMMON_ROWS.md](../fab/COMMON_ROWS.md), question to the owner, third letter
+- [ ] R9.36 (H) Wi-Fi with 4 bits at 40 MHz: 10 minutes each way at 20 Mbit/s or more, 1 GB with the same checksum, 0 errors in the kernel log.
+  - Proof: [BRINGUP.md 11.33](../../firmware/BRINGUP.md#1133-wi-fi-transfer-over-10-minutes), result written down | Who: owner | Today: **needs the first board. Whether it may wait for it is not decided:** drafts B40 and B41 in [COMMON_ROWS.md](../fab/COMMON_ROWS.md), question to the owner, third letter
 
 ## Red, accepted by the owner
 For the final checker. These findings stay red **only** because of the points A to D of the owner's second set of 30 Dec ([BRIEF.md](../BRIEF.md)). Report them as "accepted by the owner, not proven", never as passed. No check and no limit was changed for them.

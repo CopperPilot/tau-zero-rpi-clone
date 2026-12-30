@@ -321,10 +321,10 @@ def test_a_point_of_the_second_set_has_a_row_a_step_and_a_limit(question, where)
 def test_the_second_set_closes_only_its_points():
     text, rows = second_set()
     assert set(rows) == {*SECOND, "Q9a", "Q9b"}
-    for name in ("question 5b", "13 (SD card", "15 (TF1", "16 (parts", "draft row 30", "Wi-Fi loss while HDMI runs at 720p60"):
+    for name in ("question 5b", "13 (SD card", "15 (TF1", "16 (parts", "draft row 30", "Wi-Fi loss while HDMI runs at 720p60", "SD D0, SD D1 and SDIO D2 (drafts B36 to B41)"):
         assert name in text[text.index("**Not in this set and still open:**"):], name
     undecided = CHECKLIST[CHECKLIST.index("**Not decided by the owner.**"):CHECKLIST.index("## Red, accepted by the owner")]
-    assert re.findall(r"^- \[ \] (R9\.\d+)", undecided, re.M) == ["R9.24", "R9.30"] and "accepted by the owner" not in undecided
+    assert re.findall(r"^- \[ \] (R9\.\d+)", undecided, re.M) == ["R9.24", "R9.30", "R9.35", "R9.36"] and "accepted by the owner" not in undecided
     lines = TABLES[TABLES.index("## 9. Signal"):].splitlines()
     for start in ("| **SD card, peak voltage", "| **Radio bus, peak voltage", "| **The same with a display at 720p60**"):
         row, = [x for x in lines if x.startswith(start)]
@@ -337,7 +337,8 @@ def test_the_second_set_closes_only_its_points():
 def test_a_line_beside_a_broken_plane_has_a_transfer_test_with_a_way_out(number, step, bus):
     text, item = step_text(step), re.search(rf"^- \[ \] {re.escape(number)} \(H\) .*\n  - Proof: .*$", CHECKLIST, re.M)[0]
     assert f"BRINGUP.md {step}](../../firmware/BRINGUP.md#{anchor(step)})" in item and "accepted by the owner" not in item
-    assert "A board is not good before this step has passed." in text and "not proven on ours" in text and "**0 errors**" in text and "sha256sum" in text
+    assert "is not decided:**" in item and "question to the owner" in item and "a question to the owner" in text
+    assert "A board is not good before this step has passed." in text and "Not proven on ours, not in force" in text and "**0 errors**" in text and "sha256sum" in text
     assert f"/sys/kernel/debug/{bus}/err_stats` stays at 0" in text      # sunxi-mmc never counts there
     assert "25 MHz" in text and f"`max-frequency` in `&{bus}` of `firmware/u-boot/dts/sun50i-h616-tau-zero.dts`" in text and "firmware/boot/boot.cmd" in text
     assert re.search(rf"&{bus} \{{[^}}]*max-frequency = <40000000>;", (ROOT / "firmware/u-boot/dts/sun50i-h616-tau-zero.dts").read_text())

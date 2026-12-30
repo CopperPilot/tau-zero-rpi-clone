@@ -850,11 +850,13 @@ The names a row in WAIVERS.md needs, and what else has to be true on the board. 
 - **Not covered by this test:** the six data lines have 1.41 to 1.56 mm each.
 - **The check:** `tools/test_reference.py` reads the name. Without an accepted row it asks for 0.60 mm as before; no row can take it over 1.50 mm, two vias or five exits, and "0 beyond 0.30 mm of a via" holds with or without it.
 
-## SD D0, D1 and SDIO D2 beside the GND plane: DRAFTS B36 to B41, 31 Dec 2026, not in force yet
+## SD D0, D1 and SDIO D2 beside the GND plane: DRAFTS B36 to B41, 31 Dec 2026, not in force, question to the owner
 
-**Decided by the coordinator, 31 Dec: accepted, in force only with the figures of the release board and after the reviewer has approved text and check.** For D0 and D1 that rested on another source, the reference board, which does not hold; the coordinator has to say yes again to the one below. Until then `tools/rescope/sd_plane.py` stays red for these lines.
+**Not in force, question to the owner (third letter).** The coordinator does not accept these rows: the evidence is too thin for the waiver rule.
+- **SD D0, D1:** the source is a radio bus. That is not the same parameter as an SD card line. The reference board has via holes there, not slots.
+- **SDIO D2:** only one board has gaps over supply planes, and it rests on one sentence of its author.
 
-**Supported by working boards, not proven on ours.**
+`tools/rescope/sd_plane.py` stays red for these three lines until the owner has answered. If he accepts, the rows still need the figures of the release board and the reviewer's approval.
 
 | # | Limit | Old | New | Source supporting the new value | Ours, trial `6c806dc6`, **to be replaced by the release board** | Risk at bring-up |
 |---|---|---|---|---|---|---|
@@ -878,7 +880,7 @@ The names a row in WAIVERS.md needs, and what else has to be true on the board. 
 - Ours runs on In3 over VDD_CPU, VDD_SYS and +3V3 of In2, with no GND on In4 behind it.
 - The old limit of 0.52 mm is our own choice. The H616 guide names none for SDIO.
 
-**The check.** One line needs both of its rows, and no row answers for another line. No row takes the longest gap over 0.43 or 3.0 mm. A gap of D0 or D1 over a supply, or on In2 without GND on In1 behind it (exits of its own vias apart), stays red with the rows; so does a gap of SDIO D2 over any other net than the three supplies. All other lines keep their limits. Run it only with the board's own `.kicad_pro` and `.kicad_dru` beside the file: without them the zones are filled with other clearances and the gaps differ.
+**The check, if rows are ever accepted.** One line needs both of its rows, and no row answers for another line. No row takes the longest gap over 0.43 or 3.0 mm. A gap of D0 or D1 over a supply, or on In2 without GND on In1 behind it (exits of its own vias apart), stays red with the rows; so does a gap of SDIO D2 over any other net than the three supplies. All other lines keep their limits. Run it only with the board's own `.kicad_pro` and `.kicad_dru` beside the file: without them the zones are filled with other clearances and the gaps differ.
 
 ## Accepted waivers reach the gates
 

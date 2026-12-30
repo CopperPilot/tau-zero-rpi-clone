@@ -772,7 +772,7 @@ Accepted by the owner, not proven (30 Dec, second set, point A, Q5). TABLES sect
 
 ### 11.32 SD card, a large file
 
-Drafts B36 to B39 in `docs/fab/COMMON_ROWS.md`: the GND plane beside D0 and D1 of the card has more gaps than on the reference board. Supported by the radio bus of a working board, not by a card, and not proven on ours. A board is not good before this step has passed.
+Drafts B36 to B39 in `docs/fab/COMMON_ROWS.md`: the GND plane beside D0 and D1 of the card has more gaps than on the reference board. Only the radio bus of another working board has such gaps, no SD card that we know of. Not proven on ours, not in force, a question to the owner. A board is not good before this step has passed.
 - **Instrument:** a microSD card with at least 6 GB free, a distribution on it (`sha256sum`). No probe on the lines.
 - **Method:** at the shipped 40 MHz: `cat /sys/kernel/debug/mmc0/ios` must show `actual clock:` at most 40000000 Hz, 4 bits and high speed. Then as root:
   1. `dmesg -C`, then `dd if=/dev/urandom of=/root/big bs=1M count=4096 conv=fsync`. It is larger than the memory, so it cannot be read back from there alone.
@@ -785,7 +785,7 @@ Drafts B36 to B39 in `docs/fab/COMMON_ROWS.md`: the GND plane beside D0 and D1 o
 
 ### 11.33 Wi-Fi transfer over 10 minutes
 
-Drafts B40 and B41 in `docs/fab/COMMON_ROWS.md`: D2 of the radio's bus runs over supply planes instead of GND. Supported by working boards with another radio, not proven on ours. A board is not good before this step has passed.
+Drafts B40 and B41 in `docs/fab/COMMON_ROWS.md`: D2 of the radio's bus runs over supply planes instead of GND. The evidence for that is weak, one sentence of the author of another board. Not proven on ours, not in force, a question to the owner. A board is not good before this step has passed.
 - **Instrument:** as in 11.27: access point, a computer wired to it, `iperf3`. No probe on the lines.
 - **Method:** in the best position of 11.27, HDMI off. `cat /sys/kernel/debug/mmc1/ios` must show **4 bits**, high speed and `actual clock:` at most 40000000 Hz: with 1 bit D2 carries no data and the test says nothing. Then `dmesg -C`, `iperf3 -c <computer> -t 600`, `iperf3 -c <computer> -t 600 -R`, `dmesg`, and `ip -s link show wlan0`. Last a file of 1 GB copied to the board and back, `sha256sum` at both ends.
 - **Pass:** at least **20 Mbit/s** each way over the 10 minutes, no second at 0. `dmesg` has **0 errors** on mmc1 and from `brcmfmac`: no `data error, sending stop command`, no `sdio error`, no `CMD53 ... failed`, no timeout. The sums are the same.
