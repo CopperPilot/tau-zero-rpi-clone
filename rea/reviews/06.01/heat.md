@@ -51,23 +51,23 @@ U2 alone comes to 78 % by this. That is a result of the split, not a figure of i
 
 ## Junction temperatures with the corrected heat
 
-Layout h12b, **not the final board**, 25 C air, no heatsink, C. All rows and ranges: TABLES.md 5d. The final board (h14) replaces them.
+Board h14 (md5 43e7134c), the one planned for the order, 25 C air, no heatsink, C. All rows and ranges: TABLES.md 5d.
 
 | | SoC | Memory | PMIC | U3 | U8 | Radio | Board, mean |
 |---|---|---|---|---|---|---|---|
 | Limit | 105 | 95 | 125 | 125 | 125 | 125 | - |
-| Four busy cores | 83 | 57 | 68 | 59 | 48 | 57 | 55 |
+| Four busy cores | 83 | 57 | 69 | 59 | 48 | 56 | 55 |
 | The same, radio and HDMI | 91 | 63 | 79 | 64 | 58 | 76 | 63 |
-| Everything, 1008 MHz, SYS 0 W, old heat / new | 149 / **151** | 109 / **111** | 138 / **145** | 130 / **131** | 111 / **113** | 131 / **134** | 108 / 110 |
-| Everything, 1008 MHz, SYS 1.5 W, old / new | 202 / **206** | 128 / **131** | 176 / **186** | 144 / **145** | 122 / **124** | 153 / **157** | 128 / 131 |
-| Everything, 480 MHz, SYS 0 W, old / new | 123 / **124** | 99 / **100** | 119 / **125** | 123 / **123** | 106 / **107** | 120 / **122** | 98 / 100 |
-| Everything, 480 MHz, SYS 1.5 W, old / new | 177 / **180** | 119 / **122** | 158 / **167** | 137 / **139** | 117 / **119** | 143 / **146** | 119 / 122 |
+| Everything, 1008 MHz, SYS 0 W | **151** | **111** | **146** | **131** | 113 | **134** | 110 |
+| Everything, 1008 MHz, SYS 1.5 W | **206** | **131** | **187** | **145** | 125 | **157** | 131 |
+| Everything, 480 MHz, SYS 0 W | **124** | **100** | **126** | 123 | 107 | 122 | 100 |
+| Everything, 480 MHz, SYS 1.5 W | **180** | **122** | **168** | **139** | 119 | **146** | 122 |
 
-The PMIC gets the most of it, 6 to 10 K. No condition changes from inside to outside its limit by the middle values, but the PMIC at 480 MHz and SYS 0 W is now at its limit (125.1 C).
+Bold: over the limit by the middle value. The correction of the heat, up to 0.35 W, made the PMIC 6 to 10 K hotter than the old sum on the same copper. At 480 MHz and SYS 0 W the PMIC is now just over its limit, 126.1 C.
 
 ## Heatsink
 
-A heatsink on the SoC cools the PMIC only through the board: 125 to 108 C at 480 MHz and SYS 0 W, 167 to 142 C with 1.5 W, so with 1.5 W it stays over 125 C without a fan. README "Heat" and TABLES.md 5d have the table and the wide heatsink. No heatsink is chosen.
+A heatsink on the SoC cools the PMIC only through the board: 126 to 109 C at 480 MHz and SYS 0 W, 168 to 144 C with 1.5 W, so with 1.5 W it stays over 125 C without a fan. README "Heat" and TABLES.md 5d have the table and the wide heatsink. No heatsink is chosen.
 
 ## What the item asks and we do not have
 
