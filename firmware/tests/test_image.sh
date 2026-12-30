@@ -2,7 +2,7 @@
 # Reads out/tau-zero-sd.img back and checks that it is what the boot ROM, SPL and boot.scr will look for. Needs no root.
 # Usage: tests/test_image.sh [IMAGE]   (after build.sh)
 set -uo pipefail
-FW=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd); OUT=$FW/out; IMG=${1:-$OUT/tau-zero-sd.img}
+FW=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd); OUT=${TAU_OUT_DIR:-$FW/out}; IMG=${1:-$OUT/tau-zero-sd.img}
 W=$(mktemp -d "${TMPDIR:?set TMPDIR}/image.XXXXXX"); trap 'rm -rf "$W"' EXIT
 n=0; bad=0
 t() { local name=$1; shift; if "$@" > /dev/null 2>&1; then echo "PASS  $name"; else echo "FAIL  $name"; bad=$((bad+1)); fi; n=$((n+1)); }

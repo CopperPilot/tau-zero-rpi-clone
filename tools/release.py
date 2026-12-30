@@ -48,10 +48,10 @@ PCB, SCH = f"hardware/{SLUG}.kicad_pcb", f"hardware/{SLUG}.kicad_sch"
 PIN = ("v420", "eca7457d4c5c29be62f4e290425da133836f9e6c")
 # Named by the checklist. check_design.AUDITS adds what it has beyond these. Each exits 0 only when it passes.
 AUDITS = ["power_screen.py", "check_pinmaps.py", "check_hdmi_lands.py hardware", "rescope/make_critical.py --check", "rescope/limits.py",
-          "rescope/load_floors.py", "rescope/j1_case.py", "rescope/rail_case.py", "rescope/process_checks.py", "rescope/ddr_limits.py",
+          "rescope/load_floors.py", "rescope/j1_case.py", "rescope/j1_marks.py", "rescope/rail_case.py", "rescope/process_checks.py", "rescope/ddr_limits.py",
           "rescope/data_vias.py", "rescope/ball_vias.py",
           "rescope/same_net.py", "rescope/antenna.py", "rescope/fb_clearance.py", "rescope/sense.py", "rescope/supply_crossing.py", "rescope/u8_capacitors.py", "rescope/derating.py", "rescope/bulk_place.py", "rescope/converter_caps.py", "rescope/dram_caps.py", "rescope/decap_loads.py", "rescope/vref_space.py", "rescope/command_space.py", "rescope/assembly.py",
-          "rescope/usb.py", "rescope/control_paths.py", "rescope/sd_plane.py", "rescope/local_power.py", "rescope/spacer.py", "rescope/tht_smd.py --exact", "rescope/edge_rails.py"]
+          "rescope/usb.py", "rescope/control_paths.py", "rescope/sd_plane.py", "rescope/local_power.py", "rescope/spacer.py", "rescope/tht_smd.py --exact", "rescope/edge_rails.py", "rescope/test_pads.py", "rescope/waiver_rows.py"]
 STUDIES = ["rescope/rf_sensitivity.py", "rescope/startup_sim.py"]  # figures without a limit: they only have to run
 # Faults that are known and that no other row finds: (reference, LCSC code) and what is wrong. The row fails while that part is in the schematic
 FAULTS = {("CP26", "C696794"): "T490B157M010ATE500 on +5V, up to 5.36 V: over the maker's recommended maximum of 5.0 V (50 % of rating); table and chart of the "
@@ -498,6 +498,12 @@ def pinned_sources(root, build, to):
         subprocess.run(["git", "apply", *only, str(patch)], cwd=to / "u-boot", check=True, capture_output=True, env={**os.environ, "GIT_CEILING_DIRECTORIES": str(to)})
 
 
+def firmware_test(code, text):
+    """test_image.sh and test_qemu.sh print one line PASS or FAIL per point."""
+    good, bad = (re.findall(rf"^{w}  (.+)$", text, re.M) for w in ("PASS", "FAIL"))
+    return code == 0 and bool(good) and not bad, f"{len(good)} passed, {len(bad)} failed" + (": " + ", ".join(bad[:5]) if bad else "")
+
+
 def firmware(rel, build, full, out):
     root, fw = rel.root, rel.root / "firmware"
     if not build:
@@ -516,12 +522,16 @@ def firmware(rel, build, full, out):
         return
     out = Path(out).resolve()
     rel.hide.append((str(out), "<fw-out>"))
+    scratch = rel.out / "firmware-tests"
+    scratch.mkdir()
     try:
         other = list(other_image(root, out))
     except (OSError, ValueError, TypeError) as exc:
         other = [str(exc)]
     rel.add("Firmware is the recorded one", "compare firmware/SHA256SUMS", "-", not other, "; ".join(other) or "same checksums, no source changed since")
     rel.tool("firmware/tests/check_built_limits.py", [out], item="Firmware limits in the built image", judge=verdict)
+    for script, what in (("test_image.sh", "The SD image holds the built files"), ("test_qemu.sh", "Kernel and root file system start in QEMU")):
+        rel.run(what, ["bash", fw / "tests" / script], timeout=3600, env={"TAU_OUT_DIR": str(out), "TMPDIR": str(scratch)}, judge=firmware_test)
     to = rel.out / "firmware-check"
     try:
         dtc = next((p for p in (build / "obj/u-boot/scripts/dtc/dtc", build / "hosttools/bin/dtc", Path(shutil.which("dtc") or "/none")) if p.is_file()), None)
@@ -577,6 +587,64 @@ print(json.dumps(dict(missing=c.missing(result["metrics"]), left=c.uncleared(res
 """
 
 
+def heat_table(root, text, least, lists=False, heads=()):
+    """The table rows (and the list lines) that a heat calculation prints for this board stand word for word in section 5d of TABLES.md."""
+    lines = [line.strip() for line in text.splitlines() if line.startswith(("| ", "- ") if lists else "| ")]
+    if len(lines) < least:
+        return False, f"{len(lines)} lines, at least {least} wanted. {tail(text)}"
+    if gone := [h for h in heads if not any(line.startswith(f"| {h}") for line in lines)]:
+        return False, f"table missing: {', '.join(gone)}"
+    section = re.search(r"^### 5d\..*?(?=^#{1,3} )", (root / "docs/fab/electrical/TABLES.md").read_text(), re.M | re.S)
+    there = {line.strip() for line in section[0].splitlines()} if section else set()
+    lost = [line for line in lines if line not in there]
+    return not lost, f"{len(lost)} of {len(lines)} lines are not in TABLES.md 5d, first: {lost[0][:200]}" if lost else f"{len(lines)} lines, all as in TABLES.md 5d"
+
+
+def x5r_parts(sch):
+    """Every fitted X5R capacitor of the schematic, by the maker's data in derating.py. A part without data is an error."""
+    from rescope import derating
+
+    kinds = {ref: kind for refs, *_, kind, _, _, _, _ in derating.capacitors(derating.parts(sch)) for ref in refs}
+    if unknown := sorted(ref for ref, kind in kinds.items() if kind == "?"):
+        raise ValueError(f"no maker's data for {', '.join(unknown)}")
+    return sorted(ref for ref, kind in kinds.items() if kind == "X5R")
+
+
+# The four tables of cooling.py by the start of their headings. Without a list of capacitors it leaves the last one out and still exits 0
+COOLING = "U3, junction", "Heatsink, 25 C air", "Air at which U1 reaches", "Heatsink on U1, middle"
+
+
+def calculations(rel):
+    """The long calculations on the board's copper: time left for the memory, hottest supply copper, temperature of the parts. Some 45 minutes."""
+    board, one = ROOT / PCB, {"OMP_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1", "PYTHON": sys.executable}
+    mark = hashlib.md5(board.read_bytes()).hexdigest()
+
+    def of_this(judge):
+        return lambda code, text: judge(text) if code == 0 and f"md5 {mark[:8]}" in text else (False, f"exit {code}, {'not of this board, ' * (f'md5 {mark[:8]}' not in text)}{tail(text)}")
+
+    rel.run("Memory timing, time left", ["bash", ROOT / "tools/rescope/ddr_gate.sh", board, rel.out / "ddr"], timeout=7200, env=one,
+            judge=of_this(lambda text: (text.rstrip().endswith(f"DDR GATE PASS, board md5 {mark}"), tail(text, 1))))
+    rel.tool("tools/rescope/necks.py", [board], item="Temperature of the supply copper", timeout=7200, env=one,
+             judge=of_this(lambda text: ("PASS all copper" in text, tail(text, 1))))
+    heat = rel.tool("tools/rescope/field.py", [board], item="Temperature map", timeout=7200, env=one, judge=of_this(lambda text: heat_table(ROOT, text, 14, lists=True)))
+    try:
+        parts = x5r_parts(ROOT / SCH)
+    except Exception as exc:  # noqa: BLE001 - without the list nothing is known about them
+        rel.add("Temperature of the X5R capacitors", "field.py --lands, cooling.py", "missing", False, exc)
+        return
+    rel.tool("tools/rescope/cooling.py", [board, ",".join(parts)], item="Temperature with heatsinks and other air", timeout=7200, env=one,
+             judge=of_this(lambda text: heat_table(ROOT, text, 26, heads=COOLING)))
+    lands = rel.tool("tools/rescope/field.py", [board, "--lands", ",".join(parts)], item="Temperature of the X5R capacitors", timeout=7200, env=one,
+                     judge=of_this(lambda text: heat_table(ROOT, text, len(parts) + 1)))
+    files = rel.out / "heat"
+    files.mkdir()
+    (files / "map.txt").write_text(heat)
+    (files / "lands.txt").write_text(lands)
+    rel.tool("tools/rescope/heat_list.py", [mark[:8], files / "map.txt", files / "lands.txt"], item="README names every condition above a limit")
+    now = hashlib.md5(board.read_bytes()).hexdigest()
+    rel.add("Calculations are of this board", "md5sum", "-", now == mark, mark if now == mark else f"{mark} before, {now} after")
+
+
 def refill(rel, base):
     """Refill the zones of the clone, keep everything else. The other checks then see the board that is plotted."""
     import review_package
@@ -625,6 +693,7 @@ def inside(args):
     for line in AUDITS + extra + STUDIES:
         script, *rest = line.split()
         rel.tool(f"tools/{script}", rest, silent=script in SILENT)
+    calculations(rel)
     rel.tool("tools/rescope/impedance_table.py", [ROOT / PCB, reports / "impedance-table.txt"], item="Impedance table")
     rel.tool("tools/hard_constraints.py", ["--write", reports / "hard-constraints.md"], item="Hard constraints", judge=verdict)
     rel.tool("tools/mechanical_check.py", ["--write", reports / "mechanical.md"], item="3D check", judge=verdict)
