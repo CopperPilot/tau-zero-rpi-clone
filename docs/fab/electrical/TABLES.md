@@ -222,7 +222,7 @@ Effective value: Samsung's typical bias curve at the rail voltage. No tolerance,
 | +1V8 | CP2 10 uF, CS12 4.7 uF (1 uF until 30 Dec), CS13 100 nF | 1 uF (X p26); 100 nF at VCC-PLL and at VCC-EFUSE (G p9) | 14.8 -> 8.3 uF; one 100 nF for four balls. X gives no largest value | C | PASS for X; one of the 100 nF parts of G is missing |
 | +1V8_AVCC | C56 at U10.1, C57 at U1.H17/D18, 4.7 uF 6.3 V each (2.2 uF until 30 Dec) | 1 to 220 uF nominal, 0.5 uF effective (V p5; the nominal value allows for a loss of 50 %, V section 9.1) | 9.4 -> 3.8 uF, by the curve of the Samsung part of the same value and size | D | PASS. The bias curve of the Murata part itself was not obtained. V also asks for 2 to 500 mOhm ESR: not in the sheet of the capacitor |
 | U10 input | C55 2.2 uF 16 V | 1 uF recommended, not needed for stability (V section 9.1) | 2.2 uF nominal, less at 5 V. The bias curve was not obtained | D | PASS, not needed for stability |
-| VCC_IO | CP3 10 uF, CS14 1 uF, CS16-CS18 100 nF, CS19 1 uF (100 nF until 30 Dec) | 1 uF (X p26); 100 nF at each supply pin (G p9) | 12.3 -> 4.8 uF, five balls with five small parts. X gives no largest value | C | PASS. CS19 is at VCC_EPHY, for which G names no value: CHANGES.md, 30 Dec |
+| VCC_IO | CP3 10 uF, CS14 1 uF, CS16-CS18 100 nF, CS19 1 uF (100 nF until 30 Dec) | 1 uF (X p26); 100 nF at each supply pin (G p9) | 12.3 -> 5.3 uF, five balls with five small parts. X gives no largest value | C | PASS. CS19 is at VCC_EPHY, for which G names no value: CHANGES.md, 30 Dec |
 | VCC_PG | C12 100 nF | 100 nF (G p9) | 100 nF | D | PASS |
 | PMIC inputs | CP1, CP6, CP9 22 uF 0603 10 V (C86295) | None in X | 22 -> about 6.9 uF each | P | **OPEN**, no requirement published. R1 fits 22 uF, R3 4.7 uF. Decided 28 Dec |
 | SY8089 input | C40 22 uF 0603 10 V at U3.4; C44 10 uF 0603 25 V as bulk, without a distance | 22 uF drawn (B p1), one 22 uF 6.3 V ceramic (B p6); at least 10 uF (B p2) | C40: 22 -> **6.3 uF at 5.36 V, 6.5 at 5.25 V** (typical curve). Two 10 uF kept 9.4 uF together, C40 alone as 10 uF 4.7. C44 4.7 uF, plus 13.8 uF of C45 and C48 and 20.7 uF of CP1, CP6 and CP9 on the same net | C | PASS by nominal value, which is all that B names. **The price:** on `h10` C44 stands 7.4 mm away, so the pin has 6.3 uF effective instead of the 9.4 of two near parts. Ripple: see the note below |
@@ -440,7 +440,7 @@ Impedance at the worst ball in mOhm, and the dip for 1 A in 10 ns:
 
 - **Time:** card set-up 6.26 ns of 6 (D2) and hold 3.65 of 2; radio 7.21 (D2) and 3.73. With the resistor 7 mm away up to 0.06 and 0.13 ns of the set-up are lost. **Hold is not provable:** no least output delay of U1 is published; the typical quarter period (H p42), 6.25 ns at 40 MHz, is used.
 - **If the driver of U1 had only 25 Ohm,** the card would still see 0.52 V, over its limit.
-- **Low level:** RC1 (100k, on the side of the card) lifts a low by about 12 mV when U1 drives, the pull-ups in U1 by about 50 mV when the card drives. The limit is 0.85 V.
+- **Low level:** RC1 (100k, on the side of U1) lifts a low by at most 8 mV when U1 drives (234 Ohm) and about 4 mV when the card drives, the pull-ups in U1 by about 50 mV when the card drives. The limit is 0.85 V.
 - **Assumed:** drivers 35 to 234 Ohm for the lowest level, 15 Ohm for the strongest card or radio; edge 0.3 ns for the peaks, up to 2 ns for the time; card 2 to 10 pF, radio and U1 2 to 5 pF. The peaks are without neighbours switching, set-up and hold with them. The tolerance of the resistors and the new tracks of h15 are not in it. "7 mm" is 7.0 to 8.7 mm on most lines, 6.7 on CMD of the radio.
 
 ## 3. USB-C (R4.06)
@@ -777,7 +777,7 @@ RW1 to RW5 (10k from +3V3 on WL_SDIO_CMD and D0 to D3) are gone since 29 Dec. Th
 | RC4, RC5, 10k to +3V3 | I2C1 on the header, PI7, PI8 | **No.** The bus is open drain, the pull-ups in U1 are 100 kOhm (H p36) and off after reset (HU p723) |
 | R5, R6, 10k to +3V3 | BT_UART_RTS_N, BT_UART_CTS_N, PG9, PG8 | Yes, if `bias-pull-up` (100 kOhm) is added to `uart1_rts_cts_pins`. Today the device tree sets none, so they stay |
 | R32, 100k to GND | AP_WAKE_BT, PG17 | Yes: the Bluetooth driver drives the line, and R2 leaves this resistor unfitted. R1 fits it |
-| RC1, RC3, 100k | TF_CMD (behind RS14, PF3), SDC0_DET_N (PF6) | Yes: 15 kOhm inside (H p36), on from reset (HU p705), and G p12 allows it |
+| RC1, RC3, 100k | SDC0_CMD (PF3), SDC0_DET_N (PF6) | Yes: 15 kOhm inside (H p36), on from reset (HU p705), and G p12 allows it |
 | R33, 33R in series | WL_SDIO_CLK | Not a pull resistor. Must stay **at U1**. Value: see below |
 | RS10 to RS14, 120R, and RW11 to RW15, 100R, in series | SDC0 and WL_SDIO, D0 to D3 and CMD | **No**, and not pull resistors. They hold the peak voltage at the card and at the radio inside the limits by calculation: section 9 |
 | R8, R9, 470R in series | UART0 on the header | Not pull resistors. Anywhere in the line |

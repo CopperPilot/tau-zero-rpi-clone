@@ -1053,16 +1053,18 @@
       "source": "Murata GRM035R60J475ME15-01A p2, 0.6 +/-0.09 x 0.3 +/-0.09 mm, 0.5 mm high"
     },
     "CP12": {
-      "lcsc": "C170153",
+      "lcsc": "C2981729",
+      "minimum_gap_mm": 0.2,
       "size_mm": [
         0.6,
         0.3
       ],
-      "source": "Samsung CL03A105MP3NSNC reference sheet A, 0.60 and 0.30 \u00b10.05 mm",
       "max_size_mm": [
-        0.65,
-        0.35
-      ]
+        0.69,
+        0.39
+      ],
+      "spacing_class": "0201",
+      "source": "Murata product page of GRT033C81A105ME13, 30 Dec 2026, 0.6, 0.3 and 0.3 mm high, each +/-0.09"
     },
     "CP14": {
       "lcsc": "C85923",
@@ -1205,30 +1207,32 @@
       "source": "Samsung MLCC catalogue, structure and dimensions, 0603: 1.60 x 0.80 mm. +/-0.20 mm counted, as for C96446"
     },
     "CS10": {
-      "lcsc": "C326573",
+      "lcsc": "C2169138",
+      "minimum_gap_mm": 0.2,
       "size_mm": [
         0.6,
         0.3
       ],
       "max_size_mm": [
-        0.63,
-        0.33
+        0.69,
+        0.39
       ],
-      "minimum_gap_mm": 0.2,
-      "source": "Yageo CC0201 tables 2 and 3, 470 nF X5R 6.3 V, dimension code BA",
-      "spacing_class": "0201"
+      "spacing_class": "0201",
+      "source": "Taiyo Yuden product page of MSASL063BC6474KFNB33, 30 Dec 2026, 0.6, 0.3 and 0.3 mm high, each +/-0.09"
     },
     "CS11": {
-      "lcsc": "C170153",
+      "lcsc": "C2981729",
+      "minimum_gap_mm": 0.2,
       "size_mm": [
         0.6,
         0.3
       ],
-      "source": "Samsung CL03A105MP3NSNC reference sheet A, 0.60 and 0.30 \u00b10.05 mm",
       "max_size_mm": [
-        0.65,
-        0.35
-      ]
+        0.69,
+        0.39
+      ],
+      "spacing_class": "0201",
+      "source": "Murata product page of GRT033C81A105ME13, 30 Dec 2026, 0.6, 0.3 and 0.3 mm high, each +/-0.09"
     },
     "CS12": {
       "lcsc": "C335103",
@@ -1259,16 +1263,18 @@
       "spacing_class": "0201"
     },
     "CS14": {
-      "lcsc": "C170153",
+      "lcsc": "C2981729",
+      "minimum_gap_mm": 0.2,
       "size_mm": [
         0.6,
         0.3
       ],
-      "source": "Samsung CL03A105MP3NSNC reference sheet A, 0.60 and 0.30 \u00b10.05 mm",
       "max_size_mm": [
-        0.65,
-        0.35
-      ]
+        0.69,
+        0.39
+      ],
+      "spacing_class": "0201",
+      "source": "Murata product page of GRT033C81A105ME13, 30 Dec 2026, 0.6, 0.3 and 0.3 mm high, each +/-0.09"
     },
     "CS15": {
       "lcsc": "C85923",
@@ -1327,18 +1333,18 @@
       "spacing_class": "0201"
     },
     "CS19": {
-      "lcsc": "C170153",
+      "lcsc": "C2981729",
+      "minimum_gap_mm": 0.2,
       "size_mm": [
         0.6,
         0.3
       ],
-      "source": "Samsung CL03A105MP3NSNC reference sheet A, 0.60 and 0.30 \u00b10.05 mm",
       "max_size_mm": [
-        0.65,
-        0.35
+        0.69,
+        0.39
       ],
-      "minimum_gap_mm": 0.2,
-      "spacing_class": "0201"
+      "spacing_class": "0201",
+      "source": "Murata product page of GRT033C81A105ME13, 30 Dec 2026, 0.6, 0.3 and 0.3 mm high, each +/-0.09"
     },
     "CS21": {
       "lcsc": "C15525",
@@ -1425,7 +1431,8 @@
       "source": "Murata product page of GRM035C80J225ME01, 30 Dec 2026, 0.6 +/-0.09 x 0.3 +/-0.09 mm, 0.5 +/-0.05 mm high"
     },
     "CS8": {
-      "lcsc": "C76932",
+      "lcsc": "C161457",
+      "minimum_gap_mm": 0.2,
       "size_mm": [
         0.6,
         0.3
@@ -1434,23 +1441,22 @@
         0.63,
         0.33
       ],
-      "minimum_gap_mm": 0.2,
-      "source": "Murata GRM033R60J224ME15 dimensions",
-      "spacing_class": "0201"
+      "spacing_class": "0201",
+      "source": "Murata product page of GRM033C80J224ME90, 30 Dec 2026, 0.6, 0.3 and 0.3 mm high, each +/-0.03"
     },
     "CS9": {
-      "lcsc": "C326573",
+      "lcsc": "C2169138",
+      "minimum_gap_mm": 0.2,
       "size_mm": [
         0.6,
         0.3
       ],
       "max_size_mm": [
-        0.63,
-        0.33
+        0.69,
+        0.39
       ],
-      "minimum_gap_mm": 0.2,
-      "source": "Yageo CC0201 tables 2 and 3, 470 nF X5R 6.3 V, dimension code BA",
-      "spacing_class": "0201"
+      "spacing_class": "0201",
+      "source": "Taiyo Yuden product page of MSASL063BC6474KFNB33, 30 Dec 2026, 0.6, 0.3 and 0.3 mm high, each +/-0.09"
     },
     "CU4": {
       "lcsc": "C315248",

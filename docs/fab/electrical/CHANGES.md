@@ -471,7 +471,7 @@ What the 0.5 Ohm did, by simulation ([STARTUP.md](STARTUP.md), `startup_sim.py`;
 ## Resistors in the SDIO lines, 2.2 uF at the SoC, CP15 out, 30 Dec 2026 (branch fab/serr, for h15)
 | Part | Change | LCSC | In the layout |
 |---|---|---|---|
-| RS10 to RS14 | new, 120 Ohm 0201 RC0201FR-07120RL, in SDC0_D0, D1, D2, D3 and CMD | C295718 | at most 7 mm of track from TF1. New nets TF_D0 to TF_D3 and TF_CMD between them and TF1; ED9, ED10 and RC1 are on that side |
+| RS10 to RS14 | new, 120 Ohm 0201 RC0201FR-07120RL, in SDC0_D0, D1, D2, D3 and CMD | C295718 | at most 7 mm of track from TF1. New nets TF_D0 to TF_D3 and TF_CMD between them and TF1; ED9 and ED10 are on that side, the pull-up RC1 stays on SDC0_CMD |
 | RW11 to RW15 | new, 100 Ohm 0201 RC0201FR-07100RL, in WL_SDIO_D0, D1, D2, D3 and CMD | C77623, already on the BOM | at most 7 mm of track from UW1. New nets UW1_D0 to UW1_D3 and UW1_CMD |
 | CS5 (VDD_CPU) | 100 nF -> 2.2 uF 6.3 V X6S 0201 GRM035C80J225ME01D | C5140319 | **land changes** to `lcsc:C_0201_0603Metric_C335103` |
 | CS7 (VDD_SYS) | 1 uF -> the same 2.2 uF | C5140319 | **land changes** to the same one: Murata asks for a gap of 0.23 to 0.30 mm, the old land has 0.18 |
@@ -485,3 +485,17 @@ What the 0.5 Ohm did, by simulation ([STARTUP.md](STARTUP.md), `startup_sim.py`;
 - **Why X6S:** it is rated to 105 C, X5R to 85 C. CS5 was X7S, 125 C.
 - **Height:** 0.55 mm at most, on the back, where 2.0 mm are allowed.
 - **Start:** 136 instead of 130 uF nominal on the core rails. [STARTUP.md](STARTUP.md) was calculated again and does not change. X gives no largest value: BRINGUP.md 11.12.
+
+## Seven X5R capacitors at the SoC and the PMIC to X6S, 30 Dec 2026 (branch fab/serr, for h15)
+| Part | Change, same value | LCSC | In the layout |
+|---|---|---|---|
+| CS8 (DXLDO_OUT, 220 nF) | GRM033R60J224ME15D -> GRM033C80J224ME90D, 6.3 V | C161457 | code only |
+| CS19 (VCC_EPHY, 1 uF) | CL03A105MP3NSNC -> GRT033C81A105ME13D, 10 V | C2981729 | code only |
+| CP12 (VREF of U2), CS11 (AC_VRA1), CS14 (VCC_IO), 1 uF | the same | C2981729 | **land changes** to `lcsc:C_0201_0603Metric_C335103`: same centres, pads 0.35 instead of 0.46 mm long |
+| CS9, CS10 (VRA1, VRA2, 470 nF) | CC0201KRX5R5BB474, 6.3 V -> MSASL063BC6474KFNB33, 10 V | C2169138 | **land changes** in the same way |
+
+- **Why:** X5R ends at 85 C, X6S at 105 C. By the heat map of `h14`, in 40 C air with radio and HDMI, these seven are at 78 to 81 C in the middle and 85 to 89 C at the hot end. So it is margin, not a cure: with everything in use all are over 105 C.
+- **Why the land:** the bodies of the new 1 uF and 470 nF are +/-0.09 mm. Murata asks for a gap of 0.23 to 0.30 mm for that, the old land has 0.18.
+- **CD2 to CD5 and CW27 keep C170153:** at most 84 C at the hot end. CW27 also sets the start of the 32 kHz clock.
+- **Not changed, X5R stays:** the 10 uF (C15525) keep more at small signal than the X6S part; no 4.7 uF X6S in 0201 (CS12) and no 47 uF at 6.3 V (C54) was found; for the 22 uF 10 V (C86295) the only candidate has no curve that was read.
+- **Capacitance left, typical:** 1 uF at 3.3 V 0.61 instead of 0.38 uF; 220 nF at 1.8 V 173 instead of 167 nF; 470 nF loses 9 instead of 31 % at 1.8 V.
