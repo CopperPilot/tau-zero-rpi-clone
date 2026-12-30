@@ -112,6 +112,8 @@ The rule of 3 mm to every supply pin is the pipeline's own number: the text of t
 
 ## Space round DDR_VREF: draft, not applied
 
+**30 Dec, the coordinator:** V1 to V4 and the target for the planes are to be accepted if the release board is inside all of them in the ball fields. They stand ready in [WAIVERS.md](../WAIVERS.md) as 42 to 46 with the figures of `h14`, not in force. `h14` is inside all five.
+
 Allwinner H616 Hardware Design Guide V1.0 s2.4, PDF p16 (printed 15): "Vref 走线与其他网络的间距大于 4W", spacing between the Vref trace and other nets greater than 4 W, W the trace width.
 It has no exception for GND, supplies, layers or ball fields, and does not say whose width. `tools/rescope/vref_space.py` takes the VREF track's own width. It judges the tracks and vias of VREF against the tracks, vias, pads and refilled pours of every other net. The lands of VREF itself are only shown. The H616 has no VREF pin: the net joins balls H1 and M8 of the DRAM, the divider, two capacitors and our test pad.
 
