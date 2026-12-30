@@ -353,7 +353,7 @@ No check holds the width, so nothing fails without this row. It records why we a
 
 ## Layer changes of the SD card clock: DRAFT B22, 30 Dec 2026, not applied
 
-**State after `h13`, 30 Dec (coordinator): not applied, the finding stays red. Decided with the figures of `h14`.** Two conditions are open:
+**Decided by the coordinator, 30 Dec: accepted for the release board once the calculated times on `h14` are inside the limits.** On `h14` (md5 43e7134c) the clock keeps the guide's 2 widths on its whole 31.9 mm. The row stands ready in [WAIVERS.md](../WAIVERS.md) as 39, not in force; `tools/test_sd_protection_6l.py` reads it and demands the 2 widths. **What was open after `h13`:**
 - **The source condition was not met with the firmware before 30 Dec (50 MHz). With the 40 MHz image it is, by calculation, on a route planned for `h14`; to be read again on `h14` itself.** It says that the clock is high and low for at least 7 ns. With the drive level of the image before 30 Dec it was not, see "Crosstalk" below. The older figure of 7.06 ns holds only for a driver of up to 70 ohm.
 - **The spacing is missed,** NVIDIA's and the H616 guide's.
 
@@ -678,6 +678,8 @@ Step `reset-dram` of `rea/critical.json`. The owner moved "DDR3L start" to R9 on
 Scripts: `tools/rescope/ddr_eye.py`. The comparison of the two boards is not in the repository.
 
 ## Supply vias of four small capacitors: DRAFTS B28 to B31, 30 Dec 2026, not applied
+
+**Decided by the coordinator, 30 Dec, with the figures of `h14` (md5 43e7134c):** B28 (1.418 mm) and B29 (1.271 mm) accepted, to be entered with those of the release board, see [WAIVERS.md](../WAIVERS.md) 40 and 41. B30 (0.973 mm) is not accepted, `h15` is to cure it. B31 fell away: CC6 has a via at 0.45 mm.
 
 `board.decoupling` asks for a via within 0.7 mm of each pad of a capacitor, and that this via meets a pour on a power layer. A rail without such a pour, as +1V8 (CS13) on our board, is asked for something else: the via has to lead on, on another layer, to a further via or pad of the rail. Four supply pads miss it and stay red on `h14` unless D finds room. **Measured on a copy of an unfinished `h14`: D's file of 30 Dec 13:29, md5 f9ad57b5, with its zones filled again, md5 60e565c2. To be read again on the released one.**
 
