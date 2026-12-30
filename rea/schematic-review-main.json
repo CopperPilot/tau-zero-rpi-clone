@@ -1,0 +1,8 @@
+{
+ "board": "main",
+ "verdict": "PASS",
+ "round": 11,
+ "design_digest": "b2a3e6bc2f04730f",
+ "summary": "Commit aab1241 (same hardware/ at fe42342). As a93efba (round 10) except CP15, back between +1V35_VCC_DRAM and GND as in c58967a (1 uF, C170153, lcsc:C_0201_0603Metric), and a note beside it. 259 parts, 333 nets, only CP15's two pins added, ERC 0, page 3 reads correctly. Stated limit: CS19 is 0.4 K over the 85 C of X5R at the hot end by the author's heat map. Not covered here: the memory margins given as the reason for CP15 (603 and 142 ps), the heat map and TABLES 2g were not repeated; lands are checked in 02.03 on h15; TF1's land for the (21) version is inferred from C114218.",
+ "findings": []
+}

@@ -124,6 +124,7 @@ PROVES = {
 ITEM = re.compile(r"^- \[(.)\] (R\d+\.\d+)\b(.*)$", re.M)
 SHEETS = 7
 PACKAGE_ROWS = 14
+REVIEW = "schematic-review-main.json"
 
 
 @dataclass
@@ -141,7 +142,7 @@ class Release:
         self.root, self.out, self.rows = Path(root), Path(out), []
         self.logs = self.out / "logs"
         self.logs.mkdir(parents=True, exist_ok=True)
-        self.checklist, self.open, self.accepted, self.moved, self.red = [], [], [], [], []
+        self.checklist, self.open, self.accepted, self.moved, self.red, self.by_hand = [], [], [], [], [], []
         self.hide = [(str(rea), "<rea>"), (str(self.out / "clone"), "."), (str(self.out), "<out>"), (sys.executable, "python"), *hide]
 
     def clean(self, text):
@@ -227,9 +228,13 @@ class Release:
         if self.red:
             lines += ["", f"**Other open errors of the same gates: {len(self.red)}.** Each needs a cure, a row or an answer.", "",
                       "| Where | Finding |", "|---|---|", *(cells(*a) for a in self.red)]
+        if self.by_hand:
+            lines += ["", "## Set by hand, left out, or changed after the export", "",
+                      "tools/rescope/set_by_hand.py, from the tables that the tools use. What a script does in code is written there by hand.", "",
+                      "| Where | What | Set to, or left out | Reason or source |", "|---|---|---|---|", *(cells(*r) for r in self.by_hand)]
         lines += ["", *self.checklist, ""]
         (self.out / "RELEASE.md").write_text("\n".join(lines))
-        (self.out / "release.json").write_text(json.dumps(dict(passed=ok, failed=self.failed, open_items=self.open, accepted_by_owner=self.accepted, moved_to_r9=self.moved, other_open=self.red, rows=[asdict(r) for r in self.rows]), indent=1) + "\n")
+        (self.out / "release.json").write_text(json.dumps(dict(passed=ok, failed=self.failed, open_items=self.open, accepted_by_owner=self.accepted, moved_to_r9=self.moved, other_open=self.red, set_by_hand=self.by_hand, rows=[asdict(r) for r in self.rows]), indent=1) + "\n")
         return ok
 
 
@@ -270,6 +275,17 @@ def read_left(rel, gate, path):
     rel.moved += [m for m in moved if m not in rel.moved]
     rel.accepted += [k for k in known if k not in rel.accepted]
     rel.red += [x for x in rest if x not in rel.red and not x[1].startswith("[checklist]")]
+
+
+def by_hand(rel):
+    """The list of everything that is set by hand. Without it the run fails: nobody would see what is missing."""
+    try:
+        from rescope import set_by_hand
+        rel.by_hand = set_by_hand.rows(rel.root)
+        lost = [r[1] for r in rel.by_hand if "NOT ENTERED" in r[3]]
+        rel.add("List of what is set by hand", "set_by_hand.py", 0, bool(rel.by_hand) and not lost, f"no source: {', '.join(lost)}" if lost else f"{len(rel.by_hand)} entries, listed below")
+    except Exception as exc:  # noqa: BLE001
+        rel.add("List of what is set by hand", "set_by_hand.py", "missing", False, f"{type(exc).__name__}: {exc}")
 
 
 def known_faults(rel, path):
@@ -694,6 +710,9 @@ def inside(args):
         script, *rest = line.split()
         rel.tool(f"tools/{script}", rest, silent=script in SILENT)
     calculations(rel)
+    if (ROOT / "rea" / REVIEW).is_file():       # the gate compares its digest with the schematic, so an old review does not pass
+        (ROOT / "build/rea").mkdir(parents=True, exist_ok=True)
+        shutil.copy2(ROOT / "rea" / REVIEW, ROOT / "build/rea" / REVIEW)
     rel.tool("tools/rescope/impedance_table.py", [ROOT / PCB, reports / "impedance-table.txt"], item="Impedance table")
     rel.tool("tools/hard_constraints.py", ["--write", reports / "hard-constraints.md"], item="Hard constraints", judge=verdict)
     rel.tool("tools/mechanical_check.py", ["--write", reports / "mechanical.md"], item="3D check", judge=verdict)
@@ -737,6 +756,7 @@ def inside(args):
         checklist(rel, (ROOT / "docs/rescope/CHECKLIST.md").read_text())
     except OSError as exc:
         rel.add("Checklist read", "docs/rescope/CHECKLIST.md", "missing", False, exc)
+    by_hand(rel)
     passed = rel.write(head)
     print(f"{len(rel.open)} open checklist items are not proven by this script: {', '.join(rel.open)}")
     return 0 if passed else 1
