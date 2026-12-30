@@ -129,3 +129,12 @@ def test_the_x6s_part_has_its_own_curve_and_temperature():
     assert abs(typical.z(np.array([1e8]))[0]) == pytest.approx(82.9e-3, rel=.03)                # maker: 82.9 mOhm at 100 MHz
     x5r = [pdn.Part("CL05A106MQ5NUNC", .95, w).C for w in (False, True)]
     assert x5r[1] == pytest.approx(x5r[0] * .8 * .85 * .95)
+
+
+@pytest.mark.parametrize("mpn, volt, typical, tolerance, mohm", [       # uF left at small signal, maker's |Z| at 100 MHz
+    ("GRT033C81A105ME13D", 3.3, .467, .8, 106.5), ("GRM033C80J224ME90D", 1.8, .144, .8, 136.9), ("MSASL063BC6474KFNB33", 1.8, .380, .9, 103.2)])
+def test_the_other_x6s_parts(mpn, volt, typical, tolerance, mohm):
+    small, worst = (pdn.Part(mpn, volt, w) for w in (False, True))
+    assert small.C == pytest.approx(typical * 1e-6, rel=.01) and small.size == (.6, .3)
+    assert worst.C == pytest.approx(small.C * tolerance * .78 * .95)
+    assert abs(pdn.Part(mpn, 0., False).z(np.array([1e8]))[0]) == pytest.approx(mohm * 1e-3, rel=.03)
