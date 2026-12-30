@@ -15,7 +15,7 @@ sys.path[:0] = [p for p in (str(ROOT / "tools"),) if p not in sys.path]
 import jlc_angles  # noqa: E402
 import jlc_preview  # noqa: E402
 import review_package  # noqa: E402
-from rescope import cap_vias, waiver_rows  # noqa: E402
+from rescope import cap_vias, control_paths, edge_rails, waiver_rows  # noqa: E402
 
 SEEN = {"C2870458": "seen in JLCPCB's preview of 29 Dec 2026", "C117562": "by geometry only, no picture yet", "C50311081": "seen in JLCPCB's preview of 30 Dec 2026, on the top",
         "C600583": "by geometry only: look at the stripe in the preview"}
@@ -27,8 +27,32 @@ STEPS = [
     ("Files", "STEP file", "its list of styles is sorted", "tools/review_package.py, sort_step_styles(), same reason"),
     ("Files", "drill maps", "deleted", "tools/review_package.py: JLCPCB would read them as another layer"),
     ("Files", "Gerber zip", "packed again with impedance-table.txt in it", "tools/review_package.py"),
+    ("Library", "silkscreen of U6, DP40 and the 0603 capacitors", "changed against the supplier's footprint: lines that lay on lands or too near to a neighbour are gone", "hardware/lcsc.pretty, docs/fab/electrical/CHANGES.md. No land changes"),
+    ("Library", "DP40", "no copper ring on inner layers where no net joins", "hardware/lcsc.pretty: room for tracks and planes"),
     ("BOM, CPL", "test points and mounting holes", "left out: " + ", ".join(review_package.BARE), "tools/review_package.py, BARE: nothing to buy or place"),
 ]
+# Tables of docs/fab/electrical whose board mark somebody types in, and what the run does with their figures
+TABLES = {
+    "TABLES.md 1d": "only the mark is compared. derating.py works with voltages from it, typed in there",
+    "TABLES.md 5d": "**every line is compared** with field.py and cooling.py of this run",
+    "TABLES.md 5e": "only the mark is compared. necks.py calculates again and judges the limit, not the text",
+    "TABLES.md 6b": "only the mark is compared. antenna.py judges the copper of the loop; matching and link are not calculated again",
+    "TABLES.md 9": "only the mark is compared. ddr_gate.sh calculates the memory again and judges its margins, not the text; the other links are not calculated again",
+    "TABLES.md 10": "only the mark is compared. spacer.py runs, plate.py does not",
+    "STARTUP.md": "only the mark is compared. startup_sim.py and its tests calculate again, against figures in the tests, not against this text",
+}
+
+
+def stencil(root):
+    """(footprint, what is set) for every footprint of the schematic with a paste margin or paste openings of its own."""
+    used = set(re.findall(r'"Footprint" "lcsc:([^"]+)"', "".join(p.read_text() for p in (root / "hardware").glob("*.kicad_sch"))))
+    for path in sorted((root / "hardware/lcsc.pretty").glob("*.kicad_mod")):
+        if path.stem in used:
+            text = path.read_text()
+            said = [f"paste margin {m} mm" for m in sorted(set(re.findall(r"\(solder_paste_margin(?:_ratio)? ([-\d.]+)\)", text)))]
+            own = len(re.findall(r'\(pad ""(?:(?!\(pad ).)*?\(layers "F\.Paste"\)', text, re.S))
+            if said or own:
+                yield path.stem, ", ".join(said + [f"{own} openings of their own"] * bool(own))
 
 
 def rows(root=ROOT):
@@ -63,11 +87,24 @@ def rows(root=ROOT):
     out.append(("Limit", "solder mask web", f"two pins on one land by the maker's drawing: {', '.join(mask)}", "rea/tau-zero-rpi-clone.mask-web.json"))
     joints = json.loads((root / "rea/tht-smd-6l.json").read_text())
     out.append(("Limit", f"parts nearer than {joints['under_mm']} mm to a plated land", "a record of the known ones, a new or nearer one fails", "rea/tht-smd-6l.json"))
+    out += [("Stencil", name, said, "hardware/lcsc.pretty. At U1, U2 and U61 set by us, the supplier has none") for name, said in stencil(root)]
+    for ref, why in edge_rails.OVERHANG.items():
+        out.append(("Limit", f"{ref}, distance to the board edge", "not asked", f"tools/rescope/edge_rails.py, OVERHANG: {why}"))
+    out.append(("Limit", ", ".join(sorted(control_paths.UNUSED)), "pins without a track to check; one that gets a net stops the check", "tools/rescope/control_paths.py, UNUSED"))
+    for name, rule in re.findall(r'\(rule "([^"]+)"(.*?)(?=\n\(rule|\Z)', (root / "hardware/tau-zero-rpi-clone.kicad_dru").read_text(), re.S):
+        said = "; ".join(" ".join(c.split()) for c in re.findall(r"\(constraint ((?:[^()]|\([^()]*\))*)\)", rule))
+        out.append(("Limit", f"DRC rule {name}", said, "hardware/tau-zero-rpi-clone.kicad_dru, a rule of our own"))
     spec = (root / "rea/spec.yaml").read_text()
     for ref, code, pin in re.findall(r"- ref: (\w+)\n\s+lcsc: (\w+)\n\s+pin: '?(\w+)", spec.partition("open_rail_pins:")[2]):
         out.append(("Limit", f"{ref}.{pin}, {code}", "open rail pin, declared", "rea/spec.yaml, electrical.open_rail_pins, row 26"))
     if release.PIN[0] != "v420":
         out.append(("Run", "pipeline", f"{release.PIN[0]} `{release.PIN[1][:7]}`, a branch of its own", "tools/release.py, PIN"))
+    out += [("Text", f"figures in {name}", said, "docs/fab/electrical, tools/rescope/waiver_rows.py") for name, said in TABLES.items()]
+    ticked = [item for box, item, _ in release.ITEM.findall((root / "docs/rescope/CHECKLIST.md").read_text()) if box == "x"]
+    out.append(("Checklist", ", ".join(ticked), f"{len(ticked)} items ticked by hand, not repeated in the run", "docs/rescope/CHECKLIST.md"))
+    out += [("Checklist", item, "proven by: " + ", ".join(names), "tools/release.py, PROVES. Which rows prove it was chosen by hand") for item, (_, names) in release.PROVES.items()]
+    out.append(("Signature", "rea/checklist-approval.json, rea/evidence, rea/reviews, rea/prototype.json, rea/schematic-review-main.json", "judgement of a reviewer, no measurement", "the gates compare checksums, not what was judged"))
+    out.append(("Run", f"{len({p for p, *_ in release.ACCEPTED + release.MARGINS})} points accepted by the owner, {len(release.MOVED)} decisions that move steps to R9", "red and counted as failed, listed apart", "tools/release.py, ACCEPTED, MARGINS and MOVED; the two sections above"))
     reasons = {}
     for gate, why in release.NOT_OURS.items():
         reasons.setdefault(why, []).append(gate)
