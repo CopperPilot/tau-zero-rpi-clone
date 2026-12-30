@@ -93,9 +93,9 @@ BLOCKS = {
         key_parts=["U1", "UD1", "RD1", "RD2", "RD3", "RD4", "RD5", "RD6"], reference="hardware/ddr3_memory.kicad_sch, docs/rescope"),
     "hdmi_sd_gpio_fpc": dict(
         purpose="Mini-HDMI Type-C transmitter interface (HDMI1, A71-05H4-111N1) with its own 5V switch (U5), 2SK3018 DDC level "
-                "shifters (Q4, Q5) and a B5819WS on CEC (D17), MicroSD card slot (TF1), 40-pin 2x20 2.54mm GPIO header (DP40), and "
+                "shifters (Q4, Q5) and a B5819WS on CEC (D17), 40-pin 2x20 2.54mm GPIO header (DP40), and "
                 "24-pin 0.5mm FPC expansion connector (J1) carrying USB2/3, LRADC, PWRON, CIR-RX, 5V through a switch shared with DP40 (U9), +3V3 and GND.",
-        key_parts=["HDMI1", "U5", "TF1", "DP40", "J1", "U9", "Q4", "Q5", "D17"]),
+        key_parts=["HDMI1", "U5", "DP40", "J1", "U9", "Q4", "Q5", "D17"]),
     "usbc_leds_wifi": dict(
         purpose="Dual USB-C receptacles (TYPEC1 USB0 OTG with 5.1K CC1/CC2 pull-downs and PESD24VF1BLYL clamps ED2..ED4; TYPEC2 USB1 "
                 "host with the TUSB320LI CC controller U7 and VBUS switch U4), and status LEDs (D1 red, D2 green).",
@@ -105,7 +105,11 @@ radio = dict(id="wifi_ap6212",
              purpose="AMPAK AP6212 Wi-Fi 4 + BT 4.1 module (UW1) on SDIO and UART, 26MHz crystal (YW1), 32.768kHz oscillator (Y3) with a "
                      "supply filter (RW22, CW27), core buck inductor (LW1), and the chip antenna (ANT1) behind R10.",
              key_parts=["UW1", "YW1", "Y3", "RW22", "CW27", "LW1", "R10", "ANT1"], reference="hardware/wifi_ap6212.kicad_sch")
-e["blocks"] = [row | BLOCKS.get(row["id"], {}) for row in e["blocks"] if row["id"] != radio["id"]] + [radio]
+card = dict(id="microsd_testpads",
+            purpose="MicroSD card slot and test pads: the boot card (TF1) with its ESD parts (ED9, ED10) "
+                    "and card detect (RC3, CC2), and test pads TP2 to TP13 for the rails, GND and PWRON.",
+            key_parts=["TF1", "ED9", "ED10", "RC1", "RC3", "CC1", "CC2", "TP13"], reference="hardware/microsd_testpads.kicad_sch")
+e["blocks"] = [row | BLOCKS.get(row["id"], {}) for row in e["blocks"] if row["id"] not in (radio["id"], card["id"])] + [radio, card]
 # One ball pair of each DRAM group. The old four pairs were LPDDR4 balls.
 spi = [p for p in e["nets_must_connect"] if not any(q.startswith("UD1.") for q in p)]
 e["nets_must_connect"] = [["U1.T14", "UD1.J7"], ["U1.U14", "UD1.K7"], ["U1.P18", "UD1.N3"], ["U1.V15", "UD1.K9"]] + spi
@@ -158,11 +162,11 @@ kept = [row for row in d["bom"] if not taken & set(row["refs"]) and not gone & s
 d["bom"] = kept[:1] + FIXED + kept[1:]
 need = {row["id"]: row for row in d["requirements"]}
 need["R2_SCHEMATIC_TOPOLOGY"].update(
-    how_met="Complete hierarchical schematic in hardware/ (hardware/tau-zero-rpi-clone.kicad_sch + 6 sub-sheets: power_pmic, "
-            "soc_core_clock_flash, ddr3_memory, hdmi_sd_gpio_fpc, usbc_leds_wifi, wifi_ap6212): Allwinner H616/H618 ball assignments, AXP313A "
+    how_met="Complete hierarchical schematic in hardware/ (hardware/tau-zero-rpi-clone.kicad_sch + 7 sub-sheets: power_pmic, "
+            "soc_core_clock_flash, ddr3_memory, hdmi_sd_gpio_fpc, usbc_leds_wifi, wifi_ap6212, microsd_testpads): Allwinner H616/H618 ball assignments, AXP313A "
             "PL0/PL1 I2C and rail tree, 16-bit DDR3L mapping, SPI0 NOR flash, SDIO1 Wi-Fi, Mini-HDMI, USB0 FEL OTG / USB1 Host, and "
             "24-pin/40-pin I/O. Memory and radio differ from the reference: firmware/BRINGUP.md lists the changes.",
-    quantity="Top sheet + 6 hierarchical sub-sheets, 0 ERC errors")
+    quantity="Top sheet + 7 hierarchical sub-sheets, 0 ERC errors")
 need["R3_6LAYER_IMPEDANCE_POFV"].update(
     how_met="JLCPCB 6-layer stackup JLC06101H-1080B (1.0 mm, 0.0764 mm 1080 outer prepregs), through vias only. In1.Cu and In3.Cu carry "
             "GND, In4.Cu carries power, F.Cu, In2.Cu and B.Cu carry signals. Project min_clearance = 0.09 mm, min_track_width = 0.09 mm and "

@@ -1,10 +1,10 @@
 # Block plan of the schematic, read by the gates schematic.plan and schematic.drawing. Written after the drawing of 30 Dec.
 signal_flow: 5 V enters at TYPEC1 (page 2) and passes the eFuse U6. Page 3 makes the rails. The SoC (page 4) boots from card or flash, uses the
-  memory (page 5) and drives HDMI, card, header and FPC (page 6) and the radio (page 7).
+  memory (page 5) and drives HDMI, header and FPC (page 6), the card (page 8) and the radio (page 7).
 sheets:
 - file: tau-zero-rpi-clone.kicad_sch
   title: Top-level architecture
-  shows: the six sheets, the rail tree and the signal groups between the sheets
+  shows: the seven sheets, the rail tree and the signal groups between the sheets
 - file: usbc_leds_wifi.kicad_sch
   title: Dual USB-C, input protection and LEDs
   shows: both USB-C ports, the input eFuse, the 5 V switch of the host port, LEDs
@@ -13,16 +13,19 @@ sheets:
   shows: PMIC, 3.3 V buck, 5 V buck-boost, analog 1.8 V
 - file: soc_core_clock_flash.kicad_sch
   title: SoC, clock and flash
-  shows: H616 in four units, crystal, straps, boot flash, reset, test pads
+  shows: H616 in four units, crystal, straps, boot flash, reset
 - file: ddr3_memory.kicad_sch
   title: 512MB DDR3L x16 SDRAM
   shows: the memory with its supply, reference and terminations
 - file: hdmi_sd_gpio_fpc.kicad_sch
-  title: Mini-HDMI, MicroSD, header and FPC
-  shows: the four connectors to the outside with their protection
+  title: Mini-HDMI, header and FPC
+  shows: the three connectors to the outside with their protection
 - file: wifi_ap6212.kicad_sch
   title: Wi-Fi and Bluetooth
   shows: the radio module, its clocks, supply and antenna
+- file: microsd_testpads.kicad_sch
+  title: MicroSD slot and test pads
+  shows: the boot card with its protection, card detect, and the bare pads of every rail
 blocks:
 - id: usb0
   title: USB0 OTG & 5V Power Input (TYPEC1)
@@ -132,8 +135,8 @@ blocks:
 - id: testpads
   title: BRING-UP TEST PADS
   purpose: Bare pads to measure every rail and to start U2
-  sheet: soc_core_clock_flash.kicad_sch
-  area: right, bottom
+  sheet: microsd_testpads.kicad_sch
+  area: bottom
   refs: [TP2, TP3, TP4, TP5, TP6, TP7, TP8, TP9, TP10, TP11, TP12, TP13]
   in: all rails
   out: PWRON
@@ -197,8 +200,8 @@ blocks:
 - id: sd
   title: MicroSD Push-Push Boot Card Slot & Card-Detect (TF1)
   purpose: Boot card
-  sheet: hdmi_sd_gpio_fpc.kicad_sch
-  area: bottom left
+  sheet: microsd_testpads.kicad_sch
+  area: top
   refs: [TF1, CC1, CC2, RC1, RC3, ED9, ED10]
   in: SDC0_*, +3V3
   out: SDC0_DET_N

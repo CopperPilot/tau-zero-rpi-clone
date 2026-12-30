@@ -34,9 +34,10 @@ Question: does the maker publish an errata sheet or a known fault for the part? 
 | UD1 K4B4G1646E | Web search | Nothing found |
 | U3 SY8089A, Y3 TG-3541CE | Web search | Nothing found. A distributor lists SY8089AAAC, a sister code of U3, as not recommended for new designs |
 
-**U6, new in SLVSFC9C (Rev. C, May 2026, p. 7):** the voltage at IN may rise at most 100 V/us and fall at most 10 V/us, absolute maximum. Our tables use Rev. B (March 2022), which has no such limit. Our estimate, not measured, with C5 taken as 2 uF at 5 V:
+**U6, new in SLVSFC9C (Rev. C, May 2026, p. 7):** the voltage at IN may rise at most 100 V/us and fall at most 10 V/us, absolute maximum. The electrical tables (`docs/fab/electrical/TABLES.md`, section 3) use Rev. C and hold the row; only the pin and land check of this file was made with Rev. B, whose pins and lands are the same. Our estimate, not measured, with C5 taken as 2 uF at 5 V:
 
 - Plugging in, cable of 0.3 uH: about 6.5 V/us. Inside.
+- The voltage also rings when the cable is plugged in, so it falls about as fast as it rises. Without damping: about 6.5 V/us for 0.3 uH and 2 uF, but 11.7 V/us for 0.1 uH and 2 uF, over the limit. **Open** until the ringing is calculated with damping.
 - Pulling the plug at the most U6 lets through, 2.96 A: about 1.5 V/us. Inside.
 - **A dead short at the plug itself, 20 nH assumed: about 25 V/us, over the 10 V/us.** This is a fault, not use. The rest of Rev. C against Rev. B is only numbering, by TI's own list on p. 65.
 

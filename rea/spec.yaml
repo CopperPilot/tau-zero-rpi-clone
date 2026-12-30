@@ -143,8 +143,8 @@ fidelity:
     implement: pcb
     source: photo
     confidence: high
-    notes: Abracon AANI-CH-0070-T on the top edge, in place of the coaxial receptacle of the photo. Position and size
-      here are those of the photo
+    notes: Abracon AANI-CH-0070-T on the top edge, in place of the coaxial receptacle of the photo. Position and size here
+      are those of the photo
   - id: F_GPIO40
     name: 40-pin 2x20 2.54mm GPIO header (DP40)
     kind: port
@@ -232,13 +232,11 @@ electrical:
     reference: hardware/ddr3_memory.kicad_sch, docs/rescope
   - id: hdmi_sd_gpio_fpc
     purpose: Mini-HDMI Type-C transmitter interface (HDMI1, A71-05H4-111N1) with its own 5V switch (U5), 2SK3018 DDC level
-      shifters (Q4, Q5) and a B5819WS on CEC (D17), MicroSD card slot (TF1), 40-pin 2x20 2.54mm GPIO header (DP40), and 24-pin
-      0.5mm FPC expansion connector (J1) carrying USB2/3, LRADC, PWRON, CIR-RX, 5V through a switch shared with DP40 (U9),
-      +3V3 and GND.
+      shifters (Q4, Q5) and a B5819WS on CEC (D17), 40-pin 2x20 2.54mm GPIO header (DP40), and 24-pin 0.5mm FPC expansion
+      connector (J1) carrying USB2/3, LRADC, PWRON, CIR-RX, 5V through a switch shared with DP40 (U9), +3V3 and GND.
     key_parts:
     - HDMI1
     - U5
-    - TF1
     - DP40
     - J1
     - U9
@@ -274,6 +272,19 @@ electrical:
     - R10
     - ANT1
     reference: hardware/wifi_ap6212.kicad_sch
+  - id: microsd_testpads
+    purpose: 'MicroSD card slot and test pads: the boot card (TF1) with its ESD parts (ED9, ED10) and card detect (RC3, CC2),
+      and test pads TP2 to TP13 for the rails, GND and PWRON.'
+    key_parts:
+    - TF1
+    - ED9
+    - ED10
+    - RC1
+    - RC3
+    - CC1
+    - CC2
+    - TP13
+    reference: hardware/microsd_testpads.kicad_sch
   nets_must_connect:
   - - U1.T14
     - UD1.J7
@@ -952,11 +963,12 @@ requirements:
   quantity: 65.0 x 30.0 mm, R=3.0 mm, hardware/ single source of truth
 - id: R2_SCHEMATIC_TOPOLOGY
   text: Match public reference schematic PDF so mainline Linux (sun50i-h618 Zero 2W DTS) and U-Boot run unmodified
-  how_met: 'Complete hierarchical schematic in hardware/ (hardware/tau-zero-rpi-clone.kicad_sch + 6 sub-sheets: power_pmic,
-    soc_core_clock_flash, ddr3_memory, hdmi_sd_gpio_fpc, usbc_leds_wifi, wifi_ap6212): Allwinner H616/H618 ball assignments,
-    AXP313A PL0/PL1 I2C and rail tree, 16-bit DDR3L mapping, SPI0 NOR flash, SDIO1 Wi-Fi, Mini-HDMI, USB0 FEL OTG / USB1 Host,
-    and 24-pin/40-pin I/O. Memory and radio differ from the reference: firmware/BRINGUP.md lists the changes.'
-  quantity: Top sheet + 6 hierarchical sub-sheets, 0 ERC errors
+  how_met: 'Complete hierarchical schematic in hardware/ (hardware/tau-zero-rpi-clone.kicad_sch + 7 sub-sheets: power_pmic,
+    soc_core_clock_flash, ddr3_memory, hdmi_sd_gpio_fpc, usbc_leds_wifi, wifi_ap6212, microsd_testpads): Allwinner H616/H618
+    ball assignments, AXP313A PL0/PL1 I2C and rail tree, 16-bit DDR3L mapping, SPI0 NOR flash, SDIO1 Wi-Fi, Mini-HDMI, USB0
+    FEL OTG / USB1 Host, and 24-pin/40-pin I/O. Memory and radio differ from the reference: firmware/BRINGUP.md lists the
+    changes.'
+  quantity: Top sheet + 7 hierarchical sub-sheets, 0 ERC errors
 - id: R3_6LAYER_IMPEDANCE_POFV
   text: 6-layer PCB with controlled impedance, JLCPCB 0.09 mm / 0.20 mm rules, dog-bone/POFV BGA escape, and senior-grade
     high-speed routing
