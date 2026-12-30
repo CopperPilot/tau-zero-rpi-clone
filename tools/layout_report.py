@@ -30,7 +30,7 @@ LIMITS = ("test_pair_skew_keeps_the_old_limits", "test_spacing_to_other_groups_k
 TESTS = ["test_assembly_6l.py", "test_board_current.py", "test_bulk_place_6l.py", "test_bus.py", "test_cec_6l.py", "test_control_paths_6l.py", "test_converter_caps_6l.py",
          "test_critical_6l.py", "test_dram_caps_6l.py", "test_dram_clock_6l.py", "test_fitted_parts_6l.py", "test_header_6l.py", "test_lands_6l.py",
          "test_orientation_6l.py", "test_patterns.py", "test_power_6l.py", "test_process_6l.py", "test_radio_connections_6l.py",
-         "test_reference.py", "test_rf_6l.py", "test_same_net_6l.py", "test_sd_protection_6l.py", "test_sections.py", "test_spec_6l.py",
+         "test_reference.py", "test_rf_6l.py", "test_rf_neighbours_6l.py", "test_same_net_6l.py", "test_sd_protection_6l.py", "test_sections.py", "test_spec_6l.py",
          "test_startup.py", "test_stencil_6l.py", "test_transistor_positions_6l.py", "test_usb_6l.py", "test_vcc_pg_6l.py",
          *(f"test_limits_6l.py::{t}" for t in LIMITS)]
 TESTS_NOT = ["test_answers_6l.py", "test_antenna_link_6l.py", "test_channel_6l.py", "test_ddr_eye_6l.py", "test_pair_link_6l.py", "test_pdn_6l.py", "test_sync_board_6l.py", "test_ball_vias_6l.py", "test_both_faces_6l.py", "test_check_design_6l.py", "test_checkpoint_6l.py", "test_data_vias_6l.py", "test_ddr_timing_6l.py", "test_five_volt_6l.py", "test_hard_constraints_6l.py",
