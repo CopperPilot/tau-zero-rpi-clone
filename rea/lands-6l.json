@@ -193,5 +193,11 @@
       "Y3": "C1987384"
     },
     "bottom_refs": "any"
+  },
+  "Murata LQP03HQ on the C_0201 land": {
+    "parts": {
+      "CW29": "C1329438"
+    },
+    "bottom_refs": "any"
   }
 }

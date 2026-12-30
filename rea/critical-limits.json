@@ -1760,6 +1760,68 @@
      }
     },
     "bottom_refs": "any"
+   },
+   "Murata LQP03HQ on the C_0201 land": {
+    "source": "KiCad C_0201_0603Metric, 0.46 x 0.40 mm lands with 0.18 mm between them, kept so that the copper stays. The Murata sheet JELF243C-0021H-01, 12.1, asks for 0.30 mm between the lands, 0.90 mm over both and 0.25 to 0.30 mm width: ours are 0.18 mm, 1.10 mm and 0.40 mm. JLCPCB's library (EasyEDA package L0201 of C1329438, read 30 Dec 2026) has 0.18 mm, 0.92 mm and 0.32 mm: the same gap as ours, length and width closer to Murata. The paste openings, 0.318 x 0.36 mm, stand 0.37 mm apart. Mask opening 1:1 leaves a web of 0.18 mm, JLCPCB makes 0.10 mm (jlcpcb.com/capabilities/pcb-capabilities, 1 oz, green). Fits 0201 parts of other makers, CW29 is retuned on the first board (R9.10)",
+    "sha256": "7c8565af0e8d602eed9d3b0f1c97516289fd2813eebbcf2869afec8273f2e045",
+    "basis": "engineering choice",
+    "lands": {
+     "1": {
+      "at": [
+       -0.32,
+       0
+      ],
+      "size": [
+       0.46,
+       0.4
+      ],
+      "shape": "roundrect",
+      "corner_ratio": 0.25
+     },
+     "2": {
+      "at": [
+       0.32,
+       0
+      ],
+      "size": [
+       0.46,
+       0.4
+      ],
+      "shape": "roundrect",
+      "corner_ratio": 0.25
+     }
+    },
+    "bottom_refs": "any",
+    "separate_paste": {
+     "1": {
+      "at": [
+       -0.345,
+       0
+      ],
+      "size": [
+       0.318,
+       0.36
+      ],
+      "shape": "roundrect",
+      "corner_ratio": 0.25
+     },
+     "2": {
+      "at": [
+       0.345,
+       0
+      ],
+      "size": [
+       0.318,
+       0.36
+      ],
+      "shape": "roundrect",
+      "corner_ratio": 0.25
+     }
+    },
+    "offset_paste_pins": [
+     "1",
+     "2"
+    ]
    }
   }
  },
