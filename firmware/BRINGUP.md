@@ -172,8 +172,8 @@ last column says.
 
 | Trial | Build | Setting | When |
 |---|---|---|---|
-| 1 | `./build.sh` (`DRAM=480-cl8`, the recorded image) | 480 MHz, CL8/CWL6, patch 0002, command drive `CA_DRI` 0x0e0e | First board, first start. This is the setting the board is designed for |
-| 2 | `DRAM=480-ca1c12 ./build.sh` | As trial 1, but command drive `CA_DRI` 0x1c12, stronger (image before 30 December) | If trial 1 does not train (SPL prints "This DRAM setup is currently not supported", resets or hangs) or has errors. Only this one value changes |
+| 1 | `./build.sh` (`DRAM=480-cl8`, the recorded image) | 480 MHz, CL8/CWL6, patch 0002, command drive `CA_DRI` 0x0e0e, termination `DX_ODT` 0x08080808 | First board, first start. This is the setting the board is designed for |
+| 2 | `DRAM=480-ca1c12 ./build.sh` | As trial 1, but command drive `CA_DRI` 0x1c12, stronger | If trial 1 does not train (SPL prints "This DRAM setup is currently not supported", resets or hangs) or has errors. Only this one value changes |
 | 3 | `DRAM=504-cl8 ./build.sh` | 504 MHz, CL8/CWL6, patch 0002 | To find a fault: if trials 1 and 2 do not start or have errors. It is inside the DRAM data sheet and uses the PHY setting of the other H616 boards, see "Not known" below |
 | 4 | `DRAM=648-cl9 ./build.sh` | 648 MHz, CL9/CWL7 (`TPR2=0x100`, a boot0 setting) | (a) To see the margin: only after trial 1 has **passed the memory test below**. (b) To find a fault: if trials 1 to 3 do not start |
 | 5 | `DRAM=648-cl13 SKIP_PIN_CHECK=1 ./build.sh` | 648 MHz, CL13/CWL9 (the U-Boot default, image of 28 December) | Only if 1 to 4 all fail to start, to find the fault. **The DRAM data sheet does not allow this pair at 648 MHz**, so both checks refuse the image. Never ship it |
@@ -223,9 +223,9 @@ last column says.
      A higher code is assumed to be a stronger driver: 0x0e about 34 Ohm, 0x12 about 27 and 0x1c about 17 if each step is 480 Ohm, 34, 48 and 24 with the table of a Rockchip PHY. If one byte drives commands and the other the clock, as in the similar
      Rockchip PHY (`sdram_rv1126.c`), 0x1c12 drives only one group that hard. In our calculation 17 Ohm with edges of 114 ps leaves no eye on the commands, 31 Ohm does
      ([TABLES.md](../docs/fab/electrical/TABLES.md) section 9). Commands are not trained, so the weaker setting comes first.
-   - ODT and data drive: `DX_ODT` 0x03030303 and `DX_DRI` 0x0e0e0e0e are the Chameleon's. `DX_DRI` is the same on the Orange Pi Zero 2 and the Kononenko board, `DX_ODT` there is
-     0x08080808, a lower resistance. Next to try after the table above if reads fail.
-     **No DDR3 board in U-Boot has our pair** of `DX_ODT` 0x03030303 and `CA_DRI` 0x0e0e: `orangepi_zero2` has 0x08080808 with it. Each value is in use, the set is not proven.
+   - ODT and data drive: `DX_ODT` **0x08080808 since the second image of 30 December**, 0x03030303 before, and `DX_DRI` 0x0e0e0e0e. With `CA_DRI`, `TPR6` and `TPR10` they are now
+     the settings of `orangepi_zero2`, which the Kononenko board also runs. Both run at 720 MHz with CL13/CWL9, so clock and latencies still differ and the set is not proven at 480 MHz.
+     0x03 is the Chameleon's, assumed to be a higher resistance. By calculation it leaves about 5 ps more on read, with assumed ohms. Next to try after the table above if reads fail.
    - `TPR6` 0x33808080 (same value in both references).
    - Rail: 1360 mV or 1500 mV (DCDC3).
 5. Settings in this build: DDR3 mode (`SUNXI_DRAM_H616_DDR3_1333`), 480 MHz = DDR3-960 with CL8/CWL6 (`SUNXI_DRAM_H616_DDR3_CL8`, our patch), PHY address map 0 (H616/H618), single rank, x16, A15 not connected on the DRAM (M7 is NC on the

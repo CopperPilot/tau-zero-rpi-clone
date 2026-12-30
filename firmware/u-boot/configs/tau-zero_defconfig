@@ -1,6 +1,6 @@
 # U-Boot defconfig for Tau Zero: H616 + AXP313A + 512 MB DDR3L (Samsung K4B4G1646E-BYMA, x16).
 # Based on mainline configs/yuzukihd-chameleon_defconfig (H618 + AXP313A + DDR3), v2026.10.
-# DRAM ODT and data drive are that board's. Command drive CA_DRI is the Orange Pi Zero 2's (H616, DDR3), see BRINGUP.md section 5.
+# DRAM ODT, data drive, command drive and training (TPR6, TPR10) are the Orange Pi Zero 2's (H616, DDR3), see BRINGUP.md section 5.
 # Delays are trained at every boot.
 # Dropped from Chameleon: eMMC (MMC_SUNXI_SLOT_EXTRA, SUPPORT_EMMC_BOOT). Added: SPI NOR.
 CONFIG_ARM=y
@@ -13,7 +13,7 @@ CONFIG_MACH_SUN50I_H616=y
 CONFIG_SUNXI_DRAM_H616_DDR3_1333=y
 CONFIG_DRAM_CLK=480
 CONFIG_SUNXI_DRAM_H616_DDR3_CL8=y
-CONFIG_DRAM_SUNXI_DX_ODT=0x03030303
+CONFIG_DRAM_SUNXI_DX_ODT=0x08080808
 CONFIG_DRAM_SUNXI_DX_DRI=0x0e0e0e0e
 CONFIG_DRAM_SUNXI_CA_DRI=0x0e0e
 CONFIG_DRAM_SUNXI_TPR6=0x33808080

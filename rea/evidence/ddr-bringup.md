@@ -2,7 +2,7 @@
 
 **DRAFT, NOT SIGNED.** Author: a85. Lines marked **h13** are filled on the final commit. Everything here is read from files or calculated. Nothing has run on hardware.
 
-Sources: D = Samsung K4B4G1646E Rev 1.1. H = H616 datasheet V1.0. W = Winbond W634GU6MB A01, section 8.2.1, which prints the JESD79-3 start sequence. Firmware = `firmware/` with `CA_DRI` 0x0e0e, first built from 505590d.
+Sources: D = Samsung K4B4G1646E Rev 1.1. H = H616 datasheet V1.0. W = Winbond W634GU6MB A01, section 8.2.1, which prints the JESD79-3 start sequence. Firmware = `firmware/` with `CA_DRI` 0x0e0e and `DX_ODT` 0x08080808, built from 76e70cb.
 
 ## Memory map, settled
 
@@ -28,7 +28,7 @@ One rank, one x16 part, UD1 K4B4G1646E: 4 Gbit = 512 MiB. Read from the pads of 
 |---|---|---|
 | Clock, latencies | 480 MHz (DDR3-960), CL8, CWL6 | Inside D: at tCK 1.875 to below 2.5 ns it allows CL7 or CL8 with CWL6 |
 | Supply | DCDC3 1.36 V, set by SPL | DDR3L 1.283 to 1.45 V (D p10) |
-| Data drive, termination | `DX_DRI` 0x0e0e0e0e, `DX_ODT` 0x03030303 | Each value is used on other H616 or H618 boards. **No DDR3 board in U-Boot has this `DX_ODT` together with our `CA_DRI`** |
+| Data drive, termination | `DX_DRI` 0x0e0e0e0e, `DX_ODT` 0x08080808 | As Orange Pi Zero 2 and the reference board. They run at 720 MHz with CL13/CWL9, ours at 480 MHz with CL8/CWL6 |
 | Command drive | `CA_DRI` 0x0e0e | As Orange Pi Zero 2 and the reference board |
 | Training | `TPR10` 0xf83438 | Write levelling, read calibration, read and write training at every start. Commands are not trained |
 | Refresh | 3.9 us | D asks for it from 85 to 95 C |
@@ -51,7 +51,7 @@ What the drive codes mean in Ohm is inferred, not published. Allwinner documents
 
 ## DDR channel on the final copper
 
-- **h13** Least time left at 480 MHz, write / read / commands, both bounds: ____________ (h12: 115 / 96 / 113 ps in the strict bound; TABLES section 9)
+- **h13** Least time left at 480 MHz, write / read / commands, both bounds: ____________ (h12: 115 / 91 / 113 ps in the strict bound; TABLES section 9)
 - **h13** Drive at which it fails: ____________ (h12: data from 45 Ohm on, commands at 17 Ohm with 114 ps edges)
 - **h13** Open DDR distance findings and the rows that cover them: ____________
 
