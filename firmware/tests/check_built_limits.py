@@ -11,8 +11,8 @@ OUT_DIR is the output directory of build.sh. Needs nothing but Python. It confir
   3. in both device trees: the pins of the radio's SDIO port (mmc1) have the pull-ups inside U1 on for CMD and D0 to D3. The board has none (RW1 to RW5
      are gone), and D2 low when the radio starts would switch it to gSPI;
   4. in both device trees: the ports of the card (mmc0) and the radio (mmc1) stay at 3.3 V, with no UHS mode and at most 40 MHz.
-     Each of their pins is in one group of its port, with the right function, its pull-up and its drive level: the clocks at level 3, the data lines and CMD at the
-     levels of PINS below. TABLES.md section 9 calculates the timing with these values, the track lengths of control_paths.py rest on 50 MHz;
+     Each of their pins is in one group of its port, with the right function, its pull-up and its drive level: the clocks at level 3, the data lines and CMD at
+     level 0. TABLES.md section 9 calculates the timing with these values, the track lengths of control_paths.py rest on 50 MHz;
   5. the kernel has the drivers that act on it built in;
   6. in the machine code of the SPL: the refresh register of the DRAM controller is written once, with at most 3.9 us at the built DRAM clock;
   7. in the machine code of the SPL (spl_dram.py): the CAS latency CL and the CAS write latency CWL sent to the DRAM are a pair that its data sheet
@@ -50,7 +50,7 @@ SDIO, SDIO_PULLED = "/soc/mmc@4021000", {"PG1", "PG2", "PG3", "PG4", "PG5"}   # 
 PORTS, SD_HZ = {"card": "/soc/mmc@4020000", "radio": SDIO}, 50000000                          # SD Physical Layer 2.00 table 6-6, High Speed
 PORT_HZ = 40000000                                                             # 600 MHz / 15. At 50 MHz the clock is low for less than 7 ns (TABLES.md section 9)
 # function and drive-strength of each pin: 10, 20, 30, 40 in the device tree are level 0 to 3 of the H616. PF2 and PG0 are the clocks
-PINS = {"card": {"PF2": ("mmc0", 40)} | {f"PF{n}": ("mmc0", 30) for n in (0, 1, 3, 4, 5)}, "radio": {"PG0": ("mmc1", 40)} | {f"PG{n}": ("mmc1", 10) for n in range(1, 6)}}
+PINS = {"card": {"PF2": ("mmc0", 40)} | {f"PF{n}": ("mmc0", 10) for n in (0, 1, 3, 4, 5)}, "radio": {"PG0": ("mmc1", 40)} | {f"PG{n}": ("mmc1", 10) for n in range(1, 6)}}
 PF_SDC0, PF_UP = 2, 1                                                          # function and pull-up in the registers of port F, H616 manual p703 to 705
 SPL, BOOT, UBOOT, CARD = "sunxi-spl.bin", "u-boot-sunxi-with-spl.bin", "u-boot.bin", "tau-zero-sd.img"
 IMAGE, SCRIPT = "Image", "boot.scr"
@@ -391,7 +391,7 @@ def problems(out, sums):
         except (ValueError, KeyError, IndexError, struct.error) as exc:
             bad = [f"cannot be read: {exc}"]
         if not bad:
-            print(f"{name}: CPU at most 1008 MHz, slows down from 70 C, off at 105 C. SDIO pull-ups of PG1 to PG5 on. Card and radio at most 40 MHz, 3.3 V, clocks at drive level 3")
+            print(f"{name}: CPU at most 1008 MHz, slows down from 70 C, off at 105 C. SDIO pull-ups of PG1 to PG5 on. Card and radio at most 40 MHz, 3.3 V, drive level 3 for the clocks, 0 for the rest")
         yield from (f"{label} device tree: {b}" for b in bad)
     kernel = config(data["linux.config"].decode())
     if lost := [k for k in KERNEL if kernel.get(f"CONFIG_{k}") != "y"]:

@@ -270,6 +270,8 @@
  * Card and radio: both buses at 40 MHz (600 MHz / 15) instead of 50, and their clocks at
  * drive level 3. At level 2, the value of sun50i-h616.dtsi, the clock is low for less
  * than the 7 ns that card and radio want (docs/fab/electrical/TABLES.md section 9).
+ * CMD and data have no series resistors, so they get level 0: less ringing, and at
+ * 40 MHz still enough set-up time.
  * Clock, levels and pull-ups are checked in the built trees by
  * tests/check_built_limits.py. The SPL has the same values from patch 0004.
  */
@@ -337,7 +339,7 @@
 	mmc0_data_pins: mmc0-data-pins {
 		pins = "PF0", "PF1", "PF3", "PF4", "PF5";
 		function = "mmc0";
-		drive-strength = <30>;
+		drive-strength = <10>;
 		bias-pull-up;
 	};
 
