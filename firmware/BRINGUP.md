@@ -221,6 +221,7 @@ last column says.
      ([TABLES.md](../docs/fab/electrical/TABLES.md) section 9). Commands are not trained, so the weaker setting comes first.
    - ODT and data drive: `DX_ODT` 0x03030303 and `DX_DRI` 0x0e0e0e0e are the Chameleon's. `DX_DRI` is the same on the Orange Pi Zero 2 and the Kononenko board, `DX_ODT` there is
      0x08080808, a lower resistance. Next to try after the table above if reads fail.
+     **No DDR3 board in U-Boot has our pair** of `DX_ODT` 0x03030303 and `CA_DRI` 0x0e0e: `orangepi_zero2` has 0x08080808 with it. Each value is in use, the set is not proven.
    - `TPR6` 0x33808080 (same value in both references).
    - Rail: 1360 mV or 1500 mV (DCDC3).
 5. Settings in this build: DDR3 mode (`SUNXI_DRAM_H616_DDR3_1333`), 480 MHz = DDR3-960 with CL8/CWL6 (`SUNXI_DRAM_H616_DDR3_CL8`, our patch), PHY address map 0 (H616/H618), single rank, x16, A15 not connected on the DRAM (M7 is NC on the

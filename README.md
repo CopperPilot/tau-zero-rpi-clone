@@ -91,7 +91,7 @@ These three stay as they are. They are calculated or read from data sheets, not 
 the HDMI clock lines run near the antenna line with no room to move them. You may notice a shorter range, a slower link or drop-outs. Bluetooth uses the same band and may lose range or stutter too.
 
 - **To avoid it:** use 1080p60, the default of our image, or set the Wi-Fi router to channel 1 to 6 or 11 to 13 with 20 MHz width. A 40 MHz wide channel can still cover 2450 MHz.
-- Calculated, not measured, on a layout in progress: 8 dB of sensitivity lost at 720p60, 3 dB at 1080p60. The 5 dB between them are about half the distance in free air. Confirmed on the final copper: TBF.
+- This follows from the frequencies and the routing, it is not measured. How much weaker, calculated on the final copper: TBF.
 - Other modes with a pixel clock under 74.25 MHz, such as 1024 x 768 and 640 x 480, were not calculated. They can disturb other channels.
 
 ### Heat
