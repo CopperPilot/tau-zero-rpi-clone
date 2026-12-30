@@ -12,11 +12,15 @@ A net without an entry in SOURCES or STILL fails as if it was fast.
 Middle case, assumed: HDMI at 1.485 Gbit/s (1080p60), random bits (a real TMDS coder gives 1.7 dB less to 2.3 dB more, by the picture; at 720p60 up to
 4 dB more, because repeated characters put lines on 2450 MHz into the data too), 0.5 Vpp per wire, edges of 200 ps, the wires of a pair cancel in part. Switch nodes as
 in lx_coupling.py with edges of 2 ns and the current that 4 pF of the coil draw. Noise figure of the receiver 5 dB.
+Card and radio bus (SD, SDIO): 40 MHz as the firmware sets it (firmware/tests/check_built_limits.py), clocks at drive level 3. Their edge is not published, 0.3 to 2 ns is
+our range. Coordinator, 30 Dec 2026: the middle case takes its geometric middle, 0.8 ns, and only that is judged. The total with 0.3 ns, the fast end, is printed beside it.
+At 0.3 ns it can be over LOSS: that is stated in TABLES section 9, it is no pass.
 Ceiling: edges of 75 ps (HDMI 1.3a, shortest) and 1 ns, one wire of a pair alone, a harmonic of the HDMI clock in the channel, all switch nodes in step.
 Ground copper with vias between a net and the path takes 5 dB off in the middle case, nothing in the ceiling.
 Not calculated: noise of the supplies, common mode of a cable or connector, what ANT1 picks up through the air.
 Coupling is that of parallel lines to the end of the path at the radio. In the middle case a neighbour counts with its own length and direction, in the
-ceiling every mm of path within reach counts as if the neighbour ran along it. Copper further than REACH is not summed.
+ceiling every mm of path within reach counts as if the neighbour ran along it. Copper further than REACH is not summed, but the card and radio bus is, up to BUS_REACH: its clock is
+4.9 mm away and was missed before. Beyond the table (2 mm) the coupling goes on falling as at its end, gap^-1.5 to -1.7, without credit for ground between.
 """
 import argparse
 import re
@@ -34,7 +38,8 @@ if __package__:
 else:
     import lx_coupling as lx
 
-GAP, LOSS, REACH = .5, 3., 2.
+GAP, LOSS, REACH, BUS_REACH = .5, 3., 2., 25.
+BUS_HZ, BUS_EDGES = 40e6, (.8e-9, .3e-9)              # both buses. Edges: middle, fast end
 CLOSER = {r"USB\d_D[PM]": .2}
 FORMATS = {"720p60": 74.25e6}                         # clock of a further HDMI format, printed and not judged
 PATH = ("/Wi-Fi BT AP6212/RF_LINE", "/Wi-Fi BT AP6212/ANT_FEED")
@@ -51,6 +56,7 @@ class Source:
     swing: float = 0.                                # V peak to peak, one wire
     edges: tuple = (0., 0.)                          # s, middle and ceiling
     group: str = "always"
+    reach: float = REACH                             # mm, copper further away is not summed
 
 
 HDMI = Source("bits", 1.485e9, .5, (200e-12, 75e-12), "HDMI")
@@ -64,8 +70,8 @@ SOURCES = {
     r"Net-\(U3-LX\)": Source("node", 1e6, lx.SWING, (2e-9, 1e-9)),
     r"Net-\(U8-L\d\)": Source("node", 2.1e6, lx.SWING, (2e-9, 1e-9)),          # TPS63802 p7, highest typical value
     r".*/WL_BUCK_LX": Source("node", 4e6, lx.SWING, (2e-9, 1e-9)),
-    r"(WL_SDIO|SDC0)_CLK": Source("tone", 50e6, 3.3, (2e-9, 1e-9)),
-    r"(WL_SDIO|SDC0)_(CMD|D\d)": Source("bits", 50e6, 3.3, (2e-9, 1e-9)),
+    r"(WL_SDIO|SDC0)_CLK": Source("tone", BUS_HZ, 3.3, BUS_EDGES, "bus", BUS_REACH),
+    r"(WL_SDIO|SDC0)_(CMD|D\d)": Source("bits", BUS_HZ, 3.3, BUS_EDGES, "bus", BUS_REACH),
     r".*/(DXIN|DXOUT)": Source("tone", 24e6, 1.8, (5e-9, 1e-9)),
     r".*/WL_XTAL_.*": Source("tone", 26e6, 1.2, (5e-9, 1e-9)),
     r".*SPI0_.*": Source("bits", 50e6, 1.8, (2e-9, 1e-9)),
@@ -162,7 +168,13 @@ def tables(stack, layer):
     out = []
     for other in (1., .1):
         rows = np.array([lx.section(stack, g, other) for g in lx.GAPS])
-        out.append(lambda gap, rows=rows: [float(np.exp(np.interp(np.log(max(gap, lx.GAPS[0])), np.log(lx.GAPS), np.log(rows[:, k])))) for k in range(4)])
+        end = np.log(rows[-1, :2] / rows[-3, :2]) / np.log(lx.GAPS[-1] / lx.GAPS[-3])        # slope of the two couplings at the end of the table
+
+        def per_mm(gap, rows=rows, end=end):
+            at = [float(np.exp(np.interp(np.log(max(gap, lx.GAPS[0])), np.log(lx.GAPS), np.log(rows[:, k])))) for k in range(4)]
+            more = max(1., gap / lx.GAPS[-1])
+            return [at[0] * more ** float(end[0]), at[1] * more ** float(end[1]), *at[2:]]
+        out.append(per_mm)
     return out
 
 
@@ -195,12 +207,12 @@ def shield(board, layer):
 
 def pieces(board, layer, net, points, between):
     """The line itself in short pieces as (mm, gap, share parallel to the path, shield). A pad or via counts with its size and carries no parallel current."""
-    tree, out = STRtree([shape for _, shape, _ in points]), []
+    tree, out, reach = STRtree([shape for _, shape, _ in points]), [], source(net).reach
 
     def add(mm, shape, way=None):
         j = int(tree.nearest(shape))
         gap = float(points[j][1].distance(shape))
-        if gap <= REACH:
+        if gap <= reach:
             out.append((mm, gap, 0. if way is None else 1. if points[j][2] is None else abs(way @ points[j][2]), between(shape, points[j][1])))
     for t in board.tracks:
         if t.net == net and t.layer == layer and t.a != t.b:
@@ -256,9 +268,15 @@ def screen(board, unknown=None):
         nets, k = list(metal), {}
         tree = STRtree([metal[n] for n in nets])
         near = {n: [] for n in nets}
+        reach = {n: s.reach if (s := source(n)) else REACH for n in nets}
+        far = [n for n in nets if reach[n] > REACH]
         for mm, shape, _ in points:
             for j in tree.query(shape, predicate="dwithin", distance=REACH):
-                near[nets[j]].append((mm, float(metal[nets[j]].distance(shape)), shape))
+                if reach[nets[j]] <= REACH:
+                    near[nets[j]].append((mm, float(metal[nets[j]].distance(shape)), shape))
+            for n in far:
+                if (gap := float(metal[n].distance(shape))) <= reach[n]:
+                    near[n].append((mm, gap, shape))
         near = {n: r for n, r in near.items() if r and not re.fullmatch(STILL, n)}
         for net in [n for n in near if source(n) is None]:
             unknown[net] = min(unknown.get(net, inf), min(g for _, g, _ in near[net]))
@@ -283,7 +301,7 @@ def screen(board, unknown=None):
                 findings.append(f"GAP: {net} runs {gap:.3f} mm beside the path on {layer}, nearer than {room(net)} mm")
     middle, ceiling = totals(rows)
     if middle > LOSS:
-        findings.append(f"LOSS: {middle:.1f} dB of sensitivity in the middle case, over {LOSS:.0f} dB")
+        findings.append(f"LOSS: {middle:.2f} dB of sensitivity in the middle case, over {LOSS:.0f} dB")
     return sorted(rows, key=lambda r: -r[4]), findings
 
 
@@ -292,6 +310,11 @@ def totals(rows, group=None):
     rows = [r for r in rows if r[6].group != group]
     nodes = sum(r[5] for r in rows if r[6].kind == "node")
     return loss([r[4] for r in rows]), loss([nodes, *(r[5] for r in rows if r[6].kind != "node")])
+
+
+def fast_bus(rows):
+    """The rows with the card and radio bus at the fast end of its edges."""
+    return [(*r[:4], r[7] * level(r[6], r[6].edges[1]), *r[5:]) if r[6].group == "bus" else r for r in rows]
 
 
 def in_format(rows, clock):
@@ -325,13 +348,15 @@ def main():
     print(f"{'net':44} layer   gap mm  mm < {GAP}   middle          ceiling")
     for net, layer, gap, mm, a, b, *_ in rows:
         print(f"{net:44} {layer:6} {gap:6.3f} {mm:8.2f} " + "  ".join(f"{dBm(v):6.0f} dBm {loss([v]):4.1f} dB" if v else "  in the other wire" for v in (a, b)))
-    print("all together, HDMI at 1080p60: %.1f dB middle, %.1f dB ceiling" % totals(rows))
+    print("all together, HDMI at 1080p60: %.2f dB middle, %.1f dB ceiling" % totals(rows))
+    print("the same with edges of %.1f ns on the card and radio bus, not judged: %.2f dB middle; without that bus %.2f dB"
+          % (BUS_EDGES[1] * 1e9, totals(fast_bus(rows))[0], totals(rows, "bus")[0]))
     for name, clock in FORMATS.items():
         other = in_format(rows, clock)
         parts = [f"{r[0]} {loss([r[4]]):.1f}" for r in other if r[6].kind == "hdmi clock" and r[4]]
         print(f"HDMI at {name}: %.1f dB middle, %.1f dB ceiling, of it the clock alone in the middle case: " % totals(other) + (", ".join(parts) or "none within reach"))
     print("HDMI off:     %.1f dB middle, %.1f dB ceiling" % totals(rows, "HDMI"))
-    print("further than %.0f mm, not summed: " % REACH + ", ".join(f"{n} {d:.1f}" for n, d in sorted(distances(board).items(), key=lambda q: q[1]) if d > REACH and source(n).kind != "slow"))
+    print("further than %.0f mm, not summed: " % REACH + ", ".join(f"{n} {d:.1f}" for n, d in sorted(distances(board).items(), key=lambda q: q[1]) if d > source(n).reach and source(n).kind != "slow"))
     print("within %.0f mm but not known, not summed: " % REACH + (", ".join(f"{n} {d:.2f}" for n, d in unknown.items()) or "none"))
     print("\n".join(findings) or "PASS")
     return bool(findings)
