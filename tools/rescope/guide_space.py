@@ -15,7 +15,7 @@ from rea_hardware import routing
 
 ROOT = Path(__file__).resolve().parents[2]
 CLOCK = ("Net-(U1B-PF2)", "SDC0_CLK")
-LINES = (*CLOCK, "SDC0_CMD", "SDC0_D0", "SDC0_D1", "SDC0_D2", "SDC0_D3")
+LINES = (*CLOCK, "SDC0_CMD", "SDC0_D0", "SDC0_D1", "SDC0_D2", "SDC0_D3", "TF_CMD", "TF_D0", "TF_D1", "TF_D2", "TF_D3")
 
 
 def others(board, fills, layer):

@@ -11,9 +11,9 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def audit():
     source = ROOT / "docs/rescope/lands-v295/c170153.json"
-    codes = dict.fromkeys("CD2 CD3 CD4 CD5 CP12 CP15 CS7 CS11 CS14 CW27".split(), "C170153")
-    # The analogue decouplers moved from the Murata land to this library land with their new values.
-    codes |= {"CS8": "C76932", "CS9": "C326573", "CS10": "C326573"}
+    codes = dict.fromkeys("CD2 CD3 CD4 CD5 CW27".split(), "C170153")
+    # CP12, CS9, CS10, CS11 and CS14 left it on 30 Dec for Murata's land, C_0201_0603Metric_C335103.
+    codes |= {"CS8": "C161457"}
 
     def pair(x, w, h):
         return {pin: dict(at=(sign * x, 0), size=(w, h), shape="roundrect", corner_ratio=.25)
@@ -49,7 +49,7 @@ def test_6l_c170153_offset_paste():
     result = audit()
     assert result.status == "PASS", result.findings
     rows = result.metrics["land_patterns"]["C170153"]["parts"]
-    assert len(rows) == 13
+    assert len(rows) == 6
     for row in rows.values():
         margins = row["offset_paste_inset_mm"]
         assert set(margins) == {"1", "2"}

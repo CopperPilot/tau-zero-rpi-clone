@@ -4,7 +4,27 @@ import math
 from shapely import LineString, Point
 
 from rea_hardware import rail_islands, routing
-from rescope import rf_sensitivity as rf
+from rescope import limits, rf_sensitivity as rf
+
+CS8_ROW = "rf.CS8.track_mm"      # draft B33 in docs/fab/COMMON_ROWS.md: CS8 alone
+
+
+def track_limit(ref, waived):
+    """Length below which AC_VRA1 and DXLDO_OUT have to stay, mm. 0.51 is our own, an accepted row can widen it for CS8, to 2.7 at most, and for nothing else."""
+    return min(waived.get(CS8_ROW, .51), 2.7) if ref == "CS8" else .51
+
+
+def via_in_place(ref, inside, waived):
+    """The one via lies in the land of the capacitor. With the row, that of CS8 may lie beside it, as on the reference board."""
+    return inside or ref == "CS8" and CS8_ROW in waived
+
+
+def test_only_the_row_for_cs8_widens_anything():
+    row = {CS8_ROW: 2.7}
+    assert (track_limit("CS8", {}), track_limit("CS11", {}), track_limit("CS8", row), track_limit("CS11", row)) == (.51, .51, 2.7, .51)
+    assert track_limit("CS8", {CS8_ROW: 9.}) == 2.7
+    assert not via_in_place("CS8", False, {}) and via_in_place("CS8", False, row) and via_in_place("CS8", True, {})
+    assert not any(via_in_place(ref, False, row) for ref in ("CS9", "CS10", "CS11"))
 
 
 def test_analogue_escape_and_rf_connections():
@@ -20,7 +40,7 @@ def test_analogue_escape_and_rf_connections():
 
 
 def test_local_bypass_and_phy_land_escapes():
-    board = routing.load(rf.BOARD)
+    board, waived = routing.load(rf.BOARD), limits.waived()
     by_number = {f"{p.ref}.{p.num}": p for p in board.pads}
     for ref in ("CS9", "CS10", "CS11", "CS8"):
         part = by_number[ref + ".1"]
@@ -33,18 +53,22 @@ def test_local_bypass_and_phy_land_escapes():
             # Allwinner H616 Hardware Design Guide V1.0 section 2.7 (PDF p18): VRA1 and VRA2 at most 300 mil long and 10 mil wide or more.
             assert 0 < length <= 7.62 and min(s.w for s in traces) >= .25, (ref, length, {s.w for s in traces})
         else:  # the guide names no limit for AC_VRA1 and DXLDO_OUT
-            assert 0 < length < .51, (ref, length)
+            assert 0 < length < track_limit(ref, waived), (ref, length)
         # One via in the land behind the ball. A part on the face of the SoC needs none.
         vias = [v for v in board.vias if v.net == part.net]
         assert len(vias) == (0 if ball.on(side) else 1), ref
         for via in vias:
             assert via.drill == .15 and via.size == .30
-            assert part.geom().covers(Point(via.x, via.y).buffer(via.drill / 2 + .07))
+            assert via_in_place(ref, part.geom().covers(Point(via.x, via.y).buffer(via.drill / 2 + .07)), waived), ref
         for land in (part, by_number[ref + ".2"]):
             gap = min(land.geom().distance(LineString([t.a, t.b])) - t.w / 2
                       for t in board.tracks if t.layer == side and t.net != land.net)
             assert gap >= .10 - 1e-6, (ref, land.num, gap)
         ground = by_number[ref + ".2"].geom()
+        if ref == "CS8" and CS8_ROW in waived:      # what the row rests on: the value the guide asks for, and GND in the land
+            text = (rf.BOARD.parent / "soc_core_clock_flash.kicad_sch").read_text()
+            assert '(property "Value" "220nF"' in next(part for part in text.split("(symbol (lib_id") if '"Reference" "CS8"' in part)
+            assert any(v.net == "GND" and ground.contains(Point(v.x, v.y)) for v in board.vias), "CS8 has no GND via in its land"
         for other in board.vias:
             if other.net != "GND":
                 continue

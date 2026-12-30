@@ -187,7 +187,7 @@ def test_hro_reversible_contacts_and_plated_shield_slots():
         assert pins["A4B9"]["net"].endswith("/USB1_VBUS" if i else "/TYPEC1_VBUS")
 
 
-# Order codes with a pad map of JLCPCB's library. A part that gets another code leaves the map with it: CS7 and CS19 (1 uF, C170153, 29 and 30 Dec).
+# Order codes with a pad map of JLCPCB's library. A part that gets another code leaves the map with it: CS7 and CS19 (1 uF, 29 and 30 Dec).
 MAPPED = set("C970028 C2940213 C2798300 C85923 C130719 C130723 C50980 C907837 C2905641 C5362158 C2849424 C15127 C113315 C49260564 C5365289 C5365290 C3662799 "
              "C190862 C5210655 C136078 C231329".split())
 
@@ -302,8 +302,8 @@ def test_socket_hatches_align_with_native_copper_rules():
     assert profile["shared_edges_mm"] == {"side_start": {"10": .75}, "side_middle": {"10": .75}}
     pins = data["pin_tables"]["TF1"]["pins"]
     assert [pins[str(i)]["net"] for i in range(1, 10)] == [
-        "SDC0_D2", "SDC0_D3", "SDC0_CMD", "+3V3", "SDC0_CLK", "GND",
-        "SDC0_D0", "SDC0_D1", "SDC0_DET_N"]
+        "TF_D2", "TF_D3", "TF_CMD", "+3V3", "SDC0_CLK", "GND",
+        "TF_D0", "TF_D1", "SDC0_DET_N"]
     assert pins["11"]["name"] == "SW_A" and pins["11"]["net"] == "GND"
 
 

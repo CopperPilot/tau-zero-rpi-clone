@@ -117,7 +117,7 @@ blocks:
   purpose: Core supplies, clock, reset, FEL, HDMI and USB of the SoC. U1D, the ground balls, stands bottom left
   sheet: soc_core_clock_flash.kicad_sch
   area: right
-  refs: [U1, XS1, C53, C54, C57, CS1, CS2, CS3, CS4, CS5, CS6, CS7, CS8, CS9, CS10, CS11, CS12, CS13, CS14, CS20, RS1, RS3, RS7, RS8, RS9, ED16,
+  refs: [U1, XS1, C53, C54, C57, CS1, CS2, CS3, CS4, CS5, CS6, CS7, CS8, CS9, CS10, CS11, CS12, CS13, CS14, CS20, CS22, RS1, RS3, RS7, RS8, RS9, ED16,
     SW1, SW2, TP1]
   in: rails of page 3, AP_RESET_N
   out: HTX*, USB0 to USB3, LRADC
@@ -199,7 +199,7 @@ blocks:
   purpose: Boot card
   sheet: hdmi_sd_gpio_fpc.kicad_sch
   area: bottom left
-  refs: [TF1, CC1, CC2, RC1, RC3, ED9, ED10]
+  refs: [TF1, CC1, CC2, RC1, RC3, ED9, ED10, RS10, RS11, RS12, RS13, RS14]
   in: SDC0_*, +3V3
   out: SDC0_DET_N
 - id: gpio40
@@ -274,6 +274,14 @@ blocks:
   refs: [R5, R6]
   in: +3V3
   out: BT_UART_CTS_N, BT_UART_RTS_N
+- id: sdio-resistors
+  title: SDIO series resistors, at UW1
+  purpose: Damp the data lines and CMD between UW1 and the SoC
+  sheet: wifi_ap6212.kicad_sch
+  area: right, middle
+  refs: [RW11, RW12, RW13, RW14, RW15]
+  in: UW1_*
+  out: WL_SDIO
 - id: radio
   title: AMPAK AP6212
   purpose: Wi-Fi and Bluetooth module

@@ -17,13 +17,15 @@ v420, fab/trial-h14, board md5 43e7134c, 30 Dec: **FAIL, 17 of 109 rows.** Tests
 | Two GND zones on In4 with island removal mode 1 | 339324ef, 4c333c32 | our zone rule | D, h15 |
 | DDR_DQ13 | 0.967 W | draft row 27: 1.02 W | D, h15 |
 | CD11, supply via | 0.97 mm | 0.7 mm | D, h15. No row |
-| CP15, CP7, C54 to their balls | 9.1, 3.4, 4.1 mm | 3 mm for CP7 and C54 | D, h15 |
-| GND via at the VREF land of CD14.1 | 0.158 mm | 0.2 mm, cannot be named | D, h15 |
+| CP7 to its ball | 3.4 mm | 3 mm | D, h15 |
+| CP15 (1 uF, +1V35) to its ball | 9.1 mm | 3 mm | **stays, do not remove it again:** return path of the memory lines, see `ddr_gate.sh`. Without it the smallest margin of the commands is 142 instead of 603 ps on the trial of `h15e`. It was out from 30 to 31 Dec, on a look at the supply only. Rule: no capacitor and no GND via leaves the board without a run of that gate. Draft B35 |
+| C54 to its ball | 4.1 mm | 3 mm | draft B32, accepted by the coordinator on two working boards (47 uF at 29.0 and 22.1 mm), in force only with the figure of the release board. No exchange with CP5 (0.79 mm short beside R33, 0.34 below it). 5b stays open |
+| GND via at the VREF land of CD14.1 | 0.158 mm | 0.2 mm, cannot be named | 0.239 mm on `h15a`, section 0a |
 | VREF lands TP9.1, RD2.2, RD3.1, nine places | see `vref_space.py` | 4 widths | D, h15 |
 | +5V via lands (131.77, 100.13) and (131.77, 100.50), same net, 2 tests | 0.070 mm | 0.10 mm | open since h12b, D |
-| HTXC_N and HTXC_P without GND beside them, `test_reference.py` | off the vias 0.101 mm on each line, in pieces of 0.05 mm; in all 1.73 and 1.58 mm, mostly at their vias | 0 and 0.60 mm, our own test. The gate allows 0.5 mm in one piece and passes | D: free if room. Otherwise the test's figures need a source |
+| HTXC_N and HTXC_P without GND beside them, `test_reference.py` | off the vias 0.101 mm on each line, in pieces of 0.05 mm; in all 1.73 and 1.58 mm, mostly at their vias | 0 and 0.60 mm, our own test. The gate allows 0.5 mm in one piece and passes | `h15c`: 0 off the vias, in all 1.41 and 1.44 mm. Draft B34 (1.50), accepted by the coordinator on one working board, H616Mini; in force only with the figures of the release board, red until then |
 | I2C2_SDA_PI10 on In3, `test_header_6l.py` | whole run between two vias | F.Cu, In2, B.Cu | open since h9, D: is In3 meant? |
-| CS8 (DXLDO_OUT) to its ball, `test_rf_6l.py` | 2.60 mm of track, one via | 0.51 mm, our own. The H616 guide names none | not seen before: the test stopped at CS11 until now |
+| CS8 (DXLDO_OUT) to its ball, `test_rf_6l.py` | 2.60 mm of track, one via | 0.51 mm, our own. The H616 guide names none | not seen before: the test stopped at CS11 until now. The reference has 3.83 mm and one via: draft B33. Six newer public boards have it nearer (0.38 to 1.15 mm straight, ours 1.88) |
 | SD clock, layer changes | 3 | 2, our own | draft row 39 |
 | USB3 over a slot | 0.337 mm | 0.1 mm | draft row, B15 |
 | DDR signal vias far from a GND via | 52, farthest 2.272 mm | 0.635 mm | GND vias on h15; the rest is a question to the owner |
@@ -34,6 +36,50 @@ v420, fab/trial-h14, board md5 43e7134c, 30 Dec: **FAIL, 17 of 109 rows.** Tests
 | TF1 C114218 without stock | 0 | 5 | cured in fab/release: C49260564 |
 
 **Cured since h13:** WL_SDIO_CLK over GND, HTX2_P, CS11, the antenna path beside LX3, the slit at ANT1, CP26. Row B23 is not needed.
+
+### 0a. On the way to h15: `h15a` and `k3`, 30 Dec
+
+Neither is a release board, and every figure is read again on h15.
+
+**`h15a`** (md5 fb736464, with zones refilled 8b8db087), early run of the layout checks:
+- The same 8 layout tests fail as on h14, no new one.
+- Cured: the supply via of CD11 and the In4 zones. DDR_DQ13 is 1.026 W, draft row 27 asks 1.025.
+- The GND via at the VREF land CD14.1 stands at 0.239 mm (h14: 0.158), over the 0.2 mm that draft row 47 allows at least. **It gets a name in `rea/vref-lands-6l.json` with h15's figure**, reason: GND, no signal. Until then it stays red.
+
+**`k3`** (md5 77d96f45) is `h15a` with ten more GND vias, the base of layout D's `h15b`. The coordinator accepted it.
+
+| | `h15a` | `k3` |
+|---|---|---|
+| DDR vias over 0.635 mm from a GND via, of 54 | 51 | 49 |
+| Mean distance / farthest | 1.162 / 2.272 mm | 0.989 / 2.272 mm |
+| Time left, commands / write / read | 113 / 118 / 91 ps | 603 / 131 / 92 ps |
+| Supply margin, USB host | 91.5448 mV | **91.5373 mV, less** |
+| Supply margin, HDMI | 112.2251 mV | **112.2231 mV, less** |
+| Supply margin, ACC_5V | 193.8502 mV | **193.8477 mV, less** |
+| Supply margin, DRAM / VCC-DRAM / CPU and SYS | | 0.056 / 0.067 / 0.008 mV more |
+
+- **Three margins are a little smaller**, by at most 0.008 mV. The owner's condition was "without making anything else worse". The coordinator takes this as rounding of the GND reference in the calculation, and accepts it.
+- The time left is calculated with the shipped settings and the assumptions of TABLES section 9. It is not provable, on either board.
+- **What the 49 vias without a near GND via still cost on `k3`**, by the reviewer's run of the same model with a GND via at 0.635 mm from every signal via, least time left: commands 603 to 605 ps, write 131 to 144, read 92 to 95. With the planes joined the largest gain is 13 ps as well (write, 206 to 219). BA1 and A15 alone cost at most about 4 ps. Calculated, not proven; again on h15.
+- 1.3 mm of +3V3_VCC_IO on B.Cu near (144.9, 100) is 0.15 instead of 0.20 mm wide. The margin of that rail is not lower.
+
+**SD and SDIO lines without a complete plane beside them, measured on `k3`. Open.** Check: `tools/rescope/sd_plane.py`.
+
+- **What the guide says:** H616 guide 2.9, Card (PDF p. 18): "the reference plane of the signal lines is complete". It does not say GND and gives no length. For the DRAM alone it names "a complete power plane or ground plane" (2.4, p. 16). For SDIO (2.10, p. 19) it says nothing about a plane.
+- **What the reference board does:** all six card lines have GND beside them on both faces. None runs over a supply plane. It has no SDIO radio; that SDIO gets the same limits is our choice.
+
+| Longest gap in the GND plane, mm | Reference = limit | SD card, `k3` | SDIO, `k3` |
+|---|---|---|---|
+| CLK | 0.43 | **1.59** | **0.71** |
+| CMD | 0.86 | **18.57** | **15.28** |
+| D0 | none | **9.07** | **12.04** |
+| D1 | none | **1.34** | none |
+| D2 | 0.52 | **0.88** | **6.84** |
+| D3 | 0.79 | **18.65** | none |
+
+- **Inner gaps** (In2 over In3) come from slow lines on In3: PWM4_PI14, I2C0_SDA_PI6, I2C2_SDA_PI10, PWM1_PI11 and others. The SERR layout takes them out, the clock first.
+- **On the back** the lines run over supplies, and none of those planes is complete either: each run over 4 mm crosses two to four of them. On In3 D0 (longest gap 3.56 mm) and SDIO D2 have supplies beside them as well. **So neither the guide nor the reference supports a row.** Calculated timing alone is no support.
+- D0 and D1 have no via on the reference. The exit of an own via, up to 0.43 mm as at the clock there, is allowed for ours.
 
 ## 1. Copper
 
@@ -59,7 +105,7 @@ v420, fab/trial-h14, board md5 43e7134c, 30 Dec: **FAIL, 17 of 109 rows.** Tests
 | 18 | Commands, via counts (A0 2, A1 0) | 2 / 2 | 2 | 1 | **draft row B8** (2), source: reference 2. Inside: **yes** |
 | 19 | DDR_CA on its main layer | 66.3 / 66.3 % | 66 % | 70 % | **draft row B19**, being written; source: reference 65.9 %. Inside: **yes.** No standard asks for the 70 % |
 | 20 | Holes in the DDR reference plane from joined antipads | 2.275 and 1.61 mm / the same | 2.27, 1.97 and 1.61 mm | none | **draft row B20** (2.28), being written; source: reference 2.36 mm. Inside: **yes** |
-| 21 | C54 (47 uF, VDD_SYS) to its ball | 4.1 / 4.1 mm | 4.1 mm | 3 mm | **goes to D for h14**. Draft B17b is **rejected**: 5 mm was our own number, without support |
+| 21 | C54 (47 uF, VDD_SYS) to its ball | 4.1 / 4.1 mm | 4.1 mm | 3 mm | **goes to D for h14**. Draft B17b is **rejected**: 5 mm was our own number, without support. Draft B32 (4.1 mm) was not supported at first, then accepted on two working boards, see 0a. Not in force before the release board |
 | 22 | CS6 (10 uF, VDD_SYS) to its ball | 3.05 / 3.05 mm | passes | 3 mm | **cured in h13.** Draft B17c is rejected and not needed |
 | 23 | C53 (22 uF) to the SoC, no capacitor at LP2 | 3.4 mm / moved to LP2 | passes | 3 mm | **cured in h12** |
 | 24 | CP7 (10 uF, VDD_CPU) to its ball | 6.0 / 3.4 mm | 3.4 mm | 3 mm | **goes to D for h14** |
@@ -101,8 +147,8 @@ New on h12b, not on h9 (state on h13 below): U2.4 taps +1V35 at the inductor and
 
 | Open row | On h13 | Limit | Way out |
 |---|---|---|---|
-| **WL_SDIO_D0, overshoot at the radio** | Up to 2.05 V with a 15 ohm driver, 1.41 at 25, 0.91 at 35 (rough). With h14's planned route 1.96, 1.34, 0.85; with twice the return impedance 2.11 at 15 and 1.06 at 35. D1 up to 1.48. 11.42 mm of the planned route have no GND beside them | 0.5 V | No series resistor. Set-up 7.2 ns of 6; hold 2.1 to 2.2 ns of 2, from a typical delay. These figures are for the firmware before 30 Dec. **Since the 40 MHz image CMD and data have the lowest drive level: up to 1.02 V on h14** (35 ohm driver, D0), inside from about 50 ohm up; set-up at least 7.96 ns (D2), hold 3.72, with crosstalk. No remedy in the firmware is left. See TABLES.md, section 9. First board: BRINGUP 11.16, parts 3 and 4 |
-| **SD card, overshoot of CMD and D0 to D3 at the card** | Not calculated on h13 with the 40 MHz image. On h14 up to 1.29 V over VDD and mirrored below 0 V, with a 35 ohm driver: D3 1.29, D0 1.27, CMD 1.05. Inside from about 65 ohm up | 0.3 V | No series resistor, and the lowest drive level is in use already, so no remedy in the firmware is left. To be calculated again on h15, see TABLES.md, section 9. First board: BRINGUP 11.29 |
+| **WL_SDIO_D0, overshoot at the radio** | Up to 2.05 V with a 15 ohm driver, 1.41 at 25, 0.91 at 35 (rough). With h14's planned route 1.96, 1.34, 0.85; with twice the return impedance 2.11 at 15 and 1.06 at 35. D1 up to 1.48. 11.42 mm of the planned route have no GND beside them | 0.5 V | No series resistor. Set-up 7.2 ns of 6; hold 2.1 to 2.2 ns of 2, from a typical delay. These figures are for the firmware before 30 Dec. **Since the 40 MHz image CMD and data have the lowest drive level: up to 1.02 V on h14** (35 ohm driver, D0), inside from about 50 ohm up; set-up at least 7.96 ns (D2), hold 3.72, with crosstalk. **With 100 ohm in each line (fab/serr, for h15) 0.15 V.** See TABLES.md, 2g and 9. First board: BRINGUP 11.16, parts 3 and 4 |
+| **SD card, overshoot of CMD and D0 to D3 at the card** | Not calculated on h13 with the 40 MHz image. On h14 up to 1.29 V over VDD and mirrored below 0 V, with a 35 ohm driver: D3 1.29, D0 1.27, CMD 1.05. Inside from about 65 ohm up | 0.3 V | **With 120 ohm in each line (fab/serr, for h15) 0.24 V**, and set-up 6.26 ns of 6. To be calculated again on h15, see TABLES.md, 2g and 9. First board: BRINGUP 11.29 |
 | **SD card, spacing of CMD and D0 to D3** | Under 2 widths (0.20 mm), pads, vias and fills counted, GND left out: CMD 17.1 mm, D0 18.5, D1 13.8, D2 19.3, D3 15.6. Least 0.095 mm between tracks. Pads are taken with sharp corners, so a gap to a pad can be up to 0.06 mm larger than counted | H616 guide 2.9: 2 widths | To be measured again on h14 |
 
 **CP26 on h13, start of U8:** with T490 every corner of the calculation comes up, but U8 starts up to five times on the ramp; with C600583 (T520), which h14 gets, up to six in the finer sweep of 30 Dec. BRINGUP 11.18 records the count, it is no pass limit. Sources: the reviewer's model, /media/NG/tau-fab/chk-review/d10/latch.py; `tools/rescope/startup_sim.py` on fab/cp26-polymer, being reviewed. No h13 board is built, so this stays a note.

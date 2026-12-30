@@ -60,6 +60,8 @@ LIMITS = [
     ("board.route_quality", r"DDR_\w+: routed length is (?P<value>[\d.]+)x the shortest octilinear path .*", {"DDR_CA": "route_quality.DDR_CA.detour"}),
     ("board.decoupling", r"\w+ GND pad has no via contacting refilled copper within [\d.]+ mm \(nearest (?P<value>[\d.]+) mm\)", "decoupling.gnd_via_mm"),
     ("board.decoupling", r"(?P<ref>C53|C54|CS6|CP10) \([^)]*\) is (?P<value>[\d.]+) mm from \S+, the nearest ball of its rail \(bulk cap\)", "decoupling.{ref}.ball_mm"),
+    # CP15 serves the return current of the memory lines, not a ball (TABLES.md 2g): ddr_gate.sh judges that. The rule of 3 mm stands all the same
+    ("board.decoupling", r"(?P<ref>CP15) \(1uF, \+1V35_VCC_DRAM\) is (?P<value>[\d.]+) mm from \S+, the nearest ball of its rail", "decoupling.{ref}.ball_mm"),
 ]
 
 
@@ -87,6 +89,16 @@ class Answers:
     @cached_property
     def loads(self):
         return decap_loads.Loads(self.board, decap.values(self.pcb), decap_loads.netlist(next((self.root / "hardware").glob("tau-zero*.kicad_sch"))))
+
+    @cached_property
+    def balls(self):
+        """{capacitor: mm to the nearest ball of its rail}, by the function of the gate itself, not rounded."""
+        return {c.ref: c.dist for c in decap.audit(self.board).caps}
+
+    def exact(self, ref, printed):
+        """The gate prints 4.08 mm as 4.1. The distance on the board, when it is the one that was printed. Else the largest value the text can mean."""
+        mm = self.balls.get(ref, math.inf)
+        return mm if f"{mm:.1f}" == printed else rounded_up(printed)
 
     @cached_property
     def fills(self):
@@ -247,7 +259,8 @@ class Answers:
             m = re.fullmatch(text, message)
             if on == gate and m:
                 name = name.get(where) if isinstance(name, dict) else name.format(**m.groupdict())
-                return name and allowed(name, rounded_up(m["value"]), lambda v, most: v <= most)
+                value = self.exact(m["ref"], m["value"]) if "ref" in m.groupdict() else rounded_up(m["value"])
+                return name and allowed(name, value, lambda v, most: v <= most)
         if gate == "vendor" and message.startswith("H616 DDR 2W single / 4W pair edge spacing screen flags"):
             kind = command_space.kind(where)        # a name that nobody listed has no row
             return kind and where in self.gaps and allowed(f"h616.{kind}_gap_widths", self.gaps[where], lambda v, least: v >= least)

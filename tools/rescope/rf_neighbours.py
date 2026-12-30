@@ -71,7 +71,7 @@ SOURCES = {
     r"Net-\(U8-L\d\)": Source("node", 2.1e6, lx.SWING, (2e-9, 1e-9)),          # TPS63802 p7, highest typical value
     r".*/WL_BUCK_LX": Source("node", 4e6, lx.SWING, (2e-9, 1e-9)),
     r"(WL_SDIO|SDC0)_CLK|Net-\(U1B-P(G0|F2)\)": Source("tone", BUS_HZ, 3.3, BUS_EDGES, "bus"),
-    r"(WL_SDIO|SDC0)_(CMD|D\d)": Source("bits", BUS_HZ, 3.3, BUS_EDGES, "bus"),
+    r"(WL_SDIO|SDC0|TF|UW1)_(CMD|D\d)": Source("bits", BUS_HZ, 3.3, BUS_EDGES, "bus"),
     r".*/(DXIN|DXOUT)": Source("tone", 24e6, 1.8, (5e-9, 1e-9)),
     r".*/WL_XTAL_.*": Source("tone", 26e6, 1.2, (5e-9, 1e-9)),
     r".*SPI0_.*": Source("bits", 50e6, 1.8, (2e-9, 1e-9)),

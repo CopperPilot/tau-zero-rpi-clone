@@ -1428,7 +1428,7 @@
   "value": 0.2,
   "sense": "min"
  },
- "bodies.C326573.CS9.minimum_gap_mm": {
+ "bodies.C2169138.CS9.minimum_gap_mm": {
   "value": 0.2,
   "sense": "min"
  },
@@ -1436,7 +1436,7 @@
   "value": 0.2,
   "sense": "min"
  },
- "bodies.C76932.CS8.minimum_gap_mm": {
+ "bodies.C161457.CS8.minimum_gap_mm": {
   "value": 0.2,
   "sense": "min"
  },
@@ -1468,7 +1468,7 @@
   "value": 0.2,
   "sense": "min"
  },
- "bodies.C85923.CS5.minimum_gap_mm": {
+ "bodies.C5140319.CS5.minimum_gap_mm": {
   "value": 0.2,
   "sense": "min"
  },
@@ -1484,7 +1484,7 @@
   "value": 0.2,
   "sense": "min"
  },
- "bodies.C326573.CS10.minimum_gap_mm": {
+ "bodies.C2169138.CS10.minimum_gap_mm": {
   "value": 0.2,
   "sense": "min"
  },
@@ -1504,8 +1504,8 @@
   "value": 0.2,
   "sense": "min"
  },
- "bodies.C170153.CS7.minimum_gap_mm": {
-  "value": 0,
+ "bodies.C5140319.CS7.minimum_gap_mm": {
+  "value": 0.2,
   "sense": "min"
  },
  "bodies.C15525.CP8.minimum_gap_mm": {
@@ -2451,24 +2451,24 @@
   "value": 0.2,
   "sense": "min"
  },
- "bodies.C170153.CP12.minimum_gap_mm": {
-  "value": 0,
+ "bodies.C2981729.CP12.minimum_gap_mm": {
+  "value": 0.2,
   "sense": "min"
  },
  "bodies.C170153.CP15.minimum_gap_mm": {
   "value": 0,
   "sense": "min"
  },
- "bodies.C170153.CS11.minimum_gap_mm": {
-  "value": 0,
+ "bodies.C2981729.CS11.minimum_gap_mm": {
+  "value": 0.2,
   "sense": "min"
  },
  "bodies.C335103.CS12.minimum_gap_mm": {
   "value": 0.2,
   "sense": "min"
  },
- "bodies.C170153.CS14.minimum_gap_mm": {
-  "value": 0,
+ "bodies.C2981729.CS14.minimum_gap_mm": {
+  "value": 0.2,
   "sense": "min"
  },
  "bodies.C15525.CU4.minimum_gap_mm": {
@@ -4746,16 +4746,16 @@
  },
  "body.CP12": {
   "value": [
-   "C170153",
+   "C2981729",
    [
     0.6,
     0.3
    ],
    [
-    0.65,
-    0.35
+    0.69,
+    0.39
    ],
-   null
+   "0201"
   ],
   "sense": "equal"
  },
@@ -4926,14 +4926,14 @@
  },
  "body.CS10": {
   "value": [
-   "C326573",
+   "C2169138",
    [
     0.6,
     0.3
    ],
    [
-    0.63,
-    0.33
+    0.69,
+    0.39
    ],
    "0201"
   ],
@@ -4941,16 +4941,16 @@
  },
  "body.CS11": {
   "value": [
-   "C170153",
+   "C2981729",
    [
     0.6,
     0.3
    ],
    [
-    0.65,
-    0.35
+    0.69,
+    0.39
    ],
-   null
+   "0201"
   ],
   "sense": "equal"
  },
@@ -4986,16 +4986,16 @@
  },
  "body.CS14": {
   "value": [
-   "C170153",
+   "C2981729",
    [
     0.6,
     0.3
    ],
    [
-    0.65,
-    0.35
+    0.69,
+    0.39
    ],
-   null
+   "0201"
   ],
   "sense": "equal"
  },
@@ -5091,14 +5091,14 @@
  },
  "body.CS5": {
   "value": [
-   "C85923",
+   "C5140319",
    [
     0.6,
     0.3
    ],
    [
-    0.63,
-    0.33
+    0.69,
+    0.39
    ],
    "0201"
   ],
@@ -5121,22 +5121,22 @@
  },
  "body.CS7": {
   "value": [
-   "C170153",
+   "C5140319",
    [
     0.6,
     0.3
    ],
    [
-    0.65,
-    0.35
+    0.69,
+    0.39
    ],
-   null
+   "0201"
   ],
   "sense": "equal"
  },
  "body.CS8": {
   "value": [
-   "C76932",
+   "C161457",
    [
     0.6,
     0.3
@@ -5151,14 +5151,14 @@
  },
  "body.CS9": {
   "value": [
-   "C326573",
+   "C2169138",
    [
     0.6,
     0.3
    ],
    [
-    0.63,
-    0.33
+    0.69,
+    0.39
    ],
    "0201"
   ],
@@ -9354,6 +9354,374 @@
  },
  "bodies.C295794.RS4.minimum_gap_mm": {
   "value": 0.2,
+  "sense": "min"
+ },
+ "bodies.C6204143.C3.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "bodies.C6204143.C52.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "bodies.C6204143.C55.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "bodies.C5140319.CS22.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "bodies.C295718.RS10.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "bodies.C295718.RS11.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "bodies.C295718.RS12.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "bodies.C295718.RS13.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "bodies.C295718.RS14.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "bodies.C77623.RW11.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "bodies.C77623.RW12.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "bodies.C77623.RW13.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "bodies.C77623.RW14.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "bodies.C77623.RW15.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "land_part.RS10": {
+  "value": [
+   "Yageo RC0201",
+   "C295718"
+  ],
+  "sense": "equal"
+ },
+ "land_part.RS11": {
+  "value": [
+   "Yageo RC0201",
+   "C295718"
+  ],
+  "sense": "equal"
+ },
+ "land_part.RS12": {
+  "value": [
+   "Yageo RC0201",
+   "C295718"
+  ],
+  "sense": "equal"
+ },
+ "land_part.RS13": {
+  "value": [
+   "Yageo RC0201",
+   "C295718"
+  ],
+  "sense": "equal"
+ },
+ "land_part.RS14": {
+  "value": [
+   "Yageo RC0201",
+   "C295718"
+  ],
+  "sense": "equal"
+ },
+ "land_part.RW11": {
+  "value": [
+   "Yageo RC0201",
+   "C77623"
+  ],
+  "sense": "equal"
+ },
+ "land_part.RW12": {
+  "value": [
+   "Yageo RC0201",
+   "C77623"
+  ],
+  "sense": "equal"
+ },
+ "land_part.RW13": {
+  "value": [
+   "Yageo RC0201",
+   "C77623"
+  ],
+  "sense": "equal"
+ },
+ "land_part.RW14": {
+  "value": [
+   "Yageo RC0201",
+   "C77623"
+  ],
+  "sense": "equal"
+ },
+ "land_part.RW15": {
+  "value": [
+   "Yageo RC0201",
+   "C77623"
+  ],
+  "sense": "equal"
+ },
+ "body.C3": {
+  "value": [
+   "C6204143",
+   [
+    0.6,
+    0.3
+   ],
+   [
+    0.69,
+    0.39
+   ],
+   "0201"
+  ],
+  "sense": "equal"
+ },
+ "body.C52": {
+  "value": [
+   "C6204143",
+   [
+    0.6,
+    0.3
+   ],
+   [
+    0.69,
+    0.39
+   ],
+   "0201"
+  ],
+  "sense": "equal"
+ },
+ "body.C55": {
+  "value": [
+   "C6204143",
+   [
+    0.6,
+    0.3
+   ],
+   [
+    0.69,
+    0.39
+   ],
+   "0201"
+  ],
+  "sense": "equal"
+ },
+ "body.CS22": {
+  "value": [
+   "C5140319",
+   [
+    0.6,
+    0.3
+   ],
+   [
+    0.69,
+    0.39
+   ],
+   "0201"
+  ],
+  "sense": "equal"
+ },
+ "body.RS10": {
+  "value": [
+   "C295718",
+   [
+    0.6,
+    0.3
+   ],
+   [
+    0.63,
+    0.33
+   ],
+   "0201"
+  ],
+  "sense": "equal"
+ },
+ "body.RS11": {
+  "value": [
+   "C295718",
+   [
+    0.6,
+    0.3
+   ],
+   [
+    0.63,
+    0.33
+   ],
+   "0201"
+  ],
+  "sense": "equal"
+ },
+ "body.RS12": {
+  "value": [
+   "C295718",
+   [
+    0.6,
+    0.3
+   ],
+   [
+    0.63,
+    0.33
+   ],
+   "0201"
+  ],
+  "sense": "equal"
+ },
+ "body.RS13": {
+  "value": [
+   "C295718",
+   [
+    0.6,
+    0.3
+   ],
+   [
+    0.63,
+    0.33
+   ],
+   "0201"
+  ],
+  "sense": "equal"
+ },
+ "body.RS14": {
+  "value": [
+   "C295718",
+   [
+    0.6,
+    0.3
+   ],
+   [
+    0.63,
+    0.33
+   ],
+   "0201"
+  ],
+  "sense": "equal"
+ },
+ "body.RW11": {
+  "value": [
+   "C77623",
+   [
+    0.6,
+    0.3
+   ],
+   [
+    0.63,
+    0.33
+   ],
+   "0201"
+  ],
+  "sense": "equal"
+ },
+ "body.RW12": {
+  "value": [
+   "C77623",
+   [
+    0.6,
+    0.3
+   ],
+   [
+    0.63,
+    0.33
+   ],
+   "0201"
+  ],
+  "sense": "equal"
+ },
+ "body.RW13": {
+  "value": [
+   "C77623",
+   [
+    0.6,
+    0.3
+   ],
+   [
+    0.63,
+    0.33
+   ],
+   "0201"
+  ],
+  "sense": "equal"
+ },
+ "body.RW14": {
+  "value": [
+   "C77623",
+   [
+    0.6,
+    0.3
+   ],
+   [
+    0.63,
+    0.33
+   ],
+   "0201"
+  ],
+  "sense": "equal"
+ },
+ "body.RW15": {
+  "value": [
+   "C77623",
+   [
+    0.6,
+    0.3
+   ],
+   [
+    0.63,
+    0.33
+   ],
+   "0201"
+  ],
+  "sense": "equal"
+ },
+ "bodies.C326573.CS9.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "bodies.C76932.CS8.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "bodies.C85923.CS5.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "bodies.C326573.CS10.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "bodies.C170153.CS7.minimum_gap_mm": {
+  "value": 0,
+  "sense": "min"
+ },
+ "bodies.C170153.CP12.minimum_gap_mm": {
+  "value": 0,
+  "sense": "min"
+ },
+ "bodies.C170153.CS11.minimum_gap_mm": {
+  "value": 0,
+  "sense": "min"
+ },
+ "bodies.C170153.CS14.minimum_gap_mm": {
+  "value": 0,
   "sense": "min"
  }
 }

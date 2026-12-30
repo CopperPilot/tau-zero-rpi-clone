@@ -9,28 +9,28 @@
   "max_contact_mm": 8,
   "max_return_mm": 0.25,
   "branches": {
-    "SDC0_D0": {
+    "TF_D0": {
       "contact": "TF1.7",
       "clamp": "ED9.1",
-      "load": "U1.J3",
+      "load": "RS10.1",
       "ground": "ED9.3"
     },
-    "SDC0_D1": {
+    "TF_D1": {
       "contact": "TF1.8",
       "clamp": "ED9.2",
-      "load": "U1.J2",
+      "load": "RS11.1",
       "ground": "ED9.3"
     },
-    "SDC0_D2": {
+    "TF_D2": {
       "contact": "TF1.1",
       "clamp": "ED9.4",
-      "load": "U1.L3",
+      "load": "RS12.1",
       "ground": "ED9.3"
     },
-    "SDC0_D3": {
+    "TF_D3": {
       "contact": "TF1.2",
       "clamp": "ED9.5",
-      "load": "U1.L2",
+      "load": "RS13.1",
       "ground": "ED9.3"
     }
   }

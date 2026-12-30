@@ -46,7 +46,7 @@ CONTACTS = {
     "UD1.M8": ["TP9.1"],
     # 1 nF at KEYADC, H616 guide s1.3.2. It gives no distance and the part works at a few kHz: only the joint is checked. Its leg counts in the 95 mm of the net
     "U1.L18": ["CS20.1"],
-    "U1.K3": ["ED10.2"],
+    "TF1.3": ["ED10.2"],
     "TF1.9": ["U1.K2", "ED10.4", "RC3.2"],
 }
 # A capacitor on the right net can still sit anywhere on the board. Centre to centre of its land and the pin it serves.
@@ -92,6 +92,7 @@ UNUSED = {"U1.A19", "U1.A20", "U1.B19", "U1.B20", "U1.B21", "U1.G19", "U1.G20", 
 # docs/fab/electrical/BRANCHES.md. Changed ones are drafts there until docs/WAIVERS.md accepts them.
 OUTLINE_MM = 95.   # our own cap: 65 + 30 mm, two sides of the board, stops a detour. What the sources ask of these nets is NET_PF, and allows more
 STORAGE_MM = 50.8  # our own cap for SPI NOR, SD and SDIO, 2000 mil. The clock and data track of 50.8 mm take 0.7 ns of the 20 ns of H616 data sheet table 5-11
+DATA_MM = 7.       # series resistors of the SD and SDIO data lines and CMD: 0 to 7 mm of track from the contact of TF1 or UW1 is the range that was calculated (TABLES.md 2g)
 SERIES_MM = 7.62   # Allwinner H616 Hardware Design Guide V1.0 s2.9: 300 mil from U1 to the resistor in a card clock
 SDIO_OFF_MM = 12.7 # data and CMD of the radio against its clock: 500 mil, the guide's figure for the card on the same controller. Aim 1.27 mm (s2.10)
 CARD_OFF_MM = 12.7 # D0 to D3 of the card against its clock: s2.9 again, waiver 8
@@ -99,6 +100,11 @@ CMD_OFF_MM = 17.5  # CMD of the card: no figure in the guide, 120 ps of waiver 8
 THROUGH = {("U1.D1", "R38.2"): "U61.1", ("U1.F19", "RH13.2"): "Q4.1"}
 # REA v380 resolves the eFuse enable polygon lands. Keep all
 # three contacts on each flex signal in the refill and length checks.
+# Data lines and CMD of the card and the radio: contact, near and far side of the series resistor, U1
+SERIES = [("TF1.7", "RS10.1", "RS10.2", "U1.J3"), ("TF1.8", "RS11.1", "RS11.2", "U1.J2"), ("TF1.1", "RS12.1", "RS12.2", "U1.L3"),
+          ("TF1.2", "RS13.1", "RS13.2", "U1.L2"), ("TF1.3", "RS14.1", "RS14.2", "U1.K3"),
+          ("UW1.18", "RW11.1", "RW11.2", "U1.C6"), ("UW1.19", "RW12.1", "RW12.2", "U1.B5"), ("UW1.14", "RW13.1", "RW13.2", "U1.C5"),
+          ("UW1.15", "RW14.1", "RW14.2", "U1.B7"), ("UW1.16", "RW15.1", "RW15.2", "U1.C7")]
 SIGNAL_PATHS = {
     ("U1.L18", "ED17.2"): OUTLINE_MM, ("U1.L18", "J1.14"): OUTLINE_MM, ("ED17.2", "J1.14"): 11.,
     ("U6.1", "RE1.1"): 9.,
@@ -130,10 +136,9 @@ ROUTES = [
     ("U2.13", "RS1.2", 7.), ("RS1.1", "CS3.1", 30.8), ("U1.A16", "RS1.1", 37.4), ("U1.A16", "RS7.2", 11.1),
     # SPI NOR, SD card and SDIO
     ("U1.B1", "U61.6", STORAGE_MM), ("U1.C1", "U61.5", STORAGE_MM), ("U1.D1", "U61.1", STORAGE_MM), ("U1.D2", "U61.2", STORAGE_MM),
-    ("U1.D1", "R38.2", STORAGE_MM), ("U61.1", "R38.2", STORAGE_MM), ("TF1.7", "U1.J3", STORAGE_MM), ("TF1.8", "U1.J2", STORAGE_MM),
-    ("TF1.1", "U1.L3", STORAGE_MM), ("TF1.2", "U1.L2", STORAGE_MM), ("U1.K3", "TF1.3", STORAGE_MM), ("U1.K3", "RC1.2", STORAGE_MM),
-    ("RS4.1", "ED10.1", STORAGE_MM), ("U1.B5", "UW1.19", STORAGE_MM), ("U1.B7", "UW1.15", STORAGE_MM), ("U1.C5", "UW1.14", STORAGE_MM),
-    ("U1.C6", "UW1.18", STORAGE_MM), ("U1.C7", "UW1.16", STORAGE_MM), ("R33.1", "UW1.17", STORAGE_MM),
+    ("U1.D1", "R38.2", STORAGE_MM), ("U61.1", "R38.2", STORAGE_MM), ("U1.K3", "RC1.2", STORAGE_MM),
+    ("RS4.1", "ED10.1", STORAGE_MM), ("R33.1", "UW1.17", STORAGE_MM),
+    *((side, u1, STORAGE_MM) for _, _, side, u1 in SERIES), *((far, side, DATA_MM) for far, side, _, _ in SERIES),
     # Series resistor of the SDIO clock
     ("U1.A6", "R33.2", SERIES_MM),
     # Clamp of the SD clock beside the slot, as those of the data lines. It was 25 mm when the clamp sat at U1
@@ -163,7 +168,7 @@ def lradc_pf(ohm=47e3, settle_s=.5e-3, bits=6, part_lsb=.25, filter_pf=1100., ac
 # and the contact of HDMI1 (2, assumed). D17 has more at a lower voltage, but 27 kOhm in series: at 100 kHz it then loads the line like 30 pF at most.
 # That holds at 100 kHz only. At a slow edge all of D17 counts.
 CEC_PF = 200. - 120. - .8 - 5. - 2.
-TOGETHER = {"U1.G17": ["RH6.2"]}  # the other side of a series resistor that counts to the same device
+TOGETHER = {"U1.G17": ["RH6.2"], **{u1: [far] for far, _, _, u1 in SERIES}}  # the other side of a series resistor that counts to the same device
 NET_PF = {
     **dict.fromkeys(["U1.K3", "U1.J3", "U1.J2", "U1.L3", "U1.L2", "RS4.1"], 24.),                            # SD card
     **dict.fromkeys(["U1.B5", "U1.B7", "U1.C5", "U1.C6", "U1.C7", "R33.1"], 30.),                            # SDIO
@@ -175,13 +180,14 @@ NET_PF = {
     **dict.fromkeys(["U1.C18", "U1.B18"], 146.), "U1.F19": 100., "U1.G17": CEC_PF, "U1.L18": lradc_pf(),      # PMIC I2C, DDC behind Q4, CEC, LRADC
 }
 # Nets with a clock beside them. All their track together, stubs included, stays within STORAGE_MM
-CLOCKED = {"U1.K3", "U1.J3", "U1.J2", "U1.L3", "U1.L2", "RS4.1", "U1.B5", "U1.B7", "U1.C5", "U1.C6", "U1.C7", "R33.1", "U1.B1", "U1.C1", "U1.D1", "U1.D2"}
+CLOCKED = {"U1.K3", "U1.J3", "U1.J2", "U1.L3", "U1.L2", "RS4.1", "U1.B5", "U1.B7", "U1.C5", "U1.C6", "U1.C7", "R33.1", "U1.B1", "U1.C1", "U1.D1", "U1.D2", *(row[0] for row in SERIES)}
+WHOLE = {far: (f"{far}-{side}", f"{other}-{u1}") for far, side, other, u1 in SERIES}  # both legs of a line through its resistor
 CARD_CLOCK = ["U1.K1-RS4.2", "RS4.1-ED10.1", "ED10.1-TF1.5"]
-# Clock legs from U1 to the far end, data and CMD legs, largest difference in mm
+# Clock legs from U1 to the far end, the legs of each data line and CMD, largest difference in mm
 MATCH = {
-    "SDIO": (["U1.A6-R33.2", "R33.1-UW1.17"], ["U1.B5-UW1.19", "U1.B7-UW1.15", "U1.C5-UW1.14", "U1.C6-UW1.18", "U1.C7-UW1.16"], SDIO_OFF_MM),
-    "SD card": (CARD_CLOCK, ["TF1.7-U1.J3", "TF1.8-U1.J2", "TF1.1-U1.L3", "TF1.2-U1.L2"], CARD_OFF_MM),
-    "SD card CMD": (CARD_CLOCK, ["U1.K3-TF1.3"], CMD_OFF_MM),
+    "SDIO": (["U1.A6-R33.2", "R33.1-UW1.17"], [WHOLE[f"UW1.{n}"] for n in (19, 15, 14, 18, 16)], SDIO_OFF_MM),
+    "SD card": (CARD_CLOCK, [WHOLE[f"TF1.{n}"] for n in (7, 8, 1, 2)], CARD_OFF_MM),
+    "SD card CMD": (CARD_CLOCK, [WHOLE["TF1.3"]], CMD_OFF_MM),
 }
 
 
@@ -247,13 +253,17 @@ def crossed(pins):
             for a, b in pairs if not pins.get(a) or pins.get(a) != pins.get(b)}
 
 
+def ends(legs):
+    return f"{legs[0].split('-')[0]}-{legs[-1].split('-')[1]}"
+
+
 def clock_totals(lengths):
-    """Each clock from U1 through its series resistor to the far end, at most STORAGE_MM. Its legs alone could add up to more."""
+    """Each clock, data line and CMD from end to end through its series resistor, at most STORAGE_MM. Its legs alone could add up to more."""
     rows = {}
-    for clock, _, _ in MATCH.values():
-        whole = [lengths[leg].get("mm") for leg in clock]
+    for line in [line for clock, data, _ in MATCH.values() for line in (clock, *data)]:
+        whole = [lengths[leg].get("mm") for leg in line]
         mm = None if None in whole else round(sum(whole), 2)
-        rows["-".join((clock[0].split("-")[0], clock[-1].split("-")[1]))] = dict(mm=mm, max_mm=STORAGE_MM, passed=mm is not None and mm <= STORAGE_MM)
+        rows[ends(line)] = dict(mm=mm, max_mm=STORAGE_MM, passed=mm is not None and mm <= STORAGE_MM)
     return rows
 
 
@@ -262,10 +272,10 @@ def matched(lengths):
     rows = {}
     for port, (clock, data, limit) in MATCH.items():
         whole = [lengths[leg].get("mm") for leg in clock]
-        for leg in data:
-            mm = lengths[leg].get("mm")
-            off = None if mm is None or None in whole else round(mm - sum(whole), 2)
-            rows[leg] = dict(port=port, off_mm=off, max_mm=limit, passed=off is not None and abs(off) <= limit)
+        for line in data:
+            mm = [lengths[leg].get("mm") for leg in line]
+            off = None if None in mm or None in whole else round(sum(mm) - sum(whole), 2)
+            rows[ends(line)] = dict(port=port, off_mm=off, max_mm=limit, passed=off is not None and abs(off) <= limit)
     return rows
 
 
@@ -343,7 +353,7 @@ def inspect(path=BOARD):
     failures += [f"all track of {net} {row['mm']:.2f} mm, at most {row['max_mm']:g}" for net, row in totals.items() if not row["passed"]]
     failures += [f"{row['port']} {leg}: " + ("not measured against the clock" if row["off_mm"] is None else f"{row['off_mm']:+.2f} mm off the clock, at most {row['max_mm']:g}")
                  for leg, row in match.items() if not row["passed"]]
-    failures += [f"whole clock {name}: " + ("not measured" if row["mm"] is None else f"{row['mm']:.2f} mm, at most {row['max_mm']:g}") for name, row in clocks.items() if not row["passed"]]
+    failures += [f"whole line {name}: " + ("not measured" if row["mm"] is None else f"{row['mm']:.2f} mm, at most {row['max_mm']:g}") for name, row in clocks.items() if not row["passed"]]
     missing = unlisted(pins)
     failures += [f"{net} reaches the header or J1 and has no limit" for net in missing]
     return dict(failures=failures, board_sha256=sha256(path.read_bytes()).hexdigest(), refill=report, routes=lengths, near=placed, nets=loads, tracks=totals, matched=match, clocks=clocks,

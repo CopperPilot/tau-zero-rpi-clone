@@ -6,23 +6,33 @@ import shutil
 from types import SimpleNamespace
 
 from rea_hardware.gates import run_gates
-from rescope.control_paths import (CONTACTS, FEEDS, MATCH, NET_PF, OUTLINE_MM, ROUTES, SIGNAL_PATHS, STORAGE_MM, capacitance,
-                                   clock_totals, crossed, inspect, matched, track_totals, unlisted)
+from rescope.control_paths import (CONTACTS, FEEDS, MATCH, NET_PF, OUTLINE_MM, ROUTES, SERIES, SIGNAL_PATHS, STORAGE_MM, capacitance,
+                                   clock_totals, crossed, ends, inspect, matched, track_totals, unlisted)
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def test_every_line_with_a_series_resistor_has_its_two_legs():
+    """Needs no board: a stale list here once hid behind an earlier failure of the test below."""
+    legs = {f"{a}-{b}" for a, b, _ in ROUTES} | {f"{a}-{b}" for a, b in SIGNAL_PATHS}
+    # 119 until the ten series resistors of 30 Dec, RS10 to RS14 and RW11 to RW15: ten legs became twenty.
+    assert len(legs) == len(ROUTES) + len(SIGNAL_PATHS) == 129
+    assert len(FEEDS) == 5 and sum(map(len, CONTACTS.values())) == 94 and len(SERIES) == 10
+    for far, a, b, u1 in SERIES:
+        assert {f"{far}-{a}", f"{b}-{u1}"} <= legs and not {f"{far}-{u1}", f"{u1}-{far}"} & legs
+
+
 def test_controls_survive_refill_and_have_explicit_copper_paths():
     report = inspect()
-    # 121 routes less the five LINEOUT and three TV_OUT legs the PCM clock and the three branches to RW3 and RW4. The contacts gained the new parts and FPC pins, the routes 15 header and J1 legs.
+    # 121 routes less the five LINEOUT and three TV_OUT legs the PCM clock and the three branches to RW3 and RW4. The contacts gained the new parts and FPC pins, the routes 15 header and J1 legs. The ten series resistors of 30 Dec brought ten more.
     # Five of them were supply ends of pull-ups: joined is all they need, and they are among the connections as before.
-    assert len(report["routes"]) == len(ROUTES) + len(SIGNAL_PATHS) == 119
+    assert len(report["routes"]) == len(ROUTES) + len(SIGNAL_PATHS) == 129
     assert len(FEEDS) == 5
     assert sum(map(len, CONTACTS.values())) == 94
-    assert len(report["refill"]["connections"]) == 119 + 5 + 94
-    assert {"U1.C5-UW1.14", "U1.B7-UW1.15"} <= report["routes"].keys()
+    assert len(report["refill"]["connections"]) == 129 + 5 + 94
+    assert {"RW13.2-U1.C5", "UW1.14-RW13.1", "RW14.2-U1.B7", "UW1.15-RW14.1"} <= report["routes"].keys()
     assert {"U1.A6-R33.2", "R33.1-UW1.17", "U1.A8-UW1.13",
-            "U1.C7-UW1.16", "U1.C6-UW1.18"} <= report["routes"].keys()
+            "RW15.2-U1.C7", "UW1.16-RW15.1", "RW11.2-U1.C6", "UW1.18-RW11.1"} <= report["routes"].keys()
     assert {"U1.B17-RS9.2", "U1.B17-TP1.1", "U2.13-RS1.2",
             "U1.A16-RS1.1", "RS1.1-CS3.1"} <= report["routes"].keys()
     assert {"U1.B1-U61.6", "U1.C1-U61.5", "U1.D1-U61.1", "U61.1-R38.2",
@@ -35,7 +45,7 @@ def test_controls_survive_refill_and_have_explicit_copper_paths():
             "RS4.1-ED10.1", "ED10.1-TF1.5",
             "U1.C2-J1.16", "U1.F2-DP40.31", "U1.B12-DP40.19", "U1.D5-DP40.28"} <= report["routes"].keys()
     assert ("L2.2", "R5.1") in pairs
-    assert {"U1.B3-UW1.41", "U1.B3-R5.2", "UW1.41-R5.2", "U1.B5-UW1.19", "U1.A2-UW1.12",
+    assert {"U1.B3-UW1.41", "U1.B3-R5.2", "UW1.41-R5.2", "RW12.2-U1.B5", "UW1.19-RW12.1", "U1.A2-UW1.12",
             "U1.B14-DP40.24", "U1.A12-DP40.26", "J1.3-ED15.1", "J1.4-ED15.2",
             "ED17.1-J1.18"} <= report["routes"].keys()
     assert {"U1.B4-UW1.42", "U1.B8-UW1.7"} <= report["routes"].keys()
@@ -61,7 +71,7 @@ def test_controls_survive_refill_and_have_explicit_copper_paths():
     assert ("U1.K14", "D2.1") in pairs
     for pair, budget in [(("U1.G3", "R7.1"), OUTLINE_MM), (("D2.2", "R7.2"), OUTLINE_MM), (("U1.H4", "DP40.15"), OUTLINE_MM),
                          (("U1.G4", "DP40.5"), OUTLINE_MM), (("RC4.2", "DP40.5"), OUTLINE_MM), (("C12.1", "U1.D7"), 3.),
-                         (("U1.K3", "TF1.3"), STORAGE_MM), (("U1.C7", "UW1.16"), STORAGE_MM), (("U1.A6", "R33.2"), 7.62), (("U1.A16", "CS3.1"), 8.)]:
+                         (("RS14.2", "U1.K3"), STORAGE_MM), (("TF1.3", "RS14.1"), 7.), (("RW15.2", "U1.C7"), STORAGE_MM), (("UW1.16", "RW15.1"), 7.), (("U1.A6", "R33.2"), 7.62), (("U1.A16", "CS3.1"), 8.)]:
         assert pair in pairs
         assert report["routes"]["-".join(pair)]["max_mm"] == budget
     assert report["nets"].keys() == NET_PF.keys()
@@ -72,7 +82,7 @@ def test_controls_survive_refill_and_have_explicit_copper_paths():
     assert report["routes"]["U1.F19-RH13.2"]["through_pad"] == "Q4.1"
     assert report["routes"]["U1.G18-RH3.1"]["max_mm"] == OUTLINE_MM
     assert len(set(map(frozenset, pairs))) == len(pairs)
-    assert {leg for _, data, _ in MATCH.values() for leg in data} == report["matched"].keys()
+    assert {ends(line) for _, data, _ in MATCH.values() for line in data} == report["matched"].keys()
     assert report["passed"], report["failures"]
 
 
@@ -142,21 +152,24 @@ def test_stubs_are_found_by_the_track_of_the_whole_net():
 
 def test_data_lines_stay_within_reach_of_their_clock():
     assert {port: limit for port, (_, _, limit) in MATCH.items()} == {"SDIO": 12.7, "SD card": 12.7, "SD card CMD": 17.5}
-    good = {leg: {"mm": 50. / len(clock)} for clock, _, _ in MATCH.values() for leg in clock} | {leg: {"mm": 45.} for _, data, _ in MATCH.values() for leg in data}
+    good = {leg: {"mm": 50. / len(clock)} for clock, _, _ in MATCH.values() for leg in clock} | {leg: {"mm": 22.5} for _, data, _ in MATCH.values() for line in data for leg in line}
     assert not failed(matched(good))
     for clock, data, limit in MATCH.values():
-        for leg in data:
-            for mm in (50 + limit + .1, 50 - limit - .1, None):
-                assert failed(matched({**good, leg: {"mm": mm}})) == [leg]
+        for line in data:
+            for leg in line:      # both sides of the resistor count
+                for mm in (27.5 + limit + .1, 27.5 - limit - .1, None):
+                    assert failed(matched({**good, leg: {"mm": mm}})) == [ends(line)]
         for leg in clock:  # an open clock proves nothing
-            assert set(data) <= set(failed(matched({**good, leg: {}})))
-            assert set(data) <= set(failed(matched({**good, leg: {"mm": good[leg]["mm"] + limit}})))
+            assert set(map(ends, data)) <= set(failed(matched({**good, leg: {}})))
+            assert set(map(ends, data)) <= set(failed(matched({**good, leg: {"mm": good[leg]["mm"] + limit}})))
 
 
 def test_the_whole_clock_has_a_limit():
-    legs = lambda mm: {leg: {"mm": mm / len(clock)} for clock, _, _ in MATCH.values() for leg in clock}  # noqa: E731
-    assert clock_totals(legs(50.7)).keys() == {"U1.K1-TF1.5", "U1.A6-UW1.17"} and not failed(clock_totals(legs(50.7)))
-    assert len(failed(clock_totals(legs(50.9)))) == 2
+    lines = [line for clock, data, _ in MATCH.values() for line in (clock, *data)]
+    legs = lambda mm: {leg: {"mm": mm / len(line)} for line in lines for leg in line}  # noqa: E731
+    assert clock_totals(legs(50.7)).keys() == {"U1.K1-TF1.5", "U1.A6-UW1.17", *(f"{far}-{u1}" for far, _, _, u1 in SERIES)}
+    assert not failed(clock_totals(legs(50.7))) and len(failed(clock_totals(legs(50.9)))) == 12
+    assert failed(clock_totals({**legs(40.), "TF1.3-RS14.1": {"mm": 31.}})) == ["TF1.3-U1.K3"]
     assert failed(clock_totals({**legs(40.), "ED10.1-TF1.5": {}})) == ["U1.K1-TF1.5"]
 
 

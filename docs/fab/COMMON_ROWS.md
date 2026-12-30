@@ -683,6 +683,73 @@ Step `reset-dram` of `rea/critical.json`. The owner moved "DDR3L start" to R9 on
 
 Scripts: `tools/rescope/ddr_eye.py`. The comparison of the two boards is not in the repository.
 
+## C54 to its ball: DRAFT B32, 30 Dec 2026, not in force yet
+
+**Decided by the coordinator, 30 Dec, after the layouts of two working boards were measured: accepted, at most 4.1 mm. Supported by working boards, not proven on ours.** It enters WAIVERS.md only with the figure of the release board, if it is inside, and after the reviewer has approved the final text. **It does not close question 5b** (supply steps): no ripple is known from any of those boards.
+
+**The reviewer had not supported it before that, 30 Dec:** the parameter was changed after the figure was known; the old reference has seven parts of about 2.2 uF near the balls, we have two; our VDD_SYS is above it from 1.6 to 4.1 MHz, where this part should help. He has withdrawn that verdict for the new sources. **The exchange with CP5 does not fit** (layout D, 30 Dec; measured again on `h15b`, md5 88a2452e): 0.788 mm short beside R33, 0.342 mm below it.
+
+For the board that carries CS7 and CS22 with 2.2 uF (`fab/serr`, h15). Without the two the draft has no ground. It takes the place of B17b, which was refused: 5 mm was our own number.
+
+| # | Limit | Old | New | Source supporting the new value | Ours, `h15a` (MD5 fb736464) | Risk at bring-up |
+|---|---|---|---|---|---|---|
+| DRAFT B32 | C54 (47 uF, VDD_SYS) to the nearest ball of its rail, straight, mm (`decoupling.C54.ball_mm`). CS7 and CS22, 2.2 uF each, stay at the balls: 0.17 and 0.29 mm | 3 | `4.1` | 47 uF, the same parameter: 29.0 mm on H616Mini and 22.1 mm on wfxengineer, both stated as working by their authors. **For wfxengineer the page does not say which version was tested; measured is the export "MyH616_Board_DDR3_V1.3".** **koakd has 22 uF at 0.33 mm.** No ripple known from any of them. Guide p9: "close to the pins", no distance | 4.08 straight, the same on `h15c`; 4.98 through the copper (limit of `bulk_place.py` 5.0) | Larger dip at a load step below some 1 MHz. BRINGUP 11.12 measures VDD_SYS |
+
+**Six public boards with an H616 or H618**, the largest parts of the rail, centre of the pad to centre of the nearest ball, mm (links and licences: draft B34):
+
+| Board | 22 uF or more | 2.2 to 10 uF near the balls | Working by its author's word |
+|---|---|---|---|
+| H616Mini | 47 uF 29.0 | none | yes |
+| wfxengineer | 47 uF 22.1 | none | yes, HDMI flickers at 3440x2160 |
+| Yuzuki Chameleon | 22 uF 25.3 and 26.4 | none | yes |
+| koakd | 22 uF 0.33; 47 uF 24.2 and 25.1 | 2.2 uF 0.42 | "verified" |
+| fengxiang | 22 uF 24.4 | 10 uF 0.25 | "tested" |
+| jorntan | 22 uF 63.5 and 65.0 | none | not confirmed |
+| **Ours** | 47 uF 4.08 | 2.2 uF 0.17 and 0.29, 10 uF 2.31 and 2.99 | not built |
+
+**The history of this row, for whoever judges it:**
+1. The first condition for a row was a reference capacitor of 22 uF or more at a like distance. **It was not met:** the reference has none on this rail.
+2. The coordinator then changed the parameter to "how far the largest capacitors of the rail stand from the balls". The reason: that is what the limit is about, and the board that runs has them seven times farther away than ours. **The change was made after the first figure was known.**
+3. A second condition came with it: small capacitors at the balls as near and as many as on the reference. **It was not met either:** the reference has seven of 2.2 uF within 2.10 mm straight and 2.55 mm through the copper, `h15a` had one of 1 uF.
+4. **What the row rested on then:** the two 2.2 uF that the guide draws, CS7 and CS22, both within the reference's 2.55 mm (`bulk_place.py` checks it), and the bulk nearer than the reference's. Seven parts as on the reference are still not there.
+5. **Since the evening of 30 Dec it rests on the working boards above.** The new sources were looked for after our figure was known, too.
+
+- **For information, calculated:** C54 at 3.0 instead of 4.08 mm gives 25.7 instead of 25.8 mV per ampere for a step in 100 ns. VDD_SYS against the reference: TABLES.md 2g; it is above it from 1.6 to 4.1 MHz.
+- **By value** the rail has 61.5 uF at 0.94 V, the guide draws 44.4. Without C54 it would be 21.4.
+- **Why C54 is not nearer, searched on `h15b`** on the back, every 0.04 mm and every 45 degrees, up to 3 mm from land to ball, tracks left out: **no place is free, with CP5 where it is or taken away.** Rules: 0.2 mm between parts and between their lands, 0.09 mm from land to via, 0.2 mm to its hole.
+  - Around CP5 the best is 0.16 mm short, turned by 90 degrees 0.12.
+  - **The best of all is 0.05 mm short:** (137.80, 105.83), turned by 90 degrees, 2.98 mm from the ball. It needs three vias moved (BT_UART_RX, SPI1_MOSI, DXOUT) and lies on the track of the 24 MHz crystal, where the guide (2.3) forbids other tracks. So it is not free, but it is not shown to be impossible either.
+- The name is read by `answers.py` already; without a row in WAIVERS.md it answers nothing.
+
+## CP15 to its ball: DRAFT B35, 31 Dec 2026, not in force
+
+**Why it is red:** `board.decoupling` asks every capacitor up to 1 uF of a rail with a BGA to stand within 3 mm of a ball or a supply pin of that rail. CP15 stands between SoC and PMIC, 9.09 mm from U1.L13 and 4.14 mm from U2.4. The rule is right for a capacitor that feeds a ball. CP15 does not: it carries return current of the memory lines (TABLES.md 2g). No count for the SoC or the PMIC includes it, so nothing is lost at a ball. The rule stays as it is, for CP15 too.
+
+| # | Limit | Old | New | Source supporting the new value | Ours, trial of `h15e` with CP15 (MD5 12253724) | Risk at bring-up |
+|---|---|---|---|---|---|---|
+| DRAFT B35 | CP15 (1 uF, +1V35) to the nearest ball of its rail, straight, mm (`decoupling.CP15.ball_mm`) | 3 | `9.1` | Its own purpose, by calculation: `ddr_gate.sh` with and without it, bound with the capacitors only. Smallest margin: commands 603 and 142 ps, write 131 and 127, read 92 and 91. **No working board is the source, and no guide names a place for such a capacitor** | 9.09 | None from the distance: a place nearer to a ball is not asked for its purpose. The memory timing itself is calculated, not proven |
+
+**Without the row** the finding stays red and says 9.1 mm.
+
+## CS8 to its ball: DRAFT B33, 30 Dec 2026, not applied
+
+| # | Limit | Old | New | Source supporting the new value | Ours, `h15b` (unfinished, as on `h15a`) | Risk at bring-up |
+|---|---|---|---|---|---|---|
+| DRAFT B33 | CS8 (220 nF, DXLDO_OUT) to ball U1.D13, length of all its track, mm (`rf.CS8.track_mm`, today written in `tools/test_rf_6l.py`), **and its one via may lie beside the land** | under 0.51, via inside the land | `2.7` | Reference (Kononenko-K H616_DDR3), same ball, same value: C63, 3.83 mm of track, one via beside the land. H616 guide 1.3 (PDF p. 7): "external 220 nF", no distance | 2.60 mm, one via beside the land | Noise on the supply of the 24 MHz oscillator. The boot and the 24 MHz clock show it |
+
+| | Ours | Reference |
+|---|---|---|
+| Ball to the pad of the capacitor, straight | 1.88 mm | 2.74 mm |
+| Through the copper, all track of the net | 2.60 mm, 0.10 mm wide | 3.83 mm, 0.10 mm wide |
+| Vias between ball and capacitor | 1 (0.30 / 0.15 mm) | 1 (0.35 / 0.15 mm) |
+| GND pad to the next GND via, centre to centre | 0.05 mm, in the land | 1.03 mm |
+| Value | 220 nF | 220 nF |
+
+- **Where 0.51 mm comes from:** commit 0a5e9da of 23 Dec, "five short H616 escapes", for the layout of that time. It names no maker and no calculation. Row 5 of WAIVERS.md replaced the same number for CS9 and CS10.
+- **What stays:** 220 nF, one via, 0.10 mm to foreign tracks, the GND via in the land.
+- **Against it, found later on 30 Dec: six newer public boards all place this capacitor nearer.** Straight from ball to pad: jorntan 0.38, Chameleon 0.45, H616Mini 0.50, koakd 0.84, wfxengineer 1.05, fengxiang 1.15 mm; ours 1.88. Track of the net 0.46 to 1.87 mm; ours 2.60. So the row rests on C63 of the old reference alone (3.83 mm of track). The coordinator keeps it on that ground.
+- **The reviewer supports it, 30 Dec**, with his own measurement of both boards. It is entered with the figures of `h15`. `tools/test_rf_6l.py` reads the name; without an accepted row it asks what it asked before.
+
 ## Supply vias of four small capacitors: DRAFTS B28 to B31, 30 Dec 2026, not applied
 
 **Decided by the coordinator, 30 Dec, with the figures of `h14` (md5 43e7134c):** B28 (1.418 mm) and B29 (1.271 mm) accepted, to be entered with those of the release board, see [WAIVERS.md](../WAIVERS.md) 40 and 41. B30 (0.973 mm) is not accepted, `h15` is to cure it. B31 fell away: CC6 has a via at 0.45 mm.

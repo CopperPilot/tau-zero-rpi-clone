@@ -232,7 +232,7 @@ JOINTS = {
     "R_Yageo_RT0402": chip(pm(1, .1), pm(.5, .05), (.15, .35), "chip", "Yageo RT, I2"),
     "R_0201_0603Metric": chip(pm(.6, .03), pm(.3, .03), (.10, .20), "chip", "CR0201 sheet of C100162"),
     "C_Murata_GRM033_KE14": chip(pm(.6, .05), pm(.3, .05), (.10, .25), "chip", "CS19 C170153, Samsung +/-0.05 (part code S, PDF p4, and the size on its product page); Murata GRM033 +/-0.03"),
-    "C_0201_0603Metric_C335103": chip(pm(.6, .09), pm(.3, .09), (.10, .25), "chip", "Murata GRM035"),
+    "C_0201_0603Metric_C335103": chip(pm(.6, .09), pm(.3, .09), (.10, .25), "chip", "Murata GRM035, GRT033; Taiyo Yuden MSASL063, all +/-0.09"),
     "C_0201_0603Metric": chip(pm(.6, .05), pm(.3, .05), (.10, .25), "chip", "Samsung C170153 +/-0.05 (part code S, PDF p4, and the size on its product page); the others are +/-0.03"),
     "C_0402_1005Metric_C15525": chip(pm(1, .2), pm(.5, .2), (.15, .35), "chip", "Samsung CL05, +/-0.20"),
     "C_Samsung_CL05_015": chip(pm(1, .15), pm(.5, .15), (.15, .35), "chip", "Samsung CL05, +/-0.15"),
