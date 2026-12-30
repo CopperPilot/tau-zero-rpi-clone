@@ -305,6 +305,8 @@ Straight line from the pad to the ball, as the gate measures. The same five line
 | RC3 | DP40.15 | back | 1.05 |
 | RP7 | TYPEC2.1, a shell leg on GND | back | 0.79 |
 
+**The record.** [rea/tht-smd-6l.json](../../rea/tht-smd-6l.json) names every part under 2.03 mm with its side, joint and distance, and each connector with its joint and process. `tools/rescope/tht_smd.py` and `test_control_paths_6l.py` fail when a part is not in it, or is nearer than recorded by 0.001 mm. That replaces the old test, which asked 2.03 mm of 13 chosen parts and looked at no other. The distances belong to one placed board: after a new placement `tht_smd.py --write` lists what is new or nearer and writes them again, and the difference is read before the commit. It adds no connector: joint and process are written by hand.
+
 **Is there a hard figure of JLCPCB? None was found** (30 Dec 2026):
 - The assembly terms name one distance only, 2.5 mm from a body to the board edge. The assembly capabilities page names none for SMD parts beside holes. It says that in the wave "solder is applied only to the designated through-hole components".
 - The 2.03 and 3.05 mm are the steps of JLCDFM's display. No page explains them, and no run was a refusal.
@@ -379,9 +381,9 @@ No check holds the width, so nothing fails without this row. It records why we a
 - If clock and data were at opposite ends of the assumed range, the least set-up would be 5.19 ns (D0) and the least hold 2.38 ns (D1). a85 does not expect that within one chip.
 - The three vias together delay the clock by 30 to 77 ps. Against no via they add at most 0.08 V of peak.
 - With twice the assumed return impedance the low level after the first trough is 0.27 of VDD, over the 0.25 that counts as low.
-- **RS4 before the order, calculated 30 Dec (a85), not decided yet.** He recommends 33 ohm, C295794, the same part as R33:
+- **RS4 becomes 33 ohm for `h14`, value only** (coordinator, 30 Dec): C295794, the same part as R33. `h13` still has 10 ohm. Calculated by a85 on the route of `h12b`:
 
-| RS4, ohm | 10 (now) | 22 | 27 | 33 | 47 | Limit |
+| RS4, ohm | 10 (to `h13`) | 22 | 27 | 33 (`h14`) | 47 | Limit |
 |---|---|---|---|---|---|---|
 | Peak over VDD, V | 1.54 | 0.97 | 0.78 | 0.58 | 0.22 | 0.3 |
 | Clock low at 50 / 45 % duty, ns | 8.38 / 7.38 | 8.22 / 7.22 | 8.15 / 7.15 | 8.06 / 7.06 | 7.87 / 6.87 | 7 |
@@ -389,7 +391,7 @@ No check holds the width, so nothing fails without this row. It records why we a
 | Hold, worst line, ns, from a typical delay | 3.09 | 2.96 | 2.90 | 2.83 | 2.65 | 2 |
 
   With 33 ohm the peak is inside the limit from a 25 ohm driver up, with 10 ohm from about 45. It stays not provable. D0 gains only 0.03 ns: its miss comes from ringing on its own line, which has no series resistor.
-- **Remedy, only after the scope at TF1.5 shows more than 0.3 V over VDD:** RS4 from 10 ohm (now C106226) to 47 ohm. By calculation that keeps the peak at 0.22 V in the whole range. The price: clock low 7.87 ns, and 6.87 at 45 % duty, under the 7.
+- **Remedy, only after the scope at TF1.5 shows more than 0.3 V over VDD:** RS4 from 33 ohm (`h14`; on `h13` 10 ohm, C106226) to 47 ohm. By calculation that keeps the peak at 0.22 V in the whole range. The price: clock low 7.87 ns, and 6.87 at 45 % duty, under the 7.
 - All figures: /media/NG/tau-fab/analysis-work/sdio/SD_TABLE.txt. To be repeated on `h13`.
 
 **NVIDIA's guide:**
