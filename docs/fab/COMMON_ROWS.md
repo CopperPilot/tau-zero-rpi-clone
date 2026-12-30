@@ -721,22 +721,6 @@ For the board that carries CS7 and CS22 with 2.2 uF (`fab/serr`, h15). Without t
   - **The best of all is 0.05 mm short:** (137.80, 105.83), turned by 90 degrees, 2.98 mm from the ball. It needs three vias moved (BT_UART_RX, SPI1_MOSI, DXOUT) and lies on the track of the 24 MHz crystal, where the guide (2.3) forbids other tracks. So it is not free, but it is not shown to be impossible either.
 - The name is read by `answers.py` already; without a row in WAIVERS.md it answers nothing.
 
-## CP15 to its ball: DRAFT B35, 31 Dec 2026, NOT accepted
-
-**Coordinator, 31 Dec: not accepted, the only source is our own calculation. The finding stays red.** Layout D tries a place within 3 mm of a ball of +1V35. If that works with the same margin, this draft goes.
-
-**Why it is red:** `board.decoupling` asks every capacitor up to 1 uF of a rail with a BGA to stand within 3 mm of a ball or a supply pin of that rail. CP15 stands between SoC and PMIC, 9.09 mm from U1.L13 and 4.14 mm from U2.4. The rule is right for a capacitor that feeds a ball. CP15 does not: it carries return current of the memory lines (TABLES.md 2g). No count for the SoC or the PMIC includes it, so nothing is lost at a ball. The rule stays as it is, for CP15 too.
-
-| # | Limit | Old | New | Source supporting the new value | Ours, trial of `h15e` with CP15 (MD5 12253724) | Risk at bring-up |
-|---|---|---|---|---|---|---|
-| DRAFT B35 | CP15 (1 uF, +1V35) to the nearest ball of its rail, straight, mm (`decoupling.CP15.ball_mm`) | 3 | `9.1` | Its own purpose, by calculation: `ddr_gate.sh` with and without it, bound with the capacitors only. Smallest margin: commands 603 and 142 ps, write 131 and 127, read 92 and 91. **No working board is the source, and no guide names a place for such a capacitor** | 9.09 | None from the distance: a place nearer to a ball is not asked for its purpose. The memory timing itself is calculated, not proven |
-
-**Without the row** the finding stays red and says 9.1 mm.
-
-**The board without CP15 passes `ddr_gate.sh` too,** with 142 ps for the commands.
-
-**Six public boards, measured by the reviewer, 31 Dec:** the capacitor up to 1 uF between the DRAM rail and GND that stands farthest from a ball of the SoC or the memory. koakd 16.86 mm (C38, 1 uF) and 16.87 mm (C36, 100 nF), both beside the power chip; jorntan 3.49, Chameleon 3.07, fengxiang 2.65, H616Mini 2.12, wfxengineer 1.99 mm. koakd is an H618 with LPDDR4 and works by its author's word only: a hint, not a source.
-
 ## CS8 to its ball: DRAFT B33, 30 Dec 2026, not applied
 
 | # | Limit | Old | New | Source supporting the new value | Ours, `h15b` (unfinished, as on `h15a`) | Risk at bring-up |

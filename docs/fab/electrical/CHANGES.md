@@ -476,7 +476,7 @@ What the 0.5 Ohm did, by simulation ([STARTUP.md](STARTUP.md), `startup_sim.py`;
 | CS5 (VDD_CPU) | 100 nF -> 2.2 uF 6.3 V X6S 0201 GRM035C80J225ME01D | C5140319 | **land changes** to `lcsc:C_0201_0603Metric_C335103` |
 | CS7 (VDD_SYS) | 1 uF -> the same 2.2 uF | C5140319 | **land changes** to the same one: Murata asks for a gap of 0.23 to 0.30 mm, the old land has 0.18 |
 | CS22 (VDD_SYS) | new, the same 2.2 uF | C5140319 | on the back at ball F13 |
-| CP15 (+1V35) | **unchanged**, 1 uF 0201. Out on 30 Dec, back on 31 Dec: return path of the memory lines, see `ddr_gate.sh` and TABLES.md 2g | C170153 | old place on the back, pads at (135.09, 102.30) and (135.73, 102.30). No layout exists in the repository without it |
+| CP15 (+1V35) | same part, 1 uF 0201, **new place**. Out on 30 Dec, back on 31 Dec: return path of the memory lines, see `ddr_gate.sh` and TABLES.md 2g | C170153 | on the back at (143.81, 105.22), turned by 270 degrees, 0.36 mm from U1.L12. The old place at (135.41, 102.30) was 9.1 mm from the nearest ball, 3 are asked |
 
 - **Why the resistors:** by calculation CMD and the data lines went up to 1.29 V over the supply at the card (0.3 allowed) and 1.03 V at the radio (0.5 allowed), with the lowest drive level already in use. With them it is 0.24 and 0.15 V. Figures and assumptions: [TABLES.md](TABLES.md) 2g.
 - **Why 120 Ohm at the card:** 100 Ohm leaves 0.38 V there.
