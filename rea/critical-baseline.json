@@ -1576,15 +1576,15 @@
   "value": 0.2,
   "sense": "min"
  },
- "bodies.C170153.CS16.minimum_gap_mm": {
+ "bodies.C85923.CS16.minimum_gap_mm": {
   "value": 0.2,
   "sense": "min"
  },
- "bodies.C170153.CS17.minimum_gap_mm": {
+ "bodies.C85923.CS17.minimum_gap_mm": {
   "value": 0.2,
   "sense": "min"
  },
- "bodies.C170153.CS18.minimum_gap_mm": {
+ "bodies.C85923.CS18.minimum_gap_mm": {
   "value": 0.2,
   "sense": "min"
  },
@@ -5016,14 +5016,14 @@
  },
  "body.CS16": {
   "value": [
-   "C170153",
+   "C85923",
    [
     0.6,
     0.3
    ],
    [
-    0.65,
-    0.35
+    0.63,
+    0.33
    ],
    "0201"
   ],
@@ -5031,14 +5031,14 @@
  },
  "body.CS17": {
   "value": [
-   "C170153",
+   "C85923",
    [
     0.6,
     0.3
    ],
    [
-    0.65,
-    0.35
+    0.63,
+    0.33
    ],
    "0201"
   ],
@@ -5046,14 +5046,14 @@
  },
  "body.CS18": {
   "value": [
-   "C170153",
+   "C85923",
    [
     0.6,
     0.3
    ],
    [
-    0.65,
-    0.35
+    0.63,
+    0.33
    ],
    "0201"
   ],
@@ -9256,6 +9256,27 @@
     0.39
    ],
    "0201"
+  ],
+  "sense": "equal"
+ },
+ "land_part.CS16": {
+  "value": [
+   "Murata GRM033C71C104KE14",
+   "C85923"
+  ],
+  "sense": "equal"
+ },
+ "land_part.CS17": {
+  "value": [
+   "Murata GRM033C71C104KE14",
+   "C85923"
+  ],
+  "sense": "equal"
+ },
+ "land_part.CS18": {
+  "value": [
+   "Murata GRM033C71C104KE14",
+   "C85923"
   ],
   "sense": "equal"
  }
