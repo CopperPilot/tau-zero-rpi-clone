@@ -758,7 +758,7 @@ The names a row in WAIVERS.md needs, and what else has to be true on the board. 
 - **0.30 mm is our own setting** (`via_exit_mm` of the profile), not a source.
 - **HTXC_N does not meet the new value either:** 0.474 mm at its via (145.62, 97.77). The layout straightens it first. No figure is to be fitted to it.
 - **Not covered by this test:** the six data lines have 1.53 to 1.73 mm each.
-- **What could support the row:** the board file of another working H616 or H618 board with HDMI, measured the same way. A calculation alone does not.
+- **What could support the row:** the board file of another working H616 or H618 board with HDMI, measured the same way. A calculation alone does not. **Looked for on 30 Dec, none found:** [h616-board](https://github.com/Bogdan8266/h616-board) (Nebula, KiCad, micro HDMI) says itself that it is an untested prototype; [mwh618-hw](https://github.com/miaow-cn/mwh618-hw) (Altium) was still being routed in December and has no report of a working board.
 - The test is not changed and stays red.
 
 ## Accepted waivers reach the gates
