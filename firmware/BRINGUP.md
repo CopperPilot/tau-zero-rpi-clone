@@ -19,7 +19,8 @@ The schematic now has 1.0 mm test pads for every rail, UART0, PWRON and GND, and
 | TP8 0V9_SYS | +0V9_VDD_SYS | SW2 FEL | U1.B17 to GND |
 
 Coordinates below (KiCad board mm, B = bottom side) are pads of existing parts on layout 84fc3205. They change with the new
-layout; take the test-pad positions from the released board.
+layout. **The names TP1 to TP16 are not printed on the board:** positions, pictures of both faces and the nearest GND pad are in
+[test pads](../docs/fab/test-pads.md), made from the board.
 
 ## 0. What you need
 
@@ -139,7 +140,7 @@ stop (remove power) at the first "stop" condition.
 
 The board should start by itself at plug-in, as other boards with this PMIC do (TABLES.md 2a), but that is not proven for our PMIC lot. If +5V is there but no +3V3_VCC_IO, the AXP313A may need a PWRON event:
 the PWRON net (U2.14, FPC J1.18) has only 1 nF + 100 nF and an ESD diode, no pull and no button.
-Touch TP13 to a GND pad for about **1 s and let go**. No start: once more for 3 s. The time it needs (ONLEVEL) is not published.
+With a wire, touch **TP13** (back, KiCad 125.92, 108.97) to the GND pad **TP10** (back, KiCad 122.91, 101.35, 8.2 mm away) for about **1 s and let go**. The names are not printed: find both pads in the picture of the back, [test pads](../docs/fab/test-pads.md). A wrong pad on GND can damage the board. No start: once more for 3 s. The time it needs (ONLEVEL) is not published.
 **Never tie PWRON to GND for good, here or at J1.18.** Held low for over 6 s, the PMIC switches off and does not start again by itself (REG1BH default 06H, REG1EH default 80H, X p16, p23-24).
 A board that needs this touch does not pass 11.18. It can still be used: the owner accepts one touch at each plug-in.
 
@@ -623,7 +624,7 @@ TABLES section 8 row 22. Boards with the same circuit start by themselves, but t
 - **Record, +5V and +5V1 at each of the 20 plug-ins:** oscilloscope at TP2 and C46.1, trigger on TP2 rising through 3 V, 2 ms per division, at least 1 Msample/s, so that the start of +5V1 can be enlarged. Write down three things: how often +5V1 starts to rise, the lowest +5V after it has passed 4.5 V, and the end value of +5V1. Once more with a source of 4.845 V at the plug, 5 plug-ins. Calculated worst case: 4.00 V, and up to six starts of U8 (`docs/fab/electrical/TABLES.md` 2f). The count is a record, no pass limit.
 - **Pass, +5V and +5V1:** lowest +5V after it has passed 4.5 V at least **3.94 V**. **20 of 20** starts end at 5.04 V nominal on +5V1, 4.95 to 5.20 V. More than six starts of +5V1, or a +5V1 that does not settle, is a finding too. Else: nothing on TYPEC2, HDMI, J1 or the header; a finding for the owner, and no order of more boards before the cause is known.
 - **Pass:** **20 of 20** plug-ins start the board: TP4 at 3.2 to 3.4 V and a U-Boot prompt.
-- **No start (+5V at TP2, TP4 stays at 0 V):** touch TP13 to a GND pad for about **1 s and let go**, once more for 3 s if nothing happens. **Never hold it for 6 s or more, and never fit a permanent strap** from PWRON to GND: the PMIC then switches off and stays off. Write down how many of the 20 plug-ins started and how long a touch it took.
+- **No start (+5V at TP2, TP4 stays at 0 V):** with a wire, touch **TP13** (back, KiCad 125.92, 108.97) to the GND pad **TP10** (back, KiCad 122.91, 101.35, 8.2 mm away) for about **1 s and let go**, once more for 3 s if nothing happens. **Never hold it for 6 s or more, and never fit a permanent strap** from PWRON to GND: the PMIC then switches off and stays off. Write down how many of the 20 plug-ins started and how long a touch it took.
 - **After a fail:** R9.19 stays open. If the touch works, the board is usable: README then says "touch TP13 to GND for about 1 s at each plug-in" in place of "expected". Try a second board, as the setting belongs to the lot. The owner decides before more boards are ordered.
 - **Stop:** the touch does not start it either. Then this is not the start source: pull the plug and check +5V at U2, the solder of U2 and a short on each rail (section 1).
 - **Source:** X p15, p16, p20, TABLES.md 2a. 20 plug-ins and the 10 s are our choice, as in 11.2.

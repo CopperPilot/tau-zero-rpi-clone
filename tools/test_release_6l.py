@@ -3,6 +3,7 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import sys
 
@@ -243,7 +244,59 @@ def test_no_firmware_directory_fails(rel):
     r.firmware(rel, rel.out, False, None)
     assert rel.failed[1:] == ["Firmware is the recorded one"]
     r.firmware(rel, rel.out, False, rel.out)
-    assert len(rel.failed) == 5 and "Firmware limits in the built image" in rel.failed
+    assert len(rel.failed) == 7 and "Firmware limits in the built image" in rel.failed
+    assert {"The SD image holds the built files", "Kernel and root file system start in QEMU"} <= set(rel.failed)
+
+
+def test_firmware_tests_and_heat_table_need_a_whole_result(tmp_path):
+    assert r.firmware_test(0, "PASS  a\nPASS  b\n") == (True, "2 passed, 0 failed")
+    for code, text in ((0, ""), (1, "PASS  a"), (0, "PASS  a\nFAIL  b")):
+        assert not r.firmware_test(code, text)[0], (code, text)
+    page = tmp_path / "docs/fab/electrical/TABLES.md"
+    page.parent.mkdir(parents=True)
+    said = "x, md5 1\n| Load | C |\n|---|---|\n| idle | 43 |\n\nAbove a limit at the hot end of the range, for the list in README:\n- busy: U1 106\n"
+    page.write_text("### 5d. Heat\n| Load | C |\n|---|---|\n| idle | 43 |\n\n- busy: U1 106\n### 5e. x\n")
+    assert r.heat_table(tmp_path, said, 3, lists=True)[0] and r.heat_table(tmp_path, said.replace("106", "107"), 2)[0]
+    for text in (said.replace("43", "44"), said.replace("106", "107"), said.replace("| idle | 43 |\n", ""), ""):
+        assert not r.heat_table(tmp_path, text, 3, lists=True)[0], text
+    page.write_text("### 5d. Heat\n### 5e. x\n| Load | C |\n| idle | 43 |\n- busy: U1 106\n### 6. y\n")     # in another section
+    assert not r.heat_table(tmp_path, said, 3, lists=True)[0]
+
+
+def test_the_calculations_fail_on_a_broken_run_and_on_another_board(rel, monkeypatch):
+    board = rel.root / r.PCB
+    board.parent.mkdir(parents=True, exist_ok=True)
+    board.write_text("board")
+    mark = hashlib.md5(b"board").hexdigest()
+    page = rel.root / "docs/fab/electrical/TABLES.md"
+    page.parent.mkdir(parents=True)
+    page.write_text("### 5d. Heat\n" + "| row |\n- line\n### 5e. x\n")
+    said = {"ddr_gate.sh": f"md5 {mark}\nDDR GATE PASS, board md5 {mark}\n", "necks.py": f"md5 {mark[:8]}\nPASS all copper at most 10 K\n",
+            "field.py": f"md5 {mark[:8]}\n" + "| row |\n" * 14 + "- line\n", "cooling.py": f"md5 {mark[:8]}\n" + "| row |\n" * 17, "heat_list.py": "PASS README names every condition"}
+    monkeypatch.setattr(r, "ROOT", rel.root)
+    monkeypatch.setattr(r, "x5r_parts", lambda sch: ["C1", "C2"])
+
+    def run(**change):
+        out = {k: v for k, v in said.items()} | {k.replace("_py", ".py").replace("_sh", ".sh"): v for k, v in change.items()}
+        monkeypatch.setattr(rel, "launch", lambda item, cmd, *a, **k: next((0, t, "") if isinstance(t, str) else t for n, t in out.items() if any(str(c).endswith(n) for c in cmd)))
+        for script in said:
+            (rel.root / "tools/rescope").mkdir(parents=True, exist_ok=True)
+            (rel.root / "tools/rescope" / script).write_text("")
+        shutil.rmtree(rel.out / "heat", ignore_errors=True)
+        rel.rows.clear()
+        r.calculations(rel)
+        return rel.failed
+
+    assert run() == [] and len(rel.rows) == 7
+    assert run(ddr_gate_sh=(1, f"md5 {mark}\nDDR GATE FAIL: x", "")) == ["Memory timing, time left"]
+    assert run(ddr_gate_sh=said["ddr_gate.sh"].replace(mark, "0" * 32)) == ["Memory timing, time left"]
+    assert run(necks_py=f"md5 {mark[:8]}\n") == ["Temperature of the supply copper"]
+    assert run(necks_py="md5 00000000\nPASS all copper at most 10 K") == ["Temperature of the supply copper"]
+    assert run(cooling_py=said["cooling.py"] + "| other |") == ["Temperature with heatsinks and other air"]
+    assert run(field_py=said["field.py"] + "- other") == ["Temperature map"]
+    assert run(heat_list_py=(1, "FAIL", "")) == ["README names every condition above a limit"]
+    monkeypatch.setattr(r, "x5r_parts", lambda sch: 1 / 0)
+    assert run() == ["Temperature of the X5R capacitors"]
 
 
 # Tools a Proof line names that are no check of the finished board

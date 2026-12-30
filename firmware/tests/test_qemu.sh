@@ -4,7 +4,7 @@
 # HDMI, radio, SD, USB, the PMIC, DRAM or the device tree of the board.
 # Usage: QEMU="qemu-system-aarch64 [-L firmware-dir]" tests/test_qemu.sh   (after build.sh)
 set -uo pipefail
-FW=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd); OUT=$FW/out; LOG=${TMPDIR:?set TMPDIR}/qemu-start.log
+FW=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd); OUT=${TAU_OUT_DIR:-$FW/out}; LOG=${TMPDIR:?set TMPDIR}/qemu-start.log
 # shellcheck disable=SC2086
 ( sleep "${WAIT:-30}"; echo 'echo sum=$((40+2)) $(uname -r); find /lib/firmware -type f | wc -l; zcat /proc/config.gz | grep DW_HDMI='; sleep 3; echo 'poweroff -f'; sleep 5 ) |
     timeout 120 ${QEMU:-qemu-system-aarch64} -M virt -cpu cortex-a53 -smp 4 -m 512 -nographic -nic none \
