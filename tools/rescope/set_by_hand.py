@@ -45,9 +45,9 @@ TABLES = {
 
 def stencil(root):
     """(footprint, what is set) for every footprint of the schematic with a paste margin or paste openings of its own."""
-    used = set(re.findall(r'"Footprint" "lcsc:([^"]+)"', "".join(p.read_text() for p in (root / "hardware").glob("*.kicad_sch"))))
-    for path in sorted((root / "hardware/lcsc.pretty").glob("*.kicad_mod")):
-        if path.stem in used:
+    used = set(re.findall(r'"Footprint" "([^"]+:[^"]+)"', "".join(p.read_text() for p in (root / "hardware").glob("*.kicad_sch"))))
+    for path in sorted((root / "hardware").rglob("*.kicad_mod")):
+        if f"{path.parent.stem}:{path.stem}" in used:
             text = path.read_text()
             said = [f"paste margin {m} mm" for m in sorted(set(re.findall(r"\(solder_paste_margin(?:_ratio)? ([-\d.]+)\)", text)))]
             own = len(re.findall(r'\(pad ""(?:(?!\(pad ).)*?\(layers "F\.Paste"\)', text, re.S))
@@ -87,7 +87,7 @@ def rows(root=ROOT):
     out.append(("Limit", "solder mask web", f"two pins on one land by the maker's drawing: {', '.join(mask)}", "rea/tau-zero-rpi-clone.mask-web.json"))
     joints = json.loads((root / "rea/tht-smd-6l.json").read_text())
     out.append(("Limit", f"parts nearer than {joints['under_mm']} mm to a plated land", "a record of the known ones, a new or nearer one fails", "rea/tht-smd-6l.json"))
-    out += [("Stencil", name, said, "hardware/lcsc.pretty. At U1, U2 and U61 set by us, the supplier has none") for name, said in stencil(root)]
+    out += [("Stencil", name, said, "library copies under hardware/. At U1, U2 and U61 set by us, the supplier has none") for name, said in stencil(root)]
     for ref, why in edge_rails.OVERHANG.items():
         out.append(("Limit", f"{ref}, distance to the board edge", "not asked", f"tools/rescope/edge_rails.py, OVERHANG: {why}"))
     out.append(("Limit", ", ".join(sorted(control_paths.UNUSED)), "pins without a track to check; one that gets a net stops the check", "tools/rescope/control_paths.py, UNUSED"))
