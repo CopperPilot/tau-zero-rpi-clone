@@ -40,6 +40,13 @@ from rea_hardware.gates import line_sections as ls
 from rea_hardware.gates.reference import filled_planes
 from shapely import LineString, Point
 
+if __package__:
+    from . import kicad_time
+else:
+    import kicad_time
+
+kicad_time.use()
+
 ROOT = Path(__file__).resolve().parents[2]
 NAME = "impedance-table.txt"
 HALF = "single-ended, half of a pair"

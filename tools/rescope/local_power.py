@@ -8,6 +8,13 @@ from pathlib import Path
 from rea_hardware import kicad, routing
 from rea_hardware.gates import GateResult, ddr, local_power, protection
 
+if __package__:
+    from . import kicad_time
+else:
+    import kicad_time
+
+kicad_time.use()
+
 ROOT = Path(__file__).resolve().parents[2]
 BOARD = ROOT / "hardware/tau-zero-rpi-clone.kicad_pcb"
 
