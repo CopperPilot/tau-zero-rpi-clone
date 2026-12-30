@@ -770,6 +770,29 @@ Accepted by the owner, not proven (30 Dec, second set, point A, Q5). TABLES sect
 - **Stop:** over a limit. No order of more boards, the owner decides. A larger C56 or C57 on the same land is the first thing to try.
 - **Source:** G p9 (ripple of the 1.8 V pins), H p35 (range of AVCC). 10 minutes, 100 steps and 20 changes of HDMI are our own choice. No software is known that takes the whole 0.1 A from AVCC alone, so this shows what our loads do, not the worst case.
 
+### 11.32 SD card, a large file
+
+Drafts B36 to B39 in `docs/fab/COMMON_ROWS.md`: the GND plane beside D0 and D1 of the card has more gaps than on the reference board. Supported by a working board, not proven on ours. A board is not good before this step has passed.
+- **Instrument:** a microSD card with at least 6 GB free, a distribution on it (`sha256sum`). No probe on the lines.
+- **Method:** at the shipped 40 MHz: `cat /sys/kernel/debug/mmc0/ios` must show `actual clock:` at most 40000000 Hz, 4 bits and high speed. Then as root:
+  1. `dmesg -C`, then `dd if=/dev/urandom of=/root/big bs=1M count=4096 conv=fsync`. It is larger than the memory, so it cannot be read back from there alone.
+  2. `echo 3 > /proc/sys/vm/drop_caches; sha256sum /root/big`, three times, the caches dropped before each.
+  3. `cp /root/big /root/big2; sync; echo 3 > /proc/sys/vm/drop_caches; cmp /root/big /root/big2`. Then `dmesg`.
+- **Pass:** the three sums are the same, `cmp` prints nothing, and `dmesg` has **0 errors** on mmc0: no `data error, sending stop command`, no `I/O error`, no timeout.
+- **The counters do not count here:** `/sys/kernel/debug/mmc0/err_stats` stays at 0 on this kernel (v7.4) whatever happens, because the driver `sunxi-mmc` never writes to it. **0 there is no pass.** Only `dmesg` and the sums tell.
+- **Stop:** one error or one different sum. Repeat with a second card of another maker, to tell the card from the board. Then the steps "Errors, but clean peaks" of 11.29, where step 2 lowers the clock to 25 MHz and step 3 says how to keep it in `firmware/boot/boot.cmd`. For good it is `max-frequency` in `&mmc0` of `firmware/u-boot/dts/sun50i-h616-tau-zero.dts`. Clean only at 25 MHz: a finding for the owner, no pass. No order of more boards before.
+- **Source:** 4 GB and three readings are our own choice. The messages: `drivers/mmc/host/sunxi-mmc.c` of Linux v7.4.
+
+### 11.33 Wi-Fi transfer over 10 minutes
+
+Drafts B40 and B41 in `docs/fab/COMMON_ROWS.md`: D2 of the radio's bus runs over supply planes instead of GND. Supported by working boards with another radio, not proven on ours. A board is not good before this step has passed.
+- **Instrument:** as in 11.27: access point, a computer wired to it, `iperf3`. No probe on the lines.
+- **Method:** in the best position of 11.27, HDMI off. `cat /sys/kernel/debug/mmc1/ios` must show **4 bits**, high speed and `actual clock:` at most 40000000 Hz: with 1 bit D2 carries no data and the test says nothing. Then `dmesg -C`, `iperf3 -c <computer> -t 600`, `iperf3 -c <computer> -t 600 -R`, `dmesg`, and `ip -s link show wlan0`. Last a file of 1 GB copied to the board and back, `sha256sum` at both ends.
+- **Pass:** at least **20 Mbit/s** each way over the 10 minutes, no second at 0. `dmesg` has **0 errors** on mmc1 and from `brcmfmac`: no `data error, sending stop command`, no `sdio error`, no `CMD53 ... failed`, no timeout. The sums are the same.
+- **The counters do not count here:** `/sys/kernel/debug/mmc1/err_stats` stays at 0 as in 11.32, and the counters of `brcmfmac` are not in this kernel (`CONFIG_BRCMDBG` is off). The errors of `ip -s link` are those of the network, write them down; they are no limit.
+- **Stop:** an error in `dmesg` or a different sum. Take the steps "Errors, but clean peaks" of 11.29 with the names of the radio: step 2 lowers the clock to 25 MHz, step 3 keeps it in `firmware/boot/boot.cmd`. For good it is `max-frequency` in `&mmc1` of `firmware/u-boot/dts/sun50i-h616-tau-zero.dts`. Clean only at 25 MHz: a finding for the owner, a slower Wi-Fi, no pass. Too slow without any error: 11.9 and 11.27 first, it is then the radio path. No order of more boards before.
+- **Source:** 20 Mbit/s as in 11.27, 10 minutes and 1 GB are our own choice. A wrong bit on the bus shows as a CRC error in `dmesg`.
+
 ## FPC connector J1 (24 contacts, 0.5 mm, 0.4 A per contact)
 
 | Pin | Net | Pin | Net | Pin | Net |
