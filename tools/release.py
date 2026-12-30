@@ -60,6 +60,12 @@ FAULTS = {("CP26", "C696794"): "T490B157M010ATE500 on +5V, up to 5.36 V: over th
 # docs/BRIEF.md, Owner decisions, 30 Dec, second set, A to D: (point, where, start of the finding). They stay red, the report only names them apart
 ACCEPTED = [("A, Q1", "ramp-vbat", r"\[sequence\] unproven "), ("A, Q1", "ramp-io", r"\[sequence\] unproven "), ("A, Q2", "WL_LPO", r"\[evidence\] Missing bounded period jitter"),
             ("A, Q7", "reset-dram", r"\[sequence\] unproven "), ("C, Q9a", "oscillator", r"\[sequence\] unproven "), ("C, Q9b", "radio-restart", r"\[sequence\] unproven ")]
+# docs/BRIEF.md, earlier decisions: (decision, checklist row, step of firmware/BRINGUP.md, steps of rea/critical.json). They stay red as well
+MOVED = [("29 Dec, no. 6", "R9.03", "11.2", ("io-pll",)),
+         ("28 Dec, no. 4: TABLES.md section 8, row 2", "R9.03", "11.2", ("dram-stable",)),
+         ("28 Dec, no. 4: TABLES.md section 8, row 15", "R9.11", "11.10", ("reset-pll", "reset-io", "reset-sys", "reset-cpu")),
+         ("30 Dec, first set, no. 1: \"DDR3L start\". That it covers all six steps is our reading", "R9.25", "11.24",
+          ("ddr3-ramp", "ddr3-reset-low", "ddr3-cke-low", "ddr3-cke-active", "ddr3-clock", "ddr3-txpr"))]
 EVIDENCE = re.compile(r"Missing or stale channel evidence for (.+)")
 MARGINS = [("D, Q12", r"ddr3l-(read|write|ca)-(setup|hold)", "only while the calculated margins of TABLES.md are positive on this board"), ("A, Q3", r"usb\d-eye", "first board, R9")]
 SILENT = {"check_pinmaps.py"}                                      # prints only what is wrong
@@ -135,7 +141,7 @@ class Release:
         self.root, self.out, self.rows = Path(root), Path(out), []
         self.logs = self.out / "logs"
         self.logs.mkdir(parents=True, exist_ok=True)
-        self.checklist, self.open, self.accepted, self.red = [], [], [], []
+        self.checklist, self.open, self.accepted, self.moved, self.red = [], [], [], [], []
         self.hide = [(str(rea), "<rea>"), (str(self.out / "clone"), "."), (str(self.out), "<out>"), (sys.executable, "python"), *hide]
 
     def clean(self, text):
@@ -214,12 +220,16 @@ class Release:
             lines += ["", "## Red, accepted by the owner, not proven", "",
                       "docs/BRIEF.md, Owner decisions, 30 Dec, second set. **These findings did not pass.** The rows above count them as failed.", "",
                       "| Point | Where | Finding |", "|---|---|---|", *(cells(*a) for a in self.accepted)]
+        if self.moved:
+            lines += ["", "## Red, moved to R9 by the owner's earlier decisions (28, 29, 30 Dec first set)", "",
+                      "docs/BRIEF.md. To be measured on the first board. **These findings did not pass.** The rows above count them as failed.", "",
+                      "| Decision | Checklist | BRINGUP.md | Where | Finding |", "|---|---|---|---|---|", *(cells(*m) for m in self.moved)]
         if self.red:
             lines += ["", f"**Other open errors of the same gates: {len(self.red)}.** Each needs a cure, a row or an answer.", "",
                       "| Where | Finding |", "|---|---|", *(cells(*a) for a in self.red)]
         lines += ["", *self.checklist, ""]
         (self.out / "RELEASE.md").write_text("\n".join(lines))
-        (self.out / "release.json").write_text(json.dumps(dict(passed=ok, failed=self.failed, open_items=self.open, accepted_by_owner=self.accepted, other_open=self.red, rows=[asdict(r) for r in self.rows]), indent=1) + "\n")
+        (self.out / "release.json").write_text(json.dumps(dict(passed=ok, failed=self.failed, open_items=self.open, accepted_by_owner=self.accepted, moved_to_r9=self.moved, other_open=self.red, rows=[asdict(r) for r in self.rows]), indent=1) + "\n")
         return ok
 
 
@@ -243,6 +253,12 @@ def owner_accepted(left):
     return known, rest
 
 
+def moved_to_r9(left):
+    """([(decision, checklist row, BRINGUP.md step, where, finding)] that waits for the first board, [(where, finding)] that stays)."""
+    moved = [(day, item, step, where, text) for where, text in left for day, item, step, ids in MOVED if where in ids and text.startswith("[sequence] unproven ")]
+    return moved, [x for x in left if x not in [m[3:] for m in moved]]
+
+
 def read_left(rel, gate, path):
     """Sort the open errors that GATE wrote. board.prototype repeats those of board.critical, so each is listed once."""
     try:
@@ -250,6 +266,8 @@ def read_left(rel, gate, path):
     except (OSError, ValueError) as exc:
         rel.add(f"Open errors of {gate}", "list of the gate", "missing", False, f"{type(exc).__name__}: {exc}")
         return
+    moved, rest = moved_to_r9(rest)
+    rel.moved += [m for m in moved if m not in rel.moved]
     rel.accepted += [k for k in known if k not in rel.accepted]
     rel.red += [x for x in rest if x not in rel.red and not x[1].startswith("[checklist]")]
 

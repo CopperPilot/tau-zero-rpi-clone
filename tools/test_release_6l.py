@@ -387,3 +387,34 @@ def test_the_accepted_group_changes_no_verdict(rel):
 def test_without_the_list_of_the_gate_nothing_is_accepted(rel):
     r.read_left(rel, "board.critical", rel.root / "none.json")
     assert rel.accepted == [] and rel.failed == ["Open errors of board.critical"]
+
+
+STEPS = {**dict.fromkeys(["io-pll"], ("29 Dec, no. 6", "R9.03", "11.2")), **dict.fromkeys(["dram-stable"], ("28 Dec, no. 4", "R9.03", "11.2")),
+         **dict.fromkeys(["reset-pll", "reset-io", "reset-sys", "reset-cpu"], ("28 Dec, no. 4", "R9.11", "11.10")),
+         **dict.fromkeys(["ddr3-ramp", "ddr3-reset-low", "ddr3-cke-low", "ddr3-cke-active", "ddr3-clock", "ddr3-txpr"], ("30 Dec, first set, no. 1", "R9.25", "11.24"))}
+
+
+def test_the_steps_moved_to_r9_are_the_twelve_of_the_earlier_decisions():
+    ids = {s["id"] for s in json.loads((r.ROOT / "rea/critical.json").read_text())["startup"]["relations"]}
+    left = [(i, "[sequence] unproven x") for i in sorted(ids)] + [("", "[ddr] 52 DDR signal vias"), ("reset-io", "[sequence] wrong order")]
+    moved, rest = r.moved_to_r9(left)
+    assert {where: (day.split(":")[0], item, step) for day, item, step, where, _ in moved} == STEPS
+    assert len(moved) == 12 and rest == [x for x in left if x[0] not in STEPS or "unproven" not in x[1]]
+    guide = (r.ROOT / "firmware/BRINGUP.md").read_text()
+    assert all(f"### {step} " in guide for _, _, step in STEPS.values())
+    listed = (r.ROOT / "docs/rescope/CHECKLIST.md").read_text()
+    assert all(f" {item} " in listed for _, item, _ in STEPS.values())
+
+
+def test_the_moved_group_changes_no_verdict(rel):
+    left = rel.out / "left.json"
+    left.write_text(json.dumps([["io-pll", "[sequence] unproven a"], ["ramp-io", "[sequence] unproven b"], ["C54", "[decoupling] far"], ["01.01", "[checklist] missing"]]))
+    rel.add("Gate board.critical", "x", 1, False, "4 open errors")
+    r.read_left(rel, "board.critical", left)
+    r.read_left(rel, "board.prototype", left)                                  # the same findings, listed once
+    assert not rel.write([])
+    text, data = (rel.out / "RELEASE.md").read_text(), json.loads((rel.out / "release.json").read_text())
+    accepted, moved, still = (text.index(t) for t in ("## Red, accepted by the owner, not proven", "## Red, moved to R9 by the owner's earlier decisions (28, 29, 30 Dec first set)",
+                                                     "Other open errors of the same gates: 1."))
+    assert accepted < text.index("| ramp-io |") < moved < text.index("| io-pll |") < still < text.index("| C54 |")
+    assert "**FAIL: 1 of 1 rows fail.**" in text and data["passed"] is False and [m[3] for m in data["moved_to_r9"]] == ["io-pll"] and data["other_open"] == [["C54", "[decoupling] far"]]
