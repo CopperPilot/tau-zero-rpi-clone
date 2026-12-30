@@ -25,8 +25,8 @@ Read from branch `fab/evidence` 71a6249, which is **still being checked** by a s
 | ddr3-ramp, ddr3-reset-low, ddr3-cke-low, ddr3-cke-active, ddr3-clock, ddr3-txpr | **Moved to R9** by the owner, 30 Dec, as "DDR3L start". That this covers all six is our reading of section 2a | BRINGUP.md 11.24. The rise is calculated at 120 to 210 ms against 200 ms. CKE and clock cannot be probed: the memory test tells |
 | reset-dram | **Open.** Draft row B26 was refused by the coordinator. Question to the owner | BRINGUP.md 11.26. +1V35 is still at its default when U1 leaves reset; Allwinner asks for its final value 8 ms before |
 | ramp-vbat, ramp-io | **Open.** Question to the owner | BRINGUP.md 11.20. At least 0.040 ms wanted; the sheet of U3 has 1.2 ms, typical only |
-| oscillator | **Open**, nothing to decide | 4 ms after reset, made inside U1. The guide says "controlled internally" and promises no time |
-| radio-restart | **Open**, nothing to decide | 10 ms with both enables low. Our firmware does it at a cold start, not at every restart of the radio |
+| oscillator | **Open**, how it closes is not decided | 4 ms after reset, made inside U1. The guide says "controlled internally" and promises no time |
+| radio-restart | **Open**, how it closes is not decided | 10 ms with both enables low. Our firmware does it at a cold start, not at every restart of the radio |
 
 ## What the owner moved to R9
 

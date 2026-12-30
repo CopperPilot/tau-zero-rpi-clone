@@ -70,13 +70,15 @@ Row 7 was withdrawn. "None" means that WAIVERS.md expects none.
 | Load step on AVCC: 0.074 A held, 0.1 A in the guide for all 1.8 V pins together | Noise on the PLL supply | 11.23 |
 | Copper and parts near the radio module, no published keep-out | Short range | 11.27 |
 | Reset against the memory supply | U1 does not start, or ages | 11.26 |
-| Header to radio module, 0.14 mm as drawn, contact in the worst case | Header has to be eased | 11.28 |
+| Header to radio module, 0.14 mm as drawn. Leaning towards the module about 0.01 mm at nominal sizes, contact in the worst case | Header has to be eased | 11.28 |
 
 **Before the order, by the normal rules, no question:** memory timing and the DDR draft rows B1 to B8, B19, B20 and V1 to V4; SD clock (B22); SDIO clock over the supplies (B23); CW29 at the edge (B21); USB3 ground (B15). None is accepted.
 
 **Refused, so the limit stays:** B9, B10, B12, B13, B14, B17b, B17c, B25, B26.
 
-**Nothing to decide, stays red:** the steps oscillator and radio-restart; every step moved to R9 ([power-sequence.md](power-sequence.md)). A move to R9 turns no gate green.
+**Open, and nobody has decided how they close:** the steps oscillator and radio-restart.
+
+**Stay red as well:** the 12 steps moved to R9 ([power-sequence.md](power-sequence.md)). A move to R9 turns no gate green.
 
 **Known disagreements in the specification (01.03)**
 
