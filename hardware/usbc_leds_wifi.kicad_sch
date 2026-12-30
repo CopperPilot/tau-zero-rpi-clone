@@ -248,7 +248,7 @@
   (text "TYPEC2: U4 switches 5 V on after U7 has seen a device (HOST_ID low, Q2 on)." (exclude_from_sim no) (at 378.46 299.72 0) (effects (font (size 1.6 1.6)) (justify left bottom)) (uuid "0a7dd843-f1fd-4f12-8087-5a1efc28e6b1"))
   (text "R45 sets 0.76 A nominal. The budget is 500 mA for one device." (exclude_from_sim no) (at 378.46 309.88 0) (effects (font (size 1.6 1.6)) (justify left bottom)) (uuid "a0bce4ec-bd34-45d7-aca1-3aaa5d6b5a61"))
   (text "RP4 pulls PORT high: U7 is always the host side." (exclude_from_sim no) (at 378.46 320.04 0) (effects (font (size 1.6 1.6)) (justify left bottom)) (uuid "d0511923-b725-4968-adb6-2503204b2510"))
-  (text "CP26 and C59 hold +5V. No 150 uF on the USB1 side." (exclude_from_sim no) (at 378.46 330.2 0) (effects (font (size 1.6 1.6)) (justify left bottom)) (uuid "4e59b438-f7f1-452a-a14c-ef5bbb98fe0f"))
+  (text "CP26 and C59 hold +5V. No bulk capacitor on the USB1 side." (exclude_from_sim no) (at 378.46 330.2 0) (effects (font (size 1.6 1.6)) (justify left bottom)) (uuid "4e59b438-f7f1-452a-a14c-ef5bbb98fe0f"))
   (text "USB1 host port (TYPEC2): 5 V switch U4, port controller U7" (exclude_from_sim no) (at 30.48 201.93 0) (effects (font (size 1.8 1.8) (bold yes)) (justify left bottom)) (uuid "375dab6a-0a32-4155-beee-5d8b36ed7aef"))
   (wire (pts (xy 187.96 321.31) (xy 215.9 321.31)) (stroke (width 0) (type default)) (uuid "6fb94890-9248-45f9-937b-78968bb5639a"))
   (wire (pts (xy 121.92 254) (xy 121.92 316.23)) (stroke (width 0) (type default)) (uuid "b5a40c73-771b-4549-bbea-ae2fe35a4061"))

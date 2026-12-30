@@ -70,7 +70,7 @@ class Spice:
         return out
 
 
-def deck(volt=5.0, path=.105, slew=.55, limit=2.63, ron=.0282, c=NOMINAL, load=IDLE, accessory_uF=0, accessory_A=0, u8_start=4.32,
+def deck(volt=5.0, path=.105, slew=.55, limit=2.63, ron=.0282, c=NOMINAL, load=IDLE, accessory_uF=0, accessory_A=0, u8_start=4.32, u8_stop=3.47,
          peak=None, peak_ms=20, short_ms=None, u9_limit=.764, u8_max=2.6, unplug_ms=None, end_ms=40, extra="", eff=.9, pmic_ms=2, rail_ms=1, bulk_esr=.07):
     """All loads are drawn only while the supply of their converter is high enough. eff: U8 and U3. pmic_ms: from 3.5 V on +5V to the first rail. rail_ms: rise of the core rails."""
     fault = short_ms if short_ms is not None else end_ms * 10
@@ -100,7 +100,7 @@ Rt t 0 1g
 Bcore five 0 I=(v(five)>2.6)?min(1,max(0,v(t)-{pmic_ms}))*{step['core']}/max(v(five),2.6)+((v(t)>{pmic_ms} && v(t)<{pmic_ms + rail_ms})?{c['core']}*.94*.94/{rail_ms}m*(v(t)-{pmic_ms})/{rail_ms}/{eff}/max(v(five),2.6):0):0
 Bthree five 0 I=(v(five)>2.7)?(min(1,max(0,(v(t)-{pmic_ms + .5})/1.2))*{step['three']}+((v(t)>{pmic_ms + .5} && v(t)<{pmic_ms + 1.7})?{c['u3']}*3.318*3.318/1.2m*min(1,max(0,(v(t)-{pmic_ms + .5})/1.2))/{eff}:0))/max(v(five),2.7):0
 * U8
-Bs8 0 s8 I=((v(five)>{u8_start} || (v(s8)>0.02 && v(five)>3.47)) && v(s8)<1)?1/224u*1u:((v(five)<3.47 && v(s8)>0.001)?-0.1:0)
+Bs8 0 s8 I=((v(five)>{u8_start} || (v(s8)>0.02 && v(five)>{u8_stop})) && v(s8)<1)?1/224u*1u:((v(five)<{u8_stop} && v(s8)>0.001)?-0.1:0)
 Cs8 s8 0 1u ic=0
 Rs8 s8 0 1g
 B8 0 eight I=(v(s8)>0.001)?min({u8_max}*v(s8),max(0,(5.045-v(eight))*40)):0
@@ -240,6 +240,24 @@ def sweep(spice, volt=4.845):
     return rows
 
 
+def first_starts(spice):
+    """[(corner, starts of U8, lowest +5V from its first start on, +5V1 at the end)] on the ramp of +5V. The sweep above looks only from 93 % of the plug voltage on;
+    U8 starts before that, at u8_start, and stops 0.35 V lower. Ceramics by their charge at 4 V, about 0.72 of nominal, and 0.55 of that as the low corner."""
+    rows = []
+    for on, slew, most, share, pmic, load in itertools.product((3.83, 4.32), (SLOW, FAST), (1.7, 4), (.4, .72), (0, 2), ("idle", "half of the peak")):
+        c = {k: v * (.8 if k == "bulk" else share if k in ("five", "u8") else 1) for k, v in NOMINAL.items()}
+        d = spice.run(deck(**dict(LOW, slew=slew, u8_start=on, u8_stop=on - .35, eff=.75, u8_max=most, pmic_ms=pmic, c=c, load=part(.5) if load != "idle" else IDLE)),
+                      ("time", "five", "eight", "s8"))
+        s, first, count, armed = d["s8"], None, 0, True
+        for i, x in enumerate(s):
+            if armed and x > .03:
+                count, armed, first = count + 1, False, i if first is None else first
+            elif x < .01:
+                armed = True
+        rows.append((dict(u8_start=on, slew=round(slew, 2), u8_max=most, ceramics=share, pmic_ms=pmic, load=load), count, min(d["five"][first:]) if count else 0., d["eight"][-1]))
+    return rows
+
+
 LAGS = 2e-6, 4e-6
 DROOP = {"as it is": {}, "120 uF, 35 mOhm on +5V1": dict(bulk_uF=120), "120 uF, 35 mOhm behind U4": dict(bulk_uF=120, at_port=True)}
 
@@ -285,6 +303,9 @@ def main():
     worst = min(rows, key=lambda r: r[1])
     print(f"start, {len(rows)} corners of the assumed numbers, 4.845 V, lowest limit: +5V never under {worst[1]:.2f} V once up ({worst[0]}), {HOLD_V} V needed; "
           f"+5V1 ends at {min(r[3] for r in rows):.2f} V or more")
+    early = first_starts(spice)
+    print(f"U8 on the ramp of +5V, {len(early)} corners: {min(r[1] for r in early)} to {max(r[1] for r in early)} starts, +5V never under {min(r[2] for r in early):.2f} V, "
+          f"+5V1 ends at {min(r[3] for r in early):.2f} V or more")
     if args.json:
         with open(args.json, "w") as f:
             json.dump(dict(parts=PARTS, cases=result), f, indent=1)

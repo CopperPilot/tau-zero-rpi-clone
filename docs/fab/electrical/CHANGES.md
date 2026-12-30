@@ -452,13 +452,16 @@ What the 0.5 Ohm did, by simulation ([STARTUP.md](STARTUP.md), `startup_sim.py`;
 | | T490, 150 uF, 0.5 Ohm | T520, 100 uF, 0.07 Ohm |
 |---|---|---|
 | Plug current while +5V rises: nominal / highest | 0.17 / 0.38 A | 0.14 / 0.32 A |
-| Lowest +5V over the 48 start corners (U8 needs 3.94 V) | 4.51 V | **4.32 V, worse** |
+| Lowest +5V over the 48 start corners, from 93 % of the plug voltage on (U8 needs 3.94 V) | 4.51 V | **4.32 V, worse** |
 | Full load, end | 4.665 V | 4.665 V |
 | Short on J1, board idle / at 60 %, lowest +5V | 4.63 / 4.44 V | 4.65 / 4.57 V |
 | Device attached to TYPEC2, board at 100 %, lowest +5V | 4.65 V | 4.64 V |
-| Cable pulled, board idle, time to 3.47 V | 0.76 ms | **0.63 ms, worse** |
+| Cable pulled, board idle, time to 3.47 V: ours / second model | 0.76 / 0.46 ms | 0.63 / **0.33 ms, worse; the lower one counts** ([TABLES.md](TABLES.md) 2f says why they differ) |
+| Highest pulse in CP26, contact lost for 60 us | 1.1 A | **4.2 to 6.1 A. KEMET publishes no limit** (TABLES.md 2f) |
 | Highest source impedance of +5V, cable 0.05 to 1.5 uH | 0.33 Ohm | 0.22 Ohm (0.17 at 70 mOhm, 0.22 at an assumed 20) |
 
+- **Before that point U8 may start up to three times**, with the old part as well: TABLES.md 2f. +5V1 always ends at 5.04 V.
+- **Checked by a second model** (another agent, 30 Dec): highest impedance of +5V 0.21 Ohm against 0.35 with the T490, and no more ringing after a load step.
 - **Stability of the converters on +5V:** the load at its peak looks like -2.07 Ohm, 9 times the highest source impedance. Ringing gets smaller, not larger. The ceramic capacitors at each converter stay.
 - **USB hot-plug dip on +5V1:** unchanged, 2.76 V and 29.7 us at most; the accepted size is 2.8 V and 30 us. The model of that dip ends at the output of U8, so CP26 is not in it.
 - **Live cable at U6:** unchanged. CP26 is behind U6, which is off at that moment.

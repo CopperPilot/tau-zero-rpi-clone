@@ -97,6 +97,13 @@ def test_a_start_does_not_depend_on_the_assumed_numbers(spice):
     assert len(rows) == 48 and min(r[1] for r in rows) > 4.3 > sim.HOLD_V and min(r[3] for r in rows) > 5.0
 
 
+def test_u8_may_start_again_on_the_ramp_and_always_ends_up(spice):
+    """TABLES.md 2f. Before +5V has passed 93 % of the plug voltage U8 can stop at 3.5 V and start again. BRINGUP 11.18 allows three starts."""
+    rows = sim.first_starts(spice)
+    assert len(rows) == 64 and min(r[1] for r in rows) == 1 and 2 <= max(r[1] for r in rows) <= 3
+    assert 3.4 < min(r[2] for r in rows) < 3.5 and min(r[3] for r in rows) > 5.0
+
+
 @pytest.mark.parametrize("percent, holds", [(77, True), (75, False)])
 def test_the_efficiency_that_full_load_needs(spice, percent, holds):
     peak = dict(sim.PEAK, core=sim.PEAK["core"] * 80 / percent, three=sim.PEAK["three"] * 80 / percent)

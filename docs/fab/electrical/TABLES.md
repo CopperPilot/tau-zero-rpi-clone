@@ -339,6 +339,51 @@ Value at 0.94 V from the makers' typical curves (25 C, 120 Hz, 0.5 Vrms for both
 ### 2e. CC7 stays 10 uF 0402
 Decided by the coordinator, 29 Dec: CC7 at U5.B1 stays C315248. An 0201 is dropped: the best one found keeps 0.59 uF at 5.25 V before tolerance and ageing, and our check asks for 1.0 uF effective (`make_critical.py`).
 
+### 2f. +5V with CP26 = T520 100 uF: start, hold-up, pulse current, 30 Dec 2026
+Calculated, not measured. Two models that share no code: ours, `startup_sim.py` (ngspice), and that of a second agent.
+
+**U8 at plug-in.** The 4.32 V of STARTUP.md count only from the moment +5V has passed 93 % of the plug voltage. U8 starts earlier, at 3.83 to 4.32 V (TI SLVSEU9D p6 with R52, R53).
+
+| From the first start of U8 on | Ours, 64 corners | Second model |
+|---|---|---|
+| Lowest +5V | 3.44 V | 3.48 V |
+| Starts of U8 in all | 1 to 2 | 1 to 3 |
+| +5V1 at the end | 5.04 V | 5.04 V |
+| With the T490 tantalum | not run | the same: 3.48 V, up to 3 starts |
+
+U8 stops 0.35 V under its start threshold and starts again when +5V has recovered. The PMIC needs 3.0 V and stays on. U3 can leave regulation under 3.69 V if it already runs, which only happens in the corners with PMIC rails at 0 ms; RESET is still low then. **Limit for the first board: at most three starts, +5V1 ends at 5.04 V nominal, 4.95 to 5.20 V** (BRINGUP 11.18).
+
+**Hold-up: time from a pulled cable until +5V is under 3.47 V.**
+
+| | Ours | Second model |
+|---|---|---|
+| Board idle | 0.63 ms | **0.33 ms, this one counts** |
+| Load assumed as idle, at +5V | 1.33 W | 1.86 W |
+| CP26 | 80 uF, tolerance alone | 60 uF, tolerance and cold or aged |
+| Before the break | 5.0 V source | 4.845 V at the plug |
+| Board at its peak, 7.2 W | **0.06 ms** | 0.07 ms |
+| T490, idle | 0.76 ms | 0.46 ms |
+
+With 1.36 W the second model gives 0.46 ms. The rest of the difference is the capacitance and the voltage: the energy between the start voltage and 3.47 V, divided by the load, gives 0.61 and 0.32 ms by hand.
+
+What needs the hold-up:
+
+| | Needs | With 0.33 / 0.06 ms |
+|---|---|---|
+| Saving data at a loss of power | nothing is built for it: no power-fail signal, no routine | A write to the SD card can be lost, as before. README says to shut down first |
+| Breaks of 1 ms and longer, BRINGUP 11.13 | a clean restart, no ride-through | The board stops and restarts, as with the T490 |
+| A bad contact for up to 60 us, 4.9 W | +5V over 3.0 V (PMIC), 3.69 V (U3), 3.94 V (U8) | 3.72 V (T490: 3.66 V). SoC and +3V3 go on; **U8 can stop for a moment, and TYPEC2, HDMI, J1 and the header lose 5 V**. The same as before |
+| The same for 20 us at 7.2 W | the same | 3.96 V at 105 mOhm: all go on, by 0.02 V. T490: 3.69 V |
+
+**Pulse current of CP26.** Second model, contact lost for 60 us at 4.9 W and then back: 4.2 A at 70 mOhm (the highest in the sheet), 6.1 A at an assumed 5 mOhm. T490: 1.1 A. **KEMET publishes no limit for a surge or pulse current.** T2076 of 2026-12-03 says "100% surge current tested" (p1) and gives neither current nor conditions. What it does give:
+
+| In T2076 | Value | Fits a single pulse? |
+|---|---|---|
+| Ripple current, p24 | 1.3 A effective, 100 kHz, 45 C; 0.7 of it from 45 to 85 C (p34) | no, it is a limit of heating. 6.1 A for 60 us in 5 mOhm is 0.01 mJ, 4.2 A in 70 mOhm 0.07 mJ, against 127 mW allowed all the time (p35) |
+| Surge voltage, p36 | 13 V, tested through 33 Ohm, so 0.4 A | no, it says nothing about 6 A |
+
+So the pulse is **not proven to be allowed**, and nothing found forbids it. It only comes from a bad contact under load. To settle it: ask KEMET for the current of its surge test.
+
 ## 3. USB-C (R4.06)
 | Check | Netlist | Requirement (source) | Ours | Margin | Basis | Result |
 |---|---|---|---|---|---|---|
