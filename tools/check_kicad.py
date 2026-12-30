@@ -13,7 +13,7 @@ NAME = "tau-zero-rpi-clone"
 
 
 # JLCPCB six-layer minimums, mm, as in rea/spec.yaml fab. A custom rule may ask for more, never for less.
-CUSTOM_MIN = {"annular_width": .075, "track_width": .09, "clearance": .09, "diff_pair_gap": .09}
+CUSTOM_MIN = {"annular_width": .075, "track_width": .09, "clearance": .09, "diff_pair_gap": .09, "hole_clearance": .28}      # hole_clearance: only for the plated holes of parts, vias have 0.20 in the .kicad_pro
 
 
 def custom_rules(text):

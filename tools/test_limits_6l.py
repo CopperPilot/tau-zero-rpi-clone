@@ -437,37 +437,44 @@ def test_a_board_without_part_holes_or_fills_is_not_passed(copper, process):
 
 def test_round_part_holes_have_the_ring_of_a_slot(copper, process):
     cut = [replace(p, w=p.drill + .28, h=p.drill + .28) if (p.ref, p.num) == ("DP40", "5") else p for p in copper.pads]
-    assert errors(process(replace(copper, pads=cut)), "part ring") == {"DP40.5"} and not errors(process(copper), "part ring")
+    assert errors(process(replace(copper, pads=cut)), "part ring") == {"DP40.5"}
+    result = process(copper)
+    assert not any("part ring" in f.message for f in result.findings) and result.metrics["least_mm"]["ring of a round part hole"][0][0] >= .2
 
 
 def test_two_part_holes_need_their_web(copper, process):
-    """JLCPCB: 0.45 mm. The locating pins of the USB-C shells are not plated and count."""
-    one, two = [p for p in copper.pads if p.ref == "DP40" and p.num in ("5", "7")]
-    def at(mm):
-        return errors(process(replace(copper, pads=[replace(p, x=one.x + one.drill + mm, y=one.y) if p is two else p for p in copper.pads])), "between the holes")
-    assert at(.44) and not at(.451)
+    """JLCPCB: 0.45 mm. Moved away from the other pins, because DP40 has a pin every 2.54 mm."""
+    place = {"5": 300., "7": 300. + next(p.drill for p in copper.pads if (p.ref, p.num) == ("DP40", "5"))}
+    def at(mm, kind="thru_hole"):
+        pads = [replace(p, x=place[p.num] + (mm if p.num == "7" else 0.), y=300., kind=kind) if p.ref == "DP40" and p.num in place else p for p in copper.pads]
+        return errors(process(replace(copper, pads=pads)), "between the holes")
+    assert at(.44) == at(.44, "np_thru_hole") == {"DP40.5, DP40.7"} and not at(.451)
 
 
 def test_two_lands_of_different_nets_need_their_gap(copper, process):
-    """JLCPCB: 0.15 mm between SMD lands of different nets."""
+    """JLCPCB: 0.15 mm between SMD lands of different nets. ED20 has exactly that."""
     one, two = [p for p in copper.pads if p.ref == "ED20" and p.num in ("1", "2")]
-    assert not errors(process(copper), "between the lands")
-    shift = [replace(p, x=p.x + .01 * (two.x - one.x) / math.dist((one.x, one.y), (two.x, two.y)) * -1, y=p.y - .01 * (two.y - one.y) / math.dist((one.x, one.y), (two.x, two.y)))
-             if p is two else p for p in copper.pads]
-    assert errors(process(replace(copper, pads=shift)), "between the lands")
-    assert not errors(process(replace(copper, pads=[replace(p, net=one.net) if p is two else p for p in shift])), "between the lands")
+    apart = math.dist((one.x, one.y), (two.x, two.y))
+    def at(nearer, **other):
+        moved = replace(two, x=two.x - nearer * (two.x - one.x) / apart, y=two.y - nearer * (two.y - one.y) / apart, **other)
+        return errors(process(replace(copper, pads=[moved if p is two else p for p in copper.pads])), "between the lands")
+    assert at(.01) == {"ED20.1, ED20.2"} and not at(0.) and not at(.01, net=one.net)
 
 
 def test_a_wider_mask_opening_counts_against_the_neighbouring_track(copper, process):
     """JLCPCB: 0.09 mm from an opening in the mask to a track of another net."""
     margins = process_checks.mask_margins(PCB)
-    assert len(margins) == len(copper.pads) and {m for p, m in zip(copper.pads, margins) if p.ref == "U7"} == {.02}
-    assert not errors(process(copper), "mask opening")
-    assert errors(process(copper, margins=[m + .05 for m in margins]), "mask opening")
+    assert len(margins) == len(copper.pads) and max(m for p, m in zip(copper.pads, margins) if p.ref == "U7") == .02
+    pad, = [p for p in copper.pads if (p.ref, p.num) == ("C40", "1")]
+    at = pad.y + (pad.w if pad.rot % 180 else pad.h) / 2 + .05 + .1      # a track 0.1 mm from the land: more than 0.09, less with an opening 0.02 mm wider
+    near = replace(copper, tracks=[*copper.tracks, replace(copper.tracks[0], a=(pad.x - .05, at), b=(pad.x + .05, at), w=.1, layer="F.Cu" if pad.on("F.Cu") else "B.Cu", net="PLANTED")])
+    def found(margin):
+        return "C40.1, PLANTED" in errors(process(near, margins=[margin if p is pad else m for p, m in zip(copper.pads, margins)]), "mask opening")
+    assert not found(0.) and found(.02)
 
 
 def test_kicad_has_the_same_limits_for_part_holes():
-    text, cfg = (ROOT / "hardware/tau-zero-rpi-clone.kicad_dru").read_text(), process_checks.limits()
+    text, cfg = (make_critical.ROOT / "hardware/tau-zero-rpi-clone.kicad_dru").read_text(), process_checks.limits()
     for name, layer, other, limit in (("part_hole_to_outer_track", "outer", "B.Type == 'Track'", "hole_track_mm"), ("part_hole_to_inner_copper", "inner", "B.Type != 'Via'", "hole_inner_copper_mm")):
         rule = re.search(rf'\(rule "{name}"\n  \(layer {layer}\)\n  \(condition "([^"]+)"\)\n  \(constraint hole_clearance \(min ([\d.]+)mm\)\)\)', text)
         assert rule[1] == f"A.Type == 'Pad' && A.Pad_Type == 'Through-hole' && {other}" and float(rule[2]) == cfg[limit]

@@ -34,7 +34,7 @@ else:
 ROOT = Path(__file__).resolve().parents[2]
 BASELINE = ROOT / "rea/critical-baseline.json"
 REMOVED = ROOT / "rea/critical-removed.json"
-PROCESS = {"slot_ring_mm": "min", "slot_ring_target_mm": "min", "bga_trace_gap_mm": "min"}
+PROCESS = dict.fromkeys(("slot_ring_mm", "slot_ring_target_mm", "bga_trace_gap_mm", "hole_track_mm", "hole_inner_copper_mm", "hole_hole_mm", "land_land_mm", "mask_track_mm"), "min")
 # The same function under another reference. The left name is the one of the old board.
 ROLES = {"CW3": "buck", "CW22": "buck", "CW2": "vbat", "CW23": "vbat", "CC7": "switch"}
 LOADS = {"CYW SR": "Radio VBAT", "CYW LDO": "Radio VBAT", "CYW digital": "Radio IO",
@@ -72,7 +72,8 @@ def flatten(profile, process, ddr_rules, old=False):
     for name, (value, sense) in rules(ddr_rules).items():
         out.add(name, value, sense)
     for k, sense in PROCESS.items():
-        out.add(f"process.{k}", process[k], sense)
+        if k in process:      # a limit that is lost is missed in the baseline: "gone"
+            out.add(f"process.{k}", process[k], sense)
     for g in profile["groups"]:
         for net in g["nets"]:
             out.add(f"groups.{g['name']}.{net}", "checked", "equal")

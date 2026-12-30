@@ -82,6 +82,18 @@ DRU_TEXT = """(version 1)
   (layer outer)
   (condition "(A.hasNetclass('HS_DDR_CK') || A.hasNetclass('HS_DDR_DQS0') || A.hasNetclass('HS_DDR_DQS1') || A.hasNetclass('HS_HDMI_TMDS')) && B.Type != ''")
   (constraint diff_pair_gap (min 0.09mm) (opt 0.15mm)))
+
+# JLCPCB asks more at the plated hole of a part than at a via (min_hole_clearance, 0.20): "PTH to Track 0.28mm" and
+# "Inner layer PTH pad hole to copper clearance 0.3mm", tracks and fills. The hole counts, not its ring: on an inner layer the ring may be gone.
+# Vias are left out: KiCad would also measure from the hole of a via to the land of the part. process_checks.py measures their copper.
+(rule "part_hole_to_outer_track"
+  (layer outer)
+  (condition "A.Type == 'Pad' && A.Pad_Type == 'Through-hole' && B.Type == 'Track'")
+  (constraint hole_clearance (min 0.28mm)))
+(rule "part_hole_to_inner_copper"
+  (layer inner)
+  (condition "A.Type == 'Pad' && A.Pad_Type == 'Through-hole' && B.Type != 'Via'")
+  (constraint hole_clearance (min 0.3mm)))
 """
 
 
