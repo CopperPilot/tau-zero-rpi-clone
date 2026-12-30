@@ -10,7 +10,9 @@ What the guide says and what it leaves open:
 - It speaks of the trace, not of a pin. So the tracks and vias of DDR_VREF are judged by it, and its small pours (teardrops). The H616 has no VREF pin.
 - Its lands outside the ball fields (the divider, the test pad) need the same 4 widths, by the coordinator's decision of 30 Dec, unless
   rea/vref-lands-6l.json names the pad beside them with its gap and the reason. A named gap may not shrink, and no pour, via or track can be named.
-- Its lands in the ball fields (both VREF balls of the DRAM and its capacitors) are measured and shown, but not judged.
+- Its lands in the ball fields (both VREF balls of the DRAM and its capacitors) need 0.40 mm to every net, by the same decision. A smaller gap
+  passes only when the file names it, by pad or by kind of copper and net, and an accepted row `vref.land.gap_mm` allows that much. Beside
+  each stands the same gap on the reference board: run this script on that board to read them again.
 - Whose width is not said. It is that of the VREF track itself, of each segment. Anything else counts with the widest VREF track that meets it.
 Neighbours are the tracks, lands and refilled pours of every other net on the same layer, and the vias.
 
@@ -32,6 +34,7 @@ NET, WIDTHS = "DDR_VREF", 4.0       # the guide's 4W. No softer number of our ow
 QUIET = {"GND", "+1V35_VCC_DRAM"}   # the two that do not switch. Every other net, also another supply, is a signal here
 EPS = 1e-4                          # mm. "Greater than": a gap of exactly 4 W does not pass
 NAMED = ROOT / "rea/vref-lands-6l.json"
+LAND, ROW = .40, "vref.land.gap_mm"     # mm, for the lands in the ball fields
 OPEN = 1e-6                         # mm2. Smaller remains of a cut are nothing
 
 
@@ -128,27 +131,33 @@ def names(path=NAMED):
     return out
 
 
-def lands(rows, named):
-    """Problems at the lands of VREF outside the ball fields: the nearest of each net and kind of copper, each pad by itself."""
+def lands(rows, named, least=None):
+    """Problems at the lands of VREF: the nearest of each net and kind of copper, each pad by itself. ``least`` is the accepted row for the ball fields, mm."""
     near = {}
     for p in rows:
-        if p["land"] and p["outside"]:
-            key = p["own"], p["other"], p["net"]
+        if p["land"] and (p["outside"] or p["mm"] <= LAND + EPS):
+            key = p["own"], p["other"], p["net"], p["outside"]
             near[key] = min(near.get(key, p), p, key=lambda q: q["mm"])
     bad, met = [], set()
-    for (own, other, _), p in sorted(near.items(), key=lambda i: i[1]["mm"]):
-        pair = own.removeprefix("pad "), other.removeprefix("pad ")
-        row = named.get(pair) if p["kind"] == "pad" else None
+    for (own, other, net, outside), p in sorted(near.items(), key=lambda i: i[1]["mm"]):
+        pair = own.removeprefix("pad "), other.removeprefix("pad ") if p["kind"] == "pad" else f"{other} {net}"
+        row = named.get(pair) if p["kind"] == "pad" or not outside else None
         if row:
             met.add(pair)
         if not row:
-            bad.append(f"{text(p)}. A land of VREF needs more than {WIDTHS:g} there too")
+            bad.append(f"{text(p)}. A land of VREF needs more than {f'{WIDTHS:g} there too' if outside else f'{LAND:.2f} mm, or a name in {NAMED.name}'}")
         elif p["mm"] < row["mm"] - EPS:
             bad.append(f"{text(p)}. {NAMED.name} names {row['mm']:g} mm")
-    return bad + [f"{NAMED.name} names {a} beside {b}, but there is no gap of {WIDTHS:g} widths or less" for a, b in named if (a, b) not in met]
+        elif not outside and (least is None or p["mm"] < least - EPS):
+            bad.append(f"{text(p)}. Named, but no accepted row {ROW} of docs/WAIVERS.md allows it" + (f", it allows {least:g} mm" if least else ""))
+    return bad + [f"{NAMED.name} names {a} beside {b}, but there is no gap to judge" for a, b in named if (a, b) not in met]
 
 
 def main():
+    if __package__:
+        from . import limits
+    else:
+        import limits
     cli = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     cli.add_argument("pcb", nargs="?", type=Path, default=BOARD)
     pcb = cli.parse_args().pcb
@@ -156,9 +165,13 @@ def main():
     if length:
         for key, what in (("total", "track of DDR_VREF"), ("all", "of it at 4 widths or less from a net"), ("signal", "from a signal"), ("quiet", "from GND or +1V35_VCC_DRAM")):
             print(f"{sum(length[key]):6.2f} mm {what}: {length[key][0]:.2f} in the ball fields, {length[key][1]:.2f} outside")
-    bad = bad + lands(rows, names())
-    for p in worst(p for p in rows if p["land"]):
-        print("a land of VREF:" if p["outside"] else "not judged, a land of VREF:", text(p))
+    named = names()
+    bad = bad + lands(rows, named, limits.waived(ROOT).get(ROW))
+    for p in worst(p for p in rows if p["land"] and (p["outside"] or p["mm"] <= LAND + EPS)):
+        print("a land of VREF:", text(p))
+    for (land, other), row in named.items():
+        there = row.get("reference_mm")
+        print(f"named: {land} to {other}, {row['mm']:g} mm" + (f". Reference board: {f'{there:g} mm, ' if there else ''}{row['reference']}" if "reference" in row else ""))
     for line in answered:
         print("answered:", line)
     for line in bad:

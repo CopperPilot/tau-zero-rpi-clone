@@ -1,4 +1,16 @@
 [
   {"land": "RD2.2", "pad": "RD2.1", "mm": 0.3, "reason": "The two pads of the upper resistor of the divider"},
-  {"land": "RD3.1", "pad": "RD3.2", "mm": 0.3, "reason": "The two pads of the lower resistor of the divider"}
+  {"land": "RD3.1", "pad": "RD3.2", "mm": 0.3, "reason": "The two pads of the lower resistor of the divider"},
+  {"land": "UD1.H1", "pad": "via +1V35_VCC_DRAM", "mm": 0.237, "reference_mm": 0.1782, "reference": "U2.H1 to a supply via", "reason": "A supply via beside the ball, no signal. Farther than on the reference board"},
+  {"land": "UD1.H1", "pad": "track +1V35_VCC_DRAM", "mm": 0.2538, "reference_mm": 0.2282, "reference": "U2.H1 to a supply track", "reason": "A supply track beside the ball, no signal. Farther than on the reference board"},
+  {"land": "UD1.H1", "pad": "via GND", "mm": 0.3589, "reference_mm": 0.2749, "reference": "U2.H1 to a GND via", "reason": "The GND via beside the ball, no signal. Farther than on the reference board"},
+  {"land": "UD1.M8", "pad": "track DDR_A1", "mm": 0.2148, "reference_mm": 0.1812, "reference": "U2.M8 to the track of A1", "reason": "The track of A1 passes the ball. Farther than on the reference board"},
+  {"land": "UD1.M8", "pad": "via DDR_A15", "mm": 0.3169, "reference_mm": 0.3013, "reference": "U2.M8 to a via of A15", "reason": "A via of A15 beside the ball. Farther than on the reference board"},
+  {"land": "CD15.1", "pad": "track DDR_RAS_N", "mm": 0.2034, "reference_mm": 0.1184, "reference": "C3.1, the capacitor at ball M8, to the track of RAS_N", "reason": "RAS_N passes the capacitor. Farther than on the reference board"},
+  {"land": "CD15.1", "pad": "CD15.2", "mm": 0.24, "reference_mm": 0.4, "reference": "the two pads of C3, a part of size 0402", "reason": "The other pad of the same capacitor, size 0201. GND, no signal"},
+  {"land": "CD15.1", "pad": "track GND", "mm": 0.315, "reference_mm": null, "reference": "nothing of this net and kind within 0.40 mm at C3.1", "reason": "The track at the capacitor's own GND pad, no signal"},
+  {"land": "CD14.1", "pad": "CD14.2", "mm": 0.24, "reference_mm": 0.4, "reference": "the two pads of C2, a part of size 0402", "reason": "The other pad of the same capacitor, size 0201. GND, no signal"},
+  {"land": "CD14.1", "pad": "track GND", "mm": 0.29, "reference_mm": 0.285, "reference": "C2.1, the capacitor at ball H1, to a GND track", "reason": "The track at the capacitor's own GND pad, no signal"},
+  {"land": "CD14.1", "pad": "pour GND", "mm": 0.3103, "reference_mm": null, "reference": "nothing of this net and kind within 0.40 mm at C2.1", "reason": "The teardrop at the capacitor's own GND pad, no signal"},
+  {"land": "CD14.1", "pad": "via +1V35_VCC_DRAM", "mm": 0.3929, "reference_mm": 0.1615, "reference": "C2.1 to a supply via", "reason": "A supply via, no signal. Farther than on the reference board"}
 ]
