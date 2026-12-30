@@ -12,8 +12,8 @@
 | DDR commands | Command drive | 15 to 40 Ohm | **Yes, at 17 Ohm with 114 to 150 ps.** Not trained | the same | the same |
 | Reference for the DDR result | Return path between planes | capacitors only, or planes joined everywhere | No for ours at the assumed drive. The reference fails in the strict bound and still boots | - | - |
 | +1V35 rise in 200 ms | Time of the boot ROM and SD card | 120 to 210 ms, open upwards | **Yes** | No start or memory errors possible | BRINGUP 11.2 |
-| Supply droop | Loop speed of PMIC and U10 | 50 to 300 kHz | **Yes, on every PMIC rail**, table below | Reset or errors under load | 11.12; 11.23 on `fab/evidence`, not merged |
-| USB receiving | Pin capacitance of the SoC | 1 to 10 pF | **Yes**: 154 to 156 or 136 to 138 mV against 150 mV | No. Errors on a weak link | 11.22 on `fab/evidence`, not merged |
+| Supply droop | Loop speed of PMIC and U10 | 50 to 300 kHz | **Yes, on every PMIC rail**, table below | Reset or errors under load | 11.12; 11.23 |
+| USB receiving | Pin capacitance of the SoC | 1 to 10 pF | **Yes**: 154 to 156 or 136 to 138 mV against 150 mV | No. Errors on a weak link | 11.22 |
 | HDMI 1080p60, 720p60 | Drive, edge, pin capacitance | as in TABLES.md section 9 | No, 98 mV or more over the mask | - | BRINGUP 7 |
 | HDMI 2160p30 | Termination in the SoC | with, without | **Yes**, -6 to +156 mV. Not promised | - | - |
 | Wi-Fi beside HDMI | Edges, noise figure | middle case and ceiling | **Yes**, table below | No. Loss of range | BRINGUP 6 |

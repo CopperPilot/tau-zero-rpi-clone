@@ -63,4 +63,4 @@ Assumed: edges of 300 or 500 ps, 1 to 10 pF in the SoC. USB0 has only 29 ps left
 
 ## First board
 
-BRINGUP.md section 8: both ports, both plug directions, `lsusb`. The test at 480 Mbit/s with 10 GB per port, a 2 m and a 0.5 m cable is step 11.22 on `fab/evidence`; **it is not merged yet**. Its pass: 480M on all four ports, equal checksums, 0 errors in `dmesg`. Its stop: an error with the 0.5 m cable. The eye at a ball of U1 cannot be measured, so the error count stands for the 136 to 138 mV.
+BRINGUP.md section 8: both ports, both plug directions, `lsusb`. The test at 480 Mbit/s with 10 GB per port, a 2 m and a 0.5 m cable is step 11.22. Its pass: 480M on all four ports, equal checksums, 0 errors in `dmesg`. Its stop: an error with the 0.5 m cable. The eye at a ball of U1 cannot be measured, so the error count stands for the 136 to 138 mV.
