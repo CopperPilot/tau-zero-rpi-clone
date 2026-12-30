@@ -25,4 +25,6 @@ The best angle is the one of the rule for all 22 placements. TF1 is C114218; the
 
 **C117562** (RClamp0502A, ED11 and ED12 since 29 Dec, both layouts): the best angle is 270 - K, a quarter turn more than C15999 before it. 0.056 mm off, the other three angles 1.33 mm or more. No preview picture yet.
 
+**C50311081** (Abracon AANI-CH-0070-T, ANT1 since 30 Dec): **half a turn more than the rule**, on both faces (`HALF_TURN`). C17531353 before it had none. 0.046 mm off with pin 1 on pin 1. The land looks the same after half a turn, so only the pad numbers show it: with the old angle the feed is on GND. **Seen in the assembly preview** of layout D on 30 Dec: K 270, CPL 90, the pin 1 mark on our pad 1 at the feed. The bottom is by geometry.
+
 **On the release board** the angles are checked again in JLCPCB's preview. A changed part number needs a new comparison.

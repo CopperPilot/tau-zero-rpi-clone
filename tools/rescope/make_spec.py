@@ -71,7 +71,7 @@ for row in d["fidelity"]["must_match"]:
     if row["id"] == "F_USBC_HOST":
         row["notes"] = "Top edge (+Y) center-left USB-C receptacle (USB1 Host 5V VBUS source via U4 TPS22950); edge cutout faces +Y"
     if row["id"] == "F_ANT":
-        row.update(name="2.4 GHz chip antenna (ANT1)", notes="Johanson 2450AT07A0100001T on the top edge, in place of the coaxial "
+        row.update(name="2.4 GHz chip antenna (ANT1)", notes="Abracon AANI-CH-0070-T on the top edge, in place of the coaxial "
                    "receptacle of the photo. Position and size here are those of the photo")
 e["power"] = ("USB-C 5V power input on TYPEC1 (USB0 OTG/FEL, dual 5.1k Rd pull-downs) -> TPS259470 eFuse (U6, 2.51 A nominal limit, "
               "RE2 1.27k) -> +5V. AXP313A PMIC (U2): DCDC1 0.9V VDD-GPU/SYS, DCDC2 0.9-1.1V VDD-CPU, DCDC3 1.35V DDR3L rail "
@@ -110,7 +110,7 @@ e["blocks"] = [row | BLOCKS.get(row["id"], {}) for row in e["blocks"] if row["id
 spi = [p for p in e["nets_must_connect"] if not any(q.startswith("UD1.") for q in p)]
 e["nets_must_connect"] = [["U1.T14", "UD1.J7"], ["U1.U14", "UD1.K7"], ["U1.P18", "UD1.N3"], ["U1.V15", "UD1.K9"]] + spi
 ROLES = {"UD1": dict(role="Samsung 512MB DDR3L SDRAM (FBGA-96)"), "UW1": dict(role="AMPAK AP6212 Wi-Fi 4 + BT 4.1 Module"),
-         "ANT1": dict(role="2.4 GHz chip antenna", mates_source="Johanson 2450AT07A0100001T data sheet (LCSC C17531353)"),
+         "ANT1": dict(role="2.4 GHz chip antenna", mates_source="Abracon AANI-CH-0070 data sheet (LCSC C50311081)"),
          "U61": dict(role="Winbond W25Q128JVPIQ 16MB SPI0 NOR Flash, near the SPI0 balls of U1")}
 for row in b["placement"]:
     row.update(ROLES.get(row["ref"], {}))
@@ -145,7 +145,7 @@ FIXED = [
     part("LW1", "4.7uH 2520 Power Inductor", "PNLS252010-4R7M", "C2849424", "lcsc:IND-SMD_L2.5-W2.0-B", "4.7uH inductor for the core buck of the radio"),
     part("TYPEC1 TYPEC2", "USB Type-C 16-Pin SMD Receptacle", "TYPE-C-31-M-12", "C165948", "tau_zero:HRO_TYPE-C-31-M-12",
          "Korean Hroparts 16-pin USB 2.0 Type-C right-angle SMD receptacle"),
-    part("ANT1", "2.4 GHz chip antenna", "2450AT07A0100001T", "C17531353", "lcsc:ANT-SMD_4P-L1.0-W0.5_2450AT07A0100001T", "Johanson 1.0x0.5mm chip antenna"),
+    part("ANT1", "2.4 GHz chip antenna", "AANI-CH-0070-T", "C50311081", "lcsc:ANT-SMD_4P-L1.0-W0.5_2450AT07A0100001T", "Abracon 1.0x0.5mm chip antenna"),
     part("ED2 ED3 ED4", "24V ESD diode on VBUS and the CC lines of TYPEC1", "PESD24VF1BLYL", "C2443373", "tau_zero:PESD24VF1BL_SOD882_Nexperia",
          "Nexperia 24V 0.3pF ground-referenced ESD diode"),
     part("D17", "40V 1A SOD-323 Schottky Barrier Diode", "B5819WS", "C22624", "lcsc:SOD-323_L1.8-W1.3-LS2.5-RD", "Schottky diode in the CEC pull-up"),

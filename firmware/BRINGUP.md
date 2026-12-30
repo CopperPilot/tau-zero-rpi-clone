@@ -416,7 +416,7 @@ TABLES section 8 row 11. AMPAK gives no value for LW1.
 
 ### 11.9 Antenna matching and channel 13
 
-TABLES section 8 row 12. Only the shortfall on channel 13 is accepted. The antenna layout is checked before the order.
+TABLES section 8 row 12. Fitted is ANT1 Abracon AANI-CH-0070 with R10 5.1 pF and CW29 2.2 nH; CW28 stays empty. The antenna layout is checked before the order.
 - **Instrument:** vector network analyser for 2.4 GHz, calibrated at the end of a thin 50 Ohm coaxial cable.
 - **Expect to tune.** Calculated before tuning, at R10.1: Abracon 4.3 dB at worst and 7.4 dB median, Johanson 8.1 dB, less if our ground shifts the antenna (TABLES section 6b). No fixed set of parts is sure to reach 6.0 dB.
 - **Parts:** Abracon AANI-CH-0070: R10 5.1 pF, CW29 2.2 nH, CW28 empty. Johanson: R10 0 Ohm, CW28 and CW29 empty.

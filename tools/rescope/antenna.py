@@ -1,6 +1,6 @@
 """Test every layer of the ANT1 window and the AP6212 RF feed as separate requirements.
 
-The profile holds the Johanson window in the ANT1 land frame. It is projected through the fitted part, so the same
+The profile holds the Johanson window in the ANT1 land frame. The Abracon antenna fitted now has the same land (rea/antenna-6l.json). It is projected through the fitted part, so the same
 requirement applies wherever the antenna goes, on either face.
 """
 import argparse
@@ -108,6 +108,7 @@ def beside(pcb, nets, face):
 def profile(pcb):
     raw = config()
     raw.pop("shunts")
+    raw.pop("fitted_shunts")
     raw.pop("board_edge")
     raw.pop("loop")
     frame = Frame.of(pcb, raw["antenna"])
@@ -192,14 +193,14 @@ def loop(board, root, pcb, cfg, result):
 
 
 def without_shunts(board, pcb, cfg, result):
-    """The board with the unfitted tuning pads taken off both feeds, so the gate sees their ends."""
-    shunts, feet = config()["shunts"], parts(pcb)
+    """The board with the tuning pads taken off both feeds, so the gate sees their ends. A fitted one has to lie on its feed just the same."""
+    shunts, fitted, feet = config()["shunts"], config()["fitted_shunts"], parts(pcb)
     face = feet[cfg.antenna].layer
     known = []
     for pin, net in shunts.items():
         pads = [p for p in board.pads if f"{p.ref}.{p.num}" == pin]
-        if len(pads) != 1 or pads[0].net != net or not feet[pin.rsplit(".", 1)[0]].dnp or not pads[0].on(face):
-            result.error(f"[RF] Expected one unfitted tuning pad on {net}", pin)
+        if len(pads) != 1 or pads[0].net != net or feet[pin.rsplit(".", 1)[0]].dnp == (pin in fitted) or not pads[0].on(face):
+            result.error(f"[RF] Expected one {'fitted' if pin in fitted else 'unfitted'} tuning pad on {net}", pin)
         else:
             known.append(pin)
     for net in dict.fromkeys(shunts.values()):

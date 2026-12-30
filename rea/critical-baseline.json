@@ -2756,8 +2756,8 @@
  },
  "land_part.ANT1": {
   "value": [
-   "Johanson 2450AT07",
-   "C17531353"
+   "Abracon AANI-CH-0070",
+   "C50311081"
   ],
   "sense": "equal"
  },
@@ -3190,8 +3190,8 @@
  },
  "land_part.R10": {
   "value": [
-   "Yageo RC0201",
-   "C106227"
+   "Yageo CC0201 on the RC0201 land",
+   "C541189"
   ],
   "sense": "equal"
  },
@@ -4249,9 +4249,9 @@
  },
  "body.ANT1": {
   "value": [
-   "C17531353",
+   "C50311081",
    [
-    1,
+    1.0,
     0.5
    ],
    [
@@ -5650,7 +5650,7 @@
  },
  "body.R10": {
   "value": [
-   "C106227",
+   "C541189",
    [
     0.6,
     0.3
@@ -9160,5 +9160,40 @@
  "bodies.C86295.C40.minimum_gap_mm": {
   "value": 0.2,
   "sense": "min"
+ },
+ "bodies.C50311081.ANT1.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "bodies.C1329438.CW29.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "bodies.C541189.R10.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "lands.Abracon AANI-CH-0070": {
+  "value": "976a6fe711c86b54",
+  "sense": "equal"
+ },
+ "lands.Yageo CC0201 on the RC0201 land": {
+  "value": "f75c2d351d5f7e10",
+  "sense": "equal"
+ },
+ "body.CW29": {
+  "value": [
+   "C1329438",
+   [
+    0.6,
+    0.3
+   ],
+   [
+    0.63,
+    0.33
+   ],
+   "0201"
+  ],
+  "sense": "equal"
  }
 }
