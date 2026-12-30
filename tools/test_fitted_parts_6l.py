@@ -188,8 +188,8 @@ def test_hro_reversible_contacts_and_plated_shield_slots():
 
 
 # Order codes with a pad map of JLCPCB's library. A part that gets another code leaves the map with it: CS7 and CS19 (1 uF, C170153, 29 and 30 Dec).
-MAPPED = set("C970028 C2940213 C2798300 C85923 C130719 C130723 C50980 C907837 C2905641 C5362158 C2849424 C15127 C113315 C114218 C5365289 C5365290 C3662799 "
-             "C190862 C5210655 C136078 C231329".split())
+MAPPED = set("C970028 C2940213 C2798300 C85923 C130719 C130723 C50980 C907837 C2905641 C5362158 C2849424 C15127 C113315 C114218 C5365289 C3662799 "
+             "C5210655 C136078 C231329".split())
 
 
 def without_angle(placements, angles):
@@ -205,8 +205,8 @@ def test_supplier_orientation_maps_cover_mixed_sides():
     assert MAPPED <= maps.keys() and not without_angle(placements, angles)
     ref = next(r for r in maps["C85923"]["refs"])                                  # the check sees one lost capacitor
     assert without_angle(placements, {k: v for k, v in angles.items() if k != ref}) == [ref]
-    assert {"Q2", "Q4", "Q5", "U1", "U2", "U61", "XS1", "YW1"} <= angles.keys()
-    for ref in ("Q4", "Q5", "U1", "U2", "XS1", "YW1"):
+    assert {"Q2", "Q4", "Q5", "U1", "XS1", "YW1"} <= angles.keys()                    # U2 and U61: test_paste_maps_6l.py
+    for ref in ("Q4", "Q5", "U1", "XS1", "YW1"):
         assert angles[ref] == round(fitted(PCB)[ref].rot) % 360, ref
 
 

@@ -35,7 +35,7 @@ TESTS = ["test_antenna_loop_6l.py", "test_assembly_6l.py", "test_board_current.p
          *(f"test_limits_6l.py::{t}" for t in LIMITS)]
 TESTS_NOT = ["test_answers_6l.py", "test_board_mm_6l.py", "test_spacer_6l.py", "test_tht_smd_6l.py", "test_antenna_match_6l.py", "test_u8_loop_6l.py", "test_antenna_link_6l.py", "test_channel_6l.py", "test_ddr_eye_6l.py", "test_lx_coupling_6l.py", "test_pair_link_6l.py", "test_pdn_6l.py", "test_sync_board_6l.py", "test_ball_vias_6l.py", "test_both_faces_6l.py", "test_check_design_6l.py", "test_checkpoint_6l.py", "test_data_vias_6l.py", "test_ddr_timing_6l.py", "test_five_volt_6l.py", "test_hard_constraints_6l.py",
          "test_impedance_table_6l.py", "test_jlc_preview_6l.py", "test_j1_case_6l.py", "test_layout_report_6l.py", "test_load_floors_6l.py", "test_mechanical_check_6l.py", "test_pair_rules_6l.py",
-         "test_package_checks_6l.py", "test_profile_names_6l.py", "test_rail_case_6l.py", "test_release_6l.py", "test_review_package.py",
+         "test_package_checks_6l.py", "test_paste_maps_6l.py", "test_profile_names_6l.py", "test_rail_case_6l.py", "test_release_6l.py", "test_review_package.py",
          "test_route_limits_6l.py", "test_simple_models_6l.py", "test_startup_6l.py", "test_supply.py", "test_supply_crossing_6l.py", "test_thermal_6l.py",
          "test_built_limits_6l.py", "test_derating_6l.py", "test_first_board_6l.py", "test_u8_capacitors_6l.py", "test_cap_rows_6l.py", "test_vref_space_6l.py", "test_command_space_6l.py", "test_sense_6l.py", "test_cap_vias_6l.py",
          "test_branch_rows_6l.py", "test_review_drafts_6l.py", "test_field_6l.py", "test_one_thread_6l.py", "test_kicad_time_6l.py", "test_plate_6l.py", "test_stackup_6l.py",

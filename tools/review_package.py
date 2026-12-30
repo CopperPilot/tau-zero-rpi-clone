@@ -39,6 +39,7 @@ import one_thread
 from rea_hardware import fab, kicad
 from rea_hardware import sexpr as sx
 from rea_hardware.gates import run_gates
+from rescope import paste_maps
 
 ROOT = Path(__file__).resolve().parents[1]
 SLUG = "tau-zero-rpi-clone"
@@ -409,6 +410,10 @@ def export(out, when):
         angles, problems = supplier_angles(work, pcb)
     except Exception as exc:  # noqa: BLE001 - the export goes on without the record, the row fails
         problems = [f"{type(exc).__name__}: {exc}"]
+    try:
+        angles.update(paste_maps.angles(ROOT, pcb))     # U2 and U61: the angle is KiCad's, as in the export
+    except Exception as exc:  # noqa: BLE001
+        problems.append(f"{paste_maps.RECORD}: {exc}")
     rep.add("Rotations: supplier pad records fit the board", problems, f"{len(angles)} parts turned to their supplier pads")
 
     files = work / "fab"

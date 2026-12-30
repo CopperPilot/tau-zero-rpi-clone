@@ -62,13 +62,13 @@ def test_a_part_that_changed_its_face_or_is_unknown(tmp_path):
     (tmp_path / "rea").mkdir()
     pcb = rp.ROOT / "hardware" / f"{rp.SLUG}.kicad_pcb"
     record = tmp_path / "rea" / f"{rp.SLUG}.jlc-pads.json"
-    item = json.loads((rp.ROOT / "rea" / record.name).read_text())["C190862"]
-    good = {"C190862": item}
-    record.write_text(json.dumps({"C190862": {**item, "bottom_refs": []}}))
+    item = json.loads((rp.ROOT / "rea" / record.name).read_text())["C15127"]
+    good = {"C15127": item}
+    record.write_text(json.dumps({"C15127": {**item, "bottom_refs": []}}))
     angles, problems = rp.supplier_angles(tmp_path, pcb)
-    assert set(angles) == {"U61"} and not problems
-    for change in ({"lcsc": "C1"}, {"refs": ["U61", "U99"]}, {"pads": {**item["pads"], "1": [9.0, 9.0]}}):
-        record.write_text(json.dumps({"C190862": {**good["C190862"], **change}}))
+    assert set(angles) == {"Q2"} and not problems
+    for change in ({"lcsc": "C1"}, {"refs": ["Q2", "U99"]}, {"pads": {**item["pads"], "1": [9.0, 9.0]}}):
+        record.write_text(json.dumps({"C15127": {**good["C15127"], **change}}))
         angles, problems = rp.supplier_angles(tmp_path, pcb)
         assert not angles and len(problems) == 1
 
