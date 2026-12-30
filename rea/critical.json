@@ -1333,18 +1333,18 @@
       "spacing_class": "0201"
     },
     "CS19": {
-      "lcsc": "C2981729",
-      "minimum_gap_mm": 0.2,
+      "lcsc": "C170153",
       "size_mm": [
         0.6,
         0.3
       ],
+      "source": "Samsung CL03A105MP3NSNC reference sheet A, 0.60 and 0.30 \u00b10.05 mm",
       "max_size_mm": [
-        0.69,
-        0.39
+        0.65,
+        0.35
       ],
-      "spacing_class": "0201",
-      "source": "Murata product page of GRT033C81A105ME13, 30 Dec 2026, 0.6, 0.3 and 0.3 mm high, each +/-0.09"
+      "minimum_gap_mm": 0.2,
+      "spacing_class": "0201"
     },
     "CS21": {
       "lcsc": "C15525",
