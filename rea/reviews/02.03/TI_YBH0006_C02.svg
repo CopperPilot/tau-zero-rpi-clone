@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1130 640" font-family="DejaVu Sans, Arial, sans-serif" font-size="12">
+<rect width="1130" height="640" fill="#fff"/>
+<text x="16" y="26" font-size="17" font-weight="bold">TI_YBH0006_C02</text>
+<text x="16" y="46" fill="#444">U4-5 U9   3 on the board</text>
+<rect x="205.95" y="120.0" width="268.1" height="420.0" fill="none" stroke="#000" stroke-width="1.2"/>
+<polygon points="259.09,215.75 249.52,213.19 240.93,208.23 233.92,201.22 228.97,192.63 226.4,183.06 226.4,173.14 228.97,163.57 233.92,154.98 240.93,147.97 249.52,143.02 259.09,140.45 269.01,140.45 278.58,143.02 287.17,147.97 294.18,154.98 299.13,163.57 301.7,173.14 301.7,183.06 299.13,192.63 294.18,201.22 287.17,208.23 278.58,213.19 269.01,215.75 259.09,215.75" fill="#d62728" fill-opacity=".38"/>
+<polygon points="410.99,215.75 401.42,213.19 392.83,208.23 385.82,201.22 380.87,192.63 378.3,183.06 378.3,173.14 380.87,163.57 385.82,154.98 392.83,147.97 401.42,143.02 410.99,140.45 420.91,140.45 430.48,143.02 439.07,147.97 446.08,154.98 451.03,163.57 453.6,173.14 453.6,183.06 451.03,192.63 446.08,201.22 439.07,208.23 430.48,213.19 420.91,215.75 410.99,215.75" fill="#d62728" fill-opacity=".38"/>
+<polygon points="259.09,367.65 249.52,365.08 240.93,360.13 233.92,353.12 228.97,344.53 226.4,334.96 226.4,325.04 228.97,315.47 233.92,306.88 240.93,299.87 249.52,294.92 259.09,292.35 269.01,292.35 278.58,294.92 287.17,299.87 294.18,306.88 299.13,315.47 301.7,325.04 301.7,334.96 299.13,344.53 294.18,353.12 287.17,360.13 278.58,365.08 269.01,367.65 259.09,367.65" fill="#d62728" fill-opacity=".38"/>
+<polygon points="410.99,367.65 401.42,365.08 392.83,360.13 385.82,353.12 380.87,344.53 378.3,334.96 378.3,325.04 380.87,315.47 385.82,306.88 392.83,299.87 401.42,294.92 410.99,292.35 420.91,292.35 430.48,294.92 439.07,299.87 446.08,306.88 451.03,315.47 453.6,325.04 453.6,334.96 451.03,344.53 446.08,353.12 439.07,360.13 430.48,365.08 420.91,367.65 410.99,367.65" fill="#d62728" fill-opacity=".38"/>
+<polygon points="259.09,519.55 249.52,516.98 240.93,512.03 233.92,505.02 228.97,496.43 226.4,486.86 226.4,476.94 228.97,467.37 233.92,458.78 240.93,451.77 249.52,446.81 259.09,444.25 269.01,444.25 278.58,446.81 287.17,451.77 294.18,458.78 299.13,467.37 301.7,476.94 301.7,486.86 299.13,496.43 294.18,505.02 287.17,512.03 278.58,516.98 269.01,519.55 259.09,519.55" fill="#d62728" fill-opacity=".38"/>
+<polygon points="410.99,519.55 401.42,516.98 392.83,512.03 385.82,505.02 380.87,496.43 378.3,486.86 378.3,476.94 380.87,467.37 385.82,458.78 392.83,451.77 401.42,446.81 410.99,444.25 420.91,444.25 430.48,446.81 439.07,451.77 446.08,458.78 451.03,467.37 453.6,476.94 453.6,486.86 451.03,496.43 446.08,505.02 439.07,512.03 430.48,516.98 420.91,519.55 410.99,519.55" fill="#d62728" fill-opacity=".38"/>
+<circle cx="264.05" cy="178.1" r="37.97" fill="none" stroke="#1f4fd6" stroke-width="1.3"/>
+<circle cx="415.95" cy="178.1" r="37.97" fill="none" stroke="#1f4fd6" stroke-width="1.3"/>
+<circle cx="264.05" cy="330.0" r="37.97" fill="none" stroke="#1f4fd6" stroke-width="1.3"/>
+<circle cx="415.95" cy="330.0" r="37.97" fill="none" stroke="#1f4fd6" stroke-width="1.3"/>
+<circle cx="264.05" cy="481.9" r="37.97" fill="none" stroke="#1f4fd6" stroke-width="1.3"/>
+<circle cx="415.95" cy="481.9" r="37.97" fill="none" stroke="#1f4fd6" stroke-width="1.3"/>
+<circle cx="264.05" cy="178.1" r="9" fill="none" stroke="#0a7d28" stroke-width="2.5"/>
+<text x="264.05" y="182.3" font-size="12" text-anchor="middle">A1</text>
+<text x="415.95" y="182.3" font-size="12" text-anchor="middle">A2</text>
+<text x="264.05" y="334.2" font-size="12" text-anchor="middle">B1</text>
+<text x="415.95" y="334.2" font-size="12" text-anchor="middle">B2</text>
+<text x="264.05" y="486.1" font-size="12" text-anchor="middle">C1</text>
+<text x="415.95" y="486.1" font-size="12" text-anchor="middle">C2</text>
+<path d="M264.05 96.0H415.95M264.05 91.0v10M415.95 91.0v10" stroke="#333" fill="none"/>
+<text x="340.0" y="90.0" text-anchor="middle">0.400 (maker 0.400) centres</text>
+<path d="M226.4 564.0H453.6M226.4 559.0v10M453.6 559.0v10" stroke="#333" fill="none"/>
+<text x="340.0" y="580.0" text-anchor="middle">0.598 (maker 0.600) over all</text>
+<path d="M181.95 178.1V481.9M176.95 178.1h10M176.95 481.9h10" stroke="#333" fill="none"/>
+<text x="175.9" y="330.0" text-anchor="middle" transform="rotate(-90 175.9 330.0)">0.800 (maker 0.800) centres</text>
+<path d="M498.05 140.45V519.55M493.05 140.45h10M493.05 519.55h10" stroke="#333" fill="none"/>
+<text x="513.0" y="330.0" text-anchor="middle" transform="rotate(-90 513.0 330.0)">0.998 (maker 1.000) over all</text>
+<rect x="680" y="67" width="22" height="14" fill="#d62728" fill-opacity=".38"/>
+<text x="710" y="78">our copper (board file)</text>
+<rect x="680" y="87" width="22" height="14" fill="none" stroke="#1f4fd6" stroke-width="1.3"/>
+<text x="710" y="98">maker&#x27;s land</text>
+<rect x="680" y="107" width="22" height="14" fill="none" stroke="#000"/>
+<text x="710" y="118">body 0.71 x 1.11</text>
+<rect x="680" y="127" width="22" height="14" fill="none" stroke="#0a7d28" stroke-width="2.5" rx="7"/>
+<text x="710" y="138">pin A1</text>
+<text x="680" y="166" font-weight="bold">Source: TPS22950 p24 YBH0006-C02, body p23</text>
+<text x="680" y="185">Pad A1: ours 0.198 x 0.198, theirs 0.200 x 0.200</text>
+<text x="680" y="204" font-weight="bold">largest edge difference 0.001; centres within 0.000 mm</text>
+<text x="680" y="223">Mask opening past the land: +0.025</text>
+<text x="680" y="242">Paste, share of the land: 134 % (6 pads)</text>
+<text x="680" y="261">Maker&#x27;s tolerance: ball 0.185 to 0.225, mask up to</text>
+<text x="680" y="277">+0.05</text>
+<text x="680" y="296" font-weight="bold">Result: fits</text>
+</svg>

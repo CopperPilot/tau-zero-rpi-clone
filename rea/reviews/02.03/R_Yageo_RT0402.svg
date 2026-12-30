@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1130 640" font-family="DejaVu Sans, Arial, sans-serif" font-size="12">
+<rect width="1130" height="640" fill="#fff"/>
+<text x="16" y="26" font-size="17" font-weight="bold">R_Yageo_RT0402</text>
+<text x="16" y="46" fill="#444">R40 R50   2 on the board</text>
+<rect x="173.33" y="246.67" width="333.33" height="166.67" fill="none" stroke="#000" stroke-width="1.2"/>
+<polygon points="90.0,430.0 256.67,430.0 256.67,230.0 90.0,230.0" fill="#d62728" fill-opacity=".38"/>
+<polygon points="423.33,430.0 590.0,430.0 590.0,230.0 423.33,230.0" fill="#d62728" fill-opacity=".38"/>
+<rect x="90.0" y="230.0" width="166.67" height="200.0" fill="none" stroke="#1f4fd6" stroke-width="1.3"/>
+<rect x="423.33" y="230.0" width="166.67" height="200.0" fill="none" stroke="#1f4fd6" stroke-width="1.3"/>
+<circle cx="173.33" cy="330.0" r="9" fill="none" stroke="#0a7d28" stroke-width="2.5"/>
+<text x="173.33" y="334.2" font-size="12" text-anchor="middle">1</text>
+<text x="506.67" y="334.2" font-size="12" text-anchor="middle">2</text>
+<path d="M173.33 206.0H506.67M173.33 201.0v10M506.67 201.0v10" stroke="#333" fill="none"/>
+<text x="340.0" y="200.0" text-anchor="middle">1.000 (maker 1.000) centres</text>
+<path d="M90.0 454.0H590.0M90.0 449.0v10M590.0 449.0v10" stroke="#333" fill="none"/>
+<text x="340.0" y="470.0" text-anchor="middle">1.500 (maker 1.500) over all</text>
+<path d="M614.0 230.0V430.0M609.0 230.0h10M609.0 430.0h10" stroke="#333" fill="none"/>
+<text x="629.0" y="330.0" text-anchor="middle" transform="rotate(-90 629.0 330.0)">0.600 (maker 0.600) over all</text>
+<rect x="680" y="67" width="22" height="14" fill="#d62728" fill-opacity=".38"/>
+<text x="710" y="78">our copper (board file)</text>
+<rect x="680" y="87" width="22" height="14" fill="none" stroke="#1f4fd6" stroke-width="1.3"/>
+<text x="710" y="98">maker&#x27;s land</text>
+<rect x="680" y="107" width="22" height="14" fill="none" stroke="#000"/>
+<text x="710" y="118">body 1.00 x 0.50</text>
+<rect x="680" y="127" width="22" height="14" fill="none" stroke="#0a7d28" stroke-width="2.5" rx="7"/>
+<text x="710" y="138">pin 1</text>
+<text x="680" y="166" font-weight="bold">Source: Yageo mounting guide V.10 p4 table 1, reflow</text>
+<text x="680" y="185">Pad 1: ours 0.500 x 0.600, theirs 0.500 x 0.600</text>
+<text x="680" y="204" font-weight="bold">largest edge difference 0.000; centres within 0.000 mm</text>
+<text x="680" y="223">Mask opening past the land: +0.000</text>
+<text x="680" y="242">Paste, share of the land: 100 % (pad 1 2)</text>
+<text x="680" y="261" font-weight="bold">Result: fits</text>
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1130 640" font-family="DejaVu Sans, Arial, sans-serif" font-size="12">
+<rect width="1130" height="640" fill="#fff"/>
+<text x="16" y="26" font-size="17" font-weight="bold">PESD24VF1BL_SOD882_Nexperia</text>
+<text x="16" y="46" fill="#444">ED2-4 ED13-14   5 on the board</text>
+<rect x="116.14" y="197.05" width="447.73" height="265.91" fill="none" stroke="#000" stroke-width="1.2"/>
+<polygon points="90.0,466.36 91.73,475.06 96.66,482.43 104.03,487.36 112.73,489.09 249.09,489.09 257.79,487.36 265.16,482.43 270.09,475.06 271.82,466.36 271.82,193.64 270.09,184.94 265.16,177.57 257.79,172.64 249.09,170.91 112.73,170.91 104.03,172.64 96.66,177.57 91.73,184.94 90.0,193.64" fill="#d62728" fill-opacity=".38"/>
+<polygon points="408.18,466.36 409.91,475.06 414.84,482.43 422.21,487.36 430.91,489.09 567.27,489.09 575.97,487.36 583.34,482.43 588.27,475.06 590.0,466.36 590.0,193.64 588.27,184.94 583.34,177.57 575.97,172.64 567.27,170.91 430.91,170.91 422.21,172.64 414.84,177.57 409.91,184.94 408.18,193.64" fill="#d62728" fill-opacity=".38"/>
+<rect x="90.0" y="170.91" width="181.82" height="318.18" fill="none" stroke="#1f4fd6" stroke-width="1.3"/>
+<rect x="408.18" y="170.91" width="181.82" height="318.18" fill="none" stroke="#1f4fd6" stroke-width="1.3"/>
+<circle cx="180.91" cy="330.0" r="9" fill="none" stroke="#0a7d28" stroke-width="2.5"/>
+<text x="180.91" y="334.2" font-size="12" text-anchor="middle">1</text>
+<text x="499.09" y="334.2" font-size="12" text-anchor="middle">2</text>
+<path d="M180.91 146.91H499.09M180.91 141.91v10M499.09 141.91v10" stroke="#333" fill="none"/>
+<text x="340.0" y="140.9" text-anchor="middle">0.700 (maker 0.700) centres</text>
+<path d="M90.0 513.0899999999999H590.0M90.0 508.0899999999999v10M590.0 508.0899999999999v10" stroke="#333" fill="none"/>
+<text x="340.0" y="529.1" text-anchor="middle">1.100 (maker 1.100) over all</text>
+<path d="M614.0 170.91V489.09M609.0 170.91h10M609.0 489.09h10" stroke="#333" fill="none"/>
+<text x="629.0" y="330.0" text-anchor="middle" transform="rotate(-90 629.0 330.0)">0.700 (maker 0.700) over all</text>
+<rect x="680" y="67" width="22" height="14" fill="#d62728" fill-opacity=".38"/>
+<text x="710" y="78">our copper (board file)</text>
+<rect x="680" y="87" width="22" height="14" fill="none" stroke="#1f4fd6" stroke-width="1.3"/>
+<text x="710" y="98">maker&#x27;s land</text>
+<rect x="680" y="107" width="22" height="14" fill="none" stroke="#000"/>
+<text x="710" y="118">body 0.98 x 0.58</text>
+<rect x="680" y="127" width="22" height="14" fill="none" stroke="#0a7d28" stroke-width="2.5" rx="7"/>
+<text x="710" y="138">pin 1</text>
+<text x="680" y="166" font-weight="bold">Source: Nexperia PESD24VF1BL p8 fig 9</text>
+<text x="680" y="185">Pad 1: ours 0.400 x 0.700, theirs 0.400 x 0.700</text>
+<text x="680" y="204" font-weight="bold">largest edge difference 0.000; centres within 0.000 mm</text>
+<text x="680" y="223">Mask opening past the land: +0.050</text>
+<text x="680" y="242">Paste, share of the land: 65 % (pad 1 2)</text>
+<text x="680" y="261">Maker&#x27;s tolerance: body 0.95 to 1.02 x 0.55 to 0.62;</text>
+<text x="680" y="277">mask 0.5 x 0.8, paste 0.3 x 0.6</text>
+<text x="680" y="296" font-weight="bold">Result: fits</text>
+</svg>

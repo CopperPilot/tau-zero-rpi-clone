@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1130 640" font-family="DejaVu Sans, Arial, sans-serif" font-size="12">
+<rect width="1130" height="640" fill="#fff"/>
+<text x="16" y="26" font-size="17" font-weight="bold">MountingHole_2.7mm_M2.5</text>
+<text x="16" y="46" fill="#444">H1-4   4 on the board</text>
+<rect x="129.87" y="119.87" width="420.27" height="420.27" rx="210.13" fill="#fff" stroke="#d62728"/>
+<path d="M130.0 564.0H550.0M130.0 559.0v10M550.0 559.0v10" stroke="#333" fill="none"/>
+<text x="340.0" y="580.0" text-anchor="middle">2.698 over all</text>
+<path d="M574.0 120.0V540.0M569.0 120.0h10M569.0 540.0h10" stroke="#333" fill="none"/>
+<text x="589.0" y="330.0" text-anchor="middle" transform="rotate(-90 589.0 330.0)">2.698 over all</text>
+<rect x="680" y="67" width="22" height="14" fill="#d62728" fill-opacity=".38"/>
+<text x="710" y="78">our copper (board file)</text>
+<text x="680" y="106" font-weight="bold">Source: no part; the Raspberry Pi Zero drawing has</text>
+<text x="680" y="122" font-weight="bold">2.75 holes</text>
+<text x="680" y="141">Not compared</text>
+</svg>

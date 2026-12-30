@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1130 640" font-family="DejaVu Sans, Arial, sans-serif" font-size="12">
+<rect width="1130" height="640" fill="#fff"/>
+<text x="16" y="26" font-size="17" font-weight="bold">C_Murata_GRM033_KE14</text>
+<text x="16" y="46" fill="#444">C12 C42 C51 CC2 CC4-6 CC8 CD6-15 CH1 CP14 CP27 CS5 CS13 CS15-19 CU7 CW24 CW26   31 on the board</text>
+<rect x="161.43" y="240.71" width="357.14" height="178.57" fill="none" stroke="#000" stroke-width="1.2"/>
+<polygon points="90.0,434.17 268.57,434.17 268.57,225.83 90.0,225.83" fill="#d62728" fill-opacity=".38"/>
+<polygon points="411.43,434.17 590.0,434.17 590.0,225.83 411.43,225.83" fill="#d62728" fill-opacity=".38"/>
+<rect x="124.23" y="240.71" width="148.81" height="178.57" fill="none" stroke="#1f4fd6" stroke-width="1.3"/>
+<rect x="406.96" y="240.71" width="148.81" height="178.57" fill="none" stroke="#1f4fd6" stroke-width="1.3"/>
+<circle cx="179.29" cy="330.0" r="9" fill="none" stroke="#0a7d28" stroke-width="2.5"/>
+<text x="179.29" y="334.2" font-size="12" text-anchor="middle">1</text>
+<text x="500.71" y="334.2" font-size="12" text-anchor="middle">2</text>
+<path d="M179.29 201.83H500.71M179.29 196.83v10M500.71 196.83v10" stroke="#333" fill="none"/>
+<text x="340.0" y="195.8" text-anchor="middle">0.540 (maker 0.475) centres</text>
+<path d="M90.0 458.17H590.0M90.0 453.17v10M590.0 453.17v10" stroke="#333" fill="none"/>
+<text x="340.0" y="474.2" text-anchor="middle">0.840 (maker 0.725) over all</text>
+<path d="M614.0 225.83V434.17M609.0 225.83h10M609.0 434.17h10" stroke="#333" fill="none"/>
+<text x="629.0" y="330.0" text-anchor="middle" transform="rotate(-90 629.0 330.0)">0.350 (maker 0.300) over all</text>
+<rect x="680" y="67" width="22" height="14" fill="#d62728" fill-opacity=".38"/>
+<text x="710" y="78">our copper (board file)</text>
+<rect x="680" y="87" width="22" height="14" fill="none" stroke="#1f4fd6" stroke-width="1.3"/>
+<text x="710" y="98">maker&#x27;s land</text>
+<rect x="680" y="107" width="22" height="14" fill="none" stroke="#000"/>
+<text x="710" y="118">body 0.60 x 0.30</text>
+<rect x="680" y="127" width="22" height="14" fill="none" stroke="#0a7d28" stroke-width="2.5" rx="7"/>
+<text x="710" y="138">pin 1</text>
+<text x="680" y="166" font-weight="bold">Source: Murata reflow table, 0603M +/-0.03</text>
+<text x="680" y="185">Pad 1: ours 0.300 x 0.350, theirs 0.250 x 0.300</text>
+<text x="680" y="204">gap: ours 0.240, maker 0.20 to 0.25</text>
+<text x="680" y="223">length: ours 0.300, maker 0.20 to 0.30</text>
+<text x="680" y="242">width: ours 0.350, maker 0.25 to 0.35</text>
+<text x="680" y="261" font-weight="bold">gap, length and width in the maker&#x27;s range mm</text>
+<text x="680" y="280">Mask opening past the land: +0.000</text>
+<text x="680" y="299">Paste, share of the land: 100 % (pad 1 2)</text>
+<text x="680" y="318" font-weight="bold">Result: fits</text>
+</svg>

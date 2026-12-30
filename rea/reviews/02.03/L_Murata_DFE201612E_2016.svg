@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1130 640" font-family="DejaVu Sans, Arial, sans-serif" font-size="12">
+<rect width="1130" height="640" fill="#fff"/>
+<text x="16" y="26" font-size="17" font-weight="bold">L_Murata_DFE201612E_2016</text>
+<text x="16" y="46" fill="#444">L3   1 on the board</text>
+<rect x="131.67" y="163.33" width="416.67" height="333.33" fill="none" stroke="#000" stroke-width="1.2"/>
+<polygon points="90.0,517.5 256.67,517.5 256.67,142.5 90.0,142.5" fill="#d62728" fill-opacity=".38"/>
+<polygon points="423.33,517.5 590.0,517.5 590.0,142.5 423.33,142.5" fill="#d62728" fill-opacity=".38"/>
+<rect x="131.67" y="163.33" width="104.17" height="333.33" fill="none" stroke="#666" stroke-dasharray="3 2"/>
+<rect x="444.17" y="163.33" width="104.17" height="333.33" fill="none" stroke="#666" stroke-dasharray="3 2"/>
+<circle cx="173.33" cy="330.0" r="9" fill="none" stroke="#0a7d28" stroke-width="2.5"/>
+<text x="173.33" y="334.2" font-size="12" text-anchor="middle">1</text>
+<text x="506.67" y="334.2" font-size="12" text-anchor="middle">2</text>
+<path d="M173.33 118.5H506.67M173.33 113.5v10M506.67 113.5v10" stroke="#333" fill="none"/>
+<text x="340.0" y="112.5" text-anchor="middle">1.600 centres</text>
+<path d="M90.0 541.5H590.0M90.0 536.5v10M590.0 536.5v10" stroke="#333" fill="none"/>
+<text x="340.0" y="557.5" text-anchor="middle">2.400 over all</text>
+<path d="M614.0 142.5V517.5M609.0 142.5h10M609.0 517.5h10" stroke="#333" fill="none"/>
+<text x="629.0" y="330.0" text-anchor="middle" transform="rotate(-90 629.0 330.0)">1.800 over all</text>
+<rect x="680" y="67" width="22" height="14" fill="#d62728" fill-opacity=".38"/>
+<text x="710" y="78">our copper (board file)</text>
+<rect x="680" y="87" width="22" height="14" fill="none" stroke="#666" stroke-dasharray="3 2"/>
+<text x="710" y="98">terminal or ball of the part</text>
+<rect x="680" y="107" width="22" height="14" fill="none" stroke="#000"/>
+<text x="710" y="118">body 2.00 x 1.60</text>
+<rect x="680" y="127" width="22" height="14" fill="none" stroke="#0a7d28" stroke-width="2.5" rx="7"/>
+<text x="710" y="138">pin 1</text>
+<text x="680" y="166" font-weight="bold">Source: Murata DFE201612E p1 (outline only)</text>
+<text x="680" y="185">Pad 1: ours 0.800 x 1.800, terminal 0.500 x 1.600</text>
+<text x="680" y="204" font-weight="bold">land reaches +0.100 past the terminal at its nearest</text>
+<text x="680" y="220" font-weight="bold">edge mm</text>
+<text x="680" y="239">Mask opening past the land: +0.000</text>
+<text x="680" y="258">Paste, share of the land: 100 % (pad 1 2)</text>
+<text x="680" y="277">Maker&#x27;s tolerance: body +/-0.20, terminal 0.5 +/-0.3</text>
+<text x="680" y="296" font-weight="bold">Result: fits</text>
+</svg>

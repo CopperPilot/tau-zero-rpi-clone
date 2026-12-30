@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1130 640" font-family="DejaVu Sans, Arial, sans-serif" font-size="12">
+<rect width="1130" height="640" fill="#fff"/>
+<text x="16" y="26" font-size="17" font-weight="bold">C_0603_1608Metric_C96446</text>
+<text x="16" y="46" fill="#444">C5 C40 C44 CP1 CP6 CP9   6 on the board</text>
+<rect x="171.58" y="245.79" width="336.84" height="168.42" fill="none" stroke="#000" stroke-width="1.2"/>
+<polygon points="90.0,386.58 90.83,395.05 93.31,403.2 97.32,410.7 102.72,417.28 109.3,422.68 116.8,426.69 124.95,429.17 133.42,430.0 220.26,430.0 228.73,429.17 236.88,426.69 244.39,422.68 250.97,417.28 256.37,410.7 260.38,403.2 262.85,395.05 263.68,386.58 263.68,273.42 262.85,264.95 260.38,256.8 256.37,249.3 250.97,242.72 244.39,237.32 236.88,233.31 228.73,230.83 220.26,230.0 133.42,230.0 124.95,230.83 116.8,233.31 109.3,237.32 102.72,242.72 97.32,249.3 93.31,256.8 90.83,264.95 90.0,273.42" fill="#d62728" fill-opacity=".38"/>
+<polygon points="416.32,386.58 417.15,395.05 419.62,403.2 423.63,410.7 429.03,417.28 435.61,422.68 443.12,426.69 451.27,429.17 459.74,430.0 546.58,430.0 555.05,429.17 563.2,426.69 570.7,422.68 577.28,417.28 582.68,410.7 586.69,403.2 589.17,395.05 590.0,386.58 590.0,273.42 589.17,264.95 586.69,256.8 582.68,249.3 577.28,242.72 570.7,237.32 563.2,233.31 555.05,230.83 546.58,230.0 459.74,230.0 451.27,230.83 443.12,233.31 435.61,237.32 429.03,242.72 423.63,249.3 419.62,256.8 417.15,264.95 416.32,273.42" fill="#d62728" fill-opacity=".38"/>
+<rect x="97.89" y="224.74" width="166.32" height="210.53" fill="none" stroke="#1f4fd6" stroke-width="1.3"/>
+<rect x="415.79" y="224.74" width="166.32" height="210.53" fill="none" stroke="#1f4fd6" stroke-width="1.3"/>
+<circle cx="176.84" cy="330.0" r="9" fill="none" stroke="#0a7d28" stroke-width="2.5"/>
+<text x="176.84" y="334.2" font-size="12" text-anchor="middle">1</text>
+<text x="503.16" y="334.2" font-size="12" text-anchor="middle">2</text>
+<path d="M176.84 200.74H503.16M176.84 195.74v10M503.16 195.74v10" stroke="#333" fill="none"/>
+<text x="340.0" y="194.7" text-anchor="middle">1.550 (maker 1.510) centres</text>
+<path d="M90.0 459.26H590.0M90.0 454.26v10M590.0 454.26v10" stroke="#333" fill="none"/>
+<text x="340.0" y="475.3" text-anchor="middle">2.375 (maker 2.300) over all</text>
+<path d="M614.0 230.0V430.0M609.0 230.0h10M609.0 430.0h10" stroke="#333" fill="none"/>
+<text x="629.0" y="330.0" text-anchor="middle" transform="rotate(-90 629.0 330.0)">0.950 (maker 1.000) over all</text>
+<rect x="680" y="67" width="22" height="14" fill="#d62728" fill-opacity=".38"/>
+<text x="710" y="78">our copper (board file)</text>
+<rect x="680" y="87" width="22" height="14" fill="none" stroke="#1f4fd6" stroke-width="1.3"/>
+<text x="710" y="98">maker&#x27;s land</text>
+<rect x="680" y="107" width="22" height="14" fill="none" stroke="#000"/>
+<text x="710" y="118">body 1.60 x 0.80</text>
+<rect x="680" y="127" width="22" height="14" fill="none" stroke="#0a7d28" stroke-width="2.5" rx="7"/>
+<text x="710" y="138">pin 1</text>
+<text x="680" y="166" font-weight="bold">Source: Samsung p32, 1608M +/-0.20</text>
+<text x="680" y="185">Pad 1: ours 0.825 x 0.950, theirs 0.790 x 1.000</text>
+<text x="680" y="204">gap: ours 0.725, maker 0.67 to 0.77</text>
+<text x="680" y="223">length: ours 0.825, maker 0.74 to 0.84</text>
+<text x="680" y="242">width: ours 0.950, maker 0.95 to 1.05</text>
+<text x="680" y="261" font-weight="bold">gap, length and width in the maker&#x27;s range mm</text>
+<text x="680" y="280">Mask opening past the land: +0.000</text>
+<text x="680" y="299">Paste, share of the land: 100 % (pad 1 2)</text>
+<text x="680" y="318" font-weight="bold">Result: fits</text>
+</svg>

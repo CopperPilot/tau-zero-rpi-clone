@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1130 640" font-family="DejaVu Sans, Arial, sans-serif" font-size="12">
+<rect width="1130" height="640" fill="#fff"/>
+<text x="16" y="26" font-size="17" font-weight="bold">LED-SMD_L1.0-W0.5_FC-F1005UGK</text>
+<text x="16" y="46" fill="#444">D1-2   2 on the board</text>
+<rect x="112.73" y="216.36" width="454.55" height="227.27" fill="none" stroke="#000" stroke-width="1.2"/>
+<polygon points="92.27,216.36 251.36,216.36 251.36,443.64 92.27,443.64" fill="#d62728" fill-opacity=".38"/>
+<polygon points="428.64,216.36 587.73,216.36 587.73,443.64 428.64,443.64" fill="#d62728" fill-opacity=".38"/>
+<rect x="90.0" y="216.36" width="159.09" height="227.27" fill="none" stroke="#1f4fd6" stroke-width="1.3"/>
+<rect x="430.91" y="216.36" width="159.09" height="227.27" fill="none" stroke="#1f4fd6" stroke-width="1.3"/>
+<circle cx="171.82" cy="330.0" r="9" fill="none" stroke="#0a7d28" stroke-width="2.5"/>
+<text x="171.82" y="334.2" font-size="12" text-anchor="middle">1</text>
+<text x="508.18" y="334.2" font-size="12" text-anchor="middle">2</text>
+<path d="M171.82 192.36H508.18M171.82 187.36v10M508.18 187.36v10" stroke="#333" fill="none"/>
+<text x="340.0" y="186.4" text-anchor="middle">0.740 (maker 0.750) centres</text>
+<path d="M92.27 467.64H587.73M92.27 462.64v10M587.73 462.64v10" stroke="#333" fill="none"/>
+<text x="340.0" y="483.6" text-anchor="middle">1.090 (maker 1.100) over all</text>
+<path d="M614.0 216.36V443.64M609.0 216.36h10M609.0 443.64h10" stroke="#333" fill="none"/>
+<text x="629.0" y="330.0" text-anchor="middle" transform="rotate(-90 629.0 330.0)">0.500 (maker 0.500) over all</text>
+<rect x="680" y="67" width="22" height="14" fill="#d62728" fill-opacity=".38"/>
+<text x="710" y="78">our copper (board file)</text>
+<rect x="680" y="87" width="22" height="14" fill="none" stroke="#1f4fd6" stroke-width="1.3"/>
+<text x="710" y="98">maker&#x27;s land</text>
+<rect x="680" y="107" width="22" height="14" fill="none" stroke="#000"/>
+<text x="710" y="118">body 1.00 x 0.50</text>
+<rect x="680" y="127" width="22" height="14" fill="none" stroke="#0a7d28" stroke-width="2.5" rx="7"/>
+<text x="710" y="138">pin 1</text>
+<text x="680" y="166" font-weight="bold">Source: NationStar FC-F1005 p2</text>
+<text x="680" y="185">Pad 1: ours 0.350 x 0.500, theirs 0.350 x 0.500</text>
+<text x="680" y="204" font-weight="bold">largest edge difference 0.005; centres within 0.005 mm</text>
+<text x="680" y="223">Mask opening past the land: +0.000</text>
+<text x="680" y="242">Paste, share of the land: 100 % (pad 1 2)</text>
+<text x="680" y="261">Maker&#x27;s tolerance: +/-0.10</text>
+<text x="680" y="280">Note: Pin 1 is the cathode, as the maker numbers it</text>
+<text x="680" y="299" font-weight="bold">Result: fits</text>
+</svg>

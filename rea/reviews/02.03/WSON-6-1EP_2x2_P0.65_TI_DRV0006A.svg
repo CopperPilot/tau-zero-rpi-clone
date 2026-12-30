@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1130 640" font-family="DejaVu Sans, Arial, sans-serif" font-size="12">
+<rect width="1130" height="640" fill="#fff"/>
+<text x="16" y="26" font-size="17" font-weight="bold">WSON-6-1EP_2x2_P0.65_TI_DRV0006A</text>
+<text x="16" y="46" fill="#444">U10   1 on the board</text>
+<rect x="131.67" y="121.67" width="416.67" height="416.67" fill="none" stroke="#000" stroke-width="1.2"/>
+<polygon points="90.0,213.33 90.33,216.2 92.19,220.4 95.44,223.65 99.64,225.5 102.5,225.83 171.25,225.83 174.11,225.5 178.31,223.65 181.56,220.4 183.42,216.2 183.75,213.33 183.75,175.83 183.42,172.97 181.56,168.77 178.31,165.52 174.11,163.67 171.25,163.33 102.5,163.33 99.64,163.67 95.44,165.52 92.19,168.77 90.33,172.97 90.0,175.83" fill="#d62728" fill-opacity=".38"/>
+<polygon points="90.0,348.75 90.33,351.61 92.19,355.81 95.44,359.06 99.64,360.92 102.5,361.25 171.25,361.25 174.11,360.92 178.31,359.06 181.56,355.81 183.42,351.61 183.75,348.75 183.75,311.25 183.42,308.39 181.56,304.19 178.31,300.94 174.11,299.08 171.25,298.75 102.5,298.75 99.64,299.08 95.44,300.94 92.19,304.19 90.33,308.39 90.0,311.25" fill="#d62728" fill-opacity=".38"/>
+<polygon points="90.0,484.17 90.33,487.03 92.19,491.23 95.44,494.48 99.64,496.33 102.5,496.67 171.25,496.67 174.11,496.33 178.31,494.48 181.56,491.23 183.42,487.03 183.75,484.17 183.75,446.67 183.42,443.8 181.56,439.6 178.31,436.35 174.11,434.5 171.25,434.17 102.5,434.17 99.64,434.5 95.44,436.35 92.19,439.6 90.33,443.8 90.0,446.67" fill="#d62728" fill-opacity=".38"/>
+<polygon points="496.25,484.17 496.58,487.03 498.44,491.23 501.69,494.48 505.89,496.33 508.75,496.67 577.5,496.67 580.36,496.33 584.56,494.48 587.81,491.23 589.67,487.03 590.0,484.17 590.0,446.67 589.67,443.8 587.81,439.6 584.56,436.35 580.36,434.5 577.5,434.17 508.75,434.17 505.89,434.5 501.69,436.35 498.44,439.6 496.58,443.8 496.25,446.67" fill="#d62728" fill-opacity=".38"/>
+<polygon points="496.25,348.75 496.58,351.61 498.44,355.81 501.69,359.06 505.89,360.92 508.75,361.25 577.5,361.25 580.36,360.92 584.56,359.06 587.81,355.81 589.67,351.61 590.0,348.75 590.0,311.25 589.67,308.39 587.81,304.19 584.56,300.94 580.36,299.08 577.5,298.75 508.75,298.75 505.89,299.08 501.69,300.94 498.44,304.19 496.58,308.39 496.25,311.25" fill="#d62728" fill-opacity=".38"/>
+<polygon points="496.25,213.33 496.58,216.2 498.44,220.4 501.69,223.65 505.89,225.5 508.75,225.83 577.5,225.83 580.36,225.5 584.56,223.65 587.81,220.4 589.67,216.2 590.0,213.33 590.0,175.83 589.67,172.97 587.81,168.77 584.56,165.52 580.36,163.67 577.5,163.33 508.75,163.33 505.89,163.67 501.69,165.52 498.44,168.77 496.58,172.97 496.25,175.83" fill="#d62728" fill-opacity=".38"/>
+<polygon points="235.83,496.67 444.17,496.67 444.17,163.33 235.83,163.33" fill="#d62728" fill-opacity=".38"/>
+<rect x="90.0" y="163.33" width="93.75" height="62.5" fill="none" stroke="#1f4fd6" stroke-width="1.3"/>
+<rect x="90.0" y="298.75" width="93.75" height="62.5" fill="none" stroke="#1f4fd6" stroke-width="1.3"/>
+<rect x="90.0" y="434.17" width="93.75" height="62.5" fill="none" stroke="#1f4fd6" stroke-width="1.3"/>
+<rect x="496.25" y="434.17" width="93.75" height="62.5" fill="none" stroke="#1f4fd6" stroke-width="1.3"/>
+<rect x="496.25" y="298.75" width="93.75" height="62.5" fill="none" stroke="#1f4fd6" stroke-width="1.3"/>
+<rect x="496.25" y="163.33" width="93.75" height="62.5" fill="none" stroke="#1f4fd6" stroke-width="1.3"/>
+<rect x="235.83" y="163.33" width="208.33" height="333.33" fill="none" stroke="#1f4fd6" stroke-width="1.3"/>
+<circle cx="136.88" cy="194.58" r="9" fill="none" stroke="#0a7d28" stroke-width="2.5"/>
+<text x="136.88" y="198.78" font-size="12" text-anchor="middle">1</text>
+<text x="136.88" y="334.2" font-size="12" text-anchor="middle">2</text>
+<text x="136.88" y="469.62" font-size="12" text-anchor="middle">3</text>
+<text x="543.12" y="469.62" font-size="12" text-anchor="middle">4</text>
+<text x="543.12" y="334.2" font-size="12" text-anchor="middle">5</text>
+<text x="543.12" y="198.78" font-size="12" text-anchor="middle">6</text>
+<text x="340.0" y="334.2" font-size="12" text-anchor="middle">7</text>
+<path d="M136.88 97.67H543.12M136.88 92.67v10M543.12 92.67v10" stroke="#333" fill="none"/>
+<text x="340.0" y="91.7" text-anchor="middle">1.950 (maker 1.950) centres</text>
+<path d="M90.0 562.33H590.0M90.0 557.33v10M590.0 557.33v10" stroke="#333" fill="none"/>
+<text x="340.0" y="578.3" text-anchor="middle">2.400 (maker 2.400) over all</text>
+<path d="M66.0 194.58V465.42M61.0 194.58h10M61.0 465.42h10" stroke="#333" fill="none"/>
+<text x="60.0" y="330.0" text-anchor="middle" transform="rotate(-90 60.0 330.0)">1.300 (maker 1.300) centres</text>
+<path d="M614.0 163.33V496.67M609.0 163.33h10M609.0 496.67h10" stroke="#333" fill="none"/>
+<text x="629.0" y="330.0" text-anchor="middle" transform="rotate(-90 629.0 330.0)">1.600 (maker 1.600) over all</text>
+<rect x="680" y="67" width="22" height="14" fill="#d62728" fill-opacity=".38"/>
+<text x="710" y="78">our copper (board file)</text>
+<rect x="680" y="87" width="22" height="14" fill="none" stroke="#1f4fd6" stroke-width="1.3"/>
+<text x="710" y="98">maker&#x27;s land</text>
+<rect x="680" y="107" width="22" height="14" fill="none" stroke="#000"/>
+<text x="710" y="118">body 2.00 x 2.00</text>
+<rect x="680" y="127" width="22" height="14" fill="none" stroke="#0a7d28" stroke-width="2.5" rx="7"/>
+<text x="710" y="138">pin 1</text>
+<text x="680" y="166" font-weight="bold">Source: TLV767 p38 DRV0006A</text>
+<text x="680" y="185">Pad 1: ours 0.450 x 0.300, theirs 0.450 x 0.300</text>
+<text x="680" y="204" font-weight="bold">largest edge difference 0.000; centres within 0.000 mm</text>
+<text x="680" y="223">Mask opening past the land: +0.000</text>
+<text x="680" y="242">Paste, share of the land: 87 % (pad 7), 100 % (6 pads)</text>
+<text x="680" y="261">Maker&#x27;s tolerance: mask up to +0.07</text>
+<text x="680" y="280" font-weight="bold">Result: fits</text>
+</svg>
