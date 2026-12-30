@@ -1836,11 +1836,16 @@
   }
  },
  "process": {
-  "reference": "slot_ring_mm: JLCPCB multilayer 1 oz PTH annular ring 0.15 mm minimum, 0.20 mm recommended, https://jlcpcb.com/capabilities/Capabilities?type=1. bga_trace_gap_mm: project heuristic of the ten-layer board. drill_edge: no drill circle may cross the edge of an SMD land",
+  "reference": "slot_ring_mm: JLCPCB multilayer 1 oz PTH annular ring 0.15 mm minimum, 0.20 mm recommended, https://jlcpcb.com/capabilities/Capabilities?type=1. bga_trace_gap_mm: project heuristic of the ten-layer board. drill_edge: no drill circle may cross the edge of an SMD land. The other five: https://jlcpcb.com/capabilities/pcb-capabilities, read 30 and 31 Dec 2026, rows in rea/evidence/fabrication.md: hole_track_mm PTH to track, hole_inner_copper_mm inner layer PTH pad hole to copper, hole_hole_mm part hole to part hole, land_land_mm SMD lands of different nets, mask_track_mm mask opening to a neighbouring track",
   "values": {
    "slot_ring_mm": 0.15,
    "slot_ring_target_mm": 0.2,
    "bga_trace_gap_mm": 0.1,
+   "hole_track_mm": 0.28,
+   "hole_inner_copper_mm": 0.3,
+   "hole_hole_mm": 0.45,
+   "land_land_mm": 0.15,
+   "mask_track_mm": 0.09,
    "bgas": {
     "U1": 284,
     "UD1": 96
