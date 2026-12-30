@@ -702,6 +702,24 @@ For the board that carries CS7 and CS22 with 2.2 uF (`fab/serr`, h15). Without t
 - **Why C54 is not nearer:** CP5 and four signal vias are in the way (layout D).
 - **If the reviewer sees no support in this:** the layout swaps C54 with a smaller part, or the point stays open and red. The name is read by `answers.py` already; without a row in WAIVERS.md it answers nothing.
 
+## CS8 to its ball: DRAFT B33, 30 Dec 2026, not applied
+
+| # | Limit | Old | New | Source supporting the new value | Ours, `h15b` (unfinished, as on `h15a`) | Risk at bring-up |
+|---|---|---|---|---|---|---|
+| DRAFT B33 | CS8 (220 nF, DXLDO_OUT) to ball U1.D13, length of all its track, mm (`rf.CS8.track_mm`, today written in `tools/test_rf_6l.py`), **and its one via may lie beside the land** | under 0.51, via inside the land | `2.7` | Reference (Kononenko-K H616_DDR3), same ball, same value: C63, 3.83 mm of track, one via beside the land. H616 guide 1.3 (PDF p. 7): "external 220 nF", no distance | 2.60 mm, one via beside the land | Noise on the supply of the 24 MHz oscillator. The boot and the 24 MHz clock show it |
+
+| | Ours | Reference |
+|---|---|---|
+| Ball to the pad of the capacitor, straight | 1.88 mm | 2.74 mm |
+| Through the copper, all track of the net | 2.60 mm, 0.10 mm wide | 3.83 mm, 0.10 mm wide |
+| Vias between ball and capacitor | 1 (0.30 / 0.15 mm) | 1 (0.35 / 0.15 mm) |
+| GND pad to the next GND via, centre to centre | 0.05 mm, in the land | 1.03 mm |
+| Value | 220 nF | 220 nF |
+
+- **Where 0.51 mm comes from:** commit 0a5e9da of 23 Dec, "five short H616 escapes", for the layout of that time. It names no maker and no calculation. Row 5 of WAIVERS.md replaced the same number for CS9 and CS10.
+- **What stays:** 220 nF, one via, 0.10 mm to foreign tracks, the GND via in the land.
+- The test is not changed. It reads the name only after the review.
+
 ## Supply vias of four small capacitors: DRAFTS B28 to B31, 30 Dec 2026, not applied
 
 **Decided by the coordinator, 30 Dec, with the figures of `h14` (md5 43e7134c):** B28 (1.418 mm) and B29 (1.271 mm) accepted, to be entered with those of the release board, see [WAIVERS.md](../WAIVERS.md) 40 and 41. B30 (0.973 mm) is not accepted, `h15` is to cure it. B31 fell away: CC6 has a via at 0.45 mm.
