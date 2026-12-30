@@ -121,3 +121,15 @@ def test_the_rows_in_force_are_of_these_four_only():
     assert {name for name in limits.waived() if name.startswith("decoupling.")} <= set(ALL)
     for ref, uF in (("CS13", .1), ("CD11", .1), ("CC6", .1), ("CS19", 1.), ("CS18", .1)):
         assert cap_vias.limit_name("+3V3", uF, "+3V3") is None, ref       # the group limits of draft B11 do not reach them
+
+
+@pytest.mark.parametrize("gap, joined", [(0., True), (.06, False)])
+def test_the_way_is_measured_along_the_copper(gap, joined):
+    """1 mm on the back, a via, 0.8 and 0.6 mm at a right angle and a slanted 1.0 mm on the front: 3.4 mm. A gap of 0.06 mm in the track is no way."""
+    net, layers = "+1V8", ["F.Cu", "B.Cu"]
+    end = [routing.Pad(ref=r, num="1", net=net, x=x, y=y, w=.2, h=.2, rot=0., shape="rect", kind="smd", layers=[side]) for r, x, y, side in (("C1", 0., 0., "B.Cu"), ("U1", 2.4, 1.4, "F.Cu"))]
+    points = [("B.Cu", (0., 0.), (1. - gap - (.1 + .15 if gap else 0.), 0.)), ("F.Cu", (1., 0.), (1.8, 0.)), ("F.Cu", (1.8, 0.), (1.8, .6)), ("F.Cu", (1.8, .6), (2.4, 1.4))]
+    board = routing.Board(path=None, copper=layers, pads=end, tracks=[routing.Track(net, layer, .1 if not gap else .2, a, b) for layer, a, b in points], vias=[routing.Via(net, 1., 0., .3, .15)],
+                          zones=[], outline=None, rules={}, stack=None)
+    mm = cap_vias.way(board, [], *end, reach=3.)
+    assert mm == pytest.approx(3.4, abs=.12) if joined else mm == float("inf")

@@ -688,18 +688,18 @@ Scripts: `tools/rescope/ddr_eye.py`. The comparison of the two boards is not in 
 - **The same, 2.4 (PDF p. 16), for the memory:** as near as possible to the supply pins, best on the back under them; at least one supply via and one GND via for each capacitor. **No distance.**
 - **Samsung K4B4G1646E Rev 1.1:** says nothing about decoupling capacitors or their vias.
 
-**Two ways of measuring.** The first is the gate's. The second is the way the current takes: from the pad through tracks, vias and pours to the ball. [ball_way.py](common-rows/ball_way.py) measures it, `tools/rescope/cap_vias.py` the first. The reference is H616_DDR3 of Kononenko-K; it has four layers and names no power layer, so any pour counts there, which is the milder rule.
+**Two ways of measuring.** The first is the gate's. The second is the way the current takes: from the pad through tracks, vias and pours to the ball. `tools/rescope/cap_vias.py` measures both; [ball_way.py](common-rows/ball_way.py) prints the second for any board. It searches on a grid of 0.025 mm; half of that changes the three figures of ours by at most 0.005 mm. The reference is H616_DDR3 of Kononenko-K; it has four layers and names no power layer, so any pour counts there, which is the milder rule.
 
 | Capacitor | Pad to its via, gate, mm | The same on the reference | Pad to its ball, straight / through the copper, mm | The same ball on the reference, nearest capacitor up to 4.7 uF |
 |---|---|---|---|---|
-| **CS19**, 1 uF, +3V3_VCC_IO, U1.E18 | its via at 0.68 leads to the ball, but meets no pour. The next one that does is 4.65 away | 3.3 V, 100 nF: 1.47 (C61), 1.82 (C62) | **0.43 / 1.44** | **8.06 / no way within 6** |
-| **CS13**, 100 nF, +1V8, U1.D12 | **1.27** | 1.8 V: 0.89 (C53, 2.2 uF); no via with a pour within 6 mm for C14 (1 uF) and C58 (100 nF) | **1.46 / 1.68** | **4.66 / 6.36** (C53) |
-| **CD11**, 100 nF, +1V35, UD1.N9 | **0.97** | at the memory, 1 uF: 0.70 to 2.48, five of seven over 1.0 | **0.44 / 2.09** | **6.38 / 10.6** (C12, which serves the SoC) |
+| **CS19**, 1 uF, +3V3_VCC_IO, U1.E18 | its via at 0.68 leads to the ball, but meets no pour. The next one that does is 4.65 away | 3.3 V, 100 nF: 1.47 (C61), 1.82 (C62) | **0.43 / 1.42** | **8.06 / no way within 6** |
+| **CS13**, 100 nF, +1V8, U1.D12 | **1.27** | 1.8 V: 0.89 (C53, 2.2 uF); no via with a pour within 6 mm for C14 (1 uF) and C58 (100 nF) | **1.46 / 1.63** | **4.66 / 6.23** (C53) |
+| **CD11**, 100 nF, +1V35, UD1.N9 | **0.97** | at the memory, 1 uF: 0.70 to 2.48, five of seven over 1.0 | **0.44 / 1.92** | **6.38 / 10.1** (C12, which serves the SoC) |
 | **CC6**, 100 nF, +3V3, pin 1 of the header | **1.05** | 3.3 V, 100 nF: 1.47, 1.82, both at the SoC. It has none at a header | no ball | none |
 
 | # | Limit | Old | New | Source supporting the new value | Ours, unfinished `h14` | Risk at bring-up |
 |---|---|---|---|---|---|---|
-| DRAFT B28 | CS19, **another parameter in place of a via to a pour:** CS19.1 to the ball's own via at most 0.7 mm, **and** to ball U1.E18 through the copper, mm | via to a pour within 0.7 | `1.5` | Guide 1.4.1: at the pin; 2.4: a via of its own. Reference: nothing within 8 mm of this ball | 0.68 to the via, 1.44 to the ball | CS19 does not help the other balls of the rail. They have CS16 to CS18 and CS14 |
+| DRAFT B28 | CS19, **another parameter in place of a via to a pour:** CS19.1 to the ball's own via at most 0.7 mm, **and** to ball U1.E18 through the copper, mm | via to a pour within 0.7 | `1.5` | Guide 1.4.1: at the pin; 2.4: a via of its own. Reference: nothing within 8 mm of this ball | 0.68 to the via, 1.42 to the ball | CS19 does not help the other balls of the rail. They have CS16 to CS18 and CS14 |
 | DRAFT B29 | CS13, supply pad to its via, mm | 0.7 | `1.3` | Guide 1.4.1: at the pin of VCC-PLL. Reference: C58, 100 nF on the same 1.8 V, has no via to a pour within 6 mm; at this ball its nearest capacitor is 4.7 mm away. **Its only 1.8 V capacitor that this measure finds has 0.89** | 1.27 | More ripple on the PLL supply above some 10 MHz |
 | DRAFT B30 | CD11, supply pad to its via, mm | 0.7 | `1.0` | Guide 2.4 names no distance. Reference: up to 2.48 at the memory, with this supply | 0.97 | Less effective above some 100 MHz. Memory test with 0 errors, cold and warm |
 | DRAFT B31 | CC6, supply pad to its via, mm | 0.7 | `1.1` | **Weak.** No maker says anything about it, and the reference has only capacitors at the SoC to compare | 1.05 | Small: CC1, 10 uF, stands 0.83 mm beside it with its via at 0.23 |
@@ -712,8 +712,17 @@ Scripts: `tools/rescope/ddr_eye.py`. The comparison of the two boards is not in 
 **Before one of them is applied (reviewer, 30 Dec):**
 1. D says for each capacitor what blocks a via within 0.7 mm on `h14`. If one fits, the row falls away.
 2. The figures are read on the released `h14`.
-3. The reader and its tests come first, with planted faults, for exactly one capacitor per row. `cap_vias.py` and `answers.py` answer none of these findings today. All other capacitors keep 0.7 mm.
+3. The reader and its tests come first, with planted faults, for exactly one capacitor per row. **Written on 30 Dec, for review:** `OWN` in `tools/rescope/cap_vias.py`, read by `answers.py`, tests in `tools/test_cap_rows_6l.py`. Without a row in WAIVERS.md it answers nothing. All other capacitors keep 0.7 mm.
 4. The reviewer sees that commit, the coordinator accepts.
+
+The names a row in WAIVERS.md needs, and what else has to be true on the board. If any of it is missing, the finding stays red:
+
+| Draft | Name | Also needed |
+|---|---|---|
+| B28 | `decoupling.CS19.ball_way_mm` | CS19 at least 1 uF, a via of its net within 0.7 mm that its own copper leads to, U1.E18 on the same net and within 3 mm |
+| B29 | `decoupling.CS13.supply_via_mm` | CS13 at least 100 nF, U1.D12 on the same net and within 3 mm |
+| B30 | `decoupling.CD11.supply_via_mm` | CD11 at least 100 nF, UD1.N9 on the same net and within 3 mm |
+| B31 | `decoupling.CC6.supply_via_mm` | CC6 at least 100 nF, DP40.1 on the same net and within 3 mm |
 
 **Supply figures with the capacitors as they lie** (`tools/rescope/pdn.py`, capacitors at their worst, the whole maximum of the rail as one step in 100 ns, regulator loop assumed at 300 kHz). CD11 and CC6 lie as on `h13`; their rails were calculated there, because the unfinished `h14` has unfilled zones on them.
 
