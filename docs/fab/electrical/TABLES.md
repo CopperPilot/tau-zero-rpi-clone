@@ -260,6 +260,7 @@ A capacitor near several input pins of one chip must cover the sum of the pins: 
 - **`h9` and `h10` fail:** R9 6.44, N9 6.20, K8 5.88, G7 5.11, H9 4.92 mm. The lower half of columns 7 to 9 has no capacitor. U1 passes, its worst ball L13 has 3.21 mm.
 - **What this does not say:** the reference board (Kononenko-K H616_DDR3) boots with R9 at 7.44 mm and eight balls over 4 mm. So it is a weakness against the maker's advice, not proof that the board fails.
 - **10 uF at the SoC** (G p9) is asked by `bulk_place.py` now: `h9` and `h10` have none there.
+- **Small capacitors at the SoC** (since 30 Dec): the sum let one 47 uF part stand for everything. `bulk_place.py` now counts the 2.2 uF parts that G p9 draws "close to SOC" as well, 3 on VDD_CPU and 2 on VDD_SYS. A larger part counts too. G gives no distance: 2.55 mm through the copper is the farthest such part of the reference board on VDD_SYS (it has 7 there, 4 on VDD_CPU). **`h15a` fails:** VDD_CPU 2 of 3 (CS4, CP8 10 uF; CS5 is 100 nF), VDD_SYS 0 of 2 (CS7 is 1 uF).
 
 **Which losses count for "effective".** Two models are in use, and they answer two questions:
 
