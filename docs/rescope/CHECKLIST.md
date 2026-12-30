@@ -179,7 +179,7 @@ Run the commands from the repository root with the Python of rea-hardware and `P
 - [ ] R8.08 JLCDFM on the release board: nothing outside JLC's published 6-layer capability, every remaining finding explained
   - Proof: JLCDFM report with one explanation per finding | Who: agent with the approved JLC login | Today: **waiting for the layout** ("tht to smd" at DP40 is explained in [COMMON_ROWS.md](../fab/COMMON_ROWS.md), the finding stays)
 - [ ] R8.09 Rotation and polarity checked in JLC's assembly preview, screenshots saved
-  - Proof: screenshots of the assembly preview in `docs/fab/` | Who: agent with the approved JLC login | Today: **waiting for the layout** (watch HDMI1, J1, D17, CP26, D1 and D2)
+  - Proof: screenshots of the assembly preview in `docs/fab/` | Who: agent with the approved JLC login | Today: **waiting for the layout** (watch HDMI1, J1, D17, CP26, D1 and D2. TF1 as C49260564 has no body in the preview: its row stays open, [inferred only](../fab/jlc-orientation.md#tf1-with-c49260564-inferred-not-shown-by-jlcpcb), until the picture of R9.01)
 - [ ] R8.10 5-board PCB + assembly quote saved in the repo (no cart, no order)
   - Proof: saved quote page in `docs/fab/` | Who: agent with the approved JLC login | Today: **waiting for the layout** (a trial for bare boards only is in [jlc-check](../fab/jlc-check-2026-12-28/README.md))
 - [ ] R8.11 fab/ and README describe this board; gerbers, drill, BOM, CPL regenerate identically
@@ -199,7 +199,7 @@ Run the commands from the repository root with the Python of rea-hardware and `P
 
 ## R9 Order and bring-up (carry 09.x)
 - [ ] R9.01 (H) Prototype authorization and order
-  - Proof: written decision | Who: owner | Today: **waiting for the layout** (after R1 to R8)
+  - Proof: written decision | Who: owner | Today: **waiting for the layout** (after R1 to R8. Part of the order: "Confirm Parts Placement: Yes", the layer files L1 to L6 chosen by hand, and the owner checks JLCPCB's placement picture, above all TF1, before it confirms by itself after 72 hours: [README](../../README.md#for-the-order-four-routed-edges-10-mm-jlc06101h-1080b-enig), steps 3 and 5)
 - [ ] R9.02 (H) Bring-up: rails, FEL, DRAM training, boot, HDMI, USB, Wi-Fi, stress test
   - Proof: `firmware/BRINGUP.md`, results written down | Who: owner | Today: **waiting for the layout** (needs boards)
 
