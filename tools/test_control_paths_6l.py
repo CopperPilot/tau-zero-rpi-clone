@@ -1,4 +1,5 @@
 """Refill and pad-specific routing checks for the resistor moves."""
+import json
 from pathlib import Path
 import re
 import shutil
@@ -252,15 +253,18 @@ def test_capacitors_of_this_board():
     assert all(row["passed"] for row in rows.values()), rows
 
 
-def test_moved_resistors_keep_clear_of_plated_lands():
-    refs = set("RC1 RC3 R4 R6 RS7 RP5 RP7 R23 RD5 RH13 R42 R38 R19".split())
+def test_parts_beside_plated_lands_are_in_the_record():
+    """2.03 mm is the step of JLCDFM's screen, no published limit: each part under it is named with joint, process and distance."""
+    from rescope import tht_smd
+
     check, = run_gates(ROOT, only=["board.tht_smd"], offline=True)["results"]
     assert check["status"] in {"PASS", "WARN"}
     m = check["metrics"]["tht_smd"]
     assert m["min_mm"] >= 2.03 and m["review_mm"] >= 3.05
-    close = [r for r in m["rows"] if r["band"] == "below_min"
-             and r["smd"].split(".")[0] in refs]
-    assert not close, close
+    found = tht_smd.measured(m["rows"])
+    assert found == tht_smd.read(tht_smd.BOARD)[0]
+    bad, _ = tht_smd.compare(found, json.loads(tht_smd.RECORD.read_text()), m["min_mm"])
+    assert not bad, bad
 
 
 def test_no_pair_joins_two_nets_and_a_pin_swap_is_an_error(monkeypatch):

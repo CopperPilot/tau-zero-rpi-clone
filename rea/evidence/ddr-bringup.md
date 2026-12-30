@@ -2,7 +2,7 @@
 
 **DRAFT, NOT SIGNED.** Author: a85. Lines marked **h13** are filled on the final commit. Everything here is read from files or calculated. Nothing has run on hardware.
 
-Sources: D = Samsung K4B4G1646E Rev 1.1. H = H616 datasheet V1.0. W = Winbond W634GU6MB A01, section 8.2.1, which prints the JESD79-3 start sequence. Firmware = `fab/ca-dri` 505590d.
+Sources: D = Samsung K4B4G1646E Rev 1.1. H = H616 datasheet V1.0. W = Winbond W634GU6MB A01, section 8.2.1, which prints the JESD79-3 start sequence. Firmware = `firmware/` with `CA_DRI` 0x0e0e, first built from 505590d.
 
 ## Memory map, settled
 
@@ -36,7 +36,7 @@ One rank, one x16 part, UD1 K4B4G1646E: 4 Gbit = 512 MiB. Read from the pads of 
 
 What the drive codes mean in Ohm is inferred, not published. Allwinner documents none of the registers above; the meaning of INIT0 is that of a similar controller of another maker.
 
-- Image record (two clean builds, equal checksums, SPL read back): ____________ (waits for the builds of 505590d, not for h13)
+- Image record (two clean builds, equal checksums, SPL read back): `firmware/logs/BUILD-RECORD.md`
 
 ## Start sequence
 

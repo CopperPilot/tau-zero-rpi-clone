@@ -1,0 +1,110 @@
+# Risk register: accepted limits, owner decisions, open points
+
+**DRAFT, NOT SIGNED.** Author: the author of the electrical tables. Lines marked **h13** are filled on the final commit; that is now the board h14.
+
+State of 30 Dec 2026, branch `fab/evidence` 71a6249. Details: [WAIVERS.md](../../docs/WAIVERS.md) for the accepted limits, [BRIEF.md](../../docs/BRIEF.md) for the words of the owner, `docs/rescope/FINDINGS.md` for every finding of a release run. "11.x" is a step of [BRINGUP.md](../../firmware/BRINGUP.md).
+
+## The risks that can cost a board or the promise of a function
+
+| Risk | State | Seen first in |
+|---|---|---|
+| U2 comes up with a voltage or an order that harms U1 or the memory | Accepted by the owner, 28 Dec | 11.2, before anything else, one board only |
+| Voltage spikes over 6 V at U8 | Waivers 19, 20. On h12 only 0.06 V are left at worst, and the simple model does not prove even that | 11.1, before U8 is loaded |
+| Memory errors: the drive of U1 is not published | Open. Follows the normal rules before the order | Section 5, 11.14 |
+| A display feeds AVCC while the board is off | Moved to R9, 30 Dec | 11.19 |
+| U1 leaves reset before its memory supply has its final value | Open, question to the owner | 11.26 |
+| U1 or the memory gets too hot at full load | Accepted: it slows down, a heatsink is advised | 11.7 |
+| Overload or a short at J1 or the header resets the board; the SD card can lose data | Accepted, 28 Dec | 11.11 |
+| Weak Wi-Fi: antenna match, noise of HDMI and U2 | Match moved to R9; noise open | 11.9, 11.27 |
+| Header and radio module touch | Open, question to the owner | 11.28, before power |
+
+## Accepted limits: all 25 rows of WAIVERS.md
+
+Row 7 was withdrawn. "None" means that WAIVERS.md expects none.
+
+| Row | Limit now | Risk at bring-up | Check |
+|---|---|---|---|
+| 1 | DDR command spread 10.0 mm, 44 ps to the clock stay | These lines are not trained | 11.14 |
+| 2 | DDR tracks may run over +1V35 instead of GND | More noise when many lines switch | 11.14 |
+| 3 | Radio sleep clock: 30 pF, duty and swing, no length limit | Noise on a long track moves an edge | 11.21 |
+| 4 | DQ7 to its strobe 22 ps | None | 11.14 |
+| 5 | Audio reference tracks 7.62 mm, at least 0.25 mm wide | Audio noise; no audio output is wired | none |
+| 6 | Vias of the ID bus 0.30/0.15 mm | None | none |
+| 8 | No spread limit for the SD lines, 120 ps to the clock | None by itself. Start at 25 MHz | section 4 |
+| 9 | At most 2 vias on a USB line | None | 11.22 |
+| 10 | +5V may fall to 4.634 V with 2.9 W of accessories | **No hardware enforces the budget.** Above it the board resets | 11.11 |
+| 11 | Feedback track of U8 1.65 mm | Pick-up of switching noise | 11.1 |
+| 12 | 3.4 V on DDC and HPD at U1 | No HDMI detection, or damaged pins | 11.25 |
+| 13, 14, 15, 22, 23, 24 | Tracks at the current limit pins of U4, U5, U9 1.40 mm | None | 11.11 |
+| 16, 17, 18 | Ground tracks of U4, U9 1.55 mm, of U5 1.95 mm | A little more inductance | section 8, 11.11 |
+| 19, 20 | Capacitors of U8 2.00 mm away | **Spikes that can damage U8** | 11.1 |
+| 21 | 3.40 V on CEC at U1 | Damaged CEC pin, or no remote control. The picture does not need it | 11.25 |
+| 25 | 5.204 V on ED12, rated for 5.0 V | More leakage, not published. **Outside the rating** | none |
+| 26 | Pin 5 of ED11 stays open | Clamps higher, by an estimate one diode drop | none |
+
+## Decisions of the owner
+
+| Day | Decision | What it can cost |
+|---|---|---|
+| 28 Dec | Eight part distances (rows 13 to 20) | See rows 19, 20 |
+| 28 Dec | No Pi Zero case fit; own pin order on J1; no supply through the header | A wrong cable or an Orange Pi adapter puts 5 V on the wrong pin. Marked on the board and in README |
+| 28 Dec | Slowing down when hot is fine | Less speed; a shutdown in warm air |
+| 28 Dec | Ten rows are measured on the first board | One board, for the voltages of U2. Crystal 3 ppm short, channel 13 perhaps off |
+| 29 Dec | Dip of the USB supply by at most 2.8 V for 30 us behind an adapter | HDMI picture drops out, a device restarts |
+| 29 Dec | No two USB devices of 0.5 A on J1; no overload report to Linux | Devices drop out, Linux gives no reason |
+| 29 Dec | VCC_IO with VCC_PLL, efficiency, restart after undervoltage: first board | One board |
+| 29 Dec | Automatic start: first board | A touch of TP13 at each plug-in |
+| 30 Dec | DDR3L start and AVCC off: first board | One board |
+| 30 Dec | 1.0 mm board, with three conditions | Bends more easily. README says how to hold it |
+
+## Open points
+
+**Questions to the owner**, being prepared, not yet asked:
+
+| Point | Risk | Step |
+|---|---|---|
+| Rise of +3V3 at the radio | Radio does not start reliably | 11.20 |
+| Jitter of the 32 kHz clock | Bluetooth sleep fails | 11.21 |
+| USB at 480 Mbit/s: 136 to 138 mV against 150 mV recommended | Errors with long cables | 11.22 |
+| HDMI: the driver of U1 is not published | 1080p60 not promised | 11.25 |
+| Load step on AVCC: 0.074 A held, 0.1 A in the guide for all 1.8 V pins together | Noise on the PLL supply | 11.23 |
+| Copper and parts near the radio module, no published keep-out | Short range | 11.27 |
+| Reset against the memory supply | U1 does not start, or ages | 11.26 |
+| Header to radio module, 0.14 mm as drawn. Leaning towards the module about 0.01 mm at nominal sizes, contact in the worst case | Header has to be eased | 11.28 |
+
+**Before the order, by the normal rules, no question:** memory timing and the DDR draft rows B1 to B8, B19, B20 and V1 to V4; SD clock (B22); SDIO clock over the supplies (B23); CW29 at the edge (B21); USB3 ground (B15). None is accepted.
+
+**Refused, so the limit stays:** B9, B10, B12, B13, B14, B17b, B17c, B25, B26.
+
+**Open, one question to the owner, sent 30 Dec:** the steps oscillator and radio-restart. For radio-restart the choices are: accept it, give up one function, or have the Linux driver changed. Both stay red until he answers.
+
+**Open, for the owner's list:** the input of U6 can fall faster than 10 V/us when a live cable with less than about 0.09 ohm in its loop is plugged in. Calculated; not provable, no part on an existing land cures it. README tells the user to plug in first and then switch on. Bench step 11.30.
+
+**Stay red as well:** the 12 steps moved to R9 ([power-sequence.md](power-sequence.md)). A move to R9 turns no gate green.
+
+**Stated engineering choice of the coordinator, 30 Dec, no rule limit exists:** the ball lands of UD1 stay at 0.350 mm. That is 30 % under the 0.50 mm ball; IPC-7352's least is 25 %, 0.375 mm (second hand). Samsung gives no land. The nearest board that works has 0.356 mm, so it does not cover ours. Risk: weaker joints under the memory, seen as memory errors, 11.14 (`rea/reviews/02.03/findings.md`).
+
+**Known disagreements in the specification (01.03)**
+
+| Subject | Holds | Still found in old text |
+|---|---|---|
+| Copper | Six layers, JLC06101H-1080B, 1.0 mm | Ten layers in `docs/compact-radio/` and in the package in `fab/`. **Do not order from that package**, it is made again on the final commit |
+| Chip | H616. H618 boards support, they prove nothing | - |
+| Memory | 512 MB DDR3L, one chip | - |
+| Radio | AP6212, Wi-Fi 2.4 GHz only, and Bluetooth | CYW43438 on page 2 of the schematic, being corrected |
+| J1 | Own pin order | "Orange Pi" only as a warning |
+
+## To fill in
+
+- **h13** Commit, MD5 and SHA-256 of the board: ____________
+- **h13** Measured value of each row of WAIVERS.md on this board, inside or not: ____________
+- **h13** Extra spike at U8, input and output, and the room left (rows 19, 20): ____________
+- **h13** Draft rows accepted since, by whom, with the measured value: ____________
+- **h13** Answers of the owner to the open questions, with the day: ____________
+- **h13** Every finding left in the release run that no row above covers: ____________
+
+## What this does not show
+
+- How likely a risk is. No board of this design exists.
+- Supply, price and assembly risks: `sourcing.md`, `assembly.md`, `fabrication.md`.
+- That the list is complete. It holds what the checks and the readings of the data sheets found.

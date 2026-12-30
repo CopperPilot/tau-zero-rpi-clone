@@ -1,8 +1,8 @@
 # Open findings of the release runs, 30 Dec 2026
 
-Kept current for h12b and h13. h13 is the board to be ordered; it has not been measured yet.
+Kept current for h12b and h13. h13 is not released yet and has not been measured; h14 follows it and is planned as the board to be ordered.
 
-Run: `relh9` (v420, commit d08624f): FAIL, 18 of 103 rows, 57 tests failed. "h12b" is the run on D's board h12b (md5 1b384b66), still going; its values are measured, not expected.
+Run: `relh9` (v420, commit d08624f): FAIL, 18 of 103 rows, 57 tests failed. "h12b" is the run `relh12` on D's board h12b (md5 1b384b66, v420, commit c7541c3, before the merges of 30 Dec), finished: FAIL, 22 tests failed and 1579 passed. Its values are measured, not expected.
 Reference: Kononenko-K H616_DDR3, boots by its author's report, 4 layers, 0.55 mm thick. It shows that a value can work, not how much margin it leaves. "B" rows are drafts in COMMON_ROWS.md; none is accepted.
 
 ## 1. Copper
@@ -38,15 +38,17 @@ Reference: Kononenko-K H616_DDR3, boots by its author's report, 4 layers, 0.55 m
 | 27 | WL_SDIO_CLK over supply planes instead of GND | 12.5 / 12.5 mm | 0.5 mm | **draft row B23, calculation only. Not applied, stays red. Another route is being tried on a copy, else a question for the owner.** No path over GND in h13. Overshoot 0.04 to 0.81 V of 0.5 allowed, by the driver assumed: not provable. Hold is not provable either. Two published guides allow a supply plane with capacitors at the ends; VDD_CPU has none nearer than 8.9 mm. First board: BRINGUP 11.16 |
 | 28 | Bodies of DP40 and UW1 | 0.14 / 0.14 mm | 0.2 mm, the pipeline's own allowance without a publisher | **question for the owner (B24, figures in COMMON_ROWS.md).** Shorter lands on UW1 (B25) are refused. UW1 cannot move, so h13 and h14 keep 0.14 mm. Worst corner by the drawings -0.035 mm, with the header held away +0.02 to +0.06. JLCPCB's article asks 0.3 mm and it stocks no narrower header |
 | 29 | CS11 land to a foreign track | 0.0894 / 0.0965 mm | 0.10 mm | **goes to D for h13** |
-| 30 | SD clock, layer changes | 3 / 3 | 2, our own figure of 24 Dec | **draft row B22** (3), for the number of vias of the clock only, not for the 4 of D0 and CMD. The coordinator applies it with the figure of the release board. Calculated: the three vias add at most 0.08 V of peak and 77 ps. **Open beside it, not provable:** peak voltage (up to 1.54 V over VDD of 0.3 allowed, by the driver assumed), hold, set-up of D0 (5.93 of 6 ns in one corner; 6.28 without vias). First board: scope at TF1.5 |
+| 30 | SD clock, layer changes | 3 / 3 | 2, our own figure of 24 Dec | **draft row B22** (3), for the number of vias of the clock only, not for the 4 of D0 and CMD. The coordinator applies it with the figure of the release board. Calculated: the three vias add at most 0.08 V of peak and 77 ps. **Open beside it, not provable:** peak voltage (up to 1.54 V over VDD of 0.3 allowed, by the driver assumed; 0.58 V with RS4 = 33 ohm, decided for h14), hold, set-up of D0 (5.93 of 6 ns in one corner; 6.28 without vias). First board: scope at TF1.5 |
 | 31 | SD_D3, contact to clamp ED9 | 2 layer changes / passes | 1 | **cured in h12** |
 | 32 | I2C2 (ID bus) | 0.10 mm wide and on In3 / 0.13 mm, still on In3 | 0.13 mm; F.Cu, In2, B.Cu | **goes to D for h13** (layer; the width is cured) |
 | 33 | Via lands of one net too close (2 tests) | 11 pairs / 1 pair, +5V at (131.77, 100.13) and (131.77, 100.50), 0.07 mm | 0.10 mm | **goes to D for h13** |
 | 34 | USB3 over a slot in In3 | 0.337 / 0.337 mm | 0.1 mm | **draft row B15** (0.35), source: USB 2.0 7.1.6.2, 70 to 110 ohm at 400 ps; the 0.35 is our calculation from it. Inside: **yes** |
-| 35 | R6, R4 beside DP40 | R6 0.28 mm from a pin land (h9) / still under | 2.03 mm | **goes to D for h13.** The 2.03 mm is JLCPCB's automatic screen. DP40 is billed as manual assembly, but that is a price, not support for a row |
-| 36 | RP7 beside TYPEC2 | under 2.03 mm / passes | 2.03 mm | **cured in h12** |
+| 35 | R6, R4 beside DP40 | R6 0.28 mm (h9) / R6 0.38, R4 0.68 mm | 2.03 mm | **explained, not ordered from D** (coordinator, 30 Dec). The 2.03 mm is JLCDFM's display, no limit of JLCPCB; no hard figure was found. Explanation in COMMON_ROWS.md, "tht to smd". Since 30 Dec each part under 2.03 mm stands in `rea/tht-smd-6l.json`; a new or nearer one fails |
+| 36 | RP7 beside TYPEC2 | under 2.03 mm / 0.79 mm | 2.03 mm | **explained,** as 35. "Cured in h12" was wrong here |
 
 New on h12b, not on h9, all with D for h13: U2.4 taps +1V35 at the inductor and at two places; +1V8 to CS13 0.138 mm wide (0.25); CP15 9.1 mm from its ball; vias of CD11 0.97, CC6 1.05 and CP7 0.72 mm (0.7); CW29 "0.3 mm" from the board edge (that is its courtyard; body 0.635, land 0.40 mm; limit 1.0 mm, our own rule; draft row B21 is not supported, by the reviewer. D is asked whether it can move inwards); slivers at ANT_FEED; DDR_VREF 0.351 mm from ED16 (0.40).
+
+**Package of the h12b run:** the export, BOM, CPL, zip and mask webs pass. Three rows fail: the dots at pin 1 of D1 and D2 are cut by 0.03 and 0.3 % because they stood under 0.20 mm from their own pad (cured in the script that places the dots, tried on h12b: 22 of 22 marks whole); there is no record of JLCPCB's preview; and fab/ in the commit still holds the old export.
 
 ## 2. Tools and tests
 
