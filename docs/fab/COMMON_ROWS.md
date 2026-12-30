@@ -302,7 +302,7 @@ No check holds the width, so nothing fails without this row. It records why we a
 
 ## Layer changes of the SD card clock: DRAFT B22, 30 Dec 2026, not applied
 
-**The reviewer, 30 Dec: enough support, under two conditions.** `h13` meets the rest of NVIDIA's table 11-3 too (length at most 150 mm, skew at most 15.9 mm, spacing 3 or 4 times the dielectric height), and this row says so with measured figures: **still to be done.** And the coordinator accepts a guide for another SoC as a source: BRIEF names a data sheet, a standard or an H616 board.
+**The reviewer, 30 Dec: enough support, under two conditions.** `h13` meets the rest of NVIDIA's table 11-3 too (length at most 150 mm, skew at most 15.9 mm, spacing 3 or 4 times the dielectric height), and this row says so with measured figures: **still to be done.** And the source has to be one that BRIEF names: a data sheet, an interface standard or a measured H616 board. **The coordinator, 30 Dec:** the guide of another SoC is not clearly one of them. The row is accepted if the SD Physical Layer limits at 50 MHz are met with the delay and reflection of three vias. Then the standard is the source and NVIDIA the comparison. That calculation is asked from a85.
 
 **Where the 2 comes from: it is ours.** Commit 59f7ac5 of 24 Dec wrote it into `tools/test_sd_protection_6l.py` as one of the "Project regression limits only", for the layout of that day. No standard and no page of Allwinner is behind it. The H616 Hardware Design Guide V1.0 has a chapter for the card, 2.9 (its page 17, PDF page 18): 50 ohm, spacing of 2 widths, D0 to D3 within 500 mil of CLK, at most 300 mil from the SoC to the series resistor, an unbroken reference plane. It names no number of vias there. It does for USB, in 2.6 on the same page: at most 2.
 
@@ -329,7 +329,7 @@ Layer changes from the SoC to the socket:
 
 ## WL_SDIO_CLK over supply planes: DRAFT B23, 30 Dec 2026, not applied
 
-**The reviewer, 30 Dec: do not apply, the finding stays red.** The calculated values are not inside the limits, and the guides ask for capacitors at the changes of the plane that VDD_CPU does not have.
+**Not applied, the finding stays red (reviewer and coordinator, 30 Dec).** Another route under UW1 is being tried on a copy. If that fails, it is a question for the owner. The calculated values are not inside the limits, and the guides ask for capacitors at the changes of the plane that VDD_CPU does not have.
 
 **Calculation only. Overshoot and hold are not provable:** two of the calculated cases are over the overshoot limit, and the H616 sheet gives neither a lowest driver resistance nor a minimum output delay. `h13` keeps the line over the supplies, there is no other path.
 
@@ -379,30 +379,37 @@ The change of planes itself costs 0.07 ns. All figures are for R33 = 33 ohm and 
 2. `drive-strength` of `mmc1_pins`, 30 in `sun50i-h616.dtsi`, to 20 or 10: a weaker driver, which may lower the overshoot. By how much cannot be calculated, no resistance per level is published. It acts on CMD and data too, and the H616's timing holds for level 2 (30) only.
 3. No remedy for the overshoot, only for the timing: `max-frequency = <25000000>` in `&mmc1` gives twice the time for every limit at half the speed of the bus.
 
-## DP40 and UW1, plan for h14: DRAFTS B24 and B25, 30 Dec 2026, not applied
+## DP40 and UW1: B24 is a question for the owner, B25 is refused, 30 Dec 2026
 
-**The reviewer, 30 Dec: neither row is supported.** B24: its source adds up tolerances, nothing says that 0.10 mm is enough, and JLCPCB's article asks for 0.3 mm. It stays open until the coordinator or the owner takes the risk. B25: AMPAK's p13 draws the terminals wider at the body edge, which looks like castellation, so IPC's table for flat no-lead is not shown to apply. Until the kind is settled nothing supports a shorter land than AMPAK's own.
+**B25 (shorter lands on UW1) is refused by the coordinator: no support.** AMPAK's p13 draws the terminals wider at the body edge, which looks like castellation, and for that IPC-7351 table 3-9 wants more land, not less. UW1 keeps AMPAK's full lands. The branch fab/uw1-h14 is parked and not to be merged.
 
-`h13` keeps UW1 and its lands as they are (0.14 mm between the bodies). For `h14` UW1 moves 0.06 mm away from the header, and lands 1 to 11 lose 0.05 mm at their outer end. The gap as drawn is then 0.20 mm and passes. `board.critical` also holds both bodies at their largest size to the same 0.2 mm, and lands 1 to 11 no longer follow AMPAK's drawing.
+**The gap.** On `h12b` it is 0.14 mm as drawn. The pipeline's own design allowance is 0.2 mm, without a publisher; JLCPCB's article asks for 0.3 mm. If D can move UW1 by 0.06 mm with full lands, it becomes 0.20 mm. Otherwise UW1 stays where it is.
 
-| # | Limit | Old | New | Source | Measured | Risk |
-|---|---|---|---|---|---|---|
-| B24 | Gap of the bodies of DP40 and UW1, both at their largest size (`body_gap.DP40/UW1.max_size_mm`) | 0.2 mm, our own design allowance, no publisher | `0.10` | Size tolerances from the makers' drawings: DP40 5.0 ± 0.1 mm wide (C50980 drawing p1), UW1 12 ± 0.1 mm (AMPAK AP6212 v2.3 p13). JLCPCB's position of a drilled hole, 0.075 mm | Planned: 0.20 as drawn, 0.10 at the largest size. Less the hole position, 0.025 mm are left, **before any placement error of UW1**. `h14`: still to be measured | At the extreme the header has to be held away from UW1 while it is soldered, or eased. No electrical fault: both bodies insulate |
-| B25 | Lands 1 to 11 of UW1 against AMPAK's drawing (`lands.AMPAK AP6212`) | 1.125 x 0.5 mm, 0.25 mm outside the body | 1.075 x 0.5 mm, 0.20 mm outside the body, inner end unchanged | IPC-7351 (February 2005), table 3-13, flat no-lead: 0.20 least, 0.30 median, 0.40 most. The old land: AMPAK v2.3 9.2 p14 | Planned, `h14`: still to be measured | Less solder at the outer end of 11 joints, and no margin above IPC's least. Among them the antenna (2), the supply VBAT (9) and the Bluetooth wake lines (6, 7) |
+**B24 has no source that says such a gap is enough.** So it is no row for the coordinator to accept, but a risk for the owner to take or not. The figures:
 
-- **Play of the header in its holes, not in the 0.025 mm.** Calculated, not measured: the pins are 0.64 mm square (C50980 drawing p1, no tolerance given), so 0.905 mm over the corners, in 1.10 mm holes. JLCPCB's finished hole is +0.13 / -0.08 mm (https://jlcpcb.com/capabilities/pcb-capabilities, read on 30 Dec 2026, which also has the ±0.075 mm position).
+| Taken off the gap | mm | Source |
+|---|---|---|
+| Header body, 5.0 ± 0.1 mm wide | 0.05 | C50980 drawing p1 |
+| UW1, 12 ± 0.1 mm | 0.05 | AMPAK AP6212 v2.3 p13 |
+| Position of a drilled hole | 0.075 | JLCPCB, https://jlcpcb.com/capabilities/pcb-capabilities, read on 30 Dec 2026 |
 
-| Hole | Play to each side | Left at the worst corner, header held away from UW1 | Header leaning towards UW1 |
-|---|---|---|---|
-| 1.10 mm, nominal | 0.10 | 0.12 | -0.07 |
-| 1.02 mm, smallest | 0.06 | 0.08 | -0.03 |
+The header also has play in its holes, calculated and not measured. The pins are 0.64 mm square (no tolerance given), 0.905 mm over the corners. JLCPCB's finished hole is 1.10 mm +0.13 / -0.08.
 
-  So a header set by hand has room to go in, also with 0.03 mm of placement error. It is a help only if it is held away: the play goes both ways, and a negative figure means that the bodies touch. Errors between single holes and pins use up part of it. Whoever solders DP40 has to know this, so it belongs into the order remark or the question of R8.06.
-- **B24 is no guarantee of assembly.** JLCPCB names no placement tolerance it commits to; its articles say ±0.025 to 0.03 mm. With that the 0.025 mm can be used up, and only the play is left. Its article asks for 0.3 mm between bodies, and it stocks no narrower header.
-- **Condition of B24, the "Assembly remark" of the order** (a field of its own, not the PCB remark): "DP40 (40-pin header): fit after reflow, by hand. Seat it flat and hold it towards the nearest board edge, away from module UW1 (gap 0.2 mm)." The direction is checked on `h12b`: UW1 ends at y 113.85, the header body lies from 113.99 to 118.99, the board edge is at 120.0. It is a request, not a promise of JLCPCB. The question of R8.06 stays recommended with the order.
-- **B24 holds only this pair at this size.** Under 0.2 mm as drawn the gate has another message, and no row answers that.
-- **B25 depends on the kind of terminal.** 0.20 mm is IPC's least for flat no-lead terminals. For castellated ones table 3-9 wants at least 0.45 mm, which AMPAK's own 0.25 mm does not meet either. AMPAK does not name the kind. To be settled for 02.03, best on the part itself.
-- **B25 cannot be read by `limits.py`:** that limit is a checksum of the whole drawing. The frozen checksum changes only in the commit that accepts the row. Until then `limits.py` fails on the h14 branch, as it should.
+| Left between the bodies, mm. Negative: they touch | Gap 0.14 | Gap 0.20 |
+|---|---|---|
+| Everything as drawn | 0.14 | 0.20 |
+| As drawn, header leaning to UW1 by its play of 0.10 | 0.04 | 0.10 |
+| Worst corner, header in the middle of its holes | **-0.035** | 0.025 |
+| Worst corner, header held away from UW1, hole 1.10 (play 0.10) | 0.06 | 0.12 |
+| Worst corner, header held away, smallest hole 1.02 (play 0.06) | 0.02 | 0.08 |
+| Worst corner, header leaning to UW1, hole 1.10 | **-0.13** | **-0.07** |
+| Worst corner, header leaning, largest hole 1.23 (play 0.16) | **-0.20** | **-0.14** |
+
+- **Not in these figures:** the placement error of UW1. JLCPCB commits to none; its articles say 0.025 to 0.03 mm. With 0.03 mm the 0.02 mm of the smallest hole are gone, and at the worst corner the header then does not go in without force. Errors between single holes and pins use up part of the play too.
+- **Risk:** at the extreme the header has to be eased or does not sit flat. No electrical fault: both bodies insulate.
+- **Condition, the "Assembly remark" of the order** (a field of its own, not the PCB remark): "DP40 (40-pin header): fit after reflow, by hand. Seat it flat and hold it towards the nearest board edge, away from module UW1 (gap 0.2 mm)." With 0.14 mm the figure in it is 0.14. The direction is checked on `h12b`: UW1 ends at y 113.85, the header body lies from 113.99 to 118.99, the board edge is at 120.0. It is a request, not a promise of JLCPCB. The question of R8.06 stays recommended with the order.
+- **What a decision changes in the gate:** at 0.20 mm `board.critical` still fails for both bodies at their largest size (0.10 of 0.2 mm), and `answers.py` can read a row for that (`body_gap.DP40/UW1.max_size_mm`). At 0.14 mm it fails for the bodies as drawn, and no row is read for that yet.
+- JLCPCB stocks no narrower header.
 
 ## USB-C sockets and the board edge: stays, decided by the coordinator on 30 Dec 2026
 
