@@ -279,6 +279,138 @@ No check holds the width, so nothing fails without this row. It records why we a
 - **What helps most is C57 near the balls**, not the width: it is 0.52 mm from H20 and 3.82 mm from the farthest ball on `h9`. TI's U10 senses there.
 - **Request to D, no condition:** where there is room outside the ball field, 0.25 mm instead of 0.09 mm on B.Cu (6.7 mm of track).
 
+## CW29 and the board edge: DRAFT B21, 30 Dec 2026, not applied
+
+`board.edge_clearance` measures the courtyard and prints it as the part: "CW29 0.3 mm". For a row with the name of the part `answers.py` measures the body at the maker's largest size. Without such a row the finding stands, however far in the body is. On `h12b` (md5 1b384b66):
+
+| CW29 to the board edge | mm |
+|---|---|
+| Courtyard | 0.275 |
+| Land | 0.40 |
+| Body, 0.63 x 0.33 mm at most (Murata JELF243C-0021H-01 p5) | 0.635 |
+
+**The reviewer, 30 Dec: not to be applied on this evidence.** The source below does not support it, because the same page also counts copper, and the land of CW29 is 0.40 mm from the edge. First D is asked whether CW29 can move inwards. Otherwise the coordinator decides on JLCPCB's terms.
+
+| # | Limit | Old | New | Source | Measured | Risk |
+|---|---|---|---|---|---|---|
+| B21 | Body of CW29 to the routed board edge (`board_edge.CW29.body_mm`) | 1.0 mm, our own reliability rule | `0.5` | JLCPCB, https://jlcpcb.com/blog/pcb-panelization: "Maintain minimum clearances of 1.0mm from V-scores and 0.5mm from tab routes, increasing to 2.0mm for tall or sensitive components." The part is 0.4 mm high. **The same page: "maintain all components and copper at least 1.0mm away from V-scores and 0.5 mm away from tab routes". The land has 0.40, so this is not met where a tab is near** | 0.635 | A tab broken off beside it can crack the coil or its joints, and the land is only 0.40 mm from the edge. Then the antenna match is lost. So: edge routed, no V-cut, no tab near the antenna corner (order remark) |
+
+**What speaks against it:**
+- JLCPCB's assembly terms, Notes on DFM no. 3, ask for 2.5 mm from the body to the edge and name no exception. That stays an open point, as for the sockets below.
+- Their articles disagree. https://jlcpcb.com/blog/pcb-board-outline: "at least 0.5 mm (ideally 1.0–3.0 mm)" from edge and tabs. https://jlcpcb.com/blog/pcb-mouse-bites: 1.5 mm from a tab to the nearest part or land. https://jlcpcb.com/blog/pcb-panelization-tools-techniques: 3 to 5 mm from the perforation.
+- They are articles, not terms. All pages were read on 30 Dec 2026.
+
+## Layer changes of the SD card clock: DRAFT B22, 30 Dec 2026, not applied
+
+**The reviewer, 30 Dec: enough support, under two conditions.** `h13` meets the rest of NVIDIA's table 11-3 too (length at most 150 mm, skew at most 15.9 mm, spacing 3 or 4 times the dielectric height), and this row says so with measured figures: **still to be done.** And the source has to be one that BRIEF names: a data sheet, an interface standard or a measured H616 board. **The coordinator, 30 Dec:** the guide of another SoC is not clearly one of them. The row is accepted if the SD Physical Layer limits at 50 MHz are met with the delay and reflection of three vias. Then the standard is the source and NVIDIA the comparison. That calculation is asked from a85.
+
+**Where the 2 comes from: it is ours.** Commit 59f7ac5 of 24 Dec wrote it into `tools/test_sd_protection_6l.py` as one of the "Project regression limits only", for the layout of that day. No standard and no page of Allwinner is behind it. The H616 Hardware Design Guide V1.0 has a chapter for the card, 2.9 (its page 17, PDF page 18): 50 ohm, spacing of 2 widths, D0 to D3 within 500 mil of CLK, at most 300 mil from the SoC to the series resistor, an unbroken reference plane. It names no number of vias there. It does for USB, in 2.6 on the same page: at most 2.
+
+| # | Limit | Old | New | Source | Measured | Risk |
+|---|---|---|---|---|---|---|
+| B22 | Layer changes of the SD card clock, U1.K1 over RS4 to TF1.5 (`tools/test_sd_protection_6l.py`) | 2, our own | at most 3 | NVIDIA Jetson AGX Orin Design Guide DG-10653-001 v1.6, June 2023, p. 93, table 11-3, SD card and SDIO, up to SDR104: "Max Via Count PTH 4", and a GND via within 3.8 mm of each signal via | `h12b`: 3, GND vias at 1.50, 1.56 and 2.91 mm. The reference board has 2. Beside the clock, CMD and D0 have 4 each. `h13`: still to be measured | More reflections and noise on the clock. If the card shows errors on the first board, a slower clock (`max-frequency` of mmc0) is the first remedy |
+
+- **Speed:** our card port runs at 3.3 V and at most 50 MHz, held by `firmware/tests/check_built_limits.py`. NVIDIA's 4 also covers 208 MHz.
+- **It is another SoC,** and NVIDIA counts its carrier board only, not the module. Our 3 are the whole way.
+- **Other guides, read the same day, name no number for the card:** Rockchip RK3588 V1.3 (table 3-30) and RK3566 V1.1 (the SDIO list under table 2-12), Toradex Layout Design Guide (table 15).
+
+Layer changes from the SoC to the socket:
+
+| Line | `h12b` | Reference board (reported to boot) |
+|---|---|---|
+| CLK | 3 | 2 |
+| CMD | 4 | 0 |
+| D0 | 4 | 0 |
+| D1 | 2 | 0 |
+| D2 | 2 | 2 |
+| D3 | 3 | 2 |
+
+**The reference does not support 3.** Its lines are 14 to 20 mm long, ours 35 to 45. CMD and D0 have 4, as many as NVIDIA allows. `tools/test_sd_protection_6l.py` counts all six lines now, CMD and data with that limit of 4.
+
+## WL_SDIO_CLK over supply planes: DRAFT B23, 30 Dec 2026, not applied
+
+**Not applied, the finding stays red (reviewer and coordinator, 30 Dec).** Another route under UW1 is being tried on a copy. If that fails, it is a question for the owner. The calculated values are not inside the limits, and the guides ask for capacitors at the changes of the plane that VDD_CPU does not have.
+
+**Calculation only. Overshoot and hold are not provable:** two of the calculated cases are over the overshoot limit, and the H616 sheet gives neither a lowest driver resistance nor a minimum output delay. `h13` keeps the line over the supplies, there is no other path.
+
+On `h12b` the clock runs 12.83 mm on B.Cu from R33 to UW1.17. Under it, on In4, lie VDD_SYS (3.20 mm), VDD_CPU (3.66) and +3V3 (5.27); 0.70 mm have no copper under them. The return current has to pass from one supply to the next through capacitors.
+
+| # | Limit | Old | New | Source | Measured | Risk |
+|---|---|---|---|---|---|---|
+| B23 | Longest piece of WL_SDIO_CLK that is not over GND (`tools/test_reference.py`, this net alone) | 0.5 mm | supply planes allowed for this line | NVIDIA DG-10653-001 v1.6 p. 93 and Toradex Layout Design Guide p. 39, table 15, both for SDIO: reference plane "GND or PWR", with a 10 nF capacitor between supply and GND, Toradex at both ends. **`h12b` does not meet that at every change, see below** | Calculated (a85, `h12b`), below | The radio's clock input can see more than its maximum rating; errors on Wi-Fi; the clock also disturbs the three supplies |
+
+**Calculated at UW1.17, 50 MHz**, against CYW43438 002-14796 (table 21: overshoot at most VDDIO + 0.5 V, undershoot 0.5 V, for at most 25 % of the period; p. 82: timing). The H616's driver and edge are not published, so they are assumed:
+
+| Overshoot, V, 0.5 allowed | As calculated | With twice the return impedance |
+|---|---|---|
+| Driver 35 ohm | 0.04 | 0.21 |
+| Driver 25 ohm | 0.21 | 0.47 |
+| Driver 15 ohm, edge 0.3 ns | **0.54** | **0.81** |
+
+| Timing, ns | Calculated | Limit | |
+|---|---|---|---|
+| Set-up | 8.1 | 6 | inside |
+| Hold | 2.8 to 3.5 | 2 | **not provable:** the H616 sheet (p. 42) gives a typical output delay of 5 ns and no minimum |
+| Clock low | 6.8 to 7.8 | 7 | **the worst case misses by 0.2** (70 ohm, 2 ns, 10 pF, 45 % duty). Not caused by the planes: nearly the same over solid GND |
+| Reading | 16.6 | 20 | inside |
+
+The change of planes itself costs 0.07 ns. All figures are for R33 = 33 ohm and the route of `h12b`; another R33 or route needs a new calculation. It is the overshoot that depends on it.
+
+**Capacitors to GND at the ends and at the changes of the plane, `h12b`, straight distances:**
+
+| Place | Supply | Nearest | Next |
+|---|---|---|---|
+| Start, R33 (136.8, 108.7) | VDD_SYS | CS6 10 uF, 1.4 mm | CP5 10 uF, 2.4 mm |
+| VDD_SYS to VDD_CPU, x 133.9 | VDD_SYS | CS6, 3.8 mm | CP5, 5.4 mm |
+| | **VDD_CPU** | **CS4 10 uF, 8.9 mm** | CS5 100 nF, 9.3 mm |
+| VDD_CPU to +3V3, x 130.0 | **VDD_CPU** | **C53 22 uF, 10.5 mm** | CS4, 12.6 mm |
+| | +3V3 | C11 10 uF, 4.0 mm | C16 10 uF, 4.0 mm |
+| End, UW1.17 (124.5, 107.6) | +3V3 | C11, 4.3 mm | C17 10 uF, 4.8 mm |
+
+- **VDD_CPU has no capacitor near either change.** The guides give no distance, but 9 to 10 mm is as long as the run itself. Both ends have one.
+- None of them is 10 nF; they are 100 nF to 22 uF. The distances are to be measured again on `h13`.
+
+**Against it:** the H616 guide asks for an unbroken plane for the card (2.9), and Rockchip's RK3566 guide V1.1 for "a complete ground plane" under SDIO. The reference board has no SDIO radio.
+
+**First board, BRINGUP.md 11.16, part 4** (branch fab/sdio-scope, with the reviewer) measures this line under traffic at UW1.17: at most VDDIO + 0.5 V, at least -0.5 V, clock low and high at least 7 ns each.
+
+**Remedies if it shows more than 0.5 V. Until then R33 stays 33 ohm and the device tree unchanged, by the coordinator's decision:**
+1. **First: R33 from 33 to 47 ohm,** C273279 (YAGEO RC0201FR-0747RL), same 0201 land. Calculated overshoot at 15 ohm and 0.3 ns: 0.22 V instead of 0.54, and 0.47 instead of 0.81 with twice the return impedance. So 0.5 V holds from a 15 ohm driver up, instead of 25. At 10 ohm and twice the impedance it would still be 0.63 V. The slowest clock low goes from 6.84 to 6.68 ns of 7.
+2. `drive-strength` of `mmc1_pins`, 30 in `sun50i-h616.dtsi`, to 20 or 10: a weaker driver, which may lower the overshoot. By how much cannot be calculated, no resistance per level is published. It acts on CMD and data too, and the H616's timing holds for level 2 (30) only.
+3. No remedy for the overshoot, only for the timing: `max-frequency = <25000000>` in `&mmc1` gives twice the time for every limit at half the speed of the bus.
+
+## DP40 and UW1: B24 is a question for the owner, B25 is refused, 30 Dec 2026
+
+**B25 (shorter lands on UW1) is refused by the coordinator: no support.** AMPAK's p13 draws the terminals wider at the body edge, which looks like castellation, and for that IPC-7351 table 3-9 wants more land, not less. UW1 keeps AMPAK's full lands. The branch fab/uw1-h14 is parked and not to be merged.
+
+**The gap.** On `h12b` it is 0.14 mm as drawn. The pipeline's own design allowance is 0.2 mm, without a publisher; JLCPCB's article asks for 0.3 mm. If D can move UW1 by 0.06 mm with full lands, it becomes 0.20 mm. Otherwise UW1 stays where it is.
+
+**B24 has no source that says such a gap is enough.** So it is no row for the coordinator to accept, but a risk for the owner to take or not. The figures:
+
+| Taken off the gap | mm | Source |
+|---|---|---|
+| Header body, 5.0 ± 0.1 mm wide | 0.05 | C50980 drawing p1 |
+| UW1, 12 ± 0.1 mm | 0.05 | AMPAK AP6212 v2.3 p13 |
+| Position of a drilled hole | 0.075 | JLCPCB, https://jlcpcb.com/capabilities/pcb-capabilities, read on 30 Dec 2026 |
+
+The header also has play in its holes, calculated and not measured. The pins are 0.64 mm square (no tolerance given), 0.905 mm over the corners. JLCPCB's finished hole is 1.10 mm +0.13 / -0.08. How far a pin can go straight towards UW1 or away from it depends on how it sits: least with a corner ahead, (hole - 0.905) / 2, most with its sides parallel to the board edge, sqrt((hole / 2)² - 0.32²) - 0.32. The table takes the worse one each time: the least for "held away", the most for "leaning".
+
+| Left between the bodies, mm. Negative: they touch | Gap 0.14 | Gap 0.20 |
+|---|---|---|
+| Everything as drawn | 0.14 | 0.20 |
+| As drawn, header leaning to UW1, hole 1.10 (play 0.13) | 0.01 | 0.07 |
+| Worst corner, header in the middle of its holes | **-0.035** | 0.025 |
+| Worst corner, header held away from UW1, hole 1.10 (play 0.10) | 0.06 | 0.12 |
+| Worst corner, header held away, smallest hole 1.02 (play 0.06) | 0.02 | 0.08 |
+| Worst corner, header leaning to UW1, hole 1.10 (play 0.13) | **-0.16** | **-0.10** |
+| Worst corner, header leaning, largest hole 1.23 (play 0.21) | **-0.24** | **-0.18** |
+
+- **Not in these figures:** the placement error of UW1. JLCPCB commits to none; its blog articles name 0.025 to 0.03 mm for placement machines in general, not for its own work. With 0.03 mm the 0.02 mm of the smallest hole are gone, and at the worst corner the header then does not go in without force. Errors between single holes and pins use up part of the play too.
+- **Risk:** at the extreme the header has to be eased or does not sit flat. No electrical fault: both bodies insulate.
+- **Condition, the "Assembly remark" of the order** (expected as a field of its own beside the PCB remark. Not seen yet: JLCPCB shows the assembly options only after an upload. Its length limit is open, the text has 140 characters): "DP40 (40-pin header): fit after reflow, by hand. Seat it flat and hold it towards the nearest board edge, away from module UW1 (gap 0.14 mm)." If UW1 can move, the figure in it becomes 0.2. The direction is checked on `h12b`: UW1 ends at y 113.85, the header body lies from 113.99 to 118.99, the board edge is at 120.0. It is a request, not a promise of JLCPCB. The question of R8.06 stays recommended with the order.
+- **What a decision changes in the gate:** at 0.20 mm `board.critical` still fails for both bodies at their largest size (0.10 of 0.2 mm), and `answers.py` can read a row for that (`body_gap.DP40/UW1.max_size_mm`). At 0.14 mm it fails for the bodies as drawn, and no row is read for that yet.
+- JLCPCB stocks no narrower header.
+
 ## USB-C sockets and the board edge: stays, decided by the coordinator on 30 Dec 2026
 
 HRO's drawing of TYPE-C-31-M-12 has the board edge 5.79 mm in front of the positioning pegs. Ours is 4.89 mm for both sockets, so the shell stands 1.39 mm over the edge instead of 0.49 mm. **That is a deviation from a recommended layout and stays.**

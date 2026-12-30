@@ -35,10 +35,10 @@ Reference: Kononenko-K H616_DDR3, boots by its author's report, 4 layers, 0.55 m
 | 24 | CP7 (10 uF, VDD_CPU) to its ball | 6.0 / 3.4 mm | 3 mm | **goes to D for h13** |
 | 25 | CP10 (10 uF, +1V35) to the SoC | 9.0 mm / no longer reported | 3 mm | **cured in h12.** B17d is not needed |
 | 26 | HTX0_P, HTX1_N, HTX2_P, HTXC_N not over GND | 0.70 / 0.70 mm | 0.5 mm | **goes to D for h13** |
-| 27 | WL_SDIO_CLK over supply planes instead of GND | 12.5 / 12.5 mm | 0.5 mm | **goes to D for h13**, a bounded try in copper. Fallback: a calculation against the limits of the devices (author of fab/ca-dri). No row; no support from the reference: the reference has no SDIO radio, and its SD clock runs over GND only |
-| 28 | Bodies of DP40 and UW1 | 0.14 / 0.14 mm | 0.2 mm, the pipeline's own allowance without a publisher | **open, no row.** At the worst corner the parts do not fit: header body 0.05, UW1 body 0.05 and JLCPCB's hole position 0.075 mm add up to 0.175 mm, before any placement error of UW1. JLCPCB's article asks 0.3 mm. h13 keeps 0.14: UW1 can move only 0.01 mm. A header with a narrower body is being looked for |
+| 27 | WL_SDIO_CLK over supply planes instead of GND | 12.5 / 12.5 mm | 0.5 mm | **draft row B23, calculation only. Not applied, stays red. Another route is being tried on a copy, else a question for the owner.** No path over GND in h13. Overshoot 0.04 to 0.81 V of 0.5 allowed, by the driver assumed: not provable. Hold is not provable either. Two published guides allow a supply plane with capacitors at the ends; VDD_CPU has none nearer than 8.9 mm. First board: BRINGUP 11.16 |
+| 28 | Bodies of DP40 and UW1 | 0.14 / 0.14 mm | 0.2 mm, the pipeline's own allowance without a publisher | **question for the owner (B24, figures in COMMON_ROWS.md).** Shorter lands on UW1 (B25) are refused. D looks whether UW1 can move 0.06 mm with full lands, for h14. Worst corner by the drawings -0.035 mm, with the header held away +0.02 to +0.06. JLCPCB's article asks 0.3 mm and it stocks no narrower header |
 | 29 | CS11 land to a foreign track | 0.0894 / 0.0965 mm | 0.10 mm | **goes to D for h13** |
-| 30 | SD clock, layer changes | 3 / 3 | 2 | **goes to D for h13.** No support for 3: the reference has 2, all over GND |
+| 30 | SD clock, layer changes | 3 / 3 | 2, our own figure of 24 Dec | **draft row B22** (3). Source: NVIDIA's guide for another SoC, at most 4. The H616 guide names no number for the card. The reference has 2 and does not support 3. h13 keeps 3 |
 | 31 | SD_D3, contact to clamp ED9 | 2 layer changes / passes | 1 | **cured in h12** |
 | 32 | I2C2 (ID bus) | 0.10 mm wide and on In3 / 0.13 mm, still on In3 | 0.13 mm; F.Cu, In2, B.Cu | **goes to D for h13** (layer; the width is cured) |
 | 33 | Via lands of one net too close (2 tests) | 11 pairs / 1 pair, +5V at (131.77, 100.13) and (131.77, 100.50), 0.07 mm | 0.10 mm | **goes to D for h13** |
@@ -46,7 +46,7 @@ Reference: Kononenko-K H616_DDR3, boots by its author's report, 4 layers, 0.55 m
 | 35 | R6, R4 beside DP40 | R6 0.28 mm from a pin land (h9) / still under | 2.03 mm | **goes to D for h13.** The 2.03 mm is JLCPCB's automatic screen. DP40 is billed as manual assembly, but that is a price, not support for a row |
 | 36 | RP7 beside TYPEC2 | under 2.03 mm / passes | 2.03 mm | **cured in h12** |
 
-New on h12b, not on h9, all with D for h13: U2.4 taps +1V35 at the inductor and at two places; +1V8 to CS13 0.138 mm wide (0.25); CP15 9.1 mm from its ball; vias of CD11 0.97, CC6 1.05 and CP7 0.72 mm (0.7); CW29 "0.3 mm" from the board edge (that is its courtyard; body 0.635, land 0.40 mm; limit 1.0 mm, our own rule; draft row B21 on fab/edge-body, in review); slivers at ANT_FEED; DDR_VREF 0.351 mm from ED16 (0.40).
+New on h12b, not on h9, all with D for h13: U2.4 taps +1V35 at the inductor and at two places; +1V8 to CS13 0.138 mm wide (0.25); CP15 9.1 mm from its ball; vias of CD11 0.97, CC6 1.05 and CP7 0.72 mm (0.7); CW29 "0.3 mm" from the board edge (that is its courtyard; body 0.635, land 0.40 mm; limit 1.0 mm, our own rule; draft row B21 is not supported, by the reviewer. D is asked whether it can move inwards); slivers at ANT_FEED; DDR_VREF 0.351 mm from ED16 (0.40).
 
 ## 2. Tools and tests
 
@@ -127,10 +127,11 @@ Classes of the 24 steps, from the author of the tables. **The bounds are on fab/
 
 | Class | Steps |
 |---|---|
-| Bound by data sheet or firmware, 9, **pending review** | oscillator, sdio-io, radio-restart, vbat-wl, vbat-bt, vddio-wl, vddio-bt, lpo-before-wl, lpo-before-bt |
+| Bound by data sheet or firmware, 7, **pending review** | sdio-io, vbat-wl, vbat-bt, vddio-wl, vddio-bt, lpo-before-wl, lpo-before-bt |
 | Moved to R9 by the owner on 28 and 29 Dec, 6. The gate stays red | io-pll, dram-stable, reset-pll, reset-io, reset-sys, reset-cpu |
-| DDR3L start. The owner moved "DDR3L start" (rise time of +1V35, memory test) to R9 on 30 Dec. The gate stays red. Which of these steps that decision covers is written on fab/evidence, not here | ddr3-ramp, ddr3-reset-low, ddr3-cke-low, ddr3-cke-active, ddr3-clock, ddr3-txpr, reset-dram |
-| Needs the owner | ramp-vbat, ramp-io |
+| DDR3L start, 6. The owner moved "DDR3L start" to R9 on 30 Dec. That it covers these six is the reading of the author of the tables (TABLES.md 2a: supply, RESET, CKE, clock). The gate stays red | ddr3-ramp, ddr3-reset-low, ddr3-cke-low, ddr3-cke-active, ddr3-clock, ddr3-txpr |
+| **Open:** SoC RESET against +1V35. The owner's decision does not name it. Draft row B26 (fab/evidence) was refused by the coordinator on 30 Dec | reset-dram |
+| **Open,** no bound found | ramp-vbat, ramp-io, oscillator, radio-restart |
 
 Also needs the owner: jitter of the 32 kHz clock, the eyes of usb0 to usb3, the six ddr3l margins, pdn-impedance. Nobody has written `rea/margins.json`.
 
