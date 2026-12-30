@@ -167,7 +167,7 @@ def test_the_result_in_the_tables_is_marked_and_is_no_pass():
             assert f"{ref} {board:g} / {case:g}" in text, ref
     heat = (ROOT / "README.md").read_text()
     heat = heat[heat.index("### Heat"):heat.index("## J1, 24-contact")]
-    assert "**Do not run CPU, GPU and memory at full load without a pause unless the board has a heatsink and a fan.**" in heat
+    assert "**Do not run CPU, GPU and memory at full load without a pause, also not with a heatsink and a fan.**" in heat
     assert "everything in use at once" in heat and "not the final board" in heat and "still to come" not in heat
     # README repeats the rows at 480 MHz in 25 C air, with their range
     rows = {c[0]: c for c in cells if c[2] == "25 C"}
@@ -233,7 +233,7 @@ def test_the_x5r_table_is_sorted_and_readme_repeats_it():
     heat = (ROOT / "README.md").read_text()
     line, = [l for l in heat.splitlines() if l.startswith("| Everything in use, slowed down to 480 MHz, 25 °C air: the X5R")]
     shown = [int(x) for x in re.findall(r"(\d+) to (\d+) °C", line)[0] + re.findall(r"(\d+) to (\d+) °C", line)[1]]
-    calm, busy = ([pair(r[k])[0][0] for r in rows] for k in (5, 6))
+    calm, busy = ([pair(r[k])[0][0] for r in rows] for k in (6, 7))
     assert shown == [min(calm), max(calm), min(busy), max(busy)] and min(calm) > 85
     assert "a short circuit is not excluded" in line and f"all {len(rows)}" in line
 
@@ -261,7 +261,23 @@ def test_the_list_finds_what_is_missing():
     cool[8] = " 126 (120 to 130) "
     assert heat_list.problems(readme, text.replace(rows[0], "|".join(cool)), text) == ["README does not name: Four busy cores, 25 C air: 5 V converter"]
     line, = [l for l in readme.splitlines() if l.startswith(f"| {heat_list.CORES} | 40 °C |")]
-    assert heat_list.problems(readme.replace(line + "\n", ""), text, text) == ["README does not name: Four busy cores, 40 C air: SoC"]
+    assert heat_list.problems(readme.replace(line + "\n", ""), text, text) == [f"README does not name: Four busy cores, 40 C air: {p}" for p in ("SoC", "capacitors")]
+
+
+def test_the_advice_on_heatsinks_follows_from_the_calculation():
+    """The review found "unless the board has a heatsink and a fan" in README while a capacitor was at 110 C with both."""
+    rows = [[c.strip() for c in l.split("|")[1:-1]] for l in section_5d().splitlines() if re.search(r"\| \d+ C/W \| (none|\d m/s) \| (25|40) C \|", l)]
+    over = {(r[0], r[1], r[3]): [int(re.search(r"\((\d+)\)", c)[1]) > x for c, x in zip(r[4:], (105, 125, 85))] for r in rows}
+    assert len(over) == 8
+    for (name, sink, _), hot in over.items():
+        if "Everything" in name:
+            assert hot[2], name             # avoid it, also with a heatsink and a fan
+        elif sink == "24 C/W":
+            assert not any(hot), name       # enough for the busy cores
+    assert any(any(h) for (n, sink, _), h in over.items() if sink == "126 C/W")     # the small one is not, so README names the size
+    table = (ROOT / "README.md").read_text().split(heat_list.TITLE)[1].split("**The figures behind it**")[0]
+    assert "**Avoid it, also with a heatsink and a fan.**" in table and "unless" not in table
+    assert all("heatsink of 24 °C/W or better" in l for l in table.splitlines() if l.startswith("| Four busy cores") and "| 40 °C |" in l)
 
 
 def small():

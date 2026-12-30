@@ -193,14 +193,15 @@ The H616 is on the front of the board, beside the memory chip. The 40-pin header
 
 | What the board does, for minutes or longer | Air around it | What gets too hot | What you should do |
 |---|---|---|---|
-| Four busy cores | 40 °C | SoC | Fine at room temperature, but the board gets slower. In hot air put a small heatsink on the SoC, or give the board pauses. Without one it may switch off, if slowing down is not enough |
+| Four busy cores | 40 °C | SoC, capacitors only if slowing down did not work | Fine at room temperature, but the board gets slower. In hot air put a heatsink of 24 °C/W or better on the SoC, or give the board pauses. Without that it may switch off |
 | Four busy cores with radio and HDMI | 25 °C | capacitors, only if slowing down did not work | Nothing extra, if you leave the slowing down switched on in the software |
-| Four busy cores with radio and HDMI | 40 °C | SoC, capacitors | Use a heatsink, better with a fan, or do without one of the three: full CPU load, Wi-Fi, display. Otherwise the board may switch off |
+| Four busy cores with radio and HDMI | 40 °C | SoC, capacitors | Put a heatsink of 24 °C/W or better on the SoC, or give the CPU less to do. Switching off only Wi-Fi or the display is not enough. Otherwise the board may switch off |
 | Everything in use at 1008 MHz | 25 and 40 °C | SoC, memory, power chip, radio, 3.3 V converter, 5 V converter | Lasts only seconds, then the board slows down or switches off. See the next line |
-| Everything in use, slowed down to 480 MHz | 25 and 40 °C | SoC, memory, power chip, radio, 3.3 V converter, 5 V converter, capacitors | **Avoid it.** Do not run CPU, memory, Wi-Fi, SD card, display and a USB device at full load together, unless the board has a heatsink and a fan. In hot air avoid it even then |
+| Everything in use, slowed down to 480 MHz | 25 and 40 °C | SoC, memory, power chip, radio, 3.3 V converter, 5 V converter, capacitors | **Avoid it, also with a heatsink and a fan.** Do not run CPU, memory, Wi-Fi, SD card, display and a USB device at full load together. Heatsink and fan help, but the capacitors can still get too hot, and with a high load inside the SoC the SoC and the power chip too |
 
 - **"Everything in use"** is four busy cores, memory, Wi-Fi sending without a pause, SD card, HDMI and a USB device that takes 0.5 A.
 - **Only the SoC protects itself.** The board slows down and switches off by the temperature of the SoC. No software watches the power chip, the memory, the radio or the capacitors. If the board is too hot to touch or switches off, take load away before you start it again.
+- **Size of the heatsink:** its seller states a figure in °C/W, lower is better. A small one of about 126 °C/W is not enough in hot air with radio and HDMI.
 - **Do not switch the slowing down off, and do not raise the clock limit.** All of this assumes both.
 - **Do not close the board into a small case without vents** if it has to work hard: everything gets hotter.
 - **Capacitors that are too hot** hold less and wear out sooner, and a short circuit is not excluded.
@@ -223,7 +224,7 @@ The H616 is on the front of the board, beside the memory chip. The 40-pin header
 | Slowed down to 480 MHz, SYS at 1.5 W, 25 / 40 °C air | SoC 128 / 143 °C, or 142 / 157 °C | 105 °C |
 | Whole board over 3.68 W in 25 °C air, or over 2.89 W in 40 °C air | memory case over 95 °C | 95 °C |
 
-**Do not run CPU, GPU and memory at full load without a pause unless the board has a heatsink and a fan.** With everything in use at once (four busy cores, memory, Wi-Fi sending, SD card, HDMI and a 0.5 A USB device) and slowed down to 480 MHz, the calculation gives for 25 °C air, on the copper of h14, the board planned for the order, **not the final board** until it is ordered. In brackets the range of our assumptions:
+**Do not run CPU, GPU and memory at full load without a pause, also not with a heatsink and a fan.** With everything in use at once (four busy cores, memory, Wi-Fi sending, SD card, HDMI and a 0.5 A USB device) and slowed down to 480 MHz, the calculation gives for 25 °C air, on the copper of h14, the board planned for the order, **not the final board** until it is ordered. In brackets the range of our assumptions:
 
 | | Supply SYS at 0 W | SYS at the planned 1.5 W | Limit |
 |---|---|---|---|
@@ -236,9 +237,9 @@ The H616 is on the front of the board, beside the memory chip. The 40-pin header
 | 5 V converter | 107 °C (99 to 121) | 119 °C (111 to 134) | 125 °C |
 | SoC with a heatsink of 24 °C/W and a fan (2 m/s along both faces) | 67 °C | 98 °C | 105 °C |
 
-You would notice that the board gets slow within seconds and then shuts down. The firmware watches the SoC only: **nothing slows the board down or switches it off when the PMIC gets too hot.** A heatsink without a fan is not enough. With both, all six parts of this table stay inside their limits in 25 °C air after slowing down, by the middle of our assumptions; in 40 °C air only with SYS at 0 W. In a closed case the SoC gets 17 to 54 °C hotter still.
+You would notice that the board gets slow within seconds and then shuts down. The firmware watches the SoC only: **nothing slows the board down or switches it off when the PMIC gets too hot.** A heatsink without a fan is not enough. With both, all six parts of this table stay inside their limits in 25 °C air after slowing down, by the middle of our assumptions; in 40 °C air only with SYS at 0 W. **The capacitors do not:** in 25 °C air the hottest one is at 83 °C (up to 99) with SYS at 0 W and at 110 °C (up to 130) with 1.5 W, limit 85 °C. With the worst of our assumptions the SoC (108 °C) and the PMIC (138 °C) are over theirs too at 1.5 W. In a closed case the SoC gets 17 to 54 °C hotter still.
 
-The rows with the guide's maxima are pessimistic: 1.5 W on SYS includes the GPU, which is switched off. In these conditions the board may shut down. Use a heatsink and a fan, or less load.
+The rows with the guide's maxima are pessimistic: 1.5 W on SYS includes the GPU, which is switched off. In these conditions the board may shut down. Use less load; a heatsink and a fan help.
 Sources and assumptions: [TABLES.md](docs/fab/electrical/TABLES.md), section 5. The first board is measured in [BRINGUP.md](firmware/BRINGUP.md), section 11.7.
 
 ## Radio regulation

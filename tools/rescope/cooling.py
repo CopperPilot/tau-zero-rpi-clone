@@ -1,7 +1,7 @@
-"""The smaller tables of TABLES.md 5d, on the copper of one board: python tools/rescope/cooling.py BOARD.kicad_pcb
+"""The smaller tables of TABLES.md 5d, on the copper of one board: python tools/rescope/cooling.py BOARD.kicad_pcb [REF,REF,...]
 
 Calculated, not measured, with field.py. Prints three tables: U3 by its efficiency, heatsinks over U1 and U2, and the air temperature at which U1
-gets to 70 and 105 C. It judges nothing. Exit 1 when something cannot be calculated."""
+gets to 70 and 105 C. With the X5R capacitors as REF a fourth: what a heatsink on U1 does in the conditions that README gives advice for. It judges nothing. Exit 1 when something cannot be calculated."""
 import hashlib
 import sys
 from pathlib import Path
@@ -82,9 +82,28 @@ def sinks(grid, bodies, air=25):
     return out
 
 
-def main(path):
+def advice(grid, bodies, refs):
+    """[(condition, heatsink C/W, fan m/s, air, {U1, U2, hottest of refs: (middle, hot end)})]"""
+    busy, more, *_ = names = list(field.scenes(0))
+    slow = [n for n in names if "480 MHz" in n]
+    cases = [(n, s, 0., 40) for n in (busy, more) for s in field.SINKS] + [(n, SINK, field.FAN, air) for n in slow for air in (25, 40)]
+    out = []
+    for name, sink, fan, air in cases:
+        both = []
+        for corner in ("middle", "high"):
+            f = field.Field(grid, bodies, field.CORNERS[corner], sink=sink, fan=fan)
+            t = f.steady(field.scenes(field.CORNERS[corner]["interface"])[name], air)
+            both.append((f.of(t, "U1"), f.of(t, "U2"), max(f.of(t, r) for r in refs)))
+        out.append((name, sink, fan, air, *zip(*both)))
+    return out
+
+
+def main(path, refs=""):
     grid, bodies = field.read(path, .5)
     if missing := [r for r in field.loads(1.) if r not in bodies and r != "copper"]:
+        raise SystemExit(f"FAIL no such part: {', '.join(missing)}")
+    refs = [r for r in refs.split(",") if r]
+    if missing := [r for r in refs if r not in bodies]:
         raise SystemExit(f"FAIL no such part: {', '.join(missing)}")
     print(f"{path}, md5 {hashlib.md5(Path(path).read_bytes()).hexdigest()[:8]}, cells of 0.5 mm. **Calculated, not measured.**\n")
     print("| U3, junction, 25 C air, 480 MHz | SYS 0 / 1.5 W |\n|---|---|")
@@ -103,7 +122,11 @@ def main(path):
             at = {c: reaches(f, field.scenes(field.CORNERS[c]["interface"])[name], limit) for c, f in fields.items()}
             cells.append("below 0 C" if at["low"] < 0 else "{} C ({} to {})".format(*(round(at[c]) for c in ("middle", "high", "low"))))
         print(f"| {name} | " + " | ".join(cells) + " |", flush=True)
+    if refs:
+        print("\n| Heatsink on U1, middle (hot end) | Heatsink | Fan | Air | U1, limit 105 C | U2, limit 125 C | Hottest X5R capacitor, limit 85 C |\n|" + "---|" * 7)
+        for name, sink, fan, air, *hot in advice(grid, bodies, refs):
+            print(f"| {name} | {sink:.0f} C/W | {f'{fan:g} m/s' if fan else 'none'} | {air} C | " + " | ".join("{:.0f} ({:.0f})".format(*h) for h in hot) + " |", flush=True)
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv[1]))
+    sys.exit(main(*sys.argv[1:]))

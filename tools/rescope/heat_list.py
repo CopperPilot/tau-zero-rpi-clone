@@ -14,7 +14,7 @@ PARTS = "U1", "UD1", "U2", "U3", "U8", "UW1"            # the columns of field.p
 NAMES = {"U1": "SoC", "UD1": "memory", "U2": "power chip", "U3": "3.3 V converter", "U8": "5 V converter", "UW1": "radio", "C": "capacitors"}
 CORES, MORE, FAST, SLOW = "Four busy cores", "Four busy cores with radio and HDMI", "Everything in use at 1008 MHz", "Everything in use, slowed down to 480 MHz"
 SAID = {n: FAST if "1008 MHz" in n else SLOW if "480 MHz" in n else MORE if "HDMI" in n else CORES for n in field.scenes(0)}     # what README calls it
-LANDS = CORES, MORE, MORE, SLOW, SLOW                   # the columns of --lands: slowed twice, held at 1008 MHz, SYS 0 and 1.5 W
+LANDS = CORES, MORE, CORES, MORE, SLOW, SLOW            # the columns of --lands: slowed down, held at 1008 MHz, SYS 0 and 1.5 W
 X5R = 85
 
 

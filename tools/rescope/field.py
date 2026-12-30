@@ -451,12 +451,12 @@ def lands(fields, refs, limit=85):
     for air in (25, 40):
         both = {c: fields[c] for c in ("middle", "high")}
         maps = {("slowed", total): {c: settled(f, total, air)[0] for c, f in both.items()} for total in (1.68, 2.21)}
-        maps |= {("1008 MHz", 2.21): {c: f.steady(like_n1(2.21), air) for c, f in both.items()}}
+        maps |= {("1008 MHz", total): {c: f.steady(like_n1(total), air) for c, f in both.items()} for total in (1.68, 2.21)}
         maps |= {(n, None): {c: f.steady(scenes(CORNERS[c]["interface"])[n], air) for c, f in both.items()} for n in slow}
         for key, t in maps.items():
             for r in refs:
                 out[r][key, air] = tuple(f.of(t[c], r) for c, f in both.items())
-    print(f"| Part | Busy cores, slowed | + radio and HDMI, slowed | Over {limit} C, 40 C air | The same held at 1008 MHz | " + " | ".join(slow) + " |\n|" + "---|" * (5 + len(slow)))
+    print(f"| Part | Busy cores, slowed | + radio and HDMI, slowed | Over {limit} C, 40 C air | Busy cores, held at 1008 MHz | + radio and HDMI, held at 1008 MHz | " + " | ".join(slow) + " |\n|" + "---|" * (6 + len(slow)))
     rows = sorted(out.items(), key=lambda row: -row[1][("slowed", 2.21), 40][0])
     for r, v in rows:
         cell = [" / ".join("{:.0f} ({:.0f})".format(*v[key, air]) for air in (25, 40)) for key in maps]
