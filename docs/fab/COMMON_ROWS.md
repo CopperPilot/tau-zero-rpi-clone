@@ -501,9 +501,9 @@ The change of planes itself costs 0.07 ns. All figures are for R33 = 33 ohm and 
 
 **First board, BRINGUP.md 11.16, part 4** measures this line under traffic at UW1.17: at most VDDIO + 0.5 V, at least -0.5 V, clock low and high at least 7 ns each.
 
-**Remedies if it shows more than 0.5 V. Until then R33 stays 33 ohm and the device tree unchanged, by the coordinator's decision:**
+**Remedies if it shows more than 0.5 V. Until then R33 stays 33 ohm, by the coordinator's decision:**
 1. **First: R33 from 33 to 47 ohm,** C273279 (YAGEO RC0201FR-0747RL), same 0201 land. Calculated overshoot at 15 ohm and 0.3 ns: 0.22 V instead of 0.54, and 0.47 instead of 0.81 with twice the return impedance. So 0.5 V holds from a 15 ohm driver up, instead of 25. At 10 ohm and twice the impedance it would still be 0.63 V. The slowest clock low goes from 6.84 to 6.68 ns of 7.
-2. `drive-strength` of `mmc1_pins`, 30 in `sun50i-h616.dtsi`, to 20 or 10: a weaker driver, which may lower the overshoot. **Not for the clock at 50 MHz:** a weaker clock pin misses the 7 ns low time, by calculation already at level 2 (30) with 45 % duty. It is a remedy for CMD and D0 to D3, with pin groups of their own. BRINGUP.md 11.16 will say the same.
+2. `drive-strength`: **since the firmware of 30 Dec (40 MHz) no remedy for CMD and D0 to D3,** they already have 10, the lowest. The clock pin PG0 has 40 and can go to 30, at 40 MHz only. [BRINGUP.md 11.16](../../firmware/BRINGUP.md#1116-sdio-levels-at-the-radio-without-external-pull-ups) has the steps. The figures above are for 50 MHz and the firmware before.
 3. No remedy for the overshoot, only for the timing: `max-frequency = <25000000>` in `&mmc1` gives twice the time for every limit at half the speed of the bus.
 
 ## DP40 and UW1: B24 is a question for the owner, B25 is refused, 30 Dec 2026
