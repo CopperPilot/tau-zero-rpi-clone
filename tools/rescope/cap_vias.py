@@ -48,7 +48,7 @@ STEPS = [(math.hypot(a, b), a, b, {(f(a * k / m), f(b * k / m)) for m in [max(ab
 
 def way(board, fills, start, goal, reach, step=.025):
     """mm from the centre of one pad to that of another through the tracks, vias, lands and pours of their net. inf when there is no way inside a square
-    of reach round the start. It goes over a grid and never over a gap in the copper. A via costs nothing."""
+    of reach round the start. It goes over a grid and does not see a gap in the copper smaller than one step. A via's height counts as nothing."""
     net, n = start.net, round(2 * reach / step) + 1
     x, y = np.meshgrid(start.x - reach + step * np.arange(n), start.y - reach + step * np.arange(n))
     copper = {}
