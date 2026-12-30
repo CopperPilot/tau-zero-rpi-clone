@@ -38,7 +38,7 @@ Reference: Kononenko-K H616_DDR3, boots by its author's report, 4 layers, 0.55 m
 | 27 | WL_SDIO_CLK over supply planes instead of GND | 12.5 / 12.5 mm | 0.5 mm | **goes to D for h13**, a bounded try in copper. Fallback: a calculation against the limits of the devices (author of fab/ca-dri). No row; no support from the reference: the reference has no SDIO radio, and its SD clock runs over GND only |
 | 28 | Bodies of DP40 and UW1 | 0.14 / 0.14 mm | 0.2 mm, the pipeline's own figure | **goes to D for h13.** No published source found for 0.2 mm or for less; 0.2 mm stays in force until JLCPCB's published figure is known. If neither part can move, this stays red |
 | 29 | CS11 land to a foreign track | 0.0894 / 0.0965 mm | 0.10 mm | **goes to D for h13** |
-| 30 | SD clock, layer changes | 3 / 3 | 2 | **goes to D for h13.** No support for 3: the reference has 2, all over GND |
+| 30 | SD clock, layer changes | 3 / 3 | 2, our own figure of 24 Dec | **draft row B22** (3). Source: NVIDIA's guide for another SoC, at most 4. The H616 guide names no number for the card. The reference has 2 and does not support 3. h13 keeps 3 |
 | 31 | SD_D3, contact to clamp ED9 | 2 layer changes / passes | 1 | **cured in h12** |
 | 32 | I2C2 (ID bus) | 0.10 mm wide and on In3 / 0.13 mm, still on In3 | 0.13 mm; F.Cu, In2, B.Cu | **goes to D for h13** (layer; the width is cured) |
 | 33 | Via lands of one net too close (2 tests) | 11 pairs / 1 pair, +5V at (131.77, 100.13) and (131.77, 100.50), 0.07 mm | 0.10 mm | **goes to D for h13** |

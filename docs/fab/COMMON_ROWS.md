@@ -300,6 +300,31 @@ So the body is under 1.0 mm too, and the finding stands without this row:
 - Their articles disagree. https://jlcpcb.com/blog/pcb-board-outline: "at least 0.5 mm (ideally 1.0–3.0 mm)" from edge and tabs. https://jlcpcb.com/blog/pcb-mouse-bites: 1.5 mm from a tab to the nearest part or land. https://jlcpcb.com/blog/pcb-panelization-tools-techniques: 3 to 5 mm from the perforation.
 - They are articles, not terms. All pages were read on 30 Dec 2026.
 
+## Layer changes of the SD card clock: DRAFT B22, 30 Dec 2026, not applied
+
+**Where the 2 comes from: it is ours.** Commit 59f7ac5 of 24 Dec wrote it into `tools/test_sd_protection_6l.py` as one of the "Project regression limits only", for the layout of that day. No standard and no page of Allwinner is behind it. The H616 Hardware Design Guide V1.0 has a chapter for the card, 2.9 (its page 17, PDF page 18): 50 ohm, spacing of 2 widths, D0 to D3 within 500 mil of CLK, at most 300 mil from the SoC to the series resistor, an unbroken reference plane. It names no number of vias there. It does for USB, in 2.6 on the same page: at most 2.
+
+| # | Limit | Old | New | Source | Measured | Risk |
+|---|---|---|---|---|---|---|
+| B22 | Layer changes of the SD card clock, U1.K1 over RS4 to TF1.5 (`tools/test_sd_protection_6l.py`) | 2, our own | at most 3 | NVIDIA Jetson AGX Orin Design Guide DG-10653-001 v1.6, June 2023, p. 93, table 11-3, SD card and SDIO, up to SDR104: "Max Via Count PTH 4", and a GND via within 3.8 mm of each signal via | `h12b`: 3, GND vias at 1.50, 1.56 and 2.91 mm. `h13`: still to be measured | More reflections and noise on the clock. If the card shows errors on the first board, a slower clock (`max-frequency` of mmc0) is the first remedy |
+
+- **Speed:** our card port runs at 3.3 V and at most 50 MHz, held by `firmware/tests/check_built_limits.py`. NVIDIA's 4 also covers 208 MHz.
+- **It is another SoC,** and NVIDIA counts its carrier board only, not the module. Our 3 are the whole way.
+- **Other guides, read the same day, name no number for the card:** Rockchip RK3588 V1.3 (table 3-30) and RK3566 V1.1 (the SDIO list under table 2-12), Toradex Layout Design Guide (table 15).
+
+Layer changes from the SoC to the socket:
+
+| Line | `h12b` | Reference board (reported to boot) |
+|---|---|---|
+| CLK | 3 | 2 |
+| CMD | 4 | 0 |
+| D0 | 4 | 0 |
+| D1 | 2 | 0 |
+| D2 | 2 | 2 |
+| D3 | 3 | 2 |
+
+**The reference does not support 3.** Its lines are 14 to 20 mm long, ours 35 to 45. No test counts CMD and the data lines; with 4 they are at NVIDIA's limit.
+
 ## USB-C sockets and the board edge: stays, decided by the coordinator on 30 Dec 2026
 
 HRO's drawing of TYPE-C-31-M-12 has the board edge 5.79 mm in front of the positioning pegs. Ours is 4.89 mm for both sockets, so the shell stands 1.39 mm over the edge instead of 0.49 mm. **That is a deviation from a recommended layout and stays.**
