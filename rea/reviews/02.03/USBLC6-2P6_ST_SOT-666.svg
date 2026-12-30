@@ -48,8 +48,8 @@
 <text x="680" y="296">Stack, all tolerances added / as IPC adds them: toe</text>
 <text x="680" y="312">+0.375 / +0.431, heel +0.090 / +0.213, side -0.075 /</text>
 <text x="680" y="328">-0.019</text>
-<text x="680" y="347">Stack against IPC: BELOW IPC least, with the maker&#x27;s</text>
-<text x="680" y="363">own land: side -0.019 (pad 1), least +0.00</text>
+<text x="680" y="347">Stack against IPC: BELOW IPC least: side -0.019 (pad</text>
+<text x="680" y="363">1), least +0.00</text>
 <text x="680" y="382">Note: Lands 0.15 longer to the outside: more room for</text>
 <text x="680" y="398">the fillet</text>
 <text x="680" y="417" font-weight="bold">Result: accepted, see note</text>

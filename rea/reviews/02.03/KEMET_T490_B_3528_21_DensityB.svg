@@ -24,16 +24,17 @@
 <text x="710" y="118">body 3.50 x 2.80</text>
 <rect x="680" y="127" width="22" height="14" fill="none" stroke="#0a7d28" stroke-width="2.5" rx="7"/>
 <text x="710" y="138">pin 1</text>
-<text x="680" y="166" font-weight="bold">Source: KEMET T2004 T490 p8 table 2, case B, density B</text>
-<text x="680" y="185">Pad 1: ours 1.800 x 2.230, theirs 1.800 x 2.230</text>
-<text x="680" y="204" font-weight="bold">largest edge difference 0.000; centres within 0.000 mm</text>
-<text x="680" y="223">Mask opening past the land: +0.000</text>
-<text x="680" y="242">Paste, share of the land: 100 % (pad 1 2)</text>
-<text x="680" y="261">Maker&#x27;s tolerance: body +/-0.20</text>
-<text x="680" y="280">Stack, all tolerances added / as IPC adds them: toe</text>
-<text x="680" y="296">+0.435 / +0.502, heel +0.015 / +0.233, side -0.110 /</text>
-<text x="680" y="312">-0.050</text>
-<text x="680" y="331">Stack against IPC: at or above IPC least</text>
-<text x="680" y="350">Note: Pin 1 is plus</text>
-<text x="680" y="369" font-weight="bold">Result: fits</text>
+<text x="680" y="166" font-weight="bold">Source: KEMET T2076 T520 p37 table 2, case B, density</text>
+<text x="680" y="182" font-weight="bold">B</text>
+<text x="680" y="201">Pad 1: ours 1.800 x 2.230, theirs 1.800 x 2.230</text>
+<text x="680" y="220" font-weight="bold">largest edge difference 0.000; centres within 0.000 mm</text>
+<text x="680" y="239">Mask opening past the land: +0.000</text>
+<text x="680" y="258">Paste, share of the land: 100 % (pad 1 2)</text>
+<text x="680" y="277">Maker&#x27;s tolerance: body +/-0.20</text>
+<text x="680" y="296">Stack, all tolerances added / as IPC adds them: toe</text>
+<text x="680" y="312">+0.435 / +0.502, heel +0.115 / +0.312, side -0.110 /</text>
+<text x="680" y="328">-0.050</text>
+<text x="680" y="347">Stack against IPC: at or above IPC least</text>
+<text x="680" y="366">Note: Pin 1 is plus</text>
+<text x="680" y="385" font-weight="bold">Result: fits</text>
 </svg>

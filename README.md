@@ -132,7 +132,7 @@ These three stay as they are. They are calculated or read from data sheets, not 
 **While HDMI is on, 2.4 GHz Wi-Fi and Bluetooth can be weaker in every picture mode, and Wi-Fi much weaker at 720p on channels 7 to 10.** The HDMI lines run near the antenna line. You may notice a shorter range, a slower link or drop-outs.
 
 - **How much:** TBF, on the final copper. An earlier layout (h12) was calculated to lose 34 dB of sensitivity at 1080p60, 30 dB at 720p60 and 5 dB with HDMI off. 30 dB is far too much. The final layout has to come down to 3 dB in all at 1080p60.
-  The clocks of the SD card and the Wi-Fi chip count too. How fast their edges are is not published: the 3 dB are for a middle value (0.8 ns), our choice. The layout in progress, not the final board, is calculated at 2.7 to 3.8 dB: 2.67 dB with that middle value, 3.10 dB if lines more than 2 mm away count too, and 3.40 and 3.77 dB with the fastest edge we assume (0.3 ns). **Whether it meets 3 dB is open.**
+  The clocks of the SD card and the Wi-Fi chip count too. How fast their edges are is not published: the 3 dB are for a middle value (0.8 ns), our choice. The layout h14 is calculated at 2.4 dB with that middle value and 2.7 dB with the fastest edge we assume (0.3 ns), at 1080p60. With all our assumptions at their worst it is 24.5 dB.
 - **With a display at 720p60, Wi-Fi loses much of its range on channels 7 to 10** (around 2450 MHz). A harmonic of the HDMI clock falls on 2450.25 MHz. On the layout in progress, not the final board, that costs 10.6 dB in all: by the free-space rule about 30 % of the range is left. Channels 6 and 11 are close to it and not proven free. The same holds for 720p50 and for 1080p at 24, 25 and 30 Hz, which use the same clock.
   **What avoids it, by calculation, not measured:** 1080p60, or another channel, best 1, or 13 where it is allowed. You set the channel on your access point. **This advice on channels is for the picture modes named here only.** 480p, 576p, 640x480, 800x600 and 1024x768 have other clocks and hit other channels: 480p, 576p and 1024x768 channel 1 too. Their loss is not calculated. The smaller loss above stays in every mode. In the worst case we assume, the loss is over 20 dB on every channel and at 1080p60 too.
 - **What helps:** switch HDMI off, or unplug the cable, when you need the range. Nothing of this is measured.
@@ -144,17 +144,17 @@ shuts down at 105 °C, and refreshes the memory every 3.9 µs, which DDR3L needs
 
 **No range of air temperature and no lifetime is claimed for this board.** The figures of this project are calculated for 25 °C air unless a line says otherwise.
 
-**Without a heatsink the 1008 MHz do not last at room temperature.** Open board, still air, calculated on layout h12b, not the final board. In brackets the range of our assumptions:
+**Without a heatsink the 1008 MHz do not last at room temperature.** Open board, still air, calculated on the copper of h14, the board planned for the order. In brackets the range of our assumptions:
 
 | Load at 1008 MHz | SoC reaches 70 °C and slows down, in air from | SoC would reach 105 °C and shut down, in air from |
 |---|---|---|
-| Four busy cores | 10 °C (0 to 16) | 49 °C (40 to 54) |
+| Four busy cores | 10 °C (0 to 16) | 49 °C (39 to 54) |
 | The same with radio and HDMI | 2 °C (−10 to 9) | 42 °C (30 to 48) |
 | Everything in use at once | at any temperature from 0 °C up | at any temperature from 0 °C up |
 
 The last column is for a clock that stays at 1008 MHz.
 
-**Every number below is calculated, not measured**, for an open board in still air, from a similar board (MangoPi MQ Quad) and from Allwinner's design guide. A closed case is worse. The section on everything in use at once is calculated on our own copper, on a layout in progress. It is redone for the final board.
+**Every number below is calculated, not measured**, for an open board in still air, from a similar board (MangoPi MQ Quad) and from Allwinner's design guide. A closed case is worse. The section on everything in use at once is calculated on our own copper, on h14.
 
 **Heatsink on the H616 for 1008 MHz without slowing down** (SoC at 70 °C, estimate):
 
@@ -169,11 +169,11 @@ The H616 is on the front of the board, beside the memory chip. The 40-pin header
 
 | Everything in use at 480 MHz, SYS at 0 / 1.5 W | SoC, limit 105 °C | PMIC, limit 125 °C |
 |---|---|---|
-| No heatsink | 124 / 180 °C | 125 / 167 °C |
-| Heatsink on the SoC | 80 / 113 °C | 108 / **142 °C** |
-| Heatsink on the SoC and a fan | 67 / 98 °C | 87 / 117 °C |
+| No heatsink | 124 / 180 °C | 126 / 168 °C |
+| Heatsink on the SoC | 80 / 113 °C | 109 / **144 °C** |
+| Heatsink on the SoC and a fan | 67 / 98 °C | 88 / 118 °C |
 | One wider heatsink on SoC and PMIC, no fan | 82 / 116 °C | 82 / 109 °C |
-| The wider one and a fan | 69 / 101 °C | 69 / 93 °C |
+| The wider one and a fan | 69 / 101 °C | 69 / 94 °C |
 
 **A wider heatsink over both is possible by the heights of the parts, but not as a plain flat plate.** By the 3D models the SoC is 1.25 mm high and the PMIC 0.76 mm: a thermal pad of about 0.5 mm has to fill the gap (calculated with 3 W/(m·K)). The coil between them (LP3) is 1.0 mm high and must not touch metal; the plate clears it by 0.25 mm. The radio module beside them is 1.51 mm high, higher than the SoC, so the plate must leave it out, and so must it the USB-C sockets (3.2 mm). We have chosen no such heatsink, and what the metal does to the antenna is not calculated.
 
@@ -183,9 +183,9 @@ The H616 is on the front of the board, beside the memory chip. The 40-pin header
 |---|---|---|
 | **Four busy cores at 1008 MHz, room temperature (25 °C)** | SoC 83 °C (78 to 92): **it slows down** | 70 °C |
 | **The same with radio and HDMI, in air from about 42 °C (30 to 48)** | SoC 105 °C: **shutdown**, if slowing down does not prevent it | 105 °C |
-| **Everything in use, slowed down to 480 MHz, SYS at 0 W, 25 °C air** | **PMIC 125 °C (115 to 156), at its limit**; SoC and memory over theirs, see the table below | 125 °C |
-| The same with SYS at 1.5 W | PMIC 167 °C (152 to 203) | 125 °C |
-| Everything in use at 1008 MHz, before it slows down, SYS at 0 / 1.5 W, 25 °C air | PMIC 145 / 186 °C, SoC 151 / 206 °C, memory 111 / 131 °C, radio 134 / 157 °C, 3.3 V converter 131 / 145 °C | 125, 105, 95, 125, 125 °C |
+| **Everything in use, slowed down to 480 MHz, SYS at 0 W, 25 °C air** | **PMIC 126 °C (116 to 157)**; SoC and memory over theirs, see the table below | 125 °C |
+| The same with SYS at 1.5 W | PMIC 168 °C (154 to 204) | 125 °C |
+| Everything in use at 1008 MHz, before it slows down, SYS at 0 / 1.5 W, 25 °C air | PMIC 146 / 187 °C, SoC 151 / 206 °C, memory 111 / 131 °C, radio 134 / 157 °C, 3.3 V converter 131 / 145 °C | 125, 105, 95, 125, 125 °C |
 | Four busy cores with radio and HDMI (2.21 W), 40 °C air | SoC 96 to 113 °C, up to 120 °C if the similar board took less power than assumed | 105 °C |
 | 1008 MHz at the maxima of the design guide, supply SYS at 0 W, 25 °C air | SoC 96 °C, or 110 °C if the memory supply takes the guide's 1 A | 105 °C |
 | The same in 40 °C air | SoC 111 °C, or 125 °C | 105 °C |
@@ -194,15 +194,15 @@ The H616 is on the front of the board, beside the memory chip. The 40-pin header
 | Slowed down to 480 MHz, SYS at 1.5 W, 25 / 40 °C air | SoC 128 / 143 °C, or 142 / 157 °C | 105 °C |
 | Whole board over 3.68 W in 25 °C air, or over 2.89 W in 40 °C air | memory case over 95 °C | 95 °C |
 
-**Do not run CPU, GPU and memory at full load without a pause unless the board has a heatsink and a fan.** With everything in use at once (four busy cores, memory, Wi-Fi sending, SD card, HDMI and a 0.5 A USB device) and slowed down to 480 MHz, the calculation gives for 25 °C air, on the copper of a layout in progress, h12b, **not the final board**. In brackets the range of our assumptions:
+**Do not run CPU, GPU and memory at full load without a pause unless the board has a heatsink and a fan.** With everything in use at once (four busy cores, memory, Wi-Fi sending, SD card, HDMI and a 0.5 A USB device) and slowed down to 480 MHz, the calculation gives for 25 °C air, on the copper of h14, the board planned for the order, **not the final board** until it is ordered. In brackets the range of our assumptions:
 
 | | Supply SYS at 0 W | SYS at the planned 1.5 W | Limit |
 |---|---|---|---|
 | Board, average | 100 °C | 122 °C | - |
 | SoC | 124 °C (115 to 156) | 180 °C (167 to 218) | 105 °C |
-| Memory | 100 °C (93 to 119) | 122 °C (112 to 142) | 95 °C |
-| Power chip | 125 °C (115 to 156) | 167 °C (152 to 203) | 125 °C |
-| Radio | 122 °C (113 to 143) | 146 °C (135 to 170) | 125 °C |
+| Memory | 100 °C (93 to 119) | 122 °C (112 to 143) | 95 °C |
+| Power chip | 126 °C (116 to 157) | 168 °C (154 to 204) | 125 °C |
+| Radio | 122 °C (113 to 143) | 146 °C (135 to 169) | 125 °C |
 | 3.3 V converter: **may** exceed its limit, its efficiency is not known | 99 to 123 °C | 115 to 139 °C | 125 °C |
 | 5 V converter | 107 °C (99 to 121) | 119 °C (111 to 134) | 125 °C |
 | SoC with a heatsink of 24 °C/W and a fan (2 m/s along both faces) | 67 °C | 98 °C | 105 °C |

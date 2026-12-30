@@ -336,6 +336,10 @@ def stack(name, pads, m, r):
     return out
 
 
+def own_land(m, r):
+    return m["kind"] == "maker" and r["worst"] is not None and (r["worst"] <= SAME + .001 or r["in_range"])
+
+
 def stack_text(k, own=False):
     """Verdict and numbers of the stack: (toe, heel, side, overlap, verdict)."""
     if k.get("ball"):
@@ -567,7 +571,7 @@ def report(pads, m, r, k):
         t.append(f"Smallest annular ring {min(rings)[0]:.3f} (pad {min(rings)[1]})")
     if m.get("tol"):
         t.append("Maker's tolerance: " + m["tol"])
-    cells, against = stack_text(k, m["kind"] == "maker")
+    cells, against = stack_text(k, r and own_land(m, r))
     if k.get("ball"):
         t.append(f"Stack: {cells[0]}, {cells[1]}")
     elif k.get("worst"):
@@ -581,7 +585,7 @@ def report(pads, m, r, k):
         t.append("Copper in the hatched areas: " + "; ".join(r["keep"]))
     if r["faults"]:
         verdict = "FAULT: " + "; ".join(r["faults"])
-    elif r["worst"] <= SAME + .001 or r["in_range"] or m["kind"] == "package":
+    elif r["worst"] <= SAME + .001 or r["in_range"] or m["kind"] == "package":  # own_land() asks the same of a maker's land
         verdict = "fits"
     else:
         verdict = "accepted, see note"
@@ -617,7 +621,7 @@ def main():
                 r["keep"] = keep_out(board, g["part"], m, r) or ["none"]
             k = stack(name, g["pads"], m, r) if r else dict(faults=[], below=[], src=[])
             text, short, verdict = report(g["pads"], m, r, k)
-            cells, against = stack_text(k, m["kind"] == "maker")
+            cells, against = stack_text(k, r and own_land(m, r))
             if k["faults"] and not verdict.startswith("FAULT"):
                 verdict = "FAULT: " + "; ".join(k["faults"])
             below += bool(k["below"])
