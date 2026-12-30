@@ -63,6 +63,28 @@ Our own design target, no published limit: at most 3 dB of sensitivity lost, mid
 
 Assumed: edges of 200 ps on HDMI and 2 ns on the switch nodes, 5 dB noise figure. Even if h13 meets 3 dB in the middle case, its ceiling is printed beside it. A 74.25 MHz mode has a harmonic on 2450 MHz, which no copper removes.
 
+## Interference and test access (06.07)
+
+What can disturb the radio on this board. "Beside the feed" is the calculation of `rf_neighbours.py`: copper beside the way from UW1.2 to ANT1, board h12, middle case.
+
+| Source | Harmonic in 2400 to 2483.5 MHz | Beside the feed | State |
+|---|---|---|---|
+| HDMI | 33rd of 74.25 MHz at 2450 (720p60). None of 148.5 MHz (1080p60), but its data is wide | 34 dB at 1080p60 | **FAIL on h12**, layout changes in h13 |
+| Switchers | Close steps over the whole band | LX3 4.4 dB, LX2 0.5 dB | **Open**, edges assumed |
+| USB | Data, wide | USB1_DM 1.7 dB | Open, counted in the 3 dB |
+| DDR | 5th of 480 MHz at 2400, the lower edge of the band. At 408 MHz the 6th is at 2448 | Under 0.2 dB | **Through the air not calculated.** 1.35 V, on both sides of the board |
+| SD card and SDIO clock | 48th and 49th of 50 MHz, 2400 and 2450 | Under 0.2 dB | The guide warns of the SDIO clock, therefore 33 Ohm at R33 |
+| 24 MHz of U1 | 100th to 103rd, 2400 to 2472 | Under 0.2 dB | Open through the air |
+| Bluetooth against Wi-Fi | Same chip, same antenna | - | The chip shares the time. **Not tested**, and no Bluetooth patch file is in the image |
+
+- **Not calculated at all:** what the antenna picks up through the air, what comes over +3V3 into the radio, cables on HDMI and USB, and a case.
+- **How to find a culprit on the first board:** lowest signal received at 1 and 54 Mbit/s (A p9: -90 and -71 dBm, +/-2 dB), idle first, then memory, HDMI at each format, USB and SD card one at a time.
+- **VNA access:** no connector and no test stub. R10 and CW29 come off, a thin 50 Ohm cable goes to R10.2 with its shield on the nearest ground, calibrated at its end (BRINGUP 11.9). So no permanent stub stays on the feed; the empty pad of CW28 lies on the feed itself.
+- **Open:** the 1 to 2 mm between the end of the cable and R10.2 is not calibrated, and there is no fixture that repeats the hand-soldered joint.
+- **Reserve for tuning:** R10 2.7 to 33 pF, CW29 1.0 to 4.7 nH, CW28 empty or 0.5 to 2.2 pF, never a coil.
+- **Regulatory plan: none exists.** No radio or emission approval is claimed for this board, and none is planned in our documents. The approval of the module, if AMPAK has one, does not cover our antenna and layout by itself.
+- **h13** The table on the final board: ____________
+
 ## Antenna
 
 - Abracon part before tuning: 4.3 dB at worst, 7.4 dB median of 32 models. With the largest shift of the ground loop: 2.5 and 5.7 dB. Limit 6.0 dB.
@@ -86,4 +108,4 @@ Layouts M b25 and D d25, open board, still air, no heatsink, not the final board
 
 ## Residual risk
 
-No assumption above leads to damage of the DDR or USB parts. Two can keep the first board from starting: the drive codes of the DDR and the rise of +1V35. One can damage parts over time: heat under full load without a heatsink, because only the SoC is watched. The limits for use stand in README, "Heat".
+No electrical assumption above leads to damage of the DDR or USB parts. Heat can: under full load without a heatsink the memory and the PMIC pass their limits, and only the SoC is watched. Two can keep the first board from starting: the drive codes of the DDR and the rise of +1V35. The limits for use stand in README, "Heat".

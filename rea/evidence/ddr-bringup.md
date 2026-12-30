@@ -71,6 +71,23 @@ One board only, `firmware/BRINGUP.md` in this order.
 
 **If the rise takes longer than 200 ms and the memory test has 0 errors:** that is not a pass of the limit. The board stays usable, no more are ordered, the owner decides.
 
+## Recovery path (04.07)
+
+Read from the schematic, `firmware/BRINGUP.md` and the sources of the build. Not tried on a board.
+
+| Asked | Ours | State |
+|---|---|---|
+| Own SPL, bootloader, device tree | `firmware/build.sh`, all versions pinned | Built. Record: see "Image record" above |
+| UART | UART0 on header pins 6, 8, 10 and on pads TP14, TP15, TP16, through 470 Ohm. BRINGUP section 2 | Settled on the schematic |
+| FEL over USB0 | TYPEC1, the same cable as the supply. SW2 (FEL) with SW1 (RESET), also pad TP1. Without SD card and with an empty flash the boot ROM should go there by itself | Settled on the schematic |
+| Repair the flash without working DRAM | `sunxi-fel -p spiflash-write 0 u-boot-sunxi-with-spl.bin`, sent **without** the SPL before it. The tool uses only the SRAM of the SoC for this (`fel-spiflash.c`, H616 in `soc_info.c`, commit 2549daa) | Read in the source, **not tried** |
+| The same from the SD card | A card with a valid image wins over the flash | BRINGUP section 3 |
+| Conservative starting rate | 480 MHz, CL8/CWL6, inside the memory's sheet. No H616 board in U-Boot runs that slowly | Calculated, never run |
+| Fallback | Order of trial in BRINGUP section 5: other command drive, then 504 MHz, then 648 MHz. Down to 408 MHz only to find a fault | Written. **The builds of the fallbacks are not recorded** |
+
+- **Not repairable without DRAM:** U-Boot and Linux. `sunxi-fel uboot` needs the memory. Then only FEL, UART output of the SPL and the flash remain.
+- **What proves it:** on the first board, empty the flash, write it over FEL, read it back and compare, then start from it.
+
 ## What this does not show
 
 Rising margins with temperature or age, more than the tested boards, and the noise of many lines switching together. A pass at room temperature says nothing about 40 C air.
