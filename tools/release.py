@@ -64,7 +64,7 @@ ACCEPTED = [("A, Q1", "ramp-vbat", r"\[sequence\] unproven "), ("A, Q1", "ramp-i
 MOVED = [("29 Dec, no. 6", "R9.03", "11.2", ("io-pll",)),
          ("28 Dec, no. 4: TABLES.md section 8, row 2", "R9.03", "11.2", ("dram-stable",)),
          ("28 Dec, no. 4: TABLES.md section 8, row 15", "R9.11", "11.10", ("reset-pll", "reset-io", "reset-sys", "reset-cpu")),
-         ("30 Dec, first set, no. 1: \"DDR3L start\". That it covers all six steps is our reading", "R9.25", "11.24",
+         ("30 Dec, first set, no. 1: TABLES.md section 2a, row \"DDR3L start\", which names the ddr3-* steps of rea/critical.json", "R9.25", "11.24",
           ("ddr3-ramp", "ddr3-reset-low", "ddr3-cke-low", "ddr3-cke-active", "ddr3-clock", "ddr3-txpr"))]
 EVIDENCE = re.compile(r"Missing or stale channel evidence for (.+)")
 MARGINS = [("D, Q12", r"ddr3l-(read|write|ca)-(setup|hold)", "only while the calculated margins of TABLES.md are positive on this board"), ("A, Q3", r"usb\d-eye", "first board, R9")]
