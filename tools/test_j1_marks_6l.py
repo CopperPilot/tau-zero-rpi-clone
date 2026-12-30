@@ -50,6 +50,13 @@ def test_a_spoiled_warning_fails(change, what):
     assert (j1_marks.WARNING, what) in failed(seen)
 
 
+def test_a_part_counts_with_its_courtyard_when_its_drawing_is_only_a_dot():
+    """UW1 has three small circles on its Fab layer. A mark under the module used to pass."""
+    seen = planted()
+    seen["bodies"].append({"ref": "UW1", "face": "F", "drawn": [box(30, 2, 30.5, 2.5)], "yard": [box(4.5, 5, 32, 19)]})
+    assert failed(seen) == {(j1_marks.WARNING, "under a part"), ("24 GND", "under a part")}
+
+
 def test_a_mark_that_is_there_twice_fails():
     seen = planted()
     seen["texts"].append(copy.deepcopy(seen["texts"][0]))

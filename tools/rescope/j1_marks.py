@@ -2,12 +2,12 @@
 
     PYTHONPATH=<rea-hardware>/src python tools/rescope/j1_marks.py [board.kicad_pcb]
 
-A cable or a hat for the Orange Pi Zero 2W fits J1 and has other pins, and J1 carries 5 V at its first pin. So the words must be printed where
-the cable goes in, readable, and with the right pin number at the right end. KiCad itself draws the letters (pcbnew, system python3), so what
-is measured is the ink. Either face counts: the report names it.
+A cable or a hat for the Orange Pi Zero 2W fits J1 and has other pins, and J1 carries 5 V at its first pin. So the words must be printed at J1,
+readable, and with the right pin number at the right end. Either face passes, also the one that nobody sees while plugging in: the report names
+it, and README says where each mark is. KiCad itself draws the letters (pcbnew, system python3), so what is measured is the ink.
 
 Our own choices: a warning is "at J1" within NEAR mm, and the ink keeps INK mm from every opening in the solder mask of a pad.
-A part's body is its drawing on the Fab layer, else its courtyard. Test points have no body.
+A part's body is its courtyard and the hull of its drawing on the Fab layer together: some drawings are only a few dots. Test points have none.
 """
 import argparse
 import json
@@ -86,8 +86,8 @@ def area(rings, filled=False):
 
 
 def body(row):
-    """The part's outline on the Fab layer, filled. Else the courtyard."""
-    return area(row["drawn"], filled=True) if row["drawn"] else area(row["yard"])
+    """The courtyard, and the drawing on the Fab layer, filled. A drawing alone may be much smaller than the part (UW1: three dots)."""
+    return area(row["yard"]).union(area(row["drawn"], filled=True))
 
 
 def judge(seen):
