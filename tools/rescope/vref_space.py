@@ -124,6 +124,15 @@ def check(board, fills, waived=None):
     return rows, length, bad, [f"{text(p)}: {a[1]}" for p, a in said if a and a[0]]
 
 
+def unsupported(row, gnd):
+    """Why a name does not hold in the ball fields, or None. The coordinator, 30 Dec: signals and supplies only where the reference board is as near, GND never under 0.2 mm."""
+    if not (row.get("reference") or "").strip() or "reference_mm" not in row:
+        return "has no figure of the reference board"
+    if gnd:
+        return None if row["mm"] >= GND_LEAST else f"GND needs {GND_LEAST:g} mm"
+    return None if row["mm"] >= (row["reference_mm"] or float("inf")) else "is nearer than on the reference board, or not found there"
+
+
 def names(path=NAMED):
     """{(land of VREF, pad beside it): row} of the gaps under 4 widths that stay."""
     rows = json.loads(path.read_text())
@@ -131,10 +140,9 @@ def names(path=NAMED):
     if len(out) != len(rows) or not all(row["reason"].strip() and row["mm"] > 0 for row in rows):
         raise ValueError(f"{path.name}: a pair twice, or a row without its gap or reason")
     for (land, other), row in out.items():
-        if "reference" in row:      # in the ball fields. The coordinator, 30 Dec: signals and supplies only where the reference is as near, GND never under 0.2 mm
-            gnd = other.endswith(" GND") or other.split(".")[0] == land.split(".")[0]
-            if row["mm"] < (GND_LEAST if gnd else row["reference_mm"] or float("inf")):
-                raise ValueError(f"{path.name}: {land} to {other}, {row['mm']:g} mm, " + (f"GND needs {GND_LEAST:g} mm" if gnd else "is nearer than on the reference board, or not found there"))
+        gnd = other.endswith(" GND") or other.split(".")[0] == land.split(".")[0]
+        if row.keys() & {"reference", "reference_mm"} and (why := unsupported(row, gnd)):       # lands() asks it again of every place that it measures in the fields
+            raise ValueError(f"{path.name}: {land} to {other}, {row['mm']:g} mm, {why}")
     return out
 
 
@@ -153,6 +161,8 @@ def lands(rows, named, least=None):
             met.add(pair)
         if not row:
             bad.append(f"{text(p)}. A land of VREF needs more than {f'{WIDTHS:g} there too' if outside else f'{LAND:.2f} mm, or a name in {NAMED.name}'}")
+        elif not outside and (why := unsupported(row, net == "GND")):
+            bad.append(f"{text(p)}. The name in {NAMED.name} {why}")
         elif p["mm"] < row["mm"] - EPS:
             bad.append(f"{text(p)}. {NAMED.name} names {row['mm']:g} mm")
         elif not outside and (least is None or p["mm"] < least - EPS):

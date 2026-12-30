@@ -270,7 +270,7 @@ def test_a_land_is_searched_to_040_mm_under_a_thin_track():
 
 
 def test_a_place_in_the_fields_passes_named_and_with_the_row_only():
-    name = {("RD2.2", "via GND"): dict(mm=.2, reason="x", reference_mm=.235)}
+    name = {("RD2.2", "via GND"): dict(mm=.2, reason="x", reference="C3", reference_mm=.235)}
     def bad(gap=.2, named=name, row=.2, net="GND", field=FIELD):
         return land_problems(named=named, field=field, row=row, vias=[Via(net, 20.3 + gap, 0, .3, .15)])
     assert not bad() and not bad(gap=.25)
@@ -280,6 +280,21 @@ def test_a_place_in_the_fields_passes_named_and_with_the_row_only():
     assert bad(field=None)                                                 # outside the fields no via can be named
     more = land_problems(named=name, field=FIELD, row=.2, vias=[Via("GND", 20.5, 0, .3, .15)], tracks=[Track("GND", "B.Cu", .1, (19.6, -1), (19.6, 1))])
     assert len(more) == 1 and "to track" in more[0]                        # a track of the same net is another place
+
+
+def test_a_place_in_the_fields_needs_its_figure_of_the_reference_board():
+    """Planted by the reviewer: a via of A15 named at 0.20 mm without a reference went through names() unseen. The measured place decides, not the list."""
+    vias = [Via("DDR_A15", 20.5, 0, .3, .15)]
+    row = dict(mm=.2, reason="x", reference="U2.M8", reference_mm=.15)
+    def bad(field=FIELD, **row):
+        return land_problems(named={("RD2.2", "via DDR_A15"): row}, field=field, row=.2, vias=vias)
+    assert not bad(**row)
+    for missing in ("reference", "reference_mm"):
+        assert "reference board" in bad(**{k: v for k, v in row.items() if k != missing})[0]
+    assert "reference board" in bad(**{**row, "reference": " "})[0]
+    assert "reference board" in bad(**{**row, "reference_mm": .301})[0] and "reference board" in bad(**{**row, "reference_mm": None})[0]   # nearer than there, or not there
+    ground = {("RD2.2", "RD2.1"): dict(mm=.3, reason="x")}
+    assert land_problems(other_pad(.3, net="GND"), named=ground, field=FIELD, row=.2) and not land_problems(other_pad(.3, net="GND"), named=ground)      # outside it needs none
 
 
 def test_a_row_does_not_help_the_lands_outside():
