@@ -37,7 +37,7 @@ def test_a_new_code_is_listed_until_its_sheet_was_read(parts, monkeypatch):
     """A tantalum in place of a ceramic capacitor keeps its reference letter."""
     real = jp.pin_names(PCB.with_suffix(".kicad_sch"))
     cpl = [r for r in parts[1] if r["Designator"] in ("C41", "R7", "LW1")]
-    for code in ("C696794", "C999", ""):
+    for code in ("C600583", "C999", ""):
         monkeypatch.setattr(jp, "pin_names", lambda sch, code=code: {ref: (v, n, code) for ref, (v, n, _) in real.items()})  # noqa: B023
         assert {p.ref for p in jp.directed(PCB, cpl, None)} == {"C41", "R7", "LW1"}
     monkeypatch.setattr(jp, "pin_names", lambda sch: real)
@@ -51,7 +51,7 @@ def test_every_symmetric_code_has_a_source_and_is_used():
 
 @pytest.mark.parametrize("code,names,lands,same", [
     ("C15525", {"1": "~", "2": "~"}, 2, True), ("C15525", {"1": "", "2": ""}, 2, True), ("C2443373", {"1": "K1", "2": "K2"}, 2, True), ("C231329", {"1": "1", "2": "2"}, 2, True),
-    ("C696794", {"1": "~", "2": "~"}, 2, False), ("C22624", {"1": "K", "2": "A"}, 2, False), ("", {"1": "~", "2": "~"}, 2, False),
+    ("C600583", {"1": "~", "2": "~"}, 2, False), ("C22624", {"1": "K", "2": "A"}, 2, False), ("", {"1": "~", "2": "~"}, 2, False),
     ("C15525", {"1": "+", "2": "-"}, 2, False), ("C15525", {"1": "K", "2": "A"}, 2, False), ("C15525", {}, 2, False), ("C15525", {"1": "~", "2": "~"}, 4, False)])
 def test_symmetric_only_when_known(code, names, lands, same):
     assert jp.symmetric(code, names, {str(n + 1) for n in range(lands)}) is same

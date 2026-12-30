@@ -121,6 +121,7 @@ Allwinner's data sheet gives no currents ("contact Allwinner FAE", H p35), but i
 | VCC_TV | U10.1 -> U1.H20 | 1.78-1.98 V (H p35) | 1.782-1.818 V | **2 mV** for supply and ground copper together, the tightest row | D | **PASS if the copper holds**. TV-out is not used, so a miss costs no function we need, but the limit stays |
 | Other 1.8 V balls | U2.15 -> U1.D11,D12,F18,L14 | 1.62-1.98 V, VDD18_DRAM 1.70-1.98 V (H p35) | 1.746-1.854 V | 46 mV | D | PASS |
 | PMIC, U3 and U8 input | U2.2/.17/.20, U3.4, U8.10 | 5.5 V recommended (X p9, B p2, K p5), 6 V absolute for U3 and U8 | At most 5.36 V with a 5.1 V +5 % supply. The cut-off of U6 is at 5.52-5.89 V | 0.14 V; 0.11 V to absolute at the cut-off | C | PASS; between 5.5 and 5.89 V above recommended |
+| CP26 on +5V | T520B107M010ATE070 | 10 V up to 105 C, 9.0 V recommended (KEMET T2076 of 2026-12-03, p7, p24, p32) | At most 5.36 V; 5.89 V when U6 cuts off late | 3.6 V; 3.1 V in the fault | D | PASS for the voltage. **Pulse current of up to 6.1 A: stated risk, no pass** (2f). **h13 still has the T490B157M010ATE500: FAIL.** 5.36 V is over the 5.0 V that KEMET recommends at most at any temperature (T2004 p7). Its rating above 40 C is 5.0 V by the table there, by the chart beside it 8.3 V at 55 C and 5.36 V at about 82 C |
 | +5V, lowest | U6.6 | The floor of waiver 10 (docs/WAIVERS.md) | 4.661 V at 4.845 V at the plug with the full budget | 25 mV for copper | A (efficiency) | **OPEN**: judged on the layout, then measured |
 | TYPEC2, J1 and header 5 V | U4.B2, U9.B2 | 4.75-5.25 V (U p178 printed) | 4.916 / 4.915 V lowest, 5.204 V highest | 165 mV for copper | C | PASS |
 | HDMI 5 V | U5.B2 | 4.8-5.3 V (HDMI 1.3 p68) | 4.940-5.204 V | 140 mV for copper | C | PASS |
@@ -338,6 +339,72 @@ Value at 0.94 V from the makers' typical curves (25 C, 120 Hz, 0.5 Vrms for both
 ### 2e. CC7 stays 10 uF 0402
 Decided by the coordinator, 29 Dec: CC7 at U5.B1 stays C315248. An 0201 is dropped: the best one found keeps 0.59 uF at 5.25 V before tolerance and ageing, and our check asks for 1.0 uF effective (`make_critical.py`).
 
+### 2f. +5V with CP26 = T520 100 uF: start, hold-up, pulse current, 30 Dec 2026
+Calculated, not measured. Two models that share no code: ours, `startup_sim.py` (ngspice), and that of a second agent.
+
+**U8 at plug-in.** U8 starts at 3.83 to 4.32 V on +5V and stops at 3.47 to 3.94 V (TI SLVSEU9D p6 with R52, R53; the highest stop is 3.943 V with 1 %, 200 ppm/K over 60 K and 0.2 uA). After a stop it needs its start voltage again. 3840 corners: four U8 (start and stop at 4.32/3.94, 4.32/3.70, 4.09/3.94 and 3.83/3.47 V), PMIC rails after 0 to 64 ms, in steps of 0.05 ms up to 1 ms and of 0.02 ms from 0.3 to 0.6 ms, 1.7 to 4 A from U8, idle or half the peak load, 75 % efficiency, 4.845 V at the plug, U6 at its lowest limit.
+
+| | Capacitors nominal | Capacitors low |
+|---|---|---|
+| Lowest +5V after it has passed 93 % of the plug voltage, 4.5 V | 4.21 V | **4.00 V** |
+| Its corner: PMIC after / U8 gives / U8 starts and stops at | 0.75 ms / 2.2 A / 4.32, 3.94 V | 0.40 ms / 2.2 A / 4.32, 3.70 V |
+| The same for a U8 that starts at 4.32 V and stops at 3.94 V | 4.21 V | 4.06 V |
+| Lowest +5V from the first start of U8 on, before 93 % | 3.41 V | 3.42 V |
+| Starts of U8 in all | 1 to 6 | 1 to 5 |
+| Corners that do not come up | **none** | **none** |
+| +5V1 at the end | 5.04 V | 5.04 V |
+
+- "Low": CP26 -20 % (80 uF), ceramics on +5V 48.4 uF (152 nominal), behind U8 69 (96) and behind U3 123 uF (145).
+- **0.06 V are left to 3.94 V, in a calculated model with assumed efficiencies.** The U8 of that corner stops only at 3.70 V. The one that stops at 3.94 V has 0.12 V over its own stop.
+- **At 70 % efficiency, outside the sweep:** 3.90 V for the U8 that stops at 3.70 V, so it goes on. 3.93 V for the one that stops at 3.94 V: it stops for a moment after 93 %. Both come up.
+- An aged or cold CP26 of 60 uF, 5 to 70 mOhm, gives 3.97 V for a U8 that stops at 3.94 V, and 3.93 V for one that stops at 3.70 V. Neither stops, both come up.
+- **How often U8 starts depends on its hysteresis**, and the sheet gives no smallest one. With 4.32/3.94 V up to three starts, with 4.09/3.94 V up to six; four or more in 95 of the 960 corners of that chip. All come up, and none falls under 4.5 V after 93 %.
+- The old T490 is not better: 4.01 V with low capacitors, also every corner up.
+- **Correction of 30 Dec:** until then the sweep had 48 corners, skipped PMIC delays between 0 and 2 ms and used nominal capacitors, and its U8 went on without its start voltage. Its 4.32 V was too good. The next sweep, 1680 corners, gave 4.04 V and at most three starts: its steps were too coarse, and it had no chip with a small hysteresis.
+
+**If +5V does fall under 3.94 V**, U8 can stop. +5V1 is gone until +5V is back over at most 4.32 V, then U8 starts again, in about 0.3 ms.
+
+| +5V falls under | What stops | What the user notices |
+|---|---|---|
+| 3.94 V | U8 | At plug-in nearly nothing: TYPEC2 and HDMI come up a moment later. An accessory on J1 or the header loses its 5 V for a moment and may restart. Later, in use: the picture and the USB devices drop out and come back |
+| 3.69 V | U3 leaves regulation, +3V3 falls | Wi-Fi and SD card can fail. At plug-in the SoC is still in reset; in use the system can hang |
+| 3.0 V | the PMIC is outside its range, at 2.6 V it switches off | The board does not start, or restarts. Pull the plug and plug in again |
+
+The other loads: U3 needs 3.69 V, with an assumed highest resistance of its switch (the sheet has 110 mOhm typical only). U10 is specified from 3.3 V in, 1.5 V over its output. The dropout of the PMIC's 3.3 V output is not published.
+
+**Limits for the first board (BRINGUP 11.18, WAIVERS.md row 38):** +5V at least 3.94 V after it has passed 4.5 V, 20 of 20 starts end at 5.04 V nominal on +5V1. The number of starts of U8 is recorded, it is no limit. More than six, or a +5V1 that does not settle, is a finding.
+
+**Hold-up: time from a pulled cable until +5V is under 3.47 V.**
+
+| | Ours | Second model |
+|---|---|---|
+| Board idle | 0.63 ms | **0.33 ms, this one counts** |
+| Load assumed as idle, at +5V | 1.33 W | 1.86 W |
+| CP26 | 80 uF, tolerance alone | 60 uF, tolerance and cold or aged |
+| Before the break | 5.0 V source | 4.845 V at the plug |
+| Board at its peak, 7.2 W | **0.06 ms** | 0.07 ms |
+| T490, idle | 0.76 ms | 0.46 ms |
+
+With 1.36 W the second model gives 0.46 ms. The rest of the difference is the capacitance and the voltage: the energy between the start voltage and 3.47 V, divided by the load, gives 0.61 and 0.32 ms by hand.
+
+What needs the hold-up:
+
+| | Needs | With 0.33 / 0.06 ms |
+|---|---|---|
+| Saving data at a loss of power | nothing is built for it: no power-fail signal, no routine | A write to the SD card can be lost, as before. README says to shut down first |
+| Breaks of 1 ms and longer, BRINGUP 11.13 | a clean restart, no ride-through | The board stops and restarts, as with the T490 |
+| A bad contact for up to 60 us, 4.9 W | +5V over 3.0 V (PMIC), 3.69 V (U3), 3.94 V (U8) | 3.72 V (T490: 3.66 V). SoC and +3V3 go on; **U8 can stop for a moment, and TYPEC2, HDMI, J1 and the header lose 5 V**. The same as before |
+| The same for 20 us at 7.2 W | the same | 3.96 V at 105 mOhm: all go on, by 0.02 V. T490: 3.69 V |
+
+**Pulse current of CP26.** Second model, contact lost for 60 us at 4.9 W and then back: 4.2 A at 70 mOhm (the highest in the sheet), 6.1 A at an assumed 5 mOhm. T490: 1.1 A. **KEMET publishes no limit for a surge or pulse current.** T2076 of 2026-12-03 says "100% surge current tested" (p1) and gives neither current nor conditions. What it does give:
+
+| In T2076 | Value | Fits a single pulse? |
+|---|---|---|
+| Ripple current, p24 | 1.3 A effective, 100 kHz, 45 C; 0.7 of it from 45 to 85 C (p34) | no, it is a limit of heating. 6.1 A for 60 us in 5 mOhm is 0.01 mJ, 4.2 A in 70 mOhm 0.07 mJ, against 127 mW allowed all the time (p35) |
+| Surge voltage, p36 | 13 V, tested through 33 Ohm, so 0.4 A | no, it says nothing about 6 A |
+
+**Stated risk, not a pass:** the pulse is not proven to be allowed, and nothing found forbids it. It only comes from a bad contact under load. To settle it: ask KEMET for the current of its surge test.
+
 ## 3. USB-C (R4.06)
 | Check | Netlist | Requirement (source) | Ours | Margin | Basis | Result |
 |---|---|---|---|---|---|---|
@@ -350,7 +417,7 @@ Decided by the coordinator, 29 Dec: CC7 at U5.B1 stays C315248. An 0201 is dropp
 | Input survives a wrong supply | U6.5 | 28 V abs max (E p7) | 20 V from a faulty charger; ED2 is a 24 V part | 8 V | D | PASS |
 | **U6 IN, slew when a live cable is plugged in** | U6.5, C5, C58 | Rise at most 100 V/us, fall at most 10 V/us, 28 V; absolute maximum (E p7, new in Rev. C of May 2026) | It rings. Contact at 5.5 V, cable 0.05 to 1.5 uH: rise at most 28.6 V/us, peak at most 17.5 V. **Fall at most 9.3 V/us with 0.10 Ohm in the whole loop of charger and cable, 13.2 at 0.07, 18.1 at 0.05** | Rise 71 V/us, peak 10.5 V. Fall: over the limit below about 0.09 Ohm | C; loop resistance and C5 above 5 V assumed | Rise and peak PASS. **Fall: OPEN, not provable.** Only a source that is live before contact, such as a USB-A charger, with a short thick cable can pass the limit; a USB-C charger switches VBUS on after contact. No value on an existing land cures it. README tells the user how to plug in. First board: [BRINGUP.md 11.30](../../../firmware/BRINGUP.md#1130-input-voltage-when-a-live-cable-is-plugged-in) |
 | U6 IN, slew at unplug and in a short | U6.5, C5, C58 | The same | Unplug at 2.96 A: 1.5 V/us. **A dead short at the plug: about 25 V/us.** Taken: 2 uF at 5 V, short 20 nH, assumed | 8.5 V/us; **-15 in the short** | A | Unplug PASS. **A dead short at the plug is over the limit: a fault, and forbidden** (README "Power", BRINGUP.md section 0) |
-| Inrush | U6.7, CE1 3.3 nF | SR = 2000/C (E p30), 0.5-0.61 V/ms typical (E p12) | 0.17 A nominal, 0.06 to 0.38 A over the spread, calculated in [STARTUP.md](STARTUP.md). Then 0.1 ms at the limit of U6 while U8 and U3 start | at most 0.38 A during the ramp | C | PASS |
+| Inrush | U6.7, CE1 3.3 nF | SR = 2000/C (E p30), 0.5-0.61 V/ms typical (E p12) | 0.14 A nominal, 0.05 to 0.32 A over the spread, calculated in [STARTUP.md](STARTUP.md). Then 0.1 ms at the limit of U6 while U8 and U3 start | at most 0.32 A during the ramp | C | PASS |
 | TYPEC2 role | U7.3, RP4 4.7k to +3V3 | PORT high = DFP, 4.7k (T p5) | 4.7k | - | D | PASS |
 | TYPEC2 controller supply | U7.12 +3V3, U7.11 GND | 2.7-5 V, ramp within 25 ms (T p4) | 3.236-3.401 V, 1.2 ms | 0.5 V | D | PASS |
 | VBUS only after attach | U7.9 -> Q2 -> U4.A1, R44 100k | ID low on attach (T p5) | Off by default | - | D | PASS |
@@ -461,59 +528,69 @@ SoC power that holds a limit: 70 C 0.76 W / 0.32 W (25 / 40 C air), 105 C 1.77 W
 Stays an assumption until R9: SYS current (BRINGUP.md 11.3), power of the DRAM interface and of the rest of the board. The conditions that come out above 105 C at the SoC or 95 C at the DRAM go into the list in README, "Heat".
 
 #### Temperature map of the board
-**Calculated, not measured.** `python tools/rescope/field.py BOARD.kicad_pcb --png MAP.png`, 8 minutes. Layouts in progress, **not the release board**: M b25 (md5 fff88868), D base_d25 (md5 fe084bae). On the release board the output replaces this table.
+**Calculated, not measured.** `python tools/rescope/field.py BOARD.kicad_pcb --png MAP.png`, 15 minutes. Layout in progress, **not the release board**: h12b (md5 1b384b66). On the release board the output replaces this table. C, middle and range of the assumptions.
 
-| Condition | Heat | Layout | SoC junction, C (range) | Memory | PMIC | U3 (range) | Radio | Board, mean | SoC with a heatsink of 126 / 24 C/W | Heatsink 24 C/W and fan: SoC / memory / PMIC / U3 / radio / U8 | SoC in a closed case | From idle to 70 C |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Four busy cores, 25 C air | 1.68 W | M | **87** (82 to 94) | 61 | 73 | 56 (53 to 61) | 56 | 56 | 75 / 56 | 50 / 39 / 51 / 41 / 34 / 34 | 102 | 12 to 13 s |
-| Four busy cores, 25 C air | 1.68 W | D | **85** (81 to 93) | 58 | 70 | 61 (57 to 66) | 57 | 55 | 76 / 56 | 51 / 38 / 48 / 43 / 36 / 31 | 102 | 13 to 15 s |
-| The same with radio and HDMI, 25 C air | 2.21 W | M | **95** (89 to 103) | 67 | 80 | 61 (57 to 67) | 80 | 63 | 82 / 60 | 53 / 42 / 54 / 44 / 52 / 47 | 114 | 12 to 13 s |
-| The same with radio and HDMI, 25 C air | 2.21 W | D | **93** (87 to 101) | 64 | 80 | 65 (61 to 71) | 77 | 63 | 82 / 60 | 53 / 40 / 55 / 45 / 53 / 46 | 114 | 13 to 15 s |
-| Everything in use, 1008 MHz, SYS 0 W, 25 C air | 5.84 W | M | **159** (148 to 192) | 113 | 141 | 127 (116 to 143) | 148 | 108 | 138 / 96 | 83 / 70 / 97 / 95 / 99 / 91 | 200 | 3 to 4 s |
-| Everything in use, 1008 MHz, SYS 0 W, 25 C air | 5.84 W | D | **152** (141 to 184) | 110 | 141 | 138 (127 to 156) | 134 | 108 | 136 / 95 | 81 / 68 / 98 / 100 / 93 / 96 | 197 | 4 to 5 s |
-| Everything in use, 1008 MHz, SYS 1.5 W, 25 C air | 7.71 W | M | **215** (201 to 253) | 136 | 184 | 137 (126 to 154) | 167 | 128 | 188 / 128 | 113 / 82 / 129 / 101 / 109 / 99 | 263 | 1 to 2 s |
-| Everything in use, 1008 MHz, SYS 1.5 W, 25 C air | 7.71 W | D | **207** (193 to 244) | 130 | 181 | 151 (140 to 170) | 156 | 128 | 186 / 127 | 112 / 78 / 127 / 107 / 106 / 101 | 260 | 2 to 3 s |
-| Everything in use, 480 MHz, SYS 0 W, 25 C air | 4.94 W | M | **131** (122 to 162) | 101 | 120 | 121 (111 to 137) | 138 | 99 | 114 / 81 | 68 / 64 / 81 / 93 / 95 / 88 | 168 | 8 to 10 s |
-| Everything in use, 480 MHz, SYS 0 W, 25 C air | 4.94 W | D | **124** (116 to 154) | 100 | 122 | 131 (121 to 149) | 123 | 98 | 111 / 79 | 67 / 63 / 84 / 97 / 87 / 94 | 164 | 10 to 11 s |
-| Everything in use, 480 MHz, SYS 1.5 W, 25 C air | 6.82 W | M | **189** (176 to 224) | 125 | 164 | 132 (121 to 149) | 158 | 119 | 164 / 113 | 99 / 76 / 114 / 98 / 104 / 95 | 234 | 2 to 3 s |
-| Everything in use, 480 MHz, SYS 1.5 W, 25 C air | 6.82 W | D | **181** (169 to 216) | 120 | 163 | 145 (134 to 164) | 146 | 119 | 163 / 112 | 97 / 74 / 113 / 104 / 100 / 99 | 231 | 2 to 3 s |
-| Four busy cores, 40 C air | 1.68 W | M | **100** (95 to 107) | 74 | 87 | 70 (67 to 74) | 69 | 69 | 89 / 70 | 65 / 54 / 66 / 56 / 49 / 49 | 114 | at once |
-| Four busy cores, 40 C air | 1.68 W | D | **99** (94 to 106) | 72 | 83 | 74 (71 to 79) | 70 | 69 | 90 / 70 | 65 / 52 / 63 / 57 / 51 / 46 | 114 | at once |
-| The same with radio and HDMI, 40 C air | 2.21 W | M | **108** (102 to 116) | 80 | 93 | 75 (71 to 80) | 93 | 77 | 96 / 74 | 68 / 57 / 69 / 58 / 67 / 61 | 126 | at once |
-| The same with radio and HDMI, 40 C air | 2.21 W | D | **106** (100 to 114) | 77 | 93 | 79 (75 to 84) | 91 | 76 | 96 / 74 | 68 / 55 / 69 / 60 / 67 / 60 | 125 | at once |
-| Everything in use, 1008 MHz, SYS 0 W, 40 C air | 5.84 W | M | **170** (160 to 202) | 125 | 153 | 139 (129 to 154) | 159 | 120 | 151 / 110 | 97 / 84 / 110 / 109 / 113 / 105 | 209 | at once |
-| Everything in use, 1008 MHz, SYS 0 W, 40 C air | 5.84 W | D | **163** (153 to 195) | 122 | 153 | 150 (140 to 167) | 146 | 120 | 148 / 108 | 95 / 82 / 112 / 114 / 107 / 110 | 205 | at once |
-| Everything in use, 1008 MHz, SYS 1.5 W, 40 C air | 7.71 W | M | **226** (212 to 262) | 147 | 195 | 149 (138 to 165) | 177 | 139 | 200 / 142 | 127 / 96 / 142 / 114 / 122 / 112 | 270 | at once |
-| Everything in use, 1008 MHz, SYS 1.5 W, 40 C air | 7.71 W | D | **218** (205 to 253) | 141 | 192 | 162 (151 to 181) | 167 | 139 | 198 / 140 | 126 / 92 / 141 / 120 / 119 / 114 | 268 | at once |
-| Everything in use, 480 MHz, SYS 0 W, 40 C air | 4.94 W | M | **142** (134 to 173) | 113 | 132 | 133 (124 to 148) | 149 | 110 | 127 / 95 | 83 / 78 / 95 / 107 / 109 / 102 | 177 | at once |
-| Everything in use, 480 MHz, SYS 0 W, 40 C air | 4.94 W | D | **136** (128 to 165) | 112 | 133 | 143 (134 to 160) | 135 | 110 | 124 / 93 | 81 / 77 / 98 / 111 / 101 / 108 | 173 | at once |
-| Everything in use, 480 MHz, SYS 1.5 W, 40 C air | 6.82 W | M | **199** (187 to 234) | 136 | 175 | 144 (134 to 160) | 169 | 130 | 176 / 127 | 113 / 90 / 127 / 112 / 118 / 109 | 242 | at once |
-| Everything in use, 480 MHz, SYS 1.5 W, 40 C air | 6.82 W | D | **192** (181 to 226) | 132 | 174 | 156 (146 to 174) | 157 | 130 | 175 / 125 | 111 / 87 / 127 / 117 / 113 / 112 | 238 | at once |
+| Condition | Heat | Air | U1 junction | UD1 | U2 | U3 | U8 | UW1 | Board, mean / highest | U1, sink 126 / 24 C/W | Sink 24 C/W and fan 2 m/s, U1 / UD1 / U2 / U3 / UW1 / U8 | U1 / UD1, closed case | From idle to 70 C |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Four busy cores, 1.68 W | 1.68 W | 25 C | **83** (78 to 92) | 57 (54 to 63) | 68 (64 to 76) | 59 (55 to 64) | 48 (46 to 51) | 57 (53 to 61) | 55 / 71 C | 74 / 55 C | 50 / 37 / 47 / 41 / 36 / 32 C | 100 / 74 C | 16 to 20 s |
+| The same with radio and HDMI, 2.21 W | 2.21 W | 25 C | **91** (85 to 100) | 63 (59 to 69) | 79 (73 to 88) | 64 (60 to 69) | 58 (55 to 62) | 76 (71 to 84) | 63 / 79 C | 81 / 60 C | 53 / 40 / 53 / 43 / 51 / 39 C | 112 / 84 C | 15 to 18 s |
+| Everything in use, 1008 MHz, SYS 0 W | 6.02 W | 25 C | **151** (140 to 186) | 111 (102 to 130) | 145 (133 to 179) | 131 (121 to 150) | 113 (105 to 127) | 134 (124 to 156) | 110 / 144 C | 136 / 96 C | 82 / 69 / 101 / 93 / 92 / 78 C | 196 / 155 C | 4 to 5 s |
+| Everything in use, 1008 MHz, SYS 1.5 W | 8.06 W | 25 C | **206** (191 to 246) | 131 (121 to 153) | 186 (170 to 224) | 145 (135 to 166) | 124 (116 to 140) | 157 (145 to 181) | 131 / 183 C | 186 / 128 C | 112 / 80 / 131 / 101 / 106 / 84 C | 260 / 184 C | about 2 s |
+| Everything in use, 480 MHz, SYS 0 W | 5.06 W | 25 C | **124** (115 to 156) | 100 (93 to 119) | 125 (115 to 156) | 123 (114 to 142) | 107 (99 to 121) | 122 (113 to 143) | 100 / 124 C | 112 / 80 C | 67 / 64 / 87 / 89 / 85 / 75 C | 164 / 140 C | 10 to 13 s |
+| Everything in use, 480 MHz, SYS 1.5 W | 7.09 W | 25 C | **180** (167 to 218) | 122 (112 to 142) | 167 (152 to 203) | 139 (128 to 158) | 119 (111 to 134) | 146 (135 to 170) | 122 / 165 C | 162 / 113 C | 98 / 75 / 117 / 97 / 99 / 81 C | 230 / 171 C | 2 to 3 s |
+| Four busy cores, 1.68 W | 1.68 W | 40 C | **97** (92 to 105) | 71 (68 to 77) | 82 (78 to 89) | 72 (69 to 77) | 62 (59 to 65) | 70 (67 to 74) | 69 / 85 C | 88 / 70 C | 65 / 52 / 62 / 56 / 51 / 47 C | 112 / 86 C | at once |
+| The same with radio and HDMI, 2.21 W | 2.21 W | 40 C | **104** (98 to 113) | 76 (72 to 82) | 92 (86 to 101) | 77 (74 to 83) | 71 (69 to 75) | 89 (84 to 96) | 76 / 93 C | 95 / 74 C | 67 / 55 / 68 / 58 / 66 / 54 C | 123 / 95 C | at once |
+| Everything in use, 1008 MHz, SYS 0 W | 6.02 W | 40 C | **162** (152 to 196) | 122 (115 to 141) | 157 (145 to 189) | 142 (133 to 161) | 124 (117 to 138) | 145 (136 to 167) | 122 / 155 C | 148 / 109 C | 96 / 83 / 115 / 107 / 106 / 92 C | 205 / 164 C | at once |
+| Everything in use, 1008 MHz, SYS 1.5 W | 8.06 W | 40 C | **216** (202 to 256) | 142 (133 to 163) | 196 (181 to 234) | 156 (146 to 176) | 136 (128 to 150) | 168 (157 to 191) | 142 / 194 C | 198 / 142 C | 126 / 94 / 144 / 114 / 119 / 98 C | 267 / 192 C | at once |
+| Everything in use, 480 MHz, SYS 0 W | 5.06 W | 40 C | **136** (127 to 167) | 112 (105 to 130) | 137 (127 to 167) | 135 (127 to 153) | 119 (112 to 132) | 134 (125 to 154) | 112 / 136 C | 124 / 94 C | 81 / 78 / 101 / 103 / 99 / 89 C | 174 / 149 C | at once |
+| Everything in use, 480 MHz, SYS 1.5 W | 7.09 W | 40 C | **191** (179 to 228) | 133 (124 to 153) | 178 (164 to 213) | 150 (140 to 169) | 130 (123 to 145) | 157 (147 to 180) | 133 / 176 C | 174 / 126 C | 112 / 88 / 130 / 111 / 113 / 95 C | 238 / 179 C | at once |
 
-Maps for "everything in use, 1008 MHz, SYS 0 W" in 25 C air: [M](field-m-b25.png), [D](field-d-base_d25.png).
+[Map](field-h12b.png) for "everything in use, 1008 MHz, SYS 0 W" in 25 C air.
 
-- **Everything in use** is the planned load of 1c without a pause: CPU, DRAM, radio sending, SD card, HDMI and 0.5 A on TYPEC2, SYS at 0 W or at the planned 1.5 W. In 25 C air at 480 MHz the board gets to 98 C on average with SYS at 0 W and to **119 C with 1.5 W**. The SoC (limit 105 C) and the memory (95 C) then pass their limits in both cases. The PMIC (125 C) passes its limit with 1.5 W; the radio (125 C) on M in both cases, on D with 1.5 W. U8 (125 C) is at 119 (M) and 125 C (D) with 0 W, at its limit, and over it with 1.5 W: 133 and 135 C.
+- **Correction of 30 Dec: the heat of "everything in use" was too low**, by 0.35 W at the peak (7.71 instead of 8.06 W). The energy balance at the plug found it. Flash and small loads of +3V3 were missing (0.16 W); U3 counted at 85 % left a part of the loss of the planned 80 % for U2 and U3 together to nobody (0.13 W); U6, copper and the reserve on +5V1 (0.06 W). Now the sum is what goes in at the plug less what leaves through TYPEC2 and HDMI, held by a test. On h12b at 25 C air, old and new, 480 MHz and SYS 1.5 W: board 119 and 122 C, SoC 177 and 180, PMIC 158 and 167, radio 143 and 146, U3 137 and 139, memory 119 and 122, U8 117 and 119. Earlier maps with the old heat: [M b25](field-m-b25.png), [D base_d25](field-d-base_d25.png).
+- **Everything in use** is the planned load of 1c without a pause: CPU, DRAM, radio sending, SD card, HDMI and 0.5 A on TYPEC2, SYS at 0 W or at the planned 1.5 W. In 25 C air at 480 MHz the board gets to 100 C on average with SYS at 0 W and to **122 C with 1.5 W**. The SoC (limit 105 C) and the memory (95 C) then pass their limits in both cases, the PMIC (125 C) is at its limit and at 167 C. The radio (125 C) is at 122 and 146 C, U8 (125 C) at 107 and 119 C.
 - **What guards it:** the firmware slows down after seconds and shuts down at 105 C at the SoC. The other parts have no guard in the firmware. By their sheets U3 stops itself at 160 C (B) and the radio chip sends less when hot (C p85); the shutdown of the PMIC is off by default (1a), and nothing watches the memory.
 - **U3 may exceed 125 C, it is not certain.** Its load is that of 1c: 0.566 A, each part at its maximum at the same time (radio 0.32 A, sending all the time, SD card 0.2 A, flash 0.025 A). The 0.17 A of the 3.3 V pins is not in it, because the 0.5 A on TYPEC2 uses the budget. The efficiency is not known to be better than the 85 % that BRINGUP 11.11 asks; the typical curve gives 94 to 96 %. At 480 MHz, 25 C air:
 
-| U3, junction | D, SYS 0 / 1.5 W | M, SYS 0 / 1.5 W |
-|---|---|---|
-| 45 C/W to the board, 85 % (in the table above) | 132 / 146 C | 123 / 134 C |
-| 45 C/W, 94 % (typical) | 100 / 115 C | 92 / 103 C |
-| 130 C/W, the sheet's value to the case, 85 % | 162 / 175 C | 151 / 161 C |
-| 130 C/W, 94 % | 110 / 124 C | 101 / 112 C |
-| 45 C/W, 85 %, GND pour of 13 to 15 mm2 at pin 2 with 8 (D) or 3 (M) more vias | 126 / 140 C | 115 / 126 C |
+| U3, junction, h12b | SYS 0 / 1.5 W |
+|---|---|
+| 45 C/W to the board, 85 % (in the table above) | 123 / 139 C |
+| 45 C/W, 94 % (typical) | 99 / 115 C |
+| 130 C/W, the sheet's value to the case, 85 % | 151 / 166 C |
+| 130 C/W, 94 % | 109 / 124 C |
 
-  Cells of 0.25 mm, up to 2 K over the table above.
-- **Four busy cores alone** stay at 85 to 87 C in 25 C air. N1 measured about 80 C in 24.4 C air at 1.0 to 1.2 GHz: the model is 5 to 9 K too warm there.
+- **Four busy cores alone** reach 83 C in 25 C air. N1 measured about 80 C in 24.4 C air at 1.0 to 1.2 GHz: the model is about 3 K warmer there.
+
+**Air temperature and the 1008 MHz cap**, no heatsink, open board, same layout. Middle (range of the assumptions), air at which the SoC reaches:
+
+| At 1008 MHz | 70 C, slowing down starts | 105 C, shutdown |
+|---|---|---|
+| Four busy cores, 1.68 W | 10 C (0 to 16) | 49 C (40 to 54) |
+| The same with radio and HDMI, 2.21 W | 2 C (-10 to 9) | 42 C (30 to 48) |
+| Everything in use | over it at every air temperature from 0 C up | the same |
+
+The second column holds if the clock stayed at 1008 MHz; slowing down lowers the heat. N1 measured 80 C where the model gives 83, see below.
+
 - **Against the lumped model:** 1.68 W warms the board by 18 K per W on average, 5b takes 19 (14 to 29). The SoC gets hotter than in 5a, because its heat does not spread evenly.
-- **A heatsink of 24 C/W** brings the SoC to 70 C at 40 C air with four busy cores, as 5a says. With everything in use at 1008 MHz and SYS 0 W it does not: 95 to 110 C. **With a fan as well** (2 m/s along both faces, assumed) every part stays inside its limit in 25 C air at 480 MHz (middle of the assumptions, no range calculated), also with SYS at 1.5 W: SoC 97 to 99 C. In 40 C air that holds only with SYS at 0 W.
-- **A closed case** makes the SoC about 15 K hotter with four busy cores and 35 to 50 K with everything in use.
+- **A heatsink of 24 C/W** brings the SoC to 70 C at 40 C air with four busy cores, as 5a says. With everything in use at 1008 MHz and SYS 0 W it does not: 96 C, and 109 C in 40 C air. **With a fan as well** (2 m/s along both faces, assumed) every part stays inside its limit in 25 C air at 480 MHz (middle of the assumptions, no range calculated), also with SYS at 1.5 W: SoC 98 C, PMIC 117 C. In 40 C air that holds only with SYS at 0 W.
+- **Heatsink and PMIC** (h12b, 25 C air, middle, C; everything in use at 480 MHz, SYS 0 / 1.5 W; `field.py`, for the wide one both parts on one plate of 24 C/W):
+
+| | U1 | U2 | UD1 | UW1 |
+|---|---|---|---|---|
+| None | 124 / 180 | 125 / 167 | 100 / 122 | 122 / 146 |
+| Fan alone, 2 m/s | 95 / 146 | 96 / 132 | 73 / 89 | 93 / 113 |
+| 24 C/W on U1 | 80 / 113 | 108 / **142** | 84 / 98 | 107 / 125 |
+| 24 C/W on U1, fan | 67 / 98 | 87 / 117 | 64 / 75 | 85 / 99 |
+| 24 C/W on U1 and U2 | 82 / 116 | 82 / 109 | 84 / 98 | 100 / 117 |
+| 24 C/W on U1 and U2, fan | 69 / 101 | 69 / 93 | 64 / 75 | 81 / 94 |
+
+  A sink on U1 alone cools U2 only through the board. For the wide one U2 has a pad of 0.5 mm with 3 W/(m K) on 3 x 3 mm, 18.5 C/W. Heights by the 3D models: U1 1.25, U2 0.76, LP1 and LP3 1.0, UW1 1.51, TYPEC1 and TYPEC2 3.23 mm. So it needs that pad, clears LP3 by 0.25 mm and has to leave out UW1 and the sockets. Its effect on the antenna is not calculated.
+- **A closed case** makes the SoC about 17 K hotter with four busy cores and 40 to 54 K with everything in use.
 - **How:** copper and laminate of all six layers in cells of 0.5 mm, read from the saved fills, tracks, lands and vias at 0.05 mm, with every plated barrel. The heat that a cell passes on lies between two bounds, and the middle is taken. Natural convection on both faces of a horizontal board (Goldstein, Sparrow and Jones 1973; McAdams) and radiation, each cell at its own temperature.
 - **Package paths**, junction to board / to case in C/W: U1 15.4 / 13.47 (H p57), U2 6.82 / 12.32 (X p10), U8 23.4 / 36.4 (K p5), UW1 15.38 / 7.16 (C p85: the chip alone, not the module), U4 39.5 / 1.4 (L p5), U6 27.6 (E p8). U3: its sheet gives 170 to the air and 130 to the case (B p2), nothing to the board. 45 is taken from TI's converters in the same SOT23-5: [TLV62568](https://www.ti.com/lit/ds/symlink/tlv62568.pdf) 44.5 (191.6 to the air, 141.4 to the case), [TLV62569](https://www.ti.com/lit/ds/symlink/tlv62569.pdf) 41.2 (188.2, 137.5). Memory: no source, its row is the board at its lands.
 - **Top of a part:** the box around its lands, exact also for a part smaller than a cell. Until 30 Dec whole cells were counted: a small part such as U4 could get no top at all, and the tool stopped. U6 and TF1 have no value for the way to the top, so all their heat goes into the board. A part of the list that does not lie on the board is an error.
-- **Assumed**, with the range in brackets that makes the range of the SoC: convection +/-20 %; emissivity 0.9 (0.8 to 0.95); laminate 0.23 W/(m K) across (to 0.30); DRAM interface 0.53 W (to 0.94); efficiency 80 % for U2, 85 % for U3, 90 % for U8; 0.25 W in the copper; how the 1.68 and 2.21 W of N1 divide among the parts. Time: 0 to 4 J/K of connectors. Case: 75 x 36 x 14 mm of plastic without vents, 4 mm of air on both sides.
-- **Left out:** plugs and cables, which take heat away, and the neighbours of the board. In cells of 0.25 mm the SoC comes out 3 to 4 K hotter and U8 up to 7 K.
+- **Assumed**, with the range in brackets that makes the range of the SoC: convection +/-20 %; emissivity 0.9 (0.8 to 0.95); laminate 0.23 W/(m K) across (to 0.30); DRAM interface 0.53 W (to 0.94); efficiency 80 % for U2 and U3 together, 85 % for U3 alone, 90 % for U8; heat of plug contacts, copper and small loads spread over the board (0.46 W at the peak); how the 1.68 and 2.21 W of N1 divide among the parts. Time: 0 to 4 J/K of connectors. Case: 75 x 36 x 14 mm of plastic without vents, 4 mm of air on both sides.
+- **Left out:** plugs and cables, which take heat away, and the neighbours of the board. On the earlier layouts, in cells of 0.25 mm the SoC comes out 3 to 4 K hotter and U8 up to 7 K.
 - **Checked** in `tools/test_field_6l.py`: an even board, a strip heated at one end (fin of the textbook), warming up (exponential), laminate and barrels from face to face, cut copper. The SoC on the board of JESD51-7 gives 26.5 to 30.3 C/W to the air; its data sheet says 27.26 (H p57).
 
 ### 5e. Narrow power copper
@@ -671,7 +748,7 @@ RW1 to RW5 (10k from +3V3 on WL_SDIO_CMD and D0 to D3) are gone since 29 Dec. Th
 - **The other two boards have 33 Ohm:** MangoPi MQ-Quad (R2 sheet 1, H616, radio with the pinout of ours) and Yuzuki Chameleon (R3 sheet 3, H616). **None of the three has the 5.6 pF.**
 - **Decided by the coordinator and applied: R33 = 33 Ohm, C295794** (Yageo RC0201FR-0733RL, 1 %, same 0201 land). With 15 pF at the radio (assumed) the clock edge comes about 0.35 ns later than with 10 Ohm, of a period of 20 ns at 50 MHz.
 - **The 5.6 pF of the guide are missing on purpose.** They would need a new place at U1, and none of the three boards has them. If the radio is deaf near the clock's harmonics on the first board, the first remedy is a weaker drive of PG0 in the device tree.
-- **RS4 (SD clock) keeps 10 Ohm.** The guide asks for a series resistor near the SoC there and gives no value (G p12 section 1.10, p18 section 2.9). R1 has 10 Ohm.
+- **RS4 (SD clock) is 33 Ohm since 30 Dec 2026, the same C295794; it was 10 Ohm.** The guide asks for a series resistor near the SoC there and gives no value (G p12 section 1.10, p18 section 2.9). R1 has 10 Ohm. A published H616 board that runs has 33 Ohm, and so do three drawings of the same family. At 40 MHz clock low is 9.01 ns with it, limit 7; section 9 has the figures.
 
 ## 7. HDMI
 | Check | Netlist | Requirement (source) | Ours | Margin | Basis | Result |
@@ -769,19 +846,25 @@ TV-out (1d) is not used, and its supply is inside its limits since U10.
 
 | Link | Limit (source) | Calculated | Assumed | Basis | Result |
 |---|---|---|---|---|---|
-| **DRAM at 480 MHz** (DDR3-960), CL7 or CL8 with CWL6 (board D h12, MD5 c6dbb561). Row R-DDR | Setup and hold of the memory (D). At tCK 1.875 to below 2.5 ns D allows only CL7 or CL8 with CWL6. **What the SoC itself needs is not published** | Time left for the SoC, least of setup and hold, with our settings: **write 115 ps, read 96 ps, commands 113 ps**. No setting of our firmware fails, **if its codes mean the ohms of the next column**; write already fails at 45 Ohm. Details and the reference board below | Drive of our settings: data 29 to 40 Ohm, commands 29 to 40 Ohm, SoC termination 128 or 200 Ohm, edge 114 or 400 ps, package, 100 ps skew between its outputs. What the codes mean in Ohm is inferred, not published. Noise of many lines switching is left out | A | **OPEN, not provable.** Support: the reference board, below. Memory test with 0 errors, BRINGUP.md section 5 |
+| **DRAM at 480 MHz** (DDR3-960), CL7 or CL8 with CWL6 (board D h12, MD5 c6dbb561). Row R-DDR | Setup and hold of the memory (D). At tCK 1.875 to below 2.5 ns D allows only CL7 or CL8 with CWL6. **What the SoC itself needs is not published** | Time left for the SoC, least of setup and hold, with our settings: **write 115 ps, read 91 ps, commands 113 ps**. No setting of our firmware fails, **if its codes mean the ohms of the next column**; write already fails at 45 Ohm. Details and the reference board below | Drive of our settings: data 29 to 40 Ohm, commands 29 to 40 Ohm, SoC termination 48 to 75 Ohm (code 0x08; 36 Ohm costs up to about 30 ps on read), edge 114 or 400 ps, package, 100 ps skew between its outputs. What the codes mean in Ohm is inferred, not published. Noise of many lines switching is left out | A | **OPEN, not provable.** Support: the reference board, below. Memory test with 0 errors, BRINGUP.md section 5 |
 | **HDMI 720p60, 1080p60** | Eye mask TP1, HDMI 1.3a | 98 mV or more over the mask; skew in a pair at most 3 ps of 101 ps allowed at 1080p60 | Drive, edge, pad capacitance. Connector and coupling between pairs are left out | A | **OPEN**, positive in every assumed case |
 | **HDMI 2160p30** | the same | -6 to +156 mV over the mask. Below 0 only without termination in the SoC | the same | A | **OPEN, not promised** |
 | **HDMI 2160p60** | The 1.3a mask, used beyond its range: HDMI 2.0 text not at hand | HTX1 is 9 mV under the mask in every assumed case; return loss 7.4 to 7.8 dB | the same | A | **Not supported** |
 | **USB 2.0 high speed, sending** | Template 1 at the connector (U 7.1.2.2) | Over the mask at worst: USB0 29 mV, USB1 35 mV, USB2 30 mV, USB3 29 mV | Edge 300 or 500 ps, SoC capacitance 1 to 10 pF | A | **OPEN**, positive in every assumed case |
 | **USB 2.0 high speed, receiving** | 150 mV at the ball: template 6, a recommendation (U 7.1.2.2). The compulsory template 4 applies at the connector. The squelch lifts at 100 to 150 mV | **136 to 138 mV at worst, under the 150 mV**, on all four ports; 154 to 156 mV at best. Starts from the least eye of template 4, 150 mV at the connector | SoC capacitance 1 to 10 pF | A | **OPEN: under the recommended value in the worst case** |
 | **USB 2.0 high speed, impedance from the connector** | Outside 70 to 110 Ohm for at most 800 ps at once (U 7.1.6.2) | With 1 pF in the SoC at most 254 ps. With 10 pF: USB0 771 ps, USB1 752 ps, USB2 742 ps, USB3 732 ps. ESD parts at their maximum: 0.9 pF on USB0 and USB1 (RClamp0502A), 0.8 pF on USB2 and USB3 | SoC capacitance. The 70 to 110 Ohm and the 800 ps are compulsory; only "at most 10 pF" is a recommendation | A | **OPEN**, inside in every assumed case, 29 ps left on USB0 |
-| **SD card, 50 MHz high speed, 3.3 V: peak voltage of the clock at TF1.5** (U1.K1 over RS4 10 Ohm, three vias; board D h12b, MD5 1b384b66). [Draft B22](../COMMON_ROWS.md) is about the vias alone | At most VDD + 0.3 V and at least -0.3 V (SA p9, SB p3) | **Up to 1.54 V over VDD** with a 15 Ohm driver and an edge of 0.3 ns, and mirrored below 0 V. 0.17 V at 35 Ohm, 1 ns and a 5 pF card. Kept from a 50 Ohm driver up. Without any via 1.46 V: the vias do not decide it | Driver 15 to 70 Ohm, edge 0.3 to 2 ns, package, card 2 to 10 pF. H names no driver resistance. The clamp diodes of the card are left out | A | **OPEN, not provable.** First board: [BRINGUP.md 11.29](../../../firmware/BRINGUP.md#1129-sd-card-clock-at-the-card). RS4 at 22, 27 and 33 Ohm is under study |
-| **SD card, set-up at the card** (same board and case) | At least 6 ns (SA p11, SB p7) | From a 25 Ohm driver up at least 7.86 ns on every line. **At 15 Ohm D0 has 5.93 ns, 0.07 ns too little,** and D3 6.06 ns. Without vias they have 6.28 and 6.32 ns: **here the vias matter** (D0 has 4, D3 has 3). CMD 7.04, D2 7.59, D1 7.84 ns | The same. Clock and data have the same driver, edge and load. At opposite ends of the range D0 would have 5.19 ns; that is not expected within one chip. Output delay of U1 at its most, 10 ns, skew 0.625 ns on top (H p42) | A | **OPEN: missed in one corner** |
-| **SD card, hold at the card** (same board and case) | At least 2 ns (SA p11, SB p7) | At least 3.09 ns (D1) | The same. **Starts from the typical output delay of U1, 5 ns: H p42 names no minimum.** With clock and data at opposite ends of the range 2.38 ns (D1) | A | **OPEN, not provable** |
+| **SD card, 40 MHz high speed, 3.3 V: clock at TF1.5** (U1.K1 over RS4 33 Ohm). Firmware of 30 Dec: clock at drive level 3, CMD and data at level 0. **Route planned for h14, not h14 itself:** `v2`, MD5 9ec0caf9. [Draft B22](../COMMON_ROWS.md) is about the vias alone | High and low at least 7 ns, edges at most 3 ns (SA p11, SB p7). At most VDD + 0.3 V and at least -0.3 V (SA p9, SB p3) | At 45 % duty, all neighbours switching at once: **low 9.01, high 10.21 ns**, edge 1.77 ns. Without neighbours 9.31, 10.40, 1.49. No overshoot. With RS4 47 Ohm low 8.79 ns. **The firmware before, 50 MHz at level 2, missed the 7 ns:** 5.91 ns on h13, 4.90 with neighbours | Clock driver 31.5 to 65 Ohm. The user manual prints ohms for this pin, PF2 (HU p705); its section 9.6.3.4 (p694, 695) can be read as other values. Both are covered, +/-30 % is ours. Edge 0.3 to 2 ns, package, card 2 to 10 pF. The clamp diodes of the card are left out | A | Inside by calculation, **to be repeated on h14.** First board: [BRINGUP.md 11.29](../../../firmware/BRINGUP.md#1129-sd-card-clock-at-the-card) |
+| **SD card, peak voltage of CMD and data at the card** (same route and firmware) | At most VDD + 0.3 V and at least -0.3 V (SA p9, SB p3) | **Up to 1.29 V over VDD** with a 35 Ohm driver, and mirrored below 0 V: D3 1.29, D0 1.26, CMD 1.05, D2 0.63, D1 0.56 V. **Kept on every line from about 65 Ohm up.** These lines have no series resistor. The lowest drive level is in use, so no remedy in the firmware is left | Data driver 35 to 234 Ohm. **The user manual prints no ohms for these pins, only levels:** the range is carried over from PF2 and section 9.6.3.4, +/-30 % is ours. The rest as above | A | **OPEN, not provable.** First board: [BRINGUP.md 11.29](../../../firmware/BRINGUP.md#1129-sd-card-clock-at-the-card) |
+| **SD card, set-up at the card** (same route and firmware) | At least 6 ns (SA p11, SB p7) | At least **7.25 ns** (D0, 234 Ohm driver, all neighbours switching); 7.69 without neighbours | The same. Output delay of U1 at its most, 10 ns, skew 0.625 ns on top (H p42) | A | Inside by calculation, **to be repeated on h14** |
+| **SD card, hold at the card** (same route and firmware) | At least 2 ns (SA p11, SB p7) | At least **3.37 ns** (D1, 35 Ohm driver, all neighbours switching); 3.54 without neighbours | The same. **Starts from the typical output delay of U1, 5 ns: H p42 names no minimum** | A | **OPEN, not provable** |
+| **Radio bus, 40 MHz, 3.3 V: clock at UW1.17** (over R33 33 Ohm; same firmware). **Route planned for h14, not h14 itself:** `s3`, MD5 220fcfe6 | High and low at least 7 ns, edges at most 3 ns (C p82). At most VDDIO + 0.5 V and at least -0.5 V (C p60) | At 45 % duty low 9.54, high 10.14 ns, edge 1.42 ns. No overshoot. With R33 47 Ohm low 9.46 ns. **Without crosstalk** | Clock driver 31.5 to 65 Ohm. **The user manual prints no ohms for PG0 to PG5, only levels (HU p709 to 711):** the range is carried over from PF2 and section 9.6.3.4, +/-30 % is ours. Edge as for the card, radio 2 to 5 pF | A | Inside by calculation, crosstalk not calculated, **to be repeated on h14.** First board: [BRINGUP.md 11.16](../../../firmware/BRINGUP.md#1116-sdio-levels-at-the-radio-without-external-pull-ups) |
+| **Radio bus, peak voltage of CMD and data at UW1** (same route and firmware) | At most VDDIO + 0.5 V and at least -0.5 V (C p60) | **Up to 1.03 V over VDDIO** with a 35 Ohm driver, and mirrored below 0 V: D0 1.03, CMD 0.96, D2 0.91, D3 0.33, D1 0.25 V. **Kept on every line from about 50 Ohm up.** No remedy in the firmware is left | Data driver 35 to 234 Ohm, carried over from PF2 in the same way. Without crosstalk. The other direction, at U1, is neither calculated nor measured | A | **OPEN, not provable.** First board: [BRINGUP.md 11.16](../../../firmware/BRINGUP.md#1116-sdio-levels-at-the-radio-without-external-pull-ups) |
+| **Radio bus, set-up and hold at UW1** (same route and firmware) | At least 6 and 2 ns (C p82) | Set-up at least 8.64 ns (D0), hold at least 3.86 ns (D1). Without crosstalk | Hold starts from the typical output delay of U1, 5 ns: H p42 names no minimum | A | Set-up inside by calculation, **to be repeated on h14. Hold OPEN, not provable** |
 | **Wi-Fi antenna** | Return loss at least 6.0 dB, 2400 to 2480 MHz (checklist R9.10) | Before tuning, with the ground loop of h11: Abracon 4.3 dB at worst, 7.4 median; Johanson 8.1 dB. Less if the loop shifts, section 6b. **Up to h9 the loop is open and no figure applies** | Ground like the maker's; phase of the Abracon part | A | **OPEN. R9, first board** |
 | **Switch nodes of U2 beside the Wi-Fi feed** (board D h8, MD5 1bcd0ad8) | None published. For comparison: 6 dB under the receiver's own noise costs about 1 dB (ITU-R M.1739-0, written for 5 GHz), here -102 dBm in 20 MHz. Above that the loss grows fast, see the next column | Noise at UW1.2 with edges of 1 / 2 / 5 ns: -97 to -76 / -103 to -82 / -111 to -90 dBm. **That costs 2.6 to 20 / 0.8 to 14 / 0.1 to 7 dB of sensitivity** at the assumed noise figure. LX3 (land LP3.1, 0.26 mm away over 1.91 mm) makes nearly all of it. The length limit of the layout test, 2.23 mm, is met | Edges, 5 dB noise figure. Low end: electric coupling alone. High end: current of a matched line, all nodes in step, an antenna that returns 6 dB. Ringing, the fields of the coils and noise over the supply are left out | A | **OPEN, not provable.** First board: lowest signal at 1 and 54 Mbit/s (A p9: -90 and -71 dBm, +/-2 dB) with CPU and memory loaded and idle |
-| **All nets beside the Wi-Fi path, UW1.2 to ANT1** (board D h12, MD5 c6dbb561) | **Our own choice, no published limit found.** Design target: at most 3 dB of sensitivity lost to all sources together, middle case, HDMI on at 1080p60. Also 0.5 mm to every fast net on the same layer and ground beside the path's layer. USB1 may come to 0.2 mm: the lands of TYPEC2 are fixed and the feed runs between them and the balls of U1; the 3 dB still count it | **34 dB with HDMI at 1080p60, 5.3 dB with HDMI off** (ceilings 40 and 21 dB). 720p60, where a harmonic of the HDMI clock lies on 2450 MHz: 30 dB, ceiling 36 dB; the clock alone 7.6 dB. HTX0_P 34 dB, 0.141 mm away for 4.3 mm; LX3 4.4 dB, 0.26 mm; HTX2_P 1.9 dB, 0.67 mm; USB1_DM 1.7 dB, 0.15 mm; LX2 0.5 dB, 0.45 mm; every other net under 0.2 dB. Bluetooth uses the same path and band | Random bits, edges of 200 ps for HDMI and 2 ns for the switch nodes, 4 pF of the coils, 5 dB noise figure. Supply noise and what the antenna picks up through the air are left out | A | **FAIL**, layout has to change |
+| **All nets beside the Wi-Fi path, UW1.2 to ANT1** (board D h12, MD5 c6dbb561) | **Our own choice, no published limit found.** Design target: at most 3 dB of sensitivity lost to all sources together, middle case, HDMI on at 1080p60. Also 0.5 mm to every fast net on the same layer and ground beside the path's layer. USB1 may come to 0.2 mm: the lands of TYPEC2 are fixed and the feed runs between them and the balls of U1; the 3 dB still count it | **34 dB with HDMI at 1080p60, 5.3 dB with HDMI off** (ceilings 40 and 21 dB). 720p60, where a harmonic of the HDMI clock lies on 2450 MHz: 30 dB, ceiling 36 dB; the clock alone 7.6 dB. HTX0_P 34 dB, 0.141 mm away for 4.3 mm; LX3 4.4 dB, 0.26 mm; HTX2_P 1.9 dB, 0.67 mm; USB1_DM 1.7 dB, 0.15 mm; LX2 0.5 dB, 0.45 mm; every other net under 0.2 dB. Bluetooth uses the same path and band | Random bits, edges of 200 ps for HDMI, 2 ns for the switch nodes and, since 30 Dec, 0.8 ns for the SD and SDIO lines (next row; not in the h12 figures), 4 pF of the coils, 5 dB noise figure. Supply noise and what the antenna picks up through the air are left out | A | **FAIL**, layout has to change |
+| **The same with a display at 720p60** (layout candidate for h14, MD5 b8163dda, **not a released board**; to be repeated on h14) | No target of our own: the 3 dB are for 1080p60. Stated as a limit in README | **10.6 dB on Wi-Fi channels 7 to 10** (ceiling 22.7 dB), of it 10.3 dB from the 33rd harmonic of the HDMI clock alone, 2450.25 MHz. Channels 1 to 6 and 11 to 13: at most 2.3 dB (ceiling 22.7 dB). Channels 6 and 11 are close and not proven free | As for h12 above. Channel 20 MHz wide with a sharp edge; the filter of the receiver is not modelled | A | **OPEN, a stated limit.** First board: [BRINGUP.md 11.27](../../../firmware/BRINGUP.md#1127-wi-fi-near-the-boards-own-copper) |
+| **The same with the SD and SDIO clocks counted**, 40 MHz (layout candidate for h14, MD5 b8163dda, **not a released board**; to be repeated on h14) | The same 3 dB. **Which edge is judged is a choice of the coordinator, 30 Dec 2026:** Allwinner publishes none, our range is 0.3 to 2 ns. The 3 dB are for the middle case, so the geometric middle, 0.8 ns, is judged. The fast end, 0.3 ns, is the upper case: stated here, not judged | **0.8 ns: 2.67 dB with the other nets counted to 2 mm, 3.10 dB with every fast net counted to 25 mm.** Upper case, 0.3 ns: 3.40 and 3.77 dB, over the 3 dB. Without these lines 2.56 and 3.00 dB. On the older route file `v2` (MD5 9ec0caf9) 3.28 and 3.90 dB, without these lines 3.18. An earlier issue of this row said 2.59 and 2.76 dB: that gave credit for ground between, and copper far away thinned out the near part. WL_SDIO_CLK makes nearly all of it, 4.9 mm from the feed. Until 30 Dec `rf_neighbours.py` counted nothing further than 2 mm and missed it | 3.3 V swing without credit for the driver or R33; coupling beyond 2 mm extrapolated (about 3.5 dB too high at 4.9 mm against a calculation in a wider box), no credit for ground between on these lines | A | **OPEN, no pass** (coordinator, 30 Dec): over 3 dB with every net counted. The coupling far away has to be calculated instead of extrapolated, with an independent check, and all of it repeated on h14. Not provable, the edge is not published |
 | **Supply at the SoC and memory** | Ripple of G p9; memory current steps of D | Capacitors at their worst, regulator loop at 300 kHz (assumed), the whole maximum of a rail as one step in 100 ns: SYS 1.6 A and memory 0.2 A are held. **Not covered: CPU 1.72 of 1.8 A** (1.8 A is the 1.5 GHz figure, the cap is 1008 MHz), **AVCC 0.07 of 0.1 A**; the 0.1 A are the guide's total for all 1.8 V pins, AVCC's own share is not published. With the capacitors of 30 Dec, on h12b: VCC_IO 0.23 of 0.2 A and +1V8 0.105 of 0.1 A are held (0.19 and 0.097 before). At a loop of 200 kHz they are not: VCC_IO 0.19, +1V8 0.084 A. Radio (0.32 A): 20.6 of 29.8 mV; it holds up to 0.47 A, but not radio and SD card (0.52 A) starting at the same instant. The 29.8 mV start at 3.236 V and do not hold back 30 mV for the load and line regulation of U3 (section 1d). SD card (0.2 A): 20.5 of 62.5 mV | Loop of the regulators, capacitors at the makers' typical curves | A | **OPEN** |
 
 **The DRAM row and the reference board.** Least time left, in ps, by the same script with the same assumptions. The reference is H616_DDR3 of Kononenko-K, which boots Linux at **720 MHz** [by its author's report](https://github.com/Kononenko-K/Allwinner_H616_Devboard/issues/2). No memory stress test of it is known.
@@ -792,17 +875,17 @@ The return current of a line that changes planes is bounded on two sides: only t
 | Write, edge 114 ps | capacitors | 115 / 198 | no eye / no eye | no eye / no eye |
 | Write, edge 400 ps | capacitors | 161 / 208 | 95 / 137 | -48 / -11 |
 | Write, both edges | planes | **200** / 233 | **205** / 197 | 57 / 53 |
-| Read | capacitors | 96 / 122 | -117 / 93 | no eye / 8 |
-| Read | planes | **110** / 123 | **128** / 97 | 32 / 11 |
+| Read, SoC termination 48 to 75 Ohm | capacitors | 91 / 109 | -149 / 80 | -246 / -7 |
+| Read, SoC termination 48 to 75 Ohm | planes | **102** / 110 | **117** / 84 | 22 / -5 |
 | Commands (CS, CKE, ODT for one clock), edge 114 ps | capacitors | 113 | no eye | no eye |
 | Commands, edge 400 ps | capacitors | 603 | 603 | 246 |
 | Commands, both edges | planes | **603** | **642** at 31 Ohm | 297 at 31 Ohm |
 
-- **Where ours is not better than the reference at the same clock:** byte 0 on write and read and the commands, in the bound with joined planes. The difference is 5, 18 and 39 ps. Everywhere else ours is equal or better.
+- **Where ours is not better than the reference at the same clock:** byte 0 on write and read and the commands, in the bound with joined planes. The difference is 5, 15 and 39 ps. Everywhere else ours is equal or better.
 - **At the clock at which each board runs, ours has more time left in every line of the table.** So a board that works has less than ours by this calculation. That is support, not proof: the calculation may be too strict for both, and the DRAM of the reference is another type.
 - **What would fail on ours,** in the bound with capacitors only: data drive from **45 Ohm** on with edges of 114 ps (byte 0: 230 ps too late, and 5 ps too late even with the strobe in the middle, so training does not save it; 50 and 55 Ohm are worse), 60 Ohm with edges up to 200 ps, and command drive of 17 Ohm with edges of 114 to 150 ps (14 ps left at 200 ps, 758 at 300) or of 15 Ohm with edges up to 250 ps. The firmware set the commands to code 0x1c12 until 30 December. One of its two bytes means about 17 or 24 Ohm. It is 0x0e0e now, like the Orange Pi Zero 2 (H616, DDR3) and the reference; 0x1c12 is trial 2 in BRINGUP.md section 5.
 - **The step from 40 to 45 Ohm is small, and the ohms are inferred.** At 40 Ohm write has 115 ps left. So the limit lies just above the range that we assume for our data drive code 0x0e. The reference board runs the same code.
-- Training of each data bit puts the strobe in the middle: then write has 165 and read 194 ps. Commands are not trained. Spare voltage is least at DM1: 21 mV at 40 Ohm and 114 ps.
+- Training of each data bit puts the strobe in the middle: then write has 165 and read 176 ps. Commands are not trained. Spare voltage is least at DM1: 21 mV at 40 Ohm and 114 ps.
 
 Scripts: `ddr_eye.py --clock 480 --return both`, `pair_link.py hdmi` and `usb`, `antenna_link.py`, `lx_coupling.py`, `rf_neighbours.py`, `pdn.py`, all in `tools/rescope/`. The GND via at (144.80, 110.05) that the DRAM row needs is on the board.
 
@@ -830,4 +913,4 @@ For 1.0 mm it gives about **1550 at 1000 microstrain/s, 1230 at 5000 and 1090 at
 - **Note 1: a loose spacer helps only when the HAT is pressed on.** For pulling it off, these rows hold only while the board is held down at the header by hand.
 - The same force strains the 1.0 mm board 2.3 to 2.6 times as much. The yardstick rises by 1.27 only.
 - Only bending up and down is calculated, not a sideways moment. Real corners of a BGA see more than the mean of a 1 mm cell; the parts on the board make it stiffer.
-- **Spacer:** 16 x 6 mm, the middle 16 mm of the header row, from the board edge inwards. On the back of h12b, and of the unfinished h13 of 30 Dec, the nearest parts are RC3 (0.70 mm), R19 (0.81), RS4 (1.12), RC5 (1.19) and CD1 (1.24). Only the header's legs are inside (`tools/rescope/spacer.py`). Check it again on h13 and confirm on h14, the release board.
+- **Spacer:** 16 x 6 mm, the middle 16 mm of the header row, from the board edge inwards. On the back of h12b and of h13 (md5 f286568a) the nearest parts are RC3 (0.70 mm), R19 (0.81), RS4 (1.12), RC5 (1.19) and CD1 (1.24). Only the header's legs are inside (`tools/rescope/spacer.py`). h13 passes. Confirm on h14, the release board.

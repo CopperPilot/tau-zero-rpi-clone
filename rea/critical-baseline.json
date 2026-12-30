@@ -3527,7 +3527,7 @@
  "land_part.RS4": {
   "value": [
    "Yageo RC0201",
-   "C106226"
+   "C295794"
   ],
   "sense": "equal"
  },
@@ -3739,13 +3739,13 @@
   "sense": "equal"
  },
  "lands.KEMET T490 B 3528-21 density B": {
-  "value": "7f9ad5edd2cea96a",
+  "value": "66b1511b117e1cd7",
   "sense": "equal"
  },
  "land_part.CP26": {
   "value": [
    "KEMET T490 B 3528-21 density B",
-   "C696794"
+   "C600583"
   ],
   "sense": "equal"
  },
@@ -6432,7 +6432,7 @@
  },
  "body.RS4": {
   "value": [
-   "C106226",
+   "C295794",
    [
     0.6,
     0.3
@@ -7136,7 +7136,7 @@
  },
  "pins.CP26": {
   "value": [
-   "C696794",
+   "C600583",
    "5ba2c89e88e5539f"
   ],
   "sense": "equal"
@@ -7248,6 +7248,18 @@
   "sense": "min"
  },
  "assembly_body.C696794": {
+  "value": [
+   "tantalum",
+   [
+    -1.75,
+    -1.4,
+    1.75,
+    1.4
+   ]
+  ],
+  "sense": "equal"
+ },
+ "assembly_body.C600583": {
   "value": [
    "tantalum",
    [
@@ -9326,6 +9338,10 @@
  },
  "startup.sdio-after-enable.strict": {
   "value": false,
+  "sense": "min"
+ },
+ "bodies.C295794.RS4.minimum_gap_mm": {
+  "value": 0.2,
   "sense": "min"
  }
 }

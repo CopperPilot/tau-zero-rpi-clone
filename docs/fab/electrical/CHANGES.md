@@ -175,7 +175,7 @@ New net **+5V1** from a TPS63802 buck-boost. It feeds the switches U4 (TYPEC2), 
 | Heat | 0.33 to 0.39 W in U8 and L3 together. All of it in U8: 32 K over still air (81 K/W), 9 K over the board (23.5 K/W). Limit 125 C | TI p5 |
 | L3 | peak 1.39 A at 4.32 V in, against 5.5 A for -30 % and 4.5 A for +40 K | TI p18 Eq 1 and 2, Murata DFE201612E p1 |
 | eFuse | budget unchanged at 2.9 / 3.2 / 3.5 W. 1 A on J1 now counts 5.7 W, not 5.0, so J1 alone gets 0.52 A at 4.845 V, not 0.58. Worst margin of the three rows: 0.024 A at 5.1 V, and 0.012 A there with U8 1.6 % high | five_volt.py |
-| Ribbon plugged with power on | +5V1 has only the capacitors behind U8, CP26 (150 uF) is on +5V: 25 uF typical, 10.5 uF in the low corner. 10 uF at the far end: 3.8 V, low corner 2.9 V. TYPEC2 allows 166 mV and HDMI 140 mV of dip, which 0.3 uF uses up in the low corner. U8 refills it in an estimated 0.03 ms. **Fails, so it is forbidden in BRINGUP.md** | charge balance over the bias curves, no help from U8 |
+| Ribbon plugged with power on | +5V1 has only the capacitors behind U8, CP26 (150 uF then, 100 uF since 30 Dec) is on +5V: 25 uF typical, 10.5 uF in the low corner. 10 uF at the far end: 3.8 V, low corner 2.9 V. TYPEC2 allows 166 mV and HDMI 140 mV of dip, which 0.3 uF uses up in the low corner. U8 refills it in an estimated 0.03 ms. **Fails, so it is forbidden in BRINGUP.md** | charge balance over the bias curves, no help from U8 |
 | Short on J1 | U8 limits the inductor to 4 to 5.75 A in boost, 3.8 A typical in buck: three times the 1.2 A of the contacts. TYPEC2 and HDMI go down with it. At 3.8 A the switches alone lose an estimated 1.2 W, so thermal shutdown at 150 C with a restart 20 K lower is expected. TI describes no other short-circuit mode | TI p6, p12, p16 |
 | Way back into +5V | none: MODE is low, so U8 takes no current back, and with EN low the output is disconnected | TI p6, p13 |
 
@@ -380,8 +380,17 @@ R40 and R41 stay at 45.3k and 10k. Only the calculation changes, no part and no 
 | R33 | 10 -> 33 Ohm 1 % 0201 RC0201FR-0733RL, same land, series resistor of WL_SDIO_CLK at U1 | **C295794, new line**, JLC extended, stock 374480, 0.001 USD |
 
 - **Why:** the H616 guide asks for it (p13), and two H616 boards have it. Sources and the capacitor we leave out: TABLES.md 6a.
-- **RS4 stays 10 Ohm:** the guide gives no value for the SD clock.
+- **RS4:** changed later the same day, see below.
 - **In the layouts:** value and order code of R33 only.
+
+## RS4 from 10 to 33 Ohm, 30 Dec 2026 (branch fab/rs4-33, for `h14`)
+| Part | Change | LCSC |
+|---|---|---|
+| RS4 | 10 -> 33 Ohm 1 % 0201 RC0201FR-0733RL, same land, series resistor of SDC0_CLK at U1 | **C295794, the part of R33**. C106226 is used nowhere any more |
+
+- **Why:** the clock can overshoot the card's supply. By calculation at most 0.58 instead of 1.54 V; the limit of 0.3 V is kept from a 25 Ohm driver up, before only from about 45 Ohm. Still not provable: the driver of U1 is not published.
+- **What it costs:** clock low 0.32 ns shorter (7.06 ns at 45 % duty, limit 7), hold 0.26 ns less. TABLES.md section 9, BRINGUP.md 11.29. These figures are for 50 MHz and a driver of at most 70 Ohm. With the drive level of that firmware the 7 ns were missed; since 30 Dec it runs the card at 40 MHz with new levels.
+- **In the layouts:** value and order code of RS4 only. `h13` keeps 10 Ohm.
 
 ## ANT1 from Johanson to Abracon, with its matching, 30 Dec 2026 (branch fab/ant1-abracon)
 | Part | Change | LCSC |
@@ -415,3 +424,46 @@ R40 and R41 stay at 45.3k and 10k. Only the calculation changes, no part and no 
 - **Voltage:** 1 uF 10 V at 3.40 V at most, 4.7 uF 6.3 V at 1.85 V at most.
 - **Start:** the LDOs of the PMIC now charge 12.3 uF at VCC_IO and 14.8 uF at +1V8 (11.4 and 11.1 before). X p26 gives a least value of 1 uF, **no largest one and no start-up current**. At the rated 0.5 and 0.3 A that is 0.08 and 0.09 ms. BRINGUP.md 11.2 shows the rise. U10 has 9.4 uF nominal, its sheet allows 1 to 220 (V p5).
 - **Limits:** C335103 is now in the check of body gaps, 0.6 x 0.3 mm +0.09, so C4 and CP11 are checked too. CS19 keeps its gap of 0.2 mm.
+
+## CP26 from T490 to a 10 V polymer T520, 30 Dec 2026 (branch fab/cp26-polymer, for h14)
+| Part | Change | LCSC |
+|---|---|---|
+| CP26 | KEMET T490B157M010ATE500 (C696794), 150 uF 10 V 0.5 Ohm -> **KEMET T520B107M010ATE070**, 100 uF +/-20 % 10 V, at most 70 mOhm, case B 3528, same land, same polarity | **C600583**, stock 14630 on 30 Dec |
+
+- **Why:** +5V reaches 5.36 V, and KEMET recommends at most 5.0 V on the T490 at any temperature, half of its rating (T2004 p7, table and chart; the table asks for 2.5 V from 40 to 85 C).
+- **The rating itself is not clear above 40 C, page 7 contradicts itself.** Its table gives 5.0 V from 40 to 85 C. The chart beside it falls in a line from 10 V at 40 C to 5 V at 85 C: about 8.3 V at 55 C, and 5.36 V at about 82 C. So by the table +5V is over the rating above 40 C, by the chart only above 82 C.
+- The audit had read the sheet of another series, T491, so this was missed. **h13 still has the T490: known fault, open FAIL in 02.05.**
+- **New rating** (KEMET T2076_T52X-530 of 2026-12-03): the full 10 V up to 105 C, by the table on p7 and the rating on p24; 9.0 V recommended, by the chart on p32, flat from -55 to 105 C. Table and chart agree here.
+
+| On +5V | Volt | Of the 10 V rating | Of the recommended 9.0 V |
+|---|---|---|---|
+| Highest in normal use | 5.36 | 54 % | 60 % |
+| U6 cuts off, highest threshold (fault) | 5.89 | 59 % | 65 % |
+
+  The surge limit, 13 V up to 105 C, is not needed for either.
+- **Why not the 6.3 V T520B157M006ATE035 (C212682):** 5.67 V recommended leaves 0.31 V in normal use, and a fault at 5.89 V is over it. No 150 uF 10 V polymer in this case was found at JLCPCB.
+- **No other part of this kind:** CP26 is the only tantalum, polymer or electrolytic capacitor on the board.
+- **Land and mark:** table 2 of T2076 p37, case B, density B is W 2.23, L 1.80, S 1.12, the land of the T490. The stripe is plus (p40). The footprint keeps its name `KEMET_T490_B_3528_21_DensityB`, so nothing on the board moves.
+- **In the layouts:** value and order code of CP26 only.
+- **Placement angle: not compared yet.** JLCPCB's library footprint of C600583 could not be read on 30 Dec. The angle rule stays; the preview of h14 must show the stripe over pad 1 (+5V).
+
+What the 0.5 Ohm did, by simulation ([STARTUP.md](STARTUP.md), `startup_sim.py`; nothing is measured):
+
+| | T490, 150 uF, 0.5 Ohm | T520, 100 uF, 0.07 Ohm |
+|---|---|---|
+| Plug current while +5V rises: nominal / highest | 0.17 / 0.38 A | 0.14 / 0.32 A |
+| Lowest +5V at start, from 93 % of the plug voltage on, low capacitors (U8 needs 3.94 V) | 4.01 V | 4.00 V. Every corner comes up with both (TABLES.md 2f; the earlier 4.51, 4.32 and 4.04 V came from coarser sweeps and were too good) |
+| Full load, end | 4.665 V | 4.665 V |
+| Short on J1, board idle / at 60 %, lowest +5V | 4.63 / 4.44 V | 4.65 / 4.57 V |
+| Device attached to TYPEC2, board at 100 %, lowest +5V | 4.65 V | 4.64 V |
+| Cable pulled, board idle, time to 3.47 V: ours / second model | 0.76 / 0.46 ms | 0.63 / **0.33 ms, worse; the lower one counts** ([TABLES.md](TABLES.md) 2f says why they differ) |
+| Highest pulse in CP26, contact lost for 60 us | 1.1 A | **4.2 to 6.1 A. KEMET publishes no limit** (TABLES.md 2f) |
+| Highest source impedance of +5V, cable 0.05 to 1.5 uH | 0.33 Ohm | 0.22 Ohm (0.17 at 70 mOhm, 0.22 at an assumed 20) |
+
+- **Before that point U8 may start several times, up to six in the sweep:** TABLES.md 2f. +5V1 always ends at 5.04 V.
+- **Checked by a second model** (another agent, 30 Dec): highest impedance of +5V 0.21 Ohm against 0.35 with the T490, and no more ringing after a load step.
+- **Stability of the converters on +5V:** the load at its peak looks like -2.07 Ohm, 9 times the highest source impedance. Ringing gets smaller, not larger. The ceramic capacitors at each converter stay.
+- **USB hot-plug dip on +5V1:** unchanged, 2.76 V and 29.7 us at most; the accepted size is 2.8 V and 30 us. The model of that dip ends at the output of U8, so CP26 is not in it.
+- **Live cable at U6:** unchanged. CP26 is behind U6, which is off at that moment.
+- **Leakage:** 100 uA at most at 25 C instead of 15 uA. It comes from +5V, which is off when the cable is out. The back-feed rows do not change.
+- **Assembly:** moisture level 3 instead of 1, 168 h out of the bag. At most 3 reflow passes, 260 C peak (p24, p39); two-sided assembly takes 2. ED7, ED9, ED10, ED15 and ED17 have level 3 as well.

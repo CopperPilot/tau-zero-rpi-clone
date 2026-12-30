@@ -152,13 +152,13 @@ elif kind == "move":      # move ref.pin from its net to net b   (a = ref.pin)
                 n.remove(x)
                 if b != "-":        # "-": leave the pin open
                     nets[b].append(x)
-elif kind == "value":     # change the value of part a to b
+elif kind == "value":     # change the value of part a to b (a = C1+C2: both)
     for c in root.find("components"):
-        if c.get("ref") == a:
+        if c.get("ref") in a.split("+"):
             c.find("value").text = b
 elif kind == "dnp":       # part a is on the schematic but not fitted
     for c in root.find("components"):
-        if c.get("ref") == a:
+        if c.get("ref") in a.split("+"):
             ET.SubElement(c, "property", name="dnp")
 t.write(dst)
 PY
@@ -226,8 +226,8 @@ netcase "R56 (holds U10 off) open"           "move:R56.1:-" "10000 ohm"
 netcase "R56 to +3V3, a pull-up"             "move:R56.2:+3V3" "10000 ohm"
 netcase "R56 100k, as before, too weak"      "value:R56:100k" "10000 ohm"
 netcase "R56 not fitted"                     "dnp:R56:-" "10000 ohm"
-netcase "U10 without its output capacitors"  "value:C56:100nF" "capacitor at"
-netcase "U10 output capacitor not fitted"    "dnp:C56:-" "capacitor at"
+netcase "U10 without its output capacitors"  "value:C56+C57:100nF" "capacitor at"
+netcase "U10 output capacitors not fitted"   "dnp:C56+C57:-" "capacitor at"
 netcase "U10 without its input capacitor"    "move:C55.1:-" "capacitor at"
 netcase "pull-down on SDIO D2 (radio to gSPI)" "move:R15.1:WL_SDIO_D2" "WL_SDIO_D2 also reaches R15.1"
 echo; echo "$pass passed, $failn failed"; [ "$failn" = 0 ]

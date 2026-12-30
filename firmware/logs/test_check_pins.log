@@ -127,7 +127,7 @@ PASS  R56 to +3V3, a pull-up (rejected: 10000 ohm)
 PASS  R56 100k, as before, too weak (rejected: 10000 ohm)
 PASS  R56 not fitted (rejected: 10000 ohm)
 PASS  U10 without its output capacitors (rejected: capacitor at)
-PASS  U10 output capacitor not fitted (rejected: capacitor at)
+PASS  U10 output capacitors not fitted (rejected: capacitor at)
 PASS  U10 without its input capacitor (rejected: capacitor at)
 PASS  pull-down on SDIO D2 (radio to gSPI) (rejected: WL_SDIO_D2 also reaches R15.1)
 

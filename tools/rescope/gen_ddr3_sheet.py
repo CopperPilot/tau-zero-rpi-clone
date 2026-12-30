@@ -1,6 +1,8 @@
 """Write hardware/ddr3_memory.kicad_sch (option B, DDR3L x16) and its library symbols.
 
 Run from the repository root:  python3 tools/rescope/gen_ddr3_sheet.py
+
+History only: ddr3_memory.kicad_sch was redrawn by hand on 30 Dec 2026 (rea/schematic-plan.yaml). Do not run this again, it would undo the drawing.
 """
 from __future__ import annotations
 

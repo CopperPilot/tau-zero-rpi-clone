@@ -14,7 +14,31 @@ Stock figures come from the public LCSC product API and the public JLCPCB parts 
 - Open faults: none. The earlier L3 land fault is fixed in the merged footprint. Everything else is PASS or NOT VERIFIED as listed.
 - HDMI1 pin function table is closed against HDMI 1.3a Table 4-3 (all 19 contacts agree with the netlist). Parts with pins or lands still NOT VERIFIED: J1 (contact side and pin-1 end), DP40 (numbering), LW1, all passive lands. See "Open points".
 - Changed on `fab/sch-values` (28 Dec): U10, C55-C57 and R55 new, R56 new on `fab/avcc-hold`; L2, LP1-LP3, CP1, CP6, CP9, CS3, R49 with other codes. Their rows were written by the author of the change, not by the auditor.
-- Stock: two lines AT RISK (ED20-ED27 ESD, C970028; U10, C2870458) and three WATCH lines (ANT1, TF1, RS4). See the stock table.
+- Stock: two lines AT RISK (ED20-ED27 ESD, C970028; U10, C2870458) and two WATCH lines (ANT1, TF1). See the stock table.
+
+## Errata search, 30 Dec 2026
+
+Question: does the maker publish an errata sheet or a known fault for the part? Public pages only. "Nothing found" is not a proof that there is none.
+
+| Part | Where looked | Result |
+|---|---|---|
+| U8 TPS63802 | [TI product page](https://www.ti.com/product/TPS63802), list of all 22 documents | No errata document. Data sheet Rev. D, Jan 2021 |
+| U6 TPS259470A | [TI product page](https://www.ti.com/product/TPS25947), all 9 documents | No errata document. **The data sheet has a new limit**, see below |
+| U7 TUSB320LI | [TI product page](https://www.ti.com/product/TUSB320LI), all 5 documents | No errata document. Data sheet Rev. D, May 2017 |
+| U4, U5, U9 TPS22950 | [TI product page](https://www.ti.com/product/TPS22950), all 4 documents | No errata document. Data sheet Rev. B, Feb 2023 |
+| U10 TLV76718 | [TI product page](https://www.ti.com/product/TLV767), all 5 documents | No errata document. Data sheet Rev. D, Jul 2021 |
+| U1 H616 | Web search. The linux-sunxi page of the H616 refused the request (403) and was **not read** | No list published by Allwinner found. Faults handled in software show only in the Linux and U-Boot patches |
+| U2 AXP313A | Web search | Nothing found |
+| UW1 AP6212, CYW43438 inside | Web search; Infineon's product page was read only in part and showed no documents | Nothing found. The CYW43438 sheet says in its closing legal text that errata may exist |
+| U61 W25Q128JVPIQ | Web search | Nothing from Winbond found. A forum post says that JVPIQ has quad mode on by default; not needed here |
+| UD1 K4B4G1646E | Web search | Nothing found |
+| U3 SY8089A, Y3 TG-3541CE | Web search | Nothing found. A distributor lists SY8089AAAC, a sister code of U3, as not recommended for new designs |
+
+**U6, new in SLVSFC9C (Rev. C, May 2026, p. 7):** the voltage at IN may rise at most 100 V/us and fall at most 10 V/us, absolute maximum. The row stands in `docs/fab/electrical/TABLES.md`, section 3. Only the pin and land check below was made with Rev. B; by TI's own list on p. 65 the rest of Rev. C is only numbering. Calculated, not measured:
+
+- **Plugging in a cable that is already live: the voltage rings.** It rises at most 28.6 V/us, inside. It falls at most 9.3 V/us with 0.10 ohm in the whole loop of charger and cable, but 13.2 V/us at 0.07 ohm. **Not provable**, because charger and cable are the user's.
+- Pulling the plug at the most U6 lets through, 2.96 A: about 1.5 V/us. Inside.
+- **A dead short at the plug itself, 20 nH assumed: about 25 V/us, over the limit.** This is a fault, not use.
 
 ## Faults and notes
 
@@ -68,7 +92,7 @@ Stock figures come from the public LCSC product API and the public JLCPCB parts 
 | L3 | C668312 | DFE201612E-R47M=P2 | inductor / L_Murata_DFE201612E_2016 | rating PASS; lands PASS after the footprint fix (J17029 L17030) | Murata J(E)TE243A-0006B-01 p2, p5 | See fault 2. | N/A |
 | LP1, LP2, LP3 (changed 28 Dec) | C5122469 | CMLO252010T1R0MTT | inductor / tau_zero:L_Cybermax_CMLO252010T | PASS (J1840) | Cybermax CMLO252010T data sheet p1 (land, body), p2 (ratings) | 1.0 uH, Isat 4.80 A max, Irms 4.10 A, DCR 25 mohm typical, 30 max. Body 1.0 mm high at most. Pads 0.9x2.1 at +-0.95: the land of the sheet (A, the gap, 1.0; B, overall, 2.8; E 2.1). | N/A |
 | LW1 | C2849424 | PNLS252010-4R7M | inductor / IND-SMD_L2.5-W2.0-B | value PASS; lands NOT VERIFIED (J1957 L1950) | PNLS spec Appendix A | 4.7 uH, DCR 300 mohm, Isat 0.95 A. No recommended pattern in the document. Fp pads 1.1x2.2 at +-0.9. | N/A |
-| CP26 | C696794 | T490B157M010ATE500 | tantalum / KEMET_T490_B_3528_21_DensityB | PASS conditional (J3608 L3527) | KEMET T2005_T491 2/17/2020 Table 2 land dimensions, dimension table p4, reverse-voltage section | The LCSC datasheet is the T491 series, not T490: body and land for case B 3528-21 are shared but T490 ratings and ESR are NOT VERIFIED. Land Density B (L 1.80, S 1.12, W 2.23) equals the fp. Symbol pin 1 is "+" on +5V. Silkscreen stripe side not checked. 10 V on 5 V is a 50% derate. | Datasheet side CLOSED: KEMET T491 p4 sheet "Polarity Stripe (+)" on the anode end; positive terminal identified by the stripe. Fp pad 1 (+, +5V) at x=-1.46 and the fp Fab layer draws the stripe at the left, so stripe end = pad 1. Not in the project pad map and no silkscreen. Preview must show the stripe over the pad on +5V. |
+| CP26 (changed 30 Dec) | C600583 | T520B107M010ATE070 | polymer tantalum / KEMET_T490_B_3528_21_DensityB | PASS (J14630) | KEMET T2076_T52X-530, 2026-12-03: p24 ratings, p7 and p32 derating, p36 surge and reverse voltage, p37 table 2 land, p39 reflow, p40 polarity | 100 uF +/-20 %, 10 V up to 105 C, 9.0 V recommended; +5V is 5.36 V at most, 5.89 V in a fault. ESR 70 mOhm max, leakage 100 uA max, moisture level 3. Land Density B (L 1.80, S 1.12, W 2.23) equals the fp, whose name still says T490. Symbol pin 1 is "+" on +5V. **Before: C696794, T490B157M010ATE500, FAIL.** KEMET recommends at most 5.0 V on it at any temperature (T2004 p7). Its rating above 40 C is not clear: the table on p7 says 5.0 V up to 85 C, the chart beside it a line from 10 V at 40 C to 5 V at 85 C. This audit had only the T491 sheet and missed both. | Stripe is plus, the anode end (T2076 p40). Fp pad 1 (+, +5V) at x=-1.46 and the fp Fab layer draws the stripe at the left, so stripe end = pad 1. No silkscreen. Preview must show the stripe over the pad on +5V. Changed and read by the author of the schematic change; second reader: open. |
 | TP1-TP16 | none | test points | TestPoint_Pad_D1.0mm | no datasheet | n/a | Plain 1.0 mm pad. | N/A |
 
 ## Passives
@@ -108,8 +132,7 @@ Pins of two-terminal parts are trivially numbered 1/2. Lands were compared only 
 | RW20 | C100162 | CR0201JH0220G | 22R | lcsc:R_0201_0603Metric | MATCH (LCSC record) | NOT VERIFIED vs maker land pattern | 807 | UniOhm CR0201, uses the Yageo-named footprint (same 0201 pads) |
 | R15,R32,R44,R46,R48,R49,RC1,RC3,RW21 | C106224 | RC0201FR-07100KL | 100k | lcsc:R_Yageo_RC0201 | MATCH (LCSC record) | NOT VERIFIED vs maker land pattern | 827709 |  |
 | R5,R6,R19,R20,R23,R38,R39,R53,R56,RC4,RC5,RD6,RH3,RH13,RH14,RS7,RS9,RW9,RW22 | C106225 | RC0201FR-0710KL | 10k | lcsc:R_Yageo_RC0201 | MATCH (LCSC record) | NOT VERIFIED vs maker land pattern | 2347550 | R56 (100k until 29 Dec) holds EN of U10 low |
-| RS4 | C106226 | RC0201FR-0710RL | 10R | lcsc:R_Yageo_RC0201 | MATCH (LCSC record) | NOT VERIFIED vs maker land pattern | 95757 | R33 had this code until 30 Dec |
-| R33 | C295794 | RC0201FR-0733RL | 33R | lcsc:R_Yageo_RC0201 | MATCH (LCSC record, 30 Dec) | NOT VERIFIED vs maker land pattern | 374480 | new on fab/ds-parts, row written by the author of the change |
+| R33, RS4 | C295794 | RC0201FR-0733RL | 33R | lcsc:R_Yageo_RC0201 | MATCH (LCSC record, 30 Dec) | NOT VERIFIED vs maker land pattern | 374480 | R33 new on fab/ds-parts, RS4 on fab/rs4-33 (was C106226, 10R); row written by the author of the change |
 | CW29 | C1329438 | LQP03HQ2N2B02D | 2.2nH | lcsc:C_0201_0603Metric | MATCH (LCSC record) | Body 0.6 x 0.3 mm, Murata sheet | 46362 | Fitted since 30 Dec 2026. A coil, in spite of its name |
 | R10 | C541189 | CC0201CRNPO9BN5R1 | 5.1pF | lcsc:R_Yageo_RC0201 | MATCH (LCSC record) | Body 0.6 x 0.3 mm as the resistor, Yageo CC sheet | 12359 | A capacitor since 30 Dec 2026, in spite of its name |
 | R42,RH12,RP4 | C138135 | RC0201FR-074K7L | 4.7k | lcsc:R_Yageo_RC0201 | MATCH (LCSC record) | NOT VERIFIED vs maker land pattern | 4049903 |  |
@@ -153,12 +176,12 @@ For the previous 6.3 V CL05A106MQ5NUNC the Samsung characteristics sheet showed 
 | DP40 numbering (C50980, BOOMELE 2x20 header) | Drawing shows lands and the 1.0 mm hole only (fp drill 1.1). No search result gave a primary Raspberry Pi mechanical or numbering page; secondary sites agree on odd pins in one row, pin 1 3V3, pin 2 5V. In the 6l netlist pins 1 and 17 are +3V3, pins 2 and 4 are ACC_5V (behind U9, not +5V), pins 6, 9, 14, 20, 25, 30, 34, 39 GND; pins 8 and 10 are the UART0 console, as on a Pi: pin 8 through R8 (470R) to UART0_TX_PH0, pin 10 through R9 to UART0_RX_PH1, with TP14 and TP15 on the header side. | Primary numbering document. | The header is plain 2.54 mm, so numbering is the board's own: close by a view of the JLC assembly preview with the square pad at pin 1 and by checking +3V3 on pin 1 and ACC_5V on pin 2 against the Raspberry Pi 40-pin documentation on raspberrypi.com. |
 | J1 contact side and pin-1 end (C5362158, Han 05A20L24P) | LCSC and JLC list the part as bottom contact; the Han drawing (A, 2015/5/3) does not state the side and has no pin-1 mark. Pin 24 versus pin 1 end follows the pad numbering, which is plain. | Contact side as drawn by the maker. | Measure a loose part: with the flap hinged toward the viewer, see which side the contacts are on, then continuity from pad 1 to the contact nearest the board edge. Or JLC's assembly preview showing contacts toward the interior (see below). |
 | Lands without a maker's pattern | LW1 (PNLS spec has none), all passives (Yageo points to another document; Murata, Samsung give none). | Maker land for those parts. | Yageo "Chip resistors mounting", or JLC DFM report on the real files, which compares pads to the part body. |
-| D1/D2, D17, CP26 polarity on the board | Data sheet side closed: D1/D2 cathode is terminal (1), D17 bar is the cathode (JCET Rev E p1, p3), CP26 stripe is the anode end (KEMET T491 p4). None has a silkscreen polarity mark. | Whether the assembly orientation is right. | JLC's assembly preview must show: D1/D2 cathode end over pad 1 (GND), D17 bar over HDMI_CEC pad 1, CP26 stripe over the +5V pad 1. U10: pin-1 dot at the top-left pad (OUT, +1V8_AVCC) at rotation 0. |
+| D1/D2, D17, CP26 polarity on the board | Data sheet side closed: D1/D2 cathode is terminal (1), D17 bar is the cathode (JCET Rev E p1, p3), CP26 stripe is the anode end (KEMET T2076 p40). None has a silkscreen polarity mark. | Whether the assembly orientation is right. | JLC's assembly preview must show: D1/D2 cathode end over pad 1 (GND), D17 bar over HDMI_CEC pad 1, CP26 stripe over the +5V pad 1. U10: pin-1 dot at the top-left pad (OUT, +1V8_AVCC) at rotation 0. |
 
-## Stock table (collected 2026-12-28, 84 distinct LCSC codes, C140782 on 29 Dec, C307331, C295794 and the three of the antenna on 30 Dec, 248 components in the netlist without RW1-RW5, with R56, CS20, CS21, C58, C59, ED16, TP1-TP16 and the unfitted CW28)
+## Stock table (collected 2026-12-28, 83 distinct LCSC codes, C140782 on 29 Dec, C307331, C295794 and the three of the antenna on 30 Dec, 248 components in the netlist without RW1-RW5, with R56, CS20, CS21, C58, C59, ED16, TP1-TP16 and the unfitted CW28)
 
 Quantity: 5 boards plus a spare allowance chosen by this audit: +20 for 0201/0402 passives, +10 for 0603 passives, +2 for everything else. (The project's own check, `tools/check_supply.py`, uses JLC's recommended quantity; the figures here are simpler and stated so they can be replaced.) Type: JLC "basic" = no extra feeder fee, "extended" otherwise. Risk rule: AT RISK = JLC stock below 5 times the need; WATCH = JLC stock below 10 times the need, or LCSC stock below the need (JLC stock alone then carries the order).
-5 lines are basic, 79 are extended. The lines changed by fab/sch-values were read again the same day. A snapshot only: stock moves in hours (TF1 C114218 fell from 1119 to 444 the same day).
+5 lines are basic, 78 are extended. The lines changed by fab/sch-values were read again the same day. A snapshot only: stock moves in hours (TF1 C114218 fell from 1119 to 444 the same day).
 
 | LCSC | MPN | Refs | Per board | Need (5 boards + spare) | JLC stock | LCSC stock | Type | Risk |
 |---|---|---|---|---|---|---|---|---|
@@ -168,8 +191,7 @@ Quantity: 5 boards plus a spare allowance chosen by this audit: +20 for 0201/040
 | C541189 | CC0201CRNPO9BN5R1 | R10 | 1 | 25 | 12359 | not read | extended | ok (30 Dec) |
 | C1329438 | LQP03HQ2N2B02D | CW29 | 1 | 25 | 46362 | not read | extended | ok (30 Dec) |
 | C114218 | DM3AT-SF-PEJM5 | TF1 | 1 | 7 | 444 | 0 | extended | WATCH |
-| C106226 | RC0201FR-0710RL | RS4 | 1 | 25 | 95757 | 0 | extended | WATCH |
-| C295794 | RC0201FR-0733RL | R33 | 1 | 25 | 374480 | 321100 | extended | ok |
+| C295794 | RC0201FR-0733RL | R33, RS4 | 2 | 30 | 374480 | 321100 | extended | ok |
 | C100162 | CR0201JH0220G | RW20 | 1 | 25 | 807 | 800 | extended | ok |
 | C5365289 | H616 | U1 | 1 | 7 | 272 | 272 | extended | ok |
 | C2798300 | AP6212 | UW1 | 1 | 7 | 691 | 691 | extended | ok |
@@ -190,7 +212,7 @@ Quantity: 5 boards plus a spare allowance chosen by this audit: +20 for 0201/040
 | C136078 | X3S026000BG1S-HU | YW1 | 1 | 7 | 3038 | 3035 | extended | ok |
 | C5362158 | 05A20L24P | J1 | 1 | 7 | 3382 | 3380 | extended | ok |
 | C5210655 | X201624MOB4SI | XS1 | 1 | 7 | 3422 | 915 | extended | ok |
-| C696794 | T490B157M010ATE500 | CP26 | 1 | 7 | 3608 | 3527 | extended | ok |
+| C600583 (30 Dec) | T520B107M010ATE070 | CP26 | 1 | 7 | 14630 | not read | extended | ok |
 | C85901 | GRM0335C1H2R2CA01D | CD16 | 1 | 25 | 17886 | 17800 | extended | ok |
 | C285110 | 0201B332K500NT | CE1 | 1 | 25 | 24906 | 24900 | extended | ok |
 | C2682170 | A71-05H4-111N1 | HDMI1 | 1 | 7 | 7607 | 7228 | extended | ok |
@@ -258,7 +280,6 @@ Quantity: 5 boards plus a spare allowance chosen by this audit: +20 for 0201/040
 - **UW1 AP6212 C2798300** (J691, L691, need 7): no stock risk now. Only AP6212A (AMPAK) C5289091 is a candidate and has 0 stock; its pin-compatibility was not verified, so it is not a checked equivalent.
 - **TF1 Hirose DM3AT-SF-PEJM5 C114218** (J444, L0, need 7): enough for one order. Same-family listings DM3AT-SF-PEJM5(40) C597971 (J128) and a variant C49260564 (J2463, package field "-"): the variant suffix meaning was not checked, so they are not verified equivalents.
 - **U1 H616 C5365289** (J272, L272, need 7): single source, adequate for one order.
-- **RS4 C106226 RC0201FR-0710RL** (J95757, L0): JLC alone; not a quantity risk.
 
 ## Project BOM check
 
@@ -317,7 +338,7 @@ Silkscreen: a triangle at the pin 1 end of J1 with "1 5V" and "24 GND" at the ot
 - U1 DDR3 function names (SA*, SBG*, SCS*, SODT*): not in the H616 data sheet.
 - AXP313A pin map and H616 Fig 7-1 are unlabelled views: orientation inferred from the package drawing.
 - Capacitor DC-bias curve for GRM035R61C225ME01D (C3, C52, C55, C56, C57). The typical curves of CL05A106MP5NUNC and CL10A226MP8NUNE have been read since, from Samsung's product pages: `tools/rescope/make_critical.py`, TABLES.md section 2b.
-- CP26 T490 ratings (only the T491 sheet was available); XS1 and Y3 frequency decode.
+- XS1 and Y3 frequency decode. (CP26: closed 30 Dec by the change to C600583.)
 - Anything about placement, overhang, keep-outs and silkscreen, which needs the board file (the repo board is behind the schematic).
 - EasyEDA/JLC footprints were not compared (the EasyEDA API returned non-JSON), so no independent land comparison exists beyond maker drawings.
 
@@ -330,7 +351,6 @@ Public LCSC-hosted URLs, as returned by the LCSC product API on 2026-12-28. Revi
 | C100162 | CR0201JH0220G | LIZ Elec | https://datasheet.lcsc.com/datasheet/pdf/9e8a3de28bca79ed9edccad98b0b4a43.pdf |
 | C106224 | RC0201FR-07100KL | YAGEO | https://datasheet.lcsc.com/datasheet/pdf/b426be3ce22c6de3e0c3a2248e49159e.pdf |
 | C106225 | RC0201FR-0710KL | YAGEO | https://datasheet.lcsc.com/datasheet/pdf/b426be3ce22c6de3e0c3a2248e49159e.pdf |
-| C106226 | RC0201FR-0710RL | YAGEO | https://datasheet.lcsc.com/datasheet/pdf/b426be3ce22c6de3e0c3a2248e49159e.pdf |
 | C295794 | RC0201FR-0733RL | YAGEO | https://datasheet.lcsc.com/datasheet/pdf/b426be3ce22c6de3e0c3a2248e49159e.pdf |
 | C113315 | 2SK3018T106 | ROHM Semicon | https://datasheet.lcsc.com/datasheet/pdf/de32e43db7984a3d9a4276d0f8070a83.pdf |
 | C114218 | DM3AT-SF-PEJM5 | HRS(Hirose) | https://datasheet.lcsc.com/datasheet/pdf/ed7c38214cbd45158a701879217600e9.pdf |
@@ -397,7 +417,7 @@ Public LCSC-hosted URLs, as returned by the LCSC product API on 2026-12-28. Revi
 | C6204143 | GRM035R61C225ME01D | Murata Electronics | https://datasheet.lcsc.com/datasheet/pdf/1fe4e3f6d1dfeeb74d8dd9835f917faa.pdf |
 | C62164 | 0201CG180J500NT | FH (Guangdong Fenghua Advanced Tech) | https://datasheet.lcsc.com/datasheet/pdf/09fe2daf22580a99fa7fea93ccb20fb7.pdf |
 | C668312 | DFE201612E-R47M=P2 | Murata Electronics | https://datasheet.lcsc.com/datasheet/pdf/b8f89bf2cd49b99b92d10b430994df40.pdf |
-| C696794 | T490B157M010ATE500 | KEMET | https://datasheet.lcsc.com/datasheet/pdf/89cbb722ebc41e096de12c1950532177.pdf |
+| C600583 | T520B107M010ATE070 | KEMET | https://content.kemet.com/datasheets/KEM_T2076_T52X-530.pdf |
 | C76932 | GRM033R60J224ME15D | Murata Electronics | https://datasheet.lcsc.com/datasheet/pdf/2424606db5be4f5aa61b328c0495fb2d.pdf |
 | C77623 | RC0201FR-07100RL | YAGEO | https://datasheet.lcsc.com/datasheet/pdf/b426be3ce22c6de3e0c3a2248e49159e.pdf |
 | C851667 | RC0201DR-071K27L | YAGEO | https://datasheet.lcsc.com/datasheet/pdf/b426be3ce22c6de3e0c3a2248e49159e.pdf |

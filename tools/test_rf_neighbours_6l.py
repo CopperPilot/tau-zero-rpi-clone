@@ -5,6 +5,7 @@ from math import isclose, log10, pi
 from pathlib import Path
 
 import pytest
+from shapely import LineString
 
 from rea_hardware import routing
 
@@ -118,6 +119,46 @@ def test_ground_between_needs_width_and_vias():
     assert isclose(20 * log10(good[4] / bare[4]), -5, abs_tol=.1) and good[5] == bare[5]
 
 
+def test_ground_between_gives_the_bus_nothing():
+    """The 5 dB were calculated for a strip close to the path, not for a line millimetres away."""
+    b = quiet()
+    assert any(rf.shield(b, "F.Cu")(LineString((t.a, t.b)), p) < 1 for t in b.tracks if t.net == "WL_SDIO_CLK" and t.layer == "F.Cu" for _, p, _ in rf.samples(b, "F.Cu"))
+    real, rf.SHIELD = rf.SHIELD, 1.
+    try:
+        want = {r[0]: r[4] for r in rf.screen(b)[0] if r[6].group == "bus"}
+    finally:
+        rf.SHIELD = real
+    assert want and {r[0]: r[4] for r in rf.screen(b)[0] if r[6].group == "bus"} == want
+
+
+def test_more_copper_never_counts_less(monkeypatch):
+    """Weak copper far away may not thin out the strong part of a line: it was a mean over the whole run once, and the radio's clock came out 4 dB low."""
+    def volts(reach):
+        monkeypatch.setattr(rf, "SOURCES", {k: replace(s, reach=reach) if s.group == "bus" else s for k, s in rf.SOURCES.items()})
+        return next(r for r in rf.screen(quiet())[0] if r[0] == "WL_SDIO_CLK")[4:6]
+    near, far = volts(8.), volts(25.)
+    assert all(b >= a * .9999 for a, b in zip(near, far))
+    assert isclose(rf.strongest([(5., 1.), (100., .1)]), 5 + (rf.QUARTER - 5) * .1) and rf.strongest([(3., 2.)]) == 6
+
+
+def test_every_fast_net_far_away_is_printed():
+    rows, wide = (rf.screen(quiet(), reach=r)[0] for r in (rf.REACH, rf.BUS_REACH))
+    assert {r[0] for r in rows} < {r[0] for r in wide} and any(r[2] > rf.REACH and r[6].group != "bus" for r in wide)
+    assert rf.totals(wide)[0] >= rf.totals(rows)[0]
+
+
+def test_over_the_target_with_every_net_is_open_not_pass(monkeypatch, capsys):
+    import sys
+    real = rf.screen
+    monkeypatch.setattr(sys, "argv", ["rf_neighbours.py", str(BOARD)])
+    monkeypatch.setattr(rf.routing, "load", lambda *_: quiet())
+    want = [rf.totals(real(quiet(), reach=r)[0])[0] for r in (rf.REACH, rf.BUS_REACH)]
+    monkeypatch.setattr(rf, "LOSS", sum(want) / 2)
+    assert rf.main() and "OPEN:" in capsys.readouterr().out
+    monkeypatch.setattr(rf, "LOSS", want[1] * 1.01)
+    assert not rf.main() and capsys.readouterr().out.rstrip().endswith("PASS")
+
+
 def test_usb_alone_may_come_nearer():
     assert rf.room("USB1_DM") == .2 and rf.room("USB1_VBUS_EN") == rf.room("HTX0_P") == rf.GAP
 
@@ -139,6 +180,30 @@ def test_zones_of_the_path_count():
     gap = {k: next(r[2] for r in rf.screen(q)[0] if r[0] == "HTX0_P") for k, q in (("plain", plain), ("zone", zone))}
     assert isclose(gap["zone"], .15, abs_tol=.001) and gap["plain"] > .3
     assert isclose(rf.distances(zone)["HTX0_P"], .15, abs_tol=.001)
+
+
+def test_the_card_and_radio_clocks_count_far_away():
+    """On the board the radio's clock is 4.9 mm from the path. It was missed with REACH alone."""
+    rows = {r[0]: r for r in rf.screen(quiet())[0]}
+    clock = rows["WL_SDIO_CLK"]
+    assert clock[2] > rf.REACH and clock[4] > 0 and clock[6].rate == 40e6 and clock[6].edges == (.8e-9, .3e-9)
+    for table in rf.tables(quiet().stack, "F.Cu"):                               # beyond the table it goes on falling as at its end
+        at = [table(g)[:2] for g in (1.5, 2., 2.001, 4., 8.)]
+        assert all(isclose(x, y, rel_tol=.002) for x, y in zip(at[1], at[2]))
+        assert all(8 < 20 * log10(x / y) < 12 for i in (1, 3) for x, y in zip(at[i], at[i + 1 + (i == 1)]))
+    assert all(r[2] <= rf.REACH for r in rows.values() if r[6].group != "bus")
+
+
+def test_the_fast_end_of_the_bus_is_told_apart():
+    rows, _ = rf.screen(beside("SDC0_CLK", 2.))
+    fast = {r[0]: r for r in rf.fast_bus(rows)}["SDC0_CLK"]
+    assert isclose(20 * log10(fast[4] / {r[0]: r for r in rows}["SDC0_CLK"][4]), 20 * log10(.8 / .3), abs_tol=.1)
+    assert rf.totals(rf.fast_bus(rows))[0] > rf.totals(rows)[0] > rf.totals(rows, "bus")[0]
+
+
+def test_the_firmware_gives_the_same_clock():
+    text = (BOARD.parents[1] / "firmware/tests/check_built_limits.py").read_text()
+    assert f"PORT_HZ = {rf.BUS_HZ:.0f} " in text
 
 
 def test_unknown_nets_are_named():

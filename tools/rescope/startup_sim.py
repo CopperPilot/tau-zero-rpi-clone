@@ -18,7 +18,7 @@ PARTS = {
     "U9": "TPS22950 p6, p7: 34 mOhm typical, limit 0.545 to 0.99 A after 5 us, 600 us rise",
     "U3": "SY8089 p4: 1.2 ms soft start; 90 % assumed",
     "PMIC": "Constant power from the time the rails are up. Order and time are not published: 2 ms after 3.5 V on +5V, rising in 1 ms, assumed. It also charges the core rails, C x V x dV/dt",
-    "CP26": "150 uF, 0.5 Ohm (T490B157M010ATE500)",
+    "CP26": "100 uF +/-20 %, 0.07 Ohm at most (T520B107M010ATE070, KEMET T2076 of 2026-12-03, p24). With 0.02 Ohm the lowest +5V of a start is up to 0.05 V higher, the other results are the same within 0.02 V, but for a board that already falls",
     "U4": "the same part as U9, on when a cable is attached (TPS22950 SLVSFJ2B p6, p7)",
     "Droop": "Load: 10 uF beside 44 Ohm, USB 2.0 7.2.4.1. Lag of U8 2 us, set so that a step of 0.1 to 1 A dips 0.2 V as in TPS63802 p25; 4 us as the bad case. "
              "Two contacts of 30 mOhm and 20 nH, or a 1 m cable with 0.46 Ohm and 1 uH more: assumed",
@@ -26,8 +26,8 @@ PARTS = {
 
 # Farad. Nominal values for the inrush, bias-corrected ones for the dips (TABLES.md section 2b).
 # core: VDD_CPU 52 and VDD_SYS 78 uF (C54 = 47 uF, CS7 = 1 uF), charged to 0.94 V through the PMIC.
-NOMINAL = dict(bus=10.1e-6, five=152e-6, bulk=150e-6, u8=96e-6, u3=145e-6, core=130e-6)
-BIASED = dict(bus=4.8e-6, five=48.4e-6, bulk=120e-6, u8=25e-6, u3=54e-6, core=113e-6)
+NOMINAL = dict(bus=10.1e-6, five=152e-6, bulk=100e-6, u8=96e-6, u3=145e-6, core=130e-6)
+BIASED = dict(bus=4.8e-6, five=48.4e-6, bulk=80e-6, u8=25e-6, u3=54e-6, core=113e-6)
 
 # Watt, at the input of the converters: 5.77 W useful at 80 %, planned for all rails together (TABLES.md 1c). A: TYPEC2 0.5 A and HDMI 0.061 A.
 PEAK = dict(core=(5.77 - 1.88) / .8, three=1.88 / .8, u8_load=.561)
@@ -70,8 +70,8 @@ class Spice:
         return out
 
 
-def deck(volt=5.0, path=.105, slew=.55, limit=2.63, ron=.0282, c=NOMINAL, load=IDLE, accessory_uF=0, accessory_A=0, u8_start=4.32,
-         peak=None, peak_ms=20, short_ms=None, u9_limit=.764, u8_max=2.6, unplug_ms=None, end_ms=40, extra="", eff=.9, pmic_ms=2, rail_ms=1):
+def deck(volt=5.0, path=.105, slew=.55, limit=2.63, ron=.0282, c=NOMINAL, load=IDLE, accessory_uF=0, accessory_A=0, u8_start=4.32, u8_stop=3.47,
+         peak=None, peak_ms=20, short_ms=None, u9_limit=.764, u8_max=2.6, unplug_ms=None, end_ms=40, extra="", eff=.9, pmic_ms=2, rail_ms=1, bulk_esr=.07):
     """All loads are drawn only while the supply of their converter is high enough. eff: U8 and U3. pmic_ms: from 3.5 V on +5V to the first rail. rail_ms: rise of the core rails."""
     fault = short_ms if short_ms is not None else end_ms * 10
     peak = peak or load
@@ -88,7 +88,7 @@ Cg g 0 1u ic=0
 Rg g 0 1g
 Bef bus five I=min({limit},max(0,(min(v(g),v(bus))-v(five))/{ron}))
 Cfive five 0 {c['five']} ic=0
-Rbulk five bulk 0.5
+Rbulk five bulk {bulk_esr}
 Cbulk bulk 0 {c['bulk']} ic=0
 Rleak five 0 100k
 * PMIC and U3: state ramps, then constant power
@@ -100,7 +100,11 @@ Rt t 0 1g
 Bcore five 0 I=(v(five)>2.6)?min(1,max(0,v(t)-{pmic_ms}))*{step['core']}/max(v(five),2.6)+((v(t)>{pmic_ms} && v(t)<{pmic_ms + rail_ms})?{c['core']}*.94*.94/{rail_ms}m*(v(t)-{pmic_ms})/{rail_ms}/{eff}/max(v(five),2.6):0):0
 Bthree five 0 I=(v(five)>2.7)?(min(1,max(0,(v(t)-{pmic_ms + .5})/1.2))*{step['three']}+((v(t)>{pmic_ms + .5} && v(t)<{pmic_ms + 1.7})?{c['u3']}*3.318*3.318/1.2m*min(1,max(0,(v(t)-{pmic_ms + .5})/1.2))/{eff}:0))/max(v(five),2.7):0
 * U8
-Bs8 0 s8 I=((v(five)>{u8_start} || (v(s8)>0.02 && v(five)>3.47)) && v(s8)<1)?1/224u*1u:((v(five)<3.47 && v(s8)>0.001)?-0.1:0)
+* la: on over u8_start, off under u8_stop, and after a stop u8_start is needed again (EN of the TPS63802, p6)
+Bla 0 la I=(v(five)>{u8_start})?1-v(la):((v(five)<{u8_stop})?-v(la):0)
+Cla la 0 1u ic=0
+Rla la 0 1g
+Bs8 0 s8 I=(v(la)>0.5)?((v(s8)<1)?1/224u*1u:0):((v(s8)>0.001)?-0.1:0)
 Cs8 s8 0 1u ic=0
 Rs8 s8 0 1g
 B8 0 eight I=(v(s8)>0.001)?min({u8_max}*v(s8),max(0,(5.045-v(eight))*40)):0
@@ -223,21 +227,41 @@ CASES = {
 
 
 # The assumed numbers that a start depends on, from one end to the other.
-# PMIC: 3 start steps at most 32 ms apart (AXP313A v1.0 p18), so its first rail may come at once or late. u8_max: an estimate, 2.6 A, and well to both sides of it.
+# PMIC: 3 start steps at most 32 ms apart (AXP313A v1.0 p18), so its first rail may come at once or late. The worst case is between 0 and 1 ms, where the
+# rails of the PMIC and U3 start while U8 still charges its output, so that range has steps of 0.05 ms, and of 0.02 ms from 0.3 to 0.6. eff: the low end is the worst; 95 % gives a higher +5V. u8_max: an estimate, 2.6 A, and well to both sides of it.
 # load: idle, or half of the peak at 70 % efficiency from the first moment, more than a SoC in reset takes.
-SWEEP = dict(eff=(.75, .95), pmic_ms=(0, 2, 6, 64), u8_max=(1.7, 2.6, 4), load=("idle", "half of the peak"))
-HOLD_V = 3.94          # U8 stays on (TPS63802 EN through R52, R53, docs/WAIVERS.md). U3 needs 3.69 V, the PMIC 3.0 V
+# caps "low": CP26 -20 %, the ceramics on +5V by their value at 5 V, those of U8 and U3 by the charge they take up to their voltage.
+# u8: (start, stop) of one U8 on +5V. Both come from the same divider R52, R53, so the highest start goes with 3.94 V, or 3.70 V if the chip has a wide
+# hysteresis; the lowest start with 3.47 V. 4.09 with 3.94 V is a chip with a small hysteresis, which the data sheet allows because it gives no smallest one: it starts most often.
+# An efficiency of 70 % is outside this sweep: see TABLES.md section 2f.
+LOW_CAPS = dict(NOMINAL, bulk=80e-6, five=48.4e-6, u8=69e-6, u3=123e-6)
+SWEEP = dict(eff=(.75,), pmic_ms=(*sorted({round(.05 * i, 2) for i in range(21)} | {round(.02 * i, 2) for i in range(15, 31)}), 1.2, 1.4, 1.6, 1.8, 2, 6, 64), u8_max=(1.7, 2.1, 2.2, 2.6, 3.2, 4), load=("idle", "half of the peak"), caps=("nominal", "low"),
+             u8=((4.32, 3.94), (4.32, 3.70), (4.09, 3.94), (3.83, 3.47)))
+HOLD_V = 3.94          # U8 stays on (TPS63802 EN through R52, R53, docs/WAIVERS.md). U3 needs 3.69 V, U10 3.3 V, the PMIC 3.0 V
 
 
-def sweep(spice, volt=4.845):
-    """[(corner, lowest +5V after it has come up, +5V and +5V1 at the end)] of a start at the lowest plug voltage and the lowest limit of U6."""
-    rows = []
-    for eff, pmic, most, load in itertools.product(*SWEEP.values()):
-        watt = {k: v * .8 / .7 for k, v in part(.5).items()} if load != "idle" else IDLE
-        d = spice.run(deck(**dict(LOW, volt=volt, eff=eff, pmic_ms=pmic, u8_max=most, load=watt, end_ms=90 if pmic > 10 else 40)), ("time", "five", "eight"))
-        up = next(t for t, v in zip(d["time"], d["five"]) if v > .93 * volt)
-        rows.append((dict(eff=eff, pmic_ms=pmic, u8_max=most, load=load), min(v for t, v in zip(d["time"], d["five"]) if t > up), d["five"][-1], d["eight"][-1]))
+def sweep(spice, volt=4.845, bulk_esr=.07, cap_sets=None, **only):
+    """[dict(corner, dip, first_dip, starts, five, eight)] of a start at the lowest plug voltage and the lowest limit of U6. dip: lowest +5V after it has passed
+    93 % of the plug voltage, None if it never does. first_dip: lowest from the first start of U8 on. starts: how often U8 starts. five, eight: at the end.
+    ``only`` narrows SWEEP, ``cap_sets`` adds sets of capacitors by name."""
+    rows, sets = [], {"nominal": NOMINAL, "low": LOW_CAPS} | (cap_sets or {})
+    space = SWEEP | only
+    for values in itertools.product(*space.values()):
+        x = dict(zip(space, values))
+        watt = {k: v * .8 / .7 for k, v in part(.5).items()} if x["load"] != "idle" else IDLE
+        d = spice.run(deck(**dict(LOW, volt=volt, eff=x["eff"], pmic_ms=x["pmic_ms"], u8_max=x["u8_max"], load=watt, end_ms=90 if x["pmic_ms"] > 10 else 30, bulk_esr=bulk_esr,
+                                  c=sets[x["caps"]], u8_start=x["u8"][0], u8_stop=x["u8"][1])), ("time", "five", "eight", "la"))
+        up = next((i for i, v in enumerate(d["five"]) if v > .93 * volt), None)
+        begins = [i for i, (a, b) in enumerate(zip(d["la"], d["la"][1:])) if a <= .5 < b]
+        rows.append(dict(corner=x, dip=min(d["five"][up:]) if up is not None else None, first_dip=min(d["five"][begins[0]:]) if begins else None, starts=len(begins),
+                         five=d["five"][-1], eight=d["eight"][-1]))
     return rows
+
+
+def start_faults(rows):
+    """The corners in which a start fails: +5V under what U8 needs, or +5V1 not up at the end."""
+    return [f"{r['corner']}: lowest +5V {r['dip']}, end {r['five']:.2f} V, +5V1 {r['eight']:.2f} V, {r['starts']} starts of U8"
+            for r in rows if r["dip"] is None or not r["dip"] >= HOLD_V or not r["eight"] > 5]
 
 
 LAGS = 2e-6, 4e-6
@@ -282,13 +306,15 @@ def main():
                 built |= {f"USB hot-plug, {cable}, response of U8 {lag * 1e6:.0f} us": row for lag, row in zip(LAGS, got)}
             print(f"USB hot-plug, {cable}, {name}: dip {got[0][0]} to {got[1][0]} V, over 330 mV for {got[0][1]} to {got[1][1]} us")
     rows = sweep(spice)
-    worst = min(rows, key=lambda r: r[1])
-    print(f"start, {len(rows)} corners of the assumed numbers, 4.845 V, lowest limit: +5V never under {worst[1]:.2f} V once up ({worst[0]}), {HOLD_V} V needed; "
-          f"+5V1 ends at {min(r[3] for r in rows):.2f} V or more")
+    for name in SWEEP["caps"]:
+        some = [r for r in rows if r["corner"]["caps"] == name and r["dip"] is not None]
+        worst = min(some, key=lambda r: r["dip"])
+        print(f"start, {len(some)} corners, capacitors {name}, 4.845 V, lowest limit: +5V never under {worst['dip']:.2f} V once it has passed 93 % ({worst['corner']}), {HOLD_V} V needed; "
+              f"from the first start of U8 never under {min(r['first_dip'] for r in some):.2f} V; up to {max(r['starts'] for r in some)} starts of U8; +5V1 ends at {min(r['eight'] for r in some):.2f} V or more")
     if args.json:
         with open(args.json, "w") as f:
             json.dump(dict(parts=PARTS, cases=result), f, indent=1)
-    bad = hot_plug_faults(built)
+    bad = hot_plug_faults(built) + start_faults(rows)
     if bad:
         raise SystemExit("\n".join(["FAIL", *bad]))
 
