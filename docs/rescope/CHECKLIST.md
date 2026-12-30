@@ -199,7 +199,7 @@ Run the commands from the repository root with the Python of rea-hardware and `P
 
 ## R9 Order and bring-up (carry 09.x)
 - [ ] R9.01 (H) Prototype authorization and order. **Condition (owner, 30 Dec, second set, point B):** JLCPCB has confirmed that it holds the 40-pin header away from the radio module while soldering. If JLCPCB says no, the owner decides
-  - Proof: written decision, and JLCPCB's answer saved in the repository | Who: owner; he asks JLCPCB himself | Today: **waiting for the layout** (after R1 to R8. JLCPCB has not been asked yet. Part of the order: "Confirm Parts Placement: Yes", the layer files L1 to L6 chosen by hand, and the owner checks JLCPCB's placement picture, above all TF1, before it confirms by itself after 72 hours: [README](../../README.md#for-the-order-four-routed-edges-10-mm-jlc06101h-1080b-enig), steps 3 and 5)
+  - Proof: written decision, and JLCPCB's answer saved in the repository | Who: the owner, who asks JLCPCB directly | Today: **waiting for the layout** (after R1 to R8. JLCPCB has not been asked yet. Part of the order: "Confirm Parts Placement: Yes", the layer files L1 to L6 chosen by hand, and the owner checks JLCPCB's placement picture, above all TF1, before it confirms by itself after 72 hours: [README](../../README.md#for-the-order-four-routed-edges-10-mm-jlc06101h-1080b-enig), steps 3 and 5)
 
     Text for JLCPCB, ready to send (gap of h14, to be read again on h15):
 
@@ -275,7 +275,7 @@ Accepted by the owner on 30 Dec, second set, points A, B and D: **not proven**, 
 - [ ] R9.34 (H) Ball lands of the memory UD1, 0.350 mm: tested by the memory test of R9.33, two boards, cold and warm, 0 errors.
   - Proof: the same run as R9.33, [BRINGUP.md section 5](../../firmware/BRINGUP.md#5-dram-test), "Memory test that decides", result written down | Who: owner | Today: **needs the first boards**, accepted by the owner, not proven (30 Dec, second set, point A, Q14). No maker's figure supports 0.350 mm ([risk register](../../rea/evidence/risk-register.md))
 
-**Not decided by the owner.** Each still counts before the order until he has answered.
+**Not decided by the owner.** Each still counts before the order until the owner has answered.
 
 - [ ] R9.24 (H) Ripple under load: at most 90 mV on VDD_CPU, 30 mV on +1V8, 125 mV on VCC_IO, +1V35 and +3V3.
   - Proof: [BRINGUP.md 11.23](../../firmware/BRINGUP.md#1123-ripple-of-the-soc-supplies), from [TABLES.md](../fab/electrical/TABLES.md) section 9, reading written down | Who: owner | Today: **needs the first board. Whether it may wait for it is not decided:** question 5b (VDD_CPU, VDD_SYS, +1V35). AVCC is R9.32
