@@ -45,13 +45,13 @@ Calculated with our plate model, not measured: [table](docs/fab/electrical/TABLE
 
 Both sockets stand 1.39 mm over the board edge. That is meant so: a plug seats fully and does not touch the board.
 
-### For the order: all four edges are routed, finish ENIG
+### For the order: four routed edges, 1.0 mm, JLC06101H-1080B, ENIG
 
 JLCPCB adds rails for the assembly, by V-cut for a board of regular shape ([source](https://jlcpcb.com/help/article/how-to-design-multi-color-silkscreen-using-easyeda)). A V-cut is not allowed on any edge of this board.
 
 1. Write this into **PCB Remark** (Advanced Options, at most 200 characters):
 
-   > Route all four board edges, no V-cut: copper is 0.3 mm from the edge. USB-C, HDMI and FPC J1 overhang 1.4 mm: slot the rails there. Use mouse-bite tabs away from connectors and antenna.
+   > Route all four board edges, no V-cut: copper is 0.3 mm from edge. USB-C, HDMI and FPC J1 overhang 1.4 mm: slot rails there. Use mouse-bite tabs away from connectors and antenna. Keep mask 1:1.
 
    And this into the remark for the **assembly**, if the order page has such a field. We have not seen it yet: the assembly options appear only after the Gerber upload. Without it, send the text with the question below.
 
@@ -60,11 +60,15 @@ JLCPCB adds rails for the assembly, by V-cut for a board of regular shape ([sour
    Both are requests. JLCPCB has not confirmed that it fits the header by hand or that it holds it to one side: ask with the order (checklist R8.06). The drawn gap between the two bodies is 0.14 mm; the remark names no figure on purpose.
 
 2. Keep **Delivery Format** on "Single PCB". "Panel by JLCPCB" offers V-cut as its only panel type.
-3. Set **Surface Finish** to **ENIG**. The page starts with OSP. U4, U5 and U9 have ball lands of 0.20 mm, and JLCPCB says "0.2mm-0.25mm BGA pad diameter requires ENIG" ([capabilities](https://jlcpcb.com/capabilities/pcb-capabilities)).
+3. Set these three by hand. The page does not start with them for six layers:
+   - **PCB Thickness: 1.0 mm.** Set it first: the 1.0 mm stackups are listed only after that.
+   - **Specify Stackup: Yes**, then **Layer Stackup: JLC06101H-1080B**. The page starts with "No requirement".
+   - **Surface Finish: ENIG.** The page starts with OSP. U4, U5 and U9 have ball lands of 0.20 mm, and JLCPCB says "0.2mm-0.25mm BGA pad diameter requires ENIG" ([capabilities](https://jlcpcb.com/capabilities/pcb-capabilities)).
 4. Choose **Confirm Production file: Yes**. The remarks are only requests. Before you release the production, look at the rails on all four edges: USB and HDMI, J1, TF1, header. **Refuse the file if you see:**
    - a V-cut line on any of the four edges
    - a rail that is not open in front of the USB-C sockets, HDMI or J1, which all stand over the edge
    - a tab at a connector
+   - openings in the solder mask at U1 or UD1 that are larger than the lands. JLCPCB asks for 0.09 mm from an opening to the next track, and the nearest copper is at 0.10 mm. It publishes no promise to leave 1:1 openings alone
 
 **Why:** the copper comes to 0.30 mm from all four edges. JLCPCB asks for 0.2 mm at a routed edge, which is met, and for 0.4 mm at a V-cut, which is not ([capabilities](https://jlcpcb.com/capabilities/pcb-capabilities)). Distances: [3D check](docs/fab/mechanical.md).
 
@@ -76,6 +80,10 @@ JLCPCB adds rails for the assembly, by V-cut for a board of regular shape ([sour
 
 **Supply:** a USB-C supply rated 5.1 V and 3 A, which must hold **at least 4.845 V at the TYPEC1 plug under load** (up to 2.3 A). A 5.0 V supply works if it holds that
 voltage. Use a short cable with thick conductors. The board cannot tell a weak supply from a strong one: with a weak one it resets under load.
+
+**Plug the cable into the board first, then switch the supply on, or use a USB-C charger with a C-to-C cable.** When a cable from a live supply is plugged in, for example from a USB-A charger, the input voltage rings. With a short thick cable it may fall faster than the input switch U6 is rated for. Calculated, not measured.
+
+**Do not short the USB-C plug or cable at TYPEC1 while it has power.** That is over the rating of U6 too and can damage it.
 
 **Starting:** the board should start by itself as soon as you plug in the supply. That is expected, because similar boards do it, but **not yet tested** on this one. If nothing happens: use a wire to touch test pad **TP13 to a GND pad for about 1 second, then let go**. You may have to do this at each plug-in. Never hold it for 6 seconds or more and never connect TP13 to GND permanently: that switches the board off.
 
@@ -120,7 +128,7 @@ These three stay as they are. They are calculated or read from data sheets, not 
 
 - **How much:** TBF, on the final copper. An earlier layout (h12) was calculated to lose 34 dB of sensitivity at 1080p60, 30 dB at 720p60 and 5 dB with HDMI off. 30 dB is far too much. The final layout has to come down to 3 dB in all.
 - **No picture mode and no Wi-Fi channel is known to avoid it.** On that layout 1080p60 was worse than 720p60.
-- **What helps for certain:** switch HDMI off, or unplug the cable, when you need the range. Nothing of this is measured.
+- **What helps:** switch HDMI off, or unplug the cable, when you need the range. Nothing of this is measured.
 
 ### Heat
 

@@ -32,6 +32,8 @@ layout; take the test-pad positions from the released board.
 
 **Do not short VBUS to GND at TYPEC1 while it has power**, with a probe or a breakout either. The input of U6 may fall by at most 10 V/us (TI, TPS25947 Rev. C p7), and by our estimate a dead short there makes about 25 V/us. If it happened, check U6 before you go on.
 
+**Connect the cable at TYPEC1 first, then switch the supply on**, or use a USB-C charger with a C-to-C cable. A cable from a live USB-A charger rings when it is plugged in, and the input may fall too fast. Only step 11.30 does it on purpose.
+
 Do not use a surge generator or a supply that can overshoot: the clamp ED2 at TYPEC1 is rated for ESD and for a surge of 1 A (8/20 us), no more.
 
 **The board is 1.0 mm thick and bends easily.** Bending can crack the joints under U1 and UD1, and a cracked joint looks like a firmware or DRAM fault.
@@ -665,6 +667,15 @@ TABLES section 9: with a strong driver in U1 the clock could overshoot the card'
 - **Pass:** highest value at most VDD + **0.3 V**, lowest at least **-0.3 V**. Clock high and clock low at least **7 ns** each, and 0 errors in the file and in `dmesg`.
 - **Stop:** over a limit. **Remedy: RS4 from 10 to 47 Ohm**, C273279 (Yageo RC0201FR-0747RL), same 0201 land, then the whole step again. Read the clock low time with care: 47 Ohm gives 0.22 V by calculation, but clock low can fall to 6.87 ns at 45 % duty. A slower clock (`max-frequency` of mmc0) gives time, it does not lower the peak. Still over: no order of more boards, the owner decides.
 - **Source:** ATP SLC microSD specification 2.1, PDF p9 and p11; Transcend microSDHC10 Ver 1.2, p3 and p7. Three cards, 1 GB and 1 minute are our choice. Set-up and hold are not measured here: the error count stands for them.
+
+### 11.30 Input voltage when a live cable is plugged in
+
+TABLES section 3: the input of U6 may fall by at most 10 V/us. A cable from a source that is live before contact rings, and with little resistance in the loop it falls faster: 13.2 V/us at 0.07 Ohm by calculation.
+- **Instrument:** oscilloscope with at least 100 MHz bandwidth, probe at U6.5, short ground spring beside it. Single trigger on the rising edge, 1 us per division or faster.
+- **Method:** a USB-A charger that is switched on, the shortest A-to-C cable at hand. Nothing on J1, DP40, HDMI and TYPEC2. Plug in at TYPEC1 ten times, and save each trace. Read the steepest fall between two points 0.5 V apart.
+- **Pass:** falls by at most **10 V/us** and peaks at most **28 V**, 10 of 10.
+- **Stop:** over a limit. No part on an existing land cures it. Keep to the README: plug in first and then switch on, or a USB-C charger with a C-to-C cable. The owner decides about more boards.
+- **Source:** TI, TPS25947 Rev. C p7, absolute maximum ratings. Ten times, 100 MHz and the 0.5 V are our choice.
 
 ## FPC connector J1 (24 contacts, 0.5 mm, 0.4 A per contact)
 
