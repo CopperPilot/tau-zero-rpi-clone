@@ -63,7 +63,16 @@ Our own design target, no published limit: at most 3 dB of sensitivity lost, mid
 | Candidate for h14 (MD5 b8163dda), **not a released board**, channels 7 to 10 | | 2.5 / 23.4 dB | **10.6 / 22.7 dB** |
 | The same, channels 1 to 6 and 11 to 13 | | 2.5 / 23.5 dB | 2.3 / 22.7 dB |
 
-**720p60:** the 33rd harmonic of the 74.25 MHz clock lies on 2450.25 MHz, inside channels 7 to 10 (20 MHz wide). Alone it costs 10.3 dB, -86 dBm at the radio. By the free-space rule 10.6 dB leave about a third of the range. Channels 6 and 11 end 3.25 and 1.75 MHz beside it: close, and not proven free, because the filter of the receiver is not modelled. 720p50 and 1080p at 24, 25 and 30 Hz have the same clock. 1080p60 has no harmonic in the band. The figures count nets up to 2 mm away, worst channel of each group; with every net to 25 mm 10.7 dB, and 2.8 dB on the other channels. The ceiling assumes a harmonic in every channel. **Calculated, not measured; the final figure comes from h14.** Bluetooth hops, so little effect of the harmonic is expected there; not calculated and not tested.
+**720p60:** the 33rd harmonic of the 74.25 MHz clock lies on 2450.25 MHz, inside channels 7 to 10 (20 MHz wide). Alone it costs 10.3 dB, -86 dBm at the radio. By the free-space rule 10.6 dB leave about 30 % of the range. Channels 6 and 11 end 3.25 and 1.75 MHz beside it: close, and not proven free, because the filter of the receiver is not modelled. 720p50 and 1080p at 24, 25 and 30 Hz have the same clock. 1080p60 has no harmonic in the band. The figures count nets up to 2 mm away, worst channel of each group; with every net to 25 mm 10.7 dB, and 2.8 dB on the other channels. The ceiling assumes a harmonic in every channel. **Calculated, not measured; the final figure comes from h14.** **Other picture modes hit other channels. Not calculated;** probably weaker, because the harmonic is of a higher order:
+
+| Pixel clock | Modes | Odd harmonic in the band | Channels, 20 MHz wide |
+|---|---|---|---|
+| 27 MHz | 480p60, 576p50 | 89th, 2403 MHz; 91st, 2457 MHz | 1; 9 to 11, 8 and 12 at the edge |
+| 25.175 or 25.2 MHz | 640x480 | 97th, 2442 or 2444 MHz | 5 to 9 |
+| 40 MHz | 800x600 | 61st, 2440 MHz | 5 to 8 |
+| 65 MHz | 1024x768 | 37th, 2405 MHz | 1 |
+
+Bluetooth hops, so little effect of the harmonic is expected there; not calculated and not tested.
 
 Assumed: edges of 200 ps on HDMI and 2 ns on the switch nodes, 5 dB noise figure. SD and SDIO clocks, counted since 30 Dec: 0.8 ns, the middle of 0.3 to 2 ns, by the choice of the coordinator; the total with 0.3 ns is printed beside it (TABLES section 9). Even if h13 meets 3 dB in the middle case, its ceiling is printed beside it. A 74.25 MHz mode has a harmonic on 2450 MHz, which no copper removes.
 
