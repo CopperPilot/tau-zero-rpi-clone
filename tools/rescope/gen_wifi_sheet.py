@@ -435,6 +435,8 @@ def add_sheet():
 
 
 def main(netxml):
+    sys.exit("Stopped: this wrote the first radio sheet and is kept as history. The sheet is drawn by hand since 30 Dec 2026. "
+             "A new run would undo that and take out the series resistors RW11 to RW15.")
     fields = fields_of(netxml)
     orig = HW / ".usbc_leds_wifi.orig"
     orig.write_text(OLD.read_text())
