@@ -127,11 +127,11 @@ Classes of the 24 steps, from the author of the tables. **The bounds are on fab/
 
 | Class | Steps |
 |---|---|
-| Bound by data sheet or firmware, 9, **pending review** | oscillator, sdio-io, radio-restart, vbat-wl, vbat-bt, vddio-wl, vddio-bt, lpo-before-wl, lpo-before-bt |
+| Bound by data sheet or firmware, 7, **pending review** | sdio-io, vbat-wl, vbat-bt, vddio-wl, vddio-bt, lpo-before-wl, lpo-before-bt |
 | Moved to R9 by the owner on 28 and 29 Dec, 6. The gate stays red | io-pll, dram-stable, reset-pll, reset-io, reset-sys, reset-cpu |
 | DDR3L start, 6. The owner moved "DDR3L start" to R9 on 30 Dec. That it covers these six is the reading of the author of the tables (TABLES.md 2a: supply, RESET, CKE, clock). The gate stays red | ddr3-ramp, ddr3-reset-low, ddr3-cke-low, ddr3-cke-active, ddr3-clock, ddr3-txpr |
-| **Open:** SoC RESET against +1V35. The owner's decision does not name it. A draft row is being written | reset-dram |
-| Needs the owner | ramp-vbat, ramp-io |
+| **Open:** SoC RESET against +1V35. The owner's decision does not name it. Draft row B26 on fab/evidence | reset-dram |
+| **Open,** no bound found | ramp-vbat, ramp-io, oscillator, radio-restart |
 
 Also needs the owner: jitter of the 32 kHz clock, the eyes of usb0 to usb3, the six ddr3l margins, pdn-impedance. Nobody has written `rea/margins.json`.
 
