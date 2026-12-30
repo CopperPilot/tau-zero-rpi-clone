@@ -6,6 +6,8 @@ for AP6212): Y 26 MHz with 2 x 22 pF C0G and 22R in series on XTAL_OUT; 4.7 uH f
 VIN_LDO (23) with 4.7 uF; 22 uF + 100 nF on VBAT and on VDDIO; BT_RST_N must not float.
 
 Run from the repository root with PYTHONPATH=<rea-hardware>/src.
+
+History only: the radio sheets was redrawn by hand on 30 Dec 2026 (rea/schematic-plan.yaml). Do not run this again, it would undo the drawing.
 """
 from __future__ import annotations
 

@@ -232,6 +232,12 @@
   ]
  },
  {
+  "reason": "RS4 is 33 Ohm now (C295794), the part of R33, to lower the peak of the SD card clock. Same Yageo RC0201 body and land. The gap has a row under the new code.",
+  "names": [
+   "bodies.C106226.RS4.minimum_gap_mm"
+  ]
+ },
+ {
   "reason": "Other part codes. L2 is C24383011 and LP1 to LP3 are C5122469, with 42 and 30 mOhm at most in place of 83 and 40. R49 is 100k (C106224). Their gaps, bodies and lands have rows under the new codes, LP1 to LP3 with the land of the Cybermax sheet.",
   "names": [
    "assembly_body.C412888",
