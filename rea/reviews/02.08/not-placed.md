@@ -33,7 +33,7 @@ DP40 is in the BOM and is fitted after reflow; it is not on this list.
 | H3 | Y3.7, back, 2.96 mm | 2.5 mm | **FPC_GPIO_PC15, front, 1.79 mm** |
 | H4 | C4.2, back, 3.05 mm | 2.5 mm | none |
 
-Source: docs/fab/mechanical.md. The holes are not plated and carry no net, so a screw is not tied to GND by the board. At H2 and H3 a screw head that cuts through the mask can touch a signal: **use an insulating washer there**, or move the two tracks. README does not say so yet.
+Source: docs/fab/mechanical.md. The holes are not plated and carry no net, so a screw is not tied to GND by the board. At H2 and H3 a screw head that cuts through the mask can touch a signal: **use an insulating washer or a plastic screw there.** README and docs/fab/mechanical.md say so.
 
 ## Points for the reader
 

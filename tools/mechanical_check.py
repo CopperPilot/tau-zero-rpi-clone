@@ -355,12 +355,15 @@ def case_rows(seen, parts, legs, thick):
     yield Row("Case: posts", f"Pi Zero holes {hc.PI_HOLE} mm", f"ours are {', '.join(f'{d:.2f}' for d in sorted({p.drill for p in seen.board.pads if p.ref in HOLES and p.drill}))} mm at the same centres", None)
 
 
+SCREW_NOTE = ('**Screws: put an insulating washer (nylon) under every head at H2 and H3, or use plastic screws.** A track runs there under the head with only solder mask between, see the rows "other copper than GND under the head".')
+
+
 def document(boards):
     lines = ["# 3D check", "", "Written by `tools/mechanical_check.py`, do not edit. Checklist item R6.12.", "",
              "Measured in the STEP models of the parts, not on hardware. Coordinates and names as in [hard-constraints.md](hard-constraints.md).", "",
              "For information: a standard Raspberry Pi Zero case does not fit, on either layout. " + hc.NO_CASE, "The HDMI opening is 5.10 mm off, the USB openings are made for micro USB, and",
              "both layouts have parts on the back, where the Pi Zero has none. The rows named Case give the numbers.", "",
-             f"**For the PCB remark field of the order:** {ORDER_REMARK}", ""]
+             f"**For the PCB remark field of the order:** {ORDER_REMARK}", "", SCREW_NOTE, ""]
     for name, rows in boards.items():
         lines += [f"## {name}", "", *table(rows), ""]
     lines += ["## Sources", "", "- USB Type-C Cable and Connector Specification R2.0, August 2019, Figure 3-11 (p57-58) and Figure 3-79 (p136, informative)",

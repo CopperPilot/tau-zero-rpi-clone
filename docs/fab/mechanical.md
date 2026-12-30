@@ -10,6 +10,8 @@ both layouts have parts on the back, where the Pi Zero has none. The rows named 
 
 **For the PCB remark field of the order:** Route all four board edges, no V-cut: copper is 0.3 mm from edge. USB-C, HDMI and FPC J1 overhang 1.4 mm: slot rails there. Use mouse-bite tabs away from connectors and antenna. Keep mask 1:1.
 
+**Screws: put an insulating washer (nylon) under every head at H2 and H3, or use plastic screws.** A track runs there under the head with only solder mask between, see the rows "other copper than GND under the head".
+
 ## tau-zero-rpi-clone
 
 | Item | Limit or Pi Zero value | Board | Result |

@@ -79,17 +79,17 @@ def accessory_W(usb=0., pins_3V3=0., eta=PLANNING):
     return usb * output()[1] / eta + pins_3V3 * BUCK_V / BUCK_ETA
 
 
-def solve(plug, watts=None, eta=PLANNING):
+def solve(plug, watts=None, eta=PLANNING, board=None):
     """Current and voltages with every load of the board at its peak, HDMI connected, and accessories that take ``watts`` at +5V.
-    Without ``watts`` it is a 0.5 A device on TYPEC2 alone."""
-    watts = accessory_W(PORT_A, eta=eta) if watts is None else watts
+    Without ``watts`` it is a 0.5 A device on TYPEC2 alone. ``board``: W into the PMIC and U3, else the planned peak."""
+    watts, board = accessory_W(PORT_A, eta=eta) if watts is None else watts, BOARD_W if board is None else board
     amps = 2.
     for _ in range(300):
         rail = plug - amps * (EFUSE_OHM + PATH_OHM)
         at_u8, at_pmic = (rail - amps * r for r in (TO_U8_OHM, TO_PMIC_OHM))
         if at_pmic < 3:
             return None
-        amps += .5 * (u8_input(at_u8, eta, usb=BLEEDER_A) + (BOARD_W + max(watts, 0)) / at_pmic - amps)
+        amps += .5 * (u8_input(at_u8, eta, usb=BLEEDER_A) + (board + max(watts, 0)) / at_pmic - amps)
     return dict(input_A=amps, rail_V=rail, u8_V=at_u8, margin_A=EFUSE_MIN_A - amps)
 
 

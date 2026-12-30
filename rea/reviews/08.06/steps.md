@@ -8,7 +8,7 @@
 
 | Step | BRINGUP | Goes on only if |
 |---|---|---|
-| 1. Look at the board without power | **not in BRINGUP, see "Missing"** | - |
+| 1. Look at the board without power | 0.1 | no short between a rail and GND, no fault seen |
 | 2. First power-up: 5.0 V, 300 mA limit, no card, blank flash, one board only | sections 0 and 1, with 11.2 | no stop condition of the table below |
 | 3. Console and FEL | 2, 3 | `sunxi-fel ver` answers |
 | 4. SPL and memory | 4, 5 | 512 MiB, memory test 0 errors |
@@ -74,14 +74,14 @@
 
 | What | Why it matters |
 |---|---|
-| **A check before the first power:** look at U1, UD1, U2 and the connectors with a magnifier; resistance of each rail to GND at TP2 to TP8 | A short is found without damage. Section 1 starts with power on. No limits exist either, and no source gives them: the first good board would have to |
 | Stop line of 11.5 and 11.6 (crystals) | They have a pass only. A failed one does no harm: retune, then measure again |
-| A log sheet | Section 11 asks for reading, board number, room temperature and instrument; there is no form |
+| Limits for the resistance of a rail to GND in 0.1 | No source gives them. A dead short is a stop; the readings of the first board become the reference |
 | Damaged boot media | rea/reviews/04.04/boot-matrix.md |
 | Attenuator for the desense test | rea/reviews/06.07/interference.md |
 
 ## What there is
 
+- Log sheet: BRINGUP 0.2.
 - Instruments: BRINGUP section 0 and the first line of each step.
 - Recovery image and FEL tool: `firmware/SHA256SUMS`, 14 files; section 3.
 - Memory trials 1 to 5 in fixed order: section 5.
