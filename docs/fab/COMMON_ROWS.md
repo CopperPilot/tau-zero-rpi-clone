@@ -355,9 +355,9 @@ No check holds the width, so nothing fails without this row. It records why we a
 - If clock and data were at opposite ends of the assumed range, the least set-up would be 5.19 ns (D0) and the least hold 2.38 ns (D1). a85 does not expect that within one chip.
 - The three vias together delay the clock by 30 to 77 ps. Against no via they add at most 0.08 V of peak.
 - With twice the assumed return impedance the low level after the first trough is 0.27 of VDD, over the 0.25 that counts as low.
-- **RS4 before the order:** 22, 27 and 33 ohm are being calculated. If one keeps clock low at 7 ns and lowers the peak, it goes into the schematic for `h14`, the value only.
-- **Remedy, only after the scope at TF1.5 shows more than 0.3 V over VDD:** RS4 from 10 ohm (now C106226) to 47 ohm. By calculation that keeps the peak at 0.22 V in the whole range. The price: clock low 7.87 ns, and 6.87 at 45 % duty, under the 7.
-- All figures: /media/NG/tau-fab/analysis-work/sdio/SD_TABLE.txt. To be repeated on `h13`.
+- **All of the above is with RS4 at 10 ohm, as on `h12b` and `h13`. For `h14` RS4 is 33 ohm** (C295794, the part of R33), decided on 30 Dec, value only. Then: peak at most 0.58 V over VDD, inside 0.3 V from a driver of 25 ohm up; clock low 8.06 ns, 7.06 at 45 % duty; set-up D0 5.96 and D3 6.09 ns; hold 2.83 ns. Peak, set-up of D0 and hold stay not provable.
+- **Remedy, only after the scope at TF1.5 shows more than 0.3 V over VDD:** RS4 from 33 to 47 ohm. By calculation that keeps the peak at 0.22 V in the whole range. The price: clock low 7.87 ns, and 6.87 at 45 % duty, under the 7.
+- All figures: /media/NG/tau-fab/analysis-work/sdio/SD_TABLE.txt and RS4_TABLE.txt. To be repeated on `h14`.
 
 **NVIDIA's guide:**
 - **Speed:** our card port runs at 3.3 V and at most 50 MHz, held by `firmware/tests/check_built_limits.py`. NVIDIA's 4 also covers 208 MHz.

@@ -2693,7 +2693,8 @@
       "spacing_class": "0201"
     },
     "RS4": {
-      "lcsc": "C106226",
+      "lcsc": "C295794",
+      "minimum_gap_mm": 0.2,
       "size_mm": [
         0.6,
         0.3
@@ -2702,9 +2703,8 @@
         0.63,
         0.33
       ],
-      "minimum_gap_mm": 0.2,
-      "source": "Yageo RC0201 body table",
-      "spacing_class": "0201"
+      "spacing_class": "0201",
+      "source": "Yageo RC_L datasheet, RC0201 outline, 0.60 \u00b10.03 x 0.30 \u00b10.03 mm"
     },
     "RS7": {
       "lcsc": "C106225",
@@ -5497,7 +5497,7 @@
         "RP7": "C142018",
         "RS1": "C77623",
         "RS3": "C295786",
-        "RS4": "C106226",
+        "RS4": "C295794",
         "RS7": "C106225",
         "RS8": "C274346",
         "RS9": "C106225",

@@ -380,8 +380,17 @@ R40 and R41 stay at 45.3k and 10k. Only the calculation changes, no part and no 
 | R33 | 10 -> 33 Ohm 1 % 0201 RC0201FR-0733RL, same land, series resistor of WL_SDIO_CLK at U1 | **C295794, new line**, JLC extended, stock 374480, 0.001 USD |
 
 - **Why:** the H616 guide asks for it (p13), and two H616 boards have it. Sources and the capacitor we leave out: TABLES.md 6a.
-- **RS4 stays 10 Ohm:** the guide gives no value for the SD clock.
+- **RS4:** changed later the same day, see below.
 - **In the layouts:** value and order code of R33 only.
+
+## RS4 from 10 to 33 Ohm, 30 Dec 2026 (branch fab/rs4-33, for `h14`)
+| Part | Change | LCSC |
+|---|---|---|
+| RS4 | 10 -> 33 Ohm 1 % 0201 RC0201FR-0733RL, same land, series resistor of SDC0_CLK at U1 | **C295794, the part of R33**. C106226 is used nowhere any more |
+
+- **Why:** the clock can overshoot the card's supply. By calculation at most 0.58 instead of 1.54 V; the limit of 0.3 V is kept from a 25 Ohm driver up, before only from about 45 Ohm. Still not provable: the driver of U1 is not published.
+- **What it costs:** clock low 0.32 ns shorter (7.06 ns at 45 % duty, limit 7), hold 0.26 ns less. TABLES.md section 9, BRINGUP.md 11.29.
+- **In the layouts:** value and order code of RS4 only. `h13` keeps 10 Ohm.
 
 ## ANT1 from Johanson to Abracon, with its matching, 30 Dec 2026 (branch fab/ant1-abracon)
 | Part | Change | LCSC |

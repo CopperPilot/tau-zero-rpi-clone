@@ -3527,7 +3527,7 @@
  "land_part.RS4": {
   "value": [
    "Yageo RC0201",
-   "C106226"
+   "C295794"
   ],
   "sense": "equal"
  },
@@ -6432,7 +6432,7 @@
  },
  "body.RS4": {
   "value": [
-   "C106226",
+   "C295794",
    [
     0.6,
     0.3
@@ -9326,6 +9326,10 @@
  },
  "startup.sdio-after-enable.strict": {
   "value": false,
+  "sense": "min"
+ },
+ "bodies.C295794.RS4.minimum_gap_mm": {
+  "value": 0.2,
   "sense": "min"
  }
 }
