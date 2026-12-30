@@ -45,10 +45,11 @@ The blog figures are advice, not terms of the order.
 - JLCPCB adds rails: "5 mm process rails on two sides" ([after-sales FAQ](https://jlcpcb.com/help/article/common-pcba-after-sales-issues-and-faq)). Below 70 x 70 mm it chooses the method itself ([terms][t] no. 14). The quote page enlarged the 65 x 30 mm board to 75 x 70 mm.
 - V-cut does not suit this board: copper stands 0.30 mm from all four edges, JLCPCB asks 0.4 mm to the centre of a V-cut and 0.2 mm to a routed edge.
 - Connectors overhang by 1.4 mm. JLCPCB's [panel guide](https://jlcpcb.com/blog/technical-guidance-v-cut-panelization-standards) asks for slots in the rail for such parts.
-- Delivery Format stays "Single PCB". PCB Remark, 185 of 200 characters, as on fab/edge-body 8b04c98. An earlier wording of 177 characters did not change the price on the quote page:
+- Delivery Format stays "Single PCB". PCB Remark, 192 of 200 characters. Tried on a blank quote on 30 Dec, 09:28: the field holds all of it and the price does not change.
 
-> Route all four board edges, no V-cut: copper is 0.3 mm from the edge. USB-C, HDMI and FPC J1 overhang 1.4 mm: slot the rails there. Use mouse-bite tabs away from connectors and antenna.
+> Route all four board edges, no V-cut: copper is 0.3 mm from edge. USB-C, HDMI and FPC J1 overhang 1.4 mm: slot rails there. Use mouse-bite tabs away from connectors and antenna. Keep mask 1:1.
 
+- "Keep mask 1:1" has nothing to do with the rails: see the mask openings in [fabrication.md](fabrication.md).
 - JLCPCB has not answered or confirmed any of this. Its panel drawing comes with the order.
 
 ## Solderability
