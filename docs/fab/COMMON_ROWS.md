@@ -747,21 +747,35 @@ The names a row in WAIVERS.md needs, and what else has to be true on the board. 
 - The 0.1 A and 0.2 A of the SoC are its whole maximum, not a published step.
 - |Z| at ball E18 alone on `h13`: 95 mOhm at 1 MHz, 37 at 10, 542 at 50. Only M18 is better at 50 MHz among the five balls of VCC_IO.
 
-## HDMI clock at its own vias: DRAFT B34, 30 Dec 2026, no source, not in force
+## HDMI clock at its own vias: DRAFT B34, 30 Dec 2026, not in force yet
 
-**Decided by the coordinator, 30 Dec: not accepted, no exception to the rule that a row needs a source.** The check stays red. It goes to the owner beside question 5b and C54, unless the layout of a working board is found that supports it, or the clock gets a path with fewer vias.
+**Decided by the coordinator, 30 Dec, after the layout of a working board was found: accepted in the wording below.** It enters WAIVERS.md only with the figures of the release board, if they are inside, and after the reviewer has approved the final text. Until then the check stays red. Before that find it was refused, for want of a source.
 
-| # | Limit | Old | New | Source supporting the new value | Ours, `h15b` (MD5 88a2452e) | Risk at bring-up |
+**Supported by a working board, not proven on ours.**
+
+| # | Limit | Old | New | Source supporting the new value | Ours, `h15c` (MD5 2fe26ad1), **to be replaced by the release board** | Risk at bring-up |
 |---|---|---|---|---|---|---|
-| DRAFT B34 | HTXC_N and HTXC_P, all pieces without GND on the nearest plane, mm (`tools/test_reference.py`). **Away from the vias stays 0** | 0.60 | At most 0.30 at each exit of an own via, with at most two vias and five exits for each line: `1.50` | **None found.** The reference board (Kononenko-K H616_DDR3) has no HDMI connected. **Against it:** H616 guide 2.8 (PDF p. 18) asks for a complete reference layer and does not recommend vias on HDMI | HTXC_N **1.595**, HTXC_P 1.437. Two vias and five exits each, 0 away from the vias | Reflections and radiation of the HDMI clock. BRINGUP measures HDMI |
+| DRAFT B34 | HTXC_N and HTXC_P, each: length without GND on the nearest plane, in all, mm (`reference.HTXC.uncovered_mm`), **with at most two vias and five exits, and every such part within 0.30 mm of the centre of an own via** | 0.60 | `1.50` | H616Mini, core board and carrier: about 29.7 and 29.9 mm without GND and three vias in each line of the clock. Its author states that HDMI was tested and works, with a photo of a screen. **Picture mode not stated, no margin shown.** Against it: H616 guide 2.8 (PDF p. 18) asks for a complete reference layer and does not recommend vias on HDMI, and five of the seven boards looked at have no via on HDMI | HTXC_N 1.414, HTXC_P 1.437. Two vias and five exits each, nothing farther than 0.30 mm from a via | Reflections and radiation of the HDMI clock. BRINGUP measures HDMI |
+
+**The seven boards** (H616 or H618, public layouts, measured by two readers written separately; the files are not in this repository). Clock N / P, mm without GND on the nearer neighbour layer:
+
+| Board, licence | Vias per line | Clock N / P | What its author says of HDMI |
+|---|---|---|---|
+| [H616Mini](https://oshwhub.com/eda_qtujpbgst/h616mini), GPL 3.0 | 1 on the core board, 2 on the carrier | 9.8 / 9.7 and 20.2 / 20.0 | "USB, HDMI and other interfaces tested, work normally", photo of a login screen |
+| [Yuzuki Chameleon](https://hackaday.io/project/187166-yuzuki-chameleon), CERN-OHL-S 2.0 | 0 | 7.60 / 8.16 | "HDMI display: tested", photo; mode not stated. Supports the length only |
+| [wfxengineer](https://oshwhub.com/wfxengineer/quan-zhi-h616-zui-xiao-xi-tong-ban), GPL 3.0 | 0 | 0 / 0 | picture works, flickers at 3440x2160 |
+| [koakd](https://oshwhub.com/koakd/h618_-gai-jin), GPL 3.0 | 0 | 29.5 / 29.7, all over a supply plane | "verified", no picture. No support |
+| [Mini-LinuxPC-Pro](https://oshwhub.com/jasonyang17/mini-linuxpc-pro), CC BY-NC-SA 4.0 | 2 on the carrier, core module unknown | 2.13 / 2.13 | photos only, no statement. No support |
+| [jorntan](https://oshwhub.com/jorntan/project_gjipbjyz), CC BY-NC 4.0 | 0 | 2.88 / 2.88 | not confirmed. No support |
+| [fengxiang](https://oshwhub.com/feng.xiang/project_ifimfyoa), CERN-OHL-S 2.0 | 0 | 0 / 0 | "tested", HDMI not named |
 
 - **Where 0.60 comes from:** commit 2dbc786, 19 Dec, for the board with more layers. Its records have 0.579 and 0.557 mm (`docs/compact-radio/checks/v239/E1-ref.json`), so it was fitted to that copper.
-- **Why it cannot be met here:** at each exit the plane is open for at least 0.075 mm of bore and 0.20 mm of hole clearance. Five exits make 1.375 mm.
-- **0.30 mm is our own setting** (`via_exit_mm` of the profile), not a source.
-- **HTXC_N does not meet the new value either:** 0.474 mm at its via (145.62, 97.77). The layout straightens it first. No figure is to be fitted to it.
-- **Not covered by this test:** the six data lines have 1.53 to 1.73 mm each.
-- **What could support the row:** the board file of another working H616 or H618 board with HDMI, measured the same way. A calculation alone does not. **Looked for on 30 Dec, none found:** [h616-board](https://github.com/Bogdan8266/h616-board) (Nebula, KiCad, micro HDMI) says itself that it is an untested prototype; [mwh618-hw](https://github.com/miaow-cn/mwh618-hw) (Altium) was still being routed in December and has no report of a working board.
-- The test is not changed and stays red.
+- **Why 0.60 cannot be met with two vias:** at each exit the plane is open for at least 0.075 mm of bore and 0.20 mm of hole clearance. Five exits make 1.375 mm.
+- **1.50 mm is our own figure**, far below the 29.7 of the source. It leaves about 0.06 mm over what the layout has.
+- **A path without vias:** the layout sees none without moving DDR tracks or the radio's RF line. That is a look at the geometry, no trial routing.
+- **The two exits on In2 can lie on opposite sides of one hole:** HTXC_P has 0.225 + 0.085 = 0.310 mm at (145.97, 97.50). So the rule is the distance from the centre of the via, not a length per exit.
+- **Not covered by this test:** the six data lines have 1.41 to 1.56 mm each.
+- **The check:** `tools/test_reference.py` reads the name. Without an accepted row it asks for 0.60 mm as before; no row can take it over 1.50 mm, two vias or five exits, and "0 beyond 0.30 mm of a via" holds with or without it.
 
 ## Accepted waivers reach the gates
 
