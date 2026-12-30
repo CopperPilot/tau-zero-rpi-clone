@@ -156,7 +156,7 @@ def test_nothing_waits_for_the_owner_and_the_step_for_c54_is_linked():
 
 
 def test_what_the_owner_did_not_name_stays_open():
-    """His answers close only the points named (docs/BRIEF.md, end)."""
+    """The owner's answers close only the points named (docs/BRIEF.md, end)."""
     for item, words in {"R4.04": "copper of the final layout", "R4.05": "final copper", "R4.10": "question 5b"}.items():
         line = re.search(rf"^- \[ \] {re.escape(item)} .*\n  - Proof: .*$", CHECKLIST, re.M)[0]
         assert words in line and re.search(r"\*\*(waiting for the layout|missing[^*]*)\*\*", line), item

@@ -854,7 +854,7 @@ Owner decisions of 30 Dec, second set: row 25 moved to R9 (point A, Q7), and the
 | 25 | 2a RESET of the SoC against +1V35 | not proven | Draft B26 was refused: an inference, no measurement. Measured on the first board | **R9, first board**: [BRINGUP.md 11.26](../../../firmware/BRINGUP.md#1126-reset-of-the-soc-while-1v35-is-at-its-default), accepted by the owner, not proven (30 Dec, second set, point A, Q7) |
 
 ### Second set of 30 Dec: accepted by the owner, not proven
-Words of the owner: [BRIEF.md](../../BRIEF.md), "Owner decisions, 30 Dec, second set". The numbers are those of his question letters. **None of these points is a pass.** They do not block R1 to R8; a check that is red because of them stays red ([list](../../rescope/CHECKLIST.md#red-accepted-by-the-owner)). Every row that is not named here is not covered.
+Words of the owner: [BRIEF.md](../../BRIEF.md), "Owner decisions, 30 Dec, second set". The numbers are those of the question letters. **None of these points is a pass.** They do not block R1 to R8; a check that is red because of them stays red ([list](../../rescope/CHECKLIST.md#red-accepted-by-the-owner)). Every row that is not named here is not covered.
 
 | Question | Point | Checklist | Step | Limit | Source of the limit |
 |---|---|---|---|---|---|

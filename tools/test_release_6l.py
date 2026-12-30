@@ -360,7 +360,7 @@ LEFT = [("ramp-io", "[sequence] unproven UW1.22@rise to UW1.22@full"), ("reset-d
 
 
 def test_what_the_owner_accepted_is_named_apart():
-    """docs/BRIEF.md, Owner decisions, 30 Dec, second set. Only the points A to D that he names, a finding with several names in parts."""
+    """docs/BRIEF.md, Owner decisions, 30 Dec, second set. Only the points A to D that the owner names, a finding with several names in parts."""
     known, rest = r.owner_accepted(LEFT)
     assert [(point, where, text.split(" (")[0]) for point, where, text in known] == [
         ("A, Q1", "ramp-io", LEFT[0][1]), ("A, Q7", "reset-dram", LEFT[1][1]), ("A, Q2", "WL_LPO", LEFT[3][1]), ("B, Q8", "DP40/UW1", LEFT[4][1]),

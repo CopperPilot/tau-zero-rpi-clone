@@ -240,7 +240,7 @@ Classes of the 24 steps, from the author of the tables. The bounds came into fab
 |---|---|
 | Bound by data sheet or firmware, 7, reviewed | sdio-io, vbat-wl, vbat-bt, vddio-wl, vddio-bt, lpo-before-wl, lpo-before-bt |
 | Moved to R9 by the owner on 28 and 29 Dec, 6. The gate stays red | io-pll, dram-stable, reset-pll, reset-io, reset-sys, reset-cpu |
-| DDR3L start, 6. The owner moved "DDR3L start" to R9 on 30 Dec. It covers these six: the row he decided on, TABLES.md section 2a "DDR3L start: supply, RESET, CKE", names "the `ddr3-*` steps of `rea/critical.json`" itself, since d963597 of 29 Dec, before the decision. The gate stays red | ddr3-ramp, ddr3-reset-low, ddr3-cke-low, ddr3-cke-active, ddr3-clock, ddr3-txpr |
+| DDR3L start, 6. The owner moved "DDR3L start" to R9 on 30 Dec. It covers these six: the row that was decided on, TABLES.md section 2a "DDR3L start: supply, RESET, CKE", names "the `ddr3-*` steps of `rea/critical.json`" itself, since d963597 of 29 Dec, before the decision. The gate stays red | ddr3-ramp, ddr3-reset-low, ddr3-cke-low, ddr3-cke-active, ddr3-clock, ddr3-txpr |
 | SoC RESET against +1V35: accepted by the owner, not proven (30 Dec, second set, point A, Q7), R9.27. The gate stays red. Draft row B26 stays refused | reset-dram |
 | Rise of +3V3 at the radio: accepted by the owner, not proven (30 Dec, second set, point A, Q1), R9.21. The gate stays red | ramp-vbat, ramp-io |
 | Permanent known limits, in README: accepted by the owner, not proven (30 Dec, second set, point C, Q9a and Q9b). The gate stays red | oscillator, radio-restart |

@@ -613,7 +613,7 @@ For comparison only, no support: the other 3.3 V balls of this board, which has 
 
 **Refused:** the rule asks for a board that was measured, and this is an inference. The owner answered on 30 Dec, second set, point A (Q7): accepted, not proven, R9.27. B26 stays refused as a waiver and the gate stays red. The facts below are the reason why it is likely harmless. Step for the first board: BRINGUP.md 11.26.
 
-Step `reset-dram` of `rea/critical.json`. The owner moved "DDR3L start" to R9 on 30 Dec; his words name supply, RESET, CKE and clock of the memory, **not this step**.
+Step `reset-dram` of `rea/critical.json`. The owner moved "DDR3L start" to R9 on 30 Dec; the decision names supply, RESET, CKE and clock of the memory, **not this step**.
 
 | # | Limit | Old | New | Source supporting the new value | Ours | Risk at bring-up |
 |---|---|---|---|---|---|---|
@@ -628,7 +628,7 @@ Step `reset-dram` of `rea/critical.json`. The owner moved "DDR3L start" to R9 on
 
 ## DRAM at 480 MHz: DRAFT B27, OPEN, 30 Dec 2026, not applied
 
-**Not proven, and the waiver rule does not cover it. The coordinator keeps the normal limit and accepts no waiver (30 Dec); the question went to the owner, wording below.** **His answer, 30 Dec, second set, point D (Q12):** accepted, not proven, if the calculated time left is still over 0 on the release board at the settings and assumed values fixed in [TABLES.md](electrical/TABLES.md) section 9. The proof is R9.33. Draft row 30 is not part of it. The rule asks for a working H616 board measured on the same parameter. The reference board was never memory-tested in public, so nobody knows its margin. The calculation below supports the row, it does not close it.
+**Not proven, and the waiver rule does not cover it. The coordinator keeps the normal limit and accepts no waiver (30 Dec); the question went to the owner, wording below.** **The owner's answer, 30 Dec, second set, point D (Q12):** accepted, not proven, if the calculated time left is still over 0 on the release board at the settings and assumed values fixed in [TABLES.md](electrical/TABLES.md) section 9. The proof is R9.33. Draft row 30 is not part of it. The rule asks for a working H616 board measured on the same parameter. The reference board was never memory-tested in public, so nobody knows its margin. The calculation below supports the row, it does not close it.
 
 | # | Limit | Old | New | Source supporting the new value | Ours, `h12` (MD5 c6dbb561), **to be replaced on the release board** | Risk at bring-up |
 |---|---|---|---|---|---|---|
