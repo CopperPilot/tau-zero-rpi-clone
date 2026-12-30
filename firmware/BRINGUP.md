@@ -716,9 +716,11 @@ TABLES section 2a, row "RESET of the SoC against +1V35". The loader raises +1V35
 
 AMPAK publishes no keep-out for the AP6212 that we found. Copper or parts too near would show as a weak radio.
 - **Instrument:** an access point for 2.4 GHz, 20 MHz wide, a free channel, `iperf3` on a computer wired to it. A tape measure.
-- **Method:** after 11.9. Board 3 m from the access point with a free view, nothing within 30 cm of the board. `iperf3` for 5 minutes each way, in four positions, a quarter turn apart. First with HDMI off, then with 1920x1080@60 on. Note `iw dev wlan0 link` each time.
+- **Method:** after 11.9. Board 3 m from the access point with a free view, nothing within 30 cm of the board. `iperf3` for 5 minutes each way, in four positions, a quarter turn apart. First with HDMI off, then with 1920x1080@60 on. Note `iw dev wlan0 link` each time: signal and `freq`.
+- **Once more at 720p60, on a channel that the HDMI clock hits:** access point on **channel 9** (2452 MHz; hit are 7 to 10), in the best of the four positions, 5 minutes each way with HDMI off, with 1920x1080@60 and with 1280x720@60. Then 1280x720@60 on channel 1. For 720p60 change `video=HDMI-A-1:1920x1080@60` to `video=HDMI-A-1:1280x720@60` in `boot.cmd` and make `boot.scr` new, as in 11.29. Check the mode on the display.
 - **Pass:** at least **20 Mbit/s** each way in all four positions, with HDMI off, and at least **-65 dBm** in the best of the four.
 - **Finding, not a failure:** with HDMI on it falls by more than 30 %. README then says so.
+- **Record at 720p60:** Mbit/s and signal of the four runs. Calculated on a candidate for h14: 10.6 dB lost on channel 9, about 2 dB on channel 1 (TABLES section 9). At 3 m the signal is strong, so a small drop here does not show that the range is kept. If channel 1 falls as much as channel 9, README's advice to change the channel is wrong and has to go.
 - **Stop:** under a limit with HDMI off, after 11.9 has passed. No range statement and no order of more boards, the owner decides.
 - **Source:** all figures are our own choice. The radio reaches 72.2 Mbit/s on the air at best (one stream, 20 MHz). A pass shows a usable radio, not that AMPAK's unpublished rule is met.
 

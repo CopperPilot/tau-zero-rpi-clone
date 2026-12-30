@@ -60,6 +60,10 @@ Our own design target, no published limit: at most 3 dB of sensitivity lost, mid
 |---|---|---|---|
 | Board h12, middle / ceiling | 5.3 / 21 dB | **34 / 40 dB** | 30 / 36 dB |
 | **h13**, middle / ceiling | | | |
+| Candidate for h14 (MD5 b8163dda), **not a released board**, channels 7 to 10 | | 2.5 / 23.4 dB | **10.6 / 22.7 dB** |
+| The same, channels 1 to 6 and 11 to 13 | | 2.5 / 23.5 dB | 2.3 / 22.7 dB |
+
+**720p60:** the 33rd harmonic of the 74.25 MHz clock lies on 2450.25 MHz, inside channels 7 to 10 (20 MHz wide). Alone it costs 10.3 dB, -86 dBm at the radio. By the free-space rule 10.6 dB leave about a third of the range. Channels 6 and 11 end 3.25 and 1.75 MHz beside it: close, and not proven free, because the filter of the receiver is not modelled. 720p50 and 1080p at 24, 25 and 30 Hz have the same clock. 1080p60 has no harmonic in the band. The figures count nets up to 2 mm away, worst channel of each group; with every net to 25 mm 10.7 dB, and 2.8 dB on the other channels. The ceiling assumes a harmonic in every channel. **Calculated, not measured; the final figure comes from h14.** Bluetooth hops, so little effect of the harmonic is expected there; not calculated and not tested.
 
 Assumed: edges of 200 ps on HDMI and 2 ns on the switch nodes, 5 dB noise figure. SD and SDIO clocks, counted since 30 Dec: 0.8 ns, the middle of 0.3 to 2 ns, by the choice of the coordinator; the total with 0.3 ns is printed beside it (TABLES section 9). Even if h13 meets 3 dB in the middle case, its ceiling is printed beside it. A 74.25 MHz mode has a harmonic on 2450 MHz, which no copper removes.
 
@@ -69,7 +73,7 @@ What can disturb the radio on this board. "Beside the feed" is the calculation o
 
 | Source | Harmonic in 2400 to 2483.5 MHz | Beside the feed | State |
 |---|---|---|---|
-| HDMI | 33rd of 74.25 MHz at 2450 (720p60). None of 148.5 MHz (1080p60), but its data is wide | 34 dB at 1080p60 | **FAIL on h12**, layout changes in h13 |
+| HDMI | 33rd of 74.25 MHz at 2450 (720p60). None of 148.5 MHz (1080p60), but its data is wide | h12: 34 dB at 1080p60. Candidate for h14: 720p60 10.6 dB on channels 7 to 10 | **FAIL on h12**. 720p60 on these channels stays a stated limit in README |
 | Switchers | Close steps over the whole band | LX3 4.4 dB, LX2 0.5 dB | **Open**, edges assumed |
 | USB | Data, wide | USB1_DM 1.7 dB | Open, counted in the 3 dB |
 | DDR | 5th of 480 MHz at 2400, the lower edge of the band. At 408 MHz the 6th is at 2448 | Under 0.2 dB | **Through the air not calculated.** 1.35 V, on both sides of the board |

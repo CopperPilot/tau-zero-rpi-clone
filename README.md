@@ -125,11 +125,12 @@ These three stay as they are. They are calculated or read from data sheets, not 
 
 ### Known limit of Wi-Fi and Bluetooth with HDMI
 
-**While HDMI is on, 2.4 GHz Wi-Fi and Bluetooth can be much weaker, in every picture mode.** The HDMI lines run near the antenna line. You may notice a shorter range, a slower link or drop-outs.
+**While HDMI is on, 2.4 GHz Wi-Fi and Bluetooth can be weaker in every picture mode, and Wi-Fi much weaker at 720p on channels 7 to 10.** The HDMI lines run near the antenna line. You may notice a shorter range, a slower link or drop-outs.
 
 - **How much:** TBF, on the final copper. An earlier layout (h12) was calculated to lose 34 dB of sensitivity at 1080p60, 30 dB at 720p60 and 5 dB with HDMI off. 30 dB is far too much. The final layout has to come down to 3 dB in all.
   The clocks of the SD card and the Wi-Fi chip count too. How fast their edges are is not published: the 3 dB are for a middle value (0.8 ns), our choice. The layout in progress, not the final board, is calculated at 2.7 to 3.8 dB: 2.67 dB with that middle value, 3.10 dB if lines more than 2 mm away count too, and 3.40 and 3.77 dB with the fastest edge we assume (0.3 ns). **Whether it meets 3 dB is open.**
-- **No picture mode and no Wi-Fi channel is known to avoid it.** On that layout 1080p60 was worse than 720p60.
+- **With a display at 720p60, Wi-Fi loses much of its range on channels 7 to 10** (around 2450 MHz). A harmonic of the HDMI clock falls on 2450.25 MHz. On the layout in progress, not the final board, that costs 10.6 dB in all: by the free-space rule about a third of the range is left. Channels 6 and 11 are close to it and not proven free. The same holds for 720p50 and for 1080p at 24, 25 and 30 Hz, which use the same clock.
+  **What avoids it, by calculation, not measured:** 1080p60, or another channel, best 1, or 13 where it is allowed. You set the channel on your access point. The smaller loss above stays in every mode. In the worst case we assume, the loss is over 20 dB on every channel and at 1080p60 too.
 - **What helps:** switch HDMI off, or unplug the cable, when you need the range. Nothing of this is measured.
 
 ### Heat
