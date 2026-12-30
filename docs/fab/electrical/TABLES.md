@@ -552,6 +552,18 @@ The second column holds if the clock stayed at 1008 MHz; slowing down lowers the
 
 - **Against the lumped model:** 1.68 W warms the board by 18 K per W on average, 5b takes 19 (14 to 29). The SoC gets hotter than in 5a, because its heat does not spread evenly.
 - **A heatsink of 24 C/W** brings the SoC to 70 C at 40 C air with four busy cores, as 5a says. With everything in use at 1008 MHz and SYS 0 W it does not: 96 C, and 109 C in 40 C air. **With a fan as well** (2 m/s along both faces, assumed) every part stays inside its limit in 25 C air at 480 MHz (middle of the assumptions, no range calculated), also with SYS at 1.5 W: SoC 98 C, PMIC 117 C. In 40 C air that holds only with SYS at 0 W.
+- **Heatsink and PMIC** (h12b, 25 C air, middle, C; everything in use at 480 MHz, SYS 0 / 1.5 W; `field.py`, for the wide one both parts on one plate of 24 C/W):
+
+| | U1 | U2 | UD1 | UW1 |
+|---|---|---|---|---|
+| None | 124 / 180 | 125 / 167 | 100 / 122 | 122 / 146 |
+| Fan alone, 2 m/s | 95 / 146 | 96 / 132 | 73 / 89 | 93 / 113 |
+| 24 C/W on U1 | 80 / 113 | 108 / **142** | 84 / 98 | 107 / 125 |
+| 24 C/W on U1, fan | 67 / 98 | 87 / 117 | 64 / 75 | 85 / 99 |
+| 24 C/W on U1 and U2 | 82 / 116 | 82 / 109 | 84 / 98 | 100 / 117 |
+| 24 C/W on U1 and U2, fan | 69 / 101 | 69 / 93 | 64 / 75 | 81 / 94 |
+
+  A sink on U1 alone cools U2 only through the board. For the wide one U2 has a pad of 0.5 mm with 3 W/(m K) on 3 x 3 mm, 18.5 C/W. Heights by the 3D models: U1 1.25, U2 0.76, LP1 and LP3 1.0, UW1 1.51, TYPEC1 and TYPEC2 3.23 mm. So it needs that pad, clears LP3 by 0.25 mm and has to leave out UW1 and the sockets. Its effect on the antenna is not calculated.
 - **A closed case** makes the SoC about 17 K hotter with four busy cores and 40 to 54 K with everything in use.
 - **How:** copper and laminate of all six layers in cells of 0.5 mm, read from the saved fills, tracks, lands and vias at 0.05 mm, with every plated barrel. The heat that a cell passes on lies between two bounds, and the middle is taken. Natural convection on both faces of a horizontal board (Goldstein, Sparrow and Jones 1973; McAdams) and radiation, each cell at its own temperature.
 - **Package paths**, junction to board / to case in C/W: U1 15.4 / 13.47 (H p57), U2 6.82 / 12.32 (X p10), U8 23.4 / 36.4 (K p5), UW1 15.38 / 7.16 (C p85: the chip alone, not the module), U4 39.5 / 1.4 (L p5), U6 27.6 (E p8). U3: its sheet gives 170 to the air and 130 to the case (B p2), nothing to the board. 45 is taken from TI's converters in the same SOT23-5: [TLV62568](https://www.ti.com/lit/ds/symlink/tlv62568.pdf) 44.5 (191.6 to the air, 141.4 to the case), [TLV62569](https://www.ti.com/lit/ds/symlink/tlv62569.pdf) 41.2 (188.2, 137.5). Memory: no source, its row is the board at its lands.

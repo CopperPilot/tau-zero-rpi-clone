@@ -159,10 +159,27 @@ The last column is for a clock that stays at 1008 MHz.
 
 The H616 is on the front of the board, beside the memory chip. The 40-pin header on the same side is 8.5 mm high.
 
-**Conditions calculated above a limit**, without a heatsink. Limits: 105 °C at the SoC (shutdown), 95 °C at the case of the memory chip.
+**What a heatsink on the SoC does for the power chip (PMIC):** some, not enough. The PMIC sits 3 mm beside the SoC and gets no contact with that heatsink, only a cooler board. In 25 °C air, by the middle of our assumptions, with a heatsink of 24 °C/W:
+
+| Everything in use at 480 MHz, SYS at 0 / 1.5 W | SoC, limit 105 °C | PMIC, limit 125 °C |
+|---|---|---|
+| No heatsink | 124 / 180 °C | 125 / 167 °C |
+| Heatsink on the SoC | 80 / 113 °C | 108 / **142 °C** |
+| Heatsink on the SoC and a fan | 67 / 98 °C | 87 / 117 °C |
+| One wider heatsink on SoC and PMIC, no fan | 82 / 116 °C | 82 / 109 °C |
+| The wider one and a fan | 69 / 101 °C | 69 / 93 °C |
+
+**A wider heatsink over both is possible by the heights of the parts, but not as a plain flat plate.** By the 3D models the SoC is 1.25 mm high and the PMIC 0.76 mm: a thermal pad of about 0.5 mm has to fill the gap (calculated with 3 W/(m·K)). The coil between them (LP3) is 1.0 mm high and must not touch metal; the plate clears it by 0.25 mm. The radio module beside them is 1.51 mm high, higher than the SoC, so the plate must leave it out, and so must it the USB-C sockets (3.2 mm). We have chosen no such heatsink, and what the metal does to the antenna is not calculated.
+
+**Conditions calculated above a limit**, without a heatsink. Limits: 70 °C at the SoC (it slows down), 105 °C at the SoC (shutdown), 95 °C at the case of the memory chip, 125 °C for the PMIC, the converters and the radio.
 
 | Condition | Calculated | Limit |
 |---|---|---|
+| **Four busy cores at 1008 MHz, room temperature (25 °C)** | SoC 83 °C (78 to 92): **it slows down** | 70 °C |
+| **The same with radio and HDMI, in air from about 42 °C (30 to 48)** | SoC 105 °C: **shutdown**, if slowing down does not prevent it | 105 °C |
+| **Everything in use, slowed down to 480 MHz, SYS at 0 W, 25 °C air** | **PMIC 125 °C (115 to 156), at its limit**; SoC and memory over theirs, see the table below | 125 °C |
+| The same with SYS at 1.5 W | PMIC 167 °C (152 to 203) | 125 °C |
+| Everything in use at 1008 MHz, before it slows down, SYS at 0 / 1.5 W, 25 °C air | PMIC 145 / 186 °C, SoC 151 / 206 °C, memory 111 / 131 °C, radio 134 / 157 °C, 3.3 V converter 131 / 145 °C | 125, 105, 95, 125, 125 °C |
 | Four busy cores with radio and HDMI (2.21 W), 40 °C air | SoC 96 to 113 °C, up to 120 °C if the similar board took less power than assumed | 105 °C |
 | 1008 MHz at the maxima of the design guide, supply SYS at 0 W, 25 °C air | SoC 96 °C, or 110 °C if the memory supply takes the guide's 1 A | 105 °C |
 | The same in 40 °C air | SoC 111 °C, or 125 °C | 105 °C |
@@ -184,7 +201,7 @@ The H616 is on the front of the board, beside the memory chip. The 40-pin header
 | 5 V converter | 107 °C (99 to 121) | 119 °C (111 to 134) | 125 °C |
 | SoC with a heatsink of 24 °C/W and a fan (2 m/s along both faces) | 67 °C | 98 °C | 105 °C |
 
-You would notice that the board gets slow within seconds and then shuts down. The firmware watches the SoC only. A heatsink without a fan is not enough. With both, all six parts of this table stay inside their limits in 25 °C air after slowing down, by the middle of our assumptions; in 40 °C air only with SYS at 0 W. In a closed case the SoC gets 17 to 54 °C hotter still.
+You would notice that the board gets slow within seconds and then shuts down. The firmware watches the SoC only: **nothing slows the board down or switches it off when the PMIC gets too hot.** A heatsink without a fan is not enough. With both, all six parts of this table stay inside their limits in 25 °C air after slowing down, by the middle of our assumptions; in 40 °C air only with SYS at 0 W. In a closed case the SoC gets 17 to 54 °C hotter still.
 
 The rows with the guide's maxima are pessimistic: 1.5 W on SYS includes the GPU, which is switched off. In these conditions the board may shut down. Use a heatsink and a fan, or less load.
 Sources and assumptions: [TABLES.md](docs/fab/electrical/TABLES.md), section 5. The first board is measured in [BRINGUP.md](firmware/BRINGUP.md), section 11.7.
