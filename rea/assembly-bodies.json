@@ -1,7 +1,7 @@
 {
  "reference": "Bodies in footprint coordinates, seen from the top, [x0, y0, x1, y1] in mm, nominal size. kind is a row of JLCPCB's SMD spacing table or, where the table has none, connector, switch, crystal, inductor or tantalum. tools/rescope/assembly.py has the limits and their sources",
  "parts": {
-  "C696794": {"refs": ["CP26"], "kind": "tantalum", "body_mm": [-1.75, -1.4, 1.75, 1.4], "source": "KEMET T2004 T490, case B 3528-21, 3.5 +/-0.2 x 2.8 +/-0.2 mm"},
+  "C600583": {"refs": ["CP26"], "kind": "tantalum", "body_mm": [-1.75, -1.4, 1.75, 1.4], "source": "KEMET T2076_T52X-530 (2026-12-03) T520, case B 3528-20, 3.5 +/-0.2 x 2.8 +/-0.2 mm, 1.9 +/-0.1 high"},
   "C24383011": {"refs": ["L2"], "kind": "inductor", "source": "Abracon AOTA-B252010S. Body from rea/critical.json"},
   "C190862": {"refs": ["U61"], "kind": "QFN", "body_mm": [-2.5, -3.0, 2.5, 3.0], "source": "Winbond W25Q128JV p69 section 10.3 WSON-P, E along local X. Leadless with a centre pad, so the QFN row"},
   "C5210655": {"refs": ["XS1"], "kind": "crystal", "body_mm": [-1.0, -0.8, 1.0, 0.8], "source": "YXC YSX211SL, 2.0 x 1.6 +/-0.1 mm"},

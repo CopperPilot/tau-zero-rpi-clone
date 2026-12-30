@@ -138,16 +138,16 @@ def test_switches_and_silergy_map():
 
 
 def test_kemet_bulk_positive_stripe_and_density_b():
-    """KEMET T490, case B, p8 Table 2. Board pin 1 is the striped terminal."""
+    """KEMET T520, case B, T2076 p37 Table 2 (the land of T490). Board pin 1 is the striped terminal."""
     from rea_hardware import sexpr as sx
 
     data = json.loads((parts.ROOT / "rea/parts-6l.json").read_text())
     cp = data["pin_tables"]["CP26"]
-    assert cp["mpn"] == "T490B157M010ATE500" and cp["lcsc"] == "C696794"
+    assert cp["mpn"] == "T520B107M010ATE070" and cp["lcsc"] == "C600583"
     assert cp["pins"] == {"1": dict(name="+", kind="passive", net="+5V"),
                           "2": dict(name="-", kind="passive", net="GND")}
     drawing = data["land_patterns"]["KEMET T490 B 3528-21 density B"]
-    assert drawing["sha256"] == cp["sha256"] and drawing["parts"] == {"CP26": "C696794"}
+    assert drawing["sha256"] == cp["sha256"] and drawing["parts"] == {"CP26": "C600583"}
     assert drawing["lands"] == {str(k): dict(shape="rect", at=[x, 0], size=[1.8, 2.23])
                                 for k, x in [(1, -1.46), (2, 1.46)]}
     root = sx.load(parts.ROOT / "hardware" / (parts.STEM + ".kicad_pcb"))

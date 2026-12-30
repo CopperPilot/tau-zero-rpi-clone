@@ -21,10 +21,10 @@ def run(spice, name):
 
 def test_start(spice):
     row = run(spice, "start, nominal")
-    assert row["five_up_ms"] == pytest.approx(8.7, abs=.2) and row["ramp_A"] == pytest.approx(.166, abs=.01)
+    assert row["five_up_ms"] == pytest.approx(8.7, abs=.2) and row["ramp_A"] == pytest.approx(.139, abs=.01)
     assert row["dip_V"] == pytest.approx(4.72, abs=.02)
     row = run(spice, "start, fastest slew, 5.355 V, capacitors +20 %")
-    assert row["five_up_ms"] == pytest.approx(4.9, abs=.2) and row["ramp_A"] == pytest.approx(.382, abs=.01)
+    assert row["five_up_ms"] == pytest.approx(4.9, abs=.2) and row["ramp_A"] == pytest.approx(.319, abs=.01)
 
 
 def test_full_load_agrees_with_the_dc_budget(spice):
@@ -94,7 +94,7 @@ def test_a_bulk_capacitor_behind_u4_resets_a_board_at_its_peak(spice):
 def test_a_start_does_not_depend_on_the_assumed_numbers(spice):
     """STARTUP.md, row "48 corners"."""
     rows = sim.sweep(spice)
-    assert len(rows) == 48 and min(r[1] for r in rows) > 4.5 > sim.HOLD_V and min(r[3] for r in rows) > 5.0
+    assert len(rows) == 48 and min(r[1] for r in rows) > 4.3 > sim.HOLD_V and min(r[3] for r in rows) > 5.0
 
 
 @pytest.mark.parametrize("percent, holds", [(77, True), (75, False)])

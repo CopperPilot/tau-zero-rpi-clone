@@ -18,7 +18,7 @@ PARTS = {
     "U9": "TPS22950 p6, p7: 34 mOhm typical, limit 0.545 to 0.99 A after 5 us, 600 us rise",
     "U3": "SY8089 p4: 1.2 ms soft start; 90 % assumed",
     "PMIC": "Constant power from the time the rails are up. Order and time are not published: 2 ms after 3.5 V on +5V, rising in 1 ms, assumed. It also charges the core rails, C x V x dV/dt",
-    "CP26": "150 uF, 0.5 Ohm (T490B157M010ATE500)",
+    "CP26": "100 uF +/-20 %, 0.07 Ohm at most (T520B107M010ATE070, KEMET T2076 of 2026-12-03, p24). With 0.02 Ohm the results are the same within 0.02 V, but for a board that already falls",
     "U4": "the same part as U9, on when a cable is attached (TPS22950 SLVSFJ2B p6, p7)",
     "Droop": "Load: 10 uF beside 44 Ohm, USB 2.0 7.2.4.1. Lag of U8 2 us, set so that a step of 0.1 to 1 A dips 0.2 V as in TPS63802 p25; 4 us as the bad case. "
              "Two contacts of 30 mOhm and 20 nH, or a 1 m cable with 0.46 Ohm and 1 uH more: assumed",
@@ -26,8 +26,8 @@ PARTS = {
 
 # Farad. Nominal values for the inrush, bias-corrected ones for the dips (TABLES.md section 2b).
 # core: VDD_CPU 52 and VDD_SYS 78 uF (C54 = 47 uF, CS7 = 1 uF), charged to 0.94 V through the PMIC.
-NOMINAL = dict(bus=10.1e-6, five=152e-6, bulk=150e-6, u8=96e-6, u3=145e-6, core=130e-6)
-BIASED = dict(bus=4.8e-6, five=48.4e-6, bulk=120e-6, u8=25e-6, u3=54e-6, core=113e-6)
+NOMINAL = dict(bus=10.1e-6, five=152e-6, bulk=100e-6, u8=96e-6, u3=145e-6, core=130e-6)
+BIASED = dict(bus=4.8e-6, five=48.4e-6, bulk=80e-6, u8=25e-6, u3=54e-6, core=113e-6)
 
 # Watt, at the input of the converters: 5.77 W useful at 80 %, planned for all rails together (TABLES.md 1c). A: TYPEC2 0.5 A and HDMI 0.061 A.
 PEAK = dict(core=(5.77 - 1.88) / .8, three=1.88 / .8, u8_load=.561)
@@ -71,7 +71,7 @@ class Spice:
 
 
 def deck(volt=5.0, path=.105, slew=.55, limit=2.63, ron=.0282, c=NOMINAL, load=IDLE, accessory_uF=0, accessory_A=0, u8_start=4.32,
-         peak=None, peak_ms=20, short_ms=None, u9_limit=.764, u8_max=2.6, unplug_ms=None, end_ms=40, extra="", eff=.9, pmic_ms=2, rail_ms=1):
+         peak=None, peak_ms=20, short_ms=None, u9_limit=.764, u8_max=2.6, unplug_ms=None, end_ms=40, extra="", eff=.9, pmic_ms=2, rail_ms=1, bulk_esr=.07):
     """All loads are drawn only while the supply of their converter is high enough. eff: U8 and U3. pmic_ms: from 3.5 V on +5V to the first rail. rail_ms: rise of the core rails."""
     fault = short_ms if short_ms is not None else end_ms * 10
     peak = peak or load
@@ -88,7 +88,7 @@ Cg g 0 1u ic=0
 Rg g 0 1g
 Bef bus five I=min({limit},max(0,(min(v(g),v(bus))-v(five))/{ron}))
 Cfive five 0 {c['five']} ic=0
-Rbulk five bulk 0.5
+Rbulk five bulk {bulk_esr}
 Cbulk bulk 0 {c['bulk']} ic=0
 Rleak five 0 100k
 * PMIC and U3: state ramps, then constant power
