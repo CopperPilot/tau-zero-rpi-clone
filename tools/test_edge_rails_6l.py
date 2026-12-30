@@ -72,6 +72,11 @@ def test_a_tab_needs_a_straight_piece_of_the_edge():
     assert er.tabs(board, [part("U1", 7.6, .5, 60, 5)])["top"] == [(3, pytest.approx(6.1, abs=.11))]
 
 
+def test_the_page_says_so_too():
+    text = er.page(BOARD, [part("TF1", 5, 5, 20, 20)], ["TF1"], "x")
+    assert "Do not use this table yet: TF1 has no body on record" in text and "Do not use" not in er.page(BOARD, [part("TF1", 5, 5, 20, 20)], [], "x")
+
+
 def test_a_connector_without_a_body_is_an_error():
     """Its lands alone would leave its opening free for a tab, as TF1's did when its code changed before the board."""
     assert "TF1" in er.unknown(["R1", "TF1"])[0] and not er.unknown(["R1", "U6"])

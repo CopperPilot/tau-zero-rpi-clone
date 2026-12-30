@@ -155,6 +155,7 @@ def page(outline, found, without, md5, antenna=None):
              "The rounded corners are left out. **The 1.5 mm are advice, no term of the order, and with so few places JLCPCB may not manage it. A tab elsewhere is a point to ask about. "
              "Refuse it only at the antenna, at a connector or on a part or land (README, order list).**", "", "| Edge | Free from - to |", "|---|---|"]
     lines += [f"| {name} | {', '.join(f'{a:g} - {b:g}' for a, b in runs) or 'none'} |" for name, runs in tabs(outline, found, antenna).items()]
+    lines += [f"\n**Do not use this table yet: {line}.**" for line in unknown(without)]
     lines += ["", f"## Parts with the body nearer than {TERMS} mm to the edge: {len(rows)}", "",
               f"Body at the maker's largest size where it is on record. Minus: it stands over the edge. Our own rule at a routed edge is {OWN} mm for body and land.", "",
               "| Part | Side | Edge | Body to edge, mm | Land to edge, mm | |", "|---|---|---|---|---|---|"]

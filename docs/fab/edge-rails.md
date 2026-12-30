@@ -15,6 +15,8 @@ Written by `tools/rescope/edge_rails.py --write`, do not edit. Board md5 f20de9a
 | left | none |
 | right | 3 - 7.2, 11.6 - 20.9 |
 
+**Do not use this table yet: TF1 has no body on record: the places for tabs beside it are not known.**
+
 ## Parts with the body nearer than 2.5 mm to the edge: 24
 
 Body at the maker's largest size where it is on record. Minus: it stands over the edge. Our own rule at a routed edge is 0.5 mm for body and land.
