@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1130 640" font-family="DejaVu Sans, Arial, sans-serif" font-size="12">
+<rect width="1130" height="640" fill="#fff"/>
+<text x="16" y="26" font-size="17" font-weight="bold">IND-SMD_L2.5-W2.0-B</text>
+<text x="16" y="46" fill="#444">LW1   1 on the board</text>
+<rect x="124.48" y="157.59" width="431.03" height="344.83" fill="none" stroke="#000" stroke-width="1.2"/>
+<polygon points="90.0,519.66 279.66,519.66 279.66,140.34 90.0,140.34" fill="#d62728" fill-opacity=".38"/>
+<polygon points="400.34,519.66 590.0,519.66 590.0,140.34 400.34,140.34" fill="#d62728" fill-opacity=".38"/>
+<rect x="124.48" y="157.59" width="146.55" height="344.83" fill="none" stroke="#666" stroke-dasharray="3 2"/>
+<rect x="408.97" y="157.59" width="146.55" height="344.83" fill="none" stroke="#666" stroke-dasharray="3 2"/>
+<circle cx="184.83" cy="330.0" r="9" fill="none" stroke="#0a7d28" stroke-width="2.5"/>
+<text x="184.83" y="334.2" font-size="12" text-anchor="middle">1</text>
+<text x="495.17" y="334.2" font-size="12" text-anchor="middle">2</text>
+<path d="M184.83 116.34H495.17M184.83 111.34v10M495.17 111.34v10" stroke="#333" fill="none"/>
+<text x="340.0" y="110.3" text-anchor="middle">1.800 centres</text>
+<path d="M90.0 543.66H590.0M90.0 538.66v10M590.0 538.66v10" stroke="#333" fill="none"/>
+<text x="340.0" y="559.7" text-anchor="middle">2.900 over all</text>
+<path d="M614.0 140.34V519.66M609.0 140.34h10M609.0 519.66h10" stroke="#333" fill="none"/>
+<text x="629.0" y="330.0" text-anchor="middle" transform="rotate(-90 629.0 330.0)">2.200 over all</text>
+<rect x="680" y="67" width="22" height="14" fill="#d62728" fill-opacity=".38"/>
+<text x="710" y="78">our copper (board file)</text>
+<rect x="680" y="87" width="22" height="14" fill="none" stroke="#666" stroke-dasharray="3 2"/>
+<text x="710" y="98">terminal or ball of the part</text>
+<rect x="680" y="107" width="22" height="14" fill="none" stroke="#000"/>
+<text x="710" y="118">body 2.50 x 2.00</text>
+<rect x="680" y="127" width="22" height="14" fill="none" stroke="#0a7d28" stroke-width="2.5" rx="7"/>
+<text x="710" y="138">pin 1</text>
+<text x="680" y="166" font-weight="bold">Source: PNLS252010 p3 (outline only)</text>
+<text x="680" y="185">Pad 1: ours 1.100 x 2.200, terminal 0.850 x 2.000</text>
+<text x="680" y="204" font-weight="bold">land reaches +0.050 past the terminal at its nearest</text>
+<text x="680" y="220" font-weight="bold">edge mm</text>
+<text x="680" y="239">Mask opening past the land: +0.000</text>
+<text x="680" y="258">Paste, share of the land: 100 % (pad 1 2)</text>
+<text x="680" y="277">Maker&#x27;s tolerance: body +/-0.30 x +/-0.35, terminal</text>
+<text x="680" y="293">0.85 max</text>
+<text x="680" y="312">Stack, all tolerances added / as IPC adds them: toe</text>
+<text x="680" y="328">-0.025 / +0.045, heel -0.175 / -0.105, side -0.150 /</text>
+<text x="680" y="344">-0.079</text>
+<text x="680" y="363">Stack against IPC: no published least</text>
+<text x="680" y="382" font-weight="bold">Result: fits</text>
+</svg>
