@@ -123,6 +123,7 @@ BODIES = {
                      source="AMPAK AP6212 v2.3 p13, 12 x 12 +/-0.1 mm. QFN spacing row as in parts.py"),
     "C22624": dict(size_mm=[1.8, 1.4], spacing_class="SOT", source="CJ B5819WS Rev E p3, maximum body, as in parts.py"),
     "C2836598": dict(size_mm=[1.6, 1.6], spacing_class="QFN", source="TI TUSB320LI RWB0012A, as in parts.py"),
+    "C335103": dict(size_mm=[.6, .3], max_size_mm=[.69, .39], spacing_class="0201", source="Murata GRM035R60J475ME15-01A p2, 0.6 +/-0.09 x 0.3 +/-0.09 mm, 0.5 mm high"),
     "C50311081": dict(size_mm=[1.0, .5], max_size_mm=[1.1, .6], spacing_class="0402", source="Abracon AANI-CH-0070, revised 10-23-26, p3, 1.00 x 0.50 +/-0.10 mm, height 0.40 +/-0.05 mm"),
     "C541189": dict(size_mm=[.6, .3], max_size_mm=[.63, .33], spacing_class="0201", source="Yageo NP0 V.21 table 1, 0201: 0.6 x 0.3 +/-0.03 mm, 0.3 mm high"),
     "C1329438": dict(size_mm=[.6, .3], max_size_mm=[.63, .33], spacing_class="0201", source="Murata JELF243C-0021H-01 p5, 0.6 x 0.3 +/-0.03 mm, 0.4 mm high"),
@@ -151,7 +152,9 @@ BODIES = {
 
 def bodies(known, design):
     table = {code: {"lcsc": code, "minimum_gap_mm": .2, **row} for code, row in BODIES.items()} | known
-    return {ref: table[code] for ref, code in sorted(design.code.items()) if code in table}
+    # CS19 went from C85923 to C170153 on the same land. C170153 has no gap row of its own, so that of CS19 stays
+    kept = {"CS19": {"minimum_gap_mm": .2, "spacing_class": "0201"}}
+    return {ref: table[code] | kept.get(ref, {}) for ref, code in sorted(design.code.items()) if code in table}
 
 
 def drawings(known, design):
@@ -203,6 +206,10 @@ def startup():
     lpo = ("Board policy. Epson TG-3541CE rev 3.0 p4 start-up time, 3 s at the temperature limits. "
            "The clock must be stable before the radio is enabled")
     two = 61_036  # ns, two cycles at 32.768 kHz
+    # Bounds from the recorded image. test_critical_6l.py holds them to the firmware.
+    boot = ("firmware/boot/boot.cmd drives PG18 and PG19 low, then `sleep 3`, before it loads the kernel. Counted as 2.9 s. Only for a "
+            "start by this script, not for a kernel started by hand over FEL")
+    card = ("boot.cmd is read from the SD card or the flash, and both hang on +3V3 itself (TF1.4, U61.8): it cannot run before the rail is up")
     rows = [
         ("divider", "dependency", "R39.1@rise", "U3.1@enabled", 0, None,
          "Discharged cold start, R39 10k and R46 100k. U3 only enables after IO starts rising."),
@@ -230,6 +237,14 @@ def startup():
         ("tcxo-rc", "dependency", "Y3.2@start", "Y3.2@at_1v6", 3_600_000, 10 * ms,
          "RW22 10k into CW27 1 uF, integrated with the Samsung CL03A105MP3NSN DC bias curve. Short end: +3V3 at 3.40 V in "
          "0.3 ms, capacitor -20 % tolerance, -15 % temperature, -5 % ageing. Long end: 3.236 V in 3 ms, +20 %, +15 %"),
+        *((f"script-after-{n}", "dependency", f"UW1.22@{n.replace('-', '_')}", "UW1.12@hold", 0, None, card) for n in ("available", "ninety-percent")),
+        ("script-after-lpo-supply", "dependency", "Y3.2@full", "UW1.12@hold", 1900 * ms, None,
+         card + ". U-Boot then counts CONFIG_BOOTDELAY=2, 2 s, before the script. Less 0.1 s for RW22 and CW27 (10.1k x 1.38 uF = 14 ms, seven times)"),
+        *((f"script-{n}", "dependency", "UW1.12@hold", f"{e}", 2900 * ms, None, boot) for n, e in
+          (("wl", "UW1.12@high"), ("bt", "UW1.34@high"))),
+        ("sdio-after-enable", "dependency", "UW1.12@high", "UW1.17@first_access", 1000 * ms, None,
+         "post-power-on-delay-ms = 1000 of the mmc-pwrseq node, firmware/u-boot/dts/sun50i-h616-tau-zero.dts. Linux waits that long after WL_REG_ON "
+         "before the first command. It also covers the 150 ms after VDDC, which the radio makes itself once it is enabled"),
         ("ddr3-ramp", "requirement", "UD1.B2@at_300mv", "UD1.B2@valid", 0, 200 * ms, w),
         ("ddr3-reset-low", "requirement", "UD1.B2@valid", "UD1.T2@release", 200_000, None, w),
         ("ddr3-cke-low", "requirement", "UD1.K9@low", "UD1.T2@release", 10, None, w),

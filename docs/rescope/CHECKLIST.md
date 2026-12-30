@@ -18,13 +18,13 @@ Run the commands from the repository root with the Python of rea-hardware and `P
   - Proof: [PLAN.md](PLAN.md) | Who: owner | Today: **proven**
 - [x] R0.03 (H) 512 MB–1 GB accepted
   - Proof: [BRIEF.md](../BRIEF.md), hard constraint 4 | Who: owner | Today: **proven**
-- [x] R0.04 (H) Bottom-side decoupling allowed if needed; thickness left to us → **1.0 mm** (JLC's published stack JLC06101H-1080B, since 29 Dec for the short barrels of DRAM byte 0; it was 1.6 mm)
-  - Proof: [BRIEF.md](../BRIEF.md), hard constraint 2 | Who: owner | Today: **waiting for the layout** (0.9754 mm by JLC's page, tolerance ±10 % of 1.0 mm. The order page has to show the build at 1.0 mm)
+- [x] R0.04 (H) Bottom-side decoupling allowed if needed; thickness left to us → **1.0 mm** (JLC's published stack JLC06101H-1080B, since 29 Dec for the short barrels of DRAM byte 0; it was 1.6 mm). Accepted by the owner on 30 Dec, bending included
+  - Proof: [BRIEF.md](../BRIEF.md), hard constraint 2 | Who: owner | Today: **waiting for the layout** (0.9754 mm by JLC's page, tolerance ±10 % of 1.0 mm. The owner's three conditions: README done, spacer R6.16, every file at 1.0 mm R8.17)
 - [x] R0.05 v254 AD5 banked: commit ee81f5e on `engineering/ports254`, tag `hdi-final` (not for release)
   - Proof: `git show hdi-final` | Who: any agent | Today: **proven**
 
 ## R1 Process and rules (REA pipeline)
-- [~] R1.01 [JLC06161H-3313 selected and matched](process-v332/process_after.json). Order-specific acceptance remains at R8.
+- [~] R1.01 Stackup JLC06101H-1080B, 1.0 mm, accepted by the owner on 30 Dec. [JLC06161H-3313](process-v332/process_after.json) was the first one. Order-specific acceptance remains at R8.
   - Proof: `grep material hardware/tau-zero-rpi-clone.kicad_pcb`; [quote page](../fab/jlc-check-2026-12-28/README.md) | Who: any agent | Today: **waiting for the layout** (the stackup is now **JLC06101H-1080B**, published at https://jlcpcb.com/impedance with thickness 1.0 mm, read 29 Dec. The quote page of 28 Dec was for 1.6 mm. The script set_stackup.py writes it into a 1080A board)
 - [x] R1.02 [REA jlc-6l-std](https://github.com/CopperPilot/rea-hardware/pull/195) active, POFV through-only, no array bores on lands.
   - Proof: `rea/spec.yaml`, profile jlc-6l-std | Who: any agent | Today: **proven**
@@ -89,11 +89,11 @@ Run the commands from the repository root with the Python of rea-hardware and `P
 - [ ] R4.07 Decoupling per rail against the H616/DDR3L/AP6212/AXP313A guidance
   - Proof: [TABLES.md](../fab/electrical/TABLES.md) section 2b; section mlcc of `rea/critical.json`; `tools/rescope/bulk_place.py` (bulk capacitance at the SoC) | Who: any agent | Today: **waiting for the layout** (distances. VDD_SYS has 67.1 uF nominal at the SoC since C54 is 47 uF, 29 Dec, [TABLES.md](../fab/electrical/TABLES.md) section 2d)
 - [ ] R4.08 Pass/fail table for power sequencing of H616, DDR3L and AP6212, with sources (brief: "power sequencing and decoupling").
-  - Proof: [TABLES.md](../fab/electrical/TABLES.md) section 2a | Who: any agent | Today: **missing, two rows** (order, reset delay and AVCC moved to R9.03 and R9.11, VCC_IO with VCC_PLL to R9.03 and automatic power-on to R9.19 by the owner on 29 Dec. The LPO wait is 3 s in the firmware. Every open row names its R9 step. Left, because no owner decision moves them to R9: "AVCC off while the PMIC is off" and "DDR3L start")
+  - Proof: [TABLES.md](../fab/electrical/TABLES.md) section 2a | Who: any agent | Today: **missing, one row** (order, reset delay and AVCC moved to R9.03 and R9.11, VCC_IO with VCC_PLL to R9.03 and automatic power-on to R9.19 by the owner on 29 Dec. The LPO wait is 3 s in the firmware. "AVCC off while the PMIC is off" moved to R9.20 and "DDR3L start" to R9.25 by the owner on 30 Dec. Every open row names its R9 step. Left, because no owner decision names it: "RESET of the SoC against +1V35", draft B26 was refused, a question to the owner. The gate stays red for every step that waits for a board)
 - [ ] R4.09 5 V copper: +5V at every plug voltage (waiver 10), and 0.52 A at J1 and the header.
   - Proof: `tools/rescope/rail_case.py BOARD`, `tools/rescope/j1_case.py BOARD`, in `tools/check_design.py` | Who: any agent | Today: **waiting for the layout**
 - [ ] R4.10 No open blocker, FAIL or UNKNOWN without a decision in any electrical table (brief: "no open blocker").
-  - Proof: [TABLES.md](../fab/electrical/TABLES.md), every row | Who: any agent; accepting a remaining UNKNOWN: owner | Today: **missing** (section 8 of the tables: 14 rows moved to R9 by the owner, rows 7 and 14 closed, rows 6, 13 and 18 accepted by the owner on 29 Dec. Left: the layout rows 1, 5 and 12, the temperature table and the narrow power copper (5d, 5e) on the final copper, the keep-out of the AP6212, the final copper in the start-up model, and two rows of section 2a: "AVCC off while the PMIC is off" and "DDR3L start")
+  - Proof: [TABLES.md](../fab/electrical/TABLES.md), every row | Who: any agent; accepting a remaining UNKNOWN: owner | Today: **missing** (section 8 of the tables: 16 rows moved to R9 by the owner, the last two on 30 Dec, rows 7 and 14 closed, rows 6, 13 and 18 accepted by the owner on 29 Dec. Left: the layout rows 1, 5 and 12, the temperature table and the narrow power copper (5d, 5e) on the final copper, the keep-out of the AP6212, the final copper in the start-up model, row 25, "RESET of the SoC against +1V35", and the rows of section 9 that are not a pass)
 - [ ] R4.11 U8 capacitors C45 and C46: copper at least 0.8 mm wide to U8, ground vias at U8 pin 8 and at both capacitors (condition of waivers 19 and 20).
   - Proof: `tools/rescope/u8_capacitors.py`, in `tools/check_design.py` | Who: any agent | Today: **waiting for the layout** (passes on the unrouted boards M `n6q` and D `base_d10`)
 - [ ] R4.12 Every switching converter (found in the netlist) has the maker's least output capacitance at its inductor and input capacitance at its chip: within 3 mm through copper (our own choice), each with a GND via.
@@ -148,6 +148,8 @@ Run the commands from the repository root with the Python of rea-hardware and `P
   - Proof: `tools/rescope/assembly.py BOARD` | Who: any agent | Today: **waiting for the layout**
 - [ ] R6.15 Marks on the silkscreen: polarity of D17 and CP26, and "1 +5V", "24 GND", "NOT ORANGE PI" at J1.
   - Proof: `tools/test_orientation_6l.py`; picture of the final board | Who: any agent | Today: **waiting for the layout**
+- [ ] R6.16 (H) Spacer under the header, position and size on the release board: 16 x 6 mm, the middle of the header row, from the board edge inwards. No part inside. README gives the same size.
+  - Proof: distances of the neighbours on the back, [TABLES.md](../fab/electrical/TABLES.md#10-bending-of-the-10-mm-board) section 10; `tools/rescope/spacer.py BOARD` | Who: any agent | Today: **waiting for the layout** (owner's condition of 30 Dec. The release board is `h14`; its header area is that of `h13`. On `h12b` the nearest are RC3 0.70, R19 0.81, RS4 1.12, RC5 1.19 and CD1 1.24 mm away, and the same on the unfinished `h13` (83ee8efb), nothing inside. Repeat on `h13`, confirm on `h14`)
 
 ## R7 Thermal and RF (carry 06.x)
 - [~] R7.01 [Still-air estimate](thermal-v385/README.md): θBA ≈ 19 °C/W. At 25 °C ambient, SoC Tj is 43 °C idle, 68 °C typical and 112 °C at 3.5 W full load, so sustained full load relies on mainline throttling (60/70 °C trips) or a heatsink on U1. Power and θJB are assumptions; measure at bring-up.
@@ -192,6 +194,8 @@ Run the commands from the repository root with the Python of rea-hardware and `P
   - Proof: `python -m pytest tools`, 0 failed | Who: any agent | Today: **waiting for the layout** (46 failed, 421 passed on 28 Dec on fab/sch-5v-followup. The failures come from the old board file)
 - [ ] R8.16 One pinned rea-hardware version, and check profiles that match it.
   - Proof: version in `tools/check_design.py`; `tools/rescope/make_critical.py --check` | Who: any agent | Today: **pinned to v411, profile matches it** (`make_critical.py --check` exits 0). The pipeline does not enforce the version yet: it is only stated in the file
+- [ ] R8.17 (H) Board file, fab files, impedance table, JLC preview and quote all say 1.0 mm and JLC06101H-1080B.
+  - Proof: `tools/rescope/board_mm.py --quote PREVIEW.json --quote QUOTE.json`, exit 0. `release.py` runs it with `--files`, before JLCPCB has the files | Who: agent with the approved JLC login | Today: **waiting for the layout** (owner's condition of 30 Dec. Still at 1.6 mm: `hardware/tau-zero-rpi-clone.kicad_pcb`, `fab/` with its Gerbers and QUOTE.md, the quote page of 28 Dec. All are of older boards and are replaced with the release)
 
 ## R9 Order and bring-up (carry 09.x)
 - [ ] R9.01 (H) Prototype authorization and order
@@ -235,6 +239,30 @@ Moved here by owner decision 4 of 28 Dec. These do not block R1 to R8. Each link
   - Proof: [BRINGUP.md 11.17](../../firmware/BRINGUP.md#1117-rails-after-poweroff), from [TABLES.md](../fab/electrical/TABLES.md) section 2a, reading written down | Who: owner | Today: **needs the first board**
 - [ ] R9.19 (H) Automatic power-on: 20 of 20 plug-ins start the board, without touching TP13.
   - Proof: [BRINGUP.md 11.18](../../firmware/BRINGUP.md#1118-start-at-plug-in), from [TABLES.md](../fab/electrical/TABLES.md) section 8 row 22, reading written down | Who: owner | Today: **needs the first board**
+
+- [ ] R9.20 (H) AVCC while the PMIC is off, with and without a running display: AVCC at most 100 mV, +1V8 at most 400 mV.
+  - Proof: [BRINGUP.md 11.19](../../firmware/BRINGUP.md#1119-avcc-while-the-pmic-is-off), from [TABLES.md](../fab/electrical/TABLES.md) section 8 row 23, reading written down. The 100 mV are our own choice | Who: owner | Today: **needs the first board** (moved here by the owner on 30 Dec)
+- [ ] R9.25 (H) DDR3L start: +1V35 rises in at most 200 ms, 10 of 10 plug-ins, RESET low for at least 200 us after. Then the memory test with 0 errors.
+  - Proof: [BRINGUP.md 11.24](../../firmware/BRINGUP.md#1124-ddr3l-start), from [TABLES.md](../fab/electrical/TABLES.md) section 8 row 24, reading written down. The step says what to do if the rise is over the limit and the memory test passes | Who: owner | Today: **needs the first board** (moved here by the owner on 30 Dec)
+
+Written 30 Dec for points that no owner decision names. **Not moved to R9:** each still counts before the order until the owner has decided.
+
+- [ ] R9.21 (H) +3V3 rises in at least 0.040 ms, 20 of 20 plug-ins.
+  - Proof: [BRINGUP.md 11.20](../../firmware/BRINGUP.md#1120-rise-of-3v3-at-the-radio), from [TABLES.md](../fab/electrical/TABLES.md) section 2a, reading written down | Who: owner | Today: **needs the first board, and the owner's word that it may wait for it**
+- [ ] R9.22 (H) Jitter of the sleep clock at the radio: under 1 % of the period.
+  - Proof: [BRINGUP.md 11.21](../../firmware/BRINGUP.md#1121-jitter-of-the-32768-khz-clock), from [TABLES.md](../fab/electrical/TABLES.md) section 4, reading written down | Who: owner | Today: **needs the first board, and the owner's word that it may wait for it**
+- [ ] R9.23 (H) USB at 480 Mbit/s on all four ports: 10 GB each way with 0 errors.
+  - Proof: [BRINGUP.md 11.22](../../firmware/BRINGUP.md#1122-usb-at-high-speed), from [TABLES.md](../fab/electrical/TABLES.md) section 9, reading written down | Who: owner | Today: **needs the first board, and the owner's word that it may wait for it**
+- [ ] R9.24 (H) Ripple under load: at most 90 mV on VDD_CPU, 30 mV on +1V8 and +1V8_AVCC, 125 mV on VCC_IO, +1V35 and +3V3.
+  - Proof: [BRINGUP.md 11.23](../../firmware/BRINGUP.md#1123-ripple-of-the-soc-supplies), from [TABLES.md](../fab/electrical/TABLES.md) section 9, reading written down | Who: owner | Today: **needs the first board, and the owner's word that it may wait for it**
+- [ ] R9.26 (H) HDMI: 1920x1080@60 and 1280x720@60 on two displays, 1 hour each, with 0 errors in the picture.
+  - Proof: [BRINGUP.md 11.25](../../firmware/BRINGUP.md#1125-hdmi-picture), from [TABLES.md](../fab/electrical/TABLES.md) section 9, reading written down | Who: owner | Today: **needs the first board, and the owner's word that it may wait for it**
+- [ ] R9.27 (H) RESET rises while +1V35 is steady at 0.80 to 1.45 V, 20 of 20 plug-ins start. 10 minutes in FEL: input current rises by at most 20 mA.
+  - Proof: [BRINGUP.md 11.26](../../firmware/BRINGUP.md#1126-reset-of-the-soc-while-1v35-is-at-its-default), from [TABLES.md](../fab/electrical/TABLES.md) section 2a, reading written down | Who: owner | Today: **needs the first board, and the owner's word that it may wait for it**
+- [ ] R9.28 (H) Wi-Fi at 3 m, four positions: at least 20 Mbit/s each way, at least -65 dBm in the best one.
+  - Proof: [BRINGUP.md 11.27](../../firmware/BRINGUP.md#1127-wi-fi-near-the-boards-own-copper), for the unpublished keep-out of the AP6212, reading written down | Who: owner | Today: **needs the first board, and the owner's word that it may wait for it**
+- [ ] R9.29 (H) Header DP40 does not touch the radio module and stands at most 0.3 mm off the board, every board.
+  - Proof: [BRINGUP.md 11.28](../../firmware/BRINGUP.md#1128-header-beside-the-radio), for draft B24 in [COMMON_ROWS.md](../fab/COMMON_ROWS.md), reading written down | Who: owner | Today: **needs the first board, and the owner's word that it may wait for it**
 
 ## Files of old boards in `fab/`
 All six files are from 16 and 17 December 2026 and describe the ten-layer LPDDR4 board. Nothing has been deleted. None may be sent to a factory.

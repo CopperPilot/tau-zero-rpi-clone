@@ -402,6 +402,20 @@
       "source": "Samsung CL05A106MQ5NUNC p33, reflow \u00b10.20 mm",
       "spacing_class": "0402"
     },
+    "C4": {
+      "lcsc": "C335103",
+      "minimum_gap_mm": 0.2,
+      "size_mm": [
+        0.6,
+        0.3
+      ],
+      "max_size_mm": [
+        0.69,
+        0.39
+      ],
+      "spacing_class": "0201",
+      "source": "Murata GRM035R60J475ME15-01A p2, 0.6 +/-0.09 x 0.3 +/-0.09 mm, 0.5 mm high"
+    },
     "C40": {
       "lcsc": "C86295",
       "minimum_gap_mm": 0.2,
@@ -569,6 +583,34 @@
       ],
       "spacing_class": "0603",
       "source": "Murata GRM188R60J476ME15-01A p2, 1.6 +/-0.2 x 0.8 +/-0.2 mm"
+    },
+    "C56": {
+      "lcsc": "C335103",
+      "minimum_gap_mm": 0.2,
+      "size_mm": [
+        0.6,
+        0.3
+      ],
+      "max_size_mm": [
+        0.69,
+        0.39
+      ],
+      "spacing_class": "0201",
+      "source": "Murata GRM035R60J475ME15-01A p2, 0.6 +/-0.09 x 0.3 +/-0.09 mm, 0.5 mm high"
+    },
+    "C57": {
+      "lcsc": "C335103",
+      "minimum_gap_mm": 0.2,
+      "size_mm": [
+        0.6,
+        0.3
+      ],
+      "max_size_mm": [
+        0.69,
+        0.39
+      ],
+      "spacing_class": "0201",
+      "source": "Murata GRM035R60J475ME15-01A p2, 0.6 +/-0.09 x 0.3 +/-0.09 mm, 0.5 mm high"
     },
     "C58": {
       "lcsc": "C307331",
@@ -954,6 +996,20 @@
       "source": "Samsung CL05A106MQ5NUNC p33, reflow \u00b10.20 mm",
       "spacing_class": "0402"
     },
+    "CP11": {
+      "lcsc": "C335103",
+      "minimum_gap_mm": 0.2,
+      "size_mm": [
+        0.6,
+        0.3
+      ],
+      "max_size_mm": [
+        0.69,
+        0.39
+      ],
+      "spacing_class": "0201",
+      "source": "Murata GRM035R60J475ME15-01A p2, 0.6 +/-0.09 x 0.3 +/-0.09 mm, 0.5 mm high"
+    },
     "CP12": {
       "lcsc": "C170153",
       "size_mm": [
@@ -1145,16 +1201,18 @@
       ]
     },
     "CS12": {
-      "lcsc": "C170153",
+      "lcsc": "C335103",
+      "minimum_gap_mm": 0.2,
       "size_mm": [
         0.6,
         0.3
       ],
-      "source": "Samsung CL03A105MP3NSNC reference sheet A, 0.60 and 0.30 \u00b10.05 mm",
       "max_size_mm": [
-        0.65,
-        0.35
-      ]
+        0.69,
+        0.39
+      ],
+      "spacing_class": "0201",
+      "source": "Murata GRM035R60J475ME15-01A p2, 0.6 +/-0.09 x 0.3 +/-0.09 mm, 0.5 mm high"
     },
     "CS13": {
       "lcsc": "C85923",
@@ -1239,17 +1297,17 @@
       "spacing_class": "0201"
     },
     "CS19": {
-      "lcsc": "C85923",
+      "lcsc": "C170153",
       "size_mm": [
         0.6,
         0.3
       ],
+      "source": "Samsung CL03A105MP3NSNC reference sheet A, 0.60 and 0.30 \u00b10.05 mm",
       "max_size_mm": [
-        0.63,
-        0.33
+        0.65,
+        0.35
       ],
       "minimum_gap_mm": 0.2,
-      "source": "Murata GRM033C71C104KE14-01A pp.1,25, reflow \u00b10.03 mm row",
       "spacing_class": "0201"
     },
     "CS21": {
@@ -3207,6 +3265,54 @@
         "max_ns": 10000000
       },
       {
+        "id": "script-after-available",
+        "role": "dependency",
+        "before": "UW1.22@available",
+        "after": "UW1.12@hold",
+        "source": "boot.cmd is read from the SD card or the flash, and both hang on +3V3 itself (TF1.4, U61.8): it cannot run before the rail is up",
+        "min_ns": 0
+      },
+      {
+        "id": "script-after-ninety-percent",
+        "role": "dependency",
+        "before": "UW1.22@ninety_percent",
+        "after": "UW1.12@hold",
+        "source": "boot.cmd is read from the SD card or the flash, and both hang on +3V3 itself (TF1.4, U61.8): it cannot run before the rail is up",
+        "min_ns": 0
+      },
+      {
+        "id": "script-after-lpo-supply",
+        "role": "dependency",
+        "before": "Y3.2@full",
+        "after": "UW1.12@hold",
+        "source": "boot.cmd is read from the SD card or the flash, and both hang on +3V3 itself (TF1.4, U61.8): it cannot run before the rail is up. U-Boot then counts CONFIG_BOOTDELAY=2, 2 s, before the script. Less 0.1 s for RW22 and CW27 (10.1k x 1.38 uF = 14 ms, seven times)",
+        "min_ns": 1900000000
+      },
+      {
+        "id": "script-wl",
+        "role": "dependency",
+        "before": "UW1.12@hold",
+        "after": "UW1.12@high",
+        "source": "firmware/boot/boot.cmd drives PG18 and PG19 low, then `sleep 3`, before it loads the kernel. Counted as 2.9 s. Only for a start by this script, not for a kernel started by hand over FEL",
+        "min_ns": 2900000000
+      },
+      {
+        "id": "script-bt",
+        "role": "dependency",
+        "before": "UW1.12@hold",
+        "after": "UW1.34@high",
+        "source": "firmware/boot/boot.cmd drives PG18 and PG19 low, then `sleep 3`, before it loads the kernel. Counted as 2.9 s. Only for a start by this script, not for a kernel started by hand over FEL",
+        "min_ns": 2900000000
+      },
+      {
+        "id": "sdio-after-enable",
+        "role": "dependency",
+        "before": "UW1.12@high",
+        "after": "UW1.17@first_access",
+        "source": "post-power-on-delay-ms = 1000 of the mmc-pwrseq node, firmware/u-boot/dts/sun50i-h616-tau-zero.dts. Linux waits that long after WL_REG_ON before the first command. It also covers the 150 ms after VDDC, which the radio makes itself once it is enabled",
+        "min_ns": 1000000000
+      },
+      {
         "id": "ddr3-ramp",
         "role": "requirement",
         "before": "UD1.B2@at_300mv",
@@ -4928,7 +5034,6 @@
         "CS16": "C85923",
         "CS17": "C85923",
         "CS18": "C85923",
-        "CS19": "C85923",
         "CS5": "C85923",
         "CU7": "C85923",
         "CW24": "C85923",
