@@ -12,7 +12,7 @@
 | Order and delay of the PMIC rails | VDD_SYS at least 8 ms after +1V8 | under 8 ms | No sure boot | 2a | 11.2 |
 | **Drive of the SoC memory lines** | our codes mean 29 to 40 Ohm | write fails at 45 Ohm | **No boot** or memory errors | 9 | section 5, 11.14 |
 | Edge of the memory lines | 114 or 400 ps | weak drive and fast edge together | Memory errors | 9 | 11.14 |
-| Skew between SoC outputs, package | 100 ps; package not known | 96 ps are left at read, 115 at write. **Both change with fab/odt08** (its text has 91 ps at read, not merged here): to be read again after that merge | Memory errors | 9 | 11.14 |
+| Skew between SoC outputs, package | 100 ps; package not known | 91 ps are left at read, 115 at write (h12, `DX_ODT` 0x08080808). To be calculated again on h14 | Memory errors | 9 | 11.14 |
 | PHY setting of the SoC at 500 MHz and below | works | no H616 board in U-Boot runs so slowly | No boot; 504 MHz avoids it | BRINGUP 5 | trial 3 |
 | Efficiency of PMIC and U3 together | 80 % | under 77 % | U6 limits, the board restarts at full load | 1c, STARTUP | 11.11 |
 | Efficiency of U3 | 86 % | under 86 % at 50 C air | U3 over 125 C | 1a | 11.11 |
@@ -55,9 +55,9 @@
 | Factory voltage of DCDC3 | Accepted by the owner: one board may be lost |
 | No start at plug-in | Accepted by the owner: one touch at each plug-in |
 | Memory timing not provable | Open. Rests on the comparison with a board that runs at 720 MHz |
-| SD clock overshoot | RS4 33 Ohm on fab/rs4-33 for h14; rest open |
+| Overshoot on CMD and data of the SD card and the radio | Open. No remedy in the firmware is left; BRINGUP 11.16 and 11.29 measure it |
 | Live cable at U6 | Open. Rule in README |
 | Heat at full load in 40 C air | In README. Does not block (owner, 28 Dec) |
-| **CP26 over the voltage its maker recommends** | FAIL on h13. Cured for h14: C600583, 10 V up to 105 C |
+| **CP26 over the voltage its maker recommends** | Cured on h14: C600583, 10 V up to 105 C. h13 had the fault |
 
 The decision on what is left belongs to the owner. This list does not take it.

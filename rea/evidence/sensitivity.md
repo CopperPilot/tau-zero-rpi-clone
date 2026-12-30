@@ -106,18 +106,18 @@ What can disturb the radio on this board. "Beside the feed" is the calculation o
 
 ## Heat
 
-Layouts M b25 and D d25, open board, still air, no heatsink, not the final board.
+Board h14 (md5 43e7134c), open board, still air, no heatsink. Middle and range of the assumptions.
 
 | Load, 25 C air | SoC | Memory | PMIC | Limits |
 |---|---|---|---|---|
-| Four busy cores, 1.68 W | 85 to 87 C | 58 to 61 C | 70 to 73 C | 105 / 95 / 125 C |
-| Everything in use, 480 MHz, VDD_SYS 0 W | **124 to 131 C** | **100 to 101 C** | 120 to 122 C | the same |
-| The same, VDD_SYS 1.5 W | **181 to 189 C** | **120 to 125 C** | **163 to 164 C** | the same |
+| Four busy cores, 1.68 W | 83 C (78 to 92) | 57 C (54 to 63) | 69 C (64 to 76) | 105 / 95 / 125 C |
+| Everything in use, 480 MHz, VDD_SYS 0 W | **124 C (115 to 156)** | **100 C (93 to 119)** | **126 C (116 to 157)** | the same |
+| The same, VDD_SYS 1.5 W | **180 C (167 to 218)** | **122 C (112 to 143)** | **168 C (154 to 204)** | the same |
 
-- **"Everything in use" without a heatsink is over the limits in every assumption.** The unknown power of VDD_SYS changes by how much, not whether.
-- With busy cores alone the result turns with the air: 25 C is inside, 40 C gives 99 to 100 C, 5 C under the limit.
+- **"Everything in use" without a heatsink: the SoC is over its limit in every assumption.** Memory and PMIC are over it by the middle value; with VDD_SYS at 0 W the cool end of the range is just inside, 93 and 116 C.
+- With busy cores alone the result turns with the air: 25 C is inside, 40 C gives 97 C (92 to 106), at the hot end 1 C over the limit.
 - The firmware slows the CPU from 70 C and shuts down at 105 C.
-- **h13** `tools/rescope/field.py` on the final board: ____________
+- `tools/rescope/field.py` on h14, 30 Dec: the table above and [TABLES.md](../../docs/fab/electrical/TABLES.md) 5d. If the ordered board has another md5, it runs again
 
 ## Residual risk
 

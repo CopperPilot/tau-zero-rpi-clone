@@ -1,7 +1,7 @@
 # 02.08 What is on the board and not in the BOM
 
 **DRAFT, NOT SIGNED.** 30 Dec 2026. Author: the evidence agent. A second reader signs. Calculated or read from documents, nothing is measured.
-Positions: board h12b, KiCad mm. They are read again on the release board.
+Positions: board h14 (md5 43e7134c), KiCad mm, the same as on h12b.
 
 | Item | What | Placed? | Position (x / y, side) |
 |---|---|---|---|
@@ -33,7 +33,7 @@ DP40 is in the BOM and is fitted after reflow; it is not on this list.
 | H3 | Y3.7, back, 2.96 mm | 2.5 mm | none |
 | H4 | C4.2, back, 3.05 mm | 2.5 mm | **Net-(D2-A) track, back, 2.14 mm** |
 
-Source: `tools/mechanical_check.py` on h12b (md5 1b384b66). docs/fab/mechanical.md still holds an older layout. The holes are not plated and carry no net, so a screw is not tied to GND by the board. A screw head that cuts through the mask can touch a signal or +3V3. Which holes are concerned changes with every layout, so README and docs/fab/mechanical.md ask for insulating washers or plastic screws at **all four holes, both faces**.
+Source: `tools/mechanical_check.py` on h14 (md5 43e7134c), the same as on h12b. docs/fab/mechanical.md is written again when h14 comes into hardware/. The holes are not plated and carry no net, so a screw is not tied to GND by the board. A screw head that cuts through the mask can touch a signal or +3V3. Which holes are concerned changes with every layout, so README and docs/fab/mechanical.md ask for insulating washers or plastic screws at **all four holes, both faces**.
 
 ## Points for the reader
 
