@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def audit():
     source = ROOT / "docs/rescope/lands-v295/c170153.json"
-    codes = dict.fromkeys("CD2 CD3 CD4 CD5 CW27".split(), "C170153")
+    codes = dict.fromkeys("CD2 CD3 CD4 CD5 CP15 CW27".split(), "C170153")      # CP15: 1 uF beside the SoC, B.Cu, land and paste of CD2
     # CP12, CS9, CS10, CS11 and CS14 left it on 30 Dec for Murata's land, C_0201_0603Metric_C335103.
     codes |= {"CS8": "C161457"}
 
@@ -49,7 +49,7 @@ def test_6l_c170153_offset_paste():
     result = audit()
     assert result.status == "PASS", result.findings
     rows = result.metrics["land_patterns"]["C170153"]["parts"]
-    assert len(rows) == 6
+    assert len(rows) == 7
     for row in rows.values():
         margins = row["offset_paste_inset_mm"]
         assert set(margins) == {"1", "2"}
