@@ -76,9 +76,13 @@ Row 7 was withdrawn. "None" means that WAIVERS.md expects none.
 
 **Refused, so the limit stays:** B9, B10, B12, B13, B14, B17b, B17c, B25, B26.
 
-**Open, and nobody has decided how they close:** the steps oscillator and radio-restart.
+**Open, one question to the owner, sent 30 Dec:** the steps oscillator and radio-restart. For radio-restart the choices are: accept it, give up one function, or have the Linux driver changed. Both stay red until he answers.
+
+**Open, for the owner's list:** the input of U6 can fall faster than 10 V/us when a live cable with less than about 0.09 ohm in its loop is plugged in. Calculated; not provable, no part on an existing land cures it. README tells the user to plug in first and then switch on. Bench step 11.30.
 
 **Stay red as well:** the 12 steps moved to R9 ([power-sequence.md](power-sequence.md)). A move to R9 turns no gate green.
+
+**Stated engineering choice of the coordinator, 30 Dec, no rule limit exists:** the ball lands of UD1 stay at 0.350 mm. That is 30 % under the 0.50 mm ball; IPC-7352's least is 25 %, 0.375 mm (second hand). Samsung gives no land. The nearest board that works has 0.356 mm, so it does not cover ours. Risk: weaker joints under the memory, seen as memory errors, 11.14 (`rea/reviews/02.03/findings.md`).
 
 **Known disagreements in the specification (01.03)**
 
