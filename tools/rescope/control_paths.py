@@ -136,7 +136,7 @@ ROUTES = [
     ("U2.13", "RS1.2", 7.), ("RS1.1", "CS3.1", 30.8), ("U1.A16", "RS1.1", 37.4), ("U1.A16", "RS7.2", 11.1),
     # SPI NOR, SD card and SDIO
     ("U1.B1", "U61.6", STORAGE_MM), ("U1.C1", "U61.5", STORAGE_MM), ("U1.D1", "U61.1", STORAGE_MM), ("U1.D2", "U61.2", STORAGE_MM),
-    ("U1.D1", "R38.2", STORAGE_MM), ("U61.1", "R38.2", STORAGE_MM), ("TF1.3", "RC1.2", STORAGE_MM),
+    ("U1.D1", "R38.2", STORAGE_MM), ("U61.1", "R38.2", STORAGE_MM), ("U1.K3", "RC1.2", STORAGE_MM),
     ("RS4.1", "ED10.1", STORAGE_MM), ("R33.1", "UW1.17", STORAGE_MM),
     *((side, u1, STORAGE_MM) for _, _, side, u1 in SERIES), *((far, side, DATA_MM) for far, side, _, _ in SERIES),
     # Series resistor of the SDIO clock

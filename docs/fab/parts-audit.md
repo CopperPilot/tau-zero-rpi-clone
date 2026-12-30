@@ -106,14 +106,15 @@ Pins of two-terminal parts are trivially numbered 1/2. Lands were compared only 
 | C4,CP11,CS12,C56,C57 | C335103 | GRM035R60J475ME15D | 4.7uF | lcsc:C_0201_0603Metric_C335103 | MATCH (LCSC record: 4.7uF X5R 6.3 V) | NOT VERIFIED vs maker land pattern | 275088 | on rails below 4 V only (check the net before reuse). CS12, C56 and C57 since 30 Dec, at 1.8 V. Land against Murata GRM035R60J475ME15-01A p26, row +/-0.09: gap 0.29 (0.23 to 0.30), length 0.35 (0.25 to 0.35), width 0.40 mm (0.30 to 0.40) |
 | C3, C52, C55 (changed/new) | C6204143 | GRM035R61C225ME01D | 2.2uF | lcsc:C_0201_0603Metric_C335103 | PASS: Murata GRM035R61C225ME01D sheet p1 gives 0603M (0201) 0.6x0.3x0.5 mm, X5R, DC 16 V, 2.2 uF +-20%, -55 to 85 C, "Limited application: for only mobile devices" | NOT VERIFIED vs maker land pattern (footprint shares the 4.7uF pad set, 0.35x0.4 at +-0.32) | 8574 | C3 and C52 on ACC_5V (31% of rating), C55 on +5V (up to 5.4 V, 34% of rating). DC-bias curve not in the sheet; capacitance at 5 V not quantified. The "mobile devices only" limitation is a Murata application note: flag for a product that is not mobile equipment. |
 | CS5, CS7, CS22 (30 Dec) | C5140319 | GRM035C80J225ME01D | 2.2uF | lcsc:C_0201_0603Metric_C335103 | PASS: Murata product page, 30 Dec 2026: 0603M (0201) 0.6 x 0.3 mm +/-0.09, 0.5 +/-0.05 mm high, X6S, DC 6.3 V, 2.2 uF +/-20 %, -55 to 105 C, in production, for consumer and industrial equipment | Land of the GRM035: gap 0.29 (0.23 to 0.30), length 0.35 (0.25 to 0.35), width 0.40 mm (0.30 to 0.40) | 39029 can be ordered, 30 Dec | 0.93 uF left at worst at 0.95 V, TABLES.md 2g. $0.17 each. Row written by the author of the change; second reader: open |
-| CD2-CD5,CP12,CS11,CS14,CW27; CS19 on the land of C85923 | C170153 | CL03A105MP3NSNC | 1uF | lcsc:C_0201_0603Metric; CS19 lcsc:C_Murata_GRM033_KE14 | MATCH (LCSC record: Capacitance=1uF; Temperature Coefficient=X5R; Tolerance=±20%; Voltage ) | NOT VERIFIED vs maker land pattern | 450195 |  |
+| CD2-CD5,CW27 | C170153 | CL03A105MP3NSNC | 1uF | lcsc:C_0201_0603Metric | MATCH (LCSC record: Capacitance=1uF; Temperature Coefficient=X5R; Tolerance=±20%; Voltage ) | NOT VERIFIED vs maker land pattern | 450195 |  |
+| CP12, CS11, CS14; CS19 on the land of C85923 (30 Dec) | C2981729 | GRT033C81A105ME13D | 1uF | lcsc:C_0201_0603Metric_C335103; CS19 lcsc:C_Murata_GRM033_KE14 | PASS: Murata product page, 30 Dec 2026: 0201, 0.6 x 0.3 x 0.3 mm, each +/-0.09, X6S to 105 C, DC 10 V, +/-20 % | Murata's land for +/-0.09 mm: gap 0.29 (0.23 to 0.30), length 0.35 (0.25 to 0.35), width 0.40 mm (0.30 to 0.40). CS19: 0.24, 0.30, 0.35, inside too | 41881 can be ordered, 30 Dec | Was C170153, X5R to 85 C. Typically 0.61 uF left at 3.3 V, 0.38 before. Row written by the author of the change; second reader: open |
 | CD16 | C85901 | GRM0335C1H2R2CA01D | 2.2pF | lcsc:C_0201_0603Metric | MATCH (LCSC record: Capacitance=2.2pF; Temperature Coefficient=C0G; Voltage Rating=50V) | NOT VERIFIED vs maker land pattern | 17906 |  |
 | CE1 | C285110 | 0201B332K500NT | 3.3nF | lcsc:C_0201_0603Metric | MATCH (LCSC record: Capacitance=3.3nF; Temperature Coefficient=X7R; Tolerance=±10%; Voltag) | NOT VERIFIED vs maker land pattern | 25106 | dV/dt cap of U6, 3.3n 50 V ok |
 | CP13, CS20 (new on fab/lradc-1n) | C272854 | CC0201KRX7R8BB102 | 1nF | lcsc:C_0201_0603Metric | MATCH (LCSC record: Capacitance=1nF; Temperature Coefficient=X7R; Tolerance=±10%; Voltage ) | NOT VERIFIED vs maker land pattern | 155320 |  |
 | CS3 (changed 28 Dec) | C190183 | CC0201KRX5R6BB104 | 100nF | lcsc:C_0201_0603Metric | MATCH (LCSC record: 100nF 10V X5R ±10% 0201) | NOT VERIFIED vs maker land pattern | 1958680 | reset delay, 1.8 V |
 | CS1,CS2 | C62164 | 0201CG180J500NT | 18pF | lcsc:C_0201_0603Metric | MATCH (LCSC record: Capacitance=18pF; Temperature Coefficient=C0G; Tolerance=±5%; Voltage ) | NOT VERIFIED vs maker land pattern | 1206288 | xtal load for XS1 (YSX211SL CL options 8/9/12 pF): 9 pF + stray, fits 12 pF, actual CL of X201624MOB4SI not decoded |
-| CS8 | C76932 | GRM033R60J224ME15D | 220nF | lcsc:C_0201_0603Metric | MATCH (LCSC record: Capacitance=220nF; Temperature Coefficient=X5R; Tolerance=±20%; Voltag) | NOT VERIFIED vs maker land pattern | 276966 |  |
-| CS9,CS10 | C326573 | CC0201KRX5R5BB474 | 470nF | lcsc:C_0201_0603Metric | MATCH (LCSC record: Capacitance=470nF; Temperature Coefficient=X5R; Tolerance=±10%; Voltag) | NOT VERIFIED vs maker land pattern | 75064 |  |
+| CS8 (30 Dec) | C161457 | GRM033C80J224ME90D | 220nF | lcsc:C_0201_0603Metric | PASS: Murata product page, 30 Dec 2026: 0201, 0.6 x 0.3 x 0.3 mm, each +/-0.03, X6S to 105 C, DC 6.3 V, +/-20 % | NOT VERIFIED vs maker land pattern, land as before | 14852 can be ordered, 30 Dec | Was C76932, X5R, same body. Row written by the author of the change; second reader: open |
+| CS9, CS10 (30 Dec) | C2169138 | MSASL063BC6474KFNB33 | 470nF | lcsc:C_0201_0603Metric_C335103 | PASS: Taiyo Yuden product page, 30 Dec 2026: 0201, 0.6 x 0.3 x 0.3 mm, each +/-0.09, X6S to 105 C, DC 10 V, +/-10 % | Murata's land for +/-0.09 mm: gap 0.29 (0.23 to 0.30), length 0.35 (0.25 to 0.35), width 0.40 mm (0.30 to 0.40); Taiyo Yuden's own land was not read | 38046 can be ordered, 30 Dec | Was C326573, X5R 6.3 V. Row written by the author of the change; second reader: open |
 | CW20,CW21 | C541209 | CC0201JRNPO9BN240 | 24pF | lcsc:C_0201_0603Metric | MATCH (LCSC record: Capacitance=24pF; Temperature Coefficient=NP0; Tolerance=±5%; Voltage ) | NOT VERIFIED vs maker land pattern | 7262 | xtal load for YW1 (CL 16 pF per HSX321S p1): 24p+stray, plausible, not measured |
 | C12,C42,CC2,CC4-CC6,CC8,CD6-CD15,CH1,CP14,CP27,CS13,CS15-CS18,CU7,CW24,CW26 | C85923 | GRM033C71C104KE14D | 100nF | lcsc:C_Murata_GRM033_KE14 | MATCH (LCSC record: Capacitance=100nF; Temperature Coefficient=X7S; Tolerance=±10%; Voltag) | NOT VERIFIED vs maker land pattern | 1405135 | 16 V ok on all nets (max 5 V) |
 | C11,C16,C17,CC1,CD1,CP2-CP5,CP7,CP8,CP10,CS4,CS6,CS21 | C15525 | CL05A106MQ5NUNC | 10uF | lcsc:C_0402_1005Metric_C15525 | MATCH (LCSC record: 10uF X5R 6.3 V) | NOT VERIFIED vs maker land pattern | see stock table | rails below 4 V only |
@@ -228,7 +229,7 @@ Quantity: 5 boards plus a spare allowance chosen by this audit: +20 for 0201/040
 | C2845237 | TPS63802DLAR | U8 | 1 | 7 | 14731 | 14735 | extended | ok |
 | C231329 | B3U-1000P | SW1, SW2 | 2 | 12 | 28392 | 28395 | extended | ok |
 | C668312 | DFE201612E-R47M=P2 | L3 | 1 | 7 | 16896 | 16900 | extended | ok |
-| C326573 | CC0201KRX5R5BB474 | CS10, CS9 | 2 | 30 | 75064 | 75000 | extended | ok |
+| C2169138 | MSASL063BC6474KFNB33 | CS9, CS10 | 2 | 30 | 38046 can be ordered (30 Dec) | not read | extended | ok |
 | C190862 | W25Q128JVPIQ | U61 | 1 | 7 | 18497 | 18497 | extended | ok |
 | C274341 | RC0201FR-075K1L | R4, RP1, RP2 | 3 | 35 | 96786 | 41300 | extended | ok |
 | C5122469 | CMLO252010T1R0MTT | LP1, LP2, LP3 | 3 | 17 | 1840 | not read | extended | ok |
@@ -238,12 +239,13 @@ Quantity: 5 boards plus a spare allowance chosen by this audit: +20 for 0201/040
 | C272854 | CC0201KRX7R8BB102 | CP13, CS20 | 2 | 30 | 154940 | 148700 | extended | ok |
 | C190183 | CC0201KRX5R6BB104 | CS3 | 1 | 25 | 1958680 | not read | extended | ok |
 | C295802 | RC0201FR-07470RL | R8, R9 | 2 | 30 | 180355 | 101400 | extended | ok |
-| C170153 | CL03A105MP3NSNC | CD2..CW27 (9) | 9 | 65 | 446205 | 386400 | extended | ok |
+| C170153 | CL03A105MP3NSNC | CD2..CW27 (5) | 5 | 45 | 446205 | 386400 | extended | ok |
+| C2981729 | GRT033C81A105ME13D | CP12, CS11, CS14, CS19 | 4 | 40 | 41881 can be ordered (30 Dec) | not read | extended | ok |
 | C327392 | RC0201FR-072KL | R7 | 1 | 25 | 163150 | 12100 | extended | ok |
 | C85923 | GRM033C71C104KE14D | C12..CW26 (29) | 29 | 165 | 1403293 | 1304700 | extended | ok |
 | C335103 | GRM035R60J475ME15D | C4, CP11, CS12, C56, C57 | 5 | 45 | 269348 | 150130 | extended | ok |
 | C155745 | RC0201FR-07240RL | RD1, RD5 | 2 | 30 | 274251 | 245400 | extended | ok |
-| C76932 | GRM033R60J224ME15D | CS8 | 1 | 25 | 277706 | 267700 | extended | ok |
+| C161457 | GRM033C80J224ME90D | CS8 | 1 | 25 | 14852 can be ordered (30 Dec) | not read | extended | ok |
 | C155737 | RC0201FR-071K5L | R45, R54, R55 | 3 | 35 | 361156 | 267100 | extended | ok |
 | C907837 | RCLAMP0524P | ED10..ED9 (5) | 5 | 27 | 326645 | 319720 | extended | ok |
 | C315248 | CL05A106MP5NUNC | C50, C59, CC7, CH2, CU4 | 5 | 45 | 526632 | 283240 | extended | ok |
@@ -426,7 +428,7 @@ Public LCSC-hosted URLs, as returned by the LCSC product API on 2026-12-28. Revi
 | C307331 | CL05B104KB54PNC | Samsung Electro-Mechanics | https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf |
 | C315248 | CL05A106MP5NUNC | Samsung Electro-Mechanics | https://datasheet.lcsc.com/datasheet/pdf/c508c8c9fb74608de8f27609d6b601ea.pdf |
 | C3230039 | TPS22950YBHR | Texas Instruments | https://datasheet.lcsc.com/datasheet/pdf/eb871c8af28c95869f3839e6a7db8572.pdf |
-| C326573 | CC0201KRX5R5BB474 | YAGEO | https://datasheet.lcsc.com/datasheet/pdf/5b3aae1e7925073bc9bd92db48d7aba2.pdf |
+| C2169138 | MSASL063BC6474KFNB33 | Taiyo Yuden | https://ds.yuden.co.jp/TYCOMPAS/ut/detail?pn=MSASL063BC6474KFNB33&u=M |
 | C327390 | RC0201FR-07374KL | YAGEO | https://datasheet.lcsc.com/datasheet/pdf/b426be3ce22c6de3e0c3a2248e49159e.pdf |
 | C327392 | RC0201FR-072KL | YAGEO | https://datasheet.lcsc.com/datasheet/pdf/b426be3ce22c6de3e0c3a2248e49159e.pdf |
 | C335103 | GRM035R60J475ME15D | Murata Electronics | https://datasheet.lcsc.com/datasheet/pdf/2bbd713cfdb33e935ed1f757f154909b.pdf |
@@ -448,7 +450,9 @@ Public LCSC-hosted URLs, as returned by the LCSC product API on 2026-12-28. Revi
 | C62164 | 0201CG180J500NT | FH (Guangdong Fenghua Advanced Tech) | https://datasheet.lcsc.com/datasheet/pdf/09fe2daf22580a99fa7fea93ccb20fb7.pdf |
 | C668312 | DFE201612E-R47M=P2 | Murata Electronics | https://datasheet.lcsc.com/datasheet/pdf/b8f89bf2cd49b99b92d10b430994df40.pdf |
 | C600583 | T520B107M010ATE070 | KEMET | https://content.kemet.com/datasheets/KEM_T2076_T52X-530.pdf |
-| C76932 | GRM033R60J224ME15D | Murata Electronics | https://datasheet.lcsc.com/datasheet/pdf/2424606db5be4f5aa61b328c0495fb2d.pdf |
+| C161457 | GRM033C80J224ME90D | Murata Electronics | https://pim.murata.com/en-global/pim/details/?partNum=GRM033C80J224ME90%23 |
+| C2981729 | GRT033C81A105ME13D | Murata Electronics | https://pim.murata.com/en-global/pim/details/?partNum=GRT033C81A105ME13%23 |
+| C5140319 | GRM035C80J225ME01D | Murata Electronics | https://pim.murata.com/en-global/pim/details/?partNum=GRM035C80J225ME01%23 |
 | C77623 | RC0201FR-07100RL | YAGEO | https://datasheet.lcsc.com/datasheet/pdf/b426be3ce22c6de3e0c3a2248e49159e.pdf |
 | C851667 | RC0201DR-071K27L | YAGEO | https://datasheet.lcsc.com/datasheet/pdf/b426be3ce22c6de3e0c3a2248e49159e.pdf |
 | C852211 | RT0201BRD0710KL | YAGEO | https://datasheet.lcsc.com/datasheet/pdf/46d7760c582640714d605308a25a220a.pdf |
