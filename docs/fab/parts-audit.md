@@ -34,11 +34,11 @@ Question: does the maker publish an errata sheet or a known fault for the part? 
 | UD1 K4B4G1646E | Web search | Nothing found |
 | U3 SY8089A, Y3 TG-3541CE | Web search | Nothing found. A distributor lists SY8089AAAC, a sister code of U3, as not recommended for new designs |
 
-**U6, new in SLVSFC9C (Rev. C, May 2026, p. 7):** the voltage at IN may rise at most 100 V/us and fall at most 10 V/us, absolute maximum. Our tables use Rev. B (March 2022), which has no such limit. Our estimate, not measured, with C5 taken as 2 uF at 5 V:
+**U6, new in SLVSFC9C (Rev. C, May 2026, p. 7):** the voltage at IN may rise at most 100 V/us and fall at most 10 V/us, absolute maximum. The row stands in `docs/fab/electrical/TABLES.md`, section 3. Only the pin and land check below was made with Rev. B; by TI's own list on p. 65 the rest of Rev. C is only numbering. Calculated, not measured:
 
-- Plugging in, cable of 0.3 uH: about 6.5 V/us. Inside.
+- **Plugging in a cable that is already live: the voltage rings.** It rises at most 28.6 V/us, inside. It falls at most 9.3 V/us with 0.10 ohm in the whole loop of charger and cable, but 13.2 V/us at 0.07 ohm. **Not provable**, because charger and cable are the user's.
 - Pulling the plug at the most U6 lets through, 2.96 A: about 1.5 V/us. Inside.
-- **A dead short at the plug itself, 20 nH assumed: about 25 V/us, over the 10 V/us.** This is a fault, not use. The rest of Rev. C against Rev. B is only numbering, by TI's own list on p. 65.
+- **A dead short at the plug itself, 20 nH assumed: about 25 V/us, over the limit.** This is a fault, not use.
 
 ## Faults and notes
 
