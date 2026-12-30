@@ -368,13 +368,12 @@ The change of planes itself costs 0.07 ns. All figures are for R33 = 33 ohm and 
 
 **Against it:** the H616 guide asks for an unbroken plane for the card (2.9), and Rockchip's RK3566 guide V1.1 for "a complete ground plane" under SDIO. The reference board has no SDIO radio.
 
-**First board, BRINGUP.md 11.16, part 3** measures this line under traffic, with an active probe on UW1.17. It has limits for levels, edges, set-up and hold. It still needs: at most VDDIO + 0.5 V and at least -0.5 V, and clock low and high at least 7 ns each.
+**First board, BRINGUP.md 11.16, part 4** (branch fab/sdio-scope, with the reviewer) measures this line under traffic at UW1.17: at most VDDIO + 0.5 V, at least -0.5 V, clock low and high at least 7 ns each.
 
-**Remedies without a new board, in the device tree:**
-1. `drive-strength` of `mmc1_pins`, 30 in `sun50i-h616.dtsi`, to 20 or 10: a weaker driver, which may lower the overshoot. By how much cannot be calculated, no resistance per level is published. It acts on CMD and data too, and the H616's timing holds for level 2 (30) only.
-2. `max-frequency = <25000000>` in `&mmc1`: twice the time for every limit, half the speed of the bus. **It does not lower the overshoot.**
-
-**Remedy with a soldering iron, after the measurement on the first board:** R33 from 33 to 47 ohm, C273279 (YAGEO RC0201FR-0747RL), same 0201 land. R33 stays 33 ohm until then, as the guide has it. Calculated overshoot at 15 ohm and 0.3 ns: 0.22 V instead of 0.54, and 0.47 instead of 0.81 with twice the return impedance. At 10 ohm and twice the impedance it would still be 0.63 V. The slowest clock low goes from 6.84 to 6.68 ns of 7.
+**Remedies if it shows more than 0.5 V. Until then R33 stays 33 ohm and the device tree unchanged, by the coordinator's decision:**
+1. **First: R33 from 33 to 47 ohm,** C273279 (YAGEO RC0201FR-0747RL), same 0201 land. Calculated overshoot at 15 ohm and 0.3 ns: 0.22 V instead of 0.54, and 0.47 instead of 0.81 with twice the return impedance. So 0.5 V holds from a 15 ohm driver up, instead of 25. At 10 ohm and twice the impedance it would still be 0.63 V. The slowest clock low goes from 6.84 to 6.68 ns of 7.
+2. `drive-strength` of `mmc1_pins`, 30 in `sun50i-h616.dtsi`, to 20 or 10: a weaker driver, which may lower the overshoot. By how much cannot be calculated, no resistance per level is published. It acts on CMD and data too, and the H616's timing holds for level 2 (30) only.
+3. No remedy for the overshoot, only for the timing: `max-frequency = <25000000>` in `&mmc1` gives twice the time for every limit at half the speed of the bus.
 
 ## DP40 and UW1, plan for h14: DRAFTS B24 and B25, 30 Dec 2026, not applied
 
