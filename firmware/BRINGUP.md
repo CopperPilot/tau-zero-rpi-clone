@@ -661,11 +661,11 @@ DP40 and UW1 are 0.14 mm apart as drawn. With every tolerance at its worst the t
 
 ### 11.29 SD card clock at the card
 
-TABLES section 9: with a strong driver in U1 the clock could overshoot the card's supply by up to 1.54 V. Allwinner publishes no driver resistance, so only a measurement tells.
+TABLES section 9: with a strong driver in U1 the clock could overshoot the card's supply by up to 0.58 V. Allwinner publishes no driver resistance, so only a measurement tells.
 - **Instrument:** oscilloscope with at least 1 GHz bandwidth, active or solder-in probe of at most 1 pF, ground spring at the shell of TF1. Peak hold.
 - **Method:** Linux, card in high speed mode: `cat /sys/kernel/debug/mmc0/ios` must show 50 MHz. Read the whole card (`dd if=/dev/mmcblk0 of=/dev/null bs=1M`), then write and read back a file of 1 GB. Probe on the pad of TF1.5, 1 minute each. VDD is the average at TF1.4. Repeat with two more cards of other makers.
-- **Pass:** highest value at most VDD + **0.3 V**, lowest at least **-0.3 V**. Clock high and clock low at least **7 ns** each, and 0 errors in the file and in `dmesg`.
-- **Stop:** over a limit. **Remedy: RS4 from 10 to 47 Ohm**, C273279 (Yageo RC0201FR-0747RL), same 0201 land, then the whole step again. Read the clock low time with care: 47 Ohm gives 0.22 V by calculation, but clock low can fall to 6.87 ns at 45 % duty. A slower clock (`max-frequency` of mmc0) gives time, it does not lower the peak. Still over: no order of more boards, the owner decides.
+- **Pass:** highest value at most VDD + **0.3 V**, lowest at least **-0.3 V**. Clock high and clock low at least **7 ns** each (clock low is calculated at 7.06 ns in the worst case, so read it closely), and 0 errors in the file and in `dmesg`.
+- **Stop:** over a limit. **Remedy: RS4 from 33 to 47 Ohm**, C273279 (Yageo RC0201FR-0747RL), same 0201 land, then the whole step again. Read the clock low time with care: 47 Ohm gives 0.22 V by calculation, but clock low can fall to 6.87 ns at 45 % duty. A slower clock (`max-frequency` of mmc0) gives time, it does not lower the peak. Still over: no order of more boards, the owner decides.
 - **Source:** ATP SLC microSD specification 2.1, PDF p9 and p11; Transcend microSDHC10 Ver 1.2, p3 and p7. Three cards, 1 GB and 1 minute are our choice. Set-up and hold are not measured here: the error count stands for them.
 
 ### 11.30 Input voltage when a live cable is plugged in

@@ -14,7 +14,7 @@ Stock figures come from the public LCSC product API and the public JLCPCB parts 
 - Open faults: none. The earlier L3 land fault is fixed in the merged footprint. Everything else is PASS or NOT VERIFIED as listed.
 - HDMI1 pin function table is closed against HDMI 1.3a Table 4-3 (all 19 contacts agree with the netlist). Parts with pins or lands still NOT VERIFIED: J1 (contact side and pin-1 end), DP40 (numbering), LW1, all passive lands. See "Open points".
 - Changed on `fab/sch-values` (28 Dec): U10, C55-C57 and R55 new, R56 new on `fab/avcc-hold`; L2, LP1-LP3, CP1, CP6, CP9, CS3, R49 with other codes. Their rows were written by the author of the change, not by the auditor.
-- Stock: two lines AT RISK (ED20-ED27 ESD, C970028; U10, C2870458) and three WATCH lines (ANT1, TF1, RS4). See the stock table.
+- Stock: two lines AT RISK (ED20-ED27 ESD, C970028; U10, C2870458) and two WATCH lines (ANT1, TF1). See the stock table.
 
 ## Errata search, 30 Dec 2026
 
@@ -132,8 +132,7 @@ Pins of two-terminal parts are trivially numbered 1/2. Lands were compared only 
 | RW20 | C100162 | CR0201JH0220G | 22R | lcsc:R_0201_0603Metric | MATCH (LCSC record) | NOT VERIFIED vs maker land pattern | 807 | UniOhm CR0201, uses the Yageo-named footprint (same 0201 pads) |
 | R15,R32,R44,R46,R48,R49,RC1,RC3,RW21 | C106224 | RC0201FR-07100KL | 100k | lcsc:R_Yageo_RC0201 | MATCH (LCSC record) | NOT VERIFIED vs maker land pattern | 827709 |  |
 | R5,R6,R19,R20,R23,R38,R39,R53,R56,RC4,RC5,RD6,RH3,RH13,RH14,RS7,RS9,RW9,RW22 | C106225 | RC0201FR-0710KL | 10k | lcsc:R_Yageo_RC0201 | MATCH (LCSC record) | NOT VERIFIED vs maker land pattern | 2347550 | R56 (100k until 29 Dec) holds EN of U10 low |
-| RS4 | C106226 | RC0201FR-0710RL | 10R | lcsc:R_Yageo_RC0201 | MATCH (LCSC record) | NOT VERIFIED vs maker land pattern | 95757 | R33 had this code until 30 Dec |
-| R33 | C295794 | RC0201FR-0733RL | 33R | lcsc:R_Yageo_RC0201 | MATCH (LCSC record, 30 Dec) | NOT VERIFIED vs maker land pattern | 374480 | new on fab/ds-parts, row written by the author of the change |
+| R33, RS4 | C295794 | RC0201FR-0733RL | 33R | lcsc:R_Yageo_RC0201 | MATCH (LCSC record, 30 Dec) | NOT VERIFIED vs maker land pattern | 374480 | R33 new on fab/ds-parts, RS4 on fab/rs4-33 (was C106226, 10R); row written by the author of the change |
 | CW29 | C1329438 | LQP03HQ2N2B02D | 2.2nH | lcsc:C_0201_0603Metric | MATCH (LCSC record) | Body 0.6 x 0.3 mm, Murata sheet | 46362 | Fitted since 30 Dec 2026. A coil, in spite of its name |
 | R10 | C541189 | CC0201CRNPO9BN5R1 | 5.1pF | lcsc:R_Yageo_RC0201 | MATCH (LCSC record) | Body 0.6 x 0.3 mm as the resistor, Yageo CC sheet | 12359 | A capacitor since 30 Dec 2026, in spite of its name |
 | R42,RH12,RP4 | C138135 | RC0201FR-074K7L | 4.7k | lcsc:R_Yageo_RC0201 | MATCH (LCSC record) | NOT VERIFIED vs maker land pattern | 4049903 |  |
@@ -179,10 +178,10 @@ For the previous 6.3 V CL05A106MQ5NUNC the Samsung characteristics sheet showed 
 | Lands without a maker's pattern | LW1 (PNLS spec has none), all passives (Yageo points to another document; Murata, Samsung give none). | Maker land for those parts. | Yageo "Chip resistors mounting", or JLC DFM report on the real files, which compares pads to the part body. |
 | D1/D2, D17, CP26 polarity on the board | Data sheet side closed: D1/D2 cathode is terminal (1), D17 bar is the cathode (JCET Rev E p1, p3), CP26 stripe is the anode end (KEMET T491 p4). None has a silkscreen polarity mark. | Whether the assembly orientation is right. | JLC's assembly preview must show: D1/D2 cathode end over pad 1 (GND), D17 bar over HDMI_CEC pad 1, CP26 stripe over the +5V pad 1. U10: pin-1 dot at the top-left pad (OUT, +1V8_AVCC) at rotation 0. |
 
-## Stock table (collected 2026-12-28, 84 distinct LCSC codes, C140782 on 29 Dec, C307331, C295794 and the three of the antenna on 30 Dec, 248 components in the netlist without RW1-RW5, with R56, CS20, CS21, C58, C59, ED16, TP1-TP16 and the unfitted CW28)
+## Stock table (collected 2026-12-28, 83 distinct LCSC codes, C140782 on 29 Dec, C307331, C295794 and the three of the antenna on 30 Dec, 248 components in the netlist without RW1-RW5, with R56, CS20, CS21, C58, C59, ED16, TP1-TP16 and the unfitted CW28)
 
 Quantity: 5 boards plus a spare allowance chosen by this audit: +20 for 0201/0402 passives, +10 for 0603 passives, +2 for everything else. (The project's own check, `tools/check_supply.py`, uses JLC's recommended quantity; the figures here are simpler and stated so they can be replaced.) Type: JLC "basic" = no extra feeder fee, "extended" otherwise. Risk rule: AT RISK = JLC stock below 5 times the need; WATCH = JLC stock below 10 times the need, or LCSC stock below the need (JLC stock alone then carries the order).
-5 lines are basic, 79 are extended. The lines changed by fab/sch-values were read again the same day. A snapshot only: stock moves in hours (TF1 C114218 fell from 1119 to 444 the same day).
+5 lines are basic, 78 are extended. The lines changed by fab/sch-values were read again the same day. A snapshot only: stock moves in hours (TF1 C114218 fell from 1119 to 444 the same day).
 
 | LCSC | MPN | Refs | Per board | Need (5 boards + spare) | JLC stock | LCSC stock | Type | Risk |
 |---|---|---|---|---|---|---|---|---|
@@ -192,8 +191,7 @@ Quantity: 5 boards plus a spare allowance chosen by this audit: +20 for 0201/040
 | C541189 | CC0201CRNPO9BN5R1 | R10 | 1 | 25 | 12359 | not read | extended | ok (30 Dec) |
 | C1329438 | LQP03HQ2N2B02D | CW29 | 1 | 25 | 46362 | not read | extended | ok (30 Dec) |
 | C114218 | DM3AT-SF-PEJM5 | TF1 | 1 | 7 | 444 | 0 | extended | WATCH |
-| C106226 | RC0201FR-0710RL | RS4 | 1 | 25 | 95757 | 0 | extended | WATCH |
-| C295794 | RC0201FR-0733RL | R33 | 1 | 25 | 374480 | 321100 | extended | ok |
+| C295794 | RC0201FR-0733RL | R33, RS4 | 2 | 30 | 374480 | 321100 | extended | ok |
 | C100162 | CR0201JH0220G | RW20 | 1 | 25 | 807 | 800 | extended | ok |
 | C5365289 | H616 | U1 | 1 | 7 | 272 | 272 | extended | ok |
 | C2798300 | AP6212 | UW1 | 1 | 7 | 691 | 691 | extended | ok |
@@ -282,7 +280,6 @@ Quantity: 5 boards plus a spare allowance chosen by this audit: +20 for 0201/040
 - **UW1 AP6212 C2798300** (J691, L691, need 7): no stock risk now. Only AP6212A (AMPAK) C5289091 is a candidate and has 0 stock; its pin-compatibility was not verified, so it is not a checked equivalent.
 - **TF1 Hirose DM3AT-SF-PEJM5 C114218** (J444, L0, need 7): enough for one order. Same-family listings DM3AT-SF-PEJM5(40) C597971 (J128) and a variant C49260564 (J2463, package field "-"): the variant suffix meaning was not checked, so they are not verified equivalents.
 - **U1 H616 C5365289** (J272, L272, need 7): single source, adequate for one order.
-- **RS4 C106226 RC0201FR-0710RL** (J95757, L0): JLC alone; not a quantity risk.
 
 ## Project BOM check
 
@@ -354,7 +351,6 @@ Public LCSC-hosted URLs, as returned by the LCSC product API on 2026-12-28. Revi
 | C100162 | CR0201JH0220G | LIZ Elec | https://datasheet.lcsc.com/datasheet/pdf/9e8a3de28bca79ed9edccad98b0b4a43.pdf |
 | C106224 | RC0201FR-07100KL | YAGEO | https://datasheet.lcsc.com/datasheet/pdf/b426be3ce22c6de3e0c3a2248e49159e.pdf |
 | C106225 | RC0201FR-0710KL | YAGEO | https://datasheet.lcsc.com/datasheet/pdf/b426be3ce22c6de3e0c3a2248e49159e.pdf |
-| C106226 | RC0201FR-0710RL | YAGEO | https://datasheet.lcsc.com/datasheet/pdf/b426be3ce22c6de3e0c3a2248e49159e.pdf |
 | C295794 | RC0201FR-0733RL | YAGEO | https://datasheet.lcsc.com/datasheet/pdf/b426be3ce22c6de3e0c3a2248e49159e.pdf |
 | C113315 | 2SK3018T106 | ROHM Semicon | https://datasheet.lcsc.com/datasheet/pdf/de32e43db7984a3d9a4276d0f8070a83.pdf |
 | C114218 | DM3AT-SF-PEJM5 | HRS(Hirose) | https://datasheet.lcsc.com/datasheet/pdf/ed7c38214cbd45158a701879217600e9.pdf |
