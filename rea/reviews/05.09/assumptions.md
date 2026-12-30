@@ -38,7 +38,7 @@
 
 | Unknown | Range | Result |
 |---|---|---|
-| Start of the 5 V tree | efficiency 75 %, PMIC 0 to 64 ms, U8 1.7 to 4 A, two loads, capacitors nominal and low: 1680 corners | +5V never under 4.04 V, 3.94 V needed. Every corner comes up |
+| Start of the 5 V tree | efficiency 75 %, PMIC 0 to 64 ms, U8 1.7 to 4 A, two loads, capacitors nominal and low, four U8: 3840 corners | +5V never under 4.00 V, 3.94 V needed. Every corner comes up |
 | Capacitor bias, tolerance, ageing | 0.8 x 0.85 x 0.95 | stated per rail in 2b |
 | Dielectric and thickness | stackup tolerance of the impedance table | rea/evidence/sensitivity.md |
 
