@@ -1,5 +1,5 @@
 # Tau Zero state (resume here; read docs/BRIEF.md first)
-**Read docs/BRIEF.md in this repo, never the older copy in /home/aditya/tau-zero-goal: its last sections hold the owner decisions of 28 and 29 Dec.**
+**Read docs/BRIEF.md in this repo, never the older copy in /home/aditya/tau-zero-goal: its last sections hold the owner decisions of 28, 29 and 30 Dec.**
 Orchestrator workspace: `/media/NG/tau-fab/` (AGENT.md = sub-agent context, one directory per experiment, `rea/` = pinned pipeline worktree).
 Fallback tag: `fallback-84fc3205` (board A).
 
@@ -491,6 +491,7 @@ Applied on branch fab/schematic. List and reasons: [electrical/CHANGES.md](fab/e
 - 30 Dec 07:28, h12b release run: board.critical 164, board.prototype 157 open (no new copper fault there), suite and package to come; `fab/release` e50f696, `fab/two-rows` b925988 reviewed. TF1 C114218 0 again: `fab/tf1-21` (same socket and footprint) kept ready, decided at the freeze. WL_SDIO_CLK over supplies 12.8 mm: copper first, calculation as fallback. CW29 to the edge and DP40 to UW1 (0.14 mm): JLC publishes nothing that covers them; tolerance stack in work.
 - 30 Dec 07:37, **owner list being prepared, asked once when final** (`/media/NG/tau-fab/owner-work/nk/ds/owner_list.txt`, `fab/evidence` 75574b9; review: not yet): of 24 start steps 8 or 9 bound, 6 already moved to R9 by the owner, 9 need the owner, plus 32 kHz jitter, USB receive, DDR margins, supply steps. First cures are tried: SPL restart of DCDC3 (DDR3L ramp), larger capacitors in the same lands (AVCC, +1V8, VCC_IO), AVCC's U10 from +3V3 (back-feed from a display). board.critical and board.prototype cannot record a moved point and stay red for those.
 - 30 Dec 07:37, **DRAM start fault cured:** U-Boot never writes the controller's wait before CKE (JEDEC 0.5 ms) for H616 DDR3; patch 0003 on `fab/ca-dri` 505590d sets 500 us, confirmed by the reviewer. Image rebuilt once with all patches.
+- 30 Dec 07:39, **owner decisions of 30 Dec, verbatim in docs/BRIEF.md:** "DDR3L start" and "AVCC off while the PMIC is off" (TABLES 2a) move to R9; 1.0 mm board accepted with three conditions (README words, spacer rechecked on the release board, 1.0 mm in every file). Nothing else is closed.
 
 ## Schematic findings
 - Applied and merged: Y3 supply slowed with RW22 10k + CW27 1 uF on net WL_LPO_VCC (Epson fastest rise 1 ms/V, +3V3 gives 0.36); CW23 -> 22 uF 10 V C86295; Y3 and RE2 maker lands. Boards must re-sync these.
