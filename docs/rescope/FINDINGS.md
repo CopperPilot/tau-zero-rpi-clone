@@ -36,7 +36,7 @@ Reference: Kononenko-K H616_DDR3, boots by its author's report, 4 layers, 0.55 m
 | 25 | CP10 (10 uF, +1V35) to the SoC | 9.0 mm / no longer reported | 3 mm | **cured in h12.** B17d is not needed |
 | 26 | HTX0_P, HTX1_N, HTX2_P, HTXC_N not over GND | 0.70 / 0.70 mm | 0.5 mm | **goes to D for h13** |
 | 27 | WL_SDIO_CLK over supply planes instead of GND | 12.5 / 12.5 mm | 0.5 mm | **goes to D for h13**, a bounded try in copper. Fallback: a calculation against the limits of the devices (author of fab/ca-dri). No row; no support from the reference: the reference has no SDIO radio, and its SD clock runs over GND only |
-| 28 | Bodies of DP40 and UW1 | 0.14 / 0.14 mm | 0.2 mm, the pipeline's own figure | **goes to D for h13.** No published source found for 0.2 mm or for less; 0.2 mm stays in force until JLCPCB's published figure is known. If neither part can move, this stays red |
+| 28 | Bodies of DP40 and UW1 | 0.14 / 0.14 mm | 0.2 mm, the pipeline's own allowance without a publisher | **open, no row.** At the worst corner the parts do not fit: header body 0.05, UW1 body 0.05 and JLCPCB's hole position 0.075 mm add up to 0.175 mm, before any placement error of UW1. JLCPCB's article asks 0.3 mm. h13 keeps 0.14: UW1 can move only 0.01 mm. A header with a narrower body is being looked for |
 | 29 | CS11 land to a foreign track | 0.0894 / 0.0965 mm | 0.10 mm | **goes to D for h13** |
 | 30 | SD clock, layer changes | 3 / 3 | 2 | **goes to D for h13.** No support for 3: the reference has 2, all over GND |
 | 31 | SD_D3, contact to clamp ED9 | 2 layer changes / passes | 1 | **cured in h12** |
@@ -46,7 +46,7 @@ Reference: Kononenko-K H616_DDR3, boots by its author's report, 4 layers, 0.55 m
 | 35 | R6, R4 beside DP40 | R6 0.28 mm from a pin land (h9) / still under | 2.03 mm | **goes to D for h13.** The 2.03 mm is JLCPCB's automatic screen. DP40 is billed as manual assembly, but that is a price, not support for a row |
 | 36 | RP7 beside TYPEC2 | under 2.03 mm / passes | 2.03 mm | **cured in h12** |
 
-New on h12b, not on h9, all with D for h13: U2.4 taps +1V35 at the inductor and at two places; +1V8 to CS13 0.138 mm wide (0.25); CP15 9.1 mm from its ball; vias of CD11 0.97, CC6 1.05 and CP7 0.72 mm (0.7); CW29 0.3 mm from the board edge (1.0 mm, our own reliability rule, in force until JLCPCB's published figure is known); slivers at ANT_FEED; DDR_VREF 0.351 mm from ED16 (0.40).
+New on h12b, not on h9, all with D for h13: U2.4 taps +1V35 at the inductor and at two places; +1V8 to CS13 0.138 mm wide (0.25); CP15 9.1 mm from its ball; vias of CD11 0.97, CC6 1.05 and CP7 0.72 mm (0.7); CW29 "0.3 mm" from the board edge (that is its courtyard; body 0.635, land 0.40 mm; limit 1.0 mm, our own rule; draft row B21 on fab/edge-body, in review); slivers at ANT_FEED; DDR_VREF 0.351 mm from ED16 (0.40).
 
 ## 2. Tools and tests
 
@@ -60,7 +60,7 @@ New on h12b, not on h9, all with D for h13: U2.4 taps +1V35 at the inductor and 
 | 42 | `test_answers`, SD card capacitor; `test_limits`, name waived by accident | **test fault**, cured in fab/release: both files pass there but for one check of the old board |
 | 43 | Package: "incomplete plotted dot" | **tool fault, fab/trial-h7:** rings are filled now. The package row of h12b has to confirm it |
 
-New on h12b: `test_antenna_loop_6l.py`, 8 tests. They draw their own ground loop over a board that now has one. The check of the board itself, `test_the_board_has_the_loop`, passes. **Test fault, no branch yet**; with the author of fab/antenna-loop.
+New on h12b: `test_antenna_loop_6l.py`, 8 tests. They draw their own ground loop over a board that now has one. The check of the board itself, `test_the_board_has_the_loop`, passes. **Test fault, cured by fab/loop-test 7839bd3** (reviewed), in fab/release. The reviewer had all 13 loop tests pass on h12b.
 New on h12b: `check_pinmaps.py` at ED16. **Tool fault, fab/ds-parts cc537da**, in fab/release e3fb01c.
 
 ## 3. Not copper
@@ -116,13 +116,22 @@ The signer has to be somebody who did not make the part he signs. "Reviewer" bel
 | 06.03, 06.05 | Heat margins, antenna |
 | 07.01 to 07.07 | JLCDFM, drills, vias in pads, copper, solder, spacing, 3D fit |
 | 08.01 to 08.05 | Stock, CPL, archive, quote |
-| board.prototype, own record | `rea/prototype.json` with ten reviewed cases (kicad, fabrication, assembly, sourcing, pinout, power-sequence, ddr-bringup, usb-channel, sensitivity, risk-register), each with a file in `rea/evidence/` |
+| board.prototype, own record | `rea/prototype.json`, written on the final commit, with ten reviewed cases (kicad, fabrication, assembly, sourcing, pinout, power-sequence, ddr-bringup, usb-channel, sensitivity, risk-register), each with a file in `rea/evidence/` |
 | 08.07 | Approval of the prototype by the user, against the hash of the archive |
 | 09.01 to 09.06 | On the boards themselves; the gate asks for them only in board.critical |
 
 **C. No signature helps: needs a bound or a decision**
 
-**None of these is accepted or waiting yet.** Each one gets one of three classes: a bound by data sheet or calculation; an owner decision that already moved it to R9 (`docs/BRIEF.md`, 28 and 29 Dec); or "needs the owner". The list is being written and will be entered here. Where the owner moved something, the gate stays red.
+Classes of the 24 steps, from the author of the tables. **The bounds are on fab/evidence and not merged:** the run on h12b counts all 24 as open.
+
+| Class | Steps |
+|---|---|
+| Bound by data sheet or firmware, 9, **pending review** | oscillator, sdio-io, radio-restart, vbat-wl, vbat-bt, vddio-wl, vddio-bt, lpo-before-wl, lpo-before-bt |
+| Moved to R9 by the owner on 28 and 29 Dec, 6. The gate stays red | io-pll, dram-stable, reset-pll, reset-io, reset-sys, reset-cpu |
+| DDR3L start. The owner moved "DDR3L start" (rise time of +1V35, memory test) to R9 on 30 Dec. The gate stays red. Which of these steps that decision covers is written on fab/evidence, not here | ddr3-ramp, ddr3-reset-low, ddr3-cke-low, ddr3-cke-active, ddr3-clock, ddr3-txpr, reset-dram |
+| Needs the owner | ramp-vbat, ramp-io |
+
+Also needs the owner: jitter of the 32 kHz clock, the eyes of usb0 to usb3, the six ddr3l margins, pdn-impedance. Nobody has written `rea/margins.json`.
 
 - **24 sequence steps.** The gate accepts only bounds from a data sheet or a calculation in `rea/critical.json`. Where no sheet gives one (start order of the AXP313A, reset delay, radio enable, DDR3 start by firmware), only the first board can: BRINGUP.md 11.2, 11.10, 11.18.
 - **Jitter of the 32 kHz clock.** No bounded period jitter is recorded for Y3.
