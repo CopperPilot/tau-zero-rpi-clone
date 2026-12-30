@@ -18,7 +18,9 @@ OUT_DIR is the output directory of build.sh. Needs nothing but Python. It confir
   7. in the machine code of the SPL (spl_dram.py): the CAS latency CL and the CAS write latency CWL sent to the DRAM are a pair that its data sheet
      allows at the built DRAM clock, the controller and the PHY count with the same pair, the other DRAM timings are long enough, and CKE waits 500 us after RESET;
   8. in the machine code of the SPL (spl_card.py): the same for the card, which the SPL sets up without a device tree;
-  9. in the kernel image: the HDMI driver has the parameter max_clock (linux/patches/0018) with 148.5 MHz, and the boot script does not raise it.
+  9. in the kernel image: the HDMI driver has the parameter max_clock (linux/patches/0018) with 148.5 MHz, and the boot script does not raise it;
+  10. in the U-Boot configuration and in the machine code of the SPL (spl_cpu.py): the CPU starts at 408 MHz at most and never gets more than 1008 MHz. The
+     SPL sets its clock without a device tree, and it is the same SPL from card, SPI flash and USB.
 It does not run the code. Whether the board really slows down in time is measured on the first board (BRINGUP.md section 11).
 Exit status 0 only if everything is confirmed.
 """
@@ -30,9 +32,11 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import spl_card                                                                # noqa: E402
+import spl_cpu                                                                 # noqa: E402
 import spl_dram                                                                # noqa: E402  (python3 -I does not add this directory)
 
 CPU_HZ, SLOW_MC, STOP_MC = 1008000000, 70000, 105000
+START_HZ = 408000000                             # clock_init_safe() of U-Boot, before the core voltage is set. The SPL stays there if the AXP313A does not answer
 CKE_US = 500                                     # JESD79-3, start: CKE low this long after RESET goes high (u-boot/patches/0003)
 REFRESH_NS, TRFC_NS = 3900, 260                  # DDR3L from 85 to 95 C case, 4 Gb part (K4B4G1646E Rev 1.1 p44)
 RFSHTMG = 0x047fb000 + 0x64                      # SUNXI_DRAM_CTL0_BASE of the H616, struct sunxi_mctl_ctl_reg
@@ -334,6 +338,26 @@ def card_problems(code):
         yield f"SPL, card: {', '.join(which)} {what}"
 
 
+def cpu_problems(code, uboot):
+    """The SPL sets the CPU clock before any device tree is read."""
+    setting = uboot.get("CONFIG_SYS_CLK_FREQ", "")
+    want = int(setting) if setting.isdecimal() else None
+    if want is None or not 0 < want <= CPU_HZ:
+        yield f"CONFIG_SYS_CLK_FREQ is {'not set' if want is None else f'{want / 1e6:.0f} MHz'}, wanted at most {CPU_HZ / 1e6:.0f} MHz"
+    try:
+        found = spl_cpu.clocks(code)
+    except spl_dram.Unreadable as exc:
+        yield f"SPL, CPU: cannot be read: {exc}"
+        return
+    print(f"SPL: CPU starts at {found[0] / 1e6:.0f} MHz, then at most {found[-1] / 1e6:.0f} MHz")
+    if found[0] > START_HZ:
+        yield f"SPL, CPU: starts at {found[0] / 1e6:.0f} MHz, wanted at most {START_HZ / 1e6:.0f}"
+    if found[-1] > CPU_HZ:
+        yield f"SPL, CPU: up to {found[-1] / 1e6:.0f} MHz, wanted at most {CPU_HZ / 1e6:.0f}"
+    elif want is not None and want <= CPU_HZ and found[-1] != want:
+        yield f"SPL, CPU: up to {found[-1] / 1e6:.0f} MHz, CONFIG_SYS_CLK_FREQ is {want / 1e6:.0f} MHz"
+
+
 # ---------------------------------------------------------------- kernel
 def parameter(image, name):
     """Built-in value of an unsigned integer parameter of the kernel, None without it. The kernel relocates itself, so the pointers of struct kernel_param
@@ -400,6 +424,7 @@ def problems(out, sums):
     yield from refresh_problems(data[SPL], int(uboot.get("CONFIG_DRAM_CLK", 0)) or 1)
     yield from dram_problems(data[SPL], uboot)
     yield from card_problems(data[SPL])
+    yield from cpu_problems(data[SPL], uboot)
     yield from hdmi_problems(data[IMAGE], data[SCRIPT])
 
 

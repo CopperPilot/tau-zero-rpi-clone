@@ -101,8 +101,8 @@ def dram(values, clk, inner=()):
     return struct.pack(f"<{len(body) + 1}I5I", 0x94000001, *body, clk, 3, 0x08080808, 0x0e0e0e0e, 0x0e0e)
 
 
-def uboot_config(clk):
-    return f"CONFIG_DRAM_CLK={clk}\nCONFIG_DRAM_SUNXI_DX_ODT=0x08080808\nCONFIG_DRAM_SUNXI_DX_DRI=0x0e0e0e0e\nCONFIG_DRAM_SUNXI_CA_DRI=0x0e0e\n"
+def uboot_config(clk, cpu=1008000000):
+    return f"CONFIG_SYS_CLK_FREQ={cpu}\nCONFIG_DRAM_CLK={clk}\nCONFIG_DRAM_SUNXI_DX_ODT=0x08080808\nCONFIG_DRAM_SUNXI_DX_DRI=0x0e0e0e0e\nCONFIG_DRAM_SUNXI_CA_DRI=0x0e0e\n"
 
 
 def card(drive=0x30, hz=40000000, config=0x222222, pull=0x555, keep=None, least=400000):
@@ -117,7 +117,27 @@ def card(drive=0x30, hz=40000000, config=0x222222, pull=0x555, keep=None, least=
     return struct.pack(f"<{len(body) + 1}I", 0x94000001, *body)
 
 
-GOOD = spl() + dram(AT_480, 480) + card()
+RET = 0xd65f03c0
+
+
+def cpu_clock(first=17, then=1008000000, keep=0xffc000f0, into=None):
+    """As in the real SPL: a function that starts the CPU PLL with the factor `first`, one that turns Hz into the factor, a jump to it with `then`, and the
+    function that writes the PLL with the factor in w0. `keep`: bits of the PLL register that one leaves alone. `into`: x0 of the jump is not a constant."""
+    code = [0x94000000, RET, 0xb940c260, *move(0, first)]                        # ldr w0, [x19, #192] as in the real one. The call makes it a function
+    code += [("bl", "set"), RET, "hz", *move(1, 24000000), 0x1ac10800, ("b", "set"), "main", *(into or move(0, then)), ("b", "hz"), "set"]
+    code += [0xd2820013, 0xf2a06013, 0xb9400261, *move(2, keep), 0x0a020021, 0x51000400, 0x2a002021, 0xb9000261, 0xb9400262, 0x36e7ffe2, RET]
+    # x19 = 0x03001000; ldr w1; and w1, w1, w2; sub w0, w0, #1; orr w1, w1, w0, lsl #8; str w1; wait for the lock bit 28 of w2
+    places, words = {}, []
+    for c in code:
+        if isinstance(c, str):
+            places[c] = len(words)
+        else:
+            words.append(c)
+    words[0] |= 2                                                                # word 2 is the first function
+    return struct.pack(f"<{len(words)}I", *((0x94000000 if w[0] == "bl" else 0x14000000) | places[w[1]] - i & 0x3ffffff if isinstance(w, tuple) else w for i, w in enumerate(words)))
+
+
+GOOD = spl() + dram(AT_480, 480) + card() + cpu_clock()
 
 
 def kernel_image(khz=148500, name=bl.HDMI_PARAM):
@@ -130,12 +150,12 @@ def kernel_image(khz=148500, name=bl.HDMI_PARAM):
 SCRIPT = b"# sun8i_drm_hdmi.max_clock=297000 would raise it\nsetenv bootargs \"console=tty0 video=HDMI-A-1:1920x1080@60\"\n"
 
 
-def build(folder, uboot=None, linux=None, code=None, clk=480, kernel=bl.KERNEL, ram=None, port=None, **damage):
-    code = (code or spl()) + dram(ram or AT_480, clk) + (card() if port is None else port)
+def build(folder, uboot=None, linux=None, code=None, clk=480, kernel=bl.KERNEL, ram=None, port=None, cpu=None, cpu_config=1008000000, **damage):
+    code = (code or spl()) + dram(ram or AT_480, clk) + (card() if port is None else port) + (cpu_clock() if cpu is None else cpu)
     one, two = blob(uboot or nodes()), blob(linux or nodes())
     boot = code + b"BL31" + one
     files = {bl.SPL: code, bl.BOOT: boot, bl.UBOOT: b"x" + one, bl.CARD: bytes(8192) + boot + bytes(100) + two + SCRIPT, bl.IMAGE: kernel_image(), bl.SCRIPT: SCRIPT, bl.TREES["u-boot"]: one, bl.TREES["linux"]: two,
-             "u-boot.config": uboot_config(clk).encode(), "linux.config": "".join(f"CONFIG_{k}=y\n" for k in kernel).encode()}
+             "u-boot.config": uboot_config(clk, cpu_config).encode(), "linux.config": "".join(f"CONFIG_{k}=y\n" for k in kernel).encode()}
     files |= {k: v for k, v in damage.get("files", {}).items()}
     for name, data in files.items():
         (folder / name).write_bytes(data)
@@ -307,3 +327,30 @@ def test_the_card_in_the_machine_code_of_the_spl(tmp_path, port, words):
 def test_a_slower_card_in_the_spl_passes(tmp_path):
     assert build(tmp_path, port=card(hz=25000000)) == []
     assert build(tmp_path, port=card() + card()) == []                          # the same way twice, as with a function that calls the first
+
+
+@pytest.mark.parametrize("cpu, config, words", [
+    (cpu_clock(then=1032000000), 1032000000, ["CONFIG_SYS_CLK_FREQ is 1032 MHz", "SPL, CPU: up to 1032 MHz, wanted at most 1008"]),
+    (cpu_clock(then=1032000000), 1008000000, ["up to 1032 MHz"]),                # the setting alone does not tell what was built
+    (cpu_clock(), 1032000000, ["CONFIG_SYS_CLK_FREQ is 1032 MHz"]),
+    (cpu_clock(then=816000000), 1008000000, ["up to 816 MHz, CONFIG_SYS_CLK_FREQ is 1008 MHz"]),
+    (cpu_clock(first=34), 1008000000, ["starts at 816 MHz, wanted at most 408"]),
+    (cpu_clock(first=43), 1008000000, ["starts at 1008 MHz, wanted at most 408", "up to 1032 MHz"]),
+    (cpu_clock(keep=0xffc0fff0), 1008000000, ["cannot be read"]),                # the old factor stays in the register
+    (cpu_clock(keep=0xffc000f1), 1008000000, ["cannot be read"]),                # and here a divider
+    (cpu_clock(into=[0xf9400260]), 1008000000, ["cannot be read"]),              # x0 from memory
+    (cpu_clock(into=[0x54000040, *move(0, 1008000000)]), 1008000000, ["cannot be read"]),    # a jump past the first half of the constant
+    (cpu_clock() + cpu_clock(), 1008000000, ["cannot be read"]), (b"", 1008000000, ["cannot be read"])])
+def test_the_cpu_clock_of_the_spl(tmp_path, cpu, config, words):
+    bad = build(tmp_path, cpu=cpu, cpu_config=config)
+    assert len(bad) == len(words) and all(any(w in b for b in bad) for w in words), bad
+
+
+def test_a_slower_cpu_in_the_spl_passes(tmp_path, capsys):
+    assert build(tmp_path, cpu=cpu_clock(then=816000000), cpu_config=816000000) == []
+    assert "SPL: CPU starts at 408 MHz, then at most 816 MHz" in capsys.readouterr().out
+
+
+def test_a_u_boot_without_the_cpu_clock_setting_fails(tmp_path):
+    bad = build(tmp_path, files={"u-boot.config": uboot_config(480).replace("CONFIG_SYS_CLK_FREQ", "CONFIG_X").encode()})
+    assert bad == ["CONFIG_SYS_CLK_FREQ is not set, wanted at most 1008 MHz"]
