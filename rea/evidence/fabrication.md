@@ -64,6 +64,8 @@ An empty cell under "ours" means that this file has not checked for a rule of ou
 
 - No run on this board yet. The one of [28 Dec](../../docs/fab/jlc-check-2026-12-28/README.md) was layout M, unfinished, and 1.6 mm thick. Its counts say nothing about the release board.
 - It showed how to read the tool: at most 50 results per layer and check, and presets stricter than the capability page. It also takes vias in small SMD pads for part holes with thin rings. Each finding needs its own answer.
+- **"tht to smd"** (SMD parts under 2.03 mm from a plated hole): explained in [COMMON_ROWS.md](../../docs/fab/COMMON_ROWS.md), "SMD parts beside plated holes", with process, sides and distances for DP40, TYPEC1, TYPEC2 and HDMI1. On h12b our own count, added up per connector, is 69 on the back and 21 on the front; a part near two connectors counts twice. JLCDFM's list can be cut off, so compare it with our count and not the other way round.
+- **h13** "tht to smd": JLCDFM's count against ours, per connector and side: ____________
 - **h13** Run on the release archive, PCB and SMT, with date, counts and an answer for each category: ____________
 
 ## To fill in
