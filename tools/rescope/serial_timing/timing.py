@@ -4,7 +4,7 @@ from pathlib import Path; HERE=Path(__file__).resolve().parent; exec((HERE/'resi
 XT,XC=json.load(open(sys.argv[3])),json.load(open(sys.argv[4])); from rules import worst,figure,least
 def noise(n,way,r): k=(32,50,130,234) if way=='H' else (15,35,50); return XT[f'{n}|{way}|{min(k,key=lambda q:abs(q-r))}']/V
 HI,LO=(.625,.25) if SD else (.7,.2); CF=(2.,5.,10.) if SD else (2.,5.); TR=(.3,1.,2.); lim=.3 if SD else .5
-SHEET,PEAK=('SanDisk p11, Samsung p7','SanDisk p9, Samsung p3') if SD else ('CYW43438 p82','CYW43438 p60')
+SHEET,PEAK=('ATP SLC microSD specification 2.1 p11, Transcend microSDHC10 1.2 p7','ATP SLC microSD specification 2.1 p9, Transcend microSDHC10 1.2 p3') if SD else ('CYW43438 p82','CYW43438 p60')
 print(f"""Calculated, not measured. Assumed:
   drivers of U1: clock 31.5 to 65 ohm (level 3), CMD and data 35 to 234 ohm (level 0), carried over from PF2; peaks also at 25 ohm. Far side when it drives: 15 to 50 ohm
   edges 0.3, 1 and 2 ns; load {', '.join(f'{c:.0f}' for c in CF)} pF at the {'card and 0.8 pF for each ESD part' if SD else 'radio'}; levels read at {HI:g} and {LO:g} of {V} V; return impedance of the supply planes once and twice

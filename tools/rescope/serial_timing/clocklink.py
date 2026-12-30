@@ -85,7 +85,8 @@ def walk(net,a,b):
         else: clean.append(o)
     return clean
 def alone(c):
-    a=[o[4] for o in c if o[0]=='run' and o[2] is None]; return f"no plane beside it: {sum(q for q in a if q>1):.1f} mm in pieces over 1 mm, taken as 105 ohm, and {sum(q for q in a if q<=1):.1f} mm in shorter pieces, taken as inductance"
+    a=[(o[4],o[1]) for o in c if o[0]=='run' and o[2] is None]; inner=any(l not in ('F.Cu','B.Cu') for _,l in a)
+    return f"no GND beside it: {sum(q for q,_ in a if q>1):.1f} mm in pieces over 1 mm, taken as 105 ohm, and {sum(q for q,_ in a if q<=1):.1f} mm in shorter pieces, taken as inductance"+("; on inner layers a return through a supply plane is not calculated" if inner else "")
 RAIL={}
 def rails(chains):
     """Impedance matrix of each power plane seen at the places where a line enters and leaves it, and to the SoC balls."""
