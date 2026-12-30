@@ -85,15 +85,15 @@ Run the commands from the repository root with the Python of rea-hardware and `P
 - [ ] R4.05 Pass/fail table: rail current against regulator rating, with sources
   - Proof: [TABLES.md](../fab/electrical/TABLES.md) section 1; `tools/power_screen.py` | Who: any agent | Today: **waiting for the layout** (SYS current, heat of U2 and U8, input current and +5V moved to R9.04 and R9.12, LW1 to R9.09. The owner accepted on 29 Dec that J1 cannot supply two USB devices at 0.5 A, README says so. Left: the rows of section 1d that hold only on the final copper: AVCC, VCC_TV and +5V)
 - [ ] R4.06 Pass/fail table: USB-C CC, input current limit, ESD, back-feed between the two ports and the header 5 V
-  - Proof: [TABLES.md](../fab/electrical/TABLES.md) section 3; `tools/rescope/load_floors.py` | Who: owner | Today: **missing, one row**: how fast the input of U6 falls when a live cable is plugged in. Calculated on 30 Dec: inside the limit from about 0.09 Ohm in the loop of charger and cable, over it below. Not provable, because both are the user's; on the owner's list, first board R9.31. Every other row of section 3 is PASS, accepted by the owner, in R9, or a stated ban. The two bans: 5 V fed into J1 or the header, and a short of the USB-C plug or cable at TYPEC1 under power. Both are in README. (29 Dec: the resistance of TYPEC2 VBUS moved to R9.05, the surge row is closed. The owner accepted rows 6 and 18: the hot-plug dip at most 2.8 V and 30 us, and no over-current report to Linux. Both are stated in README)
+  - Proof: [TABLES.md](../fab/electrical/TABLES.md) section 3; `tools/rescope/load_floors.py` | Who: owner | Today: **nothing left before the order; one row accepted by the owner, not proven (30 Dec, second set, point A, Q11)**: how fast the input of U6 falls when a live cable is plugged in, R9.31. Calculated on 30 Dec: inside the limit from about 0.09 Ohm in the loop of charger and cable, over it below. README tells the user how to plug in. Every other row of section 3 is PASS, accepted by the owner, in R9, or a stated ban. The two bans: 5 V fed into J1 or the header, and a short of the USB-C plug or cable at TYPEC1 under power. Both are in README. (29 Dec: the resistance of TYPEC2 VBUS moved to R9.05, the surge row is closed. The owner accepted rows 6 and 18: the hot-plug dip at most 2.8 V and 30 us, and no over-current report to Linux. Both are stated in README)
 - [ ] R4.07 Decoupling per rail against the H616/DDR3L/AP6212/AXP313A guidance
   - Proof: [TABLES.md](../fab/electrical/TABLES.md) section 2b; section mlcc of `rea/critical.json`; `tools/rescope/bulk_place.py` (bulk capacitance at the SoC) | Who: any agent | Today: **waiting for the layout** (distances. VDD_SYS has 67.1 uF nominal at the SoC since C54 is 47 uF, 29 Dec, [TABLES.md](../fab/electrical/TABLES.md) section 2d)
 - [ ] R4.08 Pass/fail table for power sequencing of H616, DDR3L and AP6212, with sources (brief: "power sequencing and decoupling").
-  - Proof: [TABLES.md](../fab/electrical/TABLES.md) section 2a | Who: any agent | Today: **missing, one row** (order, reset delay and AVCC moved to R9.03 and R9.11, VCC_IO with VCC_PLL to R9.03 and automatic power-on to R9.19 by the owner on 29 Dec. The LPO wait is 3 s in the firmware. "AVCC off while the PMIC is off" moved to R9.20 and "DDR3L start" to R9.25 by the owner on 30 Dec. Every open row names its R9 step. Left, because no owner decision names it: "RESET of the SoC against +1V35", draft B26 was refused, a question to the owner. The gate stays red for every step that waits for a board)
+  - Proof: [TABLES.md](../fab/electrical/TABLES.md) section 2a | Who: any agent | Today: **nothing left before the order; several rows moved to R9 or accepted by the owner, not proven** (order, reset delay and AVCC moved to R9.03 and R9.11, VCC_IO with VCC_PLL to R9.03 and automatic power-on to R9.19 by the owner on 29 Dec. The LPO wait is 3 s in the firmware. "AVCC off while the PMIC is off" moved to R9.20 and "DDR3L start" to R9.25 by the owner on 30 Dec. Every open row names its R9 step. "RESET of the SoC against +1V35" (R9.27) and the start of the 24 MHz clock (README) are accepted by the owner, not proven (30 Dec, second set, points A, Q7 and C, Q9a). The gate stays red for every step that waits for a board)
 - [ ] R4.09 5 V copper: +5V at every plug voltage (waiver 10), and 0.52 A at J1 and the header.
   - Proof: `tools/rescope/rail_case.py BOARD`, `tools/rescope/j1_case.py BOARD`, in `tools/check_design.py` | Who: any agent | Today: **waiting for the layout**
 - [ ] R4.10 No open blocker, FAIL or UNKNOWN without a decision in any electrical table (brief: "no open blocker").
-  - Proof: [TABLES.md](../fab/electrical/TABLES.md), every row | Who: any agent; accepting a remaining UNKNOWN: owner | Today: **missing** (section 8 of the tables: 16 rows moved to R9 by the owner, the last two on 30 Dec, rows 7 and 14 closed, rows 6, 13 and 18 accepted by the owner on 29 Dec. Left: the layout rows 1, 5 and 12, the temperature table and the narrow power copper (5d, 5e) on the final copper, the keep-out of the AP6212, the final copper in the start-up model, row 25, "RESET of the SoC against +1V35", and the rows of section 9 that are not a pass)
+  - Proof: [TABLES.md](../fab/electrical/TABLES.md), every row | Who: any agent; accepting a remaining UNKNOWN: owner | Today: **missing** (section 8 of the tables: 16 rows moved to R9 by the owner, the last two on 30 Dec, rows 7 and 14 closed, rows 6, 13 and 18 accepted by the owner on 29 Dec. Left: the layout rows 1, 5 and 12, the temperature table and the narrow power copper (5d, 5e) on the final copper, the final copper in the start-up model, and in section 9 the supply steps (question 5b), the SD card and radio data lines (question 13), Wi-Fi at 720p60 and the memory margins on the release board. "RESET of the SoC against +1V35", the keep-out of the AP6212, memory timing, USB, HDMI and AVCC are accepted by the owner, not proven, 30 Dec, second set)
 - [ ] R4.11 U8 capacitors C45 and C46: copper at least 0.8 mm wide to U8, ground vias at U8 pin 8 and at both capacitors (condition of waivers 19 and 20).
   - Proof: `tools/rescope/u8_capacitors.py`, in `tools/check_design.py` | Who: any agent | Today: **waiting for the layout** (passes on the unrouted boards M `n6q` and D `base_d10`)
 - [ ] R4.12 Every switching converter (found in the netlist) has the maker's least output capacitance at its inductor and input capacitance at its chip: within 3 mm through copper (our own choice), each with a GND via.
@@ -157,7 +157,7 @@ Run the commands from the repository root with the Python of rea-hardware and `P
 - [~] R7.02 [Uniform feed sweep](rf-v328/sensitivity.json) spans 44.21–58.79 Ω. Check the launch, matching and sensitivity under load.
   - Proof: `tools/rescope/rf_sensitivity.py` | Who: any agent; measurement: owner | Today: **waiting for the layout** (return loss is measured in R9.10)
 - [ ] R7.03 Antenna keep-out per the antenna and AP6212 datasheets
-  - Proof: [TABLES.md](../fab/electrical/TABLES.md) section 6; `tools/rescope/antenna.py` | Who: any agent | Today: **waiting for the layout** (the requirements are listed. AMPAK publishes no keep-out for the module itself)
+  - Proof: [TABLES.md](../fab/electrical/TABLES.md) section 6; `tools/rescope/antenna.py` | Who: any agent | Today: **waiting for the layout** (the requirements are listed. AMPAK publishes no keep-out for the module itself: accepted by the owner, not proven (30 Dec, second set, point A, Q6), R9.28)
 - [ ] R7.04 Pass/fail table: SoC and DRAM temperature at full load, at the 1008 MHz cap, with sources.
   - Proof: [TABLES.md](../fab/electrical/TABLES.md) section 5 | Who: any agent | Today: **waiting for the layout** (same three conditions as R7.01. The table on our copper is section 5d, calculated on `h14`: with everything in use the SoC, the memory and the PMIC are over their limits without a heatsink. The measurement is R9.08)
 
@@ -179,7 +179,7 @@ Run the commands from the repository root with the Python of rea-hardware and `P
 - [ ] R8.08 JLCDFM on the release board: nothing outside JLC's published 6-layer capability, every remaining finding explained
   - Proof: JLCDFM report with one explanation per finding | Who: agent with the approved JLC login | Today: **waiting for the layout** ("tht to smd" at DP40 is explained in [COMMON_ROWS.md](../fab/COMMON_ROWS.md), the finding stays)
 - [ ] R8.09 Rotation and polarity checked in JLC's assembly preview, screenshots saved
-  - Proof: screenshots of the assembly preview in `docs/fab/` | Who: agent with the approved JLC login | Today: **waiting for the layout** (watch HDMI1, J1, D17, CP26, D1 and D2)
+  - Proof: screenshots of the assembly preview in `docs/fab/` | Who: agent with the approved JLC login | Today: **waiting for the layout** (watch HDMI1, J1, D17, CP26, D1 and D2. TF1 as C49260564 has no body in the preview: its row stays open, [inferred only](../fab/jlc-orientation.md#tf1-with-c49260564-inferred-not-shown-by-jlcpcb), until the picture of R9.01)
 - [ ] R8.10 5-board PCB + assembly quote saved in the repo (no cart, no order)
   - Proof: saved quote page in `docs/fab/` | Who: agent with the approved JLC login | Today: **waiting for the layout** (a trial for bare boards only is in [jlc-check](../fab/jlc-check-2026-12-28/README.md))
 - [ ] R8.11 fab/ and README describe this board; gerbers, drill, BOM, CPL regenerate identically
@@ -198,8 +198,13 @@ Run the commands from the repository root with the Python of rea-hardware and `P
   - Proof: `tools/rescope/board_mm.py --quote PREVIEW.json --quote QUOTE.json`, exit 0. `release.py` runs it with `--files`, before JLCPCB has the files | Who: agent with the approved JLC login | Today: **waiting for the layout** (owner's condition of 30 Dec. Still at 1.6 mm: `hardware/tau-zero-rpi-clone.kicad_pcb`, `fab/` with its Gerbers and QUOTE.md, the quote page of 28 Dec. All are of older boards and are replaced with the release)
 
 ## R9 Order and bring-up (carry 09.x)
-- [ ] R9.01 (H) Prototype authorization and order
-  - Proof: written decision | Who: owner | Today: **waiting for the layout** (after R1 to R8)
+- [ ] R9.01 (H) Prototype authorization and order. **Condition (owner, 30 Dec, second set, point B):** JLCPCB has confirmed that it holds the 40-pin header away from the radio module while soldering. If JLCPCB says no, the owner decides
+  - Proof: written decision, and JLCPCB's answer saved in the repository | Who: owner; he asks JLCPCB himself | Today: **waiting for the layout** (after R1 to R8. JLCPCB has not been asked yet. Part of the order: "Confirm Parts Placement: Yes", the layer files L1 to L6 chosen by hand, and the owner checks JLCPCB's placement picture, above all TF1, before it confirms by itself after 72 hours: [README](../../README.md#for-the-order-four-routed-edges-10-mm-jlc06101h-1080b-enig), steps 3 and 5)
+
+    Text for JLCPCB, ready to send (gap of h14, to be read again on h15):
+
+    > We plan to order an assembled board. A 2x20-pin through-hole header, 2.54 mm pitch, stands on the top side next to a radio module that is soldered flat on the same side. The gap between the two bodies is only 0.14 mm in our design. Will you solder the header after reflow, seated flat, and hold it away from the module, towards the nearest board edge, until the solder is solid, so that the two do not touch? Please answer yes or no.
+
 - [ ] R9.02 (H) Bring-up: rails, FEL, DRAM training, boot, HDMI, USB, Wi-Fi, stress test
   - Proof: `firmware/BRINGUP.md`, results written down | Who: owner | Today: **waiting for the layout** (needs boards)
 
@@ -232,7 +237,7 @@ Moved here by owner decision 4 of 28 Dec. These do not block R1 to R8. Each link
 - [ ] R9.15 (H) DDR_VREF under all loads: average 0.490 to 0.510 of +1V35, noise at most 13.5 mV from the average at 1.35 V. Memory test with 0 errors.
   - Proof: [BRINGUP.md 11.14](../../firmware/BRINGUP.md#1114-noise-of-ddr_vref-and-memory-test), for the drafts B1 and V1 to V4 in [COMMON_ROWS.md](../fab/COMMON_ROWS.md), reading written down | Who: owner | Today: **needs the first board**
 - [ ] R9.16 (H) SDIO without external pull-ups: 12 to 18 kOhm on CMD and D0 to D3, D2 at least 2.31 V when WL_REG_ON rises, 10 min of Wi-Fi traffic each way at 40 MHz with 0 errors, CLK, CMD and D0 to D3 at the radio at most 0.5 V over +3V3 and at least -0.5 V.
-  - Proof: [BRINGUP.md 11.16](../../firmware/BRINGUP.md#1116-sdio-levels-at-the-radio-without-external-pull-ups), from [TABLES.md](../fab/electrical/TABLES.md) section 6a, reading written down | Who: owner | Today: **needs the first board**
+  - Proof: [BRINGUP.md 11.16](../../firmware/BRINGUP.md#1116-sdio-levels-at-the-radio-without-external-pull-ups), from [TABLES.md](../fab/electrical/TABLES.md) section 6a, reading written down | Who: owner | Today: **needs the first board**. The peaks of CMD and D0 to D3 are question 13, not decided
 - [ ] R9.17 (H) PMIC restart: 60 of 60 breaks of the supply and 10 of 10 slow rises, rails and RESET good within 1 s, RESET at least 8 ms after the last rail, +1V35 never over 1.45 V, U-Boot answers within 10 s.
   - Proof: [BRINGUP.md 11.13](../../firmware/BRINGUP.md#1113-restart-after-a-short-loss-of-power), from [TABLES.md](../fab/electrical/TABLES.md) section 8 row 21, reading written down | Who: owner | Today: **needs the first board**
 - [ ] R9.18 (H) After `poweroff` all rails under 0.1 V within 10 s and for 1 minute.
@@ -245,28 +250,58 @@ Moved here by owner decision 4 of 28 Dec. These do not block R1 to R8. Each link
 - [ ] R9.25 (H) DDR3L start: +1V35 rises in at most 200 ms, 10 of 10 plug-ins, RESET low for at least 200 us after. Then the memory test with 0 errors.
   - Proof: [BRINGUP.md 11.24](../../firmware/BRINGUP.md#1124-ddr3l-start), from [TABLES.md](../fab/electrical/TABLES.md) section 8 row 24, reading written down. The step says what to do if the rise is over the limit and the memory test passes | Who: owner | Today: **needs the first board** (moved here by the owner on 30 Dec)
 
-Written 30 Dec for points that no owner decision names. **Not moved to R9:** each still counts before the order until the owner has decided.
+Accepted by the owner on 30 Dec, second set, points A, B and D: **not proven**, measured here, and they do not block R1 to R8. The table with question, step, limit and source is in [TABLES.md](../fab/electrical/TABLES.md#second-set-of-30-dec-accepted-by-the-owner-not-proven).
 
 - [ ] R9.21 (H) +3V3 rises in at least 0.040 ms, 20 of 20 plug-ins.
-  - Proof: [BRINGUP.md 11.20](../../firmware/BRINGUP.md#1120-rise-of-3v3-at-the-radio), from [TABLES.md](../fab/electrical/TABLES.md) section 2a, reading written down | Who: owner | Today: **needs the first board, and the owner's word that it may wait for it**
+  - Proof: [BRINGUP.md 11.20](../../firmware/BRINGUP.md#1120-rise-of-3v3-at-the-radio), from [TABLES.md](../fab/electrical/TABLES.md) section 8, second set of 30 Dec, reading written down | Who: owner | Today: **needs the first board**, accepted by the owner, not proven (30 Dec, second set, point A, Q1)
 - [ ] R9.22 (H) Jitter of the sleep clock at the radio: under 1 % of the period.
-  - Proof: [BRINGUP.md 11.21](../../firmware/BRINGUP.md#1121-jitter-of-the-32768-khz-clock), from [TABLES.md](../fab/electrical/TABLES.md) section 4, reading written down | Who: owner | Today: **needs the first board, and the owner's word that it may wait for it**
+  - Proof: [BRINGUP.md 11.21](../../firmware/BRINGUP.md#1121-jitter-of-the-32768-khz-clock), from [TABLES.md](../fab/electrical/TABLES.md) section 8, second set of 30 Dec, reading written down | Who: owner | Today: **needs the first board**, accepted by the owner, not proven (30 Dec, second set, point A, Q2)
 - [ ] R9.23 (H) USB at 480 Mbit/s on all four ports: 10 GB each way with 0 errors.
-  - Proof: [BRINGUP.md 11.22](../../firmware/BRINGUP.md#1122-usb-at-high-speed), from [TABLES.md](../fab/electrical/TABLES.md) section 9, reading written down | Who: owner | Today: **needs the first board, and the owner's word that it may wait for it**
-- [ ] R9.24 (H) Ripple under load: at most 90 mV on VDD_CPU, 30 mV on +1V8 and +1V8_AVCC, 125 mV on VCC_IO, +1V35 and +3V3.
-  - Proof: [BRINGUP.md 11.23](../../firmware/BRINGUP.md#1123-ripple-of-the-soc-supplies), from [TABLES.md](../fab/electrical/TABLES.md) section 9, reading written down | Who: owner | Today: **needs the first board, and the owner's word that it may wait for it**
+  - Proof: [BRINGUP.md 11.22](../../firmware/BRINGUP.md#1122-usb-at-high-speed), from [TABLES.md](../fab/electrical/TABLES.md) section 9, reading written down | Who: owner | Today: **needs the first board**, accepted by the owner, not proven (30 Dec, second set, point A, Q3)
 - [ ] R9.26 (H) HDMI: 1920x1080@60 and 1280x720@60 on two displays, 1 hour each, with 0 errors in the picture.
-  - Proof: [BRINGUP.md 11.25](../../firmware/BRINGUP.md#1125-hdmi-picture), from [TABLES.md](../fab/electrical/TABLES.md) section 9, reading written down | Who: owner | Today: **needs the first board, and the owner's word that it may wait for it**
+  - Proof: [BRINGUP.md 11.25](../../firmware/BRINGUP.md#1125-hdmi-picture), from [TABLES.md](../fab/electrical/TABLES.md) section 9, reading written down | Who: owner | Today: **needs the first board**, accepted by the owner, not proven (30 Dec, second set, point A, Q4)
 - [ ] R9.27 (H) RESET rises while +1V35 is steady at 0.80 to 1.45 V, 20 of 20 plug-ins start. 10 minutes in FEL: input current rises by at most 20 mA.
-  - Proof: [BRINGUP.md 11.26](../../firmware/BRINGUP.md#1126-reset-of-the-soc-while-1v35-is-at-its-default), from [TABLES.md](../fab/electrical/TABLES.md) section 2a, reading written down | Who: owner | Today: **needs the first board, and the owner's word that it may wait for it**
+  - Proof: [BRINGUP.md 11.26](../../firmware/BRINGUP.md#1126-reset-of-the-soc-while-1v35-is-at-its-default), from [TABLES.md](../fab/electrical/TABLES.md) section 8 row 25, reading written down | Who: owner | Today: **needs the first board**, accepted by the owner, not proven (30 Dec, second set, point A, Q7)
 - [ ] R9.28 (H) Wi-Fi at 3 m, four positions: at least 20 Mbit/s each way, at least -65 dBm in the best one.
-  - Proof: [BRINGUP.md 11.27](../../firmware/BRINGUP.md#1127-wi-fi-near-the-boards-own-copper), for the unpublished keep-out of the AP6212, reading written down | Who: owner | Today: **needs the first board, and the owner's word that it may wait for it**
+  - Proof: [BRINGUP.md 11.27](../../firmware/BRINGUP.md#1127-wi-fi-near-the-boards-own-copper), for the unpublished keep-out of the AP6212, reading written down | Who: owner | Today: **needs the first board**, accepted by the owner, not proven (30 Dec, second set, point A, Q6). The Wi-Fi loss with a display at 720p60 is not part of it and stays open
 - [ ] R9.29 (H) Header DP40 does not touch the radio module and stands at most 0.3 mm off the board, every board.
-  - Proof: [BRINGUP.md 11.28](../../firmware/BRINGUP.md#1128-header-beside-the-radio), for draft B24 in [COMMON_ROWS.md](../fab/COMMON_ROWS.md), reading written down | Who: owner | Today: **needs the first board, and the owner's word that it may wait for it**
-- [ ] R9.30 (H) SD card at TF1: clock, CMD and D0 to D3 at most 0.3 V over VDD and at least -0.3 V, clock high and low at least 7 ns, 0 errors with three cards.
-  - Proof: [BRINGUP.md 11.29](../../firmware/BRINGUP.md#1129-sd-card-clock-at-the-card), from [TABLES.md](../fab/electrical/TABLES.md) section 9, reading written down | Who: owner | Today: **needs the first board. Whether it may wait for it is not asked yet**
+  - Proof: [BRINGUP.md 11.28](../../firmware/BRINGUP.md#1128-header-beside-the-radio), for draft B24 in [COMMON_ROWS.md](../fab/COMMON_ROWS.md), reading written down | Who: owner | Today: **needs the first board**, accepted by the owner, not proven (30 Dec, second set, point B, Q8)
 - [ ] R9.31 (H) Input of U6 when a live cable is plugged in: falls by at most 10 V/us, peaks at most 28 V, 10 of 10 plug-ins.
-  - Proof: [BRINGUP.md 11.30](../../firmware/BRINGUP.md#1130-input-voltage-when-a-live-cable-is-plugged-in), from [TABLES.md](../fab/electrical/TABLES.md) section 3, reading written down | Who: owner | Today: **needs the first board. Whether it may wait for it is on the owner's list**
+  - Proof: [BRINGUP.md 11.30](../../firmware/BRINGUP.md#1130-input-voltage-when-a-live-cable-is-plugged-in), from [TABLES.md](../fab/electrical/TABLES.md) section 3, reading written down | Who: owner | Today: **needs the first board**, accepted by the owner, not proven (30 Dec, second set, point A, Q11)
+- [ ] R9.32 (H) AVCC under load steps: at most 30 mV peak to peak, 1.764 to 1.836 V all the time.
+  - Proof: [BRINGUP.md 11.31](../../firmware/BRINGUP.md#1131-load-step-of-avcc), from [TABLES.md](../fab/electrical/TABLES.md) section 9, reading written down | Who: owner | Today: **needs the first board**, accepted by the owner, not proven (30 Dec, second set, point A, Q5)
+- [ ] R9.33 (H) Memory timing at 480 MHz: the memory test on two boards, cold and warm, 0 errors in all four runs.
+  - Proof: [BRINGUP.md section 5](../../firmware/BRINGUP.md#5-dram-test), "Memory test that decides", from [TABLES.md](../fab/electrical/TABLES.md) section 9, result written down | Who: owner | Today: **needs the first boards**, accepted by the owner, not proven (30 Dec, second set, point D, Q12). The owner accepts that it could cost the whole first batch. **Before the order** the calculated time left must still be over 0 on the release board, at the settings fixed in TABLES.md section 9: h14 has 116, 91 and 113 ps, h15 to be calculated. The GND vias at the DDR layer changes (draft row 30) are not part of it and stay open
+- [ ] R9.34 (H) Ball lands of the memory UD1, 0.350 mm: tested by the memory test of R9.33, two boards, cold and warm, 0 errors.
+  - Proof: the same run as R9.33, [BRINGUP.md section 5](../../firmware/BRINGUP.md#5-dram-test), "Memory test that decides", result written down | Who: owner | Today: **needs the first boards**, accepted by the owner, not proven (30 Dec, second set, point A, Q14). No maker's figure supports 0.350 mm ([risk register](../../rea/evidence/risk-register.md))
+
+**Not decided by the owner.** Each still counts before the order until he has answered.
+
+- [ ] R9.24 (H) Ripple under load: at most 90 mV on VDD_CPU, 30 mV on +1V8, 125 mV on VCC_IO, +1V35 and +3V3.
+  - Proof: [BRINGUP.md 11.23](../../firmware/BRINGUP.md#1123-ripple-of-the-soc-supplies), from [TABLES.md](../fab/electrical/TABLES.md) section 9, reading written down | Who: owner | Today: **needs the first board. Whether it may wait for it is not decided:** question 5b (VDD_CPU, VDD_SYS, +1V35). AVCC is R9.32
+- [ ] R9.30 (H) SD card at TF1: clock, CMD and D0 to D3 at most 0.3 V over VDD and at least -0.3 V, clock high and low at least 7 ns, 0 errors with three cards.
+  - Proof: [BRINGUP.md 11.29](../../firmware/BRINGUP.md#1129-sd-card-clock-at-the-card), from [TABLES.md](../fab/electrical/TABLES.md) section 9, reading written down | Who: owner | Today: **needs the first board. Whether it may wait for it is not decided:** question 13
+
+## Red, accepted by the owner
+For the final checker. These findings stay red **only** because of the points A to D of the owner's second set of 30 Dec ([BRIEF.md](../BRIEF.md)). Report them as "accepted by the owner, not proven", never as passed. No check and no limit was changed for them.
+Names from the run of `tools/release.py` on h14 (commit 01bd302, board MD5 43e7134c). **To be compared with the run on h15.** `board.critical` stands for `board.prototype` too, except in the row on margins.
+
+| Check | Finding, as the check prints it | Point | Checklist |
+|---|---|---|---|
+| `board.critical` | `[sequence] unproven UW1.9@rise to UW1.9@full`, step `ramp-vbat` | A, Q1 | R9.21 |
+| `board.critical` | `[sequence] unproven UW1.22@rise to UW1.22@full`, step `ramp-io` | A, Q1 | R9.21 |
+| `board.critical` | `[evidence] Missing bounded period jitter`, `WL_LPO` | A, Q2 | R9.22 |
+| `board.critical` | `[sequence] unproven U1.L10@valid to U1.A16@release`, step `reset-dram` | A, Q7 | R9.27 |
+| `board.critical` | `[heuristic] Body gap 0.140000 mm below design allowance 0.2 mm`, `DP40/UW1` | B, Q8 | R9.29, and the condition in R9.01 |
+| `board.critical` | `[sequence] unproven U1.A16@release to U1.B11@stable`, step `oscillator` | C, Q9a | known limit in README |
+| `board.critical` | `[sequence] unproven UW1.12@both_low to UW1.12@either_reasserted`, step `radio-restart` | C, Q9b | known limit in README |
+| `board.critical` | `Missing or stale channel evidence`, `rea/margins.json`: **ten of its eleven names**, `usb0-eye` to `usb3-eye` | A, Q3 | R9.23 |
+| | the same line: `ddr3l-read-setup`, `-read-hold`, `-write-setup`, `-write-hold`, `-ca-setup`, `-ca-hold` | D, Q12 | R9.33 |
+
+- **The eleventh name of that line, `pdn-impedance`, is not covered:** it is question 5b. Only its AVCC part is accepted (A, Q5). As long as 5b is open, the line counts as open.
+- **No check is red because of Q4, Q5 alone, Q6, Q11 and Q14.** They are rows of TABLES.md.
+- **Every other finding of these gates is not covered by this table,** among them the GND vias at the DDR layer changes ("52 DDR signal vias have no GND via within 25 mil"), the spacing, via counts and lengths of the DDR lines, decoupling, and the missing checklist reviews. The acceptance of Q12 is about timing that cannot be proven, not about the DDR geometry.
+- **Red by earlier owner decisions,** moved to R9 on 28 to 30 Dec, first set, not by A to D: the steps `io-pll`, `dram-stable`, `reset-pll`, `reset-io`, `reset-sys`, `reset-cpu` (R9.03, R9.11) and the six `ddr3-*` steps (R9.25).
 
 ## Files of old boards in `fab/`
 All six files are from 16 and 17 December 2026 and describe the ten-layer LPDDR4 board. Nothing has been deleted. None may be sent to a factory.

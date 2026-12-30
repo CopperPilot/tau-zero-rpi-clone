@@ -1,10 +1,39 @@
 # Open findings of the release runs, 30 Dec 2026
 
-Kept current for h13. h14 follows it and is planned as the board to be ordered; no h13 board is built.
+**State: h14, section 0. The board to be ordered is h15.** Sections 1 to 4 were written for h13 and are kept as the record; "goes to D for h14" there means what section 0 says now. No h13 or h14 board is built.
 
 Run: `relh9` (v420, commit d08624f): FAIL, 18 of 103 rows, 57 tests failed. "h12b" is the run `relh12` on D's board h12b (md5 1b384b66, v420, commit c7541c3, before the merges of 30 Dec), finished: FAIL, 22 tests failed and 1579 passed. Its values are measured, not expected.
 **h13 is the run `relh13`** (v420, commit 8d8d581 on fab/trial-h13, 30 Dec): **FAIL, 25 of 108 rows; 16 tests failed, 1716 passed.** The checked board has md5 e8b84262. It is D's h13 (f286568a) with these changes: C56, C57 and CS12 4.7 uF, CS19 1 uF, the land C_0201_0603Metric_C335103 at CS12, 1.0 mm thickness, 22 pin 1 marks, shorter silkscreen, zones filled again.
 Reference: Kononenko-K H616_DDR3, boots by its author's report, 4 layers, 0.55 mm thick. It shows that a value can work, not how much margin it leaves. "B" rows are drafts in COMMON_ROWS.md; none is accepted.
+
+## 0. h14, run `relh14`
+
+v420, fab/trial-h14, board md5 43e7134c, 30 Dec: **FAIL, 17 of 109 rows.** Tests: 8 failed, 1849 passed. board.critical has 148 open errors: 67 checklist reviews, 17 sequence steps, the 32 kHz jitter, the margins file and 62 of copper. DRC is clean apart from two rules that `check_kicad.py` reads.
+
+**The owner has accepted some points without proof** (BRIEF.md, Owner decisions, 30 Dec, second set). They stay red. RELEASE.md lists them in a group of their own from h15 on: ramp-io, ramp-vbat, jitter, USB eyes, reset-dram, oscillator, radio-restart, the 0.14 mm of DP40 and UW1, the six DDR3L cases. For the DDR3L cases the calculated margins on h15 have to be positive.
+
+| Still red on h14 | Measured | Limit | State |
+|---|---|---|---|
+| Two GND zones on In4 with island removal mode 1 | 339324ef, 4c333c32 | our zone rule | D, h15 |
+| DDR_DQ13 | 0.967 W | draft row 27: 1.02 W | D, h15 |
+| CD11, supply via | 0.97 mm | 0.7 mm | D, h15. No row |
+| CP15, CP7, C54 to their balls | 9.1, 3.4, 4.1 mm | 3 mm for CP7 and C54 | D, h15 |
+| GND via at the VREF land of CD14.1 | 0.158 mm | 0.2 mm, cannot be named | D, h15 |
+| VREF lands TP9.1, RD2.2, RD3.1, nine places | see `vref_space.py` | 4 widths | D, h15 |
+| +5V via lands (131.77, 100.13) and (131.77, 100.50), same net, 2 tests | 0.070 mm | 0.10 mm | open since h12b, D |
+| HTXC_N and HTXC_P without GND beside them, `test_reference.py` | off the vias 0.101 mm on each line, in pieces of 0.05 mm; in all 1.73 and 1.58 mm, mostly at their vias | 0 and 0.60 mm, our own test. The gate allows 0.5 mm in one piece and passes | D: free if room. Otherwise the test's figures need a source |
+| I2C2_SDA_PI10 on In3, `test_header_6l.py` | whole run between two vias | F.Cu, In2, B.Cu | open since h9, D: is In3 meant? |
+| CS8 (DXLDO_OUT) to its ball, `test_rf_6l.py` | 2.60 mm of track, one via | 0.51 mm, our own. The H616 guide names none | not seen before: the test stopped at CS11 until now |
+| SD clock, layer changes | 3 | 2, our own | draft row 39 |
+| USB3 over a slot | 0.337 mm | 0.1 mm | draft row, B15 |
+| DDR signal vias far from a GND via | 52, farthest 2.272 mm | 0.635 mm | GND vias on h15; the rest is a question to the owner |
+| Other DDR geometry, CS13, CS19 | WAIVERS.md, drafts 28 to 37, 40, 41 | | entered with h15's figures if inside |
+| ANT1 to the edge | body 0.30, land 0.40 mm | 0.5 mm | owner question 16 |
+| 26 parts under 2.5 mm to the edge | `edge_rails.py` | JLCPCB's assembly terms | owner question 16 |
+| Supply impedance, `pdn-impedance` | | | owner question 5b |
+| TF1 C114218 without stock | 0 | 5 | cured in fab/release: C49260564 |
+
+**Cured since h13:** WL_SDIO_CLK over GND, HTX2_P, CS11, the antenna path beside LX3, the slit at ANT1, CP26. Row B23 is not needed.
 
 ## 1. Copper
 
@@ -37,7 +66,7 @@ Reference: Kononenko-K H616_DDR3, boots by its author's report, 4 layers, 0.55 m
 | 25 | CP10 (10 uF, +1V35) to the SoC | 9.0 mm / no longer reported | passes | 3 mm | **cured in h12.** B17d is not needed |
 | 26 | HTX0_P, HTX1_N, HTX2_P, HTXC_N not over GND | 0.70 / 0.70 mm | HTX2_P 0.70 mm at (160.3, 98.15), the others pass | 0.5 mm | **goes to D for h14** (HTX2_P) |
 | 27 | WL_SDIO_CLK over supply planes instead of GND | 12.5 / 12.5 mm | 12.19 mm | 0.5 mm | **draft row B23, calculation only. Not applied, stays red on h13. Another route under UW1 is planned for h14:** its longest piece without GND is 0.41 mm, and the check passes with it on a copy. When h14 has it and passes, B23 falls away. Overshoot, clock low and hold: see COMMON_ROWS.md, B23. First board: BRINGUP 11.16 |
-| 28 | Bodies of DP40 and UW1 | 0.14 / 0.14 mm | 0.14 mm | 0.2 mm, the pipeline's own allowance without a publisher | **question for the owner (B24, figures in COMMON_ROWS.md).** Shorter lands on UW1 (B25) are refused. UW1 cannot move, so h13 and h14 keep 0.14 mm. Worst corner by the drawings -0.035 mm, with the header held away +0.02 to +0.06. JLCPCB's article asks 0.3 mm and it stocks no narrower header |
+| 28 | Bodies of DP40 and UW1 | 0.14 / 0.14 mm | 0.14 mm | 0.2 mm, the pipeline's own allowance without a publisher | **accepted by the owner, not proven (30 Dec, second set, point B, Q8): R9.29, and JLCPCB's confirmation before the order, R9.01 (figures: B24 in COMMON_ROWS.md).** Shorter lands on UW1 (B25) are refused. UW1 cannot move, so h13 and h14 keep 0.14 mm. Worst corner by the drawings -0.035 mm, with the header held away +0.02 to +0.06. JLCPCB's article asks 0.3 mm and it stocks no narrower header |
 | 29 | CS11 land to a foreign track | 0.0894 / 0.0965 mm | the same place as before: 0.0633 mm at CS11.2 by the test, which takes pads with sharp corners. With the rounded corners 0.1048; CS8.1 has 0.0944, really too near, on h12b as well | 0.10 mm | **goes to D for h14** |
 | 30 | SD clock, layer changes | 3 / 3 | 3; spacing missed, see section 1a | 2, our own figure of 24 Dec | **draft row B22** (3), for the number of vias of the clock only. **Not applied, stays red (coordinator, 30 Dec):** its source condition was not met with the firmware before 30 Dec. With the 40 MHz image it is, by calculation on a route planned for h14, see COMMON_ROWS.md. Decided with h14's figures. Peak voltage, set-up and hold stay open beside it in TABLES.md. First board: scope at TF1.5 |
 | 31 | SD_D3, contact to clamp ED9 | 2 layer changes / passes | passes | 1 | **cured in h12** |
@@ -167,11 +196,12 @@ Classes of the 24 steps, from the author of the tables. The bounds came into fab
 |---|---|
 | Bound by data sheet or firmware, 7, reviewed | sdio-io, vbat-wl, vbat-bt, vddio-wl, vddio-bt, lpo-before-wl, lpo-before-bt |
 | Moved to R9 by the owner on 28 and 29 Dec, 6. The gate stays red | io-pll, dram-stable, reset-pll, reset-io, reset-sys, reset-cpu |
-| DDR3L start, 6. The owner moved "DDR3L start" to R9 on 30 Dec. That it covers these six is the reading of the author of the tables (TABLES.md 2a: supply, RESET, CKE, clock). The gate stays red | ddr3-ramp, ddr3-reset-low, ddr3-cke-low, ddr3-cke-active, ddr3-clock, ddr3-txpr |
-| **Open:** SoC RESET against +1V35. The owner's decision does not name it. Draft row B26 was refused by the coordinator on 30 Dec | reset-dram |
-| **Open,** no bound found. Unmeasured counts as a fail by the brief, so the gate stays red until the coordinator or the owner says how they close | ramp-vbat, ramp-io, oscillator, radio-restart |
+| DDR3L start, 6. The owner moved "DDR3L start" to R9 on 30 Dec. It covers these six: the row he decided on, TABLES.md section 2a "DDR3L start: supply, RESET, CKE", names "the `ddr3-*` steps of `rea/critical.json`" itself, since d963597 of 29 Dec, before the decision. The gate stays red | ddr3-ramp, ddr3-reset-low, ddr3-cke-low, ddr3-cke-active, ddr3-clock, ddr3-txpr |
+| SoC RESET against +1V35: accepted by the owner, not proven (30 Dec, second set, point A, Q7), R9.27. The gate stays red. Draft row B26 stays refused | reset-dram |
+| Rise of +3V3 at the radio: accepted by the owner, not proven (30 Dec, second set, point A, Q1), R9.21. The gate stays red | ramp-vbat, ramp-io |
+| Permanent known limits, in README: accepted by the owner, not proven (30 Dec, second set, point C, Q9a and Q9b). The gate stays red | oscillator, radio-restart |
 
-Also needs the owner: jitter of the 32 kHz clock, the eyes of usb0 to usb3, the six ddr3l margins, pdn-impedance. Nobody has written `rea/margins.json`.
+Accepted by the owner, not proven (30 Dec, second set): jitter of the 32 kHz clock (Q2), the eyes of usb0 to usb3 (Q3), the six ddr3l margins (Q12). Still open: pdn-impedance (question 5b). Nobody has written `rea/margins.json`, so the gate stays red for all of them.
 
 - **24 sequence steps.** The gate accepts only bounds from a data sheet or a calculation in `rea/critical.json`. Where no sheet gives one (start order of the AXP313A, reset delay, radio enable, DDR3 start by firmware), only the first board can: BRINGUP.md 11.2, 11.10, 11.18.
 - **Jitter of the 32 kHz clock.** No bounded period jitter is recorded for Y3.

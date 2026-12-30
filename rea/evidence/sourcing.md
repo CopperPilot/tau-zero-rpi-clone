@@ -12,8 +12,8 @@
 
 ## Result
 
-- **One code is missing: C114218, TF1, the microSD socket.** 0 at JLCPCB and 0 at LCSC, 5 needed. The gate `sourcing.bom` fails for this alone.
-- The other 83 codes cover the plan in all three columns.
+- **One code was missing on that BOM: C114218, TF1, the microSD socket.** 0 at JLCPCB and 0 at LCSC, 5 needed. The gate `sourcing.bom` failed for this alone. TF1 is now C49260564; the gate has not been run on the changed BOM.
+- The other 83 codes covered the plan in all three columns.
 - **Thinnest:** C970028 (ED20 to ED27), 137 orderable for a plan of 44; C50311081 (ANT1), 40 for 5. Read both again right before the order.
 - 79 of the codes are extended parts, each with a feeder fee.
 
@@ -21,11 +21,13 @@
 
 | Code | Part | JLC stock | Orderable | Time |
 |---|---|---|---|---|
-| C114218 | DM3AT-SF-PEJM5, on the BOM | 0 | 0 | 08:23 |
+| C114218 | DM3AT-SF-PEJM5, the part until 30 Dec | 0 | 0 | 08:23 |
 | C597971 | DM3AT-SF-PEJM5(40), branch fab/tf1-40 | 0 | 0 | 08:27 |
-| C49260564 | DM3AT-SF-PEJM5(21), branch fab/tf1-21 | 2373 | 2369 | 08:26 |
+| C49260564 | DM3AT-SF-PEJM5(21) | 2373 | 2369 | 08:26 |
+| C49260564 | DM3AT-SF-PEJM5(21), **on the BOM** | 2297 | 2293 | 16:24 |
+| C114218 | DM3AT-SF-PEJM5 | 0 | not read | 16:24 |
 
-C114218 had shown 5 listed and 0 orderable at 06:29 the same day. Only C49260564 can be bought now. Open with it: JLCPCB's library had no footprint for it, so its placement angle is an inference ([assembly.md](assembly.md)), and its plating may differ.
+C114218 had shown 5 listed and 0 orderable at 06:29 the same day. **C49260564 is chosen (30 Dec) because it is the only one of the three that can be bought, and it stays even if C114218 returns.** All stock is read again on the final BOM. Open with it: JLCPCB's library had no footprint for it, so its placement angle is an inference ([assembly.md](assembly.md)), and its plating may differ.
 
 - **h13** TF1 that was chosen, by whom, and why: ____________
 
@@ -113,7 +115,7 @@ C114218 had shown 5 listed and 0 orderable at 06:29 the same day. Only C49260564
 | RS8 | C274346 | RC0201FR-07150KL | 5 | 30 | 42574 | 37365 | 32300 |
 | RW20 | C100162 | CR0201JH0220G | 5 | 30 | 807 | 794 | 800 |
 | SW1, SW2 | C231329 | B3U-1000P | 10 | 12 | 4415 | 2989 | 4670 |
-| TF1 | C114218 | DM3AT-SF-PEJM5 | 5 | 7 | 0 | 0 | 0 |
+| TF1, until 30 Dec | C114218 | DM3AT-SF-PEJM5 | 5 | 7 | 0 | 0 | 0 |
 | TYPEC1, TYPEC2 | C165948 | TYPE-C-31-M-12 | 10 | 10 | 159717 | 142469 | 137755 |
 | U1, U1, U1, U1 | C5365289 | H616 | 5 | 5 | 267 | 255 | 267 |
 | U2 | C5365290 | AXP313A | 5 | 5 | 2172 | 2134 | 2095 |

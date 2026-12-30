@@ -11,7 +11,7 @@ Values marked **TBF** depend on the final layout. They are *to be filled from th
 |---|---|
 | Board | 65 × 30 mm, 6 copper layers, through vias only, JLCPCB stackup JLC06101H-1080B, nominal 1.0 mm, parts on both sides |
 | SoC | Allwinner H616, four Cortex-A53 cores. The device tree limits the clock to 1008 MHz |
-| Memory | 512 MB DDR3L, 16 bits wide: one Samsung K4B4G1646E-BYMA (4 Gbit, 256M × 16). Designed for 480 MHz (DDR3-960) with CL8 and CWL6; calculated, assuming slow output edges of the H616, which are unpublished. In our calculation, with the 1.0 mm board, it fails only if the H616 drives weakly and with fast edges at the same time ([table](docs/fab/electrical/TABLES.md#9-signal-links-and-supply-on-the-10-mm-board)). Timing on the final copper: TBF |
+| Memory | 512 MB DDR3L, 16 bits wide: one Samsung K4B4G1646E-BYMA (4 Gbit, 256M × 16). Designed for 480 MHz (DDR3-960) with CL8 and CWL6; calculated, assuming slow output edges of the H616, which are unpublished. In our calculation, with the 1.0 mm board, it fails only if the H616 drives weakly and with fast edges at the same time ([table](docs/fab/electrical/TABLES.md#9-signal-links-and-supply-on-the-10-mm-board)). **This cannot be proven before a board exists.** The risk is accepted for the first boards, and a memory test on two of them decides. Timing on the final copper: TBF |
 | Power | USB-C input with an input eFuse, X-Powers AXP313A PMIC, SY8089 buck for 3.3 V, TPS63802 buck-boost for the regulated 5 V of the ports |
 | Wireless | AMPAK AP6212 module: Wi-Fi 802.11 b/g/n, 2.4 GHz only, and Bluetooth 4.1. Chip antenna on the board, no antenna connector. Radio range and tuning: TBF, then measured |
 | Display | Mini-HDMI, designed for up to 1080p60. 2160p30 may work and is not promised. 2160p60 is not supported. Calculated, not measured ([table](docs/fab/electrical/TABLES.md#9-signal-links-and-supply-on-the-10-mm-board)). U-Boot shows nothing on it. Linux needs patches that are in our image, never run on this board, see [Software](#software) |
@@ -54,22 +54,26 @@ JLCPCB adds rails for the assembly, by V-cut for a board of regular shape ([sour
 
    > Route all four board edges, no V-cut: copper is 0.3 mm from edge. USB-C, HDMI and FPC J1 overhang 1.4 mm: slot rails there. Mouse-bite tabs 1.5 mm from any part, none at antenna. Keep mask 1:1.
 
-   And this into the remark for the **assembly**, if the order page has such a field. We have not seen it yet: the assembly options appear only after the Gerber upload. Without it, send the text with the question below.
+   And this into the remark for the **assembly**, at most 500 characters. The assembly options appear only after the Gerber upload: open **Advanced Options** under PCB Assembly, set **Other requirements: Yes**, write the text into the window and save it there. JLCPCB says "Quote after review", so it can add to the price later.
 
-   > DP40 (40-pin header): fit after reflow, by hand. Seat it flat and hold it towards the nearest board edge, away from module UW1.
+   > DP40 (40-pin header): fit after reflow, by hand. Seat it flat and hold it towards the nearest board edge, away from module UW1. TF1 (microSD): pin 1 at the silkscreen dot, card opening towards the board edge.
 
-   Both are requests. JLCPCB has not confirmed that it fits the header by hand or that it holds it to one side: ask with the order (checklist R8.06). The drawn gap between the two bodies is 0.14 mm; the remark names no figure on purpose.
+   Both are requests. **Do not order before JLCPCB has confirmed that it holds the header away from the module while soldering.** It has not been asked yet; the text to send is in the [checklist](docs/rescope/CHECKLIST.md), R9.01. The drawn gap between the two bodies is 0.14 mm; the remark names no figure on purpose.
 
 2. Keep **Delivery Format** on "Single PCB". "Panel by JLCPCB" offers V-cut as its only panel type.
-3. Set these three by hand. The page does not start with them for six layers:
+3. Set these four by hand. The page does not start with them for six layers:
    - **PCB Thickness: 1.0 mm.** Set it first: the 1.0 mm stackups are listed only after that.
    - **Specify Stackup: Yes**, then **Layer Stackup: JLC06101H-1080B**. The page starts with "No requirement".
    - **Surface Finish: ENIG.** The page starts with OSP. U4, U5 and U9 have ball lands of 0.20 mm, and JLCPCB says "0.2mm-0.25mm BGA pad diameter requires ENIG" ([capabilities](https://jlcpcb.com/capabilities/pcb-capabilities)).
+   - **Specify Layer Sequence: Yes.** The lists start empty. Choose the files, all named `tau-zero-rpi-clone-…`: L1 `F_Cu.gtl`, L2 `In1_Cu.g1`, L3 `In2_Cu.g2`, L4 `In3_Cu.g3`, L5 `In4_Cu.g4`, L6 `B_Cu.gbl`.
 4. Choose **Confirm Production file: Yes**. The remarks are only requests. Before you release the production, look at the rails on all four edges: USB and HDMI, J1, TF1, header. **Refuse the file if you see:**
    - a V-cut line on any of the four edges
    - a rail that is not open in front of the USB-C sockets, HDMI or J1, which all stand over the edge
    - a tab within 1.5 mm of any part or pad, or at the antenna (top edge, between the second USB-C socket and HDMI). The places that are free are in [edge-rails.md](docs/fab/edge-rails.md)
    - openings in the solder mask at U1 or UD1 that are larger than the lands. JLCPCB asks for 0.09 mm from an opening to the next track, and the nearest copper is at 0.10 mm. It publishes no promise to leave 1:1 openings alone
+5. Choose **Confirm Parts Placement: Yes**. After the order, JLCPCB's engineers check the placement and send a message when their picture is ready, under Order History, DFM Analysis. **Look at it yourself and answer within 72 hours. Without an answer JLCPCB confirms the order automatically and builds it.** The 72 hours were read in the help text on the quote page on 30 Dec; no picture was saved. Its help text names a choice "Do not confirm automatically"; we did not see it on the quote page. If it appears, take it. **Do not confirm if you see:**
+   - TF1, the microSD socket, in any other position than this: contacts towards the inside of the board, pin 1 at the silkscreen dot, card opening towards the nearest short board edge. The preview before the order shows no body for its part number C49260564, so this picture is the first proof of its angle ([why](docs/fab/jlc-orientation.md#tf1-with-c49260564-inferred-not-shown-by-jlcpcb))
+   - the stripe of CP26 not over pad 1 (+5V)
 
    If JLCPCB refuses a part near the edge, do not release: the board has to be looked at again.
 5. **Rails on delivery: decide before you order.** JLCPCB delivers assembled boards with the rails still attached. It removes them only if you ask for it with the order, for a fee ([edge rails](https://jlcpcb.com/help/article/how-to-add-edge-rails-fiducials-for-pcb-assembly-order)). Otherwise you break the tabs off yourself, and that bends the board beside the parts near the edge. The field on the order page and the price are not read yet.
@@ -117,6 +121,13 @@ TYPEC2, J1 and the header share one budget, 5 V and 3.3 V pins together. It is *
 - The budget assumes copper losses that the final layout has to meet. Confirmed on the final copper: TBF.
 
 Examples and reasons: [firmware/BRINGUP.md](firmware/BRINGUP.md), "FPC connector J1".
+
+### Known limits at the start and when the radio restarts
+
+These two stay as they are. Nothing on the board can change them, and nothing here is measured.
+
+- **The start of the 24 MHz main clock is not under our control.** The H616 starts it by itself. Its maker asks for a waiting time of 4 ms and nobody states that the chip keeps it. You may notice that the board does not start, or not at every plug-in. Pull the plug, wait 10 seconds and plug in again.
+- **Switching the radio off and on again under Linux can be too quick for it.** The maker of the chip wants Wi-Fi and Bluetooth both off for at least 10 ms before one of them comes on again. Our boot script keeps to that at every start of the board. Linux does not, when it restarts Wi-Fi or Bluetooth later. You may notice that Wi-Fi or Bluetooth does not come back, for example after its driver was loaded again. Restart the board. If that does not help, shut Linux down, pull the plug, wait 10 seconds and plug in again.
 
 ### Known limits of USB
 

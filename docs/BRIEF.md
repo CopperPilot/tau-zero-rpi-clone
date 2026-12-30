@@ -251,3 +251,36 @@ Owner answers: yes to both first-board checks, and yes to the 1.0 mm board. The 
 Then update the matching rows in TABLES.md and CHECKLIST.md (R4.08, R4.10, and the rows that name the thickness or stackup). These answers close only the points named here. The memory timing, the DDR exceptions and every other check still follow the normal rules before ordering.
 
 No reply needed beyond your usual status updates.
+
+## Owner decisions, 30 Dec, second set
+
+Owner answers to your two question letters of 30 Dec (09:07 and 11:18). Numbers are the ones in those chat messages, not the ones in owner_list.txt. The goal and the rest of the brief stay as they are. Don't stop or restart running work for this. Add this text word for word to docs/BRIEF.md under "Owner decisions, 30 Dec, second set", and carry it into fab/release.
+
+A. Yes to these. They move to R9 and don't block R1–R8, each with a BRINGUP.md step and limit:
+- Q1: +3V3 rise time at the radio (also covers ramp-io and ramp-vbat)
+- Q2: 32 kHz clock jitter
+- Q3: USB at 480 Mbit/s, including the impedance that rests on assumed chip values
+- Q4: HDMI picture at 720p60 and 1080p60
+- Q5: AVCC load step
+- Q6: copper and parts near the radio module
+- Q7: SoC RESET while +1V35 is still at the PMIC's default
+- Q11: input voltage at U6 when a live cable is plugged in, with the README advice
+- Q14: UD1 ball lands of 0.350 mm (test: the memory test of Q12; name it in that R9 row)
+
+B. Q8, header beside the radio module: the 0.14 mm gap is accepted and moves to R9. One condition for the order, not for R1–R8: JLCPCB confirms that it will hold the header away from the module while soldering. I will ask JLCPCB myself. Put a ready-to-send text in your next letter, and add the condition to R9.01. If JLCPCB says no, ask me.
+
+C. Q9a (24 MHz clock start) and Q9b (short radio off time): accepted as permanent known limits. List both in the README.
+
+D. Q12, memory timing: yes. This replaces my earlier answer that it must pass the normal rules before ordering.
+- I accept that it can't be proven, because Allwinner doesn't publish the drive and termination values. This includes the calculated cases that fail with a too weak (60 ohm) or too strong output. I accept that this could cost the whole first batch.
+- Before ordering, the calculated margins must still be positive on the release board, at the shipped settings and the assumed values that TABLES.md uses today.
+- Finish the ground via experiment and use what fits without making anything else worse. Draft row 30 is not accepted here. If vias are still over the limit, ask me in the next letter, with the figures.
+- The proof moves to R9 and doesn't block R1–R8. After the boards arrive: the memory test of BRINGUP.md section 5 on two boards, cold and warm, with 0 errors. Add an R9 row for it.
+
+E. Q13, SD card and Wi-Fi data lines: not answered. Your figures changed after you asked. Send the new wording with h15's figures, as you planned.
+
+For A to D I accept that a bad result could cost the first boards. No further proof is needed for them before ordering, except the condition in B and the margins and ground vias in D. For the definition of done and the final check by a fresh sub-agent, these points count as closed by the owner, even if an automatic check stays red only because of them. Report them as "accepted by the owner, not proven", never as passed. Don't loosen any check to turn it green.
+
+These answers close only the points named here. Your planned questions 5b, 15 and 16, row 30, and the Wi-Fi loss while HDMI runs at 720p60 (not the picture, which is Q4) stay open until I answer them. Send them in one letter with h15's figures, each with your recommendation and what happens if I say no.
+
+Then update the matching rows in TABLES.md, CHECKLIST.md, WAIVERS.md and BRINGUP.md. No reply needed beyond your usual status updates.

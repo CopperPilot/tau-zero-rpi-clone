@@ -10,13 +10,13 @@ State of 30 Dec 2026, branch `fab/evidence` 71a6249. Details: [WAIVERS.md](../..
 |---|---|---|
 | U2 comes up with a voltage or an order that harms U1 or the memory | Accepted by the owner, 28 Dec | 11.2, before anything else, one board only |
 | Voltage spikes over 6 V at U8 | Waivers 19, 20. On h12 only 0.06 V are left at worst, and the simple model does not prove even that | 11.1, before U8 is loaded |
-| Memory errors: the drive of U1 is not published | Open. Follows the normal rules before the order | Section 5, 11.14 |
+| Memory errors: the drive of U1 is not published | Accepted by the owner, not proven; the margins must be over 0 on the release board. DDR geometry: normal rules | Section 5, 11.14 |
 | A display feeds AVCC while the board is off | Moved to R9, 30 Dec | 11.19 |
-| U1 leaves reset before its memory supply has its final value | Open, question to the owner | 11.26 |
+| U1 leaves reset before its memory supply has its final value | Accepted by the owner, not proven | 11.26 |
 | U1 or the memory gets too hot at full load | Accepted: it slows down, a heatsink is advised | 11.7 |
 | Overload or a short at J1 or the header resets the board; the SD card can lose data | Accepted, 28 Dec | 11.11 |
 | Weak Wi-Fi: antenna match, noise of HDMI and U2 | Match moved to R9; noise open | 11.9, 11.27 |
-| Header and radio module touch | Open, question to the owner | 11.28, before power |
+| Header and radio module touch | Accepted by the owner, not proven; condition of the order | 11.28, before power |
 
 ## Accepted limits: all 25 rows of WAIVERS.md
 
@@ -56,10 +56,12 @@ Row 7 was withdrawn. "None" means that WAIVERS.md expects none.
 | 29 Dec | Automatic start: first board | A touch of TP13 at each plug-in |
 | 30 Dec | DDR3L start and AVCC off: first board | One board |
 | 30 Dec | 1.0 mm board, with three conditions | Bends more easily. README says how to hold it |
+| 30 Dec, second set | Q1 to Q8, Q11, Q14 to the first board; Q9a, Q9b permanent known limits | The first boards |
+| 30 Dec, second set | Q12, memory timing without a proof | The whole first batch |
 
 ## Open points
 
-**Questions to the owner**, being prepared, not yet asked:
+**Accepted by the owner, not proven** (30 Dec, second set, points A and B; none of them is a pass):
 
 | Point | Risk | Step |
 |---|---|---|
@@ -67,22 +69,26 @@ Row 7 was withdrawn. "None" means that WAIVERS.md expects none.
 | Jitter of the 32 kHz clock | Bluetooth sleep fails | 11.21 |
 | USB at 480 Mbit/s: 136 to 138 mV against 150 mV recommended | Errors with long cables | 11.22 |
 | HDMI: the driver of U1 is not published | 1080p60 not promised | 11.25 |
-| Load step on AVCC: 0.074 A held, 0.1 A in the guide for all 1.8 V pins together | Noise on the PLL supply | 11.23 |
+| Load step on AVCC: 0.074 A held, 0.1 A in the guide for all 1.8 V pins together | Noise on the analog supply | 11.31 |
 | Copper and parts near the radio module, no published keep-out | Short range | 11.27 |
 | Reset against the memory supply | U1 does not start, or ages | 11.26 |
-| Header to radio module, 0.14 mm as drawn. Leaning towards the module about 0.01 mm at nominal sizes, contact in the worst case | Header has to be eased | 11.28 |
+| Header to radio module, 0.14 mm as drawn. Leaning towards the module about 0.01 mm at nominal sizes, contact in the worst case. JLCPCB's confirmation is a condition of the order | Header has to be eased | 11.28 |
+| Input of U6 when a live cable with less than about 0.09 ohm in its loop is plugged in: falls faster than 10 V/us, no part on an existing land cures it. README says how to plug in | U6 damaged | 11.30 |
+| Ball lands of UD1, 0.350 mm | Memory errors | section 5 |
 
-**Before the order, by the normal rules, no question:** memory timing and the DDR draft rows B1 to B8, B19, B20 and V1 to V4; SD clock (B22); SDIO clock over the supplies (B23); CW29 at the edge (B21); USB3 ground (B15). None is accepted.
+**Accepted by the owner, not proven, point D:** the memory timing. It could cost the whole first batch. Condition: margins over 0 on the release board at the settings fixed in TABLES.md section 9. Test: BRINGUP section 5 on two boards, cold and warm.
+
+**Accepted by the owner as permanent known limits, point C, in README:** the steps oscillator and radio-restart.
+
+**Questions to the owner, open:** supply steps of VDD_CPU, VDD_SYS and +1V35 (5b), data lines of SD card and radio (13), TF1 in the assembly preview (15), parts near the board edge (16), GND vias at the DDR layer changes (draft row 30), Wi-Fi with a display at 720p60.
+
+**Before the order, by the normal rules, no question:** the DDR draft rows B1 to B8, B19, B20 and V1 to V4; SD clock (B22); SDIO clock over the supplies (B23); CW29 at the edge (B21); USB3 ground (B15). None is accepted.
 
 **Refused, so the limit stays:** B9, B10, B12, B13, B14, B17b, B17c, B25, B26.
 
-**Open, one question to the owner, sent 30 Dec:** the steps oscillator and radio-restart. For radio-restart the choices are: accept it, give up one function, or have the Linux driver changed. Both stay red until he answers.
+**Stay red:** the points above, listed by name in [CHECKLIST.md](../../docs/rescope/CHECKLIST.md#red-accepted-by-the-owner), and the 12 steps moved to R9 ([power-sequence.md](power-sequence.md)). A move to R9 turns no gate green.
 
-**Open, for the owner's list:** the input of U6 can fall faster than 10 V/us when a live cable with less than about 0.09 ohm in its loop is plugged in. Calculated; not provable, no part on an existing land cures it. README tells the user to plug in first and then switch on. Bench step 11.30.
-
-**Stay red as well:** the 12 steps moved to R9 ([power-sequence.md](power-sequence.md)). A move to R9 turns no gate green.
-
-**Stated engineering choice of the coordinator, 30 Dec, no rule limit exists:** the ball lands of UD1 stay at 0.350 mm. That is 30 % under the 0.50 mm ball; IPC-7352's least is 25 %, 0.375 mm (second hand). Samsung gives no land. The nearest board that works has 0.356 mm, so it does not cover ours. Risk: weaker joints under the memory, seen as memory errors, 11.14 (`rea/reviews/02.03/findings.md`).
+**Engineering choice of the coordinator, accepted by the owner, not proven (30 Dec, second set, point A, Q14). No rule limit exists:** the ball lands of UD1 stay at 0.350 mm. That is 30 % under the 0.50 mm ball; IPC-7352's least is 25 %, 0.375 mm (second hand). Samsung gives no land. The nearest board that works has 0.356 mm, so it does not cover ours. Risk: weaker joints under the memory, seen as memory errors, BRINGUP section 5 (`rea/reviews/02.03/findings.md`).
 
 **Known disagreements in the specification (01.03)**
 

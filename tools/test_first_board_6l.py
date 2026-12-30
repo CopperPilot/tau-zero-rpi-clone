@@ -8,12 +8,12 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 TABLES, BRINGUP, CHECKLIST, README, WAIVERS = ((ROOT / p).read_text() for p in (
     "docs/fab/electrical/TABLES.md", "firmware/BRINGUP.md", "docs/rescope/CHECKLIST.md", "README.md", "docs/WAIVERS.md"))
-# docs/BRIEF.md, owner decision 4 of 28 Dec, 6 of 29 Dec, "Added later on 29 Dec", and 1 and 2 of 30 Dec: these rows and no other
+# docs/BRIEF.md, owner decision 4 of 28 Dec, 6 of 29 Dec, "Added later on 29 Dec", 1 and 2 of 30 Dec, and Q7 of the second set: these rows and no other
 MOVED = {"2": "11.2", "3": "11.3", "6a": "11.4", "8": "11.5", "8a": "11.6", "9": "11.7", "11": "11.8", "12": "11.9", "15": "11.10", "16": "11.11",
-         "19": "11.2", "20": "11.11", "21": "11.13", "22": "11.18", "23": "11.19", "24": "11.24"}
+         "19": "11.2", "20": "11.11", "21": "11.13", "22": "11.18", "23": "11.19", "24": "11.24", "25": "11.26"}
 ACCEPTED = {"6": "2.8 V", "13": "not required", "18": "README"}      # decisions 3, 4 and 5 of 29 Dec
 STEPS = {**MOVED, "U8 spikes": "11.1", "DDR_VREF": "11.14", "3.3 V at the header": "11.15", "SDIO pull-ups": "11.16", "poweroff": "11.17",
-         "+3V3 rise": "11.20", "LPO jitter": "11.21", "USB": "11.22", "ripple": "11.23", "HDMI": "11.25", "RESET at the default": "11.26", "Wi-Fi": "11.27", "header": "11.28", "SD clock": "11.29", "live cable": "11.30"}
+         "+3V3 rise": "11.20", "LPO jitter": "11.21", "USB": "11.22", "ripple": "11.23", "HDMI": "11.25", "Wi-Fi": "11.27", "header": "11.28", "SD clock": "11.29", "live cable": "11.30", "AVCC": "11.31"}
 MARK = "**R9, first board**"
 NUMBER = r"\d+(\.\d+)? ?(V|mV|A|ppm|C|dB|ms|kOhm|errors|plug-ins|dBm|Mbit/s|mm)\b|\d ?%"
 
@@ -48,7 +48,7 @@ def test_exactly_the_rows_of_the_owner_moved():
     assert "LW1: " + MARK in rows["11"]
     for words in ('"DDR3L start" (TABLES.md section 2a) moves to R9', '"AVCC off while the PMIC is off" (section 2a) moves to R9', "I accept that a bad result could cost one board"):
         assert words in brief
-    assert "AVCC off" in rows["23"] and "DDR3L start" in rows["24"] and "**Open.** Not named by any owner decision" in rows["25"]
+    assert "AVCC off" in rows["23"] and "DDR3L start" in rows["24"] and "accepted by the owner, not proven (30 Dec, second set, point A, Q7)" in rows["25"]
     assert "antenna layout (section 6) must pass before the order" in rows["12"]
 
 
@@ -157,7 +157,7 @@ def test_nothing_waits_for_the_owner_and_the_step_for_c54_is_linked():
 
 def test_what_the_owner_did_not_name_stays_open():
     """His answers close only the points named (docs/BRIEF.md, end)."""
-    for item, words in {"R4.04": "copper of the final layout", "R4.05": "final copper", "R4.08": "RESET of the SoC against +1V35", "R4.10": "keep-out of the AP6212"}.items():
+    for item, words in {"R4.04": "copper of the final layout", "R4.05": "final copper", "R4.10": "question 5b"}.items():
         line = re.search(rf"^- \[ \] {re.escape(item)} .*\n  - Proof: .*$", CHECKLIST, re.M)[0]
         assert words in line and re.search(r"\*\*(waiting for the layout|missing[^*]*)\*\*", line), item
 
@@ -168,7 +168,8 @@ def test_r4_06_stays_open_while_a_row_of_section_3_is_not_settled():
     assert len(rows) == 26
     assert "over the limit: a fault, and forbidden" in next(r[-1] for r in rows if r[0].startswith("U6 IN, slew at unplug")) and "Do not short VBUS to GND at TYPEC1" in BRINGUP
     assert "**Do not short the USB-C plug or cable at TYPEC1 while it has power.**" in README and "Plug the cable into the board first, then switch the supply on" in README
-    assert re.search(r"^- \[ \] R4\.06 ", CHECKLIST, re.M), "the fall at plug-in is not provable: only the owner closes it"
+    assert re.search(r"^- \[ \] R4\.06 ", CHECKLIST, re.M), "accepted without a proof is not a tick"
+    assert "accepted by the owner, not proven (30 Dec, second set, point A, Q11)" in re.search(r"^- \[ \] R4\.06 .*\n.*$", CHECKLIST, re.M)[0]
     left = {row[0].strip("*"): row[-1] for row in rows if not row[-1].startswith("PASS")}
     assert set(left) == {"U6 IN, slew when a live cable is plugged in", "U6 IN, slew at unplug and in a short", "Over-current report to the software", "Resistance VBUS to GND, TYPEC2 off", "5 V fed into J1 or the header", "ED12 pin 5 on USB1_VBUS", "ED11 pin 5, open"}
     # Not in the sheet of this part, so only an accepted row settles it. This fails while the row is a draft
@@ -218,9 +219,9 @@ def test_no_row_of_2a_passes_on_a_precedent_and_open_rows_name_their_step():
         if "OPEN" in result:
             number, = set(re.findall(r"\bR9\.\d+", result)) - {"R9.15"}
             assert re.search(r"BRINGUP\.md (11\.\d+|step 6b)", result) and re.search(rf"^- \[ \] {re.escape(number)} ", CHECKLIST, re.M), name
-    assert {name for name, *_, result in rows if "no owner decision names it" in result} == {"RESET of the SoC against +1V35"}
+    assert not [name for name, *_, result in rows if "no owner decision names it" in result]
     moved = {name: result for name, *_, result in rows if result.startswith("**R9, first board**")}
-    assert set(moved) == {"Automatic power-on at plug-in", "AVCC off while the PMIC is off", "DDR3L start: supply, RESET, CKE"}
+    assert set(moved) == {"Automatic power-on at plug-in", "AVCC off while the PMIC is off", "DDR3L start: supply, RESET, CKE", "RESET of the SoC against +1V35"}
     assert all("**not proven**" in result and "PASS" not in result for result in moved.values())
 
 
@@ -292,3 +293,80 @@ def test_r56_and_the_room_it_leaves():
     assert round(room) == 38 and "about 38 uA from a display is enough" in TABLES
     row, = [r for r in rows_of_2a() if r[0] == "AVCC off while the PMIC is off"]
     assert "R56 10k" in row[1] and "38 uA" in row[3] and "**not proven**" in row[-1]
+
+
+# docs/BRIEF.md, "Owner decisions, 30 Dec, second set"
+SECOND = {"Q1": ("R9.21", "11.20"), "Q2": ("R9.22", "11.21"), "Q3": ("R9.23", "11.22"), "Q4": ("R9.26", "11.25"), "Q5": ("R9.32", "11.31"), "Q6": ("R9.28", "11.27"), "Q7": ("R9.27", "11.26"),
+          "Q8": ("R9.29", "11.28"), "Q11": ("R9.31", "11.30"), "Q12": ("R9.33", "section 5"), "Q14": ("R9.34", "section 5")}
+POINT = {"Q8": "B", "Q12": "D"}
+
+
+def second_set():
+    text = TABLES[TABLES.index("### Second set of 30 Dec"):TABLES.index("### Waivers")]
+    return text, {line.split("|")[1].strip(): line for line in text.splitlines() if re.match(r"\| Q\d+[ab]? \|", line)}
+
+
+@pytest.mark.parametrize("question,where", SECOND.items())
+def test_a_point_of_the_second_set_has_a_row_a_step_and_a_limit(question, where):
+    number, step = where
+    row, words = second_set()[1][question], f"accepted by the owner, not proven (30 Dec, second set, point {POINT.get(question, 'A')}, {question})"
+    assert number in row and f"BRINGUP.md {step}](" in row and "PASS" not in row
+    item, = re.findall(rf"^- \[ \] {re.escape(number)} \(H\) .*\n  - Proof: .*$", CHECKLIST, re.M)
+    assert words in item and f"BRINGUP.md {step}](" in item and re.search(NUMBER, item) and not re.search(r"\bpass(ed|es)?\b", item, re.I)
+    if step != "section 5":
+        assert "A" + words[1:] in step_text(step)
+
+
+def test_the_second_set_closes_only_its_points():
+    text, rows = second_set()
+    assert set(rows) == {*SECOND, "Q9a", "Q9b"}
+    for name in ("question 5b", "13 (SD card", "15 (TF1", "16 (parts", "draft row 30", "Wi-Fi loss while HDMI runs at 720p60"):
+        assert name in text[text.index("**Not in this set and still open:**"):], name
+    undecided = CHECKLIST[CHECKLIST.index("**Not decided by the owner.**"):CHECKLIST.index("## Red, accepted by the owner")]
+    assert re.findall(r"^- \[ \] (R9\.\d+)", undecided, re.M) == ["R9.24", "R9.30"] and "accepted by the owner" not in undecided
+    lines = TABLES[TABLES.index("## 9. Signal"):].splitlines()
+    for start in ("| **SD card, peak voltage", "| **Radio bus, peak voltage", "| **The same with a display at 720p60**"):
+        row, = [x for x in lines if x.startswith(start)]
+        assert "**OPEN" in row and "accepted by the owner" not in row.lower(), start
+    supply, = [x for x in lines if x.startswith("| **Supply at the SoC and memory**")]
+    assert "**OPEN**: VDD_CPU, VDD_SYS, +1V35 (question 5b)" in supply and "**AVCC only:** accepted by the owner, not proven" in supply
+
+
+def test_the_memory_test_stands_for_q12_and_q14():
+    text = BRINGUP[BRINGUP.index("## 5. DRAM test"):BRINGUP.index("## 6. Wi-Fi")]
+    assert "**Pass, checklist R9.33 and R9.34:** **0 errors** in all four runs, two boards, each cold and warm" in text and "**Stop:** one error in any run" in text
+    ball = re.search(r"^- \[ \] R9\.34 .*\n.*$", CHECKLIST, re.M)[0]
+    assert "0.350 mm" in ball and "memory test of R9.33" in ball
+
+
+def test_the_settings_for_the_memory_margins_are_the_shipped_ones():
+    fixed = TABLES[TABLES.index("**Fixed on 30 Dec: what the memory margins are judged at.**"):TABLES.index("**The DRAM row and the reference board.**")]
+    config = (ROOT / "firmware/u-boot/configs/tau-zero_defconfig").read_text()
+    value = lambda name: re.search(rf"^CONFIG_DRAM_{name}=(\S+)$", config, re.M)[1]
+    assert f"{value('CLK')} MHz, CL8, CWL6" in fixed and "CONFIG_SUNXI_DRAM_H616_DDR3_CL8=y" in config
+    for name in ("DX_DRI", "CA_DRI", "DX_ODT"):
+        assert f"`{name}` | {value('SUNXI_' + name)} |" in fixed, name
+    assert f"| {value('SUNXI_TPR6')}, {value('SUNXI_TPR10')} |" in fixed
+    row, = [x for x in TABLES.splitlines() if x.startswith("| **DRAM at 480 MHz**")]
+    for words in ("29 to 40 Ohm", "48 to 75 Ohm", "100 ps"):
+        assert words in fixed and words in row, words
+
+
+def test_the_permanent_limits_stand_in_the_readme():
+    text = README[README.index("### Known limits at the start and when the radio restarts"):README.index("### Known limits of USB")]
+    assert len(re.findall(r"^- \*\*.*You may notice", text, re.M)) == 2 and "24 MHz" in text and "at least 10 ms" in text
+
+
+def test_the_order_waits_for_jlcpcb_and_the_text_can_be_sent():
+    item = CHECKLIST[CHECKLIST.index("- [ ] R9.01 (H)"):CHECKLIST.index("- [ ] R9.02 (H)")]
+    assert "**Condition (owner, 30 Dec, second set, point B):**" in item and "If JLCPCB says no, the owner decides" in item
+    text = " ".join(x.strip(" >") for x in item.splitlines() if x.startswith("    > "))
+    assert 40 < len(text.split()) <= 90 and not re.search(r"DP40|UW1|AP6212|Tau|H616|R9", text) and "0.14 mm" in text
+
+
+def test_the_red_list_names_steps_that_exist_and_claims_no_more():
+    text = CHECKLIST[CHECKLIST.index("## Red, accepted by the owner"):CHECKLIST.index("## Files of old boards")]
+    table = "\n".join(x for x in text.splitlines() if x.startswith("|"))
+    steps = {s["id"] for s in json.loads((ROOT / "rea/critical.json").read_text())["startup"]["relations"]}
+    assert set(re.findall(r"step `([\w-]+)`", table)) == {"ramp-vbat", "ramp-io", "reset-dram", "oscillator", "radio-restart"} <= steps
+    assert "pdn-impedance" not in table and "`pdn-impedance`, is not covered" in text and "PASS" not in text

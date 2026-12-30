@@ -7,8 +7,8 @@
 - The rule is `tools/jlc_angles.py`; the evidence per part is in [jlc-orientation.md](../../docs/fab/jlc-orientation.md). It was read from JLCPCB's assembly preview of 29 Dec, one draft board each of layouts M and D, and compared with the pads of JLCPCB's library footprints.
 - ANT1 (C50311081) needs half a turn more. Seen in the preview of layout D on 30 Dec: pin 1 mark on our pad 1 at the feed.
 - **Not proven by a picture:** DP40, HDMI1, ED20 to ED27 and TF1 show no pin 1 mark in the preview. Their angle comes from laying our pads on JLCPCB's library footprint: a calculation. ED20 to ED27 are bidirectional.
-- **Not proven by a picture:** ED11 and ED12 (C117562), a quarter turn more by geometry only. Look at them in the next preview.
-- **TF1:** the angle holds for C114218 only. JLCPCB's library had no footprint for the fallbacks C49260564 and C597971. That C49260564 takes the same angle is an inference from Hirose's tape drawing. If it is fitted, JLCPCB's production file has to settle it.
+- ED11 and ED12 (C117562) need a quarter turn more. Seen in the preview of h14 on 30 Dec: pin 1 mark on our pad 1.
+- **TF1:** it is ordered as C49260564. Land and outline are from C114218's drawing, sister part, photos agree by eye. The angle was measured on C114218 only, JLCPCB's library has no footprint for C49260564. That it takes the same angle is an inference from Hirose's tape drawing. The h14 preview of 30 Dec shows no body for C49260564: **open, not passed**, until the owner has seen JLCPCB's placement picture, within 72 hours, before the automatic confirmation ([argument](../../docs/fab/jlc-orientation.md#tf1-with-c49260564-inferred-not-shown-by-jlcpcb)).
 - JLCPCB's own terms put this check on us: "For SMD parts, please check the placement and polarity in 2D production file. For through-hole parts, please check the placement in 3D production file" ([terms][t], Notes on DFM no. 6). So "Confirm Production file" is set to Yes.
 
 ## Distances that JLCPCB publishes
@@ -34,9 +34,9 @@ The blog figures are advice, not terms of the order.
 - If a wave or a selective nozzle is used after all, JLCPCB's blogs ask 2.5 mm ([wave](https://jlcpcb.com/blog/mixed-technology-pcb-assembly-combining-smt-and-tht)) or 5 mm ([selective](https://jlcpcb.com/blog/selective-soldering)) to SMD parts. The board does not have that.
 - **Body beside UW1:** C50980's drawing gives 5.0 ±0.1 mm. With the 0.14 mm gap, UW1's body tolerance of 0.05 and JLCPCB's hole position of 0.075 mm, the worst corner is -0.035 mm, before any placement error of UW1. That is with the header centred in its holes. Its pins are 0.64 mm square with the sides parallel to the edge, so in a 1.10 mm hole it can move 0.127 mm straight towards UW1 or away from it. Leaning towards UW1 leaves 0.01 mm at nominal sizes and -0.16 mm at the worst corner, or -0.24 mm with JLCPCB's largest hole of 1.23 mm; held away, the worst corner is +0.06 mm, or +0.02 mm with JLCPCB's smallest hole of 1.02 mm. As in row B24, "held away" counts the least play (across the pin's diagonal) and "leaning" the most. All of this is before UW1's placement error.
 - **No better header in stock** (30 Dec, 07:41 to 08:06). Every 2x20 whose drawing was read is 5.0 mm nominal or wider, ±0.1 at best. The narrowest is Amphenol 67996, 4.83 ±0.13 mm: its 2x20 (C38148450) has stock 0, only the 2x10 (C464650) is there. Not read: the drawings of C5364405 (Wurth) and C18078221.
-- Text for JLCPCB's assembly remark, 127 characters. It names no gap, so it holds for every board. UW1 cannot move: the gap is 0.14 mm on h13 and h14. Not tried yet: the field appears on the quote page only after a Gerber upload, so its name, its length limit and its effect on the price are open.
+- Text for JLCPCB's assembly remark, with the sentence for TF1 208 characters. It names no gap, so it holds for every board. UW1 cannot move: the gap is 0.14 mm on h13 and h14. The field is "Other requirements" in the assembly's Advanced Options, at most 500 characters; the DP40 sentence was tried on 30 Dec. The page shows "Quote after review" for it, so its price is open.
 
-> DP40 (40-pin header): fit after reflow, by hand. Seat it flat and hold it towards the nearest board edge, away from module UW1.
+> DP40 (40-pin header): fit after reflow, by hand. Seat it flat and hold it towards the nearest board edge, away from module UW1. TF1 (microSD): pin 1 at the silkscreen dot, card opening towards the board edge.
 
 - **h13** Gap DP40 to UW1, and how the open point was closed: ____________
 
@@ -58,7 +58,7 @@ The blog figures are advice, not terms of the order.
 - JLCPCB's mask: opening 1:1 with the pad, bridge at least 0.10 mm at 1 oz in green ([capabilities](https://jlcpcb.com/capabilities/pcb-capabilities)).
 - CW29 (0201) keeps our general land, gap 0.18, length 1.10, width 0.40 mm. Murata's reflow land is 0.30 / 0.90 / 0.25 to 0.30, JLCPCB's library land 0.18 / 0.92 / 0.32.
 - **CP26, h14 only:** C600583 (T520 polymer) has moisture level 3, C696794 before it level 1. KEMET allows at most 3 reflow passes with a peak of 260 C (T2076, 2026-12-03, p24 and p39); two-sided assembly takes 2. A reel open for more than 168 h has to be baked: JLCPCB's handling, not asked. The land does not change.
-- **CP26, h14 only, placement angle:** JLCPCB's library footprint of C600583 has + on the other side than that of C696794, so the CPL gives it half a turn more. By geometry, read on 30 Dec. The preview must show the stripe over pad 1 (+5V); if not, stop.
+- **CP26, h14 only, placement angle:** JLCPCB's library footprint of C600583 has + on the other side than that of C696794, so the CPL gives it half a turn more. Seen in the preview of h14 on 30 Dec: the stripe is over pad 1 (+5V). To be seen again on the final board.
 - Paste release and voiding were not calculated.
 
 ## To fill in
