@@ -34,9 +34,9 @@ The blog figures are advice, not terms of the order.
 - If a wave or a selective nozzle is used after all, JLCPCB's blogs ask 2.5 mm ([wave](https://jlcpcb.com/blog/mixed-technology-pcb-assembly-combining-smt-and-tht)) or 5 mm ([selective](https://jlcpcb.com/blog/selective-soldering)) to SMD parts. The board does not have that.
 - **Body beside UW1:** C50980's drawing gives 5.0 ±0.1 mm. With the 0.14 mm gap, UW1's body tolerance of 0.05 and JLCPCB's hole position of 0.075 mm, the worst corner is -0.035 mm, before any placement error of UW1. That is with the header centred in its holes. Its pins are 0.64 mm square with the sides parallel to the edge, so in a 1.10 mm hole it can move 0.127 mm straight towards UW1 or away from it. Leaning towards UW1 leaves 0.01 mm at nominal sizes and -0.16 mm at the worst corner; held away, the worst corner is +0.06 mm, or +0.02 mm with JLCPCB's smallest hole of 1.02 mm. As in row B24, "held away" counts the least play (across the pin's diagonal) and "leaning" the most. All of this is before UW1's placement error.
 - **No better header in stock** (30 Dec, 07:41 to 08:06). Every 2x20 whose drawing was read is 5.0 mm nominal or wider, ±0.1 at best. The narrowest is Amphenol 67996, 4.83 ±0.13 mm: its 2x20 (C38148450) has stock 0, only the 2x10 (C464650) is there. Not read: the drawings of C5364405 (Wurth) and C18078221.
-- Text for JLCPCB's assembly remark, 141 characters. The figure is the gap of h13; h14 has 0.2 mm only if UW1 can move by 0.06 mm, which is open. Use the figure of the board that is ordered. Not tried yet: the field appears on the quote page only after a Gerber upload, so its name, its length limit and its effect on the price are open.
+- Text for JLCPCB's assembly remark, 127 characters. It names no gap, so it holds for every board. UW1 cannot move: the gap is 0.14 mm on h13 and h14. Not tried yet: the field appears on the quote page only after a Gerber upload, so its name, its length limit and its effect on the price are open.
 
-> DP40 (40-pin header): fit after reflow, by hand. Seat it flat and hold it towards the nearest board edge, away from module UW1 (gap 0.14 mm).
+> DP40 (40-pin header): fit after reflow, by hand. Seat it flat and hold it towards the nearest board edge, away from module UW1.
 
 - **h13** Gap DP40 to UW1, and how the open point was closed: ____________
 
