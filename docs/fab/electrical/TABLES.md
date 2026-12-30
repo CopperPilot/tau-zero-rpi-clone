@@ -217,7 +217,7 @@ Effective value: Samsung's typical bias curve at the rail voltage. No tolerance,
 | +1V8_AVCC | C56 at U10.1, C57 at U1.H17/D18, 2.2 uF 16 V each | 1 to 220 uF nominal, 0.5 uF effective (V p5; the nominal value allows for a loss of 50 %, V section 9.1) | 4.4 uF nominal at 1.8 V | D | PASS. The bias curve of the part was not obtained. V also asks for 2 to 500 mOhm ESR: not in the sheet of the capacitor |
 | U10 input | C55 2.2 uF 16 V | 1 uF recommended, not needed for stability (V section 9.1) | 2.2 uF nominal, less at 5 V. The bias curve was not obtained | D | PASS, not needed for stability |
 | VCC_IO | CP3 10 uF, CS14 1 uF, CS16-CS19 100 nF | 1 uF (X p26); 100 nF at each supply pin (G p9) | 11.4 -> 4.5 uF, five balls with five small parts | C | PASS |
-| VCC_PG | CS15 100 nF | 100 nF (G p9) | 100 nF | D | PASS |
+| VCC_PG | C12 100 nF | 100 nF (G p9) | 100 nF | D | PASS |
 | PMIC inputs | CP1, CP6, CP9 22 uF 0603 10 V (C86295) | None in X | 22 -> about 6.9 uF each | P | **OPEN**, no requirement published. R1 fits 22 uF, R3 4.7 uF. Decided 28 Dec |
 | SY8089 input | C40 22 uF 0603 10 V at U3.4; C44 10 uF 0603 25 V as bulk, without a distance | 22 uF drawn (B p1), one 22 uF 6.3 V ceramic (B p6); at least 10 uF (B p2) | C40: 22 -> **6.3 uF at 5.36 V, 6.5 at 5.25 V** (typical curve). Two 10 uF kept 9.4 uF together, C40 alone as 10 uF 4.7. C44 4.7 uF, plus 13.8 uF of C45 and C48 and 20.7 uF of CP1, CP6 and CP9 on the same net | C | PASS by nominal value, which is all that B names. **The price:** on `h10` C44 stands 7.4 mm away, so the pin has 6.3 uF effective instead of the 9.4 of two near parts. Ripple: see the note below |
 | SY8089 output | 3 x 22, 22, 5 x 10, 4.7 uF on +3V3 | Over 22 uF (B p7), 2 x 22 uF drawn (B p1) | about 54 uF on the rail. At L2.2 on `h9`: C41 22 uF only | C | Rail: enough. **Place: FAIL on `h9`**, `converter_caps.py`. C43 moves to L2.2 |
@@ -241,7 +241,7 @@ B p7 also says that "more than 1 pcs 22 uF" handles the ripple at 2.0 A. Read as
 | LP3 of U2, +1V35 | the same | none. CP15 1 uF 4.4 mm, CP10 10 uF 5.0 mm | **FAIL** |
 | U2.2, U2.17, U2.20, input | 4.7 uF nominal at each (X p27, p28) | CP1 22 uF at 0.34, 2.26 and 1.22 mm. CP6 and CP9 have their GND vias 2.6 and 2.0 mm away and do not count | PASS |
 | L2 of U3, +3V3 | over 22 uF nominal (B p7). B p8 does not list this capacitor among the parts near the IC, so only our 3 mm ask for the place | C41 22 uF, 1.81 mm | **FAIL** |
-| U3.4, input | 10 uF nominal (B p2) | C40, C44 20 uF, 1.27 and 2.45 mm | PASS |
+| U3.4, input | 22 uF nominal as drawn (B p1), at least 10 uF (B p2) | C40, 22 uF in the netlist since 30 Dec (C86295), 1.25 mm on `h10` | PASS. With the 10 uF that `h9` and `h10` still carry for C40 the row fails, also with C44 (20 uF). C44 is no longer asked for by name |
 | L3 of U8, +5V1 | 7 uF effective (K p5) | C46, C47 8.4 uF, 1.95 and 2.12 mm | PASS |
 | U8.10, input | 4 uF effective (K p5) | C45 4.1 uF, 1.95 mm | PASS, hardly any reserve |
 | LW1 of UW1 | 2.02 uF effective (C p74, table 35). The sheet of the AP6212 names pins 21 and 23 only | CW22 2.54 uF, 3.00 mm | PASS, at the limit of place |
