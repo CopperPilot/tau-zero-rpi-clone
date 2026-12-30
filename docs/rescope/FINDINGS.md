@@ -17,7 +17,8 @@ v420, fab/trial-h14, board md5 43e7134c, 30 Dec: **FAIL, 17 of 109 rows.** Tests
 | Two GND zones on In4 with island removal mode 1 | 339324ef, 4c333c32 | our zone rule | D, h15 |
 | DDR_DQ13 | 0.967 W | draft row 27: 1.02 W | D, h15 |
 | CD11, supply via | 0.97 mm | 0.7 mm | D, h15. No row |
-| CP7 to its ball | 3.4 mm | 3 mm. CP15 (9.1 mm) goes with fab/serr | D, h15 |
+| CP7 to its ball | 3.4 mm | 3 mm | D, h15 |
+| CP15 (1 uF, +1V35) to its ball | 9.1 mm | 3 mm | **stays, do not remove it again:** return path of the memory lines, see `ddr_gate.sh`. Without it the smallest margin of the commands is 142 instead of 603 ps on the trial of `h15e`. It was out from 30 to 31 Dec, on a look at the supply only. Rule: no capacitor and no GND via leaves the board without a run of that gate. Draft B35 |
 | C54 to its ball | 4.1 mm | 3 mm | draft B32, accepted by the coordinator on two working boards (47 uF at 29.0 and 22.1 mm), in force only with the figure of the release board. No exchange with CP5 (0.79 mm short beside R33, 0.34 below it). 5b stays open |
 | GND via at the VREF land of CD14.1 | 0.158 mm | 0.2 mm, cannot be named | 0.239 mm on `h15a`, section 0a |
 | VREF lands TP9.1, RD2.2, RD3.1, nine places | see `vref_space.py` | 4 widths | D, h15 |

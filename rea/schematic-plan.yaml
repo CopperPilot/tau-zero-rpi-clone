@@ -69,7 +69,7 @@ blocks:
   purpose: Makes the rails of SoC and memory and the reset
   sheet: power_pmic.kicad_sch
   area: top left
-  refs: [U2, LP1, LP2, LP3, CP1, CP2, CP3, CP4, CP5, CP6, CP7, CP8, CP9, CP10, CP11, CP12, CP13, CP14, CS21, RP5, RP6, RP7]
+  refs: [U2, LP1, LP2, LP3, CP1, CP2, CP3, CP4, CP5, CP6, CP7, CP8, CP9, CP10, CP11, CP12, CP13, CP14, CP15, CS21, RP5, RP6, RP7]
   in: +5V, PMU_SCK/SDA, PWRON
   out: +0V9_VDD_SYS, +0V9_VDD_CPU, +1V35_VCC_DRAM, +1V8, +3V3_VCC_IO, AP_RESET_N, PMU_IRQ_N
 - id: avcc

@@ -1080,6 +1080,18 @@
       "source": "Murata GRM033C71C104KE14-01A pp.1,25, reflow \u00b10.03 mm row",
       "spacing_class": "0201"
     },
+    "CP15": {
+      "lcsc": "C170153",
+      "size_mm": [
+        0.6,
+        0.3
+      ],
+      "source": "Samsung CL03A105MP3NSNC reference sheet A, 0.60 and 0.30 \u00b10.05 mm",
+      "max_size_mm": [
+        0.65,
+        0.35
+      ]
+    },
     "CP2": {
       "lcsc": "C15525",
       "size_mm": [

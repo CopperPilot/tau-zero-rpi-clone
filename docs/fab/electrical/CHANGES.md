@@ -468,7 +468,7 @@ What the 0.5 Ohm did, by simulation ([STARTUP.md](STARTUP.md), `startup_sim.py`;
 - **Leakage:** 100 uA at most at 25 C instead of 15 uA. It comes from +5V, which is off when the cable is out. The back-feed rows do not change.
 - **Assembly:** moisture level 3 instead of 1, 168 h out of the bag. At most 3 reflow passes, 260 C peak (p24, p39); two-sided assembly takes 2. ED7, ED9, ED10, ED15 and ED17 have level 3 as well.
 
-## Resistors in the SDIO lines, 2.2 uF at the SoC, CP15 out, 30 Dec 2026 (branch fab/serr, for h15)
+## Resistors in the SDIO lines, 2.2 uF at the SoC, 30 Dec 2026 (branch fab/serr, for h15)
 | Part | Change | LCSC | In the layout |
 |---|---|---|---|
 | RS10 to RS14 | new, 120 Ohm 0201 RC0201FR-07120RL, in SDC0_D0, D1, D2, D3 and CMD | C295718 | at most 7 mm of track from TF1. New nets TF_D0 to TF_D3 and TF_CMD between them and TF1; ED9 and ED10 are on that side, the pull-up RC1 stays on SDC0_CMD |
@@ -476,7 +476,7 @@ What the 0.5 Ohm did, by simulation ([STARTUP.md](STARTUP.md), `startup_sim.py`;
 | CS5 (VDD_CPU) | 100 nF -> 2.2 uF 6.3 V X6S 0201 GRM035C80J225ME01D | C5140319 | **land changes** to `lcsc:C_0201_0603Metric_C335103` |
 | CS7 (VDD_SYS) | 1 uF -> the same 2.2 uF | C5140319 | **land changes** to the same one: Murata asks for a gap of 0.23 to 0.30 mm, the old land has 0.18 |
 | CS22 (VDD_SYS) | new, the same 2.2 uF | C5140319 | on the back at ball F13 |
-| CP15 (+1V35) | 1 uF, **removed** | - | 9.1 mm from its ball, and no maker's count needs it. TP6 stays the place to measure |
+| CP15 (+1V35) | **unchanged**, 1 uF 0201. Out on 30 Dec, back on 31 Dec: return path of the memory lines, see `ddr_gate.sh` and TABLES.md 2g | C170153 | old place on the back, pads at (135.09, 102.30) and (135.73, 102.30). No layout exists in the repository without it |
 
 - **Why the resistors:** by calculation CMD and the data lines went up to 1.29 V over the supply at the card (0.3 allowed) and 1.03 V at the radio (0.5 allowed), with the lowest drive level already in use. With them it is 0.24 and 0.15 V. Figures and assumptions: [TABLES.md](TABLES.md) 2g.
 - **Why 120 Ohm at the card:** 100 Ohm leaves 0.38 V there.
