@@ -451,12 +451,12 @@ def lands(fields, refs, limit=85):
     for air in (25, 40):
         both = {c: fields[c] for c in ("middle", "high")}
         maps = {("slowed", total): {c: settled(f, total, air)[0] for c, f in both.items()} for total in (1.68, 2.21)}
-        maps |= {("1008 MHz", 2.21): {c: f.steady(like_n1(2.21), air) for c, f in both.items()}}
+        maps |= {("1008 MHz", total): {c: f.steady(like_n1(total), air) for c, f in both.items()} for total in (1.68, 2.21)}
         maps |= {(n, None): {c: f.steady(scenes(CORNERS[c]["interface"])[n], air) for c, f in both.items()} for n in slow}
         for key, t in maps.items():
             for r in refs:
                 out[r][key, air] = tuple(f.of(t[c], r) for c, f in both.items())
-    print(f"| Part | Busy cores, slowed | + radio and HDMI, slowed | Over {limit} C, 40 C air | The same held at 1008 MHz | " + " | ".join(slow) + " |\n|" + "---|" * (5 + len(slow)))
+    print(f"| Part | Busy cores, slowed | + radio and HDMI, slowed | Over {limit} C, 40 C air | Busy cores, held at 1008 MHz | + radio and HDMI, held at 1008 MHz | " + " | ".join(slow) + " |\n|" + "---|" * (6 + len(slow)))
     rows = sorted(out.items(), key=lambda row: -row[1][("slowed", 2.21), 40][0])
     for r, v in rows:
         cell = [" / ".join("{:.0f} ({:.0f})".format(*v[key, air]) for air in (25, 40)) for key in maps]
@@ -481,6 +481,7 @@ def main():
         refs = args.lands.split(",")
         if missing := [r for r in refs if r not in bodies]:
             raise SystemExit(f"FAIL no such part: {', '.join(missing)}")
+        print(f"{args.board}, md5 {hashlib.md5(args.board.read_bytes()).hexdigest()[:8]}, cells of {args.cell} mm. **Calculated, not measured.**\n")
         lands({c: Field(grid, bodies, CORNERS[c]) for c in ("middle", "high")}, refs)
         return
     if missing := [r for r in loads(1.) if r not in bodies and r != "copper"]:
@@ -510,7 +511,7 @@ def main():
                   + " | ".join(f"{value[r][1]:.0f} ({value[r][0]:.0f} to {value[r][2]:.0f})" for r in parts[1:])
                   + " | {:.0f} / {:.0f} C | ".format(*fields["middle"].board(t["middle"])) + " / ".join(f"{f.of(f.steady(watts, air), 'U1'):.0f}" for f in sinks)
                   + " C | " + " / ".join(f"{blown.of(windy, r):.0f}" for r in ("U1", "UD1", "U2", "U3", "UW1", "U8")) + f" C | {shut.of(inside, 'U1'):.0f} / {shut.of(inside, 'UD1'):.0f} C | "
-                  + ("never" if None in wait else "at once" if not any(wait) else f"{min(wait):.0f} to {math.ceil(max(wait)):.0f} s") + " |", flush=True)
+                  + ("never" if None in wait else "at once" if not any(wait) else f"about {min(wait):.0f} s" if f"{min(wait):.0f}" == f"{math.ceil(max(wait)):.0f}" else f"{min(wait):.0f} to {math.ceil(max(wait)):.0f} s") + " |", flush=True)
             if high := [f"{r} {v[1]:.0f} ({v[0]:.0f} to {v[2]:.0f}), limit {LIMIT[r]}" for r, v in value.items() if v[2] > LIMIT[r]]:
                 over.append(f"{name}, {air} C air, in C: " + "; ".join(high))
             if args.png and air == 25 and name.endswith("1008 MHz, SYS 0 W"):
