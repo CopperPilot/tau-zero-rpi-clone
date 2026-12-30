@@ -14,7 +14,7 @@
 | 4. SPL and memory | 4, 5 | 512 MiB, memory test 0 errors |
 | 5. Rails again after SPL | end of section 1 | +1V35 at 1.32 to 1.40 V |
 | 6. Radio, HDMI, USB | 6 to 8 | - |
-| 7. PMIC temperature at a lower load, before any step with all loads (the memory test of 5 too) | 0.3 | case of U2 at most 35 K over the air, else heatsink and fan |
+| 7. PMIC temperature at a lower load, before any step with all loads (the memory test of 5 too) | 0.3 | case of U2 at most 32 K over the air, else heatsink and fan |
 | 8. Power limits, GPU stays off | 9 | - |
 | 9. Measurements | 11.1, 11.3 to 11.30 | each row below |
 
@@ -44,8 +44,8 @@
 | 11.2 PMIC factory voltages and start order | 3 | yes | yes |
 | 11.3 SYS current with the GPU off | 1 | yes |  |
 | 11.4 Resistance of TYPEC2 VBUS to GND | 1 | yes |  |
-| 11.5 26 MHz crystal of the radio | 1 | **no** |  |
-| 11.6 Load capacitors of both crystals | 1 | **no** |  |
+| 11.5 26 MHz crystal of the radio | 1 | yes, over 20 ppm |  |
+| 11.6 Load capacitors of both crystals | 1 | yes, over 20 ppm |  |
 | 11.7 SoC and DRAM temperature | 1 | yes |  |
 | 11.8 Output of the Wi-Fi buck, LW1 | 1 | yes |  |
 | 11.9 Antenna matching and channel 13 | 1 | yes |  |
@@ -75,7 +75,6 @@
 
 | What | Why it matters |
 |---|---|
-| Stop line of 11.5 and 11.6 (crystals) | They have a pass only. A failed one does no harm: retune, then measure again |
 | Limits for the resistance of a rail to GND in 0.1 | No source gives them. A dead short is a stop; the readings of the first board become the reference |
 | Damaged boot media | rea/reviews/04.04/boot-matrix.md |
 | Attenuator for the desense test | rea/reviews/06.07/interference.md |

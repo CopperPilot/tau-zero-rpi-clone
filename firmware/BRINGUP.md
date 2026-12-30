@@ -56,7 +56,7 @@ No cable, no card, no supply. Do this with every board, before step 1 of section
 | TYPEC1, TYPEC2, HDMI1, TF1, J1 | bridges between contacts, bent contacts, a shell leg without solder |
 | J1 | the springs are not at the bottom of the slot: note it, plug in no cable |
 | Diodes, transistors, CP26 | a mark on the wrong side. The stripe of CP26 is plus, on the +5V side |
-| Whole board | cracks, solder balls, scratches through the mask at H2 and H3 |
+| Whole board | cracks, solder balls, scratches through the mask at the four mounting holes |
 
 **Measure the resistance to GND (TP10)**, ohmmeter, red lead at the rail. Short the two leads first and note their own value. Wait until the reading stands still: the capacitors charge.
 
@@ -105,10 +105,10 @@ By calculation U2 reaches its 125 C with everything in use in 25 C air, and noth
 - **Instrument:** thin type K thermocouple glued to the case of U2, a second one for the air 10 cm beside the board. U2 is 3 x 3 mm: use wire of at most 0.1 mm, a thicker one cools it.
 - **Method:** open board, still air, no heatsink, GPU off. Part 1: four CPU loads alone, 20 min. Part 2: the same with `iperf3` sending and HDMI on, 20 min. Read the case of U2 every minute.
 - **Expected** in 25 C air: junction 68 C (64 to 76) in part 1, 79 C (73 to 88) in part 2; the case about 3 K less.
-- **Full load without a heatsink is allowed only if** the case of U2 in part 2 is at most **35 K** over the air (29 K in air of 40 C). **By our calculation it will not be:** expect to need the heatsink and the fan.
+- **Full load without a heatsink is allowed only if** the case of U2 in part 2 is at most **32 K** over the air (27 K in air of 40 C). **By our calculation it will not be:** expect to need the heatsink and the fan.
 - **Else:** heatsink of README and a fan for all steps with all loads. Do not run 11.7 without a heatsink then; that is a finding for the owner, not a pass.
 - **At every full load,** with or without a heatsink, the thermocouple stays on U2. **Stop: case of U2 at 105 C.** Take the loads off at once.
-- **Source:** 125 C (X p16). By the model U2 gets at most 2.6 times as warm over the air with everything in use at 480 MHz and SYS 1.5 W as in part 2: (125 - 25) / 2.6 = 38 K at the junction, less 3 K to the case. 105 C as in 11.11.
+- **Source:** 125 C (X p16). By the model U2 gets 2.63 times as warm over the air with everything in use at 480 MHz and SYS 1.5 W as in part 2, 2.83 times at the hot end of the assumptions (178 / 63 K). 2.83 is taken: (125 - 25) / 2.83 = 35 K at the junction, less 3 K to the case. 105 C as in 11.11.
 
 ## 1. Rail checks before SPL runs
 
