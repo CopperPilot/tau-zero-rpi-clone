@@ -70,7 +70,7 @@ Question: does the maker publish an errata sheet or a known fault for the part? 
 | UW1 | C2798300 | AP6212 | AP6212 / AP6212_12x12 | PASS 47/47 (J681 L681) | AMPAK AP6212 spec REV 2.3 s8.1-8.2 p11-12, layout s9.2 p14 | Pins 21/23 buck nets only verifiable as "internal buck generation pin". | PASS. "TOP VIEW" pin 1 top-left, CCW 1-11 left, 12-22 bottom, 23-33 right, 34-44 top; fp pin 1 (-5.69,-4.5) top-left, CCW. |
 | TYPEC1, TYPEC2 | C165948 | TYPE-C-31-M-12 | USB-C / HRO_TYPE-C-31-M-12 | PASS (J174025 L150485) | HRO drawing sheet 1/1 REV A 2020.12.08 (image-only, read visually) | Positioning hole 1.68 vs 1.64 (within tolerance). Overhang and placement not checked (stale board). | PASS. Recommended PCB layout is "COMPONENT SIDE" view. Left to right: A1/B12, A4/B9, B8, A5, B7, A6, A7, B6, A8, B5, B4/A9, B1/A12 = fp x -3.2, -2.4, -1.75, -1.25, -0.75, -0.25, +0.25, +0.75, +1.25, +1.75, +2.4, +3.2, each pad name matches. Mouth toward the PCB edge (+y in fp). |
 | HDMI1 | C2682170 | A71-05H4-111N1 | HDMI / HDMI-SMD_A71 | pin functions PASS against HDMI 1.3a Table 4-3 p13 (19/19); pad-1 end from XKB drawing only; lands PASS (J7617 L7228) | XKB drawing REV A0 (lands, pad 1 end); HDMI Specification 1.3a Table 4-3 p13 (contact functions) | All 19 contacts agree with the 6l netlist (see Open points). Pad 1 at +x resolved by view reasoning (moderate confidence). Pad width 0.20 vs 0.23. | Lands PASS (moderate): the PCB layout view shares columns with the top view above it, where PIN 1 is at the right and PIN 19 at the left; fp pad 1 at +x. Pin functions: PASS by the spec table, independent of the drawing. |
-| TF1 | C114218 | DM3AT-SF-PEJM5 | microSD / SD-SMD_DM3AT | PASS (J1119 L661) | Hirose DM3 catalogue May 1 2017 p3 | Switch pad A/B assigned to fp pads by position only. Offsets to slot centreline not re-derived. | PASS. Recommended mounting pattern is a TOP VIEW with #1 rightmost; fp pad 1 at the right end. |
+| TF1 | C49260564 | DM3AT-SF-PEJM5(21) | microSD / SD-SMD_DM3AT | PASS against the sister part | Hirose DM3 catalogue May 1 2017 p3, for DM3AT-SF-PEJM5 | Switch pad A/B assigned to fp pads by position only. Offsets to slot centreline not re-derived. | PASS. Recommended mounting pattern is a TOP VIEW with #1 rightmost; fp pad 1 at the right end. **Land and outline from C114218's drawing, sister part, photos agree by eye.** No drawing names the (21), [see below](#tf1-what-the-land-of-the-21-rests-on). |
 | J1 | C5362158 | 05A20L24P | FPC 24P 0.5 | pin-1 end and contact side NOT VERIFIED; nets read from the 6l netlist (pins 1, 12, 23 on ACC_5V behind U9, pin 9 +3V3, pin 16 PC1 after the pin swap); lands PASS (J3387 L3380) | HanElectricity drawing A 2015/5/3 | The drawing has no pin-1 mark or contact side, so pin-1 end and mirroring cannot be verified. | NOT VERIFIED: no pin-1 mark and no statement of contact side; fp pad 1 at x -5.75 (left) is unconfirmed. |
 | DP40 | C50980 | 2x20 header | 2.54 mm 2x20 | pins NOT VERIFIED; lands PASS (J1091 L830) | BOOMELE drawing | No pin numbering on the drawing, only the usual odd/even convention. Drawing hole 1.0 vs fp drill 1.1. | NOT VERIFIED from the datasheet (no numbering). Secondary: Pi layout (pin 1 square pad, odd pins inner row, even pins board-edge row). Board placement (read again on d68_1_e71): rot 180 deg, pin 1 at the SD end, odd row inner, consistent with a Pi Zero turned 180 deg. |
 | SW1, SW2 | C231329 | B3U-1000P | SW_Push / SW_SPST_B3U-1000P | PASS | Omron B3U catalogue A-241 p2 | Pads 0.9x1.7 at +-1.7 vs example 0.8x1.7 (outer 4.2, inner 2.6): 0.05 mm. Two-terminal, 1/2 interchangeable. | N/A: two-terminal, interchangeable. |
@@ -190,7 +190,7 @@ Quantity: 5 boards plus a spare allowance chosen by this audit: +20 for 0201/040
 | C50311081 | AANI-CH-0070-T | ANT1 | 1 | 7 | 43 | not read | extended | WATCH (30 Dec; 40 can be ordered) |
 | C541189 | CC0201CRNPO9BN5R1 | R10 | 1 | 25 | 12359 | not read | extended | ok (30 Dec) |
 | C1329438 | LQP03HQ2N2B02D | CW29 | 1 | 25 | 46362 | not read | extended | ok (30 Dec) |
-| C114218 | DM3AT-SF-PEJM5 | TF1 | 1 | 7 | 444 | 0 | extended | WATCH |
+| C49260564 | DM3AT-SF-PEJM5(21) | TF1 | 1 | 7 | 2427 (30 Dec) | not read | extended | ok, but End of Life at Hirose |
 | C295794 | RC0201FR-0733RL | R33, RS4 | 2 | 30 | 374480 | 321100 | extended | ok |
 | C100162 | CR0201JH0220G | RW20 | 1 | 25 | 807 | 800 | extended | ok |
 | C5365289 | H616 | U1 | 1 | 7 | 272 | 272 | extended | ok |
@@ -278,8 +278,34 @@ Quantity: 5 boards plus a spare allowance chosen by this audit: +20 for 0201/040
 - **Q4, Q5 2SK3018T106 C113315** (J54791, L42210): no stock risk. Equivalent with the same positions (D top, G bottom-left, S bottom-right per its Top View) is Diodes BSS138W-7-F C24553 (J319, VGS(th) 0.5 to 1.5 V); higher stock LRC LBSS138WT1G C383201 (J14619, numbering 1 G, 2 S, 3 D, position not dimensioned in its sheet). Both would work with the present symbol (S=1, G=2) only if the vendor numbering is mapped to the same positions: confirmed for BSS138W by the top-view drawing, not for LBSS138WT1G.
 - **UW1, outer end of lands 1 to 11 (for checklist 02.03). A cut of 0.05 mm was planned and is refused (30 Dec, no support): the lands stay as AMPAK draws them.** AMPAK's layout (v2.3 9.2, p. 14) has the lands from 5.125 to 6.25 mm with the body edge at 6.0: a toe of 0.25 mm. IPC-7351 (February 2005), table 3-13, flat no-lead, has toes of 0.20 (least), 0.30 (median) and 0.40 mm (most). So AMPAK's own is between least and median, 0.20 mm is just the least, and 0.17 to 0.19 mm are under it. Table 3-8, terminations on the bottom only, starts at 0.15 mm. Table 3-9, castellated terminations, wants at least 0.45 mm outside the body; there AMPAK's own 0.25 mm would be too short already. AMPAK does not say which kind its terminals are (its outline on p. 13 widens at the edge, which may be castellation), so the family has to be settled for 02.03, best on the part itself. `rea/critical.json` holds the lands to AMPAK's drawing.
 - **UW1 AP6212 C2798300** (J691, L691, need 7): no stock risk now. Only AP6212A (AMPAK) C5289091 is a candidate and has 0 stock; its pin-compatibility was not verified, so it is not a checked equivalent.
-- **TF1 Hirose DM3AT-SF-PEJM5 C114218** (J444, L0, need 7): enough for one order. Same-family listings DM3AT-SF-PEJM5(40) C597971 (J128) and a variant C49260564 (J2463, package field "-"): the variant suffix meaning was not checked, so they are not verified equivalents.
+- **TF1 Hirose DM3AT-SF-PEJM5(21) C49260564** (J2297, 2293 orderable, 30 Dec 16:24, need 7): the chosen part, because DM3AT-SF-PEJM5 C114218 and DM3AT-SF-PEJM5(40) C597971 were both at 0 in the morning of 30 Dec, C114218 again at 16:24. Symbol, land and pins are those of C114218: **land and outline from C114218's drawing, sister part, photos agree by eye** ([what it rests on](#tf1-what-the-land-of-the-21-rests-on)). Hirose lists (21) as End of Life. Its plating may differ (tin-copper, from an informal source); JLCPCB's photo shows gold-coloured tails. **Rotation not proven:** neither JLCPCB's library nor EasyEDA has a footprint of this code, and the assembly preview shows no body. 90 on top is taken from C114218, because Hirose's tape drawing covers all suffixes. So write pin 1 and the card mouth into the order remarks. JLCPCB's BOM check of 30 Dec takes the code for 5 boards. The pads in `rea/tau-zero-rpi-clone.jlc-pads.json` are those of C114218.
 - **U1 H616 C5365289** (J272, L272, need 7): single source, adequate for one order.
+
+### TF1: what the land of the (21) rests on
+
+No public drawing, data sheet or catalogue page that names DM3AT-SF-PEJM5(21) was found on 30 Dec 2026. LCSC and JLCPCB have no data sheet for C49260564, Hirose's site refused its page, and the DM3 catalogue names only DM3AT-SF-PEJM5. So the land and the outline are **inferred**, like the angle:
+
+| Source | Covers | What it shows |
+|---|---|---|
+| Hirose EDC-325165-00-00 rev 1, sheet 1, and DM3 catalogue 2017 p3 | DM3AT-SF-PEJM5, C114218 | land and outline with dimensions. Our 14 pads are 0.00 mm off **this** land |
+| Hirose ETAD-F0345 rev 4, p6 | "DM3AT-SF-PEJ* (**)", so every suffix | the same 14 pads and the outline, pads without dimensions. Read off at scale they lie within 0.03 mm (one pixel) of ours |
+| Hirose EDC-325165-40-00 rev 0, sheets 1 and 2 | DM3AT-SF-PEJM5(40), C597971 | the same land, outline and tape direction. The reel holds 400 instead of 1500. So this suffix does not change the part's shape |
+| JLCPCB's photos of C49260564 | the (21) itself | the same tails, legs, switch and ejector by eye, not measured |
+
+What (21) stands for is not published there.
+
+### TF1: refused alternative TF-111 (30 Dec 2026)
+
+XUNPU TF-111 (C266618, 758 in stock) was checked because JLCPCB's preview shows its body, correctly seated at 90. **Refused: the height of its contact springs over our copper is not known, and it is too close to two parts.** Checked on layout h14 against XUNPU's drawing rev A. TF-013 (C444917, 174 in stock) has the same body width, 14.00 mm, and was not checked further.
+
+| Check | Result | |
+|---|---|---|
+| Contact springs over the board | the drawing gives no height and marks no keep-out. An HHPD track, the GND pour and a GND via lie under the tips of springs 1 to 3, with only solder mask between | **not proven** |
+| Gap to other parts, at least 0.30 mm | body 14.00 mm wide, Hirose 13.85: Q5 0.24 mm, CP26 0.26 mm (Hirose 0.31 and 0.33) | **FAIL** |
+| Lands | ours fit without a change. With all tolerances added a shell leg can reach up to 0.08 mm past its land, none can miss it | PASS |
+| Card position | 0.55 to 0.59 mm further along the board edge than with Hirose. Path free | PASS |
+| Pin order, card switch, height, push-push, reflow 260 C | as Hirose, the switch closes to GND with a card | PASS |
+| Wear | gold on the contacts 0.025 um, Hirose 0.1 um. 5000 insertions, Hirose 10,000 | weaker |
 
 ## Project BOM check
 
@@ -353,7 +379,7 @@ Public LCSC-hosted URLs, as returned by the LCSC product API on 2026-12-28. Revi
 | C106225 | RC0201FR-0710KL | YAGEO | https://datasheet.lcsc.com/datasheet/pdf/b426be3ce22c6de3e0c3a2248e49159e.pdf |
 | C295794 | RC0201FR-0733RL | YAGEO | https://datasheet.lcsc.com/datasheet/pdf/b426be3ce22c6de3e0c3a2248e49159e.pdf |
 | C113315 | 2SK3018T106 | ROHM Semicon | https://datasheet.lcsc.com/datasheet/pdf/de32e43db7984a3d9a4276d0f8070a83.pdf |
-| C114218 | DM3AT-SF-PEJM5 | HRS(Hirose) | https://datasheet.lcsc.com/datasheet/pdf/ed7c38214cbd45158a701879217600e9.pdf |
+| C49260564 | DM3AT-SF-PEJM5(21) (sheet of C114218) | HRS(Hirose) | https://datasheet.lcsc.com/datasheet/pdf/ed7c38214cbd45158a701879217600e9.pdf |
 | C130719 | NCD0402R1 | Foshan NationStar Optoelectronics | https://datasheet.lcsc.com/datasheet/pdf/173b863487fbc96058d97a8db0e2fbb3.pdf |
 | C130723 | NCD0402G1 | Foshan NationStar Optoelectronics | https://datasheet.lcsc.com/datasheet/pdf/3ef27e1d06d585dc1d40cc88a660fdcb.pdf |
 | C136078 | X3S026000BG1S-HU | HELE(Harmony Elec) | https://datasheet.lcsc.com/datasheet/pdf/045f59c711764d5788645b4a51d319c1.pdf |

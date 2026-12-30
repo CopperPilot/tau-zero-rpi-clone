@@ -54,22 +54,26 @@ JLCPCB adds rails for the assembly, by V-cut for a board of regular shape ([sour
 
    > Route all four board edges, no V-cut: copper is 0.3 mm from edge. USB-C, HDMI and FPC J1 overhang 1.4 mm: slot rails there. Use mouse-bite tabs away from connectors and antenna. Keep mask 1:1.
 
-   And this into the remark for the **assembly**, if the order page has such a field. We have not seen it yet: the assembly options appear only after the Gerber upload. Without it, send the text with the question below.
+   And this into the remark for the **assembly**, at most 500 characters. The assembly options appear only after the Gerber upload: open **Advanced Options** under PCB Assembly, set **Other requirements: Yes**, write the text into the window and save it there. JLCPCB says "Quote after review", so it can add to the price later.
 
-   > DP40 (40-pin header): fit after reflow, by hand. Seat it flat and hold it towards the nearest board edge, away from module UW1.
+   > DP40 (40-pin header): fit after reflow, by hand. Seat it flat and hold it towards the nearest board edge, away from module UW1. TF1 (microSD): pin 1 at the silkscreen dot, card opening towards the board edge.
 
    Both are requests. **Do not order before JLCPCB has confirmed that it holds the header away from the module while soldering.** It has not been asked yet; the text to send is in the [checklist](docs/rescope/CHECKLIST.md), R9.01. The drawn gap between the two bodies is 0.14 mm; the remark names no figure on purpose.
 
 2. Keep **Delivery Format** on "Single PCB". "Panel by JLCPCB" offers V-cut as its only panel type.
-3. Set these three by hand. The page does not start with them for six layers:
+3. Set these four by hand. The page does not start with them for six layers:
    - **PCB Thickness: 1.0 mm.** Set it first: the 1.0 mm stackups are listed only after that.
    - **Specify Stackup: Yes**, then **Layer Stackup: JLC06101H-1080B**. The page starts with "No requirement".
    - **Surface Finish: ENIG.** The page starts with OSP. U4, U5 and U9 have ball lands of 0.20 mm, and JLCPCB says "0.2mm-0.25mm BGA pad diameter requires ENIG" ([capabilities](https://jlcpcb.com/capabilities/pcb-capabilities)).
+   - **Specify Layer Sequence: Yes.** The lists start empty. Choose the files, all named `tau-zero-rpi-clone-…`: L1 `F_Cu.gtl`, L2 `In1_Cu.g1`, L3 `In2_Cu.g2`, L4 `In3_Cu.g3`, L5 `In4_Cu.g4`, L6 `B_Cu.gbl`.
 4. Choose **Confirm Production file: Yes**. The remarks are only requests. Before you release the production, look at the rails on all four edges: USB and HDMI, J1, TF1, header. **Refuse the file if you see:**
    - a V-cut line on any of the four edges
    - a rail that is not open in front of the USB-C sockets, HDMI or J1, which all stand over the edge
    - a tab at a connector
    - openings in the solder mask at U1 or UD1 that are larger than the lands. JLCPCB asks for 0.09 mm from an opening to the next track, and the nearest copper is at 0.10 mm. It publishes no promise to leave 1:1 openings alone
+5. Choose **Confirm Parts Placement: Yes**. After the order, JLCPCB's engineers check the placement and send a message when their picture is ready, under Order History, DFM Analysis. **Look at it yourself and answer within 72 hours. Without an answer JLCPCB confirms the order automatically and builds it.** The 72 hours were read in the help text on the quote page on 30 Dec; no picture was saved. Its help text names a choice "Do not confirm automatically"; we did not see it on the quote page. If it appears, take it. **Do not confirm if you see:**
+   - TF1, the microSD socket, in any other position than this: contacts towards the inside of the board, pin 1 at the silkscreen dot, card opening towards the nearest short board edge. The preview before the order shows no body for its part number C49260564, so this picture is the first proof of its angle ([why](docs/fab/jlc-orientation.md#tf1-with-c49260564-inferred-not-shown-by-jlcpcb))
+   - the stripe of CP26 not over pad 1 (+5V)
 
 **Why:** the copper comes to 0.30 mm from all four edges. JLCPCB asks for 0.2 mm at a routed edge, which is met, and for 0.4 mm at a V-cut, which is not ([capabilities](https://jlcpcb.com/capabilities/pcb-capabilities)). Distances: [3D check](docs/fab/mechanical.md).
 

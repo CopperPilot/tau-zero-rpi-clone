@@ -69,10 +69,10 @@ MAKERS = {
         holes=[("1", 4.325, -.5, .6, 1.7), ("4", -4.325, -.5, .6, 1.7), ("2", 4.325, 3.68, .6, 1.4), ("3", -4.325, 3.68, .6, 1.4), ("", -2.89, 0, .6, .6), ("", 2.89, 0, .6, .6)],
         body_ours=(-4.47, -2.28, 4.47, 5.07), first="A1B12", limit=.10, tol="+/-0.05 on the layout", note="Shell lands larger than asked, slots 0.05 wider"),
     "SD-SMD_DM3AT-SF-PEJM5": dict(
-        kind="maker", src="Hirose EDC-325165-00-00",
+        kind="maker", src="Hirose EDC-325165-00-00, drawing of C114218",
         pads=row(range(1, 9), 0, -.6, -1.1, 0, .7, 1.2) + [("9", -8.65, -.6, .7, 1.2), ("14", 1.55, -.6, 1, 1.2), ("10", -9.6, 3.7, 1, 1.2), ("11", -9.6, 9.9, 1, .8), ("12", -9.6, 14.05, 1, 2.8), ("13", 3.9, 14.5, 1.3, 1.9)],
         keep=[(-10, -.15, -9.25, 7.9), (-8.9, 5.7, -8.2, 13.3), (-8.2, 4.4, .5, 6), (.15, 14.1, 2.7, 15.45)], body_ours=(-6.85, -8.15, 7, 9), tol="+/-0.05 on the layout",
-        note="Hatched: no conductive traces (Hirose). The board's copper there is listed in the index"),
+        note="Hatched: no conductive traces (Hirose). The board's copper there is listed in the index. The part fitted is C49260564, the (21): no drawing of it was found, the land is the sister part's"),
     "FPC-SMD_24P-P0.50_05A20L24P": dict(
         kind="maker", src="HanElectricity 05A20LXX rev A", pads=row(range(1, 25), -5.75, 0, .5, 0, .3, 1.25) + [("25", 7.44, 2.325, 2, 3), ("26", -7.44, 2.325, 2, 3)],
         body_ours=(-8.205, -1.785, 8.205, 4.715), tol="+/-0.03 pad width, +/-0.05 pitch", note="The maker does not number the contacts, so pin 1 is our choice"),

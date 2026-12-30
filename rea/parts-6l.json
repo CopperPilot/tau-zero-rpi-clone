@@ -1411,10 +1411,10 @@
       }
     },
     "TF1": {
-      "source": "Hirose EDC-325165-00-00 rev 1, 02 Sep 2024, sheet 1, note 3 and recommended mounting side artwork. https://s3.amazonaws.com/snapeda/datasheet/DM3AT-SF-PEJM5_Hirose.pdf#page=1",
+      "source": "Hirose EDC-325165-00-00 rev 1, 02 Sep 2024, sheet 1, note 3 and recommended mounting side artwork. https://s3.amazonaws.com/snapeda/datasheet/DM3AT-SF-PEJM5_Hirose.pdf#page=1 Land and outline from the drawing of the sister part DM3AT-SF-PEJM5, C114218. No drawing of the (21) was found; photos agree by eye.",
       "sha256": "90ae91dd43965a160e7710be663d18c77dda09768d594a0db07ae18ce6d21cab",
-      "lcsc": "C114218",
-      "mpn": "DM3AT-SF-PEJM5",
+      "lcsc": "C49260564",
+      "mpn": "DM3AT-SF-PEJM5(21)",
       "pins": {
         "1": {
           "name": "DAT2",
@@ -4255,11 +4255,11 @@
       "bottom_refs": "any"
     },
     "Hirose DM3AT-SF-PEJM5": {
-      "source": "Hirose EDC-325165-00-00 rev 1, 02 Sep 2024, sheet 1, note 3 and recommended mounting side artwork. https://s3.amazonaws.com/snapeda/datasheet/DM3AT-SF-PEJM5_Hirose.pdf#page=1 The project uses rectangular shell pads. Pin 13 uses the primary rectangle without the small adjoining chamfered toe. This is a review choice.",
+      "source": "Hirose EDC-325165-00-00 rev 1, 02 Sep 2024, sheet 1, note 3 and recommended mounting side artwork. https://s3.amazonaws.com/snapeda/datasheet/DM3AT-SF-PEJM5_Hirose.pdf#page=1 Land and outline from the drawing of the sister part DM3AT-SF-PEJM5, C114218. No drawing of the (21) was found; photos agree by eye. The project uses rectangular shell pads. Pin 13 uses the primary rectangle without the small adjoining chamfered toe. This is a review choice.",
       "sha256": "90ae91dd43965a160e7710be663d18c77dda09768d594a0db07ae18ce6d21cab",
       "basis": "engineering choice",
       "parts": {
-        "TF1": "C114218"
+        "TF1": "C49260564"
       },
       "placement_keepout": "MATING",
       "lands": {
@@ -4909,8 +4909,8 @@
   },
   "package_keepouts": {
     "TF1": {
-      "lcsc": "C114218",
-      "source": "Hirose EDC-325165-00-00 rev 1, 02 Sep 2024, sheet 1, note 3 and recommended mounting side artwork. https://s3.amazonaws.com/snapeda/datasheet/DM3AT-SF-PEJM5_Hirose.pdf#page=1",
+      "lcsc": "C49260564",
+      "source": "Hirose EDC-325165-00-00 rev 1, 02 Sep 2024, sheet 1, note 3 and recommended mounting side artwork. https://s3.amazonaws.com/snapeda/datasheet/DM3AT-SF-PEJM5_Hirose.pdf#page=1 Land and outline from the drawing of the sister part DM3AT-SF-PEJM5, C114218. No drawing of the (21) was found; photos agree by eye.",
       "sha256": "90ae91dd43965a160e7710be663d18c77dda09768d594a0db07ae18ce6d21cab",
       "basis": "dimensions",
       "margin_mm": 0.1,
