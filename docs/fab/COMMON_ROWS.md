@@ -78,7 +78,7 @@ None of these lines is in force. To accept one, move it into the first table of 
 
 | Row | Draft | Limit | Old | New | Source supporting the new value | Ours, h12b | Reference, same parameter | Inside the new value, inside the reference? | Risk at bring-up |
 |---|---|---|---|---|---|---|---|---|---|
-| 27 | B1a | Smallest gap of data lines and reset, track widths (`h616.single_gap_widths`) | 2 | `1.025` | Guide s2.4 asks 2 W. Reference, 1.0256 rounded down | **0.941**, DQ13 beside +3V3 on F.Cu, 0.106 mm. Then 1.026. Under 2 W on 82 of 252 mm | 1.026, on 90 of 260 mm | **No, no.** The +3V3 track has to move | Crosstalk. Write and read are trained |
+| 27 | B1a | Smallest gap of data lines and reset, track widths (`h616.single_gap_widths`) | 2 | `1.025` | Guide s2.4 asks 2 W, neither board has them. Reference, 1.0256 rounded down | **1.0256**, DQ11, DQ13 and DQ15, on `edce0245` (31 Dec), not on `h12b` | 1.0256, on 90 of 260 mm | Yes, yes, **with no margin: both have the same figure.** Accepted by the coordinator on 31 Dec. It holds only if the release board is no worse than 1.0256 | Crosstalk. Write and read are trained. No public memory test of the reference board is known; ours, cold and warm on two boards, stays required |
 | 28 | B1b | The same for the commands (`h616.command_gap_widths`) | 2 | `1.016` | as 27 | 1.031 (A11, A14, A12). Under 2 W on 94 of 392 mm | 1.016 (A9, A13), on 248 of 509 mm | Yes, yes | Crosstalk, and commands are not trained |
 | 29 | B2 | The same for the pairs (`h616.pair_gap_widths`) | 4 | `2.0` | Guide s2.4 asks 4 W. Reference | **1.59**, DQS0_P beside STATUS_LED on In2. Then 2.028 | 1.202 (CK_P). **DQS0_P 2.151, DQS1_N 1.827** | **No.** Over the least of the reference, but not on DQS0_P. The LED track has to move | The strobe picks up an edge of the LED line |
 | 30 | B3 | Farthest signal via from a GND via, mm (`ddr.return_via_mm`) | 0.635 | `2.32` | The old value is from the guide of another SoC (RK3588). Reference | 2.272, 52 vias over 0.635 | 2.632, 53 vias | Yes, yes. **But our board is 1.0 mm thick, the reference 0.6: our vias have about twice the inductance**, so the same distance is worse on ours. That is why the value is 2.32 and not 2.63 | Noise when many lines switch. The timing table shows the effect between its two bounds |
@@ -218,14 +218,15 @@ HDMI connector", without a figure. The clamp ED8 of HDMI_5V stands 7.9 mm away. 
 **On g1 the track from HDMI1.14 to ED7.4 is 26.4 mm: over the 22 mm, a fault of the layout.** It showed only after the length of D17.1 was gone, which failed first.
 So for the discharge at CEC the 22 mm prove nothing. The reviewer should judge whether ED7 may stay there.
 
-**2. DRAFT B15, not applied, row in [WAIVERS.md](../WAIVERS.md)**
+**2. DRAFT B15, accepted by the coordinator on 31 Dec, not in force before the release board's figure is in, row in [WAIVERS.md](../WAIVERS.md)**
 
 | | Row | Now | Draft | Why | D | Reference |
 |---|---|---|---|---|---|---|
-| DRAFT B15 | USB port 3 (J1), longest piece of a line without ground under it, mm (`tools/test_usb_6l.py`) | 0.1 | `0.35` | The 0.1 is from the old layout (commit d397e37), no source. USB 2.0 7.1.6.2 asks for 70 to 110 ohm, measured with a 400 ps edge: 0.35 mm shifts it by under 2 ohm, see below | DP 0.337, DM 0.334 | D+ **0.488**, D- **0.767** |
+| DRAFT B15 | USB port 3 (J1), longest piece of a line without ground under it, mm (`usb.USB3.longest_gap_mm`, read by `tools/test_usb_6l.py`) | 0.1 | `0.35` | The 0.1 is from the old layout (commit d397e37), no source. USB 2.0 7.1.6.2 asks for 70 to 110 ohm, measured with a 400 ps edge: 0.35 mm shifts it by under 2 ohm, see below | DP 0.337, DM 0.334 | D+ **0.488**, D- **0.767** |
 
 - **Why 0.35 mm is enough:** 0.35 mm are about 2.4 ps. If the pair had twice its 90 ohm there, a 400 ps edge would come back with 0.75 x 2 x 2.4 / 400 = 0.9 %. On the screen that is 1.6 ohm,
   against the 20 ohm of room to 70 and to 110 ohm (USB 2.0 7.1.6.2). Calculated, not measured.
+- **What the row does not say:** that the pair has 90 ohm. That is the owner's question Q3, and only the first board proves it.
 - **Not the reason, only for comparison:** `H616_devboard.kicad_pcb` (Kononenko), its USB pair with the same tool, F over In1 and B over In2. Its second pair, wired as UART, has 2.3 mm and does not count.
   We know that the board starts. **We have no proof that its USB port runs at high speed.** The guide gives no figure either.
 - **On D** both lines run on In2 at (133.0 to 133.2, 101.6 to 102.1) over a slot of about 0.32 mm in In3. In it lies the sense track of VDD_CPU to U2.1, 0.12 mm wide.
