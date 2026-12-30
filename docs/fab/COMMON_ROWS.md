@@ -747,7 +747,9 @@ The names a row in WAIVERS.md needs, and what else has to be true on the board. 
 - The 0.1 A and 0.2 A of the SoC are its whole maximum, not a published step.
 - |Z| at ball E18 alone on `h13`: 95 mOhm at 1 MHz, 37 at 10, 542 at 50. Only M18 is better at 50 MHz among the five balls of VCC_IO.
 
-## HDMI clock at its own vias: DRAFT B34, 30 Dec 2026, not applied and not supported by the reviewer
+## HDMI clock at its own vias: DRAFT B34, 30 Dec 2026, no source, not in force
+
+**Decided by the coordinator, 30 Dec: not accepted, no exception to the rule that a row needs a source.** The check stays red. It goes to the owner beside question 5b and C54, unless the layout of a working board is found that supports it, or the clock gets a path with fewer vias.
 
 | # | Limit | Old | New | Source supporting the new value | Ours, `h15b` (MD5 88a2452e) | Risk at bring-up |
 |---|---|---|---|---|---|---|
