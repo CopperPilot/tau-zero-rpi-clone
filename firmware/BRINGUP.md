@@ -168,19 +168,20 @@ last column says.
 
 | Trial | Build | Setting | When |
 |---|---|---|---|
-| 1 | `./build.sh` (`DRAM=480-cl8`, the recorded image) | 480 MHz, CL8/CWL6, patch 0002 | First board, first start. This is the setting the board is designed for |
-| 2 | `CONFIG_DRAM_CLK=504` in `u-boot/configs/tau-zero_defconfig`, then `./build.sh` | 504 MHz, CL8/CWL6, patch 0002 | To find a fault: if trial 1 does not start or has errors. It is inside the DRAM data sheet and uses the PHY setting of the other H616 boards, see "Not known" below |
-| 3 | `DRAM=648-cl9 ./build.sh` | 648 MHz, CL9/CWL7 (`TPR2=0x100`, a boot0 setting) | (a) To see the margin: only after trial 1 has **passed the memory test below**. (b) To find a fault: if trials 1 and 2 do not start |
-| 4 | `DRAM=648-cl13 SKIP_PIN_CHECK=1 ./build.sh` | 648 MHz, CL13/CWL9 (the U-Boot default, image of 28 December) | Only if 1 to 3 all fail to start, to find the fault. **The DRAM data sheet does not allow this pair at 648 MHz**, so both checks refuse the image. Never ship it |
+| 1 | `./build.sh` (`DRAM=480-cl8`, the recorded image) | 480 MHz, CL8/CWL6, patch 0002, command drive `CA_DRI` 0x0e0e | First board, first start. This is the setting the board is designed for |
+| 2 | `DRAM=480-ca1c12 ./build.sh` | As trial 1, but command drive `CA_DRI` 0x1c12, stronger (image before 30 December) | If trial 1 does not train (SPL prints "This DRAM setup is currently not supported", resets or hangs) or has errors. Only this one value changes |
+| 3 | `DRAM=504-cl8 ./build.sh` | 504 MHz, CL8/CWL6, patch 0002 | To find a fault: if trials 1 and 2 do not start or have errors. It is inside the DRAM data sheet and uses the PHY setting of the other H616 boards, see "Not known" below |
+| 4 | `DRAM=648-cl9 ./build.sh` | 648 MHz, CL9/CWL7 (`TPR2=0x100`, a boot0 setting) | (a) To see the margin: only after trial 1 has **passed the memory test below**. (b) To find a fault: if trials 1 to 3 do not start |
+| 5 | `DRAM=648-cl13 SKIP_PIN_CHECK=1 ./build.sh` | 648 MHz, CL13/CWL9 (the U-Boot default, image of 28 December) | Only if 1 to 4 all fail to start, to find the fault. **The DRAM data sheet does not allow this pair at 648 MHz**, so both checks refuse the image. Never ship it |
 
 - Why 480 MHz: designed for 480 MHz; calculated, assuming slow output edges of the H616, which are unpublished.
-- CL9/CWL7 is allowed only above 533 and up to 667 MHz (Samsung K4B4G1646E Rev 1.1 p47), so 600, 624 and 648 MHz are the clocks for trial 3. At 648 MHz tAA is 13.89 ns: under 13.91 ns, so it uses the
+- CL9/CWL7 is allowed only above 533 and up to 667 MHz (Samsung K4B4G1646E Rev 1.1 p47), so 600, 624 and 648 MHz are the clocks for trial 4. At 648 MHz tAA is 13.89 ns: under 13.91 ns, so it uses the
   down binning to 13.125 ns, which the sheet names for DDR3L-1333 (p4 note 3). With 600 MHz (15.0 ns) it does not.
 - Not known at 480 MHz: at 500 MHz and below the driver sets the H616 PHY differently (0x4800144 bit 7 on, 0x480014c = 0x20). No H616 board in U-Boot runs that slowly. 504 MHz is the
-  lowest step without it. If trial 1 fails and trial 2 passes, this is the first suspect. 504 MHz costs about 50 ps of each bit, 25 ps on either side.
+  lowest step without it. If trials 1 and 2 fail and trial 3 passes, this is the first suspect. 504 MHz costs about 50 ps of each bit, 25 ps on either side.
 - **Memory test that decides:** `mtest` of step 1, then `memtester 400M 20` under all loads with **0 errors**, twice: once **cold** (board off for 1 h at room temperature, started within 1 min) and once **warm** (after
   30 min under all loads; write down `/sys/class/thermal/thermal_zone*/temp` and the case of UD1, which must stay under 95 C). Room at 20 to 30 C. On at least two boards. Our choice, no document gives a length.
-- **Only after that pass may the clock go up**: 600 MHz (`DRAM=648-cl9` with `CONFIG_DRAM_CLK=600`), the same test, then 648 MHz, the same test. One failed bit ends it: back to the last clock that passed. A pass at room temperature says nothing
+- **Only after that pass may the clock go up**: 600 MHz (`DRAM=648-cl9` with `CONFIG_DRAM_CLK=600`), the same test, then 648 MHz, the same test. One failed bit ends it (any value over 0): back to the last clock that passed. A pass at room temperature says nothing
   about 40 C air: the released setting stays 480 MHz until the owner decides.
 - Each start prints `DRAM: 512 MiB`; `tests/check_built_limits.py` shows clock, CL and CWL of an image. `md.l 0x47fb0dc 2` and `md.l 0x4800014 1` in U-Boot show them on the board: 19400004 00080000 and 00000008.
 
@@ -192,7 +193,7 @@ last column says.
 2. Stress from FEL, no OS needed (DRAM is initialised by the SPL only): 
    `sunxi-fel spl out/u-boot-sunxi-with-spl.bin`, then loop: `head -c 67108864 /dev/urandom > p; sunxi-fel write 0x40000000 p;
    sunxi-fel read 0x40000000 67108864 q; cmp p q` for offsets 0x40000000 + n x 64 MiB up to 0x5fffffff.
-3. In Linux: `memtester 400M 5`, plus a CPU+USB load while watching the +1V35 rail with the scope.
+3. In Linux, a short look first: `memtester 400M 5`, plus a CPU+USB load while watching the +1V35 rail with the scope. It does not replace the test above that decides.
 4. Training. `CONFIG_DRAM_SUNXI_TPR10=0xf83438` makes SPL run all four steps at every boot. Bits, from
    `arch/arm/include/asm/arch-sunxi/dram_sun50i_h616.h`:
 
@@ -211,9 +212,15 @@ last column says.
    combination, SPL prints `DRAM:This DRAM setup is currently not supported.` and resets or hangs. Address and command delays are not trained by any setting.
    Tuning knobs, in this order (source `arch/arm/mach-sunxi/dram_sun50i_h616.c`):
    - `CONFIG_DRAM_CLK` between 408 and 528 (multiples of 24 MHz) with CL8/CWL6 separates timing from signal integrity. Under 401 and over 533 MHz the option is not available: other latencies are needed there.
-   - ODT and drive: `DX_ODT` 0x03030303, `DX_DRI` 0x0e0e0e0e and `CA_DRI` 0x1c12 are still the Chameleon's. The alternative is the
-     Orange Pi Zero 2 / Kononenko set, `DX_ODT` 0x08080808 and `CA_DRI` 0x0e0e. Our DDR copper is copied from the Kononenko
-     board, so try that set early if training fails or memtester reports errors.
+   - Command drive `CA_DRI`: **0x0e0e since 30 December**, 0x1c12 before (trial 2). In U-Boot v2026.10 the H616 and H618 boards with DDR3 have:
+     0x0e0e `orangepi_zero2` (H616, 720 MHz), also what the Kononenko board runs, from whose DDR copper ours started; 0x1c12 `x96_mate` (H616, 720 MHz) and `yuzukihd-chameleon`
+     (H618, 648 MHz); 0x1f12 `transpeed-8k618-t` (H618, 648 MHz) and `x96q` (H313, 600 MHz). So both are in use.
+     `mctl_phy_configure_odt()` writes the low byte to PHY 0x340 and 0x344 and the high byte to 0x348 and 0x34c. Allwinner publishes neither the ohms nor which lines each byte drives.
+     A higher code is assumed to be a stronger driver: 0x0e about 34 Ohm, 0x12 about 27 and 0x1c about 17 if each step is 480 Ohm, 34, 48 and 24 with the table of a Rockchip PHY. If one byte drives commands and the other the clock, as in the similar
+     Rockchip PHY (`sdram_rv1126.c`), 0x1c12 drives only one group that hard. In our calculation 17 Ohm with edges of 114 ps leaves no eye on the commands, 31 Ohm does
+     ([TABLES.md](../docs/fab/electrical/TABLES.md) section 9). Commands are not trained, so the weaker setting comes first.
+   - ODT and data drive: `DX_ODT` 0x03030303 and `DX_DRI` 0x0e0e0e0e are the Chameleon's. `DX_DRI` is the same on the Orange Pi Zero 2 and the Kononenko board, `DX_ODT` there is
+     0x08080808, a lower resistance. Next to try after the table above if reads fail.
    - `TPR6` 0x33808080 (same value in both references).
    - Rail: 1360 mV or 1500 mV (DCDC3).
 5. Settings in this build: DDR3 mode (`SUNXI_DRAM_H616_DDR3_1333`), 480 MHz = DDR3-960 with CL8/CWL6 (`SUNXI_DRAM_H616_DDR3_CL8`, our patch), PHY address map 0 (H616/H618), single rank, x16, A15 not connected on the DRAM (M7 is NC on the

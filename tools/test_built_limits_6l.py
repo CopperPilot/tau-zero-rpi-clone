@@ -90,11 +90,11 @@ def dram(values, clk, inner=()):
         for a, v in todo:
             body += move(9, a, 1) + move(10, v) + [0xb900012a]                    # str w10, [x9]
     body.append(0xd65f03c0)
-    return struct.pack(f"<{len(body) + 1}I5I", 0x94000001, *body, clk, 3, 0x03030303, 0x0e0e0e0e, 0x1c12)
+    return struct.pack(f"<{len(body) + 1}I5I", 0x94000001, *body, clk, 3, 0x03030303, 0x0e0e0e0e, 0x0e0e)
 
 
 def uboot_config(clk):
-    return f"CONFIG_DRAM_CLK={clk}\nCONFIG_DRAM_SUNXI_DX_ODT=0x03030303\nCONFIG_DRAM_SUNXI_DX_DRI=0x0e0e0e0e\nCONFIG_DRAM_SUNXI_CA_DRI=0x1c12\n"
+    return f"CONFIG_DRAM_CLK={clk}\nCONFIG_DRAM_SUNXI_DX_ODT=0x03030303\nCONFIG_DRAM_SUNXI_DX_DRI=0x0e0e0e0e\nCONFIG_DRAM_SUNXI_CA_DRI=0x0e0e\n"
 
 
 GOOD = spl() + dram(AT_480, 480)

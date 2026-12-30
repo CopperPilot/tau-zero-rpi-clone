@@ -9,7 +9,8 @@
 # Environment:
 #   TAU_BUILD_DIR  where sources/toolchain/objects go (default: <firmware>/../build, never committed)
 #   TAU_SCH        schematic for check_pins.py (default: <firmware>/../hardware/tau-zero-rpi-clone.kicad_sch)
-#   DRAM           480-cl8 (default) | 648-cl9 | 648-cl13: clock and latencies of the DRAM, see BRINGUP.md section 5. 648-cl13 is outside
+#   DRAM           480-cl8 (default) | 480-ca1c12 | 504-cl8 | 648-cl9 | 648-cl13: clock and latencies of the DRAM, and for 480-ca1c12 the
+#                  command drive 0x1c12 instead of 0x0e0e, see BRINGUP.md section 5. 648-cl13 is outside
 #                  the data sheet of the DRAM: the checks refuse it, so it also needs SKIP_PIN_CHECK=1. For finding faults only
 #   SKIP_PIN_CHECK=1  skip check_pins.py (the build then says so; not for releases)
 #   RADIO_EXTRA_DIR  extra files for /lib/firmware, for example your own brcm/BCM43430A0.hcd (see radio/files.txt)
@@ -149,10 +150,13 @@ DEFCONFIG=$UB_SRC/configs/tau-zero_defconfig
 cp "$FW/u-boot/configs/tau-zero_defconfig" "$DEFCONFIG"
 case "${DRAM:=480-cl8}" in
     480-cl8) ;;
+    480-ca1c12) sed -i 's/^CONFIG_DRAM_SUNXI_CA_DRI=0x0e0e$/CONFIG_DRAM_SUNXI_CA_DRI=0x1c12/' "$DEFCONFIG";;
+    504-cl8) sed -i 's/^CONFIG_DRAM_CLK=480$/CONFIG_DRAM_CLK=504/' "$DEFCONFIG";;
     648-cl9) sed -i 's/^CONFIG_DRAM_CLK=480$/CONFIG_DRAM_CLK=648/; s/^CONFIG_SUNXI_DRAM_H616_DDR3_CL8=y$/CONFIG_DRAM_SUNXI_TPR2=0x100/' "$DEFCONFIG";;
     648-cl13) sed -i 's/^CONFIG_DRAM_CLK=480$/CONFIG_DRAM_CLK=648/; /^CONFIG_SUNXI_DRAM_H616_DDR3_CL8=y$/d' "$DEFCONFIG";;
     *) die "DRAM=$DRAM is not known";;
 esac
+[ "$DRAM" = 480-cl8 ] || ! cmp -s "$FW/u-boot/configs/tau-zero_defconfig" "$DEFCONFIG" || die "DRAM=$DRAM changed nothing"
 echo "DRAM setting $DRAM$([ "$DRAM" = 480-cl8 ] || echo ": NOT the setting of the recorded image")"
 cp "$FW/u-boot/dts/sun50i-h616-tau-zero.dts" "$UB_SRC/dts/upstream/src/arm64/allwinner/"
 DRAM_TIMING=arch/arm/mach-sunxi/dram_timings/h616_ddr3_1333.c
