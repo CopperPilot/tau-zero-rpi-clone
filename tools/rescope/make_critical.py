@@ -159,7 +159,7 @@ BODIES = {
 
 def bodies(known, design):
     table = {code: {"lcsc": code, "minimum_gap_mm": .2, **row} for code, row in BODIES.items()} | known
-    # CS19 went from C85923 to C170153, which had no gap row of its own, and then to C2981729, on the same land. Its gap stays
+    # CS19 went from C85923 to C170153 on the same land. C170153 has no gap row of its own, so that of CS19 stays
     kept = {"CS19": {"minimum_gap_mm": .2, "spacing_class": "0201"}}
     return {ref: table[code] | kept.get(ref, {}) for ref, code in sorted(design.code.items()) if code in table}
 
