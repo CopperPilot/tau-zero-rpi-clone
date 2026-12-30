@@ -45,7 +45,7 @@ An empty cell under "ours" means that this file has not checked for a rule of ou
 
 - The [capability page][c] says "Pad size:soldermask opening can be 1:1". JLCPCB's [mask guide](https://jlcpcb.com/blog/pcb-solder-mask-expansion-guide) gives for fine-pitch BGA pads "1:1 (0 mm) supported via LDI (±0.02 mm)" and elsewhere "±0.02–0.025 mm". The registration comes from that guide, not from the capability page.
 - Nothing found says that JLCPCB widens a 1:1 opening on a multilayer board, and nothing promises that it does not. For openings smaller than the land it does say so: unless told, they "will be enlarged" ([article](https://jlcpcb.com/help/article/How-to-Order-Boards-with-Solder-Mask-Defined-Pads), 24 Apr 2025). Compare the openings in the production file.
-- **The openings of U1 and UD1 must stay 1:1.** The capability page asks for "at least 0.09 mm clearance between soldermask openings and neighboring traces". The nearest copper is 0.10 mm from the land (reviewer's figure), so 0.05 mm more on each side would leave 0.05 mm.
+- **The openings of U1 and UD1 must stay 1:1.** The capability page asks for "at least 0.09 mm clearance between soldermask openings and neighboring traces". On h12b the nearest copper is 0.10 mm from the land (`rea/reviews/02.03/findings.md` on fab/land-overlays), so 0.05 mm more on each side would leave 0.05 mm.
 
 ## Edges
 
@@ -68,10 +68,11 @@ An empty cell under "ours" means that this file has not checked for a rule of ou
 
 ## To fill in
 
+- **h13** Least distance from a ball land of U1 and UD1 to other copper: ____________
 - **h13** Commit, SHA-256 of the board and of the Gerber zip: ____________
 - **h13** Drill map: every plated drill from F.Cu to B.Cu, no blind, buried or laser drill, NPTH unplated: ____________
 - **h13** `process_checks.py`, `ball_vias.py`, `same_net.py`, `board.jlc_6l`: ____________
-- **h13** Quote page of the release board: thickness 1.0 mm, Layer Stackup JLC06101H-1080B (the page starts with "No requirement"), surface finish ENIG, stack, via option, "Confirm Production file": ____________
+- **h13** Quote page of the release board: thickness 1.0 mm, Layer Stackup JLC06101H-1080B (the page starts with "No requirement"), surface finish ENIG, via option, "Confirm Production file": ____________
 
 ## What this does not show
 
