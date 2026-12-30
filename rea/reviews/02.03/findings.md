@@ -59,7 +59,9 @@ Room on h12b if the lands grow, against JLCPCB's 0.10 from a BGA land to other c
 
 All values are in the index, section "Tolerance stack". No terminal can miss its land and no pin jams in its hole, with every tolerance added.
 
-- **24 footprints are under IPC's least somewhere.** For 18 of them the land is the maker's own or in the maker's range, so the maker accepts the smaller fillet. The other six: Q2, Q4 and Q5, U1, U2, U61, UD1.
+- **24 footprints are under IPC's least somewhere.** For 15 of them the land is the maker's own or in the maker's range, so the maker accepts the smaller fillet. The other nine: Q2, Q4 and Q5, U1, U2, U6, U61, UD1, ED11 and ED12, and the 0201 capacitors on KiCad's land (CD2 and others). An earlier version of this page said 18 and six: it counted three lands as the maker's own that differ from them.
+- 0201 on KiCad's land: heel 0.036 under the least. ED11, ED12: side 0.019 under. Small.
+- U6: toe 0.065, heel 0.110, side 0.025 under the least, at pads 2 and 5. Those lands follow TI's drawing; only the corner lands of U6 are larger than TI's.
 - U2, U61: heel 0.050 and 0.046 under the least. U2 also toe 0.021 and side 0.008. Small.
 - Q4, Q5: toe 0.015 under the least. The lead tolerance is assumed.
 - Q2: heel 0.37 under the least, because JEDEC allows feet that reach far in and the land ends before them. At least 0.325 of each foot lies on the land. AOS gives no outline.

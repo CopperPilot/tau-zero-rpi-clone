@@ -38,8 +38,9 @@
 <text x="680" y="369">Stack against IPC: BELOW IPC least, with the maker&#x27;s</text>
 <text x="680" y="385">own land: toe +0.070 (pad 1), least +0.10; heel -0.066</text>
 <text x="680" y="401">(pad 1), least +0.00</text>
-<text x="680" y="420">Note: CS19 is Samsung C170153. Its maker asks 0.31 to</text>
-<text x="680" y="436">0.37 for the length of the land, ours is 0.30: 0.01</text>
-<text x="680" y="452">short, harmless</text>
-<text x="680" y="471" font-weight="bold">Result: fits</text>
+<text x="680" y="420">Note: CS19 is Samsung C170153, +/-0.05. Samsung&#x27;s</text>
+<text x="680" y="436">table (sheet of CL05A106MQ5NUNC, C15525, PDF p32) asks</text>
+<text x="680" y="452">0.32 to 0.38 for the length, ours is 0.30: 0.02 short,</text>
+<text x="680" y="468">harmless. Gap and width fit</text>
+<text x="680" y="487" font-weight="bold">Result: fits</text>
 </svg>

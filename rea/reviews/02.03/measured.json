@@ -54,7 +54,7 @@
    "file": "C_0201_0603Metric.svg",
    "difference": 0.085,
    "verdict": "accepted, see note",
-   "stack": "+0.150 / +0.200 / -0.140 / -0.036 / -0.050 / +0.000 / 0.100 / -: BELOW IPC least, with the maker's own land: heel -0.036 (pad 1), least +0.00"
+   "stack": "+0.150 / +0.200 / -0.140 / -0.036 / -0.050 / +0.000 / 0.100 / -: BELOW IPC least: heel -0.036 (pad 1), least +0.00"
   },
   "C_0201_0603Metric_C335103": {
    "geometry": "a7763735d73bf582",
@@ -396,7 +396,7 @@
    "file": "USBLC6-2P6_ST_SOT-666.svg",
    "difference": 0.15,
    "verdict": "accepted, see note",
-   "stack": "+0.375 / +0.431 / +0.090 / +0.213 / -0.075 / -0.019 / 0.100 / -: BELOW IPC least, with the maker's own land: side -0.019 (pad 1), least +0.00"
+   "stack": "+0.375 / +0.431 / +0.090 / +0.213 / -0.075 / -0.019 / 0.100 / -: BELOW IPC least: side -0.019 (pad 1), least +0.00"
   },
   "VQFN-10_L2.0-W2.0-P0.45-TL": {
    "geometry": "d62031224aa9c37d",
@@ -405,7 +405,7 @@
    "file": "VQFN-10_L2.0-W2.0-P0.45-TL.svg",
    "difference": 0.065,
    "verdict": "accepted, see note",
-   "stack": "+0.075 / +0.135 / -0.240 / -0.110 / -0.115 / -0.065 / 0.260 / -: BELOW IPC least, with the maker's own land: toe +0.135 (pad 5), least +0.20; heel -0.110 (pad 2), least +0.00; side -0.065 (pad 5), least -0.04"
+   "stack": "+0.075 / +0.135 / -0.240 / -0.110 / -0.115 / -0.065 / 0.260 / -: BELOW IPC least: toe +0.135 (pad 5), least +0.20; heel -0.110 (pad 2), least +0.00; side -0.065 (pad 5), least -0.04"
   },
   "VSON-HR-10_2x3_P0.5_TI_DLA0010A": {
    "geometry": "f0526a880ed0ef8a",
