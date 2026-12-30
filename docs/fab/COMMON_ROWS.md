@@ -281,7 +281,7 @@ No check holds the width, so nothing fails without this row. It records why we a
 
 ## CW29 and the board edge: DRAFT B21, 30 Dec 2026, not applied
 
-`board.edge_clearance` measures the courtyard and prints it as the part: "CW29 0.3 mm". `answers.py` measures the body at Murata's largest size and holds it to the same 1.0 mm. On `h12b` (md5 1b384b66):
+`board.edge_clearance` measures the courtyard and prints it as the part: "CW29 0.3 mm". For a row with the name of the part `answers.py` measures the body at the maker's largest size. Without such a row the finding stands, however far in the body is. On `h12b` (md5 1b384b66):
 
 | CW29 to the board edge | mm |
 |---|---|
@@ -289,11 +289,11 @@ No check holds the width, so nothing fails without this row. It records why we a
 | Land | 0.40 |
 | Body, 0.63 x 0.33 mm at most (Murata JELF243C-0021H-01 p5) | 0.635 |
 
-So the body is under 1.0 mm too, and the finding stands without this row:
+**The reviewer, 30 Dec: not to be applied on this evidence.** The source below does not support it, because the same page also counts copper, and the land of CW29 is 0.40 mm from the edge. First D is asked whether CW29 can move inwards. Otherwise the coordinator decides on JLCPCB's terms.
 
 | # | Limit | Old | New | Source | Measured | Risk |
 |---|---|---|---|---|---|---|
-| B21 | Body of CW29 to the routed board edge (`board_edge.CW29.body_mm`) | 1.0 mm, our own reliability rule | `0.5` | JLCPCB, https://jlcpcb.com/blog/pcb-panelization: "Maintain minimum clearances of 1.0mm from V-scores and 0.5mm from tab routes, increasing to 2.0mm for tall or sensitive components." The part is 0.4 mm high | 0.635 | A tab broken off beside it can crack the coil or its joints, and the land is only 0.40 mm from the edge. Then the antenna match is lost. So: edge routed, no V-cut, no tab near the antenna corner (order remark) |
+| B21 | Body of CW29 to the routed board edge (`board_edge.CW29.body_mm`) | 1.0 mm, our own reliability rule | `0.5` | JLCPCB, https://jlcpcb.com/blog/pcb-panelization: "Maintain minimum clearances of 1.0mm from V-scores and 0.5mm from tab routes, increasing to 2.0mm for tall or sensitive components." The part is 0.4 mm high. **The same page: "maintain all components and copper at least 1.0mm away from V-scores and 0.5 mm away from tab routes". The land has 0.40, so this is not met where a tab is near** | 0.635 | A tab broken off beside it can crack the coil or its joints, and the land is only 0.40 mm from the edge. Then the antenna match is lost. So: edge routed, no V-cut, no tab near the antenna corner (order remark) |
 
 **What speaks against it:**
 - JLCPCB's assembly terms, Notes on DFM no. 3, ask for 2.5 mm from the body to the edge and name no exception. That stays an open point, as for the sockets below.
@@ -301,6 +301,8 @@ So the body is under 1.0 mm too, and the finding stands without this row:
 - They are articles, not terms. All pages were read on 30 Dec 2026.
 
 ## Layer changes of the SD card clock: DRAFT B22, 30 Dec 2026, not applied
+
+**The reviewer, 30 Dec: enough support, under two conditions.** `h13` meets the rest of NVIDIA's table 11-3 too (length at most 150 mm, skew at most 15.9 mm, spacing 3 or 4 times the dielectric height), and this row says so with measured figures: **still to be done.** And the coordinator accepts a guide for another SoC as a source: BRIEF names a data sheet, a standard or an H616 board.
 
 **Where the 2 comes from: it is ours.** Commit 59f7ac5 of 24 Dec wrote it into `tools/test_sd_protection_6l.py` as one of the "Project regression limits only", for the layout of that day. No standard and no page of Allwinner is behind it. The H616 Hardware Design Guide V1.0 has a chapter for the card, 2.9 (its page 17, PDF page 18): 50 ohm, spacing of 2 widths, D0 to D3 within 500 mil of CLK, at most 300 mil from the SoC to the series resistor, an unbroken reference plane. It names no number of vias there. It does for USB, in 2.6 on the same page: at most 2.
 
@@ -326,6 +328,8 @@ Layer changes from the SoC to the socket:
 **The reference does not support 3.** Its lines are 14 to 20 mm long, ours 35 to 45. CMD and D0 have 4, as many as NVIDIA allows. `tools/test_sd_protection_6l.py` counts all six lines now, CMD and data with that limit of 4.
 
 ## WL_SDIO_CLK over supply planes: DRAFT B23, 30 Dec 2026, not applied
+
+**The reviewer, 30 Dec: do not apply, the finding stays red.** The calculated values are not inside the limits, and the guides ask for capacitors at the changes of the plane that VDD_CPU does not have.
 
 **Calculation only. Overshoot and hold are not provable:** two of the calculated cases are over the overshoot limit, and the H616 sheet gives neither a lowest driver resistance nor a minimum output delay. `h13` keeps the line over the supplies, there is no other path.
 
@@ -377,6 +381,8 @@ The change of planes itself costs 0.07 ns. All figures are for R33 = 33 ohm and 
 
 ## DP40 and UW1, plan for h14: DRAFTS B24 and B25, 30 Dec 2026, not applied
 
+**The reviewer, 30 Dec: neither row is supported.** B24: its source adds up tolerances, nothing says that 0.10 mm is enough, and JLCPCB's article asks for 0.3 mm. It stays open until the coordinator or the owner takes the risk. B25: AMPAK's p13 draws the terminals wider at the body edge, which looks like castellation, so IPC's table for flat no-lead is not shown to apply. Until the kind is settled nothing supports a shorter land than AMPAK's own.
+
 `h13` keeps UW1 and its lands as they are (0.14 mm between the bodies). For `h14` UW1 moves 0.06 mm away from the header, and lands 1 to 11 lose 0.05 mm at their outer end. The gap as drawn is then 0.20 mm and passes. `board.critical` also holds both bodies at their largest size to the same 0.2 mm, and lands 1 to 11 no longer follow AMPAK's drawing.
 
 | # | Limit | Old | New | Source | Measured | Risk |
@@ -393,6 +399,7 @@ The change of planes itself costs 0.07 ns. All figures are for R33 = 33 ohm and 
 
   So a header set by hand has room to go in, also with 0.03 mm of placement error. It is a help only if it is held away: the play goes both ways, and a negative figure means that the bodies touch. Errors between single holes and pins use up part of it. Whoever solders DP40 has to know this, so it belongs into the order remark or the question of R8.06.
 - **B24 is no guarantee of assembly.** JLCPCB names no placement tolerance it commits to; its articles say ±0.025 to 0.03 mm. With that the 0.025 mm can be used up, and only the play is left. Its article asks for 0.3 mm between bodies, and it stocks no narrower header.
+- **Condition of B24, the "Assembly remark" of the order** (a field of its own, not the PCB remark): "DP40 (40-pin header): fit after reflow, by hand. Seat it flat and hold it towards the nearest board edge, away from module UW1 (gap 0.2 mm)." The direction is checked on `h12b`: UW1 ends at y 113.85, the header body lies from 113.99 to 118.99, the board edge is at 120.0. It is a request, not a promise of JLCPCB. The question of R8.06 stays recommended with the order.
 - **B24 holds only this pair at this size.** Under 0.2 mm as drawn the gate has another message, and no row answers that.
 - **B25 depends on the kind of terminal.** 0.20 mm is IPC's least for flat no-lead terminals. For castellated ones table 3-9 wants at least 0.45 mm, which AMPAK's own 0.25 mm does not meet either. AMPAK does not name the kind. To be settled for 02.03, best on the part itself.
 - **B25 cannot be read by `limits.py`:** that limit is a checksum of the whole drawing. The frozen checksum changes only in the commit that accepts the row. Until then `limits.py` fails on the h14 branch, as it should.

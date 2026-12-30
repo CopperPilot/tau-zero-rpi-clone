@@ -369,8 +369,8 @@ def test_holes_in_a_ddr_plane_wait_for_a_row_and_a_hidden_one_stands():
     assert ask(2.28, "2.27", "1.61", "1.60", "1.59", count=5) == ask(2.28, count=2) == (False, False)
 
 
-def test_the_board_edge_is_judged_by_the_body_and_not_by_the_courtyard():
-    """The pipeline measures the courtyard (rea edge_clearance.py) and prints it as the part. CW29 of h12b: courtyard 0.275, body 0.635 mm."""
+def test_a_part_at_the_board_edge_needs_a_row_with_its_name():
+    """The pipeline measures courtyard or lands on purpose, so a body that is farther in is no answer. The row is measured by the body. CW29 of h12b: courtyard 0.275, body 0.635 mm."""
     def ask(text, waived=None, **mm):
         judge = an.Answers(ROOT, waived=waived or {})
         judge.edge = mm
@@ -379,9 +379,10 @@ def test_the_board_edge_is_judged_by_the_body_and_not_by_the_courtyard():
     row = {"board_edge.CW29.body_mm": .5}
     said = ask(one, CW29=.635)
     assert said[0] is False and "body of CW29 0.635 mm" in said[1]                     # 1.0 mm holds for the body, without a row it stands
-    assert ask(one, CW29=1.0)[0] and not ask(one, CW29=.9999)[0]                      # only the courtyard was too near
+    assert not ask(one, CW29=1.0)[0] and not ask(one, CW29=5.)[0]                     # nor does a body beyond it pass without a row
     assert ask(one, row, CW29=.635)[0] and ask(one, row, CW29=.5)[0] and not ask(one, row, CW29=.4999)[0]
-    assert not ask(two, row, CW29=.635, R1=.9)[0] and ask(two, row, CW29=.635, R1=1.1)[0]    # the row is for CW29 alone
+    assert not ask(two, row, CW29=.635, R1=.9)[0] and not ask(two, row, CW29=.635, R1=1.1)[0]    # the row is for CW29 alone
+    assert ask(two, row | {"board_edge.R1.body_mm": 1.}, CW29=.635, R1=1.1)[0]
     assert ask(one) is None and ask(two, row, CW29=.635) is None                      # a part without a body stands as the gate says
     assert ask(two.replace("2 parts", "16 parts"), row, CW29=.635, R1=1.1) is None    # the gate names 15 at most
     assert "board.edge_clearance" in an.GATES

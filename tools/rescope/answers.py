@@ -11,6 +11,7 @@ split_critical.py asks for board.critical, release.py for GATES. A finding that 
 1. Accepted waivers. limits.waived() is the only reader of docs/WAIVERS.md. LIMITS says which limit a message is about. The value that was measured
    is compared with the value of the accepted row. Without that row, with another name or number, or as a draft, the finding stands. No waived
    value is written in this file, in rea/spec.yaml or in the pipeline.
+   A part near the board edge needs a row with its own name, which is measured by the body at its largest.
    Two bodies at their largest size need the row of that pair. As drawn they keep the pipeline's own allowance, and no row answers that.
    C12 at VCC_PG has no via. Its row is about the impedance of the ball U1.D7 (vcc_pg.peak_mohm), calculated anew from the board: pdn.py.
 2. Wrong results, each with a measurement of its own:
@@ -18,7 +19,6 @@ split_critical.py asks for board.critical, release.py for GATES. A finding that 
    - a hairpin "outside the ball field" of a net that has no copper outside it
    - "0 % side by side outside the ball field" of a pair of which one half has no copper there
    - inductors judged as chips, and parts without a package class: assembly.py has both, from the maker's bodies
-   - a part "within 1.0 mm of the board edge" whose courtyard is, but whose body is not. The limit stays, it is held by the body at its largest.
 3. Stock at LCSC's shop when JLCPCB's assembly stock is enough: jlc_stock(), for sourcing.bom alone.
 """
 import argparse
@@ -173,19 +173,18 @@ class Answers:
                 for f in kicad.load_board(self.pcb).footprints if (b := declared.get(f.ref)) and code[f.ref] == b["lcsc"]}
 
     def near_edge(self, message):
-        """The pipeline measures the courtyard and calls it the part. Here every part it names is held to the same limit by its body, and under it
-        by a row with the part's own name."""
+        """The pipeline measures courtyard or lands, on purpose. Every part that it names needs a row with its own name, and only that row is
+        measured by the body. A body beyond the limit is no answer: the joint is what cracks."""
         m = re.fullmatch(r"(\d+) parts within ([\d.]+) mm of the board edge: (.*)", message)
         refs = re.findall(r"(\w+) [\d.]+ mm(?:, |$)", m[3]) if m else []
         if not refs or len(refs) != int(m[1]) or not set(refs) <= self.edge.keys():
             return None
         said = [f"body of {r} {self.edge[r]:.3f} mm, the gate measures its courtyard" for r in refs]
         for i, ref in enumerate(refs):
-            if (mm := self.edge[ref]) < float(m[2]):
-                name = f"board_edge.{ref}.body_mm"
-                if mm < self.waived.get(name, math.inf):
-                    return False, "; ".join(said)
-                said[i] = f"docs/WAIVERS.md accepts {name} {self.waived[name]:g}, measured {mm:.4g}"
+            mm, name = self.edge[ref], f"board_edge.{ref}.body_mm"
+            if mm < self.waived.get(name, math.inf):
+                return False, "; ".join(said)
+            said[i] = f"docs/WAIVERS.md accepts {name} {self.waived[name]:g}, measured {mm:.4g}"
         return True, "; ".join(said)
 
     def __call__(self, gate, where, message):
