@@ -685,7 +685,7 @@ Scripts: `tools/rescope/ddr_eye.py`. The comparison of the two boards is not in 
 
 ## C54 to its ball: DRAFT B32, 30 Dec 2026, not supported
 
-**The reviewer does not support it, 30 Dec:** the parameter was changed after the figure was known; the reference has seven parts of about 2.2 uF near the balls, we have two; our VDD_SYS is above the reference from 1.6 to 4.1 MHz, where this part should help. The layout swaps C54 with CP5, or the point stays red and goes to the owner with 5b.
+**The reviewer does not support it, 30 Dec:** the parameter was changed after the figure was known; the reference has seven parts of about 2.2 uF near the balls, we have two; our VDD_SYS is above the reference from 1.6 to 4.1 MHz, where this part should help. **The exchange with CP5 does not fit** (layout D, 30 Dec): 0.79 mm short beside R33, 0.34 mm below it. **So it is OPEN: the check stays red, and it is a question to the owner beside 5b.**
 
 For the board that carries CS7 and CS22 with 2.2 uF (`fab/serr`, h15). Without the two the draft has no ground. It takes the place of B17b, which was refused: 5 mm was our own number.
 
@@ -702,7 +702,7 @@ For the board that carries CS7 and CS22 with 2.2 uF (`fab/serr`, h15). Without t
 - **For information, calculated:** C54 at 3.0 instead of 4.08 mm gives 25.7 instead of 25.8 mV per ampere for a step in 100 ns. VDD_SYS against the reference: TABLES.md 2g; it is above it from 1.6 to 4.1 MHz.
 - **By value** the rail has 61.5 uF at 0.94 V, the guide draws 44.4. Without C54 it would be 21.4.
 - **Why C54 is not nearer:** CP5 and four signal vias are in the way (layout D).
-- **If the reviewer sees no support in this:** the layout swaps C54 with a smaller part, or the point stays open and red. The name is read by `answers.py` already; without a row in WAIVERS.md it answers nothing.
+- The name is read by `answers.py` already; without a row in WAIVERS.md it answers nothing.
 
 ## CS8 to its ball: DRAFT B33, 30 Dec 2026, not applied
 
