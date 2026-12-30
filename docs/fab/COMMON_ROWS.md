@@ -374,6 +374,20 @@ The change of planes itself costs 0.07 ns. It is the overshoot that depends on i
 1. `drive-strength` of `mmc1_pins`, 30 in `sun50i-h616.dtsi`, to 20 or 10: less overshoot, slower edges. The radio allows 3 ns.
 2. `max-frequency = <25000000>` in `&mmc1`: twice the time for every limit, half the speed of the bus. **It does not lower the overshoot.**
 
+## DP40 and UW1, plan for h14: DRAFTS B24 and B25, 30 Dec 2026, not applied
+
+`h13` keeps UW1 and its lands as they are (0.14 mm between the bodies). For `h14` UW1 moves 0.06 mm away from the header, and lands 1 to 11 lose 0.05 mm at their outer end. The gap as drawn is then 0.20 mm and passes. `board.critical` also holds both bodies at their largest size to the same 0.2 mm, and lands 1 to 11 no longer follow AMPAK's drawing.
+
+| # | Limit | Old | New | Source | Measured | Risk |
+|---|---|---|---|---|---|---|
+| B24 | Gap of the bodies of DP40 and UW1, both at their largest size (`body_gap.DP40/UW1.max_size_mm`) | 0.2 mm, our own design allowance, no publisher | `0.10` | Size tolerances from the makers' drawings: DP40 5.0 ± 0.1 mm wide (C50980 drawing p1), UW1 12 ± 0.1 mm (AMPAK AP6212 v2.3 p13). JLCPCB's position of a drilled hole, 0.075 mm | Planned: 0.20 as drawn, 0.10 at the largest size. Less the hole position, 0.025 mm are left, **before any placement error of UW1**. `h14`: still to be measured | At the extreme the header has to be pressed in or eased. No electrical fault: both bodies insulate |
+| B25 | Lands 1 to 11 of UW1 against AMPAK's drawing (`lands.AMPAK AP6212`) | 1.125 x 0.5 mm, 0.25 mm outside the body | 1.075 x 0.5 mm, 0.20 mm outside the body, inner end unchanged | IPC-7351 (February 2005), table 3-13, flat no-lead: 0.20 least, 0.30 median, 0.40 most. The old land: AMPAK v2.3 9.2 p14 | Planned, `h14`: still to be measured | Less solder at the outer end of 11 joints, and no margin above IPC's least. Among them the antenna (2), the supply VBAT (9) and the Bluetooth wake lines (6, 7) |
+
+- **B24 is no guarantee of assembly.** JLCPCB names no placement tolerance it commits to; its articles say ±0.025 to 0.03 mm. With that the 0.025 mm can be used up. Its article asks for 0.3 mm between bodies, and it stocks no narrower header.
+- **B24 holds only this pair at this size.** Under 0.2 mm as drawn the gate has another message, and no row answers that.
+- **B25 depends on the kind of terminal.** 0.20 mm is IPC's least for flat no-lead terminals. For castellated ones table 3-9 wants at least 0.45 mm, which AMPAK's own 0.25 mm does not meet either. AMPAK does not name the kind. To be settled for 02.03, best on the part itself.
+- **B25 cannot be read by `limits.py`:** that limit is a checksum of the whole drawing. The frozen checksum changes only in the commit that accepts the row. Until then `limits.py` fails on the h14 branch, as it should.
+
 ## USB-C sockets and the board edge: stays, decided by the coordinator on 30 Dec 2026
 
 HRO's drawing of TYPE-C-31-M-12 has the board edge 5.79 mm in front of the positioning pegs. Ours is 4.89 mm for both sockets, so the shell stands 1.39 mm over the edge instead of 0.49 mm. **That is a deviation from a recommended layout and stays.**

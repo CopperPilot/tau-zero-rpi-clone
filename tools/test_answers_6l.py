@@ -414,3 +414,15 @@ def test_c12_without_a_via_is_held_by_the_impedance_of_vcc_pg(waived, peak, wron
     said = judge.waiver("board.decoupling", "", text.format("C12"))
     assert bool(said and said[0]) is answered
     assert not judge.waiver("board.decoupling", "", text.format("C11")) and not judge.waiver("board.decoupling", "", text.format("C12").replace("+3V3", "GND"))
+
+@pytest.mark.parametrize("limit,where,text,holds", [
+    (.10, "DP40/UW1", "Centered bodies with DP40, UW1 at maximum size give gap 0.100000 mm below design allowance 0.2 mm", True),
+    (.10, "DP40/UW1", "Centered bodies with DP40, UW1 at maximum size give gap 0.099999 mm below design allowance 0.2 mm", False),
+    (None, "DP40/UW1", "Centered bodies with DP40, UW1 at maximum size give gap 0.100000 mm below design allowance 0.2 mm", False),
+    (.10, "DP40/U3", "Centered bodies with DP40, U3 at maximum size give gap 0.150000 mm below design allowance 0.2 mm", False),       # another pair
+    (.10, "DP40/UW1", "Centered bodies with DP40, UW1 at maximum size give overlap 0.150000 mm²", False),
+    (.10, "DP40/UW1", "Body gap 0.140000 mm below design allowance 0.2 mm", False),                                                    # as drawn: no row for it
+])
+def test_two_bodies_at_their_largest_need_the_row_of_that_pair(limit, where, text, holds):
+    judge = an.Answers(ROOT, waived={} if limit is None else {"body_gap.DP40/UW1.max_size_mm": limit})
+    assert bool(judge("board.critical", where, "[heuristic] " + text)) is holds

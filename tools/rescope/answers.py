@@ -11,6 +11,7 @@ split_critical.py asks for board.critical, release.py for GATES. A finding that 
 1. Accepted waivers. limits.waived() is the only reader of docs/WAIVERS.md. LIMITS says which limit a message is about. The value that was measured
    is compared with the value of the accepted row. Without that row, with another name or number, or as a draft, the finding stands. No waived
    value is written in this file, in rea/spec.yaml or in the pipeline.
+   Two bodies at their largest size need the row of that pair. As drawn they keep the pipeline's own allowance, and no row answers that.
    C12 at VCC_PG has no via. Its row is about the impedance of the ball U1.D7 (vcc_pg.peak_mohm), calculated anew from the board: pdn.py.
 2. Wrong results, each with a measurement of its own:
    - a capacitor judged by the wrong load: decap_loads.py
@@ -224,6 +225,9 @@ class Answers:
             return len(holes) == int(m[1]) > 0 and allowed("critical.ddr_plane_hole_mm", max(map(rounded_up, holes)), lambda v, most: v <= most)
         if gate == "board.ddr" and re.match(r"\d+ DDR signal vias have no GND via within", message):
             return allowed("ddr.return_via_mm", self.returns, lambda v, most: v <= most)
+        # Bodies as drawn have another message, "Body gap ...", which no row answers. The gap has six decimals here
+        if gate == "board.critical" and (m := re.fullmatch(r"\[heuristic\] Centered bodies with [\w, ]+ at maximum size give gap ([\d.]+) mm below design allowance [\d.]+ mm", message)):
+            return allowed(f"body_gap.{where}.max_size_mm", float(m[1]), lambda v, least: v >= least)
         return None
 
     def vref(self, place):
