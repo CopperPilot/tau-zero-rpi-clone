@@ -105,7 +105,7 @@ def uboot_config(clk):
     return f"CONFIG_DRAM_CLK={clk}\nCONFIG_DRAM_SUNXI_DX_ODT=0x08080808\nCONFIG_DRAM_SUNXI_DX_DRI=0x0e0e0e0e\nCONFIG_DRAM_SUNXI_CA_DRI=0x0e0e\n"
 
 
-def card(drive=0xaea, hz=40000000, config=0x222222, pull=0x555, keep=None, least=400000):
+def card(drive=0xaba, hz=40000000, config=0x222222, pull=0x555, keep=None, least=400000):
     """A function that sets PF0 to PF5 and stores the slowest and the fastest clock of the card. `keep`: bits of the drive register it leaves alone."""
     body = []
     for at, value in ((0x300b0b4, config), (0x300b0d0, pull), (0x4ff80088, least), (0x4ff8008c, hz)):
@@ -185,7 +185,7 @@ FULL = "PF0 PF1 PF2 PF3 PF4 PF5"
     (dict(pins={"old": pin_group(60, FULL, "mmc0", 30)}, card={"pinctrl-0": u32(60)}), "card: PF2 has drive-strength 30"),                                      # the right ones are there, not used
     (dict(pins={"old": pin_group(60, FULL, "mmc0", 30)}, card={"pinctrl-0": u32(42, 60)}), "card: PF2 is in 2 of its pin groups"),
     (dict(card={"pinctrl-0": u32(43)}), "card: PF2 is in 0 of its pin groups"), (dict(sdio={"pinctrl-0": u32(40)}), "radio: PG0 is in 0 of its pin groups"),
-    (dict(card={"pinctrl-0": u32(42, 99)}), "card: PF0 is in 0 of its pin groups"), (dict(pins={"mmc0-data": None}), "card: PF0 is in 0 of its pin groups"),
+    (dict(card={"pinctrl-0": u32(42, 99)}), "card: PF0, PF1, PF3, PF4, PF5 is in 0 of its pin groups"), (dict(pins={"mmc0-data": None}), "card: PF0, PF1, PF3, PF4, PF5 is in 0 of its pin groups"),
     (dict(card={"pinctrl-names": b"idle\0"}), "card: no default pin state"),
     (dict(card={"pinctrl-names": b"default\0sleep\0", "pinctrl-1": u32(43)}), "card, pin state sleep: PF2 is in 0"),
     (dict(pins={"mmc0-clk": {"pins": b"PF2\0", "function": b"mmc0\0", "bias-pull-up": b"", "phandle": u32(42)}}), "card: PF2 has drive-strength None"),
@@ -297,7 +297,7 @@ def test_the_limit_of_the_hdmi_pixel_clock(tmp_path):
 @pytest.mark.parametrize("port, words", [
     (card(drive=0xaaa), "PF2 has drive level 2, wanted 3"), (card(drive=0xfff), "PF0, PF1, PF3, PF4, PF5 has drive level 3, wanted"), (card(hz=52000000), "up to 52.00 MHz, wanted at most 40"),
     (card(hz=50000000), "up to 50.00 MHz"), (card(config=0x222322), "PF2 has function 3"), (card(pull=0x545), "PF2 has pull 0"),
-    (card(drive=0xaca, keep=0x30), "does not set all of PF0 to PF5"), (card(least=100000), "0 ways to set"), (b"", "0 ways to set"), (card() + card(hz=30000000), "2 ways to set")])
+    (card(drive=0xa8a, keep=0x30), "does not set all of PF0 to PF5"), (card(least=100000), "0 ways to set"), (b"", "0 ways to set"), (card() + card(hz=30000000), "2 ways to set")])
 def test_the_card_in_the_machine_code_of_the_spl(tmp_path, port, words):
     bad = build(tmp_path, port=port)
     assert len(bad) == 1 and bad[0].startswith("SPL, card: ") and words in bad[0]

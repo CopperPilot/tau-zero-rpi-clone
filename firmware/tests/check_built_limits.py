@@ -10,13 +10,15 @@ OUT_DIR is the output directory of build.sh. Needs nothing but Python. It confir
   2. in both device trees: highest CPU clock 1008 MHz, all four CPUs slow down from 70 C through a cooling map, every thermal zone shuts down at 105 C;
   3. in both device trees: the pins of the radio's SDIO port (mmc1) have the pull-ups inside U1 on for CMD and D0 to D3. The board has none (RW1 to RW5
      are gone), and D2 low when the radio starts would switch it to gSPI;
-  4. in both device trees: the ports of the card (mmc0) and the radio (mmc1) stay at 3.3 V and at most 50 MHz. The clock in the trees is 150 MHz, but only the UHS modes
-     use more than 50, and they need a property that must not be there. The track lengths of control_paths.py rest on this;
+  4. in both device trees: the ports of the card (mmc0) and the radio (mmc1) stay at 3.3 V, with no UHS mode and at most 40 MHz.
+     Each of their pins is in one group of its port, with the right function, its pull-up and its drive level: the clocks at level 3, the data lines and CMD at the
+     levels of PINS below. TABLES.md section 9 calculates the timing with these values, the track lengths of control_paths.py rest on 50 MHz;
   5. the kernel has the drivers that act on it built in;
   6. in the machine code of the SPL: the refresh register of the DRAM controller is written once, with at most 3.9 us at the built DRAM clock;
   7. in the machine code of the SPL (spl_dram.py): the CAS latency CL and the CAS write latency CWL sent to the DRAM are a pair that its data sheet
      allows at the built DRAM clock, the controller and the PHY count with the same pair, the other DRAM timings are long enough, and CKE waits 500 us after RESET;
-  8. in the kernel image: the HDMI driver has the parameter max_clock (linux/patches/0018) with 148.5 MHz, and the boot script does not raise it.
+  8. in the machine code of the SPL (spl_card.py): the same for the card, which the SPL sets up without a device tree;
+  9. in the kernel image: the HDMI driver has the parameter max_clock (linux/patches/0018) with 148.5 MHz, and the boot script does not raise it.
 It does not run the code. Whether the board really slows down in time is measured on the first board (BRINGUP.md section 11).
 Exit status 0 only if everything is confirmed.
 """
@@ -27,6 +29,7 @@ import struct
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import spl_card                                                                # noqa: E402
 import spl_dram                                                                # noqa: E402  (python3 -I does not add this directory)
 
 CPU_HZ, SLOW_MC, STOP_MC = 1008000000, 70000, 105000
@@ -45,6 +48,10 @@ HDMI_KHZ, HDMI_PARAM = 148500, b"sun8i_drm_hdmi.max_clock"                      
 KERNEL_AT, RELATIVE = 0xffff800080000000, 0x403                                # KIMAGE_VADDR of arm64, R_AARCH64_RELATIVE
 SDIO, SDIO_PULLED = "/soc/mmc@4021000", {"PG1", "PG2", "PG3", "PG4", "PG5"}   # CMD and D0 to D3 of the AP6212. PG0 is the clock
 PORTS, SD_HZ = {"card": "/soc/mmc@4020000", "radio": SDIO}, 50000000                          # SD Physical Layer 2.00 table 6-6, High Speed
+PORT_HZ = 40000000                                                             # 600 MHz / 15. At 50 MHz the clock is low for less than 7 ns (TABLES.md section 9)
+# function and drive-strength of each pin: 10, 20, 30, 40 in the device tree are level 0 to 3 of the H616. PF2 and PG0 are the clocks
+PINS = {"card": {"PF2": ("mmc0", 40)} | {f"PF{n}": ("mmc0", 30) for n in (0, 1, 3, 4, 5)}, "radio": {"PG0": ("mmc1", 40)} | {f"PG{n}": ("mmc1", 10) for n in range(1, 6)}}
+PF_SDC0, PF_UP = 2, 1                                                          # function and pull-up in the registers of port F, H616 manual p703 to 705
 SPL, BOOT, UBOOT, CARD = "sunxi-spl.bin", "u-boot-sunxi-with-spl.bin", "u-boot.bin", "tau-zero-sd.img"
 IMAGE, SCRIPT = "Image", "boot.scr"
 TREES = {"u-boot": "sun50i-h616-tau-zero.uboot.dtb", "linux": "sun50i-h616-tau-zero.linux.dtb"}
@@ -157,7 +164,7 @@ def speed_problems(nodes):
         if not port or off(nodes, path):
             yield f"{path} ({name}) is missing or off"
             continue
-        # mmc-ddr-3_3v and max-frequency stay: they act on eMMC only, or are capped by the mode
+        # mmc-ddr-3_3v stays, it acts on eMMC only. max-frequency under 50 MHz does slow High Speed down, see port_problems
         if fast := sorted(k for k in port if k.startswith(("sd-uhs-", "mmc-hs200", "mmc-hs400")) or k.endswith(("-1_8v", "-1_2v"))):
             yield f"{name}: {', '.join(fast)} allows more than High Speed at 3.3 V"
         if "max-sd-hs-hz" in port and cells(port["max-sd-hs-hz"])[0] > SD_HZ:
@@ -166,6 +173,38 @@ def speed_problems(nodes):
         fixed = supply is not None and all(cells(supply.get(f"regulator-{end}-microvolt", b"\0" * 4))[0] == 3300000 for end in ("min", "max"))
         if supply is not None and not fixed or supply is None and "no-1-8-v" not in port:
             yield f"{name}: its lines are not tied to 3.3 V, by no-1-8-v or a fixed vqmmc-supply"
+
+
+def port_problems(nodes):
+    """Clock limit of both SD ports, and function, pull-up and drive level of all their pins, in every pin state that the port really uses."""
+    handle = {cells(p["phandle"])[0]: path for path, p in nodes.items() if "phandle" in p}
+    for name, path in PORTS.items():
+        port = nodes.get(path, {})
+        hz = cells(port.get("max-frequency", b""))
+        if len(hz) != 1:
+            yield f"{name}: no max-frequency, so High Speed runs at 50 MHz"
+        elif not 0 < hz[0] <= PORT_HZ:
+            yield f"{name}: max-frequency {hz[0] / 1e6:.2f} MHz, wanted at most {PORT_HZ / 1e6:.0f}"
+        states = words(port.get("pinctrl-names", b"\0"))
+        if "default" not in states:
+            yield f"{name}: no default pin state"
+        for i, state in enumerate(states):
+            groups = [nodes.get(handle.get(ref), {}) for ref in cells(port.get(f"pinctrl-{i}", b""))]
+            bad = {}
+            for pin, (function, drive) in PINS[name].items():
+                mine = [g for g in groups if pin in words(g.get("pins", b"\0"))]
+                if len(mine) != 1:
+                    bad.setdefault(f"is in {len(mine)} of its pin groups, wanted 1", []).append(pin)
+                    continue
+                g, = mine
+                if (got := words(g.get("function", b"\0"))) != [function]:
+                    bad.setdefault(f"has function {' '.join(got) or 'none'}, wanted {function}", []).append(pin)
+                if "bias-pull-up" not in g or {"bias-disable", "bias-pull-down"} & g.keys():
+                    bad.setdefault("has no pull-up", []).append(pin)
+                if (got := cells(g.get("drive-strength", b""))) != [drive]:
+                    bad.setdefault(f"has drive-strength {got[0] if got else None}, wanted {drive}", []).append(pin)
+            for what, pins in bad.items():
+                yield f"{name}{'' if state == 'default' else f', pin state {state}'}: {', '.join(sorted(pins))} {what}"
 
 
 # ---------------------------------------------------------------- machine code
@@ -276,6 +315,25 @@ def dram_problems(code, cfg):
             yield f"{name} is {2 * value} DRAM clocks ({2 * value * tck:.1f} ns), wanted at least {least[name]:.0f}"
 
 
+def card_problems(code):
+    """The SPL loads U-Boot from the card with settings of its own."""
+    try:
+        pins, hz = spl_card.settings(code)
+    except spl_dram.Unreadable as exc:
+        yield f"SPL, card: cannot be read: {exc}"
+        return
+    print(f"SPL: card at most {hz / 1e6:.0f} MHz, drive levels {', '.join(f'{pin} {level}' for pin, (_, level, _) in pins.items())}")
+    if not 0 < hz <= PORT_HZ:
+        yield f"SPL, card: up to {hz / 1e6:.2f} MHz, wanted at most {PORT_HZ / 1e6:.0f}"
+    bad = {}
+    for pin, (function, level, pull) in pins.items():
+        for what, got, want in (("function", function, PF_SDC0), ("pull", pull, PF_UP), ("drive level", level, PINS["card"][pin][1] // 10 - 1)):
+            if got != want:
+                bad.setdefault(f"has {what} {got}, wanted {want}", []).append(pin)
+    for what, which in bad.items():
+        yield f"SPL, card: {', '.join(which)} {what}"
+
+
 # ---------------------------------------------------------------- kernel
 def parameter(image, name):
     """Built-in value of an unsigned integer parameter of the kernel, None without it. The kernel relocates itself, so the pointers of struct kernel_param
@@ -329,11 +387,11 @@ def problems(out, sums):
     for label, name in TREES.items():
         try:
             nodes = tree(data[name])
-            bad = [*tree_problems(nodes), *pull_problems(nodes), *speed_problems(nodes)]
+            bad = [*tree_problems(nodes), *pull_problems(nodes), *speed_problems(nodes), *port_problems(nodes)]
         except (ValueError, KeyError, IndexError, struct.error) as exc:
             bad = [f"cannot be read: {exc}"]
         if not bad:
-            print(f"{name}: CPU at most 1008 MHz, slows down from 70 C, off at 105 C. SDIO pull-ups of PG1 to PG5 on. Card and radio at most 50 MHz, 3.3 V")
+            print(f"{name}: CPU at most 1008 MHz, slows down from 70 C, off at 105 C. SDIO pull-ups of PG1 to PG5 on. Card and radio at most 40 MHz, 3.3 V, clocks at drive level 3")
         yield from (f"{label} device tree: {b}" for b in bad)
     kernel = config(data["linux.config"].decode())
     if lost := [k for k in KERNEL if kernel.get(f"CONFIG_{k}") != "y"]:
@@ -341,6 +399,7 @@ def problems(out, sums):
     uboot = config(data["u-boot.config"].decode())
     yield from refresh_problems(data[SPL], int(uboot.get("CONFIG_DRAM_CLK", 0)) or 1)
     yield from dram_problems(data[SPL], uboot)
+    yield from card_problems(data[SPL])
     yield from hdmi_problems(data[IMAGE], data[SCRIPT])
 
 
