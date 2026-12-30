@@ -43,8 +43,8 @@ Reference: Kononenko-K H616_DDR3, boots by its author's report, 4 layers, 0.55 m
 | 32 | I2C2 (ID bus) | 0.10 mm wide and on In3 / 0.13 mm, still on In3 | 0.13 mm; F.Cu, In2, B.Cu | **goes to D for h13** (layer; the width is cured) |
 | 33 | Via lands of one net too close (2 tests) | 11 pairs / 1 pair, +5V at (131.77, 100.13) and (131.77, 100.50), 0.07 mm | 0.10 mm | **goes to D for h13** |
 | 34 | USB3 over a slot in In3 | 0.337 / 0.337 mm | 0.1 mm | **draft row B15** (0.35), source: USB 2.0 7.1.6.2, 70 to 110 ohm at 400 ps; the 0.35 is our calculation from it. Inside: **yes** |
-| 35 | R6, R4 beside DP40 | R6 0.28 mm from a pin land (h9) / still under | 2.03 mm | **goes to D for h13.** The 2.03 mm is JLCPCB's automatic screen. DP40 is billed as manual assembly, but that is a price, not support for a row |
-| 36 | RP7 beside TYPEC2 | under 2.03 mm / still under, RP7.2 0.79 mm from TYPEC2.1 | 2.03 mm | **open.** "Cured in h12" was wrong here. Same screen as 35 |
+| 35 | R6, R4 beside DP40 | R6 0.28 mm (h9) / R6 0.38, R4 0.68 mm | 2.03 mm | **explained, not ordered from D** (coordinator, 30 Dec). The 2.03 mm is JLCDFM's display, no limit of JLCPCB; no hard figure was found. Explanation in COMMON_ROWS.md, "tht to smd". Our own test for 13 parts stays red |
+| 36 | RP7 beside TYPEC2 | under 2.03 mm / 0.79 mm | 2.03 mm | **explained,** as 35. "Cured in h12" was wrong here |
 
 New on h12b, not on h9, all with D for h13: U2.4 taps +1V35 at the inductor and at two places; +1V8 to CS13 0.138 mm wide (0.25); CP15 9.1 mm from its ball; vias of CD11 0.97, CC6 1.05 and CP7 0.72 mm (0.7); CW29 "0.3 mm" from the board edge (that is its courtyard; body 0.635, land 0.40 mm; limit 1.0 mm, our own rule; draft row B21 is not supported, by the reviewer. D is asked whether it can move inwards); slivers at ANT_FEED; DDR_VREF 0.351 mm from ED16 (0.40).
 

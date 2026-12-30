@@ -270,7 +270,7 @@ Straight line from the pad to the ball, as the gate measures. The same five line
 - **GND vias:** a capacitor counts only with a GND via within 1.0 mm. On h9 CW23, CW24, C48, CP6 and CP9 have none. CW23 or CW24 must get one.
 - **Not covered by these rows:** guide p9 asks 10 uF for the DRAM rail at the SoC. The nearest 10 uF there is CP10 at 9.0 mm; nearer are CD5 (1 uF, 2.7 mm) and CD9 (100 nF, 2.0 mm). The reference has none there either.
 
-### SMD parts beside the holes of DP40: explanation, no draft
+### SMD parts beside plated holes ("tht to smd"): explanation for the JLCDFM record, no draft
 
 `board.tht_smd` and JLCDFM ("tht to smd") call everything under 2.03 mm a danger. On `h9` 19 parts on the solder side are nearer to a pin land of DP40, the nearest CC1 (0.19 mm) and R6 (0.28 mm), and 6 on the component side. **The finding stays visible, nothing is switched off.**
 
@@ -287,6 +287,30 @@ Straight line from the pad to the ball, as the gate measures. The same five line
 - **By wave or selective nozzle** their blog asks 2.5 and 5 mm. 27 and 47 parts on the solder side are nearer than that.
 - **HDMI1, TYPEC1 and TYPEC2** are "SMT Assembly" and not among the 200 joints.
 - **Still recommended: ask JLCPCB with the order (R8.06).** "Is DP40 (C50980) soldered by hand, by wave or by selective nozzle, and are SMD parts from 0.2 mm beside its pins on the solder side acceptable?"
+
+**The same for each connector, `h12b` (md5 1b384b66), distance from land to land, parts under 2.03 mm.** All four connectors stand on the front, so the back is the side where a wave or a nozzle would work.
+
+| Holes of | Which joint, which process | Back: parts, under 1 mm, under 0.5 mm, nearest | Front: the same |
+|---|---|---|---|
+| DP40 | 40 pins of the header. Billed as manual assembly; JLCPCB's pages name hand and wave | 18, 9, 1, 0.38 mm (R6) | 6, 4, 1, 0.22 mm (UW1) |
+| TYPEC2 | Four shell legs. The part is "SMT Assembly"; whether the legs are soldered in the oven or afterwards is not published | 20, 9, 5, 0.27 mm (CE1) | 7, 4, 1, 0.31 mm (U6) |
+| TYPEC1 | As TYPEC2 | 18, 8, 3, 0.31 mm (ED2) | 3, 2, 0, 0.55 mm (U6) |
+| HDMI1 | Shell legs, as TYPEC2 | 13, 6, 2, 0.10 mm (CC7) | 5, 4, 1, 0.30 mm (RP3) |
+
+| Asked about | Joint | Side | mm |
+|---|---|---|---|
+| R6 | DP40.37 | back | 0.38 |
+| R4 | DP40.27 | front | 0.68 |
+| R19 | DP40.27 | back | 1.03 |
+| RC3 | DP40.15 | back | 1.05 |
+| RP7 | TYPEC2.1, a shell leg on GND | back | 0.79 |
+
+**Is there a hard figure of JLCPCB? None was found** (30 Dec 2026):
+- The assembly terms name one distance only, 2.5 mm from a body to the board edge. The assembly capabilities page names none for SMD parts beside holes. It says that in the wave "solder is applied only to the designated through-hole components".
+- The 2.03 and 3.05 mm are the steps of JLCDFM's display. No page explains them, and no run was a refusal.
+- 2.5 mm (wave) and 5 mm (selective nozzle) stand in blog articles as advice. If one of these processes is used, the board is under them.
+
+**What can go wrong:** by hand, an iron can touch or remelt the small part, or a bridge can form to it. With a wave the part gets solder it should not have. Both can be seen on the finished board: look at R6, R4, R19 and RC3 and at the parts under 0.5 mm in the table. The four shells and RP7 have the same question, since the soldering of the legs is not published.
 
 **Not drafts, but corrections:**
 - **Feedback inputs of U2** (`tools/rescope/sense.py`): the demand for a short track from pins 1, 16 and 4 to the inductors is gone. Guide s2.11 warns of that place. New errors: open, wrong net, two joints, a joint nearer to the inductor than to a capacitor. A joint that is not at the load is a note with the voltage budgets that hold it. **D: U2.4 fails**, it sits in the pour of LP3.2, 0.68 mm from the inductor and 2.85 mm from CP15. U2.1 and U2.16 pass as notes.
@@ -355,7 +379,16 @@ No check holds the width, so nothing fails without this row. It records why we a
 - If clock and data were at opposite ends of the assumed range, the least set-up would be 5.19 ns (D0) and the least hold 2.38 ns (D1). a85 does not expect that within one chip.
 - The three vias together delay the clock by 30 to 77 ps. Against no via they add at most 0.08 V of peak.
 - With twice the assumed return impedance the low level after the first trough is 0.27 of VDD, over the 0.25 that counts as low.
-- **RS4 before the order:** 22, 27 and 33 ohm are being calculated. If one keeps clock low at 7 ns and lowers the peak, it goes into the schematic for `h14`, the value only.
+- **RS4 before the order, calculated 30 Dec (a85), not decided yet.** He recommends 33 ohm, C295794, the same part as R33:
+
+| RS4, ohm | 10 (now) | 22 | 27 | 33 | 47 | Limit |
+|---|---|---|---|---|---|---|
+| Peak over VDD, V | 1.54 | 0.97 | 0.78 | 0.58 | 0.22 | 0.3 |
+| Clock low at 50 / 45 % duty, ns | 8.38 / 7.38 | 8.22 / 7.22 | 8.15 / 7.15 | 8.06 / 7.06 | 7.87 / 6.87 | 7 |
+| Set-up of D0 / D3, ns | 5.93 / 6.05 | 5.95 / 6.08 | 5.96 / 6.08 | 5.96 / 6.09 | 5.99 / 6.12 | 6 |
+| Hold, worst line, ns, from a typical delay | 3.09 | 2.96 | 2.90 | 2.83 | 2.65 | 2 |
+
+  With 33 ohm the peak is inside the limit from a 25 ohm driver up, with 10 ohm from about 45. It stays not provable. D0 gains only 0.03 ns: its miss comes from ringing on its own line, which has no series resistor.
 - **Remedy, only after the scope at TF1.5 shows more than 0.3 V over VDD:** RS4 from 10 ohm (now C106226) to 47 ohm. By calculation that keeps the peak at 0.22 V in the whole range. The price: clock low 7.87 ns, and 6.87 at 45 % duty, under the 7.
 - All figures: /media/NG/tau-fab/analysis-work/sdio/SD_TABLE.txt. To be repeated on `h13`.
 
