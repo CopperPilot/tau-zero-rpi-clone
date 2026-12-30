@@ -39,7 +39,7 @@ Largest step in 100 ns with the capacitors at their worst. Board h12b. The step 
 
 | Rail (step) | Loop at 300 kHz | Least loop speed that holds the step |
 |---|---|---|
-| VDD_CPU (1.1 to 1.2 A at our 1008 MHz) | 1.60 A | 200 kHz |
+| VDD_CPU (1.1 to 1.2 A at our 1008 MHz) | 1.60 A (h14: 1.58 A) | 200 kHz (h12b) |
 | VDD_SYS (1.6 A) | held | 300 kHz |
 | +1V35 at the memory (0.2 A, published) | held | 100 kHz |
 | +1V8 (0.1 A) | **0.097 A, short** | none in the range |
