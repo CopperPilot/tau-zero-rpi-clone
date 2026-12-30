@@ -147,6 +147,14 @@ def loop(board, root, pcb, cfg, result):
     row["slit_mm2"] = round(slit.area, 6)
     if slit.area > 1e-5:
         result.error(f"[RF] {slit.area:.4f} mm2 of copper in the slit between pins 2 and 3 of the antenna", cfg.antenna, spec["source"])
+    # Between the lands the makers' 0.1 mm, between our own tracks JLCPCB's row "Same-net track spacing". same_net.py measures the tracks themselves.
+    lands = unary_union([p.geom() for p in board.pads if p.ref == cfg.antenna and p.net == cfg.ground]).buffer(1e-4)
+    drawn = everything.intersection(box(*frame.box(spec["track_slit_mm"]))).difference(lands)
+    row["track_slit_mm2"] = round(drawn.area, 6)
+    if drawn.area > 1e-5:
+        _, y, _, v = spec["track_slit_mm"]
+        result.error(f"[RF] {drawn.area:.4f} mm2 of our own copper in the slit of {v - y:g} mm between the tracks at pins 2 and 3 of the antenna",
+                     cfg.antenna, spec["track_slit_source"])
     ground = unary_union(shapes.get(cfg.ground, []))
     plane = filled_planes(root, cfg.ground, {cfg.reference}).get(cfg.reference)
     reach = spec["via_reach_mm"]

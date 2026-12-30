@@ -615,6 +615,7 @@ AB = Abracon AANI-CH-0070, https://www.lcsc.com/datasheet/C50311081.pdf. J p3 = 
 | Board | 40 x 20 | 44 x 19 | 65 x 30 | 65 x 30 | No, so it is measured and tuned |
 
 - **Feed patch:** the drawing decides. By estimate it takes 0.2 to 0.3 nH out of the way from CW29 to the antenna. In the model every 0.3 nH more costs 0.4 to 0.8 dB at worst.
+- **Slit: 0.1 mm between the lands, at least 0.25 mm between our tracks.** The makers draw 0.1 mm all along. JLCPCB's row "Same-net track spacing 0.25 mm" holds for our tracks; for two pads of one net it lists nothing (0.15 mm is for different nets, 0.10 mm the least for the soldermask bridge). The lands fill 0.3 of the 0.4 mm, so only 0.1 mm of the slit gets wider. Estimated: 1.5 to 2.3 fF less, at most +0.2 % in frequency; return loss at worst 4.3 to 4.0 dB (Abracon) and 8.1 to 7.5 dB (Johanson). R9.10 tunes that.
 - **0.3 mm to the edge** makes the strip narrower than drawn, so the loop is larger by calculation: at most -4.1 % in frequency against Johanson's board, +1.9 % against Abracon's. With 0.2 mm it would be -2.8 and +3.0 %. It stays 0.3 mm for the Abracon part. For a Johanson part 0.2 mm would be better.
 - **"At most" holds for the loop alone.** The size of the board, the missing row of vias, parts nearby and a case can shift the antenna further; none of that is calculated.
 
