@@ -43,6 +43,28 @@ Calculated with our plate model, not measured: [table](docs/fab/electrical/TABLE
 | Good for | Supply, recovery from a PC (FEL mode), USB gadget functions | Keyboard, storage, a hub |
 | Not possible | Host mode | Powering the board, USB 3, video |
 
+Both sockets stand 1.39 mm over the board edge. That is meant so: a plug seats fully and does not touch the board.
+
+### For the order: all four edges are routed
+
+JLCPCB adds rails for the assembly, by V-cut for a board of regular shape ([source](https://jlcpcb.com/help/article/how-to-design-multi-color-silkscreen-using-easyeda)). A V-cut is not allowed on any edge of this board.
+
+1. Write this into **PCB Remark** (Advanced Options, at most 200 characters):
+
+   > Route all four board edges, no V-cut: copper is 0.3 mm from the edge. USB-C, HDMI and FPC J1 overhang 1.4 mm: slot the rails there. Use mouse-bite tabs away from the connectors.
+
+2. Keep **Delivery Format** on "Single PCB". "Panel by JLCPCB" offers V-cut as its only panel type.
+3. Choose **Confirm Production file: Yes**. The remark is only a request. Before you release the production, look at the rails on all four edges: USB and HDMI, J1, TF1, header. **Refuse the file if you see:**
+   - a V-cut line on any of the four edges
+   - a rail that is not open in front of the USB-C sockets, HDMI or J1, which all stand over the edge
+   - a tab at a connector
+
+**Why:** the copper comes to 0.30 mm from all four edges. JLCPCB asks for 0.2 mm at a routed edge, which is met, and for 0.4 mm at a V-cut, which is not ([capabilities](https://jlcpcb.com/capabilities/pcb-capabilities)). Distances: [3D check](docs/fab/mechanical.md).
+
+**Two points on which we found nothing published by JLCPCB:**
+- a minimum from a whole plated slot to the edge. The front slots of the USB-C sockets are at 0.51 mm.
+- an exception for sockets that stand over the edge. The [assembly terms](https://jlcpcb.com/help/article/terms-and-conditions-of-jlcpcb-assembly-service), no. 3, ask for 2.5 mm between the body of a part and the edge.
+
 ## Power
 
 **Supply:** a USB-C supply rated 5.1 V and 3 A, which must hold **at least 4.845 V at the TYPEC1 plug under load** (up to 2.3 A). A 5.0 V supply works if it holds that

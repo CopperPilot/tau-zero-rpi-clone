@@ -23968,7 +23968,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "10R"
+		(property "Value" "33R"
 			(at 0 -1.05 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -23981,7 +23981,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/product-detail/C106226.html"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C295794.html"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -24005,7 +24005,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "C106226"
+		(property "LCSC" "C295794"
 			(at 0 0 180)
 			(layer "B.SilkS")
 			(hide yes)
@@ -24018,7 +24018,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "RC0201FR-0710RL"
+		(property "MPN" "RC0201FR-0733RL"
 			(at 0 0 180)
 			(layer "B.SilkS")
 			(hide yes)
