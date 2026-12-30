@@ -379,12 +379,11 @@ The longest neighbours of the clock, all on B.Cu: SDC0_CMD 6.9 mm, UART5_RX_PH3 
 | Limit | at least 7 | at least 6 | at least 2 | high 0.625, low 0.25 | |
 | **Level 2, 50 MHz, the image as built,** 100 ohm by the register table | **4.90** (5.91 without noise) | - | - | **low 0.27** | **missed** |
 | The same, 60 ohm by the other reading | **6.19** (6.88) | - | - | - | **missed** |
-| Level 3, 50 MHz | **6.51** | 6.02 | **1.90** | - | **missed** |
-| Level 3, 46.15 MHz | 7.26 | 6.85 | 2.31 | 0.82 and 0.18 | inside by calculation. **Hold is not provable:** the H616 sheet names no minimum delay |
+| Clock level 3, CMD and data level 2, 50 MHz | **6.51** | 6.02 | **1.90** | - | **missed** |
+| Clock level 3, CMD and data level 2, 46.15 MHz | 7.26 | 6.85 | 2.31 | 0.82 and 0.18 | inside by calculation. **Hold is not provable:** the H616 sheet names no minimum delay |
+| **Clock level 3, CMD and data level 0, 40 MHz: the plan.** Calculated by a85, 40 MHz recommended by the reviewer | 8.76 | 6.88 | 3.35 | - | inside by calculation. Hold stays not provable, for the same reason |
 
-| **Level 3, 40 MHz: the plan** (reviewer's figures) | 8.76 | 8.34 | 3.15 | - | inside by calculation. Hold stays not provable, for the same reason |
-
-**Plan of the coordinator, 30 Dec, `fab/sd-drive`, not built yet:** SD clock at level 3 and 40 MHz, about 13 % slower than 46.15. The levels of the data lines are still being chosen: with a strong driver they ring far over the 0.3 V, up to 2.57 V in the worst reading of the manual, and they have no series resistor. With this firmware the 7 ns would hold; the row then has to be read again with the figures of `h14`.
+**Plan of the coordinator, 30 Dec, `fab/sd-drive`, not built yet:** SD clock at level 3, CMD and data at level 0, 40 MHz, about 13 % slower than 46.15. The low level of the data lines is chosen because they have no series resistor and ring with a strong driver: up to 2.57 V over VDD at level 2 in the worst reading of the manual, 0.3 V allowed. With this firmware the 7 ns would hold; the row then has to be read again with the figures of `h14`.
 
 **The reviewer, 30 Dec: enough support, under two conditions.** `h13` meets the rest of NVIDIA's table 11-3 too (length at most 150 mm, skew at most 15.9 mm, spacing 3 or 4 times the dielectric height), and this row says so with measured figures. **Measured on `h13`: length, skew and vias are met, the spacing is missed.** And the source has to be one that BRIEF names: a data sheet, an interface standard or a measured H616 board. **The coordinator, 30 Dec:** the guide of another SoC is not clearly one of them. The row is accepted if the SD Physical Layer limits at 50 MHz are met with the delay and reflection of three vias. Then the standard is the source and NVIDIA the comparison. **That condition is not met as worded, see the calculation below.**
 
