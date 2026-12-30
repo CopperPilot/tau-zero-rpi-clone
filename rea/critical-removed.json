@@ -1,5 +1,20 @@
 [
  {
+  "reason": "CP15 (1 uF at +1V35, 9.1 mm from its ball) is removed, 30 Dec 2026. No maker's count needs it: CP10 is the 10 uF at the PMIC, CS21 the 10 uF at the SoC (docs/fab/electrical/TABLES.md 2b).",
+  "names": [
+   "bodies.C170153.CP15.minimum_gap_mm",
+   "body.CP15"
+  ]
+ },
+ {
+  "reason": "CS5 and CS7 are 2.2 uF now (C5140319, Murata GRM035C80J225), 30 Dec 2026, as the H616 guide p9 draws near the balls. The larger body (+/-0.09 mm) and the gap of 0.2 mm have rows under the new code. The land drawing of the GRM033 does not fit the new part.",
+  "names": [
+   "bodies.C170153.CS7.minimum_gap_mm",
+   "bodies.C85923.CS5.minimum_gap_mm",
+   "land_part.CS5"
+  ]
+ },
+ {
   "reason": "TF1 is ordered as C49260564, DM3AT-SF-PEJM5(21), 30 Dec 2026, a sister part of C114218. Its body, taken from the drawing of C114218, has a row under the new code.",
   "names": [
    "assembly_body.C114218"

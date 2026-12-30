@@ -9,7 +9,7 @@ Normal start and full load are inside the limits **if the assumed numbers below 
 pages in `PARTS` of that file. It covers milliseconds. It shows no ringing, no control loop stability, no heating of a switch, and nothing inside the SoC.
 
 Assumed, not sourced: converter efficiency (90 % for U8 and U3, 80 % for the board), when the PMIC starts its rails, 2.6 A as the most that U8 delivers at 4.3 V in,
-and constant-power loads. The PMIC also charges the core rails, 130 uF nominal since C54 is 47 uF and CS7 1 uF. That is up to 0.03 A at the plug if they rise in 1 ms.
+and constant-power loads. The PMIC also charges the core rails, 136 uF nominal since C54 is 47 uF and CS5, CS7 and CS22 are 2.2 uF. Calculated again with it on 30 Dec: no figure below changes. That is up to 0.03 A at the plug if they rise in 1 ms.
 The rise time is not published. In 0.05 ms the start after 6 ms would take about 0.33 A and +5V would dip by 0.03 V, 0.006 V of it from the larger C54. At full load it gives 4.665 V on +5V, the separate DC budget (`load_floors.py`) 4.659 V.
 
 ## Results

@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def audit():
     source = ROOT / "docs/rescope/lands-v295/c170153.json"
-    codes = dict.fromkeys("CD2 CD3 CD4 CD5 CP12 CP15 CS7 CS11 CS14 CW27".split(), "C170153")
+    codes = dict.fromkeys("CD2 CD3 CD4 CD5 CP12 CS11 CS14 CW27".split(), "C170153")
     # The analogue decouplers moved from the Murata land to this library land with their new values.
     codes |= {"CS8": "C76932", "CS9": "C326573", "CS10": "C326573"}
 

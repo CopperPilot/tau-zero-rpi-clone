@@ -105,7 +105,8 @@ Pins of two-terminal parts are trivially numbered 1/2. Lands were compared only 
 |---|---|---|---|---|---|---|---|---|
 | C4,CP11,CS12,C56,C57 | C335103 | GRM035R60J475ME15D | 4.7uF | lcsc:C_0201_0603Metric_C335103 | MATCH (LCSC record: 4.7uF X5R 6.3 V) | NOT VERIFIED vs maker land pattern | 275088 | on rails below 4 V only (check the net before reuse). CS12, C56 and C57 since 30 Dec, at 1.8 V. Land against Murata GRM035R60J475ME15-01A p26, row +/-0.09: gap 0.29 (0.23 to 0.30), length 0.35 (0.25 to 0.35), width 0.40 mm (0.30 to 0.40) |
 | C3, C52, C55 (changed/new) | C6204143 | GRM035R61C225ME01D | 2.2uF | lcsc:C_0201_0603Metric_C335103 | PASS: Murata GRM035R61C225ME01D sheet p1 gives 0603M (0201) 0.6x0.3x0.5 mm, X5R, DC 16 V, 2.2 uF +-20%, -55 to 85 C, "Limited application: for only mobile devices" | NOT VERIFIED vs maker land pattern (footprint shares the 4.7uF pad set, 0.35x0.4 at +-0.32) | 8574 | C3 and C52 on ACC_5V (31% of rating), C55 on +5V (up to 5.4 V, 34% of rating). DC-bias curve not in the sheet; capacitance at 5 V not quantified. The "mobile devices only" limitation is a Murata application note: flag for a product that is not mobile equipment. |
-| CD2-CD5,CP12,CP15,CS7,CS11,CS14,CW27; CS19 on the land of C85923 | C170153 | CL03A105MP3NSNC | 1uF | lcsc:C_0201_0603Metric; CS19 lcsc:C_Murata_GRM033_KE14 | MATCH (LCSC record: Capacitance=1uF; Temperature Coefficient=X5R; Tolerance=±20%; Voltage ) | NOT VERIFIED vs maker land pattern | 450195 |  |
+| CS5, CS7, CS22 (30 Dec) | C5140319 | GRM035C80J225ME01D | 2.2uF | lcsc:C_0201_0603Metric_C335103 | PASS: Murata product page, 30 Dec 2026: 0603M (0201) 0.6 x 0.3 mm +/-0.09, 0.5 +/-0.05 mm high, X6S, DC 6.3 V, 2.2 uF +/-20 %, -55 to 105 C, in production, for consumer and industrial equipment | Land of the GRM035: gap 0.29 (0.23 to 0.30), length 0.35 (0.25 to 0.35), width 0.40 mm (0.30 to 0.40) | 39029 can be ordered, 30 Dec | 0.93 uF left at worst at 0.95 V, TABLES.md 2g. $0.17 each. Row written by the author of the change; second reader: open |
+| CD2-CD5,CP12,CS11,CS14,CW27; CS19 on the land of C85923 | C170153 | CL03A105MP3NSNC | 1uF | lcsc:C_0201_0603Metric; CS19 lcsc:C_Murata_GRM033_KE14 | MATCH (LCSC record: Capacitance=1uF; Temperature Coefficient=X5R; Tolerance=±20%; Voltage ) | NOT VERIFIED vs maker land pattern | 450195 |  |
 | CD16 | C85901 | GRM0335C1H2R2CA01D | 2.2pF | lcsc:C_0201_0603Metric | MATCH (LCSC record: Capacitance=2.2pF; Temperature Coefficient=C0G; Voltage Rating=50V) | NOT VERIFIED vs maker land pattern | 17906 |  |
 | CE1 | C285110 | 0201B332K500NT | 3.3nF | lcsc:C_0201_0603Metric | MATCH (LCSC record: Capacitance=3.3nF; Temperature Coefficient=X7R; Tolerance=±10%; Voltag) | NOT VERIFIED vs maker land pattern | 25106 | dV/dt cap of U6, 3.3n 50 V ok |
 | CP13, CS20 (new on fab/lradc-1n) | C272854 | CC0201KRX7R8BB102 | 1nF | lcsc:C_0201_0603Metric | MATCH (LCSC record: Capacitance=1nF; Temperature Coefficient=X7R; Tolerance=±10%; Voltage ) | NOT VERIFIED vs maker land pattern | 155320 |  |
@@ -114,7 +115,7 @@ Pins of two-terminal parts are trivially numbered 1/2. Lands were compared only 
 | CS8 | C76932 | GRM033R60J224ME15D | 220nF | lcsc:C_0201_0603Metric | MATCH (LCSC record: Capacitance=220nF; Temperature Coefficient=X5R; Tolerance=±20%; Voltag) | NOT VERIFIED vs maker land pattern | 276966 |  |
 | CS9,CS10 | C326573 | CC0201KRX5R5BB474 | 470nF | lcsc:C_0201_0603Metric | MATCH (LCSC record: Capacitance=470nF; Temperature Coefficient=X5R; Tolerance=±10%; Voltag) | NOT VERIFIED vs maker land pattern | 75064 |  |
 | CW20,CW21 | C541209 | CC0201JRNPO9BN240 | 24pF | lcsc:C_0201_0603Metric | MATCH (LCSC record: Capacitance=24pF; Temperature Coefficient=NP0; Tolerance=±5%; Voltage ) | NOT VERIFIED vs maker land pattern | 7262 | xtal load for YW1 (CL 16 pF per HSX321S p1): 24p+stray, plausible, not measured |
-| C12,C42,CC2,CC4-CC6,CC8,CD6-CD15,CH1,CP14,CP27,CS5,CS13,CS15-CS18,CU7,CW24,CW26 | C85923 | GRM033C71C104KE14D | 100nF | lcsc:C_Murata_GRM033_KE14 | MATCH (LCSC record: Capacitance=100nF; Temperature Coefficient=X7S; Tolerance=±10%; Voltag) | NOT VERIFIED vs maker land pattern | 1405135 | 16 V ok on all nets (max 5 V) |
+| C12,C42,CC2,CC4-CC6,CC8,CD6-CD15,CH1,CP14,CP27,CS13,CS15-CS18,CU7,CW24,CW26 | C85923 | GRM033C71C104KE14D | 100nF | lcsc:C_Murata_GRM033_KE14 | MATCH (LCSC record: Capacitance=100nF; Temperature Coefficient=X7S; Tolerance=±10%; Voltag) | NOT VERIFIED vs maker land pattern | 1405135 | 16 V ok on all nets (max 5 V) |
 | C11,C16,C17,CC1,CD1,CP2-CP5,CP7,CP8,CP10,CS4,CS6,CS21 | C15525 | CL05A106MQ5NUNC | 10uF | lcsc:C_0402_1005Metric_C15525 | MATCH (LCSC record: 10uF X5R 6.3 V) | NOT VERIFIED vs maker land pattern | see stock table | rails below 4 V only |
 | CC7, CH2, CU4, C50, C59 (changed/new) | C315248 | CL05A106MP5NUNC | 10uF | lcsc:C_0402_1005Metric_C15525 | PASS: Samsung CL05A106MP5NUNC spec sheet p1: 0402, X5R, 10 uF +-20%, rated 10 V, 1.0x0.5x0.5 mm (+-0.2), terminal 0.25 +-0.10 | NOT VERIFIED vs maker land pattern | 526632 | CC7, CU4, C50 on +5V1 (U8 out), CH2 on HDMI_5V, C59 on +5V at the output of U6 (30 Dec, 5.36 V at most): 50 to 54% of rating, no longer the 79% warning. The DC-bias curve is in `tools/rescope/make_critical.py` (the 6.3 V part lost about 76%). |
 | C58 (new 30 Dec) | C307331 | CL05B104KB54PNC | 100nF | lcsc:C_0402_1005Metric_C15525 | MATCH (LCSC record: 100nF X7R 50 V) | Land of the 10 uF parts: 0.07 mm wider than Samsung's table for 1005 ±0.05 (CL05A106MQ5NUNC p33), gap and length inside | see stock table | TYPEC1_VBUS at the input pin of U6. TI asks for twice the input voltage (SLVSFC9C p60 to 62); the other 100 nF part is 16 V |
@@ -132,6 +133,7 @@ Pins of two-terminal parts are trivially numbered 1/2. Lands were compared only 
 | RW20 | C100162 | CR0201JH0220G | 22R | lcsc:R_0201_0603Metric | MATCH (LCSC record) | NOT VERIFIED vs maker land pattern | 807 | UniOhm CR0201, uses the Yageo-named footprint (same 0201 pads) |
 | R15,R32,R44,R46,R48,R49,RC1,RC3,RW21 | C106224 | RC0201FR-07100KL | 100k | lcsc:R_Yageo_RC0201 | MATCH (LCSC record) | NOT VERIFIED vs maker land pattern | 827709 |  |
 | R5,R6,R19,R20,R23,R38,R39,R53,R56,RC4,RC5,RD6,RH3,RH13,RH14,RS7,RS9,RW9,RW22 | C106225 | RC0201FR-0710KL | 10k | lcsc:R_Yageo_RC0201 | MATCH (LCSC record) | NOT VERIFIED vs maker land pattern | 2347550 | R56 (100k until 29 Dec) holds EN of U10 low |
+| RS10-RS14 | C295718 | RC0201FR-07120RL | 120R | lcsc:R_Yageo_RC0201 | LCSC record to be read with the stock | NOT VERIFIED vs maker land pattern | see stock table | In CMD and D0 to D3 of the SD card, 30 Dec. Row written by the author of the change |
 | R33, RS4 | C295794 | RC0201FR-0733RL | 33R | lcsc:R_Yageo_RC0201 | MATCH (LCSC record, 30 Dec) | NOT VERIFIED vs maker land pattern | 374480 | R33 new on fab/ds-parts, RS4 on fab/rs4-33 (was C106226, 10R); row written by the author of the change |
 | CW29 | C1329438 | LQP03HQ2N2B02D | 2.2nH | lcsc:C_0201_0603Metric | MATCH (LCSC record) | Body 0.6 x 0.3 mm, Murata sheet | 46362 | Fitted since 30 Dec 2026. A coil, in spite of its name |
 | R10 | C541189 | CC0201CRNPO9BN5R1 | 5.1pF | lcsc:R_Yageo_RC0201 | MATCH (LCSC record) | Body 0.6 x 0.3 mm as the resistor, Yageo CC sheet | 12359 | A capacitor since 30 Dec 2026, in spite of its name |
@@ -151,7 +153,7 @@ Pins of two-terminal parts are trivially numbered 1/2. Lands were compared only 
 | R47,RE1 | C327390 | RC0201FR-07374KL | 374k | lcsc:R_Yageo_RC0201 | MATCH (LCSC record) | NOT VERIFIED vs maker land pattern | 7271 |  |
 | R7 | C327392 | RC0201FR-072KL | 2k | lcsc:R_Yageo_RC0201 | MATCH (LCSC record) | NOT VERIFIED vs maker land pattern | 166894 |  |
 | RP6 | C57784 | RC0201FR-07510RL | 510R | lcsc:R_Yageo_RC0201 | MATCH (LCSC record) | NOT VERIFIED vs maker land pattern | 462953 |  |
-| RD4,RH6,RS1 | C77623 | RC0201FR-07100RL | 100R | lcsc:R_Yageo_RC0201 | MATCH (LCSC record) | NOT VERIFIED vs maker land pattern | 1237694 |  |
+| RD4,RH6,RS1,RW11-RW15 | C77623 | RC0201FR-07100RL | 100R | lcsc:R_Yageo_RC0201 | MATCH (LCSC record) | NOT VERIFIED vs maker land pattern | 1237694 |  |
 | RE2 | C851667 | RC0201DR-071K27L | 1.27k | lcsc:R_Yageo_RC0201 | MATCH (LCSC record) | NOT VERIFIED vs maker land pattern | 3929 |  |
 | R41,R51 | C852211 | RT0201BRD0710KL | 10k | lcsc:R_Yageo_RT0201 | MATCH (LCSC record) | NOT VERIFIED vs maker land pattern | see stock table | R51 10k thin film; second 10k code (RC0201 C106225) used elsewhere, both fine |
 | R40 | C852795 | RT0402BRD0745K3L | 45.3k | lcsc:R_Yageo_RT0402 | MATCH (LCSC record) | NOT VERIFIED vs maker land pattern | 10632 | divider for U8 (R50 90.9k/R51 10k -> 5.05 V, VFB 0.5 V TPS63802 p5) / U3 (R40 45.3k/R41 10k -> 3.32 V, Vout=0.6(1+R1/R2) AN_SY8089/A Rev 0.9A application section) |
@@ -236,9 +238,9 @@ Quantity: 5 boards plus a spare allowance chosen by this audit: +20 for 0201/040
 | C272854 | CC0201KRX7R8BB102 | CP13, CS20 | 2 | 30 | 154940 | 148700 | extended | ok |
 | C190183 | CC0201KRX5R6BB104 | CS3 | 1 | 25 | 1958680 | not read | extended | ok |
 | C295802 | RC0201FR-07470RL | R8, R9 | 2 | 30 | 180355 | 101400 | extended | ok |
-| C170153 | CL03A105MP3NSNC | CD2..CW27 (11) | 11 | 75 | 446205 | 386400 | extended | ok |
+| C170153 | CL03A105MP3NSNC | CD2..CW27 (9) | 9 | 65 | 446205 | 386400 | extended | ok |
 | C327392 | RC0201FR-072KL | R7 | 1 | 25 | 163150 | 12100 | extended | ok |
-| C85923 | GRM033C71C104KE14D | C12..CW26 (30) | 30 | 170 | 1403293 | 1304700 | extended | ok |
+| C85923 | GRM033C71C104KE14D | C12..CW26 (29) | 29 | 165 | 1403293 | 1304700 | extended | ok |
 | C335103 | GRM035R60J475ME15D | C4, CP11, CS12, C56, C57 | 5 | 45 | 269348 | 150130 | extended | ok |
 | C155745 | RC0201FR-07240RL | RD1, RD5 | 2 | 30 | 274251 | 245400 | extended | ok |
 | C76932 | GRM033R60J224ME15D | CS8 | 1 | 25 | 277706 | 267700 | extended | ok |
@@ -253,7 +255,9 @@ Quantity: 5 boards plus a spare allowance chosen by this audit: +20 for 0201/040
 | C57784 | RC0201FR-07510RL | RP6 | 1 | 25 | 452939 | 438000 | extended | ok |
 | C138163 | RC0201FR-07200KL | RP3 | 1 | 25 | 550588 | 505200 | extended | ok |
 | C142018 | RC0201FR-072K2L | RP5, RP7 | 2 | 30 | 952224 | 870100 | extended | ok |
-| C77623 | RC0201FR-07100RL | RD4, RH6, RS1 | 3 | 35 | 1214034 | 846800 | extended | ok |
+| C5140319 | GRM035C80J225ME01D | CS5, CS7, CS22 | 3 | 35 | 39029 can be ordered (30 Dec) | not read | extended | ok |
+| C295718 | RC0201FR-07120RL | RS10-RS14 | 5 | 45 | not read yet | not read yet | extended | **OPEN** until the stock is read |
+| C77623 | RC0201FR-07100RL | RD4, RH6, RS1, RW11-RW15 | 8 | 60 | 1214034 | 846800 | extended | ok |
 | C130719 | NCD0402R1 | D1 | 1 | 7 | 274599 | 224100 | extended | ok |
 | C138165 | RC0201FR-071KL | RD2, RD3 | 2 | 30 | 1385370 | 604200 | extended | ok |
 | C62164 | 0201CG180J500NT | CS1, CS2 | 2 | 30 | 1203810 | 1010600 | extended | ok |

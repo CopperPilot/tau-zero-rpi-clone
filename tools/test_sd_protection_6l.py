@@ -10,6 +10,7 @@ from rescope.sd_protection import measure
 
 ROOT = Path(__file__).resolve().parents[1]
 BOARD = ROOT / "hardware/tau-zero-rpi-clone.kicad_pcb"
+DATA = [("U1.J3", "RS10.2", "RS10.1", "TF1.7"), ("U1.J2", "RS11.2", "RS11.1", "TF1.8"), ("U1.L3", "RS12.2", "RS12.1", "TF1.1"), ("U1.L2", "RS13.2", "RS13.1", "TF1.2")]
 
 
 def test_sd_protection_leads_and_return():
@@ -27,7 +28,7 @@ def test_sd_protection_leads_and_return():
 
 def test_sd_protection_requires_exact_assignment(tmp_path):
     cfg = json.loads((ROOT / "rea/clamps-sd-6l.json").read_text())
-    cfg["branches"]["SDC0_D1"]["load"] = "U1.J3"
+    cfg["branches"]["TF_D1"]["load"] = "RS10.1"
     (tmp_path / "rea").mkdir()
     (tmp_path / "rea/clamps-sd-6l.json").write_text(json.dumps(cfg))
     with pytest.raises(ValueError):
@@ -40,8 +41,7 @@ def test_sd_board_flight_includes_both_clock_legs_and_all_card_data():
     from rescope.control_paths import STORAGE_MM
 
     ref = ("U1.K1", "RS4.2", "RS4.1", "TF1.5")
-    group = [ref, ("U1.K3", "TF1.3"), ("U1.J3", "TF1.7"), ("U1.J2", "TF1.8"),
-             ("U1.L3", "TF1.1"), ("U1.L2", "TF1.2")]
+    group = [ref, ("U1.K3", "RS14.2", "RS14.1", "TF1.3"), *DATA]
     timing = route_paths.measure(BOARD, group, reference_path=ref, max_skew_ps=120., max_mm={ref: STORAGE_MM})
     assert timing["passed"], timing
     names = ("CLK", "CMD", "D0", "D1", "D2", "D3")
@@ -116,9 +116,8 @@ def test_sd_lengths_of_the_soc_layout_guide():
     from rea_hardware import route_paths, routing
 
     ref = ("U1.K1", "RS4.2", "RS4.1", "TF1.5")
-    data = [("U1.J3", "TF1.7"), ("U1.J2", "TF1.8"), ("U1.L3", "TF1.1"), ("U1.L2", "TF1.2")]
-    clock, *rows = route_paths.measure(BOARD, [ref, *data], reference_path=ref, max_skew_ps=1e4, max_mm={ref: 1e3})["paths"]
-    off = {pads: round(row["board_mm"] - clock["board_mm"], 2) for pads, row in zip(data, rows, strict=True)}
+    clock, *rows = route_paths.measure(BOARD, [ref, *DATA], reference_path=ref, max_skew_ps=1e4, max_mm={ref: 1e3})["paths"]
+    off = {pads: round(row["board_mm"] - clock["board_mm"], 2) for pads, row in zip(DATA, rows, strict=True)}
     assert max(map(abs, off.values())) < 12.7, off
     board = routing.load(BOARD)
     net = next(p.net for p in board.pads if (p.ref, p.num) == ("U1", "K1"))

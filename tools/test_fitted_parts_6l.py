@@ -302,8 +302,8 @@ def test_socket_hatches_align_with_native_copper_rules():
     assert profile["shared_edges_mm"] == {"side_start": {"10": .75}, "side_middle": {"10": .75}}
     pins = data["pin_tables"]["TF1"]["pins"]
     assert [pins[str(i)]["net"] for i in range(1, 10)] == [
-        "SDC0_D2", "SDC0_D3", "SDC0_CMD", "+3V3", "SDC0_CLK", "GND",
-        "SDC0_D0", "SDC0_D1", "SDC0_DET_N"]
+        "TF_D2", "TF_D3", "TF_CMD", "+3V3", "SDC0_CLK", "GND",
+        "TF_D0", "TF_D1", "SDC0_DET_N"]
     assert pins["11"]["name"] == "SW_A" and pins["11"]["net"] == "GND"
 
 

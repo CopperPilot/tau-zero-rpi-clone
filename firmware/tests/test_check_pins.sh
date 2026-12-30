@@ -230,4 +230,7 @@ netcase "U10 without its output capacitors"  "value:C56+C57:100nF" "capacitor at
 netcase "U10 output capacitors not fitted"   "dnp:C56+C57:-" "capacitor at"
 netcase "U10 without its input capacitor"    "move:C55.1:-" "capacitor at"
 netcase "pull-down on SDIO D2 (radio to gSPI)" "move:R15.1:WL_SDIO_D2" "WL_SDIO_D2 also reaches R15.1"
+netcase "the same behind RW13, at the radio"  "move:R15.1:UW1_D2" "WL_SDIO_D2 also reaches R15.1"
+netcase "RW13 not fitted"                    "dnp:RW13:-" "PG4"
+netcase "card D0 resistor on the D1 line"    "move:RS10.1:TF_D1" "PF1"
 echo; echo "$pass passed, $failn failed"; [ "$failn" = 0 ]

@@ -36,13 +36,14 @@ VOLT = {  # last part of the net name: V
     "Net-(U4-ILIM)": OUT, "Net-(U9-ILIM)": OUT, "Net-(U5-ILIM)": OUT, "WL_REG_ON": IO, "BT_REG_ON": IO, "AP_WAKE_BT": IO, "WL_LPO": V33, "AP_RESET_N": V18,
     "USB1_VBUS_EN": V33, "HHPD": IO, "STATUS_LED": IO, "Net-(U1B-PC5)": IO, "UART0_TX_PH0": IO, "UART0_RX_PH1": IO, "HDMI_CEC": IO, "HCEC": IO,
     "WL_SDIO_CLK": IO, "Net-(U1B-PG0)": IO, "SDC0_CLK": IO, "Net-(U1B-PF2)": IO, "Net-(U3-FB)": V33, "Net-(U8-FB)": OUT, "Net-(U3-EN)": IO, "Net-(U8-EN)": FIVE,
+    **{f"{bus}_{line}": IO for bus in ("SDC0", "TF", "WL_SDIO", "UW1") for line in ("CMD", "D0", "D1", "D2", "D3")},
 }
 CAPS = {  # order code: rated V, dielectric, tolerance in % (or pF). Read from the makers' part numbers, see docs/fab/parts-audit.md
     "C62164": (50, "C0G", "5"), "C541209": (50, "NP0", "5"), "C541189": (50, "NP0", "0.25 pF"), "C85901": (50, "C0G", "0.25 pF"), "C285110": (50, "X7R", "10"),
     "C190183": (10, "X5R", "10"), "C326573": (6.3, "X5R", "10"), "C272854": (25, "X7R", "10"), "C170153": (10, "X5R", "20"), "C85923": (16, "X7S", "10"),
     "C76932": (6.3, "X5R", "20"), "C335103": (6.3, "X5R", "20"), "C6204143": (16, "X5R", "20"), "C307331": (50, "X7R", "10"), "C315248": (10, "X5R", "20"),
     "C15525": (6.3, "X5R", "20"), "C368809": (10, "X5R", "10"), "C59461": (6.3, "X5R", "20"), "C86295": (10, "X5R", "20"), "C96446": (25, "X5R", "20"),
-    "C140782": (6.3, "X5R", "20"),
+    "C140782": (6.3, "X5R", "20"), "C5140319": (6.3, "X6S", "20"),
     # KEMET T2004_T490 (2026-10-26) p7: at most 5.0 V recommended at any temperature. Rating above 40 C: 5.0 V by the table, by the chart a line from 10 V at 40 C to 5 V at 85 C
     "C696794": (5., "tantalum, MnO2", "20"),
     "C600583": (10, "tantalum, polymer", "20"),      # KEMET T2076_T52X-530 (2026-12-03) p7 and p24: 10 V up to 105 C. Recommended 9.0 V, p32
@@ -51,6 +52,7 @@ SIZE = {"RC0201": (.050, 125), "RT0201": (.050, 125), "RT0402": (.0625, 155)}   
 SPECIAL = {  # ref: (W, what happens)
     "RS4": (.012, "charging of 20 pF at 50 MHz, C V2 f, all of it counted here"), "R33": (.012, "charging of 20 pF at 50 MHz, C V2 f, all of it counted here"),
     "RH6": (.0001, "CEC is open drain, 27 kOhm pull-ups at both ends: at most 0.26 mA"), "RW20": (.001, "in series with the 26 MHz crystal; power assumed"),
+    **dict.fromkeys([f"RS1{n}" for n in range(5)] + [f"RW1{n}" for n in range(1, 6)], (.012, "charging of 20 pF at 50 MHz, C V2 f, as for a clock: a data line does at most half of it")),
 }
 
 

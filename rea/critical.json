@@ -402,6 +402,20 @@
       "source": "Samsung CL05A106MQ5NUNC p33, reflow \u00b10.20 mm",
       "spacing_class": "0402"
     },
+    "C3": {
+      "lcsc": "C6204143",
+      "minimum_gap_mm": 0.2,
+      "size_mm": [
+        0.6,
+        0.3
+      ],
+      "max_size_mm": [
+        0.69,
+        0.39
+      ],
+      "spacing_class": "0201",
+      "source": "Murata GRM035R61C225ME01-01A p1, 0.6 +/-0.09 x 0.3 +/-0.09 mm, 0.5 +/-0.05 mm high"
+    },
     "C4": {
       "lcsc": "C335103",
       "minimum_gap_mm": 0.2,
@@ -570,6 +584,20 @@
       "source": "Murata GRM033C71C104KE14-01A pp.1,25, reflow \u00b10.03 mm row",
       "spacing_class": "0201"
     },
+    "C52": {
+      "lcsc": "C6204143",
+      "minimum_gap_mm": 0.2,
+      "size_mm": [
+        0.6,
+        0.3
+      ],
+      "max_size_mm": [
+        0.69,
+        0.39
+      ],
+      "spacing_class": "0201",
+      "source": "Murata GRM035R61C225ME01-01A p1, 0.6 +/-0.09 x 0.3 +/-0.09 mm, 0.5 +/-0.05 mm high"
+    },
     "C54": {
       "lcsc": "C140782",
       "minimum_gap_mm": 0.2,
@@ -583,6 +611,20 @@
       ],
       "spacing_class": "0603",
       "source": "Murata GRM188R60J476ME15-01A p2, 1.6 +/-0.2 x 0.8 +/-0.2 mm"
+    },
+    "C55": {
+      "lcsc": "C6204143",
+      "minimum_gap_mm": 0.2,
+      "size_mm": [
+        0.6,
+        0.3
+      ],
+      "max_size_mm": [
+        0.69,
+        0.39
+      ],
+      "spacing_class": "0201",
+      "source": "Murata GRM035R61C225ME01-01A p1, 0.6 +/-0.09 x 0.3 +/-0.09 mm, 0.5 +/-0.05 mm high"
     },
     "C56": {
       "lcsc": "C335103",
@@ -1036,18 +1078,6 @@
       "source": "Murata GRM033C71C104KE14-01A pp.1,25, reflow \u00b10.03 mm row",
       "spacing_class": "0201"
     },
-    "CP15": {
-      "lcsc": "C170153",
-      "size_mm": [
-        0.6,
-        0.3
-      ],
-      "source": "Samsung CL03A105MP3NSNC reference sheet A, 0.60 and 0.30 \u00b10.05 mm",
-      "max_size_mm": [
-        0.65,
-        0.35
-      ]
-    },
     "CP2": {
       "lcsc": "C15525",
       "size_mm": [
@@ -1324,6 +1354,20 @@
       "source": "Samsung CL05A106MQ5NUNC p33, reflow \u00b10.20 mm",
       "spacing_class": "0402"
     },
+    "CS22": {
+      "lcsc": "C5140319",
+      "minimum_gap_mm": 0.2,
+      "size_mm": [
+        0.6,
+        0.3
+      ],
+      "max_size_mm": [
+        0.69,
+        0.39
+      ],
+      "spacing_class": "0201",
+      "source": "Murata product page of GRM035C80J225ME01, 30 Dec 2026, 0.6 +/-0.09 x 0.3 +/-0.09 mm, 0.5 +/-0.05 mm high"
+    },
     "CS4": {
       "lcsc": "C15525",
       "size_mm": [
@@ -1339,18 +1383,18 @@
       "spacing_class": "0402"
     },
     "CS5": {
-      "lcsc": "C85923",
+      "lcsc": "C5140319",
+      "minimum_gap_mm": 0.2,
       "size_mm": [
         0.6,
         0.3
       ],
       "max_size_mm": [
-        0.63,
-        0.33
+        0.69,
+        0.39
       ],
-      "minimum_gap_mm": 0.2,
-      "source": "Murata GRM033C71C104KE14-01A pp.1,25, reflow \u00b10.03 mm row",
-      "spacing_class": "0201"
+      "spacing_class": "0201",
+      "source": "Murata product page of GRM035C80J225ME01, 30 Dec 2026, 0.6 +/-0.09 x 0.3 +/-0.09 mm, 0.5 +/-0.05 mm high"
     },
     "CS6": {
       "lcsc": "C15525",
@@ -1367,16 +1411,18 @@
       "spacing_class": "0402"
     },
     "CS7": {
-      "lcsc": "C170153",
+      "lcsc": "C5140319",
+      "minimum_gap_mm": 0.2,
       "size_mm": [
         0.6,
         0.3
       ],
-      "source": "Samsung CL03A105MP3NSNC reference sheet A, 0.60 and 0.30 \u00b10.05 mm",
       "max_size_mm": [
-        0.65,
-        0.35
-      ]
+        0.69,
+        0.39
+      ],
+      "spacing_class": "0201",
+      "source": "Murata product page of GRM035C80J225ME01, 30 Dec 2026, 0.6 +/-0.09 x 0.3 +/-0.09 mm, 0.5 +/-0.05 mm high"
     },
     "CS8": {
       "lcsc": "C76932",
@@ -2678,6 +2724,76 @@
       "source": "Yageo RC0201 body table",
       "spacing_class": "0201"
     },
+    "RS10": {
+      "lcsc": "C295718",
+      "minimum_gap_mm": 0.2,
+      "size_mm": [
+        0.6,
+        0.3
+      ],
+      "max_size_mm": [
+        0.63,
+        0.33
+      ],
+      "spacing_class": "0201",
+      "source": "Yageo RC_L datasheet, RC0201 outline, 0.60 \u00b10.03 x 0.30 \u00b10.03 mm"
+    },
+    "RS11": {
+      "lcsc": "C295718",
+      "minimum_gap_mm": 0.2,
+      "size_mm": [
+        0.6,
+        0.3
+      ],
+      "max_size_mm": [
+        0.63,
+        0.33
+      ],
+      "spacing_class": "0201",
+      "source": "Yageo RC_L datasheet, RC0201 outline, 0.60 \u00b10.03 x 0.30 \u00b10.03 mm"
+    },
+    "RS12": {
+      "lcsc": "C295718",
+      "minimum_gap_mm": 0.2,
+      "size_mm": [
+        0.6,
+        0.3
+      ],
+      "max_size_mm": [
+        0.63,
+        0.33
+      ],
+      "spacing_class": "0201",
+      "source": "Yageo RC_L datasheet, RC0201 outline, 0.60 \u00b10.03 x 0.30 \u00b10.03 mm"
+    },
+    "RS13": {
+      "lcsc": "C295718",
+      "minimum_gap_mm": 0.2,
+      "size_mm": [
+        0.6,
+        0.3
+      ],
+      "max_size_mm": [
+        0.63,
+        0.33
+      ],
+      "spacing_class": "0201",
+      "source": "Yageo RC_L datasheet, RC0201 outline, 0.60 \u00b10.03 x 0.30 \u00b10.03 mm"
+    },
+    "RS14": {
+      "lcsc": "C295718",
+      "minimum_gap_mm": 0.2,
+      "size_mm": [
+        0.6,
+        0.3
+      ],
+      "max_size_mm": [
+        0.63,
+        0.33
+      ],
+      "spacing_class": "0201",
+      "source": "Yageo RC_L datasheet, RC0201 outline, 0.60 \u00b10.03 x 0.30 \u00b10.03 mm"
+    },
     "RS3": {
       "lcsc": "C295786",
       "size_mm": [
@@ -2750,6 +2866,76 @@
     },
     "RW10": {
       "lcsc": "C273283",
+      "size_mm": [
+        0.6,
+        0.3
+      ],
+      "max_size_mm": [
+        0.63,
+        0.33
+      ],
+      "minimum_gap_mm": 0.2,
+      "source": "Yageo RC0201 body table",
+      "spacing_class": "0201"
+    },
+    "RW11": {
+      "lcsc": "C77623",
+      "size_mm": [
+        0.6,
+        0.3
+      ],
+      "max_size_mm": [
+        0.63,
+        0.33
+      ],
+      "minimum_gap_mm": 0.2,
+      "source": "Yageo RC0201 body table",
+      "spacing_class": "0201"
+    },
+    "RW12": {
+      "lcsc": "C77623",
+      "size_mm": [
+        0.6,
+        0.3
+      ],
+      "max_size_mm": [
+        0.63,
+        0.33
+      ],
+      "minimum_gap_mm": 0.2,
+      "source": "Yageo RC0201 body table",
+      "spacing_class": "0201"
+    },
+    "RW13": {
+      "lcsc": "C77623",
+      "size_mm": [
+        0.6,
+        0.3
+      ],
+      "max_size_mm": [
+        0.63,
+        0.33
+      ],
+      "minimum_gap_mm": 0.2,
+      "source": "Yageo RC0201 body table",
+      "spacing_class": "0201"
+    },
+    "RW14": {
+      "lcsc": "C77623",
+      "size_mm": [
+        0.6,
+        0.3
+      ],
+      "max_size_mm": [
+        0.63,
+        0.33
+      ],
+      "minimum_gap_mm": 0.2,
+      "source": "Yageo RC0201 body table",
+      "spacing_class": "0201"
+    },
+    "RW15": {
+      "lcsc": "C77623",
       "size_mm": [
         0.6,
         0.3
@@ -5034,7 +5220,6 @@
         "CS16": "C85923",
         "CS17": "C85923",
         "CS18": "C85923",
-        "CS5": "C85923",
         "CU7": "C85923",
         "CW24": "C85923",
         "CW26": "C85923"
@@ -5497,6 +5682,16 @@
         "RP7": "C142018",
         "RS1": "C77623",
         "RS3": "C295786",
+        "RS10": "C295718",
+        "RS11": "C295718",
+        "RS12": "C295718",
+        "RS13": "C295718",
+        "RS14": "C295718",
+        "RW11": "C77623",
+        "RW12": "C77623",
+        "RW13": "C77623",
+        "RW14": "C77623",
+        "RW15": "C77623",
         "RS4": "C295794",
         "RS7": "C106225",
         "RS8": "C274346",
