@@ -6,7 +6,8 @@ H616 Hardware Design Guide V1.0 section 2.9, Card (PDF p18): "the reference plan
 say GND. The limits are what the reference board has (Kononenko-K H616_DDR3, 4 layers, card lines on both faces, GND under all of them), read with the
 same ruler, exits of the vias counted: clock 0.43 mm, CMD 0.86, D0 and D1 none, D2 0.52, D3 0.79.
 D0 and D1 have no via there. Where ours change the layer, the exit of their own via may be as long as that of the clock there, 0.43 mm.
-The guide has no such line for SDIO (section 2.10) and the reference has no radio on it: that those lines get the same limits is our choice.
+The limits of the SDIO lines are our own choice (30 Dec 2026), taken from the SD card lines of the reference board: the guide has no such line for
+SDIO (section 2.10), and the reference has no radio on it.
 
 The nearest plane counts: In1 for F.Cu, In3 for In2, In4 for B.Cu. In2 also has In1, 0.3 mm away instead of 0.09: what is missing in both is shown, and
 does not excuse a gap. A line on In3 lies 0.09 mm from In2 and 0.3 mm from In4: where a zone of In2 is beside it, that one counts, and only where In2 has
@@ -104,7 +105,7 @@ def main():
             supply = ", ".join(f"{net} {mm:.2f}" for net, mm in sorted(g.over.items(), key=lambda r: -r[1]))
             print(f"         {g.mm:6.2f} mm on {g.layer:6} at {g.at}" + (f", over {supply}" if supply else "") + (", own via" if g.own_via else "")
                   + (f", {g.both:.2f} of it without In1 GND too" if g.layer in FAR else ""))
-    print("The limits of the SDIO lines are our own choice: neither the guide nor the reference board has one for them.")
+    print("The limits of the SDIO lines are our own choice, taken from the SD card lines of the reference board. Neither the guide nor that board has one for SDIO.")
     return bool(bad)
 
 
