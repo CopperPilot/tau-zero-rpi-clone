@@ -54,9 +54,9 @@ AUDITS = ["power_screen.py", "check_pinmaps.py", "check_hdmi_lands.py hardware",
           "rescope/usb.py", "rescope/control_paths.py", "rescope/local_power.py", "rescope/spacer.py", "rescope/tht_smd.py --exact"]
 STUDIES = ["rescope/rf_sensitivity.py", "rescope/startup_sim.py"]  # figures without a limit: they only have to run
 # Faults that are known and that no other row finds: (reference, LCSC code) and what is wrong. The row fails while that part is in the schematic
-FAULTS = {("CP26", "C696794"): "T490B157M010ATE500 on +5V, up to 5.36 V at 55 to 56 C (calculated). KEMET T490 sheet p. 7, of the rated 10 V: working voltage 50 % from "
-                               "40 to 85 C by the table (its chart falls in a line from 100 to 50 %); recommended application voltage at most 50 % up to 40 C, "
-                               "25 % above by the table. Other part planned for h14"}
+FAULTS = {("CP26", "C696794"): "T490B157M010ATE500 on +5V, up to 5.36 V: over the maker's recommended maximum of 5.0 V (50 % of rating); table and chart of the "
+                               "sheet disagree on the working limit above 40 C (KEMET T490 p. 7: 50 % by the table; the chart falls from 100 % at 40 C to 50 % at 85 C). "
+                               "Board calculated at 55 to 56 C. Other part planned for h14"}
 SILENT = {"check_pinmaps.py"}                                      # prints only what is wrong
 JUDGED = {"board.critical", "board.prototype"}                     # through check_design.py, which knows the cleared findings
 ENCLOSURE = "enclosure and film are out of scope, rea/spec.yaml fidelity.out_of_scope"
