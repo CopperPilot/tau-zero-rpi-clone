@@ -685,7 +685,7 @@ Scripts: `tools/rescope/ddr_eye.py`. The comparison of the two boards is not in 
 
 ## C54 to its ball: DRAFT B32, 30 Dec 2026, not in force yet
 
-**Decided by the coordinator, 30 Dec, after the layouts of two working boards were measured: accepted, at most 4.1 mm.** It enters WAIVERS.md only with the figure of the release board, if it is inside, and after the reviewer has approved the final text. **It does not close question 5b** (supply steps): no ripple is known from any of those boards.
+**Decided by the coordinator, 30 Dec, after the layouts of two working boards were measured: accepted, at most 4.1 mm. Supported by working boards, not proven on ours.** It enters WAIVERS.md only with the figure of the release board, if it is inside, and after the reviewer has approved the final text. **It does not close question 5b** (supply steps): no ripple is known from any of those boards.
 
 **The reviewer had not supported it before that, 30 Dec:** the parameter was changed after the figure was known; the old reference has seven parts of about 2.2 uF near the balls, we have two; our VDD_SYS is above it from 1.6 to 4.1 MHz, where this part should help. He has withdrawn that verdict for the new sources. **The exchange with CP5 does not fit** (layout D, 30 Dec; measured again on `h15b`, md5 88a2452e): 0.788 mm short beside R33, 0.342 mm below it.
 
@@ -693,7 +693,7 @@ For the board that carries CS7 and CS22 with 2.2 uF (`fab/serr`, h15). Without t
 
 | # | Limit | Old | New | Source supporting the new value | Ours, `h15a` (MD5 fb736464) | Risk at bring-up |
 |---|---|---|---|---|---|---|
-| DRAFT B32 | C54 (47 uF, VDD_SYS) to the nearest ball of its rail, straight, mm (`decoupling.C54.ball_mm`). CS7 and CS22, 2.2 uF each, stay at the balls: 0.17 and 0.29 mm | 3 | `4.1` | 47 uF, the same parameter: 29.0 mm on H616Mini and 22.1 mm on wfxengineer, both stated as working by their authors. **koakd has 22 uF at 0.33 mm.** No ripple known from any of them. Guide p9: "close to the pins", no distance | 4.08 straight, the same on `h15c`; 4.98 through the copper (limit of `bulk_place.py` 5.0) | Larger dip at a load step below some 1 MHz. BRINGUP 11.12 measures VDD_SYS |
+| DRAFT B32 | C54 (47 uF, VDD_SYS) to the nearest ball of its rail, straight, mm (`decoupling.C54.ball_mm`). CS7 and CS22, 2.2 uF each, stay at the balls: 0.17 and 0.29 mm | 3 | `4.1` | 47 uF, the same parameter: 29.0 mm on H616Mini and 22.1 mm on wfxengineer, both stated as working by their authors. **For wfxengineer the page does not say which version was tested; measured is the export "MyH616_Board_DDR3_V1.3".** **koakd has 22 uF at 0.33 mm.** No ripple known from any of them. Guide p9: "close to the pins", no distance | 4.08 straight, the same on `h15c`; 4.98 through the copper (limit of `bulk_place.py` 5.0) | Larger dip at a load step below some 1 MHz. BRINGUP 11.12 measures VDD_SYS |
 
 **Six public boards with an H616 or H618**, the largest parts of the rail, centre of the pad to centre of the nearest ball, mm (links and licences: draft B34):
 
