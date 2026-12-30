@@ -22,7 +22,7 @@ v420, fab/trial-h14, board md5 43e7134c, 30 Dec: **FAIL, 17 of 109 rows.** Tests
 | VREF lands TP9.1, RD2.2, RD3.1, nine places | see `vref_space.py` | 4 widths | D, h15 |
 | +5V via lands (131.77, 100.13) and (131.77, 100.50), same net, 2 tests | 0.070 mm | 0.10 mm | open since h12b, D |
 | HTXC_N and HTXC_P without GND beside them, `test_reference.py` | off the vias 0.101 mm on each line, in pieces of 0.05 mm; in all 1.73 and 1.58 mm, mostly at their vias | 0 and 0.60 mm, our own test. The gate allows 0.5 mm in one piece and passes | D: free if room. Otherwise the test's figures need a source |
-| I2C2_SDA_PI10 on In3, `test_header_6l.py` | whole run between two vias | F.Cu, In2, B.Cu | open since h9, D: is In3 meant? |
+| I2C2_SDA_PI10 on In3, `test_header_6l.py` | whole run between two vias | F.Cu, In2, B.Cu | harmless by the figures in the test; not placed there on purpose (30 Dec, read on h15a). On In3 it cuts slots under In2 tracks: SD clock 0.93 mm, header line PI3 9.24 mm. 0.38 mm of PI4, a slow header line, has no GND on In3 or In1. A new or longer slot fails |
 | CS8 (DXLDO_OUT) to its ball, `test_rf_6l.py` | 2.60 mm of track, one via | 0.51 mm, our own. The H616 guide names none | not seen before: the test stopped at CS11 until now |
 | SD clock, layer changes | 3 | 2, our own | draft row 39 |
 | USB3 over a slot | 0.337 mm | 0.1 mm | draft row, B15 |
