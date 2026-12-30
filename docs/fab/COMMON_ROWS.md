@@ -683,6 +683,25 @@ Step `reset-dram` of `rea/critical.json`. The owner moved "DDR3L start" to R9 on
 
 Scripts: `tools/rescope/ddr_eye.py`. The comparison of the two boards is not in the repository.
 
+## C54 to its ball: DRAFT B32, 30 Dec 2026, not applied
+
+For the board that carries CS7 and CS22 with 2.2 uF (`fab/serr`, h15). Without the two the draft has no ground. It takes the place of B17b, which was refused: 5 mm was our own number.
+
+| # | Limit | Old | New | Source supporting the new value | Ours, `h15a` (MD5 fb736464) | Risk at bring-up |
+|---|---|---|---|---|---|---|
+| DRAFT B32 | C54 (47 uF, VDD_SYS) to the nearest ball of its rail, straight, mm (`decoupling.C54.ball_mm`) | 3 | `4.1` | Guide p9: "close to the pins", no distance. Reference (Kononenko-K H616_DDR3), **the distance of the largest capacitors of the rail:** 10 uF, 26 to 37 mm from the balls. **It has no 22 uF or larger part on this rail at all** | 4.08 straight, 4.98 through the copper (limit of `bulk_place.py` 5.0) | Larger dip at a load step below some 1 MHz. BRINGUP 11.12 measures VDD_SYS |
+
+**The history of this row, for whoever judges it:**
+1. The first condition for a row was a reference capacitor of 22 uF or more at a like distance. **It was not met:** the reference has none on this rail.
+2. The coordinator then changed the parameter to "how far the largest capacitors of the rail stand from the balls". The reason: that is what the limit is about, and the board that runs has them seven times farther away than ours. **The change was made after the first figure was known.**
+3. A second condition came with it: small capacitors at the balls as near and as many as on the reference. **It was not met either:** the reference has seven of 2.2 uF within 2.10 mm straight and 2.55 mm through the copper, `h15a` had one of 1 uF.
+4. **What the row rests on now:** the two 2.2 uF that the guide draws, CS7 and CS22, both within the reference's 2.55 mm (`bulk_place.py` checks it), and the bulk nearer than the reference's. Seven parts as on the reference are still not there.
+
+- **For information, calculated:** C54 at 3.0 instead of 4.08 mm gives 25.7 instead of 25.8 mV per ampere for a step in 100 ns. VDD_SYS against the reference: TABLES.md 2g; it is above it from 1.6 to 4.1 MHz.
+- **By value** the rail has 61.5 uF at 0.94 V, the guide draws 44.4. Without C54 it would be 21.4.
+- **Why C54 is not nearer:** CP5 and four signal vias are in the way (layout D).
+- **If the reviewer sees no support in this:** the layout swaps C54 with a smaller part, or the point stays open and red. The name is read by `answers.py` already; without a row in WAIVERS.md it answers nothing.
+
 ## Supply vias of four small capacitors: DRAFTS B28 to B31, 30 Dec 2026, not applied
 
 **Decided by the coordinator, 30 Dec, with the figures of `h14` (md5 43e7134c):** B28 (1.418 mm) and B29 (1.271 mm) accepted, to be entered with those of the release board, see [WAIVERS.md](../WAIVERS.md) 40 and 41. B30 (0.973 mm) is not accepted, `h15` is to cure it. B31 fell away: CC6 has a via at 0.45 mm.

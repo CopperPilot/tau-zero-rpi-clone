@@ -59,7 +59,7 @@ v420, fab/trial-h14, board md5 43e7134c, 30 Dec: **FAIL, 17 of 109 rows.** Tests
 | 18 | Commands, via counts (A0 2, A1 0) | 2 / 2 | 2 | 1 | **draft row B8** (2), source: reference 2. Inside: **yes** |
 | 19 | DDR_CA on its main layer | 66.3 / 66.3 % | 66 % | 70 % | **draft row B19**, being written; source: reference 65.9 %. Inside: **yes.** No standard asks for the 70 % |
 | 20 | Holes in the DDR reference plane from joined antipads | 2.275 and 1.61 mm / the same | 2.27, 1.97 and 1.61 mm | none | **draft row B20** (2.28), being written; source: reference 2.36 mm. Inside: **yes** |
-| 21 | C54 (47 uF, VDD_SYS) to its ball | 4.1 / 4.1 mm | 4.1 mm | 3 mm | **goes to D for h14**. Draft B17b is **rejected**: 5 mm was our own number, without support |
+| 21 | C54 (47 uF, VDD_SYS) to its ball | 4.1 / 4.1 mm | 4.1 mm | 3 mm | **goes to D for h14**. Draft B17b is **rejected**: 5 mm was our own number, without support. Draft B32 (4.1 mm, for the board with CS7 and CS22 at 2.2 uF) is with the reviewer |
 | 22 | CS6 (10 uF, VDD_SYS) to its ball | 3.05 / 3.05 mm | passes | 3 mm | **cured in h13.** Draft B17c is rejected and not needed |
 | 23 | C53 (22 uF) to the SoC, no capacitor at LP2 | 3.4 mm / moved to LP2 | passes | 3 mm | **cured in h12** |
 | 24 | CP7 (10 uF, VDD_CPU) to its ball | 6.0 / 3.4 mm | 3.4 mm | 3 mm | **goes to D for h14** |
