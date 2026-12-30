@@ -87,6 +87,7 @@
 	)
 	(sheetname "/Allwinner H616 SoC Core, 24MHz Clock & SPI0 NOR Boot Flash/")
 	(sheetfile "soc_core_clock_flash.kicad_sch")
+	(solder_paste_margin 0.022)
 	(attr smd)
 	(duplicate_pad_numbers_are_jumpers no)
 	(fp_line
