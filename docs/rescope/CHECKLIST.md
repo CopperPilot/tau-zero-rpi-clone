@@ -263,6 +263,8 @@ Written 30 Dec for points that no owner decision names. **Not moved to R9:** eac
   - Proof: [BRINGUP.md 11.27](../../firmware/BRINGUP.md#1127-wi-fi-near-the-boards-own-copper), for the unpublished keep-out of the AP6212, reading written down | Who: owner | Today: **needs the first board, and the owner's word that it may wait for it**
 - [ ] R9.29 (H) Header DP40 does not touch the radio module and stands at most 0.3 mm off the board, every board.
   - Proof: [BRINGUP.md 11.28](../../firmware/BRINGUP.md#1128-header-beside-the-radio), for draft B24 in [COMMON_ROWS.md](../fab/COMMON_ROWS.md), reading written down | Who: owner | Today: **needs the first board, and the owner's word that it may wait for it**
+- [ ] R9.30 (H) SD card clock at TF1.5: at most 0.3 V over VDD, at least -0.3 V, clock high and low at least 7 ns, 0 errors with three cards.
+  - Proof: [BRINGUP.md 11.29](../../firmware/BRINGUP.md#1129-sd-card-clock-at-the-card), from [TABLES.md](../fab/electrical/TABLES.md) section 9, reading written down | Who: owner | Today: **needs the first board. Whether it may wait for it is not asked yet**
 
 ## Files of old boards in `fab/`
 All six files are from 16 and 17 December 2026 and describe the ten-layer LPDDR4 board. Nothing has been deleted. None may be sent to a factory.

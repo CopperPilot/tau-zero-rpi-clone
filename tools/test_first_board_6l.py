@@ -13,7 +13,7 @@ MOVED = {"2": "11.2", "3": "11.3", "6a": "11.4", "8": "11.5", "8a": "11.6", "9":
          "19": "11.2", "20": "11.11", "21": "11.13", "22": "11.18", "23": "11.19", "24": "11.24"}
 ACCEPTED = {"6": "2.8 V", "13": "not required", "18": "README"}      # decisions 3, 4 and 5 of 29 Dec
 STEPS = {**MOVED, "U8 spikes": "11.1", "DDR_VREF": "11.14", "3.3 V at the header": "11.15", "SDIO pull-ups": "11.16", "poweroff": "11.17",
-         "+3V3 rise": "11.20", "LPO jitter": "11.21", "USB": "11.22", "ripple": "11.23", "HDMI": "11.25", "RESET at the default": "11.26", "Wi-Fi": "11.27", "header": "11.28"}
+         "+3V3 rise": "11.20", "LPO jitter": "11.21", "USB": "11.22", "ripple": "11.23", "HDMI": "11.25", "RESET at the default": "11.26", "Wi-Fi": "11.27", "header": "11.28", "SD clock": "11.29"}
 MARK = "**R9, first board**"
 NUMBER = r"\d+(\.\d+)? ?(V|mV|A|ppm|C|dB|ms|kOhm|errors|plug-ins|dBm|Mbit/s|mm)\b|\d ?%"
 
@@ -166,7 +166,8 @@ def test_r4_06_is_ticked_only_while_every_row_of_section_3_is_settled():
     assert re.search(r"^- \[x\] R4\.06 ", CHECKLIST, re.M)
     section = TABLES[TABLES.index("\n## 3."):TABLES.index("\n## 4.")]
     rows = [line.strip("| ").split(" | ") for line in section.splitlines() if line.startswith("| ")][1:]
-    assert len(rows) == 24
+    assert len(rows) == 25
+    assert "over the limit: a fault, and forbidden" in next(r[-1] for r in rows if r[0].startswith("U6, how fast")) and "Do not short VBUS to GND at TYPEC1" in BRINGUP
     left = {row[0].strip("*"): row[-1] for row in rows if not row[-1].startswith("PASS")}
     assert set(left) == {"Over-current report to the software", "Resistance VBUS to GND, TYPEC2 off", "5 V fed into J1 or the header", "ED12 pin 5 on USB1_VBUS", "ED11 pin 5, open"}
     # Not in the sheet of this part, so only an accepted row settles it. This fails while the row is a draft
