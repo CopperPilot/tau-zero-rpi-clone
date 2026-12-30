@@ -47,9 +47,11 @@ PARTS = {
     "GRM035R61C225ME01D": ("CL03A225MP3CRN", None, "curve of the Samsung 0201 of the same value"),
     "GRM035R60J475ME15D": ("CL03A475MQ3CRN", None, "curve of the Samsung 0201 of the same value"),
     "GRM188R60J476ME15D": ("CL10A476MQ8QRN", None, "curve of the Samsung 0603 of the same value, which loses more at bias"),
+    "GRM035C80J225ME01D": ("GRM035C80J225ME01", None, ""),
 }
-SIZE = {"CL03": (.6, .3), "CL05": (1., .5), "CL10": (1.6, .8)}
+SIZE = {"CL03": (.6, .3), "CL05": (1., .5), "CL10": (1.6, .8), "GRM0": (.6, .3)}
 WORST_C = .8 * .85 * .95   # tolerance 20 %, X5R 15 %, ageing 5 %
+WORST_OF = {"GRM035C80J225ME01D": .8 * .78 * .95}   # X6S: 22 % from -55 to 105 C
 
 # Sources as in docs/fab/electrical/TABLES.md. ripple_pp: G p9. low: lowest regulator output less the lowest allowed voltage, before copper.
 # step: (A, "published" or "bound", source). "bound" is a load that no single step can exceed, not a figure for a step.
@@ -88,7 +90,7 @@ class Part:
     def __init__(self, mpn, volt, worst):
         name, _, self.note = PARTS[mpn]
         c = CURVES[name]
-        self.C = c["small_uF"] * 1e-6 * np.interp(volt, *zip(*c["bias"])) * (WORST_C if worst else 1)
+        self.C = c["small_uF"] * 1e-6 * np.interp(volt, *zip(*c["bias"])) * (WORST_OF.get(mpn, WORST_C) if worst else 1)
         self.esr, self.esl = c["esr_mohm"], c["esl_nH"]
         self.size = SIZE[name[:4]]
 

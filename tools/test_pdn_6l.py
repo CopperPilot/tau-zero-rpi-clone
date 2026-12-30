@@ -119,3 +119,13 @@ def test_vcc_pg_fails_without_its_capacitor_or_with_too_much_impedance(monkeypat
 
 def test_every_capacitor_of_the_rails_has_a_curve():
     assert {c for c, *_ in pdn.PARTS.values()} <= pdn.CURVES.keys()
+
+
+def test_the_x6s_part_has_its_own_curve_and_temperature():
+    """GRM035C80J225ME01D on VDD_CPU and VDD_SYS: X6S allows 22 % over temperature, X5R 15 %."""
+    typical, worst = (pdn.Part("GRM035C80J225ME01D", .95, w) for w in (False, True))
+    assert typical.C == pytest.approx(1.56e-6, rel=.01) and typical.size == (.6, .3)          # 2.2 uF: small signal and 0.95 V
+    assert worst.C == pytest.approx(typical.C * .8 * .78 * .95)
+    assert abs(typical.z(np.array([1e8]))[0]) == pytest.approx(82.9e-3, rel=.03)                # maker: 82.9 mOhm at 100 MHz
+    x5r = [pdn.Part("CL05A106MQ5NUNC", .95, w).C for w in (False, True)]
+    assert x5r[1] == pytest.approx(x5r[0] * .8 * .85 * .95)

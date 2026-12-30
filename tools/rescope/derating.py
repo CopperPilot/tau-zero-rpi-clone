@@ -4,7 +4,7 @@
 
 Prints two tables for rea/reviews/02.05/derating.md. Exit code 1 while a part is over its rating or a net or an order code has no figure.
 Voltages: highest values of docs/fab/electrical/TABLES.md 1d. A node without a figure of its own takes the highest supply that can reach it.
-Capacitance left: makers' typical curves (tools/data/mlcc_impedance.json) with small signal, worst = pdn.WORST_C on top. The curves end at 5.0 V.
+Capacitance left: makers' typical curves (tools/data/mlcc_impedance.json) with small signal, worst = pdn.WORST_C or WORST_OF on top. The curves end at 5.0 V.
 Power of a resistor: an upper bound, the highest voltage of its two nets across it for good. Where that is no useful bound, SPECIAL says what happens.
 """
 import argparse
