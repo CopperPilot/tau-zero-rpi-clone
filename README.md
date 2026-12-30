@@ -55,9 +55,9 @@ JLCPCB adds rails for the assembly, by V-cut for a board of regular shape ([sour
 
    And this into the remark for the **assembly**, if the order page has such a field. We have not seen it yet: the assembly options appear only after the Gerber upload. Without it, send the text with the question below.
 
-   > DP40 (40-pin header): fit after reflow, by hand. Seat it flat and hold it towards the nearest board edge, away from module UW1 (gap 0.14 mm).
+   > DP40 (40-pin header): fit after reflow, by hand. Seat it flat and hold it towards the nearest board edge, away from module UW1.
 
-   Both are requests. JLCPCB has not confirmed that it fits the header by hand or that it holds it to one side: ask with the order (checklist R8.06). 0.14 mm is the drawn gap between the two bodies. If the release board has another one, change the number.
+   Both are requests. JLCPCB has not confirmed that it fits the header by hand or that it holds it to one side: ask with the order (checklist R8.06). The drawn gap between the two bodies is 0.14 mm; the remark names no figure on purpose.
 
 2. Keep **Delivery Format** on "Single PCB". "Panel by JLCPCB" offers V-cut as its only panel type.
 3. Choose **Confirm Production file: Yes**. The remarks are only requests. Before you release the production, look at the rails on all four edges: USB and HDMI, J1, TF1, header. **Refuse the file if you see:**

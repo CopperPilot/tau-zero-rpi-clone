@@ -47,7 +47,8 @@ def test_6l_c170153_offset_paste():
 
 
 def test_the_land_under_cs19_fits_the_1_uf_part():
-    """C170153, 0.6 x 0.3 +/-0.05 mm, on the land of C85923. Samsung prints no land; this is Murata's row for that body (GRM035R60J475ME15-01A p26, table 2)."""
+    """C170153, 0.6 x 0.3 +/-0.05 mm, on the land of C85923. Samsung's sheet recommends a land width b of 2/3 W < b < W, 0.2 to 0.3 mm for this body.
+    Ours is Murata's row for that body, 0.35 mm wide (GRM035R60J475ME15-01A p26, table 2): wider than Samsung recommends, as is our other land of C170153 with 0.40 mm."""
     text = (ROOT / "hardware/lcsc.pretty/C_Murata_GRM033_KE14.kicad_mod").read_text()
     (x0, w, h), (x1, *same) = sorted(tuple(map(float, m)) for m in re.findall(r'\(pad "[12]" smd rect \(at (\S+) 0\) \(size (\S+) (\S+)\)', text))
     assert same == [w, h] and .20 <= x1 - x0 - w <= .25 and .25 <= w <= .35 and .30 <= h <= .40
