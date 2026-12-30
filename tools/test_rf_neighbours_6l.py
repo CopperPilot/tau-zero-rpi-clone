@@ -5,6 +5,7 @@ from math import isclose, log10, pi
 from pathlib import Path
 
 import pytest
+from shapely import LineString
 
 from rea_hardware import routing
 
@@ -116,6 +117,46 @@ def test_ground_between_needs_width_and_vias():
         return {r[0]: r for r in rf.screen(replace(b, tracks=[*b.tracks, strip], vias=vias))[0]}["HTX0_P"]
     bare, good = volts(.2, b.vias), volts(.2, vias)
     assert isclose(20 * log10(good[4] / bare[4]), -5, abs_tol=.1) and good[5] == bare[5]
+
+
+def test_ground_between_gives_the_bus_nothing():
+    """The 5 dB were calculated for a strip close to the path, not for a line millimetres away."""
+    b = quiet()
+    assert any(rf.shield(b, "F.Cu")(LineString((t.a, t.b)), p) < 1 for t in b.tracks if t.net == "WL_SDIO_CLK" and t.layer == "F.Cu" for _, p, _ in rf.samples(b, "F.Cu"))
+    real, rf.SHIELD = rf.SHIELD, 1.
+    try:
+        want = {r[0]: r[4] for r in rf.screen(b)[0] if r[6].group == "bus"}
+    finally:
+        rf.SHIELD = real
+    assert want and {r[0]: r[4] for r in rf.screen(b)[0] if r[6].group == "bus"} == want
+
+
+def test_more_copper_never_counts_less(monkeypatch):
+    """Weak copper far away may not thin out the strong part of a line: it was a mean over the whole run once, and the radio's clock came out 4 dB low."""
+    def volts(reach):
+        monkeypatch.setattr(rf, "SOURCES", {k: replace(s, reach=reach) if s.group == "bus" else s for k, s in rf.SOURCES.items()})
+        return next(r for r in rf.screen(quiet())[0] if r[0] == "WL_SDIO_CLK")[4:6]
+    near, far = volts(8.), volts(25.)
+    assert all(b >= a * .9999 for a, b in zip(near, far))
+    assert isclose(rf.strongest([(5., 1.), (100., .1)]), 5 + (rf.QUARTER - 5) * .1) and rf.strongest([(3., 2.)]) == 6
+
+
+def test_every_fast_net_far_away_is_printed():
+    rows, wide = (rf.screen(quiet(), reach=r)[0] for r in (rf.REACH, rf.BUS_REACH))
+    assert {r[0] for r in rows} < {r[0] for r in wide} and any(r[2] > rf.REACH and r[6].group != "bus" for r in wide)
+    assert rf.totals(wide)[0] >= rf.totals(rows)[0]
+
+
+def test_over_the_target_with_every_net_is_open_not_pass(monkeypatch, capsys):
+    import sys
+    real = rf.screen
+    monkeypatch.setattr(sys, "argv", ["rf_neighbours.py", str(BOARD)])
+    monkeypatch.setattr(rf.routing, "load", lambda *_: quiet())
+    want = [rf.totals(real(quiet(), reach=r)[0])[0] for r in (rf.REACH, rf.BUS_REACH)]
+    monkeypatch.setattr(rf, "LOSS", sum(want) / 2)
+    assert rf.main() and "OPEN:" in capsys.readouterr().out
+    monkeypatch.setattr(rf, "LOSS", want[1] * 1.01)
+    assert not rf.main() and capsys.readouterr().out.rstrip().endswith("PASS")
 
 
 def test_usb_alone_may_come_nearer():
