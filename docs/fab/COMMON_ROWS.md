@@ -291,11 +291,11 @@ Straight line from the pad to the ball, as the gate measures. The same five line
 - **HDMI1, TYPEC1 and TYPEC2** are "SMT Assembly" and not among the 200 joints.
 - **Still recommended: ask JLCPCB with the order (R8.06).** "Is DP40 (C50980) soldered by hand, by wave or by selective nozzle, and are SMD parts from 0.2 mm beside its pins on the solder side acceptable?"
 
-**The same for each connector, `h13` (md5 e8b84262), distance from land to land, parts under 2.03 mm.** All four connectors stand on the front, so the back is the side where a wave or a nozzle would work.
+**The same for each connector, release board `h15f` (md5 1980e4c3), distance from land to land, parts under 2.03 mm.** All four connectors stand on the front, so the back is the side where a wave or a nozzle would work.
 
 | Holes of | Which joint, which process | Back: parts, under 1 mm, under 0.5 mm, nearest | Front: the same |
 |---|---|---|---|
-| DP40 | 40 pins of the header. Billed as manual assembly; JLCPCB's pages name hand and wave | 18, 9, 1, 0.38 mm (R6) | 6, 4, 1, 0.22 mm (UW1) |
+| DP40 | 40 pins of the header. Billed as manual assembly; JLCPCB's pages name hand and wave | 18, 10, 1, 0.38 mm (R6) | 6, 4, 1, 0.22 mm (UW1) |
 | TYPEC2 | Four shell legs. The part is "SMT Assembly"; whether the legs are soldered in the oven or afterwards is not published | 21, 9, 5, 0.27 mm (CE1) | 7, 4, 1, 0.31 mm (U6) |
 | TYPEC1 | As TYPEC2 | 18, 8, 3, 0.31 mm (ED2) | 3, 2, 0, 0.55 mm (U6) |
 | HDMI1 | Shell legs, as TYPEC2 | 13, 6, 2, 0.10 mm (CC7) | 5, 4, 1, 0.30 mm (RP3) |
@@ -309,6 +309,21 @@ Straight line from the pad to the ball, as the gate measures. The same five line
 | RP7 | TYPEC2.1, a shell leg on GND | back | 0.79 |
 
 **The record.** [rea/tht-smd-6l.json](../../rea/tht-smd-6l.json) names every part under 2.03 mm with its side, joint and distance, and each connector with its joint and process. `tools/rescope/tht_smd.py` and `test_control_paths_6l.py` fail when a part is not in it, or is nearer than recorded by 0.001 mm. That replaces the old test, which asked 2.03 mm of 13 chosen parts and looked at no other. Against `h12b` one part is new on `h13`: R55 beside TYPEC2.4, 1.71 mm, on the back. The distances belong to one placed board: after a new placement `tht_smd.py --write` lists what is new or nearer and writes them again, and the difference is read before the commit. It adds no connector: joint and process are written by hand.
+
+**What is new or nearer in the record of `h15f`, and why the part stands there.** The record before it was of an older layout. By the layout agent none of these ten was moved for `h15f`; eight have stood there since `h15c` at the latest, RE1 and TP4 since `h10`. All stand on the back except R10. Nothing here is a permission: the question to JLCPCB above covers them too.
+
+| Part | Beside, mm | Why there |
+|---|---|---|
+| C44, 10 uF, +5V | HDMI1.20, 0.722 | Bulk of +5V at the input of U3 |
+| C58, 100 nF, TYPEC1_VBUS | TYPEC1.3 0.658, TYPEC1.4 0.833, TYPEC2.2 1.878, TYPEC2.1 1.969 | At U6.5: TI asks for at least 0.1 uF closest to IN ([CHANGES.md](electrical/CHANGES.md)) |
+| C59, 10 uF, +5V | TYPEC2.1 0.385, TYPEC1.4 1.735 | At U6.6: TI asks for at least 1 uF close to OUT |
+| CC6, 100 nF, +3V3 | DP40.1 0.725 (was 1.175), DP40.3 0.957 | Within 3 mm of the +3V3 pin of the header |
+| CP3, 10 uF, +3V3_VCC_IO | TYPEC1.4 0.607 (was 0.727) | Supply capacitor between the two sockets |
+| ED2, clamp on TYPEC1_VBUS | TYPEC1.4 0.305 (was 0.47) | A clamp belongs at its socket |
+| R10, antenna match | TYPEC2.4 1.818 (was 1.906) | In the line from the radio to the antenna |
+| R55, 1.5k, +1V8_AVCC | TYPEC2.4 1.709 | Load of the +1V8_AVCC regulator |
+| RE1, 374k, enable of U6 | TYPEC1.3 0.45, TYPEC2.2 1.93 | Divider from TYPEC1_VBUS to the EF_EN input |
+| TP4, test pad | HDMI1.20 1.985 | A bare pad, no part and no joint |
 
 **Is there a hard figure of JLCPCB? None was found** (30 Dec 2026):
 - The assembly terms name one distance only, 2.5 mm from a body to the board edge. The assembly capabilities page names none for SMD parts beside holes. It says that in the wave "solder is applied only to the designated through-hole components".

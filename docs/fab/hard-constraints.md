@@ -10,14 +10,14 @@ The final board has the footprint `MountingHole_2.7mm_M2.5`. A board with 3.0 mm
 
 ## tau-zero-rpi-clone
 
-Board file md5 `f20de9aaee48a1a4edb37a3e02602c84`.
+Board file md5 `1980e4c392baadc932a66b8b8d022273`.
 
 | Item | Limit or Pi Zero value | Board | Result |
 |---|---|---|---|
 | Outline | 65 x 30 mm | 65.000 x 30.000 mm | PASS |
 | Outline shape | corners R 3.0, no cut-out, 1942.3 mm2 | 1942.2 mm2, 0 cut-outs | PASS |
 | Copper layers | 6 | 6 enabled, 6 in the stackup | PASS |
-| Through vias only | 0 blind, buried or micro | 812 vias, 0 blind, buried or micro, 0 not from F.Cu to B.Cu | PASS |
+| Through vias only | 0 blind, buried or micro | 855 vias, 0 blind, buried or micro, 0 not from F.Cu to B.Cu | PASS |
 | Vias with one size on all layers | all | 0 with their own size per layer | PASS |
 | Via size | at least 0.30 mm, drill 0.15 mm, ring 0.075 mm | smallest 0.30/0.15 mm, 0 below | PASS |
 | Part holes | drill at least 0.15 mm | 62, 0 below | PASS |

@@ -262,7 +262,7 @@ would connect our 5 V to its ground. Use only accessories wired to this table.
 | 7 | GND | 15 | PC15 | 23 | **5 V out** |
 | 8 | GND | 16 | PC1 | 24 | GND |
 
-Each contact is rated 0.4 A. Logic level of PC15, PC1 and PH10 is 3.3 V. The pin 1 mark on the board: TBF.
+Each contact is rated 0.4 A. Logic level of PC15, PC1 and PH10 is 3.3 V. Marks on the board: '1 +5V' and '24 GND' on the front, at the two ends of J1. 'NOT ORANGE PI' is on the back, under J1: you do not see it while you plug in the cable.
 
 **Do not plug in a cable before you have checked pin 1 and the contact side.** By the maker's drawing the contacts lie at the bottom of the slot: the bare conductors of the cable face the board, the stiffener faces up. The latch is on the side where the cable goes in: lift it, push the cable in, press it down. This is read from the drawing, not yet seen on a part. The drawing marks no contact 1. **A cable with its conductors on the same face at both ends, between J1 and another connector of the same type, reverses the order: contact 1 meets 24.** Then contact 18 (PWRON) meets ground: **the board switches off after about 6 seconds and does not start again until you take the cable out.**
 
