@@ -94,7 +94,7 @@ def measure():
     for gate, g in results.items():
         judged = left(gate, g["findings"], answers)[1] if gate != "board.critical" else [a[1] for f in g["findings"] if (a := answers(gate, f.get("where") or "", f["message"]))]
         texts += judged
-    for script in ("vref_space.py", "command_space.py"):
+    for script in ("sd_plane.py", "vref_space.py", "command_space.py"):
         texts.append(subprocess.run([sys.executable, str(ROOT / "tools/rescope" / script)], cwd=ROOT, capture_output=True, text=True).stdout)
     out = said("\n".join(texts))
     critical = results["board.critical"]["metrics"]

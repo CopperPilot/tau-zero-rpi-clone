@@ -78,7 +78,7 @@ None of these lines is in force. To accept one, move it into the first table of 
 
 | Row | Draft | Limit | Old | New | Source supporting the new value | Ours, h12b | Reference, same parameter | Inside the new value, inside the reference? | Risk at bring-up |
 |---|---|---|---|---|---|---|---|---|---|
-| 27 | B1a | Smallest gap of data lines and reset, track widths (`h616.single_gap_widths`) | 2 | `1.025` | Guide s2.4 asks 2 W. Reference, 1.0256 rounded down | **0.941**, DQ13 beside +3V3 on F.Cu, 0.106 mm. Then 1.026. Under 2 W on 82 of 252 mm | 1.026, on 90 of 260 mm | **No, no.** The +3V3 track has to move | Crosstalk. Write and read are trained |
+| 27 | B1a | Smallest gap of data lines and reset, track widths (`h616.single_gap_widths`) | 2 | `1.025` | Guide s2.4 asks 2 W, neither board has them. Reference, 1.0256 rounded down | **1.0256**, DQ11, DQ13 and DQ15, on `edce0245` (31 Dec), not on `h12b` | 1.0256, on 90 of 260 mm | Yes, yes, **with no margin: both have the same figure.** Accepted by the coordinator on 31 Dec. It holds only if the release board is no worse than 1.0256 | Crosstalk. Write and read are trained. No public memory test of the reference board is known; ours, cold and warm on two boards, stays required |
 | 28 | B1b | The same for the commands (`h616.command_gap_widths`) | 2 | `1.016` | as 27 | 1.031 (A11, A14, A12). Under 2 W on 94 of 392 mm | 1.016 (A9, A13), on 248 of 509 mm | Yes, yes | Crosstalk, and commands are not trained |
 | 29 | B2 | The same for the pairs (`h616.pair_gap_widths`) | 4 | `2.0` | Guide s2.4 asks 4 W. Reference | **1.59**, DQS0_P beside STATUS_LED on In2. Then 2.028 | 1.202 (CK_P). **DQS0_P 2.151, DQS1_N 1.827** | **No.** Over the least of the reference, but not on DQS0_P. The LED track has to move | The strobe picks up an edge of the LED line |
 | 30 | B3 | Farthest signal via from a GND via, mm (`ddr.return_via_mm`) | 0.635 | `2.32` | The old value is from the guide of another SoC (RK3588). Reference | 2.272, 52 vias over 0.635 | 2.632, 53 vias | Yes, yes. **But our board is 1.0 mm thick, the reference 0.6: our vias have about twice the inductance**, so the same distance is worse on ours. That is why the value is 2.32 and not 2.63 | Noise when many lines switch. The timing table shows the effect between its two bounds |
@@ -218,14 +218,15 @@ HDMI connector", without a figure. The clamp ED8 of HDMI_5V stands 7.9 mm away. 
 **On g1 the track from HDMI1.14 to ED7.4 is 26.4 mm: over the 22 mm, a fault of the layout.** It showed only after the length of D17.1 was gone, which failed first.
 So for the discharge at CEC the 22 mm prove nothing. The reviewer should judge whether ED7 may stay there.
 
-**2. DRAFT B15, not applied, row in [WAIVERS.md](../WAIVERS.md)**
+**2. DRAFT B15, accepted by the coordinator on 31 Dec, not in force before the release board's figure is in, row in [WAIVERS.md](../WAIVERS.md)**
 
 | | Row | Now | Draft | Why | D | Reference |
 |---|---|---|---|---|---|---|
-| DRAFT B15 | USB port 3 (J1), longest piece of a line without ground under it, mm (`tools/test_usb_6l.py`) | 0.1 | `0.35` | The 0.1 is from the old layout (commit d397e37), no source. USB 2.0 7.1.6.2 asks for 70 to 110 ohm, measured with a 400 ps edge: 0.35 mm shifts it by under 2 ohm, see below | DP 0.337, DM 0.334 | D+ **0.488**, D- **0.767** |
+| DRAFT B15 | USB port 3 (J1), longest piece of a line without ground under it, mm (`usb.USB3.longest_gap_mm`, read by `tools/test_usb_6l.py`) | 0.1 | `0.35` | The 0.1 is from the old layout (commit d397e37), no source. USB 2.0 7.1.6.2 asks for 70 to 110 ohm, measured with a 400 ps edge: 0.35 mm shifts it by under 2 ohm, see below | DP 0.337, DM 0.334 | D+ **0.488**, D- **0.767** |
 
 - **Why 0.35 mm is enough:** 0.35 mm are about 2.4 ps. If the pair had twice its 90 ohm there, a 400 ps edge would come back with 0.75 x 2 x 2.4 / 400 = 0.9 %. On the screen that is 1.6 ohm,
   against the 20 ohm of room to 70 and to 110 ohm (USB 2.0 7.1.6.2). Calculated, not measured.
+- **What the row does not say:** that the pair has 90 ohm. That is the owner's question Q3, and only the first board proves it.
 - **Not the reason, only for comparison:** `H616_devboard.kicad_pcb` (Kononenko), its USB pair with the same tool, F over In1 and B over In2. Its second pair, wired as UART, has 2.3 mm and does not count.
   We know that the board starts. **We have no proof that its USB port runs at high speed.** The guide gives no figure either.
 - **On D** both lines run on In2 at (133.0 to 133.2, 101.6 to 102.1) over a slot of about 0.32 mm in In3. In it lies the sense track of VDD_CPU to U2.1, 0.12 mm wide.
@@ -833,6 +834,39 @@ The names a row in WAIVERS.md needs, and what else has to be true on the board. 
 - **One exit of HTXC_P on In2 is 0.310 mm long** because the track bends, at (145.97, 97.50), but it ends 0.28 mm from the centre of the via. So the rule is the distance from the centre, not a length per exit.
 - **Not covered by this test:** the six data lines have 1.41 to 1.56 mm each.
 - **The check:** `tools/test_reference.py` reads the name. Without an accepted row it asks for 0.60 mm as before; no row can take it over 1.50 mm, two vias or five exits, and "0 beyond 0.30 mm of a via" holds with or without it.
+
+## SD D0, D1 and SDIO D2 beside the GND plane: DRAFTS B36 to B41, 31 Dec 2026, not in force, question to the owner
+
+**Not in force, question to the owner (third letter).** The coordinator does not accept these rows: the evidence is too thin for the waiver rule.
+- **SD D0, D1:** the source is a radio bus. That is not the same parameter as an SD card line. The reference board has no gap beside D0 and D1, and those of its other lines are via holes, not slots.
+- **SDIO D2:** only one board has gaps over supply planes, and it rests on one sentence of its author.
+
+`tools/rescope/sd_plane.py` stays red for these three lines until the owner has answered. If he accepts, the rows still need the figures of the release board and the reviewer's approval.
+
+| # | Limit | Old | New | Source supporting the new value | Ours, trial `6c806dc6`, **to be replaced by the release board** | Risk at bring-up |
+|---|---|---|---|---|---|---|
+| DRAFT B36 | SD card D0, longest gap in the GND plane beside it, mm (`sd_plane.SD_D0.gap_mm`) | 0, at an own via 0.43 | `0.43` | Yuzuki Chameleon, radio bus SDC1, its D0: 4.16 mm, a slot under a slow track, as ours. 4 bits, station mode with transfer tested. Limits: **the port of the radio, not of the card.** Its own SD card is only "Configured", not tested; its device tree names the H618; the real clock is not stated | 0.433, read to 0.01 as every figure of this check | Errors on the SD card. BRINGUP 11.32 |
+| DRAFT B37 | SD card D0, sum of its gaps, mm (`sd_plane.SD_D0.sum_mm`) | none, shown only | the release figure | Larger than any on the reference board (2.67 mm, D3), smaller than Chameleon's radio line D0, 7.06 mm. Limits as in B36 | 4.909 | the same |
+| DRAFT B38 | SD card D1, longest gap, mm (`sd_plane.SD_D1.gap_mm`) | 0, at an own via 0.43 | `0.43` | The same bus, its D1: 4.33 mm. Limits as in B36 | 0.431 | the same |
+| DRAFT B39 | SD card D1, sum of its gaps, mm (`sd_plane.SD_D1.sum_mm`) | none, shown only | the release figure | Larger than any on the reference board (2.67 mm), smaller than Chameleon's radio line D1, 7.08 mm. Limits as in B36 | 5.142 | the same |
+| DRAFT B40 | SDIO D2 of the radio, longest gap, mm (`sd_plane.SDIO_D2.gap_mm`) | 0.52, our own choice | `3.0` | Yuzuki Chameleon, its D2: 3.82 mm, a slot under a slow track, **not over a supply.** For a gap over a supply only wfxengineer, its D2: 4.34 mm, **weak** | 2.916 | Wi-Fi errors or lower speed. BRINGUP 11.33 |
+| DRAFT B41 | SDIO D2, sum of its gaps, mm (`sd_plane.SDIO_D2.sum_mm`) | none, shown only | the release figure | Chameleon's D2 has 6.49 mm, **less than ours**; its D3 has 10.63 mm. None of it lies over a supply | 8.347 | the same |
+
+**SD card, D0 and D1**
+- **The sums** are almost twice the largest one on the reference board, and under those of Chameleon's radio lines. The rows B37 and B39 keep them from growing.
+- **The source is another bus.** Chameleon's SDC1 runs on the bottom over its layer Inner4, with slots under IRQ, USB_ID, PH10, PH9 and PH5. Longest gap and sum, mm: D0 4.16 / 7.06, D1 4.33 / 7.08, D2 3.82 / 6.49, D3 4.59 / 10.63. No working SD card with such slots was found.
+- **What the gaps are.** On the trial D0 has 16 and D1 has 18. The exits of their own vias are 6 and 8 of them, at most 0.30 mm each. **The other ten on each line are places where a slow line crosses on In3,** 0.09 mm away: PWM1, PWM2, PWM4, I2C0, I2C1, I2C2, SPI1_CLK, UART5_RX, LRADC and FEL. The track with its clearance cuts a slot into the GND of In3. In1 is whole behind each of these ten, 0.3 mm away.
+- **A slot is not a round hole:** the return current cannot pass beside it at once, it changes to In1 or goes round the end of the slot. This check has no figure for that. **The gaps of the reference board are via holes, not slots** (D2 0.52 mm at its own via, D3 0.79 mm at its own via and that of D2), so it does not support ours.
+- None of the gaps lies over a supply plane.
+
+**SDIO D2**
+- **Chameleon** (Yuzuki): its software page says "Tested (station mode connect and transfer; AP mode only starts)". Its device tree in mainline Linux has `bus-width` 4, so D2 carries data. **It has another radio, XR829, and neither speed nor clock is stated.** Its gaps are slots under slow tracks, none over a supply.
+- **wfxengineer** is the only source for a gap over a supply, and weak: one sentence of the author, without version, bus width or speed. Of its 4.34 mm, 3.7 lie over VDD_CPU, like ours.
+- Ours runs on In3. 7.8 mm of it have no GND on In2 or In4. Most of that lies over supplies, mainly on In4, 0.3 mm away: VDD_CPU 5.35 mm, VDD_SYS 0.55 mm, +3V3 0.98 mm; 1.0 mm also has +3V3 on In2, 0.09 mm away.
+- **What the calculation says, on D's candidate `edce0245`, not on the release board, resistors 3 %, planes and capacitors at their worst:** set-up at least 7.0 ns and hold at least 3.8 ns, crosstalk included (6 and 2 are needed). **The peak voltage is not proven,** limit 0.5 V over the supply: 0.03 to 0.29 V with a 35 ohm driver, 0.33 to 0.60 V with 25 ohm, without crosstalk (`tools/rescope/serial_timing/run.sh`). The low figure shares the return current between GND on In1 and the supply planes, the high one sends all of it through the supply planes. Crosstalk adds up to 0.17 V: then up to 0.47 V with 35 ohm, up to 0.77 V with 25 ohm. We assume 35 to 234 ohm; no ohms are published for this pin, so 25 is not excluded. BRINGUP 11.16, part 4, measures the peak of D2 at UW1.14; the transfer test of 11.33 does not see it.
+- The old limit of 0.52 mm is our own choice. The H616 guide names none for SDIO.
+
+**The check, if rows are ever accepted.** One line needs both of its rows, and no row answers for another line. No row takes the longest gap over 0.43 or 3.0 mm. A gap of D0 or D1 over a supply, or on In2 without GND on In1 behind it (exits of its own vias apart), stays red with the rows; so does a gap of SDIO D2 over any other net than the three supplies. All other lines keep their limits. Run it only with the board's own `.kicad_pro` and `.kicad_dru` beside the file: without them the zones are filled with other clearances and the gaps differ.
 
 ## Accepted waivers reach the gates
 

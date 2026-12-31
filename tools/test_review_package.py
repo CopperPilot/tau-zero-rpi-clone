@@ -30,7 +30,8 @@ def test_custom_rules_cannot_go_below_the_process():
     assert "no_hdi_vias" in custom_rules(text)
     for old, new in (("(min 0.075mm)", "(min 0.05mm)"), ("clearance (min 0.09mm)", "clearance (min 0.08mm)"),
                      ('(rule "no_hdi_vias"', '(rule "no_hdi_vias" (severity ignore)'), ("disallow via", "assertion via"),
-                     ("clearance (min 0.09mm)", "clearance (opt 0.09mm)")):
+                     ("clearance (min 0.09mm)", "clearance (opt 0.09mm)"),
+                     ("hole_clearance (min 0.28mm)", "hole_clearance (min 0.27mm)")):
         assert old in text
         with pytest.raises(SystemExit):
             custom_rules(text.replace(old, new, 1))

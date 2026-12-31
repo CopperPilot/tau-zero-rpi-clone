@@ -28,12 +28,16 @@ def test_every_table_with_a_board_mark_says_whether_its_figures_are_compared():
 def test_paste_that_is_set_for_a_footprint_in_use_is_named(tmp_path):
     lib = tmp_path / "hardware/lcsc.pretty"
     lib.mkdir(parents=True)
-    (tmp_path / "hardware/a.kicad_sch").write_text('(property "Footprint" "lcsc:BGA") (property "Footprint" "lcsc:QFN") (property "Footprint" "lcsc:PLAIN")')
+    (tmp_path / "hardware/a.kicad_sch").write_text('(property "Footprint" "lcsc:BGA") (property "Footprint" "lcsc:QFN") (property "Footprint" "lcsc:PLAIN") (property "Footprint" "own:SON")')
+    own = tmp_path / "hardware/libs/own.pretty"
+    own.mkdir(parents=True)
     window = '(pad "" smd rect (at 0 0) (size 1 1) (layers "F.Paste"))'
     land = '(pad "1" smd rect (at 0 0) (size 1 1) (layers "F.Cu" "F.Mask" "F.Paste"))'
     for name, body in (("BGA", "(solder_paste_margin 0.022)" + land), ("QFN", land + 4 * window), ("PLAIN", land), ("NOT_USED", window)):
+        (own / f"{name}.kicad_mod").write_text(f'(footprint "{name}" {window})')     # the same name in another library is another footprint
         (lib / f"{name}.kicad_mod").write_text(f'(footprint "{name}" {body})')
-    assert list(set_by_hand.stencil(tmp_path)) == [("BGA", "paste margin 0.022 mm"), ("QFN", "4 openings of their own")]
+    (own / "SON.kicad_mod").write_text(f'(footprint "SON" {land} {window})')
+    assert dict(set_by_hand.stencil(tmp_path)) == {"BGA": "paste margin 0.022 mm", "QFN": "4 openings of their own", "SON": "1 openings of their own"}
 
 
 def test_a_new_entry_shows_up_and_without_a_source_the_run_fails(tmp_path, monkeypatch):

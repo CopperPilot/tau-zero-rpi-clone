@@ -13,7 +13,8 @@ MOVED = {"2": "11.2", "3": "11.3", "6a": "11.4", "8": "11.5", "8a": "11.6", "9":
          "19": "11.2", "20": "11.11", "21": "11.13", "22": "11.18", "23": "11.19", "24": "11.24", "25": "11.26"}
 ACCEPTED = {"6": "2.8 V", "13": "not required", "18": "README"}      # decisions 3, 4 and 5 of 29 Dec
 STEPS = {**MOVED, "U8 spikes": "11.1", "DDR_VREF": "11.14", "3.3 V at the header": "11.15", "SDIO pull-ups": "11.16", "poweroff": "11.17",
-         "+3V3 rise": "11.20", "LPO jitter": "11.21", "USB": "11.22", "ripple": "11.23", "HDMI": "11.25", "Wi-Fi": "11.27", "header": "11.28", "SD clock": "11.29", "live cable": "11.30", "AVCC": "11.31"}
+         "+3V3 rise": "11.20", "LPO jitter": "11.21", "USB": "11.22", "ripple": "11.23", "HDMI": "11.25", "Wi-Fi": "11.27", "header": "11.28", "SD clock": "11.29", "live cable": "11.30", "AVCC": "11.31",
+         "SD file": "11.32", "Wi-Fi transfer": "11.33"}
 MARK = "**R9, first board**"
 NUMBER = r"\d+(\.\d+)? ?(V|mV|A|ppm|C|dB|ms|kOhm|errors|plug-ins|dBm|Mbit/s|mm)\b|\d ?%"
 
@@ -320,16 +321,28 @@ def test_a_point_of_the_second_set_has_a_row_a_step_and_a_limit(question, where)
 def test_the_second_set_closes_only_its_points():
     text, rows = second_set()
     assert set(rows) == {*SECOND, "Q9a", "Q9b"}
-    for name in ("question 5b", "13 (SD card", "15 (TF1", "16 (parts", "draft row 30", "Wi-Fi loss while HDMI runs at 720p60"):
+    for name in ("question 5b", "13 (SD card", "15 (TF1", "16 (parts", "draft row 30", "Wi-Fi loss while HDMI runs at 720p60", "SD D0, SD D1 and SDIO D2 (drafts B36 to B41)"):
         assert name in text[text.index("**Not in this set and still open:**"):], name
     undecided = CHECKLIST[CHECKLIST.index("**Not decided by the owner.**"):CHECKLIST.index("## Red, accepted by the owner")]
-    assert re.findall(r"^- \[ \] (R9\.\d+)", undecided, re.M) == ["R9.24", "R9.30"] and "accepted by the owner" not in undecided
+    assert re.findall(r"^- \[ \] (R9\.\d+)", undecided, re.M) == ["R9.24", "R9.30", "R9.35", "R9.36"] and "accepted by the owner" not in undecided
     lines = TABLES[TABLES.index("## 9. Signal"):].splitlines()
     for start in ("| **SD card, peak voltage", "| **Radio bus, peak voltage", "| **The same with a display at 720p60**"):
         row, = [x for x in lines if x.startswith(start)]
         assert "**OPEN" in row and "accepted by the owner" not in row.lower(), start
     supply, = [x for x in lines if x.startswith("| **Supply at the SoC and memory**")]
     assert "**OPEN**: VDD_CPU, VDD_SYS, +1V35 (question 5b)" in supply and "**AVCC only:** accepted by the owner, not proven" in supply
+
+
+@pytest.mark.parametrize("number, step, bus", [("R9.35", "11.32", "mmc0"), ("R9.36", "11.33", "mmc1")])
+def test_a_line_beside_a_broken_plane_has_a_transfer_test_with_a_way_out(number, step, bus):
+    text, item = step_text(step), re.search(rf"^- \[ \] {re.escape(number)} \(H\) .*\n  - Proof: .*$", CHECKLIST, re.M)[0]
+    assert f"BRINGUP.md {step}](../../firmware/BRINGUP.md#{anchor(step)})" in item and "accepted by the owner" not in item
+    assert "is not decided:**" in item and "question to the owner" in item and "a question to the owner" in text
+    assert "A board is not good before this step has passed." in text and "Not proven on ours, not in force" in text and "**0 errors**" in text and "sha256sum" in text
+    assert f"/sys/kernel/debug/{bus}/err_stats` stays at 0" in text      # sunxi-mmc never counts there
+    assert "25 MHz" in text and f"`max-frequency` in `&{bus}` of `firmware/u-boot/dts/sun50i-h616-tau-zero.dts`" in text and "firmware/boot/boot.cmd" in text
+    assert re.search(rf"&{bus} \{{[^}}]*max-frequency = <40000000>;", (ROOT / "firmware/u-boot/dts/sun50i-h616-tau-zero.dts").read_text())
+    assert (ROOT / "firmware/boot/boot.cmd").is_file()
 
 
 def test_the_memory_test_stands_for_q12_and_q14():
