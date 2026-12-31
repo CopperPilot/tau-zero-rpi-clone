@@ -244,7 +244,7 @@ B p7 also says that "more than 1 pcs 22 uF" handles the ripple at 2.0 A. Read as
 |---|---|---|---|
 | LP1 of U2, VDD_SYS | 10 uF nominal (X p26, p28) | CP4 10 uF, 0.89 mm | PASS |
 | LP2 of U2, VDD_CPU | the same | none. The shortest way through the copper is 24.6 mm, to C53 | **FAIL** |
-| LP3 of U2, +1V35 | the same | none. CP15 1 uF 4.4 mm, CP10 10 uF 5.0 mm | **FAIL** |
+| LP3 of U2, +1V35 | the same | none. CP10 10 uF 5.0 mm | **FAIL** |
 | U2.2, U2.17, U2.20, input | 4.7 uF nominal at each (X p27, p28) | CP1 22 uF at 0.34, 2.26 and 1.22 mm. CP6 and CP9 have their GND vias 2.6 and 2.0 mm away and do not count | PASS |
 | L2 of U3, +3V3 | over 22 uF nominal (B p7). B p8 does not list this capacitor among the parts near the IC, so only our 3 mm ask for the place | C41 22 uF, 1.81 mm | **FAIL** |
 | U3.4, input | 22 uF nominal as drawn (B p1), at least 10 uF (B p2) | C40, 22 uF in the netlist since 30 Dec (C86295), 1.25 mm on `h10` | PASS. With the 10 uF that `h9` and `h10` still carry for C40 the row fails, also with C44 (20 uF). C44 is no longer asked for by name |
@@ -428,7 +428,7 @@ Impedance at the worst ball in mOhm, and the dip for 1 A in 10 ns:
 - **Both were above it near there before the change too,** VDD_SYS with 75 against 13 mOhm at 5.0 MHz. The coordinator decided for the change knowing this.
 - **Worse than before the change:** VDD_SYS from 1.0 to 3.3 MHz, at most 33 instead of 21 mOhm at 3.0 MHz; its peak of 75 mOhm at 5.1 MHz becomes 34 at 3.1 MHz (accepted by the coordinator, 30 Dec). VDD_CPU from 2.8 to 4.3 MHz, at most 13 instead of 11 mOhm, and from 17 to 33 MHz, at most 55 instead of 39 mOhm at 19 MHz; its peak of 80 mOhm at 15.5 MHz is gone.
 - **Assumed:** regulator loop 300 kHz; every capacitor at its worst; CS22 0.35 mm from its vias. The capacitors of the reference board are not known by type, so they count as the values of ours on 0402 lands, its 2.2 uF with Samsung's curve. Capacitance in the package and chip of the H616 is not published and left out.
-- **CP15 stays, as return path of the memory lines:** 1 uF from +1V35 to GND, 9.1 mm from the nearest ball. No maker's count needs it for the supply, and it was out for a day for that reason. But without it the smallest margin of the commands is 142 ps, with it 603 ps (`ddr_gate.sh` on the trial of `h15e` with and without it, 31 Dec, bound with the capacitors only; the cause is ringing on DDR_CS_N). Both are above 0. **No capacitor and no GND via leaves the board without a run of `ddr_gate.sh` on the result.**
+- **CP15 stays, as return path of the memory lines:** 1 uF from +1V35 to GND, on the back at (143.81, 105.22), 0.36 mm from U1.L12. No maker's count needs it for the supply, and it was out for a day for that reason. At its old place, 9.1 mm from the nearest ball, without it the smallest margin of the commands was 142 ps, with it 603 ps (`ddr_gate.sh` on the trial of `h15e`, 31 Dec, bound with the capacitors only; the cause is ringing on DDR_CS_N). Both are above 0. **At the new place, on the release board `h15f` (md5 1980e4c3): commands 603 ps, write 133, read 92,** the same bound, `ddr_gate.sh` at commit 356f4b84. **No capacitor and no GND via leaves the board without a run of `ddr_gate.sh` on the result.**
 
 **Resistors in CMD and D0 to D3.** 120 Ohm at the card (RS10 to RS14), 100 Ohm at the radio (RW11 to RW15), at most 7 mm of track from the contact (`control_paths.py`, our own limit). 40 MHz, U1 at its lowest drive level. Highest voltage over the supply, mirrored below 0 V:
 

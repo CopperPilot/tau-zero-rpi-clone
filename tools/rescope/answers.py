@@ -60,8 +60,6 @@ LIMITS = [
     ("board.route_quality", r"DDR_\w+: routed length is (?P<value>[\d.]+)x the shortest octilinear path .*", {"DDR_CA": "route_quality.DDR_CA.detour"}),
     ("board.decoupling", r"\w+ GND pad has no via contacting refilled copper within [\d.]+ mm \(nearest (?P<value>[\d.]+) mm\)", "decoupling.gnd_via_mm"),
     ("board.decoupling", r"(?P<ref>C53|C54|CS6|CP10) \([^)]*\) is (?P<value>[\d.]+) mm from \S+, the nearest ball of its rail \(bulk cap\)", "decoupling.{ref}.ball_mm"),
-    # CP15 serves the return current of the memory lines, not a ball (TABLES.md 2g): ddr_gate.sh judges that. The rule of 3 mm stands all the same
-    ("board.decoupling", r"(?P<ref>CP15) \(1uF, \+1V35_VCC_DRAM\) is (?P<value>[\d.]+) mm from \S+, the nearest ball of its rail", "decoupling.{ref}.ball_mm"),
 ]
 
 
