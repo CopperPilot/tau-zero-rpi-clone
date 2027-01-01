@@ -266,7 +266,7 @@ Straight line from the pad to the ball, as the gate measures. The same five line
 
 - **Reference** (Kononenko-K H616_DDR3, same function): every 10 uF capacitor of these rails stands at its inductor, 1.5 to 1.9 mm away and **26 to 37 mm from the nearest ball**. At the SoC it has only 2.2 uF parts, at 0.4 to 2.1 mm.
   So the reference supports B17d. For B17a to B17c it shows only that a board starts without any capacitor over 2.2 uF near the SoC.
-- **What this does not show:** `pdn.py` on h8 says NOT PROVABLE for CPU, SYS and DRAM. At a load step of the whole maximum in 100 ns VDD_CPU holds 1.72 of 1.8 A even with a regulator of 300 kHz (h8's figure; h14 holds 1.58 A, because C53 moved to the converter's coil LP2), VDD_SYS its 1.6 A only from 300 kHz on.
+- **What this does not show:** `pdn.py` on h8 says NOT PROVABLE for CPU, SYS and DRAM. At a load step of the whole maximum in 100 ns VDD_CPU holds 1.72 of 1.8 A even with a regulator of 300 kHz (h8's figure; h14 held 1.58 A, because C53 moved to the converter's coil LP2; `h15f` holds 1.63 A), VDD_SYS its 1.6 A only from 300 kHz on.
   Those steps are upper bounds, no published figures. These rows do not close checklist 03.07. The load steps are measured in BRINGUP.md.
 - **Fault, not a row: VDD_CPU has no capacitor at the output of its converter.** X p28 wants the output capacitor near the inductor, X p26 at least 10 uF, guide p9 22 uF at the DCDC. The nearest one to LP2.2 is CP8, 18.0 mm away in a straight line.
   VDD_SYS has CP4 at 0.8 mm, +1V35 CP15 (1 uF) and CP10 (10 uF) at about 2.6 and 4.5 mm (all of h8; on `h15f` CP10 stands 2.0 mm from LP3.2, and CP15 at the SoC, 0.36 mm from its ball, no longer at the converter). `tools/rescope/converter_caps.py` finds it now (checklist R4.12), and table 2b of TABLES.md no longer passes on the total.
@@ -467,7 +467,7 @@ Layer changes from the SoC to the socket:
 
 **The reference does not support 3.** Its lines are 14 to 20 mm long, ours 35 to 45. CMD and D0 have 4, as many as NVIDIA allows. `tools/test_sd_protection_6l.py` counts all six lines now, CMD and data with that limit of 4.
 
-## WL_SDIO_CLK over supply planes: DRAFT B23, 30 Dec 2026, not applied
+## WL_SDIO_CLK over supply planes: B23, 30 Dec 2026, fell away: `h15f` passes the check without it
 
 **Not applied, the finding stays red (reviewer and coordinator, 30 Dec).** `h13` still has it: 12.19 mm not over GND.
 **`h14` is to get another route under UW1.** On a copy its longest piece without GND is 0.41 mm of 0.5, and `tools/test_reference.py` passes for this line. **When `h14` has the route and the check passes there, B23 falls away.** Without it, it is a question for the owner.
@@ -529,7 +529,7 @@ The change of planes itself costs 0.07 ns. All figures are for R33 = 33 ohm and 
 2. `drive-strength`: **since the firmware of 30 Dec (40 MHz) no remedy for CMD and D0 to D3,** they already have 10, the lowest. The clock pin PG0 has 40 and can go to 30, at 40 MHz only. [BRINGUP.md 11.16](../../firmware/BRINGUP.md#1116-sdio-levels-at-the-radio-without-external-pull-ups) has the steps. The figures above are for 50 MHz and the firmware before.
 3. No remedy for the overshoot, only for the timing: `max-frequency = <25000000>` in `&mmc1` gives twice the time for every limit at half the speed of the bus.
 
-## DP40 and UW1: B24 is a question for the owner, B25 is refused, 30 Dec 2026
+## DP40 and UW1: B24 accepted by the owner as not proven, no row; B25 refused, 30 Dec 2026
 
 **Answer of the owner, 30 Dec, second set, point B (Q8):** the 0.14 mm are accepted, not proven, and checked on every board (R9.29). Condition of the order: JLCPCB confirms that it holds the header away from the module while soldering; the owner asks, text in checklist R9.01. B24 does not become a waiver and the gate stays red.
 

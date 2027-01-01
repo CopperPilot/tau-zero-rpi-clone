@@ -82,7 +82,7 @@ Row 7 was withdrawn. "None" means that WAIVERS.md expects none.
 
 **Questions to the owner, open:** supply steps of VDD_CPU, VDD_SYS and +1V35 (5b), data lines of SD card and radio (13), TF1 in the assembly preview (15), parts near the board edge (16), GND vias at the DDR layer changes (draft row 30), Wi-Fi with a display at 720p60.
 
-**Before the order, by the normal rules, no question:** the DDR draft rows B1 to B8, B19, B20 and V1 to V4; SD clock (B22); SDIO clock over the supplies (B23); CW29 at the edge (B21); USB3 ground (B15). None is accepted.
+**Accepted by the coordinator after the reviewer, 1 Jan 2027, in force in [WAIVERS.md](../../docs/WAIVERS.md) with the figures of `h15f` (md5 1980e4c3):** the DDR rows B1, B2, B4 to B8, B19 and B20 (27 to 29, 31 to 37), SD clock (B22, 39), CS19 and CS13 (B28, B29: 40, 41), space round DDR_VREF (42 to 47), USB3 ground (B15, 49), C54 (B32, 50), CS8 (B33, 51), HDMI clock at its vias (B34, 52). B21 is withdrawn, B23 fell away: the SDIO clock of `h15f` passes its check. Supported by working boards, not proven on ours.
 
 **Refused, so the limit stays:** B9, B10, B12, B13, B14, B17b, B17c, B25, B26.
 
