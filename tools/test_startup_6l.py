@@ -64,9 +64,10 @@ def test_the_hot_plug_dip_is_not_worse_than_the_owner_accepted(spice):
     row = re.search(r"^\| 6 \|.*$", text, re.M)[0]
     volt, us = (float(re.search(rf"at most \*\*([\d.]+) {unit}\*\*", row)[1]) for unit in ("V", "us"))
     assert (volt, us) == sim.ACCEPTED_DROOP == (2.8, 30.)
-    got = {(cable, *k): sim.droop(spice, cable, wind=k[0], **sim.CONTROL[k[1]], **sim.SPREAD[k[2]])
-           for cable in sim.CABLE for k in itertools.product(sim.WIND, sim.CONTROL, range(len(sim.SPREAD)))}
-    assert not sim.hot_plug_faults(got) and max(d for d, *_ in got.values()) < 2.5 and max(t for _, t, *_ in got.values()) < 25     # smaller than accepted since 1 Jan 2027
+    got = {(cable, *k): sim.droop(spice, cable, wind=k[0], low=k[1], **sim.CONTROL[k[2]], **sim.SPREAD[k[3]])
+           for cable in sim.CABLE for k in itertools.product((1., 2.), (0., 1.), sim.CONTROL, range(0, len(sim.SPREAD), 2))}
+    assert max(d for d, *_ in got.values()) < 2.5
+    assert not sim.hot_plug_faults(got)     # red since 1 Jan 2027: a second dip, 47 us, with an assumed bound that nobody can rule out. The owner has to answer
     schematic = Design(ROOT / f"hardware/{STEM}.kicad_sch")
     assert {(schematic.code[c], schematic.net[f"{c}.1"]) for c in ("C46", "C47", "C49")} == {("C86295", "+5V1")}
 
@@ -78,9 +79,11 @@ def test_a_worse_dip_fails(row, fails):
 
 def test_the_script_ends_with_an_error_when_the_dip_is_worse(spice, monkeypatch, capsys):
     monkeypatch.setattr("sys.argv", ["startup_sim.py"])
+    monkeypatch.setattr(sim, "Spice", lambda library=None: spice)     # one ngspice per process: a second one leaves the library with the callbacks of a dead object
     monkeypatch.setattr(sim, "CASES", {})
     monkeypatch.setattr(sim, "SPREAD", sim.SPREAD[:1] + sim.SPREAD[6:7])
     monkeypatch.setattr(sim, "WIND", (1.,))
+    monkeypatch.setattr(sim, "UNWIND", (0.,))
     monkeypatch.setattr(sim, "sweep", lambda s: [START | dict(corner=dict(caps=c)) for c in ("nominal", "low")])
     sim.main()
     monkeypatch.setattr(sim, "ACCEPTED_DROOP", (2.3, 30.))
@@ -184,17 +187,31 @@ def test_the_integral_part_stops_at_the_current_limit(spice):
 def test_the_control_follows_the_steps_of_ti(spice):
     """TPS63802 p25, figures 10-24 and 10-25: 0.1 to 1 A and back at 3.3 V out. Dip 0.19 to 0.20 V, back in about 25 to 30 us, no rebound."""
     at = dict(c=sim.TUNED, volt=3.3, top=3.5, level=.02, **sim.CONTROL["as TI's step"])
-    dip, back, peak, _ = sim.droop(spice, "1 m cable", load="step", **at)
+    dip, back, peak, *_ = sim.droop(spice, "1 m cable", load="step", **at)
     assert dip == pytest.approx(.2, abs=.03) and 20 < back < 40 and peak < 3.31
-    under, _, rise, _ = sim.droop(spice, "1 m cable", load="release", **at)
+    under, _, rise, *_ = sim.droop(spice, "1 m cable", load="release", **at)
     assert rise - 3.3 == pytest.approx(.2, abs=.03) and under < .03
 
 
-def test_row_6_is_judged_by_the_worst_bound_of_the_integral_part(spice, monkeypatch):
+@pytest.mark.parametrize("worst", [(1.5, 0.), (1., 1.)])     # the second: fails if -1 is dropped or 0 alone decides
+def test_row_6_is_judged_by_the_worst_bound_of_the_integral_part(spice, monkeypatch, worst):
     monkeypatch.setattr("sys.argv", ["startup_sim.py"])
+    monkeypatch.setattr(sim, "Spice", lambda library=None: spice)     # one ngspice per process: a second one leaves the library with the callbacks of a dead object
     monkeypatch.setattr(sim, "CASES", {})
     monkeypatch.setattr(sim, "SPREAD", sim.SPREAD[6:7])
     monkeypatch.setattr(sim, "sweep", lambda s: [START | dict(corner=dict(caps=c)) for c in ("nominal", "low")])
-    monkeypatch.setattr(sim, "droop", lambda *a, wind=1., **k: (2., 31. if wind == 1.5 else 20., 5.5, 1.))
+    monkeypatch.setattr(sim, "droop", lambda *a, wind=1., low=0., **k: (2., 31. if (wind, low) == worst else 20., 5.5, 1., 9.))
     with pytest.raises(SystemExit, match="31.0 us over 330 mV"):
         sim.main()
+
+
+def test_a_second_dip_counts(spice):
+    """Without a near bound downwards U8 comes back late after the overshoot, and +5V1 falls again. The time is the sum of both dips."""
+    at = dict(lag=4e-6, c=sim.FIVE1, volt=4.95, top=2.1, ron=.028, wind=1.5)
+    one, two = (sim.droop(spice, "plugged in directly", low=low, **at) for low in (0., 1.))
+    assert one[0] == two[0] and one[1] < 30 < two[1]
+    assert one[4] == one[1] and two[4] == one[4] and two[1] > 1.5 * two[4]      # a sum of two dips, neither over 30 us
+
+
+def test_the_bounds_that_row_6_is_judged_by():
+    assert sim.WIND == (1., 1.5, 2.) and sim.UNWIND == (0., .25, .5, 1.) and len(sim.CONTROL) == 4

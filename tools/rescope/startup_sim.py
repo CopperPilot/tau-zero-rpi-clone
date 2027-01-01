@@ -153,13 +153,14 @@ CABLE = {"plugged in directly": (.06, 20e-9), "1 m cable": (.524, 1e-6)}
 FIVE1, FIVE1_TYPICAL, CP27, TUNED = 11.3e-6, 19e-6, .024e-6, 8.2e-6     # TUNED: the response of U8 was set to TI's plot with this value and stays as it is
 
 
-def droop(spice, cable, lag=4e-6, bulk_uF=0, esr=.035, at_port=False, load="usb", c=FIVE1, volt=4.95, top=2.6, ron=.034, level=.33, cutoff=None, wind=1., ti=None, weaker=1.):
+def droop(spice, cable, lag=4e-6, bulk_uF=0, esr=.035, at_port=False, load="usb", c=FIVE1, volt=4.95, top=2.6, ron=.034, level=.33, cutoff=None, wind=1., low=0., ti=None, weaker=1.):
     """The test load of USB 2.0 7.2.4.1 on TYPEC2 while VBUS is already on. Returns (dip of +5V1 in V, time in us that it is over 330 mV,
-    highest +5V1 in V, time in us that it is over RECOMMENDED).
+    highest +5V1 in V, time in us that it is over RECOMMENDED, longest single dip in us). The time over 330 mV is the sum of all dips, as it was in the 30 us that the
+    owner accepted on 29 Dec: 14.3 us and, 127 us later, 15.4 us of the model of that day.
     U4 passes everything for 5 us (typical, no maximum published) and holds its highest limit then. load="step": U8 alone, 0.1 to 1 A, "release": back. level: the time is counted under volt - level.
     top: most that U8 gives; TI's typical curve for 5 V out (TPS63802 figure 10-2) has 3.4 to 3.5 A at 5.0 V in and 4 A at 5.5 V. 4.6: with the boost limit at 5.75 A instead of 5. ron: U4.
     ti, weaker: integral time in s (4 lags if not given) and a factor on the gain.
-    wind: how far the integral part can run up, in units of top. 1: it stops at the current limit. TI does not publish it.
+    wind: how far the integral part can run up, in units of top. 1: it stops at the current limit. low: the same downwards, 0: it stops at no current. TI publishes neither.
     cutoff: (V, s) of U8's overvoltage protection. TI gives 5.5 to 5.9 V and no reaction time, so the time is assumed. None: no protection."""
     idle = dict(usb=.061, step=.1, release=1.)[load]
     ohm, henry = CABLE[cable]
@@ -172,7 +173,7 @@ def droop(spice, cable, lag=4e-6, bulk_uF=0, esr=.035, at_port=False, load="usb"
         stop, watch = f"(2*v(o2)>{cutoff[0]}?0:1)", f"Bo o0 0 V=v(e)\nRo1 o0 o1 1k\nTo o1 0 o2 0 z0=1k td={cutoff[1]}\nRo2 o2 0 1k"
     d = spice.run(f"""* droop of +5V1
 * U8: proportional and integral part, one lag, a highest current
-Bi 0 i I=((v(i)>={wind * top} && v(e)<{volt}) || (v(i)<=0 && v(e)>{volt}))?0:{gain / (ti or 4 * lag)}*({volt}-v(e))*1e-3
+Bi 0 i I=((v(i)>={wind * top} && v(e)<{volt}) || (v(i)<={-low * top} && v(e)>{volt}))?0:{gain / (ti or 4 * lag)}*({volt}-v(e))*1e-3
 Ci i 0 1m ic={idle}
 Ri i 0 1g
 Bc 0 ic I=min({top},max(0,v(i)+({volt}-v(e))*{gain}))
@@ -193,8 +194,9 @@ Vs s 0 pwl(0 0 0.02m 0 0.02001m 1)
 .tran 0.02u 0.4m 0 0.02u uic
 .end""", ("time", "e"))
     rows = [(t, v) for t, v in zip(d["time"], d["e"]) if t > 19e-6]
-    return round(volt - min(v for t, v in rows), 2), round(1e6 * sum(b[0] - a[0] for a, b in zip(rows, rows[1:]) if a[1] < volt - level), 1), \
-        round(max(v for t, v in rows), 2), round(1e6 * sum(b[0] - a[0] for a, b in zip(rows, rows[1:]) if a[1] > RECOMMENDED), 1)
+    step = [(b[0] - a[0], a[1]) for a, b in zip(rows, rows[1:])]
+    dips = [sum(dt for dt, _ in g) for under, g in itertools.groupby(step, lambda x: x[1] < volt - level) if under]
+    return round(volt - min(v for t, v in rows), 2), round(1e6 * sum(dips), 1), round(max(v for t, v in rows), 2), round(1e6 * sum(dt for dt, v in step if v > RECOMMENDED), 1), round(1e6 * max(dips, default=0), 1)
 
 
 def hot_plug_faults(rows):
@@ -289,6 +291,10 @@ LAGS = 2e-6, 4e-6
 # "weaker": the divider passes 3.3/5 of an error at 5 V out.
 CONTROL = {"lag 2 us": dict(lag=2e-6), "lag 4 us": dict(lag=4e-6), "as TI's step": dict(lag=2e-6, ti=14e-6), "as TI's step, weaker": dict(lag=2e-6, ti=14e-6, weaker=.66)}
 WIND = 1., 1.5, 2.       # assumed: TI names no bound for the integral part
+# The same downwards, in units of -top, assumed too. It decides whether +5V1 dips a second time after the overshoot. TPS63802 9.4.2 stops switching when the demand
+# falls under the skip threshold, but names no lowest demand; 9.4.1.1 has negative targets in forced PWM. The releases on p25 show no second dip, and neither does
+# "as TI's step" there without a bound, so they prove no bound. "lag 4 us" shows one of 0.15 V: that control is slower than TI's plots.
+UNWIND = 0., .25, .5, 1.     # lower bound 0, -0.25, -0.5, -1 times the limit, assumed: TI states none
 SPREAD = [dict(c=c, volt=volt, top=top, ron=ron) for c in (FIVE1, FIVE1_TYPICAL) for volt in (4.95, 5.2) for top in (2.1, 3.5, 4.6) for ron in (.028, .034)]     # ron: .034 typical at 25 C, .028 assumed for a cold or good part
 DROOP = {"as it is": {}, "120 uF, 35 mOhm on +5V1": dict(bulk_uF=120), "120 uF, 35 mOhm behind U4": dict(bulk_uF=120, at_port=True)}
 
@@ -327,17 +333,24 @@ def main():
     for cable in CABLE:
         for name, kw in DROOP.items():
             some = SPREAD if not kw else [{}]
-            for wind in WIND if not kw else (1.,):
-                got = [droop(spice, cable, wind=wind, **control, **kw, **x) for control in CONTROL.values() for x in some]
-                volts, times, peaks, highs = zip(*got)
-                if not kw:      # row 6 is judged by the worst of WIND: nobody can prove a smaller one
-                    worst = built.get(f"USB hot-plug, {cable}", (0., 0.))
-                    built[f"USB hot-plug, {cable}"] = max(worst[0], *volts), max(worst[1], *times)
-                print(f"USB hot-plug, {cable}, {name}, integral part up to {wind:g} times the limit (assumed): dip {min(volts)} to {max(volts)} V, over 330 mV for {min(times)} to {max(times)} us; "
-                      f"then up to {max(peaks)} V without U8's overvoltage protection, over {RECOMMENDED} V for at most {max(highs)} us")
-                if not kw:
+            for wind, low in itertools.product(WIND, UNWIND) if not kw else ((1., 0.),):
+                sets = {"": CONTROL} if kw else {" with the controls that follow TI's step": {k: v for k, v in CONTROL.items() if k.startswith("as TI")},
+                                                 " with the harsher controls": {k: v for k, v in CONTROL.items() if not k.startswith("as TI")}}
+                print(f"USB hot-plug, {cable}, {name}, integral part from {0 - low:g} to {wind:g} times the limit (assumed, TI states no bound):")
+                for said, controls in sets.items():
+                    got = [droop(spice, cable, wind=wind, low=low, **control, **kw, **x) for control in controls.values() for x in some if not low or x["ron"] == .028]      # ron moves the dip, and that is the same for every bound
+                    volts, times, peaks, highs, single = zip(*got)
+                    if not kw:      # row 6 is judged by the worst of CONTROL, WIND and UNWIND: nobody can prove a better one
+                        worst = built.get(f"USB hot-plug, {cable}", (0., 0.))
+                        built[f"USB hot-plug, {cable}"] = max(worst[0], *volts), max(worst[1], *times)
+                    print(f" {said} dip {min(volts)} to {max(volts)} V, over 330 mV for {min(times)} to {max(times)} us as the sum of all dips, the longest single one {max(single)} us; "
+                          f"up to {max(peaks)} V without U8's overvoltage protection, over {RECOMMENDED} V for at most {max(highs)} us")
+                if not kw and not low:
                     peak = max(droop(spice, cable, wind=wind, cutoff=(CUTOFF, 1e-6), **control, **x)[2] for control in CONTROL.values() for x in some if x["volt"] == 5.2 and x["ron"] == .028)
                     print(f"  up to {peak} V if U8 stops 1 us (assumed) after {CUTOFF} V; its coil then adds up to {COIL_V:.2f} V. Absolute maximum {ABSOLUTE} V: not provable, no pass")
+    print("The harsher controls do not follow TI: at TI's step of 0.1 to 1 A \"lag 4 us\" dips 0.42 V, TI's plot about 0.20 V (TPS63802 figures 10-24 and 10-25); "
+          "\"lag 2 us\" dips 0.21 V and is back in 17 us, TI's plot in about 25 to 30. They stay in the judgement, "
+          "because those plots are at 3.3 V out and of one chip, and this board has 5 V.")
     rows = sweep(spice)
     for name in SWEEP["caps"]:
         some = [r for r in rows if r["corner"]["caps"] == name and r["dip"] is not None]
