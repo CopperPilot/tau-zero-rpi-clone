@@ -37,6 +37,10 @@ CONTACT = .5e-12                              # assumed: the open contact of the
 SOC_PF_USB = (1., 10.)                        # assumed low end; 10 pF is the most the guideline in USB 7.1.6.2 allows a transceiver
 EDGE_USB = (300., 500.)                       # ps, 10 to 90 %: 500 is the least allowed at the connector, faster ones assumed for the driver
 BIT_USB = 1e12 / 480e6
+# The edge of the TDR, as a low pass for a rise time of 1 from 10 to 90 %. USB 7.1.6.2 asks for 400 ps and names neither the shape nor the levels; 10 to 90 %
+# is what the same standard uses for its other rise times (7.1.2.1, 7.1.2.2). "boxcars": Tektronix 55W-14601-2 filters with a "double-boxcar averaging
+# technique, that is equivalent to convolving the waveform with a triangular pulse" and names 400 ps for USB. The other two are assumed. Judged by the worst.
+SHAPES = {"linear": lambda x: np.sinc(x / .8), "boxcars": lambda x: np.sinc(x / (2 - 2 * .2 ** .5)) ** 2, "gaussian": lambda x: np.exp(-2 * (np.pi * x / 2.5631) ** 2)}
 
 
 class Pair:
@@ -84,15 +88,21 @@ def smatrix(chain, ohm):
     return (a + b / ohm - c * ohm - d) / den, 2 / den
 
 
-def tdr(pair_at, ohm, y_soc, rise_10_90_ps, look_ps=8000, before_ps=500):
+def tdr(pair_at, ohm, y_soc, rise_10_90_ps, look_ps=8000, before_ps=500, shape="linear"):
     """(t ps, differential ohm) on the screen of a TDR at the connector. pair_at: f -> Pair. t = 0: middle of the edge at the connector.
     The record begins before_ps earlier, as USB 7.1.6.2 asks: the edge shows what lies behind the connector before its middle arrives."""
     wave = ch.Wave(20e-9, 2, 8192)                                # 2.4 ps a sample: the limits are judged by counting them
     g = pair_at(wave.f).back(ohm, y_soc(wave.f))
-    rho = wave.pulse(g, rise_10_90_ps / .8 * 1e-12)
+    rho = wave.pulse(g * SHAPES[shape](wave.f * rise_10_90_ps * 1e-12), 0.)
     step = wave.ui / wave.per * 1e12
     at = np.arange(-round(before_ps / step), round(look_ps / step))   # the record is periodic, so times before 0 are its end
     return at * step, 2 * ohm * (1 + rho[at]) / (1 - rho[at])
+
+
+def screens(pair_at, ohm, y_soc, rise_10_90_ps):
+    """outside() of the edge that gives the longest excursion, and the longest one in ps for every shape of the edge."""
+    seen = {k: outside(*tdr(pair_at, ohm, y_soc, rise_10_90_ps, shape=k)) for k in SHAPES}
+    return dict(max(seen.values(), key=lambda r: (not r["ok"], r["longest_ps"])), by_shape={k: r["longest_ps"] for k, r in seen.items()})
 
 
 def mask(wave, p, low, points, over):
@@ -177,11 +187,11 @@ def usb(board, fields, wide=()):
                 take[ohm, pf, edge] = got
             f = np.array([240e6])
             s11, s21 = (np.mean([smatrix(c, 45.)[i] for c in pair(f).chains], axis=0)[0] for i in (0, 1))
-            screens = {pf: tdr(pair, 45., lambda f, pf=pf: 1 / 45. + 2j * np.pi * f * pf * 1e-12, 400.) for pf in SOC_PF_USB}
+            screen = {pf: screens(pair, 45., lambda f, pf=pf: 1 / 45. + 2j * np.pi * f * pf * 1e-12, 400.) for pf in SOC_PF_USB}
             delay = q.delay_ps(45.)
             out[f"{name} {side}".rstrip(" -")] = dict(mm=[x.mm for x in q.lines], stub_mm=[sum(mm for _, mm in x.hang) for x in q.lines], coupled=q.coupled, skew_ps=abs(delay[0] - delay[1]),
                                                       loss_dB=-20 * np.log10(abs(s21)), return_dB=-20 * np.log10(abs(s11)), send=send, take=take,
-                                                      tdr={pf: outside(*s) for pf, s in screens.items()})
+                                                      tdr=screen)
     return out
 
 
@@ -247,7 +257,8 @@ def show_usb(rows):
         print(f"  sending, template 1 at the connector: {r['send'][ws][0]:+.0f} mV over the mask at worst ({ws[0]:g} ohm, {ws[1]:g} pF, {ws[2]:g} ps), {bs:+.0f} at best, peak {max(v[1] for v in r['send'].values()):.0f} of 475 mV")
         print(f"  receiving: the least eye of template 4 (150 mV) arrives as {150 * wt:.0f} to {150 * bt:.0f} mV at the ball. A receiver must see 150 mV (squelch lifts at 100 to 150 mV)")
         for pf, s in t.items():
-            print(f"  impedance from the connector with {pf:g} pF in the SoC: {s['least']:.0f} to {s['most']:.0f} ohm, outside 70 to 110 for {s['longest_ps']:.0f} ps at once (800 allowed), over {s['span_ps']:.0f} ps (1400), "
+            print(f"  impedance from the connector with {pf:g} pF in the SoC: {s['least']:.0f} to {s['most']:.0f} ohm, outside 70 to 110 for {s['longest_ps']:.0f} ps at once (800 allowed; "
+                  + ", ".join(f"{k} edge {v:.0f}" for k, v in s["by_shape"].items()) + f"), over {s['span_ps']:.0f} ps (1400), "
                   f"end {s['end']:.0f} ohm: {'keeps' if s['ok'] else 'breaks'} 7.1.6.2")
     return bad
 

@@ -3,7 +3,8 @@
     PYTHONPATH=<rea-hardware>/src python3 tools/rescope/usb_cure.py BOARD.kicad_pcb
 
 This is the study that chose the part, made for h15f (md5 1980e4c3) with its RClamp0502A, so the list below names ED11 and ED12 alone. Study.case() takes any board.
-10 pF assumed in the SoC, 0.5 pF for each open contact, ESD parts at the maximum of their sheets, TDR of pair_link.py. Per case and side: ps (limit 800), the
+10 pF assumed in the SoC, 0.5 pF for each open contact, ESD parts at the maximum of their sheets, TDR of pair_link.py. Per case and side: ps (limit 800) for the linear,
+the double-boxcar and the Gaussian edge (pair_link.SHAPES), judged by the worst, the
 ohm at the shoulder of the connector (the flattest place of the curve between 85 and 60 ohm, on its way down to the dip of the SoC), both again with 10 % more
 capacitance in all lands and the ESD part, and the least eye over template 1. Near 70 ohm at the shoulder the time reacts strongly to small changes.
 Left out: where a new part would stand (it takes the place of ED11, ED12 and keeps their tracks), and the tracks inside an opening (kept as over the plane)."""
@@ -55,8 +56,9 @@ class Study:
         finally:
             lands.of = kept
 
-    def case(self, port, side, esd=None, widths=None, openings=None, longer=1., shift=0., more=1., pf=10., eye=True):
-        """widths: {layer: mm}. longer: factor on the length on In2. shift: ESD part with its lands moved this many mm towards the SoC."""
+    def case(self, port, side, esd=None, widths=None, openings=None, longer=1., shift=0., more=1., pf=10., eye=True, stub=None):
+        """widths: {layer: mm}. longer: factor on the length on In2. shift: ESD part with its lands moved this many mm towards the SoC.
+        stub: mm of track to the ESD part that stay (None: as drawn). Returns ({shape of the edge: ps}, ohm at the shoulder, least eye)."""
         balls, tvs, sides = pl.USB_PORTS[port]
         pins, nets, openings = sides[side], (f"{port}_DP", f"{port}_DM"), openings or {}
         board = replace(self.board, tracks=[replace(t, w=widths.get(t.layer, t.w)) if t.net in nets else t for t in self.board.tracks]) if widths else self.board
@@ -64,7 +66,17 @@ class Study:
         caps = {n: self.lands(n, m, tvs, pins, esd, more, openings) for n, m in zip(nets, nets[::-1])}
 
         def pair(f):
-            p = pl.Pair(board, self.fields, ends, f, {} if shift else caps, None)
+            kept = ch.Line.__init__
+
+            def shorter(line, b, net, *ab):
+                kept(line, b, net, *ab)
+                if stub is not None:
+                    self.shorten(line, net, tvs, stub)
+            ch.Line.__init__ = shorter
+            try:
+                p = pl.Pair(board, self.fields, ends, f, {} if shift else caps, None)
+            finally:
+                ch.Line.__init__ = kept
             for c, (net, _, pin), (mate, *_) in zip(p.chains, ends, ends[::-1]):
                 if shift:
                     self.place(c, caps[net], tvs, net, shift, f)
@@ -77,8 +89,13 @@ class Study:
                 if longer != 1:
                     c.parts = [(*q[:3], q[3] * longer) if q[0] == "line" and k in c.at and c.line.layer(int(np.flatnonzero(c.at == k)[0])) == "In2.Cu" else q for k, q in enumerate(c.parts)]
             return p
-        t, z = pl.tdr(pair, 45., lambda f: 1 / 45. + 2j * np.pi * f * pf * 1e-12, 400.)
-        r = pl.outside(t, z)
+        kept = {}
+
+        def once(f):
+            return kept.setdefault(len(f), None) or kept.update({len(f): pair(f)}) or kept[len(f)]
+        seen = {k: pl.tdr(once, 45., lambda f: 1 / 45. + 2j * np.pi * f * pf * 1e-12, 400., shape=k) for k in pl.SHAPES}
+        ps = {k: pl.outside(*v)["longest_ps"] for k, v in seen.items()}
+        t, z = seen["linear"]
         soc = int(z.argmin())
         fall = (t > t[(z < 85).argmax()]) & (t < t[(z < 60).argmax()] if (z < 60).any() else t < t[soc])
         k = np.flatnonzero(fall)
@@ -89,7 +106,15 @@ class Study:
             q = pair(wave.f)
             least = min(pl.mask(wave, wave.pulse(q.through(o, 2j * np.pi * wave.f * c * 1e-12, 1 / 45.) * (o + 45.) / 45., e / .8 * 1e-12), 360., [(.375, .625, 300.), (.075, .925, 0.)], 440.)[0]
                         for o, c, e in product((40.5, 49.5), pl.SOC_PF_USB, pl.EDGE_USB))
-        return r["longest_ps"], shoulder, least
+        return ps, shoulder, least
+
+    def shorten(self, line, net, tvs, stub):
+        """The stub that hangs nearest to the ESD part loses all but this many mm of the way to it."""
+        part = [p for p in self.board.pads if p.net == net and p.ref in tvs]
+        ends = {k: min(float(np.hypot(line.steps[min(k, len(line.steps) - 1), 3] - p.x, line.steps[min(k, len(line.steps) - 1), 4] - p.y)) for p in part) for k, _ in line.hang}
+        if ends:
+            at = min(ends, key=ends.get)
+            line.hang = [(k, max(0., mm - max(0., ends[k] - stub)) if k == at else mm) for k, mm in line.hang]
 
     def place(self, chain, caps, tvs, net, shift, f):
         """Lumps along the line, those of the ESD part moved towards the SoC (the start of the chain)."""
@@ -111,7 +136,7 @@ class Study:
         for port, side in sides:
             ps, level, eye = self.case(port, side, **k)
             more, lower, _ = self.case(port, side, **{"more": 1.1, "eye": False, **k})
-            cells.append(f"{port}{side} {ps:4.0f} /{more:4.0f} ps, {level:.1f} / {lower:.1f} ohm, {eye:+.0f} mV")
+            cells.append(f"{port}{side} {' '.join(f'{v:.0f}' for v in ps.values())} / {' '.join(f'{v:.0f}' for v in more.values())} ps, {level:.1f} / {lower:.1f} ohm, {eye:+.0f} mV")
         print(f"{title:58s} | " + " | ".join(cells), flush=True)
 
 
@@ -124,7 +149,7 @@ IN4 = {"ED11.1": (127.54, 95.5, 128.46, 95.8), "ED11.3": (127.48, 96.5, 128.46, 
 
 if __name__ == "__main__":
     s = Study(Path(sys.argv[1]))
-    print("ps as drawn / with 10 % more land and ESD capacitance (800 allowed), ohm at the shoulder of the connector as drawn / with 10 % more, least eye over the mask")
+    print("ps with a linear, double-boxcar and Gaussian edge as drawn / with 10 % more land and ESD capacitance (800 allowed), ohm at the shoulder of the connector as drawn / with 10 % more, least eye over the mask")
     h, dk = s.board.stack.gaps[-1][:2]
     one = 1e12 * lands.charge(((-.125, .125, 1., 0.),), h, s.board.stack.cu_t["B.Cu"], dk)[0] * (.3 + 2 * lands.END)      # land 0.25 x 0.30 on B.Cu, the track inside it not taken off
     dfn = (.8, 1, .116)
@@ -162,7 +187,7 @@ if __name__ == "__main__":
     def most(low, high, ps):
         for _ in range(9):
             mid = (low + high) / 2
-            low, high = (low, mid) if ps(mid) > 800 else (mid, high)
+            low, high = (low, mid) if max(ps(mid).values()) > 800 else (mid, high)
         return low
     for more in (1., 1.1):
         print(f"highest pF of the part on that land, {100 * more - 100:.0f} % more: " + ", ".join(f"{most(0., 1.5, lambda c: s.case(*q, esd=(c, 1, one), more=more, eye=False)[0]):.2f}" for q in sides), flush=True)
