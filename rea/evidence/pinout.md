@@ -33,8 +33,9 @@ Schematic read here: branch `fab/evidence` 71a6249. Per part, with document and 
 
 | What | Why | What closes it |
 |---|---|---|
-| J1: which side the contacts are on, and which end is pin 1 | Han's drawing says neither. LCSC and JLCPCB list "bottom contact" | A loose part and a continuity test, or JLCPCB's preview |
-| DP40: numbering | The drawing has none. Ours follows the Raspberry Pi | View of the preview, square pad of pin 1 |
+| J1: which end is pin 1 | Han's drawing marks no contact 1. The end is our own choice, marked on the board | A loose part, BRINGUP.md |
+| J1: contacts at the bottom | Settled by the drawing only: read from section A-A of the drawing: the lower spring arm, next to the board, has the raised contact points; not stated in words, not seen on a part. LCSC and JLCPCB list bottom contact too | Look at a loose part |
+| DP40: numbering | The maker's drawing has none. Ours agrees with Raspberry Pi's published order, pin 1 at the SD end, inner row | View of the preview, square pad of pin 1 |
 | U1: function of the DDR3 names (SA, SBG, SCS, SODT) | Not in the H616 data sheet. Taken from the reference design that boots | Memory test, BRINGUP.md section 5 |
 | U2 and H616 figure 7-1: seen from above? | The views have no label. Read as top views from the package drawing | A second reader |
 | UW1.21 and .23 | The sheet says only "internal buck generation pin" | Output of the buck, BRINGUP.md 11.8 |
@@ -50,8 +51,8 @@ Schematic read here: branch `fab/evidence` 71a6249. Per part, with document and 
 - `python -m pytest tools/test_fitted_parts_6l.py`: exit 0 with the pinned pipeline v422 at a64c094c, the same board file. At d4f81c73 itself the supplier pad map still had C51 and CS13 on the front; both are on the back. 2711fa7e corrected the record.
 - Footprints that differ from the library: none, by the same DRC run with the project's libraries.
 - Lands of UW1 and the keep-out of TF1 on the final copper: no finding in board.critical (`land_patterns`, `package_keepouts`).
-- A second agent compared the nets of all 1182 pins and the 50 DDR connections on h15f: no difference.
-- **Open:** second reader of the contact side and pin 1 of J1, of the numbering of DP40, and of the DDR names of U1: ____________
+- Second reading by a3bbfee8b8d12b761 on h15f, 1 Jan: all 1182 pins of the schematic have the same net on the board; the 50 connections between U1 and UD1 agree with the ball tables of both makers and with the reference design; DP40 agrees with Raspberry Pi's order. 0 differences. The only extra pad is U61.9, without a net. File: `/media/NG/tau-fab/dsreview/h15f-pinout-read.txt`, not in the repository. Not signed.
+- **Open:** pin 1 end of J1, and the use of the DDR names of U1 in DDR3 mode, which no document of Allwinner read here gives: ____________
 
 ## What this does not show
 

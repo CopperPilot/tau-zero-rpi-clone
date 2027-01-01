@@ -1,6 +1,6 @@
 # Risk register: accepted limits, owner decisions, open points
 
-**DRAFT, NOT SIGNED.** Author: the author of the electrical tables. Lines marked **h13** are filled on the final commit; that is now the board h14.
+**DRAFT, NOT SIGNED.** Author: the author of the electrical tables. The board to be ordered is h15f. Lines marked **h13** are still to be filled for it.
 
 State of 30 Dec 2026, branch `fab/evidence` 71a6249. Details: [WAIVERS.md](../../docs/WAIVERS.md) for the accepted limits, [BRIEF.md](../../docs/BRIEF.md) for the words of the owner, `docs/rescope/FINDINGS.md` for every finding of a release run. "11.x" is a step of [BRINGUP.md](../../firmware/BRINGUP.md).
 
@@ -82,7 +82,7 @@ Row 7 was withdrawn. "None" means that WAIVERS.md expects none.
 
 **Questions to the owner, open:** supply steps of VDD_CPU, VDD_SYS and +1V35 (5b), data lines of SD card and radio (13), TF1 in the assembly preview (15), parts near the board edge (16), GND vias at the DDR layer changes (draft row 30), Wi-Fi with a display at 720p60.
 
-**Before the order, by the normal rules, no question:** the DDR draft rows B1 to B8, B19, B20 and V1 to V4; SD clock (B22); SDIO clock over the supplies (B23); USB3 ground (B15). None is accepted.
+**Draft rows now in force with the figures of h15f**, by the normal rules, not by a decision of the owner ([WAIVERS.md](../../docs/WAIVERS.md)): rows 27 to 29, 31 to 37 (DDR), 39 (SD clock), 40 and 41 (CS19, CS13), 42 to 47 (DDR_VREF), 49 (USB3 ground) and 50 to 52 (C54, CS8, HDMI clock). **Row 30, the GND vias at the DDR layer changes, is not accepted** and stays a draft: a question to the owner.
 
 **Refused, so the limit stays:** B9, B10, B12, B13, B14, B17b, B17c, B25, B26.
 
@@ -102,7 +102,7 @@ Row 7 was withdrawn. "None" means that WAIVERS.md expects none.
 
 ## To fill in
 
-- **h13** Commit, MD5 and SHA-256 of the board: ____________
+- Board: fab/release d4f81c73 (1 Jan 2027), MD5 1980e4c392baadc932a66b8b8d022273, SHA-256 2888f5c49d30fc90aeaf704cd2a82243a3aa1477e1619029630c3fab4ae7bf13.
 - **h13** Measured value of each row of WAIVERS.md on this board, inside or not: ____________
 - **h13** Extra spike at U8, input and output, and the room left (rows 19, 20): ____________
 - **h13** Draft rows accepted since, by whom, with the measured value: ____________

@@ -126,10 +126,13 @@ Examples and reasons: [firmware/BRINGUP.md](firmware/BRINGUP.md), "FPC connector
 
 ### Known limits at the start and when the radio restarts
 
-These two stay as they are. Nothing on the board can change them, and nothing here is measured.
+Nothing here is measured. The first two stay as they are, nothing on the board can change them.
 
 - **The start of the 24 MHz main clock is not under our control.** The H616 starts it by itself. Its maker asks for a waiting time of 4 ms and nobody states that the chip keeps it. You may notice that the board does not start, or not at every plug-in. Pull the plug, wait 10 seconds and plug in again.
 - **Switching the radio off and on again under Linux can be too quick for it.** The maker of the chip wants Wi-Fi and Bluetooth both off for at least 10 ms before one of them comes on again. Our boot script keeps to that at every start of the board. Linux does not, when it restarts Wi-Fi or Bluetooth later. You may notice that Wi-Fi or Bluetooth does not come back, for example after its driver was loaded again. Restart the board. If that does not help, shut Linux down, pull the plug, wait 10 seconds and plug in again.
+
+- **Wi-Fi and Bluetooth are started in the right order only by our own image, started in the normal way from the card or the board's flash.** With another system, a start from a USB stick, the network or an EFI loader, a start by hand, an `extlinux.conf` on the card or changed U-Boot settings, nobody has shown that the radio gets the waiting time it needs. You may notice that Wi-Fi or Bluetooth does not come up.
+- **After unplugging, wait more than 10 seconds before you plug in again.** The clock chip of the radio needs that time without power. After a quick replug Wi-Fi or Bluetooth may not come up.
 
 ### Known limits of USB
 
@@ -216,6 +219,7 @@ The H616 is on the front of the board, beside the memory chip. The 40-pin header
 | The same with SYS at 1.5 W | PMIC 168 °C (153 to 204) | 125 °C |
 | Everything in use at 1008 MHz, before it slows down, SYS at 0 / 1.5 W, 25 °C air | PMIC 146 / 187 °C, SoC 151 / 205 °C, memory 111 / 131 °C, radio 134 / 157 °C, 3.3 V converter 131 / 145 °C | 125, 105, 95, 125, 125 °C |
 | Everything in use, slowed down to 480 MHz, 25 °C air: the X5R capacitors, all 54 | 93 to 115 °C with SYS at 0 W, 106 to 151 °C with 1.5 W, if it lasted. Outside the makers' limit: capacitance no longer guaranteed, shorter life, and a short circuit is not excluded ([table](docs/fab/electrical/TABLES.md#x5r-capacitors-against-85-c)) | 85 °C |
+| The same: the X6S capacitors at the SoC and the PMIC, all nine | 109 to 116 °C with SYS at 0 W, 143 to 151 °C with 1.5 W, if it lasted. The same consequences | 105 °C |
 | Four busy cores with radio and HDMI (2.21 W), held at 1008 MHz, 40 °C air | SoC 104 °C (98 to 113) on our own copper: **the hot end is above the limit**. 96 to 113 °C from the similar board, up to 120 °C if the similar board took less power than assumed | 105 °C |
 | 1008 MHz at the maxima of the design guide, supply SYS at 0 W, 25 °C air | SoC 96 °C, or 110 °C if the memory supply takes the guide's 1 A | 105 °C |
 | The same in 40 °C air | SoC 111 °C, or 125 °C | 105 °C |

@@ -20,15 +20,19 @@ Read from branch `fab/evidence` 71a6249. A second reader checked it on 30 Dec; i
 
 | Steps | State | Basis or bench step |
 |---|---|---|
-| sdio-io, vbat-wl, vbat-bt, vddio-wl, vddio-bt, lpo-before-wl, lpo-before-bt | **Bound, check pending** | The 3 s in `boot.cmd` and 1 s in the device tree. **Only when our own `boot.cmd` starts the board**: not with another system image, nor with a kernel started over FEL |
+| vbat-wl, vbat-bt, vddio-wl, vddio-bt | **Bound, with our own boot script only** (a) | The 3 s in `boot.cmd` |
+| sdio-io | **Bound, with our own boot script or our device tree** | 1 s in the device tree before the first clock of the radio, 0.15 s needed |
+| lpo-before-wl, lpo-before-bt | **Bound, with our own boot script and the built BOOTDELAY of 2 only** (a) | 3.0 s needed. The script alone counts as 2.9 s, with BOOTDELAY 4.8 s |
 | radio-start, radio-up | **Bound** | Both supplies of the radio are the same rail, +3V3 |
-| tcxo-ramp | **Bound, check pending** | Supply of the 32 kHz clock Y3 rises through RW22 and CW27 in 3.6 to 10 ms to 1.6 V; its sheet asks 1.6 to 16 ms |
+| tcxo-ramp | **Bound, from a supply at 0 V only** | Supply of the 32 kHz clock Y3 rises through RW22 and CW27 in 3.6 to 10 ms to 1.6 V; its sheet asks 1.6 to 16 ms, and more than 10 s at 0 V after power-off (Epson TG-3541CE rev 3.0, p6). **A quick unplug and replug is not covered** |
 | io-pll, dram-stable, reset-sys, reset-cpu, reset-pll, reset-io | **Moved to R9** by the owner, 28 and 29 Dec | BRINGUP.md 11.2 and 11.10 |
 | ddr3-ramp, ddr3-reset-low, ddr3-cke-low, ddr3-cke-active, ddr3-clock, ddr3-txpr | **Moved to R9** by the owner, 30 Dec, as "DDR3L start". It covers all six: the row that was decided on, TABLES.md section 2a, names "the `ddr3-*` steps of `rea/critical.json`" itself, since d963597 of 29 Dec, before the decision | BRINGUP.md 11.24. The rise is calculated at 120 to 210 ms against 200 ms. CKE and clock cannot be probed: the memory test tells |
 | reset-dram | **Accepted by the owner, not proven (30 Dec, second set, point A, Q7)**, R9.27. Draft row B26 stays refused | BRINGUP.md 11.26. +1V35 is still at its default when U1 leaves reset; Allwinner asks for its final value 8 ms before |
 | ramp-vbat, ramp-io | **Accepted by the owner, not proven (30 Dec, second set, point A, Q1)**, R9.21 | BRINGUP.md 11.20. At least 0.040 ms wanted; the sheet of U3 has 1.2 ms, typical only |
 | oscillator | **Accepted by the owner, not proven (30 Dec, second set, point C, Q9a)**, permanent known limit in README | No bench step of its own; it would show as a board that does not start (11.26). At least 4 ms after reset is released, made inside U1. The guide says "controlled internally" and promises no time |
 | radio-restart | **Accepted by the owner, not proven (30 Dec, second set, point C, Q9b)**, permanent known limit in README | No bench step. 10 ms with both enables low. Our firmware does it at a cold start, not at every restart of the radio |
+
+(a) **Not proven** when our `boot.scr` does not run, or not with its wait: another system image; an `extlinux.conf` on the card, our own card too, because the built U-Boot looks for it first; a start from a USB stick, the network or an EFI loader; a kernel started by hand at the U-Boot prompt, or over FEL without our script; a saved U-Boot environment with another `bootcmd` or BOOTDELAY. They hold at power-on with our card, with U-Boot from the SPI flash or over FEL when it then runs our `boot.scr`, and after a warm reset with SW1.
 
 ## What the owner moved to R9
 
@@ -67,7 +71,7 @@ Levels: RESET is pulled to +1V8, its own supply. CS3 is 100 nF, as on two refere
 
 | Case | Result |
 |---|---|
-| Start, 3840 corners of the assumed numbers | +5V never under 3.99 V after it has passed 93 % of the plug voltage; 3.94 V is needed ([WAIVERS.md](../../docs/WAIVERS.md) row 38). Before that U8 may start up to six times. Every corner comes up. At 70 % efficiency, outside these corners, 3.90 V |
+| Start, 3840 corners of the assumed numbers | +5V never under 3.99 V after it has passed 93 % of the plug voltage; 3.94 V is needed ([WAIVERS.md](../../docs/WAIVERS.md) row 38). Before that U8 may start up to six times. Every corner comes up. **At 70 % efficiency, outside these corners, 3.89 V on h15f, under the 3.94 V needed:** in one corner a U8 that stops at 3.94 V does stop, at 3.93 V. Up to seven starts, and +5V1 is up at the end in every corner |
 | Planned full load, worst plug and limit | 4.665 V, U6 at 2.25 of 2.299 A: **0.05 A left** |
 | Every rail at its own maximum | U6 limits, the board restarts. Not expected |
 | Short on J1, board idle | Board goes on |
@@ -82,7 +86,7 @@ Levels: RESET is pulled to +1V8, its own supply. CS3 is 100 nF, as on two refere
 - `python tools/rescope/make_critical.py --check`: exit 0, current. board.critical: **17 of the 27 required steps open**, the same as in the table above. It counts an 18th finding, `system-rise`, a recommendation of Allwinner.
 - `control_paths.py`: no failure. RESET: 81.7 mm of track in all, limit 95; U1.A16 to CS3 5.5 of 8.0 mm, to RS7 7.0 of 11.1 mm, clamp ED16 0.47 mm from SW1. FEL: 63.4 of 95 mm.
 - Copper at 85 C from the plug through to U8 and back in the ground: 40.9 mOhm (3.0 to U6, 35.3 from U6 to U8, 2.6 in the ground). Start with 36, 45 and 60 mOhm, 3840 corners each: no fault, lowest +5V 3.998 V against 3.94 V, **0.058 V left**.
-- **Open:** review of the bounds: ____________
+- The ten bounds were read by a second agent, a3bbfee8b8d12b761, on 1 Jan: all ten hold, under the conditions in the table. By documents and calculation, not measured. File: `/media/NG/tau-fab/dsreview/h15f-bounds-read.txt`, not in the repository. Not signed.
 
 ## What this does not show
 
