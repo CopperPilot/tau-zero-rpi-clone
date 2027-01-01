@@ -101,7 +101,7 @@ So no calculation is left before the order, as long as the board stays h15f. The
 
 ## Outputs for h15f
 
-Board SHA-256 `2888f5c49d30fc90aeaf704cd2a82243a3aa1477e1619029630c3fab4ae7bf13`. Again from a checkout: `tools/rescope/release_figures.sh NEW_DIR start`, about half an hour. Each output starts with the tool commit, the board md5 and the command, and ends with its exit code.
+Board SHA-256 `2888f5c49d30fc90aeaf704cd2a82243a3aa1477e1619029630c3fab4ae7bf13`. Again from a checkout: `tools/rescope/release_figures.sh NEW_DIR start`, about half an hour. It runs only with the rea-hardware that `tools/release.py` pins. Each output starts with the tool commit, the rea-hardware commit, the board md5 and the command, and ends with its exit code.
 
 | Output | Script | What |
 |---|---|---|

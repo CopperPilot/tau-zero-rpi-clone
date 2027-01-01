@@ -2,16 +2,30 @@
 # The figures of TABLES.md 1d, 2c, 2f, 2g, 6b, 9, STARTUP.md, README and rea/evidence that are calculated from the board, again from a checkout.
 #   PYTHONPATH=<rea-hardware>/src tools/rescope/release_figures.sh NEW_DIR [supply] [memory] [links] [start]      PYTHON names another python3, BOARD another board
 # Input: hardware/tau-zero-rpi-clone.kicad_pcb. Output: one file per calculation with its command, tool commit and board md5; the last line of each is "exit N".
+# It stops with exit 2 before the first calculation if rea-hardware is not at the pin of tools/release.py (PIN) or has local changes.
 # Times: supply, memory and links some minutes each; start about 25. Ends with the number of calculations that failed.
 set -u
 cd "$(dirname "$0")/../.." || exit 1
-[ $# -ge 1 ] || { sed -n 2,5p tools/rescope/release_figures.sh; exit 1; }
+[ $# -ge 1 ] || { sed -n 2,6p tools/rescope/release_figures.sh; exit 1; }
 export PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=${OMP_NUM_THREADS:-1} OPENBLAS_NUM_THREADS=${OPENBLAS_NUM_THREADS:-1}
 py=${PYTHON:-python3}; T=tools/rescope; B=${BOARD:-hardware/tau-zero-rpi-clone.kicad_pcb}; O=$1; shift; parts=" ${*:-supply memory links start} "; bad=0
+for p in $parts; do case $p in supply|memory|links|start) ;; *) echo "no part $p"; exit 1;; esac; done
+# the rea-hardware that python really loads must be the clean checkout of the pin in tools/release.py, as in the release run
+rea=$("$py" - <<'END'
+import sys; sys.path.insert(0, "tools")
+from pathlib import Path
+import rea_hardware, release
+at = Path(rea_hardware.__file__).resolve().parents[2]
+bad = list(release.pipeline(at, *release.PIN))
+if bad: sys.exit(f"rea-hardware is not the pin {release.PIN[0]} {release.PIN[1]}: " + "; ".join(bad))
+print(*release.PIN)
+END
+) || { echo "STOP: no calculation started"; exit 2; }
+echo "rea-hardware $rea"
 mkdir -p "$O"; O=$(cd "$O" && pwd); md5=$(md5sum < "$B" | cut -d' ' -f1)
 job() { # NAME COMMAND...
   local f=$O/$1.txt r; shift; [ -e "$f" ] && { echo "$f exists"; bad=$((bad+1)); return; }
-  { echo "# tool commit $(git rev-parse HEAD)$([ -z "$(git status --porcelain -uno)" ] || echo ', CHANGED')"; echo "# board md5 $md5"; echo "# command: $*" | sed "s#$O#OUT#g; s#$py#python3#"; } > "$f"
+  { echo "# tool commit $(git rev-parse HEAD)$([ -z "$(git status --porcelain -uno)" ] || echo ', CHANGED')"; echo "# rea-hardware $rea"; echo "# board md5 $md5"; echo "# command: $*" | sed "s#$O#OUT#g; s#$py#python3#"; } > "$f"
   "$@" >> "$f" 2>&1; r=$?; [ "$(md5sum < "$B" | cut -d' ' -f1)" = "$md5" ] || r=8; echo "exit $r" >> "$f"; echo "$(basename "$f") exit $r"; [ $r = 0 ] || bad=$((bad+1)); }
 if [[ $parts == *" supply "* ]]; then
   job supply "$py" $T/pdn.py "$B" --json "$O/supply.json"; job supply_balls "$py" $T/pdn.py "$B" --balls; job supply_steps "$py" $T/supply_steps.py "$B"
