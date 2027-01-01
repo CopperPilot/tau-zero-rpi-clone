@@ -198,7 +198,9 @@ def cases(s):
     def over(**k):
         return any(max(s.case(*q, eye=False, **k)[0].values()) > 800 for q in sides)
     for name, k in {"open contact 0.5 pF": {}, "open contact 1.0 pF": {"contact": 1e-12}, f"{.9 * TARGET:g} ohm": {"ohm": .9 * TARGET}}.items():
-        print(f"{name}: 800 ps reached with {edge(3., 15., lambda c: over(pf=c, **k)):.1f} pF in the SoC", flush=True)
+        bad = [over(pf=c, **k) for c in (3., 15.)]
+        print(f"{name}: " + (f"800 ps reached with {edge(3., 15., lambda c: over(pf=c, **k)):.1f} pF in the SoC" if bad == [False, True]
+                             else f"{'over' if bad[0] else 'inside'} 800 ps with 3 pF in the SoC, {'over' if bad[1] else 'inside'} with 15 pF"), flush=True)
     low, high = 72., 108.
     for name, k in {"as drawn": {}, "lands and ESD part +10 %": {"more": 1.1}}.items():
         bad = [over(ohm=o, **k) for o in (low, high)]
