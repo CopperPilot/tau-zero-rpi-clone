@@ -31,7 +31,10 @@
 | Same-net track spacing | 0.25 mm | see `same_net.py` | **h13** ____________ |
 | Mask bridge | 0.10 mm, green | 0.10 mm (gate `fab.mask_web`, run by `review_package.py` on the plots) | **h13** ____________ |
 | Mask opening to a neighbouring track | 0.09 mm | 0.09 mm (`process_checks.py`) | **h13** ____________ |
-| Mask opening to a fill or via land | no row, "neighboring traces" only | 0.09 mm by our reading, a warning (`process_checks.py`) | **h13** ____________ |
+| Mask opening to a fill or via land | no row, "neighboring traces" only | 0.09 mm by our stricter reading (`process_checks.py`) | **h13** ____________ |
+| SMD land, no ball | 0.25 x 0.25 mm | 0.25 mm (`process_checks.py`) | **h13** ____________ |
+| Legend shapes | 0.15 mm wide | 0.15 mm, pin 1 marks also on the plot (`legend_widths.py`) | **h13** ____________ |
+| Web in a fill | no row; 0.09 mm is its row for tracks | 0.09 mm by our reading (`fill_webs.py`) | **h13** ____________ |
 | Plated slot width | 0.35 mm | 0.35 mm, and at least twice as long as wide (`process_checks.py`) | **h13** ____________ |
 | Hole position, hole size | ±0.075 mm, +0.13 / -0.08 mm | none, a tolerance [1] | |
 | Routed outline | ±0.2 mm, ±0.1 mm "Precision" | none, a tolerance [1]; copper stands 0.30 mm from the edge | |

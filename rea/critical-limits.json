@@ -1836,7 +1836,7 @@
   }
  },
  "process": {
-  "reference": "slot_ring_mm: JLCPCB multilayer 1 oz PTH annular ring 0.15 mm minimum, 0.20 mm recommended, https://jlcpcb.com/capabilities/Capabilities?type=1. bga_trace_gap_mm: project heuristic of the ten-layer board. drill_edge: no drill circle may cross the edge of an SMD land. The other five: https://jlcpcb.com/capabilities/pcb-capabilities, read 30 and 31 Dec 2026, rows in rea/evidence/fabrication.md: hole_track_mm PTH to track, hole_inner_copper_mm inner layer PTH pad hole to copper, hole_hole_mm part hole to part hole, land_land_mm SMD lands of different nets, mask_track_mm mask opening to a neighbouring track. via_part_hole_mm: bore of a via to the hole or slot of a part, any net. The page has no row for it; this is its row for two via holes, the looser of the two hole rows, read again 1 Jan 2027. pad_track_mm: land to a track of another net, \"Min. 0.1 mm (stay well above if possible). Min. 0.09 mm locally for BGA pads\", read 1 Jan 2027",
+  "reference": "slot_ring_mm: JLCPCB multilayer 1 oz PTH annular ring 0.15 mm minimum, 0.20 mm recommended, https://jlcpcb.com/capabilities/Capabilities?type=1. bga_trace_gap_mm: project heuristic of the ten-layer board. drill_edge: no drill circle may cross the edge of an SMD land. The other five: https://jlcpcb.com/capabilities/pcb-capabilities, read 30 and 31 Dec 2026, rows in rea/evidence/fabrication.md: hole_track_mm PTH to track, hole_inner_copper_mm inner layer PTH pad hole to copper, hole_hole_mm part hole to part hole, land_land_mm SMD lands of different nets, mask_track_mm mask opening to a neighbouring track. via_part_hole_mm: bore of a via to the hole or slot of a part, any net. The page has no row for it; this is its row for two via holes, the looser of the two hole rows, read again 1 Jan 2027. pad_track_mm: land to a track of another net, \"Min. 0.1 mm (stay well above if possible). Min. 0.09 mm locally for BGA pads\", read 1 Jan 2027. land_mm: \"Minimum SMD pad\" 0.25 x 0.25 mm, ball lands have their own row",
   "values": {
    "slot_ring_mm": 0.15,
    "slot_ring_target_mm": 0.2,
@@ -1846,6 +1846,7 @@
    "hole_hole_mm": 0.45,
    "via_part_hole_mm": 0.2,
    "pad_track_mm": 0.1,
+   "land_mm": 0.25,
    "land_land_mm": 0.15,
    "mask_track_mm": 0.09,
    "bgas": {
