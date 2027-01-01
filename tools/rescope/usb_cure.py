@@ -2,6 +2,7 @@
 
     PYTHONPATH=<rea-hardware>/src python3 tools/rescope/usb_cure.py BOARD.kicad_pcb
 
+This is the study that chose the part, made for h15f (md5 1980e4c3) with its RClamp0502A, so the list below names ED11 and ED12 alone. Study.case() takes any board.
 10 pF assumed in the SoC, 0.5 pF for each open contact, ESD parts at the maximum of their sheets, TDR of pair_link.py. Per case and side: ps (limit 800), the
 ohm at the shoulder of the connector (the flattest place of the curve between 85 and 60 ohm, on its way down to the dip of the SoC), both again with 10 % more
 capacitance in all lands and the ESD part, and the least eye over template 1. Near 70 ohm at the shoulder the time reacts strongly to small changes.
@@ -31,15 +32,15 @@ class Study:
         self.pads = {f"{p.ref}.{p.num}": p for p in self.board.pads}
 
     def lands(self, net, mate, tvs, pins, esd, more, openings):
-        """[(x, y, F)] of everything that hangs on one line: open contacts, ESD part, their lands. esd: (pF of the part, lands on it, pF of each land, or None: as on the board)."""
-        pf, count, land = esd
+        """[(x, y, F)] of everything that hangs on one line: open contacts, ESD part, their lands. esd: (pF of the part, lands on it, pF of each land, or None: as on the board). None: the part and the lands of the board."""
         out = [(p.x, p.y, pl.CONTACT) for k, p in self.pads.items() if p.net == net and p.ref.startswith("TYPEC") and k not in pins]
-        held = [p for p in self.board.pads if p.net == net and p.ref == tvs]
+        held = [p for p in self.board.pads if p.net == net and p.ref in tvs]
+        pf, count, land = esd or (1e12 * pl.TVS_USB[held[0].ref], len(held), None)
         out += [(p.x, p.y, pf * 1e-12 * more / len(held)) for p in held]
         for p in self.board.pads:
             if p.net != net or p.ref == "U1" or f"{p.ref}.{p.num}" in pins:
                 continue
-            if p.ref == tvs and land is not None:
+            if p.ref in tvs and land is not None:
                 out.append((p.x, p.y, count * land * 1e-12 * more / len(held)))
                 continue
             x, y, farad = next(s for s in self.shunts(net, mate, pins, openings) if s[:2] == (p.x, p.y))
@@ -54,7 +55,7 @@ class Study:
         finally:
             lands.of = kept
 
-    def case(self, port, side, esd=(.9, 2, None), widths=None, openings=None, longer=1., shift=0., more=1., pf=10., eye=True):
+    def case(self, port, side, esd=None, widths=None, openings=None, longer=1., shift=0., more=1., pf=10., eye=True):
         """widths: {layer: mm}. longer: factor on the length on In2. shift: ESD part with its lands moved this many mm towards the SoC."""
         balls, tvs, sides = pl.USB_PORTS[port]
         pins, nets, openings = sides[side], (f"{port}_DP", f"{port}_DM"), openings or {}
@@ -93,7 +94,7 @@ class Study:
     def place(self, chain, caps, tvs, net, shift, f):
         """Lumps along the line, those of the ESD part moved towards the SoC (the start of the chain)."""
         line = chain.line
-        esd = {(p.x, p.y) for p in self.board.pads if p.net == net and p.ref == tvs}
+        esd = {(p.x, p.y) for p in self.board.pads if p.net == net and p.ref in tvs}
         at = np.cumsum(line.steps[:, 2]) - line.steps[:, 2] / 2
         todo = []
         for x, y, farad in caps:
@@ -134,19 +135,20 @@ if __name__ == "__main__":
     inside = gross - next(q[2] for q in s.shunts("USB0_DM", "USB0_DP", (), {}) if q[:2] == (p.x, p.y))      # the track inside the land is in the line already
     small = (.9, 2, 1e12 * (c * (.85 + 2 * lands.END) - inside))
     both = IN1 | IN4
-    s.show("1a as built")
-    s.show("1b openings in In1", openings=IN1)
-    s.show("1c openings in In1 and In4", openings=both)
+    old = .9, 2, None                                        # RClamp0502A, maximum (p2), on the lands of the board
+    s.show("1a as built", esd=old)
+    s.show("1b openings in In1", openings=IN1, esd=old)
+    s.show("1c openings in In1 and In4", openings=both, esd=old)
     s.show(f"1d ED lands 0.25 x 0.85 ({small[2]:.2f} pF each)", esd=small)
-    s.show("1e tracks 0.10 everywhere", widths=thin)
-    s.show("1f openings In1 and In4, tracks 0.10", openings=both, widths=thin)
+    s.show("1e tracks 0.10 everywhere", widths=thin, esd=old)
+    s.show("1f openings In1 and In4, tracks 0.10", openings=both, widths=thin, esd=old)
     s.show("1g openings In1, ED lands 0.25 x 0.85, tracks 0.10", openings=IN1, esd=small, widths=thin)
     for w in (.09, .12, .15):
-        s.show(f"   In2 tracks {w:g}", widths={"In2.Cu": w})
+        s.show(f"   In2 tracks {w:g}", widths={"In2.Cu": w}, esd=old)
     for mm in (2., 5., 10., 20.):
-        s.show(f"   ED11, ED12 {mm:g} mm nearer to the SoC", shift=mm)
+        s.show(f"   ED11, ED12 {mm:g} mm nearer to the SoC", shift=mm, esd=old)
     for n in (1.25, 1.5, 2.):
-        s.show(f"   In2 length times {n:g}", longer=n)
+        s.show(f"   In2 length times {n:g}", longer=n, esd=old)
     print(f"single parts on one land of 0.25 x 0.30, {one:.3f} pF each")
     parts = {"2 C907837, 0.8 pF, one land 0.25 x 0.675": dfn, "3 C1972960, C5148486, 0.50 pF": (.5, 1, one), "3 C1973332, 0.30 pF": (.3, 1, one), "3 C970028, 0.25 pF": (.25, 1, one), "3 C461221, 0.15 pF": (.15, 1, one)}
     for name, esd in parts.items():
