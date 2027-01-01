@@ -20,7 +20,7 @@ BOTTOM_TURN = {"C2870458": 90, "C117562": 270}
 HALF_TURN = {"C50311081", "C600583"}
 # Parts whose land looks the same after half a turn while the pins do not, and the codes whose angle somebody has seen in JLCPCB's preview.
 # Any other code is refused: its library footprint can lie the other way round, and ANT1 would then have its feed on GND.
-# C43716014 (ANT1 since 1 Jan 2027) is not in the list until JLCPCB's preview has shown where it puts pin 1
+# C43716014 (ANT1 since 1 Jan 2027) is not in the list: no footprint in JLCPCB's library, no pin 1 in its preview. docs/fab/jlc-orientation.md
 SEEN_ONLY = {"ANT1": {"C50311081"}}
 
 
