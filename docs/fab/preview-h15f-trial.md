@@ -19,7 +19,7 @@
 | On its lands, but the picture shows no pin 1 (9) | ED20, ED21, ED22, ED23, ED24, ED25, ED26, ED27, DP40. Their angle rests on JLCPCB's library footprints, see [jlc-orientation.md](jlc-orientation.md) |
 | No mark and no polarity, in place (3) | C51, CS13, LW1 |
 | The dot is at the other end, not turned (2) | ED16, ED8: C2905641, whose data sheet calls it "1-Line Bi-directional TVS Diode", so the end does not matter ([jlc-orientation.md](jlc-orientation.md)) |
-| **OPEN (2)** | **TF1**: JLCPCB draws no body for C49260564. **ANT1**: not placed, C50311081 had no stock at 08:55 |
+| **OPEN (2)** | **TF1**: JLCPCB draws no body for C49260564. **ANT1**: not placed, C50311081 had no stock at 08:55. It had stock again at 09:38 and stays on the BOM. The fallback C43716014 was tried at 09:15: placed, but without a body and without pin 1 ([record](jlc-orientation.md#ant1-fallback-c43716014-angle-not-seen)) |
 | Outside the 50: position seen, body not drawn (5) | LP1, LP2, LP3 on the top, L2 and RE2 on the bottom. JLCPCB draws a checker square instead of a body. Each square lies within 0.11 mm of its CPL position, on the right face; the next part beside RE2's square, CP27, is 0.93 mm away. Body size, angle and fit on the lands were **not seen**. The parts have no direction, so no turn is open |
 
 TF1 has the same checker square, 0.14 mm from its CPL position. These six are all: a search of both full views found no other. Picture: `/media/NG/tau-fab/jlc-work/h15f-checker/found.png` (SHA-256 `9ce960ce1a4a041087a003986a59b8ca854f47350d17eab6f9043f8577b96c50`), not in the repository. `result.txt` does not name the five.

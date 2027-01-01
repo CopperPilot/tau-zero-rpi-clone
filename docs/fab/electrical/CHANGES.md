@@ -298,7 +298,7 @@ RW1 (WL_SDIO_CMD), RW2 to RW5 (D0 to D3), 10k each to +3V3, are gone. The five n
 - `firmware/BRINGUP.md` section 7 says HDMI needs a vendor BSP kernel. Armbian and LibreELEC carry it on current kernels.
 
 ## Stock to watch (JLC)
-U10 C2870458: 216, second source above. L2 C24383011: 856. LP1-LP3 C5122469: 1840. ANT1 C50311081: 43 (30 Dec). TMDS ESD C970028: 154, and 5 boards use 40. H616 C5365289: 272. AP6212 C2798300: 698. Apart from C132554, every coded BOM line covers 5 boards.
+U10 C2870458: 216, second source above. L2 C24383011: 856. LP1-LP3 C5122469: 1840. ANT1 C50311081: 30 to be ordered (1 Jan 2027, 09:38), 0 at 08:55 the same day. TMDS ESD C970028: 154, and 5 boards use 40. H616 C5365289: 272. AP6212 C2798300: 698. Apart from C132554, every coded BOM line covers 5 boards.
 
 ## R56 from 100k to 10k, 29 Dec 2026 (branch fab/r56-10k)
 | Part | Change | LCSC |
@@ -407,6 +407,14 @@ R40 and R41 stay at 45.3k and 10k. Only the calculation changes, no part and no 
 - **CW28 stays empty:** a coil there would join the RF pin of the radio to GND for DC, and AMPAK does not say whether that is allowed. R10 blocks DC from CW29 and the antenna.
 - **JLCPCB's BOM check, 30 Dec:** 5 boards of layout D with the three new codes, no shortage.
 - **Better:** the sheet covers 2400 to 2500 MHz, so channel 13 is inside.
+
+## ANT1 stays C50311081, with a written fallback, 1 Jan 2027 (branch fab/ant1-fallback)
+No part and no value changes. C50311081 had no stock at JLCPCB at 08:55 and 30 to be ordered at 09:38, 7 needed. So its stock is read first on the day of the order.
+
+- **Fallback: Abracon AANI-CH-0070-Q-T, C43716014**, the automotive grade, 37 to be ordered at 09:04. Not on the BOM.
+- **It fits.** Both sheets side by side (Q: 12-18-24, SHA-256 d1a61249...3d44be8b; plain: 10-23-26, f393f5e6...c2d404a0) give the same body 1.00 x 0.50 x 0.40 mm, pins 1 and 4 feed, 2 and 3 GND (p3), land and 4.6 x 3.5 mm clear ground (Q p4, plain p5), 2400 to 2500 MHz, 2.8 dBi, 66/70/72 % (p2), return loss curve with 7.5 and 7.2 dB at the ends (Q p5, plain p6), matching 5.1 pF and 2.2 nH (Q p9, plain p10). Different: AEC-Q200, +125 instead of +85 C. Only value, MPN and order code would change; R10, CW29 and all copper stay.
+- **Its angle has not been seen** ([record](../jlc-orientation.md#ant1-fallback-c43716014-angle-not-seen)). `jlc_angles.SEEN_ONLY` refuses every ANT1 code without a seen angle, and no CPL is written. Before, a new code got its angle without the half turn and without a word.
+- **Using it means** a new BOM and CPL, a new package with all its checks, and a new review.
 
 ## Larger capacitors at VCC_IO, +1V8 and AVCC, 30 Dec 2026 (branch fab/cap-values)
 | Part | Change | LCSC | In the layout |

@@ -190,6 +190,28 @@ def test_no_angle_without_evidence(face, code):
         jlc_angles.cpl_angle(0, face, code)
 
 
+def test_an_antenna_code_without_a_seen_angle_is_refused(tmp_path):
+    """ANT1's land looks the same after half a turn, and JLCPCB's footprints differ from code to code. So a code nobody has seen has no angle:
+    not in the rule, not in the check of the preview, not in the export, which must leave no CPL behind."""
+    import review_package
+
+    for code in ("C17531353", "C43716014", "C99999999"):
+        for face in ("Top", "Bottom"):
+            with pytest.raises(ValueError, match=f"ANT1.*{code}.*not seen"):
+                jlc_angles.cpl_angle(270, face, code, "ANT1")
+        part = SimpleNamespace(ref="ANT1", face="Top", code=code, kicad=270, angle=270)
+        assert "not seen" in next(jp.wrong_angles([part]))
+        cpl = tmp_path / "cpl.csv"
+        cpl.write_text("Designator,Mid X,Mid Y,Layer,Rotation\nANT1,1mm,1mm,Top,270\n")
+        with pytest.raises(ValueError, match="ANT1.*not seen"):
+            review_package.jlc_rule(cpl, [{"Designator": "ANT1", "LCSC Part #": code}])
+        assert not cpl.exists()
+        row = {"Designator": "ANT1", "Mid X": "1mm", "Mid Y": "1mm", "Layer": "Top", "Rotation": "270"}
+        assert "not seen" in next(review_package.cpl_errors([row], {"ANT1": ("", "", code)}, {"ANT1": (1, 1, 270, "Top")}, {}))
+    assert jlc_angles.cpl_angle(270, "Top", "C50311081", "ANT1") == 90
+    assert jlc_angles.cpl_angle(270, "Top", "C17531353", "R1") == 270  # the rule for other parts stays
+
+
 def test_a_cpl_that_does_not_follow_the_rule_is_refused():
     """The files uploaded first had KiCad's angle on the bottom."""
     part = lambda ref, face, code, kicad, angle: SimpleNamespace(ref=ref, face=face, code=code, kicad=kicad, angle=angle)  # noqa: E731

@@ -152,7 +152,7 @@ def wrong_angles(parts):
     """Parts whose angle in the CPL does not follow the rule."""
     for p in parts:
         try:
-            want = jlc_angles.cpl_angle(p.kicad + supplier_turn(p.code, p.face), p.face, p.code)
+            want = jlc_angles.cpl_angle(p.kicad + supplier_turn(p.code, p.face), p.face, p.code, p.ref)
         except ValueError as exc:
             yield f"{p.ref}: {exc}"
             continue

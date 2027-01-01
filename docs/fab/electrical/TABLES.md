@@ -807,7 +807,7 @@ Every net of over 8 K, of 22: the supply nets, the ground, and the nodes between
 - **What closes it:** `python tools/rescope/necks.py BOARD.kicad_pcb` on the routed release board with its zones filled, in the environment of `tools/check_design.py`, about 10 minutes. It prints this table for every net and the md5 of the board, and exits 1 over 10 K, **as it does on D today**, or when a load is not joined. Its output replaces the table. The heat also goes into the 2-D copper model of 5d.
 
 ## 6. Antenna and AP6212
-Fitted since 30 Dec 2026: ANT1 Abracon AANI-CH-0070-T (C50311081), 1.0 x 0.5 x 0.40 mm (0.45 at most). Before: Johanson 2450AT07A0100001T, for which the board is laid out; no stock. Same land, same pins: 1 and 4 feed, 2 and 3 GND (AB p3).
+Fitted since 30 Dec 2026: ANT1 Abracon AANI-CH-0070-T (C50311081), 1.0 x 0.5 x 0.40 mm (0.45 at most). Before: Johanson 2450AT07A0100001T, for which the board is laid out; no stock. Same land, same pins: 1 and 4 feed, 2 and 3 GND (AB p3). Fallback, not on the BOM: AANI-CH-0070-Q-T (C43716014), same figures, angle not seen ([CHANGES.md](CHANGES.md#ant1-stays-c50311081-with-a-written-fallback-1-jan-2027-branch-fabant1-fallback)).
 Path: UW1.2 -> RF_LINE -> R10 **5.1 pF** in series -> ANT1.1/.4 with CW29 2.2 nH to GND; ANT1.2/.3 GND. CW28 at the radio side stays empty. **CW29 is a coil and R10 a capacitor**; the references stay, so that no silkscreen changes.
 
 | Layout requirement (testable) | Source | Base layout | Result |
@@ -830,7 +830,7 @@ Path: UW1.2 -> RF_LINE -> R10 **5.1 pF** in series -> ANT1.1/.4 with CW29 2.2 nH
 
 Stock at JLCPCB on 30 Dec 2026: ANT1 C50311081 43, R10 C541189 (Yageo CC0201CRNPO9BN5R1, +/-0.25 pF) 12359, CW29 C1329438 (Murata LQP03HQ2N2B02D, +/-0.1 nH, Q 20 at least at 500 MHz) 46362.
 
-**CPL of ANT1: half a turn more than before.** JLCPCB's library footprint of C50311081 has the feed where ours has GND. `jlc_angles.HALF_TURN`; with the old angle the feed would be on GND.
+**CPL of ANT1: half a turn more than before.** JLCPCB's library footprint of C50311081 has the feed where ours has GND. `jlc_angles.HALF_TURN`; with the old angle the feed would be on GND. `jlc_angles.SEEN_ONLY` refuses any other ANT1 code until a picture shows its pin 1.
 
 ### 6b. Ground loop of the antenna, 30 Dec 2026
 **Every layout up to h9 leaves the loop of the antenna open.** It has no ground strip along the board edge, a track joins pins 2 and 3, and the feed is a thin track. No check looked for it. All antenna figures from before this section assumed the makers' copper and are void. `tools/rescope/antenna.py` now demands strip, slit and patch.

@@ -27,6 +27,8 @@ The best angle is the one of the rule for all 22 placements. TF1 was C114218 the
 
 **C50311081** (Abracon AANI-CH-0070-T, ANT1 since 30 Dec): **half a turn more than the rule**, on both faces (`HALF_TURN`). C17531353 before it had none. 0.046 mm off with pin 1 on pin 1. The land looks the same after half a turn, so only the pad numbers show it: with the old angle the feed is on GND. **Seen in the assembly preview** of layout D on 30 Dec: K 270, CPL 90, the pin 1 mark on our pad 1 at the feed. The bottom is by geometry.
 
+**C43716014** (Abracon AANI-CH-0070-Q-T, fallback for ANT1, not on the BOM): **angle not seen**, [below](#ant1-fallback-c43716014-angle-not-seen).
+
 **C600583** (KEMET T520, CP26 for h14, since 30 Dec): **half a turn more than the rule**, on both faces (`HALF_TURN`). C696794 before it had none. JLCPCB's library footprint, read on 30 Dec, has pad 1, the stripe and the symbol's plus on the right, ours has pad 1 (+5V) on the left. 0.34 mm off with pin 1 on pin 1, because the library's lands are placed further out; the next angle is 2.32 mm off. With the old angle the part would be reversed on +5V. **Seen in the assembly preview** of h14 on 30 Dec: K 180, CPL 0, the stripe over our pad 1, +5V.
 
 **C2905641** (TECH PUBLIC AZ5825-01F, ED8 and ED16): the dot on JLCPCB's drawing is at the end away from our pin 1. The end does not matter: the data sheet, page 1, calls it "1-Line Bi-directional TVS Diode", gives the operating voltage as ±5 V and draws two opposed diodes between pins 1 and 2.
@@ -44,6 +46,19 @@ Why 90 is expected to be right:
 
 What this does not prove: no drawing of the (21) was found, so land and angle both rest on sister parts. What (21) stands for is not published there. And which way JLCPCB's staff take as zero for a part without a footprint is not published. The pads fit the part only one way round, so a wrong angle should show, but that is no substitute for the picture.
 
-**The owner has to check JLCPCB's placement picture before the automatic confirmation after 72 hours.** Order step R9.01; how, in the [README](../../README.md#for-the-order-four-routed-edges-10-mm-jlc06101h-1080b-enig), step 5. Until then the preview row of TF1 is **not passed**: angle inferred, picture open.
+**The owner has to check JLCPCB's placement file before he confirms it. With "Do not confirm automatically" the order waits; without it, JLCPCB confirms after 72 hours.** Order step R9.01; how, in the [README](../../README.md#for-the-order-four-routed-edges-10-mm-jlc06101h-1080b-enig), step 5. Until then the preview row of TF1 is **not passed**: angle inferred, picture open.
 
 **On the release board** the angles are checked again in JLCPCB's preview. A changed part number needs a new comparison.
+
+## ANT1 fallback C43716014: angle not seen
+
+ANT1 is C50311081, whose angle was seen on 30 Dec. C43716014 is the written fallback. **No angle is entered for it, and with it the preview row of ANT1 would be red.** `SEEN_ONLY` in `tools/jlc_angles.py` refuses the code, so no CPL is written with it.
+
+- **Preview of 1 Jan 2027, 09:15 IST**, trial files of h15f with this one code changed, ANT1 at 90 on the top: placed at its CPL position, drawn as a checker square, no body, no pin 1 mark.
+- **No footprint:** the answer of JLCPCB's library to the preview page holds 81 of the 86 codes of that trial BOM. Missing are C43716014, C49260564 (TF1), C5122469 (LP1 to LP3), C24383011 (L2) and C851667 (RE2), the parts drawn as squares.
+- **Files**, not in the repository: `/media/NG/tau-fab/jlc-work/h15f-ant1q/a-ANT1.png` (SHA-256 `ed7977e80f5f9fba68febaee5673b37e2d528da9433c5ddf98c4cad3e8095dfd`), `a-top.png` (`0e8d5e09194a8e8f2cdec23e4d28d68e4d0f629e67a2a92b882bd2ea673355b1`) and `b1-searchByNumbers-0.json` beside them.
+- **A picture counts only if the other parts have bodies.** At the first load every part was a square, because the footprints had not arrived yet.
+
+**Likely, not proven: 90, as for C50311081.** Both Abracon sheets draw the same part: pins 1 and 4 feed, with the black mark on the body at that end (p3 of both), and the same tape, "Device Pad 1 In Quadrant 1" (Q p12, plain p13). That helps whoever places or checks the part. It does not prove the angle: JLCPCB can set its own zero, and half a turn off the feed is on GND.
+
+**What decides in the end is the silkscreen.** JLCPCB says that the marks on the board go before the CPL, that it draws missing footprints before production, and that it assembles by its parts placement file ([help page](https://jlcpcb.com/help/article/how-to-check-and-confirm-parts-placement-before-assembly)). So the dot at pad 1 of ANT1, new on h15g, and that file are the real check. Both hold for TF1 as well.
