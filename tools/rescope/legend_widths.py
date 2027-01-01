@@ -1,9 +1,9 @@
 """JLCPCB prints no legend line under 0.15 mm safely, and the plot cuts the legend at lands and holes. Two rules:
 
-    PYTHONPATH=<rea-hardware>/src python tools/rescope/legend_widths.py [board.kicad_pcb] [--zip gerbers.zip]
+    PYTHONPATH=<rea-hardware>/src:tools python tools/rescope/legend_widths.py [board.kicad_pcb] [--zip gerbers.zip]
 
   - Every shape on F.SilkS and B.SilkS is drawn at least 0.15 mm wide. The DRC looks at text only.
-  - With the zip: every pin 1 mark still shows ink at least 0.15 mm thick on the plot, and each part of MARKED has one, or a dot on the board itself.
+  - With the zip: every pin 1 mark still shows ink at least 0.15 mm thick on the plot, and each part with a direction has one, or a dot on the board itself.
 The dots of rea/tau-zero-rpi-clone.legend.json are held whole by the gate fab.package. This adds the marks inside the footprints.
 Limit: https://jlcpcb.com/capabilities/pcb-capabilities, "Minimum Line Width", 0.15 mm, read on 1 Jan 2027.
 """
@@ -16,18 +16,22 @@ import zipfile
 
 from shapely import Point, Polygon, get_parts, maximum_inscribed_circle
 
-from rea_hardware import sexpr as sx
+from jlc_preview import SYMMETRIC
+from rea_hardware import kicad, routing, sexpr as sx
 from rea_hardware.gates import GateResult
 from rea_hardware.gates.legend import exposures
+from rea_hardware.gates.sourcing import lcsc_of
 
 ROOT = Path(__file__).resolve().parents[2]
 BOARD = ROOT / "hardware/tau-zero-rpi-clone.kicad_pcb"
 MARKS = ROOT / "rea/tau-zero-rpi-clone.legend.json"
 LIMIT = .15
 SHAPES = ("line", "circle", "arc", "poly", "rect", "curve")
-# Parts that need a pin 1 mark, in the footprint or as a dot on the board that stands in MARKS. A ring round a test point is none. J1: j1_marks.py
-MARKED = {"U1", "U2", "U6", "U8", "U10", "U61", "UD1", "UW1", "DP40", "TF1", "Q2", "Q4", "Q5", "LW1", "XS1", "YW1",
-          "ED7", "ED9", "ED10", "ED15", "ED17", "ED30", "D1", "D2", "D17", "CP26", "U3", "U4", "U5", "U7", "U9", "Y3", "ANT1", "HDMI1", "TYPEC1", "TYPEC2"}
+# Two equal ends by the maker's sheet: jlc_preview.SYMMETRIC, and these, which the preview still lists to be looked at
+NO_DIRECTION = {**SYMMETRIC,
+                "C970028": "bidirectional clamp, drawn so between pins 1 and 2: TechPublic TPESD0P2RF-02LS p1",
+                "C2905641": "bidirectional clamp, '1-Line Bi-directional TVS Diode': Amazing Microelectronic AZ5825-01F p1"}
+ELSEWHERE = {"J1"}          # its mark is held by j1_marks.py
 
 
 def shapes(pcb):
@@ -61,6 +65,22 @@ def shapes(pcb):
     return out
 
 
+def directed(pcb):
+    """Parts that need a pin 1 mark, in the footprint or as a dot on the board that stands in MARKS: all but those shown to have none.
+    None needed: two lands and a part number in NO_DIRECTION, each with the maker's sheet. A new number asks for the mark again."""
+    lands = {}
+    for pad in routing.load(pcb).pads:
+        if pad.num:
+            lands.setdefault(pad.ref, set()).add(pad.num)
+    out = set()
+    for f in kicad.load_board(pcb).footprints:
+        code, n = lcsc_of(f.fields), len(lands.get(f.ref, ()))
+        bare = not code and (f.dnp or n < 2)          # not fitted, test point, hole
+        if not bare and not (n == 2 and code in NO_DIRECTION) and f.ref not in ELSEWHERE:
+            out.add(f.ref)
+    return out
+
+
 def thick(ink):
     """Widest place of the thickest piece, mm"""
     return max((maximum_inscribed_circle(p, .001).length * 2 for p in get_parts(ink) if p.area > 1e-4), default=0.)
@@ -71,8 +91,8 @@ def registered():
     return {m["ref"].rsplit(".", 1)[0] for m in json.loads(MARKS.read_text())["marks"]}
 
 
-def check(drawn, plots=None, registered=frozenset()):
-    """plots: {"F": ink, "B": ink} as plotted, or None for the drawn widths alone"""
+def check(drawn, marked, plots=None, registered=frozenset()):
+    """marked: the parts of directed(). plots: {"F": ink, "B": ink} as plotted, or None for the drawn widths alone"""
     res = GateResult("board.legend_widths", "mechanical", "Legend: width of the shapes, pin 1 marks left on the plot")
     res.metrics.update(shapes=len(drawn), plot_read=plots is not None, marks={})
     if not drawn:
@@ -84,8 +104,8 @@ def check(drawn, plots=None, registered=frozenset()):
     for (ref, side), rows in sorted(thin.items()):
         width, kind, place = min(rows)
         res.error(f"[requirement] {len(rows)} legend shapes under {LIMIT} mm on {side}.SilkS, least {width:g} mm ({kind} at {place[0]:.2f}, {place[1]:.2f})", ref)
-    marks = [row for row in drawn if row[0] in MARKED and row[1] in ("circle", "poly")]
-    for ref in sorted(MARKED - {row[0] for row in marks} - set(registered)):
+    marks = [row for row in drawn if row[0] in marked and row[1] in ("circle", "poly")]
+    for ref in sorted(marked - {row[0] for row in marks} - set(registered)):
         res.error("[requirement] no pin 1 mark: none in the footprint and no dot registered in rea/tau-zero-rpi-clone.legend.json", ref)
     for ref, kind, side, width, filled, place, ink in marks if plots is not None else []:
         mm = thick(plots[side].intersection(ink.buffer(.002)))
@@ -109,6 +129,6 @@ if __name__ == "__main__":
     cli.add_argument("pcb", nargs="?", type=Path, default=BOARD)
     cli.add_argument("--zip", type=Path)
     args = cli.parse_args()
-    result = check(shapes(args.pcb), args.zip and read_plots(args.zip), registered())
+    result = check(shapes(args.pcb), directed(args.pcb), args.zip and read_plots(args.zip), registered())
     print(json.dumps(asdict(result), indent=1, default=str))
     raise SystemExit(result.status != "PASS")
