@@ -56,6 +56,21 @@
 
 - JLCPCB fills with epoxy and plates over. By its page this is the default from 6 layers up, for vias of 0.15 to 0.55 mm, and vias may stand in BGA pads.
 - 0.15 mm through 1.0 mm is an aspect ratio of 6.7 to 1.
+- **Via wider than its land, outside U1 and UD1.** JLCPCB's [via-in-pad guide](https://jlcpcb.com/help/article/via-in-pad-pofv-guide) says "the via size must not exceed the pad size". It speaks of BGA pads, so we hold it at U1 and UD1 (`ball_vias.py`) and name the other places here. Board h15f, MD5 1980e4c3, withdrawn: 35 places, counted on its Gerbers by the second reader and by us on the board file. At all 35 the bore lies inside the land and the via has the net of the land. What the wider ring does: it widens the copper beside the land. Distances to other copper are checked with the ring, the ring lies under the mask outside the opening.
+
+  | Land, narrow side | Via | Lands |
+  |---|---|---|
+  | 0.20 mm | 0.40/0.20 | ED10.5 |
+  | 0.20 mm | 0.35/0.15 | HDMI1.4 |
+  | 0.20 mm | 0.30/0.15 | HDMI1.7, .13, .19; U2.2 (two vias), .8, .16, .17, .20; ED7.4; ED9.1; ED10.1; ED15.1, .2, .4, .5 |
+  | 0.25 mm | 0.30/0.15 | U6.8, .9 |
+  | 0.30 mm | 0.35/0.15 | CD13.1, .2 |
+  | 0.30 mm | 0.40/0.20 | CS16.2 |
+  | 0.30 mm | 0.45/0.25 | CC8.1, CW26.2 |
+  | 0.35 mm | 0.45/0.25 | CP11.2, CS14.1, R39.1, RW10.2, R49.1, RH14.1, RP4.1 |
+  | 0.40 mm | 0.45/0.25 | CP13.2, ED2.2, Y3.7 |
+
+  **h13** The same list on the final board: ____________
 - **h13** Every via that touches a land, from `board.via_lands` and `process_checks.py`: ____________
 
 ## Mask openings at ball lands
