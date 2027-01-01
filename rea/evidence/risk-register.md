@@ -82,7 +82,7 @@ Row 7 was withdrawn. "None" means that WAIVERS.md expects none.
 
 **Questions to the owner, open:** supply steps of VDD_CPU, VDD_SYS and +1V35 (5b), data lines of SD card and radio (13), TF1 in the assembly preview (15), parts near the board edge (16), GND vias at the DDR layer changes (draft row 30), Wi-Fi with a display at 720p60.
 
-**Before the order, by the normal rules, no question:** the DDR draft rows B1 to B8, B19, B20 and V1 to V4; SD clock (B22); SDIO clock over the supplies (B23); CW29 at the edge (B21); USB3 ground (B15). None is accepted.
+**Before the order, by the normal rules, no question:** the DDR draft rows B1 to B8, B19, B20 and V1 to V4; SD clock (B22); SDIO clock over the supplies (B23); USB3 ground (B15). None is accepted.
 
 **Refused, so the limit stays:** B9, B10, B12, B13, B14, B17b, B17c, B25, B26.
 

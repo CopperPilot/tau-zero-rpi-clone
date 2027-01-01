@@ -1,10 +1,10 @@
 # Power sequence: start order, reset and faults
 
-**DRAFT, NOT SIGNED.** Author: the author of the electrical tables. Lines marked **h13** are filled on the final commit; that is now the board h14.
+**DRAFT, NOT SIGNED.** Author: the author of the electrical tables. The fields are filled for the release board h15f.
 
 Read from branch `fab/evidence` 71a6249. A second reader checked it on 30 Dec; it is in `fab/release` as merge 15a298d. Sources and pages: [TABLES.md](../../docs/fab/electrical/TABLES.md) section 2a, [STARTUP.md](../../docs/fab/electrical/STARTUP.md).
 
-**In short: the start order cannot be proven before the first board.** X-Powers does not publish the order, the steps and the default voltages of our AXP313A. Of the 24 required steps in `rea/critical.json` 7 have a calculated bound, 12 were moved to the first board (R9) by the owner, and 5 are accepted by the owner, not proven (30 Dec, second set): 3 of them are measured in R9, 2 are permanent known limits. The gate stays red for 17.
+**In short: the start order cannot be proven before the first board.** X-Powers does not publish the order, the steps and the default voltages of our AXP313A. Of the 27 required steps in `rea/critical.json` 10 have a calculated bound, 12 were moved to the first board (R9) by the owner, and 5 are accepted by the owner, not proven (30 Dec, second set): 3 of them are measured in R9, 2 are permanent known limits. The gate stays red for 17.
 
 ## The chain
 
@@ -16,11 +16,13 @@ Read from branch `fab/evidence` 71a6249. A second reader checked it on 30 Dec; i
 6. The loader raises +1V35 from its default, expected about 0.9 V, to 1.36 V and starts the memory.
 7. `boot.cmd` holds the radio off for 3 s, then Linux switches it on.
 
-## The 24 steps
+## The 27 steps
 
 | Steps | State | Basis or bench step |
 |---|---|---|
 | sdio-io, vbat-wl, vbat-bt, vddio-wl, vddio-bt, lpo-before-wl, lpo-before-bt | **Bound, check pending** | The 3 s in `boot.cmd` and 1 s in the device tree. **Only when our own `boot.cmd` starts the board**: not with another system image, nor with a kernel started over FEL |
+| radio-start, radio-up | **Bound** | Both supplies of the radio are the same rail, +3V3 |
+| tcxo-ramp | **Bound, check pending** | Supply of the 32 kHz clock Y3 rises through RW22 and CW27 in 3.6 to 10 ms to 1.6 V; its sheet asks 1.6 to 16 ms |
 | io-pll, dram-stable, reset-sys, reset-cpu, reset-pll, reset-io | **Moved to R9** by the owner, 28 and 29 Dec | BRINGUP.md 11.2 and 11.10 |
 | ddr3-ramp, ddr3-reset-low, ddr3-cke-low, ddr3-cke-active, ddr3-clock, ddr3-txpr | **Moved to R9** by the owner, 30 Dec, as "DDR3L start". It covers all six: the row that was decided on, TABLES.md section 2a, names "the `ddr3-*` steps of `rea/critical.json`" itself, since d963597 of 29 Dec, before the decision | BRINGUP.md 11.24. The rise is calculated at 120 to 210 ms against 200 ms. CKE and clock cannot be probed: the memory test tells |
 | reset-dram | **Accepted by the owner, not proven (30 Dec, second set, point A, Q7)**, R9.27. Draft row B26 stays refused | BRINGUP.md 11.26. +1V35 is still at its default when U1 leaves reset; Allwinner asks for its final value 8 ms before |
@@ -61,11 +63,11 @@ Levels: RESET is pulled to +1V8, its own supply. CS3 is 100 nF, as on two refere
 
 ## Faults (03.05)
 
-`tools/rescope/startup_sim.py`, run again on 30 Dec 2026: same figures as in STARTUP.md. No maker's model was used, and the copper is that of a draft layout.
+`tools/rescope/startup_sim.py`, run again on 30 Dec 2026: same figures as in STARTUP.md. No maker's model was used. The start was run again with the copper of h15f, see below; the fault cases were not.
 
 | Case | Result |
 |---|---|
-| Start, 3840 corners of the assumed numbers | +5V never under 4.00 V after it has passed 93 % of the plug voltage; 3.94 V is needed ([WAIVERS.md](../../docs/WAIVERS.md) row 38). Before that U8 may start up to six times. Every corner comes up. At 70 % efficiency, outside these corners, 3.90 V |
+| Start, 3840 corners of the assumed numbers | +5V never under 3.99 V after it has passed 93 % of the plug voltage; 3.94 V is needed ([WAIVERS.md](../../docs/WAIVERS.md) row 38). Before that U8 may start up to six times. Every corner comes up. At 70 % efficiency, outside these corners, 3.90 V |
 | Planned full load, worst plug and limit | 4.665 V, U6 at 2.25 of 2.299 A: **0.05 A left** |
 | Every rail at its own maximum | U6 limits, the board restarts. Not expected |
 | Short on J1, board idle | Board goes on |
@@ -74,17 +76,13 @@ Levels: RESET is pulled to +1V8, its own supply. CS3 is 100 nF, as on two refere
 | Plug pulled at full load | 0.04 ms until +5V is under 3.47 V: no time to save anything |
 | Current from a display into the switched-off board | Not covered: about 38 uA is enough to lift AVCC. BRINGUP.md 11.19 |
 
-## Rehearsal on h12b (not the board to be ordered)
+## On the release board h15f
 
-`control_paths.py`, board MD5 1b384b66: no failure. RESET: 80.1 mm of track in all, limit 95; U1.A16 to CS3 5.5 of 8.0 mm, to RS7 7.0 of 11.1 mm, clamp ED16 0.47 mm from SW1. FEL: 62.4 of 95 mm.
-
-## To fill in
-
-- **h13** Commit, MD5 and SHA-256 of the board: ____________
-- **h13** `python tools/make_critical.py --check` and the count of open steps in board.critical: ____________
-- **h13** `control_paths.py`, RESET and FEL: ____________
-- **h13** Resistance from plug to loads, and `startup_sim.py` with it: ____________
-- **h13** Outcome of the review of the seven bounds: ____________
+- Board: fab/release d4f81c73 (1 Jan 2027), MD5 1980e4c392baadc932a66b8b8d022273, SHA-256 2888f5c49d30fc90aeaf704cd2a82243a3aa1477e1619029630c3fab4ae7bf13.
+- `python tools/rescope/make_critical.py --check`: exit 0, current. board.critical: **17 of the 27 required steps open**, the same as in the table above. It counts an 18th finding, `system-rise`, a recommendation of Allwinner.
+- `control_paths.py`: no failure. RESET: 81.7 mm of track in all, limit 95; U1.A16 to CS3 5.5 of 8.0 mm, to RS7 7.0 of 11.1 mm, clamp ED16 0.47 mm from SW1. FEL: 63.4 of 95 mm.
+- Copper at 85 C from the plug through to U8 and back in the ground: 40.9 mOhm (3.0 to U6, 35.3 from U6 to U8, 2.6 in the ground). Start with 36, 45 and 60 mOhm, 3840 corners each: no fault, lowest +5V 3.998 V against 3.94 V, **0.058 V left**.
+- **Open:** review of the bounds: ____________
 
 ## What this does not show
 

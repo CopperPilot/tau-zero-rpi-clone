@@ -51,19 +51,19 @@ U2 alone comes to 78 % by this. That is a result of the split, not a figure of i
 
 ## Junction temperatures with the corrected heat
 
-Board h14 (md5 43e7134c), the one planned for the order, 25 C air, no heatsink, C. All rows and ranges: TABLES.md 5d.
+Release board h15f (md5 1980e4c3), 25 C air, no heatsink, C. All rows and ranges: TABLES.md 5d.
 
 | | SoC | Memory | PMIC | U3 | U8 | Radio | Board, mean |
 |---|---|---|---|---|---|---|---|
 | Limit | 105 | 95 | 125 | 125 | 125 | 125 | - |
 | Four busy cores | 83 | 57 | 69 | 59 | 48 | 56 | 55 |
-| The same, radio and HDMI | 91 | 63 | 79 | 64 | 58 | 76 | 63 |
+| The same, radio and HDMI | 90 | 63 | 79 | 64 | 58 | 76 | 63 |
 | Everything, 1008 MHz, SYS 0 W | **151** | **111** | **146** | **131** | 113 | **134** | 110 |
-| Everything, 1008 MHz, SYS 1.5 W | **206** | **131** | **187** | **145** | 125 | **157** | 131 |
+| Everything, 1008 MHz, SYS 1.5 W | **205** | **131** | **187** | **145** | 125 | **157** | 131 |
 | Everything, 480 MHz, SYS 0 W | **124** | **100** | **126** | 123 | 107 | 122 | 100 |
 | Everything, 480 MHz, SYS 1.5 W | **180** | **122** | **168** | **139** | 119 | **146** | 122 |
 
-Bold: over the limit by the middle value. The correction of the heat, up to 0.35 W, made the PMIC 6 to 10 K hotter than the old sum on the same copper. At 480 MHz and SYS 0 W the PMIC is now just over its limit, 126.1 C.
+Bold: over the limit by the middle value. The correction of the heat, up to 0.35 W, made the PMIC 6 to 10 K hotter than the old sum on the same copper. At 480 MHz and SYS 0 W the PMIC is now just over its limit, 126 C.
 
 ## Heatsink
 
@@ -74,6 +74,6 @@ A heatsink on the SoC cools the PMIC only through the board: 126 to 109 C at 480
 | Asked | State |
 |---|---|
 | Switching and conduction losses apart | Not possible for U2: no data. U3 and U8 are taken by efficiency |
-| Heat of the final supply copper | Final board: `tools/rescope/necks.py`, then `field.py` |
+| Heat of the final supply copper | Done on h15f: `tools/rescope/necks.py`, highest rise 9.40 K of 10, and `field.py`. TABLES.md 5d, 5e |
 | Idle and typical from our own board | BRINGUP 11.7 and 11.11 |
 | Inductors one by one | in the value of their converter. From TABLES.md 1b, at the peak currents: 1.8 A in 30 mOhm at most 0.10 W for LP2, 0.57 A in 42 mOhm at most 0.014 W for L2 |

@@ -1,6 +1,6 @@
 # Pinout: pin tables, land patterns and netlist
 
-**DRAFT, NOT SIGNED.** Author: the author of the electrical tables. Lines marked **h13** are filled on the final commit; that is now the board h14.
+**DRAFT, NOT SIGNED.** Author: the author of the electrical tables. The fields are filled for the release board h15f.
 
 Schematic read here: branch `fab/evidence` 71a6249. Per part, with document and page: [parts-audit.md](../../docs/fab/parts-audit.md).
 
@@ -21,13 +21,13 @@ Schematic read here: branch `fab/evidence` 71a6249. Per part, with document and 
 - D1, the footprint of U7 and pins 2 and 4 of XS1 have other names in the library. Cosmetic.
 - UD1.F7 to F9: the supplier's symbol is wrong, ours follows Samsung's ball table.
 
-**Netlist (02.04).** 248 components, 323 nets, 1160 pins.
+**Netlist (02.04), counted on the release board h15f.** 259 components, 333 nets, 1182 pins.
 - 114 nets have one pin. Each of these pins carries a no-connect mark: 47 on U1 (upper half of the DDR bus, Ethernet, audio, TV, free GPIO), 18 on UW1, the rest on 19 other parts. No net has one pin by accident.
 - No net stays inside a single part.
 - HDMI1: all 19 contacts agree with HDMI 1.3a, table 4-3.
 - J1 is **not** the pinout of the Orange Pi Zero 2W: 5 V on 1, 12, 23 and 3.3 V on 9. The table is in [BRINGUP.md](../../firmware/BRINGUP.md).
 
-**Land patterns (02.03).** 159 of the 231 fitted parts are held to a land pattern in `rea/critical.json`, each with its source; for some the source is a maker's drawing, for others our own choice, and the entry says which. The other 72: 46 capacitors and RW20 on standard 0201 to 0603 lands, most of them without a recommended land of the maker, LW1, and 24 parts compared by eye in `parts-audit.md` (U1, U2, U6, U61, HDMI1, J1, DP40, XS1, YW1, SW1, SW2, Q2, Q4, Q5, ED8, ED16, ED20 to ED27).
+**Land patterns (02.03).** 168 of the 242 fitted parts are held to a land pattern in `rea/critical.json`, each with its source; for some the source is a maker's drawing, for others our own choice, and the entry says which. The other 74: 48 capacitors and RW20 on standard 0201 to 0603 lands, most of them without a recommended land of the maker, LW1, and 24 parts compared by eye in `parts-audit.md` (U1, U2, U6, U61, HDMI1, J1, DP40, XS1, YW1, SW1, SW2, Q2, Q4, Q5, ED8, ED16, ED20 to ED27).
 
 ## Not verified by any document
 
@@ -41,27 +41,20 @@ Schematic read here: branch `fab/evidence` 71a6249. Per part, with document and 
 | Lands of LW1 and of most passives | No recommended land in the documents read | JLCPCB's DFM report on the real files |
 | Polarity of D1, D2, D17, CP26 as placed | No mark on the silkscreen | JLCPCB's preview, `assembly.md` |
 
-## Rehearsal on h12b (not the board to be ordered)
+## On the release board h15f
 
-Board MD5 1b384b66 with the schematic above, 30 Dec 2026.
-- `check_pinmaps.py`: exit 0, 554 of 554 pins mapped, largest ball position error 0.000 mm.
-- Unconnected: 0.
-- Parity: 11 findings on five parts, C56, C57, CS12, CS19 and R33: value, part number, and at CS12 the footprint. The schematic got them after h12b was drawn. No net differs.
-- Two DRC warnings, U6 and DP40: footprint not the one in the library, which changed after h12b too.
-
-## To fill in
-
-- **h13** Commit, MD5 and SHA-256 of the board: ____________
-- **h13** `python tools/check_pinmaps.py`, exit code and pins mapped: ____________
-- **h13** Parity and unconnected, by `kicad-cli pcb drc --schematic-parity`: ____________
-- **h13** `pin_tables` and `land_patterns` of board.critical: ____________
-- **h13** `python -m pytest tools/test_fitted_parts_6l.py`: ____________
-- **h13** Footprints that differ from the library: ____________
-- **h13** Lands of UW1 and the keep-out of TF1 on the final copper: ____________
-- **h13** Second reader of J1, DP40 and the DDR names of U1: ____________
+- Board: fab/release d4f81c73 (1 Jan 2027), MD5 1980e4c392baadc932a66b8b8d022273, SHA-256 2888f5c49d30fc90aeaf704cd2a82243a3aa1477e1619029630c3fab4ae7bf13.
+- `python tools/check_pinmaps.py`: exit 0, 554 of 554 pins mapped, largest ball position error 0.000 mm.
+- `kicad-cli pcb drc --severity-all --schematic-parity`: 0 violations, 0 unconnected, parity 0.
+- `pin_tables` (33) and `land_patterns` (31) of board.critical: no finding, pipeline v422. The gate itself is red for other reasons.
+- `python -m pytest tools/test_fitted_parts_6l.py`: exit 0 with the pinned pipeline v422 at a64c094c, the same board file. At d4f81c73 itself the supplier pad map still had C51 and CS13 on the front; both are on the back. 2711fa7e corrected the record.
+- Footprints that differ from the library: none, by the same DRC run with the project's libraries.
+- Lands of UW1 and the keep-out of TF1 on the final copper: no finding in board.critical (`land_patterns`, `package_keepouts`).
+- A second agent compared the nets of all 1182 pins and the 50 DDR connections on h15f: no difference.
+- **Open:** second reader of the contact side and pin 1 of J1, of the numbering of DP40, and of the DDR names of U1: ____________
 
 ## What this does not show
 
 - That a part from stock is the part of the sheet.
 - That a cable for J1 has its contacts on the right side. Check pin 1 against the mark on the board before plugging one in.
-- The size of the lands. The dimensioned overlay of each footprint, for board h12b, is in `rea/reviews/02.03/index.md` on `fab/release`.
+- The size of the lands. The dimensioned overlay of each footprint is in [02.03](../reviews/02.03/index.md).

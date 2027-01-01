@@ -556,7 +556,10 @@ SoC power that holds a limit: 70 C 0.76 W / 0.32 W (25 / 40 C air), 105 C 1.77 W
 **What needs a measurement**: SYS current (BRINGUP.md section 9), then this table is redone. A CPU test with the temperature read every minute replaces 5a. A heatsink on U1 needs its own height check, because the back faces the carrier or case.
 
 ### 5d. To do on the final copper (R7.01, R7.04)
-**Done on h14 by the map below.** Repeated only if the board changes before the order. 5a and 5b do not know our copper; the map does. It is marked "calculated, not measured", with every source and assumption. Nothing below needs a real board.
+
+Board md5 `1980e4c3`.
+
+**Done on the release board h15f by the map below.** Repeated only if the board changes before the order. 5a and 5b do not know our copper; the map does. It is marked "calculated, not measured", with every source and assumption. Nothing below needs a real board.
 
 | Needed from the final board | How | Replaces |
 |---|---|---|
@@ -568,24 +571,24 @@ SoC power that holds a limit: 70 C 0.76 W / 0.32 W (25 / 40 C air), 105 C 1.77 W
 Stays an assumption until R9: SYS current (BRINGUP.md 11.3), power of the DRAM interface and of the rest of the board. The conditions that come out above 105 C at the SoC or 95 C at the DRAM go into the list in README, "Heat".
 
 #### Temperature map of the board
-**Calculated, not measured.** `python tools/rescope/field.py BOARD.kicad_pcb --png MAP.png`, 15 minutes. Board h14 (md5 43e7134c), the one planned for the order; **not the release board** until the final commit names this md5. If it changes, the run is repeated. Against h12b (md5 1b384b66) nothing moves by more than 2 K. C, middle and range of the assumptions.
+**Calculated, not measured.** `python tools/rescope/field.py BOARD.kicad_pcb --png MAP.png`, 15 minutes. Board h15f, the release board; tools at commit d4f81c73. Against h14 (md5 43e7134c) no temperature of a part moves by more than 1 K. C, middle and range of the assumptions.
 
 | Condition | Heat | Air | U1 junction | UD1 | U2 | U3 | U8 | UW1 | Board, mean / highest | U1, sink 126 / 24 C/W | Sink 24 C/W and fan 2 m/s, U1 / UD1 / U2 / U3 / UW1 / U8 | U1 / UD1, closed case | From idle to 70 C |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Four busy cores, 1.68 W | 1.68 W | 25 C | **83** (78 to 92) | 57 (54 to 63) | 69 (64 to 76) | 59 (55 to 64) | 48 (46 to 51) | 56 (53 to 61) | 55 / 71 C | 75 / 55 C | 50 / 37 / 47 / 41 / 36 / 32 C | 100 / 74 C | 16 to 20 s |
-| The same with radio and HDMI, 2.21 W | 2.21 W | 25 C | **91** (85 to 101) | 63 (59 to 69) | 79 (73 to 88) | 64 (60 to 69) | 58 (55 to 62) | 76 (71 to 84) | 63 / 80 C | 81 / 60 C | 53 / 40 / 54 / 43 / 51 / 39 C | 112 / 84 C | 15 to 18 s |
-| Everything in use, 1008 MHz, SYS 0 W | 6.02 W | 25 C | **151** (140 to 186) | 111 (102 to 130) | 146 (134 to 180) | 131 (121 to 150) | 113 (105 to 127) | 134 (124 to 156) | 110 / 145 C | 136 / 96 C | 82 / 69 / 102 / 93 / 92 / 78 C | 196 / 156 C | 4 to 5 s |
-| Everything in use, 1008 MHz, SYS 1.5 W | 8.06 W | 25 C | **206** (191 to 247) | 131 (121 to 153) | 187 (171 to 226) | 145 (135 to 166) | 125 (116 to 140) | 157 (145 to 181) | 131 / 185 C | 186 / 128 C | 112 / 80 / 133 / 101 / 106 / 84 C | 260 / 185 C | about 2 s |
-| Everything in use, 480 MHz, SYS 0 W | 5.06 W | 25 C | **124** (115 to 156) | 100 (93 to 119) | 126 (116 to 157) | 123 (114 to 142) | 107 (99 to 121) | 122 (113 to 143) | 100 / 125 C | 112 / 80 C | 67 / 64 / 88 / 89 / 85 / 75 C | 164 / 140 C | 10 to 13 s |
-| Everything in use, 480 MHz, SYS 1.5 W | 7.09 W | 25 C | **180** (167 to 218) | 122 (112 to 143) | 168 (154 to 204) | 139 (128 to 158) | 119 (111 to 134) | 146 (135 to 169) | 122 / 166 C | 162 / 113 C | 98 / 75 / 118 / 97 / 99 / 81 C | 230 / 171 C | 2 to 3 s |
-| Four busy cores, 1.68 W | 1.68 W | 40 C | **97** (92 to 106) | 71 (68 to 77) | 82 (78 to 90) | 72 (69 to 77) | 62 (60 to 65) | 70 (67 to 74) | 69 / 85 C | 88 / 70 C | 65 / 52 / 62 / 56 / 51 / 47 C | 112 / 86 C | at once |
-| The same with radio and HDMI, 2.21 W | 2.21 W | 40 C | **104** (98 to 113) | 76 (73 to 82) | 92 (87 to 101) | 77 (74 to 83) | 71 (69 to 75) | 89 (84 to 96) | 76 / 93 C | 95 / 74 C | 67 / 55 / 68 / 58 / 66 / 54 C | 123 / 95 C | at once |
-| Everything in use, 1008 MHz, SYS 0 W | 6.02 W | 40 C | **162** (152 to 196) | 122 (115 to 141) | 158 (146 to 190) | 142 (133 to 161) | 124 (117 to 138) | 145 (136 to 166) | 122 / 156 C | 148 / 109 C | 96 / 83 / 116 / 107 / 106 / 92 C | 205 / 164 C | at once |
-| Everything in use, 1008 MHz, SYS 1.5 W | 8.06 W | 40 C | **216** (202 to 256) | 142 (133 to 163) | 198 (183 to 236) | 156 (146 to 176) | 136 (128 to 150) | 168 (157 to 190) | 142 / 196 C | 198 / 142 C | 126 / 94 / 146 / 114 / 119 / 98 C | 267 / 192 C | at once |
-| Everything in use, 480 MHz, SYS 0 W | 5.06 W | 40 C | **136** (127 to 167) | 112 (105 to 130) | 138 (128 to 168) | 135 (127 to 153) | 119 (112 to 132) | 134 (125 to 154) | 112 / 137 C | 124 / 94 C | 81 / 78 / 102 / 103 / 99 / 89 C | 174 / 149 C | at once |
-| Everything in use, 480 MHz, SYS 1.5 W | 7.09 W | 40 C | **191** (179 to 228) | 133 (124 to 153) | 179 (165 to 214) | 150 (140 to 169) | 131 (123 to 145) | 157 (147 to 179) | 133 / 177 C | 174 / 126 C | 112 / 88 / 132 / 111 / 113 / 95 C | 238 / 179 C | at once |
+| Four busy cores, 1.68 W | 1.68 W | 25 C | **83** (78 to 92) | 57 (54 to 63) | 69 (64 to 76) | 59 (55 to 64) | 48 (46 to 52) | 56 (53 to 61) | 55 / 71 C | 74 / 55 C | 50 / 37 / 47 / 41 / 36 / 32 C | 100 / 74 C | 16 to 20 s |
+| The same with radio and HDMI, 2.21 W | 2.21 W | 25 C | **90** (85 to 100) | 63 (59 to 69) | 79 (73 to 88) | 64 (60 to 70) | 58 (55 to 62) | 76 (71 to 83) | 63 / 79 C | 81 / 60 C | 53 / 40 / 54 / 43 / 51 / 39 C | 112 / 84 C | 15 to 19 s |
+| Everything in use, 1008 MHz, SYS 0 W | 6.02 W | 25 C | **151** (140 to 186) | 111 (102 to 130) | 146 (134 to 179) | 131 (121 to 150) | 113 (105 to 127) | 134 (124 to 156) | 110 / 145 C | 136 / 96 C | 81 / 69 / 102 / 93 / 92 / 78 C | 196 / 155 C | 4 to 5 s |
+| Everything in use, 1008 MHz, SYS 1.5 W | 8.06 W | 25 C | **205** (191 to 247) | 131 (121 to 153) | 187 (171 to 225) | 145 (135 to 166) | 125 (116 to 140) | 157 (145 to 180) | 131 / 185 C | 186 / 128 C | 112 / 80 / 133 / 101 / 106 / 84 C | 259 / 184 C | about 2 s |
+| Everything in use, 480 MHz, SYS 0 W | 5.06 W | 25 C | **124** (115 to 156) | 100 (93 to 119) | 126 (115 to 156) | 123 (114 to 142) | 107 (100 to 121) | 122 (113 to 143) | 100 / 125 C | 112 / 80 C | 67 / 64 / 88 / 89 / 85 / 75 C | 164 / 140 C | 10 to 13 s |
+| Everything in use, 480 MHz, SYS 1.5 W | 7.09 W | 25 C | **180** (167 to 218) | 122 (112 to 142) | 168 (153 to 204) | 139 (128 to 158) | 119 (111 to 134) | 146 (135 to 169) | 122 / 166 C | 162 / 113 C | 97 / 75 / 118 / 97 / 99 / 81 C | 230 / 171 C | 2 to 3 s |
+| Four busy cores, 1.68 W | 1.68 W | 40 C | **97** (92 to 106) | 71 (68 to 77) | 82 (78 to 89) | 72 (69 to 77) | 62 (60 to 65) | 70 (67 to 74) | 69 / 85 C | 88 / 70 C | 65 / 52 / 62 / 56 / 51 / 47 C | 112 / 86 C | at once |
+| The same with radio and HDMI, 2.21 W | 2.21 W | 40 C | **104** (98 to 113) | 76 (72 to 82) | 92 (87 to 101) | 77 (74 to 83) | 71 (69 to 76) | 89 (84 to 96) | 76 / 93 C | 95 / 74 C | 67 / 54 / 68 / 58 / 66 / 54 C | 123 / 95 C | at once |
+| Everything in use, 1008 MHz, SYS 0 W | 6.02 W | 40 C | **162** (152 to 196) | 122 (114 to 141) | 158 (146 to 190) | 142 (133 to 161) | 125 (117 to 138) | 145 (136 to 166) | 122 / 156 C | 148 / 109 C | 96 / 83 / 116 / 107 / 106 / 92 C | 205 / 164 C | at once |
+| Everything in use, 1008 MHz, SYS 1.5 W | 8.06 W | 40 C | **216** (202 to 256) | 142 (133 to 163) | 198 (182 to 235) | 157 (146 to 176) | 136 (128 to 150) | 168 (157 to 190) | 142 / 195 C | 198 / 142 C | 126 / 93 / 146 / 114 / 119 / 98 C | 267 / 192 C | at once |
+| Everything in use, 480 MHz, SYS 0 W | 5.06 W | 40 C | **136** (127 to 167) | 112 (105 to 130) | 138 (128 to 167) | 135 (127 to 153) | 119 (112 to 132) | 134 (125 to 154) | 112 / 137 C | 124 / 94 C | 81 / 78 / 102 / 103 / 99 / 89 C | 173 / 149 C | at once |
+| Everything in use, 480 MHz, SYS 1.5 W | 7.09 W | 40 C | **191** (178 to 228) | 133 (124 to 153) | 179 (165 to 214) | 150 (140 to 169) | 131 (123 to 145) | 157 (147 to 179) | 133 / 177 C | 174 / 126 C | 112 / 88 / 132 / 111 / 113 / 95 C | 238 / 179 C | at once |
 
-[Map](field-h14.png) for "everything in use, 1008 MHz, SYS 0 W" in 25 C air.
+[Map](field-h15f.png) for "everything in use, 1008 MHz, SYS 0 W" in 25 C air.
 
 **Commands**, with the packages of `tools/check_design.py`; the zones of the board must be filled:
 
@@ -599,19 +602,19 @@ Stays an assumption until R9: SYS current (BRINGUP.md 11.3), power of the DRAM i
 The tool's own list, unchanged. README "What to do and what to avoid" has to name each of these conditions (owner, 28 Dec, point 3), held by `tools/rescope/heat_list.py` and a test. **Named is accepted, not passed.**
 
 Above a limit at the hot end of the range, for the list in README:
-- Everything in use, 1008 MHz, SYS 0 W, 25 C air, in C: U1 151 (140 to 186), limit 105; UD1 111 (102 to 130), limit 95; U2 146 (134 to 180), limit 125; U3 131 (121 to 150), limit 125; U8 113 (105 to 127), limit 125; UW1 134 (124 to 156), limit 125
-- Everything in use, 1008 MHz, SYS 1.5 W, 25 C air, in C: U1 206 (191 to 247), limit 105; UD1 131 (121 to 153), limit 95; U2 187 (171 to 226), limit 125; U3 145 (135 to 166), limit 125; U8 125 (116 to 140), limit 125; UW1 157 (145 to 181), limit 125
-- Everything in use, 480 MHz, SYS 0 W, 25 C air, in C: U1 124 (115 to 156), limit 105; UD1 100 (93 to 119), limit 95; U2 126 (116 to 157), limit 125; U3 123 (114 to 142), limit 125; UW1 122 (113 to 143), limit 125
-- Everything in use, 480 MHz, SYS 1.5 W, 25 C air, in C: U1 180 (167 to 218), limit 105; UD1 122 (112 to 143), limit 95; U2 168 (154 to 204), limit 125; U3 139 (128 to 158), limit 125; U8 119 (111 to 134), limit 125; UW1 146 (135 to 169), limit 125
+- Everything in use, 1008 MHz, SYS 0 W, 25 C air, in C: U1 151 (140 to 186), limit 105; UD1 111 (102 to 130), limit 95; U2 146 (134 to 179), limit 125; U3 131 (121 to 150), limit 125; U8 113 (105 to 127), limit 125; UW1 134 (124 to 156), limit 125
+- Everything in use, 1008 MHz, SYS 1.5 W, 25 C air, in C: U1 205 (191 to 247), limit 105; UD1 131 (121 to 153), limit 95; U2 187 (171 to 225), limit 125; U3 145 (135 to 166), limit 125; U8 125 (116 to 140), limit 125; UW1 157 (145 to 180), limit 125
+- Everything in use, 480 MHz, SYS 0 W, 25 C air, in C: U1 124 (115 to 156), limit 105; UD1 100 (93 to 119), limit 95; U2 126 (115 to 156), limit 125; U3 123 (114 to 142), limit 125; UW1 122 (113 to 143), limit 125
+- Everything in use, 480 MHz, SYS 1.5 W, 25 C air, in C: U1 180 (167 to 218), limit 105; UD1 122 (112 to 142), limit 95; U2 168 (153 to 204), limit 125; U3 139 (128 to 158), limit 125; U8 119 (111 to 134), limit 125; UW1 146 (135 to 169), limit 125
 - Four busy cores, 1.68 W, 40 C air, in C: U1 97 (92 to 106), limit 105
 - The same with radio and HDMI, 2.21 W, 40 C air, in C: U1 104 (98 to 113), limit 105
-- Everything in use, 1008 MHz, SYS 0 W, 40 C air, in C: U1 162 (152 to 196), limit 105; UD1 122 (115 to 141), limit 95; U2 158 (146 to 190), limit 125; U3 142 (133 to 161), limit 125; U8 124 (117 to 138), limit 125; UW1 145 (136 to 166), limit 125
-- Everything in use, 1008 MHz, SYS 1.5 W, 40 C air, in C: U1 216 (202 to 256), limit 105; UD1 142 (133 to 163), limit 95; U2 198 (183 to 236), limit 125; U3 156 (146 to 176), limit 125; U8 136 (128 to 150), limit 125; UW1 168 (157 to 190), limit 125
-- Everything in use, 480 MHz, SYS 0 W, 40 C air, in C: U1 136 (127 to 167), limit 105; UD1 112 (105 to 130), limit 95; U2 138 (128 to 168), limit 125; U3 135 (127 to 153), limit 125; U8 119 (112 to 132), limit 125; UW1 134 (125 to 154), limit 125
-- Everything in use, 480 MHz, SYS 1.5 W, 40 C air, in C: U1 191 (179 to 228), limit 105; UD1 133 (124 to 153), limit 95; U2 179 (165 to 214), limit 125; U3 150 (140 to 169), limit 125; U8 131 (123 to 145), limit 125; UW1 157 (147 to 179), limit 125
+- Everything in use, 1008 MHz, SYS 0 W, 40 C air, in C: U1 162 (152 to 196), limit 105; UD1 122 (114 to 141), limit 95; U2 158 (146 to 190), limit 125; U3 142 (133 to 161), limit 125; U8 125 (117 to 138), limit 125; UW1 145 (136 to 166), limit 125
+- Everything in use, 1008 MHz, SYS 1.5 W, 40 C air, in C: U1 216 (202 to 256), limit 105; UD1 142 (133 to 163), limit 95; U2 198 (182 to 235), limit 125; U3 157 (146 to 176), limit 125; U8 136 (128 to 150), limit 125; UW1 168 (157 to 190), limit 125
+- Everything in use, 480 MHz, SYS 0 W, 40 C air, in C: U1 136 (127 to 167), limit 105; UD1 112 (105 to 130), limit 95; U2 138 (128 to 167), limit 125; U3 135 (127 to 153), limit 125; U8 119 (112 to 132), limit 125; UW1 134 (125 to 154), limit 125
+- Everything in use, 480 MHz, SYS 1.5 W, 40 C air, in C: U1 191 (178 to 228), limit 105; UD1 133 (124 to 153), limit 95; U2 179 (165 to 214), limit 125; U3 150 (140 to 169), limit 125; U8 131 (123 to 145), limit 125; UW1 157 (147 to 179), limit 125
 
 - **Correction of 30 Dec: the heat of "everything in use" was too low**, by 0.35 W at the peak (7.71 instead of 8.06 W). The energy balance at the plug found it. Flash and small loads of +3V3 were missing (0.16 W); U3 counted at 85 % left a part of the loss of the planned 80 % for U2 and U3 together to nobody (0.13 W); U6, copper and the reserve on +5V1 (0.06 W). Now the sum is what goes in at the plug less what leaves through TYPEC2 and HDMI, held by a test. On h12b at 25 C air, old and new, 480 MHz and SYS 1.5 W: board 119 and 122 C, SoC 177 and 180, PMIC 158 and 167, radio 143 and 146, U3 137 and 139, memory 119 and 122, U8 117 and 119. Earlier maps with the old heat: [M b25](field-m-b25.png), [D base_d25](field-d-base_d25.png).
-- **Everything in use** is the planned load of 1c without a pause: CPU, DRAM, radio sending, SD card, HDMI and 0.5 A on TYPEC2, SYS at 0 W or at the planned 1.5 W. In 25 C air at 480 MHz the board gets to 100 C on average with SYS at 0 W and to **122 C with 1.5 W**. The SoC (limit 105 C) and the memory (95 C) then pass their limits in both cases, the PMIC (125 C) too: 126 and 168 C, on h12b 125 and 167. The radio (125 C) is at 122 and 146 C, U8 (125 C) at 107 and 119 C.
+- **Everything in use** is the planned load of 1c without a pause: CPU, DRAM, radio sending, SD card, HDMI and 0.5 A on TYPEC2, SYS at 0 W or at the planned 1.5 W. In 25 C air at 480 MHz the board gets to 100 C on average with SYS at 0 W and to **122 C with 1.5 W**. **The SoC (limit 105 C) and the memory (95 C) are then above the limit in both cases, the PMIC (125 C) too: 126 and 168 C.** The radio (125 C) is at 122 and 146 C, U8 (125 C) at 107 and 119 C.
 - **What guards it:** the firmware slows down after seconds and shuts down at 105 C at the SoC. The other parts have no guard in the firmware. By their sheets U3 stops itself at 160 C (B) and the radio chip sends less when hot (C p85); the shutdown of the PMIC is off by default (1a), and nothing watches the memory.
 - **U3 may exceed 125 C, it is not certain.** Its load is that of 1c: 0.566 A, each part at its maximum at the same time (radio 0.32 A, sending all the time, SD card 0.2 A, flash 0.025 A). The 0.17 A of the 3.3 V pins is not in it, because the 0.5 A on TYPEC2 uses the budget. The efficiency is not known to be better than the 85 % that BRINGUP 11.11 asks; the typical curve gives 94 to 96 %. At 480 MHz, 25 C air:
 
@@ -626,42 +629,42 @@ Above a limit at the hot end of the range, for the list in README:
 
 - **Four busy cores alone** reach 83 C in 25 C air. N1 measured about 80 C in 24.4 C air at 1.0 to 1.2 GHz: the model is about 3 K warmer there.
 
-**Air temperature and the 1008 MHz cap**, no heatsink, open board, h14. Middle (range of the assumptions), air at which the SoC reaches:
+**Air temperature and the 1008 MHz cap**, no heatsink, open board, h15f. Middle (range of the assumptions), air at which the SoC reaches:
 
 | Air at which U1 reaches, at 1008 MHz | 70 C | 105 C |
 |---|---|---|
 | Four busy cores, 1.68 W | 10 C (0 to 16) | 49 C (39 to 54) |
-| The same with radio and HDMI, 2.21 W | 2 C (-10 to 9) | 41 C (30 to 48) |
+| The same with radio and HDMI, 2.21 W | 2 C (-10 to 9) | 42 C (30 to 48) |
 | Everything in use, 1008 MHz, SYS 0 W | below 0 C | below 0 C |
 | Everything in use, 1008 MHz, SYS 1.5 W | below 0 C | below 0 C |
 
 The second column holds if the clock stayed at 1008 MHz; slowing down lowers the heat. N1 measured 80 C where the model gives 83, see below.
 
 - **Against the lumped model:** 1.68 W warms the board by 18 K per W on average, 5b takes 19 (14 to 29). The SoC gets hotter than in 5a, because its heat does not spread evenly.
-- **A heatsink of 24 C/W** brings the SoC to 70 C at 40 C air with four busy cores, as 5a says. With everything in use at 1008 MHz and SYS 0 W it does not: 96 C, and 109 C in 40 C air. **With a fan as well** (2 m/s along both faces, assumed) SoC, memory, PMIC, converters and radio stay inside their limits in 25 C air at 480 MHz at the middle of the assumptions, also with SYS at 1.5 W: SoC 98 C, PMIC 118 C. In 40 C air that holds only with SYS at 0 W. **The X5R capacitors do not**, and at the hot end with 1.5 W neither do the SoC and the PMIC:
+- **A heatsink of 24 C/W** brings the SoC to 70 C at 40 C air with four busy cores, as 5a says. With everything in use at 1008 MHz and SYS 0 W it does not: 96 C, and 109 C in 40 C air. **With a fan as well** (2 m/s along both faces, assumed) SoC, memory, PMIC, converters and radio stay inside their limits in 25 C air at 480 MHz at the middle of the assumptions, also with SYS at 1.5 W: SoC 97 C, PMIC 118 C. In 40 C air that holds only with SYS at 0 W. **The X5R capacitors do not**, and at the hot end with 1.5 W neither do the SoC and the PMIC:
 
 | Heatsink on U1, middle (hot end) | Heatsink | Fan | Air | U1, limit 105 C | U2, limit 125 C | Hottest X5R capacitor, limit 85 C |
 |---|---|---|---|---|---|---|
-| Four busy cores, 1.68 W | 126 C/W | none | 40 C | 88 (94) | 79 (85) | 79 (85) |
-| Four busy cores, 1.68 W | 24 C/W | none | 40 C | 70 (72) | 70 (75) | 68 (73) |
-| The same with radio and HDMI, 2.21 W | 126 C/W | none | 40 C | 95 (101) | 88 (96) | 86 (94) |
-| The same with radio and HDMI, 2.21 W | 24 C/W | none | 40 C | 74 (76) | 80 (86) | 77 (84) |
-| Everything in use, 480 MHz, SYS 0 W | 24 C/W | 2 m/s | 25 C | 67 (76) | 88 (103) | 83 (99) |
-| Everything in use, 480 MHz, SYS 0 W | 24 C/W | 2 m/s | 40 C | 81 (91) | 102 (117) | 97 (113) |
-| Everything in use, 480 MHz, SYS 1.5 W | 24 C/W | 2 m/s | 25 C | 98 (108) | 118 (138) | 110 (130) |
-| Everything in use, 480 MHz, SYS 1.5 W | 24 C/W | 2 m/s | 40 C | 112 (122) | 132 (151) | 124 (144) |
+| Four busy cores, 1.68 W | 126 C/W | none | 40 C | 88 (94) | 79 (84) | 76 (83) |
+| Four busy cores, 1.68 W | 24 C/W | none | 40 C | 70 (72) | 70 (75) | 66 (70) |
+| The same with radio and HDMI, 2.21 W | 126 C/W | none | 40 C | 95 (101) | 88 (96) | 83 (91) |
+| The same with radio and HDMI, 2.21 W | 24 C/W | none | 40 C | 74 (76) | 80 (86) | 75 (80) |
+| Everything in use, 480 MHz, SYS 0 W | 24 C/W | 2 m/s | 25 C | 67 (76) | 88 (103) | 77 (90) |
+| Everything in use, 480 MHz, SYS 0 W | 24 C/W | 2 m/s | 40 C | 81 (91) | 102 (117) | 91 (104) |
+| Everything in use, 480 MHz, SYS 1.5 W | 24 C/W | 2 m/s | 25 C | 97 (108) | 118 (137) | 101 (116) |
+| Everything in use, 480 MHz, SYS 1.5 W | 24 C/W | 2 m/s | 40 C | 112 (122) | 132 (151) | 114 (130) |
 
   So README advises against everything in use also with heatsink and fan, and names 24 C/W for the busy cores.
-- **Heatsink and PMIC** (h14, 25 C air, middle, C; everything in use at 480 MHz, SYS 0 / 1.5 W; `field.py`, for the wide one both parts on one plate of 24 C/W):
+- **Heatsink and PMIC** (h15f, 25 C air, middle, C; everything in use at 480 MHz, SYS 0 / 1.5 W; `field.py`, for the wide one both parts on one plate of 24 C/W):
 
 | Heatsink, 25 C air, 480 MHz, SYS 0 / 1.5 W | U1 | U2 | UD1 | UW1 |
 |---|---|---|---|---|
 | None | 124 / 180 | 126 / 168 | 100 / 122 | 122 / 146 |
-| Fan alone, 2 m/s | 95 / 146 | 97 / 133 | 73 / 89 | 93 / 113 |
+| Fan alone, 2 m/s | 95 / 146 | 97 / 133 | 72 / 89 | 93 / 112 |
 | 24 C/W on U1 | 80 / 113 | 109 / 144 | 84 / 98 | 107 / 125 |
-| 24 C/W on U1, fan | 67 / 98 | 88 / 118 | 64 / 75 | 85 / 99 |
+| 24 C/W on U1, fan | 67 / 97 | 88 / 118 | 64 / 75 | 85 / 99 |
 | 24 C/W on U1 and U2 | 82 / 116 | 82 / 109 | 84 / 98 | 100 / 116 |
-| 24 C/W on U1 and U2, fan | 69 / 101 | 69 / 94 | 64 / 75 | 81 / 94 |
+| 24 C/W on U1 and U2, fan | 69 / 101 | 69 / 93 | 64 / 75 | 81 / 94 |
 
   A sink on U1 alone cools U2 only through the board. For the wide one U2 has a pad of 0.5 mm with 3 W/(m K) on 3 x 3 mm, 18.5 C/W. Heights by the 3D models: U1 1.25, U2 0.76, LP1 and LP3 1.0, UW1 1.51, TYPEC1 and TYPEC2 3.23 mm. So it needs that pad, clears LP3 by 0.25 mm and has to leave out UW1 and the sockets. Its effect on the antenna is not calculated.
 - **A closed case** makes the SoC about 17 K hotter with four busy cores and 40 to 54 K with everything in use.
@@ -673,12 +676,13 @@ The second column holds if the clock stayed at 1008 MHz; slowing down lowers the
 - **Checked** in `tools/test_field_6l.py`: an even board, a strip heated at one end (fin of the textbook), warming up (exponential), laminate and barrels from face to face, cut copper. The SoC on the board of JESD51-7 gives 26.5 to 30.3 C/W to the air; its data sheet says 27.26 (H p57).
 
 #### X5R capacitors against 85 C
-**Calculated, not measured.** Board h14 (md5 43e7134c), **not the release board**; repeated on h15. `python tools/rescope/field.py BOARD.kicad_pcb --lands CP12,CS9,...`. Hottest cell of the board under the lands in C, middle (hot end of the assumptions), in 25 / 40 C air, without a heatsink. X5R is specified up to 85 C.
+**Calculated, not measured.** Release board h15f. `python tools/rescope/field.py BOARD.kicad_pcb --lands CP1,CP3,...`, with the 54 X5R parts that `tools/release.py` takes from the schematic. Hottest cell of the board under the lands in C, middle (hot end of the assumptions), in 25 / 40 C air, without a heatsink. X5R is specified up to 85 C.
 
-- **With the slowdown working no X5R capacitor is over 85 C at the middle.** At the hot end 20 of the 61 are, only in 40 C air with radio and HDMI, by 4 K at most (CP12).
-- **If the clock stayed at 1008 MHz**, with radio and HDMI in 40 C air, 28 are over at the middle and 38 at the hot end, CS9 by 7 K (17 K). In 25 C air none is at the middle and 8 at the hot end. With the busy cores alone 17 are at the hot end in 40 C air, CS9 with 94 C, and none in 25 C air.
-- **With everything in use all 61 are over**, already in 25 C air at 480 MHz: 93 to 121 C with SYS at 0 W, 106 to 160 C with 1.5 W. These are steady values. The SoC passes 105 C in all these cases, so the firmware switches off before they are reached; how hot the capacitors get until then is not calculated.
+- **With the slowdown working no X5R capacitor is over 85 C at the middle.** At the hot end 12 of the 54 are, only in 40 C air with radio and HDMI, by 1 K at most: CP1, CP2, CP3, CP5, CP6, CP8, CP9, CP15, CS4, CS6, CS12, CS19.
+- **If the clock stayed at 1008 MHz**, with radio and HDMI in 40 C air, 20 are over at the middle and 31 at the hot end, CS4 by 4 K (14 K). In 25 C air none is at the middle and 4 at the hot end. With the busy cores alone 12 are at the hot end in 40 C air, CS4 with 91 C, and none in 25 C air.
+- **With everything in use all 54 are over**, already in 25 C air at 480 MHz: 93 to 115 C with SYS at 0 W, 106 to 151 C with 1.5 W. These are steady values. The SoC is above its 105 C in all these cases, so the firmware switches off before they are reached; how hot the capacitors get until then is not calculated.
 - **Own assumption: slowdown not below 480 MHz.** The clock falls until the SoC is at 70 C or 480 MHz is reached. What U1 and U2 take above idle goes with clock x voltage squared. Only the busy cores in 25 C air get back to 70 C; the others stay at 480 MHz with the SoC at 75 C (radio and HDMI, 25 C air), 81 and 88 C (40 C air).
+- **Nine capacitors at the SoC and the PMIC are X6S, up to 105 C,** since 30 Dec and not in this table: CP12, CS5, CS7 to CS11, CS14, CS22. On h15f they stay under 105 C with four busy cores, also with radio and HDMI and in 40 C air: at most 90 C at 1008 MHz, 100 C at the hot end. **With everything in use all nine are above the limit,** already in 25 C air at 480 MHz: 109 to 116 C with SYS at 0 W, 143 to 151 C with 1.5 W (`field.py --lands` with these nine; its column "over 85 C" does not apply to them).
 - **The capacitors' own heating is not in it.** Ripple current adds to these figures.
 - **What it means above 85 C:** the +/-15 % of X5R no longer holds, and life gets shorter; [Murata's rule of thumb](https://www.murata.com/en-global/support/faqs/capacitor/ceramiccapacitor/qlty/0012) halves it for each 8 K. A sudden fault is not excluded by the makers. Murata: do not exceed the maximum operating temperature (GRM035R60J475ME15 p25); not following the cautions may, worst case, end in a short circuit and smoking (p24). Samsung: do not use an MLCC over it (CL05A106MQ5NUNC p34).
 
@@ -686,85 +690,97 @@ The second column holds if the clock stayed at 1008 MHz; slowing down lowers the
 
 | Part | Busy cores, slowed | + radio and HDMI, slowed | Over 85 C, 40 C air | Busy cores, held at 1008 MHz | + radio and HDMI, held at 1008 MHz | Everything in use, 480 MHz, SYS 0 W | Everything in use, 480 MHz, SYS 1.5 W |
 |---|---|---|---|---|---|---|---|
-| CP12 | 59 (64) / 71 (77) | 68 (76) / 81 (89) | -4 (+4) | 67 (75) / 80 (88) | 76 (86) / 90 (99) | 121 (152) / 133 (163) | 160 (197) / 171 (207) |
-| CS9 | 61 (66) / 73 (80) | 67 (75) / 80 (88) | -5 (+3) | 71 (81) / 85 (94) | 79 (89) / 92 (102) | 113 (141) / 125 (152) | 154 (189) / 165 (199) |
-| CS14 | 58 (60) / 70 (74) | 67 (73) / 80 (86) | -5 (+1) | 65 (70) / 78 (83) | 75 (82) / 88 (95) | 118 (142) / 130 (153) | 155 (181) / 166 (191) |
-| CS11 | 60 (65) / 71 (79) | 66 (75) / 80 (88) | -5 (+3) | 69 (79) / 82 (93) | 77 (89) / 90 (101) | 113 (142) / 125 (153) | 151 (189) / 162 (199) |
-| CS7 | 60 (65) / 71 (78) | 66 (74) / 80 (87) | -5 (+2) | 69 (79) / 83 (92) | 77 (88) / 90 (100) | 111 (139) / 123 (150) | 150 (185) / 161 (195) |
-| CS8 | 59 (64) / 71 (77) | 66 (73) / 79 (86) | -6 (+1) | 69 (77) / 82 (90) | 77 (86) / 90 (99) | 111 (138) / 123 (149) | 150 (182) / 161 (192) |
-| CP1 | 57 (61) / 69 (74) | 66 (73) / 79 (86) | -6 (+1) | 64 (71) / 78 (84) | 74 (83) / 87 (96) | 116 (143) / 128 (154) | 151 (184) / 162 (194) |
-| CP3 | 57 (61) / 69 (74) | 66 (73) / 79 (86) | -6 (+1) | 64 (71) / 77 (84) | 74 (83) / 87 (96) | 116 (143) / 127 (154) | 151 (183) / 162 (193) |
-| CP8 | 59 (64) / 71 (78) | 65 (73) / 79 (86) | -6 (+1) | 68 (78) / 82 (91) | 76 (86) / 89 (99) | 110 (137) / 122 (148) | 148 (182) / 159 (192) |
-| CS10 | 59 (64) / 71 (78) | 65 (73) / 79 (86) | -6 (+1) | 69 (78) / 82 (91) | 76 (86) / 89 (99) | 110 (137) / 122 (148) | 148 (182) / 159 (192) |
-| CS4 | 59 (64) / 71 (78) | 65 (73) / 79 (86) | -6 (+1) | 68 (78) / 82 (91) | 76 (86) / 89 (99) | 110 (137) / 122 (148) | 147 (182) / 159 (192) |
-| CP9 | 56 (60) / 68 (73) | 65 (73) / 79 (86) | -6 (+1) | 63 (70) / 77 (83) | 74 (82) / 87 (95) | 114 (140) / 126 (151) | 147 (178) / 158 (188) |
-| CP6 | 56 (60) / 68 (73) | 65 (73) / 79 (86) | -6 (+1) | 63 (70) / 77 (83) | 73 (82) / 87 (95) | 114 (141) / 126 (152) | 148 (180) / 159 (190) |
+| CP1 | 57 (61) / 69 (74) | 66 (73) / 79 (86) | -6 (+1) | 64 (71) / 77 (84) | 74 (83) / 87 (96) | 115 (143) / 127 (154) | 151 (183) / 161 (193) |
+| CP3 | 56 (60) / 69 (74) | 66 (73) / 79 (86) | -6 (+1) | 64 (71) / 77 (84) | 74 (83) / 87 (95) | 115 (143) / 127 (154) | 150 (182) / 161 (192) |
+| CP8 | 59 (64) / 71 (78) | 65 (73) / 79 (86) | -6 (+1) | 68 (78) / 82 (91) | 76 (86) / 89 (99) | 110 (137) / 122 (148) | 147 (181) / 158 (191) |
+| CS4 | 59 (64) / 71 (78) | 65 (73) / 79 (86) | -6 (+1) | 68 (78) / 82 (91) | 76 (86) / 89 (99) | 110 (137) / 122 (148) | 147 (181) / 158 (191) |
+| CP9 | 56 (59) / 68 (73) | 65 (73) / 79 (86) | -6 (+1) | 63 (70) / 77 (83) | 74 (82) / 87 (95) | 114 (140) / 125 (151) | 147 (178) / 158 (188) |
 | CS6 | 57 (61) / 69 (74) | 65 (73) / 79 (86) | -6 (+1) | 65 (73) / 78 (86) | 75 (84) / 88 (97) | 110 (135) / 122 (146) | 144 (174) / 155 (184) |
-| CP15 | 56 (59) / 68 (73) | 65 (72) / 79 (85) | -6 (+0) | 64 (70) / 77 (83) | 74 (82) / 87 (95) | 112 (137) / 124 (148) | 145 (173) / 156 (183) |
-| CP5 | 57 (62) / 69 (75) | 65 (73) / 79 (86) | -6 (+1) | 66 (74) / 79 (88) | 75 (85) / 88 (98) | 110 (135) / 121 (146) | 145 (176) / 156 (186) |
-| CP2 | 55 (59) / 67 (72) | 65 (73) / 79 (86) | -6 (+1) | 62 (69) / 76 (82) | 73 (82) / 86 (95) | 113 (140) / 125 (151) | 146 (177) / 157 (187) |
+| CP6 | 56 (60) / 68 (73) | 65 (73) / 79 (86) | -6 (+1) | 63 (70) / 76 (83) | 73 (82) / 86 (95) | 114 (141) / 126 (152) | 148 (179) / 159 (189) |
+| CP5 | 57 (62) / 69 (75) | 65 (73) / 79 (86) | -6 (+1) | 66 (75) / 79 (88) | 75 (85) / 88 (98) | 109 (136) / 121 (146) | 144 (177) / 155 (187) |
+| CP15 | 59 (64) / 71 (77) | 65 (72) / 78 (85) | -7 (+0) | 68 (77) / 82 (91) | 76 (85) / 89 (98) | 110 (136) / 122 (147) | 147 (180) / 158 (190) |
+| CP2 | 55 (59) / 67 (72) | 65 (72) / 78 (85) | -7 (+0) | 62 (68) / 75 (82) | 73 (81) / 86 (94) | 113 (139) / 125 (150) | 145 (175) / 156 (185) |
 | CP10 | 57 (60) / 69 (74) | 65 (72) / 78 (85) | -7 (-0) | 64 (71) / 78 (85) | 74 (82) / 87 (95) | 111 (136) / 123 (147) | 145 (174) / 156 (184) |
 | CS19 | 58 (62) / 70 (76) | 65 (72) / 78 (85) | -7 (+0) | 67 (75) / 80 (88) | 75 (84) / 88 (97) | 110 (136) / 122 (147) | 146 (178) / 157 (188) |
-| CS12 | 59 (63) / 71 (77) | 65 (72) / 78 (85) | -7 (+0) | 68 (77) / 81 (90) | 75 (85) / 88 (98) | 109 (136) / 121 (147) | 146 (179) / 157 (189) |
-| C54 | 57 (61) / 69 (74) | 65 (72) / 78 (85) | -7 (+0) | 65 (73) / 79 (86) | 74 (84) / 87 (96) | 108 (133) / 120 (144) | 142 (172) / 153 (182) |
-| CS3 | 56 (60) / 69 (73) | 64 (71) / 78 (84) | -7 (-1) | 64 (71) / 78 (84) | 73 (82) / 86 (94) | 111 (136) / 123 (147) | 146 (175) / 157 (185) |
-| CP11 | 56 (60) / 68 (73) | 64 (72) / 78 (85) | -7 (-0) | 63 (70) / 77 (83) | 73 (81) / 86 (94) | 113 (139) / 125 (150) | 147 (178) / 158 (188) |
-| C57 | 58 (62) / 70 (76) | 64 (71) / 78 (84) | -7 (-1) | 66 (75) / 80 (88) | 74 (83) / 87 (96) | 109 (134) / 121 (145) | 144 (175) / 155 (185) |
-| CP4 | 55 (58) / 67 (72) | 64 (71) / 78 (84) | -7 (-1) | 61 (68) / 75 (81) | 72 (80) / 85 (93) | 111 (137) / 123 (148) | 143 (173) / 154 (183) |
-| CD5 | 59 (63) / 71 (77) | 64 (71) / 77 (84) | -8 (-1) | 68 (76) / 81 (89) | 74 (84) / 87 (96) | 109 (134) / 121 (145) | 144 (176) / 156 (186) |
-| C16 | 53 (55) / 65 (69) | 64 (70) / 77 (84) | -8 (-1) | 60 (65) / 73 (78) | 72 (79) / 85 (92) | 110 (132) / 121 (143) | 138 (163) / 149 (173) |
-| CS21 | 58 (62) / 70 (76) | 64 (70) / 77 (84) | -8 (-1) | 67 (75) / 80 (88) | 74 (83) / 87 (95) | 108 (133) / 120 (144) | 143 (173) / 154 (183) |
-| CP7 | 57 (61) / 69 (75) | 63 (70) / 77 (83) | -8 (-2) | 66 (73) / 79 (87) | 73 (82) / 86 (94) | 106 (130) / 118 (141) | 140 (169) / 151 (179) |
-| CW23 | 52 (54) / 64 (68) | 63 (69) / 76 (82) | -9 (-3) | 58 (63) / 72 (76) | 70 (77) / 83 (90) | 108 (128) / 120 (139) | 135 (157) / 146 (167) |
-| C59 | 55 (58) / 67 (72) | 63 (69) / 76 (82) | -9 (-3) | 62 (68) / 76 (81) | 71 (78) / 84 (91) | 109 (133) / 121 (144) | 142 (170) / 153 (180) |
-| C11 | 50 (52) / 63 (66) | 62 (68) / 75 (81) | -10 (-4) | 56 (61) / 70 (74) | 69 (76) / 82 (89) | 105 (125) / 117 (136) | 130 (151) / 141 (161) |
-| CW22 | 50 (52) / 62 (65) | 62 (68) / 75 (81) | -10 (-4) | 56 (60) / 69 (73) | 68 (75) / 81 (88) | 104 (123) / 116 (134) | 128 (148) / 139 (158) |
-| C53 | 52 (54) / 65 (68) | 62 (68) / 75 (81) | -10 (-4) | 58 (63) / 72 (76) | 69 (75) / 82 (88) | 106 (126) / 117 (137) | 133 (156) / 144 (166) |
+| CS12 | 59 (64) / 71 (77) | 65 (72) / 78 (85) | -7 (+0) | 68 (77) / 81 (90) | 75 (85) / 88 (98) | 109 (136) / 121 (147) | 146 (179) / 157 (189) |
+| C54 | 57 (61) / 69 (74) | 65 (72) / 78 (85) | -7 (-0) | 65 (73) / 78 (86) | 74 (84) / 87 (96) | 108 (133) / 120 (144) | 142 (172) / 153 (182) |
+| CS3 | 56 (60) / 68 (73) | 64 (71) / 78 (84) | -7 (-1) | 64 (71) / 77 (84) | 73 (82) / 86 (94) | 111 (136) / 123 (147) | 145 (174) / 156 (184) |
+| CP11 | 56 (60) / 68 (73) | 64 (72) / 78 (85) | -7 (-0) | 63 (70) / 77 (83) | 73 (81) / 86 (94) | 113 (139) / 124 (150) | 147 (178) / 158 (187) |
+| C57 | 58 (62) / 70 (76) | 64 (71) / 77 (84) | -8 (-1) | 66 (75) / 80 (88) | 74 (83) / 87 (96) | 109 (134) / 120 (145) | 144 (175) / 155 (185) |
+| CP4 | 54 (58) / 67 (72) | 64 (71) / 77 (84) | -8 (-1) | 61 (68) / 75 (81) | 72 (80) / 85 (93) | 111 (136) / 123 (147) | 143 (172) / 154 (182) |
+| C16 | 53 (55) / 65 (69) | 64 (70) / 77 (83) | -8 (-2) | 60 (65) / 73 (78) | 71 (79) / 85 (92) | 110 (132) / 121 (143) | 138 (163) / 149 (173) |
+| CD5 | 59 (63) / 71 (77) | 64 (71) / 77 (84) | -8 (-1) | 68 (76) / 81 (89) | 74 (83) / 87 (96) | 109 (134) / 120 (145) | 144 (176) / 155 (186) |
+| CS21 | 58 (62) / 70 (76) | 63 (70) / 77 (84) | -8 (-1) | 67 (75) / 80 (88) | 73 (83) / 87 (95) | 108 (133) / 120 (144) | 142 (173) / 154 (183) |
+| CP7 | 57 (61) / 69 (75) | 63 (70) / 77 (83) | -8 (-2) | 66 (74) / 79 (87) | 73 (82) / 86 (95) | 106 (130) / 118 (141) | 140 (169) / 151 (179) |
+| CW23 | 52 (54) / 64 (68) | 63 (69) / 76 (82) | -9 (-3) | 58 (63) / 72 (76) | 70 (77) / 83 (90) | 108 (129) / 120 (140) | 135 (157) / 146 (167) |
+| C59 | 55 (58) / 67 (72) | 63 (69) / 76 (82) | -9 (-3) | 62 (68) / 75 (81) | 71 (78) / 84 (91) | 109 (133) / 121 (144) | 142 (170) / 153 (180) |
+| C11 | 50 (52) / 63 (66) | 62 (68) / 75 (81) | -10 (-4) | 56 (61) / 70 (74) | 69 (76) / 82 (88) | 105 (124) / 117 (135) | 129 (150) / 140 (160) |
+| C53 | 52 (55) / 65 (68) | 62 (68) / 75 (81) | -10 (-4) | 58 (63) / 72 (76) | 69 (76) / 82 (88) | 106 (127) / 118 (138) | 134 (157) / 145 (167) |
+| CW22 | 50 (52) / 62 (65) | 62 (67) / 75 (81) | -10 (-4) | 56 (60) / 69 (73) | 68 (75) / 81 (88) | 104 (123) / 116 (134) | 127 (147) / 138 (157) |
 | CW25 | 49 (51) / 62 (65) | 61 (67) / 74 (80) | -11 (-5) | 55 (59) / 68 (72) | 67 (74) / 80 (87) | 102 (121) / 114 (132) | 125 (145) / 136 (155) |
-| C56 | 55 (58) / 67 (72) | 61 (67) / 74 (80) | -11 (-5) | 62 (69) / 76 (82) | 69 (77) / 82 (90) | 103 (125) / 115 (136) | 134 (160) / 145 (170) |
-| C17 | 49 (51) / 62 (65) | 61 (66) / 74 (79) | -11 (-6) | 55 (59) / 68 (72) | 67 (73) / 80 (86) | 102 (120) / 114 (131) | 124 (144) / 135 (154) |
+| C56 | 55 (59) / 67 (72) | 61 (67) / 74 (80) | -11 (-5) | 62 (69) / 76 (83) | 69 (77) / 83 (90) | 103 (126) / 115 (137) | 134 (160) / 145 (170) |
+| C17 | 49 (51) / 62 (64) | 61 (66) / 74 (79) | -11 (-6) | 55 (58) / 68 (72) | 67 (73) / 80 (86) | 102 (120) / 114 (131) | 124 (143) / 135 (153) |
 | CU4 | 53 (56) / 65 (69) | 60 (65) / 73 (78) | -12 (-7) | 60 (65) / 73 (79) | 67 (74) / 81 (87) | 103 (123) / 115 (134) | 132 (155) / 143 (165) |
-| C5 | 51 (53) / 63 (66) | 59 (65) / 73 (78) | -12 (-7) | 57 (61) / 70 (74) | 66 (72) / 79 (85) | 101 (119) / 113 (130) | 127 (147) / 138 (157) |
-| CW27 | 48 (50) / 61 (64) | 59 (65) / 73 (78) | -12 (-7) | 54 (58) / 67 (71) | 65 (71) / 79 (84) | 99 (116) / 110 (127) | 120 (138) / 131 (149) |
-| C52 | 49 (51) / 62 (64) | 59 (64) / 72 (77) | -13 (-8) | 54 (58) / 68 (72) | 65 (71) / 78 (84) | 98 (116) / 110 (127) | 121 (140) / 132 (150) |
-| C55 | 53 (56) / 65 (69) | 58 (63) / 71 (76) | -14 (-9) | 59 (65) / 73 (78) | 65 (72) / 78 (85) | 99 (119) / 111 (130) | 124 (147) / 136 (157) |
-| CD3 | 50 (53) / 63 (67) | 55 (59) / 68 (73) | -17 (-12) | 56 (61) / 69 (74) | 61 (67) / 74 (80) | 98 (115) / 111 (127) | 118 (137) / 130 (147) |
+| C5 | 51 (53) / 63 (66) | 59 (65) / 73 (78) | -12 (-7) | 57 (61) / 70 (74) | 66 (72) / 79 (85) | 101 (120) / 113 (131) | 127 (147) / 138 (157) |
+| CW27 | 48 (50) / 61 (64) | 59 (65) / 73 (78) | -12 (-7) | 54 (58) / 67 (71) | 65 (71) / 78 (84) | 99 (116) / 110 (127) | 120 (138) / 131 (148) |
+| C52 | 49 (51) / 62 (64) | 59 (64) / 72 (77) | -13 (-8) | 54 (58) / 68 (72) | 65 (71) / 78 (84) | 99 (116) / 110 (127) | 121 (140) / 132 (150) |
+| C55 | 53 (56) / 65 (69) | 58 (63) / 71 (76) | -14 (-9) | 59 (65) / 73 (78) | 65 (72) / 78 (85) | 99 (119) / 111 (130) | 125 (147) / 136 (157) |
+| CD3 | 50 (53) / 63 (67) | 55 (59) / 68 (73) | -17 (-12) | 56 (61) / 69 (74) | 61 (67) / 74 (80) | 98 (116) / 110 (127) | 118 (137) / 129 (148) |
+| CD4 | 50 (53) / 63 (67) | 55 (60) / 68 (73) | -17 (-12) | 55 (61) / 69 (74) | 61 (67) / 74 (80) | 98 (116) / 110 (127) | 118 (138) / 129 (148) |
 | CD2 | 50 (53) / 63 (66) | 54 (59) / 68 (72) | -17 (-13) | 55 (60) / 69 (74) | 60 (66) / 74 (79) | 98 (115) / 110 (126) | 117 (136) / 128 (146) |
-| CD4 | 50 (52) / 62 (66) | 54 (59) / 68 (72) | -17 (-13) | 55 (60) / 68 (73) | 60 (66) / 74 (79) | 98 (114) / 110 (126) | 117 (135) / 128 (146) |
-| CD1 | 49 (52) / 62 (66) | 54 (58) / 68 (72) | -17 (-13) | 55 (59) / 68 (73) | 60 (65) / 73 (78) | 96 (112) / 108 (123) | 115 (133) / 127 (143) |
-| C40 | 49 (52) / 62 (66) | 54 (59) / 67 (72) | -18 (-13) | 54 (59) / 67 (72) | 59 (64) / 72 (78) | 103 (121) / 115 (132) | 119 (137) / 130 (148) |
-| C43 | 48 (50) / 60 (64) | 52 (56) / 66 (70) | -19 (-15) | 52 (56) / 66 (70) | 57 (62) / 71 (75) | 97 (113) / 110 (124) | 113 (129) / 124 (140) |
+| C40 | 49 (52) / 62 (66) | 54 (59) / 67 (72) | -18 (-13) | 54 (59) / 67 (72) | 59 (65) / 72 (78) | 103 (121) / 115 (132) | 119 (138) / 130 (148) |
+| CD1 | 49 (52) / 62 (65) | 54 (58) / 67 (71) | -18 (-14) | 54 (59) / 68 (73) | 60 (65) / 73 (78) | 96 (112) / 108 (123) | 115 (132) / 126 (143) |
+| C43 | 48 (50) / 60 (64) | 52 (56) / 66 (70) | -19 (-15) | 52 (56) / 66 (70) | 57 (62) / 71 (75) | 98 (113) / 110 (124) | 113 (129) / 124 (140) |
 | C41 | 47 (50) / 60 (64) | 52 (56) / 66 (69) | -19 (-16) | 52 (56) / 65 (69) | 57 (62) / 70 (75) | 97 (113) / 109 (124) | 112 (129) / 123 (139) |
-| C44 | 46 (48) / 59 (62) | 51 (54) / 64 (68) | -21 (-17) | 50 (54) / 63 (67) | 55 (60) / 69 (73) | 95 (109) / 107 (121) | 109 (124) / 120 (135) |
-| CC7 | 45 (48) / 58 (61) | 50 (54) / 64 (67) | -21 (-18) | 49 (53) / 63 (67) | 55 (59) / 68 (72) | 94 (108) / 106 (120) | 107 (122) / 119 (133) |
-| C45 | 45 (47) / 58 (60) | 50 (54) / 64 (67) | -21 (-18) | 48 (52) / 62 (65) | 54 (59) / 68 (72) | 95 (109) / 107 (120) | 108 (122) / 119 (133) |
-| C3 | 45 (47) / 58 (61) | 50 (53) / 64 (67) | -21 (-18) | 49 (53) / 63 (66) | 55 (59) / 68 (72) | 95 (109) / 107 (120) | 108 (123) / 120 (134) |
-| C48 | 45 (47) / 58 (60) | 50 (53) / 64 (67) | -21 (-18) | 49 (52) / 62 (66) | 54 (59) / 68 (72) | 95 (109) / 107 (120) | 108 (123) / 120 (133) |
-| C46 | 44 (46) / 57 (60) | 50 (53) / 63 (66) | -22 (-19) | 48 (51) / 61 (65) | 54 (58) / 67 (71) | 95 (108) / 107 (120) | 107 (122) / 118 (132) |
-| C47 | 44 (46) / 57 (60) | 50 (53) / 63 (66) | -22 (-19) | 48 (51) / 61 (65) | 54 (58) / 67 (71) | 95 (108) / 107 (120) | 107 (121) / 118 (132) |
-| C49 | 44 (46) / 57 (60) | 49 (53) / 63 (66) | -22 (-19) | 48 (51) / 62 (65) | 54 (58) / 67 (71) | 94 (108) / 106 (120) | 107 (121) / 118 (132) |
-| C50 | 44 (46) / 57 (60) | 49 (53) / 63 (66) | -22 (-19) | 48 (52) / 62 (65) | 54 (58) / 67 (71) | 94 (108) / 106 (120) | 107 (122) / 118 (132) |
-| CH2 | 44 (46) / 57 (60) | 49 (53) / 63 (66) | -22 (-19) | 48 (51) / 62 (65) | 54 (58) / 67 (71) | 94 (108) / 106 (120) | 107 (122) / 118 (132) |
-| CC1 | 44 (46) / 57 (60) | 49 (53) / 63 (66) | -22 (-19) | 48 (52) / 62 (65) | 54 (58) / 67 (71) | 94 (108) / 106 (119) | 107 (121) / 118 (132) |
-| C4 | 44 (46) / 57 (60) | 49 (53) / 63 (66) | -22 (-19) | 48 (52) / 62 (65) | 53 (58) / 67 (71) | 93 (107) / 105 (119) | 106 (121) / 118 (131) |
+| C44 | 46 (48) / 59 (62) | 51 (54) / 64 (68) | -21 (-17) | 50 (54) / 63 (67) | 55 (60) / 69 (73) | 95 (110) / 107 (121) | 109 (124) / 120 (135) |
+| CC7 | 46 (48) / 59 (61) | 50 (54) / 64 (67) | -21 (-18) | 49 (53) / 63 (67) | 55 (59) / 68 (72) | 94 (108) / 106 (120) | 107 (122) / 119 (133) |
+| C3 | 45 (47) / 58 (61) | 50 (54) / 64 (67) | -21 (-18) | 50 (53) / 63 (67) | 55 (59) / 68 (72) | 95 (109) / 107 (120) | 109 (124) / 120 (134) |
+| C45 | 45 (47) / 58 (60) | 50 (54) / 64 (67) | -21 (-18) | 48 (52) / 62 (65) | 54 (59) / 68 (72) | 95 (109) / 107 (120) | 108 (123) / 119 (133) |
+| C48 | 45 (47) / 58 (61) | 50 (54) / 64 (67) | -21 (-18) | 49 (52) / 62 (66) | 54 (59) / 68 (72) | 95 (109) / 107 (120) | 108 (123) / 120 (134) |
+| C46 | 44 (46) / 57 (60) | 50 (53) / 63 (67) | -22 (-18) | 48 (51) / 62 (65) | 54 (58) / 67 (71) | 95 (109) / 107 (120) | 107 (122) / 119 (132) |
+| C47 | 44 (46) / 57 (60) | 50 (53) / 63 (67) | -22 (-18) | 48 (51) / 62 (65) | 54 (58) / 67 (71) | 95 (108) / 107 (120) | 107 (122) / 118 (132) |
+| C49 | 44 (46) / 57 (60) | 50 (53) / 63 (66) | -22 (-19) | 48 (51) / 62 (65) | 54 (58) / 67 (71) | 94 (108) / 106 (120) | 107 (121) / 118 (132) |
+| C50 | 44 (46) / 57 (60) | 49 (53) / 63 (66) | -22 (-19) | 48 (52) / 62 (65) | 54 (58) / 67 (71) | 94 (109) / 106 (120) | 107 (122) / 119 (133) |
+| CH2 | 44 (46) / 57 (60) | 49 (53) / 63 (66) | -22 (-19) | 48 (52) / 62 (65) | 54 (58) / 67 (71) | 94 (109) / 106 (120) | 107 (122) / 118 (132) |
+| CC1 | 44 (46) / 58 (60) | 49 (53) / 63 (66) | -22 (-19) | 48 (52) / 62 (65) | 54 (58) / 67 (71) | 94 (108) / 106 (119) | 107 (122) / 118 (132) |
+| C4 | 44 (46) / 57 (60) | 49 (53) / 63 (66) | -22 (-19) | 48 (52) / 62 (65) | 54 (58) / 67 (71) | 93 (107) / 105 (119) | 106 (121) / 118 (132) |
 
 ### 5e. Narrow power copper
-**OPEN until the routed release board is calculated.** Limit: supply copper at most **10 K** hotter than the board around it, taken as the mean of its ground copper. The coordinator's own choice, no source.
 
-Every net of over 8 K, of 22: the supply nets, the ground, and the nodes between each converter and its coil. Layouts in progress, **not the release board**. Calculated, not measured. D: base_d25 (md5 fe084bae), its +1V8 is not joined yet and so not calculated. M: b25 (md5 fff88868).
+Board md5 `1980e4c3`.
 
-| Layout | Net | Current | Drop, whole net | Highest rise, calculated | Of it the ground | Where |
-|---|---|---|---|---|---|---|
-| D | +5V | 2.71 A | 40.8 mV | 10.22 K | 5.6 K | F at (131.8, 100.3) |
-| D | LX2 of U2, U2.19 to LP2 | 1.65 A | 16.3 mV | 9.75 K | 6.0 K | F at (132.7, 100.4) |
-| D | LX1 of U2, U2.18 to LP1 | 1.50 A | 9.0 mV | 8.84 K | 6.0 K | F at (132.1, 100.4) |
-| M | LX1 of U2, U2.18 to LP1 | 1.50 A | 6.9 mV | 9.73 K | 3.8 K | F at (151.7, 92.9) |
-| M | LX2 of U2, U2.19 to LP2 | 1.65 A | 3.3 mV | 9.62 K | 3.8 K | F at (151.7, 92.7) |
-| M | LX3 of U2, U2.3 to LP3 | 1.01 A | 5.5 mV | 8.15 K | 3.8 K | F at (150.1, 91.3) |
+**The release board h15f passes with a small margin, 0.60 of 10 K: highest rise 9.40 K, at LX2 of U2.** Limit: supply copper at most **10 K** hotter than the board around it, taken as the mean of its ground copper. The coordinator's own choice, no source. Calculated, not measured.
 
-- **+5V on D is over the limit: 10.2 K**, at U2 where the input current and the pulses of the PMIC meet. base_d23 had 11.1 K. LX1 and LX2 pass narrowly since base_d21 has them on F.Cu without vias. Before, on In4, LX2 came to 79.8 K.
-- **M passes with 0.3 K to spare at LX1**, at the lands of U2, less than the calculation is good for. b24, with narrower copper there, had 16.5 to 18.4 K on all three switch nodes.
-- **Correction of 29 Dec: the mesh behind this table reads too high at narrow copper.** It lets the laminate carry heat only straight down. For a 0.2 mm track 0.6 mm from its ground it gives 27.6 K where the exact solution is 8.0 K. `necks.py` therefore solves the same heat again in the whole board as a block (`block.py`), and judges every net in every load case by that. The mesh only says where the block gets fine cells: wherever it has over 8 K. The limit is unchanged. The table above is still from the mesh alone. On D's g1 (md5 2d774d7c), in K:
+`python tools/rescope/necks.py BOARD.kicad_pcb`, tools at commit d4f81c73, 21 load cases, each net at its worst one, exit 0. The output, unchanged:
+
+| Net | Worst case | Current | Drop, whole net | Highest rise, calculated | Of it the ground | Where | Heat in the net |
+|---|---|---|---|---|---|---|---|
+| Net-(U2-LX2) | 4.845 V, 0.17 A at J1.9 | 1.65 A | 16.4 mV | 9.40 K | 5.2 K | F at (132.4, 100.8) | 27 mW |
+| Net-(U2-LX1) | 4.845 V, 0.17 A at J1.9 | 1.50 A | 8.3 mV | 8.16 K | 5.2 K | F at (132.2, 100.4) | 12 mW |
+| TYPEC1_VBUS | 4.845 V, 0.17 A at J1.9 | 2.71 A | 9.3 mV | 5.94 K | 4.7 K | F at (129.5, 95.3) | 25 mW |
+| GND | 4.845 V, 0.17 A at J1.9 | 3.00 A | 7.6 mV | 5.92 K | 5.2 K | In1 at (132.6, 100.3) | 34 mW |
+| +5V | 4.845 V, 0.17 A at J1.9 | 2.71 A | 40.1 mV | 5.63 K | 4.2 K | F at (133.9, 93.3) | 64 mW |
+| +3V3_VCC_IO | 4.845 V, 0.17 A at J1.9 | 0.20 A | 30.1 mV | 5.61 K | 5.4 K | In2 at (132.4, 97.8) | 5 mW |
+| +3V3 | 4.845 V, 0.17 A at J1.9 | 0.74 A | 29.4 mV | 5.45 K | 5.0 K | In2 at (132.5, 91.6) | 17 mW |
+| +1V8 | 4.845 V, 0.17 A at J1.9 | 0.10 A | 6.7 mV | 5.43 K | 5.2 K | In3 at (133.0, 93.9) | 1 mW |
+| +0V9_VDD_SYS | 4.845 V, 0.17 A at J1.9 | 1.50 A | 22.0 mV | 5.40 K | 5.4 K | In4 at (132.1, 99.1) | 33 mW |
+| +1V35_VCC_DRAM | 4.845 V, 0.17 A at J1.9 | 1.00 A | 21.0 mV | 5.35 K | 5.0 K | In4 at (134.3, 98.4) | 21 mW |
+| Net-(U2-LX3) | 4.845 V, 0.17 A at J1.9 | 1.01 A | 2.7 mV | 5.35 K | 5.4 K | F at (133.3, 98.9) | 3 mW |
+| +0V9_VDD_CPU | 4.845 V, 0.17 A at J1.9 | 1.65 A | 41.4 mV | 5.31 K | 4.9 K | In4 at (130.8, 102.7) | 67 mW |
+| WL_BUCK_LX | 4.845 V, budget on 5 V pins | 0.37 A | 6.1 mV | 4.77 K | 2.6 K | B at (121.8, 111.7) | 2 mW |
+| WL_BUCK_OUT | 4.845 V, budget on 5 V pins | 0.37 A | 7.0 mV | 4.57 K | 2.5 K | B at (125.5, 112.9) | 3 mW |
+| USB1_VBUS | 5.1 V, 0.17 A at J1.9 | 0.01 A | 0.2 mV | 4.56 K | 4.0 K | B at (135.6, 93.2) | 0 mW |
+| +5V1 | all loads | 0.58 A | 71.4 mV | 4.17 K | 3.7 K | B at (137.4, 92.9) | 38 mW |
+| ACC_5V | 4.845 V, budget on 5 V pins | 0.52 A | 90.9 mV | 3.29 K | 2.3 K | In4 at (132.4, 116.5) | 45 mW |
+| +1V8_AVCC | 5.1 V, 0.17 A at J1.9 | 0.10 A | 1.5 mV | 3.19 K | 3.2 K | F at (139.4, 100.8) | 0 mW |
+| Net-(U3-LX) | all loads | 0.67 A | 1.3 mV | -0.67 K | -1.3 K | B at (162.8, 91.9) | 1 mW |
+| Net-(U8-L2) | 5.1 V, budget on 5 V pins | 1.35 A | 3.7 mV | -1.39 K | -2.8 K | B at (174.5, 103.2) | 5 mW |
+| Net-(U8-L1) | all loads | 1.20 A | 3.3 mV | -1.57 K | -2.5 K | B at (173.4, 103.2) | 4 mW |
+| HDMI_5V | all loads | 0.06 A | 2.2 mV | -1.62 K | -1.8 K | B at (166.8, 93.2) | 0 mW |
+
+- **0.6 K are left at LX2 and 1.8 K at LX1**, both at the lands of U2. All other nets stay under 6 K. Both places had fine cells in the block. On h14 (md5 43e7134c) LX2 had 9.37 K and LX1 8.43 K.
+- **A rise under 0** means cooler than the mean of the ground.
+- **Correction of 29 Dec: the mesh behind this table reads too high at narrow copper.** It lets the laminate carry heat only straight down. For a 0.2 mm track 0.6 mm from its ground it gives 27.6 K where the exact solution is 8.0 K. `necks.py` therefore solves the same heat again in the whole board as a block (`block.py`), and judges every net in every load case by that. The mesh only says where the block gets fine cells: wherever it has over 8 K. The limit is unchanged. On D's g1, an earlier layout, (md5 2d774d7c), in K:
 
 | Net | Mesh | Block | Block, cells of 0.025 mm |
 |---|---|---|---|
@@ -773,7 +789,7 @@ Every net of over 8 K, of 22: the supply nets, the ground, and the nodes between
 | +5V | 12.02 | 7.91 | 7.77 |
 | VDD_SYS | 10.05 | 7.39 | 7.26 |
 
-- **D's next layout g8 (md5 55b73a57) passes with 8.9 K**, all 21 cases, mesh to block: LX1 10.01 to 8.86, LX2 10.01 to 8.77, +5V 10.33 to 7.13, VDD_SYS 8.70 to 6.61, +1V35 8.33 to 6.70, ACC_5V 8.42 to 3.50. Not the release board.
+- **D's next layout g8 (md5 55b73a57) passes with 8.9 K**, all 21 cases, mesh to block: LX1 10.01 to 8.86, LX2 10.01 to 8.77, +5V 10.33 to 7.13, VDD_SYS 8.70 to 6.61, +1V35 8.33 to 6.70, ACC_5V 8.42 to 3.50.
 - **The block:** all six copper layers with the copper of every net, three layers in each laminate up to 0.2 mm and six in each of 0.6 mm, cells of 0.05 mm around the places looked at and 0.15 mm elsewhere. The laminate has the same 0.23 W/(m K) in all directions; along the glass it is usually better. Same heat, loads, vias, air and reference as the mesh. No solder mask and no laminate between the tracks of F.Cu and B.Cu: with laminate there LX2 comes to 9.91 K. Finer cells give less, so the cells used err to the high side.
 - **Checked against known answers:** a thin strip over a ground, exact by conformal mapping: 1 % low at 0.003 mm cells, and 4 to 9 % low in conductance at 0.025 to 0.05 mm, so too warm. A track of 20 to 100 mil alone in still air, against the fit of Brooks and Adam to IPC-2152 ([Signal Integrity Journal, 8 Oct 2019](https://www.signalintegrityjournal.com/articles/1406-pcb-trace-currenttemperature-relationships-and-their-dependencies), eq. 1): within 10 % at 0.5 W/(m K), the middle of the range they give. That range, 0.4 to 0.7, moves it by -17 to +14 %.
 - **How, first step:** `tools/rescope/necks.py` solves the heat on the mesh of the voltage. Each triangle makes the heat of its own current; copper and via barrels conduct it; it leaves straight through the laminate into the first ground copper above and below, only where such copper lies opposite. Copper at 85 C, k = 2.23e-8 x 358 K / rho = 369 W/(m K).
@@ -791,10 +807,10 @@ Every net of over 8 K, of 22: the supply nets, the ground, and the nodes between
 | +1V8_AVCC | 0.1 A | 1a (G p9) | 0.1 A |
 
 - **+5V follows:** the inputs of U2 take the added power at 80 % efficiency, those of the LDOs the added current. +5V and TYPEC1_VBUS then carry up to 2.7 A: over the lowest limit of U6 (2.30 A), under its highest (2.96 A). So all of it at once is only possible with a U6 that limits late.
-- **Voltage drops with these loads: no margin is negative.** Least margin of the rail in mV, before and now. D base_d25: SYS 15.0 to 11.1, DRAM 19.6 to 15.5 at UD1 and 15.2 at the SoC (VCC_DRAM, a row of its own since 29 Dec), CPU 9.2 to 8.6, AVCC 0.5 to 0.4; +3V3_VCC_IO and +1V8 are not joined there. M b25: **SYS 8.1 to 1.3**, IO 71.6 to 18.7, CPU 18.2 to 16.4, DRAM 27.5 to 25.6 at UD1 and 20.4 at the SoC, 1.8 V 39.0 to 17.3, AVCC 1.0 to 0.7. No limit was changed.
+- **Voltage drops with these loads, earlier layouts of 29 Dec: no margin is negative.** Least margin of the rail in mV, before and now. D base_d25: SYS 15.0 to 11.1, DRAM 19.6 to 15.5 at UD1 and 15.2 at the SoC (VCC_DRAM, a row of its own since 29 Dec), CPU 9.2 to 8.6, AVCC 0.5 to 0.4; +3V3_VCC_IO and +1V8 are not joined there. M b25: **SYS 8.1 to 1.3**, IO 71.6 to 18.7, CPU 18.2 to 16.4, DRAM 27.5 to 25.6 at UD1 and 20.4 at the SoC, 1.8 V 39.0 to 17.3, AVCC 1.0 to 0.7. No limit was changed.
 - **The +5V side of the voltage drops keeps the balance of 28 Dec**, 0.97 A into U2, which is SYS 1.1, DRAM 0.7, IO 0.06 and +1V8 0.046 A. So do the input current, the budget for accessories, and the start-up simulation. That is on purpose, see 1c: loads together and the maximum of each rail alone are two questions.
 - **Switch nodes:** effective current of load and ripple: PMIC 3 MHz (X p11, typical), U3 1 MHz, coils 30 % under their value. For U8 the peak of L3 as if it flowed all the time, 1.35 A. LW1 at 0.37 A (C p9).
-- **Laminate:** read from the board file. The tables here were made on JLC06161H-1080A: 0.0764 mm between F.Cu and In1 and between In4 and B.Cu, 0.6 mm between In1 and In2 and between In3 and In4, 0.0918 mm between In2 and In3. Since 29 Dec the board is JLC06101H-1080B, the same with 0.3 instead of 0.6 mm: every table of 5d and 5e has to be made again. FR-4 at 0.23 W/(m K) ([TI SNVA419C](https://www.ti.com/lit/an/snva419c/snva419c.pdf) PDF p4), the lower of two values found; [TI SNVA183B](https://www.ti.com/lit/an/snva183b/snva183b.pdf) p8 uses 0.3. JLC gives none for this laminate.
+- **Laminate:** read from the board file. h15f is JLC06101H-1080B: 0.0764 mm between F.Cu and In1 and between In4 and B.Cu, 0.3 mm between In1 and In2 and between In3 and In4, 0.0918 mm between In2 and In3. The figures of g1, g8 and the earlier layouts in this section were made on JLC06161H-1080A, with 0.6 instead of 0.3 mm. FR-4 at 0.23 W/(m K) ([TI SNVA419C](https://www.ti.com/lit/an/snva419c/snva419c.pdf) PDF p4), the lower of two values found; [TI SNVA183B](https://www.ti.com/lit/an/snva183b/snva183b.pdf) p8 uses 0.3. JLC gives none for this laminate.
 - **Left out in both steps, makes the result too high:** heat through the parts and their leads, and the current enters a land at a spot of half its width. With every land of a surface part as one contact, the lower bound for a soldered lead, LX2 of g1 comes to 8.7 K and LX1 to 8.2 K. The tool keeps the spot: where between the two a real joint lies is not known.
 - **Left out on the mesh only, too high as well:** heat into other nets and sideways in the laminate. 
 - **Where the mesh reads too low:** wide copper of two nets above each other, both on the same side of the ground. The heat of the outer net then passes the laminate under the inner one as well, and the mesh does not add it. In the test case the mesh passes a board with 8.4 K that has 10.4 K. Here that can happen on B.Cu over In4, both cooled by In3. In narrow copper the sideways loss outweighs it.
@@ -804,7 +820,7 @@ Every net of over 8 K, of 22: the supply nets, the ground, and the nodes between
 - **Pulses are counted:** a converter takes its current in pulses, and what differs from the mean runs between its pin and its capacitors: 0.68 A effective at U2.17, 0.61 at U2.20, 0.46 at U2.2, up to 0.36 at U3.4 and 0.46 at U8.6. They add 1.5 K to +5V on D base_d22 (9.5 K without, 11.0 K with them, and the hottest place moves to U2) and 0.03 K on M b24. The way back in the ground is not counted.
 - **Checked** in `tools/test_thermal_6l.py`: a cooled strip and a ground strip heated at one end, both with a closed solution; no loss gives back the bound for cooled ends only (Kohlrausch with Wiedemann and Franz: Falcon, Castaing, Creyssels, [arXiv cond-mat/0311453v2](https://arxiv.org/abs/cond-mat/0311453), eq. 3 to 5); a 1 x 25 mm neck beside a denser spot. Half the mesh size changed the rails of base_d17 by at most 1.8 %, twice the mesh size of the ground by 0.1 K.
 - **L of copper** is about 2.23e-8 at 0 C (quoted from Kittel, not checked in the book). IPC-2221 is not used: its curves are for a long track alone.
-- **What closes it:** `python tools/rescope/necks.py BOARD.kicad_pcb` on the routed release board with its zones filled, in the environment of `tools/check_design.py`, about 10 minutes. It prints this table for every net and the md5 of the board, and exits 1 over 10 K, **as it does on D today**, or when a load is not joined. Its output replaces the table. The heat also goes into the 2-D copper model of 5d.
+- **When the board changes:** `necks.py` runs again on it with its zones filled, in the environment of `tools/check_design.py`, 6 to 8 minutes. It exits 1 over 10 K, or when a load is not joined. Its output replaces the table and the md5 at the top.
 
 ## 6. Antenna and AP6212
 Fitted since 30 Dec 2026: ANT1 Abracon AANI-CH-0070-T (C50311081), 1.0 x 0.5 x 0.40 mm (0.45 at most). Before: Johanson 2450AT07A0100001T, for which the board is laid out; no stock. Same land, same pins: 1 and 4 feed, 2 and 3 GND (AB p3).
@@ -983,7 +999,7 @@ Words of the owner: [BRIEF.md](../../BRIEF.md), "Owner decisions, 30 Dec, second
 | Q5 | Load step of AVCC | R9.32 | [BRINGUP.md 11.31](../../../firmware/BRINGUP.md#1131-load-step-of-avcc) | at most 30 mV peak to peak, 1.764 to 1.836 V all the time | G p9 (ripple), H p35 (range). 10 minutes and 100 steps are our own choice |
 | Q6 | Copper and parts near the radio module | R9.28 | [BRINGUP.md 11.27](../../../firmware/BRINGUP.md#1127-wi-fi-near-the-boards-own-copper) | HDMI off: at least 20 Mbit/s each way in four positions at 3 m, at least -65 dBm in the best | Our own choice |
 | Q7 | RESET of the SoC while +1V35 is at the default of the PMIC (`reset-dram`), row 25 | R9.27 | [BRINGUP.md 11.26](../../../firmware/BRINGUP.md#1126-reset-of-the-soc-while-1v35-is-at-its-default) | +1V35 steady at 0.80 to 1.45 V when RESET rises, 20 of 20 starts; in FEL at most 20 mA more in 10 minutes | Our own choice; the range as in 11.2 |
-| Q8 | Header DP40 beside the radio module, 0.14 mm (h14, to be read again on h15) | R9.29, and a condition of the order in R9.01 | [BRINGUP.md 11.28](../../../firmware/BRINGUP.md#1128-header-beside-the-radio) | no contact, header at most 0.3 mm off the board, every board | Our own choice |
+| Q8 | Header DP40 beside the radio module, 0.14 mm (h15f, read on 1 Jan: both bodies at their drawn size; 0.04 mm with both at their largest size) | R9.29, and a condition of the order in R9.01 | [BRINGUP.md 11.28](../../../firmware/BRINGUP.md#1128-header-beside-the-radio) | no contact, header at most 0.3 mm off the board, every board | Our own choice |
 | Q9a | Start of the 24 MHz clock (`oscillator`) | none: permanent known limit | none | none | README, "Known limits at the start and when the radio restarts" |
 | Q9b | Short off time of the radio (`radio-restart`) | none: permanent known limit | none | none | the same |
 | Q11 | Input of U6 when a live cable is plugged in | R9.31 | [BRINGUP.md 11.30](../../../firmware/BRINGUP.md#1130-input-voltage-when-a-live-cable-is-plugged-in) | falls by at most 10 V/us, peaks at most 28 V, 10 of 10 plug-ins | E p7. The 10 plug-ins are our own choice. The advice to the user is in README, "Power" |

@@ -106,9 +106,9 @@ def test_the_voltage_limits_of_the_pmic_step_are_those_of_the_first_article_rule
     assert "Stop if TP6 exceeds 1.45 V" in dcdc3 and "**Stop:** TP6 over **1.45 V**" in step_text("11.2")
 
 
-def test_temperature_items_wait_for_the_final_copper():
+def test_temperature_items_wait_for_the_second_reader():
     for item in ("R7.01", "R7.04"):
-        assert re.search(rf"^- \[[ ~]\] {re.escape(item)}.*\n  - Proof:.*\*\*waiting for the layout\*\*", CHECKLIST, re.M), item
+        assert re.search(rf"^- \[[ ~]\] {re.escape(item)}.*\n  - Proof:.*\*\*calculated on the release board, to be read by a second person\*\*", CHECKLIST, re.M), item
     assert "### 5d. To do on the final copper" in TABLES
 
 
