@@ -4,7 +4,8 @@
 
 "The final board may not be worse." The bounds are the figures of docs/fab/OWNER-LETTER-3.md, compared at the rounding of the letter. They are no limits of the
 design and turn no check green: the gates and sd_plane.py stay red. This check is red by itself when one figure is worse, missing or of another board. A worse figure
-is a question to the owner, never a new bound here. DDR_DIR is the directory of ddr_gate.sh, SERIAL_DIR that of serial_timing/run.sh, both of this board.
+is a question to the owner, never a new bound here. The figures in the two texts for JLCPCB (question 7) are compared too: another figure has to be told to him.
+DDR_DIR is the directory of ddr_gate.sh, SERIAL_DIR that of serial_timing/run.sh, both of this board.
 """
 import hashlib
 import json
@@ -13,12 +14,16 @@ from pathlib import Path
 import re
 import sys
 
-from rea_hardware import routing
+from shapely import box
+from shapely.affinity import rotate, translate
+
+from rea_hardware import kicad, routing
 
 if __package__:
-    from . import ddr_margins, sd_plane
+    from . import ddr_margins, edge_rails, sd_plane
 else:
     import ddr_margins
+    import edge_rails
     import sd_plane
 
 FAR = .635                                                 # mm from a memory via to a GND via: our limit
@@ -38,6 +43,9 @@ BOUNDS = {
     "radio, peak at 35 ohm, V": ("Q5", .30, 2, 1),
     "radio, peak at 25 ohm, V": ("Q5", .61, 2, 1),
 }
+# The figures in the two texts that go to JLCPCB (question 7). Another figure on the final board, better or worse, has to be told to the owner before the texts stand
+TEXTS = {"board, long side, mm": ("text A", 65, 0), "board, short side, mm": ("text A", 30, 0), "parts under 2.5 mm from the edge": ("text A", 26, 0),
+         "chip antenna ANT1, body to edge, mm": ("text A", .30, 2), "0201 inductor CW29, body to edge, mm": ("text A", .73, 2), "header DP40 to module UW1, drawn bodies, mm": ("text B", .14, 2)}
 WORST = re.compile(r"^WORST .*?: set-up (-?[\d.]+) .*far end 35 ohm \S+ .*? / (-?[\d.]+) .*?, 25 ohm \S+ .*? / (-?[\d.]+) ", re.M)
 
 
@@ -46,6 +54,22 @@ def vias(board):
     far = [min((math.dist((v.x, v.y), g) for g in ground), default=math.inf) for v in board.vias if v.net.split("/")[-1].startswith("DDR_") and "VREF" not in v.net]
     first, second = list(BOUNDS)[:2]
     return {first: sum(mm > FAR + 1e-6 for mm in far), second: max(far)} if far else {}
+
+
+def texts(pcb):
+    outline, found, *_ = edge_rails.parts(pcb)
+    x0, y0, x1, y1 = outline.bounds
+    edge = {p.ref: edge_rails.to_edge(p.body, outline) for p in found}
+    size = {ref: b["size_mm"] for ref, b in json.loads((edge_rails.ROOT / "rea/critical.json").read_text())["bodies"].items() if ref in ("DP40", "UW1")}
+    drawn = [translate(rotate(box(-size[f.ref][0] / 2, -size[f.ref][1] / 2, size[f.ref][0] / 2, size[f.ref][1] / 2), -f.rot, origin=(0, 0)), f.x, f.y)
+             for f in kicad.load_board(pcb).footprints if f.ref in size]
+    values = (max(x1 - x0, y1 - y0), min(x1 - x0, y1 - y0), len(edge_rails.near(outline, found)), edge.get("ANT1"), edge.get("CW29"), drawn[0].distance(drawn[1]) if len(drawn) == 2 else None)
+    return dict(zip(TEXTS, values))
+
+
+def changed(found):
+    """[(figure, text, measured or None, figure in the text, decimals, differs)]"""
+    return [(name, text, found.get(name), said, digits, found.get(name) is None or abs(round(found[name], digits) - said) > 10. ** -(digits + 3)) for name, (text, said, digits) in TEXTS.items()]
 
 
 def planes(found):
@@ -118,6 +142,9 @@ def main():
     for name, question, value, bound, digits, bad in rows:
         print(f"{'WORSE' if bad else 'ok':6}{question} {name}: {'no figure of this board' if value is None else f'{value:.{digits}f}'}, accepted {bound:.{digits}f}")
     worse = [r[0] for r in rows if r[-1]]
+    for name, text, value, said, digits, bad in changed(texts(pcb)):
+        print(f"{'OTHER' if bad else 'ok':6}{text} {name}: {'not found' if value is None else f'{value:.{digits}f}'}, in the text {said:.{digits}f}")
+        worse += [f"tell the owner, {text}: {name}"] if bad else []
     print("Accepted by the owner, not proven. No figure here is a pass of the point itself.")
     print(f"OWNER BOUNDS {'FAIL: ' + '; '.join(worse) if worse else 'kept'}, board md5 {md5}")
     return bool(worse)

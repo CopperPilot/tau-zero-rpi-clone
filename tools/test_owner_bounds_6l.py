@@ -39,6 +39,17 @@ def test_the_bounds_stand_in_the_letter():
         assert words in text, words
 
 
+def test_another_figure_in_a_text_for_jlcpcb_is_red():
+    said = {name: figure for name, (_, figure, _) in ob.TEXTS.items()}
+    other = lambda found: [row[0] for row in ob.changed(found) if row[-1]]
+    assert other(said) == [] and other({}) == list(said)
+    for name, (_, figure, digits) in ob.TEXTS.items():
+        assert all(other(said | {name: figure + step}) == [name] for step in (10. ** -digits, -10. ** -digits)) and other(said | {name: None}) == [name]
+    text = (release.ROOT / "docs/fab/OWNER-LETTER-3.md").read_text()
+    for words in ("Our board is 65 x 30 mm", "26 parts are closer", "a chip antenna at 0.30 mm", "an 0201 inductor at 0.73 mm", "The gap between the two bodies is only 0.14 mm"):
+        assert words in text, words
+
+
 def test_the_vias_are_counted():
     via = lambda net, x: N(net=net, x=x, y=0.)
     board = N(vias=[via("GND", 0.), via("DDR_A0", .635), via("DDR_A1", .64), via("DDR_ZQ", 2.), via("DDR_VREF", 9.), via("HTX0_P", 9.)])

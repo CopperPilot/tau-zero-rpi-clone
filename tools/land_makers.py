@@ -119,6 +119,7 @@ MAKERS = {
         pads=[("1", -1, .4375, .2, .675), ("2", -.5, .4375, .2, .675), ("3", 0, 0, .4, 1.55), ("4", .5, .4375, .2, .675), ("5", 1, .4375, .2, .675),
               ("6", 1, -.4375, .2, .675), ("7", .5, -.4375, .2, .675), ("8", 0, 0, .4, 1.55), ("9", -.5, -.4375, .2, .675), ("10", -1, -.4375, .2, .675)], body=(2.5, 1.0), tol="body +/-0.10"),
     "D_DFN0603-2_TPESD0P2RF": dict(kind="maker", src="Tech Public TPESD0P2RF-02LS p4", pads=two(.15, .25, .3), body=(.6, .3), tol="body +/-0.05"),
+    "D_DFN0603-2_C461221": dict(kind="maker", src="Nexperia PESD5V0R1BSF p8 fig 14, body p7", pads=two(.26, .14, .24), body=(.6, .3), limit=.06, tol="body +/-0.025", note="ours is the land of ED20 to ED27, larger by choice; paste 0.24 x 0.24"),
     "X1SON-2_1.0x0.6_P0.70_TI_DPY0002A": dict(kind="maker", src="TPD1E05U06 p35 DPY0002A, body p34", pads=two(.4, .3, .5), body=(1.0, .6), tol="body +/-0.10, mask up to +0.07"),
     "PESD24VF1BL_SOD882_Nexperia": dict(kind="maker", src="Nexperia PESD24VF1BL p8 fig 9", pads=two(.3, .4, .7), body=(.985, .585), tol="body 0.95 to 1.02 x 0.55 to 0.62; mask 0.5 x 0.8, paste 0.3 x 0.6"),
     "DFN-2L_L1.0-W0.6-P0.65-BI": dict(
@@ -215,6 +216,7 @@ JOINTS = {
     "CRYSTAL-SMD_4P-L3.2-W2.5-BL": [j("1 2 3 4", 0, (3.1, 3.3), (.9, .9), (.8, .8), None, "HELE p1, terminal without tolerance", at={"1": .85, "2": .85, "3": -.85, "4": -.85})],
     "Tech_Public_RCLAMP0524P_C907837_DFN2510-10": [j("1 2 4 5 6 7 9 10", 1, (.9, 1.1), (.30, .425), (.15, .25), "nolead", "RCLAMP0524P p5")],
     "D_DFN0603-2_TPESD0P2RF": [j("1 2", 0, (.515, .575), (.16, .22), (.215, .275), "pullback", "TPESD0P2RF p4")],
+    "D_DFN0603-2_C461221": [j("1 2", 0, (.54, .54), (.14, .14), (.24, .24), "pullback", "PESD5V0R1BSF p7, terminal without tolerance")],
     "X1SON-2_1.0x0.6_P0.70_TI_DPY0002A": [j("1 2", 0, (.85, .95), (.20, .30), (.45, .55), "pullback", "TPD1E05U06 p34")],
     "PESD24VF1BL_SOD882_Nexperia": [j("1 2", 0, (.87, .95), (.22, .30), (.47, .55), "pullback", "PESD24VF1BL p8")],
     "DFN-2L_L1.0-W0.6-P0.65-BI": [j("1 2", 0, (.85, .95), (.20, .30), (.45, .55), "pullback", "AZ5825-01F p4")],

@@ -1,0 +1,128 @@
+(footprint "D_DFN0603-2_C461221"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(property "Reference" "REF**"
+		(at 0 0 0)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "5c03a29d-f1cc-5cdd-85bc-25b284fcb22f")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Value" "PESD5V0R1BSFYL"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "91b7b189-a357-57bc-8848-ab9a697cb199")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Datasheet" "https://www.lcsc.com/datasheet/C461221.pdf"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "0ae25147-94df-51ed-b01c-64696f09d556")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "009bcfc4-45f9-5044-b813-e706bfd11776")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "LCSC Part" "C461221"
+		(at 0 0 0)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "ab4f657c-bd41-5678-b4d9-23f26fe468f5")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "MPN" "PESD5V0R1BSFYL"
+		(at 0 0 0)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "47124047-564a-574d-b30b-cd7634e4cc66")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_rect
+		(start -0.2 -0.375)
+		(end 0.2 0.375)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "3b6f7f08-00dd-5fa2-865e-64bbe96413f0")
+	)
+	(fp_rect
+		(start -0.15 -0.3)
+		(end 0.15 0.3)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "e06351fe-920d-5314-9aa6-366ea01d8593")
+	)
+	(pad "1" smd rect
+		(at 0 -0.2)
+		(size 0.3 0.25)
+		(layers "F.Cu" "F.Mask")
+		(thermal_bridge_angle 45)
+		(uuid "cf4e0ec6-a8a0-5f21-9a43-bb97ed37bae6")
+	)
+	(pad "2" smd rect
+		(at 0 0.2)
+		(size 0.3 0.25)
+		(layers "F.Cu" "F.Mask")
+		(thermal_bridge_angle 45)
+		(uuid "63574c94-ebfa-5945-a980-d21848c9359d")
+	)
+	(pad "" smd rect
+		(at 0 -0.2)
+		(size 0.24 0.24)
+		(layers "F.Paste")
+		(uuid "55e0def8-417f-5b28-ba98-3fb71465e8d7")
+	)
+	(pad "" smd rect
+		(at 0 0.2)
+		(size 0.24 0.24)
+		(layers "F.Paste")
+		(uuid "628c2977-e805-509e-ad96-999d1b04f6cb")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/libs/tau_zero.3dshapes/D_DFN0603-2_TPESD0P2RF.step"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+)
