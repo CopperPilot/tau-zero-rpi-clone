@@ -26,7 +26,6 @@ else:
     import legend_widths
     import process_checks
 
-FIRST = ("1", "A1", "A1B12")     # A1B12: the land that the USB-C contacts A1 and B12 share
 # Shapes that look like a pin 1 mark and are none. Shown in the output
 NO_PIN_1_MARK = {("TF1", "poly"): "arrow at the card mouth, 30 Dec 2026. Its pin 1 mark is the dot beside contact 1"}
 EQUAL = .01     # mm. Two pins this close to even are no answer to whose mark it is
@@ -40,9 +39,15 @@ class Mark(NamedTuple):
     reason: str = ""          # why it cannot lie better, from "no_room" in the record. It is shown and the error stays
 
 
+def pin_1(ref, pads):
+    """The name of pin 1. A USB-C socket: A1B12, the land its contacts A1 and B12 share; its lands 1 to 4 are at the shell"""
+    nums = {p.num for p in pads if p.ref == ref}
+    return f"{ref}.{next((n for n in ('A1B12', '1', 'A1') if n in nums), '1')}"
+
+
 def read(pcb, record=legend_widths.MARKS):
     pads, rows = routing.load(pcb).pads, json.loads(Path(record).read_text())["marks"]
-    pins, marks = {(p.ref, p.num) for p in pads}, []
+    marks = []
     for ref, kind, side, _, filled, place, _ in legend_widths.shapes(pcb):
         if (ref, kind) in NO_PIN_1_MARK:
             continue
@@ -51,7 +56,7 @@ def read(pcb, record=legend_widths.MARKS):
             row = next((m for m in rows if m["layer"] == side and math.dist(m["xy"], place) < .02), {})
             name, reason = row.get("ref"), row.get("no_room", "")
         elif ref in legend_widths.MARKED and kind in ("circle", "poly"):
-            name = f"{ref}.{next((n for n in FIRST if (ref, n) in pins), '1')}"
+            name = pin_1(ref, pads)
         else:
             continue
         marks.append(Mark(name, side, tuple(place), reason))
@@ -69,7 +74,7 @@ def check(marks, pads):
         if name is None:
             res.error("[requirement] a dot on the board without a row in the legend record: nobody can say whose pin 1 it marks", spot)
             continue
-        if name.rsplit(".", 1)[-1] not in FIRST:
+        if name != pin_1(name.rsplit(".", 1)[0], pads):
             res.error(f"[requirement] the record names {name} for the mark at {spot}, which is not pin 1", name)
             continue
         near = {}

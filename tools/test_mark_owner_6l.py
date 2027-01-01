@@ -63,6 +63,16 @@ def test_a_record_that_names_another_pin_than_1_is_found():
         assert mark_owner.check([mark(-.5, name=name)], [pad(*name.split("."), 0)]).status == "PASS"
 
 
+def test_the_shell_land_1_of_a_usb_socket_is_not_its_pin_1():
+    """TYPEC1 and TYPEC2 have lands 1 to 4 at the shell besides A1B12."""
+    pads = [pad("TYPEC1", "1", 0), pad("TYPEC1", "A1B12", 3)]
+    res = mark_owner.check([mark(-.5, name="TYPEC1.1")], pads)
+    assert res.status == "FAIL" and "not pin 1" in res.findings[0].message
+    assert mark_owner.pin_1("TYPEC1", pads) == "TYPEC1.A1B12" and mark_owner.pin_1("U2", PADS) == "U2.1"       # for a mark inside the footprint
+    assert where([mark(-.5, name=mark_owner.pin_1("TYPEC1", pads))], pads) == {"TYPEC1.A1B12"}
+    assert not where([mark(2.5, name=mark_owner.pin_1("TYPEC1", pads))], pads)
+
+
 def test_a_small_lead_is_listed_and_is_no_error():
     near = mark_owner.check([mark(.46)], PADS)          # .26 mm to pin 1, .34 to pin 2
     assert near.status == "WARN" and near.ok and near.findings[0].where == "U2.1"
