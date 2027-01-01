@@ -8,7 +8,7 @@ Ours is moved and turned onto the maker's pin by pin name, never mirrored. All n
 
 | Refs | Codes | Drawing | Compared with | Source | Result | Verdict |
 |---|---|---|---|---|---|---|
-| C3-4 C52 C55-57 CP11-12 CS5 CS7 CS9-12 CS14 CS22 | C335103 C2169138 C2981729 C5140319 C6204143 | [C_0201_0603Metric_C335103](C_0201_0603Metric_C335103.svg) | maker's land | Murata reflow table, 0603M +/-0.09 | gap, length and width in the maker's range | fits |
+| C3-4 C52 C55-57 CP11-12 CS5 CS7 CS9-12 CS14 CS22 | C335103 C2169138 C2981729 C5140319 C6204143 | [C_0201_0603Metric_C335103](C_0201_0603Metric_C335103.svg) | maker's land | Murata reflow table, 0603M +/-0.09 | gap, length and width in the maker's range | fits Murata's range; CS9 and CS10: 0.05 longer than Taiyo Yuden asks, see note |
 | C5 C40 C44 CP1 CP6 CP9 | C86295 C96446 | [C_0603_1608Metric_C96446](C_0603_1608Metric_C96446.svg) | maker's land | Samsung, sheet of CL05A106MQ5NUNC (C15525) PDF p32, 1608M +/-0.20 | gap, length and width in the maker's range | fits |
 | C11 C16-17 C50 C58-59 CC1 CC7 CD1 CH2 CP2-5 CP7-8 CP10 CS4 CS6 CS21 CU4 | C15525 C307331 C315248 | [C_0402_1005Metric_C15525](C_0402_1005Metric_C15525.svg) | maker's land | Samsung, sheet of CL05A106MQ5NUNC (C15525) PDF p32, 1005M +/-0.20 | gap, length and width in the maker's range | fits |
 | C12 C42 C51 CC2 CC4-6 CC8 CD6-15 CH1 CP14 CP27 CS13 CS15-19 CU7 CW24 CW26 | C85923 C170153 | [C_Murata_GRM033_KE14](C_Murata_GRM033_KE14.svg) | maker's land | Murata reflow table, 0603M +/-0.03 | gap, length and width in the maker's range | fits |
