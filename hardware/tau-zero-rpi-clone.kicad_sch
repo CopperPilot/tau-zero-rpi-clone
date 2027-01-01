@@ -78,7 +78,7 @@
   (text "SDIO, BT UART" (exclude_from_sim no) (at 411.48 185.42 0) (effects (font (size 1.45 1.45) bold (color 0 90 150 1))) (uuid "f388a225-92bd-494e-8b22-2085bd5756d4"))
   (text "WL/BT enable, wake" (exclude_from_sim no) (at 411.48 188.9 0) (effects (font (size 1.45 1.45) (color 0 90 150 1))) (uuid "6c42e0f0-4526-4029-b4a3-eacc431f8e03"))
   (text "+3V3 for the radio" (exclude_from_sim no) (at 300 220.2 0) (effects (font (size 1.45 1.45) bold (color 180 40 20 1))) (uuid "92b920a3-480b-44ee-ae4d-63f467887516"))
-  (text "  |--> U10 TLV76718 --> +1V8_AVCC (1.8V 1A, on with +1V8: AVCC, AC_AVCC, VCC_TV)" (exclude_from_sim no) (at 35.56 294.1 0) (effects (font (size 1.6 1.6)) (justify left bottom)) (uuid "7c63012f-fc04-4b5c-810c-6c00768095db"))
+  (text "  |--> U10 TLV76718 --> +1V8_AVCC (1.8V, 0.1A at most in use, on with +1V8: AVCC, AC_AVCC, VCC_TV)" (exclude_from_sim no) (at 35.56 294.1 0) (effects (font (size 1.6 1.6)) (justify left bottom)) (uuid "7c63012f-fc04-4b5c-810c-6c00768095db"))
   (sheet_instances (path "/" (page "1")) (path "/3f6a7d10-52c4-4b8e-9d0a-6a2f3c1e7b55" (page "7")) (path "/b4a26677-b9dc-482c-a943-5b1fd0a71d65" (page "2")) (path "/b175714d-d2fb-44eb-8dfd-52937ad4e9b3" (page "3")) (path "/a2553aa8-62eb-40f4-9e36-66beeb18a5a1" (page "4")) (path "/f2a8d6e4-3db5-49b3-a57a-919493e9f47c" (page "5")) (path "/f75049cd-df7f-4642-a713-bcdb5d7193ab" (page "6")))
   (embedded_fonts no)
   (polyline (pts (xy 116.84 121.92) (xy 147.32 121.92)) (stroke (width 0.5) (type solid) (color 180 40 20 1)) (uuid "68278f3d-89b7-4055-bfbc-40e434b5655f"))
