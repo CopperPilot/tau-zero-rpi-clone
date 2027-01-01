@@ -119,7 +119,7 @@ MAKERS = {
         pads=[("1", -1, .4375, .2, .675), ("2", -.5, .4375, .2, .675), ("3", 0, 0, .4, 1.55), ("4", .5, .4375, .2, .675), ("5", 1, .4375, .2, .675),
               ("6", 1, -.4375, .2, .675), ("7", .5, -.4375, .2, .675), ("8", 0, 0, .4, 1.55), ("9", -.5, -.4375, .2, .675), ("10", -1, -.4375, .2, .675)], body=(2.5, 1.0), tol="body +/-0.10"),
     "D_DFN0603-2_TPESD0P2RF": dict(kind="maker", src="Tech Public TPESD0P2RF-02LS p4", pads=two(.15, .25, .3), body=(.6, .3), tol="body +/-0.05"),
-    "D_DFN0603-2_C461221": dict(kind="maker", src="Nexperia PESD5V0R1BSF p8 fig 14, body p7", pads=two(.26, .14, .24), body=(.6, .3), limit=.06, tol="body +/-0.025", note="ours is the land of ED20 to ED27, larger by choice; paste 0.24 x 0.24"),
+    "D_DFN0603-2_C461221": dict(kind="maker", src="Nexperia PESD5V0R1BSF p8 fig 14, body p7", pads=two(.26, .14, .24), body=(.6, .3), limit=.06, tol="body +/-0.025", note="ours is the land of ED20 to ED27, larger by choice; paste 0.24 along, 0.27 across"),
     "X1SON-2_1.0x0.6_P0.70_TI_DPY0002A": dict(kind="maker", src="TPD1E05U06 p35 DPY0002A, body p34", pads=two(.4, .3, .5), body=(1.0, .6), tol="body +/-0.10, mask up to +0.07"),
     "PESD24VF1BL_SOD882_Nexperia": dict(kind="maker", src="Nexperia PESD24VF1BL p8 fig 9", pads=two(.3, .4, .7), body=(.985, .585), tol="body 0.95 to 1.02 x 0.55 to 0.62; mask 0.5 x 0.8, paste 0.3 x 0.6"),
     "DFN-2L_L1.0-W0.6-P0.65-BI": dict(

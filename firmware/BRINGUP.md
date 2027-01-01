@@ -666,7 +666,6 @@ Accepted by the owner, not proven (30 Dec, second set, point A, Q3), for USB2 an
 - **Instrument:** a USB 3 stick or SSD that runs at 480 Mbit/s, a 2 m cable and a 0.5 m cable, a breakout for J1, a PC. A file of 10 GB with random content and its SHA-256.
 - **Method:** Linux, all loads. USB1 (TYPEC2) in both plug directions, USB3 (J1 pins 3, 4), USB2 (J1 pins 5, 6): write the file, drop the cache, read it back, compare. USB0 (TYPEC1): the SD card through `ums 0 mmc 0`, the same from the PC. Each with both cables. `lsusb -t` must show 480M, then `dmesg`.
 - **Pass:** 480M on all four ports, equal SHA-256, and **0 errors**: no `reset high-speed`, no `device descriptor read`, no `error -71` and no fall to 12M.
-- **The dip at TYPEC2 (TABLES section 8 row 6):** put a hub without its own supply on TYPEC2, HDMI on, a USB stick on J1. Plug a memory stick into the hub 20 times. Oscilloscope on +5V1 (20 MHz, 10x probe): write down how deep and how long it is more than 330 mV down. Calculated up to 2.5 V for up to 0.15 ms. The SoC and the SD card must go on, 0 errors in `dmesg` on mmc0.
 - **Finding, not a failure:** errors with the 2 m cable alone. Then README names the longest cable that works.
 - **Stop:** errors with the 0.5 m cable. The port is not promised at 480 Mbit/s, no order of more boards, the owner decides. **Way out for the first boards:** only devices that run at 12 Mbit/s on that port, such as a keyboard; README then says which port.
 - **Source:** USB 2.0 section 7.1.2.2 (template 6, 150 mV, a recommendation). File size, cables and count are our choice; 10 GB show an error rate down to about 1 in 10^11 bits.
@@ -808,6 +807,17 @@ TABLES section 8, "With the owner since 1 Jan 2027". The power chip U2 and the o
 - **Pass:** at each rate the board needs at most **3 dB** more signal loaded than idle.
 - **Stop:** over 3 dB at one rate. No statement on range and no order of more boards, the owner decides. **Way out:** find the source first, CPU load alone, then memory alone, then a lower CPU clock. No remedy on the finished board is known: the noise couples from copper to copper, so a cure needs a new layout. Until then Wi-Fi works at shorter range.
 - **Source:** all figures are our own choice. The 3 dB are our target for the loss from HDMI too (TABLES section 9). 1 and 54 Mbit/s are the most and the least sensitive of the old rates. The step compares the board with itself, so the absolute power need not be known.
+
+### 11.35 Overshoot of +5V1 when a device is plugged in
+
+TABLES section 2c, and the dip before it: section 8 row 6. Calculated, not provable. Do this step before a display or an accessory is used on the board.
+- **Instrument:** oscilloscope, at least 100 MHz, two 10x probes with ground springs: C46.1 (output of U8) and the input of U4 at CU4. Compare each probe with the multimeter at rest and write down the difference. 50 us per division, full bandwidth.
+- **Method:** board on TYPEC1, a USB adapter on TYPEC2 that already has power, nothing on HDMI, J1 and DP40. Set the oscilloscope to trigger once, rising through 5.3 V. Plug a load of 10 uF parallel to 44 Ohm into the adapter, 20 times. Then a USB stick, 20 times. Then both again with the trigger falling through 4.7 V.
+- **Record:** the highest +5V1 and the time over 5.3 V, the lowest +5V1 and the time under 4.7 V. Calculated: a dip of up to 2.5 V, over 330 mV for up to 0.15 ms, then about 5.9 V.
+- **Pass, overshoot:** at most **5.3 V** in every plug-in.
+- **Finding, 5.3 to 5.5 V:** the 5 V of HDMI is over its range for that time. Go on, without a display. The owner decides.
+- **Stop:** over **5.5 V** once. Pull the plug. Nothing more on HDMI, J1 or DP40. No order of more boards before the owner has decided. If a trace passed 6.0 V, count U4, U5, U8 and U9 as stressed, and do not use this board as proof in other steps. **Way out:** put the device into the adapter first, then the adapter into the board.
+- **Source:** 6.0 V absolute and 5.5 V recommended: TI, TPS22950. 5.3 V: HDMI. We stop at 5.5 V because damage may begin at 6.0 V; the 0.5 V cover the error of the probe, the spread between boards and cases not tried. 20 times and the load are our choice.
 
 ## FPC connector J1 (24 contacts, 0.5 mm, 0.4 A per contact)
 

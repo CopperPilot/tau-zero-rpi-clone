@@ -109,13 +109,13 @@
 	)
 	(pad "" smd rect
 		(at 0 -0.2)
-		(size 0.24 0.24)
+		(size 0.27 0.24)
 		(layers "F.Paste")
 		(uuid "55e0def8-417f-5b28-ba98-3fb71465e8d7")
 	)
 	(pad "" smd rect
 		(at 0 0.2)
-		(size 0.24 0.24)
+		(size 0.27 0.24)
 		(layers "F.Paste")
 		(uuid "628c2977-e805-509e-ad96-999d1b04f6cb")
 	)
