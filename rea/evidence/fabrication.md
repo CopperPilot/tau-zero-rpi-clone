@@ -34,6 +34,7 @@
 | Mask opening to a fill or via land | no row, "neighboring traces" only | 0.09 mm by our stricter reading (`process_checks.py`) | **h13** ____________ |
 | SMD land, no ball | 0.25 x 0.25 mm | 0.25 mm (`process_checks.py`) | **h13** ____________ |
 | Legend shapes | 0.15 mm wide | 0.15 mm, pin 1 marks also on the plot (`legend_widths.py`) | **h13** ____________ |
+| Whose pin 1 a mark shows | the silkscreen goes before the CPL ([help page](https://jlcpcb.com/help/article/how-to-check-and-confirm-parts-placement-before-assembly)) | its own pin 1 is the nearest land on that side (`mark_owner.py`) | **h13** ____________ |
 | Web in a fill | no row; 0.09 mm is its row for tracks | 0.09 mm by our reading (`fill_webs.py`) | **h13** ____________ |
 | Plated slot width | 0.35 mm | 0.35 mm, and at least twice as long as wide (`process_checks.py`) | **h13** ____________ |
 | Hole position, hole size | ±0.075 mm, +0.13 / -0.08 mm | none, a tolerance [1] | |
