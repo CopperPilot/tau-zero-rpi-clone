@@ -2,7 +2,7 @@
 import numpy as np
 import pytest
 
-from rescope import channel as ch, pair_link as pl
+from rescope import channel as ch, lands, pair_link as pl
 
 
 class Line50:
@@ -54,3 +54,18 @@ def test_mask_of_a_clean_trapezoid():
     p = w.pulse(np.exp(-2j * np.pi * w.f * 2e-10), 2e-10)
     high, top = pl.mask(w, p, 400., [(.25, .75, 200.)], 600.)
     assert high == pytest.approx(200, abs=4) and top == pytest.approx(600, rel=.02)
+
+
+def test_land_alone_is_a_microstrip():
+    """Hammerstad's formulas for a thin strip, width 2 h, Dk 4.45."""
+    h, dk, u = .1, 4.45, 2.
+    c, l = lands.charge(((-u * h / 2, u * h / 2, 1., 0.),), h, .001, dk, 16)
+    eff = (dk + 1) / 2 + (dk - 1) / 2 / np.sqrt(1 + 12 / u)
+    z = 120 * np.pi / np.sqrt(eff) / (u + 1.393 + .667 * np.log(u + 1.444))
+    assert np.sqrt(l / c) == pytest.approx(z, rel=.05) and (3e8 ** 2 * l * c * 1e6) == pytest.approx(eff, rel=.05)
+
+
+def test_neighbour_of_opposite_sign_and_a_contact_add_capacitance():
+    own = -.1, .1, 1., 0.
+    alone, same, opposite = (lands.charge((own, *r), .1, .035, 4.45)[0] for r in ((), ((.3, .5, 1., 0.),), ((.3, .5, -1., 0.),)))
+    assert same < alone < opposite < lands.charge(((-.1, .1, 1., .15), (.3, .5, -1., .15)), .1, .035, 4.45)[0]

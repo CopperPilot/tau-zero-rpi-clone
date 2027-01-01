@@ -87,7 +87,7 @@ def main():
         lands = {n: pads[pin] for n, pin in zip(nets, pins)}
         for title, w, cl in cases:
             def pair(f):
-                p = pl.Pair(board, fields, ends, f, caps)
+                p = pl.Pair(board, fields, ends, f, caps, None)
                 return p if w is None else with_land(p, lands, cl, t, w)
             out = []
             for rise in (200., 100.):

@@ -5,7 +5,7 @@
 Each line of a pair is a chain of its real sections and vias in the odd mode (channel.py); the pair is the mean of its two lines, the skew their
 difference. HDMI limits: specification 1.3a (table 4-16, figure 4-18, table 4-20). USB limits: specification 2.0 (7.1.2.2 templates 1, 4 and 6,
 7.1.6.2). Neither maker figures of the H616 PHY nor of its package exist, so drive, edge and pad capacitance are assumed with a range, and a result
-that rests on them is "NOT PROVABLE". Connector bodies are not in it: no model of the makers.
+that rests on them is "NOT PROVABLE". Lands are in it (lands.py), without them only with --no-lands. Connector bodies are not: no model of the makers.
 """
 import argparse
 from itertools import product
@@ -17,9 +17,10 @@ import numpy as np
 from rea_hardware import routing, sexpr
 
 if __package__:
-    from . import channel as ch
+    from . import channel as ch, lands
 else:
     import channel as ch
+    import lands
 
 # HDMI 1.3a: 10 bits per character. 594 MHz is HDMI 2.0, whose text is not at hand: figures for it are for information.
 HDMI_MODES = {"720p60": 74.25, "1080p60": 148.5, "2160p30": 297., "2160p60": 594.}
@@ -41,9 +42,13 @@ BIT_USB = 1e12 / 480e6
 class Pair:
     """The two lines of a pair, each in the odd mode. caps: {net: [(x, y, farad)]}."""
 
-    def __init__(self, board, fields, ends, f, caps):
+    def __init__(self, board, fields, ends, f, caps, wide=()):
         self.lines = [ch.Line(board, net, a, b) for net, a, b in ends]
         self.chains = [ch.Chain(x, fields, f, mate=y, caps=caps.get(x.net, ())) for x, y in zip(self.lines, self.lines[::-1])]
+        if wide is not None:
+            pads = {f"{p.ref}.{p.num}": p for p in board.pads}
+            for c, (net, _, pin), (mate, *_) in zip(self.chains, ends, ends[::-1]):
+                lands.at_end(c, board, pads[pin], mate, wide)
         self.f = f
         self.coupled = [sum(x.steps[i, 2] for i, *_ in ch.beside(x, y)) / x.mm for x, y in zip(self.lines, self.lines[::-1])]
 
@@ -81,7 +86,7 @@ def smatrix(chain, ohm):
 
 def tdr(pair_at, ohm, y_soc, rise_10_90_ps, look_ps=8000):
     """(t ps, differential ohm) on the screen of a TDR at the connector. pair_at: f -> Pair."""
-    wave = ch.Wave(20e-9, 2, 2048)
+    wave = ch.Wave(20e-9, 2, 8192)                                # 2.4 ps a sample: the limits are judged by counting them
     g = pair_at(wave.f).back(ohm, y_soc(wave.f))
     rho = wave.pulse(g, rise_10_90_ps / .8 * 1e-12)
     keep = wave.t < look_ps * 1e-12
@@ -100,16 +105,20 @@ def mask(wave, p, low, points, over):
     return best, top * over
 
 
-def hdmi(board, fields):
+def hdmi(board, fields, wide=()):
+    """wide: {ref: width of its lands in mm}, to try another width; None leaves every land out."""
     out = {}
     pads = {f"{p.ref}.{p.num}": p for p in board.pads}
     for name, pins in HDMI_PAIRS.items():
         nets = [f"{name}_{s}" for s in "PN"]
         ends = [(n, next(k for k, p in pads.items() if p.net == n and p.ref == "U1"), pin) for n, pin in zip(nets, pins)]
         caps = {n: [(p.x, p.y, TVS_HDMI) for p in board.pads if p.net == n and p.ref.startswith("ED")] for n in nets}
+        if wide is not None:
+            for n, m in zip(nets, nets[::-1]):
+                caps[n] += lands.shunts(board, fields, n, m, pins, wide)
 
         def pair(f, caps=caps):
-            return Pair(board, fields, ends, f, caps)
+            return Pair(board, fields, ends, f, caps, wide)
         f = np.array([m * 5e6 for m in HDMI_MODES.values()])
         p, bare = pair(f), pair(f, {})
         s = [np.mean([smatrix(c, 50.)[i] for c in q.chains], axis=0) for q in (p, bare) for i in (0, 1)]
@@ -134,7 +143,7 @@ def hdmi(board, fields):
     return out
 
 
-def usb(board, fields):
+def usb(board, fields, wide=()):
     out = {}
     pads = {f"{p.ref}.{p.num}": p for p in board.pads}
     for name, (balls, tvs, sides) in USB_PORTS.items():
@@ -144,12 +153,15 @@ def usb(board, fields):
             caps = {}
             for n in nets:
                 # one diode for each line, on two pads of the RClamp0502A
-                lands = [p for p in board.pads if p.net == n and p.ref == tvs]
-                caps[n] = [(p.x, p.y, TVS_USB[tvs] / len(lands)) for p in lands]
+                pins_of = [p for p in board.pads if p.net == n and p.ref == tvs]
+                caps[n] = [(p.x, p.y, TVS_USB[tvs] / len(pins_of)) for p in pins_of]
                 caps[n] += [(p.x, p.y, CONTACT) for k, p in pads.items() if p.net == n and p.ref.startswith("TYPEC") and k not in pins]
+            if wide is not None:
+                for n, m in zip(nets, nets[::-1]):
+                    caps[n] += lands.shunts(board, fields, n, m, pins, wide)
 
             def pair(f, caps=caps):
-                return Pair(board, fields, ends, f, caps)
+                return Pair(board, fields, ends, f, caps, wide)
             wave = ch.Wave(1e-12 * BIT_USB, 16, 128)
             q = pair(wave.f)
             send, take = {}, {}
@@ -241,12 +253,14 @@ def main():
     cli.add_argument("bus", choices=("hdmi", "usb"))
     cli.add_argument("pcb", type=Path)
     cli.add_argument("--json", type=Path)
+    cli.add_argument("--no-lands", action="store_true", help="only the tracks, as until 1 Jan 2027")
+    cli.add_argument("--wide", nargs="*", default=(), metavar="REF=MM", help="another width of the lands of a part")
     args = cli.parse_args()
     board, root = routing.load(args.pcb, args.pcb.with_suffix(".kicad_pro")), sexpr.load(args.pcb)
     fields = ch.Fields(board.stack)
     nets = {n for n in board.nets() if n.startswith("HTX" if args.bus == "hdmi" else "USB")}
     fields.returns = ch.Returns(board, root, nets, False)
-    rows = (hdmi if args.bus == "hdmi" else usb)(board, fields)
+    rows = (hdmi if args.bus == "hdmi" else usb)(board, fields, None if args.no_lands else {r: float(w) for r, w in (x.split("=") for x in args.wide)})
     if args.bus == "hdmi":
         for r in rows.values():
             for m in r["modes"].values():
