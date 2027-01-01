@@ -31,6 +31,7 @@ def limits():
 
 
 FACES = ("F.Cu", "B.Cu")
+BALLS = {"U4", "U5", "U9"}      # JLCPCB lets a track come to 0.09 mm "locally for BGA pads", which the DRC holds. U1 and UD1 have bga_trace_gap_mm
 REACH = .6      # mm: gaps up to this are measured, so that the least gap is known on a good board too
 
 
@@ -114,12 +115,12 @@ def parts(board, cfg, fills, margins, res):
         elif ring < cfg["slot_ring_target_mm"] - 1e-6:
             res.warn(f"[recommendation] {ring:.4f} mm part ring, JLCPCB recommends {cfg['slot_ring_target_mm']} mm", where)
 
-    def judge(what, rows, limit):
+    def judge(what, rows, limit, tell=res.error, kind="requirement"):
         """rows: (mm, where), nearest first"""
         least[what] = rows[:1]
         for mm, where in rows:
             if mm < limit - 1e-6:
-                res.error(f"[requirement] {mm:.4f} mm {what}, JLCPCB asks {limit} mm", where)
+                tell(f"[{kind}] {mm:.4f} mm {what}, JLCPCB asks {limit} mm", where)
 
     judge("between the holes", [(mm, f"{name(holes[i])}, {name(holes[j])}") for mm, i, j in near_pairs([(hole(p), p.drill / 2) for p in holes])], cfg["hole_hole_mm"])
     # KiCad's hole_to_hole leaves out every slot (drc_test_provider_hole_to_hole.cpp of 10.0: "Slots are generally milled _after_ drilling, so we ignore them").
@@ -129,6 +130,20 @@ def parts(board, cfg, fills, margins, res):
     rows = [(hole(p).distance(Point(v.x, v.y)) - (p.drill + v.drill) / 2, f"{name(p)}, via at ({v.x:.3f}, {v.y:.3f})")
             for p in holes for v in (board.vias[i] for i in tree.query(hole(p), predicate="dwithin", distance=p.drill / 2 + wide + REACH))]
     judge("between the hole of a part and the bore of a via", sorted(rows), cfg["via_part_hole_mm"])
+    for layer in board.copper:
+        tracks = [(line(t), t.w / 2, t.net) for t in board.tracks if t.layer == layer]
+        tree, wide = STRtree([t[0] for t in tracks]), max((t[1] for t in tracks), default=0.)
+        rows = {}
+        for p in board.pads:
+            if p.kind == "np_thru_hole" or not p.on(layer) or p.ref in BALLS or p.ref in cfg["bgas"]:
+                continue
+            shape, r = land(p)
+            for i in tree.query(shape, predicate="dwithin", distance=r + wide + REACH):
+                wire, half, net = tracks[i]
+                if net != p.net or not net:
+                    mm, where = shape.distance(wire) - r - half, f"{name(p)}, {net}"
+                    rows[where] = min(mm, rows.get(where, mm))
+        judge(f"between a land and a track on {layer}", sorted((mm, where) for where, mm in rows.items()), cfg["pad_track_mm"])
     for face in FACES:
         smd = [p for p in board.pads if p.kind == "smd" and p.on(face)]
         judge(f"between the lands on {face}", [(mm, f"{name(smd[i])}, {name(smd[j])}") for mm, i, j in near_pairs([land(p) for p in smd]) if smd[i].net != smd[j].net], cfg["land_land_mm"])
@@ -141,6 +156,18 @@ def parts(board, cfg, fills, margins, res):
                 rows += sorted((shape.distance(tracks[i][0]) - r - margin - tracks[i][1], f"{name(p)}, {tracks[i][2]}")
                                for i in tree.query(shape, predicate="dwithin", distance=r + margin + wide + REACH) if tracks[i][2] != p.net)[:1]
         judge(f"from the mask opening to a track on {face}", sorted(rows), cfg["mask_track_mm"])
+        # JLCPCB's page says "neighboring traces". Fills and via lands are our reading, so they are a warning.
+        other = [(shape, 0., net) for on, net, shape, *_ in fills if on == face] + [(Point(v.x, v.y), v.size / 2, v.net) for v in board.vias]
+        tree, wide = STRtree([c[0] for c in other]), max((c[1] for c in other), default=0.)
+        rows = {}
+        for p, margin in zip(board.pads, margins, strict=True):
+            if p.on(face) and p.kind != "np_thru_hole":
+                shape, r = land(p)
+                for i in tree.query(shape, predicate="dwithin", distance=r + margin + wide + REACH):
+                    if other[i][2] != p.net:
+                        mm, where = shape.distance(other[i][0]) - r - margin - other[i][1], f"{name(p)}, {other[i][2]}"
+                        rows[where] = min(mm, rows.get(where, mm))
+        judge(f"from the mask opening to a fill or via land on {face}", sorted((mm, where) for where, mm in rows.items()), cfg["mask_track_mm"], res.warn, "our reading")
 
 
 def check(board, cfg, fills, margins):
