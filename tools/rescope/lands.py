@@ -2,7 +2,7 @@
 
 Cross section through the row of the part: every land of the same layer within REACH, own net at +1, the other line of the pair at -1, all others at 0 (also those without a
 net: more capacitance, not less). GND plane under the nearest dielectric, no mask on the lands. A contact is soldered on the lands of a connector: width TAIL, height HIGH.
-Assumed: the plane is whole under the lands, HIGH, the tails of TYPEC1, TYPEC2 and J1. Left out: pours beside the lands, tolerances of copper, prepreg and etching,
+Assumed: the plane is whole under the lands unless of() gets an opening, HIGH, the tails of TYPEC1, TYPEC2 and J1. Left out: pours beside the lands, tolerances of copper, prepreg and etching,
 and the body of the connector. The lands of U1 belong to its assumed pad and package capacitance."""
 from functools import lru_cache
 from math import pi
@@ -25,29 +25,40 @@ TAIL = {"HDMI1": .15, "TYPEC1": .25, "TYPEC2": .25, "J1": .2}    # mm. HDMI1 by 
 
 
 @lru_cache(None)
-def charge(rows, h, t, dk, resolution=8):
-    """C in F/mm of the first conductor at 1 V, and its L in H/mm. rows: ((x from, x to, volt, width of the contact or 0), ...), x from the middle of the first."""
-    xm, ym = [min(r[0] for r in rows) - 2., max(r[1] for r in rows) + 2.], [0., h, h + t, h + t + 2.]
+def charge(rows, h, t, dk, resolution=8, slot=None):
+    """C in F/mm of the first conductor at 1 V, and its L in H/mm. rows: ((x from, x to, volt, width of the contact or 0), ...), x from the middle of the first.
+    slot: (x from, x to, copper of the plane mm, prepreg or core to the next plane mm, its Dk): the plane is open there and the next one whole."""
+    fine, deep, below = h, 0., dk
     boxes = []
+    if slot:
+        a, b, cu, core, below = slot
+        h += cu + core
+        deep = cu + core
+        boxes = [(-9., a, core, deep, 0.), (b, 9., core, deep, 0.)]
+    xm, ym = [min(r[0] for r in rows) - 2., max(r[1] for r in rows) + 2.], [0., h, h + t, h + t + 2.]
+    if slot:
+        ym += [core, deep]
+        boxes = [q for q in boxes if q[1] > xm[0] and q[0] < xm[1]]
+    xm0, xm1, planes = *xm, len(boxes)
     for a, b, v, tail in rows:
         boxes.append((a, b, h, h + t, v))
         if tail:
             boxes.append(((a + b - tail) / 2, (a + b + tail) / 2, h + t, h + t + HIGH, v))
             ym.append(h + t + HIGH)
     for a, b, *_ in boxes:
-        xm += [a, b]
-    x, y = (qt._axis(m, h / resolution) for m in (xm, ym))
+        xm += [max(a, xm0), min(b, xm1)]
+    x, y = (qt._axis(m, fine / resolution) for m in (xm, ym))
     X, Y = np.meshgrid(x, y)
     bc, own = np.full(X.shape, np.nan), np.zeros(X.shape, bool)
     bc[0, :] = 0
     for k, (a, b, lo, hi, v) in enumerate(boxes):
         on = (X > a - 1e-9) & (X < b + 1e-9) & (Y > lo - 1e-9) & (Y < hi + 1e-9)
         bc[on] = v
-        if k == 0 or k == 1 and rows[0][3]:
+        if k == planes or k == planes + 1 and rows[0][3]:
             own |= on
     dx, dy, ids = np.diff(x)[None, :], np.diff(y)[:, None], np.arange(bc.size).reshape(bc.shape)
     out = []
-    for er in (np.where((y[:-1] + y[1:])[:, None] / 2 < h, dk, 1.) * np.ones((1, len(x) - 1)), np.ones((len(y) - 1, len(x) - 1))):
+    for er in (np.where((y[:-1] + y[1:])[:, None] / 2 < h, np.where((y[:-1] + y[1:])[:, None] / 2 < deep, below, dk), 1.) * np.ones((1, len(x) - 1)), np.ones((len(y) - 1, len(x) - 1))):
         across, up = er * dy / dx / 2, er * dx / dy / 2
         g = np.r_[(np.pad(across, ((1, 0), (0, 0))) + np.pad(across, ((0, 1), (0, 0)))).ravel(), (np.pad(up, ((0, 0), (1, 0))) + np.pad(up, ((0, 0), (0, 1)))).ravel()]
         i, j = np.r_[ids[:, :-1].ravel(), ids[:-1, :].ravel()], np.r_[ids[:, 1:].ravel(), ids[1:, :].ravel()]
@@ -69,8 +80,9 @@ def box(p, wide):
     return lo, hi, near, far, row
 
 
-def of(board, p, mate, wide=()):
-    """(C F/mm, L H/mm, length mm) of land p with the other lands of its part beside it."""
+def of(board, p, mate, wide=(), opening=None):
+    """(C F/mm, L H/mm, length mm) of land p with the other lands of its part beside it. opening: (x0, y0, x1, y1) in the plane under it.
+    Over the opening, less the height of the prepreg at each of its ends, the land sees the next plane; the means of C and L over its length are given."""
     wide = dict(wide)
     lo, hi, near, far, row = box(p, wide)
     mid = (lo + hi) / 2
@@ -87,7 +99,16 @@ def of(board, p, mate, wide=()):
         if c < (near + far) / 2 < d and min(abs(a - mid), abs(b - mid)) < REACH:
             rows.append((round(a - mid, 4), round(b - mid, 4), {p.net: 1., mate: -1.}.get(q.net, 0.), min(tail, b - a)))
     k = 0 if layer == board.stack.copper[0] else -1
-    return *charge(tuple(rows), board.stack.gaps[k][0], board.stack.cu_t[layer], board.stack.gaps[k][1]), far - near
+    h, dk = board.stack.gaps[k][:2]
+    whole = charge(tuple(rows), h, board.stack.cu_t[layer], dk)
+    if opening is None:
+        return *whole, far - near
+    x0, y0, x1, y1 = opening
+    a, b, c, d = (x0, x1, y0, y1) if row else (y0, y1, x0, x1)
+    share = max(0., min(far, d - h) - max(near, c + h)) / (far - near)
+    under, (core, dk2) = board.stack.copper[1 if k == 0 else -2], board.stack.gaps[1 if k == 0 else -2][:2]
+    open_ = charge(tuple(rows), h, board.stack.cu_t[layer], dk, 8, (round(a - mid, 3), round(b - mid, 3), board.stack.cu_t[under], core, dk2))
+    return *(share * q + (1 - share) * p for p, q in zip(whole, open_)), far - near
 
 
 def shunts(board, fields, net, mate, skip, wide=()):

@@ -100,7 +100,7 @@ def mask(wave, p, low, points, over):
     folded = np.abs(wave.fold(p)).sum(axis=0)
     e = 2 * np.abs(wave.fold(p)).max(axis=0) - folded           # worst one at each phase, sign settled by the largest cursor
     top = folded.max()
-    best = -9.
+    best = -np.inf
     for shift in range(wave.per):
         q = np.roll(e, -shift)
         best = max(best, min(float(q[int(a * wave.per): int(b * wave.per) + 1].min()) * low - level for a, b, level in points))
@@ -124,7 +124,7 @@ def hdmi(board, fields, wide=()):
         f = np.array([m * 5e6 for m in HDMI_MODES.values()])
         p, bare = pair(f), pair(f, {})
         s = [np.mean([smatrix(c, 50.)[i] for c in q.chains], axis=0) for q in (p, bare) for i in (0, 1)]
-        wide = pair(np.linspace(5e7, 2.97e9, 150))
+        sweep = pair(np.linspace(5e7, 2.97e9, 150))
         t, z = tdr(pair, 50., lambda f: 1 / 50. + 0j * f, 200.)
         delay = p.delay_ps(50.)
         row = dict(mm=[x.mm for x in p.lines], coupled=p.coupled, delay_ps=delay, skew_ps=abs(delay[0] - delay[1]), tdr=(float(z.min()), float(z[t > 50].max())), modes={})
@@ -137,8 +137,8 @@ def hdmi(board, fields, wide=()):
                 y = 2j * np.pi * wave.f * pf * 1e-12
                 h = q.through(zs, y, 1 / 50.) * (zs + 50.) / 50.
                 eyes[zs, pf] = mask(wave, wave.pulse(h, min(EDGE_HDMI * 1e-12, ui)), 400., [(.25, .75, 200.), (.15, .85, 0.)], 600.)
-            inside = wide.f <= mhz * 5e6
-            back = np.abs(np.mean([smatrix(c, 50.)[0] for c in wide.chains], axis=0))
+            inside = sweep.f <= mhz * 5e6
+            back = np.abs(np.mean([smatrix(c, 50.)[0] for c in sweep.chains], axis=0))
             row["modes"][mode] = dict(return_dB=-20 * np.log10(abs(s[0][k])), worst_return_dB=float(-20 * np.log10(back[inside].max())), loss_dB=-20 * np.log10(abs(s[1][k])),
                                       bare_return_dB=-20 * np.log10(abs(s[2][k])), skew_limit_ps=.15e12 * ui, eyes=eyes)
         out[name] = row

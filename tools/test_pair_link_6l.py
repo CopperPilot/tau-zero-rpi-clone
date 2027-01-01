@@ -87,3 +87,27 @@ def test_neighbour_of_opposite_sign_and_a_contact_add_capacitance():
     own = -.1, .1, 1., 0.
     alone, same, opposite = (lands.charge((own, *r), .1, .035, 4.45)[0] for r in ((), ((.3, .5, 1., 0.),), ((.3, .5, -1., 0.),)))
     assert same < alone < opposite < lands.charge(((-.1, .1, 1., .15), (.3, .5, -1., .15)), .1, .035, 4.45)[0]
+
+
+def test_opening_in_the_plane_goes_from_the_near_to_the_next_plane():
+    row, h, cu, core = ((-.15, .15, 1., 0.),), .0764, .0152, .3
+    near, far = lands.charge(row, h, .035, 3.91)[0], lands.charge(row, h + cu + core, .035, 3.91)[0]
+    c = [lands.charge(row, h, .035, 3.91, 8, (-w, w, cu, core, 3.91))[0] for w in (.01, .15, .25, 1.9)]
+    assert c[0] == pytest.approx(near, rel=.04) and c[3] == pytest.approx(far, rel=.04) and c[0] > c[1] > c[2] > c[3]
+
+
+def test_mask_tells_how_far_a_bad_eye_is_under_it():
+    w = ch.Wave(1e-9, 16, 128)
+    p = w.pulse(np.exp(-2j * np.pi * w.f * 2e-10), 2e-10)
+    assert pl.mask(w, .25 * p, 400., [(.25, .75, 200.)], 600.)[0] == pytest.approx(-100, abs=4)
+
+
+def test_usb_cure_gives_the_figures_of_pair_link_for_the_board_as_it_is(monkeypatch):
+    from pathlib import Path
+    from rescope import usb_cure
+    s = usb_cure.Study(Path(__file__).parents[1] / "hardware/tau-zero-rpi-clone.kicad_pcb")
+    monkeypatch.setattr(pl, "USB_PORTS", {"USB0": (pl.USB_PORTS["USB0"][0], "ED11", {"A": pl.USB_PORTS["USB0"][2]["A"]})})
+    direct = pl.usb(s.board, s.fields)["USB0 A"]
+    ps, _, eye = s.case("USB0", "A")
+    assert ps == pytest.approx(direct["tdr"][10.]["longest_ps"], abs=3)
+    assert eye == pytest.approx(min(v[0] for v in direct["send"].values()), abs=.5)
