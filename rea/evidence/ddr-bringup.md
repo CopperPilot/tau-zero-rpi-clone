@@ -1,6 +1,6 @@
 # DDR3L: memory map, start sequence, first memory test
 
-**DRAFT, NOT SIGNED.** Author: a85. Lines marked **h13** are filled on the final commit. Everything here is read from files or calculated. Nothing has run on hardware.
+**DRAFT, NOT SIGNED.** Author: a85. Lines marked **h15f** are from the release board, MD5 1980e4c3. Everything here is read from files or calculated. Nothing has run on hardware.
 
 Sources: D = Samsung K4B4G1646E Rev 1.1. H = H616 datasheet V1.0. W = Winbond W634GU6MB A01, section 8.2.1, which prints the JESD79-3 start sequence. Firmware = `firmware/` with `CA_DRI` 0x0e0e and `DX_ODT` 0x08080808, built from 76e70cb.
 
@@ -20,7 +20,7 @@ One rank, one x16 part, UD1 K4B4G1646E: 4 Gbit = 512 MiB. Read from the pads of 
 
 - The byte order is crossed on the SoC side: UD1's lower byte is on the SoC's byte 1. This, and the order of the address balls, is that of two other boards (`tools/rescope/ddr3_map.py`). `firmware/check_pins.py` holds our nets to it.
 - PHY address map of the firmware: 0 (H616/H618). Rank and bus width are found by U-Boot at the start.
-- **h13** Map read from the pads of the final board, same as above: ____________
+- **h15f** Map read from the pads of the release board: the 49 lines of the table and A15 are the same as above.
 
 ## Settings of the firmware, settled
 
@@ -51,9 +51,9 @@ What the drive codes mean in Ohm is inferred, not published. Allwinner documents
 
 ## DDR channel on the final copper
 
-- **h13** Least time left at 480 MHz, write / read / commands, both bounds: ____________ (h12: 115 / 91 / 113 ps in the strict bound; TABLES section 9)
-- **h13** Drive at which it fails: ____________ (h12: data from 45 Ohm on, commands at 17 Ohm with 114 ps edges)
-- **h13** Open DDR distance findings and the rows that cover them: ____________
+- **h15f** Least time left at 480 MHz, write / read / commands: **133 / 92 / 603 ps** in the strict bound, 206 / 103 / 604 ps with joined planes (h12: 115 / 91 / 113 in the strict bound; TABLES section 9)
+- **h15f** Drive at which it fails, strict bound, edges of 114 ps: data from 50 Ohm on (45 Ohm has 131 ps left), commands at 17 Ohm and below (20 Ohm has 45 ps left). At 15 Ohm commands have no eye with 114 ps edges; with 200 ps 7 ps are left
+- **h15f** Open DDR distance findings: 50 of 55 vias have no GND via within 0.635 mm (draft row 30, question to the owner); via counts in byte 1 differ by 2 (rows 34 and 35); one joined hole of 1.61 mm in the plane under DDR_A1 (row 37); gaps to foreign tracks (row 27). Which rows are in force stands in docs/WAIVERS.md
 
 The result can be no better than "open, not provable": drive, edge, package and what the SoC itself needs are not published. The support is a reference board that boots Linux at 720 MHz by its author's report and has less time left than ours by the same calculation.
 

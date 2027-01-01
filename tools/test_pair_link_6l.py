@@ -2,7 +2,7 @@
 import numpy as np
 import pytest
 
-from rescope import channel as ch, pair_link as pl
+from rescope import channel as ch, lands, pair_link as pl
 
 
 class Line50:
@@ -37,6 +37,24 @@ def test_tdr_shows_the_impedance_of_the_line_and_then_the_end():
     assert z[np.argmin(abs(t - 1200))] == pytest.approx(120, rel=.01) and z[-1] == pytest.approx(100, rel=.01)
 
 
+def test_record_holds_the_front_of_an_excursion_at_the_connector():
+    """20 pF at the connector of a matched line: the reflection is an edge of 500 ps behind a low pass of tau = 20 pF * 22.5 ohm, so it starts at -250 ps."""
+    t, z = pl.tdr(fake(z=45., farad=20e-12), 45., lambda f: 1 / 45. + 0j * f, 400.)
+    tau, edge = 20e-12 * 22.5 * 1e12, 500.
+    x = t + edge / 2
+    rho = -tau / edge * np.where(x < 0, 0, np.where(x < edge, 1 - np.exp(-np.maximum(x, 0) / tau), np.exp(-np.maximum(x - edge, 0) / tau) * (1 - np.exp(-edge / tau))))
+    low = 90 * (1 + rho) / (1 - rho) < 70
+    assert t[0] == pytest.approx(-500, abs=3) and t[low][0] < -100
+    assert pl.outside(t, z, longest=1e4)["longest_ps"] == pytest.approx(low.sum() * (t[1] - t[0]), abs=8)
+
+
+def test_an_excursion_cut_off_by_the_record_is_an_error():
+    t = np.arange(-500, 8000, 10.)
+    for low in (t < -300, t > 7900):
+        with pytest.raises(ValueError, match="cuts"):
+            pl.outside(t, np.where(low, 60., 90.))
+
+
 def test_windows_of_the_usb_through_impedance():
     t = np.arange(0, 4000, 10.)
     z = np.where((t > 1000) & (t <= 1500), 60., 90.)
@@ -54,3 +72,42 @@ def test_mask_of_a_clean_trapezoid():
     p = w.pulse(np.exp(-2j * np.pi * w.f * 2e-10), 2e-10)
     high, top = pl.mask(w, p, 400., [(.25, .75, 200.)], 600.)
     assert high == pytest.approx(200, abs=4) and top == pytest.approx(600, rel=.02)
+
+
+def test_land_alone_is_a_microstrip():
+    """Hammerstad's formulas for a thin strip, width 2 h, Dk 4.45."""
+    h, dk, u = .1, 4.45, 2.
+    c, l = lands.charge(((-u * h / 2, u * h / 2, 1., 0.),), h, .001, dk, 16)
+    eff = (dk + 1) / 2 + (dk - 1) / 2 / np.sqrt(1 + 12 / u)
+    z = 120 * np.pi / np.sqrt(eff) / (u + 1.393 + .667 * np.log(u + 1.444))
+    assert np.sqrt(l / c) == pytest.approx(z, rel=.05) and (3e8 ** 2 * l * c * 1e6) == pytest.approx(eff, rel=.05)
+
+
+def test_neighbour_of_opposite_sign_and_a_contact_add_capacitance():
+    own = -.1, .1, 1., 0.
+    alone, same, opposite = (lands.charge((own, *r), .1, .035, 4.45)[0] for r in ((), ((.3, .5, 1., 0.),), ((.3, .5, -1., 0.),)))
+    assert same < alone < opposite < lands.charge(((-.1, .1, 1., .15), (.3, .5, -1., .15)), .1, .035, 4.45)[0]
+
+
+def test_opening_in_the_plane_goes_from_the_near_to_the_next_plane():
+    row, h, cu, core = ((-.15, .15, 1., 0.),), .0764, .0152, .3
+    near, far = lands.charge(row, h, .035, 3.91)[0], lands.charge(row, h + cu + core, .035, 3.91)[0]
+    c = [lands.charge(row, h, .035, 3.91, 8, (-w, w, cu, core, 3.91))[0] for w in (.01, .15, .25, 1.9)]
+    assert c[0] == pytest.approx(near, rel=.04) and c[3] == pytest.approx(far, rel=.04) and c[0] > c[1] > c[2] > c[3]
+
+
+def test_mask_tells_how_far_a_bad_eye_is_under_it():
+    w = ch.Wave(1e-9, 16, 128)
+    p = w.pulse(np.exp(-2j * np.pi * w.f * 2e-10), 2e-10)
+    assert pl.mask(w, .25 * p, 400., [(.25, .75, 200.)], 600.)[0] == pytest.approx(-100, abs=4)
+
+
+def test_usb_cure_gives_the_figures_of_pair_link_for_the_board_as_it_is(monkeypatch):
+    from pathlib import Path
+    from rescope import usb_cure
+    s = usb_cure.Study(Path(__file__).parents[1] / "hardware/tau-zero-rpi-clone.kicad_pcb")
+    monkeypatch.setattr(pl, "USB_PORTS", {"USB0": (pl.USB_PORTS["USB0"][0], "ED11", {"A": pl.USB_PORTS["USB0"][2]["A"]})})
+    direct = pl.usb(s.board, s.fields)["USB0 A"]
+    ps, _, eye = s.case("USB0", "A")
+    assert ps == pytest.approx(direct["tdr"][10.]["longest_ps"], abs=3)
+    assert eye == pytest.approx(min(v[0] for v in direct["send"].values()), abs=.5)
