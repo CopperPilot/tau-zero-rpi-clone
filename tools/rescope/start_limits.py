@@ -1,4 +1,4 @@
-"""Largest load at which +5V survives a short on J1, or a device on TYPEC2 with 180 uF behind U4: +5V as one point, and at U8 with the copper of h15f. usage: start_limits.py TOOLS"""
+"""Largest load at which +5V survives a short on J1, or a device on TYPEC2 with 180 uF behind U4: +5V as one point, and at U8 with the copper of h15f. Output: lowest +5V, and +5V1 at the end. usage: start_limits.py TOOLS"""
 import sys; sys.path.insert(0,sys.argv[1]); import startup_sim as s
 sp=s.Spice()
 def low(copper,**kw):

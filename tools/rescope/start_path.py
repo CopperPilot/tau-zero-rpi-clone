@@ -1,4 +1,4 @@
-"""The start sweep of startup_sim.py with other values of the path from the plug. usage: start_path.py TOOLS OUT.json MOHM... [eff=0.70]"""
+"""The start sweep of startup_sim.py with other values of the path from the plug. Input: the folder of startup_sim.py (tools/rescope), ohms in mOhm. Output: lowest +5V, margin to 3.94 V, starts of U8; the corners in OUT.json. About 5 minutes per value. usage: start_path.py TOOLS OUT.json MOHM... [eff=0.70]"""
 import sys,json; sys.path.insert(0,sys.argv[1])
 import startup_sim as s; sp=s.Spice(); res={}
 eff=[float(x[4:]) for x in sys.argv if x.startswith('eff=')] or s.SWEEP['eff']; stops=lambda r:r['dip'] is None or r['dip']<r['corner']['u8'][1]; down=lambda r:not r['eight']>5

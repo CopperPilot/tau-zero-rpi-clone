@@ -1,4 +1,4 @@
-"""The start sweep of startup_sim.py with the copper of +5V between U6 and U8 in it. usage: start_two.py TOOLS OUT.json PATH_MOHM RAIL_MOHM ESR_MOHM [eff=0.70]
+"""The start sweep of startup_sim.py with the copper of +5V between U6 and U8 in it. Input: the folder of startup_sim.py (tools/rescope), ohms in mOhm. Output: the same as start_path.py, at U8. About 5 minutes. usage: start_two.py TOOLS OUT.json PATH_MOHM RAIL_MOHM ESR_MOHM [eff=0.70]
 Node five: U6, U2, half of the ceramics (CP1, CP6, CP9, C59: 76 of 152 uF). Node fb: U8, R52, U3, CP26, the other half (C40, C44, C45, C48). The voltage judged is that at U8."""
 import sys,json; sys.path.insert(0,sys.argv[1]); import startup_sim as s
 path,rail,esr=(float(x)/1e3 for x in sys.argv[3:6])

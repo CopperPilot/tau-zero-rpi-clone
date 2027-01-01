@@ -1,4 +1,4 @@
-"""DC resistance of the copper from the TYPEC1 plug to the loads on +5V and back in GND, 85 C, for startup_sim.py. usage: start_copper.py BOARD TOOLS OUT.json
+"""DC resistance of the copper from the TYPEC1 plug to the loads on +5V and back in GND, 85 C, for startup_sim.py. Output: mOhm per path. usage: start_copper.py BOARD TOOLS OUT.json
 Contacts of the plug are fed with equal currents. The return leaves at the GND pads of the load in equal parts."""
 import sys,json; sys.path.insert(0,sys.argv[2])
 import numpy as np, pdn; from pathlib import Path; from rea_hardware import routing, sexpr as sx

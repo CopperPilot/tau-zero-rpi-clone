@@ -1,4 +1,4 @@
-"""DC resistance on +5V between its parts, 85 C. usage: start_pairs.py BOARD TOOLS"""
+"""DC resistance on +5V between its parts, 85 C. Output: a table in mOhm. usage: start_pairs.py BOARD TOOLS"""
 import sys; sys.path.insert(0,sys.argv[2])
 import numpy as np, pdn; from pathlib import Path; from rea_hardware import routing, sexpr as sx
 f=Path(sys.argv[1]); b,r=routing.load(f,f.with_suffix('.kicad_pro')),sx.load(f); g=pdn.planes(r); m=pdn.values(r); F=pdn.Rail(b,'+5V',r,g)
