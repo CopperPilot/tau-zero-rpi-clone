@@ -135,6 +135,10 @@ def test_the_three_runners_have_it_and_read_its_findings(capsys, monkeypatch):
     script = "rescope/command_space.py"
     assert [script] in check_design.AUDITS and script in release.AUDITS and script in layout_report.TOOLS and "command_space.py" in release.PROVES["R6.03"][1]
     monkeypatch.setattr("sys.argv", ["command_space.py"])
+    with pytest.raises(SystemExit) as stop:      # with the rows in force nothing is left on the board of the repository
+        cs.main()
+    assert not stop.value.code and "ERROR" not in capsys.readouterr().out
+    monkeypatch.setattr(limits, "waived", lambda *_: {})      # without them it is red
     with pytest.raises(SystemExit) as stop:
         cs.main()
     out = capsys.readouterr().out
