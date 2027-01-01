@@ -179,7 +179,7 @@ New on h12b: `check_pinmaps.py` at ED16. **Tool fault, fab/ds-parts cc537da**, i
 | # | Finding | Class |
 |---|---|---|
 | 44 | TF1 (C114218): 5 listed, 0 orderable at 06:29; 0 at LCSC and 0 at JLCPCB in the h12b run, 5 needed | **signature, last step** (08.01). This is supply, not paper: no signature cures it. Fallbacks: fab/tf1-21, fab/tf1-40 |
-| 45 | ANT1 (C17531353) without stock | **cured in h12** by fab/ant1-abracon; C50311081 had 40 orderable |
+| 45 | ANT1 (C17531353) without stock | **cured in h12** by fab/ant1-abracon; C50311081 had 40 orderable. **Again without stock on 1 Jan 2027**, cured by fab/ant1-q: C43716014, 37 orderable |
 | 46 | Pin 1 in JLCPCB's preview, 46 parts | **signature, last step** (02.06) |
 | 47 | `fab/` is not this export | **signature, last step** (08.04) |
 | 48 | review.design, schematic.review | **signature, last step**, see section 4 |

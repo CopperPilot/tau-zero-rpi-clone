@@ -180,7 +180,7 @@ def cpl_errors(rows, parts, places, angles):
         if row["Layer"] != face:
             yield f"{ref}: on {row['Layer']}, board {face}"
         try:
-            want = jlc_angles.cpl_angle(angles.get(ref, angle), face, parts[ref][2] if ref in parts else "")
+            want = jlc_angles.cpl_angle(angles.get(ref, angle), face, parts[ref][2] if ref in parts else "", ref)
         except ValueError as exc:
             yield f"{ref}: {exc}"
             continue
@@ -206,7 +206,7 @@ def jlc_rule(path, bom):
     rows = table(path)
     for row in rows:
         try:
-            row["Rotation"] = f"{jlc_angles.cpl_angle(float(row['Rotation']), row['Layer'], codes.get(row['Designator'])):.1f}"
+            row["Rotation"] = f"{jlc_angles.cpl_angle(float(row['Rotation']), row['Layer'], codes.get(row['Designator']), row['Designator']):.1f}"
         except ValueError as exc:
             path.unlink()
             raise ValueError(f"{row['Designator']}: {exc}") from exc

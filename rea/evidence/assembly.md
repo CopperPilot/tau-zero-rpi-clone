@@ -5,7 +5,7 @@
 ## Rotations
 
 - The rule is `tools/jlc_angles.py`; the evidence per part is in [jlc-orientation.md](../../docs/fab/jlc-orientation.md). It was read from JLCPCB's assembly preview of 29 Dec, one draft board each of layouts M and D, and compared with the pads of JLCPCB's library footprints.
-- ANT1 (C50311081) needs half a turn more. Seen in the preview of layout D on 30 Dec: pin 1 mark on our pad 1 at the feed.
+- ANT1 is C43716014 since 1 Jan 2027. **Its angle is open**: JLCPCB's footprint of this code has not been seen, and `jlc_angles.SEEN_ONLY` refuses it until the preview shows pin 1. The alternative C50311081 needs half a turn more, seen in the preview of layout D on 30 Dec: pin 1 mark on our pad 1 at the feed.
 - **Not proven by a picture:** DP40, HDMI1, ED20 to ED27 and TF1 show no pin 1 mark in the preview. Their angle comes from laying our pads on JLCPCB's library footprint: a calculation. ED20 to ED27 are bidirectional.
 - ED11 and ED12 (C117562) need a quarter turn more. Seen in the preview of h14 on 30 Dec: pin 1 mark on our pad 1.
 - **TF1:** it is ordered as C49260564. Land and outline are from C114218's drawing, sister part, photos agree by eye. The angle was measured on C114218 only, JLCPCB's library has no footprint for C49260564. That it takes the same angle is an inference from Hirose's tape drawing. The h14 preview of 30 Dec shows no body for C49260564: **open, not passed**, until the owner has seen JLCPCB's placement picture, within 72 hours, before the automatic confirmation ([argument](../../docs/fab/jlc-orientation.md#tf1-with-c49260564-inferred-not-shown-by-jlcpcb)).

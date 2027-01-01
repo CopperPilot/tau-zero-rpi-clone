@@ -131,6 +131,7 @@ BODIES = {
     "C2981729": dict(size_mm=[.6, .3], max_size_mm=[.69, .39], spacing_class="0201", source="Murata product page of GRT033C81A105ME13, 30 Dec 2026, 0.6, 0.3 and 0.3 mm high, each +/-0.09"),
     "C2169138": dict(size_mm=[.6, .3], max_size_mm=[.69, .39], spacing_class="0201", source="Taiyo Yuden product page of MSASL063BC6474KFNB33, 30 Dec 2026, 0.6, 0.3 and 0.3 mm high, each +/-0.09"),
     "C161457": dict(size_mm=[.6, .3], max_size_mm=[.63, .33], spacing_class="0201", source="Murata product page of GRM033C80J224ME90, 30 Dec 2026, 0.6, 0.3 and 0.3 mm high, each +/-0.03"),
+    "C43716014": dict(size_mm=[1.0, .5], max_size_mm=[1.1, .6], spacing_class="0402", source="Abracon AANI-CH-0070-Q, revision I.R. 12-18-24, p3, 1.00 x 0.50 +/-0.10 mm, height 0.40 +/-0.05 mm"),
     "C50311081": dict(size_mm=[1.0, .5], max_size_mm=[1.1, .6], spacing_class="0402", source="Abracon AANI-CH-0070, revised 10-23-26, p3, 1.00 x 0.50 +/-0.10 mm, height 0.40 +/-0.05 mm"),
     "C541189": dict(size_mm=[.6, .3], max_size_mm=[.63, .33], spacing_class="0201", source="Yageo NP0 V.21 table 1, 0201: 0.6 x 0.3 +/-0.03 mm, 0.3 mm high"),
     "C1329438": dict(size_mm=[.6, .3], max_size_mm=[.63, .33], spacing_class="0201", source="Murata JELF243C-0021H-01 p5, 0.6 x 0.3 +/-0.03 mm, 0.4 mm high"),

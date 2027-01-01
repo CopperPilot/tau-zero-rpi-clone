@@ -32,6 +32,7 @@ PASS = covered by D or C. "PASS if" = the same, under the condition named. FAIL 
 | O | TG-3541CE, https://download.epsondevice.com/td/pdf/app/TG-3541CE_en.pdf |
 | J | Johanson 2450AT07A0100001T, https://www.johansontechnology.com/docs/4417/Antenna-2450AT07A0100001T.pdf |
 | AB | Abracon AANI-CH-0070, revised 10-23-26, https://www.lcsc.com/datasheet/C50311081.pdf (SHA-256 f393f5e6...c2d404a0) |
+| ABQ | Abracon AANI-CH-0070-Q, revision I.R. 12-18-24, https://www.lcsc.com/datasheet/C43716014.pdf (SHA-256 d1a61249...3d44be8b). The fitted part. Same figures as AB, one page earlier from the land on: land p4, curve p5, matching p9 |
 | S | Samsung MLCC DC-bias data, https://product.samsungsem.com/mlcc/<part number>.do (typical curves) |
 | U | USB 2.0 specification, usb.org |
 | TC | USB Type-C specification R2.5, March 2026, usb.org |
@@ -807,7 +808,7 @@ Every net of over 8 K, of 22: the supply nets, the ground, and the nodes between
 - **What closes it:** `python tools/rescope/necks.py BOARD.kicad_pcb` on the routed release board with its zones filled, in the environment of `tools/check_design.py`, about 10 minutes. It prints this table for every net and the md5 of the board, and exits 1 over 10 K, **as it does on D today**, or when a load is not joined. Its output replaces the table. The heat also goes into the 2-D copper model of 5d.
 
 ## 6. Antenna and AP6212
-Fitted since 30 Dec 2026: ANT1 Abracon AANI-CH-0070-T (C50311081), 1.0 x 0.5 x 0.40 mm (0.45 at most). Before: Johanson 2450AT07A0100001T, for which the board is laid out; no stock. Same land, same pins: 1 and 4 feed, 2 and 3 GND (AB p3).
+Fitted since 1 Jan 2027: ANT1 Abracon **AANI-CH-0070-Q-T (C43716014)**, 1.0 x 0.5 x 0.40 mm (0.45 at most), the automotive grade of AANI-CH-0070-T (C50311081), which had no stock. Body, pins, land, clear ground, gain, efficiency, return loss curve and matching are the same in both sheets (ABQ and AB pp 2 to 5, ABQ p9, AB p10), so every AB figure below holds for it. Different: AEC-Q200 and up to +125 C. C50311081 stays the alternative, with the same land and the same R10 and CW29, if it has stock again on the day of the order. Before 30 Dec: Johanson 2450AT07A0100001T, for which the board is laid out; no stock. Same land, same pins: 1 and 4 feed, 2 and 3 GND (ABQ p3).
 Path: UW1.2 -> RF_LINE -> R10 **5.1 pF** in series -> ANT1.1/.4 with CW29 2.2 nH to GND; ANT1.2/.3 GND. CW28 at the radio side stays empty. **CW29 is a coil and R10 a capacitor**; the references stay, so that no silkscreen changes.
 
 | Layout requirement (testable) | Source | Base layout | Result |
@@ -828,9 +829,9 @@ Path: UW1.2 -> RF_LINE -> R10 **5.1 pF** in series -> ANT1.1/.4 with CW29 2.2 nH
 | NC pins 5,8,29,30,32,35,37,38,47 left open | A | - | Layout check |
 | AP6212 RF trace or keep-out rules | **Not published in A** | - | UNKNOWN; use the rows above. Copper and parts near the module: **Accepted by the owner, not proven (30 Dec, second set, point A, Q6)**, R9.28 |
 
-Stock at JLCPCB on 30 Dec 2026: ANT1 C50311081 43, R10 C541189 (Yageo CC0201CRNPO9BN5R1, +/-0.25 pF) 12359, CW29 C1329438 (Murata LQP03HQ2N2B02D, +/-0.1 nH, Q 20 at least at 500 MHz) 46362.
+Stock at JLCPCB: ANT1 C43716014 38, of which 37 can be ordered (1 Jan 2027, 09:04); C50311081 0. On 30 Dec 2026: R10 C541189 (Yageo CC0201CRNPO9BN5R1, +/-0.25 pF) 12359, CW29 C1329438 (Murata LQP03HQ2N2B02D, +/-0.1 nH, Q 20 at least at 500 MHz) 46362.
 
-**CPL of ANT1: half a turn more than before.** JLCPCB's library footprint of C50311081 has the feed where ours has GND. `jlc_angles.HALF_TURN`; with the old angle the feed would be on GND.
+**CPL of ANT1: open for C43716014.** JLCPCB's library footprint of C50311081 has the feed where ours has GND, so that code needs half a turn (`jlc_angles.HALF_TURN`). Whether C43716014 is drawn the same way has not been seen. Until the preview shows it, `jlc_angles.SEEN_ONLY` refuses every ANT1 code without a seen angle and no CPL is written: half a turn off, the feed would be on GND.
 
 ### 6b. Ground loop of the antenna, 30 Dec 2026
 **Every layout up to h9 leaves the loop of the antenna open.** It has no ground strip along the board edge, a track joins pins 2 and 3, and the feed is a thin track. No check looked for it. All antenna figures from before this section assumed the makers' copper and are void. `tools/rescope/antenna.py` now demands strip, slit and patch.

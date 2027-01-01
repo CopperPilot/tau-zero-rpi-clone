@@ -82,7 +82,7 @@ MAKERS = {
         holes=[(str(2 * i + 1 + k), (i - 9.5) * 2.54, 1.27 - 2.54 * k, 1.0, 1.0) for i in range(20) for k in (0, 1)], body=(50.8, 5.0), limit=.055,
         tol="pin row +/-0.10, housing 5.0 +/-0.1", note="Holes 0.10 larger than asked, for a 0.64 square pin (0.905 over the corners). The maker does not number the pins"),
     "ANT-SMD_4P-L1.0-W0.5_2450AT07A0100001T": dict(
-        kind="maker", src="Abracon AANI-CH-0070 Rev A p4 (land), p3 (numbers, terminals)", pads=[("1", -.3, .175, .3, .25), ("2", .3, .175, .3, .25), ("3", .3, -.175, .3, .25), ("4", -.3, -.175, .3, .25)],
+        kind="maker", src="Abracon AANI-CH-0070-Q, 12-18-24, p4 (land), p3 (numbers, terminals)", pads=[("1", -.3, .175, .3, .25), ("2", .3, .175, .3, .25), ("3", .3, -.175, .3, .25), ("4", -.3, -.175, .3, .25)],
         body=(1, .5), tol="body +/-0.10", note="Feed on 1 and 4, ground on 2 and 3, as p3 says"),
     "TI_YBH0006_C02": dict(
         kind="maker", src="TPS22950 p24 YBH0006-C02, body p23", pads=[(f"{r}{c}", (c - 1.5) * .4, (i - 1) * .4, .2, .2, "o") for i, r in enumerate("ABC") for c in (1, 2)], body=(.706, 1.106), first="A1",

@@ -342,5 +342,12 @@
    "bodies.C17531353.ANT1.minimum_gap_mm",
    "lands.Johanson 2450AT07"
   ]
+ },
+ {
+  "reason": "ANT1 is Abracon AANI-CH-0070-Q-T (C43716014), the automotive grade of AANI-CH-0070-T, since 1 Jan 2027, on the same lands: bodies.C43716014.* holds the same 0.2 mm, lands.Abracon AANI-CH-0070-Q the same four lands.",
+  "names": [
+   "bodies.C50311081.ANT1.minimum_gap_mm",
+   "lands.Abracon AANI-CH-0070"
+  ]
  }
 ]

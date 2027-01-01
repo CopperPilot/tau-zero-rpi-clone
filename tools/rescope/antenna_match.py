@@ -2,7 +2,7 @@
 
     PYTHONPATH=<rea-hardware>/src python tools/rescope/antenna_match.py
 
-Measured by the makers, on their own boards: only the size of the reflection (Abracon AANI-CH-0070 p6 behind its 5.1 pF and 2.2 nH, Johanson
+Measured by the makers, on their own boards: only the size of the reflection (Abracon AANI-CH-0070 p6 behind its 5.1 pF and 2.2 nH; AANI-CH-0070-Q p5, the fitted part, prints the same curve; Johanson
 2450AT07A0100001T Rev 4.1 p4 with 0 ohm). Assumed: everything else. The phase is not published, so many antenna models are fitted to the Abracon
 curve and each is judged. Also assumed: Q of the parts, 1.5 or 3 mm of line on the maker's board, 1.2 and 0.65 mm on ours, and that the ground
 round our antenna works as the maker's does, apart from the shift of its loop (a thin sheet, quasi static, the shift at its largest).

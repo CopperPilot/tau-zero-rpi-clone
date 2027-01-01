@@ -1,5 +1,5 @@
 {
-  "source": "Window and launches: Johanson 2450AT07A0100001T Rev 4.1 p3, the antenna for which this board was laid out, in the ANT1 land pattern frame (front, unrotated, Y down), nominal board window and assigned launch envelopes. 45 degree bend screen and full width projection are engineering choices. Fitted is Abracon AANI-CH-0070 on the same land. Its sheet p5 asks for 4.6 x 3.5 mm: our 5.0 x 3.0 mm is 0.4 mm wider and 0.5 mm less deep. docs/fab/electrical/TABLES.md section 6 has the comparison.",
+  "source": "Window and launches: Johanson 2450AT07A0100001T Rev 4.1 p3, the antenna for which this board was laid out, in the ANT1 land pattern frame (front, unrotated, Y down), nominal board window and assigned launch envelopes. 45 degree bend screen and full width projection are engineering choices. Fitted is Abracon AANI-CH-0070-Q-T on the same land. Its sheet p4 asks for 4.6 x 3.5 mm: our 5.0 x 3.0 mm is 0.4 mm wider and 0.5 mm less deep. docs/fab/electrical/TABLES.md section 6 has the comparison.",
   "sha256": "a674145a8f7ff6bb5fa144655aa2afd716e1a80f1dd172ce9a3c344b40e906ab",
   "antenna": "ANT1",
   "window_mm": [
@@ -91,7 +91,7 @@
     "review_mm": 0.5
   },
   "loop": {
-    "source": "Johanson 2450AT07A0100001T Rev 4.1 p3 (legacy sheet p2) and Abracon AANI-CH-0070 p5. A ground strip runs along the board edge across the whole clear area. A 0.1 mm slit from the edge separates pins 2 and 3: pin 3 joins the ground on the feed side, pin 2 only the long strip, so the antenna is in series in the loop. The feed is a patch under pins 4 and 1, 1.5 x 0.7 mm (Johanson), 0.3 mm from the strip. Strips are 0.7 mm (Johanson) and 0.5 mm wide (Abracon) and end 0.1 mm from the edge or at it; ours are at least 0.4 mm, because our copper ends 0.3 mm from the edge. Two vias and their reach are our choice: both makers draw a via fence.",
+    "source": "Johanson 2450AT07A0100001T Rev 4.1 p3 (legacy sheet p2) and Abracon AANI-CH-0070 p5, AANI-CH-0070-Q p4. A ground strip runs along the board edge across the whole clear area. A 0.1 mm slit from the edge separates pins 2 and 3: pin 3 joins the ground on the feed side, pin 2 only the long strip, so the antenna is in series in the loop. The feed is a patch under pins 4 and 1, 1.5 x 0.7 mm (Johanson), 0.3 mm from the strip. Strips are 0.7 mm (Johanson) and 0.5 mm wide (Abracon) and end 0.1 mm from the edge or at it; ours are at least 0.4 mm, because our copper ends 0.3 mm from the edge. Two vias and their reach are our choice: both makers draw a via fence.",
     "pins": {
       "strip": "2",
       "near": "3"

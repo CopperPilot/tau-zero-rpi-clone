@@ -2756,8 +2756,8 @@
  },
  "land_part.ANT1": {
   "value": [
-   "Abracon AANI-CH-0070",
-   "C50311081"
+   "Abracon AANI-CH-0070-Q",
+   "C43716014"
   ],
   "sense": "equal"
  },
@@ -4221,7 +4221,7 @@
  },
  "body.ANT1": {
   "value": [
-   "C50311081",
+   "C43716014",
    [
     1.0,
     0.5
@@ -9755,5 +9755,13 @@
  "process.mask_track_mm": {
   "value": 0.09,
   "sense": "min"
+ },
+ "bodies.C43716014.ANT1.minimum_gap_mm": {
+  "value": 0.2,
+  "sense": "min"
+ },
+ "lands.Abracon AANI-CH-0070-Q": {
+  "value": "eb1e0a8c6b5ec901",
+  "sense": "equal"
  }
 }

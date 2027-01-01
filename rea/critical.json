@@ -333,7 +333,7 @@
   ],
   "bodies": {
     "ANT1": {
-      "lcsc": "C50311081",
+      "lcsc": "C43716014",
       "minimum_gap_mm": 0.2,
       "size_mm": [
         1.0,
@@ -344,7 +344,7 @@
         0.6
       ],
       "spacing_class": "0402",
-      "source": "Abracon AANI-CH-0070, revised 10-23-26, p3, 1.00 x 0.50 +/-0.10 mm, height 0.40 +/-0.05 mm"
+      "source": "Abracon AANI-CH-0070-Q, revision I.R. 12-18-24, p3, 1.00 x 0.50 +/-0.10 mm, height 0.40 +/-0.05 mm"
     },
     "C11": {
       "lcsc": "C15525",
@@ -5102,10 +5102,10 @@
     }
   },
   "land_patterns": {
-    "Abracon AANI-CH-0070": {
+    "Abracon AANI-CH-0070-Q": {
       "basis": "recommendation",
-      "source": "Abracon AANI-CH-0070, revised 10-23-26, p5: lands 0.25 x 0.30 mm with 0.10 and 0.30 mm gaps, the same as Johanson 2450AT07A0100001T before. The 0.10 mm is drawn, the others are dimensioned. Terminals 1 and 4 feed, 2 and 3 GND (p3). Local frame at zero rotation.",
-      "sha256": "f393f5e6b83b4960cfaa47666fbec23172b18c0b9cef56196b3c6062c2d404a0",
+      "source": "Abracon AANI-CH-0070-Q, revision I.R. 12-18-24, p4: lands 0.25 x 0.30 mm with 0.10 and 0.30 mm gaps, the same as AANI-CH-0070 (revised 10-23-26, p5) before. Terminals 1 and 4 feed, 2 and 3 GND (p3). Local frame at zero rotation.",
+      "sha256": "d1a612499c817e46c56fcc1357b42647f029ce72494b68e7db784d2a3d44be8b",
       "lands": {
         "1": {
           "at": [
@@ -5150,7 +5150,7 @@
       },
       "bottom_refs": "any",
       "parts": {
-        "ANT1": "C50311081"
+        "ANT1": "C43716014"
       }
     },
     "Yageo CC0201 on the RC0201 land": {
@@ -11653,7 +11653,7 @@
     }
   },
   "rf_path": {
-    "source": "Window and launches: Johanson 2450AT07A0100001T Rev 4.1 p3, the antenna for which this board was laid out, in the ANT1 land pattern frame (front, unrotated, Y down), nominal board window and assigned launch envelopes. 45 degree bend screen and full width projection are engineering choices. Fitted is Abracon AANI-CH-0070 on the same land. Its sheet p5 asks for 4.6 x 3.5 mm: our 5.0 x 3.0 mm is 0.4 mm wider and 0.5 mm less deep. docs/fab/electrical/TABLES.md section 6 has the comparison.",
+    "source": "Window and launches: Johanson 2450AT07A0100001T Rev 4.1 p3, the antenna for which this board was laid out, in the ANT1 land pattern frame (front, unrotated, Y down), nominal board window and assigned launch envelopes. 45 degree bend screen and full width projection are engineering choices. Fitted is Abracon AANI-CH-0070-Q-T on the same land. Its sheet p4 asks for 4.6 x 3.5 mm: our 5.0 x 3.0 mm is 0.4 mm wider and 0.5 mm less deep. docs/fab/electrical/TABLES.md section 6 has the comparison.",
     "sha256": "a674145a8f7ff6bb5fa144655aa2afd716e1a80f1dd172ce9a3c344b40e906ab",
     "antenna": "ANT1",
     "window_mm": [

@@ -2,8 +2,8 @@
 
     PYTHONPATH=<rea-hardware>/src python tools/rescope/antenna_link.py board.kicad_pcb
 
-Known: the antenna (Abracon AANI-CH-0070 p2: 2400 to 2500 MHz, 50 ohm, return loss 7.2 dB at least, 2.8 dBi peak, total efficiency -1.6 dB on average) and
-the radio (AMPAK AP6212 power and sensitivity). The 7.2 dB hold behind the maker's matching of p10, 5.1 pF in series and 2.2 nH to GND at the radio side,
+Known: the antenna (Abracon AANI-CH-0070-Q p2, the same figures as AANI-CH-0070 p2: 2400 to 2500 MHz, 50 ohm, return loss 7.2 dB at least, 2.8 dBi peak, total efficiency -1.6 dB on average) and
+the radio (AMPAK AP6212 power and sensitivity). The 7.2 dB hold behind the maker's matching of p9 (AANI-CH-0070: p10), 5.1 pF in series and 2.2 nH to GND at the radio side,
 which are taken off again. We fit the same two values as R10 and CW29, the coil at the antenna. The phase is not published, so every phase at 7.2 dB is taken there, constant over the band, and the maker's two parts,
 without loss, are calculated away to get the bare antenna. That is repeated with its resonance 3.5 % lower and higher, as our board may shift it.
 Not calculated: what our ground cut-out, the parts around and a case do to the antenna. That needs a three dimensional field solution or the

@@ -298,7 +298,7 @@ RW1 (WL_SDIO_CMD), RW2 to RW5 (D0 to D3), 10k each to +3V3, are gone. The five n
 - `firmware/BRINGUP.md` section 7 says HDMI needs a vendor BSP kernel. Armbian and LibreELEC carry it on current kernels.
 
 ## Stock to watch (JLC)
-U10 C2870458: 216, second source above. L2 C24383011: 856. LP1-LP3 C5122469: 1840. ANT1 C50311081: 43 (30 Dec). TMDS ESD C970028: 154, and 5 boards use 40. H616 C5365289: 272. AP6212 C2798300: 698. Apart from C132554, every coded BOM line covers 5 boards.
+U10 C2870458: 216, second source above. L2 C24383011: 856. LP1-LP3 C5122469: 1840. ANT1 C43716014: 38, 37 to be ordered (1 Jan 2027). TMDS ESD C970028: 154, and 5 boards use 40. H616 C5365289: 272. AP6212 C2798300: 698. Apart from C132554, every coded BOM line covers 5 boards.
 
 ## R56 from 100k to 10k, 29 Dec 2026 (branch fab/r56-10k)
 | Part | Change | LCSC |
@@ -407,6 +407,17 @@ R40 and R41 stay at 45.3k and 10k. Only the calculation changes, no part and no 
 - **CW28 stays empty:** a coil there would join the RF pin of the radio to GND for DC, and AMPAK does not say whether that is allowed. R10 blocks DC from CW29 and the antenna.
 - **JLCPCB's BOM check, 30 Dec:** 5 boards of layout D with the three new codes, no shortage.
 - **Better:** the sheet covers 2400 to 2500 MHz, so channel 13 is inside.
+
+## ANT1 to the automotive grade of the same antenna, 1 Jan 2027 (branch fab/ant1-q)
+| Part | Change | LCSC |
+|---|---|---|
+| ANT1 | Abracon AANI-CH-0070-T (C50311081) -> Abracon AANI-CH-0070-Q-T, same land, same pins | C43716014, 37 to be ordered on 1 Jan, 09:04 |
+
+- **Why:** C50311081 had no stock at JLCPCB on 1 Jan 2027, nor had C17531353, the Johanson antenna.
+- **Only value, MPN and order code change.** No land, no copper, no other part: R10 stays 5.1 pF, CW29 2.2 nH, CW28 empty.
+- **The two sheets side by side** (Q: 12-18-24, SHA-256 d1a61249...3d44be8b; plain: 10-23-26, f393f5e6...c2d404a0): body 1.00 x 0.50 x 0.40 mm, pins 1 and 4 feed, 2 and 3 GND (p3), land and 4.6 x 3.5 mm clear ground (Q p4, plain p5), 2400 to 2500 MHz, 2.8 dBi, 66/70/72 % (p2), return loss curve with 7.5 and 7.2 dB at the ends (Q p5, plain p6), matching 5.1 pF and 2.2 nH (Q p9, plain p10). Different: AEC-Q200, +125 instead of +85 C. So the calculated return loss does not change, and R9.10 stays open until it is measured.
+- **CPL: the angle is open.** C50311081 needs half a turn because JLCPCB draws it the other way round. Nobody has seen how it draws C43716014. `jlc_angles.SEEN_ONLY` refuses any ANT1 code without a seen angle; before, a new code got its angle without the half turn and without a word.
+- **Alternative:** C50311081 if it has stock again on the day of the order. Same land and values, its angle is known.
 
 ## Larger capacitors at VCC_IO, +1V8 and AVCC, 30 Dec 2026 (branch fab/cap-values)
 | Part | Change | LCSC | In the layout |
