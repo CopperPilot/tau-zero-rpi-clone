@@ -35,6 +35,8 @@ layout. **The names TP1 to TP16 are not printed on the board:** positions, pictu
 
 **Connect the cable at TYPEC1 first, then switch the supply on**, or use a USB-C charger with a C-to-C cable. A cable from a live USB-A charger rings when it is plugged in, and the input may fall too fast. Only step 11.30 does it on purpose.
 
+**Never connect a charger, a cable that already has power, or a PC to TYPEC2.** Power goes only into TYPEC1, the outer socket next to J1. TYPEC2, the one towards HDMI, is a host port and gives 5 V itself. A live USB-A to C cable rings there to an estimated 9.8 to 12.1 V, and U4 takes 6 V at most (`docs/fab/electrical/TABLES.md`, section 3). U4 can break, and TYPEC2 then has no power for devices. No step does it on purpose, and ED30 does not prevent it. If it happened: take the power off, then check U4 by the VBUS reading of USB1 (0 V with nothing attached, 5 V with a device) before you go on. Put a label on both sockets on the bench.
+
 Do not use a surge generator or a supply that can overshoot: the clamp ED2 at TYPEC1 is rated for ESD and for a surge of 1 A (8/20 us), no more.
 
 **The board is 1.0 mm thick and bends easily.** Bending can crack the joints under U1 and UD1, and a cracked joint looks like a firmware or DRAM fault.
