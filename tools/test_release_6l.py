@@ -424,9 +424,8 @@ def test_what_the_owner_accepted_is_named_apart():
     known, rest = r.owner_accepted(LEFT)
     assert [(point, where, text.split(" (")[0]) for point, where, text in known] == [
         ("A, Q1", "ramp-io", LEFT[0][1]), ("A, Q7", "reset-dram", LEFT[1][1]), ("A, Q2", "WL_LPO", LEFT[3][1]), ("B, Q8", "DP40/UW1", LEFT[4][1]),
-        ("D, Q12", "rea/margins.json", "no evidence for ddr3l-read-setup, ddr3l-ca-hold"), ("1 Jan, F", "rea/margins.json", "no evidence for usb0-eye"),
-        ("1 Jan, A, Q1", "rea/margins.json", "no evidence for pdn-impedance")]
-    assert rest == [LEFT[2], ("rea/margins.json", "no evidence for hdmi-eye"), LEFT[6], LEFT[7]]        # 52 vias are more than the 50 of 1 Jan
+        ("D, Q12", "rea/margins.json", "no evidence for ddr3l-read-setup, ddr3l-ca-hold"), ("1 Jan, F", "rea/margins.json", "no evidence for usb0-eye")]
+    assert rest == [LEFT[2], ("rea/margins.json", "no evidence for hdmi-eye, pdn-impedance"), LEFT[6], LEFT[7]]        # 52 vias are more than the 50 of 1 Jan
 
 
 @pytest.mark.parametrize("text, point", [

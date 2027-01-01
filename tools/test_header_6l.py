@@ -7,7 +7,7 @@ from shapely import LineString, line_merge, unary_union
 
 BOARD = Path(__file__).resolve().parents[1] / "hardware/tau-zero-rpi-clone.kicad_pcb"
 PINS = {"I2C2_SDA_PI10": ("U1.L5", "DP40.27"), "I2C2_SCL_PI9": ("U1.D5", "DP40.28")}
-# The two nets lie on In3 too, the GND plane under In2. **Not accepted: a question to the owner, with SD D0 and D1 (letter 3).** The test of their layers below stays red.
+# The two nets lie on In3 too, the GND plane under In2. **Accepted by the owner, not proven (1 Jan, point A, Q4), and no pass:** the test of their layers below stays red.
 # This record only keeps it from getting worse: a new net, or a longer slot, fails apart from that.
 # Longest piece in mm of each In2 net without In3 GND at one of the two, read on h15f, md5 1980e4c3. In1 GND, 0.3 mm away, lies over all of it
 # except 0.30 mm of GPIO_PI4. Most of the long ones are cut by GPIO_PI1 or I2C0_SDA_PI6 as well. No DDR, HDMI, USB or radio line is among them.
@@ -46,7 +46,7 @@ def test_id_bus_geometry_and_refilled_connections():
         assert {f"{p.ref}.{p.num}" for p in board.pads if p.net == net} == set(pins)
         wires = [t for t in board.tracks if t.net == net]
         assert wires and all(t.w >= .13 for t in wires), f"{net}: narrower than 0.13 mm"
-        assert all(t.layer in {"F.Cu", layer("In2.Cu"), "B.Cu"} for t in wires), f"{net} lies on In3: question to the owner"
+        assert all(t.layer in {"F.Cu", layer("In2.Cu"), "B.Cu"} for t in wires), f"{net} lies on In3: accepted by the owner, not proven, stays red"
         assert sum(t.length for t in wires) <= 15
         vias = [v for v in board.vias if v.net == net]
         assert len(vias) <= 2

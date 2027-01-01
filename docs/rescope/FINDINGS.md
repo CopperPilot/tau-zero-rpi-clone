@@ -19,20 +19,20 @@ v420, fab/trial-h14, board md5 43e7134c, 30 Dec: **FAIL, 17 of 109 rows.** Tests
 | CD11, supply via | 0.97 mm | 0.7 mm | D, h15. No row |
 | CP7 to its ball | 3.4 mm | 3 mm | D, h15 |
 | CP15 (1 uF, +1V35) to its ball | 9.1 mm | 3 mm | cured by its new place on the back, (143.81, 105.22), 0.36 mm from U1.L12. **Do not remove it again:** return path of the memory lines, see `ddr_gate.sh`. At the old place the smallest margin of the commands was 603 ps with it and 142 ps without, on the trial of `h15e`; at the new place, on `h15f` (md5 1980e4c3), it is 603 ps. It was out from 30 to 31 Dec, on a look at the supply only. Rule: no capacitor and no GND via leaves the board without a run of that gate |
-| C54 to its ball | 4.1 mm | 3 mm | row 50 in force (4.08 mm), on two working boards (47 uF at 29.0 and 22.1 mm). No exchange with CP5 (0.79 mm short beside R33, 0.34 below it). 5b stays open |
+| C54 to its ball | 4.1 mm | 3 mm | row 50 in force (4.08 mm), on two working boards (47 uF at 29.0 and 22.1 mm). No exchange with CP5 (0.79 mm short beside R33, 0.34 below it). The load step of VDD_SYS: 1 Jan, point A, Q1 |
 | GND via at the VREF land of CD14.1 | 0.239 mm, `h15f` | 0.2 mm | named in `rea/vref-lands-6l.json`; the reference board has 0.235 at its C2.1. Passes only with row 47 in force |
 | VREF lands TP9.1, RD2.2, RD3.1, nine places | see `vref_space.py` | 4 widths | D, h15 |
 | +5V via lands (131.77, 100.13) and (131.77, 100.50), same net, 2 tests | 0.070 mm | 0.10 mm | open since h12b, D |
 | HTXC_N and HTXC_P without GND beside them, `test_reference.py` | off the vias 0.101 mm on each line, in pieces of 0.05 mm; in all 1.73 and 1.58 mm, mostly at their vias | 0 and 0.60 mm, our own test. The gate allows 0.5 mm in one piece and passes | row 52 in force: 1.414 and 1.437 mm on `h15f` (md5 1980e4c3), 0 off the vias. One working board, H616Mini |
-| I2C2_SDA_PI10 and I2C2_SCL_PI9 on In3, `test_header_6l.py` | 13.63 and 8.11 mm on In3, `h15f` | F.Cu, In2, B.Cu | **question to the owner with SD D0 and D1 (letter 3), not accepted, stays red.** On In3 they cut the GND under In2 lines: SD CLK, D0 and D1 0.335 mm, CMD 0.414, header lines PI3 9.24 and PWM4 3.76. 0.30 mm of PI4, a slow header line, has no GND on In3 or In1. A new or longer slot fails in a test of its own |
+| I2C2_SDA_PI10 and I2C2_SCL_PI9 on In3, `test_header_6l.py` | 13.63 and 8.11 mm on In3, `h15f` | F.Cu, In2, B.Cu | **accepted by the owner with SD D0 and D1, not proven (1 Jan, point A, Q4), stays red.** On In3 they cut the GND under In2 lines: SD CLK, D0 and D1 0.335 mm, CMD 0.414, header lines PI3 9.24 and PWM4 3.76. 0.30 mm of PI4, a slow header line, has no GND on In3 or In1. A new or longer slot fails in a test of its own |
 | CS8 (DXLDO_OUT) to its ball, `test_rf_6l.py` | 2.60 mm of track, one via | 0.51 mm, our own. The H616 guide names none | row 51 in force. The reference has 3.83 mm and one via. Six newer public boards have it nearer (0.38 to 1.15 mm straight, ours 1.88) |
 | SD clock, layer changes | 3 | 2, our own | row 39 in force |
 | USB3 over a slot | 0.337 mm | 0.1 mm | row 49 in force (0.35) |
-| DDR signal vias far from a GND via | 50, farthest 2.272 mm (h14: 52) | 0.635 mm | the rest is a question to the owner, row 30 not accepted |
+| DDR signal vias far from a GND via | 50, farthest 2.272 mm (h14: 52) | 0.635 mm | accepted by the owner, not proven (1 Jan, point B, Q2), if the final board is not worse. Stays red, row 30 changes no limit |
 | Other DDR geometry, CS13, CS19 | WAIVERS.md, drafts 28 to 37, 40, 41 | | rows 28, 29, 31 to 37, 40, 41 in force with the figures of `h15f` (md5 1980e4c3) |
-| ANT1 to the edge | body 0.30, land 0.40 mm | 0.5 mm | owner question 16 |
-| 26 parts under 2.5 mm to the edge | `edge_rails.py` | JLCPCB's assembly terms | owner question 16 |
-| Supply impedance, `pdn-impedance` | | | owner question 5b |
+| ANT1 to the edge | body 0.30, land 0.40 mm | 0.5 mm | accepted by the owner, not proven (1 Jan, point D, Q7), if JLCPCB confirms in writing. Stays red |
+| 26 parts under 2.5 mm to the edge | `edge_rails.py` | JLCPCB's assembly terms | accepted by the owner, not proven (1 Jan, point D, Q7), if JLCPCB confirms in writing. Stays red |
+| Supply impedance, `pdn-impedance` | | | VDD_CPU, VDD_SYS, +1V35, +1V8: accepted by the owner, not proven (1 Jan, point A, Q1). VCC_IO was in no question. Stays red |
 | TF1 C114218 without stock | 0 | 5 | cured in fab/release: C49260564 |
 
 **Cured since h13:** WL_SDIO_CLK over GND, HTX2_P, CS11, the antenna path beside LX3, the slit at ANT1, CP26. Row B23 is not needed.
@@ -247,7 +247,7 @@ Classes of the 24 steps, from the author of the tables. The bounds came into fab
 | Rise of +3V3 at the radio: accepted by the owner, not proven (30 Dec, second set, point A, Q1), R9.21. The gate stays red | ramp-vbat, ramp-io |
 | Permanent known limits, in README: accepted by the owner, not proven (30 Dec, second set, point C, Q9a and Q9b). The gate stays red | oscillator, radio-restart |
 
-Accepted by the owner, not proven (30 Dec, second set): jitter of the 32 kHz clock (Q2), the eyes of usb0 to usb3 (Q3), the six ddr3l margins (Q12). Still open: pdn-impedance (question 5b). Nobody has written `rea/margins.json`, so the gate stays red for all of them.
+Accepted by the owner, not proven (30 Dec, second set): jitter of the 32 kHz clock (Q2), the eyes of usb0 to usb3 (Q3), the six ddr3l margins (Q12). Since 1 Jan usb0 and usb1 stand under point F with a condition before the order. Still open: pdn-impedance, because of VCC_IO. Nobody has written `rea/margins.json`, so the gate stays red for all of them.
 
 - **24 sequence steps.** The gate accepts only bounds from a data sheet or a calculation in `rea/critical.json`. Where no sheet gives one (start order of the AXP313A, reset delay, radio enable, DDR3 start by firmware), only the first board can: BRINGUP.md 11.2, 11.10, 11.18.
 - **Jitter of the 32 kHz clock.** No bounded period jitter is recorded for Y3.

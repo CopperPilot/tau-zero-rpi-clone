@@ -9,7 +9,7 @@
    greater than 2.5mm." https://jlcpcb.com/help/article/terms-and-conditions-of-jlcpcb-assembly-service
    They name no exception. Rails probably answer it ("Edge rails are added to increase the distance between components and the board edge",
    https://jlcpcb.com/help/article/how-to-add-edge-rails-fiducials-for-pcb-assembly-order), but that is an inference: JLCPCB has not confirmed it.
-   So this stays an error until the owner has decided (owner question 16). Point 1 says nothing about it.
+   So this stays an error on purpose: accepted by the owner, not proven (1 Jan, point D, Q7), and only if JLCPCB confirms it in writing before the order (R9.01). Point 1 says nothing about it.
 3. Tabs, advice and no term of the order: "maintain a 1.5mm keep-out distance between the tab edge and the nearest component or solder pad", https://jlcpcb.com/blog/pcb-mouse-bites
 
 --write puts the parts under 2.5 mm and the places for tabs into docs/fab/edge-rails.md.
@@ -81,7 +81,7 @@ def problems(outline, parts, readme, remark=mechanical_check.ORDER_REMARK):
                 bad.append(f"{p.ref}: {what} {mm:.3f} mm from the board edge, {OWN:g} wanted at a routed edge")
     if refs := [p.ref for p in near(outline, parts)]:
         bad.append(f"OPEN, {TERMS} mm, JLCPCB's assembly terms, Notes on DFM no. 3: not met by {len(refs)} parts ({', '.join(refs)}). "
-                   "Rails probably answer it; JLCPCB has not confirmed it (owner question 16)")
+                   "Rails probably answer it; JLCPCB has not confirmed it in writing, which the owner asks for before the order (1 Jan, point D, R9.01)")
     return bad
 
 
@@ -147,7 +147,7 @@ def parts(pcb):
 def page(outline, found, without, md5, antenna=None):
     rows = near(outline, found)
     lines = ["# Board edge and tabs", "", f"Written by `tools/rescope/edge_rails.py --write`, do not edit. Board md5 {md5}.", "",
-             f"**Open: {TERMS} mm, JLCPCB's assembly terms, Notes on DFM no. 3: not met by {len(rows)} parts. Rails probably answer it; JLCPCB has not confirmed it (owner question 16).** "
+             f"**Open: {TERMS} mm, JLCPCB's assembly terms, Notes on DFM no. 3: not met by {len(rows)} parts. Rails probably answer it; JLCPCB has not confirmed it in writing, which the owner asks for before the order (1 Jan, point D, R9.01).** "
              "Its words and addresses are in the head of the script.", "",
              "## Places for the tabs", "",
              "**For whoever checks the production file.** JLCPCB chooses where the tabs go. A tab of 3 mm in these places keeps 1.5 mm to every body and land, as its article on mouse bites advises, and to the clear area of the antenna, which is our choice. "

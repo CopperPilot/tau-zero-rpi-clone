@@ -254,8 +254,8 @@ last column says.
   lowest step without it. If trials 1 and 2 fail and trial 3 passes, this is the first suspect. 504 MHz costs about 50 ps of each bit, 25 ps on either side.
 - **Memory test that decides** (section 0.3 first, it runs under all loads): `mtest` of step 1, then `memtester 400M 20` under all loads with **0 errors**, twice: once **cold** (board off for 1 h at room temperature, started within 1 min) and once **warm** (after
   30 min under all loads; write down `/sys/class/thermal/thermal_zone*/temp` and the case of UD1, which must stay under 95 C). Room at 20 to 30 C. On at least two boards. Our choice, no document gives a length.
-- **Pass, checklist R9.33 and R9.34:** **0 errors** in all four runs, two boards, each cold and warm. This one test stands for two points that the owner accepted without proof (30 Dec, second set): the memory timing (point D, Q12) and the ball lands of UD1 of 0.350 mm (point A, Q14). It cannot tell the two apart.
-- **Stop:** one error in any run, or a board that does not train. No order of more boards. Try the table above for the cause; a pass with another setting or a lower clock is a finding for the owner, not a pass of this test.
+- **Pass, checklist R9.33 and R9.34:** **0 errors** in all four runs, two boards, each cold and warm. This one test stands for two points that the owner accepted without proof (30 Dec, second set): the memory timing (point D, Q12) and the ball lands of UD1 of 0.350 mm (point A, Q14). It cannot tell the two apart. Since 1 Jan it stands for two more, accepted by the owner, not proven (1 Jan, points A, Q9 and B, Q2): a memory output of 50 or 55 Ohm, and the GND vias beside the memory lines.
+- **Stop:** one error in any run, or a board that does not train. No order of more boards. **Way out:** Try the table above for the cause; a pass with another setting or a lower clock is a finding for the owner, not a pass of this test.
 - **Only after that pass may the clock go up**: 600 MHz (`DRAM=648-cl9` with `CONFIG_DRAM_CLK=600`), the same test, then 648 MHz, the same test. One failed bit ends it (any value over 0): back to the last clock that passed. A pass at room temperature says nothing
   about 40 C air: the released setting stays 480 MHz until the owner decides.
 - Each start prints `DRAM: 512 MiB`; `tests/check_built_limits.py` shows clock, CL and CWL of an image. `md.l 0x47fb0dc 2` and `md.l 0x4800014 1` in U-Boot show them on the board: 19400004 00080000 and 00000008.
@@ -415,7 +415,7 @@ There is no lower GPU clock to fall back on: mainline v7.4 has no GPU operating 
 
 ## 11. First-board measurements (checklist R9)
 
-Owner decisions 4 of 28 Dec, 6 of 29 Dec and those of 30 Dec: these values can only be found on a real board. "Accepted by the owner, not proven" at a step means that the owner took the risk of ordering without a proof. The step still decides. Each step has a limit. **Write down the reading, the board number, the room temperature and the instrument** (log sheet in 0.2).
+Owner decisions 4 of 28 Dec, 6 of 29 Dec, those of 30 Dec and those of 1 Jan: these values can only be found on a real board. "Accepted by the owner, not proven" at a step means that the owner took the risk of ordering without a proof. The step still decides. **No more boards are ordered until the steps of the points accepted on 1 Jan have passed: section 5, 11.12, 11.16, 11.22, 11.23, 11.32 and 11.33.** A bad result there can cost the whole first batch. Each step has a limit. **Write down the reading, the board number, the room temperature and the instrument** (log sheet in 0.2).
 Order: step 11.2 is done at the very first power-up, together with section 1. The rest follows sections 1 to 8. A reading outside "Pass" is a finding for the owner, also when the board seems to work. At "Stop" remove the power.
 Source letters (H, X, D, C, K ...) and page numbers are those of `docs/fab/electrical/TABLES.md`. **Before the first step with "all loads": section 0.3.** "All loads" is step 2 of section 9: memtester, four CPU loads, Wi-Fi `iperf3`, SD read, USB copy.
 
@@ -538,13 +538,13 @@ TABLES section 8 row 16. TABLES section 8 row 20. Waiver 17 is checked here too 
 
 ### 11.12 Start and load step of VDD_SYS with C54
 
-TABLES section 2d. X-Powers gives no largest capacitance and no soft-start time. C54 is 47 uF.
+Accepted by the owner, not proven (1 Jan, point A, Q1): the load step of VDD_SYS. TABLES section 2d. X-Powers gives no largest capacitance and no soft-start time. C54 is 47 uF.
 - **Instrument:** oscilloscope at 20 MHz bandwidth, 10x probe, ground spring, at C54. Channel 2 on +5V (TP2).
 - **Method:** start: 20 plug-ins, single shot, 100 ms. Load step: under Linux, GPU off, start and stop `memtester 200M` and four busy loops together (section 1) 100 times, 1 s on and 1 s off, DC coupled, lowest and highest value held. Ripple: AC coupled, all loads.
 - **Pass, start:** 20 of 20 starts rise once, without a step back, highest value under **0.99 V**.
 - **Finding, not a failure:** a clean rise that takes more than 2 ms from 10 to 90 %. Write the time down and compare it with the start order of 11.2.
 - **Pass, load:** always **0.81 to 0.99 V**, ripple at most **90 mV** peak to peak.
-- **Stop:** the rail falls and starts again, or leaves 0.81 to 0.99 V. Fit the 22 uF part (C59461) at C54 and repeat. The GPU stays off with it.
+- **Stop:** the rail falls and starts again, or leaves 0.81 to 0.99 V. Fit the 22 uF part (C59461) at C54 and repeat. The GPU stays off with it. Still outside: a lower memory clock, as in section 5. That is no pass, the owner decides. No order of more boards before.
 - **Source:** H p35 for the voltage, G p9 for the ripple. The 20 starts are our own choice, and so are the 100 load steps and the 2 ms: that is the shortest start step of the PMIC (X p18), so a faster rail is up before the next one starts. X p26 names only the lowest capacitance, 10 uF.
 
 ### 11.13 Restart after a short loss of power
@@ -585,7 +585,7 @@ For the drafts B1a, B1b and V1 to V4 in `docs/fab/COMMON_ROWS.md`, if they are a
 
 ### 11.16 SDIO levels at the radio without external pull-ups
 
-TABLES section 6a. RW1 to RW5 are gone, the pull-ups inside U1 hold CMD (PG1) and D0 to D3 (PG2 to PG5). Lines at UW1: 16 CMD, 18 D0, 19 D1, 14 D2, 15 D3, 17 CLK.
+Accepted by the owner, not proven (1 Jan, point A, Q5): D2 has no GND beside it on 6.37 mm, calculated peak 0.30 V, up to 0.61 V with a stronger output. **His order if it is over: larger series resistors first, Wi-Fi off only if that does not help.** TABLES section 6a. RW1 to RW5 are gone, the pull-ups inside U1 hold CMD (PG1) and D0 to D3 (PG2 to PG5). Lines at UW1: 16 CMD, 18 D0, 19 D1, 14 D2, 15 D3, 17 CLK.
 - **Instrument:** oscilloscope with at least 500 MHz and an active probe of at most 1 pF, ground spring, on the lands of UW1. Multimeter, 10.0 kOhm 1 % resistor. For part 3 a distribution with `iperf3` and a second computer on the same network.
 - **Method:** four parts.
   1. Pull-ups, at the U-Boot prompt, radio off: `md.l 0x300b0f4 1`. Then `mw.l 0x300b0d8 0` makes PG0 to PG7 inputs. On each of the five lines hold the 10.0k from the line to GND and read V; the pull-up is 10.0 kOhm x (+3V3 / V - 1). Then for each line n = 1 to 5: `gpio clear PGn`, then `mw.l 0x300b0d8 0`, and catch the rise. Do not use `gpio input`: it switches the pull-up off. Reset the board afterwards.
@@ -598,7 +598,7 @@ TABLES section 6a. RW1 to RW5 are gone, the pull-ups inside U1 hold CMD (PG1) an
 - **Pass 2:** D2 at least **2.31 V** when WL_REG_ON rises, and never low until the first command.
 - **Pass 3:** high at least **2.31 V**, low at most **0.66 V**, clock edges at most **3 ns**, data stable **6 ns** before and **2 ns** after the rising clock edge. `dmesg` has **0 errors** on mmc1: no `data error, sending stop command`, no `sdio error`, no `CMD53 ... failed`, no timeout.
 - **Pass 4:** UW1.17 at most **0.50 V** above +3V3 and at least **-0.50 V**; clock high (over 0.7 of +3V3) and low (under 0.2) at least **7 ns** each. Each data line and CMD at UW1 at most **0.50 V** above +3V3 and at least **-0.50 V**.
-- **Stop, part 4:** CLK, CMD or a data line at UW1 over 0.50 V or under -0.50 V. That is outside the absolute maximum rating of the radio: switch Wi-Fi off. A lower `max-frequency` does not lower an overshoot. No order of more boards before the owner has decided.
+- **Stop, part 4:** CLK, CMD or a data line at UW1 over 0.50 V or under -0.50 V. That is outside the absolute maximum rating of the radio: end the transfer and take the board off the power. **First the larger resistor below, Wi-Fi stays off only if that does not help.** A lower `max-frequency` does not lower an overshoot. No order of more boards before the owner has decided.
   - **The clock is over.** By calculation it has no overshoot at all. First remedy: R33 from 33 to 47 Ohm, C273279 (Yageo RC0201FR-0747RL), same 0201 land, then parts 3 and 4 again. Clock low stays at 9.46 ns by calculation. Second remedy: `drive-strength` of the clock pin alone (`mmc1-clk-pin`, PG0) from 40 to 30, calculated clock low 8.88 ns. Not at 50 MHz: there the same level gives 6.62 ns, under the 7. Still over: Wi-Fi stays off, a finding for the owner.
   - **CMD or a data line is over.** By calculation at most 0.15 V on CMD, D0, D1 and D3 with the 100 Ohm in each line (RW11 D0, RW12 D1, RW13 D2, RW14 D3, RW15 CMD), if the driver of U1 has 35 Ohm. **D2 is higher and not proven:** on `h15f`, md5 1980e4c3, up to 0.13 V, with crosstalk up to 0.30 V; with a driver of 25 Ohm up to 0.44 and 0.61 V. First check that the resistor is fitted and has its value, board off. **Remedy: a larger resistor in all five lines**, same 0201 land. The value is calculated first: the set-up has about 1.0 ns to spare (D2, at least 7.0 of 6 ns). Then parts 3 and 4 again. The firmware has no remedy, these pins already have the lowest level. Still over: Wi-Fi stays off, a finding for the owner.
 - **Finding, not a bad part:** a pull-up that reads 18 to 20 kOhm. 10 uA of leakage, which H p36 allows, makes a good 18 kOhm read 19.6 kOhm. Write it down.
@@ -662,21 +662,21 @@ Accepted by the owner, not proven (30 Dec, second set, point A, Q2). The sheet o
 
 ### 11.22 USB at high speed
 
-Accepted by the owner, not proven (30 Dec, second set, point A, Q3). The impedance with assumed chip values is part of it. TABLES section 9 calculates 136 to 138 mV at the SoC in the worst case, the USB standard recommends 150 mV. Under 150 mV a receiver may take the signal for silence: the squelch lies between 100 and 150 mV (USB 2.0 table 7-7). The eye at a ball of U1 cannot be measured. So the test is the error count.
+Accepted by the owner, not proven (30 Dec, second set, point A, Q3), for USB2 and USB3, the impedance with assumed chip values included. USB0 and USB1: accepted by the owner, not proven (1 Jan, point F), on the condition of R9.23 before the order: calculated at most 800 ps outside 70 to 110 Ohm, with 10 pF in the SoC and 0.5 pF at an open contact. TABLES section 9 calculates 136 to 138 mV at the SoC in the worst case, the USB standard recommends 150 mV. Under 150 mV a receiver may take the signal for silence: the squelch lies between 100 and 150 mV (USB 2.0 table 7-7). The eye at a ball of U1 cannot be measured. So the test is the error count.
 - **Instrument:** a USB 3 stick or SSD that runs at 480 Mbit/s, a 2 m cable and a 0.5 m cable, a breakout for J1, a PC. A file of 10 GB with random content and its SHA-256.
 - **Method:** Linux, all loads. USB1 (TYPEC2) in both plug directions, USB3 (J1 pins 3, 4), USB2 (J1 pins 5, 6): write the file, drop the cache, read it back, compare. USB0 (TYPEC1): the SD card through `ums 0 mmc 0`, the same from the PC. Each with both cables. `lsusb -t` must show 480M, then `dmesg`.
 - **Pass:** 480M on all four ports, equal SHA-256, and **0 errors**: no `reset high-speed`, no `device descriptor read`, no `error -71` and no fall to 12M.
 - **Finding, not a failure:** errors with the 2 m cable alone. Then README names the longest cable that works.
-- **Stop:** errors with the 0.5 m cable. The port is not promised at 480 Mbit/s, no order of more boards, the owner decides.
+- **Stop:** errors with the 0.5 m cable. The port is not promised at 480 Mbit/s, no order of more boards, the owner decides. **Way out for the first boards:** only devices that run at 12 Mbit/s on that port, such as a keyboard; README then says which port.
 - **Source:** USB 2.0 section 7.1.2.2 (template 6, 150 mV, a recommendation). File size, cables and count are our choice; 10 GB show an error rate down to about 1 in 10^11 bits.
 
 ### 11.23 Ripple of the SoC supplies
 
-TABLES section 9: the capacitors do not cover the whole maximum of VDD_CPU as one step, and that of VCC_IO and +1V8 only with an assumed speed of the regulators. AVCC has its own step, 11.31.
+Accepted by the owner, not proven (1 Jan, point A, Q1): VDD_CPU, VDD_SYS, +1V35 and +1V8. VCC_IO was not in the question. TABLES section 9: the capacitors do not cover the whole maximum of VDD_CPU as one step, and that of VCC_IO and +1V8 only with an assumed speed of the regulators. AVCC has its own step, 11.31.
 - **Instrument:** oscilloscope at 20 MHz bandwidth, 10x probe with ground spring or a power-rail probe, at the capacitor of each rail next to U1. DC coupled for the lowest value, AC coupled for the ripple.
 - **Method:** all loads for 10 minutes, then the load step of 11.12 (100 times), highest and lowest value held. Rails: VDD_CPU (C53), VCC_IO, +1V8, +1V35 (CS21), +3V3 at UW1 with radio and SD card starting. VDD_SYS is 11.12.
 - **Pass:** peak to peak at most **90 mV** on VDD_CPU, **30 mV** on +1V8, **125 mV** on VCC_IO, +1V35 and +3V3, and every rail inside its row of section 1 all the time. VDD_CPU 0.81 to 1.10 V, +1V35 1.283 to 1.45 V.
-- **Stop:** over a limit. Lower the CPU clock in the device tree and repeat. A lower clock is no pass, the owner decides.
+- **Stop:** over a limit. **Way out:** lower the CPU clock in the device tree and repeat; for +1V35 the memory clock, as in section 5. A lower clock is no pass, the owner decides. No order of more boards before.
 - **Source:** G p9 (ripple), H p35 and D p10 (ranges). 10 minutes and 100 steps are our choice.
 
 ### 11.24 DDR3L start
@@ -719,7 +719,7 @@ Accepted by the owner, not proven (30 Dec, second set, point A, Q7). TABLES sect
 
 ### 11.27 Wi-Fi near the board's own copper
 
-Accepted by the owner, not proven (30 Dec, second set, point A, Q6). That does not cover the part at 720p60 below: the Wi-Fi loss there is still a question to the owner. AMPAK publishes no keep-out for the AP6212 that we found. Copper or parts too near would show as a weak radio.
+Accepted by the owner, not proven (30 Dec, second set, point A, Q6). The loss at 720p60 below: accepted by the owner as a stated limit, not proven (1 Jan, point E, Q8). AMPAK publishes no keep-out for the AP6212 that we found. Copper or parts too near would show as a weak radio.
 - **Instrument:** an access point for 2.4 GHz, 20 MHz wide, a free channel, `iperf3` on a computer wired to it. A tape measure.
 - **Method:** after 11.9. Board 3 m from the access point with a free view, nothing within 30 cm of the board. `iperf3` for 5 minutes each way, in four positions, a quarter turn apart. First with HDMI off, then with 1920x1080@60 on. Note `iw dev wlan0 link` each time: signal and `freq`.
 - **Once more at 720p60, on a channel that the HDMI clock hits:** access point on **channel 9** (2452 MHz; hit are 7 to 10), in the best of the four positions, 5 minutes each way with HDMI off, with 1920x1080@60 and with 1280x720@60. Then the same position on channel 1, with HDMI off and with 1280x720@60. For 720p60 change `video=HDMI-A-1:1920x1080@60` to `video=HDMI-A-1:1280x720@60` in `boot.cmd` and make `boot.scr` new, as in 11.29. Check the mode on the display.
@@ -774,7 +774,7 @@ Accepted by the owner, not proven (30 Dec, second set, point A, Q5). TABLES sect
 
 ### 11.32 SD card, a large file
 
-Drafts B36 to B39 in `docs/fab/COMMON_ROWS.md`: the GND plane beside D0 and D1 of the card has more gaps than on the reference board. Only the radio bus of another working board has such gaps, no SD card that we know of. Not proven on ours, not in force, a question to the owner. A board is not good before this step has passed.
+Accepted by the owner, not proven (1 Jan, point A, Q3 and Q4): the hold time, which nobody publishes, and the GND plane. Drafts B36 to B39 in `docs/fab/COMMON_ROWS.md`: the GND plane beside D0 and D1 of the card has more gaps than on the reference board. Only the radio bus of another working board has such gaps, no SD card that we know of. Not proven on ours, the drafts are not in force. A board is not good before this step has passed.
 - **Instrument:** a microSD card with at least 6 GB free, a distribution on it (`sha256sum`). No probe on the lines.
 - **Method:** at the shipped 40 MHz: `cat /sys/kernel/debug/mmc0/ios` must show `actual clock:` at most 40000000 Hz, 4 bits and high speed. Then as root:
   1. `dmesg -C`, then `dd if=/dev/urandom of=/root/big bs=1M count=4096 conv=fsync`. It is larger than the memory, so it cannot be read back from there alone.
@@ -787,7 +787,7 @@ Drafts B36 to B39 in `docs/fab/COMMON_ROWS.md`: the GND plane beside D0 and D1 o
 
 ### 11.33 Wi-Fi transfer over 10 minutes
 
-Drafts B40 and B41 in `docs/fab/COMMON_ROWS.md`: D2 of the radio's bus runs over supply planes instead of GND. The evidence for that is weak, one sentence of the author of another board. Not proven on ours, not in force, a question to the owner. A board is not good before this step has passed.
+Accepted by the owner, not proven (1 Jan, point A, Q3 and Q5): the hold time, which nobody publishes, and the GND plane. Drafts B40 and B41 in `docs/fab/COMMON_ROWS.md`: D2 of the radio's bus runs over supply planes instead of GND. The evidence for that is weak, one sentence of the author of another board. Not proven on ours, the drafts are not in force. A board is not good before this step has passed.
 - **Instrument:** as in 11.27: access point, a computer wired to it, `iperf3`. No probe on the lines.
 - **Method:** in the best position of 11.27, HDMI off. `cat /sys/kernel/debug/mmc1/ios` must show **4 bits**, high speed and `actual clock:` at most 40000000 Hz: with 1 bit D2 carries no data and the test says nothing. Then `dmesg -C`, `iperf3 -c <computer> -t 600`, `iperf3 -c <computer> -t 600 -R`, `dmesg`, and `ip -s link show wlan0`. Last a file of 1 GB copied to the board and back, `sha256sum` at both ends.
 - **Pass:** at least **20 Mbit/s** each way over the 10 minutes, no second at 0. `dmesg` has **0 errors** on mmc1 and from `brcmfmac`: no `data error, sending stop command`, no `sdio error`, no `CMD53 ... failed`, no timeout. The sums are the same.

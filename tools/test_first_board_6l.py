@@ -145,7 +145,10 @@ def test_the_rows_that_the_owner_accepted_say_so_and_stand_in_the_readme():
     assert {n for n, line in rows.items() if "Accepted by the owner, 29 Dec" in line} == set(ACCEPTED)
     assert all(text in rows[n] for n, text in ACCEPTED.items())
     known = README[README.index("### Known limits of USB"):README.index("### Heat")]
-    assert len(re.findall(r"^- \*\*.*You may notice", known, re.M)) == 3
+    assert len(re.findall(r"^- \*\*.*You may notice", known, re.M)) == 5          # three of 29 Dec, two of 1 Jan, point G
+    for start, figure in (("- **A cable that already has power must not go into TYPEC2**", "about 10 to 12 V"), ("- **A static discharge into the supply contact of TYPEC2", "17 to 23 V")):
+        line, = [x for x in known.splitlines() if x.startswith(start)]
+        assert figure in line and "U4 takes 6 V" in line and "Accepted by the owner, not proven." in line and "PASS" not in line
     for text in ("up to 30 µs", "plug the device into the adapter first", "picture drops out", "5.6 W", "2.9 W", "drop out or do not start", "Linux gives no reason"):
         assert text in known, text
 
@@ -158,7 +161,7 @@ def test_nothing_waits_for_the_owner_and_the_step_for_c54_is_linked():
 
 def test_what_the_owner_did_not_name_stays_open():
     """The owner's answers close only the points named (docs/BRIEF.md, end)."""
-    for item, words in {"R4.04": "second reading", "R4.05": "final copper", "R4.10": "question 5b"}.items():
+    for item, words in {"R4.04": "second reading", "R4.05": "final copper", "R4.10": "the dip of row 6 (31.2 us, accepted were 30)"}.items():
         line = re.search(rf"^- \[ \] {re.escape(item)} .*\n  - Proof: .*$", CHECKLIST, re.M)[0]
         assert words in line and re.search(r"\*\*(waiting for the layout|missing[^*]*)\*\*", line), item
 
@@ -333,24 +336,73 @@ def test_a_point_of_the_second_set_has_a_row_a_step_and_a_limit(question, where)
 def test_the_second_set_closes_only_its_points():
     text, rows = second_set()
     assert set(rows) == {*SECOND, "Q9a", "Q9b"}
-    for name in ("question 5b", "13 (SD card", "15 (TF1", "16 (parts", "draft row 30", "Wi-Fi loss while HDMI runs at 720p60", "SD D0, SD D1 and SDIO D2 (drafts B36 to B41)"):
-        assert name in text[text.index("**Not in this set and still open:**"):], name
-    undecided = CHECKLIST[CHECKLIST.index("**Not decided by the owner.**"):CHECKLIST.index("## Red, accepted by the owner")]
-    assert re.findall(r"^- \[ \] (R9\.\d+)", undecided, re.M) == ["R9.24", "R9.30", "R9.35", "R9.36"] and "accepted by the owner" not in undecided
+    for name in ("question 5b", "13 (SD card", "15 (TF1", "16 (parts", "(row 30)", "Wi-Fi loss while HDMI runs at 720p60", "SD D0, SD D1 and SDIO D2 (B36 to B41)"):
+        assert name in text[text.index("**Not in this set, answered on 1 Jan 2027:**"):], name
+    # Not in any question to the owner, so still open
+    still = TABLES[TABLES.index("**Still open before the order**"):TABLES.index("### ", TABLES.index("**Still open before the order**"))]
+    for name in ("31.2 us, accepted were 30 us", "owner_bounds.py", "the condition for USB0 and USB1"):
+        assert name in still, name
     lines = TABLES[TABLES.index("## 9. Signal"):].splitlines()
-    for start in ("| **SD card, peak voltage", "| **Radio bus, peak voltage", "| **The same with a display at 720p60**"):
-        row, = [x for x in lines if x.startswith(start)]
-        assert "**OPEN" in row and "accepted by the owner" not in row.lower(), start
     supply, = [x for x in lines if x.startswith("| **Supply at the SoC and memory**")]
-    assert "**OPEN**: VDD_CPU, VDD_SYS, +1V35 (question 5b)" in supply and "**AVCC only:** accepted by the owner, not proven" in supply
+    assert "**OPEN**: VCC_IO, R9.24" in supply and "**AVCC only:** accepted by the owner, not proven" in supply
+    card, = [x for x in lines if x.startswith("| **SD card, peak voltage")]
+    assert "**OPEN" in card and "not counted as accepted here" in card
+
+
+# docs/BRIEF.md, "Owner decisions, 1 Jan": point, place in the checklist, step, and the words of its bound
+JAN = {"A, Q1": ("R9.24", "11.23", "none named"), "A, Q3": ("R9.35", "11.32", "none named"), "A, Q4": ("R9.35", "11.32", "ten slots per line, longest 0.43 mm, all gaps 4.94 and 5.17 mm"), "A, Q5": ("R9.36", "11.16", "6.37 mm in all, longest 1.87 mm, peak 0.30 V and up to 0.61 V"),
+       "A, Q9": ("R9.33", "section 5", "that of Q2"), "B, Q2": ("R9.33", "section 5", "50 of 55 vias over 0.635 mm, the farthest 2.27 mm; time left at least 133 ps (write), 92 ps (read), 603 ps (commands)"),
+       "E, Q8": ("R9.28", "11.27", "a stated limit"), "F": ("R9.23", "11.22", "at most 800 ps outside 70 to 110 Ohm with 10 pF in the SoC, 0.5 pF at an open contact and the worst of three pulse shapes, and the signal margin positive")}
+
+
+def set_of_january():
+    text = TABLES[TABLES.index("### Set of 1 Jan 2027"):TABLES.index("Facts behind the three accepted rows of 29 Dec")]
+    return text, {line.split("|")[1].strip(): line for line in text.splitlines() if re.match(r"\| [A-G](, Q\d)? \|", line)}
+
+
+def test_the_set_of_january_is_whole_and_never_a_pass():
+    text, rows = set_of_january()
+    assert set(rows) == {*JAN, "C, Q6", "D, Q7", "G"} and "PASS" not in text
+    assert "**None of these points is a pass.**" in text and "**No more boards are ordered until the tests of A and F have passed.**" in text and "A bad result could cost the whole first batch" in text
+    assert "JLCPCB confirms it in writing" in rows["D, Q7"] and "Do not confirm automatically" in rows["C, Q6"] and "17 to 23 V" in rows["G"]
+
+
+@pytest.mark.parametrize("point", JAN)
+def test_a_point_of_january_has_a_bound_a_step_a_stop_and_a_way_out(point):
+    number, step, bound = JAN[point]
+    row = set_of_january()[1][point]
+    assert number in row and bound in row and f"firmware/BRINGUP.md#" in row and (step in row or step == "section 5" and "[BRINGUP.md section 5](" in row)
+    item = re.search(rf"^- \[ \] {re.escape(number)} \(H\) .*\n  - Proof: .*$", CHECKLIST, re.M)[0]
+    if point != "E, Q8":
+        assert "accepted by the owner, not proven (1 Jan, point" in item and not re.search(r"\bpass(ed|es)?\b", item, re.I)
+    text = BRINGUP[BRINGUP.index("## 5. DRAM test"):BRINGUP.index("## 6. Wi-Fi")] if step == "section 5" else step_text(step)
+    assert "not proven (1 Jan, point" in text and "**Stop" in text and re.search(r"no order of more boards", text, re.I)
+    intro = BRINGUP[BRINGUP.index("## 11. First-board"):BRINGUP.index("### 11.1 ")]
+    if point != "E, Q8":
+        assert "No more boards are ordered until the steps of the points accepted on 1 Jan have passed" in intro and step in intro
+
+
+def test_the_radio_gets_larger_resistors_before_it_is_switched_off():
+    text = step_text("11.16")
+    assert "larger series resistors first, Wi-Fi off only if that does not help" in text and "**First the larger resistor below, Wi-Fi stays off only if that does not help.**" in text
+    assert "switch Wi-Fi off. A lower" not in text
+
+
+def test_the_order_steps_carry_the_decisions_of_january():
+    order = README[README.index("### For the order"):README.index("## Power")]
+    assert [x for x in re.findall(r"^(\d)\. ", order, re.M)] == list("123456")
+    for text in ("**Confirm Parts Placement: Yes**", '**Choose "Do not confirm automatically" too**', "its contacts towards the middle of the board, its opening at the board edge.", "text A", "text B", "confirmed in writing",
+                 "Rails on delivery: JLCPCB removes them", "carries a risk of board damage, especially for mouse-bite panels", "limited to a refund of the PCBA cost"):
+        assert text in order, text
+    assert "**Use 1080p60, or a Wi-Fi channel outside 7 to 10.**" in README
 
 
 @pytest.mark.parametrize("number, step, bus", [("R9.35", "11.32", "mmc0"), ("R9.36", "11.33", "mmc1")])
 def test_a_line_beside_a_broken_plane_has_a_transfer_test_with_a_way_out(number, step, bus):
     text, item = step_text(step), re.search(rf"^- \[ \] {re.escape(number)} \(H\) .*\n  - Proof: .*$", CHECKLIST, re.M)[0]
-    assert f"BRINGUP.md {step}](../../firmware/BRINGUP.md#{anchor(step)})" in item and "accepted by the owner" not in item
-    assert "is not decided:**" in item and "question to the owner" in item and "a question to the owner" in text
-    assert "A board is not good before this step has passed." in text and "Not proven on ours, not in force" in text and "**0 errors**" in text and "sha256sum" in text
+    assert f"BRINGUP.md {step}](../../firmware/BRINGUP.md#{anchor(step)})" in item and "accepted by the owner, not proven (1 Jan, point A, Q3 and Q" in item
+    assert "question to the owner" not in item + text and "Accepted by the owner, not proven (1 Jan, point A, Q3 and Q" in text
+    assert "A board is not good before this step has passed." in text and "Not proven on ours, the drafts are not in force" in text and "**0 errors**" in text and "sha256sum" in text
     assert f"/sys/kernel/debug/{bus}/err_stats` stays at 0" in text      # sunxi-mmc never counts there
     assert "25 MHz" in text and f"`max-frequency` in `&{bus}` of `firmware/u-boot/dts/sun50i-h616-tau-zero.dts`" in text and "firmware/boot/boot.cmd" in text
     assert re.search(rf"&{bus} \{{[^}}]*max-frequency = <40000000>;", (ROOT / "firmware/u-boot/dts/sun50i-h616-tau-zero.dts").read_text())
@@ -379,7 +431,8 @@ def test_the_settings_for_the_memory_margins_are_the_shipped_ones():
 
 def test_the_permanent_limits_stand_in_the_readme():
     text = README[README.index("### Known limits at the start and when the radio restarts"):README.index("### Known limits of USB")]
-    assert len(re.findall(r"^- \*\*.*You may notice", text, re.M)) == 2 and "24 MHz" in text and "at least 10 ms" in text
+    assert len(re.findall(r"^- \*\*.*You may notice", text, re.M)) == 3 and "24 MHz" in text and "at least 10 ms" in text
+    assert "- **Wi-Fi and Bluetooth are started in the right order only by our own image" in text        # the third, since the radio's start order is in our image alone
 
 
 def test_the_order_waits_for_jlcpcb_and_the_text_can_be_sent():

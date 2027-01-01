@@ -141,7 +141,7 @@ def test_the_waivers_of_this_board():
         f"protection.{ref}.max_track_mm": 1.4 for ref in ("U4", "U5", "U9")} | {
         f"local_routes.{k}.max_mm": v for k, v in {"U8.4-R50.2": 1.65, "U4.C2-R45.1": 1.4, "U5.C2-RH12.1": 1.4, "U9.C2-R54.1": 1.4, "U4.C1-CU4.2": 1.55,
                                                    "U9.C1-C50.2": 1.55, "U5.C1-RH12.2": 1.95, "U8.10-C45.1": 2.0, "U8.6-C46.1": 2.0}.items()} | {
-        # in force since 1 Jan 2027 with the figures of h15f. Row 30, ddr.return_via_mm, is not: a question to the owner
+        # in force since 1 Jan 2027 with the figures of h15f. Row 30, ddr.return_via_mm, is not: the owner accepted the risk on 1 Jan, and the limit stays
         "h616.single_gap_widths": 1.025, "h616.command_gap_widths": 1.016, "h616.pair_gap_widths": 2.0, "route_quality.DDR_CA.detour": 3.74,
         "groups.DDR_BYTE0.tolerance_mm": 3.0, "groups.DDR_BYTE1.tolerance_mm": 3.0, "ddr.data_via_diff": 2.0, "ddr.ca_via_diff": 2.0,
         "route_quality.DDR_CA.main_layer": 65.9, "critical.ddr_plane_hole_mm": 2.28, "sd_card.clock_layer_changes": 3.0,

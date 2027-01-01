@@ -2,7 +2,7 @@
 
 Written by `tools/rescope/edge_rails.py --write`, do not edit. Board md5 1980e4c392baadc932a66b8b8d022273.
 
-**Open: 2.5 mm, JLCPCB's assembly terms, Notes on DFM no. 3: not met by 26 parts. Rails probably answer it; JLCPCB has not confirmed it (owner question 16).** Its words and addresses are in the head of the script.
+**Open: 2.5 mm, JLCPCB's assembly terms, Notes on DFM no. 3: not met by 26 parts. Rails probably answer it; JLCPCB has not confirmed it in writing, which the owner asks for before the order (1 Jan, point D, R9.01).** Its words and addresses are in the head of the script.
 
 ## Places for the tabs
 

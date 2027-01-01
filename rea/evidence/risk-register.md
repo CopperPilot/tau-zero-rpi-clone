@@ -78,7 +78,9 @@ Row 7 was withdrawn. "None" means that WAIVERS.md expects none.
 
 **Accepted by the owner as permanent known limits, point C, in README:** the steps oscillator and radio-restart.
 
-**Questions to the owner, open:** supply steps of VDD_CPU, VDD_SYS and +1V35 (5b), data lines of SD card and radio (13), TF1 in the assembly preview (15), parts near the board edge (16), GND vias at the DDR layer changes (draft row 30), Wi-Fi with a display at 720p60.
+**Accepted by the owner, not proven, 1 Jan 2027** (points A to G, table "Set of 1 Jan 2027" in TABLES.md section 8): supply steps of four rails, hold time of SD card and radio, GND beside SD D0, D1 and SDIO D2, GND vias beside the memory lines, memory output of 50 and 55 Ohm, TF1, parts near the board edge, 720p60, TYPEC2's supply pin. A bad result could cost the whole first batch. `tools/rescope/owner_bounds.py` holds the final board to the figures of the letter.
+
+**Question to the owner, open:** the dip of +5V1 in row 6 of TABLES.md section 8, calculated 31.2 us, accepted were 30 us.
 
 **Accepted by the coordinator on 30 and 31 Dec, in force since 1 Jan 2027 in [WAIVERS.md](../../docs/WAIVERS.md) with the figures of `h15f` (md5 1980e4c3):** the DDR rows B1, B2, B4 to B8, B19 and B20 (27 to 29, 31 to 37), SD clock (B22, 39), CS19 and CS13 (B28, B29: 40, 41), space round DDR_VREF (42 to 47), USB3 ground (B15, 49), C54 (B32, 50), CS8 (B33, 51), HDMI clock at its vias (B34, 52). B21 is withdrawn, B23 fell away: the SDIO clock of `h15f` passes its check. Each row names its support in WAIVERS.md: working boards, a guide or standard, or a calculation. None is proven on ours.
 

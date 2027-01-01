@@ -68,7 +68,7 @@ MOVED = [("29 Dec, no. 6", "R9.03", "11.2", ("io-pll",)),
           ("ddr3-ramp", "ddr3-reset-low", "ddr3-cke-low", "ddr3-cke-active", "ddr3-clock", "ddr3-txpr"))]
 EVIDENCE = re.compile(r"Missing or stale channel evidence for (.+)")
 MARGINS = [("D, Q12", r"ddr3l-(read|write|ca)-(setup|hold)", "only while the calculated margins of TABLES.md are positive on this board"), ("1 Jan, F", r"usb[01]-eye", "only with the condition of R9.23"),
-           ("A, Q3", r"usb[23]-eye", "first board, R9"), ("1 Jan, A, Q1", r"pdn-impedance", "first board, R9.24")]
+           ("A, Q3", r"usb[23]-eye", "first board, R9")]  # pdn-impedance is not here: it stands for VCC_IO too, which was in no question to the owner
 FAR_VIAS = 50                                                      # 1 Jan, B, Q2: as many memory vias as in the letter, their distance in owner_bounds.py
 SILENT = {"check_pinmaps.py"}                                      # prints only what is wrong
 JUDGED = {"board.critical", "board.prototype"}                     # through check_design.py, which knows the cleared findings

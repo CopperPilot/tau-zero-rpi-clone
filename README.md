@@ -59,7 +59,7 @@ JLCPCB adds rails for the assembly, by V-cut for a board of regular shape ([sour
 
    > DP40 (40-pin header): fit after reflow, by hand. Seat it flat and hold it towards the nearest board edge, away from module UW1. TF1 (microSD): pin 1 at the silkscreen dot, card opening towards the board edge.
 
-   Both are requests. **Do not order before JLCPCB has confirmed that it holds the header away from the module while soldering.** It has not been asked yet; the text to send is in the [checklist](docs/rescope/CHECKLIST.md), R9.01. The drawn gap between the two bodies is 0.14 mm; the remark names no figure on purpose.
+   Both are requests. **Do not order before JLCPCB has confirmed in writing** that it holds the header away from the module while soldering (text B), and that it builds the board with 26 parts nearer than 2.5 mm to the edge (text A). The owner sends both texts of [this letter](docs/fab/OWNER-LETTER-3.md). If a figure in them changes on the final board, or JLCPCB says no to one, the owner decides again. Checklist R9.01. The drawn gap between the two bodies is 0.14 mm; the remark names no figure on purpose.
 
 2. Keep **Delivery Format** on "Single PCB". "Panel by JLCPCB" offers V-cut as its only panel type.
 3. Set these four by hand. The page does not start with them for six layers:
@@ -72,15 +72,15 @@ JLCPCB adds rails for the assembly, by V-cut for a board of regular shape ([sour
    - a rail that is not open in front of the USB-C sockets, HDMI or J1, which all stand over the edge
    - a tab at the antenna (top edge, between the second USB-C socket and HDMI), at a connector, or on a part or its land
    - openings in the solder mask at U1 or UD1 that are larger than the lands. JLCPCB asks for 0.09 mm from an opening to the next track, and the nearest copper is at 0.10 mm. It publishes no promise to leave 1:1 openings alone
-5. Choose **Confirm Parts Placement: Yes**. After the order, JLCPCB's engineers check the placement and send a message when their picture is ready, under Order History, DFM Analysis. **Look at it yourself and answer within 72 hours. Without an answer JLCPCB confirms the order automatically and builds it.** The 72 hours were read in the help text on the quote page on 30 Dec; no picture was saved. Its help text names a choice "Do not confirm automatically"; we did not see it on the quote page. If it appears, take it. **Do not confirm if you see:**
+5. Choose **Confirm Parts Placement: Yes**. After the order, JLCPCB's engineers check the placement and send a message when their picture is ready, under Order History, DFM Analysis. **Look at it yourself and answer within 72 hours. Without an answer JLCPCB confirms the order automatically and builds it.** The 72 hours were read in the help text on the quote page on 30 Dec; no picture was saved. **Choose "Do not confirm automatically" too** (owner's decision of 1 Jan). Its help text names that choice; we did not see it on the quote page. If it is not there, the 72 hours count. **What you must see at TF1, the microSD socket C49260564: its contacts towards the middle of the board, its opening at the board edge.** The owner looks at this picture himself. **Do not confirm if you see:**
    - TF1, the microSD socket, in any other position than this: contacts towards the inside of the board, pin 1 at the silkscreen dot, card opening towards the nearest short board edge. The preview before the order shows no body for its part number C49260564, so this picture is the first proof of its angle ([why](docs/fab/jlc-orientation.md#tf1-with-c49260564-inferred-not-shown-by-jlcpcb))
    - the stripe of CP26 not over pad 1 (+5V)
 
    **Ask JLCPCB before you release if** a tab comes nearer than 1.5 mm to a part or land. That distance is advice from its [blog](https://jlcpcb.com/blog/pcb-mouse-bites), no term of the order, and our board leaves room for it in very few places: [edge-rails.md](docs/fab/edge-rails.md).
 
    If JLCPCB refuses a part near the edge, do not release: the board has to be looked at again.
-5. **Rails on delivery: decide before you order.** JLCPCB delivers assembled boards with the rails still attached. It removes them only if you ask for it with the order, for a fee ([edge rails](https://jlcpcb.com/help/article/how-to-add-edge-rails-fiducials-for-pcb-assembly-order)). Otherwise you break the tabs off yourself, and that bends the board beside the parts near the edge. Neither way is safe by itself, and the choice is yours:
-   - The field is "Depanel boards & edge rail before delivery", No or Yes; it starts at No. Its help text, read on 1 Jan 2027, names "a $1.4 service fee plus $0.3 per panel", so $2.90 if the 5 boards are 5 panels, and one more day. The shipping cost "may be higher than shipping unseparated panels".
+6. **Rails on delivery: JLCPCB removes them** (owner's decision of 1 Jan). Set "Depanel boards & edge rail before delivery" to **Yes**. What that means:
+   - The field starts at No, and then the boards come with the rails on. Its help text, read on 1 Jan 2027, names "a $1.4 service fee plus $0.3 per panel", so $2.90 if the 5 boards are 5 panels, and one more day. The shipping cost "may be higher than shipping unseparated panels".
    - With Yes, JLCPCB does it by hand: "edge or burr grinding is not provided. Manual depanelling carries a risk of board damage, especially for mouse-bite panels."
    - With Yes on a mouse-bite board you also accept: "If we find during production that separation is not technically feasible, only the depanelling service fee will be refunded, and no further claims will be accepted." And: "If separation causes boards to be scrapped, our liability is limited to a refund of the PCBA cost". We ask for mouse-bite tabs in the PCB remark, so expect this to apply. The form does not say it.
 
@@ -88,7 +88,7 @@ JLCPCB adds rails for the assembly, by V-cut for a board of regular shape ([sour
 
 **Two open points at the edge:**
 - a minimum from a whole plated slot to the edge. JLCPCB publishes none that we found. The front slots of the USB-C sockets are at 0.51 mm.
-- 2.5 mm between the body of a part and the edge, [assembly terms](https://jlcpcb.com/help/article/terms-and-conditions-of-jlcpcb-assembly-service) no. 3: **not met** by the parts in [edge-rails.md](docs/fab/edge-rails.md), among them the sockets and the antenna. Rails probably answer it; JLCPCB has not confirmed it.
+- 2.5 mm between the body of a part and the edge (accepted by the owner, not proven, on the condition that JLCPCB confirms it in writing), [assembly terms](https://jlcpcb.com/help/article/terms-and-conditions-of-jlcpcb-assembly-service) no. 3: **not met** by the parts in [edge-rails.md](docs/fab/edge-rails.md), among them the sockets and the antenna. Rails probably answer it. **No order before the written yes of step 1.**
 
 ## Power
 
@@ -142,11 +142,13 @@ Nothing here is measured. The first two stay as they are, nothing on the board c
 
 ### Known limits of USB
 
-These three stay as they are. They are calculated or read from data sheets, not measured.
+These stay as they are. They are calculated or read from data sheets, not measured.
 
 - **A USB device that is plugged into an adapter which is already on TYPEC2 can interrupt the 5 V of HDMI, J1 and the header** for up to 30 µs. You may notice that the HDMI picture drops out, or that a device on J1 or the header restarts. The board and the SD card go on. To avoid it, plug the device into the adapter first and then the adapter into the board.
 - **J1 cannot supply two USB devices at 500 mA each.** Together they need 5.6 W, the budget is 2.9 W. You may notice that devices on J1 drop out or do not start. If the board is busy it can reset, and a write to the SD card may be lost. One device at 500 mA works if nothing else draws power from TYPEC2, J1 and the header. For more, use a hub with its own supply, which must not feed power back.
 - **Linux is not told when a USB port is overloaded.** The board only limits the current. You may notice that the port goes dead or that the device comes and goes, and Linux gives no reason. Unplug the device, or use a hub with its own supply.
+- **A cable that already has power must not go into TYPEC2**, the socket marked "USB". The one marked "PWR" is TYPEC1. The voltage at the power switch U4 can jump to about 10 to 12 V for a moment, and U4 takes 6 V. You may notice that TYPEC2 no longer supplies a device. Accepted by the owner, not proven.
+- **A static discharge into the supply contact of TYPEC2 can break the same switch.** A spark of 8 kV gives a calculated 17 to 23 V there, and U4 takes 6 V. The clamp beside the socket lowers the peak, not far enough. You may notice that TYPEC2 no longer supplies a device. Touch the metal shell of a socket before you plug something in. Accepted by the owner, not proven.
 
 ### Known limit of Wi-Fi and Bluetooth with HDMI
 
@@ -154,6 +156,7 @@ These three stay as they are. They are calculated or read from data sheets, not 
 
 - **How much:** on the layout to be ordered 2.5 dB of sensitivity at 1080p60 and 2.2 dB with HDMI off, calculated with middle values for what is not published. Our own target is 3 dB at 1080p60.
   The clocks of the SD card and the Wi-Fi chip count too. How fast their edges are is not published: the 3 dB are for a middle value (0.8 ns), our choice. The 2.5 dB are with that middle value; with the fastest edge we assume (0.3 ns) it is 2.8 dB at 1080p60. With all our assumptions at their worst it is 24 dB.
+- **Use 1080p60, or a Wi-Fi channel outside 7 to 10.** The owner has accepted this as a stated limit, not proven.
 - **With a display at 720p60, Wi-Fi loses much of its range on channels 7 to 10** (around 2450 MHz). A harmonic of the HDMI clock falls on 2450.25 MHz. On the layout to be ordered that costs 7.9 dB in all, calculated: by the free-space rule about 40 % of the range is left. Channels 6 and 11 are close to it and not proven free. The same holds for 720p50 and for 1080p at 24, 25 and 30 Hz, which use the same clock.
   **What avoids it, by calculation, not measured:** 1080p60, or another channel, best 1, or 13 where it is allowed. You set the channel on your access point. **This advice on channels is for the picture modes named here only.** 480p, 576p, 640x480, 800x600 and 1024x768 have other clocks and hit other channels: 480p, 576p and 1024x768 channel 1 too. Their loss is not calculated. The smaller loss above stays in every mode. In the worst case we assume, the loss is over 20 dB on every channel and at 1080p60 too.
 - **What helps:** switch HDMI off, or unplug the cable, when you need the range. Nothing of this is measured.

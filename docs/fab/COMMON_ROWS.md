@@ -15,7 +15,7 @@ Left out: the eight `local_routes` rows of the owner's decision (docs/BRIEF.md, 
 Measured with `docs/fab/common-rows/measure.py`, which calls the gates' own functions. Preparation of the file: [ddr-limits](ddr-limits/REPORT.md). No other open H616 board counts: for the LPDDR4 board of the same author no boot report was found, the Nebula board is in development.
 
 **What is in force, 1 Jan 2027:** the first table of [WAIVERS.md](../WAIVERS.md) and nothing else. Measured on the release board `h15f` (md5 1980e4c3) and in force there: rows 27 to 29, 31 to 37, 39 (B22), 40 (B28), 41 (B29), 42 to 47 (V1 to V4, planes, lands), 49 (B15), 50 (B32), 51 (B33) and 52 (B34).
-Not in force: row 30 (B3) and B36 to B41, questions to the owner; every refused or withdrawn draft. The sections below keep the figures and the words of their dates; "not in force" there means that day.
+Not in force: row 30 (B3) and B36 to B41: **accepted by the owner, not proven (1 Jan 2027, points B and A)**, within the figures of his letter, without a new limit, so their checks stay red; every refused or withdrawn draft. The sections below keep the figures and the words of their dates; "not in force" there means that day.
 
 ## A: the checker was wrong
 
@@ -853,13 +853,13 @@ The names a row in WAIVERS.md needs, and what else has to be true on the board. 
 - **Not covered by this test:** the six data lines have 1.41 to 1.56 mm each.
 - **The check:** `tools/test_reference.py` reads the name. Without an accepted row it asks for 0.60 mm as before; no row can take it over 1.50 mm, two vias or five exits, and "0 beyond 0.30 mm of a via" holds with or without it.
 
-## SD D0, D1 and SDIO D2 beside the GND plane: DRAFTS B36 to B41, 31 Dec 2026, not in force, question to the owner
+## SD D0, D1 and SDIO D2 beside the GND plane: DRAFTS B36 to B41, 31 Dec 2026, not in force. Accepted by the owner, not proven, 1 Jan 2027
 
-**Not in force, question to the owner (third letter).** The coordinator does not accept these rows: the evidence is too thin for the waiver rule.
+**Accepted by the owner, not proven (1 Jan 2027, point A, Q4 and Q5).** The rows stay drafts and are not in force: the evidence is too thin for the waiver rule. The owner took the risk, with the tests BRINGUP.md 11.16, 11.32 and 11.33 before more boards are ordered. His bounds are the figures below at the rounding of the letter; `tools/rescope/owner_bounds.py` is red if the final board is worse.
 - **SD D0, D1:** the source is a radio bus. That is not the same parameter as an SD card line. The reference board has no gap beside D0 and D1, and those of its other lines are via holes, not slots.
 - **SDIO D2:** only one board has gaps over supply planes, and it rests on one sentence of its author.
 
-`tools/rescope/sd_plane.py` stays red for these three lines until the owner has answered. If he accepts, the rows still need the reviewer's approval.
+`tools/rescope/sd_plane.py` stays red for these three lines, and `tools/test_header_6l.py` for the two I2C2 lines on In3. That is no pass.
 
 | # | Limit | Old | New | Source supporting the new value | Ours, `h15f` (md5 1980e4c3) | Risk at bring-up |
 |---|---|---|---|---|---|---|
