@@ -64,9 +64,9 @@ def test_a_record_that_names_another_pin_than_1_is_found():
 
 
 def test_a_small_lead_is_listed_and_is_no_error():
-    near = mark_owner.check([mark(.45)], PADS)          # .25 mm to pin 1, .35 to pin 2
+    near = mark_owner.check([mark(.46)], PADS)          # .26 mm to pin 1, .34 to pin 2
     assert near.status == "WARN" and near.ok and near.findings[0].where == "U2.1"
-    assert all(s in near.findings[0].message for s in ("look at it", "0.250", "U2.2", "0.350"))
+    assert all(s in near.findings[0].message for s in ("look at it", "0.260", "U2.2", "0.340"))
     assert mark_owner.check([mark(.44)], PADS).status == "PASS" and mark_owner.check([mark(.497)], PADS).status == "FAIL"
 
 
