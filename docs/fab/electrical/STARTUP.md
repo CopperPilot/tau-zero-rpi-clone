@@ -1,7 +1,8 @@
 # Start-up and faults of the 5 V tree (checklist R4.04)
+Board md5 `1980e4c3`.
 
 **Result: calculated, nothing is measured.** A simulation with simple models covers +5V, U8, U9 and the plug current. The rest is read from data sheets.
-Normal start and full load are inside the limits **if the assumed numbers below hold**, so no row is a plain PASS. **A short on J1 or the 40-pin header can take the whole board down when it is busy.** Before the order R4.04 only waits for the copper of the final layout. What only a board can show moved to R9 (owner, 29 Dec).
+Normal start and full load are inside the limits **if the assumed numbers below hold**, so no row is a plain PASS. **A short on J1 or the 40-pin header can take the whole board down when it is busy.** The copper of the final layout (h15f) is in the calculation, see below. What only a board can show moved to R9 (owner, 29 Dec).
 
 ## What the simulation is
 
@@ -12,6 +13,25 @@ Assumed, not sourced: converter efficiency (90 % for U8 and U3, 80 % for the boa
 and constant-power loads. The PMIC also charges the core rails, 136 uF nominal since C54 is 47 uF and CS5, CS7 and CS22 are 2.2 uF. Calculated again with it on 30 Dec: no figure below changes. That is up to 0.03 A at the plug if they rise in 1 ms.
 The rise time is not published. In 0.05 ms the start after 6 ms would take about 0.33 A and +5V would dip by 0.03 V, 0.006 V of it from the larger C54. At full load it gives 4.665 V on +5V, the separate DC budget (`load_floors.py`) 4.659 V.
 
+## Copper of the final layout
+
+Direct current at 85 C, from the copper of h15f (`start_copper.py`, `start_pairs.py`):
+
+| Path | h15f | In the model |
+|---|---|---|
+| TYPEC1 to U6, and back in GND | 4.4 to 5.8 mOhm, and 25 mOhm assumed for the contacts: at most 31 | 36 mOhm, kept. 45 and 60 mOhm change the lowest +5V by under 0.01 V, because U6 is at its current limit then |
+| U6 to U8 on +5V | 35.3 mOhm | 0 in the one-point model, 35.3 in the two-point model |
+| CP26 to U8 / U3 to U8 | 8.7 / 8.2 mOhm | 0 / 0 in the one-point model, 8.7 / 0 in the two-point model |
+
+- **One-point model:** all of +5V is one voltage. Its lowest value is 4.00 V, 0.06 V over the 3.94 V that U8 needs. **This is the figure that counts, here, in TABLES.md 2f and in WAIVERS.md row 38.**
+- **Two-point model:** U6 and U2 sit on one point, U8, U3 and CP26 on the other, with 35.3 mOhm between them and the ceramics split in half. The voltage is read at U8. Its lowest value is 4.055 V, so 0.115 V are left. It is nearer to the board, but the split of the capacitors is ours. So we keep the lower figure and do not claim the 0.115 V.
+- With 0.1 mOhm between the points it gives 4.005 V, as the one-point model does.
+- **At 70 % efficiency, outside the sweep, the same 3840 corners:** all come up in both models. One-point: 3.90 V, under 3.94 V in 7 corners, and in one of them U8 stops for a moment after 93 %. Two-point: 4.13 V, U8 never stops after 93 %. Up to seven starts of U8 in both. More than six on the first board stay a finding (BRINGUP 11.18): they point to a low efficiency.
+- The two-point model gives more at 70 % (4.13 V) than at 75 % (4.055 V). The lowest value depends on when U8 happens to start again, so a single figure of this sweep is not exact to 0.1 V. One more reason to keep the lower one and to measure.
+- In steady load U8 sees less than the one-point model says: 4.62 V at the planned full load, not 4.665 V. Two limits move with it: the short on J1 at 5.1 V (below), and the 150 uF at TYPEC2 that is not fitted (TABLES.md 2c).
+
+The table below is the one-point model unless it says otherwise.
+
 ## Results
 
 | Case | +5V | Plug | Verdict |
@@ -19,7 +39,7 @@ The rise time is not published. In 0.05 ms the start after 6 ms would take about
 | Start, nominal | up in 8.7 ms, then dips to 4.72 V while U8 and U3 charge their outputs | 0.14 A while +5V rises, then at the limit of U6 for 0.1 ms | inside, if 1, 2 |
 | Start, fastest ramp, 5.355 V, capacitors +20 % | up in 4.9 ms, dips to 5.05 V | 0.32 A, then at the limit for 0.1 ms | inside, if 1, 2 |
 | Start, slowest ramp | up in 25.9 ms, dips to 4.72 V | 0.05 A, then at the limit for 0.1 ms | inside, if 1, 2 |
-| **Start, 3840 corners of the assumed numbers**, 4.845 V, lowest limit of U6: efficiency 75 % (95 % gives more), first PMIC rail after 0 to 64 ms with steps of 0.05 ms up to 1 ms and 0.02 ms from 0.3 to 0.6 ms, U8 1.7 to 4 A, load idle or half the peak, capacitors nominal or low, U8 at its highest and lowest thresholds and with a small hysteresis | from the moment +5V has passed 93 % of the plug voltage: lowest **4.00 V** with low capacitors, 4.21 V with nominal ones. U8 needs at most 3.94 V to stay on, U3 3.69 V, U10 3.3 V, the PMIC 3.0 V. **Every corner comes up**, +5V1 ends at 5.04 V | at the limit of U6 for a moment | **inside, without 1, 2, 3. 0.06 V are left, in a calculated model** ([WAIVERS.md](../../WAIVERS.md) row 38). Not at 70 % efficiency: 3.90 V (TABLES.md 2f) |
+| **Start, 3840 corners of the assumed numbers**, 4.845 V, lowest limit of U6: efficiency 75 % (95 % gives more), first PMIC rail after 0 to 64 ms with steps of 0.05 ms up to 1 ms and 0.02 ms from 0.3 to 0.6 ms, U8 1.7 to 4 A, load idle or half the peak, capacitors nominal or low, U8 at its highest and lowest thresholds and with a small hysteresis | from the moment +5V has passed 93 % of the plug voltage: lowest **4.00 V** with low capacitors, 4.21 V with nominal ones. U8 needs at most 3.94 V to stay on, U3 3.69 V, U10 3.3 V, the PMIC 3.0 V. **Every corner comes up**, +5V1 ends at 5.04 V | at the limit of U6 for a moment | **inside, without 1, 2, 3. 0.06 V are left, in a calculated model** ([WAIVERS.md](../../WAIVERS.md) row 38). Not at 70 % efficiency: 3.90 V, every corner still comes up (TABLES.md 2f) |
 | **U8 on the ramp, before 93 %** | U8 starts already at 3.83 to 4.32 V on +5V. Charging +5V1 pulls +5V down, in the worst corners to 3.41 V; U8 then stops and starts again at its start voltage: **up to six starts in all**, in most corners two. +5V1 always reaches 5.04 V | up to the limit of U6 | allowed: TYPEC2 and HDMI are still off, U4 and U5 wait for +3V3. An accessory on J1 or the header sees its 5 V come up as often. [TABLES.md](TABLES.md) 2f, BRINGUP 11.18 |
 | Start with a 100 uF, 0.52 A accessory on J1 | dips to 4.65 V, ends at 4.88 V. ACC_5V ends at 5.01 V | same as nominal | inside, if 1, 2 |
 | Planned full load (5.77 W, TABLES 1c), 4.845 V at the plug, lowest limit of U6 | dips to 4.61 V, ends at 4.665 V | 2.25 A, under the 2.299 A limit | inside by 0.05 A, if 1. **It holds down to 77 % for the board as a whole; at 76 % U6 limits** |
@@ -41,8 +61,8 @@ board survives while it takes less than:
 
 | Source, limits | Board current before the short |
 |---|---|
-| 5.1 V, nominal limits | survives at 1.5 A, falls at 1.7 A |
-| 4.845 V, lowest limit of U6 and highest of U9 | survives at 0.8 A, falls at 1.0 A |
+| 5.1 V, nominal limits | **with the copper of h15f survives at 60 % of the peak load (1.4 A), falls at 70 % (1.55 A).** One-point model: survives at 70 %, falls at 80 % (1.75 A) |
+| 4.845 V, lowest limit of U6 and highest of U9 | survives at 30 % (0.8 A), falls at 40 % (1.0 A), in both models |
 
 The limits protect the parts. They do not keep the board running. An accessory with a hard short can therefore reset a busy board, with the risk of a damaged SD card file system. This is inherent
 in one 3 A input feeding everything, and a lower U9 limit would cut the 0.52 A accessory budget. **Accepted by the coordinator on 28 Dec**, because no part is overloaded. It is stated in README and BRINGUP.md.
@@ -63,11 +83,11 @@ in one 3 A input feeding everything, and a lower U9 limit would cut the 0.52 A a
 |---|---|
 | Start does not depend on assumed numbers | **Done 30 Dec**: 3840 corners, table above |
 | Full load at 4.845 V: 77 % efficiency for PMIC and U3 together | No. X-Powers publishes no efficiency. SY8089 gives typical values only. **Moved to R9 by the owner, 29 Dec:** [BRINGUP.md 11.11](../../../firmware/BRINGUP.md#1111-input-current-5v-heat-of-u2-and-u8), at least 77 % for both and input current under 2.29 A |
-| Copper of the final layout in the model | Yes, when the layout is final. **Stays before the order** |
+| Copper of the final layout in the model | **Done 1 Jan 2027 for h15f**, section above |
 | How the PMIC restarts after an undervoltage or a slow plug | No, not published. **Moved to R9 by the owner, 29 Dec:** [BRINGUP.md 11.13](../../../firmware/BRINGUP.md#1113-restart-after-a-short-loss-of-power), 60 of 60 starts after a short loss of power, each with an answer of the U-Boot console |
 | Short on J1 | Decided 29 Dec: the board may reset (TABLES.md section 8 row 14) |
 
-So one line is left before the order: the copper of the final layout. The owner accepts that a bad result of the second or fourth line could cost one board.
+So no calculation is left before the order, as long as the board stays h15f. The owner accepts that a bad result of the second or fourth line could cost one board.
 
 ## Open
 
@@ -78,4 +98,15 @@ So one line is left before the order: the copper of the final layout. The owner 
 | Short on J1 at idle and at full load, with the SD card mounted | Test on the first board |
 | Restart after an undervoltage, slow or dirty plug contact | BRINGUP.md 11.13. No published timing for the AXP313A |
 | Supplies that need longer than our ramp or cut off at a short overload of 0.1 ms | Try several USB-C supplies |
-| Copper of the final layout | The model uses 36 mOhm from the draft layout. Repeat with the final one |
+
+## Outputs for h15f
+
+Board SHA-256 `2888f5c49d30fc90aeaf704cd2a82243a3aa1477e1619029630c3fab4ae7bf13`. Again from a checkout: `tools/rescope/release_figures.sh NEW_DIR start`, about half an hour. It runs only with the rea-hardware that `tools/release.py` pins. Each output starts with the tool commit, the rea-hardware commit, the board md5 and the command, and ends with its exit code.
+
+| Output | Script | What |
+|---|---|---|
+| start_copper, start_pairs | `start_copper.py`, `start_pairs.py` | resistances |
+| start_cases | `start_cases.py` | all cases, both models |
+| start_limits | `start_limits.py` | short on J1 and 180 uF at TYPEC2 against the load, both models |
+| start_path, start_path_70 | `start_path.py`, 36, 45, 60 mOhm | one-point model at 75 and 70 % |
+| start_two, start_two_1, start_two_70 | `start_two.py`, 35.3 mOhm; 0.1 mOhm for comparison | two-point model at 75 and 70 % |

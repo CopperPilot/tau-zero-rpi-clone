@@ -5,7 +5,7 @@
 Each line of a pair is a chain of its real sections and vias in the odd mode (channel.py); the pair is the mean of its two lines, the skew their
 difference. HDMI limits: specification 1.3a (table 4-16, figure 4-18, table 4-20). USB limits: specification 2.0 (7.1.2.2 templates 1, 4 and 6,
 7.1.6.2). Neither maker figures of the H616 PHY nor of its package exist, so drive, edge and pad capacitance are assumed with a range, and a result
-that rests on them is "NOT PROVABLE". Connector bodies are not in it: no model of the makers.
+that rests on them is "NOT PROVABLE". Lands are in it (lands.py), without them only with --no-lands. Connector bodies are not: no model of the makers.
 """
 import argparse
 from itertools import product
@@ -17,9 +17,10 @@ import numpy as np
 from rea_hardware import routing, sexpr
 
 if __package__:
-    from . import channel as ch
+    from . import channel as ch, lands
 else:
     import channel as ch
+    import lands
 
 # HDMI 1.3a: 10 bits per character. 594 MHz is HDMI 2.0, whose text is not at hand: figures for it are for information.
 HDMI_MODES = {"720p60": 74.25, "1080p60": 148.5, "2160p30": 297., "2160p60": 594.}
@@ -28,10 +29,10 @@ TVS_HDMI = .25e-12                            # TPESD0P2RF-02LS p1, maximum
 SOC_PF_HDMI = (.5, 2.)                        # assumed: pad and package
 SOURCE_OHM = (50., 75., 1000.)                # assumed: per line, with source termination or without (1.3a recommends one for higher speeds)
 EDGE_HDMI = 75. / .6                          # ps, 0 to 100 %: 20 to 80 % in 75 ps, the fastest table 4-16 allows
-USB_PORTS = {"USB0": (("U1.J20", "U1.J19"), "ED11", {"A": ("TYPEC1.A6", "TYPEC1.A7"), "B": ("TYPEC1.B6", "TYPEC1.B7")}),
-             "USB1": (("U1.M20", "U1.M19"), "ED12", {"A": ("TYPEC2.A6", "TYPEC2.A7"), "B": ("TYPEC2.B6", "TYPEC2.B7")}),
-             "USB2": (("U1.K20", "U1.K19"), "ED15", {"-": ("J1.6", "J1.5")}), "USB3": (("U1.L20", "U1.L19"), "ED15", {"-": ("J1.4", "J1.3")})}
-TVS_USB = {"ED11": .9e-12, "ED12": .9e-12, "ED15": .8e-12}      # to GND, maximum: RClamp0502A p2; RCLAMP0524P p2 (TABLES.md)
+USB_PORTS = {"USB0": (("U1.J20", "U1.J19"), ("ED11", "ED28"), {"A": ("TYPEC1.A6", "TYPEC1.A7"), "B": ("TYPEC1.B6", "TYPEC1.B7")}),
+             "USB1": (("U1.M20", "U1.M19"), ("ED12", "ED29"), {"A": ("TYPEC2.A6", "TYPEC2.A7"), "B": ("TYPEC2.B6", "TYPEC2.B7")}),
+             "USB2": (("U1.K20", "U1.K19"), ("ED15",), {"-": ("J1.6", "J1.5")}), "USB3": (("U1.L20", "U1.L19"), ("ED15",), {"-": ("J1.4", "J1.3")})}
+TVS_USB = dict.fromkeys(("ED11", "ED12", "ED28", "ED29"), .15e-12) | {"ED15": .8e-12}      # one line to GND, maximum: PESD5V0R1BSF p4; RCLAMP0524P p2 (TABLES.md)
 CONTACT = .5e-12                              # assumed: the open contact of the unused side of the receptacle
 SOC_PF_USB = (1., 10.)                        # assumed low end; 10 pF is the most the guideline in USB 7.1.6.2 allows a transceiver
 EDGE_USB = (300., 500.)                       # ps, 10 to 90 %: 500 is the least allowed at the connector, faster ones assumed for the driver
@@ -41,9 +42,13 @@ BIT_USB = 1e12 / 480e6
 class Pair:
     """The two lines of a pair, each in the odd mode. caps: {net: [(x, y, farad)]}."""
 
-    def __init__(self, board, fields, ends, f, caps):
+    def __init__(self, board, fields, ends, f, caps, wide=()):
         self.lines = [ch.Line(board, net, a, b) for net, a, b in ends]
         self.chains = [ch.Chain(x, fields, f, mate=y, caps=caps.get(x.net, ())) for x, y in zip(self.lines, self.lines[::-1])]
+        if wide is not None:
+            pads = {f"{p.ref}.{p.num}": p for p in board.pads}
+            for c, (net, _, pin), (mate, *_) in zip(self.chains, ends, ends[::-1]):
+                lands.at_end(c, board, pads[pin], mate, wide)
         self.f = f
         self.coupled = [sum(x.steps[i, 2] for i, *_ in ch.beside(x, y)) / x.mm for x, y in zip(self.lines, self.lines[::-1])]
 
@@ -79,13 +84,15 @@ def smatrix(chain, ohm):
     return (a + b / ohm - c * ohm - d) / den, 2 / den
 
 
-def tdr(pair_at, ohm, y_soc, rise_10_90_ps, look_ps=8000):
-    """(t ps, differential ohm) on the screen of a TDR at the connector. pair_at: f -> Pair."""
-    wave = ch.Wave(20e-9, 2, 2048)
+def tdr(pair_at, ohm, y_soc, rise_10_90_ps, look_ps=8000, before_ps=500):
+    """(t ps, differential ohm) on the screen of a TDR at the connector. pair_at: f -> Pair. t = 0: middle of the edge at the connector.
+    The record begins before_ps earlier, as USB 7.1.6.2 asks: the edge shows what lies behind the connector before its middle arrives."""
+    wave = ch.Wave(20e-9, 2, 8192)                                # 2.4 ps a sample: the limits are judged by counting them
     g = pair_at(wave.f).back(ohm, y_soc(wave.f))
     rho = wave.pulse(g, rise_10_90_ps / .8 * 1e-12)
-    keep = wave.t < look_ps * 1e-12
-    return 1e12 * wave.t[keep], 2 * ohm * (1 + rho[keep]) / (1 - rho[keep])
+    step = wave.ui / wave.per * 1e12
+    at = np.arange(-round(before_ps / step), round(look_ps / step))   # the record is periodic, so times before 0 are its end
+    return at * step, 2 * ohm * (1 + rho[at]) / (1 - rho[at])
 
 
 def mask(wave, p, low, points, over):
@@ -93,30 +100,34 @@ def mask(wave, p, low, points, over):
     folded = np.abs(wave.fold(p)).sum(axis=0)
     e = 2 * np.abs(wave.fold(p)).max(axis=0) - folded           # worst one at each phase, sign settled by the largest cursor
     top = folded.max()
-    best = -9.
+    best = -np.inf
     for shift in range(wave.per):
         q = np.roll(e, -shift)
         best = max(best, min(float(q[int(a * wave.per): int(b * wave.per) + 1].min()) * low - level for a, b, level in points))
     return best, top * over
 
 
-def hdmi(board, fields):
+def hdmi(board, fields, wide=()):
+    """wide: {ref: width of its lands in mm}, to try another width; None leaves every land out."""
     out = {}
     pads = {f"{p.ref}.{p.num}": p for p in board.pads}
     for name, pins in HDMI_PAIRS.items():
         nets = [f"{name}_{s}" for s in "PN"]
         ends = [(n, next(k for k, p in pads.items() if p.net == n and p.ref == "U1"), pin) for n, pin in zip(nets, pins)]
         caps = {n: [(p.x, p.y, TVS_HDMI) for p in board.pads if p.net == n and p.ref.startswith("ED")] for n in nets}
+        if wide is not None:
+            for n, m in zip(nets, nets[::-1]):
+                caps[n] += lands.shunts(board, fields, n, m, pins, wide)
 
         def pair(f, caps=caps):
-            return Pair(board, fields, ends, f, caps)
+            return Pair(board, fields, ends, f, caps, wide)
         f = np.array([m * 5e6 for m in HDMI_MODES.values()])
         p, bare = pair(f), pair(f, {})
         s = [np.mean([smatrix(c, 50.)[i] for c in q.chains], axis=0) for q in (p, bare) for i in (0, 1)]
-        wide = pair(np.linspace(5e7, 2.97e9, 150))
+        sweep = pair(np.linspace(5e7, 2.97e9, 150))
         t, z = tdr(pair, 50., lambda f: 1 / 50. + 0j * f, 200.)
         delay = p.delay_ps(50.)
-        row = dict(mm=[x.mm for x in p.lines], coupled=p.coupled, delay_ps=delay, skew_ps=abs(delay[0] - delay[1]), tdr=(float(z[t > 50].min()), float(z[t > 50].max())), modes={})
+        row = dict(mm=[x.mm for x in p.lines], coupled=p.coupled, delay_ps=delay, skew_ps=abs(delay[0] - delay[1]), tdr=(float(z.min()), float(z[t > 50].max())), modes={})
         for k, (mode, mhz) in enumerate(HDMI_MODES.items()):
             ui = 1e-7 / mhz
             wave = ch.Wave(ui, 24, 96)
@@ -126,15 +137,15 @@ def hdmi(board, fields):
                 y = 2j * np.pi * wave.f * pf * 1e-12
                 h = q.through(zs, y, 1 / 50.) * (zs + 50.) / 50.
                 eyes[zs, pf] = mask(wave, wave.pulse(h, min(EDGE_HDMI * 1e-12, ui)), 400., [(.25, .75, 200.), (.15, .85, 0.)], 600.)
-            inside = wide.f <= mhz * 5e6
-            back = np.abs(np.mean([smatrix(c, 50.)[0] for c in wide.chains], axis=0))
+            inside = sweep.f <= mhz * 5e6
+            back = np.abs(np.mean([smatrix(c, 50.)[0] for c in sweep.chains], axis=0))
             row["modes"][mode] = dict(return_dB=-20 * np.log10(abs(s[0][k])), worst_return_dB=float(-20 * np.log10(back[inside].max())), loss_dB=-20 * np.log10(abs(s[1][k])),
                                       bare_return_dB=-20 * np.log10(abs(s[2][k])), skew_limit_ps=.15e12 * ui, eyes=eyes)
         out[name] = row
     return out
 
 
-def usb(board, fields):
+def usb(board, fields, wide=()):
     out = {}
     pads = {f"{p.ref}.{p.num}": p for p in board.pads}
     for name, (balls, tvs, sides) in USB_PORTS.items():
@@ -143,13 +154,16 @@ def usb(board, fields):
             ends = [*zip(nets, balls, pins)]
             caps = {}
             for n in nets:
-                # one diode for each line, on two pads of the RClamp0502A
-                lands = [p for p in board.pads if p.net == n and p.ref == tvs]
-                caps[n] = [(p.x, p.y, TVS_USB[tvs] / len(lands)) for p in lands]
+                # one diode for each line, in an array or alone. Its capacitance counts once, whatever number of lands it has on the line
+                pins_of = [p for p in board.pads if p.net == n and p.ref in tvs]
+                caps[n] = [(p.x, p.y, TVS_USB[p.ref] / len(pins_of)) for p in pins_of]
                 caps[n] += [(p.x, p.y, CONTACT) for k, p in pads.items() if p.net == n and p.ref.startswith("TYPEC") and k not in pins]
+            if wide is not None:
+                for n, m in zip(nets, nets[::-1]):
+                    caps[n] += lands.shunts(board, fields, n, m, pins, wide)
 
             def pair(f, caps=caps):
-                return Pair(board, fields, ends, f, caps)
+                return Pair(board, fields, ends, f, caps, wide)
             wave = ch.Wave(1e-12 * BIT_USB, 16, 128)
             q = pair(wave.f)
             send, take = {}, {}
@@ -179,8 +193,10 @@ def receive(chain, zs, yl):
 
 def outside(t, z, lo=70., hi=110., window=1400., longest=800.):
     """USB 7.1.6.2: (least, most ohm, ps outside 70 to 110 ohm in total, longest single excursion ps, ohm at the end, ok).
-    The end is 8 ns, what the standard asks for an A connector (4 ns for a B)."""
+    The end is 8 ns, what the standard asks for an A connector (4 ns for a B). An excursion open at either end of the record is an error."""
     bad = (z < lo) | (z > hi)
+    if bad[0] or bad[-1]:
+        raise ValueError("the record cuts an excursion off")
     step = t[1] - t[0]
     runs, n = [], 0
     for x in [*bad, False]:
@@ -241,12 +257,14 @@ def main():
     cli.add_argument("bus", choices=("hdmi", "usb"))
     cli.add_argument("pcb", type=Path)
     cli.add_argument("--json", type=Path)
+    cli.add_argument("--no-lands", action="store_true", help="only the tracks, as until 1 Jan 2027")
+    cli.add_argument("--wide", nargs="*", default=(), metavar="REF=MM", help="another width of the lands of a part")
     args = cli.parse_args()
     board, root = routing.load(args.pcb, args.pcb.with_suffix(".kicad_pro")), sexpr.load(args.pcb)
     fields = ch.Fields(board.stack)
     nets = {n for n in board.nets() if n.startswith("HTX" if args.bus == "hdmi" else "USB")}
     fields.returns = ch.Returns(board, root, nets, False)
-    rows = (hdmi if args.bus == "hdmi" else usb)(board, fields)
+    rows = (hdmi if args.bus == "hdmi" else usb)(board, fields, None if args.no_lands else {r: float(w) for r, w in (x.split("=") for x in args.wide)})
     if args.bus == "hdmi":
         for r in rows.values():
             for m in r["modes"].values():

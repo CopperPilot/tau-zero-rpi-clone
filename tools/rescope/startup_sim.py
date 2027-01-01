@@ -127,6 +127,33 @@ Bshort acc 0 I=(v(f)>0.5)?v(acc)/0.02:0
 .end"""
 
 
+# Copper of +5V on the release board h15f (MD5 1980e4c3), direct current, 85 C, by the mesh of pdn.Rail: U6.6 to U8.10 35.3 mOhm, U2 to U8 41 to 43,
+# U6.6 to U2 6 to 9, CP26 to U8.10 8.7, U3 to U8.10 8.2. From the plug to U6 and back in GND 4.4 to 5.8 mOhm and 25 of the contacts: under the 36 of LOW.
+RAIL_OHM, CP26_OHM = .0353, .0087
+
+
+def with_copper(text, rail=RAIL_OHM, way=CP26_OHM):
+    """The deck with +5V as two nodes. five: U6, U2, half of the ceramics (CP1, CP6, CP9, C59: 76 of 152 uF). fb: U8 and its divider, U3, CP26, the other half."""
+    out, done = [], set()
+    for line in text.splitlines():
+        name = line.split(" ")[0]
+        if name == "Cfive":
+            half = float(line.split()[3]) / 2
+            line = f"Cfive five 0 {half} ic=0\nCfb fb 0 {half} ic=0\nRx five fb {rail}"
+        elif name == "Rbulk":
+            line = f"Rbulk fb bulk {float(line.split()[3]) + way}"
+        elif name in ("Bthree", "B8in", "Bla"):
+            line = line.replace(name + " five", name + " fb").replace("v(five)", "v(fb)")
+        else:
+            out.append(line)
+            continue
+        done.add(name)
+        out.append(line)
+    if done != {"Cfive", "Rbulk", "Bthree", "B8in", "Bla"}:
+        raise ValueError(f"the deck has changed: {done}")
+    return "\n".join(out)
+
+
 def attach(limit=.99, port_uF=0, device_uF=10, device_A=.5):
     """U4 turns on at 30 ms, with a capacitor behind it and a device that starts at 4 V. For the argument extra of deck()."""
     return f"""Vat at 0 pwl(0 0 30m 0 30.001m 1)
@@ -194,7 +221,7 @@ def analyse(d, start=0.0, floor_from=None):
                 acc_end_V=round(d["acc"][-1], 3), five_up_ms=round(up * 1e3, 1))
 
 
-# 4.845 V is meant at the plug, so only contacts and board copper (36 mOhm) follow. The other cases start at the source, with a 69 mOhm cable.
+# 4.845 V is meant at the plug, so only contacts and board copper (36 mOhm) follow. On h15f they are at most 31; 36 stays, and 45 or 60 change the lowest +5V of a start by under 0.01 V. The other cases start at the source, with a 69 mOhm cable.
 LOW = dict(volt=4.845, path=.036, ron=.045, limit=2.299)
 
 
@@ -240,17 +267,19 @@ SWEEP = dict(eff=(.75,), pmic_ms=(*sorted({round(.05 * i, 2) for i in range(21)}
 HOLD_V = 3.94          # U8 stays on (TPS63802 EN through R52, R53, docs/WAIVERS.md). U3 needs 3.69 V, U10 3.3 V, the PMIC 3.0 V
 
 
-def sweep(spice, volt=4.845, bulk_esr=.07, cap_sets=None, **only):
+def sweep(spice, volt=4.845, bulk_esr=.07, cap_sets=None, copper=False, **only):
     """[dict(corner, dip, first_dip, starts, five, eight)] of a start at the lowest plug voltage and the lowest limit of U6. dip: lowest +5V after it has passed
     93 % of the plug voltage, None if it never does. first_dip: lowest from the first start of U8 on. starts: how often U8 starts. five, eight: at the end.
-    ``only`` narrows SWEEP, ``cap_sets`` adds sets of capacitors by name."""
+    ``only`` narrows SWEEP, ``cap_sets`` adds sets of capacitors by name. ``copper``: +5V as two nodes, judged at U8."""
     rows, sets = [], {"nominal": NOMINAL, "low": LOW_CAPS} | (cap_sets or {})
     space = SWEEP | only
     for values in itertools.product(*space.values()):
         x = dict(zip(space, values))
         watt = {k: v * .8 / .7 for k, v in part(.5).items()} if x["load"] != "idle" else IDLE
-        d = spice.run(deck(**dict(LOW, volt=volt, eff=x["eff"], pmic_ms=x["pmic_ms"], u8_max=x["u8_max"], load=watt, end_ms=90 if x["pmic_ms"] > 10 else 30, bulk_esr=bulk_esr,
-                                  c=sets[x["caps"]], u8_start=x["u8"][0], u8_stop=x["u8"][1])), ("time", "five", "eight", "la"))
+        text = deck(**dict(LOW, volt=volt, eff=x["eff"], pmic_ms=x["pmic_ms"], u8_max=x["u8_max"], load=watt, end_ms=90 if x["pmic_ms"] > 10 else 30, bulk_esr=bulk_esr,
+                                  c=sets[x["caps"]], u8_start=x["u8"][0], u8_stop=x["u8"][1]))
+        d = spice.run(with_copper(text) if copper else text, ("time", "fb" if copper else "five", "eight", "la"))
+        d["five"] = d["fb" if copper else "five"]
         up = next((i for i, v in enumerate(d["five"]) if v > .93 * volt), None)
         begins = [i for i, (a, b) in enumerate(zip(d["la"], d["la"][1:])) if a <= .5 < b]
         rows.append(dict(corner=x, dip=min(d["five"][up:]) if up is not None else None, first_dip=min(d["five"][begins[0]:]) if begins else None, starts=len(begins),
@@ -305,16 +334,16 @@ def main():
             if not kw:
                 built |= {f"USB hot-plug, {cable}, response of U8 {lag * 1e6:.0f} us": row for lag, row in zip(LAGS, got)}
             print(f"USB hot-plug, {cable}, {name}: dip {got[0][0]} to {got[1][0]} V, over 330 mV for {got[0][1]} to {got[1][1]} us")
-    rows = sweep(spice)
-    for name in SWEEP["caps"]:
-        some = [r for r in rows if r["corner"]["caps"] == name and r["dip"] is not None]
+    rows, at_u8 = sweep(spice), sweep(spice, copper=True)
+    for name, where, all_rows in [(n, w, r) for w, r in (("+5V as one point", rows), ("copper of h15f, at U8", at_u8)) for n in SWEEP["caps"]]:
+        some = [r for r in all_rows if r["corner"]["caps"] == name and r["dip"] is not None]
         worst = min(some, key=lambda r: r["dip"])
-        print(f"start, {len(some)} corners, capacitors {name}, 4.845 V, lowest limit: +5V never under {worst['dip']:.2f} V once it has passed 93 % ({worst['corner']}), {HOLD_V} V needed; "
+        print(f"start, {where}, {len(some)} corners, capacitors {name}, 4.845 V, lowest limit: +5V never under {worst['dip']:.2f} V once it has passed 93 % ({worst['corner']}), {HOLD_V} V needed; "
               f"from the first start of U8 never under {min(r['first_dip'] for r in some):.2f} V; up to {max(r['starts'] for r in some)} starts of U8; +5V1 ends at {min(r['eight'] for r in some):.2f} V or more")
     if args.json:
         with open(args.json, "w") as f:
             json.dump(dict(parts=PARTS, cases=result), f, indent=1)
-    bad = hot_plug_faults(built) + start_faults(rows)
+    bad = hot_plug_faults(built) + start_faults(rows) + start_faults(at_u8)
     if bad:
         raise SystemExit("\n".join(["FAIL", *bad]))
 

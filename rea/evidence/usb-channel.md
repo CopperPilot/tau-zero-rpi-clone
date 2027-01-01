@@ -1,6 +1,6 @@
 # USB0 to USB3: copper and receive margin
 
-**DRAFT, NOT SIGNED.** Author: a85. Lines marked **h13** are filled on the final commit. Calculated, not measured. U = USB 2.0 specification, T = TUSB320 sheet, G = H616 design guide.
+**DRAFT, NOT SIGNED.** Author: a85. Lines marked **h15f** are from the release board, MD5 1980e4c3. Calculated, not measured. U = USB 2.0 specification, T = TUSB320 sheet, G = H616 design guide.
 
 ## The four ports, settled
 
@@ -15,7 +15,7 @@ Both rows of contacts of each Type-C connector are tied together, so either plug
 
 ## Receive margin: under the recommended value
 
-At the ball of U1, starting from the least eye that the compulsory template 4 allows at the connector (150 mV). Board h7, cores set to 0.3 mm (TABLES.md section 9).
+At the ball of U1, starting from the least eye that the compulsory template 4 allows at the connector (150 mV). Board h15f (TABLES.md section 9).
 
 | | Limit | Worst case | Best case |
 |---|---|---|---|
@@ -27,30 +27,33 @@ At the ball of U1, starting from the least eye that the compulsory template 4 al
 - It needs a weak signal at the connector and a large pin capacitance at the same time. A device with a normal level has more.
 - The compulsory template applies at the connector and is not touched by our copper.
 
-## The other results, board h7
+## The other results, board h15f
 
 | Check | Limit | Worst case in the sweep |
 |---|---|---|
-| Sending, over template 1 at the connector | 0 mV, compulsory | USB0 29, USB1 35, USB2 30, USB3 29 mV |
-| Impedance outside 70 to 110 Ohm at once | 800 ps, compulsory (U 7.1.6.2) | USB0 771, USB1 752, USB2 742, USB3 732 ps, with 10 pF in the SoC. With 1 pF at most 254 ps |
+| Sending, over template 1 at the connector | 0 mV, compulsory | USB0 24, USB1 32, USB2 27, USB3 25 mV |
+| Impedance outside 70 to 110 Ohm at once | 800 ps, compulsory (U 7.1.6.2) | **USB0 972, USB1 867 ps: outside.** USB2 747, USB3 737 ps, with 10 pF in the SoC. With 1 pF at most 393 ps |
 
-Assumed: edges of 300 or 500 ps, 1 to 10 pF in the SoC. USB0 has only 29 ps left at 10 pF.
-These are figures of board h7, with a linear edge only. For h15g the impedance row stands in `docs/fab/electrical/TABLES.md` section 3: calculated with assumed values, not proven.
+Assumed: edges of 300 or 500 ps, 1 to 10 pF in the SoC, 0.5 pF for an open contact of a Type-C connector, ESD parts at their maximum. The lands of connectors and ESD parts are in it. Left out: tolerance of copper, prepreg and etching, body of the connector.
+These are figures of h15f with its old ESD arrays and a linear edge only. For h15g the impedance row stands in `docs/fab/electrical/TABLES.md` section 3: calculated with assumed values, not proven.
 
-## To fill in from the final copper
+**Withdrawn 1 Jan:** 781, 752, 742 and 732 ps, at most 264 ps, and 29, 36, 30 and 29 mV. They left the lands out. "19 ps left on USB0" is wrong: the limit is broken by 172 ps on USB0 and 67 ps on USB1, if the SoC has 10 pF.
+
+## Copper of the release board
 
 | | USB0 | USB1 | USB2 | USB3 |
 |---|---|---|---|---|
-| **h13** Length P / N, difference, mm | | | | |
-| **h13** Vias per line | | | | |
-| **h13** Copper not over GND, mm | | | | |
-| **h13** Impedance of the pair, Ohm (target 90) | | | | |
-| **h13** Sending over the template, mV | | | | |
-| **h13** Receiving, worst and best, mV | | | | |
-| **h13** Time outside 70 to 110 Ohm, ps | | | | |
+| **h15f** Length P / N, both plug directions, mm (`usb.py`) | 23.08 / 22.88, 23.40 / 23.39 | 15.18 / 15.12, 17.29 / 17.37 | 31.95 / 31.71 | 33.69 / 33.60 |
+| **h15f** Difference, at most, mm | 0.20 | 0.09 | 0.24 | 0.09 |
+| **h15f** Vias per line | 2 | 2 | 2 | 2 |
+| **h15f** Copper without GND on a neighbour layer, P / N, mm, short pieces at pads and vias added up | 1.5 / 1.8 | 2.2 / 1.5 | 0.4 / 0.4 | 0.5 / 0.4 |
+| **h15f** Impedance seen from the connector, 1 pF in the SoC, Ohm (target 90). The low end is the protection part and the pins | 63 to 91 | 60 to 91 | 69 to 91 | 73 to 91 |
+| **h15f** Sending over the template, mV | 24 | 32 | 27 | 25 |
+| **h15f** Receiving, worst and best, mV | 137, 155 | 138, 155 | 136, 154 | 136, 154 |
+| **h15f** Time outside 70 to 110 Ohm with 10 pF, ps, lands included | **972** | **867** | 747 | 737 |
 
-- **h13** Board, MD5 and SHA-256: ____________
-- **h13** Distance of USB1 to the Wi-Fi feed (0.2 mm allowed, with the 3 dB of `sensitivity.md` still counted): ____________
+- **h15f** Board: MD5 1980e4c392baadc932a66b8b8d022273, SHA-256 2888f5c49d30fc90aeaf704cd2a82243a3aa1477e1619029630c3fab4ae7bf13
+- **h15f** Distance of USB1 to the Wi-Fi feed: 0.374 mm (0.2 mm allowed, and its 0.2 dB are counted in the 3 dB of `sensitivity.md`)
 
 ## Type-C behaviour, settled
 
