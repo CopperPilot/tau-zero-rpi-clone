@@ -97,7 +97,7 @@ def test_one_clamp_on_each_usb_c_line():
     four = data["land_patterns"]["Nexperia PESD5V0R1BSF on the DFN0603-2 land"]
     assert four["parts"] == dict.fromkeys(["ED11", "ED12", "ED28", "ED29"], "C461221") and four["bottom_refs"] == "any"
     assert four["lands"] == {"1": dict(at=[0, -.2], size=[.3, .25]), "2": dict(at=[0, .2], size=[.3, .25])}
-    assert four["separate_paste"] == {"1": dict(at=[0, -.2], size=[.24, .24]), "2": dict(at=[0, .2], size=[.24, .24])}
+    assert four["separate_paste"] == {"1": dict(at=[0, -.2], size=[.27, .24]), "2": dict(at=[0, .2], size=[.27, .24])}
     one = data["land_patterns"]["TI DPY0002A"]
     assert one["parts"] == {"ED30": "C436349"} and one["basis"] == "recommendation"
     assert [one["lands"][n]["at"] for n in "12"] == [[-.35, 0], [.35, 0]] and all(x["size"] == [.3, .5] for x in one["lands"].values())
