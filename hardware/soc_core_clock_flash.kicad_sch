@@ -999,7 +999,7 @@
   (symbol (lib_id "Connector:TestPoint") (at 424.18 214.63 180) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (fields_autoplaced yes) (uuid "b58a7b95-55ec-4bba-bdcf-ad7cbfc2c5cb")
 (property "Reference" "TP1" (at 424.18 220.0 0) (effects (font (size 1.27 1.27))))
 (property "Value" "FEL_REC" (at 424.18 222.5 0) (effects (font (size 1.27 1.27))))
-(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm" (at 429.26 212.09 0) (effects (font (size 1.27 1.27)) hide))
+(property "Footprint" "lcsc:TestPoint_Pad_D1.0mm" (at 429.26 212.09 0) (effects (font (size 1.27 1.27)) hide))
 (property "Datasheet" "" (at 429.26 212.09 0) (effects (font (size 1.27 1.27)) hide))
 (property "Description" "" (at 429.26 212.09 0) (effects (font (size 1.27 1.27)) hide)) (pin "1" (uuid "357c1575-f8e4-46de-a8f7-6d597315674e")) (instances (project "blank_project" (path "/18789459-dce6-4c25-bf74-1d8082f67b2c" (reference "TP1") (unit 1))) (project "tau-zero-rpi-clone" (path "/b51f3e47-8da8-4bdc-8a25-33dc6673dfe6/a2553aa8-62eb-40f4-9e36-66beeb18a5a1" (reference "TP1") (unit 1)))))
   (no_connect (at 64.77 82.55) (uuid "cb4e0677-5239-5393-bc76-5416e984a203"))
