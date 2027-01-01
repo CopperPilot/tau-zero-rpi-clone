@@ -211,7 +211,7 @@ The signer has to be somebody who did not make the part he signs. "Reviewer" bel
 | 03.03, 03.05 Converters, start-up | Corner analysis | Items STARTUP.md names as open |
 | 04.01 to 04.07 Start, straps, clocks, boot, DRAM, recovery | Timing tables, ball map | Matrix of boot media; second reader of the ball map. Reset length and stray capacitance wait for the final board |
 | 05.01 Stackup | Stack drawing | The item's wording is confirmed; the maker confirms with the order |
-| 05.05, 05.07 USB-C, connector J1 | Truth table, pinout | Contact 1 and contact side of J1 are in no sheet |
+| 05.05, 05.07 USB-C, connector J1 | Truth table, pinout | The contact 1 end of J1 is in no sheet. The contact side is the bottom, read from section A-A of Han's drawing: not stated in words, not yet seen on a part |
 | 05.09 Uncertainty | One list of assumptions | The list itself |
 | 06.01, 06.02 Heat | Balance per device | Heat per device; there is only a lumped estimate |
 | 06.04, 06.06, 06.07 Radio | Comparison, link budget, risk matrix | Risk matrix is not written; no radiation model exists |
